@@ -1,4 +1,24 @@
-# C2-PLAN-DINGE (ligne 7)
+# C2-PLAN-DINGE (ligne 7, puis lot L2)
+
+## L2 · Un écran de l'app pour chaque geste
+PRÊT · Bauer `gesten` (Z_gesten) · c2/direkt-gesten-1223 @ 989fd0369a402458e9b5f38360dca178d3ce72a3 · 533 gestes sur 533 avec un écran, 143 objets sur 143 sans geste disent pourquoi · 46 ms · 22 Ko
+
+- Base : c2/direkt-einzel-1223 (be74247c27b). Tests `direkt/` : 33/33 en UTC et à Berlin. Chiffres ci-dessus : petit monde inventé du banc, chaîne réunie avec h96, bau et rest. Tous les écrans visés sont ouverts à la direction.
+- **La table** : `direkt/gesten/tabelle.js` (nom du geste → écran). L'adresse que le modèle donne passe d'abord ; la table sert où il n'en donne pas. Deux cas trouvés : « Adresse ergänzen » (6 fois) et « In „Abläufe“ klären ».
+- **Placé sur l'objet** : 174 gestes sur 533 (le Kasten de la Schicht, ce Leistungsnachweis, la fiche de la personne). Les autres ouvrent le bon écran, avec la semaine quand il en a une, et la page dit le nom à y chercher : véhicules, matériel, carburant, logements, projets et finances n'ont pas d'adresse d'objet dans l'app.
+- **Sans geste** : une phrase (« Alles in Ordnung … », « Der Ablauf wartet auf … Dran ist … », « Eine Zusammenfassung … ») et un bouton « In der App ansehen ».
+- **Page** : `seite/gesten.js`, `seite/stil-gesten.css`, une ligne dans `reihenfolge.txt`, preuve `seite/pruefen-gesten.mjs` : 28/28 à 1440 et 390, dans la scène directe. 4 039 cartes de la page : aucun bouton mort, aucune carte muette. Au retour : même maison, même pièce, même objet.
+- Données de la page : `Z_gesten` va dans `d3.gesten`. Sans ce bloc, la page reste comme avant.
+
+**Pour C2-VITESSE (hôte)** : à la pose de l'iframe, `const aus = gestenAnschliessen({ rahmen: () => iframe.contentWindow })` (`direkt/gesten/anschluss.js`), et `aus()` au départ. Au Retour, rouvrir le Planspiel : la page retrouve sa place seule.
+**Pour C2-PS-INTERIEURS-3** : dans `form/haeuser.js`, trois lignes en plus ; `haeuser` livre aussi `DINGE` (objets de l'app derrière chaque objet de la page). D1 et KENN identiques à l'octet (464 521 caractères). DINGE reste dans l'app, ne pas l'envoyer à la page.
+**Pour C2-UEBERNEHMEN** : rien ne change chez vous. « In der App übernehmen » reste à `in-app.js`.
+**À relire** dans `tabelle.js` : K2, K3, K4, chacun ses lignes.
+
+Pas prouvé : l'app réelle qui reçoit le message dans un navigateur (l'hôte n'existe pas encore ; son côté est testé en Node). La vraie base non plus. La preuve de la page utilise l'exemplaire anonyme, avec des adresses faites par la table.
+
+---
+## Ligne 7
 
 **Remplace 82574d59e6b** : dans ce premier sha, GRAPH disait « nicht gelesen » pour Fahrzeuge, Unterkünfte et Material.
 

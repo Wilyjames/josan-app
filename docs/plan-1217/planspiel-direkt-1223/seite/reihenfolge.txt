@@ -46,6 +46,7 @@ teile/c4-fenster.js
 teile/c5-tour.js
 bezug.js
 dokumente.js
+gesten.js
 vergangen.js
 faktdaten.js
 teile/c6-legende.js
@@ -55,6 +56,7 @@ teile/d3-act.js
 wer.js
 teile/d4-eingabe.js
 uebergabe.js
+entschieden.js
 direkt-kern.js
 teile/e1-direkt.js
 ende.js
