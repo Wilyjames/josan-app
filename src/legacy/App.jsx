@@ -520,7 +520,7 @@ const SaatPanel=faul(()=>import("../modules/einsatzsteuerung/components/SaatPane
 const GeoLauf=faul(()=>import("../modules/einsatzsteuerung/components/GeoLauf.jsx"));   // LENTEUR 06.11 : écran à la demande, hors chemin critique
 // 08.10.2026 · Wortlaut 474 : au telephone en portrait, la grille d abord, les panneaux
 // de la Dispo apres elle, replies en une rangee de depliants.
-import { DispoFalte, DispoFalten } from "../modules/einsatzsteuerung/components/DispoFalten.jsx"; import { useZwillingBlase } from "../modules/einsatzsteuerung/zwillingBlase.js"; import { faltenOeffnenFuer } from "../lib/hotfixEntlasten1215.js"; // 06.11 hotfix (ordre de Proprietaire) : le Zwilling ne s'arrête que sur « Zwilling fertig »
+import { DispoFalte, DispoFalten } from "../modules/einsatzsteuerung/components/DispoFalten.jsx"; import { useZwillingBlase, zwillingBlaseNachruecken } from "../modules/einsatzsteuerung/zwillingBlase.js"; import { kastenMerken, zwillingZellen } from "../modules/einsatzsteuerung/zwillingAbschluss1223.js"; import { faltenOeffnenFuer } from "../lib/hotfixEntlasten1215.js"; // 06.11 hotfix (ordre de Proprietaire) : le Zwilling ne s'arrête que sur « Zwilling fertig »
 import { useTelefonHoch } from "../modules/einsatzsteuerung/useTelefonHoch.js";
 import { blockReihenfolge, bandInDerReihe, bandGefaltet } from "../lib/planung/dispoReihenfolge.js"; import { wochenIndex } from "../modules/schale/wochenziel.js"; import { startadressenMutation, startadressenAnzahl } from "../modules/schale/startadressen.js"; import ZeitumstellungHinweis from "../modules/schale/components/ZeitumstellungHinweis.jsx"; import { themenSatz, INVITE_AN_DISPOSITION, GESENDET_AN_STELLE, GESPEICHERT_OHNE_NETZ } from "../modules/schale/mitteilung-themen.js"; import { START_PLAN_FELD, startPlanMoeglich, startPlanGewaehlt, startWahlAnsicht, startWahlSetzen, startAnsichtMitWahl } from "../modules/schale/startWahl.js"; import { qcmP1SchirmAn } from "../modules/schale/qcmP1Schirm.js" ; import { planWirkungMerken } from "../lib/planung/planWirkung.js";   /* Z1 ligne 202 ⑤ (13.12) : « Wirkung dieser Änderung », clé zwilling:plan_wirkung_1213 (AUS : rien) */   /* QCM F15 + la clef UNIQUE de la part ecran du QCM P1, ETEINTE (T44 41 P47) — imports poses sur une ligne existante */ // SIM5 X18 puis X16 : les pieces de la coque, posees sur la meme ligne — ce fichier est cite par ligne par le LAUF 4, il ne gagne aucune ligne.
 import BaremEditor from "../modules/einsatzsteuerung/components/BaremEditor.jsx";
@@ -7107,7 +7107,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
   //  « une correction administrative sans impact n'annule pas la
   //  confirmation »).
   // ============================================================
-  const[zwillingBlase,setZwillingBlase]=useZwillingBlase(); // {tag,kaesten:[bi],d|null,seit,zahl} — 06.11, ordre de Proprietaire : hors du composant (zwillingBlase.js), elle survit à la sortie du Kasten
+  const[zwillingBlase,setZwillingBlase]=useZwillingBlase();useEffect(()=>{zwillingBlaseNachruecken(week);},[week]); // {tag,kaesten:[bi],d|null,seit,zahl} — 06.11, ordre de Proprietaire : hors du composant (zwillingBlase.js), elle survit à la sortie du Kasten
   const entferntNotifiziert=useRef(new Set()); // dédup notif « aus Schicht entfernt » (weekTag:bi:d:pi:maId)
   // ============================================================
   //  05.09.2026 · S77 — LE KASTEN QUE LA CASCADE N'AVAIT PAS ENCORE EMPORTÉ.
@@ -8877,7 +8877,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
     //  fertig » n'ecrira qu'aux personnes dont une case a change. Les avis
     //  des autres chantiers passent, intacts.
     const bl=zwillingBlase;const z=n&&n.ziel;
-    if(bl&&z&&n.typ!=="schicht_entfernt"&&n.typ!=="baustelle_storniert"&&z.weekTag===bl.tag&&bl.kaesten.includes(z.block)&&(bl.d==null||z.tag===bl.d)){   /* AUDIT3 A3-app-T3-03/T4-01 (13.11) : le RETRAIT et l'ANNULATION ne se retiennent pas — « Zwilling fertig » ne prévient que l'occupant actuel, le retiré n'aurait rien su */
+    if(bl&&z&&String(n.an||"").startsWith("ma:")&&n.typ!=="schicht_entfernt"&&n.typ!=="baustelle_storniert"&&z.weekTag===bl.tag&&bl.kaesten.includes(z.block)&&(bl.d==null||z.tag===bl.d)){   /* AUDIT3 A3-app-T3-03/T4-01 (13.11) : le RETRAIT et l'ANNULATION ne se retiennent pas — « Zwilling fertig » ne prévient que l'occupant actuel, le retiré n'aurait rien su */
       setZwillingBlase(s=>s?{...s,zahl:(s.zahl||0)+1}:s);
       return Promise.resolve(false);} /* 24.10, ordre de Proprietaire : TOUT commence par « Plan an alle senden » — une cloche de Schicht (zugewiesen/geaendert) vers un homme a qui la semaine A VENIR n'a pas ete envoyee ne part PAS (meme juge que le portail : schichtFreigegeben) ; la dette reste comptee par la ligne Plan senden, et l'envoi la solde. Pose sur une ligne existante : App.jsx est cite par numero de ligne. */ if((n&&(n.typ==="schicht_zuweisung"||n.typ==="schicht_aenderung"))&&z&&z.weekTag&&String(n.an||"").startsWith("ma:")){const w2=z.weekTag===(week&&week.tag)?week:((data&&data.weeks)||[]).find(x=>x&&x.tag===z.weekTag);const m2=(((data&&data.stammdaten&&data.stammdaten.mitarbeiter)||[]).find(x=>x&&x.id===String(n.an).slice(3)));if(w2&&m2&&!schichtFreigegeben({tag:w2.tag,monday:w2.monday,name:m2.name,maId:m2.id,waState})&&!wocheAnMaIdGesendet(waState,w2.tag,m2.id))return Promise.resolve(false);}
     return notificationsRepository.sende(n).then(()=>true,e=>{console.warn("[plan] notification",e);
@@ -8892,7 +8892,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
     (b.pers||[]).forEach((p,pi)=>{for(let t2=0;t2<7;t2++){if(d!=null&&t2!==d)continue;
       const pd=(p.perDay||[])[t2]||{};const eff=effektivePerson(pd,data.stammdaten);const D=(b.days||[])[t2]||{};
       if(!eff.name&&!clean(D.uhrzeit))continue;
-      foto[bi+"|"+pi+"|"+t2]={name:clean(eff.name)||"",maId:eff.maId||null,uhrzeit:clean(D.uhrzeit)||"",funktion:clean(pd.funktion)||""};}});});
+      foto[bi+"|"+pi+"|"+t2]={name:clean(eff.name)||"",maId:eff.maId||null,uhrzeit:clean(D.uhrzeit)||"",funktion:clean(pd.funktion)||"",ort:clean(b.titles&&b.titles[t2])||clean((b.titles||[]).find(Boolean))||"",tp:clean(D.tp)||""};}});});
     return foto;};
   //  « Zwilling fertig » : le diff decide, et lui seul. Ceux qui avaient deja
   //  bestaetigt et que la simulation n'a pas touches ne recoivent RIEN.
@@ -8906,12 +8906,12 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
       // (Die Entfernten bekommen ihren Rueckzug ueber setP -> meldeEntfernt.)
       const bst=clean(((week.blocks[bi]||{}).titles||[]).find(Boolean))||"—";
       const nm9=((data.stammdaten.mitarbeiter||[]).find(m=>m&&m.id===id)||{}).name; /* 07.11, Proprietaire : plan pas envoye => le Zwilling n'ecrit a personne (meme juge que melde : schichtFreigegeben) */ if(!nm9||(!schichtFreigegeben({tag:week.tag,monday:week.monday,name:nm9,maId:id,waState})&&!wocheAnMaIdGesendet(waState,week.tag,id)))return; betroffen.set(id,{baustelle:bst,block:bi,tag:t2});});
-    betroffen.forEach((ctx,id)=>{notificationsRepository.sende(
-      schichtAenderungNotif(id,ctx.baustelle,{wi,weekTag:week.tag,block:ctx.block,tag:ctx.tag}))
-      .catch(e=>console.warn("[plan] zwilling fertig",e));});
-    toast(betroffen.size
+    const zellen=zwillingZellen(bl.seit,jetzt),post=[];bl.kaesten.forEach(b9=>{for(let t9=0;t9<7;t9++)if(bl.d==null||bl.d===t9)aendNotifiziert.current.delete(`${week.tag}:${b9}:${t9}`);}); /* 23.12 : ce que le Zwilling a retenu ne compte pas comme « déjà dit » */
+    betroffen.forEach((ctx,id)=>{zellen.filter(z=>z.maId===id).forEach(z=>{const bz=(week.blocks[z.block]||{}).titles||[],ort9=clean(bz[z.tag])||ctx.baustelle,ziel9={wi,weekTag:week.tag,block:z.block,tag:z.tag},dd9=dayDate(week.monday,z.tag);post.push(notificationsRepository.sende(z.nurZeit?uhrzeitAenderungNotif(id,ort9,ziel9,z,{tagText:tt(DAYS[z.tag])+(dd9?" "+dateLabel(dd9):"")}):
+      schichtAenderungNotif(id,ort9,ziel9)).then(()=>null,e=>{console.warn("[plan] zwilling fertig",e);return id;}));});});
+    Promise.all(post).then(rs=>{const offen=new Set(rs.filter(Boolean)).size;if(offen){toast(tt("Zwilling fertig")+" — "+offen+" "+tt("Person(en) nicht erreicht: bitte selbst Bescheid geben"),"err");return;}toast(betroffen.size
       ?tt("Zwilling fertig")+" — "+betroffen.size+" "+tt("Person(en) benachrichtigt — nur was sich geändert hat")
-      :tt("Zwilling fertig")+" — "+tt("nichts geändert, niemand benachrichtigt"));};
+      :tt("Zwilling fertig")+" — "+tt("nichts geändert, niemand benachrichtigt"));});};
   //  16.10.2026, Proprietaire (« je ne vois pas tjrs mon bouton bien visible pour
   //  chaque baustellekasten pour simuler ») : LA porte du Zwilling, une seule,
   //  appelee par la grille, par l en-tete du Kasten ouvert et par chaque jour
@@ -8920,14 +8920,14 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
     // « fertig » : la bulle se ferme et le diff decide qui est prevenu.
     if(aktion==="fertig"){zwillingFertig();return;}
     if(zwillingBlase&&week&&zwillingBlase.tag===week.tag){
-      toast(tt("Zwilling läuft — erst fertig stellen"),"warn");return;}
+      toast(tt("Zwilling läuft — erst fertig stellen"),"warn");return;}const wo9=zwillingBlase&&(data.weeks||[]).find(x=>x&&x.tag===zwillingBlase.tag);if(wo9){toast(tt("Ein Zwilling läuft noch in der Woche")+" "+weekLabel(wo9)+" — "+tt("dort zuerst fertig stellen"),"warn");return;}
     // Le nom de la Baustelle voyage avec l ordre, pour la phrase du panneau.
     const name=clean(((week.blocks[bi]||{}).titles||[]).find(Boolean)||"");
     // La bulle s'arme sur le perimetre du brouillon : la LIGNE de la
     // Baustelle (Spuren comprises), ou la seule case du jour clique.
     const linie=zeilenBilden(week).find(L2=>L2.kaesten.some(k=>k.bi===bi));
     const kaesten=d!=null?[bi]:(linie?linie.kaesten.map(k=>k.bi):[bi]);
-    setZwillingBlase({tag:week.tag,kaesten,d:d==null?null:d,seit:zwillingFoto(kaesten,d==null?null:d),zahl:0});
+    setZwillingBlase({tag:week.tag,kaesten,d:d==null?null:d,seit:zwillingFoto(kaesten,d==null?null:d),zahl:0,kasten:kastenMerken(week,kaesten)});
     const tor=zwillingRef.current;
     if(tor)tor({bi,d:d==null?null:d,baustelle:name});
     try{const z=document.querySelector('[data-anker="planung.panel"]');if(z)z.scrollIntoView({behavior:"smooth",block:"start"});}catch(e){console.warn("[plan] zwilling",e);}
