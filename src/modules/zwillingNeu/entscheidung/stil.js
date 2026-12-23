@@ -33,6 +33,7 @@ export const ZNE_CSS = `
 .zne-werte{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:.125rem .75rem;font-size:var(--fs-sm);line-height:1.35}
 .zne-werte dt{color:var(--tx-muted)}
 .zne-werte dd[data-nicht]{color:var(--tx-muted);font-style:italic}
+.zne-werte dd[data-zu]{color:var(--st-warn);font-weight:650}
 .zne-werte small{display:block;font-size:inherit;color:var(--st-warn)}
 .zne-werte small[data-ruhig]{color:var(--tx-muted)}
 .zne-knopf{display:inline-flex;align-items:center;justify-content:center;min-height:2.75rem;padding:.5rem 1rem;border:1px solid var(--linie-stark,var(--linie));border-radius:.75rem;background:var(--flaeche);color:var(--tinte);font:inherit;font-weight:650;line-height:1.2;text-align:center;cursor:pointer}

@@ -8,7 +8,7 @@
 // ============================================================
 import { ort, PROFILE } from "../../planspielFassung/geste/vertrag.js";
 import { berlin } from "../../planspielFassung/direkt/kontext.js";
-import { fkt, satz, fristWort, griffWort, gruppeVon, klar, schichtenVon, wegTitel } from "./worte.js";
+import { fkt, satz, fristWort, griffWort, gruppeVon, klar, mittelVon, schichtenVon, wegTitel } from "./worte.js";
 
 export const NICHT = "nicht gelesen";
 const L = (x) => (Array.isArray(x) ? x : []), txt = (x) => (x == null ? "" : String(x)).trim(), eins = (l) => [...new Set(l.filter(Boolean))];
@@ -97,7 +97,7 @@ export function entscheidungAus(f, { jetzt, profil = null, liegtBei = null, kost
   const wer = txt(liegtBei && liegtBei.profil) || txt(f.zustaendig), fuer = txt(liegtBei && liegtBei.fuer), folgen = L(f.folgen).map((x) => ({ text: fkt(x.was), stunden: x.stunden ?? null, zustand: txt(x.zustand) })).filter((x) => x.text);
   const bisMin = f.fristMin ?? null, ohne = f.ohneOption, tag = (/^\d\d\.\d\d\.\d{4}/.exec(txt(f.frist)) || [])[0];   // le jour est déjà dit par l'échéance : pas une seconde fois dans le titre
   const vorbei = bisMin != null && bisMin <= jetzt, sch = schichtenVon(f, { min: jetzt, minuteVon }), k = klar(f, sch, { min: jetzt, heute }), alt = fkt(f.titel);
-  return { id: txt(f.id), sorte: txt(f.sorte), titel: k.titel || (tag ? alt.replace(` am ${tag}`, "") : alt), was: k.was || satz(f.was), warum: satz(f.ursache), gruppe: gruppeVon(f, sch), beginn: sch.length ? sch[0].von : null, bisWort: heute && fristWort(f.fristIso, { heute, vorbei }) || (txt(f.frist) ? `${vorbei ? "überfällig seit" : "bis"} ${txt(f.frist)}` : "ohne Frist"), wo: txt(f.baustelle), bis: txt(f.frist), bisIso: txt(f.fristIso), bisMin, vorbei, dringend: bisMin != null && bisMin - jetzt < TAG,
+  return { id: txt(f.id), sorte: txt(f.sorte), titel: k.titel || (tag ? alt.replace(` am ${tag}`, "") : alt), was: k.was || satz(f.was), warum: satz(f.ursache), mittel: mittelVon(f), gruppe: gruppeVon(f, sch), beginn: sch.length ? sch[0].von : null, bisWort: heute && fristWort(f.fristIso, { heute, vorbei }) || (txt(f.frist) ? `${vorbei ? "überfällig seit" : "bis"} ${txt(f.frist)}` : "ohne Frist"), wo: txt(f.baustelle), bis: txt(f.frist), bisIso: txt(f.fristIso), bisMin, vorbei, dringend: bisMin != null && bisMin - jetzt < TAG,
     stunden: f.stunden ?? null, profil: wer, profilName: `${PROFIL_NAME[wer] || NICHT}${fuer ? ` (vertritt ${PROFIL_NAME[fuer] || fuer})` : ""}`, meine: !!profil && wer === profil, folgen, folge: folgen.find((x) => SCHLIMM.has(x.zustand)) || folgen[0] || null,
     faelltAus: L(f.rechnung && f.rechnung.ev).filter((x) => x.art === "ausfall" && f.person && String(x.personId) === String(f.personId)).map((x) => ({ name: txt(f.person), id: txt(x.personId), von: x.von, bis: x.bis })),
     wege: wege.sort((a, b) => (b.gerettet ?? -1) - (a.gerettet ?? -1) || a.nr - b.nr), raus, ohneWeg: wege.length ? null : { text: ohne && ohne.text === NICHT ? "Die Wege sind nicht gelesen." : "Die App findet keinen möglichen Weg.", gruende: eins([...L(Array.isArray(ohne) ? ohne : ohne && ohne.gruende).map(fkt), ...raus.map((r) => `${r.titel}: ${r.grund}`)]) },

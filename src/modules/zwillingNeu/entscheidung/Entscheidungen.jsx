@@ -10,7 +10,7 @@ import { fkt } from "./worte.js";
 
 const L = (x) => (Array.isArray(x) ? x : []);
 const Knopf = ({ art = "sek", children, onClick, ...rest }) => <button type="button" className="zne-knopf" data-art={art} {...rest} onClick={onClick}>{children}</button>;
-const Wert = ({ name, wert, klein = "", ruhig = false }) => (wert ? <><dt>{tt(name)}</dt><dd data-nicht={wert === NICHT ? "" : undefined}>{wert === NICHT ? tt(NICHT) : wert}{klein ? <small data-ruhig={ruhig ? "" : undefined}>{klein}</small> : null}</dd></> : null);
+const Wert = ({ name, wert, klein = "", ruhig = false, zu = false }) => (wert ? <><dt>{tt(name)}</dt><dd data-nicht={wert === NICHT ? "" : undefined} data-zu={zu ? "" : undefined}>{wert === NICHT ? tt(NICHT) : wert}{klein ? <small data-ruhig={ruhig ? "" : undefined}>{klein}</small> : null}</dd></> : null);
 
 function Weg({ w, erst, onNehmen, gesagt = "" }) {
   const offen = w.personen.filter((p) => !p.sicher).flatMap((p) => (p.offen.length ? p.offen : ["Zusage"]));
@@ -49,6 +49,7 @@ export function Fall({ e, auf, onAuf, onNehmen, onZiel }) {
             <p>{tt("Das hilft jetzt")}: {e.ziele.length ? tt("selbst weitermachen, oder klären mit") : tt("klären mit")} {tt(e.profilName)}.</p></div>}
           {erst ? null : knoepfe}
           {andere.length ? <details className="zne-mehr" data-anker="zne.andere"><summary>{tt("Andere Wege")} ({andere.length})</summary>{andere.map((w) => <Weg key={w.nr} w={w} onNehmen={onNehmen(e, w)} gesagt={hand} />)}</details> : null}
+          {e.mittel.length ? <div data-anker="zne.mittel"><p className="zne-satz"><b>{tt("Stand dieser Schicht")}</b></p><dl className="zne-werte">{e.mittel.map((m) => <Wert key={m.name} name={m.name} wert={m.text} zu={m.zu} />)}</dl></div> : null}
           {e.folge ? <p className="zne-satz"><b>{tt("Wenn nichts passiert")}:</b> {e.folge.text}{e.stunden != null ? ` · ${std(e.stunden)}` : ""}</p> : null}
           {e.warum || e.folgen.length > 1 || (erst && e.raus.length) ? (
             <details className="zne-mehr"><summary>{tt("Ursache und Folgen")}</summary>
