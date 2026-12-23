@@ -11,14 +11,14 @@ import { budgetMit, leistungVon } from "./leistung.js";
 
 const CSS = `
 .we.we .wk-l{margin:0;padding:0;list-style:none;display:grid}
-.we.we .wk-l li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.125rem .75rem;padding:.5rem 0;border-top:1px solid var(--linie);font-size:.8125rem;line-height:1.4}
+.we.we .wk-l li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.125rem .75rem;padding:.5rem 0;border-top:1px solid var(--linie);font-size:var(--fs-sm,.8125rem);line-height:1.4}
 .we.we .wk-l li:first-child{border-top:0}.we.we .wk-l span{min-width:0;overflow-wrap:anywhere}
-.we.we .wk-l small{grid-column:1/-1;font-size:.75rem;color:var(--tx-muted)}
+.we.we .wk-l small{grid-column:1/-1;font-size:var(--fs-xs,.75rem);color:var(--tx-muted)}
 .we.we .wk-l strong{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
 .we.we .wk-l [data-fehlt] strong{color:var(--st-gefahr);font-weight:600}
-.we.we .wk-l .wk-s{border-top:.125rem solid var(--tinte);font-weight:700;font-size:.875rem}
-.we.we .wk-a{display:grid;gap:.25rem;font-size:.8125rem}
-.we.we .wk-a input{min-height:2.75rem;max-width:12rem;padding:.375rem .625rem;border:1px solid var(--linie);border-radius:.625rem;background:var(--flaeche);color:var(--tinte);font-size:1rem}
+.we.we .wk-l .wk-s{border-top:.125rem solid var(--tinte);font-weight:700;font-size:var(--fs-md,.875rem)}
+.we.we .wk-a{display:grid;gap:.25rem;font-size:var(--fs-sm,.8125rem)}
+.we.we .wk-a input{min-height:2.75rem;max-width:12rem;padding:.375rem .625rem;border:1px solid var(--linie);border-radius:.625rem;background:var(--flaeche);color:var(--tinte);font-size:var(--fs-xl,1rem)}
 `;
 export const KostenZeile = ({ k }) => { const w = kostenWort(k); return <span className="wo-w" data-wk-kosten={w.stand} {...(w.stand === "voll" ? {} : { "data-schlecht": "" })}><strong>{w.zahl}</strong>{w.text}</span>; };
 
