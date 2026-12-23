@@ -5,7 +5,7 @@
 //  undefined = on lit encore, null = nicht gelesen (`weil` dit pourquoi). `getan` = { zeilen, andere, mehr } ; andere null = le serveur ne range
 //  pas encore par personne : ce sont les ordres de tout le bureau, et l'écran le dit.
 // ============================================================
-import { useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { Zn, ZnTitel, ZnAbschnitt, ZnKnopf, ZnGruppe, ZnUngelesen, ZnEintrag, ZnNeue, ZnZeit } from "../kern/Karten.jsx";
 import Auftraege from "./Auftraege.jsx";
@@ -13,6 +13,7 @@ import Unklar from "./Unklar.jsx";
 import { Antwort, hier, Hinweis, Laedt, mitAntwort, Reihe, wo } from "./Reihe.jsx";
 import { zahl } from "./auftraege.js";
 import { flaecheVon, hoeheSetzen, obenDanach } from "./rollen.js";
+import { gemerkt, merken, vergessen, zurKarte } from "./rueckkehr.js";
 import { lageVon, passtZu, SUCHE_AB } from "./lage.js";
 import "./mein.css";
 
@@ -67,7 +68,10 @@ function Alle({ lage, karten, stufe, oeffnen, meldung, zu }) {
 const Lohn = ({ lohn, hin }) => (lohn ? <ZnAbschnitt data-anker="zn.lohn" titel={tt("Lohn")}><ul className="zn-reihen"><Reihe data-lohn={lohn.punkte ?? "ungeprueft"} was={tt(lohn.was)} unter={tt(lohn.unter)} knopf={lohn.ziel ? <ZnKnopf onClick={() => hin(lohn.ziel)}>{tt(lohn.geste)}</ZnKnopf> : null} /></ul></ZnAbschnitt> : null);
 
 export default function MeinZwillingNeu({ liste, von = null, vorschlaege, getan, weil = null, jeProfil = false, leitung = false, onZiel, onRueck, onEiner, onAlle, gruppeLaden, laeuft = false, meldung = null, ablauf = null, dossier = null, entscheidungen = null, unklar = undefined, onKlaeren = null, weiteres = null, heute = null, lohn = null }) {
-  const wurzel = useRef(null), zurueck = useRef(null), hin = (...a) => obenDanach(wurzel.current, () => onZiel(...a));   // un autre écran s'ouvre par le haut
+  const wurzel = useRef(null), zurueck = useRef(null), [kam] = useState(gemerkt), [alle, setAlle] = useState(!!(kam && kam.alle)), [stufe, setStufe] = useState((kam && kam.stufe) || null);
+  // un autre écran s'ouvre par le haut ; « Zurück » revient à la carte touchée (rueckkehr.js) ; refusé : rien n'est noté
+  const hin = (z, x, ort) => { merken({ id: x && (x.id || x.regel), ids: x && x.id ? L(x.ids).slice(0, 8) : [], alle, stufe }); const grund = obenDanach(wurzel.current, () => onZiel(z, x, ort)); if (grund) vergessen(); return grund; };
+  useEffect(() => { if (!kam) return undefined; vergessen(); return zurKarte(wurzel.current, kam); }, [kam]);
   const [einzeln, setEinzeln] = useState(null), [entAuf, setEntAuf] = useState(false);
   // une étape d'un Ablauf s'ouvre ici même, dans son Ablauf ; tout le reste à son endroit dans l'app
   const hinein = (art, id) => { const f = flaecheVon(wurzel.current); zurueck.current = f ? f.scrollTop : 0; setEinzeln({ art, id }); };
@@ -79,7 +83,7 @@ export default function MeinZwillingNeu({ liste, von = null, vorschlaege, getan,
   };
   // le détail prend la place de l'écran, depuis le haut ; « Zurück » ramène à la carte d'où l'on vient
   useLayoutEffect(() => { if (zurueck.current === null) return; hoeheSetzen(flaecheVon(wurzel.current), einzeln ? 0 : zurueck.current); if (!einzeln) zurueck.current = null; }, [einzeln]);
-  const [alle, setAlle] = useState(false), [stufe, setStufe] = useState(null), [mehrOffen, setMehrOffen] = useState(false);
+  const [mehrOffen, setMehrOffen] = useState(false);
   // `karten` : la même liste, ce qui est à un autre et se répète en une ligne ; `vorlaeufig` sans carte : le premier calcul court, rien n'est encore sûr
   const eintraege = L(liste && liste.eintraege), karten = (liste && liste.karten) || eintraege, vorn = L(liste && liste.vorn), danach = L(liste && liste.danach), nicht = L(liste && liste.nichtGelesen), laedt = L(liste && liste.laedt), eilig = L(liste && liste.andere), zeig = alle && !heute ? karten : vorn, wartet = !!liste && !zeig.length && eintraege.length > 0, ganz = !wartet && !laedt.length && !(liste && liste.vorlaeufig),   // `ganz` : tout est arrivé ; avant, un total bougerait sous les yeux (7, puis 103) : pas de total
     // la phrase et ses nombres seulement quand tout est arrivé ; `heute` : le jour de Berlin, donné par le branchement
