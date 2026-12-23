@@ -41,9 +41,10 @@ describe("im Worker", () => {
 
 describe("arbeiter.js schickt sie", () => {
   const lauf = async (rechte) => { const post = []; const w = arbeiterNeu({ profil: "qm", sitzung: async () => null, leihe: () => ({ abfragen: [], speicher: {} }), rechte, neu: () => ({ postMessage: (x) => post.push(x), terminate() {} }) }); await new Promise((r) => setTimeout(r)); const l = w.lauf({ fertig() {} }); return { post, l, w }; };
-  it("beim Start ; beim « los » nur, wenn sie neu ist", async () => {
+  it("beim Start ; beim ersten « los » nur, wenn sie neu ist ; danach nie mehr (der Worker hört selbst)", async () => {
     let t = T("a"); const { post, l, w } = await lauf(() => t); expect(post[0].geliehen).toEqual({ abfragen: [], speicher: {}, rechte: T("a") });
-    await l.start(); expect(post.find((x) => x.art === "los").rechte).toBeNull(); t = T("b"); await l.start(); expect(post.filter((x) => x.art === "los")[1].rechte).toEqual(T("b")); w.weg();
+    t = T("b"); await l.start(); t = T("c"); await l.start(); expect(post.filter((x) => x.art === "los").map((x) => x.rechte)).toEqual([T("b"), undefined]); w.weg();
+    const z = await lauf(() => t); await z.l.start(); expect(z.post.find((x) => x.art === "los").rechte).toBeUndefined(); z.w.weg();
   });
   it("Schlüssel aus : dieselbe Leihe wie bisher", async () => { const { post, w } = await lauf(() => null); expect(post[0].geliehen).toEqual({ abfragen: [], speicher: {} }); w.weg(); });
 });

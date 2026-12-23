@@ -12,8 +12,8 @@ export function arbeiterNeu({ profil, sitzung, aufSitzung = () => () => {}, kart
   const schick = (x) => { if (W) W.postMessage(x); }, geliehen = () => { try { return leihe(); } catch (e) { console.error(e); return null; } };
   // was die Seite eben gelesen hat (oeffnungsFenster.js) : er liest es nicht noch einmal
   const eben = () => { try { return vorrat() || null; } catch (e) { console.error(e); return null; } };
-  // SRV2 : die Rechte-Tabelle der Seite ; beim « los » nur, wenn sie sich seit dem Start geändert hat (bis dahin hört der Worker noch nicht)
-  let verliehen = null; const rechteNeu = () => { let r = null; try { r = rechte() || null; } catch (e) { console.error(e); } if (!r || r.zeilen === verliehen) return null; verliehen = r.zeilen; return r; };
+  // SRV2 : die Rechte-Tabelle der Seite ; beim ersten « los » nur, wenn sie sich seit dem Start geändert hat. Danach hört der Worker selbst und liest neu : nie mehr verleihen, sie könnte älter sein als seine
+  let verliehen = null, hoertSelbst = false; const rechteNeu = () => { let r = null; try { r = rechte() || null; } catch (e) { console.error(e); } if (!r || r.zeilen === verliehen) return null; verliehen = r.zeilen; return r; };
   const karteNeu = () => { const k = karte() || {}, t = JSON.stringify(k); if (t === karteText) return null; karteText = t; return k; };
   const weg = () => { clearTimeout(frist); if (ab) ab(); ab = null; hoerer = null; if (W) { W.onmessage = W.onerror = W.onmessageerror = null; W.terminate(); W = null; } sagen(null); };
   const nein = (grund) => { if (da) { console.error(`[zwilling-neu] Worker: ${grund}`); return; } console.warn(`[zwilling-neu] Worker geht nicht, gerechnet wird in der Seite: ${String(grund).slice(0, 300)}`); weg(); };
@@ -39,5 +39,5 @@ export function arbeiterNeu({ profil, sitzung, aufSitzung = () => () => {}, kart
     ab = aufSitzung((n) => schick({ art: "sitzung", sitzung: ohneErneuern(n) }));
   })();
   return { bereit, weg, /** le même Worker pour un calcul de plus (entscheidung/arbeiter.js) : ses messages portent un numéro à eux. */ nebenan: { schicken(x) { auffrischen(); schick(x); }, hoeren(f) { neben.add(f); return () => neben.delete(f); } },
-    lauf({ fertig, stueck = null }) { hoerer = { fertig, stueck }; return { async start(schon = false) { auffrischen(); schick({ art: "los", schon, vorrat: eben(), rechte: rechteNeu() }); }, geaendert(t) { auffrischen(); schick({ art: "geaendert", tabellen: [...t] }); }, halt: weg }; } };
+    lauf({ fertig, stueck = null }) { hoerer = { fertig, stueck }; return { async start(schon = false) { auffrischen(); const r = hoertSelbst ? null : rechteNeu(); hoertSelbst = true; schick({ art: "los", schon, vorrat: eben(), ...(r ? { rechte: r } : {}) }); }, geaendert(t) { auffrischen(); schick({ art: "geaendert", tabellen: [...t] }); }, halt: weg }; } };
 }
