@@ -1,0 +1,3 @@
+EN COURS · ligne 46, le chemin de chaque métier (1440 et 390) · c4/direkt-abnahme3-1223
+
+**Pour toutes les fenêtres qui montent la page de `seite/` avec `muster/` :** elle s'arrête à « Die Stadt wird aufgebaut … » (`Cannot read properties of undefined (reading 'liste')`, echt.js, `const PROFIL`). `muster/d3` ne contient pas `Z_profil`. Remède d'essai : `{"liste":[["gf","<Fall>"],…]}`, chaque profil avec le premier Fall dont `p` contient son code. `Z_zeit`, nommé dans le contrat, manque aussi, mais la page démarre sans lui. Les pièces d'habillage (stadt.json, stadt.webp, logo-gold.png, police, module.json) sont dans `maquette-1222/echt/`.
