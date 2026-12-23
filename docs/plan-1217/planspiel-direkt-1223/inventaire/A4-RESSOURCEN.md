@@ -6,7 +6,7 @@ Mesures : app montée sur le banc `planspiel-abnahme-1222` (monde inventé, clé
 
 | # | Défaut | Preuve avant | Correction | Preuve après | État |
 |---|---|---|---|---|---|
-| 1 | Kaution : « 1.250 » tapé devient 1,25 € | Vraie saisie : « Eingezahlt · 1,25 € », `a4/kaution-1250-vorher.jpg` | Faite par **P1-PROJEKTE** (0fe716b8cd8), pas refaite ici | **Pas rejoué à l'écran** : à voir sur la tête réunie | FAIT (P1) |
+| 1 | Kaution : « 1.250 » tapé devient 1,25 € | Vraie saisie : « Eingezahlt · 1,25 € », `a4/kaution-1250-vorher.jpg` | Faite par **P1-PROJEKTE** (0fe716b8cd8), pas refaite ici | Rejoué sur la tête réunie : 1.250,00 €, `a4/kaution-1250-nachher.jpg` | FAIT (P1) |
 | 2 | Material-QR : « Keine Rückgabe überfällig », et plus bas « Überfällig 1 » | `a4/mat-qr-vorher-*.jpg` | « 1 überfällige Rückgabe ist gemeldet und wartet auf die Prüfung » | `a4/mat-qr-nachher-*.jpg` | FAIT |
 | 3 | Le point de cette ligne reste vert | Vu | Point orange | `a4/mat-qr-nachher-1440.jpg` (l'image à 390 montre encore le point vert, prise avant) | FAIT |
 | 4 | Pendant le chargement, un panneau pouvait déjà dire « rien à signaler » (Material, Fuhrpark, Unterkunft, Fahrgemeinschaft, Kraftstoff) | Vu pour Material ; lu dans le code pour les autres | Le panneau attend que ses données soient lues | Test pour Material et Fuhrpark ; vu à l'écran pour Fahrgemeinschaft (vide, puis la phrase à 1,4 s) | FAIT |
@@ -89,23 +89,30 @@ Panne simulée sur le banc : caches vidés, le serveur répond 500 sur la seule 
 
 **Essayé et juste (lot 4) :** article à 1.250 pièces et 1.250,50 € ; perte de 99 refusée, de 1 enregistrée (10 → 9) ; Zahlung 0,40 et 1.250 ; einquartieren (lit déjà pris : averti, maison pleine et nom vide : refusés) ; Übergabe-Protokoll signé en entier, 50.120 km lus 50120.
 
-**À trancher :**
-- Allumer `ressourcen:zuweisen_ab_heute_1223` (n° 18 et 38) ?
-- Unterkunft : le bloc « Neue Anfragen von Mitarbeitern (32) » compte des besoins du plan ; aucun Mitarbeiter n'a demandé. Le même titre sert dans d'autres modules et une image de base le fige : je ne l'ai pas changé. Proposition : « Eingeplant, noch ohne Unterkunft ».
-- Fahrgemeinschaft : « durchgeführt » est permis à midi pour un trajet de 22 h le même jour. La règle écrite dit « le jour même ». L'heure doit-elle compter ?
+**Cloche : une alerte kritisch n'est plus cachée** (confié par COORD4, branche `c4/a4-glocke-kritisch-1223` @ 86deff3feb5, sur h96i 7bed6130f5b, sans clé)
 
-**Base inventée :** ses trajets portent le statut « bestaetigt », l'app écrit « Bestätigt ». Tant que ce n'est pas corrigé, leurs boutons et la Statistik restent vides dans les essais. Corrigé dans mon banc seulement (à celui qui tient `planspiel-abnahme-1222`).
+| Avant | Maintenant | Preuve |
+|---|---|---|
+| Les cloches non lues du même signal et du même jour devenaient une ligne, la première arrivée, sans le dire. Deux TÜV kritisch : un seul visible. L'Absperrbake à 0 : nulle part | kritisch garde sa ligne. Les autres font une ligne, la plus urgente en tête, « und N weitere », qui s'ouvre | `a4/gl-fuhrpark-*.jpg`, `a4/gl-material-*.jpg` ; banc rouge 5 sur 5, puis vert |
+| Lire la ligne marquait lues celles que personne n'avait vues | Lire une cloche ne marque qu'elle | Relu dans la base après un clic |
+
+**Trois décisions de COORD4, faites** (branche `c4/app-a4-ressourcen-1223` @ 829d873f873, réunie avec `c4/app-entiere-tete-1223` @ 6e4abeff5d9)
+
+| Décision | Fait | Preuve |
+|---|---|---|
+| Unterkunft le même jour, avec choix de la date (clé `ressourcen:zuweisen_ab_heute_1223`) | Champ « Einzug am » : aujourd'hui proposé, se change dans la semaine du plan. Qui n'a plus de Schicht ce jour-là n'est pas inscrit, son nom est dit | 25.12. choisi, 25.12. relu dans la base ; `a4/uk-einzug-*.jpg` |
+| « Eingeplant, noch ohne Unterkunft » | Titre changé, et la phrase quand il n'y a personne | À l'écran : (32) |
+| « durchgeführt » seulement après le départ | À 14:30, le trajet de 22:00 est gris : « Abfahrt ist heute um 22:00 Uhr — erst danach … ». La porte refuse aussi | À l'écran, et test |
+
+**Kaution rejouée sur la tête réunie :** « 1.250 » tapé, 1.250,00 € affiché, 1250 dans la base : `a4/kaution-1250-nachher.jpg`.
+
+**Base inventée :** corrigé dans `scripts/planspiel-abnahme-1222/woche.mjs` : les trajets portent maintenant « Bestätigt », comme dans l'app ; ceux des jours passés sont « durchgeführt ». Leurs boutons et la Statistik ne sont plus vides.
 
 **Chaîne entière du Kraftstoff jouée, base relue à chaque pas :** le Mitarbeiter demande ; 50,50 € accordés avec un motif ; il envoie le Beleg (45,50 €, « 50.120 » lu 50 120 km) ; Kraftstoff ouvre le Beleg, corrige à 44,25 €, ferme. Compte : −6,25 €. Juste. Rückgabe du Mitarbeiter avec photo : envoyée, 4 pièces en Prüfung.
 
 **« 1.250 » ailleurs, vraies saisies relues dans la base :** Kfz-Kosten 1250, Mietmaterial 1250 : justes. Bußgeld et Kraftstoff (Beleg korrigieren, Teilbelege, Meine Anfragen) passent par le même champ (`ZahlFeld`) que les Kfz-Kosten ; **pas rejoués un par un**. Mettre `zahlAusDe` derrière ce champ serait une erreur : il rend déjà 1.125 pour 1,125.
 
 **Pas un défaut, vérifié :** `zahl()` du Fuhrpark lirait « 12.500 » comme 12,5, mais ses neuf champs passent tous par `ZahlFeld`. `geldZahl()` de l'Unterkunft compare des montants déjà enregistrés.
-
-**URGENT, pour d'autres (A5 ou signaux), pas corrigé : la cloche cache des alertes kritisch.**
-- Vu avec les clés de la production. Fuhrpark : en base, « TÜV ist ABGELAUFEN » (XX-UE 101) et « TÜV läuft JETZT ab » (XX-UE 102), les deux kritisch ; à l'écran, la première seulement. Material : trois articles sous le minimum ; à l'écran, un seul, et pas l'Absperrbake à 0, qui est kritisch.
-- Cause : `src/modules/signale1216/anbindung.js`, `glockeMitKanal`, canal « digest », clé `concept:signale_v2_1216`. Les cloches non lues du même type et du même jour deviennent une ligne, la première arrivée ; le nombre (`signalAnzahl`) n'est lu par aucun écran. Lire cette ligne marque aussi les autres comme lues.
-- Proposition : kritisch jamais replié, la plus urgente en tête, « und N weitere » écrit.
 
 **Pour d'autres :**
 - 403 sur `planbar_medizinisch` pour Fuhrpark, Fahrgemeinschaft et Material (SRV1).
@@ -116,3 +123,118 @@ Panne simulée sur le banc : caches vidés, le serveur répond 500 sur la seule 
 **Essayé et juste :** Kraftstoff, « Annehmen » et « Ablehnen » : motif obligatoire, puis une question qui répète la personne et les montants ; 1.250,00 € relus dans la base. Mietmaterial et « Als Vertrag übernehmen » : enregistrés. Unterkunft, Bedarf, « zuweisen » : enregistré, et une maison pleine est annoncée (« 3 Köpfe auf 2 Betten »).
 
 **Pas encore regardé :** les cloches des autres profils, les sous-pages chez Teamleiter, Einsatzleiter et Geschäftsführung, les profils Verwaltung, Lohn, QM et Projektmanager, la vitesse sur un vrai téléphone, et deux phrases de l'Unterkunft à revoir : « auszieht heute » (mauvais allemand, cité par beaucoup de tests) et « 5 Tage in Folge täglich hin und zurück » pour quelqu'un qui a un lit cette semaine-là.
+
+## Lot 5 · INFO-STANDARD sur les cinq modules (ordre du Chef, 14:05)
+Branche `c4/app-a4-ressourcen-1223` @ 6f5f9925472. Clé neuve, **éteinte** : `ressourcen:info_1223` (fiche `docs/schalter/ressourcen-info-1223.md`). Éteinte : comme avant. Aucune migration, rien n'est écrit en plus.
+
+Une cause = une ligne. La ligne dit quoi, quand, ce que ça coûte, et porte un bouton. « Alles dazu » donne les sept réponses.
+
+**Même base inventée, clé éteinte puis allumée**
+
+| Écran | Avant | Maintenant |
+|---|---|---|
+| Fuhrpark, titre | « 3 Fahrer brauchen eine Entscheidung vor der Schicht (22 Fahrtage) » | « 22 von 60 Fahrtagen der nächsten 8 Wochen sind nicht gesichert, der erste heute » |
+| Fuhrpark, liste | 6 lignes, dont 3 pour la même voiture sans TÜV | 3 lignes, une par cause |
+| Fuhrpark, une ligne | « Linus Tannreich · XX-UE 101 · TÜV abgelaufen → Vorschlag: XX-UE 107 » | « XX-UE 101 · TÜV abgelaufen · seit 17.12. — Linus Tannreich: 13 Fahrtage vom 23.12. bis 08.01. ohne zulässiges Fahrzeug » + bouton « XX-UE 107 für Linus Tannreich, 23.12.–25.12. » |
+| Material | « Handlampe · 1 von mindestens 6 · 5 Stück fehlen zum Mindestbestand » | « Handlampe · 1 da, Mindestbestand 6 — Für Probeheim Strecke fehlen 3 Stück ab 24.12. », en premier parce que c'est demain |
+| Unterkunft | 7 lignes, une par personne, « Bett bezahlt und leer: 2 Nächte ab 26.12. » | 3 lignes, une par maison, avec les noms et le prix estimé |
+| Fahrgemeinschaft | « Problem gemeldet, noch nicht geklärt » (l'app savait pourquoi) | « TÜV abgelaufen … — 3 Personen haben am 23.12. keine sichere Fahrt » + « Fall öffnen und klären » |
+| Kraftstoff, Belege manquants | seulement la bande « 2 Tankbelege FEHLEN » et les noms | une ligne en plus : « 2 Tankbelege fehlen · seit 6 Tagen (17.12.) — 2,00 € Tankgeld ohne Nachweis für die Buchhaltung » |
+| Kraftstoff, demandes sans trajet calculé | « Abweichung nicht gemessen », sans dire qui ni pourquoi | « Enno Sandmark, Linus Tannreich · 2 Anfragen ohne Vergleich mit dem Plan — 2 Personen warten auf das Tankgeld », avec la raison |
+| Kraftstoff, premier écran | les 2 demandes en double ; la première à traiter sous le bord | « Neu von Mitarbeitern » commence replié s'il n'y a que ces demandes ; un nouveau Beleg le laisse ouvert |
+
+**Les sept réponses, comptées à la lecture** (mon jugement, dix lignes)
+
+| Lignes | Avant : fermée / ouverte | Maintenant : fermée / ouverte |
+|---|---|---|
+| Fuhrpark (3) | 4 / 4 | 5 / 7 |
+| Material (2) | 1 / 2 | 5 / 7 |
+| Unterkunft (3) | 3 / 4 | 5 / 7 |
+| Fahrgemeinschaft (1) | 2 / 3 | 6 / 7 |
+| Kraftstoff (1) | pas de ligne dans le panneau | 4 / 7 |
+
+- **Nombre = sa liste** : les nombres du Fuhrpark, de Material, de l'Unterkunft et de la Fahrgemeinschaft s'ouvrent sur leurs noms ; égalité contrôlée par test, et à l'écran pour un nombre du Fuhrpark (2 = 2). Les trois nombres du Kraftstoff ne sont pas cliquables.
+- **Clics** : donner une autre voiture, un bouton par cause au lieu d'un seul pour tout l'écran ; ouvrir le cas Fahrgemeinschaft, 1 clic au lieu de chercher l'onglet « Probleme ».
+- **Bouton essayé** : « XX-UE 107 für Arvid Brachfeld, 31.12. » n'inscrit que le 31.12. et les jours non assurés passent de 22 à 21. Avant, il prenait toute la semaine, même les jours où sa voiture était en règle.
+- **Vitesse** : réouvrir un écran prend 0,31 à 0,34 s avec et sans la clé, sur le banc.
+- **390** : rien ne dépasse. Images `a4/info-*`.
+
+**Défauts corrigés au passage, sans clé**
+
+| Avant | Maintenant |
+|---|---|
+| « Tatsächlicher Verbrauch » parlait de litres « getankt ». L'app ne les connaît pas : elle divise le montant par le prix réglé | « Liter: geschätzt, Belegbetrag geteilt durch den eingestellten Literpreis », le prix affiché, « ≈ » devant le chiffre, et la période (premier et dernier Beleg). **Vu en test seulement** : la base inventée n'a pas deux pleins pour une voiture |
+| « GEMELDETE PROBLEME (0 offen) » et « VORSCHLÄGE (0) » au-dessus de « konnte nicht geladen werden » | « nicht gelesen » |
+| « ↩ auszieht heute » | « ↩ zieht heute aus » |
+
+**Fichiers hôtes :** `KraftstoffLeitstand.jsx`, `UnterkunftBereich.jsx` et `FahrgemeinschaftBereich.jsx` ne changent pas ; les panneaux prennent les Verträge et les Probleme déjà lus par l'écran, sans lecture de plus.
+
+**Reste :** deux répétitions, parce que ces fichiers sont épinglés : la bande rouge du Kraftstoff au-dessus de la nouvelle ligne, et le manque de matériel dit aussi dans l'alerte Engpass et dans « Bestand ». L'app ne sait pas si du matériel est déjà commandé (aucun écran pour l'écrire).
+
+## Lot 6 · les listes (suite d'INFO-STANDARD)
+Même branche @ 48f0c874c89, même clé `ressourcen:info_1223`, éteinte.
+
+| Écran | Avant | Maintenant |
+|---|---|---|
+| Fahrzeugliste, chaque carte (clé) | ni km-Stand ni défauts | « Übergabe am 13.11.2026 · 48.200 km · Tank 1/2 · Mängel: Kratzer … », ou « Noch kein Übergabe-Protokoll: km-Stand und Mängel nicht bekannt » |
+| « Eingeplant, noch ohne Unterkunft » (clé) | « (32) » : une ligne par personne et par semaine | « (13 Personen) », la première nuit d'abord, « bis 08.01. · KW 52, 53, 1 ». Image `a4/info-ohne-unterkunft-390.jpg` |
+| Carte d'une voiture en Werkstatt (**sans clé**) | « Unwirtschaftlich · −25 Punkte · kaum genutzt » | « Nicht bewertet · steht in der Werkstatt ». La liste des véhicules inutiles suivait déjà cette règle |
+
+Vu à l'écran à 1440 et 390 : les deux premiers, avec un protocole inventé posé dans la base du banc. La carte Werkstatt : par test seulement.
+
+**Führerschein absent : tranché, voir lot 7. Ce qui suit est l'ancienne question.** COORD2 (14:46) écrit « pas saisi = rappel fort, ne bloque pas ». Le code porte l'ordre inverse du Chef : « pas de Zuordnung sans permis valable », 07.08., confirmé le 26.08. Aucun autre papier du conducteur trouvé qui bloque dans Fuhrpark ou Fahrgemeinschaft.
+
+**Reste :** la raison du besoin de lit est dite en mots courts (« Adresse fehlt »), pas en phrase ; les sous-pages chez Teamleiter, Einsatzleiter et Geschäftsführung.
+
+## Lot 7 · stock libre, Führerschein, voiture bloquée
+Même branche @ daf0bf16a5c. **Sans clé** : ce sont des erreurs, et l'ordre de COORD4 pour le Führerschein.
+
+**1 · Mindestbestand : le stock libre (« frei »), plus le total.** Libre = au dépôt, sans ce qui est sorti ni ce qui est défekt.
+
+| Endroit | Avant | Maintenant |
+|---|---|---|
+| Tableau, Nachbestell-Radar, Zwilling, cloche (écran et serveur), Bestellvorschlag, livre du Material, Assistent | libre | inchangé, déjà juste |
+| Material-Postfach | total | libre : « 4 Stück von mindestens 6 (8 draußen) » |
+| Chiffre de l'onglet « Lager & Bestand » | libre ; total si les mouvements manquaient | libre ; « nicht gelesen » si les mouvements manquent. Aucun écran n'est dans ce cas aujourd'hui |
+| Planspiel, intérieur du dépôt et liste des constats | total | libre |
+| Planspiel, `modell1222/domaenen/material.js` | total | **pas touché** : C2 l'a corrigé dans `c2/stufe4-1223`, pas encore dans la suite @ bbc89628a69 |
+
+`repository.js:146`, cité par C2, était juste : ses quatre appels lui donnent déjà le libre. La PSA garde son total : une remise le diminue.
+Monde inventé : 5 articles avec un Mindestbestand ; **3 sont dessous au lieu de 2, donc 1 article change**. Banc `a4-mindest-frei-1223` : 3 rouges sur 4 avec l'ancien code, 4 verts maintenant.
+
+**2 · Führerschein pas enregistré : le refus reste.**
+
+| Avant | Maintenant |
+|---|---|
+| « Lücke in der Akte — im Fuhrpark unter „Führerscheine“ eintragen, dann erneut zuordnen. » | « In der Akte ist keiner eingetragen. Fuhrpark oder Geschäftsführung können ihn im Fuhrpark unter „Führerscheine“ eintragen, danach geht es weiter. » |
+| Fahrgemeinschaft : « … hinterlegen (Wortlaut 170). » | la même phrase, sans le numéro interne |
+| message qui disparaît, aucun bouton | la phrase reste sous le choix du conducteur, avec « Führerschein eintragen: Name » : numéro, Klasse, date, Speichern |
+
+Le bouton n'apparaît qu'avec le droit « Führerscheine pflegen ». Essayé à l'écran dans « Auto ↔ Mitarbeiter » : enregistré, le refus disparaît, rien ne déborde à 390. Dans le protocole de remise : par test seulement. Dans la Fahrgemeinschaft : la phrase, pas le bouton (fichier épinglé).
+
+**3 · Fahrgemeinschaft : « Alle … passen » alors que la voiture du jour n'a plus de TÜV.** Le Zwilling ne regardait que le plan. Il dit maintenant « Fahrzeug gesperrt » et la raison. Si le Fuhrpark n'est pas lu, il dit que le TÜV n'est pas vérifié. Vu chez Einsatzleiter et Geschäftsführung : 3 trajets, le premier aujourd'hui.
+
+**Sous-pages chez trois profils** (Fahrgemeinschaft, Unterkunft, Material, Kraftstoff et le menu) : aucun « undefined », aucune page vide.
+- Teamleiter : l'entrée « Controlling » s'ouvre, mais le serveur lui refuse `lohnkosten_je_baustelle` (403). Domaine Finanzen, pas touché.
+- Geschäftsführung : quatre lectures en échec sur mon banc (`admin-accounts`, `ln-mail`, `papierkorb`, `josan_rueckmeldung_lesen`). Pas cherché si c'est le banc ou l'app.
+
+**Reste :** les fonctions à 3 clics (faites, voir lot 8), la raison du besoin de lit, les profils Verwaltung, Lohn, QM et Projektmanager.
+
+## Lot 8 · deux clics au plus
+Branche courte `c4/a4-direkt-zu-1223` @ 08230a2c844, posée sur `c4/zwilling-neu-socle-1223` @ 7eff5570717 : la rangée « Direkt zu » de Z0, avec mes trois modules. Même clé, `ui:direkt_zu_1223`, éteinte. Trois fichiers changés.
+
+Compté avec l'outil de RECETTE, plus un clic par bouton « Direkt zu » :
+
+| Module | Fonctions à plus de 2 clics, avant | Avec la clé | Ce qui reste |
+|---|---|---|---|
+| Kraftstoff | 22 | 0 | – |
+| Material | 15 | 4 | le bouton qui replie une Baustelle, une fois par Baustelle |
+| Fuhrpark | 31 | 31 | 25 lignes des panneaux du Zwilling (résumés d'autres modules, faits du jour) ; 6 choix dans la liste des conducteurs |
+
+**Fuhrpark : le nombre ne bouge pas.** Chaque onglet était déjà à deux clics. Le défaut était la distance : « Aktueller Fahrer » est 3 175 px plus bas que l'écran d'arrivée. « Fahrer wechseln », « Wer noch ein Fahrzeug braucht » et « Übergabe unterschreiben » y mènent directement.
+
+- Les 17 boutons : 15 cliqués un par un au dernier état du code de saut, chacun arrive au bon endroit, en 0,1 à 1,2 seconde. Les 2 derniers ajoutés (« Fahrten und Kosten je Fahrzeug », « Wochenrückblick und Export ») : vus par le compteur seulement.
+- Un défaut du saut corrigé : dans le Fuhrpark, une boîte qui débordait un peu arrêtait le défilement, et la page restait en haut. Vaut aussi pour les modules de Z0 ; leurs boutons n'ont pas été recliqués un par un.
+- Rien ne déborde à 1440 et 390. Images `a4/direkt-zu-1440.jpg` et `a4/direkt-zu-390.jpg`.
+- À 1440 la bande fait 153 px de haut, trois rangées de boutons. Pour les fenêtres CSS, si c'est trop.
+- La bulle « Neue Benachrichtigung » couvre un bouton de la bande tant qu'elle est là. Pour A5.

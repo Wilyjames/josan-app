@@ -16,7 +16,7 @@ header>nav{padding:3px;border-radius:var(--r2)}header>nav button{min-height:38px
 .rechts .knopf.prof{color:var(--txt)}
 .rechts .rund.josan{width:36px;height:36px;min-height:36px;margin-left:var(--a2);border-radius:50%;font-size:14px;font-weight:600;color:#1c1403;background:linear-gradient(#ffffff40,#ffffff00) var(--gold)}.rechts .rund.josan:hover{color:#1c1403;filter:brightness(1.07)}
 /* Der Stand: Punkt, Wort, darunter leise die Uhrzeit. Kein Kasten. */
-#zband .zb1{border-radius:var(--r2)}#zband .zb1 .zchip,#zband .zb2z .zchip,#rahmen.voll #zband .zb2z .zchip{border:0;background:none;box-shadow:none;padding:5px 10px;font-weight:500}
+#zband .zb1{border-radius:var(--r2)}#zband .zb1 .zchip,#zband .zb2z .zchip,#rahmen.voll #zband .zb2z .zchip{border-color:transparent;background:none;box-shadow:none;padding:5px 10px;font-weight:500}
 #zband .zb2z .dz1 b{font-size:12.5px;line-height:17px;font-weight:600;color:var(--txt)}#zband .zb2z .dz1 b.dles{font-weight:500;color:var(--txt2)}#zband .zb2z .k-teil .dz1 b.dles{color:var(--gelb)}
 #zband .zb2z .dz2{font-size:12.5px;line-height:17px;color:var(--txt3)}
 #zband .zb2z .pkt{box-shadow:0 0 0 4px color-mix(in srgb,var(--zc) 16%,transparent)}
@@ -32,16 +32,6 @@ header>nav{padding:3px;border-radius:var(--r2)}header>nav button{min-height:38px
 @media(max-width:1300px) and (min-width:741px){header{gap:var(--a2)}header>nav button,#rahmen.voll header>nav button{padding:0 var(--a2);gap:6px}.rechts .knopf,#rahmen.voll .rechts .knopf{padding:0 var(--a2)}#zband .zb1 .zchip,#zband .zb2z .zchip{padding:5px var(--a1)}}
 @media(max-width:950px) and (min-width:741px){header>nav button,#rahmen.voll header>nav button{padding:0 7px}.rechts .rund{width:36px}}
 
-/* ---- Leiste links ---- */
-#leiste{background:var(--p1);border-right:1px solid var(--haar);gap:var(--a1);padding:var(--a3) 0}
-#leiste button{width:44px;height:40px;border-radius:var(--r2);color:var(--txt3)}#leiste button:hover{color:var(--txt);background:var(--hauch)}
-#leiste .an,#leiste .an:hover{color:var(--gold);background:var(--p3)}
-#leiste .an:before{content:"";position:absolute;left:-8px;top:10px;bottom:10px;width:2px;border-radius:0 2px 2px 0;background:var(--gold)}
-#leiste .zahl{top:2px;right:2px;min-width:16px;height:16px;padding:0 4px;display:grid;place-items:center;border-radius:99px;font-size:11px;font-weight:600;line-height:1;background:var(--gold);color:#1c1403;box-shadow:0 0 0 2px var(--p1)}
-/* Offen liegt die Leiste über der Seite. Kopf und Stadt behalten ihren Platz: Vorher rutschten sie in die schmale Spalte, und die Stadt war weg. */
-@media(min-width:951px){#rahmen:not(.voll)>header{grid-column:2;grid-row:1}#rahmen:not(.voll)>#flaeche{grid-column:2;grid-row:2}}
-#rahmen.menue #leiste{width:264px;background:var(--p1);box-shadow:var(--hebe2);gap:2px;z-index:30}#rahmen.menue #leiste button{font-size:14px;height:44px;font-weight:450;color:var(--txt2)}#rahmen.menue #leiste .an{color:var(--gold)}#rahmen.menue #leiste .an:before{left:-12px}#rahmen.menue #leiste .zahl{position:static;order:3;margin-left:auto;height:18px;min-width:18px;box-shadow:none}#rahmen.menue #leiste span.t{font-size:14px}
-
 /* ---- Zahlen, darunter die Farben, rechts das Werkzeug ---- */
 #werte{padding:var(--a3) 0}.wert{padding:0 var(--a4) 0 18px;border-right:1px solid var(--haar);border-radius:0}.wert:hover{background:none}.wert:hover small{color:var(--txt)}
 .wert small{font-size:12.5px;line-height:16px;margin-bottom:2px;color:var(--txt2)}.wert b{font-size:22px;line-height:28px;font-weight:600;letter-spacing:-.4px}.wert em{font-size:12.5px;color:var(--txt3);margin-left:6px}
@@ -50,10 +40,19 @@ header>nav{padding:3px;border-radius:var(--r2)}header>nav button{min-height:38px
 #werkzeug .wt{font-size:12.5px;font-weight:500;color:var(--txt)}#werkzeug .wt.an{color:var(--gold);background:var(--p3)}
 #ebenen{top:70px}
 
-@media(max-width:1240px){.wert{padding:0 12px 0 14px}#werte .wert:nth-child(n+2) em{display:none}}
+@media(max-width:1240px){.wert{padding:0 12px 0 14px}}
+/* „n Änderungen ansehen“ und „Neue Daten sind da“ stehen neben den Farben, unter den Zahlen: Sie verdecken nichts */
+@media(min-width:951px){#rahmen:not(.voll) #zband .dwas,#rahmen:not(.voll) #zband .dda{left:452px;top:calc(100% + var(--mvb,0px) + 94px);border-radius:99px;border:1px solid var(--haar);background:var(--p1);box-shadow:var(--licht),var(--hebe1);font-size:12.5px;font-weight:500;color:var(--txt)}#zband .dlk{display:none}}
+/* schmaler: Neben den Farben ist kein Platz bis zur Tafel, dann stehen sie eine Zeile tiefer */
+@media(min-width:951px) and (max-width:1240px){#rahmen:not(.voll) #zband .dwas,#rahmen:not(.voll) #zband .dda{left:var(--a4);top:calc(100% + var(--mvb,0px) + 122px)}}
+/* Vollbild: unter den Zahlen. Liegen die Farben noch oben links (bis 1399), eine Zeile tiefer. */
+@media(min-width:951px){#rahmen.voll #zband.direkt .dwas,#rahmen.voll #zband.direkt .dda{left:var(--a4);top:calc(100% + var(--mvh,0px) + 96px);border-radius:99px;border:1px solid var(--haar);background:var(--p1);box-shadow:var(--licht),var(--hebe1);font-size:12.5px;font-weight:500;color:var(--txt)}}
+@media(min-width:951px) and (max-width:1399px) and (min-height:521px){#rahmen.voll #zband.direkt .dwas,#rahmen.voll #zband.direkt .dda{top:calc(100% + var(--mvh,0px) + 140px)}}
 
 /* ---- Schilder der Stadt: Der Name steht leise da. Nur was jetzt zählt, hat eine Fläche und seine Farbe. ---- */
 .s,.s.neb{font-size:12.5px;font-weight:500;padding:6px 8px;border:0;border-radius:var(--r1);color:#c4d3df;background:#081521cc;box-shadow:none}.s .ico{color:color-mix(in srgb,var(--t) 72%,#7f95a6);stroke-width:1.8}
+/* Ist ein Weg zu sehen, treten die anderen Namen zurück: ruhiger, aber ganz scharf (Kontrast über 7) */
+.s.neb{color:#9db0bf}.s.neb .ico{color:color-mix(in srgb,var(--t) 50%,#6f8496)}.s.neb:hover{color:var(--txt)}
 .s:after{background:linear-gradient(#ffffff38,#ffffff14)}.s:hover{color:var(--txt);background:var(--p3)}
 .s .nr{border-radius:50%;width:17px;height:17px;font-weight:600}.s .zs{width:5px;height:5px}
 .s.organ{color:var(--txt);background:var(--p1);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--t) 45%,transparent)}
@@ -100,3 +99,24 @@ header>nav{padding:2px}#zband .zb2z .dz1 b{color:var(--txt);font-weight:600}#zba
 #zeit.zvor .uhr{min-width:0}#zeit.zvor .uhr b{font-size:15px;line-height:22px}#zeit.zvor .schiene{margin-left:var(--a3)}
 }
 @media(max-width:380px){.wert{padding:6px 7px 0 9px}.wert em{font-size:11px;margin-left:3px;letter-spacing:-.2px}#zeit.zvor .marken button:is(:nth-child(2),:nth-child(4)):not(.an){visibility:hidden}}
+@media(max-width:340px){.marke b{display:none}.wert{padding:6px 5px 0 8px}.wert b{letter-spacing:-.5px}}
+/* ---- Die Lage eines Falls: erst die Folge, dann Wen, Wann, Warum. Eine Liste ohne Kasten, die Worte links leise ---- */
+.t-kopf .folgeS{margin:var(--a2) 0 0;font-size:15px;line-height:22px;font-weight:600;color:var(--t);text-wrap:pretty}
+.lage{margin:var(--a4) 0 0;display:grid}.lage>div{display:grid;grid-template-columns:56px minmax(0,1fr);gap:var(--a3);padding:10px 0;border-top:1px solid var(--haar)}
+.lage dt{font-size:12.5px;line-height:20px;color:var(--txt3)}.lage dd{margin:0;font-size:14px;line-height:20px;color:var(--txt);text-wrap:pretty}.lage dd b{font-weight:600}.lage dd b.ue{color:var(--rot)}.lfehlt{color:var(--txt3);font-weight:400}
+.t-kopf .lage .karte.lz{margin:-10px 0;padding:10px 0;width:100%;min-height:44px;border:0;border-radius:0;background:none;box-shadow:none;display:flex;align-items:center;gap:var(--a2)}.lage .karte.lz>span:first-child{flex:1;min-width:0}.lage .karte.lz:hover strong{color:var(--mode)}
+.lage .karte.lz strong{display:block;font-size:14px;line-height:20px;font-weight:600}.lage .karte.lz small{display:block;font-size:12.5px;line-height:18px;color:var(--txt2)}
+.lage dd>small{display:block;margin-top:2px;font-size:12.5px;line-height:18px;color:var(--txt2)}.t-kopf .lagetun{margin-top:var(--a3)}
+.lage+.karte.vor{margin-top:var(--a3)}.t-kopf .woher{margin:var(--a1) 0 0;font-size:12.5px;line-height:18px;color:var(--txt3)}
+/* Zwei Knöpfe stehen nebeneinander: So bleibt die Karte auch auf einem niedrigen Bildschirm ganz zu sehen */
+@media(min-width:741px){#tafelR .t-tun:not(.lang):has(>.neben:last-child:nth-child(2)){display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}#tafelR .t-tun>:is(.haupt,.neben){min-width:0;padding-inline:var(--a2)}
+.t-kopf{padding-top:var(--a3)}.t-kopf h2{margin-top:var(--a2)}.lage{margin-top:var(--a3)}.lage>div{padding:8px 0}.t-kopf .lage .karte.lz{margin:-8px 0;padding:8px 0}}
+/* Der Weg zurück steht in der Kopfzeile der Karte ; die eigene Zeile des Überblicks bleibt nur, wo es keine Karte gibt */
+#rahmen #tafelR .uebzur:has(+.t-kopf .uebz){display:none}
+.t-kopf .split:has(.uebz){gap:var(--a2)}.t-kopf .split .uebz{flex:none;margin:0 0 0 -6px;padding:0 var(--a1) 0 0;min-height:36px}.t-kopf .split:has(.uebz)>.chip{min-width:0;margin-right:auto;white-space:nowrap}.t-kopf .split:has(.uebz) .blaett{flex:none;margin-left:auto}
+@media(max-width:740px){.t-kopf .split .uebz{min-height:44px}}
+/* Schmal: Der Zustand rückt unter die Zeile, statt abgeschnitten zu werden */
+@media(max-width:380px),(min-width:741px) and (max-width:1100px){.t-kopf .split:has(.uebz){flex-wrap:wrap;row-gap:2px}.t-kopf .split:has(.uebz)>.chip{order:3;flex:0 0 100%}}
+@media(min-width:741px) and (max-width:1500px){#rahmen.voll .t-kopf .split:has(.uebz){flex-wrap:wrap;row-gap:2px}#rahmen.voll .t-kopf .split:has(.uebz)>.chip{order:3;flex:0 0 100%}#rahmen.voll #tafelR .t-tun>.neben:last-child:nth-child(2) .ico{display:none}}
+@media(min-width:741px) and (max-width:1100px){#tafelR .t-tun>.neben:last-child:nth-child(2) .ico{display:none}}
+.t-kopf .karte.lz.zweit{margin:var(--a2) 0 0;padding:6px 0;width:100%;min-height:44px;border:0;border-radius:0;background:none;box-shadow:none;display:flex;align-items:center;gap:var(--a2)}.karte.lz.zweit>span:first-child{flex:1;min-width:0}.karte.lz.zweit small{display:block;font-size:12.5px;line-height:18px;color:var(--txt2)}.karte.lz.zweit strong{display:block;font-size:14px;line-height:20px;font-weight:600}.karte.lz.zweit:hover strong{color:var(--mode)}

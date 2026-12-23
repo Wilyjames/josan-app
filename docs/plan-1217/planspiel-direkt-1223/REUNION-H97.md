@@ -6,7 +6,7 @@ Règle : le DERNIER sha poussé de chaque branche dont la fiche dit PRÊT. Un lo
 
 | # | Lot | Branche | Sha lu à 10:05 | Migrations | Fonctions Edge | Clés |
 |---|---|---|---|---|---|---|
-| 1 | C2-REGISTRE, oublis retrouvés | c2/rattrapage-1223 | b70c3732464 | aucune | konfig, kartenlink, notify, push-dispatch (code prêt depuis novembre) | `fix:v2_graph_uk_id_1219`, `ma:profil_ohne_akte_1223`, `css:v2_ueberschriften_1222` ; déjà dans la version : `perf:planspiel_karte_ruhe_1222`, `fix:lesung_vollstaendig_1222`, `fix:planspiel_klingel_1222` |
+| 1 | C2-REGISTRE, oublis retrouvés | c2/rattrapage-1223 | **6a82c989a78** (remplace b70c3732464 et f60d3fe8bc0) | 20261223180000, 20261223181000 | konfig, kartenlink, notify, push-dispatch (code prêt depuis novembre) | `fix:v2_graph_uk_id_1219`, `ma:profil_ohne_akte_1223`, `css:v2_ueberschriften_1222` ; déjà dans la version : `perf:planspiel_karte_ruhe_1222`, `fix:lesung_vollstaendig_1222`, `fix:planspiel_klingel_1222` |
 | 2 | SRV1-FEHLER, refus du serveur, Tagesbericht perdu | c4/app-srv-fehler-1223 | c0b0532272a | 20261223600000 | – | – | <!-- PRIS PAR COORD2 DANS h96e (des saisies se perdent aujourd'hui) : ne pas refaire, il arrive avec h96e -->
 | 3 | Automates muets sans carte des clés (C4-ABNAHME-3 : base COORD2 + relance de K5) | c2/fix-app-config-ungelesen-1223, **puis** l'union de K5 (`c4/fix-karte-eins-1223`, attendre son sha : au retour du serveur la carte se relit tout de suite, pas après 5 min) | 0c42e57d161 | aucune | – | aucune, exprès |
 | 4 | Lectures tombées | c2/direkt-gefallen-1223 | fc5d9900d3c | aucune | – | – |
@@ -25,7 +25,11 @@ Règle : le DERNIER sha poussé de chaque branche dont la fiche dit PRÊT. Un lo
 | 17 | Z5, l'ouverture demande moins de choses au serveur (`prets/Z5-START-LESEN.md`) | c4/app-start-lesen-1223 | 262b53c7361 | aucune | – | `perf:start_lesen_1223` et `perf:start_motoren_1223`, éteintes |
 | 18 | Z5, un cas et son préavis ne comptent plus pour deux (`prets/Z5-VORWARNUNG.md`), avec la ligne de Z4 dans App.jsx | c4/fix-vorwarnung-eine-zeile-1223 | 4fb23fc8cc0 | aucune | – | `fix:vorwarnung_eine_zeile_1223` éteinte |
 | 19 | Z5, un pas d'un Ablauf compte pour un au menu (`prets/Z5-MENUE-ZAHLEN.md`), avec la ligne de Z4 dans App.jsx | c4/fix-menue-zahl-1223 | 78108efbdf5 | aucune | – | `fix:netz_schritt_eins_1223` éteinte |
-| 20 | C2-STUFE4, sans fenêtre ouverte : absence contre Schicht bestätigt, puis quatre gestes de niveau 4 de la Verwaltung (`prets/C2-STUFE4.md`) | c2/stufe4-1223 | b82802c321b | 20261223147000, puis 147100 | – | `abwesenheit:abgleich_server_1223` et `vernetzung:server_lauf_1223`, éteintes ; proposition : allumer |
+| 20 | C2-STUFE4, sans fenêtre ouverte : absence contre Schicht bestätigt, puis quatre gestes de niveau 4 de la Verwaltung (`prets/C2-STUFE4.md`) | c2/stufe4-1223 | 021c85df17a (lot 3 = c70f78f9879, h96j réunie) | 20261223147000, puis 147100, puis 147200 (première cloche regroupée, après 147000) | – | `abwesenheit:abgleich_server_1223` et `vernetzung:server_lauf_1223`, éteintes ; proposition : allumer |
+| 21 | C2-INFO-FAELLE lots 1 à 18, `lage` : sept réponses par cas, lieu, interlocuteur, ordre et heures sans contradiction, Vorgänge avec lieu, heures et personne, une cause = une ligne, crise et mandat, adresse de compte masquée, Störungen avec nom et délai, Auskunft à part, une seule règle pour « réglé », « abgelaufen » à part et en rouge, le véhicule nommé, contient `c2/blockaden-1223` @ 67687e4151f et `c2/leere-raeume-1223` @ 50a043c9ade (`prets/C2-INFO-FAELLE.md`) ; reconstruire le kern de la page | c2/stufe4-1223 | 067276bab9a | 20261223147300, puis 147400, puis 147500, puis 147600, puis 147700 (147400 après 147200 et, pour sa clé, 143200) | – | `signale:ein_name_1223` : OUI après 147400 et un premier passage ; `zwilling:signal_fristen_1223` (AUS) pour régler les délais ; le reste sans clé : rien ne se voit tant que la page ne lit pas le champ |
+| 22 | Z5, un nouveau Mitarbeiter jusqu'à sa première Schicht finie ; **le mot de passe ne reste plus dans la porte après la fermeture automatique** (`prets/Z5-NEUER-MA.md`) | c4/neuer-ma-1223 | 0d54ec56111 | aucune | – | `ma:zeiten_nach_schicht_1223` éteinte ; le reste sans clé |
+| 23 | Z5, le mot de passe est vidé après la connexion, seul, depuis h96k (petite pose, demandé par COORD4) | c4/fix-anmelden-leer-1223 | 0725307663e | aucune | – | sans clé ; déjà contenu dans neuer-ma |
+| 24 | Z5, un Mitarbeiter retiré par la Verwaltung libère ses Schichten et l'Einsatzleitung l'apprend (`prets/Z5-MA-GEHT.md`) | c4/ma-geht-1223 | fd09ca11cf9 | aucune | – | `stammdaten:austritt_schichten_1223` éteinte ; le Verlauf corrigé sans clé |
 | – | Serveur plus rapide | `c2/serveur-eins-1223`, en préparation chez C2-VITESSE-SERVEUR | – | une seule série | – | – |
 | – | Zwilling + Smart + Josan | `c4/zwilling-smart-tete-1223` : quand COORD4 la dit prête | – | – | – | – |
 
@@ -84,7 +88,9 @@ EN COURS · `reprise/c2-h97-tete-1223` @ **b41130646824e445050501dbd2086fd695791
 - Remplacés : ligne 4 → **e6786feab43** (PRÊT, deux lectures muettes de plus) ; ligne 1 → **b70c3732464** (PRÊT).
 - **Nouvel audit du Chef (revue 05, 23.12., 10:40)** : cinq fourches corrigent la page chez moi (coûts et trajet, crises, prévisions, autopilote, ville et direct). Une seule branche touche l'app : `c2/nach-update-planspiel-1223` (rester dans le Planspiel après une mise à jour automatique). Tout cela part avec la version suivante, sans attendre H97 si H97 n'est pas verte.
 - Migration de h96e : 20261223600000 seulement. Clés à allumer après la pose : `planspiel:fassung_geste_1223`, `planspiel:fassung_einstellen_1223`, `planspiel:fassung_stopp_1223`.
-- **CSS-BUERO, lots 1 à 11 : `c4/app-css-buero-1223` @ fc4713ef7f3 (PRÊT, remplace 9103a12b2cd)**, à réunir après CSS-SOCLE. Des feuilles seulement, aucune clé, aucune migration. `prets/CSS-BUERO.md`.
+- **CSS-BUERO, lots 13 à 15, ensemble : `c4/app-css-buero-1223` @ 680fbca72f0 (PRÊT, contient les lots 1 à 12, sur h96l)** : pages qui ne sautent plus, haut du Wochenplan, et les menus du bureau. Aucune clé, aucune migration.
+- *(remplacé par la ligne du dessus)* CSS-BUERO, lot 12 : `c4/app-css-buero-1223` @ 44a20b88474 (PRÊT, contient les lots 1 à 11, sur h96i) : garde-fou, rond « J », cartes près des boutons. Du code aussi (`josanPlatz.js`, `JosanKnopf.jsx`). Aucune clé, aucune migration.
+- *(remplacé par la ligne du dessus)* CSS-BUERO, lots 1 à 11 : `c4/app-css-buero-1223` @ fc4713ef7f3 (PRÊT, remplace 9103a12b2cd), à réunir après CSS-SOCLE. Des feuilles seulement, aucune clé, aucune migration. `prets/CSS-BUERO.md`.
 
 ## 11:50, C2-ROUGES-SUITE : h96e réunie, suite entière en route
 
@@ -96,21 +102,26 @@ EN COURS · `reprise/c2-h97-tete-1223` @ **597fdd950ecf54ba24dc41612c8a88738b6b8
 - Joué : planspielFassung, planspiel1215/host, zwillingRegler, lauf4 et voisins : 8 588 verts, 1 banc corrigé et 2 délais de 20 s sous charge, verts rejoués seuls. Preuve à deux navigateurs verte à b3abed3fa74 : ouverture 8,0 s, un changement visible en 7,7 s.
 - Suite entière UTC lancée sur 1d9463795f9 (il n'y manque que la correction du contrôle des clés et son banc) ; chaque rouge corrigé au fil de l'eau, puis Berlin sur la tête finale.
 - Dehors : K5 45d9150008e (« PRÊT À JUGER », pas de verdict), K11 14443fe59c6 (« pas encore prêt »), lignes 6 à 13 (COORD4 n'a pas dit PRÊT).
-- **A2-TERRAIN, lots 1 à 15 : `c4/app-a2-terrain-1223` @ fecf5e820fd (PRÊT)**, base `c4/app-entiere-tete-1223` @ 667948fcc1e. Durchführung, Zeiterfassung, QM, Audit, Checkliste, Übergabe, Bautagebuch, Arbeitsunfall, onglet du LN-Management. 3 clés neuves éteintes : `arbeitsunfall:baustelle_heute_1223`, `lage:baustelle_oeffnet_karte_1223`, `durchfuehrung:masse_ohne_abwesende_1223`. Aucune migration. `prets/A2-TERRAIN.md`.
+- **A2-TERRAIN, lots 1 à 27 : `c4/app-a2-terrain-1223` @ b7c179c8260 (PRÊT)**, base `c4/app-gesamt-1223` @ 2a344601f4a. À part : `c4/ln-kw-schliessen-1223` @ baa97e17981 (refus du Postfach). Durchführung, Zeiterfassung, QM, Audit, Checkliste, Übergabe, Bautagebuch, Arbeitsunfall, onglet du LN-Management, la Baustelle visée sous les yeux. Contient la ligne commune de Z0 (c447d2c7da9). 10 clés neuves éteintes : `ln:box_datei_zuerst_1223`, `durchfuehrung:lage_zuerst_1223`, `zeiterfassung:lage_zuerst_1223`, `arbeitsunfall:baustelle_heute_1223`, `lage:baustelle_oeffnet_karte_1223`, `durchfuehrung:masse_ohne_abwesende_1223`, `durchfuehrung:abschluss_eine_frage_1223`, `qm:lage_zuerst_1223`, `arbeitsunfall:lage_zuerst_1223`, `tagesbericht:lage_zuerst_1223`. Aucune migration. `prets/A2-TERRAIN.md`.
 - **MA-1 Meine Arbeit, lot 1 : `c4/ma-arbeit-1223` @ 7b837fe67ec (PRÊT À RELIRE, RECETTE pas passée)**, base 630a1ddafe2. Heute, Plan, Team du Mitarbeiter : 13 défauts. Aucune clé, aucune migration. `prets/MA-1-ARBEIT.md`.
 - **MA-3 Meine Sachen, lot 1 : `c4/ma-sachen-1223` @ 05e0694e241 (PRÊT À RELIRE, RECETTE pas passée)**, base 630a1ddafe2. Profil, Anträge, Tank, Suche, Tutorial, cloche du Tausch : 17 défauts. Aucune clé, aucune migration. `prets/MA-3-SACHEN.md`.
 
 ## 13:10, A1-WOCHENPLAN : « Plan gesendet », branche courte pour la production
-- **`c4/fix-plan-gesendet-1223` @ 05af9a62c4f (PRÊT À RELIRE)**, base h96e 630a1ddafe2. Deux fichiers (`planSenden.js`, `nachweisSperre1213.js`) et un banc. Aucune clé, aucune migration.
+- **Suite, 14:10 : `c4/fix-plan-gesendet-1223` @ 0e834e73df1 (PRÊT À RELIRE), base h96i 7bed6130f5b** : une Schicht retenue (Nachweis échu) recevait quand même la copie envoyée quand le reste partait. `planSenden.js`, `planKopie.js`, un banc (3 rouges sur 4 avant, 4 verts après). Sans clé ni migration.
+- **`c4/fix-plan-gesendet-1223` @ 05af9a62c4f (en production avec h96i)**, base h96e 630a1ddafe2. Deux fichiers (`planSenden.js`, `nachweisSperre1213.js`) et un banc. Aucune clé, aucune migration.
 - Qui n'a plus que des Schichten retenues pour un Nachweis échu n'est plus marqué « Plan gesendet » à cause d'un jour passé. Et l'écran dit « Nachweis abgelaufen », plus « Abwesenheit genehmigt oder Schicht abgelehnt » (R15) : sans cela, la correction aurait montré la fausse raison plus souvent.
 - Banc `plan-gesendet-1223.test.js` : 3 rouges sur 7 avant, 7 verts après. Les 2 000 envois au hasard de RECETTE : 0 fausse marque, 0 oublié. 79 fichiers voisins, 684 verts à Berlin et en UTC, 1 rouge déjà présent sur 630a1ddafe2 (`b6bis-wa-leser-garde` : une ligne de `planspiel1215/host/plan1222/hand/handgriffe/plan.js` pas classée).
 - Pas joué : la suite entière, l'écran sur cette branche (vu sur la branche d'A1).
 - C4 : la même correction est dans `c4/app-a1-wochenplan-1223` ; en cas de conflit, prendre le côté d'A1.
 - **MA-3, lot 2 : `c4/ma-sachen-1223` @ e64743534d0 (PRÊT À RÉUNIR dans c4/ma-tete-1223)**. Trois mots techniques retirés. 18 gardes rouges sur la tête 6e64e5631b2 elle-même, à régler par MA-1.
-- **MA-TELEFON, lot 1 : `c4/app-ma-1223` @ ae38097d9ff (PRÊT)**, base 3ad4ba9ac80. Téléphone sans réseau : 41 défauts notés, dont trois saisies perdues, R11 et le bouton 112. Deux clés éteintes, Empfehlung: an (`ma:netz_stumm_1223`, `netz:wieder_lesen_1223`). Une migration, 20261223560000, avec son retour. Détails : `prets/MA-TELEFON.md`.
+- **MA-TELEFON, lots 1 à 4 : `c4/app-ma-1223c` @ 84a467b1b72 (PRÊT)**, posé sur 128bb9fb1a7 ; remplace 0f9794ffafb. Lot 4 : aucun geste du Mitarbeiter ne se perd plus sans réseau, ni migration ni clé nouvelle. Téléphone sans réseau : plus de 50 défauts notés, dont trois saisies perdues, R11 et le bouton 112. Quatre clés éteintes, Empfehlung: an (`ma:netz_stumm_1223`, `netz:wieder_lesen_1223`, `app:installieren_menue_1223`, `fix:ueberholt_neu_lesen_1223`). Une migration, 20261223560000, avec son retour. Détails : `prets/MA-TELEFON.md`.
+
+## 15:10, C2-ROLLEN16
+- **`c2/rollen16-1223` @ 294bfbffac78256cd1588b0a69b4fdd884362d5c (PRÊT)**, base c0a636e28fb. 17 défauts des 16 profils : un geste refusé n'est plus offert, une demande refusée ne part plus, l'écran dit qui peut. Aucune clé. **Migration 20261223145000 à poser** (inverse fourni) ; l'app marche avant et après. Aucun droit changé.
+- Une ligne d'App.jsx (alerte « Nachweis ») ; l'empreinte de `_patchStand.js` ne change pas, la ligne est inscrite dans `c2-parcours-1222/_komplemente.js`. `prets/C2-ROLLEN16.md`.
 
 ## 14:00, C2-JAHRESWECHSEL
-- **Lot 1 : `c2/jahreswechsel-1223` @ 424db36173b (PRÊT)**, base de1a6de72ff. Ordre KW 53 / KW 1, « 02.01. » sans année lu en 2027, Josan. Aucune clé, aucune migration. 339 fichiers voisins verts en UTC et à Berlin, sauf `k713-1215`, déjà rouge sur la base. App.jsx touché : recalculer l'empreinte de `_patchStand.js` après fusion. `prets/C2-JAHRESWECHSEL.md`.
+- **Lot 1 : `c2/jahreswechsel-1223` @ 424db36173b (REMPLACÉ, voir 15:20)**, base de1a6de72ff. Ordre KW 53 / KW 1, « 02.01. » sans année lu en 2027, Josan. Aucune clé, aucune migration. 339 fichiers voisins verts en UTC et à Berlin, sauf `k713-1215`, déjà rouge sur la base. App.jsx touché : recalculer l'empreinte de `_patchStand.js` après fusion. `prets/C2-JAHRESWECHSEL.md`.
 - **Lots 2 et 3 : `c2/jahreswechsel-1223` @ 250ecf3908d (PRÊT, contient le lot 1), à poser avant le 01.01.** Compte de congés au passage d'année, échéances avec leur année. Aucune clé, aucune migration. Verts en UTC et à Berlin sauf `k713-1215`. Change une règle épinglée : un congé pris en avance se reporte en négatif (décisions du 30.11. et du 23.12.).
 - **MA-3, lot 3 : `c4/ma-sachen-1223b` @ c22c1eefdeb (PRÊT À RELIRE)**, base c4/ma-tete-1223b @ 17775954119. Chat, Check-in, Stellungnahme, Erklärung, Tank, menu. 34 FAIT, 11 MANQUE. Aucune clé, aucune migration.
 
@@ -138,3 +149,112 @@ EN COURS · `reprise/c2-h97-tete-1223` @ **861c6f03573a8916efbdd8f2d40e9e8a7b593
 ## 14:10, C2-BAUSTELLE-GANZ
 - **Lot 1 : `c2/baustelle-ganz-1223` @ fea36cce364 (PRÊT)**, base c0a636e28fb. Rechnung et LN : une Rechnung ne bloque plus sur les jours sans LN, vrai montant, bonne Baustelle. Aucune clé, aucune migration. Tests : bancs du module LN et voisins verts en UTC, les bancs touchés aussi à Berlin ; prouvé à l'écran. App.jsx non touché.
 - **MA-2 Meine Nachweise, lot 1 : `c4/ma-nachweise-1223` @ f1b026c1c7a (PRÊT À RELIRE, RECETTE pas passée depuis 29a0c612be0)**. 26 défauts, 31 FAIT, 3 MANQUE. Aucune clé, aucune migration. Sur la tête 1223b, reprendre 4e23508e6b6, 3bf9d909303, 604d20b2a37, aebcbfae3d6, f1b026c1c7a un par un. `prets/MA-2-NACHWEISE.md`.
+- **C2-PROFILE13, groupe A : `c2/profile13-1223` @ 21dba1e5885 (PRÊT)**, base c0a636e28fb. Migration `20261223149000` d'abord, puis app et page rebâtie ensemble, puis la clé `planspiel:fassung_alle_profile_1223` = `einsatzleiter,verwaltung,projektmanager,lnb,teamleiter`. `prets/C2-PROFILE13.md`.
+
+## 14:45, MA-CSS (CSS-TELEFON)
+- **`c4/css-telefon-1223b` @ c648b94e750 (PRÊT À RELIRE)**, base `c4/ma-tete-1223b` 5d6a295fe04. Forme de l'app du Mitarbeiter, 320 à 1440. Aucune clé, aucune migration. 68 FAIT, 49 MANQUE, donc pas fini. `prets/MA-CSS.md`.
+- **MA-2, lot 2 : `c4/ma-nachweise-1223b` @ ae3b92be617 (PRÊT À RELIRE)**, base c4/ma-tete-1223b @ 5d6a295fe04. Une signature faite sans réseau part enfin de tous les écrans. 36 FAIT, 5 MANQUE. Aucune clé, aucune migration.
+
+## 14:51, C2-EINSTELLEN
+- **`c2/einstellen-1223` @ d4b5192abc6 (PRÊT, cinq lots)**, base c0a636e28fb : K2, K1, K3, C7, W10. Migrations 20261223150000, 150100, 150200, à ajouter à la liste NACH. Edge `ln-mail` pour W10, après 150200. Quatre clés neuves, éteintes : `glocke:weg_ehrlich_1223`, `glocke:alle_profile_1223`, `rollen:vertretung_menue_1223`, `ln:mail_ersatz_lnb_1223`. W10 sur P4 : `prets/C2-EINSTELLEN-w10-sur-p4.diff`. Suite entière pas jouée sur cette tête. `prets/C2-EINSTELLEN.md`.
+
+## 14:58, C2-BAUSTELLE-GANZ
+- **`c2/baustelle-ganz-1223` @ d705ef7b010 (PRÊT À RELIRE)**, base c0a636e28fb, contient le lot 1. LV, Fahrgemeinschaft, Wochenplan, krank, LN et RE ensemble. Aucune clé, aucune migration. Bancs touchés verts en UTC ; Berlin tourne encore ; la suite entière n'a pas été jouée. Un conflit connu avec la tête du compte 4 : ligne `heuteQuellen` d'App.jsx. `prets/C2-BAUSTELLE-GANZ.md`.
+- **C2-PROFILE13, groupes B et C : `c2/profile13-1223` @ 4f5b385371a (PRÊT, remplace 21dba1e5885)**. Les 13 profils sont jugés : la clé peut être `an`. Même ordre de pose. `prets/C2-PROFILE13.md`.
+
+## 15:20, C2-JAHRESWECHSEL
+- **`c2/jahreswechsel-1223` @ 3529a75a22f (PRÊT, réunie avec h97 @ 0fad5020b90, remplace f84f4939012, 424db36173b et 505204d8853)**, déjà réunie avec h97 @ 56af5fec3a1. Sans mon lot 2 : le compte de congés reste à A3 (`urlaubJahresregeln.js`), dont les clés sont à allumer avant le 01.01. Aucune clé, aucune migration de ma part. 1 259 fichiers voisins : les mêmes 26 rouges que h97. Deux conflits de listes de bancs : garder les deux côtés. `prets/C2-JAHRESWECHSEL.md`.
+- **C2-PROFILE13, étape 1 (13 profils en lecture) : `c2/h96l-1223` @ d4be11249b9 (PRÊT)**, base 2657317b786 ; remplace les lignes C2-PROFILE13 plus haut. Migration 149000, app et page ensemble, puis la clé.
+
+## 15:45, C2-EINSTELLEN
+- **`c2/einstellen-1223` @ 00d02704234 (PRÊT, remplace d4b5192abc6)**, base c0a636e28fb. En plus : W9, W8, page « Einstellungen: was fehlt ». Migrations 20261223150300 (après l'app), 150400, 150500, à ajouter à la liste NACH. Deux clés neuves, éteintes : `standardwerte:rechnen_1223`, `einstellungen:was_fehlt_1223`. Diff pour la page : `prets/C2-EINSTELLEN-w8-seite.diff`. Détail : `prets/C2-EINSTELLEN.md`.
+
+## 16:35, C2-NICHT-GELESEN
+- **`c2/leere-raeume-1223` @ 50a043c9ade (PRÊT)**, base h96k 58eb38969ba. Contient `c2/worte-1223` 7b086cf97af (bien à cette fenêtre : titres des 705 Abläufe), `c2/info-1223` a2be14ff851, `c2/adressen-1223` 380eadbcaf5, `c2/worte-app-1223` 522467f3d40 et `c4/h96e-tete-1223` e971cd3e9a1 : cette seule branche suffit. Aucune migration. Trois clés neuves, éteintes : `stammdaten:adress_vorschlag_1223`, `fix:klartext_1223`, `fix:controlling_jahreslohn_1223`. Page du bus à rebâtir (`stau.js`, `raum-lage.js`, `teile/c1-haus.js`). `prets/C2-NICHT-GELESEN.md`.
+## 15:55, C2-EINSTELLEN
+- **`c2/einstellen-1223` @ e07480bd478 (PRÊT, remplace 00d02704234)** : en plus, G13, 168 titres d'Abläufe en allemand simple. Aucune clé, aucune migration. Diff pour la page : `prets/C2-EINSTELLEN-g13-seite.diff`.
+- **MA-2, lot 3 : `c4/ma-nachweise-1223b` @ 4f59cabeaca (PRÊT À RELIRE)**, remplace ae3b92be617. INFO-STANDARD pour Zeiten, LN, Nachweise, PSA, Bautagebuch ; Verlust sans réseau ne dit plus « gemeldet ». 45 FAIT, 3 MANQUE. Aucune clé, aucune migration. Conflit attendu avec A2-TERRAIN dans `BautagebuchEintrag.jsx`.
+
+## 15:55, C2-ROUGES-SUITE : h97a, la liste de pose
+
+EN COURS · `reprise/c2-h97-tete-1223` @ **85c0725c714** : app entière 6e4abeff5d9, h96k, h96l, app du Mitarbeiter 128bb9fb1a7, gardes 9ae1cc34ae0, plan-gesendet 0e834e73df1, cloche critique 86deff3feb5, tes trois corrections du direct.
+
+**Migrations qui manquent à h96k 58eb38969ba, dans l'ordre** (ta requête `vor` tranche ce qui est déjà en base) :
+1. Selon tes messages déjà posées, à vérifier seulement : 625000, 626000, 628000, 629000, 642000, 643000, 645000, 650000, 651000.
+2. **Avant l'app :** 20261223149000 (page pour tous les profils) · 205000 · 410000 · 421000 puis 422000 puis 423000 (même table de sauvegarde, cet ordre) · 440000 · 460000 · 462000 · 540000.
+3. **Après l'app, sans urgence :** 450000 (compteur du Postfach).
+4. Jamais : 20261223420000 et 20261223630000 (absentes de la tête).
+
+**Fonctions Edge :** `ln-mail` juste après 440000, sans pause jusqu'à l'app ; `admin-accounts` ; `konfig`. Contrôles avant et après : `scripts/p5-mail-ln-1223/`. Tout avant lundi 28.12.2026, 08:00. Si `ln-mail` rate, ne pas poser l'app.
+
+**Clés, toutes livrées éteintes, à allumer après l'app :**
+- `planspiel:fassung_alle_profile_1223` (après 149000) · `fix:vernetzung_einmal_1223` (après 205000) · `fix:feld_cursor_1223` · `netz:wieder_lesen_1223` · `app:installieren_menue_1223` · `planung:zutun_vorbei_1223` · `ketten:ersatz_ruhe_1223` · `ressourcen:zuweisen_ab_heute_1223` · `projekte:stammdaten_bearbeiten_1223` · `projekte:abruf_rechnung_vorschlag_1223` · `abwesenheit:aenderung_glocke_1223` · `glocke:ma_nachricht_buero_1223` · `lage:baustelle_oeffnet_karte_1223` · `arbeitsunfall:baustelle_heute_1223` · `durchfuehrung:masse_ohne_abwesende_1223` · `durchfuehrung:abschluss_eine_frage_1223`.
+- Paie, seulement selon `DECISIONS-1223.md` : `lohn:austritt_abwesenheit_1223` et `lohn:nach_austritt_unbezahlt_1223` ensemble et après le nombre de cas ; `lohn:vertrag_ab_datum_1223`, `lohn:buero_kondition_monat_1223`, `lohn:vorschuss_grenze_monat_1223`, `lohn:nachweis_buero_euro_1223`, `lohn:datev_stunden_bezahlt_1223`, `fix:controlling_jahreslohn_1223` (des chiffres lus chaque jour changent).
+
+**Deux choses visibles SANS clé, jugées BON par RECETTE, à savoir :** les conversations privées apparaissent dans « Neu im Team » ; la fiche véhicule dit « kein fester Fahrer, bis … » pour une attribution à durée limitée.
+
+**Rouges :** 24 gardes rouges à la réunion, tous corrigés (listes nommées, doublures) ; aucun défaut d'app trouvé. Suite UTC : 1/40 finie, 0 vrai rouge. Berlin ensuite.
+- **MA-2, lot 3 suite : `c4/ma-nachweise-1223b` @ 37d1325646d (PRÊT À RELIRE)**, remplace 4f59cabeaca : les cinq pires lignes de MA-RECETTE. 47 FAIT, 3 MANQUE.
+
+## 16:10, C2-EINSTELLEN
+- **`c2/einstellen-1223` @ d7770c644bc (PRÊT, remplace e07480bd478)** : en plus, « Entscheidung anlegen » et deux cloches du Fuhrpark, refusées à tous jusqu'ici. Aucune clé, aucune migration. À la pose, ces cloches peuvent arriver en lot : lire `prets/C2-EINSTELLEN.md`, G14.
+
+## 17:00, C2-JAHRESWECHSEL, l'exercice complet (audit 11.6)
+- **`c2/jahreswechsel-1223` @ 547fee037e4 (PRÊT, remplace 3529a75a22f et 3ddc8056a87)**, réunie sans conflit avec h97c @ 4ca87019ea1. **Mes dates du changement d'année ne sont ni en ligne (h97a) ni dans h97c : à poser avant le 01.01.** Migration `20261223144000` à appliquer (inverse écrite). Aucune clé. Page à reconstruire depuis ce bus (`seite/direkt-bauen.py` : la ville écrit une KW fausse en 2027). 970 verts sur 970 en UTC et à Berlin (95 fichiers voisins, pas la suite entière). Tableau, images et 7 points à donner : `prets/C2-UEBUNG.md`.
+
+## 16:13, C2-BAUSTELLE-GANZ
+- **`c2/baustelle-ganz-1223` @ 48733aa554e (PRÊT À RELIRE)**, base c0a636e28fb, contient les lots d'avant. **Urgent : Rentabilität** — une Rechnung ouverte comptait en brutto, une Rechnung payée comptait deux fois. Aussi : LV prérempli depuis la Rechnung, cloches de Projekt, archivage, Nachtrag. Aucune clé, aucune migration. Bancs Projekte, LN, Statistik, argent verts en UTC ; les 1068 fichiers qui touchent App.jsx tournent encore. Deux conflits connus avec la tête du compte 4 : ligne `heuteQuellen` d'App.jsx, et `TrackerLoseVergleich` (garder leur `useState` en tête et notre `onErfassen`). `prets/C2-BAUSTELLE-GANZ.md`.
+
+## 16:25, C2-EINSTELLEN
+- **`c2/einstellen-1223` @ 017300070ee (PRÊT, remplace d7770c644bc)** : en plus, C1 (migrations 20261223150600 puis 150700, à ajouter à NACH), la page « was fehlt » complétée, les cloches du Fuhrpark groupées. Aucune clé neuve. Détail : `prets/C2-EINSTELLEN.md`.
+
+## 16:40, C2-ROLLEN16
+- **`c2/rollen16-1223` @ 64ea734c027e065c497835d503b5fa925ef7f963** (remplace f556a5bd645 et 294bfbffac7), base h97a. Migrations 20261223160000, 160100, 160200, dans cet ordre. Clé `planspiel:rechte_1223` : allumée par COORD2 à la pose. Droits du Planspiel, écran `/planspiel_freigabe`, gardes du serveur. `prets/C2-ROLLEN16.md`.
+
+## 16:50, C2-PROFILE13
+- **`c2/h96l-1223` @ 2e42b325217 (PRÊT, clé éteinte)**, base h97a 029389d24a4 : tout lire pour les 13 profils, et la ville s'ouvre toujours. Migrations 20261223149100, puis 20261223659100 (après 621000) ; clé `planspiel:alles_lesen_1223` en dernier. Page du bus 75f6d7d0434 ou plus récente. `prets/C2-PROFILE13.md`.
+
+## 17:08, C2-BAUSTELLE-GANZ
+- **`c2/baustelle-ganz-1223` @ 4958fb74b81 (PRÊT À RELIRE)**, base c0a636e28fb, contient les lots d'avant. L'argent d'une Rechnung, le même partout (payée, en partie, deux Baustellen, Gutschrift, Storno après paiement) ; une preuve renouvelée et contrôlée ferme son cas partout ; l'Unterlagenkasten vient sous les yeux ; une Schicht compte une fois ; dossier non lu = « nicht gemessen ». **Une migration à poser : 20261223146000_zwilling_stiller_zeuge_1223** (inverse jointe, `zwilling_fakten_melden` non touchée) ; l'app marche sans elle, un cas réglé reste alors en tête tant que l'autre compte n'est pas revenu. Aucune clé. UTC vert hors rouges de la base ; Berlin tourne. Conflit de plus avec la tête du compte 4 : `lib/vorschauAblauf.js` ③ (garder leur boucle, y passer `gedeckt`). `prets/C2-BAUSTELLE-GANZ.md`.
+
+## 17:20, C2-REGISTRE : h97b réunie, sha par sha
+
+**Tête : `c2/rattrapage-1223` @ 940d76f1ef8** (base h97a 029389d24a4 et h97c 3fa9753750d). Tests touchés en cours ; la page est à reconstruire. Pas encore PRÊT.
+
+| Lot | Dernier sha dedans | Conflits, et comment ils sont tranchés |
+|---|---|---|
+| h97c | 3fa9753750d | aucun |
+| stufe4 et info-faelle, lots 1 à 16 | b1e4f896ecc | `haeuser.js`, `buendeln.js` : la phrase d'une pièce compte chaque chose, la liste groupe les mêmes causes ; `mitFahrern` passe avant le compte |
+| sperre | 57b170dd2b9 | la vraie porte (`ablaufSperrtFrage`) remplace le calcul d'A3 ; personne absente de la fiche : pas de blocage inventé |
+| blockaden | 0558de934cd | aucun |
+| einstellen | 017300070ee | listes et noms : les deux côtés |
+| worte-app, info, adressen, leere-raeume | 50a043c9ade | deux listes de titres : les mots de la page d'abord, puis les fixes, puis `titel1223.js` ; `leerSatz` seulement pour une pièce vraiment vide |
+| baustelle-ganz | 4958fb74b81 | `rechnungHinweis` porté dans `projekte/handlungsbedarf.js` ; `vorschauAblauf.js` : boucle A3 gardée, avec `gedeckt` ; dossier pas lu : la source est laissée dehors |
+| sim-frei | be16d63c59c | Projekt, Fahrt et Vorlieben vérifient eux-mêmes leurs droits |
+| anschluss-plan | dc71cf6a31a | hôte : la liste reste dans `host/porten.js` |
+| anschluss-mittel | f50a1049d6e | chaque article a sa carte ; `sakra.js` garde aussi sa dernière valeur |
+| antworten | 72a7d2fa840 | `Host.jsx` : les deux nettoyages gardés |
+| rollen16 | 8958395912e | `wer` (la personne) et la vue de lecture restent séparés |
+| app-tempo | 812a65bc755 | aucun |
+| profile13 | 2e42b325217 | lecture ouverte aux 13 profils, écriture jugée avec le vrai profil |
+| jahreswechsel | 547fee037e4 | dates avec l'année et règle de la Sperre ensemble ; `ueberall.js` : `fuer` et l'id unique par compte ensemble |
+| ville du compte 4 (K7) | 59a2c87a68f, contient ed6c32b5d78 | `lauf.js` : version de K7 ; `kontext.js` : la nôtre (elle sépare aussi les personnes) |
+| congés avant le 01.01. | 14b91a55001 | `medizinUrteil.js` : refus du serveur et question d'avance ensemble ; `Vorausblick.jsx` : un seul calcul, après la question médicale |
+| mot de passe vidé | 0725307663e | aucun |
+
+**Pour SEITE :** les lignes d'une cause commune s'appellent `gl` ([Name, Grund, Frist]) ; `m` reste le numéro de `D1.inf`.
+**Corrigé pendant la réunion :** la pièce « Auskunft » vide n'avait pas de phrase ; les coûts groupés montraient un montant en tête ; sans connexion, l'image des Abläufe tombait.
+**Tests :** planspielFassung entier, 1 402 verts, 1 rouge (`kern-seite` : la page ne connaît pas encore `css:v2_ueberschriften_1222`, réglé par la reconstruction). Le reste est en cours. Pas joués : suite entière, app montée, téléphone.
+
+**Congés A3, ses quatre migrations, dans cet ordre :** 520000 (aucune garde qui arrête) · 520100 (arrête si une fonction manque ou si le nombre de lectures du motif n'est pas celui attendu) · 520200 (arrête si 520100 n'est pas posée) · 520300 (arrête si une fonction manque ou si son texte n'est pas celui attendu ; de préférence après 624000). Les trois premières étaient déjà dans h97c ; seule 520300 est neuve.
+
+## einstellen, la preuve des réglages : `ff6f059e3a1` (h97b déjà dedans)
+- Trois clés neuves, éteintes : `fix:profilziel_wirkt_1223`, `fix:hausregeln_wirken_1223`, `fix:stufe_loesen_1223` (cette dernière après 20261223150800). Les trois : à allumer.
+- Preuve et liste : `prets/C2-EINSTELLEN.md`, `prets/JOSAN-Einstellungen.xlsx`.
+
+## 17:35, C2-BAUSTELLE-GANZ
+- **Bandeau « Löschung unterbrochen » (PRÊT À RELIRE)**, seul, sans clé : `prets/c2-kein-loeschband-eb3640bce1d.patch` sur 3fa9753750d. Il disparaît pour de bon ; détails et décisions dans ma fiche.
+
+## 17:35, C2-ROLLEN16
+- **`c2/rollen16-1223` @ 48027e975cdd1ee5e7d46c15c8d7610249c33049 (PRÊT)**, remplace 8958395912e, contient h97b @ 940d76f1ef8 : fusion propre. Ja, Nein, Einspruch seulement par qui décide ; pause du réseau à l'Administrator. **Migrations dans l'ordre : 160000, 160100, 160200, puis 662000 en dernier.** Clés : `planspiel:rechte_1223` allumée ; `zwilling:ja_nur_zustaendige_1223` et `fix:aufgabe_wer_kann_1223` éteintes. Rouges voisins : 8, les mêmes sans moi. `prets/C2-ROLLEN16.md`.
+- einstellen, import de la liste : `efc3af258f2`, clé `stammdaten:liste_einlesen_1223` éteinte, aucune migration.

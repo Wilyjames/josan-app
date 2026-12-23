@@ -1,6 +1,6 @@
 # A1-WOCHENPLAN : défauts du Wochenplan et de l'Einsatzplanung (23.12.2026)
 
-**Lots 1 à 3 : 38 défauts trouvés, 37 corrigés, 1 à décider (n° 14, un montant). Une erreur de mon lot 1 est corrigée dans le lot 2 (n° 31) : ne pas prendre 54342a2c430.**
+**Lots 1 à 4 : 48 défauts trouvés, 48 corrigés. Une erreur de mon lot 1 est corrigée dans le lot 2 (n° 31) : ne pas prendre 54342a2c430.**
 
 Mesures : app montée sur le banc `planspiel-abnahme-1222` (monde inventé, clés de la prod H96), base 3ad4ba9ac80, 1440 et 390 px. « Rouge avant » = le test échoue sur 3ad4ba9ac80 et passe sur la branche `c4/app-a1-wochenplan-1223`.
 
@@ -19,7 +19,7 @@ Mesures : app montée sur le banc `planspiel-abnahme-1222` (monde inventé, clé
 | 11 | « Zu tun 10 » le mercredi, dont 4 de lundi et mardi, avec « Ersatz vorschlagen » | Vu | Clé `planung:zutun_vorbei_1223`, **éteinte** : « Schon vorbei (4) », replié, rien d'enlevé | Vu, clé allumée : 6 et 4 | FAIT |
 | 12 | Un « 0 » nu à côté de « Filter » ; recherche sans résultat = « — » ; « 1 fehlen » | Vus | Zéro retiré, phrases claires, « 1 fehlt » | Zéro et phrase vus ; « 1 fehlt » pas rejoué | FAIT |
 | 13 | Chercher un matériel trouvait tous les jours du chantier | Lu dans le code | Le jour qui le porte seulement | « Handlampe » : 1 Schicht | FAIT |
-| 14 | Coût du jour (« Optimierbar ») : le salaire et l'Unterkunft d'une équipe s'additionnent même quand une personne n'a pas de taux ou de loyer connu | Lu dans le code | Un montant affiché changerait : clé et accord du Chef d'abord. Pas touché | | À DÉCIDER |
+| 14 | Coût du jour (Planungs-Assistent d'un Kasten, « Optimierbar ») : une personne sans Stundensatz, une Unterkunft sans loyer ou un trajet sans distance comptait 0 €, et la somme passait pour un total | Rouge avant (4 sur 6) | Décision de COORD4, sans clé : « unvollständig: 2 Sätze fehlen … · bisher bekannt … », les noms dans l'infobulle, et « Satz eingeben » mène à la personne dans Stundenlöhne. Un 0 € saisi reste un vrai 0 | Vu, le saut aussi | FAIT |
 | 15 | Une proposition refusée par la règle s'écrit quand même « übernommen » au Verlauf, avec tous les noms | Lu dans le code ; rouge avant | Seuls les noms vraiment posés ; personne posé = rien d'écrit | Test ; pas rejoué à l'écran | FAIT |
 | 16 | « Rückgängig » après « Tag duplizieren » refuse « Der Kasten wurde inzwischen geändert » : l'app prenait sa propre ligne GSM-R pour la saisie d'un collègue | Vu à l'écran | La ligne de l'app est attendue ; toute autre saisie refuse encore | « Duplizierung zurückgenommen », vu | FAIT |
 | 17 | L'autre bouton, « ↶ Rückgängig » de la bande, n'annulait que cette ligne GSM-R : la copie restait | Vu | Il annule tout le geste | Vu | FAIT |
@@ -44,6 +44,16 @@ Mesures : app montée sur le banc `planspiel-abnahme-1222` (monde inventé, clé
 | 36 | R15 : tout est retenu pour un Nachweis échu, et le message dit « Abwesenheit genehmigt oder Schicht abgelehnt » | Rouge avant | « Nachweis abgelaufen », personne par personne | Test | FAIT |
 | 37 | Une partie seulement des Schichten est retenue : la Schicht retenue recevait quand même la copie envoyée, donc comptait « gesendet » et se montrait au téléphone. **Existe aussi en production** | Rouge avant (3 sur 4) | Elle ne porte pas la copie ; la personne reste à servir ; un second clic sans rien de neuf ne renvoie pas le même plan et dit pourquoi | Test ; pas rejoué à l'écran | FAIT |
 | 38 | « Plan gesendet » pour qui n'a rien reçu (n° 31) : existe en production sans mon lot 1 | Rouge sur 630a1ddafe2 (3 sur 7) | Branche courte `c4/fix-plan-gesendet-1223` | Test, et 2 000 envois au hasard : 0 faux | FAIT |
+| 39 | Coût du jour : le loyer écrit dans le contrat de l'Unterkunft n'était pas lu, elle comptait 0 €. **Le montant du jour change** pour ces Unterkünfte (estimation du plan, pas la paie) | Rouge avant | Le contrat est lu | Test | FAIT |
+| 40 | « Fahrten » de la semaine : un trajet sans distance connue disparaissait des km et des € sans un mot | Rouge avant (km) | « mindestens … km », « Kosten fehlen für n Schichten · bisher bekannt … » | Test pour les km ; bande pas vue à l'écran | FAIT |
+| 41 | Tagesübersicht « 49 (zählend) », Wochenbilanz « 53 » | Vu | « 49 bestätigt · 53 geplant » et l'inverse, les deux nombres sur les deux écrans, un seul calcul ; une absence accordée ne compte dans aucun des deux | Vu : 49 et 53, 367:30 et 397:30 sur les deux | FAIT |
+| 42 | PDF et Excel de la semaine sans matériel | Vu | Une ligne « Material » par jour, avec les mots du message envoyé au Mitarbeiter | PDF vu ; Excel relu par test | FAIT |
+| 43 | « Los Los 2 » dans la puce du projet | Vu | « Los 2 » | Tests | FAIT |
+| 44 | « Ersatz vorbereiten » (A2) : la personne choisie n'est pas marquée, la suite est sous onze candidats | Joué | « gewählt », et « Weiter zur Bestätigung » sur la ligne et en haut | Joué en entier jusqu'à l'étape 1 faite | FAIT |
+| 45 | Même feuille : « noch nicht gestartet » après le départ ; rien ne dit qu'il faut « Ausführen » à chaque étape ; mots techniques (« Tür », « Katalogzeile », « #1 ») | Joué | « gestartet, noch kein Schritt erledigt », « Als Nächstes: 1 · … », mots simples | Joué | FAIT |
+| 46 | La bande « Wirkung » recouvrait encore cette feuille au bureau (ma correction n° 1 était trop haute), et passait sous le Kasten ouvert au téléphone | Vu au bureau ; lu pour le téléphone | Sous toute fenêtre au bureau, au-dessus du Kasten ouvert au téléphone | Test ; pas rejoué à l'écran | FAIT |
+| 47 | Bestätigungen : une personne dont la Krankmeldung est confirmée reste « 5/5 bestätigt » (A2) | Vu | « 2/2 · 3 abwesend » ; un refus reste un refus | Vu. L'ancien nombre reste jusqu'à 3 s, le temps de l'enregistrement | FAIT |
+| 48 | Anträge : « → Ersatz suchen » n'est pas cliquable et disparaît après la confirmation (A2) | Vu | Une ligne par Schicht à couvrir, elle ouvre le Kasten, aussi après la confirmation | Vu | FAIT |
 
 **Pas un défaut : les quatre rangées de boutons par Baustelle au téléphone** (CSS-TELEFON). 296 px avant le premier nom, mais c'est une décision du propriétaire du 08.11. : « aucune fonction cachée, pas de menu ⋯ » (`refonte/dispo.js`, 84c8d9b7a61). Rien changé. Proposition pour le Chef : tout garder visible, mais placer ces boutons SOUS l'équipe.
 
@@ -51,10 +61,8 @@ Mesures : app montée sur le banc `planspiel-abnahme-1222` (monde inventé, clé
 
 Wochen-Übersicht recomptée depuis les cartes : 58 Schichten en KW 52 (60 posées, moins les 2 de la Schicht annulée), juste. Tagesübersicht : « Einsätze heute 11 » juste.
 
-**Question 1 :** pour la même semaine, la Tagesübersicht dit « Schichten Woche (zählend) » 49 / 367:30 h et la Wochenbilanz 53 / 397:30 h. C'est voulu dans le code (la première ne compte que le confirmé, la seconde le planifié sans absents ni refus), mais seul le mot « zählend » le dit. L'écrire en clair (« nur bestätigt » / « geplant ») ? Rien changé.
+Questions 1 et 2 : décidées par COORD4, faites (n° 41 et 42).
 
-**Question 2 :** le PDF et l'Excel de la semaine ne portent pas le matériel. Voulu ou non ? Je n'ai rien changé.
-
-**Pour d'autres :** profil Material, 403 sur `planbar_medizinisch` (SRV1-FEHLER) ; Prognose « keine sichere Lücke » alors qu'un poste est sans personne vendredi, et « Zuerst: Rechnung fehlt » pour tous les profils (Zwilling) ; « Los Los 2 » dans la puce Projekt du plan (P1) ; carte « Meine Tauschanträge » au téléphone : ni la Schicht ni le collègue demandé n'y sont écrits, seulement le motif (MA-TELEFON, `MaSonstigeAntraege.jsx:517-536`).
+**Pour d'autres :** profil Material, 403 sur `planbar_medizinisch` (SRV1-FEHLER) ; Prognose « keine sichere Lücke » alors qu'un poste est sans personne vendredi, et « Zuerst: Rechnung fehlt » pour tous les profils (Zwilling) ; carte « Meine Tauschanträge » au téléphone : ni la Schicht ni le collègue demandé n'y sont écrits, seulement le motif (MA-TELEFON prévenue, `MaSonstigeAntraege.jsx:517-536`).
 
 **Pas regardé :** Zwilling d'un Kasten ; Tausch au-delà de l'envoi de la demande (réponse du collègue, décision du bureau), déjà au programme de MA-TELEFON ; vitesse, pas mesurée.

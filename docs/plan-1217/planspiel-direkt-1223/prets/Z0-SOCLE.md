@@ -1,5 +1,48 @@
-PRÊT · socle 15 · c4/zwilling-neu-socle-1223 @ 7a5d5c5164b · remplace le 11, qu'il contient · tête smart 0daa78b28fe réunie · clés éteintes
+PRÊT · la ligne riche commune (INFO-STANDARD) · c4/info-zeile-1223 @ fc44a76143c · sur 7bed6130f5b · affichage seul, pas de clé (celle de l'écran qui la prend)
 
+1. `import { InfoListe } from "src/modules/gemeinsam/info/InfoZeile.jsx"` ; `<InfoListe punkte={[…]} oeffnen={(ziel, punkt) => …} gut="61 von 75 Schichten sind sicher." />`. Une seule ligne : `<ul className="iz"><InfoZeile punkt={p} oeffnen={…} /></ul>`.
+2. Un `punkt` : `{ id, gruppe: "jetzt"|"heute"|"woche"|"spaeter", was, wen, seit, bis, warum, folge, tun: { text, dran, ziel }, woher, anzahl, einheit, eintraege: [{ id, text, ziel }] }`.
+3. Pour l'ordre seulement : `stunden`, `personen` (nombres), `bisZeit` (ISO). La liste trie elle-même.
+4. Tous les textes arrivent faits, en allemand. `seit` et `bis` : l'heure ou la date ; « seit » et « bis » s'ajoutent s'ils manquent.
+5. Fermée : Was, seit/bis, Folge, nombre. Ouverte : les autres réponses, un bouton (`tun.ziel`), la liste derrière le nombre.
+6. Pas su : laisser vide. La ligne écrit « Grund nicht eingetragen », « Folge nicht berechnet »… Ne rien inventer.
+7. Le geste pour compléter : `ergaenzen: { warum: { text: "Grund eintragen", ziel } }`.
+8. Plus de 12 lignes : groupes avec leur compte et recherche, tout seuls.
+9. `punkte={null}` = pas lu (« Nicht gelesen. »), `[]` = rien.
+   Échéance dépassée : `seit` = cette date et `ueberfaellig: true` → « überfällig seit … ». Une carte qui a déjà son titre et son bouton : `<InfoAntworten punkt={p} ohne={["folge"]} />`.
+10. La preuve : `zaehlen(punkt)` dans `info.js` donne combien des sept réponses y sont. `eintraege.length` doit être `anzahl` : à vérifier par l'écran.
+
+---
+
+PRÊT · socle 19 · c4/zwilling-neu-socle-1223 @ 19b83e1bde9 · contient la tête be920bc6da0 · sous `zwilling:nach_planspiel_1223`
+
+- **19** : contient la tête 3515e49cfbc et z1-info a576f070e4e (conflit dans `kern/rechner.js`, les deux côtés gardés). `kern/zuwachs.js` : « 4 neue seit 15:36 Uhr: Schichten ohne Besetzung » en haut de Mein Zwilling, une demi-heure (vu au banc, chefin 360, après l'écran Plan). La Lage neuve ne le montre pas encore : `zuwachs.sieh(wer, liste)`. « Lager fast leer » dit quel article (`lib/c2Quellen.js`, sous la clé).
+- **18, INFO-STANDARD sur « Was jetzt bei dir liegt »** : chaque carte (Mein Zwilling, Lage neuve, Mitarbeiter) a « Mehr dazu » : wen, seit wann / bis wann, warum, was tun und wer dran ist, woher. `kern/info.js` traduit la carte. Compté au banc, 20 cartes : chefin (10) 5 à 7 réponses sur 7, einsatzleiter (5) 5 à 6, fuhrpark (5) 6 à 7. Rien ne déborde à 360.
+- Ce qui manque le plus : le début (« Beginn nicht eingetragen »), que les cas calculés ne portent pas ; puis les personnes d'un Schichttausch.
+- TÜV : dépassé « ist abgelaufen », à venir « läuft bald ab » ; carte dépassée « Überfällig seit ». L'ancienne Lage garde son texte (lib/entscheidungen.js), pas touché.
+- **Le nombre de « Was ist heute meins? »** (socle 17) : ce n'était pas l'écran ouvert mais la minute. Le navigateur mesurait une centaine de cas en quelques secondes et attendait 60 s pour les publier ; la liste lit la file du serveur. Mesuré au banc sans rien ouvrir : 2 → 99 à 55 s ; maintenant 99 à 2 s. Jusque-là la liste nomme « Abgleich mit dem Wochenplan », et Josan dit « Noch nicht alles gelesen. Bisher … ».
+- Banc d'ABNAHME-2 (`zahl-stabil.mjs`), chefin : 99 dès la première question, 103 après l'écran Plan ; « Was brennt heute? » 8 / 19 du début à la fin.
+- **99 → 103 reste, et c'est vrai** : ouvrir le Wochenplan fait l'Abgleich des absences, qui ÉCRIT quatre faits « Ausfall ». Quatre choses nouvelles, pas quatre choses lues en retard. Le faire au démarrage serait une écriture sans geste : pas changé.
+- **Carte des 16** : elle garde sa place ; « Bestätigte Schichten ohne Leistungsnachweis: 4 » vient dessous, ou sous « neue anzeigen ».
+- Touche `zwillingZustand/zustand.js`, `laden.js` et `planspielFassung/josan/liegt.js`.
+- **Tests** : 1823 verts + 1 échec attendu (zwillingNeu, zwillingZustand, josan, zwillingRegler/__tests__).
+
+---
+
+PRÊT · clavier et lecteur d'écran au bureau · c4/app-tastatur-1223 @ bd37980a975 · depuis l'app entière 6e4abeff5d9 · clé neuve **`ui:tastatur_1223`**, éteinte
+
+- Clé AN, `src/lib/tastatur1223.js` : une fenêtre prend le focus, Tab y tourne, Échap appuie sur SON bouton « Schließen / × / Abbrechen » (sa question « nicht gespeichert » vient donc aussi), le focus revient au bouton d'origine. Champs et boutons réduits à un signe reçoivent un nom.
+- Échap ne ferme pas : depuis un champ, pendant une signature (feuille de l'Übergabeprotokoll), sans bouton de fermeture visible.
+- Hors clé : `aria-label` sur les boutons muets de 19 écrans, jamais montré. Fichiers épinglés (App.jsx, Stammdaten, Lohn, Verwaltung, Datencenter…) non touchés : nommés seulement clé AN.
+- Vu dans l'app construite, chefin, 1440, clé AN : 11 écrans, 0 bouton muet (124 avant), 19 champs sans autre nom que leur texte d'exemple (215 avant sur 7 écrans). 5 fenêtres essayées : Tab ne sort jamais ; 4 se ferment à Échap, la 5e porte une signature.
+- **Pas vu** : les autres profils, le téléphone, un vrai lecteur d'écran.
+- **Tests** : 8 du banc, UTC et Berlin. 2147 fichiers des modules touchés : 6 rouges de moi, corrigés et rejoués verts ; les autres rouges sont aussi sur 6e4abeff5d9.
+
+---
+
+PRÊT · socle 16 · c4/zwilling-neu-socle-1223 @ 02506d672b1 · remplace le 11, qu'il contient · tête smart 0daa78b28fe réunie · clés éteintes
+
+- **16** (ABNAHME-3, « 16 puis 4 ») : deux mesures, deux titres : « Offene Leistungsnachweise der Woche » et « Bestätigte Schichten ohne Leistungsnachweis ». `zeigen` ouvre aussi un volet fermé (c8b1271f1be).
 - **15** : la carte des Zusagen dit les deux nombres (« 3 Schichten ohne Zusage · 7 Zusagen offen ») ; la Meldung réunie s'appelle « Offene Zusagen: 7 ». Une tâche se retrouve par son titre après « Öffnen ».
 - **14, à poser avant tout Worker** : `medizinProfilSetzen(profil)` dans les DEUX Workers (`zwillingNeu/kern/rechner.js`, `planspielFassung/direkt/arbeiter/motor.js`). Sans cette ligne, un Nachweis que le serveur ne montre pas au profil passait pour « en ordre ». motor.js seul, depuis h96g : branche `c4/worker-profil-1223` @ c85f186efa7. Page contre Worker : 0 valeur différente sur 11 profils (51 avant pour l'Einsatzleitung). Lectures du calcul : 99 → 49 (Einsatzleitung). La direction voit jusqu'à 3 cartes urgentes tout de suite ; une carte réunie garde sa place sous de nouveaux numéros.
 - **13** : `kern/zeigen.js`, appelé par les cartes : l'écran ouvert commence en haut, puis la ligne nommée vient au milieu et se marque (`data-suchziel`) ; un doigt l'arrête. Clé neuve **`fix:v2_tuev_je_tag_1223`**, éteinte, fiche `docs/schalter/fix-v2-tuev-je-tag-1223.md` : TÜV jugé jour par jour. Touche `v2/anschluss/lesen.js`, `v2/ressourcen/fahrzeug.js`, `simkern/lage.js`, `direkt/bauer/bew.js` ; éteinte = sortie identique.
@@ -110,3 +153,41 @@ PRÊT · socle 1 et 2 · c4/zwilling-neu-socle-1223 @ 4c7e87b72e8 · base c8df5b
 - Sans FAELLE et DRAN, la liste ne contient que la file de la Lage et nomme le reste dans `nichtGelesen`. « Niemand eingeteilt » n'existe que dans FAELLE : il manque tant que personne ne le fournit aux écrans hors du Planspiel. À régler avec Z5 et COORD2.
 - Le titre d'un cas du Planspiel et le groupe du même sujet peuvent porter deux nombres (Schichten à venir d'un côté, faits ouverts de l'autre). Pas encore réglé.
 - La direction ne voit pas les cas « Niemand eingeteilt » des autres profils dans sa liste.
+
+## Socle 20 · `c4/zwilling-neu-socle-1223` @ f6dfbcd9bf3 (contient la tête 4b0ff78be59)
+
+1. **Steuerung** : « kein Schritt des Zwillings wartet auf dich » ; « Tages-Abläufe beginnen von selbst » (plus de « Netz »).
+2. **« Direkt zu », deux clics au plus.** Clé `ui:direkt_zu_1223`, éteinte (fiche `docs/schalter/ui-direkt-zu-1223.md`). Une rangée sous les onglets d'une Zentrale : un clic ouvre l'onglet et le panneau fermé. Rien n'est ôté ; jamais un geste, seulement onglets, panneaux et listes ; seulement les onglets que le profil a déjà. Ajouter une fonction : une ligne dans `src/modules/gemeinsam/direkt/direktZu.js`.
+
+| Module | Fonctions à plus de 2 clics, clé éteinte | Clé allumée |
+|---|---|---|
+| QM | 22 | 1 (« Liste schließen », un bouton de fermeture) |
+| Abläufe | 31 sur 161 vues | 2 sur 210 vues |
+| Controlling | 17 sur 100 | 1 sur 104 (un second Beleg), avec les trois ancres d’A6, version commune |
+
+Mesuré avec l'outil de RECETTE, complété d'un clic par bouton « Direkt zu », monde inventé, clés du banc (`nach_planspiel_1223` allumée : d'où 31 et non 48, 17 et non 40). Compté sur le code final. Reste dans Abläufe : « Zielgespräch planen » (une ligne par personne) et un bouton de fermeture.
+3. **Début des cas calculés** : la carte lit `lage.seit` (et bis, wen, warum, folge, quelle) de C2-INFO-FAELLE ; écrit dans leur fiche. Visible seulement quand `c2/stufe4-1223` sera réunie : pas vu ensemble à l'écran.
+
+Tests : 7 874 joués, 18 rouges, les mêmes que sur la tête 4b0ff78be59 sans mon travail (épingles sur App.jsx, PilotPult, ProjektierungBereich, buildGeld …). Vu : 1440 et 360, clair ; Controlling 360 en sombre. Pas vu : Safari, vrai téléphone.
+
+## Socle 21 · `c4/zwilling-neu-socle-1223` @ 29e9e8e05e4 (contient la tête 1592b2542ac)
+
+1. **Josan, 29 → 24 → 29 (ABNAHME-2)** : chaque question repartait de la liste sans les cas calculés. Le dernier résultat de la session reste jusqu'au nouveau ; si une lecture tombe, il reste aussi. Un nombre partiel se dit « Noch nicht alles gelesen. Bisher … ». Rejoué avec `zahl-frueh.mjs` : Einsatzleiter 29 sans bouger, 100 s ; Lohn « Bisher … 1 », puis 11.
+2. **Mein digitaler Zwilling à 768** : saut 0,28 → 0,06 (chefin), 0,09 → 0,06 (Einsatzleiter). La place des cinq cartes est tenue pendant la lecture. Le 0,06 qui reste vient de l'en-tête de l'app au changement d'écran.
+3. **Direkt zu, Controlling** : les trois lignes d'A6. Elles ont besoin de ses ancres, déjà dans `c4/app-gesamt-1223`.
+4. **`c2/stufe4-1223` : pas réunie.** Six fichiers en conflit dans le moteur des cas (kern-seite.test, faelle/buero, faelle/nachlauf, teile/faelle, faelle_a, faelle_werkzeug), avec de vraies différences de calcul. À réunir par C2-INFO-FAELLE. La carte garde ses réponses d'aujourd'hui en attendant.
+
+Tests : dossiers touchés, 375 verts ; série entière pas rejouée.
+
+## Socle 22 · `c4/zwilling-neu-socle-1223` @ b814d35e9b1 (contient `c4/app-gesamt-1223` avec le socle 20 et A6)
+
+1. **« Pflichten vor dem Einsatz » 56 ou 97 (ABNAHME-3)** : la carte comptait 41 préavis en plus des 56 choses qu'ils annoncent. Maintenant 56 sur la carte et au thème, chez Direction, Administrator et QM (vu). Le total des points ouverts ne change pas.
+2. **Direkt zu, les autres modules** (clé `ui:direkt_zu_1223`, éteinte), au-delà de deux clics, clé éteinte → allumée :
+
+| Disposition | Kraftstoff | Material | Leistungsnachweise |
+|---|---|---|---|
+| 44 → 3 | 22 → 8 | 15 → 3 | 20 → 11 |
+
+Ce qui reste : surtout des choix sur une ligne précise (une Baustelle, un LN, un Fahrzeug) et les filtres de Kraftstoff. **Fuhrpark reste à 31, Personal à 2** : essayé pour Fuhrpark, aucun gain, retiré. Là, il faut changer l'écran lui-même (le détail et le choix du Fahrer sont sur chaque ligne).
+
+Tests : dossiers touchés, série entière pas rejouée. Boutons essayés un par un à 360, sauf les deux de l'archive LN, seulement à 1440.

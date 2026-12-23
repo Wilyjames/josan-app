@@ -19,14 +19,14 @@ function szene() {
   if (S.live) return ereignis(S.live.i); if (S.modus === 1) return ereignis(S.vf);
   if (S.modus === 3) { const h = RE.m.kommt.k.h[S.hor], g = new Set(), l = [...h.jo.map(q => q[0]), ...h.rot.map(q => q[5] && OBJ[q[5][2]] ? OBJ[q[5][2]].l.find(y => /^bs\./.test(y)) : null)].filter(k => k && O[oid(k)] && oid(k) !== 'zw.tuerme' && !g.has(k) && g.add(k)).slice(0, 6); return { o: 'ort.zeit', c: C.gelb, w: l.map(k => wegVon(['vo', k, 'uhr', h.k === '1h' ? 'rot' : 'gelb', 'v'])), k: '0', b: {}, org: 'org.voraus' }; }
   if (S.modus === 2) return simSzene();
-  if (!hatFall()) return { o: 'prof.lohn', c: C.soft, w: [], k: '6', b: {} };
+  if (!hatFall()) return S.profil === 'lo' ? { o: 'prof.lohn', c: C.soft, w: [], k: '6', b: {} } : { o: oid(S.profil), c: !UNGELESEN.has('faelle') && ohneFall(S.profil) ? C.gelb : C.soft, w: [], k: '0', b: {} };   /* kein Fall: Das eigene Haus steht vorn */
   const s = schritt(), f = F();
   if (S.folgen) { const st = oid(f.ort), g = new Set(); return { o: st, c: C[s.c], k: s.k, b: s.b || {}, w: s.r.filter(x => oid(x.k) !== st && !g.has(x.k) && g.add(x.k)).map(x => wegVon([f.ort, x.k, FOLGF[x.k] || 'blatt', x.a === 'x' ? 'rot' : x.a === 'w' ? 'gelb' : 'mint', 'm'])), folgen: 1 }; }
   const W = s.w.map(wegVon); if (s.art === 'jetzt') W.push(...naechsteWege(f, W));
   return { o: oid(s.o), c: C[s.c], w: W, k: s.k, b: s.b || {}, an: s.an, ziel: f.b >= 0 ? 'bs.' + f.f.b : f.ort, plan: s.art === 'plan' || s.art === 'danach' };
 }
 /* ---------- Die Wege kommen aus der Rechnung (R) mit den Annahmen der Probe. Nichts ist vorbereitet: Jede Ansicht fragt R. ---------- */
-const NM = i => (i >= 0 && MA[i] ? MA[i].n : 'Name nicht gelesen'), FZN = i => (i >= 0 && OBJ[i] ? OBJ[i].n : 'Fahrzeug'), stdM = m => (m == null ? 'nicht gelesen' : std(m / 60)), ABC = i => 'ABCDEF'[i] || '?';
+const NM = i => (i >= 0 && MA[i] ? MA[i].n : i < -100 ? 'Neue Person' : 'Name nicht gelesen'), FZN = i => (i >= 0 && OBJ[i] ? OBJ[i].n : 'Fahrzeug'), stdM = m => (m == null ? 'nicht gelesen' : std(m / 60)), ABC = i => 'ABCDEF'[i] || '?';
 const PKEY = { einsatzleiter: 'el', projektmanager: 'pm', teamleiter: 'tl', lnb: 'ln', statistiker: 'st', verwaltung: 'vw', qm: 'qm', fuhrpark: 'fp', fahrgemeinschaft: 'fg', unterkunft: 'uk', material: 'ma', kraftstoff: 'kr', master: 'ad', mitarbeiter: 'mi', sakra: 'sa', chefin: 'gf', lohn: 'lo' };
 /* Die Form, die Tafeln und Fenster schon kennen ; x ist der gerechnete Weg selbst (Personen, Fahrzeuge, Schichten, Kette, Bedingungen). */
 /* Der Titel zählt, was man auf der Karte sieht: verschiedene Personen und verschiedene Fahrzeuge (der Rechenkern zählt Fahrzeugwechsel je Schicht). */
@@ -71,9 +71,9 @@ function fallGleich() {
   for (const fall of FALL) { if (!GERECHNET(fall.id)) { const g = typeof NEHMEN !== 'undefined' ? NEHMEN.von(fall.id) : null, l = fall.f.opt.map(statO), i = g ? g.i : Math.min(AN.gewaehlt[fall.id] || 0, Math.max(0, l.length - 1)); danachBau(fall, l[i], i, g ? g.wort() : '', g); continue; } const r = R.fall(fall.id); if (!r) continue; const l = ALT(r), g = typeof NEHMEN !== 'undefined' ? NEHMEN.von(fall.id) : null;
     fall.f.opt = l; const i = g ? g.i : Math.min(AN.gewaehlt[fall.id] || 0, Math.max(0, l.length - 1)); danachBau(fall, g ? g.o : l[i], i, g ? g.wort() : '', g); }
 }
-const KOMB = () => { const w = R.woche(); if (!w || !w.gelesen) return []; const k = ANFAHRT.stand() + (R.ziel('woche') ? '+' : ''); if (!w.komb || w.kombK !== k) { w.komb = einmal(w.opt.map(altO)).map((a, i) => { const o = a.x.ur || a.x, zw = R.ziel('woche'), voll = a.anf.voll, mit = zw && zw.gelesen; return { ...a, ...(mit ? { std: (voll - a.anf.verl) / 60, voll: voll / 60 } : {}), w: o.warum.map(t => t.replace(/Option (\d)/g, (_, d) => 'Plan ' + ABC(d - 1))), t: 'Plan ' + ABC(i), u: o.satz, of: (mit ? STUNDEN.rechne(zw, o.wahl).off - voll + a.anf.verl : o.off + a.anf.verl) / 60, pl: w.plaene.filter(p => a.raenge.includes(p.rang)).map(p => p.titel) }; }); w.kombK = k; } return w.komb; }, HALT = RE.m.halt.h;
+const KOMB = () => { const w = R.woche(); if (!w || !w.gelesen) return []; const k = ANFAHRT.stand() + (R.ziel('woche') ? '+' : ''); if (!w.komb || w.kombK !== k) { w.komb = einmal(w.opt.map(altO)).map((a, i) => { const o = a.x.ur || a.x, zw = R.ziel('woche'), T = zw && zw.gelesen ? STUNDEN.rechne(zw, o.wahl) : null, ger = T ? T.mach + T.wartet : 0; /* dieselbe Rechnung wie der Streifen (STUNDEN): je Schicht nie mehr, als wirklich offen ist */ return { ...a, ...(T ? { std: ger / 60, voll: T.moeg / 60 } : {}), w: o.warum.map(t => t.replace(/Option (\d)/g, (_, d) => 'Plan ' + ABC(d - 1))), t: 'Plan ' + ABC(i), u: o.satz, of: (T ? T.off - ger : o.off + a.anf.verl) / 60, pl: w.plaene.filter(p => a.raenge.includes(p.rang)).map(p => p.titel) }; }); w.kombK = k; } return w.komb; }, HALT = RE.m.halt.h;
 /* Vom Ziel her: das gewählte Ziel, die gewünschten Stunden, und genau die Schritte, die dafür nötig sind. */
-const ZIELE = () => { const z = R.ziel('woche'); return z && z.gelesen ? z.ziele : null; }, ZIEL = () => { const l = ZIELE(); return l ? R.ziel((l[S.zi] || l[0]).id) : null; };
+const ZIELE = () => { const z = R.ziel('woche'); return z && z.gelesen ? z.ziele : null; }, ZIEL = () => { const l = ZIELE(); if (l) return R.ziel((l[S.zi] || l[0]).id); const z = R.ziel('woche'); return z && !z.gelesen ? z : null; };
 const MZ = () => { const l = ZIELE(); return l ? l[S.zi] || l[0] : { t: 'Die ganze Woche hält' }; };
 /* h = Stellung des Reglers in ganzen Stunden ; die letzte Stellung ist genau das Mögliche, auf die Minute (H = Ziel in Stunden, nicht abgeschnitten).
    Mit einer Obergrenze gibt es mehrere Auswahlen (q.deckel.wege) ; S.zk wählt eine, 0 = die erste. Die Suche wird gemerkt, bis sich Ziel, Grenze oder ein Preis ändert. */
@@ -89,6 +89,7 @@ function zielSchritte() { const z = ZIEL(); return !z || !z.gelesen ? null : zie
 function simSzene() {
   const lw = (l, m = 8) => { const g = new Set(); return l.filter(q => ort(q[0]) !== ort(q[1]) && !g.has(q[0] + q[1]) && g.add(q[0] + q[1])).slice(0, m).map(wegVon); };
   if (S.sim === 0) { const o = opts()[S.opt] || opts()[0]; if (!o) return { o: oid(F().ort), c: C.lila, w: [], k: '0', b: {} }; return { o: F().f.b >= 0 ? 'bs.' + F().f.b : oid(F().ort), c: C.lila, w: lw(wegeO(F().f, o).map(q => [q[0], q[1], q[2], 'lila', 'v'])), k: F().s[F().j].k.replace('!', '?'), b: {} }; }
+  if (S.sim === 6) { const z = WW.szene(); return { o: z.o, c: C.lila, w: lw(z.bs.map(b => ['bs.' + b, 'zw', 'lupe', z.rot.has(b) ? 'rot' : 'lila', 'v'])), k: '3?', b: {}, um: 1 }; }
   if (S.sim === 1) { const q = zielSchritte(), b = q && q.z.ziele.find(y => y.id === q.z.zid); return { o: b && b.b >= 0 ? 'bs.' + b.b : 'bs', c: C.lila, w: q ? lw(wahlWege(q.n), 12) : [], k: '3?', b: {}, um: 1 }; }
   if (S.sim === 2) { const w = R.woche(), g = w && w.gelesen ? w.bau.filter(q => q.off > 0 && q.b >= 0) : []; return { o: 'zw.tuerme', c: C.lila, w: lw(g.map(q => ['bs.' + q.b, 'zw', 'lupe', 'lila', 'v'])), k: '3?', b: w && w.gelesen ? Object.fromEntries(w.bed.filter(q => q.d === 'rot' || q.d === 'achtung').map(q => [q.key, q.d === 'rot' ? 'x' : 'w'])) : {}, alleB: 1 }; }
   if (S.sim === 3) { const k = KOMB()[S.wert] || KOMB()[0]; return { o: 'org.vorschlag', c: C.lila, w: k ? lw(wahlWege(k.x.wahl), 12) : [], k: '3?', b: {} }; }

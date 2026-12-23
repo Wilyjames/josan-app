@@ -57,12 +57,53 @@
 
 **Mesuré, sans défaut** : 390 en clair (direction, Teamleiter, Statistiker, Administrator, Projektmanager) et 1024 (Teamleiter, Statistiker, Einsatzleiter), douze écrans du bloc : aucun débordement ; 390 sombre (direction) : aucun texte illisible trouvé.
 
+## Lot 5 : les exports ouverts pour de vrai (23.12.)
+| Nr | Écran | Défaut | Cause | Correction | État |
+|---|---|---|---|---|---|
+| 36 | PDF Fuhrpark (Übergabe, 2 modèles) | « Łukasz » s'imprimait « Aukasz » | protection des lettres absente | les deux PDF passent par la règle de la maison | FAIT |
+| 37 | Lohn : CSV, PDF, Excel, Gesamt, Verlauf | message vert « exportiert » pour un fichier vide | seul le DATEV disait le compte | « Die Datei ist leer: 0 von 17 freigegeben. » ou « teilweise — 14 von 17 freigegeben » ; le fichier ne change pas | FAIT |
+| 38 | Rentabilität, PDF | « Im Minus 3 » au-dessus de 6 lignes négatives | les lignes sans Erlös ne sont pas jugées, le PDF ne le disait pas | sous-ligne « 3 ohne Erlös, nicht bewertbar » | FAIT |
+| 39 | Toutes les tables PDF | montant coupé avant « € » dans une colonne étroite | espace ordinaire | espace insécable | FAIT |
+| 40 | DATEV Buchungsstapel | « erloes, kraftstoff » dans le message ; fichier produit avec 0 écriture | clés internes ; aucun contrôle | les mots des réglages ; 0 écriture = pas de fichier, et la raison | FAIT |
+| 41 | Finanzen, CSV Kosten/Erlöse | nombres « 1234.50 » | point décimal | virgule ; un nom qui commence par « = » n'est plus une formule | FAIT |
+| 42 | CSV Unterkunft, Kraftstoff, Projektierung | un texte « =… » devenait une formule dans Excel | trois copies sans protection | la fonction commune | FAIT |
+| 43 | Kraftstoff, CSV | « im_rahmen », « nicht_berechnet » | clé interne | les mots de l'écran | FAIT |
+| 44 | Kraftstoff, CSV | prévision non calculée écrite 0 € | la règle de l'écran (« — ») manquait | case vide | FAIT |
+| 45 | Kraftstoff, Buchhaltung | une lecture en panne disait « Wird geladen » pour toujours | erreur ignorée | la panne est dite, l'export dit pourquoi il est gris | FAIT |
+| 46 | Dokumentation, PDF interne et Auftraggeber ; livre LN | « Leistungsnachweis fehlt » sur les lignes du jour, « fehlen 0 » dans le résumé | deux règles | « noch nicht fällig » jusqu'à l'échéance, lignes = compte | FAIT |
+| 47 | Tous les Excel | 12 colonnes imprimées sur trois feuilles, sans en-tête | aucune mise en page | A4, une largeur, en-tête répété | FAIT |
+| 48 | PDF, liste vide ; Verbandbuch | des « — » partout ; date « 2026-12-23 » | — | « Keine Einträge » ; « 23.12.2026 » | FAIT |
+| 49 | Rentabilität | « Prognose » a deux sens | — | « Prognose bis Projektende » au Pilotage | FAIT |
+| 50 | Recherche | aucune tolérance aux fautes | comportement neuf | clé `suche:tippfehler_1223`, **éteinte** ; mêmes droits, jamais sur un numéro | FAIT |
+| 51 | Toutes les listes PDF longues | le total général revenait en bas de chaque page | réglage par défaut | une seule fois, à la fin | FAIT |
+| 52 | Nachtrags-Antrag, PDF | la marque « ▶ » des positions demandées disparaissait | signe inconnu de la police | « » » et sa légende | FAIT |
+| 53 | Nachtrags-Antrag, PDF | case de signature trop basse pour signer | ligne vide ordinaire | hauteur de signature | FAIT |
+
+## Lot 7 : décisions de COORD4 et INFO-STANDARD (détail : `prets/A6-INFO-CONTROLLING.md`)
+| Nr | Écran | Défaut | Correction | État |
+|---|---|---|---|---|
+| 54 | Kosten-Inventar, 1024 | colonnes « Ergebnis » et « Betrag » hors du cadre, choix sur trois lignes dans un bouton figé | tout tient de 390 à 1440 | FAIT |
+| 55 | DATEV Buchungsstapel | dépenses sans compte dites seulement après ; aucun endroit pour donner un compte à un mot de la maison | phrase avant et après, liste, « Konto wählen » ; aucun compte inventé | FAIT |
+| 56 | Lohn-Grundlage, papier | en portrait, colonnes de nombres coupées | paysage | FAIT |
+| 57 | Lohn-Grundlage, CSV et DATEV | personnes non libérées pas dites | question avant, colonne « Freigegeben » dans la CSV | FAIT |
+| 58 | Rentabilität, alarme | Schichten planifiées comptées « geleistet » | « geleistet oder geplant » | FAIT |
+| 59 | Loupe | lecture tombée = « Nichts gefunden. » | la panne et le chargement sont dits | FAIT |
+| 60 | Loupe | liste coupée à 50 sans un mot | dit | FAIT |
+
+INFO-STANDARD : Rentabilität, Monat, Eingegangen, Kosten-Zuordnung et loupe, deux clés éteintes. Pas fait : la page Wirtschaft.
+
 ## MANQUE, trouvés et pas encore corrigés
 | Écran | Défaut |
 |---|---|
-| Rentabilität | « Prognose » a deux sens sur la page (fin de période au Pilotage, 8 semaines au Zwilling) |
-| Recherche | aucune tolérance aux fautes de frappe : c'est un comportement neuf, donc une clé à créer |
-| Kosten-Zuordnung, 1024 | deux libellés de choix coupés (« Direkt auf EINE Baustelle … ») : CSS |
+| Lohn-Grundlage, papier | la file « Lohn-Freigabe » s'imprime derrière le tableau |
+
+| LN, PDF | « Text läuft über » sans dire quel champ |
+
+Lot 8 (détail : `prets/A6-LOT8-AUSGABEN.md`) : 11 trouvés, 10 corrigés.
+
+Lot 9 (détail : `prets/A6-LOT9-RENTABILITAET-NOMS.md`) : les deux montants de la Rentabilität ont deux noms.
+
+Total : 73 trouvés, 71 corrigés, 2 restants.
 
 ## Pour d'autres fenêtres
 - **MA-TELEFON** : la recherche du Mitarbeiter ne trouve ni « Lohn », ni « Urlaub », ni « Einstellungen » ; une Baustelle y donne une longue liste de Schichten répétées.
@@ -72,7 +113,7 @@
 - **P7-LOHN** : `n91-euro-in-den-texten` est rouge sur la tête : `src/modules/lohn/bueroNachweisPdf.js:46` compose « € » à la main.
 
 ## Pas encore regardé
-Team & Rollen avec de vrais comptes (le banc n'a pas ce service) ; impression ; vitesse ; les profils Lohn, Kraftstoff, Fuhrpark, Material, Unterkunft et QM ; un vrai téléphone.
+Team & Rollen avec de vrais comptes (le banc n'a pas ce service) ; vitesse ; un vrai téléphone. Material, Unterkunft et QM : premier écran ouvert et lu, pas chaque bouton.
 
 
 ## Prüfassistent (ordre COORD4 de 12:05Z) · sha 81b290ef3f8

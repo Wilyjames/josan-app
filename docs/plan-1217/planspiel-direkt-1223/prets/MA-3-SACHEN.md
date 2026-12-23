@@ -60,3 +60,91 @@ Contient aussi tout ce qui manquait des lots 1 et 2 à cette tête. Tableau : 34
 6. Menu : une seule entrée « Diese Seite erklären » (décision COORD4).
 7. Mots : « als wichtig gemeldet », « Schicht am 23.12.2026 », plus de point double.
 **Rouges connus, déjà sur la tête :** `dossier-audit-3-1219`, `n301`, `dossier-warum-1219`, `ma-optionen-1219`. Pas jouables ici (navigateur absent) : `f2-zur-anfrage`, `css-start-schirme-1222`. La suite entière n'a pas été jouée.
+
+## Lot 4 : `c4/ma-sachen-1223b` @ 6f2d6daaf43, tête 5d6a295fe04 intégrée (PRÊT À RELIRE)
+« Lectures lentes et tombées ». Mesuré au banc, lectures du plan et des données en 500, à 360 (Mitarbeiter) et 1440 (chefin, 55 écrans). Aucune clé, aucune migration, aucun droit changé. App.jsx : lignes complétées, nombre gardé, nommées dans `_komplemente.js`.
+1. `src/lib/planUngelesen.js` : les semaines non lues sont connues, relues seules (15 s, 60 s, puis 180 s), celle du jour d'abord.
+2. `src/lib/leseFehler.js` : après une relecture réussie, les données arrivent aussi à l'écran (avant, seul le bandeau partait).
+3. Mitarbeiter : Tank, Material, Lohnabrechnungen, Nachweise, Verfügbarkeit, Unterweisungen, bandeau en mots simples.
+4. Bureau : « Noch keine Woche angelegt » n'apparaît plus quand le plan n'est pas lu.
+5. **Perte de données fermée** : « Woche anlegen » et « Direkt in der App starten » refusent une semaine non lue ; elle aurait été écrite vide.
+6. Bande du Zwilling, Prognose, Josan, QM, Abweichungen, Projekte, Projektierung, Unterkunft, Material : plus de « nichts offen » sur une lecture tombée.
+
+**Reste faux pendant une panne (chiffres 0 ou « keine »), par module :** Lohn (« der Monat kann abgeschlossen werden », 0,00 €, « Noch keine Lohnabrechnungen hochgeladen »), Monat & Statistik, Kosten & Erlöse, Kosten-Zuordnung, Fuhrpark (« Fahrzeuge: 0 », 0,00 €, « im Plan »), Material-QR (« Alles zurück im Lager »), Projektierung (compteurs), Abweichungen (compteurs), Aufgaben, Digitaler Zwilling (« 0 von 192 »), Tagesübersicht, Wochen-Übersicht, Unterkunft (« 0 Unterkünfte erfasst »), Mein Konto (« 0 von 23 Konten mit Push »). Outil prêt : `oderLuecke(satz, [clés])` et `nichtAllesGeladen([clés])`.
+
+**Tests :** 1 996 fichiers voisins (UTC). 12 tests rouges restent, les 12 mêmes sur la tête sans mes lignes : `beiseite-verweigert`, `dossier-audit-3-1219`, `entlasten-1215`, `b6bis-wa-leser-garde`, `n301`, `ma-karten-1222`, `titel-normal-ma-1222`, `praefixliste` (2), `dossier-audit-1219-lot2`, `dossier-warum-1219`, `ma-optionen-1219`. Six fichiers demandent un navigateur absent ici. Après la dernière correction (semaine du jour), seuls les fichiers qui la touchent ont été rejoués. Pas mesuré : la vraie base, les lectures seulement lentes.
+
+## Lot 5 : `c4/ma-sachen-1223b` @ edf9849ef99 (PRÊT À RELIRE)
+INFO-STANDARD, côté Mitarbeiter : Anträge, Tank, Chat, Lohnabrechnungen. Aucune clé, aucune migration, aucun droit, aucun calcul de paie. Une source : `src/modules/ma-design/infoSatz.js`. Un champ vide est dit (« Ein Grund ist nicht eingetragen »), rien n'est inventé.
+1. Anträge : depuis quand chez la Disposition, début proche, « Ohne Zusage gilt dein Plan. », date et motif de la décision, « Nachfragen ».
+2. Vorschuss et Tausch : qui doit répondre, à qui reste la Schicht, date de la retenue si elle est inscrite.
+3. Tank : depuis quand, argent envoyé le …, ce qui arrive sans Beleg, « Du musst nichts tun ».
+4. Chat : chaque Abteilung dit à quoi elle sert (avant : « Direkt an die Abteilung » partout).
+5. Lohnabrechnung sans fichier : « Nachfragen » ouvre la Lohnbuchhaltung.
+6. **Défaut trouvé et corrigé :** « Antworten » sous une question de la Disposition ouvrait la liste du chat ; il ouvre maintenant la conversation.
+
+### Preuve du § 6
+Dix lignes choisies pour couvrir les états (demandes inventées, pas tirées au sort). Sept questions par ligne, comptées par moi :
+
+| Ligne | Avant | Après |
+|---|---|---|
+| Urlaub ouvert, commence dans 3 jours | 2 | 5 |
+| Urlaub ouvert depuis 5 jours | 2 | 5 |
+| Urlaub refusé, sans motif | 2 | 5 |
+| Urlaub refusé, avec motif | 3 | 4 |
+| Vorschuss ouvert | 3 | 3 |
+| Vorschuss refusé, sans motif | 3 | 4 |
+| Tank eingereicht | 3 | 4 |
+| Tankbeleg manquant | 3 | 5 |
+| Beleg en vérification | 2 | 4 |
+| Lohnabrechnung sans fichier | 3 | 4 |
+| **Total sur 70** | **26** | **43** |
+
+- **Pas atteint :** « Woher weiß die App das » n'est dit sur aucune ligne. Le Vorschuss ouvert ne dit pas ce qui arrive sans réponse : l'app ne le sait pas.
+- Nombre = liste : Tank « Beleg offen 1 » et une ligne, « Meine Anfragen 4 » et quatre lignes.
+- Touches jusqu'à la conversation : Antrag 2 → 1 ; Lohn 2 → 1 ; Tank refusé 2 → 2.
+- Vitesse, ouverture de l'écran, médiane de 5, en ms avant → après. 390 : Anträge 528 → 534, Tank 529 → 538, Chat 576 → 577. 1440 : 527 → 528, 531 → 529, 626 → 581. Pas de ralentissement visible au banc ; vraie base pas mesurée.
+- Images 390 et 1440, avant et après : `captures/ma3-info/`.
+
+**Tests :** 431 fichiers voisins. Rouges restants : `r33-checkin-nur-am-schichttag` et `dossier-audit-1219-lot2` (ligne de DispoFaden.jsx), rouges aussi sans mes lignes. Quatre tests adaptés à la nouvelle phrase ou au nouveau chemin : `k3-ma-antraege`, `k3-ma-antraege-schirm`, `gespraech-termin-ma-client`, `_ma3-1223-zeilen`. La suite entière n'a pas été jouée. Tausch, Krank, Rückfrage et « Antworten » : vus ensuite à 360 et 1440, rien ne déborde, pas d'erreur.
+
+## Réunion : `c4/ma-sachen-suite-1223` @ 1dda2986cdd (PRÊT À RELIRE)
+Faite depuis `c4/app-entiere-suite-1223` @ 6081f00e6ca, avec les lots 4 et 5. Cette tête a avancé depuis ; toujours aucun conflit.
+Neuf conflits réglés, les deux intentions gardées :
+- Bande du Zwilling : une seule phrase, « nicht gelesen », pour une lecture tombée comme pour une source muette.
+- Material : un seul bloc pour « pas lu » (celui d'A4), avec ma phrase et « – » à la place des nombres.
+- Lohnabrechnungen du Profil : mon état (« Wird geladen … », « Erneut laden ») remplace celui de P7, qui reste dans App.jsx. Son test est adapté.
+- Team : le chemin d'A5 vers la Disposition est gardé, le mien retiré.
+- `chat/fadenBereit.js` est parti, `fadenZuerst.js` reste.
+
+Ajouté après les lignes de MA-RECETTE :
+- Tank : « Beleg offen, seit 5 Tagen » ; « Betrag noch nicht berechenbar » dit pourquoi et « Du kannst trotzdem anfragen. »
+- Vorschuss : « wartet die Anfrage auf die Geschäftsführung oder die Lohnbuchhaltung » (les deux qui en ont le droit).
+- Liste vide : « Tippe oben an, was du brauchst. Hier siehst du dann die Antwort. »
+- **Erreur à moi corrigée :** le lot 5 écrivait « bei der Disposition » pour l'Urlaub ; ce n'est pas elle qui décide. C'est « beim Büro ».
+
+**Tests :** 1 590 fichiers voisins (645 verts sur 648, puis 934 sur 942 ; un des miens, réglé depuis). Rouges restants : 4 fichiers sans navigateur ici ; `r33-checkin-nur-am-schichttag`, `dossier-audit-1219`, `dossier-audit-1219-lot2`, `faehigkeiten-1213`, `modul-verhalten-f5b-app-1213`, `q1-kapitel-1-1213`, rouges aussi sur la tête sans mes lignes. Après les derniers mots, seuls 1 070 tests du Mitarbeiter rejoués. Suite entière pas jouée.
+**Écran :** 360, 390, 1440, serveur présent puis coupé ; bandes du bureau serveur coupé. Pas vus à l'écran : le texte de la liste vide et « Betrag noch nicht berechenbar ».
+**Reste :** Vorschuss et Panne à 3 touches (menus du téléphone : CSS-TELEFON).
+
+## Lot 6 : `c4/ma-sachen-suite-1223` @ f82a4e239da, tête 236f10d83c9 intégrée (PRÊT À RELIRE)
+Au bureau, une lecture tombée ne montre plus « 0 » ni « keine ». Affichage seulement : aucun calcul, droit, clé ou migration.
+**Une règle commune** dans `src/lib/planUngelesen.js` : `zahlOderStrich` (0 devient « – »), `leerSatz` (« Keine … » devient « Gerade ist nicht alles geladen. Hier kann etwas fehlen. »), `zahlenOhneNull` (tuiles du Zwilling). Sans lecture tombée, rien ne change ; un vrai nombre reste ; les phrases de recherche, de choix et de droits restent. La règle est large exprès : dès qu'une source quelconque est tombée, un 0 pourtant exact devient aussi « – ».
+1. Pièces communes : tuiles et textes vides d'App.jsx, `KpiKachel`, `ZwillingBefund`.
+2. Lohn : l'assistant ne dit plus « abschlussbereit » ni « der Monat kann abgeschlossen werden » ; il dit « nicht gelesen ». Au retour du serveur : 131 points graves au banc.
+3. Finanzen, Statistik, Kosten, Fuhrpark (plus de « im Plan » vert), Material, Unterkunft, Projektierung, Abweichungen, Abwesenheiten, Aufgaben, Berichte, Notation, Tagesberichte, Cockpit.
+4. Mitarbeiter, Anträge : la ligne dit aussi d'où vient l'entrée : « Von dir », « Vom Büro für dich », « Von der Baustelle » ; Vorschuss et Tausch « von dir gestellt am … ». La ligne commune de Z0 n'est pas montée : sur ces cartes la phrase est déjà visible sans ouvrir. Tank et Lohnabrechnung ne le disent pas encore.
+
+**Retiré de la liste :** « 0 von 23 Konten mit Push » était vrai, le serveur avait répondu.
+**Reste :** matrice des Tagesberichte (« 0 % » par personne), Cockpit « 0 geplant » et « Kette der Stunde: noch nichts fällig », « Noch kein Rechnungsausgang geladen », total de l'année dans la Kosten-Zuordnung (corrigé après la dernière mesure) ; Lage et GF-Cockpit (« Umfang: 0 Einsätze », « Noch keine Zahlen ») : pas touchés, chez S5 et S1. Heute, Plan, Team du Mitarbeiter : MA-1.
+
+**Mesure :** 38 écrans, chefin, 1440, lectures en 500, avant et après ; 11 écrans sans panne, les vrais 0 sont là ; Lohn, Fuhrpark, Aufgaben aussi à 390, rien ne déborde. Images : `captures/ma3-null/`. Autres profils pas joués en panne. La carte Lohnabrechnungen du Profil avec la phrase de MA-2 n'a pas été revue à l'écran.
+**Tests :** 65 fichiers rouges sur environ 4 000 joués, rejoués avec la tête sans mes lignes : mêmes rouges, 50 tests (navigateur absent, lignes épinglées d'autres lots). Un rouge de plus une fois, `w2-datenschicht` : fichier passager d'un autre test, vert seul. Nouveau test : `ma3-null-heisst-gelesen-1223`. Suite entière pas jouée.
+
+## Lot 7 : `c4/ma-sachen-suite-1223` @ 53d37a35920, tête 236f10d83c9 intégrée (PRÊT À RELIRE)
+1. **Cinq Meldungen en deux touches** (accord de CSS-TELEFON) : dans Team, sous la carte du jour, « Schnell melden » : Krank, Unfall, Panne, Tausch, Vorschuss. Chaque bouton ouvre le formulaire déjà là ; les anciens chemins restent. Panne sans véhicule : la carte « Mein Fahrzeug » vient à l'écran, avec « Dir ist gerade kein Fahrzeug zugeordnet. » Fichiers à part : `maTeamB1/SchnellMelden.jsx`, `schnellMeldungen.js`, `schnell-melden.css`, `lib/schnellStart.js`, `ma-profil/PanneSofort.jsx`.
+2. **Durées** : « verspätet +549′ » → « verspätet · 9 Std. 9 Min. » ; aussi dans la liste du Mitarbeiter et au bureau (`dauerWort` dans `antraege/logic.js`).
+3. **Pour la réunion** : `lib/planUngelesen.js` n'importe plus React ; `usePlanUngelesen` vient de `lib/planUngelesenHook.js`, même fichier que chez MA-1. Garder de chez moi `zahlOderStrich`, `leerSatz`, `zahlenOhneNull`.
+
+**Écran :** les cinq ouverts à 360 et 1440 (conducteur) et à 360 (sans véhicule), Panne aussi à 390 ; une seule ligne à 360, 44 px de haut, rien ne déborde. Rien n'a été envoyé. Images : `captures/ma3-schnell/`. Les durées sont prouvées par le test, pas revues à l'écran.
+**Tests :** 481 fichiers voisins, 20 tests rouges, les mêmes rejoués sans mon lot. Nouveau : `ma3-schnell-melden-1223`. Suite entière pas jouée. `t40-regel-graph-rein` reste rouge pour `urlaubAnteilig.js`, pas à moi.

@@ -78,3 +78,35 @@ Les 14 clés que le Chef veut éteintes restent éteintes.
 - 14:20 · Lohn-Einstellungen, « Ändern » : propose le mois en cours, pas le premier mois ouvert. Aucun montant enregistré ne change.
 - 14:20 · 11 h de repos et 60 h par semaine : personne proposée, classée après, le manque dit avant le oui, sauf si l'app la dit gesperrt (règle du Chef du 18.12.).
 - 14:20 · Clés `glocke:ma_nachricht_buero_1223`, `lage:baustelle_oeffnet_karte_1223`, `durchfuehrung:masse_ohne_abwesende_1223`, `fix:netz_schritt_eins_1223` : oui, après le BON.
+- 14:30 · Personne sans Nachweis (cas 325 BÜP) : proposée, « Nachweis fehlt » dit avant le oui, jamais « zulässig » ni « gerettet » ; même phrase chez Josan et dans le Planungsassistent ; écartée seulement si la Sperre est activée (ordres du Chef du 18.12. et de 14:00).
+
+## 15:11 · tranché par COORD4, selon son Vorschlag (ordre du Chef du 23.12.)
+- « Tutorial » : une seule entrée, « Diese Seite erklären ».
+- Josan écrit « krank » seulement à qui en a déjà le droit ; pour les autres « abwesend ».
+- QM voit les Nachweise qui manquent, avec les droits existants.
+- Vitesse : les trois clés oui, après la grande série et RECETTE.
+- `fix:vorwarnung_eine_zeile_1223` oui (un avertissement n'est plus compté deux fois : les nombres du menu baissent, à dire au Chef).
+- `durchfuehrung:abschluss_eine_frage_1223`, `suche:tippfehler_1223`, `glocke:info_standard_1223`, `ui:tastatur_1223` : oui après le BON.
+- Effacement des notifications lues : reste éteint.
+- Leistungsnachweise : deux nombres partout (offen, überfällig).
+- DATEV, dépenses sans compte connu : aucun compte inventé ; l'écran dit combien restent dehors et les montre. Le compte lui-même est au Steuerberater.
+- « Lohn-Grundlage » avec des personnes non libérées : contenu et montants inchangés, l'écran le dit avant l'export.
+- `netz:wieder_lesen_1223` : oui, après la correction du bandeau.
+
+## 15:21 · corrigé
+- `zwilling:entscheidungen_einsatzleitung_1223` : mon « oui » est retiré. La clé élargit ce qu'un profil voit : c'est au Chef. Éteinte.
+- `komm:ohne_antwort_1223`, `ma:zeiten_nach_schicht_1223` : oui après le BON.
+- L'Abgleich des absences ne se lance pas tout seul au démarrage (il écrit) ; la liste dit ce qui vient de s'ajouter.
+
+## 16:03 · le Chef : « Tranche toutes les questions selon ton Vorschlag. Ne me pose plus rien. »
+- `zwilling:entscheidungen_einsatzleitung_1223` : oui (remplace la ligne de 15:21), avec `zwilling:nach_planspiel_1223`.
+- Führerschein pas saisi : le refus d'aujourd'hui reste.
+- LOTS-VILLE : les quatre pièces neuves partent visibles, `planspiel:ville_prognose_1222` oui.
+- Congés avant le 01.01. : les trois clés oui, après les migrations.
+- « Mehr dazu » reste un lien au-dessus du bouton.
+- `personal:lage_zuerst_1223`, `ressourcen:info_1223`, `ln:postfach_je_baustelle_1223`, `zeiterfassung:lage_zuerst_1223` : oui après le BON.
+
+## 16:31 · suite
+- Menu du téléphone : version B, deux touches partout (ordre du 23.12.), les Zentralen en haut.
+- Wochenplan au bureau : l'ordre des bandeaux fixé par le Chef reste.
+- `ui:direkt_zu_1223`, `komm:reiter_sichtbar_1223`, `projekte:info_standard_1223`, `projekte:nachtrag_gruppe_1223` : oui après le BON ; `fix:nachtrag_quelle_1223` après sa migration 20261222181100.

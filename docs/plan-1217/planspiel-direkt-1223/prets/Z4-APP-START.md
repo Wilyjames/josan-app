@@ -1,6 +1,38 @@
-# Z4-APP-START — le calcul au démarrage de l'app (23.12.2026)
+# Z4-APP-START — l'ouverture de l'app, une seule tête (23.12.2026)
 
-Branche `c4/app-start-rechnen-1223`, base 3ad4ba9ac80. **PAS PRÊT : la grande série de tests tourne, mesures finales à faire.** Aucune migration. Rien d'allumé.
+Branche `c4/app-start-tete-1223` @ 7fe8edb2b66, base `c4/app-gesamt-1223` @ 195f59fcfc4. **PAS PRÊT : la grande série de tests tourne sur ce sha, pas finie.** Aucune migration. Rien d'allumé.
+Réunit : calculs du démarrage (Z4), lectures (Z5), règles de style, premier chargement du Mitarbeiter.
+
+## Clés, dans l'ordre (COORD2 seul allume)
+1. `perf:app_tempo_1223` 2. `perf:start_lesen_1223` 3. `perf:start_motoren_1223` 4. `perf:ma_vorlesen_1223` (Mitarbeiter seulement)
+Au build : `VITE_PERF_CSS_ENTFALTEN_1223`, `VITE_PERF_VENDOR_EXPORT_1216`, `VITE_PERF_MA_LEICHT_1223`.
+- **Laisser éteinte** : `perf:app_start_spaeter_1223` (aucun gain mesurable).
+- **Le Chef d'abord** : `fix:vorwarnung_eine_zeile_1223` fait baisser les nombres du menu (Teamleiter 127 → 84), un préavis n'étant plus compté deux fois.
+
+## Mitarbeiter au téléphone (360, CPU ×4, 4G imitée, sur le sha réuni, médiane de deux séries)
+| | tout éteint | tout allumé |
+|---|---|---|
+| première ouverture | 7,7 / 7,7 s | 5,9 / 5,5 s |
+| réouverture | 3,3 / 3,2 s | 2,9 / 2,4 s |
+
+But de 3 s : tenu à la réouverture, **pas** à la première ouverture. Comparaison des textes éteint / allumé : faite avant la réunion avec app-gesamt, à refaire après.
+
+## Mesuré avant la réunion avec app-gesamt (médiane, données inventées, Lage de la Geschäftsführung)
+| | h96g | tête, tout éteint | tête, clés et build |
+|---|---|---|---|
+| 360, CPU ×4 : app visible | 4,0 s | 3,5 s | 3,2 s |
+| 360, CPU ×4 : chiffres | 19,6 s | 16,1 s | 9,0 s |
+| 1440 : app visible | 1,5 s | 1,4 s | 1,3 s |
+| 1440 : chiffres | 5,2 s | 4,4 s | 2,5 s |
+| Mitarbeiter 4G, première visite | 6,8 Mo, 8,2 s | 4,8 Mo, 8,2 s | 4,5 Mo, 7,9 s |
+
+L'objectif de 2 s n'est pas atteint au téléphone. Gain de chaque clé seule : pas séparé.
+
+## Styles
+Une insertion dans la page recalculait ≈ 5 280 éléments, maintenant ≈ 2 710. Rendu : 15 écrans × 360/768/1440, 0 écart (thème clair ; sombre et survol pas couverts). Garde : `src/__tests__/css-seitenweit-1223/`.
+
+---
+Ci-dessous : l'état d'avant la réunion (branche `c4/app-start-rechnen-1223`).
 
 ## Pour COORD2 : ce que je prends, ce que je laisse
 - **Je prends** : les calculs du menu au démarrage dans App.jsx et les fonctions qu'il appelle.

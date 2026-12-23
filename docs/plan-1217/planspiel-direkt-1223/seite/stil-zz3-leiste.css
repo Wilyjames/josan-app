@@ -1,0 +1,52 @@
+/* ---------- Leiste links: das Menü der App (leiste.js). Maße: PREMIUM.md, mit Ersatzwert, wo die Datei der Maße noch fehlt. Alles über #leiste steht hier. ---------- */
+#leiste{grid-row:1/3;background:var(--p1,#0b1724);border-right:1px solid var(--haar,#ffffff14);display:flex;flex-direction:column;align-items:stretch;gap:0;padding:8px 0;z-index:9;overflow:hidden}
+/* Offen liegt die Leiste über der Seite. Kopf und Stadt behalten ihren Platz: Vorher rutschten sie in die schmale Spalte, und die Stadt war weg. */
+@media(min-width:951px){#rahmen:not(.voll)>header{grid-column:2;grid-row:1}#rahmen:not(.voll)>#flaeche{grid-column:2;grid-row:2}}
+#leiste>img{width:42px;margin:4px auto 8px;flex:none}
+#leiste .lmod{flex:1 1 auto;min-height:0;margin:0;padding:0;list-style:none;display:flex;flex-direction:column;overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:none}
+#leiste .lmod::-webkit-scrollbar{display:none}
+#leiste .lmod.mehr{-webkit-mask-image:linear-gradient(#000 calc(100% - 30px),transparent);mask-image:linear-gradient(#000 calc(100% - 30px),transparent)}
+#leiste li{position:relative;flex:1 0 34px;max-height:46px;display:flex}
+#leiste button{color:var(--txt2,#a9bccb)}
+#leiste .lm,#leiste .lauf{position:relative;flex:1 1 auto;width:auto;height:auto;min-width:0;display:flex;align-items:center;justify-content:center;gap:14px;padding:0;border-radius:0;text-align:left}
+#leiste .lauf{flex:none;height:44px;margin:0}
+#leiste .lm .ico,#leiste .lauf .ico{width:20px;height:20px;flex:none}
+#leiste .lt{display:none}#leiste .lt em{display:none;font-style:normal}
+#leiste button:focus-visible{outline:2px solid #83baff;outline-offset:-3px}
+@media(hover:hover){#leiste .lm:hover,#leiste .lauf:hover{color:var(--txt,#eef4f9);background:#ffffff0a}}
+#leiste .lm:active,#leiste .lauf:active{color:#fff;background:#ffffff1a}
+#leiste li.hier .lm{color:var(--gold);background:var(--p3,#17293b)}
+#leiste li.hier:before,#leiste li.oeffnet:before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--gold);z-index:1}
+#leiste .lz{position:absolute;right:7px;top:3px;width:auto;min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:var(--gold);color:#0a1624;font-size:10.500px;line-height:16px;font-weight:700;text-align:center;font-variant-numeric:tabular-nums;pointer-events:none;display:block}
+/* geklickt: Das Zeichen leuchtet, ein Ring läuft (nur transform, läuft auch weiter, während die App rechnet) */
+#leiste li.oeffnet .lm{color:#fff;background:color-mix(in srgb,var(--mint,#61ebc5) 16%,var(--p2,#101f2e))}
+#leiste li.oeffnet:before{background:var(--mint,#61ebc5)}
+#leiste li.oeffnet .lm:after{content:"";position:absolute;left:50%;top:50%;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:2px solid #ffffff1f;border-top-color:var(--mint,#61ebc5);will-change:transform;animation:lring .8s linear infinite}
+@keyframes lring{to{transform:rotate(1turn)}}
+/* das Schild neben dem Zeichen */
+#leisteSag{position:fixed;z-index:60;transform:translateY(-50%);pointer-events:none;display:flex;flex-direction:column;padding:8px 12px;border-radius:var(--r2,12px);background:var(--p2,#101f2e);border:1px solid #ffffff1f;box-shadow:var(--hebe1,0 1px 2px #0006,0 8px 24px #0005);color:var(--txt,#eef4f9);white-space:nowrap}
+#leisteSag[hidden]{display:none}#leisteSag b{font-size:14px;line-height:21px;font-weight:600}#leisteSag small{font-size:12.500px;line-height:18px;color:var(--txt2,#a9bccb)}
+#leisteSag.an{border-color:color-mix(in srgb,var(--mint,#61ebc5) 55%,transparent)}#leisteSag.an b{color:var(--mint,#61ebc5)}
+#leisteStand{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* offen: alle Namen in voller Länge, dieselben Zeilen wie in den anderen Menüs (stil-zz2-menues.css) */
+#rahmen.menue #leiste{display:flex;position:fixed;inset:0 auto 0 0;width:272px;gap:0;padding:8px var(--a3,12px);overflow:hidden;z-index:40;border-color:var(--haar,#ffffff14);background:var(--p1,#0b1724);box-shadow:var(--hebe2,0 24px 64px #0009);animation:lauf .18s cubic-bezier(.2,.8,.2,1)}
+@keyframes lauf{from{transform:translateX(-12px);opacity:.4}}
+#rahmen.menue #leiste>img{width:64px;margin:6px 10px 10px}
+#rahmen.menue #leiste li{flex:0 0 44px;max-height:none}
+#rahmen.menue #leiste .lm,#rahmen.menue #leiste .lauf{width:auto;height:44px;min-height:44px;justify-content:flex-start;padding:0 12px;gap:14px;border-radius:var(--r2,12px)}
+#rahmen.menue #leiste li.hier:before,#rahmen.menue #leiste li.oeffnet:before{top:10px;bottom:10px;border-radius:2px}
+#rahmen.menue #leiste .lt{display:block;min-width:0;font-size:14px;line-height:21px;font-weight:500;color:var(--txt,#eef4f9);white-space:nowrap}
+#rahmen.menue #leiste li.hier .lm,#rahmen.menue #leiste li.hier .lt{color:var(--gold)}#rahmen.menue #leiste li.oeffnet .lt{color:var(--mint,#61ebc5)}#rahmen.menue #leiste li.oeffnet .lt em{display:inline}
+#rahmen.menue #leiste .lauf{margin-top:9px}#rahmen.menue #leiste .lauf:before{content:"";position:absolute;left:-12px;right:-12px;top:-5px;height:1px;background:var(--haar,#ffffff14)}
+#rahmen.menue #leiste .lz{position:relative;right:auto;top:auto;flex:none;width:44px;min-width:0;height:44px;min-height:44px;padding:0;border-radius:var(--r2,12px);background:none;color:var(--gold);font-size:14px;line-height:44px;pointer-events:auto}
+@media(hover:hover){#rahmen.menue #leiste button.lz:hover{background:#ffffff0a}}
+#rahmen.menue #leiste li.oeffnet .lm:after{left:22px}
+/* Wo die schmale Leiste nicht steht (Telefon, Vollbild), öffnet dieser Knopf das Menü */
+.lknopf{display:none;width:44px;height:44px;margin:0 -4px 0 -8px;place-items:center;border-radius:var(--r2,12px);color:var(--txt2,#a9bccb);flex:none}.lknopf .ico{width:20px;height:20px}
+#rahmen.voll .lknopf{display:grid}
+@media(max-width:950px){#leiste{display:none}.lknopf{display:grid}#rahmen.menue:after{content:"";position:fixed;inset:0;background:#04101dad;z-index:39}#rahmen.menue #leiste{width:min(300px,84vw)}}
+/* Am Telefon ist neben dem Stand kein Platz für das Wort JOSAN: Es steht im offenen Menü. „‹“ behält seine volle Fläche für den Finger. */
+@media(max-width:740px){.marke b,#rahmen .marke #zurApp b{display:none}.marke #zurApp{width:38px;height:44px;justify-content:center;margin:0 0 0 -5px;padding:0}}
+#rahmen.voll.menue:after{content:"";position:fixed;inset:0;background:#04101d80;z-index:39}
+#rahmen.ruhig #leiste,#rahmen.ruhig #leiste li.oeffnet .lm:after{animation:none}
+@media(prefers-reduced-motion:reduce){#rahmen.menue #leiste,#leiste li.oeffnet .lm:after{animation:none}}

@@ -1,15 +1,32 @@
 # L'app du Mitarbeiter : le total (fenêtre MA-RECETTE)
 
-État le 23.12., 13:40. MA-RECETTE n'écrit aucune correction. Avant = 630a1ddafe2 (h96e, en production). App montée, données inventées, clés de production (`CLES-PROD-1223-H96.tsv`). Banc : `scripts/ma-recette-1223/`, branche `c4/ma-recette-1223`.
+État le 23.12., 17:40. MA-RECETTE n'écrit aucune correction. App montée, données inventées, clés de production (`CLES-PROD-1223-H96.tsv`). Banc : `scripts/ma-recette-1223/`, branche `c4/ma-recette-1223`.
 
-**En une phrase : la tête réunie est BON, les 102 écrans ont été ouverts au moins une fois ; rien n'est FINI tant que les défauts plus bas sont MANQUE.**
+**En une phrase : 128bb9fb1a7 et 17da3323127 sont BON ; fb899a1099f ne l'est pas encore, une porte du Feierabend reste (D20) ; rien n'est FINI tant qu'il reste un MANQUE.**
+
+## Les verdicts de l'après-midi
+| Sha | Quoi | Verdict | Joué |
+|---|---|---|---|
+| 128bb9fb1a7 | tête du Mitarbeiter | BON | 180 vues claires, 90 sombres, 45 en couché sombre, 45 à 768 ; 17 gestes ; 1 444 essais de boutons à 360 |
+| fb899a1099f | quatrième sha de la tête | **PAS ENCORE BON : D20 depuis Plan** | 180 vues, 17 gestes, 11 variantes du Feierabend, 15 lectures coupées une par une |
+| 17da3323127 | MA-TELEFON réuni dans h97a | BON (sans fb899a1099f ni MA-3) | 180 vues, 17 gestes, 41 gestes sans réseau, 8 avec réseau affiché mais mort |
+| 0dde0bdb682 | MA-3 réuni dans h97 | BON pour le Mitarbeiter | 180 vues, 17 gestes |
+| 5aeddfe5f8d | troisième sha de la tête | **PAS ENCORE BON : D20** | 180 vues, 17 gestes, 15 lectures coupées une par une, Abmelden, Feierabend deux fois vite |
+| 37d1325646d | MA-2 : Nachweise, Dokumente, Zeiten | BON | 180 vues, 17 gestes, LN refusé sans raison |
+| 7ab489a46aa | app entière, avec MA-3 1dda2986cdd | BON pour le Mitarbeiter | 180 vues, 17 gestes |
+| 803007aa326 | MA-TELEFON | BON | 180 vues, 17 gestes, 8 gestes sans réseau |
+| d295b78c0cc | MA-TELEFON, suite | BON hors ligne ; D24 reste | gestes sans réseau seulement |
+
+- **Sans réseau :** les boutons qui écrivent ont été joués un par un sur 4cb994bd671, les corrections d'après sur 803007aa326 et d295b78c0cc : ce que l'app dit garder arrive en base au retour. **Correction :** « la photo du Leistungsnachweis se perd » était une erreur de mon banc, qui n'avait pas la réserve hors ligne du téléphone.
+- **Vitesse** (téléphone simulé : processeur quatre fois plus lent, 4G) : première ouverture 7,0 s, réouverture 3,2 à 3,4 s, changement d'onglet sous 2 s. Le but des 3 s n'est pas atteint à l'ouverture. La production est au même niveau.
+- **Pas fait :** vrai téléphone ; suites de tests du dépôt.
 
 ## Le tour « avant »
 - Cinq personnes : Schicht aujourd'hui ; aucune Schicht cette semaine ; nuit avec Unterkunft ; conducteur avec véhicule et Tank ; compte neuf.
 - 180 vues à 360, 390, 1024 et 1440 : 0 erreur de page, 0 page trop large, 1 refus du serveur par personne et par largeur (D1).
 - 1 443 essais de boutons et de champs à 360, sans autre refus du serveur. Les gestes ne sont pas encore joués à 390, 1024 et 1440.
 
-## Verdict sur la tête réunie : BON, `c4/ma-tete-1223b` @ 17775954119 (base 309f79cdf0e)
+## Premier verdict sur la tête réunie : BON, `c4/ma-tete-1223b` @ 17775954119 (base 309f79cdf0e)
 - 180 vues (cinq personnes, 360, 390, 1024, 1440), comparées à la base : 0 refus du serveur (avant 20), 0 erreur de page, aucune page trop large.
 - 17 gestes rejoués à 360 : tous bons, « Vor Ort » compris (le seul PAS BON du matin).
 - « Ich bin vor Ort » dit sans réseau à 13:14:24, arrivé à 13:14:48 : la base garde 13:14:24. **La migration 20261223560000 doit être posée avant l'app** ; l'app sans elle n'a pas été essayée.
@@ -54,20 +71,26 @@ Le tour des 180 vues a été refait sur les trois lots, sans régression vue : a
 | D2 | Heute se contredit sur « vor Ort » | MA-1 | FAIT, revu sur la tête |
 | D3 | « Kann nicht » offert sur une Schicht passée | MA-1 | FAIT, revu sur la tête |
 | D4 | « vor Ort seit … · Anwesenheit noch nicht gemeldet » | MA-1 | FAIT, revu sur la tête |
-| D5 | Bas des écrans à 360 : la phrase de Josan est coupée | CSS-TELEFON | MANQUE |
-| D6 | Mots techniques : « (NotFoundError) », « (kein_schluessel) », « Eigentum der Maßnahme nicht gelesen » | MA-2, MA-3 | MANQUE sur la tête : vus tous les trois ; MA-3 les annonce enlevés dans e64743534d0, à rejouer |
-| D7 | Deux personnes écrivent en même temps : « Benachrichtigung nicht gesendet » | MA-1 | MANQUE : vu une fois, à reproduire |
-| D8 | Bautagebuch : « Frost » dépasse à 360 | CSS-TELEFON | MANQUE |
-| D9 | Un passager se retire : le conducteur lit « Fahrgemeinschaft geändert … am 2026-12-24 », jamais que le passager ne vient pas. En production, le jour est même faux (le 21) | MA-1 | jour corrigé ; le mot et la date MANQUE |
-| D10 | Heute : le Zwilling passe au lendemain 6 heures après le début, deux heures avant la fin d'une Schicht de 8 heures | MA-1 | MANQUE |
-| D11 | « 2 Nachweise erneuern » pour un seul SiPo-Schein ; se voit l'après-midi | MA-1 | MANQUE |
-| D12 | « Verlust melden » n'est que dans l'ancien écran Material, visible seulement après avoir commencé un retour | MA-2 | MANQUE |
-| D13 | Checkliste ouverte : le mot « TEMPLATE_LEER » | MA-2 | MANQUE |
-| D14 | Checkliste : « Bauüberwacher unterschreiben lassen » offert alors que le document n'a pas de place pour lui | MA-2 | MANQUE |
-| D15 | Meine Lohnabrechnungen à 360 : « November 2026 » en six lignes | CSS-TELEFON | MANQUE |
-| D16 | Coupés à 360 : la date dans « Termin erstellen », « AL-LES » dans la remise de Material, le micro hors de son rond | CSS-TELEFON | MANQUE |
-| D17 | Fil de Baustelle vide : la phrase finit par deux points, « 25.12.. » | MA-3 | MANQUE |
-| D18 | Team ouvert en premier dit « Ich bin da » à quelqu'un déjà signalé présent ; juste après un passage par Plan ou Heute | MA-1 | MANQUE |
+| D5 | Bas des écrans à 360 : la phrase de Josan est coupée | CSS-TELEFON | FAIT, revu sur 7ab489a46aa |
+| D6 | Mots techniques : « (NotFoundError) », « (kein_schluessel) », « Eigentum der Maßnahme nicht gelesen » | MA-2, MA-3 | le micro : FAIT ; les deux autres mots à revoir |
+| D7 | Deux personnes écrivent en même temps : « Benachrichtigung nicht gesendet » | MA-1 | MANQUE : vu une fois, pas reproduit |
+| D8 | Bautagebuch : « Frost » dépasse à 360 | CSS-TELEFON | FAIT, revu sur la tête |
+| D9 | Un passager se retire : le conducteur lit « Fahrgemeinschaft geändert … am 2026-12-24 », jamais que le passager ne vient pas. En production, le jour est même faux (le 21) | MA-1 | FAIT, revu sur la tête |
+| D10 | Heute : le Zwilling passe au lendemain 6 heures après le début, deux heures avant la fin d'une Schicht de 8 heures | MA-1 | FAIT, revu sur la tête |
+| D11 | « 2 Nachweise erneuern » pour un seul SiPo-Schein ; se voit l'après-midi | MA-1 | FAIT, revu sur la tête |
+| D12 | « Verlust melden » n'est que dans l'ancien écran Material, visible seulement après avoir commencé un retour | MA-2 | FAIT, revu sur la tête |
+| D13 | Checkliste ouverte : le mot « TEMPLATE_LEER » | MA-2 | FAIT, revu sur 7ab489a46aa |
+| D14 | Checkliste : « Bauüberwacher unterschreiben lassen » offert alors que le document n'a pas de place pour lui | MA-2 | FAIT, revu sur 7ab489a46aa |
+| D15 | Meine Lohnabrechnungen à 360 : « November 2026 » en six lignes | CSS-TELEFON | FAIT, revu sur 7ab489a46aa |
+| D16 | Coupés à 360 : la date dans « Termin erstellen », « AL-LES » dans la remise de Material, le micro hors de son rond | CSS-TELEFON | « ALLES » et le micro : FAIT, revus sur 7ab489a46aa ; la date de « Termin erstellen » n'est pas revue |
+| D17 | Fil de Baustelle vide : la phrase finit par deux points, « 25.12.. » | MA-3 | FAIT, revu sur la tête |
+| D18 | Team ouvert en premier dit « Ich bin da » à quelqu'un déjà signalé présent ; juste après un passage par Plan ou Heute | MA-1 | FAIT, revu sur la tête |
+| D19 | Feierabend refusé quand l'équipe avait noté l'arrivée | MA-1 | FAIT, revu sur 5aeddfe5f8d avec réseau ; sans réseau, voir D20 |
+| **D20** | Même geste sans réseau : la fin de travail se perd (en production, l'écran dit « ✓ » et la base refuse) | MA-1 | Heute : FAIT sur fb899a1099f. **Depuis Plan : MANQUE** |
+| D21 | Seule la semaine en cours n'est pas lue : le Plan s'ouvre sur KW 29, en juillet | MA-1 | FAIT, revu sur fb899a1099f |
+| D22 | Les confirmations ne sont pas lues : des Schichten confirmées redeviennent « offen » avec « Ablehnen » ; Stunden dit « 0:00 h, alles erfasst ». Seul le bandeau général « Nicht alles geladen » prévient | MA-1 | presque : Plan dit encore « 3 Schichten warten auf deine Antwort » et offre « Wochenplan bestätigen » |
+| D23 | La clôture du mois n'est pas lue : « Dezember 2026 · abgeschlossen », et « Jetzt nachtragen » disparaît | MA-1 | FAIT, revu sur fb899a1099f |
+| D24 | Réseau affiché mais mort : Krankmeldung et absence arrivent, mais la cloche au bureau, « Vor Ort » au serveur et la photo de profil attendent la réouverture de l'app | MA-TELEFON | FAIT, revu sur 17da3323127 |
 
 **À revérifier :** « Datei nicht gefunden » en ouvrant un Tankbeleg. Mes données d'essai n'avaient pas de vrai envoi ; pas compté comme défaut.
 

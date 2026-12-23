@@ -1,0 +1,28 @@
+/* „Was wäre wenn?“ (was-waere.js) */
+.wwa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--a2);margin-top:var(--a3)}
+.wwa button{display:flex;align-items:center;justify-content:flex-start;gap:9px;min-height:48px;padding:9px 11px;border:1px solid transparent;border-radius:var(--r2);background:var(--p2);color:var(--txt);font:inherit;font-size:14px;font-weight:500;text-align:left;cursor:pointer}
+.wwa button .ico{width:18px;height:18px;flex:none;color:var(--mode)}
+.wwa button:hover{background:var(--p3)}.wwa button.an{border-color:var(--mode);background:var(--p3)}
+.wwform{margin-top:var(--a3);padding:var(--a4);border:0;border-radius:var(--r2);background:var(--p2)}
+.wwf{display:block;margin-top:10px;min-width:0}.wwform>.wwf:first-child{margin-top:0}
+.wwf>span,.wwt{display:block;margin:0 0 5px;font-size:12.5px;color:var(--txt2)}.wwt{margin-top:13px}
+.wwf select,.wwf input{box-sizing:border-box;width:100%;min-width:0;min-height:44px;padding:8px 11px;border:1px solid var(--haar);border-radius:var(--r1);background:var(--p0);color:var(--txt);color-scheme:dark;font:inherit;font-size:14px}
+.wwz{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.wwp{display:flex;align-items:center;gap:var(--a2);min-height:52px;border-bottom:1px solid var(--haar);font-size:14px;color:var(--txt)}.wwp span{flex:1;min-width:0}.wwp b{min-width:22px;text-align:center;font-variant-numeric:tabular-nums}
+.wwp button{display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:var(--r1);background:var(--p3);color:var(--txt);cursor:pointer}.wwp button:disabled{opacity:.4;cursor:default}.wwp button .ico{width:15px;height:15px}
+.wwform .haken{margin-top:var(--a2)}.wwform .haken,.wwform .haken:hover{border-color:transparent;background:none;box-shadow:none;outline-offset:2px}.wwform #wwFehlt:empty{display:none}
+.wwtab{width:100%;min-width:0;table-layout:fixed;border-collapse:collapse}.wwtab th:first-child,.wwtab td:first-child{width:52%;text-align:left!important;white-space:normal}.wwtab td,.wwtab th{padding-left:4px;padding-right:4px;text-align:right!important;white-space:nowrap;font-variant-numeric:tabular-nums}.wwtab td.anders{color:var(--gelb);font-weight:600}
+.wwk{cursor:default}.wwk>.split{align-items:flex-start;gap:10px}.wwk>.split>b{min-width:0;overflow-wrap:anywhere}.wwk>.split>.mini{flex:none;min-width:44px;min-height:40px;justify-content:center;margin:-4px -4px 0 0}
+.wwvar{margin-top:10px;padding:10px 11px;border:1px solid transparent;border-radius:var(--r2);background:var(--p2)}.wwvar.an{border-color:var(--mode)}
+.wwvar dl{display:grid;grid-template-columns:minmax(84px,32%) minmax(0,1fr);gap:5px 10px;margin:var(--a2) 0 0;font-size:12.5px;line-height:18px}.wwvar dt{color:var(--txt3)}.wwvar dd{margin:0;color:var(--txt);overflow-wrap:anywhere}
+.wwaus{margin-top:9px}.wwaus .ico{color:var(--mode)}
+@media(max-width:400px){.wwa button{padding:8px 9px}.wwtab{font-size:12.5px}}
+@media(max-width:740px){.wwf select,.wwf input{font-size:16px}}
+@media(pointer:coarse){.wwaus,.wwk .mini{min-height:44px}}
+/* die Proben aus „Einstellen“ neben dem Ausfall (proben.js) */
+.prbt{width:100%;hyphens:auto;min-width:0;table-layout:fixed}.prbt th,.prbt td{padding-left:4px;padding-right:4px;white-space:normal;overflow-wrap:anywhere;text-align:left;vertical-align:top}.prbt th:first-child,.prbt td:first-child{width:42%}.prbt td.anders{color:var(--gelb);font-weight:600}.prbt small{display:block;margin-top:3px;color:var(--txt3)}
+/* bis zum Geld (geld-ende.js) */
+.geldt td,.geldt th{white-space:normal!important;overflow-wrap:break-word}.geldt th:first-child,.geldt td:first-child{width:38%}.geldt td.ge{color:var(--gelb)}.geldt small{display:block;margin-top:3px;color:var(--txt3)}
+/* zwei Wege über 30 und 90 Tage (zwei-wege.js) */
+.zww{margin-top:8px}.zww .ico{width:16px;height:16px;color:var(--mode)}.zwh{margin:8px 0 6px;padding-left:18px;font-size:14px;line-height:20px;color:var(--txt2)}.zwh li{margin:4px 0}
+#tafelR .wwform .wwab button,#tafelR .wwform .wwab button.an{border-color:transparent;box-shadow:none;background:none}#tafelR .wwform .wwab button:hover{color:var(--txt)}

@@ -13,7 +13,7 @@ import { probe, probeUhr, wieKopie, direktDa } from './lib.mjs';
 const gut = await probe('test-08', process.argv[2], async (T) => {
   const zeig = async (sel, wo = 'start', re = '') => { await T.js(([s, w, r]) => { const l = [...document.querySelectorAll(s)], e = (r ? l.find((x) => new RegExp(r).test(x.innerText)) : l[0]) || document.getElementById('tafelR'); if (e) e.scrollIntoView({ block: w }); if (innerWidth > 950) window.scrollTo(0, 0); }, [sel, wo, re]); await T.p.waitForTimeout(150); };
   const bild = async (name, sel = '#tafelR', wo = 'start', re = '') => { await zeig(sel, wo, re); const f = await T.bild(name); const s = await T.js(() => { const e = document.getElementById('fassung'), r = e && e.getBoundingClientRect(); return !!(e && r.width > 40 && r.bottom <= innerHeight + 1 && r.top >= 0 && /V2 · /.test(e.textContent)); }); T.pruefe('Bild „' + name + '“ trägt die Fassung', s); return f; };
-  const tafel = async () => wieKopie(await T.text('#tafelR')), zahlDe = (v) => (Math.round(v * 10) / 10).toLocaleString('de-DE');
+  const tafel = async () => { return wieKopie(await T.js(() => { document.querySelectorAll('#tafelR details.ap-a').forEach(d => { d.open = true; }); return document.getElementById('tafelR').innerText; })); } /* jede Aktion steht jetzt zum Aufklappen */, zahlDe = (v) => (Math.round(v * 10) / 10).toLocaleString('de-DE');
   T.pruefe('Die Fassung ist gesetzt', /^V2 · \d\d\.\d\d\.\d{4} \d\d:\d\d · [0-9a-f]{8}$/.test(T.fassung), T.fassung);
   T.pruefe('GED, AUTO, PROT und AN sind da', await T.js(() => typeof GED === 'object' && typeof AUTO === 'object' && typeof PROT === 'object' && typeof AN === 'object'));
 
@@ -136,7 +136,7 @@ const gut = await probe('test-08', process.argv[2], async (T) => {
   const sofort = art(s, 'bereit').map((q) => q.k), frist = art(s, 'frist').map((q) => q.k), wartet = art(s, 'wartetJa').map((q) => q.k), lohn = s.aktionen.filter((q) => q.lohn).map((q) => q.k);
   T.pruefe('D2 Rechte je Aktion: sofort, mit Einspruchsfrist, nach einem Ja, nur Vorschlag, blockiert', sofort.length >= 1 && frist.length >= 1 && wartet.length >= 2 && art(s, 'vorschlag').length >= 1 && art(s, 'block').length >= 1 && lohn.length >= 1, `sofort ${sofort.length}, Einspruchsfrist ${frist.length}, nach Ja ${wartet.length}${gestellt ? ' (davon ' + gestellt + ' von der Probe gestellt)' : ''}, Vorschlag ${art(s, 'vorschlag').length}, blockiert ${art(s, 'block').length}`);
   let t0 = await tafel();
-  T.pruefe('D3 Die Tafel nennt Zustand, Grund, Verantwortliche, den letzten und den nächsten Durchgang', /Führt aus/.test(t0) && /Der Hauptschalter ist an/.test(t0) && /Verantwortlich: Geschäftsführung/.test(t0) && /Leitung des Motors/.test(t0) && /In dieser Probe: noch kein Durchgang, der nächste um \d\d:\d\d Uhr\./.test(t0.replace(/\n/g, ' ')) && t0.replace(/\n/g, ' ').includes(`der nächste um ${UM_(1)} Uhr.`) && /Echter Betrieb: letzter Durchgang /.test(t0));
+  T.pruefe('D3 Die Tafel nennt Zustand, Grund, Verantwortliche, den letzten und den nächsten Durchgang', /Führt aus/.test(t0) && /Der Hauptschalter ist an/.test(t0) && /Verantwortlich: Geschäftsführung/.test(t0) && /Den Autopiloten leitet/.test(t0) && /In dieser Probe: noch kein Durchgang, der nächste um \d\d:\d\d Uhr\./.test(t0.replace(/\n/g, ' ')) && t0.replace(/\n/g, ' ').includes(`der nächste um ${UM_(1)} Uhr.`) && /Echter Betrieb: letzter Durchgang /.test(t0));
   if (K) {
     const H = await T.js((k) => { const von = () => AUTO.stand().aktionen.find((q) => q.fall === k.x), a0 = von(), r = NEHMEN.los(k.x, k.xWeg, { wer: 'du' }); act('zu'); const a1 = von(), log1 = AUTO.stand().protokoll.some((e) => e.art === 'mensch' && /Ein Mensch hat selbst gewählt/.test(e.text)); NEHMEN.zurueck(0); act('zu'); const a2 = von(), s2 = AUTO.stand(); return { ok: r.ok, vor: a0.s, in: a1.s, ueb: a1.uebernommen, log1, nach: a2.s, log2: s2.protokoll.some((e) => /Übernahme zurückgenommen/.test(e.text)), ueberholt: s2.aktionen.filter((q) => q.s === 'ueberholt').length, an: AN.zahl() }; }, K);
     T.pruefe('D3a Wählt ein Mensch in der Simulation selbst, ist die Aktion von Hand erledigt ; nimmt er es zurück, ist der Fall wieder offen', H.ok && H.vor === 'vorschlag' && H.in === 'hand' && H.ueb && H.log1 && H.nach === 'vorschlag' && H.log2 && H.ueberholt === 0 && H.an === 0, `${H.vor} → ${H.in} → ${H.nach}`);
@@ -208,7 +208,7 @@ const gut = await probe('test-08', process.argv[2], async (T) => {
   T.pruefe('D27 Die Tafel sagt es und bietet „Neu rechnen“ an', /überholt: Die Annahmen haben sich geändert/.test(t0) && /Alle neu rechnen/.test(t0) && /Diese Aktion wurde für den alten Stand gerechnet/.test(t0));
   await bild('autopilot-ueberholt-neu-rechnen');
   await T.tu('apNeu'); s = await st();
-  T.pruefe('D28 Neu gerechnet: Die Aktionen warten wieder mit der neuen Fassung', wartend.every((k) => s.aktionen[k].s === 'frist' && s.aktionen[k].bis === null) && s.protokoll.some((e) => /Neu gerechnet mit Fassung/.test(e.text)));
+  T.pruefe('D28 Neu gerechnet: Die Aktionen warten wieder mit der neuen Fassung', wartend.every((k) => s.aktionen[k].s === 'frist' && s.aktionen[k].bis === null) && s.protokoll.some((e) => /Neu gerechnet mit den jetzigen Annahmen/.test(e.text)));
 
   /* Die Einspruchsfrist läuft ab: Danach führt er aus. Auch dann gilt: Mit alten Daten tut er nichts. */
   await T.tu('apLauf'); s = await st();

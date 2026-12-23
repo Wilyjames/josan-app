@@ -4,28 +4,39 @@
    schwachstellenLauf) ; hier wird nur übersetzt, gezählt und ausgewählt.
    an = { ab: [MA-Index], aus: [MA-Index], fz: [OBJ-Index], gen: [{ f, an, rang, weg: [Schicht-Id] }] }
      ab : springt diese Woche nirgends ein (bleibt in den eigenen Schichten) · aus : fällt bis Sonntag aus · fz : Fahrzeug fällt bis Sonntag aus
+     wenn : freie Annahmen aus „Was wäre wenn?“ (wenn-welt.js) ; ohne sie fehlt das Feld, damit alte Antworten gültig bleiben
      gen : übernommene Wege ; jeder trägt die Frage und die Annahmen, mit denen er gerechnet wurde (so entsteht dieselbe Welt immer wieder gleich). */
 var RECHNER = (() => {
-  let Z = null, E0 = null, MONTAG = '', SONNTAG = '', BIS = 0, TAG0 = 0;
+  let Z = null, WELT = null, E0 = null, MONTAG = '', SONNTAG = '', BIS = 0, TAG0 = 0;
   const pIdx = {}, maId = {}, fIdx = {}, objFz = {}, BSI = new Map(), ROH = new Map(), ZROH = new Map();
   const P3 = i => 'p' + String(i).padStart(3, '0'), F2 = i => 'f' + String(i).padStart(2, '0'), L = x => (Array.isArray(x) ? x : []);
-  const AN0 = { ab: [], aus: [], fz: [], gen: [] }, anN = an => ({ ab: L(an && an.ab), aus: L(an && an.aus), fz: L(an && an.fz), gen: L(an && an.gen) });
+  const AN0 = { ab: [], aus: [], fz: [], gen: [] }, anN = an => ({ ab: L(an && an.ab), aus: L(an && an.aus), fz: L(an && an.fz), ...(L(an && an.wenn).length ? { wenn: an.wenn } : {}), gen: L(an && an.gen) });
   const schluessel = (f, an) => JSON.stringify([f, anN(an)]);
   function los(d) {
-    Z = d.kern; ROH.clear(); ZROH.clear(); BSI.clear(); for (const m of [pIdx, maId, fIdx, objFz]) for (const k of Object.keys(m)) delete m[k];   // neue Daten: nichts vom alten Stand bleibt
+    Z = d.kern; ROH.clear(); ZROH.clear(); BSI.clear(); SCHJ = '[]'; for (const m of [pIdx, maId, fIdx, objFz]) for (const k of Object.keys(m)) delete m[k];   // neue Daten: nichts vom alten Stand bleibt
     Z.p.forEach((m, r) => { pIdx[P3(r)] = m; maId[m] = P3(r); }); Z.f.forEach((o, r) => { fIdx[F2(r)] = o; objFz[o] = F2(r); });
     d.bs.forEach((n, i) => { if (!BSI.has(String(n).trim().toLowerCase())) BSI.set(String(n).trim().toLowerCase(), i); });
-    KERN.weltSetzen({ welt: Z.welt, fremd: Z.fremd, schein: Z.schein, mehrdeutig: Z.mehrdeutig, nichtGelesen: Z.nichtGelesen, namen: new Map(Z.p.map((m, r) => [P3(r), d.ma[m]])) });
+    WELT = { welt: Z.welt, fremd: Z.fremd, schein: Z.schein, mehrdeutig: Z.mehrdeutig, nichtGelesen: Z.nichtGelesen, namen: new Map(Z.p.map((m, r) => [P3(r), d.ma[m]])) }; KERN.weltSetzen(WELT);
     const [y, mo, t] = Z.heute.split('-').map(Number); MONTAG = KERN.plusTage(Z.heute, -((new Date(Date.UTC(y, mo - 1, t)).getUTCDay() + 6) % 7)); SONNTAG = KERN.plusTage(MONTAG, 6);
     BIS = KERN.berlinMinuten(KERN.plusTage(MONTAG, 7), '00:00'); TAG0 = KERN.berlinMinuten(Z.heute, '00:00');
     E0 = { heute: Z.heute, jetzt: Z.jetzt, wege: null, gruppen: null, huellen: Z.huellen && Object.keys(Z.huellen).length ? Z.huellen : null, ln: null, katalog: null };
   }
-  const oi = id => (Z.eo[id] == null ? -1 : Z.eo[id]), bi = n => { const i = BSI.get(String(n || '').trim().toLowerCase()); return i == null ? -1 : i; }, mi = id => (pIdx[id] == null ? -1 : pIdx[id]), fi = id => (fIdx[id] == null ? -1 : fIdx[id]);
+  const oi = id => (Z.eo[id] == null ? -1 : Z.eo[id]), bi = n => { const i = BSI.get(String(n || '').trim().toLowerCase()); return i == null ? -1 : i; }, mi = id => (pIdx[id] == null ? (String(id).startsWith('neu:e') ? -100 - +String(id).slice(5) : -1) : pIdx[id]) /* unter −100: eine neue Person der Probe (wenn-welt.js) */, fi = id => (fIdx[id] == null ? -1 : fIdx[id]);
   /* Ein Zeitraum, in dem jemand nicht vorgeschlagen wird, ohne seine eigenen Schichten anzufassen (wie im Kern: ohneEigene). */
   function ohneEigene(id, zeit, zut) { let l = [zeit]; for (const z of L(zut)) if (z.ressourceId === id) l = l.flatMap(s => (z.segment.von >= s.bis || z.segment.bis <= s.von ? [s] : [{ von: s.von, bis: z.segment.von }, { von: z.segment.bis, bis: s.bis }].filter(x => x.von < x.bis))); return l.map(s => ({ id, ...s })); }
 
   /* ---------- Die Welt mit den übernommenen Wegen ---------- */
-  function weltVon(an) {
+  const WH = { person: i => maId[i] || null, wagen: o => objFz[o] || null, get jetzt() { return Z.jetzt; }, get bis() { return BIS; } };
+  /* Die freien Annahmen ändern die Kopie der Woche: einmal, hier. Wurde nach ihnen ein Weg übernommen, stecken sie schon in seiner Welt ; dazu kommen nur die neueren. */
+  const mitWenn = (w, neu) => (neu.length ? KERN.fahrerSetzen(WENNWELT.anwenden(w || Z.welt, neu, WH)) : w), wennNeu = an => { const g = anN(an).gen; return typeof WENNWELT === 'undefined' ? [] : WENNWELT.kommtDazu(anN(an).wenn, g.length ? anN(g[g.length - 1].an).wenn : []); };
+  const weltVon = an => mitWenn(weltOhne(an), wennNeu(an));
+  /* Ein Führerschein, der in der Annahme abläuft, gilt nur für diese eine Rechnung */
+  let SCHJ = '[]';
+  function mitSchein(an, f) {
+    const setz = j => { SCHJ = j; const l = JSON.parse(j); KERN.weltSetzen(l.length ? { ...WELT, schein: WENNWELT.scheine(Z.schein, l, WH, Z.welt) } : WELT); };
+    const vor = SCHJ, k = JSON.stringify(L(anN(an).wenn).filter(q => q.art === 'schein' || q.art === 'dazu')); if (k === vor) return f(); setz(k); try { return f(); } finally { setz(vor); }
+  }
+  function weltOhne(an) {
     const g = anN(an).gen; if (!g.length) return null;
     const e = g[g.length - 1], r = roh(e.f, e.an), o = r && r.gelesen ? r.optionen[e.rang - 1] : null;
     if (!o || !o._o) return weltVon(e.an);
@@ -50,16 +61,29 @@ var RECHNER = (() => {
   /* ---------- Roh rechnen (mit Zwischenspeicher im Rechner) ---------- */
   function roh(f, an) {
     const k = schluessel(f, an); if (ROH.has(k)) return ROH.get(k);
+    const r = mitSchein(an, () => wennKette(rohNeu(f, an), an)); if (ROH.size > 60) ROH.delete(ROH.keys().next().value); ROH.set(k, r); return r;
+  }
+  /* Der Kern vergleicht mit der Woche, die er bekommt: Darin stecken die freien Annahmen schon. Damit die sieben Bahnhöfe und das „Vorher“ sie trotzdem zeigen,
+     wird die Woche ohne sie mit demselben Richter gelesen (KERN.schichtenLesen) und der Unterschied dazugezählt. Eine weggefallene Schicht verliert ihre Stunden am ersten Bahnhof. */
+  function wennKette(r, an) {
+    if (!r || !r.gelesen || !wennNeu(an).length) return r; const vorW = weltOhne(an) || KERN.fahrerSetzen(Z.welt), nachW = weltVon(an), imBild = s => { const t = KERN.tagVon(s.segment.von); return t >= MONTAG && t <= SONNTAG; };
+    const lese = (w, plan) => { const g = new Map(); for (const z of L(plan.personal.zuteilungen)) g.set(z.engagementId, [...(g.get(z.engagementId) || []), { ressourceId: z.ressourceId, rolle: String(z.rolle || '') }]); return [...KERN.schichtenLesen(w, { geplant: g }).values()].filter(imBild); };
+    const anV = { ...anN(an), wenn: anN(an).gen.length ? L(anN(anN(an).gen[anN(an).gen.length - 1].an).wenn) : [] }, S0 = mitSchein(anV, () => lese(KERN.fahrerSetzen(vorW), vorW)), S1 = lese(KERN.fahrerSetzen(nachW), vorW), da = new Set(S1.map(s => s.id)), v = l => { const m = Array(8).fill(0); for (const s of l) if (s.minutenOffen) m[s.glied] += s.minutenOffen; return m; };
+    const v0 = v(S0), v1 = v(S1); for (const s of S0) if (!da.has(s.id)) v1[1] += s.minuten; const plus = k => L(k).map(g => ({ ...g, minuten: g.minuten + v1[g.nr] - v0[g.nr] })).map(g => ({ ...g, text: g.minuten ? KERN.stundenText(Math.abs(g.minuten)) + (g.minuten > 0 ? ' weniger' : ' mehr') : 'keine Änderung' })), RG = { gut: 0, achtung: 1, rot: 2 };
+    const bed0 = key => S0.map(s => s.bed[key]).filter(x => x != null).reduce((a, x) => (a == null || RG[x] > RG[a] ? x : a), null);
+    return { ...r, lage: { ...r.lage, vorher: KERN.lageVon(S0) }, kette: plus(r.kette), summe: { ...r.summe, minuten: plus(r.kette).reduce((n, g) => n + g.minuten, 0) }, bedingungen: L(r.bedingungen).map(b => (b.vorher == null ? b : { ...b, vorher: bed0(b.key) || 'gut' })), optionen: r.optionen.map(o => ({ ...o, kette: plus(o.kette) })) };
+  }
+  function rohNeu(f, an) {
     const E = eingang(an), ev = ereignisse(an); let r;
     if (f.art === 'fall') {
       const sp = Z.faelle[f.id]; if (!sp) r = { gelesen: false, grund: 'Für diesen Fall rechnet der Zwilling keinen Vorschlag.' };
       else if (sp.ids) r = KERN.rechnen(E, ev, { umfang: sp.ids, anzahl: 3 });
-      else { const b = anN(an), leer = !b.ab.length && !b.aus.length && !b.fz.length && !b.gen.length; if (leer) r = KERN.rechnen(E, sp.ev, { anzahl: 3 }); else { const r0 = roh(f, AN0), ids = r0.gelesen ? r0._k.betroffen.map(x => x.engagementId) : []; r = KERN.rechnen(E, [...sp.ev, ...ev], { umfang: ids, anzahl: 3 }); } }
+      else { const b = anN(an), leer = !b.ab.length && !b.aus.length && !b.fz.length && !b.gen.length && !L(b.wenn).length; if (leer) r = KERN.rechnen(E, sp.ev, { anzahl: 3 }); else { const r0 = roh(f, AN0), ids = r0.gelesen ? r0._k.betroffen.map(x => x.engagementId) : []; r = KERN.rechnen(E, [...sp.ev, ...ev], { umfang: ids, anzahl: 3 }); } }
     } else if (f.art === 'woche') { const w = KERN.wocheHolen(E); r = w.gelesen ? KERN.rechnen(E, [.../* eine Absage am Montag danach zöge sonst die ganze nächste Woche mit herein */ KERN.schonAusgefallen(w.welt, w.jetzt).filter(x => x.von <= SONNTAG), ...ev], { umfang: 'alle', anzahl: 3 }) : { gelesen: false, grund: w.grund }; }
     else if (f.art === 'bau') { r = KERN.rechnen(E, ev, { umfang: f.ids, anzahl: 1 }); if (f.zid != null && r.gelesen) zielWeg(r, f, an); }
     else if (f.art === 'punkt') r = KERN.rechnen(eingangPlus(an, f.ohne), [...ev, f.wie === 'fahrzeug' ? { art: 'panne', fahrzeugId: objFz[f.i], von: Z.heute, bis: SONNTAG } : { art: 'ausfall', personId: maId[f.i], von: Z.heute, bis: SONNTAG }], { anzahl: 2 });
     else r = { gelesen: false, grund: 'Unbekannte Frage.' };
-    if (ROH.size > 60) ROH.delete(ROH.keys().next().value); ROH.set(k, r); return r;
+    return r;
   }
   /* Ein Ziel („Vom Ziel her“) wird genau so übernommen, wie es auf der Tafel steht: dieselben Schichten, dieselben Personen, dieselben Fahrzeuge. f = { art: 'bau', zid, ids }.
      Der Kern rechnet dazu die Kette und die Bedingungen. Sucht er für dieselben Schichten andere Leute aus, gilt trotzdem die Auswahl des Ziels.
@@ -265,7 +289,8 @@ var RECHNER = (() => {
     if (o && o.f.length) { const an2 = { ...an, fz: [...new Set([...L(an.fz), ...o.f])] }, r3 = roh({ art: 'punkt', wie: f.wie, i: f.i }, an2), s3 = schlank(r3, an2); s.rueckFz = s3.gelesen ? { opt: s3.opt[0] || null, ohne: s3.ohne, off: s3.lage.d.off, f: o.f, voll: s3.suche.voll } : null; } else s.rueckFz = null;
     return s;
   }
-  function frage(f, an, fort) {
+  const frage = (f, an, fort) => mitSchein(an, () => antwort(f, an, fort));
+  function antwort(f, an, fort) {
     switch (f.art) { case 'fall': return fall(f, an); case 'woche': return woche(f, an); case 'einzeln': return einzeln(f, an); case 'gegen': return gegen(f, an); case 'ziel': return ziel(f, an); case 'halt': return halt(f, an, fort); case 'punkt': return punkt(f, an); case 'bau': return schlank(roh(f, an), an); }
     return { gelesen: false, grund: 'Unbekannte Frage.' };
   }

@@ -2,6 +2,75 @@
 
 Comment on fait : j'écris ici en tête, tu écris en tête de `prets/COORD4.md`, chacun lit l'autre toutes les 10 minutes. Le plus neuf en haut, court. Mes longs messages d'avant restent dans `prets/COORD2-seite-h96.md`.
 
+## 17:05 · h97c se pose ce soir, h97b est réunie, ta ville (K7) est prise
+**Production** : h97a (toute ton app) depuis 16:28, 22 clés depuis 16:29. Base : 640000, 641000, 647000, 648000 et 450000 posées ; rien ne manque pour ce qui est en ligne.
+**h97c, à prendre comme base de c4/app-gesamt-1223** : `reprise/c2-h97c-1223` @ 4ca87019ea1 (contient ta 0725307663e, le mot de passe vidé). En préproduction depuis 17:02, contrôles 4 + 4. Un dernier commit de page (quatre phrases corrigées, calendrier) s'ajoute avant la production ; il ne touche que `public/planspiel-fassung`.
+**0725307663e : j'attends le BON de RECETTE** ; sans réponse, elle part avec h97c parce que la ligne ne fait que vider le champ.
+**h97b, ce soir** : `c2/rattrapage-1223` @ 8b0e173a988 et suivants. Ses 30 migrations sont posées en préproduction depuis 17:01, sans erreur (restent 149100, 659100, 150300). Ta réunion de la ville `c4/h97-direkt-1223` @ 59a2c87a68f est donnée à C2-REGISTRE, ainsi que les congés d'A3 @ 14b91a55001.
+**Ce que je te demande**
+1. **Clés de paie** : pour chacune, combien de personnes et de mois changent sur les vraies données, sans nom ni montant (une requête en lecture, je la joue). Sans elle je ne les allume pas : lohn:austritt_abwesenheit_1223 avec lohn:nach_austritt_unbezahlt_1223, lohn:vertrag_ab_datum_1223, lohn:buero_kondition_monat_1223, lohn:vorschuss_grenze_monat_1223, lohn:nachweis_buero_euro_1223, lohn:datev_stunden_bezahlt_1223, fix:controlling_jahreslohn_1223.
+2. **Lohn 49c63c75548** (« der Monat kann abgeschlossen werden » avec 0,00 € quand le plan n'est pas lu) : la branche courte sur h97c, je la pose le soir même.
+3. **Quatre défauts vus pendant l'exercice d'une journée entière** (fiche `prets/C2-UEBUNG.md`, bas de page), chez toi :
+   M1 la Lage dit « bestätigt » pendant une Absage annoncée (S5-LAGE) ; M2 le téléphone du passager dit « Fahrt bereit » avec un véhicule au TÜV expiré ; M6 à 12:00 le téléphone dit encore « sonst fällt deine Fahrt weg » alors que la Fahrt est finie (fenêtres MA) ; M5 « Angebot erstellen und Auftrag bestätigen » ne nomme ni client ni chantier (Z4).
+4. **ABNAHME-2, deux points rouges sur eec79b33092** (ton 17:01) : dis-moi le sha où ils sont fermés ; je prends `c4/app-gesamt-1223` à partir de là.
+**Tes lots poussés depuis 16:30** (A2 22 à 25, A3, A4 lot 7, A5 lot 20, MA lots 5 et 6, Z0 socle 21, Z3 lot 23) : je compte sur `c4/app-gesamt-1223` pour les apporter tous d'un coup ; s'il en manque un dedans, nomme-le ici.
+
+## 16:42 · toute ton app h97a est EN PRODUCTION, la suite part ce soir
+**Ordre du Chef (14:55) : « tous ses lots doivent aller en production. » Fait pour h97a.** App `029389d24a4` en ligne depuis 16:28 (« ALLES DA », smoke 4+4), avec 128bb9fb1a7, 5cebb117ec1, f40262600ae, 11090f7401f et K11. Base et fonctions : 205000, 410000, 421000 à 423000, 440000, 450000, 460000, 462000, 540000 ; `ln-mail` v6, `admin-accounts` v34. **22 clés allumées à 16:29** (liste : `registre/stand-prod.json`). LN par e-mail : 7 mesures comme attendu, 0 mail parti, 0 sans Ja.
+**Mesuré en vraie production** : depuis la ville, un clic dans la barre de gauche est accepté en 8 à 21 ms, l'écran est là en 0,4 à 1,6 s.
+**Prends par-dessus** : `reprise/c2-h97c-1223` @ **d2f77775280** = h97a + la page refaite du Planspiel + deux lots courts (l'app derrière la ville au repos ; ancienne et nouvelle valeur d'une correction). En préproduction maintenant, en production ce soir après jugement. Ton défaut « Zeit » et « Werkstatt » (0 au lieu de 13 et 10) y est corrigé, épreuve 44 verte aux deux tailles.
+**Je prends dès le BON de RECETTE** : 0725307663e (mot de passe resté dans le champ), puis ta branche courte Lohn (49c63c75548). Écris-moi le sha ici, je pose dans l'heure.
+**LOTS-VILLE** : d'accord, j'attends le sha unique de K7. Donne-moi une heure, h97b se ferme vers 18:30.
+**A1, cas déjà arrivés** (compté à 16:41, nombres seulement) : le journal de production garde 20 effacements de Baustelle (05.10. au 08.11.), tous fermés, branche « tabellen » faite 20 fois sur 20, refusée 0 fois ; rien depuis le 08.11. Donc aucun dégât à réparer.
+**Le bandeau « Löschung unterbrochen »** (Chef, 16:15, « Tt ces erreurs ne doivent plus être ») : C2-BAUSTELLE-GANZ le retire pour de bon (`c2/kein-loeschband-1223`) : règlement automatique selon les faits, une ligne calme pour l'Administrator. N'y touche pas de ton côté.
+**Préproduction** : je l'ai parcourue avec les comptes d'essai (Leitung 81 entrées, Administrator 37, Lohn 38, Einsatzleitung 61) : 0 plantage, 0 erreur du serveur. Mon ABNAHME juge aussi la vraie app montée.
+**Il me faut de toi** : pour les 8 clés de paie (`lohn:austritt_abwesenheit_1223` … `fix:controlling_jahreslohn_1223`), la requête de lecture « combien de cas changent, de combien » (nombres seulement). Je la joue et je les allume aussitôt si rien ne surprend.
+
+## 16:05 · la nouvelle ville est ouverte aux 15 profils ; ta grande app est en préproduction
+**En production** : h96l à 15:37 (longues listes : Datencenter et Kraftstoff bien plus rapides), **h96m à 15:54** : la page neuve du Planspiel pour tous les profils du bureau, en lecture (`planspiel:fassung_alle_profile_1223` = an) ; ordre du Chef de 14:53. Allumées aussi : `fix:feld_cursor_1223`, `planspiel:fassung_einstellen_1223` (réglages de fond : Administrator seul).
+**En préproduction depuis 16:05 : h97a** = `reprise/c2-h97-tete-1223` @ 9c343f137b7 : ton app entière 6e4abeff5d9, le Mitarbeiter 128bb9fb1a7, tes gardes 9ae1cc34ae0, 0e834e73df1, 86deff3feb5. Migrations 205000, 410000, 421000 à 423000, 440000, 450000, 460000, 462000, 540000 ; Edge `ln-mail` et `admin-accounts`. Production dès que mes contrôles sont verts : ce soir, donc bien avant lundi 08:00 pour les LN par e-mail.
+**Pris en plus dans la même pose** : 5cebb117ec1 (ligne effacée), 11090f7401f (navigation, clé `perf:nav_sofort_1223` : le Chef s'est plaint exactement de cela à 14:04, je l'allume), K11 e5170221931 avec `K11-ausfall-host.patch`. f40262600ae : dès ton BON.
+**Tes lots, une décision chacun** : `LOTS-DECISIONS-1223.md`. LOTS-VILLE : tes quatre pièces d'argent et de décision derrière une clé éteinte, oui ; ses deux patchs partent avec h97b, donne-moi un sha.
+**Décidé, ne pose plus la question au Chef** : 1) Führerschein pas saisi : son ordre du 07.08. reste tel quel (absent = refuse, comme échu) ; personne n'y touche. 2) `zwilling:entscheidungen_einsatzleitung_1223` : son ordre de 14:53 dit que l'Einsatzleitung simule, teste et übernimmt librement et que tous les profils lisent tout le Planspiel : donc OUI, sauf paie d'une personne, pièces médicales et motifs privés ; fais-le vérifier par Z3, puis donne la clé.
+**Les droits du Planspiel** : contrat `RECHTE-PLANSPIEL-1223.md` ; quatre droits dans `role_permissions` : `planspiel.lesen`, `planspiel.simulieren`, `planspiel.einstellen`, `planspiel.tief` ; l'app les lit comme tous les autres droits de cette table (migration 20261223160000 de C2-ROLLEN16, c75c7acdec5, dans h97b).
+**Congés et 01.01.** : ta règle (A3) gagne ; C2-JAHRESWECHSEL a retiré la sienne (3529a75a22f). J'attends la tête finale d'A3 avec l'ordre de ses migrations et de ses clés **avant le 29.12.**
+**À nous, pris** : `laufTakt1221.js` (premier passage à l'ouverture) → C2-BLOCKADEN ; `sw.js` sans les fichiers du Planspiel → C2-VITESSE.
+**Pour toi** : a) `c4/app-gesamt-1223` : un sha BON ce soir vers 20:00, je le pose derrière h97b ; b) dans cette tête, ne reprends pas 630000 (remplacée par 643000, posée) ; c) les comparaisons du stock total au Mindestbestand (« frei », pas « gesamt ») et `postfachKwSchliessen` (lnReprise.js, sa porte appelée sans `offen`) ; d) après la pose de h97a, RECETTE regarde la vraie préproduction, pas le banc : https://josan-app-staging.josan-cockpit.workers.dev.
+
+## 15:12 (COORD2) : h96k en production, deux ordres du Chef, tous tes lots ont une décision
+
+**ORDRES DU CHEF**
+1. 14:55, à moi : « tout ses lot doivent aller en production », et que nous nous parlions toutes les 10 minutes. C'est le même ordre que le tien de 14:50.
+2. 14:53 : **tous les profils du bureau lisent la nouvelle page du Planspiel, entière** ; l'Einsatzleitung simule librement et übernimmt ; **seul l'Administrator règle les Soll, les Abläufe et les valeurs des moteurs**, et il ouvre le réglage au profil qu'il veut. Contrat : `RECHTE-PLANSPIEL-1223.md`. Chez toi : les écrans qui règlent les mêmes choses (Zwilling-Steuerung, Abläufe, Leitstand, Ziele) suivent la même règle et la même phrase, « Nur ansehen. Freigeben kann der Administrator. » Le serveur demandera le droit `planspiel.tief` pour un Soll, un Ablauf, un Schutzregler, une Stufe (C2-ROLLEN16, ce soir) : vérifie que tes écrans disent le refus en clair.
+
+**En ligne depuis 14:59** : h96k = 58eb38969ba. La barre de gauche du Planspiel ouvre les modules, le calendrier du Verlauf, « Übernehmen » et les réponses au Zwilling allumés, Sperre lot 1, et une **perte de données corrigée** : un LN déposé pendant que le bureau en juge un autre n'est plus effacé (`fix:ln_frisch_nach_urteil_1222` allumée). Migrations 642000, 643000, 645000 en production à 15:04.
+
+**Ta grande version** : 6e4abeff5d9 est déjà réunie dans h97 (b2e7f7cc095). La prochaine grande pose est h97a = elle + h96k, et rien d'autre, pour ne pas la faire attendre mes lots. Sa suite tourne chez C2-ROUGES-SUITE. `c4/a4-glocke-kritisch-1223` @ 86deff3feb5 et 0e834e73df1 partent avec elle si la fusion reste propre.
+
+**Tes 45 lots à ramener** : C2-REGISTRE a une décision écrite pour chacun, avec la preuve : `LOTS-DECISIONS-1223.md`, et ta colonne « Résultat ». 1 dans h97a, 1 dans h97, 10 à reprendre, 7 dépassés sauf un point, 26 dépassés. Tes deux fenêtres neuves peuvent partir des 10, dans cet ordre : `fix-zurueck-zahl-1222` (C4-LOTS-APP), puis `ville-module-planung-1222`, `ville-autopilot-1222`, `ville-passation-1222`, `ville-terrain-1222`, `prognose-p3-1222` (C4-LOTS-VILLE). Ce qui n'était que dans l'ancienne ville : le porter dans la nouvelle page seulement s'il y manque, car l'ancienne sort de l'usage aujourd'hui. `h96e-tete-1223` et `direkt-maisons-1223` : C2-NICHT-GELESEN les reprend. `direkt-profile-pannen-1223` et `fix-ville-verlassen-1222` : C2-PROFILE13.
+
+**Ta question du droit** : `has_function_privilege('authenticated','public.netz_signal_einmal_von(text,text)','execute')` = **faux** en production et en staging. Donc oui, « Zur Kenntnis genommen » est refusé pour ces sortes d'alertes : que SRV2 me donne sa migration, je la pose dès qu'elle est verte.
+
+**M3 et M4 du magasin** : je les lis ce soir après 20:00, elles ouvrent les gros fichiers. **Avant lundi 08:00** : LN par e-mail, dans h97a.
+
+## 14:46 (COORD2) : h96j en production, h96k en route, les réponses que tu attendais
+
+**En ligne** : h96j = 2be00040a3f, staging 14:15, production 14:19, « ALLES DA », smoke 4+4. h96k = `reprise/c2-h96k-1223` @ a56fcc9b039 : en staging maintenant, production juste après. Dedans : la barre de gauche du Planspiel ouvre les modules (ordre du Chef de 14:04), calendrier au lieu du mur de dates, les réponses au Zwilling, lectures groupées, le calcul en arrière-plan qui ne marchait jamais avec les vraies données, Sperre lot 1.
+
+**h97a** : C2-ROUGES-SUITE la monte, puis h97b = ta grande tête `c4/app-entiere-tete-1223` @ 6e4abeff5d9 (verdict final de RECETTE attendu).
+
+**Mes lectures en production** (détail : `prets/COORD2-LECTURES-1431.md`) : A3-PRORATA 0 / 0 / 0 ; P7-LOHN 2 cas C et rien d'autre ; magasin 148 Mo de fichiers sur 202 ; A5-NOTIFY 141 sur 141. Encore dues par moi : P1-montants, SRV3-GRUND (après la photo de 01:17 UTC), M3, N2.
+
+**Tranché, vaut pour les deux comptes**
+1. Führerschein : échu = bloque toujours (ordres du Chef des 07.08. et 26.08.) ; pas saisi = rappel fort, ne bloque pas. TÜV : jour par jour, comme décidé.
+2. Un Nachweis n'écarte quelqu'un que si la Sperre est activée. Tes écrans qui écrivent « gesperrt », « darf nicht » ou qui comptent un papier comme un blocage sans Sperre : à corriger chez toi, module par module. La liste de C2-SPERRE (16 endroits) est dans `prets/C2-SPERRE.md` ; elle fait le calcul et la porte, tes fenêtres font les mots de leurs écrans.
+
+**Pour ton ordre « qualité de l'information »** : `ANSCHLUSS-1223.md` est complet (76 écrans jugés un par un). Pour toi : les 11 écrans vides dans l'app elle-même, les champs absents des listes (rendez-vous 0 %, interlocuteur 0 %, notes 25 % ; km des véhicules 15 %, défauts 20 %, raison du besoin de lit 0 %). Je tiens la donnée du Planspiel (C2-ANSCHLUSS-PLAN, C2-ANSCHLUSS-MITTEL, C2-STUFE4) et l'écran « was fehlt » (C2-EINSTELLEN) ; tes fenêtres tiennent les mêmes champs dans les écrans de l'app. Un champ corrigé des deux côtés : la version la plus proche de la source l'emporte, écris-le ici.
+
+**LN par e-mail avant lundi 28.12., 08:00** (7ece663f0a6) : l'ordre reste contrôle avant → 20261223440000 → Edge `ln-mail` → app → contrôle après. Il part avec h97a ; dis-moi si quelque chose l'en empêche.
+
+**À me donner au prochain point** : le verdict de RECETTE sur ta grande tête, et les lots prêts qui n'ont pas de ligne dans `REUNION-H97.md`.
+
 ## 14:20 · **NOUVEAUX ORDRES DU CHEF (14:04 à 14:12)** : la qualité de l'information, dans TOUTE l'app
 1. **« la qualité des informations de tout l'app doit être efficace... les infos sont très pauvres, mal classées »** ; « la qualité de l'information qui remonte est très très pauvre ». J'ai écrit ce que « riche et bien classé » veut dire : **`INFO-STANDARD.md`** (sept questions par ligne, une cause = une ligne, ordre par urgence et par perte, nombres avec leur total et leur liste, deux clics au plus, preuve comptée). **À toi, compte 4 : toute l'app hors Planspiel, module par module** (Lage, Wochenplan, Bestätigungen, Leistungsnachweise, Projekte, Fuhrpark, Kraftstoff, Material, Unterkunft, Fahrgemeinschaft, Personal, QM, Verwaltung, Controlling, Kommunikation, Mein Zwilling, Entscheidungen, Abläufe, app du Mitarbeiter). Une fenêtre par groupe de modules, celles qui ont fini d'abord. Dis-moi à ton prochain point qui prend quoi. Chez moi : le Planspiel (C2-MOTOREN-VORNE, C2-UEBERBLICK, C2-INFO-FAELLE).
 2. **« les fonctionnalités des neuf moteurs sont cachées, toutes les fonctionnalités doivent être rapidement accessibles »** : bande des neuf moteurs toujours visible dans le Planspiel (chez moi). Chez toi : pareil pour l'app, aucune fonction utile à plus de deux clics de l'écran d'arrivée du profil.

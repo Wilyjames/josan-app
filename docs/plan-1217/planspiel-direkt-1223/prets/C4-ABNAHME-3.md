@@ -363,3 +363,123 @@ ROUGE :
 Clé éteinte, 93e6b82d1a0 contre la production 3ad4ba9ac80 : 180 vues sur 180 des 15 profils du bureau disent le même texte. Mitarbeiter : les 3 vues différaient par l'heure de l'essai (la Schicht du jour avançait) ; à 360, base rejouée à la même heure : seule la minute du compte à rebours change. À 360, 58 vues sur 60 sont 44 px plus courtes ; sans doute le CSS de h96g réuni entre-temps, cause pas isolée. Même texte ne veut pas dire octet identique.
 
 Non fait : 5982bed7c0e clé éteinte et à 768 et 1440 ; temps (en cours) ; h96c, gestes à 390 et coupures de sources.
+
+### 6b01803a7a9 : clé éteinte BON, clé allumée pas encore
+
+Clé éteinte, contre h96i (7bed6130f5b), lancés ensemble, 16 profils, 360, 768, 1440 : 183 vues, même texte et même hauteur ; une seule différence, une minute du compte à rebours chez Mitarbeiter. Les 44 px notés plus haut venaient de h96g : contre h96g, 132 vues sur 132 avaient la même hauteur. « Même texte, même hauteur » : je n'ai pas comparé octet par octet.
+
+Clé allumée, 360 × 780 :
+
+| Point | Résultat |
+|---|---|
+| Liste, 8 ouvertures | chaque carte garde sa place ; Direction voit 16 puis 4 sous le même titre (rouge) |
+| Boutons, 15 profils | 63 bons, 4 rouges, 5 pas jugés ; aucun écran fermé |
+| Entscheidungen | ouvert directement, déplie le cas de demain, pas le TÜV en retard (rouge, Z3) |
+| Appels, première ouverture | Direction 77, Lohn 50, Einsatzleiter 52, Material 50 ; deuxième ouverture 2 à 5 |
+
+Les 4 boutons rouges : onglet « Fehlend » deux fois (A2) ; « Korrektur nachfassen » (Probeheim absente, à attribuer) ; Material « Zur Lage » TÜV (Z0).
+
+Z0 @ 02506d672b1, pas encore dans la tête : Material « Zur Lage » BON, deux sessions sur deux ; 16 puis 4 a deux titres justes, mais la carte des 16 est encore remplacée sous les yeux (rouge léger).
+
+Non fait : images clé allumée à 768 et 1440 (en cours), temps avant et après, h96c (gestes à 390, coupures de sources).
+
+### be920bc6da0 : les deux points de Z0, BON (clé allumée, 360 × 780)
+
+- Carte des 16 chez Direction : quand elle devient « Bestätigte Schichten ohne Leistungsnachweis: 4 », à 3,9 s, son bouton bouge de 1 px, ceux au-dessus de 0. Touchée avant le changement, l'ancienne carte ouvre /ln/kw52-2026 (essayé une fois).
+- Material « Zur Lage », TÜV XX-UE 101 : trois clics sur trois amènent le véhicule dans la vue (275 px), dans une session ; dans deux autres sessions la carte ne s'est pas montrée.
+
+Restent : Entscheidungen, TÜV en retard ouvert d'abord, Weg 2 et 3 (Z3) ; onglet « Fehlend » et « Korrektur nachfassen » (A2).
+
+### Images clé allumée (6b01803a7a9) et Z0 @ 47983da278f
+
+- 16 profils à 360, 768, 1440, 183 vues dont 69 ouvertes aux profils : première chose utile visible sans défiler sur Mein Zwilling, Entscheidungen et Abläufe ; pas de débordement ; aucun mot de code trouvé par la recherche. Steuerung : 1 appel ; Administrator sans bouton, comme prévu. À l'œil : Direction seulement, 768 et 1440.
+- À dire mieux : Steuerung « nichts wartet auf dich » contre « Deine Aufgabe als Geschäftsführung » dans Mein Zwilling ; « startet das Netz selbst ».
+- 47983da278f, 360 : Direction, Lohn, Material ne perdent plus aucune carte ; la carte des 16 ne s'est pas montrée, donc « elle reste » n'est pas vu.
+
+### Temps, processeur ×4, 360 × 780, une mesure par écran
+
+Avant = h96i (7bed6130f5b), clé éteinte. Après = 47983da278f, clé allumée. Première chose utile / plus long blocage / appels. Règle : 2 s, 200 ms. Le banc ne rend pas le vrai serveur.
+
+| Écran | Avant | Après | Verdict |
+|---|---|---|---|
+| Direction, Steuerung | rien d'utile, calme à 10,1 s / 298 ms / 34 | 0,7 s / 186 ms / 1 | bon |
+| Direction, Abläufe | 7,5 s / 2028 ms / 34 | 6,1 s / 1810 ms / 12 | rouge, mieux qu'avant |
+| Direction, Entscheidungen | 3,0 s / 740 ms / 9 | 4,7 s / 714 ms / 106 | rouge, plus lent qu'avant |
+| Lohn, Mein Zwilling | 0,6 s, hors de la vue / 398 ms / 18 | 3,3 s / 78 ms / 51 | rouge pour les 2 s |
+| Mitarbeiter, Heute | 1,8 s / 1082 ms / 16 | 1,8 s / 1205 ms / 16 | blocage déjà là avant |
+| Direction et Einsatzleiter, Mein Zwilling | 0,9 et 0,6 s | 0,6 et 0,4 s | écran déjà ouvert au démarrage, pas une ouverture à froid |
+
+### 4b0ff78be59, Z0 @ 19b83e1bde9, Z3 @ 1349002976f (clé allumée, 360 × 780)
+
+- Entscheidungen, Direction, processeur ×4, trois mesures contre h96k : utile à 1,4 / 1,6 / 1,9 s, plus long blocage 121 / 187 / 277 ms, 100 appels (h96k : 2,0 s une fois, rien trouvé deux fois ; 1005 / 419 / 422 ms ; 8 appels). BON.
+- Z0 : aucune carte perdue ; première ouverture 61 appels chez Direction, 41 chez Lohn. BON.
+- Z3 : Wege en double réunis, BON. À froid, le cas ouvert saute encore de demain au TÜV en retard ; COORD4 : ne bloque pas la pose, Z3 corrige.
+
+## POUR COORD2 : page du Planspiel, un zéro faux qui RESTE (h96k 58eb38969ba, en ligne)
+
+Quand une seule source tombe (503) et que la « Welt des Rechenkerns » n'est pas construite, 33 pièces disent honnêtement « Wird gelesen. », mais 7 disent « Hier liegt gerade nichts. » alors qu'elles sont pleines :
+
+| Maison › pièce | Vrai nombre au banc | Affiché |
+|---|---|---|
+| Zeit › Überfällig | 13 | 0, « Hier liegt gerade nichts. » |
+| Zeit › Die nächste Stunde / Heute | 2 / 9 | pareil |
+| Zeit › 7 / 30 / 90 Tage | 19 / 23 / 25 | pareil |
+| Werkstatt › Noch nicht gebaut | 10 | pareil ; en haut « 0 Teile sind gebaut, 0 noch nicht. » |
+
+- Prouvé seul, regardé à 0, 30, 60 et 120 s : `lohnkosten_je_baustelle` et `netz_leitung_lesen`. Le faux vide reste tant que la source est tombée. Elle revient : tout est juste en 60 s, sans recharger la page.
+- En haut, la maison Zeit dit « – Sachen sind überfällig » : pas faux, mais la pièce la contredit.
+- Cause, lue dans le code : dans `public/planspiel-fassung/direkt-8f5cde7f.js`, lignes 572 et 574, `fund('ort.zeit', …)` et `fund('ort.umsetzung', …)` sont appelés sans leur dernier paramètre `weg` ; c'est lui qui écrit « Wird gelesen. » dans une pièce vide (ligne 566). Correction à faire et à rejouer par le propriétaire de la page ; je n'ai rien changé.
+- Rejouer : `scripts/planspiel-direkt-wege-1223/panne-bleibt.mjs`.
+- Les 191 coupures continuent ; aucun faux « Alles in Ordnung. » jusqu'ici, mais le monde du banc n'en montre aucun même sans panne : ce n'est pas une preuve d'absence.
+
+## Ordre 1, sha unique eec79b33092 (c4/app-gesamt-1223) : BON sur les points demandés
+
+Clé `zwilling:nach_planspiel_1223` allumée, 360 × 780, base inventée. Aucun rouge bloquant.
+
+| Point | Résultat |
+|---|---|
+| « Fehlend » (LN-Management) | bon : Musterstadt Gbf sous les yeux |
+| « Korrektur nachfassen » | bon : KW 51, Probeheim Strecke sous les yeux |
+| Boutons LN-Management et Administrator | 15 bons sur 15 ; la carte « Offene Leistungsnachweise der Woche » ne s'est pas montrée |
+| Wege du TÜV | deux, plus de double |
+| Entscheidungen, processeur ×4 | utile à 1,5 / 1,8 / 1,6 s ; blocage 124 / 225 / 232 ms ; 101 appels |
+| Cas ouvert à froid | saute encore de demain au TÜV en retard ; COORD4 : ne bloque pas (Z3) |
+
+Petit point : à 360, dans le LN, « Vorschlag » est coupé « Vorschl / ag: ».
+Non rejoué sur ce sha : clé éteinte, 768 et 1440 ; les 13 autres profils et la liste sont en cours.
+
+### Coupures sur h96k 58eb38969ba, une source à la fois : 157 sources différentes jouées, il en reste
+
+Le banc voit 193 ou 194 sources, dont app_config et profiles laissées de côté. Mes 8 parts se sont recoupées : 157 noms différents, donc environ 35 pas encore joués. Aucun faux « Alles in Ordnung. » ; le banc n'en montre aucun sans panne, ce n'est pas une preuve d'absence.
+
+- **12 sources donnent le même faux zéro** (Zeit : 6 pièces ; Werkstatt : « Noch nicht gebaut »), rien d'autre de faux :
+  - `rpc lohnkosten_je_baustelle`
+  - `rpc netz_leitung_lesen`
+  - `rpc verlauf_gezielt`
+  - `rpc zwilling_auftraege_lesen`
+  - `schluessel state:finanzen`
+  - `schluessel state:kundenkataloge`
+  - `schluessel state:lohnkosten`
+  - `schluessel state:statistik_befunde`
+  - `schluessel state:statistik_entscheidungen`
+  - `schluessel state:statistik_wirtschaftregeln`
+  - `schluessel state:tankbelegzuordnung`
+  - `schluessel state:unterkunft_zahlungen`
+- **25 sources ferment toute la ville**, avec une phrase honnête : « Die Daten für die Stadt sind gerade nicht vollständig lesbar. Es wird gleich noch einmal gelesen. » Rien de faux, mais une petite source suffit (par exemple `state:fahrgemeinschaft_probleme`, `state:wa_ohne`, `verbandbuch_lesen`). À COORD2 de dire si c'est voulu.
+- `role_permissions` : la ville garde la dernière lecture. `tabelle app_state` : pas demandée cette fois.
+- Suite : les sources pas encore jouées et les 12 rouges sont en file sur h97c (d2f77775280). Lu dans le code : la correction de COORD2 y est ; elle n'est ni dans h97a (9c343f137b7), ni dans c4/app-gesamt-1223 @ 6e865f8669b.
+
+### Suite : tous les profils (eec79b33092) et clé éteinte (6e865f8669b)
+
+- Clé allumée, eec79b33092, 360, 15 profils : 69 boutons bons, 1 rouge (Teamleiter « Nachweis öffnen », Probeheim 1700 px au-dessus, vu une fois), 4 pas jugés. Liste, 8 ouvertures : aucune carte perdue.
+- Même titre, deux nombres : « Pflichten vor dem Einsatz » 56 chez Direction et Administrator, 97 chez QM (question à Z0).
+- Clé éteinte, 6e865f8669b contre h97a (9c343f137b7), Mein Zwilling et Entscheidungen, 93 vues : bon pour le Zwilling. 81 mêmes textes ; 9 vues avec une étape de plus dans le catalogue (1392 → 1393, 39 → 40) ; 3 vues du Mitarbeiter avec la ligne neuve « Fahrgemeinschaft: du fährst › », sans la clé du Zwilling, à confirmer par COORD4.
+
+### Coupures sur h97c d2f77775280 : aucun faux zéro dans les pièces
+
+- 48 sources coupées une à une, dont les 12 rouges de h96k. Partout où une pièce perd son contenu, elle dit « Wird gelesen. ». La correction de COORD2 tient : 12 sur 12.
+- Aucun faux « Alles in Ordnung. » (le banc n'en montre aucun sans panne : pas une preuve).
+- 7 autres sources ferment toute la ville, avec la phrase honnête : `app:stammdaten`, `state:anwesen`, `state:conf`, `state:fahrgemeinschaft`, `state:nachtraege`, `state:nichtkonformitaeten`, `state:unterkunft_probleme`.
+- Avec les deux passages, 193 sources ont été coupées au moins une fois : 157 sur h96k, 48 sur h97c, dont 12 sur les deux. Les 145 qui n'étaient pas rouges sur h96k ne sont PAS rejouées sur h97c.
+- Pas couvert : `app_config` et `profiles` (laissées de côté : sans elles l'app ne s'ouvre pas comme il faut), `tabelle app_state` (pas demandée), `role_permissions` (la ville garde sa dernière lecture).
+- Z3 @ ac8d196a718 : bon ; le cas ouvert ne saute plus, QM ne lit plus le nom d'un examen médical.

@@ -15,7 +15,7 @@
 import { probe, probeUhr, wieKopie, direktDa } from './lib.mjs';
 
 const gut = await probe('test-13-zeit', process.argv[2], async (T) => {
-  const k1 = (v) => (Math.round(v * 10) / 10).toLocaleString('de-DE'), tafel = async () => wieKopie(await T.text('#tafelR')), flach = (t) => String(t || '').replace(/\s+/g, ' ');
+  const k1 = (v) => (Math.round(v * 10) / 10).toLocaleString('de-DE'), tafel = async () => { return wieKopie(await T.js(() => { document.querySelectorAll('#tafelR details.ap-a').forEach(d => { d.open = true; }); return document.getElementById('tafelR').innerText; })); } /* jede Aktion steht jetzt zum Aufklappen */, flach = (t) => String(t || '').replace(/\s+/g, ' ');
   const bild = async (name, sel, wo = 'start') => { if (sel) await T.hin(sel, wo); await T.p.waitForTimeout(200); return T.bild(name); };
   /* seit der Revue 05 liegt alles unter den vier Zahlen zugeklappt: Hier wird es geöffnet */
   const AUF = 'ist-ab,ist-heute,ist-ueb,ist-woche,ist-bhf,ist-n3,ist-kosten,ist-warn,ist-nicht,ist-mass,ist-muss';
@@ -248,6 +248,8 @@ const gut = await probe('test-13-zeit', process.argv[2], async (T) => {
   const AP = await T.js(() => ({ ab: PROT.l.filter((e) => e.wer === 'autopilot' && /Abfahrt|abgefahren|losgefahren|Ankunft|angekommen|unterwegs/i.test(e.titel || '')).length, log: AUTO.stand().protokoll.filter((e) => e.art === 'getan' && /Die Anfrage ist geschickt und wartet auf Antwort\. Gebunden ist damit noch nichts\./.test(e.text)).length }));
   T.pruefe('D18 Übernimmt der Autopilot einen Weg, schickt er nur die Anfrage: niemand hat zugesagt, nichts ist gebunden, keine Stunde ist gesichert, niemand fährt los', NG.length >= 1 && NG.every((q) => !q.hatG || (q.wer === 'autopilot' && q.per.length >= 1 && q.per.every((x) => x === 'wartet') && q.ist === 0 && q.ges === 0 && !/gesichert|sicher/.test(q.wort.replace(/nicht gesichert|noch nicht sicher/g, '')))) && AP.ab === 0 && AP.log === NG.filter((q) => q.hatG).length, `${NG.length} Wege vom Autopilot übernommen, davon ${NG.filter((q) => q.hatG).length} als Anfrage (alle warten auf Antwort), gesicherte Stunden: ${NG.reduce((n, q) => n + q.ges, 0)}`);
   await T.tu('apT:1', 250); await T.tu('apF:getan', 300);
+  /* Die Karten sind Zeilen zum Aufklappen (nur was auf dein Ja wartet, steht offen): Der Mensch tippt sie an und liest */
+  await T.js((ks) => ks.forEach((k) => { const e = document.querySelector(`#tafelR details.ap-a[data-k="${k}"]`); if (e && !e.open) e.querySelector('summary').click(); }), NG.map((q) => q.k)); await T.p.waitForTimeout(250);
   const KT = await T.js((ks) => ks.map((k) => { const e = document.querySelector(`#tafelR .ap-a[data-k="${k}"]`); return e ? e.innerText.replace(/\s+/g, ' ') : ''; }), NG.map((q) => q.k));
   T.pruefe('D19 Die Karte sagt es: Er schickt nur die Anfrage, gebunden ist erst mit der Antwort eines Menschen', KT.length >= 1 && KT.every((t) => /Er schickt nur die Anfrage\. Gebunden ist erst mit der Antwort eines Menschen\./.test(t)), KT.length + (KT.length === 1 ? ' Karte' : ' Karten'));
   if (NG.length) await bild('autopilot-anfrage-nichts-gebunden', `#tafelR .ap-a[data-k="${NG[0].k}"]`, 'center');

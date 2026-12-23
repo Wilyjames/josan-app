@@ -1,7 +1,9 @@
 # MA-TELEFON
 
 **PRÊT, lot 1 : `ae38097d9ff`** (branche `c4/app-ma-1223`, base h96 `3ad4ba9ac80`). Il remplace 5c601213adc, b115844bd9d, f37676075ce et 80fd2c74d67 : ne poser aucun de ceux-là.
-Le lot 2 est sur la même branche, tests en cours : ne pas le prendre avant son sha ici.
+**PRÊT, lot 2 : `35d546617b4`** (même branche, contient le lot 1).
+**PRÊT, lot 3 : `0f9794ffafb`** (même branche, contient les lots 1 et 2).
+**PRÊT, lot 4 : `84a467b1b72`** (branche `c4/app-ma-1223c`, posée sur la réunion `128bb9fb1a7`, contient les lots 1 à 3). **C'est le seul sha à prendre.** Aucune migration, aucune clé nouvelle.
 
 **Migration à poser avec l'app** : `20261223560000_ma_status_nachmelden_1223.sql` (retour : `_inverse.sql`). Elle ajoute une fonction qui reçoit « vor Ort / Feierabend » faits sans réseau, avec l'heure du geste, et une colonne. Sans elle, rien ne se perd : ces gestes attendent dans le téléphone.
 
@@ -10,7 +12,40 @@ Le lot 2 est sur la même branche, tests en cours : ne pas le prendre avant son 
 | `ma:netz_stumm_1223` | Réseau annoncé mais mort : l'écran le dit après 5 s | an |
 | `netz:wieder_lesen_1223` | Au retour du réseau, l'app relit ce qui a changé pendant la coupure | an |
 
-**Ce qui change sans réseau**
+**Lot 2**, aucune migration :
+- « Keine Verbindung zum Server » restait affiché plus de 60 s au bureau, réseau revenu ; maintenant 2 s. Sans clé.
+- « App installieren » dans le menu, bureau et Mitarbeiter. Clé `app:installieren_menue_1223` éteinte, Empfehlung: an.
+- Fil Disposition : un message tapé pendant que le précédent part encore n'est plus effacé. Sans clé.
+- Antrag déjà décidé par un autre poste : la liste se relit seule. Sans clé.
+- Tests : 430, 131 puis 416 fichiers ; le dernier passage, sur 35d546617b4, 3 085 verts et 1 dépassement de temps (`tutorial-moteur-monde-chapitres`, vert avec plus de temps). Pas joué : la suite entière, l'installation sur un vrai iPhone et un vrai Android.
+
+**Lot 3**, aucune migration :
+- Deux postes changent la même chose : le second lit que c'est déjà fait, et son écran se relit seul en 3 à 4 s. Avant, il restait ancien et demandait de « neu laden », sans bouton. Clé `fix:ueberholt_neu_lesen_1223` éteinte, Empfehlung: an.
+- Joué à deux postes : Wochenplan, Antrag, Leistungsnachweis, Fahrzeug. Aucune saisie perdue, aucune décision écrasée.
+- Tests : 827 fichiers demandés, 756 joués, sur 79637f60b28 : 9 764 verts, 1 rouge (`k713-1215` : `modell.js` a 54 lignes au lieu de 53, déjà ainsi sur la base). Le dernier commit change seulement une phrase ; rejoués ensuite : son test (4 verts) et l'écran.
+
+**Lot 4 — plus aucun geste du Mitarbeiter perdu sans réseau** (sans clé, sauf indication) :
+- Attendent maintenant sur le téléphone et partent seuls, app fermée comprise : réponse à une Übergabe, signature PSA, réaction 👍, photo de profil, « Nicht stören ».
+- Réseau annoncé mais mort : toute pièce jointe attend. Avant, la photo du Leistungsnachweis envoyée depuis le Plan était perdue. **Vaut aussi au bureau** (`saveFile` dans `src/lib/files.js`).
+- L'écran ne dit plus « hochgeladen ✓ », « schon so gespeichert » ou « Bitte erneut zurückgeben » pour ce qui attend encore. « ⏳ wartet auf Netz » disparaît dès l'envoi (jusqu'à 42 s avant).
+- Au retour du réseau, plus de faux « Quelle fehlt » ni de faux « Keine Verbindung zum Server ». Contrepartie : pendant 20 s après le retour, un écran encore incomplet ne le dit pas dans le bandeau. Une vraie panne du serveur se dit tout de suite.
+- Huit copies de tests (`.basis-*`), parties par erreur dans mes commits, sont retirées.
+- Le Sakra ne lit plus de phrases de bureau dans « Zeiterfassung — mein Team » (même clé que les boutons déjà cachés, `ze:sakra_rolle_knoepfe_aus`).
+- Rejoué par MA-RECETTE : 803007aa326 et d295b78c0cc BON hors ligne ; 180 vues sans recul. Venues après : les phrases du Sakra (test navigateur : 7 verts).
+- Reste connu de ce lot : corrigé par le lot 5.
+- Tests : trois séries, la suite entière n'a pas été jouée.
+  - 1 306 fichiers sur 4cb994bd671 : 15 945 verts, 14 rouges.
+  - 503 fichiers sur d295b78c0cc, pour ce qui a changé après : 5 131 verts, 6 rouges.
+  - 230 fichiers sur le contenu de 84a467b1b72 : 2 980 verts, 4 rouges.
+  - Rouges : un seul venait de moi (`titel-normal-ma-1222`), corrigé. `rueckweg-im-passage` a manqué de temps ; rejoué seul, 4 verts. Tous les autres tombent aussi sur 128bb9fb1a7 sans mon travail ; liste envoyée à COORD4.
+
+**Lot 5 : `1be2cfa31b4`** (même branche ; après 7c8dbdc77b6, seulement des bancs ; aucune migration, aucune clé) :
+- Tunnel où le téléphone se croit en ligne : au retour, la cloche au bureau, « vor Ort », la photo de profil et toutes les listes d'attente partent en 15 s environ. Avant, il fallait rouvrir l'app. Rien n'attend : aucune demande de plus au serveur.
+- Tests : 179 fichiers, 1 797 verts, 5 rouges. Un venait de moi (`praefixliste`, une lecture pas inscrite), caché par un rouge plus ancien du même test ; corrigé. Les autres sont aussi sur 128bb9fb1a7. La cloche elle-même reste à rejouer par MA-RECETTE.
+
+**Pour la réunion h97a : `c4/app-ma-1223d` @ 4a7636528bb** = 3def845e4f2 + lots 4 et 5, les 8 conflits réglés. Série jouée sur 17da3323127 : 844 fichiers, 8 806 verts, 27 rouges ; un seul de moi (`praefixliste`), corrigé, vert ; les autres tombent aussi sur h97a seule. Les fichiers corrigés depuis ont été rejoués seuls.
+
+**Ce qui change sans réseau** (lot 1)
 - Une saisie n'est plus refusée au retour, même sur un écran jamais ouvert avant. Trois étaient perdues : photo du LN, « Schaden melden », message à « Alle Mitarbeiter ».
 - Une demande encore dans le téléphone dit « ⏳ wartet auf Netz », plus « Eingereicht ».
 - R11 : l'arrivée en retard, sa note et sa cloche arrivent, avec l'heure du geste. Aucun droit changé.

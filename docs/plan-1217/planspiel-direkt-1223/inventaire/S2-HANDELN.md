@@ -33,3 +33,17 @@ Clé du lot : `josan:zwilling_eins_1223` (AUS = hier). Base lue : `c8df5beecde`.
 ## Encore seulement un écran (MANQUE)
 - Demande un fichier ou un scan : Scan zuordnen, Beleg zuordnen, Nachweis-Paket, Sicherung einspielen.
 - Argent et paie, la personne décide dans l'écran : Einbehaltung, Stundensätze, Monatsabschluss, offene Kosten. À laisser ainsi.
+
+## Lot 14 (23.12.2026)
+| Quoi | Preuve |
+|---|---|
+| Une seule Ersatzliste pour Josan et le Planungsassistent | `assistent/handelnErsatz.js`, `planspielFassung/josan/__tests__/ersatz.test.js`, `scripts/josan-handeln-1223/ersatz-gleich.mjs` |
+| 11 h et 60 h : dits, derrière les autres, plus un refus | `lib/planung/wochenVorschlag.js` (`zeitKnapp`), `planenSmart/planung/richter.js` |
+| Textes de l'app | `scripts/texte-1223/app-texte.mjs`, `src/__tests__/texte-1223/_komplemente.js` |
+
+## Lot 15 (2a6d205c14a)
+| Quoi | Preuve |
+|---|---|
+| Décisions : même liste que l'écran, jamais un faux « nichts » | `wissen/fragen/leser/koordination.js`, `regelnVerdeckt` (`lib/entscheidungen.js`), `liste-gleich.mjs` |
+| Sans compte : dit avant le oui | migration 20261223306000, `ohne-konto-pglite.test.js`, `vor-dem-ja.mjs` |
+| Carte « wird geprüft », plus de « zulässig » | `AuftragKarte.jsx`, `planspielFassung/josan/antwort.js`, `worte-1223.test.jsx` |

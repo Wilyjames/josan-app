@@ -1,0 +1,8 @@
+/* „Durchspielen“: Signal oder Handgriff (spielen.js) */
+.spiel{scroll-margin-top:44px;min-width:0}.spk{align-items:flex-start;gap:10px}.spk h3{margin:0;min-width:0;overflow-wrap:anywhere;}.spiel #spName:focus,.spiel #spName:focus-visible{outline:0!important;box-shadow:none!important}.spk .mini{flex:none;min-height:40px}
+.spw,.spd{display:flex;gap:9px;align-items:flex-start;margin:8px 0;color:#d5e5f2;overflow-wrap:anywhere}.spw svg,.spd svg{flex:none;width:18px;height:18px;margin-top:2px;color:#8fc7ff}.spd{padding:10px 12px;border:1px solid #31475b;border-radius:12px;background:#0a1624}
+.spiel p.sps{font-size:15px;line-height:1.5;color:#eef7ff;margin:12px 0 8px}.spl{display:grid;gap:6px;max-height:min(60vh,620px);overflow:auto;overscroll-behavior:contain;padding-right:2px}.spl .emz{width:100%}.spg{margin:12px 0 2px}.spg small{color:#9fb6c8;font-weight:500}
+.spwas{margin:10px 0}.spwas button{min-height:40px}.spwer h4{margin:14px 0 4px}.spkn{min-height:40px;margin:8px 0}@media(pointer:coarse){.spwas button,.spk .mini,.spkn{min-height:44px}}
+@media(max-width:950px){.spl{max-height:none;overflow:visible}}
+.wwa>button:last-child:nth-child(odd){grid-column:1/-1}.spiel .wwtab th{white-space:normal;text-align:right;vertical-align:bottom}.spiel .wwtab th:first-child{text-align:left}
+.spiel p.spr{padding:10px 12px;border-left:3px solid #8fc7ff;background:#0a1624;border-radius:0 10px 10px 0;color:#d5e5f2}

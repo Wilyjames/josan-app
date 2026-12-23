@@ -1,6 +1,74 @@
 # CSS-BUERO · écrans du bureau, 768 à 1906
 
-## PRÊT, lots 1 à 11 : `c4/app-css-buero-1223` @ fc4713ef7f3
+## PRÊT, lot 15 (fenêtres ouvertes, 1906, clair et sombre) : `c4/app-css-buero-1223` @ 680fbca72f0 (contient les lots 1 à 14)
+Base : h96l @ a265c4b333c. `menues.js`, `josanStil.js` (Fuhrpark), une couleur dans `EntlastenFalte.jsx`. Aucune clé, aucune migration.
+
+**Mesuré** : chaque écran de la Chefin à 1906, jusqu'à six fenêtres par écran, 263 fenêtres par thème. **Regardé** : les 63 fenêtres différentes en clair, 30 des 39 fenêtres propres aux écrans en sombre.
+
+1. **Une faute de mon lot 13, corrigée** : « Mein Zugang », « Benachrichtigungen », « Team & Rollen » dans Mein Konto étaient presque invisibles en clair (contraste 1,50). **Ne pas poser le lot 13 sans le lot 15.**
+2. Zwilling, « Verteilung » et « Steuerung » en sombre : le voile derrière la fenêtre était gris clair. Il est sombre.
+3. « Material als verloren melden » : les dates sont sous leur libellé, comme les autres champs. La règle vaut pour chaque fenêtre.
+4. Un bouton long d'une question (« Alle Zuordnungen zurücksetzen ») ne se coupe plus en deux.
+5. Übergabeprotokoll en sombre : plus de cadres blancs. « FAVORITEN » à gauche se lit ; un favori long passe sur deux lignes.
+
+**Image** : `buero-fenster-1906-avant-apres.jpg`.
+**Tests** : 206 fichiers, 2925 verts, 1 dépassement de 20 s sous charge (`farbe-premium-1213`) : rejoué seul, vert. Écartés, rouges aussi sur h96l sans mes lots : les quatre du lot 14 et `stufe-v1`.
+**Pas joué** : la suite entière, Safari, un vrai écran, les fenêtres des autres profils à 1906.
+
+## PRÊT, lot 14 (pages qui sautent, haut du Wochenplan) : `c4/app-css-buero-1223` @ 34dded1ba53 (contient les lots 1 à 13)
+Base : h96l @ a265c4b333c. Trois feuilles : `dispo.js`, `koordination.js`, `qm.js`. Aucune clé, aucune migration, aucun code d'écran.
+
+1. **Les pages ne sautent plus au chargement** (dès 768). Mesure du navigateur, 0 = rien ne bouge, au-delà de 0,1 on le voit :
+
+| Écran | 768 avant → après | 1440 | 1906 |
+|---|---|---|---|
+| Koordination (Lage) | 0,85 → 0 | 0,64 → 0 | 0,36 → 0 |
+| GF-Cockpit | 0,59 → 0 | 0,52 → 0 | 0,05 → 0 |
+| Projekte | 0,45 → 0,07 | 0,29 → 0,04 | 0,12 → 0,03 |
+| Aufgaben | 0,33 → 0 | sous 0,05 → 0 | sous 0,05 → 0 |
+| Auditmappe | 0,58 → 0,06 | 0,35 → 0,07 | 0,20 → 0,11 |
+
+   Ce qui se charge garde un écran de place, comme `.skel-lade` le fait déjà. GF-Cockpit : la carte « Ressourcen » tombait tout en haut après coup ; elle est maintenant avec les autres cartes du Zwilling, sous le métier.
+2. **Le Wochenplan commence plus haut** (dès 1024) : tableau à 1615 au lieu de 2014 (1440), 1449 au lieu de 1969 (1906), 1974 au lieu de 2317 (1024). Les bandeaux restent dans l'ordre voulu par le Chef ; les petits se mettent à deux ou quatre par ligne. L'assistant au repos est plus court : le vendredi et « Frei geworden » se voient en faisant défiler sa liste.
+
+**Question au Chef** : pour aller plus loin, il faudrait mettre Matrix, Reihenfolge, Optimierbar, Unterkunft, Plan/Ist et Zwilling **sous** le tableau. Ses ordres ont fixé leur place, donc je n'y touche pas sans son oui.
+
+**Images** : `buero-wochenplan-1440-avant-apres.jpg`, `buero-wochenplan-1906-avant-apres.jpg`.
+**Tests** sur ce sha : 162 fichiers, 2455 verts. Écartés de cette liste, rouges aussi sur h96l sans mes lots : `audit-schirm-rendu`, `neu-unten-1221`, `app-kopplung`, `mz-1218` (`App.jsx` a changé, leur empreinte non ; et un faux module de test incomplet).
+**Pas réglé** : Mein digitaler Zwilling à 768 (0,26), Wochenplan à 1906 (0,09 à 0,24 selon l'essai).
+**Pas joué** : la suite entière, Safari, un vrai écran.
+
+## PRÊT, lot 13 (les menus du bureau) : `c4/app-css-buero-1223` @ f892328c37e (contient les lots 1 à 12)
+Base : `reprise/c2-h96l-1223` @ a265c4b333c, réunie dans ma branche. Un conflit dans `scripts/planspiel-abnahme-1222/bank.mjs`, résolu : les deux côtés gardés. Aucune migration, aucune clé, aucune donnée.
+Une feuille neuve, `src/styles/refonte/menues.js`, à partir de 768 seulement. **La forme change, aucune fonction ni aucun texte n'est ôté.** Au Chef de dire si c'est beau.
+
+1. **Listes de choix**, partout : arrondi 18, lignes de 44, choix sur fond doux avec la coche à droite, barre de défilement fine.
+2. **Cloche** : plus de carte dans la carte ; Heute, Woche, Monat, Alle dans une seule bande.
+3. **Fenêtres** : titre clair, plus de bandeau marine. **Recherche** : une liste, plus une boîte par ligne. **Questions** : même forme.
+4. **Barre du haut** : icônes sans cadre. **Onglets** : l'ouvert a un fond doux et un trait doré. **Menu de gauche** et tiroir à 768 : même forme.
+5. Vus en chemin, en sombre : « Stunden ohne Person » restait blanche sous un texte clair (contraste 1,21) ; sous-titre du Fuhrpark à 3,36. Corrigés (`personal.js`, `josanStil.js`).
+
+**Images** (`inventaire/css-1223/`) : `buero-menus-1440-avant-apres.jpg`, `buero-menus-1906-avant-apres.jpg`, `buero-menus-1906-sombre.jpg`.
+**Tests** sur ce sha : 114 fichiers de feuilles et de menus, 1700 verts, 0 rouge (`n301` est vert depuis h96l). Avant la réunion avec h96l : 288 fichiers, 4460 verts, seul `n301` rouge.
+**Regardé** : 1440 et 1906 en clair et en sombre, 768 en clair, tiroir de 768 dans les deux. Fenêtres : environ 103 par thème à 1440, pas toutes.
+**Pas joué** : la suite entière, Safari, un vrai écran.
+**Pas touché** : les menus propres de la Kommunikation et le tiroir de Josan (domaine S).
+
+## PRÊT, lot 12 : `c4/app-css-buero-1223` @ 44a20b88474 (contient les lots 1 à 11)
+Base : `reprise/c2-h96i-1223` @ 7bed6130f5b, réunie dans ma branche. Aucune migration, aucune clé, aucune donnée.
+**Du code cette fois, pas seulement des feuilles** : `src/lib/smart/josanPlatz.js` (neuf), `JosanKnopf.jsx` (trois lignes), une règle de place dans quatre cartes du Zwilling, et le banc (`bank.mjs`, `woche.mjs`).
+
+1. **Garde-fou** (`scripts/css-messung-1223/`) : bouton plus haut que son texte et deux lignes, texte de bouton hors de vue, mot écrit lettre par lettre, nom sous 10 signes, rond « J » sur un bouton. Option `--voll` : la scène pleine, tout inventé. **Preuve** : sur h96f il voit la capture du Chef à 768, 1024, 1440 et 1906 ; après correction il ne la voit plus.
+2. **Le rond « J » ne couvre plus un bouton** (dès 768). S'il y a quelque chose à toucher à sa place, il devient petit et se range dans la marge ; sinon rien ne change. Fenêtre ouverte : il ne bouge pas. Téléphone et app du Mitarbeiter : rien ne change.
+3. **Une carte près de boutons** : le même défaut existait dans Fahrgemeinschaft, « Fahrt bearbeiten » : carte de 162 de large et 532 de haut. Corrigé dans la carte elle-même, donc partout où elle est posée dans une grille. Anträge : la Vorschau ouverte prend la moitié de la ligne, la liste ne la coupe plus. Bestätigungen, « Rückmeldung erfassen » : pareil.
+4. Vus en chemin : Lage à 1024, « Sicherungsposten » s'écrivait sur huit lignes ; Unterkunft, noms coupés à la moitié et lien en bleu du navigateur ; Wochenplan, « Frei geworden » à 768.
+
+**Images** (`inventaire/css-1223/`) : `buero-antraege-offen-1906`, `buero-fahrt-bearbeiten-1440`, `buero-rond-josan-1440` (`-avant-apres.jpg`).
+**Tests** : 86 fichiers voisins, 1884 verts, 1 rouge : `n301`, « un seul portail ». Il réclame une ligne pour `planspielFassung/stopp/StoppEmpfang.jsx`, arrivé avec h96i ; pas à moi.
+**Regardé, scène pleine** : Anträge, Fahrt bearbeiten, Bestätigungen à 1440 et 1906 en clair, 768 et 1440 en sombre. Unterkunft Bedarf et Baustelle ouverte en clair seulement.
+**Pas joué** : la suite entière, Safari, un vrai écran. Garde-fou, tous les profils du bureau sur tous les écrans à 1440 en clair, **fini** : 552 vues, aucun bouton étiré ni couvert ; reste au Wochenplan quelques noms de 9 signes sur deux lignes. À 768, 1024 et 1906 : chaque écran une fois.
+
+## Lots 1 à 11 (dans le lot 12) : `c4/app-css-buero-1223` @ fc4713ef7f3
 **Prendre ce sha, plus 77d5d5af2f2** : il corrige un rouge du lot 1 que ma première liste de tests ne contenait pas (`v10.ein-wort-bricht-nicht-in-der-mitte`).
 Base : `c4/app-css-socle-1223` @ 7614daafc8d (contient `reprise/c2-h96-tete-1223` @ 3ad4ba9ac80). **À réunir après CSS-SOCLE.**
 Aucune migration, aucune clé, aucune donnée, aucun code d'écran : des feuilles seulement, des lignes ajoutées, rien d'enlevé.

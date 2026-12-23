@@ -1,4 +1,4 @@
-PRÊT · lots 1 à 15 · `c4/app-a2-terrain-1223` @ fecf5e820fd · base `c4/app-entiere-tete-1223` @ 667948fcc1e (fusionnée) · aucune migration · 3 clés neuves, ÉTEINTES : `arbeitsunfall:baustelle_heute_1223`, `lage:baustelle_oeffnet_karte_1223`, `durchfuehrung:masse_ohne_abwesende_1223`
+PRÊT · lots 1 à 27 · `c4/app-a2-terrain-1223` @ b7c179c8260 · base `c4/app-gesamt-1223` @ 2a344601f4a (fusionnée, aucun conflit) · aucune migration · contient `c4/info-zeile-1223` @ c447d2c7da9 (Z0) · 10 clés neuves, ÉTEINTES : `arbeitsunfall:baustelle_heute_1223`, `lage:baustelle_oeffnet_karte_1223`, `durchfuehrung:masse_ohne_abwesende_1223`, `durchfuehrung:abschluss_eine_frage_1223`, `durchfuehrung:lage_zuerst_1223`, `zeiterfassung:lage_zuerst_1223`, `qm:lage_zuerst_1223`, `arbeitsunfall:lage_zuerst_1223` (seulement avec `arbeitsunfall:bearbeitung_1130`), `tagesbericht:lage_zuerst_1223`, `ln:box_datei_zuerst_1223`
 
 **Ce qui se voit :** la Durchführung ne dit plus « genau wie geplant » pour ce que personne n'a constaté ; un jour à venir dit « kommt noch » au lieu de compter comme oublié ; une lecture tombée ne montre plus des zéros à confirmer ; les Ziele des Tages disent quel chantier ; la feuille « Arbeitsunfall melden » se lit et se touche au téléphone. Lots 6 à 12 : le Sakra retrouve et enregistre le Bautagebuch ; « Dossier schließen » dit ce qui manque ; l'Audit dit la période comptée et écrit les jours en allemand ; « Abrechnen » se libère pendant la frappe ; la Checkliste montre un Zeitraum au lieu de 26 ; la Zeiterfassung du Teamleiter parle comme le chantier ; un onglet du LN-Management s'ouvre seul. Détail : `inventaire/A2-TERRAIN.md`.
 
@@ -14,6 +14,7 @@ PRÊT · lots 1 à 15 · `c4/app-a2-terrain-1223` @ fecf5e820fd · base `c4/app-
 - Lots 8 à 10, à Berlin : 6 913 verts puis 6 786 verts ; 7 rouges au total. 1 à moi, corrigé (`team-antraege-blatt`) ; 5 délais ou mesures de vitesse sous charge, rejoués verts sauf `wochen-vorrat` ; 1 déjà rouge dans la tête.
 - Lots 11 et 12, à Berlin : 2 569 puis 1 229 verts.
 - Lots 13 à 15, à Berlin : 735, 876 et 3 783 verts. Les miens : 1 appel figé (`lage-real`), 1 numéro de ligne (`hint-rot-latent`), 1 portail du lot 6 non justifié (`n301`) ; corrigés. Pas de moi, verts sur 3ad4ba9ac80 (la base d'avant) et rouges ici : `n301` (reste `StoppEmpfang.jsx`), `praefixliste` (`StoppEmpfang.jsx`, `leihe.js`). Trois rouges de vitesse ou de délai sous charge (`zwilling-lernen-komplett`, `zwilling-funktion-regler`, `wochen-vorrat` ⑤), et `app-kopplung`, `erfassungs-stand` rouges dans la grande série, verts seuls.
+- Lots 16 et 17, à Berlin : 775 et 264 verts ; 1 rouge connu (`g2-app-quelle`). Dans la fiche `qmLage.js`, seul le nombre de cas est ajouté, aucun droit.
 - **Rouges qui restent, identiques sur la tête 667948fcc1e sans mes lots :** `ma-optionen-1219`, `audit-g2/g2-app-quelle`, `n2-ecrans-1213/keine-nativen-felder`, `kein-falsches-gruen-1219`, `wochen-vorrat` ⑤ (délai de 20 s, même seul). `flex-zeilen.sweep` tombe quand il tourne en même temps que `tb-ersatz-bericht-tag` (fichier temporaire de l'autre).
 - En UTC, pour les lots 6 à 12 : mes bancs neufs, ceux de l'Übergabe et `p2.phasec-rendu`, verts ; le reste seulement à Berlin. `p5-lage-1223-browser` et `zwilling-lernen-komplett-1204` rejoués : verts.
 
@@ -22,3 +23,39 @@ App.jsx, une ligne : nommée dans `A2_APP` (`c2-parcours-1222/_komplemente.js`),
 **Pas joué :** la suite entière, la vraie base, un vrai téléphone, l'envoi d'une vraie pièce jointe.
 
 **Captures :** `compte4/captures/a2/`. **Retour :** revenir au commit d'avant.
+
+## Paie d'un malade qui porte « durchgeführt » (demande de COORD4)
+Aujourd'hui, la journée Krank est payée EN PLUS des heures de la Schicht confirmée, que le constat soit « durchgeführt » ou manquant ; seul « nicht durchgeführt » retire les heures. Le Prüfassistent lève alors une anomalie haute qui empêche de clore le mois ; pour l'Urlaub, c'est le travail qui l'emporte. (Banc `agenten-lns-006-abwesend-mit-stunden`, 10 verts, rien changé.)
+**Proposition :** au constat, demander ce qui est vrai : la personne a travaillé, et la Krankmeldung s'arrête ce jour-là ; ou elle n'a pas travaillé, et c'est « nicht durchgeführt ». Les absents restent hors du geste en lot. Tout changement de calcul passe par P7-LOHN.
+
+## INFO-STANDARD : Durchführung et Zeiterfassung (lots 18, 19, 21, clés éteintes)
+Banc : Einsatzleiter, monde inventé, mercredi 23.12., 12:00.
+1. **Sept réponses.** Il n'y a que huit causes dans ces deux écrans à cette heure, donc huit lignes et pas dix. Après : 7 sur 7 pour chacune, compté à l'écran par le script. Avant : aucune ligne par cause ; la ligne d'une personne (« Dario Beispiel, Mo 21.12.2026, 07:00-15:00, Beispielhausen Bf, Noch nicht festgestellt, Durchgeführt / Nicht durchgeführt ») donne 4 réponses, comptées à la main : quoi, qui, quand, quoi faire. Ni pourquoi, ni suite, ni source.
+2. **Nombre = liste :** 8/8, 1/1, 1/1, 1/1, 1/1 et 7/7, 4/4, 13/13, à 1440 et à 390.
+3. **Clics :** ouvrir une cause, toucher une personne : 2, et sa ligne est seule à l'écran. Avant, la cause n'avait pas de ligne à toucher.
+4. **Images :** `captures/a2/l21-*`, 1440 et 390.
+5. **Vitesse, Durchführung, 9 ouvertures chacune :** 2,2 s éteinte, 2,4 s allumée en moyenne ; les mesures vont de 1,2 à 3,2 s. L'écart est plus petit que le bruit : je ne peux ni l'écarter ni l'affirmer. Zeiterfassung : pas mesurée.
+
+**Tests, lots 18 à 21, à Berlin :** 1 782 verts (Durchführung, Zeiterfassung, ligne commune, rendu des écrans) ; 1 868 verts (LN) ; autour du lot 20, 5 277 verts et 14 rouges. Les miens sont corrigés, dont deux laissés par mes lots 13 et 18 (`entete-alle-1058-c`, `audit-schirm-rendu`). Les délais sous charge : trois rejoués seuls, verts ; un d'`entete-alle-1058-c`, rejoué vert avec son fichier. Pas de moi : `ablaeufe-v2-1216` (4) et `lauf4/kontrollen` (1), des numéros de ligne de Phasec, ErsatzKette, Kraftstoff et Anträge.
+**Bancs adaptés au lot 20 :** la vue LN figée (`_ln-ziel-a2-1223.js`), `agenten-bauE-frage-ln` (un fichier illisible laisse refuser, jamais accepter), `p032-3`.
+
+## INFO-STANDARD : QM, Verbandbuch, Tagesbericht (lots 23, 24, 25, clés éteintes)
+Même banc, mercredi 23.12., 12:00. Profils : QM, Lohn, Einsatzleiter.
+1. **Sept réponses, douze lignes comptées à l'écran.** QM, 7 lignes : 7, 7, 6, 6, 5, 5, 6. Verbandbuch, 2 lignes (réponse du serveur simulée). Tagesbericht, 3 lignes : 7 pour les jours manquants, 6 pour chaque Ablauf-Schritt : l'app ne connaît pas le jour où l'étape a commencé, et la ligne le dit.
+2. **Nombre = liste :** Tagesbericht 7 jours, 7 noms de jour. QM : juste partout, sauf « 2 Schichten ohne Zusage » : le serveur donne le nombre sans la liste.
+3. **Clics :** Tagesbericht : ouvrir la ligne, toucher le jour : 2, le bon jour s'ouvre (Donnerstag 17.12.) ; « Zum Schritt » amène la carte de l'étape, à 1440 et à 390. Verbandbuch : toucher un nom amène sa ligne.
+4. **Images :** `captures/a2/l23-*`, `l24-*`, `l25-*`, 1440 et 390. Rien ne déborde.
+5. **Vitesse, première ouverture, 14 par état (médianes des deux séries de 7) :** Tagesbericht 471 et 475 ms éteinte, 407 et 438 ms allumée ; QM 221 et 225 ms éteinte, 194 et 207 ms allumée. Pas plus lent. Verbandbuch et Zeiterfassung : pas mesurés.
+
+**Règles gardées :** aujourd'hui n'est jamais un retard ; un jour que l'écran n'a pas lu n'est ni rempli ni oublié ; Krank, Urlaub et Feiertag ne manquent pas ; rien dans le rapport d'un autre. La QM voit les nombres ; les listes seulement avec ses droits d'aujourd'hui.
+**Lots 22 et 23, sans clé :** une Baustelle dont tous les LN sont acceptés ne compte plus comme « fehlend » ; la QM-Übersicht montre dès l'ouverture une Abweichung qui attend, au lieu de « nichts offen ».
+**Tests, lot 25 :** tout le module Tagesbericht et le rendu des écrans, 3 774 essais ; 6 rouges dans la grande série : 5 délais sous charge, rejoués seuls verts ; 1 pas de moi, `kein-falsches-gruen-1219` (`NeuInTeamQuellen.jsx`, ligne changée par A5, 9563903711d). Lots 22 et 23 : `c2-cycles` (2 rouges, `projekte/alarmZentrale` et `nachtragModell`), pas de moi. Lot 24 : `hint-err-warn-paie-chromium` (2), pas de moi.
+
+## Lots 26 et 27, réunion avec `c4/app-gesamt-1223`
+- **Lot 26 :** les premières vues nomment qui a vraiment le droit d'agir (Zeiterfassung, Verbandbuch).
+- **Lot 27 (clé `ln:box_datei_zuerst_1223`, éteinte) :** à l'écran, à 1440 et à 390, avec deux fichiers simulés : « Akzeptieren » fermé, 1 sur 2, ouvert, LN accepté. Images `captures/a2/l27-*`.
+- **À part :** `c4/ln-kw-schliessen-1223` @ baa97e17981, le refus du Postfach n'est plus annoncé comme fait. 2 tests rouges avant, verts après. Même défaut possible, pas corrigé : `geldReprise.js` (Dossiers, Wörterbuch) et `kommReprise.js` (Faden archivieren).
+- **Réunion :** conflits réglés, dont la ligne commune : version de Z0 gardée.
+- **Tests après la réunion :** 3 836 essais autour de mes écrans, 3 rouges, les mêmes dans la base sans mes lots (`audit-schirm-rendu` : `statistik/InfoLage`, `statistik/ZahlenInfo`). Rouges aussi dans la base : `luecken-v8` et `pont`, deux fichiers générés à refaire.
+
+**À trancher :** une carte dont tous les LN sont refusés laisse « Akzeptieren » ouvert. Je propose : fermé tant qu'aucun nouveau LN n'est arrivé.

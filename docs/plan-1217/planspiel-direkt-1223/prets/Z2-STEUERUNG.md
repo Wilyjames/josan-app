@@ -39,3 +39,20 @@ Processeur ×4, 360. Script de réception, une prise : utile en 583 ms, plus lon
 La vraie base ; le service Realtime réel ; la suite entière jusqu'au bout : coupée à 40 minutes. Elle a montré 23 rouges ; trois étaient à moi (portail et clé du Stopp de K7, registre factice de `ablaufNamen.js`), corrigés sur la branche du Stopp. L'objet d'une ligne de « Heute » (Baustelle, personne, voiture) ne s'affiche que si le brouillon porte un nom : sinon il faut un champ `objekt` du serveur.
 Rouge de la tête, pas à moi : `audit-schirm-rendu` ⑨, l'écran `smart/RelaisVoll` n'est pas inscrit dans la liste des écrans vides.
 Captures (×2, sans la bulle) : `compte4/captures/zwilling-1223/steuerung-*` ; nouvelles : 9 (Rückgängig) et 10 (Stopp depuis le Planspiel).
+
+## INFO-STANDARD (ordre du Chef, 23.12)
+Branche `c4/zwilling-steuerung-info-1223` @ 8e4429db6d6, base c3b02919a46, même clé. Bancs de l'écran 39/39, bancs voisins 824/824, app montée (clés de prod, base inventée, 360, 768 et 1440) 48/48. Pas essayé : la vraie base, un build de production posé.
+Chaque Bereich et chaque Ablauf ouvert répond, sous le choix du niveau : **was** (les Abläufe par leur nom), **für wen** (qui donne le Ja, d'après la table de « Mein digitaler Zwilling »), **seit wann** (date, qui, valeur d'avant, raison), **wann er handelt**, **wenn du ihn anhältst** (qui fait le travail, combien de cas cette semaine, combien attendent).
+| Ligne | Avant | Après |
+|---|---|---|
+| Bereich fermé | « Macht 2 von 83 allein, fragt dich bei 11 » | + « Diese Woche 14 Fälle · so seit 18.12.2026, 15:05 » |
+| Titre, un arrêt | « 1 Bereich steht still » | « Geld steht still » |
+| Heute | « 7 Schritte erledigt » | + « 1 zurückgenommen, 1 hat nicht geklappt » |
+| Un échec | « hat nicht geklappt » | + la raison, ou « Grund nicht eingetragen » |
+| Après un Ja | « nach einem Ja » | « Ja von … » quand le serveur donne le nom (20261223462000) |
+| Zuletzt | valeur, date | + qui, et la raison |
+| Niveau 4 | « Er handelt allein » | « Er kündigt es an und handelt 24 Stunden später allein, wenn niemand widerspricht. » |
+| Un Ablauf | son niveau | + ses cas de la semaine (la somme = le nombre du Bereich, contrôlé) |
+**Limite** : le serveur ne rend que les 20 derniers réglages. Plus ancien : l'écran écrit « Nicht bekannt », jamais une date devinée.
+
+**Pour C2-STUFE4** : l'écran dit « Er arbeitet nur, solange im Büro jemand die App offen hat » (clé `planspiel:ablaeufe_takt_1221`). Ta clé `vernetzung:server_lauf_1223` allumée, il ajoute que tes quatre pas partent aussi sans app ouverte. La liste est dans `steuerung/auskunft.js#SERVER_SCHRITTE` ; dis-moi si tu en ajoutes. Le délai de 24 heures est contrôlé contre le registre des gestes.

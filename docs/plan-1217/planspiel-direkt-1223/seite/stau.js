@@ -20,7 +20,7 @@ const STAU = (() => {
     niemand: ['Niemand zuständig', 'ist niemand zuständig', 'Die App nennt hier niemanden. Solange niemand zuständig ist, erledigt es auch niemand.'],
     person: ['Person fehlt', 'fehlt eine Person', 'Im Wochenplan eine Person einteilen.'],
     absage: ['Abgelehnt, Ersatz fehlt', 'hat jemand abgelehnt, der Ersatz fehlt', 'Ersatz einteilen. Der Fall dazu schlägt jemanden vor.'],
-    nachweis: ['Nachweis fehlt oder ist abgelaufen', 'fehlt ein gültiger Nachweis', 'Den neuen Nachweis anfordern und in der Personalakte hinterlegen.'],
+    nachweis: ['Nachweis fehlt oder ist abgelaufen', 'fehlt ein gültiger Nachweis', 'Den neuen Nachweis anfordern und in der Personalakte hinterlegen.', 'wartet'],   // Chef, 23.12., 14:00: Ein alter oder fehlender Nachweis hält allein niemanden auf. Steht deswegen eine Schicht ohne Person da, zählt die Schicht für sich.
     fahrzeug: ['Versicherung, TÜV oder Werkstatt', 'fehlt bei einem Fahrzeug Versicherung, TÜV oder ein Eintrag', 'Das neue Datum eintragen oder ein anderes Fahrzeug nehmen.'],
     ablauf: ['Ablauf ist über der Frist', 'ist ein Ablauf über der Frist', 'Den Schritt erledigen und in der App abschließen.'],
     antwort: ['Antwort fehlt, der Beginn war schon', 'fehlt die Antwort, und der Beginn war schon', 'Jetzt entscheiden: annehmen oder ablehnen.'],
@@ -28,6 +28,8 @@ const STAU = (() => {
     zusage: ['Zusage fehlt', 'fehlt eine Zusage', 'Bei der Person nachfragen.'],
     abwesend: ['Abwesenheit ist nicht geklärt', 'ist eine Abwesenheit nicht geklärt', 'Entscheiden, ob die Person fehlt, und wenn nötig Ersatz einteilen.'],
     bett: ['Unterkunft fehlt', 'fehlt eine Unterkunft', 'Ein Bett suchen und in der App eintragen.'],
+    aufenthalt: ['Aufenthalt nicht bestätigt', 'ist offen, ob noch jemand dort wohnt', 'Nachfragen: Bleibt die Person, oder zieht sie aus?'],
+    fahrt: ['Fahrt nicht eingetragen', 'ist eine Fahrt nicht eingetragen', 'Eine Fahrt anlegen oder die Mitfahrt eintragen.'],
     doppelt: ['Doppelt eingeteilt', 'ist jemand doppelt eingeteilt', 'Eine der beiden Schichten neu besetzen.'],
     sakra: ['Sakra fehlt', 'ist keine Sakra eingeteilt', 'Eine Person mit Sakra einteilen.'],
     plan: ['Plan noch nicht gesendet', 'ist der Plan noch nicht gesendet', 'Den Plan senden.'],
@@ -45,6 +47,12 @@ const STAU = (() => {
     recht: ['Recht fehlt', 'fehlt ein Recht', 'Das Recht geben oder die Aufgabe jemand anderem geben.'],
     lager: ['Ausgabe aus dem Lager fehlt', 'fehlt die Ausgabe aus dem Lager', 'Die Ausgabe buchen.'],
     nachricht: ['Nachricht ohne Antwort', 'fehlt eine Antwort', 'Im Postfach lesen und antworten.'],
+    abweichung: ['Abweichung ist offen', 'ist eine Abweichung offen', 'Die Abweichung bewerten und eine Maßnahme festlegen.'],
+    unfall: ['Unfall ist noch offen', 'ist ein Unfall noch offen', 'Die Unfallmeldung bearbeiten und abschließen.'],
+    bestand: ['Bestand ist zu klein', 'ist der Bestand zu klein', 'Nachbestellen oder den Bestand neu eintragen.'],
+    material: ['Material fehlt auf der Baustelle', 'fehlt Material auf einer Baustelle', 'Aus dem Lager ausgeben oder bestellen.'],
+    rueckgabe: ['Material ist noch draußen', 'ist Material noch draußen', 'Zurückholen und die Rückgabe buchen.'],
+    defekt: ['Defekt oder verloren', 'ist Material defekt oder verloren', 'Entscheiden: reparieren, ersetzen oder ausbuchen.'],
     bau: ['Noch nicht gebaut', 'ist etwas noch nicht gebaut', 'Dieser Teil steht im Plan und fehlt noch in der App.'],
     anders: ['Anderer Grund', 'ist es ein anderer Grund', 'Der Grund steht an jeder Zeile.'],
     termin: ['Frist kommt erst', 'kommt die Frist erst', 'Noch ist Zeit. Das Datum steht an jeder Zeile.', 'termin'],
@@ -58,6 +66,8 @@ const STAU = (() => {
   /* Die erste Regel, die passt, gilt. t: Grund, kurzer Stand und Name ; o.z: x rot, w gelb */
   const REGEL = [
     ['antwort', (o, t) => o.a === 'brief' && o.z === 'x'],
+    ['abweichung', o => /^Abweichung( –|$)/.test(o.n || '')],   // vor „ln“: Eine Abweichung ist auch ein Blatt, hat aber nichts mit einem Leistungsnachweis zu tun
+    ['unfall', o => /^Unfall( –|$)/.test(o.n || '')],
     ['stunden', (o, t) => /Ist-(Zeiten|Stunden)/.test(t)],
     ['kenntnis', (o, t) => /als abwesend eingetragen|^Heute nicht da/.test(t) || (o.a === 'mappe' && o.k === 'gemessen')],
     ['bau', (o, t) => /noch nicht gebaut|wartet auf die Geschäftsführung/.test(t + (o.u || ''))],
@@ -68,12 +78,14 @@ const STAU = (() => {
     ['recht', (o, t) => /ohne Recht|Recht für den Ablauf/.test(t)],
     ['pruefen', (o, t) => /[Nn]och nicht geprüft|Prüfung (fehlt|unklar|durch)|warten? auf (die )?Prüfung|Rücklauf liegt vor|Zu klären|nachgereicht|Auffälligkeit|Erhalten, Prüfung/.test(t)],
     ['ja', (o, t) => o.a === 'brief' || /nicht entschieden|Anfrage wartet auf|auf die Entscheidung|die Antwort fehlt/.test(t)],
-    ['bett', (o, t) => /Unterkunft ist noch nicht gefunden|ohne Unterkunft/.test(t)],
+    ['bett', (o, t) => /Unterkunft ist noch nicht gefunden|ohne Unterkunft|kein Haus und kein Bett dafür/.test(t)],
+    ['aufenthalt', (o, t) => /Aufenthalt zu bestätigen/.test(t)],
+    ['fahrt', (o, t) => /Mitfahrt ist nicht eingetragen|Personen? ohne Fahrt/.test(t)],
     ['abwesend', (o, t) => /Abwesenheit .*nicht geklärt|Abwesenheit ungeklärt/.test(t)],
     ['zuordnung', o => o.a === 'rechnung'],
     ['nachricht', (o, t) => /[Nn]och nicht gelesen|geschrieben, das Büro noch nicht/.test(t)],
     ['bericht', (o, t) => o.a === 'mappe' && /Offen am|Tage? offen|früheren Wochen offen/.test(t)],
-    ['ln', (o, t) => (o.a === 'blatt' && !/bestätigt|Tankbeleg/.test(t)) || /Leistungsnachweise?( offen|: fehlt| fehlt|: \d+ von|n? nicht)|geschuldeten Tag|^LN fehlt|Nachweis(e)? offen/.test(t)],
+    ['ln', (o, t) => (o.a === 'blatt' && !/bestätigt|Tankbeleg|nutzbar/.test(t)) || /Leistungsnachweise?( offen|: fehlt| fehlt|: \d+ von|n? nicht)|geschuldeten Tag|^LN fehlt|Nachweis(e)? offen/.test(t)],
     ['absage', (o, t) => /^(schicht|mensch|helm|bau|signal)$/.test(o.a) && /abgelehnt/.test(t)],
     ['person', (o, t) => /[Nn]iemand (war )?eingeteilt|es fehlt \d+ ×|Person(en)? fehl|keine Person|niemand da|Schicht steht|können so nicht stattfinden/.test(t)],
     ['doppelt', (o, t) => /gleichzeitig|[Dd]oppelt eingeteilt|¦ doppelt ¦/.test(t)],
@@ -85,8 +97,12 @@ const STAU = (() => {
     ['beleg', (o, t) => /[Bb]eleg/.test(t)],
     ['rechnung', (o, t) => /Rechnung/.test(t)],
     ['projekt', (o, t) => /Projekt|LV-Position|Auftrag/.test(t)],
-    ['adresse', (o, t) => /[Aa]dresse/.test(t)],
+    ['adresse', (o, t) => /[Aa]dresse|PLZ\/Ort/.test(t)],
     ['konto', (o, t) => /Kont(o|en)/.test(t)],
+    ['bestand', (o, t) => /^Bestand \S.*mindestens|^Bestand .*nicht|^Der Bestand ist nicht eingetragen/.test(o.g || '')],
+    ['defekt', (o, t) => /defekt|noch nicht entschieden|Verlust/.test(t)],
+    ['rueckgabe', (o, t) => /draußen|Die Rückgabe ist|Rückgabetag/.test(t)],
+    ['material', (o, t) => /^Es fehl(en|t) \S|fehlt das Material|Material ist nicht bereitgestellt/.test(o.g || '')],
     ['lager', (o, t) => /Lager|Baustelle ausgegeben/.test(t)],
     ['fahrzeug', (o, t) => o.a === 'wagen' || o.a === 'bus' || /TÜV|Versicherung|Werkstatt|Fahrzeug/.test(t)],
     ['nachweis', (o, t) => /Nachweis|[Aa]bgelaufen|Führerschein|Pflicht|planbar/.test(t)],
@@ -142,7 +158,15 @@ const STAU = (() => {
   const NURZAHL = /^(?:An \d+ Stellen? geht es nicht weiter(?:, (?:\d+ warten|\d+ Sachen? (?:sind|ist) noch offen|eine wartet))?|\d+ Sachen? (?:warten|wartet|sind noch offen|ist noch offen))\.?$/, nurZahl = a => NURZAHL.test(String(a || '').trim());
   /** „Dran: Fuhrpark“, „Dran: du“, „Niemand ist genannt“ */
   const dran = o => (o.v ? 'Dran: ' + (o.v === 'Du' ? 'du' : o.v) : /[Bb]raucht deine? /.test(o.g || '') ? 'Dran: du' : 'Niemand ist genannt');
+  /* ---------- Was wird gezählt? „8 stehen still“ sagt nicht, wovon. Einerlei: „8 Schichten stehen still“ ; gemischt: „8 stehen still“ und klein darunter „6 Schichten, 2 Fahrzeuge“ ---------- */
+  const NACHU = { ln: 'Leistungsnachweis|Leistungsnachweise', bericht: 'Tagesbericht|Tagesberichte', abweichung: 'Abweichung|Abweichungen', unfall: 'Unfall|Unfälle', zuordnung: 'Kostenposten|Kostenposten', rechnung: 'Abrechnung|Abrechnungen' },
+    NACHA = { schicht: 'Schicht|Schichten', mensch: 'Person|Personen', helm: 'Person|Personen', schlaf: 'Person|Personen', wagen: 'Fahrzeug|Fahrzeuge', bus: 'Fahrzeug|Fahrzeuge', bau: 'Baustelle|Baustellen', beleg: 'Tankanfrage|Tankanfragen', brief: 'Anfrage|Anfragen', mappe: 'Dokument|Dokumente', ausweis: 'Dokument|Dokumente', paket: 'Artikel|Artikel', funk: 'Funkgerät|Funkgeräte', uhr: 'Ablauf|Abläufe', signal: 'Signal|Signale', plan: 'Projekt|Projekte', bett: 'Bett|Betten' };
+  const dingW = d => { const o = OBJ[d], q = von(d); return (/^(blatt|mappe|rechnung)$/.test(o.a) && q && NACHU[q.u]) || (/^Abwesenheit/.test(o.n || '') && 'Abwesenheit|Abwesenheiten') || (o.a === 'blatt' && /Nachweis/.test((o.q && o.q[0]) || '') && NACHU.ln) || NACHA[o.a] || 'Sache|Sachen'; };
+  /** { ein: „Schichten“ oder '' (gemischt), teile: „6 Schichten, 2 Fahrzeuge“ oder '' (einerlei) } */
+  function wovon(l) { const m = new Map(); l.forEach(d => { const w = dingW(d); m.set(w, (m.get(w) || 0) + 1); }); const t = [...m].sort((a, b) => b[1] - a[1]), w = (x, n) => x.split('|')[n === 1 ? 0 : 1]; return t.length === 1 ? { ein: w(t[0][0], t[0][1]), teile: '' } : { ein: '', teile: t.map(([x, n]) => `${tsd(n)} ${w(x, n)}`).join(', ') }; }
+  /** Der Text neben der großen Zahl: „Schichten stehen still“ ; eine Meldung und ein Hinweis nennen sich selbst */
+  const klT = (k, l) => { const t = KL[k][l.length === 1 ? 0 : 1]; if (/^(meldung|hinweis)$/.test(k)) return t; const v = wovon(l); return v.ein ? `${v.ein} ${t}` : `${t}<small>${v.teile}</small>`; };
   const wort = d => { const q = von(d), o = OBJ[d]; return !q ? '' : q.kl === 'meldung' ? (o.z === 'x' ? 'Frist vorbei' : 'nicht bestätigt') : q.kl === 'hinweis' ? 'Hinweis' : q.kl === 'termin' ? 'kommt noch' : ''; };
-  return { KL, KLR, U, von, haus, alle, einmal, raumMal, mal, malT, wer, dran, satz, sache, nurZahl, wort, gross, tsd, name: d => (von(d) ? U[von(d).u][0] : ''), hilft: d => (von(d) ? U[von(d).u][2] : '') };
+  return { KL, KLR, U, von, haus, alle, einmal, raumMal, mal, malT, wer, dran, satz, sache, nurZahl, wovon, klT, wort, gross, tsd, name: d => (von(d) ? U[von(d).u][0] : ''), hilft: d => (von(d) ? U[von(d).u][2] : '') };
 })();
 window.STAU = STAU;   // für die Proben (abnahme/test-25)

@@ -1,6 +1,8 @@
 # A4-RESSOURCEN · Fuhrpark, Fahrgemeinschaft, Kraftstoff, Material, Unterkunft
 
-**PRÊT À RÉUNIR · lots 1 à 4** (le bloc continue) · `c4/app-a4-ressourcen-1223` @ d6ae7584831 · base 630a1ddafe2 (h96e) · **une clé neuve, éteinte** : `ressourcen:zuweisen_ab_heute_1223` (fiche `docs/schalter/ressourcen-zuweisen-ab-heute-1223.md`) · aucune migration. **À réunir avec `c4/app-projekte-1223`** : la Kaution (« 1.250 » lu 1,25) est corrigée là-bas, pas ici.
+**Lots 1 à 4 PRÊTS À RÉUNIR** : @ 829d873f873. **Lots 5 et 6 (INFO-STANDARD) PRÊTS** : @ 48f0c874c89. **Lot 7 PRÊT** : @ daf0bf16a5c, sans clé (stock libre contre Mindestbestand, Führerschein pas enregistré, voiture bloquée). Branche `c4/app-a4-ressourcen-1223`, réunie avec `c4/app-entiere-tete-1223` @ 6e4abeff5d9 · **deux clés neuves, éteintes** : `ressourcen:zuweisen_ab_heute_1223` et `ressourcen:info_1223` (une fiche chacune dans `docs/schalter/`) · aucune migration.
+
+**Lot 8 PRÊT, branche à part** : `c4/a4-direkt-zu-1223` @ 08230a2c844, à réunir **avec ou après** le socle de Z0 (7eff5570717). Clé de Z0 `ui:direkt_zu_1223`, éteinte. Tests : `gemeinsam` et les gardes de la fiche, 1 064 verts, 1 rouge par lenteur (vert rejoué seul), 1 fichier qui ne se charge pas (`ln-postfach-design-1212`, pareil sans mon travail).
 
 51 défauts trouvés et corrigés (17 + 10 + 12 + 12), dont un par P1-PROJEKTE. Tableau, preuves et images : `inventaire/A4-RESSOURCEN.md`.
 
@@ -16,20 +18,25 @@
 - Fahrgemeinschaft : la carte « Vorschläge · echte Daten » montre les propositions. Avant, elle disait toujours « nicht gelesen » quand on ouvrait l'écran directement.
 - Mitarbeiter : une perte se lit « als Verlust gebucht ». Unterkunft : un loyer trop payé dit combien.
 
-**Clé éteinte = comme avant. Allumée :** « Zuordnen » et « zuweisen » commencent aujourd'hui, plus au lundi passé.
+- Unterkunft : le bloc s'appelle « Eingeplant, noch ohne Unterkunft ». Fahrgemeinschaft : « durchgeführt » seulement après le départ prévu.
+
+**Clé éteinte = comme avant. Allumée** (COORD4 : oui) **:** « Zuordnen » commence aujourd'hui, plus au lundi passé. « zuweisen » aussi, et la date se choisit dans « Einzug am ».
 
 **Tests**
 - Au commit 87278fe9f79, les cinq modules entiers, zwillingRegler et 274 fichiers de garde : 11 884 verts, 5 rouges.
   - 3 rouges venaient de mots ou de lignes que je venais de changer : tests mis à jour, rejoués seuls, verts.
   - 2 sont rouges aussi sur la base : `n301`, `k713-1215`.
 - Après ce commit : ces tests, et le texte d'une cloche Unterkunft (« Seit 7 Tagen », 55 fichiers de tests rejoués, verts). La grande série n'a pas été relancée au commit d6ae7584831.
+- Après la réunion : Fahrgemeinschaft, Unterkunft, gemeinsam et les fichiers qui les citent, 3 009 verts, 9 fichiers rouges. Les 9 sont rouges aussi sur `c4/app-entiere-tete-1223` sans mon travail : `entete-alle-1058-c`, `n316`, `n318`, `r3638-tempo-archiv-unterkunft`, `ba01-t42`, `f2-unterkunft-entscheidung-rendu`, `k322`, `nuit1121-datum-schirm`, `r33-entscheidung`. Puis tout rejoué au commit 829d873f873 : Kraftstoff, Fuhrpark, Fahrgemeinschaft, Material, Unterkunft, 7 141 verts et 8 rouges ; zwillingRegler et 274 gardes, 4 086 verts et 3 rouges ; 7 fichiers ne se chargent pas. En plus des 8 de cette liste qui touchent ces modules : `ma-telefon-schaden-ohne-netz-1223`, `audit-schirm-rendu`, `perf-0311/unterkunft-liste`, `n301`, `k713-1215`, `kein-falsches-gruen-1219` ⑦ (`NeuInTeamQuellen.jsx`). Tous rouges aussi sur 6e4abeff5d9 sans mon travail.
+- Lot 5 au commit 6f5f9925472 : cinq modules, zwillingRegler, la ville du Planspiel et les gardes, 14 339 verts, 11 rouges, 9 fichiers qui ne se chargent pas. Tous rouges aussi sur 6e4abeff5d9 sans mon travail : ceux de la réunion, et deux bancs du Planspiel qui ne se construisent pas (`ansicht-1222-chromium`, `ville-autopilot-chromium`).
+- Lot 6 au commit 48f0c874c89 : Fuhrpark, Unterkunft et les tests qui citent les fichiers touchés, 3 363 verts, aucun rouge nouveau.
 - v2 entier, au commit 125553b22e0 : 9 029 verts, 18 rouges. 9 sont rouges aussi sur la base (`lage-desktop-1221`, `ueberwachung-r8`). 9 sont verts rejoués seuls (`c2-cles-2bis`, `registre-1217`, `perf-lauf-worker`, `zugang-c1`) : fichier temporaire disparu ou machine trop chargée.
 - Des textes attendus par des tests ont changé avec l'écran. Quatre gardes « ligne à ligne » portent un complément nommé A4 : `sget-ehrlich-1219`, `lexoffice-tab-1212`, `kein-falsches-gruen-1219`, `kein-falsches-gruen-basis-km-1219`.
 - Pas joué : la suite entière du dépôt, la vraie base. Teamleiter, Einsatzleiter et Geschäftsführung : première page de ces écrans seulement ; les autres profils pas ouverts.
 
-**Urgent, hors de mon domaine, pas corrigé :** la cloche replie en une seule ligne les cloches du même type et du même jour, sans le dire. Une alerte kritisch peut disparaître. Détail en bas de l'inventaire.
+**Livré à part :** la cloche qui cachait des alertes kritisch, `c4/a4-glocke-kritisch-1223` @ 86deff3feb5, sur h96i 7bed6130f5b.
 
-**À trancher**
-1. Allumer `ressourcen:zuweisen_ab_heute_1223` ?
-2. Unterkunft : « Neue Anfragen von Mitarbeitern (32) » compte des besoins du plan, personne n'a demandé. Dire « Eingeplant, noch ohne Unterkunft » ?
-3. Fahrgemeinschaft : « durchgeführt » est permis à midi pour un trajet de 22 h. L'heure doit-elle compter ?
+**Clé `ressourcen:info_1223` allumée** : une cause = une ligne, avec le jour, l'effet et un bouton ; « Alles dazu » donne les sept réponses. Une même voiture sans TÜV tenait 3 lignes, elle en tient une. Avant / après compté : inventaire, « Lot 5 ».
+
+**À trancher :** allumer `ressourcen:info_1223` après le BON ? Je le propose. Et, pour le Chef : une personne sans Führerschein enregistré peut-elle recevoir une voiture (rappel fort), ou le refus d'aujourd'hui reste-t-il ?
+- Lot 7, trois séries : au commit 4fafc77065b, Fahrgemeinschaft et zwillingRegler, 2 291 verts. Au 7ee69981341, Material et Planspiel, 7 291 verts, 6 rouges : 4 rouges aussi sur la base, 2 venaient de moi, corrigés. Au 5aabdaf907b, Fuhrpark, Fahrgemeinschaft et les gardes, 2 700 verts, 3 rouges : 1 connu sur la base, 2 venaient de moi, corrigés. Les tests corrigés ont été rejoués seuls, verts ; les séries entières n'ont pas été relancées au commit daf0bf16a5c.
