@@ -28,7 +28,7 @@ const ABLSPIEL = (() => {
     const A = lies(WAHL); if (!A) return null; Object.assign(S, { modus: 0, live: null, folgen: 0, auto: 0, einst: '', haus: '', nah: 0, merk: null, bezug: null });
     const l = []; let z = .4, von = null; const weg = (a, b) => (a && b && a.id !== b.id ? Wege.route(a, b) : null), dauer = r => (r ? Math.max(1.1, Math.min(3.2, r.ges / 420)) : .6);
     /* er kommt vom letzten Haus des Ablaufs, der ihn auslöst, wenn es genau einen gibt */
-    if (A.vor && A.vor.length === 1 && !AB.k[A.vor[0]][6]) { const s = AB.k[A.vor[0]][2].at(-1); if (s) von = ortVon(hausVon(s[1])); }
+    if (A.vor && A.vor.length === 1 && !AB.k[A.vor[0]][6]) { const s = AB.k[A.vor[0]][2].slice(-1)[0]; if (s) von = ortVon(hausVon(s[1])); }
     A.s.forEach((s, k) => {
       const h = hausVon(s.c), o = lohn(s) ? O['prof.lohn'] || ortVon(h) : ortVon(h), r = weg(von, o), d = dauer(r);
       l.push({ z: z + d, h: lohn(s) ? '' : h, t: lohn(s) ? 'Ein Schritt im Lohn' : s.t, s: `Schritt ${k + 1} von ${A.s.length} · ${lohn(s) ? 'Lohnbuchhaltung' : wer(s.c)}`, k, c: FARBE[s.stand] || C.mint, fig: s.c === 'zw' ? 'hand' : 'mensch', r, von: von ? von.id : o.id, nach: o.id, t0: z, t1: z + d, mehr: mehr(A, k) }); z += d; von = o;

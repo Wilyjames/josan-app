@@ -10,7 +10,8 @@ const GESTEN = (() => {
   /* ---------- wo du stehst ---------- */
   const name = d => (OBJ[d] ? OBJ[d].a + '|' + OBJ[d].n + '|' + OBJ[d].u : ''), offen = () => { const [r, k] = (S.ding || '').split(':').map(Number), q = S.haus && HAUS[S.haus] && HAUS[S.haus].r[r]; return q && q[3][k] != null ? q[3][k] : S.karte >= 0 ? S.karte : -1; };
   const hausName = h => (HAUS[h] || {}).n || '';
-  function merken() { try { sessionStorage.setItem(ORT, JSON.stringify({ am: Date.now(), b: buehne(), v: window.PSDIREKT ? PSDIREKT.sicht() : null, h: S.haus, hn: hausName(S.haus), r: S.raum, d: name(offen()), nah: S.nah, m: S.modus, f: S.fall, y: $('seite').scrollTop })); } catch (e) { /* ohne Speicher öffnet sich das Fenster trotzdem */ } }
+  function merken() { try { const v = window.PSDIREKT ? PSDIREKT.sicht() : null; if (v) v.rahmen = [];   /* Wer zurückkommt, sieht die Stadt, nicht das offene Menü */
+    sessionStorage.setItem(ORT, JSON.stringify({ am: Date.now(), b: buehne(), v, h: S.haus, hn: hausName(S.haus), r: S.raum, d: name(offen()), nah: S.nah, m: S.modus, f: S.fall, y: $('seite').scrollTop })); } catch (e) { /* ohne Speicher öffnet sich das Fenster trotzdem */ } }
   const vergessen = () => { try { sessionStorage.removeItem(ORT); } catch (e) { /* nichts gemerkt */ } };
   function zurueck() {
     let q = null; try { q = JSON.parse(sessionStorage.getItem(ORT) || 'null'); } catch (e) { q = null; }
@@ -63,6 +64,7 @@ const GESTEN = (() => {
 })();
 { const alt = karteDing; karteDing = (d, wo) => { const h = alt(d, wo); if (!GESTEN.da() || !OBJ[d]) return h; const k = GESTEN.karte(d); if (k == null) return h; const i = h.lastIndexOf('<h4>Handgriffe</h4>'); return (i < 0 ? h : h.slice(0, i)) + k; }; }
 BEW.push(() => {
+  ACT.lageGriff = () => LAGE.oeffnen(F());   /* der Handgriff, den der Fall selbst nennt (lage.js) */
   ACT.geste = (n, v, w, s) => { const i = GESTEN.ziel(n, +w); if (i != null) return GESTEN.auf(i); if (GESTEN.zu(n, +w)) return toast('Dieses Fenster ist für dein Profil nicht offen.'); const f = ACT.geste; delete ACT.geste; try { return act(s); } finally { ACT.geste = f; } };
   ACT.gschau = n => { const q = GESTEN.grund(n); if (q) GESTEN.auf(q[1]); };
   const warte = () => (window.FERTIG ? GESTEN.zurueck() : setTimeout(warte, 60)); setTimeout(warte, 80);

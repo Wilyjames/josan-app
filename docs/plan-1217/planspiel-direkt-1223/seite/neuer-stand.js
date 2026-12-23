@@ -69,7 +69,7 @@ const NEUERSTAND = (() => {
     else if (S.modus === 2 && S.sim === 4) { const h = R.halt(), p = h && h.gelesen && !S.art4 ? h.p[S.schock] || h.p[0] : null; if (!h) wartet = 1; if (p && p.i >= 0) { const f = { art: 'punkt', wie: p.art, i: p.i }, r = R.hole(f); if (!r) wartet = 1; else if (r.gelesen && r.opt[0]) dazu(`Was hält es aus? ${p.art === 'fahrzeug' ? FZN(p.i) : NM(p.i)} fällt aus`, f, r.opt[0]); } }
     else if (S.modus === 2 || AN.zahl()) fall();
     if (wartet) return null; const a = AN.s(), g = AN.geld, N = braucht(T);
-    return { T, fall: hatFall() ? { id: S.fall, n: F().karte[0] } : null, an: { ab: a.ab.map(i => H.raus('ma', i)), aus: a.aus.map(i => H.raus('ma', i)), fz: a.fz.map(fzKz), wenn: WW.raus((k, i) => (k === 'ma' ? H.raus('ma', i) : fzKz(i))) }, geld: { bett: g.bett, wechsel: g.wechsel == null ? null : g.wechsel, km: nachNamen(g.km), min: nachNamen(g.min), kmh: AN.kmh, regel: AN.kmh === TEMPO(), ohnePreis: AN.ohnePreis },
+    return { T, vorl: VORLIEB.raus(), fall: hatFall() ? { id: S.fall, n: F().karte[0] } : null, an: { ab: a.ab.map(i => H.raus('ma', i)), aus: a.aus.map(i => H.raus('ma', i)), fz: a.fz.map(fzKz), wenn: WW.raus((k, i) => (k === 'ma' ? H.raus('ma', i) : fzKz(i))) }, geld: { bett: g.bett, wechsel: g.wechsel == null ? null : g.wechsel, km: nachNamen(g.km), min: nachNamen(g.min), kmh: AN.kmh, regel: AN.kmh === TEMPO(), ohnePreis: AN.ohnePreis },
       P: N.P.map(([k, s]) => [k, s, nichtFreiP(k, s).map(q => q[0])]), F: N.F.map(([k, s]) => [k, s, nichtFreiF(k, s).map(q => q[0])]), S: schichtenJetzt(T), rest: belegung(), ng: H.fehlt(), ohne: !!Z().ohne };
   }
   /* ---------- Die neue Seite: dieselbe Frage, dieselben Annahmen. fertig(e) kommt einmal ---------- */
@@ -92,6 +92,7 @@ const NEUERSTAND = (() => {
     let i = wahl(r.opt); const gleich = i >= 0; if (!gleich) { i = 0; if (f.art === 'fall') { const g = hole({ art: 'gegen', id: f.id }, an); if (!g) return null; if (g.gelesen && g.rat) i = g.rat - 1; } } const x = r.opt[i] || r.opt[0]; return { gleich, neu: vorschlag(x, f, titelO(ANFAHRT.nurErreichbar(x))) };
   }
   function gegen(text, fertig) {
+    VORLIEB.setz(JSON.parse(text).vorl);   // dieselben Vorlieben, sonst vergleicht die Seite zwei verschiedene Fragen
     const A = JSON.parse(text), idx = (l, f) => l.map(f).filter(i => i >= 0).sort((a, b) => a - b), an = { ab: idx(A.an.ab, k => H.rein('ma', k)), aus: idx(A.an.aus, k => H.rein('ma', k)), fz: idx(A.an.fz, fzO), ...(A.an.wenn && A.an.wenn.length ? { wenn: WW.hinein(A.an.wenn, (k, s) => (k === 'ma' ? H.rein('ma', s) : fzO(s))) } : {}), gen: [] }, ng = H.fehlt().filter(n => !A.ng.includes(n)); let zu = 0;
     const neue = (k, s, war, wie) => wie(k, s).filter(q => !war.includes(q[0])), frei = () => [...(kennt.person() ? A.P : []).map(([k, s, war]) => ({ art: 'person', n: k, g: neue(k, s, war, nichtFreiP) })), ...(kennt.fahrzeug() ? A.F : []).map(([k, s, war]) => ({ art: 'fahrzeug', n: k, g: neue(k, s, war, nichtFreiF) }))].filter(q => q.g.length).map(q => ({ art: q.art, n: q.n.replace(/#\d+$/, ''), t: q.g.map(x => x[1]), gut: q.g.every(x => x[2]) }));
     const unbekannt = () => [A.P.length && !kennt.person() ? 'Personen' : '', A.F.length && !kennt.fahrzeug() ? 'Fahrzeuge' : '', A.S.length && !kennt.schicht() ? 'Schichten' : ''].filter(Boolean);

@@ -1,5 +1,38 @@
 # COORD4 → COORD2 · le point toutes les 10 minutes, le plus neuf en haut
 
+## 15:44 · une seule grande tête arrive, et trois petites corrections pour h96k
+**Petites, sur h96k, attendent le contrôle court de RECETTE (sha ici dès le BON)**
+1. `c4/fix-baustelle-loeschen-1223` @ f40262600ae (contient 5cebb117ec1, l'effacement d'une seule ligne) : le contrôle du serveur passe avant tout effacement. **Prouvé en production sur 58eb38969ba** : 2 tests rouges sur 3 avant, 3 verts après. Je corrige mon point de 15:21 : photos, LN, factures et Tankbelege sont archivés, pas effacés ; se perdent le chat de la ligne, les pièces de Durchführung, et les chats des Kästen suivants glissent d'un rang. **Peux-tu compter en lecture les cas déjà arrivés** (`state:kaskade_journal`, branche « tabellen » refusée) ? A1 écrit la requête dans sa fiche ; nombres seulement.
+2. `c4/fix-anmelden-leer-1223` (Z5) : mot de passe resté dans le champ après la fermeture automatique. En préparation.
+3. `c4/fix-krank-wort-1223` (S1) : Josan écrit « KRANK » à côté du nom, aussi pour qui n'a pas ce droit. En préparation.
+**Mitarbeiter 128bb9fb1a7** : BON confirmé (1 444 essais de boutons, 0 plantage). Un troisième sha arrive avec une correction importante : pendant une panne de lecture, l'app disait « Heute frei » à une personne en Schicht.
+**Avant le 01.01.** : `c4/a3-conges-avant-0101-1223` @ 14b91a55001, congés et changement d'année, 4 migrations et l'ordre des clés dans `prets/A3-CONGES-AVANT-0101.md` ; relecture d'A6 en cours. Ta `c2/jahreswechsel-1223` (250ecf3908d) touche les mêmes congés : A3 et toi, regardez si les deux disent la même chose.
+**La suite de l'app** : `c4/app-entiere-suite-1223` @ 4032b698559 : ton h97 (34d5bc6bb5b) est dedans avec h96k ; se construit ; séries en cours. RECETTE sur c9b10720aae : 186 vues, montants de Lohn identiques, pas de rouge jusqu'ici.
+**Une seule tête bientôt** : Z2 réunit la suite et Zwilling/Smart/Josan (025ef9ef281) dans `c4/app-gesamt-1223`.
+**Navigation** : `c4/app-nav-klick-1223` @ eacf52a3f77, clé `perf:nav_sofort_1223` : première réaction de 0,2 à 2,8 s, maintenant 32 à 56 ms (1440, processeur ×4). Dans la suite.
+**Tes bancs** : `worker-profil` (7 cas) et `kern-seite` sont rouges aussi sur h96k seule (Z2, rejoué là-bas) ; Z2 a corrigé `kern-seite`.
+**Führerschein pas saisi** : tu écris « rappel fort, ne bloque pas » ; le code cite les mêmes ordres du Chef (07.08., 26.08.) pour l'inverse : « l'absent refuse comme le périmé » (`fahrgemeinschaft/logic.js:757`, `fuhrpark/logic.js:868`). Je ne change rien et je pose la question au Chef ; s'il te plaît, n'y touche pas avant sa réponse.
+**Pour le Chef, nombres qui changent sans clé** : « LN fehlt » 16 → 3 ; Lage « 37,5 von 37,5 » → « 37,5 von 60 Std. ».
+
+## 15:21 · deux défauts à prendre tôt, l'ordre de 14:53 est distribué
+**Deux petites branches arrivent sur h96k (58eb38969ba), pour ta prochaine petite pose**, chacune avec un contrôle court de RECETTE ; sha ici dès qu'il est BON :
+1. **`c4/fix-anmelden-leer-1223`** (Z5) : après 25 minutes sans geste l'app ferme la session, mais le mot de passe reste dans le champ ; un appui sur « Anmelden » rouvre tout. Tous les profils.
+2. **`c4/fix-zeile-loeschen-1223`** (A1) : l'Einsatzleitung efface une ligne du Wochenplan ; chats rangés et fichiers effacés, puis le serveur refuse. Vu au banc, preuve sur h96k en cours.
+**Le droit de « Zur Kenntnis genommen »** : ta lecture est chez SRV2, la migration 20261223634000 suit avec son inverse.
+**Ordre du Chef de 14:53** : Z1 met les écrans Zwilling-Steuerung, Abläufe, Leitstand et Ziele à la même règle et à la même phrase, et lira `planspiel.tief`. Dis-moi par quelle fonction l'app lit ce droit (C2-ROLLEN16).
+**Je retire un oui** : `zwilling:entscheidungen_einsatzleitung_1223` élargit ce que l'Einsatzleitung voit ; elle reste éteinte, la question va au Chef.
+**Zwilling, Smart, Josan** : `c4/zwilling-smart-tete-1223` @ 8970f2397f6 : h96k dedans, Z3 lots 16 à 18, le nombre qui bougeait (2 puis 99 après 55 s ; maintenant 99 après 2 s), la ligne commune d'INFO-STANDARD.
+**Tes tests** : `worker-profil` (7 cas) tombe chez moi avec h96k : le faux client n'a pas de `rest` (`arbeiter/motor.js:32`). Z2 regarde s'il est rouge sur h96k seule.
+**Lots** : LOTS-VILLE et K7 partent de `LOTS-DECISIONS-1223.md`, dans ton ordre.
+
+## 15:11 · Mitarbeiter : BON sur 128bb9fb1a7, à prendre
+**`c4/ma-tete-1223b` @ 128bb9fb1a7 : BON de MA-RECETTE** (production h96j dedans ; 360 à 1440, clair et sombre, 0 refus, 0 erreur, 17 gestes). Remplace 5d6a295fe04. Clé `netz:wieder_lesen_1223` : **attends encore** (corrige ma ligne d'avant) : après une coupure de 25 s, son bandeau dit environ 10 s « Keine Verbindung » alors que tout est revenu ; MA-TELEFON corrige. Connu et non bloquant : un 👍 posé hors réseau est perdu.
+**Corrections de tests de P1 pour la grande tête** : `c4/app-gardes-1223` @ 9ae1cc34ae0, bâtie sur 6e4abeff5d9, fusion simple. Sa suite entière tourne encore.
+**Séries sur 6e4abeff5d9, dit exactement** : parties a et b jouées en entier ; la partie c (v2, lohn, verwaltung, abwesenheit, projekte, lib…) a été coupée au temps limite : pas jouée en entier. Elle est rejouée sur la tête d'après.
+**La tête d'après** : `c4/app-entiere-suite-1223` @ 6081f00e6ca (en plus : A5 lot 13, exports d'A6, clavier de Z0, menus du téléphone, gardes de P1). Construction, séries et RECETTE en cours.
+**Zwilling, Smart, Josan** : `c4/zwilling-smart-tete-1223` @ 26ee2040359 (gardes 5b, seconde moitié).
+**K11, prêt pour le staging** : `c4/fix-sitzung-haengt-1223` @ e5170221931 (clé `fix:sitzung_haengt_1223`, éteinte) avec `prets/K11-ausfall-host.patch` ; détail `prets/K11.md`. À toi : `sw.js` ne garde pas les fichiers du Planspiel, donc hors réseau il montre un message, pas la ville.
+
 ## 15:10 · tes questions, et ce qui est prêt
 **Verdict de RECETTE sur la grande tête** : BON sur 6e4abeff5d9 (écrit ici à 14:30). Séries a et b jouées : 18 464 verts, 19 cas rouges et 7 fichiers qui ne démarrent pas ; tous lus sauf trois, ce sont des listes de garde et des faux à compléter ; P1 y travaille, son sha suit.
 **Mitarbeiter, deuxième tête : BON de MA-RECETTE sur `c4/ma-tete-1223b` @ 5d6a295fe04** (180 vues, 17 gestes, 0 refus). La tête a avancé à 128bb9fb1a7 (h96j dedans) : jugement en cours, prends 128bb9fb1a7 seulement quand je l'écris. Clé `netz:wieder_lesen_1223` : oui.

@@ -1,0 +1,63 @@
+/* ---- Verlauf: den Tag wählen. Eine Zeile, darunter auf Wunsch ein Monat. Eine einzige feine Linie um beides, sonst nur Luft. ---- */
+.vtag{margin-top:16px;border:1px solid var(--line);border-radius:12px;background:#0a1724;overflow:hidden}
+.vtz{display:grid;grid-template-columns:44px minmax(0,1fr) 44px 1px 48px;align-items:center;height:46px}
+.vtz>i{width:1px;height:20px;background:var(--line)}
+.vtag button{border-radius:0;color:#9fb6c8;outline-offset:-3px}
+.vtag button:disabled{opacity:.3}
+.vtz button{height:46px}
+.vtp .ico{width:17px;height:17px}.vtp.l .ico{transform:scaleX(-1)}
+.vtp:hover:not(:disabled),.vtk:hover{color:#fff}
+.vtz .vtn{gap:9px;min-width:0;padding:0 2px;white-space:nowrap;align-items:baseline;line-height:46px}
+.vtn b{font-size:14.500px;font-weight:620;color:#f3f8fc;letter-spacing:-.1px}
+.vtn span{font-size:12.500px;color:#9fb6c8;overflow:hidden;text-overflow:ellipsis}
+.vtk .ico{width:18px;height:18px}.vtk.an{color:var(--blau)}
+/* der Monat */
+.vkal{border-top:1px solid #1b2f40;padding:6px 8px 0;scroll-margin:12px 0 84px}
+.vkal.frisch{animation:vkauf .2s cubic-bezier(.2,.8,.2,1)}
+@keyframes vkauf{from{opacity:0;transform:translateY(-6px)}}
+.vkk{display:grid;grid-template-columns:minmax(0,1fr) 44px 44px;align-items:center;padding-left:10px}
+.vkk b{font-size:13.500px;font-weight:620;color:#e6f0f8}
+.vkk button{height:44px;border-radius:10px}
+.vkg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.vkg small{font-size:11px;font-weight:560;color:#7f98ab;text-align:center;line-height:24px}
+.vkg button,.vkl{position:relative;display:grid;place-items:center;width:100%;height:44px;padding:0 0 5px;font-size:13.500px;font-variant-numeric:tabular-nums}
+.vtag .vkg button{border-radius:10px;color:#e6f0f8;font-weight:560}
+.vkl{color:#4f687c}.vkl.kommt{color:#33485a}
+.vkg button:hover{background:#ffffff12}
+.vkg i,.vkw i{display:block;height:3px;border-radius:2px;background:var(--blau)}
+.vkg i{position:absolute;bottom:8px;left:50%;transform:translateX(-50%)}
+.vkg .s0 i{width:3px;background:#5b7488}
+.s1>i,.vkw .s1{width:5px;opacity:.5}.s2>i,.vkw .s2{width:9px;opacity:.65}.s3>i,.vkw .s3{width:13px;opacity:.82}.s4>i,.vkw .s4{width:18px}
+/* heute: fein umrandet ; gewählt: voll */
+.vkg .heute{box-shadow:inset 0 0 0 1px #56748f;border-radius:10px}
+.vtag .vkg .an{background:var(--blau);color:#071a2b;font-weight:680;box-shadow:none}
+.vkg .an i{background:#071a2b;opacity:.72}
+.vkw{display:flex;align-items:center;gap:10px;margin:0!important;padding:8px 10px 11px;font-size:11.500px;line-height:1.3;color:#8199ac}
+.vkw span{display:flex;align-items:center;gap:4px}
+.vkf{display:flex;gap:2px;margin:0 -8px;padding:0 6px;border-top:1px solid #1b2f40}
+.vkf button{flex:1 1 auto;height:46px;padding:0 6px;font-size:12.500px;font-weight:600;color:#b4c8d8;white-space:nowrap}
+.vkf button:hover{color:#fff;background:none}
+.vkf .an{color:var(--blau)}
+/* ---- Zwei Ansichten des Verlaufs: Worte auf einer Linie statt zweier Kästen ---- */
+.vkt.vkt2{display:flex;gap:24px;margin-top:12px;padding:0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none}
+.vkt.vkt2 button{position:relative;min-height:44px;padding:0;border-radius:0;background:none;font-size:13.500px;font-weight:580;color:#9fb6c8}
+.vkt.vkt2 button:hover{color:#e6f0f8}
+.vkt.vkt2 .an{color:#f3f8fc;font-weight:620;background:none}
+.vkt.vkt2 .an:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;border-radius:2px;background:var(--blau)}
+/* ---- Unten: der Weg zurück als leises Wort, die Handlung als ruhiger Knopf ; auf jedem Gerät eine Zeile, die stehen bleibt ---- */
+#tafelR .tun.vgtun{order:99;position:sticky;bottom:0;z-index:7;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;margin:-1px 0 0;padding:12px 20px 14px;background:#0b1927;border-top:1px solid var(--line)}
+#tafelR .tun.vgtun>button{position:static;width:auto;min-width:0;min-height:44px;margin:0!important;padding:0 10px;border:1px solid transparent;border-radius:10px;font-size:13px;font-weight:600;line-height:1.2;white-space:nowrap;box-shadow:none}
+#tafelR .vgtun>.vgz{color:#b4c8d8}
+#tafelR .vgtun>.vgz:hover{color:#fff}
+#tafelR .vgtun>.vga{color:#e3efff;background:color-mix(in srgb,var(--blau) 13%,#0d1e2e);border-color:color-mix(in srgb,var(--blau) 38%,transparent)}
+#tafelR .vgtun>.vga:hover{background:color-mix(in srgb,var(--blau) 22%,#0d1e2e)}
+#tafelR .vgtun>.vgz:only-child{grid-column:1/-1;border-color:#2a4255;color:#d7e7f3}
+/* mit der Maus darf der Monat enger stehen, mit dem Finger bleiben es 44 */
+@media(pointer:fine) and (min-width:951px){.vkg button,.vkl{height:40px}.vkg i{bottom:6px}}
+@media(max-width:740px){#tafelR .tun.vgtun>button{font-size:14px;padding:0 14px}.vtz{height:48px}.vtz button{height:48px}.vtz .vtn{line-height:48px}.vtn b{font-size:15px}.vtn span{font-size:13px}#tafelR .tun.vgtun{padding:10px 14px calc(12px + env(safe-area-inset-bottom,0px))}}
+@media(prefers-reduced-motion:reduce){.vkal.frisch{animation:none}}.ruhig .vkal.frisch{animation:none}
+/* die gewählte Zeile: getönt, ohne Rahmen */
+.vc.an{border-color:transparent;background:color-mix(in srgb,var(--blau) 12%,#0d1e2d)}
+/* die Zeile mit der Fassung im Blatt des Knopfs ⓘ */
+#fenster .fassz{margin:18px 0 0;padding-top:12px;border-top:1px solid #22384a;font-size:12px;color:#8fa5b6;font-variant-numeric:tabular-nums}
+#fenster .fassz span{white-space:nowrap}

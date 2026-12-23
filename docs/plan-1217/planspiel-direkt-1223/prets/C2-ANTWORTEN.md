@@ -4,7 +4,7 @@
 
 - **App** : `c2/antworten-1223` @ `4dab54d657f`, fusionnée avec `reprise/c2-h97-tete-1223`. Aucune clé, aucune migration : la porte ne fait que fermer, sur ordre du Chef. Elle remplace la table provisoire `HANDELN` de C2-PROFILE13.
 - **Une seule source** : `src/modules/planspielFassung/rechte/planspielRechte.js`, sur `role_permissions` (temps réel). Tant que le serveur ne connaît pas les quatre droits, la table du Chef s'applique.
-- **Page** : `buehne-direkt.js` garde la dernière nouvelle des droits et la redonne à chaque nouveau cadre ; `antwort-app.js` dit « Nur ansehen. Freigeben kann der Administrator. »
+- **Page** : l'état « Nur ansehen » est à C2-PREMIUM-MODI (`nur-lesen.js`, `rechte-planspiel.js`, `buehne-direkt.js`) ; `antwort-app.js` dit « Nur ansehen. Freigeben kann der Administrator. »
 
 **Ce que l'app donne à la page** : `ZUSATZ.planspielRechte` dès les premières données, puis `{ von: 'josan-app', art: 'rechte', planspiel }` quand la page est prête et à chaque changement.
 

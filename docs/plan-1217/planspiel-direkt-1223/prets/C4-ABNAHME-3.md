@@ -382,3 +382,29 @@ Les 4 boutons rouges : onglet « Fehlend » deux fois (A2) ; « Korrektur nachfa
 Z0 @ 02506d672b1, pas encore dans la tête : Material « Zur Lage » BON, deux sessions sur deux ; 16 puis 4 a deux titres justes, mais la carte des 16 est encore remplacée sous les yeux (rouge léger).
 
 Non fait : images clé allumée à 768 et 1440 (en cours), temps avant et après, h96c (gestes à 390, coupures de sources).
+
+### be920bc6da0 : les deux points de Z0, BON (clé allumée, 360 × 780)
+
+- Carte des 16 chez Direction : quand elle devient « Bestätigte Schichten ohne Leistungsnachweis: 4 », à 3,9 s, son bouton bouge de 1 px, ceux au-dessus de 0. Touchée avant le changement, l'ancienne carte ouvre /ln/kw52-2026 (essayé une fois).
+- Material « Zur Lage », TÜV XX-UE 101 : trois clics sur trois amènent le véhicule dans la vue (275 px), dans une session ; dans deux autres sessions la carte ne s'est pas montrée.
+
+Restent : Entscheidungen, TÜV en retard ouvert d'abord, Weg 2 et 3 (Z3) ; onglet « Fehlend » et « Korrektur nachfassen » (A2).
+
+### Images clé allumée (6b01803a7a9) et Z0 @ 47983da278f
+
+- 16 profils à 360, 768, 1440, 183 vues dont 69 ouvertes aux profils : première chose utile visible sans défiler sur Mein Zwilling, Entscheidungen et Abläufe ; pas de débordement ; aucun mot de code trouvé par la recherche. Steuerung : 1 appel ; Administrator sans bouton, comme prévu. À l'œil : Direction seulement, 768 et 1440.
+- À dire mieux : Steuerung « nichts wartet auf dich » contre « Deine Aufgabe als Geschäftsführung » dans Mein Zwilling ; « startet das Netz selbst ».
+- 47983da278f, 360 : Direction, Lohn, Material ne perdent plus aucune carte ; la carte des 16 ne s'est pas montrée, donc « elle reste » n'est pas vu.
+
+### Temps, processeur ×4, 360 × 780, une mesure par écran
+
+Avant = h96i (7bed6130f5b), clé éteinte. Après = 47983da278f, clé allumée. Première chose utile / plus long blocage / appels. Règle : 2 s, 200 ms. Le banc ne rend pas le vrai serveur.
+
+| Écran | Avant | Après | Verdict |
+|---|---|---|---|
+| Direction, Steuerung | rien d'utile, calme à 10,1 s / 298 ms / 34 | 0,7 s / 186 ms / 1 | bon |
+| Direction, Abläufe | 7,5 s / 2028 ms / 34 | 6,1 s / 1810 ms / 12 | rouge, mieux qu'avant |
+| Direction, Entscheidungen | 3,0 s / 740 ms / 9 | 4,7 s / 714 ms / 106 | rouge, plus lent qu'avant |
+| Lohn, Mein Zwilling | 0,6 s, hors de la vue / 398 ms / 18 | 3,3 s / 78 ms / 51 | rouge pour les 2 s |
+| Mitarbeiter, Heute | 1,8 s / 1082 ms / 16 | 1,8 s / 1205 ms / 16 | blocage déjà là avant |
+| Direction et Einsatzleiter, Mein Zwilling | 0,9 et 0,6 s | 0,6 et 0,4 s | écran déjà ouvert au démarrage, pas une ouverture à froid |

@@ -28,7 +28,8 @@ const VERLAUFK = (() => {
     if (g.k === 'bett') return [`Unterkunft für ${bn} geklärt`, nam(eins(l.map(ma)))]; const b = BUERO[g.k]; return [b ? (l.length === 1 ? b[0] : b[1](l.length)) : VORAUSK.fkt(l[l.length - 1].l) + (l.length > 1 ? ` (${l.length} Mal)` : ''), wer.length && g.k !== 'technik' && g.k !== 'lohn' ? nam(wer) : ''];
   }
   /** Alle Gruppen einer Liste von Einträgen, der Zeit nach: { bau: [...], buero: [...], n } */
-  function gruppen(l) {
+  const GRUPPEN = new WeakMap(), gruppen = l => { let g = GRUPPEN.get(l); if (!g) GRUPPEN.set(l, g = gruppiert(l)); return g; };
+  function gruppiert(l) {
     const bau = [], bu = new Map(), offen = new Map();
     for (const q of l) {
       const k = WAS[q.a]; if (!k) { const b = BKEY(q.a); if (!bu.has(b)) bu.set(b, { k: b, b: -1, l: [], c: 'soft' }); bu.get(b).l.push(q); continue; }
@@ -38,13 +39,15 @@ const VERLAUFK = (() => {
     const fertig = g => { const [t, x] = satz(g), a = g.l[0], e = g.l[g.l.length - 1]; return { ...g, t, x: [x, a.tag === e.tag && min(e) - min(a) >= 60 ? `bis ${e.z} Uhr` : ''].filter(Boolean).join(' · '), i: a.i, z: a.z, tag: a.tag }; }; return { bau: bau.map(fertig).sort((a, b) => a.l[0].i - b.l[0].i), buero: [...bu.values()].map(fertig).sort((a, b) => b.l.length - a.l.length), n: l.length };
   }
   /** Ein Tag in einem Satz: „2 Absagen, 14 Zusagen, 9 Personen aus Schichten genommen, 7 neu eingeteilt“ */
-  function kurz(l) {
+  const KURZ = new WeakMap(), kurz = l => { let k = KURZ.get(l); if (!k) KURZ.set(l, k = gekuerzt(l)); return k; };
+  function gekuerzt(l) {
     const z = k => l.filter(q => WAS[q.a] === k), sch = x => eins(x.map(q => tagL(q) + '|' + q.b + '|' + q.d + '|' + q.wer)).length, ab = sch(z('ab')), zu = sch(z('zu')) + z('wo').length, raus = eins(l.filter(q => /entfernt$/.test(q.a)).map(ma)).length, rein = eins(l.filter(q => q.a === 'schicht_zugewiesen').map(ma)).length, da = eins(z('da').map(q => q.wer)).length;
     return { ab, zu, raus, rein, da, t: [ab ? zahl(ab, 'Absage', 'Absagen') : '', zu ? zahl(zu, 'Zusage', 'Zusagen') : '', raus ? zahl(raus, 'Person', 'Personen') + ' aus Schichten genommen' : '', rein ? `${rein} neu eingeteilt` : '', da ? `${da} vor Ort eingecheckt` : ''].filter(Boolean) };
   }
   const HEUTE = () => VORAUSK.tagD(KERN.tagVon(ZUSATZ.kern.jetzt)), GESTERN = () => VORAUSK.tagD(plusT(KERN.tagVon(ZUSATZ.kern.jetzt), -1)), tagW = t => (t === HEUTE() ? 'Heute' : t === GESTERN() ? 'Gestern' : t);
   const zeile = (g, mitTag) => { const an = g.l.some(q => q.i === S.vf), auf = an && S.vz === g.i && g.l.length > 1; return `<button class="vc${an ? ' an' : ''}" style="--t:${C[g.c]}" data-do="vgr:${g.i}"${g.l.length > 1 ? ` aria-expanded="${auf}"` : ''}><time>${g.z}</time><i class="pkt"></i><span>${g.t}${g.x || mitTag ? `<small>${[mitTag ? tagW(g.tag) : '', g.x].filter(Boolean).join(' · ')}</small>` : ''}</span>${ico('next')}</button>${auf ? `<div class="vcd">${g.l.slice(-40).map(q => `<button class="${q.i === S.vf ? 'an' : ''}" data-do="fakt:${q.i}"><time>${q.z}</time><span>${VORAUSK.fkt(q.l)}${q.wer ? `<small>${q.wer}</small>` : ''}</span></button>`).join('')}${g.l.length > 40 ? `<p class="kleinp">Die letzten 40 von ${g.l.length}.</p>` : ''}</div>` : ''}`; };
-  const vonTag = i => FAKT.filter(q => q.tag === TAGL[i].t), tag24 = () => FAKT.filter(q => EVT[q.i][0] > EVT[NF - 1][0] - 86400);
+  /* Die Einträge stehen fest, solange diese Lesung da ist: einmal nach Tagen sortiert, einmal gruppiert. Bei tausenden Einträgen dauerte sonst jeder Klick auf „Verlauf“ spürbar länger. */
+  let NT = null; const LEERT = [], vonTag = i => { if (!NT) { NT = new Map(); for (const q of FAKT) { const l = NT.get(q.tag); if (l) l.push(q); else NT.set(q.tag, [q]); } } return NT.get(TAGL[i].t) || LEERT; }, tag24 = () => FAKT.filter(q => EVT[q.i][0] > EVT[NF - 1][0] - 86400);
   /** für den Kopf der Karte: der ganze gewählte Tag ; läuft er gerade ab, gezählt bis zu dem Eintrag, den die Stadt zeigt */
   function kopf() { const e = FAKT[S.live ? S.live.i : S.vf] || FAKT[NF - 1], i = TAGL.findIndex(q => q.t === e.tag), k = NE && i >= 0 ? kurz(vonTag(i).filter(q => !(S.spielt || S.live) || q.i <= e.i)) : { ab: 0, zu: 0, raus: 0, rein: 0 }; return { werte: [S.live ? ['Eintrag', S.live.i - S.live.von + 1, C.blau, 'von ' + (NF - S.live.von)] : ['Tag', e.tag || '', C.blau], ['Zugesagt', k.zu, C.mint], ['Abgesagt', k.ab, k.ab ? C.rot : C.ink], ['Umgeteilt', Math.max(k.raus, k.rein), C.gelb]], meldung: e.leer ? e.l : `${e.tag} ${e.z} · ${eintrag(e)}`, farbe: C[e.c] }; }
   /** ein einzelner Eintrag als Satz */
@@ -52,14 +55,14 @@ const VERLAUFK = (() => {
   /** erste Änderung auf einer Baustelle an diesem Tag ; gibt es keine, der erste Eintrag */
   const liste = (l, mitTag) => { const alles = l.length <= VIEL + 2 || S.vza === (S.verl === 1 ? 99 : S.tag) || l.findIndex(g => g.l.some(q => q.i === S.vf)) >= VIEL; return `<div class="vchron">${(alles ? l : l.slice(0, VIEL)).map(g => zeile(g, mitTag)).join('')}</div>${alles ? '' : `<button class="mini" data-do="vzalle">${l.length - VIEL} weitere zeigen${ico('next')}</button>`}`; };
   const erste = i => { const q = vonTag(i).find(x => WAS[x.a]); return q ? q.i : TAGL[i].i; }, anfang = () => { for (let i = TAGL.length - 1; i >= 0; i--) { const q = vonTag(i).find(x => WAS[x.a]); if (q) return q.i; } return NF - 1; };
-  return { gruppen, kurz, zeile, liste, vonTag, tag24, kopf, eintrag, tagW, erste, anfang };
+  return { gruppen, kurz, zeile, liste, vonTag, tag24, kopf, eintrag, tagW, erste, anfang, istBau: q => !!WAS[q.a] };
 })();
 window.VERLAUFK = VERLAUFK;
 function pVerlauf() {
   const V = VERLAUFK, de0 = n => n.toLocaleString('de-DE'), tabs = funktionen('Alles im Verlauf', [['verl:0', 'Was ist passiert?', S.verl !== 2, 'clock'], ['verl:2', 'Was die App gelernt hat', S.verl === 2, 'memo'], ['live', 'Noch einmal abspielen', false, 'play', 'Die letzten echten Einträge laufen noch einmal durch die Stadt'], ...(typeof WOCHE !== 'undefined' && WOCHE.da() ? [['woche:0', 'Wochen davor', false, 'cal', 'Vergangene Wochen, jede Baustelle mit ihrem Stand']] : [])]);
   if (S.verl === 2) return GED.tafel('');   /* Gelernt: Überblick, Entscheidungen, Antworten, Vorhersage (gelernt.js) */
-  if (!NE) return teil(chip('Aufgezeichnet', C.blau) + `<h2>Was ist passiert?</h2><p>${FAKT[0].l}</p>` + tabs) + `<div class="tun">${kn('modus:0', 'Zurück zu Jetzt', 'live')}</div>`;
-  const wahl = `<div class="vtage" role="group" aria-label="Tag wählen">${TAGL.map((q, i) => `<button class="${!S.verl && i === S.tag ? 'an' : ''}" data-do="tag:${i}">${V.tagW(q.t).replace(/^(\w\w \d\d\.)\d\d\.$/, '$1')}</button>`).reverse().join('')}<button class="${S.verl === 1 ? 'an' : ''}" data-do="verl:1" title="Die letzten 24 Stunden">24 Std.</button><!--davor--></div>`;
+  if (!NE) return teil(chip('Aufgezeichnet', C.blau) + `<h2>Was ist passiert?</h2><p>${FAKT[0].l}</p>` + tabs) + `<div class="tun vtun vgtun">${kn('modus:0', 'Zurück zu Jetzt', '', 'vgz')}</div>`;
+  const wahl = TAGWAHL.zeile();   /* eine Zeile mit dem Tag und ein Monat zum Aufklappen (b8k-tagwahl.js) */
   let d = S.verl === 1 ? V.tag24() : V.vonTag(S.tag), g = V.gruppen(d), wann = S.verl === 1 ? 'In den letzten 24 Stunden' : V.tagW(TAGL[S.tag].t).replace(/^(\w\w \d\d\.\d\d\.)$/, 'Am $1'), vor = '';
   /* An einem Tag, der gerade erst anfängt, steht darunter der letzte Tag, an dem sich etwas geändert hat */
   if (!g.bau.length && !S.verl) { let i = S.tag - 1; while (i >= 0 && !V.gruppen(V.vonTag(i)).bau.length) i--; if (i >= 0) { const g2 = V.gruppen(V.vonTag(i)), k2 = V.kurz(V.vonTag(i)); vor = teil(`<h3>Zuletzt: ${V.tagW(TAGL[i].t)}</h3>${k2.t.length ? `<p class="kleinp">${k2.t.join(', ')}.</p>` : ''}${V.liste(g2.bau)}`, 'eng'); } }
@@ -67,5 +70,5 @@ function pVerlauf() {
   const buero = g.buero.length ? `<button class="vbuero" data-do="vbuero" aria-expanded="${!!S.vzb}"><span>Büro und App: ${zahl(g.buero.reduce((n, q) => n + q.l.length, 0), 'Eintrag', 'Einträge')}</span>${ico(S.vzb ? 'close' : 'next')}</button>${S.vzb ? `<div class="vchron">${g.buero.map(q => V.zeile(q, S.verl === 1)).join('')}</div><p class="kleinp">${zahl(d.length, 'echter Eintrag', 'echte Einträge')}${S.verl === 1 ? '' : ' an diesem Tag'}, ${de0(NE)} seit ${FAKT[0].tag.replace(/\.$/, '')}.</p><!--besuch2-->` : ''}` : '';
   return teil(chip('Aufgezeichnet', C.blau) + `<h2>Was ist passiert?</h2><p>${satz}</p>` + tabs + wahl + '<!--besuch-->')
     + (g.bau.length ? teil(`<h3>Auf den Baustellen</h3><p class="kleinp">Tippe eine Zeile an: Die Stadt zeigt, was da passiert ist.</p>${V.liste(g.bau, S.verl === 1)}`, 'eng') : vor) + teil(buero, 'eng fuell')
-    + `<div class="tun vtun">${v.d >= 0 && d.includes(v) ? kn('dingX:' + v.d, 'Diese Schicht ansehen', 'arrow', 'neben') : ''}${kn('modus:0', 'Zurück zu Jetzt', 'live')}</div>`;
+    + `<div class="tun vtun vgtun">${kn('modus:0', 'Zurück zu Jetzt', '', 'vgz')}${v.d >= 0 && d.includes(v) ? kn('dingX:' + v.d, 'Diese Schicht ansehen', '', 'vga') : ''}</div>`;
 }

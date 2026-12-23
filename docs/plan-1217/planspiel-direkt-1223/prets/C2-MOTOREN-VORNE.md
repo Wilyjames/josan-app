@@ -13,17 +13,30 @@ Fenêtre C2-MOTOREN-VORNE, compte 2. Demande du Chef, 14:05 : « les fonctionnal
 ## Fichiers
 À moi : `seite/motoren-vorn.js`, `seite/stil-zz5-motoren.css`, `seite/abnahme/test-27.mjs`, une ligne dans `reihenfolge.txt`.
 Touché chez d'autres, une ligne chacun :
+- `teile/b9-sim.js` (« Vom Ziel her ») : un Nachweis absent n'écarte plus personne dans le texte, sauf avec la Sperre (ordre du Chef, 14:00). C'est le texte ; le calcul est à C2-SPERRE.
 - `teile/a3-karte.js`, `lageMass()` : en plein écran, la hauteur de la bande compte dans la marge du haut.
 - `teile/b10-voraus.js`, `ausFristen()` : chaque délai porte aussi son premier jour (`ab`), pour que la plaque « Was kommt? » compte les jours.
 
 Vorschau et Autopilot ont la rangée de C2-PREMIUM-MODI : la mienne n'y montre que ce qui manque. Gelernt : seulement la leur. « Alle Rechnungen » est en bas de chaque vue sous « Andere Rechnungen » ; rien n'est retiré.
 
 ## Preuves (données inventées)
-EN COURS, pas prêt à poser : test-27 38 sur 38 (1440 et 390) avant la dernière fusion, relancé sur l'état actuel ; les autres épreuves tournent ; images et mesure d'ouverture à refaire.
+- **Épreuve `test-27.mjs`** : 38/38 à 1440 et 390 (nombre de la plaque = nombre de la vue, un clic ouvre, chaque fonction au deuxième clic, clavier, calme, profil sans montants). `test-07` : 78/78 aux deux tailles.
+- **Toutes les autres épreuves**, la page avec et sans mes fichiers : aucune différence. 09, 10, 12, 20, 23 donnent des erreurs, 06, 13-zeit, 21, 24, 26-projekt, 29-leiste, 30, 32, 34 s'arrêtent avant la fin, dans les deux cas de la même façon. Ce qu'elles auraient vérifié après l'arrêt n'est donc pas prouvé. Comparé avant les derniers petits changements (Etappe, avancement, texte de la Sperre, deux lignes de fonctions) ; depuis : test-27, et test-07 avant les deux lignes.
+- **Compteur des 111 fonctions** (1440, clic sur la plaque, puis un clic) : 0 clic, neuf résultats ; 1 clic, 72 ; 2 clics, 33 ; restent 6. Trois sont là, mais le compteur cherche un ancien mot ou un ancien bouton (Ziel wählen, Fertiger Auftrag, Vorhersage gegen Ist). « Stimmen die Schätzungen? » manque dans les données inventées. **Deux ne sont pas là** : le vrai stop par Bereich et Ja / Nein / Einspruch (moteur 9), à C2-ANTWORTEN. Avant : 0, 13, 61, 25 à trois, 6 à quatre, 6 jamais. Le compteur a été adapté : il part de la bande et essaie chaque ligne.
+- **Ouverture à 1440** (deux fois chacune) : sans la bande 733 et 838 ms, avec 799 et 662 ms. Huit plaques remplies après 2,3 à 2,4 s, la neuvième (« Was hält es aus? ») après 13 s, avec son avancement.
+- **Images** : `captures/premium/motoren-vorher|nachher-{1906,1440,390,360}.jpg`, `motoren-ansicht-{1440,390}.jpg`. 1024, 768 et couché (844×390) regardés aussi, sans image déposée.
 
 ## Ouvert
+- « Defizit vermutet » (demande de COORD2) : pas trouvé dans les textes de la page, rien changé.
+- Au téléphone, l'ordre des plaques reste fixe : « ruft dich » d'abord ferait sauter les plaques pendant le calcul.
 - Trois gestes demandés n'existent pas dans l'app : « Verwaltung fragen », « Reserve anfragen », « Preis eintragen ». Je n'ai pas mis de faux bouton.
 - Les affaires (moteur 3) arrivent sans lieu et sans heures : la vue le dit.
 - « Was hält es aus? » reste sur « rechnet » plus longtemps que les autres : 33 pannes se calculent une à une. Avec des hypothèses, il ne recalcule qu'à l'ouverture de sa vue.
 - « Stimmen die Schätzungen? » n'apparaît que si l'app livre la comparaison ; pas vu avec les données inventées.
 - Pas essayé sur un vrai téléphone ni avec les vraies données.
+
+# Point 23 : tailles et texte à 200 % (même fenêtre)
+- **Trouvé** : sous 420 de large, à 951 et à 200 % (720 × 450), le texte de l'état dans la tête (« nichts wird geändert », heure de la copie, « Nicht verbunden ») se posait sur « Tour » ou sur « Vorschau ». Rien ne sortait de l'écran sur le côté.
+- **Corrigé** dans un fichier à moi, `seite/stil-zz9-z-groessen.css`. Sous 345, l'heure de la copie n'est plus dans la tête : un doigt sur le point la montre, la voix la lit.
+- **Épreuve** `abnahme/test-39-groessen.mjs`, huit tailles et six vues : 132/152 avant, 152/152 après. `test-15` 54/54 et 36/36, `test-31` 156/156. Image : `captures/premium/groessen-kopf.jpg`.
+- **Pas prouvé** : 200 % est mesuré avec le zoom du navigateur ; l'agrandissement du texte seul (réglage du téléphone) n'a pas pu être simulé ici. Le parcours au clavier a déjà son épreuve (`test-30-tastatur`), qui demande les données de l'app et s'arrête ici ; pas rejoué. Pas vu dans la page reliée à l'app.

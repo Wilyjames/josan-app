@@ -140,3 +140,14 @@ Pas fait ici :
 « Dran: Materiallager (für Fuhrpark) » : ce texte vient de la suppléance du jour (DRAN). Je n'ai pas trouvé de faute de calcul ; le monde inventé donne sans doute cette suppléance. À confirmer sur la vraie lecture.
 
 Preuve : tout le Planspiel, 1 056 sur 1 056, UTC et Berlin. Pas vérifié : vraies données et affichage.
+
+## Lot 9 : relevé du lot 4 par C2-PLAN-ABNAHME · PRÊT · `c2/stufe4-1223` @ e3f17424119 (contient tout)
+
+- Adresse de compte dans `versucht` : réglée au lot 5, plus aucun « @ » dans un cas (test).
+- `lage` dit le métier (« 1 × Helfer »), plus le code.
+- Remplaçants : quand aucun plan complet n'existe, la Lage le dit et ne compte plus « 12 möglich ». Ces 12 peuvent tenir une place, mais l'équipe ne devient pas complète. **La page devrait dire la même chose au lieu de « keine passt »** (`seite/klar.js:115`).
+- Antrag : seulement les Schichten à venir pendant l'absence demandée. Avant : toute la semaine de la personne, la Schicht en cours comprise.
+- Fahrzeug fehlt : les heures de toute l'équipe (c'était la durée de la Schicht, d'où 8 contre 22,5). Un geste ne « rettet » jamais plus que le cas.
+- Porteur : la réglette dit que le Fuhrpark est absent et que le Material le remplace. Écrit plus clairement : « Materiallager (vertritt heute: Fuhrpark) ».
+
+Preuve : tout le Planspiel, 1 059 sur 1 059, UTC et Berlin. Pas vérifié : vraies données et affichage.
