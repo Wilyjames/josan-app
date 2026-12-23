@@ -82,7 +82,7 @@ Corrections : `c4/rouges-5-1223` @ 16f7368c0a5, posée sur h99-konto (8cfcc14bd5
 
 Les trois « corrigé dans… » et `t40` : vus verts en réunissant app-gardes, bancs-rouges, rouges-1 et ma branche dans un arbre d'essai, jamais poussé. Pas joué : la part 5/6 entière sur la nouvelle tête.
 
-## MA-TELEFON, part 2/6 sur 425c6f4b61d : `c4/rouges-2-1223` @ 6f2093f7352 (réunie avec h98-konto 4494228e4d4)
+## MA-TELEFON, part 2/6 sur 425c6f4b61d : `c4/rouges-2-1223` @ de1d0f1288b (réunie avec h98-konto 4494228e4d4)
 1857 fichiers joués, 18 273 verts, 27 rouges dans 16 fichiers. Après : tout vert, sauf `garde-p015` (la machine, verte avec son lanceur).
 
 | Banc | Cause | État |
