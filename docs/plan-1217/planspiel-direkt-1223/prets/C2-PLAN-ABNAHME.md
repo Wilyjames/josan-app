@@ -1,4 +1,4 @@
-EN COURS · ligne 29, recette du direct : essai écrit et ROUGE pour la bonne raison (pas encore d'hôte) · c2/direkt-abnahme-1223 @ c0d97001554 · gestes de la page 15/18 à 1440, 18/18 à 390 (page du bus, exemplaire anonyme)
+EN COURS · ligne 29, recette du direct : essai écrit et ROUGE pour la bonne raison (pas encore d'hôte) · c2/direkt-abnahme-1223 @ 7a2653e296d · gestes de la page 15/18 à 1440, 18/18 à 390 (page du bus, exemplaire anonyme)
 
 ## Rejouer
 - `KARTE=<bus>/docs/plan-1217/controle/CLES-CONTROLE-H94.tsv BANK_TMP=<dossier> node scripts/planspiel-direkt-abnahme-1223/direkt.mjs` : un vrai geste du salarié (Zusage, Absage) sur un écran, la ville ouverte chez la direction sur un autre ; le temps part de l'écriture reçue par la base et s'arrête quand le mot est lisible. Limite 5 s. Aussi : heure du Stand plus jeune que le changement, vue gardée, Probe jamais changée sous la main, lecture en panne dite. `AN=` ajoute des clés, `DIST=` reprend un build.
@@ -14,5 +14,20 @@ EN COURS · ligne 29, recette du direct : essai écrit et ROUGE pour la bonne ra
 | Gestes de la page seule | 15/18 | 18/18 | les 3 rouges = le défaut D1 |
 
 ## Défauts
-- **D1, page (`seite/`, vu à 1280, 1440 et 1920) : dans une maison, des onglets de pièces ne répondent pas à la souris.** L'ombre floue du bâtiment (`#schnitt svg ellipse`, le svg déborde) passe devant `#raumtabs`. À 1920×1080, les 6 onglets de QM sont morts au centre ; à 1440×900, 3 sur 6. Remède d'une ligne : `#raumtabs{position:relative;z-index:2}` ou `#schnitt svg{pointer-events:none}` avec `pointer-events:auto` sur les `[data-ding],[data-raum]`. Remède non essayé.
+- **D1, page (`seite/`, vu à 1280, 1440 et 1920) : dans une maison, des onglets de pièces ne répondent pas à la souris.** L'ombre floue du bâtiment (`#schnitt svg ellipse`, le svg déborde) passe devant `#raumtabs`. À 1920×1080, les 6 onglets de QM sont morts au centre ; à 1440×900, 3 sur 6. Remède d'une ligne, essayé : `#raumtabs{position:relative;z-index:2}` → 6/6 dans 4 maisons à 1280, 1440 et 1920. Envoyé à COORD2 et à C2-PLAN-DESIGN.
 - **D2, exemplaire `muster/` : il manque `Z_profil`** (`{liste:[[code, id du Fall]]}`) ; sans lui la page ne démarre pas. `seite-muster.sh` le fabrique par règle (premier Fall du profil).
+- **D3, moteur : les 5 s sont déjà dépassées avant que la page dessine.** Voir la mesure ci-dessous. `kosten` est relu à chaque Zusage alors que son résultat ne change pas, et l'hôte ne reçoit rien avant la fin du Teil le plus lent.
+
+## Le moteur seul, dans le navigateur (h96 @ f032e84fca6, `motor.mjs`, 3 passages de mesure ; 6 Teile sur 14 ont leurs besoins, 8 sont « ausgelassen »)
+| Quoi | Mesuré |
+|---|---|
+| Premier passage complet | 3,4 à 4,3 s, 71 requêtes ; les trois plus lents : `kosten` 3,4 à 4,3 s, `quellen` 2,0 à 2,5 s, `sakra` 1,1 à 1,5 s |
+| Zusage : signal reçu | 255 à 304 ms après l'écriture (dont le banc) |
+| Zusage : `quellen` relu | 2,8 à 3,1 s |
+| Zusage : données remises à l'hôte | **4,7 · 5,7 · 5,8 · 5,2 s** (limite 5 s, dessin non compris) |
+| Absage : données remises à l'hôte | **5,7 s** |
+| Résultats réellement différents après une Zusage | `Q`, `RQ`, `SAKRA` ; `kosten` : identique |
+| Écran figé le plus longtemps | 216 ms (`quellen` et `kosten` ensemble) |
+
+Limite de cette mesure : une seule base PGlite sert toutes les requêtes l'une après l'autre ; le vrai serveur les sert en parallèle, avec le délai du réseau en plus. Les chiffres servent à comparer deux versions, pas à prédire la prod.
+Deux remèdes proposés, non essayés : (a) nommer les clés exactes au lieu de `app_state` tout entier (`kosten`, `sakra`, `quellen`) : une Zusage ne touche que `state:conf2` et `state:notifv2` ; (b) donner à l'hôte chaque Bauer dès qu'il est prêt, sans attendre la fin du passage.

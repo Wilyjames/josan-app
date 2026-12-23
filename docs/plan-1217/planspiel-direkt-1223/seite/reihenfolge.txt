@@ -52,4 +52,6 @@ teile/d3-act.js
 wer.js
 teile/d4-eingabe.js
 uebergabe.js
+direkt-kern.js
+teile/e1-direkt.js
 ende.js

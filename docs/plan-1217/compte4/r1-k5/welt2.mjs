@@ -1,0 +1,19 @@
+export async function umbauen(db, art) {
+  await db.query("select set_config('request.jwt.claims', '', false)");
+  const holen = async (k) => { const r = (await db.query('select value from public.app_state where key = $1', [k])).rows[0]; return r && (typeof r.value === 'string' ? JSON.parse(r.value) : r.value); }, setzen = (k, w) => db.query('update public.app_state set value = $2, version = version + 1 where key = $1', [k, JSON.stringify(w)]);
+  const A = art.split('+');
+  if (A.includes('leer')) { // la semaine en cours sans aucune Schicht
+    const b = (d) => new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Berlin' }).format(d), h = b(new Date()), p = (x, n) => { const d = new Date(x + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); }, mo = p(h, -((new Date(h + 'T12:00:00Z').getUTCDay() + 6) % 7)), so = p(mo, 6), t2 = (x) => `${x.slice(8, 10)}.${x.slice(5, 7)}`, tag = `${t2(mo)}-${t2(so)}.${so.slice(2, 4)}`;
+    const w = await holen('plan:week:' + tag); console.log('semaine vidée', tag, !!w, w && Object.keys(w)); if (w) { for (const k of Object.keys(w)) if (Array.isArray(w[k])) w[k] = []; await setzen('plan:week:' + tag, w); }
+    await db.query('delete from public.plan_wochen where tag = $1', [tag]);
+    const { KONTEN } = await import('./scripts/planspiel-abnahme-1222/bank.mjs'), m = KONTEN.find((k) => k.drole === 'master'); await db.query("select set_config('request.jwt.claims', $1, false)", [JSON.stringify({ sub: m.id, role: 'authenticated' })]); await db.exec('set role authenticated');
+    try { console.log('geschrieben', JSON.stringify((await db.query('select public.plan_woche_schreiben($1, $2::jsonb, null) as r', [tag, JSON.stringify(w)])).rows[0].r).slice(0, 160)); } catch (e) { console.log('plan_woche_schreiben', e.message); }
+    await db.exec('reset role'); await db.query("select set_config('request.jwt.claims', '', false)");
+    console.log('reste', (await db.query('select count(*)::int n from public.schichten where datum between $1 and $2', [mo, so])).rows[0].n);
+  }
+  if (A.includes('ohneplan')) { await db.query('delete from public.plan_wochen'); await db.query("delete from public.app_state where key like 'plan:week:%'"); await setzen('plan:index', []); for (const k of ['conf2', 'conf', 'wa', 'durchfuehrung', 'ist', 'anwesen', 'psaq']) await setzen('state:' + k, {}); }
+  if (A.includes('ohnefz')) { const f = await holen('state:fuhrpark'); for (const k in f) if (Array.isArray(f[k])) f[k] = []; await setzen('state:fuhrpark', f); for (const t of ['fahrzeug_zuordnungen', 'fuhrpark_kv_eintraege', 'fahrzeuge']) await db.query(`delete from public.${t}`).catch((e) => console.log(t, e.message)); console.log('fahrzeuge', (await db.query('select count(*)::int n from public.fahrzeuge')).rows[0].n); }
+  if (A.includes('ohneketten')) { await setzen('state:ketten', []); const k = await holen('state:koordination'); k.todos = []; await setzen('state:koordination', k); }
+  if (A.includes('spur')) { const ke = await holen('state:ketten'), ko = await holen('state:koordination'), v = ke.find((x) => /fahrzeug_schaden/.test(x.id)), neu = 'funktion_folge:fahrzeug_schaden:panne_0a1b2c3d_4e5f', um = (o) => JSON.parse(JSON.stringify(o).split(v.id).join(neu)); ke.push(um(v)); ko.todos.push(...ko.todos.filter((x) => x.refId === v.id).map(um)); await setzen('state:ketten', ke); await setzen('state:koordination', ko); }
+  const sp = (await db.query("select value from public.app_config where key = 'kv_spiegel'").catch(() => ({ rows: [] }))).rows[0]; const l = sp ? Object.keys(typeof sp.value === 'string' ? JSON.parse(sp.value) : sp.value) : ['fuhrpark', 'ketten', 'koordination', 'plan']; for (const s of l) await db.query('select public.kv_spiegel_angleichen($1, true)', [s]).catch((e) => console.log('spiegel', s, e.message.slice(0, 100)));
+}
