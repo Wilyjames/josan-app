@@ -1,0 +1,11 @@
+/* ZWILLING-LOHN 1223 (Z4) — ce que la feuille du mois de paie ajoute au style de « Abläufe » (ablaeufe.css). Jetons --zn-*, pas de px. */
+.abn ol.abn-kasten{padding:.875rem}
+.abn .abn-lohn-schritt .abn-satz b{display:inline;padding:0}
+.abn-lohn-schritt{display:flex;flex-direction:column;align-items:flex-start;gap:.375rem;min-width:0}
+.abn-lohn-schritt>.abn-oben{align-self:stretch}
+.abn-lohn-schritt>.abn-oben b{color:var(--zn-tinte);font-size:var(--fs-md)}
+.abn .abn-lohn-schritt .abn-link{min-height:2.75rem}
+.abn .abn-lohn-wer{display:flex;flex-direction:column;gap:.25rem;margin-bottom:.375rem}
+.abn-lohn-wer li{display:flex;justify-content:space-between;gap:.75rem;font-size:var(--fs-md);overflow-wrap:anywhere}
+.abn-lohn-wer small{display:block;color:var(--zn-leise);font-size:var(--fs-sm)}
+.abn-lohn-wer b{white-space:nowrap;font-variant-numeric:tabular-nums}

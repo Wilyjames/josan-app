@@ -43,6 +43,8 @@ function ohne1058c(rel, s) { s = ohneVerbunden(s, rel.replace(/^(\.\.\/)+/, "src
       ["  const l = useLageEhrlich(lage);\n", "  const l = lage || null;\n"],
       ["? erledigenEhrlich(erledigen) : [];", "? erledigen : [];"],
       ["heutePlanUngelesen(h) ? <PlanNichtGelesen /> : <p", "<p"],
+      ["{tt(m.laedt ? MORGEN_ABEND_TEXT.LAEDT : MORGEN_ABEND_TEXT.NICHT_GELESEN)}", "{tt(MORGEN_ABEND_TEXT.NICHT_GELESEN)}"],   // Z4 23.12 : « wird geladen » tant que la mesure n'est pas revenue
+      ["{tt(k && k.laedt ? MORGEN_ABEND_TEXT.LAEDT : \"Die Warteschlange wurde nicht gelesen.\")}", "{tt(\"Die Warteschlange wurde nicht gelesen.\")}"],
       [" import { useLageEhrlich, erledigenEhrlich, heutePlanUngelesen } from \"../lageEhrlich.js\"; import PlanNichtGelesen from \"../../gemeinsam/PlanNichtGelesen.jsx\";", ""],
     ]) { const n = s.split(neu).length - 1; if (n !== 1) throw new Error(`C4 Lage.jsx : trouvé ${n} fois`); s = s.replace(neu, () => alt); }
     // A2-TERRAIN (23.12, lots 13 et 20) : « 1 Person fehlt » à côté de « unbestätigt », et la ligne d'une Baustelle qui ouvre sa carte — pas de 1058-c : défaits d'abord (paires exactes).

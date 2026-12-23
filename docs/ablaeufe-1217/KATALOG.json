@@ -19829,37 +19829,37 @@
     {
      "geste": "ketten.probe_ziehen",
      "profil": "teamleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
      "beleg": "src/lib/ketten/auditProbe.js:50"
     },
     {
      "geste": "ketten.luecken_schliessen",
      "profil": "teamleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
      "beleg": "src/lib/ketten/auditProbe.js:52"
     },
     {
      "geste": "ketten.nachweis_paket_erstellen",
      "profil": "teamleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
      "beleg": "src/lib/ketten/auditProbe.js:54"
     },
     {
      "geste": "ketten.meldung_vorbereiten",
      "profil": "teamleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
      "beleg": "src/lib/ketten/auditProbe.js:56"
     },
     {
      "geste": "ketten.vorbereiten",
      "profil": "jedes",
      "ecran": "src/modules/ketten/components/AufgabenKetteBlock.jsx:106",
-     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:251"
+     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:240"
     }
    ],
    "endSignal": {
     "was": "écriture du dernier pas : Kettenregister; Aufgaben probe_ziehen, luecken_schliessen, nachweis_paket_erstellen, meldung_vorbereiten (ausserhalb der App) (aucun signal de fin)",
-    "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:251",
+    "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:240",
     "abgeleitet": "écriture du dernier pas"
    },
    "weiter": [],
@@ -19887,43 +19887,43 @@
     {
      "geste": "ketten.stammdaten_anlegen",
      "profil": "teamleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
      "beleg": "src/lib/ketten/aufnahme.js:51"
     },
     {
      "geste": "ketten.pflichtdokumente_einholen",
      "profil": "teamleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
      "beleg": "src/lib/ketten/aufnahme.js:53"
     },
     {
      "geste": "ketten.unterweisungen_zuweisen",
      "profil": "teamleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
      "beleg": "src/lib/ketten/aufnahme.js:55"
     },
     {
      "geste": "ketten.konto_einladen",
      "profil": "teamleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
      "beleg": "src/lib/ketten/aufnahme.js:60"
     },
     {
      "geste": "ketten.planbar_pruefen",
      "profil": "teamleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
      "beleg": "src/lib/ketten/aufnahme.js:63"
     },
     {
      "geste": "ketten.vorbereiten",
      "profil": "jedes",
      "ecran": "src/modules/ketten/components/AufgabenKetteBlock.jsx:106",
-     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:251"
+     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:240"
     }
    ],
    "endSignal": {
     "was": "écriture du dernier pas : Kettenregister; Aufgaben stammdaten_anlegen, pflichtdokumente_einholen, unterweisungen_zuweisen, konto_einladen (unumkehrbar), planbar_pruefen (aucun signal de fin)",
-    "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:251",
+    "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:240",
     "abgeleitet": "écriture du dernier pas"
    },
    "weiter": [
@@ -19953,50 +19953,50 @@
     {
      "geste": "ketten.ln_abschliessen",
      "profil": "teamleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
      "beleg": "src/lib/ketten/baustellenende.js:56"
     },
     {
      "geste": "ketten.material_zuruecknehmen",
      "profil": "teamleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
      "beleg": "src/lib/ketten/baustellenende.js:57"
     },
     {
      "geste": "ketten.unterkunft_beenden",
      "profil": "teamleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
      "beleg": "src/lib/ketten/baustellenende.js:58"
     },
     {
      "geste": "ketten.unterlagen_nachfordern",
      "profil": "teamleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
      "beleg": "src/lib/ketten/baustellenende.js:59"
     },
     {
      "geste": "ketten.abschluss_vorbereiten",
      "profil": "teamleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
      "beleg": "src/lib/ketten/baustellenende.js:60"
     },
     {
      "geste": "ketten.lektion_beachten",
      "profil": "teamleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
      "beleg": "src/lib/ketten/repository.js:1224"
     },
     {
      "geste": "ketten.vorbereiten",
      "profil": "jedes",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:250",
-     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:251"
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:239",
+     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:240"
     },
     {
      "geste": "ketten.freigeben",
      "profil": "jedes",
      "ecran": "src/modules/ketten/components/ErsatzVorbereiten.jsx:246",
-     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:270"
+     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:259"
     },
     {
      "geste": "ketten.lektionBeachten",
@@ -20038,13 +20038,13 @@
     {
      "geste": "ketten.fuehrerschein_erneuern",
      "profil": "einsatzleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
      "beleg": "src/lib/ketten/erneuerung.js:66"
     },
     {
      "geste": "ketten.fuehrerschein_einsaetze_sichern",
      "profil": "einsatzleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
      "beleg": "src/lib/ketten/erneuerung.js:57"
     }
    ],
@@ -20080,13 +20080,13 @@
     {
      "geste": "ketten.materialrueckgabe_erneuern",
      "profil": "einsatzleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
      "beleg": "src/lib/ketten/erneuerung.js:68"
     },
     {
      "geste": "ketten.materialrueckgabe_einsaetze_sichern",
      "profil": "einsatzleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
      "beleg": "src/lib/ketten/erneuerung.js:57"
     }
    ],
@@ -20122,25 +20122,25 @@
     {
      "geste": "ketten.nachweis_erneuern",
      "profil": "einsatzleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
      "beleg": "src/lib/ketten/erneuerung.js:62"
     },
     {
      "geste": "ketten.nachweis_einsaetze_sichern",
      "profil": "einsatzleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
      "beleg": "src/lib/ketten/erneuerung.js:57"
     },
     {
      "geste": "ketten.vorbereiten",
      "profil": "teamleiter",
      "ecran": "src/modules/ketten/components/ErneuerungVorschlaege.jsx:58",
-     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:251"
+     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:240"
     }
    ],
    "endSignal": {
     "was": "écriture du dernier pas : Kettenregister; Aufgaben *_erneuern und *_einsaetze_sichern (aucun signal de fin)",
-    "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:251",
+    "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:240",
     "abgeleitet": "écriture du dernier pas"
    },
    "weiter": [
@@ -20172,13 +20172,13 @@
     {
      "geste": "ketten.tuev_erneuern",
      "profil": "einsatzleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
      "beleg": "src/lib/ketten/erneuerung.js:64"
     },
     {
      "geste": "ketten.tuev_einsaetze_sichern",
      "profil": "einsatzleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
      "beleg": "src/lib/ketten/erneuerung.js:57"
     }
    ],
@@ -20249,13 +20249,13 @@
     {
      "geste": "ketten.ersatz_schichten_suchen",
      "profil": "einsatzleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
      "beleg": "src/lib/ketten/erneuerung.js:73"
     },
     {
      "geste": "ketten.ersatz_nachweis_pruefen",
      "profil": "einsatzleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
      "beleg": "src/lib/ketten/erneuerung.js:75"
     }
    ],
@@ -20295,74 +20295,74 @@
     {
      "geste": "ketten.plan_ersetzen",
      "profil": "einsatzleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
      "beleg": "src/lib/ketten/repository.js:342"
     },
     {
      "geste": "ketten.bestaetigung_anfordern",
      "profil": "einsatzleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
      "beleg": "src/lib/ketten/repository.js:391"
     },
     {
      "geste": "ketten.informationen",
      "profil": "einsatzleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
      "beleg": "src/lib/ketten/repository.js:419"
     },
     {
      "geste": "ketten.dokumente_pruefen",
      "profil": "einsatzleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
      "beleg": "src/lib/ketten/repository.js:443"
     },
     {
      "geste": "ketten.unterkunft_fahrt",
      "profil": "einsatzleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
      "beleg": "src/lib/ketten/repository.js:581"
     },
     {
      "geste": "ketten.kundeninformation",
      "profil": "einsatzleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
      "beleg": "src/lib/ketten/repository.js:599"
     },
     {
      "geste": "ketten.vorbereiten",
      "profil": "jedes",
      "ecran": "src/modules/ketten/components/ErsatzVorbereiten.jsx:161",
-     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:267"
+     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:256"
     },
     {
      "geste": "ketten.starten",
      "profil": "jedes",
      "ecran": "src/modules/ketten/components/ErsatzVorbereiten.jsx:307",
-     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:269"
+     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:258"
     },
     {
      "geste": "ketten.freigeben",
      "profil": "jedes",
      "ecran": "src/modules/ketten/components/ErsatzVorbereiten.jsx:246",
-     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:270"
+     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:259"
     },
     {
      "geste": "ketten.schrittAusfuehren",
      "profil": "jedes",
      "ecran": "src/modules/ketten/components/ErsatzVorbereiten.jsx:251",
-     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:271"
+     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:260"
     },
     {
      "geste": "ketten.schrittZurueckziehen",
      "profil": "jedes",
      "ecran": "src/modules/ketten/components/KetteSteuerung.jsx:134",
-     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:273"
+     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:262"
     },
     {
      "geste": "ketten.ersatzAbgelehntWeiter",
      "profil": "jedes",
      "ecran": "src/modules/ketten/components/ErsatzAbgelehnt.jsx:20",
-     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:263"
+     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:252"
     },
     {
      "geste": "ketten.abbrechen",
@@ -20412,49 +20412,49 @@
     {
      "geste": "ketten.baustelle_anlegen",
      "profil": "einsatzleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
      "beleg": "src/lib/ketten/neuerAuftrag.js:56"
     },
     {
      "geste": "ketten.machbarkeit_entscheiden",
      "profil": "einsatzleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
      "beleg": "src/lib/ketten/neuerAuftrag.js:152"
     },
     {
      "geste": "ketten.posten_eroeffnen",
      "profil": "einsatzleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
      "beleg": "src/lib/ketten/neuerAuftrag.js:154"
     },
     {
      "geste": "ketten.material_planen",
      "profil": "einsatzleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
      "beleg": "src/lib/ketten/neuerAuftrag.js:156"
     },
     {
      "geste": "ketten.unterkunft_pruefen",
      "profil": "einsatzleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
      "beleg": "src/lib/ketten/neuerAuftrag.js:158"
     },
     {
      "geste": "ketten.einweisung_vorbereiten",
      "profil": "einsatzleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
      "beleg": "src/lib/ketten/neuerAuftrag.js:160"
     },
     {
      "geste": "ketten.vorbereiten",
      "profil": "jedes",
      "ecran": "src/modules/ketten/components/AufgabenKetteBlock.jsx:106",
-     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:251"
+     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:240"
     }
    ],
    "endSignal": {
     "was": "écriture du dernier pas : Kettenregister; Schritte baustelle_anlegen, machbarkeit_entscheiden, posten_eroeffnen, material_planen, unterkunft_pruefen, einweisung_vorbereiten als Aufgaben (aucun signal de fin)",
-    "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:251",
+    "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:240",
     "abgeleitet": "écriture du dernier pas"
    },
    "weiter": [],
@@ -20863,7 +20863,7 @@
      "geste": "leitstand.vorwarnungMelden",
      "profil": "chefin",
      "ecran": "src/modules/zwillingRegler/leitstand/ProfilZieleVoll.jsx:189",
-     "beleg": "src/modules/zwillingRegler/leitstand/laden.js:204"
+     "beleg": "src/modules/zwillingRegler/leitstand/laden.js:190"
     }
    ],
    "endSignal": {
@@ -20889,20 +20889,20 @@
    "ereignis": {
     "art": "frist",
     "was": "Eine Woche ist abgeschlossen (Montag) — heute nur erkannt, wenn chefin/master den Leitstand öffnet",
-    "beleg": "src/modules/zwillingRegler/leitstand/laden.js:362"
+    "beleg": "src/modules/zwillingRegler/leitstand/laden.js:318"
    },
    "schritte": [
     {
      "geste": "leitstand.vorwocheSichern",
      "profil": "chefin",
      "ecran": "src/modules/zwillingRegler/leitstand/Leitstand.jsx:339",
-     "beleg": "src/modules/zwillingRegler/leitstand/laden.js:296"
+     "beleg": "src/modules/zwillingRegler/leitstand/laden.js:260"
     },
     {
      "geste": "leitstand.prognoseSichern",
      "profil": "chefin",
      "ecran": "src/modules/zwillingRegler/leitstand/Leitstand.jsx:339",
-     "beleg": "src/modules/zwillingRegler/leitstand/laden.js:324"
+     "beleg": "src/modules/zwillingRegler/leitstand/laden.js:288"
     },
     {
      "geste": "leitstand.gesamtSollAusLernen",
@@ -31262,6 +31262,7 @@
     "src/modules/planspiel1215/host/spielNachtrag1222.gen.json",
     "src/modules/planspiel1215/lesen/fiche.gen.json",
     "src/modules/planspiel1215/lesen/innen/zuordnung.gen.json",
+    "src/modules/planspielFassung/direkt/arbeiter/vorrat.gen.js",
     "src/modules/tagesbericht/netzVorschlaege.js",
     "src/modules/tagesbericht/profilVerteilungV2.json",
     "src/modules/zwillingRegler/anker.js",
@@ -32984,6 +32985,7 @@
     "src/modules/planspiel1215/host/spielNachtrag1222.gen.json",
     "src/modules/planspiel1215/lesen/fiche.gen.json",
     "src/modules/planspiel1215/lesen/innen/zuordnung.gen.json",
+    "src/modules/planspielFassung/direkt/arbeiter/vorrat.gen.js",
     "src/modules/tagesbericht/profilVerteilungV2.json",
     "src/modules/tagesbericht/profilVerteilungV3.json",
     "src/modules/tagesbericht/zwillingLernenKomplett.js",
@@ -33225,6 +33227,7 @@
     "src/modules/planspiel1215/host/spielNachtrag1222.gen.json",
     "src/modules/planspiel1215/lesen/fiche.gen.json",
     "src/modules/planspiel1215/lesen/innen/zuordnung.gen.json",
+    "src/modules/planspielFassung/direkt/arbeiter/vorrat.gen.js",
     "src/modules/tagesbericht/netzVorschlaege.js",
     "src/modules/tagesbericht/profilVerteilungV2.json",
     "src/modules/zwillingRegler/anker.js",
@@ -33656,6 +33659,7 @@
     "src/modules/planspiel1215/host/spielNachtrag1222.gen.json",
     "src/modules/planspiel1215/lesen/fiche.gen.json",
     "src/modules/planspiel1215/lesen/innen/zuordnung.gen.json",
+    "src/modules/planspielFassung/direkt/arbeiter/vorrat.gen.js",
     "src/modules/tagesbericht/profilVerteilungV2.json",
     "src/modules/tagesbericht/profilVerteilungV3.json",
     "src/modules/tagesbericht/zwillingLernenKomplett.js",

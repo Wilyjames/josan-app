@@ -4,7 +4,7 @@
 //  Les gardes restent entières : elles comparent le fichier SANS ces ajouts. Aucune ligne ajoutée (sauf ZwillingModulBand.jsx : son enveloppe, 7 lignes, retirée mot pour mot).
 //  Les autres lots du 22.12 posés sur les mêmes fichiers figés sont nommés ici aussi ; dans App.jsx, « Übernehmen » et le Lesejournal ont leur liste dans ohneReiterEmoji (à composer).
 // ============================================================
-import { LAGE_APP_PLATZ, LEITSTAND_PLATZ } from "../smart-lage-1223/_platz.js"; import { LAGE_APP } from "../smart-lage-1223/_komplemente.js";   // S5-LAGE (23.12, josan:zwilling_eins_1223, AUS) : sa propre liste fermée
+import { LAGE_APP_WAHR } from "../smart-lage-1223/_wahr.js"; import { LAGE_APP_PLATZ, LEITSTAND_PLATZ } from "../smart-lage-1223/_platz.js"; import { LAGE_APP } from "../smart-lage-1223/_komplemente.js";   // S5-LAGE (23.12, josan:zwilling_eins_1223, AUS) : sa propre liste fermée
 import { STEUERUNG_APP } from "../zwilling-steuerung-1223/_komplemente.js";   // Z2-STEUERUNG (23.12, zwilling:nach_planspiel_1223, AUS) : sa propre liste fermée
 import { RECHTE_COCKPIT } from "../planspiel-rechte-1223/_komplemente.js";   // RECHTE-1223 (23.12, planspiel:rechte_1223, AUS) : NetzCockpit.jsx, sa propre liste fermée
 import { PLANEN_KOMPLEMENTE_APP } from "../../modules/planenSmart/__tests__/_komplemente.js";   // S6-PLANEN 23.12, mêmes règles
@@ -36,6 +36,7 @@ export const PARCOURS_KOMPLEMENTE = Object.freeze({
     ["frischDann(week,()=>dupAusfuehren(bg),(t)=>toast(tt(t),\"warn\"))", "dupAusfuehren(bg)"],
     ["<WirkungAuswahl week={week} bogen={bg} art=\"ueb\" gesperrt={(d)=>!!monatUrteil(d)}/>", ""],
     ["<WirkungAuswahl week={week} bogen={bg} art=\"dup\" gesperrt={(d)=>!!monatSperrt(d)}/>", ""],
+    ...LAGE_APP_WAHR,
     ...LAGE_APP_PLATZ,
     ...LAGE_APP,
     ...STEUERUNG_APP,
@@ -62,6 +63,10 @@ export const PARCOURS_KOMPLEMENTE = Object.freeze({
     ["<ZeitbefundZumLn weeks={data && data.weeks} ist={props.ist} lnState={props.lnState} wi={wi} setWi={props.setWi} setSeg={setSeg} zumLn={(k) => { setSeg(\"offen\"); if (k) zuSchirm(\"ln\", \"tag:\" + k, { extra: { seg: \"offen\" }, aktuelleView: \"ln\" }); }} />", ""],
   ].map((p) => Object.freeze(p))),
   "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx": Object.freeze([
+    // Z4 23.12 : les Fälle pas encore lus ne se disent plus « keine » / « alle in Ordnung »
+    Object.freeze([`titel={tt(faelle == null ? "Die Fälle sind nicht gelesen — keine Ausnahme wird geschätzt." : "Keine Ausnahme mit Handlung offen")}`, `titel={tt("Keine Ausnahme mit Handlung offen")}`]),
+    Object.freeze([`tt(faelle == null ? "nicht gelesen" : "Alle in Ordnung")`, `tt("Alle in Ordnung")`]),
+    Object.freeze([`{bedRuhig.length && faelle != null ? (`, `{bedRuhig.length ? (`]),
     ...LEITSTAND_PLATZ,
     // LAGE KLAR (23.12, défaut signalé par le Chef, sans clé) : « nicht gemessen » devient la valeur et sa raison ; fiche docs/plan-1217/planspiel-direkt-1223/prets/C2-NICHT-GELESEN.md
     ["(gliedKlar(g, std) || {}).satz || \"Für diesen Schritt gibt es in diesem Zeitraum noch keine Stunden", "\"Dieses Glied wird in diesem Zeitraum nicht gemessen — es zählt weder als Verlust noch als erfüllt"],
@@ -208,7 +213,6 @@ export const ROLLEN16_APP = Object.freeze([
 // À part : un commit d'avant n'en porte qu'une partie. Une paire absente ne retire rien ; trouvée deux fois, elle lève ; un mot hors de la liste reste un écart.
 export const A1_APP = Object.freeze([
   Object.freeze(["{konflikteDerWoche(planKonflikte,week.tag).length>0&&<div data-anker=\"plan-konflikte-tuer\"><PlanKonflikte konflikte={konflikteDerWoche(planKonflikte,week.tag)} woche={week}", "{planKonflikte&&planKonflikte.tag===week.tag&&<div data-anker=\"plan-konflikte-tuer\"><PlanKonflikte konflikte={planKonflikte.liste} woche={week}"]),
-  Object.freeze(["istRechtRefus, planungBackendBereit, wochenLesen, planBasis } from \"../data/repositories/planung.js\"; import { planAbgelehnt } from \"../data/repositories/planung.js\"; import { abgelehntZurueck } from \"../lib/planAbgelehntZurueck.js\"; import { konflikteDerWoche } from \"../lib/planAntwortUebernehmen.js\";", "istRechtRefus, planungBackendBereit, wochenLesen, planBasis } from \"../data/repositories/planung.js\";"]),
   Object.freeze(["aufFehler:(e,k,w)=>{console.warn(\"[plan] Woche nicht gespeichert\",e);const zurueck=planAbgelehnt(e)?abgelehntZurueck({tag:k,abgelehnt:w,gespeichert:planBasis(k),datei:saveT.current,setData}):\"\";if(zurueck)setTimeout(()=>toast(zurueck,\"warn\"),0);", "aufFehler:(e,k)=>{console.warn(\"[plan] Woche nicht gespeichert\",e);"]),
   Object.freeze(["setCc([]);erstNachAntwort(lauf,toast,tt(\"Private Nachricht gesendet\"),\"state:dispomsgs\").then(ok=>{if(!ok)setTxt(x=>x||t);});", "setCc([]);toast&&toast(tt(\"Private Nachricht gesendet\"));"]),
   Object.freeze(["    const lauf=setDispoMsgs(q=>[...(q||[]),{id:uid(),from:account.email,fromName:meName,to:tos", "    setDispoMsgs(q=>[...(q||[]),{id:uid(),from:account.email,fromName:meName,to:tos"]),
@@ -234,7 +238,7 @@ export const A1_APP = Object.freeze([
   Object.freeze(["[lnKey(week.tag,bi,d)]:rec}));return setLnState({...lnState,", "[lnKey(week.tag,bi,d)]:rec}));setLnState({...lnState,"]),
   Object.freeze(["if(add.length){erstNachAntwort(setMsgs(p=>msgsErinnerungErneuern(p||msgs||[],add)),toast,ft3()?`${tt(\"Nachricht gesendet\")}: ${sakName||add.length+\" \"+tt(\"Teammitglieder\")}`:`Nachricht an ${sakName||add.length+\" Teammitglieder\"} gesendet`);}", "if(add.length){setMsgs(p=>msgsErinnerungErneuern(p||msgs||[],add));toast(ft3()?`${tt(\"Nachricht gesendet\")}: ${sakName||add.length+\" \"+tt(\"Teammitglieder\")}`:`Nachricht an ${sakName||add.length+\" Teammitglieder\"} gesendet`);}"]),
   Object.freeze(["    const lauf=setMsgs(p=>msgsErinnerungErneuern(p||msgs||[],add));if(ft3()&&!add.length)toast(tt(\"Kein Mitarbeiter gefunden\"),\"warn\");else erstNachAntwort(lauf,toast,ft3()?`${add.length} ${tt(\"Erinnerung(en) gesendet\")}`:`${add.length} Erinnerung(en) gesendet`);};", "    setMsgs(p=>msgsErinnerungErneuern(p||msgs||[],add));if(ft3()&&!add.length)toast(tt(\"Kein Mitarbeiter gefunden\"),\"warn\");else toast(ft3()?`${add.length} ${tt(\"Erinnerung(en) gesendet\")}`:`${add.length} Erinnerung(en) gesendet`);};"]),
-  Object.freeze([" import { erstNachAntwort } from \"../modules/ln/erstNachAntwort.js\";", ""]),
+  Object.freeze([" import { erstNachAntwort } from \"../modules/ln/erstNachAntwort.js\"; import { planAbgelehnt } from \"../data/repositories/planung.js\"; import { abgelehntZurueck } from \"../lib/planAbgelehntZurueck.js\"; import { konflikteDerWoche } from \"../lib/planAntwortUebernehmen.js\";", ""]),
   Object.freeze(["warnGruende, warnTitel, warnWort, lueckenWort, confTitel } from \"../modules/einsatzsteuerung/karteGruende1223.js\"; import { ", ""]),
   Object.freeze(["import { useVorausNachholen } from \"../modules/zwillingRegler/q2/vorausNachholen1223.js\"; import { prognoseArt } from \"../modules/zwillingRegler/q2/bandPrognose.js\"; ", ""]),
   Object.freeze(["nachGsmrAbgleich, kastenForm as form } from \"../modules/rueckgaengig/gsmrGleich.js\"; import { useBogenEscape } from \"../modules/einsatzsteuerung/bogenEscape1223.js\"; import { ", ""]),
@@ -334,6 +338,10 @@ export const MA_APP = Object.freeze([
 export const LN_APP = Object.freeze([
   Object.freeze([" import { lnSchichtBeendet } from \"../modules/ln/logic.js\";", ""]),
   Object.freeze(["if(!lnSchichtBeendet(D,dayDate(week.monday,d)))continue;", ""]),
+]);
+// Z3 (23.12, c4/h98-nachweis-zeile-1223) : SANS clé, Kraftstoff › Adressen — un plan non lu n'est pas « Noch keine Baustellen » ; banc kraftstoff-plan-1223.
+export const Z3_KRAFT_APP = Object.freeze([
+  Object.freeze(['tt(planWochenFehlen(data.weeks)?keineWocheText():"Noch keine Baustellen — zuerst einen Einsatzplan importieren.")', 'tt("Noch keine Baustellen — zuerst einen Einsatzplan importieren.")']),
 ]);
 // Z4 (23.12, c4/fix-ma-heute-6h-1223) : SANS clé, la carte « Heute » part d'hier 00:00 (la nuit qui court encore) — une Schicht commencée depuis plus de 6 h reste celle d'aujourd'hui ; banc ma-heute-6h-1223.
 export const Z4_HEUTE_APP = Object.freeze([
@@ -532,11 +540,27 @@ export const Z5_NEUER_MA = Object.freeze({
   "src/legacy/App.jsx": Object.freeze([
     // Z5 (23.12, ketten:ersatz_plan_senden_1223, AUS : rien) : de quoi envoyer son plan au remplaçant
     Object.freeze([" senden={nurLesen?null:{wi,hinweise,stammdaten:data.stammdaten,wochen:data.weeks,setMsgs,setWaState,waState,statusMap:best.statusMap,...(mae?{freigabenStand:vw.urlaubFreigabenStand}:{})}}", ""]),
+    // Z5 (23.12, planung:absage_im_plan_1223, AUS : rien) : la case et la question du Wochenplan lisent « Kann nicht »
+    Object.freeze(["bestVon={(bi,d,pi)=>abgesagt.zelle(bi,d,pi)?\"rot\":best.farbeVonId(", "bestVon={(bi,d,pi)=>best.farbeVonId("]),
+    Object.freeze(["ngVon={mae||abgesagt.gibt?(bi,d,pi)=>abgesagt.zelle(bi,d,pi)||mae&&nichtGesendet.get(", "ngVon={mae?(bi,d,pi)=>nichtGesendet.get("]),
+    Object.freeze(["const bstFarbe=abgesagt.zelle(bi,d,pi)?\"rot\":best.farbeVonId(", "const bstFarbe=best.farbeVonId("]),
+    Object.freeze(["bestaetigt:!abgesagt.zelle(bi,d,pi)&&best.farbeVonId(", "bestaetigt:best.farbeVonId("]),
+    Object.freeze(["setQualis,msgs=null,setMsgs,setWaState,waState,", "setQualis,setMsgs,setWaState,waState,"]),
+    Object.freeze(["const abgesagt=useMemo(()=>absagePruefer({msgs,week,statusMap:best.statusMap,maIdVon:(n)=>(maByName(data.stammdaten,n)||{}).id}),[msgs,week,best.statusMap,data.stammdaten]);", ""]),
+    Object.freeze(["entfallen,frage,tt,weiter,abgesagt});const schutzMengeP", "entfallen,frage,tt,weiter});const schutzMengeP"]),
+    Object.freeze(["ziele,frage,tt,weiter,abgesagt});const schutzZusatzP", "ziele,frage,tt,weiter});const schutzZusatzP"]),
+    Object.freeze(["week,ziele,tt,vor,abgesagt});", "week,ziele,tt,vor});"]),
+    Object.freeze(["x.st===\"bestaetigt\"&&!abgesagt({name:clean(altName),maId:altMaId},bi,d,pi))||null:null;", "x.st===\"bestaetigt\")||null:null;"]),
+    Object.freeze(["<KannNichtMarke absage={abgesagt({name:nmC,maId:effektiveZelle(pd).maId},bi,d,pi)}/>", ""]),
+    Object.freeze([" import KannNichtMarke from \"../modules/bestaetigung/components/KannNichtMarke1223.jsx\"; import { absagePruefer } from \"../lib/planung/absageImPlan1223.js\";", ""]),
     Object.freeze(["mappe:maMappe,onDokument:setMaDokId,ist,", "mappe:maMappe,onDokument:setMaDokId,"]),
     Object.freeze(["<button data-anker=\"mitarbeiter-erstlogin\" className=\"fl-cta\" onClick={()=>{const roh=String(nfTel||\"\").trim(),nt=normTel(nfTel);if(roh&&(nt.length<6||nt.length>15))return toast(tt(\"Telefonnummer ungültig — bitte nur Ziffern, z. B. 0171 1234567\"),\"warn\");/* Z5 23.12 : un numéro illisible se dit et reste dans le champ ; il partait vide, sous « Profil eingerichtet ✓ » */save();}}>", "<button data-anker=\"mitarbeiter-erstlogin\" className=\"fl-cta\" onClick={save}>"]),
     Object.freeze(["  return(<div className=\"modal-bg fl-bg\"><style>{\".wtoast{display:none}\"}</style><div className=\"fl-card\">", "  return(<div className=\"modal-bg fl-bg\"><div className=\"fl-card\">"]),
   ]),
   "src/AuthGate.jsx": Object.freeze([
+    // A1 23.12 : l'écran « Keine Verbindung zum Server » dit ce que l'appareil garde encore
+    Object.freeze(["import { geraetHaeltText } from \"./lib/geraetHaelt1223.js\"; ", ""]),
+    Object.freeze(["{geraetHaeltText() && <div role=\"status\" data-testid=\"geraet-haelt\" style={{ color: \"#8A97A6\", maxWidth: 360, fontSize: \"var(--fs-lg)\", lineHeight: 1.55 }}>{geraetHaeltText()}</div>}", ""]),
     // d868b998900 (23.12, clé josan:oeffnung_buendel_1223, éteinte) : la lecture groupée part pendant que l'app se charge
     Object.freeze(["import { oeffnungVorab } from \"./lib/oeffnungVorab.js\"; ", ""]), Object.freeze([" if (erg.zustand === \"ok\") oeffnungVorab(data);", ""]),
     Object.freeze(["ode: anmeldeFehler.code, message: anmeldeFehler.message })); else setPw(\"\");   // Z5 23.12 : le mot de passe ne reste pas derrière la porte — après 25 min sans geste (ou « Abmelden »), un seul appui rouvrait la session", "ode: anmeldeFehler.code, message: anmeldeFehler.message }));"]),
@@ -583,7 +607,7 @@ export function vorParcours(pfad, quelle, { p7 = true, ohnePlanen = false, liste
     if (n !== 1) throw new Error(`NON PROUVÉ : ${pfad} : complément trouvé ${n} fois : ${neu.slice(0, 80)}`);
     s = s.replace(neu, () => alt);
   }
-  for (const [neu, alt] of pfad === "src/legacy/App.jsx" ? [...C2_JAHRESWECHSEL_APP, ...BAUSTELLE_GANZ_APP, ...SPERRE_APP, ...A6_APP, ...A6_ERST, ...A1_APP, ...MA_APP, ...LN_APP, ...Z5_AUS_APP, ...Z5_AUS_ERST, ...Z4_HEUTE_APP, ...Z4_HEUTE_ERST, ...A5_APP, ...A5_ERST, ...A2_APP, ...A3_APP, ...MA3_APP, ...ROLLEN16_APP, ...K11_APP] : []) {
+  for (const [neu, alt] of pfad === "src/legacy/App.jsx" ? [...C2_JAHRESWECHSEL_APP, ...BAUSTELLE_GANZ_APP, ...SPERRE_APP, ...A6_APP, ...A6_ERST, ...A1_APP, ...MA_APP, ...LN_APP, ...Z5_AUS_APP, ...Z5_AUS_ERST, ...Z4_HEUTE_APP, ...Z4_HEUTE_ERST, ...Z3_KRAFT_APP, ...A5_APP, ...A5_ERST, ...A2_APP, ...A3_APP, ...MA3_APP, ...ROLLEN16_APP, ...K11_APP] : []) {
     const n = s.split(neu).length - 1;
     if (n > 1) throw new Error(`NON PROUVÉ : ${pfad} : complément A1 trouvé ${n} fois : ${neu.slice(0, 80)}`);
     if (n === 1) s = s.replace(neu, () => alt);

@@ -196,6 +196,6 @@ describe("« Ist-Zeit eintragen » dans « Alles, was über dich läuft » ouvre
   });
   it("l'ancienne vue passe par cette porte, et seulement pour la personne à l'écran", () => {
     const q = readFileSync(new URL("../../modules/zwillingMa/ZwillingMaAnsicht.jsx", import.meta.url), "utf8");
-    expect(q).toMatch(/z\.schicht && aktiv && person === meId && st \? st\.schicht : null/); expect(q).toMatch(/if \(auf\) nachRueck\(\(\) => auf\(z\.schicht\)\); else geheZu\(z\)/);
+    expect(q).toMatch(/da = z && aktiv && person === meId && st \? st : null/); expect(q).toMatch(/if \(auf\) nachRueck\(auf\); else geheZu\(z\)/);
   });
 });

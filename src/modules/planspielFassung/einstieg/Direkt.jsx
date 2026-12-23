@@ -7,6 +7,7 @@
 import { useEffect, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { useTelefon, MARKE } from "./telefon.js";
+import { stadtZielDa } from "../../planspiel1215/host/plan1222/profile/planZiel.js";
 import { imLeerlauf } from "../../../lib/imLeerlauf.js";
 import { schalterAn } from "../../../data/backendFlag.js";
 
@@ -38,7 +39,7 @@ const REIHE = { marginBottom: "1rem" };
 export default function Direkt({ profil, Host }) {
   const ref = useRef(null), frei = useRef(false);
   // « Frage an Josan » quitte l'écran ; au Retour, l'entrée d'historique du cadre (telefon.js) est là : la ville se rouvre
-  const [offen, setOffen] = useState(() => { try { return !!window.history.state[MARKE]; } catch { return false; } });
+  const [offen, setOffen] = useState(() => { if (stadtZielDa()) return true; try { return !!window.history.state[MARKE]; } catch { return false; } });   // stadtZielDa : « Im Leitwerk zeigen » d'un écran (host/zielMerken.js)
   useEffect(() => {
     const tor = ref.current && ref.current.closest(".ps1215-tor");
     return tor ? reiterNehmen(tor, frei, () => setOffen(true)) : undefined;
