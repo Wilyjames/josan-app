@@ -31,7 +31,9 @@ Aussi : Aufgabe sans date, et « hat noch nicht zugesagt » à écrire. **C2-UEB
 - Autopilote : 0 défaut, 1440 et 390 (K7).
 - **À corriger avant** : « Gefährdet » montre 225 Std. à l'ouverture, puis 157,5 une seconde après (`teile/b2-werte.js`, dernière ligne de `werte()`). K9 prépare un correctif prêt à appliquer, à côté de sa fiche.
 - Lire les données de h95 avec `fix:kette_ln_schirm_1223` allumée, sinon « Nachgewiesen » est faux (K9).
-- Verdicts attendus : départs, lits, trajets (C4-ABNAHME-2) ; chemin de chaque métier (C4-ABNAHME-3) ; montants par profil : réglé pour h95 (K12).
+- **Départs, lits, trajets : BON POUR h95** (C4-ABNAHME-2, bus @ 01a38c9b73a, 1440 et 390, données inventées). Quatre défauts, d'après elle invisibles avec les données d'aujourd'hui : Material non lu dit « erfüllt » ; un article d'un autre chantier ferme le départ ; véhicule in Werkstatt reste vert ; visite réglée à 3 Std. ou plus sans lit laisse partir. K8 prépare un correctif prêt à appliquer.
+- **Attention à la pose : sans la nouvelle forme de `bew`, la visite disparaît de la page sans un mot.** Vérifier que les données de h95 la portent.
+- Verdict attendu : chemin de chaque métier (C4-ABNAHME-3) ; montants par profil : réglé pour h95 (K12).
 
 **À faire chez les autres**
 - **C2-PS-INNEN-W2** : Unterkunft dit « Hier wartet nichts. » chez 7 profils sous « 7 Personen untergebracht » ; Material pareil chez la Verwaltung. **C2-PS-INNEN-W1** : « Nichts zu tun. » sur des choses rouges quand le geste n'est pas permis ; « ohne Begründung » alors que la raison est cachée. **M2** : ajouter "uhr" aux `tabellen` de `bau`, `einzel` et `sakra`. Épreuves : `proben.mjs`, c4/direkt-abnahme3-1223 @ 6e63fac0afd.
@@ -87,7 +89,7 @@ Aussi : Aufgabe sans date, et « hat noch nicht zugesagt » à écrire. **C2-UEB
 | 34 | K5 | Passation en direct | PRÊT, réuni ; chaîne entière dans l’app montée, avec l’hôte ca65e56a12f |
 | 35 | K6 | Propagation en direct | arrêtée ; ligne 35 passée à K5 |
 | 36 | K7 | Autopilote en direct | PRÊT, réuni ; **panne qui passe pour fraîche**, c4/direkt-frisch-1223 |
-| 37 | K8 | Bauer bew | page de 02:50 reçue : ne repose pas ses fichiers ; Bauer `bew` à la nouvelle forme, puis ses 18 épreuves |
+| 37 | K8 | Bauer bew | Bauer `bew` à la nouvelle forme, puis correctif des quatre défauts pour h95 |
 | 38 | K9 | Les chiffres | PRÊT, réuni ; 7 écarts sur 16 : cause et chiffre juste de chacun, d’abord sur la page de h95 |
 | 39 | K10 | Décisions en direct | PRÊT, réuni ; Réserve R1 (verlauf, signale, stunde, dran) |
 | 40 | K11 | Essai du temps réel | **saisie perdue : la correction tient dans l’app montée, derniers essais** ; ligne 40 ensuite |
@@ -95,5 +97,5 @@ Aussi : Aufgabe sans date, et « hat noch nicht zugesagt » à écrire. **C2-UEB
 | 42 | C4-PLAN-SOFORT | Rouges de la réunion | au travail |
 | 43 | C4-PLAN-WIRTSCHAFT | Coûts en direct | PRÊT, réuni ; page qui s’ouvre même si une pièce manque, c4/direkt-start-1223 |
 | 44 | C4-PROGNOSE | Bauer kom, prévisions gardées | PRÊT, réuni ; gardien de la chaîne : 73 modules sur 73 pour la direction ; épreuve des montants, écritures du premier passage |
-| 45 | C4-ABNAHME-2 | Accord ≠ faisabilité | **verdict sur la page de 02:50, pour h95** |
+| 45 | C4-ABNAHME-2 | Accord ≠ faisabilité | **page de 02:50 bonne pour h95** ; contrôle h95 dans l’app montée |
 | 46 | C4-ABNAHME-3 | Le chemin de chaque métier | **chemin de chaque métier sur la page de 02:50, pour h95** |
