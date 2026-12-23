@@ -326,14 +326,14 @@ const kv = {
     //
     //
     //
-    const S = norm(await sGet(MATERIAL_KEY, null));
+    const roh = await sGet(MATERIAL_KEY, null); const S = norm(roh);
     if (!ausstandEintrag(MATERIAL_KEY)) gesendetAufraeumen(S.rueckgaben); const neu = { ...S, rueckgaben: mitGesendeten(S.rueckgaben) };   // K1-MATERIAL-FIX : un état garé ne connaît pas ce que la porte étroite a déjà remis — on l'ajoute, sans rien remplacer
     // 01.10.2026 · DÉCISION 38 — APRÈS l'écriture, jamais avant : chaque fiche
     // consommable reçoit le solde de ses Verbrauch confirmés, pour que les
     // écrans qui n'ont que les `bewegungen` comptent « draußen » comme la
     // porte (`verbrauchsart.js#inventarMitVerbrauch`). Le magasin n'en garde
     // rien.
-    return { ...neu, inventar: inventarMitVerbrauch(mitLeseStand(neu.inventar), neu.verbrauch) };   // PR-verw-c-01 (11.11, fin du fichier) : l'empreinte de lecture `_fp`, jamais persistée
+    return { ...neu, inventar: inventarMitVerbrauch(mitLeseStand(neu.inventar), neu.verbrauch), ohneStand: roh == null };   // A4 (23.12) `ohneStand` : nur der Grundkatalog, kein gespeicherter Stand (fehlt er NACH einem Lesefehler, ist das Lager nicht gelesen) · PR-verw-c-01 (11.11, fin du fichier) : l'empreinte de lecture `_fp`, jamais persistée
   },
 
   /** ============================================================
