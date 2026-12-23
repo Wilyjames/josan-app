@@ -14,9 +14,9 @@ const ablage = (wer) => ({
 });
 const konto = () => { try { return window.storage.kontoId() || ""; } catch { return ""; } };
 export function berechnetPorten(profil) {
-  const wer = `${konto()}|${profil}`;
+  const k = konto(), wer = `${k}|${profil}`;
   return {
-    wer, ablage: ablage(wer),
+    wer, gilt: () => konto() === k, ablage: ablage(wer),
     lauf: (o) => dauerlaufNeu({ ...o, gleichzeitig: 2, ruheMs: 2000, ruheMaxMs: 10000,
       // erst : « bau » lit les 18 maisons dont les cas ont besoin, pas les 34 (teile/bau.js#FRUEH) ; Finanzen et Projekte n'y donnent qu'un lien
       kontext: (alt) => Object.assign(kontextNeu({ sb: supabase, profil, alt }), { erst: true }) }),
