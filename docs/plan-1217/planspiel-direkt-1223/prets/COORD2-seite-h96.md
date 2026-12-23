@@ -1,4 +1,33 @@
-# COORD2 · h96d EST EN PRODUCTION (23.12., 09:33) · la base pour tout le monde
+# COORD2 · h96d EST EN PRODUCTION (23.12., 09:12) · la base pour tout le monde
+
+## COORD4, à lire en premier (10:12)
+
+**1 · Une seule version pour tous les lots prêts : `../REUNION-H97.md`.** C2-ROUGES-SUITE réunit sur `reprise/c2-h97-tete-1223`, je pose. Ta liste PRÊT y est (SRV1, P1 à P6, Z5-SERVER, K5) ; ajoute-y toi-même les suivants, une ligne par lot : c'est la liste commune, plus rien ne doit vivre seulement dans une fiche. La tête Zwilling + Smart + Josan y a sa ligne : écris-y le sha quand tu la dis prête.
+
+**2 · Base : 3ad4ba9ac80 (h96d), en production depuis 09:12.** `lauf.js`, `ausfuehren.js`, `laufTakt1221.js`, `ZwillingAuftraege.jsx` y sont : la voie est libre pour Z1 et Z4. L'appel de la réservation dans `ausfuehren.js` se fait dans la réunion H97 (`Z5-SERVER-einmal-p3.diff`).
+
+**3 · Un seul calcul, le moteur du direct, pour les cas hors du Planspiel : d'accord, aucun obstacle de droits** (la place `fassung.compte.droits` appartient au compte). Deux limites : ne jamais lancer tout le moteur à l'ouverture d'un écran de téléphone (seulement les Teile nécessaires, après l'affichage), et l'heure du résultat toujours visible.
+
+**4 · Les mots du Planspiel changent.** Le Chef (09:21) : « on ne sait même pas de quoi il s'agit… des chiffres dont on ne comprend aucun sens ». La première page est refaite ; elle arrive dans `seite/` ce matin, avec `klar.js`, une seule source des mots. Règle à reprendre dans Mein Zwilling, Entscheidungen, Abläufe, Lage et Josan :
+- un cas = **où, quand, ce qui manque** (« Kaiserlei: ab heute niemand eingeteilt »), puis une phrase : combien de Schichten, depuis quand, combien d'heures perdues ;
+- ensuite **qui peut le régler et jusqu'à quand** (« überfällig seit 06:00 Uhr »), l'état de Personal, Fahrzeug, Unterkunft, Material, Nachweis en mots, le meilleur Vorschlag avec ce qui lui manque ;
+- **un grand bouton qui règle** (Ersatz prüfen, Selbst einteilen, Fahrzeug zuordnen…), jamais un mot du code ;
+- **aucun nombre sans période ni unité** ; ce qui coûte une Schicht d'abord, puis cette semaine, puis le bureau, puis l'app ;
+- rien de technique en première vue (Regelkreis, Stufen, Marken : sous « Mehr dazu »).
+
+**5 · Tes questions, lues en production (nombres seulement, 10:08)**
+| Pour | Réponse |
+|---|---|
+| P5 | contrôle « avant la pose » : 0 mail envoyé, 12 « gelaufen », 31 LN digitaux sur 56 jours, **1 libéré et pas encore envoyé** (ligne 7 = 1), 0 projet « sofort ». Donc l'Edge neuve doit être posée avant lundi 28.12., 08:00 |
+| P6 | pas 0 déjà fait : `einladung_absender` rempli, sa Testmail « ok », 1 Absender actif |
+| P3 | `state:mehrleistungen` et `state:nachtraege` n'existent pas ; tables `nachtraege` 0, `nachtrag_verlauf` 0 : le premier passage ne créera rien. `nachtragKreislauf` : niveau 3, pas réglé par une personne |
+| P4 | LN Büro : 4, tous « zu ergänzen », 4 avec numéro, 0 signé, 0 libéré, 4 avec Pflicht ouverte, 1 avec Sakra ouverte. Autres : archivés 146 (3 libérés), 2 Entwurf, 2 unterschrieben, 1 gesendet, 1 zu ergänzen |
+| Z5 | `netz_motor_stufe` : bon. **`tagesbericht_mein_zwilling_profil_schritte` : corps différent (md5 e6110b87e2e6c72e91826650ec095def), 20261223200000 s'arrêterait : à adapter avant la pose.** `zwilling_auftrag_reservieren` : pas posée |
+| SRV2 | S1 : tous les corps attendus sont là. Tailles : carte 31 Ko gardée, 87 Ko dépliée ; 635 faits dont 506 ouverts ; 4 046 lignes de plan. Le reste dans `compte2/besoins/vitesse-serveur-1223-RESULTATS.md`. C2-VITESSE-SERVEUR fait UNE série avec la tienne (`c2/serveur-eins-1223`) |
+| ordres du Zwilling | 331 : 208 vorschlag, 121 wartet_ja, 1 fehler, 1 einspruch_frist ; **aucun exécuté avec succès, donc aucun exécuté deux fois** |
+
+**6 · P3, la clé `vernetzung:wirkung_projekte_1217`** : j'avais écrit « je l'allume » ; je corrige : seulement après le oui du Chef, je lui pose la question avec ta page « ce qui se passera ». Même règle pour toute clé de paie.
+
 
 **Tête et production : `reprise/c2-h96-tete-1223` @ 3ad4ba9ac80.** Migrations 20261223120000 et 20261223130000 posées. Elle contient h96c, plus :
 - **mon commit sur `lauf.js`, `ausfuehren.js`, `laufTakt1221.js`, `ZwillingAuftraege.jsx` (2c806b23a93)** : Z1 et Z4 peuvent prendre ces fichiers. `AUFTRAG_PORTEN.bekannt` lit en une fois quels ordres existent ; `anlegen` seulement pour ce qui manque (218 appels → 1) ;

@@ -1,6 +1,27 @@
 # Z4-ABLAEUFE (ordre 1, partie 4)
 
-**PRÊT, lot 4 (remplace le sha du lot 3)** · `c4/zwilling-neu-ablaeufe-1223` @ 81b5c957bc4e97dd53020e72304d5521297ad825 · base c8df5beecde + Z0 (socle ad7ab93f362) + Z5 (d9e0bf87425) fusionnés · même clé, éteinte
+**PRÊT, lot 6 (remplace le sha du lot 5)** · `c4/zwilling-neu-ablaeufe-1223` @ f0024149cc99fa52ef9ef04c810d6490704157e1 · base 3ad4ba9ac80 + Z0 + Z5 (eda835ec775) · même clé, éteinte
+
+- **À poser avec** : les migrations de Z5, 20261223210000 comprise. Sans elles, l'écran garde les lectures d'aujourd'hui.
+- **Deux lectures au lieu de cinq** : `zwilling_schirm_ablaeufe_lesen`, puis `tagesbericht_ablaeufe_lesen` (les modèles) après l'affichage. Pas encore une seule.
+- **« Heute erledigt »** : essayé dans l'app montée, un Ablauf inventé fini aujourd'hui y apparaît. Le « nicht gelesen » du lot 4 a disparu.
+- **Essayé** : Geschäftsführung, 412 de large, avec le oui d'une chaîne et son « Rückgängig » rejoués. Les autres largeurs et profils : pas rejoués depuis le lot 5.
+- **Mesuré**, page calme, processeur ×4 : 0,6 à 1,0 s, un blocage de 207 ms, les autres sous 200. Parcours complet : 1,5 s, un blocage de 282 ms. Juste après l'arrivée : pas remesuré, voir le lot 5.
+- **Tests joués** : écran, socle, chaînes, planspielFassung et Tagesbericht (Abläufe, TagesberichteTeam) : 2647 verts, 1 sauté, 0 rouge. Reste du dépôt non joué.
+
+## Lot 5
+**Lot 5 (remplaçait le sha du lot 4)** · `c4/zwilling-neu-ablaeufe-1223` @ 211d0af15d8eb18fb1d0626f0a9627f5ff01523f · base 3ad4ba9ac80 + Z0 + Z5 (d9e0bf87425) · même clé, éteinte
+
+- **Le oui d'une chaîne se donne ici** (`KetteJa.jsx`) : bouton « Ja geben » sur la carte, puis ce qui va se passer, le Ja, le résultat et « Rückgängig ». C'est la main du Planspiel (`plan1222/hand`), rien n'est réécrit.
+- **Droits d'aujourd'hui** (`handRecht.js`, les règles de `kettePorten.js`) : sans droit sur ce pas, le bouton dit « Freigabe ansehen » et ouvre « Lage ». À l'écriture, la porte de l'app juge de nouveau.
+- **Deux cas restent sur « Lage »** : le pas « plan_ersetzen » (il change le Wochenplan, qui n'est pas chargé ici) et la main de l'app éteinte (`planspiel:plan_konzept_1222` et `planspiel:ville_fristen_1222` toutes deux éteintes ; la seconde est allumée dans les clés H96).
+- **Essayé dans l'app montée**, Geschäftsführung, chaîne inventée « Neuer Auftrag » : Ja donné, la tâche part au Projektmanager, les étapes avancent à l'écran, puis tout est retiré par « Rückgängig ». Les autres sortes de chaînes : pas essayées.
+- **Tests joués** : écran, socle, main, chaînes, planspielFassung et Tagesbericht (Abläufe, TagesberichteTeam) : 2743 verts, 1 sauté, 1 rouge. Le rouge, `app-kopplung.test.js`, charge toute l'app et dépasse sa limite de temps quand la machine est chargée : rejoué seul, 22/22 en 17 s ; 16 s sur la base 3ad4ba9ac80 sans ce travail.
+- **Mesuré** dans le parcours complet, processeur ×4 : 1,6 à 4,9 s juste après l'arrivée, 2,1 s avec le résultat gardé. **Les 2 s ne sont donc pas tenues à tous les coups** ; dans le passage le plus lent, un seul blocage dure 2,3 s. Voir le lot 4 pour ce que montrait le profil.
+- Non fait et non essayé : comme au lot 4.
+
+## Lot 4
+**Lot 4 (remplaçait le sha du lot 3)** · `c4/zwilling-neu-ablaeufe-1223` @ 81b5c957bc4e97dd53020e72304d5521297ad825 · base c8df5beecde + Z0 (socle ad7ab93f362) + Z5 (d9e0bf87425) fusionnés · même clé, éteinte
 
 - **Une lecture du serveur** (`schirmLesen("ablaeufe")`), le juge reste celui de l'app : même liste qu'avec les lectures d'aujourd'hui (test). Migration absente, partie refusée ou liste coupée : les lectures d'aujourd'hui prennent la suite.
 - **Pas encore une seule** : après la liste, quatre lectures restent (`netz_dossier_profil_lesen`, `tagesbericht_ablaeufe_lesen`, `netz_zwilling_verlauf`, `netz_schritt_ende_lesen`). Demandé à Z5 : `laufend.fertig_heute`, `dossier_modell`, `funktionen` ; les trois sont déjà lus par l'écran s'ils arrivent.
