@@ -19,7 +19,7 @@ Base : h96l @ a265c4b333c. `menues.js`, `kommRahmen.css`, un outil (`scripts/css
    **Question au Chef** : deux de ses ordres se contredisent. Le 11.11., Team s'ouvre en plein écran, menu caché. Aujourd'hui, deux clics au plus. Proposition : garder le plein écran et mettre ces écrans en petits liens à côté de « Zurück ». Rien n'est changé sans son oui.
 
 **Image** : `buero-dringend-1906-avant-apres.jpg`.
-**Tests** sur ce sha : 235 fichiers, 3176 verts, 0 rouge. Écartés, rouges aussi sur h96l sans mes lots : `audit-schirm-rendu`, `neu-unten-1221`, `app-kopplung`, `mz-1218`, `stufe-v1`. Pas joué dans ma machine : `ln-band-chromium`.
+**Tests** sur ce sha : 235 fichiers, 3176 verts, 0 rouge. Écartés, rouges aussi sur h96l sans mes lots : `audit-schirm-rendu`, `neu-unten-1221`, `app-kopplung`, `mz-1218`, `stufe-v1`. `ln-band-chromium`, joué à part : vert.
 **Pas joué** : la suite entière, Safari, un vrai écran.
 
 ## PRÊT, lot 15 (fenêtres ouvertes, 1906, clair et sombre) : `c4/app-css-buero-1223` @ 680fbca72f0 (contient les lots 1 à 14)
