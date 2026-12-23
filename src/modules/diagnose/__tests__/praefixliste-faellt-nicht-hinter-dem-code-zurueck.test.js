@@ -296,12 +296,11 @@ const DYNAMISCHE_STELLEN = [
   "modules/planspiel1215/host/planspiel.gen.js  BLICK_SPEICHER",
   // 23.12.2026 (h96) : AN_MARKE et ABLAGE sont des constantes de geste/vertrag.js et regeln/vertrag.js (« josan-planspiel-geste », « …-geste-an »,
   //  « josan-planspiel-einstellen-an »), préfixes admis ; valeurs : « 1 », ou les identifiants d'un choix, pris une fois — lu, sain.
-  "modules/planspielFassung/geste/GesteEmpfang.jsx  AN_MARKE",
   "modules/planspielFassung/geste/vertrag.js  ABLAGE",
   // 23.12.2026 (h96f) : `leihen` ne tourne que dans le Worker du Planspiel, dont le « localStorage » est une doublure en mémoire (arbeiter/huelle.js) ; ses `k`
   //  viennent de la liste nommée SPEICHER du même fichier, prêtées par l'hôte. Rien n'est écrit sur l'appareil — lu, sain.
   "modules/planspielFassung/host/leihe.js  k",
-  "modules/planspielFassung/regeln/EinstellenEmpfang.jsx  AN_MARKE",
+  "modules/planspielFassung/rechte/planspielRechte.js  marke",
   "modules/projektierung/faTelefon.js  k",
   // 23.12.2026 (h96h) : `k` est une des deux marques nommées juste au-dessus (DATEI_MARKEN), lues seulement, dans le sessionStorage de cet onglet — lu, sain.
   "modules/pwa/rueckkehr.js  k",
