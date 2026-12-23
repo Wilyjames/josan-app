@@ -263,7 +263,7 @@ export function blattPlan(blatt, messen, optionen = {}) {
       const wort = [`Annäherungsstrecke ${a.meter} m`, `AS ${a.meter} m`, `${a.meter} m`].find((w) => messen(w, 6.5, false) <= platz) || `${a.meter} m`;
       text(wort, (a.x0 + a.x1) / 2, a.y - 3, { size: 6.5, anker: "m", farbe: "blau", max: platz, feld: "annaeherung" });
     }
-    text("Arbeitsstelle", (bild.zone.x0 + bild.zone.x1) / 2, bild.annaeherung[0].y - 3, { size: 6.5, anker: "m", farbe: "rot", max: Math.max(20, Math.abs(bild.zone.x1 - bild.zone.x0) - 4), feld: "arbeitsstelle" });
+    text("Arbeitsstelle", (bild.zone.x0 + bild.zone.x1) / 2, bild.annaeherung[0].y - 3, { size: 6.5, anker: "m", farbe: "rot", max: Math.max(48, Math.abs(bild.zone.x1 - bild.zone.x0) - 4), feld: "arbeitsstelle" });
     linie(bild.achse.x0, bild.achse.y, bild.achse.x1, bild.achse.y, { breite: 0.8 });
     for (const m of bild.marken) {
       linie(m.x, bild.achse.y - 4, m.x, bild.achse.y + 4, { breite: 0.8 });
@@ -285,9 +285,12 @@ export function blattPlan(blatt, messen, optionen = {}) {
       [["links", posten[0], vonName, 1], ["rechts", posten[posten.length - 1], nachName, -1]].forEach(([seite, s, name, innen]) => {
         if (!s) return;
         const punkte = [{ vonNach: name, beginnKm: blatt[seite].beginnKm }, ...fahrwege.filter((p) => p.seite === seite)];
-        // Chaque point a sa colonne : les étiquettes se rangent côte à côte et se resserrent quand il y en a beaucoup.
-        const spalte = Math.min(PERSON_BREITE + 4, (Math.abs(posten[posten.length - 1].x - posten[0].x) / 2 - 16) / Math.max(1, punkte.length - 0.5));
-        const breite = Math.max(20, spalte - 4);
+        // Chaque point a sa colonne, entre le Beginn et le Warngeber de son côté : les étiquettes se rangent côte à
+        // côte et se resserrent quand il y en a beaucoup ; un personnage ne se pose pas sur « WG ».
+        const wg = bild.symbole.filter((q) => q.art === "warngeber")[seite === "links" ? 0 : 1];
+        const platz = Math.abs((wg ? wg.x : (posten[0].x + posten[posten.length - 1].x) / 2) - s.x) - 40;
+        const spalte = Math.max(34, Math.min(PERSON_BREITE + 4, platz / Math.max(1, punkte.length - 1)));
+        const breite = spalte - 4;
         punkte.forEach((p, k) => {
           const x = s.x + innen * (16 + k * spalte);
           const etikett = `${td ? "TD" : "ZFS"}${p.vonNach ? ` ${p.vonNach}` : p.name ? ` ${p.name}` : ""}\nkm ${p.beginnKm == null ? LEER : kmText(p.beginnKm)}`;

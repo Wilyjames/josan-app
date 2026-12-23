@@ -26,12 +26,24 @@ describe("P12 · les étiquettes des points d'enclenchement ne se recouvrent pas
     const punkte = Array.from({ length: n }, (_, i) => ({ seite: "links", fahrweg: `f${i}`, vonNach: `Prellbock Gleis 22G10${i}`, beginnKm: 12.1 + i / 100 }));
     const el = blattPlan({ ...plan.blaetter[0], einschaltArt: art, fahrwegPunkte: punkte }, messen, { nr: 1, von: 1 }).elemente;
     // Chaque ligne d'étiquette : 5,2 points, centrée ; sa boîte est ce que l'encre couvre.
-    const boxen = el.filter((e) => e.t === "text" && e.size === 5.2 && e.anker === "m").map((e) => ({ text: e.text, x: e.x - messen(e.text, 5.2) / 2, w: messen(e.text, 5.2), y: e.y - 4, h: 4 }));
+    const boxen = el.filter((e) => e.t === "text" && e.size <= 5.2 && e.anker === "m").map((e) => ({ text: e.text, x: e.x - messen(e.text, e.size) / 2, w: messen(e.text, e.size), y: e.y - 4, h: 4 }));
     expect(boxen.length).toBeGreaterThanOrEqual((n + 2) * 2);
     const paare = boxen.flatMap((a, i) => boxen.slice(i + 1).filter((b) => ueberlappt(a, b)).map((b) => `${a.text} / ${b.text}`));
     expect(paare).toEqual([]);
+    // Aucun personnage (ni point TD) sur l'étiquette « WG » : 20 points de large.
+    const wg = el.filter((e) => e.t === "text" && e.text === "WG").map((e) => e.x);
+    const figuren = el.filter((e) => (art === "technisch" ? e.t === "rect" && e.fill === "rot" && e.w === 6 : e.t === "bild" && e.art === "zfs")).map((e) => [e.x, e.x + e.w]);
+    expect(figuren).toHaveLength(n + 2);
+    for (const x of wg) for (const [a, b] of figuren) expect(b <= x - 10 || a >= x + 10).toBe(true);
     for (let i = 0; i < n; i++) expect(boxen.map((b) => b.text).join(" ")).toContain(`22G10${i}`);
   });
+});
+
+it("zone courte : le mot « Arbeitsstelle » reste entier", () => {
+  const { plan } = fall("atws-handschalter", { mod: (m) => { m.gleise.forEach((g) => { g.kmVon = 12.4; g.kmBis = 12.42; }); m.abschnitte1[0].kmVon = 12.4; m.abschnitte1[0].kmBis = 12.42; } });
+  const r = blattPlan(plan.blaetter[0], messen, { nr: 1, von: 1 });
+  expect(r.elemente.filter((e) => e.t === "text" && e.farbe === "rot").map((e) => e.text)).toContain("Arbeitsstelle");
+  expect(r.ueberlaeufe.filter((u) => u.feld === "arbeitsstelle")).toEqual([]);
 });
 
 describe("P15 · le Deckblatt garde toutes ses lignes", () => {

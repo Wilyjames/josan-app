@@ -706,7 +706,7 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
     aktiv: bereichAktiv, da, onWahl: (x) => { if (x === "liste") zurListe(); else setReiter(x); },
     zentrale: { id: "projekt", linie: "doc", titel: "Projektierung", satz: dossier ? `${istBeispiel(dossier) ? `${tt("Beispiel")} · ` : ""}${dossier.nummer} · ${tt(standWort(ausgabe))} · ${tt("Version")} ${dossier.version}` : tt("Aus dem Sicherungsplan werden Annäherungsstrecken, Projektierungsblätter, Stücklisten und Pläne berechnet. Die PDF-Datei wird nur in diesem Browser gelesen und nie gespeichert, das Dossier schon.") } } : null);
   return (
-    <div className="pj" data-anker="projektierung" data-zustand={dossier ? "dossier" : "liste"}>{dossier && (aktiv === "uebersicht" || aktiv === "personal") && <ProjektierungZwillingPanel bedarf={bedarf} schichten={schichten} titel={(dossier.modell && dossier.modell.kopf && (dossier.modell.kopf.baustelle || dossier.modell.kopf.titel)) || ""} />}
+    <div className="pj" data-anker="projektierung" data-zustand={dossier ? "dossier" : "liste"}>
       {bandAn ? null : <ModulKopf anker="projektierung" ueber={tt("Sicherungsplanung")} titel="Projektierung"
         satz={dossier ? `${istBeispiel(dossier) ? `${tt("Beispiel")} · ` : ""}${dossier.nummer} · ${tt(standWort(ausgabe))} · ${tt("Version")} ${dossier.version}`
           : tt("Aus dem Sicherungsplan werden Annäherungsstrecken, Projektierungsblätter, Stücklisten und Pläne berechnet. Die PDF-Datei wird nur in diesem Browser gelesen und nie gespeichert, das Dossier schon.")}
@@ -900,6 +900,8 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
         blaetter={plan.blaetter} zeichnungen={zeichnungen} onZeichnungen={(z) => { const r = zeichnungenSetzen(dossierJetzt.current, { zeichnungen: z, akteur, zeit: jetzt() }); if (r.fehler) { if (toast) toast(tt(DOSSIER_FEHLER_SATZ[r.fehler] || REFUS_SATZ[r.fehler] || hinweisText(r.fehler))); } else setDossier(r.dossier); }} nurLesen={gesperrt} />}
 
       {modus === "lf" && (lfAn ? <LfAbschnitt1Frei toast={toast} firma={firma} akteurName={akteur ? akteur.name : undefined} /> : <LfBereich toast={toast} firma={firma} />)}
+      {/* Après le résultat : au téléphone, ce panneau tenait tout le premier écran. */}
+      {dossier && (aktiv === "uebersicht" || aktiv === "personal") && <ProjektierungZwillingPanel bedarf={bedarf} schichten={schichten} titel={(dossier.modell && dossier.modell.kopf && (dossier.modell.kopf.baustelle || dossier.modell.kopf.titel)) || ""} />}
     </div>
   );
 }

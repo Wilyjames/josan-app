@@ -181,6 +181,8 @@ describe("lot 6 · ce que l'écran dit dès l'ouverture", () => {
   it("M2 : le Zwilling parle sous Ergebnis et Personal, pas au-dessus du contrôle ni des fonctions", async () => {
     await anlegen("s21"); letzteProjektierung.merken("s21"); const e = el({ akteur: A.name }); let b = await malen(e);
     expect(an(b, "zwilling-stub")).toHaveLength(1);
+    const folge = finden(b, "data-anker", () => true).map((n) => n.props["data-anker"]);
+    expect(folge.indexOf("zwilling-stub")).toBeGreaterThan(folge.indexOf("projektierung-kopf"));   // le résultat d'abord
     b = await reiter(e, b, "Prüfen und freigeben"); expect(an(b, "zwilling-stub")).toHaveLength(0);
     b = await reiter(e, b, "Alle Funktionen"); expect(an(b, "zwilling-stub")).toHaveLength(0);
     b = await reiter(e, b, "Personal und Material"); expect(an(b, "zwilling-stub")).toHaveLength(1);
@@ -191,7 +193,7 @@ describe("lot 6 · ce que l'écran dit dès l'ouverture", () => {
   });
   it("M1 : dans la liste, le numéro ouvre le dossier", async () => {
     await anlegen("s23"); letzteProjektierung.merken(null); const e = el({ akteur: A.name }); let b = await malen(e);
-    an(b, "projektierung-liste-nummer-s23")[0].props.onClick({}); b = await malen(e); b = await malen(e);
+    an(b, "projektierung-liste-nummer-s23")[0].props.onClick({}); await malen(e); b = await malen(e);
     expect(an(b, "projektierung-dossier-kopf").length + an(b, "projektierung-kopf").length).toBeGreaterThan(0);
   });
 });
