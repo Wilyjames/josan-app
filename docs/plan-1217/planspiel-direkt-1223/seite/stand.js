@@ -38,13 +38,13 @@ const PROT = {
 const R = (() => {
   const cache = new Map(), wartet = new Map(), fort = new Map(), hoerer = [], VOR = (typeof ZUSATZ !== 'undefined' && ZUSATZ.vorab) || {};
   const DAT = { kern: ZUSATZ.kern, ma: MA.map(m => m.n), bs: BS.map(b => b.n) }; let W = null, raf = 0, vorn = 0;
-  RECHNER.los(DAT);
+  const OW = ZUSATZ.kern.ohne ? { gelesen: false, grund: 'Der Wochenplan für den Rechenkern ist nicht gelesen.', opt: [], schichten: [], ng: ['Wochenplan'] } : null; if (!OW) RECHNER.los(DAT);
   const zeige = () => { if (raf) return; raf = requestAnimationFrame(() => { raf = 0; hoerer.forEach(f => f()); }); };
   const da = d => { if (d.bereit) return; if (d.fort) { fort.set(d.k, d.fort); return zeige(); } if (!wartet.has(d.k)) return; wartet.delete(d.k); fort.delete(d.k); if (!d.weg) cache.set(d.k, d.r); zeige(); };
   const vornRechnen = k => { vorn++; setTimeout(() => { const q = wartet.get(k); vorn--; if (q) da({ k, r: (() => { try { return RECHNER.frage(q.f, q.an, (a, b) => fort.set(k, [a, b])); } catch (x) { return { gelesen: false, grund: 'Die Rechnung ist abgebrochen: ' + String((x && x.message) || x).slice(0, 160) }; } })() }); }, 30); };
   const schicke = k => { const q = wartet.get(k); if (W) W.postMessage({ k, f: q.f, an: q.an, nr: AN.nr, halten: q.halten }); else vornRechnen(k); };
-  try { W = new Worker(URL.createObjectURL(new Blob([document.getElementById('kq').textContent], { type: 'text/javascript' }))); W.onmessage = e => da(e.data); W.onerror = e => { if (e && e.preventDefault) e.preventDefault(); W = null; [...wartet.keys()].forEach(vornRechnen); }; W.postMessage({ los: DAT }); } catch (x) { W = null; }
-  function hole(f, an, halten) { an = an || AN.s(); const k = RECHNER.schluessel(f, an); if (cache.has(k)) return cache.get(k); if (k in VOR) { cache.set(k, VOR[k]); return VOR[k]; } if (!wartet.has(k)) { wartet.set(k, { f, an, halten: halten ? 1 : 0 }); schicke(k); } return null; }
+  if (!OW) try { W = new Worker(URL.createObjectURL(new Blob([document.getElementById('kq').textContent], { type: 'text/javascript' }))); W.onmessage = e => da(e.data); W.onerror = e => { if (e && e.preventDefault) e.preventDefault(); W = null; [...wartet.keys()].forEach(vornRechnen); }; W.postMessage({ los: DAT }); } catch (x) { W = null; }
+  function hole(f, an, halten) { if (OW) return OW; an = an || AN.s(); const k = RECHNER.schluessel(f, an); if (cache.has(k)) return cache.get(k); if (k in VOR) { cache.set(k, VOR[k]); return VOR[k]; } if (!wartet.has(k)) { wartet.set(k, { f, an, halten: halten ? 1 : 0 }); schicke(k); } return null; }
   return {
     hole, hoerer, AN0: RECHNER.AN0,
     fall: id => hole({ art: 'fall', id }), woche: () => hole({ art: 'woche' }), einzeln: () => hole({ art: 'einzeln' }), gegen: id => hole({ art: 'gegen', id }), ziel: zid => hole({ art: 'ziel', zid: zid || 'woche' }), halt: () => hole({ art: 'halt' }), punkt: (wie, i) => hole({ art: 'punkt', wie, i }),

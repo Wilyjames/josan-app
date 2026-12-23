@@ -1,7 +1,7 @@
 /* ---------- Karte ---------- */
 const UNTEN = new Set(['g1', 'g2', 'g3', 'g4', 'g5', 'g6', 'g7', 'prof.einsatzleiter', 'prof.lnb', 'rk.stoerung', 'bs']);
 const RANG = ['zw.tuerme', 'prof.einsatzleiter', 'bs', 'prof.fuhrpark', 'prof.unterkunft', 'prof.material', 'prof.lnb', 'prof.mitarbeiter', 'g1', 'g2', 'g3', 'g4', 'g5', 'g6', 'g7', 'prof.chefin', 'prof.projektmanager', 'prof.statistiker', 'prof.fahrgemeinschaft', 'prof.qm', 'prof.verwaltung', 'prof.kraftstoff', 'prof.teamleiter', 'ort.kanal', 'prof.sakra', 'prof.master', 'rk.stoerung', 'org.voraus', 'org.sim', 'org.vorschlag', 'org.sinne', 'org.haende', 'org.stimme', 'org.gedaechtnis', 'prof.lohn', 'netz', 'kat', 'ort.fenster', 'ort.zeit', 'ort.umsetzung'];
-const DEIN = () => oid(S.profil), kett = k => ({ n: +(k || '0')[0], a: (k || '')[1] || '' }), AKTIV = BS.map((b, i) => i).filter(i => BS[i].j), durch = i => i === 2 && (S.live || S.modus === 1) ? zugesagt(S.live ? S.live.i : S.vf) : DATEN.bahn[i][2].length, GES = 121;
+const DEIN = () => oid(S.profil), kett = k => ({ n: +(k || '0')[0], a: (k || '')[1] || '' }), AKTIV = BS.map((b, i) => i).filter(i => BS[i].j), durch = i => i === 2 && (S.live || S.modus === 1) ? zugesagt(S.live ? S.live.i : S.vf) : DATEN.bahn[i][2].length, GES = DATEN.bahn[0].reduce((n, l) => n + l.length, 0); /* alle Schichten der Woche: an jedem Bahnhof liegen dieselben */
 const zahlHaus = {}; for (const h in HAUS) if (HAUSVON[HAUS[h].o] && !/^(bs|ma|g\d|bed|mod)/.test(h)) zahlHaus[HAUS[h].o] = Math.max(zahlHaus[HAUS[h].o] || 0, h === 'finanzen' && HAUS[h].o === 'prof.chefin' ? 0 : HAUS[h].r.reduce((a, r) => a + r[3].filter(d => OBJ[d].z === 'x').length, 0));
 /* BEW: was meine Dateien erst ganz am Ende anmelden können (ACT, LEGX und PRUEF entstehen in späteren Dateien). teile/d4-eingabe.js ruft sie. */
 const BEW = [];
@@ -86,7 +86,7 @@ function schilder(w, h, kl) {
     const o = O[k], X0 = S.ox + o.x * S.scale, Y0 = S.oy + o.y * S.scale; if (X0 < -40 || X0 > w + 40 || Y0 < -80 || Y0 > h + 80) continue; if (n > (kl ? 60 : 130)) break;
     const st = /^g\d$/.test(k), bed = k.startsWith('bed.'), mod = o.art === 'modul', ma = o.art === 'person', bau = o.art === 'baustelle', hot = k === fokus || k === zi, nr = st ? +k[1] : 0; if (!S.eb.alle && !hot && !st && RANG.indexOf(k) > 14) continue; if (st && !S.eb.kette) continue; if (k === 'bs' && (weit > .82 || zi.startsWith('bs.') || fokus.startsWith('bs.'))) continue;
     let c = hot ? (k === fokus ? Z.c : C.gelb) : o.f, zus = ''; const dran = k === org; if (dran && !hot) c = MODI[S.modus][2];
-    if (st) { const d = durch(nr - 1), a = d / GES; zus = d + '/' + GES; c = a > .94 ? C.mint : a > 0 ? C.gelb : '#8fa9bb'; if (nr === z.n && z.a === '!') c = C.rot; }
+    if (st) { const d = durch(nr - 1), a = d == null || !GES ? 0 : d / GES; zus = d == null ? 'nicht gelesen' : d + '/' + GES; c = a > .94 ? C.mint : a > 0 ? C.gelb : '#8fa9bb'; if (nr === z.n && z.a === '!') c = C.rot; }
     if (bed) { const v = Z.b[k.slice(4)], r = DATEN.bruecke[k.slice(4)].r; c = v ? TC[v] : r[1].length ? C.gelb : r[2].length ? C.mint : C.soft; if (r[1].length) zus = r[1].length + ''; }
     if (bau) { c = hot ? c : BS[+k.slice(3)].j ? TC[BS[+k.slice(3)].z] : C.soft; } if (k === 'bs') zus = AKTIV.length + '/' + BS.length;
     if (!st && !bed && !mod && !ma && !bau && zahlHaus[k] && k !== 'zw.tuerme' && k !== 'bs') zus = zahlHaus[k] + '';

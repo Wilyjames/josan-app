@@ -1,6 +1,6 @@
 const FALLE = id => FALL.find(f => f.id === id);
 function faelle() { const p = S.profil; if (p === 'lo') return []; const l = p === 'gf' ? FALL.filter(f => f.id !== 'lohn-aussen') : FALL.filter(f => f.id !== 'lohn-aussen' && f.p.split(' ').includes(p)), e = (PROFIL.find(x => x[0] === p) || [])[2]; return [...l].sort((a, b) => (b.id === e) - (a.id === e) || (b.werc === p) - (a.werc === p)); }
-const F = () => FALLE(S.fall), stufe = () => Math.max(0, Math.min(F().s.length - 1, Math.floor(S.t / DAU))), schritt = () => F().s[stufe()], hatFall = () => faelle().length > 0;
+const F = () => FALLE(S.fall) || LEERFALL, stufe = () => Math.max(0, Math.min(F().s.length - 1, Math.floor(S.t / DAU))), schritt = () => F().s[stufe()], hatFall = () => faelle().length > 0;
 const wegVon = w => { const [von, nach, fig, f, a] = w; return { von, nach, r: Wege.route(ort(von), ort(nach)), fig, c: C[f] || C.lila, a: a || 'm' }; };
 const ereignis = i => { const e = FAKT[i], n = HORT(e.nach), v = HORT(e.von), b = e.b >= 0 ? 'bs.' + e.b : '', w = []; if (v !== n) w.push([v, n, e.fig, e.c, 'm']); if (b) w.push([n, b, e.fig, e.c, 'm']); return { o: n, c: C[e.c], w: w.map(wegVon), b: {}, ziel: b, plus: n, k: /bestaetigt|abgelehnt/.test(e.a) ? '3' : /^plan|schicht_|aenderung/.test(e.a) ? '2' : /ist_|praesenz|checkin/.test(e.a) ? '4' : '0' }; };
 function szene() {

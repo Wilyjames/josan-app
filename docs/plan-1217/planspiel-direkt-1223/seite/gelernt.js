@@ -20,7 +20,7 @@ const GED = (() => {
   const fallNr = v => v == null ? null : v, nehmen = () => { try { return NEHMEN; } catch (x) { return null; } };   // nehmen.js wird nach diesem Modul geladen
   const fallVon = id => FALL.find(f => f.id === id), ger = id => { try { return GERECHNET(id); } catch (x) { return false; } };
   const persVon = o => { if (!o) return []; const a = o.x && o.x.p ? o.x.p : []; return a.length ? a : (o.p || []).map(n => NI.get(n)).filter(i => i != null); };
-  const mk = (d, t, i, e = '') => `<button class="mini" data-do="${d}" ${e}>${ico(i)}${t}</button>`, kz = (z, t, c) => `<div class="kz" style="--t:${c}"><b>${z}</b><small>${t}</small></div>`, zl = (t, h) => h ? `<div class="ged-z"><small>${t}</small><span>${h}</span></div>` : '';
+  const mk = (d, t, i, e = '') => `<button class="mini" data-do="${d}" ${e}>${ico(i)}${t}</button>`, kz = (z, t, c) => `<div class="kz" style="--t:${c}"><b>${z ?? 'nicht gelesen'}</b><small>${t}</small></div>`, zl = (t, h) => h ? `<div class="ged-z"><small>${t}</small><span>${h}</span></div>` : '';
 
   /* ----- das Protokoll lesen: Wahl, Antwort, Ausführung. Wer geantwortet hat, steht im geteilten Stand (AN.genommen), nicht im Text. ----- */
   const istWahl = e => e.art === 'gewaehlt' || (e.art === 'vorschlag' && /^Gewählt/.test(e.titel || '')), istZu = e => e.art === 'zusage' || e.art === 'antwort', istAb = e => e.art === 'absage', istAntwort = e => istZu(e) || istAb(e), istAus = e => e.art === 'ausgefuehrt' || e.art === 'ausfuehrung';
@@ -210,7 +210,7 @@ const GED = (() => {
     return kopfT + band('neu') + teil(`<div class="kz4">${kz(l0.vo, 'Vorschläge', C.blau)}${kz(l0.en, 'entschieden', C.soft)}${kz(l0.au, 'selbst ausgeführt', C.soft)}${kz(l0.ge[0], 'Störungen gelöst', C.mint)}</div><p>${l0.et}</p>`, 'eng')
       + tWirkung()
       + teil('<h3>Lehren aus den echten Antworten</h3>' + lehren().map(t => `<div class="log oz" style="--t:${C.blau}"><i class="pkt" style="color:${C.blau}"></i><span>${t}</span></div>`).join(''), 'eng')
-      + teil(`<h3>Was gelöst wurde, im Mittel nach ${l0.ge[1]} Tagen</h3>` + l0.ge[2].map(([n, z]) => `<div class="balken" style="--p:${Math.round(z / l0.ge[2][0][1] * 100)}%;--t:${C.mint}"><span>${n}</span><i></i><span>${z}</span></div>`).join(''), 'eng')
+      + teil(`<h3>${l0.ge[1] == null ? 'Was gelöst wurde: nicht gelesen' : 'Was gelöst wurde, im Mittel nach ' + l0.ge[1] + ' Tagen'}</h3>` + l0.ge[2].map(([n, z]) => `<div class="balken" style="--p:${Math.round(z / l0.ge[2][0][1] * 100)}%;--t:${C.mint}"><span>${n}</span><i></i><span>${z}</span></div>`).join(''), 'eng')
       + teil('<h3>So lernt der Zwilling, Stufe für Stufe</h3>' + l0.st.map(q => `<div class="log" style="--t:${C.blau}"><time>${q[0]}</time><i class="pkt" style="color:${C.blau}"></i><span><b>${q[1]}</b><br><small>${q[2]}</small></span></div>`).join(''), 'eng fuell') + `<div class="tun"><div class="paar">${kn('sim2gv', 'Zur Simulation', 'sim', 'neben')}${zurueck}</div></div>`;
   }
   /* Was diese Probe und die echten Antworten an den Empfehlungen ändern: Weg des Ausgangsplans, Weg von jetzt, Grund */
@@ -235,7 +235,7 @@ const GED = (() => {
       + (!ge.length && !rech ? `<p class="kleinp">${AN.zahl() ? 'Mit den Annahmen dieser Probe bleibt jede Empfehlung, wie sie war.' : 'Im Moment ändert die Erfahrung keine Empfehlung: In dieser Probe hat noch niemand abgesagt, und in den gerechneten Wegen hat keine Person Abzug.'} So probierst du es: in der Simulation einen Weg übernehmen und die Anfrage mit „Absage (Probe)“ beantworten.</p>` : '')
       + (hin.length ? '<h3 class="grp">Hinweis der Erfahrung</h3>' + hin.map(q => `<div class="wahl ged-e"><div class="split"><b>${fallVon(q.fall).n}</b>${chip('Hinweis', C.lila)}</div>${zl('Empfohlen', wegT(q.liste[q.mit]))}${zl('Ohne Abzug', wegT(q.liste[q.tipp]))}${zl('Grund', pkt(q.grund))}<div class="ap-kz">${mk('gedFall:' + q.fall, 'Fall ansehen', 'sim')}</div></div>`).join('') : ''), 'eng ged-w');
   }
-  const lehren = () => [
+  const lehren = () => !G.versand || !G.tag || !G.nacht ? ['Die Antworten auf Schichten sind nicht gelesen.'] : [
     `${de(G.ab)} von ${de(G.n)} Antworten waren Absagen (${komma(G.ab / G.n * 100)} %), ${G.un} waren unsicher.`,
     `Nach dem Versand des Plans kommt die Antwort in der Mitte nach ${pkt(dauer(G.med))} ${de(G.sp)} von ${de(G.mv)} gemessenen Antworten kamen später als 24 Std.`,
     `${G.bliebOffen} abgelehnte Plätze blieben ohne Zusage, ${G.dannBesetzt} wurden danach besetzt.`,
@@ -244,7 +244,7 @@ const GED = (() => {
     G.tag[1] / G.tag[0] >= G.nacht[1] / G.nacht[0] ? `Tagschichten werden öfter abgelehnt als Nachtschichten: ${G.tag[1]} von ${de(G.tag[0])} gegen ${G.nacht[1]} von ${de(G.nacht[0])}.` : `Nachtschichten werden öfter abgelehnt als Tagschichten: ${G.nacht[1]} von ${de(G.nacht[0])} gegen ${G.tag[1]} von ${de(G.tag[0])}.`];
   const CHIPE = r => r.gesperrt ? ['gesperrt', C.rot] : r.zurueck || r.weg ? ['zurückgenommen', C.gelb] : r.g ? (r.g.verfallen ? ['verfallen', C.rot] : r.g.per.some(q => q.stand === 'wartet') ? ['wartet auf Antwort', C.gelb] : r.g.per.some(q => q.stand === 'nein') ? ['zum Teil zugesagt', C.gelb] : ['zugesagt', C.mint]) : r.wahl ? (r.absagen ? ['abgesagt', C.rot] : r.stufen.length ? ['ausgeführt', C.mint] : r.zusagen ? ['zugesagt', C.mint] : ['gewählt', C.lila]) : ['Autopilot', C.lila];
   function tEntsch(l0) {
-    const l = entscheidungen(), U = Z.ent.unterkunft, RG = Z.auto.regler, A = Z.auto.auftraege, N = nehmen(), pu = e => uhr(e) + ' Uhr' + (e.daten && e.daten.uhr ? ' (Probe-Uhr ' + e.daten.uhr + ')' : ''), gross = t => t ? t[0].toUpperCase() + t.slice(1) : '';
+    const l = entscheidungen(), U = (Z.ent || {}).unterkunft, RG = (Z.auto || {}).regler, A = (Z.auto || {}).auftraege, N = nehmen(), pu = e => uhr(e) + ' Uhr' + (e.daten && e.daten.uhr ? ' (Probe-Uhr ' + e.daten.uhr + ')' : ''), gross = t => t ? t[0].toUpperCase() + t.slice(1) : '';
     const karte = r => { const s = CHIPE(r), w = r.wahl, b = r.bei || {}, lebt = !!(r.g && AN.genommen.includes(r.g)), m = lebt && N ? N.minuten(r.g) : null;
       return `<div class="wahl ged-e"><div class="split"><b>${r.titel}</b>${chip(s[0], s[1])}</div>`
         + (r.versuch > 1 ? `<p class="kleinp" style="color:${C.gelb}">${r.versuch}. Versuch für diesen Fall in dieser Probe.</p>` : '')
@@ -260,13 +260,14 @@ const GED = (() => {
         + zl('Lehre', r.lehre.join('<br>'))
         + `<div class="ap-kz">${r.fall != null ? mk('gedFall:' + r.fall, 'Fall ansehen', 'sim') : ''}${lebt ? mk('nehmenZeig:' + AN.genommen.indexOf(r.g), 'Stand ansehen', 'next') : ''}${r.pers.slice(0, 2).map(i => mk('ged:' + i, 'Erfahrung: ' + name(i), 'memo')).join('')}</div></div>`; };
     return teil('<h3>In dieser Probe</h3>' + (l.length ? l.map(karte).join('') : `<p>Noch nichts entschieden. Übernimm in der Simulation einen Weg: Hier steht dann, was gewählt wurde, warum, welche Wege es sonst gab, was geprüft und angefragt wurde, was geantwortet wurde, was herauskam und was daraus gelernt ist.</p>`) + `<p class="kleinp">${PROT.l.length} ${PROT.l.length === 1 ? 'Eintrag' : 'Einträge'} im Protokoll dieser Probe. ${ENTW}</p><div style="margin-top:8px">${kn('protokoll', 'Ganzes Protokoll der Probe', 'memo', 'neben')}</div>`, 'eng ged-ent')
-      + teil('<h3>Echte Entscheidungen der Kopie</h3>'
+      + (!U || !RG || !A ? teil('<h3>Echte Entscheidungen</h3><p>Nicht gelesen.</p>', 'eng fuell') : teil('<h3>Echte Entscheidungen der Kopie</h3>'
         + `<div class="wahl ged-e"><div class="split"><b>Unterkunft: Bedarf bestätigt</b><strong>${U.n}</strong></div><p>${U.von} bis ${U.bis}. <span style="color:${C.gelb}">${U.zurueck} wieder zurückgenommen.</span></p>${U.bs.slice(0, 4).map(q => `<div class="balken hoch" style="--p:${Math.round(q[1] / U.bs[0][1] * 100)}%;--t:${C.blau}"><span>${bsName(q[0])}${q[2] ? `<small class="ged-k">${q[2]} zurückgenommen</small>` : ''}</span><i></i><span>${q[1]}</span></div>`).join('')}<p class="kleinp">Vorhersage zu diesen Entscheidungen: nicht gelesen (keine gespeichert). Der Grund einer Rücknahme wird nicht gelesen.</p></div>`
         + `<div class="wahl ged-e"><div class="split"><b>Stufen des Zwillings geändert</b><strong>${RG.n}</strong></div><p>Am ${RG.tag}: ${RG.wechsel.map(q => `${q[2]} von Stufe ${q[0]} auf ${q[1]}`).join(', ')}.</p><p class="kleinp">Alle über die Voreinstellung vom 19.12.2026.</p></div>`
         + `<div class="wahl ged-e"><div class="split"><b>Vorschläge des Zwillings</b><strong>${A.n}</strong></div><p>${A.entschieden} entschieden, ${A.ausgefuehrt} ausgeführt, ${A.rueck} zurückgenommen. Ein Ergebnis ist bei ${A.ergebnis} eingetragen.</p></div>`
-        + `<p>${l0.et}</p><p class="kleinp">Leer in der Kopie: Entscheidungen des Zwillings, Entscheidungen zu Leistungsnachweisen, Entscheidungen der Statistik, Spur des Planungs-Autopiloten.</p>`, 'eng fuell');
+        + `<p>${l0.et}</p><p class="kleinp">Leer in der Kopie: Entscheidungen des Zwillings, Entscheidungen zu Leistungsnachweisen, Entscheidungen der Statistik, Spur des Planungs-Autopiloten.</p>`, 'eng fuell'));
   }
   function tAntw() {
+    if (!G.wochen) return teil('<h3>Antworten auf Schichten</h3><p>Nicht gelesen.</p>', 'eng');
     const mx = Math.max(1, ...G.wochen.map(q => q[2])), auff = kennt().map(i => [i, erfahrung(i)]).filter(q => q[1] && q[1].abzug > 0).sort((a, b) => b[1].abzug - a[1].abzug || b[1].ab - a[1].ab);
     return teil(`<div class="kz4">${kz(de(G.n), 'Antworten auf Schichten', C.blau)}${kz(de(G.zu), 'zugesagt', C.mint)}${kz(G.ab, 'abgelehnt', C.rot)}${kz(G.un, 'unsicher', C.gelb)}</div><p>Von ${G.personen} Personen, ${G.von} bis ${G.bis}. ${de(G.app)} kamen aus der App, ${G.whatsapp} hat das Büro über WhatsApp eingetragen.</p>`
       + `<h3 style="margin-top:14px">Wie schnell kommt die Antwort?</h3><div class="gross" style="color:${C.gelb}">${dauer(G.med)}</div><p>in der Mitte, nach dem Versand des Plans. Gemessen bei ${de(G.mv)} Antworten, ${G.sp} davon später als 24 Std.</p><p class="kleinp">${de(G.n - G.mv)} Antworten kamen schon vor dem Versand oder ohne Versand: Dort ist die Antwortzeit nicht gelesen. ${G.versand.ohneAntwort}-mal ging ein Wochenplan hinaus und es kam keine Antwort.</p>`, 'eng')
