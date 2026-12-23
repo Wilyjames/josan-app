@@ -335,7 +335,7 @@ export function nachweisDerSchicht(e, lnState) {
 
 /** Un jour ISO, quelle que soit la forme reçue ; `""` quand rien ne se lit —
  *  jamais la date du jour en repli, qui ferait passer un inconnu pour un fait. */
-function isoOderLeer(x) {
+export function isoOderLeer(x) {
   if (!x) return "";
   if (typeof x === "string" && /^\d{4}-\d{2}-\d{2}$/.test(x)) return x;
   const d = new Date(x);
@@ -346,7 +346,7 @@ function isoOderLeer(x) {
  *  l'INDEX du jour, et la date se compose du lundi de sa semaine. Lire un
  *  `e.datum` inexistant rendrait `""` partout, donc « hors période » pour tous
  *  — un filtre qui ne filtre rien mais qui écarte tout. */
-const tagDesEinsatzes = (week, e) => isoDay(dayDate(week.monday, e.tag));
+export const tagDesEinsatzes = (week, e) => isoDay(dayDate(week.monday, e.tag));
 
 /**
  *  LES EINSÄTZE DES SCHICHTEN D'UN DOCUMENT. Même lecture que `einsaetzeVon`
@@ -364,7 +364,7 @@ export function einsaetzeDesDokuments(data, dok) {
   if (!data || !Array.isArray(data.weeks) || !dok || !txt(dok.baustelle)) return null;
   const [wtag, biText] = txt(dok.baustelle).split("|");
   const week = data.weeks.find((x) => x && x.tag === wtag);
-  if (!week) return [];
+  if (!week && !(Array.isArray(dok.baustellen) && dok.baustellen.length)) return [];
   const z = dok.zeitraum && typeof dok.zeitraum === "object" ? dok.zeitraum : null;
   const tage = z && Array.isArray(z.tage) ? z.tage.map(Number) : null;
   const von = isoOderLeer(z && z.von), bis = isoOderLeer(z && z.bis);
@@ -375,7 +375,7 @@ export function einsaetzeDesDokuments(data, dok) {
     const t = tagDesEinsatzes(w, e);
     return (!von || t >= von) && (!bis || t <= bis);
   };
-  const desKastens = () => weekEinsaetze(week).filter((e) => String(e.block) === String(biText) && passt(week, e));
+  const desKastens = () => (week ? weekEinsaetze(week) : []).filter((e) => String(e.block) === String(biText) && passt(week, e));
   // ============================================================
   //  06.10.2026 — UN LN COUVRE TOUS LES KÄSTEN DE SA BAUSTELLE.
   //
@@ -397,7 +397,10 @@ export function einsaetzeDesDokuments(data, dok) {
   // ============================================================
   if (tage) return desKastens();
   const kaesten = kaestenDerGrappe(data.weeks, txt(dok.baustelle));
-  if (!kaesten) return desKastens();
+  // MA-2 · 23.12.2026 — DER MITARBEITER HAT NUR SEINE EIGENEN KÄSTEN (app_state_eigen_viele_lesen leert die anderen).
+  // Hängt der LN am ANDEREN Kasten seiner Baustelle, ist die Grappe hier nicht zu finden : er sah das Dokument nie und
+  // las « Alles erledigt ». Das Dokument trägt seine Kästen selbst (`baustellen`, fix:dokument_baustellen_1222).
+  if (!kaesten) return Array.isArray(dok.baustellen) && dok.baustellen.length ? ausSeinenKaesten(data.weeks, dok, passt) : desKastens();
   const out = [];
   for (const { kasten, week: w } of kaesten) {
     const bi = txt(kasten && kasten.key).split("|")[1];
@@ -413,6 +416,14 @@ export function einsaetzeDesDokuments(data, dok) {
 // document, sur un téléphone. Le cache vit tant que l'objet `weeks` vit ; un
 // plan qui change est un AUTRE objet, et l'index se refait.
 const GRAPPEN_INDEX = new WeakMap();
+function ausSeinenKaesten(weeks, dok, passt) {
+  const out = [];
+  for (const k of new Set([txt(dok.baustelle), ...dok.baustellen.map(txt)])) {
+    const [tag, bi] = k.split("|"), w = weeks.find((x) => x && x.tag === tag);
+    if (w && bi != null) for (const e of weekEinsaetze(w)) if (String(e.block) === bi && passt(w, e)) out.push(e);
+  }
+  return out;
+}
 function kaestenDerGrappe(weeks, key) {
   if (!Array.isArray(weeks) || !key) return null;
   let idx = GRAPPEN_INDEX.get(weeks);
@@ -591,6 +602,7 @@ export const ZU_ART = Object.freeze({
   WARTET: "wartet",                 // une zone à elle, des obligations manquent
   KENNTNIS: "kenntnis",             // destinataire sans zone : pour information
   FERTIG: "fertig",                 // tout ce que l'app signe est signé
+  GETAN: "getan",                   // il a signé, d'autres doivent encore (MA-2, 23.12.2026) — ni un geste, ni « pour information »
 });
 
 export function dokumenteZurUnterschrift(data, dokumente, person) {
@@ -661,7 +673,9 @@ export function dokumenteZurUnterschrift(data, dokumente, person) {
     const e = liste[liste.length - 1];
     e.art = e.fertig ? ZU_ART.FERTIG
       : e.fuerMich.length ? ZU_ART.UNTERSCHREIBEN
-        : e.wartet.length ? ZU_ART.WARTET : ZU_ART.KENNTNIS;
+        : e.wartet.length ? ZU_ART.WARTET
+          : (dok.unterschriften || []).some((u) => u && !txt(u.geraet) && (txt(u.maId) ? !!werId && txt(u.maId) === werId : !!wer && gleicherName(u.name, wer)))
+            ? ZU_ART.GETAN : ZU_ART.KENNTNIS;
   }
   // Ce qui attend un geste d'abord, puis le plus ancien : un LN qui traîne
   // bloque de l'argent, c'est lui qu'on doit voir en premier.

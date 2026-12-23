@@ -2,6 +2,7 @@
 import { uid, clean } from "../../lib/format.js";
 import { schalterAn } from "../../data/backendFlag.js";
 import { MITTEILUNG_PRAEFIX } from "../notifications/ereignisse.js";
+import { zeileWartet } from "../../lib/storage.js"; import { urteilOderGespeichert } from "../../lib/netzStumm1223.js";   // MA-TELEFON 23.12 (ma:netz_stumm_1223, AUS)
 
 /** Le message que le MA envoie (forme de sendDispo, App.jsx). null si rien à envoyer. */
 export function dispoNachricht({ me, name, topic = "allgemein", text, jetzt = new Date(), zitat = null }) {
@@ -69,7 +70,7 @@ export async function dispoSenden({ n, setMsgs, sperre, nachher }) {
   if (sperre) sperre.current = true;
   try {
     let urteil;
-    try { urteil = await setMsgs((p) => [...(p || []), n]); } catch { return false; }
+    try { urteil = await urteilOderGespeichert(setMsgs((p) => [...(p || []), n]), () => zeileWartet("state:msgs", n.id)); } catch { return false; }
     if (urteil === false) return false;
     nachher();
     return true;

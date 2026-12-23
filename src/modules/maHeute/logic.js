@@ -1,6 +1,7 @@
 // ============================================================
 //  07.11.2026 · LAUF 4 · fenêtre MA — la logique pure du câblage MA (maquette v22).
 // ============================================================
+import { zaehltImKopf } from "../maDesign2/plan/vorbei.js";   // MA-1 23.12 : Heute et Plan comptent la semaine pareil
 import { weekIndexForDate, weekEinsaetze, sakraOf } from "../../lib/woche.js";
 import { dayDate, isoDay } from "../../lib/dates.js"; import { zeitBerlinMaAn, berlinLokalMittag, schichtTagBerlin } from "../../lib/zeitBerlinMa1218.js";   // V2-MZ LOT 2 (18.12) : fix:zeit_berlin_ma_1218, AUS = rien
 import { gleicherName, clean } from "../../lib/format.js";
@@ -111,7 +112,7 @@ export function schichtPhase(s, jetzt = new Date()) {
 const WT = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
 /** La semaine du LUNDI AU DIMANCHE (maquette v22), ses Schichten jour par jour. */
 export function wocheMoSo(data, name, jetzt = new Date(), maId = "") {
-  const berlin = zeitBerlinMaAn(); if (berlin) jetzt = berlinLokalMittag(jetzt) || jetzt; const week = aktuelleWoche(data, jetzt);   // clé AN : la semaine lundi–dimanche de Berlin
+  const nun = jetzt; const berlin = zeitBerlinMaAn(); if (berlin) jetzt = berlinLokalMittag(jetzt) || jetzt; const week = aktuelleWoche(data, jetzt);   // clé AN : la semaine lundi–dimanche de Berlin
   const heute = isoDay(jetzt);
   const montag = (() => { const d = new Date(jetzt); d.setHours(12, 0, 0, 0); const wd = (d.getDay() + 6) % 7; d.setDate(d.getDate() - wd); return d; })();
   const eins = week && name ? weekEinsaetze(week).filter((e) => meineSchicht(e, name, maId) && schichtFindetStatt(e)) : [];
@@ -123,7 +124,7 @@ export function wocheMoSo(data, name, jetzt = new Date(), maId = "") {
     const iso = isoDay(d);
     const drin = week ? eins.filter((e) => { if (berlin) return schichtTagBerlin(week.monday, e.tag) === iso; const x = dayDate(week.monday, e.tag); return x && isoDay(x) === iso; }) : [];
     return { tag: iso, idx: i, kurz, nr: d.getDate(), heute: iso === heute, weekTag: week ? week.tag : null,
-      schichten: drin.map((e) => ({ block: e.block, tag: e.tag, baustelle: e.baustelle, von: e.von || "" })), ...(ohneId ? { ohneId: true } : {}) };
+      schichten: drin.map((e) => ({ block: e.block, tag: e.tag, baustelle: e.baustelle, von: e.von || "", ...(zaehltImKopf(e, week, nun) ? {} : { zaehlt: false }) })), ...(ohneId ? { ohneId: true } : {}) };
   });
 }
 
@@ -173,7 +174,7 @@ export function fgOffen(fgListe, { maId = "", name = "", heuteIso = "" } = {}) {
   const ich = (x) => x && ((maId && x.maId === maId) || (!!clean(name) && clean(x.name) === clean(name)));   // rev-maheute 2 : un nom vide n'est personne
   const key = maId || clean(name);
   return (fgListe || []).filter((f) => f && (f.status === "Bestätigt" || f.status === "Problem") && String(f.datum || "") >= heuteIso
-    && (ich(f.fahrer) || (f.mitfahrer || []).some(ich))
+    && !ich(f.fahrer) && (f.mitfahrer || []).some(ich)   // MA-1 (23.12) : le conducteur n'a aucun « Ich komme » (Plan, Profil) — la question ne partait jamais chez lui
     && !(f.empfangen || {})[key]
     && !Object.entries(f.absagen || {}).some(([k]) => k === maId || k === clean(name)))
     .sort((a, b) => String(a.datum).localeCompare(String(b.datum)));
