@@ -106,6 +106,7 @@ function schilder(w, h, kl, M = lageMass()) {
   { const l = $('legL'); if (l.offsetParent && l.offsetTop > h / 2) nutz.push([l.offsetLeft, l.offsetLeft + l.offsetWidth, l.offsetTop, l.offsetTop + l.offsetHeight]); }
   /* „n Änderungen ansehen“ und „Neue Daten sind da“ liegen auf der Stadt: Unter ihnen sitzt kein Schild. */
   { const l = document.querySelector('#zband .dwas, #zband .dda'); if (l && l.offsetWidth) { const a = l.getBoundingClientRect(), b = $('szene').getBoundingClientRect(); nutz.push([a.left - b.left, a.right - b.left, a.top - b.top, a.bottom - b.top]); } }
+  { const l = document.getElementById('rgEin'); if (l) nutz.push([l.offsetLeft, l.offsetLeft + l.offsetWidth, l.offsetTop, l.offsetTop + l.offsetHeight]); }   /* die Einladung zum Rundgang (rundgang.js) */
   { const l = $('folgK'); if (l && !l.hidden && l.offsetWidth) nutz.push([l.offsetLeft, l.offsetLeft + l.offsetWidth, l.offsetTop, l.offsetTop + l.offsetHeight]); }
   /* Zuerst das Wort am Weg (es hat Vorrang vor den Schildern). Es sagt, was der Strich bedeutet: Jetzt, Passiert, Wiedergabe (durchgezogen) ; Probe, Vorschau, Kommt noch (gestrichelt) ; wartet (gepunktet).
      Es steht NEBEN dem Weg, unterhalb, mit einem kurzen Stiel: So verdeckt es weder den Strich noch die Figur, die darauf fährt (sie steht über ihrem Bodenpunkt). */
