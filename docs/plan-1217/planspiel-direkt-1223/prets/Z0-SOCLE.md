@@ -1,5 +1,6 @@
-PRÊT · socle 8 · c4/zwilling-neu-socle-1223 @ 521aafc1f88 · remplace le 7b ci-dessous, qu'il contient · clé éteinte
+PRÊT · socle 8b · c4/zwilling-neu-socle-1223 @ 0c4715e627c · remplace le 7b ci-dessous, qu'il contient · clé éteinte
 
+- **8b** : `ln_fehlt` dit « Offene Leistungsnachweise der Woche » (S5, demande de COORD4). `fichenIndex.json` et `schalterManifest.json` régénérés avec ma clé ; le premier rendait f2b-leitstand-1213 rouge. Deux branches qui ajoutent une clé se heurtent sur ces deux fichiers : après la réunion, relancer `scripts/zwilling-fichen-index.mjs` et `scripts/messung-schalter-manifest.mjs`.
 - **Une Schicht vide, une ligne** (trouvé et prouvé par S5) : l'événement du serveur porte l'empreinte de sa Schicht, le cas calculé connaît les siennes ; la liste compare les deux. Même jour mais autre Baustelle : deux lignes, comme il faut. Le compte reste celui de la Lage. La direction voit maintenant le lieu sur l'événement, et la même Schicht ne revient pas sous « Eilig bei anderen ».
 - **Tailles de police** : 13 tailles passent sur l'échelle de l'app (`var(--fs-*)`). Le test q9-textes-garde-1213 était rouge depuis mon premier socle, il est vert.
 - **« Sonst »** ne répète plus le lieu et l'heure déjà écrits.
