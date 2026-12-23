@@ -6,6 +6,7 @@ import { maLaedt } from "../../../lib/hotfixChiffresZwilling1215.js";
 import { useBeiDirStand } from "../../zwillingMa/beiDir1222.js";
 import { nachRueck } from "../../zwillingMa/EinStand1222.jsx";
 import { geheZu } from "../../zwillingMa/geheZu.js";
+import { NETZ_NICHT_LESBAR } from "../../zwillingMa/quellen.js";
 import { maKetteOhneLohnwort } from "../../zwillingMa/maWortfilter.js";
 import { tagWort } from "../kern/zeit.js";
 import MaSeite from "./MaSeite.jsx";
@@ -25,6 +26,6 @@ export default function MaSeiteTor({ kette, daten, meId, name, onZu = null, jetz
   const tun = (z) => { if (!aktiv || !z.tuer) { heute(); return; } if (onZu) onZu(); nachRueck(z.tuer); };   // la feuille rend d'abord son entrée d'historique (EinStand1222.jsx)
   const bereit = !!(r && r.bereit), [zuLange, setZuLange] = useState(false);
   useEffect(() => { if (bereit) return undefined; const t = setTimeout(() => setZuLange(true), WARTE_MS); return () => { clearTimeout(t); setZuLange(false); }; }, [bereit]);
-  const laedt = maLaedt(kette) > 0, luecke = kette.bereiche.some((b) => !b.lesbar);
+  const laedt = maLaedt(kette) > 0, luecke = kette.bereiche.some((b) => !b.lesbar && b.grund !== NETZ_NICHT_LESBAR);   // les Abläufe ne se lisent jamais avec un compte MA : un refus voulu, pas une lecture manquée
   return <MaSeite stand={r} zuLange={zuLange && !bereit} bereiche={sicht.bereiche} laedt={laedt} luecke={luecke} schichten={schichten} onTun={tun} onHeute={heute} weiteres={weiteres} />;
 }

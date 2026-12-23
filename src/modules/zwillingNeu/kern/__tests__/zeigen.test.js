@@ -47,6 +47,11 @@ describe("la ligne de la carte sous les yeux", () => {
     const o = await oben("b"); expect(o).toBeGreaterThanOrEqual(0); expect(o).toBeLessThan(780);
     await warte(1700); await p.evaluate(() => scrollTo(0, 0)); await warte(400); expect(await y()).toBe(0);
   });
+  it("une section demandée (`stelle`) : tenue sous l'en-tête pendant que la page grandit, puis plus rien ne bouge", async () => {
+    await p.evaluate(() => { oeffne('<div id="v" style="height:2000px"></div><section id="b" data-anker="mein-teil" style="height:500px">x</section><div style="height:3000px"></div>'); document.documentElement.style.overflowAnchor = "none"; zeigen([], { stelle: "mein-teil" }); }); await warte(300); expect(await oben("b")).toBe(96);
+    await p.evaluate(() => { document.getElementById("v").style.height = "4000px"; }); await warte(300); expect(await oben("b")).toBe(96);
+    await warte(1900); await p.evaluate(() => scrollTo(0, 0)); await warte(400); expect(await y()).toBe(0);
+  });
   it("la personne touche : plus rien ne bouge ; rien de trouvé : la page reste en haut ; un ancrage de l'app : on ne remonte pas", async () => {
     await p.evaluate(() => { zeigen(["Bus 1"]); oeffne("<p>leer</p>"); }); await warte(300); await p.touchscreen.tap(50, 50); await p.evaluate(() => { document.querySelector("main").innerHTML = `<table>${zeilen(1, 80)}</table>`; }); await warte(400); expect(await y()).toBe(0);
     await p.evaluate(() => { history.pushState(null, "", "/x"); zeigen(["Zug 9"]); oeffne(`<table>${zeilen(1, 80)}</table>`); }); await warte(400); expect(await y()).toBe(0);

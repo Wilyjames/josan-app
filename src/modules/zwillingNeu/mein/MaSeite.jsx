@@ -13,7 +13,7 @@ import "./mein.css";
 
 const L = (x) => (Array.isArray(x) ? x : []), VORN = 5;
 /** Une ligne de Heute → une carte. « offen » n'apprend rien : il ne s'écrit pas. */
-const karte = (z) => ({ id: z.id, was: `${z.zahl ? `${z.zahl} ` : ""}${tt(z.verb)}`, wo: z.sub || null, wann: z.due && z.due !== "offen" ? tt(z.due) : null, folge: null, bis: null, warumDu: "", schwere: z.g === 0 ? "rot" : "orange", geste: z.knopf || (z.tuer ? "Jetzt erledigen" : "Auf „Heute“ ansehen"), ziel: z });
+const karte = (z) => ({ id: z.id, was: `${z.zahl ? `${z.zahl} ` : ""}${tt(z.verb)}`, wo: z.sub || null, wann: z.due && z.due !== "offen" ? tt(z.due) : null, seit: isoTag(z.seit) || null, folge: null, bis: null, warumDu: "", nurBekannt: true, schwere: z.g === 0 ? "rot" : "orange", geste: z.knopf || (z.tuer ? "Jetzt erledigen" : "Auf „Heute“ ansehen"), ziel: z });
 
 /**
  * @param stand      { zeilen, bereit, nichtGelesen } de Heute ; null = Heute n'a pas encore calculé ; `zuLange` : toujours rien après 20 s, l'ancienne vue s'ouvre d'elle-même
