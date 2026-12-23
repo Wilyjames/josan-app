@@ -10,7 +10,7 @@
 //  par aucun banc et n'est pas modifié. La page est posée par setContent : aucune requête réseau.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
-import { chromium } from "playwright";
+import { chromium } from "playwright"; import { existsSync } from "node:fs";
 import { css } from "../../styles.js";
 
 // Les mêmes commandes que le banc .rouge de M1.c-stat (src/modules/statistik/__tests__/c-stat-08-…rouge.mjs).
@@ -21,7 +21,8 @@ const KNOEPFE = `<div class="shell"><div class="content"><div class="main"><div 
 </div></section></div></div></div></div>`;
 
 let browser;
-beforeAll(async () => { browser = await chromium.launch({ args: ["--no-sandbox"] }); }, 120000);
+const PFAD = [process.env.CHROME_PATH, "/opt/pw-browsers/chromium"].find((p) => p && existsSync(p));   // 23.12 : le Chromium de la machine d'abord
+beforeAll(async () => { browser = await chromium.launch({ args: ["--no-sandbox"], ...(PFAD ? { executablePath: PFAD } : {}) }); }, 120000);
 afterAll(async () => { await browser?.close(); });
 
 describe("c-stat-08 · la loi du pouce au bureau (Wortlaut 185)", () => {

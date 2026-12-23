@@ -1,0 +1,87 @@
+// ZWILLING-LOHN 1223 (Z4) — der Lohn-Monat bereitet sich vor : aus der Kette werden Aufträge, und Geld bewegt sich nur nach einem Ja, das weiß, wen es betrifft.
+//  Erfundene Daten.
+import { describe, it, expect, vi, beforeEach, afterAll } from "vitest";
+const { R } = vi.hoisted(() => ({ R: { rufe: [], ich: null } }));
+vi.mock("../ich.js", async (echt) => ({ ...(await echt()), ich: () => R.ich }));
+vi.mock("../../../modules/lohn/sammelfreigabe.js", () => ({ lohnSammelRepository: { sammelFreigeben: async (a) => { R.rufe.push(["sammel", a]); return { freigegeben: a.nur.map((id) => ({ id })), draussen: [] }; } } }));
+vi.mock("../../../modules/kraftstoff/repository.js", () => ({ kraftstoffRepository: { lohnabzugBestaetigen: async (a) => { R.rufe.push(["kraftstoff", a]); } } }));
+import { gesteVon, gesteDeckel, _bancGestenLeeren } from "../gesten.js";
+import { ausloeserAlle, vernetzungLauf, wirkungKarteSetzen, _bancLaufLeeren } from "../lauf.js";
+import { vernetzungLeserKarteSetzen } from "../leser.js";
+import { jaSagen } from "../ausfuehren.js";
+import { registrieren } from "../wirkung/paie.js";
+import { LOHN_FAELLE, LOHN_TEXT, _bancLohnMonat, lohnMonatVergessen } from "../wirkung/paieMonat1223.js";
+import { inhaltVon } from "../../../modules/zwillingNeu/mein/auftraege.js";
+import * as V from "../../../modules/lohn/kette1223/vorbereiten.js";
+
+const LOHN = { name: "Lohn Test", drole: "lohn", droles: ["lohn"], email: "l@test" };
+const AN = { "concept:vernetzung_1217": 1, "vernetzung:ausfuehrer_1217": 1, "vernetzung:wirkung_lohn_1217": 1 };
+const karte = (k) => { const f = (x) => !!k[x]; wirkungKarteSetzen(f); vernetzungLeserKarteSetzen(f); };
+let D, K, gelesen;
+const welt = () => {
+  D = { darf: true, jePerson: true, monat: "2026-11", sd: { mitarbeiter: [] }, res: { rows: [] },
+    kraftstoffOffen: [{ id: "k1", maName: "Anna Probe", betrag: 45 }], fuhrparkOffen: [{ id: "f1", maName: "Ben Probe", betrag: 20 }],
+    vorschuesseOffen: [{ id: "v1", name: "Cem Probe", betrag: 100, abzugFaellig: "2026-11-15" }, { id: "v2", name: "Dora Probe", betrag: 80, abzugFaellig: "2026-12-15" }, { id: "v3", name: "Emil Probe", betrag: 50, abzugFaellig: "2026-10-15", abzuege: [{ monat: "2026-11", betrag: 10 }] }],
+    klaerungen: [{ id: "q1", name: "Fee Probe", status: "geklärt" }, { id: "q2", name: "Gil Probe", status: "Frage gesendet" }] };
+  K = { monat: "2026-11", geschlossen: false, schritte: [{ id: "freigabe", stand: "offen", bereite: [{ mitarbeiterId: "m1", name: "Hans Probe", auszahlung: 1000, brutto: 1500 }, { mitarbeiterId: "m2", name: "Ina Probe", auszahlung: 900, brutto: 1400 }] }, { id: "abschluss", stand: "wartet" }, { id: "datev", stand: "offen" }] };
+};
+beforeEach(() => {
+  R.rufe = []; R.ich = LOHN; welt(); gelesen = 0; _bancGestenLeeren(); _bancLaufLeeren(); karte(AN);
+  _bancLohnMonat(async () => ({ ...V, lesen: async () => { gelesen += 1; return D; }, kette: () => K })); registrieren();
+});
+afterAll(() => { wirkungKarteSetzen(null); vernetzungLeserKarteSetzen(null); _bancGestenLeeren(); _bancLaufLeeren(); _bancLohnMonat(); });
+const auftrag = (was) => { const f = V.lohnVorbereiten(D, K).find((x) => x.was === was), geste = LOHN_FAELLE[was]; return { id: `a-${was}`, geste, status: "wartet_ja", stufe: 3, entwurf: gesteVon(geste).entwurf(f.ctx) }; };
+const porten = { ja: async ({ p_id }) => { R.rufe.push(["ja", p_id]); return { ...porten.a, status: "faellig" }; }, erledigt: async (a) => { R.rufe.push(["erledigt", a.p_ok]); return { status: "ausgefuehrt" }; } };
+const ja = (a) => { porten.a = a; return jaSagen(a, {}, porten); };
+
+describe("was der Lauf vorbereitet", () => {
+  it("je offenem Schritt ein Fall ; nicht fällige oder schon gebuchte Vorschüsse und ungeklärte Fälle nicht", () => {
+    expect(V.lohnVorbereiten(D, K).map((x) => x.schluessel.split(":").slice(0, 2).join(":"))).toEqual(["lo.kraftstoffAbzug:k1", "lo.fuhrparkAbzug:f1", "lo.vorschussAbzug:v1", "lo.klaerungFreigeben:q1", "lo.sammelFreigeben:2026-11", "lo.datevExport:2026-11"]);
+  });
+  it("im Auftrag steht kein Name und kein Betrag, aber Monat und Anzahl", () => {
+    const alles = JSON.stringify(V.lohnVorbereiten(D, K));
+    expect(alles).not.toMatch(/Probe|1000|900|"45|"100/);
+    expect(inhaltVon(auftrag("freigabe").entwurf)).toBe("11.2026 · Personen: 2");
+    expect(inhaltVon(auftrag("kraftstoff").entwurf)).toBe("11.2026");
+  });
+  it("ein geschlossener Monat : nur noch die Datei für DATEV", () => { K.geschlossen = true; expect(V.lohnVorbereiten(D, K).map((x) => x.was)).toEqual(["datev"]); });
+  it("ändert sich ein Betrag, ist es ein anderer Auftrag", () => { const a = V.freigabeStand(K); K.schritte[0].bereite[0].auszahlung = 1000.01; expect(V.freigabeStand(K)).not.toBe(a); });
+  it("der gemeinsame Lauf legt sie hin, höchstens Stufe 3 ; ohne Lohn-Bereich wird nichts gelesen", async () => {
+    expect(ausloeserAlle()).toHaveLength(7);
+    const angelegt = [], p = { anlegen: async (x) => { angelegt.push(x); return { id: "x", status: "wartet_ja" }; } };
+    await vernetzungLauf(p);
+    expect(gelesen).toBe(1);
+    for (const x of angelegt) expect(x.p_stufe).toBeLessThanOrEqual(3);
+    for (const g of Object.values(LOHN_FAELLE)) expect(gesteDeckel(gesteVon(g))).toBeLessThanOrEqual(3);
+    for (const drole of ["einsatzleiter", "qm", "teamleiter", "fuhrpark"]) { lohnMonatVergessen(); gelesen = 0; angelegt.length = 0; R.ich = { ...LOHN, drole }; await vernetzungLauf(p); expect([gelesen, angelegt.length], drole).toEqual([0, 0]); }
+  });
+});
+
+describe("das Ja", () => {
+  it("ohne gezeigten Namen und Betrag geht kein Ja zum Server ; danach schon, und die Person steht in der Spur", async () => {
+    const a = auftrag("kraftstoff");
+    expect(await ja(a)).toMatchObject({ lief: false, text: LOHN_TEXT.zeigen }); expect(R.rufe).toEqual([]);
+    expect(await gesteVon(a.geste).worauf(a.entwurf)).toMatch(/^Anna Probe · 45,00\s€ · Kraftstoff · Lohn 11\.2026$/);
+    expect(await ja(a)).toMatchObject({ lief: true });
+    expect(R.rufe.find((x) => x[0] === "kraftstoff")[1]).toMatchObject({ id: "k1", monat: "2026-11", bearbeiter: "Lohn Test" });
+  });
+  it("hat sich der Betrag geändert, sagt es das und wartet auf ein neues Ja", async () => {
+    const a = auftrag("kraftstoff"); await gesteVon(a.geste).worauf(a.entwurf);
+    D = { ...D, kraftstoffOffen: [{ id: "k1", maName: "Anna Probe", betrag: 60 }] };
+    const r = await ja(a); expect(r.lief).toBe(false); expect(r.text).toContain("60,00"); expect(R.rufe).toEqual([]);
+    expect((await ja(a)).lief).toBe(true);
+  });
+  it("schon entschieden : der Auftrag gilt nicht mehr", async () => { const a = auftrag("kraftstoff"); await gesteVon(a.geste).worauf(a.entwurf); D = { ...D, kraftstoffOffen: [] }; expect(await ja(a)).toMatchObject({ lief: false, text: LOHN_TEXT.weg }); expect(R.rufe).toEqual([]); });
+  it("wer den Lohn-Bereich nicht hat, liest nichts und entscheidet nichts", async () => {
+    const a = auftrag("freigabe"); R.ich = { ...LOHN, drole: "einsatzleiter" };
+    expect(await gesteVon(a.geste).worauf(a.entwurf)).toBe(""); expect(await ja(a)).toMatchObject({ lief: false, grund: "kein_recht" }); expect(gelesen).toBe(0);
+  });
+  it("wer keine Beträge je Person sieht, bekommt auch hier keine", async () => { D.jePerson = false; const t = await gesteVon(LOHN_FAELLE.freigabe).worauf(auftrag("freigabe").entwurf); expect(t).toBe("Lohn 11.2026: Hans Probe, Ina Probe"); });
+  it("die Freigabe nimmt genau die gezeigten Personen, mit dem gerechneten Monat", async () => {
+    const a = auftrag("freigabe"); await gesteVon(a.geste).worauf(a.entwurf);
+    expect(await ja(a)).toMatchObject({ lief: true });
+    expect(R.rufe.find((x) => x[0] === "sammel")[1]).toMatchObject({ monat: "2026-11", nur: ["m1", "m2"], akteur: "Lohn Test", drole: "lohn", lohnRes: { rows: [] } });
+  });
+  it("kommt eine Person dazu, gilt das alte Ja nicht", async () => { const a = auftrag("freigabe"); await gesteVon(a.geste).worauf(a.entwurf); K.schritte[0].bereite.push({ mitarbeiterId: "m3", name: "Jo Probe", auszahlung: 1, brutto: 1 }); expect(await ja(a)).toMatchObject({ lief: false, text: LOHN_TEXT.weg }); expect(R.rufe).toEqual([]); });
+  it("Abschluss und DATEV bleiben ein Vorschlag", () => { for (const w of ["abschluss", "datev"]) { const g = gesteVon(LOHN_FAELLE[w]); expect([g.ausfuehren, gesteDeckel(g)]).toEqual([null, 2]); } });
+});

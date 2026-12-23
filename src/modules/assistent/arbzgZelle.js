@@ -19,7 +19,7 @@
 //  Une seule allumée → l'écran se tait : il ne dit jamais un refus que
 //  l'écriture ne ferait pas. AUS → `{ erlaubt: true }` sans rien lire.
 // ============================================================
-import { arbzgSchreibPruefung, arbzgAusnahmeVorgemerkt, wochenNachbarn, ARBZG_SCHREIB_TEXT, ARBZG_STRENG, ARBZG_AUSNAHME_RECHT, ARBZG_AUSNAHME_GF, arbzgAusnahmeErfasst, arbzgAusnahmeFolgeZuLangFuer } from "../../lib/arbzgSchreiben.js"; import { ARBZG_NACHT } from "../../lib/arbzg.js";   // FAUTE-A2-plan-09 (nuit, AUS)
+import { arbzgVerstossText } from "../../lib/arbzgWorte.js"; import { arbzgSchreibPruefung, arbzgAusnahmeVorgemerkt, wochenNachbarn, ARBZG_SCHREIB_TEXT, ARBZG_STRENG, ARBZG_AUSNAHME_RECHT, ARBZG_AUSNAHME_GF, arbzgAusnahmeErfasst, arbzgAusnahmeFolgeZuLangFuer } from "../../lib/arbzgSchreiben.js"; import { ARBZG_NACHT } from "../../lib/arbzg.js";   // FAUTE-A2-plan-09 (nuit, AUS)
 import { schalterAn } from "../../lib/schalterKarte.js";   // T40 B : lecteur pur, posé par backendFlag
 import { hatRecht } from "../../lib/rechte.js";
 import { JOSAN_SCHALTER, josanSchalterAn } from "./josanSchalter.js";
@@ -48,7 +48,7 @@ export function wocheMitZelle(week, bi, pi, d, feld, wert) {
 
 /** Le texte du refus, mot pour mot celui de `arbzgSchreibTor` (T37). */
 export function arbzgRefusText(verstoesse) {
-  const t = verstoesse.map((v) => `${v.name} (Tag ${v.tag + 1}: ${v.regeln.join(", ")})`).join("; ");
+  const t = arbzgVerstossText(verstoesse);
   return `${ARBZG_SCHREIB_TEXT.verweigert} — ${t}`;
 }
 

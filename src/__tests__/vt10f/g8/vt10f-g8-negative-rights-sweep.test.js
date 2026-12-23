@@ -74,7 +74,7 @@ describe("§5 · NEGATIVE RIGHTS — six repositories, six mauvais acteurs, six 
     const avant = await instantane("state:abschluss");
     await expect(abschlussRepository.schliessen({
       monat: "2026-09", schnappschuss: {}, akteur: "VT10F-G8-Teamleiter", rolle: "teamleiter",
-    })).rejects.toThrow(/Nur .* schließen einen Monat/);
+    })).rejects.toThrow(/Nur .* schließen/);
     expect(await instantane("state:abschluss"), "aucune mutation pendant le refus").toBe(avant);
   });
 

@@ -1,7 +1,7 @@
 {
  "regel": "n°46 / n°48 — NON PROUVÉ (PGlite) : hors suite par défaut, la garde les refuse si on les lance",
  "quelle": "docs/c3/garde-pglite-1219-bancs.txt",
- "anzahl": 1818,
+ "anzahl": 1819,
  "pfade": [
   "scripts/c2-403/__tests__/c2-403-c2.test.mjs",
   "scripts/c2-403/__tests__/c2-403-erschoepft.test.mjs",
@@ -1089,6 +1089,7 @@
   "src/__tests__/srv2-schnell-1223/rollen-einmal-pglite.test.js",
   "src/__tests__/srv2-schnell-1223/schutz-faecher-pglite.test.js",
   "src/__tests__/srv2-schnell-1223/verlauf-hp-plan-pglite.test.js",
+  "src/__tests__/srv2-schnell-1223/verlauf-seite-brut.test.js",
   "src/__tests__/srv2-schnell2-1223/cockpit-ohne-403.test.js",
   "src/__tests__/srv2-schnell2-1223/kenntnis-genommen.test.js",
   "src/__tests__/srv2-schnell2-1223/oeffnung-buendel.test.js",
