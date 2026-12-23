@@ -331,7 +331,7 @@
     [
      1,
      56,
-     "Kopf: Katalog entscheidet auch die Glocken (Schalter zwilling:katalog_ueberall_1213, Rückbau zwilling:alt_rueckbau_1213); ZIELE_GUELTIG_MS 2 Min.; bueroAdresse: dispo → 15 Büroprofile, dispo:<p> → [p], sonst null — Weiterleitung beim Senden, kein Autonomie-Niveau."
+     "Kopf: Katalog entscheidet auch die Glocken (Schalter zwilling:katalog_ueberall_1213, Rückbau zwilling:alt_rueckbau_1213); ZIELE_GUELTIG_MS 2 Min.; bueroAdresse: dispo → 15 Büroprofile, dispo:<p> → [p], sonst null — Weiterleitung beim Senden, kein Autonomie-Niveau. · Lignes réancrées le 23.12 (diff depuis 8264e5fe3b5) ; le contenu du changement n'est pas relu ici."
     ],
     [
      57,
@@ -341,7 +341,7 @@
     [
      132,
      170,
-     "zieleLesen: RPC zwilling_glocke_ziele(p_ids) für 10-stellige Katalog-IDs, Zwischenspeicher 2 Minuten, nur Büroprofile behalten; Antwortlücke = alter Weg."
+     "zieleLesen: RPC zwilling_glocke_ziele(p_ids) für 10-stellige Katalog-IDs, Zwischenspeicher 2 Minuten, nur Büroprofile behalten; Antwortlücke = alter Weg. · Lignes réancrées le 23.12 (diff depuis 8264e5fe3b5) ; le contenu du changement n'est pas relu ici."
     ],
     [
      171,
@@ -351,16 +351,16 @@
    ]
   },
   "src/modules/zwillingRegler/uebung/VorwocheUebung.jsx": {
-   "lignes": 76,
+   "lignes": 79,
    "tranches": [
     [
      1,
-     44,
-     "Kopf (Übung mit der Vorwoche, Schalter zwilling:vorwoche_uebung_1213); entscheidungenLaden liest verlaufListe der geschlossenen Woche und baut Fragen; useVorwocheEntscheidungen; VorwocheUebungTor/VorwocheMitEntscheidungen nur unter Schalter — liest, schreibt nichts."
+     47,
+     "Kopf (Übung mit der Vorwoche, Schalter zwilling:vorwoche_uebung_1213); entscheidungenLaden liest verlaufListe der geschlossenen Woche und baut Fragen; useVorwocheEntscheidungen; VorwocheUebungTor/VorwocheMitEntscheidungen nur unter Schalter — liest, schreibt nichts. · Lignes réancrées le 23.12 (diff depuis 8264e5fe3b5) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     45,
-     76,
+     48,
+     79,
      "VorwocheUebung: Fragen aus gemessener Kette und Entscheidungen, Antwort einmalig wählbar, Erklärung mit gemessener Zahl, Bilanz richtig/von, 'Noch einmal üben' setzt nur lokalen Zustand zurück — Trainingsmodus ohne jede Schreibwirkung."
     ]
    ]
@@ -491,7 +491,7 @@
     [
      37,
      92,
-     "BestaetigungRisikoPanel 'Vor Montag melden': Schichten, die voraussichtlich nicht halten (abgelehnt, ohne Zusage hohes Risiko), Kennzahlen Personen hoch/mittel und abgelehnte Schichten, max 8 sichtbar — nur Anzeige, keine Meldung wird gesendet. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "BestaetigungRisikoPanel 'Vor Montag melden': Schichten, die voraussichtlich nicht halten (abgelehnt, ohne Zusage hohes Risiko), Kennzahlen Personen hoch/mittel und abgelehnte Schichten, max 8 sichtbar — nur Anzeige, keine Meldung wird gesendet. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b4a8e0a9749) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -796,7 +796,7 @@
     [
      1,
      30,
-     "Import weekEinsaetze aus src/lib/woche.js (Lohn — D-LOHN, nicht geöffnet); planSchichten flacht Plan ab; UnterkunftZwillingPanel: unterkunftBefund aus Unterkünften und Schichten, Aktion öffnet Haus — Anzeige. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Import weekEinsaetze aus src/lib/woche.js (Lohn — D-LOHN, nicht geöffnet); planSchichten flacht Plan ab; UnterkunftZwillingPanel: unterkunftBefund aus Unterkünften und Schichten, Aktion öffnet Haus — Anzeige. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 8264e5fe3b5) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

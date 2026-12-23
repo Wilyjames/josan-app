@@ -287,12 +287,12 @@
    ]
   },
   "src/modules/durchfuehrung/components/LageZuerst.jsx": {
-   "lignes": 21,
+   "lignes": 18,
    "tranches": [
     [
      1,
-     21,
-     "Neuf, lu en entier le 23.12 : la situation en une phrase puis cinq causes au plus, chacune avec sa suite, qui est dessus et d'où cela vient ; les gestes sont ceux de l'hôte (onAlle, onListe, onPraesenz), aucune écriture ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
+     18,
+     "Neuf, lu en entier le 23.12 : la situation en une phrase puis cinq causes au plus, chacune avec sa suite, qui est dessus et d'où cela vient ; les gestes sont ceux de l'hôte (onAlle, onListe, onPraesenz), aucune écriture ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Nachgelesen 23.12 (Diff seit a3025b0bd4e): la situation est tout en bas de la page, fermée (GanzUnten). Affichage seul."
     ]
    ]
   },
@@ -533,6 +533,16 @@
      1,
      84,
      "Neu, gelesen 24.12 : affichage sous baustelle:karte_1223 ; projets, prix et plans de sécurité lus seulement avec le droit du profil ; « öffnen » mène au champ du Kasten, au LN, au projet ou au plan ; aucune écriture, aucun envoi."
+    ]
+   ]
+  },
+  "src/modules/koordination/wiederkehrMelden1223.js": {
+   "lignes": 80,
+   "tranches": [
+    [
+     1,
+     80,
+     "Neu, gelesen 23.12 : koordination:wiederkehr_melden_1223 (AUS : aucun appel) : après la première geste, et la file lue, dit à la porte faktenGesehen les sortes de problèmes du jour, une fois par jour et par chargement ; un fait médical n'y entre pas ; un échec se réessaie. L'écriture est celle de la porte."
     ]
    ]
   }
