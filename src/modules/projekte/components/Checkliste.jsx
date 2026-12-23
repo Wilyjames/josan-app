@@ -136,7 +136,7 @@ function ZeitraumWahl({ bund, zeitraum, ketten, darf, onZeitraum }) {
       <h4 className="ckl-h4">{tt("Zeitraum dieser Checkliste")}</h4>
       <div className="ckl-zeile">
         <span className={"wchip " + (eigen ? "blue" : "slate")}>
-          {eigen ? tt("Gewählter Zeitraum") : tt("Gearbeitete Tage")}
+          {eigen ? tt("Gewählter Zeitraum") : tt("Einsatztage laut Plan")}
         </span>
         {aktuell && <span className="ckl-zeitraum">{tagText(aktuell.von)} – {tagText(aktuell.bis)}</span>}
       </div>
@@ -163,7 +163,7 @@ function ZeitraumWahl({ bund, zeitraum, ketten, darf, onZeitraum }) {
             onClick={uebernehmen}>{tt("Zeitraum übernehmen")}</button>
           {eigen && (
             <button type="button" className="chip-pick" data-anker="checkliste.zeitraum-standard"
-              onClick={() => onZeitraum(null)}>{tt("Gearbeitete Tage")}</button>
+              onClick={() => onZeitraum(null)}>{tt("Einsatztage laut Plan")}</button>
           )}
         </div>
       )}

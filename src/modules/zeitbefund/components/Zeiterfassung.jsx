@@ -1619,7 +1619,7 @@ function AbrechnungZelle({ z, laeuft, darfAbrechnen, refusAbrechnen, rolleAus = 
           </label>
           <label className="ze-abr-feld ze-abr-feld-breit">
             <span className="ze-abr-l">{tt("Was war vor Ort?")}</span>
-            <GeduldigesFeld value={text} ankerName="ze-abr-eingabe-text" mehrzeilig
+            <GeduldigesFeld value={text} ankerName="ze-abr-eingabe-text" mehrzeilig sichern pauseMs={300}
               className="inp ze-inp" aria-label={tt("Was war vor Ort?")}
               placeholder={tt("Was war vor Ort? (Pflicht)")}
               onCommit={setText} />
@@ -1627,7 +1627,7 @@ function AbrechnungZelle({ z, laeuft, darfAbrechnen, refusAbrechnen, rolleAus = 
           {offen === "nachtrag" ? (
             <label className="ze-abr-feld ze-abr-feld-breit">
               <span className="ze-abr-l">{tt("Warum nach dem Monatsabschluss?")}</span>
-              <GeduldigesFeld value={nachtragGrund} ankerName="ze-abr-eingabe-nachtrag-grund" mehrzeilig
+              <GeduldigesFeld value={nachtragGrund} ankerName="ze-abr-eingabe-nachtrag-grund" mehrzeilig sichern pauseMs={300}
                 className="inp ze-inp" aria-label={tt("Warum nach dem Monatsabschluss?")}
                 placeholder={tt("Warum nach dem Monatsabschluss? (Pflicht)")}
                 onCommit={setNachtragGrund} />
@@ -1656,7 +1656,7 @@ function AbrechnungZelle({ z, laeuft, darfAbrechnen, refusAbrechnen, rolleAus = 
               onClick={speichernGesperrt}>{offen === "nachtrag" ? tt("Nachtrag eintragen") : tt("Abrechnen")}</button>
             <button type="button" className="btn-ghost ze-mini" data-anker="ze-abr-abbrechen"
               title="" onClick={() => setOffen("")}>{tt("Schließen")}</button>
-          </div>
+          </div>{formFehler ? <p className="fns" data-anker="ze-abr-fehlt" role="status">{minutenGrenzeText(tt(formFehler), z.tag)}</p> : null}
         </div>
       ) : (
         <div className="ze-abr-tat">
