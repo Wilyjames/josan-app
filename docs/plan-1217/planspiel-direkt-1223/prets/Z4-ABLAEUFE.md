@@ -1,6 +1,17 @@
 # Z4-ABLAEUFE (ordre 1, partie 4)
 
-**PRÊT, lot 4 (remplace le sha du lot 3)** · `c4/zwilling-neu-ablaeufe-1223` @ 81b5c957bc4e97dd53020e72304d5521297ad825 · base c8df5beecde + Z0 (socle ad7ab93f362) + Z5 (d9e0bf87425) fusionnés · même clé, éteinte
+**PRÊT, lot 5 (remplace le sha du lot 4)** · `c4/zwilling-neu-ablaeufe-1223` @ 211d0af15d8eb18fb1d0626f0a9627f5ff01523f · base 3ad4ba9ac80 + Z0 + Z5 (d9e0bf87425) · même clé, éteinte
+
+- **Le oui d'une chaîne se donne ici** (`KetteJa.jsx`) : bouton « Ja geben » sur la carte, puis ce qui va se passer, le Ja, le résultat et « Rückgängig ». C'est la main du Planspiel (`plan1222/hand`), rien n'est réécrit.
+- **Droits d'aujourd'hui** (`handRecht.js`, les règles de `kettePorten.js`) : sans droit sur ce pas, le bouton dit « Freigabe ansehen » et ouvre « Lage ». À l'écriture, la porte de l'app juge de nouveau.
+- **Deux cas restent sur « Lage »** : le pas « plan_ersetzen » (il change le Wochenplan, qui n'est pas chargé ici) et la main de l'app éteinte (`planspiel:plan_konzept_1222` et `planspiel:ville_fristen_1222` toutes deux éteintes ; la seconde est allumée dans les clés H96).
+- **Essayé dans l'app montée**, Geschäftsführung, chaîne inventée « Neuer Auftrag » : Ja donné, la tâche part au Projektmanager, les étapes avancent à l'écran, puis tout est retiré par « Rückgängig ». Les autres sortes de chaînes : pas essayées.
+- **Tests joués** : écran, socle, main, chaînes, planspielFassung et Tagesbericht (Abläufe, TagesberichteTeam) : 2743 verts, 1 sauté, 1 rouge. Le rouge, `app-kopplung.test.js`, charge toute l'app et dépasse sa limite de temps quand la machine est chargée : rejoué seul, 22/22 en 17 s ; 16 s sur la base 3ad4ba9ac80 sans ce travail.
+- **Mesuré** dans le parcours complet, processeur ×4 : 1,6 à 4,9 s juste après l'arrivée, 2,1 s avec le résultat gardé. **Les 2 s ne sont donc pas tenues à tous les coups** ; dans le passage le plus lent, un seul blocage dure 2,3 s. Voir le lot 4 pour ce que montrait le profil.
+- Non fait et non essayé : comme au lot 4.
+
+## Lot 4
+**Lot 4 (remplaçait le sha du lot 3)** · `c4/zwilling-neu-ablaeufe-1223` @ 81b5c957bc4e97dd53020e72304d5521297ad825 · base c8df5beecde + Z0 (socle ad7ab93f362) + Z5 (d9e0bf87425) fusionnés · même clé, éteinte
 
 - **Une lecture du serveur** (`schirmLesen("ablaeufe")`), le juge reste celui de l'app : même liste qu'avec les lectures d'aujourd'hui (test). Migration absente, partie refusée ou liste coupée : les lectures d'aujourd'hui prennent la suite.
 - **Pas encore une seule** : après la liste, quatre lectures restent (`netz_dossier_profil_lesen`, `tagesbericht_ablaeufe_lesen`, `netz_zwilling_verlauf`, `netz_schritt_ende_lesen`). Demandé à Z5 : `laufend.fertig_heute`, `dossier_modell`, `funktionen` ; les trois sont déjà lus par l'écran s'ils arrivent.
