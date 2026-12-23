@@ -4,7 +4,8 @@ import Ablaeufe from "../Ablaeufe.jsx";
 import { DISPO_ALLOW } from "../../../../lib/roles.js";
 import { gesteFuer, SCHIRM_NAME } from "../gesten.js";
 import { ablaeufeSicht, gruppeVon, katalogSuchen, katalogSicht, meinSchritt } from "../sicht.js";
-import { hoeren } from "../laden.js";
+import { hoeren, vomServer, _serverWiederFragen } from "../laden.js";
+import { gemerkt, merken } from "../gemerkt.js";
 import { ablaeufeLesen } from "../../../planspiel1215/host/plan1222/ablaeufe/index.js";
 import { katalogHeute } from "../../../planspiel1215/host/plan1222/ablaeufe/katalog700.js";
 import { PROBE_HEUTE, probeDossiers, probeKetten, probeVerlauf } from "../../../planspiel1215/host/plan1222/ablaeufe/_probe.js";
@@ -85,5 +86,31 @@ describe("Abläufe nach dem Planspiel", () => {
     ruf({ key: "state:material" }); ruf({ key: "state:ketten" }); ruf({ key: "state:koordination" });
     await new Promise((r) => setTimeout(r, 30)); stop();
     expect([n, weg]).toEqual([1, 1]);
+  });
+  it("la lecture unique du serveur : même écran que les lectures d'aujourd'hui ; absente ou coupée : elles prennent la suite", async () => {
+    const D = probeDossiers(), ketten = [...D.ketten.map((x) => x.kette), ...probeKetten()], todos = D.ketten.flatMap((x) => x.lage.map((z) => z.aufgabe)).filter(Boolean);
+    const antwort = (l) => async () => ({ tag: PROBE_HEUTE, nichtGelesen: [], teile: { laufend: { offen: ketten.length, gezeigt: ketten.length, ketten, todos, ...l } } });
+    const r = await vomServer(antwort({})), s = ablaeufeSicht({ ...r, netzVerlauf: probeVerlauf() }, O), hier = ablaeufeSicht(Q, O);
+    expect(s.eintraege).toEqual(hier.eintraege); expect(s.fertig).toBe(null);
+    expect((await vomServer(antwort({ fertig_heute: { ketten: [], todos: [] } }))).fertigGelesen).toBe(true);
+    expect(await vomServer(antwort({ gezeigt: 1 }))).toBe(null); expect(await vomServer(async () => ({ teile: { laufend: null } }))).toBe(null);
+    let n = 0; const weg = async () => { n += 1; return { fehler: true, code: "PGRST202" }; };
+    expect(await vomServer(weg)).toBe(null); expect(await vomServer(weg)).toBe(null); expect(n).toBe(1); _serverWiederFragen();
+  });
+  it("heute erledigt : un Ablauf fini aujourd'hui sort de « Laufend » et se retrouve en bas ; fini hier : non", () => {
+    const D = probeDossiers({ v9: [["erledigt", "14", "16", "22"]] }), s = ablaeufeSicht({ ...Q, dossiers: D }, O);
+    expect(s.eintraege.some((e) => e.id === "v9")).toBe(false); expect(s.fertig.map((x) => x.id)).toEqual(["v9"]); expect(ablaeufeSicht(Q, O).fertig).toEqual([]);
+  });
+  it("le dernier résultat gardé : seulement le même compte, le même profil, le même jour", () => {
+    const m = new Map(), sp = { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => m.set(k, v), removeItem: (k) => m.delete(k) }, w = { ich: { kontoId: "a" }, profil: "chefin", heute: PROBE_HEUTE }, sicht = ablaeufeSicht(Q, O);
+    expect(merken({ ...w, sicht, am: 5 }, sp)).toBe(true); expect([...m.keys()][0]).toMatch(/^spiegel:/);
+    expect(gemerkt(w, sp)).toEqual({ am: 5, sicht: JSON.parse(JSON.stringify(sicht)) });
+    for (const x of [{ ich: { kontoId: "b" } }, { profil: "qm" }, { heute: "2026-12-23" }, { ich: {} }]) expect(gemerkt({ ...w, ...x }, sp)).toBe(null);
+    expect(merken({ ...w, sicht: { gelesen: false } }, sp)).toBe(false);
+  });
+  it("un seul Ablauf (pour « Mein digitaler Zwilling ») : son détail, sans liste ni geste de la Leitung", () => {
+    const h = renderToStaticMarkup(<Ablaeufe quellen={Q} heute={PROBE_HEUTE} einzeln="v3" />);
+    expect(h).toContain("Unterschrift einholen"); expect(h).not.toContain("abn-wahl"); expect(h).not.toContain("abn-weitergeben"); expect(h).not.toContain("abn-abbrechen");
+    expect(renderToStaticMarkup(<Ablaeufe quellen={Q} heute={PROBE_HEUTE} einzeln="weg" />)).toContain("Dieser Ablauf läuft nicht mehr.");
   });
 });
