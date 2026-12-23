@@ -6333,7 +6333,7 @@
    "titel_de": "Mitarbeiter antwortet auf seine Fahrgemeinschaft",
    "ereignis": {
     "art": "eingabe",
-    "was": "clic · « Ich komme » — Profil › MEINE FAHRGEMEINSCHAFT — src/modules/ma-profil/ProfilMaquette.jsx:871",
+    "was": "clic · « Ich komme » — Profil › MEINE FAHRGEMEINSCHAFT — src/modules/ma-profil/ProfilMaquette.jsx:872",
     "beleg": "src/modules/ma-profil/ProfilMaquette.jsx:442",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
@@ -6876,7 +6876,7 @@
    "titel_de": "Schicht absagen (Kann nicht)",
    "ereignis": {
     "art": "eingabe",
-    "was": "clic · « Kann nicht — Einsatzleitung informieren » — Plan · Schichtblatt — src/modules/maDesign2/plan/Plan.jsx:533",
+    "was": "clic · « Kann nicht — Einsatzleitung informieren » — Plan · Schichtblatt — src/modules/maDesign2/plan/Plan.jsx:535",
     "beleg": "src/modules/maDesign2/plan/planGesten.js:62",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
@@ -7026,7 +7026,7 @@
    "titel_de": "Fahrgemeinschaft beantworten",
    "ereignis": {
     "art": "eingabe",
-    "was": "clic · « ✓ Ich komme » — Plan · Schichtblatt · Meine Fahrgemeinschaft (FgSektion) — src/modules/maDesign2/plan/Plan.jsx:500",
+    "was": "clic · « ✓ Ich komme » — Plan · Schichtblatt · Meine Fahrgemeinschaft (FgSektion) — src/modules/maDesign2/plan/Plan.jsx:501",
     "beleg": "src/modules/maDesign2/plan/planGesten.js:167",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
@@ -7062,8 +7062,8 @@
    "titel_de": "Schichttag durchführen",
    "ereignis": {
     "art": "eingabe",
-    "was": "clic · « PSA vollständig — hiermit bestätigt » — Plan · Schichtblatt · « PSA & Sicherheit » — src/modules/maDesign2/plan/Plan.jsx:754",
-    "beleg": "src/modules/maDesign2/plan/Plan.jsx:758",
+    "was": "clic · « PSA vollständig — hiermit bestätigt » — Plan · Schichtblatt · « PSA & Sicherheit » — src/modules/maDesign2/plan/Plan.jsx:756",
+    "beleg": "src/modules/maDesign2/plan/Plan.jsx:760",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -7071,7 +7071,7 @@
      "geste": "maDesign2.psaBestaetigen",
      "profil": "mitarbeiter",
      "ecran": "Plan · PSA & Sicherheit",
-     "beleg": "src/modules/maDesign2/plan/Plan.jsx:758"
+     "beleg": "src/modules/maDesign2/plan/Plan.jsx:760"
     },
     {
      "geste": "maHeute.ichBinVorOrt",
@@ -7089,13 +7089,13 @@
      "geste": "maDesign2.istZeitErfassen",
      "profil": "mitarbeiter",
      "ecran": "Plan · Nach der Schicht",
-     "beleg": "src/modules/maDesign2/plan/Plan.jsx:727"
+     "beleg": "src/modules/maDesign2/plan/Plan.jsx:729"
     },
     {
      "geste": "maDesign2.lnHochladen",
      "profil": "mitarbeiter",
      "ecran": "Plan · LN hochladen",
-     "beleg": "src/modules/maDesign2/plan/Plan.jsx:860"
+     "beleg": "src/modules/maDesign2/plan/Plan.jsx:862"
     }
    ],
    "endSignal": {
@@ -11729,7 +11729,7 @@
     "Le niveau 5 « Lernt selbst » n'est relié ni aux avis ni à jaMessen : brancher josan_rueckmeldung + zwilling_autonomie_messung vers une proposition de niveau"
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/modules/assistent/lernenRepository.js:22 (josan.lernen)\"],\"granularite\":\"aucun\"}",
+    "regler": "{\"wo\":[\"src/modules/assistent/lernenRepository.js:23 (josan.lernen)\"],\"granularite\":\"aucun\"}",
     "kette": "rien : l'apprentissage ne change que l'ordre des exemples, jamais un niveau d'autonomie"
    },
    "paie": false,
@@ -14168,7 +14168,7 @@
      "geste": "maDesign2.problemMelden",
      "profil": "mitarbeiter",
      "ecran": "Plan · Problem melden",
-     "beleg": "src/modules/maDesign2/plan/Plan.jsx:825"
+     "beleg": "src/modules/maDesign2/plan/Plan.jsx:827"
     }
    ],
    "endSignal": {
@@ -14201,8 +14201,8 @@
     },
     {
      "art": "eingabe",
-     "was": "clic · « Jetzt melden » — Plan · Feuille « Problem melden » (ProblemBlatt) — src/modules/maDesign2/plan/Plan.jsx:807",
-     "beleg": "src/modules/maDesign2/plan/Plan.jsx:825",
+     "was": "clic · « Jetzt melden » — Plan · Feuille « Problem melden » (ProblemBlatt) — src/modules/maDesign2/plan/Plan.jsx:809",
+     "beleg": "src/modules/maDesign2/plan/Plan.jsx:827",
      "abgeleitet": "premier geste (déclencheur, écran)",
      "von": "D1.maDesign2.problemNotfall"
     }
@@ -19021,13 +19021,13 @@
     {
      "geste": "leitstand.bilanzAnzeigen",
      "profil": "chefin",
-     "ecran": "src/modules/zwillingRegler/q1Konzept/BilanzSchluss.jsx:37",
-     "beleg": "src/modules/zwillingRegler/q1Konzept/BilanzSchluss.jsx:45"
+     "ecran": "src/modules/zwillingRegler/q1Konzept/BilanzSchluss.jsx:44",
+     "beleg": "src/modules/zwillingRegler/q1Konzept/BilanzSchluss.jsx:52"
     }
    ],
    "endSignal": {
     "was": "écriture du dernier pas : nichts (aucun signal de fin)",
-    "beleg": "src/modules/zwillingRegler/q1Konzept/BilanzSchluss.jsx:45",
+    "beleg": "src/modules/zwillingRegler/q1Konzept/BilanzSchluss.jsx:52",
     "abgeleitet": "écriture du dernier pas"
    },
    "weiter": [],
@@ -30053,6 +30053,12 @@
      "beleg": null
     },
     {
+     "geste": "projekte.vertragsdatenSpeichern",
+     "profil": "projektmanager",
+     "ecran": "ProjektAuftrag",
+     "beleg": null
+    },
+    {
      "geste": "projekte.baustelleZuordnen",
      "profil": "projektmanager",
      "ecran": null,
@@ -30080,12 +30086,6 @@
      "geste": "projekte.machbarkeitVarianteVerwerfen",
      "profil": "projektmanager",
      "ecran": null,
-     "beleg": null
-    },
-    {
-     "geste": "projekte.vertragsdatenSpeichern",
-     "profil": "projektmanager",
-     "ecran": "ProjektAuftrag",
      "beleg": null
     }
    ],

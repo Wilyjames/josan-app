@@ -8,7 +8,6 @@
 //    aucun px ; aucun fichier épinglé ; DispoChatFaeden.jsx intouché (garde ma-chat-sprache-ui ⑥ : seul le brouillon y passe).
 //  Données inventées. Paie : jamais lue (attrape par nom, surveillant de C).
 // ============================================================
-import { meinZwillingVor } from "../c4-gardes-1223/_meinZwilling.js";
 import fs from "node:fs";
 import { vorParcours } from "../c2-parcours-1222/_komplemente.js";   // V2 §4.2 (concept:v2_parcours_1222, AUS) : ses ajouts exacts retirés avant de comparer
 import path from "node:path";
@@ -112,9 +111,8 @@ describe("③ gardes", () => {
     // css:v2_reiter_ohne_emoji_1222 (P6b, choix (a) COORD2) : un fichier changé n'est admis que si, ses compléments nommés retirés, il est la base à l'octet
     // 22.12.2026 : `--diff-filter=a` laisse de côté les fichiers NEUFS (plan1222/profile/MeinZwilling.jsx porte par hasard un nom épinglé, il n'existe pas à la base).
     // planspiel:fassung_1223 (ordre du Chef 23.12. ; AUS : le bouton rend null) : LISTE FERMÉE des deux compléments de PlanspielTor.jsx ; tout autre écart reste rouge.
-    const TOR_FASSUNG = [[" import { FassungKnopf } from \"./fassungKnopf1223.jsx\";   /* FASSUNG 1223 (planspiel:fassung_1223 ; AUS : null, rien) */", ""], ["<FassungKnopf profil={profil} />{/* FASSUNG 1223 */}", ""],
-      ['onClick={() => setReiter("planspiel")}>{tt("Leitwerk")}</button>', 'onClick={() => setReiter("planspiel")}>{tt("Planspiel")}</button>']];   // 7920a623274 (Chef, 23.12) : le nom lu devient « Leitwerk »
-    const ohneFassung = (t, f) => (f.endsWith("/PlanspielTor.jsx") ? TOR_FASSUNG.reduce((x, [neu, alt]) => { expect(x.split(neu).length, neu).toBe(2); return x.replace(neu, alt); }, t) : f === "src/modules/tagesbericht/components/MeinZwilling.jsx" ? meinZwillingVor(t) : t);
+    const TOR_FASSUNG = [[" import { FassungKnopf } from \"./fassungKnopf1223.jsx\";   /* FASSUNG 1223 (planspiel:fassung_1223 ; AUS : null, rien) */", ""], ["<FassungKnopf profil={profil} />{/* FASSUNG 1223 */}", ""]];
+    const ohneFassung = (t, f) => (f.endsWith("/PlanspielTor.jsx") ? TOR_FASSUNG.reduce((x, [neu, alt]) => { expect(x.split(neu).length, neu).toBe(2); return x.replace(neu, alt); }, t) : t);
     // PlanspielTor.jsx et ZwillingModulBand.jsx (22.12, clés AUS) : leurs compléments sont dans la même liste fermée, _komplemente.js (vorParcours).
     expect(out.split("\n").filter(Boolean).filter((f) => ohneReiterEmoji(vorParcours(f, ohneFassung(lies(f), f)), f) !== amBasis(f)).join("\n")).toBe("");
     const s = lies("src/lib/dossierAudit3_1219.js");

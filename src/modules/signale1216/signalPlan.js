@@ -222,7 +222,7 @@ export const SIGNALE = Object.freeze([
     { moment: { art: "daten" }, familie: "lv", vorher: ["regel:lv_alarm", "server:n3-lv-verbrauch", "browser:lv-alarm"], grund: "3 Wege → einer ; die Kopie an chefin fällt weg." }),
   T("plan_lv", "Leistungsverzeichnis im Plan", "projekte_ablauf_lv_lose_fuehren#2", ["projektmanager"], "digest", "Einmal am Tag",
     { moment: { art: "daten" }, vorher: ["glocke:plan_lv"], grund: "Die Kopien an master und einsatzleiter fallen weg." }),
-  T("stunden_ohne_lv", "Stunden ohne LV-Position", "projekte_ablauf_projekt_aufsetzen#3", ["projektmanager"], "digest", "Einmal am Tag",
+  T("stunden_ohne_lv", "Stunden ohne LV-Position", "projekte_ablauf_projekt_aufsetzen#4", ["projektmanager"], "digest", "Einmal am Tag",
     { moment: { art: "daten" }, vorher: ["regel:stunden_ohne_lv"], grund: "Hors registre: jetzt mit Ablauf." }),
   T("nachtrag_eingereicht", "Nachtrag zur Entscheidung", "d1_befehle_nachtrag_entscheiden#1", ["chefin"], "sofort", "Beim Einreichen",
     { moment: { art: "ereignis" }, frist: { wt: 3 }, eigene: true, vorher: ["glocke:nachtrag_eingereicht"], grund: "Unverändert: die Entscheidung der GF." }),

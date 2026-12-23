@@ -80,12 +80,7 @@ ${BAND} .zentrale-glied.an::after{content:"";position:absolute;left:12px;right:1
 .shell .main>.mainbar .mainbar-tools.mainbar-tools :is(.mbt,.nbell,.tut-anstoss):not(:focus-visible){border-color:transparent;outline-color:transparent;border-radius:12px;background:transparent;box-shadow:none;transition:background-color var(--me-ruhig),color var(--me-ruhig)}
 .shell .main>.mainbar .mainbar-tools.mainbar-tools :is(.mbt,.nbell,.tut-anstoss):not(:focus-visible):hover{background:var(--me-wahl);color:var(--tinte);transform:none}
 .shell .main>.mainbar .mainbar-tools.mainbar-tools{gap:4px}
-/* ── 8 · la barre de gauche : des lignes calmes, l'entrée ouverte sur un fond doux et un trait fin ── */
-.side .side-nav.side-nav .side-grp-items>button,.side .side-nav.side-nav .nav-fav-zeile>button:first-child{border-radius:12px;transition:background-color var(--me-ruhig),color var(--me-ruhig)}
-.side .side-nav.side-nav .side-grp-items>button:not(.on):hover{background:color-mix(in srgb,var(--nacht-elfenbein) 6%,transparent)}
-.side .side-suche.side-suche{height:44px;border-radius:12px}
-.side .side-nav.side-nav .side-grp.nav-fav>.side-grp-h.nav-fav-kopf{opacity:.92}
-.side .side-nav.side-nav .nav-fav-zeile>button:first-child>span:last-child{white-space:normal;line-height:1.25}
+/* ── 8 · la barre de gauche (.side) : rien ici. Ordre du Chef, 23.12., 19:20 : la navigation reste comme elle était. ── */
 /* ── 9 · dans une fenêtre : un bouton long passe à la ligne entier, une date se met sous son libellé comme les autres champs ── */
 .frage-box>.m-actions{flex-wrap:wrap}
 /* les deux grandes fenêtres du Zwilling : le voile prenait la couleur du texte, donc clair en sombre (leurs sources sont figées par des tests) */
@@ -93,7 +88,6 @@ ${BAND} .zentrale-glied.an::after{content:"";position:absolute;left:12px;right:1
 .zvr-ueber .zvr-chip.zvr-chip small{opacity:.9}
 .frage-box>.m-actions>button{flex:0 1 auto}
 .modal-bg>.modal label.lbl>.datum-feld{display:flex;width:100%}
-.side .side-foot.side-foot :is(.lang-sel,.side-out).lang-sel,.side .side-foot.side-foot .side-out.side-out{border-radius:12px}
 /* ── 10 · ce qui ferme la page (bande du Zwilling, pilotage, Josan) attend qu'elle soit posée, puis paraît : avant, il se montrait en haut et se faisait pousser ── */
 .shell .content>:is([data-anker="zwilling.modul-band"],[data-anker="josan-band-ende"],[data-anker^="t45-"]){animation:me-spaet .2s ease-out .7s backwards}
 }

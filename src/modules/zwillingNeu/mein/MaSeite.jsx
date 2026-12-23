@@ -16,11 +16,11 @@ const L = (x) => (Array.isArray(x) ? x : []), VORN = 5;
 const karte = (z) => ({ id: z.id, was: `${z.zahl ? `${z.zahl} ` : ""}${tt(z.verb)}`, wo: z.sub || null, wann: z.due && z.due !== "offen" ? tt(z.due) : null, folge: null, bis: null, warumDu: "", schwere: z.g === 0 ? "rot" : "orange", geste: z.knopf || (z.tuer ? "Jetzt erledigen" : "Auf „Heute“ ansehen"), ziel: z });
 
 /**
- * @param stand      { zeilen, bereit, nichtGelesen } de Heute ; null = Heute n'a pas encore calculé
+ * @param stand      { zeilen, bereit, nichtGelesen } de Heute ; null = Heute n'a pas encore calculé ; `zuLange` : toujours rien après 20 s, l'ancienne vue s'ouvre d'elle-même
  * @param bereiche   les domaines de sa chaîne (zwillingMa/kette.js, sans mot de paie) ; `laedt` : des domaines se lisent encore ; `luecke` : l'un d'eux n'a pas répondu
  * @param schichten  ses prochaines Schichten (lib/woche.js) ; null = plan pas lu
  */
-export default function MaSeite({ stand, bereiche, laedt = false, luecke = false, schichten, onTun, onHeute, weiteres = null }) {
+export default function MaSeite({ stand, zuLange = false, bereiche, laedt = false, luecke = false, schichten, onTun, onHeute, weiteres = null }) {
   const [alle, setAlle] = useState(false), [auf, setAuf] = useState(false), [mehr, setMehr] = useState(false);
   const zeilen = L(stand && stand.zeilen).map(karte), nicht = L(stand && stand.nichtGelesen), bereit = !!(stand && stand.bereit);
   // ce qui est bloqué d'abord, puis ce qui attend depuis le plus longtemps
@@ -29,7 +29,7 @@ export default function MaSeite({ stand, bereiche, laedt = false, luecke = false
   return (
     <Zn data-schirm="ma" data-anker="ma-zwilling-neu">
       <ZnAbschnitt data-anker="zn.ma.jetzt" titel={<ZnTitel>{tt("Was jetzt bei dir liegt")}</ZnTitel>} neben={bereit && zeilen.length > VORN && !alle ? `${VORN} ${tt("von")} ${zeilen.length}` : null}>
-        {!bereit ? <><Hinweis role="status">{tt("Deine Aufgaben werden gelesen …")}</Hinweis>{!stand ? <ZnKnopf haupt data-geste="zn-ma-heute" onClick={onHeute}>{tt("„Heute“ öffnen")}</ZnKnopf> : null}</>
+        {!bereit ? <><Hinweis role="status" data-anker={zuLange ? "zn.ma.nicht-gelesen" : "zn.ma.liest"}>{tt(zuLange ? "Deine Aufgaben: nicht gelesen. Unten steht die bisherige Ansicht." : "Deine Aufgaben werden gelesen …")}</Hinweis>{!stand || zuLange ? <ZnKnopf haupt data-geste="zn-ma-heute" onClick={onHeute}>{tt("„Heute“ öffnen")}</ZnKnopf> : null}</>
           : zeilen.length ? <ZnListe eintraege={alle ? zeilen : zeilen.slice(0, VORN)} oeffnen={onTun} />
             : <Hinweis data-anker="zn.nichts">{tt(nicht.length ? "Nichts offen, soweit gelesen." : "Gerade liegt nichts bei dir.")}</Hinweis>}
         {bereit && !alle && zeilen.length > VORN ? <ZnKnopf data-geste="zn-alle" onClick={() => setAlle(true)}>{tt("Alle ansehen")} ({zeilen.length})</ZnKnopf> : null}
@@ -44,7 +44,7 @@ export default function MaSeite({ stand, bereiche, laedt = false, luecke = false
         {!schichten ? <Hinweis>{tt("Dein Plan ist noch nicht gelesen.")}</Hinweis> : schichten.length ? <ul className="zn-reihen">{schichten.slice(0, 3).map((s) => <Reihe key={s.id} data-schicht={s.id} was={s.wann} unter={[s.wo, s.offen ? tt("noch nicht bestätigt") : ""].filter(Boolean).join(" · ")} />)}</ul>
           : <Hinweis>{tt("Es ist keine Schicht geplant.")}</Hinweis>}
       </ZnAbschnitt>
-      {weiteres ? <details className="zn-mehr" data-anker="zn.weiteres" onToggle={(e) => { if (e.currentTarget.open) setMehr(true); }}><summary>{tt("Alles, was über dich läuft")}</summary><div>{mehr ? weiteres() : null}</div></details> : null}
+      {weiteres ? <details key={zuLange ? "auf" : "zu"} open={zuLange || undefined} className="zn-mehr" data-anker="zn.weiteres" onToggle={(e) => { if (e.currentTarget.open) setMehr(true); }}><summary>{tt("Alles, was über dich läuft")}</summary><div>{mehr || zuLange ? weiteres() : null}</div></details> : null}
     </Zn>
   );
 }

@@ -3658,9 +3658,9 @@ export function zeileWartet(rohKey,id,liste=null){
   if(DEMO||id==null)return false;const key=echteKey(rohKey);const e=ausstandLesen()[key];if(!e||typeof e.json!=="string")return false;
   const finde=(w)=>{const l=liste?w&&w[liste]:w;return Array.isArray(l)?l.find((x)=>x&&String(kennung(x))===String(id)):!liste&&l&&typeof l==="object"?l[id]:undefined;};   // state:ln est une carte { clé: rec }
   const m=finde(liesGemerkt(e.json));if(!m)return false;
-  const b=basisLesen()[key];const alt=typeof b==="string"?finde(liesGemerkt(b)):undefined;
+  const b=basisLesen()[key];const alt=finde(typeof b==="string"?liesGemerkt(b):standVorSchlange(key,e.json));
   return !alt||!gleichwertig(alt,m);
-}
+}let standVor={key:null,json:null,w:undefined};function standVorSchlange(key,json){if(standVor.key!==key||standVor.json!==json){const w=spiegelLesen(key,undefined);standVor={key,json,w:JSON.stringify(w)===json?undefined:w};}return standVor.w;}   // MA-TELEFON 23.12 : pendant l'envoi (dépôt sans lecture de départ) le miroir dit encore l'état du serveur ; sans lui, TOUTES les lignes de la liste passaient pour « wartet auf Netz »
 /** MA-TELEFON 23.12.2026 — les lignes NEUVES d'une sous-liste (« anfragen » de state:fuelreq) encore dans la file : leurs `feld`, joints par
  *  « | » (texte stable, fait pour useSyncExternalStore). La file est durable : la marque survit à un rechargement. */
 export function neueInDerSchlange(rohKey,liste,feld){
