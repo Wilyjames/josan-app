@@ -5,16 +5,16 @@
 //  N véhicules qui dépose plus de N demandes. La machine montre,
 //  l'homme regroupe (Wortlaut 34).
 // ============================================================
-import { useEffect, useRef } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { useEffect, useRef } from "react"; import { useAutomatikDarf } from "../../../lib/automatikTor.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { tt } from "../../../i18n.js"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx"; import { FAHRG_KEY } from "../repository.js";   // T28 (12.11) : la panne n'est pas « rien »
 import { notificationsRepository } from "../../notifications/repository.js"; import { konfliktGlocken, FG_NUR_LESEN } from "../fgSchreibweg.js";   // 30.10.2026 · audit 07-B-03, B-04
 
 export default function FgNichtOptimiert({ zusammen = [], leer = [], doppel = [],
   erkannt = [], konflikte = [], onFahrtAusVorschlag, darfIchSchreiben = false }) {
-  const gesendet = useRef("");   // 07-B-04 : la signature du dernier lot parti
+  const automatik = useAutomatikDarf(); const gesendet = useRef("");   // 07-B-04 : la signature du dernier lot parti
   // §16 — l'alerte carburant part chez Kraftstoff, id déterministe :
   // elle se remplace au fil des jours, elle ne s'empile pas. 07-B-04 : et seulement d'une session qui ÉCRIT, une fois par contenu.
-  useEffect(() => {
+  useEffect(() => { if (!automatik) return;   // 23.12 · C4-ABNAHME-3 : réglages pas lus = rien ne s'écrit seul (lib/automatikTor.js)
     const { senden, signatur } = konfliktGlocken(konflikte, { darf: darfIchSchreiben, zuletzt: gesendet.current }); if (!senden) return; gesendet.current = signatur;
     // Un LOT : une lecture pour tous les conflits, pas une par conflit.
     notificationsRepository.sendeAlle(konflikte.map((k) => ({
@@ -23,7 +23,7 @@ export default function FgNichtOptimiert({ zusammen = [], leer = [], doppel = []
       prioritaet: "warnung", titel: tt("Kraftstoff-Anfragen prüfen"),
       text: k.text, ziel: { view: "fuel" },
     }))).catch(() => { gesendet.current = ""; });
-  }, [konflikte, darfIchSchreiben]);
+  }, [konflikte, darfIchSchreiben, automatik]);
 
   const nichts = !zusammen.length && !leer.length && !doppel.length && !erkannt.length && !konflikte.length;
 
