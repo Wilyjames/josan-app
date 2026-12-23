@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import Ablaeufe, { Buendel } from "../Ablaeufe.jsx";
-import { DISPO_ALLOW } from "../../../../lib/roles.js";
+import { ALLE_PROFILE, DISPO_ALLOW } from "../../../../lib/roles.js";
 import { gesteFuer, SCHIRM_NAME } from "../gesten.js";
 import { ablaeufeSicht, antwortenVon, buendeln, lageSatz, laufendJe, ursacheVon, gruppeVon, katalogSuchen, katalogSicht, meinSchritt } from "../sicht.js";
 import { hoeren, vomServer, _serverWiederFragen } from "../laden.js";
@@ -181,5 +181,13 @@ describe("Abläufe nach dem Planspiel", () => {
   });
   it("une lecture tombée se lit sur le bloc fermé, sans l'ouvrir", () => {
     const h = renderToStaticMarkup(<Ablaeufe quellen={{ ...Q, kettenDossiers: null }} heute={PROBE_HEUTE} />); expect(/<summary>([^<]*)<\/summary>/.exec(h)[1]).toContain("1 nicht gelesen");
+  });
+  it("der Tag steht in jeder Zeile, die einen hat, vor dem Titel", () => {
+    const l = ablaeufeSicht(Q, O).eintraege, h = renderToStaticMarkup(<Ablaeufe quellen={Q} heute={PROBE_HEUTE} />); expect(l.find((e) => e.id === "v3").tag).toMatch(/^(seit|bis) (Mo|Di|Mi|Do|Fr|Sa|So) \d\d\.\d\d\.$/);
+    for (const e of l.slice(0, 5)) if (e.tag) expect(h).toContain(`<span class="abn-tag">${e.tag}</span> · `);
+  });
+  it("eine Untersuchung im freien Text: nur wer medizinische Unterlagen lesen darf", () => {
+    const D = probeDossiers(); D.ketten.find((x) => x.kette.id === "v3").kette.kontext.anlass = "Bahnarzt-Untersuchung abgelaufen";
+    for (const profil of ALLE_PROFILE) expect([profil, JSON.stringify(ablaeufeSicht({ ...Q, dossiers: D }, { ...O, profil })).includes("Bahnarzt")]).toEqual([profil, ["master", "chefin", "verwaltung"].includes(profil)]);
   });
 });

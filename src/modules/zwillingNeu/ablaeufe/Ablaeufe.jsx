@@ -47,7 +47,7 @@ const kurzVon = (g) => KURZ[g.art] || (g.art === "ja" ? g.text.replace("Schritt 
 function Zeile({ e, erste, laeuft, alt, onOeffnen, onGeste }) {
   return (
     <li className="abn-zeile" data-ton={TON[e.zustand]} data-karte={e.id}>
-      <button type="button" className="abn-auf" data-ablauf={e.id} data-zustand={e.zustand} onClick={() => onOeffnen(e.id)}><span>{e.zustand === "gruen" ? null : <span className="abn-hoer">{tt(e.zustandText)}: </span>}{e.anlass ? `${e.anlass} · ` : ""}{e.name}</span></button>
+      <button type="button" className="abn-auf" data-ablauf={e.id} data-zustand={e.zustand} onClick={() => onOeffnen(e.id)}><span>{e.zustand === "gruen" ? null : <span className="abn-hoer">{tt(e.zustandText)}: </span>}{e.tag ? <><span className="abn-tag">{e.tag}</span> · </> : null}{e.anlass ? `${e.anlass} · ` : ""}{e.name}</span></button>
       {e.geste ? <GesteKnopf kurz e={e} haupt={erste} laeuft={laeuft || (alt && ["weitergeben", "ja"].includes(e.geste.art))} onGeste={onGeste} /> : <span className="abn-pfeil" aria-hidden="true" />}
     </li>
   );
