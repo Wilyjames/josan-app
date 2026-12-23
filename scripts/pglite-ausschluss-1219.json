@@ -1,7 +1,7 @@
 {
  "regel": "n°46 / n°48 — NON PROUVÉ (PGlite) : hors suite par défaut, la garde les refuse si on les lance",
  "quelle": "docs/c3/garde-pglite-1219-bancs.txt",
- "anzahl": 1745,
+ "anzahl": 1746,
  "pfade": [
   "scripts/c2-403/__tests__/c2-403-c2.test.mjs",
   "scripts/c2-403/__tests__/c2-403-erschoepft.test.mjs",
@@ -172,6 +172,7 @@
   "src/__tests__/c2-besoins-i166c-1219/prognose-ist-felder-pglite.test.js",
   "src/__tests__/c2-blockaden-1223/blockaden-pglite.test.js",
   "src/__tests__/c2-blockaden-1223/tempo-pglite.test.js",
+  "src/__tests__/c2-blockaden-1223/zuordnung-pglite.test.js",
   "src/__tests__/c2-direkt-serveur-1223/fassung-ablegen-pglite.test.js",
   "src/__tests__/c2-direkt-serveur-1223/fassung-je-konto-pglite.test.js",
   "src/__tests__/c2-ersatz-schicht-1222/ersatz-schicht-1222-pglite.test.js",

@@ -71,3 +71,7 @@ Branche `c2/blockaden-1223`, base `309f79cdf0e`. Rien n'a été écrit ni lu en 
 ## « Das macht: … » (COORD2 16:29, point 2)
 Chaque étape du catalogue dit maintenant qui en répond, dans l'app et dans les données du Planspiel. Aucune migration, aucune clé, aucun droit changé. Détails et deux patchs à poser : `C2-WER-MACHT-ES.md`.
 Joué en UTC et en Berlin : `c2-plafonds-1223`, `c2-blockaden-1223`, `plan1222`, `planspielFassung`. Restent rouges, avec ou sans ce lot : `ansicht-1222-chromium`, `ville-autopilot-chromium` ; et, joués en UTC seulement, `ablaeufe-v2-1216`, `dossier-warum-1219`, `ueberwachung-r8`.
+
+## La recherche des Zuordnungen au serveur (COORD2 17:10)
+Migration 20261223144100 (après 140000 et 141000), clé `zuordnung:suchen_server_1223`, éteinte. Le serveur propose chaque heure une Baustelle pour les Tankbelege et les pièces des demandes ; une personne décide. Détails : `C2-ZUORDNUNG-SUCHEN.md`.
+Joué : `zuordnung-pglite` 11/11, `datencenter`, `r355-p20`, `t10-gs` en UTC et en Berlin ; en UTC aussi `m2-s-droits`, `zwillingRegler`, `lib/vernetzung`, `hygiene-base`. Restent rouges sans ce lot aussi : `dossier-warum-1219`, `ueberwachung-r8` (une ligne citée), `regler-1213-schirm` (délai de 20 s). Pas joué : une vraie base, l'écran dans un navigateur.
