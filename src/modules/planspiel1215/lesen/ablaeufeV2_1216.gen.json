@@ -53019,6 +53019,91 @@
    ]
   },
   {
+   "id": "projekte_lnversanddaten",
+   "name": "Ln Versand Daten",
+   "profil": "projektmanager",
+   "ausloeser": "Ein Geste im Schirm LnVersandSchirm.jsx",
+   "schritte": [
+    {
+     "nr": 1,
+     "titel": "Ln Versand Daten: Absender Aendern",
+     "kennung": [
+      {
+       "funktion_id": null,
+       "titel": "Ln Versand Daten: Absender Aendern"
+      }
+     ],
+     "profil": "projektmanager",
+     "auch": [
+      "statistiker"
+     ],
+     "gesteId": "scan.src/modules/projekte/lnVersand/lnVersandDaten.js:80",
+     "geste": "src/modules/projekte/lnVersand/lnVersandDaten.js:80",
+     "schirm": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:172",
+     "bereich": "projekte",
+     "recht": "module",
+     "rechtZeile": "src/lib/roles.js:1574",
+     "ausloeser": {
+      "art": "klick"
+     },
+     "quelle": "scanner"
+    },
+    {
+     "nr": 2,
+     "titel": "Ln Versand Daten: Eingang Erledigen",
+     "kennung": [
+      {
+       "funktion_id": null,
+       "titel": "Ln Versand Daten: Eingang Erledigen"
+      }
+     ],
+     "profil": "projektmanager",
+     "auch": [
+      "statistiker"
+     ],
+     "gesteId": "scan.src/modules/projekte/lnVersand/lnVersandDaten.js:118",
+     "geste": "src/modules/projekte/lnVersand/lnVersandDaten.js:118",
+     "schirm": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:350",
+     "bereich": "projekte",
+     "recht": "module",
+     "rechtZeile": "src/lib/roles.js:1574",
+     "ausloeser": {
+      "art": "klick"
+     },
+     "quelle": "scanner"
+    }
+   ]
+  },
+  {
+   "id": "tagesbericht_ablaufrepository",
+   "name": "Ablauf",
+   "profil": "jedes",
+   "ausloeser": "Ein Geste im Schirm AblaufVerwaltung.jsx",
+   "schritte": [
+    {
+     "nr": 1,
+     "titel": "Ablauf: Schreiben",
+     "kennung": [
+      {
+       "funktion_id": null,
+       "titel": "Ablauf: Schreiben"
+      }
+     ],
+     "profil": "jedes",
+     "gesteId": "scan.src/modules/tagesbericht/ablaufRepository.js:84",
+     "geste": "src/modules/tagesbericht/ablaufRepository.js:84",
+     "schirm": "src/modules/tagesbericht/components/AblaufVerwaltung.jsx:151",
+     "bereich": "koordination",
+     "recht": "module",
+     "rechtZeile": "src/lib/roles.js:1567",
+     "ausloeser": {
+      "art": "klick"
+     },
+     "quelle": "scanner"
+    }
+   ]
+  },
+  {
    "id": "tagesbericht_steuerungrepository",
    "name": "Steuerung",
    "profil": "jedes",

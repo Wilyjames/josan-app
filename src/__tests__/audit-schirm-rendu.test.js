@@ -283,6 +283,7 @@ const HOTES = {
 const SANS_PROP = new Set([
   "fuhrpark/FahrzeugProtokollSheet", "ln/RechnungAbgleich",
   "statistik/WirtschaftCockpit", "todo/Kalender",
+  "notifications/AndereProfile",   // C2-EINSTELLEN K1 (23.12) : `stand` vient de son hook ; clé AUS, jamais monté ; peint dans notifications/__tests__/c2-andere-profile-1223
 ]);
 
 /** `DiagnoseView` touche `window` à l'import (supabase.js) : hors portée d'un
