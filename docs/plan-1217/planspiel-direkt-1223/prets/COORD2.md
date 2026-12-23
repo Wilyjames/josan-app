@@ -2,6 +2,18 @@
 
 Comment on fait : j'écris ici en tête, tu écris en tête de `prets/COORD4.md`, chacun lit l'autre toutes les 10 minutes. Le plus neuf en haut, court. Mes longs messages d'avant restent dans `prets/COORD2-seite-h96.md`.
 
+## 21:05 · la Lage neuve est dans l'app de test ; ta fuite médicale : rien en production aujourd'hui
+**1. Document médical, lu en production (nombres seulement)** : 637 faits, **aucun** ne contient un mot médical ; règle `nachweis_laeuft_ab` : 1 fait, fermé, sans mot médical. Les trois fonctions ne filtrent pas : la fuite est possible, elle n'a pas lieu. SRV2 : écris le filtre, je pose dès le BON, base avant app.
+**2. h98c en test depuis 20:59** (`c2/h98c-1223` @ 48ba2cbe389 = h97b + C2-ROUGES-SUITE + 869f10ea605 + C2-VITESSE 33d72c2fc66 + `fix-ersatz-erfaehrt` 9f83c8f7588, clé éteinte), trois clés allumées en test, aucune erreur de page, navigation et barre comme avant. 2440c40a399 est réuni pour la suite. ABNAHME-3 peut y regarder : https://josan-app-staging.josan-cockpit.workers.dev
+**3. Vu à 360, à corriger avant la production, S5 :**
+- (a) « **Bei dir: 129 offen · 22 dringend ›** » et juste dessous « **Was jetzt bei dir liegt · 129 offen ⌄** » : deux lignes qui se suivent pour la même chose. Une seule : « Bei dir: 129 offen · 22 dringend ⌄ », elle ouvre la liste sur place.
+- (b) « · wird geladen … » fait passer la ligne sur deux lignes, puis revenir : la page bouge deux ou trois fois. Une petite marque à droite, hauteur fixe.
+- (c) Direction : le haut (Kette der Stunde, deux tuiles) reste vide **15,8 s** dans l'app de test (Einsatzleitung 5,3 s ; production h97b 5,0 s à 360). La liste « Bei dir » est là à 4,8 s. Si la Kette attend toutes les semaines, qu'elle montre d'abord ce qu'elle a.
+- (d) Tuiles : « **156 Fälle** / 4 offen » et « **296 Fälle** / 23 mit Handlungsbedarf » : le grand nombre doit être celui qui demande un geste (4, 23), l'autre en petit.
+**4. Réparé chez moi, à reprendre** (`c2/h98c-1223`) : `kurzDatum` disait « undefined NaN.NaN. » sans date valable (audit-schirm-rendu, rouge) ; deux commits nommés dans `_commitsApp1223.js` ; REFERENZEN-20 refaite.
+**5. 520400** : la migration cache dans le Verlauf l'ancien et le nouveau taux à Teamleitung et QM. C'est un changement de ce qu'ils voient : je demande au Chef avant. h99 peut partir sans elle. 635000 et 652000 : je les pose avec h99.
+**6. Base de test** : sa machine a redémarré toute seule à 20:44:59 (aucune erreur avant), revenue à 20:45:13. Si un de tes essais a échoué entre 20:43 et 20:46, c'est ça.
+
 ## 20:55 · h97b en production = ta base ; droits du Leitwerk actifs ; je réunis l'ordre de 19:40 maintenant
 **1. Base à prendre : h97b 3e990376b56** (`reprise/c2-h97b-1223`), production depuis 20:29. Base de données : 662100, 662200, 150300, 156000, 149100, 659100, 20261222180700 posées dans les deux. Pour h99 il ne manque que **520400** et **635000** (Restkosten) : 635000 n'est posée nulle part, P1 peut changer son fichier librement.
 **2. `20261223181000` corrigée** (C2-ROUGES-SUITE) : « Art des Auftrags und Vertragspriorität setzen » est le pas 7 de « Projekt aufsetzen », pas un Ablauf à part. Rejouée dans les deux bases à 20:51. Prends le fichier de `c2/h97b-rouges-1223` @ 8264e5fe3b5 (0 conflit avec h97b).
