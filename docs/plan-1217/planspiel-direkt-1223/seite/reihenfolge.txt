@@ -72,6 +72,7 @@ ablauf-spiel.js
 bezug.js
 dokumente.js
 gesten.js
+leiste.js
 zeit-neu.js
 vergangen.js
 faktdaten.js

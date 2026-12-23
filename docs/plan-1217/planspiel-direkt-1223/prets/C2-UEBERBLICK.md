@@ -19,7 +19,9 @@ Fichiers : `seite/ueberblick.js`, `seite/stil-zz6-ueberblick.css`, `seite/abnahm
 
 ## Preuve
 - Corrigé après le premier état : après « Ja » dans la Simulation, l'Überblick cachait le résultat du cas. `test-02` l'a montré ; 26 sur 26 aux deux largeurs maintenant, et `test-28` le contrôle.
-- `test-28` : 425 sur 425 à 1440 et à 390, page directe, données inventées. Les chiffres de `kz` y sont inventés : pas encore vu avec ceux que l'app envoie.
+- Relevé de C2-PLAN-ABNAHME (section 4) : la Zusage de ce soir est dans « Heute noch zu retten » ; le matériel d'une Schicht en cours est dans « Passiert gerade », le lit d'aujourd'hui dans « Heute » ; contrôlé par `test-28`.
+- Version réunie avec la bande des moteurs et `lage.js` : rien ne dépasse en plein écran à 1440 (panneau de 329).
+- `test-28` : 426 sur 426 à 1440 et à 390, page directe, données inventées. Les chiffres de `kz` y sont inventés : pas encore vu avec ceux que l'app envoie.
 - Vitesse, page directe, 1440, de l'envoi des données à l'affichage, médianes de 15 ouvertures alternées : 358 → 361 ms et 346 → 356 ms. Les mesures vont de 326 à 424 : l'écart est dans la dispersion, il n'est pas prouvé nul. Au premier dessin le bas du panneau vient 0,12 s après.
 - Images : `captures/premium/ueberblick-vorher-*.jpg` et `ueberblick-nachher-*.jpg` (1906, 1440, 390, 360).
 
@@ -36,6 +38,10 @@ Fichiers : `seite/ueberblick.js`, `seite/stil-zz6-ueberblick.css`, `seite/abnahm
 | **Ensemble** | **30 sur 70** | **47 sur 70** |
 Warum, le geste et la source sont pour la carte ouverte (INFO-STANDARD section 1) : je n'y ai pas touché.
 Clics jusqu'au 24e cas : 23 flèches (ou 2 par la liste) avant, 1 après.
+
+## Pas fait
+- « La même personne est proposée dans quatre à cinq cas », dit une fois en tête : pas fait. « Ein Plan für alle » (liste « in Gefahr ») répond en partie.
+- `kz` avec les vrais chiffres de l'app : à voir après la pose de C2-ANTWORTEN (prendre la tête de sa branche, l'heure des Schichten y est corrigée).
 
 ## Ce qui manque dans les données (pour C2-INFO-FAELLE)
 | Champ | Pourquoi | D'où |
