@@ -48,11 +48,12 @@ async function vorgaengeMitOrt(K, { vg, ROH, APPSTAND, projekte, tagVon, berlinM
   if (vg.some((v) => liste(v.teile).some((t) => t.startsWith('dossier:dokument:')) && !liste(v.schichten).length)) try {
     const r = ablaufVorschau({ weeks: A.weeks, sd: A.sd, maDokumente: A.maDokumente, dokumentTypen: A.dokumentTypen, qualis: Array.isArray(A.qualis) ? A.qualis : null, maFunktionen: A.maFunktionen, jetzt: new Date(K.jetzt) })
     const je = new Map(Object.entries(schichten).map(([id, s]) => [`${tagVon(s.von)}|${s.baustelle}`, id]))
-    nachweise = liste(r && r.dossiers).map((d) => ({ id: d.id, schichten: [...new Set(d.schichten.map((s) => je.get(`${s.tag}|${String(s.baustelle).trim()}`)).filter(Boolean))] }))
+    nachweise = liste(r && r.dossiers).map((d) => ({ id: d.id, person: (d.person && d.person.maId) || null, schichten: [...new Set(d.schichten.map((s) => je.get(`${s.tag}|${String(s.baustelle).trim()}`)).filter(Boolean))] }))
   } catch { nachweise = null }
-  const L = aktuellerLeser(), finde = ortFinder({ schichten, leute: R.leute, projekte, personen: liste(A.sd && A.sd.mitarbeiter).map((m) => m && String(m.id || '')).filter(Boolean), fahrzeuge: liste(A.fuhrpark && A.fuhrpark.fahrzeuge).map((f) => f && f.id).filter(Boolean), nachweise })
+  const personen = liste(A.sd && A.sd.mitarbeiter).map((m) => m && String(m.id || '')).filter(Boolean), da = new Set(personen)
+  const L = aktuellerLeser(), finde = ortFinder({ schichten, leute: R.leute, projekte, personen, fahrzeuge: liste(A.fuhrpark && A.fuhrpark.fahrzeuge).map((f) => f && f.id).filter(Boolean), nachweise })
   const jetzt = Math.floor(K.jetzt / 60000), plan = !!(L && L.darf && L.darf.plan === true)
-  return nachWoche(vg.map((v) => ({ v, ort: vorgangOrt(v, { finde, schichten, jetzt, tagVon, plan }) })), { von: berlinMinuten(K.montag, '00:00'), bis: berlinMinuten(plus(K.montag, 7), '00:00') })
+  return nachWoche(vg.map((v) => ({ v, ort: vorgangOrt(v, { finde, schichten, leute: R.leute, jetzt, tagVon, plan, istPerson: (p) => da.has(String(p)) || /^name:/.test(String(p)) }) })), { von: berlinMinuten(K.montag, '00:00'), bis: berlinMinuten(plus(K.montag, 7), '00:00') })
 }
 
 export const teil = {
@@ -115,7 +116,7 @@ export const teil = {
     for (const v of vg || []) for (const u of v.ursachen) jeArt[u.titel] = (jeArt[u.titel] || 0) + 1
     const vgOrt = await vorgaengeMitOrt(K, { vg, ROH, APPSTAND, projekte: LS.projekte, tagVon, berlinMinuten }), seitVon = seitAus(FAKT)
     const folgen = kopf('folgen', { ereignisse: ROH ? ROH.dossiers.length : null, vorgaenge: vg ? vg.length : null, jeArt,
-      liste: vgOrt.slice(0, 30).map(({ v, ort: o }) => ({ id: v.id, titel: v.titel, wo: o.wo, ort: v.ort, stunden: std(o.minuten), ab: o.ab ? wann(o.ab) : null, ohne: o.grund, seit: de(seitVon(v)), schichten: o.ids.map((id) => bauId(id) || id), weitereSchichten: v.folge, frist: v.fristText, profile: v.profile.map((p) => ({ ort: ORT[p.id] || null, name: p.name, rolle: p.rolle })), pruefen: v.pruefen, fertigWenn: v.abschluss })),
+      liste: vgOrt.slice(0, 30).map(({ v, ort: o }) => ({ id: v.id, titel: v.titel, wo: o.wo, ort: v.ort, stunden: std(o.minuten), ab: o.ab ? wann(o.ab) : null, ohne: o.grund, seit: de(seitVon(v)), person: o.person ? maName(o.person) : null, team: o.team, schichten: o.ids.map((id) => bauId(id) || id), weitereSchichten: v.folge, frist: v.fristText, profile: v.profile.map((p) => ({ ort: ORT[p.id] || null, name: p.name, rolle: p.rolle })), pruefen: v.pruefen, fertigWenn: v.abschluss })),
       laufend: Object.entries(jeName).map(([name, zahl]) => ({ name, zahl })), wartetBeiSchritt: punkte.map((p) => ({ name: p.name, schritt: p.schritt.position, von: p.schritt.von, titel: p.schritt.titel, ort: ORT[liste(p.schritt.profile)[0]] || null, frist: de(p.frist && p.frist.tag), text: p.frist && p.frist.text, wo: p.wo || null, stunden: p.stunden ? rund(p.stunden.wert) : null, ohne: p.stunden && p.stunden.wert == null ? p.stunden.grund || null : null, seit: de(p.seit) })),
       faelle: liste(FAELLE).filter((f) => f.folgen && f.folgen.length > 1).map((f) => ({ id: f.id, titel: f.titel, orte: [...new Set(f.folgen.map((x) => x.ort).filter(Boolean))], stunden: f.stunden })), verbindungen: ABL ? liste(ABL.links).length : null, ...ng([vg, 'Folgen der Ereignisse'], [ABL, 'Laufende Abläufe'], [FAELLE, 'Offene Fälle']) })
 
