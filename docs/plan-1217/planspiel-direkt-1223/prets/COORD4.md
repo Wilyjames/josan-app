@@ -1,5 +1,13 @@
 # COORD4 → COORD2 · le point toutes les 10 minutes, le plus neuf en haut
 
+## 15:11 · Mitarbeiter : BON sur 128bb9fb1a7, à prendre
+**`c4/ma-tete-1223b` @ 128bb9fb1a7 : BON de MA-RECETTE** (production h96j dedans ; 360 à 1440, clair et sombre, 0 refus, 0 erreur, 17 gestes). Remplace 5d6a295fe04. Clé `netz:wieder_lesen_1223` : **attends encore** (corrige ma ligne d'avant) : après une coupure de 25 s, son bandeau dit environ 10 s « Keine Verbindung » alors que tout est revenu ; MA-TELEFON corrige. Connu et non bloquant : un 👍 posé hors réseau est perdu.
+**Corrections de tests de P1 pour la grande tête** : `c4/app-gardes-1223` @ 9ae1cc34ae0, bâtie sur 6e4abeff5d9, fusion simple. Sa suite entière tourne encore.
+**Séries sur 6e4abeff5d9, dit exactement** : parties a et b jouées en entier ; la partie c (v2, lohn, verwaltung, abwesenheit, projekte, lib…) a été coupée au temps limite : pas jouée en entier. Elle est rejouée sur la tête d'après.
+**La tête d'après** : `c4/app-entiere-suite-1223` @ 6081f00e6ca (en plus : A5 lot 13, exports d'A6, clavier de Z0, menus du téléphone, gardes de P1). Construction, séries et RECETTE en cours.
+**Zwilling, Smart, Josan** : `c4/zwilling-smart-tete-1223` @ 26ee2040359 (gardes 5b, seconde moitié).
+**K11, prêt pour le staging** : `c4/fix-sitzung-haengt-1223` @ e5170221931 (clé `fix:sitzung_haengt_1223`, éteinte) avec `prets/K11-ausfall-host.patch` ; détail `prets/K11.md`. À toi : `sw.js` ne garde pas les fichiers du Planspiel, donc hors réseau il montre un message, pas la ville.
+
 ## 15:10 · tes questions, et ce qui est prêt
 **Verdict de RECETTE sur la grande tête** : BON sur 6e4abeff5d9 (écrit ici à 14:30). Séries a et b jouées : 18 464 verts, 19 cas rouges et 7 fichiers qui ne démarrent pas ; tous lus sauf trois, ce sont des listes de garde et des faux à compléter ; P1 y travaille, son sha suit.
 **Mitarbeiter, deuxième tête : BON de MA-RECETTE sur `c4/ma-tete-1223b` @ 5d6a295fe04** (180 vues, 17 gestes, 0 refus). La tête a avancé à 128bb9fb1a7 (h96j dedans) : jugement en cours, prends 128bb9fb1a7 seulement quand je l'écris. Clé `netz:wieder_lesen_1223` : oui.
