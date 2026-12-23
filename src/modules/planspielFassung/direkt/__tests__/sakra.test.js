@@ -30,6 +30,12 @@ describe('planspielFassung · direkt · sakra (Unterkunft)', () => {
     expect(h.objekte.filter((o) => o.stufe === 'bedarf').map((o) => [o.name, o.zustand])).toEqual([['A', 'blockiert'], ['B', 'offen']])
     expect(h.hinweise.join(' ')).toContain('zählt diese Woche 3 offen und 1 mit fehlender Adresse; davon sind 1 schon entschieden und 1 schon vorbei.')
   })
+  it('dieselbe Person steht nicht zweimal am Bedarf; ohne den Bildschirm bleibt, was das Modell vermutet', () => {
+    const haus = { objekte: [{ id: 'ohnebett:m-A', art: 'person', name: 'A', stufe: 'bedarf', links: ['mitarbeiter:m-A'] }, { id: 'ohnehaus:Feld A', art: 'baustelle', stufe: 'bedarf' }] }
+    const b = { summe: { offen: 2, pruefen: 0 }, personen: [person('A', 'offen', [HEUTE]), person('A', 'offen', ['2026-03-12'], { baustelle: 'Feld Z' })] }
+    const h = bau({ haus, haeuser: [{ id: 'h' }], bedarf: b }); expect(h.objekte.map((o) => o.id)).toEqual(['bedarf:m-A:Feld A', 'bedarf:m-A:Feld Z']); expect(h.antwort).toMatch(/Bei 1 Person ist der Bedarf/)
+    expect(bau({ haus, haeuser: [{ id: 'h' }], bedarf: null }).objekte.map((o) => o.id)).toEqual(['ohnebett:m-A', 'ohnehaus:Feld A'])
+  })
   it('ein Kandidat erscheint, bis er entschieden, entfernt oder vorbei ist', () => {
     const k = (id, von, bis, o) => ({ ...e(id, von, bis), wahl: undefined, ...o })
     const h = bau({ entscheidungen: [e('b', '2026-03-12', '2026-03-13')], kandidaten: [k('a', '2026-03-12', '2026-03-13'), k('b', '2026-03-12', '2026-03-13'), k('c', '2026-03-12', '2026-03-13', { entfernt: true }), k('d', '2026-03-01', '2026-03-02')] })

@@ -1,0 +1,18 @@
+const E = await L("/src/lib/entscheidungen.js"), RL = await L("/src/lib/roles.js"), A = await L("/src/modules/zwillingRegler/anker.js");
+const W="21.12-27.12.26", bs=[...new Set((Q.leitstand.weeks.find(w=>w.tag===W).blocks||[]).flatMap(b=>b.titles||[]))].slice(0,6), P=IQ.mitarbeiter.slice(0,5);
+const R=(regel,sch,mehr={})=>({regel,sch,...mehr});
+const l=[R("rechnung_fehlt","gesamt",{anzahl:4,schwere:"orange"}),R("aufgabe_ueberfaellig","gesamt",{anzahl:3,schwere:"rot"}),R("ln_fehlt","gesamt",{anzahl:7,schwere:"rot"}),R("ma_nicht_planbar","gesamt",{anzahl:2,schwere:"rot"}),R("kraftstoff_offen","gesamt",{anzahl:2}),R("beleg_fehlt","gesamt",{anzahl:1}),
+ ...[1,2,3].map(i=>R("schicht_unbestaetigt","schicht:"+W+":"+i+":1",{sid:`${W}_${i}_1_0`,baustelle:bs[i],tag:"2026-12-24",frist:"2026-12-24",schwere:i===1?"rot":"orange",beginn:"06:00"})),
+ R("schicht_offen","schicht:"+W+":4:2",{sid:`${W}_4_2_0`,baustelle:bs[4],tag:"2026-12-24",frist:"2026-12-24",schwere:"rot"}),
+ R("fahrzeug_tuev_laeuft_ab","f1",{frist:"2027-01-05",schwere:"orange"}),R("ln_ruecklauf_zu_pruefen","ln1",{schwere:"orange"}),R("stunden_ohne_lv","ohne-lv:p1",{schwere:"info",baustelle:bs[0]}),R("material_nicht_bereit","m1",{schwere:"rot",tag:"2026-12-24",frist:"2026-12-24",objekte:["Warnleuchte"]}),
+ R("pflicht_vor_einsatz","dokument:person-"+P[0].id+":d1",{schwere:"rot",person:P[0].name||P[0].n}),R("abwesenheit_offen","a1",{schwere:"orange",person:P[1].name||P[1].n}),R("lohn_ist_abweichung","w1",{schwere:"orange",person:P[2].name||P[2].n}),R("dokument_auffaelligkeit","dok-7",{schwere:"info"}),R("fahrzeug_bedarf","b1",{schwere:"orange"}),R("traeger_ohne_recht","t1",{schwere:"info"})];
+const BUERO=["master","chefin","teamleiter","einsatzleiter","statistiker","kraftstoff","fuhrpark","verwaltung","lohn","material","lnb","projektmanager","unterkunft","fahrgemeinschaft","qm"];
+const inh=(r)=>BUERO.filter(q=>new Set(RL.ansichtenVon(q)).has(E.zielFuer(r,q)));
+const f=l.map(x=>{const rg=E.regelVon(x.regel);const a=A.REGEL_ANKER[x.regel];const d={ic:"info",text:(rg&&(rg.text||rg.titel))||x.regel,ursache:"Erfundene Ursache",ziel:E.zielFuer(x.regel,"einsatzleiter")};for(const k of ["baustelle","sid","tag","beginn","anzahl","objekte","person"])if(x[k]!=null)d[k]=x[k];
+ return {id:(x.regel+":"+x.sch).toLowerCase(),herkunft:x.regel,regel:x.regel,katalog_id:a?a.id:null,titel:String(d.text).slice(0,200),daten:d,frist:x.frist||null,schwere:x.schwere||"info",inhaber:inh(x.regel)}});
+await SB.auth.signInWithPassword({email:"p-rolle-master@bank.test",password:"bank"});
+const r=await SB.rpc("zwilling_fakten_melden",{p_quelle:"kompass",p_herkunft:[...new Set(l.map(x=>x.regel))],p_fakten:f});
+await SB.auth.signInWithPassword({email:"p-rolle-chefin@bank.test",password:"bank"});
+const b=await SB.rpc("zwilling_buero_offen_lesen",{}), m=await SB.rpc("zwilling_fakten_lesen",{});
+globalThis.BO=b.data;return {r:r.error||r.data,inh:Object.fromEntries(f.map(x=>[x.id.slice(0,40),x.inhaber.join("+")])),bo:b.error||[b.data.offen.length,b.data.offen.slice(0,3),b.data.profile.slice(0,2)],m:m.error||[m.data.ich,m.data.vertreten,m.data.fakten.length,m.data.fakten[0]],
+ da:(await DB.query("select id,geschuetzt,inhaber,katalog_id from zwilling_fakten where quelle='kompass'")).rows.length}

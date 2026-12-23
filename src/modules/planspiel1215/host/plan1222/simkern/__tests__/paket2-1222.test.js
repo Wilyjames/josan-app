@@ -147,7 +147,9 @@ describe("⑤ la crise réelle", () => {
     expect(dreiPlaene([]).every((p) => p.fehlt)).toBe(true);
   });
   it("une Schicht en cours : « hat schon begonnen » ; finie : elle n'est plus une Frist", () => {
-    expect(K({ jetzt: berlinMinuten(MO, "23:00") }).fristen[0]).toMatchObject({ schichtId: NORD_MO, restMinuten: 0, restText: "hat schon begonnen", stufe: "laeuft" });
+    // la règle de l'horloge : la nuit commencée finit normalement, la première Frist est celle du lendemain ; nommée exprès, elle s'ouvre
+    expect(K({ jetzt: berlinMinuten(MO, "23:00") }).fristen[0]).toMatchObject({ schichtId: NORD_DI, stufe: "heute" });
+    expect(kriseRechnen(E({ jetzt: berlinMinuten(MO, "23:00") }), [{ art: "ausfall", personId: "p1", von: MO, bis: MO, schichtId: NORD_MO }]).fristen[0]).toMatchObject({ schichtId: NORD_MO, restMinuten: 0, restText: "hat schon begonnen", stufe: "laeuft" });
     expect(K({ jetzt: berlinMinuten(MI, "10:00") }).fristen.map((f) => f.schichtId)).toEqual([WEST]);
     expect([restText(59), restText(60), restText(1500)]).toEqual(["noch 59 Min.", "noch 1 Std.", "noch 1 Tag 1 Std."]);
   });

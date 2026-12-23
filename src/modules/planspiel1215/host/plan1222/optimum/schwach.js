@@ -29,9 +29,15 @@ export function* schwachstellenLauf(welt = {}, opt = {}) {
   const heute = E.length ? besteKombination(welt, {}, { ...P, umfang: E.map((e) => e.engagementId), anzahl: 1 }) : null;
   const schonOffen = new Set(heute ? heute.betroffen.map((b) => b.engagementId) : []);
   const team = new Set(zut.map((z) => z.ressourceId));
+  // la règle de la maison, à la minute : une Schicht qui tourne déjà finit normalement (les heures faites ne se perdent pas) ;
+  // la panne supposée maintenant vaut pour les Schichten qui n'ont pas commencé
+  const segVon = new Map(E.map((e) => [e.engagementId, e.segment]));
+  const abP = (id) => Math.min(bis - 1, Math.max(jetzt, ...zut.filter((z) => z.ressourceId === id && segVon.get(z.engagementId).von < jetzt).map((z) => segVon.get(z.engagementId).bis)));
+  const halterVon = (id) => new Set(liste(welt.fahrzeug && welt.fahrzeug.belegt).filter((z) => z && z.ressourceId === id && z.personId && istSegment(z.segment) && z.segment.von <= jetzt && z.segment.bis > jetzt).map((z) => z.personId));
+  const abF = (id) => { const h = halterVon(id); return Math.min(bis - 1, Math.max(jetzt, ...E.filter((e) => e.fahrzeug && e.segment.von < jetzt && zut.some((z) => z.engagementId === e.engagementId && h.has(z.ressourceId))).map((e) => e.segment.bis))); };
   const proben = [
-    ...[...team].sort(cmp).map((id) => ({ art: "person", id, stoerung: { ohnePersonen: [{ id, ...f }] } })),
-    ...[...new Set(liste(welt.fahrzeug && welt.fahrzeug.belegt).filter((z) => z && z.personId && team.has(z.personId) && istSegment(z.segment) && ueberlappt(z.segment, f)).map((z) => z.ressourceId))].sort(cmp).map((id) => ({ art: "fahrzeug", id, stoerung: { ohneFahrzeuge: [{ id, ...f }] } })),
+    ...[...team].sort(cmp).map((id) => ({ art: "person", id, stoerung: { ohnePersonen: [{ id, von: abP(id), bis }] } })),
+    ...[...new Set(liste(welt.fahrzeug && welt.fahrzeug.belegt).filter((z) => z && z.personId && team.has(z.personId) && istSegment(z.segment) && ueberlappt(z.segment, f)).map((z) => z.ressourceId))].sort(cmp).map((id) => ({ art: "fahrzeug", id, stoerung: { ohneFahrzeuge: [{ id, von: abF(id), bis }] } })),
     ...liste(welt.betten && welt.betten.unterkuenfte).filter((u) => u && liste(u.belegungen).some((b) => b && team.has(txt(b.maId)))).map((u) => u.id).sort(cmp).map((id) => ({ art: "haus", id, stoerung: { ohneHaeuser: [id] } })),
   ];
   const punkte = [], nichtGelesen = new Set(); let vollstaendig = proben.length <= max, fertig = 0;

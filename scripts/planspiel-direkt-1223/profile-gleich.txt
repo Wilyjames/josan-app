@@ -1,0 +1,12 @@
+// joue mes Teile sur le même monde, avec les livraisons d'amont des scripts d'origine
+const { laufen } = await L("/src/modules/planspielFassung/direkt/lauf.js"), { kontextNeu } = await L("/src/modules/planspielFassung/direkt/kontext.js");
+const N = ["funk","netzv","files","profilstand","profil"], T = []; for (const n of N) T.push((await L("/src/modules/planspielFassung/direkt/teile/" + n + ".js")).teil);
+const K = kontextNeu({ sb: SB, jetzt: JETZT.getTime(), profil: "chefin" }); for (const k of ["Q","I","IQ","APP","CONF2","WA","GRAPH","BAU","MOTM","STUNDE","NAMEN"]) K.werte.set(k, globalThis[k]);
+const amont = { name: "amont", braucht: [], liefert: ["Q","I","IQ","APP","CONF2","WA","GRAPH","BAU","MOTM","STUNDE","NAMEN"], tabellen: [], rechne: () => Object.fromEntries(["Q","I","IQ","APP","CONF2","WA","GRAPH","BAU","MOTM","STUNDE","NAMEN"].map(k => [k, globalThis[k]])) };
+const r0 = INFO().rufe, b = await laufen(K, [amont, ...T]); globalThis.NEU = K;
+const AUS = new Set(["am","zeit","istZeit","gelesenAm","stand0","gerechnetFuer","ohneInhalt","ungeprueft","hinweis","zustandNeu","naechsterBlick"]);
+const diff = (a, b, w = "", l = []) => { if (l.length > 400) return l; if (a === b || (a == null && b == null)) return l; if (typeof a !== "object" || typeof b !== "object" || !a || !b) { l.push([w, a, b]); return l; } for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) if (!AUS.has(k)) diff(a[k], b[k], w + "." + k, l); return l; };
+const klon = (x) => x === undefined ? null : JSON.parse(JSON.stringify(x)); const v = {}; const hat = (k) => K.werte.has(k) ? klon(K[k]) : null;
+for (const k of ["FUNK","NETZV","FILES","SJE","SJEF","PSTAND","PROFIL15"]) { const d = diff(klon(globalThis[k]), hat(k)); v[k] = [d.length, d.slice(0, 12).map(x => leise(x)).map(x=>JSON.stringify(x).slice(0,220))]; }
+const P = JSON.parse(FS.readFileSync(S + "/final/echt/app/profile.json")); { const d = diff(P, hat("PROFILE")); v.PROFILE = [d.length, d.filter(x=>!x[0].startsWith(".profile")).map(x=>JSON.stringify(x).slice(0,200))]; const g = {}; for (const x of d) { const k = x[0].replace(/\.\d+/g, ".N"); (g[k] ||= [0, JSON.stringify(leise(x)).slice(0,260)])[0]++; } v.arten = g; }
+return { b: b.bericht.map(x => [x.name, x.zustand, x.ms, x.grund]), f: b.fehler, rufe: INFO().rufe - r0, v };

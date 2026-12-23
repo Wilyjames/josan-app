@@ -159,11 +159,14 @@ export function besteKombination(welt = {}, stoerung = {}, opt = {}) {
     if (!f && !v && !s) continue;
     for (const id of liste(g.engagementIds)) { gruppeWeg.set(id, g); ursache(id, f ? "FAHRER_WEG" : v ? "FAHRZEUG_WEG" : "FAHRER_OHNE_SCHEIN"); }
   }
+  // la règle de la maison, à la minute : une Schicht déjà commencée finit normalement. Son véhicule ne la rouvre donc pas (l'équipe est sur place) ;
+  // un véhicule qui ne sert plus compte pour les Schichten qui n'ont pas commencé.
+  const rollt = (e) => jetzt != null && e.segment.von < jetzt;
   for (const e of alle) {
     const id = e.engagementId, vor = ids(planVor, id);
     if (vor.some((x) => faelltAus(S.personen, x, e.segment))) ursache(id, "AUSFALL");
     if (ohneFahrer.has(id)) ursache(id, "FAHRER_OHNE_SCHEIN");
-    if (S.fahrzeuge.size && liste(welt.fahrzeug && welt.fahrzeug.belegt).some((z) => z && z.personId && vor.includes(z.personId) && istSegment(z.segment) && ueberlappt(z.segment, e.segment) && faelltAus(S.fahrzeuge, z.ressourceId, e.segment))) ursache(id, "FAHRZEUG_WEG");
+    if (!rollt(e) && S.fahrzeuge.size && liste(welt.fahrzeug && welt.fahrzeug.belegt).some((z) => z && z.personId && vor.includes(z.personId) && istSegment(z.segment) && ueberlappt(z.segment, e.segment) && faelltAus(S.fahrzeuge, z.ressourceId, e.segment))) ursache(id, "FAHRZEUG_WEG");
     if (S.haeuser.size && e.bett && liste(e.bett.naechte).length && liste(welt.betten && welt.betten.unterkuenfte).some((u) => u && S.haeuser.has(txt(u.id))
       && ((txt(u.baustelle) && gleich(u.baustelle, e.baustelle)) || liste(u.belegungen).some((b) => b && b.maId && vor.includes(b.maId))))) ursache(id, "BETT_WEG");
   }
@@ -172,7 +175,7 @@ export function besteKombination(welt = {}, stoerung = {}, opt = {}) {
     const pruefen = opt.umfang === "alle" ? alle : gewuenscht.map((id) => eVon.get(id));
     for (const [id, l] of personalUrteil(nach, pruefen.filter((e) => !ursachen.has(e.engagementId)))) if (l.some((x) => !x.personId)) ursache(id, "SCHON_OFFEN");
     // le véhicule attribué ne sert plus (TÜV, atelier) ou personne de l'équipe ne peut conduire : la Schicht ne tient pas non plus
-    if (nach.fahrzeug && Array.isArray(nach.fahrzeug.fahrzeuge)) for (const e of pruefen) if (e.fahrzeug && !ursachen.has(e.engagementId) && !fahrzeugHaelt(e)) ursache(e.engagementId, "FAHRZEUG_OFFEN");
+    if (nach.fahrzeug && Array.isArray(nach.fahrzeug.fahrzeuge)) for (const e of pruefen) if (e.fahrzeug && !rollt(e) && !ursachen.has(e.engagementId) && !fahrzeugHaelt(e)) ursache(e.engagementId, "FAHRZEUG_OFFEN");
   }
   const umfang = [...ursachen.keys()].map((id) => eVon.get(id)).sort((a, b) => a.segment.von - b.segment.von || cmp(a.engagementId, b.engagementId));
   const vorbei = (e) => jetzt != null && e.segment.bis <= jetzt;
@@ -352,20 +355,20 @@ export function besteKombination(welt = {}, stoerung = {}, opt = {}) {
   const teamGanz = (u, neu) => [...new Set([...u.fest.map((x) => x.personId), ...neu])];
   /** Le choix commun des véhicules : au plus un par instant ; d'abord les heures sauvées, puis la certitude, puis les remises. */
   const fzLoesung = new Map();
-  function fahrzeugeWaehlen(teams, bedingt) {
+  function fahrzeugeWaehlen(teams, bedingt, nochDrin = new Map()) {
     const l = [...teams].filter(([u]) => u.fzBedarf && fzGelesen).map(([u, neu]) => { const k = fahrzeugeFuer(u, teamGanz(u, neu)), egal = bedingt.has(u.id);
       // la Schicht attend déjà une confirmation : un véhicule incertain ne coûte rien de plus, la remise oui
-      return { u, egal, gut: egal ? [...k.gut].sort((a, b) => (a.wechsel ? 1 : 0) - (b.wechsel ? 1 : 0)) : k.gut }; }).sort((a, b) => a.u.segment.von - b.u.segment.von || cmp(a.u.id, b.u.id));
+      return { u, egal, minuten: nochDrin.has(u.id) ? nochDrin.get(u.id) : u.minuten, gut: egal ? [...k.gut].sort((a, b) => (a.wechsel ? 1 : 0) - (b.wechsel ? 1 : 0)) : k.gut }; }).sort((a, b) => a.u.segment.von - b.u.segment.von || cmp(a.u.id, b.u.id));
     const je = new Map();
     for (const [u] of teams) if (u.fzBedarf && !fzGelesen) je.set(u.id, { art: "nicht_gelesen", sicher: false, wechsel: false, f: null, fahrerId: null });
     const rest = new Set(l);
     while (rest.size) {                                           // par groupes de Schichten simultanées
       const g = [rest.values().next().value]; rest.delete(g[0]);
       for (let i = 0; i < g.length; i += 1) for (const y of rest) if (ueberlappt(g[i].u.segment, y.u.segment)) { g.push(y); rest.delete(y); }
-      const key = g.map((x) => `${x.u.id}${x.egal ? "~" : ""}:${x.gut.slice(0, g.length).map((y) => `${y.f.id}${y.art}${y.sicher}`).join(",")}`).join(";");
+      const key = g.map((x) => `${x.u.id}${x.egal ? "~" : ""}@${x.minuten}:${x.gut.slice(0, g.length).map((y) => `${y.f.id}${y.art}${y.sicher}`).join(",")}`).join(";");
       let beste = fzLoesung.get(key);
       if (!beste) {
-        const wert = (x, c) => { const v = [...NULL_V]; if (!c) { v[V.VERLOREN] = x.u.minuten; if (x.u.gesch) v[V.GESCH] = x.u.minuten; } else { if (!c.sicher && !x.egal) v[V.BEDINGT] = x.u.minuten; if (c.wechsel) v[V.FZ] = 1; } return v; };
+        const wert = (x, c) => { const v = [...NULL_V]; if (!c) { v[V.VERLOREN] = x.minuten; if (x.u.gesch) v[V.GESCH] = x.minuten; } else { if (!c.sicher && !x.egal) v[V.BEDINGT] = x.minuten; if (c.wechsel) v[V.FZ] = 1; } return v; };
         const plusV = (a, b) => a.map((n, i) => n + b[i]);
         const kand = g.map((x) => [...x.gut.slice(0, g.length), null]);   // les g premiers suffisent : les autres Schichten n'en prennent que g − 1
         const unten = Array(g.length + 1).fill(NULL_V);
@@ -402,6 +405,14 @@ export function besteKombination(welt = {}, stoerung = {}, opt = {}) {
     }
     return fzMinGemerkt.get(u.id);
   }
+
+  const ungetan = (u) => {                                        // si l'on ne fait rien
+    if (u.gesperrt || u.offen.length) return u.e.teilbar === true && !u.gesperrt ? u.offen.length * netto(u.segment) : u.minuten;
+    if (!u.fzBedarf || !fzGelesen) return 0;
+    return fahrzeugeFuer(u, teamGanz(u, [])).gut.some((x) => x.art === "bleibt") ? 0 : u.minuten;
+  };
+  // une Schicht arrêtée et déjà commencée a perdu le temps écoulé, quel que soit le remède : la recherche doit le savoir avant de classer
+  for (const u of einheiten) u.sockel = jetzt == null || u.muss || !ungetan(u) ? 0 : verlustBei(u.segment, Math.max(0, jetzt - u.segment.von));
 
   // ---- ⑨ réduire les candidats sans perdre une solution ----------------------------------------------
   const offeneEinheiten = einheiten.filter((u) => !u.gesperrt);
@@ -512,11 +523,6 @@ export function besteKombination(welt = {}, stoerung = {}, opt = {}) {
   // ---- ⑪ rendre lisible ---------------------------------------------------------------------------------
   const gefordert = einheiten.filter((u) => !u.muss);
   const minutenGefordert = gefordert.reduce((n, u) => n + u.minuten, 0);
-  const ungetan = (u) => {                                        // si l'on ne fait rien
-    if (u.gesperrt || u.offen.length) return u.e.teilbar === true && !u.gesperrt ? u.offen.length * netto(u.segment) : u.minuten;
-    if (!u.fzBedarf || !fzGelesen) return 0;
-    return fahrzeugeFuer(u, teamGanz(u, [])).gut.some((x) => x.art === "bleibt") ? 0 : u.minuten;
-  };
   const vorher = { minutenGefordert, minutenVerloren: gefordert.reduce((n, u) => n + ungetan(u), 0), engagementIds: gefordert.map((u) => u.id) };
   vorher.stunden = { gefordert: std(minutenGefordert), verloren: std(vorher.minutenVerloren) };
   // une option qui ne sauve rien n'est pas une option (une équipe mobile laissée en place n'en est pas une non plus)
@@ -594,7 +600,11 @@ function optionBauen(l, rang, K) {
           unterkunft: { art: bArt, hausId: bArt === "frei" || bArt === "belegt" ? haus : null, naechte, text: bArt === "frei" && K.geraeumt.has(haus) ? BETT_GERAEUMT : BETT_TEXT_O[bArt] }, _c: c };
       }),
     ].sort((a, b) => cmp(a.platz, b.platz));
-    const spaet = Math.max(0, ...neu.map(({ c }) => c.spaet || 0)), uhrSpaet = Math.max(0, ...neu.map(({ c }) => c.uhrSpaet || 0));
+    // l'horloge vaut pour toute la Schicht qui ne tourne pas : rien de ce que l'on décide maintenant ne commence avant maintenant
+    // (un véhicule seul, un coéquipier déjà sur place). Sans cela, une Schicht presque finie comptait comme sauvée en entier.
+    const stockt = u.e.teilbar === true ? neu.length > 0 : K.ungetan(u) > 0;
+    const jetztSpaet = jetzt == null || u.muss || !stockt ? 0 : Math.max(0, jetzt - u.segment.von);
+    const spaet = Math.max(jetztSpaet ? verlustBei(u.segment, jetztSpaet) : 0, ...neu.map(({ c }) => c.spaet || 0)), uhrSpaet = Math.max(jetztSpaet, ...neu.map(({ c }) => c.uhrSpaet || 0));
     const proPlatz = u.e.teilbar === true ? netto(u.segment) * neu.length : K.ungetan(u) ? u.minuten : 0;
     wahl.push({ engagementId: u.id, baustelle: u.e.baustelle || "", segment: { ...u.segment }, zustand: "bereit", geschuetzt: u.gesch, umgeplant: u.muss,
       beginn: u.segment.von + uhrSpaet, minutenEntsperrt: u.muss ? 0 : Math.max(0, proPlatz - spaet * (u.e.teilbar === true ? neu.length : u.plaetze)), besetzung,
