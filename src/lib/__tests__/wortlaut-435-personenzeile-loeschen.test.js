@@ -46,7 +46,7 @@ describe("Wortlaut 435 bis · effacer une ligne de personne", () => {
   it("trace au Verlauf et toast", () => {
     expect(corps).toMatch(/logEreignis\(\{domaene:"plan",aktion:"personenzeile_geloescht",ref:week\.tag/);
     // le motif entre au Verlauf avec la rangée (08.10, Gate Sweep G2)
-    expect(corps).toContain('details:{bi,pi,grund:zeileGrund}');
+    expect(corps).toContain('details:{bi,pi,grund:zeileGrund,baustelle:');
     expect(corps).toContain('toast(tt("Zeile gelöscht"))');
   });
   it("le bouton porte l ancre, caché en nurLesen, dans la rangée du Kasten", () => {
