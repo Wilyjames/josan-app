@@ -30,3 +30,10 @@
 @container zn (max-width:34rem){.zn[data-schirm=mein] :is(.zn-karte,.zn-gruppe)>.zn-knopf{width:calc(100% - 3.25rem)}}
 .zn-wurzel{min-width:0}
 .zn[hidden]{display:none}
+.zn-unklar{grid-template-columns:minmax(0,1fr)}
+.zn-paar{display:flex;flex-wrap:wrap;gap:.5rem}
+.zn-link.zn-inline{align-self:auto}
+.zn-antwort{list-style:none;scroll-margin:5.5rem 0;padding:.5rem .75rem;border:1px solid var(--zn-linie);border-radius:.75rem;background:var(--zn-flaeche);font-weight:600}
+.zn-reihen>.zn-antwort{border:0;border-radius:0;background:none}
+.zn-reihen>.zn-antwort+.zn-reihe,.zn-reihen>.zn-reihe+.zn-antwort{border-top:1px solid var(--zn-linie)}
+@container zn (max-width:34rem){.zn-reihe:has(>.zn-paar){grid-template-columns:minmax(0,1fr)}}
