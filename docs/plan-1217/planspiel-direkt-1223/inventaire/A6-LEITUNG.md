@@ -15,14 +15,61 @@
 | 9 | Controlling, textes | « 1 geplante Tage », guillemets français, « Liste unten » alors qu'elle est en haut | vu à l'écran | corrigé | FAIT |
 | 10 | Banc `diagnose-register-projektion-lecteurs` | 3 rouges sur 14 ; hors de la suite (liste `serveur-ausschluss`) | 3 rouges | 14 sur 14, UTC et Berlin. Banc périmé, pas un défaut de l'app. Il reste hors de la suite : c'est à COORD2 de l'y remettre | FAIT |
 
+**Lot 2 : exports, recherche, Radar.**
+
+| # | Écran | Défaut | Avant | Après | État |
+|---|---|---|---|---|---|
+| 11 | Rentabilität, écran, PDF, Excel, CSV | les colonnes ne donnaient pas les coûts | Gemeinkosten dans Kosten, dans aucune colonne | elles sont dans « Sonstige » : la somme des colonnes = Kosten, ligne par ligne et au total | FAIT |
+| 12 | Rentabilität, PDF | un « ? » imprimé devant les montants (la flèche ▲▼) | « ? 1.000,00 € » | sans « ? » | FAIT |
+| 13 | Toute l'app, pourcentages | milliers illisibles | « -1689508 % » | « -1.689.508 % » | FAIT |
+| 14 | Recherche | une ville faisait sortir d'abord ses habitants, et le plafond de 50 pouvait cacher la Baustelle | la personne avant la Baustelle | nom, Baustelle, puis « wohnt dort oder startet dort » | FAIT |
+| 15 | Koordination, Radar | « Verantwortlich » et « Auswirkung » vides ; une info dite « nicht gemessen » | mot sans valeur | « LN-Management », « Geld », « mehrere, siehe Liste », « Hinweis » (`a6/a6-lot2-radar-1440.jpg`) | FAIT |
+| 16 | Koordination | « 18 LN offen » contre « LN fehlt 16 » | deux nombres, un mot | « 18 LN offen diese Woche » | FAIT |
+
+**Lot 3 : Zahlen-Cockpit, Kosten & Erlöse, Wochenbilanz, Ziele, Überwachung.**
+
+| # | Écran | Défaut | Avant | Après | État |
+|---|---|---|---|---|---|
+| 17 | Kosten & Erlöse | l'argent reçu appelé tantôt « Erlös », tantôt « Einnahmen » ; dans la Rentabilität, « Erlös » est le facturé | Erlös 0,00 € ici, Erlöse 3,00 € là | ici « Eingegangen (netto) », partout sur l'écran, dans le Bericht et le CSV (`a6/a6-lot3-eingegangen-1440.jpg`) | FAIT |
+| 18 | Kosten & Erlöse | semaines rangées comme du texte | 30.11. après 28.12. | dans l'ordre du calendrier | FAIT |
+| 19 | Wochenbilanz | 53 Schichten, 58 dans la Wochen-Übersicht et le Cockpit, sans explication | 1 « abgelehnt » nommé, 4 absents tus | « Abwesend (nicht gezählt) 4 » : 53 + 1 + 4 = 58 (`a6/a6-lot3-bilanz-1440.jpg`) | FAIT |
+| 20 | Wochenbilanz, Zwilling | « Woche 23.12.–23.12.. » | faux et mal ponctué | « Momentaufnahme: 23.12. » | FAIT |
+| 21 | Zahlen-Cockpit, Kompass | « Kein Verantwortlicher hinterlegt » 11 fois, alors que la règle le connaît | 11 | 1 (la règle n'en a pas) | FAIT |
+| 22 | Zahlen-Cockpit, LV & Nachträge | « 1 Los im Alarm » et « knappstes Los P-9003 : 100 % Rest » | contradiction | « P-9002 : 14 % Rest (Position 01.01.0010) » | FAIT |
+| 23 | Zahlen-Cockpit | « Marge -2440259,3% », « Netto-Stunden 10965 », « 3 Baustelle(n) », « Baustellen gesamt 22 » pour 6 Baustellen | illisible ou faux mot | « -2.440.259,3 % », « 10.965 », « 3 Baustellen », « Baustellen-Tage 22 » | FAIT |
+| 24 | Ziele | la semaine partait du jour de l'échéance | « Woche 23.12.–27.12. » | « Woche 21.12.–27.12. » | FAIT |
+| 25 | Überwachung | tâche terminée « Organisation noch nicht vorgeschlagen » | 23 fois | seulement sur les 12 ouvertes | FAIT |
+| 26 | Stammdaten | « Sie können » alors que l'app dit « du » | Sie | Du | FAIT |
+
+**Lot 4 : onglets de Kosten & Erlöse, Verlauf, Wirtschaft.**
+
+| # | Écran | Défaut | Avant | Après | État |
+|---|---|---|---|---|---|
+| 27 | Kosten & Erlöse, Bericht et Zeit & Trend | heures du plan dites « geleistet », semaines à venir comprises | « Geleistet: 1882,5 Netto-Stunden » le 23.12. | « Netto-Stunden laut Plan: 1882,5 » et « Der Zeitraum läuft noch … » | FAIT |
+| 28 | Kosten & Erlöse, Bericht | une Baustelle en perte donnée comme la meilleure ; une seule perte nommée sur six | « STÄRKSTE BAUSTELLE (-16,13 €) » | plus de « stärkste » s'il n'y a que des pertes ; « VERLUSTBAUSTELLEN: 6, am stärksten … » | FAIT |
+| 29 | Kosten & Erlöse, Rentabilität | Selbstkosten calculés sans le Lohn quand il manque | « 100 SI : 1,03 €/h → 1,23 € » | « nicht berechenbar — Lohn fehlt », ou « Lohn fehlt für 60,0 Std. » | FAIT |
+| 30 | Kosten & Erlöse, Überblick | Lohn 13.464,25 € en haut, 12.671,25 € dans les tableaux, sans explication | deux nombres | la phrase sous le tableau nomme la différence, 793,00 € (Mindestlohn-Aufstockung) | FAIT |
+| 31 | Kosten & Erlöse | « -451522 % », date « 2026-12-23 » | brut | « -451.521,7 % », « 23.12.2026 » | FAIT |
+| 32 | Verlauf, écran et CSV | le nom du serveur pour la Rolle | « administrator », « geschaeftsfuehrung » | « Administrator », « Geschäftsführung » | FAIT |
+| 33 | Wirtschaft | un budget vide compté comme un budget de 0 € | « Budget 0,00 € », tout en rouge | « kein Budget im Projekt hinterlegt » | FAIT |
+| 34 | Wirtschaft, Alarme | mots internes : « Regel 13 », « IDENTISCHER Kosten-Identität (…) » | illisible | phrases en clair | FAIT |
+| 35 | Zahlen-Cockpit | « Baustellen-Tage » 22, 23 dans la Bilanz | un mot, deux comptes | « Baustellen-Tage mit LN-Pflicht » ; la Bilanz compte aussi le jour annulé (règle voulue, `woche.test.js`) | FAIT |
+
+**Mesuré, sans défaut** : 390 en clair (direction, Teamleiter, Statistiker, Administrator, Projektmanager) et 1024 (Teamleiter, Statistiker, Einsatzleiter), douze écrans du bloc : aucun débordement ; 390 sombre (direction) : aucun texte illisible trouvé.
+
 ## MANQUE, trouvés et pas encore corrigés
 | Écran | Défaut |
 |---|---|
-| Koordination, Radar | « Verantwortlich » et « Auswirkung » : le mot sans valeur ; « LN fehlt 16 » et « 18 LN offen » sur la même page |
-| Rentabilität, Controlling | Marge « -1689508 % » quand l'Erlös est presque nul : illisible |
-| Rentabilität | « Prognose » a deux sens sur la page (fin de période, 8 semaines) ; « Regel 13 » est un mot interne |
-| Wirtschaft | « Budget 0,00 € » : à vérifier, pas de budget ou budget nul ? |
-| Ziele | Wochenziel « Woche 23.12.–27.12. » au lieu de 21.12.–27.12. |
+| Rentabilität | « Prognose » a deux sens sur la page (fin de période au Pilotage, 8 semaines au Zwilling) |
+| Recherche | aucune tolérance aux fautes de frappe : c'est un comportement neuf, donc une clé à créer |
+| Kosten-Zuordnung, 1024 | deux libellés de choix coupés (« Direkt auf EINE Baustelle … ») : CSS |
+
+## Pour d'autres fenêtres
+- **MA-TELEFON** : la recherche du Mitarbeiter ne trouve ni « Lohn », ni « Urlaub », ni « Einstellungen » ; une Baustelle y donne une longue liste de Schichten répétées.
+- **SRV1** : dans l'app montée, l'Einsatzleiter reçoit un refus 403 sur `tagesbericht_vertretungsplan` en ouvrant ses écrans ; la direction reçoit un 400 sur `app_state?select=version`. À vérifier sur l'essai : le banc peut y être pour quelque chose.
+- **Fenêtres S** : le bandeau Josan dit « Hier ist nichts zu entscheiden » pendant que la Lage en compte 3 à 11.
+
+- **P7-LOHN** : `n91-euro-in-den-texten` est rouge sur la tête : `src/modules/lohn/bueroNachweisPdf.js:46` compose « € » à la main.
 
 ## Pas encore regardé
-Einstellungen et Mein Konto en détail, recherche, exports CSV, Excel, PDF et DATEV, téléphone, sombre, les autres profils que direction, Statistiker et Teamleiter.
+Team & Rollen avec de vrais comptes (le banc n'a pas ce service) ; impression ; vitesse ; les profils Lohn, Kraftstoff, Fuhrpark, Material, Unterkunft et QM ; un vrai téléphone.

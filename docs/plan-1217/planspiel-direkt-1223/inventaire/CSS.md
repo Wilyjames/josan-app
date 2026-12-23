@@ -14,7 +14,7 @@ Première mesure (base 3ad4ba9ac80) : 1 152 vues, 80 écrans, 145 causes à exam
 | Petits textes à 11 au téléphone (titres de colonnes, repères du plan…) | 15 écrans repris : 287 constats, 23 causes | `lib/ui-schrift.js` et `styles.js` : l'échelle du téléphone commence à 12 | 46 constats, 7 causes (4 écrans) ; aucun nouveau texte coupé | FAIT, reste 7 causes propres aux écrans |
 | Nombre qui dépasse sa case (`zvh-zahl`) | 5 écrans | `verhalten/stil.js` | repris à 360 sur « Monat » et « Wochen-Übersicht » : plus signalé | FAIT, 3 écrans pas repris |
 | Semaine coupée, « Archiv » hors écran, « Lohnabrechnungen » trop large, boutons d'en-tête en escalier | à 360, `css-1223/entetes-360-avant-apres-lot4.jpg` | `mobilFein.js`, `zentraleV2.js`, `refonte/kopf.js`, `styles.js` | même image ; texte coupé 109 → 104 sur 16 écrans | FAIT, lot 4 |
-| Le bouton « J » cache du texte à droite pendant le défilement | tous les écrans Büro au téléphone (posé à 732, la barre commence à 785) | à faire dans `modules/telPremium/t3-zentrale.css` l.23 et l.36 : elle écrase la règle de `styles.js` l.17979 (« Inhaber », 28.10. : le bouton DANS la barre, à droite). Le 19.12. le même défaut est le D4 de `docs/c3/CSS-INVENTAIRE.md`, corrigé alors sur deux écrans seulement (`feinschliff1219.js`) | — | OUVERT, CSS-TELEFON |
+| Le bouton « J » cache du texte à droite pendant le défilement | tous les écrans Büro au téléphone (posé à 732, la barre commence à 785) | à faire dans `modules/telPremium/t3-zentrale.css` l.23 et l.36 : elle écrase la règle de `styles.js` l.17979 (« Inhaber », 28.10. : le bouton DANS la barre, à droite). Le 19.12. le même défaut est le D4 de `docs/c3/CSS-INVENTAIRE.md`, corrigé alors sur deux écrans seulement (`feinschliff1219.js`) | chez CSS-TELEFON | FAIT, CSS-TELEFON |
 
 ## Fausses alertes écartées
 - « La barre du bas ou le bouton Josan cache la fin de page » : faux. Le script mesurait avant la fin du défilement, et comptait des lignes d'une liste qui défile elle-même. Images regardées à 390 et 1440 : rien n'est caché. Le contrôle est corrigé ; il n'est pas repris dans le tableau.
@@ -22,7 +22,7 @@ Première mesure (base 3ad4ba9ac80) : 1 152 vues, 80 écrans, 145 causes à exam
 
 ## Question pour le Chef
 Le gris des petits textes (#5F6672) vient de la palette validée le 05.11. Il n'a pas été changé.
-Même chose pour l'app Mitarbeiter : ses plus petits textes (11 et 11,5) suivent l'image de design. Les porter à 12, oui ou non ? À 390, une case de chiffres (« Resturlaub ») n'a pas la place.
+Les petits textes de l'app Mitarbeiter passent à 12 (ordre : jamais sous 12), chez CSS-TELEFON.
 
 ## Tableau par écran et par largeur, avant toute correction (23.12., base 3ad4ba9ac80)
 

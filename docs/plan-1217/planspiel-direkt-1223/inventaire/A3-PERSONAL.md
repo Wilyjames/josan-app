@@ -1,6 +1,6 @@
 # A3-PERSONAL : Personal, Verwaltung, Abwesenheit, Stammdaten, Konten, droits, Dokumente (23.12.2026)
 
-**Lot 1 (Verwaltung et Abwesenheiten) : 24 défauts corrigés. Le plus grave : changer l'année d'un compte de congés à la main doublait le report et effaçait les jours déjà pris.**
+**Lots 1 à 4 : 41 défauts corrigés. Les deux plus graves : des motifs privés, santé comprise, étaient lisibles par des profils qui n'y ont pas droit (la migration est à poser) ; et changer l'année d'un compte de congés à la main doublait le report et effaçait les jours déjà pris.**
 
 Mesures : app montée sur le banc `planspiel-abnahme-1222` (monde inventé, clés de la production), base 630a1ddafe2 (h96e). « Rouge avant » = le test échoue sur cette base et passe sur `c4/app-a3-personal-1223`. Images : `a3/lot1-*.jpg`, avant à gauche, après à droite.
 
@@ -30,9 +30,39 @@ Mesures : app montée sur le banc `planspiel-abnahme-1222` (monde inventé, clé
 | 22 | Papierkorb : « Lädt … » à côté d'une erreur | Vu | L'erreur seule | Lu dans le code | FAIT |
 | 23 | Recherche : même titre trompeur que la ligne 16 | Lu dans le code | Même phrase que l'écran | Lu dans le code | FAIT |
 | 24 | Cloche et dossier parlaient de « 1 Nachweise » | Vus | Singulier | Vu | FAIT |
-| 25 | **Le motif d'une Änderung de congé est lisible par qui ne lit pas le motif du congé** | Lu dans le code et la migration | Lot 2, en cours | | MANQUE |
-| 26 | La cloche « Neu: Sonstiger Antrag » porte le texte privé entier | Lu dans le code | Lot 2, en cours | | MANQUE |
-| 27 | Congé raccourci ou rouvert : la Freigabe de l'Einsatzleitung n'est plus redemandée ; la personne lit « Urlaub storniert » | Lu dans le code | Lot 2, en cours | | MANQUE |
+| 25 | **Motif privé rendu à qui n'a pas le droit de le lire** : liste des demandes, et Verlauf. Einsatzleiter, Lohn, Verwaltung et LN-Manager, chacun pour certains types | Rouge avant, PGlite, 15 profils | Migrations 20261223520000, 20261223520100 et 20261223520200, écran et cloche. Branche à part `c4/fix-urlaubsgrund-1223` | Tests verts ; vu, `lot2-*` | FAIT, à poser |
+| 26 | La cloche « Neu: Sonstiger Antrag » portait le texte privé entier | Lu dans le code (fonction neuve : le test ne peut pas passer avant) | Le motif seulement pour qui peut le lire | Test vert | FAIT |
+| 27 | Congé raccourci ou rouvert : la Freigabe de l'Einsatzleitung n'était plus redemandée ; la personne lisait « Urlaub storniert » | Rouge avant | Freigabe redemandée ; « Urlaub verkürzt » | Test vert | FAIT |
+| 28 | Relance d'AU envoyée à la mauvaise personne quand deux portent le même nom | Rouge avant | Par la fiche ; si on ne sait pas qui, rien ne part | Test vert | FAIT |
+| 29 | Un fichier absent bloquait la décision d'un Tausch ou d'un Vorschuss | Lu dans le code | La décision passe | Lu dans le code | FAIT |
+| 30 | Demande de changement d'un congé accordé : aucun bureau n'est prévenu | Lu dans le code | Cloche derrière `abwesenheit:aenderung_glocke_1223`, AUS | Test vert | FAIT, clé éteinte |
+| 31 | Comptes : un état non lu passait pour « Eingeladen », et l'invitation en masse visait des personnes déjà actives | Rouge avant | « Stand nicht gelesen », ces personnes ne sont plus visées | Test vert | FAIT |
+| 32 | Mot de passe remis à zéro sans réponse du serveur : l'écran disait « échec » alors qu'il a pu changer | Lu dans le code (fonction neuve : le test ne peut pas passer avant) | Le message dit que ce n'est pas sûr | Test vert | FAIT |
+| 33 | Tausch proposé avec un collègue absent, sans le dire | Rouge avant | « Abwesend », sans la raison ; rien n'est bloqué | Test vert | FAIT |
+| 34 | Resturlaub : deux écrans, deux calculs | Rouge avant | Même calcul ; « — » si non lu ou deux personnes du même nom | Test vert | FAIT |
+| 35 | Réimporter le même Excel doublait les lignes | Rouge avant | Pas de doublon | Test vert | FAIT |
+| 36 | Personnes parties encore dans « nicht planbar », « läuft ab » et le livre Verwaltung | Rouge avant | Hors des listes | Test vert ; le livre : lu dans le code | FAIT |
+| 37 | BG-Anzeige enregistrée sans date choisie | Lu dans le code | La date se choisit | Lu dans le code | FAIT |
+| 38 | Lecture ratée affichée comme une liste vide (5 endroits, et les droits par compte) | Lu dans le code | L'écran dit que la lecture a échoué | Lu dans le code | FAIT |
+| 39 | Stammdaten : une saisie refusée restait à l'écran comme enregistrée | Lu dans le code | Le champ revient à sa valeur | Tests adaptés, verts | FAIT |
+| 40 | Protocole des check-ins : le jour sans l'heure ; une correction se lisait « 23.12 → 23.12 » | Rouge avant | « 23.12.2026, 07:10 → 23.12.2026, 06:00 » | Test vert | FAIT |
+| 41 | Changement de nom refusé par le serveur : rien ne disait que le plan garde l'ancien nom | Rouge avant | Le message le dit, et quoi faire | Test vert | FAIT |
+| 42 | « 1 Schicht(en) » dans plusieurs messages | Lu dans le code | Pas touché : phrase partagée par beaucoup d'écrans et de tests | | LAISSÉ |
+| 43 | R12 (en production aussi) : au changement d'année du compte de congés, taper le même nombre de jours pris enregistrait 0 | Rouge avant | Le formulaire montre tout de suite les valeurs de l'année choisie. Ce qui est à l'écran est enregistré | Test vert, 4 cas | FAIT |
+| 44 | Jours déjà réservés dans la nouvelle année : une correction tapée était ignorée sans le dire | Rouge avant | La correction est enregistrée, l'ancienne année garde ses jours | Test vert | FAIT |
+
+## Pour d'autres fenêtres
+
+| Pour | Défaut (lu dans le code) |
+|---|---|
+| MA-TELEFON | Accidents non lus affichés comme « aucun accident » ; le lien perdu ne se dit pas (MaC2Antrag, KrankUnfallFeld) |
+| MA-TELEFON | « 📎 AU » affiché pour n'importe quelle pièce jointe (App.jsx, vers 21550) |
+| MA-TELEFON | Le Mitarbeiter ne peut pas répondre à une Rückfrage sur un Tausch ou un Vorschuss |
+| MA-TELEFON | Son check-in montre le jour, pas l'heure (MaSonstigeAntraege.jsx, `tagLbl(ci.am)`) |
+
+## Reste à voir
+
+Les profils un par un sur tous les écrans, les largeurs, la vitesse, les boutons que le serveur refuse à la GF.
 
 ## Questions pour le Chef (soldes réels : je n'y touche pas)
 
@@ -40,3 +70,5 @@ Mesures : app montée sur le banc `planspiel-abnahme-1222` (monde inventé, clé
 2. Un congé de décembre corrigé après le changement d'année ne corrige pas le report. Faut-il le corriger ?
 3. Un report peut devenir négatif. Est-ce voulu ?
 4. L'Anspruch d'une année incomplète est recopié tel quel l'année suivante. Faut-il repartir de l'année entière ?
+5. Le Verlauf garde en clair l'anniversaire, l'adresse, le téléphone et l'e-mail d'avant et d'après. Est-ce voulu ?
+6. Le message de refus dans le chat porte le motif, et tout le bureau peut lire le chat. Faut-il l'enlever du message ?

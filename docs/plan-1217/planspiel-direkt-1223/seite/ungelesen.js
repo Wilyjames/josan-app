@@ -5,6 +5,8 @@
 /* Ein Motor oder der Verlauf kann auch nur zum Teil fehlen (nur die letzten Einträge, nicht neu gerechnet): Dann ist er gelesen, und nur das Band nennt es. */
 /* Erste Öffnung in zwei Schritten (App: direkt/oeffnen.js): D2.wird = die Stadt steht schon, der Rest ist unterwegs. Dann heißt jede leere Form „wird gelesen“. */
 const BALD = !!REST.wird, NGW = BALD ? 'wird gelesen' : 'nicht gelesen';
+/* Dieselbe Regel für jeden fertigen Satz (Tafel, Fenster, Schilder, Meldung, Kopfzeile): Solange der Rest unterwegs ist, heißt es nirgends „nicht gelesen“. */
+const baldW = BALD ? h => String(h).replace(/\bist (?:gerade |im Moment |noch )?nicht gelesen/g, 'wird gerade gelesen').replace(/\bsind (?:gerade |im Moment |noch )?nicht gelesen/g, 'werden gerade gelesen').replace(/\bNicht gelesen/g, 'Wird gelesen').replace(/\bnicht gelesen/g, 'wird gelesen') : h => h;
 const UNGELESEN = new Set((REST.ng || []).map(q => q[0]).filter(k => !/^(motor |verlauf$)/.test(k)));
 if (!REST.e && REST.ng) UNGELESEN.add('verlauf');
 /* Nur was D2 selbst als fehlend nennt (ng). Eine kaputte Lesung nennt nichts: Sie soll scheitern, dann bleibt die letzte gute Seite stehen. */
