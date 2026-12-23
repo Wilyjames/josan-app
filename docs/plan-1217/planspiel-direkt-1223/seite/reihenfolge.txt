@@ -11,6 +11,7 @@ umlaute.js
 stau.js
 echt.js
 klar.js
+lage.js
 teile/a1-grund.js
 stand.js
 teile/a2-szene.js
