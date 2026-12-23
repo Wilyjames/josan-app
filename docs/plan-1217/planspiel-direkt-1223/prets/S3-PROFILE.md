@@ -49,3 +49,27 @@
 - La même série tourne de nouveau sur c677b247437.
 - App montée, 360, soir, sombre (thème de l'app) : dix profils, rien ne déborde.
 - La page de la Lage est maintenant celle de S5 (`c4/smart-josan-lage-1223`) : « Dein Tag » y vient sous la liste commune. La question de la place chez la direction (lot 3) se juge dans sa page.
+
+## Lot 6 · 23.12.2026
+- Même branche @ 9ea709621c7. Même clé, éteinte. Aucune migration.
+- Unterkunft : les cas que le veilleur n'a pas pu juger, avec ce qui manque (son dernier tour, déjà dans le cache). Administrator : « Geändert seit gestern », par domaine (une lecture du journal, pour lui seul). Les deux vus dans l'app montée à 360.
+- **Grande série voisine sur c677b247437 (lot 5), complète : 10 926 verts, 6 rouges et un fichier non chargé.** Aucun ne vient de moi :
+  - les deux `p057` : déjà rouges sur la base ;
+  - `d1-premium-1213` (2, limite de 20 s) : vert rejoué à part ; `lage-schnell4-1221-chromium` : même commit, vert rejoué à part avant la série ;
+  - `banc-spielen` (limite de 5 minutes dépassée, puis un essai qui en dépendait) : 165 sur 165 rejoué seul ;
+  - `agenten-reparatur-app-worte…` : a lu un fichier temporaire d'un autre banc ; vert rejoué à part.
+- Sur le lot 6, la grande série n'est pas rejouée. Joués : `modules/smart`, `modules/verlauf`, `ma-design`, `lib/erfahrung`, `smart-mass`, `c2-cycles`, carte des lectures, `entete-alle-1058-c`.
+
+## Ce qui n'est pas fait, et pourquoi
+- Direction, marge des Aufträge : la maison interdit de la recalculer hors de la Statistik (`lib/smart/verbunden.js`, « jamais recalculée »). Il faudrait que la Statistik pose son résultat dans le monde commun.
+- Lohn, deux paies côte à côte : le mandat interdit la paie d'une personne.
+- Statistiker, écart Plan/Ist : ces règles appartiennent au Lohn, son profil ne les a pas. Droits d'aujourd'hui.
+- LN-Management, Vorlagen par client : je n'ai pas trouvé de lien entre une Vorlage et un client dans le registre des Vorlagen (`gabarite.js`).
+- QM, DB-Erklärung : aucun registre trouvé dans l'app.
+- Administrator, invitations et santé du serveur : elles demandent un appel de plus aux fonctions du serveur ; non fait.
+- Pas essayé : mise à jour en direct à deux personnes.
+
+## Retouche · 23.12.2026, après le socle 7 de Z0
+- Même branche @ 804b52e078b, **la version à prendre**. Même clé, éteinte.
+- Le socle 7 donne un lieu à `frist_droht`. Mon filtre d'avant l'aurait alors laissé passer chez tous les métiers. La première place suit maintenant le champ `meins` de Z0.
+- Joué : profil 69 sur 69. App montée à 360, fusion d'essai avec Z0 757f5d41314 (pas poussée) : Fuhrpark, LN-Management et QM n'ont en tête que leur travail.
