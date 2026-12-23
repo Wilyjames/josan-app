@@ -146,4 +146,5 @@ export const FUSIONEN_APP_1223 = Object.freeze([
   "897fc1d5585955f6cbb7b23d0dcd710c75f3662b",   // LOTS-RESTES : « nicht gelesen » (A3)
   "5fc134cab03bc3699f185e70efc82059b66ad24a",   // LOTS-RESTES : « nicht gelesen » (A3)
   "59bcc8b81506bf02f50be8f92ef6181048c8fca3",   // LOTS-RESTES : « nicht gelesen » (A3)
+  "fe480e37d7faae0cccaf431ebcd2122fa0b35e1b",   // LOTS-RESTES : réunion avec la tête fraîche de Z2
 ]);
