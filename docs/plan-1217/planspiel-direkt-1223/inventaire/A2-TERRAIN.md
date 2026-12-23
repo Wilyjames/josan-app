@@ -1,6 +1,6 @@
 # A2-TERRAIN : Durchführung, Zeiten, Tagesbericht, Checkliste, QM, Arbeitsunfall (23.12.2026)
 
-**Bilan du soir, 23.12., lots 1 à 25 : 58 points. 49 réglés (dont 1 gardé tel quel, voulu), 7 livrés derrière leur clé éteinte, 2 ouverts : n° 53 (à trancher), n° 58 (serveur du Zwilling). Reste à faire : la journée jouée pour un Teamleiter ; l'image « 1 Person fehlt · 1 unbestätigt ». Ce qui n'a pas pu être prouvé ici est en bas.**
+**Bilan du soir, 23.12., lots 1 à 25 : 58 points. 47 réglés (dont 1 gardé tel quel, voulu), 9 derrière leur clé éteinte (n° 40 en partie seulement), 2 ouverts : n° 53 (à trancher), n° 58 (serveur du Zwilling). Reste à faire : la journée jouée pour un Teamleiter ; l'image « 1 Person fehlt · 1 unbestätigt ». Ce qui n'a pas pu être prouvé ici est en bas.**
 
 Mesures : app montée sur le banc `planspiel-abnahme-1222` (monde inventé, clés de la production), base 3ad4ba9ac80. « Rouge avant » = le test échoue sur cette base et passe sur `c4/app-a2-terrain-1223`. Images : `compte4/captures/a2/`. Aucun calcul de paie touché.
 
