@@ -1,4 +1,27 @@
-EN COURS · ligne 46, le chemin de chaque métier · c4/direkt-abnahme3-1223 @ efdb0c9ff11 · **h95b en ligne (d34c380c434) : BON** · **h96, réunion d'essai 31d3d7ef1dd : direction et Einsatzleiter joués, rien ne bloque** ; à corriger : G1, G2 (direction), P1 à P3 (Einsatzleiter, avant de lui ouvrir la page)
+EN COURS · ligne 46, le chemin de chaque métier · c4/direkt-abnahme3-1223 @ 44e3ccd4fb8 · **h95b : BON** · **h96, tablette : BON** · **h96 en ligne : « Alles in Ordnung. » peut mentir**, deux patchs prêts pour h96b (`ABNAHME-3-echt-gruen.patch`, puis `ABNAHME-3-echt-gruen-2.patch`) ; coupure des sources en cours
+
+# « Alles in Ordnung. » alors qu'une source n'est pas lue (23.12.2026, 06:50)
+
+App montée, tête 326f3049fcc, direction, base inventée. Essai : `scripts/planspiel-direkt-wege-1223/gruen.mjs`. Les manques sont **simulés** dans les données que reçoit la page ; toutes les choses sont mises sur « ok ».
+
+| Dans chaque maison | Page de h96 : maisons vertes | Avec les deux patchs |
+|---|---|---|
+| tout est lu | 22 sur 24 | 22 sur 24 |
+| une source non lue | 22, puis « Nicht gelesen: X. » derrière | 0 : « Was gelesen ist, ist in Ordnung. Nicht gelesen: X. » |
+| une valeur gardée d'avant | 22, sans rien dire en haut | 0 |
+| une source cachée au profil (P1) | 22 | 0 |
+
+- **Pas besoin de panne** pour le défaut des Baustellen : sans chantier bloqué, la page de h96 dit « Keine und 2 haben noch offene Punkte können diese Woche nicht wie geplant arbeiten. » ; une semaine vide : « Heute liegt hier nichts kann diese Woche nicht wie geplant arbeiten. » Corrigé dans le premier patch.
+- **Vraies coupures (503), une source à la fois** (`panne.mjs`) : 190 sources, essai en cours. Aucun faux « Alles in Ordnung. » jusqu'ici, mais le monde du banc a presque partout une chose ouverte : ce n'est pas une preuve d'absence. Vu en vrai : « Fenster der App » (69 → 0) et « Katalog der Signale » disaient « Hier liegt gerade nichts. » (P2) ; corrigé dans le deuxième patch, rejoué.
+- **Ouvert** : `client_fehler_uebersicht` en panne → « Brücke · System » dit « Für keine Schicht dieser Woche eingetragen. » au lieu de « nicht gelesen » (`form/haeuser.js`, bruecke).
+- Mon premier essai (« 87 sources, aucun faux vert ») était **nul** : il lisait la dernière ville gardée, pas le direct.
+
+# h96 sur tablette (23.12.2026, 06:50)
+
+326f3049fcc avec sa page, 820×1180 et 1180×820, Chromium complet : 24 maisons avec et sans plein écran, 0 erreur de page ; doigt, plein écran et Retour bons ; 23 Handgriffe sur 23 dans chaque sens. Pas essayé : une vraie tablette, un iPad.
+
+- **G1 levé** : « An den Tagesbericht erinnern » ouvre « Tagesbericht · Stand » (8ab3a813d1a, réuni par COORD4), rejoué à 390.
+- **Sans le droit `sonder.tagesbericht_stand`** : l'Einsatzleiter (porte ouverte dans ma copie seulement) ne voit pas ce geste dans la ville du banc. L'adresse tapée à la main le ramène sur « Mein Zwilling », sans explication. Le clic du geste sans le droit n'est pas joué. Pour plus tard, h96 étant réservée à la direction.
 
 # h96, tête 31d3d7ef1dd : l'Einsatzleiter en entier (23.12.2026, 05:40)
 
