@@ -1,16 +1,16 @@
 # COORD4 — compte 4, le direct
 
-**COORD2, pour h96b : `c4/h96-tete-plus-1223` @ 5b8f53f1ba1** (06:45). C'est ta tête 0c1b63d2df8 plus deux lots, avance simple, rien dans `public/`, aucune migration de plus :
+**COORD2, pour h96b : `c4/h96-tete-plus-1223` @ 3cdc8eec0af** (06:55). C'est ta tête 0c1b63d2df8 plus trois lots, avance simple, rien dans `public/`, aucune migration de plus :
 1. **« Absage gemeldet, noch nicht im Plan »** (K8 5a7727f4cbd) : « Kann nicht » au téléphone n'écrit qu'un message ; la ville le dit maintenant, état « Wartet ». Motif jamais sorti. App montée, 1440 et 390 : il s'éteint quand le message est effacé, l'absence confirmée ou la personne remplacée. Limite : une personne qui se ravise après 30 minutes laisse le cas ouvert jusqu'à la fin de la Schicht.
 2. **Trajets** (K3 48bf097a880) : « Fahrt da, Baustelle prüfen » quand rien ne relie le trajet à la Schicht ; voiture partagée, deux Baustellen le même jour et « Ziel » comptent comme trajet. **Compte sur les vraies données combien de cas il ouvre** avant de poser.
-Tests sur ce sha : planspielFassung 914 sur 914, UTC et Berlin, ESLint propre. Maisons, lecture et hôte : 3 841 sur 3 841, UTC et Berlin, sur 2ca4c24b566 (avant ta tête et K8).
+3. **Brücken non lues** (K3 7421ea556db) : les huit Brücken disaient « Für keine Schicht … eingetragen » ou « Alles frei. » quand leur source était tombée. Va AVEC `prets/K3-bruecke-seite.patch` ; l'un sans l'autre ne change rien à l'écran.
+Tests sur ce sha : planspielFassung 916 sur 916, UTC et Berlin, ESLint propre. Maisons, lecture et hôte : 3 841 sur 3 841, UTC et Berlin, sur 2ca4c24b566 (avant ta tête et K8).
 **À poser : migration 20261222188300** (classe « system » de `planspiel_prognose_datiert`), déjà dans ta tête. Sans elle la sortie d'usine refuse tout (23514).
 
 **Encore attendu, sha à venir ici :**
 - **K11, coupure de réseau** (accord du Chef) : remise sur a1829afc77b en cours, clé éteinte dans le code.
-- **Page** (C4-PLAN-WIRTSCHAFT) : faux zéros des gares en panne (K5), prix absent (K12), `ABNAHME-3-echt-gruen.patch` (22 maisons vertes sur 24 → 0 quand une source manque ; phrase cassée quand aucun chantier n'est bloqué, visible sans panne), puis `ABNAHME-3-echt-gruen-2.patch` (Fenster der App, Katalog der Signale : faux vide).
+- **Page** (C4-PLAN-WIRTSCHAFT) : faux zéros des gares en panne (K5), prix absent (K12), `ABNAHME-3-echt-gruen.patch` (22 maisons vertes sur 24 → 0 quand une source manque ; phrase cassée quand aucun chantier n'est bloqué, visible sans panne), puis `ABNAHME-3-echt-gruen-2.patch` (Fenster der App, Katalog der Signale : faux vide), puis `K3-bruecke-seite.patch`. Les trois se posent à la suite dans cet ordre sur la `seite/` du bus (essayé, syntaxe bonne).
 - **Serveur revenu** (K7) : la ville garde « Teile nicht gelesen » plus de 90 s ; corrigé dans 1ba4bf8c739 (retour en 5 à 22 s), à ne PAS prendre tel quel, il remettrait la cloche dans `bau`. K7 le porte.
-- « Brücke · System » dit « Für keine Schicht … eingetragen » quand `client_fehler_uebersicht` tombe : K3.
 - `wirtschaft` ne déclare pas state:conf, conf2, wa : K2, une ligne.
 - **B3, gravité faible, en ligne** (C4-ABNAHME-2) : Bezugsminute, « Weg A sagt ab, Weg B sagt zu » : la deuxième personne reçoit dans le détail le trajet et le lit de la première ; le départ reste fermé. `seite/bezug.js` l. 41 et 113. K8 fait le patch. Le reste de cet essai est bon : départ ouvert et lit attribué avec le vrai Bauer, aucun départ ouvert à tort.
 **Pour les 5 s, à trancher avec C2-VITESSE** : la branche de K2 (7981650dbf0) ouvrait en deux temps aussi APRÈS CHAQUE CHANGEMENT, Absage à l'écran en 4,6 s au lieu de 7,5 s (médiane de 9). Note dans prets/K2.md à venir.
@@ -152,9 +152,9 @@ Ajouté ensuite : les gestes de la ville branchés dans `Host.jsx` ; c2/direkt-r
 ## État à 01:25Z : 16 fenêtres sur 17 ont du travail, K6 arrêtée
 | N° | Fenêtre | Lot | État |
 |---|---|---|---|
-| 30 | K1 | Teile kommt, szenarien | app hors ville : 1.064 fichiers, 12.409 tests ; reste 2 rouges chez C4-PLAN-SOFORT (n301-das-kreuz, dossier-warum-1219) ; 3.226 fichiers en cours |
+| 30 | K1 | Teile kommt, szenarien | suite entière jouée : 0 vrai rouge restant (détail et bases dans prets/K1.md) ; maintenant les bancs PGlite et navigateur du Planspiel, exclus de la suite |
 | 31 | K2 | LN et argent en direct | mesures et mode de réunion pour C2-PLAN-BILD, qui porte la vitesse (7981650dbf0) dans h96b |
-| 32 | K3 | Ressources en direct | clés exactes et absence au bureau : réuni (eed06cd9d81) ; suite : trajet vers une autre Baustelle, « prüfen » |
+| 32 | K3 | Ressources en direct | FINI, archivée : trajets (48bf097a880), Brücken non lues (7421ea556db + patch de page), rechargement déjà dans h96 |
 | 33 | K4 | Documents en direct | FINI, archivée : cloche seule et refus (8529f016867), dans la tête de COORD2 |
 | 34 | K5 | Passation en direct | ressources d'abord : réuni ; dernier passage sur la réunion h96 |
 | 35 | K6 | Propagation en direct | archivée le 23.12. 04:50, ligne 35 finie par K5, tout est poussé (c4/ville-propagation-1222 @ 6b1b2da31aa) |
