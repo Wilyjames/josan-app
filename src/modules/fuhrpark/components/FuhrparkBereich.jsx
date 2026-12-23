@@ -192,7 +192,7 @@ export function FahrzeugEffizienz({ e }) {
   );
 }
 
-function FahrzeugKarte({ f, einstellungen, mitarbeiter, bearbeiten, loeschen, zuordnungen = [], effizienz = null, verbundenWelt = null }) {   // CH5 : le monde du volet Verbunden, lu par la liste
+function FahrzeugKarte({ f, einstellungen, mitarbeiter, bearbeiten, loeschen, zuordnungen = [], effizienz = null, verbundenWelt = null, protokolle = null }) {   // protokolle : le véhicule pas encore rendu ; CH5 : le monde du volet Verbunden, lu par la liste
   const st = statusInfo(f.status);
   const tuev = tuevInfo(f.tuevBis);
   const v = effektiverVerbrauch(f, einstellungen);
@@ -549,7 +549,7 @@ function FahrzeuglisteTab({ fp, mitarbeiter, toast, akteur }) {
               ? <FahrzeugFormular key={f.id} start={form} speichern={fp.speichern}
                   schliessen={() => setForm(null)} toast={toast} />
               : <Kurz key={f.id} {...fzZeile(f, fp, mitarbeiter)}><FahrzeugKarte f={f} einstellungen={fp.einstellungen} mitarbeiter={mitarbeiter}
-                  loeschen={loeschen} zuordnungen={fp.zuordnungen} effizienz={effizienz[f.id]} verbundenWelt={verbundenWelt}
+                  loeschen={loeschen} zuordnungen={fp.zuordnungen} effizienz={effizienz[f.id]} verbundenWelt={verbundenWelt} protokolle={fp.protokolle}
                   bearbeiten={(x) => setForm({ ...LEERES_FORMULAR, ...x, verbrauch: x.verbrauch == null ? "" : x.verbrauch, notiz: x.notiz || "", tuevBis: x.tuevBis || "" })} /></Kurz>
           ))}
         </div>
