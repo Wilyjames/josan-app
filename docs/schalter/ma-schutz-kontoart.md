@@ -31,5 +31,5 @@ update public.app_config set value = value || '{"ma:schutz_kontoart":"an"}'::jso
 update public.app_config set value = value - 'ma:schutz_kontoart' where key = 'read_from';                                                          -- retour
 ```
 
-## Depuis le 23.12.2026 (C1, 20261223150600 et 20261223150700)
-Le rôle `mitarbeiter` porte une ligne : `ln.sakra_aendern`. **Ne plus éteindre cette clé** tant que la ligne existe : la garde Mitarbeiter tomberait pour tous. Pour l'éteindre quand même : d'abord `supabase/rollback/20261223150700_sakra_recht_1223_inverse.sql`.
+## Depuis le 23.12.2026 (C1, 20261223150600)
+La garde des documents signés ne dépend plus des lignes de `role_permissions`. Le droit `ln.sakra_aendern` n'est donné à personne : le Chef l'a refusé le 23.12.2026 (20:26) ; la migration `20261223150700` est retirée et ne sera pas posée.
