@@ -6,7 +6,7 @@
 //  « Vertretung vorschlagen » n'est qu'un indice : rien n'est réattribué ici.
 // ============================================================
 import { readFromKarte } from "../../../lib/schalterKarte.js";
-import { DROLE_LABEL } from "../../../lib/roles.js";
+import { DROLE_LABEL } from "../../../lib/roles.js"; import { anzeigeTag } from "../../../lib/dates.js";
 
 export const EP_SCHALTER = "n3:q2_reste_1213";
 export const engpassAn = () => { try { return readFromKarte()[EP_SCHALTER] === "an"; } catch { return false; } };
@@ -61,7 +61,7 @@ export function aeltesterText(a) {
   if (!a) return "";
   const wo = `${a.name || "Ablauf"} · Schritt ${a.nr}/${a.anzahl}`;
   const seit = a.seit ? ` · offen seit ${kurz(a.seit)}` : "";
-  const spaet = a.tage > 0 ? ` · ${zahlWort(a.tage, "Tag", "Tage")} über der Frist` : a.frist ? ` · Frist ${kurz(a.frist)}` : "";
+  const spaet = a.tage > 0 ? ` · ${zahlWort(a.tage, "Tag", "Tage")} über der Frist` : a.frist ? ` · Frist ${anzeigeTag(String(a.frist).slice(0, 10))}` : "";
   return `${wo}${seit}${spaet}`;
 }
 

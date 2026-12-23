@@ -785,6 +785,16 @@
      "Neuf, lu en entier le 23.12 : la question avant la Freigabe d'un LN Büro : quoi, à qui, quand ; réglages illisibles = « nicht gelesen » ; sans oui en base, dit que rien ne part seul ; freigabeSperre refuse un document non lu, une Pflichtangabe ouverte ou l'absence de signature du bureau. Lit les réglages, n'écrit rien."
     ]
    ]
+  },
+  "src/modules/ln/lnFrischNachUrteil.js": {
+   "lignes": 22,
+   "tranches": [
+    [
+     1,
+     22,
+     "Neuf, lu en entier le 23.12 : après une décision sur un LN, clé fix:ln_frisch_nach_urteil_1222 : AN, l'écran relit state:ln au lieu d'y reposer sa copie d'avant ; relecture tombée ou vide : rien n'est posé ; AUS : comme hier."
+    ]
+   ]
   }
  },
  "gestes": [

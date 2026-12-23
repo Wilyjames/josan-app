@@ -7,7 +7,7 @@
 //  KEIN Reiter fällt weg, keiner wird umbenannt (n°60) : jeder `seg`/`tab`
 //  gehört genau einem Bereich (Banc : material-bereiche.test.js).
 // ============================================================
-import { lagerInventar } from "./logic.js";   // BA-05 · C4 : le badge compte comme le tableau
+import { standardJetzt } from "../standardwerte/jetzt.js"; import { lagerInventar } from "./logic.js";   // BA-05 · C4 : le badge compte comme le tableau
 
 export const MAT_BEREICHE = Object.freeze([
   { id: "planung", icon: "plan", titel: "Planung & Ausgabe", unter: "Material je Baustelle und Tag planen, ausgeben und zurücknehmen.", segs: ["woche", "ar"] },
@@ -44,7 +44,7 @@ export const rueckgabenInPruefung = (rueckgaben) => (Array.isArray(rueckgaben) ?
  *  8 draußen : die Tabelle sagt 1, das Abzeichen sagte 0. Ohne `bewegungen` bleibt der
  *  alte, rohe Bestand — kein Aufrufer verliert seinen Wert. */
 export const artikelUnterMindest = (inventar, bewegungen = null) => {
-  const liste = (Array.isArray(inventar) ? inventar : []).filter((a) => a && Number(a.mindest) > 0);
+  const liste = (Array.isArray(inventar) ? inventar : []).filter((a) => a && (Number(a.mindest) > 0 || (Array.isArray(bewegungen) && a.mindest == null && standardJetzt())));   // W8 : sans Mindestbestand propre, le Standardwert
   if (!Array.isArray(bewegungen)) return liste.filter((a) => Number(a.bestand) < Number(a.mindest)).length;
   return lagerInventar(liste, [], { bewegungen }).filter((z) => z.unterMindest).length;
 };

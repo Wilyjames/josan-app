@@ -39,6 +39,11 @@ describe('planspielFassung · direkt · Fälle 7 bis 25', () => {
     expect(von(r, 'Fahrzeug benötigt')).toMatchObject({ personId: 'pa-1', baustelle: 'Musterstadt', fristIso: w.d(0) }); expect(von(r, 'Pflicht vor dem Einsatz')).toMatchObject({ personId: 'pa-2', baustelle: 'Beispielhausen' })
     expect(von(r, 'Rechnung fehlt').was).toBe('Die älteste ist Altdorf vom ' + de(w.d(-8)) + '. In dieser Woche ist es eine.'); expect(von(r, 'Schicht nicht beendet').objekt).toBe('schicht:0-0'); expect(von(r, 'Rolle ohne Recht').weitere).toBe('Vertretung: für 1 von 2 Profilen eingetragen')
   })
+  it('Rechnung fehlt: in dieser Woche erst nach einem angenommenen Nachweis; frühere Wochen bleiben; Berichte nicht gelesen: nichts fällt weg', async () => {
+    const mit = (l) => bau(welt('2026-03-11', { ohne: { berichte: { m: { objekte: l } } } })).then((r) => von(r, 'Rechnung fehlt').eintraege.map((x) => x.name)), ln = (name, zustand) => ({ id: 'ln:1:0-0', art: 'beleg', name, zustand, stufe: zustand === 'ok' ? 'ablage' : 'spaeter' })
+    expect(await mit([])).toEqual(['Altdorf', 'Musterstadt']); expect(await mit([ln('Musterstadt', 'ok')])).toEqual(['Altdorf', 'Musterstadt'])
+    expect(await mit([ln('Musterstadt', 'ohne'), ln('Beispielhausen', 'ok')])).toEqual(['Altdorf']); expect(await mit([ln('Musterstadt', 'offen')])).toEqual(['Altdorf'])
+  })
   it('die Reihenfolge der Fakten ändert nichts', async () => { const w = welt('2026-03-11'), a = await bau(w), f = [...w.FW.FAKT].reverse(), b = await bau(welt('2026-03-11', { fakten: f })); expect(b).toEqual(a) })
   it('in einer anderen Woche und über den Jahreswechsel: dieselben Fälle, andere Tage', async () => {
     const a = await bau(welt('2026-03-11')), b = await bau(welt('2026-12-30')); expect(b.faelle.map((f) => f.id)).toEqual(a.faelle.map((f) => f.id)); expect(JSON.stringify(b)).not.toMatch(/03\.2026|2026-03/)

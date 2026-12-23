@@ -12,7 +12,7 @@
 import { useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { tt } from "../../../i18n.js";
 import { euroTausend as euro, clean, gleicherName } from "../../../lib/format.js";   // 04.11.2026 · AUD-D16-G5-004 : l'euro des écrans Lohn porte son point de milliers
-import { heuteIso } from "../../../lib/dates.js";
+import { heuteIso, monthLabel } from "../../../lib/dates.js";
 import { lohnAnomalien, lohnSimulation, lohnErklaerung, gemischteStunden, lohnZeilenAus, lohnBlocker,
   pruefPunkte, pruefGruppen, beifahrerKopf, pruefGedaechtnis } from "../pruefassistent.js";
 // 07.10.2026 · SMART v2 §7.5 — le signe de la couche : la phrase de tête est
@@ -110,10 +110,10 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
     // retenues carburant ne sont pas relus : l'écran le dit (`ohneAbzuege`).
     const vergangen = vormonate.filter((v) => v && v.res).map((v) => ({
       monat: v.monat,
-      anomalien: lohnAnomalien(lohnZeilenAus({ res: v.res, vorschuesse: [], kraftstoff: [], statusMap, sd }), null, heuteIso()),
+      anomalien: pruefPunkte(lohnAnomalien(lohnZeilenAus({ res: v.res, vorschuesse: [], kraftstoff: [], statusMap, sd }), null, heuteIso()), v.res),
     }));
-    return pruefGedaechtnis([{ monat, anomalien }, ...vergangen]);
-  }, [vormonate, monat, anomalien, statusMap, sd]);
+    return pruefGedaechtnis([{ monat, anomalien: punkte }, ...vergangen]);   // A5 (23.12) : les Punkte de l écran, « Kein Stundensatz » compris — il revenait chaque mois et la mémoire disait « Nichts wiederholt sich »
+  }, [vormonate, monat, punkte, statusMap, sd]);
   const bereit = blocker.gesamt === 0;
 
   return (
@@ -122,7 +122,7 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
     // panneau et le repli des tuiles de chiffres à 360 px.
     <section data-anker="lohn-pruefassistent" className="sec lohn-pruef">
       <div className="sec-h"><span className="sec-n">{secIkone("🔎")}</span>
-        <span className="sec-t">{tt("PRÜFASSISTENT")} {monat ? `· ${monat}` : ""}</span>
+        <span className="sec-t">{tt("PRÜFASSISTENT")} {monat ? `· ${monthLabel(monat)}` : ""}</span>
         <span className="grow" />
         <span className={"kf-chip " + (kopf.geschlossen ? "blau" : bereit ? "gruen" : "rot")}>
           {kopf.geschlossen ? "🔒 " + tt("geschlossen") : bereit ? "✓ " + tt("abschlussbereit")
@@ -328,7 +328,7 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
                   <div key={w.name + w.typ} className="kf-item" data-anker="lohn-pruef-wiederholt">
                     <div className="kf-item-h"><b className="kf-item-t">👤 {w.name}</b><span className="grow" />
                       <span className="kf-chip grau">{w.monate.length} / {gedaechtnis.monateGelesen}</span></div>
-                    <div className="fns">{tt(w.satz)} · {w.monate.join(", ")}</div>
+                    <div className="fns">{tt(w.satz)} · {w.monate.map(monthLabel).join(", ")}</div>
                   </div>))}
               </div>
               : <div className="fns">{tt("Nichts wiederholt sich in den gelesenen Monaten.")}</div>}

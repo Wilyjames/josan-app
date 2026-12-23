@@ -41,9 +41,12 @@ import { ketteAktuell, dossierModellLesen } from "./ablaufKette.js";   // lot DP
 import { dossierProfilAn, ketteMitModell } from "./dossierProfil.js";   // lot DP
 import { profilEmpfangAn, rollenVon } from "./profilEmpfang.js";
 import { ablaufSichtAn, anlassText, meldeRolle } from "./ablaufSicht.js";   // M3-AS (07.12) : clé tagesbericht:ablauf_sicht_1207 (AUS : rien ne change)
-import { berlinTagPlus } from "../../lib/dates.js";
+import { berlinTagPlus } from "../../lib/dates.js"; import { altWegAn, istAltAblauf } from "../../lib/altWeg1217.js";
 import { schliessenKatalogAn, katalogDarfSchliessen } from "../zwillingRegler/schliessen.js";   // Z1 (13.12) : clé zwilling:schliessen_katalog_1213 (AUS : jamais appelé)
 import { leseFehlerFuer } from "../../lib/leseFehler.js"; import { fehlerKlartext } from "../../lib/fehlerKlartext.js";   // N1 (13.12)
+
+/** C2-BLOCKADEN (23.12) : un dossier d'un Ablauf supprimé le 17.12. (même clé, hotfix:alt_weg_1217) n'attend plus personne : il ne se montre ni ne se compte. Le Monatsabschluss (paie) reste comme hier ; rien n'est effacé. */
+const alterDossier = (k) => { const id = k.kontext && k.kontext.folge && k.kontext.folge.modell && k.kontext.folge.modell.id; return altWegAn() && istAltAblauf(id) && !/lohn/i.test(String(id)); };
 
 export const GELESEN_NICHT = "Abläufe konnten nicht geladen werden.";
 const GESPEICHERT_NICHT = "Ablauf nicht gespeichert — bitte erneut versuchen.";
@@ -269,7 +272,7 @@ export const ablaufGesten = Object.freeze({
       const [alle, ts] = await Promise.all([ketten.liste(), todosLesen(todos)]);
       if (leseFehlerFuer(LISTE_QUELLEN)) return { fehler: GELESEN_NICHT };
       const dm = dossierProfilAn() ? await dossierModellLesen(null) : null;   // lot DP : une lecture pour tous les dossiers (clé AUS : null → ketteMitModell rend le dossier tel quel)
-      return { ketten: (Array.isArray(alle) ? alle : []).filter((k) => k && k.kette === FOLGE_KETTE)
+      return { ketten: (Array.isArray(alle) ? alle : []).filter((k) => k && k.kette === FOLGE_KETTE && !alterDossier(k))
         .map((k) => ketteMitModell(k, dm))   // lot DP (hier : —)
         .map((k) => ({ kette: k, lage: folgeLage(k, ts) })) };
     } catch (e) { return alsFehler(e); }
@@ -286,7 +289,7 @@ export const ablaufGesten = Object.freeze({
       const dm = dossierProfilAn() && mein.length ? await dossierModellLesen(null) : null;   // lot DP : une lecture pour tous mes dossiers (clé AUS : null)
       for (const aufgabe of mein) {
         const kette = ketteMitModell(await ketten.holen(aufgabe.refId), dm);   // lot DP (clé AUS : le dossier tel quel ; hier : await ketten.holen(aufgabe.refId))
-        if (!kette || kette.abgebrochen) continue;
+        if (!kette || kette.abgebrochen || alterDossier(kette)) continue;
         const nr = folgeNrVonAufgabe(aufgabe);
         const schritt = folgeSchritt(kette, nr);
         if (!schritt) continue;

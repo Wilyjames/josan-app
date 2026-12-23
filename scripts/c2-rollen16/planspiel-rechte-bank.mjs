@@ -81,6 +81,6 @@ await db.exec(HIN); soll(JSON.stringify(await texte()) === JSON.stringify(mit), 
 await db.exec(ZURUECK); const ohneMig = await texte(); await schalter(false); const gestern = await alle();
 const anders = Object.keys(aus).filter((k) => aus[k] !== gestern[k]); soll(!anders.length, `AUS = vor der Migration : ${Object.keys(aus).length} Urteile`); anders.slice(0, 20).forEach((k) => console.log("    ", k, "|", gestern[k], "→", aus[k]));
 await db.exec(HIN); const wieder = await texte(); soll(JSON.stringify(wieder) === JSON.stringify(mit), "Umkehr, dann wieder hin : derselbe Stand"); 
-soll(!Object.values(ohneMig).some((d) => /planspiel_(tief|einstellen|simulieren|wer|darf)/.test(d)), "nach der Umkehr nennt keine Funktion mehr die Wachen");
+soll(!Object.values(ohneMig).some((d) => !/to_regprocedure\(.public\.planspiel_darf_fuer/.test(d) && /planspiel_(tief|einstellen|simulieren|wer|darf)/.test(d)), "nach der Umkehr nennt keine Funktion mehr die Wachen (149100 fragt nur, wenn es sie gibt)");
 if (process.env.VORHER) { const v = Object.fromEntries(JSON.parse(fs.readFileSync(process.env.VORHER, "utf8")).map((x) => [x.sig, x.def])); const u = Object.keys(v).filter((k) => ohneMig[k] !== undefined && ohneMig[k] !== v[k]); soll(!u.length, `nach der Umkehr wortgleich mit dem Stand davor (${Object.keys(v).length}) ${u.slice(0, 5)}`); }
 console.log(rot ? `${rot} ROT` : "alles grün"); process.exit(rot ? 1 : 0);

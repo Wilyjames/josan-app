@@ -14,7 +14,7 @@ export function useProjektVorlage(setNeuOffen, setForm) {
   useEffect(() => {
     if (!v) return;
     setNeuOffen(true);
-    setForm((f) => ({ ...f, von: v.von || f.von, bis: v.bis || f.bis }));
+    setForm((f) => ({ ...f, von: v.von || f.von, bis: v.bis || f.bis, ...(v.titel ? { titel: f.titel || v.titel } : {}) }));
   }, [v]); // eslint-disable-line react-hooks/exhaustive-deps
   return v;
 }
@@ -26,8 +26,8 @@ const STIL = { margin: "0 0 var(--tbd-s2, 8px)", padding: "var(--tbd-s2, 8px) va
 /** Le texte de la note (pur). */
 export function vorlageText(v) {
   if (!v) return "";
-  const bedarf = `${v.schichten} ${tt(v.schichten === 1 ? "Schicht" : "Schichten")} (${v.personen} ${tt(v.personen === 1 ? "Person" : "Personen")} × ${v.tage} ${tt(v.tage === 1 ? "Tag" : "Tage")}${v.stundenJeTag ? `, ${v.stundenJeTag} ${tt("Std. je Tag")}` : ""}${v.funktion ? `, ${tt("Funktion")} ${v.funktion}` : ""})`;
-  return `${bedarf}.${v.von ? ` ${tt("Zeitraum vorausgefüllt")}: ${D(v.von)}–${D(v.bis)}.` : ""} ${tt("Titel, Kunde und Projekt-Nr. trägst du selbst ein; gespeichert wird erst mit „Anlegen“. Den Bedarf danach im Projekt unter „Soll“ eintragen.")}`;
+  const bedarf = `${v.schichten} ${tt(v.schichten === 1 ? "Schicht" : "Schichten")} (${v.personen} ${tt(v.personen === 1 ? "Person" : "Personen")} × ${v.tage} ${tt(v.tage === 1 ? "Tag" : "Tage")}${v.stundenJeTag ? `, ${v.stundenJeTag} ${tt("Std. je Tag")}` : ""}${v.funktion ? `, ${tt("Funktion")} ${v.funktion}` : ""}${v.bedarf ? `, ${tt("je Schicht")}: ${v.bedarf}` : ""})`;
+  return `${bedarf}.${v.von ? ` ${tt("Zeitraum vorausgefüllt")}: ${D(v.von)}–${D(v.bis)}.` : ""} ${tt(v.titel ? "Der Titel ist ein Vorschlag, Kunde und Projekt-Nr. trägst du selbst ein; gespeichert wird erst mit „Anlegen“. Den Bedarf danach im Projekt unter „Soll“ eintragen." : "Titel, Kunde und Projekt-Nr. trägst du selbst ein; gespeichert wird erst mit „Anlegen“. Den Bedarf danach im Projekt unter „Soll“ eintragen.")}`;
 }
 
 /** La note au-dessus du formulaire. */

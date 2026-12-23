@@ -5,7 +5,7 @@ import { erlaubteAktionen, dossierZeile } from "../../modules/v2/ansicht/ausfueh
 import { fragenAus, standNachricht, meine, entscheidetSatz } from "../../modules/planspielFassung/antwort/vertrag.js";
 import { pauseSicht } from "../../modules/tagesbericht/pauseFragt.js";
 import NetzPauseFragtKarte from "../../modules/tagesbericht/components/NetzPauseFragtKarte.jsx";
-import { nichtZustaendig, jaSagen, neinSagen } from "../vernetzung/ausfuehren.js";
+import { nichtZustaendig, jaSagen, neinSagen, vorschlagAnnehmen, fehlerKlaeren } from "../vernetzung/ausfuehren.js";
 vi.mock("../vernetzung/leser.js", async (o) => ({ ...(await o()), ausfuehrerAn: () => true }));
 
 const SATZ = "Das entscheidet: Fuhrpark, Einsatzleitung, Geschäftsführung.", zu = { darf_entscheiden: false, entscheidet: SATZ };
@@ -16,6 +16,7 @@ describe("Ja, Nein, Einspruch : nur wer zuständig ist", () => {
     const porten = { ja: vi.fn(async () => ({ fehler: true, code: "42501" })), nein: vi.fn(async () => ({ status: "abgelehnt" })) };
     expect(await jaSagen(auf("a", "wartet_ja", zu), {}, porten)).toEqual({ lief: false, grund: "nicht_zustaendig", text: SATZ });
     expect(await neinSagen(auf("a", "wartet_ja", zu), "", porten)).toMatchObject({ lief: false, text: SATZ });
+    expect(await vorschlagAnnehmen(auf("a", "vorschlag", zu), {}, porten)).toMatchObject({ lief: false, text: SATZ }); expect(await fehlerKlaeren(auf("a", "fehler", zu), "noch_einmal", {}, porten)).toMatchObject({ lief: false, text: SATZ });   // sonst bräche der Test : die Porten fehlen
     expect(porten.ja).not.toHaveBeenCalled(); expect(porten.nein).not.toHaveBeenCalled();
     expect(await neinSagen(auf("b", "wartet_ja"), "", porten)).toMatchObject({ lief: true });
     expect(await neinSagen(auf("c", "vorschlag", { ...zu, schluessel: "v2dossier:ent-x:1" }), "", porten)).toMatchObject({ lief: true });   // das Dossier nimmt seinen eigenen Auftrag zurück : der Server urteilt

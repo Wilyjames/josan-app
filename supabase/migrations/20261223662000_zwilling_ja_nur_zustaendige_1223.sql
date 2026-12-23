@@ -112,7 +112,7 @@ $f$;
 -- was die Schirme lesen : darf ich, und sonst wer
 create or replace function public.zwilling_ja_zeile(a public.zwilling_auftraege)
 returns jsonb language sql stable security definer set search_path = '' as $f$
-  select case when a.status in ('vorschlag', 'wartet_ja', 'einspruch_frist') and auth.uid() is not null and public.zwilling_ja_zustaendige_an()
+  select case when a.status in ('vorschlag', 'wartet_ja', 'einspruch_frist', 'fehler') and auth.uid() is not null and public.zwilling_ja_zustaendige_an()
     then jsonb_build_object('darf_entscheiden', public.zwilling_ja_darf_fuer(auth.uid(), a.ablauf, a.schritt, a.geste), 'entscheidet', public.zwilling_ja_satz(a.ablauf, a.schritt, a.geste))
     else '{}'::jsonb end;
 $f$;

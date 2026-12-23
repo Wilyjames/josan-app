@@ -23,6 +23,7 @@ import { PGlite } from "@electric-sql/pglite";
 import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
 import { DECOR, SEED, MIG, migrationsListe, spielen } from "../bugs947/l15/_pglite-dekor.js";
 import { laeuftAbListe, maAblaufFaellig } from "../../modules/verwaltung/logic.js";
+import { ablaufSperrtFrage, ERNEUERN_MA, NICHT_PLANBAR } from "../../modules/verwaltung/ablaufSperrt1223.js";
 import { berlinDatum } from "../../lib/dates.js";
 import { maZielTab } from "../../modules/notifications/maZiel.js";
 
@@ -33,7 +34,7 @@ const REPO = fs.readFileSync(path.join(process.cwd(), "src/modules/verwaltung/re
 function maLotWieClient(S, mitarbeiter, tag) {
   const now = new Date(tag + "T12:00:00");
   const liste = laeuftAbListe(S.maDokumente, S.dokumentTypen, mitarbeiter, now);
-  const lot = [];
+  const lot = [], sperrt = ablaufSperrtFrage(S, mitarbeiter, now);   // 23.12. : « nicht mehr planbar » seulement si une Sperre activée ferme
   for (const d of liste) {
     const weg = d.status === "abgelaufen";
     const stufe = d.stufe == null ? (weg ? "abgelaufen" : "0") : String(d.stufe);
@@ -46,11 +47,11 @@ function maLotWieClient(S, mitarbeiter, tag) {
       prioritaet: weg ? "hoch" : "wichtig", id: maBellId,
       titel: weg ? "Dein Dokument ist abgelaufen" : "Dein Dokument läuft ab",
       text: weg
-        ? `${d.typName || ""} — abgelaufen seit ${datum} · nicht mehr planbar`
+        ? `${d.typName || ""} — abgelaufen seit ${datum} · ${sperrt(d) ? NICHT_PLANBAR : ERNEUERN_MA}`
         : `${d.typName || ""} — gültig bis ${datum} · Bitte lade das neue Dokument in deiner Personalakte hoch.`,
       textTeile: weg
         ? [{ v: d.typName || "" }, { v: "—" }, { t: "abgelaufen seit" }, { v: datum },
-          { v: "·" }, { t: "nicht mehr planbar" }]
+          { v: "·" }, { t: sperrt(d) ? NICHT_PLANBAR : ERNEUERN_MA }]
         : [{ v: d.typName || "" }, { v: "—" }, { t: "gültig bis" }, { v: datum },
           { v: "·" }, { t: "Bitte lade das neue Dokument in deiner Personalakte hoch." }],
       ziel: { tab: "profil" } });
@@ -138,10 +139,10 @@ describe("garde de source : le banc compose le lot du porteur comme la passe", (
       'lot.push({ an: "ma:" + maId, typ: "dokument_ablauf",',
       'prioritaet: weg ? "hoch" : "wichtig", id: maBellId,',
       'titel: weg ? "Dein Dokument ist abgelaufen" : "Dein Dokument läuft ab",',
-      "? `${d.typName || \"\"} — abgelaufen seit ${datum} · nicht mehr planbar`",
+      "? `${d.typName || \"\"} — abgelaufen seit ${datum} · ${sperrt(d) ? NICHT_PLANBAR : ERNEUERN_MA}`",
       ": `${d.typName || \"\"} — gültig bis ${datum} · Bitte lade das neue Dokument in deiner Personalakte hoch.`,",
       '? [{ v: d.typName || "" }, { v: "—" }, { t: "abgelaufen seit" }, { v: datum },',
-      '{ v: "·" }, { t: "nicht mehr planbar" }]',
+      '{ v: "·" }, { t: sperrt(d) ? NICHT_PLANBAR : ERNEUERN_MA }]',
       ': [{ v: d.typName || "" }, { v: "—" }, { t: "gültig bis" }, { v: datum },',
       '{ v: "·" }, { t: "Bitte lade das neue Dokument in deiner Personalakte hoch." }],',
       'ziel: { tab: "profil" } });',

@@ -514,7 +514,7 @@ GÉNÉRÉ par `scripts/vernetzung/luecken-bauen.mjs` depuis `VERNETZUNG-ZUORDNUN
 | D1.maTeamB1.fuerDich | 1 | E1 Endsignal als Ereignis | aucune suite lancée par le code dans le catalogue ; la dissection nomme : D1.anforderungen.anforderungPruefen ; D1.antraege.tauschEntscheiden |
 | D1.maTeamB2.sakraKanal | 1 | E1 Endsignal als Ereignis | aucune suite lancée par le code dans le catalogue ; la dissection nomme : D1.ln.sakraKanalAntworten |
 | D4.phasec.akteUndCheckliste | 1 | E3 Glocke/Signal fehlt | Aucune cloche vers le QM quand une Checkliste naît : brancher un signal vers D4.phasec.checklistePruefen. |
-| D4.phasec.akteUndCheckliste | 2 | E2 Server-Takt | Le suivi du plan n'existe que si l'écran est ouvert (src/modules/phasec/PhaseCSchirme.jsx:436). |
+| D4.phasec.akteUndCheckliste | 2 | E2 Server-Takt | Le suivi du plan n'existe que si l'écran est ouvert (src/modules/phasec/PhaseCSchirme.jsx:437). |
 | D4.phasec.akteWaehlen | 1 | E3 Glocke/Signal fehlt | L'ambiguïté n'atteint pas le projektmanager : brancher une cloche. |
 | D4.phasec.checklistePruefen | 1 | E3 Glocke/Signal fehlt | Aucun endSignal : une Checkliste entièrement cochée ne déclenche rien ; brancher la Kontrolle ou un avis. |
 | D4.phasec.dokumentArchiv | 1 | E1 Endsignal als Ereignis | Terminal ; aucun niveau lu. |

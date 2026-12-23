@@ -5,6 +5,7 @@
 //                  · une règle dont le fait d'ensemble ne porte aucun nombre → null, pas 0 ; · la semaine et l'heure viennent de K.
 //  La liste elle-même (noms, adresses, délais) est dans le code de l'app : elle reste, même quand les nombres manquent.
 import { nichtLesbar } from '../nichtGelesen.js'
+import * as STD from '../../../signale1216/signalStandard.js'
 const EA = { krank: 'Abwesenheit', ausfall: 'Ausfall', nachweis_ab: 'Nachweis läuft ab', tuev_ab: 'TÜV läuft ab', panne: 'Panne', ln_abgelehnt: 'LN abgelehnt', stunden_offen: 'Stunden bleiben offen', material_fehlt: 'Material fehlt', plan_aenderung: 'Planänderung', auftrag_neu: 'Neuer Auftrag', baustelle_ende: 'Baustelle endet', unterkunft_weg: 'Unterkunft fällt weg' }
 const KANAL = { sofort: 'sofort', digest: 'einmal am Tag gesammelt', still: 'still, nur in der Liste' }
 const REGEL = { schicht_offen: 'Schicht offen', planaenderung: 'Planänderung', aufnahme: 'Aufnahme läuft', upload_nachweis_eingegangen: 'Nachweis hochgeladen', frist_droht: 'Frist droht', lohn_ist_abweichung: 'Lohn (geschlossen)' }
@@ -33,7 +34,7 @@ export function signaleBauen({ zahlen, grund = null, SP, WIRKUNG, K1216, KH, heu
     const [aid, nr] = String(s.ablauf || '').split('#'), a = K.get(aid), h = KHN.get(nz(aid)), m = mel.get(s.typ), w = WIRKUNG[s.typ], an = s.an || []
     const ablauf = !aid ? null : aid === '*' ? { nummer: null, id: '*', name: 'der gerade laufende Ablauf', schritt: null, schrittTitel: null }
       : { nummer: h ?? null, id: aid, name: a ? a.name : h != null ? KH.ablaeufe[h].name : null, schritt: nr ? Number(nr) : null, schrittTitel: a && nr ? (a.schritte.find((x) => x.nr === Number(nr)) || {}).titel || null : null }
-    return { nr: i + 1, typ: s.typ, name: s.name, wann: s.wann, kanal: s.kanal, kanalText: KANAL[s.kanal] || s.kanal, an: s.an, anOrte: [...new Set(an.map((p) => ORTP[p]).filter(Boolean))], ort: ORTT(s.typ, an), frist: FT(s.frist),
+    return { nr: i + 1, typ: s.typ, name: s.name, wann: s.wann, kanal: s.kanal, kanalText: KANAL[s.kanal] || s.kanal, an: s.an, anOrte: [...new Set(an.map((p) => ORTP[p]).filter(Boolean))], ort: ORTT(s.typ, an), frist: FT(s.frist) || STD.einordnung(s.typ, s).wort, fristStandard: !s.frist, auskunft: STD.einordnung(s.typ, s).auskunft,
       familie: s.familie ? SP.FAMILIEN[s.familie] || s.familie : null, ablauf, ohneAblauf: s.ablauf ? null : 'kein Ablauf zugeordnet', offen: !da ? null : zahl.has(s.typ) ? zahl.get(s.typ) : 0, regeln: regeln.get(s.typ) || [],
       letzte30: !da ? null : m ? m.n : 0, zuletzt: m && m.letzte != null ? new Date(m.letzte).toISOString() : null, wirkung: w ? EA[w[0]] || w[0] : null, ...(/^lohn/.test(s.typ) ? { lohn: true } : {}) }
   })
@@ -43,13 +44,14 @@ export function signaleBauen({ zahlen, grund = null, SP, WIRKUNG, K1216, KH, heu
     ohneSignal: ohne, jeOrt, jeProfil, signale, ...(da ? {} : { nichtGelesen: grund || 'nicht gelesen' }) }
 }
 
+import { leitungRpc } from '../nurLeitung.js'
 export const teil = {
   sagtSelbst: 'rpc',   // chaque nombre non lu y vaut null, `nichtGelesen` porte la raison ; la source tombée est en plus nommée en tête de page et relue
   name: 'signale', braucht: [], liefert: ['SIGNALE'], tabellen: ['zwilling_fakten', 'notifications'],
   async rechne(K) {
     const [SP, S117, K1, K7] = await Promise.all([import('../../../signale1216/signalPlan.js'), import('../../../planspiel1215/host/plan1222/simkern/signale117.js'), import('../../../planspiel1215/lesen/ablaeufeV2_1216.gen.json'), import('../../../planspiel1215/host/plan1222/ablaeufe/katalog700.js')])
     let zahlen = null, grund = null
-    try { const { data, error } = await K.sb.rpc('planspiel_signale_zahlen', {}); if (error) grund = nichtLesbar(error); else if (data && data.faelle && data.meldungen) zahlen = data; else grund = 'nicht gelesen' } catch (e) { grund = nichtLesbar(e) }
+    try { const { data, error } = await leitungRpc(K, 'planspiel_signale_zahlen'); if (error) grund = nichtLesbar(error); else if (data && data.faelle && data.meldungen) zahlen = data; else grund = 'nicht gelesen' } catch (e) { grund = nichtLesbar(e) }
     return { SIGNALE: signaleBauen({ zahlen, grund, SP, WIRKUNG: S117.WIRKUNG_117, K1216: K1.default || K1, KH: K7.katalogHeute(), heute: K.heute, kw: K.kw, jetzt: K.jetzt }) }
   },
 }

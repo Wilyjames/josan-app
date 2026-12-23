@@ -31,7 +31,7 @@ import { VERWALTUNG_RUECKWEG_ROLLEN, VERWALTUNG_KEY, PERSONALAKTE_KEY, verwaltun
 import { haltGrundSatz, ausstandStempel, neuZurueckgehalten } from "../../../lib/kollisionsText.js"; import { useDokumentAnfordernAuto } from "../autopilot/dokumentAnfordernAuto.js";
 import { verlaufAkteur } from "../../../lib/verlauf.js"; import { useSchreibWache } from "./schreibWache.js"; import { zeigtSchulungsEuro, SCHULUNG_EURO_VERBORGEN } from "../schulungBetraege.js";
 import { ortMelden } from "../../../lib/navigation/ort.js"; import { pflegeErlaubt } from "../oeffnenPflege.js"; import { VerwaltungKostenZwilling } from "../../zwillingRegler/verhalten/GeldZwilling.jsx";
-import DatumFeld from "../../../components/DatumFeld.jsx"; import PersonalZwilling from "../../zwillingRegler/verhalten/PersonalZwilling.jsx";   /* Z1 F5b (13.12) : clé zwilling:modul_verhalten_1213, AUS = rien rendu ni lu */
+import DatumFeld from "../../../components/DatumFeld.jsx"; import { useKastenZeigen } from "../kastenZeigen.js"; import PersonalZwilling from "../../zwillingRegler/verhalten/PersonalZwilling.jsx";   /* Z1 F5b (13.12) : clé zwilling:modul_verhalten_1213, AUS = rien rendu ni lu */
 // 04.09.2026 (14 h 30) — les props qui rendent un conteneur ouvrable au clic ET
 // au clavier sont écrites UNE seule fois dans la maison (koordination/logic.js).
 import { klickbar } from "../../koordination/logic.js"; import { uebertragJahrVon } from "../uebertragJahr.js";   // AD-2 : la date de Verfall d'un report se lit sur SON année
@@ -66,7 +66,7 @@ import {
   psaStatusInfo, psaUnterMindest, psaBestellungenSumme,
   // S22 (05.09.2026) — les paliers d'alerte d'un type se SAISISSENT enfin.
   warnungTageParsen, warnungTageText, dokumentStatus, tageBis, gebuchteTageImJahr,
-} from "../logic.js"; import { kontoJahrWaehlen } from "../kontoJahrFormular.js"; import { medizinStand, medizinVerdeckt } from "../medizinUrteil.js"; import { papierkorbZusatz } from "../papierkorbSpur.js"; import { psaZweiteLieferungAn } from "../psaZweiteLieferung.js";   /* VW-02 : AV-19 et AV-20, AUS par defaut */ import PsaAusgabeErfassen from "./PsaAusgabeErfassen.jsx";   /* M9 C41 (30.11) : remise PSA à signer, psa:ausgabe_signatur_1130 (AUS = rien) */
+} from "../logic.js"; import { kontoJahrWaehlen } from "../kontoJahrFormular.js"; import { vollesJahrOpt, uebertragMinus, ausDezemberZurueck } from "../urlaubJahresregeln.js"; import { medizinStand, medizinVerdeckt } from "../medizinUrteil.js"; import { papierkorbZusatz } from "../papierkorbSpur.js"; import { psaZweiteLieferungAn } from "../psaZweiteLieferung.js";   /* VW-02 : AV-19 et AV-20, AUS par defaut */ import PsaAusgabeErfassen from "./PsaAusgabeErfassen.jsx";   /* M9 C41 (30.11) : remise PSA à signer, psa:ausgabe_signatur_1130 (AUS = rien) */
 import ZahlFeld from "../../../components/ZahlFeld.jsx"; import Hinweis from "../../../components/Hinweis.jsx"; import { useNachweisEreignisse } from "../../zwillingZustand/n3Emittenten1213.js"; /* Z1 N3 A5 (n3:q2_reste_1213) : sur une ligne existante, l'écran garde son nombre de lignes */   /* MOBIL-B (30.11.2026) · P2-5 */ import VerbundenKnopf from "../../smart/components/VerbundenKnopf.jsx"; /* PLAN SMART 12.11 · CH5 : « Verbunden » sur le document (AUS smart.verbunden_alle) */ import PersonalSuche from "./PersonalSuche.jsx"; /* SUCHE-MODULE L1 (09.11.2026) */ /* AUD-D10-301 (04.11.2026) : un champ numérique avalait la virgule (« 7,5 » → 75) */ import { luAn, LU_SCHALTER } from "../../abwesenheit/luSchalter.js"; import { urlaubOpJeton } from "../urlaubOp.js"; import { urlaubMinNull, urlaubNichtNegativAn } from "../urlaubNichtNegativ.js";   /* P1 P38/P43 (couloir LU) ; M9 (01.12) : + urlaubMinNull (hier : sans) ; M9 (01.12) R2 : + urlaubNichtNegativAn (hier : sans) */ // n°75 : un type est PFLICHT ou non — plus de lien aux fonctions.
 // 11.09.2026 : … OU il nomme les fonctions qu'il conditionne. Ce predicat-ci
 // repond a la question large (« ce type peut-il bloquer quelqu'un ? ») ;
@@ -280,7 +280,7 @@ function DokumenteTab({ vw, mitarbeiter, toast, einstellungen, akteur, rolle = "
   //  tant qu'il n'est pas fait, il n'y a personne a ecrire. Rien n'est
   //  retire — seulement la preselection silencieuse.
   // ============================================================
-  const [maId, setMaId] = useState(""); const [suchT, setSuchT] = useState(null); if (suchPerson && suchPerson.t !== suchT) { setSuchT(suchPerson.t); if (mitarbeiter.some((m) => m && m.id === suchPerson.id)) setMaId(suchPerson.id); }   // SUCHE-MODULE L1 : un résultat de recherche nomme UNE personne (clic explicite, comme la ligne de l'Übersicht) ; ajusté pendant le rendu, au changement de `t`
+  const [maId, setMaId] = useState(""); const kastenOeffnen = useKastenZeigen(setMaId, suchPerson); const [suchT, setSuchT] = useState(null); if (suchPerson && suchPerson.t !== suchT) { setSuchT(suchPerson.t); if (mitarbeiter.some((m) => m && m.id === suchPerson.id)) setMaId(suchPerson.id); }   // SUCHE-MODULE L1 : un résultat de recherche nomme UNE personne (clic explicite, comme la ligne de l'Übersicht) ; ajusté pendant le rendu, au changement de `t`
   const gesperrt = nichtPlanbar(mitarbeiter, vw.maDokumente, vw.dokumentTypen, vw.maFunktionen, now, einstellungen);
   const baldAb = laeuftAbListe(vw.maDokumente, vw.dokumentTypen, mitarbeiter, now);
 
@@ -313,7 +313,7 @@ function DokumenteTab({ vw, mitarbeiter, toast, einstellungen, akteur, rolle = "
                   (`klickbar` : role=button, tabIndex, Enter/Espace). */}
               {gesperrt.map((m) => (
                 <div key={m.id} className="kf-item rot klickbar" title={tt("Unterlagenkasten öffnen")}
-                  {...klickbar(() => setMaId(m.id))}>
+                  {...klickbar(() => kastenOeffnen(m.id))}>
                   {/* 11.09.2026 — LA PASTILLE NOMME CE QUI EST FERMÉ. Un
                       « gesperrt » nu faisait croire la journée perdue pour un
                       homme dont le seul Prüfungsschein HIB avait expiré, alors
@@ -374,7 +374,7 @@ function DokumenteTab({ vw, mitarbeiter, toast, einstellungen, akteur, rolle = "
                 <div key={d.id} className={"kf-item " + statusInfo(d.status).farbe
                   + (d.mitarbeiterId && !d.maFehlt ? " klickbar" : "")}
                   title={d.mitarbeiterId && !d.maFehlt ? tt("Unterlagenkasten öffnen") : undefined}
-                  {...(d.mitarbeiterId && !d.maFehlt ? klickbar(() => setMaId(d.mitarbeiterId)) : {})}>
+                  {...(d.mitarbeiterId && !d.maFehlt ? klickbar(() => kastenOeffnen(d.mitarbeiterId)) : {})}>
                   <div className="kf-item-h">
                     <b className="kf-item-t">{istMedizinisch(d.kategorie) ? "🔒 " : "📄 "}{d.typName}</b>
                     <StatusChip status={d.status} tage={d.tage} />
@@ -440,7 +440,7 @@ function DokumenteTab({ vw, mitarbeiter, toast, einstellungen, akteur, rolle = "
                         + (d.person.maId ? " klickbar" : "")}
                         data-anker={`vorschau.verwaltung.dossier.${d.id}`}
                         title={d.person.maId ? tt("Unterlagenkasten öffnen") : undefined}
-                        {...(d.person.maId ? klickbar(() => setMaId(d.person.maId)) : {})}>
+                        {...(d.person.maId ? klickbar(() => kastenOeffnen(d.person.maId)) : {})}>
                         <div className="kf-item-h">
                           {/* UNE SOURCE MUETTE N'A PAS DE NOM DE PIECE : son
                               titre est son MOTIF, qui est une phrase du
@@ -486,7 +486,7 @@ function DokumenteTab({ vw, mitarbeiter, toast, einstellungen, akteur, rolle = "
                             {d.aktionen.map((a) => (
                               <button key={a.code} type="button" className="btn-ghost"
                                 data-anker={`vorschau.verwaltung.aktion.${a.code}.${d.id}`}
-                                onClick={(ev) => { ev.stopPropagation(); if (a.kontext && a.kontext.maId) setMaId(a.kontext.maId); onVorschauAktion(a, d); }}>
+                                onClick={(ev) => { ev.stopPropagation(); if (a.kontext && a.kontext.maId) kastenOeffnen(a.kontext.maId); onVorschauAktion(a, d); }}>
                                 {tt(aktionLabel(a))}
                               </button>
                             ))}
@@ -503,11 +503,11 @@ function DokumenteTab({ vw, mitarbeiter, toast, einstellungen, akteur, rolle = "
       {/* --- n°70 : ÜBERSICHT — tous les Mitarbeiter × tous les types.
            Un clic sur la ligne ouvre l'Unterlagenkasten du MA. --- */}
       <MaDokUebersicht vw={vw} mitarbeiter={mitarbeiter} gesperrt={gesperrt}
-        maId={maId} setMaId={setMaId} einstellungen={einstellungen} />
+        maId={maId} setMaId={kastenOeffnen} einstellungen={einstellungen} />
 
       {/* --- Dokumenttypen : registre par fonction (Scheine requis) --- */}
       <DokumentTypen vw={vw} toast={toast} einstellungen={einstellungen}
-        akteur={akteur} rolle={rolle} darfRueckweg={darfRueckweg} /> <PlansperreJeFunktion vw={vw} mitarbeiter={mitarbeiter} toast={toast} einstellungen={einstellungen} akteur={akteur} />{/* HOTFIX PLANSPERRE 11.11.2026 : le réglage de la Sperre Funktion par Funktion */}
+        akteur={akteur} rolle={rolle} darfRueckweg={darfRueckweg} /> <PlansperreJeFunktion vw={vw} mitarbeiter={mitarbeiter} toast={toast} einstellungen={einstellungen} akteur={akteur} rolle={rolle} />{/* HOTFIX PLANSPERRE 11.11.2026 : le réglage de la Sperre Funktion par Funktion */}
 
       {/* --- n°70 : l'UNTERLAGENKASTEN du Mitarbeiter choisi — tout est
            rangé, documenté, avec l'Ablaufdatum. --- */}
@@ -1766,7 +1766,7 @@ export function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRuec
         schulungen: vw.schulungen || [], feiertage: feiertageFuerKonto(sdU, (vw.urlaubKonto || {})[m.id]), einsaetze, ist: istU });
     }
     return out;
-  }, [mitarbeiter, antraege, bueroTage, vw.schulungen, vw.urlaubKonto, sdU, weeks, istU]); const kontoOpts = (maId) => { if (!luAn(LU_SCHALTER.JAHRESWECHSEL)) return {}; const m = mitarbeiter.find((x) => x.id === maId); return { standard: m ? urlaubAnspruchStandardFest(m, ((vw.urlaubKonto || {})[maId] || {}).jahr) : null, belegtDurch: belegtParMa[maId] || {} }; };   /* P1 P54 (d1) delta M5 (2xnd · 1) : l'ANNÉE DU COMPTE, pour que le droit se lise à SA date */   // P1 P37 (AN) · 18-H1/H4 : le passage d'année (lu ou écrit) prend le droit du contrat et les jours réellement pris ; AUS = {}
+  }, [mitarbeiter, antraege, bueroTage, vw.schulungen, vw.urlaubKonto, sdU, weeks, istU]); const kontoOpts = (maId) => { if (!luAn(LU_SCHALTER.JAHRESWECHSEL)) return {}; const m = mitarbeiter.find((x) => x.id === maId); return { standard: m ? urlaubAnspruchStandardFest(m, ((vw.urlaubKonto || {})[maId] || {}).jahr) : null, belegtDurch: belegtParMa[maId] || {}, ...vollesJahrOpt(m, ((vw.urlaubKonto || {})[maId] || {}).jahr, urlaubAnspruchStandardFest) }; };   /* P1 P54 (d1) delta M5 (2xnd · 1) : l'ANNÉE DU COMPTE, pour que le droit se lise à SA date */   // P1 P37 (AN) · 18-H1/H4 : le passage d'année (lu ou écrit) prend le droit du contrat et les jours réellement pris ; AUS = {}
   const ansicht = useDateiAnsicht({ toast }); //  23.10.2026 — LE FORMULAIRE DEPOSE PAR L HOMME SE LIT : la Verwaltung decide sur lui, et il tombait dans le dossier des telechargements.
   const formularOeffnen = async (a) => {
     if (!a.fileId) return toast && toast(tt("Kein Formular beigefügt"), "err");
@@ -1983,7 +1983,7 @@ export function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRuec
                   {!wartet && gen.verdraengt > 0 && <span className="kf-chip" style={{ marginLeft: 6 }}
                     title={gen.tage.map((t) => t.tag + " → " + t.statt).join(" · ")}>
                     {tt("gebucht")} {gen.gebucht} · −{gen.verdraengt} {tt("verdrängt")}</span>}</span>
-                <span>{tt("Übertrag")}: <b>{wartet && luAn(LU_SCHALTER.JAHRESWECHSEL) ? "…" : k.uebertrag == null ? "—" : uebertragWirksam(k, now, belegt)}</b>{!wartet && +k.uebertrag > uebertragWirksam(k, now, belegt) && <> ({tt("verfallen")}: {+k.uebertrag - uebertragWirksam(k, now, belegt)})</>}</span>
+                <span>{tt("Übertrag")}: <b>{wartet && luAn(LU_SCHALTER.JAHRESWECHSEL) ? "…" : k.uebertrag == null ? "—" : uebertragWirksam(k, now, belegt)}</b>{uebertragMinus(k) < 0 && <> ({tt("im Voraus genommen")})</>}{!wartet && +k.uebertrag > uebertragWirksam(k, now, belegt) && <> ({tt("verfallen")}: {+k.uebertrag - uebertragWirksam(k, now, belegt)})</>}{!wartet && ausDezemberZurueck(k, uebertragWirksam(k, now, belegt)) > 0 && <> ({tt("davon aus Dezember zurück")}: {ausDezemberZurueck(k, uebertragWirksam(k, now, belegt))})</>}</span>
                 {/* n°215 : même règle qu'au tableau — un solde sans droit
                     connu se dit « — », il ne s'invente pas en négatif. */}
                 <span>{tt("Rest")}: <b>{wartet ? "…" : urlaubQuelleOffen ? "—" : (() => { const r = urlaubRestAnzeige(k, now, std, belegt);
@@ -2080,7 +2080,7 @@ export function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRuec
                 const belegt = belegtParMa[m.id] || {};
                 const gen = urlaubGenommenEffektiv(k, belegt);
                 const restA = urlaubQuelleOffen ? { wert: null, unbekannt: true } : urlaubRestAnzeige(k, now, std, belegt);   // R29A-9
-                const uebGueltig = uebertragGueltig(k, now); const uebWirk = uebertragWirksam(k, now, belegt); const uebTot = (+k.uebertrag > 0 ? +k.uebertrag : 0) - uebWirk;   // audit2 restes R5 : le report qui compte au Rest (la part prise avant le 01.04 reste acquise) et la part tombée
+                const uebGueltig = uebertragGueltig(k, now); const uebWirk = uebertragWirksam(k, now, belegt); const uebTot = +k.uebertrag > 0 ? +k.uebertrag - uebWirk : 0;   // audit2 restes R5 : le report qui compte au Rest (la part prise avant le 01.04 reste acquise) et la part tombée
                 const inEdit = edit === m.id;
                 return (
                   <tr key={m.id} data-such-key={"urlaub:" + m.id}>
@@ -2095,7 +2095,7 @@ export function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRuec
                           dans un `<td>` nu et c'est R1 qui l'aligne enfin. MOBIL-B (30.11.2026) · P2-7 : Anspruch, Genommen, Übertrag en `ZahlFeld` (la virgule d'un iPhone) ; `punktIstDezimal` et six décimales rendent EXACTEMENT la chaîne d'un champ numérique (« 12.5 », « 1.5 », "") : la valeur posée ne change pas (banc mobil-b/zahlfeld-urlaub). */}
                       <td className="r" data-lbl={tt("Anspruch")} style={urlaubZahlZelle()}><ZahlFeld className="inp cell w-menge" punktIstDezimal nachkomma={6} min={urlaubMinNull((entwurf.basis || {}).anspruch)} value={entwurf.anspruch} vorherExakt={urlaubNichtNegativAn() || undefined} placeholder={entwurf.std == null ? (urlaubSaisieFestAn() ? tt(URLAUB_NICHT_ERFASST) : "") : String(entwurf.std)} title={tt(entwurf.hinweis || "")} onChange={(e) => setEntwurf({ ...entwurf, anspruch: e.target.value })} /><div className="fns" data-testid="urlaub-anspruch-quelle">{tt(entwurf.hinweis || "")}</div></td>
                       <td className="r" data-lbl={tt("Genommen")} style={urlaubZahlZelle()}><ZahlFeld className="inp cell w-menge" punktIstDezimal nachkomma={6} min={urlaubMinNull((entwurf.basis || {}).genommen)} value={entwurf.genommen} vorherExakt={urlaubNichtNegativAn() || undefined} onChange={(e) => setEntwurf({ ...entwurf, genommen: e.target.value })} />{luAn(LU_SCHALTER.KONTOJAHR_ANZEIGE) && (() => { const reg = gebuchteTageImJahr(vw.urlaubKonto[m.id], entwurf.jahr); return <span className={"hint" + (String(reg) !== String(entwurf.genommen) ? " orange" : "")} title={tt("Aus genehmigten Urlaubsanträgen gebuchte Tage dieses Kontojahres")}> {tt("laut Register")}: {reg}</span>; })()}</td>{/* Audit 18-M5 (P1 P38, sous urlaub:kontojahr_anzeige) : la saisie libre reste (soldes de reprise), mais l'écart au registre se voit. */}
-                      <td className="r" data-lbl={tt("Übertrag")} style={urlaubZahlZelle()}><ZahlFeld className="inp cell w-menge" punktIstDezimal nachkomma={6} value={entwurf.uebertrag} onChange={(e) => setEntwurf({ ...entwurf, uebertrag: e.target.value })} /></td>
+                      <td className="r" data-lbl={tt("Übertrag")} style={urlaubZahlZelle()}><ZahlFeld className="inp cell w-menge" punktIstDezimal nachkomma={6} value={entwurf.uebertrag} onChange={(e) => setEntwurf({ ...entwurf, uebertrag: e.target.value })} />{String(entwurf.jahr) === String((vw.urlaubKonto[m.id] || {}).jahr) && ausDezemberZurueck(vw.urlaubKonto[m.id], k.uebertrag) > 0 && <div className="fns" data-testid="urlaub-uebertrag-dezember-feld">{tt("kommt dazu, aus Dezember zurück")}: {ausDezemberZurueck(vw.urlaubKonto[m.id], k.uebertrag)}</div>}</td>
                       <td className="r" data-lbl={tt("Rest")}>—</td>
                       {luAn(LU_SCHALTER.KONTOJAHR_ANZEIGE) ? <td data-lbl={tt("Kontojahr")}><input className="inp cell w-menge" type="number" aria-label={tt("Kontojahr")} title={tt("Kontojahr")} value={entwurf.jahr} onChange={(e) => setEntwurf(kontoJahrWaehlen(entwurf, vw.urlaubKonto[m.id], e.target.value, kontoOpts(m.id)))} />{/^\d{4}$/.test(String(entwurf.jahr)) && <span className="hint"> {tt("Übertrag verfällt")} {uebertragVerfaelltAm(entwurf.jahr).split("-").reverse().join(".")}</span>}{luAn(LU_SCHALTER.JAHRESWECHSEL) && <> <DatumFeld className="inp cell" data-testid="verwaltung-urlaub-hinweis" aria-label={tt("Hinweis auf den Verfall gegeben am")} title={tt("Hinweis auf den Verfall gegeben am")} value={entwurf.uebertragHinweisAm || ""} onChange={(e) => setEntwurf({ ...entwurf, uebertragHinweisAm: e.target.value })} /></>}</td> : <td data-lbl={tt("Übertrag verfällt")}><input className="inp cell w-menge" type="number" value={entwurf.jahr} onChange={(e) => setEntwurf(kontoJahrWaehlen(entwurf, vw.urlaubKonto[m.id], e.target.value, kontoOpts(m.id)))} />{luAn(LU_SCHALTER.JAHRESWECHSEL) && <> <DatumFeld className="inp cell" data-testid="verwaltung-urlaub-hinweis" aria-label={tt("Hinweis auf den Verfall gegeben am")} title={tt("Hinweis auf den Verfall gegeben am")} value={entwurf.uebertragHinweisAm || ""} onChange={(e) => setEntwurf({ ...entwurf, uebertragHinweisAm: e.target.value })} /></>}</td>}{/* Audit 18-K1 (P1 P38, sous urlaub:kontojahr_anzeige ; AUS = la cellule d'aujourd'hui) : ce champ est l'ANNÉE du compte, il le dit ; la date de déchéance suit à côté. */}
                       <td className="no-print">{!wacheFehler && <button className="linkbtn" onClick={() => speichern(m.id)}>✓ {tt("Speichern")}</button>} <button className="linkbtn" aria-label={tt("Abbrechen")} onClick={() => setEdit(null)}>✕</button></td>
@@ -2114,7 +2114,7 @@ export function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRuec
                           title={tt("Gebucht") + ": " + gen.gebucht + " · "
                             + gen.tage.map((t) => t.tag + " → " + t.statt).join(" · ")}>
                           −{gen.verdraengt} {tt("verdrängt")}</span>}</td>
-                      <td className="r" data-lbl={tt("Übertrag")} data-anker="urlaub-uebertrag">{(+k.uebertrag > 0 && !uebGueltig) ? uebWirk : (+k.uebertrag || 0)}{(+k.uebertrag > 0) && <span className={"kf-chip " + (uebGueltig || !uebTot ? "gruen" : "rot")} style={{ marginLeft: 6 }}>{uebGueltig ? tt("gültig") : uebTot ? tt("verfallen") : tt("verbraucht")}</span>}{(uebTot > 0 && !uebGueltig) && <div className="fns" data-testid="urlaub-uebertrag-verfallen">{tt("verfallen am")} {uebertragVerfaelltAm(uebertragJahrVon(k) || now.getFullYear()).split("-").reverse().join(".")}: {uebTot} {tt(uebTot === 1 ? "Tag" : "Tage")}{uebWirk > 0 ? ` · ${uebWirk} ${tt("vor dem Stichtag genommen")}` : ""}</div>}{jwAnz && jwAnz.gewechselt && <span className="kf-chip" style={{ marginLeft: 6 }} data-testid="verwaltung-urlaub-wechsel-offen" title={tt("Rest des Vorjahres — wird mit dem Jahreswechsel gebucht.")}>↻ {jwAnz.vonJahr} → {now.getFullYear()}</span>}</td>{/* AUD-D03-G1-001 (04.11.2026) : la colonne montrait le report BRUT (1) quand Rest comptait le report APRÈS Verfall (0) : Anspruch + Übertrag − Genommen ≠ Rest sur la même ligne. La colonne dit le report EFFECTIF, et nomme ce qui est tombé et quand. */}
+                      <td className="r" data-lbl={tt("Übertrag")} data-anker="urlaub-uebertrag">{(+k.uebertrag > 0 && !uebGueltig) ? uebWirk : (+k.uebertrag || 0)}{uebertragMinus(k) < 0 && <span className="kf-chip rot" style={{ marginLeft: 6 }} data-testid="urlaub-uebertrag-minus" title={tt("Im Vorjahr mehr Urlaub genommen als vorhanden. Diese Tage fehlen im neuen Jahr.")}>{tt("im Voraus genommen")}</span>}{(+k.uebertrag > 0) && <span className={"kf-chip " + (uebGueltig || !uebTot ? "gruen" : "rot")} style={{ marginLeft: 6 }}>{uebGueltig ? tt("gültig") : uebTot ? tt("verfallen") : tt("verbraucht")}</span>}{(uebTot > 0 && !uebGueltig) && <div className="fns" data-testid="urlaub-uebertrag-verfallen">{tt("verfallen am")} {uebertragVerfaelltAm(uebertragJahrVon(k) || now.getFullYear()).split("-").reverse().join(".")}: {uebTot} {tt(uebTot === 1 ? "Tag" : "Tage")}{uebWirk > 0 ? ` · ${uebWirk} ${tt("vor dem Stichtag genommen")}` : ""}</div>}{!(jwAnz && jwAnz.gewechselt) && ausDezemberZurueck(vw.urlaubKonto[m.id], k.uebertrag) > 0 && <div className="fns" data-testid="urlaub-uebertrag-dezember">{tt("davon aus Dezember zurück")}: {ausDezemberZurueck(vw.urlaubKonto[m.id], k.uebertrag)}</div>}{jwAnz && jwAnz.gewechselt && <span className="kf-chip" style={{ marginLeft: 6 }} data-testid="verwaltung-urlaub-wechsel-offen" title={tt("Rest des Vorjahres — wird mit dem Jahreswechsel gebucht.")}>↻ {jwAnz.vonJahr} → {now.getFullYear()}</span>}</td>{/* AUD-D03-G1-001 (04.11.2026) : la colonne montrait le report BRUT (1) quand Rest comptait le report APRÈS Verfall (0) : Anspruch + Übertrag − Genommen ≠ Rest sur la même ligne. La colonne dit le report EFFECTIF, et nomme ce qui est tombé et quand. */}
                       {/* ronde RESPONSIVE : l'encre du reste negatif vient de
                           `.tbl td.rot` (jeton du theme), plus d'un #A2332F. */}
                       <td title={restA.unbekannt ? (urlaubSaisieFestAn() ? tt("Urlaubsanspruch") + " " + tt(URLAUB_NICHT_ERFASST) : tt("Kein Urlaubsanspruch hinterlegt — Vertragsart prüfen")) : ""}

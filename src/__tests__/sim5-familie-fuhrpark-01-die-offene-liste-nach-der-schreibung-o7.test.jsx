@@ -302,6 +302,8 @@ describe("FAMILLE-FUHRPARK-01 · O7 — apres une ecriture reussie, la liste dej
     const { queryClient } = await sockel();
     const { notificationsRepository, notifKey } = await import("../modules/notifications/repository.js");
     const { useNotifications } = await import("../modules/notifications/hooks.js");
+    // 23.12 : tant que app_config n'est pas lue, une cloche attend dans la file de l'appareil. Ici la carte est lue, et vide.
+    (await import("../data/backendFlag.js"))._readFromFuerBank({});
 
     const who = { art: "dispo", drole: "dispo" };
     await notificationsRepository.sende({

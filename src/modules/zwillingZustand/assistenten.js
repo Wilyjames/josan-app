@@ -4,7 +4,7 @@
 //  AUS : le constructeur des constats ne tourne même pas, aucun appel ne part (à l'octet).
 //  AN : un passage identique au précédent ne repart pas (empreinte par assistant) ; un refus se retente au passage suivant.
 //  Les identifiants partent HACHÉS : un nom, une clé de chantier ou un identifiant de document ne quittent pas le poste.
-//  Le Lohn-Prüfassistent : `lohnPruefKonstate` (fix 4, plus bas) met en forme { code, rôle } seulement ; non branché (écran de paie intouchable).
+//  Le Lohn-Prüfassistent : `lohnPruefKonstate` (fix 4, plus bas) met en forme { code, rôle } seulement ; branché par lohnPruefung.js (clé zwilling:lohn_pruefung_1213).
 // ============================================================
 import { useEffect } from "react";
 import { zustandAn } from "./zustand.js";
@@ -385,7 +385,7 @@ export function planungKonstate(quelle) {
 /** `punkte` = pruefPunkte(...) du module de paie, `ursachen` = PRUEF_URSACHE (lu, jamais modifié). Ne part QUE
  *  { code du type d'anomalie, rôle verantwortlich } : aucun montant, aucun nom, aucun compte, aucune Frist, aucune
  *  heure. Règle protégée « lohn_pruefung » : le serveur ne sert le fait qu'aux titulaires que le témoin porte lui-même.
- *  NON BRANCHÉ : le seul écran qui tient ces points est celui de la paie (src/modules/lohn/**, intouchable). */
+ *  Branché par lohnPruefung.js, sous la clé zwilling:lohn_pruefung_1213 ; le Planspiel n'en lit rien (planspiel_kom_lesen écarte la paie). */
 export function lohnPruefKonstate(punkte, ursachen) {
   if (!Array.isArray(punkte) || !ursachen || typeof ursachen !== "object") return null;
   const codes = [...new Set(punkte.map((p) => p && p.typ).filter((t) => typeof t === "string" && Object.prototype.hasOwnProperty.call(ursachen, t)))].sort();

@@ -72,10 +72,12 @@ function istText(rec, netPlan) {
 }
 
 /** Le mot du LN (le X du plan, ou le magasin `state:ln`). */
-function lnText(e) {
+function lnText(e, stichtag) {
   if (e.storniert) return "entfällt (storniert)";
   if (e.lnVorhanden) return `vorhanden${e.lnRec && e.lnRec.st ? " (" + e.lnRec.st + ")" : ""}`;
-  return "fehlt";
+  // A6 23.12 : la ligne suit la règle du compte (`vergangen`, S110-6) — « fehlt » sur trois lignes au-dessus de « Leistungsnachweise fehlen 0 »,
+  // jusque dans la pièce de l'Auftraggeber, pour une Schicht du jour.
+  return e.datum < stichtag ? "fehlt" : "noch nicht fällig";
 }
 
 /** Le statut du plan en mots (Storniert, Ausfall bezahlt…), ou « geplant ». */
@@ -345,7 +347,7 @@ export function bautagebuch(welt, { spanne, schwellen = {}, fokus = "", sicht = 
         _auto: jaNein(e.auto), _plan: planText(e), _zusage: m(zusageText(e.zusage)), _durch: m(durchText(e.durch, { kunde })),
         _grund: e.durch && e.durch.st === "nicht_durchgefuehrt" ? (grundLabel(e.durch.grundId) || e.durch.grundId || "ohne Grund") : "",
         _erfasst: e.durch && e.durch.akteur ? `${e.durch.akteur}${e.durch.ts ? " am " + tagLabel(tagVon(e.durch.ts)) : ""}` : "",
-        _ist: istText(e.istRec, e.net), _ln: lnText(e), _re: e.storniert ? "entfällt" : (e.reVorhanden ? "ja" : "nein"),
+        _ist: istText(e.istRec, e.net), _ln: lnText(e, stichtag), _re: e.storniert ? "entfällt" : (e.reVorhanden ? "ja" : "nein"),
         _begleit: begleit.join(" · ") || "—",
       };
     };
@@ -404,7 +406,7 @@ export function bautagebuch(welt, { spanne, schwellen = {}, fokus = "", sicht = 
           const teile = [];
           if (matT.length) teile.push(`Material: ${matT.map((x) => `${x.typ === "ausgabe" ? "Ausgabe" : x.typ === "rueckgabe" ? "Rückgabe" : x.typ} ${x.menge || ""} ${x.artikelName || x.artikel || ""} (${x.empfaenger || x.wer || "—"})`).join("; ")}`);
           if (fuelT.length) teile.push(`Kraftstoff: ${fuelT.length} Vorgang/Vorgänge (${fuelT.map((a) => clean(a.name || a.maName)).filter(Boolean).join(", ")})`);
-          if (fahrtT.length) teile.push(`Fahrten: ${fahrtT.map((f) => `${clean(f.fahrerName) || "—"} mit ${(f.mitfahrer || []).length} Mitfahrer`).join("; ")}`);
+          if (fahrtT.length) teile.push(`Fahrten: ${fahrtT.map((f) => `${clean(f.fahrerName) || "—"} mit ${anzahlText((f.mitfahrer || []).length, "Mitfahrer", "Mitfahrern")}`).join("; ")}`);
           if (fotosT.length) teile.push(`Fotos: ${fotosT.length}`);
           if (stellT.length) teile.push(`Stellungnahmen: ${stellT.length}`);
           if (tauschT.length) teile.push(`Tausch/Vertretung: ${tauschT.length}`);
@@ -509,7 +511,7 @@ export function bautagebuch(welt, { spanne, schwellen = {}, fokus = "", sicht = 
     bloecke.push(postenTabelle("Zusammenfassung " + b.titel, posten));
 
     objekte.push(objekt({ art: "baustelle", id: b.titel, titel: b.titel,
-      untertitel: [b.kunde ? `Kunde ${b.kunde}` : "", b.anr ? `ANR ${b.anr}` : "", `${tage.length} Einsatztag(e)`, tage.length ? `${tagLabel(tage[0])} – ${tagLabel(tage[tage.length - 1])}` : ""].filter(Boolean).join(" · "),
+      untertitel: [b.kunde ? `Kunde ${b.kunde}` : "", b.anr ? `ANR ${b.anr}` : "", anzahlText(tage.length, "Einsatztag", "Einsatztage"), tage.length ? `${tagLabel(tage[0])} – ${tagLabel(tage[tage.length - 1])}` : ""].filter(Boolean).join(" · "),
       bloecke }));
   }
 

@@ -39,8 +39,8 @@ export function protokollZeilen(p, fahrzeug = null) {
 /** Rend le PDF (jsPDF, chargé à la demande) et le propose au téléchargement.
  *  @returns le nom du fichier. */
 export async function protokollPdfLaden(p, fahrzeug = null, bilder = {}) {
-  const { jsPDF } = await import("jspdf");
-  const doc = new jsPDF({ unit: "mm", format: "a4" });
+  const { jsPDF } = await import("jspdf"); const { winAnsiSchuetzen } = await import("../../lib/export/winansi.js");
+  const doc = winAnsiSchuetzen(new jsPDF({ unit: "mm", format: "a4" }));   // A6 23.12 : « Łukasz » sortait « Aukasz » (R34, comme les autres moteurs)
   const R = 16, B = 210 - 2 * R;
   let y = 18;
   doc.setFont("helvetica", "bold"); doc.setFontSize(15);

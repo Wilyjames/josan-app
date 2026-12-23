@@ -36,6 +36,12 @@ export function ficheLauf(fn) {
   LAUF = new Map();
   try { return fn(); } finally { LAUF = null; }
 }
+/** Une valeur relevée une seule fois par passage : la même personne revient chaque jour de la semaine. Hors passage : calculée, comme avant. */
+export function laufMerk(schluessel, fn) {
+  if (!LAUF) return fn();
+  let w = LAUF.get(schluessel); if (w === undefined) { w = fn(); LAUF.set(schluessel, w); }
+  return w;
+}
 const EIGEN = Object.prototype.hasOwnProperty;
 function ficheKeys(karte) {
   if (!LAUF) return Object.keys(karte);

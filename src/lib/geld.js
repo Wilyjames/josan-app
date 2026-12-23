@@ -4,7 +4,7 @@ import { clean, euro } from "./format.js";
 // sa semaine. Deux fabricants d'une même date finissent toujours par diverger.
 import { revDate, dayDate, isoDay, tagStart, tagEnde } from "./dates.js";
 import { lohnVoll, maByName, vmaRegelAm, vmaTagesSatz, mitUezTagesVorlauf, istEinsatz, konstatOffen } from "./lohn.js"; import { vmaVertragErlaubt } from "./vertrag.js";
-import { allEinsaetze, weekEinsaetze } from "./woche.js"; import { lohnMineurAn, LOHN_MINEURS } from "./lohnMineurs.js";   // D1 (13.11) : lohn:uez_je_tag, AUS par défaut
+import { allEinsaetze, weekEinsaetze, allEinsaetzeGemerkt } from "./woche.js"; import { weekEinsaetzeGemerkt } from "./weekEinsaetzeCache.js";   /* 23.12 : `planGemerkt` (geldGeteilt1223.js) : les semaines inchangées ne se redéplient pas */ import { lohnMineurAn, LOHN_MINEURS } from "./lohnMineurs.js";   // D1 (13.11) : lohn:uez_je_tag, AUS par défaut
 import { distanceKm } from "./geo.js";
 // R08 (02.09.2026, agents) : la SEULE porte autorisée vers une adresse de
 // chantier — elle rend "" quand l'adresse manque, jamais le nom du chantier.
@@ -281,11 +281,11 @@ export function buildGeld(data,fin,opts){
   const O=opts||{};
   const fuelwk=O.fuelwk||{};const istMap=O.ist||{};
   const reg=(O.rechnreg&&O.rechnreg.rows)||[];
-  const all=allEinsaetze(data).map(e=>({...e,date:dayDate(e.monday,e.tag)})).filter(e=>e.date);
+  const all=(O.planGemerkt?allEinsaetzeGemerkt:allEinsaetze)(data).map(e=>({...e,date:dayDate(e.monday,e.tag)})).filter(e=>e.date);
   const valid=all.filter(e=>e.wirk.zaehlt&&e.net>0);
   const rnProp={};
   data.weeks.forEach((w)=>{let we=null;w.blocks.forEach((b,bi)=>{const rn=clean(b.rechnr||"");if(!rn)return;   // statistik P1 (10.11.2026) : les Einsätze de la semaine se déplient UNE fois, plus une fois par Kasten numéroté
-    (we||(we=weekEinsaetze(w))).filter(e=>e.block===bi&&e.wirk.zaehlt).forEach(e=>{if(e.anr)rnProp[e.baustelle+"|"+e.anr]=rn;});});});
+    (we||(we=(O.planGemerkt?weekEinsaetzeGemerkt:weekEinsaetze)(w))).filter(e=>e.block===bi&&e.wirk.zaehlt).forEach(e=>{if(e.anr)rnProp[e.baustelle+"|"+e.anr]=rn;});});});
   const schichtNr=O.schichtRechnung||null;const wd=schichtNr&&Object.getOwnPropertyDescriptor(schichtNr,Symbol.for("josan.erloes.weitereNr"));const schichtWeitere=(wd&&wd.value)||null;const weitereOf=schichtWeitere?(e)=>schichtWeitere[e.weekTag+"|"+e.block+"|"+e.tag]||null:null;const rnOf=(e)=>{   /* HOTFIX 13.11 (propriétaire) : PLUSIEURS factures par Schicht — les numéros après le premier (erloesSchicht.js#schichtRechnungKarte, interrupteur rechnung.register_v5) indexent aussi l'Einsatz ; chaque facture se répartit UNE fois sur toutes ses Schichten */const b=data.weeks[e.wi]&&data.weeks[e.wi].blocks[e.block];const sn=schichtNr&&clean(schichtNr[e.weekTag+"|"+e.block+"|"+e.tag]||"");if(sn)return sn;   // QCM A1 (K1-ERLOES) : la Nr. posée sur la SCHICHT (`<weekTag>|<bi>|<d>`, modules/ln/erloesSchicht.js) passe devant celle du Kasten
     const own=clean((b&&b.rechnr)||"");return own||rnProp[e.baustelle+"|"+e.anr]||"";};
   // ------------------------------------------------------------
@@ -386,7 +386,8 @@ export function buildGeld(data,fin,opts){
     // LAUF 4 · ST-07 : l'avoir « schon abgezogen » baisse la créance ouverte de sa facture,
     // et l'avoir entier (abgezogen + mindernd) baisse le facturé — le client ne doit que le net.
     const abCt=gut.abJeZeile.get(r)||0,gutCt=abCt+(gut.jeZeile.get(r)||0);
-    const offenNetto=Math.round(((+r.offen||0)-abCt/100)*100)/100;
+    const steuer=+r.netto>0&&+r.brutto>+r.netto?r.brutto/r.netto:1;   // 23.12.2026 : `offen` est BRUTTO, la Gutschrift (abCt) netto — elle s'enlève en brutto
+    const offenNetto=Math.round(((+r.offen||0)-abCt*steuer/100)*100)/100;
     if(offenNetto>0.005)forderungen.push({...r,offen:offenNetto,quelle:"register",anteile});
     {const n=zahlOderNull(r.netto);rechnungen.push({nr:r.nr,datum:r.datum||null,von:r.von||null,bis:r.bis||null,
       netto:Math.round(((n!=null?n:((+r.eingNetto||0)+(+r.offen||0)))-gutCt/100)*100)/100,eingNetto:+r.eingNetto||0,offen:Math.max(0,offenNetto),
@@ -736,6 +737,14 @@ export function anteilDerRechnung(r,baustelle){
   if(!("anteile" in r))return clean(r.baustelle).toLowerCase()===name?1:0;
   if(!r.anteile)return 0;
   return Object.entries(r.anteile).reduce((s,[b,q])=>s+(clean(b).toLowerCase()===name?+q||0:0),0);}
+/** 23.12.2026 — CE QUI RESTE DÛ, EN NETTO. Le registre porte `offen` en BRUTTO (colonne du Rechnungsausgang : 1.000 €
+ *  netto, 1.190 € brutto, 1.190 € offen) ; l'Erlös, l'encaissé réparti (`eingNetto`) et les coûts sont en netto. Additionné
+ *  tel quel, une facture impayée gonflait l'Erlös et la marge de toute la TVA — et le chiffre baissait au paiement.
+ *  Sans netto ou sans brutto lisible, ou sans TVA (brutto = netto) : `offen` tel quel. */
+export function restNetto(f){
+  const o=+((f&&f.offen)||0)||0,n=+((f&&f.netto)||0),b=+((f&&f.brutto)||0);
+  if(Math.abs(o-(n-(+f?.eingNetto||0)))<0.01)return o;   // ein Register, dessen Spalte « offen » schon netto ist
+  return n>0&&b>n?Math.round(o*n/b*100)/100:o;}
 /** Pose les deux lectures sur un résultat FINAL de Rentabilität (`{zeilen,
  *  summe}`, après Lohn-Agregat et seaux) : `erloes` devient le facturé,
  *  `gewinn`/`marge`/`defizit`/`erloesFehlt` suivent ; `eingegangen`,
@@ -747,7 +756,7 @@ export function margeRechnungAnwenden(res,geld,{an=false,imZeitraum=null,sortier
   const tagVon=(f)=>{const roh=f&&(f.datum||f.von),t=roh?tagStart(roh):null;return t?isoDay(t):"";};   // M10-B2 (04.12) : jour LOCAL d'un horodatage d'import, pas ses 10 caractères
   const ford=((geld&&geld.forderungen)||[]).filter(Boolean)
     .filter((f)=>{if(typeof imZeitraum!=="function")return true;const t=tagVon(f);return !!t&&imZeitraum(t);});
-  const offenCtVon=(b)=>ford.reduce((s,f)=>s+(f.offen==null||f.offen===""?0:margeCt(+f.offen*anteilDerRechnung(f,b))),0);
+  const offenCtVon=(b)=>ford.reduce((s,f)=>s+(f.offen==null||f.offen===""?0:margeCt(restNetto(f)*anteilDerRechnung(f,b))),0);
   const neu=res.zeilen.map((z)=>{
     const m=margeAufRechnung({fakturiert:(margeCt(z.erloes)+offenCtVon(z.baustelle))/100,eingegangen:z.erloes,kosten:z.kosten});
     const fCt=margeCt(m.fakturiert),gCt=margeCt(m.gewinn);

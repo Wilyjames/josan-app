@@ -57,7 +57,7 @@ export function boxKarte(box, ctx) {
           <span className={"wchip " + chip}>{tt(meta.label)}</span>
           <QuelleChip quelle={box.quelle} />
           <span className="grow" />
-          {box.needsLn && <span className="wchip red">{tt("ohne LN")}</span>}
+          {box.needsLn && (box.lnStatus === "eingereicht" ? <span className="wchip amber">{tt("LN noch nicht angenommen")}</span> : <span className="wchip red">{tt("ohne LN")}</span>)}
           {box.needsRe && <span className="wchip amber">{tt("ohne RE")}</span>}
           {box.bestaetigt && box.zuordnungTyp === "manuell" && <span className="wchip blue">{tt("manuell")}</span>}
         </div>
@@ -74,7 +74,7 @@ export function boxKarte(box, ctx) {
           <div className="ln-card-z ln-ap">
             <LnIkon name="person" />{tt("Ansprechpartner")}: <b>{box.ap.name || "—"}</b>
             <ContactActions name={box.ap.name} tel={box.ap.tel} mail={box.ap.mail} />
-            {box.needsLn && <span className="fns"> · {tt("Kontakt bei fehlendem LN")}</span>}
+            {box.needsLn && box.lnStatus !== "eingereicht" && <span className="fns"> · {tt("Kontakt bei fehlendem LN")}</span>}
           </div>}
 
         {/* Statut par jour du Zeitraum */}

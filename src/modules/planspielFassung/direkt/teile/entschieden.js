@@ -23,7 +23,7 @@ export const teil = {
       if (sicht === 'zu') return fehlt(was, 'für dein Profil nicht sichtbar')
       try {
         const r = await V.tabelleGezielt({ aktionen: [...H.TAGEBUCH_AKTIONEN, ...VERLAUF_AKTIONEN], von: new Date(jetzt - TAGE_ZURUECK * 864e5).toISOString() })
-        if (sicht === 'teil' || (sicht == null && !VERLAUF_VOLL.includes(K.profil))) { fehlt(was, 'für dein Profil nur zum Teil sichtbar'); if (!r.eintraege.length) return null }
+        if (sicht === 'teil' || (sicht == null && !VERLAUF_VOLL.includes(K.wer ?? K.profil))) { fehlt(was, 'für dein Profil nur zum Teil sichtbar'); if (!r.eintraege.length) return null }
         if (r.abgeschnitten) fehlt(was, 'nur die neuesten sind gelesen')
         return r.eintraege
       } catch (e) { return fehlt(was, weilVon(e)) }

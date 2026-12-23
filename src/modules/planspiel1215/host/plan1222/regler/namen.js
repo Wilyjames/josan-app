@@ -31,6 +31,13 @@ export const FRIST = Object.freeze({
   "vorwarnung:fuehrerschein_laeuft_ab#3": f("Führerschein: letzte Warnung", "So viele Tage vor Ablauf kommt die letzte Warnung.", { profil: "fuhrpark", bed: ["fahrzeug"], max: 90 }),
   "vorwarnung:nachweis": f("Nachweis: Warnung vor Ablauf", "So viele Tage vorher wird gemeldet, dass ein Nachweis abläuft.", { profil: "verwaltung", bed: ["person_regel"], max: 180 }),
   "relance:nachtrag": f("Beim Nachtrag nachfassen", "So viele Tage ohne Entscheidung, dann wird beim Kunden nachgefasst.", { profil: "projektmanager", glieder: [7], wirkt: [7], projekt: true, max: 90 }),
+  "relance:signal:absage": f("Störung: Absage", "So viele Stunden darf eine Absage ohne Lösung bleiben.", { profil: "einsatzleiter", glieder: [3], wirkt: [3, 4], max: 48 }),
+  "relance:signal:vortag": f("Störung: hindert eine Schicht", "So viele Tage vor der Schicht muss es bis 16:00 Uhr gelöst sein.", { profil: "einsatzleiter", glieder: [2, 3], wirkt: [3, 4], max: 14 }),
+  "relance:signal:person": f("Störung: eine Person wartet", "So viele Werktage darf eine Frage, ein Antrag oder eine Nachricht warten.", { profil: "teamleiter", max: 10 }),
+  "relance:signal:bericht": f("Störung: Tagesbericht", "So viele Tage später muss der Tagesbericht um 10:00 Uhr da sein.", { profil: "teamleiter", max: 7 }),
+  "relance:signal:ln": f("Störung: Leistungsnachweis", "So viele Werktage nach dem Einsatz muss der Nachweis da sein.", { profil: "lnb", glieder: [5], wirkt: [5, 6], max: 20 }),
+  "relance:signal:daten": f("Störung: Angabe fehlt", "So viele Tage darf eine Angabe fehlen.", { profil: "statistiker", max: 60 }),
+  "relance:signal:geld": f("Störung: Geld", "So viele Werktage darf eine Zahlung oder eine Rechnung offen bleiben.", { profil: "statistiker", glieder: [7], wirkt: [7], max: 30 }),
   "veraltet:messung": f("Ab wann eine Zahl alt ist", "Nach so vielen Stunden gilt eine Messung als veraltet.", { profil: "master", bed: ["system"], max: 168 }),
   "vorwarnung:bedingung_vorlauf": f("Wie weit voraus geprüft wird", "So viele Tage im Voraus prüft der Zwilling Person, Fahrzeug, Unterkunft und Material.", { profil: "einsatzleiter", bed: ["person_regel", "einweisung", "fahrzeug", "fahrt", "unterkunft", "material", "kraftstoff", "system"], max: 90 }),
 });

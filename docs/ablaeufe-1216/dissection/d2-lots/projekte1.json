@@ -32,12 +32,12 @@
    ]
   },
   "src/modules/projekte/alarmZentrale.js": {
-   "lignes": 176,
+   "lignes": 148,
    "tranches": [
     [
      1,
-     176,
-     "Logique pure de l'Alarm-Zentrale du Nachtrag-Tracker (clé read_from projekte:nachtrag_tracker) : Handlung à 5 issues (l.52-58), ntInPruefung, blocs par Los via trackerStand ou modellStand (schalter NACHTRAG_MODELL), Handlungsbedarf top 3 + 1re RE offen ; lvAlarmeTracker (l.146-176) fabrique les MELDUNGEN de cloche (préfixe LV_ALARM_PRAEFIX, étages jetzt/jetzt-erschoepft/laeuft/prognose, priorités kritisch/wichtig/info) pour LV_ALARM_EMPFAENGER — c'est la DÉTECTION de l'événement « position/budget en alarme », envoyée par LvWaechter. N'écrit rien, ne lit aucun niveau d'autonomie. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     148,
+     "Logique pure de l'Alarm-Zentrale du Nachtrag-Tracker (clé read_from projekte:nachtrag_tracker) : Handlung à 5 issues (l.52-58), ntInPruefung, blocs par Los via trackerStand ou modellStand (schalter NACHTRAG_MODELL), Handlungsbedarf top 3 + 1re RE offen ; lvAlarmeTracker (l.146-176) fabrique les MELDUNGEN de cloche (préfixe LV_ALARM_PRAEFIX, étages jetzt/jetzt-erschoepft/laeuft/prognose, priorités kritisch/wichtig/info) pour LV_ALARM_EMPFAENGER — c'est la DÉTECTION de l'événement « position/budget en alarme », envoyée par LvWaechter. N'écrit rien, ne lit aucun niveau d'autonomie. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -975,6 +975,16 @@
      "Neuf, lu en entier le 23.12 : phrases du dernier passage et état de secours tiré des seuls réglages (le oui n'y est pas jugé) ; pur."
     ]
    ]
+  },
+  "src/modules/projekte/handlungsbedarf.js": {
+   "lignes": 39,
+   "tranches": [
+    [
+     1,
+     39,
+     "Neuf, lu en entier le 23.12 : les trois positions les plus pressantes d'un Los et la première facture non payée, sorties mot pour mot d'alarmZentrale.js pour couper un cycle ; sans prognose, le dit ; pur."
+    ]
+   ]
   }
  },
  "gestes": [
@@ -1219,7 +1229,7 @@
      "liest": [
       "src/modules/projekte/lvLose.js (lvAlarme, nachtragVorschlagAusLos)",
       "src/modules/projekte/lvNachtragTuer.js (laufenderLosNachtragFrisch)",
-      "src/modules/projekte/alarmZentrale.js:52 (handlung JETZT)"
+      "src/modules/projekte/alarmZentrale.js:48 (handlung JETZT)"
      ],
      "schwelle": "Handlung « ➜ NT jetzt beantragen » (alarmZentrale.js:54) ET aucun Nachtrag du Los erfasst/pruefung/eingereicht",
      "sichtbar": "Nachtrag au statut erfasst dans la liste + cloche au projektmanager « Nachtrag automatisch erfasst — prüfen »",
@@ -2236,7 +2246,7 @@
    "ereignis": {
     "art": "signal",
     "was": "Alarm-Zentrale Handlung « ➜ NT jetzt beantragen » (modellLos.alarm)",
-    "erkannt": "src/modules/projekte/alarmZentrale.js:153 (lvAlarmeTracker, cloche par LvWaechter)",
+    "erkannt": "src/modules/projekte/alarmZentrale.js:125 (lvAlarmeTracker, cloche par LvWaechter)",
     "brancher": ""
    },
    "signal_aus": "cloche nt-ein + Verlauf",
@@ -2246,7 +2256,7 @@
      "akteur": "autopilot",
      "liest": [
       "src/modules/projekte/nachtragModell.js (ntAntragZuNachtrag, naechsteNtNr)",
-      "src/modules/projekte/alarmZentrale.js:52"
+      "src/modules/projekte/alarmZentrale.js:48"
      ],
      "schwelle": "Handlung JETZT, aucun NT du Los en cours (laufendFuer l.183 vide), Menge = max(NT-Vorschlag, NT-Bedarf) du Tracker",
      "sichtbar": "NT au registre (Entwurf) + cloche au projektmanager ; einreichen reste au niveau 3 (Ja)",

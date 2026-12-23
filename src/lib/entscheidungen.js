@@ -82,7 +82,7 @@
 //  (`roles.js`, jamais une seconde) et les trois couches de vérité
 //  (`herkunft.js`, F2).
 // ============================================================
-import { ansichtenVon, istProfil } from "./roles.js"; import { vorStichtag } from "../modules/notifications/stichtag.js";   // 04.11. : die Menü-Pastillen zählen erst ab dem 01.11.2026
+import { einNameAn, lageText } from "../modules/signale1216/einName1223.js"; import { ansichtenVon, istProfil } from "./roles.js"; import { vorStichtag } from "../modules/notifications/stichtag.js";   // 04.11. : die Menü-Pastillen zählen erst ab dem 01.11.2026
 import { HERKUNFT_SCHICHTEN } from "./herkunft.js";
 // Les sept jours ne se réécrivent pas ici : `DAYS` est leur seule table, et
 // les sept mots sont au dictionnaire dans les cinq langues.
@@ -316,7 +316,7 @@ export const ENTSCHEIDUNG_REGELN = Object.freeze([
     schwere: "rot", ic: "⛔", impakt: "sicherheit", schicht: "beleg",
     ziel: "dokumente", zielJeProfil: SPERRE_ZIEL, besitzer: "verwaltung",
     text: "Mitarbeiter nicht planbar — Nachweis fehlt, abgelaufen oder nicht kontrolliert",
-    ursache: "Ein Nachweis fehlt, ist abgelaufen oder wurde nicht kontrolliert.",
+    ursache: "Für diesen Nachweis ist die Sperre eingeschaltet (Verwaltung › Dokumente › Plansperre — je Funktion), und er ist abgelaufen, noch nicht geprüft oder fehlt.",
   },
   {
     regel: "aufgabe_ueberfaellig", herkunft: "eskalationen",
@@ -407,8 +407,8 @@ export const ENTSCHEIDUNG_REGELN = Object.freeze([
         ursache: "Die Person auf der Schicht hat die Ausrüstung nicht erhalten. Wem das Material gehört, ist in den Daten der Baustelle nicht hinterlegt: wer bereitstellen muss, ist damit offen.",
       },
       eigentum_ungemessen: {
-        text: "Material nicht erhalten — Eigentum der Maßnahme nicht gelesen",
-        ursache: "Die Person auf der Schicht hat die Ausrüstung nicht erhalten. Der Zusatz der Zelle wurde nicht gelesen, also ist nicht bekannt, ob Josan oder eine Fremdfirma bereitstellt.",
+        text: "Material nicht erhalten — wem es gehört, konnte nicht gelesen werden",
+        ursache: "Die Person auf der Schicht hat die Ausrüstung nicht erhalten. Die Angabe dazu konnte nicht gelesen werden, also ist nicht bekannt, ob Josan oder eine Fremdfirma bereitstellt.",
       },
     },
   },
@@ -708,7 +708,7 @@ export const ENTSCHEIDUNG_REGELN = Object.freeze([
       unbekannt: {
         text: "Gültigkeit eines Nachweises ist unbekannt — geplante Schichten betroffen",
         ursache: "Ob der Nachweis die geplanten Schichten deckt, ist nicht bekannt: die Quelle, die Person oder das Ablaufdatum wurde nicht gelesen.",
-      },
+      }, fehlt: { text: "Nachweis fehlt vor einer geplanten Schicht — Erinnerung", ursache: "Der Nachweis liegt nicht vor. Kein Sperrgrund: für diesen Nachweis und diese Funktion ist keine Sperre eingeschaltet." },   // 23.12.2026
     },
   },
   // ------------------------------------------------------------
@@ -1199,7 +1199,7 @@ function eintrag(regel, { schluessel, o, n, nichtGemessen }) {
     // séparateur « — » que `tt()` sait déjà couper.
     text: nichtGemessen
       ? `${r.text} — ${NICHT_GEMESSEN}`
-      : (variante ? variante.text : r.text),
+      : (einNameAn() ? lageText(r.regel, variante ? variante.text : r.text, !!variante) : variante ? variante.text : r.text),   // clé signale:ein_name_1223 : le nom du signal d'abord
     ursache: nichtGemessen
       ? "Die Quelle dieser Regel hat in diesem Durchlauf nicht geantwortet."
       : (variante ? variante.ursache : r.ursache),

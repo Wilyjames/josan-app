@@ -7,7 +7,9 @@ sie es nicht hatte. Ein Bußgeld vom Montag schlägt so den falschen Fahrer vor.
 
 ## AN
 - Hat der Zeitraum schon begonnen, beginnt der Eintrag heute.
-- Die freien Betten und Fahrzeuge im Vorschlag zählen ab heute.
+- Unterkunft: Das Feld „Einzug am“ steht auf heute und lässt sich innerhalb der Planwoche ändern, auch zurück (Nachtrag).
+  Wer ab dem gewählten Tag keine Schicht mehr hat, wird nicht zugewiesen; der Name steht dabei.
+- Die freien Betten im Vorschlag zählen ab dem gewählten Tag, die Fahrzeuge ab heute.
 - Auch das Urteil zählt ab heute: Wer heute ein Bett oder ein Fahrzeug bekommt, ist „versorgt“ oder „gedeckt“. Sonst
   bliebe die Zeile wegen Montag offen, und der Knopf böte sich noch einmal an.
 - Ein ganz vergangener Zeitraum (Nachtrag) und ein künftiger bleiben, wie sie sind.

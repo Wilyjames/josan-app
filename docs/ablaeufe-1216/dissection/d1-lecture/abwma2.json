@@ -7,7 +7,7 @@
     [
      1,
      84,
-     "En-tête de commentaire (porte de l'en-tête MA, repli localStorage « ma.kopf »=alt) et imports (Sheet/Ic de MaHeute, nichtStoeren, kopfLogik, grussAn, KopfSlotPlatz, josanOeffnen, paletteKopf, kopfMenu, TeamRestZaehler, DeineLage, zwillingMa). Définit rechtsVon (extrait les enfants .mahead-r de l'ancien header), istAnstoss/istDekoAvatar/istHaupt, MENU_ICON, le composant KopfGesten (lignes du menu avatar : rejoue LES MÊMES onClick des gestes d'avant, ligne « Diese Seite erklären », ligne « Deine Lage », bouton « Frag Josan » → josanUeberKnopf) et lageFuerMenu. Aucune écriture persistante : uniquement délégation d'onClick existants ; profil mitarbeiter (en-tête de l'app MA)."
+     "En-tête de commentaire (porte de l'en-tête MA, repli localStorage « ma.kopf »=alt) et imports (Sheet/Ic de MaHeute, nichtStoeren, kopfLogik, grussAn, KopfSlotPlatz, josanOeffnen, paletteKopf, kopfMenu, TeamRestZaehler, DeineLage, zwillingMa). Définit rechtsVon (extrait les enfants .mahead-r de l'ancien header), istAnstoss/istDekoAvatar/istHaupt, MENU_ICON, le composant KopfGesten (lignes du menu avatar : rejoue LES MÊMES onClick des gestes d'avant, ligne « Diese Seite erklären », ligne « Deine Lage », bouton « Frag Josan » → josanUeberKnopf) et lageFuerMenu. Aucune écriture persistante : uniquement délégation d'onClick existants ; profil mitarbeiter (en-tête de l'app MA). · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici."
     ],
     [
      85,
@@ -417,7 +417,7 @@
     [
      562,
      641,
-     "Fin de MEINE DATEN (« Speichern » → saveTel) ; carte MEINE NACHWEISE : cartons « Dokument angefordert » (cloches Verwaltung), liste des Nachweise avec état d'échéance, verdict du bureau (nachweisPruefung), conséquences (nachweisFolgeText), boutons « Datei nachreichen » (l.593), « ansehen », « × » → nachweisEntfernen (l.595), formulaire Bezeichnung/Ablaufdatum/Datei + « Speichern » → addQuali, input caché de nachreichen ; carte MEINE UNTERWEISUNGEN & SCHULUNGEN (lecture seule) avec ProfilTeamNachweise hors viewAs. Écritures citées D1, profil mitarbeiter. « · von der Verwaltung » (l.578) et « gültig » (l.583) non traduits. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Fin de MEINE DATEN (« Speichern » → saveTel) ; carte MEINE NACHWEISE : cartons « Dokument angefordert » (cloches Verwaltung), liste des Nachweise avec état d'échéance, verdict du bureau (nachweisPruefung), conséquences (nachweisFolgeText), boutons « Datei nachreichen » (l.593), « ansehen », « × » → nachweisEntfernen (l.595), formulaire Bezeichnung/Ablaufdatum/Datei + « Speichern » → addQuali, input caché de nachreichen ; carte MEINE UNTERWEISUNGEN & SCHULUNGEN (lecture seule) avec ProfilTeamNachweise hors viewAs. Écritures citées D1, profil mitarbeiter. « · von der Verwaltung » (l.578) et « gültig » (l.583) non traduits. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici."
     ],
     [
      642,
@@ -432,7 +432,7 @@
     [
      792,
      861,
-     "Formulaire de Fahrzeug-Anfrage (JosanWahl véhicule hors « stillgelegt » sous fuhrpark:audit_fix_1208, Grund obligatoire, « Abbrechen », « Anfrage senden » → anfrageSenden ; sinon bouton « Fahrzeug anfragen ») ; « Meine Meldungen » Fuhrpark (lecture seule), MeineAbzuege (lecture) ; carte MEINE UNTERKUNFT (Belegung, adresse, contact, Baustelle, MaUnterkunftKommendListe, textarea + « Melden » → problemMelden sous meldenZeigen) ; carte MEINE FAHRGEMEINSCHAFT : calcul par Fahrt (binFahrer, eigeneAbsage, eigenZurueck, planNeu, empfangen, statut affiché, abgesprungen sans motif d'autrui). Pas d'écriture nouvelle (déléguée aux gestes cités) ; profil mitarbeiter. Libellé « Grund (Pflicht) » et placeholders non traduits. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Formulaire de Fahrzeug-Anfrage (JosanWahl véhicule hors « stillgelegt » sous fuhrpark:audit_fix_1208, Grund obligatoire, « Abbrechen », « Anfrage senden » → anfrageSenden ; sinon bouton « Fahrzeug anfragen ») ; « Meine Meldungen » Fuhrpark (lecture seule), MeineAbzuege (lecture) ; carte MEINE UNTERKUNFT (Belegung, adresse, contact, Baustelle, MaUnterkunftKommendListe, textarea + « Melden » → problemMelden sous meldenZeigen) ; carte MEINE FAHRGEMEINSCHAFT : calcul par Fahrt (binFahrer, eigeneAbsage, eigenZurueck, planNeu, empfangen, statut affiché, abgesprungen sans motif d'autrui). Pas d'écriture nouvelle (déléguée aux gestes cités) ; profil mitarbeiter. Libellé « Grund (Pflicht) » et placeholders non traduits. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici."
     ],
     [
      862,

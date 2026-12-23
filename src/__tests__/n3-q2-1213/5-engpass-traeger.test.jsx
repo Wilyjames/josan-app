@@ -66,7 +66,7 @@ describe("② les phrases", () => {
     expect(traegerName(T2)).toBe("Profil Verwaltung");
     expect(traegerName({ art: "ohne" })).toBe("Ohne Träger");
     expect(aeltesterText(T1.aeltester)).toBe("Abwesenheit · Ersatz · Schritt 2/4 · offen seit 06.12. · 5 Tage über der Frist");
-    expect(aeltesterText(T2.aeltester)).toBe("Neuer Auftrag · Schritt 1/3 · offen seit 12.12. · Frist 17.12.");
+    expect(aeltesterText(T2.aeltester)).toBe("Neuer Auftrag · Schritt 1/3 · offen seit 12.12. · Frist 17.12.2026");
     expect(blockiertText(T1)).toBe("2 Abläufe · 4 Folgeschritte warten");
     expect(blockiertText(T2)).toBe("1 Ablauf");
     expect(wartenText(30)).toBe("30 Std.");

@@ -25,3 +25,11 @@ export function belegZahlGrund(ungueltig) {
   const u = ungueltig || {};
   return u.betrag || u.km ? "Keine gültige Zahl (z. B. 7,5 oder 1.234,56)" : "";
 }
+
+/** MA-3 (23.12) — le montant illisible, en mots simples. Un seul Beleg : la phrase part dès que le montant est saisi. Plusieurs :
+ *  elle reste, car la somme lue peut être trop petite. "" = rien à dire. Le Beleg garde `ocrNichtGelesen` pour le Kraftstoff-Manager. */
+export function unlesbarText(ungelesen, dateien, fehltBetrag) {
+  if (!ungelesen) return "";
+  if (dateien > 1) return "Nicht auf jedem Beleg ist der Betrag lesbar. Bitte prüfe die Summe.";
+  return fehltBetrag ? "Der Betrag auf dem Beleg ist nicht lesbar. Bitte trag ihn selbst ein." : "";
+}

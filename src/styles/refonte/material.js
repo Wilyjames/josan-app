@@ -230,4 +230,8 @@ ${alle(".sec .btn-ghost,.plan-toolbar .btn-ghost,.kf-lt-akt .btn-ghost,.kf-item 
 .shell .mat-mod .tbl td:last-child:has(>.edp-del){position:sticky;right:0;z-index:1;background:var(--flaeche)}}
 /* 23.12 · CSS-BUERO lot 10. Material-QR, Rückgabe : « ↩ Zurück » reste sur une ligne. */
 @media(min-width:641px){.shell [data-anker="material-artikel-zurueck"]{white-space:nowrap}}
+/* 23.12 · CSS-BUERO lot 11, tablette. En-tête d'une carte : ce qui passe à la ligne garde le retrait du titre (il collait au bord). */
+@media(min-width:641px) and (max-width:1024px){
+.shell .mat-verf .sec-h:has(>.sec-n:first-child){padding-left:18px}
+.shell .mat-verf .sec-h>.sec-n:first-child{padding-left:0}}
 `;

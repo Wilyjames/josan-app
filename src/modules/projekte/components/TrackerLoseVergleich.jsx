@@ -24,7 +24,7 @@ const monatKurz = (iso) => { const [y, m] = String(iso).split("-"); return `${m}
 /** X44 / X22 : les mots du statut d'un % Rest (le Cockpit répète la règle §4.1 : ≤ 0, ≤ Alarm, ≤ Warn). */
 const statusWort = (anteil, param) => (anteil <= 0 ? "Erschöpft" : anteil <= zahl(param && param.alarm) + 1e-12 ? "Alarm" : anteil <= zahl(param && param.warn) + 1e-12 ? "Achtung" : "OK");
 /** §7 l.628 : la teinte d'un badge du Handlungsbedarf. */
-const badgeKlasse = (b) => (/beantragen|nachfassen/i.test(b) ? "alarm" : /einplanen/i.test(b) ? "achtung" : /zahlung/i.test(b) ? "info" : "ok");
+const badgeKlasse = (b) => (/beantragen|nachfassen/i.test(b) ? "alarm" : /einplanen|nicht im LV|RE fehlt/i.test(b) ? "achtung" : /zahlung|noch keine/i.test(b) ? "info" : "ok");
 
 function Kpi({ label, wert, unter, testid }) {
   return (
@@ -101,17 +101,18 @@ function LosGrafik({ monate, i, farbe, testid }) {
   );
 }
 
-function HbZeile({ z, testid }) {
+function HbZeile({ z, testid, onErfassen = null }) {
   const k = badgeKlasse(z.badge);
   return (
     <li className={`trk-hb trk-hb-${k}`} data-testid={testid}>
       <div className="trk-hb-kopf"><span className="trk-hb-text">{z.zeile1}</span> <span className={`trk-st trk-st-${k}`} data-testid={`${testid}-badge`}>{tt(z.badge)}</span></div>
       <div className="trk-k-unter">{z.zeile2}</div>
+      {onErfassen && z.erfassen && <button type="button" className="btn-ghost sm" style={{ minHeight: 44, marginTop: 6 }} data-testid={`${testid}-erfassen`} onClick={() => onErfassen(z.erfassen)}>{tt("Leistungsnachweis erfassen")}</button>}
     </li>
   );
 }
 
-export default function TrackerLoseVergleich({ projekt = {}, stand, bloecke = [] }) {
+export default function TrackerLoseVergleich({ projekt = {}, stand, bloecke = [], onErfassen = null }) {
   const [losAuf, setLosAuf] = useState(() => new Set());   // 04.12 (M11, accord M3) : au téléphone chaque Los est replié · P1 23.12 : avant le retour vide, sinon l'écran casse quand le premier LV arrive
   if (!stand || !Array.isArray(stand.lose) || !stand.lose.length) {
     return <div className="hint" data-testid="trk-vergleich-leer">{tt("Noch keine Tracker-Daten (kein LV importiert).")}</div>;
@@ -181,7 +182,7 @@ export default function TrackerLoseVergleich({ projekt = {}, stand, bloecke = []
                 {hb ? (
                   <ul className="trk-hb-liste">
                     {hb.positionen.map((z, n) => <HbZeile key={n} z={z} testid={`${id}-hb-${n + 1}`} />)}
-                    <HbZeile z={hb.rechnung} testid={`${id}-hb-rechnung`} />
+                    <HbZeile z={hb.rechnung} testid={`${id}-hb-rechnung`} onErfassen={onErfassen && ((x) => onErfassen(t.losId, x))} />
                   </ul>
                 ) : <div className="hint" data-testid={`${id}-hb-leer`}>{tt("Keine Alarm-Zentrale für dieses Los.")}</div>}
               </div>

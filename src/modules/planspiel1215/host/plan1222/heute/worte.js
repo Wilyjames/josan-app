@@ -3,6 +3,7 @@
 //  portent un identifiant, un mot français ou « ae/oe/ue ». Ici seulement l'affichage : les ids et le catalogue ne changent pas.
 //  PUR.
 // ============================================================
+import { TITEL_1223 } from "./worteTitel1223.js"; import { TITEL_1223 as TITEL_ABLAUF } from "./titel1223.js";   // zwei Listen desselben Tages : die Worte der Seite, dann die Titel der Abläufe
 const STAMM = ["ankuend", "bestaetig", "buero", "fuehr", "empfaeng", "pruef", "klaer", "luecke", "rueck", "konformitaet", "praesenz", "schaetz", "faell", "stoer", "taeglich", "traeger", "traegt", "tuer", "tuev",
   "kuerz", "vorschlaeg", "aender", "raeum", "loesch", "oeffn", "fuenf", "fuer", "laeuft", "naechst", "noetig", "stuend", "ueber", "knuepf", "waehl"];
 const uml = (s) => s.replace(/ae/g, "ä").replace(/oe/g, "ö").replace(/ue/g, "ü").replace(/Ae/g, "Ä").replace(/Oe/g, "Ö").replace(/Ue/g, "Ü");
@@ -24,8 +25,10 @@ const FEST = Object.freeze({
   "nachweis_erneuern (Kern)": "Nachweis erneuern", "nachweis_einsaetze_sichern (einsatzleiter)": "Einsätze ohne gültigen Nachweis sichern", "tuev_erneuern (Kern)": "TÜV erneuern", "tuev_einsaetze_sichern (einsatzleiter)": "Einsätze mit diesem Fahrzeug sichern",
   "ersatz_schichten_suchen (Kern)": "Ersatz für die Schichten suchen", "ersatz_nachweis_pruefen (einsatzleiter)": "Nachweise des Ersatzes prüfen", "Nachtrag aus dem Los-Alarm beantragen (chiffré)": "Nachtrag aus dem Los-Alarm beantragen (mit Betrag)",
 });
+/** Une note de travail en fin de titre : le profil technique, « Kern », « ohne Aufrufer ». */
+const REST = / \((?:(?:einsatzleiter|projektmanager|teamleiter|verwaltung|unterkunft|material|kraftstoff|fuhrpark|chefin|master|lnb|lohn|qm)(?:, Kern)?|Kern|ohne Aufrufer)\)$/;
 /** Le texte du catalogue, en allemand simple ; déjà lisible → tel quel. */
 export function klarName(t) {
-  const s = String(t == null ? "" : t).trim(); if (Object.prototype.hasOwnProperty.call(FEST, s)) return FEST[s];
-  return s.replace(STAMM_RE, uml).replace(/« ?/g, "„").replace(/ ?»/g, "“").replace(/\bschliessen\b/g, "schließen").replace(/ ?-> ?/g, " → ");
+  const s = String(t == null ? "" : t).trim(); for (const l of [TITEL_1223, FEST, TITEL_ABLAUF]) if (Object.prototype.hasOwnProperty.call(l, s)) return l[s];
+  return s.replace(REST, "").replace(/\bMA\b/g, "Mitarbeiter").replace(/\bGF\b/g, "Geschäftsführung").replace(STAMM_RE, uml).replace(/« ?/g, "„").replace(/ ?»/g, "“").replace(/\bschliessen\b/g, "schließen").replace(/ ?-> ?/g, " → ");
 }

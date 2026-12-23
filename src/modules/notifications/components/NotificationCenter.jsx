@@ -11,7 +11,7 @@ import { useState, useContext } from "react"; import { AktIcon, ErinnernGruppe }
 import "./glockeCibles.css"; import { tt } from "../../../i18n.js";   // W10-glocke (M3, 12.11) : la feuille des cibles s'importe SUR CETTE LIGNE — plusieurs bancs citent NotificationCenter.jsx par numero de ligne (254, 291, 384)
 import { istMaMeldung } from "../maMeldung.js"; import { fehlerKlartext } from "../../../lib/fehlerKlartext.js";   // Z1 audit-fix 13.12
 import { anrufZiel } from "../anrufMa.js"; import { AnrufStammdaten } from "../anrufKontext.js";   // 06.11.2026 · anrufen-glocke (B)
-import { frage } from "../../../lib/frage.js";
+import { frage } from "../../../lib/frage.js"; import { einNameAn, signalZeile } from "../../signale1216/einName1223.js";
 import { filterePeriode, ergaenzeOffene, relZeit, relFrist, istOffen, aktionenFuer,
   schichtVergangen, hinweisMitBaustelle } from "../logic.js"; import { gruppiereMitArchiv, istHochzuholen, hochHinweis } from "../alter.js";   import { buendelAn, buendelnAbschnitte, istBuendel } from "../tagesBuendel1213.js"; import BuendelZeile from "./glockeBuendel1213.jsx";   /* N3 Q2 (13.12) point 1 : une ligne par sujet et par jour (n3:q2_reste_1213) */ /* QCM 30.10.2026 · E3 — « Archiver les infos après 30 jours, faire remonter les alertes critiques après 7 jours » */
 // Konzept Optimierung 08.08 §11.1 : regrouper, prioriser, dire quoi faire.
@@ -25,7 +25,7 @@ import { aufraeumenAusfuehren, PRUEFBARE } from "../aufraeumen.js";
 import { textAusTeilen } from "../ereignisse.js";
 // 11.09.2026 · ORDRE DE PROPRIETAIRE — l'aperçu de la maison, le même que le
 // Postfach et le Datencenter : une pièce ne s'ouvre pas dans un onglet vide.
-import DateiVorschau from "../../../components/DateiVorschau.jsx"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx";   /* N1 (13.12) */
+import DateiVorschau from "../../../components/DateiVorschau.jsx"; import GlockeReich from "./GlockeReich.jsx"; import { GlockeWochen } from "../glockeWochen.js"; import { infoStandardAn, nachStufen, lageSatz } from "../infoStandard1223.js"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx";   /* N1 (13.12) */
 
 const PERIODEN = [["tag", "Heute"], ["woche", "Woche"], ["monat", "Monat"], ["alle", "Alle"]];
 // À partir d'ici, une liste ne se lit plus ligne à ligne : on regroupe.
@@ -255,8 +255,8 @@ export function Eintrag({ n, now, onOeffnen, onAktion, onKorrigieren }) {
         {/* 05.09.2026 · S17 — un message livré en MORCEAUX se traduit morceau
             par morceau (n°163 ②) ; un message plat garde exactement la porte
             qu'il avait, `tt(n.text)`, et le banc n°355 ③ la surveille. */}
-        {n.textTeile && <div className="nc-x">{textAusTeilen(n.textTeile, tt)}</div>}
-        {!n.textTeile && n.text && <div className="nc-x">{tt(n.text)}</div>}
+        {signalZeile(n) && <div className="nc-x" data-anker="glocke.signal-name">{tt(signalZeile(n))}</div>}{n.textTeile && <div className="nc-x">{textAusTeilen(n.textTeile, tt)}</div>}
+        {!n.textTeile && n.text && <div className="nc-x">{tt(n.text)}</div>}<GlockeReich n={n} now={now} />
         {vergangen && <div className="nc-x nc-vergangen">⌛ {tt("Schicht liegt in der Vergangenheit — nur der Einsatzleiter kann noch nachtragen")}</div>}{istHochzuholen(n, now) && <div className="nc-x nc-vergangen" data-testid="glocke.hochgeholt">⚠ {tt(hochHinweis(n, now))}</div>}{/* E3 ② : eine kritische Glocke sagt selbst, wie lange sie schon auf ihre Quittung wartet */}
         <div className="nc-meta">
           <span className="nc-zeit">{relZeit(n.created_at, now)}</span>
@@ -392,10 +392,10 @@ export default function NotificationCenter({ list, laedt, nichtGelesen = false, 
         String(a.__n.created_at || "").localeCompare(String(b.__n.created_at || ""))) }));
   // §11.1 — LA PROCHAINE CHOSE À FAIRE : une seule, celle qui change le
   // plus. Une liste triée reste une liste ; une phrase se lit.
-  const naechste = naechsteAktion(zuErledigen.map(alsMeldung), [], { heute: now, t: tt });
+  const stufen = infoStandardAn() ? nachStufen(zeilenZE, { weeks: wochen, now }) : null; const naechste = stufen ? null : naechsteAktion(zuErledigen.map(alsMeldung), [], { heute: now, t: tt });
 
   return (
-    <div className="ncenter">
+    <GlockeWochen.Provider value={wochen}><div className="ncenter">
       <div className="nc-head">
         <b>{tt("Benachrichtigungen")}</b>
         {/* n°302 : sans handler (vue empruntée), le bouton ne se monte pas —
@@ -513,7 +513,7 @@ export default function NotificationCenter({ list, laedt, nichtGelesen = false, 
             {naechste.gruende.length > 0 && <i className="fns">{naechste.gruende.join(" · ")}</i>}
           </button>
         )}
-        {zuErledigen.length > 0 && (
+        {stufen && !laedt && !nichtGelesen && <p className="nc-lage" data-testid="glocke.lage">{tt(lageSatz(stufen))}</p>}{!stufen && zuErledigen.length > 0 && (
           <div className="nc-sec">{tt("Zu erledigen")}<i>{zeilenZE.length}</i>
             {zeilenZE.length >= GRUPPE_AB && (
               <button className="nc-modus" onClick={() => setModus(gruppiert ? "einzeln" : "gruppen")}>
@@ -522,7 +522,7 @@ export default function NotificationCenter({ list, laedt, nichtGelesen = false, 
             )}
           </div>
         )}
-        {gruppiert
+        {stufen ? stufen.map((g) => <div key={g.stufe} data-testid={"glocke.stufe-" + g.stufe}><div className="nc-sec">{tt(g.wort)}<i>{g.zeilen.length}</i></div>{g.zeilen.map(zeile)}</div>) : gruppiert
           ? gruppen.map((g) => (
             <Gruppe key={g.typ} g={g} now={now} onOeffnen={onOeffnen} onAktion={onAktion}
               onKorrigieren={onKorrigieren} />
@@ -531,7 +531,7 @@ export default function NotificationCenter({ list, laedt, nichtGelesen = false, 
             <Eintrag key={n.id} n={n} now={now} onOeffnen={onOeffnen} onAktion={onAktion}
               onKorrigieren={onKorrigieren} />
           ))}
-        {infos.length > 0 && <div className="nc-sec">{tt("Infos")}<i>{zeilenIn.length}</i></div>}
+        {infos.length > 0 && <div className="nc-sec">{einNameAn() ? tt("Nur zur Kenntnis") : tt("Infos")}<i>{zeilenIn.length}</i></div>}
         {/* 08.10.2026 · Wortlaut 477 (clause 442, listes bornées) — la section
             « Infos » rendait TOUT l'historique sous « Alle » : des centaines de
             lignes montées d'un coup dans un panneau qui n'en montre que huit.
@@ -549,6 +549,6 @@ export default function NotificationCenter({ list, laedt, nichtGelesen = false, 
           </button>
         )}{archiv.length > 0 && (<div className="nc-sec">{tt("Archiv")}<i>{archiv.length}</i><button className="nc-modus" data-testid="glocke.archiv" onClick={() => setArchivOffen((o) => !o)}>{archivOffen ? tt("ausblenden") : tt("zeigen")}</button></div>)}{archivOffen && archiv.map((n) => (<Eintrag key={n.id} n={n} now={now} onOeffnen={onOeffnen} onAktion={onAktion} onKorrigieren={onKorrigieren} />))}{/* E3 ① : archiviert heißt beiseite, nicht fort — der Eintrag steht hier, mit Datum, Lesemarke und Rückweg (QCM 30.10.2026) */}
       </div>
-    </div>
+    </div></GlockeWochen.Provider>
   );
 }

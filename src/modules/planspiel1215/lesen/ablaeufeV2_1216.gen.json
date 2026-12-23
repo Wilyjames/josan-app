@@ -33696,7 +33696,7 @@
      "profil": "mitarbeiter",
      "gesteId": "fuhrpark.schadenMelden",
      "geste": "src/modules/fuhrpark/repository.js:1820",
-     "schirm": "src/modules/fuhrpark/components/SchadenMelden.jsx:52",
+     "schirm": "src/modules/fuhrpark/components/SchadenMelden.jsx:51",
      "rechtZeile": "supabase/migrations/20261121051500_m8_schaden_handfahrt.sql:54",
      "ausloeser": {
       "art": "klick"
@@ -39390,7 +39390,7 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "notifications.maMeldungSenden",
-     "geste": "src/modules/maDesign2/plan/planGesten.js:54",
+     "geste": "src/modules/maDesign2/plan/planGesten.js:68",
      "schirm": "src/modules/ma/MaPlan.jsx:313",
      "rechtZeile": "supabase/migrations/20261208026100_glocke_umleitung_konto_inaktiv.sql:94",
      "ausloeser": {
@@ -39401,7 +39401,7 @@
        "art": "glocke",
        "typ": "absage/notfall/problem",
        "an": [],
-       "beleg": "src/modules/notifications/maMeldung.js:206"
+       "beleg": "src/modules/notifications/maMeldung.js:207"
       }
      ],
      "quelle": "D4"
@@ -40536,8 +40536,8 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "chat.alleGelesen",
-     "geste": "src/modules/chat/components/AlleMitarbeiterKanal.jsx:65",
-     "schirm": "src/modules/chat/components/AlleMitarbeiterKanal.jsx:62",
+     "geste": "src/modules/chat/components/AlleMitarbeiterKanal.jsx:66",
+     "schirm": "src/modules/chat/components/AlleMitarbeiterKanal.jsx:63",
      "rechtZeile": "supabase/migrations/20261108202200_team_t2i_alle_mitarbeiter.sql:64",
      "ausloeser": {
       "art": "ereignis"
@@ -40561,8 +40561,8 @@
       "master"
      ],
      "gesteId": "chat.alleSenden",
-     "geste": "src/modules/chat/components/AlleMitarbeiterKanal.jsx:96",
-     "schirm": "src/modules/chat/components/AlleMitarbeiterKanal.jsx:39",
+     "geste": "src/modules/chat/components/AlleMitarbeiterKanal.jsx:99",
+     "schirm": "src/modules/chat/components/AlleMitarbeiterKanal.jsx:40",
      "rechtZeile": "supabase/migrations/20261108202200_team_t2i_alle_mitarbeiter.sql:64",
      "ausloeser": {
       "art": "klick"
@@ -40594,7 +40594,7 @@
       "master"
      ],
      "gesteId": "chat.alleGratulieren",
-     "geste": "src/modules/chat/components/AlleMitarbeiterKanal.jsx:123",
+     "geste": "src/modules/chat/components/AlleMitarbeiterKanal.jsx:126",
      "schirm": "src/modules/chat/components/GeburtstagKarte.jsx:11",
      "rechtZeile": "supabase/migrations/20261108202200_team_t2i_alle_mitarbeiter.sql:64",
      "ausloeser": {
@@ -40613,8 +40613,8 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "chat.alleZurueckziehen",
-     "geste": "src/modules/chat/components/AlleMitarbeiterKanal.jsx:136",
-     "schirm": "src/modules/chat/components/AlleMitarbeiterKanal.jsx:154",
+     "geste": "src/modules/chat/components/AlleMitarbeiterKanal.jsx:139",
+     "schirm": "src/modules/chat/components/AlleMitarbeiterKanal.jsx:157",
      "rechtZeile": "supabase/migrations/20261108202200_team_t2i_alle_mitarbeiter.sql:64",
      "ausloeser": {
       "art": "klick"
@@ -43879,7 +43879,7 @@
      "profil": "mitarbeiter",
      "gesteId": "antraege.antragStellen",
      "geste": "src/modules/antraege/repository.js:415",
-     "schirm": "src/modules/antraege/components/MaSonstigeAntraege.jsx:461",
+     "schirm": "src/modules/antraege/components/MaSonstigeAntraege.jsx:467",
      "rechtZeile": "src/modules/antraege/repository.js:1823",
      "ausloeser": {
       "art": "klick"
@@ -43918,7 +43918,7 @@
      "profil": "mitarbeiter",
      "gesteId": "antraege.tauschZurueckziehen",
      "geste": "src/modules/antraege/repository.js:1085",
-     "schirm": "src/modules/antraege/components/MaSonstigeAntraege.jsx:550",
+     "schirm": "src/modules/antraege/components/MaSonstigeAntraege.jsx:556",
      "rechtZeile": "src/modules/antraege/repository.js:1823",
      "ausloeser": {
       "art": "klick"
@@ -43969,7 +43969,7 @@
      "profil": "mitarbeiter",
      "gesteId": "antraege.tauschKollegeAntwort",
      "geste": "src/modules/antraege/repository.js:479",
-     "schirm": "src/modules/antraege/components/MaSonstigeAntraege.jsx:475",
+     "schirm": "src/modules/antraege/components/MaSonstigeAntraege.jsx:481",
      "rechtZeile": "src/modules/antraege/repository.js:1823",
      "ausloeser": {
       "art": "klick"
@@ -44363,7 +44363,7 @@
      "profil": "mitarbeiter",
      "gesteId": "antraege.checkinBuchen",
      "geste": "src/modules/antraege/repository.js:1603",
-     "schirm": "src/modules/antraege/components/MaSonstigeAntraege.jsx:453",
+     "schirm": "src/modules/antraege/components/MaSonstigeAntraege.jsx:459",
      "rechtZeile": "src/modules/antraege/repository.js:1823",
      "ausloeser": {
       "art": "klick"
@@ -44390,7 +44390,7 @@
      "profil": "mitarbeiter",
      "gesteId": "antraege.statusMelden",
      "geste": "src/modules/antraege/checkinStatus.js:73",
-     "schirm": "src/modules/antraege/components/MaSonstigeAntraege.jsx:115",
+     "schirm": "src/modules/antraege/components/MaSonstigeAntraege.jsx:121",
      "rechtZeile": "supabase/migrations/20261108208100_ma_checkin_status.sql:104",
      "ausloeser": {
       "art": "klick"
@@ -45353,7 +45353,7 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "audit.nkErklaerungAbgeben",
-     "geste": "src/modules/audit/components/MaNkErklaerungen.jsx:86",
+     "geste": "src/modules/audit/components/MaNkErklaerungen.jsx:88",
      "schirm": "src/legacy/App.jsx:20042",
      "rechtZeile": "src/lib/audit/nichtkonformitaeten.js:1136",
      "ausloeser": {
@@ -53011,6 +53011,91 @@
      "bereich": "plan",
      "recht": "chemin du fichier",
      "rechtZeile": "src/lib/roles.js:1096",
+     "ausloeser": {
+      "art": "klick"
+     },
+     "quelle": "scanner"
+    }
+   ]
+  },
+  {
+   "id": "projekte_lnversanddaten",
+   "name": "Ln Versand Daten",
+   "profil": "projektmanager",
+   "ausloeser": "Ein Geste im Schirm LnVersandSchirm.jsx",
+   "schritte": [
+    {
+     "nr": 1,
+     "titel": "Ln Versand Daten: Absender Aendern",
+     "kennung": [
+      {
+       "funktion_id": null,
+       "titel": "Ln Versand Daten: Absender Aendern"
+      }
+     ],
+     "profil": "projektmanager",
+     "auch": [
+      "statistiker"
+     ],
+     "gesteId": "scan.src/modules/projekte/lnVersand/lnVersandDaten.js:80",
+     "geste": "src/modules/projekte/lnVersand/lnVersandDaten.js:80",
+     "schirm": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:172",
+     "bereich": "projekte",
+     "recht": "module",
+     "rechtZeile": "src/lib/roles.js:1574",
+     "ausloeser": {
+      "art": "klick"
+     },
+     "quelle": "scanner"
+    },
+    {
+     "nr": 2,
+     "titel": "Ln Versand Daten: Eingang Erledigen",
+     "kennung": [
+      {
+       "funktion_id": null,
+       "titel": "Ln Versand Daten: Eingang Erledigen"
+      }
+     ],
+     "profil": "projektmanager",
+     "auch": [
+      "statistiker"
+     ],
+     "gesteId": "scan.src/modules/projekte/lnVersand/lnVersandDaten.js:118",
+     "geste": "src/modules/projekte/lnVersand/lnVersandDaten.js:118",
+     "schirm": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:350",
+     "bereich": "projekte",
+     "recht": "module",
+     "rechtZeile": "src/lib/roles.js:1574",
+     "ausloeser": {
+      "art": "klick"
+     },
+     "quelle": "scanner"
+    }
+   ]
+  },
+  {
+   "id": "tagesbericht_ablaufrepository",
+   "name": "Ablauf",
+   "profil": "jedes",
+   "ausloeser": "Ein Geste im Schirm AblaufVerwaltung.jsx",
+   "schritte": [
+    {
+     "nr": 1,
+     "titel": "Ablauf: Schreiben",
+     "kennung": [
+      {
+       "funktion_id": null,
+       "titel": "Ablauf: Schreiben"
+      }
+     ],
+     "profil": "jedes",
+     "gesteId": "scan.src/modules/tagesbericht/ablaufRepository.js:84",
+     "geste": "src/modules/tagesbericht/ablaufRepository.js:84",
+     "schirm": "src/modules/tagesbericht/components/AblaufVerwaltung.jsx:151",
+     "bereich": "koordination",
+     "recht": "module",
+     "rechtZeile": "src/lib/roles.js:1567",
      "ausloeser": {
       "art": "klick"
      },

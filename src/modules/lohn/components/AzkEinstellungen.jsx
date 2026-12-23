@@ -22,7 +22,7 @@ import { queryClient } from "../../../data/queryClient.js";
 import { AZK_EINSTELLUNGEN_KEY, AZK_FELDER, WAHL_TEXT, ZIEL_STANDARD, azkEinstellungAm, azkStartpunkte } from "../azkEinstellungenRegel.js";
 import { azkEinstellungenRepository, einstellungPruefen } from "../azkEinstellungen.js";
 import { vertragsWochenstunden } from "../vertragsWochen.js";
-import { vertragMitVolumen } from "../../../lib/vertrag.js"; import { anzeigeTag } from "../../../lib/dates.js";   // n°211 Lohn
+import { vertragMitVolumen } from "../../../lib/vertrag.js"; import { anzeigeTag, monthLabel } from "../../../lib/dates.js";   // n°211 Lohn
 
 const zahlDe = (x) => (x == null || x === "" ? "—" : String(x).replace(".", ","));
 const wertDe = (feld, w) => (w == null ? tt("Rückfall") : AZK_FELDER[feld] && AZK_FELDER[feld].art === "wahl" ? tt(WAHL_TEXT[w] || w) : zahlDe(w));
@@ -66,7 +66,7 @@ export default function AzkEinstellungen({ sd, toast, drole = null }) {
   const zurueck = async (e) => {
     try {
       const { frage } = await import("../../../lib/frage.js");
-      const a = await frage({ titel: tt("AZK-Einstellung zurücknehmen"), text: `${tt("ab")} ${e.ab}`,
+      const a = await frage({ titel: tt("AZK-Einstellung zurücknehmen"), text: `${tt("ab")} ${monthLabel(e.ab) || anzeigeTag(e.ab)}`,
         eingabe: { label: tt("Grund"), pflicht: true }, okLabel: tt("Zurücknehmen") });
       if (!a || !a.ok) return;
       await azkEinstellungenRepository.zuruecknehmen({ id: e.id, grund: a.text });
@@ -122,7 +122,7 @@ export default function AzkEinstellungen({ sd, toast, drole = null }) {
             {zahlFeld("arbeitstage", "1")}{zahlFeld("wochenstunden")}
           </div>
           <div className="hint">{tt("Tagesreferenz")}: <b data-testid="azk-tagesreferenz">{zahlDe(eff.tagesreferenz.stunden)} h</b>{" "}
-            ({eff.tagesreferenz.ab == null ? tt("Standard") : `${tt("ÜZ-Regel")} ${eff.tagesreferenz.ab ? `${tt("ab")} ${eff.tagesreferenz.ab}` : tt("seit jeher")}`}) — {tt("gepflegt unter Konditionen › Zuschläge (ÜZ-Regel), hier nur gelesen.")}{" "}
+            ({eff.tagesreferenz.ab == null ? tt("Standard") : `${tt("ÜZ-Regel")} ${eff.tagesreferenz.ab ? `${tt("ab")} ${anzeigeTag(eff.tagesreferenz.ab)}` : tt("seit jeher")}`}) — {tt("gepflegt unter Konditionen › Zuschläge (ÜZ-Regel), hier nur gelesen.")}{" "}
             {tt("Monats-Soll = Wochenstunden × 52 ÷ 12. Ohne Wochenstunden: Tagesreferenz × Arbeitstage × 52 ÷ 12.")}{" "}
             {tt("Wochenstunden und Arbeitstage gelten als Paar aus derselben Eingabe. Es gilt: Mitarbeiter vor Vertrag vor Standard.")}
             {eff.sollQuelle === "vertrag" && <> {tt("Der Vertrag geht dem Standard vor")}: <b data-testid="azk-soll-vertrag">{zahlDe(vertrag.stunden)} h</b></>}
@@ -156,12 +156,12 @@ export default function AzkEinstellungen({ sd, toast, drole = null }) {
       </section>
 
       <section className="sec">
-        <div className="sec-h"><span className="sec-n">{secIkone("≡")}</span><span className="sec-t">{tt("Gilt im Monat")} {ab}</span></div>
+        <div className="sec-h"><span className="sec-n">{secIkone("≡")}</span><span className="sec-t">{tt("Gilt im Monat")} {monthLabel(ab)}</span></div>
         <div className="sec-b"><div className="table-scroll"><table className="tbl"><tbody>
           {Object.keys(AZK_FELDER).filter((f) => f !== "startSaldo").map((f) => (
             <tr key={f}><td>{tt(AZK_FELDER[f].label)}</td>
               <td className="r tnum b">{eff.werte[f] != null ? wertDe(f, eff.werte[f]) : "—"}</td>
-              <td className="fns">{eff.quelle[f] ? `${eff.quelle[f].ziel === "ma" ? tt("Mitarbeiter") : tt("Standard")} ${tt("ab")} ${eff.quelle[f].ab}` : tt("wie bisher")}</td></tr>))}
+              <td className="fns">{eff.quelle[f] ? `${eff.quelle[f].ziel === "ma" ? tt("Mitarbeiter") : tt("Standard")} ${tt("ab")} ${monthLabel(eff.quelle[f].ab) || anzeigeTag(eff.quelle[f].ab)}` : tt("wie bisher")}</td></tr>))}
         </tbody></table></div></div>
       </section>
 
@@ -173,7 +173,7 @@ export default function AzkEinstellungen({ sd, toast, drole = null }) {
             </tr></thead><tbody>
               {verlauf.map((e) => (
                 <tr key={e.id} style={e.zurueckgenommen ? { opacity: 0.6 } : undefined}>
-                  <td className="tnum">{anzeigeTag(e.ab)}</td>
+                  <td className="tnum">{monthLabel(e.ab) || anzeigeTag(e.ab)}</td>
                   <td className="fns">{Object.entries(e.werte || {}).map(([f, w]) => `${tt((AZK_FELDER[f] || {}).label || f)}: ${wertDe(f, w)}`).join(" · ")}</td>
                   <td className="fns">{e.grund || "—"}</td><td>{e.akteur}</td><td className="tnum">{String(e.ts || "").slice(0, 10)}</td>
                   <td>{e.zurueckgenommen

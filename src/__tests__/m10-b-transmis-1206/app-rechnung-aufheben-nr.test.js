@@ -82,5 +82,5 @@ describe("T1 · App.jsx — la cascade Statistik « aufheben » et la Nr. retir�
     const st = patchStand();
     expect(st.fehler).toEqual([]);
     expect(st.zustand).toBe("gesetzt");
-  });
+  }, 120000);   // 23.12 : patchStand rejoue toutes les couches d'App.jsx, 24 s seul ; le délai, pas la mesure
 });

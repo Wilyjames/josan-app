@@ -10,7 +10,7 @@
 import { PROFIL_REGELKREISE, gliedText, profilRegelkreis } from "../etape4/profilRegelkreis.js";
 import { quelleVon } from "./frische.js";
 import { TOTZEIT_SCHLEIFEN } from "./totzeit.js";
-import { profilZielStand } from "../eineSeite/sollZieleRein.js";   // HF1 ligne 13
+import { profilZielStand, istStandard } from "../eineSeite/sollZieleRein.js";   // HF1 ligne 13
 
 /**
  * @param profil   le code du profil
@@ -31,7 +31,7 @@ export function reglerZielZeile(profil, { totzeit = null, kompass = null, soll =
       const s = soll instanceof Map ? soll.get(`${profil}:${z.id}`) : null;
       if (!s) return soll instanceof Map ? { ...z, soll: 0 } : z;
       const faelle = kompass ? (faelleJe.get(z.id) ?? null) : null;
-      return { ...z, herkunft: "Leitung", soll: s.wert, ...(faelle != null ? { stand: profilZielStand(faelle, s) } : null) };
+      return { ...z, herkunft: istStandard(s) ? "Standardwert" : "Leitung", soll: s.wert, ...(faelle != null ? { stand: profilZielStand(faelle, s) } : null) };
     });
   const schleifen = TOTZEIT_SCHLEIFEN.filter((b) => b.profil === profil).map((b) => b.key);
   const tz = Array.isArray(totzeit) ? totzeit.filter((t) => schleifen.includes(t.key)) : [];
