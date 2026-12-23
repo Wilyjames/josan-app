@@ -118,9 +118,9 @@ Aucun nouvel échec causé par l'Überblick. 04, 07, 09, 14, 20, 22b, 24 et 26 o
 
 ## Après la relecture de C2-PLAN-ABNAHME (page gelée, 17:00)
 
-- **Ce qui bloque une Schicht aujourd'hui ou demain passe devant**, même si un autre est « dran » : dans « Zuerst bei dir », dans le titre et sous « Mit dem Dringendsten anfangen ». Au Fuhrpark : le TÜV abgelaufen avant la panne. Si la personne a elle-même un cas aussi pressant, c'est le sien qui reste sous le bouton.
+- **Ce qui bloque une Schicht passe devant** dans « Zuerst bei dir », dans le titre et sous le bouton : SEITE l'a fait en même temps que moi (3caa3728204). Sa version, déjà en ligne, est gardée ; la mienne est retirée.
 - **« 1 von 14 » au lieu de « 6 von 14 »** : les flèches suivent maintenant toujours l'ordre de la liste. Avant, sans `lage` de l'app, elles gardaient l'ancien ordre.
 - **Téléphone** : le cas le plus pressant est écrit avec son nom et son heure dès l'ouverture (Leitung et Einsatzleitung ; les autres profils l'ont déjà dans le titre).
 - **Trouvé en route, réparé** : le filtre « Wer ist dran? » ne s'ouvrait plus du tout depuis l'arrivée de `uebung.js`, qui utilise la même commande `uebW`. La mienne s'appelle maintenant `uebWahl`. J'ai cherché les autres commandes portant deux fois le même nom : aucune autre.
 - La barre grise vide du Fuhrpark ne se voit plus dans la page actuelle (1440, deux jeux de données). Je ne l'ai pas reproduite ; elle est à revoir dans l'app avec un profil « Nur ansehen ».
-- Essais, données inventées `muster/` et `muster-bew/`, 1440 et 390 : test-28 484, 487, 453, 456 sur autant ; test-37 91 et 83 sur autant. À 1440, 02, 08, 20 et 22b donnent le même résultat avant et après.
+- Essais, données inventées `muster/` et `muster-bew/`, 1440 et 390 : test-28 484, 487, 453, 456 sur autant ; test-37 79 et 71 sur autant, après réunion avec la version de SEITE. Avant cette réunion, à 1440, 02, 08, 20 et 22b donnent le même résultat avant et après.

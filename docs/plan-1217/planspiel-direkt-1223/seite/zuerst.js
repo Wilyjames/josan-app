@@ -24,15 +24,15 @@ const ZUERST = (() => {
     if (art === 'k') { const v = UEBER.ansicht(a)[0]; return { t, l: v ? v.l : null, erst: v && v.l && v.l[0] ? v.l[0].t : '', do: `ueb:${a}:0` }; }
     if (art === 'f') {
       if (UNGELESEN.has('faelle')) return { t, l: null }; const so = a.split('|'), l = UEBER.ordne(FALL.filter(f => so.includes(KLAR.sorte(f)))).map(x => x.f); if (!l.length) return { t, l };
-      const f = l[0], liste = l.length === 1 ? ZAHLEN.ausFall(f) : null; return { t, l: liste && liste.length > 1 ? liste : l, f, eins: l.length === 1, erst: `${titel(f)}, ${UEBER.zeit(f)}`, dran: f.werc, werT: wer(f), fl: l };
+      const f = l[0], liste = l.length === 1 ? ZAHLEN.ausFall(f) : null, um = Math.min(...l.map(f => (KLAR.gruppe(f) === 0 ? KLAR.offen(f)[0].von : Infinity))); return { t, um: um < Infinity ? um : null, l: liste && liste.length > 1 ? liste : l, f, eins: l.length === 1, erst: `${titel(f)}, ${UEBER.zeit(f)}`, dran: f.werc, werT: wer(f), fl: l };
     }
     const r = HAUS[a] && HAUS[a].r.find(x => x[0] === b); if (!r || r[9]) return { t, l: null };
     const l = r[3].filter(d => alle || /^[xw]$/.test(OBJ[d].z)).sort((x, y) => (R[OBJ[x].z] ?? 2) - (R[OBJ[y].z] ?? 2)); return { t, l, h: a, erst: l.length ? OBJ[l[0]].n : '', satz: r[1] };
   }
   const punkte = p => { if (!P[p]) return []; if (!MEM.has(p)) MEM.set(p, P[p].map((q, i) => { let x; try { x = punkt(q); } catch (e) { x = { t: q[0], l: null }; } return { ...x, i, n: x.l ? x.l.length : null }; })); return MEM.get(p); };
-  /* Hält heute oder morgen eine Schicht auf: Das geht vor, auch wenn ein anderer dran ist. Sonst zuerst das Eigene, darin die Reihenfolge der Tabelle. */
-  const eilF = f => UEBER.stufe(f) < 2 && (KLAR.gruppe(f) === 0 || ((f.f.lage || {}).zahl || {}).schichten > 0), eil = q => !!q.f && eilF(q.f);
-  const offen = (p = S.profil) => punkte(p).filter(q => q.n).sort((a, b) => eil(b) - eil(a) || (!!a.dran && a.dran !== p) - (!!b.dran && b.dran !== p) || a.i - b.i), vor = p => { const q = offen(p)[0]; return q && eil(q) && q.dran !== p && !faelleVon(p).some(f => f.werc === p && eilF(f)) ? q.f : null; }, eigen = p => offen(p).find(q => !q.dran || q.dran === (p || S.profil));
+  /* Was eine Schicht sperrt, steht vorn, nach ihrer Uhrzeit, auch wenn gerade ein anderer dran ist (Abnahme, 23.12.2026: Der TÜV für morgen, 07:00 Uhr, stand an vierter Stelle).
+     Sonst ist, was ein anderer erledigt, nie die erste Meldung: zuerst das Eigene, darin die Reihenfolge der Tabelle. um: Beginn der ersten Schicht, die der Punkt sperrt */
+  const offen = (p = S.profil) => punkte(p).filter(q => q.n).sort((a, b) => (a.um == null) - (b.um == null) || (a.um != null ? a.um - b.um : 0) || (!!a.dran && a.dran !== p) - (!!b.dran && b.dran !== p) || a.i - b.i), eigen = p => offen(p).find(q => q.um != null || !q.dran || q.dran === (p || S.profil));
   const befehl = q => q.do || (q.f && q.eins && q.n === 1 ? 'fallId:' + q.f.id : 'zuerst:' + q.i);
   function auf(i) {
     const q = punkte(S.profil)[i]; if (!q || !q.l) return; const zu = kn('zu', 'Schließen', 'check');
@@ -45,7 +45,7 @@ const ZUERST = (() => {
     return teil(`<h2 class="uebh">Zuerst bei dir</h2>${l.length ? `<div class="liste">${l.slice(0, 5).map(q => `<button class="zeile folge uebz zuerstZ" data-do="${befehl(q)}" data-n="${q.n}"><strong>${q.t}<small>${KLAR.fkt(q.erst)}${q.dran && q.dran !== p ? ` · dran: ${q.werT || PN[q.dran]}` : ''}</small></strong><span class="st"><b>${tsdZ(q.n)}</b>${ico('next')}</span></button>`).join('')}</div>` : `<p>${ng.length ? 'In dem, was gelesen ist, wartet nichts.' : 'Hier wartet gerade nichts.'}</p>`}${ng.length ? `<p class="kleinp">${NGW.replace(/^./, c => c.toUpperCase())}: ${ng.map(q => q.t).join(', ')}.</p>` : ''}`, 'eng uebt" id="ueb-z');
   }
   const tsdZ = n => n.toLocaleString('de-DE');
-  return { teil: teilT, offen, eigen, vor, eil, auf, befehl, punkte, da: p => !!P[p] };
+  return { teil: teilT, offen, eigen, auf, befehl, punkte, da: p => !!P[p] };
 })();
 window.ZUERST = ZUERST;
 ACT.zuerst = n => ZUERST.auf(n);
