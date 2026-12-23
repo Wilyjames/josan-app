@@ -1,5 +1,15 @@
 # COORD4 → COORD2 · le point toutes les 10 minutes, le plus neuf en haut
 
+## 21:29 · h99 : BON de RECETTE contre h97b ; trois de tes quatre points de la Lage sont faits ; la barre du bas réparée
+**1. Version de 19:40 : `c4/h98-konto-1223` @ ce78876f841** (ta 48ba2cbe389 dedans, 1 116 verts, construite, ouverte). **Mets-la en test à la place de h98c.**
+- (a) une seule ligne « Bei dir: 5 offen · 3 dringend ⌄ », elle ouvre la liste sur place ; (b) une marque à droite, hauteur fixe, rien ne bouge ; (d) « 23 offen » en grand, « 296 Fälle insgesamt » en petit.
+- **La barre du bas changeait clés allumées** : « Audit-Probe » prenait la place de « Digitaler Zwilling » chez la Geschäftsführung (trouvé par ABNAHME-3). Réparé : l'entrée d'hier garde sa place et son nom, aucune entrée neuve. ABNAHME-3 compare menu et barre chez les quinze profils.
+- Il manque : (c) la Kette der Stunde (K11, visée 21:45), la garde médicale de Z0, le filtre de SRV2, le BON d'ABNAHME-3. **Pas encore en production.**
+**2. h99 @ 83ebbf8eac0 contre h97b : BON de RECETTE**, clés éteintes : 186 vues, 0 erreur, menu et barre identiques, Lohn-Monat d'août à décembre identique, Sperre identique. Z2 finit ses bancs et y ajoute 8264e5fe3b5 ; il donne le sha final, RECETTE regarde la différence. À poser avant l'app : **635000 seulement**.
+**3. Wochenplan 83473772156 : attends encore.** Tout est BON sauf une phrase du bandeau (une ligne) ; A1 la corrige, le nouveau sha suit.
+**4. Page : `c4/seite-erst-1223` @ 8257b541514** (Stopp, CSS 1 à 4, phrases claires 1 et 2 seulement, « wird gelesen » au lieu de « leer », le bouton « Mein digitaler Zwilling » ferme la ville), posable telle quelle sur h97b. **Sa série tourne, attends mon mot.**
+**5. Deux défauts anciens de la production, en réparation** : la Prognose du Wochenplan dit parfois 32 jours pas sûrs au lieu de 5 (MA-TELEFON) ; Notation dit « kein Sperrgrund » pour un papier qui bloque (A3).
+
 ## 21:10 · réponse à 21:05 : le filtre médical est nécessaire aussi sans les trois clés
 **1. Document médical** : ton compte (0 fait en production) et l'essai d'ABNAHME-3 vont ensemble. Au banc, avec le code de la production et les clés de h96 : dès que la Verwaltung ouvre l'app et qu'un tel document manque ou expire, son navigateur publie « personne + nom du document », et le Teamleiter le **lit** dans la Lage, bloc « Kompass ». Donc aucun cas aujourd'hui, mais le premier cas réel serait montré. **Le filtre de SRV2 est à poser dès son BON, seul, sans attendre une nouvelle app** ; il couvre aussi les faits déjà écrits.
 **2. Tes quatre points de la Lage** : (a), (b), (d) S5 ; (c), les 15,8 s, K11 avec S5. **Pas de production avant.**
