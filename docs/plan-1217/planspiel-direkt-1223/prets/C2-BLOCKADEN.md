@@ -1,0 +1,54 @@
+# C2-BLOCKADEN — « An 263 Stellen geht es nicht weiter » (23.12.2026)
+
+Branche `c2/blockaden-1223`, base `309f79cdf0e`. Rien n'a été écrit ni lu en production.
+
+## PRÊT, dans l'ordre conseillé
+
+| Lot | Ce qu'il change | Migration | Clé (toutes AUS) |
+|---|---|---|---|
+| 1 · `a41696f4a9f` | Planspiel : un message lu ne bloque plus, une info n'a pas de délai | – | aucune, défaut certain |
+| 2 · `a93a6d1f13f` | Les dossiers des Abläufe supprimés le 17.12. ne se montrent ni ne se comptent plus (`liste`, `meine`). Le Monatsabschluss reste | – | suit `hotfix:alt_weg_1217`, déjà en place |
+| 3 · `72f5a322a4c` | Un Vorschlag se prend (« Ja, ausführen »), une erreur se reprend ou se retire ; la carte se voit aussi dans « Mein Zwilling » (vue Fokus) ; 1 000 ordres lus au lieu de 200 | `20261223140000` | `zwilling:vorschlag_ja_1223` |
+| 4 · `dacc5d30f78` | Un profil sans personne a un remplaçant ; un compte jamais ouvert ne compte pas comme une personne | `20261223141000` | `zwilling:ersatz_person_1223` |
+| 5 · `17bdfb7e411` | Contrôle chaque heure, une cloche par jour à la Geschäftsführung, carte « Warum geht es nicht weiter? » ; retrait automatique des doublons et des faits disparus, avec la raison | `20261223142000` | `zwilling:warum_stau_1223`, `zwilling:selbst_aufraeumen_1223` |
+
+- Migrations dans l'ordre 140000 → 141000 → 142000 (142000 a besoin des deux autres). Inverses dans l'ordre contraire ; les deux tables restent.
+- Chaque migration se pose AVANT d'allumer sa clé. 142000 crée le job `zwilling-stau-waechter` (minute 38) ; clés AUS, il ne fait rien.
+- La limite de 1 000 lignes (140000) agit dès la pose, sans clé.
+- Ordre d'allumage conseillé : `warum_stau` (il ne fait que compter), regarder un jour, puis `ersatz_person`, `vorschlag_ja`, enfin `selbst_aufraeumen`.
+- **`zwilling:vorschlag_ja_1223` : après le « Ja », l'écriture part vraiment** (par exemple la demande de document au salarié).
+
+## L'épreuve demandée
+`src/__tests__/c2-blockaden-1223/blockaden-pglite.test.js` : rouge si un ordre, un fait, une étape ou une cloche peut attendre sans personne d'actif ou sans moyen d'être fermé.
+**Limite** : elle est dans la liste d'exclusion PGlite, comme tous les bancs PGlite du dépôt. Elle ne tourne donc PAS seule dans la suite.
+
+## Joué
+- L'épreuve PGlite : 13/13 en UTC et à Berlin (jouée avant d'entrer dans la liste d'exclusion), inverses et nouvel aller compris.
+- Dossiers touchés, à Berlin et en UTC : `lib/vernetzung`, `zwillingRegler`, `planspielFassung/direkt`, `modell1222/domaenen`, `tagesbericht` ; à Berlin seulement : `notifications`, `plan1222/ablaeufe`.
+- Gardes de textes, de gestes, de migrations et de la liste PGlite ; build ; lint (aucune erreur nouvelle).
+- Quelques essais dépassent 20 s quand plusieurs suites tournent ensemble ici ; rejoués seuls, ils sont verts.
+
+## Pas joué
+- Les bancs PGlite voisins (`ausfuehrer-v5`, `bekannte-auftraege-1223`, `ja-veraltet-1220`, `wirkung-v6`, `fassung-ablegen`, `vertretung`) : exclus par la liste du dépôt.
+- La suite entière. La carte « Warum geht es nicht weiter? » a été regardée dans Chromium (1200 et 390, données inventées, sans la feuille de style de l'app) ; l'app entière, non.
+- Le temps de `zwilling_stau_rechnen` sur les vraies quantités : à mesurer après la pose.
+
+## Rouges qui étaient là avant (vérifiés sur la base)
+- `n301-das-kreuz…` : le portail de `planspielFassung/stopp/StoppEmpfang.jsx` n'est pas inscrit.
+- `app-kopplung` ⑤ : dépasse 20 s sur ce conteneur ; vert avec 60 s.
+
+- `ueberwachung-r8` (la ligne citée de `ZwillingAuftraege.jsx`) et `dossier-warum-1219` (fichiers épinglés).
+
+## Pas réparé ici
+- Dans la carte, « Kritische Meldungen » n'a pas de bouton : la cloche n'a pas d'adresse dans l'app. Le texte dit quoi faire.
+- `lesen/innen/signale.js:125` et `host/innenSignale1220.js:79` comptent encore les messages lus.
+- Les neuf sortes de messages qui ne se retirent jamais (STAU v2, A ③), les Nachweise hors semaine (D), les heures d'octobre et de novembre (C, paie).
+- Une alarme critique confirmée par une personne reste ouverte chez les autres.
+- L'ancien lanceur et `zwilling_netz_spiegeln()` côté serveur voient encore les 28 vieux dossiers ; les fermer pour de bon demande le oui du Chef.
+- La Lohnbuchhaltung n'a pas de remplaçant, exprès : l'écran le dit quand son profil n'a personne.
+
+## Au compte 4
+- Conflit attendu dans `ZwillingAuftraege.jsx` : garder leur version et y remettre `zusatzGeste` (trois boutons), `zeige` et `auftraegeDazu`. Trois fichiers générés sont aussi en conflit : relancer leurs scripts.
+- Leur page « Zwilling-Steuerung » doit monter `<WarumStau />` ; leur « Mein Zwilling » doit offrir les mêmes boutons.
+- Si `ProjektAuftraege` et `auftraegeDazu` sont montés ensemble, les ordres des projets se voient deux fois : n'en garder qu'un.
+- Je n'ai touché ni `vernetzung_tick`, ni `zwilling_auftrag_nein`, ni `zwilling_bereich_stopp_aufheben`, ni `netz_motor_stufe`.
