@@ -1,4 +1,4 @@
-PRÊT · la ligne riche commune (INFO-STANDARD) · c4/info-zeile-1223 @ c447d2c7da9 · sur 7bed6130f5b · affichage seul, pas de clé (celle de l'écran qui la prend)
+PRÊT · la ligne riche commune (INFO-STANDARD) · c4/info-zeile-1223 @ fc44a76143c · sur 7bed6130f5b · affichage seul, pas de clé (celle de l'écran qui la prend)
 
 1. `import { InfoListe } from "src/modules/gemeinsam/info/InfoZeile.jsx"` ; `<InfoListe punkte={[…]} oeffnen={(ziel, punkt) => …} gut="61 von 75 Schichten sind sicher." />`. Une seule ligne : `<ul className="iz"><InfoZeile punkt={p} oeffnen={…} /></ul>`.
 2. Un `punkt` : `{ id, gruppe: "jetzt"|"heute"|"woche"|"spaeter", was, wen, seit, bis, warum, folge, tun: { text, dran, ziel }, woher, anzahl, einheit, eintraege: [{ id, text, ziel }] }`.
@@ -9,13 +9,17 @@ PRÊT · la ligne riche commune (INFO-STANDARD) · c4/info-zeile-1223 @ c447d2c7
 7. Le geste pour compléter : `ergaenzen: { warum: { text: "Grund eintragen", ziel } }`.
 8. Plus de 12 lignes : groupes avec leur compte et recherche, tout seuls.
 9. `punkte={null}` = pas lu (« Nicht gelesen. »), `[]` = rien.
+   Échéance dépassée : `seit` = cette date et `ueberfaellig: true` → « überfällig seit … ». Une carte qui a déjà son titre et son bouton : `<InfoAntworten punkt={p} ohne={["folge"]} />`.
 10. La preuve : `zaehlen(punkt)` dans `info.js` donne combien des sept réponses y sont. `eintraege.length` doit être `anzahl` : à vérifier par l'écran.
 
 ---
 
-PRÊT · socle 17 · c4/zwilling-neu-socle-1223 @ 47983da278f · contient la tête be920bc6da0 · sous `zwilling:nach_planspiel_1223`
+PRÊT · socle 18 · c4/zwilling-neu-socle-1223 @ 0441c14b78b · contient la tête be920bc6da0 · sous `zwilling:nach_planspiel_1223`
 
-- **Le nombre de « Was ist heute meins? »** : ce n'était pas l'écran ouvert mais la minute. Le navigateur mesurait une centaine de cas en quelques secondes et attendait 60 s pour les publier ; la liste lit la file du serveur. Mesuré au banc sans rien ouvrir : 2 → 99 à 55 s ; maintenant 99 à 2 s. Jusque-là la liste nomme « Abgleich mit dem Wochenplan », et Josan dit « Noch nicht alles gelesen. Bisher … ».
+- **18, INFO-STANDARD sur « Was jetzt bei dir liegt »** : chaque carte (Mein Zwilling, Lage neuve, Mitarbeiter) a « Mehr dazu » : wen, seit wann / bis wann, warum, was tun und wer dran ist, woher. `kern/info.js` traduit la carte. Compté au banc, 20 cartes : chefin (10) 5 à 7 réponses sur 7, einsatzleiter (5) 5 à 6, fuhrpark (5) 6 à 7. Rien ne déborde à 360.
+- Ce qui manque le plus : le début (« Beginn nicht eingetragen »), que les cas calculés ne portent pas ; puis les personnes d'un Schichttausch.
+- TÜV : dépassé « ist abgelaufen », à venir « läuft bald ab » ; carte dépassée « Überfällig seit ». L'ancienne Lage garde son texte (lib/entscheidungen.js), pas touché.
+- **Le nombre de « Was ist heute meins? »** (socle 17) : ce n'était pas l'écran ouvert mais la minute. Le navigateur mesurait une centaine de cas en quelques secondes et attendait 60 s pour les publier ; la liste lit la file du serveur. Mesuré au banc sans rien ouvrir : 2 → 99 à 55 s ; maintenant 99 à 2 s. Jusque-là la liste nomme « Abgleich mit dem Wochenplan », et Josan dit « Noch nicht alles gelesen. Bisher … ».
 - Banc d'ABNAHME-2 (`zahl-stabil.mjs`), chefin : 99 dès la première question, 103 après l'écran Plan ; « Was brennt heute? » 8 / 19 du début à la fin.
 - **99 → 103 reste, et c'est vrai** : ouvrir le Wochenplan fait l'Abgleich des absences, qui ÉCRIT quatre faits « Ausfall ». Quatre choses nouvelles, pas quatre choses lues en retard. Le faire au démarrage serait une écriture sans geste : pas changé.
 - **Carte des 16** : elle garde sa place ; « Bestätigte Schichten ohne Leistungsnachweis: 4 » vient dessous, ou sous « neue anzeigen ».

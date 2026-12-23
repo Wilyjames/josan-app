@@ -63,6 +63,13 @@ Trouvé en route et corrigé : quand un calcul finissait pendant l'entrée, la m
 | `D2.ab.l[i][8]` | instant ISO où l'étape en cours a commencé | 3.7 pour les Abläufe en cours (30 sont listés « ohne Uhrzeit ») |
 | `lage.person` | le nom de la personne dran, si elle est connue et visible | 4.7 ; sans lui : « Person nicht eingetragen » |
 
+Vitesse de cette version, même page avec et sans `ueberblick.js` et `liegt.js`, médianes de 15 ouvertures alternées, deux fois : 419 → 426 ms et 428 → 426 ms. Corrigé en route : le premier dessin court ne servait pas dès qu'une donnée quelconque n'était pas lue ; l'ouverture coûtait alors environ 40 ms de plus.
+
+## Quatrième lot : « Zuerst bei dir », d'après `PROFILE-ZUERST-1223.md` (C2-PROFILE13)
+Fichier neuf `seite/zuerst.js`, `test-37-zuerst` 79 sur 79 à 1440 et à 390, `test-28` toujours 475 sur 475. Douze profils voient en haut trois à cinq lignes : un nombre, la plus urgente, la liste exacte au clic. Ce qu'un autre doit faire vient après, avec « dran: … ». Sans cas à soi, le titre et le bouton vert vont au travail du métier : le QM arrive sur « Neue Meldung », plus sur un cas de Materialwirtschaft.
+Lücke der Woche : si l'app envoie `kz.luecke.ng` (liste de noms, par exemple `["Person", "Fahrzeug"]`), la ligne dit « mindestens 45 Std. » et ce qui n'est pas lu.
+Pas cherché : « TÜV abgelaufen » dit une fois Fuhrpark, une fois Materialwirtschaft. La page montre `lage.wer` tel quel ; la cause est dans l'app (déjà relevé par C2-PLAN-ABNAHME, « Materiallager (für Fuhrpark) »).
+
 ## Pas fait
 - « La même personne est proposée dans quatre à cinq cas », dit une fois en tête : pas fait. « Ein Plan für alle » (liste « in Gefahr ») répond en partie.
 - `kz` avec les vrais chiffres de l'app : à voir après la pose de C2-ANTWORTEN (prendre la tête de sa branche, l'heure des Schichten y est corrigée).

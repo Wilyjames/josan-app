@@ -45,3 +45,9 @@ Au-dessus de 950 de large, rien ne change.
 - Épreuve 15 : 36 sur 36. Épreuve 17 (doigts, debout et couché, avec et sans plein écran) : 24 sur 24.
 - Vitesse, processeur freiné 4 fois, défilement du contenu : image médiane 33 ms avant, 17 ms après ; 95 % des images sous 50 ms avant, 17 ms après. Tirer la feuille : médiane 17 ms.
 - Épreuve 06 : elle s'arrête sur la même erreur avec et sans mes changements (l'exemplaire inventé n'a pas ce qu'elle cherche).
+
+## Suite, 23.12.2026, 15:35 : la tête du téléphone
+- Sans liaison, la page écrit « Keine Verbindung » et « Letzter Stand 14:03 », sans rien toucher, aussi dans Verlauf, Simulation et Vorschau. Avant : seulement « Getrennt », et rien en mots dans les autres vues. Pour la place, le bouton Tour perd son mot ; à 380 et moins il disparaît le temps de la coupure (il reste dans Ebenen).
+- La date de la copie ne touche plus le bouton Tour (« 22.12., 14:03 »), et le petit rond est devant « Kopie ».
+- Verlauf : la ligne « Zurück zu Jetzt / Diese Schicht ansehen » était repoussée au bout du texte depuis la réunion de 15:09 ; elle reste de nouveau en bas.
+- Épreuves : neuve `test-37-netz-weg` 6/6 (360, 390) et 3/3 (1440) ; à 390 : 31 156/156, 26-tage 16/16, 36 23/23, pruefen-direkt 78/78. Dans `pruefen-direkt.mjs`, le mot attendu au téléphone passe de « Getrennt » à « Keine Verbindung ». `test-31` accepte la ligne calme du Verlauf à la place du bouton plein.

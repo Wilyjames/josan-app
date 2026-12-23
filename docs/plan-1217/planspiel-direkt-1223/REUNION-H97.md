@@ -86,7 +86,8 @@ EN COURS · `reprise/c2-h97-tete-1223` @ **b41130646824e445050501dbd2086fd695791
 - Remplacés : ligne 4 → **e6786feab43** (PRÊT, deux lectures muettes de plus) ; ligne 1 → **b70c3732464** (PRÊT).
 - **Nouvel audit du Chef (revue 05, 23.12., 10:40)** : cinq fourches corrigent la page chez moi (coûts et trajet, crises, prévisions, autopilote, ville et direct). Une seule branche touche l'app : `c2/nach-update-planspiel-1223` (rester dans le Planspiel après une mise à jour automatique). Tout cela part avec la version suivante, sans attendre H97 si H97 n'est pas verte.
 - Migration de h96e : 20261223600000 seulement. Clés à allumer après la pose : `planspiel:fassung_geste_1223`, `planspiel:fassung_einstellen_1223`, `planspiel:fassung_stopp_1223`.
-- **CSS-BUERO, lot 12 : `c4/app-css-buero-1223` @ 44a20b88474 (PRÊT, contient les lots 1 à 11, sur h96i)** : garde-fou, rond « J », cartes près des boutons. Du code aussi (`josanPlatz.js`, `JosanKnopf.jsx`). Aucune clé, aucune migration.
+- **CSS-BUERO, lot 13 : `c4/app-css-buero-1223` @ f892328c37e (PRÊT, contient les lots 1 à 12, sur h96l)** : les menus du bureau. Aucune clé, aucune migration.
+- *(remplacé par la ligne du dessus)* CSS-BUERO, lot 12 : `c4/app-css-buero-1223` @ 44a20b88474 (PRÊT, contient les lots 1 à 11, sur h96i) : garde-fou, rond « J », cartes près des boutons. Du code aussi (`josanPlatz.js`, `JosanKnopf.jsx`). Aucune clé, aucune migration.
 - *(remplacé par la ligne du dessus)* CSS-BUERO, lots 1 à 11 : `c4/app-css-buero-1223` @ fc4713ef7f3 (PRÊT, remplace 9103a12b2cd), à réunir après CSS-SOCLE. Des feuilles seulement, aucune clé, aucune migration. `prets/CSS-BUERO.md`.
 
 ## 11:50, C2-ROUGES-SUITE : h96e réunie, suite entière en route
@@ -157,8 +158,8 @@ EN COURS · `reprise/c2-h97-tete-1223` @ **861c6f03573a8916efbdd8f2d40e9e8a7b593
 
 ## 14:58, C2-BAUSTELLE-GANZ
 - **`c2/baustelle-ganz-1223` @ d705ef7b010 (PRÊT À RELIRE)**, base c0a636e28fb, contient le lot 1. LV, Fahrgemeinschaft, Wochenplan, krank, LN et RE ensemble. Aucune clé, aucune migration. Bancs touchés verts en UTC ; Berlin tourne encore ; la suite entière n'a pas été jouée. Un conflit connu avec la tête du compte 4 : ligne `heuteQuellen` d'App.jsx. `prets/C2-BAUSTELLE-GANZ.md`.
+- **C2-PROFILE13, groupes B et C : `c2/profile13-1223` @ 4f5b385371a (PRÊT, remplace 21dba1e5885)**. Les 13 profils sont jugés : la clé peut être `an`. Même ordre de pose. `prets/C2-PROFILE13.md`.
 
 ## 15:20, C2-JAHRESWECHSEL
 - **Lot 4 : `c2/jahreswechsel-1223` @ 505204d8853 (PRÊT)**, contient les lots 1 à 3. À poser avant le 01.01. « Woche kopieren » et « Woche anlegen » laissent la semaine neuve ouverte (avant : retour à aujourd'hui, ou la mauvaise semaine). Aucune clé, aucune migration. 1 148 fichiers voisins : 4 rouges, tous déjà sur la base. Prendre le lot 4, pas les lots 1 à 3 seuls : ils laissaient `komplemente-1222` rouge. `prets/C2-JAHRESWECHSEL.md`.
-
-- **C2-PROFILE13, groupes B et C : `c2/profile13-1223` @ 4f5b385371a (PRÊT, remplace 21dba1e5885)**. Les 13 profils sont jugés : la clé peut être `an`. Même ordre de pose. `prets/C2-PROFILE13.md`.
+- **C2-PROFILE13, étape 1 (13 profils en lecture) : `c2/h96l-1223` @ d4be11249b9 (PRÊT)**, base 2657317b786 ; remplace les lignes C2-PROFILE13 plus haut. Migration 149000, app et page ensemble, puis la clé.

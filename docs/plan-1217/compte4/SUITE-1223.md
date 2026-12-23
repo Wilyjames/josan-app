@@ -7,7 +7,7 @@ Valent les ordres du Chef, rien de plus : aucune règle inventée. Les questions
 |---|---|---|---|
 | MA-1 | tête `c4/ma-tete-1223b` (h96g) | conducteur : la bonne date et « fährt nicht mit » | ses lignes MANQUE |
 | MA-2 | bouton « Sturm » hors écran, son tableau | signatures et photos sans réseau | ses lignes MANQUE |
-| MA-3 | lot 4 poussé : lectures tombées (6f2d6daaf43) | 35 FAIT, 12 MANQUE | INFO-STANDARD : Abrechnungen, Anträge, Tank, Chat |
+| MA-3 | lot 5 poussé : INFO-STANDARD, Anträge, Tank, Chat, Lohnabrechnungen (edf9849ef99) | 37 FAIT, 13 MANQUE | Réserve sans ligne libre : libre pour une réunion ou un nouveau lot |
 | MA-TELEFON | f37676075ce puis R11 | heure du geste « vor Ort », file d'attente au bureau | installation et vieux téléphones |
 | MA-RECETTE | verdict sur `c4/ma-tete-1223b` | les 23 écrans jamais ouverts | deuxième tour après chaque lot |
 | CSS-BUERO | ordre du Chef : cartes dans une rangée, garde-fou | 1906 et sombre, tous les profils | fenêtres ouvertes |
@@ -56,7 +56,7 @@ Chacun lit INFO-STANDARD.md (sept questions par ligne, une cause = une ligne, le
 | La ligne commune (une pièce que tous peuvent prendre), liste « Was jetzt bei dir liegt » | Z0 |
 | App du Mitarbeiter : Heute, Plan, Schicht | MA-1 |
 | App du Mitarbeiter : Zeiten, Tagesbericht, Nachweise | MA-2 |
-| App du Mitarbeiter : Abrechnungen, Anträge, Tank, Chat | MA-3 |
+| App du Mitarbeiter : Abrechnungen, Anträge, Tank, Chat | MA-3, fait (edf9849ef99) |
 | Deux clics au plus : tous les menus du bureau | CSS-BUERO |
 | Deux clics au plus : tous les menus du téléphone | CSS-TELEFON |
 | Le compte avant / après, module par module | RECETTE (bureau), MA-RECETTE (Mitarbeiter) |

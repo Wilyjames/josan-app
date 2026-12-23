@@ -7,7 +7,7 @@ const EINAPP = (() => {
   let L = null, uhr = 0;   /* L = die letzte Frage an die App: { ruf, fp, weg, stand, satz } */
   const imRahmen = () => { try { return window.parent !== window && window.parent.location.origin === location.origin; } catch (e) { return false; } };
   const rein = t => String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;'), roh = t => String(t).replace(/&lt;/g, '<').replace(/&amp;/g, '&');
-  const geht = () => { try { return EINST.da && ['gf', 'ad'].includes(S.profil) && /^https?:$/.test(location.protocol) && sessionStorage.getItem(MARKE) === '1'; } catch (e) { return false; } };
+  const geht = () => { try { return EINST.da && RECHTP.ein() && /^https?:$/.test(location.protocol) && sessionStorage.getItem(MARKE) === '1'; } catch (e) { return false; } };
   /* Eine Zeile aus dem Haus kennt ihren Schlüssel nicht: über den Namen, und nur wenn er eindeutig ist. */
   const schluessel = (name, heute, haus) => {
     const n = roh(name), l = EINST.Z.r.filter(r => roh(r[3]) === n), e = l.length > 1 ? l.filter(r => r[6] === heute && r[18] === haus) : l; if (e.length) return e.length === 1 ? e[0][0] : '';

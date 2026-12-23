@@ -338,3 +338,9 @@
 #tafelR.modi>.mvf button:last-child:nth-child(odd){grid-column:1/-1}
 #tafelR.modi .leer0{padding:0;border:0}
 @media(max-width:950px){#tafelR.modi .fkt button{min-height:44px}}
+
+/* 25 · Rechte (rechte-planspiel.js): ein Satz oben, ein kleines Schloss an der Zeile */
+.nurA{display:flex;align-items:center;gap:8px;font-size:12.5px;line-height:18px;color:var(--txt2)}
+.nurA .ico{width:14px;height:14px;flex:none;color:var(--txt3)}
+#tafelR .nurA-kopf{margin-top:var(--a3);color:var(--txt)}
+#tafelR .schl{display:inline-flex;margin-left:6px;vertical-align:-2px;color:var(--txt3)}#tafelR .schl .ico{width:13px;height:13px}
