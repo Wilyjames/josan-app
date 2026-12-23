@@ -14,7 +14,7 @@ import { v2SichtbarFuerIch, V2_ECRAN_LAGE, V2_ECRAN_DOSSIER } from "./schalter.j
 import { lageKopf } from "./lageKopf.js";
 import { referenzVerdikte, verdikteZaehlen } from "./tranche172.js";
 import { V2Stil, NeuMarke, KopieBand, VerdiktBlock } from "./Teile.jsx"; import { FallHinweis } from "./warum/Warum.jsx"; import { fallStart } from "./warum/adresse.js"; import { wiederDa } from "./warum/ruecksprung.js";   /* V2-MZ Lot C2 : lien ?v2fall= (concept:v2_warum_1218 ; AUS : rien) */ import { ArbeitsstandMarke } from "./ArbeitsstandMarke.jsx";   /* C2-AUDIT-04-05 : concept 5.5 (concept:v2_audit_04_05_1219 ; AUS : rien) */
-import { V2Dossier } from "./V2Dossier.jsx"; import { v2TerrainLeitungDazu } from "./terrain/V2TerrainLeitung.jsx"; import { lageVollAn } from "./lage/schalter.js"; import { V2LageVoll } from "./lage/V2LageVoll.jsx";   /* V2-TERRAIN LOT 3 : concept:v2_ecran_lage_voll_1218 (AUS : le haut de Lage, tel quel) */ import { useV2Verdikte } from "../anschluss/EchtAnsicht.jsx"; import { v2EchteDatenAn } from "../anschluss/schalter.js";   /* V2-RACCORD LOT 4 : concept:v2_echte_daten_1217 (AUS : la copie, à l'octet) */ import { tafelDazu } from "./tafel/tafelHost.jsx";   /* C2-ECRAN-TAFEL : concept:v2_ecran_tafel_1219 + concept:v2_chiffres_1219 AN → le tableau 6.4/6.2 sous la Lage ; AUS : l'élément tel quel, rien chargé */
+import { nachZahlenDazu } from "../../../components/nachZahlenDazu.js"; import { V2Dossier } from "./V2Dossier.jsx"; import { v2TerrainLeitungDazu } from "./terrain/V2TerrainLeitung.jsx"; import { lageVollAn } from "./lage/schalter.js"; import { V2LageVoll } from "./lage/V2LageVoll.jsx";   /* V2-TERRAIN LOT 3 : concept:v2_ecran_lage_voll_1218 (AUS : le haut de Lage, tel quel) */ import { useV2Verdikte } from "../anschluss/EchtAnsicht.jsx"; import { v2EchteDatenAn } from "../anschluss/schalter.js";   /* V2-RACCORD LOT 4 : concept:v2_echte_daten_1217 (AUS : la copie, à l'octet) */ import { tafelDazu } from "./tafel/tafelHost.jsx";   /* C2-ECRAN-TAFEL : concept:v2_ecran_tafel_1219 + concept:v2_chiffres_1219 AN → le tableau 6.4/6.2 sous la Lage ; AUS : l'élément tel quel, rien chargé */
 
 function Inhalt({ lage, onGehZu }) {
   const [dossier, setDossier] = useState(false);
@@ -55,5 +55,5 @@ function Inhalt({ lage, onGehZu }) {
 /** Monté au-dessus de la Lage. Clé AUS : null, rien n'est calculé. */
 export function V2LageKopf(p) {
   if (!v2SichtbarFuerIch(V2_ECRAN_LAGE)) return null;
-  return stammDazu(tafelDazu(v2TerrainLeitungDazu(lageVollAn() ? <V2LageVoll {...p} /> : <Inhalt {...p} />, { onGehZu: p.onGehZu || null, ort: "lage" })), { onGehZu: p.onGehZu || null });   /* V2-TERRAIN (18.12) : concept:v2_ecran_terrain_1217 AN → les verdicts du jour en cartes, au téléphone ; AUS : l'élément tel quel */
+  return nachZahlenDazu(stammDazu(tafelDazu(v2TerrainLeitungDazu(lageVollAn() ? <V2LageVoll {...p} /> : <Inhalt {...p} />, { onGehZu: p.onGehZu || null, ort: "lage" })), { onGehZu: p.onGehZu || null }));   /* perf:app_tempo_1223 : après les chiffres ·  V2-TERRAIN (18.12) : concept:v2_ecran_terrain_1217 AN → les verdicts du jour en cartes, au téléphone ; AUS : l'élément tel quel */
 }
