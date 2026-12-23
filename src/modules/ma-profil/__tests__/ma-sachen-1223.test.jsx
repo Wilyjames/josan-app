@@ -66,14 +66,14 @@ describe("Anträge : Vorschuss et Tausch se voient", () => {
   const zeige = async (meId) => { const { default: K } = await import("../../antraege/components/MaSonstigeKurz.jsx"); return renderToStaticMarkup(createElement(K, { me: { id: meId }, mitarbeiter: LEUTE, onOeffnen: () => {}, leer: createElement("p", null, "Noch keine Anträge.") })); };
   it("un Vorschuss envoyé remplace « Noch keine Anträge. » ; le jour est celui de Berlin", async () => {
     laden = { antraege: [V], laedt: false }; const h = await zeige("a");
-    expect(h).not.toContain("Noch keine Anträge."); expect(h).toContain("Vorschuss"); expect(h.replace(/\u00a0/g, " ")).toContain("1.250,50 €"); expect(h).toContain("gestellt am 23.12.2026");
+    expect(h).not.toContain("Noch keine Anträge."); expect(h).toContain("Vorschuss"); expect(h.replace(/\u00a0/g, " ")).toContain("1.250,50 €"); expect(h).toContain("von dir gestellt am 23.12.2026");
   });
   it("rien → la phrase vide ; pendant la lecture → jamais un faux « keine »", async () => {
     laden = { antraege: [], laedt: false }; expect(await zeige("a")).toContain("Noch keine Anträge.");
     laden = { antraege: [], laedt: true }; expect(await zeige("a")).not.toContain("Noch keine Anträge.");
   });
   it("un Tausch dit la Schicht et le collègue ; le collègue voit la demande qui l'attend ; un tiers ne voit rien", () => {
-    expect(antragWorum(T, LEUTE)).toBe("Mi 23.12.2026 · Beispielhausen Bf · 07:00 · mit Elif Übungsberg · gestellt am 23.12.2026");
+    expect(antragWorum(T, LEUTE)).toBe("Mi 23.12.2026 · Beispielhausen Bf · 07:00 · mit Elif Übungsberg · von dir gestellt am 23.12.2026");
     expect(sonstigeKurz([T], "b", LEUTE)[0]).toMatchObject({ titel: "Tausch-Anfrage an dich", knopf: "Antworten" });
     expect(sonstigeKurz([T, V], "c", LEUTE)).toEqual([]);
   });

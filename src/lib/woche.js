@@ -99,7 +99,7 @@ export const BESTAETIGT_EIN_RICHTER_SCHALTER="lohn:bestaetigt_ein_richter"; var 
 // L'entrée tri-état (conf2) et l'ancienne (conf) de la personne pour cette semaine : ne dépend que de la semaine, du nom et de la fiche.
 function torEintraege(weekTag,e){
   const a22=a22LesenAn();
-  const wk=a22?mitFicheEintrag(wochenEintragFusion(TOR.conf2||{},weekTag,e.name,e.maId,true),TOR.conf2||{},weekTag,e.name,e.maId):zellnameFicheAn()?zellEintrag(TOR.conf2||{},weekTag,e.name,e.maId):(TOR.conf2||{})[`${weekTag}_${namensSchluessel(e.name)}`]; // CONF2-2 (21.11) : AUS = la clé d'aujourd'hui ; AN : + l'entrée sous la fiche (bestaetigung:zellname_fiche_1121) · HF 19.11 (A22 AN) : maId d'abord, avant CONF2-2
+  const wk=a22?mitFicheEintrag(wochenEintragFusion(TOR.conf2||{},weekTag,e.name,e.maId,true),TOR.conf2||{},weekTag,e.name,e.maId,true):zellnameFicheAn()?zellEintrag(TOR.conf2||{},weekTag,e.name,e.maId):(TOR.conf2||{})[`${weekTag}_${namensSchluessel(e.name)}`]; // CONF2-2 (21.11) : AUS = la clé d'aujourd'hui ; AN : + l'entrée sous la fiche (bestaetigung:zellname_fiche_1121) · HF 19.11 (A22 AN) : maId d'abord, avant CONF2-2
   const legacyVal=a22?wochenEintrag(TOR.conf||{},weekTag,e.name,e.maId,true):(TOR.conf||{})[`${weekTag}_${namensSchluessel(e.name)}`];
   return {wk,legacyVal};
 }

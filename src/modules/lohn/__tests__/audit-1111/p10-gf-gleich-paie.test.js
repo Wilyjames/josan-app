@@ -83,7 +83,7 @@ describe("⑩ le CSV de la Rentabilität : « davon VMA » en dernière colonne,
   });
   it("sans VMA, ou profil sans Lohn : le fichier d'hier, à l'octet", () => {
     const res = { zeilen: [zeile(0)], summe: { ...zeile(0), kunde: "" } };
-    expect(rentabilitaetCsv(res).split("\r\n")[0]).toBe("Baustelle;Kunde;Erloes;Lohn;Kraftstoff;Material;Unterkunft;Sonstige;Pauschal-Umlage;Kosten;Gewinn;Marge%");
+    expect(rentabilitaetCsv(res).split("\r\n")[0]).toBe("Baustelle;Kunde;Erloes;Lohn;Kraftstoff;Material;Unterkunft;Sonstige;Pauschal-Umlage;Kosten;Gewinn mit Plan;Marge%");
     expect(rentabilitaetCsv({ zeilen: [zeile(8)], summe: null }, { ohneLohn: true }).split("\r\n")[0].endsWith("Marge% (ohne Lohn)")).toBe(true);
   });
 });

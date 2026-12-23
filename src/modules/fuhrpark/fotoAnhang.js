@@ -46,7 +46,7 @@ export async function fotosAblegen(fotos, praefix = "Foto") {
     if (ohneNetz) break;
     const id = neueId(); const datei = { ...f, name: f.name || `${praefix}-${i + 1}.jpg` };
     const r = netzWeg ? { gespeichert: false, ohneNetz: true } : await anhangOderOhneNetz(id, datei);
-    if (r.gespeichert) { ids.push(id); continue; }
+    if (r.gespeichert) { ids.push(id); if (r.wartet) { wartend++; netzWeg = true; } continue; }
     netzWeg = true;
     if (await dateiNachNetzausfallWarten(id, datei)) { ids.push(id); wartend++; } else ohneNetz = true;
   }

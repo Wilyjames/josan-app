@@ -15,7 +15,7 @@
 //  geste que `_roh.aendern`, VT10F-G4-003), la cloche part, et le retour du
 //  constat ne réécrit rien quand un conducteur est déjà posé.
 // ============================================================
-import { describe, it, expect, beforeEach } from "vitest";
+import { describe, it, expect, beforeEach, vi } from "vitest";   vi.useFakeTimers({ toFake: ["Date"], now: new Date("2026-08-10T09:00:00+01:00") });   // Z5 23.12 : le jour du départ ; un trajet d'un jour passé ne se réécrit plus
 import { MEM, setDemo, setGlobalDemo, sGet, sSet } from "../../../lib/storage.js";
 import { fahrgemeinschaftenRepository, FAHRGN_KEY, _fgGlockenRuhe } from "../repository.js";
 import { notificationsRepository, _resetDemo } from "../../notifications/repository.js";

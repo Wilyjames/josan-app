@@ -33,7 +33,7 @@ import { ABWESENHEIT_KETTE } from "../../lib/ketten/abwesenheit.js";
 import { BAUSTELLENENDE_KETTE } from "../../lib/ketten/baustellenende.js";
 import { NEUER_AUFTRAG_KETTE } from "../../lib/ketten/neuerAuftrag.js";
 import { AUFNAHME_KETTE } from "../../lib/ketten/aufnahme.js";
-import { AUDIT_PROBE_KETTE } from "../../lib/ketten/auditProbe.js";
+import { AUDIT_PROBE_KETTE } from "../../lib/ketten/auditProbe.js"; import { folgeVon, namenMitZeit, titelJetzt } from "../../lib/entscheidungKlar.js";
 
 const txt = (v) => String(v == null ? "" : v).trim();
 
@@ -130,12 +130,18 @@ export function bandSiebenSaetze(profil, view, welt, opt = {}) {
     // C2-ROLLEN16 (23.12) : « Erledigen » n'ouvre qu'un écran du menu (Material allait à « TÜV & Wartung », fermé pour lui).
     const offenFuer = (a) => !!(a.aktion && a.aktion.view && (!erlaubt.length || erlaubt.includes(txt(a.aktion.view))));
     const erst = weg.find(offenFuer) || weg[0];
-    aus.push(satz(dim, {
+    // 23.12 : la ligne dit LE fait le plus urgent (qui, quoi, depuis quand), plus « Fristen laufen ab » sans nom ;
+    // « Später » vaut pour ce fait-là : un autre fait en tête fait revenir la phrase.
+    const wer = namenMitZeit(erst, o.jetzt ? new Date(o.jetzt) : new Date());
+    const satzDazu = satz(dim, {
       anzahl: weg.length,
-      namen: [txt(erst.baustelle), txt(erst.person)],
+      namen: [...wer, weg.length > 1 ? `und ${weg.length - 1} weitere` : ""],
       aktion: offenFuer(erst) ? erst.aktion : ziel(dim),
       schwere: weg.some((a) => a.schwere === "rot") ? "rot" : (weg.some((a) => a.schwere === "orange") ? "orange" : "info"),
-    }));
+    });
+    aus.push({ ...satzDazu, anzahl: null, kurz: wer.length > 3 ? [...wer.slice(0, 2), wer[wer.length - 1]] : wer, stand: txt(erst.id) || "offen", text: titelJetzt(erst, o.jetzt ? new Date(o.jetzt) : new Date()) || satzDazu.text,
+      ursache: [txt(erst.ursache) || satzDazu.ursache, folgeVon(erst) ? `${folgeVon(erst)}.` : ""].filter(Boolean).join(" "),
+      verantwortlichLabel: txt(erst.verantwortlichLabel) || null, frist: txt(erst.frist) || null, abschluss: txt(erst.abschluss) || null });
   }
 
   // KETTE : les chaînes ouvertes dont un pas attend CE profil.

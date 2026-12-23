@@ -1014,7 +1014,7 @@ export function RentabilitaetTab({ ctx, goto }) { const sortlMarke = useWurzelMa
   // Un lecteur qui additionnait les colonnes ne retombait pas sur les Kosten.
   // La colonne porte désormais le nom du poste, celui de l'aide juste au-dessus.
   const ol = lohnUnbekannt ? " " + tt(OHNE_LOHN_WORT) : "";   // mod-statistik 15 (11.11.2026) : PDF et Excel sortaient « Lohn 0,00 », Gewinn et Marge comme des faits pour le profil sans Lohn
-  const kopf = [tt("Baustelle"), tt("Kunde"), tt("Erlös"), lohnUnbekannt === true ? tt(LOHN_NICHT_SICHTBAR) : tt("Lohn"), tt("Kraftstoff"), tt("Material"), tt("Unterkunft"), tt("Sonstige"), tt("Pauschal-Umlage"), tt("Kosten") + ol, tt("Gewinn") + ol, tt("Marge %") + ol];
+  const kopf = [tt("Baustelle"), tt("Kunde"), tt("Erlös"), lohnUnbekannt === true ? tt(LOHN_NICHT_SICHTBAR) : tt("Lohn"), tt("Kraftstoff"), tt("Material"), tt("Unterkunft"), tt("Sonstige"), tt("Pauschal-Umlage"), tt("Kosten") + ol, tt("Gewinn mit Plan") + ol, tt("Marge %") + ol];
   const summeRow = sicht.res.summe; const exU = (v) => (v == null && sicht.lohnUnbekannt ? tt("unbekannt") : exEuro(v));   // GF-10 : « unbekannt » seulement sous EIN
   // R3.3 : les seaux « ohne Baustelle » sont dans la Summe — PDF et Excel les portent en lignes, comme le CSV.
   const exportZeilen = [...res.zeilen, ...seauExportZeilen(res)];
@@ -1023,7 +1023,7 @@ export function RentabilitaetTab({ ctx, goto }) { const sortlMarke = useWurzelMa
   const kpis = () => [
     { label: tt("Erlös"), wert: exEuro(summeRow.erloes) },
     { label: tt("Kosten"), wert: exU(summeRow.kosten) },
-    { label: tt("Gewinn"), wert: exU(summeRow.gewinn), farbe: summeRow.gewinn == null && sicht.lohnUnbekannt ? FARBEN.amber : summeRow.gewinn < 0 ? FARBEN.red : FARBEN.green,
+    { label: tt("Gewinn mit Plan"), wert: exU(summeRow.gewinn), farbe: summeRow.gewinn == null && sicht.lohnUnbekannt ? FARBEN.amber : summeRow.gewinn < 0 ? FARBEN.red : FARBEN.green,
       sub: (summeRow.marge == null ? "" : `${tt("Marge")} ${prozent(summeRow.marge)}`) + (summeRow.zuKassieren != null ? ` · ${tt("Noch zu kassieren")} ${exEuro(summeRow.zuKassieren)}` : "") },
     { label: tt("Baustellen im Minus"), wert: String(summeRow.defizitaer || 0), sub: summeRow.erloesFehlt ? `${summeRow.erloesFehlt} ${tt("ohne Erlös, nicht bewertbar")}` : "",   // A6 23.12 : « 3 im Minus » au-dessus de 6 lignes négatives — les lignes sans Erlös ne sont pas jugées, le document le dit
       farbe: summeRow.defizitaer ? FARBEN.red : FARBEN.green },
@@ -1360,7 +1360,7 @@ export function RentabilitaetTab({ ctx, goto }) { const sortlMarke = useWurzelMa
               cadre qui laisse la feuille replier chaque ligne en carte sous
               620 px. Chaque cellule porte donc son etiquette `data-lbl` —
               sans elle, la carte afficherait onze chiffres nus. */}
-          {res.summe && res.summe.margeBasis === "rechnung" && <div className="hint" data-anker="rentab.marge-rechnung">{tt("Erlös = fakturiert (netto, ohne Storno) · Marge auf Rechnungen")} · {tt("Eingegangen")}: <b>{eur(res.summe.eingegangen)}</b> · {tt("Noch zu kassieren")}: <b>{eur(res.summe.zuKassieren)}</b></div>}{!!res.zeilen.length && (
+          {res.summe && res.summe.margeBasis === "rechnung" && <div className="hint" data-anker="rentab.marge-rechnung">{tt("Erlös = fakturiert (netto, ohne Storno) · Marge auf Rechnungen")} · {tt("Eingegangen")}: <b>{eur(res.summe.eingegangen)}</b> · {tt("Noch zu kassieren")}: <b>{eur(res.summe.zuKassieren)}</b></div>}{!!res.zeilen.length && <div className="hint" data-anker="rentab.mit-plan">{tt("Die Tabellen rechnen mit Plan: auch die Schichten nach heute zählen in Kosten, Gewinn und Marge. „Gewinn bis heute“ steht weiter unten im Zwilling.")}</div>}{!!res.zeilen.length && (
             <div className="tbl-wrap ts-karten">
               <table className="tbl st-rent">
                 <thead><tr>
@@ -1369,7 +1369,7 @@ export function RentabilitaetTab({ ctx, goto }) { const sortlMarke = useWurzelMa
                   <th className="r">{tt("Kraftstoff")}</th><th className="r">{tt("Material")}</th>
                   <th className="r">{tt("Unterkunft")}</th><th className="r">{tt("Sonstige")}</th>
                   <th className="r">{tt("Pauschal-Umlage")}</th><th className="r">{tt("Kosten")}</th>
-                  <th className="r">{tt("Gewinn")}</th><th className="r">{tt("Marge")}</th><th />
+                  <th className="r">{tt("Gewinn mit Plan")}</th><th className="r">{tt("Marge")}</th><th />
                 </tr></thead>
                 <tbody>
                   {res.zeilen.map((r) => (
@@ -1384,7 +1384,7 @@ export function RentabilitaetTab({ ctx, goto }) { const sortlMarke = useWurzelMa
                       <td className="r tnum" data-lbl={tt("Sonstige")}>{herkunftKnopf(r, "sonstige")}</td>
                       <td className="r tnum muted" data-lbl={tt("Pauschal-Umlage")}>{eur(r.pauschalUmlage)}</td>
                       <td className="r tnum" data-lbl={tt("Kosten")} data-anker="chefin-rentab-defizit" data-id={r.baustelle} data-wert="kosten">{eur(r.kosten)}{lohnUnbekannt ? " *" : ""}</td>
-                      <td data-lbl={tt("Gewinn")} className={"r tnum " + (r.lohnkostenFehlen ? "muted" : r.gewinn < 0 ? "st-rot" : "st-gruen")} data-anker="chefin-rentab-defizit" data-id={r.baustelle} data-wert="gewinn">
+                      <td data-lbl={tt("Gewinn mit Plan")} className={"r tnum " + (r.lohnkostenFehlen ? "muted" : r.gewinn < 0 ? "st-rot" : "st-gruen")} data-anker="chefin-rentab-defizit" data-id={r.baustelle} data-wert="gewinn">
                         {r.lohnkostenFehlen ? <span title={tt("Für diese Baustelle ist kein Lohn hinterlegt — Gewinn und Marge wären zu hoch. Nicht in Gewinn und Marge der Summe.")}>— {tt(LOHNKOSTEN_FEHLEN_WORT)}</span> : <b>{r.gewinn >= 0 ? "▲ " : "▼ "}{eur(r.gewinn)}{lohnUnbekannt ? " *" : ""}</b>}</td>
                       <td className="r tnum" data-lbl={tt("Marge")}>{r.lohnkostenFehlen ? "—" : prozent(r.marge)}{lohnUnbekannt && r.marge != null ? " *" : ""}</td>
                       <td className="r">
@@ -1409,7 +1409,7 @@ export function RentabilitaetTab({ ctx, goto }) { const sortlMarke = useWurzelMa
                   <td className="r tnum" data-lbl={tt("Sonstige")}>{eur(sonstigeMitSeauen(res.summe))}</td>
                   <td className="r tnum muted" data-lbl={tt("Pauschal-Umlage")}>{eur(res.summe.pauschalUmlage)}</td>
                   <td className="r tnum" data-lbl={tt("Kosten")}><b>{eur(res.summe.kosten)}{lohnUnbekannt ? " *" : ""}</b></td>
-                  <td data-lbl={tt("Gewinn")} className={"r tnum " + (res.summe.gewinn < 0 ? "st-rot" : "st-gruen")}>
+                  <td data-lbl={tt("Gewinn mit Plan")} className={"r tnum " + (res.summe.gewinn < 0 ? "st-rot" : "st-gruen")}>
                     <b>{eur(res.summe.gewinn)}{lohnUnbekannt ? " *" : ""}</b></td>
                   <td className="r tnum" data-lbl={tt("Marge")}>{prozent(res.summe.marge)}{lohnUnbekannt && res.summe.marge != null ? " *" : ""}</td>
                   <td />

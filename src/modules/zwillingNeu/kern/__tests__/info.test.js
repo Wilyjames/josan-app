@@ -24,4 +24,9 @@ describe("les sept réponses", () => {
     const c = wasLiegtBei({ profil: "einsatzleiter", jetzt, teile: { ...T, FAELLE: F } }).eintraege.find((x) => x.ids.includes("c1"));
     expect(c.lage).toMatchObject({ seit: "", bis: "heute, 23:00 Uhr: dann beginnt die Schicht" }); expect(antworten(punktVon(c, jetzt)).fehlt).toContain("seit");
   });
+  it("un préavis réuni avec sa chose ne fait pas une deuxième chose : carte et thème disent le même nombre", () => {
+    const n = [1, 2, 3], faelle = [...n.map((i) => f("pflicht_vor_einsatz", { id: `pflicht_vor_einsatz:${i}`, baustelle: `Probe ${i}`, tag: tag(0) })), ...n.slice(0, 2).map((i) => f("frist_droht", { id: `frist_droht:${i}`, text: "Frist heute: x", frist: tag(0), quelle: { regel: "pflicht_vor_einsatz", id: `pflicht_vor_einsatz:${i}` } }))];
+    const l = wasLiegtBei({ profil: "chefin", jetzt, teile: { FILES: { chefin: { faelle } } } }), k = l.karten.find((e) => /^Pflichten/.test(e.was));
+    expect(l.zahlen.offen).toBe(5); expect(k.was).toBe("Pflichten vor dem Einsatz: 3"); expect(l.gruppen.find((g) => g.regel === "pflicht_vor_einsatz").anzahl).toBe(3); expect(punktVon(k, jetzt)).toMatchObject({ anzahl: 3 });
+  });
 });

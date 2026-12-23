@@ -6,11 +6,11 @@
 import { planAnwenden, rueckPlan, rueckGrund, PULT_FEHLER } from "../../planspiel1215/host/pupitre/regeln.js";
 import { STOPP_BEREICHE, stoppAus, stoppGrund } from "../../planspiel1215/host/pupitre/stopp.js";
 import { BEREICH_NAME } from "./namen.js";
-import { gruppeVon, ablaufVon } from "./modell.js";
+import { gruppeVon, ablaufVon } from "./modell.js"; import { nurAnsehen } from "../../../lib/planspielRecht1223.js";
 
 export const ALLES_MARKE = "Alles angehalten";
 const FEHLER = Object.freeze({ ...PULT_FEHLER, "55000": "Diese Einstellung ist am Server gerade ausgeschaltet." });
-export const fehlerText = (r) => FEHLER[r && r.code] || "Nicht gespeichert. Bitte noch einmal versuchen.";
+export const fehlerText = (r) => (r && r.code === "42501" ? nurAnsehen(FEHLER[r.code]) : FEHLER[r && r.code]) || "Nicht gespeichert. Bitte noch einmal versuchen.";
 export const GEAENDERT = "Jemand hat das gerade geändert. Bitte neu ansehen.";
 const nein = (text) => ({ ok: false, text });
 

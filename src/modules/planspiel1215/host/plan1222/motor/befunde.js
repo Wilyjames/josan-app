@@ -36,7 +36,7 @@ const REGELN = Object.freeze({
   },
   fahrgemeinschaft: (o) => (o.art === "problem" && o.zustand === "offen" ? { titel: `Fahrgemeinschaft: ${o.titel}`, schwere: "orange", ursache: "Ein Mitarbeiter hat das Problem gemeldet.", regel: "fahrgemeinschaft_probleme", ziel: "fahrgemeinschaft" } : null),
   unterkunft: () => null,
-  material: (o) => (o.art === "artikel" && o.zustand === "niedrig" ? { titel: `Nachbestellen: ${o.titel}`, schwere: "orange", ursache: `Bestand ${o.werte.bestand}, mindestens ${o.werte.mindest} ${txt(o.werte.einheit)}.`.replace(" .", "."), regel: "bestand_niedrig", ziel: "material" }
+  material: (o) => (o.art === "artikel" && o.zustand === "niedrig" ? { titel: `Nachbestellen: ${o.titel}`, schwere: "orange", ursache: `Frei im Lager ${o.frei ?? o.werte.bestand}, mindestens ${o.werte.mindest} ${txt(o.werte.einheit)}.`.replace(" .", "."), regel: "bestand_niedrig", ziel: "material" }
     : o.art === "nichterhalten" && o.zustand === "gemeldet" ? { titel: "Material nicht angekommen", schwere: "orange", ursache: "Der Empfänger hat es gemeldet.", regel: "material_nicht_erhalten", ziel: "material" } : null),
   kraftstoff: (o) => (o.art === "anfrage" && o.zustand === "offen" ? { titel: "Kraftstoff-Anfrage offen", schwere: "orange", seit: tag(o.stand), ursache: "Die Anfrage ist noch nicht geprüft.", regel: "kraftstoff_offen", ziel: "fuel" }
     : o.art === "beleg" && o.zustand === "fehlt" ? { titel: "Tankbeleg fehlt", schwere: "orange", seit: tag(o.stand), ursache: "Zur Betankung wurde kein Beleg nachgereicht.", regel: "beleg_fehlt", ziel: "fuel" } : null),

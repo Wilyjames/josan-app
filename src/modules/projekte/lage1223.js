@@ -141,14 +141,15 @@ function lnOhneAbruf({ p, name, dokumente }) {
   const l = abrufVorschlaegeFuerProjekt(p, dokumente); if (!l.length) return null;
   const je = new Map(dokumente.filter(Boolean).map((d) => [String(d.id), d])), frei = (v) => { const f = letzteFreigabe(je.get(v.dokId)); return f ? berlinTag(f.am) || "" : ""; };
   const mit = l.map((v) => ({ v, tag: frei(v) })).sort((a, b) => (a.tag || "9").localeCompare(b.tag || "9"));
+  const leer = l.filter((v) => !v.zeilen.length).length;   // un LN sans ligne de personnel : rien à reprendre, à saisir à la main
   return {
     key: `${p.id}|ln`, projekt: p.id, ton: "orange", gruppe: "woche", gewicht: 0, was: `${name}: ${viele(l.length, "freigegebener Leistungsnachweis fehlt", "freigegebene Leistungsnachweise fehlen")} im Leistungsverzeichnis`,
-    zeit: mit[0].tag ? `${l.length > 1 ? "der älteste " : ""}seit ${berlinDatum(mit[0].tag)}` : "", folge: "Der Rest im Leistungsverzeichnis sieht größer aus, als er ist.",
+    zeit: mit[0].tag ? `${l.length > 1 ? "der älteste " : ""}seit ${berlinDatum(mit[0].tag)}` : "", folge: `Ohne Abruf gehen ${l.length === 1 ? "seine" : "ihre"} Mengen nie vom Rest ab, auch nicht nach bezahlter Rechnung.`,
     fragen: [
       ["Wen trifft es?", p.kunde ? `Kunde ${String(p.kunde).replace(/^Kunde\s+/i, "")}` : "Kunde nicht eingetragen"], ["Warum?", "Der Nachweis ist freigegeben, seine Mengen sind noch nicht als Abruf übernommen."],
-      ["Was passiert sonst?", "Die Warnung vor verbrauchten Mengen kommt zu spät."], ["Was tun, und wer?", "Den Vorschlag im Los übernehmen. Dran: Projektmanagement."], ["Woher weiß die App das?", "Freigegebene Leistungsnachweise, verglichen mit den Abrufen des Projekts."],
+      ["Was passiert sonst?", "Der Rest bleibt zu hoch, und die Warnung vor verbrauchten Mengen kommt zu spät."], ["Was tun, und wer?", `${leer < l.length ? "Den Vorschlag im Los übernehmen." : ""}${leer ? ` ${leer === l.length ? "" : `Bei ${viele(leer, "Nachweis", "Nachweisen")} `}${leer === l.length ? "Im Nachweis stehen" : "stehen"} keine Stunden: Mengen dort von Hand erfassen.` : ""} Dran: Projektmanagement.`.trim()], ["Woher weiß die App das?", "Freigegebene Leistungsnachweise, verglichen mit den Abrufen des Projekts."],
     ],
-    zahl: viele(l.length, "Nachweis", "Nachweise"), liste: { zeilen: mit.map(({ v, tag }) => [v.ln, `Fassung ${v.version}`, tag ? `freigegeben am ${berlinDatum(tag)}` : "Tag der Freigabe fehlt"]), summe: viele(l.length, "Nachweis", "Nachweise") }, knopf: "Abruf übernehmen", ziel: "lv-abruf-vorschlaege-bereich",
+    zahl: viele(l.length, "Nachweis", "Nachweise"), liste: { zeilen: mit.map(({ v, tag }) => [v.ln, `Fassung ${v.version}`, tag ? `freigegeben am ${berlinDatum(tag)}` : "Tag der Freigabe fehlt", v.zeilen.length ? "" : "ohne Stunden"]), summe: viele(l.length, "Nachweis", "Nachweise") }, knopf: "Abruf übernehmen", ziel: "lv-abruf-vorschlaege-bereich",
   };
 }
 

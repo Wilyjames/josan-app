@@ -770,8 +770,8 @@ export function fuehrerscheinPruefen(fahrerId, fuehrerscheine, datumIso) {
   //  par `fahrbereit` : cette porte de CRÉATION était le seul trou.
   // ------------------------------------------------------------
   if (st && !st.fahrbereit)
-    throw new Error(`Kein Fahrer ohne Führerschein im Dossier — ${st.label}. `
-      + "Im Fuhrpark ▸ Führerschein-Datenbank hinterlegen (Wortlaut 170).");
+    throw new Error("Kein Fahrer ohne Führerschein im Dossier — er ist nicht eingetragen. "
+      + "Fuhrpark oder Geschäftsführung können ihn im Fuhrpark unter „Führerscheine“ eintragen, danach geht die Fahrt.");
   return st;
 }
 
