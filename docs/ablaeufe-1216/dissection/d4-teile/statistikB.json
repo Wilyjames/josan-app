@@ -77,7 +77,7 @@
     [
      1,
      53,
-     "Hook qui calcule le Gewinn d'entreprise par période pour Cockpit et Kosten & Erlöse : useStatistik + useFirmenQuellen + agrégat state:lohnkosten (lecture, via lohnkosten.js non lu — paie) + erloesSchichtRepository.list ; bloque le calcul tant qu'une lecture est en route, buildGeld puis firmenErgebnisse/ohneLohnKeinGewinn ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
+     "Hook qui calcule le Gewinn d'entreprise par période pour Cockpit et Kosten & Erlöse : useStatistik + useFirmenQuellen + agrégat state:lohnkosten (lecture, via lohnkosten.js non lu — paie) + erloesSchichtRepository.list ; bloque le calcul tant qu'une lecture est en route, buildGeld puis firmenErgebnisse/ohneLohnKeinGewinn ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2c78c528fce9d7066dca2a9df33b5d4d6be46844) ; le contenu du changement n'est pas relu ici."
     ],
     [
      54,

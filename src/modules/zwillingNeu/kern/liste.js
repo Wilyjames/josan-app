@@ -37,7 +37,7 @@ import { kurzHash } from "../../zwillingZustand/kurzHash.js";
 import { GESCHUETZT } from "../../zwillingZustand/zustand.js";
 import { dranFuerFall } from "../../planspielFassung/direkt/dran.js";
 import { istLohn, lohnVon, offeneVon, wieViel } from "../../planspielFassung/direkt/profile/zaehlen.js";
-import { istLeitung } from "../../planspiel1215/host/plan1222/profile/quellen1222.js";
+import { istLeitung } from "../../planspiel1215/host/plan1222/profile/istLeitung.js";
 import { ablaufWort, EIGENER_TEXT, LEERE_URSACHE, SORTE, SORTE_BEI, VORWARNUNG, kurzText, lvSatz, ohneTag, wortVon, wortZu } from "./worte.js";
 import { mitarbeiterListe } from "./listeMitarbeiter.js";
 import { berlinInstant, berlinJetzt, bisText, deTag, isoTag, tagePlus, tagWort, wannText } from "./zeit.js";
@@ -59,7 +59,7 @@ export function zielVon(f, profil) {
   const eigen = GENAUER[f.regel], view = eigen && istProfil(profil) && ansichtenVon(profil).includes(eigen) ? eigen : zielFuer(f.regel, profil) || f.ziel || "lage";
   const m = /^(\d{2})\.(\d{2})[-.].*?(\d{2})_(\d+)_\d+_\d+$/.exec(s(f.sid)), tag = isoTag(f.tag);
   let pfad = `/${view}`;
-  if (view === "plan" && m && tag) { const d = new Date(`${tag}T12:00:00`); pfad = `/plan/kw${isoWeek(d)}-${isoJahr(d)}/kasten-${m[4]}`; }
+  if (view === "plan" && tag) { const d = new Date(`${tag}T12:00:00`); pfad = `/plan/kw${isoWeek(d)}-${isoJahr(d)}${m ? `/kasten-${m[4]}` : ""}`; }   // sans Kasten connu : au moins la bonne semaine
   const reiter = reiterFuer(f.regel);
   return { view, anker: f.anker || ENTSCHEIDUNG_ANKER[f.regel] || null, reiter, ...(view === "ln" && reiter ? { unteransicht: reiter } : {}), pfad };
 }

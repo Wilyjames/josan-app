@@ -40,7 +40,7 @@ const LESEN = [
 const welt = ({ an = true, leitung = null, bautagebuch = null, ma = null } = {}) => ({
   an: () => an, geladen: () => leitung !== null, rollen: () => ["chefin"],
   akteur: () => (ma === null && leitung === null ? null : { drole: ma ? "mitarbeiter" : leitung ? "chefin" : "kraftstoff" }),
-  bautagebuch: () => bautagebuch,
+  bautagebuch: () => bautagebuch, schlafen: async () => {},
 });
 const ergebnis = async (f) => { try { return { ok: await f() }; } catch (e) { return { wurf: { code: e.code, message: e.message } }; } };
 

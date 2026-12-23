@@ -14,7 +14,7 @@ import { Zp, ZpKarte, ZpKopf, ZpKette, ZpStatus, ZpErst, ZpAktion, ZpListe, ZpZe
 import { zpStunden } from "./zahl.js"; import { STD } from "./zahlen.js"; import { chiffresReglerAn } from "../../../lib/hotfixChiffresRegler1215.js";   /* hotfix:chiffres_regler_1215 : l'unité écrite « Std. » dans la source (AUS : le code « h », que einheitText rend déjà « Std. ») */
 
 const ZIEL = { erreicht: "ok", abweichung: "gefahr", nicht_gemessen: "ungemessen", nicht_messbar: "offen" };
-const ZIEL_WORT = { erreicht: "erreicht", nicht_gemessen: "nicht gemessen", nicht_messbar: "noch nicht messbar" };
+const ZIEL_WORT = { erreicht: "erreicht", nicht_gemessen: "noch ohne Zahl", nicht_messbar: "noch nicht messbar" };
 const menge = (x) => (x.stunden != null ? `${x.geschaetzt ? "≈ " : ""}${zpStunden(x.stunden)} ${STD}` : `${x.faelle} ${tt(x.faelle === 1 ? "Fall" : "Fälle")}`);
 
 /** `r` : profilRegelkreis(drole, kompass) ; `geh(a)` : le geste d'ouverture (ou undefined). */

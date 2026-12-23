@@ -3,7 +3,7 @@
 import { meinArbeitstag, istUeberfaellig, massgeblicheFrist, todosSortiert, ueberwachung, zieleDerPeriode, zielFortschritt, zielStatusInfo, zielAdresseLabel } from "../../../../../modules/koordination/logic.js";
 import { meineTodos, istOffeneAufgabe } from "../../../../../modules/todo/logic.js";
 import { entscheidungenFuer, regelnVerdeckt } from "../../../../entscheidungen.js";
-import { DROLE_LABEL } from "../../../../roles.js";
+import { ansichtenVon, DROLE_LABEL } from "../../../../roles.js";
 import { satz, zahlWort, datum, txt, liste, lebt, plusTage, wocheWort, tagVon, nichtGelesen, zeitraum, sehenKann, siehtNicht } from "../werkzeug.js";
 import { BUERO_PROFILE } from "../../szenario.js";
 import { gleicherName } from "../../../../format.js";
@@ -22,6 +22,8 @@ const traeger = (t) => [txt(t.besitzerName), txt(t.besitzerRolle) ? rolleWort(t.
 const fristWort = (x, t) => { const f = massgeblicheFrist(t); return !f ? "ohne Frist" : istUeberfaellig(t, x.jetzt) ? `überfällig seit ${datum(tagVon(f))}` : `Frist ${datum(tagVon(f))}`; };
 const istVon = (x, t) => !x.f.person || (txt(t.besitzerName) ? gleicherName(t.besitzerName, x.f.person) : x.leute.some((m) => txt(m.id) === txt(t.besitzerId) && gleicherName(m.name, x.f.person)));
 const offene = (x) => todosSortiert(liste(x.q.kooListe.todos).filter((t) => lebt(t) && istOffeneAufgabe(t) && istVon(x, t)));
+/** Wer den Schirm « Alle Aufgaben » nicht hat, liest seine eigenen (dieselbe Auswahl wie « Meine Aufgaben »), nie die der anderen. */
+const nurMeine = (x) => { try { return !(ansichtenVon(x.drole) || []).includes("todosall"); } catch { return true; } };
 const wer = (x) => (x.f.person ? ` für ${x.f.person}` : "");
 
 export const KOORDINATION = {
@@ -51,8 +53,13 @@ export const KOORDINATION = {
     },
   },
   "koo-f3": {
-    titel: "Überfällig", quelle: "Koordination (Aufgaben)", braucht: ["kooListe"],
+    titel: "Überfällig", quelle: "Koordination (Aufgaben)", braucht: ["kooListe"], ansicht: ["todosall", "todos"],
     leser(x) {
+      if (nurMeine(x)) {
+        const ziel = { view: "todos" }, T = meinArbeitstag(meineTodos(x.q.kooListe.todos.filter(lebt), { rolle: x.drole, id: x.kontext.kontoId }), x.jetzt), l = T.ueberfaellig, ohne = T.ohneFrist.length;
+        const grenze = [ohne ? `${zahlWort(ohne, "offene Aufgabe hat", "offene Aufgaben haben")} keine Frist und ${ohne === 1 ? "kann" : "können"} nicht überfällig sein.` : "", "Das sind nur deine Aufgaben. Die der anderen siehst du nicht."].filter(Boolean).join(" ");
+        return satz(l.length ? `${zahlWort(l.length, "Aufgabe von dir ist", "Aufgaben von dir sind")} überfällig.` : "Keine Aufgabe von dir ist überfällig.", l.map((t) => ({ text: `${txt(t.titel) || "Aufgabe ohne Titel"}: seit ${datum(tagVon(massgeblicheFrist(t)))}`, ziel })), { ziel, grenze });
+      }
       const ab = abteilungIn(x.f.text), alle = offene(x).filter((t) => !ab || ab.rollen.includes(t.besitzerRolle)), l = alle.filter((t) => istUeberfaellig(t, x.jetzt)), ohne = alle.filter((t) => !massgeblicheFrist(t)).length;
       const grenze = ohne ? `${zahlWort(ohne, "offene Aufgabe hat", "offene Aufgaben haben")} keine Frist und ${ohne === 1 ? "kann" : "können"} nicht überfällig sein.` : undefined, ort = ab ? ` bei ${ab.label}` : wer(x);
       if (!l.length) return satz(`Keine Aufgabe ist überfällig${ort}.`, [], { ziel: ALLE, grenze });

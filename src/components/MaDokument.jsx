@@ -40,7 +40,7 @@ import { ausstehendeSchreibungen, gelesenVersion, kontoAktuell } from "../lib/st
 import { versionsKette, refus } from "../lib/dokument/objekt.js";
 import { useVolleVersionsKette } from "../lib/dokument/useVersionenArchiv.js";   // DOK-SCHLANK A : « Versionen » recharge ce qui a quitté la clé
 import { gabaritFuerDokument } from "../lib/dokument/gabarite.js"; import { lnAuditFixAn } from "../modules/ln/auditFix1208.js"; import { lnwVarianteFuerDokument } from "../modules/ln/projektBuero.js";   // M3 AUDIT C13
-import { messeDokumentPdf, dokumentPdfDatenUrl } from "../lib/dokument/pdf.js";
+import { messeDokumentPdf, dokumentPdfDatenUrl, dokumentPdfDatei } from "../lib/dokument/pdf.js"; import { gedruckterPlan } from "../lib/dokument/ueberlaufSatz.js";
 import { pdfAnsehen, pdfHerunterladen, pdfTeilen, linkOeffnen } from "../lib/dokument/geraet.js";
 import { dokumentBetreff, teilenText, whatsappLink, versandSperre } from "../lib/dokument/teilen.js";
 import { darfZoneUnterschreiben, zonenVon } from "../lib/dokument/unterschrift.js";
@@ -288,8 +288,8 @@ export default function MaDokument({
   // La pièce se fabrique à la volée, dans l'appareil : elle n'écrit rien.
   const pdfErzeugen = async () => {
     const plan = await messeDokumentPdf(gabarit, dokument);
-    const datei = await dokumentPdfDatenUrl(gabarit, dokument, { plan });
-    return { plan, datei };
+    const a = await dokumentPdfDatei(gabarit, dokument, { plan });
+    return { plan: gedruckterPlan(plan, a), datei: a.datei };
   };
 
   // Wortlaut 258 — LA PIÈCE VUE EST LA PIÈCE TÉLÉCHARGÉE, OCTET POUR OCTET :

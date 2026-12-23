@@ -14,7 +14,7 @@
 //  Zeilennummern zitiert werden (sim5-stundenprotag ⑩) : dort wird ersetzt,
 //  nie eingefügt.
 // ============================================================
-import { nachweisMonat, nachweisAufteilung, ohneEigenenSollFuer, azkVormonatAuto, azkJournalFuer, istBueroKategorie, kategorienAusDaten, azkVormonatAufbauFuer } from "./nachweis.js"; import { zeilenLauf, jeLauf } from "./zeilenLauf1223.js";   // 23.12 : les lignes d'un mois, une fois par calcul
+import { nachweisMonat, nachweisAufteilung, ohneEigenenSollFuer, azkVormonatAuto, azkJournalFuer, istBueroKategorie, kategorienAusDaten, azkVormonatAufbauFuer } from "./nachweis.js"; import { zeilenLauf, jeLauf, neuerZeilenLauf } from "./zeilenLauf1223.js"; import { durchziehen } from "../../lib/inSchritten1223.js";   // 23.12 : les lignes d'un mois, une fois par calcul
 import { azkEinstellungenFuer } from "./azkEinstellungenRegel.js";
 import { azkAuszahlungGilt, azkAuszahlungEinstellungen, azkBrauchtGuthaben, azkGuthabenAusJournal } from "./azkAuszahlungRegel.js";
 import { namensSchluessel } from "../../lib/format.js"; import { ausgeschiedenerStamm } from "../../lib/stammdaten.js"; import { lohnFicheSchluessel, lohnGruppeResolver } from "./lohnGruppeMaId.js"; import { nachweisFicheSicht } from "./nachweisFiche.js";   /* lohn:gruppe_maid_1122 (T3) */
@@ -148,10 +148,10 @@ export const azkAuszahlungJeMa = (q) => zeilenLauf(() => azkAuszahlungJeMaRechne
 /** Wie `kategorienJeMaBauer` (LohnBereich.jsx) : eine Karte je Monat, einmal
  *  gerechnet. Für den Lohn-Monat : nur das Baustellen-Personal (EXT-15). */
 export function azkAuszahlungBauer({ sd, einsaetze, kategorienJeMaFuer, ist = {}, befund = null, azkEinstellungen = [], azkKorrekturen = [], merk = {} }) {
-  const jeMonat = new Map();
+  const jeMonat = new Map(), lauf = neuerZeilenLauf();   // 23.12 : la chaîne d'un mois repasse par les mois d'avant — leurs lignes restent, aussi longtemps que ce `fuer` et ses mois faits
   const fuer = (monat) => {
-    if (!jeMonat.has(monat)) jeMonat.set(monat, azkAuszahlungJeMa({ monat, sd, einsaetze, kategorienJeMaFuer, ist, befund,
-      azkEinstellungen, azkKorrekturen, merk, personal: baustellenPersonal((sd && sd.mitarbeiter) || []) }));
+    if (!jeMonat.has(monat)) jeMonat.set(monat, zeilenLauf(() => azkAuszahlungJeMa({ monat, sd, einsaetze, kategorienJeMaFuer, ist, befund,
+      azkEinstellungen, azkKorrekturen, merk, personal: baustellenPersonal((sd && sd.mitarbeiter) || []) }), lauf));
     return jeMonat.get(monat);
   };
   fuer.quellen = { azkEinstellungen, azkKorrekturen, merk };   // LN-ABGLEICH : dieselben Lesungen für die Rechnung « alte Regel » (lohnMonatQuelle.js#lohnMonatAltRechner)
@@ -199,12 +199,12 @@ export function azkAuszahlungSumme(fuer, monate = []) {
  *  mit denselben Eingaben wie Lohn-Monat (Kategorien je Monat, Kette aus
  *  `state:nachweis` + Korrekturzeilen + AZK-Einstellungen). Ohne „Abbau
  *  bezahlen“ : 0, keine Rechnung. */
-export function azkAuszahlungStatistik({ sd, einsaetze = [], antraege = [], schulungen = [], ist = {}, befund = null,
+export const azkAuszahlungStatistik = (q) => durchziehen(azkAuszahlungStatistikSchritte(q)); export function* azkAuszahlungStatistikSchritte({ sd, einsaetze = [], antraege = [], schulungen = [], ist = {}, befund = null,
   merk = {}, azkKorrekturen = [], azkEinstellungen = [], monate = [] } = {}) {
   if (!azkAuszahlungEinstellungen(sd).abbauBezahlt || !(monate || []).length) return { betrag: 0, abbauStunden: 0, jeMonat: {} };
   const kategorienJeMaFuer = azkKategorienJeMaBauer({ antraege, schulungen, sd, einsaetze, ist, befund });
   const fuer = azkAuszahlungBauer({ sd, einsaetze, kategorienJeMaFuer, ist, befund, azkEinstellungen, azkKorrekturen, merk });
-  return zeilenLauf(() => azkAuszahlungSumme(fuer, monate));
+  for (const m of monate) { fuer(m); yield; } return azkAuszahlungSumme(fuer, monate);   // un mois par étape ; `fuer` garde chaque mois fait
 }
 
 /*  05.11.2026 · AZK-MONATSENTSCHEID — DIE ÜBERSICHT DES LOHN-MONATS : je Mitarbeiter der Baustelle mit

@@ -98,7 +98,7 @@ export function EntscheidungsZeile({ e, profil, istErreichbar, onOeffnen, kompak
   const chip = e.schwere === "info" && !e.nichtGemessen ? { ...SCHWERE_CHIP.info, label: "Zur Info" } : SCHWERE_CHIP[e.schwere] || SCHWERE_CHIP.info;
   const { view, anker } = zielMitAnker(e, profil);
   const erreichbar = !!(view && istErreichbar(view));
-  const regel = regelVon(e.regel) || {}, mehrere = e.anzahl > 1 ? tt("mehrere, siehe Liste") : "";   // A6 (23.12.) : ein Fakt des Servers bringt weder Verantwortlichen noch Auswirkung mit ; seine Regel kennt beide
+  const mehrere = e.anzahl > 1 ? tt("mehrere, siehe Liste") : "";   // A6 (23.12.) : ein Fakt des Servers bringt weder Verantwortlichen noch Auswirkung mit ; seine Regel kennt beide
   const kannGehen = !e.nichtGemessen && erreichbar && typeof onOeffnen === "function";
 
   return (
@@ -116,7 +116,7 @@ export function EntscheidungsZeile({ e, profil, istErreichbar, onOeffnen, kompak
             : null}
         </b>
         <span className="grow" />
-        <span className={`kf-chip ${chip.klasse}`}>{tt(e.schwere === "info" && !e.nichtGemessen ? "Hinweis" : chip.label)}</span>
+        <span className={`kf-chip ${chip.klasse}`}>{tt(chip.label)}</span>
         <button
           type="button"
           className="btn-ghost sm no-print"
@@ -145,8 +145,8 @@ export function EntscheidungsZeile({ e, profil, istErreichbar, onOeffnen, kompak
         ? null
         : (
           <dl className="d4-gitter">
-            {e.baustelle ? <Paar dt="Baustelle"><Wert wert={e.baustelle || mehrere} /></Paar> : null}
-            {!e.sid && !e.tag ? null : <Paar dt="Schicht">
+            {e.baustelle || mehrere ? <Paar dt="Baustelle"><Wert wert={e.baustelle || mehrere} /></Paar> : null}
+            {!e.sid && !e.tag && !mehrere ? null : <Paar dt="Schicht">
               {e.sid
                 ? <span className="d4-mono">{e.sid}{e.tag ? ` · ${tagText(e.tag)}` : ""}</span>
                 : <Wert wert={e.tag ? tagText(e.tag) : mehrere} />}

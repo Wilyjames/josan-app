@@ -54,15 +54,19 @@ export const QUELLEN = {
     const [R, { meineHandFahrten }, { schalterAn }, { berlinTag }] = await Promise.all([import("../../../fahrgemeinschaft/repository.js"), import("../../../fahrgemeinschaft/meineFahrten.js"), import("../../../../lib/schalterKarte.js"), import("../../../../lib/dates.js")]);
     const ich = wer(ctx), heute = berlinTag(new Date()), handAn = schalterAn("fahrgemeinschaft:handfahrten_ma") === true;
     const [l, h] = await Promise.all([R.fahrgemeinschaftenRepository.liste(), handAn ? R.fahrgemeinschaftRepository.liste() : []]); if (!Array.isArray(l) || !gelesen(R.FAHRGN_KEY)) return null;
+    // A4 23.12 : la voiture de chaque trajet peut-elle rouler ce jour-là (TÜV, atelier) ? La règle du bureau ; seul le verdict sort.
+    const [{ fuhrparkRepository, FUHRPARK_KEY }, { wagenDerFahrt }] = await Promise.all([import("../../../fuhrpark/repository.js"), import("../../../fahrgemeinschaft/wagenDerFahrt1223.js")]);
+    let bestand = null; try { bestand = await fuhrparkRepository.uebersicht(); if (!gelesen(FUHRPARK_KEY)) bestand = null; } catch { bestand = null; }
+    const wagen = (f) => wagenDerFahrt({ bestand, fg: f, datum: f.datum, fahrer: f.fahrer ? { id: f.fahrer.maId, name: f.fahrer.name } : null });
     const ohneGrund = (o) => Object.fromEntries(Object.entries(o || {}).map(([k, a]) => [k, { maId: (a && a.maId) || k, name: a && a.name }]));   // le motif d'une absage ne sort pas
-    const fahrten = eigeneFahrgemeinschaften(l, ich.id, ich.name).filter((f) => f && ["Bestätigt", "Problem"].includes(f.status) && f.datum >= heute && (istIch(f.fahrer, ich) || (f.mitfahrer || []).some((m) => istIch(m, ich)))).map((f) => ({ ...f, absagen: ohneGrund(f.absagen), empfangZurueckgezogen: ohneGrund(f.empfangZurueckgezogen) }));
+    const fahrten = eigeneFahrgemeinschaften(l, ich.id, ich.name).filter((f) => f && ["Bestätigt", "Problem"].includes(f.status) && f.datum >= heute && (istIch(f.fahrer, ich) || (f.mitfahrer || []).some((m) => istIch(m, ich)))).map((f) => ({ ...f, wagen: wagen(f), absagen: ohneGrund(f.absagen), empfangZurueckgezogen: ohneGrund(f.empfangZurueckgezogen) }));
     return { fahrten, hand: meineHandFahrten(h, { maId: ich.id, name: ich.name }, heute) };
   },
   async maFahrzeug(ctx) {
     const [{ fuhrparkRepository, FUHRPARK_KEY }, { meinFahrzeug }] = await Promise.all([import("../../../fuhrpark/repository.js"), import("../../../fuhrpark/logic.js")]);
     const fp = await fuhrparkRepository.uebersicht(), { id, name } = wer(ctx); if (!fp || !gelesen(FUHRPARK_KEY)) return null;
     const f = (eigenesFahrzeug(meinFahrzeug(fp, id ? { id, name } : name), id) || {}).fahrzeug || null;
-    return { fahrzeug: f ? { kennzeichen: f.kennzeichen || "" } : null, fuehrerschein: (fp.fuehrerscheine && fp.fuehrerscheine[id]) || null };
+    return { fahrzeug: f ? { id: f.id, kennzeichen: f.kennzeichen || "", tuevBis: f.tuevBis || "", status: f.status || "", mitarbeiterId: id } : null, fuehrerschein: (fp.fuehrerscheine && fp.fuehrerscheine[id]) || null };
   },
   /** Ses Tankanfragen, jugées par la règle de l'écran « Tanken » (belegFehlt) : le jour, le lieu, ce qui manque. Aucun montant ne sort. */
   async maBelege(ctx) {

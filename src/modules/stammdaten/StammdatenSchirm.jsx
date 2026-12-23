@@ -1058,7 +1058,7 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
         return <div className="hint" style={{marginTop:4}}>
           {tt("Vollständig")}: {F.vollstaendig} · {tt("Offen")}: {F.offen}
           {F.haeufigsterMangel?` · ${F.haeufigsterMangel.typName} (${F.haeufigsterMangel.anzahl})`:""}
-          {F.jeFunktion.length>0&&<><br/>{F.jeFunktion.map(e=>`${e.funktion}: ${e.vollstaendig}/${e.vollstaendig+e.offen}`).join(" · ")}</>}
+          {F.jeFunktion.length>0&&<><br/>{F.jeFunktion.map(e=>`${e.funktion==="ohne_funktion"?tt("ohne Funktion"):e.funktion}: ${e.vollstaendig}/${e.vollstaendig+e.offen}`).join(" · ")}</>}
         </div>;})()}</Sec>}
     {/* 01.10.2026 · S2 — L'HORIZON DE LA VORSCHAU, réglable et non caché.
         Trente jours est le DÉFAUT proposé, pas un nombre écrit dans le code :
@@ -1226,7 +1226,7 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
           onClick={alleEinladen}>
           ✉ <span>{tt("Alle einladbaren einladen (")}{einladbare.length})</span></button>
         {sammelLauf&&<span className="fns">{sammelLauf.fertig}/{sammelLauf.gesamt} · {sammelLauf.name}</span>}
-        {kontenFehler?<span className="fns" role="status" data-testid="stamm-konten-fehler">⚠ {kontenFehler}</span>:!einladbare.length&&konten!==null&&
+        {kontenFehler?<span className="fns" role="status" data-testid="stamm-konten-fehler">⚠ {tt("Konten nicht gelesen")}: {kontenFehler} <button type="button" className="btn-ghost sm" data-testid="stamm-konten-neu" disabled={!!busyK} onClick={async()=>{setBusyK("konten-neu");try{await loadKonten();}finally{setBusyK("");}}}>{tt("Erneut laden")}</button></span>:!einladbare.length&&konten!==null&&
           <span className="fns">{(sd.mitarbeiter||[]).some(m=>einladeStand(m).st==="unbekannt")?tt("Stand der Konten nicht gelesen — bitte die Seite neu laden."):(()=>{const n=(sd.mitarbeiter||[]).filter(m=>["ohne_mail","doppelt"].includes(einladeStand(m).st)).length;return n?`${tt("Niemand einladbar")} · ${n} ${tt("ohne eigene E-Mail")}`:tt("Alle eingeladen — niemand offen.");})()}</span>}
       </div>}
       {(isAdmin||darfEinladen)&&<div className="hint" style={{marginTop:8}}>{kontoFixAn()?tt("„Einladen“ sendet eine E-Mail; die Person legt selbst ihr Passwort fest. Das Konto hängt an dieser Personalakte (nicht am Namen); ein späterer Namenswechsel ändert nichts. Hängt ein Konto nur über die E-Mail an der Akte, zeigt die Liste es an — dann „Umhängen“ bzw. „Verknüpfen“."):tt("„Einladen“ sendet eine E-Mail; die Person legt selbst ihr Passwort fest. Ein Mitarbeiter-Konto ist strikt an diesen Namen gebunden.")}

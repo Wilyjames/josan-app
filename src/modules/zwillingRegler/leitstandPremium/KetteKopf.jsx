@@ -12,7 +12,7 @@
 // ============================================================
 import { tt } from "../../../i18n.js";
 import { gliedAnzeige } from "../leitstand/kette.js";
-import { Teil } from "../premium/leitstandBausteine.jsx"; import { chiffresLageAn, ketteGemessen } from "../../../lib/hotfixChiffresLage1215.js";   /* REPRISE 15.12 hotfix:chiffres_lage_1215 (L8) */
+import { gliedKlar } from "../leitstand/lageKlar1223.js"; import { KETTE_KLAR_CSS, KetteLeer, KlarZeilen, TelefonListe, GanzeWoche } from "./KetteKlar.jsx"; import { Teil } from "../premium/leitstandBausteine.jsx"; import { chiffresLageAn, ketteGemessen } from "../../../lib/hotfixChiffresLage1215.js";   /* REPRISE 15.12 hotfix:chiffres_lage_1215 (L8) */
 import { Zp, ZpKette } from "../premium/Teile.jsx";
 import { std } from "../premium/zahlen.js"; import { pruefenAn, pw, mitPruefen, passageText, verlustText, unterSollText } from "../../../lib/hotfixPruefenStattVerlust1215.js";
 
@@ -36,7 +36,7 @@ export const KETTE_KOPF_CSS = `
 .zkk-offen-zahl{display:none;margin:.5rem 0 0;font-size:var(--fs-sm);font-weight:650;color:var(--tx-body);font-variant-numeric:tabular-nums}
 .zkk-offen-zahl>b{font-size:var(--fs-xl);font-weight:800;color:var(--tinte)}
 @container zp (max-width:35rem){.zkk .zp-glied:not(:first-child)::after{top:calc(1.25rem - .3rem);right:calc(50% + .9375rem);width:.5rem;height:.6rem}.zkk .zp-glied[data-stand=warn]::after{right:calc(50% + 1.25rem)}.zkk-pfeile{display:none}.zkk-offen-zahl{display:block}}
-.zkk-detail{min-width:0}
+${KETTE_KLAR_CSS}.zkk-detail{min-width:0}
 .zls-raster[data-kopf]{grid-template-columns:minmax(0,1fr)}
 @container zpl (min-width:62.5rem){.zls-raster[data-kopf]{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}.zls-raster[data-kopf]>.zls-rechts{grid-column:auto;display:flex;flex-direction:column}}
 `;
@@ -48,12 +48,12 @@ export function dGlieder(kette, soll = {}, offen = null, setOffen = () => {}) {
   return kette.glieder.map((g) => {
     const so = soll[g.nr];
     const stand = !g.gemessen ? "ungemessen" : kette.engpass === g.nr ? "gefahr" : g.nr > 1 && g.verlust ? "warn" : "ok";
-    const oa = g.offen > 0 ? mitPruefen(gliedAnzeige(g, fmt), g, fmt) : null;
-    const fuss = !g.gemessen ? "" : g.nr === 1 ? (g.geschaetzt ? tt("geschätzt") : "") : oa ? tt(oa.fuss) : g.verlust ? (pruefenAn() ? passageText(g, fmt) : `− ${fmt(g.verlust)}`) : tt(pw("ohne Verlust"));
+    const kl = gliedKlar(g, fmt); const oa = g.offen > 0 ? mitPruefen(gliedAnzeige(g, fmt), g, fmt) : null;
+    const fuss = !g.gemessen ? (kl ? tt(kl.kurz) : "") : g.nr === 1 ? (g.geschaetzt ? tt("geschätzt") : "") : oa ? tt(oa.fuss) : g.verlust ? (pruefenAn() ? passageText(g, fmt) : `− ${fmt(g.verlust)}`) : tt(pw("ohne Verlust"));
     return {
-      id: g.key, nr: g.nr, name: tt(g.label), stand, gross: oa ? fmt(oa.wert) : g.gemessen ? fmt(g.wirksam) : null, fuss, fussTon: oa && g.nr > 1 ? oa.ton : g.gemessen && g.nr > 1 ? (g.verlust ? "gefahr" : "ok") : undefined,
+      id: g.key, nr: g.nr, name: tt(g.label), stand, gross: oa ? fmt(oa.wert) : g.gemessen ? `${g.geschaetzt && g.nr > 3 ? "≈ " : ""}${fmt(g.wirksam)}` : kl ? tt(kl.wert) : null, wort: !!kl && !/\d/.test(kl.wert), fuss, fussTon: oa && g.nr > 1 ? oa.ton : g.gemessen && g.nr > 1 ? (g.verlust ? "gefahr" : "ok") : undefined,
       offen: offen === g.nr, onClick: () => { setOffen(offen === g.nr ? null : g.nr); },
-      aria: `${g.nr}. ${tt(g.label)}: ${oa ? `${fmt(oa.wert)} · ${tt(oa.fuss)}` : g.gemessen ? fmt(g.wirksam) : tt("nicht gemessen")}${so && so.nieErreicht && g.gemessen ? ` · ${tt("nie erreicht")}` : ""}`,
+      aria: `${g.nr}. ${tt(g.label)}: ${oa ? `${fmt(oa.wert)} · ${tt(oa.fuss)}` : g.gemessen ? fmt(g.wirksam) : kl ? [kl.wert, kl.kurz].filter(Boolean).map((x) => tt(x)).join(" · ") : tt("nicht gemessen")}${so && so.nieErreicht && g.gemessen ? ` · ${tt("nie erreicht")}` : ""}`,
     };
   });
 }
@@ -63,9 +63,9 @@ export function dGlieder(kette, soll = {}, offen = null, setOffen = () => {}) {
  * @param offen / setOffen  le maillon ouvert (état de la vue)
  * @param detail  (g) → le détail d'aujourd'hui (GliedDetail, PremiumDrill, KetteImLeitstand)
  */
-export function KetteKopf({ kette, soll = {}, offen = null, setOffen = () => {}, detail = () => null }) {
+export function KetteKopf({ kette, soll = {}, offen = null, setOffen = () => {}, detail = () => null, leer = null, ganz = null, onGehZu = null }) {
   if (!kette || !Array.isArray(kette.glieder)) return null;
-  const og = offen != null ? kette.glieder.find((g) => g.nr === offen) : null;
+  if (leer && !ketteGemessen(kette)) return <KetteLeer satz={leer.satz} css={KETTE_KOPF_CSS} onGehZu={onGehZu} />;   /* LAGE KLAR 23.12 : une phrase, pas sept fois « nicht gemessen » */  const og = offen != null ? kette.glieder.find((g) => g.nr === offen) : null;
   const gl = dGlieder(kette, soll, offen, setOffen);
   const pastillen = gl.map((g) => (g.nr > 1 ? { ...g, fuss: "" } : g));   // la perte du passage passe sur la flèche
   const engpass = kette.engpass ? kette.glieder[kette.engpass - 1] : null;
@@ -75,7 +75,7 @@ export function KetteKopf({ kette, soll = {}, offen = null, setOffen = () => {},
     <section className="zpl-karte zkk" aria-label={tt("Die sieben Glieder")} data-anker="zwilling.leitstand.kette" data-kopf="">
       <style>{KETTE_KOPF_CSS}</style>
       <Teil auge="Kette der Stunde" titel={tt("Jede beauftragte Stunde bis in die Bilanz")} />
-      <Zp anker="zwilling.leitstand.kette.frise">
+      <GanzeWoche ganz={ganz} fmt={fmt} /><Zp anker="zwilling.leitstand.kette.frise">
         <ol className="zkk-pfeile" aria-hidden="true">
           {gl.filter((g) => g.nr > 1).map((g) => (
             <li key={g.nr} className="zkk-pfeil" data-von={g.nr - 1} data-nach={g.nr} data-ton={g.stand === "ungemessen" ? "leer" : g.fussTon || "ok"}
@@ -85,9 +85,9 @@ export function KetteKopf({ kette, soll = {}, offen = null, setOffen = () => {},
           ))}
         </ol>
         <ZpKette label={tt("Die sieben Glieder")} glieder={pastillen} legende={legende} />
-        {og2 ? <p className="zkk-offen-zahl" data-glied={og2.id}>{og2.nr}. {og2.name} · <b>{og2.gross == null ? tt("nicht gemessen") : og2.gross}</b>{og2.fuss ? ` · ${og2.fuss}` : ""}</p> : null}
+        <TelefonListe glieder={gl} />{og2 ? <p className="zkk-offen-zahl" data-glied={og2.id}>{og2.nr}. {og2.name} · <b>{og2.gross == null ? tt("nicht gemessen") : og2.gross}</b>{og2.fuss ? ` · ${og2.fuss}` : ""}</p> : null}
       </Zp>
-      {og ? <div className="zkk-detail" data-anker="zwilling.leitstand.kette.offen" data-glied={og.key}>{detail(og)}</div> : null}
+      <KlarZeilen kette={kette} fmt={fmt} onGehZu={onGehZu} />{og ? <div className="zkk-detail" data-anker="zwilling.leitstand.kette.offen" data-glied={og.key}>{detail(og)}</div> : null}
     </section>
   );
 }
