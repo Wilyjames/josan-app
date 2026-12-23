@@ -6,6 +6,7 @@
 # (2) der Rechenkern startet als Worker über seine Adresse, (3) Stil, Programm und Stadtbild sind eigene Dateien (kein Skript im HTML),
 # (4) die Marke oben links führt zurück in die App.
 import sys, os, re, json, hashlib, base64
+from name import setzen   # der Name auf dem Bildschirm steht an EINEM Ort: name.py
 if len(sys.argv) != 4: sys.exit('Aufruf: python3 bauen-app.py <fassung.html> <ordner-oeffentlich> <daten.json>')
 QUELLE, ZIEL, DATEN = sys.argv[1], sys.argv[2].rstrip('/') + '/', sys.argv[3]
 PFAD = '/planspiel-fassung/'
@@ -50,6 +51,7 @@ rumpf = tausch(rumpf, '<div class="marke"><b>JOSAN</b>', '<div class="marke"><a 
 stil += '\n#zurApp{display:inline-flex;align-items:center;gap:7px;color:inherit;text-decoration:none;border-radius:8px;padding:4px 6px;margin:-4px -6px}#zurApp span{font-size:22px;line-height:1;color:#ffe1a0;opacity:.8}#zurApp:hover span,#zurApp:focus-visible span{opacity:1}#zurApp:focus-visible{outline:2px solid #83baff;outline-offset:2px}\n'
 for verboten in ('<script', ' onclick=', ' onload=', ' onerror=', 'javascript:'):
     if verboten in rumpf: sys.exit('ABBRUCH: im Rumpf steht ' + verboten)
+prog = setzen(prog)
 code = k8((stil + '\0' + kern + '\0' + prog + '\0' + rumpf).encode())
 prog = prog.replace('@@CODE@@', code)
 nStil, nKern, nProg = f'ps-{code}.css', f'kern-{k8(kern.encode())}.js', f'ps-{code}.js'
@@ -57,6 +59,7 @@ seite = ('<!DOCTYPE html>\n<html lang="de"><head><meta charset="UTF-8"><meta nam
   '<meta name="robots" content="noindex, nofollow"><title>JOSAN Planspiel</title><link rel="icon" href="/favicon.svg" type="image/svg+xml">'
   f'<link rel="stylesheet" href="{PFAD}{nStil}"></head><body>{rumpf}'
   f'<script id="kq" src="{PFAD}{nKern}"></script>\n<script src="{PFAD}{nProg}"></script></body></html>\n')
+seite = setzen(seite)
 os.makedirs(ZIEL, exist_ok=True)
 for alt in os.listdir(ZIEL):
     if re.fullmatch(r'(ps-[0-9a-f]{8}\.(js|css)|kern-[0-9a-f]{8}\.js|(?:stadt|umland)-[0-9a-f]{8}\.webp|index\.html|version\.json)', alt): os.remove(ZIEL + alt)

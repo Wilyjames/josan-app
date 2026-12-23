@@ -51,3 +51,37 @@ Au-dessus de 950 de large, rien ne change.
 - La date de la copie ne touche plus le bouton Tour (« 22.12., 14:03 »), et le petit rond est devant « Kopie ».
 - Verlauf : la ligne « Zurück zu Jetzt / Diese Schicht ansehen » était repoussée au bout du texte depuis la réunion de 15:09 ; elle reste de nouveau en bas.
 - Épreuves : neuve `test-37-netz-weg` 6/6 (360, 390) et 3/3 (1440) ; à 390 : 31 156/156, 26-tage 16/16, 36 23/23, pruefen-direkt 78/78. Dans `pruefen-direkt.mjs`, le mot attendu au téléphone passe de « Getrennt » à « Keine Verbindung ». `test-31` accepte la ligne calme du Verlauf à la place du bouton plein.
+
+## 23.12., 17:00 à 18:00 : la page gelée à 360 et 1906, et le doigt
+
+**Page gelée 18350d405ee.** Les 64 épreuves ont été jouées à 1906 × 881 et à 360 × 780, données d'exemple. Trois défauts de la page, tous à 360, réparés sur le bus :
+
+| Défaut | Réparé par |
+|---|---|
+| « Engpass » disparaissait de la tête | 24d450411fa |
+| « Der Weg der Stunde » dépassait de 23 px : le nom du Bahnhof est maintenant au-dessus de ses cinq nombres | 14d39e19295 |
+| le signe de ton propre lieu touchait le mot « als Nächstes » | acfb3d87ca9 |
+
+Reste à 320 : ce signe peut encore toucher un mot (4 cas sur 24). Pas réparé.
+
+**Le doigt.** Nouveau : le bouton s'allume dès que le doigt est posé (`blatt.js`, classe `.druck`), avant que la nouvelle vue soit prête. Dans le panneau il attend 45 ms, pour que rien ne clignote quand on fait défiler. Épreuve : `test-52-finger-antwort.mjs`.
+
+Temps du lever du doigt jusqu'à l'image suivante, 360 × 780, processeur ×4, Chromium sans carte graphique, un à trois essais par geste (± 50 ms) :
+
+| Geste | ms |
+|---|---|
+| Verlauf | 150–300 |
+| Simulation | 280–300, jusqu'à 490 la première fois |
+| Vorschau | 190–300 |
+| Jetzt | 150–340 |
+| ouvrir une maison | 215–310 |
+| Vollbild, dans les deux sens | 295–330 |
+| Legende | 230–255 |
+| Suche | 185–200 |
+| « In Gefahr » | 160–190 |
+| ouvrir une fiche, Profil | 136–144 |
+| Ebenen, Menü, panneau | 56–112 |
+
+Ouverture jusqu'à la ville : 1,7 à 1,9 s, sans le réseau de l'app. Rien n'a été mesuré sur un vrai téléphone. Les causes sont chez C2-UEBERBLICK, qui corrige les clics.
+
+Essai sans gain, à ne pas refaire : garder les quatre boutons de mode au lieu de les redessiner. Le calcul de la page se fait alors une ligne plus loin.

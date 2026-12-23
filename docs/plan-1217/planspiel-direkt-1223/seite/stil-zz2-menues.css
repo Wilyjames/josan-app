@@ -195,7 +195,7 @@
 #raumtabs .ok{--t:var(--mint)}#raumtabs .w{--t:var(--gelb)}#raumtabs .x{--t:var(--rot)}
 #raumtabs button:not(:last-child):after{content:"";position:absolute;top:21px;left:calc(50% + 19px);right:calc(-50% + 19px);height:1px;background:#ffffff2b}
 #raumtabs i{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#0b1724;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--t) 75%,transparent);font-style:normal;font-size:12.5px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--txt);transition:background var(--ruhig),box-shadow var(--ruhig),color var(--ruhig)}
-#raumtabs span{text-align:center;text-wrap:balance;hyphens:auto}
+#raumtabs span{text-align:center;text-wrap:balance;hyphens:auto;hyphenate-limit-chars:14 6 6 /* „Nachweis angenommen“ bricht zwischen den Wörtern, nicht mitten im ersten */}
 #raumtabs em{font-size:12.5px;line-height:16px;font-weight:600;font-style:normal;font-variant-numeric:tabular-nums;padding:0;background:none;color:var(--t);margin-top:-5px}
 #raumtabs button:hover{color:var(--txt)}#raumtabs button:hover i{background:var(--p3)}
 #raumtabs .an{color:var(--txt);font-weight:600}

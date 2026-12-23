@@ -8,8 +8,10 @@ Ordre du Chef, 23.12. : « Tout ce qui est programmé ici doit aller impérative
 
 Sur 242 branches `c4/…`. Les 44 autres ne sont pas à ramener : 22 n'ont que des bancs, des outils ou des commits déjà réunis sous une autre forme ; 22 ont une décision écrite dans le tableau du bas.
 
-**Mesuré** avec `compte4/outils/inventar.mjs` : production = h97a 029389d24a4 (en ligne depuis 16:28) ; puis la ville (`c4/h97-direkt-1223`, K7, sur h97c) ; puis `c4/app-gesamt-1223`. Pour une branche qui n'est dans aucune des trois, chaque ligne d'app ajoutée est cherchée une à une.
+**Mesuré** avec `compte4/outils/inventar.mjs` : production = h97a 029389d24a4 (en ligne depuis 16:28) ; puis la ville (`c4/h97-direkt-1223` @ 53a243044f3, K7, sur h97c) ; puis `c4/app-gesamt-1223`. Pour une branche qui n'est dans aucune des trois, chaque ligne d'app ajoutée est cherchée une à une.
 **Limite :** une ligne absente peut avoir été réécrite depuis. Le nombre sert à trouver, pas à juger.
+
+Les clés éteintes et les migrations pas posées : `compte4/CLES-ETEINTES-C4-1223.md`.
 
 ## Lignes effacées par une fusion
 
@@ -20,7 +22,7 @@ Une branche peut être « réunie » et ses lignes effacées quand même. `inven
 | Branche | sha | Ce qu'elle apporte | Proposition |
 |---|---|---|---|
 | `c4/app-start-lesen-1223` | 262b53c7361 | ouverture : une même lecture ne part qu'une fois ; clé `perf:start_lesen_1223`, éteinte (Z5-START-LESEN) | Z2, avec la tête de Z4 (`ficheLauf` vient de Z4) |
-| `c4/ma-geht-1223` | fd09ca11cf9 | un Mitarbeiter qui part : ses Schichten ne restent plus à son nom sans qu'on le sache (Z5-MA-GEHT) | Z2, dans app-gesamt |
+| `c4/ma-geht-suite-1223` (fd09ca11cf9 et neuer-ma sont déjà dans app-gesamt) | 983aae57d0f | un Mitarbeiter qui part : ses Schichten ne restent plus à son nom sans qu'on le sache (Z5-MA-GEHT) | Z2, dans app-gesamt |
 | `c4/neuer-ma-1223` | 0d54ec56111 | un nouveau Mitarbeiter, de l'invitation à sa première Schicht (Z5-NEUER-MA) | Z2, dans app-gesamt |
 
 ## Au travail, ou avancé après sa réunion : à réunir (de nouveau) avec ce sha : 24
@@ -105,9 +107,9 @@ Une branche peut être « réunie » et ses lignes effacées quand même. `inven
 | `c4/prognose-p2-1222` | d72a6eb647a | 794 | C4-LOTS-VILLE | RAMENÉE avec p1 (a1dad0d0565), même pièce |
 | `c4/prognose-p3-1222` | 7577c131cac | 921 | C4-LOTS-VILLE | RAMENÉE (a1dad0d0565, import manquant corrigé). Nouvelle page : Zwilling › « Versprochen und gehalten ». Besoins par service : déjà dans « Vorschau » (`b10-voraus.js`) |
 | `c4/sofort-reste-1223` | c9acabd0ed5 | 1 | C4-LOTS-VILLE | DÉJÀ LÀ AUTREMENT. La ligne est dans `ville-chiffres/modell.js`, réécrite (`(x, h) => (h ? x : "")`) |
-| `c4/ville-autopilot-1222` | fa2b36e25e7 | 258 | C4-LOTS-VILLE | RAMENÉE (84a388041bb). La nouvelle page avait le même défaut : une Einspruchsfrist passée n'y compte plus comme en cours (`form/ged.js` fristGenau, `ged.test.js`). Migration 20261222180700 et clé `zwilling:aussetzen_1222` pour COORD2 : essai fini, 22 contrôles verts à l'écran |
+| `c4/ville-autopilot-1222` | fa2b36e25e7 | 258 | C4-LOTS-VILLE | RAMENÉE (84a388041bb). La nouvelle page avait le même défaut : une Einspruchsfrist passée n'y compte plus comme en cours (`form/ged.js` fristGenau, `ged.test.js`). Migration 20261222180700 et clé `zwilling:aussetzen_1222` pour COORD2, oui de COORD4. La nouvelle page montre maintenant ce qui est ausgesetzt, avec « Wieder selbst machen lassen » : `c4/lots-ville-h97b-1223` @ 96238e0e626 et `prets/LOTS-VILLE-seite-weiter.patch`. 22 contrôles verts dans l'ancienne ville, 29 dans la nouvelle page |
 | `c4/ville-chiffres-1222` | cc5278bc063 | 82 | C4-LOTS-VILLE | RAMENÉE (98c011ee829). Nouvelle page : déjà là, `teile/stunde.js` nachweisStand ne compte que ce qui est prouvé (`stunde.test.js` l.50) |
-| `c4/ville-modi-1222` | 93f2fb09bd6 | 153 | C4-LOTS-VILLE | RAMENÉE et finie (29ed5db519a). Il manquait : l'essai jusqu'au bout, l'aller-retour Wochenplan (le bloc du verdict restait replié, on arrivait en bas de page). Derrière `planspiel:ville_modi_netz_1223`, éteinte, ancienne ville seulement. Essai : 72 contrôles verts à 1440 et 390 |
+| `c4/ville-modi-1222` | 93f2fb09bd6 | 153 | C4-LOTS-VILLE | RAMENÉE et finie (29ed5db519a). Il manquait : l'essai jusqu'au bout, l'aller-retour Wochenplan (le bloc du verdict restait replié, on arrivait en bas de page). Derrière `planspiel:ville_modi_netz_1223`, ancienne ville seulement ; COORD4 a dit oui, COORD2 l'allume à la pose. Essai : 72 contrôles verts à 1440 et 390 |
 | `c4/ville-module-planung-1222` | de9e143d820 | 15 | C4-LOTS-VILLE | RAMENÉE (4a833812882) : une clé absente dit « nicht gelesen » |
 | `c4/ville-passation-1222` | 166c65f25f5 | 299 | C4-LOTS-VILLE | RAMENÉE (c0733827ed8). Nouvelle page : un seul porteur, déjà là (`direkt/dran.js`) ; portés : « Entschieden » (sept étapes) et « Eilt, Zuständige fehlen » |
 | `c4/ville-propagation-1222` | 6b1b2da31aa | 172 | C4-LOTS-VILLE | RAMENÉE (1fcdb9dbf03). La nouvelle page calcule avec ce même `ville-propagation/modell.js` (`teile/folgen.js`) |

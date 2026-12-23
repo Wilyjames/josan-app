@@ -176,3 +176,14 @@ Presque tout est dans un seul fichier neuf, `stil-zz9-schau.css`. Épreuves des 
 
 ## Règle de la maison
 Plus de `<select>` au téléphone dans Legende et Prüfen : une rangée de boutons que le doigt fait glisser.
+
+## Le calendrier du « Verlauf » (23.12., soir), points 1 à 3
+
+- Ouvert d'office, sur ordinateur et au téléphone ; replié, il le reste sur cet appareil (`josan-ps-kal`). Fichiers : `teile/b8k-tagwahl.js`, `stil-w9-tage.css`, et une à six lignes dans `teile/b8-verlauf.js`, `teile/c3-bild.js`, `kommt.js`.
+- Mois entier, semaines (KW) à gauche, jours fériés de Rhénanie-Palatinat nommés (Fronleichnam et Allerheiligen compris), plus Heiligabend et Silvester. Aujourd'hui cerclé, jour choisi plein, jours sans entrée en retrait.
+- L'intensité compte les changements sur les chantiers, par quarts. Point rouge : une Absage ou un Notfall inscrit. Point ambre : un cas du profil, commencé ce jour-là, encore ouvert. « 14 Schichten » n'est pas affiché : le Verlauf connaît des changements, pas le nombre de Schichten du jour.
+- Bulle au survol, au focus ou à l'appui long. Glisser choisit une période (« 14. bis 18.12. ») ; au doigt : appui long puis glisser ; au clavier : Umschalt et flèches, puis Enter ; Umschalt et clic va du jour choisi au jour cliqué. La ville joue les changements de ces jours à la suite et s'arrête au dernier.
+- Mesure avec 20 139 entrées inventées : ouverture 24 ms à 1440, 12 ms à 390 ; entrer dans « Verlauf » 56 et 61 ms.
+- Épreuve `abnahme/test-26-tage.mjs` : 38/38 à 1440 et 1906, 29/29 à 390 et 360. `test-07` lisait les jours en ouvrant le calendrier : il l'ouvre maintenant seulement s'il est fermé.
+- Reste : vue « Jahr » (4), la même pièce dans Vorschau, Simulation et Steuerpult (6), les autres murs de boutons, puis les quatre `<select>`.
+- Planches : `captures/premium/kalender-1` à `kalender-4`.

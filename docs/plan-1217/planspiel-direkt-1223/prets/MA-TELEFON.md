@@ -3,7 +3,7 @@
 **PRÊT, lot 1 : `ae38097d9ff`** (branche `c4/app-ma-1223`, base h96 `3ad4ba9ac80`). Il remplace 5c601213adc, b115844bd9d, f37676075ce et 80fd2c74d67 : ne poser aucun de ceux-là.
 **PRÊT, lot 2 : `35d546617b4`** (même branche, contient le lot 1).
 **PRÊT, lot 3 : `0f9794ffafb`** (même branche, contient les lots 1 et 2).
-**PRÊT, lot 4 : `84a467b1b72`** (branche `c4/app-ma-1223c`, posée sur la réunion `128bb9fb1a7`, contient les lots 1 à 3). **C'est le seul sha à prendre.** Aucune migration, aucune clé nouvelle.
+**PRÊT, lot 4 : `84a467b1b72`** (branche `c4/app-ma-1223c`, posée sur la réunion `128bb9fb1a7`, contient les lots 1 à 3). Aucune migration, aucune clé nouvelle.
 
 **Migration à poser avec l'app** : `20261223560000_ma_status_nachmelden_1223.sql` (retour : `_inverse.sql`). Elle ajoute une fonction qui reçoit « vor Ort / Feierabend » faits sans réseau, avec l'heure du geste, et une colonne. Sans elle, rien ne se perd : ces gestes attendent dans le téléphone.
 
@@ -41,9 +41,16 @@
 
 **Lot 5 : `1be2cfa31b4`** (même branche ; après 7c8dbdc77b6, seulement des bancs ; aucune migration, aucune clé) :
 - Tunnel où le téléphone se croit en ligne : au retour, la cloche au bureau, « vor Ort », la photo de profil et toutes les listes d'attente partent en 15 s environ. Avant, il fallait rouvrir l'app. Rien n'attend : aucune demande de plus au serveur.
-- Tests : 179 fichiers, 1 797 verts, 5 rouges. Un venait de moi (`praefixliste`, une lecture pas inscrite), caché par un rouge plus ancien du même test ; corrigé. Les autres sont aussi sur 128bb9fb1a7. La cloche elle-même reste à rejouer par MA-RECETTE.
+- Tests : 179 fichiers, 1 797 verts, 5 rouges. Un venait de moi (`praefixliste`, une lecture pas inscrite), caché par un rouge plus ancien du même test ; corrigé. Les autres sont aussi sur 128bb9fb1a7. Rejoué par MA-RECETTE : BON, cloche au bureau comprise (10 à 25 s), 41 gestes sans réseau, rien de perdu.
 
-**Pour la réunion h97a : `c4/app-ma-1223d` @ 4a7636528bb** = 3def845e4f2 + lots 4 et 5, les 8 conflits réglés. Série jouée sur 17da3323127 : 844 fichiers, 8 806 verts, 27 rouges ; un seul de moi (`praefixliste`), corrigé, vert ; les autres tombent aussi sur h97a seule. Les fichiers corrigés depuis ont été rejoués seuls.
+**Lot 6 : `829b16a1689`** (même branche ; aucune migration, aucune clé). **C'est le seul sha à prendre.** La réserve hors ligne du téléphone est complète :
+- L'app elle-même (`App.jsx`, `MaSchlank`) n'y était pas. Une nouvelle version installée juste avant une coupure, et l'app ne s'ouvrait plus.
+- « Zeiterfassung — mein Team » du Sakra n'y était pas : sans réseau, elle ne s'ouvrait pas à la première visite.
+- Essai strict, réserve seule : les 8 onglets et leurs boutons, 0 morceau manquant, sur ma tête et sur celle de Z4 (569b0e14f5e, interrupteur allumé). Simulé sur le banc ; pas joué avec le vrai service worker, ni sur un vrai téléphone.
+- Réserve : 6,6 → 7,2 Mo ; avec la tête de Z4, 5,5 Mo. Tests de la réserve : 45 verts.
+- **Reste connu** : pendant la minute qui suit une mise à jour, tant que la réserve se remplit, une coupure peut encore empêcher l'ouverture. Le corriger retarderait les mises à jour sur un réseau lent ; pas touché.
+
+**Pour la réunion h97a : `c4/app-ma-1223d` @ 13ef81dd36e** = 3def845e4f2 + lots 4, 5 et 6, les 8 conflits réglés. Série jouée sur 17da3323127 : 844 fichiers, 8 806 verts, 27 rouges ; un seul de moi (`praefixliste`), corrigé, vert ; les autres tombent aussi sur h97a seule. Les fichiers corrigés depuis ont été rejoués seuls.
 
 **Ce qui change sans réseau** (lot 1)
 - Une saisie n'est plus refusée au retour, même sur un écran jamais ouvert avant. Trois étaient perdues : photo du LN, « Schaden melden », message à « Alle Mitarbeiter ».
@@ -70,3 +77,12 @@
 **Tests existants modifiés** : `g2-app-quelle.test.js`, `audit-schirm-rendu.test.js`, `_komplementeLesejournal.js`, `_komplemente.js`, `komplemente-1222.test.js`, `sw-ma-vorrat.test.js`, `m8-nuit-monat-zu.test.js`, `e1-maplan-gleicher-text.test.js`, `n339-die-tote-sitzung-log-weiter.test.js`, `titel-normal-ma-1222.test.js`, `ma-checkin-status-pglite.test.js`, `praefixliste-faellt-nicht-hinter-dem-code-zurueck.test.js`, `dossier-audit-1219-lot2.test.jsx`, `audit-1011-m4-beleg-nicht-in-team.test.js`, `ba10-ma-vorrat-vollstaendig.test.js`.
 
 **Images** : `docs/plan-1217/compte4/captures/ma-telefon-1223/` (à gauche avant, à droite après). **Défauts** : `inventaire/MA-TELEFON.md`.
+
+## Correctif court pour la production et lot 7 (23.12.2026, soir)
+
+| Branche | Sha | Contenu |
+|---|---|---|
+| `c4/fix-reserve-app-1223` | 6519a3b089f (depuis la production 029389d24a4) | Une mise à jour installée juste avant une coupure ne laisse plus l'app fermée : 7 fichiers manquants → 0 sur Heute, Plan, Stunden, Team. 37 fichiers de tests, 804 verts. Aucune clé, aucune migration. |
+| `c4/app-ma-1223d` | 9b8e989f521 | « Arbeitsunfall melden » : l'heure suit les règles du champ de la date. Un seul fichier CSS et son test. 1 rouge déjà là avant (`keine-nativen-felder`). |
+
+Pas joué : un vrai téléphone ; la suite entière sur ces deux sha.
