@@ -1,5 +1,5 @@
 // ============================================================
-//  MA-TELEFON (23.12.2026, compte 4) — LISTE FERMÉE des huit compléments de legacy/App.jsx, mot pour mot [aujourd'hui, avant], sur des
+//  MA-TELEFON (23.12.2026, compte 4) — LISTE FERMÉE des dix compléments de legacy/App.jsx, mot pour mot [aujourd'hui, avant], sur des
 //  lignes existantes (aucune ligne ajoutée). Lue par ohneLesejournal (c2-konzept-rechte-1222), que composent les gardes des autres
 //  lots : elles comparent le texte SANS eux à leur base. Chacun au plus UNE fois (les gardes relisent aussi chaque commit du lot, où une
 //  partie seulement est là) ; répété → l'aide lève ; un mot changé reste dans le texte → la garde tombe.
@@ -11,6 +11,8 @@ export const MA_TELEFON_APP = Object.freeze([
   ['import { netzWiederLesen, geraeteKopienNachlesen } from "../lib/netzWiederLesen.js"; ', ""],   // clé netz:wieder_lesen_1223, AUS
   ["const abNetz=netzWiederLesen(toutTick),abGeraet=geraeteKopienNachlesen(planifie);", ""],
   ["abNetz();abGeraet();", ""],
+  ['import AppInstallieren from "../modules/pwa/AppInstallieren.jsx"; ', ""],   // clé app:installieren_menue_1223, AUS
+  ["<AppInstallieren/></nav>", "</nav>"],
   ['{zeitraumZusatz(a)}{a.fileId?tt(" · 📎 AU"):""}', '{a.von?` · ${berlinDatum(a.von)}→${berlinDatum(a.bis||a.von)}`:""}{a.fileId?tt("· 📎 AU"):""}'],
   ['<WartetAufNetz schluessel="state:antraege" id={a.id}><span className={"st-chip "+a.status} data-anker="ma-antrag-status">{statusWort(a.status)}</span></WartetAufNetz>',
     '<span className={"st-chip "+a.status} data-anker="ma-antrag-status">{statusWort(a.status)}</span>'],
