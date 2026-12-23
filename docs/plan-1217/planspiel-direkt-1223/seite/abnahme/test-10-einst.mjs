@@ -119,10 +119,11 @@ const gut = await probe('test-10', process.argv[2], async (T) => {
   T.pruefe('Stufen des Netzes und die Uhr stehen mit Datum da', Sc.includes('Wie viel er selbst darf') && Sc.includes('letzter Durchgang') && Sc.includes('Zuletzt geändert') && Sc.includes('Geld läuft nicht von allein'));
   await T.zeig('#tafelR'); await T.bild('schalter-und-uhr');
   // E · Rechte
-  await T.tu('profil:el'); await T.tu('einstAlle:0', 500);
+  /* Ordnung vom 23.12., 14:53: Einstellen hängt am Recht, nicht mehr am Profil (test-35-rechte prüft alle Stufen). Hier: ohne das Recht */
+  await T.tu('profil:el'); await T.js(() => RECHTP.setze({ lesen: true, simulieren: true })); await T.tu('einstAlle:0', 500);
   const Re = await T.js(() => { const n = Object.keys(EINST.P.w).length; act('eStdAus'); return { t: document.getElementById('tafelR').innerText, w: Object.keys(EINST.P.w).length, n, std: EINST.st.mitStd, knopf: !!document.querySelector('[data-do="eStdAus"],[data-do="eStdAlle"]') }; });
-  T.pruefe('Einsatzleitung sieht die Werte, stellt aber nichts ein', Re.t.includes('Einstellen kann die Geschäftsführung oder der Administrator') && !Re.knopf && Re.w === 0 && Re.std === true);
-  await T.bild('rechte-einsatzleitung');
+  T.pruefe('Ohne das Recht sind die Werte zu lesen, gestellt wird nichts', Re.t.includes('Nur ansehen. Freigeben kann der Administrator.') && !Re.knopf && Re.w === 0 && Re.std === true);
+  await T.bild('rechte-einsatzleitung'); await T.js(() => RECHTP.setze({ simulieren: true, einstellen: true, tief: true }));
   await T.tu('profil:lo'); await T.tu('einstAlle:0', 500);
   T.pruefe('Lohn: nichts zu sehen außer dem Hinweis', await T.hat('#tafelR', 'Lohn stellst du im Lohnbereich ein') && !(await T.hat('#tafelR', 'mit dem Standard gefüllt')) && !(await T.hat('#tafelR', 'Betriebswerte')));
   // F · je Gebäude
@@ -162,9 +163,9 @@ const gut = await probe('test-10', process.argv[2], async (T) => {
     T.pruefe('Zurück auf den Standard der App', await T.js((k) => !BETR.mitApp() && BETR.bett().km === k, kmQ[2]));
     await T.tu('bApp', 300); await T.tu('eLeer', 400);
     T.pruefe('„Probe leeren“ stellt auch die Betriebswerte zurück', await T.js(() => !BETR.mitApp()));
-    await T.tu('profil:el'); await T.tu('einstAlle:6', 500);
+    await T.tu('profil:el'); await T.js(() => RECHTP.setze({ simulieren: true, einstellen: true })); await T.tu('einstAlle:6', 500);
     const B4 = await T.js(() => { act('bApp'); return { app: BETR.mitApp(), haken: !!document.querySelector('[data-do-check="bApp"]'), t: document.getElementById('tafelR').innerText }; });
-    T.pruefe('Einsatzleitung sieht die Betriebswerte, stellt die Probe aber nicht um', !B4.app && !B4.haken && B4.t.includes('Umstellen kann die Geschäftsführung oder der Administrator'));
+    T.pruefe('Einsatzleitung sieht die Betriebswerte, stellt die Probe aber nicht um', !B4.app && !B4.haken && B4.t.includes('Umstellen kann die Geschäftsführung oder der Administrator')); await T.js(() => RECHTP.setze({ simulieren: true, einstellen: true, tief: true }));
   }
   await T.tu('profil:gf'); await T.tu('einstAlle:unterkunft', 500);
   T.pruefe('Im Gebäude Unterkunft stehen seine Betriebswerte', B0.jeUk >= 20 && await T.hat('#tafelR', 'Betriebswerte · ' + B0.jeUk), B0.jeUk + ' zu Unterkunft');

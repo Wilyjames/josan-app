@@ -18,6 +18,7 @@ teile/a2-szene.js
 teile/a3-karte.js
 teile/a4-akteure.js
 teile/b0-teile.js
+rechte-planspiel.js
 teile/b1-kopf.js
 teile/b2-werte.js
 teile/b3-zeit.js
