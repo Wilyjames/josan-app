@@ -169,3 +169,4 @@ EN COURS · `reprise/c2-h97-tete-1223` @ **861c6f03573a8916efbdd8f2d40e9e8a7b593
 
 ## 15:55, C2-EINSTELLEN
 - **`c2/einstellen-1223` @ e07480bd478 (PRÊT, remplace 00d02704234)** : en plus, G13, 168 titres d'Abläufe en allemand simple. Aucune clé, aucune migration. Diff pour la page : `prets/C2-EINSTELLEN-g13-seite.diff`.
+- **MA-2, lot 3 : `c4/ma-nachweise-1223b` @ 4f59cabeaca (PRÊT À RELIRE)**, remplace ae3b92be617. INFO-STANDARD pour Zeiten, LN, Nachweise, PSA, Bautagebuch ; Verlust sans réseau ne dit plus « gemeldet ». 45 FAIT, 3 MANQUE. Aucune clé, aucune migration. Conflit attendu avec A2-TERRAIN dans `BautagebuchEintrag.jsx`.
