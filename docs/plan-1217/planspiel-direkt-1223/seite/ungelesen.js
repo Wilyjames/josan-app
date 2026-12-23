@@ -30,7 +30,7 @@ if ((REST.ng || []).length) {
 /* Die Zusätze (D3) können genauso fehlen (C2-NICHT-GELESEN, 23.12.2026). „kom“, „ged“, „betr“, „bew“ und „einst“ fragt jede Ansicht selbst ab; ohne „profil“ oder „kern“ bliebe die Seite schwarz. */
 /* „ich“ (wer.js) bleibt, wie die App es gelegt hat: Ohne „ich“ wären alle Profile wählbar. */
 if (!ZUSATZ.profil || !Array.isArray(ZUSATZ.profil.liste)) { ZUSATZ.profil = { ...ZUSATZ.profil, liste: 'gf el pm tl ln fp fg uk ma kr vw qm st ad mi sa lo'.split(' ').map(c => { const f = c === 'lo' ? null : REST.f.find(x => (x.p || []).includes(c)); return [c, f ? f.id : null]; }) }; UNGELESEN.add('profil').add('stück profil'); }
-if (!ZUSATZ.kern) { ZUSATZ.kern = { ohne: 1, heute: '', jetzt: null, wk: '', welt: { engagements: [], personal: { ressourcen: [], zuteilungen: [] }, fahrzeug: { fahrzeuge: [] }, betten: { unterkuenfte: [] }, material: {} }, p: [], f: [], eo: {}, km: [], tarif: {}, faelle: {}, nichtGelesen: ['Wochenplan'] }; UNGELESEN.add('kern'); }
+if (!ZUSATZ.kern || ZUSATZ.kern.ohne) { ZUSATZ.kern = { heute: '', jetzt: null, ...ZUSATZ.kern, ohne: 1, wk: '', welt: { engagements: [], personal: { ressourcen: [], zuteilungen: [] }, fahrzeug: { fahrzeuge: [] }, betten: { unterkuenfte: [] }, material: {} }, p: [], f: [], eo: {}, km: [], tarif: {}, faelle: {}, nichtGelesen: ['Wochenplan'] }; UNGELESEN.add('kern'); }
 for (const k of ['kom', 'ged', 'betr', 'bew', 'einst']) if (!ZUSATZ[k]) UNGELESEN.add(k);
 /* Dasselbe für die Stücke von D3. Nur D1, D2 und der Rechenkern sind nötig ; fehlt eines der anderen, bleibt die Seite offen und sagt es an seiner Stelle.
    UNGELESEN.has('stück bew'): nicht gelesen. Das ist etwas anderes als gelesen und leer. */

@@ -40,3 +40,7 @@ Le code : `src/modules/planspielFassung/direkt/nichtGelesen.js` (branche `c2/dir
 | Z_bew, Z_einst, Z_profil, Z_zeit | Führung an der nächsten Schicht · Regler · Startfall des Profils · Zeitachse | ihr Ort |
 
 Une livraison qui n'est pas dans la liste (`SAGT`) ne se montre pas elle-même : ce qui en dépend parle. Un nom manque ? Une ligne dans `SAGT`.
+
+**Dans la page** (`seite/ungelesen.js`) : une partie nommée dans `D2.ng`, ou absente de D3, reçoit une forme vide et entre dans `UNGELESEN` ; chaque bloc qui la montre demande `UNGELESEN` avant d'écrire un nombre. Une lecture cassée qui ne nomme rien échoue, et la dernière bonne page reste. Sans le monde du Rechenkern, la page s'ouvre avec l'heure de la lecture et ne calcule aucune Probe.
+**Message de l'hôte** : `nichtGelesen: [{ was, grund, stand }]`. Une simple phrase est jetée par la page.
+**Épreuves** : `node abnahme/ausfall.mjs <seite> <muster> 1440|390` (page seule) et `node abnahme/ausfall-direkt.mjs <oeff> <muster>` (page dans l'app).
