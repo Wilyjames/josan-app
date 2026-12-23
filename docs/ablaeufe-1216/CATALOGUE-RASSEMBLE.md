@@ -9,11 +9,11 @@ Dissections rassemblées : **D1, D2, D3, D4, D5, D6**. Pas encore livrées : auc
 |  | nombre |
 |---|---|
 | gestes des dissections (ids uniques) | 1803 |
-| Schritte du catalogue (un geste = un Schritt) | 1379 |
+| Schritte du catalogue (un geste = un Schritt) | 1377 |
 | … dont tirés d'une dissection | 1331 |
-| … dont tirés du scan | 48 |
+| … dont tirés du scan | 46 |
 | Schritte de paie (titre seul, gris) | 16 |
-| Abläufe (un profil chacun) | 536 |
+| Abläufe (un profil chacun) | 535 |
 | gestes du système (pas un Schritt) | 196 |
 | gestes sans écran de l'app (pas un Schritt) | 259 |
 | préférences d'appareil (techniques, pas un Schritt) | 1 |
@@ -38,7 +38,7 @@ Dissections rassemblées : **D1, D2, D3, D4, D5, D6**. Pas encore livrées : auc
 | unterkunft | 49 | 10 |
 | fahrgemeinschaft | 22 | 6 |
 | qm | 31 | 13 |
-| mitarbeiter | 248 | 100 |
+| mitarbeiter | 246 | 99 |
 | jedes | 7 | 7 |
 
 ## Par source
@@ -51,13 +51,13 @@ Dissections rassemblées : **D1, D2, D3, D4, D5, D6**. Pas encore livrées : auc
 | D4 | 378 |
 | D5 | 57 |
 | D6 | 1 |
-| scanner | 48 |
+| scanner | 46 |
 
 ## Écarts scanner ↔ dissections (tranchés)
 
 Le scan voit 458 gestes. **374** sont repris par une dissection (une ligne de leur fonction est citée).
 
-### Du scan, classés techniques ou lectures par une dissection : 36 — TRANCHÉ : hors catalogue (la dissection a lu le code et dit pourquoi)
+### Du scan, classés techniques ou lectures par une dissection : 38 — TRANCHÉ : hors catalogue (la dissection a lu le code et dit pourquoi)
 
 | geste du scan | fonction | dissection | raison de la dissection |
 |---|---|---|---|
@@ -86,6 +86,8 @@ Le scan voit 458 gestes. **374** sont repris par une dissection (une ligne de le
 | `src/modules/notifications/repository.js:899` | schreiben | D4 |  |
 | `src/modules/notifications/repository.js:977` | schreiben | D4 |  |
 | `src/modules/notifications/repository.js:1038` | schreiben | D4 |  |
+| `src/modules/notifications/repository.js:2525` | senden | D4 |  |
+| `src/modules/notifications/repository.js:2526` | zurueckziehen | D4 |  |
 | `src/modules/projekte/repository.js:381` | aendern | D2 | aendern(id, patch) : porte partagée de state:projekte (patch fonction de l'état relu, refus des prix/Soll < 0, rien si identique, Verlauf projekt_geaendert l.400). Les gestes sont chez les appelants … |
 | `src/modules/projektierung/repository.js:311` | speichern | D2 | Porte speichern partagée (sSet dossier puis index, logEreignis Verlauf projektierung) ; le geste est chez l'appelant projektierung.dossierSpeichern (lot projektierung2, ProjektierungBereich.jsx:290).… |
 | `src/modules/projektierung/repository.js:367` | loeschen | D2 | Porte loeschen partagée (dossier vidé puis index) ; geste chez l'appelant projektierung.dossierLoeschen (lot projektierung2, ProjektierungBereich.jsx:716). |
@@ -98,7 +100,7 @@ Le scan voit 458 gestes. **374** sont repris par une dissection (une ligne de le
 | `src/modules/tagesbericht/repository.js:359` | meinZwillingProfilLesen | D2 | zwilling_mein_zwilling_spiegeln (supabase/migrations/20261213731000_q2_mein_zwilling_profil.sql:267) : miroir des faits (zwilling_fakten) juste avant la lecture de Mein Zwilling — projection techniqu… |
 | `src/modules/tagesbericht/repository.js:369` | auftragUebernehmen | D2 | Porte partagée des Aufträge (tagesbericht_auftrag_anlegen / _uebernehmen) : les gestes sont chez les appelants du lot tagesbericht1 — tagesbericht.auftragSenden (auftragDienst.js:64-65), tagesbericht… |
 
-### Du scan, dans le périmètre d'une dissection livrée mais absents d'elle : 11 — TRANCHÉ : gardés tels que le scan les donne (quelle « scanner »), rien ne se perd
+### Du scan, dans le périmètre d'une dissection livrée mais absents d'elle : 9 — TRANCHÉ : gardés tels que le scan les donne (quelle « scanner »), rien ne se perd
 
 | geste du scan | fonction | écran | profil (scan) | dissection |
 |---|---|---|---|---|
@@ -108,8 +110,6 @@ Le scan voit 458 gestes. **374** sont repris par une dissection (une ligne de le
 | `src/lib/ketten/repository.js:835` | starten | `src/modules/ketten/components/ErsatzKetteHost.jsx:258` | einsatzleiter | D5 |
 | `src/lib/ketten/repository.js:968` | schrittWiederholen | `src/modules/ketten/components/ErsatzKetteHost.jsx:248` | einsatzleiter | D5 |
 | `src/lib/ketten/repository.js:1087` | abbrechen | `src/modules/ketten/components/ErsatzKetteHost.jsx:245` | einsatzleiter | D5 |
-| `src/modules/notifications/repository.js:2525` | senden | `src/modules/dispoteam/komm/MaFaden.jsx:77` | mitarbeiter | D4 |
-| `src/modules/notifications/repository.js:2526` | zurueckziehen | `src/modules/abwesenheit/components/MaAntragZurueckziehen.jsx:56` | mitarbeiter | D4 |
 | `src/modules/projekte/vertragsdaten.js:91` | vertragsdatenSpeichern | `src/modules/projekte/components/ProjektAuftrag.jsx:34` | projektmanager | D2 |
 | `src/modules/tagesbericht/netzVorschlaege.js:437` | verlauf | `src/modules/tagesbericht/components/AutopilotTeile1215.jsx:19` | jedes | D2 |
 | `src/modules/zwillingRegler/verhalten/vorhersageRepository.js:36` | festhalten | `src/modules/zwillingRegler/verhalten/DiagnoseZwilling.jsx:32` | master | D5 |

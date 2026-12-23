@@ -4,9 +4,11 @@ import { bisText, deTag, isoTag, tagWort, tagePlus } from "./zeit.js";
 import { wortVon } from "./worte.js";
 const L = (x) => (Array.isArray(x) ? x : []), s = (x) => String(x ?? "").trim();
 const ziel = (reiter) => ({ view: "ma", anker: null, reiter, pfad: `/ma/${reiter}` });
+/** 23.12 (ordre du Chef : sans Sperre activée, aucun papier ne bloque) ; seul le Führerschein échu interdit de conduire. */
+const OHNE = "Schick den neuen Nachweis. Ohne ihn kann dich das Büro für Schichten sperren.", FAHREN = "Ohne gültigen Führerschein darfst du nicht fahren.";
 // les mots de la liste du bureau parlent de « einer Person » : ici on parle à elle
 const DU = {
-  pflicht_vor_einsatz: ["Dir fehlt ein Pflicht-Nachweis", "Ohne ihn darfst du die Schicht nicht beginnen."], nachweis_laeuft_ab: ["Dein Nachweis läuft bald ab", "Danach darfst du nicht arbeiten."],
+  pflicht_vor_einsatz: ["Dir fehlt ein Pflicht-Nachweis", OHNE], nachweis_laeuft_ab: ["Dein Nachweis läuft bald ab", OHNE],
   einweisung_fehlt: ["Deine Einweisung ist nicht unterschrieben", "Unterschreibe sie vor der Schicht."], schicht_unbestaetigt: ["Deine Zusage fehlt", "Das Büro weiß nicht, ob du kommst."],
   material_nicht_bereit: ["Dein Material ist nicht bereit", "Du fährst ohne dieses Material los."], ma_nicht_planbar: ["Dir fehlt ein gültiger Nachweis", "Du kannst nicht eingeplant werden."],
 };
@@ -26,7 +28,7 @@ export function mitarbeiterListe({ personId, ma, heute, vorneVon }) {
   }
   for (const n of monat && monat.nachweise ? L(monat.nachweise.liste) : []) {
     const st = n.stueck || {}, t = isoTag(st.gueltigBis), ab = s(st.stand) === "abgelaufen" || (!!t && t < heute), name = s(st.label || st.name || st.art) || "Dein Nachweis";
-    alles.push(neu({ id: `nachweis:${wer}:${s(st.id) || name}`, regel: "nachweis_laeuft_ab", was: ab ? `${name}: abgelaufen` : t ? `${name}: läuft ab` : `${name}: Gültigkeit unbekannt`, wann: t ? `gültig bis ${deTag(t)}` : null, folge: "Ohne gültigen Nachweis darfst du nicht arbeiten.", bis: bisText(t, heute), dringend: ab, geste: "Neuen Nachweis schicken", ziel: ziel("profil"), tag: t, schwere: ab ? "rot" : "orange" }));
+    alles.push(neu({ id: `nachweis:${wer}:${s(st.id) || name}`, regel: "nachweis_laeuft_ab", was: ab ? `${name}: abgelaufen` : t ? `${name}: läuft ab` : `${name}: Gültigkeit unbekannt`, wann: t ? `gültig bis ${deTag(t)}` : null, folge: /f(ü|ue)hrerschein/i.test(name) ? FAHREN : OHNE, bis: bisText(t, heute), dringend: ab, geste: "Neuen Nachweis schicken", ziel: ziel("profil"), tag: t, schwere: ab ? "rot" : "orange" }));
   }
   const rang = (e) => (bald(e.tag) && e.regel !== "nachweis_laeuft_ab" ? 2 : 0) + (e.schwere === "rot" ? 1 : 0);
   alles.forEach((e) => { e.rang = rang(e); }); alles.sort((a, b) => b.rang - a.rang || s(a.tag || "9").localeCompare(s(b.tag || "9")) || a.id.localeCompare(b.id));
