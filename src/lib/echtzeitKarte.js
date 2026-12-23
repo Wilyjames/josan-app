@@ -376,6 +376,7 @@ export const ECHTZEIT_OHNE_LESER = [
   "plan:senden_hinweis",
   "plan:treffpunkt_nur_uk_kraft",
   "plan:unterkunft_fehlt",
+  "plan:week",
   "plan:wochenplan_ohne_griff",
   "state:dokumentkatalog",
   "state:fileindex",

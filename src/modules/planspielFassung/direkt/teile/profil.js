@@ -1,6 +1,7 @@
 // PROFILE (et PROFIL15, sa liste) : ce que la page montre de chacun des 17 profils (script d'origine : f/profil.js, fichier profile.json).
 // Écarts voulus : la semaine vient de K.kw et le maillon le plus serré de STUNDE.engpass (c'étaient des constantes) ; les deux chiffres de l'Unterkunft étaient écrits
 // à la main, ils sont lus ; « 1 Fall » au singulier ; un pas d'Ablauf compte pour un cas (le script ajoutait le nombre de pas de l'Ablauf) ; un chiffre dont la source n'est pas lue dit « nicht gelesen », jamais 0.
+import { innenLeser } from '../hilfe/innenLauf.js'
 import { wochenTag } from '../profile/woche.js'
 const L = (x) => (Array.isArray(x) ? x : [])
 const NG = 'nicht gelesen'
@@ -44,6 +45,9 @@ export function funktionenSatz(l) {
   return l.every((x) => x.heute === 'Heute kein Arbeitstag') ? `Heute ist kein Arbeitstag. ${zwei}` : `${l.filter((x) => x.heute === 'Träger ist da').length} von ${l.length} Funktionen haben heute einen Träger. ${zwei}`
 }
 
+/** Die Stunde misst „Montag bis jetzt“, die Karte die ganze Woche: Der Name sagt es, sonst stehen zwei Zahlen unter einem Wort. */
+export const gliedName = (label, fenster, montag) => (fenster && fenster.montag === montag && fenster.vorschau !== true ? `${label} bis jetzt` : label)
+
 export const teil = {
   name: 'profil', braucht: ['I', 'Q', 'IQ', 'BAU', 'FILES', 'PM', 'PROFILKONTEN', 'STUNDE'], gern: ['MOTM', 'NAMEN'], liefert: ['PROFIL15', 'PROFILE'],
   tabellen: ['unterkunft_entscheidungen'],
@@ -53,7 +57,7 @@ export const teil = {
     const ukWoche = await K.alle('unterkunft_entscheidungen', 'id,von,bis,wahl,zurueckgenommen', (q) => q.lte('von', SO).gte('bis', K.montag).order('id')).then((l) => l.filter((x) => !x.zurueckgenommen && x.wahl === 'unterkunft').length, () => null)
     const objAus = objektFinder(BAU, WK), GES = new Set(ZU.GESCHUETZT), fenster = (z) => RK.ANSICHT_LABEL[z] || null
     // la maison de Sakra se lit par son adresse de personne (prof.sakra), pas par un domaine
-    const sakra = await K.I.innenLesen('prof.sakra', { profil: K.profil, heute: K.heute, q: K.Q, quellen: K.IQ }).then((r) => (r && r.modell && r.modell.modell1222) || null, () => null)
+    const sakra = await (await innenLeser(K))('prof.sakra').then((r) => (r && r.modell && r.modell.modell1222) || null, () => null)
     const gelesen = D.PROFILE.some((p) => FILES[p].faelle), objekte = (d) => { const m = BAU[d] && BAU[d].m; return m ? L(m.objekte) : null }, zahlVon = (l, f = () => true) => (l ? l.filter(f).length : null)
     // le total d'une règle est porté par son cas « gesamt », chez n'importe quel profil qui le reçoit
     const ANZ = (r) => { for (const p of D.PROFILE) { const f = L(FILES[p].faelle).find((x) => x.regel === r && /gesamt/.test(x.id)); if (f) return f.anzahl } return null }
@@ -78,7 +82,7 @@ export const teil = {
       return { gesamt: l.length, stand: 'gelesen', jeArt: Object.values(je).sort((a, b) => b.zahl - a.zahl), top, regel: 'Reihung der App (Abfahrt, Wirkung, Verzug, Schwere); hier je Art höchstens 2', lohn: lohn.length ? { zahl: lohn.length, text: 'Lohn bleibt geschlossen: nur die Anzahl.' } : null }
     }
     const mess = (h) => {
-      if (h.art === 'glied') { const q = STUNDE.glieder[h.nr - 1].messung || {}, leer = q.nichtGelesen || q.ist == null; return { name: h.label, id: 'g' + h.nr, wert: q.nichtGelesen ? null : q.ist, text: leer ? NG : D.stdText(q.ist), soll: q.soll == null ? null : D.stdText(q.soll), abweichung: q.abstandStunden > 0 ? D.stdText(q.abstandStunden) + ' fehlen' : null, warum: q.nichtGelesen || null, quelle: q.istQuelle || null } }
+      if (h.art === 'glied') { const q = STUNDE.glieder[h.nr - 1].messung || {}, leer = q.nichtGelesen || q.ist == null; return { name: gliedName(h.label, STUNDE.fenster, K.montag), id: 'g' + h.nr, wert: q.nichtGelesen ? null : q.ist, text: leer ? NG : D.stdText(q.ist), soll: q.soll == null ? null : D.stdText(q.soll), abweichung: q.abstandStunden > 0 ? D.stdText(q.abstandStunden) + ' fehlen' : null, warum: q.nichtGelesen || null, quelle: q.istQuelle || null } }
       const b0 = STUNDE.bedingungen.find((x) => x.key === h.key) || {}, q = b0.messung || {}, leer = q.nichtGelesen || q.ist == null, ei = q.einheit && q.einheit !== 'h' ? q.einheit : null
       return { name: h.label, id: 'bed.' + h.key, wert: leer ? null : q.ist, text: leer ? NG : ei ? `${D.zahlText(q.ist)} ${q.ist === 1 && ei === 'Fälle' ? 'Fall' : ei}` : D.stdText(q.ist), soll: null, abweichung: null, warum: q.nichtGelesen || null, quelle: q.istQuelle || null, faelle: b0.faelle ?? null }
     }
@@ -93,7 +97,7 @@ export const teil = {
         case 'lnb': return [N('LN fehlt', ANZ('ln_fehlt'), 'Schichten', 'Leistungsnachweise', { id: 'g5' }), N('LN-Rücklauf zu prüfen', reg('ln_ruecklauf_zu_pruefen'), 'LN', 'Leistungsnachweise')]
         case 'qm': return [N('Mitarbeiter nicht planbar', ANZ('ma_nicht_planbar'), 'Mitarbeiter', 'Nachweise'), bed('einweisung', 'Eingewiesen')]
         case 'unterkunft': return [N(`Unterkunft gebraucht, ${KW}`, ukWoche, 'Entscheidungen', 'Unterkunft'), N('Noch offen in der Unterkunft', zahlVon(objekte('unterkunft'), (o) => o.zustand !== 'ok'), 'Sachen', 'Unterkunft')]
-        case 'fahrgemeinschaft': return [N('Schichten ohne eingetragene Fahrt', zahlVon(objekte('fahrgemeinschaft')), 'Schichten', 'Fahrgemeinschaft'), bed('fahrt', 'Fahrt')]
+        case 'fahrgemeinschaft': return [N('Schichten ohne eingetragene Fahrt', zahlVon(objekte('fahrgemeinschaft'), (o) => /^ohnefahrt:/.test(o.id)), 'Schichten', 'Fahrgemeinschaft'), bed('fahrt', 'Fahrt')]
         case 'kraftstoff': return [N('Tankbeleg fehlt', ANZ('beleg_fehlt'), 'Belege', 'Kraftstoff'), N('Anfrage offen', ANZ('kraftstoff_offen'), 'Anfragen', 'Kraftstoff')]
         case 'verwaltung': return [N('Rechnung zur Woche fehlt', reg('rechnung_fehlt'), 'Wochen', 'Rechnungen'), ...haelt]
         case 'statistiker': return [N('Stunden ohne LV-Position', reg('stunden_ohne_lv'), 'Fälle', 'Projekte'), ...haelt]

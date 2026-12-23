@@ -2,6 +2,7 @@
 //   RKAT, RQ : le catalogue et ses lectures · PULT : les Abläufe, l'horloge, les Aufträge · app_config : les clés de l'app.
 // Une part pas lue vaut null, et `nichtGelesen` dit laquelle ; jamais zéro à sa place.
 import { berlin } from '../kontext.js'
+import { LEITUNG } from '../rechte.js'
 import { klar } from '../einst/klar.js'
 import { STELL_ZAHLEN } from '../einst/stellZahlen.gen.js'
 import { HERKUNFT, GRUPPEN, ARTEN, STUFEN, PROFIL_HAUS, BEDINGUNG_HAUS, GLIED_HAUS, DOMAENE_HAUS, MODUL_HAUS, BEREICH_HAUS, BEREICH_NAME, KATALOG_HAUS, FAMILIEN, FAMILIE_REGELN } from '../einst/tabellen.js'
@@ -76,8 +77,10 @@ function schluesselBauen(rf) {
 }
 
 export const teil = {
-  name: 'einst', braucht: ['RKAT', 'RQ', 'PULT'], liefert: ['Z_einst'], tabellen: ['app_config'],
+  name: 'einst', braucht: ['RKAT', 'RQ'], gern: ['PULT'], liefert: ['Z_einst'], tabellen: ['app_config'],
   async rechne(K) {
+    // le Steuerpult est à la direction : aux autres profils, « Alle Einstellungen » reste fermé (null), et la ville s'ouvre quand même (l'hôte attend ce bloc) ; leurs réglages restent dans leurs maisons (D2)
+    if (!K.werte.has('PULT')) { if (LEITUNG.includes(K.profil)) throw new Error('Das Steuerpult der Abläufe ist nicht gelesen'); return { Z_einst: null } }
     const G = await import('../../../planspiel1215/host/plan1222/regler/index.js'), P = K.PULT, regler = K.RKAT.regler, nichtGelesen = [...(K.RKAT.nichtGelesen || []), ...(P.nichtGelesen || [])]
     let rf; try { rf = ((await K.alle('app_config', 'key,value', (q) => q.eq('key', 'read_from')))[0] || {}).value || null } catch { rf = null }
     if (!rf) nichtGelesen.push({ quelle: 'schluessel', text: 'Schalter der App: nicht gelesen' })

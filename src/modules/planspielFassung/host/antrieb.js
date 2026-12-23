@@ -3,10 +3,13 @@
 //  seulement les Teile touchés, relecture de ce qui a échoué, nouveau jour = tout. Ici, ce qui sort d'un passage :
 //   · tout d'un coup, à sa fin : la page ne mélange jamais un bloc neuf avec un bloc d'avant ;
 //   · la dernière bonne valeur de ce qui n'est plus lu reste, nommée et AVEC son heure (sagen.js) ;
-//   · une exception : une passation (Teil « dran ») part dès qu'elle est lue.
+//   · deux exceptions : une passation (Teil « dran ») et le chemin d'un changement (Teil « wege ») partent dès qu'ils sont lus ;
+//   · une lecture qui ne donne plus que la copie de l'appareil (direkt/frisch.js) est dite TOUT DE SUITE, sans attendre la fin : un passage dans un serveur
+//     tombé dure une demi-minute. `weg` : assez de clés différentes sont tombées pour dire que c'est le serveur, pas une seule donnée ;
 // ============================================================
 import { dauerlaufNeu } from '../direkt/dauerlauf.js'
-import { lesungFuerAutopilot } from '../direkt/autopilotLesung.js'
+import { autopilotLesungNeu, AUTOPILOT_BRAUCHT } from '../direkt/autopilotLesung.js'
+import { spaeter } from '../direkt/ressourcen.js'
 import { sagen } from './sagen.js'
 import { ALLES } from './horchen.js'
 
@@ -14,36 +17,55 @@ import { ALLES } from './horchen.js'
  * @param o.teile      () => Promise<{ teile, fehler }>      (lauf.js alleTeile)
  * @param o.kontext    (alt) => K                             (kontext.js, avec le client et le profil)
  * @param o.gib        ({ gelesen, werte, nichtGelesen, lesung }) => void      à la fin de chaque passage
+ * @param o.gibAusfall ({ nichtGelesen, weg }) => void         pendant un passage, à chaque Teil qui n'a eu que la copie
  * @param o.gibDran    ({ dran, faelle }) => void
+ * @param o.gibWege   (wege) => void
+ * @param o.leseFehler { liste, auf }                         (lib/leseFehler.js)
  * @param o.arbeitet   (bool) => void
+ * @param o.fortschritt (fertig, von) => void                 pendant le premier passage
  */
-export function antriebNeu({ teile, kontext, gib, gibDran = () => {}, arbeitet = () => {}, ...dauer }) {
-  let lebt = true, D = null, holt = null, T = [], jetzt = null, stand = null
+/** Tant de clés différentes tombées dans un passage : le serveur ne répond plus. */
+export const WEG_AB = 5
+export function antriebNeu({ teile, kontext, gib, gibAusfall = () => {}, gibDran = () => {}, gibWege = () => {}, leseFehler = { liste: () => [] }, arbeitet = () => {}, fortschritt = () => {}, ...dauer }) {
+  let lebt = true, D = null, holt = null, T = [], jetzt = null, stand = null, gesagt = '', lesung = null, langsam = false, namen = new Set(), kopie = new Set()
   const gut = new Map(), zustand = new Map(), wann = new Map()   // gut : nom → dernière bonne valeur ; zustand : Teil → dernier état ; wann : Teil → dernière vraie lecture
   const ruf = (f, x) => { try { f(x) } catch (e) { console.error(e) } }
+  // la durée de chaque Teil, dans les mesures du navigateur (Performance › « psf: ») : aucune donnée, seulement un nom et des ms
+  const messen = (e) => { if (e.ms > 0) try { const n = performance.now(); performance.measure('psf:' + e.name, { start: Math.max(0, n - e.ms), end: n, detail: { stau: e.stau || 0 } }) } catch { /* ancien navigateur */ } }
+  const weg = () => kopie.has('*') || kopie.size >= WEG_AB, nennen = () => sagen([...zustand.values()], T, wann, gut.get('RECHTE') || null, gut.get('QSTAND') || [])
   const melde = (e, t) => {
+    messen(e)
     if (!lebt || e.zustand === 'abgebrochen' || (e.zustand === 'behalten' && zustand.has(e.name))) return
-    zustand.set(e.name, e); if (e.zustand === 'fehler') console.warn(`[planspiel-fassung] Teil ${e.name}: ${String(e.grund || '').slice(0, 300)}`)   // la page dit « nicht gelesen » ; la cause exacte reste dans la console
+    for (const k of e.kopie || []) kopie.add(k)
+    zustand.set(e.name, e); if (e.kopie) ruf(gibAusfall, { nichtGelesen: nennen(), weg: weg() }); if (!stand) fortschritt(zustand.size, T.length)
+    if (e.zustand === 'fehler') console.warn(`[planspiel-fassung] Teil ${e.name}: ${String(e.grund || '').slice(0, 300)}`)   // la page dit « nicht gelesen » ; la cause exacte reste dans la console
     if (e.zustand !== 'fertig') return
     wann.set(e.name, jetzt.jetzt); for (const w of t.liefert) gut.set(w, jetzt.werte.get(w))
     if (t.liefert.includes('DRAN')) ruf(gibDran, { dran: gut.get('DRAN'), faelle: gut.get('FAELLE') || null })
+    if (t.liefert.includes('WEGE')) ruf(gibWege, gut.get('WEGE'))   // buehne.js ne montre que les vrais changements
   }
   const fertig = (s) => {
     if (!lebt) return
-    const ng = sagen([...zustand.values()], T, wann, gut.get('RECHTE') || null); if (s.gescheitert) ng.unshift({ was: 'Neue Daten' })
+    const ng = nennen(); if (s.gescheitert) ng.unshift({ was: 'Neue Daten' })
+    const L = lesung ? lesung(s.K || null) : null
+    for (const w of (L && L.fehlt) || []) if (!Object.values(AUTOPILOT_BRAUCHT).includes(w) && !ng.some((x) => x.was === w)) ng.push({ was: w, grund: 'keine Antwort vom Server' })
+    // pour qui cherche la cause (console) : chaque racine une fois, tant qu'elle ne change pas
+    const w = [...zustand.values()].filter((e) => e.zustand === 'fehler' || e.zustand === 'gesperrt').map((e) => `${e.name}: ${e.grund}`).join(' | '); if (w !== gesagt) { gesagt = w; if (w) console.warn('[planspiel-fassung] nicht gelesen: ' + w) }
     // un passage qui n'a rien lu n'a pas d'heure à lui : celle d'avant reste
-    stand = { gelesen: s.gescheitert ? (stand ? stand.gelesen : null) : s.gelesen, werte: gut, nichtGelesen: ng, lesung: lesungFuerAutopilot(s.K || null, T) }
+    stand = { gelesen: s.gescheitert ? (stand ? stand.gelesen : null) : s.gelesen, werte: gut, nichtGelesen: ng, weg: weg() || !!s.gescheitert, lesung: L }
     ruf(gib, stand); arbeitet(false)
+    if (langsam && namen.size) { const n = spaeter([...namen]); namen = new Set(); if (n.length) D.geaendert(n) }   // les Teile lents suivent, une fois
   }
   const da = () => (holt = holt || (async () => {
     const a = await teile(); T = a.teile; for (const f of a.fehler || []) console.error('[planspiel-fassung] ' + f)
-    if (lebt) D = dauerlaufNeu({ ruheMs: 0, ...dauer, teile: T, melde, fertig, kontext: async (alt) => { arbeitet(true); jetzt = await kontext(alt); return jetzt } })
+    lesung = autopilotLesungNeu(T, leseFehler); langsam = T.some((t) => t.tabellen.some((x) => x.startsWith('spaeter:')))
+    if (lebt) D = dauerlaufNeu({ ruheMs: 0, ...dauer, teile: T, melde, fertig, kontext: async (alt) => { kopie = new Set(); arbeitet(true); jetzt = await kontext(alt); return jetzt } })
   })().catch((e) => { holt = null; throw e }))
   return {
     /** Tout relire (défaut), ou seulement ce que ces tables touchent. */
     async wecken(tabellen = new Set([ALLES])) {
       try { await da() } catch (e) { console.error(e); if (lebt) fertig({ gescheitert: true }); return }
-      if (!lebt) return; if (tabellen.has(ALLES)) await D.start(); else D.geaendert(tabellen)
+      if (!lebt) return; if (tabellen.has(ALLES)) await D.start(); else { for (const t of tabellen) namen.add(t); D.geaendert(tabellen) }
     },
     tabellen: async () => { await da(); return [...new Set(T.flatMap((t) => t.tabellen))] },
     /** Le dernier passage, pour une page qui vient de démarrer. null : aucun encore. */

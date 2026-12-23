@@ -16,6 +16,11 @@ const med = (l) => { const s = [...l].sort((a, b) => a - b); if (!s.length) retu
 const r1 = (v) => (v == null ? null : Math.round(v * 10) / 10), num = (v) => (v == null ? null : +v)
 const plus = (t, n) => { const d = new Date(t + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10) }
 const klein = (l, f) => l.reduce((m, x) => { const v = f(x); return m == null || v < m ? v : m }, null)
+// Une date vide ou mal formée ne doit ni arrêter tout (« Invalid time value »), ni devenir le 01.01.1970 (new Date(null)) : SA ligne est « nicht gelesen », le reste vit.
+const tagOk = (s) => { if (typeof s !== 'string' || !/^\d{4}-\d\d-\d\d$/.test(s)) return false; const d = new Date(s + 'T12:00:00Z'); return !Number.isNaN(+d) && d.toISOString().slice(0, 10) === s }
+const zeitOk = (s) => typeof s === 'string' && /^\d{4}-\d\d-\d\dT/.test(s) && !Number.isNaN(Date.parse(s))
+const leerOder = (ok) => (s) => s == null || ok(s)
+const ohneDatum = (n) => `${NICHT_GELESEN}: ${n} ${n === 1 ? 'Zeile' : 'Zeilen'} mit leerem oder ungültigem Datum`
 export const NICHT_SICHTBAR = 'für dein Profil nicht sichtbar', NICHT_GELESEN = 'nicht gelesen'
 
 const REGEL = { rechnung_fehlt: 'Rechnung zur Woche fehlt', frist_droht: 'Frist droht', ln_fehlt: 'Leistungsnachweis fehlt', kette_schritt_wartet: 'Ein Schritt wartet', planaenderung: 'Plan geändert', ln_ruecklauf_zu_pruefen: 'Rücklauf zu prüfen',
@@ -98,9 +103,14 @@ export const teil = {
   async rechne(K) {
     const nichtGelesen = {}, still = (was, p) => p.catch((e) => { nichtGelesen[was] = NICHT_GELESEN + ': ' + String((e && e.message) || e).slice(0, 120); return null })
     const lesen = async () => { const { data, error } = await K.sb.rpc('planspiel_kom_lesen'); if (error || !data) throw new Error('planspiel_kom_lesen: ' + ((error && (error.message || error.code)) || NICHT_GELESEN)); return data }
-    const [r, n3, dat] = await Promise.all([lesen(),
+    const gute = (was, l, ok) => { const g = l.filter(ok); if (g.length < l.length) nichtGelesen[was] = ohneDatum(l.length - g.length); return g }
+    const [roh, n3roh, dat] = await Promise.all([lesen(),
       still('n3', K.alle(   /* `ordnung` : cette table n'a pas de colonne « id », la règle par défaut des pages */ 'n3_prognose_ist', 'iso_jahr,kw,art,genommen_am,montag,werte', (q) => q.order('montag').order('art').order('genommen_am'), { ordnung: 'genommen_am' })),
       datiertAn() ? still('dat', datiertLesen(K.sb).then(datiertAuswerten)) : null])
+    const r = { ...roh, kette: gute('kette', roh.kette, ([m, , , am]) => tagOk(m) && zeitOk(am)), korr: gute('korr', roh.korr, ([m, , , , am]) => tagOk(m) && zeitOk(am)), fest: gute('fest', roh.fest, ([m, , , am]) => tagOk(m) && zeitOk(am)),
+      fakten: roh.fakten && gute('warn', roh.fakten, ([, , , , frist, erste, zu, n, klingel]) => zeitOk(erste) && leerOder(tagOk)(frist) && leerOder(zeitOk)(zu) && (n ? zeitOk(klingel) : true)) }
+    const n3 = n3roh && gute('n3', n3roh, (z) => tagOk(z.montag) && tagOk(z.genommen_am)), M = roh.meldungen && roh.meldungen.alle
+    if (M && M.n && !(zeitOk(M.von) && zeitOk(M.bis))) { nichtGelesen.meld = NICHT_GELESEN + ': Zeitraum der Mitteilungen'; r.meldungen = { ...roh.meldungen, alle: { ...M, von: zeitOk(M.von) ? M.von : null, bis: zeitOk(M.bis) ? M.bis : null } } }
     if (!r.leitung) nichtGelesen.warn = nichtGelesen.meld = NICHT_SICHTBAR
     return { Z_kom: {
       stand: K.heute + 'T' + K.uhr, heute: K.heute, montagHeute: K.montag, ...ketteBauen(r, K.montag), n3: n3 && aufnahmenBauen(n3, K.heute),

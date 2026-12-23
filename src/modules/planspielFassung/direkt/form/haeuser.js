@@ -3,6 +3,7 @@
 import { s, zc } from './worte.js'
 import { ding, linkId } from './ding.js'
 import { HAUS_LISTE } from './hausListe.js'
+import { mitRecht, trennen } from '../rechteHaus.js'
 import { baustellenSetzen, personenSetzen } from './plaetze.js'
 const L = (x) => (Array.isArray(x) ? x : [])
 const NICHT = 'Nicht gelesen.', ZU = 'Für dein Profil nicht sichtbar.'
@@ -12,20 +13,24 @@ const FENSTER = { Fzliste: 'Fahrzeuge', Fzzuord: 'Fahrzeug zuordnen', Fzprotokol
 const BEDINGUNGEN = ['person', 'einweisung', 'fahrzeug', 'fahrt', 'unterkunft', 'material', 'kraftstoff', 'system']
 const RZ = { blockiert: 0, offen: 1, ok: 2, ohne: 3 }, rang = (o) => (RZ[o.zustand] ?? 2) + (o.frist ? 0 : 0.5)
 const txt = (a) => (a == null ? '' : typeof a === 'string' ? s(a) : s(a.text || a.satz || a.kurz || ''))
+/** Was blockiert ist, aber in keinem Raum liegt (eine Person, eine Baustelle hinter einer Schicht), wird genannt statt verschwiegen. */
+const ohneRaum = (m) => {
+  const da = new Set(L(m.achse.stufen).map((q) => q.id)), l = L(m.objekte).filter((o) => o.zustand === 'blockiert' && !da.has(o.stufe)), zeig = l.slice(0, 5).map((o) => s(o.name || o.titel) + (o.grund ? ` (${s(o.grund)})` : ''))
+  return l.length ? `Blockiert, aber in keinem Raum: ${zeig.join(', ')}${l.length > 5 ? ` und ${l.length - 5} weitere` : ''}.` : ''
+}
 const eindeutig = (l) => [...new Set(l)]
 
 /**
  * @param {object} e  BAU, EINZEL, STAMM (Pflicht) ; SAKRA, BSALT (oder null = nicht gelesen) ; heute = JJJJ-MM-TT
  * @returns {{ D1: object, KENN: object, DINGE: object[][] }}  KENN: Kennung der App → [[Haus, Raum, Ding], …] ; DINGE[i]: die Objekte der App hinter dem Ding i, je Haus (für die Handgriffe: gesten/form.js)
  */
-export function haeuserForm({ BAU, EINZEL, STAMM, SAKRA = null, BSALT = null, heute }) {
+export function haeuserForm({ BAU, EINZEL, STAMM, SAKRA = null, BSALT = null, LEIT = null, heute, verdeckt = () => false }) {
   const modell = (h) => { const m = h === 'sakra' ? SAKRA && SAKRA.sakra : h === 'unterkunft' ? SAKRA && SAKRA.unterkunft : (BAU[PROFIL[h] || h] || {}).m; return m && m.achse ? m : null }
   // refus ≠ panne (C2-KONZEPT-RECHTE) : l'app n'ouvre pas ce bâtiment à ce profil. Il reste debout, fermé, et le dit ; il n'est jamais « nicht gelesen ».
   const zu = (h) => { const b = BAU[PROFIL[h] || h] || BAU[h]; return !modell(h) && !!b && b.art === 'verweigert' }
-  // Les gares viennent des Schichten de la semaine. L'Einsatzleitung fermée à ce profil, le Wochenplan, qu'il ouvre dans l'app, porte les mêmes, avec
-  // le même chemin ; il ne porte pas les huit conditions : les ponts sont alors fermés, pas vides.
-  const nurPlan = zu('einsatzleitung'), leit = nurPlan ? modell('wochenplan') : modell('einsatzleitung')
-  if (!leit && !(nurPlan && zu('wochenplan'))) throw new Error((nurPlan ? 'Wochenplan' : 'Einsatzleitung') + ': nicht gelesen')   // ohne die Schichten der Woche gibt es keine Bahnhöfe und keine Brücken
+  // Les gares et les ponts sont à tous : l'Einsatzleitung fermée à ce profil, LEIT porte les Schichten de la semaine lues avec SES droits (teile/wochenkette.js).
+  const nurPlan = zu('einsatzleitung'), leit = nurPlan ? (LEIT && LEIT.schichten ? { objekte: LEIT.schichten } : null) : modell('einsatzleitung')
+  if (!leit) throw new Error((nurPlan ? 'Wochenplan' : 'Einsatzleitung') + ': nicht gelesen')   // ohne die Schichten der Woche gibt es keine Bahnhöfe und keine Brücken
   const tagText = heute.split('-').reverse().join('.'), amTag = (...t) => t.join(' ').includes(tagText)
 
   /* Baustellen und Personen: eindeutige Namen */
@@ -61,7 +66,9 @@ export function haeuserForm({ BAU, EINZEL, STAMM, SAKRA = null, BSALT = null, he
     const a = HAUS_LISTE[h], m = modell(h), st = m ? L(m.achse.stufen) : []
     if (!m && zu(h)) { H[h] = { r: a.r.map(([n]) => ({ n, t: '', l: ZU, d: [], i: null })), q: '', a: ZU, kw: '', x: [], ng: [], fehlt: 1, zu: 1 }; def[h] = { ...a }; continue }
     if (!m) { ng.push([h, `${a.n}: nicht gelesen`]); H[h] = { r: a.r.map(([n]) => ({ n, t: '', l: NICHT, d: [], i: null })), q: '', a: NICHT, kw: '', x: [], ng: [`${a.n}: nicht gelesen`], fehlt: 1 }; def[h] = { ...a }; continue }
-    H[h] = { r: zimmer(m, h), q: s(m.frage), a: txt(m.antwort), kw: s(m.kw), x: L(m.hinweise).map(s).slice(0, 6), ng: L(m.nichtGelesen).map((x) => txt(x) || s(x && x.name)).filter(Boolean) }
+    const nie = (t) => verdeckt(t, h), fehlt = trennen(L(m.nichtGelesen).map((x) => txt(x) || s(x && x.name)).filter(Boolean), nie)   // refus ≠ panne, aussi pour une seule pièce de la maison
+    const r = zimmer(m, h).map((x) => ({ ...x, l: mitRecht(x.l, nie) })), mehr = [fehlt.satz, ohneRaum(m)].filter(Boolean)
+    H[h] = { r, q: s(m.frage), a: txt(m.antwort) || (r.every((x) => !x.d.length) && fehlt.satz) || '', kw: s(m.kw), x: [...mehr, ...L(m.hinweise).map((x) => mitRecht(s(x), nie)).slice(0, 6)], ng: fehlt.ng }
     def[h] = { ...a, r: st.length === a.r.length ? a.r : st.map((q) => [s((q.raum && q.raum.name) || q.name), MOEBEL[(q.raum && q.raum.moebel) || q.moebel] || 'buero']) }
   }
 
@@ -106,11 +113,11 @@ export function haeuserForm({ BAU, EINZEL, STAMM, SAKRA = null, BSALT = null, he
   def.einsatzleitung = { ...def.einsatzleitung, q: 'Steht die Woche?' }
   if (!H.fahrgemeinschaft.fehlt && H.fahrgemeinschaft.r.length) { const n = H.fahrgemeinschaft.r[0].d.length; if (n || !H.fahrgemeinschaft.ng.length) H.fahrgemeinschaft.a = n === 1 ? '1 Schicht hat noch keine Fahrt.' : `${n} Schichten haben noch keine Fahrt.` }
 
-  /* Sieben Bahnhöfe und acht Brücken: jede Schicht der Woche an ihrem Platz */
-  const EL = L(leit && leit.objekte).filter((o) => o.art === 'schicht'), ix = new Map(EL.map((o) => [o.id, nimm(o, nurPlan ? 'wochenplan' : 'einsatzleitung')]))
+  /* Sieben Bahnhöfe und acht Brücken: jede Schicht der Woche an ihrem Platz; eine abgesagte fährt nicht */
+  const EL = L(leit.objekte).filter((o) => o.art === 'schicht' && (L(o.weg)[0] || {}).zustand !== 'entfaellt'), ix = new Map(EL.map((o) => [o.id, nimm(o, 'einsatzleitung')]))
   const bahn = Array.from({ length: 7 }, (_, i) => { const r = [[], [], []]; for (const o of EL) { const w = L(o.weg), z = (w[i] || {}).zustand, vor = i === 0 || (w[i - 1] || {}).zustand === 'ja'; r[z === 'ja' ? 2 : z === 'nein' || z === 'ng' || vor ? 1 : 0].push(ix.get(o.id)) } return r })
   const bruecke = {}
-  for (const id of BEDINGUNGEN) { if (nurPlan) { bruecke[id === 'person' ? 'person_regel' : id] = { r: [[], [], []], x: 0, zu: 1 }; continue } const r = [[], [], []]; let x = 0; for (const o of EL) { const z = (L(o.bedingungen).find((y) => y.id === id) || {}).zustand; r[z === 'ok' ? 2 : z === 'offen' || z === 'blockiert' ? 1 : 0].push(ix.get(o.id)); if (z === 'blockiert') x++ } bruecke[id === 'person' ? 'person_regel' : id] = { r, x } }
+  for (const id of BEDINGUNGEN) { if (nurPlan && EL.length && EL.every((o) => (L(o.bedingungen).find((y) => y.id === id) || { zu: true }).zu)) { bruecke[id === 'person' ? 'person_regel' : id] = { r: [[], [], []], x: 0, zu: 1 }; continue } const r = [[], [], []]; let x = 0; for (const o of EL) { const z = (L(o.bedingungen).find((y) => y.id === id) || {}).zustand; r[z === 'ok' ? 2 : z === 'offen' || z === 'blockiert' ? 1 : 0].push(ix.get(o.id)); if (z === 'blockiert') x++ } bruecke[id === 'person' ? 'person_regel' : id] = { r, x } }
 
   baustellenSetzen(bs); personenSetzen(ma, bs)
   const fz = H.fuhrpark.r.flatMap((r, ri) => r.d.map((i) => [i, ri])).filter(([i]) => /wagen|bus/.test(O[i].a)).map(([i, r], k) => ({ i, r, k }))

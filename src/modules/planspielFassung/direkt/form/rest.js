@@ -1,6 +1,7 @@
 // Fälle, Verlauf, die neun Motoren, Profile, Signale, Abläufe und Einstellungen: aus dem, was die Teile rechnen, wird D2 (Werkstatt: bauer/rest.mjs). Rein: kein Lesen, keine Uhr.
 // Jeder Abschnitt steht für sich: Fehlt sein Teil oder bricht seine Form, ist er `null` und steht mit seinem Grund in `ng` („nicht gelesen“). Nie eine erfundene Null.
 import { s, zc } from './worte.js'
+import { dranFuerFall } from '../dran.js'
 
 /** Häuser der App → Kürzel der Stadt */
 export const ORT = { einsatzleitung: 'el', wochenplan: 'el', mitarbeiter: 'mi', sakra: 'sa', berichte: 'ln', projektmanager: 'pm', projekte: 'pm', teamleiter: 'tl', antraege: 'tl', fuhrpark: 'fp', fahrgemeinschaft: 'fg', kraftstoff: 'kr', unterkunft: 'uk', material: 'ma', verwaltung: 'vw', qm: 'qm', kommunikation: 'ko', finanzen: 'st', statistiker: 'st', chefin: 'gf', signale: 'rs', administrator: 'ad', lohn: 'lo', zwilling: 'zw' }
@@ -31,7 +32,9 @@ function verlaufTeil(V, D1, KENN, { bsI, maI }, kw, jetzt) {
 }
 
 /* ---------- Fälle ---------- */
-function faelleTeil(F, EV, KENN, { bsI, maI }) {
+/** Bei wem der Fall jetzt liegt: die Hand des laufenden Vorgangs oder die Vertretung von heute (DRAN) ; ohne DRAN das zuständige Profil. */
+const beiWem = (x, DRAN) => ROLLE[(dranFuerFall(x, DRAN) || {}).profil] || ROLLE[x.zustaendig]
+function faelleTeil(F, EV, KENN, { bsI, maI }, DRAN) {
   const genau = new Map(), nurText = new Map(); for (const y of EV) { const k = y.t + '\n' + y.text; if (!genau.has(k)) genau.set(k, y); if (!nurText.has(y.text)) nurText.set(y.text, y) }
   const person = (q) => { const p = (q.personen || [])[0] || {}; return [q.person || p.name || p.person || '', q.personId || p.personId] }
   const option = (o) => {
@@ -46,8 +49,8 @@ function faelleTeil(F, EV, KENN, { bsI, maI }) {
     const er = x.ersatz && x.ersatz.geprueft ? { g: x.ersatz.geprueft, m: x.ersatz.moeglich, a: x.ersatz.ausgeschlossen, w: Object.entries(x.ersatz.warumNicht || {}).map(([k, n]) => [s(k), n]), p: (x.ersatz.personen || []).map((p) => [s(p.person), maI(p.person, p.personId), s(p.funktion), s(p.stand), (p.gruende || []).map(s)]) } : null
     const ab = x.ablauf && x.ablauf.name ? { n: s(x.ablauf.name), a: s(x.ablauf.art), j: x.ablauf.schritt, v: x.ablauf.von, s: (x.ablauf.schritte || []).map((q) => [s(q.titel), ort(q.ort, b), q.stand, s(q.frist), s(q.ende), ROLLE[q.profil] || 'zw', q.stufe ?? null, q.ort]) } : null
     const fo = (x.folgen || []).map((q) => [ort(q.ort, b), s(q.was), q.stunden ?? null, FZ[q.zustand] || 'w', q.ort, q.objekt && KENN[q.objekt] ? KENN[q.objekt][0][2] : -1])
-    const pr = new Set(['gf', ROLLE[x.zustaendig], ...fo.map((q) => q[0]).filter((q) => q !== 'gf'), ...(ab ? ab.s.map((q) => q[5]) : [])].filter((q) => q && !/^(g\d|bs)/.test(q)))
-    return { id: x.id, n: s(x.sorte), ti: s(x.titel), x: s(x.was), u: s(x.ursache), haus: x.ort === 'baustelle' && b >= 0 ? 'bs.' + b : x.ort, ort: ort(x.ort, b), b, ob: ob.slice(0, 40), ro, st: x.stunden ?? null, stt: s(x.stundenText), bis: s(x.frist), wer: ROLLE[x.zustaendig] || 'zw', seit: s(x.seitDe || x.seitText || ''), z: x.zustand === 'geschlossen' ? 's' : zc(x.zustand), sig: s(x.signal), bed: (x.bedingungen || []).map((q) => [s(q.titel), s(q.text), zc(q.zustand)]), fo, er, opt: (x.optionen || []).slice(0, 4).map(option), oo: x.ohneOption ? (x.ohneOption.gruende || []).map(s) : [], g: (x.gesten || []).map((q) => s(typeof q === 'string' ? q : q.name)).filter(Boolean), ev, ab, bh: x.bahnhof || '', br: x.bruecke ? x.bruecke.replace('bed.', '') : '', p: [...pr], lt: (x.personen || []).map((q) => [s(q.name), s(q.stand), q.stunden, maI(q.name)]), wt: s(x.weitere || '') }
+    const wer = beiWem(x, DRAN), pr = new Set(['gf', wer, ROLLE[x.zustaendig], ...fo.map((q) => q[0]).filter((q) => q !== 'gf'), ...(ab ? ab.s.map((q) => q[5]) : [])].filter((q) => q && !/^(g\d|bs)/.test(q)))
+    return { id: x.id, n: s(x.sorte), ti: s(x.titel), x: s(x.was), u: s(x.ursache), haus: x.ort === 'baustelle' && b >= 0 ? 'bs.' + b : x.ort, ort: ort(x.ort, b), b, ob: ob.slice(0, 40), ro, st: x.stunden ?? null, stt: s(x.stundenText), bis: s(x.frist), wer: wer || 'zw', seit: s(x.seitDe || x.seitText || ''), z: x.zustand === 'geschlossen' ? 's' : zc(x.zustand), sig: s(x.signal), bed: (x.bedingungen || []).map((q) => [s(q.titel), s(q.text), zc(q.zustand)]), fo, er, opt: (x.optionen || []).slice(0, 4).map(option), oo: x.ohneOption ? (x.ohneOption.gruende || []).map(s) : [], g: (x.gesten || []).map((q) => s(typeof q === 'string' ? q : q.name)).filter(Boolean), ev, ab, bh: x.bahnhof || '', br: x.bruecke ? x.bruecke.replace('bed.', '') : '', p: [...pr], lt: (x.personen || []).map((q) => [s(q.name), s(q.stand), q.stunden, maI(q.name)]), wt: s(x.weitere || '') }
   })
 }
 
@@ -118,11 +121,11 @@ function einstellen(S) {
  * Alles zusammen. `D1`, `KENN` (Kennung → Plätze) und `mitarbeiter` (Stammdatei, in der Reihenfolge von D1) sind Pflicht; jeder andere Teil darf fehlen.
  * → D2 { f, e, t, w, hl, ar, t0, zs, za, m, um, sh, pr, si, ab, ei } ; fehlt etwas, dazu `ng`: [[Abschnitt, Grund] …].
  */
-export function restForm({ D1, KENN, mitarbeiter, heute, kw, jetzt, BAU = null, VERLAUF = null, FAELLE = null, MOTOREN = null, STUNDE = null, PROFILE = null, SIGNALE = null, ABLAEUFE = null, EINSTELLEN = null, kommtH = null, haltS = null }) {
+export function restForm({ D1, KENN, mitarbeiter, heute, kw, jetzt, BAU = null, VERLAUF = null, FAELLE = null, MOTOREN = null, STUNDE = null, PROFILE = null, SIGNALE = null, ABLAEUFE = null, EINSTELLEN = null, kommtH = null, haltS = null, DRAN = null }) {
   const ng = [], F = finder(D1, mitarbeiter)
   const teil = (name, da, fn) => { if (!da) { ng.push([name, 'nicht gelesen']); return null } try { return fn() } catch (e) { ng.push([name, String((e && e.message) || e).slice(0, 160)]); return null } }
   const v = teil('verlauf', VERLAUF, () => verlaufTeil(VERLAUF, D1, KENN, F, kw, jetzt)) || { e: null, t: [], w: [], hl: [], ar: [], t0: jetzt, zs: [], za: null }
-  const faelle = Array.isArray(FAELLE) ? FAELLE : FAELLE && FAELLE.faelle, f = teil('faelle', faelle, () => faelleTeil(faelle, (VERLAUF && VERLAUF.ereignisse) || [], KENN, F))
+  const faelle = Array.isArray(FAELLE) ? FAELLE : FAELLE && FAELLE.faelle, f = teil('faelle', faelle, () => faelleTeil(faelle, (VERLAUF && VERLAUF.ereignisse) || [], KENN, F, DRAN))
   const m = {}, je = new Map(((MOTOREN && MOTOREN.motoren) || []).map((q) => [q.id, q])), formen = motorFormen(F, KENN, BAU, heute)
   for (const id of MOTOREN_NAMEN) { const q = je.get(id), r = teil('motor ' + id, q && q.ergebnis, () => formen[id](q.ergebnis)); if (q) m[id] = { n: s(q.name), macht: s(q.macht), wort: r ? s(q.wort) : 'nicht gelesen', satz: r ? s(q.satz) : 'Nicht gelesen.', um: s(q.um), ...r } }
   /* K1 rechnet die drei Horizonte (KOMMTBAU: h1, heute, h7, hUhr) und die Szenarien (SZENBAU: s, sUhr) von jetzt an neu: beide legen sich über das, was in den Häusern steht */

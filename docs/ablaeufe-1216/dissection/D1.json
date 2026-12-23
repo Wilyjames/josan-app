@@ -1,7 +1,7 @@
 {
  "meta": {
   "dissection": "D1",
-  "stand": "2026-12-22",
+  "stand": "2026-12-23",
   "perimetre": "src/legacy/App.jsx, src/lib/befehle.js, src/lib/befehle.metier.js, modules einsatzsteuerung, wochenplan, dispoteam, koordination, bestaetigung, durchfuehrung, abwesenheit (sans AbwesenheitenView.jsx), ma*, ma-*, maTeam*",
   "regle_profil": "profil = le profil métier le plus spécifique de la liste standard du droit (roles.js / garde locale / droit serveur) ; master et chefin en peutAussi sauf s'ils sont seuls (→ chefin).",
   "regle_ablauf": "un Ablauf ne contient que les pas d'UN profil ; quand le profil change, l'Ablauf suivant est cité dans weiter.",
@@ -3259,13 +3259,13 @@
    "signaux": [
     {
      "type": "notification",
-     "ou": "src/modules/bestaetigung/repository.js:1076",
+     "ou": "src/modules/bestaetigung/repository.js:1077",
      "quoi": "Einsatzleitung benachrichtigt (Zuweisung → « noch unsicher »)",
      "devrait": false
     },
     {
      "type": "verlauf",
-     "ou": "src/modules/bestaetigung/repository.js:1058",
+     "ou": "src/modules/bestaetigung/repository.js:1059",
      "quoi": "abwesenheit_abgeglichen (System)",
      "devrait": false
     }
@@ -13996,9 +13996,9 @@
    "titre_de": "Abwesenheit mit bestätigter Zuweisung abgleichen (automatisch)",
    "appels": [
     "src/modules/bestaetigung/repository.js:1054",
-    "src/modules/bestaetigung/repository.js:1055",
-    "src/modules/bestaetigung/repository.js:1063",
-    "src/modules/bestaetigung/repository.js:1071"
+    "src/modules/bestaetigung/repository.js:1056",
+    "src/modules/bestaetigung/repository.js:1064",
+    "src/modules/bestaetigung/repository.js:1072"
    ],
    "ecrit": [
     {
@@ -14026,7 +14026,7 @@
     "bestaetigung.schichtBeantworten"
    ],
    "profil": "einsatzleiter",
-   "droit": "src/modules/bestaetigung/repository.js:1095 (torWache bestaetigung) → src/lib/roles.js:1101 ; supabase/migrations/20260717000002_tables_kern.sql (planungs_faelle)",
+   "droit": "src/modules/bestaetigung/repository.js:1096 (torWache bestaetigung) → src/lib/roles.js:1101 ; supabase/migrations/20260717000002_tables_kern.sql (planungs_faelle)",
    "peutAussi": [
     "master",
     "chefin"
@@ -14034,13 +14034,13 @@
    "signaux": [
     {
      "type": "notification",
-     "ou": "src/modules/bestaetigung/repository.js:1075",
+     "ou": "src/modules/bestaetigung/repository.js:1076",
      "quoi": "abwesenheitNotif an dispo:einsatzleiter (absenz.js:111) + abwesenheitMaNotif an ma:<id> « Deine Zusage ist aufgehoben » (absenz.js:125)",
      "devrait": false
     },
     {
      "type": "verlauf",
-     "ou": "src/modules/bestaetigung/repository.js:1057",
+     "ou": "src/modules/bestaetigung/repository.js:1058",
      "quoi": "abwesenheit_abgeglichen (akteur System)",
      "devrait": false
     }
@@ -24100,10 +24100,10 @@
   {
    "id": "bestaetigung.demoSeed",
    "appels": [
-    "src/modules/bestaetigung/repository.js:1145",
-    "src/modules/bestaetigung/repository.js:1164",
+    "src/modules/bestaetigung/repository.js:1146",
     "src/modules/bestaetigung/repository.js:1165",
-    "src/modules/bestaetigung/repository.js:1166"
+    "src/modules/bestaetigung/repository.js:1166",
+    "src/modules/bestaetigung/repository.js:1167"
    ],
    "raison": "semis démo (seedeDemoBestaetigung) : conf2, warueck, planungsfaelle, erinner",
    "teil": "bestdurch"

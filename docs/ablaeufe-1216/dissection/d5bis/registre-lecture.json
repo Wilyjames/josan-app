@@ -110,12 +110,12 @@
     [
      1,
      136,
-     "Reine LN-Statistik: FENSTER 6, MINDEST_FAELLE 3 (fest im Code, kein Regler), VERGLEICH kunde/modell angewandt, leistungsart nicht erfasst; Grenzen-Texte; motivLabel aus ABLEHNUNG_GRUENDE. faelleAusKlassisch bildet Faelle aus lnWarteschlange-Dossiers und Verlauf ln_abgelehnt (Motiv aus grundId), Muster aus heutigen Kundenstammdaten. Schreibt nichts."
+     "Reine LN-Statistik: FENSTER 6, MINDEST_FAELLE 3 (fest im Code, kein Regler), VERGLEICH kunde/modell angewandt, leistungsart nicht erfasst; Grenzen-Texte; motivLabel aus ABLEHNUNG_GRUENDE. faelleAusKlassisch bildet Faelle aus lnWarteschlange-Dossiers und Verlauf ln_abgelehnt (Motiv aus grundId), Muster aus heutigen Kundenstammdaten. Schreibt nichts. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ],
     [
      137,
      225,
-     "faelleAusDokumenten gruppiert LN-Dokumente nach Wurzel, Rueckgaben aus Entscheidungen korrektur_angefordert ausser papier, Verlauf-Zeile je Rueckgabe nur einmal vergeben (Fix S061-7); Kunde aus Dokument oder Plan. faelleVereinen fuehrt klassische Rueckgaben in denselben Kasten des digitalen Falls."
+     "faelleAusDokumenten gruppiert LN-Dokumente nach Wurzel, Rueckgaben aus Entscheidungen korrektur_angefordert ausser papier, Verlauf-Zeile je Rueckgabe nur einmal vergeben (Fix S061-7); Kunde aus Dokument oder Plan. faelleVereinen fuehrt klassische Rueckgaben in denselben Kasten des digitalen Falls. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ],
     [
      226,
@@ -290,7 +290,7 @@
    ]
   },
   "src/lib/ketten/planErsatz.js": {
-   "lignes": 235,
+   "lignes": 238,
    "tranches": [
     [
      1,
@@ -304,8 +304,8 @@
     ],
     [
      193,
-     235,
-     "planLage liefert Signatur (sid, weekTag, block, tag, pi, abwesender, funktion) fuer basisAbweichung. ersatzZelleUebernehmen (Fix M3 08.12) uebernimmt nur die Felder der eigenen Zelle aus der Server-Antwort in die Bildschirmwoche, statt alle Bloecke zu ueberschreiben. Keine Stufe, kein Regler."
+     238,
+     "planLage liefert Signatur (sid, weekTag, block, tag, pi, abwesender, funktion) fuer basisAbweichung. ersatzZelleUebernehmen (Fix M3 08.12) uebernimmt nur die Felder der eigenen Zelle aus der Server-Antwort in die Bildschirmwoche, statt alle Bloecke zu ueberschreiben. Keine Stufe, kein Regler. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ]
    ]
   },
@@ -510,42 +510,42 @@
    ]
   },
   "src/lib/zwilling/machbarkeit.js": {
-   "lignes": 889,
+   "lignes": 911,
    "tranches": [
     [
      1,
-     150,
-     "Machbarkeit pruefen (rein, schreibt nichts): ruft vorhandene Richter (abwesenheitAm, schulungAm, maPlanbar, qualifikationFuer, arbzgMap, Material-, Unterkunft-, Wirtschafts-Funktionen, preisVon). Importiert netMinutes/statusWirkung aus ../lohn.js (Lohn-Sperrdatei - Lohn — D-LOHN, nicht gelesen) und weekEinsaetze/geplanteSchicht/emptyBlock aus ../woche.js; Hotfix-Module hotfixAbdeckung1214, paar1215, hotfixRuheWochengrenze1215. ZEILEN_STAND gedeckt/zu_bestaetigen/luecke/nicht_beurteilbar; MACHBARKEIT_TEXT deutsch. Ausgeloest durch Knopf Machbarkeit pruefen (App-Eingabe), keine Stufe."
+     152,
+     "Machbarkeit pruefen (rein, schreibt nichts): ruft vorhandene Richter (abwesenheitAm, schulungAm, maPlanbar, qualifikationFuer, arbzgMap, Material-, Unterkunft-, Wirtschafts-Funktionen, preisVon). Importiert netMinutes/statusWirkung aus ../lohn.js (Lohn-Sperrdatei - Lohn — D-LOHN, nicht gelesen) und weekEinsaetze/geplanteSchicht/emptyBlock aus ../woche.js; Hotfix-Module hotfixAbdeckung1214, paar1215, hotfixRuheWochengrenze1215. ZEILEN_STAND gedeckt/zu_bestaetigen/luecke/nicht_beurteilbar; MACHBARKEIT_TEXT deutsch. Ausgeloest durch Knopf Machbarkeit pruefen (App-Eingabe), keine Stufe. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ],
     [
-     151,
-     330,
-     "AUSNAHME_TEXT, GRENZEN_TEXT, MAX_AUFTRAG_NAECHTE 366 mit genannter Kuerzung, QUELLEN. auftragNaechte (Liste oder von-bis, unlesbar getrennt), auftragFunktionen (Codes, Anzahl), planIndex (Einsaetze je Tag/Name aus weekEinsaetze), simulierterBlock (nur Kopie fuer arbzgMap), koppeln (maximale Zuordnung Kuhn, keine Personenwahl). Signatur machbarkeit({auftrag, weeks, sd, verf, antraege, dokumente, material, unterkuenfte, preise, jetzt})."
+     153,
+     335,
+     "AUSNAHME_TEXT, GRENZEN_TEXT, MAX_AUFTRAG_NAECHTE 366 mit genannter Kuerzung, QUELLEN. auftragNaechte (Liste oder von-bis, unlesbar getrennt), auftragFunktionen (Codes, Anzahl), planIndex (Einsaetze je Tag/Name aus weekEinsaetze), simulierterBlock (nur Kopie fuer arbzgMap), koppeln (maximale Zuordnung Kuhn, keine Personenwahl). Signatur machbarkeit({auftrag, weeks, sd, verf, antraege, dokumente, material, unterkuenfte, preise, jetzt}). · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ],
     [
-     331,
-     400,
-     "machbarkeit Beginn: fehlendeQuellen und fehlendeRichter (ohne Richter kein gedeckt), Grenzen (ArbZG-Woche je Schalter hotfix:ruhe_wochengrenze_1215, Uhrzeit, Kuerzung), stand mit regeln-Liste, leere Antwort schreibt:false wenn Auftrag/Plan/Stamm fehlen; planIndex, Nachbarwoche-Hinweis, Dokumente je Person, planbarCache Beginn."
+     336,
+     408,
+     "machbarkeit Beginn: fehlendeQuellen und fehlendeRichter (ohne Richter kein gedeckt), Grenzen (ArbZG-Woche je Schalter hotfix:ruhe_wochengrenze_1215, Uhrzeit, Kuerzung), stand mit regeln-Liste, leere Antwort schreibt:false wenn Auftrag/Plan/Stamm fehlen; planIndex, Nachbarwoche-Hinweis, Dokumente je Person, planbarCache Beginn. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ],
     [
-     401,
-     548,
-     "planbarAm (maPlanbar, Hotfix hotfix:abdeckung_1214 nicht geprueft = NACHWEIS_OFFEN), ruheVerletzt (arbzgMap mit simuliertem Block, Schalter ruhe_wochengrenze), verfAm (state:verf nein/leer/null). pruefen je Person/Funktion/Nacht: abwesend, Schulung, Nachweis, Schein, schon hier, anderweitig eingeplant, Ruhe, Verfuegbarkeit. Je Nacht Kopplung sicher dann alle; Funktionszeilen mit luecke/nicht_beurteilbar/zu_bestaetigen/gedeckt, Personen, ausgeschlossen mit Grund (Namen nur im Ergebnis fuer die Einsatzleitung). Danach Material-, Unterkunft-, Optionen-, Wirtschaftszeile; schreibt nichts."
+     409,
+     566,
+     "planbarAm (maPlanbar, Hotfix hotfix:abdeckung_1214 nicht geprueft = NACHWEIS_OFFEN), ruheVerletzt (arbzgMap mit simuliertem Block, Schalter ruhe_wochengrenze), verfAm (state:verf nein/leer/null). pruefen je Person/Funktion/Nacht: abwesend, Schulung, Nachweis, Schein, schon hier, anderweitig eingeplant, Ruhe, Verfuegbarkeit. Je Nacht Kopplung sicher dann alle; Funktionszeilen mit luecke/nicht_beurteilbar/zu_bestaetigen/gedeckt, Personen, ausgeschlossen mit Grund (Namen nur im Ergebnis fuer die Einsatzleitung). Danach Material-, Unterkunft-, Optionen-, Wirtschaftszeile; schreibt nichts. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ],
     [
-     549,
-     640,
+     567,
+     658,
      "materialZeile: Inventar/Bewegungen noetig, materialVerlauf anderer Baustellen je Tag, statusWirkung(dayStatus).zaehlt aus lohn.js (Lohn-Einstieg D-LOHN), artikelStand Bestand-Defekt, frei je Nacht, Schalter hotfix:machbarkeit_paar_1215 gruppiert Artikel. unterkunftZeile: passende Unterkunft-Entscheidung (gebucht -> gedeckt, offen -> zu_bestaetigen), sonst bekannte Unterkunft aus Erfahrung, sonst luecke; preisProNacht."
     ],
     [
-     641,
-     776,
-     "optionenRechnen: Luecken je Nacht/Funktion; Option A (anderswo eingeplante Person umsetzen, Ersatz am Ursprung je Nacht nur einmal gezaehlt - Fix S088-6, Ruhezeit nicht geprueft), Option B (Fremdleistung mit eingegebenem Preis, sonst Preis fehlt), Option C (nur voll besetzbare Naechte mit Erloes). preisGesetzt, erloesRechnen: Stunden aus netMinutes (lohn.js, Lohn-Einstieg D-LOHN) x preisVon x Anzahl x Naechte; ohne Preis oder Uhrzeit kein Betrag."
+     659,
+     794,
+     "optionenRechnen: Luecken je Nacht/Funktion; Option A (anderswo eingeplante Person umsetzen, Ersatz am Ursprung je Nacht nur einmal gezaehlt - Fix S088-6, Ruhezeit nicht geprueft), Option B (Fremdleistung mit eingegebenem Preis, sonst Preis fehlt), Option C (nur voll besetzbare Naechte mit Erloes). preisGesetzt, erloesRechnen: Stunden aus netMinutes (lohn.js, Lohn-Einstieg D-LOHN) x preisVon x Anzahl x Naechte; ohne Preis oder Uhrzeit kein Betrag. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ],
     [
-     777,
-     889,
-     "wirtschaftRechnen: Vergleich Pendeln gegen Unterkunft (fahrtKosten, naechteRechnen je Block, unterkunftKosten, ersparnisRechnen, kandidatPruefen), Erloes/Kosten/Fahrten/Uebernachtung als betragPosten, Ergebnis nur wenn alle Posten real; Vorbehalte Fremdleistung/Angebot. anfrageSchnappschuss kopiert Auftragsannahmen fuer die Variante. Kein Schreiben, keine Autonomie: Variante speichert nur ein Mensch (projekteRepository.varianteSpeichern)."
+     795,
+     911,
+     "wirtschaftRechnen: Vergleich Pendeln gegen Unterkunft (fahrtKosten, naechteRechnen je Block, unterkunftKosten, ersparnisRechnen, kandidatPruefen), Erloes/Kosten/Fahrten/Uebernachtung als betragPosten, Ergebnis nur wenn alle Posten real; Vorbehalte Fremdleistung/Angebot. anfrageSchnappschuss kopiert Auftragsannahmen fuer die Variante. Kein Schreiben, keine Autonomie: Variante speichert nur ein Mensch (projekteRepository.varianteSpeichern). · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ]
    ]
   },
@@ -1155,7 +1155,7 @@
    ]
   },
   "src/modules/diagnose/sammler.js": {
-   "lignes": 531,
+   "lignes": 542,
    "tranches": [
     [
      1,
@@ -1164,17 +1164,17 @@
     ],
     [
      151,
-     265,
-     "Rest der Praefixliste inkl. zwilling:q1_regelschleife, zwilling:sim_absicht, zwilling:netz_reiter; LEGACY_PREFIXE; diagnoseDaten(q) baut aus geladenen Quellen das Datenobjekt (Schluessel, Schichten ueber weekEinsaetzeGemerkt mit WeakMap-Cache, Meldungen, Kosten, Rollen, Aktionen, Divergenz); syncFehlerAusJournal filtert Journal auf sync/409/conflict. Kein Schreiben, kein Ereignis, keine Stufe; Diagnose wird nur bei Bildschirmoeffnung berechnet. · Nachgelesen 19.12d (Diff seit 884df560b8): #284 PLANSPIEL FIL : préfixe localStorage « ps1215:seit-blick: » ajouté à la liste admise (une clé par profil, heure et ids du Verlauf déjà vus). Liste seule, aucune écriture neuve ici."
+     270,
+     "Rest der Praefixliste inkl. zwilling:q1_regelschleife, zwilling:sim_absicht, zwilling:netz_reiter; LEGACY_PREFIXE; diagnoseDaten(q) baut aus geladenen Quellen das Datenobjekt (Schluessel, Schichten ueber weekEinsaetzeGemerkt mit WeakMap-Cache, Meldungen, Kosten, Rollen, Aktionen, Divergenz); syncFehlerAusJournal filtert Journal auf sync/409/conflict. Kein Schreiben, kein Ereignis, keine Stufe; Diagnose wird nur bei Bildschirmoeffnung berechnet. · Nachgelesen 19.12d (Diff seit 884df560b8): #284 PLANSPIEL FIL : préfixe localStorage « ps1215:seit-blick: » ajouté à la liste admise (une clé par profil, heure et ids du Verlauf déjà vus). Liste seule, aucune écriture neuve ici. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ],
     [
-     266,
-     402,
+     271,
+     407,
      "Importe statistik/logic, roles DISPO_ALLOW, kontenFehler; kostenFuerDiagnose (Baustelle leer nur bei Wirkung direkt), kontenLeseHinweis (Text bei 403 von admin-accounts), rollenFuerDiagnose (nur role disposition), referenzenFuerDiagnose (Fahrzeug-Halter und offene Zuordnungen). Rein lesende Aufbereitung, kein Profil schreibt."
     ],
     [
-     403,
-     531,
+     408,
+     542,
      "meldungenFuerDiagnose (state:notifv2 global), gueltigeZieleFuerDiagnose (dispo, ma:*, dispo:<rolle>, ma:id, konto:id), aktionenFuerDiagnose liest Gate-Sweep-Register AUDIT-Kontrolle, aktionenQuelleFuerDiagnose, divergenzFuerDiagnose waehlt aelteste offene Divergenzmarke mit Berliner Tag und deutscher Grundtext-Uebersetzung. Keine Schreibgeste, kein autonomer Ablauf: Diagnose erkennt Befunde, loest aber kein Signal und keinen Ablauf aus."
     ]
    ]
@@ -1350,17 +1350,17 @@
    ]
   },
   "src/modules/ketten/components/ErsatzKetteHost.jsx": {
-   "lignes": 264,
+   "lignes": 267,
    "tranches": [
     [
      1,
      140,
-     "Host Ersatz vorbereiten: Importe kettenRepository, abbrechen/wiederholenGeste, ersatzAbgelehntWeiter, LehrenNebenan (zwilling:raccord_36_1213), ErsatzSimulation (smart.zwilling_woche); refusText macht refus/fehlgeschlagen/verweigert sichtbar; ersatzKennung sucht MA-Id in app:stammdaten per Name (Homonyme -> leer); Props kontext, befund, drole, von; sid aus Woche ergaenzt (Fix Signatur Schritt 1); kandidatenLage aus Planungsassistent-Befund."
+     "Host Ersatz vorbereiten: Importe kettenRepository, abbrechen/wiederholenGeste, ersatzAbgelehntWeiter, LehrenNebenan (zwilling:raccord_36_1213), ErsatzSimulation (smart.zwilling_woche); refusText macht refus/fehlgeschlagen/verweigert sichtbar; ersatzKennung sucht MA-Id in app:stammdaten per Name (Homonyme -> leer); Props kontext, befund, drole, von; sid aus Woche ergaenzt (Fix Signatur Schritt 1); kandidatenLage aus Planungsassistent-Befund. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ],
     [
      141,
-     264,
-     "Reset bei Wechsel des Dossierbereichs (ketteId ohne abwesender), verworfene spaete Antworten (spaeteLesungVerworfenAn), Effekt liest kettenRepository.vorschau und holen; mitVerrou-Sperre gegen Doppelklick; nachGeste uebernimmt Kette und gibt Wochen-Zelle via onWoche/ersatzZelleUebernehmen zurueck. Schreibgesten alle per Menschenklick: vorbereiten (237, 253), abbrechenGeste (242), wiederholenGeste (245), ersatzAbgelehntWeiter (249), starten (255), freigeben Ja pro Schritt (256), schrittAusfuehren (257), schrittZurueckziehen (259); Profil drole wird an die Porte gereicht. Nur Stufe 3 (nach Ja) real, kein Stufenregler gelesen."
+     267,
+     "Reset bei Wechsel des Dossierbereichs (ketteId ohne abwesender), verworfene spaete Antworten (spaeteLesungVerworfenAn), Effekt liest kettenRepository.vorschau und holen; mitVerrou-Sperre gegen Doppelklick; nachGeste uebernimmt Kette und gibt Wochen-Zelle via onWoche/ersatzZelleUebernehmen zurueck. Schreibgesten alle per Menschenklick: vorbereiten (237, 253), abbrechenGeste (242), wiederholenGeste (245), ersatzAbgelehntWeiter (249), starten (255), freigeben Ja pro Schritt (256), schrittAusfuehren (257), schrittZurueckziehen (259); Profil drole wird an die Porte gereicht. Nur Stufe 3 (nach Ja) real, kein Stufenregler gelesen. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ]
    ]
   },
@@ -1455,12 +1455,12 @@
    ]
   },
   "src/modules/planspiel1215/gesten/index.js": {
-   "lignes": 93,
+   "lignes": 94,
    "tranches": [
     [
      1,
-     93,
-     "GESTEN-Tabelle der Planspiel-Einstellungen: soll (zwilling_leitstand_soll_setzen), selbst (zwilling_selbststaendigkeit_setzen, Stufe 1-5 global/Bereich, nur Geschaeftsfuehrung), fristen (zwilling_frist_setzen), vertretung (zwilling_vertretung_setzen), netz (netz_steuerung_simulation_melden + netz_steuerung_anwenden). GRAU: Lohn, Machbarkeit (Mensch entscheidet), Lexoffice (nie automatisch) nie einstellbar (Zeile 50-59); zuordnen (68) bildet Maquette-Schluessel auf Gesten ab, lohn/paie/glied.6 grau (73), autopilot.domaene.geld -> Lexoffice grau (72). · Nachgelesen 18.12 (Diff seit 0674587441): REPRISE 16.12 — neue Geste autonomie (zwilling_autonomie_setzen über reglerPorten().autonomieSetzen, bestehende Tür, nur Geschäftsführung); zuordnen kennt autonomie.*, soll.bestaetigen/zurueck/alle (planspiel:soll_gesten_1217), autopilot.stufe.* (Geste selbst) und netz.signal.* (Geste netz) — nur wenn der Host die Zeilen hinzufügt (Schlüssel AN)."
+     94,
+     "GESTEN-Tabelle der Planspiel-Einstellungen: soll (zwilling_leitstand_soll_setzen), selbst (zwilling_selbststaendigkeit_setzen, Stufe 1-5 global/Bereich, nur Geschaeftsfuehrung), fristen (zwilling_frist_setzen), vertretung (zwilling_vertretung_setzen), netz (netz_steuerung_simulation_melden + netz_steuerung_anwenden). GRAU: Lohn, Machbarkeit (Mensch entscheidet), Lexoffice (nie automatisch) nie einstellbar (Zeile 50-59); zuordnen (68) bildet Maquette-Schluessel auf Gesten ab, lohn/paie/glied.6 grau (73), autopilot.domaene.geld -> Lexoffice grau (72). · Nachgelesen 18.12 (Diff seit 0674587441): REPRISE 16.12 — neue Geste autonomie (zwilling_autonomie_setzen über reglerPorten().autonomieSetzen, bestehende Tür, nur Geschäftsführung); zuordnen kennt autonomie.*, soll.bestaetigen/zurueck/alle (planspiel:soll_gesten_1217), autopilot.stufe.* (Geste selbst) und netz.signal.* (Geste netz) — nur wenn der Host die Zeilen hinzufügt (Schlüssel AN). · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ]
    ]
   },
@@ -1495,12 +1495,12 @@
    ]
   },
   "src/modules/planspiel1215/gesten/soll.js": {
-   "lignes": 170,
+   "lignes": 190,
    "tranches": [
     [
      1,
-     170,
-     "Planspiel-Geste Ziel der Stunden: GESPERRT glied:1 (Vertrag) und glied:6 (Freigabe-Status, Lohn bleibt aussen, Zeile 20-21); pruefen Wertebereich 0<w<=1; zeilenNach/probe berechnen sollJeGliederVoll vorher/nachher fuer Bahnhof 2-7 ohne 6 (Zeile 61); ja (76) nur Leitung mit sollRegeln, ruft leitstandPorten().sollSetzen -> RPC zwilling_leitstand_soll_setzen (Zeile 82). Zielwerte, keine Autonomiestufe. · Nachgelesen 18.12 (Diff seit aebd8d82f0): PLANSPIEL A2 (planspiel:soll_gesten_1217) — abgeleitetJeBahnhof/alleListe (rein, Regel des Leitstands); alleProbe schreibt nichts; alleJa ruft je Bahnhof denselben Setter leitstandPorten().sollSetzen (RPC zwilling_leitstand_soll_setzen), Halt beim ersten Nein; nie Bahnhof 1 und 6. D5: Geste zwillingRegler.leitstand_soll_setzen."
+     190,
+     "Planspiel-Geste Ziel der Stunden: GESPERRT glied:1 (Vertrag) und glied:6 (Freigabe-Status, Lohn bleibt aussen, Zeile 20-21); pruefen Wertebereich 0<w<=1; zeilenNach/probe berechnen sollJeGliederVoll vorher/nachher fuer Bahnhof 2-7 ohne 6 (Zeile 61); ja (76) nur Leitung mit sollRegeln, ruft leitstandPorten().sollSetzen -> RPC zwilling_leitstand_soll_setzen (Zeile 82). Zielwerte, keine Autonomiestufe. · Nachgelesen 18.12 (Diff seit aebd8d82f0): PLANSPIEL A2 (planspiel:soll_gesten_1217) — abgeleitetJeBahnhof/alleListe (rein, Regel des Leitstands); alleProbe schreibt nichts; alleJa ruft je Bahnhof denselben Setter leitstandPorten().sollSetzen (RPC zwilling_leitstand_soll_setzen), Halt beim ersten Nein; nie Bahnhof 1 und 6. D5: Geste zwillingRegler.leitstand_soll_setzen. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ]
    ]
   },
@@ -1520,7 +1520,7 @@
     [
      1,
      197,
-     "Tor Planspiel in Mein Zwilling (Schalter concept:planspiel_1215): laedt planspiel.gen.js und spaet.js per import() erst bei Oeffnen des Reiters, appDatenLaden fuellt die Stadt aus bestehenden Lesungen, PlanspielBuehne haengt Container ein, setzt app.blick (ausnahmen/einstellen) und ruft neuMalen nach jeder Lesung. Schreibt nichts. · Nachgelesen 18.12 (Diff seit f1677c774b): PUPITRE 1217 — altLaden (altWeg1217.gen.json, nur planspiel:pupitre_1217 AN) filtert alte Modelle v1; Steuerpult (pupitre/Pupitre.jsx) nur bei Schlüssel AN per import(); HOTFIX 16.12 Nacht-CSS und .seg2-Reiter; V2StadtTor. Kein Schreiben hier."
+     "Tor Planspiel in Mein Zwilling (Schalter concept:planspiel_1215): laedt planspiel.gen.js und spaet.js per import() erst bei Oeffnen des Reiters, appDatenLaden fuellt die Stadt aus bestehenden Lesungen, PlanspielBuehne haengt Container ein, setzt app.blick (ausnahmen/einstellen) und ruft neuMalen nach jeder Lesung. Schreibt nichts. · Nachgelesen 18.12 (Diff seit f1677c774b): PUPITRE 1217 — altLaden (altWeg1217.gen.json, nur planspiel:pupitre_1217 AN) filtert alte Modelle v1; Steuerpult (pupitre/Pupitre.jsx) nur bei Schlüssel AN per import(); HOTFIX 16.12 Nacht-CSS und .seg2-Reiter; V2StadtTor. Kein Schreiben hier. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ],
     [
      198,
@@ -1530,12 +1530,12 @@
    ]
   },
   "src/modules/planspiel1215/host/appDaten.jsx": {
-   "lignes": 155,
+   "lignes": 169,
    "tranches": [
     [
      1,
-     155,
-     "appDatenLaden: liest Quellen (quellenLesen), alleLesen, rechteAus, werteAus (soll/regler/selbst), meineSchritte aus Ablaeufe-Leser (dran) oder Mein Zwilling, Fiche per import, einstellenBauen mit nachher-Neulesung; porten fuer Einstellen (soll, selbst, fristen, vertretung, netz); einstellenMontieren rendert <Einstellen/> per createRoot. Schreibt selbst nichts. · Nachgelesen 18.12 (Diff seit 92a029a9c9): Lesen: autopilot_stufen_lesen (nur planspiel:autopilot_netz_1217 AN, nur Leitung), projekteDerWoche, Neulesen der Dossiers alle 60 s (dieselbe Lektüre, nur sichtbar); einstellenZusatz/sollZusatz/autopilotZusatz fügen Zeilen an (nur bei Schlüssel AN). Kein Schreiben: das Ja geht durch die bestehenden Gesten. · Nachgelesen 18.12 (2) (Diff seit 970af80c2d): JUMEAU LIVE 1218 · E2 — Import jumeauLiveAn/pulsRelesenBauen ; gezielte Neulesung (q._teil : nur die genannten Lektüren, autopilot_stufen_lesen nur wenn verlangt) ; der 60-s-Takt ruht, wenn der Puls lebt (puls.zeigen), sonst dieselbe Dossier-Lektüre und puls.gelesen() ; nachher liest nach einem « Ja » immer ALLES (laden.voll) ; app.pulsRelesen nur bei Schlüssel AN. Nur Lesen, kein Schreiben. · Nachgelesen 19.12 (Diff seit dc158d345f): BAUSTELLEN 1218 (planspiel:baustellen_1218) : alle Baustellen der KW über ketteAus/baustellenQuellen/lesenBaustellen, Namensbuch nur bei voller Lektüre ; INNEN 1218 (planspiel:innen_ansicht_1218) : innenStammdatenLesen, innenQuellen, innenMotorBauen, Ansichten per import() ; ZEIT 1218 (planspiel:zeit_1218) : zeitHost per import(), außerhalb « Jetzt » keine Geste ; A39 namenNachRecht ; H6 Liste als Schicht. Lesen nur ; keine neue Schreibstelle. · Nachgelesen 19.12c (Diff seit 93edc60ba5): fix:rollen_recht_1219 : autopilot_stufen_lesen et le miroir seulement si rechtOderListe1219(\"sonder.vollzugriff\", profil, PLANSPIEL_LEITUNG) (AUS : PLANSPIEL_LEITUNG.includes) ; PLANSPIEL A5 (planspiel:spiegel_1217, AUS : rien posé) : imports spiegel.js + zustandStand, app.bruecken (getter) et app.spiegelZeilen en lecture seule, Leitung seulement, aucune lecture neuve. Lesen nur. · Nachgelesen 19.12d (Diff seit 884df560b8): E3 planspiel:seit_blick_1218 (AUS : rien n'est lu, q.fil n'existe pas) : le Verlauf par tabelleLesen depuis la dernière heure lue, si rechtOderListe1219(\"verlauf.alle_lesen\", …) ; journal monté par import() de seitHost.jsx ; pulsRelesen relit le fil. Lecture seule."
+     169,
+     "appDatenLaden: liest Quellen (quellenLesen), alleLesen, rechteAus, werteAus (soll/regler/selbst), meineSchritte aus Ablaeufe-Leser (dran) oder Mein Zwilling, Fiche per import, einstellenBauen mit nachher-Neulesung; porten fuer Einstellen (soll, selbst, fristen, vertretung, netz); einstellenMontieren rendert <Einstellen/> per createRoot. Schreibt selbst nichts. · Nachgelesen 18.12 (Diff seit 92a029a9c9): Lesen: autopilot_stufen_lesen (nur planspiel:autopilot_netz_1217 AN, nur Leitung), projekteDerWoche, Neulesen der Dossiers alle 60 s (dieselbe Lektüre, nur sichtbar); einstellenZusatz/sollZusatz/autopilotZusatz fügen Zeilen an (nur bei Schlüssel AN). Kein Schreiben: das Ja geht durch die bestehenden Gesten. · Nachgelesen 18.12 (2) (Diff seit 970af80c2d): JUMEAU LIVE 1218 · E2 — Import jumeauLiveAn/pulsRelesenBauen ; gezielte Neulesung (q._teil : nur die genannten Lektüren, autopilot_stufen_lesen nur wenn verlangt) ; der 60-s-Takt ruht, wenn der Puls lebt (puls.zeigen), sonst dieselbe Dossier-Lektüre und puls.gelesen() ; nachher liest nach einem « Ja » immer ALLES (laden.voll) ; app.pulsRelesen nur bei Schlüssel AN. Nur Lesen, kein Schreiben. · Nachgelesen 19.12 (Diff seit dc158d345f): BAUSTELLEN 1218 (planspiel:baustellen_1218) : alle Baustellen der KW über ketteAus/baustellenQuellen/lesenBaustellen, Namensbuch nur bei voller Lektüre ; INNEN 1218 (planspiel:innen_ansicht_1218) : innenStammdatenLesen, innenQuellen, innenMotorBauen, Ansichten per import() ; ZEIT 1218 (planspiel:zeit_1218) : zeitHost per import(), außerhalb « Jetzt » keine Geste ; A39 namenNachRecht ; H6 Liste als Schicht. Lesen nur ; keine neue Schreibstelle. · Nachgelesen 19.12c (Diff seit 93edc60ba5): fix:rollen_recht_1219 : autopilot_stufen_lesen et le miroir seulement si rechtOderListe1219(\"sonder.vollzugriff\", profil, PLANSPIEL_LEITUNG) (AUS : PLANSPIEL_LEITUNG.includes) ; PLANSPIEL A5 (planspiel:spiegel_1217, AUS : rien posé) : imports spiegel.js + zustandStand, app.bruecken (getter) et app.spiegelZeilen en lecture seule, Leitung seulement, aucune lecture neuve. Lesen nur. · Nachgelesen 19.12d (Diff seit 884df560b8): E3 planspiel:seit_blick_1218 (AUS : rien n'est lu, q.fil n'existe pas) : le Verlauf par tabelleLesen depuis la dernière heure lue, si rechtOderListe1219(\"verlauf.alle_lesen\", …) ; journal monté par import() de seitHost.jsx ; pulsRelesen relit le fil. Lecture seule. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ]
    ]
   },
@@ -1560,22 +1560,22 @@
     [
      1,
      125,
-     "Reine Einstellen-Logik: normEinstellung (Lohn-Optionen zu, Zeile 50), LOHN_RE lohn|paie|vorschuss|soll.glied.6 grau (58), gesteFuer (Lohn zuerst grau, dann zuordnen, dann frist.<art>.<element>), eingabeAus bildet Schluessel soll.gesamt/glied, selbst.global, selbst.bereich.<x>, profil.<x>.vertretung, frist.*, netz.steuerung.* auf Gesten ab; zuruecknehmenEingabe (soll zuruecksetzen, Frist entfernen, Vertretung/Selbst auf vorher, Netz nie); grundNurLesen. · Nachgelesen 18.12 (Diff seit aebd8d82f0): eingabeAus kennt soll.bestaetigen/zurueck/alle (A2), autopilot.stufe.*/netz.signal.* (A3, a3Eingabe) und autonomie.<id>; zuruecknehmenEingabe für alle/autonomie; jaOptionen liest autonomie. Schreiben nur über die bestehenden Gesten (f.g.ja). · Nachgelesen 19.12d (Diff seit 884df560b8): ROUGES 19.12 ④ : la ligne de geste passe par festZeile (festZeilen1219.js) — fermée au catalogue → grise ; clé AUS : la ligne telle quelle. Aucune écriture neuve."
+     "Reine Einstellen-Logik: normEinstellung (Lohn-Optionen zu, Zeile 50), LOHN_RE lohn|paie|vorschuss|soll.glied.6 grau (58), gesteFuer (Lohn zuerst grau, dann zuordnen, dann frist.<art>.<element>), eingabeAus bildet Schluessel soll.gesamt/glied, selbst.global, selbst.bereich.<x>, profil.<x>.vertretung, frist.*, netz.steuerung.* auf Gesten ab; zuruecknehmenEingabe (soll zuruecksetzen, Frist entfernen, Vertretung/Selbst auf vorher, Netz nie); grundNurLesen. · Nachgelesen 18.12 (Diff seit aebd8d82f0): eingabeAus kennt soll.bestaetigen/zurueck/alle (A2), autopilot.stufe.*/netz.signal.* (A3, a3Eingabe) und autonomie.<id>; zuruecknehmenEingabe für alle/autonomie; jaOptionen liest autonomie. Schreiben nur über die bestehenden Gesten (f.g.ja). · Nachgelesen 19.12d (Diff seit 884df560b8): ROUGES 19.12 ④ : la ligne de geste passe par festZeile (festZeilen1219.js) — fermée au catalogue → grise ; clé AUS : la ligne telle quelle. Aucune écriture neuve. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ],
     [
      126,
      250,
-     "zeilenFuer: jede Maquette-Einstellung ohne Gesten-Adapter oder ohne direkte Eingabe wird stand 'nicht' (Zeile 131: wird hier nicht eingestellt) — diese Regler der Stadt haben keine Wirkung; probeMachen ruft geste.probe ohne Schreiben; jaMachen verlangt darf und erfolgreiche Probe derselben Eingabe, ruft geste.ja (schreibt ueber RPC), dann nachher-Neulesung und Rueckweg-Eintrag; zuruecknehmen ruft geste.ja mit Rueckweg-Eingabe; wertText/schrittWert Anzeige. · Nachgelesen 18.12 (Diff seit aebd8d82f0): eingabeAus kennt soll.bestaetigen/zurueck/alle (A2), autopilot.stufe.*/netz.signal.* (A3, a3Eingabe) und autonomie.<id>; zuruecknehmenEingabe für alle/autonomie; jaOptionen liest autonomie. Schreiben nur über die bestehenden Gesten (f.g.ja). · Nachgelesen 19.12d (Diff seit 884df560b8): ROUGES 19.12 ④ : la ligne de geste passe par festZeile (festZeilen1219.js) — fermée au catalogue → grise ; clé AUS : la ligne telle quelle. Aucune écriture neuve."
+     "zeilenFuer: jede Maquette-Einstellung ohne Gesten-Adapter oder ohne direkte Eingabe wird stand 'nicht' (Zeile 131: wird hier nicht eingestellt) — diese Regler der Stadt haben keine Wirkung; probeMachen ruft geste.probe ohne Schreiben; jaMachen verlangt darf und erfolgreiche Probe derselben Eingabe, ruft geste.ja (schreibt ueber RPC), dann nachher-Neulesung und Rueckweg-Eintrag; zuruecknehmen ruft geste.ja mit Rueckweg-Eingabe; wertText/schrittWert Anzeige. · Nachgelesen 18.12 (Diff seit aebd8d82f0): eingabeAus kennt soll.bestaetigen/zurueck/alle (A2), autopilot.stufe.*/netz.signal.* (A3, a3Eingabe) und autonomie.<id>; zuruecknehmenEingabe für alle/autonomie; jaOptionen liest autonomie. Schreiben nur über die bestehenden Gesten (f.g.ja). · Nachgelesen 19.12d (Diff seit 884df560b8): ROUGES 19.12 ④ : la ligne de geste passe par festZeile (festZeilen1219.js) — fermée au catalogue → grise ; clé AUS : la ligne telle quelle. Aucune écriture neuve. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ]
    ]
   },
   "src/modules/planspiel1215/host/gestenBruecke.js": {
-   "lignes": 296,
+   "lignes": 300,
    "tranches": [
     [
      1,
-     296,
-     "Bruecke Stadt -> Gesten (window.PL_APP.einstellen): eingabeAus fuer soll.gesamt/glied 2-5,7 (nie 6), selbst.global/bereich, frist.*, profil.*.vertretung; netz.* hat hier keine Eingabe (null). einstellenBauen: art/darf/probe/ja; LOHN_RE grau (Zeile 40); ja ruft geste.ja mit profil/rechte (Zeile 62) und nachher-Neulesung. Schluessel ohne Geste: nur Probe in der Stadt, nichts gespeichert. · Nachgelesen 18.12 (Diff seit c4d845953b): Rein: autonomieEinstellung/autonomieWert/einstellenZusatz (Stufe einer Katalogzeile, Lohn grau, Stufe 5 und über der Grenze gesperrt); sollQuellen/sollGestenWert/sollZusatz (A2, Bahnhof 2-5 und 7); a3Eingabe/a3Wert/autopilotZusatz/netzZusatz (A3: Autopilot = Selbstständigkeit des Bereichs über Geste selbst, Netz-Stufe 0-3 über Geste netz, Grenze vom Server, Lohn nie). Das einzige Schreiben bleibt f.g.ja (Zeile der Brücke), jaLesen wählt die Lektüre."
+     300,
+     "Bruecke Stadt -> Gesten (window.PL_APP.einstellen): eingabeAus fuer soll.gesamt/glied 2-5,7 (nie 6), selbst.global/bereich, frist.*, profil.*.vertretung; netz.* hat hier keine Eingabe (null). einstellenBauen: art/darf/probe/ja; LOHN_RE grau (Zeile 40); ja ruft geste.ja mit profil/rechte (Zeile 62) und nachher-Neulesung. Schluessel ohne Geste: nur Probe in der Stadt, nichts gespeichert. · Nachgelesen 18.12 (Diff seit c4d845953b): Rein: autonomieEinstellung/autonomieWert/einstellenZusatz (Stufe einer Katalogzeile, Lohn grau, Stufe 5 und über der Grenze gesperrt); sollQuellen/sollGestenWert/sollZusatz (A2, Bahnhof 2-5 und 7); a3Eingabe/a3Wert/autopilotZusatz/netzZusatz (A3: Autopilot = Selbstständigkeit des Bereichs über Geste selbst, Netz-Stufe 0-3 über Geste netz, Grenze vom Server, Lohn nie). Das einzige Schreiben bleibt f.g.ja (Zeile der Brücke), jaLesen wählt die Lektüre. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ]
    ]
   },
@@ -1590,12 +1590,12 @@
    ]
   },
   "src/modules/planspiel1215/host/neuMalen.js": {
-   "lignes": 12,
+   "lignes": 13,
    "tranches": [
     [
      1,
-     12,
-     "neuMalen: setzt window.PL.motor.liveSetzen mit PL_APP.werte und malt die offene Frage der Stadt neu; Fehler werden geschluckt. Nur Anzeige. · Nachgelesen 18.12 (Diff seit 92a029a9c9): HOTFIX/FIDÉLITÉ 16.12 — die Karte wird nach den Lektüren neu gezeichnet; Dossiers und beobachtete Fakten werden angezeigt. Nur Anzeige."
+     13,
+     "neuMalen: setzt window.PL.motor.liveSetzen mit PL_APP.werte und malt die offene Frage der Stadt neu; Fehler werden geschluckt. Nur Anzeige. · Nachgelesen 18.12 (Diff seit 92a029a9c9): HOTFIX/FIDÉLITÉ 16.12 — die Karte wird nach den Lektüren neu gezeichnet; Dossiers und beobachtete Fakten werden angezeigt. Nur Anzeige. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ]
    ]
   },
@@ -1605,7 +1605,7 @@
     [
      1,
      94,
-     "LESER der Planspiel-Stadt: soll (zwilling_soll_lesen), regler (zwilling_regler_lesen), selbst (zwilling_selbststaendigkeit_lesen), meinZwilling, dossiers (ablaufGesten.liste: state:ketten + koordination), modelle nur Leitung (tagesbericht_ablaeufe_lesen) plus LESER_PLUS; quellenLesen parallel mit null bei Fehler, Schalterkarte; rechteAus: sollRegeln/reglerRegeln/selbstDarf aus Serverantwort, netzLeitung = master/chefin lokal (Zeile 64); schritteAus. Rein lesend. · Nachgelesen 18.12 (Diff seit 8cba4a8774): Neuer Leser autonomie: reglerPorten().autonomieLesen() nur für die Leitung; rechteAus.autonomieDarf aus darf_autonomie. Nur Lesen. · Nachgelesen 19.12c (Diff seit 93edc60ba5): fix:rollen_recht_1219 : LESER autonomie/modelle et rechteAus.netzLeitung par rechtOderListe1219(\"sonder.vollzugriff\", …) ; VITESSE 4 · 2 (perf:planspiel_vorladen_1219, AUS : jamais appelée) : quellenVorziehen part au clic, la première lecture par défaut (même profil, même jour, < VORGEZOGEN_MS 30 s) reprend la promesse, une fois ; _vorgezogenVergessen pour les bancs. Mêmes lectures, aucune écriture."
+     "LESER der Planspiel-Stadt: soll (zwilling_soll_lesen), regler (zwilling_regler_lesen), selbst (zwilling_selbststaendigkeit_lesen), meinZwilling, dossiers (ablaufGesten.liste: state:ketten + koordination), modelle nur Leitung (tagesbericht_ablaeufe_lesen) plus LESER_PLUS; quellenLesen parallel mit null bei Fehler, Schalterkarte; rechteAus: sollRegeln/reglerRegeln/selbstDarf aus Serverantwort, netzLeitung = master/chefin lokal (Zeile 64); schritteAus. Rein lesend. · Nachgelesen 18.12 (Diff seit 8cba4a8774): Neuer Leser autonomie: reglerPorten().autonomieLesen() nur für die Leitung; rechteAus.autonomieDarf aus darf_autonomie. Nur Lesen. · Nachgelesen 19.12c (Diff seit 93edc60ba5): fix:rollen_recht_1219 : LESER autonomie/modelle et rechteAus.netzLeitung par rechtOderListe1219(\"sonder.vollzugriff\", …) ; VITESSE 4 · 2 (perf:planspiel_vorladen_1219, AUS : jamais appelée) : quellenVorziehen part au clic, la première lecture par défaut (même profil, même jour, < VORGEZOGEN_MS 30 s) reprend la promesse, une fois ; _vorgezogenVergessen pour les bancs. Mêmes lectures, aucune écriture. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ]
    ]
   },
@@ -1615,7 +1615,7 @@
     [
      1,
      76,
-     "LESER_PLUS (leitstand, eskalation netz_eskalation_lesen, draehte, netzVerlauf 28 Tage, verteilung zwilling_katalog_stand, ereignisStarts, katalog zwilling_katalog_lesen, verteilungLesung, traeger nur unter concept:ablaeufe_v2_1216 und fix:nur_hauptprofil_1213) mit vielen Importen (autopilotAn/autopilotStufe, ZWILLING_GESCHUETZT, KATALOG_KETTEN, PROFIL_REGELKREISE); traegerOhneNamen entfernt Namen; ketteAus wie Leitstand. · Nachgelesen 18.12 (Diff seit 42da15917a): KORREKTUR 16.12 — ketteAus über das Modell des Leitstands (leitstandRechnen, zeitraumHotfix; unter hotfix:eine_quelle_1216 wocheQuelle), Cache je Lektüre; projekteDerWoche (echte Projekte, höchstens 3); verantwortung.js und Träger-Lektüre entfernt; signalPlanFuer (katalogTor). Nur Lesen und Rechnen. · Nachgelesen 19.12 (Diff seit dc158d345f): ZEIT 1218 : ketteAus/projekteDerWoche/quellenFuer nehmen `zeitraum` (Position des Zeitreglers ; AUS : nie übergeben, Startfenster wie vorher) ; D1 1218 : verteilungFuer(katalog1217An(), …) (planspiel:katalog_1217_1218 ; AUS : dieselbe Referenz). Rein, kein Schreiben. · Nachgelesen 19.12c (Diff seit 93edc60ba5): fix:rollen_recht_1219 : import rechtOderListe1219, l'ansicht cockpit lit !rechtOderListe1219(\"sonder.vollzugriff\", profil, PLANSPIEL_LEITUNG) (AUS : !PLANSPIEL_LEITUNG.includes). Rein."
+     "LESER_PLUS (leitstand, eskalation netz_eskalation_lesen, draehte, netzVerlauf 28 Tage, verteilung zwilling_katalog_stand, ereignisStarts, katalog zwilling_katalog_lesen, verteilungLesung, traeger nur unter concept:ablaeufe_v2_1216 und fix:nur_hauptprofil_1213) mit vielen Importen (autopilotAn/autopilotStufe, ZWILLING_GESCHUETZT, KATALOG_KETTEN, PROFIL_REGELKREISE); traegerOhneNamen entfernt Namen; ketteAus wie Leitstand. · Nachgelesen 18.12 (Diff seit 42da15917a): KORREKTUR 16.12 — ketteAus über das Modell des Leitstands (leitstandRechnen, zeitraumHotfix; unter hotfix:eine_quelle_1216 wocheQuelle), Cache je Lektüre; projekteDerWoche (echte Projekte, höchstens 3); verantwortung.js und Träger-Lektüre entfernt; signalPlanFuer (katalogTor). Nur Lesen und Rechnen. · Nachgelesen 19.12 (Diff seit dc158d345f): ZEIT 1218 : ketteAus/projekteDerWoche/quellenFuer nehmen `zeitraum` (Position des Zeitreglers ; AUS : nie übergeben, Startfenster wie vorher) ; D1 1218 : verteilungFuer(katalog1217An(), …) (planspiel:katalog_1217_1218 ; AUS : dieselbe Referenz). Rein, kein Schreiben. · Nachgelesen 19.12c (Diff seit 93edc60ba5): fix:rollen_recht_1219 : import rechtOderListe1219, l'ansicht cockpit lit !rechtOderListe1219(\"sonder.vollzugriff\", profil, PLANSPIEL_LEITUNG) (AUS : !PLANSPIEL_LEITUNG.includes). Rein. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ],
     [
      77,
@@ -1625,12 +1625,12 @@
    ]
   },
   "src/modules/planspiel1215/host/schalter.js": {
-   "lignes": 128,
+   "lignes": 221,
    "tranches": [
     [
      1,
-     128,
-     "Schalter concept:planspiel_1215 (planspielAn, AUS = altes Mein Zwilling), PLANSPIEL_PROFILE (15 Bueroprofile inkl. lohn), PLANSPIEL_LEITUNG chefin/master; ABLAEUFE_V2_SCHALTER concept:ablaeufe_v2_1216 (ablaeufeV2An liest Karte, nur 'an'). Keine Schreibgeste. · Nachgelesen 18.12 (Diff seit 0da70f4e0c): PUPITRE 1217 — vier Schlüssel (pupitre, pupitre_regeln, pupitre_motor, pupitre_stopp), je ein reiner Leser der Karte. Kein Schreiben. · Nachgelesen 18.12 (2) (Diff seit 970af80c2d): JUMEAU LIVE 1218 — neuer Schlüssel planspiel:jumeau_live_1218 (JUMEAU_LIVE_SCHALTER) und sein reiner Leser jumeauLiveAn (nur « an » zählt). Kein Schreiben. · Nachgelesen 19.12 (Diff seit dc158d345f): Drei neue Schlüssel mit reinem Leser (nur « an » zählt) : planspiel:baustellen_1218 (baustellenAn), planspiel:design_premium_1218 (designAn, nur Form), planspiel:katalog_1217_1218 (katalog1217An). Kein Schreiben."
+     221,
+     "Schalter concept:planspiel_1215 (planspielAn, AUS = altes Mein Zwilling), PLANSPIEL_PROFILE (15 Bueroprofile inkl. lohn), PLANSPIEL_LEITUNG chefin/master; ABLAEUFE_V2_SCHALTER concept:ablaeufe_v2_1216 (ablaeufeV2An liest Karte, nur 'an'). Keine Schreibgeste. · Nachgelesen 18.12 (Diff seit 0da70f4e0c): PUPITRE 1217 — vier Schlüssel (pupitre, pupitre_regeln, pupitre_motor, pupitre_stopp), je ein reiner Leser der Karte. Kein Schreiben. · Nachgelesen 18.12 (2) (Diff seit 970af80c2d): JUMEAU LIVE 1218 — neuer Schlüssel planspiel:jumeau_live_1218 (JUMEAU_LIVE_SCHALTER) und sein reiner Leser jumeauLiveAn (nur « an » zählt). Kein Schreiben. · Nachgelesen 19.12 (Diff seit dc158d345f): Drei neue Schlüssel mit reinem Leser (nur « an » zählt) : planspiel:baustellen_1218 (baustellenAn), planspiel:design_premium_1218 (designAn, nur Form), planspiel:katalog_1217_1218 (katalog1217An). Kein Schreiben. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ]
    ]
   },
@@ -1640,7 +1640,7 @@
     [
      1,
      7,
-     "Spaet geladenes Modul: re-exportiert appDatenLaden, quellenLesen, schritteAusLesen und die Vues PlanspielAusnahmen/PlanspielEinstellen als einziger import()-Punkt (Chunk-Plan). Keine Logik. · Nachgelesen 19.12c (Diff seit 93edc60ba5): VITESSE 4 : réexporte quellenVorziehen de quellen.js (perf:planspiel_vorladen_1219 ; AUS : jamais appelée). Rien d'autre."
+     "Spaet geladenes Modul: re-exportiert appDatenLaden, quellenLesen, schritteAusLesen und die Vues PlanspielAusnahmen/PlanspielEinstellen als einziger import()-Punkt (Chunk-Plan). Keine Logik. · Nachgelesen 19.12c (Diff seit 93edc60ba5): VITESSE 4 : réexporte quellenVorziehen de quellen.js (perf:planspiel_vorladen_1219 ; AUS : jamais appelée). Rien d'autre. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ]
    ]
   },
@@ -1810,26 +1810,26 @@
    ]
   },
   "src/modules/planspiel1215/lesen/regelkreis.js": {
-   "lignes": 439,
+   "lignes": 460,
    "tranches": [
     [
      1,
-     131,
-     "Leser O3 Regelkreis (rein): Quellen zwilling_soll_lesen, zwilling_kette_woche_lesen, ketteSumme, zwilling_selbststaendigkeit_lesen, zwilling_fristen_wirksam, netz_eskalation_lesen, tagesbericht_draehte_lesen, Regel-Listen; REGELN_PROFILE master/chefin; Schalter zwilling:q1_konzept_1213, zwilling:eskalation_1204; zahlText/dauerText, montagVon (Berlin); sollGarde bildet Serverwache nach (Bedingung immer abgelehnt, Glied nur gemessen, gesamt braucht Kette); sollWert."
-    ],
-    [
      132,
-     249,
-     "regelkreisTeil: Eintraege Gesamt-Ziel und Glieder 2-7 mit darfEinstellen = Leitung && darf_regeln && Garde frei, Bedingungen gesperrt, Luecke/Engpass/Ist aus ketteSumme; SELBST_STUFE_SATZ 1-5; selbstSatz; selbstTeil: globale Stufe und Bereichsstufen (wirksam, eigene), darfEinstellen nur chefin mit darf, Lohn immer Stufe 1 gesperrt (Zeile 228-229, Schutz), Vorschau allein/nach_ja/bleiben. · Nachgelesen 18.12 (Diff seit aebd8d82f0): KORREKTUR 16.12 — Σ, Engpass und Ist je Glied aus leitstandRechnen (Regel unter_soll/verlust, KW, offen, geschätzt); Selbstständigkeit mit dem Satz des Regler-Schirms. Rein."
+     "Leser O3 Regelkreis (rein): Quellen zwilling_soll_lesen, zwilling_kette_woche_lesen, ketteSumme, zwilling_selbststaendigkeit_lesen, zwilling_fristen_wirksam, netz_eskalation_lesen, tagesbericht_draehte_lesen, Regel-Listen; REGELN_PROFILE master/chefin; Schalter zwilling:q1_konzept_1213, zwilling:eskalation_1204; zahlText/dauerText, montagVon (Berlin); sollGarde bildet Serverwache nach (Bedingung immer abgelehnt, Glied nur gemessen, gesamt braucht Kette); sollWert. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ],
     [
-     250,
-     339,
+     133,
+     251,
+     "regelkreisTeil: Eintraege Gesamt-Ziel und Glieder 2-7 mit darfEinstellen = Leitung && darf_regeln && Garde frei, Bedingungen gesperrt, Luecke/Engpass/Ist aus ketteSumme; SELBST_STUFE_SATZ 1-5; selbstSatz; selbstTeil: globale Stufe und Bereichsstufen (wirksam, eigene), darfEinstellen nur chefin mit darf, Lohn immer Stufe 1 gesperrt (Zeile 228-229, Schutz), Vorschau allein/nach_ja/bleiben. · Nachgelesen 18.12 (Diff seit aebd8d82f0): KORREKTUR 16.12 — Σ, Engpass und Ist je Glied aus leitstandRechnen (Regel unter_soll/verlust, KW, offen, geschätzt); Selbstständigkeit mit dem Satz des Regler-Schirms. Rein. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
+    ],
+    [
+     252,
+     341,
      "fristGilt (Profil vor Firma) und fristenTeil (Katalog vs. eingestellte Frist, Projekte, darfEinstellen Leitung); standardKette, eskalationJeSchritt: auf geschuetzten Schritten (Lohn, Geld, Kunde, nicht frei) sind Paliers 2 Vertretung und 4 GF zu (Zeile 293-295, Schutz); eskalationTeil: Standard-Kette, geschuetzte Schritte, eigene Ketten nur GF bei zwilling:eskalation_1204. Nur Anzeige."
     ],
     [
-     340,
-     439,
+     342,
+     460,
      "drahtKatalogFuer wie Verbindungen-Schirm, D1_ZEILEN (Entscheidungen 28.11), drahtZahlen (ja vorschlagen/aus, nein, offen); draehteTeil: Text 'Ein Draht erzeugt heute immer nur einen Vorschlag' (Zeile 362), nur GF entscheidet; regelnZahlen/regelnTeil zaehlt aktive Regeln; lesenRegelkreis setzt alle Teile zusammen. Rein lesend, keine Schreibgeste."
     ]
    ]
@@ -1895,22 +1895,22 @@
    ]
   },
   "src/modules/zwillingMa/ZwillingMaAnsicht.jsx": {
-   "lignes": 188,
+   "lignes": 183,
    "tranches": [
     [
      1,
-     77,
-     "Kopf, lokales CSS zwma- mit Haus-Tokens, zwmaStilEinsetzen setzt Style-Tag, geheZu navigiert per pushState+popstate zum Schirm einer Geste (Shell prüft Recht). Kein Datenschreiben."
+     69,
+     "Kopf, lokales CSS zwma- mit Haus-Tokens, zwmaStilEinsetzen setzt Style-Tag, geheZu navigiert per pushState+popstate zum Schirm einer Geste (Shell prüft Recht). Kein Datenschreiben. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ],
     [
-     78,
-     140,
-     "FadenZeile/BereichKarte/ZwillingMaDarstellung: rendern Fäden (wer am Zug, seit, Einbehalt-Betrag, Blockiert-Grund, Geste als Link), Chips bei dir/beim Büro/blockiert, Kettenbrüche nur in Bürosicht. maKetteOhneLohnwort filtert Lohnwörter in MA-Sicht (Schlüssel ma:mein_zwilling_sichtbar_1214). Nur Anzeige."
+     70,
+     133,
+     "FadenZeile/BereichKarte/ZwillingMaDarstellung: rendern Fäden (wer am Zug, seit, Einbehalt-Betrag, Blockiert-Grund, Geste als Link), Chips bei dir/beim Büro/blockiert, Kettenbrüche nur in Bürosicht. maKetteOhneLohnwort filtert Lohnwörter in MA-Sicht (Schlüssel ma:mein_zwilling_sichtbar_1214). Nur Anzeige. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ],
     [
-     141,
-     188,
-     "MeinStand (MA-Sicht) und ZwillingMaFiche (Bürosicht) bauen die Kette via useZwillingQuellen+ketteBauen; useKonten liest Kontenliste aus Cache oder Edge-Funktion admin-accounts action list (nur Lesen). Kein Schreibgeste, kein Autonomie-Regler."
+     134,
+     183,
+     "MeinStand (MA-Sicht) und ZwillingMaFiche (Bürosicht) bauen die Kette via useZwillingQuellen+ketteBauen; useKonten liest Kontenliste aus Cache oder Edge-Funktion admin-accounts action list (nur Lesen). Kein Schreibgeste, kein Autonomie-Regler. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ]
    ]
   },
@@ -2260,17 +2260,17 @@
    ]
   },
   "src/modules/zwillingRegler/conceptReste/KetteReste.jsx": {
-   "lignes": 201,
+   "lignes": 202,
    "tranches": [
     [
      1,
-     100,
-     "Kopf/CSS zkr-* (Schlüssel zwilling:concept_reste_1213) unter der Kette der Stunde; BedingungenInOrdnung fasst grüne Bedingungen zu einer Zeile zusammen. Nur Darstellung."
+     101,
+     "Kopf/CSS zkr-* (Schlüssel zwilling:concept_reste_1213) unter der Kette der Stunde; BedingungenInOrdnung fasst grüne Bedingungen zu einer Zeile zusammen. Nur Darstellung. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ],
     [
-     101,
-     201,
-     "KetteReste: misst Wochen (wochenMessen/ketteSumme), planSchichten, Ampel je Glied gegen Soll, Lückentrend mit Prognose (geschätzt), Totzeit je Regelkreis mit Grenze/Beobachter, Drill Glied→Projekt→Profil→Aktion mit Navigation onGehZu, SchichtLv. Reine Analyse/Anzeige, keine Schreibgeste, keine Stufe."
+     102,
+     202,
+     "KetteReste: misst Wochen (wochenMessen/ketteSumme), planSchichten, Ampel je Glied gegen Soll, Lückentrend mit Prognose (geschätzt), Totzeit je Regelkreis mit Grenze/Beobachter, Drill Glied→Projekt→Profil→Aktion mit Navigation onGehZu, SchichtLv. Reine Analyse/Anzeige, keine Schreibgeste, keine Stufe. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ]
    ]
   },
@@ -2750,22 +2750,22 @@
    ]
   },
   "src/modules/zwillingRegler/etape5/ZwillingModulBand.jsx": {
-   "lignes": 195,
+   "lignes": 202,
    "tranches": [
     [
      1,
-     90,
-     "Kopf, Importe (modulBandAn, wasWaereUeberallAn, simAbsichtSetzen, ablaufSimSetzen, useBandHandeln, BandPremium), tagKurz-Format, CSS der Band, KETTE_WORT. Keine Schreibgeste außer den importierten Sim-Absicht-Setzern."
-    ],
-    [
      91,
-     135,
-     "Warum-Kette (warumKette), BandGehandelt zeigt 'Vom Zwilling erledigt' mit Rückgängig (h.rueckgaengig aus useBandHandeln — eigentliche Selbsthandlung lebt in verhalten/bandHandeln.js, nicht hier). ZwillingModulBand: bandStand berechnen, zwillingMelden legt Stand ab (KV im Speicher), useBandHandeln nur wenn bandAn und nicht Premium."
+     "Kopf, Importe (modulBandAn, wasWaereUeberallAn, simAbsichtSetzen, ablaufSimSetzen, useBandHandeln, BandPremium), tagKurz-Format, CSS der Band, KETTE_WORT. Keine Schreibgeste außer den importierten Sim-Absicht-Setzern. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ],
     [
+     92,
      136,
-     195,
-     "Render: WasWaere-Knopf/Panel, Premium-Band-Weiche, Satz 'Punkte warten hier', beste Aktion öffnet Anker, Simulator-Knopf setzt simAbsicht/ablaufSim (lokaler Zustand) und navigiert; Liste der Fälle mit Warum/BandReste/VerbundenKnopf, AbwesenheitErsatz bei Regel ausfall. Lohn-Schutz blendet Anzahl/Baustelle aus."
+     "Warum-Kette (warumKette), BandGehandelt zeigt 'Vom Zwilling erledigt' mit Rückgängig (h.rueckgaengig aus useBandHandeln — eigentliche Selbsthandlung lebt in verhalten/bandHandeln.js, nicht hier). ZwillingModulBand: bandStand berechnen, zwillingMelden legt Stand ab (KV im Speicher), useBandHandeln nur wenn bandAn und nicht Premium. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
+    ],
+    [
+     137,
+     202,
+     "Render: WasWaere-Knopf/Panel, Premium-Band-Weiche, Satz 'Punkte warten hier', beste Aktion öffnet Anker, Simulator-Knopf setzt simAbsicht/ablaufSim (lokaler Zustand) und navigiert; Liste der Fälle mit Warum/BandReste/VerbundenKnopf, AbwesenheitErsatz bei Regel ausfall. Lohn-Schutz blendet Anzahl/Baustelle aus. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ]
    ]
   },
@@ -2910,12 +2910,12 @@
    ]
   },
   "src/modules/zwillingRegler/etape6/components/Vorausblick.jsx": {
-   "lignes": 245,
+   "lignes": 246,
    "tranches": [
     [
      1,
      60,
-     "Vorausblick-Karte in der Lage (Schlüssel zwilling:ablauf_kontrolle_1213, Zusatz zwilling:alle_sinne_1213): Importe Prognose-Ist (n3:q2_reste_1213), Q2-Abwesenheitsprognose, Q3-O2; NEU_MS 5 Minuten, QUELLE_TEXT, CSS. Keine Schreibgeste."
+     "Vorausblick-Karte in der Lage (Schlüssel zwilling:ablauf_kontrolle_1213, Zusatz zwilling:alle_sinne_1213): Importe Prognose-Ist (n3:q2_reste_1213), Q2-Abwesenheitsprognose, Q3-O2; NEU_MS 5 Minuten, QUELLE_TEXT, CSS. Keine Schreibgeste. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ],
     [
      61,
@@ -2924,12 +2924,12 @@
     ],
     [
      103,
-     136,
-     "Vorausblick-Komponente: Rechnung nach erstem Render und alle 5 Minuten im Browser-Intervall, Ergebnis per vorausblickMelden an die Band (q2An); unter prognoseIstAn prognoseIstNachziehen (schreibt laut Kommentar eine Tagesaufnahme, Datei in q2rest, nicht in diesem Lot). Premium-Weiche."
+     137,
+     "Vorausblick-Komponente: Rechnung nach erstem Render und alle 5 Minuten im Browser-Intervall, Ergebnis per vorausblickMelden an die Band (q2An); unter prognoseIstAn prognoseIstNachziehen (schreibt laut Kommentar eine Tagesaufnahme, Datei in q2rest, nicht in diesem Lot). Premium-Weiche. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ],
     [
-     137,
-     245,
+     138,
+     246,
      "Darstellung: Abdeckung je KW mit Defizit/Funktionen, fehlende Quellen 'teilweise gemessen', ablaufende Nachweise vor Einsatz, Abwesenheiten je KW, LV-Budget bis Projektende (geschätzt markiert), ungewöhnliche Planwerte. Reines Informieren (Stufe 1), keine Aktion, keine Autonomiestufe."
     ]
    ]
@@ -2945,16 +2945,16 @@
    ]
   },
   "src/modules/zwillingRegler/etape7/KettenZiele.jsx": {
-   "lignes": 118,
+   "lignes": 119,
    "tranches": [
     [
      1,
-     61,
-     "Ketten-Ziele im Regler (Schlüssel zwilling:regler_1213 und zwilling:stundenkette_1213): kettenZieleRechnen misst Ist je Glied 2–7 als Anteil der beauftragten Stunden (wochenMessen/ketteSumme), Soll aus sollJeGlieder; geste() schreibt über sollSetzen (RPC zwilling_soll_setzen, Tabelle zwilling_soll) ziel glied:N mit bestaetigen/ersetzen/zuruecksetzen; Fehler 23514 unter q1Konzept: kein Soll ohne Messung."
+     62,
+     "Ketten-Ziele im Regler (Schlüssel zwilling:regler_1213 und zwilling:stundenkette_1213): kettenZieleRechnen misst Ist je Glied 2–7 als Anteil der beauftragten Stunden (wochenMessen/ketteSumme), Soll aus sollJeGlieder; geste() schreibt über sollSetzen (RPC zwilling_soll_setzen, Tabelle zwilling_soll) ziel glied:N mit bestaetigen/ersetzen/zuruecksetzen; Fehler 23514 unter q1Konzept: kein Soll ohne Messung. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ],
     [
-     62,
-     118,
+     63,
+     119,
      "Darstellung der Glieder mit Balken, Engpass-Marke, Ist/Soll; Schreibknöpfe nur wenn Server darf_regeln=true liefert (Recht kommt vom Server, Leitung); Übernehmen/Wieder ableiten/Ersetzen (0–100 %). KettenZiele-Hülle nur unter stundenKetteAn. Soll ist ein Zielwert, keine Autonomiestufe; löst nichts aus."
     ]
    ]
@@ -2995,7 +2995,7 @@
    ]
   },
   "src/modules/zwillingRegler/etape7/stand.js": {
-   "lignes": 109,
+   "lignes": 116,
    "tranches": [
     [
      1,
@@ -3004,12 +3004,12 @@
     ],
     [
      48,
-     95,
-     "reglerPorten: RPCs zwilling_regler_lesen, zwilling_regler_ziel, zwilling_autonomie_lesen, zwilling_frist_setzen, zwilling_regler_soll_setzen, zwilling_autonomie_setzen (p_id, p_stufe — die Stufe je Katalogzeile), zwilling_szenario_vorschau/speichern/annehmen/uebernehmen/angewendet/verwerfen; jede Schreibung zusätzlich in Verlauf. Recht serverseitig (zwilling_regler_garde). · Nachgelesen 18.12 (Diff seit f3e643a62a): FIX-SERVEUR 16.12 B1 — lesen/autonomieLesen über freigabeTor (zwilling:freigabe_vorab_1216; AUS = der Aufruf von gestern); Refus FREIGABE. Nur Lesen."
+     102,
+     "reglerPorten: RPCs zwilling_regler_lesen, zwilling_regler_ziel, zwilling_autonomie_lesen, zwilling_frist_setzen, zwilling_regler_soll_setzen, zwilling_autonomie_setzen (p_id, p_stufe — die Stufe je Katalogzeile), zwilling_szenario_vorschau/speichern/annehmen/uebernehmen/angewendet/verwerfen; jede Schreibung zusätzlich in Verlauf. Recht serverseitig (zwilling_regler_garde). · Nachgelesen 18.12 (Diff seit f3e643a62a): FIX-SERVEUR 16.12 B1 — lesen/autonomieLesen über freigabeTor (zwilling:freigabe_vorab_1216; AUS = der Aufruf von gestern); Refus FREIGABE. Nur Lesen. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ],
     [
-     96,
-     109,
+     103,
+     116,
      "STUFEN 1 Informieren, 2 Vorschlagen, 3 Nach Ja ausführen, 4 Selbst in Grenzen, 5 Lernt selbst ('Noch nicht verfügbar'); rejeuText. Definition der Stufen, keine Ausführung."
     ]
    ]
@@ -3070,12 +3070,12 @@
    ]
   },
   "src/modules/zwillingRegler/kettePremium/KettePremium.jsx": {
-   "lignes": 469,
+   "lignes": 470,
    "tranches": [
     [
      1,
      150,
-     "Kopf (Schlüssel zwilling:kette_premium_1213), Importe wahrheit.js, VertragListe, useMitLnFakten, lvZeileText, sollSetzen/refusText aus stundenKetteLaden; Formatierer; erster Teil der CSS-Zeichenkette (Kennzahlen, Glieder, Balken, Bedingungen). Keine Logik mit Wirkung."
+     "Kopf (Schlüssel zwilling:kette_premium_1213), Importe wahrheit.js, VertragListe, useMitLnFakten, lvZeileText, sollSetzen/refusText aus stundenKetteLaden; Formatierer; erster Teil der CSS-Zeichenkette (Kennzahlen, Glieder, Balken, Bedingungen). Keine Logik mit Wirkung. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ],
     [
      151,
@@ -3085,12 +3085,12 @@
     [
      251,
      348,
-     "KettePremium: ketteBerechnen über Plan + LN-Fakten, Lücke, offen, Engpass; geste() schreibt Soll je Glied über sollSetzen (RPC zwilling_soll_setzen) bestaetigen/zuruecksetzen/ersetzen nur wenn darf (vom Host); Detail je Glied mit Teile je Baustelle, VertragListe, LnFaktenListe, PremiumDrill."
+     "KettePremium: ketteBerechnen über Plan + LN-Fakten, Lücke, offen, Engpass; geste() schreibt Soll je Glied über sollSetzen (RPC zwilling_soll_setzen) bestaetigen/zuruecksetzen/ersetzen nur wenn darf (vom Host); Detail je Glied mit Teile je Baustelle, VertragListe, LnFaktenListe, PremiumDrill. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ],
     [
      349,
-     469,
-     "Darstellung Kennzahlen (Beauftragt, Angekommen, Lücke, Engpass), Weg der Stunden mit 7 Gliedern, Verlust zwischen Gliedern, Soll-Marke; Bedingungen blockiert/nicht gemessen/in Ordnung der nächsten 4 Wochen. Erkennt Engpass, löst aber keinen Ablauf aus; kein Regler, keine Stufe."
+     470,
+     "Darstellung Kennzahlen (Beauftragt, Angekommen, Lücke, Engpass), Weg der Stunden mit 7 Gliedern, Verlust zwischen Gliedern, Soll-Marke; Bedingungen blockiert/nicht gemessen/in Ordnung der nächsten 4 Wochen. Erkennt Engpass, löst aber keinen Ablauf aus; kein Regler, keine Stufe. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ]
    ]
   },
@@ -3130,52 +3130,52 @@
     [
      1,
      70,
-     "LV-Beobachter (zwilling:messung_alles_1213): Importe weekEinsaetze aus lib/woche.js (Lohn-geschützt, Lohn — D-LOHN), planSchichten, totzeitMessen, beobachterSchaetzen, lvAbrufe; lvHuelle summiert LV+NT der Stundenpositionen und letzten Abruf ≤ heute; wochenEinmal dedupliziert Wochen. Rein, kein Schreiben."
+     "LV-Beobachter (zwilling:messung_alles_1213): Importe weekEinsaetze aus lib/woche.js (Lohn-geschützt, Lohn — D-LOHN), planSchichten, totzeitMessen, beobachterSchaetzen, lvAbrufe; lvHuelle summiert LV+NT der Stundenpositionen und letzten Abruf ≤ heute; wochenEinmal dedupliziert Wochen. Rein, kein Schreiben. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ],
     [
      71,
      160,
-     "lvBeobachtenSchichten schätzt je Projekt abgerufen + vergangen (Totzeit-Quote) + bestätigt geplant, Spanne, Rest und Ton ueber/knapp/ok, immer geschaetzt=true; lvBeobachten ordnet Schichten per gehoertZuProjekt Projekten zu; lvZeileText formuliert. Erkennt drohende LV-Überschreitung, löst aber nichts aus (kein Nachtrag, keine Stufe)."
+     "lvBeobachtenSchichten schätzt je Projekt abgerufen + vergangen (Totzeit-Quote) + bestätigt geplant, Spanne, Rest und Ton ueber/knapp/ok, immer geschaetzt=true; lvBeobachten ordnet Schichten per gehoertZuProjekt Projekten zu; lvZeileText formuliert. Erkennt drohende LV-Überschreitung, löst aber nichts aus (kein Nachtrag, keine Stufe). · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ]
    ]
   },
   "src/modules/zwillingRegler/kettePremium/vertrag.js": {
-   "lignes": 122,
+   "lignes": 123,
    "tranches": [
     [
      1,
      60,
-     "Vertrags-Soll für Glied 1 (fix:stundenkette_wahrheit_1213): Importe weekEinsaetze aus lib/woche.js (Lohn-geschützt, Lohn — D-LOHN), sollLvGruppen, trackerParameter, gehoertZuProjekt/fnCode; Helfer werktage. Rein."
+     "Vertrags-Soll für Glied 1 (fix:stundenkette_wahrheit_1213): Importe weekEinsaetze aus lib/woche.js (Lohn-geschützt, Lohn — D-LOHN), sollLvGruppen, trackerParameter, gehoertZuProjekt/fnCode; Helfer werktage. Rein. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ],
     [
      61,
-     122,
-     "sollPosten (Pools des LV einmal gezählt, eigene Funktions-Soll, sonst sollStunden), fensterAnteil nach Werktagen des Projektzeitraums, vertragFenster summiert Plan-Stunden je Projekt/Posten/Baustelle gegen anteiliges Soll. Reine Messung, kein Schreiben, keine Stufe."
+     123,
+     "sollPosten (Pools des LV einmal gezählt, eigene Funktions-Soll, sonst sollStunden), fensterAnteil nach Werktagen des Projektzeitraums, vertragFenster summiert Plan-Stunden je Projekt/Posten/Baustelle gegen anteiliges Soll. Reine Messung, kein Schreiben, keine Stufe. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ]
    ]
   },
   "src/modules/zwillingRegler/kettePremium/wahrheit.js": {
-   "lignes": 454,
+   "lignes": 478,
    "tranches": [
     [
      1,
-     115,
-     "Kopf (fix:stundenkette_wahrheit_1213, zwilling:kette_premium_1213); Importe u.a. weekEinsaetze/geplanteSchicht/NICHT_DURCHGEFUEHRT aus lib/woche.js (Lohn-geschützt, Lohn — D-LOHN), praesenzBrancheVon (zeitbefund), bedingungVorlauf; freigabeStufe Glied 6 liest nur Zeitbefund-Status 'ok' (Lohnnähe), nurAbschlussStatus Monatsabschluss nur Status; schichtWeg je Schicht ja/offen/nein für Glieder 1–5 aus Durchführung/Ist/Anwesenheit/LN."
+     117,
+     "Kopf (fix:stundenkette_wahrheit_1213, zwilling:kette_premium_1213); Importe u.a. weekEinsaetze/geplanteSchicht/NICHT_DURCHGEFUEHRT aus lib/woche.js (Lohn-geschützt, Lohn — D-LOHN), praesenzBrancheVon (zeitbefund), bedingungVorlauf; freigabeStufe Glied 6 liest nur Zeitbefund-Status 'ok' (Lohnnähe), nurAbschlussStatus Monatsabschluss nur Status; schichtWeg je Schicht ja/offen/nein für Glieder 1–5 aus Durchführung/Ist/Anwesenheit/LN. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ],
     [
-     116,
-     260,
-     "ketteWahrMessen summiert Stunden je Glied und Baustelle (Glied 6 nur mitFreigabe, abgeschlossene Stunden bei Monatsabschluss); bilanzEinrechnen Glied 7 aus LV-Abrufen bis zur Höhe des Glieds 5; LN_STUFEN und lnStufenMessen über Server-Lesung zwilling_messung_ln_stufen. Reine Messung, kein Schreiben."
+     118,
+     263,
+     "ketteWahrMessen summiert Stunden je Glied und Baustelle (Glied 6 nur mitFreigabe, abgeschlossene Stunden bei Monatsabschluss); bilanzEinrechnen Glied 7 aus LV-Abrufen bis zur Höhe des Glieds 5; LN_STUFEN und lnStufenMessen über Server-Lesung zwilling_messung_ln_stufen. Reine Messung, kein Schreiben. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ],
     [
-     261,
-     403,
-     "ketteWahrRechnen: Vertrags-Soll als Glied 1, Status je Glied, Verlust aus kumulierten gerundeten Verlusten, Lücke, Engpass; zeitraum (Vorwoche bis heute, Zukunft nach bedingungVorlauf), standText, zukunftSchichten, bedingungenWahr (blockierte Stunden je Bedingung aus Fakten, nicht_gemessen ohne Regel). Erkennung ohne Aktion."
+     264,
+     407,
+     "ketteWahrRechnen: Vertrags-Soll als Glied 1, Status je Glied, Verlust aus kumulierten gerundeten Verlusten, Lücke, Engpass; zeitraum (Vorwoche bis heute, Zukunft nach bedingungVorlauf), standText, zukunftSchichten, bedingungenWahr (blockierte Stunden je Bedingung aus Fakten, nicht_gemessen ohne Regel). Erkennung ohne Aktion. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ],
     [
-     404,
-     454,
-     "bedingungenOrdnen; ketteBerechnen als einzige Rechnung: AUS alte Messung, AN wahre Messung mit Glied 6, Bilanz, Vertrag, LN-Fakten, LN-Stufen, LV-Beobachter (messungAn). Kein Ereignis, keine Autonomiestufe, kein Schreiben."
+     408,
+     478,
+     "bedingungenOrdnen; ketteBerechnen als einzige Rechnung: AUS alte Messung, AN wahre Messung mit Glied 6, Bilanz, Vertrag, LN-Fakten, LN-Stufen, LV-Beobachter (messungAn). Kein Ereignis, keine Autonomiestufe, kein Schreiben. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ]
    ]
   },
@@ -3255,17 +3255,17 @@
    ]
   },
   "src/modules/zwillingRegler/leitstand/ProfilZieleVoll.jsx": {
-   "lignes": 216,
+   "lignes": 218,
    "tranches": [
     [
      1,
-     102,
-     "Mein Regelkreis voll (zwilling:leitstand_voll_1213): Importe, STAND-Texte, schwelleText, CSS; ProfilZieleVollAnsicht: Klick auf erste Aktion ruft P.autonomieMelden(anker, id, 'ausgefuehrt') nur wenn lesbarAn() AUS (gleicher stiller Wegfall der Autonomie-Messung wie im Leitstand), danach Navigation; MessungGesten unter Messung-Schlüssel. · Nachgelesen 20.12 (Diff seit e5cf0cac0f): Lot 9 n°105 concept:v2_ordnung_regel_1220 (67b261da08, caf6ed0af8 ; AUS : jamais appelé) : « Jetzt zuerst » nennt die Regel seiner Ordnung (ordnungGrund, fix:v2_rot_datum_1220) ; Ansicht nur, kein neuer Schreibaufruf, Zeilen verschoben (+2)."
+     103,
+     "Mein Regelkreis voll (zwilling:leitstand_voll_1213): Importe, STAND-Texte, schwelleText, CSS; ProfilZieleVollAnsicht: Klick auf erste Aktion ruft P.autonomieMelden(anker, id, 'ausgefuehrt') nur wenn lesbarAn() AUS (gleicher stiller Wegfall der Autonomie-Messung wie im Leitstand), danach Navigation; MessungGesten unter Messung-Schlüssel. · Nachgelesen 20.12 (Diff seit e5cf0cac0f): Lot 9 n°105 concept:v2_ordnung_regel_1220 (67b261da08, caf6ed0af8 ; AUS : jamais appelé) : « Jetzt zuerst » nennt die Regel seiner Ordnung (ordnungGrund, fix:v2_rot_datum_1220) ; Ansicht nur, kein neuer Schreibaufruf, Zeilen verschoben (+2). · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ],
     [
-     103,
-     216,
-     "Darstellung Ziele des Profils mit Stand, Frist (Schwelle), im Takt, Hebel aus Katalog ('Kein Hebel — nicht geregelt'), Jetzt zuerst nach freigegebenen Stunden (≤3 Aktionen, Navigation), Hebel; ProfilZieleVoll rechnet Kette, Soll, Bedingungen, Gewicht, katalogGibt; profilBedingungen. Informieren/Vorschlagen ohne Ausführung. · Nachgelesen 20.12 (Diff seit e5cf0cac0f): Lot 9 n°105 concept:v2_ordnung_regel_1220 (67b261da08, caf6ed0af8 ; AUS : jamais appelé) : « Jetzt zuerst » nennt die Regel seiner Ordnung (ordnungGrund, fix:v2_rot_datum_1220) ; Ansicht nur, kein neuer Schreibaufruf, Zeilen verschoben (+2)."
+     104,
+     218,
+     "Darstellung Ziele des Profils mit Stand, Frist (Schwelle), im Takt, Hebel aus Katalog ('Kein Hebel — nicht geregelt'), Jetzt zuerst nach freigegebenen Stunden (≤3 Aktionen, Navigation), Hebel; ProfilZieleVoll rechnet Kette, Soll, Bedingungen, Gewicht, katalogGibt; profilBedingungen. Informieren/Vorschlagen ohne Ausführung. · Nachgelesen 20.12 (Diff seit e5cf0cac0f): Lot 9 n°105 concept:v2_ordnung_regel_1220 (67b261da08, caf6ed0af8 ; AUS : jamais appelé) : « Jetzt zuerst » nennt die Regel seiner Ordnung (ordnungGrund, fix:v2_rot_datum_1220) ; Ansicht nur, kein neuer Schreibaufruf, Zeilen verschoben (+2). · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ]
    ]
   },
@@ -3320,17 +3320,17 @@
    ]
   },
   "src/modules/zwillingRegler/leitstand/ausnahmen.js": {
-   "lignes": 169,
+   "lignes": 170,
    "tranches": [
     [
      1,
-     93,
-     "OPTIONEN je Regel (2–3 echte App-Ansichten, z.B. schicht_problem → Ersatz vorschlagen/plan), Q1_OPTIONEN konto_fehlt; profileDerRegel (Katalog, sonst Bedingung, sonst Verantwortlicher); ausnahmen() gruppiert Fakten mit Aktion nach Regel, Stunden aus Plan/geschätzt im Fenster, Deckel auf Wochenstunden, sortiert (Engpass zuerst unter q1), erste Option 'Jetzt lösen', Q1 Wirkung/Gewicht. Nur Vorschlag mit Navigation, keine Ausführung."
+     94,
+     "OPTIONEN je Regel (2–3 echte App-Ansichten, z.B. schicht_problem → Ersatz vorschlagen/plan), Q1_OPTIONEN konto_fehlt; profileDerRegel (Katalog, sonst Bedingung, sonst Verantwortlicher); ausnahmen() gruppiert Fakten mit Aktion nach Regel, Stunden aus Plan/geschätzt im Fenster, Deckel auf Wochenstunden, sortiert (Engpass zuerst unter q1), erste Option 'Jetzt lösen', Q1 Wirkung/Gewicht. Nur Vorschlag mit Navigation, keine Ausführung. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ],
     [
-     94,
-     169,
-     "ausnahmenDeckel, zustandKacheln (Lücke, Engpass, Bedingungen, Ausnahmen; Fälle ohne Stunden; ungelesene Liste ergibt null), fallTag, fensterPruefer, ZEITRAEUME Vorwoche/Woche/Nächste, montagVon, zeitraumFenster (Hotfix 14.12 nur abgeschlossene Tage), wocheMitMontag; Importe q1. Rein."
+     95,
+     170,
+     "ausnahmenDeckel, zustandKacheln (Lücke, Engpass, Bedingungen, Ausnahmen; Fälle ohne Stunden; ungelesene Liste ergibt null), fallTag, fensterPruefer, ZEITRAEUME Vorwoche/Woche/Nächste, montagVon, zeitraumFenster (Hotfix 14.12 nur abgeschlossene Tage), wocheMitMontag; Importe q1. Rein. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ]
    ]
   },
@@ -3345,7 +3345,7 @@
    ]
   },
   "src/modules/zwillingRegler/leitstand/fristenWirken.js": {
-   "lignes": 219,
+   "lignes": 228,
    "tranches": [
     [
      1,
@@ -3354,8 +3354,8 @@
     ],
     [
      79,
-     219,
-     "fristOrt (zwilling:fristen_portee_1213) liefert Projekt/Profil nur unter Schlüssel, sonst nur Firma-Reichweite; FRISTEN_KATALOG (11 Fristen, u.a. vorschuss_2t Ziel Lohn), F2B_FRISTEN (Relancen Netz/Bestätigung, TÜV/Führerschein-Stufen) unter zwilling:f2b_fristen_1213, Q1_FRISTEN; fristenKatalog, q1FristWirkt, q1Portee, BEDINGUNG_FRISTEN, bedingungVorlauf 1–90 Tage. Lesende Wirkung der Frist-Regler. · Nachgelesen 18.12 (Diff seit b94fbf8651): VERNETZUNG V6.netz.3 (vernetzung:frist_einheit_1217) — fristWirkt rechnet exakt um (Tage ↔ Std.), Werktage nie; fristEinheitenFuer/fristEinheitZumSpeichern: Einheit des Katalogs. Rein."
+     228,
+     "fristOrt (zwilling:fristen_portee_1213) liefert Projekt/Profil nur unter Schlüssel, sonst nur Firma-Reichweite; FRISTEN_KATALOG (11 Fristen, u.a. vorschuss_2t Ziel Lohn), F2B_FRISTEN (Relancen Netz/Bestätigung, TÜV/Führerschein-Stufen) unter zwilling:f2b_fristen_1213, Q1_FRISTEN; fristenKatalog, q1FristWirkt, q1Portee, BEDINGUNG_FRISTEN, bedingungVorlauf 1–90 Tage. Lesende Wirkung der Frist-Regler. · Nachgelesen 18.12 (Diff seit b94fbf8651): VERNETZUNG V6.netz.3 (vernetzung:frist_einheit_1217) — fristWirkt rechnet exakt um (Tage ↔ Std.), Werktage nie; fristEinheitenFuer/fristEinheitZumSpeichern: Einheit des Katalogs. Rein. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ]
    ]
   },
@@ -3365,12 +3365,12 @@
     [
      1,
      98,
-     "Kopf volle Kette (zwilling:leitstand_voll_1213); Importe u.a. weekEinsaetze/geplanteSchicht aus lib/woche.js (Lohn-geschützt, Lohn — D-LOHN), schichtWeg/freigabeStufe, sollLvGruppen, trackerParameter; projektSoll (LV-Hülle oder Soll je Funktion), wochenAnteil nach Werktagen. Rein."
+     "Kopf volle Kette (zwilling:leitstand_voll_1213); Importe u.a. weekEinsaetze/geplanteSchicht aus lib/woche.js (Lohn-geschützt, Lohn — D-LOHN), schichtWeg/freigabeStufe, sollLvGruppen, trackerParameter; projektSoll (LV-Hülle oder Soll je Funktion), wochenAnteil nach Werktagen. Rein. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ],
     [
      99,
      221,
-     "wocheMessenVoll: je Schicht Projekt, Glieder 1–3, unter wahr die Wege 4–6 mit offen/beurteilt, Glied 6 nur Status 'ok' der Ist-Zeit (Lohnnähe, Status ohne Beträge), Monatsabschluss; Glied 1 aus LV-Hülle (oder huelle unter messungAn), Glied 7 aus LV-Abrufen begrenzt durch Glied 5; wochenMessenVoll summiert. Reine Messung."
+     "wocheMessenVoll: je Schicht Projekt, Glieder 1–3, unter wahr die Wege 4–6 mit offen/beurteilt, Glied 6 nur Status 'ok' der Ist-Zeit (Lohnnähe, Status ohne Beträge), Monatsabschluss; Glied 1 aus LV-Hülle (oder huelle unter messungAn), Glied 7 aus LV-Abrufen begrenzt durch Glied 5; wochenMessenVoll summiert. Reine Messung. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ],
     [
      222,
@@ -3385,27 +3385,27 @@
    ]
   },
   "src/modules/zwillingRegler/leitstand/laden.js": {
-   "lignes": 314,
+   "lignes": 330,
    "tranches": [
     [
      1,
-     72,
-     "Lesungen des Leitstands; REFUS (42501 nur Geschäftsführung/Administrator, 23514 Glied ohne Messung); leitstandPorten: RPCs zwilling_kette_woche_lesen/spanne, zwilling_hebel_rejeu, zwilling_ersatz_offene, zwilling_vorausblick_fakten, zwilling_vorwarnung_melden, zwilling_q6_titulare, zwilling_kette_woche_schreiben, zwilling_leitstand_soll_setzen (+App-Verlauf), zwilling_autonomie_melden (katalog_id, ref, ergebnis), zwilling_autonomie_einheitlich, zwilling_fristen_wirksam, zwilling_prognose_schreiben, zwilling_lernen_lesen."
-    ],
-    [
      73,
-     160,
-     "wochenLesen3/wochenLesenZwischen über planungRepository; nurFreigabeStatus reduziert state:ist auf Status, nurIstErfasst auf Zeugen; wahrLesenLeitstand liest state:durchfuehrung, state:ist, state:anwesen, state:monatsabschluss (Lohn-nahe Speicher, auf Status reduziert); ohneBetrag entfernt Vorschuss-Beträge; f2bQuellenLesen je Profil (Diagnose client_fehler_uebersicht, Konto ohne Akte, Fuhrpark-Ereignisse, Unterkunft, Material, Fahrgemeinschaft)."
+     "Lesungen des Leitstands; REFUS (42501 nur Geschäftsführung/Administrator, 23514 Glied ohne Messung); leitstandPorten: RPCs zwilling_kette_woche_lesen/spanne, zwilling_hebel_rejeu, zwilling_ersatz_offene, zwilling_vorausblick_fakten, zwilling_vorwarnung_melden, zwilling_q6_titulare, zwilling_kette_woche_schreiben, zwilling_leitstand_soll_setzen (+App-Verlauf), zwilling_autonomie_melden (katalog_id, ref, ergebnis), zwilling_autonomie_einheitlich, zwilling_fristen_wirksam, zwilling_prognose_schreiben, zwilling_lernen_lesen. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ],
     [
+     74,
      161,
-     243,
-     "leitstandLesen: unter q6An ruft bei jedem Lesen porten.vorwarnungMelden() (Server-Vorwarnung ausgelöst durch Öffnen des Schirms, nicht durch Zeit); liest Plan, state:ln, state:ist (Leitung), LV-Cockpit, Soll, Historie, Fristen, Koordination, Befunde, Vorschuss-Anträge (profil lohn/chefin, ohne Betrag), Ersatz offen, Vorausblick-Fakten, Erreichbarkeit (q1), ln_mail_einstellungen (q1), Messung, LV-Alarme."
+     "wochenLesen3/wochenLesenZwischen über planungRepository; nurFreigabeStatus reduziert state:ist auf Status, nurIstErfasst auf Zeugen; wahrLesenLeitstand liest state:durchfuehrung, state:ist, state:anwesen, state:monatsabschluss (Lohn-nahe Speicher, auf Status reduziert); ohneBetrag entfernt Vorschuss-Beträge; f2bQuellenLesen je Profil (Diagnose client_fehler_uebersicht, Konto ohne Akte, Fuhrpark-Ereignisse, Unterkunft, Material, Fahrgemeinschaft). · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ],
     [
-     244,
-     314,
-     "vorwocheSichern schreibt die abgeschlossene Vorwoche einmal in zwilling_kette_woche (RPC zwilling_kette_woche_schreiben), prognoseSichern schreibt die Prognose der nächsten Woche (zwilling_prognose_schreiben) — beide nur wenn Profil chefin/master den Leitstand öffnet (kein Cron: ohne Öffnen keine Historie, keine fünfte Schleife); geteilteLesung entdoppelt; useLeitstandDaten mit Perioden-Jeton (hotfix 1215)."
+     162,
+     258,
+     "leitstandLesen: unter q6An ruft bei jedem Lesen porten.vorwarnungMelden() (Server-Vorwarnung ausgelöst durch Öffnen des Schirms, nicht durch Zeit); liest Plan, state:ln, state:ist (Leitung), LV-Cockpit, Soll, Historie, Fristen, Koordination, Befunde, Vorschuss-Anträge (profil lohn/chefin, ohne Betrag), Ersatz offen, Vorausblick-Fakten, Erreichbarkeit (q1), ln_mail_einstellungen (q1), Messung, LV-Alarme. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
+    ],
+    [
+     259,
+     330,
+     "vorwocheSichern schreibt die abgeschlossene Vorwoche einmal in zwilling_kette_woche (RPC zwilling_kette_woche_schreiben), prognoseSichern schreibt die Prognose der nächsten Woche (zwilling_prognose_schreiben) — beide nur wenn Profil chefin/master den Leitstand öffnet (kein Cron: ohne Öffnen keine Historie, keine fünfte Schleife); geteilteLesung entdoppelt; useLeitstandDaten mit Perioden-Jeton (hotfix 1215). · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ]
    ]
   },
@@ -3595,7 +3595,7 @@
     [
      1,
      46,
-     "Kopf, Importe (stundenKette, leitstand/laden leitstandPorten, q2/q6/q1-Karten, Hotfix-Schalter) und Huelle-Rahmen des Leitstand Ultra Premium (zwilling:leitstand_premium_1213). Keine Logik ausser Rahmen."
+     "Kopf, Importe (stundenKette, leitstand/laden leitstandPorten, q2/q6/q1-Karten, Hotfix-Schalter) und Huelle-Rahmen des Leitstand Ultra Premium (zwilling:leitstand_premium_1213). Keine Logik ausser Rahmen. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ],
     [
      47,
@@ -3610,7 +3610,7 @@
     [
      126,
      236,
-     "Render: Held-Satz, Kennzahlen, BilanzSchluss/RegelSchleife (q1), FaktenPrognose/ErsatzOptionen/Vorausblick (q6), Sieben-Glieder-Liste mit Balken, Ausnahmen mit Optionen (nur Navigation + autonomieMelden), Profilgewichte, Bedingungen, KetteResteKarte/PremiumSeite hinter Schaltern; Nachimporte am Dateiende. Einzige DB-Schreibwege: sollSetzen und autonomieMelden ueber leitstandPorten."
+     "Render: Held-Satz, Kennzahlen, BilanzSchluss/RegelSchleife (q1), FaktenPrognose/ErsatzOptionen/Vorausblick (q6), Sieben-Glieder-Liste mit Balken, Ausnahmen mit Optionen (nur Navigation + autonomieMelden), Profilgewichte, Bedingungen, KetteResteKarte/PremiumSeite hinter Schaltern; Nachimporte am Dateiende. Einzige DB-Schreibwege: sollSetzen und autonomieMelden ueber leitstandPorten. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ]
    ]
   },
@@ -3675,7 +3675,7 @@
     [
      1,
      21,
-     "gewichtBasis (hotfix:lesbar_1215): Text 'X von Y Std Luecke · KW' fuer Profilgewicht aus verlust_h + blockiert_h ueber Leitungs-Soll; unter chiffres Zusatz gewichtBasisZusatz. Reine Anzeige, schreibt nichts."
+     "gewichtBasis (hotfix:lesbar_1215): Text 'X von Y Std Luecke · KW' fuer Profilgewicht aus verlust_h + blockiert_h ueber Leitungs-Soll; unter chiffres Zusatz gewichtBasisZusatz. Reine Anzeige, schreibt nichts. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ]
    ]
   },
@@ -3685,7 +3685,7 @@
     [
      1,
      53,
-     "leitstandRechnen: Fenster (fensterFrei), ketteVoll + chiffresV, q1Rechnen, bedingungenMessen (unter wahrheitAn kommende 4 Wochen), sollJeGliederVoll aus Leitungs-Soll und Historie, ketteMitSollEngpass, ausnahmen mit Katalogprofilen und Alter, profilSollAusGesamt, Kacheln. heldSatz: Anteil bewiesener Stunden, Engpass. Reines Modell, keine Schreibwirkung, kein Stufenbezug."
+     "leitstandRechnen: Fenster (fensterFrei), ketteVoll + chiffresV, q1Rechnen, bedingungenMessen (unter wahrheitAn kommende 4 Wochen), sollJeGliederVoll aus Leitungs-Soll und Historie, ketteMitSollEngpass, ausnahmen mit Katalogprofilen und Alter, profilSollAusGesamt, Kacheln. heldSatz: Anteil bewiesener Stunden, Engpass. Reines Modell, keine Schreibwirkung, kein Stufenbezug. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ]
    ]
   },
@@ -3885,12 +3885,12 @@
     [
      1,
      73,
-     "Leitstand D1-Premium (zwilling:premium_ueberall_1213): Huelle, Zustand aus LeitstandAnsicht. geste() ruft P.sollSetzen({ziel glied:N, geste, wert anteil}) (Leitungs-Soll je Glied, nur wenn darf); option() meldet P.autonomieMelden(REGEL_ANKER.id, faktId, ausgefuehrt|korrigiert) bei Klick (ausser lesbarAn) und navigiert. Keine Stufenabfrage vor der Geste."
+     "Leitstand D1-Premium (zwilling:premium_ueberall_1213): Huelle, Zustand aus LeitstandAnsicht. geste() ruft P.sollSetzen({ziel glied:N, geste, wert anteil}) (Leitungs-Soll je Glied, nur wenn darf); option() meldet P.autonomieMelden(REGEL_ANKER.id, faktId, ausgefuehrt|korrigiert) bei Klick (ausser lesbarAn) und navigiert. Keine Stufenabfrage vor der Geste. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ],
     [
      74,
      149,
-     "Glieder-Pastillen (Stand ungemessen/gefahr/warn/ok, offen-Anzeige gliedAnzeige), Kopf mit Zeitraum-Umschalter, WocheNachspielen, Kacheln, BilanzSchluss/RegelSchleife unter q1, Detail des Glieds: Verlust je Projekt/Profil/Ursache, Soll mit Quelle, Soll-Datum/Hauptursache (q2), Vorschlag enger, Soll-Knoepfe (bestaetigen/zuruecksetzen/ersetzen) nur bei darf und messbar."
+     "Glieder-Pastillen (Stand ungemessen/gefahr/warn/ok, offen-Anzeige gliedAnzeige), Kopf mit Zeitraum-Umschalter, WocheNachspielen, Kacheln, BilanzSchluss/RegelSchleife unter q1, Detail des Glieds: Verlust je Projekt/Profil/Ursache, Soll mit Quelle, Soll-Datum/Hauptursache (q2), Vorschlag enger, Soll-Knoepfe (bestaetigen/zuruecksetzen/ersetzen) nur bei darf und messbar. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ],
     [
      150,
@@ -4285,32 +4285,32 @@
    ]
   },
   "src/modules/zwillingRegler/q1Konzept/q1Konzept.js": {
-   "lignes": 334,
+   "lignes": 337,
    "tranches": [
     [
      1,
-     105,
-     "Schalter zwilling:q1_konzept_1213 (q1KonzeptAn), Datumshelfer; #47 REGEL_GLIED (Regel -> entsperrtes Glied 2..7), engpassNachSoll (groesste gemessene Luecke unter Soll, nie geschaetzt), ketteMitSollEngpass, sollLuecken, nachEngpass (stabile Sortierung: Engpass-Regeln zuerst). Rein, keine Schreibung."
+     108,
+     "Schalter zwilling:q1_konzept_1213 (q1KonzeptAn), Datumshelfer; #47 REGEL_GLIED (Regel -> entsperrtes Glied 2..7), engpassNachSoll (groesste gemessene Luecke unter Soll, nie geschaetzt), ketteMitSollEngpass, sollLuecken, nachEngpass (stabile Sortierung: Engpass-Regeln zuerst). Rein, keine Schreibung. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ],
     [
-     106,
-     212,
+     109,
+     215,
      "#42 systemFaelle: geplante Schicht einer Person ohne App-Konto -> Fakt konto_fehlt (verantwortlich master, Aktion Ansicht konto, ohne Namen); #57 FRIST_HIER, faelligAm (Glied 3/4/5), fristenSoll (faelliger Anteil geplanter Stunden); gesamtAbgeleitet (Gesamt-Soll auf Glieder verteilt), verlustBudget. Glied 6 (Freigabe/Lohn) bekommt bewusst keine Frist. Rein."
     ],
     [
-     213,
-     334,
+     216,
+     337,
      "TEAMLEITER_REGELN; versandPlan/versandTermin (LN-Versandtermin wie Server ln-mail), vertragSoll (Glied 5 nach Vertrags-Termin), planLeser (ln_mail_einstellungen aktiv); #33 bilanzSchluss je Projekt: Prognose = verbraucht/Zeitanteil, Urteil nachtrag ab +5 % oder Rest < 0, Plafond Std./Woche, Text. Erkennt Nachtrag-Bedarf, startet aber keinen Ablauf. Rein."
     ]
    ]
   },
   "src/modules/zwillingRegler/q1Konzept/rechnen.js": {
-   "lignes": 94,
+   "lignes": 95,
    "tranches": [
     [
      1,
-     94,
-     "rechnen (q1): fristTage liest fristWirkt fuer plan_bestaetigt/ln_3t; q1SollOptionen (fristenSoll + vertragSoll aus ln_mail_einstellungen); organisationBedingung summiert Teamleiter-Regeln (kette_schritt_wartet, aufgabe_*) in Plan-Stunden; q1Rechnen fuegt konto_fehlt-Faelle in die Liste ein, liefert Engpass und bilanzSchluss; fristWirkungKette alt/neu. Rein, schreibt nichts."
+     95,
+     "rechnen (q1): fristTage liest fristWirkt fuer plan_bestaetigt/ln_3t; q1SollOptionen (fristenSoll + vertragSoll aus ln_mail_einstellungen); organisationBedingung summiert Teamleiter-Regeln (kette_schritt_wartet, aufgabe_*) in Plan-Stunden; q1Rechnen fuegt konto_fehlt-Faelle in die Liste ein, liefert Engpass und bilanzSchluss; fristWirkungKette alt/neu. Rein, schreibt nichts. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ]
    ]
   },
@@ -4875,12 +4875,12 @@
    ]
   },
   "src/modules/zwillingRegler/q3/fuhrparkMit.js": {
-   "lignes": 67,
+   "lignes": 66,
    "tranches": [
     [
      1,
-     67,
-     "Fuhrpark-Abgleich zur Plansendung: autoBedarfDerWoche aus autoZeilen ohne Namen, bedarfGedeckt prüft Fahrzeugzuordnung, Werkstatt/Stilllegung, Nutzungssperre und Sitzplätze (ohne Führerschein), fuhrparkZeile offen/frei/ungemessen; fuhrparkLesen per queryClient fuhrpark/uebersicht; nur Lesen."
+     66,
+     "Fuhrpark-Abgleich zur Plansendung: autoBedarfDerWoche aus autoZeilen ohne Namen, bedarfGedeckt prüft Fahrzeugzuordnung, Werkstatt/Stilllegung, Nutzungssperre und Sitzplätze (ohne Führerschein), fuhrparkZeile offen/frei/ungemessen; fuhrparkLesen per queryClient fuhrpark/uebersicht; nur Lesen. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ]
    ]
   },
@@ -5050,12 +5050,12 @@
    ]
   },
   "src/modules/zwillingRegler/q6/ErsatzOptionen.jsx": {
-   "lignes": 61,
+   "lignes": 62,
    "tranches": [
     [
      1,
-     61,
-     "Karte Ausfall drei Optionen bereit: zeigt je offenem Ausfall die vom Server (zwilling_ersatz_offene) berechneten drei Ersatzpersonen mit Effekt und Ausschlussgründen (nur Zahlen); Knopf führt nur zum Wochenplan, Disposition wählt selbst; kein Schreiben, keine Stufe."
+     62,
+     "Karte Ausfall drei Optionen bereit: zeigt je offenem Ausfall die vom Server (zwilling_ersatz_offene) berechneten drei Ersatzpersonen mit Effekt und Ausschlussgründen (nur Zahlen); Knopf führt nur zum Wochenplan, Disposition wählt selbst; kein Schreiben, keine Stufe. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ]
    ]
   },
@@ -5065,7 +5065,7 @@
     [
      1,
      50,
-     "Karte Vom Fakt zur Prognose: zeigt teuerste Ausnahme der Woche, Prognose derselben Ursache für nächste Woche mit Engpass, und Optionsknöpfe (option-Callback, Navigation); reine Anzeige ohne eigenes Schreiben."
+     "Karte Vom Fakt zur Prognose: zeigt teuerste Ausnahme der Woche, Prognose derselben Ursache für nächste Woche mit Engpass, und Optionsknöpfe (option-Callback, Navigation); reine Anzeige ohne eigenes Schreiben. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ]
    ]
   },
@@ -5200,12 +5200,12 @@
    ]
   },
   "src/modules/zwillingRegler/q6/prognose.js": {
-   "lignes": 33,
+   "lignes": 34,
    "tranches": [
     [
      1,
-     33,
-     "Pure faktenPrognose: nimmt teuerste Ausnahme der Woche aus leitstandRechnen, rechnet nächste Woche und sucht dieselbe Regel mit Stunden, Basis/Lücke/Engpass aus heldSatz; ohne Plan der nächsten Woche keine Prognose; kein Schreiben."
+     34,
+     "Pure faktenPrognose: nimmt teuerste Ausnahme der Woche aus leitstandRechnen, rechnet nächste Woche und sucht dieselbe Regel mit Stunden, Basis/Lücke/Engpass aus heldSatz; ohne Plan der nächsten Woche keine Prognose; kein Schreiben. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ]
    ]
   },
@@ -5260,12 +5260,12 @@
    ]
   },
   "src/modules/zwillingRegler/q6/weitere.js": {
-   "lignes": 68,
+   "lignes": 80,
    "tranches": [
     [
      1,
-     68,
-     "Übernahme-Absichten: q6UebernehmenArt erkennt ausfall_personal, plan_baustelle, fahrgemeinschaft, ablauf_ausfall, neue_baustelle; montagAusTag, zeitraumNeu; projektVorlageSetzen/Nehmen und netzReiterSetzen/Nehmen über sessionStorage einmalig; keine Serverschreibung."
+     80,
+     "Übernahme-Absichten: q6UebernehmenArt erkennt ausfall_personal, plan_baustelle, fahrgemeinschaft, ablauf_ausfall, neue_baustelle; montagAusTag, zeitraumNeu; projektVorlageSetzen/Nehmen und netzReiterSetzen/Nehmen über sessionStorage einmalig; keine Serverschreibung. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ]
    ]
   },
@@ -5290,12 +5290,12 @@
    ]
   },
   "src/modules/zwillingRegler/q6/zeitraum.js": {
-   "lignes": 59,
+   "lignes": 60,
    "tranches": [
     [
      1,
-     59,
-     "Zeitcursor-Logik: versatz für w:N und alte Schlüssel, fensterFrei Wochenfenster vergangen/aktuell/Vorschau, spanne der Planlesung, wochenText KW, zeitraumSatz mit Hotfix-Anzeige; pur."
+     60,
+     "Zeitcursor-Logik: versatz für w:N und alte Schlüssel, fensterFrei Wochenfenster vergangen/aktuell/Vorschau, spanne der Planlesung, wochenText KW, zeitraumSatz mit Hotfix-Anzeige; pur. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ]
    ]
   },
@@ -5595,22 +5595,22 @@
    ]
   },
   "src/modules/zwillingRegler/reglerPremium/ZielePremium.jsx": {
-   "lignes": 144,
+   "lignes": 150,
    "tranches": [
     [
      1,
-     53,
-     "Kopf, Imports (stundenKette, useStundenKetteDaten, sollSetzen, ketteBerechnen, modell.js); berlinHeute, DETAILS_MAX=12; ReglerHuelle-Rahmen; ZielZeile rendert ein Ablauf-Ziel (Ist, Soll, Gap, Trend, Hebel) als Knopf — reine Anzeige. · Nachgelesen 19.12c (Diff seit 93edc60ba5): Z1 FARBE-R : ReglerHuelle pose data-zp-farbe et la feuille ZP_FARBE_TOKENS + REGLER_FARBE_CSS (farbeStil.js) seulement si farbeAn() ; AUS : ni attribut ni feuille. Ansicht nur."
-    ],
-    [
      54,
-     93,
-     "ZielePremium: liest Kettendaten (useStundenKetteDaten, nur wenn stundenKetteAn), berechnet ketteZiele, lädt P.ziel für bis zu 12 aktive Ablauf-Ziele parallel; Detailansicht über ZielDetailPremium mit darf=daten.darf_regeln; Gesamtziel, Engpass, nicht erfasste Glieder werden zusammengestellt."
+     "Kopf, Imports (stundenKette, useStundenKetteDaten, sollSetzen, ketteBerechnen, modell.js); berlinHeute, DETAILS_MAX=12; ReglerHuelle-Rahmen; ZielZeile rendert ein Ablauf-Ziel (Ist, Soll, Gap, Trend, Hebel) als Knopf — reine Anzeige. · Nachgelesen 19.12c (Diff seit 93edc60ba5): Z1 FARBE-R : ReglerHuelle pose data-zp-farbe et la feuille ZP_FARBE_TOKENS + REGLER_FARBE_CSS (farbeStil.js) seulement si farbeAn() ; AUS : ni attribut ni feuille. Ansicht nur. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ],
     [
-     94,
-     144,
-     "Render: Held Gesamtziel (Kette oder Ablauf-Fristquote), Karte Kette der Stunde mit KettenZielBand und Soll-Setzen (echtesSollSetzen, darf aus kd.soll.darf_regeln), Liste der Abläufe nach Gap sortiert, ruhige Abläufe einklappbar. Schreibt selbst nichts außer über Soll-Setzer der Kette."
+     55,
+     98,
+     "ZielePremium: liest Kettendaten (useStundenKetteDaten, nur wenn stundenKetteAn), berechnet ketteZiele, lädt P.ziel für bis zu 12 aktive Ablauf-Ziele parallel; Detailansicht über ZielDetailPremium mit darf=daten.darf_regeln; Gesamtziel, Engpass, nicht erfasste Glieder werden zusammengestellt. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
+    ],
+    [
+     99,
+     150,
+     "Render: Held Gesamtziel (Kette oder Ablauf-Fristquote), Karte Kette der Stunde mit KettenZielBand und Soll-Setzen (echtesSollSetzen, darf aus kd.soll.darf_regeln), Liste der Abläufe nach Gap sortiert, ruhige Abläufe einklappbar. Schreibt selbst nichts außer über Soll-Setzer der Kette. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ]
    ]
   },
@@ -5845,7 +5845,7 @@
     [
      1,
      56,
-     "Kopf (pure Kette der Stunde, Schalter zwilling:stundenkette_1213); Import weekEinsaetze/geplanteSchicht aus src/lib/woche.js (Lohn — D-LOHN, Datei nicht geöffnet); GLIEDER 1–7 mit Profil (6 Freigegeben = lohn, nicht gemessen); BEDINGUNGEN 8 Bedingungen mit Profil und Regeln der Entscheidungsfile."
+     "Kopf (pure Kette der Stunde, Schalter zwilling:stundenkette_1213); Import weekEinsaetze/geplanteSchicht aus src/lib/woche.js (Lohn — D-LOHN, Datei nicht geöffnet); GLIEDER 1–7 mit Profil (6 Freigegeben = lohn, nicht gemessen); BEDINGUNGEN 8 Bedingungen mit Profil und Regeln der Entscheidungsfile. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ],
     [
      57,
@@ -5860,7 +5860,7 @@
     [
      195,
      259,
-     "wocheMessen: misst je Baustelle Stunden der fälligen Tage aus dem Wochenplan (Glied 1 alle, 2 geplant, 3 bestätigt, 4 durchgeführt nur wenn Durchführung gelesen, 5 mit LN-Status akzeptiert/unterschrieben/abgeleitet aus state:ln); 'Kein Bestellung' ausgeschlossen; wochenMessen summiert mehrere Wochen — keine Eingabe, kein Schreiben."
+     "wocheMessen: misst je Baustelle Stunden der fälligen Tage aus dem Wochenplan (Glied 1 alle, 2 geplant, 3 bestätigt, 4 durchgeführt nur wenn Durchführung gelesen, 5 mit LN-Status akzeptiert/unterschrieben/abgeleitet aus state:ln); 'Kein Bestellung' ausgeschlossen; wochenMessen summiert mehrere Wochen — keine Eingabe, kein Schreiben. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ],
     [
      260,
@@ -5870,22 +5870,22 @@
    ]
   },
   "src/modules/zwillingRegler/stundenKetteLaden.js": {
-   "lignes": 146,
+   "lignes": 149,
    "tranches": [
     [
      1,
-     44,
-     "REFUS-Texte (55000 aus, 42501 nur Geschäftsführung/Admin setzt Soll, 22023); sollLesen = RPC zwilling_soll_lesen; sollSetzen schreibt RPC zwilling_soll_setzen(p_ziel,p_geste,p_wert,p_einheit,p_abgeleitet) und Client-Journal logEreignis zwilling_soll — einziger Schreibweg dieser Datei, Profil Geschäftsführung/master laut Refus 42501."
+     45,
+     "REFUS-Texte (55000 aus, 42501 nur Geschäftsführung/Admin setzt Soll, 22023); sollLesen = RPC zwilling_soll_lesen; sollSetzen schreibt RPC zwilling_soll_setzen(p_ziel,p_geste,p_wert,p_einheit,p_abgeleitet) und Client-Journal logEreignis zwilling_soll — einziger Schreibweg dieser Datei, Profil Geschäftsführung/master laut Refus 42501. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ],
     [
-     45,
-     94,
+     46,
+     95,
      "Datumshilfen montagVon/montageZwischen/tagFuerMontag; wochenImFenster liest planungRepository.listWeeks und wochenLesen nur der Wochen im Fenster (Fallback Gesamtindex); lnStufenLesen = RPC zwilling_messung_ln_stufen (nur Lesen, Fehler → null)."
     ],
     [
-     95,
-     146,
-     "wahrLesen liest per sGetStand state:durchfuehrung, state:ist, state:anwesen, state:ln, state:projekte und state:monatsabschluss (auf Status reduziert — Lohnnähe, Lohn — D-LOHN), Plan der kommenden Wochen, LN-Stufen unter messungAn; useStundenKetteDaten: Hook unter stundenKetteAn, liest Wochen, state:ln, Soll, Periodenjeton R28 verwirft Antworten anderer Tage — nur Lesen."
+     96,
+     149,
+     "wahrLesen liest per sGetStand state:durchfuehrung, state:ist, state:anwesen, state:ln, state:projekte und state:monatsabschluss (auf Status reduziert — Lohnnähe, Lohn — D-LOHN), Plan der kommenden Wochen, LN-Stufen unter messungAn; useStundenKetteDaten: Hook unter stundenKetteAn, liest Wochen, state:ln, Soll, Periodenjeton R28 verwirft Antworten anderer Tage — nur Lesen. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ]
    ]
   },
@@ -6220,12 +6220,12 @@
    ]
   },
   "src/modules/zwillingRegler/verhalten/LeitungZwilling.jsx": {
-   "lignes": 33,
+   "lignes": 49,
    "tranches": [
     [
      1,
-     33,
-     "BerichteZwillingPanel (kritische Berichte gegen Aufgaben, berichteBefund) und KettenZwillingPanel (Entscheidungsfälle des Akteurs aus welt, lnState, Woche → kettenBefund, Sprung zu Entscheidungen nur wenn erreichbar) — Anzeige, kein Schreiben."
+     49,
+     "BerichteZwillingPanel (kritische Berichte gegen Aufgaben, berichteBefund) und KettenZwillingPanel (Entscheidungsfälle des Akteurs aus welt, lnState, Woche → kettenBefund, Sprung zu Entscheidungen nur wenn erreichbar) — Anzeige, kein Schreiben. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ]
    ]
   },
@@ -6660,12 +6660,12 @@
    ]
   },
   "src/modules/zwillingRegler/verhalten/ersatzNachWirkung.js": {
-   "lignes": 54,
+   "lignes": 55,
    "tranches": [
     [
      1,
-     54,
-     "Server-API Ersatz nach Wirkung (Migration q6_ersatz_motor): ersatzNachWirkung = RPC zwilling_ersatz_optionen(p_tag,p_block,p_tagnr,p_pi), ersatzFuerAusfall = RPC zwilling_ersatz_fuer_fakt; Refus 42501 nur Büro, 55000 aus, 22023; ersatzZeilen ohne Abwesenheitsmotiv — Lesen, drei Vorschläge (Stufe 2), kein Einsetzen."
+     55,
+     "Server-API Ersatz nach Wirkung (Migration q6_ersatz_motor): ersatzNachWirkung = RPC zwilling_ersatz_optionen(p_tag,p_block,p_tagnr,p_pi), ersatzFuerAusfall = RPC zwilling_ersatz_fuer_fakt; Refus 42501 nur Büro, 55000 aus, 22023; ersatzZeilen ohne Abwesenheitsmotiv — Lesen, drei Vorschläge (Stufe 2), kein Einsetzen. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ]
    ]
   },
@@ -6825,17 +6825,17 @@
    ]
   },
   "src/modules/zwillingRegler/verhalten/leitungZwilling.js": {
-   "lignes": 126,
+   "lignes": 129,
    "tranches": [
     [
      1,
-     83,
-     "Kopf Leitung Berichte/Cockpit (Schalter zwilling:modul_verhalten_1213), reine Logik; aufgabeHemmnis (blockiert/kritisch/überfällig), berichteBefund: offener Bericht mit hemmender Aufgabe (refTabelle berichte) = kritisch, Status neu > 3 Tage = ungelesen; Aktion nur 'Bericht öffnen' (Navigation, keine Schreibung, keine Stufe)."
+     84,
+     "Kopf Leitung Berichte/Cockpit (Schalter zwilling:modul_verhalten_1213), reine Logik; aufgabeHemmnis (blockiert/kritisch/überfällig), berichteBefund: offener Bericht mit hemmender Aufgabe (refTabelle berichte) = kritisch, Status neu > 3 Tage = ungelesen; Aktion nur 'Bericht öffnen' (Navigation, keine Schreibung, keine Stufe). · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ],
     [
-     84,
-     126,
-     "kettenBefund: misst die Stundenkette der Woche (wocheMessen/ketteSumme/bedingungenMessen aus stundenKette.js), Verlust je Glied und Projekt, Bedingungen aus faelle; Engpass rot; Aktion 'Zu den Entscheidungen' als Navigation. Keine Schreibung, kein Autonomie-Regler, Erkennung nur bei Anzeige."
+     85,
+     129,
+     "kettenBefund: misst die Stundenkette der Woche (wocheMessen/ketteSumme/bedingungenMessen aus stundenKette.js), Verlust je Glied und Projekt, Bedingungen aus faelle; Engpass rot; Aktion 'Zu den Entscheidungen' als Navigation. Keine Schreibung, kein Autonomie-Regler, Erkennung nur bei Anzeige. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ]
    ]
   },
@@ -7400,7 +7400,7 @@
    ]
   },
   "src/modules/zwillingZustand/zustand.js": {
-   "lignes": 162,
+   "lignes": 171,
    "tranches": [
     [
      1,
@@ -7414,8 +7414,8 @@
     ],
     [
      124,
-     162,
-     "Veröffentlichung höchstens einmal je Minute und nur bei geänderter Messung: zustandBeobachten plant, zustandJetztMelden ruft über das Tor RPC zwilling_fakten_melden (p_quelle kompass). Läuft im Browser des angemeldeten Nutzers, kein Server-Cron; ohne geöffnete App keine Messung."
+     171,
+     "Veröffentlichung höchstens einmal je Minute und nur bei geänderter Messung: zustandBeobachten plant, zustandJetztMelden ruft über das Tor RPC zwilling_fakten_melden (p_quelle kompass). Läuft im Browser des angemeldeten Nutzers, kein Server-Cron; ohne geöffnete App keine Messung. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ]
    ]
   },

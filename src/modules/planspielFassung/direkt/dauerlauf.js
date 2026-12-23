@@ -10,20 +10,30 @@
 //   . une rafale ne fait qu'une relecture (`ruheMs` de calme, au plus tard après `ruheMaxMs`) ;
 //   . ce qui a échoué est relu de lui-même (10 s, 30 s, 1 min, puis toutes les 5 min) ; un refus de droit n'est pas relu en boucle ;
 //   . dans un passage, une même lecture ne part qu'une fois (leseFenster.js ; `fenster: false` pour mesurer sans), et la carte passe devant (vorn.js) ;
+//   . une lecture tombée sur la copie de l'appareil (frisch.js) est relue dès que l'app relit de nouveau ces clés, sans attendre le délai ;
+//   . `gelesen` n'est jamais plus frais que ce que la page montre : maisons (D1) ou reste (D2) non relus → l'heure dite au dernier passage où ils l'étaient ;
 //   . à minuit (heure de Berlin) tout est relu : le jour, la semaine et les délais changent ;
 //   . un Teil qui dépend de l'heure le dit : tabellen: ['uhr'] ; l'hôte appelle alors geaendert(['uhr']) quand il veut les rafraîchir.
 // ============================================================
 import { betroffen, laufen } from './lauf.js'
 import { mitLeseFenster } from './leseFenster.js'
 import { vorn } from './vorn.js'
+import { zeugeNeu, wiederDa } from './frisch.js'
+import { aufLeseFehler } from '../../../lib/leseFehler.js'
 
-export const WIEDER_MS = Object.freeze([10000, 30000, 60000, 300000])
+export const WIEDER_MS = Object.freeze([10000, 30000, 60000, 300000]), GLEICH_MS = 1000
 
-export function dauerlaufNeu({ teile: alle, kontext, fertig = null, stueck = null, melde = null, ruheMs = 400, ruheMaxMs = 2000, gleichzeitig = 3, maxMs, wiederMs = WIEDER_MS, atmen, fenster = true } = {}) {
+export function dauerlaufNeu({ teile: alle, kontext, fertig = null, stueck = null, melde = null, ruheMs = 400, ruheMaxMs = 2000, gleichzeitig = 3, maxMs, wiederMs = WIEDER_MS, atmen, fenster = true, zeuge = zeugeNeu, auf = aufLeseFehler, wieder: daWieder = wiederDa } = {}) {
   const teile = vorn(alle), lesend = (sb, fn) => (fenster ? mitLeseFenster(sb, fn) : fn())
-  let K = null, bericht = null, reihe = new Map(), laeuft = null, ganz = false, tab = new Set(), neuLesen = false, ruhe = null, seit = 0, wieder = null, fehlschlaege = 0, steuer = null, aus = false, paesse = 0, ganzNachholen = false, nurTeil = false
+  let K = null, bericht = null, reihe = new Map(), laeuft = null, ganz = false, tab = new Set(), neuLesen = false, ruhe = null, seit = 0, wieder = null, fehlschlaege = 0, steuer = null, aus = false, paesse = 0, ganzNachholen = false, nurTeil = false, kopie = []
+  /**
+   * L'heure que la page peut dire. D1 ou D2 non relus : la ville reste celle du dernier passage où les deux étaient là, avec l'heure dite alors
+   * (pas celle de leur calcul : un D1 inchangé depuis dix minutes a été confirmé à chaque passage). null : jamais lus.
+   */
+  let gesagt = null
+  const stundeVon = (r) => { if (['D1', 'D2'].every((w) => K.werte.has(w) || !teile.some((t) => t.liefert.includes(w)))) gesagt = r.gelesen; return gesagt }
   const standVon = (r, teilweise) => ({
-    K, bericht: r.bericht, fehler: r.fehler, ms: r.ms, gelesen: r.gelesen, teilweise,
+    K, bericht: r.bericht, fehler: r.fehler, ms: r.ms, gelesen: stundeVon(r), teilweise,
     // à dire sur la page : « nicht gelesen » avec sa raison, et l'heure de la dernière valeur s'il y en a une
     nichtGelesen: r.bericht.filter((e) => ['fehler', 'gesperrt', 'ausgelassen'].includes(e.zustand)).map((e) => {
       const t = teile.find((x) => x.name === e.name), z = t.liefert.map((w) => K.letzte.get(w)).filter((x) => x && x.gelesen != null).map((x) => x.gelesen)
@@ -44,9 +54,10 @@ export function dauerlaufNeu({ teile: alle, kontext, fertig = null, stueck = nul
         const alles = g || !K || neu.heute !== K.heute || neu.profil !== K.profil, nur = alles ? null : betroffen(teile, t), tabellen = alles ? null : [...t]
         // rien de touché et rien à rattraper : pas de passage pour rien
         if (nur && !nur.size && bericht && bericht.every((e) => e.zustand !== 'fehler')) continue
-        paesse++; nurTeil = !!nur; const r = await lesend(neu.sb, () => laufen(neu, teile, { tabellen, reihe, melde: ansagen, maxMs, gleichzeitig, abbruch: steuer.signal, ...(atmen ? { atmen } : {}) }))
+        paesse++; nurTeil = !!nur; const r = await lesend(neu.sb, () => laufen(neu, teile, { tabellen, reihe, melde: ansagen, maxMs, gleichzeitig, zeuge, abbruch: steuer.signal, ...(atmen ? { atmen } : {}) }))
         if (aus || r.abgebrochen) break
         K = neu; bericht = r.bericht; for (const e of bericht) if (e.zustand === 'fertig') reihe.set(e.name, e.ms)
+        kopie = [...new Set(bericht.flatMap((e) => e.kopie || []))]
         letzter = standVon(r, !!nur)
       } catch (e) {   // pas même un contexte (session fermée, module absent) : dit, et retenté
         if (aus) break; letzter = { K, bericht: bericht || [], fehler: [String((e && e.message) || e).slice(0, 200)], ms: 0, gelesen: K ? K.jetzt : null, teilweise: false, nichtGelesen: [], gescheitert: true }; ganzNachholen = g || !K; for (const x of t) tab.add(x)
@@ -54,12 +65,18 @@ export function dauerlaufNeu({ teile: alle, kontext, fertig = null, stueck = nul
       if (fertig) try { await fertig(letzter) } catch { /* l'écran ne casse pas la lecture */ }
       const schlecht = letzter.gescheitert || letzter.bericht.some((e) => e.zustand === 'fehler')
       if (!schlecht) fehlschlaege = 0
-      else if (wiederMs.length) wieder = setTimeout(() => { wieder = null; neuLesen = true; los() }, wiederMs[Math.min(fehlschlaege++, wiederMs.length - 1)])
+      else if (wiederMs.length) {
+        // la clé se lit déjà de nouveau (un accroc, peut-être la lecture d'un autre écran) : une relecture tout de suite, une seule fois ; ensuite les délais ordinaires
+        const ms = wiederMs[Math.min(fehlschlaege, wiederMs.length - 1)], gleich = !fehlschlaege && kopie.length && kopie[0] !== '*' && daWieder(kopie); fehlschlaege++
+        wieder = setTimeout(() => { wieder = null; neuLesen = true; los() }, gleich ? Math.min(ms, GLEICH_MS) : ms)
+      }
       if (letzter.gescheitert) break
     }
     return letzter
   }
   function los() { if (aus) return Promise.resolve(null); if (!laeuft) laeuft = passen().finally(() => { laeuft = null; if (!aus && (ganz || tab.size) && !ruhe && !wieder) los() }); return laeuft }
+  // l'app relit elle-même une clé tombée (15 s, 1 min, 3 min) et l'annonce : c'est le retour. Une session finie (« * ») attend le délai ordinaire.
+  const ab = auf(() => { if (aus || laeuft || !kopie.length || kopie[0] === '*' || !daWieder(kopie)) return; kopie = []; clearTimeout(wieder); wieder = null; neuLesen = true; los() })
   const leeren = () => { clearTimeout(ruhe); ruhe = null; seit = 0; return los() }
   return {
     /** Un passage complet (ouverture, retour au premier plan). Un passage complet déjà en route : le même est attendu. */
@@ -71,6 +88,6 @@ export function dauerlaufNeu({ teile: alle, kontext, fertig = null, stueck = nul
     },
     stand: () => ({ laeuft: !!laeuft, K, bericht, paesse }),
     /** Fin : page fermée, déconnexion, changement de profil. Plus rien n'est rendu ensuite. */
-    halt() { aus = true; clearTimeout(ruhe); clearTimeout(wieder); ruhe = wieder = null; if (steuer) steuer.abort(new Error('beendet')) },
+    halt() { aus = true; clearTimeout(ruhe); clearTimeout(wieder); ruhe = wieder = null; if (typeof ab === 'function') ab(); if (steuer) steuer.abort(new Error('beendet')) },
   }
 }
