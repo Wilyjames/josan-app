@@ -197,3 +197,6 @@ EN COURS · `reprise/c2-h97-tete-1223` @ **85c0725c714** : app entière 6e4abeff
 
 ## 16:13, C2-BAUSTELLE-GANZ
 - **`c2/baustelle-ganz-1223` @ 48733aa554e (PRÊT À RELIRE)**, base c0a636e28fb, contient les lots d'avant. **Urgent : Rentabilität** — une Rechnung ouverte comptait en brutto, une Rechnung payée comptait deux fois. Aussi : LV prérempli depuis la Rechnung, cloches de Projekt, archivage, Nachtrag. Aucune clé, aucune migration. Bancs Projekte, LN, Statistik, argent verts en UTC ; les 1068 fichiers qui touchent App.jsx tournent encore. Deux conflits connus avec la tête du compte 4 : ligne `heuteQuellen` d'App.jsx, et `TrackerLoseVergleich` (garder leur `useState` en tête et notre `onErfassen`). `prets/C2-BAUSTELLE-GANZ.md`.
+
+## 16:25, C2-EINSTELLEN
+- **`c2/einstellen-1223` @ 017300070ee (PRÊT, remplace d7770c644bc)** : en plus, C1 (migrations 20261223150600 puis 150700, à ajouter à NACH), la page « was fehlt » complétée, les cloches du Fuhrpark groupées. Aucune clé neuve. Détail : `prets/C2-EINSTELLEN.md`.
