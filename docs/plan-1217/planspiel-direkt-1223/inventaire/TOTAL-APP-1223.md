@@ -138,7 +138,7 @@ Les autres vues changent par l'heure qui passe, l'ordre de chargement (R8) ou un
 - La tête H97 finale (`reprise/c2-h97-tete-1223` @ b4113064682 n'avait que les lots du compte 2) : à rejouer quand tout y sera.
 
 ## Tête « app entière » @ fa6f4e231a9, tour complet (13:53)
-Comparée à h96g (309f79cdf0e) : 186 vues chacune, 15 profils au bureau et au téléphone, cloches dans la table.
+Comparée à h96g (309f79cdf0e) : 186 vues chacune, 16 profils, au bureau et au téléphone, cloches dans la table.
 - 0 page trop large, aucun refus nouveau ; un 403 du Mitarbeiter sur « Heute » a disparu.
 - Bancs neufs d'A2 et d'A4 : 23 fichiers, 74 verts ; les mêmes fichiers sont rouges sur h96g.
 - Aucun montant de Lohn n'a changé dans les textes comparés. Rentabilité : la ligne « Summe » montre enfin 10,96 € qui manquaient dans une colonne ; le total est le même (73.210,78 €).
