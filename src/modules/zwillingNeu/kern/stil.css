@@ -56,4 +56,4 @@ html[data-theme=dark] .zn{--zn-grund:#07121d;--zn-flaeche:#0c1a28;--zn-kasten:#1
 .zn-blatt .zn-karte>.zn-knopf.zn-knopf{width:100%}
 @media(min-width:48rem){.zn-blatt{margin:auto;border-radius:1rem}}
 .zn-entscheidet{font-size:var(--fs-sm);line-height:1.3;color:var(--zn-leise)}
-.zn-zeile>.zn-entscheidet{max-width:8.5rem;padding-inline:.25rem .375rem;text-align:end;overflow-wrap:anywhere;hyphens:auto}
+.zn-zeile>.zn-entscheidet{max-width:9.75rem;padding-inline:0 .25rem;text-align:end;overflow-wrap:anywhere;hyphens:auto}
