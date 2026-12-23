@@ -3,17 +3,17 @@
 //  `sGet` et les lecteurs de l'app ne jettent jamais : une lecture tombée rend [] ou null. Mesuré sur le banc, chaque clé coupée l'une après l'autre :
 //  les 74 Teile restaient « fertig », les coûts passaient de « 6 unvollständig » à 0, et rien n'était relu. Un faux zéro, dit par personne.
 //  Ici on écoute le client pendant le passage, sans rien changer aux réponses ; lauf.js en tire la règle :
-//   . un Teil dont une source est tombée (une table ou une clé qu'il déclare ; ou n'importe quelle source connue, pendant son calcul à lui) n'est pas « gelesen » : sa dernière bonne valeur reste, avec son heure ;
-//   . sans bonne valeur d'avant (première ouverture), ou quand elle a plus de HALTEN_MS, il se livre quand même, et la source tombée est nommée ;
-//   . dans les deux cas il est relu de lui-même. Un Teil qui dit déjà ses nombres manquants (null) le déclare :
-//     `sagtSelbst: true` ; « quellen » garde lui-même la dernière réponse de chaque fonction serveur : `sagtSelbst: 'rpc'` (nommée et relue, rien n'est retenu).
+//   . un Teil dont une source est tombée (une table qu'il déclare ; ou n'importe quelle source connue, pendant son calcul à lui) n'est pas « gelesen » :
+//     sa dernière bonne valeur reste, avec son heure ; à la première ouverture il n'y a rien, et la page dit « nicht gelesen », jamais 0 ;
+//   . il est relu de lui-même. Soupçonné seulement parce qu'il calculait au même moment qu'un autre, il recommence aussitôt, SEUL, dans le même passage : le coupable se sépare ;
+//   . une fonction absente du serveur (404) n'est pas une panne : elle est nommée, rien n'est retenu ni relu en boucle ;
+//   . un Teil qui dit lui-même ses nombres manquants (null) le déclare : `sagtSelbst: true` ; « quellen » garde la dernière réponse de chaque
+//     fonction serveur et met null sinon : `sagtSelbst: 'rpc'` (nommée et relue, rien n'est retenu).
 //  Les clés d'`app_state` ont leur propre témoin (frisch.js, K7) : ici elles ne sont que NOMMÉES, quand aucun Teil ne les porte.
 //  Un refus de droit n'est pas une panne : il est entendu ailleurs (rechte.js).
 // ============================================================
 import { leseSchluessel } from './leseFenster.js'
 import { fehlerArt, WORTE } from './rechte.js'
-/** Combien de temps l'ancienne valeur entière tient devant une nouvelle incomplète. Après, la page vit avec ce qui se lit, et dit ce qui manque. */
-export const HALTEN_MS = 5 * 60_000
 
 const EIGENE = {
   'state:conf': 'Bestätigungen', 'state:conf2': 'Antworten auf Schichten', 'state:nachtraege': 'Nachträge', 'state:lohnkosten': 'Personalkosten', 'state:erloeszuordnung': 'Zuordnung der Erlöse', 'state:rechnungzuordnung': 'Zuordnung der Rechnungen',
@@ -50,12 +50,13 @@ export function quellenDer(u, o = {}) {
   return ['rpc:' + rpc[1]]
 }
 
-/** Écoute le client. `seit(marke)` : les sources dont la DERNIÈRE réponse, depuis cette marque (0 : tout), est un échec. `ende()` rend le client tel qu'il était. */
+/** Écoute le client. `seit(marke)` : les sources dont la DERNIÈRE réponse, depuis cette marque (0 : tout), est un échec ; `fehlend()` : celles que le serveur n'a pas (404). `ende()` rend le client tel qu'il était. */
 export function gefallenHoeren(sb) {
   let n = 0; const marke = () => n   // un compteur, pas l'heure : deux Teile tiennent dans la même milliseconde
   const rest = sb && sb.rest, echt = rest && rest.fetch, stand = new Map()
-  const seit = (m) => [...stand].filter(([, s]) => s.am > m && !s.gut).map(([n]) => n)
-  if (typeof echt !== 'function') return { marke, seit, ende() {} }
+  const seit = (m) => [...stand].filter(([, s]) => s.am > m && s.gut === false).map(([n]) => n)
+  const fehlend = () => [...stand].filter(([, s]) => s.gut === null).map(([x]) => x)
+  if (typeof echt !== 'function') return { marke, seit, fehlend, ende() {} }
   const neu = (u, o) => {
     const q = quellenDer(u, o), p = echt(u, o); if (!q.length || !p || typeof p.then !== 'function') return p
     const merke = (gut) => { n++; for (const x of q) stand.set(x, { gut, am: n }) }
@@ -63,11 +64,11 @@ export function gefallenHoeren(sb) {
       if (r.ok) merke(true)
       else {   // refus, ou fonction éteinte : pas une panne
         let e = null; try { e = JSON.parse(await r.clone().text()) } catch { /* sans texte : une panne */ }
-        if (r.status !== 401 && r.status !== 403 && fehlerArt(e || '') === 'fehler') merke(false)
+        if (r.status !== 401 && r.status !== 403 && fehlerArt(e || '') === 'fehler') merke(r.status === 404 ? null : false)
       }
       return r
     }, (x) => { merke(false); throw x })
   }
   rest.fetch = neu
-  return { marke, seit, ende() { if (rest.fetch === neu) rest.fetch = echt } }
+  return { marke, seit, fehlend, ende() { if (rest.fetch === neu) rest.fetch = echt } }
 }
