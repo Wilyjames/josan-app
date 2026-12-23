@@ -116,6 +116,8 @@ export function buehneNeu({ antrieb, horcher, letzte: ablage = null, ursprung, w
   }
   return {
     los, bild: () => bild,
+    /** La lecture que la page montre en ce moment (celle de `senden`) : Josan répond avec elle, jamais avec une autre. */
+    stand: () => jetzt || misch || letzte,
     nachricht(e) {
       const d = lebt ? vonSeite(e, { ursprung, fenster: rahmen && rahmen.contentWindow }) : null; if (!d) return
       if (d.art === 'bereit') { bereit = true; if (geduldT !== null) { abbrechen(geduldT); geduldT = null } for (const k of BLOECKE) delete hat[k]; puls(); senden(jetzt || misch || letzte) }
