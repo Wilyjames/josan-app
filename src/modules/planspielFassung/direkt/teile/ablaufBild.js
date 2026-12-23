@@ -6,10 +6,11 @@ export const teil = {
   name: 'ablaufBild', braucht: ['ABL', 'KH', 'Q', 'I', 'IQ'], liefert: ['ABLAEUFE', 'KHN'],
   tabellen: ['app_config', 'zwilling_ablauf_stufe', 'fahrzeuge', 'fahrzeug_zuordnungen', 'fuhrpark_kv_eintraege'],
   async rechne(K) {
-    const [{ nameVon }, LR, E, V8, auto, signale] = await Promise.all([import('../../../planspiel1215/host/plan1222/profile/daten.js'), import('../../../../lib/vernetzung/leserRpc.js'), import('../../../../lib/vernetzung/ereignisse.gen.js'), import('../../../../lib/vernetzung/luecken.gen.js'), import('../../../../lib/vernetzung/autoMax.gen.json'), import('../ablaufSignale.gen.json')])
+    const [{ nameVon }, LR, E, V8, auto, signale] = await Promise.all([import('../../../planspiel1215/host/plan1222/profile/daten.js'), import('../../../../lib/vernetzung/leserRpc.js'), import('../../../../lib/vernetzung/ereignisse.gen.js'), import('../../../../lib/vernetzung/luecken.gen.js'), import('../../../../lib/vernetzung/autoMax.gen.json'), import('../ablaufSignale.gen.json')]), { verlaufAkteur } = await import('../../../../lib/akteurKarte.js')
     const nichtGelesen = []
     const [stufen, fahrzeuge] = await Promise.all([
-      LR.leserAufruf('zwilling_ablauf_stufen_lesen', {}).then((d) => Object.fromEntries(Object.entries(d.stufen).map(([k, v]) => [k, v.stufe]))).catch(() => { nichtGelesen.push('Stufen der Abläufe'); return null }),
+      // sans acteur connu, la porte de l'app l'attend 15 s : ici le serveur juge tout de suite, un refus se dit
+      (verlaufAkteur() ? LR.leserAufruf('zwilling_ablauf_stufen_lesen', {}) : K.sb.rpc('zwilling_ablauf_stufen_lesen', {}).then((r) => { if (r.error) throw r.error; return r.data })).then((d) => Object.fromEntries(Object.entries(d.stufen).map(([k, v]) => [k, v.stufe]))).catch(() => { nichtGelesen.push('Stufen der Abläufe'); return null }),
       (K.ABL.punkte || []).some((p) => uuidTeil(p.id)) ? K.einmal('innen:fuhrpark', () => K.I.innenLesen({ domaene: 'fuhrpark', ziel: null }, { profil: K.profil, heute: K.heute, q: K.Q, quellen: K.IQ })).then((r) => r.modell.modell1222.objekte.filter((o) => o.art === 'fahrzeug')).catch(() => { nichtGelesen.push('Fahrzeuge der Vorgänge'); return null }) : null,
     ])
     if (!K.ABL.punkte) nichtGelesen.push('Laufende Abläufe')

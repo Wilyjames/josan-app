@@ -9,14 +9,18 @@
 //   . jamais deux passages en même temps ; un changement arrivé pendant un passage en déclenche UN après lui, pas un par ligne ;
 //   . une rafale ne fait qu'une relecture (`ruheMs` de calme, au plus tard après `ruheMaxMs`) ;
 //   . ce qui a échoué est relu de lui-même (10 s, 30 s, 1 min, puis toutes les 5 min) ; un refus de droit n'est pas relu en boucle ;
+//   . dans un passage, une même lecture ne part qu'une fois (leseFenster.js ; `fenster: false` pour mesurer sans), et la carte passe devant (vorn.js) ;
 //   . à minuit (heure de Berlin) tout est relu : le jour, la semaine et les délais changent ;
 //   . un Teil qui dépend de l'heure le dit : tabellen: ['uhr'] ; l'hôte appelle alors geaendert(['uhr']) quand il veut les rafraîchir.
 // ============================================================
 import { betroffen, laufen } from './lauf.js'
+import { mitLeseFenster } from './leseFenster.js'
+import { vorn } from './vorn.js'
 
 export const WIEDER_MS = Object.freeze([10000, 30000, 60000, 300000])
 
-export function dauerlaufNeu({ teile, kontext, fertig = null, stueck = null, melde = null, ruheMs = 400, ruheMaxMs = 2000, gleichzeitig = 3, maxMs, wiederMs = WIEDER_MS, atmen } = {}) {
+export function dauerlaufNeu({ teile: alle, kontext, fertig = null, stueck = null, melde = null, ruheMs = 400, ruheMaxMs = 2000, gleichzeitig = 3, maxMs, wiederMs = WIEDER_MS, atmen, fenster = true } = {}) {
+  const teile = vorn(alle), lesend = (sb, fn) => (fenster ? mitLeseFenster(sb, fn) : fn())
   let K = null, bericht = null, reihe = new Map(), laeuft = null, ganz = false, tab = new Set(), neuLesen = false, ruhe = null, seit = 0, wieder = null, fehlschlaege = 0, steuer = null, aus = false, paesse = 0, ganzNachholen = false, nurTeil = false
   const standVon = (r, teilweise) => ({
     K, bericht: r.bericht, fehler: r.fehler, ms: r.ms, gelesen: r.gelesen, teilweise,
@@ -40,7 +44,7 @@ export function dauerlaufNeu({ teile, kontext, fertig = null, stueck = null, mel
         const alles = g || !K || neu.heute !== K.heute || neu.profil !== K.profil, nur = alles ? null : betroffen(teile, t), tabellen = alles ? null : [...t]
         // rien de touché et rien à rattraper : pas de passage pour rien
         if (nur && !nur.size && bericht && bericht.every((e) => e.zustand !== 'fehler')) continue
-        paesse++; nurTeil = !!nur; const r = await laufen(neu, teile, { tabellen, reihe, melde: ansagen, maxMs, gleichzeitig, abbruch: steuer.signal, ...(atmen ? { atmen } : {}) })
+        paesse++; nurTeil = !!nur; const r = await lesend(neu.sb, () => laufen(neu, teile, { tabellen, reihe, melde: ansagen, maxMs, gleichzeitig, abbruch: steuer.signal, ...(atmen ? { atmen } : {}) }))
         if (aus || r.abgebrochen) break
         K = neu; bericht = r.bericht; for (const e of bericht) if (e.zustand === 'fertig') reihe.set(e.name, e.ms)
         letzter = standVon(r, !!nur)

@@ -58,7 +58,7 @@ export function zeilenZusammen(jahre = []) {
 
 /** Le contrat d'un projet : les chiffres de l'écran Projekte (pjpZahlen). Un nombre dont la source n'est pas lue vaut null.
  *  verbraucht : l'abgerufene (LN et factures) d'un projet à LV, sinon les heures du Wochenplan au prix du catalogue. */
-function vertragVon(p, { weeks, kataloge, nachtraege, lvDaten, heute }) {
+export function vertragVon(p, { weeks, kataloge, nachtraege, lvDaten, heute }) {
   let ist = null; if (weeks) { try { ist = projektIstGemerkt({ weeks, projekt: p, katalogKunde: (kataloge || {})[p.kunde] || {}, heute }); } catch { ist = null; } }
   const v = pjpZahlen({ p, ist, nachtraege: nachtraege || [], lvDaten, heute }), s = v.stand;
   const da = v.abgerufen.lv ? !!lvDaten : !!ist && !!kataloge && s.stufe !== "ohne_preis", verbraucht = da ? v.abgerufen.wert : null;

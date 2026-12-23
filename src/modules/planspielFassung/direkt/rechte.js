@@ -54,7 +54,7 @@ export function fehlerArt(e) {
 export function bedarf(teile) {
   const tabellen = new Set(), schluessel = new Set(SCHLUESSEL)
   for (const t of L(teile)) { for (const x of L(t.tabellen)) if (/^[a-z][a-z0-9_]*$/.test(x)) tabellen.add(x); for (const x of L(t.schluessel)) schluessel.add(x) }
-  for (const x of tabellen) if (x === 'app_state' || x === 'kv_zeilen' || /_kv_/.test(x)) tabellen.delete(x)   // le dépôt derrière une clé : jugé clé par clé, par la porte que l'app emprunte
+  for (const x of tabellen) if (x === 'app_state' || x === 'kv_zeilen' || x === 'uhr' || /_kv_/.test(x)) tabellen.delete(x)   // le dépôt derrière une clé : jugé clé par clé, par la porte que l'app emprunte ; « uhr » n'est pas une table, c'est l'heure
   return { tabellen: [...tabellen].sort(), schluessel: [...schluessel].sort() }
 }
 

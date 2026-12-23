@@ -50,4 +50,14 @@ describe('planspielFassung · direkt · haeuser', () => {
   it('läuft im Kontext, mit und ohne Sakra und frühere Wochen', async () => {
     const w = welt(), K = kontextNeu({ jetzt: Date.UTC(2026, 2, 4, 9) }); for (const n of ['BAU', 'EINZEL', 'STAMM']) K.werte.set(n, w[n]); const r = await teil.rechne(K); expect(r.D1.ng.map((x) => x[0])).toEqual(['sakra', 'unterkunft']); K.werte.set('SAKRA', w.SAKRA); K.werte.set('BSALT', w.BSALT); expect((await teil.rechne(K)).D1).toEqual(haeuserForm(w).D1)
   })
+  it('für ein Profil ohne Einsatzleitung: verweigert ist nicht „nicht gelesen“, die Bahnhöfe kommen aus dem Wochenplan, die Brücken sind zu', () => {
+    const W = welt(), S = W.BAU['profil/einsatzleiter'].m.objekte, voll = haeuserForm(welt()).D1
+    for (const k of ['profil/einsatzleiter', 'profil/chefin', 'finanzen']) W.BAU[k] = { art: 'verweigert', m: null, alt: null }
+    W.BAU.wochenplan.m.objekte = S; W.BAU.qm = { fehler: 'timeout' }
+    const { D1 } = haeuserForm(W), zahl = (b) => b.map((r) => r.map((x) => x.length))
+    expect(zahl(D1.bahn)).toEqual(zahl(voll.bahn)); expect(Object.keys(D1.h).filter((h) => D1.h[h].zu).sort()).toEqual(['chefin', 'einsatzleitung', 'finanzen'])
+    expect(D1.h.finanzen).toMatchObject({ a: 'Für dein Profil nicht sichtbar.', zu: 1, fehlt: 1, ng: [] }); expect(D1.h.qm.a).toBe('Nicht gelesen.'); expect(D1.h.qm.zu).toBe(undefined); expect((D1.ng || []).map((x) => x[0])).toEqual(['qm'])
+    for (const b of Object.values(D1.bruecke)) expect(b).toEqual({ r: [[], [], []], x: 0, zu: 1 })
+  })
+  it('Einsatzleitung zu und Wochenplan nicht gelesen: ein Fehler, keine leeren Bahnhöfe', () => { const W = welt(); W.BAU['profil/einsatzleiter'] = { art: 'verweigert', m: null }; W.BAU.wochenplan = { fehler: 'timeout' }; expect(() => haeuserForm(W)).toThrow('Wochenplan: nicht gelesen') })
 })
