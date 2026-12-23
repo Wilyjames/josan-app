@@ -9,7 +9,7 @@ Erzeugt durch `docs/ablaeufe-1217/katalog-bauen.mjs` aus den sechs Dissektionen 
 | Abläufe roh | 733 (D1 190 · D2 111 · D3 66 · D4 172 · D5 127 · DL 67) |
 | zusammengelegt (Doppel) | 28 |
 | **Abläufe im Katalog** | **705** |
-| Schritte | 1565 |
+| Schritte | 1566 |
 | mit Folge-Ablauf | 324 |
 | ohne Folge (Lücke notiert) | 381 |
 | isoliert (weder Folge noch Vorgänger) | 271 |
@@ -116,7 +116,7 @@ Erzeugt durch `docs/ablaeufe-1217/katalog-bauen.mjs` aus den sechs Dissektionen 
 - `supabase/migrations/20261217201900_alt_ablaeufe_weg.sql`
 - `supabase/rollback/20261208000700_netz_profil_verteilung_v3_inverse.sql`
 
-### `auslagen` — 22 Datei(en)
+### `auslagen` — 23 Datei(en)
 
 - `src/lib/altWeg1217.gen.json`
 - `src/lib/zwilling/drahtVorschlaege.js`
@@ -131,6 +131,7 @@ Erzeugt durch `docs/ablaeufe-1217/katalog-bauen.mjs` aus den sechs Dissektionen 
 - `src/modules/planspiel1215/host/spielNachtrag1222.gen.json`
 - `src/modules/planspiel1215/lesen/fiche.gen.json`
 - `src/modules/planspiel1215/lesen/innen/zuordnung.gen.json`
+- `src/modules/planspielFassung/direkt/arbeiter/vorrat.gen.js`
 - `src/modules/tagesbericht/netzVorschlaege.js`
 - `src/modules/tagesbericht/profilVerteilungV2.json`
 - `src/modules/zwillingRegler/anker.js`
@@ -518,7 +519,7 @@ Erzeugt durch `docs/ablaeufe-1217/katalog-bauen.mjs` aus den sechs Dissektionen 
 - `supabase/rollback/20261214121100_netz_woerter_schnell_inverse.sql`
 - nicht anfassen (Wort, kein Ablauf): `src/modules/tagesbericht/rejeuReglage.js`, `src/modules/tagesbericht/zwillingLernen.js`
 
-### `ust_bwa` — 47 Datei(en)
+### `ust_bwa` — 48 Datei(en)
 
 - `src/lib/altWeg1217.gen.json`
 - `src/lib/zwilling/drahtVorschlaege.js`
@@ -533,6 +534,7 @@ Erzeugt durch `docs/ablaeufe-1217/katalog-bauen.mjs` aus den sechs Dissektionen 
 - `src/modules/planspiel1215/host/spielNachtrag1222.gen.json`
 - `src/modules/planspiel1215/lesen/fiche.gen.json`
 - `src/modules/planspiel1215/lesen/innen/zuordnung.gen.json`
+- `src/modules/planspielFassung/direkt/arbeiter/vorrat.gen.js`
 - `src/modules/tagesbericht/profilVerteilungV2.json`
 - `src/modules/tagesbericht/profilVerteilungV3.json`
 - `src/modules/tagesbericht/zwillingLernenKomplett.js`
@@ -892,7 +894,7 @@ Erzeugt durch `docs/ablaeufe-1217/katalog-bauen.mjs` aus den sechs Dissektionen 
 | `projekte.ablauf.nachtragNachweisTerrain` | LN / Nachweis zum Nachtrag beifügen (LN-Management) | signal: Nachtrag sans Nachweis (nachtragNachweis.anzahl = 0) ou abrechenbar <sub>src/modules/projekte/export.js:181</sub> | projekte.nachtragNachweisErgaenzen (lnb) | Verlauf nachtrag_geaendert <sub>src/modules/projekte/repository.js:817</sub> | `projekte.ablauf.mehrleistungBestaetigen` | Aucun signal « Nachweis fehlt » avant l'envoi au client · Personne n'est prévenu qu'un Nachtrag attend un Nachweis (aucun déclencheur vers le lnb) · Nachweis ergänzt → la confirmation n'est pas deman… |
 | `projekte.ablauf.projektAbschluss` | Projekt archivieren oder löschen | frist: Zeitraum du projet terminé et tous les Nachträge clos | projekte.projektArchivieren (projektmanager) → projekte.projektLoeschen (projektmanager) | Verlauf projekt_geloescht / archiviert <sub>src/modules/projekte/repository.js:479</sub> | — | aucune suite lancée par le code : fin de chaîne ou trou à brancher (B4 ⑤) |
 | `projekte.ablauf.projektAnlegenMachbarkeit` | Projekt anlegen, Preise setzen, Machbarkeit als Variante festhalten | eingabe: numéros du plan sans projet / Anfrage client <sub>src/modules/projekte/logic.js:639</sub> | projekte.projektAnlegen (projektmanager) → projekte.katalogPreisSetzen (projektmanager) → projekte.machbarkeitVarianteSpeichern (projektmanager) → projekte.machbarkeitVarianteVerwerfen (projektmanager) | Verlauf projekt_angelegt + événement jumeau neuer_auftrag ; variante erfasst <sub>src/modules/projekte/repository.js:365</sub> | `projekte.ablauf.machbarkeitAnnehmen`, `projekte.ablauf.lvLoseFuehren` | Variante gespeichert : aucune cloche à la GF qui doit accepter |
-| `projekte.ablauf.projektAufsetzen` | Projekt aufsetzen: anlegen, Baustellen zuordnen, Soll, Preise, Machbarkeit | eingabe: numéros (Pnr / A-Nr.) du plan sans projet <sub>src/modules/projekte/logic.js:639</sub> | projekte.projektAnlegen (projektmanager) → projekte.baustelleZuordnen (projektmanager) → projekte.katalogPreisSetzen (projektmanager) → projekte.sollSetzen (projektmanager) → projekte.machbarkeitVarianteSpeichern (projektmanager) → projekte.machbarkeitVarianteVerwerfen (projektmanager) | Verlauf projekt_angelegt / projekt_geaendert / variante gespeichert <sub>src/modules/projekte/repository.js:363</sub> | `projekte.ablauf.machbarkeitAnnehmen`, `projekte.ablauf.lvLoseFuehren` | Aucun signal pour un numéro du plan sans projet (unbekannteNummern n'est lu qu'à l'écran) · Variante gespeichert : pas de cloche à la chefin (devrait:true) |
+| `projekte.ablauf.projektAufsetzen` | Projekt aufsetzen: anlegen, Baustellen zuordnen, Soll, Preise, Machbarkeit | eingabe: numéros (Pnr / A-Nr.) du plan sans projet <sub>src/modules/projekte/logic.js:639</sub> | projekte.projektAnlegen (projektmanager) → projekte.baustelleZuordnen (projektmanager) → projekte.katalogPreisSetzen (projektmanager) → projekte.sollSetzen (projektmanager) → projekte.machbarkeitVarianteSpeichern (projektmanager) → projekte.machbarkeitVarianteVerwerfen (projektmanager) → projekte.vertragsdatenSpeichern (projektmanager) | Verlauf projekt_angelegt / projekt_geaendert / variante gespeichert <sub>src/modules/projekte/repository.js:363</sub> | `projekte.ablauf.machbarkeitAnnehmen`, `projekte.ablauf.lvLoseFuehren` | Aucun signal pour un numéro du plan sans projet (unbekannteNummern n'est lu qu'à l'écran) · Variante gespeichert : pas de cloche à la chefin (devrait:true) |
 | `projekte.ablauf.projektDoku` | Projekt-Dokumentation erzeugen | frist: fin de semaine de chantier | projekte.projektDokuSpeichern (projektmanager) | document projet enregistré | `projekte.ablauf.projektDokuUnterschrift` | Demande de signature sans cloche |
 | `projekte.ablauf.projektDokuUnterschrift` | Projekt-Dokumentation unterschreiben (Baustellenkoordination) | eingabe: document projet en attente de signature | projekte.projektDokuUnterschreiben (einsatzleiter) | signature posée (garde serveur) <sub>supabase/migrations/20261214100000_projekt_dokumentation.sql:129</sub> | — | aucune suite lancée par le code : fin de chaîne ou trou à brancher (B4 ⑤) |
 | `projekte.ablauf.projektLoeschen` | Projekt löschen (Papierkorb, Nachträge archivieren) | eingabe: projet saisi par erreur / abandonné <sub>src/modules/projekte/components/ProjekteBereich.jsx:339</sub> | projekte.projektLoeschen (projektmanager) | Verlauf projekt_geloescht + Papierkorb + retrait des cloches des Nachträge <sub>src/modules/projekte/repository.js:479</sub> | — | aucune suite lancée par le code : fin de chaîne ou trou à brancher (B4 ⑤) |
