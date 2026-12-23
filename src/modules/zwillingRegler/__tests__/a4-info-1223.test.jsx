@@ -49,7 +49,13 @@ describe("Fahrgemeinschaft", () => {
     expect(r.zeilen[0]).toMatchObject({ was: "TÜV abgelaufen", klein: "morgen", grund: "2 Personen haben an 2 Tagen keine sichere Fahrt" });
     expect(r.zeilen[0].antworten[2].t).toMatch(/gemeldet am 23\.12\./);   // Berliner Tag
     expect(r.titel).toBe("2 Fahrgemeinschaften sind angehalten, die nächste Fahrt ist morgen");
+    expect(r.zahlen[0]).toMatchObject({ n: 2, liste: [{ text: "Übungsbau", klein: "24.12. · Fahrer Anna Übung" }, {}] });
     r.zeilen[0].knoepfe.liste[0].los(); expect(zu).toHaveBeenCalledWith("probleme");
+  });
+  it("AN: ein Vorschlag sagt Personen, km und Frist; die Zahl öffnet ihn", () => {
+    an(); const v = { datum: "2026-12-28", baustelle: "Süd", fahrer: { name: "Cleo Übung" }, mitfahrer: [{ name: "Dana Übung" }], kmErsparnis: 40, kmReferenz: 90, kmFahrgemeinschaft: 50 };
+    const r = b({ fahrgemeinschaften: [], vorschlaege: [v, { ...v, datum: "2027-02-01" }], zuVorschlaegen: () => {} }); reich(r);
+    expect(r.zeilen[0]).toMatchObject({ klein: "in 5 Tagen", grund: "2 Personen in einem Auto statt einzeln: 40 km weniger" }); expect(r.zahlen[0].liste).toHaveLength(r.zahlen[0].n); expect(r.aktion).toBeTruthy();
   });
   it("kein Grund und Grund nicht gelesen sind zwei Dinge", () => { an(); expect(b({ probleme: [] }).zeilen[0].was).toBe("Grund nicht eingetragen"); expect(b({ probleme: null }).zeilen[0].was).toBe("Grund noch nicht gelesen"); });
   it("AUS: wie bisher", () => { const r = b({ probleme: [cas("1")] }); expect(r.zeilen).toHaveLength(2); expect(r.zeilen[0].grund).toBe("Problem gemeldet, noch nicht geklärt"); });

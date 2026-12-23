@@ -83,7 +83,7 @@ export function fuhrparkInfo(b, { liste = [], nur = null, heute = "", uebernehme
 
 // ---------------------------------------------------------------- Fahrgemeinschaft
 /** `probleme` : les cas signalés (fgProblemRepository) ; la raison déjà connue de l'app vient dans la ligne. */
-export function fahrgemeinschaftInfo(b, { fahrgemeinschaften = [], probleme = null, vorschlaege = [], heute = "", zuSeg = null } = {}) {
+export function fahrgemeinschaftInfo(b, { fahrgemeinschaften = [], probleme = null, vorschlaege = [], heute = "", bis = "", zuSeg = null } = {}) {
   if (!infoAn() || !b || b.ruhig) return b;
   const fgVon = new Map(fahrgemeinschaften.filter(Boolean).map((f) => [f.id, f])), auf = new Map();
   const zeilen = [];
@@ -123,10 +123,13 @@ export function fahrgemeinschaftInfo(b, { fahrgemeinschaften = [], probleme = nu
         Woher: istProblem && e.cas.length ? "Reiter „Probleme“" : "Vergleich mit dem Wochenplan und den Absagen" }) };
   });
   const naechste = fahrgemeinschaften.filter((f) => f && problem.has(f.id)).map((f) => f.datum).sort()[0] || "";
+  const zeile = (f) => ({ key: f.id, text: f.baustelle || "Fahrgemeinschaft", klein: `${kurzTag(f.datum)} · Fahrer ${(f.fahrer && f.fahrer.name) || "eine Person"}` });
+  const neu = fahrgemeinschaften.filter((f) => f && !problem.has(f.id) && b.zeilen.some((x) => x.key === f.id)), offen = vorschlaege.filter((v) => v && v.datum >= heute && v.datum <= String(bis) && (+v.kmErsparnis || 0) > 0 && !(v.status && v.status !== "offen"));
+  const nurGleich = (n, l) => (l.length === n && n ? { liste: l.map(zeile), title: "Zeigt die Fahrten." } : {});   // un nombre n'ouvre une liste que si elle le compose exactement
   const text = { "offene Vorschläge": "Vorschläge in 14 Tagen, noch nicht entschieden", "km sparbar": "km weniger mit diesen Vorschlägen (geschätzt)" };
-  const zahlen = (b.zahlen || []).map((k) => ({ ...k, text: text[k.text] || k.text }));
+  const zahlen = (b.zahlen || []).map((k, i) => ({ ...k, text: text[k.text] || k.text, ...(i === 0 ? nurGleich(k.n, neu) : i === 1 ? nurGleich(k.n, offen) : {}) }));
   const mitVorschlag = fertig.some((x) => String(x.key).startsWith("v|"));
-  if (problem.size) zahlen.unshift({ n: problem.size, text: "Fahrgemeinschaften angehalten", ton: "orange" });
+  if (problem.size) zahlen.unshift({ n: problem.size, text: "Fahrgemeinschaften angehalten", ton: "orange", ...nurGleich(problem.size, fahrgemeinschaften.filter((f) => f && problem.has(f.id))) });
   return { ...b, ...(/offenes Problem/.test(b.titel) ? { titel: `${z(problem.size, "Fahrgemeinschaft ist", "Fahrgemeinschaften sind")} angehalten, die nächste Fahrt ist ${wann(naechste, heute)}` } : {}), sub: "Die nächsten 14 Tage. Was eine Fahrt gefährdet, steht zuerst.", zahlen: zahlen.filter((k) => k.n), zeilen: fertig, aktion: mitVorschlag ? b.aktion : null };
 }
 const berlin = (ts) => { try { return new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Berlin" }).format(new Date(ts)); } catch { return ""; } };

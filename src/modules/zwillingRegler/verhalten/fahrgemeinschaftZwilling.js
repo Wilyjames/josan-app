@@ -84,5 +84,5 @@ export function fahrgemeinschaftBefund({ weeks = [], fahrgemeinschaften = [], vo
     zeilen,
     listeLabel: "Fahrgemeinschaften nach Dringlichkeit",
     aktion: zeilen.length && typeof zuVorschlaegen === "function" ? { text: "Zu den Vorschlägen", anker: "zwilling.fg-vorschlaege", los: zuVorschlaegen } : null,
-  }, { fahrgemeinschaften, probleme, vorschlaege, heute, zuSeg });
+  }, { fahrgemeinschaften, probleme, vorschlaege, heute, bis, zuSeg });
 }
