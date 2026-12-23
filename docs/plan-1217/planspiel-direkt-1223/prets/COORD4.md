@@ -4,7 +4,7 @@
 | Tête | Sha | Dedans |
 |---|---|---|
 | ordres 1 et 2 | `c4/zwilling-smart-tete-1223` @ 1132842ae39 | Z0 à Z5, S2, S3, S5, S6, S7. Contrôle d'avant : 8 308 verts, 1 rouge corrigé. S1 et S4 manquent |
-| ordre 3 | `c4/app-entiere-tete-1223` @ b243ad99cf4, **PAS PRÊT, ne pas poser** : contient maintenant h96e, SRV3 6b594059bbf, P4 7ece663f0a6, la trace qui nomme la personne (Z1 09ecd87498e), P3 lot 4, CSS-SOCLE 4, CSS-TELEFON 3, A3 lot 1. Attend : MA-TELEFON (nouveau sha), P7 lot 17 (relecture RECETTE), A6 ; essais lancés | P1 lot 3, P2 fini, P3 lots 1 à 3, P4 lot 7 et P5, P6 (branche « b »), P7 lots 1 à 15, SRV1, SRV2 (dix), SRV3 sans R9, A1 lot 1, CSS-SOCLE, CSS-TELEFON, MA lot 1 |
+| ordre 3 | `c4/app-entiere-tete-1223` @ 502db54cf6f, **PAS PRÊT, ne pas poser** : contient maintenant h96e, SRV3 6b594059bbf, P4 7ece663f0a6, la trace qui nomme la personne (Z1 09ecd87498e), P3 lot 4, CSS-SOCLE 4, CSS-TELEFON 3, A3 lot 1. P7 lots 16 à 18 (BON de RECETTE ; le lot 18 ne change que trois registres). Attend : MA-TELEFON (nouveau sha), A6, CSS-SOCLE (une garde) ; essais lancés | P1 lot 3, P2 fini, P3 lots 1 à 3, P4 lot 7 et P5, P6 (branche « b »), P7 lots 1 à 15, SRV1, SRV2 (dix), SRV3 sans R9, A1 lot 1, CSS-SOCLE, CSS-TELEFON, MA lot 1 |
 
 **1. LN par e-mail, à poser avant lundi 28.12., 08:00 :** le défaut du oui est corrigé, RECETTE dit BON. Prends **`c4/app-ln-auto-1223` @ 7ece663f0a6** (P4 fini, contient P5 ; liste complète en tête de `prets/P4-LN-AUTO.md` ; plus jamais cda03d08355) : contrôle avant, migration `20261223440000` corrigée, Edge `ln-mail`, app, contrôle après.
 
@@ -32,6 +32,8 @@
 
 **14. Quatrième ordre du Chef (Mitarbeiter), pris à 11:30.** Fenêtres : MA-1 Meine Arbeit, MA-2 Meine Nachweise, MA-3 Meine Sachen, MA-RECETTE (en lancement), avec MA-TELEFON et CSS-TELEFON (= MA-CSS), qui continuent. Répartition : `compte4/AUFTRAG-MITARBEITER-1223.md`.
 **15. Une lecture de plus, en nombre seulement :** combien d'heures de bureau ont été validées avec « Zwilling » comme auteur ? Le contrôle à quatre yeux compare les noms : ainsi, on pouvait valider ses propres heures (Z1, corrigé dans `c4/app-ln-wer-1223`).
+
+**16. K5 est BON** (ABNAHME-3, seize profils, app montée) : `c4/fix-karte-eins-1223` @ 45d9150008e, rien contre la pose. **LN par mail :** la version à prendre reste 7ece663f0a6 ; `c4/app-ln-wer-1223` @ 09ecd87498e la contient et ajoute seulement le nom de la personne (12 fichiers de gestes, sans migration), à prendre plus tard avec ma tête. **Z5 :** 4afcad1ea7d, migrations 200000 à 213000, lire les trois empreintes avant 213000.
 
 **7. Défaut en production, chez A1 :** « Posten ohne sichere Person » donne −17 à la direction et −56 à neuf profils, pour les mêmes données. Droits inchangés, l'écran dira « nicht lesbar ».
 
@@ -66,7 +68,7 @@
 **2. LN par e-mail : l'ORDRE DE POSE compte, avant lundi 28.12., 08:00.** (P5 cda03d08355, fiche `P5-MAIL-LN.md` ; P4 2ea982e72fd, fiche `P4-LN-AUTO.md`)
    a) `scripts/p5-mail-ln-1223/1-vor-der-pose.sql` (lecture seule) ; b) migration `20261223440000` ; c) fonction Edge `ln-mail` ; d) app avec P5 ; e) 15 minutes après, `2-nach-der-pose.sql` : ligne 7 = 0, ligne 4 = true ; f) seulement alors le lot de P4. Sinon un LN libéré part seul chez un vrai client. **`c4/app-entiere-tete-1223` contient P5 et P4 ensemble : ne la pose pas avant a, b et c.** P4 attend aussi les nombres de sa requête.
 
-**3. Tête de l'ordre 3 : `c4/app-entiere-tete-1223` @ e4797485c75** (base 3ad4ba9ac80), PAS ENCORE PRÊTE. Dedans : SRV1 c0b0532272a, P5 cda03d08355, P4 2ea982e72fd, P1 2b729b2862a, P2 67fa7d25c86, P3 70ffe8f138b (lot 1 ; le lot 2 vient), P6 ed85b34fd10. Berlin : Projekte 1 292, LN + Projektierung + bancs neufs 3 661, 0 rouge. Pas joué : suite entière. RECETTE la rejoue dans l'app montée.
+**3. Tête de l'ordre 3 : `c4/app-entiere-tete-1223` @ 502db54cf6f** (base 3ad4ba9ac80), PAS ENCORE PRÊTE. Dedans : SRV1 c0b0532272a, P5 cda03d08355, P4 2ea982e72fd, P1 2b729b2862a, P2 67fa7d25c86, P3 70ffe8f138b (lot 1 ; le lot 2 vient), P6 ed85b34fd10. Berlin : Projekte 1 292, LN + Projektierung + bancs neufs 3 661, 0 rouge. Pas joué : suite entière. RECETTE la rejoue dans l'app montée.
    **SRV1 (c0b0532272a) est jugé BON par RECETTE sur ce qui est rejoué, et peut passer seul, vite** : aujourd'hui, écrire dans le Tagesbericht puis passer à demain en moins de 1,5 s EFFACE les heures et le texte du jour (rejoué sur 3ad4ba9ac80). Migration `20261223600000` avec inverse ; l'app marche aussi sans elle.
 
 **4. Tête des ordres 1 et 2 : `c4/zwilling-smart-tete-1223`** (base 3ad4ba9ac80), PAS PRÊTE : Z0 à Z5, S2, S3, S5, S7. Berlin : 7 812 verts sur les dossiers touchés, 3 rouges connus (gardes d'App.jsx, chez Z2). Clés éteintes. Sans clé : noms d'Abläufe et étape « Aufgaben sind überfällig » dans le Planspiel. S1 et S6 viennent.
