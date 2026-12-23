@@ -68,6 +68,8 @@ Mesures : app montée sur le banc `planspiel-abnahme-1222` (monde inventé, clé
 | 60 | Bestätigungen : « 9 Schichten halten nicht », dont 5 passées ou commencées | Vu | 4, et les 5 sont dites à part ; un chiffre ouvre sa liste | Vu | FAIT |
 | 61 | Une maladie de quatre jours = quatre cas | Vu | Une ligne, quatre jours dans le dépli, chacun garde son bouton | Vu ; le bouton « Alle » : pas cliqué | FAIT |
 | 62 | Fenêtre d'envoi : la ligne dit 3 personnes, la fenêtre 2, sans dire qui est retenu | Vu | « Zurückgehalten: nom, jours, Nachweis » dans la fenêtre et dans le message final | Test ; pas revu à l'écran | FAIT |
+| 63 | Le Wochenplan dit 435:00 h « geplant », la Tagesübersicht 397:30 h, pour la même semaine | Vu | « 397:30 h geplant · 37:30 h fallen aus » ; un seul calcul, montant inchangé | Vu | FAIT |
+| 64 | Envoi, Assistent, Machbarkeit, Entscheidungen : « darf nicht » pour un Nachweis, même sans Sperre ; un papier absent dit « abgelaufen » | Lu | « gesperrt nur mit eingeschalteter Sperre » ; « fehlt » quand il manque | Test | FAIT |
 
 **Pas un défaut : les quatre rangées de boutons par Baustelle au téléphone** (CSS-TELEFON). 296 px avant le premier nom, mais c'est une décision du propriétaire du 08.11. : « aucune fonction cachée, pas de menu ⋯ » (`refonte/dispo.js`, 84c8d9b7a61). Rien changé. Proposition pour le Chef : tout garder visible, mais placer ces boutons SOUS l'équipe.
 

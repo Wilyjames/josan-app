@@ -62,3 +62,10 @@ Même banc, mercredi 23.12., 12:00. Profils : QM, Lohn, Einsatzleiter.
 - **À part :** `c4/zwilling-nein-1223` @ d28437ab09d, posée sur baa97e17981 : même correction pour Dossiers, Wörterbuch et Faden archivieren. 404 verts, 2 rouges connus de la base.
 - **Reste connu :** un jour refusé et un autre jour qui attend : après lecture des fichiers, la carte entière s'accepte, jour refusé compris, comme aujourd'hui.
 - **Lot 29, sans clé :** la QM compte une fois un Nachweis qui manque à une Schicht (14 cas, puis 12 au banc). Réuni seulement si la personne, le Nachweis et le jour sont les mêmes ; le rouge reste. Vu à 1440 et 390 (`captures/a2/l29-*`). Module Audit : 214 verts.
+
+## Lots 30 et 31, le Teamleiter : `c4/app-a2-teamleiter-1223` @ 78b9821d613
+Réuni avec `c4/app-gesamt-1223` @ b89e0419b16. Aucune clé neuve, aucune migration, aucun droit changé.
+- **Lot 30 :** « Nachweis öffnen » s'arrête sur la Baustelle, joué après « Status der Aufgabe setzen », à 1440 et 390 (`captures/a2/l30-*`). Vaut pour toutes les cartes de Mein Zwilling (`zwillingNeu/kern/zeigen.js`).
+- **Lot 31 :** l'absence n'est plus la première action de qui ne la tranche pas (`src/lib/nurSehen.js`), à 1440 et 390 (`captures/a2/l31-*`). L'image « avant » vient d'une construction plus ancienne : « LN fehlt 16 », puis 3, est l'effet d'autres lots. Einsatzleitung, Geschäftsführung, Administrator, Verwaltung, Lohn : ordre inchangé.
+- **S'il ne reste que l'absence :** « Heute ist nichts zuerst zu tun » ; la carte du Regelkreis dit « Zur Kenntnis · Ansehen » (lu dans le code, pas vu à l'écran).
+- **Tests :** après la réunion 2 257 verts, 4 rouges (`band-handeln`, `concept-reste-rest`, `modul-verhalten-f5b-app`, `q6-uebernehmen`), les mêmes sur b89e0419b16 sans mes lots. Rouges aussi sur 2fb51567c5a sans mes lots : `chiffres-lage-1215` (4), `q9-textes-garde`, `app-kopplung`, `audit-schirm-rendu` (2), `sim5-t5` ; pas rejoués après la réunion.

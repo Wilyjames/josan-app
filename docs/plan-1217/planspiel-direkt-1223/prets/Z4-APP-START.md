@@ -1,6 +1,6 @@
 # Z4-APP-START — l'ouverture de l'app, une seule tête (23.12.2026)
 
-Branche `c4/app-start-tete-1223` @ 5f0039873b7, base `c4/app-gesamt-1223` @ 195f59fcfc4. **PAS PRÊT : la grande série tourne encore, sur 7fe8edb2b66 ; les lots suivants n'ont que leurs propres bancs.** Aucune migration. Rien d'allumé.
+Branche `c4/app-start-tete-1223` @ b805ded06ad, base `c4/app-gesamt-1223` @ 0fb83a07858, plus MA-TELEFON 71d20a8d5a8. **PAS PRÊT : la grande série tourne encore**, sur 9d3ea72cef7 (le sha juste avant). Aucune migration. Rien d'allumé.
 Réunit : calculs du démarrage (Z4), lectures (Z5), règles de style, premier chargement du Mitarbeiter.
 
 ## Clés, dans l'ordre (COORD2 seul allume)
@@ -19,6 +19,15 @@ Au build : `VITE_PERF_CSS_ENTFALTEN_1223`, `VITE_PERF_VENDOR_EXPORT_1216`, `VITE
 But de 3 s : tenu pour l'essentiel (où, à quelle heure, prochaine Schicht) et à la réouverture. **Pas tenu** pour l'app complète à la première ouverture. Textes comparés éteint / allumé sur la tête réunie : Mitarbeiter 7 écrans, Direction et Verwaltung 21 adresses, pareils à l'heure près (avant la carte « Heute »).
 
 **Défaut trouvé en production, corrigé par la clé 5** : 6 h après son début, la Schicht du jour sortait de la carte ; la coque disait alors « Heute kein Einsatz. »
+
+## Lage de la Geschäftsführung, 360, CPU ×4, sur la tête réunie avec app-gesamt
+Cadre visible en 3,2 à 4,0 s, 15 à 18 blocs de plus de 200 ms, le plus long 850 à 970 ms. **But de 2 s pas tenu.**
+
+## Deux différences éteint / allumé trouvées et corrigées (b805ded06ad)
+1. Un constat d'assistant (« LV fast verbraucht ») pouvait manquer dans la liste : 7 cas au lieu de 8. Vu au banc, où le direct du serveur n'existe pas. Il est relu 3 s après sa publication, si aucune lecture n'est partie entre-temps. **Vaut aussi clés éteintes** : une lecture de plus, au plus, par série de publications (`zwillingZustand/laden.js`).
+2. Avec `perf:start_lesen_1223` ou `perf:start_motoren_1223`, le « 1 » du menu sur « Lage » manquait 20 à 40 s. Le menu recompte maintenant quand la file arrive ; clés éteintes : comme hier (`zwillingZustand/zustand.js`). Avec les trois clés, il est là au plus tard 9 s après l'ouverture.
+
+Texte entier de la Lage après correction, tout éteint contre trois clés et build : identique à l'heure près, 360, Direction (deux fois), Verwaltung, Einsatzleitung, Teamleiter, Qualität (une fois chacun).
 
 ## Mesuré avant la réunion avec app-gesamt (médiane, données inventées, Lage de la Geschäftsführung)
 | | h96g | tête, tout éteint | tête, clés et build |
