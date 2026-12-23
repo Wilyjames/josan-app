@@ -12,7 +12,7 @@ var RECHNER = (() => {
   const AN0 = { ab: [], aus: [], fz: [], gen: [] }, anN = an => ({ ab: L(an && an.ab), aus: L(an && an.aus), fz: L(an && an.fz), gen: L(an && an.gen) });
   const schluessel = (f, an) => JSON.stringify([f, anN(an)]);
   function los(d) {
-    Z = d.kern; ROH.clear();
+    Z = d.kern; ROH.clear(); BSI.clear(); for (const m of [pIdx, maId, fIdx, objFz]) for (const k of Object.keys(m)) delete m[k];   // neue Daten: nichts vom alten Stand bleibt
     Z.p.forEach((m, r) => { pIdx[P3(r)] = m; maId[m] = P3(r); }); Z.f.forEach((o, r) => { fIdx[F2(r)] = o; objFz[o] = F2(r); });
     d.bs.forEach((n, i) => { if (!BSI.has(String(n).trim().toLowerCase())) BSI.set(String(n).trim().toLowerCase(), i); });
     KERN.weltSetzen({ welt: Z.welt, fremd: Z.fremd, schein: Z.schein, mehrdeutig: Z.mehrdeutig, nichtGelesen: Z.nichtGelesen, namen: new Map(Z.p.map((m, r) => [P3(r), d.ma[m]])) });
@@ -211,11 +211,28 @@ var RECHNER = (() => {
     switch (f.art) { case 'fall': return fall(f, an); case 'woche': return woche(f, an); case 'einzeln': return einzeln(f, an); case 'gegen': return gegen(f, an); case 'ziel': return ziel(f, an); case 'halt': return halt(f, an, fort); case 'punkt': return punkt(f, an); }
     return { gelesen: false, grund: 'Unbekannte Frage.' };
   }
-  return { los, frage, schluessel, zielWahl, AN0, faelle: () => Object.keys(Z.faelle), stand: () => ({ heute: Z.heute, jetzt: Z.jetzt, montag: MONTAG, sonntag: SONNTAG, bis: BIS }) };
+  /* Der Ausgangsstand (ohne Annahmen): was die Seite gleich zeigt, zuerst. Jede Antwort kann neue Fragen nennen (Ziele, Ausfälle). */
+  function* vorabFolge() {
+    const ids = Object.keys(Z.faelle); yield { art: 'woche' }; for (const id of ids) yield { art: 'fall', id }; for (const id of ids) yield { art: 'gegen', id };
+    const h = yield { art: 'halt' }, z = yield { art: 'ziel', zid: 'woche' }; yield { art: 'einzeln' }; for (const q of L(z && z.ziele).slice(1)) yield { art: 'ziel', zid: q.id };
+    for (const p of L(h && h.p).slice(0, 40)) yield { art: 'punkt', wie: p.art, i: p.i };
+  }
+  /* Dieselbe Lage? Nur die Uhr ging weiter, keine Schicht hat dazwischen begonnen oder geendet, und es ist keine Viertelstunde her: dann gilt das Gerechnete weiter, mit SEINER Uhrzeit. */
+  function gleicheLage(a, b) {
+    if (!a || !b || a.heute !== b.heute || !(b.jetzt >= a.jetzt) || b.jetzt - a.jetzt >= 15) return false;
+    if (L(b.welt && b.welt.engagements).some(e => [e.segment.von, e.segment.bis].some(t => t > a.jetzt && t <= b.jetzt))) return false;
+    return JSON.stringify({ ...a, jetzt: 0 }) === JSON.stringify({ ...b, jetzt: 0 });
+  }
+  return { los, frage, schluessel, zielWahl, AN0, vorabFolge, gleicheLage, faelle: () => Object.keys(Z.faelle), stand: () => ({ heute: Z.heute, jetzt: Z.jetzt, montag: MONTAG, sonntag: SONNTAG, bis: BIS }) };
 })();
-/* Im Hintergrund: Fragen der Reihe nach beantworten ; veraltete Fragen (ältere Fassung der Annahmen) werden übersprungen. */
+/* Im Hintergrund: Fragen der Reihe nach beantworten ; veraltete Fragen (ältere Fassung der Annahmen) werden übersprungen.
+   Ist nichts gefragt, rechnet er den Ausgangsstand vor, Frage für Frage, und schickt jede Antwort sofort. Eine Frage der Seite geht immer vor.
+   s = Nummer des Datenstands: Eine Antwort zu alten Daten erkennt die Seite daran und wirft sie weg. */
 if (typeof WorkerGlobalScope !== 'undefined' && typeof self !== 'undefined' && self instanceof WorkerGlobalScope) {
-  const reihe = []; let laeuft = false, neueste = 0;
-  const weiter = () => { const d = reihe.shift(); if (!d) { laeuft = false; return; } if (d.nr < neueste && !d.halten) self.postMessage({ k: d.k, weg: 1 }); else { let r; try { r = RECHNER.frage(d.f, d.an, (a, b) => self.postMessage({ k: d.k, fort: [a, b] })); } catch (x) { r = { gelesen: false, grund: 'Die Rechnung ist abgebrochen: ' + String((x && x.message) || x).slice(0, 160) }; } self.postMessage({ k: d.k, r }); } setTimeout(weiter, 0); };
-  self.onmessage = e => { const d = e.data; if (d.los) { RECHNER.los(d.los); self.postMessage({ bereit: 1 }); return; } neueste = Math.max(neueste, d.nr || 0); reihe.push(d); if (!laeuft) { laeuft = true; setTimeout(weiter, 0); } };
+  const reihe = [], fertig = new Set(); let laeuft = false, neueste = 0, stand = 0, folge = null, letzte;
+  const rechne = (k, f, an, mehr) => { let r; try { r = RECHNER.frage(f, an, (a, b) => { if (!mehr) self.postMessage({ k, s: stand, fort: [a, b] }); }); } catch (x) { r = { gelesen: false, grund: 'Die Rechnung ist abgebrochen: ' + String((x && x.message) || x).slice(0, 160) }; } self.postMessage({ k, s: stand, r, ...mehr }); return r; };
+  const vor = () => { const n = folge.next(letzte); letzte = undefined; if (n.done) { folge = null; self.postMessage({ vorabFertig: 1, s: stand }); return; } const k = RECHNER.schluessel(n.value, RECHNER.AN0); letzte = rechne(k, n.value, RECHNER.AN0, { vor: 1 }); fertig.add(k); };
+  const weiter = () => { const d = reihe.shift(); if (d) { if (d.s !== stand || fertig.has(d.k)) { /* gehört zu alten Daten, oder die Antwort ist schon unterwegs */ } else if (d.nr < neueste && !d.halten) self.postMessage({ k: d.k, s: stand, weg: 1 }); else rechne(d.k, d.f, d.an); } else if (folge) vor(); if (!reihe.length && !folge) { laeuft = false; return; } setTimeout(weiter, 0); };
+  const an = () => { if (!laeuft) { laeuft = true; setTimeout(weiter, 0); } };
+  self.onmessage = e => { const d = e.data; if (d.los) { stand = d.s || 0; reihe.length = 0; fertig.clear(); letzte = undefined; RECHNER.los(d.los); folge = d.vorab ? RECHNER.vorabFolge() : null; self.postMessage({ bereit: 1, s: stand }); if (folge) an(); return; } neueste = Math.max(neueste, d.nr || 0); reihe.push({ ...d, s: d.s || 0 }); an(); };
 }
