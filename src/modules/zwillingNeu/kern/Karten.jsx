@@ -1,6 +1,9 @@
 // ZWILLING NEU — les pièces communes, au style du nouveau Planspiel : cadre, section, carte d'une chose à faire, groupe, état, bouton, « nicht gelesen ».
 // `oeffnen(ziel, eintrag)` est donné par l'écran : ces pièces n'ouvrent, ne lisent et n'écrivent rien. L'écran ouvert commence en haut, puis vient la ligne de la carte (./zeigen.js).
 import { tt } from "../../../i18n.js";
+import { useId, useState } from "react";
+import { InfoAntworten } from "../../gemeinsam/info/InfoZeile.jsx";
+import { punktVon } from "./info.js";
 import { tonVon } from "./ton.js";
 import { sucheVon, zeigen } from "./zeigen.js";
 import "./stil.css";
@@ -16,6 +19,7 @@ export const ZnKnopf = ({ haupt = false, children, onClick, ...p }) => <button t
 /** Une chose à faire. `erste` : son bouton est le bouton principal de l'écran. */
 export function ZnEintrag({ eintrag: e, erste = false, oeffnen }) {
   // le titre d'un cas du Planspiel dit déjà le lieu et le nombre : ils ne s'écrivent pas deux fois
+  const [mehr, setMehr] = useState(false), id = useId();   // « Mehr dazu » : wen, seit wann, warum, wer dran ist, woher
   const ort = [e.wo && e.was.includes(e.wo) ? null : e.wo, e.wann].filter(Boolean).join(" · ");
   return (
     <li className="zn-karte" data-ton={tonVon(e)} data-eintrag={e.id}>
@@ -23,10 +27,12 @@ export function ZnEintrag({ eintrag: e, erste = false, oeffnen }) {
         <strong>{tt(e.was)}</strong>
         {ort ? <p className="zn-ort">{ort}</p> : null}
         {e.folge ? <p className="zn-satz"><b>{tt("Sonst:")}</b> {tt(e.folge)}</p> : null}
-        {e.bis ? <p className="zn-satz"><b>{tt("Bis:")}</b> {e.bis}</p> : null}
+        {e.bis ? <p className="zn-satz"><b>{tt(e.seit && e.seit === e.tag ? "Überfällig seit:" : "Bis:")}</b> {e.bis}</p> : null}
         <p className="zn-satz">{tt(e.warumDu)}</p>
+        <button type="button" className="zn-mehrdazu" aria-expanded={mehr} aria-controls={mehr ? id : undefined} aria-label={`${tt(mehr ? "Weniger zeigen" : "Mehr dazu")}: ${tt(e.was)}`} onClick={() => setMehr((x) => !x)}>{tt(mehr ? "Weniger zeigen" : "Mehr dazu")}</button>
       </div>
       <ZnKnopf haupt={erste} onClick={() => hin(oeffnen, e, sucheVon(e))}>{tt(e.geste)}</ZnKnopf>
+      {mehr ? <InfoAntworten id={id} punkt={punktVon(e)} ohne={["folge"]} /> : null}
     </li>
   );
 }

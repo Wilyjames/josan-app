@@ -37,8 +37,10 @@ export const PERSONEN = {
       const l = laeuftAbListe(liste(v.maDokumente).filter((d) => aktiv.has(txt(d.mitarbeiterId)) && typen.some((t) => t.id === d.typId)), typen, x.leute, x.jetzt).filter((d) => istPerson(x, d.maName, d.mitarbeiterId));
       const bald = l.filter((d) => d.tage >= 0 && inZeit(d.ablaufAm, z)), weg = l.filter((d) => d.tage < 0);
       const zeile = (d) => ({ text: `${d.maName}: ${d.typName}, bis ${datum(d.ablaufAm)} (${tageWort(d.tage)})`, ziel: DOK });
-      return satz(`${bald.length ? zahlWort(bald.length, "Nachweis läuft", "Nachweise laufen") : "Kein Nachweis läuft"} ${z.wort} ab${weg.length ? `, ${weg.length} ${weg.length === 1 ? "ist" : "sind"} schon abgelaufen` : ""}.`,
-        [...bald, ...weg].map(zeile), { ziel: DOK, grenze: "Ohne Gesundheits-Nachweise." });
+      // Le plus pressé d'abord (INFO-STANDARD §2) : ce qui est déjà périmé, puis la prochaine échéance.
+      const nachTag = (a, b) => txt(a.ablaufAm).localeCompare(txt(b.ablaufAm)), kommt = `${bald.length ? zahlWort(bald.length, "Nachweis läuft", "Nachweise laufen") : "Kein Nachweis läuft"} ${z.wort} ab`;
+      return satz(weg.length ? `${zahlWort(weg.length, "Nachweis ist", "Nachweise sind")} schon abgelaufen${bald.length ? `, ${bald.length} ${bald.length === 1 ? "läuft" : "laufen"} ${z.wort} ab` : `. ${kommt}`}.` : `${kommt}.`,
+        [...weg.sort(nachTag), ...bald.sort(nachTag)].map(zeile), { ziel: DOK, grenze: "Ohne Gesundheits-Nachweise." });
     },
   },
   "pers-f2": {

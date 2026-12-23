@@ -29,7 +29,7 @@ describe('les trois grandes questions', () => {
     expect(await frag('Was passiert, wenn Niemandsname ausfällt?')).toBe(null)
   })
   it('pas lu : dit, jamais 0 ; le calcul interrompu garde le cas et dit pourquoi', async () => {
-    const leer = { ...B, D1: null, D2: null, kern: null }; for (const t of ['Was brennt heute?', 'Wer kann einspringen?', 'Was passiert, wenn Mia Beispiel ausfällt?', 'Wie viele Tankbelege fehlen?']) { const x = text(await frag(t, { b: leer })); expect([t, /nicht gelesen/.test(x), /\b0\b/.test(x)]).toEqual([t, true, false]) }
+    const leer = { ...B, D1: null, D2: null, kern: null }; for (const t of ['Was brennt heute?', 'Wer kann einspringen?', 'Was passiert, wenn Mia Beispiel ausfällt?', 'Wer ist diese Woche ohne Schicht?']) { const x = text(await frag(t, { b: leer })); expect([t, /nicht gelesen/.test(x), /\b0\b/.test(x)]).toEqual([t, true, false]) }
     const f = await frag('Was brennt heute?', { rechne: async () => ({ gelesen: false, grund: 'Probe' }) }); expect(text(f)).toMatch(/nicht gerechnet: Probe/); expect(f.gesten).toHaveLength(3)
   })
 })

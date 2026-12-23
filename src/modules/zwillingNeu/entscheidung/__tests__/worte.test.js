@@ -1,7 +1,7 @@
 // Les mots d'un cas : où, quand, ce qui manque ; jamais un code, jamais un nombre deviné. Données inventées.
 import { describe, it, expect } from "vitest";
 import { berlinMinuten as b } from "../../../v2/kern/zeit.js";
-import { bedingungVon, fkt, satz, fristWort, griffWort, gruppeVon, klar, mittelVon, tageVon, verlustVon, zeitraumVon, schichtenVon, wegTitel, zieleVon } from "../worte.js";
+import { antwortenVon, bedingungVon, fkt, satz, fristWort, griffWort, gruppeVon, klar, mittelVon, tageVon, verlustVon, zeitraumVon, schichtenVon, wegTitel, zieleVon } from "../worte.js";
 const heute = "2026-12-23", min = b(heute, "09:30"), o = { min, minuteVon: b }, F = (sorte, was, extra = {}) => ({ sorte, baustelle: "Hafen", titel: "Hafen: x", folgen: was.map(([t, stunden]) => ({ was: t, stunden })), ...extra });
 const wort = (f) => klar(f, schichtenVon(f, o), { min, heute });
 describe("les mots d'un cas", () => {
@@ -53,5 +53,19 @@ describe("les mots d'un cas", () => {
     expect([fristWort("2026-12-23T06:00", { heute, vorbei: true }), fristWort("2026-12-20", { heute, vorbei: true }), fristWort("2026-12-24T07:00", { heute, vorbei: false }), fristWort("", { heute })]).toEqual(["überfällig seit 06:00 Uhr", "überfällig seit 20.12.2026", "bis morgen, 07:00 Uhr", ""]);
     expect([wegTitel("1 Person springt ein", [{ name: "Tom Beispiel" }], []), wegTitel("1 Fahrzeug wechselt", [], [{ name: "B-JO 123 · Bus (Hof)", fahrer: "Tom Beispiel" }], true), wegTitel("1 Person springt ein, 1 Fahrzeug wechselt, 1 Bett nötig", [{ name: "Mia Muster" }], [{ name: "B-JO 123" }]), wegTitel("Jan Probe übernimmt, mit Fahrzeug", [{ name: "Jan Probe" }], [])]).toEqual(["Tom Beispiel springt ein", "B-JO 123 · Bus nehmen, Tom Beispiel fährt", "Mia Muster springt ein, B-JO 123 kommt dazu", "Jan Probe übernimmt, mit Fahrzeug"]);
     expect([griffWort("Schicht besetzen"), griffWort("Fahrzeug zuordnen"), fkt("Verlangt: 2 × 275 MO LF, 40,250 BE")]).toEqual(["Selbst einteilen", "Fahrzeug zuordnen", "Verlangt: 2 × Monteur / Lokführer, 40,250 BE"]);
+  });
+});
+describe("die Antworten von INFO-STANDARD", () => {
+  const S = (tag) => ({ tag, von: 1, uhr: "07:00" }), H = "2026-12-23";
+  it("Verlust, seit wann, Ursache, wen es trifft, woher ; nur was der Fall schreibt", () => {
+    expect(antwortenVon({ sorte: "TÜV abgelaufen", stunden: 45, stundenText: "2 Schichten, zuerst: x", ursache: "Der TÜV ist seit 17.12.2026 abgelaufen.", person: "Person A" }, [S("2026-12-24")], H))
+      .toEqual({ kurz: "45 Std. in Gefahr", seit: "abgelaufen seit 6 Tagen", warum: "Der TÜV ist seit 17.12.2026 abgelaufen.", wen: "2 Schichten, ab morgen · Person A", woher: "aus dem Fuhrpark (TÜV-Datum) und dem Wochenplan" });
+  });
+  it("was fehlt, wird gesagt : nie eine leere Zeile, nie eine falsche 0", () => {
+    expect(antwortenVon({ sorte: "Neue Sorte" }, [], H)).toEqual({ kurz: "", seit: "", warum: "nicht eingetragen", wen: "nicht gelesen", woher: "" });
+    expect(antwortenVon({ sorte: "Material nicht bereit", stundenText: "Die Schicht selbst bleibt möglich, das Material fehlt." }, [], H)).toMatchObject({ kurz: "keine Schicht in Gefahr", wen: "keine Schicht fällt aus" });
+  });
+  it("ein abgelaufener Nachweis nennt die Person", () => {
+    expect(klar({ sorte: "Nachweis abgelaufen", titel: "Abgelaufen: SiPo-Schein", person: "Person A", personen: [{}, {}] }, [], { min: 0, heute: H }).titel).toBe("Person A: SiPo-Schein abgelaufen, dazu 1 Person");
   });
 });

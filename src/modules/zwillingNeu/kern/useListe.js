@@ -7,6 +7,7 @@ import { berechnetGeteilt, gemerkt } from "./faelle.js";
 import { werVon } from "./konto.js";
 import { ruheNeu } from "./ruhig.js";
 import { listeAusApp } from "./teile.js";
+import { zuwachs } from "./zuwachs.js";
 
 /** Le moteur et le client de l'app arrivent dans leur propre morceau, après l'écran : la première image n'attend pas ce code. */
 const ausDerApp = (profil) => import("./anschluss.js").then((m) => m.berechnetPorten(profil));
@@ -32,5 +33,6 @@ export function useListe(profil, { personId = null, dazu = null, porten = ausDer
   const erst = useMemo(() => (buero ? gemerkt(werVon(profil)) || WARTET : null), [profil, buero]), b = q && q.profil === profil ? q : erst;   // un autre profil : rien de l'ancien
   const liste = useMemo(() => { void n; return listeAusApp(profil, { personId, dazu: { ...(b && b.FAELLE ? { FAELLE: b.FAELLE } : {}), ...(b && b.DRAN ? { DRAN: b.DRAN } : {}), ...(b ? { BERECHNET: { gelesen: b.gelesen, frisch: b.frisch, rechnet: b.rechnet } } : {}), START: start, ...(dazu || {}) } }); }, [profil, personId, dazu, b, n, start]);
   // `neue` : ce qui est arrivé sans place ; `neueZeigen()` : montrer l'ordre du moment (Karten.jsx, ZnNeue)
-  return useMemo(() => ({ ...(buero ? ruhe.zeigen(profil, liste) : { ...liste, neue: 0 }), neueZeigen: () => { ruhe.neu(); neu(); } }), [ruhe, profil, buero, liste]);
+  const mehr = useMemo(() => (buero ? zuwachs.sieh(werVon(profil) || profil, liste) : null), [buero, profil, liste]);
+  return useMemo(() => ({ zuwachs: mehr, ...(buero ? ruhe.zeigen(profil, liste) : { ...liste, neue: 0 }), neueZeigen: () => { ruhe.neu(); neu(); } }), [ruhe, profil, buero, liste, mehr]);
 }

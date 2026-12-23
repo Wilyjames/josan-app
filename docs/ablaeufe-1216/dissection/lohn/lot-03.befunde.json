@@ -372,7 +372,7 @@
    ],
    "endSignal": {
     "name": "abschlussbereit (Chip)",
-    "beleg": "src/modules/lohn/components/PruefassistentPanel.jsx:135"
+    "beleg": "src/modules/lohn/components/PruefassistentPanel.jsx:139"
    },
    "weiter": [],
    "weiter_soll": [

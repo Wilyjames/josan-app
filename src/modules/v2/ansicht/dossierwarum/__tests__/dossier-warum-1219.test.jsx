@@ -9,6 +9,8 @@
 //    pas de <select> ; aucune paie importée par le lot.
 // ============================================================
 import fs from "node:fs";
+import { AUTOMATIK_KOMPLEMENTE } from "../../../../../__tests__/c4-abnahme3-1223/_komplemente.js";   // C4-ABNAHME-3 (23.12) : la porte des automates
+import { SPERRE_APP } from "../../../../../__tests__/c2-sperre-app-1223/_komplemente.js";   // C2-SPERRE (23.12) : ohne Sperre kein Blockieren
 import { ohneBandPlan, HAND_APP } from "../../../../../__tests__/c2-reiter-emoji-1222/_komplemente.js";
 import { VERBUNDEN_HOTE } from "../../../../../__tests__/smart-verbunden-1223/_komplementeVerbunden.js";   // S4-VERBUNDEN (23.12, AUS)
 import { PARCOURS_KOMPLEMENTE, MA3_APP, vorParcours } from "../../../../../__tests__/c2-parcours-1222/_komplemente.js";   // V2 §4.2 (concept:v2_parcours_1222, AUS) : ses ajouts exacts retirés avant de comparer
@@ -190,7 +192,7 @@ describe("④ gardes", () => {
     for (const f of dateien.filter((x) => x !== NEU && x !== BAND && x !== FRAGE)) {
       const d = essaiDiff(WURZEL, f);
       expect(d, `NON PROUVÉ : ${ESSAI_REF} absente`).not.toBeNull();
-      expect(diffFremd(d, f === "src/modules/planspiel1215/host/PlanspielTor.jsx" ? TOR_HEUTE : [...reiterKomplementListe(f), ...(PARCOURS_KOMPLEMENTE[f] || []), ...(VERBUNDEN_HOTE[f] || []), ...(f === "src/legacy/App.jsx" ? [...MA3_APP, [HAND_APP.imp, ""], [`${HAND_APP.auf}<MeinZwilling/>${HAND_APP.zu}`, "<MeinZwilling/>"]] : [])]), f).toEqual([]);   // liste vide (hors les compléments nommés de css:v2_reiter_ohne_emoji_1222) : aucune ligne ajoutée ni retirée
+      expect(diffFremd(d, f === "src/modules/planspiel1215/host/PlanspielTor.jsx" ? TOR_HEUTE : [...(f === "src/legacy/App.jsx" ? SPERRE_APP : []), ...(AUTOMATIK_KOMPLEMENTE[f] || []), ...reiterKomplementListe(f), ...(PARCOURS_KOMPLEMENTE[f] || []), ...(VERBUNDEN_HOTE[f] || []), ...(f === "src/legacy/App.jsx" ? [...MA3_APP, [HAND_APP.imp, ""], [`${HAND_APP.auf}<MeinZwilling/>${HAND_APP.zu}`, "<MeinZwilling/>"]] : [])]), f).toEqual([]);   // liste vide (hors les compléments nommés de css:v2_reiter_ohne_emoji_1222) : aucune ligne ajoutée ni retirée
     }
     expect(diffFremd("+// neu\n", [])).toEqual(["+ // neu"]);   // contre-épreuve : la moindre ligne rend ROUGE
   });

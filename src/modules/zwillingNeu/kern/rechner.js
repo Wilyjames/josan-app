@@ -13,8 +13,9 @@ import { medizinProfilSetzen } from "../../verwaltung/medizinUrteil.js";
 import { dauerlaufNeu } from "../../planspielFassung/direkt/dauerlauf.js";
 import { kontextNeu } from "../../planspielFassung/direkt/kontext.js";
 import { leihen } from "../../planspielFassung/host/leihe.js";
+import { istLeitung } from "../../planspiel1215/host/plan1222/profile/quellen1222.js";
 import { teileLaden } from "./faelle.js";
-import { oeffnungsFenster, vorherHolen, VORHER_WORKER } from "./oeffnungsFenster.js";
+import { oeffnungsFenster, vorherHolen, VORHER_LEITUNG, VORHER_WORKER } from "./oeffnungsFenster.js";
 import { wocheFertig } from "../entscheidung/woche.js";
 import { HAEUSER, TAKT } from "./umfang.js";
 
@@ -46,7 +47,7 @@ export async function motorStarten({ profil, karte, akteur, geliehen, vorrat, se
   const E = einrichten({ profil, karte, akteur, geliehen, vorrat, senden }), { schicken } = E;
   const { teile } = await teileLaden(); let gezeigt = false, neben = null;
   const D = dauerlaufNeu({
-    teile, ...TAKT, kontext: (alt) => { if (!alt) vorherHolen(window.storage, VORHER_WORKER); return Object.assign(E.kontext(alt, !alt && !!vorrat), { erst: HAEUSER }); },
+    teile, ...TAKT, kontext: (alt) => { if (!alt) vorherHolen(window.storage, istLeitung(profil) ? VORHER_LEITUNG : VORHER_WORKER); return Object.assign(E.kontext(alt, !alt && !!vorrat), { erst: HAEUSER }); },
     stueck: async (x) => { if (gezeigt || !x.werte || !x.werte.AS) return; const stand = x.werte.AS.appStand(), woche = await wocheFertig(stand, x.gelesen); if (!gezeigt) schicken({ art: "stueck", stand, woche, gelesen: x.gelesen }); },
     fertig: (r) => { const w = r.K ? r.K.werte : new Map(), F = w.get("FAELLE") || null, d = w.get("DRAN") || null; gezeigt = gezeigt || !!(F && d); schicken({ art: "fertig", FAELLE: F, DRAN: d, jetzt: r.K ? r.K.jetzt : null, nichtGelesen: r.nichtGelesen || [] }); },
   });

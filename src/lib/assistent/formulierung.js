@@ -22,7 +22,7 @@
 //     qu'un nom a changé.
 // ============================================================
 import { ttFor } from "../../i18n.js";
-import { sperrText } from "../../modules/einsatzsteuerung/logic.js";
+import { sperrText } from "../../modules/einsatzsteuerung/logic.js"; import { zwillingEinsAn } from "../../modules/planspielFassung/josan/schalter.js";   // clé josan:zwilling_eins_1223 : jamais le motif d'une absence à côté d'un nom
 import { SPRACHEN, FRAGE, SITUATION, MELDUNG } from "./faktenraum.js";
 import { FACH_FRAGEN, fachSaetze } from "./fachsaetze.js"; import { auftragGesten } from "./wissen/vollHandeln.js";   // Z1 josan:voll_handeln_1213 : les Aufträge proposés par une réponse de domaine (AUS : aucun)
 
@@ -77,6 +77,7 @@ export const SATZ = Object.freeze({
   wk_regel: "Die Regel: Weniger als elf Stunden Ruhe zwischen zwei Schichten.",
   wk_dokument: "{name}: ein Pflichtnachweis ist am gefragten Tag abgelaufen oder fehlt.",
   wk_dokument_grund: "{name}: ein Pflichtnachweis ist am gefragten Tag abgelaufen oder fehlt ({grund}).",
+  wk_schein_abgelaufen: "{name}: ein Nachweis für diese Funktion ist an diesem Tag abgelaufen. Gesperrt ist die Person nicht.",
   wk_schein_fehlt: "{name}: für diese Funktion ist kein passender Nachweis hinterlegt; steht deshalb hinten.",
   wk_verfuegbarkeit_offen: "{name}: Funktion passt; Verfügbarkeit nicht angegeben.",
   wk_verfuegbarkeit_ungelesen: "{name}: die Verfügbarkeit wurde nicht gelesen.",
@@ -254,7 +255,7 @@ export function formulieren(ergebnis, sprache = "de") {
       return [schl, { name: x.name, funktionen: fn || vm, abgelaufen: abg },
         { name: x.name, pastille: fn || (vm ? "" : t("nicht eingeordnet")), zeile }];
     };
-    const ohne = k.funktion ? k.personen.filter((x) => x.passt === "fehlt" || x.passt === "abgelaufen") : [];
+    const ohne = k.funktion ? k.personen.filter((x) => x.passt === "fehlt") : [];
     const kann = k.personen.filter((x) => !ohne.includes(x) && x.meldung !== MELDUNG.NEIN);
     const will = kann.filter((x) => x.meldung === MELDUNG.WILL);
     // Vu à l'écran le 01.10 : avec une fonction demandée, « niemand frei » était
@@ -287,7 +288,7 @@ export function formulieren(ergebnis, sprache = "de") {
     }
     if (a.abwesend === null) satz("tl_antraege_ungelesen", null, "abwesenheit", true);
     else for (const x of a.abwesend) {
-      const art = t(x.typ === "krank" ? "Krank" : "Urlaub");
+      const art = zwillingEinsAn() ? t("abwesend") : t(x.typ === "krank" ? "Krank" : "Urlaub");
       satz(x.genehmigt ? "tl_abwesend_genehmigt" : "tl_abwesend_beantragt", { name: x.name, art }, "abwesenheit", false,
         { block: "abwesend", karte: { name: x.name, pastille: art, zeile: t(x.genehmigt ? "genehmigt" : "beantragt, noch nicht entschieden") } });
     }
@@ -331,7 +332,7 @@ export function formulieren(ergebnis, sprache = "de") {
     if (a.abwesend === null) satz("tl_antraege_ungelesen", null, "abwesenheit", true);
     else if (!a.abwesend.length) satz("tl_abwesend_keine", null, "abwesenheit", false, { block: "abwesend" });
     else for (const x of a.abwesend) {
-      const art = t(x.typ === "krank" ? "Krank" : "Urlaub");
+      const art = zwillingEinsAn() ? t("abwesend") : t(x.typ === "krank" ? "Krank" : "Urlaub");
       satz(x.genehmigt ? "tl_abwesend_genehmigt" : "tl_abwesend_beantragt",
         { name: x.name, art }, "abwesenheit", false,
         { block: "abwesend", karte: { name: x.name, pastille: art, zeile: t(x.genehmigt ? "genehmigt" : "beantragt, noch nicht entschieden") } });
@@ -354,6 +355,7 @@ export function formulieren(ergebnis, sprache = "de") {
   if (a.art === "wissen") {
     const q = a.titel || "Josan"; const woher = a.katalog && a.quelle ? a.quelle : q;   // S1-FRAGEN : une question du catalogue dit d'où vient sa réponse et quand elle a été lue
     satz(a.kopf || "", null, "frage", !a.gemessen, { kopf: true, quelleText: woher });
+    for (const k of a.jetzt || []) satz(`${k.name}: ${k.zeile}${k.pastille ? ` ${k.pastille}.` : ""}`, null, "frage", false, { block: "was_jetzt", karte: k, quelleText: "" });   // INFO-STANDARD : la suite, avant la liste
     for (const z of a.zeilen || []) satz(z.text, null, "frage", false, { block: a.domain === "hilfe" ? "beispiele" : true, quelleText: woher });   // « Was kannst du? » : des exemples, pas des faits
     if (a.grenze) satz(a.grenze, null, "frage", true, { quelleText: woher });
     const gesten = [...(a.ziel && a.ziel.view
@@ -421,6 +423,7 @@ export function formulieren(ergebnis, sprache = "de") {
           satz("wk_regel", null, "arbzg", true);
           break;
         case SITUATION.DOKUMENT: {
+          if (p.frei) { satz("wk_schein_abgelaufen", n, "planung"); break; }   // la porte du plan la laisse passer : aucune Sperre activée
           const g = sperrText(p.gruende, t);
           satz(g ? "wk_dokument_grund" : "wk_dokument", g ? { ...n, grund: g } : n, "planung");
           break;

@@ -58,6 +58,16 @@ export function zerlegen(u, o = {}, schreibtNie = false) {
     // « unveraendert » hat keinen Wert : nur für den, der dieselbe Version schon hat
     gut: (k, z) => z === null || z.quelle !== "unveraendert" || (v.get(k) != null && String(v.get(k)) === String(z.version)), baue: (ks, w) => ks.map((x) => w.get(x)).filter(Boolean) };
 }
+/** Nur im Worker (`schreibtNie`) : « welche Version ? » und « neuer als die, die ich habe ? », für einen Schlüssel, der gerade gelesen wurde. → { key, baue(Zeile) } oder null. */
+export function nachfrage(u, o = {}) {
+  const url = String(u || ""); if (!/\/rest\/v1\/app_state\?/.test(url) || !/^GET$/i.test(o.method || "GET")) return null;
+  const q = new URL(url, "http://x").searchParams, namen = [...q.keys()], spalten = (q.get("select") || "").split(","), k = q.get("key") || "", v = q.get("version"), w = q.get("value");
+  let nimmt; try { nimmt = new Headers(o.headers || {}).get("accept") || ""; } catch { return null; }
+  if (!k.startsWith("eq.") || nimmt.includes("vnd.pgrst") || spalten.some((s) => !SPALTEN.includes(s)) || namen.some((n) => !["select", "key", "version", "value"].includes(n)) || new Set(namen).size !== namen.length) return null;
+  if ((v !== null && !/^neq\.\d+$/.test(v)) || (w !== null && w !== "not.is.null") || (v === null && w === null)) return null;
+  const key = k.slice(3), passt = (z) => (v === null || (z.version != null && String(z.version) !== v.slice(4))) && (w === null || z.value != null);
+  return { key, gut: (z) => z === null || (["value", "version"].every((s) => s in z) && spalten.every((s) => s === "key" || s in z)), baue: (z) => (z && passt(z) ? [Object.fromEntries(spalten.map((s) => [s, s === "key" ? key : z[s]]))] : []) };
+}
 const sitzungVon = (h) => { try { const k = new Headers(h || {}); return `${k.get("authorization") || ""}|${k.get("prefer") || ""}`; } catch { return null; } };
 const name = (wer, art, k) => `${wer}\t${art}\t${k}`, schluesselAus = (n) => n.slice(n.lastIndexOf("\t") + 1);
 const antwortAus = (a) => new Response([204, 205, 304].includes(a.status) ? null : a.text, { status: a.status, statusText: a.statusText, headers: a.headers });
@@ -90,6 +100,12 @@ export function schluesselFensterAuf(sb, { jetzt = Date.now, vorrat = null, schr
     }
     return t.frage ? wortgleich(u, o, `= ${leseSchluessel(u, o)}`) : hinaus(u, o, t, wer);
   }
+  /** Die Nachfrage aus der Zeile beantworten, die schon da ist ; sonst hinaus, wie bisher. */
+  async function ausDerZeile(u, o, n, wer, k) {
+    const name = `${wer} app_state ${n.key}`, e = merk.get(name);
+    if (e && jetzt() - e.seit <= FENSTER_MS) { const m = await e.p, z0 = m ? m.get(n.key) : undefined; if (m && z0 !== undefined && n.gut(z0) && !zu && merk.get(name) === e) { z.geteilt++; return new Response(JSON.stringify(n.baue(z0)), { status: 200, headers: { "content-type": "application/json; charset=utf-8" } }); } }
+    return wortgleich(u, o, k);
+  }
   /** Genau dieselbe Frage : dieselbe Antwort, mit Status und Kopfzeilen. */
   async function wortgleich(u, o, k) {
     let e = merk.get(k); if (e && jetzt() - e.seit > FENSTER_MS) e = null;
@@ -112,6 +128,7 @@ export function schluesselFensterAuf(sb, { jetzt = Date.now, vorrat = null, schr
     const t = zerlegen(u, o, schreibtNie); if (t && wer != null) return mitSignal(antworten(u, o, t, wer), o.signal);
     // app_state ohne Wert oder mit Filter : die Frage nach der Version, immer an den Server
     // (`schreibtNie` : der Client des Workers schreibt nicht in den Speicher ; dort ist auch sie nur eine Lesung)
+    const n = schreibtNie && wer != null ? nachfrage(u, o) : null; if (n) return mitSignal(ausDerZeile(u, o, n, wer, `= ${k}`), o.signal);
     return !schreibtNie && /\/rest\/v1\/app_state(\?|$)/.test(url) ? echt(u, o) : mitSignal(wortgleich(u, o, `= ${k}`), o.signal);
   };
   let wer = null, abKonto = null;
@@ -137,7 +154,12 @@ export const VORHER = Object.freeze([
 /** Im Worker fehlt auch, was die Seite beim Start schon gelesen hat. */
 export const VORHER_WORKER = Object.freeze([
   Object.freeze([...VORHER[0], "state:koordination", "state:ketten", "state:conf2", "state:ist", "state:fuelreq"]),
-  Object.freeze([...VORHER[1], "state:fuhrpark", "state:material", "state:conf", "state:notifv2", "state:fahrgemeinschaften", "state:fahrgemeinschaft_probleme"]),
+  Object.freeze([...VORHER[1], "state:fuhrpark", "state:material", "state:conf", "state:notifv2", "state:fahrgemeinschaften", "state:fahrgemeinschaft_probleme", "app:stammdaten", "state:verwaltung"]),
+]);
+/** Nur die Direktion rechnet auch mit diesen ; die anderen Profile fragen nie danach, also auch hier nicht. */
+export const VORHER_LEITUNG = Object.freeze([
+  Object.freeze([...VORHER_WORKER[0], "state:projekte", "state:rechnreg", "state:dokumentationen"]),
+  Object.freeze([...VORHER_WORKER[1], "state:monatsabschluss", "state:nachtraege", "state:nichtkonformitaeten", "state:auditmappen"]),
 ]);
 /** Nur solange das Fenster offen ist ; sonst bliebe die Antwort liegen, und jeder läse doch selbst. Fällt es aus, liest jeder wie bisher. */
 export function vorherHolen(speicher, listen = VORHER) {

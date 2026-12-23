@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import Ablaeufe from "../Ablaeufe.jsx";
 import { DISPO_ALLOW } from "../../../../lib/roles.js";
 import { gesteFuer, SCHIRM_NAME } from "../gesten.js";
-import { ablaeufeSicht, gruppeVon, katalogSuchen, katalogSicht, meinSchritt } from "../sicht.js";
+import { ablaeufeSicht, antwortenVon, gruppeVon, katalogSuchen, katalogSicht, meinSchritt } from "../sicht.js";
 import { hoeren, vomServer, _serverWiederFragen } from "../laden.js";
 import { handRecht } from "../handRecht.js";
 import { gemerkt, merken } from "../gemerkt.js";
@@ -56,6 +56,18 @@ describe("Abläufe nach dem Planspiel", () => {
     const D = probeDossiers(); D.ketten.find((x) => x.kette.id === "v4").lage[0].aufgabe.blockGrund = "Werkstatt hat keinen Termin";
     const v4 = (darf) => ablaeufeSicht({ ...Q, dossiers: D }, { ...O, darf }).eintraege.find((e) => e.id === "v4").haengt.join(" ");
     expect(v4(true)).toContain("Blockiert: Werkstatt hat keinen Termin."); expect(v4(false)).not.toContain("Werkstatt");
+  });
+  it("INFO-STANDARD : la cause et la Frist se disent toutes les deux, et ce qui attend derrière ; jamais une réponse vide", () => {
+    const l = ablaeufeSicht(Q, { ...O, darf: true }).eintraege;
+    for (const e of l) {
+      const a = e.antworten; expect(a.bis).toBeTruthy(); expect(a.sonst).toBeTruthy(); expect(a.woher).toBeTruthy();
+      if (e.zustand === "rot") expect(a.warum).toBeTruthy();
+      expect(a.warum || "").not.toContain(a.bis);
+      const rest = e.schritte.slice(e.schritt).filter((s) => !["fertig", "storniert"].includes(s.stand)).length;
+      expect(a.sonst).toMatch(rest ? new RegExp(`^${rest} Schritte? warte`) : /letzte Schritt/);
+    }
+    const p = { schritt: { stand: "offen" }, frist: { tag: null, text: "Ohne Frist" }, motive: [], schritte: [{ stand: "offen" }, { stand: "offen", titel: "Lohn zahlen", profile: ["lohn"] }] };
+    expect(antwortenVon(p, 0, false)).toMatchObject({ warum: null, bis: "keine Frist eingetragen", sonst: "1 Schritt wartet." });   // l'étape de la paie : comptée, pas nommée
   });
   it("pas lu : jamais 0, jamais « kein Ablauf »", () => {
     const s = ablaeufeSicht({ dossiers: null, kettenDossiers: null }, O);
@@ -127,7 +139,7 @@ describe("Abläufe nach dem Planspiel", () => {
     const frisch = [{ code: "baustelle_anlegen", stand: "offen" }], begonnen = [{ code: "baustelle_anlegen", stand: "erledigt", freigabe: { von: "x", am: "2026-12-22T08:00:00Z" } }, { code: "machbarkeit_entscheiden", stand: "zu_genehmigen" }];
     expect(e(frisch)).toMatchObject({ ohneJa: true, wartetJa: true, geste: { art: "ja", text: "Ja geben" }, hand: { nein: false } });
     expect(e(begonnen)).toMatchObject({ ohneJa: false, wartetJa: true, geste: { art: "ja" }, hand: { nein: true } });
-    expect(e(begonnen, null).hand).toMatchObject({ recht: false, nein: false }); expect(e(frisch, null).geste).toBe(null);
+    expect(e(begonnen, null).hand).toMatchObject({ recht: false, nein: false }); expect(e(frisch, null)).toMatchObject({ zustand: "rot", geste: { text: "Ablauf öffnen" } });   // sie hängt : nie ohne Knopf
     const h = renderToStaticMarkup(<Ablaeufe quellen={K(frisch)} heute={PROBE_HEUTE} einzeln="neu" hand={handRecht("chefin", an)} profil="chefin" darf />);
     expect(h).toContain("wartet auf das Ja"); expect(h).not.toContain("jetzt in Arbeit"); expect(h).not.toContain("abn-abbrechen");
   });

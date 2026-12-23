@@ -39,9 +39,9 @@ export const WORTE = Object.freeze({
   material_nicht_bereit: w("Fehlendes Material", "Material für eine Schicht ist nicht bereit", "Das Team fährt ohne dieses Material los.", "Material öffnen"),
   material_rueckgabe_ueberfaellig: w("Material nicht zurück", "Material ist nicht zurückgegeben", "Es fehlt im Lager für den nächsten Einsatz.", "Rückgabe öffnen"),
   bestand_niedrig: w("Lager fast leer", "Ein Artikel ist fast aufgebraucht", "Beim nächsten Einsatz fehlt er.", "Bestand öffnen"),
-  ma_nicht_planbar: w("Mitarbeiter nicht planbar", "Einer Person fehlt ein gültiger Nachweis", "Die Person darf nicht eingeplant werden.", "Nachweise öffnen"),
-  pflicht_vor_einsatz: w("Pflichten vor dem Einsatz", "Vor dem Einsatz fehlt ein Pflicht-Nachweis", "Die Person darf die Schicht nicht beginnen.", "Nachweis öffnen"),
-  nachweis_laeuft_ab: w("Ablaufende Nachweise", "Ein Nachweis läuft vor einer geplanten Schicht ab", "Ab dann darf die Person nicht arbeiten.", "Nachweis öffnen"),
+  ma_nicht_planbar: w("Mitarbeiter nicht planbar", "Einer Person fehlt ein gültiger Nachweis", "Die Sperre dafür ist eingeschaltet: Die Person kann nicht eingeplant werden.", "Nachweise öffnen"),
+  pflicht_vor_einsatz: w("Pflichten vor dem Einsatz", "Vor dem Einsatz fehlt ein Pflicht-Nachweis", "Der Nachweis ist am Einsatztag nicht gültig. Gesperrt ist die Person nur, wenn die Sperre dafür eingeschaltet ist.", "Nachweis öffnen"),
+  nachweis_laeuft_ab: w("Ablaufende Nachweise", "Ein Nachweis läuft vor einer geplanten Schicht ab", "Ab dann ist er ungültig. Gesperrt ist die Person nur, wenn die Sperre dafür eingeschaltet ist.", "Nachweis öffnen"),
   kontrolle_offen: w("Offene Kontrollen", "Eine Kontrolle ist nicht fertig", "Der Nachweis gilt noch nicht als geprüft.", "Kontrolle öffnen"),
   dokument_auffaelligkeit: w("Dokumente mit Unklarheiten", "In den Dokumenten ist etwas unklar", "Vielleicht wird eine alte Fassung benutzt.", "Dokumente öffnen"),
   bericht_kritisch: w("Kritische Berichte", "Ein kritischer Bericht ist nicht bearbeitet", "Eine mögliche Gefahr bleibt offen.", "Bericht lesen"),
@@ -71,7 +71,7 @@ export const WORTE = Object.freeze({
   neuer_auftrag: w("Neue Aufträge", "Ein neuer Auftrag ist da", "Die Baustelle ist zum Start nicht vorbereitet.", "Auftrag öffnen"),
   baustellenende: w("Baustellen am Ende", "Eine Baustelle geht zu Ende", "Der Abschluss bleibt liegen.", "Abschluss öffnen"),
   aufnahme: w("Neue Mitarbeiter", "Ein neuer Mitarbeiter fängt an", "Der Einstieg ist nicht vorbereitet.", "Einstieg öffnen"),
-  nachweis_ablauf: w("Nachweise zu erneuern", "Ein Nachweis läuft bald ab", "Ab dann darf die Person nicht arbeiten.", "Nachweis öffnen"),
+  nachweis_ablauf: w("Nachweise zu erneuern", "Ein Nachweis läuft bald ab", "Ab dann ist er ungültig. Gesperrt ist die Person nur, wenn die Sperre dafür eingeschaltet ist.", "Nachweis öffnen"),
   sperrpause: w("Entfallene Sperrpausen", "Eine Sperrpause entfällt", "Einsatz, Fahrt und Unterkunft bleiben umsonst geplant.", "Einsatz prüfen"),
   chat_problem: w("Probleme aus dem Chat", "Im Baustellen-Chat steht ein Problem", "Die Meldung bleibt ohne Antwort.", "Meldung lesen"),
   arbeitsunfall: w("Arbeitsunfälle", "Ein Arbeitsunfall ist gemeldet", "Die gesetzliche Frist von drei Tagen läuft ab.", "Unfall öffnen"),
@@ -97,6 +97,9 @@ export function lvSatz(titel) {
   const mehr = /über dem LV|erschöpft|überschritten/.test(m[2]), fast = /fast verbraucht/.test(m[2]); if (!mehr && !fast) return null;
   return { wo: m[1].replace(/\s+·\s+/g, ", "), was: mehr ? "Mehr geleistet als bestellt" : "Fast alles ist abgerufen", geste: mehr ? "Nachtrag beantragen" : "Nachtrag prüfen" };
 }
+/** Une échéance dépassée n'est plus « bientôt » ni « fällig » : « ist abgelaufen », comme l'écran Entscheidungen. Avant : « läuft bald ab ». */
+const ABLAUF = Object.freeze({ fahrzeug_tuev_laeuft_ab: "Der TÜV eines Fahrzeugs" });
+export const ablaufWort = (regel, frist, heute) => (ABLAUF[regel] && frist ? `${ABLAUF[regel]} ${frist < heute ? "ist abgelaufen" : "läuft bald ab"}` : null);
 export const wortVon = (regel) => (Object.prototype.hasOwnProperty.call(WORTE, regel) ? WORTE[regel] : LEER);
 /** Une règle, deux mesures (lib/entscheidungen.js, `quellen`) : le compte de la semaine (« …:gesamt ») d'abord, puis, une fois le Postfach-Radar lu, les Schichten confirmées sans LN, par Baustelle. 16 puis 4 : ce ne sont pas les mêmes choses, les mots le disent. */
 const RADAR = Object.freeze({ ln_fehlt: w("Bestätigte Schichten ohne Leistungsnachweis", "Für eine bestätigte Schicht fehlt der Leistungsnachweis", WORTE.ln_fehlt.folge, WORTE.ln_fehlt.geste) });

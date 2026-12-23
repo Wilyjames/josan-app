@@ -27,8 +27,11 @@ export function liegtForm(l) {
 // une question n'écrit rien : la garde du compte est lue, jamais rangée (c'est « Mein Zwilling » qui la range)
 export const nurLesen = (p) => ({ ...p, ablage: p.ablage && { holen: p.ablage.holen, ablegen: async () => {} } })
 const PORTEN = async (profil) => (await import('../../zwillingNeu/kern/anschluss.js')).berechnetPorten(profil)
+const NOCH = { BERECHNET: { gelesen: null, frisch: false, rechnet: true } }
+/** « Was brennt heute? », la première seconde : la liste que l'app tient déjà, et la phrase qui dit que la suite arrive (kopf.js). Aucune lecture. */
+export const liegtSofort = (profil, liste = listeAusApp) => { const f = liegtForm(liste(profil, { dazu: NOCH })); return { ...f, saetze: [...f.saetze, { text: 'Das ist deine Liste. Die Fälle im Betrieb werden noch gelesen, das dauert ein paar Sekunden.', grenze: true }] } }
 export async function liegtAntwort(profil, { zeig = () => {}, porten = PORTEN, liste = listeAusApp, wartenMs = WARTEN_MS } = {}) {
-  const aus = (b) => liegtForm(liste(profil, { dazu: b ? { ...(b.FAELLE ? { FAELLE: b.FAELLE } : {}), ...(b.DRAN ? { DRAN: b.DRAN } : {}), BERECHNET: { gelesen: b.gelesen, frisch: b.frisch, rechnet: b.rechnet } } : { BERECHNET: { gelesen: null, frisch: false, rechnet: true } } }))
+  const aus = (b) => liegtForm(liste(profil, { dazu: b ? { ...(b.FAELLE ? { FAELLE: b.FAELLE } : {}), ...(b.DRAN ? { DRAN: b.DRAN } : {}), BERECHNET: { gelesen: b.gelesen, frisch: b.frisch, rechnet: b.rechnet } } : NOCH }))
   zeig(aus(null)); let B = null, uhr = null, ab = null
   try {
     B = berechnetNeu(nurLesen(await porten(profil)))

@@ -1862,7 +1862,8 @@
     "src/modules/anschlaege/repository.js:465",
     "src/modules/anschlaege/repository.js:485",
     "src/modules/anschlaege/repository.js:486",
-    "src/modules/anschlaege/repository.js:497"
+    "src/modules/anschlaege/repository.js:497",
+    "src/modules/anschlaege/repository.js:607"
    ],
    "raison": "Migration unique et idempotente de state:brett/state:brettack vers les Anschläge au démarrage (src/legacy/App.jsx:1517 bootVorab, après le profil par aufAkteur l.465) avec Verlauf legacy_migriert : aucune valeur métier nouvelle."
   },
