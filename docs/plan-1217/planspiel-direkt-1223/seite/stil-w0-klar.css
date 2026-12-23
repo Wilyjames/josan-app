@@ -46,4 +46,4 @@
 .karte small,.karte.vor .vzl,.zeile small{font-size:12.5px}
 .wo7 small{font-size:12.5px}.wo7 small i{display:none}
 }
-@media(max-width:740px){#werte .wert:nth-child(n+2) em{display:none}}
+

@@ -78,3 +78,4 @@ Les 14 clés que le Chef veut éteintes restent éteintes.
 - 14:20 · Lohn-Einstellungen, « Ändern » : propose le mois en cours, pas le premier mois ouvert. Aucun montant enregistré ne change.
 - 14:20 · 11 h de repos et 60 h par semaine : personne proposée, classée après, le manque dit avant le oui, sauf si l'app la dit gesperrt (règle du Chef du 18.12.).
 - 14:20 · Clés `glocke:ma_nachricht_buero_1223`, `lage:baustelle_oeffnet_karte_1223`, `durchfuehrung:masse_ohne_abwesende_1223`, `fix:netz_schritt_eins_1223` : oui, après le BON.
+- 14:30 · Personne sans Nachweis (cas 325 BÜP) : proposée, « Nachweis fehlt » dit avant le oui, jamais « zulässig » ni « gerettet » ; même phrase chez Josan et dans le Planungsassistent ; écartée seulement si la Sperre est activée (ordres du Chef du 18.12. et de 14:00).
