@@ -34,7 +34,7 @@ export async function weltMittel(db) {
   const LEX = ["gesendet", "wartet_freigabe", "fehler", "aufgegeben"], WORT = { gesendet: "an die Buchhaltung übergeben", wartet_freigabe: "wartet auf die Freigabe", fehler: "Fehler bei der Übergabe", aufgegeben: "gescheitert" };
   for (let i = 0; i < 12; i++) {   // die Hälfte diese Woche, die Hälfte vor Wochen abgeschlossen
     const m = sd.mitarbeiter[i], n = i < 6 ? 1 : 30 + i, x = { wer: m.name, tankstelle: `Probetank ${i}x`, tag: de(n), km: 7 + i, grund: `Werkzeug ${i}x holen`, menge: 30 + i, lex: LEX[i % 4], wort: WORT[LEX[i % 4]] };
-    K.anfragen.push({ id: `am-a${i}`, maId: m.id, name: m.name, fahrzeugId: F.fahrzeuge[0].id, schichtInfo: { datum: tag(n), baustelle: "" }, umwege: [{ adresse: "GEHEIM Weg 1", grund: x.grund, km: x.km }], kmBerechnet: 50, betragFreigegeben: 5, status: "abgeschlossen", createdAt: iso(n + 1), updatedAt: iso(n) });
+    K.anfragen.push({ id: `am-a${i}`, maId: m.id, name: m.name, fahrzeugId: F.fahrzeuge[0].id, schichtInfo: { datum: tag(n), baustelle: "" }, umwege: [{ adresse: "GEHEIM Weg 1", grund: x.grund, km: x.km }], kmBerechnet: 50, kmEinfach: 21 + i, hinRueck: true, bearbeiter: `Prüfbüro ${i}x`, bearbeitetAm: iso(n), betragFreigegeben: 5, status: "abgeschlossen", createdAt: iso(n + 1), updatedAt: iso(n) });
     K.transaktionen.push({ id: `am-t${i}`, anfrageId: `am-a${i}`, betrag: 5, gesendetAm: iso(n) });
     K.belege.push({ id: `am-b${i}`, transaktionId: `am-t${i}`, belegBetrag: 5, status: "geprueft", geprueftAm: iso(n), createdAt: iso(n), tankstelle: x.tankstelle, kmStand: 50000 + i, ocrTickets: [{ station: x.tankstelle, datum: tag(n), kraftstoff: "Diesel", menge: x.menge, unsicher: [] }] }); W.tanken.push(x);
     await db.query("insert into public.kraftstoff_lexoffice_belege(beleg_id,voucher_nummer,status,beleg_datum,gesendet_am) values($1,$2,$3,$4,$5) on conflict do nothing", [`am-b${i}`, `TB-${String(i).padStart(10, "0")}`, x.lex, tag(n), x.lex === "gesendet" ? iso(n) : null]);
@@ -47,6 +47,11 @@ export async function weltMittel(db) {
     const d = { id: `am-u${i}`, mitarbeiterId: m.id, mitarbeiterName: m.name, baustelle: `Probefeld ${i}`, von: tag(40 + i), bis: tag(38 + i), wahl: art === "fahrt" ? "fahrt" : "unterkunft", notiz: x.grund, schritt: "beendet", ...(art === "zurueck" ? { zurueckgenommen: true, ruecknahmeGrund: x.weg } : {}) };
     await db.query("insert into public.unterkunft_entscheidungen(id,baustelle,von,bis,wahl,zurueckgenommen,daten) values($1,$2,$3,$4,$5,$6,$7)", [d.id, d.baustelle, d.von, d.bis, d.wahl, art === "zurueck", d]); W.bett.push(x);
   }
+  // Lot 8 : Kandidaten für eine Unterkunft, von der App und von Hand
+  W.kandidat = [];
+  for (let i = 0; i < 6; i++) { const auto = i % 2 === 0, x = { wer: sd.mitarbeiter[i + 3].name, ort: `Kandidatenfeld ${i}`, soll: auto ? `Warum: ${200 + i} km über 100 km (einfache Fahrt)` : `Von Hand eingetragen am ${de(1)} von Hand ${i}x` }; W.kandidat.push(x);
+    const d = { id: `am-kd${i}`, mitarbeiterId: sd.mitarbeiter[i + 3].id, mitarbeiterName: x.wer, baustelle: x.ort, von: tag(-20 - i), bis: tag(-22 - i), quelle: auto ? "automatisch" : "hand", angelegtAm: tag(1), angelegtVon: auto ? null : `Hand ${i}x`, grund: auto ? `${200 + i} km ≥ 100 km (einfache Fahrt)` : "GEHEIM Grund", entfernt: false };
+    await db.query("insert into public.unterkunft_kandidaten(id,baustelle,von,bis,entfernt,daten) values($1,$2,$3,$4,false,$5)", [d.id, d.baustelle, d.von, d.bis, d]); }
   const M = await lies(db, "state:material", {}); M.inventar = (M.inventar || []).filter((a) => !a.geloescht); M.bewegungen = M.bewegungen || [];
   for (let i = 0; i < 16; i++) {
     const x = { name: `Probeartikel ${i}x`, bestand: 20 + i, draussen: i % 4 ? 3 + i : 0, mindest: i === 5 ? 15 : null, preis: i % 2 ? 7 + i : 0, tag: de(1), wer: sd.mitarbeiter[i].name };   // Artikel 5 : 25 Stück, 8 draußen, 17 frei ; Artikel 9 unter dem Mindestbestand
@@ -100,6 +105,10 @@ export const FELDER = [
   { lot: 6, name: "Dokumente im Fahrzeugpostfach", soll: (W) => W.akte.filter((x) => x.voll).map((x) => [x.kz, "1 Dokument im Fahrzeugpostfach, zuletzt Fahrzeugschein"]) },
   { lot: 6, name: "nichts eingetragen: gesagt", soll: (W) => W.akte.filter((x) => !x.voll).map((x) => [x.kz, /Noch nicht eingetragen: ADAC-Schutz/]) },
   { lot: 6, name: "Fahrten und Kilometer des Monats", soll: (W) => W.akte.map((x) => [x.kz, x.voll ? /\d+ Fahrt(en)? im [A-Z][a-zä]+ \d{4}, [\d.,]+ km bei/ : /Im [A-Z][a-zä]+ \d{4} keine Fahrt eingetragen|\d+ Fahrt(en)? im/]) },
+  { lot: 8, name: "Strecke der Tankfahrt", soll: (W) => W.tanken.map((x, i) => [x.wer, `Strecke: ${21 + i} km einfach, hin und zurück`]) },
+  { lot: 8, name: "wer das Geld freigegeben hat, wann", soll: (W) => W.tanken.slice(0, 6).map((x, i) => [x.wer, `Freigegeben am ${x.tag} von Prüfbüro ${i}x`]) },
+  { lot: 8, name: "Kandidat für ein Bett: woher, warum", soll: (W) => W.kandidat.map((x) => [x.ort, x.soll]) },
+  { lot: 8, name: "ohne Fahrt: Entfernung der Person", soll: () => [[null, /keine Fahrt eingetragen, (\d+(,\d)? km einfach, |Adresse |Entfernung )/]] },
   { lot: 3, name: "Grund für das Bett", soll: (W) => W.bett.map((x) => [x.wer, x.art === "fahrt" ? "Fahrt statt Bett, Grund eingetragen" : "Grund für das Bett eingetragen"]) },
   { lot: 3, name: "Grund einer Rücknahme", soll: (W) => W.bett.filter((x) => x.art === "zurueck").map((x) => [x.wer, /Zurückgenommen.*Grund eingetragen/]) },
   { lot: 3, name: "Artikel mit eigener Karte", soll: (W) => W.artikel.map((x) => [null, `"n":"${x.name}"`]) },

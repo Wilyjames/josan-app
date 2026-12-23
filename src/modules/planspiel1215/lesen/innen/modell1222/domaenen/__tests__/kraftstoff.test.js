@@ -24,7 +24,7 @@ describe("Kraftstoff — le chemin d'une Anfrage", () => {
     expect(o).toMatchObject({ stufe: "angefragt", art: "antrag", zustand: "offen", frist: "23.12.2026", stunden: 8, grund: "Wartet seit 2 Tagen auf die Entscheidung." });
     expect(gesten(o)).toEqual(["kraftstoff.annehmen", "kraftstoff.ablehnen"]);
     expect(o.fuenf.geplant).toBe("Fahrt am 23.12.2026, 120 km, Vorschlag 30,00 €.");
-    expect(o.bedingungen.map((b) => b.zustand)).toEqual(["ok", "ok", "ok", "offen"]);
+    expect(o.bedingungen.slice(0, 4).map((b) => b.zustand)).toEqual(["ok", "ok", "ok", "offen"]); expect(o.bedingungen.slice(4).every((b) => b.zustand === "ohne")).toBe(true);
   });
   it("TÜV fini avant le trajet et demande en double : dits avant la décision", () => {
     expect(eine("eingereicht", { fahrzeugId: "f2" })).toMatchObject({ zustand: "blockiert" });
@@ -79,6 +79,12 @@ describe("Kraftstoff — le chemin d'une Anfrage", () => {
       expect(namen(finde(r, "anfrage:a"))).toMatchObject({ tankstelle: "Getankt bei Probetank am 21.12.2026", artikel: "Auf dem Beleg: Diesel, 42,5 Liter", artikel1: "Auf dem Beleg: AdBlue, Menge nicht sicher gelesen", kmstand: "84.200 km auf dem Tacho beim Tanken",
         umweg: "12,6 km Umweg, Grund eingetragen", umweg1: "Umweg, Kilometer nicht eingetragen, Grund nicht eingetragen", sonderfahrt: "Sonderfahrt, Grund: Werkstatt", buchung: "Beleg: an die Buchhaltung übergeben am 22.12.2026" });
       expect(JSON.stringify(r)).not.toContain("GEHEIM");
+    });
+    it("la route, le véhicule, qui a libéré l'argent", () => {
+      const z = (x) => Object.fromEntries(finde(m([an("a", "abgeschlossen", { ...a, fahrzeugId: "f1", ...x })], {}, zeile({ status: "gesendet" })), "anfrage:a").bedingungen.map((y) => [y.id, y.name]));
+      const voll = z({ kmEinfach: 40.5, hinRueck: true, bearbeiter: "Test Büro", bearbeitetAm: "2026-12-20T09:00:00Z" });
+      expect(voll).toMatchObject({ strecke: "Strecke: 40,5 km einfach, hin und zurück", entscheider: "Freigegeben am 20.12.2026 von Test Büro" }); expect(voll.wagen).toMatch(/^Fahrzeug: \S/);
+      expect(z({ kmEinfach: null, bearbeiter: "wer@example.org", bearbeitetAm: "2026-12-20T09:00:00Z" })).toMatchObject({ strecke: "Strecke nicht eingetragen", entscheider: "Freigegeben am 20.12.2026, Name nicht eingetragen" }); expect(z({}).entscheider).toBe("Wer freigegeben hat, ist nicht eingetragen");
     });
     it("la comptabilité : refusée, tombée, coupée, absente et en erreur ne se confondent pas", () => {
       const w = (q) => namen(finde(m([an("a", "abgeschlossen", a)], {}, q), "anfrage:a")).buchung;
