@@ -5,7 +5,7 @@
 //  Le solde AZK du mois précédent se saisit UNE fois (la chaîne s'établit
 //  à partir du premier mois tenu ici) et reste mémorisé.
 // ============================================================
-import { useMemo, useState } from "react"; import { useContext } from "react"; import { MonatGeteiltKontext } from "./monatGeteilt.js";   /* P28 */ import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { bueroNachweisStundenProTag } from "../buero.js"; import { abschlussRepository as nwAbschluss } from "../../abschluss/repository.js"; import { schalterAn as ntSchalterAn } from "../../../data/backendFlag.js"; export const AZK_VORMONAT_MONAT_ZU_SCHALTER = "lohn:azk_vormonat_monat_zu";   /* L23 (M1.ba-03) : interrupteur AUS — « AZK Vormonat (h) » refuse un mois clos, comme azk.js#korrigieren */
+import { konfigImMonat } from "../bueroDatiert.js"; import { bueroNachweisEuro } from "../bueroNachweisEuro.js"; import { bueroEinsaetzeFuer } from "../../../lib/lohnSchalter1117b1e.js"; import { useMemo, useState } from "react"; import { useContext } from "react"; import { MonatGeteiltKontext } from "./monatGeteilt.js";   /* P28 */ import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { bueroNachweisStundenProTag, bueroKetteStundenProTag } from "../buero.js"; import { abschlussRepository as nwAbschluss } from "../../abschluss/repository.js"; import { schalterAn as ntSchalterAn } from "../../../data/backendFlag.js"; export const AZK_VORMONAT_MONAT_ZU_SCHALTER = "lohn:azk_vormonat_monat_zu";   /* L23 (M1.ba-03) : interrupteur AUS — « AZK Vormonat (h) » refuse un mois clos, comme azk.js#korrigieren */
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import ZahlFeld from "../../../components/ZahlFeld.jsx";   // audit2 restes R1 : « 2,5 » ne devient plus « 25 »
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
@@ -34,7 +34,7 @@ const fs = (h) => (Math.round((+h || 0) * 100) / 100).toLocaleString("de-DE");
  *  imprime une PLAGE HORAIRE à côté d'un EURO ; les deux doivent venir de la
  *  même durée. La porte de paie lisait déjà le réel, ce Nachweis lisait le
  *  plan : 4 h · 88,00 € contre 7,5 h · 165,00 € pour la même Schicht. */
-export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, befund = null, sonderfaelle = undefined }) {
+export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, befund = null, sonderfaelle = undefined, lohnRegeln = null }) {
   const [name, setName] = useState("");
   const { gemeinsamerMonat = null, onMonat = null } = useContext(MonatGeteiltKontext) || {}; const [monat, setMonatLokal] = useState(gemeinsamerMonat || monthKey(new Date())); const setMonat = (m) => { setMonatLokal(m); if (onMonat && m) onMonat(m); };   // P28 (16-M1, lohn:monat_geteilt) : le mois vient de LohnBereich (contexte) et y retourne ; AUS = {} → le mois d'avant
   // Wortlaut n°143 (09.08) : « un mitarbeiter qui travaille au bureau peut
@@ -77,7 +77,7 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, bef
       // CHANTIER. Un férié travaillé est payé par ses heures + le FZ (① — déjà
       // le n°111) ; un férié chômé au chantier ne vaut RIEN (②) ; seul le côté
       // BÜRO en reçoit une, marquée `buero:true` (③, règle propre du n°143).
-      feiertage: (sd.zuschlaege && sd.zuschlaege.feiertage) || [], einsaetze, sd, ist, befund, stundenProTag: bueroNachweisStundenProTag(ma, (quellen.bkonfig || {})[ma.id]),   // L-M10 : l'absence Büro au Soll/Tag, comme la paie Büro
+      feiertage: (sd.zuschlaege && sd.zuschlaege.feiertage) || [], einsaetze, sd, ist, befund, stundenProTag: bueroNachweisStundenProTag(ma, konfigImMonat(quellen.bkonfig, monat)[ma.id]),   // L-M10 : l'absence Büro au Soll/Tag, comme la paie Büro
     });
   }, [ma, monat, quellen, sd, einsaetze, ist, befund]);
 
@@ -100,10 +100,10 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, bef
   // chantier : 32 h de bureau jugées contre 168 h affichaient un compte-temps
   // massivement négatif sur un document officiel.
   const bueroSollMonat = useMemo(() => {
-    const k = ma && (quellen.bkonfig || {})[ma.id];
+    const k = ma && konfigImMonat(quellen.bkonfig, monat)[ma.id];
     const v = k && +k.stundenMonat;
     return Number.isFinite(v) && v > 0 ? v : null;
-  }, [ma, quellen]);
+  }, [ma, quellen, monat]);
   const sollAktiv = aktiv === "buero" ? bueroSollMonat : null;
 
   // Deux chaînes AZK, deux mémoires — sinon le Vormonat du chantier servirait au bureau.
@@ -119,7 +119,7 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, bef
         antraege: quellen.antraege || [],
         schulungen: (quellen.verwaltung && quellen.verwaltung.schulungen) || [],
         buero: quellen.buero || [],
-        feiertage: (sd.zuschlaege && sd.zuschlaege.feiertage) || [], einsaetze, sd, ist, befund });
+        feiertage: (sd.zuschlaege && sd.zuschlaege.feiertage) || [], einsaetze, sd, ist, befund, stundenProTag: bueroKetteStundenProTag(ma, quellen.bkonfig, m) });
       // Chaque chaîne remonte le temps avec SES seules sources.
       if (aktiv !== "buero") return alle.filter((k) => !istBueroKategorie(k));
       return nurBuero ? alle : alle.filter(istBueroKategorie);
@@ -209,7 +209,7 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, bef
     if (!ma || !bueroTage.length) return null;
     // Le document Büro ignore les Einsätze — c'est ce qui le rend indépendant —
     // et se juge contre son propre Soll.
-    return nachweisMonat({ monat, name: ma.name, sd: nwSicht.sd, einsaetze: [],
+    return bueroNachweisEuro(nachweisMonat({ monat, name: ma.name, sd: nwSicht.sd, einsaetze: [],
       kategorien: aufteilung.bueroKategorien, azkVormonat, azkGuthabenBezahlbar: aktiv === "buero" ? azkGuthaben : null,
       // n°63 : sans Konditionen Büro, ce document ne se juge contre RIEN — et
       // surtout pas contre le contrat de chantier.
@@ -217,8 +217,8 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, bef
       // panneau, la chaîne et le journal y lisent tous la même réponse.
       sollStunden: bueroSollMonat,
       ohneEigenenSoll: ohneEigenenSollFuer("buero", bueroSollMonat), azkEinstellungen: azkEinstellungenFuer(quellen.azkEinstellungen || [], { maId: ma.id, bereich: "buero" }), 
-      azkKorrekturen: azkKorrekturenFuer(quellen.azkKorrekturen || [], { maId: ma.id, bereich: "buero" }) });
-  }, [ma, monat, nwSicht, aufteilung, bueroTage, azkVormonat, bueroSollMonat, quellen, aktiv, azkGuthaben]);
+      azkKorrekturen: azkKorrekturenFuer(quellen.azkKorrekturen || [], { maId: ma.id, bereich: "buero" }) }), { ma, sd, monat, eintraege: quellen.buero, bkonfig: quellen.bkonfig, antraege: quellen.antraege, schulungen: (quellen.verwaltung && quellen.verwaltung.schulungen) || [], einsaetze: bueroEinsaetzeFuer(einsaetze), ist, befund, abschluesse: quellen.bueroAbschluesse });   // P7-LOHN : l'euro de la paie Büro (AUS : le document d'hier)
+  }, [ma, monat, nwSicht, aufteilung, bueroTage, azkVormonat, bueroSollMonat, quellen, aktiv, azkGuthaben, sd, einsaetze, ist, befund]);
 
   const quellenStand = nachweisQuellenStand(q); const n = quellenStand !== "gelesen" ? null : aktiv === "buero" ? nBuero : nBaustelle;   // 11.11.2026 · N-1 : aucun document (ni PDF, ni impression) avant la première lecture RÉUSSIE des sources — schirmRegeln.js
   // n°63 : le compte n'a AUCUNE référence — ni contrat, ni Soll propre au
@@ -234,7 +234,7 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, bef
         antraege: quellen.antraege || [],
         schulungen: (quellen.verwaltung && quellen.verwaltung.schulungen) || [],
         buero: quellen.buero || [],
-        feiertage: (sd.zuschlaege && sd.zuschlaege.feiertage) || [], einsaetze, sd, ist, befund });
+        feiertage: (sd.zuschlaege && sd.zuschlaege.feiertage) || [], einsaetze, sd, ist, befund, stundenProTag: bueroKetteStundenProTag(ma, quellen.bkonfig, m) });
       if (aktiv !== "buero") return alle.filter((k) => !istBueroKategorie(k));
       return nurBuero ? alle : alle.filter(istBueroKategorie);
     };
@@ -277,7 +277,7 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, bef
               }
               catch (e) { toast && toast(tt(e.message || "PDF fehlgeschlagen"), "err"); }
             }}>⬇ {tt("PDF (Vorlage)")}</button>}
-          {n && aktiv === "buero" && <button className="btn-ghost sm no-print" data-testid="nachweis-buero-excel" title={tt("Abrechnung Büro (Code 999, 08:00–16:30, Pause 0:30) auf der Excel-Vorlage « Stundenzettel - Zusammenstellung » — ohne Zuschläge und ohne VMA")} onClick={async () => { try { const { bueroNachweisExcelHerunterladen } = await import("../bueroNachweisExcel.js"); await bueroNachweisExcelHerunterladen([n], `Nachweis Büro ${monat} - ${(ma && ma.name) || ""}`); toast && toast(tt("Excel erzeugt ✓")); } catch (e) { toast && toast(tt(e.message || "Excel fehlgeschlagen"), "err"); } }}>⬇ {tt("Nachweis Büro (Excel)")}</button>}{n && aktiv === "buero" && <button className="btn-ghost sm no-print" data-testid="nachweis-buero-pdf" title={tt("Abrechnung Büro als PDF, auf der Seite der Excel-Vorlage « Stundenzettel - Zusammenstellung » (A4, eine Seite je Monat)")} onClick={async () => { try { const { bueroNachweisPdfHerunterladen } = await import("../bueroNachweisPdf.js"); await bueroNachweisPdfHerunterladen([n], `Nachweis Büro ${monat} - ${(ma && ma.name) || ""}`); toast && toast(tt("PDF erzeugt ✓")); } catch (e) { toast && toast(tt(e.message || "PDF fehlgeschlagen"), "err"); } }}>⬇ {tt("Nachweis Büro (PDF)")}</button>}{n && <button className="btn-ghost sm no-print" onClick={() => window.print()}>🖨 {tt("Drucken")}</button>}{quellenStand === "gelesen" && <NachweisSammelPdf monat={monat} sd={sd} einsaetze={einsaetze} ist={ist} befund={befund} quellen={quellen} toast={toast} />}{/* 15-M4 (W2-e) : alle freigegebenen Nachweise des Monats in einem PDF */}
+          {n && aktiv === "buero" && <button className="btn-ghost sm no-print" data-testid="nachweis-buero-excel" title={tt("Abrechnung Büro (Code 999, 08:00–16:30, Pause 0:30) auf der Excel-Vorlage « Stundenzettel - Zusammenstellung » — ohne Zuschläge und ohne VMA")} onClick={async () => { try { const { bueroNachweisExcelHerunterladen } = await import("../bueroNachweisExcel.js"); await bueroNachweisExcelHerunterladen([n], `Nachweis Büro ${monat} - ${(ma && ma.name) || ""}`); toast && toast(tt("Excel erzeugt ✓")); } catch (e) { toast && toast(tt(e.message || "Excel fehlgeschlagen"), "err"); } }}>⬇ {tt("Nachweis Büro (Excel)")}</button>}{n && aktiv === "buero" && <button className="btn-ghost sm no-print" data-testid="nachweis-buero-pdf" title={tt("Abrechnung Büro als PDF, auf der Seite der Excel-Vorlage « Stundenzettel - Zusammenstellung » (A4, eine Seite je Monat)")} onClick={async () => { try { const { bueroNachweisPdfHerunterladen } = await import("../bueroNachweisPdf.js"); await bueroNachweisPdfHerunterladen([n], `Nachweis Büro ${monat} - ${(ma && ma.name) || ""}`); toast && toast(tt("PDF erzeugt ✓")); } catch (e) { toast && toast(tt(e.message || "PDF fehlgeschlagen"), "err"); } }}>⬇ {tt("Nachweis Büro (PDF)")}</button>}{n && <button className="btn-ghost sm no-print" onClick={() => window.print()}>🖨 {tt("Drucken")}</button>}{quellenStand === "gelesen" && <NachweisSammelPdf monat={monat} sd={sd} einsaetze={einsaetze} ist={ist} befund={befund} quellen={quellen} toast={toast} regeln={lohnRegeln} sonderfaelle={sonderfaelle} />}{/* 15-M4 (W2-e) : alle freigegebenen Nachweise des Monats in einem PDF */}
           {/* Wortlaut 229 (29.09.2026) : le gabarit VIERGE se télécharge ici,
               avec une case et une ligne pour chaque fonction active — les
               treize officielles et celles que la maison a ajoutées. */}
@@ -415,8 +415,8 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, bef
                   <th>{tt("Funktion")}</th><th className="r">{tt("Total (h)")}</th>
                   <th className="r">{tt("Menge (€)")}</th><th className="r">{tt("Summe")}</th>
                 </tr></thead><tbody>
-                  {((n.lohnkosten.grundlohn.versionen || []).length > 1 ? n.lohnkosten.grundlohn.versionen : []).map((v, i) => (<tr key={"gv" + i}><td className="b" data-lbl={tt("Funktion")}>{tt("Grundlohn")}</td><td className="r tnum" data-lbl={tt("Total (h)")}>{fh(v.stunden)}</td><td className="r tnum" data-lbl={tt("Menge (€)")}>{euro(v.satz)}</td><td className="r tnum b" data-lbl={tt("Summe")}>{euro(v.summe)}</td></tr>))}{!((n.lohnkosten.grundlohn.versionen || []).length > 1) && (<tr><td className="b" data-lbl={tt("Funktion")}>{tt("Grundlohn")}</td><td className="r tnum" data-lbl={tt("Total (h)")}>{fh(n.lohnkosten.grundlohn.stunden)}</td>
-                    <td className="r tnum" data-lbl={tt("Menge (€)")}>{euro(n.lohnkosten.grundlohn.satz)}</td><td className="r tnum b" data-lbl={tt("Summe")}>{euro(n.lohnkosten.grundlohn.summe)}</td></tr>)}   {/* lohn-mineurs m11/m11b (07.11) : deux taux → une ligne par taux, comme le PDF */}
+                  {((n.lohnkosten.grundlohn.versionen || []).length > 1 ? n.lohnkosten.grundlohn.versionen : []).map((v, i) => (<tr key={"gv" + i}><td className="b" data-lbl={tt("Funktion")}>{tt("Grundlohn")}</td><td className="r tnum" data-lbl={tt("Total (h)")}>{fh(v.stunden)}</td><td className="r tnum" data-lbl={tt("Menge (€)")}>{euro(v.satz)}</td><td className="r tnum b" data-lbl={tt("Summe")}>{euro(v.summe)}</td></tr>))}{!((n.lohnkosten.grundlohn.versionen || []).length > 1) && (<tr><td className="b" data-lbl={tt("Funktion")}>{tt(n.lohnkosten.bueroFix ? "Fixgehalt" : "Grundlohn")}</td><td className="r tnum" data-lbl={tt("Total (h)")}>{fh(n.lohnkosten.grundlohn.stunden)}</td>
+                    <td className="r tnum" data-lbl={tt("Menge (€)")}>{n.lohnkosten.bueroFix ? "—" : euro(n.lohnkosten.grundlohn.satz)}</td><td className="r tnum b" data-lbl={tt("Summe")}>{euro(n.lohnkosten.grundlohn.summe)}</td></tr>)}   {/* lohn-mineurs m11/m11b (07.11) : deux taux → une ligne par taux, comme le PDF */}
                   {FUNKTIONS_KATALOG.filter((f) => n.lohnkosten.funktionen[f.code]).flatMap((f) => {
                     const x = n.lohnkosten.funktionen[f.code]; const xi = festsatzImplizit(n.lohnkosten.funktionen, f.code);   // T44 (clé lohn_nachweis_festsatz_zeile, EIN seulement) : la part au taux implicite de la même fonction a SA ligne, comme au PDF
                     return [(<tr key={f.code}><td data-lbl={tt("Funktion")}>{f.code} – {f.kuerzel}</td>

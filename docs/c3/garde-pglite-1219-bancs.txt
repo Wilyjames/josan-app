@@ -1,4 +1,4 @@
-# bancs qui chargent @electric-sql/pglite (noms seulement) — direct : 572, via une aide : 1142, via un processus ou un import calculé : 36
+# bancs qui chargent @electric-sql/pglite (noms seulement) — direct : 573, via une aide : 1150, via un processus ou un import calculé : 36
 # LIMITE : détection statique ; un chemin calculé à l'exécution (concaténation, boucle, lecture, argument) n'est pas vu — filet : la garde n°46 (refus résolution + lecture)
 ## direct
 src/__tests__/a-mig-1111/schicht-nach-versand-streng-pglite.test.js
@@ -9,6 +9,7 @@ src/__tests__/a-mig-1115/material-spur-pglite.test.js
 src/__tests__/a-mig-1115/p89-sicht-pro-zelle-pglite.test.js
 src/__tests__/a-mig-1115/sicherung-teile-pglite.test.js
 src/__tests__/a2-sql-1113/arbzg-brutto-abgelehnt.rouge.test.js
+src/__tests__/a5-mitteilungen-1223/glocke-privat-baustelle-pglite.test.js
 src/__tests__/agenten-phase2-verwaltung-s35-dokumentregel-rls.test.js
 src/__tests__/anrufen/anrufen-glocke-server-pglite.test.js
 src/__tests__/anrufen/glocke-zwei-masken-pglite.test.js
@@ -298,7 +299,7 @@ src/__tests__/okt-pruefen-pglite.test.js
 src/__tests__/okt-staging-reihenfolge-pglite.test.js
 src/__tests__/okt-tabellen-pglite.test.js
 src/__tests__/p26-1114/azkeinstellungen-spiegel-pglite.test.js
-src/__tests__/p3-projekt-auto-1223/reservieren-pglite.test.js
+src/__tests__/p3-projekt-auto-1223/stufen-pglite.test.js
 src/__tests__/perf-0311/eventlog-archiv-pglite.test.js
 src/__tests__/perf-0311/perf-notifications-policy-pglite.test.js
 src/__tests__/perf-0311/perf-realtime-publikation-pglite.test.js
@@ -680,12 +681,16 @@ src/__tests__/c14-securite-1217/3-hand-beweis-pglite.test.js
 src/__tests__/c19-sperre-1217/sperre-folgt-pglite.test.js
 src/__tests__/c2-besoins-i166c-1219/prognose-ist-felder-pglite.test.js
 src/__tests__/c2-direkt-serveur-1223/fassung-ablegen-pglite.test.js
+src/__tests__/c2-direkt-serveur-1223/fassung-alle-profile-pglite.test.js
 src/__tests__/c2-direkt-serveur-1223/fassung-je-konto-pglite.test.js
+src/__tests__/c2-dokumente-1223/ln-signatur-konto-schnell-pglite.test.js
 src/__tests__/c2-ersatz-schicht-1222/ersatz-schicht-1222-pglite.test.js
 src/__tests__/c2-garde-ausfuehrung-ma-1219/garde-ausfuehrung-ma-pglite.test.js
 src/__tests__/c2-konzept-daten-1222/auftrag-daten-1222-pglite.test.js
 src/__tests__/c2-konzept-rechte-1222/baustelle-rechte-pglite.test.js
 src/__tests__/c2-konzept-rechte-1222/lesejournal-pglite.test.js
+src/__tests__/c2-netz-verlauf-1223/schritt-aufgaben-einmal-pglite.test.js
+src/__tests__/c2-netz-verlauf-1223/traeger-einmal-pglite.test.js
 src/__tests__/c2-nicht-gelesen-p6b-1221/vier-daten-basis-pglite.test.js
 src/__tests__/c2-patchs-sql/f39-b1-ueberwachung-pglite.test.js
 src/__tests__/c2-patchs-sql/f39-b2-marken-pglite.test.js
@@ -1208,9 +1213,12 @@ src/__tests__/srv-app-state-declencheurs/ausloeser-nur-wenn-noetig-pglite.test.j
 src/__tests__/srv-app-state-declencheurs/kv-paritaet-lesen-pglite.test.js
 src/__tests__/srv-app-state-declencheurs/schreibmatrix-dispomsgs-pglite.test.js
 src/__tests__/srv2-schnell-1223/carte-ohne-kompression-pglite.test.js
+src/__tests__/srv2-schnell-1223/dossier-einmal-pglite.test.js
 src/__tests__/srv2-schnell-1223/fakten-melden-auf-einmal-pglite.test.js
 src/__tests__/srv2-schnell-1223/kv-zeilen-ein-gang-pglite.test.js
 src/__tests__/srv2-schnell-1223/lesbar-plan-behalten-pglite.test.js
+src/__tests__/srv2-schnell-1223/rollen-einmal-pglite.test.js
+src/__tests__/srv2-schnell-1223/schutz-faecher-pglite.test.js
 src/__tests__/srv2-schnell-1223/verlauf-hp-plan-pglite.test.js
 src/__tests__/srv3-grund-1223/dok-ablauf-schnell-pglite.test.js
 src/__tests__/srv3-grund-1223/sicherung-kv-pglite.test.js
@@ -1532,6 +1540,7 @@ src/modules/projekte/lnVersand/__tests__/offenbach-mail-1204-defauts-pglite.test
 src/modules/projekte/lnVersand/__tests__/offenbach-mail-1204-pglite.test.js
 src/modules/projekte/lnVersand/__tests__/offenbach-mail-1204-regeln-aus-pglite.test.js
 src/modules/projekte/lnVersand/__tests__/p5-mail-ln-1223-pglite.test.js
+src/modules/projektierung/__tests__/app-1223-vier-augen-pglite.test.js
 src/modules/projektierung/__tests__/droit-serveur-pglite.test.js
 src/modules/signale1216/__tests__/signale-v2-1216-pglite.test.js
 src/modules/signale1216/__tests__/signale-v2-verteilung-1217-pglite.test.js

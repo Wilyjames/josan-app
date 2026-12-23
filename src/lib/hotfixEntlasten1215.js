@@ -210,7 +210,7 @@ const zahl1 = (x) => NF1.format(Math.round((Number(x) || 0) * 10) / 10);
  *  protection de la paie (schutz « lohn »), pas d'heures — comme la bande elle-même. */
 export function bandKurz(s) {
   if (!s || typeof s !== "object") return "";
-  const n = Number(s.anzahl) || 0;
+  const n = Number(s.anzahl) || 0; if (!n && s.laedt) return s.ladeFehler ? "nicht gelesen" : "wird geladen";
   const teile = [`${n} ${n === 1 ? "Punkt wartet" : "Punkte warten"}`];
   if (s.schutz !== "lohn" && s.stunden != null && Number.isFinite(Number(s.stunden))) teile.push(`${zahl1(s.stunden)} Std. im Spiel`);
   if (Number(s.ungemessen) > 0) teile.push(`${Number(s.ungemessen)} nicht gemessen`);

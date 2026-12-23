@@ -3,13 +3,13 @@
 //  client (clé zwilling:plan_wirkung_1213). Logique PURE, aucune écriture, aucun montant.
 //   · Stunden    : weekAuslastung (lib/woche.js, la charge planifiée par personne) et auslastungStufe (Ø 48 h) ;
 //   · ArbZG      : arbzgMap (lib/planungsAssistent.js, la carte « nom|jour » de l'écran de saisie), avant / après ;
-//   · Abdeckung  : sollAbgleich (lib/sollBesetzung.js) sur les Kästen et jours touchés ;
+//   · Abdeckung  : la règle qui colore la Schicht (lib/schichtVollstaendig.js, code « soll ») sur les Kästen et jours touchés ;
 //   · LV         : les règles des Projekte (gehoertZuProjekt, fnCode ; sollStunden du projet) — la fonction
 //                  planifiée est-elle au LV, et combien d'heures planifiées de plus ou de moins sur cette position.
 // ============================================================
 import { weekEinsaetze, weekAuslastung, auslastungStufe, geplanteSchicht } from "../../../lib/woche.js";
 import { arbzgMap } from "../../../lib/planungsAssistent.js";
-import { sollAbgleich } from "../../../lib/sollBesetzung.js";
+import { schichtLuecken } from "../../../lib/schichtVollstaendig.js";
 import { namensSchluessel } from "../../../lib/format.js";
 import { gehoertZuProjekt, fnCode } from "../../projekte/logic.js";
 
@@ -70,13 +70,16 @@ export function arbzgWirkung(alt, neu) {
   return { neu: liste(b, a), behoben: liste(a, b) };
 }
 
+/** Ce qui manque à la Sollbesetzung d'UNE Schicht. Un jour sans Schicht, ou annulé, n'en a pas (A1 23.12 : « 3 × fehlt » le samedi et le dimanche). */
+const sollFehlt = (b, d) => sicher(() => schichtLuecken(b, d).filter((x) => x.code === "soll"), []);
+
 /** Abdeckung : ce qui manque à la Sollbesetzung des Kästen touchés, avant / après. */
 export function abdeckungWirkung(alt, neu, zellen) {
   const out = [];
   for (const [bi, tage] of zellen) {
     const ba = alt && alt.blocks ? alt.blocks[bi] : null, bn = neu && neu.blocks ? neu.blocks[bi] : null;
     for (const d of [...tage].sort((x, y) => x - y)) {
-      const fa = sicher(() => sollAbgleich(ba, d), []), fn = sicher(() => sollAbgleich(bn, d), []);
+      const fa = sollFehlt(ba, d), fn = sollFehlt(bn, d);
       const mitSoll = !!((ba && ba.soll) || (bn && bn.soll));
       if (!mitSoll) continue;
       const fehltVor = fa.reduce((s, x) => s + x.fehlt, 0), fehltNach = fn.reduce((s, x) => s + x.fehlt, 0);

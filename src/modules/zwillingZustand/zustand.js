@@ -25,7 +25,7 @@ let VERSION = 0;
 const HOERER = new Set();
 export function zustandSetzen(neu) {
   STAND = neu && Array.isArray(neu.fakten) ? Object.freeze({ fakten: neu.fakten, ich: Array.isArray(neu.ich) ? neu.ich : [], gelesenAm: neu.gelesenAm || null }) : null;
-  VERSION += 1;
+  VERSION += 1; if (GEMELDET && !wartend) { MELDUNG = "ruhig"; GEMELDET = false; }   // P1 23.12 : relu après notre publication
   HOERER.forEach((f) => { try { f(); } catch { /* rien */ } });
 }
 export const zustandStand = () => STAND;
@@ -136,7 +136,7 @@ export function zustandBeobachten(messung, { jetzt = Date.now(), planen = (f, ms
   if (!messung || !messung.gemessen.length) return false;
   GEMESSEN = messung; const a = abdruck(messung);
   if (a === letzterAbdruck && !(pulsAn() && letzteZeit > 0 && jetzt - letzteZeit >= PULS_MS)) return false;   // K-R8 : AUS → comme hier
-  wartend = messung;
+  wartend = messung; MELDUNG = "unterwegs"; GEMELDET = false;
   const warte = Math.max(0, letzteZeit + MELDEN_MS - jetzt);
   if (!zustandBeobachten.geplant) {
     zustandBeobachten.geplant = true;
@@ -154,12 +154,12 @@ export async function zustandJetztMelden() {
   letzteZeit = Date.now();
   try {
     const r = await tor("zwilling_fakten_melden", { p_quelle: "kompass", p_herkunft: m.gemessen, p_fakten: m.fakten });
-    letzterAbdruck = a; vorwarnungLos();
+    letzterAbdruck = a; GEMELDET = true; vorwarnungLos();
     return r;
-  } catch { nochEinmal(m); return null; }
+  } catch { MELDUNG = "fehler"; nochEinmal(m); return null; }
 }
 /** Bancs : remet la publication à zéro. */
-export function _zustandZuruecksetzen() { letzterAbdruck = ""; letzteZeit = 0; wartend = null; zustandBeobachten.geplant = false; tor = null; STAND = null; GEMESSEN = null; gemeldet = false; vorwarnung = null; if (vorwarnUhr) clearTimeout(vorwarnUhr); vorwarnUhr = null; }
+export function _zustandZuruecksetzen() { letzterAbdruck = ""; letzteZeit = 0; wartend = null; zustandBeobachten.geplant = false; tor = null; STAND = null; GEMESSEN = null; gemeldet = false; vorwarnung = null; if (vorwarnUhr) clearTimeout(vorwarnUhr); vorwarnUhr = null; MELDUNG = "ruhig"; GEMELDET = false; }
 // K-R8 (C3, 19.12) — le pouls (utilisé par zustandBeobachten, plus haut) : sous concept:v2_ueberwachung_server_1219 AN, une mesure INCHANGÉE est republiée au plus toutes les 30 min,
 // pour que le gardien serveur (20261219691900) distingue « ohne Messung » d'une situation stable. AUS : seulement quand la mesure change, comme hier.
 export const PULS_MS = 30 * 60 * 1000;
@@ -187,4 +187,13 @@ function nochEinmal(m) {
   if (!vorwarnungEineZeileAn()) return;
   if (!wartend) wartend = m;
   if (!zustandBeobachten.geplant) { zustandBeobachten.geplant = true; setTimeout(() => { zustandBeobachten.geplant = false; zustandJetztMelden(); }, MELDEN_MS); }
+}
+// P1 (23.12.2026) — R5. Une mesure neuve attend jusqu'à une minute avant de partir, puis la file du serveur est relue. Entre les deux, cette file
+// ne connaît pas encore ce que ce navigateur vient de mesurer : un écran qui la lit seule (zustandNurServer) disait « 0, ruhig ».
+let MELDUNG = "ruhig", GEMELDET = false;   // "ruhig" | "unterwegs" (mesuré, pas encore revenu du serveur) | "fehler" (la publication est tombée)
+/** Parmi ces identifiants mesurés ici, l'un manque-t-il encore à la file du serveur ? → false | "unterwegs" | "fehler". */
+export function zustandFehltNoch(ids, stand = STAND) {
+  if (MELDUNG === "ruhig" || !stand) return false;
+  const da = new Set(stand.fakten.filter((f) => f && f.id).map((f) => String(f.id).replace(/^kompass:/, "").toLowerCase()));
+  return ids.some((id) => !da.has(String(id).toLowerCase())) && MELDUNG;
 }

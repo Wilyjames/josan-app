@@ -142,6 +142,8 @@ const PAARE = {
     ["{lt.fehler && <LeseFehlerHinweis fehler onErneut={lt.erneut} />}", ""],
   ] },
   "../components/LeitstandBelege.jsx": { md5: "cc338fa7a710e2f67ce7dffaf41b1e96", paare: [
+    // A4 (23.12) : « 1 Anfrage wartet », « 2 Anfragen warten » au lieu de « Anfrage(n) warten » — seul mot changé.
+    ['tt(liste.length === 1 ? "Anfrage wartet auf Freigabe — Reiter „Anfragen“." : "Anfragen warten auf Freigabe — Reiter „Anfragen“.")', 'tt("Anfrage(n) warten auf Freigabe — Reiter „Anfragen“.")'],
     ['import LexofficeVerweis from "./LexofficeVerweis.jsx";   // M3 12.12 kraftstoff:lexoffice_tab_1212 : sous AN, le renvoi vers l\'onglet Lexoffice (AUS : jamais monté)\n', ""],
     [", onLexoffice = null }) {   // mitarbeiter", " }) {   // mitarbeiter"],
     ['{lexofficeStatusAn() && phase !== "abgeschlossen" && a.beleg && onLexoffice && <LexofficeVerweis huelle belegId={a.beleg.id} onOeffnen={onLexoffice} />}', ""],

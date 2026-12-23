@@ -15,7 +15,7 @@ import { useMemo, useState } from "react"; import { secIkone } from "../../gemei
 import { useQuery } from "@tanstack/react-query";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import MonatFeld from "../../../components/MonatFeld.jsx"; import ZahlFeld from "../../../components/ZahlFeld.jsx";   // audit2 restes R1 : « 2,5 » ne devient plus « 25 »
 import { tt } from "../../../i18n.js";
-import { sGet } from "../../../lib/storage.js"; import { heuteIso } from "../../../lib/dates.js";
+import { azkEinstellungenLesen } from "../useAzkAuszahlung.js"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx"; import { heuteIso } from "../../../lib/dates.js";
 import { darfSchreiben } from "../../../lib/roles.js";
 import { grundlohnAm } from "../../../lib/lohn.js";
 import { queryClient } from "../../../data/queryClient.js";
@@ -38,7 +38,7 @@ export default function AzkEinstellungen({ sd, toast, drole = null }) {
   // Ohne Session-Profil entscheidet die Porte (torWache schweigt dort) ; mit Profil : die Matrix « lohn ».
   const darf = drole == null || darfSchreiben("lohn", drole, (sd && sd.schreibrechte) || null);
   const mitarbeiter = (sd && sd.mitarbeiter) || [];
-  const q = useQuery({ queryKey: ["nachweis", "azk-einstellungen"], queryFn: () => sGet(AZK_EINSTELLUNGEN_KEY, []) });
+  const q = useQuery({ queryKey: ["nachweis", "azk-einstellungen"], queryFn: azkEinstellungenLesen });
   const alle = useMemo(() => (Array.isArray(q.data) ? q.data : []), [q.data]);
   const [ziel, setZiel] = useState(ZIEL_STANDARD);
   const [ab, setAb] = useState(jetztMonat());
@@ -94,6 +94,7 @@ export default function AzkEinstellungen({ sd, toast, drole = null }) {
       <section className="sec">
         <div className="sec-h"><span className="sec-n">{secIkone("⏱")}</span><span className="sec-t">{tt("AZK-EINSTELLUNGEN")}</span></div>
         <div className="sec-b">
+          <LeseFehlerHinweis quelle={AZK_EINSTELLUNGEN_KEY} fehler={q.isError} className="hint rot" />
           {!darf && <div className="hint" data-testid="azk-einstellung-nur-lesen">{tt("Nur lesen — AZK-Einstellungen ändert nur, wer im Lohn schreiben darf.")}</div>}
           <div className="hint">{tt("Jede Eingabe gilt ab dem gewählten Monat und wird als neue Zeile gespeichert — ältere Monate rechnen weiter wie bisher. Leere Felder bleiben unverändert. Ohne Eintrag rechnet das AZK wie bisher (Soll aus dem Vertrag, voller Übertrag, Überstunden ins Konto).")}</div>
           <div className="kf-lt-akt no-print" style={{ flexWrap: "wrap", gap: 6, marginTop: 8 }}>

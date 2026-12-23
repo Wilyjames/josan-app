@@ -18,6 +18,9 @@ describe("CSS : aucune règle ne vise toute la page", () => {
   it("lit le CSS écrit dans un gabarit : trous, commentaires, listes, @media", () => {
     expect(seitenweiteRegeln("const A = `/* .q:has(.r)>*{} */ @media(max-width:9px){ ${S}:has(>.b)>*,.x{color:red} }`;")).toEqual([{ sel: ".LUECKE:has(>.b)>*", art: "has" }]);
   });
+  it("lit aussi un sélecteur passé à une fonction du gabarit", () => {
+    expect(seitenweiteRegeln('const A = `${k(".x,.a:has(>.b)>*")}{flex:1}${k(\'.c\')}{color:red}`;').map((r) => r.sel)).toEqual([".LUECKE .a:has(>.b)>*"]);
+  });
   it("toutes les sources : rien hors de la liste fermée, et la liste est encore vraie", () => {
     const da = dateien("src").flatMap((f) => { const t = fs.readFileSync(f, "utf8"); return /:has\(|:(?:nth|first|last|only)-/.test(t) ? seitenweiteRegeln(t).map((r) => ({ ...r, f })) : []; });
     expect(da.filter((r) => !BEKANNT.includes(r.sel)).map((r) => `${r.f} : ${r.sel}`)).toEqual([]);

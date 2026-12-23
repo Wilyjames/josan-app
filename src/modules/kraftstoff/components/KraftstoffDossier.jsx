@@ -48,7 +48,7 @@ function StandZelle({ r }) {
       🔒 {tt(ARCHIV_STAND_WORT.archiviert)}{am ? ` · ${am}` : ""}{z.eingefrorenVon ? ` · ${z.eingefrorenVon}` : ""}</span>;
   }
   return <span className="kfv-offen" data-anker="kraftstoff.dossier-stand" data-stand={r.stand}>
-    {tt(ARCHIV_STAND_WORT[r.stand])}</span>;
+    {tt(r.kommt ? "noch nicht begonnen" : ARCHIV_STAND_WORT[r.stand])}</span>;
 }
 
 function SchaetzZelle({ s }) {

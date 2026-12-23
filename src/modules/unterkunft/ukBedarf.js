@@ -27,7 +27,7 @@ import { adresseZerlegen } from "../../lib/baustellen-adresse.js";
 import { kwAus, kwVon, kwSchluessel, kwVerschieben, kwLabel, zahlDe, datumDe, einheitFuer } from "../gemeinsam/modulNavigation.js";
 import { planImKw, kwTage, einsatzAdresse } from "./kwBelegung.js";
 import { maHausStatus, maUnterkunftAm, koepfeAm, belegungAm, hausKonfliktSatz, bettKonfliktSatz } from "./logic.js";
-import { tt } from "../../i18n.js";
+import { tt } from "../../i18n.js"; import { heuteIso } from "../../lib/dates.js"; import { abHeute } from "../../lib/abHeute1223.js";
 
 export const BEDARF_STATUS = Object.freeze({
   offen: "Offen — braucht ein Bett",
@@ -118,15 +118,15 @@ export async function externeSuche(adresse, { einstellung = GEO_STANDARD, adapte
 /**
  * @returns {{ kw, schluessel, label, tage, personen, baustellen, summe }}
  */
-export function ukBedarf({ kw, weeks = [], unterkuenfte = [], mitarbeiter = [], baustellenAdr = {}, regeln = null } = {}) {
+export function ukBedarf({ kw, weeks = [], unterkuenfte = [], mitarbeiter = [], baustellenAdr = {}, regeln = null, abTag = "" } = {}) {
   const k = kwAus(kw) || kwVon(new Date());
   const tage = kwTage(k);
   const maVon = (n) => (mitarbeiter || []).find((x) => x && gleicherName(x.name, n)) || null;
-  const personen = planImKw(weeks, k).map((p) => {
+  const personen = planImKw(weeks, k).map((p) => (abTag ? { ...p, tage: p.tage.filter((t) => t >= abTag) } : p)).filter((p) => !abTag || p.tage.length).map((p) => {
     const ma = maVon(p.name);
     const bAdr = adresseLage(einsatzAdresse(p.kastenAdr, baustellenAdr, p.baustelle));
-    const st = new Set(); const haeuser = new Map(); let andere = false;
-    for (const t of p.tage) {
+    const st = new Set(); const haeuser = new Map(); let andere = false; const urteilVon = abHeute({ von: p.tage[0] || "", bis: p.tage[p.tage.length - 1] || "" }).von;   // ressourcen:zuweisen_ab_heute_1223 : un lit pris aujourd'hui couvre les jours qui restent (AUS : toute la semaine)
+    for (const t of p.tage.filter((x) => x >= urteilVon)) {
       const r = maHausStatus({ maStart: (ma && ma.start) || "", baustellenAdr: bAdr.adresse, unterkuenfte, maIdOderName: p.name,
         datum: t, baustelle: p.baustelle, regeln });
       st.add(r.stufe);
@@ -176,10 +176,11 @@ export function ukBedarf({ kw, weeks = [], unterkuenfte = [], mitarbeiter = [], 
  */
 export function neueAnfragen({ ab, wochen = 4, ...rest } = {}) {
   const start = kwAus(ab) || kwVon(new Date());
+  const abTag = kwAus(ab) ? "" : heuteIso();   // A4 23.12 : les jours passés de la semaine ne sont plus une « neue Anfrage » (« Mo, Di » le mercredi)
   const alle = [];
   for (let i = 0; i < Math.max(1, wochen); i++) {
     const k = kwVerschieben(start, i);
-    const lage = ukBedarf({ ...rest, kw: k });
+    const lage = ukBedarf({ ...rest, kw: k, abTag });
     for (const p of lage.personen) if (BEDARF_OFFEN.includes(p.status)) alle.push({ ...p, kwLabel: lage.label });
   }
   return alle.sort((a, b) => a.baustelle.localeCompare(b.baustelle, "de") || a.kw.localeCompare(b.kw) || a.name.localeCompare(b.name, "de"));

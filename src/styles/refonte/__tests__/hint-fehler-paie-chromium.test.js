@@ -105,7 +105,7 @@ const FS = { border: 0, padding: 0, margin: 0, minWidth: 0 };   // ZS_FS (src/mo
 // onglet « daten » (:17573) : :17582-:17583 (Sec « Kostenmodell », avec sub) > :17584 (.fin-form) > ZahlFeld :17588 (sans label) ;
 //   :17604 (Sec « Ausgaben (real) », avec sub), :17605 (la note), :17625 (.fin-form), :17626/:17628 (label.lbl > ZahlFeld).
 const FIN = n("div", "co-finanzen", [
-  n("section", "sec", [kopf("ERLÖS JE BAUSTELLE"), n("div", "sec-sub", ["Probe."]), n("div", "sec-b", [
+  n("section", "sec", [kopf("EINGEGANGEN JE BAUSTELLE"), n("div", "sec-sub", ["Probe."]), n("div", "sec-b", [
     n("div", "fin-bst-liste", [n("div", "bst-card", [n("div", "bst-r", [n("span", "fns b", ["2 · Manuell:"]),
       n("span", "ist-form", [n("input", "inp cell"), zf(`${APP}:17001`)], { style: { flexWrap: "wrap" } })])])])])]),
   n("section", "sec", [kopf("KOSTENMODELL — PAUSCHALEN JE FUNKTION"), n("div", "sec-sub", ["Probe."]), n("div", "sec-b", [
@@ -421,12 +421,12 @@ const RECENSEMENT = [   // controlling.js:28-34 : chaque racine, ses points de d
 // Le Lohn (refonte/lohn.js:4-8) : ses quatre racines, et ce qu'on y trouve.
 const LOHN = [
   { name: ".rf-lohn-auto (LohnBereich.jsx, racine lohnauto)", starts: [`${LB}#default`], marken: ["data-rf-form"],
-    rot: [`${LB}:${LBN.sperreRot}`, `${LB}:${LBN.klaerungRot}`, MA_ROT, FPA_ROT, LAT_KR_ROT, `${VBU}:38`, ZF, ...[196, 267].map((z) => `src/modules/lohn/components/BueroPersonal.jsx:${z}`), "src/modules/lohn/components/NachweisTab.jsx:331", "src/modules/lohn/components/NachweisTab.jsx:511",
-      "src/modules/lohn/components/NachweisTab.jsx:554", "src/modules/lohn/components/NachweisTab.jsx:561", "src/modules/lohn/components/KlaerungTab.jsx:243", "src/modules/lohn/components/KlaerungTab.jsx:313",
-      "src/modules/lohn/einstellungen/LohnEinstellungen.jsx:142", "src/modules/lohn/components/AzkEinstellungen.jsx:152", `${ZS}:96`, "src/modules/lohn/components/LohnabzuegeTab.jsx:473"] },
+    rot: [`${LB}:${LBN.sperreRot}`, `${LB}:${LBN.klaerungRot}`, MA_ROT, FPA_ROT, LAT_KR_ROT, `${VBU}:38`, ZF, ...[197, 268].map((z) => `src/modules/lohn/components/BueroPersonal.jsx:${z}`), "src/modules/lohn/components/NachweisTab.jsx:331", "src/modules/lohn/components/NachweisTab.jsx:511",
+      "src/modules/lohn/components/NachweisTab.jsx:554", "src/modules/lohn/components/NachweisTab.jsx:561", "src/modules/lohn/components/KlaerungTab.jsx:244", "src/modules/lohn/components/KlaerungTab.jsx:314",
+      ...[90, 144].map((z) => `src/modules/lohn/einstellungen/LohnEinstellungen.jsx:${z}`), ...[97, 153].map((z) => `src/modules/lohn/components/AzkEinstellungen.jsx:${z}`) /* P7-LOHN 23.12 : + 90 et 97, le refus d'enregistrer se dit sur place */, `${ZS}:96`, "src/modules/lohn/components/LohnabzuegeTab.jsx:473"] },
   { name: ".rf-lohn-monat (LohnBereich.jsx#MonatTab, App.jsx#LohnMonatView)", starts: [`${LB}#MonatTab`, `${APP}#LohnMonatView`], marken: [], rot: [`${LB}:${LBN.sperreRot}`, `${LB}:${LBN.klaerungRot}`, MA_ROT, ZF, "src/modules/lohn/components/ZuschlagRegelZusatz.jsx:85"] },
   { name: ".rf-lohnabr (App.jsx:13884)", starts: [`${APP}#LohnView`], marken: [], rot: [] },
-  { name: "div.rf-lohn-zustaendig-loehne ~ (App.jsx:14246)", starts: [`${APP}#LohnSaetzeView`], marken: [], rot: [ZF, "src/modules/lohn/components/VwsZeileEingabe.jsx:57"] },
+  { name: "div.rf-lohn-zustaendig-loehne ~ (App.jsx:14246)", starts: [`${APP}#LohnSaetzeView`], marken: [], rot: [ZF, "src/modules/lohn/components/VwsZeileEingabe.jsx:57", "src/modules/lohn/components/DatevPnrUebernahme.jsx:62"] },
 ];
 // Les racines d'AUTRES feuilles dont la note bat la règle Lohn (spécificité ≥ (0,3,0), sans exclure .rot) : aucune ne vit sous le Lohn.
 const FREMDE_WURZELN = ["co-finanzen", "co-monat", "wis", "ko-schirm", "aufg", "rf-komm", "rf-log", "rf-personal-root", "rf-personal-med", "mat-mod", "mat-verf", "rf-kraft", "diagnose", "rf-verwaltung-konto", "rf-verwaltung-speicher", "ln-mgmt", "stamm-schirm"];
@@ -477,7 +477,7 @@ describe("④ garde statique", () => {
     L(APP, 16976, "function BstManuell({r,anrArr,F,setFin,toast,"); L(APP, 16995, 'return(<div className="bst-r">');
     L(APP, 16998, ':<span className="ist-form" style={{flexWrap:"wrap"}}>'); L(APP, 16999, '<input className="inp cell"');
     L(APP, 17001, '<ZahlFeld className="inp cell w-betrag" aria-label={tt("Betrag € netto")} placeholder={tt("Betrag € netto")} value={m.betrag}');
-    L(APP, 17280, '{tab==="baustellen"&&(()=>{'); L(APP, 17356, "return(<>"); L(APP, 17357, '<Sec n="🏗" t={`ERLÖS JE BAUSTELLE · ${label.toUpperCase()}`}');
+    L(APP, 17280, '{tab==="baustellen"&&(()=>{'); L(APP, 17356, "return(<>"); L(APP, 17357, '<Sec n="🏗" t={`EINGEGANGEN JE BAUSTELLE · ${label.toUpperCase()}`}');
     L(APP, 17358, 'sub="Alles beginnt bei der Baustelle'); L(APP, 17403, '<div className="fin-bst-liste">');
     L(APP, 17422, 'return(<div key={r.wi+"_"+r.bi} className="bst-card">'); L(APP, 17478, "<BstManuell r={r} anrArr={anrArr}");
     L(APP, 17573, '{tab==="daten"&&<>'); L(APP, 17582, '<Sec n="Σ" t="Kostenmodell — Pauschalen je Funktion"'); L(APP, 17583, 'sub="Ausbildung, PSA/Kleidung');

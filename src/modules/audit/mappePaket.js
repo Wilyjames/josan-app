@@ -17,7 +17,7 @@
 //  Nur lesen und herunterladen ; die Mappe selbst wird nicht geschrieben.
 // ============================================================
 import { clean } from "../../lib/format.js";
-import { isoDay, dayDate } from "../../lib/dates.js";
+import { isoDay, dayDate, isoTageLesbar } from "../../lib/dates.js";
 import { blockDays } from "../../lib/woche.js";
 import { MAILLON_STAND } from "../../lib/audit/auditMappe.js";
 
@@ -65,7 +65,7 @@ export function mappePaketBefunde(ketten) {
         punkt: `${txt(k.aNummer)} · ${txt(g.wort) || txt(g.code)}`,
         ergebnis: g.stand,
         gedeckt: Object.prototype.hasOwnProperty.call(GEDECKT, g.stand) ? GEDECKT[g.stand] : null,
-        text: txt(g.hinweis) || null,
+        text: isoTageLesbar(txt(g.hinweis)) || null,
         quellen: txt(g.quelle) ? [txt(g.quelle)] : null,
       });
     }

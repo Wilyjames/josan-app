@@ -7,6 +7,7 @@
 // ============================================================
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { gruppenServer, gruppenText } from "../chat/gruppen.js";
+import { kanalWarten } from "../chat/kanalWarten.js"; import { useWartende } from "../../lib/wartelisteHook.js";   // MA-TELEFON 23.12
 import { zitateEinmischen } from "../chat/teamZitate.js";
 import { paletteAktiv } from "../ma-design/seedPalette.js";
 import { maGruppeAnsicht, wartetAufMich, verlassenVerfuegbar, VERLASSEN_FEHLT, VERLASSEN_UNTERWEISUNG } from "./maGruppeAnsicht.js";
@@ -54,13 +55,16 @@ export async function sendenGeste({ server = gruppenServer, gruppe, entwurfId, t
   const t = gruppenText(text);
   if (!t || !entwurfId) return { ok: false, grund: null };
   // 09.11 KOMM-12 · lot ② : une réponse citée — seul l'id du cité part (team_gruppe_zitat_senden) ; sans citation, l'appel d'avant
-  if (zitat) await server.senden(gruppe.id, entwurfId, t, false, zitat); else await server.senden(gruppe.id, entwurfId, t, false);
+  // MA-TELEFON 23.12 : sans réseau, le message attend sur le téléphone (kanalWarten) au lieu d'être refusé
+  if (server === gruppenServer) { const w = await kanalWarten.sendenOderWarten({ id: entwurfId, art: "gruppe", gruppe: gruppe.id, text: t, zitat, am: new Date().toISOString() }); if (w && w.wartet) return { ok: true, gruppe: null, grund: null, wartet: true }; }
+  else if (zitat) await server.senden(gruppe.id, entwurfId, t, false, zitat); else await server.senden(gruppe.id, entwurfId, t, false);
   // nuit 1121 (M8.ma) : le message est PARTI ; une relecture en panne ne le fait pas passer pour un échec (règle de FAUTE-A2-modules-10).
   try { return { ok: true, gruppe: await server.lesen(gruppe.id) }; }
   catch { return { ok: true, gruppe: null, grund: GESENDET_OHNE_ANSICHT }; }
 }
 export const GESENDET_OHNE_ANSICHT = "Gesendet — Ansicht nicht aktualisiert. Bitte später neu laden.";
 
+const KEINE = Object.freeze([]);
 export const NICHT_IN_ANSICHT = "In der Ansicht nicht verfügbar.";
 export function ladeGruppe({ server = gruppenServer, gruppeId, nurLesen = false, palette = paletteAktiv() }) {
   if (nurLesen || !gruppeId) return null;
@@ -82,6 +86,9 @@ export function useMaGruppe(gruppeId, { server = gruppenServer, nurLesen = false
       (e) => { if (lebt) setStand({ id: gruppeId, gruppe: null, fehler: e }); });
     return () => { lebt = false; };
   }, [gruppeId, server, nurLesen]);
+  // MA-TELEFON 23.12 : ce qui attend le réseau dans CE groupe ; une ligne arrivée → le fil se relit
+  const wartend = useWartende(kanalWarten, () => { const l = ladeGruppe({ server, gruppeId, nurLesen }); if (l) l.then((g) => { if (g) setStand(gruppeGelesen(gruppeId, g)); }, () => {}); })
+    .filter((e) => e.art === "gruppe" && e.gruppe === gruppeId);
   // 09.11 KOMM-12 · lot ② : les citations du groupe { id : citation }, lues à côté (jamais en Nur-Ansicht ni en monde palette)
   const [karte, setKarte] = useState({ id: null, k: null });
   const zitateLaden = useCallback(() => {
@@ -102,5 +109,5 @@ export function useMaGruppe(gruppeId, { server = gruppenServer, nurLesen = false
     if (r.ok && r.gruppe) { setStand({ id: gruppeId, gruppe: r.gruppe, fehler: null }); if (zitat) zitateLaden(); }
     return r;
   }, [server, roh, nurLesen, gruppeId, zitateLaden]);
-  return { verlassen, senden, ansicht: maGruppeAnsicht(roh, { jetzt, verlassenDa: verlassenVerfuegbar(server) }), fehler: stand.id === gruppeId ? stand.fehler : null, bestaetigen };
+  return { verlassen, senden, wartend: nurLesen ? KEINE : wartend, ansicht: maGruppeAnsicht(roh, { jetzt, verlassenDa: verlassenVerfuegbar(server) }), fehler: stand.id === gruppeId ? stand.fehler : null, bestaetigen };
 }

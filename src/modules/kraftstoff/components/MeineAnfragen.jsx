@@ -540,7 +540,7 @@ export default function MeineAnfragen({ me, toast, nurLesen = false }) {
             </div>
             <div className="kf-item-z">
               {a.kmBerechnet != null && <span>≈ {String(a.kmBerechnet).replace(".", ",")} km{a.hinRueck ? " ⇄" : ""}</span>}
-              {a.kmBerechnet == null && <span>{tt("Berechnung folgt (offline eingereicht)")}</span>}
+              {a.kmBerechnet == null && <span>{tt("Kilometer noch nicht berechnet")}</span>}
               {a.betragVorschlag != null &&
                 <span>{tt("Vorschlag")}: <b>{euro(a.betragVorschlag)}</b></span>}{fahrtenText(fahrtenDerAnfrage(a)) && <span data-testid="kf-fahrten-beantragt">{tt("Beantragt für")}: {fahrtenText(fahrtenDerAnfrage(a))}</span>}
               {a.betragFreigegeben != null &&

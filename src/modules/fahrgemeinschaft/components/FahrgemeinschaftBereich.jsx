@@ -285,7 +285,7 @@ export default function FahrgemeinschaftBereich({ mitarbeiter: alleMitarbeiter =
     /* 05.09.2026, ronde PREMIUM — `fg-bereich` est la POIGNEE du territoire :
        `.uk-karte` et `.uk-akt` vivent aussi chez Lohn, Projekte et Statistik.
        Aucune classe existante ne bouge, aucune sonde ne perd sa prise. */
-    <div data-anker="fahrgemeinschaft" className="kf-lt fg-bereich rf-log rf-log-fg" data-fg-zentrale="ja" data-fg-gruppe={fgGruppe}><FahrgemeinschaftZwillingPanel weeks={weeks} fahrgemeinschaften={fahrgemeinschaften} vorschlaege={vorschlaege} setSeg={setSeg} />{fgModell ? null : <><ModulKopf anker="fg" ueber={tt("Ressort")} titel="Fahrgemeinschaften" satz={fgGeladen ? [`${tagVorschlaege} ${tt(tagVorschlaege === 1 ? "Vorschlag" : "Vorschläge")}`, `${fahrten.length} ${tt(fahrten.length === 1 ? "Fahrt" : "Fahrten")}`, `${offeneProbleme} ${tt(offeneProbleme === 1 ? "offenes Problem" : "offene Probleme")}`].join(" · ") : tt("Wird geladen …")} kennzahl={fgGeladen ? { wert: tagVorschlaege, label: "Vorschläge" } : null} aktionen={[fgGeladen && tagVorschlaege > 0 && seg !== "vorschlaege" ? { text: `${tt("Vorschläge prüfen")} →`, onClick: () => setSeg("vorschlaege"), anker: "fg.kopf-vorschlaege" } : null, offeneProbleme > 0 ? { text: tt("Probleme"), art: "ghost", onClick: () => setSeg("probleme"), anker: "fg.kopf-probleme" } : { text: tt("Fahrten"), art: "ghost", onClick: () => setSeg("fahrten"), anker: "fg.kopf-fahrten" }]} /><ModulBereiche anker="fg" bereiche={FG_BEREICHE} aktiv={fgGruppe} zahlen={{ planen: tagVorschlaege, probleme: offeneProbleme }} {...((() => { try { return schalterAn("ui:bereich_pastille_ziel"); } catch { return false; } })() ? { zahlReiter: fgZahlReiter(tagVorschlaege, offeneProbleme) } : {})} onWahl={(x) => setSeg(x)} reiterLabel={FG_REITER_LABEL} /><ImVorschlag modul="fahrgemeinschaft" /></>}
+    <div data-anker="fahrgemeinschaft" className="kf-lt fg-bereich rf-log rf-log-fg" data-fg-zentrale="ja" data-fg-gruppe={fgGruppe}>{qF.data !== undefined && qV.data !== undefined && <FahrgemeinschaftZwillingPanel weeks={weeks} fahrgemeinschaften={fahrgemeinschaften} vorschlaege={vorschlaege} setSeg={setSeg} />}{fgModell ? null : <><ModulKopf anker="fg" ueber={tt("Ressort")} titel="Fahrgemeinschaften" satz={fgGeladen ? [`${tagVorschlaege} ${tt(tagVorschlaege === 1 ? "Vorschlag" : "Vorschläge")}`, `${fahrten.length} ${tt(fahrten.length === 1 ? "Fahrt" : "Fahrten")}`, `${offeneProbleme} ${tt(offeneProbleme === 1 ? "offenes Problem" : "offene Probleme")}`].join(" · ") : tt("Wird geladen …")} kennzahl={fgGeladen ? { wert: tagVorschlaege, label: "Vorschläge" } : null} aktionen={[fgGeladen && tagVorschlaege > 0 && seg !== "vorschlaege" ? { text: `${tt("Vorschläge prüfen")} →`, onClick: () => setSeg("vorschlaege"), anker: "fg.kopf-vorschlaege" } : null, offeneProbleme > 0 ? { text: tt("Probleme"), art: "ghost", onClick: () => setSeg("probleme"), anker: "fg.kopf-probleme" } : { text: tt("Fahrten"), art: "ghost", onClick: () => setSeg("fahrten"), anker: "fg.kopf-fahrten" }]} /><ModulBereiche anker="fg" bereiche={FG_BEREICHE} aktiv={fgGruppe} zahlen={{ planen: tagVorschlaege, probleme: offeneProbleme }} {...((() => { try { return schalterAn("ui:bereich_pastille_ziel"); } catch { return false; } })() ? { zahlReiter: fgZahlReiter(tagVorschlaege, offeneProbleme) } : {})} onWahl={(x) => setSeg(x)} reiterLabel={FG_REITER_LABEL} /><ImVorschlag modul="fahrgemeinschaft" /></>}
       <div className="seg2 wide no-print" data-reiter="fg">
         <button className={seg === "vorschlaege" ? "on" : ""} data-gruppe="planen" data-anker="fg.reiter-vorschlaege" onClick={() => setSeg("vorschlaege")}><LinienIcon name="ziel" size={16} />{tt("Vorschläge")}</button>
         <button className={seg === "fahrten" ? "on" : ""} data-gruppe="fahrten" data-anker="fg.reiter-fahrten" onClick={() => setSeg("fahrten")}><LinienIcon name="auto" size={16} />{tt("Fahrten")}</button>
@@ -316,7 +316,7 @@ export default function FahrgemeinschaftBereich({ mitarbeiter: alleMitarbeiter =
           zuordnungen={fpk.zuordnungen || []} fahrzeuge={fahrzeuge}
           fahrten={unterwegsFahrten} vorschlaege={vorschlaege}
           fahrgemeinschaften={fahrgemeinschaften} regeln={regeln}
-          baustellenAdr={baustellenAdr} tagEintraege={tagEintraege}
+          baustellenAdr={baustellenAdr} tagEintraege={tagEintraege} probleme={probleme}
           toast={toast} akteur={akteur} drole={drole} schreibRechte={schreibRechte} />}
 
       {seg === "nichtoptimiert" &&
@@ -365,7 +365,7 @@ export default function FahrgemeinschaftBereich({ mitarbeiter: alleMitarbeiter =
                   motif, et la décision revient à celui qui la lit. */}
               {ohneSchicht.get(f.id) &&
                 <div className="warn-gross" style={{ marginBottom: 8 }} role="alert">
-                  🚫 <b>{tt("Schicht findet nicht statt")}</b> —{" "}
+                  🚫 <b>{tt("Passt nicht zum Plan")}</b> —{" "}
                   {ohneSchicht.get(f.id).wirkung === "aufloesen"
                     ? tt("niemand aus dieser Fahrt ist noch für diese Baustelle eingeplant. Fahrt prüfen — automatisch entfernt wird nichts.")
                     : `${ohneSchicht.get(f.id).weg.map((p) => p.name).join(", ")} — `
@@ -439,14 +439,14 @@ export default function FahrgemeinschaftBereich({ mitarbeiter: alleMitarbeiter =
                         toast && toast(tt("Ausgestiegen"));
                       } catch (e) { toast && toast(e.message, "err"); }
                     })}>
-                    ↩ {m.name || m.maId}</button>))}
-                {darfIchSchreiben && <button className="btn-ghost sm" data-anker="fg-fahrt-loeschen" data-id={f.id} onClick={async () => {
+                    ↩ {m.name || m.maId} {tt("aussteigen")}</button>))}
+                {darfIchSchreiben && <button className="btn-ghost sm" data-anker="fg-fahrt-loeschen" data-id={f.id} title={tt("Fahrt löschen")} aria-label={tt("Fahrt löschen")} onClick={async () => {
                   // 24.09.2026 — la boîte NOMME la Fahrt comme sa carte (Baustelle,
                   // conducteur) : `f.fahrer` n'existe pas sur la Fahrt de l'écran,
                   // elle retombait toujours sur l'UUID (mesuré sur le staging).
                   const a = await frage({
                     titel: tt("Fahrt wirklich löschen?"),
-                    text: `${f.datum || ""} · ${f.baustelle || "—"} · ${f.fahrerName || "—"}`, gefahr: true,
+                    text: `${tagDe(f.datum) || f.datum || ""} · ${f.baustelle || "—"} · ${f.fahrerName || "—"}`, gefahr: true,
                     // ============================================================
                     //  04.09.2026, règle (1) de Proprietaire · audit §B — LA
                     //  CORBEILLE ÉTAIT GARDÉE PLUS SÉVÈREMENT QUE LE DÉFINITIF.

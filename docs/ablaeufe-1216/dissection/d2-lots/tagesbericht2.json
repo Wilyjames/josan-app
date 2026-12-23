@@ -397,16 +397,21 @@
    ]
   },
   "src/modules/tagesbericht/components/UebergabeNotiz.jsx": {
-   "lignes": 396,
+   "lignes": 397,
    "tranches": [
     [
      1,
      300,
-     "Übergabe (clé tagesbericht:uebergabe) : GelesenKnopf (quittieren :47, clé uebergabe_quittung), RueckgabeEintrag (Rückgabe-Notiz ≤500, Speichern :84 / Archivieren :90 via rg.schreiben), EigeneNotiz du titulaire (Speichern :160 avec conflit PT409 → EingabeRest, Archivieren :172) ; UebergabeKern lit useUebergabe ; rappel fixe « keinen Grund der Abwesenheit ». Les écritures passent par les hooks de uebergabe.js / uebergabeQuittung.js (lot tagesbericht4) — aucune ligne extraite ici."
+     "Übergabe (clé tagesbericht:uebergabe) : GelesenKnopf (quittieren :47, clé uebergabe_quittung), RueckgabeEintrag (Rückgabe-Notiz ≤500, Speichern :84 / Archivieren :90 via rg.schreiben), EigeneNotiz du titulaire (Speichern :160 avec conflit PT409 → EingabeRest, Archivieren :172) ; UebergabeKern lit useUebergabe ; rappel fixe « keinen Grund der Abwesenheit ». Les écritures passent par les hooks de uebergabe.js / uebergabeQuittung.js (lot tagesbericht4) — aucune ligne extraite ici. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
      301,
-     396,
+     301,
+     "Übergabe (clé tagesbericht:uebergabe) : GelesenKnopf (quittieren :47, clé uebergabe_quittung), RueckgabeEintrag (Rückgabe-Notiz ≤500, Speichern :84 / Archivieren :90 via rg.schreiben), EigeneNotiz du titulaire (Speichern :160 avec conflit PT409 → EingabeRest, Archivieren :172) ; UebergabeKern lit useUebergabe ; rappel fixe « keinen Grund der Abwesenheit ». Les écritures passent par les hooks de uebergabe.js / uebergabeQuittung.js (lot tagesbericht4) — aucune ligne extraite ici. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+    ],
+    [
+     302,
+     397,
      "Listes Leitung (lecture seule, masquée sous clé design → Team › Vertretung), Rückgabe an mich (lecture), Rückgabe schreiben ; UebergabeLeitungAnsicht/UebergabeLeitung/LeitungMitGelesen : lecture seule avec « gelesen am » ; nameVon n'affiche qu'un nom de profil, pas de motif d'absence. Aucune écriture."
     ]
    ]
@@ -3502,11 +3507,11 @@
   {
    "id": "tagesbericht.uebergabeNotizSchreiben",
    "titre_de": "Übergabe-Notiz für eine Funktion schreiben, ändern oder archivieren",
-   "fichier_ligne": "src/modules/tagesbericht/components/UebergabeNotiz.jsx:158",
+   "fichier_ligne": "src/modules/tagesbericht/components/UebergabeNotiz.jsx:159",
    "appels": [],
    "autres_lieux": [
-    "src/modules/tagesbericht/components/UebergabeNotiz.jsx:160",
-    "src/modules/tagesbericht/components/UebergabeNotiz.jsx:172",
+    "src/modules/tagesbericht/components/UebergabeNotiz.jsx:161",
+    "src/modules/tagesbericht/components/UebergabeNotiz.jsx:173",
     "src/modules/tagesbericht/uebergabe.js:89"
    ],
    "schreibt_in_lot": [
@@ -3518,7 +3523,7 @@
      "cible": "tagesbericht_uebergabe_schreiben → tagesbericht_uebergaben (versionnée, PT409)"
     }
    ],
-   "ecran": "Mein Tagesbericht › Übergabe › Meine Übergaben src/modules/tagesbericht/components/UebergabeNotiz.jsx:289",
+   "ecran": "Mein Tagesbericht › Übergabe › Meine Übergaben src/modules/tagesbericht/components/UebergabeNotiz.jsx:290",
    "bouton": "« Speichern » / « Archivieren »",
    "declencheur": "clic",
    "suivants": [
@@ -3558,7 +3563,7 @@
    "stufen": {
     "1": {
      "tut": "la personne écrit la note à la main",
-     "pfad": "src/modules/tagesbericht/components/UebergabeNotiz.jsx:186"
+     "pfad": "src/modules/tagesbericht/components/UebergabeNotiz.jsx:187"
     },
     "ref": "keiner",
     "regler": "aucun"
@@ -3568,10 +3573,10 @@
   {
    "id": "tagesbericht.uebergabeQuittieren",
    "titre_de": "Übergabe als „Gelesen und übernommen“ quittieren",
-   "fichier_ligne": "src/modules/tagesbericht/components/UebergabeNotiz.jsx:46",
+   "fichier_ligne": "src/modules/tagesbericht/components/UebergabeNotiz.jsx:47",
    "appels": [],
    "autres_lieux": [
-    "src/modules/tagesbericht/components/UebergabeNotiz.jsx:47",
+    "src/modules/tagesbericht/components/UebergabeNotiz.jsx:48",
     "src/modules/tagesbericht/uebergabeQuittung.js:83"
    ],
    "schreibt_in_lot": [
@@ -3583,7 +3588,7 @@
      "cible": "tagesbericht_uebergabe_quittieren → tagesbericht_uebergabe_quittungen (par version de note)"
     }
    ],
-   "ecran": "Mein Tagesbericht › Übergabe › Für dich src/modules/tagesbericht/components/UebergabeNotiz.jsx:275",
+   "ecran": "Mein Tagesbericht › Übergabe › Für dich src/modules/tagesbericht/components/UebergabeNotiz.jsx:276",
    "bouton": "« Gelesen und übernommen »",
    "declencheur": "clic",
    "suivants": [
@@ -3595,7 +3600,7 @@
    "signaux": [
     {
      "type": "texte",
-     "ou": "src/modules/tagesbericht/components/UebergabeNotiz.jsx:43",
+     "ou": "src/modules/tagesbericht/components/UebergabeNotiz.jsx:44",
      "quoi": "« Gelesen und übernommen am … » ; le titulaire et la Leitung voient « gelesen » :207/:317",
      "devrait": false
     }
@@ -3623,7 +3628,7 @@
    "stufen": {
     "1": {
      "tut": "le remplaçant quitte à la main",
-     "pfad": "src/modules/tagesbericht/components/UebergabeNotiz.jsx:52"
+     "pfad": "src/modules/tagesbericht/components/UebergabeNotiz.jsx:53"
     },
     "ref": "keiner",
     "regler": "aucun"
@@ -3633,11 +3638,11 @@
   {
    "id": "tagesbericht.rueckgabeSchreiben",
    "titre_de": "Rückgabe-Notiz nach der Vertretung schreiben oder archivieren",
-   "fichier_ligne": "src/modules/tagesbericht/components/UebergabeNotiz.jsx:83",
+   "fichier_ligne": "src/modules/tagesbericht/components/UebergabeNotiz.jsx:84",
    "appels": [],
    "autres_lieux": [
-    "src/modules/tagesbericht/components/UebergabeNotiz.jsx:84",
-    "src/modules/tagesbericht/components/UebergabeNotiz.jsx:90",
+    "src/modules/tagesbericht/components/UebergabeNotiz.jsx:85",
+    "src/modules/tagesbericht/components/UebergabeNotiz.jsx:91",
     "src/modules/tagesbericht/uebergabeQuittung.js:108"
    ],
    "schreibt_in_lot": [
@@ -3649,7 +3654,7 @@
      "cible": "tagesbericht_rueckgabe_schreiben → tagesbericht_rueckgaben (versionnée)"
     }
    ],
-   "ecran": "Mein Tagesbericht › Übergabe › Rückgabe schreiben src/modules/tagesbericht/components/UebergabeNotiz.jsx:337",
+   "ecran": "Mein Tagesbericht › Übergabe › Rückgabe schreiben src/modules/tagesbericht/components/UebergabeNotiz.jsx:338",
    "bouton": "« Speichern » / « Archivieren »",
    "declencheur": "clic",
    "suivants": [],
@@ -3659,7 +3664,7 @@
    "signaux": [
     {
      "type": "liste",
-     "ou": "src/modules/tagesbericht/components/UebergabeNotiz.jsx:326",
+     "ou": "src/modules/tagesbericht/components/UebergabeNotiz.jsx:327",
      "quoi": "le titulaire lit « Rückgabe — zurück in deiner Funktion »",
      "devrait": true
     }
@@ -3686,7 +3691,7 @@
    "stufen": {
     "1": {
      "tut": "le remplaçant écrit à la main",
-     "pfad": "src/modules/tagesbericht/components/UebergabeNotiz.jsx:100"
+     "pfad": "src/modules/tagesbericht/components/UebergabeNotiz.jsx:101"
     },
     "ref": "keiner",
     "regler": "aucun"

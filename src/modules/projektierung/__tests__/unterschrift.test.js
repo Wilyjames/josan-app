@@ -69,7 +69,9 @@ describe("① l'écriture d'une ligne du cadre des signatures", () => {
 
   it("le fil dit qui a écrit quelle ligne — sans l'image de la signature", () => {
     const d0 = dossier0();
-    const d = setze(d0, "pruefer", { name: "Emil Probe", bild: BILD }).dossier;
+    // La ligne du Planprüfer se signe par une deuxième personne : depuis le compte du Planer, elle est refusée.
+    expect(setze(d0, "pruefer", { name: "Emil Probe", bild: BILD }).fehler).toBe("planer_darf_nicht_pruefen");
+    const d = unterschriftSetzen(d0, { rolle: "pruefer", werte: { name: "Emil Probe", bild: BILD }, akteur: { id: "Emil Probe", name: "Emil Probe" }, zeit: ZEIT }).dossier;
     const letzter = d.spur[d.spur.length - 1];
     expect(letzter).toMatchObject({ aktion: "unterschrift_gesetzt", rolle: "pruefer", felder: ["name", "bild"], unterschrieben: true, zeit: ZEIT });
     expect(JSON.stringify(d.spur)).not.toContain("base64");

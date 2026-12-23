@@ -15,9 +15,9 @@ import { schalterLeserSetzen } from "../../../lib/schalterKarte.js";
 import { MA_ANLAGE_1218, maAnlageAn, nameUrteil, einladenSperre, geburtstagSchritt, geburtstagBeimVerlassen,
   ausstehendMerken, ausstehendAbwarten, ficheNachSchreiben, _maAnlageLeeren, NAME_LEER, NAME_PLATZHALTER,
   EINLADEN_OHNE_NAME, EINLADEN_OHNE_MAIL, GEBURTSTAG_UNGUELTIG } from "../maAnlage.js";
-import { MA_ANLAGE_1218_STAMM_TEXT } from "../../../__tests__/t36/_1218-ma-anlage-stamm.js";
+import { MA_ANLAGE_1218_STAMM_TEXT } from "../../../__tests__/t36/_1218-ma-anlage-stamm.js"; import { vorA3 } from "../../../__tests__/t36/_a3-1223-stamm.js";
 
-const SCHIRM = readFileSync(new URL("../StammdatenSchirm.jsx", import.meta.url), "utf8");
+const SCHIRM = vorA3(readFileSync(new URL("../StammdatenSchirm.jsx", import.meta.url), "utf8"));   // 23.12 : les corrections A3-PERSONAL ramenées (liste fermée)
 afterEach(() => { schalterLeserSetzen(null); _maAnlageLeeren(); });
 
 describe("MA-Anlage 1218 · la clé et les règles", () => {

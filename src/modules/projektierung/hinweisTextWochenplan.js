@@ -49,6 +49,7 @@ export const WOCHENPLAN_TEXT = Object.freeze({
   qualifikation_abgelaufen: "Der Nachweis für diese Funktion ist am Tag der Schicht abgelaufen.",
   qualifikation_nicht_hinterlegt: "Für diese Funktion ist kein Nachweis hinterlegt. Nachweis eintragen oder Person ersetzen.",
   qualis_nicht_gelesen: "Die Nachweise sind noch nicht geladen, die Qualifikationen wurden nicht bewertet.",
+  person_doppelt: "Eine Person ist in der Schicht auf mehreren Positionen gesetzt, ein Posten zählt nur einmal je Person.",
   handschalter_durch_sipo: "Ein Sicherungsposten (100 SI) übernimmt den Handschalter.",
   deckung_durch_zweitfunktion_pruefen: "Die Zweitfunktion einer gesetzten Person könnte die Lücke decken, bitte prüfen.",
   bahnerder_nicht_gesetzt: "Die Oberleitung wird ausgeschaltet, in der Schicht ist kein Bahnerder gesetzt.",

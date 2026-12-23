@@ -14,7 +14,7 @@ export const VERBINDUNG_TEXT = Object.freeze({
   schicht_nach_geltung: "Diese Schicht liegt nach dem Außerkrafttreten des Sicherungsplans.",
   schicht_vor_geltung: "Diese Schicht liegt vor dem Inkrafttreten des Sicherungsplans.",
   plan_abgelaufen: "Der Sicherungsplan ist außer Kraft.",
-  mehrere_dossiers: "Zu diesem Sicherungsplan gibt es mehrere Dossiers, angezeigt wird das am weitesten bearbeitete.",
+  mehrere_dossiers: "Zu diesem Sicherungsplan gibt es mehrere Dossiers, angezeigt wird das zuletzt eingelesene.",
   verbindung_nicht_gelesen: "Die Projektierungen konnten gerade nicht gelesen werden.",
   verbindung_nicht_frisch: "Der Stand stammt aus dem Zwischenspeicher dieses Geräts und ist möglicherweise nicht aktuell.",
   // meldungen.js — ce que le calcul des Erinnerungen n'a pas pu décider

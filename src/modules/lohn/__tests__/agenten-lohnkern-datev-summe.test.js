@@ -184,8 +184,8 @@ describe("LOHNKERN · la somme des Lohnarten et le Brutto", () => {
     // (a) L'UNIQUE ÉCRIVAIN, dans la source : le `<select>` des Stammdaten.
     // 06.11.2026 · lot lohn-buero (L-B4, jeton A 20261106T215237Z) : l'écrivain passe par `vertragWechsel` (lib/vertrag.js), qui écrit
     // `vertrag` = la valeur du <select> (un ID du catalogue) et la date du changement (`vertragVerlauf`) — la règle de ce banc tient.
-    const bloc = fenster(SRC_APP, "setMa(m.id,vertragWechsel(m,e.target.value", 400);
-    expect(bloc, "l'écrivain de ma.vertrag est introuvable").toBeTruthy();
+    const bloc = fenster(SRC_APP, "setMa(m.id,vertragWechsel(m,v3,vab.ab)", 400);
+    expect(bloc, "l'écrivain de ma.vertrag est introuvable").toBeTruthy(); expect(SRC_APP).toContain("onChange={async e=>{const v3=e.target.value,alt3=m.vertrag;");   // P7-LOHN 23.12 : v3 = la valeur du <select>
     expect(bloc).toContain("VERTRAGSARTEN.map(v=><option key={v.id} value={v.id}>");
     // (b) L'IMPORTATEUR de Mitarbeiter ne connaît pas le champ.
     // 17.09.2026 — LE MOT ÉTAIT ENTRÉ DANS UN COMMENTAIRE, PAS DANS LE CODE.

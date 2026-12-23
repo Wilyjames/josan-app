@@ -19,9 +19,9 @@ import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import LinienIcon from "../../gemeinsam/LinienIcon.jsx";
 import { LOGO, LOGO_GOLD } from "../../../lib/export/brand.js";
 import {
-  baustellenDesProjekts, dokuInhalt, dokuAnsicht, dokuStand, dokuGabarit, dokuDokument, zonenNorm, zustandWort,
+  baustellenDesProjekts, dokuInhalt, dokuAnsicht, dokuStand, dokuGabarit, dokuDokument, zonenNorm, zoneDazu, zustandWort,
   kwVon, kwVorwoche, kwAusSchluessel, deDatum, deZeit, dokuRechte, LEER_TEXT, MAX_ZONEN, ZONEN_STANDARD,
-} from "../projektDoku1214.js";
+} from "../projektDoku1214.js"; import { betreffAnzeige } from "../kandidatenGruppen.js";
 import { stundenText } from "../../tagesbericht/logic.js";
 import { projektDokuRepository, PROJEKT_DOKU_QK, fehlerFuerSchirm } from "../projektDokuRepository.js";
 import "./projektDoku.css";
@@ -98,7 +98,7 @@ export default function ProjektDokumentation({ projekt, weeks = [], nachtraege =
   const e = entwurf[schluessel] || null;
   const ansicht = dokuAnsicht({ lebend, berechnet, ergaenzung: e ? { anmerkungen: e.anmerkungen, anweisungen: e.anweisungen } : null });
   const I = ansicht.inhalt;
-  const zonen = lebend && ansicht.eingefroren ? lebend.zonen : zonenNorm((e && e.zonen) || (lebend && lebend.zonen) || ZONEN_STANDARD);
+  const zonen = lebend && ansicht.eingefroren ? lebend.zonen : (e && e.zonen) || zonenNorm((lebend && lebend.zonen) || ZONEN_STANDARD); const zoneOhneFunktion = !(lebend && ansicht.eingefroren) && zonen.some((z) => !String(z.funktion || "").trim());   // P1 23.12 : la saisie telle quelle — normalisée ici, vider « Funktion » supprimait la zone pendant la frappe
   const bearbeitbar = rechte.erzeugen && !ansicht.eingefroren && !!I;
   const setE = (patch) => setEntwurf((alt) => ({ ...alt, [schluessel]: { anmerkungen: (I && I.ergaenzung.anmerkungen) || "", anweisungen: (I && I.ergaenzung.anweisungen) || "", zonen, ...(alt[schluessel] || {}), ...patch } }));
 
@@ -195,8 +195,8 @@ export default function ProjektDokumentation({ projekt, weeks = [], nachtraege =
     <section className="sec pd" data-testid="projekt-dokumentation" data-anker="projekte.dokumentation">
       {kopf}
       <div className="sec-b pd-b">
-        {dq.isError && <p className="pd-hinweis pd-warn" role="alert">{tt(fehlerFuerSchirm(dq.error))}</p>}{quellenUngelesen && <p className="pd-hinweis pd-warn" role="status" data-testid="pd-quellen-ungelesen">{tt(quellenUngelesen === "laedt" ? "Hinweise, Leistungsnachweis und Bautagebuch werden gelesen …" : "Hinweise, Leistungsnachweis oder Bautagebuch nicht gelesen — die Dokumentation wird nicht erzeugt.")}</p>}
-        {!I && !dq.isLoading && (
+        {dq.isError && <p className="pd-hinweis pd-warn" role="alert" data-testid="pd-lesefehler">{tt(fehlerFuerSchirm(dq.error))} <button type="button" className="btn-ghost sm" onClick={() => dq.refetch()}>{tt("Erneut versuchen")}</button></p>}{quellenUngelesen && <p className="pd-hinweis pd-warn" role="status" data-testid="pd-quellen-ungelesen">{tt(quellenUngelesen === "laedt" ? "Hinweise, Leistungsnachweis und Bautagebuch werden gelesen …" : "Hinweise, Leistungsnachweis oder Bautagebuch nicht gelesen — die Dokumentation wird nicht erzeugt.")}</p>}
+        {!I && !dq.isLoading && !dq.isError && (
           <div className="pd-leerkarte" data-testid="pd-noch-nichts">
             <LinienIcon name="doc" size={28} />
             <p className="pd-leer-titel">{bst ? bst.titel : ""} · {K ? `${K.label} · ${K.zeitraum}` : ""}</p>
@@ -289,7 +289,7 @@ export default function ProjektDokumentation({ projekt, weeks = [], nachtraege =
                 zeilen={I.leistungsnachweise.map((x) => ({ datum: `${x.tag} ${deDatum(x.datum)}`, schicht: x.schicht, stand: tt(x.stand), gut: x.stand === "hochgeladen" || x.stand === "geprüft" || x.stand === "bestätigt" }))} />
             </Rubrik>
             <Rubrik nr={n()} titel="Nachträge" anzahl={I.nachtraege.length} id="nachtraege">
-              <Liste id="nachtraege" spalten={[{ feld: "nr", label: "Nr.", gewicht: 0.8 }, { feld: "betreff", label: "Betreff", gewicht: 4, haupt: true }, { feld: "status", label: "Status", gewicht: 1.2, marke: true }]} zeilen={I.nachtraege} />
+              <Liste id="nachtraege" spalten={[{ feld: "nr", label: "Nr.", gewicht: 0.8 }, { feld: "betreff", label: "Betreff", gewicht: 4, haupt: true }, { feld: "status", label: "Status", gewicht: 1.2, marke: true }]} zeilen={I.nachtraege.map((x) => ({ ...x, betreff: betreffAnzeige(x.betreff) }))} />
             </Rubrik>
             <Rubrik nr={n()} titel="Abweichungen (Storno, Ausfall)" anzahl={I.abweichungen.length} id="abweichungen">
               <Liste id="abweichungen" spalten={[{ feld: "datum", label: "Datum", gewicht: 1 }, { feld: "name", label: "Name", gewicht: 2, haupt: true }, { feld: "grund", label: "Grund", gewicht: 2, marke: true }]}
@@ -313,7 +313,7 @@ export default function ProjektDokumentation({ projekt, weeks = [], nachtraege =
                       {zonen.length > 1 && <button type="button" className="btn-ghost sm pd-rund" aria-label={tt("Unterschrift entfernen")} onClick={() => setE({ zonen: zonen.filter((_, j) => j !== i) })}><LinienIcon name="kreuz" size={14} /></button>}
                     </div>
                   ))}
-                  {zonen.length < MAX_ZONEN && <button type="button" className="btn-ghost sm pd-plus" data-testid="pd-zone-plus" onClick={() => setE({ zonen: [...zonen, { zone: `k${zonen.length + 1}`, funktion: tt("Baustellenkoordination") }] })}><LinienIcon name="plus" size={14} />{tt("Weitere Unterschrift")}</button>}
+                  {zonen.length < MAX_ZONEN && <button type="button" className="btn-ghost sm pd-plus" data-testid="pd-zone-plus" onClick={() => setE({ zonen: zoneDazu(zonen, tt("Baustellenkoordination")) })}><LinienIcon name="plus" size={14} />{tt("Weitere Unterschrift")}</button>}
                 </div>
               )}
               <div className="pd-zonen">
@@ -370,7 +370,7 @@ export default function ProjektDokumentation({ projekt, weeks = [], nachtraege =
                     setNeu((a) => ({ ...a, [schluessel]: { grund: "" } })); setErzeugt((a) => ({ ...a, [schluessel]: new Date().toISOString() })); setSigniert(null);
                   }}>{tt("Neu erstellen")}</button>
                 )}
-                {bearbeitbar && <button type="button" className="btn-dark pd-gold-knopf" data-testid="pd-speichern" disabled={laeuft} onClick={speichern}>
+                {bearbeitbar && <button type="button" className="btn-dark pd-gold-knopf" data-testid="pd-speichern" disabled={laeuft || zoneOhneFunktion} title={zoneOhneFunktion ? tt("Bitte die Funktion jeder Unterschrift eintragen") : undefined} onClick={speichern}>
                   {imNeu ? tt("Neue Fassung speichern") : lebend ? tt("Erneut speichern") : tt("Speichern")}</button>}
               </div>
             </footer>

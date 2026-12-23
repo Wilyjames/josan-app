@@ -7,7 +7,7 @@
 //  Même chose pour une position (`:first-child`, `:nth-…`) dans un maillon AVANT le dernier, quand l'élément entre à côté d'éléments comptés.
 //  Que faire : nommer ce que la règle vise, sans changer sa priorité — `>:where(.a,.b)` au lieu de `>*`, `>:where(td,th):first-child` ;
 //  ou retirer le `:has()` : `.z:has(>button)>:last-child` = `.z>button:last-child, .z>button~:last-child`.
-//  Banc : src/__tests__/css-seitenweit-1223/. Compte sur un écran : scripts/app-start-1223/stil-zahl.mjs.
+//  Banc : src/__tests__/css-seitenweit-1223/. Compte sur un écran : scripts/app-start-1223/stil-zahl.mjs (une photo d'écran, puis les règles qui coûtent).
 // ============================================================
 const ENDE = /[\s>+~]/;
 /** Coupe au premier niveau (hors parenthèses, crochets, guillemets) : `trenner(c)` dit où. */
@@ -42,7 +42,7 @@ export function seitenweit(sel) {
 }
 /** Tous les sélecteurs d'une source (CSS, ou JS qui porte du CSS) → [{ sel, art }]. Un trou `${…}` compte pour une classe. */
 export function seitenweiteRegeln(text) {
-  let s = text.replace(/\/\*[\s\S]*?\*\//g, ""); for (let v = null; v !== s;) { v = s; s = s.replace(/\$\{[^{}]*\}/g, ".LUECKE"); }
+  let s = text.replace(/\/\*[\s\S]*?\*\//g, ""); s = s.replace(/\$\{\s*[\w.]+\(\s*(["'])((?:(?!\1).)*)\1\s*\)\s*\}/g, (_, q, sel) => schneiden(sel, (x) => x === ",").map((x) => `.LUECKE ${x}`).join(",")); /* un sélecteur passé à une fonction du gabarit */ for (let v = null; v !== s;) { v = s; s = s.replace(/\$\{[^{}]*\}/g, ".LUECKE"); }
   const aus = [];
   for (const m of s.matchAll(/(?<=^|[{};`])([^{};`]*)\{/g)) { const k = m[1].trim(); if (!k || k[0] === "@" || /=>|\/\/|\bfunction\b|\breturn\b/.test(k)) continue;
     for (const sel of schneiden(k, (x) => x === ",")) { const art = seitenweit(sel); if (art) aus.push({ sel: sel.replace(/\s+/g, " "), art }); } }

@@ -24,12 +24,15 @@ vi.mock("react", async (orig) => {
   return { ...R, default: R, useState, useRef, useEffect };
 });
 
-const WELT = { list: [], karte: new Map(), offen: null, sprache: "de-DE" };
+const WELT = { list: [], karte: new Map(), um: new Map(), offen: null, sprache: "de-DE" };
 const LEER = Object.freeze([]);
 const waehlen = () => {}; const gestenFn = () => ({}); const setOffen = () => {};
 vi.mock("../../chat/hooks.js", () => ({ useKonversation: () => ({ list: WELT.list, senden: async () => ({}) }) }));
 // comme le vrai useReaktionen : un objet NEUF à chaque rendu, des gestes stables, `von` lié à la carte DE CE RENDU
 vi.mock("../../chat/useReaktionen.js", () => ({ useReaktionen: () => { const karte = WELT.karte; return { von: (id) => karte.get(id) || LEER, offen: WELT.offen, setOffen, waehlen, gesten: gestenFn, aus: false }; } }));
+// A5 (23.12) : les cartes Umfrage / Termin du fil — comme les vrais crochets, `von` rend la même carte tant que le serveur n'a rien dit
+vi.mock("../../chat/useUmfragen.js", () => ({ useUmfragen: () => ({ von: (id) => WELT.um.get(id) || null, waehlen: () => {}, schliessen: () => {} }) }));
+vi.mock("../../chat/useTermine.js", () => ({ useTermine: () => ({ von: () => null, zusagen: () => {}, absagen: () => {} }) }));
 vi.mock("../../../i18n.js", async (orig) => ({ ...(await orig()), activeLocale: () => WELT.sprache }));
 const { default: TeamFil } = await import("../TeamFil.jsx");
 
@@ -51,7 +54,7 @@ const gehalten = (vor, nach) => vor.map((b, i) => b.type === nach[i].type && b.t
 beforeEach(() => {
   rt.hooks = []; rt.i = 0;
   WELT.list = Array.from({ length: 300 }, (_, i) => ({ id: "m" + i, vonId: i % 3 ? "kai" : "ma-13", vonName: "Kai", text: "Zufahrt *Ost* " + i, ts: "2026-11-09T08:00:00Z" }));
-  WELT.karte = new Map(); WELT.offen = null; WELT.sprache = "de-DE";
+  WELT.karte = new Map(); WELT.um = new Map(); WELT.offen = null; WELT.sprache = "de-DE";
 });
 
 describe("Team MA · fil ouvert : une frappe ne redessine pas les bulles", () => {
@@ -96,5 +99,13 @@ describe("Team MA · fil ouvert : une frappe ne redessine pas les bulles", () =>
     const ich = b[0].type.type(b[0].props);
     expect(ich.props.className).toBe("mx-bm me");
     expect(b[0].key).toBe("m0");
+  });
+  it("⑤ A5 : une voix arrive, seule la bulle de cette Umfrage se redessine", () => {
+    const u = { id: "umf-1", frage: "Wann?", optionen: ["6", "7"], stimmen: [0, 0], meine: [], namen: [[], []], waehler: 0 };
+    WELT.list[5] = { ...WELT.list[5], umfrageId: "umf-1" }; WELT.um = new Map([["umf-1", u]]);
+    const vor = bullen(rendern()); expect(vor[5].props.um).toBe(u);
+    WELT.um = new Map([["umf-1", { ...u, stimmen: [1, 0], waehler: 1 }]]);
+    const g = gehalten(vor, bullen(rendern()));
+    expect(g[5]).toBe(false); expect(g.filter(Boolean).length).toBe(299);
   });
 });

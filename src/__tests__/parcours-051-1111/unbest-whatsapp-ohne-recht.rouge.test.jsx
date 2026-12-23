@@ -35,7 +35,9 @@ const rendre = (drole) => renderToStaticMarkup(createElement(QueryClientProvider
     waState: { [wKey(TAG, NAME)]: true },
   })));
 
-beforeEach(() => { for (const k of Object.keys(MEM)) delete MEM[k]; setDemo(true); setActiveLang("de"); });
+beforeEach(() => { for (const k of Object.keys(MEM)) delete MEM[k]; setDemo(true); setActiveLang("de");
+  // A1 23.12 : réponses LUES et vides — tant qu'elles se lisent, le board ne nomme personne (et le second essai ne prouverait rien).
+  queryClient.setQueryData(["bestaetigung", TAG], { conf: {}, conf2: {} }); queryClient.setQueryData(["unbestaetigt", TAG], { rueck: [], faelle: [], erinnerungen: {} }); });
 
 describe("PARCOURS 051 · Bestätigungen — la relance WhatsApp suit le droit d'écriture", () => {
   it("témoin : l'Einsatzleitung (droit `bestaetigung`) voit le lien de relance", () => {
