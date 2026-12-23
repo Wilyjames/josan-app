@@ -203,7 +203,7 @@ export function eintragKarte(e, ctx) {
             <JosanWahl className="inp" value={grundId} onChange={(ev) => setGrundId(ev.target.value)}>
               {ABLEHNUNG_GRUENDE.map((g) => <option key={g.id} value={g.id}>{tt(g.label)}</option>)}
             </JosanWahl>
-            <textarea className="inp" rows={2} placeholder={tt("Notiz an den Sakra (was genau korrigieren?)")}
+            <textarea className="inp" rows={2} placeholder={tt("Notiz an die Person (was genau korrigieren?)")}
               value={note} onChange={(ev) => setNote(ev.target.value)} />
             <div className="rowbtns">
               <button className="btn-mini red" disabled={entschLaeuft === e.key} aria-busy={entschLaeuft === e.key} onClick={() => ablehnenSenden(e)}>{tt(entschLaeuft === e.key ? "Wird gesendet …" : "Ablehnen & benachrichtigen")}</button>

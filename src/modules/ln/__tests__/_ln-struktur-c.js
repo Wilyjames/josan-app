@@ -113,7 +113,11 @@ export const PAARE_C_BOX = Object.freeze([
  ]
 ]);
 /** La vue d'avant C, à l'octet. */
-export const lmvVorC = (vue) => ohne(vorM13(vorLn1208(vorParcours("src/modules/ln/components/LnManagementView.jsx", vue))), PAARE_C, "vue");   // M13 format LN 04.12, décision M3 : le format de M13 défait d'abord (paires exactes, _ln-format-m13.js)
+/** 23.12.2026 (C2-BAUSTELLE-GANZ) : la phrase nomme qui a envoyé le LN (pas toujours le Sakra) ; les mots d'avant, remis. */
+export const vorPerson1223 = (s) => s.split("Der Haken wird auf der Baustelle gesetzt. Wer den Nachweis geschickt hat, wird benachrichtigt.").join("Der Haken wird auf der Baustelle gesetzt und der Sakra benachrichtigt.")
+  .split("Wer den Nachweis geschickt hat, wird benachrichtigt und kann ihn korrigiert neu hochladen.").join("Der Sakra wird benachrichtigt und kann den Nachweis korrigiert neu hochladen.")
+  .split("Notiz an die Person (was genau korrigieren?)").join("Notiz an den Sakra (was genau korrigieren?)");
+export const lmvVorC = (vue) => ohne(vorM13(vorLn1208(vorParcours("src/modules/ln/components/LnManagementView.jsx", vorPerson1223(vue)))), PAARE_C, "vue");   // M13 format LN 04.12, décision M3 : le format de M13 défait d'abord (paires exactes, _ln-format-m13.js)
 /** BoxKarte d'avant C, à l'octet. */
 /** 23.12.2026 (C2-BAUSTELLE-GANZ) : un LN reçu, pas encore accepté, n'est pas « ohne LN ». */
 export const PAARE_BAUSTELLE_1223 = [

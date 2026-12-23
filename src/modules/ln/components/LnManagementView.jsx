@@ -409,7 +409,7 @@ export default function LnManagementView(props) {
       titel: tt("Nachweis akzeptieren?"),
       text: lnGegenstand(e),
       details: [
-        tt("Der Haken wird auf der Baustelle gesetzt und der Sakra benachrichtigt."),
+        tt("Der Haken wird auf der Baustelle gesetzt. Wer den Nachweis geschickt hat, wird benachrichtigt."),
         tt("Die Entscheidung kann später mit einem Grund zurückgenommen werden."),
       ].join("\n"),
       gefahr: true,
@@ -438,12 +438,12 @@ export default function LnManagementView(props) {
       details: [
         `${tt("Ablehnungsgrund")}: ${tt(grundLabel(grundId))}`,
         schon ? `${tt("Notiz")}: „${schon}“` : "",
-        tt("Der Sakra wird benachrichtigt und kann den Nachweis korrigiert neu hochladen."),
+        tt("Wer den Nachweis geschickt hat, wird benachrichtigt und kann ihn korrigiert neu hochladen."),
       ].filter(Boolean).join("\n"),
       gefahr: true,
       okLabel: tt("Ja, ablehnen"),
       ...(schon ? {} : { eingabe: {
-        label: tt("Notiz an den Sakra (was genau korrigieren?)"), pflicht: true, mehrzeilig: true } }),
+        label: tt("Notiz an die Person (was genau korrigieren?)"), pflicht: true, mehrzeilig: true } }),
     });
     // Sans `eingabe`, `frage` rend un BOOLÉEN ; avec, un `{ok,text}`. Lire la
     // mauvaise forme rendrait un refus muet « accepté » (lib/frage.js l. 43).
