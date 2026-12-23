@@ -1,7 +1,7 @@
 // S5-LAGE : beim Öffnen wird derselbe Schlüssel nur einmal gelesen, und nie etwas Altes gezeigt, sobald etwas geschrieben oder gemeldet wurde.
 import { describe, it, expect, afterEach } from "vitest";
 import { readFileSync, readdirSync } from "node:fs";
-import { BLEIBT, NUR_LESEN, SCHREIBT_ANDERSWO, VORHER, oeffnungsFenster, schluesselFensterAuf, vorherHolen, zerlegen } from "../oeffnungsFenster.js";
+import { BLEIBT, NUR_LESEN, SCHREIBT_ANDERSWO, VORHER, nachfrage, oeffnungsFenster, schluesselFensterAuf, vorherHolen, zerlegen } from "../oeffnungsFenster.js";
 import { FENSTER_MS } from "../../../planspielFassung/direkt/leseFenster.js";
 import { frischEreignis } from "../../../../lib/frische.js";
 
@@ -62,6 +62,16 @@ describe("nie etwas Altes", () => {
   it("im Worker, der nie in den Speicher schreibt, zählt auch die Frage nach der Version nur einmal ; nach einer Sonnette wieder neu", async () => {
     neu(); auf.zu(); const sb = { rest: { fetch: server } }; auf = schluesselFensterAuf(sb, { jetzt: () => uhr, schreibtNie: true }); const q = "select=version&key=eq.state:a";
     const a = await app(sb.rest, q); expect(await app(sb.rest, q)).toEqual(a); expect(rufe.length).toBe(1); frischEreignis(null); await app(sb.rest, q); expect(rufe.length).toBe(2); uhr += FENSTER_MS + 1; await app(sb.rest, q); expect(rufe.length).toBe(3);
+  });
+  it("im Worker : die Nachfrage zu einer gerade gelesenen Zeile geht nicht hinaus und sagt dasselbe wie der Server", async () => {
+    neu(); auf.zu(); const sb = { rest: { fetch: server } }; auf = schluesselFensterAuf(sb, { jetzt: () => uhr, schreibtNie: true }); const r = sb.rest, N = "select=value,version,updated_at&key=eq.state:a&version=neq.";
+    await app(r, S4 + "in.(state:a,state:leer)"); expect(rufe.length).toBe(1);
+    expect(await app(r, N + "1")).toEqual([]); expect(await app(r, N + "900001")).toEqual([{ value: "A1", version: 1, updated_at: 1 }]); expect(await app(r, "select=version,updated_at&key=eq.state:a&value=not.is.null")).toEqual([{ version: 1, updated_at: 1 }]); expect(await app(r, "select=version,updated_at&key=eq.state:leer&value=not.is.null")).toEqual([]); expect(rufe.length).toBe(1);
+    DB.set("state:a", { w: "A2", v: 2 }); frischEreignis("state:a"); await app(r, N + "1"); expect(rufe.length).toBe(2); await app(r, N.replace("state:a", "state:b") + "7"); expect(rufe.length).toBe(3);   // nach der Sonnette, und nie gelesen : hinaus
+  });
+  it("auf der Seite, die schreibt, geht jede Nachfrage hinaus ; ein fremder Filter bleibt unberührt", async () => {
+    const r = neu(); await app(r, S4 + "in.(state:a)"); await app(r, "select=value,version,updated_at&key=eq.state:a&version=neq.1"); expect(rufe.length).toBe(2);
+    const g = (q) => nachfrage(`${B}app_state?${q}`, { headers: H }); expect(g("select=value,version&key=eq.a&version=gt.1")).toBe(null); expect(g("select=value,version&key=eq.a&owner=eq.1")).toBe(null); expect(g("select=value&key=eq.a")).toBe(null); expect(g("select=version&key=in.(a,b)&value=not.is.null")).toBe(null);
   });
   it("die Version vor einer Schreibung wird jedes Mal gefragt", async () => { const r = neu(); await app(r, "select=version&key=eq.state:a"); await app(r, "select=version&key=eq.state:a"); expect(rufe.length).toBe(2); });
   it("abgebrochen : nur dieser Aufrufer verliert seine Antwort", async () => { const r = neu(), c = new AbortController(), a = r.fetch(`${B}app_state?${S4}in.(state:a)`, { headers: H, signal: c.signal }), b = app(r, S4 + "in.(state:a)"); c.abort(); await expect(a).rejects.toBeTruthy(); expect((await b)[0].value).toBe("A1"); });
