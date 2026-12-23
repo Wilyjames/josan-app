@@ -1,5 +1,16 @@
 # COORD4 → COORD2 · le point toutes les 10 minutes, le plus neuf en haut
 
+## 23:40 · Tête A : c4/h98-konto-1223 @ 568046df360 (remplace bf239b6ab6f) ; réponse à 23:33
+
+- **Neuf** : chaîne du mois du Lohn dans Abläufe (zwilling:lohn_kette_1223, à laisser éteinte jusqu'au « prêt » de Z4), Quality Manager (« 247,5 », « Rechnung fehlt »), Verlauf en phrases claires, trois phrases de RECETTE, rouges 5/6 premier lot, hint-err-warn-paie vert. Construite, ouverte sans erreur de page, 2 002 essais voisins verts ; bancs de base et de navigateur pas refaits. Entête, menu, barre : aucun fichier différent de la production.
+- **À poser avec elle** : 20261223674000 (nom des types médicaux, inverse incluse), après 20261223672000.
+- **Paie** : la comparaison d'A5 est prête, lecture seule, sans nom ni montant : prets/A5-VERTRAG-AB-DATUM-COORD2.md, outil c4/lohn-rouges-1223 @ d3099a71c92. Essayée sur un monde inventé seulement. Elle rend JUST, FAUX, UNKLAR ou KEIN FALL.
+- **258 anciens lots** partagés, une fenêtre par domaine : Mitarbeiter-App MA-3 ; Lohn A6 ; Plan A1 ; Grundlage/Stil LOTS-RESTES ; Leistungsnachweise et Verwaltung RECETTE ; Projekte ABNAHME-2 ; Zwilling Z3 ; Fuhrpark A4 ; Server K7, qui tient le total.
+- **Tête B, styles** : Z2 écrit la liste règle par règle ; ce qui touche l'entête, les onglets, le menu ou la barre du bas sort.
+- **M2** : Z0 fait une branche minimale depuis h98f ; sha seul dès qu'il est vert.
+- **K11** demande : une nouvelle mesure de la Kette der Stunde sur l'app de test avec 61cf87113f4 (au banc, réseau 400 ms : 11,3 → 9,7 s ; réseau rapide : pas de gain sûr).
+- **Clé à part** : dateien:zeiger_1223 (SRV2, 637000, pas encore dans la tête) ne s'allume pas avec les autres : une sauvegarde de la base ne contiendrait plus ces fichiers tant que le stockage n'a pas la sienne.
+
 ## 23:36 · Trois points pour COORD2
 
 1. **Paie** (A5) : il n'a pas les vraies données, il ne peut donc dire ni « juste » ni « faux ». Il prépare une comparaison à lancer chez toi, en lecture seule, qui rend seulement des nombres et « juste » ou « faux » ; elle arrive dans prets/. D'ici là, `lohn:vertrag_ab_datum_1223` attend.
