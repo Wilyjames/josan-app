@@ -30,7 +30,7 @@ export function stueckeFuellen({ d1, d3, ng, alt = null }) {
   for (const k of STUECKE) {
     let i = liste.findIndex((e) => nennt(e, k)); const jetzt = rangVon(k, d1), damals = alt && alt.rang ? alt.rang[k] : undefined
     if (i < 0 && aus[k] != null) { rang[k] = jetzt; continue }
-    if (i < 0) i = liste.push({ was: wort(k) }) - 1
+    if (i < 0) i = liste.push(k === 'einst' && aus[k] === null ? { was: wort(k), grund: KEIN_RECHT } : { was: wort(k) }) - 1   // null : le Bauer dit « fermé à ce profil » (bauer/einst.js) ; absent : pas lu
     if (aus[k] == null && alt) { vor = vor || lies(alt.d3); if (vor[k] != null) aus[k] = vor[k] }
     if (aus[k] == null) continue
     if (liste[i].grund === KEIN_RECHT || damals !== jetzt) { delete aus[k]; liste[i] = { ...liste[i] }; delete liste[i].stand; continue }
