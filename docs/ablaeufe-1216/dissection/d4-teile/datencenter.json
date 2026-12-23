@@ -542,7 +542,7 @@
     [
      1,
      105,
-     "Déclencheur pur de la règle pflicht_vor_einsatz : OEFFNET_VOR_EINSATZ (fehlt, abgelaufen, abgelehnt, konflikt), fensterVon (aujourd'hui → horizon Vorschau 30 j), einsaetzeImFenster (vacations planifiées dans la fenêtre) ; aucune I/O."
+     "Déclencheur pur de la règle pflicht_vor_einsatz : OEFFNET_VOR_EINSATZ (fehlt, abgelaufen, abgelehnt, konflikt), fensterVon (aujourd'hui → horizon Vorschau 30 j), einsaetzeImFenster (vacations planifiées dans la fenêtre) ; aucune I/O. · Lignes réancrées le 23.12 (diff depuis 367ea6fcb8e) ; le contenu du changement n'est pas relu ici."
     ],
     [
      106,
@@ -702,12 +702,12 @@
     [
      1,
      43,
-     "auffaelligkeitenAusQuellen : lecture commune + veille pure, index de cible personnes/véhicules seulement, undefined si une source manque ; pur."
+     "auffaelligkeitenAusQuellen : lecture commune + veille pure, index de cible personnes/véhicules seulement, undefined si une source manque ; pur. · Lignes réancrées le 23.12 (diff depuis 367ea6fcb8e) ; le contenu du changement n'est pas relu ici."
     ],
     [
      44,
      67,
-     "veilleAusLesung (veille complète pour l'affichage) ; useDokumentAuffaelligkeiten (crochet du cockpit : trois requêtes, option aktiv) alimente la règle dokument_auffaelligkeit de la file ; aucune écriture."
+     "veilleAusLesung (veille complète pour l'affichage) ; useDokumentAuffaelligkeiten (crochet du cockpit : trois requêtes, option aktiv) alimente la règle dokument_auffaelligkeit de la file ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis 367ea6fcb8e) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

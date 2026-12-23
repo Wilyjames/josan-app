@@ -32,12 +32,12 @@
    ]
   },
   "src/modules/koordination/gfAbteilungSteuerung.js": {
-   "lignes": 122,
+   "lignes": 125,
    "tranches": [
     [
      1,
-     122,
-     "Steuerungsleiste GF par Abteilung (T45.5) : interrupteur gf:abteilung_steuerung_1119 (gfAbteilungSteuerungAn), droit sonder.gf_abteilung_steuerung via rechtOderStandard (standard chefin) dans darfGfSteuerung l. 40, tables GF_STEUERUNG_GRUPPEN (groupe NAVG → rolle), GF_STEUERUNG_OHNE (Disposition/Kommunikation exclus), GF_STEUERUNG_TITEL ; gruppeVon(), gfSteuerungZiel() (droit puis interrupteur) et gfAbteilungWerkzeuge() qui compte Aufgaben offen/überfällig/blockiert, Ziele offen/gemeldet, Berichte neu (null si non lu) et liste les gestes de navigation (todosall, ziele, berichte, entscheidungen). Lecture seule, aucune écriture, aucune cloche. Incohérence : ici le profil GF est un DROIT, alors que gfKontrolle.gfNav/gfMenuGruppe testent le nom de rôle « chefin » en dur ; et le groupe LOHN mappe vers la tuile lohn (paie) pour la GF."
+     125,
+     "Steuerungsleiste GF par Abteilung (T45.5) : interrupteur gf:abteilung_steuerung_1119 (gfAbteilungSteuerungAn), droit sonder.gf_abteilung_steuerung via rechtOderStandard (standard chefin) dans darfGfSteuerung l. 40, tables GF_STEUERUNG_GRUPPEN (groupe NAVG → rolle), GF_STEUERUNG_OHNE (Disposition/Kommunikation exclus), GF_STEUERUNG_TITEL ; gruppeVon(), gfSteuerungZiel() (droit puis interrupteur) et gfAbteilungWerkzeuge() qui compte Aufgaben offen/überfällig/blockiert, Ziele offen/gemeldet, Berichte neu (null si non lu) et liste les gestes de navigation (todosall, ziele, berichte, entscheidungen). Lecture seule, aucune écriture, aucune cloche. Incohérence : ici le profil GF est un DROIT, alors que gfKontrolle.gfNav/gfMenuGruppe testent le nom de rôle « chefin » en dur ; et le groupe LOHN mappe vers la tuile lohn (paie) pour la GF. · Lignes réancrées le 23.12 (diff depuis 2c78c528fce9d7066dca2a9df33b5d4d6be46844) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

@@ -7,6 +7,6 @@ export const teil = {
   async rechne(K) {
     const F = Array.isArray(K.FAELLE) ? K.FAELLE : K.FAELLE && K.FAELLE.faelle
     if (!Array.isArray(F)) throw new Error('FAELLE: keine Liste')
-    return { Z_profil: { liste: ersteFaelle(F, K.heute), ich: ichVon(K.profil) } }
+    return { Z_profil: { liste: ersteFaelle(F, K.heute), ich: ichVon(K.wer ?? K.profil) } }
   },
 }

@@ -5,6 +5,7 @@
 //  · leitstandLesen sans le préavis (zwilling_vorwarnung_melden) : `vorwarnungMelden: null`, comme le fait déjà Josan (assistent/wissen) ;
 //  · « Mein Zwilling » par sa lecture pure (zwilling_mein_zwilling_profil_lesen), sans le miroir d'avant (…_spiegeln) : la file telle que l'app l'a laissée.
 import { LEITUNG } from '../rechte.js'
+import { liestAlles } from '../lesesicht.js'
 import { trifft } from '../lauf.js'
 import { direktAn } from '../schalterDirekt.js'
 import { torLaden, kurzSpur } from './woche.js'
@@ -87,7 +88,7 @@ export const teil = {
     if (!durch && !QSTAND.some((x) => x.quelle === 'leitstand')) QSTAND.push({ quelle: 'durchfuehrung', name: 'Durchführung', zustand: 'nicht_gelesen', grund: 'fehler', gelesenAm: null })
     if (tor.e) QSTAND.push({ quelle: 'bestaetigung', name: 'Bestätigungen der Schichten', zustand: 'nicht_gelesen', grund: 'fehler', gelesenAm: null })
     // la somme de la paie déposée par Baustelle est à la direction seule (AFFECTATION-1223, COORD2) : aux autres profils, les lecteurs des maisons ne la demandent pas
-    if (!LEITUNG.includes(K.profil) && IQ && typeof IQ === 'object') IQ.ohneLohnSumme = true
+    if (!LEITUNG.includes(K.wer ?? K.profil) && IQ && typeof IQ === 'object') { IQ.ohneLohnSumme = true; if (liestAlles(K.wer ?? K.profil)) IQ.allesLesen = true }   // « alles lesen » : Kosten und Erlös je Projekt ; ohne die Lohnsumme steht dort « Kosten unvollständig »
     return { Q, ST, I, IQ, QSTAND }
   },
 }

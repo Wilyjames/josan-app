@@ -26,17 +26,17 @@
     [
      1,
      91,
-     "Kopf, Importe (modulBandAn, wasWaereUeberallAn, simAbsichtSetzen, ablaufSimSetzen, useBandHandeln, BandPremium), tagKurz-Format, CSS der Band, KETTE_WORT. Keine Schreibgeste außer den importierten Sim-Absicht-Setzern. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
+     "Kopf, Importe (modulBandAn, wasWaereUeberallAn, simAbsichtSetzen, ablaufSimSetzen, useBandHandeln, BandPremium), tagKurz-Format, CSS der Band, KETTE_WORT. Keine Schreibgeste außer den importierten Sim-Absicht-Setzern. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen · Lignes réancrées le 23.12 (diff depuis 2c78c528fce9d7066dca2a9df33b5d4d6be46844) ; le contenu du changement n'est pas relu ici."
     ],
     [
      92,
      136,
-     "Warum-Kette (warumKette), BandGehandelt zeigt 'Vom Zwilling erledigt' mit Rückgängig (h.rueckgaengig aus useBandHandeln — eigentliche Selbsthandlung lebt in verhalten/bandHandeln.js, nicht hier). ZwillingModulBand: bandStand berechnen, zwillingMelden legt Stand ab (KV im Speicher), useBandHandeln nur wenn bandAn und nicht Premium. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
+     "Warum-Kette (warumKette), BandGehandelt zeigt 'Vom Zwilling erledigt' mit Rückgängig (h.rueckgaengig aus useBandHandeln — eigentliche Selbsthandlung lebt in verhalten/bandHandeln.js, nicht hier). ZwillingModulBand: bandStand berechnen, zwillingMelden legt Stand ab (KV im Speicher), useBandHandeln nur wenn bandAn und nicht Premium. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen · Lignes réancrées le 23.12 (diff depuis 2c78c528fce9d7066dca2a9df33b5d4d6be46844) ; le contenu du changement n'est pas relu ici."
     ],
     [
      137,
      202,
-     "Render: WasWaere-Knopf/Panel, Premium-Band-Weiche, Satz 'Punkte warten hier', beste Aktion öffnet Anker, Simulator-Knopf setzt simAbsicht/ablaufSim (lokaler Zustand) und navigiert; Liste der Fälle mit Warum/BandReste/VerbundenKnopf, AbwesenheitErsatz bei Regel ausfall. Lohn-Schutz blendet Anzahl/Baustelle aus. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
+     "Render: WasWaere-Knopf/Panel, Premium-Band-Weiche, Satz 'Punkte warten hier', beste Aktion öffnet Anker, Simulator-Knopf setzt simAbsicht/ablaufSim (lokaler Zustand) und navigiert; Liste der Fälle mit Warum/BandReste/VerbundenKnopf, AbwesenheitErsatz bei Regel ausfall. Lohn-Schutz blendet Anzahl/Baustelle aus. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen · Lignes réancrées le 23.12 (diff depuis 2c78c528fce9d7066dca2a9df33b5d4d6be46844) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -46,7 +46,7 @@
     [
      1,
      51,
-     "Josan-Knopf-Abschnitt: liest den von der Band abgelegten Stand (useZwillingStand), zeigt Anzahl, Stunden, beste Aktion (Navigation onGehZu) und zwei Warum-Glieder; ohne Band unter raccord7 StimmeGesamt, unter Premium StimmePremium. Reine Anzeige, schreibt nichts, keine Stufe."
+     "Josan-Knopf-Abschnitt: liest den von der Band abgelegten Stand (useZwillingStand), zeigt Anzahl, Stunden, beste Aktion (Navigation onGehZu) und zwei Warum-Glieder; ohne Band unter raccord7 StimmeGesamt, unter Premium StimmePremium. Reine Anzeige, schreibt nichts, keine Stufe. · Lignes réancrées le 23.12 (diff depuis 2c78c528fce9d7066dca2a9df33b5d4d6be46844) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -61,7 +61,7 @@
     [
      75,
      104,
-     "nachEffekt sortiert Fakten nach Stunden, Rang, id; warumKette baut Kette Fakt/Ursache/Auslöser/Katalog/erstes Ereignis (Autor+Zeit ausgeblendet bei schutz lohn); fadenObjekt nur Schicht/Baustelle; simulatorFuer; bandStand filtert Entscheidungen auf ziel===view und setzt 'geplant' wenn satzStand != 'fait'. Reine Funktionen, kein Schreiben, keine Autonomiestufe. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "nachEffekt sortiert Fakten nach Stunden, Rang, id; warumKette baut Kette Fakt/Ursache/Auslöser/Katalog/erstes Ereignis (Autor+Zeit ausgeblendet bei schutz lohn); fadenObjekt nur Schicht/Baustelle; simulatorFuer; bandStand filtert Entscheidungen auf ziel===view und setzt 'geplant' wenn satzStand != 'fait'. Reine Funktionen, kein Schreiben, keine Autonomiestufe. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2c78c528fce9d7066dca2a9df33b5d4d6be46844) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -241,7 +241,7 @@
     [
      134,
      210,
-     "ReglerKarte öffnet Portal; ReglerPanel lädt über P.lesen (RPC via reglerPorten), Übungswelt entzieht Rechte (uebungsPorten/ohneRechte); Tabs abhängig von leitstandAn, fristenWirkenAn, q6An, schwellenAn, vuesAn, selbstAn (zwilling:autopilot_1214: SelbstWahl), eineSeiteAn, erweitertAn. Verteilt nur auf Unter-Komponenten. · Nachgelesen 18.12 (Diff seit 68ca6ae63c): V2-Schirme (V2Krise, V2Selbst, V2Vergleich, je Schlüssel); nach autonomieSetzen (bestehend) autopilotNachReglung (Neulesen); SchutzRegler/KettenRegler (VERNETZUNG V3/V4) nur bei Schlüssel AN; Marke zeileWirksamText. Kein neuer Schreibweg hier."
+     "ReglerKarte öffnet Portal; ReglerPanel lädt über P.lesen (RPC via reglerPorten), Übungswelt entzieht Rechte (uebungsPorten/ohneRechte); Tabs abhängig von leitstandAn, fristenWirkenAn, q6An, schwellenAn, vuesAn, selbstAn (zwilling:autopilot_1214: SelbstWahl), eineSeiteAn, erweitertAn. Verteilt nur auf Unter-Komponenten. · Nachgelesen 18.12 (Diff seit 68ca6ae63c): V2-Schirme (V2Krise, V2Selbst, V2Vergleich, je Schlüssel); nach autonomieSetzen (bestehend) autopilotNachReglung (Neulesen); SchutzRegler/KettenRegler (VERNETZUNG V3/V4) nur bei Schlüssel AN; Marke zeileWirksamText. Kein neuer Schreibweg hier. · Lignes réancrées le 23.12 (diff depuis 367ea6fcb8e) ; le contenu du changement n'est pas relu ici."
     ],
     [
      211,

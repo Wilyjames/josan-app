@@ -209,11 +209,12 @@ export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, p
   const ruhig = [];
   if (P.team) for (const [id, a] of artikel) {
     const s = stand.get(id), mindest = menge(a.mindest), bestand = menge(a.bestand), nm = nameVon(id);
-    const knapp = bestand != null && mindest != null && bestand < mindest;
+    const frei = s ? s.imLager : bestand;   // la règle de l'app (material/logic.js, unterMindest) : le disponible, pas tout ce que la maison possède
+    const knapp = frei != null && mindest != null && frei < mindest;
     if (knapp) objekte.push(objekt({
-      id: `artikel:${id}`, art: "material", name: nm, stufe: "beschaffen", zustand: "offen", grund: `Bestand ${viel(bestand, id)}, mindestens ${zahlDe(mindest)} sollen es sein.`, verantwortlich: "Material",
+      id: `artikel:${id}`, art: "material", name: nm, stufe: "beschaffen", zustand: "offen", grund: `Verfügbar: ${viel(frei, id)}. Mindestens ${zahlDe(mindest)} sollen es sein.`, verantwortlich: "Material",
       links: nachTag.filter((e) => e.artikel === id).map((e) => `bedarf:${e.k}`), bedingungen: [bed("mindest", "Unter dem Mindestbestand", false), s && bed("frei", s.imLager > 0 ? `${viel(s.imLager, id)} frei im Lager` : "Nichts frei im Lager", s.imLager > 0)],
-      geplant: `Mindestens ${viel(mindest, id)}.`, getan: s ? `${zahlDe(s.imLager)} im Lager, ${zahlDe(s.draussen)} ausgegeben${s.defekt ? `, ${zahlDe(s.defekt)} defekt` : ""}.` : null, beweise: "Der Bestand im Lager.", fehlt: `${viel(rund(mindest - bestand), id)}.`, gesten: geste(G.bestand),
+      geplant: `Mindestens ${viel(mindest, id)}.`, getan: s ? `${zahlDe(s.imLager)} im Lager, ${zahlDe(s.draussen)} ausgegeben${s.defekt ? `, ${zahlDe(s.defekt)} defekt` : ""}.` : null, beweise: "Der Bestand im Lager.", fehlt: `${viel(rund(mindest - frei), id)}.`, gesten: geste(G.bestand),
     }));
     if (s && s.defekt > 0) objekte.push(objekt({
       id: `defekt:${id}`, art: "material", name: `${nm} · defekt`, stufe: "ausfall", zustand: "offen", grund: `${viel(s.defekt, id)} defekt, nicht ausgebbar.`, verantwortlich: "Material", links: [`artikel:${id}`],

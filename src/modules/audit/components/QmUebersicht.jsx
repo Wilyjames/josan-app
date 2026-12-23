@@ -59,7 +59,7 @@ const ZEICHEN = { blitz: "⚡", kette: "⛓", info: "ℹ" }; /* un fait du serve
     <li className={`qmu-f qmu-${e.schwere || "info"}`} data-anker="qm.fakt"
       data-regel={e.regel} data-entscheidung={e.id} data-such-key={qmSchluessel(e)}>
       <span className="qmu-f-ic" aria-hidden="true">{ZEICHEN[e.ic] || e.ic}</span>
-      <span className="qmu-f-t">{tt(e.text)}</span>
+      <span className="qmu-f-t">{tt(e.text)}{(e.zusammen || []).map((x) => <span key={x.id} data-anker="qm.fakt.zusammen">{" · "}{tt(x.text)}</span>)}</span>
       {e.anzahl != null && e.anzahl > 1
         ? <span className="qmu-z" data-anker="qm.fakt.anzahl">{e.anzahl}</span>
         : null}
@@ -187,9 +187,9 @@ function NachfassTankanfragen({ profil, anfragen = null }) {
                 data-anfrage={a.id}>
                 {/* LES NOMS VOYAGENT HORS DU TEXTE : un salarie ne se traduit pas. */}
                 <span className="qmu-f-n">{a.maName || a.name || a.maId}</span>
-                <span>{tt("wartet seit (Arbeitsstunden)")}</span>
+                <span>{tt("wartet seit")}</span>
                 <span className="qmu-z" data-anker="qm.nachfassen.alter">
-                  {lage.werkstunden == null ? "—" : Math.round(lage.werkstunden)}</span>
+                  {lage.werkstunden == null ? "—" : Math.round(lage.werkstunden)}</span><span>{tt("Arbeitsstunden")}</span>
                 {lage.ueberfaellig
                   ? <span className="qmu-z qmu-z-stumm" data-anker="qm.nachfassen.ueberfaellig">
                     {tt("Überfällig")}</span>
@@ -293,9 +293,9 @@ function NachfassUrlaub({ profil, antraege = null }) {
                 data-anfrage={a.id}>
                 <span className="qmu-f-n">{a.name || a.maName || a.maId}</span>
                 {a.von ? <span className="qmu-f-n">{anzeigeTag(a.von)}{a.bis && a.bis !== a.von ? ` → ${anzeigeTag(a.bis)}` : ""}</span> : null}
-                <span>{tt(antragZeit(a) == null ? "Antragsdatum für dein Profil nicht sichtbar" : "wartet seit (Arbeitsstunden)")}</span>
+                <span>{tt(antragZeit(a) == null ? "Antragsdatum für dein Profil nicht sichtbar" : "wartet seit")}</span>
                 {antragZeit(a) == null ? null : <span className="qmu-z" data-anker="qm.nachfassen-urlaub.alter">
-                  {lage.werkstunden == null ? "—" : Math.round(lage.werkstunden)}</span>}
+                  {lage.werkstunden == null ? "—" : Math.round(lage.werkstunden)}</span>}{antragZeit(a) == null ? null : <span>{tt("Arbeitsstunden")}</span>}
                 {lage.ueberfaellig
                   ? <span className="qmu-z qmu-z-stumm" data-anker="qm.nachfassen-urlaub.ueberfaellig">
                     {tt("Überfällig")}</span>

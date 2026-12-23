@@ -1441,7 +1441,7 @@ const _dokumentationRepositoryRoh = {
       data: datei.data,
     });
 
-    const meldung = await notificationsRepository.sende({
+    let meldungFehler = null; const meldung = await notificationsRepository.sende({
       ...(glockeId ? { id: glockeId } : {}),
       an: ziel.an, typ: "dokumentation", prioritaet: "info",
       titel,
@@ -1452,7 +1452,7 @@ const _dokumentationRepositoryRoh = {
       dateien: [dateiId],
       dateiName: datei.name || null,
       ziel: { view: "datencenter" },
-    });
+    }).catch((e) => { console.warn("[dokumentation] Glocke beim Senden", e); meldungFehler = clean(e && e.message) || "unbekannt"; return null; });   // A5 (23.12.2026) : la pièce est déposée ; la cloche tombée se DIT, elle ne perd pas l'envoi
 
     await spure({
       aktion: "dokumentation_gesendet",
@@ -1463,11 +1463,11 @@ const _dokumentationRepositoryRoh = {
       details: {
         abteilung: abteilung.label, zeitraum: sp.label,
         an: ziel.label, empfaenger: ziel.an,
-        datei: datei.name || null, meldung: (meldung && meldung.id) || null,
+        datei: datei.name || null, meldung: (meldung && meldung.id) || null, ...(meldungFehler ? { meldungFehler } : {}),
       },
     });
     return { dateiId, an: ziel, meldung, titel, archiv: archivEintrag,
-      ...(archivFehler ? { archivFehler } : {}) };   // S118-1
+      ...(archivFehler ? { archivFehler } : {}), ...(meldungFehler ? { meldungFehler } : {}) };   // S118-1
   },
 
   // ------------------------------------------------------------

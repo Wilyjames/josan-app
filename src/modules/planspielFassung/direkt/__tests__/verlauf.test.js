@@ -2,9 +2,12 @@ import { describe, it, expect, vi, beforeEach } from 'vitest'
 const T = vi.hoisted(() => ({ liste: [], ab: false, aus: false, arg: null }))
 vi.mock('../../../../lib/verlaufTabelle.js', () => ({ tabelleLesen: async (a) => { T.arg = a; return { eintraege: [...T.liste].reverse(), abgeschnitten: T.ab } } }))
 vi.mock('../../../../lib/verlaufGanzAus.js', () => ({ verlaufGanzAus: () => T.aus }))
-import { teil, verlaufForm, montagAusTag } from '../teile/verlauf.js'
+import { teil as roh } from '../teile/verlaufRoh.js'
+import { teil as form, verlaufForm, montagAusTag } from '../teile/verlauf.js'
 import { aktionWort, berlinZeit } from '../../../planspiel1215/lesen/fil.js'
 import { kontextNeu, kwVon } from '../kontext.js'
+/** Beide Teile hintereinander, wie im Durchgang. */
+const teil = { rechne: async (K) => { K.werte.set('VERLAUFROH', (await roh.rechne(K)).VERLAUFROH); return form.rechne(K) } }
 const WOCHE = '21.12-27.12.26', welt = { wochen: [{ tag: WOCHE, blocks: [{ titles: ['', 'Musterstadt Gbf'] }, { titles: { name: 'Testdorf' } }] }], mitarbeiter: [{ id: 'erika-beispiel', name: 'Erika Beispiel' }], montag: '2026-12-21' }, mod = { aktionWort, berlinZeit, kwVon }
 const E = (domaene, aktion, x = {}) => ({ ts: '2026-12-22T09:00:00.000Z', domaene, aktion, rolle: 'einsatzleiter', akteur: 'Max Muster', ref: null, details: {}, ...x }), eins = (...a) => verlaufForm([E(...a)], welt, mod).ereignisse[0]
 beforeEach(() => { Object.assign(T, { liste: [], ab: false, aus: false }) })

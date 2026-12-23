@@ -10,6 +10,7 @@ import { schalterAn } from "../../data/backendFlag.js";
 import { ungeleseneDateien } from "./management.js";
 import { lnRecAkzeptiert } from "./logic.js";
 import { lnRecZaehltNicht } from "./digitalOhneDokument.js";
+import { lnEinreichungen } from "./lnTafelStand.js";
 
 export const BOX_DATEI_SCHALTER = "ln:box_datei_zuerst_1223";
 export function boxDateiZuerstAn() { try { return schalterAn(BOX_DATEI_SCHALTER) === true; } catch { return false; } }
@@ -23,4 +24,12 @@ export function boxDateien(box, lnState, gelesen = null) {
     for (const d of ungeleseneDateien({ rec, fileId: rec.fileId, fname: rec.fname }, gelesen)) if (!da.has(d.fileId)) da.set(d.fileId, { fileId: d.fileId, fname: d.fname || "" });
   }
   return [...da.values()];
+}
+
+/** Les LN refusés d'une carte où plus rien n'attend : { abgelehnt, alle } ; null = la question ne se pose pas. L'état est celui que la carte affiche
+ *  (`boxStatus` : « abgelehnt » = refusé, et aucune remise plus neuve n'attend). Accepter la carte accepterait le jour refusé sans nouveau LN. */
+export function boxAbgelehnt(box, lnState) {
+  if (!box || box.lnStatus !== "abgelehnt") return null;
+  const l = lnEinreichungen(box, lnState), n = l.filter((e) => e.st === "abgelehnt").length;
+  return n ? { abgelehnt: n, alle: n === l.length } : null;
 }

@@ -15,4 +15,4 @@
    ============================================================ */
 label.kp-a-kopf.erf-wahl:has(> input[type]){display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:var(--sp-2,8px);min-height:44px;margin:0;width:100%;box-sizing:border-box;cursor:pointer}
 label.kp-a-kopf.erf-wahl:has(> input[type]) > input{margin:0}
-label.kp-a-kopf.erf-wahl:has(> input[type]) > span{min-width:0;overflow-wrap:anywhere}
+label.kp-a-kopf.erf-wahl > input[type] ~ span{min-width:0;overflow-wrap:anywhere}
