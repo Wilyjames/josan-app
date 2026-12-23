@@ -116,7 +116,7 @@ const JE = {
     const haelt = (A) => (+A.ohneSatz > 0 ? "ohne Stundensatz" : D.sperren && D.sperren.has(lohnZeileFreigabeId(D.sd, A.name, A)) ? "Dokumente fehlen" : alle || hat.has(A.maId) || hat.has(txt(A.name).toLowerCase()) ? "noch etwas offen" : "");
     const zu = ohne.filter((A) => haelt(A) === "Dokumente fehlen").length, bereit = D.planFrueher || vorher.some((v) => v.offen == null) ? [] : ohne.filter((A) => !haelt(A));
     return { offen: ohne.length, bereit: bereit.length, bereite: bereit.map((A) => ({ mitarbeiterId: lohnZeileFreigabeId(D.sd, A.name, A), name: A.name, auszahlung: A.auszahlung ?? null, brutto: A.brutto ?? null })), zahl: z.length, leer: !z.length, grund: ohne.length ? [`${ohne.length} von ${mz(z.length, "Person ist", "Personen sind")} nicht freigegeben`, ...(bereit.length ? [`${mz(bereit.length, "Person kann", "Personen können")} jetzt freigegeben werden`] : []), ...(zu ? [`${mz(zu, "Person ist", "Personen sind")} gesperrt, weil Dokumente fehlen`] : []), ...(D.planFrueher ? [`Nicht gelesen: ${D.planFrueher}. Arbeitszeitkonto und Ausgleich können deshalb falsch sein`] : [])] : [],
-      personen: ohne.map((A) => person(D, { maId: A.maId || null, name: A.name, text: haelt(A) || "bereit", betrag: A.auszahlung })), geste: LOHN("monat", "Lohn freigeben", "lohn-freigeben") };
+      personen: ohne.map((A) => person(D, { maId: A.maId || null, name: A.name, text: haelt(A) || (D.planFrueher ? "eine frühere Woche fehlt" : "bereit"), betrag: A.auszahlung })), geste: LOHN("monat", "Lohn freigeben", "lohn-freigeben") };
   },
   abschluss(D, { monat }) {
     if (!D.abschluss) return { offen: null };

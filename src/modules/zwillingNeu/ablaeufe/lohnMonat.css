@@ -9,3 +9,4 @@
 .abn-lohn-wer li{display:flex;justify-content:space-between;gap:.75rem;font-size:var(--fs-md);overflow-wrap:anywhere}
 .abn-lohn-wer small{display:block;color:var(--zn-leise);font-size:var(--fs-sm)}
 .abn-lohn-wer b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.abn-lohn-ja{align-self:stretch;display:flex;flex-direction:column;gap:.375rem;padding:.75rem;border:1px solid var(--zn-goldstrich);border-radius:.75rem;overflow-wrap:anywhere}

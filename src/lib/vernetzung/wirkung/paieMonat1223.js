@@ -80,8 +80,12 @@ const vorJa = (was) => async (e) => {
   if (vorher !== jetzt) { gezeigt.set(schluesselVon(was, e), jetzt); return { ja: false, grund: "veraltet", text: `${LOHN_TEXT.neu} ${jetzt}` }; }
   return { ja: true };
 };
+let fehlerText = "";
+/** Was die Tür des Lohns zuletzt gesagt hat, als sie ablehnte (ein Mal zu lesen) ; ausfuehren.js behält nur « fehler ». */
+export const lohnFehlerNehmen = () => { const t = fehlerText; fehlerText = ""; return t; };
+const mitGrund = (f) => async (...a) => { fehlerText = ""; try { return await f(...a); } catch (e) { fehlerText = String((e && e.message) || "").slice(0, 300); console.warn("[lohn-auftrag]", fehlerText); throw e; } };
 /** Was jeder dieser Schritte zusätzlich bekommt. */
-export const mitMonat = (was, geste) => ({ ...geste, worauf: zeigen(was), vorJa: vorJa(was) });
+export const mitMonat = (was, geste) => ({ ...geste, ausfuehren: mitGrund(geste.ausfuehren), worauf: zeigen(was), vorJa: vorJa(was) });
 
 /** Alle, die jetzt bereit sind, in einem Zug : dieselbe Tür wie der Knopf « Alle prüfbaren freigeben », mit denselben Sperren. */
 export async function sammelFreigeben(e, ctx, akteur) {

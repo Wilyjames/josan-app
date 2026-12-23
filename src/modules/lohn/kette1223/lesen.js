@@ -15,8 +15,8 @@ export { darfLohnKette };
 /** Une valeur, ou null si une de ses clés n'a pas pu être lue. */
 const sicher = (keys, wert) => (leseFehlerFuer(keys) ? null : wert);
 const atem = () => new Promise((r) => setTimeout(r, 0));   // entre deux calculs : l'écran reste vivant
-const PLAN = ["plan:index", "plan:week:*"];
-const RECHNEN = ["app:stammdaten", "state:lohnsaetze", "state:lohnkonfig", "state:ist", "state:antraege", "state:conf", "state:conf2", "state:anwesen", "state:durchfuehrung", "state:zeitbefunde", "state:azkeinstellungen", "state:nachweis", "state:azkkorrektur", "state:monatsabschluss", "state:lohnsonderfall", "state:verwaltung", ...PLAN];
+// les semaines du plan : planUngelesen.js (une semaine, nommée), jamais l'échec d'une de ses copies
+const RECHNEN = ["app:stammdaten", "state:lohnsaetze", "state:lohnkonfig", "state:ist", "state:antraege", "state:conf", "state:conf2", "state:anwesen", "state:durchfuehrung", "state:zeitbefunde", "state:azkeinstellungen", "state:nachweis", "state:azkkorrektur", "state:monatsabschluss", "state:lohnsonderfall", "state:verwaltung", "plan:index"];
 
 /** Les semaines et les Stammdaten avec les Sätze — ou celles que l'app tient déjà (`welt`). */
 async function planUndStamm(welt) {
