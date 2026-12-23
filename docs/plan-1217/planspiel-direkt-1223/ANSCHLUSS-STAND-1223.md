@@ -1,53 +1,113 @@
-# Le Planspiel lit-il toute l'app ? Compte refait le 23.12.2026, après les lots d'ANSCHLUSS-PLAN et d'ANSCHLUSS-MITTEL
+# Le Planspiel lit-il toute l'app ? Les 76 écrans, 23.12.2026
 
-Compte d'avant : `ANSCHLUSS-1223.md` (76 écrans, mesurés en production). Compte d'après : lots 1 à 5 des deux fenêtres, mesurés dans un monde **inventé**, pas encore en production (rien n'est posé).
+**Non, pas tout, mais plus aucun écran n'est ignoré.** Sur les 58 écrans où il y a quelque chose à lire, 55 arrivent en entier, 3 en partie, 0 pas du tout.
 
 | | Avant | Après |
 |---|---|---|
-| Bien lus | 18 | **55** |
-| En partie | 35 | **2** |
-| Pas lus | 5 | **1** |
-| Vides dans l'app (rien à lire) | 11 | 11 |
-| Fermés exprès (paie, médical) | 5 | 5 |
-| Écrans techniques, sans objet | 2 | 2 |
+| Tout | 18 | 55 |
+| En partie | 35 | 3 |
+| Rien (« pas lu ») | 5 | 0 |
+| Vide dans l’app, personne n’a saisi | 11 | 11 |
+| Fermé exprès (paie, médical) | 5 | 5 |
+| Technique, sans objet | 2 | 2 |
 | Total | 76 | 76 |
 
-« Bien lu » = chaque valeur utile de l'écran arrive sur une carte, ou la carte dit « steht in der App, öffnen ». Les textes de messages, motifs, téléphones, adresses, paie et médical restent dehors : c'est voulu.
+**D'où viennent ces chiffres.** « Avant » a été mesuré en production. « Après » vient des lots d'ANSCHLUSS-PLAN et d'ANSCHLUSS-MITTEL, mesurés dans un monde inventé et pour le profil Geschäftsführung ; ces lots ne sont pas encore en production, et la vraie page n'a pas été regardée. Les nombres de la colonne « Vide » sont ceux de la production au moment du premier compte.
 
-## Écran par écran, ce qui a changé
-| Écran (nombre) | Avant | Après | Ce qui est venu | Par |
-|---|---|---|---|---|
-| Wochenplan (1) | en partie | lu | rendez-vous, interlocuteur (quatre profils), notes, remarques, genre de travail, commande, SAP | PLAN 1, 2 |
-| Berichte / Tagesberichte (1) | en partie | lu | ce qui était prévu, ce qui a été fait (sept jours) | PLAN 3 |
-| Koordination, Alle Aufgaben, Meine Aufgaben (3) | en partie | lu | description, Stand, Frist ; celles du Teamleiter dans sa maison | PLAN 3, 4 |
-| Ziele (1) | pas lu | lu | le but, sa période, son état | PLAN 3 |
-| Notation & Stellungnahme (1) | pas lu | lu | la note sur la personne, points et Stellungnahmen au QM | PLAN 3, MITTEL 4 |
-| Team (1) | pas lu | lu | qui n'a pas lu un message urgent ; groupe de la Disposition : non lus, qui manque, rappels ouverts | PLAN 3, 5 |
-| Heute, app du Mitarbeiter (1) | en partie | lu | « vor Ort seit », en route, Feierabend | PLAN 3 |
-| Anträge (1) | en partie | lu | qui a décidé, quand ; ce qui reste au plan | PLAN 4 |
-| Wochenbilanz (1) | en partie | lu | Schichten, heures nettes, personnes, heures par fonction, jours sans Rechnungsfreigabe, doubles | PLAN 5 |
-| Baustellen-Postfach, Datencenter (2) | en partie | lu | nom du fichier d'une Rechnung, d'un document, d'un Aushang (jamais une photo ni un certificat) | PLAN 5 |
-| Leistungsnachweise (1) | en partie | lu | fichier, contrôleur, demandes envoyées, réponses reçues | MITTEL 4 |
-| Material, Material-QR (2) | en partie | lu | une carte par article, seuil comparé au libre | MITTEL 3 |
-| Kraftstoff (1) | en partie | lu | station, lignes du ticket, détour et raison, passage à la comptabilité | MITTEL 2 |
-| Unterkunft (1) | en partie | lu | raison du besoin et du retrait | MITTEL 3 |
-| Fahrzeugliste, Protokolle, Versicherung, Fahrten (4) | en partie | lu | km, défauts, état, clés, police, cotisation (avec le droit), distances | MITTEL 2, 5 |
-| Dokumente, Schulungen (2) | en partie | lu | pour quelle fonction, combien de Schichten | MITTEL 1 |
-| Urlaub (1) | en partie | lu | droit et reste, avec le droit de l'écran | MITTEL 1 |
-| PSA & Kleidung (1) | pas lu | lu | confirmée ou non avant le poste | MITTEL 1 |
-| Stammdaten (1) | en partie | lu | heures du contrat, avec le droit | MITTEL 1 |
-| Projekte & Nachträge (1) | en partie | lu | donneur d'ordre, Vergabe, Maßnahme, Lose | MITTEL 4 |
-| Rentabilität, Kosten-Zuordnung, Wirtschaft (3) | en partie | lu | les coûts de même proposition en une carte | MITTEL 4 |
-| Plan, Tank, Material, Anträge, Profil du Mitarbeiter (5) | en partie | lu | les mêmes magasins que ci-dessus | les deux |
-| Chat du Mitarbeiter (1) | en partie | lu | compteurs seulement, le texte reste privé (voulu) | – |
-| **QM-Übersicht (1)** | en partie | **en partie** | les points et Stellungnahmen sont venus ; ses six espaces ne sont pas rangés ainsi dans la maison QM ; 0 Abweichung, 0 Audit dans l'app | reste |
-| **Zahlen-Cockpit (1)** | en partie | **en partie** | coûts, gain et marge : 0 facture et 0 dépense dans l'app, il n'y a rien à lire | données |
-| **Josan-Assistent (1)** | pas lu | **pas lu** | conversations privées, voulu ; sa mémoire n'est pas jointe | reste |
+**« Tout »** = chaque valeur utile de l'écran arrive sur une carte, ou la carte dit qu'elle n'est pas saisie. Un profil sans le droit lit « nicht freigegeben ». Restent dehors, c'est voulu : textes des messages, motifs, téléphones, adresses, paie, médical.
 
-Venus aussi, hors des 76 : Sicherungspläne (Projektierung), Prüfung der Einsatzleitung, Planungsfälle, Dossiers, Aktennummern (PLAN 3), notes et constat de la Durchführung (PLAN 4).
+## Une ligne par écran
+| N° | Écran | Il montre | Avant | Après | Ce que le Planspiel en montre, ce qui manque | Maison | Vide faute de saisie | Fenêtre |
+|---|---|---|---|---|---|---|---|---|
+| 1 | Lage | les signaux de l’app | tout | tout | signaux, gravité, échéance | Störungen, Administrator | 1 340 signaux sur 1 546 n’ont pas d’échéance | PLAN |
+| 2 | Entscheidungen | ordres et décisions du Zwilling | tout | tout | propositions, état, ce qui a été fait | Der Zwilling | – | PLAN |
+| 3 | Josan-Assistent | conversations, mémoire, préparations | **rien** | **en partie** | combien de préparations attendent un Ja, depuis quand. Manque : la mémoire de l’assistant ; les conversations restent privées (voulu) | Kommunikation | – | PLAN |
+| 4 | Zahlen-Cockpit | heures, coûts, gain, qualité | **en partie** | **en partie** | heures, argent des LN, signaux. Manque : coûts, gain et marge | Geschäftsführung | 0 facture, 0 dépense | PLAN |
+| 5 | Berichte | le Tagesbericht de chaque chantier | **en partie** | tout | prévu et fait, sept jours | LN-Management | – | PLAN |
+| 6 | Koordination | tâches par rôle | **en partie** | tout | description, état, échéance | Kommunikation | – | PLAN |
+| 7 | Alle Aufgaben | toutes les tâches | **en partie** | tout | les mêmes tâches | Kommunikation, Teamleiter | – | PLAN |
+| 8 | Meine Aufgaben | mes tâches | **en partie** | tout | les mêmes, filtrées par le droit | Kommunikation, Teamleiter | – | PLAN |
+| 9 | Ziele | les buts de la direction | **rien** | tout | le but, sa période, son état | Geschäftsführung, Kommunikation | – | PLAN |
+| 10 | Überwachung | ce que l’app surveille | tout | tout | alarmes et leur suite | Störungen, Administrator | – | PLAN |
+| 11 | System-Health | fautes comptées | tout | tout | fautes et serveurs | Störungen, Administrator | – | PLAN |
+| 12 | Cockpit | la journée en chiffres | tout | tout | postes, heures, manques | Einsatzleitung | – | PLAN |
+| 13 | Monat & Statistik | heures du mois | tout | tout | heures par personne et par chantier | Statistiker | – | PLAN |
+| 14 | Kosten & Erlöse | factures et recettes | vide | vide | branché, rien à lire | Finanzen | 0 facture, 0 dépense | PLAN |
+| 15 | Kosten | dépenses par chantier | vide | vide | branché, rien à lire | Finanzen | 0 dépense | PLAN |
+| 16 | Kostenmodell | nos propres coûts | vide | vide | rien à lire | Statistiker | 0 modèle | PLAN |
+| 17 | Rentabilität je Baustelle | gain par chantier | **en partie** | tout | taux et rattachement ; les coûts de même proposition en une carte | Statistiker | 0 dépense | MITTEL |
+| 18 | Kosten-Zuordnung | quel coût va à quel chantier | **en partie** | tout | proposition et décision | Statistiker | – | MITTEL |
+| 19 | Wirtschaft | constats en perte | **en partie** | tout | constat ouvert ou réglé | Statistiker | – | MITTEL |
+| 20 | Wochenplan | les postes de la semaine | **en partie** | tout | rendez-vous, interlocuteur (quatre profils), notes, remarques, genre de travail, commande, SAP | Einsatzleitung, Wochenplan | remarques et SAP : peu remplis | PLAN |
+| 21 | Wochen-Übersicht | 14 semaines d’un coup | tout | tout | semaines, chantiers, état | Wochenplan, Baustellen | – | PLAN |
+| 22 | Wochenbilanz | bilan de la semaine | **en partie** | tout | Schichten, heures, personnes, heures par fonction, jours sans Freigabe, doubles | Wochenplan, Statistiker | – | PLAN |
+| 23 | Baustellen-Postfach | fichiers et messages d’un chantier | **en partie** | tout | nom du fichier, date ; jamais le nom d’une photo ni d’un certificat | Kommunikation | – | PLAN |
+| 24 | Datencenter | fichiers classés | **en partie** | tout | nom du fichier, genre, date | Wochenplan | – | PLAN |
+| 25 | Notation & Stellungnahme | notes et réponses | **rien** | tout | note, points, réponse reçue ou non (points et réponses : MITTEL) | Mitarbeiter, QM | – | PLAN |
+| 26 | Leistungsnachweise | LN, demandes, réponses | **en partie** | tout | fichier, contrôleur, demandes envoyées, réponses reçues | LN-Management | commande : pas saisie sur les LN | MITTEL |
+| 27 | Material | articles, stock, réservations | **en partie** | tout | une carte par article, stock libre, seuil, besoin, dernier mouvement, prix | Material | prix 0 sur 16, stock minimum 1 sur 16 | MITTEL |
+| 28 | Material-QR | codes et mouvements | **en partie** | tout | mouvements ; quel chantier a son QR-Code | Material | – | MITTEL |
+| 29 | Kraftstoff | demandes et tickets | **en partie** | tout | station, lignes du ticket, détour, passage à la comptabilité ; motif : eingetragen ou non | Kraftstoff | – | MITTEL |
+| 30 | WhatsApp | messages partis | tout | tout | parti, arrivé, lu ; jamais le texte | Einsatzleitung | – | PLAN |
+| 31 | Bestätigungen | qui a confirmé son poste | tout | tout | confirmé, refusé, sans réponse ; jamais le motif | Einsatzleitung, Mitarbeiter | – | PLAN |
+| 32 | Durchführung | poste fait ou non | tout | tout | fait, par qui, quand, et la note | Einsatzleitung | – | PLAN |
+| 33 | Mitteilungen | messages de l’équipe | **rien** | tout | qui n’a pas lu un message urgent, non lus du groupe, rappels ouverts ; jamais le texte | Kommunikation | – | PLAN |
+| 34 | Anträge | demandes des collègues | **en partie** | tout | qui a décidé, quand, ce qui reste au plan | Anträge | – | PLAN |
+| 35 | Abwesenheiten | qui est absent | tout | tout | dates et effet sur le plan ; jamais le motif | Mitarbeiter, Wochenplan | – | PLAN |
+| 36 | Unterkunft | besoins, logements, lits | **en partie** | tout | besoin, décision, retrait ; motif : eingetragen ou non | Unterkunft | 0 logement, 0 lit | MITTEL |
+| 37 | Fahrgemeinschaft | qui roule avec qui | vide | vide | branché ; dit « Ohne Fahrt » | Fahrgemeinschaft | 0 trajet commun | MITTEL |
+| 38 | Fahrzeugliste | les véhicules | **en partie** | tout | km, défauts, état, clés | Fuhrpark | km 15 %, défauts 20 % | MITTEL |
+| 39 | Auto ↔ Mitarbeiter | qui a quel véhicule | tout | tout | attribution et période | Fuhrpark | – | MITTEL |
+| 40 | Übergabe-Protokolle | remise d’un véhicule | **en partie** | tout | km, état, clés, défauts | Fuhrpark | état et clés : peu remplis | MITTEL |
+| 41 | Fahrzeugpostfach | fichiers d’un véhicule | vide | vide | branché, rien à lire | Fuhrpark | 0 fichier | MITTEL |
+| 42 | Führerscheine | permis et contrôle | tout | tout | contrôle et échéance | Fuhrpark | – | MITTEL |
+| 43 | ADAC | cartes et appels | vide | vide | branché, rien à lire | Fuhrpark | 0 entrée | MITTEL |
+| 44 | TÜV & Wartung | dates de contrôle | tout | tout | date et retard | Fuhrpark | – | MITTEL |
+| 45 | Ereignisse | accidents, dommages | vide | vide | branché, rien à lire | Fuhrpark | 0 entrée | MITTEL |
+| 46 | Fahrten je Fahrzeug | trajets | **en partie** | tout | nombre, km, dernier et prochain trajet | Fuhrpark | – | MITTEL |
+| 47 | Versicherung | contrats | **en partie** | tout | police et cotisation, avec le droit | Fuhrpark | cotisation 7 % | MITTEL |
+| 48 | Kfz-Kosten | coûts d’un véhicule | vide | vide | branché, rien à lire | Fuhrpark | 0 coût | MITTEL |
+| 49 | Fahrzeuge meines Teams | véhicules du Teamleiter | tout | tout | les mêmes, filtrés par le droit | Fuhrpark | – | MITTEL |
+| 50 | Dokumente & Scheine | papiers et validité | **en partie** | tout | pour quelle fonction, combien de Schichten ; jamais le fichier | Verwaltung | échéance remplie à 73 % | MITTEL |
+| 51 | Schulungen | formations | **en partie** | tout | fonction, échéance | Verwaltung | – | MITTEL |
+| 52 | Urlaub | comptes de congé | **en partie** | tout | droit et reste, avec le droit de l’écran | Mitarbeiter, Anträge | – | MITTEL |
+| 53 | Bestätigungen (Personal) | confirmations d’une personne | tout | tout | les mêmes confirmations | Mitarbeiter | – | PLAN |
+| 54 | PSA & Kleidung | équipement remis | **rien** | tout | confirmé ou non avant le poste | Mitarbeiter | – | MITTEL |
+| 55 | Medizin. Unterlagen | dossier médical | fermé | fermé | jamais montré | – | – | PLAN |
+| 56 | Lohn (automatisch) | paie | fermé | fermé | jamais montré | – | – | PLAN |
+| 57 | Lohnabrechnungen | paie | fermé | fermé | jamais montré | – | – | PLAN |
+| 58 | Lohn-Monat | paie | fermé | fermé | jamais montré | – | – | PLAN |
+| 59 | Stundenlöhne | paie | fermé | fermé | jamais montré | – | – | PLAN |
+| 60 | Speicher | place prise par l’app | technique | technique | sans objet | – | – | PLAN |
+| 61 | Mein Konto | mot de passe, appareil | technique | technique | sans objet | – | – | PLAN |
+| 62 | Stammdaten | personnes et chantiers | **en partie** | tout | fonctions, heures du contrat, avec le droit | Mitarbeiter, Verwaltung | – | MITTEL |
+| 63 | Projekte & Nachträge | contrats et suppléments | **en partie** | tout | donneur d’ordre, Vergabe, Maßnahme, Lose, prix, quantités | Projekte, Projektmanager | – | MITTEL |
+| 64 | QM-Übersicht | la qualité en six blocs | **en partie** | **en partie** | points et Stellungnahmen. Manque : les six blocs de l’écran, rangés autrement dans la maison | QM | 0 Abweichung, 0 audit | PLAN |
+| 65 | Abweichungen & Maßnahmen | écarts et mesures | vide | vide | branché, rien à lire | QM | 0 écart | PLAN |
+| 66 | Audit-Mappe | dossiers d’audit | vide | vide | branché, rien à lire | QM | 0 dossier | PLAN |
+| 67 | Dokumentation | dossiers d’un chantier | vide | vide | branché, rien à lire | LN-Management | 0 dossier | PLAN |
+| 68 | Verlauf | qui a fait quoi | tout | tout | les actes, avec l’heure | Der Zwilling | – | PLAN |
+| 69 | App du Mitarbeiter : Heute | mon poste, pointage | **en partie** | tout | en route, vor Ort seit, Feierabend | Mitarbeiter, Teamleiter | – | PLAN |
+| 70 | App du Mitarbeiter : Plan | ma semaine | **en partie** | tout | comme Wochenplan | Mitarbeiter | – | PLAN |
+| 71 | App du Mitarbeiter : Tank | ma demande, mon ticket | **en partie** | tout | comme Kraftstoff | Kraftstoff | – | MITTEL |
+| 72 | App du Mitarbeiter : Material | ce que j’ai pris | **en partie** | tout | comme Material | Material | – | MITTEL |
+| 73 | App du Mitarbeiter : Anträge | mes demandes | **en partie** | tout | comme Anträge | Anträge | – | PLAN |
+| 74 | App du Mitarbeiter : Profil | mes papiers, mes fonctions | **en partie** | tout | comme Dokumente et Stammdaten | Mitarbeiter | – | MITTEL |
+| 75 | App du Mitarbeiter : Stunden | mes heures | tout | tout | heures nettes | Mitarbeiter, Statistiker | – | PLAN |
+| 76 | App du Mitarbeiter : Chat | mes messages | **en partie** | tout | nombre de messages ; jamais le texte (voulu) | Kommunikation | – | PLAN |
 
-## Pièces vides
-Monde inventé, Geschäftsführung : 61 sur 144 avant le lot 4, 59 après (Teamleiter, Unterkunft, Material se remplissent). Une seule maison était vide faute de lecture : Teamleiter. Les autres sont vides faute de données dans ce monde ; la production n'a pas été relue.
+Le Showroom (fil d'échange de la Disposition) n'était pas dans le premier compte. Il n'est pas lu : ce sont des textes de messages.
+
+## Les trois « en partie »
+- **Zahlen-Cockpit** : il faut saisir des factures et des dépenses. Rien à brancher.
+- **QM-Übersicht** : ranger la maison QM comme les six blocs de l'écran.
+- **Josan-Assistent** : sa mémoire n'est pas jointe.
+
+## Venu en plus, hors des 76
+Sicherungspläne (Projektierung), Prüfung der Einsatzleitung, Planungsfälle, Dossiers, numéros d'Akte.
+
+## Pièces vides dans la ville
+Monde inventé, Geschäftsführung : 61 pièces vides sur 144 avant le lot 4, 59 après. La production n'a pas été relue.
 
 ## Demandes au réseau
-Aucune table lue en plus sans être dans la demande d'avance. Lot 5 : une demande de plus au total (`dispo_gruppe_lesen`), partie d'avance ; les clés tiennent toujours dans deux groupes.
+Les lectures nouvelles partent dans la demande d'avance ; les clés tiennent dans deux groupes. Lots 5 et 6 : deux demandes de plus en tout (groupe de la Disposition, préparations de l'assistant).
