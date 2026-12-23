@@ -145,6 +145,7 @@ export function passtZuWho(n, who) {
  *  (STATS_BASE garantit que tout profil Dispo possède au moins plan/monat.) */
 // A5 (23.12) : des noms de vue écrits par des cloches du SERVEUR qui ne sont l'écran de personne — les lignes déjà en base en profitent.
 //  · kraftstoff (20261214160000, Lexoffice) : l'écran s'appelle « fuel » ; · notifications (20261216300000, Sammelmeldung) : ce qui attend, « Meine Aufgaben ».
+export const BRETT_ZIEL = "brett";
 const ZIEL_ERSATZ = Object.freeze({ kraftstoff: ["fuel"], notifications: ["todos"] });
 const ZIEL_FALLBACK = ["finanzen", "monat", "bilanz", "quartal", "plan", "cockpit"];
 
@@ -221,7 +222,8 @@ export function sicheresZiel(n, who) {
   // pas dans la matrice (Tagesbericht, Tagesberichte Team, Zwilling). Jugées sur la matrice seule, leurs cloches ouvraient « Finanzen »
   // ou « Monat ». Aucun droit ne bouge : `go` reste le juge et refuse une vue hors du menu.
   const allow = Array.isArray(who.menu) && who.menu.length ? who.menu : ansichtenVon(who.drole);   // W4 · 27.10.2026
-  if (allow.includes(z.view)) return z;
+  // A5 : un avis du Schwarzes Brett nomme le Brett (KommTeam, fokusKonvId) ; avant : la liste des non-lus de Team.
+  if (allow.includes(z.view)) return z.view === "msgs" && !z.konvId && /^anschlag(_|$)/.test(String(n.typ || "")) ? { ...z, konvId: BRETT_ZIEL } : z;
   const ersatz = (ZIEL_ERSATZ[z.view] || []).find((v) => allow.includes(v));
   if (ersatz) return { ...z, view: ersatz };
   // n°156 : dernier recours = l'accueil DÉCLARÉ du profil (startAnsicht), plus

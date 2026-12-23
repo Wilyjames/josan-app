@@ -31,6 +31,7 @@ export function maZielTab(z) {
 export function maTeamStart(z, n = null) {
   const f = glockenFaden(n); if (f) return f;   // A5 (23.12) : « Neue Nachricht » ouvre LE fil (avant : la liste de Team, la personne cherchait)
   if (n && n.typ === "mitteilung") return { dispo: true };   // « Neue Mitteilung » : le fil de la Disposition
+  if (n && /^anschlag(_|$)/.test(String(n.typ || ""))) return { brett: true };   // A5 : « Neuer Aushang am Schwarzen Brett » ouvre le Brett, plus la liste
   const t = z && typeof z === "object" ? z.team : null;
   if (!t || typeof t !== "object") return null;
   if (t.art === "gruppe" && t.gruppeId) return { gruppe: String(t.gruppeId) };

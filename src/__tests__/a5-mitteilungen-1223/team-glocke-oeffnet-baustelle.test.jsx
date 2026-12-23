@@ -19,6 +19,10 @@ describe("A5 · la cloche du bureau ouvre CE fil", () => {
     expect(html({ fokusKonvId: id })).toContain('data-anker="team.baustelle.kopf"');
   });
   it("fil du Postfach", () => expect(html({ fokusKonvId: "a_chefin_ma-7" })).toContain('data-anker="team.postfach.faden"'));
+  it("avis du Schwarzes Brett : le Brett, pas la liste des non-lus", () => {
+    expect(html({ fokusKonvId: "brett" })).toContain('data-anker="team.brett.kopf"');
+    expect(html({ fokusKonvId: null })).not.toContain('data-anker="team.brett.kopf"');
+  });
   it("sans fil nommé, ou inconnu : la liste, comme avant", () => {
     for (const f of [null, "b_weg_b0"]) { const h = html({ fokusKonvId: f }); expect(h).not.toContain('data-anker="team.baustelle.kopf"'); expect(h).not.toContain('data-anker="team.postfach.faden"'); }
   });

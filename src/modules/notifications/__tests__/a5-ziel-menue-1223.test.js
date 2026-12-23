@@ -2,6 +2,8 @@
 import { describe, it, expect } from "vitest";
 import fs from "node:fs";
 import { sicheresZiel } from "../logic.js";
+import { maTeamStart } from "../maZiel.js";
+import { hinweisZiel } from "../../maTeamB1/chatsZeilen.js";
 import { ansichtenVon } from "../../../lib/roles.js";
 
 const ziel = (drole, view, plus = []) => sicheresZiel({ ziel: { view, x: 1 } }, { art: "dispo", drole, menu: [...ansichtenVon(drole), ...plus] });
@@ -19,6 +21,15 @@ describe("A5 · cible d'une cloche du bureau", () => {
     expect(ziel("chefin", "kraftstoff").view).toBe("fuel");
     expect(ziel("chefin", "notifications").view).toBe("todos");
     expect(sicheresZiel({ ziel: { view: "kraftstoff" } }, { art: "dispo", drole: "chefin", menu: ["plan"] }).view).toBe("plan");
+  });
+  it("« Neuer Aushang » nomme le Brett, au bureau et chez le Mitarbeiter ; les autres avis restent inchangés", () => {
+    const wer = { art: "dispo", drole: "chefin", menu: ["msgs", "plan"] };
+    for (const typ of ["anschlag", "anschlag_erinnerung", "anschlag_geaendert"]) {
+      expect(sicheresZiel({ typ, ziel: { view: "msgs" } }, wer)).toEqual({ view: "msgs", konvId: "brett" });
+      expect(maTeamStart({ tab: "chat" }, { typ })).toEqual({ brett: true });
+      expect(hinweisZiel({ typ, ziel: { tab: "chat" } })).toEqual({ team: { art: "brett" } });
+    }
+    expect(sicheresZiel({ typ: "nachricht", ziel: { view: "msgs" } }, wer)).toEqual({ view: "msgs" });
   });
   it("sans menu donné, la matrice décide comme avant ; l'app passe le menu", () => {
     expect(sicheresZiel({ ziel: { view: "plan" } }, { art: "dispo", drole: "chefin" })).toEqual({ view: "plan" });
