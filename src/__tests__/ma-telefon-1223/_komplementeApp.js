@@ -18,10 +18,16 @@ export const MA_TELEFON_APP = Object.freeze([
     '<span className={"st-chip "+a.status} data-anker="ma-antrag-status">{statusWort(a.status)}</span>'],
   ["psaq,anwesen,mutiereAnwesen,mappe:maMappe,", "psaq,anwesen,mappe:maMappe,"],   // MA-1 (23.12) : « Feierabend » sur Heute, la même porte que le Plan
 ].map((p) => Object.freeze(p)));
+/** La première écriture de netz:wieder_lesen_1223 (2812d9b5db5), complétée par 23e630b22f5 : les gardes relisent aussi ce commit-là. Absente du fichier d'aujourd'hui. */
+const ZWISCHEN = [
+  ['import { netzWiederLesen } from "../lib/netzWiederLesen.js"; ', ""],
+  ["const abNetz=netzWiederLesen(toutTick);", ""],
+  ["abNetz();", ""],
+];
 export function ohneMaTelefon(text, pfad) {
   const t = String(text);
   if (!String(pfad || "").replace(/\\/g, "/").endsWith("src/legacy/App.jsx")) return t;
   const n = MA_TELEFON_APP.map(([neu]) => t.split(neu).length - 1);
   if (n.some((x) => x > 1)) throw new Error(`${pfad} : complément répété de MA-TELEFON (${n.join(", ")})`);
-  return MA_TELEFON_APP.reduce((a, [neu, alt]) => a.replace(neu, () => alt), t);
+  return [...MA_TELEFON_APP, ...ZWISCHEN].reduce((a, [neu, alt]) => a.replace(neu, () => alt), t);
 }
