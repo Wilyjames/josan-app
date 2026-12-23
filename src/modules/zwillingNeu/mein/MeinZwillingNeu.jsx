@@ -24,10 +24,11 @@ const mitUhr = (s) => (s && /\d\d:\d\d$/.test(s.text || "") ? { ...s, text: `${s
 /** Le dossier d'une étape : celui du Teil DRAN, ou celui que la file nomme « netz:<dossier>#<étape> ». */
 const ablaufVon = (e) => { if (!e || e.art !== "ablauf") return null; if (e.regel === "ablauf") return e.id; const m = /^netz:(.+)#[^#]*$/.exec(L(e.ids)[0] || e.id); return m ? m[1] : null; };
 
-/** D'abord ce que cette personne porte ; ce qu'elle ne fait que voir vient dessous, sous son propre titre. */
-function Jetzt({ eintraege, oeffnen, meldung }) {
+/** D'abord ce que cette personne porte ; puis, chez la direction, ce qui presse chez un autre (`zwischen`) ; ce qu'elle ne fait que voir vient dessous, sous son propre titre. */
+function Jetzt({ eintraege, oeffnen, meldung, zwischen = null }) {
   const mein = eintraege.filter((e) => e.meins !== false), sicht = eintraege.filter((e) => e.meins === false), karten = (name, l, vorn) => mitAntwort(name, l, (e, i) => <ZnEintrag key={e.id} eintrag={e} erste={vorn && i === 0} oeffnen={(z, x) => oeffnen(z, x, wo(name, e.id, i))} />, meldung);
   return <>{mein.length ? <ol className="zn-liste">{karten("jetzt", mein, true)}</ol> : null}
+    {zwischen}
     {sicht.length ? <><p className="zn-zwischen">{tt(mein.length ? "Das siehst du mit, zuständig sind andere" : "Dir selbst ist nichts zugeteilt. Das siehst du mit, zuständig sind andere")}</p><ul className="zn-liste">{karten("sicht", sicht, !mein.length)}</ul></> : null}</>;
 }
 
@@ -62,6 +63,8 @@ export default function MeinZwillingNeu({ liste, von = null, vorschlaege, getan,
   // `karten` : la même liste, ce qui est à un autre et se répète en une ligne ; `vorlaeufig` sans carte : le premier calcul court, rien n'est encore sûr
   const eintraege = L(liste && liste.eintraege), karten = (liste && liste.karten) || eintraege, vorn = L(liste && liste.vorn), danach = L(liste && liste.danach), nicht = L(liste && liste.nichtGelesen), laedt = L(liste && liste.laedt), eilig = L(liste && liste.andere), zeig = alle ? karten : vorn, wartet = !!liste && !zeig.length && eintraege.length > 0, ganz = !wartet && !laedt.length && !(liste && liste.vorlaeufig),   // `ganz` : tout est arrivé ; avant, un total bougerait sous les yeux (7, puis 103) : pas de total
     neben = tt(jeProfil && !leitung ? "für dich" : "im ganzen Büro");
+  // COORD4, 23.12 : ce qui presse chez un autre passe avant ce qu'on ne fait que voir ; sans rien à voir, il reste sous la liste
+  const eiligVorn = eilig.length > 0 && !wartet && zeig.some((e) => e.meins === false), eiligListe = <><ul className="zn-liste">{mitAntwort("eilig", eilig.slice(0, 5), (e, i) => <ZnEintrag key={e.id} eintrag={e} oeffnen={(z, x) => oeffnen(z, x, wo("eilig", e.id, i))} />, meldung)}</ul>{eilig.length > 5 ? <Hinweis>{zahl(eilig.length - 5, "weiterer Fall", "weitere Fälle")}</Hinweis> : null}</>;
   return (
     <div ref={wurzel} className="zn-wurzel">
     {einzeln ? <div data-anker={einzeln.art === "dossier" ? "zn.dossier" : "zn.ablauf"}>{(einzeln.art === "dossier" ? dossier.zeigen : ablauf)(einzeln.id, () => setEinzeln(null))}</div> : null}
@@ -72,7 +75,7 @@ export default function MeinZwillingNeu({ liste, von = null, vorschlaege, getan,
         {unklar && (unklar.zeilen.length || hier(meldung, "unklar")) ? <Unklar unklar={unklar} meldung={meldung} laeuft={laeuft} onKlaeren={onKlaeren} onZiel={hin} /> : null}
         {!unklar && hier(meldung, "unklar") ? <Antwort meldung={meldung} /> : null}
         {unklar === null ? <ZnUngelesen nichtGelesen={["Unklare Aufträge"]} /> : null}
-        {!liste ? <Laedt /> : wartet ? <Hinweis role="status" data-anker="zn.wartet">{tt("Deine Fälle werden geladen …")}</Hinweis> : eintraege.length ? <Jetzt eintraege={zeig} oeffnen={oeffnen} meldung={meldung} />
+        {!liste ? <Laedt /> : wartet ? <Hinweis role="status" data-anker="zn.wartet">{tt("Deine Fälle werden geladen …")}</Hinweis> : eintraege.length ? <Jetzt eintraege={zeig} oeffnen={oeffnen} meldung={meldung} zwischen={eiligVorn ? <div data-andere={eilig.length}><p className="zn-zwischen">{tt("Eilig bei anderen")}</p>{eiligListe}</div> : null} />
           : <Hinweis data-anker="zn.nichts">{tt(laedt.length > 0 ? "Bisher liegt nichts bei dir. Weitere Fälle werden noch gelesen …" : nicht.length ? "Nichts offen, soweit gelesen." : unklar && unklar.zeilen.length ? "Sonst liegt gerade nichts bei dir." : "Gerade liegt nichts bei dir.")}</Hinweis>}
         {!alle && laedt.length > 0 && zeig.length > 0 && zeig.length < VORN ? <ul className="zn-liste" aria-hidden="true" data-anker="zn.platz">{Array.from({ length: VORN - zeig.length }, (_, i) => <li key={i} className="zn-karte zn-platz" />)}</ul> : null}
         {!alle && !wartet && liste ? <ZnNeue neue={liste.neue} zeigen={liste.neueZeigen} /> : null}
@@ -81,7 +84,7 @@ export default function MeinZwillingNeu({ liste, von = null, vorschlaege, getan,
         <ZnUngelesen nichtGelesen={nicht} laedt={laedt} />
         {L(liste && liste.gruppen).length > 1 ? <details className="zn-mehr" data-anker="zn.themen"><summary>{tt("Nach Thema")}</summary><ul className="zn-liste">{mitAntwort("themen", liste.gruppen, (g, i) => <ZnGruppe key={g.regel} gruppe={g} oeffnen={(z, x) => hin(z, x, wo("themen", g.regel, i))} />, meldung)}</ul></details> : null}
       </ZnAbschnitt>
-      {eilig.length ? <ZnAbschnitt titel={tt("Eilig bei anderen")} data-andere={eilig.length}><ul className="zn-liste">{mitAntwort("eilig", eilig.slice(0, 5), (e, i) => <ZnEintrag key={e.id} eintrag={e} oeffnen={(z, x) => oeffnen(z, x, wo("eilig", e.id, i))} />, meldung)}</ul>{eilig.length > 5 ? <Hinweis>{zahl(eilig.length - 5, "weiterer Fall", "weitere Fälle")}</Hinweis> : null}</ZnAbschnitt> : null}
+      {eilig.length && !eiligVorn ? <ZnAbschnitt titel={tt("Eilig bei anderen")} data-andere={eilig.length}>{eiligListe}</ZnAbschnitt> : null}
       <div className="zn-zwei">
         <ZnAbschnitt data-anker="zn.getan" titel={tt("Was der Zwilling heute getan hat")} neben={neben}>
           {getan === undefined ? <Laedt /> : getan === null ? <Fehlt weil={weil && weil.getan} /> : <Getan getan={getan} laeuft={laeuft} meldung={meldung} onRueck={onRueck} />}
