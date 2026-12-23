@@ -19,6 +19,7 @@
 //  Pur : la table et les règles ; la bande ne fait que les lire.
 // ============================================================
 
+import { zwillingNeuAn } from "../zwillingNeu/kern/schalter.js";
 import { navOrdnungAn, navOrdnen, ZENTRALE_TITEL_NEU } from "../../lib/navOrdnungPremium1214.js";   // hotfix 14.12 (AUS : rien ne bouge)
 
 export const ZENTRALEN = Object.freeze([
@@ -306,7 +307,10 @@ export function zentraleBand(view, nav) {
 export function zentraleZiel(glieder, zaehlen, kopf = null) {
   const liste = Array.isArray(glieder) ? glieder : [];
   const z = typeof zaehlen === "function" ? zaehlen : () => null;
-  const mitZahl = liste.find((v) => { const r = z(v); return !!r && Number(r.zahl) > 0; });
+  // Chef, 23.12, 19:18 : la navigation reste comme elle est. Avec zwilling:nach_planspiel_1223 le nombre des tâches en retard est connu tout de suite ;
+  // « Koordination » continue pourtant d'ouvrir son propre écran, où elles se voient aussi (ABNAHME-3).
+  const bleibt = (v) => kopf === "koord" && v === "todosall" && zwillingNeuAn();
+  const mitZahl = liste.find((v) => { const r = z(v); return !!r && Number(r.zahl) > 0 && !bleibt(v); });
   return mitZahl || kopf || liste[0] || null;
 }
 
