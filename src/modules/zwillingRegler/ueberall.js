@@ -27,7 +27,7 @@
 // ============================================================
 import { schalterAn } from "../../lib/schalterKarte.js";   // la carte déjà lue, sans relance de lecture (comme signalEinmal dans la Glocke)
 import { BUERO_PROFILE } from "./stand.js";
-import { glockeZeile } from "./anker.js";
+import { glockeZeile } from "./anker.js"; import { zieleRufen } from "./zieleSammeln1223.js";   // C2-VITESSE : zwilling_glocke_ziele, une demande pour les appels du même instant
 
 export const UEBERALL_SCHALTER = "zwilling:katalog_ueberall_1213";
 const RUECKBAU = "zwilling:alt_rueckbau_1213";
@@ -153,7 +153,7 @@ export async function zieleLesen(ids, { rpc = echtesRpc, jetzt = Date.now() } = 
   }
   if (fehlt.length) {
     let d = null;
-    try { d = await rpc("zwilling_glocke_ziele", { p_ids: fehlt }); } catch { d = null; }
+    try { d = await zieleRufen(rpc, fehlt); } catch { d = null; }
     if (d && typeof d === "object") {
       for (const id of fehlt) {
         const x = d[id];

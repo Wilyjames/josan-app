@@ -30,13 +30,15 @@ function Weg({ w, erst, onNehmen, gesagt = "" }) {
   );
 }
 
+/** Fermée, la ligne dit le jour une fois : « Schicht am Sa 26.12.2026 abgelehnt » → « Schicht abgelehnt ». Un autre jour reste. */
+const ohneTag = (titel, tag) => (tag ? String(titel).replace(/ (?:am )?((?:Mo|Di|Mi|Do|Fr|Sa|So) \d\d\.\d\d\.)\d{4}/g, (m, t) => (t === tag ? "" : m)) : titel);
 export function Fall({ e, auf, onAuf, onNehmen, onZiel, um = "" }) {
   const erst = e.wege[0], id = `zne-${e.id}`, nimm = erst ? onNehmen(e, erst) : null, hand = typeof nimm === "string" ? nimm : "";   // pourquoi la personne agit elle-même : dit AVANT les Wege, avec le bouton qui ouvre l'endroit
   const knoepfe = e.ziele.map((z, i) => <Knopf key={z.ziel + z.name} art={i ? "sek" : "prim"} data-geste="zne-oeffnen" onClick={() => onZiel(z, e)}>{tt(z.name || "Öffnen")}</Knopf>);
   return (
     <li className="zne-fall" data-fall={e.id} data-dringend={e.dringend ? "" : undefined}>
       <button type="button" className="zne-zeile" aria-expanded={auf} aria-controls={id} onClick={onAuf}>
-        <span className="zne-titel">{e.dringend ? <span className="zne-hoer">{tt("dringend")}: </span> : null}{e.titel}</span><span className="zne-tun">{tt(auf ? "Schließen" : nimm ? "Entscheiden" : "Ansehen")}</span>
+        <span className="zne-titel">{e.dringend ? <span className="zne-hoer">{tt("dringend")}: </span> : null}{e.tag ? <><span className="zne-tag">{e.tag}</span> · </> : null}{auf ? e.titel : ohneTag(e.titel, e.tag)}</span><span className="zne-tun">{tt(auf ? "Schließen" : nimm ? "Entscheiden" : "Ansehen")}</span>
       </button>
       {auf ? (
         <div className="zne-innen" id={id}>

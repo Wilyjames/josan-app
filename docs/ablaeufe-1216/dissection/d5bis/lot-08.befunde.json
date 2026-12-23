@@ -39,9 +39,9 @@
      "ausfuehrung": {
       "1": "src/modules/zwillingRegler/verhalten/bandHandeln.js:134",
       "2": null,
-      "3": "src/modules/zwillingRegler/verhalten/bandHandeln.js:154",
-      "4": "src/modules/zwillingRegler/verhalten/bandHandeln.js:154",
-      "5": "src/modules/zwillingRegler/verhalten/bandHandeln.js:154"
+      "3": "src/modules/zwillingRegler/verhalten/bandHandeln.js:156",
+      "4": "src/modules/zwillingRegler/verhalten/bandHandeln.js:156",
+      "5": "src/modules/zwillingRegler/verhalten/bandHandeln.js:156"
      },
      "regler": {
       "wo": "Regler",
@@ -52,7 +52,7 @@
    ],
    "endSignal": {
     "name": "zwilling_band_gehandelt (Verlauf)",
-    "beleg": "src/modules/zwillingRegler/verhalten/bandHandeln.js:157"
+    "beleg": "src/modules/zwillingRegler/verhalten/bandHandeln.js:159"
    },
    "weiter": [],
    "weiter_soll": [
@@ -105,9 +105,9 @@
      "ausfuehrung": {
       "1": "src/modules/zwillingRegler/verhalten/bandHandeln.js:134",
       "2": null,
-      "3": "src/modules/zwillingRegler/verhalten/bandHandeln.js:154",
-      "4": "src/modules/zwillingRegler/verhalten/bandHandeln.js:154",
-      "5": "src/modules/zwillingRegler/verhalten/bandHandeln.js:154"
+      "3": "src/modules/zwillingRegler/verhalten/bandHandeln.js:156",
+      "4": "src/modules/zwillingRegler/verhalten/bandHandeln.js:156",
+      "5": "src/modules/zwillingRegler/verhalten/bandHandeln.js:156"
      },
      "regler": {
       "wo": "Regler",
@@ -118,7 +118,7 @@
    ],
    "endSignal": {
     "name": "zwilling_band_gehandelt (Verlauf)",
-    "beleg": "src/modules/zwillingRegler/verhalten/bandHandeln.js:157"
+    "beleg": "src/modules/zwillingRegler/verhalten/bandHandeln.js:159"
    },
    "weiter": [],
    "weiter_soll": [
@@ -795,10 +795,10 @@
    "ereignis": {
     "art": "db_schreiben",
     "text_de": "Absage 'kann nicht mitfahren' oder Person nicht mehr eingeplant in bestätigter Gruppe (14 Tage)",
-    "beleg": "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js:36"
+    "beleg": "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js:54"
    },
    "erkennung": {
-    "heute": "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js:26 (beim Rendern Fahrgemeinschaft)",
+    "heute": "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js:44 (beim Rendern Fahrgemeinschaft)",
     "fehlt_de": "Kein Trigger bei Planänderung; die übrigen Mitfahrer werden nur genannt, nicht informiert."
    },
    "signal": {
@@ -813,7 +813,7 @@
      "schutz": null,
      "geste": "fahrgemeinschaft.befund",
      "titel_de": "Gruppe neu, zu informierende Mitfahrer, bester km-Vorschlag",
-     "beleg": "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js:67",
+     "beleg": "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js:85",
      "schreibt": "nichts",
      "profil": "Fahrgemeinschaft-Schirm (Host)",
      "rechtZeile": "src/modules/zwillingRegler/verhalten/FahrgemeinschaftZwilling.jsx:12",
@@ -825,8 +825,8 @@
       "5": "Regler ohne Wirkung: kein Lernen codiert"
      },
      "ausfuehrung": {
-      "1": "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js:67",
-      "2": "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js:77",
+      "1": "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js:85",
+      "2": "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js:95",
       "3": null,
       "4": null,
       "5": null
@@ -1294,7 +1294,7 @@
    "id": "fahrgemeinschaft_ausfall",
    "urteil": "ersetzt",
    "durch": "D5.fahrgemeinschaft.neuZusammensetzen",
-   "beleg": "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js:26"
+   "beleg": "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js:44"
   },
   {
    "id": "schicht_tausch",
@@ -1322,7 +1322,7 @@
    "beleg": "src/modules/zwillingRegler/verhalten/bandHandlungLn.js:71",
    "schreibt": "notificationsRepository.zurueckziehenAlle + Verlauf zwilling_band_rueckgaengig",
    "profil": "wie Auslöser",
-   "rechtZeile": "src/modules/zwillingRegler/verhalten/bandHandeln.js:160"
+   "rechtZeile": "src/modules/zwillingRegler/verhalten/bandHandeln.js:162"
   },
   {
    "id": "ln.lnAnfordern",
@@ -1340,10 +1340,10 @@
   },
   {
    "id": "zwilling.bandVerlauf",
-   "beleg": "src/modules/zwillingRegler/verhalten/bandHandeln.js:157",
+   "beleg": "src/modules/zwillingRegler/verhalten/bandHandeln.js:159",
    "schreibt": "Verlauf zwilling_band_gehandelt (akteur Zwilling)",
    "profil": "system/Zwilling im Namen des Nutzers",
-   "rechtZeile": "src/modules/zwillingRegler/verhalten/bandHandeln.js:147"
+   "rechtZeile": "src/modules/zwillingRegler/verhalten/bandHandeln.js:149"
   },
   {
    "id": "datencenter.anfrageErledigen",
@@ -1452,10 +1452,10 @@
   },
   {
    "id": "glocke.katalogUmleiten",
-   "beleg": "src/modules/zwillingRegler/ueberall.js:169",
+   "beleg": "src/modules/zwillingRegler/ueberall.js:214",
    "schreibt": "notifications mit umgeleiteten Adressen (konto:/dispo:)",
    "profil": "Absender der Glocke",
-   "rechtZeile": "src/modules/zwillingRegler/ueberall.js:150"
+   "rechtZeile": "src/modules/zwillingRegler/ueberall.js:194"
   }
  ],
  "zweifel": [

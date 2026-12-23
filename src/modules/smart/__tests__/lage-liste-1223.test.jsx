@@ -77,8 +77,10 @@ describe("la Lage", () => {
   });
   it("l'ordre du Chef (19:40) : le salut en une ligne, la Lage qu'il connaît, « Bei dir », la liste fermée, « Mehr zur Lage » fermé ; aucune explication sur la page", () => {
     const html = zu(liste, { alt: (teil) => <p>ALT-{teil}</p> }), rot = liste.eintraege.filter((e) => e.schwere === "rot" || e.dringend).length;
-    const stellen = ["lgn-gruss", "ALT-oben", "Bei dir", "Was jetzt bei dir liegt", "Mehr zur Lage"].map((x) => html.indexOf(x)); expect(stellen).toEqual([...stellen].sort((a, b) => a - b)); expect(stellen[0]).toBeGreaterThan(0);
+    const stellen = ["lgn-gruss", "ALT-oben", "Bei dir", "Mehr zur Lage"].map((x) => html.indexOf(x)); expect(stellen).toEqual([...stellen].sort((a, b) => a - b)); expect(stellen[0]).toBeGreaterThan(0);
     expect(html).toContain(`${liste.eintraege.length} offen · ${rot} dringend`); expect(html).not.toMatch(/zn-zeile|zn-karte|ALT-rest|Sonst:|Bis:|Mehr dazu|So denkt Josan mit|Deine Aufträge an Josan|Nicht gelesen/);
+    expect(html.split(`${liste.eintraege.length} offen`)).toHaveLength(2);   // une seule ligne le dit
+    const laedt = zu({ ...liste, laedt: ["Aufgaben"] }), text = (x) => x.replace(/<[^>]+>/g, ""); expect(laedt).toContain("data-laedt"); expect(text(laedt)).toBe(text(zu({ ...liste, laedt: [] })));   // la marque ne change aucun mot, donc aucune hauteur
     expect(zu(ungelesen)).toContain("wird gelesen"); expect(zu(ungelesen)).not.toMatch(/\d+ offen/);
   });
 });

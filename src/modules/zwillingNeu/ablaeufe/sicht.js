@@ -9,6 +9,8 @@ import { weitergabePruefen, weitergebenText } from "../../tagesbericht/ablauf.js
 import { rollenVon } from "../../tagesbericht/profilEmpfang.js";
 import { anlassText } from "../../tagesbericht/ablaufSicht.js";
 import { gesteFuer } from "./gesten.js";
+import { textOhne } from "../entscheidung/privat.js";
+import { tagKurz } from "../entscheidung/worte.js";
 import { traegerVon } from "../../planspiel1215/host/plan1222/ablaeufe/traeger.js";
 
 const L = (x) => (Array.isArray(x) ? x : []);
@@ -86,7 +88,7 @@ export function antwortenVon(p, i, ohneJa) {
   };
 }
 
-function eintrag(p, kontext, heute, drole, hand) {
+function eintrag(p, kontext, heute, drole, hand, leser) {
   const i = p.schritt.position - 1, schritte = p.schritte.map((s, k) => ({ nr: s.nr, titel: ablaufName(s.titel), wer: wer(s),
     stand: s.stand === "erledigt" ? "fertig" : k === i ? "jetzt" : s.stand === "storniert" ? "storniert" : "offen", fertigAm: s.stand === "erledigt" ? de(s.erledigt) : null, frist: de(s.frist) }));
   const katalog = p.heute && p.heute.id ? katalogLesbar(katalogHeute()).je.get(p.heute.id) : null;
@@ -103,11 +105,16 @@ function eintrag(p, kontext, heute, drole, hand) {
   e.dahinter = schritte.slice(i + 1).filter((s) => s.stand === "offen").length;
   // la raison écrite par la personne qui a bloqué : le texte de la tâche, déjà ouvert à la Leitung dans « Alle Aufgaben » ; jamais pour une étape de la paie
   if (p.blockGrund && e.stand === "blockiert" && !e.lohn) e.haengt = [satz(`Blockiert: ${p.blockGrund}`), ...e.haengt.slice(1)];
-  const antworten = antwortenVon(p, i, ohneJa);
+  // le jour de la ligne : la Frist, sinon depuis quand ; l'occasion et la raison sont du texte libre : ni examen médical ni papier personnel pour qui n'en a pas le droit
+  e.tag = e.fristTag ? `${e.fristTag < heute ? "seit" : "bis"} ${tagKurz(e.fristTag)}` : e.seit && e.seit.tag ? `seit ${tagKurz(e.seit.tag)}` : "";
+  e.anlass = textOhne(e.anlass, leser); e.haengt = e.haengt.map((t) => textOhne(t, leser));
+  const roh = antwortenVon(p, i, ohneJa), antworten = { ...roh, warum: textOhne(roh.warum, leser) };
   if (e.wartet && antworten.warum) e.haengt = [antworten.warum, ...e.haengt.slice(1)];   // le détail dit la même cause que la carte
   return { ...e, antworten, geste: e.beiMir || e.zustand !== "gruen" || (ohneJa && e.hand && e.hand.recht) ? gesteFuer(e, drole, !!hand) : null };
 }
 
+/** Pas lu reste pas lu (null) ; l'occasion passe la même règle que dans la liste. */
+const fertigOhne = (q, heute, leser) => { const l = fertigHeute(q, heute); return l && l.map((x) => ({ ...x, anlass: textOhne(x.anlass, leser) })); };
 /** @param hand (kettenCode, schritt, stand) → ce profil peut-il donner son oui à ce pas ? (handRecht.js) ; null : pas de oui d'ici.
  *  → { gelesen, zahl, eintraege, haengt, laeuft, beiMir, nichtGelesen } ; `gelesen` faux : aucun nombre (null), jamais 0. */
 export function ablaeufeSicht(quellen, { heute, profil = null, darf = false, hand = null } = {}) {
@@ -117,8 +124,8 @@ export function ablaeufeSicht(quellen, { heute, profil = null, darf = false, han
   // seulement ce que CETTE lecture devait rendre ; la Besetzung, lue après, manque sans rien fausser et se dit au détail
   const nichtGelesen = A.nichtGelesen.filter((n) => ["Laufende Abläufe", "Ketten"].includes(n.quelle)).map((n) => n.text);
   if (!A.punkte) return { gelesen: false, zahl: null, eintraege: [], haengt: null, laeuft: null, beiMir: null, nichtGelesen, fertig: null };
-  const eintraege = ordnen(A.punkte.map((p) => eintrag(p, kontext.get(p.id) || "", heute, darf ? profil : null, hand)), heute), n = (f) => eintraege.filter(f).length;
-  return { gelesen: true, zahl: eintraege.length, eintraege, haengt: n((e) => e.zustand !== "gruen"), laeuft: n((e) => e.zustand === "gruen"), beiMir: n((e) => e.beiMir), nichtGelesen, fertig: fertigHeute(quellen, heute) };
+  const eintraege = ordnen(A.punkte.map((p) => eintrag(p, kontext.get(p.id) || "", heute, darf ? profil : null, hand, profil)), heute), n = (f) => eintraege.filter(f).length;
+  return { gelesen: true, zahl: eintraege.length, eintraege, haengt: n((e) => e.zustand !== "gruen"), laeuft: n((e) => e.zustand === "gruen"), beiMir: n((e) => e.beiMir), nichtGelesen, fertig: fertigOhne(quellen, heute, profil) };
 }
 
 /** Les Abläufe finis aujourd'hui : ils ne comptent plus dans « Laufend », ils restent visibles ici. null = pas lu. */

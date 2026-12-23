@@ -162,7 +162,7 @@
     [
      101,
      209,
-     "Rendu : « ✎ Geändert am … · Bitte erneut lesen » si le fond a changé après la signature (lesungGueltig), bouton « gelesen & verstanden ✓ » / « ✓ Gelesen & verstanden » en canal (data-anker team.ma.brett.gelesen), « ↩ » pour retirer ; mode canal BrettAlsKanal : ligne + fenêtre lecture seule. Aucun signal propre : les cloches sont dans hooks.js. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
+     "Rendu : « ✎ Geändert am … · Bitte erneut lesen » si le fond a changé après la signature (lesungGueltig), bouton « gelesen & verstanden ✓ » / « ✓ Gelesen & verstanden » en canal (data-anker team.ma.brett.gelesen), « ↩ » pour retirer ; mode canal BrettAlsKanal : ligne + fenêtre lecture seule. Aucun signal propre : les cloches sont dans hooks.js. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -177,7 +177,7 @@
     [
      271,
      533,
-     "erinnern → an.erinnern (toast « 🔔 n Erinnerung gesendet ») ; formulaire (Titel, Text, Zielgruppe, Gültig bis, 📎, « Veröffentlichen » data-anker pm-aushang-veroeffentlichen) ; état vide compact ; liste : bouton « Anforderung an Mitarbeiter » (clé anschlaege:anforderung_aus_aushang_1130 → onAnforderung du KommTeam), ✎, ×, bilan Mitarbeiter/Disposition, « N ohne Lesebestätigung », 🔔 Erinnern, jeton « ⚠ n Schichten in Gefahr » (Q2). Le rappel reste un clic : aucun planificateur ne relance. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
+     "erinnern → an.erinnern (toast « 🔔 n Erinnerung gesendet ») ; formulaire (Titel, Text, Zielgruppe, Gültig bis, 📎, « Veröffentlichen » data-anker pm-aushang-veroeffentlichen) ; état vide compact ; liste : bouton « Anforderung an Mitarbeiter » (clé anschlaege:anforderung_aus_aushang_1130 → onAnforderung du KommTeam), ✎, ×, bilan Mitarbeiter/Disposition, « N ohne Lesebestätigung », 🔔 Erinnern, jeton « ⚠ n Schichten in Gefahr » (Q2). Le rappel reste un clic : aucun planificateur ne relance. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -192,7 +192,7 @@
     [
      71,
      139,
-     "speichern : contrôle eintragFehler, envoi, sinon brouillon local (wartet) ; ausstehendeSenden : rejeu de la file, un refus passe « abgelehnt » avec motif ; lectures schichtLesen/liste (l.108-110) ; freigeben (l.112, bureau) ; wacheStarten : rejeu automatique à l'événement « online » (l.120) et au montage (l.122) ; eintraegeFuerDoku : liste pour le livre Einsatzleitung (l.134), [] si clé AUS ou 42501, sinon erreur dite."
+     "speichern : contrôle eintragFehler, envoi, sinon brouillon local (wartet) ; ausstehendeSenden : rejeu de la file, un refus passe « abgelehnt » avec motif ; lectures schichtLesen/liste (l.108-110) ; freigeben (l.112, bureau) ; wacheStarten : rejeu automatique à l'événement « online » (l.120) et au montage (l.122) ; eintraegeFuerDoku : liste pour le livre Einsatzleitung (l.134), [] si clé AUS ou 42501, sinon erreur dite. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -232,12 +232,12 @@
     [
      1,
      105,
-     "Feuille du Sakra (ouverte par BautagebuchKnopf depuis HeuteHeld) : départ du brouillon en attente, du refus (clé abgelehnt_entwurf) ou d'une feuille neuve avec Personal du plan ; schichtLesen (l.64, lecture) pour compléter l'entrée existante, lecture en échec bloque l'envoi ; fotoNehmen → anhangOderOhneNetz (upload, l.77 ; sans réseau « Fotos nachreichen ») ; speichern → bautagebuchRepository.speichern (l.92), toast, solde le refus (abgelehntVerstanden). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 01c82af2eae) ; le contenu du changement n'est pas relu ici."
+     "Feuille du Sakra (ouverte par BautagebuchKnopf depuis HeuteHeld) : départ du brouillon en attente, du refus (clé abgelehnt_entwurf) ou d'une feuille neuve avec Personal du plan ; schichtLesen (l.64, lecture) pour compléter l'entrée existante, lecture en échec bloque l'envoi ; fotoNehmen → anhangOderOhneNetz (upload, l.77 ; sans réseau « Fotos nachreichen ») ; speichern → bautagebuchRepository.speichern (l.92), toast, solde le refus (abgelehntVerstanden). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
     ],
     [
      106,
      188,
-     "Formulaire : Wetter, Temperatur, Leistung, Behinderungen (« gehen als Meldung an die Einsatzleitung »), Mängel, Fotos (6 max), Personal ; bouton « Bautagebuch speichern » ; message « Vom Server abgelehnt … Verstanden ». Les Mängel ne déclenchent aucun signal (seules les Behinderungen sonnent). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 01c82af2eae) ; le contenu du changement n'est pas relu ici."
+     "Formulaire : Wetter, Temperatur, Leistung, Behinderungen (« gehen als Meldung an die Einsatzleitung »), Mängel, Fotos (6 max), Personal ; bouton « Bautagebuch speichern » ; message « Vom Server abgelehnt … Verstanden ». Les Mängel ne déclenchent aucun signal (seules les Behinderungen sonnent). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -257,7 +257,7 @@
     [
      1,
      47,
-     "Bouton « 📓 Bautagebuch » de Heute (HeuteHeld.jsx:19) pour le Sakra de la Schicht seulement (schicht.binSakra), clé doku:bautagebuch, absent sous viewAs ; arme le rejeu (wacheStarten) au montage et affiche « ⚠ Vom Server abgelehnt » ou ⏳. Aucune écriture propre ; aucun rappel si le Sakra n'écrit pas sa journée. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 01c82af2eae) ; le contenu du changement n'est pas relu ici."
+     "Bouton « 📓 Bautagebuch » de Heute (HeuteHeld.jsx:19) pour le Sakra de la Schicht seulement (schicht.binSakra), clé doku:bautagebuch, absent sous viewAs ; arme le rejeu (wacheStarten) au montage et affiche « ⚠ Vom Server abgelehnt » ou ⏳. Aucune écriture propre ; aucun rappel si le Sakra n'écrit pas sa journée. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -372,12 +372,12 @@
     [
      1,
      260,
-     "Écran Dokumentation d'une Abteilung : abteilungenFuer(drole) ; lecture des seuils regelnLesen (l.98) si sonder.doku_schwellen ; anzeigen → zusammenstellen sous mitNetzWache (l.114), refusé hors ligne, aperçu gardé avec clé et sendeRuf ; herunterladen → erstellen (l.152, archive la pièce) + archivMitBelegen (l.156, ZIP) ou PDF ; fuerAuftraggeber → erstellen variante kunde (l.183) ; senden → erstellen (l.199) + fuerEmpfaenger (l.201, fassung sans montants pour le Teamleiter) + pdfDatenUrl + senden (l.207) ; archivListe (l.231) ; regelnSpeichern (l.242). Tout part d'un clic : aucun envoi périodique. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Écran Dokumentation d'une Abteilung : abteilungenFuer(drole) ; lecture des seuils regelnLesen (l.98) si sonder.doku_schwellen ; anzeigen → zusammenstellen sous mitNetzWache (l.114), refusé hors ligne, aperçu gardé avec clé et sendeRuf ; herunterladen → erstellen (l.152, archive la pièce) + archivMitBelegen (l.156, ZIP) ou PDF ; fuerAuftraggeber → erstellen variante kunde (l.183) ; senden → erstellen (l.199) + fuerEmpfaenger (l.201, fassung sans montants pour le Teamleiter) + pdfDatenUrl + senden (l.207) ; archivListe (l.231) ; regelnSpeichern (l.242). Tout part d'un clic : aucun envoi périodique. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
     ],
     [
      261,
      490,
-     "Rendu : DokumentationZwilling (jumeau AlarmZwilling, pièce archivée à son objet) en tête ; pas 1-2-3, choix Abteilung/Zeitraum/Datum/Fokus (Mitarbeiter par liste), cases Vorgangsprotokoll/Belege/Bilder, règle « Abgerechnet als » de l'Einsatzleitung, réglage des Schwellen (« 💾 Schwellen speichern »), « 👁 Inhalt anzeigen », aperçu (Stand, Auffälligkeiten, Offene Posten), boutons « 📄 Als PDF herunterladen », « 🏗 Für den Auftraggeber (PDF) », « Senden an » chefin/teamleiter/master « 📨 Senden », BautagebuchBuero (Einsatzleitung), archive de l'Abteilung ; blobLaden. Les Auffälligkeiten comptées ne partent nulle part. · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici."
+     "Rendu : DokumentationZwilling (jumeau AlarmZwilling, pièce archivée à son objet) en tête ; pas 1-2-3, choix Abteilung/Zeitraum/Datum/Fokus (Mitarbeiter par liste), cases Vorgangsprotokoll/Belege/Bilder, règle « Abgerechnet als » de l'Einsatzleitung, réglage des Schwellen (« 💾 Schwellen speichern »), « 👁 Inhalt anzeigen », aperçu (Stand, Auffälligkeiten, Offene Posten), boutons « 📄 Als PDF herunterladen », « 🏗 Für den Auftraggeber (PDF) », « Senden an » chefin/teamleiter/master « 📨 Senden », BautagebuchBuero (Einsatzleitung), archive de l'Abteilung ; blobLaden. Les Auffälligkeiten comptées ne partent nulle part. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
     ],
     [
      491,
@@ -402,7 +402,7 @@
     [
      561,
      844,
-     "verlaufFuer (journal vif + archive, dédoublonné, ausArchiv), dateiNamenFuer, DOKU_REGELN_KEY, wochenLesen (planungRepository.listWeeks/readWeek l.604/616, lectures), chatsZaehlen (nombres seulement), LESER qualitaet/einsatzleitung (lit aussi bautagebuch eintraegeFuerDoku)/kraftstoff/material/fuhrpark ; stammdatenNorm et lohnMonateLesen (l.713-742 : appels vers la paie lohn/logic, lohnMonatRezept, fuhrparkAbzug, kraftstoff.lohnabzuege — non ouverts, lectures) ; LESER lohn/verwaltung/ln/unterkunft/fahrgemeinschaft/statistik (lohnkostenRepository.liste l.799 — paie-statistique, lecture)/projekte/koordination ; ohneEuro ; début BUECHER. Aucune écriture. · Relu 23.12 (diff depuis 4709fdffb8d) : LESER.statistik reçoit ohnePaie et lohnSumme : AN, ni taux, ni Konfig, ni Sonderfälle ne sont lus, seule la somme déposée par Baustelle entre, et une Baustelle avec Schichten sans somme est marquée lohnkostenFehlen ; sans l'option, la lecture d'hier. Aucune écriture nouvelle. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "verlaufFuer (journal vif + archive, dédoublonné, ausArchiv), dateiNamenFuer, DOKU_REGELN_KEY, wochenLesen (planungRepository.listWeeks/readWeek l.604/616, lectures), chatsZaehlen (nombres seulement), LESER qualitaet/einsatzleitung (lit aussi bautagebuch eintraegeFuerDoku)/kraftstoff/material/fuhrpark ; stammdatenNorm et lohnMonateLesen (l.713-742 : appels vers la paie lohn/logic, lohnMonatRezept, fuhrparkAbzug, kraftstoff.lohnabzuege — non ouverts, lectures) ; LESER lohn/verwaltung/ln/unterkunft/fahrgemeinschaft/statistik (lohnkostenRepository.liste l.799 — paie-statistique, lecture)/projekte/koordination ; ohneEuro ; début BUECHER. Aucune écriture. · Relu 23.12 (diff depuis 4709fdffb8d) : LESER.statistik reçoit ohnePaie et lohnSumme : AN, ni taux, ni Konfig, ni Sonderfälle ne sont lus, seule la somme déposée par Baustelle entre, et une Baustelle avec Schichten sans somme est marquée lohnkostenFehlen ; sans l'option, la lecture d'hier. Aucune écriture nouvelle. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
     ],
     [
      845,
@@ -417,7 +417,7 @@
     [
      1385,
      1650,
-     "senden : idempotence par clientRequestId (meldungenVomTyp l.1384, lecture), archivage vorläufig, saveFile de la pièce, cloche « Dokumentation … » typ dokumentation info à dispo:chefin|teamleiter|master avec la pièce, ziel datencenter (notificationsRepository.sende l.1440), Verlauf dokumentation_gesendet ; archivMitBelegen (ZIP PDF + Belege + inventaire, Verlauf dokumentation_mit_belegen) ; postfachArchiv (ZIP du Postfach, Verlauf postfach_heruntergeladen) ; nacheinander (même clé en série) ; mitWache torWache('dokumentation') avec lectures nurLesen ; wochenMerk. Aucun envoi planifié : seul le Monatsabschluss déclenche des pièces seules."
+     "senden : idempotence par clientRequestId (meldungenVomTyp l.1384, lecture), archivage vorläufig, saveFile de la pièce, cloche « Dokumentation … » typ dokumentation info à dispo:chefin|teamleiter|master avec la pièce, ziel datencenter (notificationsRepository.sende l.1440), Verlauf dokumentation_gesendet ; archivMitBelegen (ZIP PDF + Belege + inventaire, Verlauf dokumentation_mit_belegen) ; postfachArchiv (ZIP du Postfach, Verlauf postfach_heruntergeladen) ; nacheinander (même clé en série) ; mitWache torWache('dokumentation') avec lectures nurLesen ; wochenMerk. Aucun envoi planifié : seul le Monatsabschluss déclenche des pièces seules. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -437,17 +437,17 @@
     [
      1,
      300,
-     "Bautagebuch de l'Einsatzleitung (pur) : importe lib/woche.js weekEinsaetze et lib/lohn.js statusWirkung (paie, non ouverts) ; zusageText/durchText (motif d'Ausfall jamais pour le client)/istText/lnText/planText ; schichtenDerPeriode (5 faces : plan, Zusage conf2, Durchführung, Ist, LN, chats en nombres) ; umplanungen par semaine|jour|Baustelle ; bautagebuch() : règle abgerechnet als (maskieren), Begleitend (Material, Kraftstoff, Fahrten, Fotos, Stellungnahmen, Tausch), beurteileSchicht lève les Auffälligkeiten « Ausfall ohne Grund », « Kritische Baustelle mit Ausfall », « Schicht ohne Zusage », « Leistungsnachweis fehlt » (> lnTage) et les Offene Posten — détecteurs d'événements qui ne vivent que dans la pièce. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
+     "Bautagebuch de l'Einsatzleitung (pur) : importe lib/woche.js weekEinsaetze et lib/lohn.js statusWirkung (paie, non ouverts) ; zusageText/durchText (motif d'Ausfall jamais pour le client)/istText/lnText/planText ; schichtenDerPeriode (5 faces : plan, Zusage conf2, Durchführung, Ist, LN, chats en nombres) ; umplanungen par semaine|jour|Baustelle ; bautagebuch() : règle abgerechnet als (maskieren), Begleitend (Material, Kraftstoff, Fahrten, Fotos, Stellungnahmen, Tausch), beurteileSchicht lève les Auffälligkeiten « Ausfall ohne Grund », « Kritische Baustelle mit Ausfall », « Schicht ohne Zusage », « Leistungsnachweis fehlt » (> lnTage) et les Offene Posten — détecteurs d'événements qui ne vivent que dans la pièce. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
     ],
     [
      301,
      302,
-     "Bautagebuch de l'Einsatzleitung (pur) : importe lib/woche.js weekEinsaetze et lib/lohn.js statusWirkung (paie, non ouverts) ; zusageText/durchText (motif d'Ausfall jamais pour le client)/istText/lnText/planText ; schichtenDerPeriode (5 faces : plan, Zusage conf2, Durchführung, Ist, LN, chats en nombres) ; umplanungen par semaine|jour|Baustelle ; bautagebuch() : règle abgerechnet als (maskieren), Begleitend (Material, Kraftstoff, Fahrten, Fotos, Stellungnahmen, Tausch), beurteileSchicht lève les Auffälligkeiten « Ausfall ohne Grund », « Kritische Baustelle mit Ausfall », « Schicht ohne Zusage », « Leistungsnachweis fehlt » (> lnTage) et les Offene Posten — détecteurs d'événements qui ne vivent que dans la pièce. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
+     "Bautagebuch de l'Einsatzleitung (pur) : importe lib/woche.js weekEinsaetze et lib/lohn.js statusWirkung (paie, non ouverts) ; zusageText/durchText (motif d'Ausfall jamais pour le client)/istText/lnText/planText ; schichtenDerPeriode (5 faces : plan, Zusage conf2, Durchführung, Ist, LN, chats en nombres) ; umplanungen par semaine|jour|Baustelle ; bautagebuch() : règle abgerechnet als (maskieren), Begleitend (Material, Kraftstoff, Fahrten, Fotos, Stellungnahmen, Tausch), beurteileSchicht lève les Auffälligkeiten « Ausfall ohne Grund », « Kritische Baustelle mit Ausfall », « Schicht ohne Zusage », « Leistungsnachweis fehlt » (> lnTage) et les Offene Posten — détecteurs d'événements qui ne vivent que dans la pièce. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
     ],
     [
      303,
      602,
-     "Par Baustelle : Begleitend (Material, Kraftstoff par schichtId d'abord S110-7, Fahrten, Fotos, Stellungnahmen, Tausch), beurteileSchicht appelé jour par jour (détecteur d'Auffälligkeiten), Umplanungen par clé Baustelle (S111-1/2), mois/année en tableaux ; T48 : tableau Bautagebuch (Wetter, Leistung, Behinderungen, Mängel, Personal, Fotos) lu de bautagebuch_eintraege, en variante kunde seulement fuerAuftraggeber (éléments libérés) et photos libérées vers bautagebuchFotos ; vues je Mitarbeiter / je Tag, Kennzahlen sans euro ni motif d'Ausfall pour le client, Eröffnung sur 120 jours de Rückstand. Les Mängel et Behinderungen n'y sont que lus : aucun signal. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
+     "Par Baustelle : Begleitend (Material, Kraftstoff par schichtId d'abord S110-7, Fahrten, Fotos, Stellungnahmen, Tausch), beurteileSchicht appelé jour par jour (détecteur d'Auffälligkeiten), Umplanungen par clé Baustelle (S111-1/2), mois/année en tableaux ; T48 : tableau Bautagebuch (Wetter, Leistung, Behinderungen, Mängel, Personal, Fotos) lu de bautagebuch_eintraege, en variante kunde seulement fuerAuftraggeber (éléments libérés) et photos libérées vers bautagebuchFotos ; vues je Mitarbeiter / je Tag, Kennzahlen sans euro ni motif d'Ausfall pour le client, Eröffnung sur 120 jours de Rückstand. Les Mängel et Behinderungen n'y sont que lus : aucun signal. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
     ],
     [
      603,
@@ -502,7 +502,7 @@
     [
      1,
      151,
-     "LN-Buch pur : relit dateien/logic.js postfachLn par bloc de semaine, ouverture cumulative (vorher, F11), anfOffen sous la clé ln:anfrage_ma_erfuellt_1121 ; Auffälligkeiten « Leistungsnachweis fehlt » (> lnTage 7), « Abgerechnet ohne Nachweis », « Anforderung mehrfach gemahnt » (≥2 Mahnungen), « Klärungsfall offen » (> problemTage) — événements détectés dans le livre seulement, aucun signal sorti, aucun niveau lu. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
+     "LN-Buch pur : relit dateien/logic.js postfachLn par bloc de semaine, ouverture cumulative (vorher, F11), anfOffen sous la clé ln:anfrage_ma_erfuellt_1121 ; Auffälligkeiten « Leistungsnachweis fehlt » (> lnTage 7), « Abgerechnet ohne Nachweis », « Anforderung mehrfach gemahnt » (≥2 Mahnungen), « Klärungsfall offen » (> problemTage) — événements détectés dans le livre seulement, aucun signal sorti, aucun niveau lu. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
