@@ -3,7 +3,7 @@ PRÊT · clavier et lecteur d'écran au bureau · c4/app-tastatur-1223 @ bd37980
 - Clé AN, `src/lib/tastatur1223.js` : une fenêtre prend le focus, Tab y tourne, Échap appuie sur SON bouton « Schließen / × / Abbrechen » (sa question « nicht gespeichert » vient donc aussi), le focus revient au bouton d'origine. Champs et boutons réduits à un signe reçoivent un nom.
 - Échap ne ferme pas : depuis un champ, pendant une signature (feuille de l'Übergabeprotokoll), sans bouton de fermeture visible.
 - Hors clé : `aria-label` sur les boutons muets de 19 écrans, jamais montré. Fichiers épinglés (App.jsx, Stammdaten, Lohn, Verwaltung, Datencenter…) non touchés : nommés seulement clé AN.
-- Vu dans l'app construite, chefin, 1440, clé AN : 11 écrans, 0 bouton muet (124 avant), 19 champs sans autre nom que leur texte d'exemple (215 avant sur 7 écrans). 6 fenêtres essayées : Tab ne sort jamais ; 5 se ferment à Échap, la 6e porte une signature.
+- Vu dans l'app construite, chefin, 1440, clé AN : 11 écrans, 0 bouton muet (124 avant), 19 champs sans autre nom que leur texte d'exemple (215 avant sur 7 écrans). 5 fenêtres essayées : Tab ne sort jamais ; 4 se ferment à Échap, la 5e porte une signature.
 - **Pas vu** : les autres profils, le téléphone, un vrai lecteur d'écran.
 - **Tests** : 8 du banc, UTC et Berlin. 2147 fichiers des modules touchés : 6 rouges de moi, corrigés et rejoués verts ; les autres rouges sont aussi sur 6e4abeff5d9.
 
