@@ -35,6 +35,10 @@ describe('planspielFassung · direkt · haeuser', () => {
     expect(D1.bahn).toHaveLength(7); for (const r of D1.bahn) expect(r.flat()).toHaveLength(2); expect(Object.keys(D1.bruecke)).toHaveLength(8); expect(D1.bruecke.person_regel.x).toBe(1)
     expect(KENN['schicht:0-2']).toEqual(KENN['schicht:2026-03-02:0-2'])
   })
+  it('G2: jede Schicht trägt ihre Kennung (Kasten und Tag); eine neue Uhrzeit ändert sie nicht, das Zusammenlegen auch nicht', () => {
+    const w = welt(), kn = (x) => haeuserForm(x).D1.o.filter((o) => o.a === 'schicht').map((o) => o.kn), vor = kn(w), n = haeuserForm(w).D1.o.length; expect(vor.length).toBeGreaterThan(1); for (const k of vor) expect(k).toMatch(/^\d+-2$/)
+    for (const o of w.BAU['profil/einsatzleiter'].m.objekte) o.unter = o.unter.replace('Früh', 'Spät'); expect(kn(w)).toEqual(vor); expect(haeuserForm(w).D1.o).toHaveLength(n); expect(haeuserForm(w).D1.o.filter((o) => o.a !== 'schicht' && 'kn' in o)).toEqual([])
+  })
   it('was der Plan über eine Schicht sagt, liegt einmal in D1.inf, und jedes Ding dieser Schicht zeigt darauf; ohne Angaben ändert sich nichts', () => {
     const w = welt(), A = [{ k: 'treffpunkt', text: 'Tor <3>' }, { k: 'auftrag', text: 'A-2026-12' }, { k: 'hinweis', text: 'Notiz im Plan, öffnen', zu: 1, ziel: '/?ort=%2Fplan' }], S = w.BAU['profil/einsatzleiter'].m.objekte
     S[0].auskunft = A; w.BAU.wochenplan.m.objekte = [{ ...S[0], kurz: 'anders' }]; const { D1 } = haeuserForm(w), ein = D1.o.filter((d) => d.a === 'schicht' && d.i != null)

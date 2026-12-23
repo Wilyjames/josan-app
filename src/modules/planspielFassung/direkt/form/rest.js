@@ -3,6 +3,8 @@
 import { s, zc } from './worte.js'
 import { dranFuerFall } from '../dran.js'
 import { WER } from '../faelle/lage.js'
+import { kopfForm } from '../kopf/form.js'
+import { berlin } from '../kontext.js'
 
 /** Häuser der App → Kürzel der Stadt */
 export const ORT = { einsatzleitung: 'el', wochenplan: 'el', mitarbeiter: 'mi', sakra: 'sa', berichte: 'ln', projektmanager: 'pm', projekte: 'pm', teamleiter: 'tl', antraege: 'tl', fuhrpark: 'fp', fahrgemeinschaft: 'fg', kraftstoff: 'kr', unterkunft: 'uk', material: 'ma', verwaltung: 'vw', qm: 'qm', kommunikation: 'ko', finanzen: 'st', statistiker: 'st', chefin: 'gf', signale: 'rs', administrator: 'ad', lohn: 'lo', zwilling: 'zw' }
@@ -128,7 +130,7 @@ function einstellen(S) {
 
 /**
  * Alles zusammen. `D1`, `KENN` (Kennung → Plätze) und `mitarbeiter` (Stammdatei, in der Reihenfolge von D1) sind Pflicht; jeder andere Teil darf fehlen.
- * → D2 { f, e, t, w, hl, ar, t0, zs, za, m, um, sh, pr, si, ab, ei } ; fehlt etwas, dazu `ng`: [[Abschnitt, Grund] …].
+ * → D2 { f, e, t, w, hl, ar, t0, zs, za, m, um, sh, pr, si, ab, ei, kz } ; fehlt etwas, dazu `ng`: [[Abschnitt, Grund] …].
  */
 export function restForm({ D1, KENN, mitarbeiter, heute, kw, jetzt, BAU = null, VERLAUF = null, FAELLE = null, MOTOREN = null, STUNDE = null, PROFILE = null, SIGNALE = null, ABLAEUFE = null, EINSTELLEN = null, kommtH = null, haltS = null, DRAN = null }) {
   const ng = [], F = finder(D1, mitarbeiter)
@@ -141,6 +143,8 @@ export function restForm({ D1, KENN, mitarbeiter, heute, kw, jetzt, BAU = null, 
   if (kommtH && m.kommt && m.kommt.k) { const von = { '1h': kommtH.h1, heute: kommtH.heute, 7: kommtH.h7 }; for (const h of m.kommt.k.h) Object.assign(h, von[h.k]); if (kommtH.hUhr) m.kommt.k.hUhr = kommtH.hUhr }
   if (haltS && m.halt && m.halt.h) { m.halt.h.s = haltS.s; if (haltS.sUhr) m.halt.h.sUhr = haltS.sUhr }
   const D2 = { f, e: v.e, t: v.t, w: v.w, hl: v.hl, ar: v.ar, t0: v.t0, zs: v.zs, za: v.za, m, um: s(MOTOREN && MOTOREN.quelle), sh: teil('stunde', STUNDE, () => stunde(STUNDE, KENN)), pr: teil('profile', PROFILE, () => profile(PROFILE)), si: teil('signale', SIGNALE, () => signale(SIGNALE)), ab: teil('ablaeufe', ABLAEUFE, () => ablaeufe(ABLAEUFE)), ei: teil('einstellen', EINSTELLEN, () => einstellen(EINSTELLEN)) }
+  /* G11: die Zahlen im Kopf der Stadt, eine Rechnung für alle, die sie zeigen */
+  D2.kz = STUNDE && STUNDE.schichten ? teil('kopfzahlen', 1, () => kopfForm({ schichten: STUNDE.schichten, faelle: faelle || null, heute, uhr: berlin(jetzt).uhr, KENN }, { s, bsI: F.bsI, ROLLE })) : null   // ohne die Woche sagt es schon „stunde“
   if (VERLAUF && VERLAUF.abgeschnitten) ng.push(['verlauf', 'nur die letzten Einträge gelesen'])
   if (ng.length) D2.ng = ng
   return D2

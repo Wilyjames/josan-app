@@ -8,7 +8,8 @@ import { createPortal } from "react-dom";
 import { Blatt, Knopf, Gesten, Laden, Fehler } from "../../planspiel1215/host/plan1222/design/Bauteile.jsx";
 import { PLAN_DESIGN_CSS } from "../../planspiel1215/host/plan1222/design/stil.js";
 import { ALTBAU_CSS } from "../../planspiel1215/host/plan1222/design/altbau.css.js";
-import { AUFTRAG_PORTEN, jaSagen, neinSagen, rueckgaengigMachen } from "../../../lib/vernetzung/ausfuehren.js";
+import { AUFTRAG_PORTEN, jaSagen, neinSagen, rueckgaengigMachen, vorschlagAnnehmen } from "../../../lib/vernetzung/ausfuehren.js";
+import { zusatzGeste } from "../../../lib/vernetzung/pflege1223.js";
 import { ausfuehrerAn } from "../../../lib/vernetzung/leser.js";
 import { gesteVon } from "../../../lib/vernetzung/gesten.js";
 import { wirkungLaden } from "../../../lib/vernetzung/lauf.js";
@@ -16,12 +17,12 @@ import { sGet } from "../../../lib/storage.js";
 import { innenStammdatenLesen } from "../../planspiel1215/host/innen.js";
 import { uhrzeitBerlin } from "../../zwillingRegler/vernetzung/auftragText.js";
 import { KANAL, vonDerSeite, antwort } from "../geste/vertrag.js";
-import { AN_MARKE, WARUM, antwortWahl, moeglich, standNachricht } from "./vertrag.js";
+import { AN_MARKE, WARUM, antwortWahl, standNachricht } from "./vertrag.js";
 import { lesen, antwortTun, zurueck } from "./tun.js";
 import { worteNeu } from "./worte.js";
 
 const PORTEN = {
-  an: ausfuehrerAn, auftraege: AUFTRAG_PORTEN, gestenLaden: wirkungLaden, gesteVon, jaSagen, neinSagen, rueckgaengigMachen,
+  an: ausfuehrerAn, auftraege: AUFTRAG_PORTEN, gestenLaden: wirkungLaden, gesteVon, zusatz: zusatzGeste, jaSagen, vorschlagAnnehmen, neinSagen, rueckgaengigMachen,
   zustaendig: () => import("../../zwillingNeu/mein/zustaendig.gen.json").then((m) => m.default),
   worte: async () => { const [st, verwaltung] = await Promise.all([innenStammdatenLesen().catch(() => ({})), sGet("state:verwaltung", null).catch(() => null)]); return worteNeu({ mitarbeiter: st.mitarbeiter, verwaltung }); },
 };
@@ -53,7 +54,7 @@ export function AntwortBlatt({ wahl, porten, onEnde, onZu }) {
   const ref = useRef(null), [r, setR] = useState(null), [worte, setWorte] = useState(null), [an, setAn] = useState(null), [grund, setGrund] = useState(""), [laeuft, setLaeuft] = useState(null), [aus, setAus] = useState(null), [nr, setNr] = useState(0);
   useEffect(() => { const d = ref.current; if (d && !d.open) { if (d.showModal) d.showModal(); else d.setAttribute("open", ""); } return () => { if (d && d.open && d.close) d.close(); }; }, []);
   useEffect(() => { let lebt = true; Promise.all([lesen(porten), porten.worte().catch(() => worteNeu())]).then(([x, w]) => { if (!lebt) return; setWorte(() => w); setR(x); }); return () => { lebt = false; }; }, [porten, nr]);
-  const g = r && r.gelesen ? r.gruppen.find((x) => x.id === wahl.gruppe) || null : null, darf = !!g && moeglich(g.status, g.g || {}).includes(wahl.tun), einzeln = !!(g && wahl.tun === "ja" && g.g && g.g.vorJa);
+  const g = r && r.gelesen ? r.gruppen.find((x) => x.id === wahl.gruppe) || null : null, darf = !!g && g.darf.includes(wahl.tun), einzeln = !!(g && wahl.tun === "ja" && g.g && g.g.vorJa);
   // tout coché d'avance seulement si cela se défait ou n'écrit rien ; sinon la personne coche elle-même
   const vor = useMemo(() => (!g ? new Set() : new Set(g.auftraege.length === 1 || (!einzeln && (wahl.tun !== "ja" || (g.g && g.g.rueckgaengig))) ? g.auftraege.map((a) => a.id) : [])), [g, einzeln, wahl.tun]);
   const gew = an || vor, l = g ? g.auftraege.filter((a) => gew.has(a.id)) : [], offen = darf && !aus;
@@ -73,7 +74,7 @@ export function AntwortBlatt({ wahl, porten, onEnde, onZu }) {
                 : !g ? <p role="status">Diese Frage ist nicht mehr offen. Jemand hat sie schon beantwortet.</p>
                   : !darf ? <p role="status">Die App kann diesen Schritt nicht selbst ausführen.</p>
                     : <><p><strong>{g.thema}</strong></p><p>{WAS[wahl.tun](g.g)}</p>
-                      {g.mindestens ? <p>Der Server liefert höchstens 200 auf einmal. Danach siehst du die nächsten.</p> : null}
+                      {g.mindestens ? <p>Der Server liefert nicht alle auf einmal. Danach siehst du die nächsten.</p> : null}
                       {einzeln ? <p>Diese Freigabe geht nur einzeln.</p> : g.auftraege.length > 1 ? <Gesten><Knopf gesperrt={laeuft !== null ? "Wird gespeichert" : ""} onClick={() => setAn(l.length === g.auftraege.length ? new Set() : new Set(g.auftraege.map((a) => a.id)))}>{l.length === g.auftraege.length ? "Keine auswählen" : `Alle ${g.auftraege.length} auswählen`}</Knopf></Gesten> : null}
                       {wahl.tun === "ja" ? null : <label className="pfa-grund">Grund (freiwillig)<input type="text" maxLength={260} value={grund} disabled={laeuft !== null} autoComplete="off" onChange={(e) => setGrund(e.target.value)} /></label>}
                       <ul className="pfa-liste" aria-label="Betroffen">{g.auftraege.map((a) => <li key={a.id}><label><input type={einzeln ? "radio" : "checkbox"} name="pfa" checked={gew.has(a.id)} disabled={laeuft !== null} onChange={() => um(a.id)} /><span>{worte(a)}<small>{a.einspruch_bis && g.status === "einspruch_frist" ? `läuft von allein am ${uhrzeitBerlin(a.einspruch_bis)} Uhr` : `vorgeschlagen am ${uhrzeitBerlin(a.erstellt_am)} Uhr`}</small></span></label></li>)}</ul>
