@@ -3,6 +3,10 @@
 **Les mots du Chef :**
 > « Même l'app cote mitarbeiter doit être complètement auditée pour corriger tous les erreurs, tous les rouges et même les problèmes de CSS. Demande à l'autre compte de s'en occuper. »
 
+> (11:38) « Ce n est pas seulement sur le telefone meme sur lordinateur »
+
+**Donc aussi sur l'ordinateur :** chaque écran du Mitarbeiter est ouvert et mesuré à 360 ET à 1024 et 1440 (bureau, souris, clavier), pas seulement sur le téléphone. Même chose pour les bancs de vitesse.
+
 Il le demande pour la deuxième fois aujourd'hui (ordre 3, partie B, ligne MA). Une seule fenêtre (MA-TELEFON) pour tout le téléphone du Mitarbeiter ne suffit pas : elle fait un très bon travail sans réseau, mais aucun tableau ne dit que **chaque** écran a été ouvert, mesuré et corrigé. C'est ce qu'il attend.
 
 ## Ce qui existe déjà : on complète, on ne recommence pas
@@ -17,11 +21,11 @@ Il le demande pour la deuxième fois aujourd'hui (ordre 3, partie B, ligne MA). 
 | **MA-2 · Meine Nachweise** | Zeiten, Tagesbericht (tous les statuts, un jour passé, un jour futur), photo et signature du LN, Checkliste, Material demandé et rendu, PSA, Unfall, Verbandbuch, Qualifikationen et leurs dates |
 | **MA-3 · Meine Sachen** | Abrechnungen (lire, ouvrir, télécharger), Dokumente, Urlaub, Krank, Vorschuss, autres Anträge, Tank, Fahrzeug et Übernahme, Unterkunft, Profil, Einstellungen, Sprache, Chat, Mitteilungen, cloche, Suche, Hilfe et Tutorial, installation de l'app |
 | **MA-TELEFON** (continue) | réseau coupé 8 s et 5 min, vieux téléphone, reprise, ouverture |
-| **MA-CSS** (CSS-TELEFON continue ici) | chaque écran ci-dessus à **320, 360, 390, 414 et 768**, clair et sombre, texte du téléphone agrandi à 130 %, clavier ouvert, téléphone couché |
+| **MA-CSS** (CSS-TELEFON continue ici) | chaque écran ci-dessus à **320, 360, 390, 414, 768, 1024 et 1440**, clair et sombre, texte du téléphone agrandi à 130 %, clavier ouvert, téléphone couché |
 | **MA-RECETTE** | n'écrit aucun code : rejoue chaque correction dans l'app montée |
 
 ## La méthode, la même pour tous
-1. **Un tableau par fenêtre, `inventaire/MA-<…>.md` : une ligne par écran ET par geste.** Colonnes : écran ou geste · ouvert à 360 (heure) · juste ? · compréhensible ? · rapide ? · erreurs de la console · CSS aux cinq largeurs · défaut · correction (sha) · preuve après. Deux états seulement : FAIT ou MANQUE. **Un écran qui n'est pas dans le tableau compte comme MANQUE.** La liste des écrans se calcule depuis le code (routes, onglets, fenêtres ouvertes par le Mitarbeiter), pas de mémoire.
+1. **Un tableau par fenêtre, `inventaire/MA-<…>.md` : une ligne par écran ET par geste.** Colonnes : écran ou geste · ouvert à 360 (heure) · juste ? · compréhensible ? · rapide ? · erreurs de la console · CSS aux sept largeurs · défaut · correction (sha) · preuve après. Deux états seulement : FAIT ou MANQUE. **Un écran qui n'est pas dans le tableau compte comme MANQUE.** La liste des écrans se calcule depuis le code (routes, onglets, fenêtres ouvertes par le Mitarbeiter), pas de mémoire.
 2. **Quatre personnes différentes** au banc : une Schicht aujourd'hui ; aucune Schicht cette semaine ; Schicht de nuit avec Unterkunft ; conducteur avec véhicule et Tank. En plus : un compte tout neuf sans aucune donnée.
 3. **« Tous les rouges », c'est trois choses** : a) les tests rouges de la suite entière qui touchent le Mitarbeiter ; b) les erreurs réelles de l'app (liste ci-dessous, et la console du navigateur sur chaque écran : zéro) ; c) chaque rouge affiché au Mitarbeiter : est-il vrai, dit-il quoi faire, disparaît-il quand c'est fait ?
 4. **CSS, mesuré et pas jugé à l'œil** (script de CSS-SOCLE) : rien coupé, rien caché par la barre du bas ou le clavier, rien qui déborde, zone du doigt 44 × 44, texte jamais sous 12, contraste 4,5, une seule couleur par sens.
