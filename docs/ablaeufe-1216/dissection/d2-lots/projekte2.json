@@ -916,7 +916,7 @@
     "projekte.kontrolleNachfuehrenAuto"
    ],
    "profil": "qm",
-   "droit": "src/lib/roles.js:1608 (qm_freigabe : master, chefin, teamleiter, qm) ; porte src/modules/projekte/qmFreigabe.js:211 (torWache('qm_freigabe'))",
+   "droit": "src/lib/roles.js:1608 (qm_freigabe : master, chefin, teamleiter, qm) ; porte src/modules/projekte/qmFreigabe.js:213 (torWache('qm_freigabe'))",
    "peutAussi": [
     "master",
     "chefin",
@@ -960,7 +960,7 @@
      ],
      "schwelle": "la version libérée ≠ version suivie, ET le modèle de cette version a passé ses bancs (contrôle documentaire du déploiement) ; jamais pour un modèle inconnu (vorlageVon l.83)",
      "sichtbar": "cloche « QM-Freigabe erteilt (Zwilling) » au qm et à la chefin + Verlauf",
-     "zurueck": "freigabeZurueckziehen avec motif (src/modules/projekte/qmFreigabe.js:174)",
+     "zurueck": "freigabeZurueckziehen avec motif (src/modules/projekte/qmFreigabe.js:176)",
      "brancher": "Wächter de version au chargement qui sonne le qm (niveau 1) ; libération automatique seulement à niveau ≥ 4 — domaine konformitaet"
     }
    },
@@ -992,7 +992,7 @@
   {
    "id": "projekte.qmFreigabeZurueckziehen",
    "titre_de": "QM-Freigabe einer Vorlage zurückziehen (mit Grund)",
-   "fichier_ligne": "src/modules/projekte/qmFreigabe.js:174",
+   "fichier_ligne": "src/modules/projekte/qmFreigabe.js:176",
    "appels": [
     "src/modules/projekte/qmFreigabe.js:189"
    ],
@@ -1016,7 +1016,7 @@
    "declencheur": "clic",
    "suivants": [],
    "profil": "qm",
-   "droit": "src/lib/roles.js:1608 (qm_freigabe : master, chefin, teamleiter, qm) ; porte src/modules/projekte/qmFreigabe.js:211 (torWache('qm_freigabe'))",
+   "droit": "src/lib/roles.js:1608 (qm_freigabe : master, chefin, teamleiter, qm) ; porte src/modules/projekte/qmFreigabe.js:213 (torWache('qm_freigabe'))",
    "peutAussi": [
     "master",
     "chefin",

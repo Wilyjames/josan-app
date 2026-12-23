@@ -852,7 +852,7 @@
      "cible": "plan:week:<tag> rechnr=\"\" re=\"\""
     }
    ],
-   "ecran": "BaustellenPostfach › Rechnung (src/modules/dateien/components/BaustellenPostfach.jsx:1424)",
+   "ecran": "BaustellenPostfach › Rechnung (src/modules/dateien/components/BaustellenPostfach.jsx:1425)",
    "bouton": "🗑 Rechnungs-Zuordnung entfernen",
    "suivants": [
     "dateien.rechnungZuordnen"

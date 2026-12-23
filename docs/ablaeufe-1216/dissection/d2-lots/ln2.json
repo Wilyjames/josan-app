@@ -1117,7 +1117,7 @@
     },
     {
      "type": "toast",
-     "ou": "src/modules/ln/hooks.js:479",
+     "ou": "src/modules/ln/hooks.js:477",
      "quoi": "« LN-Zeitraum akzeptiert »",
      "devrait": false
     }
@@ -2315,9 +2315,9 @@
    "declencheur": "clic",
    "id": "ln.tankbelegDateiWiederherstellen",
    "titre_de": "Tankbeleg-Datei wiederherstellen",
-   "fichier_ligne": "src/modules/ln/hooks.js:953",
+   "fichier_ligne": "src/modules/ln/hooks.js:952",
    "appels": [
-    "src/modules/ln/hooks.js:953",
+    "src/modules/ln/hooks.js:952",
     "src/modules/ln/managementRepository.js:1109"
    ],
    "ecrit": [

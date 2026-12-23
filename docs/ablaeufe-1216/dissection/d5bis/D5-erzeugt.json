@@ -1824,7 +1824,7 @@
    "folge": [],
    "signale": [],
    "fuer": null,
-   "notiz": "src/modules/autopilotPlanung/tauschAuto.js:21 : éteint (décision du 14.12), ne part jamais aujourd'hui.",
+   "notiz": "src/modules/autopilotPlanung/tauschAuto.js:23 : éteint (décision du 14.12), ne part jamais aujourd'hui.",
    "aktiv": false,
    "wo": [
     "src/modules/autopilotPlanung/tauschAuto.js:44",

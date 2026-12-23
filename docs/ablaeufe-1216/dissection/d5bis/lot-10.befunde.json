@@ -115,7 +115,7 @@
         "beleg": "supabase/functions/ln-mail/index.ts:514"
       },
       "erkennung": {
-        "heute": "faellig() supabase/functions/ln-mail/index.ts:280 (Cron ln-mail, Dienstschlüssel supabase/functions/ln-mail/index.ts:491)",
+        "heute": "faellig() supabase/functions/ln-mail/index.ts:284 (Cron ln-mail, Dienstschlüssel supabase/functions/ln-mail/index.ts:491)",
         "fehlt_de": null
       },
       "signal": {

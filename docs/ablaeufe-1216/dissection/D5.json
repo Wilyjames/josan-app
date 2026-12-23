@@ -1865,7 +1865,7 @@
    "folge": [],
    "signale": [],
    "fuer": null,
-   "notiz": "src/modules/autopilotPlanung/tauschAuto.js:21 : éteint (décision du 14.12), ne part jamais aujourd'hui.",
+   "notiz": "src/modules/autopilotPlanung/tauschAuto.js:23 : éteint (décision du 14.12), ne part jamais aujourd'hui.",
    "aktiv": false,
    "wo": [
     "src/modules/autopilotPlanung/tauschAuto.js:44",
@@ -15548,7 +15548,7 @@
     "beleg": "supabase/functions/ln-mail/index.ts:514"
    },
    "erkennung": {
-    "heute": "faellig() supabase/functions/ln-mail/index.ts:280 (Cron ln-mail, Dienstschlüssel supabase/functions/ln-mail/index.ts:491)",
+    "heute": "faellig() supabase/functions/ln-mail/index.ts:284 (Cron ln-mail, Dienstschlüssel supabase/functions/ln-mail/index.ts:491)",
     "fehlt_de": null
    },
    "signal": {
@@ -23391,7 +23391,7 @@
    "text_de": "Termin des Versandplans (wöchentlich/täglich) eines Büro-Projekts ist erreicht; Tic über pg_cron ln-mail (aktion faellig)",
    "beleg": "supabase/functions/ln-mail/index.ts:514",
    "erkennung": {
-    "heute": "faellig() supabase/functions/ln-mail/index.ts:280 (Cron ln-mail, Dienstschlüssel supabase/functions/ln-mail/index.ts:491)",
+    "heute": "faellig() supabase/functions/ln-mail/index.ts:284 (Cron ln-mail, Dienstschlüssel supabase/functions/ln-mail/index.ts:491)",
     "fehlt_de": null
    },
    "signal": {
@@ -25623,7 +25623,7 @@
    "id": "S.tausch.freigabe_false",
    "art": "garde_aus",
    "deckel": 3,
-   "beleg": "src/modules/autopilotPlanung/tauschAuto.js:21",
+   "beleg": "src/modules/autopilotPlanung/tauschAuto.js:23",
    "text_de": "Tausch nie automatisch, nur Knopf (Entscheidung der Eigentuemerin 11.08)",
    "als_regler_de": "Regler 'Tausch automatisch eintragen' an/aus, Default aus",
    "lot": 2
@@ -25794,7 +25794,7 @@
    "id": "D5.schutz.lohnSchrittNieSelbst",
    "art": "lohn_nach_ja",
    "deckel": 3,
-   "beleg": "src/modules/planspiel1215/lesen/signale.js:257",
+   "beleg": "src/modules/planspiel1215/lesen/signale.js:264",
    "text_de": "Ereignisstart in einen Lohn-Schritt (nicht_anwendbar grund lohn) wird als 'grau, startet nie von selbst, nur mit Ja' ausgewiesen (signale.js:276).",
    "als_regler_de": "Höchststufe je Lohn-Schritt, Standard 3.",
    "lot": 4
