@@ -1,0 +1,17 @@
+// C4-ABNAHME-3 · 23.12.2026 — le bouton « Entwurf in das Baustellen-Postfach legen » crée-t-il encore la Checkliste, carte lue et carte en panne ? KARTE=<clés.tsv> [NUR_PANNE=1] node …/checkliste-knopf.mjs <dist> /postfach <dossier images>
+import path from "node:path";
+const { bankStarten } = await import(process.cwd() + "/scripts/planspiel-abnahme-1222/bank.mjs");
+const bank = await bankStarten({ karte: process.env.KARTE, an: [], dist: path.resolve(process.argv[2]) });
+for (const kaputt of process.env.NUR_PANNE ? [true] : [false, true]) { const s = await bank.sitzung({ drole: "chefin", breite: 1440, planspiel: false }), p = s.page, W = [];
+  s.ctx.on("request", (q) => { if (/dokument_setzen/.test(q.url())) { const d = JSON.parse(JSON.parse(q.postData()).p_dok); W.push(d.vorlage + " · Version " + d.version); } if (/verlauf_anhaengen/.test(q.url())) for (const e of JSON.parse(q.postData()).p_eintraege) if (e.domaene === "dateien") W.push(e.aktion + " · " + (/automatisch/.test(e.akteur) ? e.akteur : "die Person")); });
+  if (kaputt) { s.stoerung = (pf, m) => m === "GET" && /\/app_config$/.test(pf); await p.reload({ waitUntil: "domcontentloaded" }); await p.waitForSelector("nav", { timeout: 60000 }); await s.ruhig(12000); await p.waitForTimeout(12000); }
+  await s.geh(process.argv[3] || "/checkliste"); await s.ruhig(9000); await p.waitForTimeout(5000);
+  const vorher = W.length, K = '[data-anker="checkliste.entwurf-speichern"]'; console.log(kaputt ? "== PANNE" : "== Karte da", new URL(p.url()).pathname, "| von selbst geschrieben:", vorher);
+  const zeig = async () => p.evaluate(() => [...document.querySelectorAll("main button, main [role=button], main select, main input")].slice(0, 60).map((b) => (b.tagName + ":" + (b.innerText || b.placeholder || b.value || b.title || "")).replace(/\s+/g, " ").slice(0, 60)).join(" | "));
+  const drueck = (re, sel = "main button, main [role=button], main a, [role=dialog] button, .phc button, button") => p.evaluate(([re, sel]) => { const r = new RegExp(re); const b = [...document.querySelectorAll(sel)].find((b) => b.offsetWidth && r.test(b.innerText.replace(/\s+/g, " ").trim())); if (b) b.click(); return b ? b.innerText.replace(/\s+/g, " ").slice(0, 60) : null; }, [re, sel]);
+  const da = () => p.evaluate(() => [...document.querySelectorAll("button")].some((b) => b.offsetWidth && b.innerText.trim() === "Checkliste"));
+  for (const re of ["Musterstadt Gbf", "Beispielhausen", "Probeheim", "Testdorf"]) { if (await da()) break; console.log("   Baustelle:", await drueck(re)); await p.waitForTimeout(4000); }
+  console.log("   öffnet:", await drueck("^Checkliste$")); await p.waitForTimeout(6000); if (!(await p.$(K))) { console.log("   A-Nummer:", await p.evaluate(() => { const b = document.querySelector('[data-anker="phasec.anr-waehlen"]'); if (b) b.click(); return b && b.innerText; })); await p.waitForTimeout(4000); }
+  if (!(await p.$(K))) { console.log("   KNOPF NICHT DA. Zu sehen:", (await zeig()).slice(0, 1500)); await s.bild(`${process.argv[4]}/knopf-${kaputt}.png`); await s.zu(); continue; }
+  console.log("   Knopf:", await p.$eval(K, (b) => b.innerText)); await p.click(K); await p.waitForTimeout(6000); console.log("   nach dem Klick:", W.slice(vorher).join(" ; ") || "nichts geschrieben", "| Meldung:", (await p.evaluate(() => [...document.querySelectorAll('[role=status],[role=alert],[class*=toast]')].map((x) => x.innerText).filter(Boolean).join(" / "))).slice(0, 200)); await s.zu(); }
+await bank.zu(); process.exit(0);
