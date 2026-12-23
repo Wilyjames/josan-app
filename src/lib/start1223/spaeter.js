@@ -55,10 +55,10 @@ export function einreihen(rechnen, melden) {
 
 export function useSpaeter(rechnen, deps, { leer = undefined, bereit = true, wer = "" } = {}) {
   const an = spaeterAn(), warten = an && !!bereit;
-  const sofort = useMemo(() => (warten ? leer : zuEnde(rechnen)), [warten, ...deps]);   // eslint-disable-line react-hooks/exhaustive-deps
+  const sofort = useMemo(() => (warten ? leer : zuEnde(rechnen)), [warten, ...deps]);   // eslint-disable-line react-hooks/exhaustive-deps, react-hooks/use-memo -- la liste vient de l'appelant, comme pour useMemo
   const [spaet, setSpaet] = useState(null);   // { wer, wert, fehler }
   useEffect(() => {
-    if (!warten) { setSpaet(null); return undefined; }
+    if (!warten) { setSpaet(null); return undefined; }   // eslint-disable-line react-hooks/set-state-in-effect -- oublier la valeur gardée ; déjà null (toujours, clé AUS) : aucun rendu de plus
     return einreihen(rechnen, (wert, fehler) => setSpaet({ wer, wert, fehler }));
   }, [warten, wer, ...deps]);   // eslint-disable-line react-hooks/exhaustive-deps
   if (!warten) return sofort;

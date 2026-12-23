@@ -137,9 +137,14 @@ export const START_APP = Object.freeze([
     "[drole,vwSchale,data.stammdaten,data.weeks]);"
   ]
 ].map((p) => Object.freeze(p)));
+const START_ERST = Object.freeze([["import { istOkInWoche } from \"../lib/start1223/istWoche.js\";", ""], START_APP[6]]);
 export function ohneStart(text, pfad) {
   const t = String(text);
   if (!norm(pfad).endsWith("src/legacy/App.jsx")) return t;
+  if (t.includes(START_ERST[0][0]) && !t.includes(START_APP[0][0])) {   // la première écriture (6dfcb148d2c) : deux compléments seulement
+    if (START_ERST.some(([neu]) => t.split(neu).length !== 2)) throw new Error(`${pfad} : complément inconnu de perf:app_start_spaeter_1223 (première écriture)`);
+    return START_ERST.reduce((x, [neu, alt]) => x.replace(neu, () => alt), t);
+  }
   const n = START_APP.map(([neu]) => t.split(neu).length - 1);
   if (n.every((x) => x === 0)) return t;
   if (n.some((x) => x !== 1)) throw new Error(`${pfad} : complément inconnu de perf:app_start_spaeter_1223 (${n.join(", ")})`);
