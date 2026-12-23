@@ -43,6 +43,9 @@ nehmen.js
 krise.js
 was-waere.js
 projekt-vor.js
+proben.js
+geld-ende.js
+zwei-wege.js
 in-app.js
 einst-app.js
 stopp-app.js
