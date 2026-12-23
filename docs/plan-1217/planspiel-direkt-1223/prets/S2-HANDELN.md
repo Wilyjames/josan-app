@@ -1,3 +1,33 @@
+# PRÊT · S2-HANDELN · lot 13, une seule règle pour proposer, « kein Konto » avant le oui, Tausch joué en entier (23.12.2026)
+
+- Branche `c4/smart-josan-handeln-1223`, sha `5e59baa8ad7`. La tête `c4/zwilling-smart-tete-1223` y est réunie.
+- Clé `josan:zwilling_eins_1223`, livrée AUS. Rien n'est posé, aucune clé n'est allumée.
+- **Une migration neuve, à poser par COORD2** : `20261223305000_josan_stufe_zuweisen_1223.sql` (retour : `…_inverse.sql`). Elle met « Aufgabe zuweisen » et « Fahrzeug zuordnen » au niveau 3 : Josan le fait après le oui, jamais seul. Un niveau déjà plus haut reste, un choix fait ensuite par la Geschäftsführung reste aussi au retour. Essayée sur PGlite, aller, retour et deux fois. Sans elle, Josan ne fait que préparer ces deux gestes.
+
+## Une seule règle pour proposer une personne (DECISIONS-1223)
+Proposée sauf si l'app, avec ses réglages, la dit gesperrt ; un Nachweis qui manque se dit sur la carte, et qui a le titre passe devant.
+- Planungsassistent (brouillon, Ersatz, échange, « Frei geworden ») et Josan (« Wer kann … ») : changés, sous la clé. Clé éteinte : le brouillon d'hier.
+- La ville suit déjà cette règle depuis le 18.12. (`sperre-1218.test.js`) : rien à changer pour COORD2.
+- Épreuve « proposé ⇔ pas gesperrt » : `proposer-gesperrt-1223.test.js`, 720 combinaisons de réglages pour le brouillon, 144 pour l'échange, 48 pour Josan (avec et sans disponibilité déclarée).
+- Repos de 11 h et 60 h par semaine : inchangés, comme avant, ils écartent encore du brouillon. La décision parle des Nachweise et de gesperrt ; je n'ai pas élargi.
+
+## Deux défauts trouvés en jouant l'échange
+- Deux personnes de la même Schicht : l'échange était refusé à tort (« in diesem Zeitraum nicht einsetzbar »).
+- Une personne malade encore dans l'équipe rendait toutes les autres « nicht möglich » pour cette Schicht. Sa place s'ouvre, les autres sont jugées pour elles-mêmes. Un refus d'échange dit maintenant sa cause (krank, Nachweis), plus « die Planungsregel lässt es nicht zu ».
+
+## « Ohne Konto in der App » avant le oui
+Ist-Zeiten et Tankbelege : qui n'a pas de compte est nommé sur la carte et n'est pas demandé. Personne n'a de compte : pas de oui. Pas lu : c'est dit. Lecture existante (`push_erreichbarkeit`), droit d'aujourd'hui.
+
+## Joué dans l'app entière
+Un Tausch accepté : oui, écrit au serveur, puis repris, plan identique. `--teil rest` : 50/50 à 360 et à 1440. Les dix premiers gestes : 57/57 à 360. Tests voisins : 3704 verts, puis 1952 après la dernière retouche.
+
+## Pas fait
+- Tankbelege sans compte : même code que les Ist-Zeiten, joué dans le navigateur pour les Ist-Zeiten seulement.
+- Échange dans la même Schicht : couvert par un test, pas dans le navigateur.
+- pg_cron réel. `public/planspiel-fassung` : toujours à rebâtir par COORD2.
+
+---
+
 # PRÊT · S2-HANDELN · lot 12, les quatre rouges d'ABNAHME-2 (23.12.2026)
 
 - Branche `c4/smart-josan-handeln-1223`, sha `a23462a8efa`. Y sont réunies la tête de COORD4 du 23.12. et `c4/tete-gardes-1223` (Z2). Sur ce sha : 3057 tests voisins verts, banc `--teil rest` 47/47 à 360 ; les nombres plus bas viennent d'avant cette dernière réunion (`fb46bd760dd`).

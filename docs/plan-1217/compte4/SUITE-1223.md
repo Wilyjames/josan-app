@@ -45,7 +45,7 @@ Valent les ordres du Chef, rien de plus : aucune règle inventée. Les questions
 | Un nouveau Mitarbeiter, de l'invitation à sa première Schicht finie, au téléphone | Z5 (compte 4), 12:52 UTC |
 | Lectures lentes et tombées : chaque écran avec le serveur coupé, « nicht gelesen » jamais montré comme 0 | MA-3 (compte 4), 12:56 UTC |
 | Droits : 16 profils × tous les écrans, aucun bouton vers une porte fermée, aucun 403 en console | C2-ROLLEN16 (compte 2, 13:17) |
-| Textes : mots techniques, français ou anglais restés dans l'app, umlauts, dates et nombres allemands | |
+| Textes : mots techniques, français ou anglais restés dans l'app, umlauts, dates et nombres allemands | S2-HANDELN (compte 4), 14:10 |
 | Clavier et lecteur d'écran au bureau : Tab, Esc, focus, noms des boutons | |
 | Deux personnes modifient la même chose en même temps : plan, Antrag, LN, Fahrzeug | |
 | Impressions et PDF : chaque document à l'impression A4, longues listes, pages coupées | |
