@@ -168,7 +168,7 @@ export function extfSaetze({ regRows = [], manuelle = [], usedNr = null, ausgabe
 const ERLOES = new Set(["erloes"]);
 
 /** Le fichier EXTF complet, ou le refus nommé.
- *  @returns {{ ok, kopfFehlt:string[], fehler:string[], ohneKonto:{kategorie,anzahl,summe}[],
+ *  @returns {{ ok, kopfFehlt:string[], fehler:string[], ohneKonto:{kategorie,anzahl,summe,saetze}[],
  *              zeilen:object[], text:string|null }} */
 export function buchungsstapelExtf(saetze, einstellungen, { von, bis, bezeichnung = "Buchungsstapel", jetzt = new Date(), herkunft = "RE" } = {}) {
   const e = einstellungen || {};
@@ -189,9 +189,9 @@ export function buchungsstapelExtf(saetze, einstellungen, { von, bis, bezeichnun
     const k = konten[s.kategorie] || {};
     const konto = nurZiffern(k.konto), gegenkonto = nurZiffern(k.gegenkonto);
     if (!/^\d+$/.test(konto) || !/^\d+$/.test(gegenkonto)) {
-      const o = ohne.get(s.kategorie || "—") || { kategorie: s.kategorie || "—", anzahl: 0, summe: 0 };
+      const o = ohne.get(s.kategorie || "—") || { kategorie: s.kategorie || "—", anzahl: 0, summe: 0, saetze: [] };
       o.anzahl += 1; o.summe = Math.round((o.summe + betrag) * 100) / 100;
-      ohne.set(o.kategorie, o);
+      o.saetze.push(s); ohne.set(o.kategorie, o);   // A6 23.12. : la liste montrée EST celle que le fichier laisse dehors
       continue;
     }
     const grund = ERLOES.has(s.kategorie) ? "H" : "S";

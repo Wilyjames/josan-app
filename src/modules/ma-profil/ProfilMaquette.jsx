@@ -518,7 +518,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
           </span>
           <span className="mx-tx">
             <b>{monthLabel(l.monat)}{lohnNeuFuer(glocken, l, k, lohnNeu, me.id) ? <>{" "}<i className="nw">{tt("neu")}</i></> : null}</b>
-            <small>{l.ts ? tt("bereitgestellt am") + " " + anzeigeTag(String(l.ts)) : l.fname}</small>{k === 0 ? <small className="mx-prof-sm">{tt("Stimmt etwas nicht? Frag die Lohnbuchhaltung im Team.")}</small> : null}{l.fileId ? null : <span className="mx-mst p" data-wert="ohne-datei">{tt("Datei nicht mehr vorhanden")}</span>}
+            <small>{l.ts ? tt("Vom Büro bereitgestellt am") + " " + anzeigeTag(String(l.ts)) : l.fname}</small>{k === 0 ? <small className="mx-prof-sm">{tt("Stimmt etwas nicht? Frag die Lohnbuchhaltung im Team.")}</small> : null}{l.fileId ? null : <span className="mx-mst p" data-wert="ohne-datei">{tt("Datei nicht mehr vorhanden")}</span>}
           </span>
           {l.fileId ? <button className="mx-mini" onClick={() => maAnsehen(l.fileId, "Lohn_" + l.monat + ".pdf")}>{tt("ansehen")}</button> : null}{!l.fileId && onTeam && !viewAs && !nurLesen ? <button className="mx-mini" data-anker="ma-lohn-nachfragen" onClick={() => onTeam("lohn")}>{tt("Nachfragen")}</button> : null}
           {l.fileId ? <button className="mx-mini" onClick={() => down(l)}>{tt("Herunterladen")}</button> : null}   {/* REV 1111 : Datei freigegeben (fileId leer) → keine toten Knöpfe */}

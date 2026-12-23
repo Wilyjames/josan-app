@@ -1,6 +1,7 @@
 // Der Verlauf der App in der Form der Stadt: je Eintrag wann, woher, wohin, was, wer (Skript der Werkstatt: ausfuhr/f/verlauf.js).
 // Gelesen wird durch die Tür der App (lib/verlaufTabelle.js#tabelleLesen → verlauf_seite): ihre Leserechte, ihre Betragsmaske, kein Audit-Satz.
 // Lohn bleibt geschlossen: Es steht nur, dass ein Vorgang war. Ausgeschalteter oder abgeschnittener Verlauf wird gesagt, nie als „0 Einträge“ gezeigt.
+import { korrekturAus } from '../korrektur.js'
 export const NACH = { bestaetigung: 'einsatzleitung', plan: 'wochenplan', planung: 'wochenplan', durchfuehrung: 'baustelle', ln: 'berichte', kraftstoff: 'kraftstoff', koordination: 'signale', stammdaten: 'mitarbeiter', antraege: 'antraege', notation: 'mitarbeiter', zeitbefund: 'lohn', notifications: 'signale', chat: 'kommunikation', app: 'kommunikation', zugaenge: 'administrator', dateien: 'verwaltung', unterkunft: 'unterkunft', statistik: 'lohn', system: 'administrator', smart: 'zwilling', dossier: 'zwilling' }
 const GLEIS = { bestaetigung: 'g3', plan: 'g2', planung: 'g2', durchfuehrung: 'g4', ln: 'g5', zeitbefund: 'g6' }
 const VON = { mitarbeiter: 'mitarbeiter', einsatzleiter: 'einsatzleitung', administrator: 'administrator', kraftstoff: 'kraftstoff', ln_manager: 'berichte', projektmanager: 'projektmanager', chefin: 'chefin', material: 'material', verwaltung: 'verwaltung', fuhrpark: 'fuhrpark' }
@@ -58,6 +59,7 @@ export function verlaufForm(eintraege, { wochen = [], mitarbeiter = [], montag }
       else if (dom === 'kraftstoff' && typeof ref === 'string' && /^[0-9a-f-]{36}$/.test(ref)) e.objekt = `anfrage:${ref}`
       else if (dom === 'unterkunft' && wo) e.objekt = `unterkunft:${wo}`
     }
+    const kor = lohn ? null : korrekturAus(z, { tag: e.tag || null, am: berlinZeit(t).datum }); if (kor) e.korrektur = kor
     const dt = berlinZeit(t).datum, g = tage[dt] ||= { n: 0, je: {} }; g.n++; plus1(g.je, e.nach); plus1(zaehl.art, e.art); plus1(zaehl.nach, e.nach); plus1(zaehl.profil, e.profil); aus.push(e)
   }
   return { von: aus.length ? aus[0].t : null, bis: aus.length ? aus[aus.length - 1].t : null, anzahl: aus.length, tage, zaehl, ereignisse: aus }

@@ -10,7 +10,7 @@
 //                  Mitarbeiter-Dashboard, Aufgabe zuweisen)
 //    · berichte  — Berichte, die die Abteilungen hochmelden
 // ============================================================
-import { oderLuecke } from "../../../lib/planUngelesen.js"; import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { stammZielFuer } from "../stammZiel.js"; /* VT2609 #26 (M1.ba-02) : la ligne vise la personne — posé sur une ligne existante, des bancs citent GfCockpit.jsx par numéro de ligne */ import { useEffektPlan, kompassNachEffekt } from "../../zwillingRegler/conceptReste/listen.js"; /* Z1 C16 (13.12) : tri par effet sous zwilling:concept_reste_1213 — AUS : la liste d'hier */
+import { oderLuecke } from "../../../lib/planUngelesen.js"; import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react"; import WarumZahl from "../../smart/components/WarumZahl.jsx"; import { herkunftGewinn } from "../../../lib/smart/herkunftZahlen.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { stammZielFuer } from "../stammZiel.js"; /* VT2609 #26 (M1.ba-02) : la ligne vise la personne — posé sur une ligne existante, des bancs citent GfCockpit.jsx par numéro de ligne */ import { useEffektPlan, kompassNachEffekt } from "../../zwillingRegler/conceptReste/listen.js"; /* Z1 C16 (13.12) : tri par effet sous zwilling:concept_reste_1213 — AUS : la liste d'hier */
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import GfKette from "../../zwillingRegler/verhalten/GfKette.jsx"; import RessourcenKarte from "../../autopilotRessourcen/RessourcenKarte.jsx"; /* AUTO-RES (14.12) : la carte des Ressourcen chez la GF, je_bereich d'AUTO (zwilling:autopilot_1214 + autopilot:res_1214 ; AUS : rien) */   /* Z1 HF3 annexe 5 (13.12) : la chaîne et ses exceptions (zwilling:modul_verhalten_1213 + Leitstand) — AUS : rien */
 import { scrollMerken, scrollSetzen, scrollWiederherstellen } from "../../../lib/scrollRueckkehr.js";
 import { useQuery } from "@tanstack/react-query"; import { lvCockpitLesen, lvCockpitStand, LV_COCKPIT_QK } from "../../projekte/lvCockpit.js";   // lv-lose L3
@@ -37,7 +37,7 @@ import { kompassFuerProfil } from "../../../lib/kompass.js";
 // 29.09.2026 · D4 — LE MORGEN-DIGEST DEVIENT UNE VUE DE LA FILE UNIQUE.
 import EntscheidungsSicht from "./EntscheidungsSicht.jsx";
 // 30.09.2026 · D5 — la file unique sous son propre nom (vue « entscheidungen »).
-import Entscheidungsfeld from "./Entscheidungsfeld.jsx"; import GfAufgabenblick from "./GfAufgabenblick.jsx"; import GfKontrolle from "./GfKontrolle.jsx"; import { gfProfilV2An, gfReiterAktiv } from "../gfKontrolle.js"; import GfReiter from "./GfReiter.jsx"; import { entscheidungenFuer } from "../../../lib/entscheidungen.js";   // gf38 L3-L4 (13.11) : vues gfaufgaben/gfkontrolle, montées seulement si read_from["gf:profil_v2"]="an"
+import Entscheidungsfeld from "./Entscheidungsfeld.jsx"; import { EntscheidungenNeu, entscheidungenNeuAn } from "../../zwillingNeu/entscheidung/tor.jsx"; import GfAufgabenblick from "./GfAufgabenblick.jsx"; import GfKontrolle from "./GfKontrolle.jsx"; import { gfProfilV2An, gfReiterAktiv } from "../gfKontrolle.js"; import GfReiter from "./GfReiter.jsx"; import { entscheidungenFuer } from "../../../lib/entscheidungen.js";   // gf38 L3-L4 (13.11) : vues gfaufgaben/gfkontrolle, montées seulement si read_from["gf:profil_v2"]="an"
 import {
   weltFuerKoordination, digestSicht, ankerFuerRegel, kachelRegel, D4_ANKER,
 } from "../sichten.js";
@@ -406,7 +406,7 @@ function ZuweisenBox({ ko, akteur, toast }) {
               <JosanWahl className="inp" value={f.prioritaet} onChange={(e) => setF({ ...f, prioritaet: e.target.value })}>
                 {TODO_PRIO.map((p) => <option key={p} value={p}>{tt(prioInfo(p).label)}</option>)}
               </JosanWahl></label>
-            <label className="lbl">{tt("Deadline")}
+            <label className="lbl">{tt("Frist")}
               <DatumFeld className="inp" value={f.deadline} onChange={(e) => setF({ ...f, deadline: e.target.value })} /></label>
             <label className="lbl taa-breit">{tt("Titel")} *
               <input className="inp" value={f.titel} onChange={(e) => setF({ ...f, titel: e.target.value })} /></label>
@@ -533,7 +533,7 @@ export function ZahlenCockpit({ zahlen, mitarbeiter, noten, ko, akteur, benutzer
             <div className="kf-lt-b frei"><span className="lbl">{tt("Erlöse")}</span><b>{geld(k.erloese)}</b></div>
             <div className="kf-lt-b"><span className="lbl">{tt("Kosten gesamt")}</span><b>{ohneLohn ? tt("nicht gemessen") : geld(k.kostenGesamt)}</b></div>
             <div className="kf-lt-b"><span className="lbl">{tt("Gewinn")}</span>
-              <b className={"koo-zahl" + (geldStumm || ohneLohn ? "" : (k.gewinn >= 0 ? " pos" : " neg"))}>{ohneLohn ? tt("nicht gemessen") : geld(k.gewinn)}</b></div>
+              <b className={"koo-zahl" + (geldStumm || ohneLohn ? "" : (k.gewinn >= 0 ? " pos" : " neg"))}>{ohneLohn ? tt("nicht gemessen") : geld(k.gewinn)}</b></div><WarumZahl machen={() => herkunftGewinn(k, { geldStumm, ohneLohn })} titel="Gewinn" druckAuf=".koo-zahl" />
           </div>
           {k.posten.length > 0 && (
             <div className="kf-lt-betraege koo-betraege">
@@ -1074,7 +1074,7 @@ function CockpitSkelett() {
 // ============================================================
 //  Écran — routage par la prop `view`
 // ============================================================
-export default function GfCockpit(p) { return gfReiterAktiv(p.view, p.akteur ?? "chefin", undefined, p.gfReiter === true) ? <GfReiter Innen={GfCockpitInnen} p={p} /> : <GfCockpitInnen {...p} />; }   /* GF-04 gf38 L6 (décision M4 14.11) : sous gf:profil_v2 "an", le cockpit de la chefin porte 4 onglets ; AUS : le cockpit d'aujourd'hui */ function GfCockpitInnen({ view, toast, akteur = "chefin", benutzerVorname = "", mitarbeiter, data, fin, fuelwk, week, lnState, waState, goto = () => {},
+export default function GfCockpit(p) { if (entscheidungenNeuAn(p.view)) return <EntscheidungenNeu key={p.akteur} profil={p.akteur ?? "chefin"} weiteres={() => <GfCockpitInnen {...p} />} />; return gfReiterAktiv(p.view, p.akteur ?? "chefin", undefined, p.gfReiter === true) ? <GfReiter Innen={GfCockpitInnen} p={p} /> : <GfCockpitInnen {...p} />; }   /* GF-04 gf38 L6 (décision M4 14.11) : sous gf:profil_v2 "an", le cockpit de la chefin porte 4 onglets ; AUS : le cockpit d'aujourd'hui */ function GfCockpitInnen({ view, toast, akteur = "chefin", benutzerVorname = "", mitarbeiter, data, fin, fuelwk, week, lnState, waState, goto = () => {},
   // 30.09.2026 · D5 — LA PERSONNE, À CÔTÉ DU PROFIL (n°159).
   // `akteur` porte le PROFIL depuis toujours, et quinze endroits de ce fichier
   // le lisent ainsi (`useKoordination({drole:akteur})`, `digestSicht(akteur,…)`,

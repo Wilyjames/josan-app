@@ -73,6 +73,8 @@ describe("Q2 ligne 140 · une seule file", () => {
     const fs = await import("node:fs");
     const src = fs.readFileSync(new URL("../laden.js", import.meta.url), "utf8");
     const zeile = src.split("\n").find((l) => l.includes("zustandTorSetzen("));
-    expect(zeile).toMatch(/zustandTorSetzen\(q2An\(\) \? async \(n, a\) => \{ const r = await echtesRpc\(n, a\); if \(n === "zwilling_fakten_melden"\) zustandNeuLesen\(\); return r; \} : echtesRpc\)/);
+    expect(zeile).toMatch(/zustandTorSetzen\(q2An\(\) \? nachMelden\(\) : echtesRpc\)/);
+    const { nachMelden } = await import("../laden.js"), rufe = [], tor = nachMelden({ rpc: async (n) => { rufe.push(n); return { fakten: [], ich: ["chefin"] }; }, an: () => true });   // Z0 23.12 : la relecture part derrière la publication
+    await tor("zwilling_fakten_melden", {}); await new Promise((f) => setTimeout(f, 5)); expect(rufe).toEqual(["zwilling_fakten_melden", "zwilling_fakten_lesen"]);
   });
 });

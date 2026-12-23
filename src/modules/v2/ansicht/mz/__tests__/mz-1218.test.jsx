@@ -276,7 +276,10 @@ describe("⑥ gardes", () => {
     expect(lies(p)).toBe(alt(p));
     // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
     const i = "src/modules/tagesbericht/index.js";
-    const neu = lies(i).split("\n"), vor = alt(i).split("\n");
+    // Z1 (23.12, zwilling:nach_planspiel_1223) : l'enveloppe du nouvel écran, sur deux lignes existantes ; tout le reste se compare comme avant.
+    const ohneNeu = (t) => t.replace(' import { mitZwillingNeu } from "../zwillingNeu/mein/MeinZwillingTor.jsx"; /* zwilling:nach_planspiel_1223 (AUS : le même élément) */', "")
+      .replace("mitPlanspiel(mitZwillingNeu(mitGemeinsamerListe(", "mitPlanspiel(mitGemeinsamerListe(").replace("useVerdikte: useV2Verdikte })))); rueckgabeTorSetzen", "useVerdikte: useV2Verdikte }))); rueckgabeTorSetzen");
+    const neu = ohneNeu(lies(i)).split("\n"), vor = alt(i).split("\n");
     expect(neu.length).toBe(vor.length);
     const ohneHz = (z) => z.replaceAll("gemeinsamMeine(gemeinsamOffen(zustandStand()))", "gemeinsamOffen(zustandStand())").replace(' import { gemeinsamMeine } from "../zwillingRegler/conceptReste/gemeinsamFilter.js";', "").replace(' import { zieleQuelleLesen } from "./zieleQuelle.js";', "").replace(' import { mitAudit104 } from "../v2/audit104/HeuteZuerst.jsx"; import { useV2Verdikte } from "../v2/anschluss/EchtAnsicht.jsx";', "")   // RACCORD (19.12) : « Heute zuerst » (concept:v2_audit_10_4_1219)
       .replace("mitAudit104(mitV2Mz(", "mitV2Mz(")

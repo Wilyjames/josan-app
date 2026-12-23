@@ -110,7 +110,7 @@ export default function LnVersandLage({ onProjekt = null, akteur = "", d, buero,
       {!gelesen && <div className="lnv-meldung" role="alert"><span className="lnv-meldung-t">{r.grund === "recht" ? tt("Den Stand der LN darf dieses Profil nicht lesen.") : tt("Welche LN warten, konnte gerade nicht gelesen werden.")}</span>
         <span className="pa2-hinweis">{tt("Unten stehen nur die fehlenden Einstellungen.")}</span></div>}
       {meldung && <div className="lnv-meldung" role="alert"><span className="lnv-meldung-t">{meldung}</span></div>}
-      {projekte.length === 0 && <p className="pa2-hinweis">{tt("Kein Projekt mit LN-Modus « Infrago Büro ». Nur solche Projekte senden LN per E-Mail.")}</p>}
+      {projekte.length === 0 && <p className="pa2-hinweis">{tt("Kein Projekt mit LN-Modus „Infrago Büro“. Nur solche Projekte senden LN per E-Mail.")}</p>}
       {projekte.length > 0 && <div className="lnv-liste">{projekte.map((l) => {
         const sperrt = l.maengel.filter((m) => m.sperrt && m.code !== "bestaetigung");
         const [st, kl] = sperrt.length ? ["Es fehlt etwas", "lnv-warn"] : l.bestaetigt === false ? ["Wartet auf Bestätigung", "lnv-warn"] : !gelesen ? ["Einstellungen vollständig", "lnv-neutral"] : ["Bereit", "lnv-ok"];

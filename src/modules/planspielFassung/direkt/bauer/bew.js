@@ -7,6 +7,7 @@
 import { magasin } from '../schluessel.js'
 import { kernMerk } from '../kern/merk.js'
 import { montagVon } from '../kontext.js'
+import { sperreIn } from '../../../v2/ressourcen/sperreIn1223.js'
 import { abwesenheitInKraft } from '../../../abwesenheit/regeln.js'
 
 /** Minutes entre l'heure de la visite et le début de la Schicht. */
@@ -164,7 +165,7 @@ export function schichtTatsachen(M, { stand, fall, ma, wo, text, uhr, hofBereit 
     const w = o._o ? L(o._o.wahl).find((x) => x.engagementId === ID) : null, b = w ? L(w.besetzung).find((x) => x.neu) : null
     return { ...person(erste.personId), fahrt: b && b.fahrt ? { art: b.fahrt.art, minuten: b.fahrt.minuten == null ? null : b.fahrt.minuten, text: text(b.fahrt.text) } : null, bett: b && b.unterkunft ? { art: b.unterkunft.art, text: b.unterkunft.art === 'nicht_noetig' ? 'in der App ist kein Bettbedarf eingetragen' : text(b.unterkunft.text) } : null, zustand: w ? w.zustand : null }
   }).filter(Boolean)
-  const flotte = L(F.fahrzeuge).map((f) => { const E = f.eigenschaften || {}; return { obj: fzObj(f.id), status: E.status || null, sperre: !!E.sperre, sitze: E.sitze == null ? null : E.sitze, belegt: L2(F.belegt).filter((b) => b.ressourceId === f.id && quer(b.segment, SEG)).length } })
+  const flotte = L(F.fahrzeuge).map((f) => { const E = f.eigenschaften || {}; return { obj: fzObj(f.id), status: E.status || null, sperre: !!sperreIn(E, SEG), sitze: E.sitze == null ? null : E.sitze, belegt: L2(F.belegt).filter((b) => b.ressourceId === f.id && quer(b.segment, SEG)).length } })
   const status = {}; for (const f of flotte) status[f.status || 'ohne'] = (status[f.status || 'ohne'] || 0) + 1
   const hof = { gesamt: flotte.length, status, sperre: flotte.filter((f) => f.sperre).length, belegtInDerSchicht: flotte.filter((f) => f.belegt).length, bereit: hofBereit,
     frei: flotte.filter((f) => f.obj != null && f.status === 'verfuegbar' && !f.sperre && !f.belegt).map((f) => ({ obj: f.obj, sitze: f.sitze, bereit: hofBereit.includes(f.obj) })), schichtenMitFahrzeug: welt.engagements.filter((x) => x.fahrzeug).length, schichten: welt.engagements.length, dieseSchicht: !!e.fahrzeug, fahrgemeinschaften: 'nicht gelesen' }

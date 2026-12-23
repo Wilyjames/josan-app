@@ -1333,7 +1333,7 @@
     "anker": [
      "ma.nk-erklaerung-senden"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/MaNkErklaerungen.jsx:81 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.erklaerungAbgeben : ansicht « ma », chemin « App Mitarbeiter › Meine Erklärungen (Anträge) »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/MaNkErklaerungen.jsx:83 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.erklaerungAbgeben : ansicht « ma », chemin « App Mitarbeiter › Meine Erklärungen (Anträge) »"
    }
   },
   {
@@ -1410,7 +1410,7 @@
     "anker": [
      "ma.nk-erklaerung-senden"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/MaNkErklaerungen.jsx:81 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.erklaerungAbgeben : ansicht « ma », chemin « App Mitarbeiter › Meine Erklärungen (Anträge) »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/MaNkErklaerungen.jsx:83 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.erklaerungAbgeben : ansicht « ma », chemin « App Mitarbeiter › Meine Erklärungen (Anträge) »"
    },
    "nach": [
     "2026-12-04|mitarbeiter|passage|nichtkonformitaetenRepository.erklaerungAbgeben#kontrolle"
@@ -1514,7 +1514,7 @@
     "anker": [
      "ma.nk-erklaerung-senden"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/MaNkErklaerungen.jsx:81 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.erklaerungAbgeben : ansicht « ma », chemin « App Mitarbeiter › Meine Erklärungen (Anträge) »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/MaNkErklaerungen.jsx:83 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.erklaerungAbgeben : ansicht « ma », chemin « App Mitarbeiter › Meine Erklärungen (Anträge) »"
    },
    "nach": [
     "2026-12-04|mitarbeiter|passage|nichtkonformitaetenRepository.erklaerungAbgeben#kontrolle"
@@ -4721,7 +4721,7 @@
     "anker": [
      "kraftstoff-postfach-entfernen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1491 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tankbelegDirektLoeschen : ansicht « postfach », chemin « Baustellen-Postfach › ⛽ Tankbeleg › 🗑 Tankbeleg entfernen »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1493 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tankbelegDirektLoeschen : ansicht « postfach », chemin « Baustellen-Postfach › ⛽ Tankbeleg › 🗑 Tankbeleg entfernen »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-postfach-entfernen"
@@ -6218,7 +6218,7 @@
     "anker": [
      "lnb-datei-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1392 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.dateiLoeschen : ansicht « ln », chemin « Leistungsnachweise › 🗑 Datei löschen / Wiederherstellen (corbeille) »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1394 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.dateiLoeschen : ansicht « ln », chemin « Leistungsnachweise › 🗑 Datei löschen / Wiederherstellen (corbeille) »"
    },
    "funktion": [
     "BE|lnb|lnb-datei-loeschen"
@@ -7269,7 +7269,7 @@
     "anker": [
      "lnb-rechnung-manuel-zeitraum-anr"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1459 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.aufheben : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Zuordnung aufheben »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1461 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.aufheben : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Zuordnung aufheben »"
    },
    "funktion": [
     "BE|lnb|lnb-rechnung-manuel-zeitraum-anr"
@@ -7365,7 +7365,7 @@
     "anker": [
      "lnb-rechnung-manuel-zeitraum-anr"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1459 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.zeitraumZuordnen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Zuordnen par Leistungszeitraum »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1461 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.zeitraumZuordnen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Zuordnen par Leistungszeitraum »"
    },
    "funktion": [
     "BE|lnb|lnb-rechnung-manuel-zeitraum-anr"
@@ -7882,7 +7882,7 @@
     "anker": [
      "ma.nk-erklaerung-senden"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/MaNkErklaerungen.jsx:81 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.erklaerungAbgeben : ansicht « ma », chemin « App Mitarbeiter › Meine Erklärungen (Anträge) »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/MaNkErklaerungen.jsx:83 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.erklaerungAbgeben : ansicht « ma », chemin « App Mitarbeiter › Meine Erklärungen (Anträge) »"
    },
    "nach": [
     "2026-12-04|master|rechte-entzug|nichtkonformitaet_melden|einsatzleiter#kontrolle"
@@ -9875,7 +9875,7 @@
     "anker": [
      "mitarbeiter-vorschuss"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:331 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.antragStellen : ansicht « ma », chemin « Mitarbeiter-App › Anträge › 💶 Vorschuss beantragen (et 🔄 Schicht-Tausch beantragen) »"
+    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:337 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.antragStellen : ansicht « ma », chemin « Mitarbeiter-App › Anträge › 💶 Vorschuss beantragen (et 🔄 Schicht-Tausch beantragen) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-vorschuss",
@@ -9941,7 +9941,7 @@
     "anker": [
      "mitarbeiter-checkin"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:99 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.checkinBuchen : ansicht « ma », chemin « Mitarbeiter-App › Anträge › 📍 Check-in « Ich bin vor Ort » »"
+    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:104 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.checkinBuchen : ansicht « ma », chemin « Mitarbeiter-App › Anträge › 📍 Check-in « Ich bin vor Ort » »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-checkin"
@@ -10071,7 +10071,7 @@
     "anker": [
      "mitarbeiter-tausch-antwort"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:482 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.tauschKollegeAntwort : ansicht « ma », chemin « Mitarbeiter-App › Anträge › Antwort sur une demande de Tausch (✓ Ich tausche mit dir) »"
+    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:488 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.tauschKollegeAntwort : ansicht « ma », chemin « Mitarbeiter-App › Anträge › Antwort sur une demande de Tausch (✓ Ich tausche mit dir) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-tausch-antwort"
@@ -10596,9 +10596,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#rueckRepository.abwesenheitAbgleichen (src/modules/bestaetigung/repository.js:982)",
+   "herkunft": "src/diagnose/gate-sweep.json#rueckRepository.abwesenheitAbgleichen (src/modules/bestaetigung/repository.js:983)",
    "tor": "rueckRepository.abwesenheitAbgleichen",
-   "torOrt": "src/modules/bestaetigung/repository.js:982",
+   "torOrt": "src/modules/bestaetigung/repository.js:983",
    "eingabe": {
     "week": {
      "tag": "30.11-06.12.26",
@@ -14286,7 +14286,7 @@
     "anker": [
      "mitarbeiter-fahrgemeinschaft"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:845 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fgProblemRepository.melden : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ⚠ Problem melden »"
+    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:844 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fgProblemRepository.melden : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ⚠ Problem melden »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-fahrgemeinschaft",
@@ -18828,7 +18828,7 @@
     "anker": [
      "ma.nk-erklaerung-senden"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/MaNkErklaerungen.jsx:81 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.erklaerungAbgeben : ansicht « ma », chemin « App Mitarbeiter › Meine Erklärungen (Anträge) »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/MaNkErklaerungen.jsx:83 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.erklaerungAbgeben : ansicht « ma », chemin « App Mitarbeiter › Meine Erklärungen (Anträge) »"
    },
    "nach": [
     "2026-12-04|mitarbeiter|passage|nichtkonformitaetenRepository.erklaerungAbgeben#kontrolle"
@@ -20170,9 +20170,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.antworten (src/modules/lohn/klaerung.js:574)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.antworten (src/modules/lohn/klaerung.js:576)",
    "tor": "lohnKlaerungRepository.antworten",
-   "torOrt": "src/modules/lohn/klaerung.js:574",
+   "torOrt": "src/modules/lohn/klaerung.js:576",
    "eingabe": {
     "id": "<id du cas au statut « Frage gesendet »>",
     "antwort": "LAUF 4, essai : la Schicht a eu lieu, M05 était sur place",
@@ -20242,9 +20242,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.fragen (src/modules/lohn/klaerung.js:520)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.fragen (src/modules/lohn/klaerung.js:522)",
    "tor": "lohnKlaerungRepository.fragen",
-   "torOrt": "src/modules/lohn/klaerung.js:520",
+   "torOrt": "src/modules/lohn/klaerung.js:522",
    "eingabe": {
     "id": "<id du cas ouvert par anlegen (K-2026-11-001)>",
     "frage": "LAUF 4, essai : la Schicht du 26.11. a-t-elle bien eu lieu ?",
@@ -20299,7 +20299,7 @@
     "anker": [
      "lohn-klaerung-fragen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KlaerungTab.jsx:435 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.fragen : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KlaerungTab.jsx:437 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.fragen : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung »"
    },
    "funktion": [
     "BE|lohn|lohn-klaerung-fragen"
@@ -20317,9 +20317,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.freigeben (src/modules/lohn/klaerung.js:625)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.freigeben (src/modules/lohn/klaerung.js:627)",
    "tor": "lohnKlaerungRepository.freigeben",
-   "torOrt": "src/modules/lohn/klaerung.js:625",
+   "torOrt": "src/modules/lohn/klaerung.js:627",
    "eingabe": {
     "id": "<id du cas au statut « geklärt »>",
     "akteur": "Lohnbuchhaltung",
@@ -20373,7 +20373,7 @@
     "anker": [
      "lohn-klaerung-freigeben"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KlaerungTab.jsx:482 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.freigeben : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KlaerungTab.jsx:484 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.freigeben : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung »"
    },
    "funktion": [
     "BE|lohn|lohn-klaerung-freigeben"
@@ -20388,9 +20388,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.geklaert (src/modules/lohn/klaerung.js:595)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.geklaert (src/modules/lohn/klaerung.js:597)",
    "tor": "lohnKlaerungRepository.geklaert",
-   "torOrt": "src/modules/lohn/klaerung.js:595",
+   "torOrt": "src/modules/lohn/klaerung.js:597",
    "eingabe": {
     "id": "<id du cas au statut « Antwort erhalten »>",
     "entscheidung": "LAUF 4, essai : Schicht bezahlt, Bestätigung nachgetragen",
@@ -20445,7 +20445,7 @@
     "anker": [
      "lohn-klaerung-geklaert"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KlaerungTab.jsx:458 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.geklaert : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KlaerungTab.jsx:460 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.geklaert : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung »"
    },
    "funktion": [
     "BE|lohn|lohn-klaerung-geklaert"
@@ -20513,7 +20513,7 @@
     "anker": [
      "lohn-konfig-auto"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:2241 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.konfigSetzen : ansicht « lohnauto », chemin « Lohn (automatisch) › Konditionen › Automatischer Lohn »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:2242 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.konfigSetzen : ansicht « lohnauto », chemin « Lohn (automatisch) › Konditionen › Automatischer Lohn »"
    },
    "funktion": [
     "BE|lohn|lohn-konfig-auto"
@@ -20847,7 +20847,7 @@
     "anker": [
      "material-ausgeben-direkt"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1661 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.bewegungBuchen : ansicht « matverfolgung », chemin « Material-QR › Artikel › Ausgeben (Ausgabe par QR) »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1665 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.bewegungBuchen : ansicht « matverfolgung », chemin « Material-QR › Artikel › Ausgeben (Ausgabe par QR) »"
    },
    "funktion": [
     "BE|material|material-ausgeben-direkt",
@@ -21216,7 +21216,7 @@
     "anker": [
      "material-etiketten-qr-einzel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1623 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.qrEinzelKategorieSetzen : ansicht « matverfolgung », chemin « QR-Verfolgung › Artikel › Individuelle QR-Codes je Kategorie (Administrator) »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1627 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.qrEinzelKategorieSetzen : ansicht « matverfolgung », chemin « QR-Verfolgung › Artikel › Individuelle QR-Codes je Kategorie (Administrator) »"
    },
    "funktion": [
     "BE|material|material-etiketten-qr-einzel"
@@ -21294,7 +21294,7 @@
     "anker": [
      "mitarbeiter-material-zurueck"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialMaBereich.jsx:706 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.rueckgabeEinreichen : ansicht « ma », chemin « Mitarbeiter-App › Material › Noch bei mir › Ins Lager zurückbringen »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialMaBereich.jsx:707 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.rueckgabeEinreichen : ansicht « ma », chemin « Mitarbeiter-App › Material › Noch bei mir › Ins Lager zurückbringen »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-material-zurueck",
@@ -21374,7 +21374,7 @@
     "anker": [
      "material-transferieren"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1093 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.transferBuchen : ansicht « matverfolgung », chemin « QR-Verfolgung › Übersicht / Bericht › ⇄ Transferieren »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1097 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.transferBuchen : ansicht « matverfolgung », chemin « QR-Verfolgung › Übersicht / Bericht › ⇄ Transferieren »"
    },
    "funktion": [
     "BE|material|material-transferieren"
@@ -21596,7 +21596,7 @@
     "anker": [
      "material-verlust-melden"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1586 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.verlustBuchen : ansicht « matverfolgung », chemin « QR-Verfolgung › Journal › ✖ Verlust / 💥 Schaden »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1590 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.verlustBuchen : ansicht « matverfolgung », chemin « QR-Verfolgung › Journal › ✖ Verlust / 💥 Schaden »"
    },
    "funktion": [
     "BE|material|material-verlust-melden",
@@ -22084,7 +22084,7 @@
     "anker": [
      "schale-glocke-panel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:316 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.erinnern : ansicht « aucune », chemin « Glocke (en-tête) › ⏰ Erinnerung »"
+    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:323 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.erinnern : ansicht « aucune », chemin « Glocke (en-tête) › ⏰ Erinnerung »"
    }
   },
   {
@@ -22154,7 +22154,7 @@
     "anker": [
      "schale-glocke-panel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:316 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.markAlleGelesen : ansicht « aucune », chemin « Glocke (en-tête) › Alle als gelesen markieren »"
+    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:323 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.markAlleGelesen : ansicht « aucune », chemin « Glocke (en-tête) › Alle als gelesen markieren »"
    }
   },
   {
@@ -22225,7 +22225,7 @@
     "anker": [
      "schale-glocke-panel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:316 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.markGelesen : ansicht « ma », chemin « Glocke › une cloche ouverte (la lecture se pose seule) »"
+    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:323 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.markGelesen : ansicht « ma », chemin « Glocke › une cloche ouverte (la lecture se pose seule) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-cloche"
@@ -22942,9 +22942,9 @@
     "konto": "p-rolle-projektmanager"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#projekteRepository.nachtragStatus (src/modules/projekte/repository.js:690)",
+   "herkunft": "src/diagnose/gate-sweep.json#projekteRepository.nachtragStatus (src/modules/projekte/repository.js:694)",
    "tor": "projekteRepository.nachtragStatus",
-   "torOrt": "src/modules/projekte/repository.js:690",
+   "torOrt": "src/modules/projekte/repository.js:694",
    "eingabe": {
     "id": "<id du Nachtrag N-001 du projet VT2609-B03 LAUF 4 Nachträge, rendu par projekteRepository.nachtragErfassen>",
     "status": "eingereicht",
@@ -23444,7 +23444,7 @@
     "anker": [
      "projektierung-datei"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/projektierung/components/ProjektierungBereich.jsx:658 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche projektierungRepository.speichern : ansicht « projektierung », chemin « aucun écran adressable tant que la clef projektierung:modul est AUS (son défaut, src/modules/projektierung/schalter.js:39) : la vue « projektierung » n'entre au menu que clef allumée (src/modules/projektierung/schalter.js:184) et l'inventaire de l'app ne la porte pas ; la porte est jouée au banc. Clef allumée, dans l'app : Projektierung › Sicherungsplan lesen (PDF) (le bouton ouvre le champ de fichier « projektierung-datei » ; le dossier se range dès que le plan est lu, puis à chaque changement : aucun bouton « Speichern » ; src/modules/projektierung/components/ProjektierungBereich.jsx:287) »"
+    "quelle": "ancre relevée dans le code : src/modules/projektierung/components/ProjektierungBereich.jsx:718 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche projektierungRepository.speichern : ansicht « projektierung », chemin « aucun écran adressable tant que la clef projektierung:modul est AUS (son défaut, src/modules/projektierung/schalter.js:39) : la vue « projektierung » n'entre au menu que clef allumée (src/modules/projektierung/schalter.js:184) et l'inventaire de l'app ne la porte pas ; la porte est jouée au banc. Clef allumée, dans l'app : Projektierung › Sicherungsplan lesen (PDF) (le bouton ouvre le champ de fichier « projektierung-datei » ; le dossier se range dès que le plan est lu, puis à chaque changement : aucun bouton « Speichern » ; src/modules/projektierung/components/ProjektierungBereich.jsx:287) »"
    }
   },
   {
@@ -24931,7 +24931,7 @@
     "anker": [
      "unterkunft-entscheidung.parameter.bestaetigen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1410 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftEntscheidungRegelnRepository.parameterSetzen : ansicht « unterkunft », chemin « Unterkunft › Entscheidung › Parameter bearbeiten et bestätigen »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1412 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftEntscheidungRegelnRepository.parameterSetzen : ansicht « unterkunft », chemin « Unterkunft › Entscheidung › Parameter bearbeiten et bestätigen »"
    }
   },
   {
@@ -24999,7 +24999,7 @@
     "anker": [
      "unterkunft-entscheidung.kandidat-neu.anlegen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1514 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftEntscheidungRepository.kandidatHinzufuegen : ansicht « unterkunft », chemin « Unterkunft › Entscheidung › Kandidat hinzufügen »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1516 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftEntscheidungRepository.kandidatHinzufuegen : ansicht « unterkunft », chemin « Unterkunft › Entscheidung › Kandidat hinzufügen »"
    }
   },
   {
@@ -30292,7 +30292,7 @@
     "anker": [
      "lnb-datei-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1392 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.dateiLoeschen : ansicht « ln », chemin « Leistungsnachweise › 🗑 Datei löschen / Wiederherstellen (corbeille) »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1394 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.dateiLoeschen : ansicht « ln », chemin « Leistungsnachweise › 🗑 Datei löschen / Wiederherstellen (corbeille) »"
    },
    "funktion": [
     "BE|lnb|lnb-datei-loeschen"
@@ -30957,7 +30957,7 @@
     "anker": [
      "schale-glocke-panel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:316 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.ablehnen : ansicht « ma », chemin « Glocke › ✕ Ablehnen (motif) »"
+    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:323 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.ablehnen : ansicht « ma », chemin « Glocke › ✕ Ablehnen (motif) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-cloche"
@@ -31025,7 +31025,7 @@
     "anker": [
      "schale-glocke-panel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:316 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.ablehnungGrundKorrigieren : ansicht « ma », chemin « Glocke › ↩ Entscheidung ändern › ✎ Grund der Ablehnung korrigieren »"
+    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:323 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.ablehnungGrundKorrigieren : ansicht « ma », chemin « Glocke › ↩ Entscheidung ändern › ✎ Grund der Ablehnung korrigieren »"
    }
   },
   {
@@ -31096,7 +31096,7 @@
     "anker": [
      "schale-glocke-panel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:316 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.bestaetigen : ansicht « ma », chemin « Glocke › ✓ Bestätigen »"
+    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:323 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.bestaetigen : ansicht « ma », chemin « Glocke › ✓ Bestätigen »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-cloche"
@@ -31170,7 +31170,7 @@
     "anker": [
      "schale-glocke-panel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:316 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.letzteLesemarkierungZuruecknehmen : ansicht « aucune », chemin « Glocke (en-tête) › Alle-gelesen zurücknehmen »"
+    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:323 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.letzteLesemarkierungZuruecknehmen : ansicht « aucune », chemin « Glocke (en-tête) › Alle-gelesen zurücknehmen »"
    }
   },
   {
@@ -32637,7 +32637,7 @@
     "anker": [
      "abw-urlaub-aenderungen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/abwesenheit/components/UrlaubAenderungen.jsx:65 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche abwesenheitAenderungTor.aenderungEntscheiden : ansicht « abwesenheiten », chemin « Abwesenheiten › URLAUB, ÄNDERUNG BEANTRAGT › ✓ Annehmen / ✕ Ablehnen (motif) »"
+    "quelle": "ancre relevée dans le code : src/modules/abwesenheit/components/UrlaubAenderungen.jsx:67 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche abwesenheitAenderungTor.aenderungEntscheiden : ansicht « abwesenheiten », chemin « Abwesenheiten › URLAUB, ÄNDERUNG BEANTRAGT › ✓ Annehmen / ✕ Ablehnen (motif) »"
    }
   },
   {
@@ -33047,7 +33047,7 @@
     "anker": [
      "lnb-datei-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1392 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.dateiWiederherstellen : ansicht « ln », chemin « Leistungsnachweise › 🗑 Datei löschen / Wiederherstellen (corbeille) »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1394 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.dateiWiederherstellen : ansicht « ln », chemin « Leistungsnachweise › 🗑 Datei löschen / Wiederherstellen (corbeille) »"
    },
    "funktion": [
     "BE|lnb|lnb-datei-loeschen"
@@ -33193,7 +33193,7 @@
     "anker": [
      "schale-glocke-panel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:316 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.markUngelesen : ansicht « ma », chemin « Glocke › ↩ Als ungelesen markieren (motif) »"
+    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:323 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.markUngelesen : ansicht « ma », chemin « Glocke › ↩ Als ungelesen markieren (motif) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-cloche"
@@ -33689,7 +33689,7 @@
     "anker": [
      "schale-glocke-panel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:316 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.quittungZuruecknehmen : ansicht « ma », chemin « Glocke › ↩ Entscheidung ändern (motif) »"
+    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:323 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.quittungZuruecknehmen : ansicht « ma », chemin « Glocke › ↩ Entscheidung ändern (motif) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-cloche"
@@ -35913,7 +35913,7 @@
     "anker": [
      "ma.nk-erklaerung-senden"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/MaNkErklaerungen.jsx:81 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.erklaerungAbgeben : ansicht « ma », chemin « App Mitarbeiter › Meine Erklärungen (Anträge) »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/MaNkErklaerungen.jsx:83 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.erklaerungAbgeben : ansicht « ma », chemin « App Mitarbeiter › Meine Erklärungen (Anträge) »"
    },
    "nach": [
     "2026-12-04|mitarbeiter|passage|nichtkonformitaetenRepository.erklaerungAbgeben#kontrolle"

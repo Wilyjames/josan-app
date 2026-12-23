@@ -167,8 +167,8 @@ describe("② le tic de minute LOCAL — Lage, Beifahrer, bouton Josan", () => {
   });
 
   it("App.jsx : la Lage, les deux bandes et le bouton Josan ont leur tic ; le menu reste mémorisé", () => {
-    expect(APP).toContain('{view==="lage"&&<MinutenTakt render={()=><div data-anker="lage.tor">');
-    expect((APP.match(/<JosanBand beifahrer=\{josanBeifahrer\} frisch=\{beifahrerJetzt\}/g) || []).length).toBe(2);
+    expect(APP).toMatch(/\{view==="lage"&&<MinutenTakt render=\{\(\)=>\{const lageDaten=.*const lageAlt=\(\)=><div data-anker="lage\.tor">.*/);   // S5-LAGE (23.12) : les deux Lagen, l'ancienne et la neuve, dans le même tic
+    expect((APP.match(/<JosanBand beifahrer=\{josanBeifahrer\} onGesehen=\{bandZahl\.onGesehen\} frisch=\{lageNeu\?bandNeu:beifahrerJetzt\}/g) || []).length).toBe(2);
     // RECALAGE MOTIVÉ — T44 · 41 SM-04 : l'appel est enveloppé par
     // `bandMitVorwarnen(...)` (clé `josan.vorwarnen`, AUS). L'assertion est
     // RENFORCÉE : elle épingle toujours que la bande est calculée à la

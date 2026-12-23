@@ -58,7 +58,7 @@
      "profil": "lohn",
      "auch": [],
      "rechtZeile": "src/lib/roles.js:1436",
-     "schirm": "src/modules/lohn/components/KlaerungTab.jsx:429",
+     "schirm": "src/modules/lohn/components/KlaerungTab.jsx:430",
      "stufen": {
       "1": "Postfach-Eintrag des offenen Falls (Schalter postfach:lohn) informiert.",
       "2": "Regler ohne Wirkung: kein Vorschlagstext wird erzeugt.",
@@ -124,7 +124,7 @@
      "profil": "lohn",
      "auch": [],
      "rechtZeile": "src/lib/roles.js:1436",
-     "schirm": "src/modules/lohn/components/KlaerungTab.jsx:460",
+     "schirm": "src/modules/lohn/components/KlaerungTab.jsx:461",
      "stufen": {
       "1": "Glocke 'Antwort der Einsatzleitung' an dispo:lohn.",
       "2": "Regler ohne Wirkung: kein Entscheidungsvorschlag (Paie: Mensch entscheidet).",
@@ -155,7 +155,7 @@
      "profil": "lohn",
      "auch": [],
      "rechtZeile": "src/lib/roles.js:1436",
-     "schirm": "src/modules/lohn/components/KlaerungTab.jsx:492",
+     "schirm": "src/modules/lohn/components/KlaerungTab.jsx:493",
      "stufen": {
       "1": "Glocke 'Alle Lohn-Klärungen erledigt — <Monat>' (src/modules/lohn/klaerung.js:408).",
       "2": "Regler ohne Wirkung: kein Vorschlag.",
@@ -229,7 +229,7 @@
       "chefin"
      ],
      "rechtZeile": "src/lib/roles.js:1142",
-     "schirm": "src/modules/lohn/components/KlaerungTab.jsx:518",
+     "schirm": "src/modules/lohn/components/KlaerungTab.jsx:519",
      "stufen": {
       "1": "Regler ohne Wirkung: kein Hinweis auf verwerfbare Fälle.",
       "2": "Regler ohne Wirkung: kein Vorschlag.",
@@ -262,7 +262,7 @@
       "chefin"
      ],
      "rechtZeile": "src/lib/roles.js:1142",
-     "schirm": "src/modules/lohn/components/KlaerungTab.jsx:554",
+     "schirm": "src/modules/lohn/components/KlaerungTab.jsx:555",
      "stufen": {
       "1": "Regler ohne Wirkung: keine Information.",
       "2": "Regler ohne Wirkung: kein Vorschlag.",
@@ -295,7 +295,7 @@
       "chefin"
      ],
      "rechtZeile": "src/lib/roles.js:1142",
-     "schirm": "src/modules/lohn/components/KlaerungTab.jsx:584",
+     "schirm": "src/modules/lohn/components/KlaerungTab.jsx:585",
      "stufen": {
       "1": "Regler ohne Wirkung: keine Information.",
       "2": "Regler ohne Wirkung: kein Vorschlag.",
@@ -344,7 +344,7 @@
     "beleg": "src/modules/lohn/klaerung.js:231"
    },
    "erkennung": {
-    "heute": "src/modules/lohn/klaerung.js:231 istUeberfaellig (reine Lesung, nur beim Rendern, src/modules/lohn/components/KlaerungTab.jsx:344)",
+    "heute": "src/modules/lohn/klaerung.js:231 istUeberfaellig (reine Lesung, nur beim Rendern, src/modules/lohn/components/KlaerungTab.jsx:345)",
     "fehlt_de": "Ein täglicher Lauf (Cron/Edge) über state:lohnklaerung, der überfällige Fälle als Fakt meldet; heute ausdrücklich keine Uhr, keine Erinnerung (src/modules/lohn/klaerung.js:212-216)."
    },
    "signal": {
@@ -361,7 +361,7 @@
      "profil": "lohn",
      "auch": [],
      "rechtZeile": "src/lib/roles.js:1436",
-     "schirm": "src/modules/lohn/components/KlaerungTab.jsx:344",
+     "schirm": "src/modules/lohn/components/KlaerungTab.jsx:345",
      "stufen": {
       "1": "Etikett 'überfällig' im Register (nur bei geöffnetem Schirm).",
       "2": "Regler ohne Wirkung: keine Erinnerungs-Vorlage an die Einsatzleitung.",
@@ -370,7 +370,7 @@
       "5": "Regler ohne Wirkung: keine."
      },
      "ausfuehrung": {
-      "1": "src/modules/lohn/components/KlaerungTab.jsx:344",
+      "1": "src/modules/lohn/components/KlaerungTab.jsx:345",
       "2": null,
       "3": null,
       "4": null,

@@ -331,7 +331,7 @@ async function lohnAbgleichen(ls, schreiben = true) {   // 26.10.2026 · S02 : `
     await lohnSchreiben(liste); erfolgMerken(RECHT_LOHN); abgleichZaehlen("lohn", "nachgezogen");
     try {
       await logEreignis({ domaene: "lohn", aktion: "lohn_tabellen_nachgezogen", ref: "state:lohnsaetze",
-        details: { anzahl: liste.length, grund: "Stundenlöhne ausserhalb der Tabellen geschrieben" } });
+        details: { anzahl: liste.length, grund: "Stundenlöhne außerhalb der Tabellen geschrieben" } });
     } catch { /* journal best-effort */ }
   } catch (e) { rueckschlagMerken(RECHT_LOHN, e); abgleichZaehlen("lohn", e && e.code === "kein_recht" ? "kein_recht" : "fehlgeschlagen");
     if (e && e.code === "kein_recht") { rechtVerweigertMerken(RECHT_LOHN); return; }
@@ -394,7 +394,7 @@ async function fichenAbgleichen(sd, schreiben = true) {   // 26.10.2026 · S02 :
     try {
       await logEreignis({ domaene: "verwaltung", aktion: "stammdaten_tabellen_nachgezogen", ref: "app:stammdaten",
         details: { anzahl: liste.length, refs: liste.slice(0, 20).map((x) => String(x.fiche.id)),
-          grund: "Stammdaten ausserhalb der Tabellen geschrieben" } });
+          grund: "Stammdaten außerhalb der Tabellen geschrieben" } });
     } catch { /* journal best-effort */ }
   } catch (e) { rueckschlagMerken(RECHT_FICHEN, e); abgleichZaehlen("verwaltung", e && e.code === "kein_recht" ? "kein_recht" : "fehlgeschlagen");
     if (e && e.code === "kein_recht") { rechtVerweigertMerken(RECHT_FICHEN); return; }

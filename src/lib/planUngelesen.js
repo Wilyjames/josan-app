@@ -81,19 +81,36 @@ export function planFehltText(weeks = []) {
   if (!(weeks || []).length || !kw.length) return "Der Wochenplan konnte gerade nicht geladen werden. Zahlen und Listen dazu fehlen hier. Bitte keine neue Woche anlegen.";
   return `${kw.join(", ")}${f.length > 3 ? ` und ${f.length - 3} weitere Wochen` : ""} ${f.length === 1 ? "konnte" : "konnten"} gerade nicht geladen werden. Zahlen und Listen dazu fehlen hier.`;
 }
+/** Woraus eine Zahl gemacht ist (COORD4 23.12) : fällt etwas anderes aus, bleibt eine echte 0 eine 0. « plan:* » meint auch die Wochen. */
+const BESETZUNG = ["plan:*", "state:conf", "state:conf2", "app:stammdaten"];
+export const QUELLE = Object.freeze({
+  plan: BESETZUNG,
+  antraege: ["state:antraege"],
+  warnungen: [...BESETZUNG, "state:qualis", "state:msgs", "state:verf"],
+  aufgaben: ["state:koordination"],
+  abwesend: ["state:antraege", "state:verf", "app:stammdaten"],
+  projektierung: [...BESETZUNG, "projektierung:*", "state:projektierung*"],
+  unterkunft: [...BESETZUNG, "state:unterkunft*", "state:distanzmatrix", "state:antraege"],
+  abweichungen: ["state:nichtkonformitaeten"],
+  notation: [...BESETZUNG, "state:notation"],
+  kosten: ["state:verwaltung"],
+});
+/** Diese Lesungen machen keine Zahl eines Fachschirms : Chat, Brett, Glocke, Verlauf, Bedienung. */
+const NEBEN = /^(chat:|josan|app:(ui|modulnav)|state:(brett|brettack|msgs|dispomsgs|showroom|wa|hinweise|notif|eventlog))/;
+const zahlUngewiss = (quelle) => (quelle ? nichtAllesGeladen(quelle) : wochenUngelesen().length > 0 || leseFehlerListe().some((f) => !NEBEN.test(f.key)));
 /** Büro : irgendeine Lesung ist gefallen. Dann ist « nichts offen » keine Aussage, sondern eine Lücke. `quelle` : nur diese Schlüssel. */
-export const nichtAllesGeladen = (quelle = null) => (quelle ? !!leseFehlerFuer(quelle) : leseFehlerListe().length > 0 || wochenUngelesen().length > 0);
+export const nichtAllesGeladen = (quelle = null) => (quelle ? !!leseFehlerFuer(quelle) || (quelle.includes("plan:*") && wochenUngelesen().length > 0) : leseFehlerListe().length > 0 || wochenUngelesen().length > 0);
 export const LUECKE_TEXT = "Gerade ist nicht alles geladen. Hier kann etwas fehlen.";
 /** Der Satz, wenn alles gelesen ist, sonst die Lücke. */
 export const oderLuecke = (satz, quelle = null) => (nichtAllesGeladen(quelle) ? LUECKE_TEXT : satz);
 /** MA-3 23.12 — EINE Regel für alle Schirme : solange etwas nicht gelesen ist, steht nirgends « 0 » oder « keine ».
  *  Rein auf dem angezeigten Wert ; eine echte Zahl bleibt, wie sie ist, und ohne gefallene Lesung ändert sich nichts. */
 const NULL_WERT = /^[-−]?0([.,]0+)?(\s*(€|h|Std\.?|%))?$|^0:00(\s*h)?$/;
-export const zahlOderStrich = (v, quelle = null) => (NULL_WERT.test(String(v ?? "").replace(/\u00a0/g, " ").trim()) && nichtAllesGeladen(quelle) ? "–" : v);
+export const zahlOderStrich = (v, quelle = null) => (NULL_WERT.test(String(v ?? "").replace(/\u00a0/g, " ").trim()) && zahlUngewiss(quelle) ? "–" : v);
 /** « Keine Einsätze … » → « Gerade ist nicht alles geladen … ». Ein Satz über die Suche oder die Rechte bleibt stehen. */
 const LEER_SATZ = /(^|[\s:—✓])(kein(e|en|er|em)?|nichts|niemand|alle|alles)(?=[\s.,]|$)/i, KEIN_LEER = /such|filter|gewählt(?!en)|auswähl|passt|sichtbar|Profil|(^|\s)(gelesen|geladen)/i;
 /** Dieselbe Regel für Bausteine mit Zahl und Wort daneben : « 0 Std. · kein Engpass » → « – · nicht gelesen ». */
-export const zahlenOhneNull = (zahlen) => (nichtAllesGeladen() ? (zahlen || []).map((z) => (z && zahlOderStrich(z.n) !== z.n ? { ...z, n: "–", ton: "info", text: LEER_SATZ.test(z.text || "") ? "nicht gelesen" : z.text } : z)) : zahlen);
+export const zahlenOhneNull = (zahlen, quelle = null) => (zahlUngewiss(quelle) ? (zahlen || []).map((z) => (z && zahlOderStrich(z.n, quelle) !== z.n ? { ...z, n: "–", ton: "info", text: LEER_SATZ.test(z.text || "") ? "nicht gelesen" : z.text } : z)) : zahlen);
 export const leerSatz = (t, quelle = null) => (typeof t === "string" && LEER_SATZ.test(t) && !KEIN_LEER.test(t) ? oderLuecke(t, quelle) : t);
 
 /** Anlegen : diese Woche steht vielleicht schon auf dem Server. Ist das Wochenverzeichnis gefallen, gilt das für jede. */

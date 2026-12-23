@@ -26,6 +26,7 @@
 //  BANC_BILDER=<dossier> : une capture par contexte. BANC_MESS=<fichier> : les mesures, une ligne par contexte.
 //  DONNÉES INVENTÉES.
 // ============================================================
+import { lot11Zeilen, LOT11 } from "../../../modules/lohn/__tests__/_a5Lot11.js";
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
@@ -369,7 +370,8 @@ const JSX = [ZS, ZRZ, LAT, ABW, UAH];
 const basisDa = [BASIS, M9_SPITZE, BASIS_NEU].every((c) => git("cat-file", "-e", `${c}^{commit}`) != null);
 // A5 lot 11 (23.12) : dans ZuschlagSaetze.jsx, SEULE la typographie d'un texte change (« 2026 ; davor » → « 2026; davor »).
 // Le commit est nommé ici (comme NACH_M9) ; la ligne, elle, reste comparée mot pour mot à la base, au blanc devant « ; » et « : » près.
-const A5_LOT11 = "455be54904";
+// Il n'est accepté que si ses lignes sont, mot pour mot, celles de lohn/__tests__/fixtures/a5-lot11-1223.diff.txt ; a5-lot11-paie-unveraendert-1223 prouve qu'aucun montant ne bouge.
+const A5_LOT11 = lot11Zeilen(git) ? LOT11 : "aucun";
 const strichpunkt = (t) => t.replaceAll(" ; ", "; ").replaceAll("Inhaber-Entscheid : je", "Inhaber-Entscheid: je");
 // Une ligne de la pointe, ramenée à la base : la classe d'avant, sans le commentaire M9 de fin de ligne.
 const zurueck = (l) => l.replace(/\{\/\* M9 \(30\.11\) : [^*]*\*\/\}$/, "").replace(/ {3}\/\/ M9 \(30\.11\) : .*$/, "")

@@ -388,6 +388,9 @@ describe("S6-K ⑥ la leçon propose, la porte décide — prouvé dans la sourc
       // Aucune écriture, aucune porte de plan, de paie ou de droits ; conditions vérifiées juste dessous.
       "modules/zwillingRegler/r36/gedaechtnis.js",
       "modules/zwillingRegler/r36/LehrenNebenan.jsx",
+      // 23.12.2026 · S1-FRAGEN (clé josan:zwilling_eins_1223) : « Was wiederholt sich auf vergleichbaren Baustellen? » montre les
+      // leçons déjà lues, par la même fonction PURE que la Lage (`lektionenFuerLage`). Lecteur d'affichage ; condition vérifiée juste dessous.
+      "lib/assistent/wissen/fragen/leser/qualitaet.js",
     ]);
     expect(importeurs.filter((r) => !erlaubt.has(r))).toEqual([]);
     const app = readFileSync(join(SRC, "legacy", "App.jsx"), "utf8");
@@ -416,6 +419,10 @@ describe("S6-K ⑥ la leçon propose, la porte décide — prouvé dans la sourc
       .toEqual(["lektionenFuerLage", "baustellenDerWoche"]);
     expect(josan, "et rien d'autre de la mémoire : ni le dépôt des leçons, ni un import en bloc ou dynamique")
       .not.toMatch(/lehrenRepository|import\s+(\*\s+as\s+\w+|\w+)\s+from\s*["'][^"']*erfahrung|import\(\s*["'][^"']*erfahrung/);
+    const katalog = readFileSync(join(SRC, "lib", "assistent", "wissen", "fragen", "leser", "qualitaet.js"), "utf8");
+    expect([...katalog.matchAll(/import\s*\{([^}]*)\}\s*from\s*["'][^"']*erfahrung[^"']*["']/g)].flatMap((m) => m[1].split(",").map((x) => x.trim())), "le catalogue n'importe que la fonction pure de la Lage")
+      .toEqual(["lektionenFuerLage"]);
+    expect(katalog).not.toMatch(/lehrenRepository|import\s+(\*\s+as\s+\w+|\w+)\s+from\s*["'][^"']*erfahrung|import\(\s*["'][^"']*erfahrung/);
     const r36 = (n) => readFileSync(join(SRC, "modules", "zwillingRegler", "r36", n), "utf8");
     const r36Importe = (q) => [...q.matchAll(/import\s*\{([^}]*)\}\s*from\s*["']([^"']*erfahrung[^"']*)["']/g)]
       .map((m) => `${m[2].split("/").slice(-2).join("/")}:${m[1].split(",").map((x) => x.trim()).filter(Boolean).join(",")}`);

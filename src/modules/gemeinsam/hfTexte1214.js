@@ -33,9 +33,21 @@ let beobachter = null;
 let geaendert = new WeakMap();
 let liste = [];
 
+// C2-VITESSE 23.12 — « suis-je dans une zone interdite ? » se demandait pour CHAQUE texte, avec « .sec:has(…) » : chaque réponse relisait toute la
+// section. 10 000 textes dans une section (Datencenter) : 38 s de blocage. Pendant un passage (la page n'y change pas), chaque élément répond une fois
+// et ses enfants reprennent sa réponse ; « :has » n'est donc évalué qu'une fois par section. Même réponse que closest(NIE) || closest(PAIE_ZONE).
+let ZONE = null;
+function gesperrt(el) {
+  if (!ZONE || typeof el.matches !== "function") return !!el.closest(NIE) || !!el.closest(PAIE_ZONE);
+  const weg = []; let x = el, ja = false;
+  for (; x; x = x.parentElement) { const z = ZONE.get(x); if (z !== undefined) { ja = z; break; } weg.push(x); }
+  for (let i = weg.length - 1; i >= 0; i--) { ja = ja || weg[i].matches(NIE) || weg[i].matches(PAIE_ZONE); ZONE.set(weg[i], ja); }
+  return ja;
+}
+function einmalJeElement(f) { if (ZONE) return f(); ZONE = new Map(); try { return f(); } finally { ZONE = null; } }
 function nieAnfassen(node) {
   const el = node.parentElement;
-  return !el || !!el.closest(NIE) || !!el.closest(PAIE_ZONE);
+  return !el || gesperrt(el);
 }
 
 /** Le texte du nœud texte précédent (même parent), pour « {x} h » coupé en deux par React. */
@@ -88,17 +100,17 @@ function baumNeu(root) {
   if (root.nodeType === 3) { knotenNeu(root); return; }
   if (root.nodeType !== 1 && root.nodeType !== 11) return;
   const w = document.createTreeWalker(root, 4 /* SHOW_TEXT */);
-  for (let n = w.nextNode(); n; n = w.nextNode()) knotenNeu(n);
+  einmalJeElement(() => { for (let n = w.nextNode(); n; n = w.nextNode()) knotenNeu(n); });
 }
 
 function starten() {
   if (beobachter || typeof document === "undefined" || typeof MutationObserver === "undefined") return;
   document.documentElement.setAttribute(ATTR, "");
   beobachter = new MutationObserver((records) => {
-    for (const m of records) {
+    einmalJeElement(() => { for (const m of records) {
       if (m.type === "characterData") knotenNeu(m.target);
       else for (const n of m.addedNodes) baumNeu(n);
-    }
+    } });
     stille();
   });
   beobachter.observe(document.body, BEOBACHTE);

@@ -19,6 +19,7 @@ async function datev({ zeilen, antwort }) {
     tt: (x) => x, toast: (t, a) => { toasts.push([t, a]); }, oeffneZiel: () => {},
     lohnKartePrueflinge, datevPnrPruefliste: () => [], datevPnrVerweigern: () => { throw new Error("Prüfliste vide : pas de refus"); },
     frage: async (f) => { fragen.push(f); return antwort; },
+    grundlageFragen: async () => ({}),   // A6 23.12. : la question « noch nicht freigegeben » a son banc (a6-grundlage-freigabe-1223) ; ici, toutes freigegeben
     vermerkFuerExport: async () => "v", datevGrundlageZeilen: (res) => (res && res.marke === "res" ? zeilen : []),
     datevGrundlageCsv: () => "CSV", datevZeilenOhnePnr, datevOhnePnrFragen,
     downloadText: (name, text) => dateien.push([name, text]), lohnDateiname: (a, b, c) => `${a}_${b}_${c}.csv`,
