@@ -27,6 +27,8 @@ import MeinZwillingNeu, { MeinZwillingKarte } from "./MeinZwillingNeu.jsx";
 const AblaufEinzeln = faul(() => import("../ablaeufe/AblaeufeHost.jsx").then((m) => ({ default: m.AblaufEinzelnHost })));
 const PORTEN = {
   ablauf: (id, zu) => <AblaufEinzeln id={id} onSchliessen={zu} />, entscheidung: () => entscheidungDazu(),
+  // gesteOeffnen refuse cette adresse (« schon da » : il est écrit pour le Planspiel) ; même geste que son repli
+  seite: () => { window.history.pushState(window.history.state, "", "/mein_zwilling"); window.dispatchEvent(new PopStateEvent("popstate", { state: null })); },
   useListe, stand: zustandStand, abonnieren: zustandAbonnieren, standLesen: () => zustandNeuLesen({ an: () => true }),
   schirm: () => schirmLesen("mein"), spiegeln: () => spiegelnDanach(),
   auftraege: AUFTRAG_PORTEN, gestenLaden: wirkungLaden, oeffnen: (pfad) => gesteOeffnen({ pfad }, window), jetzt: () => Date.now(),
@@ -101,7 +103,7 @@ export function MeinZwillingLive({ profil, Alt, props = {}, porten = PORTEN }) {
 /** Dans la Lage : la Lage montre déjà ce qui attend. La carte ne dit que ce que le Zwilling a fait, combien d'ordres attendent, et ouvre la page. */
 export function MeinZwillingKarteLive({ profil, porten = PORTEN }) {
   const stand = useSyncExternalStore(porten.abonnieren, porten.stand, porten.stand), A = useAuftraege(profil, porten, (stand && stand.gelesenAm) || null);
-  return <MeinZwillingKarte {...A} onSeite={() => A.onZiel({ pfad: "/mein_zwilling" })} />;
+  return <MeinZwillingKarte {...A} onSeite={porten.seite} />;
 }
 
 const profilVon = (akteur) => { try { const a = akteur(); return (a && a.drole) || null; } catch { return null; } };
