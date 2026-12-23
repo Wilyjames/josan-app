@@ -56,6 +56,6 @@
 .zn-gruppe-zeit h4{margin:.5rem 0 0;font-size:var(--fs-md);font-weight:600;color:var(--zn-tinte)}
 .zn-gruppe-zeit h4 small{margin-left:.375rem;font-size:var(--fs-sm);font-weight:500;color:var(--zn-leise)}
 .zn-suche{display:flex;flex-direction:column;gap:.25rem;min-width:0;font-size:var(--fs-sm);color:var(--zn-leise)}
-.zn-suche input{width:100%;min-height:2.75rem;padding:.5rem .75rem;border:1px solid var(--zn-linie);border-radius:.75rem;background:var(--zn-flaeche);color:var(--zn-tinte);font:inherit;font-size:1rem}
+.zn-suche input{width:100%;min-height:2.75rem;padding:.5rem .75rem;border:1px solid var(--zn-linie);border-radius:.75rem;background:var(--zn-flaeche);color:var(--zn-tinte);font:inherit;font-size:var(--fs-md)}
 @media(max-width:40rem){.zn[data-schirm=mein]{padding:1rem}.zn-stufen{grid-template-columns:repeat(2,minmax(0,1fr))}.zn-stufe:last-child:nth-child(odd){grid-column:1/-1}}
 @container zn (max-width:34rem){.zn-reihe[data-lohn]{grid-template-columns:minmax(0,1fr)}.zn-reihe[data-lohn]>.zn-knopf{justify-self:start}}

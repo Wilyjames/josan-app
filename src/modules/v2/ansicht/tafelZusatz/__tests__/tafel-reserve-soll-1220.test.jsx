@@ -69,7 +69,8 @@ describe("① clé AUS = à l'octet", () => {
   it("TafelZusatz.jsx : calcul seulement si clé AN ET droit « plan » ET données réelles ; V2Tafel.jsx n'est pas touché par T3", () => {
     const z = lies("src/modules/v2/ansicht/tafelZusatz/TafelZusatz.jsx");
     expect(z).toMatch(/const darfPlan = !!\(leser && leser\.darf && leser\.darf\.plan === true\);/);
-    expect(z).toMatch(/const rahmen = useMemo\(\(\) => \(rahmenAn && darfPlan && an \? rahmenTafel\(stand, \{ heute: heuteIso\(\) \}\) : null\), \[rahmenAn, darfPlan, an, stand\]\);/);
+    expect(z).toMatch(/const rahmen = useMemo\(\(\) => \(rahmenAn && darfPlan && an \? rahmenTafel\(standR, \{ heute: heuteIso\(\) \}\) : null\), \[rahmenAn, darfPlan, an, standR\]\);/);   // C2-VITESSE (perf:app_tempo_1223) : standR = useSpaeter(stand, 0), AUS : stand
+    expect(z).toMatch(/standR = useSpaeter\(stand, 0\)/);
     expect(z).toMatch(/\{b\.rahmen \? <RahmenTeil r=\{b\.rahmen\} \/> : null\}/);
     expect(lies("src/modules/v2/ansicht/tafel/V2Tafel.jsx")).not.toMatch(/rahmen/i);
   });

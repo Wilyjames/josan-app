@@ -296,7 +296,7 @@ export function bedingungenMessen(faelle = [], einsaetze = []) {
     const b = q1 && b0.key === "system" ? { ...b0, regeln: SYSTEM_REGELN, stunden: true } : b0;
     // correctif 13.12 (audit A) : une condition sans règle (System) n'est pas mesurée — « nicht gemessen », jamais « in Ordnung »
     if (!b.regeln.length) return { key: b.key, label: b.label, profil: b.profil, faelle: null, stunden: null, einheit: null, gemessen: false };
-    const eigene = (faelle || []).filter((f) => f && b.regeln.includes(f.regel) && !f.nichtGemessen);
+    const eigene = (faelle || []).filter((f) => f && b.regeln.includes(f.regel) && !f.nichtGemessen && f.sperre !== false);   // 23.12 : un papier dont la source dit « aucune Sperre activée » ne bloque aucune heure
     let stunden = 0, verbunden = 0;
     const gezaehlt = new Set(); const jeSchicht = {};
     for (const f of eigene) {

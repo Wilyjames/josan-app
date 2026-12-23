@@ -1224,9 +1224,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.monatArchivieren (src/modules/dokumentation/repository.js:1249)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.monatArchivieren (src/modules/dokumentation/repository.js:1253)",
    "tor": "dokumentationRepository.monatArchivieren",
-   "torOrt": "src/modules/dokumentation/repository.js:1249",
+   "torOrt": "src/modules/dokumentation/repository.js:1253",
    "eingabe": {
     "monat": "2026-11",
     "akteur": "Inhaber",

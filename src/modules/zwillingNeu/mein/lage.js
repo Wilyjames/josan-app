@@ -12,7 +12,7 @@ export const STUFEN = Object.freeze([
 const sonntag = (iso) => tagePlus(iso, (7 - new Date(`${iso}T12:00:00Z`).getUTCDay()) % 7);
 /** Une Schicht de demain matin se sauve aujourd'hui : elle est dans « heute ». */
 export function stufeVon(e, heute) {
-  if (PASSIERT.has(e.regel) && (!e.tag || e.tag <= heute)) return "jetzt";
+  if ((e.lage && e.lage.jetzt) || (PASSIERT.has(e.regel) && (!e.tag || e.tag <= heute))) return "jetzt";   // le Planspiel connaît le vrai début
   if (e.dringend || (e.tag && e.tag <= tagePlus(heute, 1))) return "heute";
   return e.tag && e.tag <= sonntag(heute) ? "woche" : "spaeter";
 }

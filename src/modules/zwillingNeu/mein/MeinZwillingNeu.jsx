@@ -91,6 +91,7 @@ export default function MeinZwillingNeu({ liste, von = null, vorschlaege, getan,
       {lohn && lohn.eigen ? lohnTeil : null}
       <ZnAbschnitt data-anker="zn.jetzt" titel={<ZnTitel>{tt("Was jetzt bei dir liegt")}</ZnTitel>} neben={ganz && !offen && karten.length > zeig.length ? `${zeig.length} ${tt("von")} ${karten.length} ${tt("Karten")}` : null}>
         {liste && liste.hinweis ? <Hinweis data-anker="zn.vertretung">{tt(liste.hinweis)}</Hinweis> : null}
+        {liste && liste.zuwachs ? <Hinweis role="status" data-anker="zn.zuwachs">{tt(liste.zuwachs.text)}</Hinweis> : null}
         {unklar && (unklar.zeilen.length || hier(meldung, "unklar")) ? <Unklar unklar={unklar} meldung={meldung} laeuft={laeuft} onKlaeren={onKlaeren} onZiel={hin} /> : null}
         {!unklar && hier(meldung, "unklar") ? <Antwort meldung={meldung} /> : null}
         {unklar === null ? <ZnUngelesen nichtGelesen={["Unklare Aufträge"]} /> : null}

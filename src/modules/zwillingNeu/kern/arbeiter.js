@@ -7,7 +7,7 @@ export const ANLAUF_MS = 15000;
 const fabrik = () => new Worker(new URL("../../planspielFassung/direkt/arbeiter/motor.worker.js", import.meta.url), { type: "module" });
 
 export function arbeiterNeu({ profil, sitzung, aufSitzung = () => () => {}, karte = () => ({}), akteur = () => null, leihe = () => null, huelle = null, neu = fabrik }) {
-  let W = null, ab = null, frist = null, karteText = "", hoerer = null, tabellen = null, da = null, sagen;
+  let W = null, ab = null, frist = null, karteText = "", hoerer = null, tabellen = null, da = null, sagen, neben = new Set();
   const bereit = new Promise((ok) => { sagen = ok; });
   const schick = (x) => { if (W) W.postMessage(x); }, geliehen = () => { try { return leihe(); } catch (e) { console.error(e); return null; } };
   const karteNeu = () => { const k = karte() || {}, t = JSON.stringify(k); if (t === karteText) return null; karteText = t; return k; };
@@ -20,8 +20,9 @@ export function arbeiterNeu({ profil, sitzung, aufSitzung = () => () => {}, kart
     if (d.art === "bereit") { clearTimeout(frist); da = true; sagen(tabellen || []); return; }
     if (d.art === "geht_nicht") { nein(d.grund); return; }
     if (d.art === "frage") { const w = W; Promise.resolve().then(() => (d.was === "sitzung" ? sitzung() : null)).then(ohneErneuern).catch(() => null).then((wert) => { if (W && W === w) schick({ art: "antwort", id: d.id, wert }); }); return; }
-    if (d.art === "stueck") { if (hoerer && hoerer.stueck) hoerer.stueck({ werte: { AS: { appStand: () => d.stand } }, gelesen: d.gelesen }); return; }
+    if (d.art === "stueck") { if (hoerer && hoerer.stueck) hoerer.stueck({ werte: { AS: { appStand: () => d.stand } }, woche: d.woche || null, gelesen: d.gelesen }); return; }
     if (d.art === "fertig" && hoerer) hoerer.fertig({ K: { jetzt: d.jetzt, werte: new Map([["FAELLE", d.FAELLE], ["DRAN", d.DRAN]]) }, nichtGelesen: d.nichtGelesen });
+    if (d.nr != null && String(d.art).startsWith("gruppe_")) for (const f of [...neben]) f(d);
   };
   (async () => {
     try { W = neu(); } catch (e) { nein((e && e.message) || e); return; }
@@ -32,5 +33,6 @@ export function arbeiterNeu({ profil, sitzung, aufSitzung = () => () => {}, kart
     schick({ art: "start", nur: "liste", profil, sitzung: ohneErneuern(s), karte: karteNeu() || {}, akteur: akteur(), geliehen: geliehen(), huelle });
     ab = aufSitzung((n) => schick({ art: "sitzung", sitzung: ohneErneuern(n) }));
   })();
-  return { bereit, weg, lauf({ fertig, stueck = null }) { hoerer = { fertig, stueck }; return { async start(schon = false) { auffrischen(); schick({ art: "los", schon }); }, geaendert(t) { auffrischen(); schick({ art: "geaendert", tabellen: [...t] }); }, halt: weg }; } };
+  return { bereit, weg, /** le même Worker pour un calcul de plus (entscheidung/arbeiter.js) : ses messages portent un numéro à eux. */ nebenan: { schicken(x) { auffrischen(); schick(x); }, hoeren(f) { neben.add(f); return () => neben.delete(f); } },
+    lauf({ fertig, stueck = null }) { hoerer = { fertig, stueck }; return { async start(schon = false) { auffrischen(); schick({ art: "los", schon }); }, geaendert(t) { auffrischen(); schick({ art: "geaendert", tabellen: [...t] }); }, halt: weg }; } };
 }

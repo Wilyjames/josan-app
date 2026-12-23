@@ -26,6 +26,11 @@ describe('la porte', () => {
   it('une lecture qui échoue rend la réponse d’hier et le dit', async () => {
     const f = await zwillingAntwort({ q: { art: 'brennt' }, fall: null }, CHEFIN, { alt, lesung: { holen: async () => { throw new Error('Netz') } }, werk: {} }); expect(f.saetze.map((s) => s.text)).toEqual(['wie gestern', 'Der Zwilling ist gerade nicht gelesen: Netz.'])
   })
+  it('« Was brennt heute? » : la liste déjà là se montre en attendant, et ne recouvre jamais la lecture', async () => {
+    const b = stadt(), W = werkNeu(), q = { q: { art: 'brennt' }, fall: null }, bald = async () => ({ saetze: [{ text: 'deine Liste' }] }), lauf = async (warten) => { const bilder = [], f = await zwillingAntwort(q, CHEFIN, { alt, werk: W, sofort: async () => { if (!warten) await new Promise((r) => setTimeout(r, 40)); return bald() }, zeig: (x) => bilder.push(x.saetze[0].text), lesung: { holen: async () => { if (warten) await new Promise((r) => setTimeout(r, 20)); return b } } }); await new Promise((r) => setTimeout(r, 60)); return [bilder, f.saetze[0].text.slice(0, 13)] }
+    expect(await lauf(true)).toEqual([['deine Liste'], 'Offene Fälle:']); expect(await lauf(false)).toEqual([[], 'Offene Fälle:']); W.halt()
+    const andere = vi.fn(); await zwillingAntwort({ q: { art: 'zahl', id: 'tankbelege' }, fall: null }, CHEFIN, { alt, werk: {}, sofort: andere, lesung: { holen: async () => b } }); expect(andere).not.toHaveBeenCalled()
+  }, 30000)
   it('l’ancienne lecture se montre d’abord, avec son heure, et ne recouvre jamais la neuve', async () => {
     const b = stadt(), W = werkNeu(), bilder = [], q = { q: { art: 'zahl', id: 'tankbelege' }, fall: null }
     const f = await zwillingAntwort(q, CHEFIN, { alt, werk: W, zeig: (x) => bilder.push(x.saetze.at(-1).text), lesung: { holen: async (_p, zeig) => { zeig({ ...b, quelle: 'letzte' }); await new Promise((r) => setTimeout(r, 20)); return b } } }); expect(bilder).toEqual(['Stand 22.12.2026 14:03 Uhr. Ich lese gerade neu.']); expect(f.saetze.at(-1).text).toBe('Gelesen 22.12.2026 14:03 Uhr.')

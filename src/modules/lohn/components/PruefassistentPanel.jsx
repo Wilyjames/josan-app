@@ -19,7 +19,7 @@ import { lohnAnomalien, lohnSimulation, lohnErklaerung, gemischteStunden, lohnZe
 // celle de Josan, et elle le porte.
 import { JosanMarke } from "../../smart/components/JosanBand.jsx";
 import { DROLE_LABEL } from "../../../lib/roles.js";
-import { planenSmartAn } from "../../planenSmart/schalter.js"; import { PruefVorschau, PruefFrage, PruefGeste, PruefOrte } from "../../planenSmart/pruefung/PruefSmart.jsx"; import { gedaechtnisOrte, vergangeneMonate } from "../../planenSmart/pruefung/pruefung.js";   // S6-PLANEN (V5 §7.5), clé josan:zwilling_eins_1223 ; AUS : rien de rendu
+import { planenSmartAn } from "../../planenSmart/schalter.js"; import { PruefVorschau, PruefFrage, PruefGeste, PruefOrte, PruefOffen } from "../../planenSmart/pruefung/PruefSmart.jsx"; import { gedaechtnisOrte, vergangeneMonate, abschlussOffen } from "../../planenSmart/pruefung/pruefung.js";   // S6-PLANEN (V5 §7.5), clé josan:zwilling_eins_1223 ; AUS : rien de rendu
 import { useLohnStandMelden } from "../../zwillingZustand/lohnStand1223.js"; import { useLohnPruefMelden } from "../../zwillingZustand/lohnPruefung.js";   // Z1 13.12 · ligne 155 (ordre de la propriétaire) : type d'anomalie + rôles vers la file, rien d'individuel ; clé zwilling:lohn_pruefung_1213
 // 04.09 (R01 · A9) — « ANSEHEN » a ete lu a 3,74:1 par la sonde (le jeton
 // `.kf-chip.orange`) ; l'encre lisible et son calcul sont dans `../farben.js`.
@@ -41,6 +41,8 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
   // Clause 419 ④ : les semaines payees au-dela du seuil sur leur estimation
   // (`verbrauchPruefPunkte`), deja sous la forme d une anomalie « mittel ».
   kraftstoffVerbrauch = [], konstatOffen = 0, bstStand = null, abschluss = null,
+  // A6 (23.12) : la clôture telle que l'écran la compte (`abschlussPruefung`) et ses listes nommées, par mois (`abschluss/offen.js`).
+  pruefung = null, offenIm = null,
   profil = "", relais = null, darf = false }) {   // R35 W2′ : le mois clos (abschlussRepository.fuerMonat)
   const [erklaertFuer, setErklaertFuer] = useState(null);
   const [smart] = useState(planenSmartAn), [heute] = useState(heuteIso);   // S6 : lue une fois au montage
@@ -104,7 +106,8 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
   useLohnPruefMelden(punkte, monat);
   const gruppen = useMemo(() => pruefGruppen(punkte, "ursache"), [punkte]);
   const kopf = useMemo(() => beifahrerKopf(punkte, abschluss), [punkte, abschluss]);
-  useLohnStandMelden(monat, blocker.gesamt, kopf.geschlossen);
+  // A6 (23.12) : ce qui retient le mois, TOUT ce que la clôture compte. « Keine Auffälligkeiten » au-dessus de « 24 offen » était faux.
+  const offenPunkte = useMemo(() => abschlussOffen({ kopf, pruefung }).punkte, [kopf, pruefung]), offen = useMemo(() => (offenIm ? offenIm(monat) : null), [offenIm, monat]); useLohnStandMelden(monat, blocker.gesamt, kopf.geschlossen, pruefung ? offenPunkte.length : null);
   const gedaechtnis = useMemo(() => {
     if (!Array.isArray(vormonate)) return pruefGedaechtnis(null);
     // Les mois passés se lisent par la MÊME porte que le mois courant
@@ -112,16 +115,16 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
     // retenues carburant ne sont pas relus : l'écran le dit (`ohneAbzuege`).
     const vergangen = vormonate.filter((v) => v && v.res).map((v) => ({
       monat: v.monat,
-      anomalien: lohnAnomalien(lohnZeilenAus({ res: v.res, vorschuesse: [], kraftstoff: [], statusMap, sd }), null, heuteIso()),
-    }));
-    return pruefGedaechtnis([{ monat, anomalien }, ...vergangen]);
-  }, [vormonate, monat, anomalien, statusMap, sd]);
+      res: v.res, anomalien: lohnAnomalien(lohnZeilenAus({ res: v.res, vorschuesse: [], kraftstoff: [], statusMap, sd }), null, heuteIso()),
+    })).map((v) => ({ monat: v.monat, anomalien: pruefPunkte(v.anomalien, v.res) }));
+    return pruefGedaechtnis([{ monat, anomalien: punkte }, ...vergangen]);   // `punkte` : le taux manquant revient aussi, il n'est pas une anomalie
+  }, [vormonate, monat, punkte, statusMap, sd]);
   // S6 (V5 §7.5.4 à §7.5.6) : le champ de question et la mémoire des chantiers lisent les mêmes lignes et les mêmes points que ce panneau.
   const welt = useMemo(() => {
     if (!smart) return null;
-    const vergangen = vergangeneMonate({ vormonate, statusMap, sd, heute });
-    return { zeilen, punkte, kopf, res, monat, sd, heute, vergangen, orte: gedaechtnisOrte([{ monat, zeilen, res }, ...vergangen]) };
-  }, [smart, vormonate, statusMap, sd, heute, zeilen, punkte, kopf, res, monat]);
+    const vergangen = vergangeneMonate({ vormonate, statusMap, sd, heute, offenIm });
+    return { zeilen, punkte, kopf, res, monat, sd, heute, offen, pruefung, gedaechtnis, vergangen, orte: gedaechtnisOrte([{ monat, zeilen, res, offen }, ...vergangen]) };
+  }, [smart, vormonate, statusMap, sd, heute, offenIm, offen, pruefung, gedaechtnis, zeilen, punkte, kopf, res, monat]);
   const bereit = blocker.gesamt === 0;
 
   return (
@@ -132,8 +135,8 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
       <div className="sec-h"><span className="sec-n">{secIkone("🔎")}</span>
         <span className="sec-t">{tt("PRÜFASSISTENT")} {monat ? `· ${monat}` : ""}</span>
         <span className="grow" />
-        <span className={"kf-chip " + (kopf.geschlossen ? "blau" : bereit ? "gruen" : "rot")}>
-          {kopf.geschlossen ? "🔒 " + tt("geschlossen") : bereit ? "✓ " + tt("abschlussbereit")
+        <span className={"kf-chip " + (kopf.geschlossen ? "blau" : !bereit ? "rot" : offenPunkte.length ? "orange" : "gruen")}>
+          {kopf.geschlossen ? "🔒 " + tt("geschlossen") : bereit ? offenPunkte.length ? `⚠ ${offenPunkte.length} ${offenPunkte.length === 1 ? tt("Punkt offen") : tt("Punkte offen")}` : "✓ " + tt("abschlussbereit")
             : `⚠ ${blocker.gesamt} ${blocker.gesamt === 1 ? tt("schwerer Punkt offen") : tt("schwere Punkte offen")}`}</span>
       </div>
       <div className="sec-b">
@@ -145,17 +148,17 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
         <div className="pa-kopf" data-anker="lohn-pruef-beifahrer">
           <span className="pa-marke"><JosanMarke /><b>{tt("Assistent")}</b></span>
           {kopf.geschlossen ? <span className="pa-satz" data-anker="lohn-pruef-beifahrer-geschlossen">{tt("Monat geschlossen")}{kopf.geschlossen.am ? ` ${tt("am")} ${kopf.geschlossen.am}` : ""}{kopf.geschlossen.von ? ` ${tt("von")} ${kopf.geschlossen.von}` : ""}{kopf.geschlossen.erzwungen ? ` (${tt("erzwungen")})` : ""}.{kopf.punkte.length > 0 && <>{" "}{tt("Beim Abschluss offen (nur zur Info):")}{kopf.punkte.map((p) => (<span key={p.typ} className="pa-punkt"><span className="kf-chip grau">{p.anzahl}</span> {tt(p.satz)}</span>))}</>}</span>
-            : kopf.abschliessbar
+            : kopf.abschliessbar && !offenPunkte.length
             ? <span className="pa-satz" data-anker="lohn-pruef-beifahrer-frei">{tt("Keine Auffälligkeiten — der Monat kann abgeschlossen werden.")}</span>
             : <span className="pa-satz" data-anker="lohn-pruef-beifahrer-offen">
               {tt("Der Monat ist ohne diese Punkte nicht abschließbar — nur erzwungen („Trotzdem schließen“):")}{/* 04.11.2026 · AUD-D16-G5-002 : le bouton s'appelle « Trotzdem schließen » — le texte le dit */}
-              {kopf.punkte.map((p) => (
+              {offenPunkte.map((p) => (
                 <span key={p.typ} className="pa-punkt">
                   <span className="kf-chip rot">{p.anzahl}</span> {tt(p.satz)}
                 </span>))}
             </span>}
         </div>
-        {smart ? <><PruefVorschau monat={monat} heute={heute} punkte={punkte} zeilen={zeilen} abschluss={abschluss} /><PruefFrage welt={welt} onZiel={onZiel} darf={darf} /></> : null}
+        {smart ? <><PruefVorschau monat={monat} heute={heute} punkte={punkte} pruefung={pruefung} offen={offen} abschluss={abschluss} /><PruefFrage welt={welt} onZiel={onZiel} darf={darf} /></> : null}
         <div className="hint">{tt("Nur die Auffälligkeiten — was stimmt, steht hier nicht. Nichts wird automatisch geändert: jede Zeile nennt den Mitarbeiter und was zu prüfen ist.")}</div>
 
         {/* La simulation AVANT clôture : la masse, ce qui reste ouvert, et
@@ -194,7 +197,7 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
           {sim.ausfallStunden > 0 &&
             <div className="kf-zahl"><b className="tnum amber">{zahlDe(sim.ausfallStunden)} h</b>
               <span>{tt("Ausfallschichten")}</span></div>}
-        </div>{(konstatOffen > 0 || (bstStand && (bstStand.unbestaetigt > 0 || bstStand.abweichung > 0))) && <div className="hint orange" style={{ marginTop: 8 }}>{/* Foto 3 : les deux sous-avis de la Kachel « Stunden » la faisaient éclater (et, flex oblige, toute la rangée avec elle). Ils se lisent maintenant SOUS la rangée, une ligne chacun, dans l'avis orange existant. */}{konstatOffen > 0 && <div data-anker="lohn-pa-konstat-offen">⏳ {konstatOffen} {tt("Schichten ohne Durchführungs-Konstat — nicht bezahlt bis geklärt")}</div>}{bstStand && bstStand.unbestaetigt > 0 && <div data-anker="lohn-pa-unbestaetigt">✋ {bstStand.unbestaetigt} {tt("Schichten nicht bestätigt — nicht bezahlt")}{bstStand.fremd > 0 ? ` · ${bstStand.fremd} ${tt("Bestätigungen unter Namen, die im Plan fehlen")}` : ""}</div>}{bstStand && bstStand.abweichung > 0 && <div data-anker="lohn-pa-zwei-richter">⚖ {bstStand.abweichung} {tt("Schichten im Plan bestätigt, im Lohn nicht gezählt — zwei Prüfungen urteilen verschieden")}</div>}</div>}
+        </div>{(konstatOffen > 0 || (bstStand && (bstStand.unbestaetigt > 0 || bstStand.abweichung > 0))) && <div className="hint orange" style={{ marginTop: 8 }}>{/* Foto 3 : les deux sous-avis de la Kachel « Stunden » la faisaient éclater (et, flex oblige, toute la rangée avec elle). Ils se lisent maintenant SOUS la rangée, une ligne chacun, dans l'avis orange existant. */}{konstatOffen > 0 && <div data-anker="lohn-pa-konstat-offen">⏳ {konstatOffen} {tt("Schichten ohne Durchführungs-Konstat — nicht bezahlt bis geklärt")}</div>}{bstStand && bstStand.unbestaetigt > 0 && <div data-anker="lohn-pa-unbestaetigt">✋ {bstStand.unbestaetigt} {tt("Schichten nicht bestätigt — nicht bezahlt")}{bstStand.fremd > 0 ? ` · ${bstStand.fremd} ${tt("Bestätigungen unter Namen, die im Plan fehlen")}` : ""}</div>}{bstStand && bstStand.abweichung > 0 && <div data-anker="lohn-pa-zwei-richter">⚖ {bstStand.abweichung} {tt("Schichten im Plan bestätigt, im Lohn nicht gezählt — zwei Prüfungen urteilen verschieden")}</div>}</div>}{smart ? <PruefOffen offen={offen} sd={sd} darf={darf} /> : null}
 
         {(anomalien.length > 0 || nullEuro.length > 0) &&
           <div className="pa-tabs no-print" role="tablist" data-anker="lohn-pruef-gruppierung">
@@ -233,7 +236,7 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
 
         {!anomalien.length && !nullEuro.length
           ? <div className="okrow" style={{ marginTop: 10 }}>✓
-            <span>{tt("Keine Auffälligkeiten — der Monat kann abgeschlossen werden.")}</span></div>
+            <span>{tt(offenPunkte.length ? "Keine Auffälligkeiten im Lohn." : "Keine Auffälligkeiten — der Monat kann abgeschlossen werden.")}</span></div>
           : nach !== "person" ? null : <div className="kf-liste" style={{ marginTop: 10 }}>
             {/* S08 — le taux manquant EN PREMIER : c'est le seul point qui
                 rende un euro FAUX, pas seulement douteux. Il mene la ou il se

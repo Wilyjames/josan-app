@@ -2,6 +2,7 @@
 // chaque sorte prend le premier cas de SA liste, triée par une règle écrite à côté d'elle.
 import { arbzgArbeitsMinuten } from '../../../../lib/pauseRegel.js'
 import { werktagePlus } from '../../../tagesbericht/ablauf.js'
+import { berlin } from '../kontext.js'
 
 export const L = (x) => (Array.isArray(x) ? x : [])
 export const tagPlus = (iso, n) => new Date(Date.parse(`${iso}T12:00:00Z`) + n * 864e5).toISOString().slice(0, 10)
@@ -18,6 +19,8 @@ export const mz = (n, eins, viele) => `${n} ${n === 1 ? eins : viele}`
 export function hausVon(K, d) { const b = K.BAU[d]; if (!b || !b.m || !Array.isArray(b.m.objekte)) throw new Error(`${d}: nicht gelesen`); return b.m.objekte }
 /** Quand la maison ne donne qu'un lien : le cas vient d'ailleurs, il reste sans lien. */
 export const linkHaus = (K, d) => L(K.BAU[d] && K.BAU[d].m && K.BAU[d].m.objekte)
+/** Eine Zeile hinter der Zahl eines Falls. Wer „11“ antippt, sieht genau diese elf: so viele Zeilen, wie der Titel nennt. */
+export const eintrag = (name, neben = [], zustand = 'offen', objekt = null) => ({ name: name || 'nicht gelesen', neben: L(neben).filter(Boolean).join(' · ') || null, zustand, objekt })
 const link = (o, art) => { const x = L(o && o.links).find((y) => String(y).startsWith(art + ':')); return x ? String(x).slice(art.length + 1) : null }
 
 /** Ce que les cas partagent pour un passage. `FW` : les outils de la première moitié (f0). */
@@ -43,6 +46,7 @@ export function hilfen(K, FW) {
     /** Le plus ancien, le plus urgent : frist, puis première mesure, puis id. */
     nachFrist: (l) => [...l].sort((a, b) => String(a.frist || '9').localeCompare(String(b.frist || '9')) || String(iso(a.erste_am)).localeCompare(String(iso(b.erste_am))) || String(a.id).localeCompare(String(b.id))),
     seitWann: (l) => L(l).map((x) => iso(x.erste_am)).filter(Boolean).sort()[0] || null,
+    seitTag: (f) => { const t = f && iso(f.erste_am); return t ? `gemeldet am ${de(berlin(Date.parse(t)).tag)}` : null },
     gemeldet: (f, text = null) => (f ? [{ t: iso(f.erste_am), text: text || 'Vom Zwilling gemeldet' + (f.titel ? ': ' + f.titel : ''), wer: 'Zwilling' }, { t: iso(f.letzte_am), text: 'Zuletzt geprüft, weiter offen', wer: 'Zwilling' }] : []),
     /** « 2 Werktage » avant l'échéance, « 2 Werktage, überfällig » après. */
     fristWort: (tage, bis) => `${tage}${bis && bis < K.heute ? ', überfällig' : ''}`,

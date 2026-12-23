@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { berlinMinuten } from "../../../v2/kern/zeit.js";
 import { wahlLesen } from "../../../planspielFassung/geste/vertrag.js";
-import { entscheidungen, entschieden, nachricht, NICHT } from "../modell.js";
+import { entscheidungen, entschieden, nachricht, NICHT, lueckenVon } from "../modell.js";
 import { FAELLE, ENTSCHIEDEN, JETZT, WOCHE } from "./beispiel.js";
 const alle = (o = {}) => entscheidungen({ FAELLE, jetzt: JETZT, profil: "einsatzleiter", minuteVon: berlinMinuten, ...o });
 const fall = (i) => alle().offen.find((e) => e.id === ["posten-nordhafen", "abgesagt-lindenweg"][i]);
@@ -68,4 +68,8 @@ describe("le choix passe par le même contrat que la page", () => {
 });
 it("l'issue observée est dite, sinon « noch nicht gemessen »", () => {
   const l = entschieden(ENTSCHIEDEN); expect(l[0].ausgang).toMatch(/8 Std\. weniger/); expect(l[1].ausgang).toBe("noch nicht gemessen"); expect(l[1].grund).toBe("Grund geschützt (Betrag oder Lohn)");
+});
+it("was bei « Entschieden » nicht gelesen ist, steht mit seinem Grund da", () => {
+  expect(lueckenVon(null)).toEqual([]); expect(lueckenVon({ wahlen: [], nichtGelesen: [] })).toEqual([]);
+  expect(lueckenVon({ nichtGelesen: [{ was: "A", weil: "für dein Profil nur zum Teil sichtbar" }, { was: "B", weil: "nicht gelesen" }, { was: "C", weil: "für dein Profil nur zum Teil sichtbar" }, { was: "A", weil: "für dein Profil nur zum Teil sichtbar" }] })).toEqual(["A, C: für dein Profil nur zum Teil sichtbar", "B: nicht gelesen"]);
 });

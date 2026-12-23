@@ -38,6 +38,8 @@ describe("das Band « Zwilling · Lohn »", () => {
   });
   it("Unlesbares ändert nichts ; andere Bildschirme und Schlüssel aus : das Band von gestern", () => {
     lohnStandSetzen({ monat: "Dezember", punkte: 3 }); lohnStandSetzen({ monat: "2029-12", punkte: NaN }); expect(lohnStand()).toBe(null); expect(monatWort("2029-13")).toBe(null); expect(lohnSatz({ monat: "2029-12", punkte: 1 })).toBe("Dezember 2029: 1 schwerer Punkt verhindert den Abschluss");
+    // rien de grave, mais la clôture compte encore des points : l'écran ne dit pas « nichts verhindert den Abschluss »
+    lohnStandSetzen({ monat: "2029-12", punkte: 24, leicht: true }); expect(lohnSatz(lohnStand())).toBe("Dezember 2029: 24 Punkte sind vor dem Abschluss noch offen"); expect(band("lohnauto", lohnFall("lohnauto", ["lohnauto"]))).toMatchObject({ anzahl: 1, schwere: "orange" }); lohnStandVergessen();
     expect(lohnFall("plan", ["lohnauto"])).toBe(null); expect(band("lohn", null)).toMatchObject({ anzahl: 0, ungemessen: 0, beste: null });
   });
 });
