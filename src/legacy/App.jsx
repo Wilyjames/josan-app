@@ -11652,7 +11652,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
             // Mais ca ne peut pas non plus disparaitre de l'ecran : sans ca,
             // « 0 Fall » se lirait « tout le monde est loge », alors que la
             // phrase vraie est « je ne sais pas pour quatre personnes ». G2.
-            else if(hausStufeSeau(st)==="unklar"){unklar.add(m.id);unklarFaelle.push({maId:m.id,name:m.name,start:startVon(m.name),addr:b.addr,baustelle:clean(b.titles&&b.titles[d])||clean(D.kunde)||`#${bi+1}`});}});
+            else if(hausStufeSeau(st)==="unklar")unklar.add(m.id);if(hausStufeSeau(st)==="unklar")unklarFaelle.push({maId:m.id,name:m.name,start:startVon(m.name),addr:b.addr,baustelle:clean(b.titles&&b.titles[d])||clean(D.kunde)||`#${bi+1}`});});
           if(!ohne.length)continue;
           faelle=fallEinordnen(faelle,{art:FALL_ART.UNTERKUNFT,
             baustelle:clean(b.titles&&b.titles[d])||clean(D.kunde)||`#${bi+1}`,

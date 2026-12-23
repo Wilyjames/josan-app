@@ -23,7 +23,7 @@ import { useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { fairness, variantenVergleich, variantenLauf, wasWaereWenn, wasWaereLauf, stundenText } from "../../../lib/planung/wochenLots.js";
-import { offenText } from "../../../lib/planung/wochenVorschlag.js"; import { inRuhe } from "../../../lib/planung/inRuhe.js"; import { richterHolen } from "../../planenSmart/planung/laden.js";   // S6-PLANEN
+import { offenText } from "../../../lib/planung/wochenVorschlag.js"; import { inRuhe } from "../../../lib/planung/inRuhe.js"; import { richterHolen } from "../../planenSmart/planung/laden.js"; import { MonatsLast, Gemerkt } from "../../planenSmart/planung/VergleichSmart.jsx"; import { useGemerkt } from "../../planenSmart/planung/useGemerkt.js";   // S6-PLANEN
 import { STRATEGIE_LABEL } from "../logic.js"; import { medizinVorab } from "../../verwaltung/medizinUrteil.js";   // 11.11 (audit F13) : comme PlanungsPanel — on juge APRÈS le oui / non médical du serveur
 
 export default function PlanungsVergleich({ week = null, ctxFuer = null, gewichte = null, vorschlag = null, tagText = (x) => x, smart = false, matrix = null }) {
@@ -32,6 +32,7 @@ export default function PlanungsVergleich({ week = null, ctxFuer = null, gewicht
   const [ohne, setOhne] = useState("");
   const [wenn, setWenn] = useState(null);                // { tag, r }
   const [rechnet, setRechnet] = useState("");   // S6 : le calcul rend la main à l'écran, il dure donc un instant
+  const gemerkt = useGemerkt(week);
   const lesbar = !!week && typeof ctxFuer === "function" && !rechnet;
   const rechne = async (was, lauf, setzen) => {
     setRechnet(was);
@@ -73,7 +74,7 @@ export default function PlanungsVergleich({ week = null, ctxFuer = null, gewicht
                         <div data-anker="planung.variante-km"><dt>{tt("Kilometer (einfache Fahrt)")}</dt><dd>{x.zahlen.km == null ? tt("nicht gelesen") : `${x.zahlen.km} km`}{x.zahlen.km != null && x.zahlen.kmUngelesen ? ` · ${x.zahlen.kmUngelesen} ${tt("ohne Entfernung")}` : ""}</dd></div>
                         <div data-anker="planung.variante-naechte"><dt>{tt("Nächte in der Unterkunft")}</dt><dd>{x.zahlen.naechte}{x.zahlen.naechteUngelesen ? ` · ${x.zahlen.naechteUngelesen} ${tt("nicht gelesen")}` : ""}</dd></div>
                       </> : <div><dt>{tt("Kilometer, Unterkunftsnächte")}</dt><dd>{tt("nicht berechnet")}</dd></div>}
-                    </dl>
+                    </dl>{smart ? <button type="button" className="pa2-btn" data-anker="planung.variante-merken" onClick={() => gemerkt.merken(x)}>{tt("Merken")}</button> : null}
                   </article>
                 ))}
               </div>
@@ -90,6 +91,7 @@ export default function PlanungsVergleich({ week = null, ctxFuer = null, gewicht
                   </ul>
                 )}
             </>)}
+        {smart ? <Gemerkt week={week} gemerkt={gemerkt} /> : null}
       </section>
 
       {/* ---- ② la barre d'équité ---- */}
@@ -121,6 +123,7 @@ export default function PlanungsVergleich({ week = null, ctxFuer = null, gewicht
                 {f.ungemessen ? ` ${f.ungemessen} ${tt("Einsätze ohne lesbare Uhrzeit sind nicht mitgezählt.")}` : ""}
               </p>
             </>)}
+        {smart ? <MonatsLast week={week} vorschlag={vorschlag} ctxFuer={ctxFuer} /> : null}
       </section>
 
       {/* ---- ③ « Was wäre wenn » ---- */}

@@ -19,8 +19,8 @@ export default function RelaisKnopf({ an, relais = null, frage, fakten = [] }) {
       const l = await auftragAusfuehren(relaisAlsAuftrag(v), { akteur: relais.akteur, tueren: relais.tueren, speicher: null, frage });
       if (l.ok) relaisStellen(v.meldung);
       const b = (l.bericht || []).find((x) => x.refus);
-      setStand(l.ok ? { ok: true } : { text: (l.refus && l.refus.text) || (b && b.refus && b.refus.text) || "Die Tür hat den Schritt abgelehnt." });
-    } catch (e) { setStand({ text: (e && e.message) || "Die Tür hat den Schritt abgelehnt." }); } finally { setLaeuft(false); setOffen(false); }
+      setStand(l.ok ? { ok: true } : { text: klartextBreit(tt((l.refus && l.refus.text) || (b && b.refus && b.refus.text) || "Die Tür hat den Schritt abgelehnt.")) });
+    } catch (e) { setStand({ text: klartextBreit(tt((e && e.message) || "Die Tür hat den Schritt abgelehnt.")) }); } finally { setLaeuft(false); setOffen(false); }
   };
   return (
     <div className="psg-bitte" data-anker={`josan.relais-${an}`}>
@@ -29,7 +29,7 @@ export default function RelaisKnopf({ an, relais = null, frage, fakten = [] }) {
         <p className="psg-satz">{frage}</p>{fakten.length ? <ul className="psg-liste">{fakten.map((f) => <li key={f}>{f}</li>)}</ul> : null}
         <div className="psg-akt"><button type="button" className="pa2-btn pa2-btn-stark" data-anker="josan.relais-senden" disabled={laeuft} onClick={senden}>{laeuft ? tt("Wird gesendet …") : tt("Jetzt senden")}</button><button type="button" className="pa2-btn" disabled={laeuft} onClick={() => setOffen(false)}>{tt("Abbrechen")}</button></div>
       </>) : null}
-      {stand ? <p role="status" className={"psg-satz" + (stand.ok ? "" : " psg-offen")}>{stand.ok ? `${tt("Gesendet an")}: ${tt(profilWort(an))}` : klartextBreit(tt(stand.text))}</p> : null}
+      {stand ? <p role="status" className={"psg-satz" + (stand.ok ? "" : " psg-offen")}>{stand.ok ? `${tt("Gesendet an")}: ${tt(profilWort(an))}` : tt(stand.text)}</p> : null}
     </div>
   );
 }

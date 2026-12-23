@@ -19,7 +19,7 @@ import { lohnAnomalien, lohnSimulation, lohnErklaerung, gemischteStunden, lohnZe
 // celle de Josan, et elle le porte.
 import { JosanMarke } from "../../smart/components/JosanBand.jsx";
 import { DROLE_LABEL } from "../../../lib/roles.js";
-import { planenSmartAn } from "../../planenSmart/schalter.js"; import { PruefVorschau, PruefFrage, PruefGeste, PruefOrte } from "../../planenSmart/pruefung/PruefSmart.jsx"; import { gedaechtnisOrte } from "../../planenSmart/pruefung/pruefung.js";   // S6-PLANEN (V5 §7.5), clé josan:zwilling_eins_1223 ; AUS : rien de rendu
+import { planenSmartAn } from "../../planenSmart/schalter.js"; import { PruefVorschau, PruefFrage, PruefGeste, PruefOrte } from "../../planenSmart/pruefung/PruefSmart.jsx"; import { gedaechtnisOrte, vergangeneMonate } from "../../planenSmart/pruefung/pruefung.js";   // S6-PLANEN (V5 §7.5), clé josan:zwilling_eins_1223 ; AUS : rien de rendu
 import { useLohnPruefMelden } from "../../zwillingZustand/lohnPruefung.js";   // Z1 13.12 · ligne 155 (ordre de la propriétaire) : type d'anomalie + rôles vers la file, rien d'individuel ; clé zwilling:lohn_pruefung_1213
 // 04.09 (R01 · A9) — « ANSEHEN » a ete lu a 3,74:1 par la sonde (le jeton
 // `.kf-chip.orange`) ; l'encre lisible et son calcul sont dans `../farben.js`.
@@ -119,7 +119,7 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
   // S6 (V5 §7.5.4 à §7.5.6) : le champ de question et la mémoire des chantiers lisent les mêmes lignes et les mêmes points que ce panneau.
   const welt = useMemo(() => {
     if (!smart) return null;
-    const vergangen = (Array.isArray(vormonate) ? vormonate : []).filter((v) => v && v.res).map((v) => { const z = lohnZeilenAus({ res: v.res, vorschuesse: [], kraftstoff: [], statusMap, sd }); return { monat: v.monat, res: v.res, zeilen: z, punkte: pruefPunkte(lohnAnomalien(z, null, heute), v.res) }; });
+    const vergangen = vergangeneMonate({ vormonate, statusMap, sd, heute });
     return { zeilen, punkte, kopf, res, monat, sd, heute, vergangen, orte: gedaechtnisOrte([{ monat, zeilen, res }, ...vergangen]) };
   }, [smart, vormonate, statusMap, sd, heute, zeilen, punkte, kopf, res, monat]);
 

@@ -6,7 +6,7 @@
 // ============================================================
 import { clean } from "../../../lib/format.js";
 import { normalisieren } from "../../../lib/assistent/lesehilfe.js";
-import { PRUEF_URSACHE, pruefGruppen, gemischteStunden } from "../../lohn/pruefassistent.js";
+import { PRUEF_URSACHE, pruefGruppen, gemischteStunden, lohnZeilenAus, lohnAnomalien, pruefPunkte } from "../../lohn/pruefassistent.js";
 import { personenIm } from "../gemeinsam/namen.js";
 
 const R2 = (x) => Math.round((+x || 0) * 100) / 100;
@@ -45,6 +45,12 @@ export function vorschau({ monat, heute, punkte = [], zeilen = [], abschluss = n
   if (!blockiert.length && !unbestaetigt) return null;
   return { ende: `${String(ende).padStart(2, "0")}.${monat.slice(5)}.${monat.slice(0, 4)}`, blockiert, unbestaetigt };
 }
+
+/** Les mois passés par la MÊME porte que le mois courant (la liste entière de lohnZeilenAus, jamais filtrée avant lohnAnomalien). */
+export const vergangeneMonate = ({ vormonate = null, statusMap = null, sd = null, heute = null } = {}) => (Array.isArray(vormonate) ? vormonate : []).filter((v) => v && v.res).map((v) => {
+  const zeilen = lohnZeilenAus({ res: v.res, vorschuesse: [], kraftstoff: [], statusMap, sd });
+  return { monat: v.monat, res: v.res, zeilen, punkte: pruefPunkte(lohnAnomalien(zeilen, null, heute), v.res) };
+});
 
 /** §7.5.6 — ce qui revient sur un même chantier ou chez un même client : le nombre de mois où il manquait quelque chose, sur les mois où il a travaillé.
  *  monate : [{ monat, zeilen, res }] du plus récent au plus ancien. Un seul mois lu ne fait pas une mémoire : null. */

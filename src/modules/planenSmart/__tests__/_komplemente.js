@@ -1,0 +1,13 @@
+// S6-PLANEN (23.12.2026, clé josan:zwilling_eins_1223, AUS) — LA LISTE FERMÉE de mes compléments dans App.jsx, figé à l'octet par d'autres bancs.
+// Paires exactes [aujourd'hui, avant], chacune trouvée EXACTEMENT une fois (vorParcours, src/__tests__/c2-parcours-1222/_komplemente.js). Aucune ligne ajoutée.
+export const PLANEN_KOMPLEMENTE_APP = Object.freeze([
+  ["planenSmartAn } from \"../modules/planenSmart/schalter.js\"; import { UnklarGruppen, IstLuecken } from \"../modules/planenSmart/planung/Luecken.jsx\"; /* S6-PLANEN */ import { ", ""],   // l.281
+  [" kontoId={(props.account&&props.account.id)||null}", ""],   // l.5891
+  [" machbar={planenSmartAn()?{week,matrix:distQ.data||null,posten:{bi,d,funktion:zielFn,adresse:bAddr,baustelle:b.titles[d]||\"\"}}:null}", ""],   // l.10512
+  ["(werte.tage||[werte.d]).some((d)=>monatSperrt(d)))return false;   /* S6 : un ordre sur plusieurs jours, chaque jour passe la garde du mois */", "monatSperrt(werte.d))return false;"],   // l.11337
+  ["Duplizieren={nurLesen?null:(bi,von,ziele)=>{const b=week.blocks[bi];if(!b)return;setDupBogen({bi,von,ziele,teile:{infos:true,team:true,material:true},modi:Object.fromEntries(ziele.map(d=>[d,zielBelegt(b,d)?\"\":DUP_MODUS.UEBERSCHREIBEN]))});}}   /* S6 : la même feuille que « Tag duplizieren », jours déjà choisis */ onWocheKopieren={nurLesen?null:()=>copyWeek(wi,tuerFuerName)} on", ""],   // l.11339
+  ["const unklarFaelle=[];   /* S6-PLANEN : le même tri, avec ce qu'il faut pour nommer la donnée qui manque */", ""],   // l.11616
+  ["if(hausStufeSeau(st)===\"unklar\")unklarFaelle.push({maId:m.id,name:m.name,start:startVon(m.name),addr:b.addr,baustelle:clean(b.titles&&b.titles[d])||clean(D.kunde)||`#${bi+1}`});", ""],   // l.11655
+  ["{planenSmartAn()?<UnklarGruppen faelle={unklarFaelle} onAdressen={nurLesen?null:()=>setAdrOffen(true)}/>:null}", ""],   // l.11717
+  ["{planenSmartAn()?<IstLuecken einsaetze={E} ist={frischGelesen(\"state:ist\")?ist:null} nurLesen={nurLesen} maIdVon={(n)=>{const m=personDerZelle(data.stammdaten,{gemeldet:n}).ma;return m?m.id:null;}}/>:null}", ""],   // l.11829
+].map((p) => Object.freeze(p)));

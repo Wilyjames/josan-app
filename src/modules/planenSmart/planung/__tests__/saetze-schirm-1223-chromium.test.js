@@ -93,6 +93,13 @@ describe("S6 lot 3 · les phrases à l'écran", () => {
     const wer = (await s.page.locator('[data-anker="planung.vorschlag-zeile"]').first().innerText()).match(/(Adel|Stefan|Ion|Gerda|Paula) (Muster|Beispiel)/)[0];
     expect(await s.sag(`Warum ${wer} und nicht Tarek?`, "km bis zur Baustelle")).toMatch(/Tarek Beispiel: /); expect(await s.sag("Warum Malik?", "keiner Stelle")).toMatch(/^Malik Beispiel/); await s.zu();
   }, 60000);
+  it("Vergleich : la charge du mois, une variante gardée, le plan changé se dit", async (ctx) => {
+    if (!c.browser) return ctx.skip(c.grund);
+    const s = await schirm(); await s.page.locator('[data-anker="planung.reiter-vergleich"]').click(); expect(await s.page.locator('[data-anker="planung.monatslast"]').innerText()).toMatch(/nicht gelesen/);
+    await s.page.locator('[data-anker="planung.varianten-vergleichen"]').click(); await s.page.locator('[data-anker="planung.variante-merken"]').first().click(); const g = s.page.locator('[data-anker="planung.gemerkt"]');
+    expect(await g.innerText()).toMatch(/Posten besetzt[\s\S]*km[\s\S]*Kosten: nicht berechnet/); await g.evaluate((x) => x.scrollIntoView({ block: "center" })); await s.bild("gemerkt");
+    await s.sag("Such einen Ersatz für Malik am Mittwoch", "Ersetzen"); await s.antwort.locator('[data-anker="planung.satz-ja"]').click(); await g.getByText("seitdem geändert").waitFor(); await s.zu();
+  }, 60000);
   it("clé éteinte : le champ d'hier, mot pour mot", async (ctx) => {
     if (!c.browser) return ctx.skip(c.grund);
     const s = await schirm({ an: false }); await s.sag("Tausche Adel und Malik am Mittwoch");
