@@ -48,7 +48,7 @@ export function schichtBegonnen(schicht, jetzt) {
  *          stand ∈ ok | info | offen | warn | gefahr | ungemessen
  */
 export function maKette({ schicht, fahrt, wagen, fahrzeug: eigenes, fuehrerschein, unterkunft, material, dokumente = {}, heute = "", heuteFertig = false, jetzt = null } = {}) {
-  const glieder = [], begonnen = schichtBegonnen(schicht, jetzt);
+  const glieder = [], begonnen = schichtBegonnen(schicht, jetzt), bald = !!schicht && schicht.datum === heute && !begonnen ? { ohneFahrt: true } : null;   // ohneFahrt : la Schicht est aujourd'hui et il ne sait pas encore comment y aller ; orange, mais avant la PSA
   const tag = schicht ? tagKurz(schicht.datum) : "";
 
   // ① Schicht
@@ -78,7 +78,7 @@ export function maKette({ schicht, fahrt, wagen, fahrzeug: eigenes, fuehrerschei
         glieder.push({ id: "fahrt", wort: "Fahrt", wert: "Du fährst · Fahrzeug gesperrt", stand: "gefahr", hinweis: begonnen ? `${gesperrt}. Damit darfst du nicht mehr fahren.` : `${gesperrt}. Damit darfst du am ${tag} nicht fahren.`,
           aktion: { verb: "Anderes Fahrzeug klären", sub: gesperrt, ziel: "chat", knopf: "Im Team fragen" } });
       } else if (fahrzeug === null) {
-        glieder.push({ id: "fahrt", wort: "Fahrt", wert: "Du fährst — noch kein Fahrzeug", stand: "warn",
+        glieder.push({ id: "fahrt", wort: "Fahrt", wert: "Du fährst — noch kein Fahrzeug", stand: "warn", ...bald,
           aktion: { verb: "Fahrzeug klären", sub: `Du fährst am ${tag} — noch kein Fahrzeug`, ziel: "chat", knopf: "Im Team fragen" } });
       } else if (fs === undefined || fahrzeug === undefined) {
         glieder.push({ id: "fahrt", wort: "Fahrt", wert: `Du fährst${kz} · Führerschein ${NICHT_BEKANNT}`, stand: "ungemessen" });
@@ -89,7 +89,7 @@ export function maKette({ schicht, fahrt, wagen, fahrzeug: eigenes, fuehrerschei
         glieder.push({ id: "fahrt", wort: "Fahrt", wert: `Du fährst${kz}`, stand: "ok" });
       }
     } else if (fahrt && fahrt.abgesagt) {
-      glieder.push({ id: "fahrt", wort: "Fahrt", wert: "Mitfahrt abgesagt", stand: "warn",
+      glieder.push({ id: "fahrt", wort: "Fahrt", wert: "Mitfahrt abgesagt", stand: "warn", ...bald,
         aktion: { verb: "Mitfahrt klären", sub: `Deine Mitfahrt am ${tag} ist abgesagt`, ziel: "chat", knopf: "Im Team fragen" } });
     } else if ((fahrt || schicht.mit) && gesperrt) {
       glieder.push({ id: "fahrt", wort: "Fahrt", wert: `Mit ${(fahrt ? fahrt.fahrer : schicht.mit) || "Kollege"} · Fahrzeug gesperrt`, stand: "gefahr", hinweis: `${gesperrt}. So kann die Fahrt am ${tag} nicht stattfinden.`,
@@ -165,7 +165,7 @@ const RANG = { gefahr: 2, warn: 1 };
  */
 export function naechsterSchritt(kette, jetzt = null, tueren = {}) {
   const faehrtNicht = ((kette && kette.glieder) || []).some((g) => g.id === "fahrt" && g.stand === "gefahr" && g.aktion);   // MA-2 23.12 : sans Führerschein ou sans voiture permise, il ne part pas ; la PSA vient après
-  if (!faehrtNicht && jetzt && jetzt.verb && jetzt.g === 0) return { ...jetzt, quelle: "fuerdich" };   // AU-4.2c : une ligne « Dringend » passe devant la chaîne
+  if (!faehrtNicht && !((kette && kette.glieder) || []).some((g) => g.ohneFahrt && g.aktion) && jetzt && jetzt.verb && jetzt.g === 0) return { ...jetzt, quelle: "fuerdich" };   // AU-4.2c : une ligne « Dringend » passe devant la chaîne
   const kandidaten = ((kette && kette.glieder) || []).filter((g) => g.aktion && RANG[g.stand]);
   let best = null;
   for (const g of kandidaten) if (!best || RANG[g.stand] > RANG[best.stand] || (faehrtNicht && g.id === "fahrt")) best = g;
