@@ -3,19 +3,28 @@ import { describe, it, expect } from "vitest";
 import { fragenStellen } from "../index.js";
 import { welt } from "./welt.js";
 import { lnBaustellenboxen, boxenBilanz } from "../../../../../modules/ln/management.js";
+import { lnKey } from "../../../../../modules/ln/logic.js"; import { isX } from "../../../../format.js"; import { tagGeplant } from "../../../../tagMarken.js";
 
 const frag = (t, w = welt(), drole = "chefin") => fragenStellen(t, { drole, person: { name: "Muster Chefin" } }, w);
 const kopf = (t, w) => frag(t, w).antwort.kopf;
 const text = (e) => [e.antwort.kopf, ...e.antwort.zeilen.map((z) => z.text), e.antwort.grenze || ""].join("\n");
 
 describe("S1-FRAGEN · Leistungsnachweise", () => {
-  it("ln-f1: fehlende Nachweise der Woche, nur vergangene Tage", () => {
-    const e = frag("Welche Leistungsnachweise fehlen in KW 51?");
-    expect(e.antwort.kopf).toBe("KW 51 (14.12.2026 bis 20.12.2026): Auf 2 Baustellen fehlt noch ein Leistungsnachweis. 3 von 4 vergangenen Tagen sind ohne Nachweis.");
-    expect(text(e)).toContain("Gleis Beispiel, Dienstag, 15.12.2026"); expect(e.antwort.grenze).toContain("noch nicht als überfällig"); expect(e.antwort.grenze).toContain("Dazu 1 noch zu prüfen.");
-    const w = welt(); expect(e.antwort.kopf).toContain(`Auf ${boxenBilanz(lnBaustellenboxen(w.data.weeks[1], w.fragen.lnMagazin.wert.lnState || {}, w.data.stammdaten, w.fragen.lnMagazin.wert.dokumente)).ohneLn} Baustellen`);   // le nombre de l'écran, sous „Fehlend“
-   
-    expect(kopf("Fehlende LN KW 50")).toContain("fehlt noch ein Leistungsnachweis. 2 von 5 vergangenen Tagen sind ohne Nachweis.");
+  it("ln-f1: das Offene der Woche wie in der Lage, mit seinen Teilen", () => {
+    const e = frag("Welche Leistungsnachweise fehlen in KW 51?"), w = welt(), L = w.fragen.lnMagazin.wert, W = w.data.weeks[1];
+    let lage = 0;   // la règle de la coque (App.jsx, lnOffen), écrite une seconde fois ici pour la comparer
+    W.blocks.forEach((b, bi) => b.days.forEach((d, i) => { const r = (L.lnState || {})[lnKey(W.tag, bi, i)]; if (tagGeplant(d) && d.status !== "Storniert" && !isX(d.ln) && (!r || r.st === "abgelehnt")) lage++; }));
+    expect(e.antwort.kopf).toBe("KW 51 (14.12.2026 bis 20.12.2026): 8 Leistungsnachweise sind offen, 3 davon fehlen, 5 sind erst heute oder später fällig. Zusammen betrifft das 2 Baustellen.");
+    expect(lage).toBe(8 + 1); expect(e.antwort.grenze).toBe("Dazu ist 1 Leistungsnachweis da, aber noch nicht geprüft. 1 geplanter Tag hat noch keine Person und zählt hier nicht mit.");
+    expect(e.antwort.kopf).toContain(`das ${boxenBilanz(lnBaustellenboxen(W, L.lnState || {}, w.data.stammdaten, L.dokumente)).ohneLn} Baustellen`);   // le nombre de l'écran, sous „Fehlend“
+    expect(text(e)).toContain("Gleis Beispiel, Dienstag, 15.12.2026"); expect(e.antwort.zeilen).toHaveLength(3);
+  });
+  it("ln-f1: die Teile ergeben immer das Ganze", () => {
+    for (const q of ["Welche Leistungsnachweise fehlen in KW 51?", "Fehlende LN KW 50", "Welche Leistungsnachweise fehlen beim Bahnhof Muster in KW 50?"]) {
+      const k = kopf(q).replace(/^.*?: /, ""), [ganz, rest] = k.split(/\. Zusammen|\.$/)[0].split(/ offen, /);
+      expect(rest, k).toBeTruthy();
+      expect([...rest.matchAll(/(\d+) /g)].reduce((n, m) => n + Number(m[1]), 0), k).toBe(Number(/(\d+)/.exec(ganz)[1]));
+    }
     expect(frag("Fehlende LN KW 50", welt(), "fuhrpark").refus.code).toBe("kein_recht");
   });
   it("ln-f2: abgelehnt, mit Grund", () => {

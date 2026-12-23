@@ -16111,7 +16111,7 @@
    "appels": [
     "src/modules/phasec/PhaseCSchirme.jsx:297",
     "src/modules/phasec/PhaseCSchirme.jsx:301",
-    "src/modules/phasec/PhaseCSchirme.jsx:973"
+    "src/modules/phasec/PhaseCSchirme.jsx:976"
    ],
    "ecrit": [
     {
@@ -16119,7 +16119,7 @@
      "cible": "aktenRepository.konsolidieren (state:akten, compteur akte|<année>)"
     }
    ],
-   "ecran": "PhaseCSchirme (hôte des panneaux phase C, monté par PhaseCTor dans App.jsx) › Checkliste (src/modules/phasec/PhaseCSchirme.jsx:961)",
+   "ecran": "PhaseCSchirme (hôte des panneaux phase C, monté par PhaseCTor dans App.jsx) › Checkliste (src/modules/phasec/PhaseCSchirme.jsx:964)",
    "bouton": "Akte anlegen",
    "declencheur": "clic",
    "suivants": [
@@ -16173,7 +16173,7 @@
    "appels": [
     "src/modules/phasec/PhaseCSchirme.jsx:397",
     "src/modules/phasec/PhaseCSchirme.jsx:401",
-    "src/modules/phasec/PhaseCSchirme.jsx:975"
+    "src/modules/phasec/PhaseCSchirme.jsx:978"
    ],
    "ecrit": [
     {
@@ -16258,7 +16258,7 @@
    "appels": [
     "src/modules/phasec/PhaseCSchirme.jsx:286",
     "src/modules/phasec/PhaseCSchirme.jsx:292",
-    "src/modules/phasec/PhaseCSchirme.jsx:974"
+    "src/modules/phasec/PhaseCSchirme.jsx:977"
    ],
    "ecrit": [
     {
@@ -16271,7 +16271,7 @@
    "declencheur": "clic",
    "suivants": [],
    "profil": "projektmanager",
-   "droit": "src/lib/roles.js:1574 (projekte : master, chefin, statistiker, projektmanager) ; garde src/modules/phasec/PhaseCSchirme.jsx:974",
+   "droit": "src/lib/roles.js:1574 (projekte : master, chefin, statistiker, projektmanager) ; garde src/modules/phasec/PhaseCSchirme.jsx:977",
    "peutAussi": [
     "chefin",
     "master"
@@ -16286,7 +16286,7 @@
    "appels": [
     "src/modules/phasec/PhaseCSchirme.jsx:509",
     "src/modules/phasec/PhaseCSchirme.jsx:519",
-    "src/modules/phasec/PhaseCSchirme.jsx:972"
+    "src/modules/phasec/PhaseCSchirme.jsx:975"
    ],
    "ecrit": [
     {
@@ -16315,7 +16315,7 @@
    "titre_de": "QM-Freigabe des Kontrollbogens erteilen",
    "appels": [
     "src/modules/phasec/PhaseCSchirme.jsx:828",
-    "src/modules/phasec/PhaseCSchirme.jsx:1054"
+    "src/modules/phasec/PhaseCSchirme.jsx:1057"
    ],
    "ecrit": [
     {
@@ -16345,7 +16345,7 @@
    "titre_de": "QM-Freigabe zurückziehen",
    "appels": [
     "src/modules/phasec/PhaseCSchirme.jsx:831",
-    "src/modules/phasec/PhaseCSchirme.jsx:1055"
+    "src/modules/phasec/PhaseCSchirme.jsx:1058"
    ],
    "ecrit": [
     {
@@ -16374,7 +16374,7 @@
    "appels": [
     "src/modules/phasec/PhaseCSchirme.jsx:558",
     "src/modules/phasec/PhaseCSchirme.jsx:570",
-    "src/modules/phasec/PhaseCSchirme.jsx:1027"
+    "src/modules/phasec/PhaseCSchirme.jsx:1030"
    ],
    "ecrit": [
     {
@@ -16405,7 +16405,7 @@
    "id": "phasec.kontrolleErfassen",
    "titre_de": "Kontrolle in der App erfassen (Bewertungen, Mängel, Fotos)",
    "appels": [
-    "src/modules/phasec/PhaseCSchirme.jsx:1027"
+    "src/modules/phasec/PhaseCSchirme.jsx:1030"
    ],
    "ecrit": [
     {
@@ -16422,7 +16422,7 @@
    "declencheur": "clic",
    "suivants": [],
    "profil": "qm",
-   "droit": "src/lib/roles.js:1608 (qm_freigabe) ou src/lib/roles.js:1338 (dateien : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) ; garde src/modules/phasec/PhaseCSchirme.jsx:1027",
+   "droit": "src/lib/roles.js:1608 (qm_freigabe) ou src/lib/roles.js:1338 (dateien : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) ; garde src/modules/phasec/PhaseCSchirme.jsx:1030",
    "peutAussi": [
     "chefin",
     "master",
@@ -16439,7 +16439,7 @@
     "src/modules/phasec/PhaseCSchirme.jsx:681",
     "src/modules/phasec/PhaseCSchirme.jsx:695",
     "src/modules/phasec/PhaseCSchirme.jsx:892",
-    "src/modules/phasec/PhaseCSchirme.jsx:1043"
+    "src/modules/phasec/PhaseCSchirme.jsx:1046"
    ],
    "ecrit": [
     {
@@ -16504,8 +16504,8 @@
    "appels": [
     "src/modules/phasec/PhaseCSchirme.jsx:794",
     "src/modules/phasec/PhaseCSchirme.jsx:801",
-    "src/modules/phasec/PhaseCSchirme.jsx:904",
-    "src/modules/phasec/PhaseCSchirme.jsx:1050"
+    "src/modules/phasec/PhaseCSchirme.jsx:907",
+    "src/modules/phasec/PhaseCSchirme.jsx:1053"
    ],
    "ecrit": [
     {
@@ -16535,7 +16535,7 @@
    "appels": [
     "src/modules/phasec/PhaseCSchirme.jsx:725",
     "src/modules/phasec/PhaseCSchirme.jsx:729",
-    "src/modules/phasec/PhaseCSchirme.jsx:901"
+    "src/modules/phasec/PhaseCSchirme.jsx:904"
    ],
    "ecrit": [
     {
@@ -16565,7 +16565,7 @@
    "appels": [
     "src/modules/phasec/PhaseCSchirme.jsx:736",
     "src/modules/phasec/PhaseCSchirme.jsx:738",
-    "src/modules/phasec/PhaseCSchirme.jsx:907"
+    "src/modules/phasec/PhaseCSchirme.jsx:910"
    ],
    "ecrit": [
     {
@@ -16603,7 +16603,7 @@
    "appels": [
     "src/modules/phasec/PhaseCSchirme.jsx:746",
     "src/modules/phasec/PhaseCSchirme.jsx:747",
-    "src/modules/phasec/PhaseCSchirme.jsx:908"
+    "src/modules/phasec/PhaseCSchirme.jsx:911"
    ],
    "ecrit": [
     {
@@ -16633,7 +16633,7 @@
    "appels": [
     "src/modules/phasec/PhaseCSchirme.jsx:703",
     "src/modules/phasec/PhaseCSchirme.jsx:707",
-    "src/modules/phasec/PhaseCSchirme.jsx:898"
+    "src/modules/phasec/PhaseCSchirme.jsx:901"
    ],
    "ecrit": [
     {
@@ -16665,7 +16665,7 @@
     "src/modules/phasec/PhaseCSchirme.jsx:751",
     "src/modules/phasec/PhaseCSchirme.jsx:755",
     "src/modules/phasec/PhaseCSchirme.jsx:885",
-    "src/modules/phasec/PhaseCSchirme.jsx:1035"
+    "src/modules/phasec/PhaseCSchirme.jsx:1038"
    ],
    "ecrit": [
     {
@@ -16691,8 +16691,8 @@
    "id": "phasec.dokumentZustandSetzen",
    "titre_de": "Zustand eines Dokuments setzen (versendet, unterschrieben, abgelehnt)",
    "appels": [
-    "src/modules/phasec/PhaseCSchirme.jsx:912",
-    "src/modules/phasec/PhaseCSchirme.jsx:1057"
+    "src/modules/phasec/PhaseCSchirme.jsx:915",
+    "src/modules/phasec/PhaseCSchirme.jsx:1060"
    ],
    "ecrit": [
     {
@@ -16720,8 +16720,8 @@
    "id": "phasec.dokumentRueckgabe",
    "titre_de": "Unterschriebene Rückgabe ablegen",
    "appels": [
-    "src/modules/phasec/PhaseCSchirme.jsx:913",
-    "src/modules/phasec/PhaseCSchirme.jsx:1058"
+    "src/modules/phasec/PhaseCSchirme.jsx:916",
+    "src/modules/phasec/PhaseCSchirme.jsx:1061"
    ],
    "ecrit": [
     {
@@ -16747,8 +16747,8 @@
    "id": "phasec.dokumentNeueVersion",
    "titre_de": "Neue Version eines Dokuments anlegen",
    "appels": [
-    "src/modules/phasec/PhaseCSchirme.jsx:914",
-    "src/modules/phasec/PhaseCSchirme.jsx:1059"
+    "src/modules/phasec/PhaseCSchirme.jsx:917",
+    "src/modules/phasec/PhaseCSchirme.jsx:1062"
    ],
    "ecrit": [
     {
@@ -16774,8 +16774,8 @@
    "id": "phasec.dokumentArchivieren",
    "titre_de": "Leistungsnachweis archivieren",
    "appels": [
-    "src/modules/phasec/PhaseCSchirme.jsx:915",
-    "src/modules/phasec/PhaseCSchirme.jsx:1060"
+    "src/modules/phasec/PhaseCSchirme.jsx:918",
+    "src/modules/phasec/PhaseCSchirme.jsx:1063"
    ],
    "ecrit": [
     {
@@ -34551,7 +34551,7 @@
       "daten": "plan + chaîne de la Checkliste (src/modules/phasec/PhaseCSchirme.jsx:384)",
       "schwelle": "plan modifié depuis la dernière version (nachfuehrEntscheid)",
       "sichtbar": "toast + Verlauf du document (porte dokumentAblage)",
-      "zurueck": "versions conservées : on rouvre une version (src/modules/phasec/PhaseCSchirme.jsx:914)"
+      "zurueck": "versions conservées : on rouvre une version (src/modules/phasec/PhaseCSchirme.jsx:917)"
      },
      "stufen": {
       "1": "signaler « plan changé »",
@@ -34758,7 +34758,7 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "case OK de la Checkliste",
-    "ou": "src/modules/phasec/PhaseCSchirme.jsx:972"
+    "ou": "src/modules/phasec/PhaseCSchirme.jsx:975"
    },
    "erkennung": {
     "heute": null,
@@ -34830,7 +34830,7 @@
       "daten": "kontrollKette (src/modules/phasec/PhaseCSchirme.jsx:528) + kontrollZeitraum (src/modules/phasec/PhaseCSchirme.jsx:544)",
       "schwelle": "chantier actif sans Kontrolle vivante (kontrollDokument null) ou plan changé",
       "sichtbar": "toast + Verlauf du document (porte dokumentAblage)",
-      "zurueck": "src/modules/phasec/PhaseCSchirme.jsx:1059 (versions)"
+      "zurueck": "src/modules/phasec/PhaseCSchirme.jsx:1062 (versions)"
      },
      "stufen": {
       "1": "signaler chantier sans Kontrolle",
@@ -34884,7 +34884,7 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "« Kontrolle vorbereiten » depuis l'Akte",
-    "ou": "src/modules/phasec/PhaseCSchirme.jsx:1027"
+    "ou": "src/modules/phasec/PhaseCSchirme.jsx:1030"
    },
    "erkennung": {
     "heute": null,
@@ -35069,7 +35069,7 @@
       "daten": "korrekturanfragen du document",
       "schwelle": "demande de correction reçue",
       "sichtbar": "toast + Verlauf du document (porte dokumentAblage)",
-      "zurueck": "src/modules/phasec/PhaseCSchirme.jsx:914 (nouvelle version)"
+      "zurueck": "src/modules/phasec/PhaseCSchirme.jsx:917 (nouvelle version)"
      },
      "stufen": {
       "1": "signaler la demande",
@@ -35137,7 +35137,7 @@
       "daten": "rueckgabe du document",
       "schwelle": "retour signé déposé",
       "sichtbar": "toast + Verlauf du document (porte dokumentAblage)",
-      "zurueck": "src/modules/phasec/PhaseCSchirme.jsx:914"
+      "zurueck": "src/modules/phasec/PhaseCSchirme.jsx:917"
      },
      "stufen": {
       "1": "signaler",
@@ -35232,7 +35232,7 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "bouton Archivieren",
-    "ou": "src/modules/phasec/PhaseCSchirme.jsx:915"
+    "ou": "src/modules/phasec/PhaseCSchirme.jsx:918"
    },
    "erkennung": {
     "heute": null,
@@ -37677,7 +37677,7 @@
    "lot": "schale"
   },
   {
-   "ort": "src/modules/phasec/PhaseCSchirme.jsx:1027",
+   "ort": "src/modules/phasec/PhaseCSchirme.jsx:1030",
    "raison": "kontrolleErfassungSpeichern et saveFile (photos) non repérés",
    "lot": "schale"
   },

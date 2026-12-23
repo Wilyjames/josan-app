@@ -25,17 +25,20 @@ export const BUERO_ZURUECK = Object.freeze({ bittenStellen: "bittenZurueck", lnA
 
 // ---- les gestes --------------------------------------------------------------
 /** Demandes par personne : le moteur de S6 (`bittenBauen`), la porte des Anforderungen. */
-async function bitten(art, personen, { satz, welt, jetzt, zeilen: vorher, leer, zahl }) {
+async function bitten(art, personen, { satz, welt, jetzt, zeilen: vorher, leer, zahl, lesen }) {
   const gefragt = personenImSatz(satz, maVon(welt));
   if (gefragt.mehrdeutig.length) return { halt: homonym(gefragt.mehrdeutig), zeilen: vorher };
   const nur = gefragt.personen.length ? personen.filter((p) => gefragt.personen.some((g) => g.maId === txt(p.maId) || klein(g.name) === klein(p.name))) : personen; const zeilen = [...vorher, zahl(nur)];          // le nombre de ces personnes-là, pas de toutes
   if (!nur.length) return { halt: leer, zeilen };
   const { bittenBauen, BITTE } = await import("../planenSmart/gemeinsam/bitte.js");
-  const b = bittenBauen({ art, personen: nur, jetztMs: jetzt.getTime() });
+  // Qui n'a pas de compte ne reçoit rien : dit AVANT le oui (push_erreichbarkeit, droit du plan). Pas lu : dit aussi, et le serveur juge à l'envoi.
+  const keins = lesen && lesen.ohneKonto ? await lesen.ohneKonto().catch(() => null) : null; const ohne = Array.isArray(keins) ? nur.filter((p) => txt(p.maId) && keins.includes(txt(p.maId))) : []; const ohneText = ohne.length ? `Ohne Konto in der App, bitte selbst ansprechen: ${ohne.map((p) => p.name).join(", ")}` : "";
+  if (ohne.length === nur.length) return { halt: `${ohneText}. Es wird nichts gesendet.`, zeilen };
+  const b = bittenBauen({ art, personen: nur.filter((p) => !ohne.includes(p)), jetztMs: jetzt.getTime() });
   const an = b.bitten.map((x) => x.name);
   return {
     zeilen: [...zeilen, [`An (${an.length})`, an.join(", ")], ["Text", BITTE[art].text.replace(/:$/u, ".")], ...(art === "beleg" ? [] : [["Dazu", "die eigenen Schichten, mit Tag und Baustelle"]]), ["Antwort bis", b.frist.text]],
-    offen: b.ohneAkte.length ? [`Bekommt nichts, weil keine eindeutige Person gefunden ist: ${b.ohneAkte.join(", ")}`] : [],
+    offen: [ohneText, Array.isArray(keins) ? "" : "Ob jede Person ein Konto hat, ist nicht gelesen. Wer keins hat, steht nach dem Senden hier.", b.ohneAkte.length ? `Bekommt nichts, weil keine eindeutige Person gefunden ist: ${b.ohneAkte.join(", ")}` : ""].filter(Boolean),
     schritt: b.bitten.length ? { porte: BUERO_TUER.BITTEN, args: { bitten: b.bitten }, text: an.length === 1 ? `Eine Anfrage an ${an[0]} stellen` : `Je eine Anfrage an ${an.length} Personen stellen` } : null,
     halt: b.bitten.length ? null : "Keine dieser Personen ist eindeutig gefunden. Es wird nichts gesendet.",
   };
@@ -218,6 +221,7 @@ export async function bueroLesen(befehl, { welt = null, kontext = null, jetzt = 
   return { ...befehl, blockiert: false, entwurf, pruefungen, auftrag: { ...befehl.auftrag, schritte, vorschau: [...schritte.map((x) => x.text), VERLAUF] } };
 }
 const STANDARD_LESEN = Object.freeze({ ...LESEN_MEHR, ...LESEN_DRITTE,
+  ohneKonto: async () => { const { erreichbarkeitLesen } = await import("../notifications/erreichbarkeit.js"); const d = await erreichbarkeitLesen(); return d && d.aktiv > 0 && Array.isArray(d.ohne_konto) ? d.ohne_konto.map((x) => txt(x && x.ma)) : null; },
   ist: () => stand("state:ist"), ln: () => stand("state:ln"),
   todos: async (drole) => { const { koordinationRepository } = await import("../koordination/repository.js"); const s = await koordinationRepository.uebersicht({ drole }); return s && !s.leseFehler && Array.isArray(s.todos) ? s.todos : null; },
 });

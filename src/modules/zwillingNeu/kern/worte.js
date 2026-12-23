@@ -6,7 +6,7 @@ const ANFORDERUNG = w("Anforderungen ohne Antwort", "Antworten auf eine Anforder
 
 export const WORTE = Object.freeze({
   schicht_problem: w("Schichten mit Problem", "Eine Schicht hat ein gemeldetes Problem", "Das Problem ist bei Schichtbeginn noch da.", "Schicht öffnen"),
-  schicht_unbestaetigt: w("Schichten ohne Zusage", "Die Zusage für eine Schicht fehlt", "Bis zum Beginn ist offen, ob die Person kommt.", "Zusagen ansehen"),
+  schicht_unbestaetigt: w("Offene Zusagen", "Die Zusage für eine Schicht fehlt", "Bis zum Beginn ist offen, ob die Person kommt.", "Zusagen ansehen"),
   schicht_offen: w("Schichten ohne Feierabend", "Eine Schicht ist nicht beendet", "Die Arbeitszeit bleibt offen, der Leistungsnachweis kann nicht fertig werden.", "Zeiten öffnen"),
   einweisung_fehlt: w("Fehlende Einweisungen", "Die Einweisung ist nicht unterschrieben", "Die Schicht beginnt ohne unterschriebene Einweisung.", "Schicht öffnen"),
   problem_gemeldet: w("Gemeldete Probleme", "Ein Mitarbeiter hat ein Problem gemeldet", "Die Meldung bleibt ohne Antwort.", "Meldung lesen"),

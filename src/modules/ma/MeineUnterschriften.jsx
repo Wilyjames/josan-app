@@ -18,12 +18,10 @@ export default function MeineUnterschriften({ dokumente, person, psaq = null, we
     <section className="sec" data-anker="ma-profil.meine-unterschriften">
       <div className="sec-h"><span className="sec-n">✍</span><span className="sec-t">{tt("MEINE UNTERSCHRIFTEN")}</span></div>
       <div className="sec-b">
-        <div className="hint">{tt("Was du in der App unterschrieben oder bestätigt hast — nur zum Lesen.")}</div><PsaAusgabeUnterschreiben person={person} />{/* M9 C41 (30.11) : « PSA erhalten — bitte unterschreiben », sous psa:ausgabe_signatur_1130 (AUS : rien rendu, rien lu) */}
+        <div className="hint">{tt("Was du in der App unterschrieben oder bestätigt hast — nur zum Lesen.")}</div><PsaAusgabeUnterschreiben person={person} mitErledigten leer={r.gemessen && !r.liste.length ? <div className="hint" data-stand="keine">{tt("Noch keine Unterschrift in der App.")}</div> : null} />{/* M9 C41 (30.11) : « PSA erhalten — bitte unterschreiben », sous psa:ausgabe_signatur_1130 (AUS : rien rendu, rien lu) */}
         {!r.gemessen
           ? <div className="hint" data-stand="laedt">{tt("wird geladen …")}</div>
-          : !r.liste.length
-            ? <div className="hint" data-stand="keine">{tt("Noch keine Unterschrift in der App.")}</div>
-            : r.liste.map((z) => (
+          : r.liste.map((z) => (
               <div key={z.id} className="drow" data-anker="ma-profil.meine-unterschriften.zeile" data-art={z.art}>
                 <span className="b w150">{tt(z.titel)}</span>
                 <span className="mono">{z.datumText}</span>

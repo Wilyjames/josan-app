@@ -14,7 +14,7 @@ const zimmer = (h, n) => { const z = BILD.raeume[h].find((r) => r[0] === n); if 
 const ORT = {
   stunden_gefahr: 'satz', entscheidungen_gf: ['chefin', 'Chefbüro'],
   schichten_woche: '121 Schichten, 1.148,6 Std.', stunden_woche: '121 Schichten, 1.148,6 Std.', stunden_verloren: '3 · Bestätigt 188,7 153,5 35,2 0 41', stunden_bestaetigt: 'Bestätigt 710,6/ 1.148,6 Std.', stunden_durchgefuehrt: '15,5 von 188,7 Std. erreicht', stunden_nachgewiesen: null, engpass: 'erreicht, 35,2 Std. fehlen',
-  unbesetzt: ['g2', 'Hier hakt es'], nicht_durchgefuehrt: ['g4', 'Hier hakt es', 'Kommt an'], ohne_fahrt: ['fahrgemeinschaft', 'Ohne Fahrt'], ohne_sakra: ['sakra', 'Sakra bestimmen'], ln_fehlen: ['berichte', 'Nachweis einholen'], ln_rueckstand: ['berichte', 'Rückstand'],
+  unbesetzt: ['g2', 'Hier hakt es'], nicht_durchgefuehrt: ['g4', 'Hier hakt es', 'Kommt an'], ohne_fahrt: ['fahrgemeinschaft', 'Ohne Fahrt'], ohne_sakra: ['sakra', 'Sakra bestimmen'], ln_rueckstand: ['berichte', 'Rückstand'],
   projekte: ['projekte', 'Läuft diese Woche'], scheine_abgelaufen: ['verwaltung', 'Klärung'], scheine_bald: ['verwaltung', 'Fristenraum', 'Erneuerung'], scheine_pruefen: ['verwaltung', 'Prüfbüro'], antraege: ['antraege', 'Annahme', 'Besprechungsraum', 'Prüfbüro'], tankanfragen: ['kraftstoff', 'Angefragt'], tankbelege: ['kraftstoff', 'Tankbeleg fehlt'],
   ohne_schicht: ['mitarbeiter', 'Wartet auf eine Schicht'],
   qm_offen: ['qm', 'Annahme', 'Bewertungsbüro', 'Werkraum', 'Prüfraum'], rechnung_fehlt: 'fall', rechnung_ueberfaellig: ['finanzen', 'Mahnbüro'],
