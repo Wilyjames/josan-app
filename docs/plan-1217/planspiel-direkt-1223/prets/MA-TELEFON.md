@@ -154,3 +154,15 @@ Aucune clé, aucune migration, rien posé.
 - **« Schritt öffnen »** : au Retour du téléphone, la liste revenait par le haut. Maintenant la carte touchée est à l'écran, avec le Retour du téléphone comme avec le bouton « Zurück ». Vu chez la Verwaltung et la LNB.
 - **« TÜV », « Führerschein », « Fahrzeug »** : sans le droit d'écrire, le bouton dit « Ansehen » et la feuille nomme le Fuhrpark.
 - **Preuve** : image `compte4/captures/h98-einsatz-1223/mehr-dazu-390.png`. Tests des dossiers touchés et de leurs gardes : 2 464 verts, 0 rouge. Pas joué : toute la série du dépôt, vrai téléphone.
+
+## R24 : la Prognose qui change toute seule (23.12.2026, soir)
+
+`c4/fix-prognose-quelle-1223` 128e77f5ca7, posé sur la production `reprise/c2-h97b-1223` @ 3e990376b56. La même chose pour app-gesamt-next : `c4/app-prognose-quelle-1223` @ 90c8352dd4e. Ni clé, ni migration, ni droit changé.
+
+- **Cause** : quand le serveur répond « rien » pour le dossier du personnel, sans erreur, l'app le prenait pour un dossier lu et vide. Presque personne n'était alors sûr, et le nombre faux restait. Le simple retard était déjà réglé par A1.
+- **Provoqué au banc**, sources retardées, vidées ou coupées une par une (Einsatzleitung, Wochenplan) : dossier vide → « 29 von 35 (SI, SA) » ; Stammdaten coupées → « 35 Schichttage nicht besetzt ». Dossier, Anträge, Nachweise, Verfügbarkeit, Stammdaten et plan en retard : toujours 5.
+- **Après** : dossier vide → « Prognose wird geladen … », relu seul après 3 s, puis 5. Stammdaten coupées → « Prognose nicht gemessen ».
+- **Même calcul partout** : la Lage comptait sans les fonctions inscrites du personnel, la carte du Wochenplan avec. Les deux comptent avec.
+- **Règle changée** : une source manquante ne donne plus un nombre « teilweise gemessen » ; deux tests de `hf-abdeckung-1214` l'attendaient et sont adaptés.
+- **Tests** : 18 rouges dans les fichiers rejoués, les mêmes sur la production ; aucun nouveau. Pas joué : toute la série du dépôt.
+- **Pas prouvé** : pourquoi le serveur répond parfois « rien » en production.
