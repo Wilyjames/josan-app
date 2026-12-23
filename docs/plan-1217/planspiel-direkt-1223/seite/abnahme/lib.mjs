@@ -4,7 +4,7 @@ import { createRequire } from 'node:module'; import path from 'node:path'; impor
 const { chromium } = createRequire(import.meta.url)('playwright');
 export const HIER = path.dirname(fileURLToPath(import.meta.url)), WURZEL = path.dirname(HIER);
 // PS_NUR=1440 oder PS_NUR=390: nur diese eine Größe (zwei kurze Läufe nebeneinander statt eines langen). Das Ergebnis steht dann in <test>.<breite>.teil.json und wird mit dem anderen Teil zusammengelegt.
-const NUR = +(process.env.PS_NUR || 0); export const GROESSEN = [[1440, 900], [390, 844]].filter(g => !NUR || g[0] === NUR);
+const NUR = +(process.env.PS_NUR || 0); export const GROESSEN = [[1440, 900], [390, 844], ...(NUR === 360 ? [[360, 780]] : [])].filter(g => !NUR || g[0] === NUR); // PS_NUR=360: das schmalste Telefon, nur auf Wunsch
 // Dieselben Proben an der Fassung der App (Programm als Dateien unter den Regeln der App, Daten wie von der App nach der Anmeldung gelegt):
 //   PS_APP_URL=http://127.0.0.1:<port>/planspiel-fassung/ PS_APP_DATEN=<daten.json> PS_BILDER=<ordner> node abnahme/test-0X.mjs
 // Und an der DIREKTEN Seite, so wie sie in der App steht (App → Bühne direkt.html → stadt.html). Die Daten kommen als Nachricht der App, die Uhr des Browsers steht auf der Zeit der Lesung:
@@ -64,7 +64,7 @@ export async function probe(test, datei, lauf) {
       zeig: async (sel, y = 0) => { await p.evaluate(([s, y]) => { const e = document.querySelector(s); if (e) e.scrollIntoView({ block: 'start' }); const a = document.getElementById('seite'); if (a) a.scrollTop = y; if (y && innerWidth < 951) scrollBy(0, y); }, [sel, y]); await p.waitForTimeout(200); },
       hin: async (sel, wo = 'center') => { await p.evaluate(([s, wo]) => { const e = document.querySelector(s); if (e) e.scrollIntoView({ block: wo }); }, [sel, wo]); await p.waitForTimeout(250); },
       /* nur an der direkten Seite: eine Nachricht der App schicken ; wie oft hat die Seite die App nach „art“ gefragt? ; Anfragen an fremde Rechner (die eigenen Dateien der Seite zählen nicht) */
-      app: async (m, ms = 250) => { await p0.evaluate(m => schick(m), m); await p.waitForTimeout(ms); }, gefragt: art => p0.evaluate(a => POST.filter(m => m.art === a).length, art),
+      app: async (m, ms = 250) => { await p0.evaluate(m => schick(m), m); await p.waitForTimeout(ms); }, gefragt: art => p0.evaluate(a => POST.filter(m => m.art === a).length, art), letzte: art => p0.evaluate(a => POST.filter(m => m.art === a).pop() || null, art),
       fremd: () => p.evaluate(() => performance.getEntriesByType('resource').filter(r => !/^(data|blob|file):/.test(r.name) && !(/^https?:/.test(location.protocol) && r.name.startsWith(location.origin + '/'))).length),
       hat: async (sel, t) => (await p.evaluate((s) => { const e = document.querySelector(s); return e ? e.innerText : ''; }, sel)).includes(t),
     };

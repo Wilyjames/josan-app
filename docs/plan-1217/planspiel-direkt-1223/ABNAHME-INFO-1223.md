@@ -1,0 +1,66 @@
+# ABNAHME-INFO · ce que chaque écran du Planspiel DIT (23.12.2026)
+
+Tenu par C2-PLAN-ABNAHME, selon `INFO-STANDARD.md`. Exemplaire inventé, profil Geschäftsführung, 1440 (clics aussi à 390).
+Page lue : 1f112860 (bus, 14:13). Je compte les sept réponses sur le texte de la tafel (début du texte, environ 1 500 signes par écran). **C'est mon jugement à la lecture, pas une mesure automatique.**
+Sept réponses : Was · Wen · Zeit (depuis, jusqu'à) · Warum · Folge · Tun (et qui) · Woher.
+**Pas encore jugé** : les bâtiments et leurs pièces, les 14 autres profils, la recherche, les réglages, la Tour.
+
+## 1. Les cas de « Jetzt », le pire d'abord (22 sortes sur 24 cas)
+| Cas (place) | Sur 7 | Ce qui manque ou se contredit |
+|---|---|---|
+| Dokumente nicht in Ordnung (23) | 3 | depuis quand, pourquoi, ce que ça coûte, source |
+| Projekt 2: Stunden ohne Auftrag (22) | 3 | combien d'heures, depuis quand ; « Projektmanager ist dran », mais le geste est pour l'Einsatzleitung |
+| Änderungen am Plan nicht geprüft (20) | 3 | quelles Schichten, quelle suite ; le geste proposé (« Treffpunkt / Abfahrt ändern ») ne vérifie rien |
+| Bett fehlt (10) | 4 | **« 2 Personen brauchen », puis « 3 Personen »** ; ligne « Unterkunft: nicht gelesen » dans le cas du lit ; pas de suite |
+| Leistungsnachweise warten auf Prüfung (12) | 4 | depuis quand (« ohne Frist »), pourquoi, source |
+| Aufgaben überfällig (21) | 4 | pourquoi, qui est touché, source |
+| 31 Schichten ohne Zusage (7) | 5 | le geste utile (rappeler les 7 personnes) manque : seul un remplaçant est proposé ; source |
+| Abwesenheit ohne Antwort (8) | 5 | le geste utile (décider la demande) manque ; **51 Std. touchées, 80 Std. « zu retten »** |
+| Rechnungen (15), Tankanfragen (16), Tankbelege (17) | 5 | pourquoi, source |
+| Material (11), Rechte (24), Schaden (19) | 5 | Material : combien, source ; Rechte : depuis quand, source ; Schaden : pourquoi, suite |
+| Fahrzeug fehlt (3) | 5 | « kein Auto … **oder** niemanden, der es fahren darf » : la page doit dire lequel ; source |
+| Niemand eingeteilt (1) | 5 | **la cause est connue et tue** : « Verlauf » montre à 11:57 une personne retirée des Schichten de ce chantier, 22. au 27.12. ; source |
+| Sakra fehlt (2) | 6 | source ; « Personal: alle zugesagt » à côté de « Sakra fehlt » |
+| Absage (5), TÜV (6), Feierabend (14), Nachweis abgelaufen (18) | 6 | source ; Nachweis : « 250 BAE » est un code |
+| Prüfungsschein fehlt (4) | 7 | mais **60 Std. en danger, 75 Std. « zu retten »** |
+
+**Ce qui manque presque partout : Woher** (nommé dans 2 sortes sur 22). Ensuite **Warum**.
+
+## 2. Les moteurs et les autres vues, le pire d'abord
+| Écran | Sur 7 | Ce qui manque |
+|---|---|---|
+| Was kostet es? | 1 | s'ouvre sur le cas en cours : souvent « keine Fahrten und keine Betten zu rechnen ». Montrer d'abord la semaine |
+| Was folgt daraus? | 3 | heures perdues, délai, geste |
+| Geht es auf? | 3 | qui agit ; 4 des 8 conditions sont « nicht gelesen » alors que la tête dit « vollständig gelesen » |
+| Was die App gelernt hat | 3 | la page dit elle-même que rien ne change : pas de geste |
+| Was der Zwilling selbst macht | 3 | 0 geste fait en 28 jours, sans dire pourquoi ; dans « Aktionen », le même titre se répète sans nommer le chantier |
+| Vorhersage gegen Ist | 3 | rien à décider avant le 28.12. |
+| Verlauf | 3 | qui a fait le changement, pourquoi, quelle suite |
+| Der beste Plan, Was hält es aus?, Was kommt? | 5 | pourquoi la semaine est ouverte |
+| Vom Ziel her | 6 | pourquoi |
+
+## 3. Clics depuis l'ouverture jusqu'aux neuf moteurs (mêmes résultats à 1440 et 390, sauf la ligne 1)
+| Moteur | Clics | Chemin |
+|---|---|---|
+| Was folgt daraus? | 1 | « Alle Folgen » ; à 390 il faut faire défiler |
+| Was kommt? | 1 | « Vorschau » |
+| Was die App gelernt hat | 2 | Verlauf, puis l'onglet |
+| Vom Ziel her | 2 | Tour, puis le premier des neuf moteurs |
+| Geht es auf? · Der beste Plan · Was hält es aus? · Was kostet es? · Autopilot | 2 **et défiler** | Simulation, puis la liste tout en bas |
+
+La règle des deux clics est tenue, mais **cinq moteurs sur neuf sont sous le bord de l'écran**, et aucun ne montre son résultat à l'ouverture.
+
+## 4. L'ordre
+Règle : ce qui se passe maintenant, puis encore à sauver aujourd'hui, puis la semaine, puis plus tard.
+- **Faux** : « 31 Schichten ohne Zusage » (253 Std., la première commence **aujourd'hui à 20:00**) est en place 7, après une Absage de vendredi (16 Std., place 5) et un TÜV de dimanche (7,5 Std., place 6).
+- **Faux** : le lit manquant, pour une Schicht **d'aujourd'hui 07:00**, est en place 10 ; le GSM-R d'une Schicht **qui tourne depuis 09:30** en place 11.
+- Places 1 à 4 : juste.
+- La même personne est proposé dans quatre à cinq cas à la fois. La page le dit, mais seulement cas par cas.
+
+## 5. À qui
+| Défaut | Fenêtre |
+|---|---|
+| Ordre des cas, cause visible sur la première vue | C2-UEBERBLICK |
+| Moteurs sous le bord, « Was kostet es? » vide, résultat à l'ouverture | C2-MOTOREN-VORNE |
+| Warum, Woher, 2 / 3 personnes, 51 / 80 et 60 / 75 Std., gestes qui ne vont pas avec le cas | C2-INFO-FAELLE (côté app) |
+| « 19 Änderungen ansehen » couvre les chiffres et « Probe » à 1440 (test-23, D1 ; bon sur la page af77ba1a0b1) | C2-PREMIUM-GRUND |

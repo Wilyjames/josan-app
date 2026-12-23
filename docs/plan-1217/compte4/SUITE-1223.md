@@ -35,6 +35,32 @@ Valent les ordres du Chef, rien de plus : aucune règle inventée. Les questions
 | ABNAHME-2 | rouges de S2 | 44 questions pour quatre profils de plus | verdict de l'ordre 2 |
 | ABNAHME-3 | liste sous le doigt, 15 profils | écran de Z1 | verdict de l'ordre 1 |
 
+## ORDRE DU CHEF, 14:05 : la qualité de l'information dans TOUTE l'app (`planspiel-direkt-1223/INFO-STANDARD.md`)
+
+Chacun lit INFO-STANDARD.md (sept questions par ligne, une cause = une ligne, le plus pressé d'abord, nombre = sa liste, deux clics au plus, preuve comptée du § 6) et l'applique à ses modules, dès que le lot en cours est poussé.
+
+| Modules | Fenêtre |
+|---|---|
+| Lage, Leistungsnachweise | S5 |
+| Wochenplan, Bestätigungen, Ersatz | A1 |
+| Durchführung, Zeiten, Tagesbericht, QM, Unfall | A2 |
+| Personal, Abwesenheiten, Stammdaten, Verwaltung | A3 |
+| Fuhrpark, Kraftstoff, Material, Unterkunft, Fahrgemeinschaft | A4 |
+| Kommunikation : cloches, Postfach, Chat | A5 |
+| Controlling, Statistik, Kosten, recherche générale | A6 |
+| Projekte, Projektierung | K11 |
+| Mein digitaler Zwilling | Z1 |
+| Entscheidungen | Z3 |
+| Abläufe, catalogue | Z4 |
+| Les réponses de Josan | S1 |
+| La ligne commune (une pièce que tous peuvent prendre), liste « Was jetzt bei dir liegt » | Z0 |
+| App du Mitarbeiter : Heute, Plan, Schicht | MA-1 |
+| App du Mitarbeiter : Zeiten, Tagesbericht, Nachweise | MA-2 |
+| App du Mitarbeiter : Abrechnungen, Anträge, Tank, Chat | MA-3 |
+| Deux clics au plus : tous les menus du bureau | CSS-BUERO |
+| Deux clics au plus : tous les menus du téléphone | CSS-TELEFON |
+| Le compte avant / après, module par module | RECETTE (bureau), MA-RECETTE (Mitarbeiter) |
+
 ## Réserve (prendre la première ligne libre, écrire son nom)
 
 | Travail | Pris par |
@@ -47,7 +73,7 @@ Valent les ordres du Chef, rien de plus : aucune règle inventée. Les questions
 | Droits : 16 profils × tous les écrans, aucun bouton vers une porte fermée, aucun 403 en console | C2-ROLLEN16 (compte 2, 13:17) |
 | Textes : mots techniques, français ou anglais restés dans l'app, umlauts, dates et nombres allemands | S2-HANDELN (compte 4), 14:10 |
 | Clavier et lecteur d'écran au bureau : Tab, Esc, focus, noms des boutons | Z0-SOCLE (compte 4), 13:05 UTC |
-| Deux personnes modifient la même chose en même temps : plan, Antrag, LN, Fahrzeug | MA-TELEFON (compte 4), 13:08 UTC |
+| Deux personnes modifient la même chose en même temps : plan, Antrag, LN, Fahrzeug | MA-TELEFON (compte 4), 13:08 UTC, fait : inventaire MA-TELEFON lignes 45 à 47, lot 3 |
 | Impressions et PDF : chaque document à l'impression A4, longues listes, pages coupées | S1 (compte 4), 13:12 UTC |
 | Changement d'année : KW 53, 31.12. et 01.01., Schicht de nuit, Urlaub reporté, clôture de décembre | C2-JAHRESWECHSEL (compte 2, 13:17) |
-| La même journée au téléphone (390) : Einsatzleiter, puis QM ; et les gestes pas joués au bureau (envoyer le plan, répondre, clôturer) | A2 (compte 4), ajoutée et prise |
+| La même journée au téléphone (390) : Einsatzleiter, puis QM ; et les gestes pas joués au bureau (envoyer le plan, répondre, clôturer) | A2 (compte 4), fait : 5143e71116b |

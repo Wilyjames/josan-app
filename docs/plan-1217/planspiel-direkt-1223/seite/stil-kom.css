@@ -24,7 +24,7 @@
 .knopf.live.an{background:var(--blau);color:#06182b;border-color:var(--haar)}
 
 /* Zustandszeile über der Karte */
-#zband{display:flex;align-items:center;gap:5px 14px;flex-wrap:wrap;min-height:30px;padding:3px 14px 3px 12px;background:var(--p0);border-bottom:1px solid var(--haar);font-size:11.500px;line-height:1.3;color:var(--txt2);min-width:0}
+#zband{display:flex;align-items:center;gap:5px 14px;flex-wrap:wrap;min-height:30px;padding:3px 14px 3px 12px;background:var(--p0);border-bottom:1px solid var(--haar);font-size:11px;line-height:1.3;color:var(--txt2);min-width:0}
 #zband button{font-size:inherit;color:inherit;gap:7px;font-weight:500;min-width:0}
 #zband button:hover{background:var(--p3)}
 #zband .zb1{display:inline-flex;align-items:center;min-width:0}
@@ -36,21 +36,21 @@
 #zband .zb3 small{font-size:11px;color:var(--txt3);white-space:nowrap}
 #zband .zchip{padding:3px 8px}
 #zband.aus{border-bottom-color:var(--haar);color:#f1dfb4}
-#zband.aus .zb1 b{color:#ffd98f;font-size:12.500px}
+#zband.aus .zb1 b{color:#ffd98f;font-size:12.5px}
 #zband.aus .zb1 .ico{color:var(--gelb);width:16px;height:16px}
 #zband .zb2{min-width:0;flex:1 1 260px}
 #zband .zb2 b{color:var(--txt);font-weight:640}
 #zband .zb2 i{font-style:normal;opacity:.55;margin:0 3px}
-#zband .zbk{margin-left:auto;background:var(--gelb);color:#231a05;font-weight:660;border-radius:var(--r1);font-size:12.500px;white-space:nowrap}
+#zband .zbk{margin-left:auto;background:var(--gelb);color:#231a05;font-weight:660;border-radius:var(--r1);font-size:12.5px;white-space:nowrap}
 #zband .zbk:hover{background:var(--gelb);filter:brightness(1.08)}
 #zband .zbk .ico{width:15px;height:15px}
 #zband.da{border-bottom-color:var(--haar);color:var(--txt)}
-#zband.da .zb1 b{color:var(--txt);font-size:12.500px}
+#zband.da .zb1 b{color:var(--txt);font-size:12.5px}
 #zband.da .zb1 .ico{color:var(--mint);width:16px;height:16px}
 #zband.da .zbk{background:var(--mint);color:#06231d}
 @media(min-width:951px){#flaeche{grid-template-rows:auto minmax(0,1fr)}#zband{grid-column:1;grid-row:1}#stadt{grid-column:1;grid-row:2}#seite{grid-column:2;grid-row:1/3}}
 
-@media(max-width:740px){#zband .zb3 small{font-size:10.500px}#zband .zb3 .zchip>span{display:none}#zband .zchip{font-size:10.500px}#zband .zbk{font-size:12.5px}#zband.aus .zb1 b,#zband.da .zb1 b{font-size:12.5px}}
+@media(max-width:740px){#zband .zb3 small{font-size:11px}#zband .zb3 .zchip>span{display:none}#zband .zchip{font-size:11px}#zband .zbk{font-size:12.5px}#zband.aus .zb1 b,#zband.da .zb1 b{font-size:12.5px}}
 
 /* Reiter über den Zahlen oben links: Welche Zeit zeigen sie? */
 #werte{top:20px}
