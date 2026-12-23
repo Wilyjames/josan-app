@@ -7640,7 +7640,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
     };
     rueckRepository.abwesenheitAbgleichen({week,istAbwesend,maId})
       .then(r=>{if(r&&r.faelle&&r.faelle.length&&toast)
-        toast(`${r.faelle.length} bestätigte Zuweisung(en) wegen Abwesenheit auf „noch unsicher" gesetzt — Einsatzleitung benachrichtigt.`,"err");})
+        toast(`${r.faelle.length} bestätigte Zuweisung(en) wegen Abwesenheit auf „noch unsicher“ gesetzt — Einsatzleitung benachrichtigt.`,"err");})
       .catch(e=>console.warn("[plan] abwesenheit-abgleich",e));
   },[week&&week.tag,best.laedt,abs,verf,nurLesen,automatik]);
   // Deep-link cloche : au clic sur une notif « plan », ouvrir le Kasten concerné
@@ -12194,7 +12194,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
         « nicht gemessen ». Le montage non embarqué était déjà juste. */}
     {postfachBi!=null&&week.blocks[postfachBi]&&<BaustellenPostfach embedded data={data} lnState={lnState!=null?lnState:undefined} rechnreg={rechnreg}
       toast={toast} drole={drole} updateWeek={updateWeek} setLnState={setLnState} baustelleKey={`${week.tag}|${postfachBi}`} onClose={()=>setPostfachBi(null)}/>}
-    {!week.blocks.length&&<Empty schalterQuelle="plan:week:*">{tt("Noch keine Baustelle — oben „+ Baustelle\".")}</Empty>}
+    {!week.blocks.length&&<Empty schalterQuelle="plan:week:*">{tt("Noch keine Baustelle — oben „+ Baustelle“.")}</Empty>}
     </>),
   };
 

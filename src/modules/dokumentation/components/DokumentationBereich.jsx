@@ -338,7 +338,7 @@ export default function DokumentationBereich({ drole = "", akteur = "",
           contient (Anordnung 11.09.2026). */}
       {abteilungId === "einsatzleitung" &&
         <div className="dok-hinweis">
-          {tt("In dieser Abteilung zählt ausschließlich der Mitarbeiter, der in der Spalte „Abgerechnet als\" steht.")}
+          {tt("In dieser Abteilung zählt ausschließlich der Mitarbeiter, der in der Spalte „Abgerechnet als“ steht.")}
         </div>}
 
       {darfRegeln && regeln && (

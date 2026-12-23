@@ -3,7 +3,7 @@
 //
 //  Le brouillon (lib/planung/wochenVorschlag.js) juge la porte, les pièces, les 60 Std. et le repos. Ici on demande au moteur
 //  du Planspiel (`besteKombination`) si la personne peut vraiment venir : véhicule et conducteur, trajet, lit.
-//  RÉELLEMENT EXCLU (« nicht möglich ») : absent, déjà pris, Nachweis exigé absent, 60 Std. ou repos que l'app refuse déjà, Schicht finie.
+//  RÉELLEMENT EXCLU (« nicht möglich ») : absent, déjà pris, gesperrt par l'app, Schicht finie. Repos sous 11 Std. et plus de 60 Std. : dits (`nachrang`), pas refusés.
 //  UN LIT, UN VÉHICULE, UN CONDUCTEUR, DU MATÉRIEL S'ORGANISENT APRÈS LA PLANIFICATION : la personne reste proposée, après les autres
 //  (`nachrang`), avec ce qu'il faut faire (« Bett noch buchen (470 km) »). Une source non lue : « zu bestätigen », dite aussi.
 //
@@ -28,13 +28,14 @@ import { dayDate, isoDay } from "../../../lib/dates.js";
 
 export const URTEIL = Object.freeze({ JA: "moeglich", OFFEN: "zu_bestaetigen", NEIN: "nicht_moeglich" });
 /** Ce qui empêche, en un mot : l'écran range et compte par ce code. */
-export const HINDERNIS = Object.freeze({ PERSONAL: "personal", WOCHE: "woche", VORBEI: "vorbei" });
+export const HINDERNIS = Object.freeze({ PERSONAL: "personal", VORBEI: "vorbei" });
 
 const liste = (x) => (Array.isArray(x) ? x : []);
 const fnCode = (f) => { const n = normFunktion(f) || clean(f), m = /^\s*(\d{3})\b/.exec(n); return m ? m[1] : n; };   // = v2/personal/lesen (wocheLesen puis planLesen)
 const naechte = (e) => (e.bett && liste(e.bett.naechte).length ? e.bett.naechte : [tagVon(e.segment.von)]);   // = kombination.js, naechteVon
-const HINDERNIS_JE_CODE = { WOCHE: HINDERNIS.WOCHE, VORBEI: HINDERNIS.VORBEI };
-const NOCH = { FAHRER: "Noch jemanden mit Führerschein einplanen", FAHRZEUG: "Fahrzeug noch organisieren", MATERIAL: "Material noch organisieren", SPAET: "Kommt erst nach dem Ende der Schicht an" };
+const HINDERNIS_JE_CODE = { VORBEI: HINDERNIS.VORBEI };
+const NOCH = { FAHRER: "Noch jemanden mit Führerschein einplanen", FAHRZEUG: "Fahrzeug noch organisieren", MATERIAL: "Material noch organisieren", SPAET: "Kommt erst nach dem Ende der Schicht an",
+  RUHE: "Weniger als 11 Std. Ruhe zwischen zwei Schichten", WOCHE: "Mehr als 60 Std. in dieser Woche" };   // règle du Chef : dit avant le oui, la personne du bureau décide
 export const BETT_BUCHEN = "BETT_BUCHEN";
 const FAHRER_OFFEN = "Im Team fehlt noch jemand mit Führerschein";
 
@@ -136,11 +137,11 @@ function* sitzung({ stand, matrix, jetzt, week }) {
       ...(e.fahrzeug ? { fahrzeug: !mitFz ? null : { ...e.fahrzeug, fahrer: [...nur].map((pid) => ({ personId: pid, fuehrerschein: fuehrerscheine(pid) })) } } : {}) };
     const um = nahe(e), umIds = new Set(um.map((x) => x.engagementId));
     const w = { ...welt, ...(ohneX.has("MATERIAL") ? { material: null } : {}), engagements: um.map((x) => (x === e ? eng : x)),
-      personal: { ...welt.personal, ressourcen: [...nur].map((x) => resVon.get(x)).filter(Boolean), zuteilungen: zuteilungen.filter((z) => drin(z) && (nur.has(z.ressourceId) || umIds.has(z.engagementId))) },
+      personal: { ...welt.personal, ...(ohneX.has("RUHE") ? { regeln: { ...(welt.personal.regeln || {}), ruheMinuten: 0 } } : {}), ressourcen: [...nur].map((x) => resVon.get(x)).filter(Boolean), zuteilungen: zuteilungen.filter((z) => drin(z) && (nur.has(z.ressourceId) || umIds.has(z.engagementId))) },
       fahrzeug: welt.fahrzeug ? { ...welt.fahrzeug, belegt: belegt.filter((z) => z && z.segment && z.segment.von < e.segment.bis && e.segment.von < z.segment.bis) } : welt.fahrzeug };
     const weggegangen = [...(fehlt.get(e.engagementId) || []), ...raus].filter((pid) => pid !== id).map((pid) => abwesend(pid, e)).filter(Boolean), ohne = weggegangen.length ? { ohnePersonen: weggegangen } : {};
     const weg = wegAus(matrix, ma, posten.adresse);
-    const r = besteKombination(w, ohne, { umfang: [e.engagementId], anzahl: 1, nebenwirkungen: false, fuehrerscheine,
+    const r = besteKombination(w, ohne, { umfang: [e.engagementId], anzahl: 1, ...(ohneX.has("WOCHE") ? { regeln: { wocheMaxMinuten: Infinity } } : {}), nebenwirkungen: false, fuehrerscheine,
       jetzt: !ohneX.has("SPAET") && jetzt != null && e.segment.bis > jetzt ? jetzt : null,   // une Schicht passée se complète encore : pas d'horloge
       wege: (pid) => (pid === id ? weg : null) });
     const basis = { km: weg ? weg.km : null, minuten: weg ? weg.minuten : null, fahrzeug: null, unterkunft: null };
@@ -158,6 +159,7 @@ function* sitzung({ stand, matrix, jetzt, week }) {
       if (u && u.code === "VORBEI") return nein(HINDERNIS.VORBEI, u.text, true);
       if (u && u.code === "MATERIAL_FEHLT") return noch("MATERIAL", NOCH.MATERIAL);
       if (g && g.code === "ZU_SPAET" && k.gruende.every((x) => x.code === "ZU_SPAET")) return noch("SPAET", NOCH.SPAET);
+      if (g && k.gruende.every((x) => (x.code === "RUHE" || x.code === "WOCHE") && !ohneX.has(x.code))) return noch(g.code, NOCH[g.code]);
       if (g && g.code !== "NICHT_IN_OPTION") return nein(HINDERNIS_JE_CODE[g.code] || HINDERNIS.PERSONAL, k.gruende.map((x) => x.text).join("; "));
       const fz = r.fahrzeuge.filter((x) => x.engagementId === e.engagementId && x.stand === "ausgeschlossen");
       const fahrer = fz.some((x) => x.gruende.some((y) => y.code === "FAHRER_FEHLT"));
