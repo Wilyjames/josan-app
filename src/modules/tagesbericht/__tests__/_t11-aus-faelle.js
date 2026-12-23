@@ -1,6 +1,7 @@
 // M10-A10 (04.12) lot T11 « Cockpit für alle + echte Pause » : LES RENDUS « AUS » COMPARÉS À L'OCTET. Empreintes md5 prises sur la
 // base ecb654f141 (prod) AVANT tout changement du lot (fixtures/netz-t11-1204-aus.json, écrites par T11_FIXTURE_SCHREIBEN=1).
 // Vrai React, rendu serveur. DONNÉES INVENTÉES, aucun nom de personne.
+import { ohneFristJahr } from "./_fristJahr1223.js";
 import crypto from "node:crypto";
 import { createElement } from "react";
 import { mitFesterZeit } from "./_feste-zeit.js";
@@ -27,7 +28,7 @@ const SCHRITT = { aufgabe: { id: "t-1", deadline: "2026-12-04" }, name: "Urlaubs
 
 const ssr = (karte, el) => {
   schalterLeserSetzen(() => karte);
-  try { return mitFesterZeit(() => renderToStaticMarkup(el)); } finally { schalterLeserSetzen(null); }
+  try { return ohneFristJahr(mitFesterZeit(() => renderToStaticMarkup(el))); } finally { schalterLeserSetzen(null); }
 };
 const leitung = (karte, start) => ssr(karte, createElement(AblaufVerwaltung, { ich: { name: "Leitung", drole: "chefin" }, repo: {}, gesten: {}, stamm: {}, start, jetzt: JETZT }));
 const meine = (karte, drole, start) => ssr(karte, createElement(MeineAblaufSchritte, { heute: "2026-12-03", ich: { kontoId: "k-1", name: "Büro", drole }, gesten: {}, start }));

@@ -103,7 +103,7 @@ export function ZpKette({ glieder = [], label = "", legende = "" }) {
             <button type="button" aria-pressed={!!g.offen} aria-label={g.aria} onClick={g.onClick}>
               <span className="zp-knoten"><span>{g.nr != null ? g.nr : i + 1}</span></span>
               <span className="zp-glied-name">{g.name}</span>
-              <span className="zp-glied-gross" data-ungemessen={g.gross == null ? "" : undefined}>{g.gross == null ? tt("nicht gemessen") : g.gross}</span>
+              <span className="zp-glied-gross" data-ungemessen={g.gross == null || g.wort ? "" : undefined}>{g.gross == null ? tt("nicht gemessen") : g.gross}</span>
               {g.fuss ? <span className="zp-glied-fuss" data-ton={g.fussTon}>{g.fuss}</span> : null}
             </button>
           ) : (

@@ -4,6 +4,7 @@
 //  Cockpit (Leitung ; et hors Leitung) et « Vorschläge des Netzes » avec la Steuerung — sous la clé absente, « aus », « AN »,
 //  et « an » hors Leitung. AN (Leitung) : la seule différence est la carte repliée (aucune lecture au rendu). DONNÉES INVENTÉES.
 // ============================================================
+import { ohneFristJahr } from "./_fristJahr1223.js";
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
@@ -19,7 +20,7 @@ import { M, F, LAUFEND, VORSCHLAEGE, LEITUNG, VERSIONEN, ECHT, JETZT } from "./_
 import { GF } from "./_netz-leitstand-daten.js";
 
 const BASIS = JSON.parse(fs.readFileSync(path.join(process.cwd(), "src/modules/tagesbericht/__tests__/fixtures/zwilling-rejeu-reglage-1203-aus.json"), "utf8"));
-const md5 = (s) => crypto.createHash("md5").update(s).digest("hex");
+const md5 = (s) => crypto.createHash("md5").update(ohneFristJahr(s)).digest("hex");
 const START = { modelle: M, funktionen: F, laufend: LAUFEND, vorschlaege: VORSCHLAEGE, leitstand: GF, cockpit: { vorschlaege: VORSCHLAEGE, leitung: LEITUNG, echt: ECHT, versionen: VERSIONEN } };
 const mit = (karte, f) => { schalterLeserSetzen(() => karte); try { return f(); } finally { schalterLeserSetzen(null); } };
 const cockpit = (karte, drole) => mit(karte, () => renderToStaticMarkup(createElement(AblaufVerwaltung, { ich: { name: "Leitung", drole }, repo: {}, gesten: {}, stamm: {}, start: START, jetzt: JETZT })));

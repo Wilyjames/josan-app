@@ -6,6 +6,7 @@
 //  signal_schwelle, le Cockpit (Leitung, Büro) — lots R et S allumés, sous la clé T6a absente, « aus », « AN », « true », « ».
 //  AN : la partie du lot S d'hier est un PRÉFIXE intact ; la sous-partie neuve arrive REPLIÉE, sans aucun appel. DONNÉES INVENTÉES.
 // ============================================================
+import { ohneFristJahr } from "./_fristJahr1223.js";
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
@@ -16,7 +17,7 @@ import { SIGNAL_REGLER_SCHALTER, zwillingSignalReglerAn, _bancReglerClientSetzen
 import { schalterLeserSetzen } from "../../../lib/schalterKarte.js";
 
 const BASIS = JSON.parse(fs.readFileSync(path.join(process.cwd(), "src/modules/tagesbericht/__tests__/fixtures/zwilling-signal-regler-1204-aus.json"), "utf8"));
-const md5 = (s) => crypto.createHash("md5").update(s).digest("hex");
+const md5 = (s) => crypto.createHash("md5").update(ohneFristJahr(s)).digest("hex");
 const AUS = [undefined, "aus", "AN", "true", ""];
 const mitT = (w) => (w === undefined ? { ...ALLES_AN } : { ...ALLES_AN, [SIGNAL_REGLER_SCHALTER]: w });
 

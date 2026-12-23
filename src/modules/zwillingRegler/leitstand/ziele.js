@@ -285,7 +285,7 @@ export function profilZieleVoll(profil, kompass, ctx = {}) {
       const fremd = zl.regeln.filter((r) => !gibt(r));
       if (G && fremd.length) {
         if (fremd.some((r) => !(G[r] && G[r].gemessen === true && Array.isArray(G[r].treffer)))) {
-          return { ...basis, stand: "nicht_gemessen", gesamt: true, grund: "Der Fall liegt bei einem anderen Profil und ist gerade nicht gelesen." };
+          return { ...basis, stand: "nicht_gemessen", gesamt: true, grund: "Der Fall liegt bei einem anderen Profil und wird dort gezählt." };
         }
         faelle.push(...fremd.flatMap((r) => G[r].treffer));
         basis.gesamt = true;

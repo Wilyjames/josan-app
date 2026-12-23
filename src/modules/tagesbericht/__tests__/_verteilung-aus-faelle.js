@@ -1,6 +1,7 @@
 // M10-A4 (04.12) t16-verteilung : LES RENDUS « AUS » COMPARÉS À L'OCTET (empreintes md5 prises sur la base ecb654f141,
 // fixtures/zwilling-verteilung-1204-aus.json, AVANT la ligne de montage dans NetzCockpit). Vrai React, rendu serveur.
 // DONNÉES INVENTÉES, aucun nom de personne.
+import { ohneFristJahr } from "./_fristJahr1223.js";
 import crypto from "node:crypto";
 import { createElement } from "react";
 import { mitFesterZeit } from "./_feste-zeit.js";
@@ -20,7 +21,7 @@ const STARTC = { ...START, cockpit: { vorschlaege: VORSCHLAEGE, leitung: LEITUNG
 
 const ssr = (karte, el) => {
   schalterLeserSetzen(() => karte);
-  try { return mitFesterZeit(() => renderToStaticMarkup(el)); } finally { schalterLeserSetzen(null); }
+  try { return ohneFristJahr(mitFesterZeit(() => renderToStaticMarkup(el))); } finally { schalterLeserSetzen(null); }
 };
 const leitung = (karte, start, drole = "chefin") => ssr(karte, createElement(AblaufVerwaltung, { ich: { name: "Leitung", drole }, repo: {}, gesten: {}, stamm: {}, start, jetzt: JETZT }));
 

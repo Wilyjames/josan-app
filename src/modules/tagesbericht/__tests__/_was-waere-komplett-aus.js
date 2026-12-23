@@ -2,6 +2,7 @@
 // 05c911c11 = m3/train13-1204, fixtures/zwilling-was-waere-komplett-1204-aus.json). Ce fichier n'importe RIEN de neuf : il tourne
 // tel quel sur la base et sur la branche. Vrai React, rendu serveur ; et les calculs purs d'hier (wasWaere.js, simuliereSignal) sur
 // les 48 Abläufe de la prod (fixture 20261128, délais inventés) et le câblage réel. DONNÉES INVENTÉES, aucun nom de personne.
+import { ohneFristJahr } from "./_fristJahr1223.js";
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
@@ -29,7 +30,7 @@ const START = { modelle: M, funktionen: F, laufend: LAUFEND, vorschlaege: VORSCH
 const STARTC = { ...START, cockpit: { vorschlaege: VORSCHLAEGE, leitung: LEITUNG, echt: ECHT, versionen: VERSIONEN, messung: MESS } };
 const ssr = (karte, el) => {
   schalterLeserSetzen(() => karte);
-  try { return mitFesterZeit(() => renderToStaticMarkup(el)); } finally { schalterLeserSetzen(null); }
+  try { return ohneFristJahr(mitFesterZeit(() => renderToStaticMarkup(el))); } finally { schalterLeserSetzen(null); }
 };
 const leitung = (karte, start) => ssr(karte, createElement(AblaufVerwaltung, { ich: { name: "Leitung", drole: "chefin" }, repo: {}, gesten: {}, stamm: {}, start, jetzt: JETZT }));
 

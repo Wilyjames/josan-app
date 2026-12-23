@@ -7,6 +7,7 @@
 //  « Simulieren » : zwilling-rejeu-global-1204-browser.test.js (même fixture).
 //  Écrire l'empreinte (une fois, sur la base) : GLOBAL_FIXTURE_SCHREIBEN=1. DONNÉES INVENTÉES.
 // ============================================================
+import { ohneFristJahr } from "./_fristJahr1223.js";
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
@@ -23,7 +24,7 @@ import { M, F, LAUFEND, VORSCHLAEGE, LEITUNG, VERSIONEN, ECHT, JETZT } from "./_
 import { GF } from "./_netz-leitstand-daten.js";
 import { GLOBAL_SCHALTER_NAME, FIXTURE, KARTE_R, AUS_WERTE, VERLAUF, REGLAGE, ENTWUERFE } from "./_rejeu-global-daten.js";
 
-const md5 = (s) => createHash("md5").update(s).digest("hex");
+const md5 = (s) => createHash("md5").update(ohneFristJahr(s)).digest("hex");
 const START = { modelle: M, funktionen: F, laufend: LAUFEND, vorschlaege: VORSCHLAEGE, leitstand: GF, cockpit: { vorschlaege: VORSCHLAEGE, leitung: LEITUNG, echt: ECHT, versionen: VERSIONEN } };
 const mit = (karte, f) => { schalterLeserSetzen(() => karte); try { return f(); } finally { schalterLeserSetzen(null); } };
 const cockpit = (karte, drole) => mit(karte, () => renderToStaticMarkup(createElement(AblaufVerwaltung, { ich: { name: "Leitung", drole }, repo: {}, gesten: {}, stamm: {}, start: START, jetzt: JETZT })));

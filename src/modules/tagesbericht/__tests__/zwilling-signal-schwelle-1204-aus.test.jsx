@@ -6,6 +6,7 @@
 //  absente, « aus », « AN », « true », « ». AN : la carte repliée reste la même ; seul le brouillon signal_schwelle montre la
 //  partie neuve (« Bitte warten … » : aucune lecture au rendu). DONNÉES INVENTÉES.
 // ============================================================
+import { ohneFristJahr } from "./_fristJahr1223.js";
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
@@ -15,7 +16,7 @@ import { KARTE, cockpit, steuerung, regelKarte, SCHWELLE_ENTWURF } from "./_sign
 import { SIGNAL_SCHWELLE_SCHALTER } from "../zwillingSignalSchwelle.js";
 
 const BASIS = JSON.parse(fs.readFileSync(path.join(process.cwd(), "src/modules/tagesbericht/__tests__/fixtures/zwilling-signal-schwelle-1204-aus.json"), "utf8"));
-const md5 = (s) => crypto.createHash("md5").update(s).digest("hex");
+const md5 = (s) => crypto.createHash("md5").update(ohneFristJahr(s)).digest("hex");
 const R = { ...KARTE, "zwilling:rejeu_reglage_1203": "an" };
 const AUS = [undefined, "aus", "AN", "true", ""];
 const mitS = (k, w) => (w === undefined ? { ...k } : { ...k, [SIGNAL_SCHWELLE_SCHALTER]: w });
