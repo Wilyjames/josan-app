@@ -375,8 +375,8 @@ ${LAGE} .sx-tun-zeile{padding:12px 16px;gap:12px}
    chose à toucher à sa place, il devient petit et se range dans la marge de droite ; le nombre reste un point, le titre dit tout. */
 @media (min-width:768px){
  .jd-knopf{transition:transform .18s ease}
- .jd-knopf.jd-knopf.jd-knopf-klein{width:2rem;height:2rem;box-shadow:var(--sh-1)}
- .jd-knopf-klein>:not(.jd-zahl){transform:scale(.6)}
+ .jd-knopf.jd-knopf.jd-knopf-klein{width:2rem;height:2rem;min-width:0;min-height:0;padding:0;box-shadow:var(--sh-1)}
+ .jd-knopf-klein>:not(.jd-zahl){transform:scale(.8)}
  .jd-knopf-klein .jd-zahl.jd-zahl{top:-.125rem;right:-.125rem;min-width:0;width:.625rem;height:.625rem;padding:0;font-size:0}
 }
 @media (prefers-reduced-motion:reduce){.jd-knopf{transition:none}}
