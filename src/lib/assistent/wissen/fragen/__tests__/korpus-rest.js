@@ -350,4 +350,28 @@ How do I report my hours? / how can I request leave
 Saatlerimi nasıl bildiririm? / izin talebini nasıl yaparım
 Jak zgłosić moje godziny? / jak mogę złożyć wniosek o urlop
 Cum fac să raportez orele? / cum pot cere concediu`),
+  "ma-f12": z(`Welche Belege fehlen von mir? / Fehlt noch ein Tankbeleg
+Quels tickets manquent de ma part ? / mon ticket de carburant
+Which receipts are missing from me? / my fuel receipts
+Hangi fişlerim eksik? / yakıt fişim eksik
+Jakich paragonów brakuje ode mnie? / mój paragon za paliwo
+Ce bonuri lipsesc de la mine? / bonul meu de combustibil`),
+  "ma-f13": z(`Ist meine Lohnabrechnung da? / Lohnabrechnung November
+Ma fiche de paie est arrivée ? / mon bulletin de novembre
+Is my payslip there? / my payslip for November
+Maaş bordrom geldi mi? / kasım maaş bordrosu
+Czy jest mój pasek wypłaty? / czy jest moje rozliczenie
+A venit fluturașul de salariu? / salariul meu, fluturașul`),
+  "ma-f14": z(`Läuft ein Nachweis von mir ab? / Wann läuft mein Führerschein ab
+Quand expirent mes attestations ? / mon permis de conduire expire quand
+Does my certificate expire? / when does my driving licence expire
+Belgem ne zaman bitiyor? / ehliyetim ne zaman bitiyor
+Kiedy wygasa moje zaświadczenie? / kiedy wygasa moje prawo jazdy
+Când expiră adeverința mea? / când expiră permisul meu`),
+  "ma-f15": z(`Ich möchte mich krank melden / Ich bin krank
+Je veux me déclarer malade / je suis malade
+I am sick / I want to call in sick
+Hastayım / hasta olduğumu bildirmek istiyorum
+Jestem chory / chcę zgłosić, że jestem chory
+Sunt bolnav / vreau să anunț că sunt bolnav`),
 };
