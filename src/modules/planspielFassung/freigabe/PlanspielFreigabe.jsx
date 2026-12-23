@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { rechteAbonnieren, rechteLaden } from "../../../lib/rechte.js";
+import { fehlerKlartext } from "../../../lib/fehlerKlartext.js";
 import { FREIGABE_TITEL } from "./schalter.js";
 import { SCHALTER, FEST, umlegen, unterschied, zurueckMoeglich, wann, dieApp, freigabeLesen, freigabeSetzen } from "./porten.js";
 import { STIL } from "./stil.js";
@@ -17,7 +18,7 @@ export default function PlanspielFreigabe({ supabase = null, tt = (s) => s, star
   const [meldung, setMeldung] = useState(null);   // { text, zurueck? }
   const lebt = useRef(true);
   const lesen = useCallback(async () => {
-    try { const s = await freigabeLesen(supabase); if (lebt.current) { setStand(s); setFehler(""); } } catch (e) { if (lebt.current) setFehler(e.message); }
+    try { const s = await freigabeLesen(supabase); if (lebt.current) { setStand(s); setFehler(""); } } catch (e) { if (lebt.current) setFehler(fehlerKlartext(e)); }
   }, [supabase]);
   useEffect(() => { lebt.current = true; if (!start) Promise.resolve().then(lesen); const ab = rechteAbonnieren(() => { lesen(); }); return () => { lebt.current = false; if (typeof ab === "function") ab(); }; }, [lesen, start]);
 
@@ -29,7 +30,7 @@ export default function PlanspielFreigabe({ supabase = null, tt = (s) => s, star
       await lesen();
       dieApp(supabase).then(rechteLaden).catch(() => {});   // auch dieses Fenster kennt den neuen Stand ; gespeichert ist es schon
       setMeldung({ text: `${zurueck ? "Zurückgenommen. " : ""}${profilName(profil)}: ${unterschied(r.vorher, r.nachher) || "Das gilt schon."}`, zurueck: zurueck || !r.geaendert ? null : r });
-    } catch (e) { setMeldung({ text: e.message, fehler: true }); await lesen(); }
+    } catch (e) { setMeldung({ text: fehlerKlartext(e), fehler: true }); await lesen(); }
     if (lebt.current) setLaeuft("");
   };
 
