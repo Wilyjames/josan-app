@@ -30,7 +30,7 @@
 //  qu'ils appartiennent à l'un de ses six espaces, et les règles qu'aucun
 //  espace ne range. Un rangement qui cache son reste est un rangement qui ment.
 // ============================================================
-import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useEffect, useMemo, useState } from "react"; import SucheKopf from "../../suche/SucheKopf.jsx"; import { zuSchirm } from "../../suche/ziel.js"; import { qmSuchQuellen, qmSchluessel } from "../sucheQuellen.js";   /* SUCHE-MODULE L6 */
+import { oderLuecke } from "../../../lib/planUngelesen.js"; import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useEffect, useMemo, useState } from "react"; import SucheKopf from "../../suche/SucheKopf.jsx"; import { zuSchirm } from "../../suche/ziel.js"; import { qmSuchQuellen, qmSchluessel } from "../sucheQuellen.js";   /* SUCHE-MODULE L6 */
 import { tt } from "../../../i18n.js";
 import { regelVon } from "../../../lib/entscheidungen.js";
 import { qmLage } from "../qmLage.js"; import { QmRisikoPanel } from "../../zwillingRegler/verhalten/QmZwilling.jsx";   /* Z1 F5b (13.12) : clé zwilling:modul_verhalten_1213 (AUS : rien) */
@@ -390,7 +390,7 @@ export default function QmUebersicht({ welt = null, profil = "qm", onGehZu = nul
                       <Fakt e={p.dringend} onGehZu={onGehZu} />
                     </ul>
                     : p.beiAnderen ? null : <p className="qmu-leer" data-anker="qm.phase.leer">
-                      {tt("Gelesen: in dieser Phase steht nichts offen.")}</p>}<BeiAnderen n={p.beiAnderen} />
+                      {tt(oderLuecke("Gelesen: in dieser Phase steht nichts offen."))}</p>}<BeiAnderen n={p.beiAnderen} />
                   {p.raeume.length
                     ? <div className="qmu-phase-raeume" data-anker="qm.phase.raeume">
                       {p.raeume.map((r) => (
@@ -457,7 +457,7 @@ export default function QmUebersicht({ welt = null, profil = "qm", onGehZu = nul
                         ? <p className="qmu-leer" data-anker="qm.raum.ungelesen">
                           {tt("Nicht gelesen: die Quellen dieses Raums haben nicht geantwortet.")}</p>
                         : r.beiAnderen ? null : <p className="qmu-leer" data-anker="qm.raum.leer">
-                          {tt("Gelesen: in diesem Raum steht nichts offen.")}</p>}<BeiAnderen n={r.beiAnderen} />
+                          {tt(oderLuecke("Gelesen: in diesem Raum steht nichts offen."))}</p>}<BeiAnderen n={r.beiAnderen} />
                   {(r.nimmtStumme ? r.stumm : r.eigeneStumme).length
                     ? <div className="qmu-stumm" data-anker="qm.raum.stumm-liste">
                       <span className="qmu-stumm-t">{tt("Quellen ohne Antwort")}</span>
