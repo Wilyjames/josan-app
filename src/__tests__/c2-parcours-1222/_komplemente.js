@@ -355,6 +355,11 @@ export const Z4_HEUTE_APP = Object.freeze([
 const Z4_HEUTE_ERST = Object.freeze([Object.freeze(["zeilen:nextShifts(data,name,new Date(new Date().setHours(0,0,0,0))).slice(0,15)", "zeilen:nextShifts(data,name).slice(0,15)"])]);
 // Z5 (23.12, c4/ma-geht-1223) : la bande des Schichten d'une personne partie (stammdaten:austritt_schichten_1223, AUS : null) ; bancs austritt-plan-1223.
 export const Z5_AUS_APP = Object.freeze([
+  // Z5 (23.12, antraege:ersatz_oben_1223, AUS : rien) : la bande en haut des Anträge et le but « Ersatzkette »
+  Object.freeze([",{ErsatzOben} from \"../modules/abwesenheit/components/ErsatzSuchenLinks.jsx\";", " from \"../modules/abwesenheit/components/ErsatzSuchenLinks.jsx\";"]),
+  Object.freeze(["weekTag:z.weekTag||null,ersatz:z.ersatz||null,t:Date.now()", "weekTag:z.weekTag||null,t:Date.now()"]),
+  Object.freeze(["week&&week.blocks[planZiel.bi]){openKasten(planZiel.bi);const ez=planZiel.ersatz;if(ez&&!nurLesen&&week.tag===planZiel.weekTag&&(week.blocks[planZiel.bi].pers||[])[ez.pi])setErsatzKette({bi:planZiel.bi,pi:ez.pi,d:ez.d});}", "week&&week.blocks[planZiel.bi])openKasten(planZiel.bi);"]),
+  Object.freeze(["<ErsatzOben antraege={antraege.filter(sees)} einsaetze={gemerkt(data,\"antraege.ersatz\",(d=data)=>allEinsaetze(d))} wochen={data&&data.weeks} oeffneZiel={oeffneZiel}/>", ""]),
   Object.freeze(["conf2=null,zeitbefunde=null,setWi,", "conf2=null,zeitbefunde=null,"]),
   Object.freeze([" import AustrittPlanBand from \"../modules/stammdaten/AustrittPlanBand.jsx\";", ""]),
   Object.freeze(["{!nurLesen&&<AustrittPlanBand sd={data&&data.stammdaten} weeks={data&&data.weeks} updateWeek={updateWeek} toast={toast} onErsatz={(s)=>{const i=data.weeks.findIndex(w=>w&&w.tag===s.weekTag);if(i<0)return;setWi(i);setErsatzKette({bi:s.block,pi:s.pi,d:s.tag});}}/>}", ""]),

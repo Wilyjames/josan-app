@@ -245,7 +245,7 @@ import { fadenBauen, kwText } from "../lib/navigation/faden.js";
 import NavFaden from "../modules/navigation/NavFaden.jsx";
 // Clause 407, lot N4 : les récents et les favoris, sur l'appareil.
 // Clause 407, lot N5 : le jeu court de raccourcis et sa feuille.
-import { tasteDeuten } from "../lib/navigation/tasten.js";import { tabZielFuer, tabFuer } from "../lib/navigation/kurzwege.js";import { inSichtHalten } from "../lib/navigation/inSichtHalten.js";import ErsatzSuchenLinks from "../modules/abwesenheit/components/ErsatzSuchenLinks.jsx";import { schichtZahlen } from "../lib/schichtZahlen1223.js";import { materialDesTages } from "../lib/planMaterial1223.js";import { neueLuecken, mieteBekannt, mitLuecken, unvollstaendig, lueckenNamen, lueckeMerken } from "../modules/einsatzsteuerung/kostenLuecken1223.js";
+import { tasteDeuten } from "../lib/navigation/tasten.js";import { tabZielFuer, tabFuer } from "../lib/navigation/kurzwege.js";import { inSichtHalten } from "../lib/navigation/inSichtHalten.js";import ErsatzSuchenLinks,{ErsatzOben} from "../modules/abwesenheit/components/ErsatzSuchenLinks.jsx";import { schichtZahlen } from "../lib/schichtZahlen1223.js";import { materialDesTages } from "../lib/planMaterial1223.js";import { neueLuecken, mieteBekannt, mitLuecken, unvollstaendig, lueckenNamen, lueckeMerken } from "../modules/einsatzsteuerung/kostenLuecken1223.js";
 import Tastenblatt from "../modules/navigation/Tastenblatt.jsx";
 import { merkLesen, merkSchreiben, zuletztMerken, favoritUmschalten, favoritHoch, istFavorit } from "../lib/navigation/merkliste.js";import { merkSpeicher } from "../lib/geraete-konto.js";
 import { phaseCOeffnen, phaseCSchliessen, phaseCStand } from "../lib/phasec.js";
@@ -4744,7 +4744,7 @@ function Dispo(props){const [stammStart,setStammStart]=useState({suche:"",n:0});
       :-1);
     if(idx>=0&&data.weeks[idx])setWi(idx);
     // Notif dynamique : au clic, ouvrir le Kasten concerné EN GRAND (deep-link PlanEdit)
-    if(z.view==="plan"&&z.bi!=null)setPlanZiel({bi:z.bi,weekTag:z.weekTag||null,t:Date.now()});if(z.view==="plan"&&z.bi!=null&&view!=="plan"){const w=data.weeks[idx>=0?idx:wi];if(w&&w.blocks&&w.blocks[z.bi])ortObjektFolgt.current="plan";/* h98 Punkt 7 : un seul « Zurück » */}
+    if(z.view==="plan"&&z.bi!=null)setPlanZiel({bi:z.bi,weekTag:z.weekTag||null,ersatz:z.ersatz||null,t:Date.now()});if(z.view==="plan"&&z.bi!=null&&view!=="plan"){const w=data.weeks[idx>=0?idx:wi];if(w&&w.blocks&&w.blocks[z.bi])ortObjektFolgt.current="plan";/* h98 Punkt 7 : un seul « Zurück » */}
     // S-082 : « ouvre PRECISEMENT le LN » — l'ecran seul laissait
     // le manager chercher sa ligne dans une liste de la semaine.
     // 30.09.2026 · E3 — `unteransicht` VOYAGE AVEC LA CIBLE. Le lien « Im
@@ -7647,7 +7647,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
   // EN GRAND (Wortlaut 18.07). Déclencheur = planZiel.t. Placé AVANT le early-return
   // (règle des hooks) ; openKasten est résolu à l'exécution du callback.
   useEffect(()=>{if(planZiel&&planZiel.zu){setOpenBi(null);return;}
-    if(planZiel&&planZiel.bi!=null&&week&&week.blocks[planZiel.bi])openKasten(planZiel.bi);
+    if(planZiel&&planZiel.bi!=null&&week&&week.blocks[planZiel.bi]){openKasten(planZiel.bi);const ez=planZiel.ersatz;if(ez&&!nurLesen&&week.tag===planZiel.weekTag&&(week.blocks[planZiel.bi].pers||[])[ez.pi])setErsatzKette({bi:planZiel.bi,pi:ez.pi,d:ez.d});}
   },[planZiel&&planZiel.t]);
   // Clause 407, lot N1 : le Kasten ouvert entre dans l'adresse (`/plan/kw41-2026/kasten-3`).
   // `zu` vient du Retour du navigateur, qui referme le Kasten que l'adresse ne vise plus.
@@ -13498,7 +13498,7 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data,ist,setIst
   // une perte. Le groupe est placé JUSTE APRÈS « In Prüfung » — c'est un état
   // de travail, pas une archive : il se lit avant les décisions finies.
   const groups=[["eingereicht","Offen"],["in_pruefung","In Prüfung"],["rueckfrage","Rückfrage"],["genehmigt","Genehmigt"],["abgelehnt","Abgelehnt"],["storniert","Storniert"]];
-  return(<div data-anker="antr" className="rf-komm rf-komm-antr">
+  return(<div data-anker="antr" className="rf-komm rf-komm-antr"><ErsatzOben antraege={antraege.filter(sees)} einsaetze={gemerkt(data,"antraege.ersatz",(d=data)=>allEinsaetze(d))} wochen={data&&data.weeks} oeffneZiel={oeffneZiel}/>
     {limited&&darfEntscheiden("krank")&&<div className="hint" style={{marginBottom:12}}>{tt("Einsatzleitung: Krankmeldungen (inkl. AU-Download) und Schicht-Tausch entscheidest du. Urlaub siehst du — entscheiden Geschäftsführung, Verwaltung oder Lohnbuchhaltung. Vorschüsse entscheiden Geschäftsführung und Lohnbuchhaltung, Gespräche Geschäftsführung oder Teamleiter.")/* P025-F1 · P035-3 (11.11) : le texte C1 du parcours 025 — ce que ce profil décide, les autres nommés par leur libellé */}</div>}
     {/* n°103 : la saisie BUREAU — quelqu'un appelle malade / empêché. */}
     {darfSchreiben("abwesenheit",drole,schreibRechteAktuell())&&<Sec anker="verwaltung-abwesenheit-telefonisch" n="☎" t={tt("TELEFONISCH GEMELDET — ABSENZ ERFASSEN")}
