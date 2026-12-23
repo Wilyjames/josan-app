@@ -546,6 +546,20 @@ describe("⑦ les ecouteurs globaux de l app sur le pointeur sont ceux qui ont e
       if (n.length) gefunden[relative(SRC, p).split(sep).join("/")] = n.sort();
     }
     expect(gefunden).toEqual({
+      // 23.12.2026 · K1 : la ville du Planspiel et l entrée de sa page. Chacun écoute UN élément de la ville (racine, carte, bouton),
+      // jamais window ni document ; certains arrêtent le clic, mais seulement là. La ville n existe qu une fois l app ouverte,
+      // donc après la fenetre de chargement : le fond neutre n en croise aucun. Relus un par un.
+      "modules/planspielFassung/einstieg/Direkt.jsx": ["click"],
+      "modules/planspiel1215/host/rueckweg1222.js": ["click", "click"],
+      "modules/planspiel1215/host/versucheWenn1222.js": ["click"],
+      "modules/planspiel1215/host/plan1222/ville-entscheidungen/teil.js": ["click"],
+      "modules/planspiel1215/host/plan1222/ablaeufe/stadt.jsx": ["click"],
+      "modules/planspiel1215/host/plan1222/ville-terrain/karte.js": ["click", "pointerdown"],
+      "modules/planspiel1215/host/plan1222/design/anpassen.js": ["click", "pointerdown", "pointermove"],
+      "modules/planspiel1215/host/plan1222/ville-chiffres/stadt.js": ["click"],
+      "modules/planspiel1215/host/plan1222/ville-passation/stadt.js": ["click", "click"],
+      "modules/planspiel1215/host/plan1222/ville-propagation/stadt.js": ["click"],
+      "modules/planspiel1215/host/versucheAusfall1222.js": ["click"],
       // Celui qu on veut declencher (la fenetre de chargement).
       "lib/sentinelle.js": ["pointerdown"],
       // 05.11.2026 · hotfix démarrage : le clic du bouton « Abmelden » du bandeau StartWache, posé sur CE bouton
@@ -571,7 +585,9 @@ describe("⑦ les ecouteurs globaux de l app sur le pointeur sont ceux qui ont e
       // RACINE de la ville (window.PL_WURZEL, son propre nœud, docs/planspiel-1215/plan/p8-baustellen.js) : il LIT la cible
       // ([data-bau], [data-bauwoche]) et ouvre la fiche ou change la KW de la ville — aucun preventDefault, aucun stopPropagation,
       // rien sur window ni document. Fond neutre relu.
-      "modules/planspiel1215/host/planspiel.gen.js": ["click", "click", "click", "click", "click", "click", "click", "click", "click", "click", "click", "click", "contextmenu", "dblclick", "pointerdown", "pointerdown", "pointerdown", "pointerdown", "pointermove", "pointermove", "pointermove", "pointerup", "pointerup"],
+      // 23.12.2026 · K1 : neuf `click` de plus. Huit sur ses propres nœuds (la légende du flux et la racine de la ville : p. ex. [data-inv-schirm]), un en capture
+      // sur document (details.pl-herkunft) qui LIT la cible. Relus : rien n arrête un clic hors de la ville.
+      "modules/planspiel1215/host/planspiel.gen.js": ["click", "click", "click", "click", "click", "click", "click", "click", "click", "click", "click", "click", "click", "click", "click", "click", "click", "click", "click", "click", "click", "contextmenu", "dblclick", "pointerdown", "pointerdown", "pointerdown", "pointerdown", "pointermove", "pointermove", "pointermove", "pointerup", "pointerup"],
       // Poses seulement pendant le glisser de la poignee de la mosaique.
       "legacy/App.jsx": ["mousemove", "mouseup", "touchend"],
       // 14.11.2026 · couloir RAPPELS, FEHLER 14 (K3-PRUEFER-G #36 6525197971) : la tour des

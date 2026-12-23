@@ -64,7 +64,7 @@ afterAll(async () => { if (W) await W.close(); });
 describe("① aucune fonction serveur, aucun réseau", () => {
   it("aucune migration du Planspiel ; le miroir est pur", () => {
     const mig = fs.readdirSync(path.join(process.cwd(), "supabase/migrations"));
-    expect(mig.filter((f) => /planspiel/i.test(f))).toEqual([]);
+    expect(mig.filter((f) => /planspiel.*spiegel/i.test(f))).toEqual([]);   // 23.12 (K1) : le direct a ses migrations (planspiel_…_1223) ; le miroir, lui, n’en a toujours aucune
     const code = lies("src/modules/planspiel1215/host/spiegel.js").split("\n").filter((l) => !l.trim().startsWith("//")).join("\n");
     expect(code).not.toMatch(/\btor\(|\.rpc\(|supabase|fetch\(|Date\.now\(/);
   });
