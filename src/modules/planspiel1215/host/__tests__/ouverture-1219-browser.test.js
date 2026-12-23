@@ -35,6 +35,9 @@ beforeAll(async () => { c = await chromiumOeffnen(); if (c.browser) skript = awa
 afterAll(async () => { if (c && c.browser) await c.browser.close(); });
 
 const sha = (t) => createHash("sha256").update(t).digest("hex");
+// 7920a623274 (ordre du Chef, 23.12.2026) : « Leitwerk » remplace « Planspiel » dans ce qui se lit. Liste fermée, remise au mot de la base AVANT l'empreinte : le reste se compare toujours à l'octet.
+const NAME_1223 = [['Mein Zwilling · Leitwerk</small>', 'Mein Zwilling · Planspiel</small>'], ['</i>Leitwerk', '</i>Planspiel'], ['Das Leitwerk', 'Der Planspiel']];
+const wieBasis = (t) => NAME_1223.reduce((x, [neu, alt]) => x.replace(neu, alt), t);
 async function stadt(breite, an) {
   const ctx = await c.browser.newContext({ viewport: { width: breite, height: 900 }, deviceScaleFactor: 1, reducedMotion: "reduce" });
   const anfragen = [];
@@ -54,7 +57,7 @@ async function stadt(breite, an) {
     return { bild: cv ? cv.toDataURL("image/png") : "", svg: (h.querySelector(".pl-svg") || {}).outerHTML || "", ganz: h.innerHTML, svgBild: window.__svgBild, gemalt: m ? m.startTime : null };
   });
   await ctx.close();
-  return { abdruck: { bild: sha(r.bild), svg: sha(r.svg), ganz: sha(r.ganz) }, bildLeer: r.bild.length < 100, svgBild: r.svgBild, gemalt: r.gemalt, fehler, anfragen };
+  return { abdruck: { bild: sha(r.bild), svg: sha(r.svg), ganz: sha(wieBasis(r.ganz)) }, bildLeer: r.bild.length < 100, svgBild: r.svgBild, gemalt: r.gemalt, fehler, anfragen };
 }
 
 const ERGEBNIS = {};
