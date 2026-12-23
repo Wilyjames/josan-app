@@ -15,10 +15,13 @@ import { gruppeVon } from "../zwillingNeu/kern/info.js";
 import { berlinJetzt } from "../zwillingNeu/kern/zeit.js";
 import { GRUPPEN } from "../gemeinsam/info/info.js";
 import { zustandStand } from "../zwillingZustand/zustand.js";
+import { wocheMitTag } from "../../lib/smart/startTag.js";
 import { DIMENSION, DIMENSIONEN, dimensionVonRegel } from "../../lib/smart/dimensionen.js";
 import { BEIFAHRER_GRUND, BEIFAHRER_MAX, fremderSatz, gleicheZusammen } from "../../lib/smart/beifahrer.js";
 import { erfahrungSaetze } from "../../lib/smart/erfahrungSaetze.js";
 import { HORIZONT, horizontVon } from "../../lib/smart/lage.js";
+import { leerSatz, nichtAllesGeladen } from "../../lib/planUngelesen.js";
+import { absageText } from "./absageHeute.js";
 import { zwillingEinsAn } from "../planspielFassung/josan/schalter.js";
 
 export const lageNeuAn = () => zwillingEinsAn();
@@ -60,6 +63,12 @@ export function lageStart(liste, jetzt) {
   an(reihe.filter((u) => u.eintraege.some((e) => L(e.ids).concat(e.id).some((x) => gewaehlt.has(x)))), START_MAX); an(reihe, START_MIN);
   return gruppen;
 }
+/** Un Leistungsnachweis s'ouvre dans l'onglet de sa règle (« Fehlend » pour « LN fehlt »), sur la semaine de la chose quand l'app la tient ; null = la porte ordinaire. */
+export function lnZielVon(ziel, e, weeks) {
+  if (!ziel || ziel.view !== "ln" || !ziel.unteransicht) return null;
+  const w = e && e.tag ? wocheMitTag(weeks, e.tag) : null;
+  return { view: "ln", unteransicht: ziel.unteransicht, ...(w ? { weekTag: w.tag } : {}) };
+}
 /** Les lieux (ou personnes) d'une cause, chacun une fois : « A, B und 3 weitere ». */
 export function orteText(eintraege, max = 2) {
   const o = [...new Set(eintraege.map((e) => s(e.wo)).filter(Boolean))], mehr = o.length - max;
@@ -75,12 +84,12 @@ export function stellenVon(eintraege) {
 export function lageSatz(gruppen, tag = null) {
   const n = (k) => (gruppen.find((g) => g.k === k) || { anzahl: 0 }).anzahl, jetzt = n("jetzt"), heute = n("heute"), aus = [];
   if (tag && tag.plan) {
-    if (!tag.schichten) aus.push("Heute ist niemand eingeplant.");
-    else { const b = tag.baustellen.length; aus.push(`Heute ${tag.leute === 1 ? "arbeitet 1 Person" : `arbeiten ${tag.leute} Personen`} auf ${b === 1 ? "einer Baustelle" : `${b} Baustellen`}${tag.unbestaetigt ? `, ${tag.unbestaetigt === 1 ? "eine Schicht ist" : `${tag.unbestaetigt} Schichten sind`} noch nicht bestätigt.` : ", alle Schichten sind bestätigt."}`); }
+    if (!tag.schichten) aus.push(leerSatz("Heute ist niemand eingeplant."));
+    else { const b = tag.baustellen.length; aus.push(`Heute ${tag.leute === 1 ? "arbeitet 1 Person" : `arbeiten ${tag.leute} Personen`} auf ${b === 1 ? "einer Baustelle" : `${b} Baustellen`}${tag.unbestaetigt ? `, ${tag.unbestaetigt === 1 ? "eine Schicht ist" : `${tag.unbestaetigt} Schichten sind`} noch nicht bestätigt.` : L(tag.absagen).length ? "." : ", alle Schichten sind bestätigt."}`); if (L(tag.absagen).length) aus.push(`${absageText(tag.absagen)}, im Wochenplan ${tag.absagen.length === 1 ? "steht die Person" : "stehen die Personen"} noch.`); }
   }
   if (jetzt) aus.push(`${jetzt === 1 ? "Eine Sache läuft gerade oder ist überfällig" : `${jetzt} Sachen laufen gerade oder sind überfällig`}.`);
   if (heute) aus.push(`${heute === 1 ? "Eine Sache ist" : `${heute} Sachen sind`} heute noch zu retten.`);
-  if (!jetzt && !heute && gruppen.length) aus.push("Heute muss nichts mehr gerettet werden.");
+  if (!jetzt && !heute && gruppen.length && !nichtAllesGeladen()) aus.push("Heute muss nichts mehr gerettet werden.");
   return aus.join(" ");
 }
 

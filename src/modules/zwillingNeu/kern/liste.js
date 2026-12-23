@@ -30,7 +30,7 @@
 // ============================================================
 import { entscheidungRang, zielFuer, ENTSCHEIDUNG_ANKER, reiterFuer, regelVon } from "../../../lib/entscheidungen.js";
 import { aufschubFuer } from "../../../lib/kompass.js";
-import { ansichtenVon, DROLE_LABEL, istProfil, profileMitAnsicht } from "../../../lib/roles.js";
+import { ansichtenVon, darfSchreiben, DROLE_LABEL, istProfil, profileMitAnsicht, schreibRechteAktuell } from "../../../lib/roles.js";
 import { isoWeek, isoJahr } from "../../../lib/dates.js";
 import { schichtKetteAusSchluessel } from "../../zwillingZustand/objektSchluessel1213.js";
 import { kurzHash } from "../../zwillingZustand/kurzHash.js";
@@ -51,6 +51,9 @@ export const VORN = 5, VORN_JE_THEMA = 2;
 export const DANACH_TAGE = 7;
 
 const nameVon = (p) => DROLE_LABEL[p] || p;
+/** Une Abweichung : la règle du registre (lib/audit/nichtkonformitaeten.js#nkSichtbarFuer), aucun droit changé. Qui n'y voit pas les dossiers des autres n'en lit pas le titre ici, même si un collègue a partagé le fait. */
+const siehtAbweichungen = (p) => ["nichtkonformitaet", "nichtkonformitaet_massnahme"].some((b) => darfSchreiben(b, p, schreibRechteAktuell()));
+const istAbweichung = (f) => /^nk_/.test(s(f.regel)) || /^nk_/.test(s(f.quelle && f.quelle.regel));
 
 /** Des événements sans règle dans lib/entscheidungen.js arrivent avec « lage » : l'écran où la chose se traite, s'il est ouvert à ce profil. */
 const GENAUER = Object.freeze({ panne: "fzereignis", lv_waechter: "projekte" });
@@ -193,7 +196,8 @@ export function wasLiegtBei({ profil, personId = null, teile = {}, jetzt }) {
   const heute = berlinJetzt(ms).tag, zeit = new Date(ms).toISOString();
   if (p === MA) return mitarbeiterListe({ personId, ma: T.MA || null, faelle: T.FAELLE || null, heute, ms, vorneVon });
 
-  const nicht = [], laedt = [], rechnet = !!(T.BERECHNET && T.BERECHNET.rechnet), file = T.FILES && T.FILES[p], alle = file && Array.isArray(file.faelle) ? file.faelle.filter(Boolean) : null;
+  let abw = null;
+  const nicht = [], laedt = [], rechnet = !!(T.BERECHNET && T.BERECHNET.rechnet), file = T.FILES && T.FILES[p], alle = file && Array.isArray(file.faelle) ? file.faelle.filter((f) => f && (!istAbweichung(f) || (abw ??= siehtAbweichungen(p)))) : null;
   if (!alle) { const fremd = file && file.grund && file.grund !== "nicht gelesen", wort = fremd ? `Offene Fälle: ${file.grund}` : "Offene Fälle"; nicht.push(wort); if (T.START === true && !fremd) laedt.push(wort); }
   else if (file.ungeprueft) nicht.push(`${file.ungeprueft === 1 ? "1 weiterer Fall" : `${file.ungeprueft} weitere Fälle`}: Stand nicht gelesen`);
   // la file du serveur ne contient que ce qu'un poste a comparé au plan ; tant que celui-ci ne l'a pas fait, elle peut être courte sans être complète

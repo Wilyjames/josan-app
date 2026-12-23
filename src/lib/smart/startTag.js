@@ -47,7 +47,7 @@ export function wocheMitTag(weeks, tagIso) {
  * @returns null | { tag, kw, wocheTag, plan:boolean, schichten, leute, baustellen:[…], beginn, ende, unbestaetigt }
  *   `plan:false` heißt : für diese Woche gibt es keinen Plan (eine Tatsache, kein Zähler).
  */
-export function dispoHeute({ weeks, jetzt = new Date(), antraege = null } = {}) {
+export function dispoHeute({ weeks, jetzt = new Date(), antraege = null, absage = null } = {}) {
   if (!Array.isArray(weeks)) return null;
   const now = gueltig(jetzt) ? jetzt : new Date(jetzt);
   if (!gueltig(now)) return null;
@@ -72,7 +72,8 @@ export function dispoHeute({ weeks, jetzt = new Date(), antraege = null } = {}) 
     const g = je.get(k) || { id: k, name: txt(e.baustelle) || "—", kunde: txt(e.kunde) || null, ...(e.nacht ? { nacht: true } : {}),
       von: hm(v) || null, bis: hm(b) || null, leute: 0, unbestaetigt: 0, namen: [], ...(e.nurPersonen ? { ohneUhrzeit: true } : {}) };   // HOTFIX 1119 : posé seulement sous AN
     if (weg) g.fehlt = (g.fehlt || 0) + 1;
-    else { g.leute += 1; if (e.unbestaetigt) g.unbestaetigt += 1; g.namen.push(txt(e.name)); }
+    else { const ab = absage ? absage(e, e.nacht ? gestern : now) : null;   // S5 1223 : « Kann nicht » gemeldet, der Plan sagt noch « bestätigt »
+      g.leute += 1; if (ab !== null) g.absagen = [...(g.absagen || []), ab]; else if (e.unbestaetigt) g.unbestaetigt += 1; g.namen.push(txt(e.name)); }
     je.set(k, g);
   }
   const baustellen = [...je.values()].sort((a, b) => ((a.nacht ? 0 : 1) - (b.nacht ? 0 : 1)) || (a.von || "99").localeCompare(b.von || "99") || a.name.localeCompare(b.name));
@@ -82,7 +83,8 @@ export function dispoHeute({ weeks, jetzt = new Date(), antraege = null } = {}) 
     ...basis, plan: true,
     schichten: heute.length, leute: leute.size, baustellen,
     beginn: vons[0] || null, ende: biss[biss.length - 1] || null,
-    unbestaetigt: heute.filter((e) => e.unbestaetigt).length,
+    unbestaetigt: absage ? baustellen.reduce((n, b) => n + b.unbestaetigt, 0) : heute.filter((e) => e.unbestaetigt).length,
+    ...(absage ? { absagen: baustellen.flatMap((b) => b.absagen || []) } : {}),
   };
 }
 

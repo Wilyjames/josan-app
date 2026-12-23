@@ -15,6 +15,8 @@ import { hin, Zn, ZnAbschnitt, ZnAndere, ZnGruppen, ZnKnopf, ZnUngelesen, ZnZeit
 import { punktVon } from "../../zwillingNeu/kern/info.js";
 import { sucheVon } from "../../zwillingNeu/kern/zeigen.js";
 import { InfoAntworten } from "../../gemeinsam/info/InfoZeile.jsx";
+import { leerSatz, zahlOderStrich } from "../../../lib/planUngelesen.js";
+import { usePlanUngelesen } from "../../../lib/planUngelesenHook.js";
 import { dispoHeute } from "../../../lib/smart/startTag.js";
 import { tonVon } from "../../zwillingNeu/kern/ton.js";
 import { dimensionenVon, horizonteVon, lageSatz, lageStart, orteText, stellenVon } from "../lageListe.js";
@@ -25,6 +27,9 @@ const HORIZONTE = [[HORIZONT.HEUTE, "Heute"], [HORIZONT.WOCHE, "Diese Woche"], [
 const AUFTRAG = { offen: ["Wartet auf dein Ja", "gelb"], erledigt: ["Erledigt", "gut"], verworfen: ["Verworfen", "ruhig"], gescheitert: ["Nicht ausgeführt", "rot"] };
 
 // une facture impayée depuis samedi ne « passiert » pas « gerade » : ici le premier groupe dit les deux
+// une chose que ce profil ne peut pas ouvrir ailleurs : la liste dit « Zur Lage » ; ici on y est déjà, le bouton ouvre le dossier
+const hierGeste = (x) => (x.ziel && x.ziel.view === "lage" && x.geste === "Zur Lage" ? { ...x, geste: "Ansehen" } : x);
+const inDerLage = (l) => ({ ...l, eintraege: l.eintraege.map(hierGeste), gruppen: l.gruppen.map(hierGeste), andere: l.andere && l.andere.map(hierGeste) });
 const TITEL = Object.freeze({ jetzt: "Jetzt oder überfällig" });
 // `seit` d'une Meldung est toujours une Frist dépassée ; celui d'un Vorgang, son début
 const ueberfaellig = (e) => !!e.seit && (e.seit === e.tag || e.art === "meldung");
@@ -87,9 +92,9 @@ function Horizonte({ liste, jetzt, oeffnen }) {
   return (
     <ZnAbschnitt titel={tt("Was kommt")} data-anker="lage.horizonte">
       <div className="lgn-reiter" role="tablist">
-        {HORIZONTE.map(([id, wort]) => <button key={id} type="button" role="tab" aria-selected={an === id} data-horizont={id} onClick={() => setAn(id)}>{tt(wort)}<b>{liste.gelesen ? h[id].length : "–"}</b></button>)}
+        {HORIZONTE.map(([id, wort]) => <button key={id} type="button" role="tab" aria-selected={an === id} data-horizont={id} onClick={() => setAn(id)}>{tt(wort)}<b>{liste.gelesen ? zahlOderStrich(h[id].length) : "–"}</b></button>)}
       </div>
-      {liste.gelesen ? <Reihen key={an} liste={h[an]} oeffnen={oeffnen} leer="Dafür ist nichts offen." /> : <p className="zn-satz">{tt("nicht gelesen")}</p>}
+      {liste.gelesen ? <Reihen key={an} liste={h[an]} oeffnen={oeffnen} leer={leerSatz("Dafür ist nichts offen.")} /> : <p className="zn-satz">{tt("nicht gelesen")}</p>}
       {h[HORIZONT.OHNE].length ? <p className="zn-satz">{tt("Ohne Datum")}: {h[HORIZONT.OHNE].length}</p> : null}
     </ZnAbschnitt>
   );
@@ -101,7 +106,7 @@ function Dimensionen({ dimensionen, oeffnen, onAssistent }) {
       <ul className="lgn-dims">
         {dimensionen.map((d) => (
           <li key={d.id}><details data-dimension={d.id} data-gelesen={d.zahl === null ? "nein" : "ja"}>
-            <summary><b>{tt(d.wort)}</b><span>{d.zahl === null ? tt("nicht gelesen") : d.zahl}</span></summary>
+            <summary><b>{tt(d.wort)}</b><span>{d.zahl === null ? tt("nicht gelesen") : zahlOderStrich(d.zahl)}</span></summary>
             <p className="zn-satz">{tt(d.satz)}</p>
             {d.eintraege.length ? <Reihen liste={d.eintraege} oeffnen={oeffnen} leer="" /> : null}
             {d.id === "assistent" && onAssistent ? <ZnKnopf onClick={onAssistent}>{tt("Josan fragen")}</ZnKnopf> : null}
@@ -124,7 +129,7 @@ function Auftraege({ auftraege, onAssistent }) {
 }
 
 /** La journée d'après le Wochenplan ; pas lue ou fermée à ce profil : null, la phrase n'en parle pas. */
-const tagVon = (plan, jetzt) => { try { const p = plan && plan(); return p && Array.isArray(p.weeks) && p.weeks.length ? dispoHeute({ weeks: p.weeks, antraege: p.antraege, jetzt }) : null; } catch { return null; } };
+const tagVon = (plan, jetzt) => { try { const p = plan && plan(); return p && Array.isArray(p.weeks) && p.weeks.length ? dispoHeute({ weeks: p.weeks, antraege: p.antraege, absage: p.absage, jetzt }) : null; } catch { return null; } };
 
 /**
  * @param liste      `lageListe` (la liste commune, rangée) ; null = on lit encore
@@ -136,20 +141,21 @@ const tagVon = (plan, jetzt) => { try { const p = plan && plan(); return p && Ar
  */
 export default function LageNeu({ liste, jetzt, name = "", auftraege, lektionen, oeffnen, onAssistent = null, alt = null, tag = null, messung = null, plan = null }) {
   const [mehr, setMehr] = useState(false), [themen, setThemen] = useState(false);
-  const zeit = new Date(jetzt), vn = vorname(name), l = liste && Array.isArray(liste.eintraege) && Array.isArray(liste.vorn) ? liste : null, da = l && l.eintraege.length, nochNicht = !l || !l.gelesen;
+  const zeit = new Date(jetzt), vn = vorname(name), l = useMemo(() => (liste && Array.isArray(liste.eintraege) && Array.isArray(liste.vorn) ? inDerLage(liste) : null), [liste]), da = l && l.eintraege.length, nochNicht = !l || !l.gelesen;
   const rest = da ? l.eintraege.length - l.vorn.length : 0, start = useMemo(() => (nochNicht ? [] : lageStart(l, jetzt)), [l, nochNicht, jetzt]), erste = (start.flatMap((g) => g.ursachen).find((u) => u.vorn) || {}).id;
+  usePlanUngelesen();
   const satz = nochNicht ? "" : lageSatz(start, tagVon(plan, zeit));
   return (
     <Zn data-anker="lage.neu" className="zn lgn">
       <header className="lgn-gruss"><h2>{tt(grussFuer(zeit))}{vn ? `, ${vn}` : ""}</h2><p>{startDatum(zeit)} · {startKw(zeit)}</p></header>
       <div className="lgn-raster">
         <div className="lgn-spalte">
-          <ZnAbschnitt titel={tt("Was jetzt bei dir liegt")} neben={nochNicht ? null : `${l.eintraege.length} ${tt("offen")}`} data-anker="lage.liegt">
+          <ZnAbschnitt titel={tt(da && l.eintraege.every((e) => e.meins === false) ? "Was im Betrieb offen ist" : "Was jetzt bei dir liegt")} neben={nochNicht ? null : `${zahlOderStrich(l.eintraege.length)} ${tt("offen")}`} data-anker="lage.liegt">
             {satz ? <p className="lgn-satz" data-anker="lage.satz">{tt(satz)}</p> : null}
             {l && l.hinweis ? <p className="zn-hinweis">{tt(l.hinweis)}</p> : null}
             {nochNicht ? <p className="zn-hinweis" role="status">{tt("Wird gelesen …")}</p>
               : da ? start.map((g) => <Dringend key={g.k} g={g} erste={erste} oeffnen={oeffnen} jetzt={jetzt} />)
-                : <p className="zn-hinweis" data-leer="">{tt(l.nichtGelesen.length ? "Soweit gelesen, liegt nichts bei dir." : "Bei dir liegt gerade nichts.")}</p>}
+                : <p className="zn-hinweis" data-leer="">{tt(l.nichtGelesen.length ? "Soweit gelesen, liegt nichts bei dir." : leerSatz("Bei dir liegt gerade nichts."))}</p>}
             {!nochNicht && l.vertagt.length ? <p className="zn-satz">{tt("Auf später gelegt")}: {l.vertagt.length}</p> : null}
             {nochNicht ? null : <ZnZeit stand={l.stand} />}
           </ZnAbschnitt>
