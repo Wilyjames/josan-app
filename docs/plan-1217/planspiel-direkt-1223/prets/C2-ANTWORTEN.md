@@ -114,7 +114,7 @@ Contient `c2/rattrapage-1223` @ 42378a03763 (donc h97b et h98 @ dd54a2380d2). L'
 - « Leitwerk » dans dix fichiers de l'app où « Planspiel » se lisait encore (droits, Freigabe, Standardwerte, Verlauf…).
 - `scripts/planspiel-direkt-1223/kopfzahlen-live.mjs --gleich 1` : les quatre nombres de tête, les mêmes pour 15 profils.
 
-**Tests** (UTC, 611 fichiers, sur 996737a5e39) : 7463 verts, 43 rouges. Rejoués sur la réunion finale, les 36 fichiers rouges en gardent 39, dont deux corrigés ensuite (ci-dessus). **Restent 37 rouges**, 25 déjà là sur h97b ou h98 seuls :
+**Tests** (UTC, 611 fichiers, sur 996737a5e39) : 7463 verts, 43 rouges. Rejoués sur la réunion finale, les 36 fichiers rouges en gardent 39, dont deux corrigés ensuite (ci-dessus). **Restent 37 rouges**, 22 déjà là sur h97b ou h98 seuls :
 - Lignes épinglées, à réécrire dans les registres : `komplemente-1222` (3), `reiter-ohne-emoji`, `titel-normal-ma`, `ma-karten`, `mz-1218` (2), `dossier-warum`, `dossier-audit-3`, `wochen-vorrat`, `ma-optionen`, `modul-verhalten-f5b-app`, `k713`, `univers-nur-bild-aus`, `n301`, `aud-appjsx-queue`, `beiseite`, `ueberwachung-r8`, `keine-quelle`.
 - À lire avant la mise en ligne (peut-être un vrai défaut) : `ablaufNamen` (2 : un titre garde « MwSt, Budget je Los »), `kern-seite` (cinq clés manquent dans `schalter.js`, la page calcule alors autrement que l'app), `josan/gleich` (la phrase « … waren schon vorher offen » manque dans les données de comparaison), `css-seitenweit` (une règle de `ville-prognose/stil.js`), `praefixliste` (`josan:vorlesen1223`), `buero`, `planung` (plan-f11), `p083` (3), `fahrt`, `projekt`, `vorlieben`, `audit-schirm-rendu`, `modul-verhalten-f5b-personal`, `zwilling-d2` (attend encore « Planspiel »).
 
