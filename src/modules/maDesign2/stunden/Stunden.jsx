@@ -227,14 +227,14 @@ export function Stunden({ data, name, befund, onZuSchicht = null, onUrlaub = nul
   const kontoRoh = (vwMa.urlaubKonto || {})[ma && ma.id] || {};
   const now = new Date(jetztMin * 60000);
   const std = urlaubAnspruchStandardFest(ma || {}, kontoRoh.jahr);   /* P1 P54 (d1) delta M5 (2xnd · 1) : l'ANNÉE DU COMPTE, pour que le droit se lise à SA date */ const belegtU = belegteTageAusFakten({ ma, antraege: antraegeU, buero: bueroU, schulungen: (vwMa.schulungen || []), feiertage: feiertageFuerKonto(data && data.stammdaten, kontoRoh), einsaetze: all, befund });   // audit 10.11 Urlaub B1 : un jour travaillé (Schicht payée) n'est pas un jour de congé pris · VW-18 : calculé AVANT l'affichage (feiertageFuerKonto ne lit que gebuchteAntraege, que l'affichage ne change pas)
-  const { konto, yr, std: stdJ } = urlaubMaKonto(kontoRoh, now, { standard: std, belegt: belegtU, ma });   // T41 VW-18 (PLAN-4 n°15) : sous urlaub:jahreswechsel_18h le compte montré est celui que le passage écrira et le titre porte SON année ; AUS = la lecture d'avant, mot pour mot
-  const anz = urlaubAnspruchAnzeige(konto, stdJ);
+  const { konto, yr } = urlaubMaKonto(kontoRoh, now, { standard: std, belegt: belegtU });   // T41 VW-18 (PLAN-4 n°15) : sous urlaub:jahreswechsel_18h le compte montré est celui que le passage écrira et le titre porte SON année ; AUS = la lecture d'avant, mot pour mot
+  const anz = urlaubAnspruchAnzeige(konto, std);
   // VW-18 : `yr` vient de urlaubMaKonto (l.226) — AUS : « uebernommen ? année courante : année écrite », comme avant.
   const total = anz.wert == null ? 0 : anz.wert;
   // VW-18 : `belegtU` est calculé l.225, avant l'affichage du compte.
   const genU = urlaubGenommenEffektiv(konto, belegtU); const usedThis = genU.effektiv;
   const uebertrag = uebertragWirksam(konto, now, belegtU); const uebOffen = !(+konto.uebertrag > 0) || uebertragGueltig(konto, now);   // audit2 restes R5 : après le 31.03, la part du report prise avant le 01.04 reste acquise — la ligne montre ce qui compte au Rest
-  const restA = urlaubRestAnzeige(konto, now, stdJ, belegtU); const rest = restA.wert;
+  const restA = urlaubRestAnzeige(konto, now, std, belegtU); const rest = restA.wert;
   const verplant = urlaubVerplant(belegtU, isoDay(now), yr);
   const ziel = +sd.zielStunden || 40;
   const kontoNet = teil.konto.reduce((s, e) => s + (e.sp.konstat ? 0 : e.sp.echt), 0);   // M1.ba-01 : idem pour le Stundenkonto
@@ -329,7 +329,7 @@ export function Stunden({ data, name, befund, onZuSchicht = null, onUrlaub = nul
           <div className="mx-sec-h"><h3>{tt("Urlaub & Stundenkonto")}</h3></div>
           <div className="mx-ul">
             <div className="mx-ur"><span>{tt("Urlaubsanspruch")} {yr}</span><b>{anz.wert == null ? (urlaubSaisieFestAn() ? tt(URLAUB_NICHT_ERFASST) : "—") : `${total} ${tt("Tage")}`}</b></div>
-            <div className="mx-ur"><span>{uebertrag < 0 ? tt("Übertrag aus Vorjahr") + " (" + tt("im Voraus genommen") + ")" : tt(uebOffen ? "Übertrag aus Vorjahr (gilt bis 31.03.)" : "Übertrag aus Vorjahr (bis 31.03. genommen)")}</span><b>{uebertrag} {tt("Tage")}</b></div>
+            <div className="mx-ur"><span>{tt(uebOffen ? "Übertrag aus Vorjahr (gilt bis 31.03.)" : "Übertrag aus Vorjahr (bis 31.03. genommen)")}</span><b>{uebertrag} {tt("Tage")}</b></div>
             <div className="mx-ur mx-q-genommen"><span>{tt("Genommen")} {yr}</span><b>{nichtGelesen ? NG : <>{usedThis} {tt("Tage")}</>}{genU.verdraengt > 0 && <>{" "}<i className="mx-mst" title={genU.tage.map((t) => t.tag + " → " + t.statt).join(" · ")}>{tt("gebucht")} {genU.gebucht} · −{genU.verdraengt} {tt("verdrängt")}</i></>}</b></div>
             <div className="mx-ur"><span>{tt("Resturlaub verfügbar")}</span><b className={restA.unbekannt ? "" : "gr"}>{nichtGelesen ? NG : restA.unbekannt ? "—" : `${rest} ${tt("Tage")}`}</b></div>
             <div className="mx-ubar"><i style={{ width: `${total ? Math.min(100, usedThis / total * 100) : 0}%` }} /><i className="mx-pl" style={{ width: `${total ? Math.min(100, verplant.tage / total * 100) : 0}%` }} /></div>

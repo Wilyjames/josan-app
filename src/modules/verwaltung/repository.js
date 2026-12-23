@@ -215,7 +215,7 @@ import {
   // 11.09.2026 (pupitre) — le semis v3 dérive les exemplaires par fonction du
   // Prüfungsschein générique : il lit les fonctions d'un homme et leur clef.
   funktionenVon, funktionsSchluessel,
-  jahresUebergang, uebertragVerfaelltAm } from "./logic.js"; import { jahreswechselSpur, uebertragHinweisSetzen, uebertragDazu, uebertragSpur, uebertragFeld, anspruchFrei } from "./jahreswechsel.js"; import { urlaubOpWahl, urlaubOpSchonGetan, urlaubOpMerken, urlaubOpVeraltet, urlaubOpMerkenNr } from "./urlaubOp.js"; import { luAn, LU_SCHALTER } from "../abwesenheit/luSchalter.js";   // P1 P37 (couloir LU) : passage d'année 18-H1/H4 + U2, sous urlaub:jahreswechsel_18h
+  jahresUebergang, uebertragVerfaelltAm } from "./logic.js"; import { jahreswechselSpur, uebertragHinweisSetzen } from "./jahreswechsel.js"; import { urlaubOpWahl, urlaubOpSchonGetan, urlaubOpMerken, urlaubOpVeraltet, urlaubOpMerkenNr } from "./urlaubOp.js"; import { luAn, LU_SCHALTER } from "../abwesenheit/luSchalter.js";   // P1 P37 (couloir LU) : passage d'année 18-H1/H4 + U2, sous urlaub:jahreswechsel_18h
 import { STAMMDATEN_KEY } from "../../lib/lohnsaetze.js";
 import { notificationsRepository } from "../notifications/repository.js"; import { anforderungErledigen, anforderungErledigtAn } from "./anforderungGlocke.js"; import { q2An } from "../zwillingRegler/q2/schalter.js"; import { anforderungErfuellen } from "../zwillingRegler/q2/anforderungErfuellt.js";   /* Z1 Q2 6.V2 */ import { pruefungGlockeErledigen, pruefungGlockeErledigtAn } from "./pruefungGlocke.js"; import { lesungOhneSpiegelMelden } from "./leseFehlerUrteil.js"; import { entferntGlockeErledigen, wiederhergestelltGlockeAn } from "./wiederhergestelltGlocke.js"; import { nichtPlanbarRueckzugAn, nichtPlanbarNachPruefung } from "./nichtPlanbarRueckzug.js";   // M10-B4 (04.12) : clé AUS verwaltung:nicht_planbar_rueckzug_1204
 // 03.09.2026 — la cascade du retrait appelle la porte du voisin, elle ne
@@ -2032,7 +2032,7 @@ const kv = {
     // compte 2026 genommen 4 + poche {2027:6} ; à l'ouverture de 2027 le
     // compte porte genommen 6, solde 18, et la poche 2026 garde ses 4.
     const zielJahr = konto.jahr || new Date().getFullYear();
-    const jw = luAn(LU_SCHALTER.JAHRESWECHSEL); const ueb = jahresUebergang(bisher, zielJahr, jw ? { standard: konto.standard ?? null, belegtDurch: konto.belegtDurch ?? null, ma: konto.ma ?? null } : {}); const hinweisNeu = jw ? uebertragHinweisSetzen(bisher, zielJahr, konto.uebertragHinweisAm) : null;   // P1 P37 (AN) · 18-H1 : le passage calcule aussi le report du reste de l'an passé (`standard` = droit du contrat, `belegtDurch` = jours repris) ; QCM U2 : l'avertissement du compte. AUS : `gewechselt` et `hinweisNeu` restent vides, la porte d'aujourd'hui
+    const jw = luAn(LU_SCHALTER.JAHRESWECHSEL); const ueb = jahresUebergang(bisher, zielJahr, jw ? { standard: konto.standard ?? null, belegtDurch: konto.belegtDurch ?? null } : {}); const hinweisNeu = jw ? uebertragHinweisSetzen(bisher, zielJahr, konto.uebertragHinweisAm) : null;   // P1 P37 (AN) · 18-H1 : le passage calcule aussi le report du reste de l'an passé (`standard` = droit du contrat, `belegtDurch` = jours repris) ; QCM U2 : l'avertissement du compte. AUS : `gewechselt` et `hinweisNeu` restent vides, la porte d'aujourd'hui
     // ------------------------------------------------------------
     //  03.09.2026 — LE FORMULAIRE ÉCRIT DÉSORMAIS SA DIFFÉRENCE, PAS SON
     //  CHIFFRE (défaut mesuré le 03.09, R04 · transversal/concurrence).
@@ -2098,21 +2098,21 @@ const kv = {
       }
       return (saisie == null ? 0 : saisie) === (+frisch || 0);
     };
-    const anspruchStandard = (konto.anspruch != null && String(konto.anspruch).trim() === "") || anspruchFrei(ueb, bisher, konto);   // 30.10.2026 · W1-e (19-H2) : `anspruch: ""` heißt „aus Stammdaten/Vertrag“ und wird als "" gespeichert, nicht als 0 (sonst wird der Rest negativ)
+    const anspruchStandard = konto.anspruch != null && String(konto.anspruch).trim() === "";   // 30.10.2026 · W1-e (19-H2) : `anspruch: ""` heißt „aus Stammdaten/Vertrag“ und wird als "" gespeichert, nicht als 0 (sonst wird der Rest negativ)
     if (bisher.jahr === zielJahr && !ueb.uebernommen && !ueb.gewechselt && !hinweisNeu
       && (anspruchStandard ? (bisher.anspruch == null || String(bisher.anspruch).trim() === "") : zielErreicht("anspruch", bisher.anspruch))
       && zielErreicht("genommen", bisher.genommen)
       && zielErreicht("uebertrag", bisher.uebertrag)) return { ...bisher };
     const k = {
       ...bisher,
-      ...(ueb.uebernommen || ueb.gewechselt ? { genommenJahre: ueb.konto.genommenJahre, ...(ueb.gewechselt && ueb.konto.uebertragJahre ? { uebertragJahre: ueb.konto.uebertragJahre, ...(ueb.konto.anspruchJahre ? { anspruchJahre: ueb.konto.anspruchJahre } : {}), ...(ueb.konto.verdraengtJahre ? { verdraengtJahre: ueb.konto.verdraengtJahre } : {}) } : {}) } : {}),
+      ...(ueb.uebernommen || ueb.gewechselt ? { genommenJahre: ueb.konto.genommenJahre, ...(ueb.gewechselt && ueb.konto.uebertragJahre ? { uebertragJahre: ueb.konto.uebertragJahre } : {}) } : {}),
       anspruch: anspruchStandard ? "" : feld("anspruch", bisher.anspruch),
       // Le compteur repris prime sur la saisie : ces jours-là ONT été pris, la
       // fiche du nouvel an ne peut pas les remettre à zéro sans mentir.
       genommen: ueb.uebernommen
         ? ueb.konto.genommen
         : feld("genommen", (ueb.gewechselt ? ueb.konto : bisher).genommen),   // P1 P37 (AN) · 18-H4 : après un passage, la différence saisie − basis s'applique au compte de l'année QUI S'OUVRE
-      uebertrag: uebertragFeld(konto, (ueb.gewechselt ? ueb.konto : bisher).uebertrag), ...(ueb.gewechselt ? { uebertragJahr: ueb.konto.uebertragJahr ?? null } : uebertragJahrFeld(bisher, ueb, feld("uebertrag", bisher.uebertrag))),   // AD-2 : la marque d'année du report suit la bascule, et tombe sur une saisie neuve
+      uebertrag: feld("uebertrag", (ueb.gewechselt ? ueb.konto : bisher).uebertrag), ...(ueb.gewechselt ? { uebertragJahr: ueb.konto.uebertragJahr ?? null } : uebertragJahrFeld(bisher, ueb, feld("uebertrag", bisher.uebertrag))),   // AD-2 : la marque d'année du report suit la bascule, et tombe sur une saisie neuve
       jahr: zielJahr, ...(hinweisNeu ? { uebertragHinweise: hinweisNeu } : {}),
       ...herkunftFelder(wer), ...(opGd ? urlaubOpMerkenNr(bisher, opId) : urlaubOpMerken(bisher, opId)), ...(urlaubSaisieFestAn() ? anspruchStempel(bisher.anspruch, anspruchStandard ? "" : feld("anspruch", bisher.anspruch)) : {}),   // fix congés ③ (EIN) : la date de la saisie du droit
     };
@@ -2234,7 +2234,7 @@ const kv = {
       genommen: (+konto.genommen || 0) + eigene,
       ...(Object.keys(fremdeJahre).length ? { genommenJahre: fremdeJahre } : {}),
       gebuchteAntraege: gebucht,
-      ...herkunftFelder(akteur), ...einheitBeiErsterBuchung(konto, ma, tage > 0), ...uebertragDazu(konto, { ...konto, jahr: jahrKonto, genommenJahre: fremdeJahre, gebuchteAntraege: gebucht }, ma),   /* T44 P1 P54 (d2) · M5 5bcw : le compte VIDE qui profite de l exception fige SON unite DANS LA MEME ecriture — sinon sa 2e demande se relit en lun-ven, et deux unites se retrouvent sur un compte. Remplacement sur place : ce fichier est cite par numero de ligne (4122) */
+      ...herkunftFelder(akteur), ...einheitBeiErsterBuchung(konto, ma, tage > 0),   /* T44 P1 P54 (d2) · M5 5bcw : le compte VIDE qui profite de l exception fige SON unite DANS LA MEME ecriture — sinon sa 2e demande se relit en lun-ven, et deux unites se retrouvent sur un compte. Remplacement sur place : ce fichier est cite par numero de ligne (4122) */
     };
     await sSet(VERWALTUNG_KEY, { ...S, urlaubKonto: { ...(S.urlaubKonto || {}), [maId]: neu } });
     // 02.09.2026, agents (R04) — « le décompte et le storno déplacent
@@ -2244,7 +2244,7 @@ const kv = {
       ref: { mitarbeiterId: maId, antragId: antragId || null, von, bis },
       vorher: String(+konto.genommen || 0), nachher: String(neu.genommen),
       details: { mitarbeiterId: maId, antragId: antragId || null, von, bis,
-        tage, jahr: jahrKonto, jeJahr, ...uebertragSpur(konto, neu) } });
+        tage, jahr: jahrKonto, jeJahr } });
     try { queryClient.invalidateQueries({ queryKey: ["verwaltung"] }); } catch { /* hors React */ }
     return { tage, konto: neu, schonGedeckt: tage === 0, kontoNeu: !((S.urlaubKonto || {})[maId]) };   // BA06-B5 (12.11) : le compte vient d'être CRÉÉ (sans Anspruch) — l'écran le dit au lieu de « vom Konto abgezogen »
   },
@@ -2820,7 +2820,7 @@ const kv = {
       ...konto,
       genommen: Math.max(0, (+konto.genommen || 0) - Math.max(0, plan.zurueck - fremdZurueck)),
       ...(Object.keys(fremdeJahre).length ? { genommenJahre: fremdeJahre } : {}),
-      gebuchteAntraege: gebucht, ...uebertragDazu(konto, { ...konto, jahr: jahrKonto, genommenJahre: fremdeJahre, gebuchteAntraege: gebucht }, ma),
+      gebuchteAntraege: gebucht,
       ...herkunftFelder(akteur),
     };
     // 02.09.2026, agents (R04) — « orphelin : la demande de libération à
@@ -2865,7 +2865,7 @@ const kv = {
       vorher: String(+konto.genommen || 0), nachher: String(neu.genommen),
       grund: clean(grund),
       details: { mitarbeiterId: maId, antragId: antragId || null, tage: plan.zurueck,
-        jahr: jahrKonto, jeJahr: jeJahrZurueck, ...uebertragSpur(konto, neu),
+        jahr: jahrKonto, jeJahr: jeJahrZurueck,
         freigabe: f && f.status === "offen" ? "hinfaellig" : null } });
     try { queryClient.invalidateQueries({ queryKey: ["verwaltung"] }); } catch { /* hors React */ }
     return { tage: plan.zurueck, konto: neu };

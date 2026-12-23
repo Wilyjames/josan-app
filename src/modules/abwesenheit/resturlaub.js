@@ -27,7 +27,7 @@ export function resturlaubJeName({ mitarbeiter = [], urlaubKonto = {}, antraege 
     if (!m || !m.name) continue;
     const k = (urlaubKonto || {})[m.id] || {};
     const belegt = belegteTageAusFakten({ ma: m, antraege, buero, schulungen, feiertage: feiertageFuerKonto(sd, k) });
-    out.set(m.name, urlaubRestAnzeige(k, now, urlaubRegelAn() ? urlaubAnspruchStandardFest(m, k.jahr) : urlaubsAnspruchStandard(m, k.jahr), belegt, m));   /* P1 P54 (d1) : l'ANNÉE DU COMPTE, pour que le droit se lise à SA date (point 1 ; sans effet sous AUS). CORRECTION M5 (1gag) : ÉTEINT, la ligne d'hier mot pour mot — le défaut du contrat ; ALLUMÉ, la porte `…Fest` des huit autres lecteurs */
+    out.set(m.name, urlaubRestAnzeige(k, now, urlaubRegelAn() ? urlaubAnspruchStandardFest(m, k.jahr) : urlaubsAnspruchStandard(m, k.jahr), belegt));   /* P1 P54 (d1) : l'ANNÉE DU COMPTE, pour que le droit se lise à SA date (point 1 ; sans effet sous AUS). CORRECTION M5 (1gag) : ÉTEINT, la ligne d'hier mot pour mot — le défaut du contrat ; ALLUMÉ, la porte `…Fest` des huit autres lecteurs */
   }
   return out;
 }

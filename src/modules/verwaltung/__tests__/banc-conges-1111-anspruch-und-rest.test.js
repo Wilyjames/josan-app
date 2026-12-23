@@ -226,12 +226,12 @@ for (const MODUS of ["AUS", "EIN"]) {
       });
       it("app MA (Stunden.jsx) et ancien écran (App.jsx) : même composition", () => {
         const ST = lis("../../maDesign2/stunden/Stunden.jsx");
-        expect(ST).toContain("const anz = urlaubAnspruchAnzeige(konto, stdJ);");
-        expect(ST).toContain("const restA = urlaubRestAnzeige(konto, now, stdJ, belegtU);");
+        expect(ST).toContain("const anz = urlaubAnspruchAnzeige(konto, std);");
+        expect(ST).toContain("const restA = urlaubRestAnzeige(konto, now, std, belegtU);");
         expect(lis("../../maDesign2/mq.js")).toMatch(/stunden: true/);
         const APP = lis("../../../legacy/App.jsx");
-        expect(APP).toContain("const anz=urlaubAnspruchAnzeige(konto,stdJ);");
-        expect(APP).toContain("const restA=urlaubRestAnzeige(konto,now,stdJ,belegtU);");
+        expect(APP).toContain("const anz=urlaubAnspruchAnzeige(konto,std);");
+        expect(APP).toContain("const restA=urlaubRestAnzeige(konto,now,std,belegtU);");
       });
     });
 

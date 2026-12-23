@@ -15,7 +15,7 @@
 //  bezahlt sie aber als Urlaub. Ob das so bleibt, entscheidet der Inhaber —
 //  bis dahin sagt ein Warnschild es dem Entscheider, mehr nicht.
 // ============================================================
-import { istUrlaubAnrechenbar, neueUrlaubstage, jahreVonTagen, urlaubRestAnzeige, urlaubKontoAnzeige } from "../verwaltung/logic.js"; import { luAn, LU_SCHALTER } from "./luSchalter.js";
+import { istUrlaubAnrechenbar, neueUrlaubstage, jahreVonTagen, urlaubRestAnzeige } from "../verwaltung/logic.js";
 import { urlaubUnbezahlt } from "./regeln.js";
 import { schalterAn } from "../../lib/schalterKarte.js";   // T44 P103 : interrupteur du panneau, AUS par défaut
 
@@ -32,24 +32,21 @@ export function bezahltNichtVomKonto(a) {
  *  `belegtDurch` : `belegteTageAusFakten(...)` — der Rest wie im Urlaub-Schirm (n°235, effektiv),
  *  `standard` : `urlaubsAnspruchStandard(ma)`, `feiertage` : ISO-Tage im Zeitraum.
  *  Rend { art, tage, folgejahr, vorher, nachher, insMinus, unbekannt, schonGebucht }. */
-export function urlaubGenehmigungVorschau({ antrag, konto, standard = null, feiertage = [], belegtDurch = null, now = new Date(), ma = null } = {}) {
+export function urlaubGenehmigungVorschau({ antrag, konto, standard = null, feiertage = [], belegtDurch = null, now = new Date() } = {}) {
   const a = antrag || {};
   if (a.typ !== "urlaub") return null;
   if (!istUrlaubAnrechenbar(a.art))
     return { art: urlaubUnbezahlt(a) ? "unbezahlt" : "bezahltNichtVomKonto", tage: 0 };
   if (!konto) return { art: "ohneKonto", tage: null };
   const gebucht = konto.gebuchteAntraege || {};
-  const rest = urlaubRestAnzeige(konto, now, standard, belegtDurch, ma);
+  const rest = urlaubRestAnzeige(konto, now, standard, belegtDurch);
   const vorher = rest.unbekannt ? null : rest.wert;
   if (a.id && gebucht[a.id]) return { art: "schonGebucht", tage: 0, vorher, nachher: vorher, unbekannt: rest.unbekannt };
   const ferien = new Set((feiertage || []).map(tag));
   const liste = neueUrlaubstage(gebucht, a.von, a.bis || a.von).filter((t) => !ferien.has(t));
-  // C2 23.12.2026 : der gezeigte Rest gehört zum Jahr NACH dem Wechsel ; Tage des Vorjahres kürzen seinen Übertrag und zählen mit.
-  const anz = luAn(LU_SCHALTER.JAHRESWECHSEL) ? urlaubKontoAnzeige(konto, now, { standard, belegtDurch, ma }).konto : konto;
-  const jahr = +anz.jahr || (now instanceof Date ? now : new Date(now)).getFullYear();
+  const jahr = +konto.jahr || (now instanceof Date ? now : new Date(now)).getFullYear();
   const jeJahr = jahreVonTagen(liste);
-  const vorjahr = (anz.uebertragJahre || {})[String(jahr - 1)] != null ? jeJahr[String(jahr - 1)] || 0 : 0;
-  const tage = (jeJahr[String(jahr)] || 0) + vorjahr;
+  const tage = jeJahr[String(jahr)] || 0;
   const folgejahr = liste.length - tage;
   const nachher = vorher == null ? null : vorher - tage;
   return { art: "anrechenbar", tage, folgejahr, jahr, vorher, nachher,

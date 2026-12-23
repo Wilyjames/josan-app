@@ -4,10 +4,9 @@
 //  Les gardes restent entières : elles comparent le fichier SANS ces ajouts. Aucune ligne ajoutée (sauf ZwillingModulBand.jsx : son enveloppe, 7 lignes, retirée mot pour mot).
 //  Les autres lots du 22.12 posés sur les mêmes fichiers figés sont nommés ici aussi ; dans App.jsx, « Übernehmen » et le Lesejournal ont leur liste dans ohneReiterEmoji (à composer).
 // ============================================================
-/** C2-JAHRESWECHSEL (23.12.2026) : le passage 2026 → 2027 dans App.jsx, 16 lignes complétées, aucune ajoutée. */
+/** C2-JAHRESWECHSEL (23.12.2026) : le passage 2026 → 2027 dans App.jsx, 10 lignes complétées, aucune ajoutée. */
 const C2_JAHRESWECHSEL = [
   ["eekTag, nachWoche, jahrOhneAngabe, week", "eekTag, week"],
-  ["tragWirksam, ", "tragGueltig, "],
   ["iRoh]=useState(0);const setWi=useCallback((i,wochen)=>{if(wochen)verankerRef.current=wochen;setWiRoh(i);},[]);   /* 23.12 : `wochen` = la liste où `i` est compté ; l'effet qui ré-ancre ne le relit alors plus dans l'ancienne (KW 1 copiée, KW 52 affichée) */", "i]=useState(0);"],
   ["==w.tag),weeks);re", "==w.tag));re"],
   ["tag===tag),weeks);", "tag===tag));"],
@@ -17,11 +16,6 @@ const C2_JAHRESWECHSEL = [
   ["nachWoche(b.tag,a.tag", "String(montagVonWeekTag(b.tag)||b.tag).localeCompare(String(montagVonWeekTag(a.tag)||a.tag)"],
   ["berlinDatum(mon)+\" – \"+berlinDatum(new Date(mon.getFullYear(),mon.getMonth(),mon.getDate()+6,12", "mon.toLocaleDateString(activeLocale())+\" – \"+new Date(mon.getTime()+6*86400000).toLocaleDateString(activeLocale("],
   ["    +\"<div class=foot>Erstellt am \"+berlinDatum(now)+\" · Josan-Bahnbetrieb · D", "    +\"<div class=foot>Erstellt am \"+now+\" · Josan-Bahnbetrieb · D"],
-  [",std:stdJ}=urlaubMaKonto(kontoRoh,now,{standard:std,belegt:belegtU,ma", "}=urlaubMaKonto(kontoRoh,now,{standard:std,belegt:belegtU"],
-  ["(konto,stdJ);", "(konto,std);"],
-  ["Wirksam(konto,now,belegtU);const uebTx=(uebertrag>0?\"+\":\"\")+uebertrag+\" \"+tt(\"Tage\")", "Gueltig(konto,now)?(+konto.uebertrag||0):0"],
-  [",now,stdJ,bel", ",now,std,bel"],
-  ["!!uebertrag&&<div className=\"drow\"><span className=\"grow b\">{tt(\"Übertrag aus\")} {yr-1} <span className=\"fns\">({uebertrag<0?tt(\"im Voraus genommen\"):tt(\"gilt bis\")+\" 31.03.\"+yr})</span></span><span className=\"mono\" style={{color:kvFarbe(C.amber)}}>{uebTx", "uebertrag>0&&<div className=\"drow\"><span className=\"grow b\">{tt(\"Übertrag aus\")} {yr-1} <span className=\"fns\">({tt(\"gilt bis\")} 31.03.{yr})</span></span><span className=\"mono\" style={{color:kvFarbe(C.amber)}}>+{uebertrag} {tt(\"Tage\")"],
 ];
 export const PARCOURS_KOMPLEMENTE = Object.freeze({
   "src/legacy/App.jsx": Object.freeze([
