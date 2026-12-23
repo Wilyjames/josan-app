@@ -35428,9 +35428,10 @@
     "src/modules/notifications/repository.js:425",
     "src/modules/notifications/repository.js:437",
     "src/modules/notifications/repository.js:449",
-    "src/modules/notifications/repository.js:463"
+    "src/modules/notifications/repository.js:463",
+    "src/modules/notifications/repository.js:2525"
    ],
-   "note": "Porte d'écriture commune de toutes les cloches de l'app (appelée par les autres modules) : sSet state:notifv2, rpc glocke_senden, miroir Edge notify ; statusVergessen(Alle) efface le statut d'un avis remplacé.",
+   "note": "Porte d'écriture commune de toutes les cloches de l'app (appelée par les autres modules) : sSet state:notifv2, rpc glocke_senden, miroir Edge notify ; statusVergessen(Alle) efface le statut d'un avis remplacé. 23.12 (A5) : l.2525, l'envoi groupé du miroir (spiegelSammler), même porte.",
    "lot": "notifications"
   },
   {
@@ -35440,9 +35441,10 @@
     "src/modules/notifications/repository.js:858",
     "src/modules/notifications/repository.js:1043",
     "src/modules/notifications/repository.js:1619",
-    "src/modules/notifications/repository.js:2517"
+    "src/modules/notifications/repository.js:2517",
+    "src/modules/notifications/repository.js:2526"
    ],
-   "note": "Retrait d'avis : kv (bleibt), rpc glocke_zurueckziehen, retrait du push par Edge notify. Appelée par aufraeumen, relais, schichtGlockenErledigen, mitarbeiterEntfernt, raeumeAuf.",
+   "note": "Retrait d'avis : kv (bleibt), rpc glocke_zurueckziehen, retrait du push par Edge notify. Appelée par aufraeumen, relais, schichtGlockenErledigen, mitarbeiterEntfernt, raeumeAuf. 23.12 (A5) : l.2526, l'envoi groupé du miroir (spiegelSammler), même porte.",
    "lot": "notifications"
   },
   {

@@ -89,11 +89,11 @@ describe("① Nachweise gegen den künftigen Plan (règle paramétrée : dokumen
 });
 
 describe("② Unterweisungen : validité enregistrée contre la date de la Schicht", () => {
-  it("expirée avant une Schicht → rouge ; aucune → orange ; le manque d'un thème est dit « nicht gemessen »", () => {
+  it("expirée avant une Schicht → orange, à renouveler (23.12 : aucune Sperre n'y tient) ; aucune → orange ; le manque d'un thème est dit « nicht gemessen »", () => {
     const b = unterweisungBefund({ mitarbeiter: [A, B, C], heute: HEUTE,
       schulungen: [{ id: "u1", mitarbeiterId: "m1", thema: "Sicherheitsunterweisung (erfunden)", datum: "2025-12-19", ablaufAm: "2026-12-19" }, { id: "u2", mitarbeiterId: "m2", thema: "Sicherheitsunterweisung (erfunden)", datum: "2026-06-01", ablaufAm: "2027-06-01" }],
       schichten: [s(A, "2026-12-15"), s(A, "2026-12-21"), s(B, "2026-12-16"), s(C, "2026-12-17")] });
-    expect(b.zeilen[0]).toMatchObject({ wer: "Anna Beispiel", ton: "rot", grund: "gilt nur bis 19.12. — Schicht Mo 21.12." });
+    expect(b.zeilen[0]).toMatchObject({ wer: "Anna Beispiel", ton: "orange", grund: "gilt nur bis 19.12. — Schicht Mo 21.12." });
     expect(b.zeilen[1]).toMatchObject({ wer: "Clara Probe", ton: "orange" });
     expect(b.zahlen.map((z) => z.n)).toEqual([1, 1, 1]);
     expect(b.sub).toMatch(/nicht gemessen/);
