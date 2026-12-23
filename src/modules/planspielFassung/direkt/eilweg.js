@@ -73,7 +73,8 @@ export function mitEilweg({ teile, kontext, kontextEil = kontext, fertig, melde 
   const d = dauer({ teile, kontext, melde, ruheMs, ...mehr, atmen: warten, fertig: (s) => {
     // parti avant le dernier changement : ce changement est reposé sur lui avant d'être montré
     kette = kette.then(async () => {
-      if (aus) return; const k = s && s.K
+      if (aus) return; if (s && s.erst) return zeigen(s)   // la première moitié d'une ouverture : son contexte se remplit encore, jamais une base
+      const k = s && s.K
       if (k && !s.gescheitert && letzter && k.jetzt < letzter.K.jetzt) { const r = await lauf(k, null); if (r) { letzter = r; voll = k; return zeigen({ ...s, K: r.K, eil: true, ...(r.offen ? { offen: r.offen } : {}) }) } }
       if (k && !s.gescheitert) { voll = k; gesagt = new Set() } return zeigen(s)
     }); return kette } })

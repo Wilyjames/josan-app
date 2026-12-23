@@ -47,6 +47,12 @@ describe('planspielFassung · direkt · zwei Wellen', () => {
   it('zwei Änderungen hintereinander: nie zurück auf den alten Wert', async () => {
     const { welt, d, aus } = stadt({ bauMs: 250 }); await d.start(); welt.ja = 2; d.geaendert([CONF]); await bis(() => aus.length >= 2); await warte(60); welt.ja = 3; d.geaendert([CONF]); await bis(() => aus.length >= 3 && aus.at(-1).K.D2.m === 3, 8000); const l = aus.slice(1).map((s) => s.K.D1.ja); expect(l).toEqual([...l].sort()); expect(l.at(-1)).toBe(3); d.halt()
   })
+  it('die erste Hälfte einer Öffnung (erst) wird gezeigt, aber nie zur Grundlage einer Welle', async () => {
+    const aus = [], lief = [], gemeldet = []; let fertig; const K = { jetzt: 1, werte: new Map() }
+    const d = mitEilweg({ teile: [], kontext: async () => K, fertig: (s) => aus.push(s), ruheMs: 0, eil: async (o) => { lief.push(o.basis); return null }, istEilig: () => true }, (o) => { fertig = o.fertig; return { start: async () => {}, geaendert: (n) => gemeldet.push([...n]), halt() {}, stand: () => ({}) } })
+    await fertig({ K, erst: true }); d.geaendert([CONF]); expect(aus).toHaveLength(1); expect(lief).toEqual([]); expect(gemeldet).toEqual([[CONF]])
+    await fertig({ K }); d.geaendert([CONF]); await bis(() => lief.length === 1); expect(lief[0]).toBe(K); d.halt()
+  })
   it('die Namen gibt es wirklich, und was die erste Welle offen lässt und die Seite zeigt, hat ein Wort', async () => {
     const { teile } = await alleTeile(), namen = new Set(teile.map((t) => t.name)); for (const n of WELLE_TEILE) expect(namen.has(n), n).toBe(true)
     const zeigt = new Set(['kern', 'rest', 'ged', 'bew'].flatMap((n) => { const t = teile.find((x) => x.name === n); return [...t.braucht, ...(t.gern || [])] })), still = new Set(['APPSTAND', 'AS', 'IQ', 'CONF2', 'WA', 'WIRT', 'KOMMTBAU', 'SZENBAU', 'D1', 'KENN'])   // WIRT, KOMMTBAU, SZENBAU: gehören zu „Motoren“ und „Kosten“ ; der Rest ist in der ersten Welle neu
