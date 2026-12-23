@@ -4,7 +4,7 @@
 //  l'app a déjà lues — une personne malade comptait comme réserve, une personne libre et qualifiée n'y était pas.
 //  AN : les mêmes sources et les mêmes juges sans paie que le Wochenplan V2 (anschluss/echt.js). Une source absente reste
 //  « nicht gelesen ». Le titre décide : sans titre valable (registre, ou pièce contrôlée du dossier) et sans avoir tenu la fonction
-//  au plan, on n'est pas une réserve ; périmé non plus. Les autres règles des Mitarbeiter-Dokumente ne sont pas jugés ici (l'écran le dit). PUR : rien n'est lu ni écrit.
+//  au plan, on n'est pas une réserve ; périmé : seulement si une Sperre activée ferme (23.12.). Les autres règles des Mitarbeiter-Dokumente ne sont pas jugés ici (l'écran le dit). PUR : rien n'est lu ni écrit.
 // ============================================================
 import { schalterAn } from "../../../../lib/schalterKarte.js";
 import { RICHTER_OHNE_LOHN, pruefungDeckt, serverSperreAn } from "../../anschluss/juges/richter.js";
@@ -19,6 +19,8 @@ export function echteQuellen(stand, an = kriseReserveAn) {
   const docs = L(stand.maDokumente), typen = L(stand.dokumentTypen);
   const richter = { ...RICHTER_OHNE_LOHN, qualifikationFuer: (q, name, code, datum, maId) => {
     const u = RICHTER_OHNE_LOHN.qualifikationFuer(q, name, code, datum, maId);
+    // 23.12. (ohne Sperre kein Blockieren) : un titre échu n'écarte que si une Sperre activée ferme la personne ce jour-là pour cette fonction
+    if (u === "abgelaufen") { const p = docs && typen ? RICHTER_OHNE_LOHN.maPlanbar(docs.filter((d) => d && String(d.mitarbeiterId || d.maId || "") === String(maId)), typen, [code], datum, stand.sd || null, { maId }) : null; return p && !p.planbar ? u : "ja"; }
     return (u === "fehlt" || u === "abgelaufen") && docs && typen && maId && pruefungDeckt(docs.filter((d) => d && String(d.mitarbeiterId || d.maId || "") === String(maId)), typen, code, iso(datum)) ? "ja" : u;
   } };
   return { antraege: L(stand.antraege), qualis: L(stand.qualis), schulungen: L(stand.schulungen), richter, serverSperreAn: serverSperreAn() };
