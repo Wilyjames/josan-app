@@ -35,7 +35,7 @@ import { kastenEigentumNormalisieren } from "../../modules/einsatzsteuerung/zusa
 import { sollNormalisieren } from "../../lib/sollBesetzung.js";
 // W2 (29.09.2026, clause 241 ②) — la fusion à trois voies, PURE et à part :
 // ce fichier-ci tient la porte, `planMerge.js` tient la règle.
-import { planZusammenfuehren, konfliktAnwenden, gleichwertig } from "../../lib/planMerge.js";
+import { arbzgServerText } from "../../lib/arbzgWorte.js"; import { planZusammenfuehren, konfliktAnwenden, gleichwertig } from "../../lib/planMerge.js";
 // F1 / update 15 (28.09.2026) : le second chemin d'enregistrement de la
 // semaine. Il porte les mêmes champs que `packWeek`, sous la MÊME règle —
 // une semaine passée par le backend tables ne doit pas perdre en silence ce
@@ -475,7 +475,7 @@ export function rowsToWeek(tag, schichtRows) {
 //      les empreintes lues, à renvoyer à la prochaine écriture.
 //  Concept : docs/KONZEPT-TABELLEN-MIGRATION-2026-10-10.md §3.
 // ============================================================
-const wurf = (error, wo, status) => { if (error) { const e = new Error(`${wo}: ${error.message || error}`); if (istServerPanne({ status })) e.status = Number(status); throw e; } };   // A1 23.12 : une PANNE du serveur (5xx) garde son statut, la saisie attend (planFunkloch.js) ; un refus : comme avant
+const wurf = (error, wo, status) => { if (error) { const az = arbzgServerText(error.message), e = new Error(az || `${wo}: ${error.message || error}`); if (az) e.code = "regel_arbzg"; if (istServerPanne({ status })) e.status = Number(status); throw e; } };   // A1 23.12 : une PANNE du serveur (5xx) garde son statut, la saisie attend (planFunkloch.js) ; un refus : comme avant
 
 /** Ce que CETTE page a lu au serveur, par tag : les empreintes de la
  *  structure et de chaque Kasten. C'est la condition de l'écriture suivante :
@@ -706,7 +706,7 @@ async function planRechtFehler(tag, week, basis = undefined) {   // R34 · R1′
   if (!drole) return null;
   const rechte = schreibRechteAktuell();
   if (darfSchreiben("plan", drole, rechte)) return null;
-  if (tag && week && (darfSchreiben("ln", drole, rechte) || darfSchreiben("material", drole, rechte))) {
+  if (tag && (week || basis === "vorab") && (darfSchreiben("ln", drole, rechte) || darfSchreiben("material", drole, rechte))) {
     if (basis === "vorab") return null; const alt = basis === "server" ? await _planungRepositoryRoh.readWeek(tag, { basis: false }) : basis !== undefined ? basis : await kv.readWeek(tag);
     if (alt) {
       // Wortlaut 410 ① : la date d'une Schicht n'est pas une colonne écrite.
