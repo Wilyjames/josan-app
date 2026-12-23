@@ -11,7 +11,7 @@ import { tt } from "../../../i18n.js";
 import { ZpKarte, ZpKopf, ZpListe, ZpZeile, ZpAktion, ZpLeer, ZpFehler, ZpMeldung } from "../premium/Teile.jsx";
 import { gesteVon, gesteGrenzeText } from "../../../lib/vernetzung/gesten.js";
 import { AUFTRAG_PORTEN, faelligeAusfuehren, jaSagen, neinSagen, rueckgaengigMachen } from "../../../lib/vernetzung/ausfuehren.js";
-import { AUFTRAG_STATUS_TEXT, uhrzeitBerlin } from "./auftragText.js";
+import { AUFTRAG_STATUS_TEXT, uhrzeitBerlin } from "./auftragText.js"; import { klartextAn, klartextLaden, klartext } from "./auftragKlartext.js";
 import { wirkungLaden, vernetzungLauf, vernetzungLaufAm } from "../../../lib/vernetzung/lauf.js";
 import { TAKT_MS } from "../../../lib/vernetzung/laufTakt1221.js";
 
@@ -20,7 +20,8 @@ const OFFEN = ["vorschlag", "wartet_ja", "einspruch_frist", "faellig", "ausgefue
 /** `porten` : bancs ; sinon le vrai serveur. */
 export default function ZwillingAuftraege({ porten = AUFTRAG_PORTEN }) {
   const [liste, setListe] = useState(null);
-  const [meldung, setMeldung] = useState(null);
+  const [meldung, setMeldung] = useState(null); const [karten, setKarten] = useState(null);
+  useEffect(() => { let weg = false; if (klartextAn() && Array.isArray(liste) && liste.length) klartextLaden(liste).then((k) => { if (!weg) setKarten(k); }); return () => { weg = true; }; }, [liste]);
   const [laeuft, setLaeuft] = useState(false);
   const lesen = async () => { const l = await porten.lesen({ p_status: OFFEN }); setListe(Array.isArray(l) ? l : { fehler: true }); };
   useEffect(() => {
@@ -49,7 +50,7 @@ export default function ZwillingAuftraege({ porten = AUFTRAG_PORTEN }) {
         <ZpListe>
           {liste.map((a) => {
             const g = gesteVon(a.geste);
-            const werte = Object.entries(a.entwurf || {}).map(([k, v]) => `${k}: ${v}`).join(" · ");
+            const werte = klartextAn() ? klartext(a.entwurf, karten) : Object.entries(a.entwurf || {}).map(([k, v]) => `${k}: ${v}`).join(" · ");
             const meta = [tt(AUFTRAG_STATUS_TEXT[a.status] || a.status), a.status === "einspruch_frist" && a.einspruch_bis ? `${tt("Einspruch bis")} ${uhrzeitBerlin(a.einspruch_bis)}` : "", werte, g ? tt(gesteGrenzeText(g)) : tt("Geste unbekannt")].filter(Boolean).join(" — ");
             return (
               <ZpZeile key={a.id} titel={g ? tt(g.text) : a.geste} meta={meta} data-auftrag={a.id} data-status={a.status}
