@@ -74,7 +74,7 @@ describe("① les fonctions : le tableau du §1, ligne par ligne", () => {
     expect(buep.luecken).toEqual(["2026-10-13", "2026-10-14"]);
     const mardi = buep.naechte.find((n) => n.iso === "2026-10-13");
     expect(mardi.ausgeschlossen).toContainEqual(expect.objectContaining({ name: "Frieda Muster", grund: AUSNAHME.ANDERWEITIG_EINGEPLANT }));
-    expect(mardi.ausgeschlossen).toContainEqual({ name: "Gustav Beispiel", grund: AUSNAHME.SCHEIN_ABGELAUFEN });
+    expect(mardi.ausgeschlossen).toContainEqual({ name: "Gustav Beispiel", grund: AUSNAHME.NACHWEIS });
   });
 });
 

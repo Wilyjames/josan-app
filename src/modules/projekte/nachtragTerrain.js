@@ -17,7 +17,7 @@
 // ============================================================
 import { schalterAn } from "../../data/backendFlag.js";
 import { darfSchreiben, schreibRechteAktuell } from "../../lib/roles.js";
-import { clean } from "../../lib/format.js";
+import { clean, zahlAusDe } from "../../lib/format.js";
 import { gehoertZuProjekt } from "./logic.js";
 
 export const NACHTRAG_TERRAIN_SCHALTER = "projekte:nachtrag_terrain_1208";
@@ -43,7 +43,7 @@ export function darfNachweisTerrain(drole, overrides = schreibRechteAktuell()) {
 
 const zahl = (v) => {
   if (v === "" || v == null) return NaN;
-  return Number(String(v).replace(",", "."));
+  return zahlAusDe(v) ?? NaN;   // P1 23.12 : « 1.250 » entrait comme 1,25
 };
 
 /** Le refus d'une déclaration, ou null. */
@@ -105,7 +105,7 @@ export function nachtragAusMehrleistung(m, projektId) {
     betreff: `Mehrleistung: ${m.beschreibung}`, menge: +m.menge || 0, einheit: m.einheit || "", betrag: 0,
     begruendung: `Gemeldet vom Einsatz${m.tag ? " am " + m.tag : ""}${m.baustelle ? " · " + m.baustelle : ""}${m.gemeldetVon ? " · " + m.gemeldetVon : ""}`,
     dateien: (m.fotoIds || []).map((id, i) => ({ dateiId: id, name: `Mehrleistung-Foto-${i + 1}.jpg`, typ: "image/jpeg" })),
-    clientRequestId: "ml:" + m.id,
+    clientRequestId: "ml:" + m.id + (m.wiederOffen ? ":" + m.wiederOffen : ""),   // P3 (23.12) : rouverte après un storno → un Nachtrag NEUF, pas le storniert
   };
 }
 
@@ -120,7 +120,7 @@ export function mehrleistungGlocke(m) {
 export function bestaetigtGlocke(n) {
   return { an: "dispo:projektmanager", typ: "mehrleistung_bestaetigt", prioritaet: "info",
     id: "ml-best:" + n.id, titel: `Mehrleistung bestätigt: Nachtrag ${n.nr || n.id}`,
-    text: clean(n.betreff), ziel: { view: "projekte" } };
+    text: clean(n.betreff), ziel: { view: "projekte", ...(n.projektId ? { projektId: n.projektId } : {}) } };
 }
 
 const schluessel = (x) => (x && typeof x === "object" ? String(x.dateiId || x.name || "") : String(x == null ? "" : x).trim());

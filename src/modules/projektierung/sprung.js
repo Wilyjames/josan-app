@@ -24,6 +24,7 @@
 //  Banc : src/modules/projektierung/__tests__/sprung.test.js
 // ============================================================
 
+import { freigabeTitel } from "../planspielFassung/freigabe/schalter.js";
 import { MENUE_EINTRAG, PROJEKTIERUNG_ANSICHT, projektierungModulAn } from "./schalter.js";
 
 /** La vue du module dans la coque (`PROJEKTIERUNG_ANSICHT` de schalter.js). */
@@ -154,7 +155,7 @@ export function sprungAusMeldung(n, sicher, erlaubt, { zeit = Date.now() } = {})
  * sinon "" — exactement la valeur d'avant.
  */
 export function projektierungTitel(view) {
-  return view === SPRUNG_ANSICHT && projektierungModulAn() ? MENUE_EINTRAG : "";
+  return view === SPRUNG_ANSICHT && projektierungModulAn() ? MENUE_EINTRAG : freigabeTitel(view);   // RECHTE-1223 : die Hülle fragt hier den Titel einer Ansicht, die nicht im festen Menü steht
 }
 
 /** Banc : remet la mémoire à zéro. */

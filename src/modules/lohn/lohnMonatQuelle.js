@@ -27,11 +27,11 @@
 //  passent par ici — le banc `aud-d16-lohn-monat-eine-quelle.test.js` le lit.
 // ============================================================
 import { useMemo } from "react";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery } from "@tanstack/react-query"; import { merkPlaetze } from "../../lib/merkPlaetze1223.js"; const statusMapGeteilt = merkPlaetze(2);   // 23.12 : la carte des confirmations, une fois pour tous les écrans
 import { allEinsaetze } from "../../lib/woche.js"; import { einsatzWeltStand } from "../../lib/einsatzWelt.js"; import { istEntwurf } from "../../lib/wocheEntwurf.js"; const LOHN_E_CACHE = new WeakMap(); function allEinsaetzeLohn(data) { const weeks = data && data.weeks; if (!data || typeof data !== "object" || !Array.isArray(weeks) || weeks.some((w) => !w || typeof w !== "object" || istEntwurf(w))) return allEinsaetze(data); const stand = einsatzWeltStand(); const bn = (w) => (Array.isArray(w.blocks) ? w.blocks.length : -1); const c = LOHN_E_CACHE.get(data); if (c && c.stand === stand && c.weeks === weeks && c.w.length === weeks.length && weeks.every((w, i) => c.w[i] === w && c.b[i] === w.blocks && c.n[i] === bn(w))) return c.liste; const liste = allEinsaetze(data); LOHN_E_CACHE.set(data, { stand, weeks, w: weeks.slice(), b: weeks.map((w) => w.blocks), n: weeks.map(bn), liste }); return liste; }   // PR-lohn-l-01 (12.11, verdict A (b) …hd2y) : le chemin Lohn ne redéplie plus le plan à chaque appel (8 par ouverture). Cache par `data` : resservi seulement si les MÊMES semaines (objets), leurs `blocks`, leur nombre et les réglages (einsatzWeltStand) n'ont pas bougé ; une semaine en brouillon → pas de cache. Paie identique : banc profils-1111/lohn-l-01-paie-gleich-mit-cache.test.js.
 import { dayDate, heuteIso } from "../../lib/dates.js";
 import { doppelzeilenVon } from "./doppelzeile.js"; import { istGiltAn, statusMapMitIst, abrechnungGiltAn, statusMapMitAbrechnung } from "./istGilt.js";
-import { baustellenPersonal } from "../../lib/einsatzbereich.js";
+import { monatsPersonal, bisAustritt } from "./ausgetretenePersonal.js";
 import { istKeinName } from "../../lib/dispo/wocheErsetzenPlan.js";
 import { sGet } from "../../lib/storage.js";
 import { kategorienAusDaten } from "./nachweis.js"; import { lohnFicheSchluessel } from "./lohnGruppeMaId.js";
@@ -72,8 +72,8 @@ export function kategorienJeMaBauer({ antraege = null, verwaltung = null, sd, ei
     const map = new Map();
     const schulungen = (verwaltung && verwaltung.schulungen) || [];
     const feiertage = (sd && sd.zuschlaege && sd.zuschlaege.feiertage) || [];
-    for (const ma of baustellenPersonal((sd && sd.mitarbeiter) || [])) {   // EXT-15 : Büro-Personal → Lohn › Büro
-      const kats = kategorienAusDaten({ monat, ma, antraege: antraege || [], schulungen, feiertage, einsaetze, sd, ist, befund });
+    for (const ma of monatsPersonal(sd, monat, einsaetze)) {   // EXT-15 : Büro-Personal → Lohn › Büro
+      const kats = bisAustritt(ma, kategorienAusDaten({ monat, ma, antraege: antraege || [], schulungen, feiertage, einsaetze, sd, ist, befund }));
       if (kats.length) map.set(lohnFicheSchluessel(sd, ma), kats);   // lohn:gruppe_maid_1122 (T3) : AUS = namensSchluessel(ma.name) ; AN, « #id » pour un homonyme
     }
     jeMonat.set(monat, map);
@@ -163,7 +163,7 @@ export function useLohnStatusMap(data, kfg) {
   }); const istGiltQ = useQuery({ queryKey: LOHN_IST_GILT_QK, queryFn: () => sGet("state:ist", {}), enabled: !!(kfg && kfg.nurBestaetigt) && istGiltAn() }); const abrGiltQ = useQuery({ queryKey: LOHN_ABR_GILT_QK, queryFn: () => sGet("state:zeitbefunde", {}), enabled: !!(kfg && kfg.nurBestaetigt) && abrechnungGiltAn() });   // 17.11 : unter lohn:ist_gilt_bestaetigt_1117 / lohn:abrechnung_gilt_bestaetigt_1117 ; AUS = keine Lesung
   const statusMap = useMemo(
     () => (kfg && kfg.nurBestaetigt
-      ? statusMapMitAbrechnung(statusMapMitIst(statusMapAlle(data, (confQ.data || {}).conf || {}, (confQ.data || {}).conf2 || {}), istGiltQ.data), abrGiltQ.data, data)
+      ? statusMapGeteilt([data, confQ.data, istGiltQ.data, abrGiltQ.data], () => statusMapMitAbrechnung(statusMapMitIst(statusMapAlle(data, (confQ.data || {}).conf || {}, (confQ.data || {}).conf2 || {}), istGiltQ.data), abrGiltQ.data, data))
       : null),
     [kfg, confQ.data, data, istGiltQ.data, abrGiltQ.data]);
   return { statusMap, confQ };

@@ -93,7 +93,7 @@ describe("A1 · Mein › Tag : Urlaub, Krank, Schulung (+ Feiertag) replient la 
     expect(t).toContain("Bereits Geschriebenes bleibt gespeichert.");
     expect(t).not.toContain("tb-funktion");
     expect(t).not.toContain("Erledigt — was genau?");
-    expect(t).not.toContain("Für diesen Tag sind keine Aufgaben hinterlegt.");
+    expect(t).not.toContain("In deinem Tagesbericht gibt es für diesen Tag keine eigenen Aufgabenfelder.");
     expect(D.geschrieben).toEqual([]);
     // le statut reste choisissable (pour rouvrir par un statut de travail)
     expect(t).toMatch(/role="radiogroup"/);
@@ -239,11 +239,11 @@ describe("B · le week-end s'ouvre, s'écrit, reste facultatif", () => {
   });
   it("le serveur : la dernière tagesbericht_tag_schreiben n'a aucune garde de jour de semaine (isodow / dow)", () => {
     const dir = path.join(process.cwd(), "supabase/migrations");
-    // n°66 (C3 NP-1220) : une migration dont le NOM est de la paie n'est jamais lue (exclue par le nom AVANT la lecture, comptée : 79).
+    // n°66 (C3 NP-1220) : une migration dont le NOM est de la paie n'est jamais lue (exclue par le nom AVANT la lecture, comptée : 80 depuis 20261223460000_lohn_feiertag_namen_1223, qui ne touche pas tagesbericht_tag_schreiben).
     // Limite déclarée : « la dernière » s'entend hors migrations de paie.
     const alleSql = fs.readdirSync(dir).filter((f) => f.endsWith(".sql"));
     const ohneLohn = alleSql.filter((f) => !/lohn/i.test(f));
-    expect(alleSql.length - ohneLohn.length, "migrations de paie exclues par le nom (limite déclarée, n°66)").toBe(79);
+    expect(alleSql.length - ohneLohn.length, "migrations de paie exclues par le nom (limite déclarée, n°66)").toBe(80);
     const mit = ohneLohn.sort()
       .filter((f) => /create or replace function public\.tagesbericht_tag_schreiben\(/.test(fs.readFileSync(path.join(dir, f), "utf8")));
     const letzte = fs.readFileSync(path.join(dir, mit.at(-1)), "utf8");

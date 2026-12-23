@@ -8,7 +8,7 @@
 //  Les rappels d'écran partent en notifications à id DÉTERMINISTE :
 //  ils se remplacent, ne s'empilent jamais (règle 19).
 // ============================================================
-import { useEffect, useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { useEffect, useMemo, useState } from "react"; import { useAutomatikDarf } from "../../../lib/automatikTor.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { tt } from "../../../i18n.js"; import { SucheAufgabenTafel } from "./UnterkunftSucheAufgaben.jsx";
 // 04.09.2026 (formatage) — `prozent` existait et cet écran ne l'appelait pas :
 // il écrivait « 7.14 % genutzt », un point là où toute la maison met une
@@ -404,7 +404,7 @@ export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = 
   //  doit pouvoir s'ordonner APRÈS l'émission, ce qu'un `sende` en
   //  fire-and-forget ne permet pas.
   // ============================================================
-  useEffect(() => {
+  const automatik = useAutomatikDarf(); useEffect(() => { if (!automatik) return;   // 23.12 · C4-ABNAHME-3 : réglages pas lus = rien ne part seul
     // n°266 — NE JAMAIS BALAYER SUR UNE SOURCE VIDE : une liste pas encore
     // chargée ressemble trait pour trait à « plus rien à signaler », et le
     // balayage effacerait alors des avis parfaitement vivants. `geladen` dit
@@ -532,7 +532,7 @@ export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = 
     // n°318 — `zuordnungen` entre dans les dépendances : le soll de capacité
     // les lit. Sans elles, une Zuordnung close ne réveillait le balayage que
     // par le rebond d'un autre champ.
-  }, [faelligkeiten, vertragsAlarm, unterkuenfte, zuordnungen, tag, geladen]);
+  }, [faelligkeiten, vertragsAlarm, unterkuenfte, zuordnungen, tag, automatik, geladen]);
 
   return (
     <>
@@ -785,7 +785,7 @@ export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = 
             {nachfassFaellig > 0 &&
               <span className="wchip amber">{nachfassFaellig} {tt("fällig")}</span>}</div>
           <div className="sec-b">
-            <div className="hint">{tt("Alle")} {NACHFASS_STUNDEN} {tt("Stunden wird eine belegte Stelle nachgefragt: „noch aktuell?“ — eine Frage, keine Kündigung. Freie Betten fragen nichts.")}</div>
+            <div className="hint">{tt("Alle")} {NACHFASS_STUNDEN % 24 ? NACHFASS_STUNDEN : NACHFASS_STUNDEN / 24} {tt(NACHFASS_STUNDEN % 24 ? "Stunden wird eine belegte Stelle nachgefragt: „noch aktuell?“ — eine Frage, keine Kündigung. Freie Betten fragen nichts." : "Tage wird eine belegte Stelle nachgefragt: „noch aktuell?“ — eine Frage, keine Kündigung. Freie Betten fragen nichts.")}</div>
             {nachfass.map(({ u, lage }) => (
               <div key={"nf" + u.id}>
                 {lage.scharf.map((z) => (
@@ -796,12 +796,12 @@ export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = 
                   // garde toute sa force sans les compter avec les huit autres.
                   <div key={"nf" + u.id + z.belegungId} className="drow nachfass">
                     <span className="w150"><span className={"wchip " + (z.faellig ? "amber" : "blue")}>
-                      {z.faellig ? tt("fällig") : tt("scharf")}</span></span>
+                      {z.faellig ? tt("fällig") : tt("aktuell")}</span></span>
                     <span className="grow"><b>{u.name}</b>{" "}
                       <span className="fns">{z.bett || tt("ohne Bett")} · {z.wer} · {datumDe(z.von)} → {z.bis ? datumDe(z.bis) : tt("offen")}</span></span>
                     <span className="mono b">{z.faellig
                       ? `${tt("seit")} ${datumDe(z.faelligAm)}`
-                      : `${tt("in")} ${z.tageBisFaellig} ${tt("Tagen")}`}</span>
+                      : `${tt("in")} ${z.tageBisFaellig} ${tt(z.tageBisFaellig === 1 ? "Tag" : "Tagen")}`}</span>
                     <button className="btn-ghost" data-anker="unterkunft.uebersicht.nachfassen.geste"
                       disabled={nachfassLaeuft === z.belegungId}
                       onClick={() => nachfassen(u.id, z)}>
@@ -809,7 +809,7 @@ export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = 
                   </div>))}
                 {lage.stumm.length > 0 &&
                   <div className="drow nachfass">
-                    <span className="w150"><span className="wchip slate">{tt("stumm")}</span></span>
+                    <span className="w150"><span className="wchip slate">{tt("frei")}</span></span>
                     <span className="grow"><b>{u.name}</b>{" "}
                       <span className="fns">{lage.stumm.join(" · ")} — {tt("frei, keine Nachfrage")}</span></span>
                     <span className="mono b">{lage.stumm.length}</span>

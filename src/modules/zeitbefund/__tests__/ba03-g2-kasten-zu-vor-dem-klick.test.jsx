@@ -20,7 +20,7 @@ describe("geste 2 · mois clos : les gestes de Kasten disent leur refus avant le
     for (const anker of ["ze-alle-anwesend", "ze-nach-plan", "ze-kasten-durchgefuehrt"]) {
       const i = src.indexOf(`data-anker="${anker}"`);
       expect(i).toBeGreaterThan(0);
-      expect(src.slice(i, i + 260)).toMatch(/disabled=\{!darf \|\| !k\.kasten \|\| laeuft \|\| !!kastenZu\(k\)\}/);
+      expect(src.slice(i, i + 260)).toMatch(/disabled=\{!darf \|\| !k\.kasten \|\| laeuft \|\| !!kastenZu\(k\)[ |}]/);   // A2 1223 : « || kommtNoch(k) » suit
     }
   });
   it("les lignes aussi : Präsenz, Ist, Freigeben, Durchführung et Korrektur lisent le même refus", () => {

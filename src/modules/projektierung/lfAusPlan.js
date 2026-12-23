@@ -23,7 +23,7 @@
 //      de marche se déduit de la place du Lf 1 (AVANT la zone), et
 //      `lfBetraVergleich()` compare les signaux calculés à ceux de la Betra.
 // ============================================================
-import { kmZahl } from "./regeln.js";
+import { zahlAusDe } from "../../lib/format.js"; import { kmZahl } from "./regeln.js";
 import { kmText } from "./schema.js";
 import { lfHinweisArt, lfPlanen } from "./lfSignalisierung.js";
 import { lfMaterialZeilen } from "./blattLfPlan.js";
@@ -46,7 +46,7 @@ export const LF_AUS_PLAN_ART = Object.freeze({
 });
 export const lfGewicht = (code) => LF_AUS_PLAN_ART[code] || lfHinweisArt(code);
 
-export const lfZahlOderLeer = (text) => { const t = String(text ?? "").trim().replace(",", "."); return t === "" || !Number.isFinite(Number(t)) ? undefined : Number(t); };
+export const lfZahlOderLeer = (text) => zahlAusDe(String(text ?? "").trim().replace(/^\+/, "")) ?? undefined;   // P1 23.12 : un Bremsweg « 1.000 » se lisait 1 m (aucun kilomètre ne passe ici : kmZahl)
 const kmListe = (text) => String(text || "").split(/[;\s]+/).filter(Boolean).map((km) => ({ km }));
 const gewaehlt = (wert) => (wert && wert !== "offen" ? wert : undefined);
 const wort = (x) => (x == null ? "" : String(x).trim());

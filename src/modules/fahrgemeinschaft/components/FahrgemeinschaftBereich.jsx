@@ -25,14 +25,14 @@ import { unterkunftRepository, UNTERKUNFT_QK } from "../../unterkunft/repository
 import { weekEinsaetze } from "../../../lib/woche.js";
 import { dayDate, berlinTag, heuteIso as heute } from "../../../lib/dates.js";
 import { sGet } from "../../../lib/storage.js";
-import FgVorschlaege from "./FgVorschlaege.jsx"; import { FgEcht } from "../../v2/ansicht/fahrgemeinschaft/FgEcht.jsx"; import { fgEchtLesen } from "../../v2/ansicht/fahrgemeinschaft/fgEcht.js";   // I167d R58 (concept:v2_fg_echt_1219, AUS → rien rendu)
+import FgVorschlaege from "./FgVorschlaege.jsx"; import { FgEcht } from "../../v2/ansicht/fahrgemeinschaft/FgEcht.jsx"; import { fgEchtLesen, fgEchtAn } from "../../v2/ansicht/fahrgemeinschaft/fgEcht.js";   // I167d R58 (concept:v2_fg_echt_1219, AUS → rien rendu)
 import FgNichtOptimiert from "./FgNichtOptimiert.jsx";
 import FgProbleme from "./FgProbleme.jsx";
 import FgStatistik from "./FgStatistik.jsx"; import { FG_NUR_LESEN, mitfahrerEinsetzen, teilErfolgSatz } from "../fgSchreibweg.js"; import { einmalSperre, tagDe, FG_WER_FEHLT } from "../fgTueren1111.js";   // 30.10.2026 · audit 07-B-03, B-10
 // n°124 : la boîte de la maison remplace la fenêtre système —
 // invisible en WebView native, et validée d'un geste distrait.
 import { frage } from "../../../lib/frage.js"; import ImVorschlag from "../../zwillingRegler/q3/ImVorschlag.jsx";
-import DatumFeld from "../../../components/DatumFeld.jsx"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx"; import { FAHRG_KEY } from "../repository.js"; import ImpaktVorschau from "../../zwillingRegler/etape5/ImpaktVorschau.jsx";   // T28 (12.11) : la panne n'est pas « rien »
+import DatumFeld from "../../../components/DatumFeld.jsx"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx"; import { FAHRG_KEY, FAHRG_VORSCHLAG_KEY } from "../repository.js"; import { leseFehlerFuer } from "../../../lib/leseFehler.js"; import ImpaktVorschau from "../../zwillingRegler/etape5/ImpaktVorschau.jsx";   // T28 (12.11) : la panne n'est pas « rien »
 // 04.09.2026, R7 — la matrice d'écriture (roles.js:784), lue par l'écran.
 import { darfSchreiben } from "../../../lib/roles.js"; import { baustellenPersonal, baustellenAuswahl } from "../../../lib/einsatzbereich.js";   // EXT-15 : Büro-Personal fährt nicht zur Baustelle
 
@@ -95,7 +95,7 @@ export default function FahrgemeinschaftBereich({ mitarbeiter: alleMitarbeiter =
   const qP = useQuery({ queryKey: ["fahrgemeinschaft", "probleme"], queryFn: () => fgProblemRepository.liste() });
   const qU = useQuery({ queryKey: UNTERKUNFT_QK, queryFn: () => unterkunftRepository.liste() });
   const qKs = useQuery({ queryKey: ["fahrgemeinschaft", "fuelanfragen"],
-    queryFn: async () => ((await sGet("state:fuelreq", {})) || {}).anfragen || [] });
+    queryFn: async () => ((await sGet("state:fuelreq", {})) || {}).anfragen || [] }); const qVr = useQuery({ queryKey: ["fahrgemeinschaft", "vorschlaege", "stand"], enabled: fgEchtAn(), queryFn: async () => { const w = await sGet(FAHRG_VORSCHLAG_KEY, null); return leseFehlerFuer(FAHRG_VORSCHLAG_KEY) && !w ? null : { ...(w || {}), vorschlaege: (w && w.vorschlaege) || [] }; } });   // A4 (23.12) : R58 lit ce que CET écran lit — le relais V2 n'est rempli que par une vue V2, l'écran disait donc toujours « nicht gelesen »
 
   const alle = useMemo(() => q.data || [], [q.data]);
   const papierkorb = useMemo(() => qK.data || [], [qK.data]);
@@ -220,7 +220,8 @@ export default function FahrgemeinschaftBereich({ mitarbeiter: alleMitarbeiter =
       const fahrer = v.fahrerKandidaten[0];
       if (!fahrer) { toast && toast(tt("Kein Fahrer mit Auto — Fahrzeug unten von Hand wählen."), "warn"); return; }
       const neu = await fahrgemeinschaftRepository.anlegen({ datum: v.datum,
-        baustelle: v.baustellen[0], abfahrtZeit: v.uhrzeit,
+        baustelle: v.baustellen[0], abfahrtZeit: "",   // 23.12.2026 : der Schichtbeginn ist keine Abfahrt
+       
         fahrerId: fahrer.maId, fahrerName: fahrer.name,
         fahrzeugId: fahrer.fahrzeugId, privatAuto: fahrer.art === "privat",
         plaetze: fahrer.art === "privat" ? sitzplaetze({ typ: "auto" })
@@ -285,7 +286,7 @@ export default function FahrgemeinschaftBereich({ mitarbeiter: alleMitarbeiter =
     /* 05.09.2026, ronde PREMIUM — `fg-bereich` est la POIGNEE du territoire :
        `.uk-karte` et `.uk-akt` vivent aussi chez Lohn, Projekte et Statistik.
        Aucune classe existante ne bouge, aucune sonde ne perd sa prise. */
-    <div data-anker="fahrgemeinschaft" className="kf-lt fg-bereich rf-log rf-log-fg" data-fg-zentrale="ja" data-fg-gruppe={fgGruppe}><FahrgemeinschaftZwillingPanel weeks={weeks} fahrgemeinschaften={fahrgemeinschaften} vorschlaege={vorschlaege} setSeg={setSeg} />{fgModell ? null : <><ModulKopf anker="fg" ueber={tt("Ressort")} titel="Fahrgemeinschaften" satz={fgGeladen ? [`${tagVorschlaege} ${tt(tagVorschlaege === 1 ? "Vorschlag" : "Vorschläge")}`, `${fahrten.length} ${tt(fahrten.length === 1 ? "Fahrt" : "Fahrten")}`, `${offeneProbleme} ${tt(offeneProbleme === 1 ? "offenes Problem" : "offene Probleme")}`].join(" · ") : tt("Wird geladen …")} kennzahl={fgGeladen ? { wert: tagVorschlaege, label: "Vorschläge" } : null} aktionen={[fgGeladen && tagVorschlaege > 0 && seg !== "vorschlaege" ? { text: `${tt("Vorschläge prüfen")} →`, onClick: () => setSeg("vorschlaege"), anker: "fg.kopf-vorschlaege" } : null, offeneProbleme > 0 ? { text: tt("Probleme"), art: "ghost", onClick: () => setSeg("probleme"), anker: "fg.kopf-probleme" } : { text: tt("Fahrten"), art: "ghost", onClick: () => setSeg("fahrten"), anker: "fg.kopf-fahrten" }]} /><ModulBereiche anker="fg" bereiche={FG_BEREICHE} aktiv={fgGruppe} zahlen={{ planen: tagVorschlaege, probleme: offeneProbleme }} {...((() => { try { return schalterAn("ui:bereich_pastille_ziel"); } catch { return false; } })() ? { zahlReiter: fgZahlReiter(tagVorschlaege, offeneProbleme) } : {})} onWahl={(x) => setSeg(x)} reiterLabel={FG_REITER_LABEL} /><ImVorschlag modul="fahrgemeinschaft" /></>}
+    <div data-anker="fahrgemeinschaft" className="kf-lt fg-bereich rf-log rf-log-fg" data-fg-zentrale="ja" data-fg-gruppe={fgGruppe}>{qF.data !== undefined && qV.data !== undefined && <FahrgemeinschaftZwillingPanel weeks={weeks} fahrgemeinschaften={fahrgemeinschaften} vorschlaege={vorschlaege} setSeg={setSeg} />}{fgModell ? null : <><ModulKopf anker="fg" ueber={tt("Ressort")} titel="Fahrgemeinschaften" satz={fgGeladen ? [`${tagVorschlaege} ${tt(tagVorschlaege === 1 ? "Vorschlag" : "Vorschläge")}`, `${fahrten.length} ${tt(fahrten.length === 1 ? "Fahrt" : "Fahrten")}`, `${offeneProbleme} ${tt(offeneProbleme === 1 ? "offenes Problem" : "offene Probleme")}`].join(" · ") : tt("Wird geladen …")} kennzahl={fgGeladen ? { wert: tagVorschlaege, label: "Vorschläge" } : null} aktionen={[fgGeladen && tagVorschlaege > 0 && seg !== "vorschlaege" ? { text: `${tt("Vorschläge prüfen")} →`, onClick: () => setSeg("vorschlaege"), anker: "fg.kopf-vorschlaege" } : null, offeneProbleme > 0 ? { text: tt("Probleme"), art: "ghost", onClick: () => setSeg("probleme"), anker: "fg.kopf-probleme" } : { text: tt("Fahrten"), art: "ghost", onClick: () => setSeg("fahrten"), anker: "fg.kopf-fahrten" }]} /><ModulBereiche anker="fg" bereiche={FG_BEREICHE} aktiv={fgGruppe} zahlen={{ planen: tagVorschlaege, probleme: offeneProbleme }} {...((() => { try { return schalterAn("ui:bereich_pastille_ziel"); } catch { return false; } })() ? { zahlReiter: fgZahlReiter(tagVorschlaege, offeneProbleme) } : {})} onWahl={(x) => setSeg(x)} reiterLabel={FG_REITER_LABEL} /><ImVorschlag modul="fahrgemeinschaft" /></>}
       <div className="seg2 wide no-print" data-reiter="fg">
         <button className={seg === "vorschlaege" ? "on" : ""} data-gruppe="planen" data-anker="fg.reiter-vorschlaege" onClick={() => setSeg("vorschlaege")}><LinienIcon name="ziel" size={16} />{tt("Vorschläge")}</button>
         <button className={seg === "fahrten" ? "on" : ""} data-gruppe="fahrten" data-anker="fg.reiter-fahrten" onClick={() => setSeg("fahrten")}><LinienIcon name="auto" size={16} />{tt("Fahrten")}</button>
@@ -310,13 +311,13 @@ export default function FahrgemeinschaftBereich({ mitarbeiter: alleMitarbeiter =
           <DatumFeld className="inp" value={datum} onChange={(e) => setDatum(e.target.value)} /></label>
       </div>
 
-      {seg === "vorschlaege" && <FgEcht r={fgEchtLesen({ profil: drole })} />}{seg === "vorschlaege" &&
+      {seg === "vorschlaege" && <FgEcht r={qVr.isLoading ? null : fgEchtLesen({ profil: drole, stand: { fgVorschlaege: qVr.data || null, fuhrpark: fpk.geladen === false ? null : { zuordnungen: fpk.zuordnungen || [] } } })} />}{seg === "vorschlaege" &&
         <FgVorschlaege datum={datum} weeks={weeks} mitarbeiter={mitarbeiter}
           unterkuenfte={unterkuenfte} fuehrerscheine={fpk.fuehrerscheine || {}}
           zuordnungen={fpk.zuordnungen || []} fahrzeuge={fahrzeuge}
           fahrten={unterwegsFahrten} vorschlaege={vorschlaege}
           fahrgemeinschaften={fahrgemeinschaften} regeln={regeln}
-          baustellenAdr={baustellenAdr} tagEintraege={tagEintraege}
+          baustellenAdr={baustellenAdr} tagEintraege={tagEintraege} probleme={probleme}
           toast={toast} akteur={akteur} drole={drole} schreibRechte={schreibRechte} />}
 
       {seg === "nichtoptimiert" &&
@@ -365,7 +366,7 @@ export default function FahrgemeinschaftBereich({ mitarbeiter: alleMitarbeiter =
                   motif, et la décision revient à celui qui la lit. */}
               {ohneSchicht.get(f.id) &&
                 <div className="warn-gross" style={{ marginBottom: 8 }} role="alert">
-                  🚫 <b>{tt("Schicht findet nicht statt")}</b> —{" "}
+                  🚫 <b>{tt("Passt nicht zum Plan")}</b> —{" "}
                   {ohneSchicht.get(f.id).wirkung === "aufloesen"
                     ? tt("niemand aus dieser Fahrt ist noch für diese Baustelle eingeplant. Fahrt prüfen — automatisch entfernt wird nichts.")
                     : `${ohneSchicht.get(f.id).weg.map((p) => p.name).join(", ")} — `
@@ -439,14 +440,14 @@ export default function FahrgemeinschaftBereich({ mitarbeiter: alleMitarbeiter =
                         toast && toast(tt("Ausgestiegen"));
                       } catch (e) { toast && toast(e.message, "err"); }
                     })}>
-                    ↩ {m.name || m.maId}</button>))}
-                {darfIchSchreiben && <button className="btn-ghost sm" data-anker="fg-fahrt-loeschen" data-id={f.id} onClick={async () => {
+                    ↩ {m.name || m.maId} {tt("aussteigen")}</button>))}
+                {darfIchSchreiben && <button className="btn-ghost sm" data-anker="fg-fahrt-loeschen" data-id={f.id} title={tt("Fahrt löschen")} aria-label={tt("Fahrt löschen")} onClick={async () => {
                   // 24.09.2026 — la boîte NOMME la Fahrt comme sa carte (Baustelle,
                   // conducteur) : `f.fahrer` n'existe pas sur la Fahrt de l'écran,
                   // elle retombait toujours sur l'UUID (mesuré sur le staging).
                   const a = await frage({
                     titel: tt("Fahrt wirklich löschen?"),
-                    text: `${f.datum || ""} · ${f.baustelle || "—"} · ${f.fahrerName || "—"}`, gefahr: true,
+                    text: `${tagDe(f.datum) || f.datum || ""} · ${f.baustelle || "—"} · ${f.fahrerName || "—"}`, gefahr: true,
                     // ============================================================
                     //  04.09.2026, règle (1) de Proprietaire · audit §B — LA
                     //  CORBEILLE ÉTAIT GARDÉE PLUS SÉVÈREMENT QUE LE DÉFINITIF.

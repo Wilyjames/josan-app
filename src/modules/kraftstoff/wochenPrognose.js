@@ -30,7 +30,7 @@
 //  (motif hors plan connu), `nicht_zugeordnet` (aucun type : on ne devine
 //  pas, le Tank-Manager classe).
 // ============================================================
-import { weekEinsaetze } from "../../lib/woche.js";
+import { weekEinsaetzeGemerkt as weekEinsaetze } from "../../lib/weekEinsaetzeCache.js";
 import { berlinTag } from "../../lib/dates.js";
 import { clean, gleicherName } from "../../lib/format.js";
 import { istGenehmigt, betragDerAnfrage, schichtKoordinaten, betragVorschlag, anfrageZeitpunkt } from "./logic.js";
@@ -243,6 +243,7 @@ export function ausgabenDerWoche({ weekTag, weeks = [], anfragen = [], klassen =
 
 export const SOLL_IST_STATUS = Object.freeze({
   IM_RAHMEN: "im_rahmen", OFFEN: "offen", ERKLAERT: "erklaert", OHNE_PROGNOSE: "ohne_prognose",
+  NICHT_BERECHNET: "nicht_berechnet",   // A4 23.12 : des trajets au plan, aucun chiffré — ni « im Rahmen », ni une Begründung à demander
 });
 
 /** Une Begruendung compte si elle porte un texte. */
@@ -267,13 +268,15 @@ export function wochenSollIst({ prognose, weeks = [], anfragen = [], klassen = {
   const grenze = r2(soll * (1 + tol / 100));
   const abweichungEur = r2(ist.plan - soll);
   const abweichungPz = soll > 0 ? r1((abweichungEur / soll) * 100) : null;
-  const ueberToleranz = soll > 0 ? ist.plan > grenze : ist.plan > 0;
+  const nichtBerechnet = s.anzahl > 0 && (s.offen || 0) >= s.anzahl;
+  const ueberToleranz = nichtBerechnet ? false : soll > 0 ? ist.plan > grenze : ist.plan > 0;
   let status;
   if (!s.anzahl && !ist.plan) status = SOLL_IST_STATUS.OHNE_PROGNOSE;
+  else if (nichtBerechnet) status = begruendungGilt(begruendung) ? SOLL_IST_STATUS.ERKLAERT : SOLL_IST_STATUS.NICHT_BERECHNET;
   else if (!ueberToleranz) status = SOLL_IST_STATUS.IM_RAHMEN;
   else status = begruendungGilt(begruendung) ? SOLL_IST_STATUS.ERKLAERT : SOLL_IST_STATUS.OFFEN;
   return {
-    weekTag, toleranzProzent: tol, soll, sollVollstaendig: !!s.vollstaendig, sollOffen: s.offen || 0,
+    weekTag, toleranzProzent: tol, soll, nichtBerechnet, sollVollstaendig: !!s.vollstaendig, sollOffen: s.offen || 0,
     sollGeschaetzt: s.geschaetzt || 0, grenze, ist, abweichungEur, abweichungPz, ueberToleranz,
     status, begruendung: begruendungGilt(begruendung) ? begruendung : null, posten,
   };

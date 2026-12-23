@@ -120,7 +120,7 @@ export class PgRest {
   // (bank.mjs --parallel) ne s'intercalent jamais entre set_config et la requête.
   seriell(fn) { const k = this.db.__kette || Promise.resolve(); const p = k.then(fn, fn); this.db.__kette = p.catch(() => {}); return p; }
 
-  async alsKonto(sub, fn) {
+  async alsKonto(sub, fn, frage = null) {
     return this.seriell(async () => {
       const t0 = performance.now();
       try {
@@ -129,6 +129,7 @@ export class PgRest {
             await tx.query("select set_config('request.jwt.claims', $1, true), set_config('request.jwt.claim.sub', $2, true)", [json({ sub, role: "authenticated" }), sub]);
             await tx.exec("set local role authenticated");
           } else await tx.exec("set local role anon");
+          if (frage) await tx.query("select set_config('request.headers', $1, true), set_config('request.method', $2, true), set_config('request.path', $3, true)", [json(frage.headers), frage.method, frage.path]);   // wie PostgREST
           return await fn(tx);
         });
       } finally { this.dbMs += performance.now() - t0; }
@@ -203,7 +204,7 @@ export class PgRest {
     const werte = namen.map((k) => { const v = args[k]; const typ = (art.typen || [])[(art.namen || []).indexOf(k)]; return v !== null && typeof v === "object" ? (Array.isArray(v) && (typ ? typ.endsWith("[]") : v.every((x) => typeof x === "string")) ? v : json(v)) : v; });   // P063-H2 : un tableau part en tableau quand le PARAMÈTRE en est un (bigint[] : « malformed array literal "[1]" »), en JSON sinon — comme PostgREST
     const aufruf = `public.${ident(name)}(${namen.map((k, i) => `${ident(k)} => $${i + 1}`).join(", ")})`;
     const satz = art.proretset || art.typtype === "c" ? `select * from ${aufruf}` : `select ${aufruf} as v`;
-    const r = await this.alsKonto(sub, (tx) => tx.query(satz, werte, WIE_POSTGREST));
+    const r = await this.alsKonto(sub, (tx) => tx.query(satz, werte, WIE_POSTGREST), { headers, method: "POST", path: "/rpc/" + name });
     let aus;
     if (art.proretset) aus = r.rows;
     else if (art.typtype === "c") aus = r.rows[0] || null;
@@ -268,7 +269,7 @@ export class PgRest {
     } else if (method === "DELETE") {
       satz = `delete from ${t}${filterSql(p, werte)} returning ${selectSql(sel)}`;
     } else throw new Error("Methode nicht unterstützt: " + method);
-    const r = await this.alsKonto(sub, (tx) => tx.query(satz, werte, WIE_POSTGREST));
+    const r = await this.alsKonto(sub, (tx) => tx.query(satz, werte, WIE_POSTGREST), { headers, method, path: "/" + tab });
     const rows = r.rows;
     const status = method === "POST" ? 201 : 200;
     const kopf = {};

@@ -1,6 +1,8 @@
 // Der Verlauf der App in der Form der Stadt: je Eintrag wann, woher, wohin, was, wer (Skript der Werkstatt: ausfuhr/f/verlauf.js).
 // Gelesen wird durch die Tür der App (lib/verlaufTabelle.js#tabelleLesen → verlauf_seite): ihre Leserechte, ihre Betragsmaske, kein Audit-Satz.
 // Lohn bleibt geschlossen: Es steht nur, dass ein Vorgang war. Ausgeschalteter oder abgeschnittener Verlauf wird gesagt, nie als „0 Einträge“ gezeigt.
+import { ohneAdresse } from '../ohneAdresse.js'
+import { korrekturAus } from '../korrektur.js'
 export const NACH = { bestaetigung: 'einsatzleitung', plan: 'wochenplan', planung: 'wochenplan', durchfuehrung: 'baustelle', ln: 'berichte', kraftstoff: 'kraftstoff', koordination: 'signale', stammdaten: 'mitarbeiter', antraege: 'antraege', notation: 'mitarbeiter', zeitbefund: 'lohn', notifications: 'signale', chat: 'kommunikation', app: 'kommunikation', zugaenge: 'administrator', dateien: 'verwaltung', unterkunft: 'unterkunft', statistik: 'lohn', system: 'administrator', smart: 'zwilling', dossier: 'zwilling' }
 const GLEIS = { bestaetigung: 'g3', plan: 'g2', planung: 'g2', durchfuehrung: 'g4', ln: 'g5', zeitbefund: 'g6' }
 const VON = { mitarbeiter: 'mitarbeiter', einsatzleiter: 'einsatzleitung', administrator: 'administrator', kraftstoff: 'kraftstoff', ln_manager: 'berichte', projektmanager: 'projektmanager', chefin: 'chefin', material: 'material', verwaltung: 'verwaltung', fuhrpark: 'fuhrpark' }
@@ -52,19 +54,20 @@ export function verlaufForm(eintraege, { wochen = [], mitarbeiter = [], montag }
       const person = pid ? MA.get(String(pid)) || null : null
       if (person && akt !== 'mitarbeiter_geaendert') e.person = person
       if (pid) e.personId = pid
-      e.wer = glocke ? null : z.akteur; if (glocke) e.geschuetzt = true
+      e.wer = glocke ? null : ohneAdresse(z.akteur); e.text = ohneAdresse(e.text); if (glocke) e.geschuetzt = true
       if (wo) e.baustelle = wo; if (tag) e.tag = tag; if (woche) e.kw = kw(woche)
       if (b != null && ti != null && m && m === montag && ti < 7) e.objekt = `schicht:${b}-${ti}`
       else if (dom === 'kraftstoff' && typeof ref === 'string' && /^[0-9a-f-]{36}$/.test(ref)) e.objekt = `anfrage:${ref}`
       else if (dom === 'unterkunft' && wo) e.objekt = `unterkunft:${wo}`
     }
+    const kor = lohn ? null : korrekturAus(z, { tag: e.tag || null, am: berlinZeit(t).datum }); if (kor) e.korrektur = kor
     const dt = berlinZeit(t).datum, g = tage[dt] ||= { n: 0, je: {} }; g.n++; plus1(g.je, e.nach); plus1(zaehl.art, e.art); plus1(zaehl.nach, e.nach); plus1(zaehl.profil, e.profil); aus.push(e)
   }
   return { von: aus.length ? aus[0].t : null, bis: aus.length ? aus[aus.length - 1].t : null, anzahl: aus.length, tage, zaehl, ereignisse: aus }
 }
 
 export const teil = {
-  name: 'verlauf', braucht: ['Q', 'ST', 'IQ'], liefert: ['VERLAUF'], tabellen: ['event_log', 'uhr'],   // Plan und Stammdatei kommen durch Q und ST
+  name: 'verlauf', behaelt: true, braucht: ['Q', 'ST', 'IQ'], liefert: ['VERLAUF'], tabellen: ['event_log', 'uhr'],   // Plan und Stammdatei kommen durch Q und ST
  
   async rechne(K) {
     const [{ tabelleLesen }, { verlaufGanzAus }, { aktionWort, berlinZeit }, { kwVon }] = await Promise.all([import('../../../../lib/verlaufTabelle.js'), import('../../../../lib/verlaufGanzAus.js'), import('../../../planspiel1215/lesen/fil.js'), import('../kontext.js')])

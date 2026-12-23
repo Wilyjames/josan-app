@@ -48,7 +48,8 @@ export function personInhalt(b, d, k) {
   };
 }
 /** HF12 (17.11.2026) · `plan:material_veraltet` = "an" (clé neuve, AUS) : le matériel du jour entre dans ce que l'homme a reçu — un changement de matériel repart avec « Plan senden ». Une copie SANS la marque `mv` (posée clé éteinte) se compare sans le matériel : ni l'allumage ni le retour arrière ne périment personne. */ export const MATERIAL_VERALTET_SCHALTER = "plan:material_veraltet"; const ohneMaterial = (x) => { if (!x || typeof x !== "object" || !("mv" in x || "m" in x)) return x; const { mv, m, ...rest } = x; return rest; };
-export const inhaltGleich = (a, b) => { if (!(a && a.mv && b && b.mv)) { a = ohneMaterial(a); b = ohneMaterial(b); } return JSON.stringify(inhaltStabil(a || null)) === JSON.stringify(inhaltStabil(b || null)); };   // F-PLAN-09 (11.11.2026) : la copie relue du jsonb a ses clés réordonnées par Postgres — l'ordre des clés ne compte plus, celui des tableaux si (inhaltStabil, fin du fichier)
+/** 23.12.2026 : die Rechnungs-Nr. des Kastens (`rn`) ist keine Änderung für den Mitarbeiter. Eine Rechnung zuzuordnen machte den Plan der ganzen Gruppe « veraltet » und öffnete alte Absagen wieder. */ const ohneRechnungsNr = (x) => (x && x.rn ? { ...x, rn: "" } : x);
+export const inhaltGleich = (a, b) => { a = ohneRechnungsNr(a); b = ohneRechnungsNr(b); if (!(a && a.mv && b && b.mv)) { a = ohneMaterial(a); b = ohneMaterial(b); } return JSON.stringify(inhaltStabil(a || null)) === JSON.stringify(inhaltStabil(b || null)); };   // F-PLAN-09 (11.11.2026) : la copie relue du jsonb a ses clés réordonnées par Postgres — l'ordre des clés ne compte plus, celui des tableaux si (inhaltStabil, fin du fichier)
 
 /** L'entrée de copie de l'homme `k` pour ce jour, si elle vaut pour CE sid. */
 export function kopieVon(D, k) {
@@ -69,8 +70,9 @@ export function hatKopieInWoche(week, k) {
 /** « Plan senden » : la semaine où chaque homme de `namen` porte la copie de
  *  CE qu'il voit maintenant, case par case ; ses copies de cases qu'il a
  *  quittées tombent. Les copies des autres hommes ne bougent pas : leur envoi
- *  reste valide. Fonction pure. */
-export function kopieStempeln(week, namen, am) {
+ *  reste valide. `ohne` (A1 23.12) : « clé|sid » des Schichten RETENUES à
+ *  l'envoi (Nachweis échu) : elles gardent la copie d'avant, ou aucune. Fonction pure. */
+export function kopieStempeln(week, namen, am, ohne = null) {
   if (!week || !Array.isArray(week.blocks) || !am) return week;
   const keys = [...new Set((namen || []).map(nk).filter(Boolean))];
   if (!keys.length) return week;
@@ -80,6 +82,7 @@ export function kopieStempeln(week, namen, am) {
       if (!D || typeof D !== "object" || !D.sid) return D;
       const g = { ...(kopieNormalisieren(D.gesendet, D.sid) || {}) };
       for (const k of keys) {
+        if (ohne && ohne.has(`${k}|${D.sid}`)) continue;
         const i = personInhalt(b, d, k);
         if (i) g[k] = { s: D.sid, am, i }; else delete g[k];
       }

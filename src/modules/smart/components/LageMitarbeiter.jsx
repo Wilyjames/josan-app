@@ -148,7 +148,7 @@ function Begruessung({ lage, name, jetzt, onPlan, onDimension, zurUnterschrift =
   if (hMonat && hMonat.nachweise && hMonat.nachweise.gelesen && hMonat.nachweise.liste.length) {
     const l = hMonat.nachweise.liste;
     const d0 = l[0] && l[0].stueck ? l[0].stueck : {};
-    tun.push({ id: "nachweise", ic: "dokument", ton: "rot", verb: l.length === 1 ? "Nachweis erneuern" : "Nachweise erneuern", zahl: l.length > 1 ? l.length : null,
+    tun.push({ id: "nachweise", ic: "dokument", ton: l.some((d) => d && d.stueck && d.stueck.quelle === "maDokument") ? "rot" : "gelb", verb: l.length === 1 ? "Nachweis erneuern" : "Nachweise erneuern", zahl: l.length > 1 ? l.length : null,
       sub: [d0.name, d0.gueltigBis ? `${tt("gültig bis")} ${anzeigeTag(d0.gueltigBis)}` : null].filter(Boolean).join(" · "),
       tuer: typeof onDimension === "function" ? () => onDimension("vorschau") : null });
   }
@@ -220,7 +220,7 @@ function Begruessung({ lage, name, jetzt, onPlan, onDimension, zurUnterschrift =
           onTag={(t, sch) => { if (sch && q.onSchicht) q.onSchicht({ weekTag: t.weekTag, block: sch.block, tag: sch.tag }); else if (onPlan) onPlan(); }} /> : null}
       {q && planGelesen && q.mappe && Array.isArray(q.mappe.schichten) && ohneHomonymSchichten(q.mappe.schichten, q.data, name, (q.me && q.me.id) || "")[0]
         ? <AllesZurSchicht ms={ohneHomonymSchichten(q.mappe.schichten, q.data, name, (q.me && q.me.id) || "")[0]} onChat={q.onChat ? () => q.onChat(s0) : null} onDokument={q.onDokument || null} /> : null}
-      {q ? <NeuInTeamQuellen data={q.data} name={name} me={q.me} msgs={q.msgs} dispoUngelesen={q.teamUngelesen || 0} onTeam={q.onTab ? () => q.onTab("chat") : null} /> : null}
+      {q ? <NeuInTeamQuellen nurLesen={q.nurLesen} data={q.data} name={name} me={q.me} msgs={q.msgs} dispoUngelesen={q.teamUngelesen || 0} onTeam={q.onTab ? () => q.onTab("chat") : null} /> : null}
       {!q && woche ? (
         <section className="sx-karte sx-woche" data-anker="start.ma.woche" aria-labelledby="sx-ma-woche">
           <div className="sx-karte-kopf">

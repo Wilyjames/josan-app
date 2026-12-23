@@ -142,7 +142,7 @@ const norm = (s) => mitStammdaten({ ...LEER, ...(s || {}),   // R33 : der Stammd
 const zahl = (v) => mengeZahl(v);
 const materialMelden = (n) => notificationsRepository.sende(n)
   .catch((e) => console.warn("[material] notification", e)); const materialAusgegebenNotif = (maId, o) => ({ ...uebernommenOhneSeit(maId, o), seit: new Date().toISOString() }); const RG_PRUEFUNG_GLOCKE = "material:rueckgabe_pruefung_glocke_1121"; const rgPruefungGlockeAn = () => { try { return schalterAn(RG_PRUEFUNG_GLOCKE) === true; } catch { return false; } }; const rgPruefungGlocke = (notiz) => ({ ...materialRueckgabePruefungNotif(notiz), ...(rgPruefungGlockeAn() && notiz && notiz.rgId ? { id: "mat-rg-pruefung:" + notiz.rgId } : {}) }); const rgPruefungGlockeWeg = (id) => { if (rgPruefungGlockeAn()) void Promise.resolve().then(() => notificationsRepository.zurueckziehen("mat-rg-pruefung:" + id)).catch(() => {}); }; const CHARGE_GLOCKE = "material:charge_glocke_1121"; const chargeGlockeAn = () => { try { return schalterAn(CHARGE_GLOCKE) === true; } catch { return false; } }; const chargeGlocke = (empfaengerId, artikel, menge, baustelle) => { if (!chargeGlockeAn() || !clean(empfaengerId) || !artikel) return; materialMelden(materialAusgegebenNotif(clean(empfaengerId), { artikel: artikel.name, artikelId: artikel.id, menge: `${menge} ${artikel.einheit || "Stück"}`, baustelle })); };   // n°81, clé AUS (docs/schalter/material-charge-glocke-1121.md) : « Material übernommen » à l'homme dont la charge MONTE (Annahme corrigée vers le haut, reliquat d'un Transfer) · NUIT 21.11 : l'instant de l'ACTE dans « Material übernommen » — sans lui, une 2e sortie identique (ou un Storno levé) réémet la même cloche, que `sende` et glocke_senden gardent LUE · clé AUS par défaut (docs/schalter/material-rueckgabe-pruefung-glocke-1121.md) : « Material-Rückgabe prüfen » porte l'id de SA Rückgabe et tombe à la décision, jamais attendue
-const meldeNiedrigenBestand = (artikel) => { if (materialBestandServerSchalterAn()) return;   // audit M12 05.12 : sous material:bestand_niedrig_server_1204 le serveur (ou, horloge arrêtée, MaterialWaechter) porte CETTE famille — le geste ne sonne plus dispo:material à côté du porteur
+const meldeNiedrigenBestand = (artikel) => { if (!automatikDarf()) { automatikWarten().then(() => meldeNiedrigenBestand(artikel)); return; } if (materialBestandServerSchalterAn()) return;   // audit M12 05.12 : sous material:bestand_niedrig_server_1204 le serveur (ou, horloge arrêtée, MaterialWaechter) porte CETTE famille — le geste ne sonne plus dispo:material à côté du porteur
   if (artikel && artikel.mindest != null && Number(artikel.bestand) < Number(artikel.mindest))
     materialMelden(materialBestandNiedrigNotif(artikel));
 };
@@ -232,7 +232,7 @@ function traegerBestand(bewegungen, { artikelId, baustelle, gesamtDraussen, maId
   if (!id && !name) return null;
   const { traeger } = positionsTraeger(bewegungen, { artikelId, baustelle, menge: gesamtDraussen });
   const mein = (traeger || []).filter((t) => (id && clean(t.empfaengerId) === id)
-    || (!id && name && normName(t.name) === name));
+    || (name && (!id || !clean(t.empfaengerId)) && normName(t.name) === name));   // A4 (23.12) : une sortie SANS numéro (nom tapé, ancienne ligne) se reconnaît au nom, comme sur l'écran du Mitarbeiter — sinon sa Rückgabe était refusée « bereits zurückgebucht »
   if (!mein.length) return 0;
   return Math.round(mein.reduce((n, t) => n + (Number(t.menge) || 0), 0) * 100) / 100;
 }
@@ -326,14 +326,14 @@ const kv = {
     //
     //
     //
-    const S = norm(await sGet(MATERIAL_KEY, null));
+    const roh = await sGet(MATERIAL_KEY, null); const S = norm(roh);
     if (!ausstandEintrag(MATERIAL_KEY)) gesendetAufraeumen(S.rueckgaben); const neu = { ...S, rueckgaben: mitGesendeten(S.rueckgaben) };   // K1-MATERIAL-FIX : un état garé ne connaît pas ce que la porte étroite a déjà remis — on l'ajoute, sans rien remplacer
     // 01.10.2026 · DÉCISION 38 — APRÈS l'écriture, jamais avant : chaque fiche
     // consommable reçoit le solde de ses Verbrauch confirmés, pour que les
     // écrans qui n'ont que les `bewegungen` comptent « draußen » comme la
     // porte (`verbrauchsart.js#inventarMitVerbrauch`). Le magasin n'en garde
     // rien.
-    return { ...neu, inventar: inventarMitVerbrauch(mitLeseStand(neu.inventar), neu.verbrauch) };   // PR-verw-c-01 (11.11, fin du fichier) : l'empreinte de lecture `_fp`, jamais persistée
+    return { ...neu, inventar: inventarMitVerbrauch(mitLeseStand(neu.inventar), neu.verbrauch), ohneStand: roh == null };   // A4 (23.12) `ohneStand` : nur der Grundkatalog, kein gespeicherter Stand (fehlt er NACH einem Lesefehler, ist das Lager nicht gelesen) · PR-verw-c-01 (11.11, fin du fichier) : l'empreinte de lecture `_fp`, jamais persistée
   },
 
   /** ============================================================
@@ -3550,7 +3550,7 @@ materialRepository.mieteWiederherstellen = _mieteTor.mieteWiederherstellen;
 //  motif obligatoire. Le double clic rend l'existant.
 // ============================================================
 import { mieteGeldSicht } from "./miete.js";
-import { kautionStand, kautionFehler, KAUTION_FEHLER } from "./mieteKaution.js"; import { materialBestandServerSchalterAn } from "./bestandServer.js";
+import { automatikDarf, automatikWarten } from "../../lib/automatikTor.js"; import { kautionStand, kautionFehler, KAUTION_FEHLER } from "./mieteKaution.js"; import { materialBestandServerSchalterAn } from "./bestandServer.js";
 
 const _kautionTor = seriellesRepository(MATERIAL_KEY, {
   /** @rueckweg mieteKautionSetzen — « erstattet » se retire (erstattet: false), motif obligatoire. */

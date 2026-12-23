@@ -107,6 +107,11 @@ export function vergleichNacht(entscheidungen) {
   return summe(paare, { ohneBeleg, ohneSchaetzung })
 }
 
+/** Pourquoi une distance manque : lue, elle n'existe pas ; ce qui manque est nommé (l'adresse de la personne, celle de la Baustelle). `gelesen` faux = une source n'a pas été lue. */
+export function kmLuecken({ gelesen, personen, orte, adresse }) {
+  return { gelesen: !!gelesen, personen: L(personen).filter((p) => p && txt(p.id) && !txt(p.start)).map((p) => txt(p.id)), orte: L(orte).filter((o) => !txt(adresse(o))) }
+}
+
 /** Sans le droit aux montants : les distances et les heures restent ; aucun euro ne part vers la page. Pas de comparaison non plus : le serveur retire
  *  déjà les montants des Belege, les compter dirait à tort « ohne Beleg ». */
 export function ohneBetraege(w) {
@@ -120,6 +125,6 @@ export function ohneBetraege(w) {
 export function fuerKern(w, { person, ort }) {
   let ohneOrt = 0
   const zeile = ([id, b, ...rest]) => { const p = person(id), o = ort(b); if (p == null || o == null) { ohneOrt += 1; return null } return [p, o, ...rest] }, weg = (l) => l.map(zeile).filter(Boolean).sort((x, y) => nachText(x[0], y[0]) || x[1] - y[1])
-  const km = weg(w.km), kmMatrix = weg(w.kmMatrix)
-  return { km, kmMatrix, tarif: w.tarif, vertrag: w.vertrag, huellen: w.huellen, geldSicht: w.sicht, nacht: w.nacht.map(([b, ...r]) => [ort(b), ...r]).filter((x) => x[0] != null), vergleich: w.vergleich, geldFehlt: w.fehlt, ohneOrt, ...(w.standard ? { standard: w.standard } : null) }   // C2-EINSTELLEN W8 : nuit et véhicule sans prix
+  const km = weg(w.km), kmMatrix = weg(w.kmMatrix), G = w.kmLuecken, kl = G ? { gelesen: G.gelesen, personen: G.personen.map(person).filter((x) => x != null).sort(nachText), orte: G.orte.map(ort).filter((x) => x != null).sort((x, y) => x - y) } : null
+  return { km, kmMatrix, ...(kl ? { kmLuecken: kl } : {}), tarif: w.tarif, vertrag: w.vertrag, huellen: w.huellen, geldSicht: w.sicht, nacht: w.nacht.map(([b, ...r]) => [ort(b), ...r]).filter((x) => x[0] != null), vergleich: w.vergleich, geldFehlt: w.fehlt, ohneOrt, ...(w.standard ? { standard: w.standard } : null) }   // C2-EINSTELLEN W8 : nuit et véhicule sans prix
 }

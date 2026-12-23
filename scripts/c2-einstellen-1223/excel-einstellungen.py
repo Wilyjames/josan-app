@@ -222,7 +222,7 @@ u.cell(r, 2, 'Summe').font = fett
 for c in range(3, 9): y = u.cell(r, c, f'=SUM({L(c)}19:{L(c)}{r-1})'); y.font = fett; y.number_format = '#,##0;-#,##0;"–"'
 for c in range(2, 9): u.cell(r, c).fill = FUELL(HELL)
 if not H: u.column_dimensions['H'].hidden = True
-for ws in (u, g, x): ws.page_setup.orientation = 'portrait' if ws is u else 'landscape'; ws.page_setup.fitToWidth = 1; ws.page_setup.fitToHeight = 0; ws.sheet_properties.pageSetUpPr.fitToPage = True
+for ws in (u, g, x): ws.page_setup.orientation = 'portrait' if ws is u else 'landscape'; ws.page_setup.fitToWidth = 1; ws.page_setup.fitToHeight = 1 if ws is u else 0; ws.sheet_properties.pageSetUpPr.fitToPage = True
 
 def liste(ws, titel, unter, kopf, breit, zeilen):
     ws.sheet_view.showGridLines = False; ws['A1'] = titel; ws['A1'].font = F(size=16, bold=True, color=DUNKEL); ws['A2'] = unter; ws['A2'].font = F(color='5B6472')
@@ -230,14 +230,14 @@ def liste(ws, titel, unter, kopf, breit, zeilen):
     for r, z in enumerate(zeilen, 5):
         for c, v in enumerate(z, 1): y = ws.cell(r, c, v); y.font = fett if c == 1 else norm; y.alignment = oben; y.border = rand
     ws.freeze_panes = 'A5'
-AUS = 'Nach dem Einschalten von '
+AUS = 'Fertig, wartet auf das Einschalten'
 liste(g, 'Was beim Prüfen gefunden wurde', 'Diese Einstellungen hatten keine oder keine volle Wirkung. Die Reparatur ist fertig und wartet auf das Einschalten.', ['Einstellung', 'Vorher', 'Jetzt', 'Stand'], [46, 52, 60, 46], [
-  ['Ziele der Profile (46 Ziele)', 'Der Wert wurde nur angezeigt. Schon ein Fall galt als Abweichung.', 'Bis zum eingestellten Wert gilt das Ziel als erreicht.', AUS + 'fix:profilziel_wirkt_1223'],
-  ['Ziel für Kraftstoff und für System', 'Das Feld änderte nichts: beide blockieren keine Stunden.', 'Kein Feld mehr, ein Satz erklärt es.', AUS + 'fix:profilziel_wirkt_1223'],
-  ['Kleinste Sicherheitsfrist bei bis zu drei Versicherten', 'Die Berechnung las den Wert nicht.', 'Die längere der beiden Fristen gilt.', AUS + 'fix:hausregeln_wirken_1223'],
-  ['Höchste Geschwindigkeit für Absperrposten', 'Der Plan der Absperrposten las den Wert nicht.', 'Beide Berechnungen lesen ihn.', AUS + 'fix:hausregeln_wirken_1223'],
-  ['Warngeber je Richtung, mindestens', 'Der Wert änderte nichts.', 'Kein Feld mehr, ein Satz erklärt es.', AUS + 'fix:hausregeln_wirken_1223'],
-  ['„Rückgängig“ bei der Selbstständigkeit', 'Der Ablauf folgte danach nicht mehr seinem Bereich.', 'Er folgt wieder dem Bereich, wie vorher.', AUS + 'fix:stufe_loesen_1223 (mit der Migration 20261223150800)'],
+  ['Ziele der Profile (46 Ziele)', 'Der Wert wurde nur angezeigt. Schon ein Fall galt als Abweichung.', 'Bis zum eingestellten Wert gilt das Ziel als erreicht.', AUS],
+  ['Ziel für Kraftstoff und für System', 'Das Feld änderte nichts: beide blockieren keine Stunden.', 'Kein Feld mehr, ein Satz erklärt es.', AUS],
+  ['Kleinste Sicherheitsfrist bei bis zu drei Versicherten', 'Die Berechnung las den Wert nicht.', 'Die längere der beiden Fristen gilt.', AUS],
+  ['Höchste Geschwindigkeit für Absperrposten', 'Der Plan der Absperrposten las den Wert nicht.', 'Beide Berechnungen lesen ihn.', AUS],
+  ['Warngeber je Richtung, mindestens', 'Der Wert änderte nichts.', 'Kein Feld mehr, ein Satz erklärt es.', AUS],
+  ['„Rückgängig“ bei der Selbstständigkeit', 'Der Ablauf folgte danach nicht mehr seinem Bereich.', 'Er folgt wieder dem Bereich, wie vorher.', AUS],
   ['Obergrenze der Selbstständigkeit: Aufgaben mit Geld', 'Wirkt nur, solange der Autopilot aus ist.', 'So gewollt seit dem 14.12.26. Nur zur Kenntnis.', 'keine Änderung']])
 liste(x, 'Erklärung', 'Kurz und in einfachen Worten.', ['Wort', 'Bedeutung'], [34, 110], [
   ['wirkt', 'Geprüft: Wird der Wert geändert, ändert sich das Ergebnis. Danach stand alles wieder wie vorher.'], ['wartet auf Einschalten', 'Die Einstellung wirkte nicht oder nur zum Teil. Die Reparatur ist geprüft, ihr Schalter ist noch aus.'], ['zurzeit ohne Wirkung', 'Wirkt nur, solange der Autopilot aus ist.'], ['fest', 'Der Wert ist zu sehen, lässt sich aber hier nicht ändern.'], ['nicht geprüft', 'Einstellungen des Lohns. Sie sind nur aufgezählt.'],

@@ -702,7 +702,7 @@ export function inventarZahlFehler(feld, wert) {
 /** Validation d'un article d'inventaire (miroir des règles du repository). */
 export function inventarArtikelFehler(a) {
   const x = a || {};
-  if (!String(x.name || "").trim()) return "Name ist Pflicht";
+  if (!String(x.name || "").trim()) return "Bezeichnung ist Pflicht";
   return inventarZahlFehler("bestand", x.bestand)
     || inventarZahlFehler("mindest", x.mindest)
     || inventarZahlFehler("preis", x.preis)
@@ -1828,7 +1828,7 @@ export function bewegungenJeArtikel(bewegungen) {
  * Quelle; `m.status` bleibt nur ein expliziter manueller Override in der UI. */
 export function materialPlanStatus(m, baustelle, inventar = [], bewegungen = [], rueckgaben = [], standVon = null) {   // r3638 TEMPO-MAT : `standVon(artikel, bewegungen)` = derselbe artikelStand, vom Aufrufer gemerkt (materialVerlauf)
   // 21.10.2026 · Wortlaut 555 : l'identifiant d'abord, puis le nom par sa clé (« Sh2 Scheiben » = « SH2 Scheibe »), un seul article.
-  const artikel = artikelFuerName(m && m.name, inventar, m && m.artikelId);
+  const artikel = artikelFuerName(m && m.name, inventar, m && m.artikelId); if (istLagerUngelesen(inventar)) return { artikelId: null, status: "nicht gelesen", standort: "—", mengeDraussen: 0 };
   if (!artikel) return { artikelId: null, status: "nicht im Bestand", standort: "—", mengeDraussen: 0 };
   const bs = clean(baustelle) || "—";
   bewegungen = artikelBewegungen(bewegungen, artikel.id);   // r3638 TEMPO-MAT : die Bewegungen DIESES Artikels (samt allem, was die Kette sonst noch liest), einmal statt sechsmal die ganze Liste
@@ -3009,7 +3009,7 @@ export function meinVerlauf(bewegungen, rueckgaben, { maId = null, maName = "", 
 //  « quand l'EZ-Planner programme un matériel qui n'est pas dans le Lager, une
 //  alerte lui dit qu'il n'y est pas ». Compare le plan (b.mat) à l'inventaire
 //  réel (imLager via bewegungen). Retour : lignes en manque (par Baustelle).
-export function materialEngpass(inventar, bewegungen, weeks, { now = new Date(), alle = false } = {}) {
+export function materialEngpass(inventar, bewegungen, weeks, { now = new Date(), alle = false } = {}) { if (istLagerUngelesen(inventar)) return [];
   // 21.10.2026 · Wortlaut 555 : le besoin se compte dans `lagerBedarf.js`, par article et par
   // Baustelle, dans l'unité de l'article, Vorhaltung = le plus gros jour ; le nom se rattache par
   // `materialName.js`. Ce qui suit reste la loi du n°182, que `ohneAusgang` porte jusque là-bas.
@@ -3523,6 +3523,8 @@ export const istAblehnungsGegenbuchung = (x) => !!x && x.typ === "rueckgabe" && 
 export function maVerlaufWort(x) {
   if (!x) return "";
   if (x.typ === "rueckgabe") return x.quelle === "storno" ? "Ausgabe storniert" : x.quelle === "fehlschlag" ? "Ausgabe fehlgeschlagen" : x.quelle === "teilannahme" ? "nicht angenommen" : "zurückgebracht";
+  // A4 23.12 : une perte ou une casse porte aussi le nom du porteur ; elle se lisait « mitgenommen », comme une pièce de plus.
+  if (x.typ === "verlust") return "als Verlust gebucht"; if (x.typ === "schaden") return "als Schaden gebucht";
   return x.annahme === "abgelehnt" ? "Übergabe abgelehnt" : "mitgenommen";
 }
 
@@ -3570,3 +3572,9 @@ export function stueckRestFehler(artikel, menge, rest) {
   const m = Number(menge), r = Number(rest);
   return Number.isFinite(r) && r > 0 && Math.abs(m - r) <= 1e-9 ? "" : f;
 }
+
+// A4 (23.12) : ist die Lesung des Lagers gefallen, kommt nur der Grundkatalog (hooks.js). Die Liste trägt dann diese Marke :
+// weder « nicht im Bestand » noch ein Engpass lässt sich daraus sagen.
+const UNGELESEN = new WeakSet();
+export const lagerUngelesen = (inventar) => { const l = [...(inventar || [])]; UNGELESEN.add(l); return l; };
+export const istLagerUngelesen = (inventar) => !!inventar && typeof inventar === "object" && UNGELESEN.has(inventar);

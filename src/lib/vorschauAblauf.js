@@ -436,7 +436,7 @@ function dossierBauen({ person, stueck, horizont, zweifel }) {
   const schichten = stueck.schichten.slice().sort(
     (a, b) => (a.tag < b.tag ? -1 : a.tag > b.tag ? 1 : a.einsatzId < b.einsatzId ? -1 : 1));
   const erste = schichten[0] || null;
-  const kws = [...new Set(schichten.map((s) => s.kw))].sort((a, b) => a - b);
+  const kws = [...new Set(schichten.map((s) => s.kw))];   // Zeitfolge der Schichten : KW 53 steht vor KW 1 (C2 23.12)
   const funktionen = [...new Set(schichten.map((s) => s.funktionKurz).filter(Boolean))];
   const erneuerung = zweifel
     ? ERNEUERUNG.UNBEKANNT
@@ -644,7 +644,16 @@ export function ablaufVorschau({
     }
     // ③ LES TITRES.
     if (Array.isArray(qualis)) {
-      stuecke.push(...scheineJeStueck(qualis, person.name, person.maId, person.schichten));
+      // A3 23.12.2026 : le même papier vit aux deux endroits (Dokumente et `state:qualis`,
+      // `nachweisSicht`). Un papier = UN dossier : le document fait foi, ses Schichten s'unissent.
+      for (const schein of scheineJeStueck(qualis, person.name, person.maId, person.schichten)) {
+        const quelle = qualis.find((q) => q && text(q.id) === schein.dokumentId);
+        const gleich = stuecke.find((d) => d.quelle === STUECK_QUELLE.DOKUMENT
+          && ((quelle && quelle.ausDokument && text(quelle.ausDokument) === d.dokumentId)
+            || (d.gueltigBis === schein.gueltigBis && namensSchluessel(d.name) === namensSchluessel(schein.name))));
+        if (!gleich) { stuecke.push(schein); continue; }
+        for (const s of schein.schichten) if (!gleich.schichten.some((x) => x.einsatzId === s.einsatzId)) gleich.schichten.push(s);
+      }
     } else {
       stummMerken(STUECK_QUELLE.SCHEIN, person);
     }

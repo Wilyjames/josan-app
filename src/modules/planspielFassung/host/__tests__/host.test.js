@@ -1,4 +1,5 @@
 import { bandFolgen, bandUnten } from '../band.js'
+import { Werte, packe, auspacke } from '../texte.js'
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import fs from 'node:fs'
 import vm from 'node:vm'
@@ -9,7 +10,7 @@ import { sagen } from '../sagen.js'
 import { horchen, tabellenAufteilen, ALLES, RUHE_MS, FENSTER_MS, NETZ_MS, STUMM_MS, VOLL_MS, ZWILLING_MS, KANAL_MS, ANLAUF_MS } from '../horchen.js'
 import { antriebNeu } from '../antrieb.js'
 import { WIEDER_MS } from '../../direkt/dauerlauf.js'
-import { buehneNeu, sitzungVergessen, PULS_MS, GUT_MS, FRAGE_MS, GEDULD_MS } from '../buehne.js'
+import { buehneNeu, sitzungVergessen, PULS_MS, GUT_MS, FRAGE_MS, GEDULD_MS, WIEDER_SEITE_MS } from '../buehne.js'
 import { kontextNeu } from '../../direkt/kontext.js'
 
 const lies = (f) => fs.readFileSync(new URL('../../../../../' + f, import.meta.url), 'utf8')
@@ -126,13 +127,17 @@ describe('antrieb', () => {
 
 describe('bühne', () => {
   const voll = (x = 1) => new Map([...START_BRAUCHT, ...STUECKE.map((k) => 'Z_' + k)].map((n) => [n, { n }]).concat([ ['D1', { x, t: '1.250,50 € offen' }], ['BAU', { geheim: 1 }]]))
-  function welt({ letzte = null, wer = 'konto-1', k = 'gf', werJetzt, lebt } = {}) {
+  function welt({ letzte = null, wer = 'konto-1', k = 'gf', werJetzt, lebt, netzDa, rechte } = {}) {
     const W = { bilder: [], post: [], G: null, zu: vi.fn(), holen: vi.fn(async () => letzte), ablegen: vi.fn(async () => null) }, A = W.A = { wecken: vi.fn(async () => {}), tabellen: async () => ['schichten'], stop: vi.fn() }; W.H = { zustand: () => ({ netz: W.netz || 'live' }), stop: vi.fn() }
-    W.B = buehneNeu({ antrieb: (o) => { W.G = o; return A }, horcher: (o) => { W.HO = o; return W.H }, letzte: { holen: W.holen, ablegen: W.ablegen }, ursprung: 'https://a.de', wer, ...(werJetzt ? { werJetzt } : {}), ...(lebt ? { lebt } : {}), ich: { k, darf: [k] }, mensch: { name: 'Geschäftsführung', darf: true }, zeige: (b) => W.bilder.push(b), schliessen: W.zu })
+    W.B = buehneNeu({ antrieb: (o) => { W.G = o; return A }, horcher: (o) => { W.HO = o; return W.H }, letzte: { holen: W.holen, ablegen: W.ablegen }, ursprung: 'https://a.de', wer, ...(werJetzt ? { werJetzt } : {}), ...(lebt ? { lebt } : {}), ...(netzDa ? { netzDa } : {}), ...(rechte ? { rechte } : {}), ich: { k, darf: [k] }, mensch: { name: 'Geschäftsführung', darf: true }, zeige: (b) => W.bilder.push(b), schliessen: W.zu })
     W.fenster = { PSBUEHNE: {}, postMessage: (d, o) => { expect(o).toBe('https://a.de'); W.post.push(d) } }; W.el = { contentWindow: W.fenster }; W.B.rahmenSetzen(W.el)
     W.von = (art, x) => W.B.nachricht({ origin: 'https://a.de', source: W.fenster, data: { ...x, von: 'josan-planspiel', art } }); W.b = () => W.bilder.at(-1); W.art = (a) => W.post.filter((d) => d.art === a); W.pass = (werte, gelesen, ng = []) => { W.G.arbeitet(true); W.G.gib({ gelesen, werte, nichtGelesen: ng, lesung: { gelesen, fehlt: [] } }); W.G.arbeitet(false) }; return W
   }
-  const L = { d1: 'a', d2: 'b', d3: '{"x":1,"profil":{"liste":[],"ich":{"k":"gf","darf":["gf"]}}}', gelesen: 11000 }, L3 = (k) => JSON.stringify({ x: 1, profil: { liste: [], ich: { k, darf: [k], geld: true, tank: true } } })
+  const L3 = (k, geld = true, tank = geld) => JSON.stringify({ x: 1, profil: { liste: [], ich: { k, darf: [k], geld, tank } } }), L = { d1: 'a', d2: 'b', d3: L3('gf'), gelesen: 11000 }
+  it('wer was darf, reist mit den Daten: schon in der Stadt von vorher, und immer nach dem Stand von jetzt', async () => {
+    let R = { lesen: true, simulieren: true }; const W = welt({ letzte: L, rechte: () => R }), r = () => JSON.parse(W.art('stand').at(-1).d3).planspielRechte; await W.B.los(); W.von('bereit'); expect(r()).toEqual(R); R = { lesen: true, simulieren: false }; W.pass(voll(), 50000); expect(r()).toEqual(R); W.B.stop()
+    const O = welt({ letzte: L }); await O.B.los(); O.von('bereit'); expect(JSON.parse(O.art('stand').at(-1).d3)).not.toHaveProperty('planspielRechte'); O.B.stop()
+  })
   it('gelesen wird sofort, wenn nichts da ist ; eine Stadt von vorher steht zuerst, höchstens 5 Sekunden lang', async () => {
     const leer = welt(); await leer.B.los(); expect(leer.A.wecken).toHaveBeenCalledTimes(1); leer.B.stop()
     const W = welt({ letzte: L }); await W.B.los(); W.von('bereit'); expect(W.A.wecken).not.toHaveBeenCalled(); vi.advanceTimersByTime(4999); expect(W.A.wecken).not.toHaveBeenCalled(); vi.advanceTimersByTime(1); expect(W.A.wecken).toHaveBeenCalledTimes(1); W.B.stop()
@@ -142,6 +147,14 @@ describe('bühne', () => {
     const W = welt({ letzte: L }); await W.B.los(); expect(W.b()).toMatchObject({ phase: 'laden', src: SEITE + '?n=1' }); expect(W.A.wecken).not.toHaveBeenCalled(); expect(W.post).toEqual([]); W.G.fortschritt(1, 2); expect(W.b().anteil).toBe(0); W.von('bereit'); expect(W.post.map((d) => d.art)).toEqual(['puls', 'stand']); expect(W.post[1]).toEqual({ von: 'josan-app', art: 'stand', quelle: 'letzte', gelesen: '1970-01-01T00:00:11.000Z', d1: 'a', d2: 'b', d3: L3('gf'), nichtGelesen: [] })
     expect(W.HO).toBeUndefined(); W.von('gezeigt'); expect(W.A.wecken).toHaveBeenCalledTimes(1); await vi.advanceTimersByTimeAsync(0); expect(W.HO).toBeDefined(); expect(W.b().phase).toBe('seite'); W.pass(voll(), 50000); const s = W.art('stand').at(-1); expect(s).toMatchObject({ quelle: 'direkt', gelesen: '1970-01-01T00:00:50.000Z' }); expect(JSON.stringify(s)).not.toContain('geheim'); expect(JSON.parse(s.d1)).toEqual({ x: 1, t: '1.250,50 € offen' }); expect(Object.keys(JSON.parse(s.d3)).sort()).toEqual(['betr', 'bew', 'einst', 'ged', 'kern', 'kom', 'profil', 'zeit']); expect(W.art('autopilot').at(-1)).toMatchObject({ lesung: { gelesen: 50000 }, mensch: { darf: true } })
     W.pass(voll(2), 60000, [{ was: 'Motoren' }]); const t = W.art('stand').at(-1); expect(Object.keys(t).filter((k) => /^d\d$/.test(k))).toEqual(['d1']); expect(t.nichtGelesen).toEqual([{ was: 'Motoren' }]); W.B.stop(); expect(W.H.stop).toHaveBeenCalled(); expect(vi.getTimerCount()).toBe(0)
+  })
+  it('aus dem Worker kommen die Blöcke als Text: die Seite bekommt Zeichen für Zeichen dasselbe, mit und ohne Recht auf Beträge, auch wenn ein Stück fehlt', async () => {
+    const welten = [['ganz', () => {}], ['ohne ged und kom', (m) => { m.delete('Z_ged'); m.delete('Z_kom') }], ['einst zu', (m) => m.set('Z_einst', null)], ['entschieden', (m) => m.set('ENTSCHIEDEN', { a: ['5,00 €'] })], ['andere Liste', (m) => { m.delete('Z_bew'); m.set('D1', { ma: [{ n: 'B' }], bs: [], o: [] }) }]]
+    for (const k of ['gf', 'el']) for (const [name, f] of welten) {
+      const d1 = { x: 1, ma: [{ n: 'A „x“' }], bs: [{ n: 'BS 1', weg: undefined }], o: [{ a: 'v', n: 'Bus' }], t: '1.250,50 € offen' }, erst = voll(); erst.set('D1', d1).set('Z_profil', { liste: [['gf', 1]] }); const dann = new Map(erst); f(dann)
+      const lauf = async (form) => { const W = welt({ k, wer: `${k} ${name} ${form}` }); await W.B.los(); W.von('bereit'); const M = new Werte(); for (const [i, m] of [erst, dann].entries()) { if (form) for (const n of [...M.keys()]) if (!m.has(n)) M.delete(n); if (form) for (const [n, w] of m) M.set(n, auspacke(packe(n, w))); W.pass(form ? M : m, 50000 + i, m === dann ? [{ was: 'Motoren' }] : []) } W.B.stop(); return W.art('stand') }
+      const alt = await lauf(false), neu = await lauf(true); expect(neu, `${k} ${name}`).toEqual(alt); expect(alt).toHaveLength(2)
+    }
   })
   it('Server weg, Netz da: die alte Lesung behält ihre Uhrzeit, der Puls sagt „nicht verbunden“ NACH dem Stand, und sagt es wieder richtig, sobald gelesen ist', async () => {
     const W = welt(); await W.B.los(); W.von('bereit'); W.pass(voll(), 50000); W.von('gezeigt'); expect(W.art('puls').at(-1).verbunden).toBe(true)
@@ -182,20 +195,25 @@ describe('bühne', () => {
     W.pass(voll(), 70000); expect(W.ablegen).toHaveBeenCalledTimes(1); expect(JSON.stringify(W.art('stand').at(-1).nichtGelesen)).not.toMatch(/wird gelesen/); await W.G.gib(erst(['A', 'B'])); expect(W.art('stand')).toHaveLength(5); W.B.stop()
   })
   const TANK = 'Fahrt am 24.12.2026, 40 km, Vorschlag 12,50 €.', mitTank = () => voll().set('D1', { o: [{ t: '1.250,50 € offen' }, { q: [TANK] }] })
-  it('ohne Recht auf Beträge: kein Betrag verlässt den Host, und die Lesung der Geschäftsführung wird nicht einmal geholt', async () => {
-    const W = welt({ letzte: L, k: 'el' }); await W.B.los(); expect(W.holen).not.toHaveBeenCalled(); W.von('bereit'); expect(W.art('stand')).toEqual([]); W.pass(mitTank(), 5); expect(W.ablegen).not.toHaveBeenCalled(); expect(W.art('stand')).toHaveLength(1); expect(JSON.stringify(W.post)).not.toMatch(/\d\s?€/); expect(W.art('stand')[0].d1).toContain('••• €'); W.B.stop()
+  it('ohne Recht auf Beträge: kein Betrag verlässt den Host, auch nicht in die hinterlegte Lesung', async () => {
+    const W = welt({ letzte: null, k: 'el' }); await W.B.los(); expect(W.holen).toHaveBeenCalledTimes(1); W.von('bereit'); expect(W.art('stand')).toEqual([]); W.pass(mitTank(), 5); expect(W.art('stand')).toHaveLength(1); expect(JSON.stringify(W.post)).not.toMatch(/\d\s?€/); expect(W.art('stand')[0].d1).toContain('••• €')
+    expect(W.ablegen).toHaveBeenCalledTimes(1); const x = W.ablegen.mock.calls[0][0]; expect([x.d1, x.d2, x.d3].join('')).not.toMatch(/\d\s?€/); expect(JSON.parse(x.d3).profil.ich).toMatchObject({ k: 'el', geld: false, tank: false }); W.B.stop()
     const G = welt({ letzte: null }); await G.B.los(); G.von('bereit'); expect(G.art('stand')).toEqual([]); G.B.stop()   // dasselbe Konto, anderes Profil: nichts von vorher
   })
-  it('Kraftstoff: nur das Tankgeld der Anfragen, und auch nicht die Lesung der Geschäftsführung', async () => {
-    const W = welt({ letzte: L, k: 'kr' }); await W.B.los(); expect(W.holen).not.toHaveBeenCalled(); W.von('bereit'); W.pass(mitTank(), 5)
+  it('die eigene hinterlegte Lesung steht sofort da ; die eines anderen Profils oder mit mehr Beträgen nie', async () => {
+    const W = welt({ letzte: { ...L, d3: L3('el', false) }, k: 'el' }); await W.B.los(); W.von('bereit'); expect(W.art('stand')[0]).toMatchObject({ quelle: 'letzte', d1: 'a' }); expect(W.A.wecken).not.toHaveBeenCalled(); W.B.stop()
+    for (const [k, d3] of [['el', L3('gf')], ['el', L3('vw', false)], ['el', L3('el')], ['el', L3('el', false, true)], ['ad', L3('gf')], ['gf', L3('gf', false)], ['el', '{"x":1}']]) { sitzungVergessen(); const X = welt({ letzte: { ...L, d3 }, k }); await X.B.los(); X.von('bereit'); expect(X.art('stand'), k + d3).toEqual([]); X.B.stop() }
+  })
+  it('Kraftstoff: nur das Tankgeld der Anfragen', async () => {
+    const W = welt({ letzte: L, k: 'kr' }); await W.B.los(); W.von('bereit'); expect(W.art('stand')).toEqual([]); W.pass(mitTank(), 5)
     expect(JSON.parse(W.art('stand')[0].d1)).toEqual({ o: [{ t: '••• € offen' }, { q: [TANK] }] }); expect(JSON.stringify(W.post)).not.toMatch(/1\.250/); W.B.stop()
   })
-  it('Administrator: alle Beträge, und die letzte Lesung der Leitung', async () => {
-    const W = welt({ letzte: L, k: 'ad' }); await W.B.los(); expect(W.holen).toHaveBeenCalledTimes(1); W.von('bereit'); expect(W.art('stand')[0]).toMatchObject({ quelle: 'letzte', d1: 'a', d3: L3('ad') }); W.pass(mitTank(), 50000); expect(W.art('stand').at(-1).d1).toContain('1.250,50 €'); W.B.stop()
+  it('Administrator: alle Beträge, und seine eigene letzte Lesung', async () => {
+    const W = welt({ letzte: { ...L, d3: L3('ad') }, k: 'ad' }); await W.B.los(); expect(W.holen).toHaveBeenCalledTimes(1); W.von('bereit'); expect(W.art('stand')[0]).toMatchObject({ quelle: 'letzte', d1: 'a', d3: L3('ad') }); W.pass(mitTank(), 50000); expect(W.art('stand').at(-1).d1).toContain('1.250,50 €'); W.B.stop()
   })
-  it('die hinterlegte Lesung nennt nie den, der sie hinterlegt hat ; unlesbar: nicht gezeigt', async () => {
+  it('unlesbar: nicht gezeigt ; das Konto wechselt währenddessen: nicht gezeigt', async () => {
     const W = welt({ letzte: { ...L, d3: 'kaputt' }, k: 'ad' }); await W.B.los(); W.von('bereit'); expect(W.art('stand')).toEqual([]); W.B.stop()
-    let jetzt = 'admin'; const X = welt({ letzte: L, k: 'ad', wer: 'admin', werJetzt: () => jetzt }); const g = X.B.los(); jetzt = 'konto-2'; await g; X.von('bereit'); expect(X.art('stand')).toEqual([]); X.B.stop()
+    let jetzt = 'admin'; const X = welt({ letzte: { ...L, d3: L3('ad') }, k: 'ad', wer: 'admin', werJetzt: () => jetzt }); const g = X.B.los(); jetzt = 'konto-2'; await g; X.von('bereit'); expect(X.art('stand')).toEqual([]); X.B.stop()
   })
   it('Regler: für das Profil geschlossen ist etwas anderes als nicht gelesen', async () => {
     const zu = welt({ k: 'el' }); await zu.B.los(); zu.von('bereit'); zu.pass(voll().set('Z_einst', null), 5); expect(zu.art('stand')[0].nichtGelesen).toEqual([{ was: 'Regler', grund: 'für dein Profil nicht sichtbar' }]); zu.B.stop()
@@ -204,8 +222,15 @@ describe('bühne', () => {
   it('jedes Paket sagt der Seite, wer davor sitzt', async () => {
     for (const k of ['gf', 'ad', 'kr', 'el']) { const W = welt({ k }); await W.B.los(); W.von('bereit'); W.pass(voll(), 5); expect(JSON.parse(W.art('stand')[0].d3).profil.ich).toMatchObject({ k, geld: k === 'gf' || k === 'ad', tank: k !== 'el' }); W.B.stop() }
   })
+  it('ohne Wochenplan öffnet die Stadt trotzdem ; eine gute Lesung ersetzt sie, sie selbst ersetzt keine gute und wird nie abgelegt', async () => {
+    const arm = () => { const w = voll(); w.delete('Z_kern'); w.set('D1', { x: 1, ohnePlan: 1 }); return w }
+    expect(startFehlt(arm())).toEqual(['Z_kern', 'Wochenplan'])
+    const W = welt(); await W.B.los(); W.von('bereit'); W.pass(arm(), 5); const n = W.art('stand').length; expect(n).toBeGreaterThan(0); expect(JSON.parse(W.art('stand').filter((x) => x.d1).at(-1).d1).ohnePlan).toBe(1); W.von('gezeigt'); expect(W.b().phase).toBe('seite'); expect(W.ablegen).not.toHaveBeenCalled()
+    W.pass(voll(2), 6); expect(JSON.parse(W.art('stand').filter((x) => x.d1).at(-1).d1).ohnePlan).toBeUndefined()
+    W.pass(arm(), 7); expect(W.art('stand').at(-1).gelesen).toBe('1970-01-01T00:00:00.006Z'); expect(JSON.parse(W.art('stand').filter((x) => x.d1).at(-1).d1).ohnePlan).toBeUndefined(); W.B.stop()
+  })
   it('fehlt etwas Nötiges: nichts gesendet, gesagt ; der nächste gute Durchgang öffnet doch ; fehlt es später, bleibt der Stand und nennt es', async () => {
-    const W = welt(), w = voll(); w.delete('Z_kern'); expect(startFehlt(w)).toEqual(['Z_kern']); await W.B.los(); W.von('bereit'); W.pass(w, 5); expect(W.art('stand')).toEqual([]); expect(W.b()).toMatchObject({ phase: 'fehler', grund: 'daten' }); expect(W.b().src).toBeTruthy(); W.pass(voll(), 6); expect(W.b().phase).toBe('laden'); W.von('gezeigt'); expect(W.b().phase).toBe('seite')
+    const W = welt(), w = voll(); w.delete('D2'); expect(startFehlt(w)).toEqual(['D2']); await W.B.los(); W.von('bereit'); W.pass(w, 5); expect(W.art('stand')).toEqual([]); expect(W.b()).toMatchObject({ phase: 'fehler', grund: 'daten' }); expect(W.b().src).toBeTruthy(); W.pass(voll(), 6); expect(W.b().phase).toBe('laden'); W.von('gezeigt'); expect(W.b().phase).toBe('seite')
     W.G.gib({ gelesen: null, werte: voll(), nichtGelesen: [{ was: 'Neue Daten' }], lesung: null }); expect(W.art('stand').at(-1)).toMatchObject({ gelesen: '1970-01-01T00:00:00.006Z', nichtGelesen: [{ was: 'Neue Daten' }] }); W.B.stop()
   })
   const ohne = (k, x) => { const w = voll(x); w.delete('Z_' + k); return w }, d3 = (W) => JSON.parse(W.art('stand').filter((x) => x.d3).at(-1).d3)
@@ -262,6 +287,13 @@ describe('bühne', () => {
     const still = vi.spyOn(console, 'error').mockImplementation(() => {}), W = welt({ letzte: L }); await W.B.los(); W.B.geladen(W.el); expect(W.b().phase).toBe('laden'); W.von('zurueck'); expect(W.zu).toHaveBeenCalledTimes(1); const n = W.A.wecken.mock.calls.length; W.von('lesen'); expect(W.A.wecken.mock.calls.length).toBe(n + 1); W.von('fehler', { grund: 'x' }); expect(W.b()).toMatchObject({ phase: 'fehler', grund: 'start' }); W.von('gezeigt'); W.von('fehler', { grund: 'y' }); expect(W.b().phase).toBe('seite')
     W.B.geladen({ contentWindow: {} }); expect(W.b()).toMatchObject({ phase: 'fehler', grund: 'seite', src: null }); W.B.stop(); const X = welt(); await X.B.los(); vi.advanceTimersByTime(GEDULD_MS); expect(X.b()).toMatchObject({ phase: 'fehler', grund: 'seite' }); X.B.stop(); still.mockRestore()
   })
+  it('Ausfall: die Seite kommt nicht → gesagt, mit der Uhrzeit der letzten Lesung ; beim Netz sofort von selbst, sonst alle 15 s, offline nie', async () => {
+    let da = false; const W = welt({ letzte: L, netzDa: () => da }); await W.B.los(); W.B.geladen({ contentWindow: {} }); expect(W.b()).toMatchObject({ phase: 'fehler', grund: 'seite', src: null, stand: 11000 })
+    const n = W.bilder.length; await vi.advanceTimersByTimeAsync(WIEDER_SEITE_MS * 4); expect(W.bilder.length).toBe(n)   // offline: kein Flackern
+    da = true; W.B.netzWieder(); await ruhe(); expect(W.b()).toMatchObject({ phase: 'laden', src: SEITE + '?n=2' }); W.B.geladen({ contentWindow: {} }); await vi.advanceTimersByTimeAsync(WIEDER_SEITE_MS); expect(W.b()).toMatchObject({ phase: 'laden', src: SEITE + '?n=3' })
+    W.B.rahmenSetzen(W.el); W.von('bereit'); W.von('gezeigt'); expect(W.b()).toMatchObject({ phase: 'seite', grund: null }); const m = W.bilder.length; W.B.netzWieder(); await vi.advanceTimersByTimeAsync(WIEDER_SEITE_MS * 2); expect(W.bilder.slice(m).every((b) => b.src === SEITE + '?n=3')).toBe(true); W.B.stop()   // eine gezeigte Stadt wird nie neu geladen
+    const X = welt({ netzDa: () => true }); await X.B.los(); X.B.geladen({ contentWindow: {} }); const x = X.bilder.length; X.B.stop(); X.B.netzWieder(); await vi.advanceTimersByTimeAsync(WIEDER_SEITE_MS * 2); expect(X.bilder.length).toBe(x)
+  })
 })
 
 describe('Leiste der App über dem Rahmen', () => {
@@ -269,6 +301,13 @@ describe('Leiste der App über dem Rahmen', () => {
     let z = '9800', da = true; const stil = new Map(), el = { eigen: 1, dataset: {}, style: { setProperty: (k, v) => stil.set(k, v), removeProperty: (k) => stil.delete(k) } }, l = { getBoundingClientRect: () => ({ top: 0, bottom: 80, height: 80 }) }; let tick = null; const aus = vi.fn()
     const w = { document: { documentElement: {}, querySelectorAll: () => (da ? [l] : []) }, getComputedStyle: (x) => (x === l ? { zIndex: z, display: 'flex' } : x === el ? { zIndex: '9000' } : { fontSize: '16px' }), setInterval: (f) => { tick = f; return 7 }, clearInterval: aus }
     const ab = bandFolgen(el, w); expect(stil.get('--pfh-oben')).toBe('5rem'); expect(el.dataset.band).toBe('1'); z = '1'; tick(); expect(stil.size).toBe(0); expect(el.dataset.band).toBeUndefined(); z = '9800'; tick(); expect(stil.size).toBe(1); da = false; tick(); expect(stil.size).toBe(0); ab(); expect(aus).toHaveBeenCalledWith(7)
+  })
+  it('kommt, wächst oder geht eine Leiste, wird vor dem nächsten Bild gemessen, nicht erst mit der Uhr ; anderes im Dokument misst nichts', () => {
+    let u = 0, auge = null, gemessen = 0; const zu = vi.fn(), l = { getBoundingClientRect: () => ({ top: 0, bottom: u, height: u }) }, stil = new Map(), el = { dataset: {}, style: { setProperty: (k, v) => stil.set(k, v), removeProperty: (k) => stil.delete(k) } }
+    const w = { document: { body: {}, documentElement: {}, querySelectorAll: () => { gemessen++; return u ? [l] : [] } }, getComputedStyle: (x) => (x === l ? { zIndex: '9800', display: 'flex' } : x === el ? { zIndex: '9000' } : { fontSize: '16px' }), setInterval: () => 1, clearInterval: () => {}, MutationObserver: class { constructor(f) { auge = f } observe() {} disconnect() { zu() } } }
+    const kn = (ja) => ({ nodeType: 1, matches: () => ja, querySelector: () => null, closest: () => (ja ? {} : null) }), app = kn(false), leiste = kn(true), ab = bandFolgen(el, w); expect(stil.size).toBe(0)
+    u = 37; auge([{ target: app, addedNodes: [leiste], removedNodes: [] }]); expect(stil.get('--pfh-oben')).toBe('2.3125rem'); u = 80; auge([{ target: { nodeType: 3, parentElement: leiste }, addedNodes: [], removedNodes: [] }]); expect(stil.get('--pfh-oben')).toBe('5rem')
+    const n = gemessen; auge([{ target: app, addedNodes: [kn(false)], removedNodes: [] }]); expect(gemessen).toBe(n); u = 0; auge([{ target: app, addedNodes: [], removedNodes: [leiste] }]); expect(stil.size).toBe(0); ab(); expect(zu).toHaveBeenCalled()
   })
   it('zwei Leisten untereinander: die Seite beginnt unter der letzten ; eine Leiste weiter unten in der App zählt nicht', () => {
     const el = {}, lage = (...x) => { const l = x.map(([top, bottom]) => ({ getBoundingClientRect: () => ({ top, bottom, height: bottom - top }) })); return { document: { querySelectorAll: () => l }, getComputedStyle: (e) => (e === el ? { zIndex: '9000' } : { zIndex: '9800', display: 'flex' }) } }

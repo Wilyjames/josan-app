@@ -45,6 +45,8 @@ for (const tracker of [false, true]) for (const flagge of [false, true]) {
 // accessible — diff exact : `data-testid="nt-antrag-zu" onClick=` → `data-testid="nt-antrag-zu" aria-label={tt("Schließen")} onClick=`.
 // Tracker ALLUMÉ seulement, « antrag » (2 empreintes) regelé par M11_MD5_AUSGABE (4074b7e8… → 7b13381c…). Preuve : le
 // même rendu SANS cet attribut redonne les 36 empreintes de BASE à l'octet. Clé du modèle éteinte, Tracker éteint : inchangés.
+// 23.12.2026 (C2-BAUSTELLE-GANZ) : la colonne « Offen » ne compte que les Nachträge beantragt ; elle le dit (« Beantragt », « Beantragt netto »).
+// Un Entwurf de 284 € se lisait « noch offen » en haut et « Offen 0 » ici. Seules les 4 empreintes « register » changent.
 const BASE = {
   "lv t=false f=false cockpit": "aed5a10de4fea4f08793b34958fcc6e4",
   "lv t=false f=false alarm": "aed5a10de4fea4f08793b34958fcc6e4",
@@ -54,7 +56,7 @@ const BASE = {
   "lv t=false f=false los:los_010": "aed5a10de4fea4f08793b34958fcc6e4",
   "lv t=false f=false los:los_013": "aed5a10de4fea4f08793b34958fcc6e4",
   "lv t=false f=false antrag": "aed5a10de4fea4f08793b34958fcc6e4",
-  "register t=false f=false": "47cc2e8636541e13b28e2c21d595a196",
+  "register t=false f=false": "16e299b3c357c8603086bdeecec5c2b1",
   "lv t=false f=true cockpit": "aed5a10de4fea4f08793b34958fcc6e4",
   "lv t=false f=true alarm": "aed5a10de4fea4f08793b34958fcc6e4",
   "lv t=false f=true lose": "aed5a10de4fea4f08793b34958fcc6e4",
@@ -63,29 +65,32 @@ const BASE = {
   "lv t=false f=true los:los_010": "aed5a10de4fea4f08793b34958fcc6e4",
   "lv t=false f=true los:los_013": "aed5a10de4fea4f08793b34958fcc6e4",
   "lv t=false f=true antrag": "aed5a10de4fea4f08793b34958fcc6e4",
-  "register t=false f=true": "47cc2e8636541e13b28e2c21d595a196",
+  "register t=false f=true": "16e299b3c357c8603086bdeecec5c2b1",
   "lv t=true f=false cockpit": "2a9595b5fec7ea52e6f5ac7d537b563a",
-  "lv t=true f=false alarm": "b4898b2bbeabd85c8d97e9defab5998c",
+  "lv t=true f=false alarm": "9ce9637fa9aee6a309d73121159d758c",
   "lv t=true f=false lose": "c0e5662f5bba12834fa2c0e8dd410c20",
   "lv t=true f=false parameter": "c1b8ba9c4d4ee5eef2b09d8cb50f1430",
   "lv t=true f=false lv": "5063c8cbd2a52b2fde399502d4c8ee80",
-  "lv t=true f=false los:los_010": "7e3829f884850f0be0baad375f303e85",
-  "lv t=true f=false los:los_013": "3af81f890f8e6753f301daae45a06416",
-  "lv t=true f=false antrag": "7b13381c6eb3f8fb936b1cc7c1af71df",
+  "lv t=true f=false los:los_010": "5c827d8e9822595012851743632f9f4d",
+  "lv t=true f=false los:los_013": "81051f2263000ca27fe342490cc482e2",
+  "lv t=true f=false antrag": "937c5b6a14cddfc6bdfdd93f4331bf2b",
   "register t=true f=false": "47cc2e8636541e13b28e2c21d595a196",
   "lv t=true f=true cockpit": "2a9595b5fec7ea52e6f5ac7d537b563a",
-  "lv t=true f=true alarm": "b4898b2bbeabd85c8d97e9defab5998c",
+  "lv t=true f=true alarm": "9ce9637fa9aee6a309d73121159d758c",
   "lv t=true f=true lose": "c0e5662f5bba12834fa2c0e8dd410c20",
   "lv t=true f=true parameter": "c1b8ba9c4d4ee5eef2b09d8cb50f1430",
   "lv t=true f=true lv": "5063c8cbd2a52b2fde399502d4c8ee80",
-  "lv t=true f=true los:los_010": "7e3829f884850f0be0baad375f303e85",
-  "lv t=true f=true los:los_013": "3af81f890f8e6753f301daae45a06416",
-  "lv t=true f=true antrag": "7b13381c6eb3f8fb936b1cc7c1af71df",
+  "lv t=true f=true los:los_010": "5c827d8e9822595012851743632f9f4d",
+  "lv t=true f=true los:los_013": "81051f2263000ca27fe342490cc482e2",
+  "lv t=true f=true antrag": "937c5b6a14cddfc6bdfdd93f4331bf2b",
   "register t=true f=true": "47cc2e8636541e13b28e2c21d595a196",
 };
 // 13.12.2026 (t7, décision Z1) · Q10 a11y c7a85cb55b : le bouton ✕ du NT-Antrag (TrackerAntrag.jsx:80, data-testid « nt-antrag-zu »)
 // reçoit aria-label="Schließen" — un attribut, rien d'autre (diff de rendu vérifié contre la prod 26c651ae57) ; les 2 empreintes
 // « antrag » sous Tracker ALLUMÉ regelées par M11_MD5_AUSGABE (lv t=true f=false ; lv t=true f=true). Tracker éteint : à l'octet.
+// 23.12.2026 (P1-PROJEKTE) : 6 empreintes sous Tracker allumé (alarm, los:*) regelées — Mengen écrites « 2.520 » partout et « – » au lieu de
+// « 0 » pour un LN jamais payé ; prouvé : trackerDaten.js, TrackerLos.jsx et TrackerAlarm.jsx d'avant remis, les 36 d'hier reviennent.
+// Même jour, lot 3 : les 2 empreintes « antrag » (« 1.260 » au lieu de « 1260 ») ; TrackerAntrag.jsx d'avant remis, elles reviennent.
 // Horloge figée au jour où BASE fut gelé (03.12.2026) : le rendu « antrag » porte la date du jour — sans elle, le banc
 // rougit chaque nouveau jour sans qu'aucun octet de code ne change (constaté le 04.12 : prod @e379d421f4 et branche identiques 36/36).
 beforeEach(() => { queryClient.clear(); vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(new Date("2026-12-03T12:00:00+01:00")); });

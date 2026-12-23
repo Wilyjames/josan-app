@@ -2384,6 +2384,11 @@ export function kontrollenVon(tor) {
       if (g === name) return false;
       if (erklaert && g === erklaert) return true;            // la paire déclarée, vérifiée ici
       if (!IDIOM.rueckweg.test(g)) return false;
+      // 23.12.2026 (C4-GARDES) — UN RETOUR QUI NOMME SON ALLER NE DÉFAIT QUE LUI. `mehrleistungWiederOeffnen` défait
+      // `mehrleistungUebernehmen` ; le nom et un champ commun l'appariaient aussi à `mehrleistungMelden` et à
+      // `mehrleistungBestaetigen`, qu'il ne défait pas : deux faux verts. Sans déclaration, rien ne change.
+      const seinHin = tor.geschwisterHin instanceof Map ? tor.geschwisterHin.get(g) : null;
+      if (seinHin && seinHin !== name && geschwister.has(seinHin)) return false;
       // Le nom seul ne fait plus la paire : « même repository, un nom qui
       // ressemble à un retour » appariait `zuweisen` au premier
       // `…Zuruecknehmen` venu. On demande la racine OU le radical, et dans
@@ -3009,8 +3014,9 @@ function portenAusRepo(repo, ctx) {
   //  un champ commun. La paire DECLAREE (`@rueckweg <soeur>`) garde sa
   //  priorite : une declaration verifiee vaut mieux qu'une deduction.
   // ============================================================
-  const geschwisterFelder = new Map();
+  const geschwisterFelder = new Map(), geschwisterHin = new Map();   // …Hin : ce que chaque sœur déclare défaire (`@rueckweg`)
   for (const m of repo.methoden) {
+    geschwisterHin.set(m.name, rueckwegErklaert(zeilen, m.zeile));
     const kp = korpusVon(m, zeilen, nz, objekte, funktionen);
     geschwisterFelder.set(m.name, felderVon(kp));
   }
@@ -3040,7 +3046,7 @@ function portenAusRepo(repo, ctx) {
       geschwister: namen,
       // BUGS-947 · JOSAN-V2-007 — les CHAMPS que chaque soeur ecrit, pour que
       // l'appariement d'un retour se mesure au lieu de se deviner sur le nom.
-      geschwisterFelder,
+      geschwisterFelder, geschwisterHin,
       rueckwegErklaert: rueckwegErklaert(zeilen, m.zeile),
       // La carte des appuis qui consultent le verrou du mois (BUGS-947, L15).
       monatsPruefer,
@@ -3192,7 +3198,7 @@ function portenAusRepo(repo, ctx) {
       })(),
     };
     tor.kontrollen = kontrollenVon(tor);
-    delete tor.signatur; delete tor.geschwister; delete tor.name; delete tor.rueckwegErklaert;
+    delete tor.signatur; delete tor.geschwister; delete tor.geschwisterHin; delete tor.name; delete tor.rueckwegErklaert;
     delete tor.grundAmSchirm; delete tor.glocken; delete tor.gruendePruefer;
     delete tor.rechtePruefer; delete tor.primitivBelegt; delete tor.monatsPruefer;
     delete tor.wache; delete tor.duldung; delete tor.monatsModul; delete tor.ohneSpur;

@@ -71,7 +71,7 @@ describe("② un tarif masqué : ni gratuit, ni le meilleur", () => {
   });
   it("une hypothèse saisie complète la somme et se dit comme telle ; « 0 », « abc » et le vide ne sont pas des prix", async () => {
     const { b, x } = await spiel([person("SA2")]), r = mit(x, "Dora SA-4").r, p = preise({ nacht: () => null });
-    const k = K.optionKosten(b, r, p, { nacht: "82,50" }); expect(k).toMatchObject({ summe: 382.5, annahme: true }); expect(K.kostenWort(k).text).toContain("deiner Annahme");
+    const k = K.optionKosten(b, r, p, { nacht: "82,50" }); expect(k).toMatchObject({ summe: 382.5, annahme: true }); expect(K.optionKosten(b, r, p, { nacht: "82.5" }).summe).toBe(382.5);   /* P1 23.12 : « 82.5 » se lisait 825 */ expect(K.kostenWort(k).text).toContain("deiner Annahme");
     for (const v of ["0", "abc", "", "-5"]) expect(K.optionKosten(b, r, p, { nacht: v }).summe).toBe(null);
     expect(K.optionKosten(b, r, preise(), { nacht: "1", km: "1" }).summe).toBe(370);   // une hypothèse ne remplace jamais un prix connu
   });

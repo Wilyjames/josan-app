@@ -14,6 +14,8 @@ La Lage entière (33 000 points de haut au téléphone) était montée et calcul
 1. Les blocs sous les chiffres (Regelkreis, Mein Zwilling, Lage V2, Vorausblick, Ketten, Fristen, Ziele, Relais, Radar, « Mehr ») et la phrase « Josan : … » se montent dès que les chiffres sont peints, un bloc par tâche. Un premier geste (défiler, toucher, clavier), ou 9 s au plus, les fait monter sans attendre les chiffres.
 2. Le Versandtermin et la Messung partent avec la première vague de lectures (`leitstandVorziehen`, clé `perf:planspiel_schnell_1222`, déjà AN).
 3. Une feuille ou un morceau de code qui arrive dans `<head>` est ajouté nu, ses attributs aussitôt après, dans la même tâche (`src/lib/kopfLeicht1223.js`). Sans cela, chaque ajout refaisait le style de toute la page : 40 à 51 ms sans frein, contre 0,7 à 2,4 ms (avec `VITE_PERF_CSS_ENTFALTEN_1223`, qui retire l'autre cause).
+4. Le calcul de la semaine V2 (`lauf`) ne tourne plus pendant le rendu : « Josan : … », Lage V2, Tafel, Einsatzleitung, « Nächste 24 Std. » et « Gesamtstand » attendent que l'état ne bouge plus (0,4 s) et passent par le Worker existant (`perf:lauf_worker_1218`, déjà AN) : `src/modules/v2/anschluss/laufRuhig1223.js`. D'ici là, le dernier état compté du même jour, sinon « nicht gelesen ». Réserve et gain de la Tafel se calculent chacun dans sa tâche (`src/hooks/useSpaeter1223.js`).
+5. Les signaux V2 de « Mein Zwilling » dans la Lage lisent le dernier état compté et se redessinent quand le nouveau est prêt (`signalStand`, `src/modules/tagesbericht/ruhigeSignale1223.jsx`), au lieu de recompter la semaine à chaque dessin.
 
 Rien n'est retiré : la page finie est la même, nœud pour nœud (comparée au banc).
 

@@ -228,7 +228,7 @@ create temp table banc_aus (id text, art text, titel text, bereich text, was tex
 create or replace function pg_temp.empf(p text) returns text language sql as $f$ select (select string_agg(e ->> 'profil', ',' order by e ->> 'profil') from jsonb_array_elements(public.zwilling_verteilung(p) -> 'empfang') e) $f$;
 create or replace function pg_temp.darf(p text) returns text language sql as $f$ select string_agg(public.zwilling_autonomie_darf(p, n)::text, ',' order by n) from generate_series(1, 4) n $f$;
 do $$
-declare k record; a0 text; a1 text; a2 text; n text[]; s0 int; s1 int;
+declare k record; a0 text; a1 text; a2 text; n text[]; s0 int; s1 int; eigen boolean;
 begin
   for k in select * from public.zwilling_katalog order by id loop
     begin
@@ -241,9 +241,10 @@ begin
     exception when others then insert into banc_aus (id, art, heute, beweis, grund) values (k.id, 'verteilung', array_to_string(k.profile, ','), 'abgelehnt', sqlerrm);
     end;
     begin
+      eigen := exists (select 1 from public.zwilling_autonomie a where a.katalog_id = k.id);   -- une valeur propre (posée ou livrée) se remet ; une valeur héritée se rend
       a0 := pg_temp.darf(k.id); s0 := public.zwilling_autonomie_stufe(k.id); s1 := case when a0 like 'true,true%' then 1 else 2 end;
       perform public.zwilling_autonomie_setzen(k.id, s1, 'Banc'); a1 := pg_temp.darf(k.id);
-      perform public.zwilling_stufe_loesen('zeile:' || k.id, 'Banc Messung'); a2 := pg_temp.darf(k.id);
+      if eigen then perform public.zwilling_autonomie_setzen(k.id, s0, 'Banc'); else perform public.zwilling_stufe_loesen('zeile:' || k.id, 'Banc Messung'); end if; a2 := pg_temp.darf(k.id);
       insert into banc_aus values (k.id, 'autonomie', null, null, 'Was der Zwilling bei dieser Aufgabe allein darf', s0::text, s1::text, a0, a1, a2,
         case when a0 is distinct from a1 and a0 is not distinct from a2 then 'gemessen' else 'wirkt nicht' end, null);
     exception when others then insert into banc_aus (id, art, heute, beweis, grund) values (k.id, 'autonomie', s0::text, 'abgelehnt', sqlerrm);

@@ -251,7 +251,7 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
                           {"✓ Freigegeben " + euro(a.betragFreigegeben) + (fahrtenText(fahrtenDerAnfrage(a)) ? " — für " + (fahrtenText(fahrtenFreigegebenDer(a), { immer: true }) || "—") : "")}
                         </i>}{tagAbsageAn() && fahrtenAbgesagtDer(a).length > 0 && <i className="mx-r" data-testid="mx-tk-absage">{"✕ Abgesagt: " + absageText(fahrtenAbgesagtDer(a))}</i>}
                         {a.beleg && a.beleg.status !== "fehlt" && <i>
-                          {"Beleg " + euro(a.beleg.belegBetrag) + (hatTeile(a.beleg) ? " · " + a.beleg.teile.length + " Tankbelege" : "")}
+                          {"Beleg " + euro(a.beleg.belegBetrag) + (hatTeile(a.beleg) ? " · " + a.beleg.teile.length + (a.beleg.teile.length === 1 ? " Tankbeleg" : " Tankbelege") : "")}
                         </i>}{a.beleg && a.beleg.stellvertretend && <i data-testid="mx-tk-stellvertretend">{"🛈 " + markeText(a.beleg.stellvertretend)}</i>}{a.beleg && a.beleg.status === "fehlt" && letzteAblehnung(a.beleg) && <i className="mx-r" data-testid="mx-tk-abgelehnt">{"✕ abgelehnt: " + letzteAblehnung(a.beleg).grund}</i>}
                         {fehlt && <i className="mx-r">
                           <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">

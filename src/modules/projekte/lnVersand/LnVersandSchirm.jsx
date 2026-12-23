@@ -15,6 +15,7 @@ import { ersatzSatz } from "./lnMailErsatz.js"; import * as K from "./lnMailRege
 import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { versandStandAn, versandStand, versandStandDokumente } from "./lnVersandStand.js";   // M3-LN (08.12) : « Stand je KW » sous ln:offenbach_signal_1208 (AUS = hier)
 import LnVersandVorschauVoll from "./LnVersandVorschauVoll.jsx";   // M3 (12.12) : la Vorschau = l'e-mail entier, pièces jointes comprises (clé ln:versand_vorschau_voll_1212, AUS = hier)
+import { ruecklaufUebernehmen } from "./lnRuecklauf.js"; import LnVersandLage from "./LnVersandLage.jsx";   // P5 23.12 : ce qui est parti, ce qui manque, le oui d'une personne
 import { ersatzAn, wirksam, vorschauVollAn, einladungMsAn, lnMailLaden, absenderAnlegen, absenderAendern, einstellungenSpeichern, lnMailAufruf, eingangErledigen, eingangDatei } from "./lnVersandDaten.js";
 
 const REITER = [["absender", "Absender"], ["empfaenger", "Empfänger"], ["nachricht", "Standardnachricht"], ["zeitplan", "Zeitplan"], ["verlauf", "Verlauf"]];
@@ -73,7 +74,7 @@ const ART_TEXT = { termin: "Termin", nachtrag: "Nachtrag", manuell: "Manuell", e
 const de = (iso) => (iso ? new Date(iso).toLocaleString("de-DE", { timeZone: K.ZEITZONE, dateStyle: "short", timeStyle: "short" }) : "–");
 const liste = (a) => (Array.isArray(a) ? a.join(", ") : "");
 
-export default function LnVersandSchirm({ projekte = [], drole = "", akteur = "", toast = null }) {
+export default function LnVersandSchirm({ projekte = [], drole = "", akteur = "", toast = null, onProjekt = null }) {
   const [reiter, setReiter] = useState("absender");
   const [scope, setScope] = useState("*");
   const [d, setD] = useState(null);
@@ -127,6 +128,7 @@ export default function LnVersandSchirm({ projekte = [], drole = "", akteur = ""
           <option value="*">{tt("Standard (alle Projekte)")}</option>
           {buero.map((p) => <option key={p.id} value={String(p.id)}>{p.titel || p.id}</option>)}
         </JosanWahl></label>
+      {d && <LnVersandLage onProjekt={onProjekt} akteur={akteur} d={d} buero={buero} scope={scope} darfSchreiben={darfSchreiben} darfSenden={darfSenden} laden={laden} sag={sag} zeige={(k, x) => { setScope(k); setReiter(x); if (reiterRef.current) reiterRef.current.scrollIntoView({ block: "start" }); }} />}
       <nav ref={reiterRef} className="pa2-reiter lnv-reiter" role="tablist" aria-label={tt("LN-Versand")}>
         {REITER.map(([id, label]) => <button key={id} type="button" role="tab" aria-selected={reiter === id} className={"pa2-reit" + (reiter === id ? " pa2-reit-an" : "")} onClick={() => setReiter(id)}>{tt(label)}</button>)}
       </nav>
@@ -318,14 +320,9 @@ function Verlauf({ d, buero, scope, darfSenden, akteur, laden, sag }) {
   };
   const bestaetigen = async (e, dokId) => {
     try {
-      const data = await eingangDatei(e.id);
-      if (!data) throw new Error("datei");
-      const v = d.versandLn.find((l) => l.dok_id === dokId);
-      const r = await dokumentAblage.rueckgabe(dokId, { datei: { name: e.anhang_name, data }, version: v ? v.version : null, von: akteur || null });
-      if (r && r.ok === false) throw new Error(r.grund || "rueckgabe");
-      await eingangErledigen(e.id, "bestaetigt", dokId);
+      await ruecklaufUebernehmen({ eingang: e, dokId, versandLn: d.versandLn, von: akteur || null, datei: eingangDatei, rueckgabe: (id, w) => dokumentAblage.rueckgabe(id, w), erledigen: eingangErledigen });
       sag(tt("Rücklauf zum LN gelegt."));
-    } catch { sag(tt("Rücklauf konnte nicht übernommen werden.")); }
+    } catch (x) { const t = x && x.refus && (x.refus.text || x.refus.label); sag(t ? `${tt("Rücklauf konnte nicht übernommen werden.")} ${tt(t)}` : tt("Rücklauf konnte nicht übernommen werden.")); }
     await laden();
   };
   return (

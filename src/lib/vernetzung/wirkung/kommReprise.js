@@ -21,12 +21,12 @@ import { chatMerker } from "../../../modules/dispoteam/komm/chatMerker.js";
 import { dmStumm } from "../../../modules/dispoteam/komm/dmStumm.js";
 import { postfachAktionen } from "../../../modules/dispoteam/komm/postfachAktionen.js";
 import { koordinationRepository } from "../../../modules/koordination/repository.js";
+import { fensterSchritt } from "../fensterServer1223.js";   // C2-PLAFONDS lot 4
 import { anforderungenRepository } from "../../../modules/anforderungen/anforderungen.js";
+import { grundVon, wer } from "../wer.js";
 
 const txt = (v) => (v == null ? "" : String(v).trim());
 const liste = (v) => txt(v).split(",").map((x) => x.trim()).filter(Boolean);
-const WER = "Zwilling";
-const GRUND = "Vorschlag des Zwillings";
 const RUECK = "Rückgängig (Zwilling)";
 const UNWIDERRUF = "Ohne Rückweg in der Porte: nur nach Ja";
 
@@ -44,6 +44,7 @@ export const KOMM_GRUENDE = Object.freeze({
   NAMENS: "Handlung der Abteilung selbst: der Zwilling schreibt nicht in ihrem Namen",
   DEMO: "Kein Vorführtermin ist gespeichert: Demodaten legt der Zwilling nicht ungefragt an",
   MA: "Handlung des Mitarbeiters selbst",
+  SERVER: "Der Server archiviert beantwortete Fäden selbst, 30 Tage nach der letzten Antwort",
 });
 const G = KOMM_GRUENDE;
 const nur = (grund, deckel = 1) => ({ deckel, deckelGrund: grund });
@@ -60,13 +61,16 @@ const GRUPPE_SENDEN = paar((c) => ({ gruppe: txt(c.gruppe), id: txt(c.id) || neu
   async (e) => { await gruppenServer.zurueckziehen(e.id); });
 const GRUPPE_ANLEGEN = drei((c) => ({ name: txt(c.name), typ: txt(c.typ) || "allgemein", mitglieder: txt(c.mitglieder) }),
   async (e) => { const id = await gruppenServer.anlegen(e.name, e.typ, liste(e.mitglieder)); return { id: txt(id && (id.id || id)) }; });
-const STATUS = (status) => drei((c) => ({ id: txt(c.id) }), async (e) => { await koordinationRepository.todoStatus({ id: e.id, status, wer: WER }); return { id: e.id, status }; });
+const STATUS = (status) => drei((c) => ({ id: txt(c.id) }), async (e, ctx) => { await koordinationRepository.todoStatus({ id: e.id, status, wer: wer(ctx) }); return { id: e.id, status }; });
 const AUFGABE_NEU = (quelle) => paar((c) => ({ titel: txt(c.titel), besitzerRolle: txt(c.besitzerRolle), beschreibung: txt(c.beschreibung), prioritaet: txt(c.prioritaet) || "wichtig" }),
-  async (e) => { const t = await koordinationRepository.todoSpeichern({ ...e, quelle, zugewiesenVon: WER }); return { id: txt(t && t.id) }; },
+  async (e, ctx) => { const t = await koordinationRepository.todoSpeichern({ ...e, quelle, zugewiesenVon: wer(ctx) }); return { id: txt(t && t.id) }; },
   async (e, ctx, ergebnis = {}) => { if (ergebnis.id) await koordinationRepository.todoLoeschen(ergebnis.id, RUECK); });
 const ARCHIV_KONV = drei((c) => ({ konvId: txt(c.konvId), drole: txt(c.drole) || null }),
-  async (e) => { await chatRepository.archivieren(e.konvId, { akteur: WER, drole: e.drole, grund: GRUND }); return { konvId: e.konvId }; });
-const ALLE_ENTFERNEN = drei((c) => ({ id: txt(c.id) }), async (e) => { await teamServer.alleEntfernen(e.id, GRUND); return { id: e.id }; });
+  async (e, ctx) => { await chatRepository.archivieren(e.konvId, { akteur: wer(ctx), drole: e.drole, grund: grundVon(ctx) }); return { konvId: e.konvId }; });
+/** C2-PLAFONDS lot 4 (23.12., clé zwilling:fenster_server_1223) : le serveur trouve le fil et l'archive ; l'app ne le lance pas elle-même (plafond 1) et sait le rouvrir. */
+const FADEN_SERVER = { entwurf: (c) => ({ konvId: txt(c.konvId), letzte: txt(c.letzte) }), deckel: 1, deckelGrund: G.SERVER,
+  ausfuehren: (e) => fensterSchritt("km.mitteilungen.fadenArchivieren.fadenArchivieren", e), rueckgaengig: async (e, ctx) => { await chatRepository.reaktivieren(e.konvId, { akteur: wer(ctx) }); } };
+const ALLE_ENTFERNEN = drei((c) => ({ id: txt(c.id) }), async (e, ctx) => { await teamServer.alleEntfernen(e.id, grundVon(ctx)); return { id: e.id }; });
 
 export const KOMM_REPRISE = Object.freeze({
   // ---------- notifications ----------
@@ -92,19 +96,20 @@ export const KOMM_REPRISE = Object.freeze({
   "km.chat.faktFaden.faktFadenSenden": nur(G.IDENTITAET, 2),
   // ---------- mitteilungen (setMsgs de la fenêtre) ----------
   "km.mitteilungen.maNachrichtBeantworten.gelesenQuittieren": nur(G.GELESEN),
-  ...nimm("mitteilungen.", ["maNachrichtBeantworten.nachrichtAnMaSenden", "maNachrichtBeantworten.nachrichtBearbeiten", "anAlle.anAlleSenden", "fadenArchivieren.fadenArchivieren"], nur(G.FENSTER_MSGS)),
+  ...nimm("mitteilungen.", ["maNachrichtBeantworten.nachrichtAnMaSenden", "maNachrichtBeantworten.nachrichtBearbeiten", "anAlle.anAlleSenden"], nur(G.FENSTER_MSGS)),
+  "km.mitteilungen.fadenArchivieren.fadenArchivieren": FADEN_SERVER,
   // ---------- todo (portes de la Koordination) ----------
   "km.todo.selbstAufgabe.selbstAufgabeAnlegen": AUFGABE_NEU("selbst"),
   ...nimm("todo.", ["selbstAufgabe.aufgabeStarten", "vorschlagUebernehmen.aufgabeStarten", "zugewieseneAufgabeBearbeiten.aufgabeStarten"], STATUS("in_arbeit")),
   ...nimm("todo.", ["selbstAufgabe.aufgabeErledigtMelden", "vorschlagUebernehmen.aufgabeErledigtMelden", "zugewieseneAufgabeBearbeiten.aufgabeErledigtMelden"], STATUS("erledigt")),
   "km.todo.vorschlagUebernehmen.vorschlagUebernehmen": nur(G.OBJEKT, 2),
   "km.todo.zugewieseneAufgabeBearbeiten.organisationVorschlagen": paar((c) => ({ id: txt(c.id), organisationDeadline: txt(c.organisationDeadline) }),
-    async (e) => { await koordinationRepository.todoOrganisation({ id: e.id, organisationDeadline: e.organisationDeadline, wer: WER }); return { id: e.id }; },
-    async (e) => { await koordinationRepository.todoOrganisationZurueckziehen({ id: e.id, wer: WER, grund: RUECK }); }),
+    async (e, ctx) => { await koordinationRepository.todoOrganisation({ id: e.id, organisationDeadline: e.organisationDeadline, wer: wer(ctx) }); return { id: e.id }; },
+    async (e, ctx) => { await koordinationRepository.todoOrganisationZurueckziehen({ id: e.id, wer: wer(ctx), grund: RUECK }); }),
   "km.todo.aufgabeZuweisen.aufgabeZuweisen": AUFGABE_NEU("zugewiesen"),
-  "km.todo.aufgabePruefen.aufgabePruefen": paar((c) => ({ id: txt(c.id) }),
-    async (e) => { await koordinationRepository.todoStatus({ id: e.id, status: "geprueft", wer: WER }); return { id: e.id }; },
-    async (e) => { await koordinationRepository.todoPruefungAufheben({ id: e.id, wer: WER, grund: RUECK }); }),
+  "km.todo.aufgabePruefen.aufgabePruefen": { vierAugen: true, ...paar((c) => ({ id: txt(c.id) }),
+    async (e, ctx) => { await koordinationRepository.todoStatus({ id: e.id, status: "geprueft", wer: wer(ctx) }); return { id: e.id }; },
+    async (e, ctx) => { await koordinationRepository.todoPruefungAufheben({ id: e.id, wer: wer(ctx), grund: RUECK }); }) },
   "km.todo.aufgabeWiederoeffnen.aufgabeWiederoeffnen": STATUS("offen"),
   "km.todo.berichtAnDieLeitung.berichtSenden": nur(G.NAMENS),
   // ---------- dispoteam ----------

@@ -33,7 +33,7 @@ import { istSitzungTot, sitzungTotMelden } from "./lib/sitzung-tot.js"; import L
 import { PROFIL_OFFLINE_KEY, ANMELDE_WELT_KEY } from "./lib/geraete-schluessel.js";
 // L6 · 01.10.2026 — module léger, sans portes ni PDF : la déconnexion efface la
 // Mappe du jour gardée pour unterwegs.
-import { ankunftGemerkt, ankunftVergessen, ankunftTokenHash } from "./lib/ankunft.js"; import { startseiteBeiAnmeldung, startseiteBeiAbmeldung } from "./lib/startAnsicht.js"; import { useStartWiederholt } from "./components/useStartWiederholt.js"; import { useStartWache } from "./components/StartWache.jsx"; import { START_WACHE_TEXT } from "./lib/startWache.js"; import { mappeVerwerfen } from "./lib/unterwegs-mappe.js"; import { spiegelVergessen, kontoWerteVergessen } from "./lib/storage.js"; import { schalterAn } from "./data/backendFlag.js"; /*C11-START*/ export const SPIEGEL_KONTO_SCHALTER = "lesen:spiegel_konto_marke"; export const SPIEGEL_KONTO_KEY = "spiegel-konto"; export function spiegelKontoPruefen(uid, { speicher = typeof localStorage === "undefined" ? null : localStorage, vergessen = () => { spiegelVergessen(); kontoWerteVergessen(); kopfBasisVergessen(); }, an = null } = {}) { try { if (!uid || !speicher || !(an === null ? schalterAn(SPIEGEL_KONTO_SCHALTER) : an)) return false; const vorher = speicher.getItem(SPIEGEL_KONTO_KEY); if (vorher === uid) return false; if (vorher) vergessen(); speicher.setItem(SPIEGEL_KONTO_KEY, uid); return !!vorher; } catch { return false; } } /*C11-ENDE*/ /* eslint-disable-line react-refresh/only-export-components -- les helpers restent ici, bancs lisant la source */   // SIM5 X14 — l'oubli du miroir appartient à son écrivain ; sur une seule ligne car AuthGate.jsx est cité par numéro de ligne (LAUF 4, l.909)
+import { ankunftGemerkt, ankunftVergessen, ankunftTokenHash } from "./lib/ankunft.js"; import { startseiteBeiAnmeldung, startseiteBeiAbmeldung } from "./lib/startAnsicht.js"; import { useStartWiederholt } from "./components/useStartWiederholt.js"; import { useStartWache } from "./components/StartWache.jsx"; import { START_WACHE_TEXT } from "./lib/startWache.js"; import { mappeVerwerfen } from "./lib/unterwegs-mappe.js"; import { spiegelVergessen, kontoWerteVergessen } from "./lib/storage.js"; import { schalterAn, karteNachholen } from "./data/backendFlag.js"; /*C11-START*/ export const SPIEGEL_KONTO_SCHALTER = "lesen:spiegel_konto_marke"; export const SPIEGEL_KONTO_KEY = "spiegel-konto"; export function spiegelKontoPruefen(uid, { speicher = typeof localStorage === "undefined" ? null : localStorage, vergessen = () => { spiegelVergessen(); kontoWerteVergessen(); kopfBasisVergessen(); }, an = null } = {}) { try { if (!uid || !speicher || !(an === null ? schalterAn(SPIEGEL_KONTO_SCHALTER) : an)) return false; const vorher = speicher.getItem(SPIEGEL_KONTO_KEY); if (vorher === uid) return false; if (vorher) vergessen(); speicher.setItem(SPIEGEL_KONTO_KEY, uid); return !!vorher; } catch { return false; } } /*C11-ENDE*/ /* eslint-disable-line react-refresh/only-export-components -- les helpers restent ici, bancs lisant la source */   // SIM5 X14 — l'oubli du miroir appartient à son écrivain ; sur une seule ligne car AuthGate.jsx est cité par numéro de ligne (LAUF 4, l.909)
 // BUGS-947 · L16 X9 — les deux clefs du monde d'exercice, LUES de leur
 // module et jamais recopiees : un nom en dur divergerait au premier
 // renommage, et la demonstration survivrait de nouveau en silence.
@@ -41,7 +41,7 @@ import { DEMO_KEY, AUFTRAG_KEY } from "./lib/tutorial/welt.js";
 // 03.09.2026, R23 — la regle des motifs de refus a quitte ce composant pour
 // `lib/sessionMeldungen.js` : elle etait injouable ici (aucun DOM montable).
 import { anmeldeFehlerText } from "./lib/sessionMeldungen.js"; import { neuesPasswortFehlerText, neuesPasswortPruefen } from "./modules/rechte/neuesPasswort.js";   // M1.ba-08 11.11 : Audit K4 31 #6/#14
-import { zuruecksetzenFehlerText } from "./modules/rechte/zuruecksetzen.js";   // M1.ba-08 11.11 : « Passwort vergessen? »
+import { zuruecksetzenFehlerText, ZURUECKSETZEN_ANGEFORDERT } from "./modules/rechte/zuruecksetzen.js";   // M1.ba-08 11.11 : « Passwort vergessen? »
 // 14.10.2026 — LA MÉMOIRE DES REFUS DE DROIT SUIT LE COMPTE (voir plus bas,
 // « L'APPAREIL PARTAGÉ »). Module sans aucun import, comme ses sœurs : cet
 // écran l'emporte pour rien au démarrage.
@@ -295,7 +295,7 @@ export default function AuthGate() {
   //    "ok"          profil lu
   // ============================================================
   const [zustand, setZustand] = useState("laedt"); const [ladeGrundS, setLadeGrundS] = useState(null);   // K4-MA-SPINNER : der GRUND eines Lade-/Anmeldefehlers (lib/ladeWache.js#ladeGrund), sichtbar im Fehlerschirm
-  const [versuch, setVersuch] = useState(0);           // « Erneut versuchen » relance l'effet
+  const [versuch, setVersuch] = useState(0); useEffect(() => { if (versuch) karteNachholen(); }, [versuch]);   // « Erneut versuchen » relance l'effet ; 23.12 (C4-ABNAHME-3) : geklickt oder von K11 wiederholt, fragt es auch app_config sofort noch einmal
   // 14.10.2026 · URGENCE (Proprietaire, Wortlaut 550) — l'onglet n'est plus cosmétique :
   // celui qui est allumé, laissé ou choisi, LIE la session à son monde
   // (lib/profil-laden.js, « DEUX PORTES, DEUX MONDES »). La bannière jaune
@@ -740,7 +740,7 @@ export default function AuthGate() {
     antwortDa = true;
     clearTimeout(anmeldeUhr.current); anmeldeUhr.current = null;
     setBusy(false);
-    if (anmeldeFehler) setErr(anmeldeFehlerText({ status: anmeldeFehler.status, name: anmeldeFehler.name, code: anmeldeFehler.code, message: anmeldeFehler.message }));
+    if (anmeldeFehler) setErr(anmeldeFehlerText({ status: anmeldeFehler.status, name: anmeldeFehler.name, code: anmeldeFehler.code, message: anmeldeFehler.message })); else setPw("");   // Z5 23.12 : le mot de passe ne reste pas derrière la porte — après 25 min sans geste (ou « Abmelden »), un seul appui rouvrait la session
   };
   // ============================================================
   //  03.09.2026 — R23 REJOUÉ PAR LA PORTE : « un "Abmelden" qui échoue
@@ -961,7 +961,7 @@ export default function AuthGate() {
     const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), { redirectTo: window.location.origin });
     setBusy(false);
     if (error) setErr(zuruecksetzenFehlerText(error));   // M1.ba-08 11.11 : aucun mot de passe saisi — jamais « E-Mail oder Passwort falsch »
-    else setInfo(tt("Falls ein Konto existiert, wurde eine E-Mail zum Zurücksetzen gesendet."));
+    else setInfo(tt(ZURUECKSETZEN_ANGEFORDERT));
   };
   const setNewPassword = async (e) => {
     e.preventDefault();

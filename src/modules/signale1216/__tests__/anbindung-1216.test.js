@@ -1,6 +1,6 @@
 // SIGNALE 16.12 — banc des points d'accroche (Glocke, Mein Zwilling) sous concept:signale_v2_1216. TZ=UTC et Europe/Berlin.
 import { describe, it, expect } from "vitest";
-import { glockeMitKanal, glockeKanalAnbringen, meinZwillingSignale, signaleAn, gesammelteIds } from "../anbindung.js";
+import { glockeMitKanal, glockeKanalAnbringen, meinZwillingSignale, signaleAn } from "../anbindung.js";
 import { SIGNALE_V2_SCHALTER, signaleFuerProfil } from "../signalPlan.js";
 
 const an = (k) => k === SIGNALE_V2_SCHALTER;
@@ -20,30 +20,32 @@ describe("Glocke", () => {
   it("AUS : la même liste, le même objet", () => {
     expect(glockeMitKanal(ZEILEN, false)).toBe(ZEILEN);
   });
-  it("AN : digest regroupé par type et par jour (non lues), still et sofort marqués, paie et inconnu intacts", () => {
+  it("AN : aucune cloche ne quitte la liste ; digest non lu = un groupe, still et sofort marqués, paie et inconnu intacts", () => {
     const r = glockeMitKanal(ZEILEN, true);
-    expect(r.map((x) => x.id)).toEqual(["a", "c", "d", "e", "f", "g", "h"]);
-    expect(r[0]).toMatchObject({ signalKanal: "digest", signalAnzahl: 2, signalGesammelt: ["b"] });
-    expect(r[2]).toMatchObject({ signalKanal: "digest" });
-    expect(r[2].signalGesammelt).toBeUndefined();
-    expect(r[3].signalKanal).toBe("sofort");
-    expect(r[4].signalKanal).toBe("still");
-    expect(r[5]).toBe(ZEILEN[6]);
-    expect(r[6]).toBe(ZEILEN[7]);
-    expect(gesammelteIds(r, "a")).toEqual(["b"]);
+    expect(r.map((x) => x.id)).toEqual(ZEILEN.map((x) => x.id));   // A4 23.12 : avant, « b » disparaissait sans un mot
+    expect(r[0]).toMatchObject({ signalKanal: "digest" });
+    expect(r[0].signalGruppe).toBeTruthy();
+    expect(r[1].signalGruppe).toBe(r[0].signalGruppe);
+    expect(r[3]).toMatchObject({ signalKanal: "digest" });
+    expect(r[3].signalGruppe).toBeUndefined();   // déjà lue
+    expect(r[4].signalKanal).toBe("sofort");
+    expect(r[5].signalKanal).toBe("still");
+    expect(r[6]).toBe(ZEILEN[6]);
+    expect(r[7]).toBe(ZEILEN[7]);
   });
-  it("le dépôt : AUS appelle l'ancien list tel quel ; AN lit le groupe entier", async () => {
+  it("AN : une alerte kritisch n'entre dans aucun groupe", () => {
+    const r = glockeMitKanal([ZEILEN[0], { ...ZEILEN[1], prioritaet: "kritisch" }], true);
+    expect(r).toHaveLength(2);
+    expect(r[1].signalGruppe).toBeUndefined();
+  });
+  it("le dépôt : AUS appelle l'ancien list tel quel ; AN : lire une cloche ne lit qu'elle", async () => {
     const gelesen = [];
     const mk = (f) => glockeKanalAnbringen({ list: async () => ZEILEN, markGelesen: async (w, id) => { gelesen.push(id); return id; } }, f);
-    const r0 = mk(aus);
-    expect(await r0.list("x")).toBe(ZEILEN);
-    await r0.markGelesen("x", "a");
-    expect(gelesen).toEqual(["a"]);
-    gelesen.length = 0;
+    expect(await mk(aus).list("x")).toBe(ZEILEN);
     const r1 = mk(an);
-    expect((await r1.list("x")).length).toBe(7);
+    expect((await r1.list("x")).length).toBe(ZEILEN.length);
     await r1.markGelesen("x", "a");
-    expect(gelesen).toEqual(["a", "b"]);
+    expect(gelesen).toEqual(["a"]);
   });
   it("monté une seule fois", () => {
     const repo = { list: async () => [] };

@@ -26,10 +26,10 @@ import { logEreignis } from "../../lib/verlauf.js"; import { schichtNeuFehler, s
 import { backendFuer, readFromKarte } from "../../data/backendFlag.js"; import { wochenArchivAn, archivierenFehler, archivEintraege, archivAusMagazin } from "./wochenArchiv.js"; import { chatZuruecknehmenAn, darfChatZuruecknehmen, chatZuruecknehmenKnopfAn, chatGlockeNachZuruecknehmen, chatZuruecknehmenGehalten } from "./chatZuruecknehmen.js"; // M2.reste-non-fait 12.11 : Wortlaut 523 ① (dossier KW par MA), collé — aucune ligne ne bouge
 import { queryClient } from "../../data/queryClient.js"; import { geldZuordnungAutopilot } from "./geldAutopilotLauf1214.js";
 import { packWeek } from "../../lib/woche.js";
-import { clean, euro } from "../../lib/format.js";
+import { clean, euro, zahlAusDe } from "../../lib/format.js";
 import { heuteMonat, berlinTag } from "../../lib/dates.js";
 import { demoPreviewDataUrl } from "../../lib/files.js";
-import { notificationsRepository } from "../notifications/repository.js"; import { glockeErledigtRaeumtAn, glockeIdWennAn } from "../notifications/erledigtRaeumt.js";   /* n°1061-a */
+import { notificationsRepository } from "../notifications/repository.js"; import { glockeErledigtRaeumtAn, glockeIdWennAn } from "../notifications/erledigtRaeumt.js";   /* n°1061-a */ import { glockenErledigt } from "../notifications/erledigtSieben1223.js"; const verlustGlockenWeg = (verluste, transaktionId) => glockenErledigt((verluste || []).filter((v) => v && v.transaktionId === transaktionId).map((v) => "ks-belegverlust:" + v.id));   /* A5 (23.12, clé) : le Beleg est là, ou la perte est de nouveau reconnue */
 // 04.09.2026 — LA RÉVISION D'UNE DÉCISION TRANCHÉE (audit ENTSCHEIDUNGEN-OHNE-
 // RUECKWEG, § « 1. KRAFTSTOFF — le module le plus fermé »). Trois portes de
 // retour s'ouvrent plus bas ; toutes trois demandent la MÊME chose que le
@@ -805,7 +805,7 @@ const kv = {
     // §11.1 — LE BELEG EST LÀ : la relance « Tankbeleg fehlt » n'a plus
     // d'objet. Elle se retire au lieu d'attendre que le Mitarbeiter la
     // marque lue — sinon il garde une cloche rouge pour un travail fait.
-    try { await notificationsRepository.zurueckziehen("beleg-fehlt:" + beleg.id); }
+    verlustGlockenWeg(S.belegverluste, transaktionId); try { await notificationsRepository.zurueckziehen("beleg-fehlt:" + beleg.id); }
     catch (e) { console.warn("[kraftstoff] Meldung zurückziehen", e); }
     // Miroir des notifications serveur : différence au MA, Prüfung au gestionnaire.
     if (diff < 0)
@@ -1573,7 +1573,7 @@ const kv = {
     await sSet(FUELREQ_KEY, { ...S,
       belegverluste: [...verluste, eintrag],
       anfragen: S.anfragen.map((x) => (x.id === tx.anfrageId ? { ...x, belegVerlust: true } : x)) });
-    await logEreignis({ domaene: "kraftstoff", aktion: "belegverlust", akteur: eintrag.akteur,
+    verlustGlockenWeg(verluste, transaktionId); await logEreignis({ domaene: "kraftstoff", aktion: "belegverlust", akteur: eintrag.akteur,
       grund: eintrag.grund, ref: transaktionId, details: { maId, monat } });
     return eintrag;
   },
@@ -4104,12 +4104,12 @@ async function teilannahmeMitTeilen(S, b, { angenommen, betrag, grund, kommentar
   }
   if (!an.length || !ab.length) throw new Error("Angenommene Dateien: mindestens eine, nicht alle, nur Dateien dieses Belegs");
   const sumAn = rund2(an.reduce((s, t) => s + (+t.betrag || 0), 0));
-  if (an.length > 1 && Math.abs(sumAn - rund2(+String(betrag).replace(",", "."))) > 0.005)
+  if (an.length > 1 && Math.abs(sumAn - rund2((zahlAusDe(betrag) ?? NaN))) > 0.005)
     throw new Error("Bei mehreren angenommenen Teilbelegen den Betrag je Teilbeleg prüfen");
   const jetzt = new Date().toISOString();
   const anIds = new Set(an.map((t) => t.id));
   const teile = b.teile.map((t) => (anIds.has(t.id)
-    ? teilNeuEntschieden(t, { status: "geprueft", betragGeprueft: an.length === 1 ? rund2(+String(betrag).replace(",", ".")) : rund2(+t.betrag || 0), geprueftAm: jetzt, geprueftVon: bearbeiter || null }, { jetzt, bearbeiter })
+    ? teilNeuEntschieden(t, { status: "geprueft", betragGeprueft: an.length === 1 ? rund2((zahlAusDe(betrag) ?? NaN)) : rund2(+t.betrag || 0), geprueftAm: jetzt, geprueftVon: bearbeiter || null }, { jetzt, bearbeiter })
     : teilNeuEntschieden(t, { status: "abgelehnt", betragGeprueft: null, ablehnung: { grund, kommentar: String(kommentar).trim(), am: jetzt, von: bearbeiter || null, teilannahme: true } }, { jetzt, bearbeiter })));
   const r = await teileSchreiben(S, b, teile, { tx, maId, jetzt }, { bearbeiter, rolle, schreibRechte, notiz: `Teilannahme (${grund})` });
   if (glockeErledigtRaeumtAn()) { try { await notificationsRepository.zurueckziehenAlle(["tankbeleg-eingereicht:" + b.id, "tankbeleg-ergaenzt:" + b.id]); } catch (e) { console.warn("[kraftstoff] Prüf-Glocken zurückziehen", e); } }

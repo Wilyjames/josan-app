@@ -46,7 +46,7 @@ import { qmLage } from "../qmLage.js"; import { QmRisikoPanel } from "../../zwil
 //  (App.jsx:4376, `bilanzLt` — deja garde par la vue « fuel », qui est
 //  l autorite du DROIT DE VOIR cette file) et passe la liste en propriete.
 //  Sans la propriete, la section dit honnetement qu elle n a rien lu.
-import { antwortLage } from "../../../lib/antwortzeit.js"; import { anzeigeTag } from "../../../lib/dates.js";   // 11.11.2026 · MOD-AUDIT 2
+import { antwortLage } from "../../../lib/antwortzeit.js"; import { anzeigeTag } from "../../../lib/dates.js"; import { useLeseFehler } from "../../../lib/leseFehlerHook.js";   // 11.11.2026 · MOD-AUDIT 2
 import { darfSchreiben, schreibRechteAktuell } from "../../../lib/roles.js";
 import { nachfassenRepository, nachfassGlockeLaeuten } from "../nachfassenRepository.js";
 //  TRAIN 5 (23.10) — « non decide » se demande au module des absences.
@@ -54,11 +54,11 @@ import { abwesenheitUnentschieden } from "../../abwesenheit/logic.js"; import Au
 
 /** Une ligne de fait, sous un espace. Elle NOMME, elle ne juge pas : la
  *  sévérité et la phrase viennent de la règle, comme partout ailleurs. */
-function Fakt({ e, onGehZu }) {
+const ZEICHEN = { blitz: "⚡", kette: "⛓", info: "ℹ" }; /* un fait du serveur porte le NOM de son pictogramme : jamais « blitz » en clair */ function Fakt({ e, onGehZu }) {
   return (
     <li className={`qmu-f qmu-${e.schwere || "info"}`} data-anker="qm.fakt"
       data-regel={e.regel} data-entscheidung={e.id} data-such-key={qmSchluessel(e)}>
-      <span className="qmu-f-ic" aria-hidden="true">{e.ic}</span>
+      <span className="qmu-f-ic" aria-hidden="true">{ZEICHEN[e.ic] || e.ic}</span>
       <span className="qmu-f-t">{tt(e.text)}</span>
       {e.anzahl != null && e.anzahl > 1
         ? <span className="qmu-z" data-anker="qm.fakt.anzahl">{e.anzahl}</span>
@@ -99,7 +99,7 @@ function Fakt({ e, onGehZu }) {
  *  n est pas une cle de dictionnaire » (regle de cet ecran, plus bas). L age
  *  vit donc dans sa pastille, a cote d un mot qui, lui, se traduit. */
 function NachfassTankanfragen({ profil, anfragen = null }) {
-  const [meldung, setMeldung] = useState(null);
+  const nichtGelesen = !!useLeseFehler("state:fuelreq");  const [meldung, setMeldung] = useState(null);
   const [laeuft, setLaeuft] = useState("");
   //  LE DERNIER REGARD, LU ICI ET EN UNE FOIS (`regardJe`). Il ne peut pas
   //  venir de la coque : dans `App.jsx` on REMPLACE et on n INSERE JAMAIS —
@@ -187,7 +187,7 @@ function NachfassTankanfragen({ profil, anfragen = null }) {
                 data-anfrage={a.id}>
                 {/* LES NOMS VOYAGENT HORS DU TEXTE : un salarie ne se traduit pas. */}
                 <span className="qmu-f-n">{a.maName || a.name || a.maId}</span>
-                <span>{tt("Werkstunden")}</span>
+                <span>{tt("wartet seit (Arbeitsstunden)")}</span>
                 <span className="qmu-z" data-anker="qm.nachfassen.alter">
                   {lage.werkstunden == null ? "—" : Math.round(lage.werkstunden)}</span>
                 {lage.ueberfaellig
@@ -204,12 +204,10 @@ function NachfassTankanfragen({ profil, anfragen = null }) {
             ))}
           </ul>
           /*  UN ZERO ET UN INCONNU NE SE DISENT PAS AVEC LA MEME PHRASE — la
-              regle de cet ecran. Or `useLeitstand` n expose que `laedt` : une
-              file illisible ressemble exactement a une file vide. Je ne
-              tranche donc PAS ce que je n ai pas mesure, et la phrase dit son
-              propre bord. (Demande d un `fehler` au crochet : routee.) */
+              regle de cet ecran. Le registre des lectures (lib/leseFehler.js)
+              dit maintenant laquelle des deux est vraie. */
           : <p className="qmu-leer" data-anker="qm.nachfassen.leer">
-            {tt("Keine offene Tankanfrage gelesen — ob die Liste leer ist oder nicht antwortet, sagt diese Ansicht noch nicht.")}</p>}
+            {tt(nichtGelesen ? "Die Tankanfragen konnten nicht gelesen werden." : "Keine offene Tankanfrage.")}</p>}
       {meldung
         ? <p className={meldung.ok ? "qmu-leer" : "qmu-f-t"} data-anker="qm.nachfassen.meldung">
           {tt(meldung.text)}</p>
@@ -240,7 +238,7 @@ const antragZeit = (a) => {
 };
 
 function NachfassUrlaub({ profil, antraege = null }) {
-  const [meldung, setMeldung] = useState(null);
+  const nichtGelesen = !!useLeseFehler("state:antraege");  const [meldung, setMeldung] = useState(null);
   const [laeuft, setLaeuft] = useState("");
   const [regards, setRegards] = useState(null);
   useEffect(() => {
@@ -295,9 +293,9 @@ function NachfassUrlaub({ profil, antraege = null }) {
                 data-anfrage={a.id}>
                 <span className="qmu-f-n">{a.name || a.maName || a.maId}</span>
                 {a.von ? <span className="qmu-f-n">{anzeigeTag(a.von)}{a.bis && a.bis !== a.von ? ` → ${anzeigeTag(a.bis)}` : ""}</span> : null}
-                <span>{tt("Werkstunden")}</span>
-                <span className="qmu-z" data-anker="qm.nachfassen-urlaub.alter">
-                  {lage.werkstunden == null ? "—" : Math.round(lage.werkstunden)}</span>
+                <span>{tt(antragZeit(a) == null ? "Antragsdatum für dein Profil nicht sichtbar" : "wartet seit (Arbeitsstunden)")}</span>
+                {antragZeit(a) == null ? null : <span className="qmu-z" data-anker="qm.nachfassen-urlaub.alter">
+                  {lage.werkstunden == null ? "—" : Math.round(lage.werkstunden)}</span>}
                 {lage.ueberfaellig
                   ? <span className="qmu-z qmu-z-stumm" data-anker="qm.nachfassen-urlaub.ueberfaellig">
                     {tt("Überfällig")}</span>
@@ -312,7 +310,7 @@ function NachfassUrlaub({ profil, antraege = null }) {
             ))}
           </ul>
           : <p className="qmu-leer" data-anker="qm.nachfassen-urlaub.leer">
-            {tt("Kein offener Urlaubsantrag gelesen — ob die Liste leer ist oder nicht antwortet, sagt diese Ansicht noch nicht.")}</p>}
+            {tt(nichtGelesen ? "Die Urlaubsanträge konnten nicht gelesen werden." : "Kein offener Urlaubsantrag.")}</p>}
       {meldung
         ? <p className={meldung.ok ? "qmu-leer" : "qmu-f-t"} data-anker="qm.nachfassen-urlaub.meldung">
           {tt(meldung.text)}</p>
@@ -320,6 +318,9 @@ function NachfassUrlaub({ profil, antraege = null }) {
     </section>
   );
 }
+
+/** A2-TERRAIN 1223 : gemessen, aber bei einem anderen Profil — das ist kein « nichts offen ». Nur die Zahl, keine Person. */
+const BeiAnderen = ({ n }) => (n ? <p className="qmu-leer" data-anker="qm.bei-anderen"><b>{n}</b> {tt(n === 1 ? "Fall liegt bei einem anderen Profil, nicht bei dir." : "Fälle liegen bei anderen Profilen, nicht bei dir.")}</p> : null);
 
 export default function QmUebersicht({ welt = null, profil = "qm", onGehZu = null,
   anfragen = null, antraege = null, parcours = null }) {
@@ -388,8 +389,8 @@ export default function QmUebersicht({ welt = null, profil = "qm", onGehZu = nul
                     ? <ul className="qmu-liste qmu-phase-top">
                       <Fakt e={p.dringend} onGehZu={onGehZu} />
                     </ul>
-                    : <p className="qmu-leer" data-anker="qm.phase.leer">
-                      {tt("Gelesen: in dieser Phase steht nichts offen.")}</p>}
+                    : p.beiAnderen ? null : <p className="qmu-leer" data-anker="qm.phase.leer">
+                      {tt("Gelesen: in dieser Phase steht nichts offen.")}</p>}<BeiAnderen n={p.beiAnderen} />
                   {p.raeume.length
                     ? <div className="qmu-phase-raeume" data-anker="qm.phase.raeume">
                       {p.raeume.map((r) => (
@@ -434,15 +435,9 @@ export default function QmUebersicht({ welt = null, profil = "qm", onGehZu = nul
                       : null}
                   </div>
                   <p className="qmu-raum-s">{tt(r.satz)}</p>
-                  {/* Les Aufgaben du §2 que cet espace sert. Le NOMBRE vit
-                      dans sa pastille : une phrase qui porte un nombre n'est
-                      pas une clé de dictionnaire. */}
-                  <div className="qmu-aufg" data-anker="qm.raum.aufgaben">
-                    <span>{tt("Aufgabe")}</span>
-                    {r.aufgaben.map((n) => (
-                      <span key={n} className="qmu-z qmu-z-ruhig">{n}</span>
-                    ))}
-                  </div>
+                  {/* A2-TERRAIN 1223 — les numéros des Aufgaben du §2 (« AUFGABE 4 5 »)
+                      ne disaient rien à qui lit l'écran : ils sont retirés de
+                      la vue. La table `QM_RAEUME.aufgaben` les garde. */}
                   {r.fakten.length
                     ? <ul className="qmu-liste">
                       {r.fakten.map((e) => <Fakt key={e.id} e={e} onGehZu={onGehZu} />)}
@@ -461,8 +456,8 @@ export default function QmUebersicht({ welt = null, profil = "qm", onGehZu = nul
                       : r.eigeneStumme.length
                         ? <p className="qmu-leer" data-anker="qm.raum.ungelesen">
                           {tt("Nicht gelesen: die Quellen dieses Raums haben nicht geantwortet.")}</p>
-                        : <p className="qmu-leer" data-anker="qm.raum.leer">
-                          {tt("Gelesen: in diesem Raum steht nichts offen.")}</p>}
+                        : r.beiAnderen ? null : <p className="qmu-leer" data-anker="qm.raum.leer">
+                          {tt("Gelesen: in diesem Raum steht nichts offen.")}</p>}<BeiAnderen n={r.beiAnderen} />
                   {(r.nimmtStumme ? r.stumm : r.eigeneStumme).length
                     ? <div className="qmu-stumm" data-anker="qm.raum.stumm-liste">
                       <span className="qmu-stumm-t">{tt("Quellen ohne Antwort")}</span>
@@ -482,7 +477,7 @@ export default function QmUebersicht({ welt = null, profil = "qm", onGehZu = nul
                 méritent d'être vues. */}
             {lage.ausserhalb.length
               ? <section className="qmu-rest" data-anker="qm.ausserhalb">
-                <b className="qmu-rest-t">{tt("Zeigt die Warteschlange, gehört aber in keinen der sechs Räume")}</b>
+                <b className="qmu-rest-t">{tt("Weitere offene Punkte")}</b>
                 <ul className="qmu-liste">
                   {lage.ausserhalb.map((e) => <Fakt key={e.id} e={e} onGehZu={onGehZu} />)}
                 </ul>
@@ -492,8 +487,8 @@ export default function QmUebersicht({ welt = null, profil = "qm", onGehZu = nul
             {/* ④ LES RÈGLES QU'AUCUN ESPACE NE RANGE. Une règle neuve y paraît
                 le jour où elle naît, au lieu de disparaître dans un total. */}
             {lage.ungeordnet.length
-              ? <section className="qmu-rest" data-anker="qm.ungeordnet">
-                <b className="qmu-rest-t">{tt("Regeln, die noch keinem Raum zugeordnet sind")}</b>
+              ? <details className="qmu-rest" data-anker="qm.ungeordnet">
+                <summary className="qmu-rest-t">{tt("Mehr dazu: Regeln, die noch keinem Raum zugeordnet sind")}</summary>
                 <div className="qmu-stumm">
                   {lage.ungeordnet.map((code) => {
                     const r = regelVon(code);
@@ -503,7 +498,7 @@ export default function QmUebersicht({ welt = null, profil = "qm", onGehZu = nul
                     );
                   })}
                 </div>
-              </section>
+              </details>
               : null}
 
           </>

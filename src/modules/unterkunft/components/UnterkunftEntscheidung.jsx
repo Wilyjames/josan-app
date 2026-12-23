@@ -65,7 +65,7 @@ import { klartextBreit } from "../../../lib/klartextBreit.js"; import { memo, us
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { anreiseAbreise, dossierMitVorabend, angebotAnlegbar, unterkunftAusAngebot } from "../angebotZurUnterkunft.js"; import { unterkunftRepository } from "../repository.js"; import { frage } from "../../../lib/frage.js";   // M1.ba-01 12.11 · T42
 import { FALL_SEITE, FALL_GESTEN, fallGleich } from "../fallListe.js";   // perf 03.11 : la liste des cas
 import { useQuery } from "@tanstack/react-query";
-import { darfSchreiben } from "../../../lib/roles.js";
+import { darfSchreiben } from "../../../lib/roles.js"; import { werSchreibt } from "../../../lib/werDarf.js";
 import { tt, ttSatz } from "../../../i18n.js";
 import GeduldigesFeld from "../../../components/GeduldigesFeld.jsx";
 // 01.10.2026 : aucun écran ne rend un champ de date natif nu (banc
@@ -310,6 +310,8 @@ const UkeFall = memo(function UkeFall({ d, eintrag: eintragP, api, regeln, darfI
                       ? "Automatische Prüfung" : "von Hand")}</span>
                 )}
               </header>
+              {d.teilBett && (
+                <div className="hint">🛏 {d.teilBett.name}: {tt("Bett für")} {d.teilBett.tageMitBett} {tt("von")} {d.teilBett.tage} {tt("geplanten Tagen")}, {tt("ohne Bett ab")} {datumDe(d.teilBett.ohneAb)}</div>)}
               {d.motiv && d.motiv.length > 0 && (
                 <ul className="uke-motiv" data-anker="unterkunft-entscheidung.fall.motiv">
                   {d.motiv.map((m) => <li key={m}>{ttSatz(m)}</li>)}
@@ -469,7 +471,7 @@ const UkeFall = memo(function UkeFall({ d, eintrag: eintragP, api, regeln, darfI
                         <span className="hint">
                           {d.kostenQuelle === "regel"
                             ? tt(regeln && regeln.regelQuelle === "standard" ? "geschätzt: Entfernung × Standardwert je Kilometer" : "geschätzt: Entfernung × Fahrtregel (noch keine Tank-Anfrage)")
-                            : `${tt("aus bisherigen Tank-Anfragen")}: ${d.tankTage} ${tt("Tag(e)")}`}
+                            : `${tt("aus bisherigen Tank-Anfragen")}: ${d.tankTage} ${tt(+d.tankTage === 1 ? "Tag" : "Tage")}`}
                         </span>
                       </>
                       : <span className="hint">{tt("kein Tank-Verlauf für diese Strecke")}</span>}
@@ -915,7 +917,7 @@ const UkeFall = memo(function UkeFall({ d, eintrag: eintragP, api, regeln, darfI
 
               {!darfIchSchreiben && (
                 <footer className="uke-akt"><span className="hint" data-anker="unterkunft-entscheidung.fall.nur-lesen">
-                  {tt("Nur Lesen — dieses Profil darf im Bereich Unterkunft nicht schreiben.")}</span></footer>
+                  {tt("Nur Lesen — dieses Profil darf im Bereich Unterkunft nicht schreiben.")} {werSchreibt("unterkunft")}</span></footer>
               )}
               {darfIchSchreiben && <footer className="uke-akt">
                 {!eintrag && d.manuell && (
@@ -1148,7 +1150,7 @@ export default function UnterkunftEntscheidung({
       // des demandes de Tank passées (jamais deviné), comparé aux jours
       // planifiés : « Avant de faire le Plan, on doit regarder ».
       const tank = kosten.proTag != null ? signalMitVerbund.vergleich : null;
-      const fertig = { ...dossier, tank, tankTage: f.tankTage || 0, kostenQuelle: kosten.quelle, manuell: f.manuell || null,
+      const fertig = { ...dossier, tank, tankTage: f.tankTage || 0, kostenQuelle: kosten.quelle, manuell: f.manuell || null, teilBett: f.teilBett || null,
         ziel: clean(f._ziel) || clean(f.baustelle), routeMinuten: f.routeMinuten,
         schluessel: schluessel(f), angebotName: ang.name || "", quelle: ang.quelle || "", ...fallMerkmale(f) };   // MOD-1111 : sans eux, toute décision de nuit s'affichait « Schichtzeiten geändert »
       if (f && typeof f === "object") DOSSIER_CACHE.set(f, { ang: angebote[schluessel(f)], regeln, d: fertig });

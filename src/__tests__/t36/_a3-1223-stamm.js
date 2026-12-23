@@ -1,0 +1,29 @@
+// A3-PERSONAL (23.12.2026) : les corrections de StammdatenSchirm.jsx (comptes d'accès non lus, délai dépassé, mot de passe sans réponse,
+// saisie refusée). Comme _1213-konten-stamm.js : chacune ramenée à sa forme d'avant, exactement une fois, PUIS le reste est jugé
+// octet pour octet — la fixture n'est PAS régénérée. À défaire EN PREMIER.
+export const A3_1223_STAMM_TEXT = [
+  { neu: "passwortUnsicher, kontoFristText, kontenMitStand, ",
+    alt: "", anzahl: 1 },
+  { neu: ",undefined,kontoFristText(body.action)",
+    alt: "", anzahl: 1 },
+  { neu: "kontenMitStand(d)",
+    alt: "d.profiles||[]", anzahl: 1 },
+  { neu: "statusUnbekannt)return{st:\"unbekannt\",wort:tt(\"Stand nicht gelesen\"),titel:tt(\"Der Konten-Server konnte nicht lesen, wer sich schon angemeldet hat. Bitte die Seite neu laden.\"),acc:a};if(a.",
+    alt: "", anzahl: 1 },
+  { neu: "if(e&&e.frist)loadKonten();",
+    alt: "", anzahl: 1 },
+  { neu: "if(e&&e.frist)await passwortUnsicher({frage,tt,email:acc.email,temp});else ",
+    alt: "", anzahl: 1 },
+  { neu: " false;return ",
+    alt: ";", anzahl: 1 },
+  { neu: "(sd.mitarbeiter||[]).some(m=>einladeStand(m).st===\"unbekannt\")?tt(\"Stand der Konten nicht gelesen — bitte die Seite neu laden.\"):(()=>{const n=(sd.mitarbeiter||[]).filter(m=>[\"ohne_mail\",\"doppelt\"].includes(einladeStand(m).st)).length;return n?`${tt(\"Niemand einladbar\")} · ${n} ${tt(\"ohne eigene E-Mail\")}`:tt(\"Alle eingeladen — niemand offen.\");})(",
+    alt: "tt(\"Alle eingeladen — niemand offen.\"", anzahl: 1 },
+];
+/** L'écran sans ces corrections ; une correction absente ou double = erreur. */
+export function vorA3(s) {
+  for (const r of A3_1223_STAMM_TEXT) {
+    if (s.split(r.neu).length - 1 !== r.anzahl) throw new Error(`NON PROUVÉ : ${r.neu.slice(0, 80)}`);
+    s = s.split(r.neu).join(r.alt);
+  }
+  return s;
+}

@@ -39,7 +39,7 @@ import { rechteDienst } from "../../../lib/dienste.js";
 // S119-5 : `schreibFehlerText` est LE mot de la maison pour une ecriture qui
 // n'a pas tenu (collision de file comprise) ; on n'en ecrit pas un second.
 import { schreibFehlerText, sGet } from "../../../lib/storage.js";
-import { bestaetigenPruefung } from "../bestaetigenPruefung.js"; import { abwesenheitsPruefer } from "../../abwesenheit/deckung.js"; import { schalterAn } from "../../../data/backendFlag.js";   // FAUTE-A2-partiels-11 (13.11) : interrupteur, voir la fin du fichier
+import { bestaetigenPruefung, pruefungText, abschlussEineFrageAn } from "../bestaetigenPruefung.js"; import { abwesenheitsPruefer } from "../../abwesenheit/deckung.js"; import { schalterAn } from "../../../data/backendFlag.js";   // FAUTE-A2-partiels-11 (13.11) : interrupteur, voir la fin du fichier
 import { DROLE_LABEL } from "../../../lib/roles.js"; import { weekEinsaetze as wocheEinsaetzeG2 } from "../../../lib/woche.js";
 import { checkinAbgleichAn, checkinKarte, maIdKarte, checkinFuer, checkinWiderspruch, checkinStand, kontrollStatusMitCheckin } from "../checkinAbgleich.js"; import { statusLesenFuer, CHECKIN_STATUS } from "../../antraege/checkinStatus.js";   // M3 L2 vague 2 (C06) : le check-in du MA à côté de la Präsenz du Sakra, sous praesenz:checkin_abgleich_1130 (AUS : rien n'est lu ni peint)
 
@@ -219,7 +219,7 @@ export default function PraesenzKontrolle({ week, drole, ist = {}, anwesen = {},
       // 04.11.2026 · AUD-D07-G2-007 — « bestätigt » se juge aussi : pas avant
       // le début de la Schicht ; et la boîte nomme qui n'est pas contrôlé et
       // qui est présent malgré une absence ACCORDÉE (relue avant de juger).
-      if (pruefungGilt(status)) {   // FAUTE-A2-partiels-11 (13.11) : sous EIN, le cadenas (geste plus fort) passe par les mêmes gardes que « bestätigen » — pas avant le début, les « noch nicht geprüft » nommés
+      let vorab = ""; const einMalFragen = status === "abgeschlossen" && !imAbschluss(g) && abschlussEineFrageAn(); if (pruefungGilt(status)) {   // FAUTE-A2-partiels-11 (13.11) : sous EIN, le cadenas (geste plus fort) passe par les mêmes gardes que « bestätigen » — pas avant le début, les « noch nicht geprüft » nommés
         const antraege = await sGet("state:antraege", []).catch(() => []);
         const proId = new Map(wocheEinsaetzeG2(week).map((e) => [e.id, e]));
         const abw = abwesenheitsPruefer({ antraege: Array.isArray(antraege) ? antraege : [], monday: week.monday });
@@ -227,10 +227,10 @@ export default function PraesenzKontrolle({ week, drole, ist = {}, anwesen = {},
           abwesend: (p) => abw(proId.get(p.id) || { name: p.name, tag: g.tag }) });
         if (pr.fehler) { toast && toast("⛔ " + tt(pr.fehler), "err"); return; }
         if (pr.ungeprueft.length || pr.widerspruch.length) {
-          const ja = await frage({ titel: status === "abgeschlossen" ? tt("Kontrolle trotzdem abschließen?") : tt("Situation trotzdem bestätigen?"), gefahr: true,
+          const hinweise = pruefungText(pr, tt); if (einMalFragen) vorab = hinweise; const ja = einMalFragen || await frage({ titel: status === "abgeschlossen" ? tt("Kontrolle trotzdem abschließen?") : tt("Situation trotzdem bestätigen?"), gefahr: true,
             text: `${g.baustelle || "—"} · ${gruppenDatum(g) ? dateLabel(dayDate(week.monday, g.tag)) : ""}`,
-            details: [pr.ungeprueft.length ? `${tt("noch nicht geprüft")}: ${pr.ungeprueft.join(", ")}` : "",
-              ...pr.widerspruch.map((w) => `${w.name}: ${tt("vor Ort")} — ${tt("genehmigt")} ${w.typ}`)].filter(Boolean).join("\n"),
+            // (A2-TERRAIN 1223 : ces lignes vivent dans `bestaetigenPruefung.js#pruefungText`, mot pour mot)
+            details: hinweise,
             okLabel: status === "abgeschlossen" ? tt("Trotzdem abschließen") : tt("Trotzdem bestätigen") });
           if (!ja) return;
         }
@@ -284,7 +284,7 @@ export default function PraesenzKontrolle({ week, drole, ist = {}, anwesen = {},
           text: `${g.baustelle || "—"}${wann ? " · " + wann : ""}`,
           details: tt("Die Ist-Zeiten und die Anwesenheiten dieser Schicht werden gesperrt und gehen so in den Lohn. Ohne ausdrückliches Wiederöffnen ist dieser Schritt endgültig."),
           eingabe: { label: "Bemerkung zum Abschluss? (optional — kommt in den Verlauf)", mehrzeilig: true },
-          okLabel: tt("Kontrolle abschließen"),
+          okLabel: tt("Kontrolle abschließen"), ...(vorab ? { titel: tt("Kontrolle trotzdem abschließen?"), details: vorab + "\n\n" + tt("Die Ist-Zeiten und die Anwesenheiten dieser Schicht werden gesperrt und gehen so in den Lohn. Ohne ausdrückliches Wiederöffnen ist dieser Schritt endgültig."), okLabel: tt("Trotzdem abschließen") } : {}),
         });
         if (!a.ok) return;
         bemerkung = a.text.trim() || null;
@@ -454,7 +454,7 @@ export default function PraesenzKontrolle({ week, drole, ist = {}, anwesen = {},
         <div className="pkx-h">
           <b>{g.baustelle || "—"}</b>
           <span className="pkx-tag">{tt(DAYS_S[g.tag])} {dd ? dateLabel(dd) : ""}</span>
-          <span className={"wchip " + (STATUS_FARBE[st] || "")}>{tt(st)}</span>
+          <span className={"wchip " + (zukunft && st === "noch nicht gemeldet" ? "slate" : STATUS_FARBE[st] || "")}>{tt(zukunft && st === "noch nicht gemeldet" ? "kommt noch" : st)}</span>
           {e && e.ts && <span className="fns">{e.wer || "—"} · {berlinZeit(e.ts)}{e.bemerkung ? ` · „${e.bemerkung}“` : ""}</span>}
         </div>
         <div className="pkx-bilanz fns">
@@ -657,7 +657,7 @@ export default function PraesenzKontrolle({ week, drole, ist = {}, anwesen = {},
           const fehlt = p.anwesend === "abwesend" || p.nichtDurchgefuehrt;
           // n°193 — « pas encore regardé » n'est PAS « n'était pas là » :
           // sans constat, la colonne le dit en toutes lettres et reste grise.
-          const anwLabel = p.anwesend || "noch nicht geprüft";
+          const anwLabel = p.anwesend || "noch nicht geprüft";   // A2 1223 : avant le jour de la Schicht, personne n'est « présent » et aucune heure n'est faite (P022-1, la règle de la Zeiterfassung) ; une absence connue se note
           return (<div key={pk || i} className={"pkx-row pk-zeile" + (fehlt ? " pk-fehlt" : "")}>
             <span className="pkx-name pk-z" data-l={tt("Mitarbeiter")}><b>{p.name}</b> <em className="tagfn">{p.funktion}</em>
               {p.ersatz && <span className="wchip amber" title={tt("gemeldet ≠ abgerechnet — Ersatz")}>{tt("Ersatz")}: {p.gemeldet} → {p.abgerechnet}</span>}
@@ -668,7 +668,7 @@ export default function PraesenzKontrolle({ week, drole, ist = {}, anwesen = {},
                 frappe partait au néant : un champ qui avale une heure sans la
                 garder ment plus qu'un champ absent. */}
             <span className="pk-z pk-real" data-l={tt("Ist")}>
-            {darf && !zu && setIst ? (<span className="pkx-ist">
+            {darf && !zu && !zukunft && setIst ? (<span className="pkx-ist">
               {/* Audit des champs 04.09.2026 — deux champs voisins que seul un
                   texte fantôme distinguait : le placeholder disparaît à la
                   frappe, et l'étiquette avec lui. */}
@@ -697,14 +697,14 @@ export default function PraesenzKontrolle({ week, drole, ist = {}, anwesen = {},
                 boutons — et il tient sur deux lignes au plus. */}
             <span className="pk-z pk-status" data-l={tt("Status")}>
               <span className="pk-status-in">
-                <span className={"wchip " + (fehlt ? "red" : p.anwesend === "anwesend" ? "green" : "slate")}>{tt(anwLabel)}</span>
+                <span className={"wchip " + (fehlt ? "red" : p.anwesend === "anwesend" ? "green" : "slate")}>{tt(zukunft && !p.anwesend ? "kommt noch" : anwLabel)}</span>
                 {anwGrund && <span className="pk-grund fns" title={tt("Grund der Abwesenheit")}>{anwGrund}</span>}{abgleich && (() => { const z = ckZeile(g, p); const cs = CHECKIN_STATUS.find((x) => x.key === checkinStand(z)); return <>
                   {cs && <span className="wchip slate" data-checkin={cs.key} title={tt("Unterwegs · Vor Ort · Feierabend — vom Mitarbeiter gemeldet, vom Server mit Uhrzeit versehen.")}>📱 {tt(cs.label)}</span>}
                   {checkinWiderspruch(p, z) && <span className="wchip red" data-checkin-widerspruch="1">⚠ {tt("Abweichung gemeldet")}</span>}</>; })()}
               </span></span>
             {gesteSpalte && (<span className="pk-z pk-geste no-print" data-l={tt("Aktion")}>
               <span className="anw-btns">
-              {[["anwesend", "🟢"], ["abwesend", "🔴"]].map(([s, ic]) => (
+              {[["anwesend", "🟢"], ["abwesend", "🔴"]].filter(([s]) => !zukunft || s !== "anwesend" || p.anwesend === s).map(([s, ic]) => (
                 <button key={s} className={"anw" + (p.anwesend === s ? " on" : "")}
                   title={zuMonat ? tt("Abgeschlossener Monat — Grund angeben") : ""}
                   onClick={() => einmal("anw|" + pk, () => anwesenSetzen(s))}>

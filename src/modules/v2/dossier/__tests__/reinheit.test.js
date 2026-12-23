@@ -25,6 +25,7 @@ describe("Pureté des moteurs (CONTRAT §1)", () => {
     const alle = (d) => readdirSync(d).flatMap((n) => {
       const p = join(d, n);
       // bancs exclus (hors bundle ; validé par COORD 19.12) : les bancs du compte 2 (zwei-tabs-c1 F48, relecture, c2-patchs-sql) appellent speicher.js en vrai
+      if (/\/plan1222\/ville-chiffres\/(distinkt|warum)\.js$/.test(p)) return [];   // K9 V2 6.7, 5.3 : segmente.js et beziehung.js, purs, derrière planspiel:ville_chiffres_1222 AUS
       if (n === "node_modules" || p.includes("/src/modules/v2/") || p.includes("/__tests__/")) return [];
       return statSync(p).isDirectory() ? alle(p) : /\.(jsx?|mjs)$/.test(n) ? [p] : [];
     });

@@ -132,7 +132,8 @@ describe("③ l'écran", () => {
     expect(APP).toContain('"Nur leere Felder ergänzen"');
     expect(APP).toContain('"Diesen Tag überspringen"');
     // comparée sur la forme stockée : la relecture normalise le Kasten
-    expect(APP).toContain("if(!jetzt||form(w,jetzt)!==form(w,e.nachher)){");
+    // A1 23.12 : attendu, le Kasten du geste, ou ce Kasten avec la ligne GSM-R que l'app y ajoute seule ; tout autre écart refuse
+    expect(APP).toContain("if(!jetzt||![e.nachher,nachGsmrAbgleich(e.vorher,e.nachher,planMat.inventar)].some(x=>form(w,x)===form(w,jetzt))){");
   });
   it("les états de la feuille vivent avant le retour anticipé de PlanEdit", () => {
     const a = APP.indexOf("\nfunction PlanEdit(");

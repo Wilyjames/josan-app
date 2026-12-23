@@ -77,9 +77,10 @@ describe("n°335 · UNIT — la tuile Verwaltung nomme les deux etats", () => {
     expect(dokMetrik({ verwaltung: { dokLaeuftAb: 4 } }).alarm).toBe(true);
     expect(dokMetrik({ verwaltung: { dokLaeuftAb: 0 } }).wert).toBe(0);
     expect(dokMetrik({ verwaltung: { dokLaeuftAb: 0 } }).alarm).toBe(false);
-    // la couleur de la tuile additionne toujours les deux compteurs
+    // 23.12. (ohne Sperre kein Blockieren) : rouge seulement si quelqu'un est fermé (nichtPlanbar) ; un papier qui expire = orange
     expect(verwaltungsKachel({ verwaltung: { nichtPlanbar: 0, dokLaeuftAb: 0 } }).farbe).toBe("gruen");
-    expect(verwaltungsKachel({ verwaltung: { nichtPlanbar: 0, dokLaeuftAb: 1 } }).farbe).toBe("rot");
+    expect(verwaltungsKachel({ verwaltung: { nichtPlanbar: 0, dokLaeuftAb: 1 } }).farbe).toBe("orange");
+    expect(verwaltungsKachel({ verwaltung: { nichtPlanbar: 1, dokLaeuftAb: 0 } }).farbe).toBe("rot");
   });
 
   });
@@ -157,7 +158,7 @@ describe("n°335 · la ligne du Morgen-Digest", () => {
 
   it("⑨ la ligne ne promet plus « bald ab » et nomme les deux etats", () => {
     expect(dokZeile, "la ligne des documents a disparu du digest").toBeTruthy();
-    expect(dokZeile.text).toBe("Dokument(e) laufen ab oder sind abgelaufen");
+    expect(dokZeile.text).toBe("Dokumente laufen ab oder sind abgelaufen");
     for (const z of DIGEST_AUSSERHALB)
       expect(z.text, z.schluessel).not.toMatch(/laufen bald ab/);
     expect(GF_SOURCE).not.toMatch(/text:\s*"Dokument\(e\) laufen bald ab"/);

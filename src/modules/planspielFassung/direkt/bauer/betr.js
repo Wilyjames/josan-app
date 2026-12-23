@@ -13,6 +13,7 @@ import { DOKUMENT_REGEL_STANDARD, dokumentRegel } from '../../../verwaltung/logi
 import { euro } from '../../../../lib/format.js'
 import { FIN_DEF } from '../../../../lib/geld.js'
 import { DROLE_LABEL } from '../../../../lib/roles.js'
+import { kmAusAnfragen } from '../kosten/kostenWelt.js'
 import { berlin } from '../kontext.js'
 
 const NG = 'nicht gelesen'
@@ -61,21 +62,17 @@ export function tag(iso) {
   const s = String(iso), ms = s.length > 10 ? Date.parse(s.replace(' ', 'T').replace(/([+-]\d\d)$/, '$1:00')) : NaN
   return (Number.isFinite(ms) ? berlin(ms).tag : s.slice(0, 10)).split('-').reverse().join('.')
 }
-const median = (l) => { const s = [...l].sort((a, b) => a - b), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2 }
 
-/** Bekannte Entfernungen (einfache Fahrt): je bekannter Person und Baustelle die mittlere aus den Tankanfragen (Regel von welt-bauen.py). */
-export function entfernungen(anfragen, personen, baustellen) {
-  const bs = new Map(L(baustellen).map((n, i) => [String(n).toLowerCase(), i])), ma = new Set(personen), paar = new Map()
-  for (const d of L(anfragen)) {
-    const b0 = L(d && d.baustellen)[0], km = d && d.kmEinfach; if (b0 == null || km == null || !(+km > 0) || !ma.has(d.maId)) continue
-    const b = bs.get(String(typeof b0 === 'object' ? b0.baustelle : b0).trim().toLowerCase()); if (b == null) continue
-    const k = d.maId + '|' + b; if (!paar.has(k)) paar.set(k, []); paar.get(k).push(+km)
-  }
-  return [...paar.values()].map((l) => Number(median(l).toFixed(1)))
+/**
+ * Bekannte Entfernungen (einfache Fahrt): je bekannter Person und Baustelle die mittlere aus den Tankanfragen. Dieselbe Regel wie die Kosten (kostenWelt.js#kmAusAnfragen), sonst sagt
+ * dieses Haus « 0 », während die Karte dieselben Entfernungen zeigt. Die Baustelle muss nicht im Adressbuch stehen: es ist in der App leer, die gefahrene Strecke ist trotzdem bekannt.
+ */
+export function entfernungen(anfragen, personen) {
+  const ma = new Set(L(personen).map(String)); return kmAusAnfragen(L(anfragen)).filter(([p]) => ma.has(p)).map((x) => x[2])
 }
 
 /**
- * Le calcul pur. `q` : { stand, uk, ukAm, sd, fin, not, fuel, haus, personen, baustellen, cfg: Map key → { value, geaendert_am }, cfgKeys, rechte: { tabelle → n } } ;
+ * Le calcul pur. `q` : { stand, uk, ukAm, sd, fin, not, fuel, haus, personen, cfg: Map key → { value, geaendert_am }, cfgKeys, rechte: { tabelle → n } } ;
  * une source `null` n'a pas été lue ; `{}` a été lue et ne contient rien (l'app travaille alors avec ses standards).
  */
 export function betrBauen(q) {
@@ -95,7 +92,7 @@ export function betrBauen(q) {
   const gleich = (a, b) => (a === b ? 0 : 1), auff = (v, s) => v != null && !!s && v >= 3 * s
 
   // ---- bekannte Entfernungen ----
-  const kmDa = da.fuel && da.sd, KM = kmDa ? entfernungen(q.fuel.anfragen, L(q.personen), L(q.baustellen)) : [], KMMAX = KM.length ? Math.max(...KM) : null
+  const kmDa = da.fuel && da.sd, KM = kmDa ? [...entfernungen(q.fuel.anfragen, L(q.personen), L(q.baustellen)), ...L(q.wege)] : [], KMMAX = KM.length ? Math.max(...KM) : null
   const abKm = (g) => KM.filter((k) => k >= g).length, kmSatz = !kmDa ? ' Die bekannten Entfernungen sind nicht gelesen.' : ''
 
   // ================= Unterkunft =================
@@ -212,7 +209,7 @@ export function betrBauen(q) {
 
 /** Les lectures. Chaque source tombe seule. */
 export async function betrQuellen(K, { lesen } = {}) {
-  const [{ baustellenNamenAus }, { mitarbeiterAus }] = await Promise.all([import('../../../planspiel1215/lesen/baustellen.js'), import('../../../planspiel1215/host/innen.js')])
+  const { mitarbeiterAus } = await import('../../../planspiel1215/host/innen.js')
   const stand = lesen || (await import('../../../../lib/storage.js')).sGetStand
   const still = (p) => p.then((x) => x, () => null)
   /** Une clé de l'app : null = pas lue (réseau, session, ou fermée à ce profil) ; {} = lue, rien d'enregistré. */
@@ -231,14 +228,14 @@ export async function betrQuellen(K, { lesen } = {}) {
   const cfg = werte && werte.length ? new Map(werte.map((r) => [r.key, r])) : null   // aucune ligne : table fermée à ce profil, pas « sans valeur »
   return {
     stand: `${tag(K.heute)}, ${K.uhr}`, uk, ukAm: am && am[0] ? am[0].updated_at : null, sd, fin, not, fuel, cfg, cfgKeys: keys && keys.map((r) => r.key), rechte: Object.fromEntries(zahl.filter(Boolean)),
-    personen: (sd && mitarbeiterAus(sd) || []).map((m) => m.id), baustellen: (sd && baustellenNamenAus(sd)) || [],
+    personen: (sd && mitarbeiterAus(sd) || []).map((m) => m.id),
     haus: haus && vertrag ? { mitPreis: L(haus.unterkuenfte).filter((u) => monatsKostenAm(u, L(vertrag.vertraege), new Date(K.jetzt)) > 0).length } : null,
   }
 }
 
 export const teil = {
-  name: 'betr', braucht: [], liefert: ['Z_betr'],
+  name: 'betr', braucht: [], gern: ['KOSTENWELT'], liefert: ['Z_betr'],
   tabellen: ['app_config', ...magasin(Object.values(SCHLUESSEL)), 'mitarbeiter', 'kraftstoff_kv_eintraege', 'unterkunft_kv_eintraege', 'planung_kv_eintraege', 'notation_kv_eintraege', 'ansicht_rechte'],
   kopieSelbst: Object.values(SCHLUESSEL),   // doc() rend null, la ligne dit « nicht gelesen »
-  async rechne(K) { return { Z_betr: betrBauen(await betrQuellen(K)) } },
+  async rechne(K) { return { Z_betr: betrBauen({ ...(await betrQuellen(K)), wege: L((K.werte && K.werte.get('KOSTENWELT') || {}).kmMatrix).map((x) => x[2]) }) } },
 }

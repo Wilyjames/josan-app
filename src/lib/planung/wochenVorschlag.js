@@ -145,16 +145,16 @@ export function wochenVorschlag({ week = null, ctxFuer = null, gewichte = null, 
     const dd = dayDate(week.monday, posten.d);
     const ctx = mitEntwurf(ctxFuer(dd), plus);
     const befund = kandidatenBefund(sim, posten.d, ctx, { funktion: posten.funktion, adresse: posten.adresse, gewichte });
-    const hinten = new Set((befund.nachgereiht && befund.nachgereiht.namen) || []);
-    const abgelaufen = new Set(befund.abgelaufen || []);
+    const fremd = new Set(befund.ohneFunktion || []);
     const passend = [];
     const uebergangen = [];
     const kandidaten = aus.size ? befund.kandidaten.filter((n) => !aus.has(clean(n))) : befund.kandidaten;
     for (const name of kandidaten) {
-      // Passé derrière faute de titre, ou titre échu : on ne PROPOSE pas
-      // quelqu'un que le titre a fait reculer. Il reste dans la liste de
-      // l'écran ; ici il est nommé avec sa cause.
-      if (hinten.has(name) || abgelaufen.has(name)) { uebergangen.push({ name, grund: UEBERGANGEN.NACHWEIS }); continue; } const woche = wochenLast(ctx, name, posten, dd); if (woche != null) { uebergangen.push({ name, grund: UEBERGANGEN.WOCHE, minuten: woche }); continue; }
+      // 23.12.2026, ordre du Chef : la porte a déjà écarté qui est fermé par une
+      // Sperre activée ; un papier échu ou absent recule dans le rang (n°409) et
+      // se lit dans `fakten.schein`, il n'écarte plus. On ne PROPOSE pas qui n'a
+      // ni titre ni cette fonction ; il reste dans la liste de l'écran.
+      if (fremd.has(name)) { uebergangen.push({ name, grund: UEBERGANGEN.NACHWEIS }); continue; } const woche = wochenLast(ctx, name, posten, dd); if (woche != null) { uebergangen.push({ name, grund: UEBERGANGEN.WOCHE, minuten: woche }); continue; }
       const ruhe = posten.von && posten.bis
         ? ruheFuerAnfrage(sim, posten.d, { name, von: posten.von, bis: posten.bis, funktion: posten.funktion, ort: posten.baustelle }, { einsaetze: basis, vorher: vorherFuer(vorherJe, sim, name, ctx, basis), vorwoche: (ctx && ctx.vorwoche) || null })
         : null;

@@ -136,7 +136,7 @@ describe("5 · Verwaltung : rouge seulement si l'app arrête la personne", () =>
   const sch = [2, 3].flatMap((d) => ["m1", "m2"].map((ma) => ({ baustelle: "Probeort", datum: `2026-12-${21 + d}`, von: "07:00", bis: "15:00", kasten: 0, ma }))), M = (gesperrt) => verwaltung(o({ verwaltung: { typen, dokumente: [D("d1", "m1", "t2", "2026-12-01"), D("d2", "m2", "t2", "2026-12-01")], ...(gesperrt ? { gesperrt } : {}) }, personen: [], schichten: sch, mitarbeiter: MA, baustellen: BS, belege: { zeilen: [] } }));
   it("exigé : rouge avec ses heures ; pas exigé : orange, sans heures en jeu", () => {
     const m = M([{ dok: "d2", ma: "m2", datum: "2026-12-24", kasten: 0 }]), [a, b] = ["d1", "d2"].map((id) => m.objekte.find((x) => x.id === `dokument:${id}`));
-    expect(a).toMatchObject({ zustand: "offen", stunden: null }); expect(a.grund).toContain("für die Schichten dieser Woche nicht verlangt"); expect(a.bedingungen.find((x) => x.id === "woche").zustand).toBe("ok"); expect(b).toMatchObject({ zustand: "blockiert", stunden: 7.5 }); expect(b.grund).toContain("1 Schicht dieser Woche betroffen");
+    expect(a).toMatchObject({ zustand: "offen", stunden: null }); expect(a.grund).toContain("für die Schichten dieser Woche kein Sperrgrund"); expect(a.bedingungen.find((x) => x.id === "woche").zustand).toBe("ok"); expect(b).toMatchObject({ zustand: "blockiert", stunden: 7.5 }); expect(b.grund).toContain("1 Schicht dieser Woche betroffen");
   });
-  it("la porte de l'app pas lue : la règle prudente d'avant", () => { expect(M(null).objekte.filter((x) => x.zustand === "blockiert")).toHaveLength(2); });
+  it("la porte de l'app pas lue : rien n'est dit bloqué, et la raison dit « nicht gelesen » (ordre du Chef, 23.12.)", () => { const l = M(null).objekte.filter((x) => /^dokument:/.test(x.id)); expect(l.filter((x) => x.zustand === "blockiert")).toHaveLength(0); expect(l.every((x) => x.grund.includes("nicht gelesen"))).toBe(true); });
 });

@@ -20,12 +20,12 @@ import { heuteIso } from "../../../lib/dates.js";
 import { frage } from "../../../lib/frage.js";
 import { rechtOderStandard } from "../../../lib/rechteSpeicher.js";
 import { projekteRepository } from "../repository.js";
-import { schreibGeste } from "../eingabe.js";
-import { nachtragNaechste } from "../nachtrag.js";
+import { schreibGeste } from "../eingabe.js"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx"; import { leseFehlerFuer } from "../../../lib/leseFehler.js"; import { RECHNUNG_ZUORDNUNG_KEY } from "../../ln/rechnungRepository.js"; import { NACHTRAG_KEY } from "../logic.js";
+import { nachtragNaechste } from "../nachtrag.js"; import { betreffAnzeige } from "../kandidatenGruppen.js";
 import { mengenFuerEntscheid, mengenGenehmigtAnwenden, betragGenehmigtVorschau } from "../trackerStatus.js";
 import { modellStand, modellSchritte, ntAntragZuNachtrag, naechsteNtNr, MODELL_STATUS, brutto, preiseFixFuer, modellStatus } from "../nachtragModell.js";
 import { LnErfassen, LnRechnungNrFeld, RechnungsSchluesselFeld } from "./LvLosePanel.jsx";   // revue M3 (M2) : les saisies de LosBlock, réutilisées
-import AbrufVorschlaege from "./AbrufVorschlaege.jsx"; import { lnAbrufVorschlagAn } from "../../../lib/lv/lnAbrufTabelle.js";   // D1 branché (M10 06.12, clé projekte:ln_abruf_vorschlag_1204, AUS = hier)
+import AbrufVorschlaege from "./AbrufVorschlaege.jsx"; import AbrufRechnungVorschlag from "./AbrufRechnungVorschlag.jsx"; import { lnAbrufVorschlagAn } from "../../../lib/lv/lnAbrufTabelle.js";   // D1 branché (M10 06.12, clé projekte:ln_abruf_vorschlag_1204, AUS = hier)
 import { lvRechnungenLesen, lvImportieren, fuerSchirm, modellNachtraege } from "../nachtragModellSchirm.js";
 import TrackerCockpit from "./TrackerCockpit.jsx";
 import TrackerAlarm from "./TrackerAlarm.jsx";
@@ -81,9 +81,9 @@ function Uebersicht({ stand, projekt }) {
   return (
     <div className="nm-tbl-wrap">
       <table className="tbl" data-testid="nm-uebersicht"><thead><tr>
-        <Kopf kurz="Los" lang="Los" /><Kopf r kurz="Entwürfe" lang="Entwürfe" /><Kopf r kurz="Offen" lang="beantragt offen (Anz.)" /><Kopf r kurz="Überfällig" lang="davon überfällig" /><Kopf r kurz="o. Pos." lang="ohne Position" />
+        <Kopf kurz="Los" lang="Los" /><Kopf r kurz="Entwürfe" lang="Entwürfe" /><Kopf r kurz="Beantragt" lang="beantragt offen (Anz.)" /><Kopf r kurz="Überfällig" lang="davon überfällig" /><Kopf r kurz="o. Pos." lang="ohne Position" />
         <Kopf r kurz="Gen." lang="genehmigt (Anz.)" /><Kopf r kurz="Abgel." lang="abgelehnt (Anz.)" />
-        <Kopf r kurz="Offen netto" lang="Beantragt offen netto" /><Kopf r kurz="Gen. netto" lang="Genehmigt netto" /><Kopf r kurz="Gen. brutto" lang="Genehmigt brutto" />
+        <Kopf r kurz="Beantragt netto" lang="Beantragt offen netto" /><Kopf r kurz="Gen. netto" lang="Genehmigt netto" /><Kopf r kurz="Gen. brutto" lang="Genehmigt brutto" />
       </tr></thead><tbody>
         {stand.lose.map((t) => (
           <tr key={t.losId} data-testid={`nm-uebersicht-${t.losId}`}>
@@ -164,7 +164,7 @@ export default function NachtragModellPanel({ projekt = {}, darf = false, darfNa
   const istGf = rechtOderStandard("nachtrag.entscheiden", drole, ["master", "chefin"]);   // la même règle que la commande nachtragEinreichen
   const alle = daten.nachtraege || [];
   const speichern = async (patch) => (projekt.id ? schreibGeste(() => projekteRepository.aendern(projekt.id, patch, akteur), toast) : false);
-  const ok = stand && !stand.fehler;
+  const ungelesen = q.isError || !!leseFehlerFuer(["state:rechnreg", RECHNUNG_ZUORDNUNG_KEY, NACHTRAG_KEY]); const ok = !ungelesen && stand && !stand.fehler;   // P1 (23.12) : non lu ≠ « 0 € bezahlt, alles OK »
   const lose = ok ? stand.lose : [];
   const kurz = (t) => `Los ${t.code}`;
   const losVon = (n) => (projekt.lose || []).find((l) => l && `lv:${l.id}` === clean(n && n.ref)) || null;   // D11 : le Los dont le LV fige le prix
@@ -197,7 +197,7 @@ export default function NachtragModellPanel({ projekt = {}, darf = false, darfNa
     if (g.entscheiden) {
       const wirkung = g.nach === MODELL_STATUS.GENEHMIGT ? tt("Menge und Budget des Loses steigen um die genehmigte Menge.")
         : g.nach === MODELL_STATUS.ABGELEHNT ? tt("Der Nachtrag zählt nur noch als abgelehnt.") : tt("Der genehmigte Nachtrag wird storniert: Menge und Budget des Loses sinken wieder.");
-      const sicher = await frage({ titel: tt("Bist du sicher?"), text: `${ntNr} · ${clean(n.betreff)} — ${betragModell(n)}`,
+      const sicher = await frage({ titel: tt("Bist du sicher?"), text: `${clean(n.betreff).startsWith(ntNr) ? clean(n.betreff) : `${ntNr} · ${betreffAnzeige(clean(n.betreff))}`} — ${betragModell(n)}`,
         details: (mengenGenehmigt ? `${tt("Betrag genehmigt netto")}: ${euro(betragGenehmigtVorschau(kartenSicht(n), mengenGenehmigt))}\n\n` : "") + wirkung + (notiz ? `\n\n${tt("Grund der Entscheidung")}: ${notiz}` : ""),
         gefahr: g.nach !== MODELL_STATUS.GENEHMIGT, okLabel: tt(GESTE_WORT[g.nach] || g.nach) });
       if (!sicher) return;
@@ -257,7 +257,7 @@ export default function NachtragModellPanel({ projekt = {}, darf = false, darfNa
               data-testid={`nm-ansicht-${id}`} onClick={() => setAnsicht(id)}>{wort}</button>
           ))}
         </div>
-        {!ok && <div className="hint" role="alert" data-testid="nm-rechenfehler">{tt("Berechnung des Nachtrag-Modells nicht möglich")}: {stand && stand.fehler}</div>}
+        {ungelesen ? <LeseFehlerHinweis fehler onErneut={() => q.refetch()} className="hint" text={tt("Rechnungen und Nachträge nicht gelesen — Budget, Rest und Alarm nicht berechnet")} /> : !ok && <div className="hint" role="alert" data-testid="nm-rechenfehler">{tt("Berechnung des Nachtrag-Modells nicht möglich")}: {stand && stand.fehler}</div>}
 
         {ok && ansicht === "cockpit" && <>
           <TrackerCockpit projekt={projekt} stand={stand} bloecke={lose.map((t) => t.alarm)} onLos={(id) => setAnsicht(`los:${id}`)} />
@@ -336,7 +336,7 @@ export default function NachtragModellPanel({ projekt = {}, darf = false, darfNa
             {darf && (() => { const appLos = (projekt.lose || []).find((l) => l && l.id === t.losId) || {}; const ohneRe = (appLos.abrufe || []).map((a, j) => [a, j]).filter(([a]) => a && !a.rechnungNr); return (
               <div data-testid="nm-ln-erfassung">
                 {ohneRe.length > 0 && <ul className="kf-liste pj-abstand" data-testid="nm-ohne-rechnung">{ohneRe.map(([a, j]) => (
-                  <li key={j} className="kf-item-z" style={{ display: "flex", flexWrap: "wrap", gap: 6, alignItems: "center", minHeight: 44 }}><b>{a.ln || `LN ${j + 1}`}</b><span className="fns">{tt("ohne Rechnung")}</span><LnRechnungNrFeld a={a} i={j} onLos={onLos(t.losId)} /></li>))}</ul>}
+                  <li key={j} className="kf-item-z" style={{ display: "flex", flexWrap: "wrap", gap: 6, alignItems: "center", minHeight: 44 }}><b>{a.ln || `LN ${j + 1}`}</b><span className="fns">{tt("ohne Rechnung")}</span><AbrufRechnungVorschlag a={a} projektId={projekt.id} onLos={onLos(t.losId)} /><LnRechnungNrFeld a={a} i={j} onLos={onLos(t.losId)} /></li>))}</ul>}
                 <RechnungsSchluesselFeld losId={t.losId} schluessel={appLos.rechnungsSchluessel} onLos={onLos(t.losId)} />
                 {lnAbrufVorschlagAn() && <AbrufVorschlaege projekt={projekt} losId={t.losId} positionen={(appLos.positionen || []).filter(Boolean)} onLos={onLos(t.losId)} />}
                 <LnErfassen premium={prem} los={{ positionen: (appLos.positionen || []).filter(Boolean) }} onSpeichern={(abruf) => onLos(t.losId)((l) => ({ ...l, abrufe: [...(l.abrufe || []), abruf] }))} />

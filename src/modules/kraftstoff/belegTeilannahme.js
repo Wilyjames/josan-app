@@ -27,7 +27,7 @@
 //     le Beleg courant ne porte plus que celui de la nouvelle pièce (aucun : le dépôt stellvertretend ne lit pas).
 //  Fichier PUR, sauf `teilannahmeProtokollieren` (l'appel RPC).
 // ============================================================
-import { schalterAn } from "../../data/backendFlag.js";
+import { schalterAn } from "../../data/backendFlag.js"; import { zahlAusDe } from "../../lib/format.js";   // P1 23.12 : « 1.250 » se lisait 1,25 et passait sous le montant du Beleg
 import { rund2, belegBasis, belegDifferenz } from "./logic.js";
 import { verbuchtVon, ablehnbar, ablehnungFehler } from "./belegAblehnen.js";
 
@@ -139,7 +139,7 @@ export function teilannahmeFehler({ beleg = null, angenommen = [], betrag = null
   const ang = [...new Set((angenommen || []).filter(Boolean))];
   if (!ang.length || ang.length >= alle.length || ang.some((d) => !alle.includes(d)))
     fehler.push({ feld: "angenommen", text: "Mindestens eine Datei annehmen — und nicht alle (sonst prüfen oder ablehnen)" });
-  const v = typeof betrag === "number" ? betrag : +String(betrag == null ? "" : betrag).trim().replace(",", ".");
+  const v = typeof betrag === "number" ? betrag : (zahlAusDe(betrag) ?? NaN);
   const max = zahl(beleg && beleg.belegBetrag);
   if (!(Number.isFinite(v) && v > 0) || max == null || v > max + 0.005)
     fehler.push({ feld: "betrag", text: "Angenommener Betrag ist Pflicht (größer als 0, höchstens der Betrag des Belegs)" });
@@ -161,7 +161,7 @@ export function teilannahmeAnwenden(S, { belegId, angenommen, betrag, grund, kom
   const alle = dateienVon(b);
   const ang = alle.filter((d) => (angenommen || []).includes(d));
   const weg = alle.filter((d) => !ang.includes(d));
-  const final = rund2(+String(betrag).replace(",", "."));
+  const final = rund2((zahlAusDe(betrag) ?? NaN));
   const verbucht = rund2(verbuchtVon(b));
   const neu = gesperrt ? verbucht : Math.min(rund2(final - belegBasis(b)), 0);
   const delta = rund2(neu - verbucht);
@@ -188,7 +188,7 @@ export function teilMeldungText(grund) { return `Dein Tankbeleg wurde teilweise 
 export async function teilannahmeProtokollieren({ belegId, angenommen, betrag, grund, kommentar }) {
   const { supabase } = await import("../../supabase.js");
   const { data, error } = await supabase.rpc("kraftstoff_beleg_teilannahme_protokollieren",
-    { p_beleg_id: belegId, p_angenommen: angenommen, p_betrag: +String(betrag).replace(",", "."), p_grund: grund, p_kommentar: String(kommentar || "").trim() });
+    { p_beleg_id: belegId, p_angenommen: angenommen, p_betrag: (zahlAusDe(betrag) ?? NaN), p_grund: grund, p_kommentar: String(kommentar || "").trim() });
   if (error) throw new Error(error.message || "Teilannahme abgelehnt");
   return data;
 }
