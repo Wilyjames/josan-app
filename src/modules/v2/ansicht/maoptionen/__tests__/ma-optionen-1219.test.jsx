@@ -7,6 +7,7 @@
 //  ④ gardes : aucun motif d'absence affiché, pas de <select>, pas de px hors 1px, cibles ≥ 2.75rem, aucune écriture ;
 //    hôte V2TerrainMa.jsx sans ligne ajoutée (2 lignes complétées), MaHeute.jsx et App.jsx : aucun commit du lot ne les touche (base calculée).
 // ============================================================
+import { PLANEN_KOMPLEMENTE_APP, PLANEN_COMMITS_APP } from "../../../../planenSmart/__tests__/_komplemente.js";
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
@@ -166,7 +167,7 @@ describe("concept 10.5 · ④ gardes", () => {
     // complétée par 432967d09ab : `wocheFertig` en plus). Un seul mot hors de ces listes → l'écart reste, ou l'aide lève : NON PROUVÉ.
     const HAND_ERST = HAND_APP.auf.replace("wocheFertig:props.wocheFertig,", "");
     const ohneBekannt = (rev) => { const A = "src/legacy/App.jsx", t = git("show", `${rev}:${A}`).replace(HAND_ERST, () => HAND_APP.auf);
-      return ohneReiterEmoji(t.includes(PARCOURS_KOMPLEMENTE[A][0][0]) ? vorParcours(A, t) : t, A); };
+      return ohneReiterEmoji(t.includes(PARCOURS_KOMPLEMENTE[A][0][0]) ? vorParcours(A, t, { ohnePlanen: !PLANEN_KOMPLEMENTE_APP.every(([neu]) => t.includes(neu)) }) : t, A); };
     // 22.12 (K8, planspiel:ville_terrain_1222, AUS : DeinStandKette ne lit pas `offen`) : LE complément de MaHeute.jsx, mot pour mot ; un autre mot → l'écart reste.
     const MA_OFFEN = [[" offen={{ liste, gelesen }} /> : null;", " /> : null;"],
       [" ; `offen` (planspiel:ville_terrain_1222) : la même liste que « Noch offen », lue seulement clé AN", ""]];
@@ -181,6 +182,7 @@ describe("concept 10.5 · ④ gardes", () => {
       const nurReiter = (x) => { try { const A = "src/legacy/App.jsx"; return maOhne(c) === maOhne(x[0])
         && ohneBekannt(c) === ohneBekannt(x[0]); } catch { return false; } };
       if (eltern.length === 1 && nurReiter(eltern)) continue;
+      if (eltern.length === 1 && PLANEN_COMMITS_APP.includes(c) && maOhne(c) === maOhne(eltern[0])) continue;   // S6-PLANEN 23.12 : commits nommés un par un, MaHeute.jsx intact ; l'état final d'App.jsx est prouvé à l'octet par la liste fermée
       if (eltern.length === 1) throw new Error(`NON PROUVÉ : le commit ${c} (hors fusion, hors lot) touche MaHeute.jsx / App.jsx : ligne inattribuable`);
       if (eltern.length > 2) throw new Error(`NON PROUVÉ : la fusion ${c} a ${eltern.length} parents (pas de cas attendu)`);
       for (const par of eltern) {

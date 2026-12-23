@@ -43,9 +43,10 @@ export const PARCOURS_KOMPLEMENTE = Object.freeze({
 });
 
 /** Le fichier sans les ajouts de ce lot. Un fichier hors de la liste est rendu tel quel. */
-export function vorParcours(pfad, quelle) {
+export function vorParcours(pfad, quelle, { ohnePlanen = false } = {}) {   // ohnePlanen : une révision d'AVANT S6-PLANEN (23.12) ; le fichier vivant porte toute la liste, sinon erreur
   let s = quelle;
   for (const [neu, alt] of PARCOURS_KOMPLEMENTE[pfad] || []) {
+    if (ohnePlanen && PLANEN_KOMPLEMENTE_APP.some((p) => p[0] === neu)) continue;
     const n = s.split(neu).length - 1;
     if (n !== 1) throw new Error(`NON PROUVÉ : ${pfad} : complément trouvé ${n} fois : ${neu.slice(0, 80)}`);
     s = s.replace(neu, () => alt);

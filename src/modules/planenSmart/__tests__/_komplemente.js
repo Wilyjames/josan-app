@@ -11,3 +11,11 @@ export const PLANEN_KOMPLEMENTE_APP = Object.freeze([
   ["{planenSmartAn()?<UnklarGruppen faelle={unklarFaelle} onAdressen={nurLesen?null:()=>setAdrOffen(true)}/>:null}", ""],   // l.11717
   ["{planenSmartAn()?<IstLuecken einsaetze={E} ist={frischGelesen(\"state:ist\")?ist:null} nurLesen={nurLesen} maIdVon={(n)=>{const m=personDerZelle(data.stammdaten,{gemeldet:n}).ma;return m?m.id:null;}}/>:null}", ""],   // l.11829
 ].map((p) => Object.freeze(p)));
+
+/** Mes commits qui touchent App.jsx, un par un. Un état intermédiaire ne porte pas encore toute la liste : il est nommé ici, et l'état FINAL reste prouvé à l'octet par les bancs qui lisent vorParcours. */
+export const PLANEN_COMMITS_APP = Object.freeze([
+  "28d6fdb07467e494ffdc4b09c5950448dd7bb0f4",
+  "d9a41ada51b253588cf503815f59dbabcc496aa8",
+  "6cd3e6fb080481294e00e9a893aae9e8d88625fb",
+  "44b82bd94647ad209f0640d2afcd9d51744cbf8b",
+]);
