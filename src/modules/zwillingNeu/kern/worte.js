@@ -98,6 +98,9 @@ export function lvSatz(titel) {
   return { wo: m[1].replace(/\s+·\s+/g, ", "), was: mehr ? "Mehr geleistet als bestellt" : "Fast alles ist abgerufen", geste: mehr ? "Nachtrag beantragen" : "Nachtrag prüfen" };
 }
 export const wortVon = (regel) => (Object.prototype.hasOwnProperty.call(WORTE, regel) ? WORTE[regel] : LEER);
+/** Une règle, deux mesures (lib/entscheidungen.js, `quellen`) : le compte de la semaine (« …:gesamt ») d'abord, puis, une fois le Postfach-Radar lu, les Schichten confirmées sans LN, par Baustelle. 16 puis 4 : ce ne sont pas les mêmes choses, les mots le disent. */
+const RADAR = Object.freeze({ ln_fehlt: w("Bestätigte Schichten ohne Leistungsnachweis", "Für eine bestätigte Schicht fehlt der Leistungsnachweis", WORTE.ln_fehlt.folge, WORTE.ln_fehlt.geste) });
+export const wortZu = (f, regel = f.regel) => (RADAR[regel] && (f.baustelle || f.wo || /:baustelle:/.test(String(f.id))) ? RADAR[regel] : wortVon(regel));
 
 /** Un cas du Planspiel (sa sorte) → la règle de la Lage qui dit la même chose, et s'il en porte TOUS les faits (`alle`) ou un seul. Sans ligne ici : un cas que seul le Planspiel calcule. */
 export const SORTE = Object.freeze({
