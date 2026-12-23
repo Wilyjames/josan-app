@@ -246,7 +246,7 @@ export function Plan({ k }) {
           </div>
         )}
         {(antwortFehlt ? [] : andere).map((w) => (
-          <div className="mx-nub" style={{ flexDirection: "column", alignItems: "flex-start", gap: 0 }} key={w.wi}><button className="mx-lnk" data-anker="ma-plan.andere-woche" data-wi={w.wi} onClick={() => zuWoche(w.wi - wi)}>
+          <div className="mx-nub mx-q-andere-wo" key={w.wi}><button className="mx-lnk" data-anker="ma-plan.andere-woche" data-wi={w.wi} onClick={() => zuWoche(w.wi - wi)}>
             KW {w.kw}: {w.n} {w.n === 1 ? tt("Schicht wartet auf deine Antwort") : tt("Schichten warten auf deine Antwort")} ›</button><p className="mx-hint2">{antwortFrist(w.schichten)}</p></div>))}
         {(faellig > 0 || nurUnbest) && (
           <div className="mx-nub">
