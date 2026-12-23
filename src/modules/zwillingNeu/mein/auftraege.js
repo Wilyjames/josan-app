@@ -18,6 +18,16 @@ const gruppe = (geste, status, gesteVon) => { const g = gesteVon(geste); return 
 const RANG = { einspruch_frist: 0, wartet_ja: 1, faellig: 2, fehler: 3, vorschlag: 4 };
 const reihen = (l) => l.sort((a, b) => RANG[a.status] - RANG[b.status] || String(a.bis || "").localeCompare(String(b.bis || "")) || b.anzahl - a.anzahl || a.thema.localeCompare(b.thema, "de"));
 
+/** Qui décide (zwilling:ja_nur_zustaendige_1223, migration 662000) : le SERVEUR l'écrit sur chaque ordre, `darf_entscheiden` et `entscheidet` ; rien n'est jugé ici.
+ *  → {} clé éteinte (les champs n'existent pas) · darf true | false, seulement si les ordres vus valent pour tout le groupe (`ganz`) · « teils » : la liste le dira, ordre par ordre. */
+export function entscheidungVon(zeilen, ganz) {
+  const l = L(zeilen).filter((a) => a && typeof a.darf_entscheiden === "boolean"); if (!l.length) return {};
+  const nein = l.filter((a) => !a.darf_entscheiden), wer = [...new Set(nein.map((a) => a.entscheidet).filter(Boolean))];
+  const darf = !ganz || (nein.length && nein.length < l.length) ? "teils" : !nein.length;
+  return { darf, ...(darf === false ? { entscheidet: wer.length === 1 ? wer[0] : NICHT_DU } : {}) };
+}
+export const NICHT_DU = "Dein Profil entscheidet das nicht.";
+export const darfEntscheiden = (a) => !(a && a.darf_entscheiden === false);
 /** Un groupe par sujet ET par état : un Ja ne vaut jamais pour un ordre qui n'en attend pas. → { gruppen, mindestens } | null : nicht gelesen */
 export function auftraegeGruppieren(liste, gesteVon = () => null) {
   if (!Array.isArray(liste)) return null;
@@ -28,8 +38,10 @@ export function auftraegeGruppieren(liste, gesteVon = () => null) {
     m.get(k).auftraege.push(a);
   }
   const mindestens = liste.length >= LESE_GRENZE;
-  return { mindestens, gruppen: reihen([...m.values()].map((g) => ({ ...g, anzahl: g.auftraege.length, ids: g.auftraege.map((a) => a.id), bis: g.status === "einspruch_frist" ? g.auftraege.map((a) => a.einspruch_bis).filter(Boolean).sort()[0] || null : null }))) };
+  return { mindestens, gruppen: reihen([...m.values()].map((g) => ({ ...g, ...nurWer(entscheidungVon(g.auftraege, true)), anzahl: g.auftraege.length, ids: g.auftraege.map((a) => a.id), bis: g.status === "einspruch_frist" ? g.auftraege.map((a) => a.einspruch_bis).filter(Boolean).sort()[0] || null : null }))) };
 }
+/** Un groupe qu'on ne peut pas décider n'est pas « pour toi ». */
+const nurWer = (e) => (e.darf === false ? { ...e, meins: false } : e);
 /** Les Abläufe d'un métier ; table pas chargée : aucun. */
 const traegt = (zustaendig, profil) => new Set(L(zustaendig && zustaendig[profil]));
 /** La même forme depuis la lecture de Z5. `auftraege` null : la liste d'un groupe se lit quand on l'ouvre. `meins` : un des Abläufe du groupe est au métier de cette personne —
@@ -38,7 +50,9 @@ export function gruppenAusServer(teil, gesteVon = () => null, { profil = null, l
   const mein = traegt(zustaendig, profil);
   if (!teil || !Array.isArray(teil.gruppen)) return null;
   return { mindestens: false, gruppen: reihen(teil.gruppen.filter((g) => g && g.status in RANG).map((g) => ({ ...gruppe(g.geste, g.status, gesteVon), anzahl: g.anzahl, ids: L(g.ids), auftraege: null, bis: g.status === "einspruch_frist" ? g.einspruch_bis || null : null, ...(g.angehalten === undefined ? {} : { angehalten: g.angehalten }),
-    meins: leitung || L(g.ablaeufe).some((a) => L(a && a.profile).includes(profil) || mein.has(a && a.ablauf)) }))) };
+    meins: leitung || L(g.ablaeufe).some((a) => L(a && a.profile).includes(profil) || mein.has(a && a.ablauf)),
+    // trois exemples par groupe : ils valent pour tout le groupe s'il n'y en a pas d'autres, ou si tout vient du même Ablauf
+    ...nurWer(entscheidungVon(g.muster, g.anzahl <= L(g.muster).length || L(g.ablaeufe).length === 1)) }))) };
 }
 
 /** Ce qui a été exécuté aujourd'hui (jour de Berlin), le plus récent d'abord. null : nicht gelesen. */
@@ -46,7 +60,7 @@ export function getanHeute(liste, heute, gesteVon = () => null) {
   if (!Array.isArray(liste)) return null;
   return liste.filter((a) => a && a.status === "ausgefuehrt").map((a) => ({ a, t: teile(a.ausgefuehrt_am) })).filter((x) => x.t && x.t.tag === heute)
     .sort((x, y) => String(y.a.ausgefuehrt_am).localeCompare(String(x.a.ausgefuehrt_am)))
-    .map(({ a, t }) => { const g = gesteVon(a.geste); return { id: a.id, um: t.um, was: (g && g.text) || "Schritt ohne Beschreibung", rueck: !!(g && g.rueckgaengig) && !(a.ergebnis && a.ergebnis.geklaert), geklaert: !!(a.ergebnis && a.ergebnis.geklaert), auftrag: a }; });
+    .map(({ a, t }) => { const g = gesteVon(a.geste); return { id: a.id, um: t.um, was: (g && g.text) || "Schritt ohne Beschreibung", rueck: !!(g && g.rueckgaengig) && !(a.ergebnis && a.ergebnis.geklaert) && a.darf_rueckgaengig !== false, ...(g && g.rueckgaengig && a.darf_rueckgaengig === false ? { entscheidet: a.entscheidet || NICHT_DU } : {}), geklaert: !!(a.ergebnis && a.ergebnis.geklaert), auftrag: a }; });
 }
 /** Avec Z5 : ce qui touche cette personne, puis le reste du bureau, chacun avec son vrai nombre. → { zeilen, andere, mehr } ; mehr = faits aujourd'hui mais pas dans les 50 lus */
 export function getanAusServer(teil, heute, gesteVon, { profil = null, leitung = false, zustaendig = null } = {}) {
@@ -96,7 +110,7 @@ export const inhaltVon = (entwurf) => Object.entries(entwurf || {}).map(([k, v])
 /** Les ordres dont personne ne sait s'ils sont faits (zwilling_auftrag_unklar_lesen). null : nicht gelesen. */
 export function unklareVon(teil, gesteVon = () => null) {
   if (!teil || !Array.isArray(teil.zeilen)) return null;
-  return { anzahl: teil.anzahl, zeilen: teil.zeilen.map((a) => { const g = gesteVon(a.geste), t = teile(a.ausgefuehrt_am || a.entschieden_am || a.erstellt_am); return { id: a.id, was: (g && g.text) || "Schritt ohne Beschreibung", worauf: inhaltVon(a.entwurf), wann: t ? `${t.tag.split("-").reverse().join(".")}, ${t.um} Uhr` : null, ort: ortVon(a.ablauf), auftrag: a }; }) };
+  return { anzahl: teil.anzahl, zeilen: teil.zeilen.map((a) => { const g = gesteVon(a.geste), t = teile(a.ausgefuehrt_am || a.entschieden_am || a.erstellt_am); return { id: a.id, was: (g && g.text) || "Schritt ohne Beschreibung", worauf: inhaltVon(a.entwurf), wann: t ? `${t.tag.split("-").reverse().join(".")}, ${t.um} Uhr` : null, ort: ortVon(a.ablauf), auftrag: a, ...(darfEntscheiden(a) ? {} : { entscheidet: a.entscheidet || NICHT_DU }) }; }) };
 }
 /** Un nombre avec son mot : « 1 Fall », « 13 Fälle ». */
 export const zahl = (n, eins, viele) => `${n} ${n === 1 ? eins : viele}`;

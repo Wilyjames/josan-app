@@ -34,7 +34,7 @@ function Jetzt({ eintraege, oeffnen, meldung, zwischen = null, gesagt = false })
 }
 
 function Getan({ getan, laeuft, meldung, onRueck }) {
-  const zeilen = (name, l) => mitAntwort(name, l, (g, i) => <Reihe key={g.id} data-getan={g.id} was={tt(g.was)} unter={`${g.um} ${tt("Uhr")}${g.geklaert ? ` · ${tt("von Hand als erledigt bestätigt")}` : ""}`} knopf={g.rueck ? <ZnKnopf disabled={laeuft} data-geste="zn-rueck" onClick={() => onRueck(g.auftrag, wo(name, g.id, i))}>{tt("Rückgängig")}</ZnKnopf> : null} />, meldung);
+  const zeilen = (name, l) => mitAntwort(name, l, (g, i) => <Reihe key={g.id} data-getan={g.id} was={tt(g.was)} unter={`${g.um} ${tt("Uhr")}${g.geklaert ? ` · ${tt("von Hand als erledigt bestätigt")}` : ""}${g.entscheidet ? ` · ${tt(g.entscheidet)}` : ""}`} knopf={g.rueck ? <ZnKnopf disabled={laeuft} data-geste="zn-rueck" onClick={() => onRueck(g.auftrag, wo(name, g.id, i))}>{tt("Rückgängig")}</ZnKnopf> : null} />, meldung);
   const andere = L(getan.andere);
   return <>
     {getan.zeilen.length || hier(meldung, "getan") ? <ul className="zn-reihen">{zeilen("getan", getan.zeilen)}</ul> : null}
