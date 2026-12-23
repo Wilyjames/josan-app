@@ -32,7 +32,9 @@ import { queryClient } from "../../../data/queryClient.js";
 import { rechteDienst } from "../../../lib/dienste.js";
 // 04.09.2026 (décision C5) — le domaine « lohn_abzuege » : qui tranche une coupe.
 // 05.09.2026 (S19) — et le refus qui NOMME ce domaine, ici comme à la porte.
-import { darfLohn, rechtEntzogenText } from "../rechte.js";
+import { darfLohn, rechtEntzogenText } from "../rechte.js"; import { abzugSperreVon, lohnSperreVon, LOHN_QUELLEN } from "../abzugSperre.js"; import { useLeseFehler } from "../../../lib/leseFehlerHook.js";
+/** Ce qui reste dû sur un Vorschuss (une coupe partielle en a déjà pris une part). */
+const offenerRest = (a) => (a && a.stand && a.stand.rest != null ? +a.stand.rest || 0 : +(a && a.betrag) || 0);
 // 04.09.2026 — RÈGLE (1) DE PROPRIETAIRE : couper un salaire est l'acte le plus
 // direct de tout l'écran, et il partait au premier clic — `frage` n'était même
 // pas importé dans ce fichier (audit A1-4 et A1-5).
@@ -206,7 +208,7 @@ export default function LohnabzuegeTab({ monat = null, bearbeiter, toast, suche,
   // R3.3 : les absences PAYÉES du mois (Urlaub, Krank, UP, Feiertag) — la même
   // carte que Lohn-Monat ; sans elle, le plafond d'une retenue ne voyait que
   // les Schichten (500 € coupés à 144 € pour un Brutto réel de 1 584 €).
-  kategorienJeMaFuer = null, sonderfaelle = undefined }) {
+  kategorienJeMaFuer = null, sonderfaelle = undefined, grundlagenLaden = false }) {
   // 04.09.2026 — QUI REVIENT SUR UNE RETENUE. Les DEUX portes de retour de cet
   // écran (carburant et Vorschuss) jugent contre le domaine « abschluss » —
   // c'est la même matière que la clôture du mois : la paie d'un mois. L'écran
@@ -250,7 +252,7 @@ export default function LohnabzuegeTab({ monat = null, bearbeiter, toast, suche,
       return rang(a) - rang(b) || String(b.createdAt || "").localeCompare(String(a.createdAt || ""));
     }), [vq.data, suche]);
   const vGenehmigt = vorschuesse.filter((a) => a.status === "genehmigt");
-  const vSummeGenehmigt = vGenehmigt.reduce((s, a) => s + (+a.betrag || 0), 0);
+  const vSummeGenehmigt = vGenehmigt.reduce((s, a) => s + offenerRest(a), 0);   // 23.12 : ce qui reste dû, pas le montant d'origine
   // ============================================================
   //  13.09.2026 — LE TOTAL DISPARAISSAIT DES QU'IL N'Y AVAIT PLUS RIEN A FAIRE.
   //
@@ -275,7 +277,7 @@ export default function LohnabzuegeTab({ monat = null, bearbeiter, toast, suche,
   const vAbgezogen = vorschuesse.filter((a) => a.status === "abgezogen");
   const vSummeAbgezogen = vAbgezogen.reduce((s, a) => s + (+a.betrag || 0), 0);
   const vUeberfaellig = vorschuesse.filter((a) => a.stand?.stufe === "ueberfaellig");
-  const [busyId, setBusyId] = useState(null);
+  const quelleGefallen = useLeseFehler(LOHN_QUELLEN); const [busyId, setBusyId] = useState(null);
   // §7 — la coupe partielle : montant + motif, jamais l'un sans l'autre.
   const [teilFuer, setTeilFuer] = useState(null);
   const [teilBetrag, setTeilBetrag] = useState("");
@@ -345,10 +347,12 @@ export default function LohnabzuegeTab({ monat = null, bearbeiter, toast, suche,
   //  retour (↩ juste en dessous). Sans `eingabe`, `frage()` rend un BOOLÉEN.
   // ============================================================
   const abziehen = async (a, extra = {}) => {
+    const sperre = lohnSperreVon({ abzug: abzugSperreVon([vq, { isError: !!az.fehler, error: az.fehler, isLoading: !!az.laedt }, fpAbzQ]), leseFehler: quelleGefallen, laedt: grundlagenLaden });   // 23.12 : sans les autres retenues ou les absences payées, le plafond est faux
+    if (sperre) { toast && toast(tt(sperre.text), sperre.art === "fehler" ? "err" : undefined); return; }
     if (azkSperre) { toast && toast(tt(azkSperre.art === "fehler" ? "AZK-Kette nicht geladen — Abzug gesperrt, sonst wäre die Obergrenze (Brutto mit AZK-Geld) falsch. Seite neu laden." : "AZK-Kette wird geladen — Abzug gleich noch einmal starten."), "err"); return; } const teil = extra.betrag === "" || extra.betrag == null ? null : +extra.betrag;
     const ja = await frage({
       titel: tt("Vom Lohn abziehen?"),
-      text: `${a.name || a.maId || "—"} · ${euro(teil == null ? a.betrag : teil)}`,
+      text: `${a.name || a.maId || "—"} · ${euro(teil == null ? offenerRest(a) : teil)}`,
       details: [
         tt("Der Betrag wird beim Gehalt am 15. einbehalten. Der Mitarbeiter wird benachrichtigt."),
         teil == null ? "" : `${tt("Teilbetrag von")} ${euro(a.betrag)} — ${tt("der Rest bleibt offen.")}`,
@@ -364,7 +368,7 @@ export default function LohnabzuegeTab({ monat = null, bearbeiter, toast, suche,
       // Il le nommait déjà à la porte de RETOUR (`abzugStornieren`, juste en
       // dessous) : la coupe elle-même partait anonyme, et le repository ne
       // pouvait donc refuser personne. Même domaine que le retour (« abschluss »).
-      const gekuerzt = await abzugBestaetigenMitAusweg({ l: a, fragen: ({ zu, folge }) => frage({ titel: `${tt("Abzug auf")} ${anzeigeDatum(folge)} ${tt("buchen?")}`, text: `${a.name || a.maId || "—"} · ${euro(teil == null ? a.betrag : teil)}`, details: `${anzeigeDatum(zu)} ${tt("ist abgeschlossen und bleibt unverändert. Der Betrag wird mit dem Lohn")} ${anzeigeDatum(folge)} ${tt("abgezogen")}.`, gefahr: true, okLabel: `${tt("Auf")} ${anzeigeDatum(folge)} ${tt("buchen")}` }), bestaetigen: async ({ monat: zielMonat = null } = {}) => { const antwort = await sonstigeAntraegeRepository.vorschussAbziehen({ id: a.id, abgezogenVon: bearbeiter, monat: zielMonat, ausweg: !!zielMonat,   // M3 08.12 (audit Lohn n°2 ; `ausweg` : la porte saute aussi les mois « freigegeben », comme Kraftstoff et Fuhrpark) : échéance dans un mois CLOS → « auf <Folgemonat> buchen? » (comme la coupe carburant, abzugFolgeMonat.js), plafond repris sur le mois réservé
+      const gekuerzt = await abzugBestaetigenMitAusweg({ l: a, fragen: ({ zu, folge }) => frage({ titel: `${tt("Abzug auf")} ${anzeigeDatum(folge)} ${tt("buchen?")}`, text: `${a.name || a.maId || "—"} · ${euro(teil == null ? offenerRest(a) : teil)}`, details: `${anzeigeDatum(zu)} ${tt("ist abgeschlossen und bleibt unverändert. Der Betrag wird mit dem Lohn")} ${anzeigeDatum(folge)} ${tt("abgezogen")}.`, gefahr: true, okLabel: `${tt("Auf")} ${anzeigeDatum(folge)} ${tt("buchen")}` }), bestaetigen: async ({ monat: zielMonat = null } = {}) => { const antwort = await sonstigeAntraegeRepository.vorschussAbziehen({ id: a.id, abgezogenVon: bearbeiter, monat: zielMonat, ausweg: !!zielMonat,   // M3 08.12 (audit Lohn n°2 ; `ausweg` : la porte saute aussi les mois « freigegeben », comme Kraftstoff et Fuhrpark) : échéance dans un mois CLOS → « auf <Folgemonat> buchen? » (comme la coupe carburant, abzugFolgeMonat.js), plafond repris sur le mois réservé
         betrag: extra.betrag === "" || extra.betrag == null ? null : +extra.betrag,
         aenderungsGrund: extra.aenderungsGrund || "",
         // 05.09.2026 · S19 — le rôle NE SUFFIT PAS : la porte doit juger avec la
@@ -558,7 +562,7 @@ export default function LohnabzuegeTab({ monat = null, bearbeiter, toast, suche,
                             {tt("Grund der Abweichung (Pflicht)")}
                             <textarea className="inp ta" rows={3}
                               value={teilGrund} onChange={(e) => setTeilGrund(e.target.value)} /></label>
-                          <button className="btn-prim sm" disabled={busyId === a.id}
+                          <button className="btn-prim sm" disabled={busyId === a.id || !(+teilBetrag > 0) || !clean(teilGrund)} title={!(+teilBetrag > 0) ? tt("Betrag angeben") : !clean(teilGrund) ? tt("Grund ist Pflicht") : ""}
                             onClick={() => abziehen(a, { betrag: teilBetrag, aenderungsGrund: teilGrund })}>
                             ✂ {tt("abziehen")}</button>
                           <button className="linkbtn" onClick={() => setTeilFuer(null)}>{tt("Abbrechen")}</button>
