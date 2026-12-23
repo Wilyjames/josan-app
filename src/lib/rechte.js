@@ -77,7 +77,7 @@ export async function rechteLaden(supabase, seite = 1000, { rollen = null } = {}
   if (nr < GESETZT_NR) return rechteGeladen();
   GESETZT_NR = nr;
   setRechteKatalog(k);
-  return setRechteZeilen(zeilen);
+  const ok = setRechteZeilen(zeilen); VOM_SERVER = ok && k && !rollen ? rechteRoh().zeilen : null; return ok;   // SRV2 23.12 : was verliehen werden darf (Dateiende)
 }
 
 /** K3-FIX-W1M-RECHTE · 30.10.2026 (Audit 20-M7) : la session ouverte par
@@ -348,3 +348,19 @@ function rtStatus(geaendert) {
 }
 import { rechteRtWiederLesenAn } from "./rechteRtWiederLesen.js";   // M10-B4 : clé (b), AUS
 import { kanalStatusLeser, kanalAbsichtlichSchliessen } from "./kanalstatus.js";   // M10-B4 : import en bas — les lignes du haut sont citées par numéro
+
+// ============================================================
+//  SRV2-SCHNELL · 23.12.2026 — DIE TABELLE VERLEIHEN, STATT SIE IM WORKER NOCH EINMAL ZU LESEN.
+//  Der Worker des Zwillings hat einen eigenen Speicher und las beim Öffnen die ganze Rechte-Tabelle und den Katalog ein
+//  zweites Mal. Schlüssel zwilling:rechte_geliehen_1223 (aus) ; Fiche docs/schalter/zwilling-rechte-geliehen-1223.md.
+//  Verliehen wird nur, was diese Seite VOLLSTÄNDIG VOM SERVER gelesen hat und was gerade gilt : nie der Stand aus dem Gerät,
+//  nie die Teiltabelle eines Mitarbeiters, nie ohne Katalog, nie nach dem Abmelden. Sonst null : der Worker liest wie bisher.
+// ============================================================
+var VOM_SERVER = null;   // var : rechteLaden steht weiter oben
+export const rechteLeihgabe = () => { const { zeilen, katalog } = rechteRoh(); return zeilen && katalog && zeilen === VOM_SERVER ? { zeilen, katalog } : null; };
+/** Im Worker. → true, wenn die Tabelle jetzt steht ; sonst liest er selbst. */
+export function rechteLeihen(l) {
+  if (!l || !Array.isArray(l.zeilen) || !l.zeilen.length || !Array.isArray(l.katalog) || !l.katalog.length) return false;
+  GESETZT_NR = ++LESUNG_NR;   // eine ältere Lesung, die noch unterwegs ist, überschreibt sie nicht
+  setRechteKatalog(l.katalog); return setRechteZeilen(l.zeilen);
+}
