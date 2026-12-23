@@ -1,5 +1,5 @@
-PRÊT · contrôle maison par maison, 1 (Einsatzleitung, Wochenplan, Baustelle, Mitarbeiter, Projektmanager, Projekte, Teamleiter, Anträge) · c2/direkt-innen-w1-1223 @ fa1ada7dfec · égalité 47/47 la nuit (02:35) et 47/47 le jour (14:37), base inventée partagée avec l'app · pas un Teil, donc pas de ms
-EN COURS · un contrôle de la Réserve (R1 : un autre monde inventé)
+PRÊT · contrôle maison par maison, 1 (Einsatzleitung, Wochenplan, Baustelle, Mitarbeiter, Projektmanager, Projekte, Teamleiter, Anträge) · c2/direkt-innen-w1-1223 @ 12e5fd91f56 · égalité 47/47 à quatre moments (23.12. la nuit et le jour, dimanche 27.12., 01.01.2027), base inventée partagée avec l'app · pas un Teil, donc pas de ms
+FINI · ligne 21, et le même contrôle rejoué sur deux autres mondes (fin de semaine, changement d'année) à la place de R1, déjà fait par une dizaine de fenêtres
 
 **Écarts trouvés, corrigés à la source** (tout sous la clé existante `planspiel:innen_modell_1222`)
 | Maison | Elle disait | Maintenant |
