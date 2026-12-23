@@ -36,8 +36,8 @@ describe("les mots d'un cas", () => {
     expect(zieleVon({ sorte: "Pflicht vor dem Einsatz", gesten: [{ name: "Neuen Nachweis hinterlegen", ziel: "a" }, { name: "Ersatz einteilen", ziel: "b" }] }, [], true)[0].name).toBe("Ersatz einteilen");
     expect(wort(F("Absage gemeldet", [["Hafen, Do 24.12.2026, 07:00–15:00 Uhr: fällt aus", 8]], { person: "Tom Beispiel" })).titel).toBe("Hafen: Tom Beispiel kann morgen nicht kommen");
   });
-  it("TÜV sans véhicule nommé dans le Weg : dit, et aucun bouton ne le promet", () => {
-    expect(wegTitel("1 Person springt ein", [{ name: "Mia Muster" }], [], true)).toBe("Mia Muster springt ein, Fahrzeug nicht gelesen");
+  it("aucun véhicule : le bouton mène au Fuhrpark, il ne promet pas une affectation", () => {
+    expect(zieleVon({ sorte: "Kein passendes Fahrzeug", gesten: [{ name: "Fahrzeug zuordnen", ziel: "a" }] }, [], false, false, true).map((z) => z.name)).toEqual(["Fuhrpark öffnen"]);
     expect(zieleVon({ sorte: "TÜV abgelaufen", gesten: [{ name: "Neues TÜV-Datum eintragen", ziel: "a" }] }, [], true, false).map((z) => z.name)).toEqual(["Neues TÜV-Datum eintragen"]);
   });
   it("ce qui coûte une Schicht d'abord", () => { expect([gruppeVon({ sorte: "TÜV abgelaufen" }, []), gruppeVon({ sorte: "TÜV abgelaufen" }, [{}]), gruppeVon({ sorte: "Antrag offen" }, [{}])]).toEqual([1, 0, 1]); });

@@ -19,7 +19,7 @@ export function berechnetPorten(profil) {
   const k = konto(), wer = `${k}|${profil}`;
   return {
     wer, gilt: () => konto() === k, ablage: ablage(wer),
-    lauf: (o) => dauerlaufNeu({ ...o, gleichzeitig: 2, ruheMs: 2000, ruheMaxMs: 10000,
+    lauf: (o) => dauerlaufNeu({ ...o, gleichzeitig: 3, ruheMs: 2000, ruheMaxMs: 10000,
       // erst : « bau » lit seulement les maisons dont les cas ont besoin, pas les 34 ; Finanzen et Projekte n'y donnent qu'un lien
       kontext: (alt) => Object.assign(kontextNeu({ sb: supabase, profil, alt }), { erst: HAEUSER }) }),
     // sans « uhr » : elle ferait tout relire chaque minute ; horchen.js redemande de lui-même ce qui ne sonne pas, toutes les 5 minutes
