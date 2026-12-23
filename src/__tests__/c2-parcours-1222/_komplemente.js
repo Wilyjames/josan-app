@@ -26,7 +26,15 @@ export const PARCOURS_KOMPLEMENTE = Object.freeze({
   ].map((p) => Object.freeze(p))),
   // PLAN 1222 T11 (6b81a9ad37d, « Im Planspiel zeigen » ; planLinkAn AUS : <Band/> seule, la bande d'avant) : l'import, le nom de la bande, l'enveloppe.
   // fix:planspiel_stand_heute_1222 (AUS : heuteLaden rend null) et PLAN 1222 T11 (plan_konzept AUS : planZielDa rend false, l'onglet « zwilling »).
+  // efd91f4cccb (Z1, zwilling:nach_planspiel_1223, AUS : zwillingNeuAn rend faux, la même liste qu'hier)
+  "src/modules/tagesbericht/components/MeinZwilling.jsx": Object.freeze([
+    ["import { zwillingNeuAn } from \"../../zwillingNeu/kern/schalter.js\"; ", ""],
+    [" = ms2An() && !zwillingNeuAn() ? <MeineSchritteV2", " = ms2An() ? <MeineSchritteV2"],
+    [" (AUS : null ; sous zwilling:nach_planspiel_1223 : null aussi, les nouveaux Abläufe le disent)", " (AUS : null)"],
+  ].map((p) => Object.freeze(p))),
   "src/modules/planspiel1215/host/PlanspielTor.jsx": Object.freeze([
+    // 7920a623274 (Chef, 23.12) : « Leitwerk » remplace « Planspiel » dans ce qui se lit ; un seul mot dans ce fichier
+    ["onClick={() => setReiter(\"planspiel\")}>{tt(\"Leitwerk\")}</button>", "onClick={() => setReiter(\"planspiel\")}>{tt(\"Planspiel\")}</button>"],
     ["import { planZielDa } from \"./plan1222/profile/planZiel.js\"; ", ""],
     ["import { heuteLaden } from \"./plan1222/heute/platz.js\"; ", ""],
     [", heuteLaden(datenLaden)]).then(([gen, alt, heute]) => {", "]).then(([gen, alt]) => {"],
