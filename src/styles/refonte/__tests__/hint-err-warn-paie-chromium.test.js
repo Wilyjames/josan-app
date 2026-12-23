@@ -372,10 +372,23 @@ const basisDa = [BASIS, M9_SPITZE, BASIS_NEU].every((c) => git("cat-file", "-e",
 // Le commit est nommé ici (comme NACH_M9) ; la ligne, elle, reste comparée mot pour mot à la base, au blanc devant « ; » et « : » près.
 // Il n'est accepté que si ses lignes sont, mot pour mot, celles de lohn/__tests__/fixtures/a5-lot11-1223.diff.txt ; a5-lot11-paie-unveraendert-1223 prouve qu'aucun montant ne bouge.
 const A5_LOT11 = lot11Zeilen(git) ? LOT11 : "aucun";
-// 23.12, soir (version d'après h99) : quatre commits changent des mots d'AbwesenheitenView.jsx (« nicht gelesen » au lieu d'un faux 0, le Resturlaub avec son
-// année) ; ils sont NOMMÉS. La liste de l'écran se compare depuis leur réunion. Un ⑥ de plus prouve qu'aucun d'eux n'écrit un fichier de calcul de la paie.
-const SICHT_1223 = ["22b513686c1", "eb1ef0a47ab", "782ae638f47", "976d306c5db"], ABW_BASIS = "4bcf4f4c853";
-const benannt = (c) => c.startsWith(A5_LOT11) || SICHT_1223.some((s) => c.startsWith(s));
+// 23.12.2026, soir : cinq commits changent des mots d'AbwesenheitenView.jsx (« nicht gelesen » au lieu d'un faux 0, le Resturlaub avec son année) et relisent la
+// Vertretung après une décision. Ils sont NOMMÉS ; un ⑥ de plus prouve qu'aucun n'écrit un fichier de calcul de la paie. Leurs mots sont une LISTE FERMÉE
+// [aujourd'hui, base], chacun trouvé au plus le nombre de fois dit ; retirés, l'écran est celui de BASIS_NEU. Tout autre écart reste rouge.
+// (782ae638f47 et 976d306c5db ne sont que dans la version d'après : leurs paires ne retirent rien ici.)
+const SICHT_1223 = ["22b513686c1", "eb1ef0a47ab", "d152033adde", "782ae638f47", "976d306c5db"];
+const benannt = (c) => c.startsWith(A5_LOT11) || SICHT_1223.some((x) => c.startsWith(x));
+const ABW_PAARE = [
+  [/^import \{ oderLuecke, zahlOderStrich(?:, QUELLE)? \} from "\.\.\/\.\.\/\.\.\/lib\/planUngelesen\.js"; /gm, "", 1],
+  [/darfResturlaubLesen, resturlaubWort, resturlaubJeName/g, "darfResturlaubLesen, resturlaubJeName", 1],
+  [/\{titel\} \(\{zahlOderStrich\(sichtbar\.length(?:, QUELLE\.abwesend)?\)\}\)/g, "{titel} ({sichtbar.length})", 1],
+  [/tt\(oderLuecke\("Niemand — zurzeit keine Einträge\."(?:, QUELLE\.abwesend)?\)\)/g, 'tt("Niemand — zurzeit keine Einträge.")', 1],
+  [/\(\{zahlOderStrich\(heute\.length, (?:"state:antraege"|QUELLE\.abwesend)\)\}\)/g, "({heute.length})", 1],
+  [/\(\{zahlOderStrich\(offen\.length, QUELLE\.abwesend\)\}\)/g, "({offen.length})", 2],
+  [/ queryClient\.invalidateQueries\(\{ queryKey: \["vertretung"\] \}\);/g, "", 2],
+  [/\{resturlaubWort\(rest\.get\(z\.name\), z\)\}/g, '{(() => { const r = rest.get(z.name); return !r || r.unbekannt ? "—" : String(r.wert).replace(".", ","); })()}', 1],
+];
+const abwZurueck = (t) => ABW_PAARE.reduce((x, [neu, alt, n]) => { const da = [...x.matchAll(neu)].length; if (da > n) throw new Error(`NON PROUVÉ : ${neu} trouvé ${da} fois`); return x.replace(neu, () => alt); }, t);
 const strichpunkt = (t) => t.replaceAll(" ; ", "; ").replaceAll("Inhaber-Entscheid : je", "Inhaber-Entscheid: je");
 // Une ligne de la pointe, ramenée à la base : la classe d'avant, sans le commentaire M9 de fin de ligne.
 const zurueck = (l) => l.replace(/\{\/\* M9 \(30\.11\) : [^*]*\*\/\}$/, "").replace(/ {3}\/\/ M9 \(30\.11\) : .*$/, "")
@@ -386,7 +399,7 @@ const zurueck = (l) => l.replace(/\{\/\* M9 \(30\.11\) : [^*]*\*\/\}$/, "").repl
 describe("⑥ garde d'invariance de la paie (condition de la coordination)", () => {
   const nurKlasse = (von, bis, lesen) => {   // la règle : une ligne au plus par fichier, et hors className/commentaire, celle de `von`
     for (const rel of JSX) {
-      const b = git("show", `${rel === ABW && bis === "pointe" ? ABW_BASIS : von}:${rel}`).split("\n"); const p = lesen(rel).split("\n");
+      const b = git("show", `${von}:${rel}`).split("\n"); const roh = lesen(rel), p = (rel === ABW && bis === "pointe" ? abwZurueck(roh) : roh).split("\n");
       expect(p.length, `${rel} (${von} → ${bis}) : même nombre de lignes`).toBe(b.length);
       const anders = p.map((l, i) => (l !== b[i] ? i : -1)).filter((i) => i >= 0);
       expect(anders.length, `${rel} (${von} → ${bis}) : une seule ligne change`).toBeLessThanOrEqual(1);
@@ -407,12 +420,19 @@ describe("⑥ garde d'invariance de la paie (condition de la coordination)", () 
     expect(m9).toContain('data-testid="vorschuss-nicht-lesbar"');
     expect(lies(LAT).split("\n")[472], "LohnabzuegeTab.jsx:473 : la ligne M9 intacte").toBe(m9);
   });
-  it("les quatre commits nommés du 23.12 : dans la paie, des écrans et des bancs seulement, aucun calcul", (ctx) => {
-    if (!basisDa || git("cat-file", "-e", `${ABW_BASIS}^{commit}`) == null) return ctx.skip("les commits nommés ne sont pas dans ce dépôt");
-    for (const c of SICHT_1223) {
-      const paie = git("show", "--format=", "--name-only", c, "--", "src", "supabase").trim().split("\n").filter((d) => /lohn|zuschlag|gehalt/i.test(d));
+  it("les commits nommés du 23.12 : dans la paie, des écrans et des bancs seulement, aucun calcul", (ctx) => {
+    const da = SICHT_1223.filter((c) => git("merge-base", "--is-ancestor", c, "HEAD") != null);
+    if (!basisDa || !da.length) return ctx.skip("les commits nommés ne sont pas dans ce dépôt");
+    for (const c of da) {
+      const paie = git("show", "--format=", "--name-only", c, "--", "src", "supabase").trim().split("\n").filter((d) => /lohn|zuschlag|gehalt|abschluss|datev|zeitbefund|spesen/i.test(d));
       expect(paie.filter((d) => !/\/components\/[^/]+\.jsx$|\/__tests__\//.test(d)), c).toEqual([]);
     }
+  });
+  it("une autre ligne changée dans AbwesenheitenView.jsx reste vue", (ctx) => {
+    if (!basisDa) return ctx.skip("une des bases n'est pas dans ce dépôt");
+    const b = git("show", `${BASIS_NEU}:${ABW}`), heute = lies(ABW);
+    expect(abwZurueck(heute)).toBe(b);
+    expect(abwZurueck(heute.replace("sichtbar.length", "sichtbar.length + 1"))).not.toBe(b);
   });
   it("les fichiers de calcul et de logique de la paie ne changent pas contre la base", (ctx) => {
     if (!basisDa) return ctx.skip(`une des bases ${BASIS}, ${M9_SPITZE}, ${BASIS_NEU} n'est pas dans ce dépôt`);

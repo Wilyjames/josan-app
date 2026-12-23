@@ -54,7 +54,7 @@ const Zu = ({ nr, name, neben, children }) => <details className="zn-mehr zn-zu"
 /** « Diese Woche in Zahlen » : chaque nombre avec son unité et la semaine d'avant ; rien à mesurer se dit en phrase. */
 function Zahlen({ t }) {
   return <Zu nr={7} name={t.name} neben={t.gelesen ? "" : tt("nicht gelesen")}>
-    {!t.gelesen ? <p className="zn-hinweis">{tt("Nicht gelesen")}</p> : <ul className="zn-reihen">{t.zahlen.map((z) => <Reihe key={z.name} was={tt(z.name)} unter={z.wert === null ? tt(z.leer) : `${z.wert.toLocaleString("de-DE")} ${tt(z.einheit)}${z.vorwoche === null ? "" : ` · ${tt("letzte Woche")} ${z.vorwoche}`}`} />)}</ul>}
+    {!t.gelesen ? <p className="zn-hinweis">{tt("Nicht gelesen")}</p> : <ul className="zn-reihen">{t.zahlen.map((z) => <Reihe key={z.name} was={tt(z.name)} unter={z.wert === null ? tt(z.leer) : `${z.wert.toLocaleString("de-DE")} ${tt(z.einheit)}${z.vorwoche === null ? "" : ` · ${tt("letzte Woche")} ${z.vorwoche.toLocaleString("de-DE")}`}`} />)}</ul>}
   </Zu>;
 }
 
