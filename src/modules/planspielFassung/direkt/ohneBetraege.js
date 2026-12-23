@@ -58,5 +58,7 @@ export function fuerProfil({ d1, d2, d3 }, wer) {
   }
   const b2 = texteOhne(c2 ? { ...d2, m: { ...d2.m, kosten: { ...d2.m.kosten, c: c2 } } } : d2, ich.tank)
   const b3 = texteOhne({ ...d3, ...(kern2 ? { kern: kern2 } : {}), ...(betr?.w ? { betr: { ...betr, w: betr.w.map(wertOhne) } } : {}) }, ich.tank)
+  // „zeit“ : Beträge einer Tankanfrage stehen dort als Zahlen in einer Liste, kein Feldname verrät sie ; „bett“ zählt nur Entscheidungen (mitPreis ist eine Anzahl)
+  if (b3.zeit) b3.zeit = { ...b3.zeit, bett: d3.zeit.bett, ...(ich.tank ? {} : { tank: null, nichtGelesen: { ...b3.zeit.nichtGelesen, tank: 'für dein Profil nicht sichtbar' } }) }
   return { d1: texteOhne(d1, ich.tank), d2: b2, d3: d3 ? mitIch(b3) : d3 }
 }
