@@ -156,7 +156,7 @@ describe("maVorratListe / plugin — scripts/lib/ma-vorrat.mjs", () => {
   });
   it("un écran sans chunk est signalé (le build échoue)", () => {
     const r = maVorratListe([ch("assets/a.js", ["/r/src/a.jsx"])], MA_FAUL);
-    expect(r.ohne.length).toBe(22);
+    expect(r.ohne.length).toBe(23);
     // restes 2 B (10.11.2026) : la liste EXACTE — les 13 écrans du 06.11, plus l'onglet Team du MA (TeamMaB1), jamais précaché jusque-là.
     expect(MA_FAUL).toEqual(["src/modules/audit/components/MaNkErklaerungen.jsx", "src/modules/notation/components/MaStellungnahme.jsx",
       "src/modules/kraftstoff/components/KraftstoffBereich.jsx", "src/modules/ln/components/SakraLnBereich.jsx", "src/components/MaDokument.jsx",
