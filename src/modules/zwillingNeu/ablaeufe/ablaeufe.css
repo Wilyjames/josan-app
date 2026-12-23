@@ -1,0 +1,62 @@
+/* ZWILLING NEU · « Abläufe » (Z4) — la feuille unique de l'écran (préfixe abn-), posée sur le style commun kern/stil.css : ici seulement ce qui n'y est pas
+   (l'onglet, la barre des étapes, la liste des étapes, les champs). Jetons --zn-*, clair et sombre viennent du socle. Pas de px sauf 1px. */
+.abn-rahmen{display:flex;flex-direction:column;gap:1rem;min-width:0}
+.abn :is(h2,h3,p,ol,ul){margin:0;padding:0;list-style:none}
+.abn h2{font-size:1.25rem;line-height:1.25;font-weight:680;overflow-wrap:anywhere}
+.abn h3{font-size:1rem;line-height:1.3;font-weight:650;overflow-wrap:anywhere}
+.abn-wahl{display:flex;gap:.25rem;padding:.25rem;border:1px solid var(--zn-linie);border-radius:.75rem;background:var(--zn-kasten)}
+.abn-wahl button{flex:1 1 auto;min-width:0;min-height:2.75rem;padding:.25rem;border:0;border-radius:.5rem;background:transparent;color:var(--zn-leise);font:inherit;font-size:.875rem;font-weight:600;white-space:nowrap;cursor:pointer}
+.abn-wahl button[aria-pressed=true]{background:var(--zn-flaeche);color:var(--zn-tinte);box-shadow:var(--zn-schatten)}
+.abn .zn-karte{grid-template-columns:minmax(0,1fr);grid-template-rows:1fr auto;gap:.625rem;align-items:start}
+.abn .zn-karte>div{gap:.375rem}
+.abn .zn-karte>.zn-knopf{position:relative;z-index:1;width:100%;align-self:end}
+.abn .abn-auf{min-height:2.75rem;margin-block:-.5rem;padding:0;border:0;background:transparent;color:var(--zn-tinte);font:inherit;font-size:1.0625rem;font-weight:660;line-height:1.3;text-align:start;overflow-wrap:anywhere;cursor:pointer}
+.abn-auf::after{content:"";position:absolute;inset:0;border-radius:.75rem}
+.zn.abn .abn-auf:focus-visible{outline:0}
+.abn-auf:focus-visible::after{outline:.1875rem solid var(--zn-blau);outline-offset:-.1875rem}
+.abn-oben{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.25rem .75rem;font-size:.8125rem;color:var(--zn-leise)}
+.abn-satz{margin:0;font-size:.875rem;line-height:1.4;overflow-wrap:anywhere}
+.abn-satz b{font-weight:620;color:var(--zn-leise)}
+.abn-klein{font-size:.8125rem;color:var(--zn-leise);overflow-wrap:anywhere}
+.abn-name{font-size:1rem;font-weight:650;line-height:1.3;overflow-wrap:anywhere}
+.zn.abn .zn-knopf{font-size:.875rem;font-weight:600}
+.abn .zn-knopf small{display:block;margin-top:.125rem;font-size:.75rem;font-weight:500;opacity:.85}
+.abn .zn-knopf[aria-pressed=true]{border-color:var(--zn-tinte);background:var(--zn-tinte);color:var(--zn-flaeche)}
+.abn .zn-knopf[data-art=text]{align-self:flex-start;border-color:transparent;background:transparent;color:var(--zn-mint);padding-inline:0}
+@container zn (max-width:30rem){.abn-reihe[role=group]{flex-wrap:nowrap}.abn-reihe[role=group]>.zn-knopf{flex:1 1 auto;padding-inline:.25rem;white-space:nowrap}}
+/* la barre : plein = fait ; à moitié = on y travaille ; contour = pas encore donné ; pâle = plus tard */
+.abn-weg{display:flex;gap:.1875rem;height:.5rem;margin-block:.125rem}
+.abn-weg i{flex:1 1 0;border-radius:1rem;background:var(--zn-linie)}
+.abn-weg i[data-s=fertig]{background:var(--zn-mint)}
+.abn-weg i:is([data-s=jetzt],[data-s=wartet]){flex-grow:1.6;border:1px solid var(--zn-tinte);background:transparent}
+.abn-weg i[data-s=jetzt]{background:linear-gradient(90deg,var(--zn-tinte) 50%,transparent 50%)}
+.abn-kasten{display:flex;flex-direction:column;gap:.375rem;width:100%;min-width:0;padding:.75rem .875rem;border:1px solid var(--zn-linie);border-radius:.75rem;background:var(--zn-flaeche);color:inherit;font:inherit;text-align:start}
+section.abn-kasten{gap:.5rem}
+button.abn-kasten{cursor:pointer}
+.abn-reihe{display:flex;flex-wrap:wrap;gap:.5rem}
+.abn-schritte{display:flex;flex-direction:column;min-width:0}
+.abn-schritt{position:relative;display:grid;grid-template-columns:1.75rem minmax(0,1fr);column-gap:.75rem;padding-bottom:1rem}
+.abn-schritt:last-child{padding-bottom:0}
+.abn-schritt:not(:last-child)::before{content:"";position:absolute;left:.8125rem;top:1.75rem;bottom:0;width:.125rem;background:var(--zn-linie)}
+.abn-schritt[data-s=fertig]:not(:last-child)::before{background:var(--zn-mint)}
+.abn-nr{display:grid;place-items:center;width:1.75rem;height:1.75rem;border:1px solid var(--zn-linie);border-radius:50%;background:var(--zn-flaeche);font-size:.8125rem;font-weight:700}
+.abn-schritt[data-s=fertig] .abn-nr{border-color:var(--zn-mint);background:var(--zn-mint);color:var(--zn-flaeche)}
+.abn-schritt[data-s=jetzt] .abn-nr{border-color:var(--zn-tinte);box-shadow:0 0 0 1px var(--zn-tinte)}
+.abn-schritt b{display:block;padding-top:.1875rem;font-weight:560;line-height:1.35;overflow-wrap:anywhere}
+.abn-schritt[data-s=jetzt] b{font-weight:700}
+.abn-schritt[data-s=storniert] b{text-decoration:line-through;color:var(--zn-leise)}
+.abn-feld{width:100%;min-height:2.75rem;padding:.5rem .75rem;border:1px solid var(--zn-linie);border-radius:.5625rem;background:var(--zn-flaeche);color:var(--zn-tinte);font:inherit}
+.abn-feld:focus-visible{outline:.1875rem solid var(--zn-blau);outline-offset:.125rem}
+.abn-meldung{padding:.625rem .875rem;border-radius:.75rem;background:color-mix(in srgb,var(--zn-mint) 14%,transparent)}
+.abn-meldung[data-fehler]{background:color-mix(in srgb,var(--zn-rot) 14%,transparent)}
+.abn-zwei{display:flex;flex-direction:column;gap:.875rem;min-width:0}
+@container zn (min-width:42rem){.abn-wahl{align-self:flex-start;min-width:26rem}.abn .zn-liste{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container zn (min-width:66rem){.abn .zn-liste{grid-template-columns:repeat(3,minmax(0,1fr))}.abn-zwei{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);align-items:start}}
+.abn-kasten>summary{min-height:1.75rem;font-weight:650;cursor:pointer}
+/* « Neuer Ablauf » : le formulaire d'abord, les modèles dessous */
+.abn-neu>*{display:flex;flex-direction:column}
+.abn-neu [data-anker="tagesbericht.ablauf.form"]{order:-1}
+/* au téléphone, la bande du Ressort tient sur une ligne : les onglets seuls (le nom du module est dans la barre du bas) ; seulement avec cet écran */
+@media (max-width:40rem){.shell .content:has(.abn-rahmen) .zentrale.zentrale{padding:.375rem .5rem;gap:0;margin-bottom:.5rem;border-radius:.75rem}
+.shell .content:has(.abn-rahmen) .zentrale.zentrale .zentrale-kopf{display:none}
+.shell .content:has(.abn-rahmen) .zentrale.zentrale .zentrale-glieder{padding:0;border:0}}
