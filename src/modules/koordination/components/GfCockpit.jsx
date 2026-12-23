@@ -1074,7 +1074,7 @@ function CockpitSkelett() {
 // ============================================================
 //  Écran — routage par la prop `view`
 // ============================================================
-export default function GfCockpit(p) { if (entscheidungenNeuAn(p.view)) return <EntscheidungenNeu key={p.akteur} profil={p.akteur ?? "chefin"} weiteres={() => <GfCockpitInnen {...p} />} />; return gfReiterAktiv(p.view, p.akteur ?? "chefin", undefined, p.gfReiter === true) ? <GfReiter Innen={GfCockpitInnen} p={p} /> : <GfCockpitInnen {...p} />; }   /* GF-04 gf38 L6 (décision M4 14.11) : sous gf:profil_v2 "an", le cockpit de la chefin porte 4 onglets ; AUS : le cockpit d'aujourd'hui */ function GfCockpitInnen({ view, toast, akteur = "chefin", benutzerVorname = "", mitarbeiter, data, fin, fuelwk, week, lnState, waState, goto = () => {},
+export default function GfCockpit(p) { if (entscheidungenNeuAn(p.view)) return <EntscheidungenNeu key={p.akteur} profil={p.akteur ?? "chefin"} goto={p.goto} weiteres={() => <GfCockpitInnen {...p} />} />; return gfReiterAktiv(p.view, p.akteur ?? "chefin", undefined, p.gfReiter === true) ? <GfReiter Innen={GfCockpitInnen} p={p} /> : <GfCockpitInnen {...p} />; }   /* GF-04 gf38 L6 (décision M4 14.11) : sous gf:profil_v2 "an", le cockpit de la chefin porte 4 onglets ; AUS : le cockpit d'aujourd'hui */ function GfCockpitInnen({ view, toast, akteur = "chefin", benutzerVorname = "", mitarbeiter, data, fin, fuelwk, week, lnState, waState, goto = () => {},
   // 30.09.2026 · D5 — LA PERSONNE, À CÔTÉ DU PROFIL (n°159).
   // `akteur` porte le PROFIL depuis toujours, et quinze endroits de ce fichier
   // le lisent ainsi (`useKoordination({drole:akteur})`, `digestSicht(akteur,…)`,

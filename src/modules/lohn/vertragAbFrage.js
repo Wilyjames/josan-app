@@ -4,7 +4,7 @@ import { monthLabel } from "../../lib/dates.js";
 import { sperrSicher, SPERRE_UNBEKANNT_TEXT } from "../../lib/sperrLesung.js";
 import { abschlussRepository, ABSCHLUSS_KEY } from "../abschluss/repository.js";
 import { geschlosseneMonate } from "../abschluss/logic.js";
-import { deutsch, ersterDesFolgemonats, tagLesen, vertragAbDatumAn } from "./vertragAbDatum.js";
+import { deutsch, ersterDesFolgemonats, tagLesen, vertragAbDatumAn, vertragAnteiligAn } from "./vertragAbDatum.js";
 
 /** Ein Lohnmonat ab `monat` ist geschlossen (oder der Stand ist nicht lesbar) → der Grund, sonst "". */
 export async function vertragMonatZu(monat) {
@@ -20,7 +20,7 @@ export async function vertragAbFragen({ ma, neuLabel, heute, frage, monatZu = ve
   if (!vertragAbDatumAn() || !(ma && ma.vertrag)) return { ab: heute };
   const vorschlag = ersterDesFolgemonats(heute);
   const r = await frage({ titel: tt("Neuer Vertrag — gültig ab?"), text: `${ma.name || ""} · ${neuLabel || tt("— kein Vertrag —")}`,
-    details: `${tt("Leer lassen für")} ${deutsch(vorschlag)}. ${tt("Bis zum Vortag gilt der bisherige Vertrag. Ein Beginn mitten im Monat rechnet das Stunden-Soll des ganzen Monats mit dem neuen Vertrag.")}`,
+    details: `${tt("Leer lassen für")} ${deutsch(vorschlag)}. ${tt(vertragAnteiligAn() ? "Bis zum Vortag gilt der bisherige Vertrag. Bei einem Beginn mitten im Monat wird das Stunden-Soll ab Januar 2027 nach den Arbeitstagen beider Verträge geteilt." : "Bis zum Vortag gilt der bisherige Vertrag. Ein Beginn mitten im Monat rechnet das Stunden-Soll des ganzen Monats mit dem neuen Vertrag.")}`,
     eingabe: { label: tt("Gültig ab (TT.MM.JJJJ)"), platzhalter: deutsch(vorschlag) }, okLabel: tt("Vertrag ändern") });
   if (!r || !r.ok) return { abbruch: true };
   const ab = String(r.text || "").trim() ? tagLesen(r.text) : vorschlag;
