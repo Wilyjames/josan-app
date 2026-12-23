@@ -54,4 +54,5 @@ teile/d4-eingabe.js
 uebergabe.js
 direkt-kern.js
 teile/e1-direkt.js
+weg.js
 ende.js
