@@ -3,6 +3,7 @@
 // Was nicht gelesen ist, ist `null` und steht in `ng`; nie eine erfundene Null.
 import { s } from './worte.js'
 import { berlin } from '../kontext.js'
+import { normId } from '../ablaufBauen.js'
 const STD = 3600000, SPAET = 24 * STD, WOCHE8 = 8, ms = (x) => { const n = x ? Date.parse(x) : NaN; return Number.isFinite(n) ? n : null }
 const tagDe = (iso) => (iso ? String(iso).slice(0, 10).split('-').reverse().join('.') : null)
 const am = (t) => { const n = ms(t); return n == null ? null : tagDe(berlin(n).tag) }, amUhr = (t) => { const n = ms(t); return n == null ? null : `${am(t)}, ${berlin(n).uhr}` }
@@ -55,9 +56,9 @@ function antwortTeil({ conf2, conf, wa, uk, platz, bsI, montag }) {
 const zahlObj = (o) => (o && typeof o === 'object' ? o : {})
 /** Der Autopilot: Schalter, Stufen, Uhr, Motor, Aufträge und je Fall das Recht seines Ablaufs. */
 function autoTeil({ zahlen: Z, schalter, faelle, versuche, titelVon, regel }) {
-  const M = Z.motor || {}, A = Z.auftraege, R = Z.regler, U = Z.uhr || {}, AB = zahlObj(Z.ablaeufe), b28 = {}
+  const M = Z.motor || {}, A = Z.auftraege, R = Z.regler, U = Z.uhr || {}, b28 = {}, AB = new Map(Object.entries(zahlObj(Z.ablaeufe)).map(([k, v]) => [normId(k), v]))   // la base écrit « D1.app.ersatzKette », la page « d1_app_ersatz_kette » : même Ablauf
   for (const b of new Set([...Object.keys(versuche || {}), ...Object.keys(zahlObj(Z.messung)), ...Object.keys(schalter.bereich)])) { const m = zahlObj(Z.messung)[b] || [0, 0, 0], v = (versuche || {})[b]; b28[b] = [...m, v ? v.versuche ?? null : null, v ? v.beantwortet ?? null : null] }   // eine Messung je Ausführung: keine Zeile heißt keine Ausführung
-  const fall = {}; for (const x of faelle || []) { const a = x.ablauf || {}, sch = (a.schritte || []).find((q) => q.stand === 'jetzt') || (a.schritte || [])[0] || {}, r = AB[a.id] || []; fall[x.id] = a.id ? [a.id, a.art, a.schritt, a.von, sch.stufe ?? null, r[0] ?? null, r[1] ?? null, r[2] ?? null, x.zustaendig, a.gemessen ? 1 : 0] : [null, null, null, null, null, null, null, null, x.zustaendig, 0] }
+  const fall = {}; for (const x of faelle || []) { const a = x.ablauf || {}, sch = (a.schritte || []).find((q) => q.stand === 'jetzt') || (a.schritte || [])[0] || {}, r = (a.id && AB.get(normId(a.id))) || []; fall[x.id] = a.id ? [a.id, a.art, a.schritt, a.von, sch.stufe ?? null, r[0] ?? null, r[1] ?? null, r[2] ?? null, x.zustaendig, a.gemessen ? 1 : 0] : [null, null, null, null, null, null, null, null, x.zustaendig, 0] }
   const profile = {}; for (const p of new Set([...Object.keys(zahlObj(Z.vertretung)), ...Object.keys(zahlObj(Z.traeger))])) profile[p] = [zahlObj(Z.traeger)[p] ?? 0, null, null, zahlObj(Z.vertretung)[p] || null]
   const seite = {}; for (const [k, [n, t]] of Object.entries(zahlObj(Z.seite))) seite[k] = [n, am(t)]
   return { schalter, seite: { global: [null, 'nicht gelesen'], ...seite }, uhr: { anSeit: amUhr(U.anSeit) || 'nicht gelesen', letzterLauf: amUhr(U.letzterLauf) || 'nicht gelesen', zaehler: { nachgezogen: 'nicht gelesen', glocken_erloschen: 'nicht gelesen', nachgezogen_bleibt: 'nicht gelesen', nicht_mehr_verfolgt: 'nicht gelesen', ...zahlObj(U.zaehler) } },
