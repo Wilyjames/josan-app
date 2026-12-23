@@ -116,7 +116,7 @@ export function baustelleKarte({ week, bi, heute, uhr = "", einsaetze = [], stat
       const tun = (text, menge) => ({ text, dran: DISPO, ziel: { art: "feld", d: Math.min(...menge.map((e) => e.tag)), feld: "team" } });
       if (!ab.length && !teamL.length && dann.length) gut.unshift("das Team ist vollständig");
       if (ab.length) zeile("absage", ab, { was: "Abgesagt und noch eingeteilt", warum: "Die Absage ist da, der Name steht weiter im Plan.", folge: "Zum Schichtbeginn fehlt diese Person.", tun: tun("Ersatz einteilen", ab) });
-      if (frei.length) zeile("zusage", frei, { was: "Zusage fehlt", warum: "Der Plan ist gesendet, eine Antwort auf den aktuellen Stand gibt es nicht.", folge: "Es ist nicht sicher, ob diese Personen kommen.", tun: tun("Anrufen oder erinnern", frei) });
+      if (frei.length) zeile("zusage", frei, { was: "Zusage fehlt", warum: "Der Plan ist gesendet, eine Antwort auf den aktuellen Stand gibt es nicht.", folge: "Es ist nicht sicher, ob diese Personen kommen.", tun: tun("Zur Person gehen und anrufen", frei) });
       if (!ab.length && !frei.length && wocheGesendet && dann.length && dann.every((e) => st(e) === "bestaetigt" && !(nichtGesendet && nichtGesendet.has(e.id)))) gut.push("alle haben zugesagt");
     }
   }
@@ -185,7 +185,7 @@ export function baustelleKarte({ week, bi, heute, uhr = "", einsaetze = [], stat
     const zitate = (sipla.zeilen || []).map((z) => ({ z, l: tage((z.schichten || []).filter(mein)) })).filter((x) => x.l.length);
     for (const { z, l } of zitate) {
       const g = z.geltung, nach = g ? l.filter((s) => s.iso > g.bis) : [], davor = g ? l.filter((s) => s.iso < g.von) : [], raus = [...davor, ...nach], nr = `Sicherungsplan ${z.nummer}`, ziel = { art: "sipla", id: z.id, nummer: z.nummer };
-      const p = raus.length ? [raus, `${nr} gilt an diesem Tag nicht`, `Gültig von ${berlinDatum(g.von)} bis ${berlinDatum(g.bis)}.`, "Die Schicht läuft ohne gültigen Sicherungsplan.", "Plan erneuern oder Schicht verschieben"]
+      const p = raus.length ? [raus, raus.length === 1 ? `${nr} gilt an diesem Tag nicht` : `${nr} gilt an ${raus.length} Tagen nicht`, `Gültig von ${berlinDatum(g.von)} bis ${berlinDatum(g.bis)}.`, "Die Schicht läuft ohne gültigen Sicherungsplan.", "Plan erneuern oder Schicht verschieben"]
         : z.klasse === "ohne_dossier" ? [l, `${nr} ist nicht eingelesen`, "Die Nummer steht in der Schicht, das Dokument fehlt in der Projektierung.", "Besetzung, Gleis und Uhrzeit lassen sich nicht mit dem Plan vergleichen.", "Sicherungsplan einlesen"]
           : z.klasse === "entwurf" ? [l, `${nr} ist noch ein Entwurf`, "Die Projektierung ist angefangen und nicht zur Planprüfung gegeben.", "Die Schicht startet auf einem ungeprüften Plan.", "Projektierung fertigstellen"]
             : z.klasse === "zur_pruefung" ? [l, `${nr} wartet auf die Planprüfung`, "Die Projektierung ist fertig, die Freigabe fehlt.", "Die Schicht startet auf einem ungeprüften Plan.", "Planprüfung abschließen"] : null;
