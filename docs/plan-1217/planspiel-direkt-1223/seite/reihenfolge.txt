@@ -44,4 +44,6 @@ teile/d1-fenster.js
 teile/d2-befehl.js
 teile/d3-act.js
 teile/d4-eingabe.js
+direkt-kern.js
+teile/e1-direkt.js
 ende.js

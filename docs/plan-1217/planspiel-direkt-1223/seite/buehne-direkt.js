@@ -1,0 +1,63 @@
+/* ---------- Die Bühne: tauscht die Daten, ohne dass die Ansicht springt ----------
+   Die Seite rechnet beim Start alles aus ihren Daten. Darum steht jede Lesung in einem eigenen Rahmen: Der neue baut sich unsichtbar auf,
+   übernimmt die Ansicht des alten (Fall, Kamera, Haus, Annahmen) und tritt an seine Stelle. Bis dahin bleibt der alte stehen und bedienbar.
+   Getauscht wird nie unter dem Finger und nie in einer Probe: teile/e1-direkt.js sagt, ob gerade frei ist. */
+(() => {
+  const K = DIREKTKERN, SEITE = 'stadt.html', PAUSE = 4000, GEDULD = 30000, SAUM = 260;
+  const herkunft = location.origin, app = window.parent !== window ? window.parent : null, text = document.getElementById('buehneText');
+  let bl = null, meta = { gelesen: null, quelle: 'letzte', verbunden: true, laeuft: false, ng: [], puls: null }, jetzt = null, neu = null, offen = null, zuletzt = 0, zwang = 0, uhr = 0;
+  const anApp = m => { if (app) app.postMessage({ von: 'josan-planspiel', ...m }, herkunft); };
+  const sag = t => { if (text) { text.textContent = t; text.hidden = !t; } };
+  const melde = () => { if (jetzt && jetzt.api) jetzt.api.lage({ ...jetzt.meta, verbunden: meta.verbunden, laeuft: meta.laeuft, puls: meta.puls }, offen ? { gelesen: offen.meta.gelesen } : null); };
+  function weg(r) { clearTimeout(r.frist); r.el.remove(); }
+  function lade(p) {
+    const el = document.createElement('iframe'); el.title = 'JOSAN Planspiel'; el.setAttribute('allow', 'fullscreen; clipboard-write'); el.className = 'kommt'; el.setAttribute('aria-hidden', 'true'); el.tabIndex = -1;
+    neu = { el, p, meta: p.meta, api: null, ab: performance.now(), frist: setTimeout(() => kaputt(el, 'Die Seite hat nicht geantwortet'), GEDULD) };
+    el.src = SEITE; document.body.appendChild(el);
+  }
+  function kaputt(el, grund) {
+    if (!neu || neu.el !== el) return; const r = neu; neu = null; weg(r); console.error('Planspiel, direkte Daten: ' + grund); if (offen === r.p) offen = null; zwang = 0;
+    if (jetzt) { jetzt.api.gescheitert(r.meta.gelesen); melde(); } else sag('Die Daten konnten nicht angezeigt werden. Bitte lade das Planspiel noch einmal.'); anApp({ art: 'fehler', gelesen: r.meta.gelesen, grund: String(grund).slice(0, 200) });
+  }
+  function tausche() {
+    const a = jetzt, n = neu; let sicht = null, war = null;
+    if (a) { try { sicht = a.api.sicht(); war = a.api.abdruck(); } catch (e) { console.error('Planspiel: Ansicht nicht übernommen', e); } }
+    neu = null; jetzt = n; clearTimeout(n.frist); const fokus = a && document.activeElement === a.el;
+    try { n.api.zeig(sicht, war); } catch (e) { console.error('Planspiel: Ansicht nicht übernommen', e); }
+    n.el.className = ''; n.el.removeAttribute('aria-hidden'); n.el.removeAttribute('tabindex'); if (offen === n.p) offen = null; zuletzt = Date.now(); zwang = 0; sag('');
+    if (fokus || !a) n.el.contentWindow.focus(); if (fokus && sicht) n.api.fokus(sicht.fokus);
+    if (a) { a.el.className = 'geht'; setTimeout(() => weg(a), SAUM); }
+    melde(); anApp({ art: 'gezeigt', gelesen: n.meta.gelesen, ms: Math.round(performance.now() - n.ab) }); schau();
+  }
+  /* Eine Runde: Was ist zu tun? */
+  function schau() {
+    clearTimeout(uhr); if (!offen && !neu) return;
+    if (!jetzt) { if (!neu) lade(offen); return; }                               // der erste Aufbau läuft immer zu Ende
+    if (neu && neu.p !== offen) { const r = neu; neu = null; weg(r); }           // unterwegs ist Neueres gekommen
+    const f = zwang ? '' : jetzt.api.frei();
+    if (neu && neu.api) { if (!f) return tausche(); }
+    else if (!neu && offen && !f && (zwang || Date.now() - zuletzt >= PAUSE)) lade(offen);
+    uhr = setTimeout(schau, 250);
+  }
+  let nr = 0;
+  addEventListener('message', e => {
+    if (e.origin !== herkunft || e.source !== app) return; const m = K.nachricht(e.data); if (!m) return; meta.puls = Date.now();
+    if (m.art === 'puls') { meta.verbunden = m.verbunden; meta.laeuft = m.laeuft; if (jetzt && !offen && m.gelesen && K.ms(m.gelesen) >= K.ms(jetzt.meta.gelesen)) { jetzt.meta.gelesen = m.gelesen; if (m.ng) jetzt.meta.ng = m.ng; } return melde(); }
+    if (m.art === 'andere') { if (jetzt) jetzt.api.nachricht(m.d); return; }
+    const vor = offen || jetzt && jetzt.p; if (vor && K.ms(m.gelesen) < K.ms(vor.meta.gelesen)) return;       // eine ältere Lesung überholt nie eine neuere
+    const b = { ...(bl || {}), ...m.b }; if (!K.BLOECKE.every(k => b[k])) { if (!jetzt) sag('Es fehlt noch ein Teil der Daten …'); return; }
+    bl = b; meta.verbunden = true; meta.laeuft = false; const p = { nr: ++nr, b, meta: { gelesen: m.gelesen, quelle: m.quelle, ng: m.ng } };
+    if (jetzt && K.gleich(jetzt.p.b, b)) { offen = null; jetzt.p.b = b; jetzt.p.meta = p.meta; jetzt.meta = p.meta; melde(); anApp({ art: 'gezeigt', gelesen: m.gelesen, ms: 0 }); return schau(); }
+    offen = p; melde(); schau();
+  });
+  const von = w => [neu, jetzt].find(r => r && r.el.contentWindow === w);
+  window.PSBUEHNE = {
+    block: (w, k) => von(w).p.b[k], meta: w => von(w).meta,
+    bereit: (w, api) => { const r = von(w); if (!r) return; r.api = api; if (r === neu) { if (!jetzt || zwang) tausche(); else schau(); } },
+    kaputt: (w, g) => { const r = von(w); if (r && r === neu) kaputt(r.el, g && g.message ? g.message : g); },
+    nimm: () => { zwang = 1; schau(); }, anApp, get offen() { return offen; },
+  };
+  setInterval(melde, 5000);
+  if (!app) return sag('Bitte öffne das Planspiel in der App.');
+  anApp({ art: 'bereit' });
+})();

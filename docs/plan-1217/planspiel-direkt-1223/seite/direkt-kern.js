@@ -1,0 +1,51 @@
+/* ---------- Direkt: der reine Teil (ohne Bildschirm). Läuft in der Bühne (buehne-direkt.js) und in der Seite (teile/e1-direkt.js). Probe: pruefen-direkt.mjs ----------
+   Nachricht der App an die Bühne (postMessage, gleiche Herkunft), Fassung 1:
+     { von:'josan-app', art:'stand', gelesen: ISO-Zeit der Lesung, quelle:'direkt' | 'letzte', d1, d2, d3, nichtGelesen:[{ was, grund?, stand?: ISO }] }
+        d1, d2, d3: Objekt, JSON-Text oder gepackt (base64) ; fehlt ein Block, gilt der vorige weiter.
+     { von:'josan-app', art:'puls', verbunden: true | false, laeuft?: true, gelesen?: ISO, nichtGelesen? }   mindestens alle 30 Sekunden
+     Jede andere art geht unverändert an die Seite weiter (Ereignis „ps-app“).
+   Nachricht der Seite an die App: { von:'josan-planspiel', art:'bereit' | 'gezeigt' | 'zurueck' | …, gelesen? } */
+const DIREKTKERN = (() => {
+  const STUMM = 90000, BLOECKE = ['d1', 'd2', 'd3'];
+  const FU = new Intl.DateTimeFormat('de-DE', { timeZone: 'Europe/Berlin', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' }), FT = new Intl.DateTimeFormat('de-DE', { timeZone: 'Europe/Berlin', day: '2-digit', month: '2-digit', year: 'numeric' });
+  const ms = t => { const n = typeof t === 'number' ? t : typeof t === 'string' ? Date.parse(t) : NaN; return Number.isFinite(n) ? n : null; };
+  const uhr = t => (ms(t) == null ? '' : FU.format(ms(t))), tag = t => (ms(t) == null ? '' : FT.format(ms(t)));
+  /* heute nur die Uhrzeit ; an einem anderen Tag immer mit Datum */
+  const stand = (t, jetzt = Date.now()) => (ms(t) == null ? 'nicht gelesen' : (tag(t) === tag(jetzt) ? '' : tag(t) + ', ') + uhr(t));
+  const text = b => (b == null ? null : typeof b === 'string' ? (b.trim() || null) : JSON.stringify(b));
+  const liste = l => (Array.isArray(l) ? l.filter(q => q && q.was).map(q => ({ was: String(q.was).slice(0, 80), grund: q.grund ? String(q.grund).slice(0, 200) : '', stand: ms(q.stand) == null ? null : q.stand })) : null);
+  function nachricht(d) {
+    if (!d || typeof d !== 'object' || d.von !== 'josan-app' || typeof d.art !== 'string') return null;
+    if (d.art === 'puls') return { art: 'puls', verbunden: d.verbunden !== false, laeuft: !!d.laeuft, gelesen: ms(d.gelesen) == null ? null : d.gelesen, ng: liste(d.nichtGelesen) };
+    if (d.art !== 'stand') return { art: 'andere', d };
+    if (ms(d.gelesen) == null) return null;                     // ohne Uhrzeit der Lesung wird nichts gezeigt
+    const b = {}; for (const k of BLOECKE) { const t = text(d[k]); if (t) b[k] = t; }
+    return { art: 'stand', gelesen: d.gelesen, quelle: d.quelle === 'letzte' ? 'letzte' : 'direkt', b, ng: liste(d.nichtGelesen) || [] };
+  }
+  /* Zwei Lesungen, in denen nur die Uhr weiterlief, sind dieselbe: Dann wechselt nur die Uhrzeit im Band. */
+  const ohneUhr = t => (t || '').replace(/"(stand|jetzt|um|gelesen|ms)":("(?:[^"\\]|\\.)*"|-?\d+(?:\.\d+)?)/g, '"$1":0');
+  const gleich = (a, b) => BLOECKE.every(k => a[k] === b[k] || ohneUhr(a[k]) === ohneUhr(b[k]));
+  /* Was das Band sagt. m = { gelesen, quelle, verbunden, laeuft, puls (ms der letzten Nachricht) } */
+  function lage(m, jetzt = Date.now()) {
+    const s = 'Stand ' + stand(m.gelesen, jetzt);
+    if (m.verbunden === false) return { k: 'aus', n: 'Verbindung unterbrochen', s: 'Letzter ' + s, x: 'Neueres kann fehlen. Sobald die Verbindung wieder da ist, liest die App alles neu.' };
+    if (m.puls != null && jetzt - m.puls > STUMM) return { k: 'aus', n: 'Keine Nachricht von der App', s: 'Letzter ' + s, x: 'Seit ' + Math.floor((jetzt - m.puls) / 60000) + ' Min. ist nichts angekommen. Neueres kann fehlen.' };
+    if (m.quelle === 'letzte') return { k: 'alt', n: 'Letzte Lesung', s, x: m.laeuft ? 'Die App liest gerade neu.' : 'Die neue Lesung ist noch nicht da.' };
+    return { k: 'direkt', n: 'Direkt', s, x: 'Jede Änderung in der App erscheint hier von selbst.' };
+  }
+  /* Was hat sich geändert? a, b = Abdruck { fall:{ id:{ n, z, w } }, haus:{ k: Zeichen }, ding:{ k:{ n, z, u } }, fakt:[{ k, l, ort }], zahl:{ name: Wert } } */
+  function unterschied(a, b) {
+    const l = [], hell = new Set(), ZW = { ok: 'in Ordnung', w: 'wartet', x: 'blockiert', s: 'ruht' };
+    const alt = new Map(); for (const f of a.fakt) alt.set(f.k, (alt.get(f.k) || 0) + 1);
+    for (const f of b.fakt) { const n = alt.get(f.k) || 0; if (n) { alt.set(f.k, n - 1); continue; } l.push({ art: 'eintrag', t: f.l, u: f.z, k: f.ort }); if (f.ort) hell.add(f.ort); }
+    if (l.length > 1) l.reverse();
+    for (const id in b.fall) { const n = b.fall[id], v = a.fall[id]; if (!v) l.push({ art: 'fall', t: n.n, u: 'Neuer Fall', k: n.ort, fall: id }); else if (v.z !== n.z || v.w !== n.w || v.s !== n.s) l.push({ art: 'fall', t: n.n, u: v.w !== n.w ? 'Jetzt dran: ' + n.w : v.z !== n.z ? 'Vorher ' + (ZW[v.z] || 'offen') + ', jetzt ' + (ZW[n.z] || 'offen') : 'Der Fall ist weitergegangen', k: n.ort, fall: id }); else continue; if (n.ort) hell.add(n.ort); }
+    for (const id in a.fall) if (!b.fall[id]) { l.push({ art: 'weg', t: a.fall[id].n, u: 'Steht nicht mehr in der Liste der offenen Fälle', k: a.fall[id].ort }); if (a.fall[id].ort) hell.add(a.fall[id].ort); }
+    for (const k in b.ding) { const n = b.ding[k], v = a.ding[k]; if (v && v.z !== n.z) l.push({ art: 'ding', t: n.n, u: (n.u ? n.u + ' · ' : '') + 'vorher ' + (ZW[v.z] || '–') + ', jetzt ' + (ZW[n.z] || '–'), k: n.ort, ding: n.i }); }
+    for (const k in b.haus) if (a.haus[k] !== b.haus[k]) hell.add(k);
+    return { l, hell: [...hell], zahl: Object.keys(b.zahl).filter(k => k in a.zahl && a.zahl[k] !== b.zahl[k]) };
+  }
+  /* Den gleichen Platz in der neuen Lesung finden: Personen, Baustellen und Dinge haben nur eine Stelle in der Liste, und die kann sich verschieben. */
+  function schluessel(l, f) { const n = new Map(); return l.map(q => { const k = f(q), i = n.get(k) || 0; n.set(k, i + 1); return k + (i ? '#' + i : ''); }); }
+  return { BLOECKE, STUMM, ms, uhr, tag, stand, nachricht, gleich, lage, unterschied, schluessel };
+})();
