@@ -194,7 +194,7 @@ export function vorwarnungNachMeldung(melden) {
  *  Aussi avec zwilling:nach_planspiel_1223 : la pastille « Koordination » restait vide toute la première session. Toutes AUS : 0, donc comme hier. */
 export const zustandVersionMenue = () => (vorwarnungEineZeileAn() || sofortAn() || startSchnellAn() ? VERSION : 0);
 // Z4 23.12 — démarrage plus rapide (l'une de ces clés) : la file arrive après tout le reste, plus rien d'autre ne fait recompter le menu.
-const START_SCHNELL = ["perf:start_lesen_1223", "perf:start_motoren_1223", "perf:app_tempo_1223"];
+const START_SCHNELL = ["perf:start_lesen_1223", "perf:start_motoren_1223", "perf:app_tempo_1223", "perf:app_start_spaeter_1223"];
 const startSchnellAn = () => { try { return START_SCHNELL.some((k) => schalterAn(k) === true); } catch { return false; } };
 function vorwarnungLos() { gemeldet = true; if (vorwarnUhr) { clearTimeout(vorwarnUhr); vorwarnUhr = null; } const f = vorwarnung; vorwarnung = null; if (f) f(); }
 /** Une publication tombée est refaite après MELDEN_MS, même si rien n'a été recalculé entre-temps. */
