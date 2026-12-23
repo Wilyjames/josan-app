@@ -3,9 +3,10 @@
 // ouvert aussitôt après REMPLACERAIT la liste — « Zurück » sautait la liste (vu au banc). Une entrée libre sert à la feuille suivante ; quand « Zurück » en sort, il passe d'un coup.
 const NAME = "znBlatt"; let offen = null, frei = null, nr = 0, hoert = false;
 const hier = () => (window.history.state && window.history.state[NAME]) || null, ort = () => window.location.href;
-function zurueck() {
+/** Un popstate de l'app elle-même (pushState puis dispatchEvent : lien, retour du Planspiel) n'est pas un « Zurück » : l'y prendre pour tel renvoyait à l'écran d'avant. */
+function zurueck(ev) {
   if (offen) { if (hier() === offen.id) return; const o = offen; offen = null; frei = null; o.zu(); return; }
-  if (frei && !hier() && ort() === frei.ort) { frei = null; window.history.back(); return; }
+  if (frei && !hier() && ort() === frei.ort && !(ev && ev.isTrusted === false)) { frei = null; window.history.back(); return; }
   frei = hier() ? { id: hier(), ort: ort() } : null;
 }
 /** @param zu  ferme la feuille ; → la fonction à appeler quand elle a disparu */
