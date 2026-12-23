@@ -65,8 +65,10 @@ Image avant/après à 360 : `docs/plan-1217/compte4/captures/ma-sachen-1223/lot1
 | 43 | Erklärung zur Qualität | oui ; « ist gefragt » restait après la réponse, et s'affichait si la lecture tombait | le titre suit la réponse ; la panne se dit (9701e718b77) | écran, écriture lue ; test | FAIT |
 | 44 | Gespräch : demander, puis confirmer la date | oui | aucun | écran, Heute et Anträge ; écriture lue | FAIT |
 | 45 | Umfrage et Termin dans un chat ; Vollbild | on ne pouvait pas répondre depuis le chat ouvert | boutons « Abstimmen » et « Zusagen » (5236ee4e45c) | écran : créés par l'un, répondus par l'autre ; test | FAIT |
+| 46 | Lecture tombée : Tank, Material, Profil, bandeau | disait 0, 0,00 €, « kein Material bei dir » | « konnte gerade nicht geladen werden », « Erneut laden » ; revient seul au retour du serveur (6f2d6daaf43) | écran, coupé puis revenu ; test | FAIT |
+| 47 | Lecture tombée : Heute, Plan, Stunden, Team | disait « Heute frei » à une personne en Schicht | le signal est prêt ; le plan revient seul, sur la semaine du jour | écran ; test | MANQUE : la phrase pendant la panne (MA-1) |
 
-**Compte : 34 FAIT, 11 MANQUE. Le lot n'est pas FINI.**
+**Compte : 35 FAIT, 12 MANQUE. Le lot n'est pas FINI.**
 
 
 Pas encore ouverts dans la liste de MA-RECETTE : Gespräch avec dates proposées, Stellungnahme, Erklärung zur Qualität, Beleg Tank ouvert, Sprachnachricht, Umfrage et Termin, Vollbild (ordinateur), installation.

@@ -60,3 +60,16 @@ Contient aussi tout ce qui manquait des lots 1 et 2 à cette tête. Tableau : 34
 6. Menu : une seule entrée « Diese Seite erklären » (décision COORD4).
 7. Mots : « als wichtig gemeldet », « Schicht am 23.12.2026 », plus de point double.
 **Rouges connus, déjà sur la tête :** `dossier-audit-3-1219`, `n301`, `dossier-warum-1219`, `ma-optionen-1219`. Pas jouables ici (navigateur absent) : `f2-zur-anfrage`, `css-start-schirme-1222`. La suite entière n'a pas été jouée.
+
+## Lot 4 : `c4/ma-sachen-1223b` @ 6f2d6daaf43, tête 5d6a295fe04 intégrée (PRÊT À RELIRE)
+« Lectures lentes et tombées ». Mesuré au banc, lectures du plan et des données en 500, à 360 (Mitarbeiter) et 1440 (chefin, 55 écrans). Aucune clé, aucune migration, aucun droit changé. App.jsx : lignes complétées, nombre gardé, nommées dans `_komplemente.js`.
+1. `src/lib/planUngelesen.js` : les semaines non lues sont connues, relues seules (15 s, 60 s, puis 180 s), celle du jour d'abord.
+2. `src/lib/leseFehler.js` : après une relecture réussie, les données arrivent aussi à l'écran (avant, seul le bandeau partait).
+3. Mitarbeiter : Tank, Material, Lohnabrechnungen, Nachweise, Verfügbarkeit, Unterweisungen, bandeau en mots simples.
+4. Bureau : « Noch keine Woche angelegt » n'apparaît plus quand le plan n'est pas lu.
+5. **Perte de données fermée** : « Woche anlegen » et « Direkt in der App starten » refusent une semaine non lue ; elle aurait été écrite vide.
+6. Bande du Zwilling, Prognose, Josan, QM, Abweichungen, Projekte, Projektierung, Unterkunft, Material : plus de « nichts offen » sur une lecture tombée.
+
+**Reste faux pendant une panne (chiffres 0 ou « keine »), par module :** Lohn (« der Monat kann abgeschlossen werden », 0,00 €, « Noch keine Lohnabrechnungen hochgeladen »), Monat & Statistik, Kosten & Erlöse, Kosten-Zuordnung, Fuhrpark (« Fahrzeuge: 0 », 0,00 €, « im Plan »), Material-QR (« Alles zurück im Lager »), Projektierung (compteurs), Abweichungen (compteurs), Aufgaben, Digitaler Zwilling (« 0 von 192 »), Tagesübersicht, Wochen-Übersicht, Unterkunft (« 0 Unterkünfte erfasst »), Mein Konto (« 0 von 23 Konten mit Push »). Outil prêt : `oderLuecke(satz, [clés])` et `nichtAllesGeladen([clés])`.
+
+**Tests :** 1 996 fichiers voisins (UTC). 12 tests rouges restent, les 12 mêmes sur la tête sans mes lignes : `beiseite-verweigert`, `dossier-audit-3-1219`, `entlasten-1215`, `b6bis-wa-leser-garde`, `n301`, `ma-karten-1222`, `titel-normal-ma-1222`, `praefixliste` (2), `dossier-audit-1219-lot2`, `dossier-warum-1219`, `ma-optionen-1219`. Six fichiers demandent un navigateur absent ici. Après la dernière correction (semaine du jour), seuls les fichiers qui la touchent ont été rejoués. Pas mesuré : la vraie base, les lectures seulement lentes.
