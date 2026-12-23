@@ -28,6 +28,8 @@ const AUFTRAG = { offen: ["Wartet auf dein Ja", "gelb"], erledigt: ["Erledigt", 
 const TITEL = Object.freeze({ jetzt: "Schon überfällig" });
 // `seit` d'une Meldung est toujours une Frist dépassée ; celui d'un Vorgang, son début
 const ueberfaellig = (e) => !!e.vorbei || (!!e.seit && (e.seit === e.tag || e.art === "meldung"));
+// un cas que l'app calcule seule n'a pas de dossier (« Der Fakt steht nicht mehr in der Liste ») : « Fall öffnen » déplie ses réponses ici
+const ohneDossier = (e) => e.art === "fall" && e.ids.length === 1 && e.ziel.view === "lage";
 /** Une cause, la ligne riche : quoi, qui, jusqu'à quand, sinon quoi, un geste. Une seule chose : son bouton l'ouvre tout de suite. Plusieurs : chacune a sa ligne, deux d'abord, le reste d'un toucher. */
 function Ursache({ u, erste, oeffnen, jetzt }) {
   const [mehr, setMehr] = useState(false), [alle, setAlle] = useState(false), id = useId();
@@ -43,7 +45,7 @@ function Ursache({ u, erste, oeffnen, jetzt }) {
       {n > 1 ? <ul className="lgn-reihen">{sicht.map(({ e: x, n: k }) => <li key={x.id}><button type="button" className="lgn-reihe" data-ton={tonVon(x)} data-eintrag={x.id} data-anzahl={k} onClick={() => hin(oeffnen, x, sucheVon(x))}>
         <span><b>{x.person || x.wo || tt(x.was)}</b><small>{[k > 1 ? `${k} ${tt("Fälle")}` : null, x.person && x.wo !== x.person ? x.wo : null, x.wann || (x.bis ? `${tt("bis")} ${x.bis}` : null), tt(x.geste)].filter(Boolean).join(" · ")}</small></span><i aria-hidden="true">›</i></button></li>)}</ul> : null}
       <div className="lgn-tun">
-        {n === 1 ? <ZnKnopf haupt={erste} onClick={() => hin(oeffnen, e, sucheVon(e))}>{tt(e.geste)}</ZnKnopf>
+        {n === 1 ? <ZnKnopf haupt={erste} onClick={() => (ohneDossier(e) ? setMehr(true) : hin(oeffnen, e, sucheVon(e)))}>{tt(e.geste)}</ZnKnopf>
           : stellen.length > GLEICH ? <ZnKnopf aria-expanded={alle} onClick={() => setAlle((x) => !x)}>{alle ? tt("Weniger zeigen") : `${tt("Alle")} ${stellen.length} ${tt("Stellen zeigen")}`}</ZnKnopf> : null}
         <button type="button" className="zn-mehrdazu" aria-expanded={mehr} aria-controls={mehr ? id : undefined} aria-label={`${tt(mehr ? "Weniger dazu" : "Mehr dazu")}: ${titel}`} onClick={() => setMehr((x) => !x)}>{tt(mehr ? "Weniger dazu" : "Mehr dazu")}</button>
       </div>
@@ -66,7 +68,7 @@ function Dringend({ g, erste, oeffnen, jetzt }) {
 function Reihe({ e, oeffnen }) {
   const ort = [e.wo, e.wann].filter(Boolean).join(" · ");
   return (
-    <li><button type="button" className="lgn-reihe" data-ton={tonVon(e)} data-eintrag={e.id} onClick={() => oeffnen(e.ziel, e)}>
+    <li><button type="button" className="lgn-reihe" data-ton={tonVon(e)} data-eintrag={e.id} onClick={() => hin(oeffnen, e, sucheVon(e))}>
       <span><b>{tt(e.was)}{e.anzahl > 1 ? ` (${e.anzahl})` : ""}</b>{ort ? <small>{ort}</small> : null}</span><i aria-hidden="true">›</i>
     </button></li>
   );
