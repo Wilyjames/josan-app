@@ -5,7 +5,7 @@
 //  undefined = on lit encore, null = nicht gelesen (`weil` dit pourquoi). `getan` = { zeilen, andere, mehr } ; andere null = le serveur ne range
 //  pas encore par personne : ce sont les ordres de tout le bureau, et l'écran le dit.
 // ============================================================
-import { useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { Zn, ZnTitel, ZnAbschnitt, ZnHin, ZnKnopf, ZnGruppe, ZnUngelesen, ZnEintrag, ZnNeue, ZnZeit } from "../kern/Karten.jsx";
 import Auftraege from "./Auftraege.jsx";
@@ -13,6 +13,8 @@ import Unklar from "./Unklar.jsx";
 import { Antwort, hier, Hinweis, Laedt, mitAntwort, Reihe, wo } from "./Reihe.jsx";
 import { zahl } from "./auftraege.js";
 import { flaecheVon, hoeheSetzen, obenDanach } from "./rollen.js";
+import { blattAuf } from "../kern/blattWeg.js";
+import { gemerkt, merken, vergessen, zurKarte } from "./rueckkehr.js";
 import "./mein.css";
 
 const L = (x) => (Array.isArray(x) ? x : []);
@@ -58,19 +60,26 @@ function Getan({ getan, laeuft, meldung, onRueck }) {
 /** Les cartes du haut. Pendant que des cas arrivent encore, leur place est tenue : rien ne saute sous les yeux (C4 : 0,22 à 768). */
 const VORN = 5;
 export default function MeinZwillingNeu({ liste, von = null, vorschlaege, getan, weil = null, jeProfil = false, leitung = false, onZiel, onRueck, onEiner, onAlle, gruppeLaden, laeuft = false, meldung = null, ablauf = null, dossier = null, entscheidungen = null, unklar = undefined, onKlaeren = null, weiteres = null }) {
-  const wurzel = useRef(null), zurueck = useRef(null), hin = (...a) => obenDanach(wurzel.current, () => onZiel(...a));   // un autre écran s'ouvre par le haut
+  const wurzel = useRef(null), zurueck = useRef(null), [kam] = useState(gemerkt), [alle, setAlle] = useState(!!(kam && kam.alle));
+  // un autre écran s'ouvre par le haut ; « Zurück » revient à la carte touchée (rueckkehr.js) ; refusé : rien n'est noté
+  const merke = (x) => merken({ id: x && (x.id || x.regel), ids: x && x.id ? L(x.ids).slice(0, 8) : [], alle }), hin = (z, x, ort) => { merke(x); const grund = obenDanach(wurzel.current, () => onZiel(z, x, ort)); if (grund) vergessen(); return grund; };
+  useEffect(() => { if (!kam) return undefined; vergessen(); return zurKarte(wurzel.current, kam); }, [kam]);
   const [einzeln, setEinzeln] = useState(null), [entAuf, setEntAuf] = useState(false);
   // une étape d'un Ablauf s'ouvre ici même, dans son Ablauf ; tout le reste à son endroit dans l'app
-  const hinein = (art, id) => { const f = flaecheVon(wurzel.current); zurueck.current = f ? f.scrollTop : 0; setEinzeln({ art, id }); };
+  const hinein = (art, id, e) => { merke(e); const f = flaecheVon(wurzel.current); zurueck.current = f ? f.scrollTop : 0; setEinzeln({ art, id, karte: { id: e && (e.id || e.regel), ids: L(e && e.ids) } }); };
   const oeffnen = (ziel, e, ort) => {
-    const id = ablauf && ablaufVon(e); if (id) { hinein("ablauf", id); return undefined; }
+    const id = ablauf && ablaufVon(e); if (id) { hinein("ablauf", id, e); return undefined; }
     if (!dossier || !e || e.art === "ablauf") return hin(ziel, e, ort);
     // un choix entre plusieurs Wege s'ouvre ici, avec son dossier ; tout autre cas, ou un dossier pas chargé : son endroit dans l'app
-    return Promise.resolve(dossier.hat(e)).then((ja) => (ja && wurzel.current ? hinein("dossier", e.id) : hin(ziel, e, ort)), () => hin(ziel, e, ort));
+    return Promise.resolve(dossier.hat(e)).then((ja) => (ja && wurzel.current ? hinein("dossier", e.id, e) : hin(ziel, e, ort)), () => hin(ziel, e, ort));
   };
+  // « Zurück » du téléphone ferme le détail, il ne quitte plus la page. AVANT de remonter en haut : le navigateur retient la hauteur de la liste à cet instant, et la remet
+  useLayoutEffect(() => (einzeln ? blattAuf(() => setEinzeln(null)) : undefined), [einzeln]);
+  const vonKarte = useRef(null);   // la liste a pu bouger pendant ce temps : la carte touchée est reposée si elle n'est pas à l'écran
+  useEffect(() => { if (einzeln) { vonKarte.current = einzeln.karte; return undefined; } const k = vonKarte.current; vonKarte.current = null; return k && k.id ? zurKarte(wurzel.current, k) : undefined; }, [einzeln]);
   // le détail prend la place de l'écran, depuis le haut ; « Zurück » ramène à la carte d'où l'on vient
   useLayoutEffect(() => { if (zurueck.current === null) return; hoeheSetzen(flaecheVon(wurzel.current), einzeln ? 0 : zurueck.current); if (!einzeln) zurueck.current = null; }, [einzeln]);
-  const [alle, setAlle] = useState(false), [mehrOffen, setMehrOffen] = useState(false);
+  const [mehrOffen, setMehrOffen] = useState(false);
   // `karten` : la même liste, ce qui est à un autre et se répète en une ligne ; `vorlaeufig` sans carte : le premier calcul court, rien n'est encore sûr
   const eintraege = L(liste && liste.eintraege), karten = (liste && liste.karten) || eintraege, vorn = L(liste && liste.vorn), danach = L(liste && liste.danach), nicht = L(liste && liste.nichtGelesen), laedt = L(liste && liste.laedt), eilig = L(liste && liste.andere), zeig = alle ? karten : vorn, wartet = !!liste && !zeig.length && eintraege.length > 0, ganz = !wartet && !laedt.length && !(liste && liste.vorlaeufig),   // `ganz` : tout est arrivé ; avant, un total bougerait sous les yeux (7, puis 103) : pas de total
     neben = tt(jeProfil && !leitung ? "für dich" : "im ganzen Büro");
