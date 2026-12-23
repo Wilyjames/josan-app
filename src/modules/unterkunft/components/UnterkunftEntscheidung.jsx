@@ -308,7 +308,7 @@ const UkeFall = memo(function UkeFall({ d, eintrag: eintragP, api, regeln, darfI
                 )}
               </header>
               {d.teilBett && (
-                <div className="hint" data-anker="unterkunft-entscheidung.fall.teil-bett">🛏 {d.teilBett.name}: {tt("Bett für")} {d.teilBett.tageMitBett} {tt("von")} {d.teilBett.tage} {tt("Tagen")}, {tt("ohne Bett ab")} {datumDe(d.teilBett.ohneAb)}</div>)}
+                <div className="hint">🛏 {d.teilBett.name}: {tt("Bett für")} {d.teilBett.tageMitBett} {tt("von")} {d.teilBett.tage} {tt("geplanten Tagen")}, {tt("ohne Bett ab")} {datumDe(d.teilBett.ohneAb)}</div>)}
               {d.motiv && d.motiv.length > 0 && (
                 <ul className="uke-motiv" data-anker="unterkunft-entscheidung.fall.motiv">
                   {d.motiv.map((m) => <li key={m}>{ttSatz(m)}</li>)}

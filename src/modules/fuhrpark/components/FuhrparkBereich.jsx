@@ -223,7 +223,7 @@ function FahrzeugKarte({ f, einstellungen, mitarbeiter, bearbeiten, loeschen, zu
       <div className="kf-item-z">
         <span><LinienIcon name="fuel" size={16} className="zeile-ic" /> {lKm(v.wert)}{v.quelle !== "fahrzeug" ? ` (${tt(v.quelle === "einstellung" ? "Einstellung" : "Standard")})` : ""}</span>
         {/* n°218 : un Mitarbeiter disparu se dit, il ne s'affiche pas en id nu. */}
-        <span><LinienIcon name="person" size={16} className="zeile-ic" /> {f.mitarbeiterId ? ((ma && ma.name) || f.mitarbeiterId + " · " + tt("nicht mehr vorhanden")) : tt("niemand zugeordnet")}<Befristet f={f} zuordnungen={zuordnungen} />
+        <span><LinienIcon name="person" size={16} className="zeile-ic" /> {f.mitarbeiterId ? ((ma && ma.name) || f.mitarbeiterId + " · " + tt("nicht mehr vorhanden")) : befristetZugeordnet(zuordnungen, f, heuteIso()) ? tt("kein fester Fahrer") : tt("niemand zugeordnet")}<Befristet f={f} zuordnungen={zuordnungen} />
           {periode && periode.von ? ` · ${tt("seit")} ${tagLbl(periode.von)}` : ""}</span>
         {f.halterName&&<span><LinienIcon name="schloss" size={16} className="zeile-ic" /> {tt("Halter")}: {f.halterName}</span>}
         {f.versicherungsnummer&&<span><LinienIcon name="schild" size={16} className="zeile-ic" /> {tt("Versicherung")}: {f.versicherungsnummer}</span>}
@@ -870,7 +870,7 @@ function ZuordnungKarte({ f, zuordnungen, mitarbeiter, fuehrerscheine, zuordnen,
     <div className="kf-item" data-anker="fuhrpark-zuordnen-periode" data-id={f.id}>
       <div className="kf-item-h">
         <b className="kf-item-t"><LinienIcon name={f.typ === "bus" ? "truck" : "auto"} size={18} className="zeile-ic" /> {f.kennzeichen}{f.name ? " · " + f.name : ""}</b>
-        <span className="kf-chip grau"><LinienIcon name="person" size={16} className="zeile-ic" /> {f.mitarbeiterId ? maName : tt("niemand zugeordnet")}<Befristet f={f} zuordnungen={zuordnungen} /></span>
+        <span className="kf-chip grau"><LinienIcon name="person" size={16} className="zeile-ic" /> {f.mitarbeiterId ? maName : befristetZugeordnet(zuordnungen, f, heuteIso()) ? tt("kein fester Fahrer") : tt("niemand zugeordnet")}<Befristet f={f} zuordnungen={zuordnungen} /></span>
         {/* n°332 : l'état du permis du conducteur EN PLACE — la carte le
             calculait déjà pour personne. Un permis périmé après coup ne
             défait aucune Zuordnung : au moins il se voit. */}
@@ -2374,4 +2374,4 @@ function LeseFeld({ value, onChange, className = "", style, placeholder, inputMo
       style={{ display: "inline-block", ...style }}
       onInput={(e) => onChange && onChange({ target: { value: e.currentTarget.textContent || "" } })} />
   );
-} /* A4 23.12 : la voiture attribuée pour une période en cours se dit à côté du conducteur permanent. */ function Befristet({ f, zuordnungen }) { const z = befristetZugeordnet(zuordnungen, f, heuteIso()); return z ? <span data-anker="fp.befristet">{` · ${tt("bis")} ${tagLbl(z.bis)}: ${z.name || tt("eine Person")}`}</span> : null; }
+} /* A4 23.12 : la voiture attribuée pour une période en cours se dit à côté du conducteur permanent. */ function Befristet({ f, zuordnungen }) { const z = befristetZugeordnet(zuordnungen, f, heuteIso()); return z ? <span data-anker="fp.befristet">{`\u00a0· ${tt("bis")} ${tagLbl(z.bis)}: ${z.name || tt("eine Person")}`}</span> : null; }

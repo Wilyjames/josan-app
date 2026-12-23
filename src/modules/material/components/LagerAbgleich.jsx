@@ -116,7 +116,7 @@ export default function LagerAbgleich({ mat = null, weeks = [], updateWeek, kann
                     <span className="grow" />
                     {z.einheitKonflikt && <span className="kf-chip orange">{tt("Einheit passt nicht")}</span>}
                     <span className={"kf-chip " + (z.fehlt > 0 ? "rot" : "gruen")} data-anker="mat.abgleich.ergebnis">
-                      {z.fehlt > 0 ? `${tt("fehlt")} ${mengeMitEinheit(z.fehlt, z.einheit)}` : `${tt("reicht")} · ${mengeMitEinheit(z.verfuegbar, z.einheit)} ${tt("bleiben übrig")}`}
+                      {z.fehlt > 0 ? `${tt("fehlt")} ${mengeMitEinheit(z.fehlt, z.einheit)}` : `${tt("reicht")} · ${tt("danach noch")} ${mengeMitEinheit(z.verfuegbar, z.einheit)}`}
                     </span>
                   </summary>
                   <div className="fns" style={{ marginTop: 6 }}>
