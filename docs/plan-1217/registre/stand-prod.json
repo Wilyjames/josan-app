@@ -1,6 +1,6 @@
 {
- "am": "2026-12-23T16:15:44.857Z",
- "paket": "index-BrmjyViB.js",
+ "am": "2026-12-23T17:13:31.507Z",
+ "paket": "index-BMDoimEr.js",
  "migrationen": [
   "20260717000000",
   "20260717000001",
@@ -4111,19 +4111,9 @@
    "am": "2026-11-11T23:08:34.320Z"
   },
   {
-   "name": "tagesbericht-anhang-loeschen",
-   "version": 5,
-   "am": "2026-11-28T15:04:02.708Z"
-  },
-  {
    "name": "push-dispatch",
    "version": 16,
    "am": "2026-12-23T12:37:10.716Z"
-  },
-  {
-   "name": "admin-accounts",
-   "version": 34,
-   "am": "2026-12-23T15:19:42.688Z"
   },
   {
    "name": "lexoffice-tankbeleg",
@@ -4131,14 +4121,19 @@
    "am": "2026-12-14T17:20:18.086Z"
   },
   {
+   "name": "admin-accounts",
+   "version": 34,
+   "am": "2026-12-23T15:19:42.688Z"
+  },
+  {
    "name": "assistent-ki",
    "version": 7,
    "am": "2026-11-11T17:02:03.910Z"
   },
   {
-   "name": "kartenlink",
-   "version": 7,
-   "am": "2026-12-23T12:36:58.419Z"
+   "name": "notify",
+   "version": 22,
+   "am": "2026-12-23T12:37:06.443Z"
   },
   {
    "name": "konfig",
@@ -4146,9 +4141,9 @@
    "am": "2026-12-23T12:37:02.954Z"
   },
   {
-   "name": "netz-vorschlaege",
-   "version": 15,
-   "am": "2026-12-14T20:15:57.840Z"
+   "name": "tagesbericht-anhang-loeschen",
+   "version": 5,
+   "am": "2026-11-28T15:04:02.708Z"
   },
   {
    "name": "ln-mail",
@@ -4156,9 +4151,14 @@
    "am": "2026-12-23T15:19:35.060Z"
   },
   {
-   "name": "notify",
-   "version": 22,
-   "am": "2026-12-23T12:37:06.443Z"
+   "name": "kartenlink",
+   "version": 7,
+   "am": "2026-12-23T12:36:58.419Z"
+  },
+  {
+   "name": "netz-vorschlaege",
+   "version": 15,
+   "am": "2026-12-14T20:15:57.840Z"
   }
  ]
 }
