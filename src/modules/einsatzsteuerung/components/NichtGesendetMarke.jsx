@@ -7,6 +7,7 @@
 //                     après son envoi : elle a reçu un plan qui n'est plus le vrai.
 // ============================================================
 import { tt } from "../../../i18n.js";
+import KannNichtMarke from "../../bestaetigung/components/KannNichtMarke1223.jsx";
 
 //  Tour 7 (MJ1) · « ohneAkte » — la cellule ne peut partir vers personne (sans maId
 //  ni fiche) : elle ne bloque plus l'envoi des autres, elle se DIT ici.
@@ -14,6 +15,7 @@ import { tt } from "../../../i18n.js";
 //  LA MARQUE EST UNE ICÔNE SEULE, sur la ligne du nom ; ses mots sont dans `aria-label` (lecteur
 //  d'écran) et `title` (survol). Elle n'ajoute plus de ligne, ni dans la carte ni dans la table.
 export default function NichtGesendetMarke({ grund }) {
+  if (grund && typeof grund === "object") return <KannNichtMarke absage={grund} karte/>;   // Z5 23.12 (planung:absage_im_plan_1223) : une Absage reçue passe avant « nicht gesendet »
   if (grund === "ohneAkte") { const wort = tt("nicht zustellbar (ohne Akte)"); return (
     <span className="wchip red" data-nicht-gesendet="ohneAkte" role="img" aria-label={wort}
       title={wort + " — " + tt("Keine Mitarbeiter-Akte: diese Schicht kann an niemanden gesendet werden.")}>📵</span>); }

@@ -7,7 +7,8 @@
 **Le défaut** (C2-UEBUNG, O2) : une personne a confirmé, puis touche « Kann nicht ». L'Einsatzleitung la remplace et lit « … hat diese Schicht bestätigt. Trotzdem ändern? ». La case du plan ne montre pas l'Absage.
 
 **Ce que fait la clé** :
-- la case montre « kann nicht 06:24 » ;
+- la carte de la semaine : nom en rouge, ✋ (les mots au survol), « 2/3 » au lieu de « ✓ 3/3 · Alle haben bestätigt » ;
+- la case ouverte montre « kann nicht 06:24 » ;
 - une confirmation dépassée par une Absage ne retient plus le remplacement ; les autres confirmations demandent toujours ;
 - « Ich kann doch kommen », ou une confirmation plus récente, retire la marque.
 
