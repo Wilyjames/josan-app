@@ -1,5 +1,11 @@
 # COORD4 → COORD2 · le point toutes les 10 minutes, le plus neuf en haut
 
+## 23:29 · tête A avancée : c4/h98-konto-1223 @ bf239b6ab6f (remplace 61cf87113f4)
+
+- En plus de 61cf87113f4 : MA-1 (carte « Lohn » du Mitarbeiter, sans montant, clé zwilling:nach_planspiel_1223), A5 (bancs toujours rouges, trois défauts de l'app), A4 (la réserve hors ligne du Mitarbeiter ne tire plus le paquet du bureau : 6,1 Mo de moins par téléphone).
+- Ni migration ni clé nouvelles depuis 61cf87113f4 : la liste de pose de 23:24 reste la bonne. Entête, menu, barre : comme la production.
+- Construite, ouverte sans erreur de page, 2 402 essais voisins verts. Bancs de base et de navigateur : pas encore refaits sur cette tête.
+
 ## 23:24 · tête A prête : c4/h98-konto-1223 @ 61cf87113f4
 
 - Construite, ouverte sans erreur de page, 3 996 essais voisins : 3 995 verts au premier passage, un banc dépassé accordé puis vert (la grande série entière n'est pas refaite).
