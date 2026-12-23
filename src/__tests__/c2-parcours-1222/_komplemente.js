@@ -437,7 +437,7 @@ export const RESTES_APP = Object.freeze([
   Object.freeze(["t\">{ttSatz(titelOhneNull(t))}</span>", "t\">{ttSatz(t)}</span>"]),
   Object.freeze(["me=\"kl\">{tt(titelOhneNull(l,q))}", "me=\"kl\">{tt(l)}"]),
   Object.freeze(["     {week&&!antwortenUngelesen()&&<Ring pct={c", "     {week&&<Ring pct={c"]),
-  Object.freeze(["unden\")}>✓ {antwortenUngelesen()?tt(\"Antworten nicht gelesen\"):<>{best.bilanz.gruen}/{best.bilanz.gesamt} {tt(\"Leute bestätigt\")} · {fmtH(best.bilanz.minuten)} h</>}</div>", "unden\")}>✓ {best.bilanz.gruen}/{best.bilanz.gesamt} {tt(\"Leute bestätigt\")} · {fmtH(best.bilanz.minuten)} h</div>"]),
+  Object.freeze(["unden\")}>✓ {antwortenUngelesen()?tt(\"Antworten nicht gelesen\"):<>{bilanzP.gruen}/{bilanzP.gesamt} {tt(\"Leute bestätigt\")} · {fmtH(bilanzP.minuten)} h</>}</div>", "unden\")}>✓ {bilanzP.gruen}/{bilanzP.gesamt} {tt(\"Leute bestätigt\")} · {fmtH(bilanzP.minuten)} h</div>"]),   // bilanzP : la ligne « 12/15 Leute bestätigt » (07ac9510502), défaite plus bas
   Object.freeze(["`} zahl={`${zahlOderStrich(gemessen)} / ${zeilen", "`} zahl={`${gemessen} / ${zeilen"]),
   Object.freeze(["        {`${zahlOderStrich(gemessen)} / ${zeilen", "        {`${gemessen} / ${zeilen"]),
   Object.freeze(["        {tt(leerSatz(\"keine Ist-Zeiten erfasst\"))}</span>}", "        {tt(\"keine Ist-Zeiten erfasst\")}</span>}"]),
