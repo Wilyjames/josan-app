@@ -1,7 +1,7 @@
 // P7-LOHN (23.12.2026) — lohn:austritt_abwesenheit_1223 : le dernier mois d'un sorti, fiche retirée ou non.
-// Monde inventé. Référence = la même personne, fiche encore là. Clés de la maison : P7_CLES=<tsv> pour la mesure.
+// Monde inventé. Référence = la même personne, fiche encore là. Clés de la maison : P7_CLES=<tsv> P7_MESURE=<fichier> pour la mesure.
 import { beforeEach, afterAll, describe, expect, it } from "vitest";
-import { existsSync, readFileSync } from "node:fs";
+import { appendFileSync, existsSync, readFileSync } from "node:fs";
 import { _readFromFuerBank } from "../../../data/backendFlag.js";
 import { normSd, statusWirkung, netMinutes } from "../../../lib/lohn.js";
 import { mitarbeiterEntfernen } from "../../../lib/stammdaten.js";
@@ -9,6 +9,7 @@ import { berechneLohnMonat } from "../logic.js";
 import { kategorienJeMaBauer, lohnMonatArgumente } from "../lohnMonatQuelle.js";
 import { azkAuszahlungBauer, azkKategorienJeMaBauer } from "../azkAuszahlungMonat.js";
 
+const mesure = (was, x) => { if (process.env.P7_MESURE) appendFileSync(process.env.P7_MESURE, `${was} ${JSON.stringify(x)}\n`); };
 const KEY = "lohn:austritt_abwesenheit_1223";
 const tsv = process.env.P7_CLES;
 const maison = tsv && existsSync(tsv) ? Object.fromEntries(readFileSync(tsv, "utf8").split("\n").filter(Boolean).map((l) => l.split("\t")).filter(([k]) => !/^kvs:|^lies_zeile|^schreib_zeile/.test(k))) : {};
@@ -45,7 +46,7 @@ describe("① Urlaub et Krank du dernier mois", () => {
     const aus = rechne({ ...mois, sd: weg(stamm(), "2026-12-30") });
     schalte(true);
     const an = rechne({ ...mois, sd: weg(stamm(), "2026-12-30") });
-    if (tsv) console.log("MESURE ①", { mit, aus, an });
+    mesure("MESURE ①", { mit, aus, an });
     expect(aus).toBeLessThan(mit);
     expect(an).toBe(mit);
   });
@@ -71,7 +72,7 @@ describe("② la retenue AZK, fiche retirée après la fin du mois", () => {
     const aus = zwei(weg(stamm(), "2027-01-04"));
     schalte(true);
     const an = zwei(weg(stamm(), "2027-01-04"));
-    if (tsv) console.log("MESURE ②", { mit, aus, an });
+    mesure("MESURE ②", { mit, aus, an });
     expect(aus[0]).toBeGreaterThan(mit[0]);
     expect(an).toEqual(mit);
   });

@@ -11,12 +11,6 @@ export const PARCOURS_KOMPLEMENTE = Object.freeze({
     ["frischDann(week,()=>dupAusfuehren(bg),(t)=>toast(tt(t),\"warn\"))", "dupAusfuehren(bg)"],
     ["<WirkungAuswahl week={week} bogen={bg} art=\"ueb\" gesperrt={(d)=>!!monatUrteil(d)}/>", ""],
     ["<WirkungAuswahl week={week} bogen={bg} art=\"dup\" gesperrt={(d)=>!!monatSperrt(d)}/>", ""],
-    // P7-LOHN (23.12.2026) : « Meine Lohnabrechnungen » pas lues ≠ aucune ; l'import du Rechnungsausgang attend la réponse du serveur.
-    ["abrechnungenAnzeigen, abrechnungenUngelesen, ABRECHNUNGEN_UNGELESEN_TEXT }", "abrechnungenAnzeigen }"],
-    ["{setRechnregS(v);return spiegelSchreiben(\"state:rechnreg\",v);}", "{setRechnregS(v);spiegelSchreiben(\"state:rechnreg\",v);}"],
-    ["const[lohnGefragt,setLohnGefragt]=useState(false);", ""],
-    ["if(lebt){setVomServer(r);setLohnGefragt(true);}}).catch(()=>{if(lebt)setLohnGefragt(true);});", "if(lebt)setVomServer(r);}).catch(()=>{});"],
-    ["abrechnungenUngelesen({gefragt:lohnGefragt,vomServer,anzahl:meine.length})?tt(ABRECHNUNGEN_UNGELESEN_TEXT):", ""],
   ].map((p) => Object.freeze(p))),
   // PLAN 1222 T11 (6b81a9ad37d, « Im Planspiel zeigen » ; planLinkAn AUS : <Band/> seule, la bande d'avant) : l'import, le nom de la bande, l'enveloppe.
   // fix:planspiel_stand_heute_1222 (AUS : heuteLaden rend null) et PLAN 1222 T11 (plan_konzept AUS : planZielDa rend false, l'onglet « zwilling »).
@@ -46,10 +40,34 @@ export const PARCOURS_KOMPLEMENTE = Object.freeze({
   ].map((p) => Object.freeze(p))),
 });
 
+/** P7-LOHN (23.12.2026) : « Meine Lohnabrechnungen » pas lues ≠ aucune ; l'import du Rechnungsausgang attend la réponse du serveur ;
+ *  lohn:vertrag_ab_datum_1223 (AUS : le jour du clic). Même règle que ci-dessus : paires exactes, une fois chacune. */
+export const P7_KOMPLEMENTE = Object.freeze({
+  "src/legacy/App.jsx": Object.freeze([
+    ["abrechnungenAnzeigen, abrechnungenUngelesen, ABRECHNUNGEN_UNGELESEN_TEXT }", "abrechnungenAnzeigen }"],
+    ["{setRechnregS(v);return spiegelSchreiben(\"state:rechnreg\",v);}", "{setRechnregS(v);spiegelSchreiben(\"state:rechnreg\",v);}"],
+    ["const[lohnGefragt,setLohnGefragt]=useState(false);", ""],
+    ["if(lebt){setVomServer(r);setLohnGefragt(true);}}).catch(()=>{if(lebt)setLohnGefragt(true);});", "if(lebt)setVomServer(r);}).catch(()=>{});"],
+    ["abrechnungenUngelesen({gefragt:lohnGefragt,vomServer,anzahl:meine.length})?tt(ABRECHNUNGEN_UNGELESEN_TEXT):", ""],
+    ["vertragWechsel, vertragsart } from \"../lib/vertrag.js\"; import { vertragAbFragen } from \"../modules/lohn/vertragAbFrage.js\"; import { vertragNochBis } from \"../modules/lohn/vertragAbDatum.js\";", "vertragWechsel } from \"../lib/vertrag.js\";"],
+    ["onChange={async e=>{const v3=e.target.value,alt3=m.vertrag;const vab=await vertragAbFragen({ma:m,neuLabel:(vertragsart(v3)||{}).label,heute:ft3Heute(ft3()),frage});if(!vab.ab){if(vab.fehler)toast(vab.fehler,\"warn\");return;}if(!ft3())journal(\"vertragsart_geaendert\",{mitarbeiter:m.name},m.vertrag,v3);", "onChange={e=>{const v3=e.target.value,alt3=m.vertrag;if(!ft3())journal(\"vertragsart_geaendert\",{mitarbeiter:m.name},m.vertrag,e.target.value);"],
+    ["vertragWechsel(m,v3,vab.ab)", "vertragWechsel(m,e.target.value,ft3Heute(ft3()))"],
+    ["{(()=>{const nb=vertragNochBis(m,heuteIso());return nb?<small className=\"hint\">{tt(\"bis\")} {nb.text}: {(vertragsart(nb.vertrag)||{}).label||nb.vertrag}</small>:null;})()}", ""],
+  ].map((p) => Object.freeze(p))),
+  "src/modules/ma-profil/ProfilMaquette.jsx": Object.freeze([
+    ["abrechnungenAnzeigen, abrechnungenUngelesen, ABRECHNUNGEN_UNGELESEN_TEXT }", "abrechnungenAnzeigen }"],
+    [" const [lohnGefragt, setLohnGefragt] = useState(false);", ""],
+    ["if (lebt) { setVomServer(r); setLohnGefragt(true); } }).catch(() => { if (lebt) setLohnGefragt(true); });", "if (lebt) setVomServer(r); }).catch(() => {});"],
+    ["!viewAs && abrechnungenUngelesen({ gefragt: lohnGefragt, vomServer, anzahl: meine.length }) ? tt(ABRECHNUNGEN_UNGELESEN_TEXT) : ", ""],
+  ].map((p) => Object.freeze(p))),
+});
+/** Une révision d'avant ou au milieu du lot P7 : les ajouts présents (une fois) sont retirés, les absents ignorés. */
+export const ohneP7Vorhandene = (pfad, quelle) => (P7_KOMPLEMENTE[pfad] || []).reduce((t, [neu, alt]) => { const x = t.split(neu); return x.length === 2 ? x.join(alt) : t; }, quelle);
+
 /** Le fichier sans les ajouts de ce lot. Un fichier hors de la liste est rendu tel quel. */
-export function vorParcours(pfad, quelle) {
+export function vorParcours(pfad, quelle, { p7 = true } = {}) {
   let s = quelle;
-  for (const [neu, alt] of PARCOURS_KOMPLEMENTE[pfad] || []) {
+  for (const [neu, alt] of [...(PARCOURS_KOMPLEMENTE[pfad] || []), ...((p7 && P7_KOMPLEMENTE[pfad]) || [])]) {
     const n = s.split(neu).length - 1;
     if (n !== 1) throw new Error(`NON PROUVÉ : ${pfad} : complément trouvé ${n} fois : ${neu.slice(0, 80)}`);
     s = s.replace(neu, () => alt);

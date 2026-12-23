@@ -605,7 +605,7 @@ import { FIN_DEF, normFin, KM_EINHEIT, KM_KAT, isRegStorno, buildGeld, calcFuelW
 // cet écran lui passe ce qu'il a lu, elle rend ce qu'il doit écrire.
 import { baustellenLoeschplan, baustellenLoeschplanAlle, loeschplanWochenText, baustelleSidecarsLoeschen, nachDuplikationReindexieren,
   DUPLIKATION_PIPE_SPEICHER, DUPLIKATION_SCHICHT_SPEICHER, nachZeilenLoeschungReindexieren } from "../lib/baustelleCascade.js"; import { duplikationSchreiben } from "../lib/duplikationSchreiben.js"; import { duplikatNeuZuordnen } from "../lib/duplikatNeuZuordnen.js"; /* FAUTE-A2-plan-14 */ import { positionsUmbau } from "../lib/umzug/d6Ziele.js"; import { wocheNochFrisch, DUPLIZIEREN_VERALTET, kastenKennungen, duplikatGespeichert, DUPLIKAT_NICHT_NACHGEZOGEN, duplikatAnlegen, DUPLIKAT_NEU_ZUORDNEN, DUPLIKAT_NEU_ZUORDNEN_FRAGE } from "../lib/duplikationFrisch.js"; import { offenerKastenSchritt } from "../lib/offenerKasten.js"; import { zeileEinsatzSpeicherNachziehen } from "../lib/zeileEinsatzNachziehen.js"; import { ZEILE_EINSATZ_SPEICHER } from "../lib/schichtSpeicher.js";
-import { VERTRAGSARTEN, STEUERKLASSEN, steuerklasseLabel, vertragWechsel } from "../lib/vertrag.js";
+import { VERTRAGSARTEN, STEUERKLASSEN, steuerklasseLabel, vertragWechsel, vertragsart } from "../lib/vertrag.js"; import { vertragAbFragen } from "../modules/lohn/vertragAbFrage.js"; import { vertragNochBis } from "../modules/lohn/vertragAbDatum.js";
 // Bloc 6 (Wortlaut 41/42) : les deux interrupteurs du master.
 import { setGlobalDemo, istGlobalDemo, kuerzlichGeschrieben, antwortAnwenden, sGetViele, leseImFlugVergessen } from "../lib/storage.js";   // W2 P03 : sGetViele (relecture groupée)
 import TutorialHost, { TutorialLeiste } from "../modules/tutorial/TutorialHost.jsx";
@@ -14122,10 +14122,10 @@ function LohnSaetze({data,setStammdaten,satzZiel}){
             {L.zusaetze&&Object.keys(L.zusaetze).length>0&&<span className="wchip blue" title={tt("hat eigene Zusätze")}>±{Object.keys(L.zusaetze).length}</span>}
           </td>
             <td><JosanWahl className="inp cell w-vertrag" disabled={!!lohnSperre} value={m.vertrag||""}
-              onChange={e=>{const v3=e.target.value,alt3=m.vertrag;if(!ft3())journal("vertragsart_geaendert",{mitarbeiter:m.name},m.vertrag,e.target.value);
-                Promise.resolve(setMa(m.id,vertragWechsel(m,e.target.value,ft3Heute(ft3())))).then(ok=>{if(ft3()&&ok!==false)journal("vertragsart_geaendert",{mitarbeiter:m.name},alt3,v3);});}}>
+              onChange={async e=>{const v3=e.target.value,alt3=m.vertrag;const vab=await vertragAbFragen({ma:m,neuLabel:(vertragsart(v3)||{}).label,heute:ft3Heute(ft3()),frage});if(!vab.ab){if(vab.fehler)toast(vab.fehler,"warn");return;}if(!ft3())journal("vertragsart_geaendert",{mitarbeiter:m.name},m.vertrag,v3);
+                Promise.resolve(setMa(m.id,vertragWechsel(m,v3,vab.ab))).then(ok=>{if(ft3()&&ok!==false)journal("vertragsart_geaendert",{mitarbeiter:m.name},alt3,v3);});}}>
               <option value="">{tt("— kein Vertrag —")}</option>
-              {VERTRAGSARTEN.map(v=><option key={v.id} value={v.id}>{v.label}{volumenVon(v)?` → ${volumenVon(v)} h`:""}</option>)}</JosanWahl></td>
+              {VERTRAGSARTEN.map(v=><option key={v.id} value={v.id}>{v.label}{volumenVon(v)?` → ${volumenVon(v)} h`:""}</option>)}</JosanWahl>{(()=>{const nb=vertragNochBis(m,heuteIso());return nb?<small className="hint">{tt("bis")} {nb.text}: {(vertragsart(nb.vertrag)||{}).label||nb.vertrag}</small>:null;})()}</td>
             {/* n°102 : les six classes portent leur libellé légal (§38b EStG) —
                 la largeur est BORNÉE (classe stkl), le libellé complet vit
                 dans le title et le menu déroulant. */}

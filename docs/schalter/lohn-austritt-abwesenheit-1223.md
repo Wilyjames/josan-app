@@ -20,12 +20,12 @@ Qui : seulement les personnes sorties dont la fiche est retirée. Sens : **plus*
 ## Avant et après (données inventées, 16,00 €/h, clés de la production)
 | Même mois | Fiche encore là | AUS, fiche retirée | AN, fiche retirée |
 |---|---|---|---|
-| ① décembre, 2 jours Krank, 3 jours Urlaub, Feiertag 25.12, sortie le 30.12 | @1M | @1A | @1N |
-| ② décembre, heures au-dessus du Soll, fiche retirée le 04.01 | @2M | @2A | @2N |
-| ② janvier (clôture du compte AZK) | @3M | @3A | @3N |
+| ① décembre, 2 jours Krank, 3 jours Urlaub, Feiertag 25.12, sortie le 30.12 | 2 936,00 € | 2 296,00 € | 2 936,00 € |
+| ② décembre, heures au-dessus du Soll, fiche retirée le 04.01 | 2 924,00 € | 3 548,00 € | 2 924,00 € |
+| ② janvier (clôture du compte AZK) | 752,00 € | 624,00 € | 752,00 € |
 
 ## Banc
-`src/modules/lohn/__tests__/p7-austritt-abwesenheit-1223.test.js` (mesure : `P7_CLES=<fichier de clés>`).
+`src/modules/lohn/__tests__/p7-austritt-abwesenheit-1223.test.js` (mesure : `P7_CLES=<fichier de clés> P7_MESURE=<sortie>`).
 
 ## Revenir
 Retirer la clé de `app_config.read_from` ; les champs ajoutés au registre restent sans effet.
