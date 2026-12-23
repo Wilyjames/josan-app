@@ -4,7 +4,7 @@ import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 const karte = vi.hoisted(() => ({ an: true }));
 vi.mock("../../data/backendFlag.js", async (echt) => ({ ...(await echt()), schalterAn: (k) => k === "fix:plan_funkloch_1223" && karte.an }));
 import { schreibFile } from "../schreibfile.js";
-import { gehalteneBasis, planFunklochAnschliessen } from "../planFunkloch.js";
+import { funklochNachholen, gehalteneBasis, planFunklochAnschliessen } from "../planFunkloch.js";
 import { planZusammenfuehren } from "../planMerge.js";
 import { packWeek, unpackWeek, emptyBlock } from "../woche.js";
 
@@ -49,5 +49,16 @@ describe("Wochenplan : saisie pendant une coupure", () => {
   it("clé AUS : un seul essai, la file oublie, comme hier", async () => {
     karte.an = false; const f = datei(); netz = false; f.plane(TAG, mit(start(), (d) => { d.uhrzeit = "09:00-17:00"; })); await vi.advanceTimersByTimeAsync(1000); expect(f.schreibtGerade(TAG)).toBe(false); expect(fehler).toHaveLength(1);
     netz = true; await vi.advanceTimersByTimeAsync(20000); expect(server.blocks[0].days[3].uhrzeit).toBe("07:00-15:00");
+  });
+});
+
+describe("Seite während der Unterbrechung neu geladen", () => {
+  const stand = {}; beforeEach(() => { for (const k of Object.keys(stand)) delete stand[k]; globalThis.localStorage = { getItem: (k) => stand[k] ?? null, setItem: (k, v) => { stand[k] = v; }, removeItem: (k) => { delete stand[k]; } }; });
+  it("la saisie et sa base restent sur l'appareil, un autre compte n'y touche pas, une seule fois", async () => {
+    const geholt = [], anschluss = { basis: () => klon(basis), konto: () => konto, packen: packWeek, nachholen: async (t, b, m) => { geholt.push([t, unpackWeek(b).blocks[0].days[3].uhrzeit, unpackWeek(m).blocks[0].days[3].uhrzeit]); return "gesendet"; } }; planFunklochAnschliessen(anschluss);
+    const f = datei(); netz = false; f.plane(TAG, mit(start(), (d) => { d.uhrzeit = "09:00-17:00"; })); await vi.advanceTimersByTimeAsync(1000); expect(stand["v2:planung:funkloch"]).toBeTruthy();
+    expect(await funklochNachholen(TAG)).toBe(null);   // cette page attend encore elle-même
+    vi.resetModules(); const neu = await import("../planFunkloch.js"); neu.planFunklochAnschliessen({ ...anschluss, konto: () => "fremd" }); expect(await neu.funklochNachholen(TAG)).toBe(null);
+    neu.planFunklochAnschliessen(anschluss); expect(await neu.funklochNachholen(TAG)).toBe("gesendet"); expect(await neu.funklochNachholen(TAG)).toBe(null); expect(geholt).toEqual([[TAG, "07:00-15:00", "09:00-17:00"]]);
   });
 });

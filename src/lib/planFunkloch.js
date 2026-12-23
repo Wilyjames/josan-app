@@ -11,6 +11,9 @@
 //  une saisie plus récente attend derrière elle, et le dernier souffle la dépose sur l'appareil si la page se ferme.
 //  La base de fusion est celle du moment de la saisie : une relecture faite entre-temps ne fait pas passer le travail
 //  d'un collègue pour le mien. Même champ des deux côtés : le conflit se montre, comme toujours.
+//  Page rechargée ou fermée pendant la coupure : la saisie ET sa base restent sur l'appareil (24 h, même compte). À la
+//  première lecture de cette semaine, la même fusion ; si un champ se contredit, rien n'est écrit et le dépôt du dernier
+//  souffle demande l'accord (« wartet auf dein OK »), comme aujourd'hui.
 // ============================================================
 import { schalterAn } from "../data/backendFlag.js";
 import { istNetzAusfall } from "./netzAusfall.js";
@@ -18,11 +21,35 @@ import { istNetzAusfall } from "./netzAusfall.js";
 export const PLAN_FUNKLOCH_SCHALTER = "fix:plan_funkloch_1223";
 export function planFunklochAn() { try { return schalterAn(PLAN_FUNKLOCH_SCHALTER) === true; } catch { return false; } }
 
-let anschluss = null;          // { basis(tag), konto() } — posé par planung.js : ce fichier n'importe pas le magasin
+let anschluss = null;          // { basis(tag), konto(), erledigt(tag, semaine) : le dépôt du dernier souffle s'efface } — posé par planung.js : ce fichier n'importe pas le magasin
 const gehalten = new Map();    // semaine → base de fusion du moment de la saisie, seulement pendant l'attente
 export function planFunklochAnschliessen(a) { anschluss = a; }
 /** La base que l'écriture qui a attendu doit employer ; null hors attente (chemin d'hier). */
 export function gehalteneBasis(tag) { return gehalten.get(String(tag)) || null; }
+
+const FACH = "v2:planung:funkloch", TAG_MS = 24 * 60 * 60 * 1000;
+const ablage = () => { try { return JSON.parse(localStorage.getItem(FACH) || "{}") || {}; } catch { return {}; } };
+const ablegen = (o) => { try { if (Object.keys(o).length) localStorage.setItem(FACH, JSON.stringify(o)); else localStorage.removeItem(FACH); } catch { /* plus de place : le dépôt du dernier souffle reste */ } };
+const vergessen = (tag) => { const o = ablage(); if (!o[tag]) return; delete o[tag]; ablegen(o); };
+/** La saisie qui attend, sur l'appareil. Hors attente (aucune base tenue) : rien. Appelée aussi par le dernier souffle, avec la plus neuve. */
+export function funklochAblegen(tag, woche) {
+  const basis = gehalteneBasis(tag); if (!basis || !anschluss || !anschluss.packen) return;
+  ablegen({ ...ablage(), [String(tag)]: { konto: anschluss.konto() || null, am: Date.now(), basis: anschluss.packen(basis), meins: anschluss.packen(woche) } });
+}
+const laeuft = new Set();
+/** Après un rechargement : la semaine `tag` vient d'être lue au serveur. Rend « gesendet », « strittig » ou null (rien à faire). */
+export async function funklochNachholen(tag) {
+  const t = String(tag), e = planFunklochAn() && anschluss && anschluss.nachholen ? ablage()[t] : null;
+  if (!e || gehalten.has(t) || laeuft.has(t) || e.konto !== (anschluss.konto() || null)) return null;
+  if (!(Date.now() - e.am < TAG_MS)) { vergessen(t); return null; }
+  laeuft.add(t);
+  try { const r = await anschluss.nachholen(t, e.basis, e.meins); vergessen(t); return r; }
+  catch (f) { if (!istNetzAusfall(f)) vergessen(t); console.warn("[plan] Funkloch nachholen", f); return null; }
+  finally { laeuft.delete(t); }
+}
+
+/** Le plan vient d'être lu au serveur : tout ce que l'appareil garde encore, une semaine après l'autre, après le rendu. */
+export function funklochAlleNachholen() { if (!planFunklochAn()) return; const tags = Object.keys(ablage()); if (tags.length) setTimeout(async () => { for (const t of tags) await funklochNachholen(t); }, 0); }
 
 /** Tenue au retour du réseau, ou après `ms` : sans événement « online » (Wi-Fi sans Internet), on réessaie quand même. */
 export function netzAbwarten(ms = 5000, fenster = typeof window !== "undefined" ? window : null) {
@@ -39,14 +66,14 @@ export async function mitFunkloch(tag, wert, schreiben, { sagen = null, an = pla
   const konto = anschluss.konto(); let gesagt = false;
   try {
     for (;;) {
-      try { return await schreiben(tag, wert); }
+      try { const r = await schreiben(tag, wert); if (anschluss.erledigt) anschluss.erledigt(tag, wert); return r; }
       catch (e) {
         if (!istNetzAusfall(e) || anschluss.konto() !== konto) throw e;   // un refus du serveur, ou un autre compte : jamais rejoué
-        gehalten.set(String(tag), basis);
+        gehalten.set(String(tag), basis); funklochAblegen(tag, wert);
         if (!gesagt && sagen && !(typeof navigator !== "undefined" && navigator && navigator.onLine === false)) { gesagt = true; sagen(e); }
         await warten();
         if (anschluss.konto() !== konto) throw e;
       }
     }
-  } finally { gehalten.delete(String(tag)); }
+  } finally { if (gehalten.delete(String(tag))) vergessen(String(tag)); }
 }

@@ -903,7 +903,7 @@ const _planungRepositoryRoh = {
     else { [w, ausKv] = await Promise.all([tabellenLesen(tag), kv.readWeek(tag)]); }
     const kvPanne = (ausKv || kvUebergehen) ? null : kvPanneFuer(tag);   /* P122 : une copie KV NON RELUE n'est pas une copie tombee */  if (kvPanne && !w) throw kvPanne; if (kvPanne && !w[GERAETE_KOPIE]) { planAusGeraetVorbei(tag); if (basis) basisMerken(tag, w, { vomServer: !_kvOffen.has(tag) }); return w; } if (w && w[GERAETE_KOPIE]) { if (!ausKv) throw w.fehler; planAusGeraetMelden(tag); if (basis) basisMerken(tag, ausKv); return ausKv; } planAusGeraetVorbei(tag);   // 26.10.2026 W2 P03 — la RPC et la copie KV partent ensemble (avant : en série, 2 allers par semaine).   // F23 : copie KV illisible — les tables seules répondent, sans rapprochement ; ni tables ni KV → jamais « absente »
     if (w && !kvUebergehen) _elGleichMerken(tag, w, ausKv); const raus = (w && kvUebergehen) ? w : (w ? await tabellenAbgleichen(tag, w, ausKv, abgleichBeimLesen("planung")) : ausKv);   // P122 : sans copie KV relue, il n'y a rien a rapprocher   // S02 : le rapprochement est un pas NOMMÉ, coupable par domaine au registre
-    if (basis) basisMerken(tag, raus, { vomServer: !!w && !_kvOffen.has(tag) });
+    if (basis) basisMerken(tag, raus, { vomServer: !!w && !_kvOffen.has(tag) }); if (w) funklochNachholen(tag);   // K11 23.12 : une saisie d'avant le rechargement, si l'appareil en garde une
     return raus;
   },
 
@@ -953,7 +953,7 @@ const _planungRepositoryRoh = {
       return { gespeichert: true, zusammengefuehrt: false, woche: geschrieben || week, uebernommen: [], konflikte: [], hinweise: kvHinweise(tag) };
     }
     return _efGeste(tag, () => sSeriell("plan:week:" + tag, async () => {   // M3 22.11 (fin du fichier) : AN → la même file par semaine que writeWeek
-      const server = await this.readWeek(tag, { ohneKv: true });   /* P122 : sous EIN, la sauvegarde ne relit pas la copie KV */ const meins = ausServer ? ausServer(server) : week; if (!meins) { basisZurueck(tag, basis); return { gespeichert: false, zusammengefuehrt: false, abgelehnt: true, woche: null, uebernommen: [], konflikte: [], hinweise: [] }; }   // K4-DUPLIKAT : deux postes dupliquent → le second ne fusionne pas sa copie par-dessus celle de l'autre
+      const server = await this.readWeek(tag, { ohneKv: true }); if (planFunklochAn() && _ausGeraet.has(tag)) { basisZurueck(tag, basis); throw new Error("Keine Verbindung zum Server — die Kopie des Geräts ist kein Stand des Servers"); }   /* K11 23.12 */   /* P122 : sous EIN, la sauvegarde ne relit pas la copie KV */ const meins = ausServer ? ausServer(server) : week; if (!meins) { basisZurueck(tag, basis); return { gespeichert: false, zusammengefuehrt: false, abgelehnt: true, woche: null, uebernommen: [], konflikte: [], hinweise: [] }; }   // K4-DUPLIKAT : deux postes dupliquent → le second ne fusionne pas sa copie par-dessus celle de l'autre
       // Le second enregistrement qui ne change rien ne part pas : il ne ferait
       // que consommer une version et réveiller le CAS du voisin (K1690).
       // Wortlaut 410 ① : les dates des Schichten sortent de la comparaison.
@@ -1142,7 +1142,7 @@ const _planungRepositoryRoh = {
   //  dernier souffle qui lève ferait tomber la page sur sa propre sortie.
   // ------------------------------------------------------------
   vormerkenWeek(tag, week) {
-    try { return schreibungVormerken("plan:week:" + tag, packWeek(week)); }
+    try { funklochAblegen(tag, week); return schreibungVormerken("plan:week:" + tag, packWeek(week)); }
     catch (e) { console.warn("[planung] Vormerken", e); return false; }
   },
 
@@ -1321,7 +1321,7 @@ export async function wochenLesen(tags, { basis = true, werfen = false } = {}) {
       je.set(tag, raus);
     } catch (e) { if (werfen) throw e; je.set(tag, null); }
   }));
-  return tags.map((t) => (je.has(t) ? je.get(t) : null));
+  if (tables) funklochAlleNachholen(); return tags.map((t) => (je.has(t) ? je.get(t) : null));   // K11 23.12
 }
 import { sGetViele } from "../../lib/storage.js";   // R3.3 P1 — import en bas (hissé par le langage) : les lignes du haut sont citées par numéro
 /** Banc : la porte groupée est-elle à nouveau à essayer. */
@@ -2283,4 +2283,16 @@ import { wochenplanGleichzeitigAn } from "../../lib/wochenplanGleichzeitig.js"; 
 const _r7Rejeu = new Set();
 aufRejeu((key) => { const k = String(key || ""); if (k.startsWith("plan:week:") && wochenplanGleichzeitigAn()) _r7Rejeu.add(k.slice("plan:week:".length)); });
 planGeschriebenAbonnieren((tag) => { if (!_r7Rejeu.delete(tag)) return; setTimeout(() => { zustandNeuLesen(["plan:week:" + tag]).catch(() => {}); }, 1800); });
-import { gehalteneBasis, planFunklochAnschliessen } from "../../lib/planFunkloch.js"; planFunklochAnschliessen({ basis: planBasis, konto: () => kontoAktuell() });   // K11 23.12 · fix:plan_funkloch_1223
+import { funklochAblegen, funklochAlleNachholen, funklochNachholen, gehalteneBasis, planFunklochAn, planFunklochAnschliessen } from "../../lib/planFunkloch.js"; import { vormerkungErledigt } from "../../lib/storage.js";
+// K11 23.12.2026 · fix:plan_funkloch_1223 (src/lib/planFunkloch.js) : ce que la règle emprunte au dépôt.
+planFunklochAnschliessen({
+  basis: planBasis, konto: () => kontoAktuell(), packen: packWeek, erledigt: (tag, w) => vormerkungErledigt("plan:week:" + tag, packWeek(w)),
+  async nachholen(tag, pBasis, pMeins) {
+    const fenster = planBasis(tag), server = await planungRepository.readWeek(tag, { basis: false }); if (!server) return null;
+    const f = planZusammenfuehren(unpackWeek(pBasis), unpackWeek(pMeins), ohneStand(server)); if (f.konflikte.length) return "strittig";
+    // la base de l'écran reste la sienne : il n'a pas encore vu ce qui part ici, sa prochaine saisie ne doit pas le défaire
+    let r; try { r = await planungRepository.writeWeekZusammengefuehrt(tag, null, { ausServer: (jetzt) => { const g = planZusammenfuehren(unpackWeek(pBasis), unpackWeek(pMeins), ohneStand(jetzt)); return g.konflikte.length ? null : g.ergebnis; } }); }
+    finally { if (fenster) basisZurueck(tag, fenster); }
+    if (r && r.abgelehnt) return "strittig"; vormerkungErledigt("plan:week:" + tag, pMeins); setTimeout(() => { zustandNeuLesen(["plan:week:" + tag]).catch(() => {}); }, 1800); return "gesendet";
+  },
+});
