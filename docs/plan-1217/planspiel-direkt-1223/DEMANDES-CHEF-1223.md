@@ -130,7 +130,7 @@ La colonne « Preuve » se remplit par C2-REGISTRE : version, clé, fichier ou f
 | 10 | (fait : C2-SIM-FREI, tests 33-handy, 34-fahrt, 37-vorlieben ; app 65deb3c9173 ; pas encore vu dans la vraie app) Préférences du bureau, vue du téléphone du Mitarbeiter, trajets communs encore bons ? | A3 L12, L15 |
 | 11 | (calcul : C2-ANTWORTEN, affichage : C2-UEBERBLICK ; joué pour 7 profils par C2-PROFILE13 : cinq d'entre eux lisent 45 Std. offen au lieu de 202,5, voir `prets/C2-PROFILE13.md` ; l'exercice sur un chantier d'essai, AU 11.6, reste à PERSONNE) Les indicateurs de la tête de la ville : écart net, blocage principal, urgences uniques ; prévu contre réel ; exercice sur un chantier d'essai | AU 3.2 à 3.4, 9.3, 11.6 |
 | 12 | (pris : C2-SIM-FREI) Rejouer les 129 lignes sans verdict de la recette du 22.12. | A11 |
-| 13 | (pris : C2-EINSTELLEN) Mots techniques de la page, titres maladroits d'Abläufe | A9 |
+| 13 | (fait : C2-EINSTELLEN, app e07480bd478 : 168 titres ; page : `prets/C2-EINSTELLEN-g13-seite.diff`, à appliquer et à jouer) Mots techniques de la page, titres maladroits d'Abläufe | A9 |
 | 14 | « Entscheidung anlegen » invisible pour tous ; Abläufe pour les profils hors direction ; écrans V2 du Zwilling pas relus | B1.3, B1.5, B1.7 |
 | 15 | Josan : phrases libres pas comprises, 8 profils incomplets, réponse sur la ville en 6 à 11 s | B2.2, B2.5, B2.13 |
 | 16 | Projekte : « 0 » au lieu de « nicht gemessen », cloche LV, bouton « als einen Nachtrag erfassen » (décidé oui) | B4.2, B4.3, B4.5 |
