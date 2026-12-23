@@ -2,6 +2,7 @@ import { describe, it, expect, vi } from 'vitest'
 import { laufen, betroffen, trifft } from '../lauf.js'
 import { kontextNeu, inScheiben } from '../kontext.js'
 import { dauerlaufNeu } from '../dauerlauf.js'
+import { gleicherWert } from '../vergleich.js'
 const J = Date.UTC(2026, 0, 5, 9)
 const warte = (ms) => new Promise((r) => setTimeout(r, ms))
 const T = (name, braucht, liefert, tabellen, fn, mehr = {}) => ({ name, braucht, liefert, tabellen, rechne: fn || (async () => Object.fromEntries(liefert.map((w) => [w, name]))), ...mehr })
@@ -63,5 +64,31 @@ describe('dauerlaufNeu', () => {
   it('halt: nichts wird mehr geliefert, auch der laufende Durchgang nicht', async () => { const { d, st } = bau([T('a', [], ['A'], [], async () => { await warte(40); return { A: 1 } })]); d.start(); await warte(5); d.halt(); await warte(80); expect(st).toEqual([]) })
   it('ohne Kontext (Sitzung weg): gesagt und wieder versucht, danach vollständig', async () => {
     let n = 0; const st = [], f = vi.fn(); const d = dauerlaufNeu({ teile: [T('a', [], ['A'], [])], kontext: async (alt) => { if (++n === 1) throw new Error('keine Sitzung'); return kontextNeu({ jetzt: J, alt }) }, fertig: (s) => { st.push(s); f() }, wiederMs: [20] }); await d.start(); expect(st[0].gescheitert).toBe(true); await warte(80); expect(st[1].K.werte.get('A')).toBe('a'); expect(st[1].teilweise).toBe(false); d.halt()
+  })
+})
+describe('nur was sich wirklich geändert hat', () => {
+  it('derselbe Wert: der Rest behält sein Ergebnis, auch über mehrere Stufen; ein neuer Wert läuft durch', async () => {
+    let q = { n: 1, stand: 't0' }, b = 0, c = 0; const t = [T('a', [], ['A'], ['ta'], async () => ({ A: { ...q, stand: 't' + Math.random() } }), { egal: ['A.stand'] }), T('b', ['A'], ['B'], [], async (k) => { b++; return { B: k.A.n > 0 } }), T('c', ['B'], ['C'], [], async () => ({ C: ++c }))]
+    const K = kontextNeu({ jetzt: J }); await laufen(K, t); const K2 = kontextNeu({ jetzt: J + 1000, alt: K }), z = je((await laufen(K2, t, { tabellen: ['ta'] })).bericht)
+    expect(z.a.gleich).toBe(true); expect([z.b.zustand, z.c.zustand, b, c]).toEqual(['behalten', 'behalten', 1, 1]); expect(K2.werte.get('A')).toBe(K.werte.get('A')); expect(K2.zeiten.get('A')).toBe(J + 1000)
+    q = { n: 2 }; const K3 = kontextNeu({ jetzt: J + 2000, alt: K2 }), y = je((await laufen(K3, t, { tabellen: ['ta'] })).bericht); expect([b, c]).toEqual([2, 1]); expect(y.b.gleich).toBe(true); expect(K3.werte.get('A').n).toBe(2)
+  })
+  it('eine geänderte Spur (etwas, das der Teil in der App setzt) rechnet weiter, außer bei nurWert', async () => {
+    let spur = 'x', b = 0, c = 0; const t = [T('a', [], ['A'], ['ta'], async () => ({ A: 1 }), { spur: () => spur }), T('b', ['A'], ['B'], [], async () => ({ B: ++b })), T('c', ['A'], ['C'], [], async () => ({ C: ++c }), { nurWert: true })]
+    const K = kontextNeu({ jetzt: J }); await laufen(K, t); spur = 'y'; const K2 = kontextNeu({ jetzt: J, alt: K }); await laufen(K2, t, { tabellen: ['ta'] }); expect([b, c]).toEqual([2, 1]); await laufen(kontextNeu({ jetzt: J, alt: K2 }), t, { tabellen: ['ta'] }); expect([b, c]).toEqual([2, 1])
+  })
+  it('fällt eine Quelle aus und kommt gleich zurück, wird der Rest neu gerechnet; gern ebenso', async () => {
+    let gut = true, b = 0; const t = [T('a', [], ['A'], ['ta'], async () => { if (!gut) throw new Error('weg'); return { A: 1 } }), T('b', [], ['B'], [], async (k) => { b++; return { B: k.werte.has('A') } }, { gern: ['A'] })]
+    const K = kontextNeu({ jetzt: J }); await laufen(K, t); gut = false; const K2 = kontextNeu({ jetzt: J, alt: K }); await laufen(K2, t, { tabellen: ['ta'] }); expect(K2.werte.get('B')).toBe(false); gut = true; const K3 = kontextNeu({ jetzt: J, alt: K2 }); await laufen(K3, t, { tabellen: [] }); expect(K3.werte.get('B')).toBe(true); expect(b).toBe(3)
+  })
+  it('ein Teil erfährt, was sich geändert hat, und bekommt seine alten Ergebnisse; beim ersten Mal nichts', async () => { const h = [], t = [T('a', [], ['A'], ['ta', 'tb'], async (_k, x) => { h.push([x.geaendert, x.alt]); return { A: h.length } })], K = kontextNeu({ jetzt: J }); await laufen(K, t); await laufen(kontextNeu({ jetzt: J, alt: K }), t, { tabellen: ['tb', 'fremd'] }); expect(h).toEqual([[null, null], [['tb'], { A: 1 }]]) })
+  it('jedes neue Stück kommt sofort, das Unveränderte nicht noch einmal, die Kurzen zuerst', async () => {
+    const st = []; let uhr = J, n = 0; const d = dauerlaufNeu({ teile: [T('lang', [], ['L'], ['t'], async () => { await warte(50); return { L: ++n } }), T('kurz', [], ['S'], ['t'], async () => ({ S: ++n })), T('fest', [], ['F'], ['t'], async () => ({ F: 1 }))], gleichzeitig: 1, kontext: async (alt) => kontextNeu({ jetzt: (uhr += 1), alt }), stueck: (s) => st.push(s.name), fertig: () => st.push('ENDE'), ruheMs: 5 })
+    await d.start(); d.geaendert(['t']); await warte(120); expect(st.slice(4)).toEqual(['kurz', 'lang', 'ENDE']); d.halt()
+  })
+  it('gleicherWert: im Zweifel ungleich', () => {
+    const k1 = { a: [1, { b: new Map([['x', new Set([1])]]) }], d: new Date(5) }, k2 = { a: [1, { b: new Map([['x', new Set([1])]]) }], d: new Date(5) }; k1.ich = k1; k2.ich = k2; expect(gleicherWert(k1, k2)).toBe(true); k2.a[1].b.get('x').add(2); expect(gleicherWert(k1, k2)).toBe(false)
+    expect(gleicherWert({ f: () => 1 }, { f: () => 1 })).toBe(false); expect(gleicherWert({ a: undefined }, { b: undefined })).toBe(false); expect(gleicherWert([1], { 0: 1 })).toBe(false); expect(gleicherWert(NaN, NaN)).toBe(true)
+    expect(gleicherWert({ x: { stand: 'a' }, stand: 'a' }, { x: { stand: 'a' }, stand: 'b' }, ['Q.stand'], 'Q')).toBe(true); expect(gleicherWert({ x: { stand: 'offen' } }, { x: { stand: 'erledigt' } }, ['Q.stand'], 'Q')).toBe(false)
   })
 })

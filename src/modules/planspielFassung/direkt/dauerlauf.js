@@ -3,6 +3,8 @@
 //  L'hôte de la page s'en sert ainsi :
 //    const d = dauerlaufNeu({ teile, kontext: (alt) => kontextNeu({ sb, profil, alt }), fertig: (stand) => …, melde: (e) => … })
 //    d.start() · d.geaendert(['schichten', 'app_state#state:conf2']) · d.stand() · d.halt()
+//  `stueck({ name, liefert, werte, gelesen })` : chaque résultat NOUVEAU dès qu'il est prêt, sans attendre le Teil le plus lent ; un résultat inchangé n'est
+//  pas rendu une seconde fois. `fertig` vient à la fin du passage, avec tout ce qui n'est pas lu.
 //  Règles tenues ici :
 //   . jamais deux passages en même temps ; un changement arrivé pendant un passage en déclenche UN après lui, pas un par ligne ;
 //   . une rafale ne fait qu'une relecture (`ruheMs` de calme, au plus tard après `ruheMaxMs`) ;
@@ -14,8 +16,8 @@ import { betroffen, laufen } from './lauf.js'
 
 export const WIEDER_MS = Object.freeze([10000, 30000, 60000, 300000])
 
-export function dauerlaufNeu({ teile, kontext, fertig = null, melde = null, ruheMs = 400, ruheMaxMs = 2000, gleichzeitig = 3, maxMs, wiederMs = WIEDER_MS, atmen } = {}) {
-  let K = null, bericht = null, laeuft = null, ganz = false, tab = new Set(), neuLesen = false, ruhe = null, seit = 0, wieder = null, fehlschlaege = 0, steuer = null, aus = false, paesse = 0, ganzNachholen = false, nurTeil = false
+export function dauerlaufNeu({ teile, kontext, fertig = null, stueck = null, melde = null, ruheMs = 400, ruheMaxMs = 2000, gleichzeitig = 3, maxMs, wiederMs = WIEDER_MS, atmen } = {}) {
+  let K = null, bericht = null, reihe = new Map(), laeuft = null, ganz = false, tab = new Set(), neuLesen = false, ruhe = null, seit = 0, wieder = null, fehlschlaege = 0, steuer = null, aus = false, paesse = 0, ganzNachholen = false, nurTeil = false
   const standVon = (r, teilweise) => ({
     K, bericht: r.bericht, fehler: r.fehler, ms: r.ms, gelesen: r.gelesen, teilweise,
     // à dire sur la page : « nicht gelesen » avec sa raison, et l'heure de la dernière valeur s'il y en a une
@@ -24,6 +26,10 @@ export function dauerlaufNeu({ teile, kontext, fertig = null, melde = null, ruhe
       return { name: e.name, liefert: t.liefert, zustand: e.zustand, grund: e.grund, zuletzt: z.length ? Math.min(...z) : null }
     }),
   })
+  const ansagen = (e, t, k) => {
+    if (melde) melde(e, t, k)
+    if (stueck && !aus && e.zustand === 'fertig' && !e.gleich) stueck({ name: e.name, liefert: t.liefert, werte: Object.fromEntries(t.liefert.map((w) => [w, k.werte.get(w)])), gelesen: k.jetzt })
+  }
   async function passen() {
     let letzter = null
     while (!aus && (ganz || tab.size || neuLesen)) {
@@ -31,12 +37,13 @@ export function dauerlaufNeu({ teile, kontext, fertig = null, melde = null, ruhe
       steuer = new AbortController()
       try {
         const neu = await kontext(K)
-        const alles = g || !K || neu.heute !== K.heute || neu.profil !== K.profil, nur = alles ? null : betroffen(teile, t)
+        const alles = g || !K || neu.heute !== K.heute || neu.profil !== K.profil, nur = alles ? null : betroffen(teile, t), tabellen = alles ? null : [...t]
         // rien de touché et rien à rattraper : pas de passage pour rien
         if (nur && !nur.size && bericht && bericht.every((e) => e.zustand !== 'fehler')) continue
-        paesse++; nurTeil = !!nur; const r = await laufen(neu, teile, { nur, melde, maxMs, gleichzeitig, abbruch: steuer.signal, ...(atmen ? { atmen } : {}) })
+        paesse++; nurTeil = !!nur; const r = await laufen(neu, teile, { tabellen, reihe, melde: ansagen, maxMs, gleichzeitig, abbruch: steuer.signal, ...(atmen ? { atmen } : {}) })
         if (aus || r.abgebrochen) break
-        K = neu; bericht = r.bericht; letzter = standVon(r, !!nur)
+        K = neu; bericht = r.bericht; for (const e of bericht) if (e.zustand === 'fertig') reihe.set(e.name, e.ms)
+        letzter = standVon(r, !!nur)
       } catch (e) {   // pas même un contexte (session fermée, module absent) : dit, et retenté
         if (aus) break; letzter = { K, bericht: bericht || [], fehler: [String((e && e.message) || e).slice(0, 200)], ms: 0, gelesen: K ? K.jetzt : null, teilweise: false, nichtGelesen: [], gescheitert: true }; ganzNachholen = g || !K; for (const x of t) tab.add(x)
       }
