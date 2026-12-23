@@ -2,6 +2,7 @@
 // ni le type de visite ni l'échéance. Le poste de la Verwaltung publiait « Personne + Bahnarzt-Untersuchung + fehlt » pour tous les profils. Ici, une fois pour toutes :
 //   ce qui part au serveur (fuerAlle), et ce qu'un profil lit (nameFuer). L'identité, la cause et la fermeture du fait ne changent pas. PUR, feuille.
 import { rechtOderStandard } from "../../../lib/rechteSpeicher.js";
+import { MEDIZIN_RECHT, serverTyp } from "../../verwaltung/medizinUrteil.js";
 
 const s = (x) => String(x ?? "").trim();
 /** Les règles qui nomment une pièce du dossier personnel. */
@@ -12,9 +13,12 @@ const MED = /untersuch|arzt|ärzt|medizin|psych|tauglich|eignung|attest|krank|ge
 const HARMLOS = /schein|unterweisung|lehrgang|ausbildung|schulung|erste.?hilfe|befähig|qualifikation|führer|zertifikat|ausweis|einweisung|prüfung|nachweis|sakra|sipo|bahnerder|bediener|posten|ersthelfer|brandschutz|stapler|kran\b|aufenthalt|erlaubnis|reisepass|\bpass\b|visum|visa\b|führungszeugnis|steuer|sozialversicherung|geburts|heirat|meldebescheinigung|vertrag|quittung|\bpsa\b/i;
 /** `streng` : un nom qu'on ne reconnaît pas comme anodin est caché aussi. */
 export const geheim = (name, streng = true) => MED.test(name) || (streng && !HARMLOS.test(name));
-export const darfMedizin = (profil) => rechtOderStandard("dokumente.medizinisch.select", profil, ["master", "chefin", "verwaltung"]);
+/** Qui tient le dossier du personnel, tant que la table des droits n'est pas lue : la liste de medizinVerdeckt et de GESUNDHEIT_REPLI (le banc compare). */
+export const LESEN = Object.freeze(["master", "chefin", "verwaltung"]);
+/** La seule lecture de ce droit dans zwillingNeu ; elle vaut aussi hors session (sans profil : non). */
+export const darfMedizin = (profil) => !!profil && rechtOderStandard(MEDIZIN_RECHT, profil, LESEN) === true;
 /** Le type du dossier est médical, ou sans catégorie : la règle du serveur (serverTyp, verwaltung/medizinUrteil.js ; le banc compare). */
-export const medizinTyp = (typen, id, name) => { const l = Array.isArray(typen) ? typen : [], t = l.find((x) => x && s(x.id) && s(x.id) === s(id)) || l.find((x) => x && s(x.name) && s(x.name) === s(name)); return !!t && (!s(t.kategorie) || t.kategorie === "medizinisch"); };
+export const medizinTyp = (typen, id, name) => { const l = Array.isArray(typen) ? typen : [], t = l.find((x) => x && s(x.id) && s(x.id) === s(id)) || l.find((x) => x && s(x.name) && s(x.name) === s(name)); return serverTyp(t); };
 
 const namen = (f) => { const l = f && f.daten && f.daten.objekte; return Array.isArray(l) ? l : []; };
 /** Un fait prêt à partir : le nom médical devient la marque ; un nom douteux ne part pas du tout. */

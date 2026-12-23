@@ -7,17 +7,13 @@
 //  (Aufenthaltstitel, Ausweis, Vertrag, Schein …) à qui lit la Verwaltung sans ce droit (20261106120500, « dispo »). Elles restent donc nommées ici aussi.
 //  Le Fall ne dit pas la catégorie de la pièce : un nom qu'on ne reconnaît pas est caché aussi, comme l'app cache un type sans catégorie.
 // ============================================================
-/** Qui tient le dossier du personnel : la même liste que GESUNDHEIT_REPLI (medizinSicht.js), recopiée pour ne pas charger la Verwaltung ici ; le banc compare. */
-export const LESEN = Object.freeze(["master", "chefin", "verwaltung"]);
-
-import { geheim } from "../kern/nachweisName.js";
+import { darfMedizin as siehtMedizin, geheim, LESEN } from "../kern/nachweisName.js";
 import { grundText } from "../../planspielFassung/direkt/entschieden.js";
-import { rechtOderStandard } from "../../../lib/rechteSpeicher.js";
 
 export const WORT = "Pflichtnachweis";
 /** Un nom d'examen, où qu'il soit écrit : « Psychologische Untersuchung », « Bahnarzt-Untersuchung », « Attest ». */
 const IM_TEXT = /(?:[A-ZÄÖÜ][a-zäöüß]+(?:sche|sches|scher|che|ches)\s)?[\wäöüÄÖÜß-]*(?:[Uu]ntersuchung|[Aa]ttest|[Tt]auglichkeit)[\wäöüß-]*|Schwerbehindertenausweis/g;
-export const siehtMedizin = (profil) => !!profil && rechtOderStandard("dokumente.medizinisch.select", profil, [...LESEN]) === true;
+export { LESEN, siehtMedizin };
 /** Un texte libre d'un Ablauf (l'occasion, la raison) : la même règle, pour une phrase seule. */
 export const textOhne = (t, profil) => (typeof t !== "string" || siehtMedizin(profil) ? t : tausche(t, []));
 
