@@ -31,6 +31,11 @@ Donc : ces points sont décidés, plus personne n'attend le Chef dessus. Les fen
 | `projekte:abruf_rechnung_vorschlag_1223`, `projekte:stammdaten_bearbeiten_1223`, `planung:zutun_vorbei_1223`, `ketten:ersatz_ruhe_1223`, `abwesenheit:aenderung_glocke_1223` | oui |
 | Proposer une personne | une seule règle partout, celle du Chef (18.12.) : proposée sauf si l'app, avec ses réglages, la dit gesperrt ; un Nachweis qui manque se dit |
 
+| Fuhrpark : l'attribution vaut dès aujourd'hui (`ressourcen:zuweisen_ab_heute_1223`) | oui |
+| Unterkunft : « Eingeplant, noch ohne Unterkunft » | oui |
+| Fahrgemeinschaft « durchgeführt » | seulement après l'heure de départ |
+| Verlauf : Geburtstag, Adresse, Telefon, E-Mail | la trace reste (quoi, qui, quand), sans la valeur ; rien d'effacé |
+
 ## Zwilling, Josan, Planspiel
 | Point | Décidé |
 |---|---|

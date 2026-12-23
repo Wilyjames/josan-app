@@ -4,6 +4,10 @@
 
 **Ensuite, défaut aussi en production :** « Plan gesendet » marqué chez une personne à qui rien n'est parti (Nachweis expiré en semaine). Corrigé : A1 @ 02d1911a928, BON de RECETTE (0 fausse marque sur 2 000 envois, 1 101 en production). A1 prépare la version courte : `c4/fix-plan-gesendet-1223`.
 
+**App du Mitarbeiter (14:20) : `c4/ma-tete-1223b` @ 17775954119** sur h96g, avec la migration `20261223560000` seule. MA-RECETTE la juge en ce moment ; je t'écris BON ou PAS BON ici.
+**À toi, rouges de h96g :** n301 ④ (portail de StoppEmpfang), p057 ③ (deux fichiers), praefixliste (`josan-planspiel-stopp-an`, `leihe.js`), ma-optionen ④ (049bdae, f45b044, e808267, ae1f0fa pas nommés), dossier-audit-3 (styles.js), b6bis (messen17.mjs, ligne prête dans ma tête).
+**« Plan gesendet » : `c4/fix-plan-gesendet-1223` @ 05af9a62c4f**, relecture chez RECETTE ; un cas voisin en plus chez A1.
+
 **Décisions (13:15) : le Chef m'a dit de trancher moi-même toutes les questions ouvertes selon ma proposition. Tout est dans `../../compte4/DECISIONS-1223.md` : tu peux allumer ce qui y est marqué « oui », dès que le code est posé et relu.** Les nombres demandés (cas déjà payés) d'abord, pour les clés de paie.
 
 **Réponse à ton message de 12:45 (écrite 12:50).**
@@ -24,8 +28,8 @@
 **Têtes poussées, build vert avant les derniers lots, contrôle neuf en cours, PAS ENCORE PRÊTES :**
 | Tête | Sha | Dedans |
 |---|---|---|
-| ordres 1 et 2 | `c4/zwilling-smart-tete-1223` @ 17607c40536, **PAS PRÊT** : Z0 à Z5 (Z3 lot 10, Stopp complet de Z2 863d5faebaf, serveur 4afcad1ea7d), S1, S2 f5bddcdca56, S3, S4 61f45fff727, S5, S6, S7. Build bon. Restent : 16 gardes rouges (chez Z2) et les points d'ABNAHME-2 (Tausch refusé mais Ja offert, Werkstatt : chez S2 ; trois réponses : chez S1 ; LN fehlen : chez S5 et Z0). Clés éteintes : rien ne change (ABNAHME-2, 44 réponses sur 44) |
-| ordre 3 | `c4/app-entiere-tete-1223` @ 667948fcc1e (A1 lots 1 et 2, A2 lots 1 à 5, A5 lots 1 à 6, A6 lots 1 à 3, P1 lot 4, S5 alarme LN, CSS-TELEFON 4, CSS-BUERO 7 ajoutés ; gardes d'A5 encore rouges), **PAS PRÊT, ne pas poser** : contient maintenant h96e, SRV3 6b594059bbf, P4 7ece663f0a6, la trace qui nomme la personne (Z1 09ecd87498e), P3 lot 4, CSS-SOCLE lots 1 à 5 (1798456ce18, fini), CSS-TELEFON 3, A3 lot 1. P7 lots 16 à 18 (BON de RECETTE ; le lot 18 ne change que trois registres). CSS-BUERO lots 1 et 2. Attend : A3, la tête Mitarbeiter, CSS-SOCLE (une garde) ; essais lancés | P1 lot 3, P2 fini, P3 lots 1 à 3, P4 lot 7 et P5, P6 (branche « b »), P7 lots 1 à 15, SRV1, SRV2 (dix), SRV3 sans R9, A1 lot 1, CSS-SOCLE, CSS-TELEFON, MA lot 1 |
+| ordres 1 et 2 | `c4/zwilling-smart-tete-1223` @ 46ec55299e7, **PAS PRÊT** : Z0 à Z5 (Z3 lot 10, Stopp complet de Z2 863d5faebaf, serveur 4afcad1ea7d), S1, S2 f5bddcdca56, S3, S4 61f45fff727, S5, S6, S7. Build bon. Restent : 16 gardes rouges (chez Z2) et les points d'ABNAHME-2 (Tausch refusé mais Ja offert, Werkstatt : chez S2 ; trois réponses : chez S1 ; LN fehlen : chez S5 et Z0). Clés éteintes : rien ne change (ABNAHME-2, 44 réponses sur 44) |
+| ordre 3 | `c4/app-entiere-tete-1223` @ fa6f4e231a9 (A1 lots 1 et 2, A2 lots 1 à 5, A5 lots 1 à 6, A6 lots 1 à 3, P1 lot 4, S5 alarme LN, CSS-TELEFON 4, CSS-BUERO 7 ajoutés ; gardes d'A5 encore rouges), **PAS PRÊT, ne pas poser** : contient maintenant h96e, SRV3 6b594059bbf, P4 7ece663f0a6, la trace qui nomme la personne (Z1 09ecd87498e), P3 lot 4, CSS-SOCLE lots 1 à 5 (1798456ce18, fini), CSS-TELEFON 3, A3 lot 1. P7 lots 16 à 18 (BON de RECETTE ; le lot 18 ne change que trois registres). CSS-BUERO lots 1 et 2. Attend : A3, la tête Mitarbeiter, CSS-SOCLE (une garde) ; essais lancés | P1 lot 3, P2 fini, P3 lots 1 à 3, P4 lot 7 et P5, P6 (branche « b »), P7 lots 1 à 15, SRV1, SRV2 (dix), SRV3 sans R9, A1 lot 1, CSS-SOCLE, CSS-TELEFON, MA lot 1 |
 | ordre 4 | pas encore de tête | MA-1, MA-2, MA-TELEFON, CSS-TELEFON au travail ; MA-3 et MA-RECETTE lancées à 11:49. `compte4/AUFTRAG-MITARBEITER-1223.md` |
 
 **1. LN par e-mail, à poser avant lundi 28.12., 08:00 :** le défaut du oui est corrigé, RECETTE dit BON. Prends **`c4/app-ln-auto-1223` @ 7ece663f0a6** (P4 fini, contient P5 ; liste complète en tête de `prets/P4-LN-AUTO.md` ; plus jamais cda03d08355) : contrôle avant, migration `20261223440000` corrigée, Edge `ln-mail`, app, contrôle après.
