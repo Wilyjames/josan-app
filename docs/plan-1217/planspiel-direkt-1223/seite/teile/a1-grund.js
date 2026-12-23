@@ -16,5 +16,5 @@ const MODVON = o => Object.keys(HAUS).filter(h => HAUS[h].modul && HAUS[h].o ===
 Object.values(O).forEach(o => { const l = MODVON(o.id); l.forEach((m, i) => { const w = (i / l.length) * 6.283 + .5, r = l.length > 6 && i % 2 ? 104 : 76; O[m] = { id: m, x: o.x + Math.cos(w) * r * 1.35, y: o.y + Math.sin(w) * r * .7 + 10, aa: 10, hh: 12, f: o.f, art: 'modul', name: HAUS[m].n }; IC[m] = HAUS[m].ic; }); });
 const FAR = h => HAUS[h].f || (O[HAUS[h].o] || {}).f || '#80d6fc';
 /* ---------- Zustand ---------- */
-const DAU = 6.4, FAHRT = 4.4, still = matchMedia('(prefers-reduced-motion: reduce)').matches, NF = FAKT.length, LIVEN = 60;
+const DAU = 6.4, FAHRT = 4.4, still = matchMedia('(prefers-reduced-motion: reduce)').matches, NF = FAKT.length, LIVEN = Math.min(60, FAKT.length);
 const S = { modus: 0, fall: PROFIL[0][2], t: 0, spielt: !still, tempo: 1, haus: '', raum: 0, nah: 0, inh: -1, ding: '', profil: 'gf', sim: 0, opt: 0, hyp: {}, zi: 0, zh: null, zk: 0, zd: null, fv: -1, wert: 0, art4: 0, schock: 0, szen: 0, sz: 0, hor: 0, verl: 0, tag: TAGL.length - 1, vf: NF - 1, zoom: 1, px: 0, py: 0, eb: { namen: 1, alle: 1, wege: 1, kette: 1, bruecken: 1, leute: 1, module: 0 }, ruhig: still, voll: 0, einst: '', auto: 0, folgen: 0, karte: -1, seite: 0, szp: 0, fz: 0, ein: {}, tour: null, live: null, ph: 9, scale: 1, ox: 0, oy: 0 };

@@ -2,6 +2,7 @@
 # Zeilen mit ! : reiner Rechen-Kern (ohne Bildschirm), läuft auch im Hintergrund (Worker).
 !kern/kern.js
 !rechner.js
+ungelesen.js
 figuren.js
 haus.js
 wege.js
