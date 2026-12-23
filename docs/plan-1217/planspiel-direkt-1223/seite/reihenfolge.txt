@@ -45,6 +45,7 @@ teile/c4-fenster.js
 teile/c5-tour.js
 bezug.js
 dokumente.js
+gesten.js
 teile/c6-legende.js
 teile/d1-fenster.js
 teile/d2-befehl.js
