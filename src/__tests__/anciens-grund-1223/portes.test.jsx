@@ -1,15 +1,13 @@
-// 23.12.2026 — ce que les anciens lots « Grundlage, Stil » avaient encore d'utile : cartes « Jetzt zurückbringen » et
-// « Nachweise hochladen » (m4/t42-p106-1114), la cloche part avec la Mitteilung (m8/nuit-mitteilung-loeschen-glocke-1121),
-// une lecture tombée se dit (fix/luecken-fehlertexte-k1b). Données inventées.
+// 23.12.2026 — ce que les anciens lots « Grundlage, Stil » avaient encore d'utile : les cartes
+// « Jetzt zurückbringen » (m4/t42-p106-1114) et une lecture tombée qui se dit (fix/luecken-fehlertexte-k1b). Données inventées.
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { createElement as h } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { readFileSync } from "node:fs";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { anforderungKarte, rueckgabeKartenAus } from "../../modules/chat/maKanaele/todoKarten.js";
+import { rueckgabeKartenAus } from "../../modules/chat/maKanaele/todoKarten.js";
 import { materialKartenLesen } from "../../modules/chat/maKanaele/materialKarten.js";
 import MaTodoKarten from "../../modules/chat/maKanaele/MaTodoKarten.jsx";
-import { mitteilungGlockenId, mitteilungNotif } from "../../modules/notifications/ereignisse.js";
 import { leseFehlerMelden, _leseFehlerVergessen } from "../../lib/leseFehler.js";
 import MaAnschlaege from "../../modules/anschlaege/components/MaAnschlaege.jsx";
 import LeitstandDoppelbelege from "../../modules/kraftstoff/components/LeitstandDoppelbelege.jsx";
@@ -42,23 +40,6 @@ describe("Material zurückbringen im Material-Faden", () => {
     expect(await materialKartenLesen({ abteilung: "ln", name: "Max Muster", repo })).toEqual([]);
     expect(repo.uebersicht).not.toHaveBeenCalled();
     expect(await materialKartenLesen({ abteilung: "material", name: "Max Muster", repo })).toEqual([]);
-  });
-  it("ein angefordertes Dokument führt zu den Nachweisen", () => {
-    const k = anforderungKarte({ id: "x1", typ: "dokument_anfordern", titel: "Bitte Nachweis senden" });
-    expect(k.knoepfe).toEqual([{ label: "Nachweise hochladen", ziel: "profil", pri: true }]);
-  });
-});
-
-describe("Mitteilung gelöscht → ihre Glocke geht mit", () => {
-  it("dieselbe Kennung wie beim Senden ; nie für eine Nachricht des Mitarbeiters", () => {
-    const m = { id: "m1", maId: "ma-1", from: "dispo", text: "Hallo" };
-    expect(mitteilungGlockenId(m)).toBe(mitteilungNotif("ma-1", { msgId: "m1", text: "Hallo" }).id);
-    expect(mitteilungGlockenId({ ...m, from: "ma" })).toBe(null);
-    expect(mitteilungGlockenId({ ...m, maId: "" })).toBe(null);
-  });
-  it("erst nach dem angenommenen Löschen", () => {
-    const src = readFileSync("src/modules/mitteilungen/MsgsView.jsx", "utf8");
-    expect(src).toContain("const gid=ok===false?null:mitteilungGlockenId(m);if(gid)notificationsRepository.zurueckziehenAlle([gid])");
   });
 });
 

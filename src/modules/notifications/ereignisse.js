@@ -1844,9 +1844,6 @@ export function mitteilungNotif(maId, { msgId, text = "", von = "", thema = "" }
   };
 }
 
-/** Repris de m8/nuit-mitteilung-loeschen-glocke-1121 : l'id de la cloche d'une Mitteilung de la Disposition ; elle part avec le message supprimé. */
-export const mitteilungGlockenId = (m) => (m && m.from === "dispo" && clean(m.id) && clean(m.maId) ? `${MITTEILUNG_PRAEFIX}${clean(m.id)}:ma:${clean(m.maId)}` : null);
-
 /** §11.1 — les cloches de CE fil posées pour CE destinataire. L'émetteur
  *  retire avec la marque qu'il a lui-même écrite : ouvrir un fil solde ce
  *  qu'il restait à y lire, sans toucher aux cloches des autres fils. */

@@ -68,7 +68,6 @@ export function anforderungKarte(a) {
   else if (a.typ === "ln_anfordern") knoepfe = [ziel(KARTEN_TEXT.ln, "plan")];
   else if (a.typ === "aushang_lesebestaetigung") knoepfe = antwortVorOrtAn() ? [antwort(KARTEN_TEXT.gelesen, { ja: true }, true), ziel(KARTEN_TEXT.aushangOeffnen, "chat")] : [ziel(KARTEN_TEXT.gelesen, "chat")];   // FAUTE-A2-partiels-09 (13.11, OUI M1) : sous EIN, « Gelesen & verstanden » répond sur place ; le lien reste à côté
   else if (a.typ === "wochenplan_senden") knoepfe = antwortVorOrtAn() ? [antwort(KARTEN_TEXT.gesehen, { ja: true }, true), ziel(KARTEN_TEXT.plan, "plan")] : [ziel(KARTEN_TEXT.plan, "plan")];   // OUI M1 …4q8n : sous EIN, « Gesehen » répond sur place ; le lien Plan reste
-  else if (a.typ === "dokument_anfordern" && !tab) knoepfe = [ziel(KARTEN_TEXT.nachweise, "profil")];   // P106 : la demande d'un document mène à « Meine Nachweise »
   else if (a.typ !== "checkliste" && tab) knoepfe = [ziel(t.ma, tab)];
   return {
     id: a.id, quelle: "anforderung", art: a.typ,
