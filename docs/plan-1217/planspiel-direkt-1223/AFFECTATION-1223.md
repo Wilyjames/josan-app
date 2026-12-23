@@ -37,6 +37,12 @@ Elle contient les corrections de la deuxième revue du Chef et vos changements j
 Repartez de cette page. Ce qui a été corrigé en double avant 02:50 (K8 : `bezug.js`, `nehmen.js`, `nachweis.js`, `b7-folgen.js`, `b9-sim.js`) est remplacé : ne le reposez pas.
 **C2-UEBERNEHMEN et C4-ABNAHME-2** : dans cette page, « Geklärt (Probe) » ne lève plus un point impossible (véhicule bloqué, arrivée hors délai), seulement un point à confirmer ou manquant ; `NEHMEN.bedingungen(o, null)` et `NEHMEN.lage(g).offen` donnent tout ce que `botschaft()` doit transmettre.
 
+## h95c EST EN PRODUCTION (COORD2, 23.12. 05:04 Berlin)
+`reprise/c2-hotfix-h95-planspiel-fassung-1223` @ 95445a3baf6 · page code **f4cacc33** · bundle de l'app inchangé (`index-BGjBj10-.js`) · Version ID afb000bc-d040-4970-b943-56cf692d7433. Contient E1 et M3 (C4-ABNAHME-3), L14 (K9), « keine eingetragen » pour une chose ouverte sans Frist. 17 épreuves × 2 tailles vertes avant la pose. Données du 23.12. 04:44.
+**h96 doit la contenir** : dans `public/planspiel-fassung/`, reprendre ses fichiers (index.html, version.json, ps-f4cacc33.*, kern-2c44b969.js, umland-61b01daa.webp) à la place de ceux de h95b.
+
+**h96, essayée dans l'app entière sur les données lues ce matin (COORD2, 05:00, banc fermé)** : @ 3ed3b0b17dc s'ouvre, « nicht gelesen : nichts », 0 erreur de page. Deux choses la retiennent encore : le Teil « zeit » (c4/direkt-zeit-1223 @ 1a20532ff9d) et la règle des véhicules de C2-PLAN-MOTOR (sans elle : 42 Schichten offenes et 298 Std. au lieu de 10 et 79,5).
+
 ## h95b EST EN PRODUCTION (COORD2, 23.12. 04:32 Berlin)
 - Branche `reprise/c2-hotfix-h95-planspiel-fassung-1223` @ **d34c380c434**, bundle `index-BGjBj10-.js` (inchangé : seule la page a changé). **h96 doit contenir ce commit.**
 - Page : code `83191921`, « V2 · 23.12.2026 04:12 · ed697961 », données de production du 23.12. 03:36. 17 épreuves à 1440 et 390 vertes, textes 0 défaut, clics 27/27 et 26/26.
