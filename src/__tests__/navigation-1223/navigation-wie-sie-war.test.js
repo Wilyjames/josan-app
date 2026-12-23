@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { auditProbeNav, auditProbeMenue, AUDIT_PROBE_ANSICHT } from "../../modules/smart/auditProbeMenue.js";
 import { ansichtenVon, DROLE_LABEL } from "../../lib/roles.js";
+import { menueZentrale, zentraleZiel } from "../../modules/gemeinsam/zentralen.js";
 import { _readFromFuerBank } from "../../data/backendFlag.js";
 const lies = (p) => readFileSync(new URL("../../" + p, import.meta.url), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
 const regeln = (css) => css.split("}").map((x) => x.split("{").slice(0, -1).join("{").trim()).filter(Boolean);
@@ -25,6 +26,15 @@ describe("la navigation reste comme elle était", () => {
       expect(namen(auditProbeNav(HIER, ["lage", AUDIT_PROBE_ANSICHT], null)), d).toEqual(namen(HIER));
     }
     _readFromFuerBank({});
+  });
+  // 23.12., 22:20 : die Zahl der überfälligen Aufgaben bleibt an « Koordination », der Eintrag öffnet weiter /koord ; die anderen Zentralen wie bisher.
+  it("mit der Zahl der überfälligen Aufgaben öffnet « Koordination » weiter /koord, in allen Profilen", () => {
+    const zahl = (v) => (["todosall", "berichte", "defizit", "abweichungen", "fzwartung"].includes(v) ? { zahl: 3 } : null), koord = [];
+    const ziele = (an) => { _readFromFuerBank(an ? { "zwilling:nach_planspiel_1223": "an" } : {}); return Object.fromEntries(Object.keys(DROLE_LABEL).map((d) => { const nav = [["ALLE", ansichtenVon(d).map((v) => [v, v])]]; return [d, Object.fromEntries(ansichtenVon(d).map((v) => [v, menueZentrale(v, nav)]).filter(([, z]) => z && z.kopf).map(([v, z]) => [v, zentraleZiel(z.glieder, zahl, v)]))]; })); };
+    const aus = ziele(false), an = ziele(true); _readFromFuerBank({});
+    expect(Object.keys(an).length).toBeGreaterThanOrEqual(15);
+    for (const d of Object.keys(an)) { if (an[d].koord) { koord.push(d); expect(an[d].koord, d).toBe("koord"); } const { koord: _a, ...x } = an[d], { koord: _b, ...y } = aus[d]; expect(x, d).toEqual(y); }
+    for (const d of ["master", "chefin", "teamleiter", "qm"]) expect(koord).toContain(d);
   });
   // 23.12., 19:29 : deux accents graves dans un commentaire coupaient le texte CSS ; la feuille ne se chargeait plus et l'app ne s'ouvrait pas.
   it("chaque feuille de src/styles/refonte se charge et rend du texte", async () => {
