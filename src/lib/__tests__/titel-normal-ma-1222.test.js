@@ -144,6 +144,8 @@ describe("③ les hôtes contre h90", () => {
   });
   it("legacy/App.jsx et DatencenterView.jsx : intouchés", () => {
     if (!hatBasis()) return;
-    for (const p of ["src/legacy/App.jsx", "src/modules/datencenter/components/DatencenterView.jsx"]) expect(ohneFremd(p) === git("show", `${BASIS}:${p}`), p).toBe(true);
+    // h90 trägt aus der Liste von C3-DOSSIER-AUDIT schon « nichtGelesen » (30f6256a3fa) : dieselbe Liste auf beiden Seiten
+    const basis = (p) => { let t = git("show", `${BASIS}:${p}`); if (p.endsWith("/DatencenterView.jsx")) for (const [neu, alt] of HOTE.DatencenterView.liste) t = t.replace(neu, () => alt); return t; };
+    for (const p of ["src/legacy/App.jsx", "src/modules/datencenter/components/DatencenterView.jsx"]) expect(ohneFremd(p) === basis(p), p).toBe(true);
   });
 });
