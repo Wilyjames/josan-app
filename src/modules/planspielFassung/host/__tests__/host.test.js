@@ -128,7 +128,7 @@ describe('bühne', () => {
     W.pass(voll(2), 60000); expect(W.post.at(-1)).toMatchObject({ art: 'puls', verbunden: true }); W.B.stop()
   })
   it('ohne Recht auf Beträge: kein Betrag verlässt den Host, und die Lesung der Geschäftsführung wird nicht einmal geholt', async () => {
-    const W = welt({ letzte: L, k: 'ad' }); await W.B.los(); expect(W.holen).not.toHaveBeenCalled(); W.von('bereit'); expect(W.art('stand')).toEqual([]); W.pass(voll(), 5); expect(W.ablegen).not.toHaveBeenCalled(); expect(W.art('stand')).toHaveLength(1); expect(JSON.stringify(W.post)).not.toMatch(/1\.250/); expect(W.art('stand')[0].d1).toContain('••• €'); W.B.stop()
+    const W = welt({ letzte: L, k: 'el' }); await W.B.los(); expect(W.holen).not.toHaveBeenCalled(); W.von('bereit'); expect(W.art('stand')).toEqual([]); W.pass(voll(), 5); expect(W.ablegen).not.toHaveBeenCalled(); expect(W.art('stand')).toHaveLength(1); expect(JSON.stringify(W.post)).not.toMatch(/1\.250/); expect(W.art('stand')[0].d1).toContain('••• €'); W.B.stop()
     const G = welt({ letzte: null }); await G.B.los(); G.von('bereit'); expect(G.art('stand')).toEqual([]); G.B.stop()   // dasselbe Konto, anderes Profil: nichts von vorher
   })
   it('fehlt etwas Nötiges: nichts gesendet, gesagt ; der nächste gute Durchgang öffnet doch ; fehlt es später, bleibt der Stand und nennt es', async () => {
