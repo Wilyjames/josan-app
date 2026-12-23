@@ -26,7 +26,7 @@ import { iso } from './protokoll.js'
  * @param o.gibWege   (wege) => void
  * @param o.leseFehler { liste, auf }                         (lib/leseFehler.js)
  * @param o.arbeitet   (bool) => void
- * @param o.inZweiZeiten () => bool                          rien à l'écran : ouvrir la ville d'abord, le reste ensuite (direkt/oeffnen.js)
+ * @param o.inZweiZeiten () => bool | 'wieder' (ou promesse)  rien à l'écran : la ville d'abord, le reste ensuite ; 'wieder' : la dernière lecture y est, les maisons d'abord (direkt/oeffnen.js)
  * @param o.fortschritt (fertig, von) => void                 pendant le premier passage
  */
 /** Tant de clés différentes tombées dans un passage : le serveur ne répond plus. */
@@ -56,7 +56,7 @@ export function antriebNeu({ teile, kontext, gib, gibAusfall = () => {}, gibDran
     if (!lebt) return
     if (!s.eil) gefallen = s.gefallen || []   // la première vague ne sait rien du reste
     // premier temps d'une ouverture : la ville s'ouvre, le reste est nommé « wird gelesen ». Ce n'est ni un état à garder, ni une lecture pour l'autopilote (lesung: null, la page attend la vraie).
-    if (s.erst) { offen = nochOffen(T, s.erst); return ruf(gib, { erst: true, gelesen: s.gelesen, werte: gut, nichtGelesen: nennen(), weg: weg(), lesung: null }) }
+    if (s.erst) { offen = nochOffen(T, s.erst, s.wie); return ruf(gib, { erst: s.wie || true, gelesen: s.gelesen, werte: gut, nichtGelesen: nennen(), weg: weg(), lesung: null }) }
     if (!s.gescheitert && !s.eil) offen = []
     if (s.eil) for (const t of T) for (const w of t.liefert) if (s.K.werte.has(w)) { gut.set(w, s.K.werte.get(w)); wann.set(t.name, s.K.zeiten.get(w) ?? wann.get(t.name)) }
     const ng = nennen(); if (s.gescheitert) ng.unshift({ was: 'Neue Daten' })
