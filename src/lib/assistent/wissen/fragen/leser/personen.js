@@ -8,6 +8,7 @@ import { einweisungFehltListe } from "../../../../smart/qmQuellen.js";
 import { unterweisungStand } from "../../../../unterweisung-stand.js";
 import { funktionsLabel } from "../../../../funktionen.js";
 import { satz, zahlWort, zeitraum, schichtenIn, wochenIn, inZeit, istOrt, istPerson, datum, tagWort, txt, liste, lebt, einmal, euro, zahl, aktive, nameVon, plusTage, rueckfrage, zeitpunkt } from "../werkzeug.js";
+import { istBuero } from "../../../../einsatzbereich.js";
 import { gleicherName } from "../../../../format.js";
 
 const DOK = { view: "dokumente" }, SCHULUNG = { view: "schulungen" };
@@ -93,17 +94,19 @@ export const PERSONEN = {
     },
   },
   "pers-f6": {
-    titel: "Offene Anträge", quelle: "Anträge (Abwesenheit, Schicht-Tausch, Vorschuss)", braucht: ["antraege", "sonstige"],
+    titel: "Offene Anträge", quelle: "Anträge (Abwesenheit, Schicht-Tausch und andere)", braucht: ["antraege", "sonstige"],
     leser(x) {
-      const ziel = { view: "antr" }, vorn = antraegeFuer(x.q.sonstige, x.drole).filter((a) => lebt(a) && antragWartetAufEntscheidung(a.status));
+      const ziel = { view: "antr" }, alle = antraegeFuer(x.q.sonstige, x.drole).filter((a) => lebt(a) && antragWartetAufEntscheidung(a.status) && istPerson(x, a.name || a.maName, a.maId || a.mitarbeiterId));
+      // Une avance est de la paie : comptée à part, sans nom (la règle du Planspiel : direkt/profile/zaehlen.js, « Lohn » à part).
+      const vorn = alle.filter((a) => a.typ !== "vorschuss"), lohn = alle.length - vorn.length;
       const abw = x.q.antraege.filter((a) => lebt(a) && abwesenheitUnentschieden(a.status) && istPerson(x, a.name, a.maId || a.mitarbeiterId));
-      const andere = vorn.filter((a) => istPerson(x, a.name || a.maName, a.maId || a.mitarbeiterId));
+      const andere = vorn, grenze = ["Beträge und Gründe nenne ich hier nicht.", lohn ? `Dazu ${zahlWort(lohn, "Antrag", "Anträge")} aus dem Lohn, hier nicht gezählt.` : ""].filter(Boolean).join(" ");
       const wort = (a) => (["urlaub", "krank"].includes(a.typ) ? "Abwesenheit" : a.typ === "zeit" || a.typ === "zeitmeldung" ? "Zeitmeldung" : "Antrag");
       const zeilen = [...abw.map((a) => ({ seit: txt(a.createdAt || a.ts), text: `${txt(a.name) || "ohne Namen"}: ${wort(a)}${a.von ? ` ${datum(a.von)}${a.bis && a.bis !== a.von ? ` bis ${datum(a.bis)}` : ""}` : ""}` })),
         ...andere.map((a) => ({ seit: txt(a.createdAt || a.ts), text: `${txt(a.name || a.maName) || nameVon(x, a.mitarbeiterId || a.maId)}: ${typInfo(a.typ).label}` }))]
         .sort((a, b) => a.seit.localeCompare(b.seit)).map((l) => ({ text: `${l.text}${l.seit ? `, eingegangen ${zeitpunkt(l.seit)}` : ""}`, ziel }));
-      if (!zeilen.length) return satz("Kein Antrag wartet auf eine Entscheidung.", [], { ziel });
-      return satz(`${zahlWort(zeilen.length, "Antrag wartet", "Anträge warten")} auf eine Entscheidung.`, zeilen, { ziel, grenze: "Beträge und Gründe nenne ich hier nicht." });
+      if (!zeilen.length) return satz("Kein Antrag wartet auf eine Entscheidung.", [], { ziel, ...(lohn ? { grenze } : {}) });
+      return satz(`${zahlWort(zeilen.length, "Antrag wartet", "Anträge warten")} auf eine Entscheidung.`, zeilen, { ziel, grenze });
     },
   },
   "pers-f7": {
@@ -118,6 +121,14 @@ export const PERSONEN = {
       if (!l.length) return satz(`${z.wort}: Es ist keine Bestellung eingetragen.`, [], { ziel });
       return satz(`${z.wort}: ${euro(geliefert)} geliefert${offen ? `, ${euro(offen)} noch offen` : ""}.`, [...je].sort((a, b) => b[1] - a[1]).map(([n, b]) => ({ text: `${n}: ${euro(b)}`, ziel })),
         { ziel, ...(ohne ? { grenze: `Bei ${zahlWort(ohne, "Bestellung", "Bestellungen")} fehlt der Betrag.` } : {}) });
+    },
+  },
+  "pers-f9": {
+    titel: "Mitarbeiter", quelle: "Stammdaten (aktive Mitarbeiter)", ansicht: "stamm", braucht: ["stammdaten"],
+    leser(x) {
+      const l = aktive(x), buero = l.filter((m) => istBuero(m)).length, ziel = { view: "stamm" };
+      if (!l.length) return satz("In den Stammdaten steht kein aktiver Mitarbeiter.", [], { ziel });
+      return satz(`${zahlWort(l.length, "Mitarbeiter ist", "Mitarbeiter sind")} aktiv.`, buero ? [{ text: `Für Baustellen: ${l.length - buero}`, ziel }, { text: `Im Büro: ${buero}`, ziel }] : [], { ziel });
     },
   },
   "pers-f8": {

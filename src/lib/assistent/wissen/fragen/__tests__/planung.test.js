@@ -1,7 +1,8 @@
 // S1-FRAGEN · Planung : une vraie réponse par question, le jour et la semaine dits respectés, « nicht gelesen » sans source. Noms inventés.
 import { describe, it, expect, afterEach } from "vitest";
 import { fragenStellen } from "../index.js";
-import { setBestaetigungsTor } from "../../../../woche.js";
+import { setBestaetigungsTor, weekEinsaetze, geplanteSchicht } from "../../../../woche.js";
+import { wocheLuecken } from "../../../../schichtVollstaendig.js";
 import { welt } from "./welt.js";
 
 const chefin = { drole: "chefin", person: { name: "Muster Chefin" } };
@@ -13,8 +14,17 @@ describe("S1-FRAGEN · Planung", () => {
   it("plan-f4: wer nicht bestätigt hat", () => {
     setBestaetigungsTor({ ab: "2026-01-01", conf: {}, conf2: {} });
     const e = frag("Wer hat seine Schicht am Donnerstag noch nicht bestätigt?");
-    expect(e.antwort.kopf).toBe("Donnerstag, 17.12.2026: 2 Personen haben noch nicht bestätigt (3 von 3 Schichten).");
+    expect(e.antwort.kopf).toBe("Donnerstag, 17.12.2026: 3 Schichten sind noch nicht bestätigt (2 Personen).");
     expect(text(e)).toContain("Beispiel Ben: Donnerstag, 17.12.2026, 22:00–06:00, Gleis Beispiel");
+  });
+  it("plan-f4: die ganze Woche wie im Schirm, davon ab heute, ein Nein getrennt, wer kommt zuerst", () => {
+    setBestaetigungsTor({ ab: "2026-01-01", conf: {}, conf2: {} });
+    const w = welt(), conf2 = { "KW51_max muster": { schichten: { "b0:t0:p0": { st: "abgelehnt", ts: "2026-12-12T08:00:00Z" } } } };
+    const mit = { ...w, fragen: new Proxy({}, { get: (_, n) => (n === "bestStand" ? { wert: { conf: {}, conf2 }, stand: "2026-12-16T09:59:50" } : w.fragen[n]) }) };
+    const a = frag("Wer hat seine Schicht noch nicht bestätigt?").antwort, b = frag("Wer hat seine Schicht noch nicht bestätigt?", mit);
+    expect(a.kopf).toBe("KW 51 (14.12.2026 bis 20.12.2026): 10 Schichten sind noch nicht bestätigt (2 Personen), davon 6 ab heute.");
+    expect(b.antwort.kopf).toBe("KW 51 (14.12.2026 bis 20.12.2026): 9 Schichten sind noch nicht bestätigt (2 Personen), davon 6 ab heute, dazu 1 abgelehnt.");
+    expect(a.zeilen[0].text).toContain("16.12.2026"); expect(text(b)).toContain("Max Muster: Montag, 14.12.2026, 06:00–14:00, Bahnhof Muster (abgelehnt)");
   });
   it("plan-f5: zu wenig Ruhe, mit beiden Schichten", () => {
     expect(text(frag("Wer hat in dieser Woche zu wenig Ruhezeit?"))).toContain("Max Muster: nur 8 Stunden Ruhe, 17.12.2026 06:00–14:00, dann 17.12.2026 22:00–06:00");
@@ -29,9 +39,20 @@ describe("S1-FRAGEN · Planung", () => {
   it("plan-f7: unvollständige Schichten, mit dem, was fehlt", () => {
     expect(text(frag("Welche Schichten sind am Donnerstag auf Bahnhof Muster unvollständig?"))).toContain("SIPO · Name fehlt");
   });
+  it("plan-f7: ohne Zeit die ganze Woche, wie der Zähler im Wochenplan, und was noch kommt", () => {
+    const e = frag("Welche Schichten sind unvollständig?"), alle = wocheLuecken(welt().data.weeks[1]).length;
+    expect(e.antwort.kopf).toMatch(new RegExp(`^KW 51 \\(14\\.12\\.2026 bis 20\\.12\\.2026\\): ${alle} Schichten sind unvollständig, davon \\d+ ab heute\\.$`));
+    expect(e.antwort.zeilen[0].text >= "").toBe(true); expect(e.antwort.zeilen[0].text).toContain("16.12.2026");
+  });
+  it("plan-f11: Baustellen und Stunden der Woche, mit dem Zeitraum", () => {
+    expect(frag("Wie viele Baustellen haben wir diese Woche?").antwort.kopf).toBe("KW 51 (14.12.2026 bis 20.12.2026): 2 Baustellen sind im Plan.");
+    const e = frag("Wie viele Stunden sind diese Woche geplant?"), net = weekEinsaetze(welt().data.weeks[1]).filter(geplanteSchicht).reduce((s, x) => s + x.net, 0) / 60;
+    expect(e.antwort.kopf).toBe(`KW 51 (14.12.2026 bis 20.12.2026): ${net.toLocaleString("de-DE")} Std. sind geplant.`); expect(net).toBeGreaterThan(50);
+    expect(frag("Wie viele Baustellen haben wir in KW 40?").antwort.kopf).toContain("noch keinen Wochenplan"); expect(frag("Wie viele Baustellen haben wir diese Woche?", { ...welt(), data: {} }).antwort.gemessen).toBe(false);
+  });
   it("plan-f8: nächste Woche abwesend, nie der Grund", () => {
     const e = frag("Wer ist in der nächsten Woche abwesend?");
-    expect(e.antwort.kopf).toBe("KW 52 (21.12.2026 bis 27.12.2026): 2 Personen sind abwesend.");
+    expect(e.antwort.kopf).toBe("KW 52 (21.12.2026 bis 27.12.2026): 1 Person ist abwesend, 1 Antrag wartet noch auf Entscheidung.");
     expect(JSON.stringify(e)).not.toMatch(/GEHEIM|krank|Urlaub/i);
   });
   it("plan-f9: Nächte einer Person im Monat", () => {

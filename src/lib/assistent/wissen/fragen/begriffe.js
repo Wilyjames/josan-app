@@ -146,6 +146,11 @@ export const BEGRIFFE = Object.freeze({
   kette: "=kette =ketten chaine =chain =chains zincir lancuch =lant lanturi =ketten zincirler lancuchy =chaines",
   laeuft: "=lauft =laufen =cours en_cours =running =run =suruyor =devam trwaj =biegn in_curs deruleaz ruleaz laufende isliyor dzialaj tourn =runs",
   // --- Qualität
+  baustellen: "=baustellen =chantiers =sites =santiye =santiyeler =santiyemiz =budow =budowy =santiere",
+  bestand: "haben_wir gibt_es insgesamt beschaftig angestellt avons_nous y_a_t_il do_we_have are_there var_mi =var =mamy =jest =avem =sunt im_betrieb",
+  belegt: "=belegt =belegte =belegten occupe =occupied =dolu zajet =ocupat =ocupate",
+  rechnung: "rechnung =facture =factures =invoice =invoices =fatura faturalar =faktura =faktury =faktur =factura =facturi",
+  qm: "=qm qualitatsmanagement qualite =quality =kalite jakosc =calitate",
   abweichung: "abweichung nichtkonformitat =mangel ecart non-conform non_conform deviation nonconform sapma uygunsuzluk odchylen niezgodn abater neconform =fehler =mangel beanstandung_bau",
   massnahme: "massnahme mesure corrective =action =actions =measure =measures onlem =tedbir dzialani masur onlemler korrektur",
   wirksamkeit: "wirksam efficacite effectiv etkinl skuteczn eficient eficacitat gewirkt geholfen =gebracht_die",
@@ -192,15 +197,16 @@ export const BEGRIFFE = Object.freeze({
 /** Une ligne par façon de poser la question. `!idée` interdit la ligne. */
 export const MUSTER = Object.freeze({
   // Planung
-  "plan-f1": ["wer arbeitet !frei !viele !unterplan !soll", "wer morgen baustelle !nicht", "wer heute baustelle !nicht !findet !angemeldet !unterschreiben"],
+  "plan-f1": ["wieviel posten arbeitet heute !unterplan !soll !offen !stunden !meine", "wieviel person arbeitet !unterplan !soll !viele !stunden !meine", "wer arbeitet !frei !viele !unterplan !soll", "wer morgen baustelle !nicht", "wer heute baustelle !nicht !findet !angemeldet !unterschreiben"],
   "plan-f2": ["wer frei !fahrzeug !haus !bett !urlaub", "wer frei morgen !fahrzeug !haus !bett !urlaub", "wer kann frei"],
   "plan-f3": ["wer kann funktion !gegenfahrt", "wer kann baustelle !findet"],
-  "plan-f4": ["wer nicht bestaetigt", "wer schicht nicht bestaetigt", "wer nochzusagen", "bestaetigt fehlt", "bestaetigt offen", "bestaetigt morgen", "bestaetigt woche", "bestaetigt heute"],
+  "plan-f4": ["schicht nicht bestaetigt !hinaus !ln !istzeit !kunde", "wer nicht bestaetigt", "wer schicht nicht bestaetigt", "wer nochzusagen", "bestaetigt fehlt", "bestaetigt offen", "bestaetigt morgen", "bestaetigt woche", "bestaetigt heute"],
   "plan-f5": ["ruhe wenig", "wer ruhe !urlaub !rest", "wer ruhe wenig", "ruhe schicht wenig"],
   "plan-f6": ["posten offen", "posten offen woche", "wo offen woche !beleg", "offen woche !beleg !antrag !ln !istzeit !tank !aufgabe !nachtrag !abweichung !schicht !kette !ereignis", "posten fehlt !auftrag", "posten fehlt woche", "posten fehlt wo", "wieviel posten woche", "posten woche braucht"],
   "plan-f7": ["schicht unvollst !material !istzeit", "plan unvollst", "schicht nicht unvollst", "schicht fehlt unvollst", "schicht nicht treffpunkt", "schicht fehlt treffpunkt"],
-  "plan-f8": ["wer abwesend", "wer kommt nicht woche", "wer abwesend woche", "wer urlaub woche"],
+  "plan-f8": ["wieviel person abwesend !posten !ln !beleg !dokument !material", "wer abwesend", "wer kommt nicht woche", "wer abwesend woche", "wer urlaub woche"],
   "plan-f9": ["wieviel nacht", "wieviel nacht monat", "nacht person monat", "nacht person"],
+  "plan-f11": ["wieviel baustellen woche !wer !bett !haus !stunden !person !posten !schicht !ln !fahrzeug !material !tank !nacht !abweichung !rechnung !beleg !fehlt !nicht !offen", "wieviel baustellen bestand !bett !haus !stunden !person !posten !schicht !ln !fahrzeug !material !abweichung !rechnung", "wieviel stunden woche soll !meine !istzeit !unterplan !kunde !person !fehlt !bestaetigt"],
   "plan-f10": ["geaendert plan !nicht !gelesen !fahrt", "geaendert plan gestern", "wer geaendert plan !gelesen !nicht"],
   // Personen & Verwaltung
   "pers-f1": ["nachweis ablauf !fuehrerschein !tuev", "schulung ablauf nachweis", "dokument ablauf", "wer ablauf !fuehrerschein !tuev !tank !beleg"],
@@ -210,6 +216,7 @@ export const MUSTER = Object.freeze({
   "pers-f5": ["wer urlaub rest", "wer urlaub rest wieviel", "wer urlaub rest ueberfaellig", "wieviel urlaub person", "urlaub person rest", "wieviel urlaub rest !wer"],
   "pers-f6": ["antrag offen !tank", "antrag geaendert !tank", "antrag urlaub !wiemache", "antrag geaendert", "wer urlaub antrag"],
   "pers-f7": ["psa kosten"],
+  "pers-f9": ["wieviel person bestand !abwesend !frei !arbeitet !bett !haus !stunden !schicht !heute !morgen !woche !baustelle !planbar !urlaub"],
   "pers-f8": ["schulung endet", "schulung wann", "schulung wann endet", "schulung endet ueberfaellig"],
   // Leistungsnachweise
   "ln-f1": ["ln fehlt !abgelehnt !entwurf", "ln nicht !abgelehnt !bestaetigt !zugeordnet !entwurf !kunde", "schicht nicht ln", "ln offen !abgelehnt !entwurf"],
@@ -251,7 +258,7 @@ export const MUSTER = Object.freeze({
   "fuel-f5": ["tank auffaellig", "auffaellig tank wer"],
   // Unterkunft
   "unt-f1": ["bett braucht woche", "wer braucht bett", "braucht bett", "wer braucht wohnt", "wer bett braucht", "wer braucht haus", "komplett haus"],
-  "unt-f2": ["haus frei", "bett frei", "haus platz"],
+  "unt-f2": ["haus frei", "bett frei", "bett belegt", "haus belegt", "haus platz"],
   "unt-f3": ["wo wohnt !meine", "wohnt person !meine", "haus person wohnt !meine", "haus wohnt person", "person wohnt haus", "haus person !kosten !frei"],
   "unt-f4": ["kosten haus gegenfahrt", "haus gegenfahrt", "marge haus", "kosten haus !frei"],
   "unt-f5": ["entscheidung vorbereitet", "entscheidung vorbereitet pruefung"],
@@ -265,7 +272,7 @@ export const MUSTER = Object.freeze({
   "wi-f1": ["marge !schlecht !warum", "marge auftrag !schlecht !warum"],
   "wi-f2": ["marge schlecht", "marge warum", "marge warum schlecht", "warum schlecht baustelle"],
   "wi-f3": ["vergleiche monat kosten", "vergleiche tank", "vergleiche kosten", "vergleiche tank monat", "vergleiche monat material", "vergleiche monat haus", "vergleiche monat fahrzeug", "tank monat gegen !wieviel", "kosten monat gegen !wieviel", "material monat gegen"],
-  "wi-f4": ["kosten nicht zugeordnet", "kosten zugeordnet", "kosten zugeordnet baustelle", "kosten nicht baustelle !tank", "kosten zugeordnet nicht baustelle"],
+  "wi-f4": ["kosten nicht zugeordnet", "kosten zugeordnet", "kosten zugeordnet baustelle", "kosten nicht baustelle !tank !rechnung", "kosten zugeordnet nicht baustelle"],
   "wi-f5": ["kosten auffaellig !tank"],
   "wi-f6": ["wieviel stunden kunde", "stunden kunde !lohn"],
   "wi-f7": ["josan verhindert"],
@@ -276,7 +283,7 @@ export const MUSTER = Object.freeze({
   "pro-f4": ["nachtrag faellig", "nachtrag offen", "nachtrag ueberfaellig", "nachtrag wartet", "nachtrag"],
   "pro-f5": ["kette laeuft", "kette offen", "laeuft baustelle !fahrzeug !tuev !ablauf"],
   // Qualität
-  "qm-f1": ["abweichung offen"],
+  "qm-f1": ["abweichung offen", "qm offen"],
   "qm-f2": ["massnahme ueberfaellig", "massnahme wenig"],
   "qm-f3": ["abweichung baustelle"],
   "qm-f4": ["wirksamkeit", "wirksamkeit pruefen", "wirksamkeit zupruefen", "wirksamkeit pruefen auffaellig", "massnahme wirksamkeit"],
@@ -286,7 +293,7 @@ export const MUSTER = Object.freeze({
   // Koordination
   "koo-f1": ["heute meins !schicht !stunden !fehlt !wer", "heute meine !schicht !stunden !fehlt !wer", "heute meins braucht !schicht !arbeitet"],
   "koo-f2": ["wartet abteilung !entscheidung", "wartet andere !entscheidung", "wartet lohn"],
-  "koo-f3": ["ueberfaellig !zurueck !massnahme !nachtrag !urlaub", "aufgabe ueberfaellig", "liegt ueberfaellig", "wartet ueberfaellig", "aufgabe ueberfaellig wartet"],
+  "koo-f3": ["ueberfaellig !rechnung !zurueck !massnahme !nachtrag !urlaub", "aufgabe ueberfaellig", "liegt ueberfaellig !rechnung", "wartet ueberfaellig", "aufgabe ueberfaellig wartet"],
   "koo-f4": ["entscheidung wartet", "entscheidung wartet leitung", "entscheidung leitung", "entscheidung braucht", "wartet leitung"],
   "koo-f5": ["wer viele aufgabe", "wer viele !tank !stunden !ruhe !arbeitet", "viele aufgabe"],
   "koo-f6": ["ziel !fehlt !soll", "ziel woche !istzeit"],
