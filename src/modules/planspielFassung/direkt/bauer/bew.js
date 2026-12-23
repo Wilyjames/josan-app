@@ -4,6 +4,7 @@
 //   . l'heure de la visite suit la Schicht : VORLAUF minutes avant son début, puis les écarts de SCHRITTE, puis sa vraie fin ;
 //   . personnes et Baustellen sont des indices de D1 ; dans les textes du moteur, leur nom devient {MA:i} ou {BS:i} (la page le remet à l'écran).
 // Lecture seule. Le motif d'une absence n'est jamais lu ni montré.
+import { magasin } from '../schluessel.js'
 import { montagVon } from '../kontext.js'
 
 /** Minutes entre l'heure de la visite et le début de la Schicht. */
@@ -156,7 +157,7 @@ export function bezugRechnen(M, D) {
 let letzte = null
 export const teil = {
   name: 'bew', braucht: ['D1', 'KENN', 'IQ', 'AS'], liefert: ['Z_bew'],
-  tabellen: ['plan_wochen', 'schichten', 'schicht_zeilen', 'app_state', 'kv_zeilen', 'unterkunft_kv_eintraege', 'uhr'],
+  tabellen: ['plan_wochen', 'schichten', 'schicht_zeilen', ...magasin(['state:unterkunft_entscheidung_regeln']), 'unterkunft_kv_eintraege', 'uhr'],
   schluessel: ['state:unterkunft_entscheidung_regeln'],   // tout le reste vient d'AS, D1 et IQ
   async rechne(K) {
     const [{ rechnen }, { weltLesen }, { berlinTeile }, { kandidatPruefen, ENTSCHEIDUNG_PARAMETER_STANDARD: standard }, { sGet }, { fakten }, { aktionenNachspielen }, { gesamtPruefen }] = await Promise.all([import('../../../planspiel1215/host/plan1222/simkern/index.js'), import('../../../planspiel1215/host/plan1222/simkern/lesen.js'), import('../../../v2/kern/zeit.js'), import('../../../unterkunft/entscheidung.js'), import('../../../../lib/storage.js'),
