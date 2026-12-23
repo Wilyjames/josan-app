@@ -458,6 +458,12 @@ describe("A1 — « Meine behalten » ne disparaît pas sans réponse", () => {
     expect(z).toMatchObject({ tag: TAG, erneut: false }); expect(z.text).toContain("Nordstrecke, Di: deine Eingabe „22:00“ wurde nicht übernommen, gespeichert ist „06:00“");
     C.P.planRejeuVerstanden(TAG); expect(C.P.planRejeuOffen()).toEqual([]); expect((await sitzung()).P.planRejeuOffen()).toEqual([]);
   });
+  it("après une coupure, la case déjà nommée au bandeau n'est pas dite une 2e fois ; une autre case, si", async () => {
+    await streit(); const C = await sitzung(), k = C.P.PLAN_REJEU_OFFEN_KEY, o = JSON.parse(localStorage.getItem(k)), satz = "Nordstrecke, Di: deine Eingabe „22:00“ wurde nicht übernommen, gespeichert ist „06:00“";
+    const mitBand = (t) => { localStorage.setItem(k, JSON.stringify({ ...o, [TAG]: { tag: TAG, json: "{}", grund: "funkloch_streit", text: t, erneut: false } })); const l = C.P.planRejeuOffen(); expect(l).toHaveLength(1); return l[0].text; };
+    const eins = `Während der Unterbrechung hat noch jemand dieselbe Stelle geändert. ${satz}. Bitte im Wochenplan prüfen.`; expect(mitBand(eins)).toBe(eins);
+    expect(mitBand(eins.replace("Di:", "Mi:")).split(satz)).toHaveLength(2);
+  });
   it("une réponse donnée, rien n'est redit après un rechargement", async () => {
     const { B } = await streit(); await B.repo.planKonfliktWahlSetzen(TAG, FELD, "server", null); expect((await sitzung()).P.planRejeuOffen()).toEqual([]);
   });
@@ -465,4 +471,16 @@ describe("A1 — « Meine behalten » ne disparaît pas sans réponse", () => {
     const { A, B } = await streit(); await mit(A, (x) => x.blocks.splice(0, 1)); await mit(B, (x) => { x.blocks[0].days[4].kunde = "Tunnel Süd"; });
     expect(B.repo.offeneKonflikte(TAG)).toEqual([]); expect(B.P.planRejeuOffen()[0].text).toContain("Nordstrecke, Di: deine Eingabe „22:00“ wurde nicht übernommen");
   });
+});
+
+describe("A1 — un refus ArbZG ou Kontingent est un refus : la valeur revient, elle ne se redemande pas sans fin", () => {
+  afterEach(() => { vi.doUnmock("../../backendFlag.js"); vi.doUnmock("../../../lib/arbzgSchreiben.js"); vi.doUnmock("../../../lib/planung/kontingentDurchgehend.js"); });
+  for (const [name, schalter, datei, tor] of [["ArbZG", "planung:arbzg_streng", "../../../lib/arbzgSchreiben.js", "arbzgSchreibTor"], ["Kontingent", "planung:vertrag_kontingent_durchgehend_1120", "../../../lib/planung/kontingentDurchgehend.js", "kontingentSchreibTor"]]) {
+    it(name + " : l'écriture lève, `planAbgelehnt` dit oui, rien n'est au magasin", async () => {
+      vi.doMock(datei, async (echt) => ({ ...(await echt()), [tor]: async () => "Nicht gespeichert — Muster Eins (Tag 2: Ruhezeit)" }));
+      w.saeen(KEY, SAAT); vi.doMock("../../backendFlag.js", async (echt) => ({ ...(await echt()), konfigZuletzt: () => ({ [schalter]: "an" }) })); const A = await sitzung();
+      const x = await A.repo.readWeek(TAG); x.blocks[0].days[1].uhrzeit = "06:00"; const f = await A.repo.writeWeekZusammengefuehrt(TAG, x).then(() => null, (e) => e);
+      expect(f && f.message).toContain("Ruhezeit"); expect(A.P.planAbgelehnt(f)).toBe(true); expect(w.lies(KEY).blocks[0].d[1][0]).toBe(SAAT.blocks[0].d[1][0]);
+    });
+  }
 });
