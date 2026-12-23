@@ -17,7 +17,7 @@ import { Blatt, BlattKopf } from "../Blatt.jsx";
 import { tt } from "../../../i18n.js";
 import { allEinsaetze, geplanteSchicht } from "../../../lib/woche.js";
 import { mq2StilEinsetzen } from "../stil.js";
-import { PlanFehlt } from "../../ma-design/PlanFehlt.jsx"; import { usePlanUngelesen, planZeitraumUngelesen } from "../../../lib/planUngelesen.js"; import "./stunden-zeile.css";   // HOTFIX 16.11 : statut sous le nom de la Baustelle au téléphone
+import { PlanFehlt } from "../../ma-design/PlanFehlt.jsx"; import { usePlanUngelesen } from "../../../lib/planUngelesenHook.js"; import { planZeitraumUngelesen } from "../../../lib/planUngelesen.js"; import "./stunden-zeile.css";   // HOTFIX 16.11 : statut sous le nom de la Baustelle au téléphone
 import { fmtH } from "../../../lib/format.js";   // n°38 : gleicherName passe par stundenNachFiche.js
 import { dayDate, monthKey, monthLabel, isoDay, isoWeek, dateLabel } from "../../../lib/dates.js";
 import { monatsBereich, wochenRaster, wocheFuer } from "./monate.js"; import { ablehnGrund, gemeldeteZeit, hatBegonnen, istAbgelehnt, istStand, meldungNetto } from "./gemeldet.js";
@@ -255,7 +255,7 @@ export function Stunden({ data, name, befund, onZuSchicht = null, onUrlaub = nul
   const gruppen = vertragGruppen(kontoWo);
   const sollTx = gruppen.length > 1 ? gruppen.map((g) => `${g.n}${NB}×${NB}${stdTx(g.stunden)}${NB}h`).join(" + ")
     : `${sk.wochen} ${tt(sk.wochen === 1 ? "Woche" : "Wochen")} ${tt("mit Einsatz")}${NB}×${NB}${gruppen.length ? stdTx(gruppen[0].stunden) : vertrag.replace(/ h\/Woche$/, "")}${NB}h`;
-  const erklaerung = erklAn ? [
+  const erklaerung = erklAn && !planFehlt ? [
     `${tt("Berechnet")}: ${sollTx} = Soll ${fmtH(sk.sollMin)}${NB}h · ${tt("geleistet")} ${fmtH(kontoNet)}${NB}h · ${tt("Gutschrift")} ${fmtH(gs.minuten)}${NB}h → ${tt("Stundenkonto")} ${saldoTx.replace(" h", NB + "h")}.`,
     luecken.wartet > 0 || luecken.ohneIst ? [luecken.wartet > 0 ? `${tt("Noch nicht gezählt")}: ${fmtH(luecken.wartet)}${NB}h (${tt("wartet auf Prüfung")})` : "",
       luecken.ohneIst ? `${luecken.ohneIst} ${tt(luecken.ohneIst === 1 ? "Tag ohne Ist-Zeit" : "Tage ohne Ist-Zeit")}` : ""].filter(Boolean).join(" · ") + "." : "",
@@ -286,7 +286,7 @@ export function Stunden({ data, name, befund, onZuSchicht = null, onUrlaub = nul
         <section className="mx-hero mx-sh2">
           <div className="mx-mnav">
             <button onClick={() => mi > 0 && setMon(monate[mi - 1])} disabled={mi <= 0} title={mi <= 0 ? tt("Kein früherer Monat") : tt("Vormonat")} aria-label={tt("Vormonat")} className="mx-q-ziel">{CHEV}</button>
-            <span>{monthLabel(mon)}{zu[mon] ? " · " + tt("abgeschlossen") : ""}</span>
+            <span>{monthLabel(mon)}{zu[mon] && !monFehlt ? " · " + tt("abgeschlossen") : ""}</span>
             <button onClick={() => mi < monate.length - 1 && setMon(monate[mi + 1])} disabled={mi >= monate.length - 1} title={mi >= monate.length - 1 ? tt("Kein späterer Monat") : tt("Nächster Monat")} aria-label={tt("Nächster Monat")} className="mx-q-ziel">{CHEV}</button>
           </div>
           <div className="mx-k" data-anker="ma-stunden-kopf">{tt("Netto-Arbeitsstunden")}</div>

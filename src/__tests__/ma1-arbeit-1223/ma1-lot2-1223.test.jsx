@@ -88,3 +88,11 @@ describe("« Vor Ort » à partir de 3 heures avant le début", () => {
     for (const p of ["ma-design/MaHeute.jsx", "maTeamB1/useTeamMaChats.js", "antraege/components/MaSonstigeAntraege.jsx", "maDesign2/plan/Plan.jsx"]) expect(lies("../../modules/" + p)).toMatch(/[^{] vorOrtZuFrueh\(/);
   });
 });
+
+describe("« Feierabend » quand l'équipe a noté la présence (MA-RECETTE D19)", () => {
+  it("la carte dit l'heure notée et la confirme avec le même bouton ; « Vor Ort » d'abord, « Feierabend » ensuite", () => {
+    const t = lies("../../modules/ma-design/FeierabendHeute.jsx");
+    expect(t).toMatch(/if \(vomTeam\) await bestaetigen\(\{ ref: schicht\.ref, am: stand\.ts,[^\n]*await praesenz\(/); expect(t).toContain("eigen.ref === fragen && !eigen.vorOrt");
+    expect(lies("../../modules/antraege/checkinStatus.js")).toMatch(/rpc\("ma_status_nachmelden", \{ p_ref: ref, p_status: "vor_ort", p_am: am \}\)/);
+  });
+});

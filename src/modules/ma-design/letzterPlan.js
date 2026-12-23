@@ -35,7 +35,7 @@ export function letzterPlan(konto, jetzt = new Date(), speicher = lager()) {
 export function letzterPlanText(konto, jetzt = new Date(), speicher = lager()) {
   const p = letzterPlan(konto, jetzt, speicher); if (!p) return "";
   const wann = berlinTag(p.am) === berlinTag(jetzt) ? `heute ${uhr(p.am)}` : `${tagWort(p.am)} ${uhr(p.am)}`;
-  return `Zuletzt gelesen ${wann}: ` + p.zeilen.slice(0, 2).map((z) => `${tagWort(new Date(z.tag + "T12:00:00Z"))} · ${z.zeit.replace(/\s*-\s*/, " – ")}${z.ort ? " · " + z.ort : ""}`).join(" ; ") + ". Das kann sich geändert haben.";
+  return `Zuletzt gelesen ${wann}: ` + p.zeilen.slice(0, 2).map((z) => `${tagWort(new Date(z.tag + "T12:00:00Z"))} · ${z.zeit.replace(/\s*-\s*/, " – ")}${z.ort ? " · " + z.ort : ""}`).join("; ") + ". Das kann sich geändert haben.";
 }
 /** Après chaque lecture réussie du plan (jamais en vue empruntée, jamais une lecture tombée). */
 export function useLetzterPlan({ data, name, meId, nurLesen = false }) {

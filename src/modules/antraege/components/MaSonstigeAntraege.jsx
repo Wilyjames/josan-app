@@ -99,7 +99,7 @@ function CheckinBlock({ me, week, sa, toast, nurLesen = false }) {
         const plan = ci ? null : tagesStand({ anw: anwesenDerSchicht(anwesen, { weekTag: week.tag, block: s.block, tag: s.tag, name: me.name }) });
         const planOrt = plan && plan.st !== "unterwegs" ? plan : null;
         const done = schonEingecheckt(sa.checkins, s.ref) || !!planOrt;
-        const tagFehler = checkinTagFehler(s.dd, new Date(), { von: s.uhrzeit, bis: s.bis }), frueh = tagFehler || done ? null : vorOrtZuFrueh(s.startIso);   // R3.3 : seulement le jour de la Schicht — X3 : ou la nuit de la veille encore en cours
+        const tagFehler = checkinTagFehler(s.dd, new Date(), { von: s.uhrzeit, bis: s.bis }); const frueh = tagFehler || done ? null : vorOrtZuFrueh(s.startIso);   // R3.3 : seulement le jour de la Schicht — X3 : ou la nuit de la veille encore en cours
         return (
           <div key={s.ref} className="kf-item" data-anker="mitarbeiter-checkin" data-id={s.ref}>
             <div className="kf-item-h"><b className="kf-item-t">{tt(DAYS[s.tag])} · {s.baustelle || "—"}</b>

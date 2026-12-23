@@ -82,6 +82,18 @@ export async function statusMelden({ ref, status, startIso = null, baustelle = n
   } catch (e) { return (await warten(e)) || { ok: false, fehler: "Status nicht gespeichert" }; }
 }
 
+/** MA-1 (23.12) : « Vor Ort » a été noté par l'équipe ; en touchant « Feierabend » la personne le confirme, à CETTE heure (ma_status_nachmelden :
+ *  mêmes gardes que ma_status_melden, le premier geste garde son heure). Porte absente du serveur : maintenant. */
+export async function vorOrtBestaetigen({ ref, am, startIso = null, baustelle = null }) {
+  if (DEMO) return { ok: true, demo: true };
+  try {
+    const { supabase } = await import("../../supabase.js");
+    const { error } = await supabase.rpc("ma_status_nachmelden", { p_ref: ref, p_status: "vor_ort", p_am: am });
+    if (!error) return { ok: true };
+  } catch { /* der Weg von heute */ }
+  return statusMelden({ ref, status: "vorort", startIso, baustelle });
+}
+
 export async function statusLesen(seit = null) {
   if (DEMO) return null; const d = (verlaufAkteur() || {}).drole; if (d && !darfSchreiben("plan", d, schreibRechteAktuell())) return null;   // F-080-8 (11.11.2026) : le profil connecté n'écrit pas le plan — la RPC le refuserait (403), on ne la demande pas
   try {

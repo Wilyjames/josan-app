@@ -33,7 +33,7 @@ describe("plan pas lu", () => {
     const s = (start, uhrzeit) => ({ start: new Date(start), uhrzeit, baustelle: "Baustelle Nord · Los 1" });
     letzterPlanMerken({ konto: "a", jetzt: am, speicher, schichten: [s("2026-12-22T21:00:00Z", "22:00-06:00"), s("2026-12-23T06:00:00Z", "07:00-15:00"), s("2026-12-24T06:00:00Z", "07:00-15:00")] });
     const t = (j, k = "a") => letzterPlanText(k, new Date(j), speicher);
-    expect(t("2026-12-23T12:00:00Z")).toBe("Zuletzt gelesen heute 06:12: Mi., 23.12. · 07:00 – 15:00 · Baustelle Nord ; Do., 24.12. · 07:00 – 15:00 · Baustelle Nord. Das kann sich geändert haben.");
+    expect(t("2026-12-23T12:00:00Z")).toBe("Zuletzt gelesen heute 06:12: Mi., 23.12. · 07:00 – 15:00 · Baustelle Nord; Do., 24.12. · 07:00 – 15:00 · Baustelle Nord. Das kann sich geändert haben.");
     expect(t("2026-12-23T05:20:00Z")).toContain("22:00 – 06:00"); expect(t("2026-12-24T08:00:00Z")).toMatch(/^Zuletzt gelesen Mi., 23\.12\. 06:12: Do\./);
     expect(t("2026-12-23T12:00:00Z", "b")).toBe(""); expect(t("2026-12-26T08:00:00Z")).toBe(""); expect(t("2026-12-31T08:00:00Z")).toBe("");
   });
