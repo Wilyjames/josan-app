@@ -1,0 +1,249 @@
+diff --git a/scripts/c2-rollen16/ablaeufe-lesen.mjs b/scripts/c2-rollen16/ablaeufe-lesen.mjs
+new file mode 100644
+index 00000000000..85f671b604f
+--- /dev/null
++++ b/scripts/c2-rollen16/ablaeufe-lesen.mjs
+@@ -0,0 +1,37 @@
++// C2-ROLLEN16 · « Abläufe » pour les profils hors direction : entrée du menu, liste, détail, rien à régler (app montée, noms inventés).
++//  BANK_TMP=<dossier> node scripts/c2-rollen16/ablaeufe-lesen.mjs --karte <CLES.tsv> --bilder <dir>
++import { bankStarten } from "../planspiel-abnahme-1222/bank.mjs";
++import { registerHooks } from "node:module";
++// les fichiers de l'app importent du JSON à la manière de Vite : ici, dit à Node
++registerHooks({ load: (url, ctx, weiter) => weiter(url, url.endsWith(".json") ? { ...ctx, format: "json", importAttributes: { type: "json" } } : ctx) });
++const { probeDossiers } = await import("../../src/modules/planspiel1215/host/plan1222/ablaeufe/_probe.js");
++const arg = (n, v = null) => { const i = process.argv.indexOf("--" + n); return i < 0 ? v : process.argv[i + 1]; }, KLE = "zwilling:nach_planspiel_1223", BILD = arg("bilder", ".");
++const D = probeDossiers().ketten;
++{ const x = D.find((d) => d.kette.id === "v7"); x.kette.kontext.folge.schritte.forEach((s) => { s.profil = "chefin"; s.funktion_id = "profil:chefin"; s.funktion_name = "Geschäftsführung"; }); x.lage.forEach((z) => { if (z.aufgabe) z.aufgabe.besitzerRolle = "chefin"; }); }   // une étape à la Geschäftsführung, pour cliquer « Erledigt melden »
++const b = await bankStarten({ karte: arg("karte"), weltFertig: async (db) => {
++  { const y = D.find((d) => d.kette.id === "v9"); y.lage.forEach((z) => { if (z.aufgabe) z.aufgabe.erledigtAm = new Date().toISOString(); }); }   // « Nachtrag » : fini aujourd'hui
++  const da = (await db.query("select key, value from public.app_state where key in ('state:ketten','state:koordination')")).rows.map((x) => { let v = x.value; if (typeof v === "string") v = JSON.parse(v); return { key: x.key, value: v, t: Array.isArray(v) ? "Liste" : typeof v }; });
++  const K = da.find((x) => x.key === "state:ketten"), Z = da.find((x) => x.key === "state:koordination"); console.log("vorher:", da.map((x) => `${x.key} ${x.t}`).join(", ") || "leer");
++  const ketten = [...(K && Array.isArray(K.value) ? K.value : []), ...D.map((x) => ({ ...x.kette, schritte: x.kette.kontext.folge.schritte.map((s) => ({ code: `folge_${s.nr}`, stand: "offen" })) })), { id: "neuer_auftrag:probe-ost", kette: "neuer_auftrag", kontext: { auftragId: "probe-ost", baustelle: "Musterprojekt Ost" }, eroeffnetAm: new Date().toISOString(),   // une chaîne du code qui attend un oui
++    schritte: ["baustelle_anlegen", "machbarkeit_entscheiden", "posten_eroeffnen", "material_planen", "unterkunft_pruefen", "einweisung_vorbereiten"].map((code, i) => ({ code, stand: i ? i === 1 ? "zu_genehmigen" : "offen" : "erledigt", am: i ? null : new Date().toISOString() })) }];
++  const koord = Z && Z.value && typeof Z.value === "object" && !Array.isArray(Z.value) ? Z.value : {}, todos = [...(koord.todos || []), ...D.flatMap((x) => x.lage.filter((z) => z.aufgabe).map((z) => ({ ...z.aufgabe, titel: z.titel, refTabelle: "ketten", refId: x.kette.id })))];
++  for (const [k, v] of [["state:ketten", ketten], ["state:koordination", { ...koord, todos }]]) await db.query("insert into public.app_state(key, value) values ($1, $2) on conflict (key) do update set value = excluded.value", [k, JSON.stringify(v)]);
++} });
++
++let rot = 0; const soll = (ok, was) => { if (!ok) rot += 1; console.log((ok ? "✓ " : "✗ ") + was); };
++await b.kartePosen([KLE, "planspiel:rechte_1223"]);
++for (const [drole, breite] of [["fuhrpark", 1440], ["qm", 390], ["einsatzleiter", 1440], ["lohn", 1440]]) {
++  const s = await b.sitzung({ drole, breite, planspiel: false }), p = s.page; await s.ruhig(8000, 900); const vor = s.http4.length;
++  if (breite > 900) { const m = p.locator('[data-anker="menue-eintrag-ablaeufe"]'); soll(await m.count() === 1, `${drole} : une entrée « Abläufe » au menu`); await m.click(); } else await s.geh("/ablaeufe");
++  const da = await p.waitForSelector("[data-ablauf], .abn .abn-kasten:not([role])", { timeout: 30000 }).then(() => true, () => false); await s.ruhig(8000, 600);
++  soll(da, `${drole} ${breite} : la liste est là (${await p.locator("[data-ablauf]").count()} cartes)`);
++  soll(!(await p.locator('[data-ansicht="mehr"],[data-ansicht="neu"],[data-geste="abn-weitergeben"],[data-geste="abn-ja"],[data-geste="abn-vertretung"]').count()), `${drole} : rien à régler, rien à donner`);
++  soll(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `${drole} : rien ne déborde`);
++  console.log("   Titel:", JSON.stringify(await p.evaluate(() => document.querySelector("header h1, .topbar h1, h1")?.innerText || document.title)), "| Hinweis:", JSON.stringify(await p.locator(".zn-hinweis").allInnerTexts()));
++  soll(await p.evaluate(() => [...document.querySelectorAll("h1,h2,.topbar *,header *")].some((e) => e.children.length === 0 && e.innerText?.trim() === "Abläufe" && e.getBoundingClientRect().top < 80 && !e.closest("aside"))), `${drole} : le titre en haut`);
++  await s.bild(`${BILD}/ablaeufe-${drole}-${breite}.jpg`);
++  if (await p.locator("[data-ablauf]").count()) { await p.locator("[data-ablauf]").first().click(); await p.waitForTimeout(500); soll(await p.locator('[data-anker="abn.schritte"]').count() === 1 && !(await p.locator('[data-geste="abn-abbrechen"]').count()), `${drole} : le détail s'ouvre, sans « Abbrechen »`); }
++  soll(s.http4.length === vor, `${drole} : cet écran ne fait partir aucune demande refusée ${s.http4.slice(vor, vor + 3).join(" | ")}`); const k = s.konsole.filter((x) => !/Failed to load/.test(x)); soll(!k.length, `${drole} : aucune erreur ${k.slice(0, 2).join(" | ").slice(0, 300)}`); await s.zu();
++}
++{ const s = await b.sitzung({ drole: "chefin", breite: 1440, planspiel: false }); soll(!(await s.page.locator('[data-anker="menue-eintrag-ablaeufe"]').count()), "Geschäftsführung : garde son onglet, pas d'entrée en double"); await s.zu(); }
++console.log(rot ? `${rot} ROT` : "alles grün"); process.exit(rot ? 1 : 0);
+diff --git a/src/legacy/App.jsx b/src/legacy/App.jsx
+index cbe07a330da..ce0bc8cdf0f 100644
+--- a/src/legacy/App.jsx
++++ b/src/legacy/App.jsx
+@@ -714,7 +714,7 @@ const Lesejournal1222=faul(()=>import("../modules/verlauf/components/Lesejournal
+ const DokumentationBereich=faul(()=>import("../modules/dokumentation/components/DokumentationBereich.jsx"));
+ const AbwesenheitenView=faul(()=>import("../modules/abwesenheit/components/AbwesenheitenView.jsx")); // n°103
+ const ProjekteBereich=faul(()=>import("../modules/projekte/components/ProjekteBereich.jsx"));const ProjektierungBereich=faul(()=>import("../modules/projektierung/components/ProjektierungBereich.jsx"));import{useProjektierungSchalter,projektierungMenue,projektierungNav}from"../modules/projektierung/schalter.js";import{ProjektierungAnschluss}from"../modules/projektierung/components/SchichtProjektierung.jsx";import{projektierungTitel}from"../modules/projektierung/sprung.js";import KastenSipla from"../modules/projektierung/components/KastenSipla.jsx"; // n°108 · 16.11.2026 : module Projektierung, derrière la clé projektierung:modul (éteinte)
+-const SonstigeAntraegeBereich=faul(()=>import("../modules/antraege/components/SonstigeAntraegeBereich.jsx"));import{tagesberichtMenue,tagesberichtNav,istHauptprofil as tagesberichtHauptprofil,useTagesberichtSchalter,darfTagesberichtStand as tagesberichtStandDarf}from"../modules/tagesbericht/schalter.js";import{_readFromFuerBank as tagesberichtDemoKarte}from"../data/backendFlag.js";const MeinTagesbericht=faul(()=>import("../modules/tagesbericht/index.js").then((m)=>({default:m.MeinTagesbericht})));const TagesberichteTeam=faul(()=>import("../modules/tagesbericht/index.js").then((m)=>({default:m.TagesberichteTeam})));const TagesberichtStand=faul(()=>import("../modules/tagesbericht/components/ErfassungsStand.jsx"));if(import.meta.env.DEV&&typeof location!=="undefined"&&/[?&](dev|demo)=dispo(&|$)/.test(location.search)&&/[?&]tagesbericht=an(&|$)/.test(location.search))tagesberichtDemoKarte({"tagesbericht:modul":"an","tagesbericht:erinnerung":"an"});   /* Tagesbericht A10 (24.11.2026, SUIVI 1065n) : clé tagesbericht:modul ; les deux écrans dans UN morceau (index.js) ; en DEV seulement, ?demo=dispo&tagesbericht=an pose la carte de CE navigateur pour les captures (jamais au build : import.meta.env.DEV) ; A12 (lot 5) : darfTagesberichtStand, l écran Stand dans son morceau, et la clé tagesbericht:erinnerung de la même carte locale */
++const SonstigeAntraegeBereich=faul(()=>import("../modules/antraege/components/SonstigeAntraegeBereich.jsx"));import{tagesberichtMenue,tagesberichtNav,istHauptprofil as tagesberichtHauptprofil,useTagesberichtSchalter,darfTagesberichtStand as tagesberichtStandDarf}from"../modules/tagesbericht/schalter.js";import{_readFromFuerBank as tagesberichtDemoKarte}from"../data/backendFlag.js";const MeinTagesbericht=faul(()=>import("../modules/tagesbericht/index.js").then((m)=>({default:m.MeinTagesbericht})));const TagesberichteTeam=faul(()=>import("../modules/tagesbericht/index.js").then((m)=>({default:m.TagesberichteTeam})));const AblaeufeLesen=faul(()=>import("../modules/zwillingNeu/ablaeufe/AblaeufeHost.jsx").then((m)=>({default:m.AblaeufeLesen})));const TagesberichtStand=faul(()=>import("../modules/tagesbericht/components/ErfassungsStand.jsx"));if(import.meta.env.DEV&&typeof location!=="undefined"&&/[?&](dev|demo)=dispo(&|$)/.test(location.search)&&/[?&]tagesbericht=an(&|$)/.test(location.search))tagesberichtDemoKarte({"tagesbericht:modul":"an","tagesbericht:erinnerung":"an"});   /* Tagesbericht A10 (24.11.2026, SUIVI 1065n) : clé tagesbericht:modul ; les deux écrans dans UN morceau (index.js) ; en DEV seulement, ?demo=dispo&tagesbericht=an pose la carte de CE navigateur pour les captures (jamais au build : import.meta.env.DEV) ; A12 (lot 5) : darfTagesberichtStand, l écran Stand dans son morceau, et la clé tagesbericht:erinnerung de la même carte locale */
+ const MaSonstigeAntraege=faul(()=>import("../modules/antraege/components/MaSonstigeAntraege.jsx")); import * as MaCab from "../modules/maHeute/cablage.js"; /* 07.11 LAUF 4 MA : le câblage MA (barre, en-tête, Schicht) — jeton A L718 */
+ const SchwarzesBrett=faul(()=>import("../modules/anschlaege/components/SchwarzesBrett.jsx")),MeinZwilling=faul(()=>import("../modules/tagesbericht/index.js").then((m)=>({default:m.MeinZwilling})));
+ const MaAnschlaege=faul(()=>import("../modules/anschlaege/components/MaAnschlaege.jsx"));
+@@ -6124,7 +6124,7 @@ function Dispo(props){const [stammStart,setStammStart]=useState({suche:"",n:0});
+           schreibRechte={(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null}
+           toast={props.toast} onGoto={go}/>}
+         {view==="todos"&&<TodoEcke drole={drole} kontoId={emLow(props.account?.email)||null} toast={props.toast} tagesberichtHaupt={tagesberichtHauptprofil(props.account,drole)} onGoto={go}
+-          week={week} lnState={props.lnState} mitarbeiter={data.stammdaten.mitarbeiter}/>}{view==="tagesbericht"&&<MeinTagesbericht profil={null} nurLesen={false} vorratWelt={menueWelt} drole={drole} planMontag={week&&week.monday?isoDay(revDate(week.monday)):null} account={props.account}/>}{view==="tagesberichte_team"&&<TagesberichteTeam vorratWelt={menueWelt} drole={drole}/>}{view==="tagesbericht_stand"&&<TagesberichtStand konto={props.account}/>}
++          week={week} lnState={props.lnState} mitarbeiter={data.stammdaten.mitarbeiter}/>}{view==="tagesbericht"&&<MeinTagesbericht profil={null} nurLesen={false} vorratWelt={menueWelt} drole={drole} planMontag={week&&week.monday?isoDay(revDate(week.monday)):null} account={props.account}/>}{view==="tagesberichte_team"&&<TagesberichteTeam vorratWelt={menueWelt} drole={drole}/>}{view==="ablaeufe"&&<AblaeufeLesen/>}{view==="tagesbericht_stand"&&<TagesberichtStand konto={props.account}/>}
+         {/* P5 (§2.6) : Notation & Stellungnahme — note objective (bestätigt-Quote +
+             Pünktlichkeit) & manuelle, Verursacher senkt die Note. Nur Dispo/Leitung. */view==="mein_zwilling"&&<>{handFensterMelden({weeks:data.weeks,week,stammdaten:data.stammdaten,updateWeek:props.updateWeek,wocheFertig:props.wocheFertig,setMsgs:props.setMsgs,setWaState:props.setWaState,waState:props.waState,hinweise:props.hinweise,lnState:props.lnState,antraege:props.antraege,toast:props.toast,darf:planTuerDarf,ziel:oeffneZiel})}<MeinZwilling/></>}
+         {view==="zwilling_regler"?<ZwillingReglerAnsicht/>:view==="notation"&&<StellungnahmeBereich toast={props.toast} akteur={drole}
+diff --git a/src/lib/navOrdnungPremium1214.js b/src/lib/navOrdnungPremium1214.js
+index dca79f20915..d8723595ff4 100644
+--- a/src/lib/navOrdnungPremium1214.js
++++ b/src/lib/navOrdnungPremium1214.js
+@@ -81,7 +81,7 @@ export const SEKTIONEN = Object.freeze([
+ export const VUE_SEKTION = Object.freeze({
+   projektierung: "projektierung",
+   fzteam: "fuhrpark",   // « Fahrzeuge meines Teams » (Teamleiter) : avec le Fuhrpark
+-  tagesberichte_team: "zwilling", mein_zwilling: "zwilling", zwilling_regler: "zwilling",
++  tagesberichte_team: "zwilling", mein_zwilling: "zwilling", ablaeufe: "zwilling", zwilling_regler: "zwilling",
+   tagesbericht: "tagesbericht", tagesbericht_stand: "tagesbericht",
+ });
+ const VUE_RANG = Object.keys(VUE_SEKTION);
+diff --git a/src/modules/projektierung/sprung.js b/src/modules/projektierung/sprung.js
+index 272d5ea808a..0bfec7c48b6 100644
+--- a/src/modules/projektierung/sprung.js
++++ b/src/modules/projektierung/sprung.js
+@@ -154,7 +154,7 @@ export function sprungAusMeldung(n, sicher, erlaubt, { zeit = Date.now() } = {})
+  * sinon "" — exactement la valeur d'avant.
+  */
+ export function projektierungTitel(view) {
+-  return view === SPRUNG_ANSICHT && projektierungModulAn() ? MENUE_EINTRAG : "";
++  return view === SPRUNG_ANSICHT && projektierungModulAn() ? MENUE_EINTRAG : view === "ablaeufe" ? "Abläufe" : "";   // C2-ROLLEN16 : la coque demande ici le titre d'une vue hors du menu fixe
+ }
+ 
+ /** Banc : remet la mémoire à zéro. */
+diff --git a/src/modules/tagesbericht/schalter.js b/src/modules/tagesbericht/schalter.js
+index c1598135653..17fbd3eddd7 100644
+--- a/src/modules/tagesbericht/schalter.js
++++ b/src/modules/tagesbericht/schalter.js
+@@ -93,6 +93,9 @@ export function ressortZwillingAn() {
+  *  (tagesbericht_mein_zwilling_lesen, 20261205112300). Fiche : docs/schalter/zwilling-mein-zwilling-1205.md. */
+ export const MEIN_ZWILLING_ANSICHT = "mein_zwilling";
+ export const MEIN_ZWILLING_SCHALTER = "zwilling:mein_zwilling_1205";
++/** C2-ROLLEN16 (23.12.2026) : « Abläufe » pour les profils hors direction, en lecture. La direction garde son onglet (« Tagesberichte Team »). Clé du Zwilling neuf. */
++export const ABLAEUFE_ANSICHT = "ablaeufe", MENUE_EINTRAG_ABLAEUFE = "Abläufe";
++const ablaeufeLesenAn = () => { try { return schalterAn("zwilling:nach_planspiel_1223") === true; } catch { return false; } };
+ export const MENUE_EINTRAG_MEIN_ZWILLING = "Mein digitaler Zwilling";
+ /** Z1 ÉTAPE 7 (13.12) — l'entrée « Regler » (clé `zwilling:regler_1213`) : Geschäftsführung et Administrator seulement,
+  *  dans le groupe du module. AUS (absente, « aus », autre valeur, carte illisible) : le même menu, le même tableau. Le
+@@ -336,6 +339,7 @@ export function tagesberichtMenue(menu, drole, { istHauptprofil: haupt = false,
+   // lot 5 : le stand, sous la clé propre en plus (darfStand = darfTagesberichtStand(drole), jugé par l'appelant)
+   if (darfStand === true && tagesberichtErinnerungAn() && !menu.includes(STAND_ANSICHT)) neu.push(STAND_ANSICHT);
+   if (meinZwillingAn() && !menu.includes(MEIN_ZWILLING_ANSICHT)) neu.push(MEIN_ZWILLING_ANSICHT);   // Mein digitaler Zwilling : tout profil Büro (AUS : rien)
++  if (istLeitung !== true && ablaeufeLesenAn() && !menu.includes(ABLAEUFE_ANSICHT)) neu.push(ABLAEUFE_ANSICHT);   // C2-ROLLEN16 (AUS : rien)
+   if (reglerMenueAn(drole) && !menu.includes(REGLER_ANSICHT)) neu.push(REGLER_ANSICHT);   // Z1 étape 7 : chefin, master (AUS : rien)
+   return neu.length ? [...menu, ...neu] : menu;
+ }
+@@ -355,6 +359,7 @@ function tagesberichtNavRoh(nav, allow, icon) {
+   const eintraege = [];
+   if (allow.includes(TAGESBERICHT_ANSICHT) && !hatEintrag(nav, TAGESBERICHT_ANSICHT)) eintraege.push([TAGESBERICHT_ANSICHT, MENUE_EINTRAG, icon]);
+   if (allow.includes(MEIN_ZWILLING_ANSICHT) && meinZwillingAn() && !hatEintrag(nav, MEIN_ZWILLING_ANSICHT)) eintraege.push([MEIN_ZWILLING_ANSICHT, MENUE_EINTRAG_MEIN_ZWILLING, icon]);   // AUS : jamais
++  if (allow.includes(ABLAEUFE_ANSICHT) && ablaeufeLesenAn() && !hatEintrag(nav, ABLAEUFE_ANSICHT)) eintraege.push([ABLAEUFE_ANSICHT, MENUE_EINTRAG_ABLAEUFE, icon]);   // C2-ROLLEN16 (AUS : jamais)
+   if (allow.includes(REGLER_ANSICHT) && !hatEintrag(nav, REGLER_ANSICHT)) { let an = false; try { an = schalterAn(REGLER_SCHALTER) === true; } catch { an = false; } if (an) eintraege.push([REGLER_ANSICHT, MENUE_EINTRAG_REGLER, icon]); }   // Z1 étape 7 (AUS : jamais)
+   if (allow.includes(TEAM_ANSICHT) && !hatEintrag(nav, TEAM_ANSICHT)) eintraege.push([TEAM_ANSICHT, ressortZwillingAn() ? ZWILLING_TITEL : MENUE_EINTRAG_TEAM, icon]);   // hotfix 05.12 : AUS, la chaîne d'hier
+   // M8 design3 (demande de la gérante, clé tagesbericht:design SEULEMENT) : « Stand » est déjà un onglet de la rangée de
+@@ -368,7 +373,7 @@ function tagesberichtNavRoh(nav, allow, icon) {
+   // Hotfix 06.12 (propriétaire) — clé ui:zwilling_menue_oben_1206 : le groupe EN PREMIER, dans l'ordre Digitaler Zwilling
+   //  (vue Team), Mein digitaler Zwilling, Mein Tagesbericht, Stand ; mêmes entrées, mêmes conditions. AUS : la place d'hier.
+   if (zwillingMenueObenAn() === true) {   // lecteur gardé (try/catch dans zwillingMenueObenAn) : sans carte, faux
+-    const rang = [TEAM_ANSICHT, MEIN_ZWILLING_ANSICHT, REGLER_ANSICHT, TAGESBERICHT_ANSICHT, STAND_ANSICHT];
++    const rang = [TEAM_ANSICHT, MEIN_ZWILLING_ANSICHT, ABLAEUFE_ANSICHT, REGLER_ANSICHT, TAGESBERICHT_ANSICHT, STAND_ANSICHT];
+     return [[MENUE_GRUPPE, eintraege.slice().sort((a, b) => rang.indexOf(a[0]) - rang.indexOf(b[0]))], ...nav];
+   }
+   const gruppe = [MENUE_GRUPPE, eintraege];
+diff --git a/src/modules/zwillingNeu/ablaeufe/Ablaeufe.jsx b/src/modules/zwillingNeu/ablaeufe/Ablaeufe.jsx
+index 37e34d0dca9..ae1bc576fe8 100644
+--- a/src/modules/zwillingNeu/ablaeufe/Ablaeufe.jsx
++++ b/src/modules/zwillingNeu/ablaeufe/Ablaeufe.jsx
+@@ -131,7 +131,7 @@ function Katalog({ einer, setEiner }) {
+  * @param einzeln    un seul Ablauf : son détail, sans liste (autres écrans du Zwilling : AblaufEinzelnHost) ; `onSchliessen` : le retour
+  * @param quellen    bancs : les lectures déjà faites (aucune lecture)
+  */
+-export default function Ablaeufe({ heute: heuteVorgabe = null, profil = null, ich = {}, darf = false, weiteres = null, quellen = null, lesen = ZUERST, nachlesen = DANACH, hoeren = HOEREN, gesten = null, onVertretung = null, oeffneSchirm = schirmOeffnen, neuer = null, hand = null, handPorten = null, einzeln = null, onSchliessen = null }) {
++export default function Ablaeufe({ heute: heuteVorgabe = null, profil = null, ich = {}, darf = false, nurLesen = false, weiteres = null, quellen = null, lesen = ZUERST, nachlesen = DANACH, hoeren = HOEREN, gesten = null, onVertretung = null, oeffneSchirm = schirmOeffnen, neuer = null, hand = null, handPorten = null, einzeln = null, onSchliessen = null }) {
+   const [q, setQ] = useState(quellen), [ansicht, setAnsicht] = useState("laufend"), [filter, setFilter] = useState("alle"), [offen, setOffen] = useState(einzeln), [einer, setEiner] = useState(null);
+   const [mehr, setMehr] = useState(SEITE), [meldung, setMeldung] = useState(null), [laeuft, setLaeuft] = useState(false), sperre = useRef(false), wurzel = useRef(null);
+   const [uhr] = useState(() => berlinTag(new Date())), heute = heuteVorgabe || uhr;
+@@ -145,7 +145,7 @@ export default function Ablaeufe({ heute: heuteVorgabe = null, profil = null, ic
+     const weg = hoeren(() => { if (lebt) holen(); });
+     return () => { lebt = false; ruhe(); weg(); };
+   }, [quellen, holen, nachlesen, hoeren, heute]);
+-  const frisch = useMemo(() => (q ? ablaeufeSicht(q, { heute, profil, darf, hand }) : null), [q, heute, profil, darf, hand]);
++  const frisch = useMemo(() => (q ? ablaeufeSicht(q, { heute, profil, darf, hand, nurLesen }) : null), [q, heute, profil, darf, hand, nurLesen]);
+   // rien de lu encore, ou lecture tombée : le dernier résultat gardé, avec son heure ; lire et ouvrir, jamais écrire dessus
+   const alt = !!frueher && !(frisch && frisch.gelesen), s = alt ? frueher.sicht : frisch;
+   useEffect(() => { if (quellen || !frisch || !frisch.gelesen || (q && q.alt)) return undefined; const t = setTimeout(() => merken({ sicht: frisch, ich, profil, heute }), 300); return () => clearTimeout(t); }, [quellen, frisch, q, ich, profil, heute]);
+diff --git a/src/modules/zwillingNeu/ablaeufe/AblaeufeHost.jsx b/src/modules/zwillingNeu/ablaeufe/AblaeufeHost.jsx
+index a4b5aa210d9..196303b9677 100644
+--- a/src/modules/zwillingNeu/ablaeufe/AblaeufeHost.jsx
++++ b/src/modules/zwillingNeu/ablaeufe/AblaeufeHost.jsx
+@@ -6,7 +6,7 @@ import { verlaufAkteur } from "../../../lib/verlauf.js";
+ import { kontoAktuell } from "../../../lib/storage.js";
+ import { ablaufSichtAn, sitzungsIch } from "../../tagesbericht/ablaufSicht.js";
+ import { handRecht } from "./handRecht.js";
+-import Ablaeufe from "./Ablaeufe.jsx";
++import Ablaeufe from "./Ablaeufe.jsx"; import { schalterAn } from "../../../lib/schalterKarte.js";
+ const AblaufVerwaltung = faul(() => import("../../tagesbericht/components/AblaufVerwaltung.jsx"));
+ const sicher = (f) => { try { return f(); } catch { return null; } };
+ const useIch = () => useState(() => { const a = sicher(verlaufAkteur), kontoId = sicher(kontoAktuell) || ""; return sicher(() => (ablaufSichtAn() ? sitzungsIch(kontoId, a) : null)) || { kontoId, name: (a && a.name) || "", drole: (a && a.drole) || "" }; })[0];
+@@ -20,12 +20,21 @@ function NeuerAblauf({ heute }) {
+   useEffect(() => { let n = 0; const t = setInterval(() => { const f = el.current && el.current.querySelector('[data-anker="tagesbericht.ablauf.form"] input'); if (f || (n += 1) > 40) clearInterval(t); if (f) f.focus(); }, 50); return () => clearInterval(t); }, []);
+   return <div ref={el} className="abn-neu"><AblaufVerwaltung heute={heute} start={LEER} cockpit={false} netz={false} leitstand={false} qe={false} /></div>;
+ }
++/** C2-ROLLEN16 : un Ablauf neuf est un réglage profond ; avec les droits du Planspiel (planspiel:rechte_1223), seul l'Administrator en crée. Le serveur refuse aussi. */
++export const darfNeu = (drole) => sicher(() => schalterAn("planspiel:rechte_1223")) !== true || drole === "master";
+ export default function AblaeufeHost({ heute = null, weiteres = null, onVertretung = null }) {
+   const ich = useIch(), hand = useHand(ich);
+-  return <Ablaeufe heute={heute} hand={hand} profil={ich.drole || null} ich={ich} darf weiteres={weiteres} onVertretung={onVertretung} neuer={() => <NeuerAblauf heute={heute} />} />;
++  return <Ablaeufe heute={heute} hand={hand} profil={ich.drole || null} ich={ich} darf weiteres={weiteres} onVertretung={onVertretung} neuer={darfNeu(ich.drole) ? () => <NeuerAblauf heute={heute} /> : null} />;
+ }
+ /** @param id l'id du dossier (kette.id, « funktion_folge:… » ou une chaîne) ; aucun droit de plus : ni « Weitergeben » de la Leitung, ni « Abbrechen ». */
+ export function AblaufEinzelnHost({ id, heute = null, onSchliessen = null }) {
+   const ich = useIch(), hand = useHand(ich);
+   return <Ablaeufe key={id} hand={hand} einzeln={id} heute={heute} profil={ich.drole || null} ich={ich} onSchliessen={onSchliessen} />;
+ }
++/** C2-ROLLEN16 : l'écran « Abläufe » des profils hors direction. LECTURE : la même liste et le même détail, sans « Weitergeben », « Abbrechen », « + Neu » ni « Vorschläge ».
++ *  « Erledigt melden » reste sur l'étape qui est à cette personne, comme dans « Mein digitaler Zwilling ». Les lectures réservées à la direction ne partent pas. */
++const NICHTS = async () => ({});
++export function AblaeufeLesen({ heute = null }) {
++  const ich = useIch();
++  return <Ablaeufe heute={heute} profil={ich.drole || null} ich={ich} nachlesen={NICHTS} nurLesen />;
++}
+diff --git a/src/modules/zwillingNeu/ablaeufe/__tests__/ablaeufe-lesen-1223.test.jsx b/src/modules/zwillingNeu/ablaeufe/__tests__/ablaeufe-lesen-1223.test.jsx
+new file mode 100644
+index 00000000000..157227e46e2
+--- /dev/null
++++ b/src/modules/zwillingNeu/ablaeufe/__tests__/ablaeufe-lesen-1223.test.jsx
+@@ -0,0 +1,29 @@
++// C2-ROLLEN16 · « Abläufe » hors direction : l'entrée du menu, et rien à régler.
++import { describe, it, expect, vi, beforeEach } from "vitest";
++import { readFileSync } from "node:fs";
++const karte = vi.hoisted(() => ({ m: {} }));
++vi.mock("../../../../lib/schalterKarte.js", async (o) => ({ ...(await o()), schalterAn: (k) => karte.m[k] === "an" }));
++vi.mock("../../../../data/backendFlag.js", async (o) => ({ ...(await o()), schalterAn: (k) => karte.m[k] === "an" }));
++import { tagesberichtMenue, tagesberichtNav, ABLAEUFE_ANSICHT } from "../../../tagesbericht/schalter.js";
++import { darfNeu } from "../AblaeufeHost.jsx";
++beforeEach(() => { karte.m = { "tagesbericht:modul": "an" }; });
++const NAV = [["PLAN", [["plan", "Wochenplan", null]]], ["ICH", [["konto", "Mein Konto", null]]]];
++describe("menu", () => {
++  it("clé éteinte : les tableaux d'hier", () => { const m = ["plan", "konto"]; expect(tagesberichtMenue(m, "fuhrpark")).toBe(m); expect(tagesberichtNav(NAV, m, null)).toBe(NAV); });
++  it("clé allumée : une entrée hors direction, pas chez la direction, jamais deux fois", () => {
++    karte.m["zwilling:nach_planspiel_1223"] = "an";
++    for (const p of ["fuhrpark", "qm", "einsatzleiter", "lohn"]) expect(tagesberichtMenue(["plan"], p)).toContain(ABLAEUFE_ANSICHT);
++    expect(tagesberichtMenue(["plan"], "chefin", { istLeitung: true })).not.toContain(ABLAEUFE_ANSICHT);
++    const m = tagesberichtMenue(["plan", "konto"], "fuhrpark"), nav = tagesberichtNav(NAV, m, null); expect(tagesberichtMenue(m, "fuhrpark")).toBe(m);
++    expect(nav.flatMap((g) => g[1]).filter((i) => i[0] === ABLAEUFE_ANSICHT).map((i) => i[1])).toEqual(["Abläufe"]);
++  });
++});
++describe("régler", () => {
++  it("« + Neu » : la direction comme hier ; avec les droits du Planspiel, l'Administrator seul", () => {
++    expect(["master", "chefin"].map(darfNeu)).toEqual([true, true]); karte.m["planspiel:rechte_1223"] = "an"; expect(["master", "chefin"].map(darfNeu)).toEqual([true, false]);
++  });
++  it("l'écran de lecture ne reçoit ni `darf`, ni « Vorschläge », ni « Neu », ni la main sur les chaînes", () => {
++    const t = readFileSync(new URL("../AblaeufeHost.jsx", import.meta.url), "utf8"), f = t.slice(t.indexOf("export function AblaeufeLesen"));
++    expect(f).not.toMatch(/\bdarf\b|weiteres|neuer|hand=/);
++  });
++});
+diff --git a/src/modules/zwillingNeu/ablaeufe/sicht.js b/src/modules/zwillingNeu/ablaeufe/sicht.js
+index 0669aa09889..36bb27c23c1 100644
+--- a/src/modules/zwillingNeu/ablaeufe/sicht.js
++++ b/src/modules/zwillingNeu/ablaeufe/sicht.js
+@@ -48,16 +48,19 @@ function eintrag(p, kontext, heute, drole, hand) {
+   return { ...e, geste: e.beiMir || e.zustand !== "gruen" ? gesteFuer(e, drole, !!hand) : null };
+ }
+ 
++/** C2-ROLLEN16, lecture : un bouton seulement sur ce qui est à moi, et seulement vers un écran que j'ai. Rien ne se donne ni ne se règle d'ici. */
++function lesend(e, drole) { const g = e.beiMir && !e.wartet && !e.kette && e.stand !== "blockiert" ? gesteFuer(e, drole) : null; return g && g.art === "schirm" ? g : null; }
++
+ /** @param hand (kettenCode, schritt, stand) → ce profil peut-il donner son oui à ce pas ? (handRecht.js) ; null : pas de oui d'ici.
+  *  → { gelesen, zahl, eintraege, haengt, laeuft, beiMir, nichtGelesen } ; `gelesen` faux : aucun nombre (null), jamais 0. */
+-export function ablaeufeSicht(quellen, { heute, profil = null, darf = false, hand = null } = {}) {
++export function ablaeufeSicht(quellen, { heute, profil = null, darf = false, hand = null, nurLesen = false } = {}) {
+   const A = ablaeufeLesen(quellen || {}, null, { heute, profil, freitext: darf });
+   const kontext = new Map(L(quellen && quellen.dossiers && quellen.dossiers.ketten).map((e) => [String(e.kette.id), anlassText(e.kette)]));
+   for (const k of L(quellen && quellen.kettenDossiers)) kontext.set(String(k.id), String((k.kontext && k.kontext.baustelle) || ""));
+   // seulement ce que CETTE lecture devait rendre ; la Besetzung, lue après, manque sans rien fausser et se dit au détail
+   const nichtGelesen = A.nichtGelesen.filter((n) => ["Laufende Abläufe", "Ketten"].includes(n.quelle)).map((n) => n.text);
+   if (!A.punkte) return { gelesen: false, zahl: null, eintraege: [], haengt: null, laeuft: null, beiMir: null, nichtGelesen, fertig: null };
+-  const eintraege = ordnen(A.punkte.map((p) => eintrag(p, kontext.get(p.id) || "", heute, darf ? profil : null, hand))), n = (f) => eintraege.filter(f).length;
++  const eintraege = ordnen(A.punkte.map((p) => eintrag(p, kontext.get(p.id) || "", heute, darf ? profil : null, hand)).map((e) => (nurLesen ? { ...e, geste: lesend(e, profil) } : e))), n = (f) => eintraege.filter(f).length;
+   return { gelesen: true, zahl: eintraege.length, eintraege, haengt: n((e) => e.zustand !== "gruen"), laeuft: n((e) => e.zustand === "gruen"), beiMir: n((e) => e.beiMir), nichtGelesen, fertig: fertigHeute(quellen, heute) };
+ }
+ 

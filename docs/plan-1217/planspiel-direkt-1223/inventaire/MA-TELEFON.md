@@ -25,8 +25,8 @@ Le téléphone du Mitarbeiter, 360 × 780. Avant = base 3ad4ba9ac80, après = `c
 | 19 | Profil sans réseau : « Nicht gespeichert: TypeError: Failed to fetch » sans avoir rien saisi | « PSA-Ausgabe: ohne Netz nicht geladen. », relu au retour | 1 vert | FAIT |
 | 20 | Protocole de véhicule : la croix pour fermer était blanche sur crème | Couleur du titre | lu à l'écran, pas revu après | FAIT |
 | 21 | Un message écrit sans réseau a dit une fois « Ein anderes Gerät war schneller — nicht gespeichert » | Une coupure pendant l'envoi n'est plus prise pour un conflit | vu une seule fois ; rejoué avec une réponse perdue et avec un autre poste qui écrit pendant la coupure : jamais revenu, ancien et nouveau code | PAS PROUVÉ |
-| 22 | « Quelle fehlt … » reste environ 15 s après le retour du réseau | Chez COORD2 | vu sur les deux versions | MANQUE |
-| 23 | Une notification peut cacher le champ du chat ou des boutons pendant quelques secondes | | vu | MANQUE |
+| 22 | « Quelle fehlt … » s'affichait au retour du réseau, jusqu'à 22 s, alors que tout allait être relu | Pendant 20 s après le retour, une lecture tombée faute de réseau est relue toutes les 3 s sans bandeau ; une vraie panne du serveur se dit tout de suite | réseau annoncé 8 s avant de passer : jusqu'à 22 s → rien, 3 fois sur 3 | FAIT |
+| 23 | Une notification peut cacher le champ du chat pendant quelques secondes | Feuille de style commune : proposé à CSS-TELEFON (la mettre en haut quand un chat est ouvert, comme déjà pour les fenêtres) | vu | MANQUE |
 | 24 | Feuille Urlaub : étiquettes décalées, jour répété ; Verfügbarkeit en 4 + 3 colonnes | Pour CSS-TELEFON | vu | MANQUE |
 | 25 | Le bandeau compte « 2 Änderungen » pour une seule demande | Règle voulue d'avant (n°429 : il compte les dossiers), pas touchée | vu | LAISSÉ |
 
@@ -41,8 +41,8 @@ Le téléphone du Mitarbeiter, 360 × 780. Avant = base 3ad4ba9ac80, après = `c
 | 34 | Date écrite deux fois l'une sur l'autre : Schaden, Arbeitsunfall, Tag nachmelden | La classe de la maison | image (Schaden) ; les deux autres vus après | FAIT |
 | 35 | LN déposé depuis le Plan sans réseau : la cloche du LN-Management ne part pas (la ligne arrive) | Décision écrite d'un lot précédent (« attend sa vraie écriture »), pas touchée | lu dans le code | LAISSÉ |
 | 36 | Case PSA cochée : carré vert sans ✓ | Pour CSS-TELEFON | vu | MANQUE |
-| 37 | « Zeiterfassung — mein Team » montre au Sakra des phrases de bureau (« Der Nachweis wird im Lohn-Monat übergeben … ») | | vu | MANQUE |
-| 38 | Cloche : « wichtig deklariert » sous « Als nächstes », peu clair pour un Mitarbeiter | Texte partagé avec le bureau (`lib/aktionen.js`) et fixé par un test ; proposition : « als wichtig markiert » | vu | MANQUE |
+| 37 | « Zeiterfassung — mein Team » montrait au Sakra des phrases de bureau (« Der Nachweis wird im Lohn-Monat übergeben … ») | Ces phrases expliquent des boutons déjà cachés au Sakra ; elles sont cachées avec eux, même clé `ze:sakra_rolle_knoepfe_aus` | test navigateur : 7 verts | FAIT |
+| 38 | Cloche : « wichtig deklariert », peu clair pour un Mitarbeiter | « als wichtig gemeldet » | déjà dans la réunion | FAIT chez MA-3 |
 | 39 | **R11 : en retard et sans réseau, l'arrivée elle-même était refusée, avec la note et la cloche** (« nennt keinen eigenen Check-in ») | Aucun droit changé. L'arrivée part d'abord et complète ce que le serveur a ; la proposition de note suit | téléphone neuf, sans réseau : 3 refus → 0 ; arrivée et proposition une seule fois ; avec réseau : pareil avant et après ; image | FAIT |
 | 40 | Après une coupure courte, un écran relu sans réseau gardait l'ancien état comme frais. **Venait de ma correction n° 3** | Ce que le téléphone a répondu pendant la coupure est relu au retour, une fois | 2 rouges → 6 verts | FAIT |
 | 41 | **Bureau : Wochenplan ouvert, coupure, un autre poste change la semaine. L'ancien plan restait affiché, sans un mot** | Au retour, l'app demande ce qui a changé et relit seulement cela | coupure de 8 s : 98 s → 6 s ; de 2 min : 103 s → 4,6 s | FAIT, clé `netz:wieder_lesen_1223` éteinte, Empfehlung: an |
@@ -52,6 +52,20 @@ Le téléphone du Mitarbeiter, 360 × 780. Avant = base 3ad4ba9ac80, après = `c
 | 45 | Deux personnes, un Antrag : l'une l'accorde, l'autre le refuse avec un écran ancien. Une seule décision tient, c'est juste ; mais la liste restait ancienne et demandait de « neu laden », sans bouton | La liste se relit seule | 3 verts | FAIT |
 | 46 | Deux personnes, un Leistungsnachweis : pareil. Une cinquantaine de messages de l'app finissent ainsi | L'app se relit seule après un tel refus et le dit | écran : ancien état sans fin → 3,7 s ; 4 verts ; images | FAIT, clé `fix:ueberholt_neu_lesen_1223` éteinte, Empfehlung: an |
 | 47 | LN dont le fichier ne s'ouvre pas (« Datei nicht gefunden ») : il compte quand même comme vu, et « Akzeptieren » s'ouvre | Pour la fenêtre des LN | vu au banc | MANQUE |
+| 48 | **Übergabe de matériel sans réseau : « Alles annehmen » ou « Ablehnen » était refusé** | La réponse attend sous l'objet, avec « Antwort ändern », et part seule avec l'heure du geste | app fermée puis rouverte ailleurs : arrivée en 6 s ; image | FAIT |
+| 49 | **PSA : la signature faite sans réseau était refusée** | « ⏳ Unterschrift wartet auf Netz » | pareil | FAIT |
+| 50 | Matériel rendu sans réseau : « Bitte erneut zurückgeben », au risque de rendre deux fois | L'attente est dite et la quantité déjà comptée | écran | FAIT |
+| 51 | « Verlust melden » sans réseau ne disait pas que la déclaration attend | Il le dit | test | FAIT |
+| 52 | **Réseau annoncé mais mort (tunnel) : la photo jointe était perdue**, surtout celle du Leistungsnachweis depuis le Plan (« Keine Verbindung zum Server ») | Toute pièce jointe attend sur le téléphone et repart toutes les 30 s | 0 → 1 LN et 1 fichier au serveur ; image | FAIT |
+| 53 | Plan : « LN: hochgeladen ✓ » alors que le LN était encore sur le téléphone | « LN: ⏳ wartet auf Netz » | image | FAIT |
+| 54 | **Réaction 👍 sans réseau : perdue** | Elle porte ⏳ et part seule, app fermée comprise | 6 s après la réouverture ; rejoué par MA-RECETTE ; image | FAIT |
+| 55 | **Photo de profil sans réseau : perdue** | Elle attend et part seule | écran | FAIT |
+| 56 | « Nicht stören » changé sans réseau : perdu | Il attend et part seul | tests seulement : le banc ne montre pas ce bouton | FAIT |
+| 57 | « ⏳ wartet auf Netz » restait jusqu'à 42 s après l'envoi (vu par MA-RECETTE) | Il part avec la file | « Kann nicht » : 0,2 s | FAIT |
+| 58 | Suite de la ligne 46 : le message demandait encore de « neu laden », sans bouton pour le faire | « Die Ansicht wird aktualisiert. Bitte danach erneut wählen. » | test | FAIT, même clé que la ligne 46 |
+| 59 | Tausch : on ne voyait pas quoi ni avec qui | Fait par MA-3 (`antragWorum`), le mien retiré | | FAIT chez MA-3 |
+| 60 | Photo de profil en attente, puis « Speichern » : « Nichts geändert — es ist schon so gespeichert » (vu par MA-RECETTE) | « Noch nicht gesendet … » | écran | FAIT |
+| 61 | Réseau annoncé mais mort, puis revenu : la cloche au bureau, « vor Ort » et la photo de profil attendent la réouverture de l'app (vu par MA-RECETTE) | En cours | vu | MANQUE |
 
 **Vérifié, pas de défaut** : deux personnes, un Fahrzeug, trois cas (champs différents : les deux gardés ; même champ : « Gleichzeitig geändert », rien d'écrit avant le choix ; même voiture donnée à deux personnes : la première la garde, la seconde lit qui l'a, et son écran se relit en 3 à 4 s avec la clé de la ligne 46) ; deux personnes sur le même jour du Wochenplan (champs différents réunis, même champ montré avec le choix) ; photo de Krankmeldung, Schicht-Tausch, Tag nachmelden, Arbeitsunfall (rechargement compris), PSA, « Wochenplan bestätigen », « Kann nicht », cloche (ouvrir un message, il reste lu), tous sans réseau ; coupures de 8 s (message arrivé 0,26 s après le retour) et de 5 minutes ; pas de message en double ; Vorschuss, Gespräch, Sonstiger Antrag et Panne sans réseau, arrivés au serveur ; mode sombre sur les huit écrans.
 

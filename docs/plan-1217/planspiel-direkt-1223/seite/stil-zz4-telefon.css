@@ -44,7 +44,7 @@ html,body{overscroll-behavior:none}
 /* Gleich neben „Live“, gleich groß: „vollständig“ oder „teilweise“. Das ganze Wort („vollständig gelesen“) liest die Stimme, und das Fenster nennt jede Quelle. */
 #rahmen #zband.direkt .zb2z .dz1 .dles{grid-column:3;grid-row:1;min-width:0;margin-left:-3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12.5px;line-height:16px;font-weight:500;letter-spacing:0;color:var(--txt2)}#rahmen #zband.direkt .zb2z .k-teil .dz1 .dles{color:var(--gelb)}
 #rahmen #zband .zb2z .dz1 .dles:before{margin-right:4px}#rahmen #zband .zb2z .dlk{display:inline}
-#rahmen #zband .zb2z .dlv{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#rahmen #zband .zb2z .dlv{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);font-size:1px}
 #rahmen #zband .zb1.zb2z{padding-right:0}
 #rahmen #zband.direkt .zb1 .zchip>span:not(.dz1),#rahmen.voll #zband.direkt:not(.aus):not(.da) .zb1 .zchip>span:not(.dz1){display:block;grid-column:2/-1;grid-row:2;font-size:12px;line-height:15px;letter-spacing:0;color:var(--txt3);white-space:nowrap}#rahmen #zband .zb1 .zchip>span:before,#rahmen #zband .zb1 .zchip>.dz2>span:before{content:none!important}
 #rahmen #zband.direkt .zb2z .dz2 .dfe{display:none}

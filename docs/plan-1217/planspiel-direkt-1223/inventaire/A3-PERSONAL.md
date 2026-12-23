@@ -127,3 +127,21 @@ Les lignes d'avant sont celles qui portaient le même fait, sur le même écran.
 | 7, 13, 15 | faits par C2-SPERRE (lots 3 et 5), pas encore dans la tête réunie | à relire à l'écran après la réunion |
 
 Preuve : `a3-sperre-farbe-1223.test.js`, et au banc (images `inventaire/a3/sperre-nach-1440`, `-390`) : même jour, SiPo échu avec Sperre = rouge ; Erste Hilfe échue sans Sperre = orange.
+
+## INFO-STANDARD, suite : Schulungen et PSA & Kleidung (`c4/app-a3-personal-1223` @ 010c3ac1e7b, même clé, AUS)
+
+Trouvé : **aucun écran ne permet de saisir la fin de validité d'une Unterweisung** (depuis le n°72 une Schulung est une période). La ligne « Unterweisung gilt nicht mehr » ne peut donc venir que d'anciennes données. À décider par le Chef ; rien n'est inventé.
+
+| Fait (données inventées) | Réponses avant | Après |
+|---|---|---|
+| Une personne en Schulung est quand même dans le plan | 0, l'écran ne le disait pas | 7 |
+| Une Unterweisung finie avant des Schichten, 15 personnes | 2, une ligne par personne dans le panneau du Zwilling | 7, une seule ligne |
+| Personnes du plan sans aucun enregistrement | 2, une ligne par personne dans le panneau du Zwilling | 7, une seule ligne |
+| Article PSA sous le minimum, rien de commandé | 2 (quoi, combien) | 7 |
+| Article PSA sous le minimum, commande en cours | 2 | 7 |
+
+Les réponses « avant » sont comptées à la lecture. Nombre = liste sur les 5 listes ouvertes. Un clic : bon Wochenplan, bouton « Schulung », bloc « Bestellungen ». QM voit les lignes, sans bouton d'écriture. Rien ne dépasse à 390 et 1440, boutons à 44.
+
+**Vitesse, médiane de 5, deux passages (ms, AUS puis AN) :** Schulungen 349/357 puis 350/368 ; PSA 451/462 puis 446/493. Donc 8 à 18 ms de plus pour Schulungen, 11 à 47 pour PSA : la règle « pas plus lent » n'est pas tout à fait tenue. PSA ne juge déjà plus que ses Quittungen.
+
+Tests voisins : 3 024 verts, 0 rouge. Pas joué : la grande série sur ce sha. Bestätigungen : chez A1. Kosten : chez A6.
