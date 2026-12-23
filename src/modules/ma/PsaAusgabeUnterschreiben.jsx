@@ -10,7 +10,7 @@
 // ============================================================
 import { useEffect, useState } from "react";
 import { tt } from "../../i18n.js";
-import { psaAusgabeAn, meineErledigtenAusgaben, meineOffenenAusgaben, ausgabenLesen, ausgabeUnterschreiben, ausgabeFehlerText } from "../verwaltung/psaAusgabe.js";
+import { psaAusgabeAn, meineErledigtenAusgaben, meineOffenenAusgaben, ausgabenLesen, ausgabeUnterschreiben, ausgabeFehlerText, ausgabeLeseText } from "../verwaltung/psaAusgabe.js";
 
 export default function PsaAusgabeUnterschreiben({ person, an = null, start = null, lesen = ausgabenLesen, unterschreiben = ausgabeUnterschreiben, toast = null, mitErledigten = false, leer = null }) {
   const offen = an === null ? psaAusgabeAn() : an === true;
@@ -20,8 +20,9 @@ export default function PsaAusgabeUnterschreiben({ person, an = null, start = nu
   useEffect(() => {
     if (!offen || start) return undefined;
     let weg = false;
-    lesen().then((z) => { if (!weg) setZeilen(z); }, (e) => { if (!weg) setFehler(ausgabeFehlerText(e)); });
-    return () => { weg = true; };
+    const holen = () => lesen().then((z) => { if (!weg) { setZeilen(z); setFehler(""); } }, (e) => { if (!weg) setFehler(ausgabeLeseText(e)); });
+    holen(); window.addEventListener("online", holen);   // le réseau revient : la liste se lit seule
+    return () => { weg = true; window.removeEventListener("online", holen); };
   }, [offen, start, lesen]);
   const erledigt = offen && mitErledigten ? meineErledigtenAusgaben(zeilen, person && person.maId) : [];
   if (!offen) return leer;   // MA-2 (23.12.2026) : « noch keine Unterschrift » seulement si aucune PSA n'est signée non plus

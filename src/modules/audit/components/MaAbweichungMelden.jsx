@@ -29,7 +29,7 @@
 //
 //  AUCUN NOMBRE DANS UNE PHRASE : les comptes vivent dans leur pastille.
 // ============================================================
-import { useCallback, useMemo, useState } from "react";
+import { wortOderWartet } from "../../../lib/ehrlicheRueckmeldung.js"; import { useCallback, useMemo, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { schalterAn } from "../../../data/backendFlag.js";
@@ -143,9 +143,9 @@ export default function MaAbweichungMelden({
       await qc.invalidateQueries({ queryKey: NK_QK });
       // R3.3 (Inhaber, Etappe 2 point 5) : le meme fait etait deja signale —
       // la Meldung le complete, elle n est pas perdue.
-      if (toast) toast(r && r.art === "ergaenzt"
-        ? tt("Diese Abweichung war schon gemeldet. Deine Angaben wurden ergänzt.")
-        : tt("Abweichung gemeldet. Die Qualitätsstelle sieht sie."));
+      if (toast) toast(tt(wortOderWartet(r && r.art === "ergaenzt"
+        ? "Diese Abweichung war schon gemeldet. Deine Angaben wurden ergänzt."
+        : "Abweichung gemeldet. Die Qualitätsstelle sieht sie.", "state:nichtkonformitaeten")));
       schliessen();
     } catch (e) {
       // S093-3 (BUGS-947) : il y avait un `try/finally` SANS `catch`. Si

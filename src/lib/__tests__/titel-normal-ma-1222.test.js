@@ -77,6 +77,10 @@ describe("③ les hôtes contre h90", () => {
   //  · css:v2_ma_karten_1222 (e6142b04ce9) dans MaKopfTor.jsx ; fix:datum_jjjj_1222 (65889f6fc74) dans DatencenterView.jsx ;
   //  · css:v2_reiter_ohne_emoji_1222 (95832b2c3b4) dans App.jsx, par sa propre liste fermée (ohneReiterEmoji lève sur un inconnu).
   const FREMD = {
+    // MA-TELEFON (23.12.2026) : sans réseau, « gespeichert » et « gesendet » deviennent « Noch nicht gesendet » (wortOderWartet)
+    "src/modules/ma-profil/ProfilMaquette.jsx": [['import { wortOderWartet } from "../../lib/ehrlicheRueckmeldung.js"; ', "", 1],
+      ['toast(tt(wortOderWartet("Profilfoto gespeichert", "foto:" + me.id)));', 'toast(tt("Profilfoto gespeichert"));', 2],
+      ['toast(tt(wortOderWartet("✓ Fahrzeug-Anfrage gesendet — der Fuhrpark meldet sich", FUHRPARK_KEY)));', 'toast("✓ " + tt("Fahrzeug-Anfrage gesendet — der Fuhrpark meldet sich"));', 1]],
     "src/modules/ma-design/MaKopfTor.jsx": [[' import { maKartenStil } from "../../lib/maKarten1222.jsx";   // css:v2_ma_karten_1222 (AUS : null)', "", 1], ["{maKartenStil()}", "", 1]],
     "src/modules/datencenter/components/DatencenterView.jsx": [["heuteIso, jahrStelle }", "heuteIso }", 1], ["year: jahrStelle()", 'year: "2-digit"', 2]],
     // c4/ma-nachweise-1223 : un Nachweis est une photo ou un PDF (contrôle au choix du fichier et à « Datei nachreichen »).

@@ -33,6 +33,7 @@ export const ECHTZEIT_KARTE = {
   "foto:foto-demo-1": [["anschlaege"],["dateien"],["datencenter"]],
   "ln:abgelehnt_schliesst_1121": [["eventlog"],["ln"]],
   "ln:abrechenbar_glocke_1130": [["alle-profil"],["kraftstoff"],["team-gruppen-meine"]],
+  "ln:anforderung_nachholen": [["ln"]],
   "ln:anforderung_schliessen": [["ln"]],
   "ln:anfrage_ma_erfuellt_1121": [["ln"]],
   "ln:anmahnen_bestaetigen_1122": [["alle-profil"],["kraftstoff"],["team-gruppen-meine"]],
