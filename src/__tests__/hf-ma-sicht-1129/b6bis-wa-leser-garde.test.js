@@ -53,6 +53,8 @@ export const LESER = {
   "src/lib/echtzeitKarte.js": [1, "nennt", "carte temps réel (fichier fabriqué)"],
   "src/lib/fehlerZaehler.js": [1, "nennt", "KV_PRAEFIXE : liste des noms de clé du compteur d'erreurs client (train50) ; ne lit pas la valeur"],
   "src/lib/format.js": [1, "filtre", "schluesselKarteNormalisieren l.138 : écarte ^[^_#]+# (M9 B6bis-2) ; hier une maId à « _ » était coupée et minusculée"],
+  "src/modules/ketten/ersatzPlanSenden1223.js": [3, "objet", "Z5 23.12 (ketten:ersatz_plan_senden_1223) : state:wa ENTIÈRE → zelleBestaetigbar avec pi (planSenden.js, clé « # » lue par waMaIdGesendet) ; l'envoi lui-même est planAnAlleSenden"],
+  "src/modules/ketten/components/ErsatzKetteHost.jsx": [1, "objet", "Z5 23.12 : passe state:wa ENTIÈRE à ersatzSendeLage ; aucune clé lue"],
   "src/lib/ketten/repository.js": [2, "objet", "l.1305-1306 ersatzSiehtSchicht (L1 30.11, sous ketten:bestaetigung_nach_senden_1130) : state:wa ENTIÈRE → zelleBestaetigbar (planSenden.js) avec pi : la clé « # » lue par waMaIdGesendet (typeof object, Array.isArray(s), sid du jour) ; sinon la clé par nom (wKey) — M9, fusion b6bis-l1-garde"],
   "src/lib/kollisionsText.js": [1, "nennt", "libellé"],
   "src/lib/kvEigen.js": [1, "nennt", "liste des clés à part MA"],
