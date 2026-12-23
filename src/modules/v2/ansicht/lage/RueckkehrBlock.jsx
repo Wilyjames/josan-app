@@ -14,15 +14,24 @@ export function rueckkehrDazu(l) {
   return { rueckkehr: l && l.rueckkehr ? l.rueckkehr : null };
 }
 
+/** Rien de lu : ce qui manque et où c'est, sans cause inventée ; dit une fois (aussi quand les trois sources manquent). */
+const UNGELESEN = "Dazu liegt hier gerade kein Stand vor. Den aktuellen Stand zeigen Fuhrpark und Material.";
+const FEHLT = { fahrzeuge: "Hier liegt gerade kein Stand der Fahrzeuge vor. Er steht im Fuhrpark.", material: "Hier liegt gerade kein Stand des Materials vor. Er steht im Material.", kapazitaet: "Dafür fehlt gerade der Stand des Materials." };
+const TOR = { fahrzeuge: ["/fuhrpark", "Fuhrpark öffnen"], material: ["/material", "Material öffnen"] };
 const TEILE = [["fahrzeuge", "Fahrzeuge", "Kein Fahrzeug in der Werkstatt."], ["material", "Material zurück", "Kein Material draußen mit Rückgabe."], ["kapazitaet", "Material je Zeitraum", "Kein Material in dieser Woche geplant."]];
 
+const oeffnen = (z) => { try { window.history.pushState({ josanOrt: z }, "", z); window.dispatchEvent(new PopStateEvent("popstate", { state: { josanOrt: z } })); } catch { /* sans fenêtre : rien */ } };   // le chemin de l'app (legacy/App.jsx, popstate)
+const Tor = ({ k }) => (TOR[k] ? <button type="button" className="v2e-knopf" data-geste="v2l-rk-oeffnen" onClick={() => oeffnen(TOR[k][0])}>{tt(TOR[k][1])}</button> : null);
 /** Le bloc (AUS : null ; copie ou simulation : null ; rien de lu : « nicht gelesen »). */
 export function rueckkehrBlock(q) {
   if (!rueckkehrEcranAn() || !q || q.kopie !== false) return null;
   const r = q.rueckkehr;
+  if (!TEILE.some(([k]) => r && r[k] && r[k].gelesen)) return <><h3>{tt("Rückkehr und Kapazität")}</h3><p className="v2l-leer" data-v2l-rueckkehr-leer="">{tt(UNGELESEN)}</p></>;
   return <><h3>{tt("Rückkehr und Kapazität")}</h3><div data-v2l-rueckkehr="">{TEILE.map(([k, name, leer]) => {
     const t = r && r[k];
-    return <div key={k} data-v2l-rk={k}><p className="v2e-leise">{tt(name)}</p>{!t || !t.gelesen ? <p className="v2l-leer">{tt("nicht gelesen")}</p>
-      : t.zeilen.length ? <ul>{t.zeilen.map((z, i) => <li key={i}>{tt(z.text)}</li>)}</ul> : <p className="v2l-leer">{tt(leer)}</p>}</div>;
+    return <div key={k} data-v2l-rk={k}><p className="v2e-leise">{tt(name)}</p>{!t || !t.gelesen ? <><p className="v2l-leer">{tt(FEHLT[k])}</p><Tor k={k} /></>
+      : t.zeilen.length ? <ul>{t.zeilen.map((z, i) => <li key={i}>{tt(z.text)}</li>)}</ul> : t.offen ? null : <p className="v2l-leer">{tt(leer)}</p>}{t && t.gelesen && t.offen ? <div data-v2l-rk-offen={t.offen.zeilen.length}><p>{tt(t.offen.satz)}</p>
+        <details><summary>{tt(t.offen.zeilen.length === 1 ? "Eintrag zeigen" : `Alle ${t.offen.zeilen.length} zeigen`)}</summary><ul>{t.offen.zeilen.map((z, i) => <li key={i}>{tt(z)}</li>)}</ul></details>
+        <Tor k={k} /></div> : null}</div>;
   })}</div></>;
 }
