@@ -272,12 +272,12 @@
    ]
   },
   "src/modules/einsatzsteuerung/wochePruefen.js": {
-   "lignes": 188,
+   "lignes": 202,
    "tranches": [
     [
      1,
-     188,
-     "SMART CH9 (clé smart.zwilling_woche via zwillingWocheSchalter) : simulationsKontext, WOCHE_PRUEFEN_TEXT (bouton « Diese Woche prüfen »), offenePosten (postes ouverts par Kasten/jour, total par fonction pour que la personne posée ne couvre pas le poste ouvert), zwilling (appel de machbarkeit), wochePruefen (lignes code/benoetigt/offen/fehlt/status/mobilisierbar/zuBestaetigen/vorbehalt, couplage commun wocheGemeinsam sous hotfix:machbarkeit_paar_1215), ersatzSimulieren (conflits nommés du remplaçant avant le oui, person_unbekannt). Pur, schreibt:false, aucun droit. Incohérence : l.139 le champ zuBestaetigen est rempli avec n.unsicher.length (candidats incertains non posés) alors que machbarkeit fournit n.zuBestaetigen (posés à confirmer) — le libellé « zu bestätigen » de WocheKonflikt1215 peut compter autre chose que ce qu'il dit."
+     202,
+     "SMART CH9 (clé smart.zwilling_woche via zwillingWocheSchalter) : simulationsKontext, WOCHE_PRUEFEN_TEXT (bouton « Diese Woche prüfen »), offenePosten (postes ouverts par Kasten/jour, total par fonction pour que la personne posée ne couvre pas le poste ouvert), zwilling (appel de machbarkeit), wochePruefen (lignes code/benoetigt/offen/fehlt/status/mobilisierbar/zuBestaetigen/vorbehalt, couplage commun wocheGemeinsam sous hotfix:machbarkeit_paar_1215), ersatzSimulieren (conflits nommés du remplaçant avant le oui, person_unbekannt). Pur, schreibt:false, aucun droit. Incohérence : l.139 le champ zuBestaetigen est rempli avec n.unsicher.length (candidats incertains non posés) alors que machbarkeit fournit n.zuBestaetigen (posés à confirmer) — le libellé « zu bestätigen » de WocheKonflikt1215 peut compter autre chose que ce qu'il dit. · Nachgelesen 23.12 (Diff seit 4709fdffb8d): fix:homonyme_1222 : simulationsKontext porte ersatzMaId ; ersatzNachId juge la personne par son id, et dit « Zuordnung unklar » quand un nom ne suffit pas ; ersatzSimulieren l'emprunte seulement clé AN (homonymeAn). Rien n'est écrit (schreibt: false)."
     ]
    ]
   },

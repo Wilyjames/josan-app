@@ -96,12 +96,12 @@
     [
      1,
      136,
-     "Reine LN-Statistik: FENSTER 6, MINDEST_FAELLE 3 (fest im Code, kein Regler), VERGLEICH kunde/modell angewandt, leistungsart nicht erfasst; Grenzen-Texte; motivLabel aus ABLEHNUNG_GRUENDE. faelleAusKlassisch bildet Faelle aus lnWarteschlange-Dossiers und Verlauf ln_abgelehnt (Motiv aus grundId), Muster aus heutigen Kundenstammdaten. Schreibt nichts."
+     "Reine LN-Statistik: FENSTER 6, MINDEST_FAELLE 3 (fest im Code, kein Regler), VERGLEICH kunde/modell angewandt, leistungsart nicht erfasst; Grenzen-Texte; motivLabel aus ABLEHNUNG_GRUENDE. faelleAusKlassisch bildet Faelle aus lnWarteschlange-Dossiers und Verlauf ln_abgelehnt (Motiv aus grundId), Muster aus heutigen Kundenstammdaten. Schreibt nichts. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ],
     [
      137,
      225,
-     "faelleAusDokumenten gruppiert LN-Dokumente nach Wurzel, Rueckgaben aus Entscheidungen korrektur_angefordert ausser papier, Verlauf-Zeile je Rueckgabe nur einmal vergeben (Fix S061-7); Kunde aus Dokument oder Plan. faelleVereinen fuehrt klassische Rueckgaben in denselben Kasten des digitalen Falls."
+     "faelleAusDokumenten gruppiert LN-Dokumente nach Wurzel, Rueckgaben aus Entscheidungen korrektur_angefordert ausser papier, Verlauf-Zeile je Rueckgabe nur einmal vergeben (Fix S061-7); Kunde aus Dokument oder Plan. faelleVereinen fuehrt klassische Rueckgaben in denselben Kasten des digitalen Falls. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ],
     [
      226,
@@ -276,7 +276,7 @@
    ]
   },
   "src/lib/ketten/planErsatz.js": {
-   "lignes": 235,
+   "lignes": 238,
    "tranches": [
     [
      1,
@@ -290,8 +290,8 @@
     ],
     [
      193,
-     235,
-     "planLage liefert Signatur (sid, weekTag, block, tag, pi, abwesender, funktion) fuer basisAbweichung. ersatzZelleUebernehmen (Fix M3 08.12) uebernimmt nur die Felder der eigenen Zelle aus der Server-Antwort in die Bildschirmwoche, statt alle Bloecke zu ueberschreiben. Keine Stufe, kein Regler."
+     238,
+     "planLage liefert Signatur (sid, weekTag, block, tag, pi, abwesender, funktion) fuer basisAbweichung. ersatzZelleUebernehmen (Fix M3 08.12) uebernimmt nur die Felder der eigenen Zelle aus der Server-Antwort in die Bildschirmwoche, statt alle Bloecke zu ueberschreiben. Keine Stufe, kein Regler. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ]
    ]
   },
@@ -496,42 +496,42 @@
    ]
   },
   "src/lib/zwilling/machbarkeit.js": {
-   "lignes": 889,
+   "lignes": 911,
    "tranches": [
     [
      1,
-     150,
-     "Machbarkeit pruefen (rein, schreibt nichts): ruft vorhandene Richter (abwesenheitAm, schulungAm, maPlanbar, qualifikationFuer, arbzgMap, Material-, Unterkunft-, Wirtschafts-Funktionen, preisVon). Importiert netMinutes/statusWirkung aus ../lohn.js (Lohn-Sperrdatei - Lohn — D-LOHN, nicht gelesen) und weekEinsaetze/geplanteSchicht/emptyBlock aus ../woche.js; Hotfix-Module hotfixAbdeckung1214, paar1215, hotfixRuheWochengrenze1215. ZEILEN_STAND gedeckt/zu_bestaetigen/luecke/nicht_beurteilbar; MACHBARKEIT_TEXT deutsch. Ausgeloest durch Knopf Machbarkeit pruefen (App-Eingabe), keine Stufe."
+     152,
+     "Machbarkeit pruefen (rein, schreibt nichts): ruft vorhandene Richter (abwesenheitAm, schulungAm, maPlanbar, qualifikationFuer, arbzgMap, Material-, Unterkunft-, Wirtschafts-Funktionen, preisVon). Importiert netMinutes/statusWirkung aus ../lohn.js (Lohn-Sperrdatei - Lohn — D-LOHN, nicht gelesen) und weekEinsaetze/geplanteSchicht/emptyBlock aus ../woche.js; Hotfix-Module hotfixAbdeckung1214, paar1215, hotfixRuheWochengrenze1215. ZEILEN_STAND gedeckt/zu_bestaetigen/luecke/nicht_beurteilbar; MACHBARKEIT_TEXT deutsch. Ausgeloest durch Knopf Machbarkeit pruefen (App-Eingabe), keine Stufe. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ],
     [
-     151,
-     330,
-     "AUSNAHME_TEXT, GRENZEN_TEXT, MAX_AUFTRAG_NAECHTE 366 mit genannter Kuerzung, QUELLEN. auftragNaechte (Liste oder von-bis, unlesbar getrennt), auftragFunktionen (Codes, Anzahl), planIndex (Einsaetze je Tag/Name aus weekEinsaetze), simulierterBlock (nur Kopie fuer arbzgMap), koppeln (maximale Zuordnung Kuhn, keine Personenwahl). Signatur machbarkeit({auftrag, weeks, sd, verf, antraege, dokumente, material, unterkuenfte, preise, jetzt})."
+     153,
+     335,
+     "AUSNAHME_TEXT, GRENZEN_TEXT, MAX_AUFTRAG_NAECHTE 366 mit genannter Kuerzung, QUELLEN. auftragNaechte (Liste oder von-bis, unlesbar getrennt), auftragFunktionen (Codes, Anzahl), planIndex (Einsaetze je Tag/Name aus weekEinsaetze), simulierterBlock (nur Kopie fuer arbzgMap), koppeln (maximale Zuordnung Kuhn, keine Personenwahl). Signatur machbarkeit({auftrag, weeks, sd, verf, antraege, dokumente, material, unterkuenfte, preise, jetzt}). · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ],
     [
-     331,
-     400,
-     "machbarkeit Beginn: fehlendeQuellen und fehlendeRichter (ohne Richter kein gedeckt), Grenzen (ArbZG-Woche je Schalter hotfix:ruhe_wochengrenze_1215, Uhrzeit, Kuerzung), stand mit regeln-Liste, leere Antwort schreibt:false wenn Auftrag/Plan/Stamm fehlen; planIndex, Nachbarwoche-Hinweis, Dokumente je Person, planbarCache Beginn."
+     336,
+     408,
+     "machbarkeit Beginn: fehlendeQuellen und fehlendeRichter (ohne Richter kein gedeckt), Grenzen (ArbZG-Woche je Schalter hotfix:ruhe_wochengrenze_1215, Uhrzeit, Kuerzung), stand mit regeln-Liste, leere Antwort schreibt:false wenn Auftrag/Plan/Stamm fehlen; planIndex, Nachbarwoche-Hinweis, Dokumente je Person, planbarCache Beginn. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ],
     [
-     401,
-     548,
-     "planbarAm (maPlanbar, Hotfix hotfix:abdeckung_1214 nicht geprueft = NACHWEIS_OFFEN), ruheVerletzt (arbzgMap mit simuliertem Block, Schalter ruhe_wochengrenze), verfAm (state:verf nein/leer/null). pruefen je Person/Funktion/Nacht: abwesend, Schulung, Nachweis, Schein, schon hier, anderweitig eingeplant, Ruhe, Verfuegbarkeit. Je Nacht Kopplung sicher dann alle; Funktionszeilen mit luecke/nicht_beurteilbar/zu_bestaetigen/gedeckt, Personen, ausgeschlossen mit Grund (Namen nur im Ergebnis fuer die Einsatzleitung). Danach Material-, Unterkunft-, Optionen-, Wirtschaftszeile; schreibt nichts."
+     409,
+     566,
+     "planbarAm (maPlanbar, Hotfix hotfix:abdeckung_1214 nicht geprueft = NACHWEIS_OFFEN), ruheVerletzt (arbzgMap mit simuliertem Block, Schalter ruhe_wochengrenze), verfAm (state:verf nein/leer/null). pruefen je Person/Funktion/Nacht: abwesend, Schulung, Nachweis, Schein, schon hier, anderweitig eingeplant, Ruhe, Verfuegbarkeit. Je Nacht Kopplung sicher dann alle; Funktionszeilen mit luecke/nicht_beurteilbar/zu_bestaetigen/gedeckt, Personen, ausgeschlossen mit Grund (Namen nur im Ergebnis fuer die Einsatzleitung). Danach Material-, Unterkunft-, Optionen-, Wirtschaftszeile; schreibt nichts. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ],
     [
-     549,
-     640,
+     567,
+     658,
      "materialZeile: Inventar/Bewegungen noetig, materialVerlauf anderer Baustellen je Tag, statusWirkung(dayStatus).zaehlt aus lohn.js (Lohn-Einstieg D-LOHN), artikelStand Bestand-Defekt, frei je Nacht, Schalter hotfix:machbarkeit_paar_1215 gruppiert Artikel. unterkunftZeile: passende Unterkunft-Entscheidung (gebucht -> gedeckt, offen -> zu_bestaetigen), sonst bekannte Unterkunft aus Erfahrung, sonst luecke; preisProNacht."
     ],
     [
-     641,
-     776,
-     "optionenRechnen: Luecken je Nacht/Funktion; Option A (anderswo eingeplante Person umsetzen, Ersatz am Ursprung je Nacht nur einmal gezaehlt - Fix S088-6, Ruhezeit nicht geprueft), Option B (Fremdleistung mit eingegebenem Preis, sonst Preis fehlt), Option C (nur voll besetzbare Naechte mit Erloes). preisGesetzt, erloesRechnen: Stunden aus netMinutes (lohn.js, Lohn-Einstieg D-LOHN) x preisVon x Anzahl x Naechte; ohne Preis oder Uhrzeit kein Betrag."
+     659,
+     794,
+     "optionenRechnen: Luecken je Nacht/Funktion; Option A (anderswo eingeplante Person umsetzen, Ersatz am Ursprung je Nacht nur einmal gezaehlt - Fix S088-6, Ruhezeit nicht geprueft), Option B (Fremdleistung mit eingegebenem Preis, sonst Preis fehlt), Option C (nur voll besetzbare Naechte mit Erloes). preisGesetzt, erloesRechnen: Stunden aus netMinutes (lohn.js, Lohn-Einstieg D-LOHN) x preisVon x Anzahl x Naechte; ohne Preis oder Uhrzeit kein Betrag. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ],
     [
-     777,
-     889,
-     "wirtschaftRechnen: Vergleich Pendeln gegen Unterkunft (fahrtKosten, naechteRechnen je Block, unterkunftKosten, ersparnisRechnen, kandidatPruefen), Erloes/Kosten/Fahrten/Uebernachtung als betragPosten, Ergebnis nur wenn alle Posten real; Vorbehalte Fremdleistung/Angebot. anfrageSchnappschuss kopiert Auftragsannahmen fuer die Variante. Kein Schreiben, keine Autonomie: Variante speichert nur ein Mensch (projekteRepository.varianteSpeichern)."
+     795,
+     911,
+     "wirtschaftRechnen: Vergleich Pendeln gegen Unterkunft (fahrtKosten, naechteRechnen je Block, unterkunftKosten, ersparnisRechnen, kandidatPruefen), Erloes/Kosten/Fahrten/Uebernachtung als betragPosten, Ergebnis nur wenn alle Posten real; Vorbehalte Fremdleistung/Angebot. anfrageSchnappschuss kopiert Auftragsannahmen fuer die Variante. Kein Schreiben, keine Autonomie: Variante speichert nur ein Mensch (projekteRepository.varianteSpeichern). · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ]
    ]
   },

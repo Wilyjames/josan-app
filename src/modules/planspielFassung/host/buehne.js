@@ -26,22 +26,24 @@ export function buehneNeu({ antrieb, horcher, letzte: ablage = null, ursprung, w
   // le droit se relit à chaque fois : retiré dans la matrice, la ville gardée avec les montants ne revient pas
   const werIch = () => { if (!wer) return null; const { geld, tank } = ichVonSeite(ich.k); return `${wer}|${ich.k}|${geld}|${tank}` }
   const fremd = () => { if (!wer) return false; let k; try { k = werJetzt() } catch { k = null } return k !== wer }
-  let lebt = true, rahmen = null, bereit = false, da = false, H = null, A = null, liest = false, pulsT = null, geduldT = null, erstT = null, runde = 0, letzte = null, jetzt = null, dran = null
+  let lebt = true, rahmen = null, bereit = false, da = false, H = null, A = null, liest = false, pulsT = null, geduldT = null, erstT = null, runde = 0, letzte = null, jetzt = null, dran = null, serverWeg = false
   let recht = werIch()
   const hat = {}   // le texte de chaque bloc que la page a déjà
   let bild = { phase: 'laden', src: null, grund: null, anteil: 0 }
   const setz = (x) => { if (!lebt) return; bild = { ...bild, ...x }; zeige(bild) }
   const post = (art, rest) => { const f = rahmen && rahmen.contentWindow; if (!lebt || !f || !bereit) return false; f.postMessage(nachricht(art, rest), ursprung); return true }
   const weg = () => { if (!fremd()) return false; if (lebt) schliessen(); return true }   // die Stadt des einen bleibt nicht vor dem anderen stehen
-  const puls = () => { if (pulsT !== null) abbrechen(pulsT); pulsT = null; if (weg()) return; pulsT = lebt ? planen(puls, PULS_MS) : null; const z = H && H.zustand(); post('puls', { verbunden: !z || z.netz === 'live', laeuft: liest }) }
+  const puls = () => { if (pulsT !== null) abbrechen(pulsT); pulsT = null; if (weg()) return; pulsT = lebt ? planen(puls, PULS_MS) : null; const z = H && H.zustand(); post('puls', { verbunden: !serverWeg && (!z || z.netz === 'live'), laeuft: liest }) }
   const senden = (x) => {
     if (!x || !bereit) return; const b = {}; for (const k of BLOECKE) if (hat[k] !== x[k]) { b[k] = x[k]; hat[k] = x[k] }
     post('stand', { gelesen: iso(x.gelesen), quelle: x.quelle, ...b, nichtGelesen: x.nichtGelesen }); if (x.quelle === 'direkt') post('autopilot', { lesung: x.lesung, mensch }); if (dran) post('dran', { dran })
   }
   const dranSenden = (d) => { if (!d) return; dran = { ...d, h: [] }; post('dran', { dran: d }) }   // une passation se montre une fois ; après un rechargement, seulement chez qui c'est
   A = antrieb({
+    // le serveur ne répond plus alors que le réseau est là : l'ancienne lecture garde son heure, et la page dit « Verbindung unterbrochen » (puls), pas « Direkt »
+    gibAusfall: (x) => { if (!lebt) return; if (jetzt) senden(jetzt = { ...jetzt, nichtGelesen: x.nichtGelesen }); if (x.weg) serverWeg = true; puls() },
     gib: (p) => {
-      if (!lebt || weg()) return
+      if (!lebt || weg()) return; serverWeg = !!p.weg   // le « puls » qui suit chaque passage (arbeitet) le dit
       if (p.gelesen == null || startFehlt(p.werte).length) { console.warn(`[planspiel-fassung] die Stadt braucht noch: ${startFehlt(p.werte).join(', ')} · ${(p.nichtGelesen || []).map((x) => x.was + (x.grund ? ` (${x.grund})` : '')).join(' · ')}`); if (jetzt) senden(jetzt = { ...jetzt, nichtGelesen: p.nichtGelesen }); return }
       const b = fuerProfil(bloeckeVon(p.werte), ich.k), { geld, tank } = b.d3.profil.ich; if (!p.werte.has('Z_profil')) delete b.d3.profil   // le filtre pose toujours `profil` : pas lu, il doit rester absent, donc nommé
       const w = werIch(), { d3, ng, rang } = stueckeFuellen({ d1: b.d1, d3: b.d3, ng: p.nichtGelesen, alt: w === recht ? jetzt || letzte : null }); recht = w   // ein anderes Recht seit der letzten Lesung: kein altes Stück

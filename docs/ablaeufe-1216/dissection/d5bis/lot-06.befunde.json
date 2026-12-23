@@ -7,10 +7,10 @@
    "ereignis": {
     "art": "signal",
     "text_de": "Bei jeder Leitstand-Lesung liegt ein gemessenes Glied der Kette der Stunde unter seinem Soll (groesste Luecke = Engpass).",
-    "beleg": "src/modules/zwillingRegler/q1Konzept/q1Konzept.js:58"
+    "beleg": "src/modules/zwillingRegler/q1Konzept/q1Konzept.js:61"
    },
    "erkennung": {
-    "heute": "src/modules/zwillingRegler/q1Konzept/q1Konzept.js:58 engpassNachSoll + src/modules/zwillingRegler/q1Konzept/regelschleife.js:52 schleifeSchritt (nur im Browser, beim Rendern des Leitstands)",
+    "heute": "src/modules/zwillingRegler/q1Konzept/q1Konzept.js:61 engpassNachSoll + src/modules/zwillingRegler/q1Konzept/regelschleife.js:52 schleifeSchritt (nur im Browser, beim Rendern des Leitstands)",
     "fehlt_de": "Kein Server-Trigger/Cron: die Schleife laeuft nur, wenn jemand mit q1-Schalter den Leitstand oeffnet; Zustand nur im localStorage eines Geraets."
    },
    "signal": {
@@ -501,15 +501,15 @@
    "ereignis": {
     "art": "signal",
     "text_de": "Prognose abgerufener Stunden > Auftrag + 5 % oder Rest < 0.",
-    "beleg": "src/modules/zwillingRegler/q1Konzept/q1Konzept.js:322"
+    "beleg": "src/modules/zwillingRegler/q1Konzept/q1Konzept.js:325"
    },
    "erkennung": {
-    "heute": "src/modules/zwillingRegler/q1Konzept/q1Konzept.js:299 bilanzSchluss (Client, Leitstand)",
+    "heute": "src/modules/zwillingRegler/q1Konzept/q1Konzept.js:302 bilanzSchluss (Client, Leitstand)",
     "fehlt_de": "Kein Start des Nachtrag-Ablaufs, keine Glocke; nur Karte BilanzSchluss."
    },
    "signal": {
     "name": "bilanz.urteil nachtrag",
-    "beleg": "src/modules/zwillingRegler/q1Konzept/q1Konzept.js:325"
+    "beleg": "src/modules/zwillingRegler/q1Konzept/q1Konzept.js:328"
    },
    "schritte": [
     {
@@ -539,7 +539,7 @@
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/zwillingRegler/q1Konzept/q1Konzept.js:290"
+      "beleg": "src/modules/zwillingRegler/q1Konzept/q1Konzept.js:293"
      },
      "schutz": null
     }
@@ -708,26 +708,26 @@
    "ereignis": {
     "art": "signal",
     "text_de": "Geplante Schicht einer aktiven Person, die laut push_erreichbarkeit kein Konto hat.",
-    "beleg": "src/modules/zwillingRegler/q1Konzept/q1Konzept.js:116"
+    "beleg": "src/modules/zwillingRegler/q1Konzept/q1Konzept.js:119"
    },
    "erkennung": {
-    "heute": "src/modules/zwillingRegler/q1Konzept/q1Konzept.js:116 systemFaelle via src/modules/zwillingRegler/q1Konzept/rechnen.js:62",
+    "heute": "src/modules/zwillingRegler/q1Konzept/q1Konzept.js:119 systemFaelle via src/modules/zwillingRegler/q1Konzept/rechnen.js:63",
     "fehlt_de": "Nur im Leitstand-Rechnen des Browsers; Fall geht in die Ausnahmen, kein Server-Fall."
    },
    "signal": {
     "name": "regel konto_fehlt",
-    "beleg": "src/modules/zwillingRegler/q1Konzept/q1Konzept.js:125"
+    "beleg": "src/modules/zwillingRegler/q1Konzept/q1Konzept.js:128"
    },
    "schritte": [
     {
      "nr": 1,
      "geste": "master.kontoAnlegenOeffnen",
      "titel_de": "Fall in Ausnahmen/Bedingung System, Aktion oeffnet Ansicht 'konto'",
-     "beleg": "src/modules/zwillingRegler/q1Konzept/q1Konzept.js:127",
+     "beleg": "src/modules/zwillingRegler/q1Konzept/q1Konzept.js:130",
      "schreibt": "nichts (Fall im Leitstand-Modell)",
      "profil": "master",
      "auch": [],
-     "rechtZeile": "src/modules/zwillingRegler/q1Konzept/q1Konzept.js:125",
+     "rechtZeile": "src/modules/zwillingRegler/q1Konzept/q1Konzept.js:128",
      "schirm": "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx:182",
      "stufen": {
       "1": "Zeigt den Fall",
@@ -737,7 +737,7 @@
       "5": "Regler ohne Wirkung: kein Lernen"
      },
      "ausfuehrung": {
-      "1": "src/modules/zwillingRegler/q1Konzept/rechnen.js:64",
+      "1": "src/modules/zwillingRegler/q1Konzept/rechnen.js:65",
       "2": "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx:120",
       "3": null,
       "4": null,
@@ -746,7 +746,7 @@
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/zwillingRegler/q1Konzept/q1Konzept.js:109"
+      "beleg": "src/modules/zwillingRegler/q1Konzept/q1Konzept.js:112"
      },
      "schutz": null
     }
@@ -977,7 +977,7 @@
    "id": "nachtrag",
    "urteil": "ersetzt",
    "durch": "D5.bilanz.nachtragNoetig",
-   "beleg": "src/modules/zwillingRegler/q1Konzept/q1Konzept.js:322"
+   "beleg": "src/modules/zwillingRegler/q1Konzept/q1Konzept.js:325"
   },
   {
    "id": "neue_baustelle",
@@ -992,7 +992,7 @@
    "beleg": "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx:54",
    "schreibt": "RPC zwilling_leitstand_soll_setzen + Verlauf zwilling_soll",
    "profil": "Leitung (darf vom Aufrufer)",
-   "rechtZeile": "src/modules/zwillingRegler/leitstand/laden.js:51"
+   "rechtZeile": "src/modules/zwillingRegler/leitstand/laden.js:52"
   },
   {
    "id": "leitstand.sollSetzenD1",

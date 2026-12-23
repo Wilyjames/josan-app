@@ -2,7 +2,7 @@
 //  PLAN 1222 · HAND — LA CARTE « ÜBERNEHMEN » : la liste (qui, quoi, réversible) → Ja → ce qui est fait → Rückgängig.
 //  Aucune règle ici : tout vient de ./index.js. Annonces lues à voix haute (aria-live), rien ne bouge (prefers-reduced-motion).
 // ============================================================
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import { Blatt, Teil, Knopf, Gesten, Zustand, Laden, Fehler } from "../design/Bauteile.jsx";
 import { handPlan, handAusfuehren, handZurueck, kannZurueck, STAND } from "./index.js";
 import { echtePorten } from "./porten.js";
@@ -10,6 +10,7 @@ import { handStilSetzen } from "./stil.js";
 import { villeFristenAn } from "../ville-fristen/schalter.js"; import { wasGeht, accordSatz } from "../ville-fristen/accord.js"; import AccordTeil from "../ville-fristen/AccordTeil.jsx";   // VILLE-FRISTEN 22.12 (planspiel:ville_fristen_1222 ; AUS : la carte d'avant)
 import { lehreAus, messungJetzt } from "./tagebuch.js";
 import { tagebuchNeu } from "./tagebuchNeu.js";
+import { datumLesen } from "./gestenForm.js";
 
 const S = STAND;
 const STAND_WORT = Object.freeze({ [S.bereit]: ["neutral", "bereit"], [S.veraltet]: ["spaet", "hat sich geändert"], [S.ohneRecht]: ["blockiert", "kein Recht"], [S.fehlt]: ["spaet", "Angabe fehlt"],
@@ -24,7 +25,17 @@ function Schirm({ schirm, porten }) {
   return <span className="hd-schirm"><Knopf onClick={auf}>Schirm « {schirm.name} » öffnen</Knopf>{nein ? <span role="status">Dieser Schirm ist für dein Profil nicht offen.</span> : null}</span>;
 }
 
-function Pas({ s, weg, onWeg, onZurueck, porten, vorher, laeuft, accord }) {
+/** Une Aufgabe sans date : elle se saisit ici, puis la liste est relue. */
+function Frist({ laeuft, onDatum }) {
+  const id = useId(), [t, setT] = useState(""), [nein, setNein] = useState(false);
+  const ok = () => { const d = datumLesen(t); if (d) onDatum(d); else setNein(true); };
+  return <div className="hd-form" data-hand-frist=""><div className="hd-feld"><label htmlFor={id}>Bis wann?</label>
+    <input id={id} type="text" inputMode="numeric" autoComplete="off" placeholder="TT.MM.JJJJ" aria-required="true" aria-invalid={nein || undefined} value={t} onChange={(e) => { setNein(false); setT(e.target.value); }} onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); ok(); } }} /></div>
+    {nein ? <p className="hd-grund" role="alert">Bitte ein Datum angeben: TT.MM.JJJJ.</p> : null}
+    <Gesten><Knopf gesperrt={laeuft ? "Läuft gerade" : ""} onClick={ok}>Datum eintragen</Knopf></Gesten></div>;
+}
+
+function Pas({ s, weg, onWeg, onZurueck, porten, vorher, laeuft, accord, onDatum }) {
   const [zu, wort] = weg ? ["neutral", "weggelassen"] : accord && vorher && s.stand === S.bereit && s.accord === "neu" && !accord.ja.includes(s.id) ? ["spaet", "braucht neues Ja"] : STAND_WORT[s.stand] || ["ungelesen", s.stand];
   const offenerSchirm = [S.schirm, S.gesperrt, S.ohneRecht, S.fehler, S.unklar].includes(s.stand);
   return (
@@ -33,6 +44,7 @@ function Pas({ s, weg, onWeg, onZurueck, porten, vorher, laeuft, accord }) {
       {s.satz && s.satz !== s.titel ? <p>{s.satz}</p> : null}
       {s.betroffen.length ? <p className="hd-neben">Betroffen: {s.betroffen.join(", ")}</p> : null}
       {s.grund ? <p className="hd-grund">{s.grund}</p> : null}
+      {vorher && onDatum && s.stand === S.fehlt && (s.fehlt || []).join() === "deadline" ? <Frist laeuft={laeuft} onDatum={(d) => onDatum(s.id, d)} /> : null}
       {accord ? <AccordTeil s={s} weg={weg} accord={accord} vorher={vorher} laeuft={laeuft} porten={porten} /> : null}
       {(vorher && s.stand === S.bereit) || kannZurueck(s) || ([S.erledigt, S.teil].includes(s.stand) && !kannZurueck(s)) ? <p className="hd-neben">{s.zurueck.satz}</p> : null}
       {(vorher && s.stand === S.bereit && onWeg) || (!vorher && kannZurueck(s)) || offenerSchirm ? <Gesten>
@@ -65,10 +77,11 @@ export default function HandUebernehmen({ aktionen, titel = "Übernehmen", simul
   const lehre = gelernt && gelernt.sig === sig && gelernt.porten === porten ? gelernt.lehre : null;
   useEffect(() => { let da = true; if (porten.tagebuch) Promise.resolve().then(() => porten.tagebuch()).then((l) => { if (da) setGelernt({ sig, porten, lehre: lehreAus(l, (aktionen || []).map((a) => a && a.art), messungJetzt()) }); }, () => {}); return () => { da = false; }; }, [sig, porten]);   // eslint-disable-line react-hooks/exhaustive-deps
   const neuLesen = (akt = liste) => { const ohneBasis = akt.map((a) => ({ ...a, basis: undefined })); setListe(ohneBasis); setSeit(null); return lesen(ohneBasis, null); };
+  const mitDatum = (id, deadline) => { const akt = plan.schritte.map((x) => (x.id === id ? { ...x.aktion, werte: { ...x.aktion.werte, deadline } } : x.aktion)); setListe(akt); return lesen(akt, seit); };
   const tun = async (f) => { if (sperre.current) return; sperre.current = true; setLaeuft(true); try { await f(); } catch (e) { console.warn("[hand]", e); if (lebt.current) setFehler("Das hat nicht geklappt. Bitte den Stand neu lesen."); } finally { sperre.current = false; if (lebt.current) setLaeuft(false); } };
   const setzePas = (setter) => (s) => { if (lebt.current) setter((x) => (x ? { ...x, schritte: x.schritte.map((y) => (y.id === s.id ? s : y)) } : x)); };
   const ja = () => tun(async () => { const e = await handAusfuehren(plan, { ja: true, ohne: weg, zugestimmt, porten, accord: accordAn, onSchritt: setzePas(setPlan) }); if (e.neuerPlan) { if (lebt.current) { setPlan(e.neuerPlan); setZugestimmt([]); setGesehen(true); } return; } if (lebt.current) setErg(e); tagebuchNeu(e.schritte.map((s) => s.art)); if (onFertig) onFertig(e); });
-  const zurueck = (nur) => tun(async () => { const e = await handZurueck(erg, { nur, porten, onSchritt: setzePas(setErg) }); if (lebt.current) setErg(e); tagebuchNeu(e.schritte.map((s) => s.art)); if (onFertig) onFertig(e); });
+  const zurueck = (nur) => tun(async () => { const e = await handZurueck(erg, { nur, porten, accord: accordAn, onSchritt: setzePas(setErg) }); if (lebt.current) setErg(e); tagebuchNeu(e.schritte.map((s) => s.art)); if (onFertig) onFertig(e); });
 
   const da = erg || plan, geht = accordAn && plan && !erg ? wasGeht(plan.schritte, { ohne: weg, zugestimmt }) : null, nimmt = geht ? geht.ids.size : plan && !erg ? plan.schritte.filter((s) => s.stand === S.bereit && !weg.includes(s.id)).length : 0;
   const offen = erg ? erg.schritte.filter((s) => ![S.erledigt, S.wartet, S.teil, S.unklar, S.zurueck].includes(s.stand)) : [];
@@ -95,7 +108,7 @@ export default function HandUebernehmen({ aktionen, titel = "Übernehmen", simul
         {fehler ? <Fehler titel={fehler}><Gesten><Knopf onClick={() => neuLesen()}>Neu lesen</Knopf></Gesten></Fehler> : !da ? <Laden>Der Stand wird gelesen …</Laden> : null}
         {lehre && !erg ? <p className="hd-neben" data-hand-lehre="">{lehre.satz}</p> : null}
         {plan && !erg && plan.basisFehlt ? <p className="hd-grund">Die Probe sagt nicht, auf welchem Stand sie beruht. Die Liste unten ist eben neu gelesen: bitte prüfen.</p> : null}
-        {da ? <Teil><ol className="hd-liste">{da.schritte.map((s) => <Pas key={s.id} s={s} vorher={!erg} laeuft={laeuft} weg={!erg && weg.includes(s.id)} porten={porten} accord={accord} onZurueck={zurueck}
+        {da ? <Teil><ol className="hd-liste">{da.schritte.map((s) => <Pas key={s.id} s={s} vorher={!erg} laeuft={laeuft} weg={!erg && weg.includes(s.id)} porten={porten} accord={accord} onZurueck={zurueck} onDatum={mitDatum}
           onWeg={da.schritte.length > 1 ? (id) => setWeg((w) => (w.includes(id) ? w.filter((x) => x !== id) : [...w, id])) : null} />)}</ol></Teil> : null}
       </div>
     </Blatt>

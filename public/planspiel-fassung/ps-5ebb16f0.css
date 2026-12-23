@@ -93,6 +93,7 @@ aside{min-height:0;border-left:1px solid var(--line);background:linear-gradient(
 @media(max-width:740px){header{height:106px;grid-template-rows:50px 48px;align-content:start}#rahmen.voll #stadt{height:calc(100dvh - 106px)}nav button{padding:9px 2px}}
 .mittour #meldung{display:none}@media(max-width:740px){#tourBar{bottom:88px;gap:6px}}
 #tourBar{top:auto;bottom:102px;padding:5px 12px}.blaett{white-space:nowrap;flex-shrink:0}.teil .split>.chip{min-width:0;overflow:hidden;text-overflow:ellipsis;flex-shrink:1}@media(max-width:740px){#tourBar{bottom:88px}}
+#seite .absp-k{width:100%;margin:12px 0 2px}.absp-f{display:grid;gap:8px;margin-top:10px}.absp-f button{display:flex;gap:10px;align-items:flex-start;justify-content:flex-start;width:100%;min-height:44px;padding:10px 12px;text-align:left;border:1px solid rgba(199,166,255,.35);border-radius:10px;background:rgba(199,166,255,.08);color:inherit;font:inherit;cursor:pointer}.absp-f button:disabled{opacity:.6;cursor:default}.absp-f .ico{flex:none;margin-top:2px}.absp-f small{display:block;opacity:.75;margin-top:2px}.absp-f button:focus-visible{outline:2px solid #83baff;outline-offset:2px}#tafelR .rundl small{display:block;opacity:.7}
 /* ---------- Bewegung, Touren, Kamera (F-BEW) ---------- */
 /* Ist ein Weg zu sehen, treten die Schilder daneben zurück. Kein Schild verschwindet: Unter dem Zeiger oder mit der Tastatur ist es wieder voll da. */
 .s{transition:opacity .25s}
@@ -234,6 +235,53 @@ h3.bzwt{margin-top:14px}
 .chips.bzvar{grid-template-columns:1fr}
 .bzmin button{min-height:36px}
 }
+/* ---- Direkt: das Band und das einmalige Leuchten ---- */
+.dpkt{width:9px;height:9px;border-radius:50%;flex:none;background:var(--mint)}
+.d-alt .dpkt,.d-aus .dpkt{background:none;border:1.600px solid var(--gelb)}
+#zband.direkt .zb1 span{font-variant-numeric:tabular-nums}
+#zband.d-aus{background:#2a2008;border-bottom-color:#7b642f;color:#f1dfb4}
+#zband.d-aus .zb1 b{color:#ffd98f}
+#zband .dng{display:inline-flex;align-items:center;gap:6px;color:#ffd98f}
+#zband .dng .ico{width:14px;height:14px;color:var(--gelb)}
+#zband .dda{display:inline-flex;align-items:center;gap:8px;color:#e9defd}
+#zband .dda b{font-weight:640;color:#fff}
+#zband .dda .ico{width:14px;height:14px;color:var(--lila)}
+#zband .dda .zbk{margin-left:2px;background:var(--lila);color:#1c0f33;padding:5px 11px}
+#zband .dda .zbk:hover{background:var(--lila)}
+#zband .dwas{color:#cfe2ff;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#4c6a86}
+.dzeile{display:flex;align-items:center;gap:10px;margin:2px 0 10px}
+.dzeile b{display:block}
+.dzeile small{color:#a9bfd0;font-variant-numeric:tabular-nums}
+#dglanz{pointer-events:none}
+#dglanz ellipse{fill:none;stroke:#fff3cf;stroke-width:4;opacity:0;transform-box:fill-box;transform-origin:center}
+#dglanz .dg1{animation:dglanz 1.900s cubic-bezier(.2,.7,.2,1) 2}
+#dglanz .dg2{animation:dhalt 4s ease-out 1}
+@keyframes dglanz{0%{opacity:.95;transform:scale(.55)}100%{opacity:0;transform:scale(1.9)}}
+@keyframes dhalt{0%,60%{opacity:.85}100%{opacity:0}}
+#werte .wert.dneu{animation:dwert 4s ease-out 1}
+@keyframes dwert{0%,50%{background:#ffe9b233}100%{background:transparent}}
+#dglanz.steht ellipse{animation:none}
+#dglanz.steht .dg2{opacity:.85}
+.ruhig #werte .wert.dneu{animation:none;background:#ffe9b22b}
+@media(prefers-reduced-motion:reduce){#dglanz ellipse{animation:none}#dglanz .dg2{opacity:.85}#werte .wert.dneu{animation:none;background:#ffe9b22b}}
+@media(max-width:950px){#zband.dwartet,#zband.d-aus{position:sticky;top:0;z-index:30}}
+@media(max-width:700px){#zband.direkt .zb3{display:none}#zband .dda{flex:1 1 100%;order:3}#zband .dda .zbk{margin-left:auto;min-height:36px}#zband .dwas,#zband .dng{min-height:32px}}
+/* Der Schatten des Hauses (#schnitt) ragt über die Reiter der Räume: Sie liegen darüber, sonst trifft die Maus sie nicht (gemessen von C2-PLAN-ABNAHME) */
+#raumtabs{position:relative;z-index:2}
+/* Vollbild: Das Band liegt auf der Stadt, jeder Teil bekommt seinen ruhigen Grund */
+#rahmen.voll #zband.direkt{gap:8px;flex-wrap:nowrap}
+#rahmen.voll #zband.d-aus{background:none;border:0}
+#rahmen.voll #zband.d-aus .zb1{background:#2a2008f2!important;border:1px solid #7b642f}
+#rahmen.voll #zband .dng,#rahmen.voll #zband .dda,#rahmen.voll #zband .dwas{background:#081421db;border-radius:8px;padding:3px 9px;text-shadow:none;white-space:nowrap;pointer-events:auto;flex:0 0 auto}
+#rahmen.voll #zband .dda{padding:2px 3px 2px 9px}
+@media(max-width:700px){#rahmen.voll #zband.direkt{flex-wrap:wrap}#rahmen.voll #zband.dwartet,#rahmen.voll #zband.d-aus{position:absolute;top:var(--kopf)}}
+@media(max-width:740px){
+#rahmen.voll #zband.direkt:not(.aus):not(.da) .zb1 span{display:inline}
+#rahmen.voll #zband.direkt{min-height:0;gap:4px;padding-top:1px}
+#rahmen.voll #zband.direkt .zb1,#rahmen.voll #zband.direkt .dwas{padding:1px 8px;min-height:0}
+/* Die Stadt geht auch oben bis an den Rand: nur ein leichter Schleier unter den Zahlen, kein schwarzer Streifen */
+#rahmen.voll #stadt #szene:before{background:linear-gradient(#07131eb8 0,#07131e7a 150px,#07131e00 260px,#07131e00 76%,#04101dcc 100%)}
+}
 /* Alle Einstellungen (einstell.js) */
 .etabs button[aria-selected="true"],.etabs button.an,.efil button.an{border-color:var(--mode);background:color-mix(in srgb,var(--mode) 14%,#0c1826);color:#f2f9ff}
 .etabs{margin-top:8px}.efil{margin-top:10px}
@@ -279,6 +327,10 @@ body .paar .neben,body .paar .haupt{white-space:normal;line-height:1.2;overflow:
 .ezk strong{flex:1 1 200px;min-width:0;overflow-wrap:break-word}
 .ezk .emk{flex:0 0 auto;max-width:100%}
 .ezk .ew{flex:1 1 100%;min-width:0}
+/* „In der App übernehmen“: Grund und Knopf */
+.einapp{margin-top:14px;padding-top:12px;border-top:1px solid #3d566b}
+.einapp .paar{margin-top:12px}
+.einapp .feld input{flex:1 1 auto;width:auto;min-width:0;min-height:44px;text-align:left}
 #fassung{position:fixed;right:6px;bottom:2px;z-index:60;font-size:10px;line-height:1;color:#9db5c6;opacity:1;pointer-events:none;background:#07121d;border:1px solid #1b3142;padding:3px 6px;border-radius:5px;white-space:nowrap}
 /* Telefon: die Fassung als eigener Streifen ganz unten; die Leiste mit den Knöpfen bleibt darüber frei */
 @media(max-width:700px){#fassung{left:0;right:0;bottom:0;border-radius:0;border-width:1px 0 0;text-align:center;font-size:9px;padding:3px 4px;overflow:hidden;text-overflow:ellipsis}body .tun{bottom:16px}body #rahmen{padding-bottom:16px}}
@@ -330,7 +382,7 @@ label.feld input,label.feld>span{flex:none}
 .ap-alter>b{position:absolute;top:0;left:clamp(0px,calc(var(--p) - 2px),calc(100% - 4px));width:4px;height:17px;border-radius:2px;background:var(--t);box-shadow:0 0 0 3px color-mix(in srgb,var(--t) 25%,transparent)}
 .ap-alter span{position:absolute;top:18px;font-size:10.5px;color:#93acbf;white-space:nowrap}
 .ap-alter .m5{left:8.33%;transform:translateX(-50%)}
-.ap-alter .m60{right:0}
+.ap-alter .m60{right:0}.ap-alter span span{position:static}
 .ap-uhr{margin-top:6px}
 .ap-uhr b{font-size:15px}
 /* Aktionen */
@@ -348,6 +400,7 @@ label.feld input,label.feld>span{flex:none}
 .ap-s span{color:#93acbf;flex-shrink:0}
 .ap-s b{font-weight:600;text-align:right;min-width:0;overflow-wrap:anywhere}
 .ap-log span,.teil .log span{min-width:0;overflow-wrap:anywhere}
+.gtext{display:block;text-align:left;font-weight:inherit;line-height:1.35}.gtext small{display:block;color:#8fa9bd;font-size:12px;font-weight:500}.josan-feld{display:flex;gap:9px;margin-top:10px}.josan-feld input{flex:1;min-width:0;min-height:44px;font:inherit;font-size:16px;color:inherit;background:#0d2435;border:1px solid #365166;border-radius:9px;padding:0 12px}.josan-feld button{flex:none;min-height:44px;width:auto}#josanSagt{min-height:1.4em;color:#ffcf80}
 /* ---- F-KOM: Wiedergabe, bestätigter Stand, Vorhersage · Vorhersage gegen Ist ---- */
 /* Ein Zeichen je Zustand, überall gleich: Bestätigter Stand grün mit vollem Punkt · Wiedergabe blau mit Rücklauf-Zeichen · Vorhersage gelb, gepunktet, offener Ring */
 .zchip{--zc:var(--soft);display:inline-flex;align-items:center;gap:6px;border-radius:6px;font-size:11.500px;line-height:1.2;font-weight:560;padding:4px 8px;color:var(--zc);background:color-mix(in srgb,var(--zc) 10%,#0a1928);border:1px solid color-mix(in srgb,var(--zc) 44%,transparent);white-space:nowrap;min-width:0;max-width:100%}
@@ -575,6 +628,7 @@ nb-z{white-space:nowrap}
 .vgl{margin-top:12px;padding:11px 12px;border-radius:14px;border:1px solid rgba(199,166,255,.45);background:rgba(199,166,255,.07)}.vgl p{margin:6px 0 0;font-size:13px}.vgl p:first-child{margin-top:0}
 .nw{display:grid;grid-template-columns:minmax(128px,30%) 1fr;gap:5px 12px;margin:10px 0 4px;font-size:13px}.nw dt{color:#9fb6c7}.nw dd{margin:0;color:#eef7ff;overflow-wrap:anywhere}
 @media (max-width:520px){.ekz dl,.nw{grid-template-columns:1fr;gap:1px 0}.ekz dd,.nw dd{margin-bottom:6px}}
+.ueb-f{border:0;padding:0;margin:14px 0 0;min-width:0}.ueb-f legend{padding:0;font-weight:600;margin-bottom:6px}.ueb-f .wahl{display:block;width:100%;text-align:left;min-height:44px;margin-top:6px}.ueb-f .wahl:disabled{opacity:1;cursor:default}.ueb-f .ueb-r{border-color:#61ebc5;color:#61ebc5}.ueb-f .ueb-x{border-color:#ff8974;color:#ff8974}#fenster .haupt:disabled{opacity:.45;cursor:default}
 /* ---- Stadt von Rand zu Rand · Vollbild ---- */
 /* Zwei Bilder, eine Stadt: innen das scharfe Bild (2600 × 1700), ringsum das Umland (5200 × 3600). Die Tönung steckt schon in den Bildern, ein weicher Rand auch: kein Filter, keine Maske, also schneller beim Zoomen. */
 #welt>img{filter:none;mask-image:none;-webkit-mask-image:none}
@@ -634,7 +688,7 @@ nb-z{white-space:nowrap}
 #rahmen.voll #zst{top:calc(var(--kopf) + 4px)}#rahmen.voll #werte{top:calc(var(--kopf) + 22px)}
 #rahmen.voll #zband:not(.aus):not(.da) .zb1{margin-left:392px}
 #rahmen.voll #zband.aus,#rahmen.voll #zband.da{left:404px}
-#rahmen.voll #legL{top:auto;bottom:110px}
+#rahmen.voll #legL{top:auto;bottom:158px}   /* über der Zeile der Meldung: Eine lange Meldung reicht sonst bis unter die Farben */
 }
 @media(min-width:2080px){#rahmen.voll #legL{bottom:24px}}
 @media(max-width:1390px){#rahmen.voll .vaus span{display:inline}}
@@ -649,6 +703,8 @@ nb-z{white-space:nowrap}
 #rahmen.voll.tafel #innen{bottom:calc(53dvh - 16px);padding-bottom:16px}
 #rahmen.voll.tafel #zeit,#rahmen.voll.tafel #meldung,#rahmen.voll.tafel #folgK{display:none}
 }
+/* Die Tafel lässt sich auch im Vollbild mit dem Finger schieben (sonst sind die Dinge und Handgriffe unten nicht zu erreichen) ; die kurze Meldung bleibt im Bild, auch wenn die Seite geschoben ist */
+@media(max-width:950px){#rahmen.voll.tafel #seite{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}#rahmen:not(.voll) #toast{position:fixed}}
 @keyframes tafelHoch{from{opacity:0;transform:translateY(24px)}}
 @media(max-width:950px) and (min-width:741px){#rahmen.voll .rechts .knopf:not(.vaus):not(.live){display:none}}
 /* Telefon hoch: eine Zeile oben (die vier Ansichten und „beenden“), alles andere gehört der Stadt */
@@ -676,6 +732,8 @@ nb-z{white-space:nowrap}
 #rahmen.voll #tourBar{top:var(--kopf)}
 #rahmen.voll #werkzeug .wt span{display:none}#rahmen.voll #werkzeug .wt{width:34px;padding:0}
 }
+/* Telefon quer ohne Vollbild: Unter der Karte bleibt ein Streifen der Tafel frei. Sonst füllt die Karte das ganze Fenster, fängt jeden Finger, und die Seite lässt sich nicht schieben */
+@media(max-width:950px) and (max-height:520px){#rahmen:not(.voll) #stadt{height:max(236px,calc(100dvh - 92px))}#rahmen:not(.voll) #legL,#rahmen:not(.voll) #meldung{display:none}}
 /* Telefon quer: niedrig, also alles eine Stufe flacher */
 @media(max-height:520px){
 #rahmen.voll{--kopf:44px}
@@ -813,5 +871,29 @@ nb-z{white-space:nowrap}
 .breit .tab.zregtab{min-width:780px}
 /* das Fenster des Registers ist breiter als die anderen, damit die Tabelle auf einem breiten Bildschirm ohne Schieben zu lesen ist (sonst: schieben) */
 #fenster:has(.zregtab){max-width:min(1060px,94vw);width:min(1060px,94vw)}
+.wochz{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.35rem;margin:.75rem 0}
+.wochz button{display:flex;flex-direction:column;align-items:center;min-height:2.75rem;justify-content:center;border-radius:.5rem;border:1px solid #2b4b63;background:#0a1928;color:#dbe8f2;font-weight:620;font-size:.9rem;line-height:1.1}
+.wochz button small{font-size:.65rem;color:var(--soft);font-weight:500}
+.wochz button.an{border-color:var(--blau);background:color-mix(in srgb,var(--blau) 20%,#0a1928);color:#fff}
+.wochz button.wleer{border-style:dashed;color:var(--soft)}
+.wochz button:focus-visible,.wochbes:focus-visible{outline:.15rem solid var(--blau);outline-offset:.1rem}
+.wochev{display:grid;grid-template-columns:repeat(7,1fr);gap:.25rem;margin:.5rem 0}
+.wochev span{display:flex;flex-direction:column;align-items:center;padding:.35rem 0;border-radius:.4rem;background:#0a1928}
+.wochev small{font-size:.7rem;color:var(--soft)}
+.wochev .ohne{opacity:.6}
+.wochng{margin:.75rem 0}
+.wochan #meldung{display:none}
+.kz4+h3{margin-top:1rem}
+.wochan #modi button.an{opacity:.55}
+.wochbes{display:flex;align-items:center;gap:.6rem;width:100%;text-align:left;padding:.6rem .75rem;margin:.5rem 0;border:1px solid color-mix(in srgb,var(--mint) 45%,#2b4b63);border-radius:.6rem;background:color-mix(in srgb,var(--mint) 9%,#0a1928);color:#eef7ff;min-height:2.75rem}
+.wochbes span{flex:1;min-width:0}
+.wochbes small{display:block;color:var(--soft);font-size:.75rem}
+.wochbes .ico{width:1.1rem;height:1.1rem;flex-shrink:0;color:var(--mint)}
+.fakdl{display:grid;gap:.3rem;margin:.35rem 0 .6rem}
+.fakd{display:grid;grid-template-columns:6.2rem minmax(0,1fr);gap:0 .6rem;padding:.4rem .6rem;border-radius:.45rem;background:#0a1928;align-items:baseline}
+.fakd small{color:var(--soft);font-size:.78rem}
+.fakd b{font-weight:600;font-size:.88rem;overflow-wrap:anywhere}
+.fakd>span{grid-column:2;color:var(--soft);font-size:.75rem}
+.fakd.f-nie b,.fakd.f-ng b,.fakd.f-leer b{font-weight:500}
 
 #zurApp{display:inline-flex;align-items:center;gap:7px;color:inherit;text-decoration:none;border-radius:8px;padding:4px 6px;margin:-4px -6px}#zurApp span{font-size:22px;line-height:1;color:#ffe1a0;opacity:.8}#zurApp:hover span,#zurApp:focus-visible span{opacity:1}#zurApp:focus-visible{outline:2px solid #83baff;outline-offset:2px}
