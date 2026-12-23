@@ -162,16 +162,16 @@ async function spur(p, aktion, plan, erg) {
 }
 
 export const kannZurueck = (s) => !!(s && s.stand === STAND.erledigt && s.zurueck && s.zurueck.moeglich && s.ergebnis && s.ergebnis.merk);
-/** Défait les pas réversibles, le dernier d'abord ; s'arrête au premier refus. `nur` : les ids choisis (absent : tous). */
+/** Défait les pas réversibles, le dernier d'abord ; s'arrête au premier refus (une Aufgabe qui reste n'empêche pas de rendre le plan : elle ne tient à rien). `nur` : les ids choisis (absent : tous). */
 export async function handZurueck(ergebnis, { nur = null, onSchritt = null, porten = echtePorten(), accord = villeFristenAn() } = {}) {
   const aus = ergebnis.schritte.map((s) => ({ ...s })), wahl = nur ? new Set(nur) : null;
   const dran = aus.filter((s) => kannZurueck(s) && (!wahl || wahl.has(s.id))).reverse();
-  let ok = 0, schlecht = 0;
+  let ok = 0, schlecht = 0, halt = false;
   for (const s of dran) {
-    if (schlecht) break;
+    if (halt) break;
     const h = handgriff(s.art);
     try { if (accord) await planFrisch(s.art, s.aktion.werte, porten); await h.rueck(s.aktion.werte, s.ergebnis.merk, mitHilfe(porten, s.ruf)); s.stand = STAND.zurueck; s.grund = "Zurückgenommen."; ok += 1; try { await porten.neuLesen(h.neu || []); } catch { /* l'écran relira */ } }
-    catch (e) { schlecht += 1; s.grund = `Rückgängig ging nicht: ${fehlerText(e)}`; }
+    catch (e) { schlecht += 1; halt = s.art !== ART.aufgabe; s.grund = `Rückgängig ging nicht: ${fehlerText(e)}`; }
     if (onSchritt) onSchritt({ ...s });
   }
   const rest = aus.filter((s) => [STAND.erledigt, STAND.wartet, STAND.teil].includes(s.stand)).length;

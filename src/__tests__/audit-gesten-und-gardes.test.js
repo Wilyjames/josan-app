@@ -190,6 +190,8 @@ const SERVEUR_SQL = new Map([
   ["faelligkeit",     ["supabase/migrations/20261108203000_team_anforderungen.sql", 435]],
   // 13.11.2026 · train 37 (s-rouges37) : T25 v3, `wiederherstellung_pruefen` rend `monate_geoeffnet` et `freigaben_entfernt`
   // (lus par lib/backup.js et diagnose/wiederherstellungRueckfrage.js).
+  // 22.12.2026 · C2-KONZEPT-RECHTE P1 : la lecture des Rechte je Baustelle rend `immer_offen` (lu par rechte/baustellenJeKonto.js).
+  ["immer_offen", ["supabase/migrations/20261222150000_rechte_je_baustelle_1222.sql", 80]],
   ["monate_geoeffnet",   ["supabase/migrations/20261112431310_t25_wiederherstellung_spalten_benannt.sql", 72]],
   ["freigaben_entfernt", ["supabase/migrations/20261112431310_t25_wiederherstellung_spalten_benannt.sql", 72]],   // C.rel-cets m1 : la ligne de team_fuer_dich_lesen (l.421), pas celle de team_anforderungen_lesen (l.400)
   // 28.11.2026 · M3 audit KV : `ersetzt_datei_ids` est une COLONNE de kraftstoff_beleg_stellvertretend (text[] NOT NULL,
@@ -205,6 +207,9 @@ const SERVEUR_SQL = new Map([
   // … '{}'), que `zwilling_szenario_vorschau` renvoie sous `heute` et `simuliert` ; lu par leitstand/simulator.js,
   // reglerPremium/modell.js et lib/assistent/wissen/szenario.js. Le repli {} côté client ne sert qu'à la forme d'un refus.
   ["je_profil",       ["supabase/migrations/20261213090000_zwilling_regler.sql", 571]],
+  // 22.12.2026 · « Rechte je Baustelle » : v2_baustelle_rechte_lesen_1222 rend `immer_offen` (jsonb_agg des comptes, coalesce … '[]'),
+  // lu par rechte/baustellenJeKonto.js.
+  ["immer_offen",     ["supabase/migrations/20261222150000_rechte_je_baustelle_1222.sql", 80]],
 ]);
 function preuveServeur(champ) {
   const p = SERVEUR_SQL.get(champ);

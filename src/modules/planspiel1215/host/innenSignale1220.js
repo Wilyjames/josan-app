@@ -28,8 +28,8 @@ export function innenSignaleAn(an = schalterAn) {
   try { return an(INNEN_SIGNALE_1220_SCHALTER) === true; } catch { return false; }
 }
 
-/** Les 13 intérieurs à liste SIGNALE + les deux sections construites ici. */
-export const SIGNALE_LISTE_DOMAENEN = Object.freeze(["antraege", "berichte", "fahrgemeinschaft", "finanzen", "fuhrpark", "kommunikation", "kraftstoff", "material", "qm", "unterkunft", "verwaltung", "wochenplan"]);
+/** Les intérieurs à liste SIGNALE (Projekte depuis le 23.12.2026 : éteint quand la liste fut écrite) + les deux sections construites ici. */
+export const SIGNALE_LISTE_DOMAENEN = Object.freeze(["antraege", "berichte", "fahrgemeinschaft", "finanzen", "fuhrpark", "kommunikation", "kraftstoff", "material", "projekte", "qm", "unterkunft", "verwaltung", "wochenplan"]);
 export const SIGNALE_SEKTION_DOMAENEN = Object.freeze(["mitarbeiter", "baustelle"]);
 
 const txt = (v) => (v == null ? "" : String(v).trim());

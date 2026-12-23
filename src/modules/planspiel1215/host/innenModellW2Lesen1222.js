@@ -11,7 +11,11 @@
 // ============================================================
 import { schalterAn } from "../../../lib/schalterKarte.js";
 import { innenModellAn } from "../../../lib/planspielInnenModell1222.js";
-import { darfInnen } from "../lesen/innen/_innen.js";
+import { fuehrerscheineSicht } from "../../../lib/befaehigungen.js";
+import { isX } from "../../../lib/format.js";
+import { darfInnen, txt, liste, istObj as istO, isoTag, baustellenIndex } from "../lesen/innen/_innen.js";
+import { idVonNameEindeutig } from "../lesen/innen/_schichten.js";
+import { kwGrenzen } from "../lesen/innen/kw.js";
 import { materialAusWeeks } from "./innenBauMaterial1220.js";
 
 const istObj = (v) => !!v && typeof v === "object" && !Array.isArray(v);
@@ -26,10 +30,33 @@ export const fahrtenAuszug = auszug(["id", "datum", "baustelle", "fahrerId", "fa
   mitfahrer: (Array.isArray(f.mitfahrer) ? f.mitfahrer : []).filter(istObj).map(person),
   treffpunkt: f.treffpunkt || f.abfahrtOrt ? "eingetragen" : "",   // l'adresse ne sort pas : seulement si elle est écrite
 }));
-export const fahrzeugeAuszug = auszug(["id", "kennzeichen", "name", "typ", "status", "tuevBis"]);
+export const fahrzeugeAuszug = auszug(["id", "kennzeichen", "name", "typ", "status", "tuevBis", "sitze"]);
+/** Les permis : une ligne par personne, « eingetragen » et le jour de fin ; jamais le numéro ni les classes. */
+export const scheineAuszug = (o) => Object.entries(o).filter(([, f]) => istObj(f)).map(([maId, f]) => ({ maId, eingetragen: !!String(f.nummer == null ? "" : f.nummer).trim(), gueltigBis: f.gueltigBis || null }));
 
-/** La lecture d'un registre `{ [feld]: [...] }`, ou null si le serveur n'a pas répondu. `ports` : pour le banc. */
-export async function registerLesen(schluessel, feld, { ports = null } = {}) {
+export const fzZuordnungenAuszug = auszug(["fahrzeugId", "mitarbeiterId", "von", "bis"]);
+const istStorniert = (d) => /storn|abgesagt|entf/i.test(txt(d && d.status));
+/** La case « Auto » du Wochenplan (perDay.auto, la règle isX de l'app) : qui vient avec une voiture, quel jour, sur quelle Baustelle. Une personne sans
+ *  identifiant sûr n'est pas sortie. null : les semaines n'ont pas été lues. */
+export function autosAusWeeks(weeks, { baustellen = null, mitarbeiter = null } = {}) {
+  if (!Array.isArray(weeks)) return null;
+  const bauId = baustellenIndex(baustellen) || (() => null), idVon = idVonNameEindeutig(mitarbeiter), norm = (n) => txt(n).normalize("NFC").toLowerCase().replace(/\s+/g, " "), aus = [];
+  for (const w of weeks) {
+    const g = istO(w) ? kwGrenzen(isoTag(w.monday)) : null; if (!g) continue;
+    for (const b of liste(w.blocks)) for (let d = 0; istO(b) && d < 7; d++) {
+      const name = txt(liste(b.titles)[d]); if (!name || istStorniert(liste(b.days)[d])) continue;
+      for (const r of liste(b.pers)) {
+        const p = istO(r) ? liste(r.perDay)[d] : null; if (!istO(p) || !isX(p.auto)) continue;
+        const ma = txt(p.maId) || idVon.get(norm(p.gemeldet)) || null;
+        if (ma) aus.push({ datum: g.tage[d], baustelle: bauId(name), ma });
+      }
+    }
+  }
+  return aus;
+}
+
+/** Un registre entier, ou null si le serveur n'a pas répondu ({} : lu, vide). `ports` : pour le banc. */
+async function rohLesen(schluessel, ports) {
   try {
     let p = ports;
     if (!p) {
@@ -38,15 +65,27 @@ export async function registerLesen(schluessel, feld, { ports = null } = {}) {
     }
     const roh = await p.sGet(schluessel, null);
     if (!p.sicher(schluessel) || (roh != null && !istObj(roh))) return null;
-    const v = roh ? roh[feld] : null;
-    return v == null ? [] : Array.isArray(v) ? v : null;
+    return roh || {};
   } catch { return null; }
+}
+/** La lecture d'un registre `{ [feld]: [...] }`, ou null si le serveur n'a pas répondu. */
+export async function registerLesen(schluessel, feld, { ports = null } = {}) {
+  const roh = await rohLesen(schluessel, ports);
+  if (!roh) return null;
+  const v = roh[feld];
+  return v == null ? [] : Array.isArray(v) ? v : null;
+}
+/** Les permis, par la règle de l'écran Fuhrpark (les Dokumente d'abord, l'ancienne fiche en repli). Une des deux lectures manque : null. */
+export async function scheineLesen({ ports = null } = {}) {
+  const [f, v] = await Promise.all([rohLesen("state:fuhrpark", ports), rohLesen("state:verwaltung", ports)]);
+  if (!f || !v) return null;
+  return fuehrerscheineSicht(istObj(f.fuehrerscheine) ? f.fuehrerscheine : {}, v);
 }
 
 /** Les signalements ne sont suivis que sous leur propre clé : sans elle, l'app n'a pas de liste, et « aucun problème » serait faux. */
 const problemListeAn = (an) => { try { return an("unterkunft:meldung_status") === true; } catch { return false; } };
 
-export function jeModellW2Bauen({ lesen = registerLesen, an = schalterAn } = {}) {
+export function jeModellW2Bauen({ lesen = registerLesen, scheine = scheineLesen, an = schalterAn } = {}) {
   const mit = (ansichten, f) => ({ rechte = null, basis = null } = {}) => (darfInnen(rechte, ansichten) ? f(basis) : null);
   const register = (ansichten, schluessel, feld, form) => mit(ansichten, () => Promise.resolve(lesen(schluessel, feld)).then((r) => (Array.isArray(r) ? form(r) : null)));
   const probleme = register(["unterkunft"], "state:unterkunft_probleme", "probleme", problemeAuszug);
@@ -59,6 +98,9 @@ export function jeModellW2Bauen({ lesen = registerLesen, an = schalterAn } = {})
     fahrgemeinschaft: {
       fahrten: register(["fahrgemeinschaft"], "state:fahrgemeinschaft", "fahrten", fahrtenAuszug),
       fahrzeuge: register(["fahrgemeinschaft"], "state:fuhrpark", "fahrzeuge", fahrzeugeAuszug),
+      scheine: mit(["fahrgemeinschaft"], () => Promise.resolve(scheine()).then((r) => (istObj(r) ? scheineAuszug(r) : null))),
+      fzZuordnungen: register(["fahrgemeinschaft"], "state:fuhrpark", "zuordnungen", fzZuordnungenAuszug),
+      autos: mit(["fahrgemeinschaft"], (basis) => (istObj(basis) ? autosAusWeeks(basis.weeks, { baustellen: basis.baustellen, mitarbeiter: basis.mitarbeiter }) : null)),
     },
     material: {
       bedarf: mit(["material", "matverfolgung"], (basis) => {

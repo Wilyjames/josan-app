@@ -26,7 +26,7 @@ describe("Material — l'endroit où il est, l'endroit où il manque", () => {
     expect(lager).toMatchObject({ stufe: "lager", zustand: "offen", frist: "23.12.2026", grund: "4 Stück liegen im Lager und sind noch nicht ausgegeben." });
     expect(lager.gesten.map((g) => g.name)).toEqual(["Ausgabe buchen"]);
     const fehlt = finde(m({ bewegungen: [bw("b", "a1", "ausgabe", 8, { baustelle: "BS Süd" })] }, { bedarf: [b("a1", 5)] }), "bedarf:bs1|a1");
-    expect(fehlt).toMatchObject({ stufe: "bedarf", zustand: "blockiert" }); expect(fehlt.grund).toBe("Es fehlen 3 Stück: 5 gebraucht, 0 auf der Baustelle, 2 frei im Lager.");
+    expect(fehlt).toMatchObject({ stufe: "bedarf", zustand: "blockiert" }); expect(fehlt.grund).toBe("Es fehlen 3 Stück: 5 gebraucht, 0 auf der Baustelle, 2 frei im Lager. Auf BS Süd sind 8 Stück mehr, als der Wochenplan dort braucht.");
   });
   it("deux Baustellen ne se partagent pas deux fois le même Lager : la première date est servie", () => {
     const r = m({}, { bedarf: [b("a1", 7, { baustelle: "bs2", datum: "2026-12-24" }), b("a1", 6)] });

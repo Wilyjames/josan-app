@@ -4,6 +4,7 @@ import { dranBauen, uebergaben } from '../dran.js'
 export const teil = {
   name: 'dran', braucht: [], liefert: ['DRAN'],
   tabellen: ['app_state', 'kv_zeilen', 'zwilling_vertretung', 'tagesbericht_fenster'],
+  schluessel: ['state:ketten', 'state:koordination'], kopieSelbst: ['state:ketten', 'state:koordination'],
   async rechne(K) {
     const [{ LESER }, { koordinationRepository }, { leseFehlerFuer }] = await Promise.all([import('../../../planspiel1215/host/quellen.js'), import('../../../koordination/repository.js'), import('../../../../lib/leseFehler.js')])
     const o = { profil: K.profil, heute: K.heute }, still = (f) => Promise.resolve().then(f).then((r) => (r && !r.fehler && !r.leseFehler ? r : null), () => null)

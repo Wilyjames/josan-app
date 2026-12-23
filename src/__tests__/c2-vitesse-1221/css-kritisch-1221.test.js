@@ -40,8 +40,18 @@ describe("① AUS = aucun plugin ; AN sans liste fraîche = aucun plugin", () =>
     expect(cfg).toContain("import { cssKritischPlugin } from './scripts/lib/css-kritisch-1221.mjs'; import { registerProjektionPlugin }");
     expect(cfg).toContain("PLAN.plugin = [].concat(PLAN.plugin, bootWacheInline(), cssKritischPlugin())");
     expect(cfg).toMatch(/plugins: \[(?:bancOhneProd\(\), )?react\(\), cssKommentarePlugin\(\)\]\.concat\(registerProjektionPlugin\(\), PLAN\.plugin, assetGrenze\(MAX_ASSETS\), faulKarte\(\)\),/);
-    // 22.12 (COORD2, h88, ordre du Chef « tout allumé ») : l'interrupteur est ALLUMÉ dans build-schalter.json.
-    expect(fs.readFileSync(new URL("../../../build-schalter.json", import.meta.url), "utf8")).toContain(`"${CSS_KRITISCH_SCHALTER}": "an"`);
+  });
+  // 22.12, 14:30 (COORD2, hotfix demandé par le Chef) : allumé, l'interrupteur laissait « Profil wählen » (compte à plusieurs
+  // profils, premier démarrage) sans mise en page, 4,1 s au téléphone simulé : la liste ne connaissait que .pw-tile et .pw-out.
+  // Il est retiré de build-schalter.json et ne peut y revenir qu'avec toutes les règles de cet écran.
+  it("l'interrupteur n'est allumé que si la feuille critique habille l'écran « Profil wählen »", async () => {
+    const an = JSON.parse(fs.readFileSync(new URL("../../../build-schalter.json", import.meta.url), "utf8"))[CSS_KRITISCH_SCHALTER] === "an";
+    const klassen = (css) => new Set(css.match(/\.pw-[a-z0-9-]+/g) || []);
+    const { m } = await stilLaden();
+    const voll = klassen(m.css), kritisch = klassen(GEN.css);
+    expect(voll.size).toBeGreaterThan(10);
+    const fehlt = [...voll].filter((k) => !kritisch.has(k)).sort();
+    expect(an ? fehlt : []).toEqual([]);
   });
 });
 

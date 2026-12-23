@@ -1,0 +1,55 @@
+import { describe, it, expect } from 'vitest'
+import { unterkunftHaus, STUFEN, teil } from '../teile/sakra.js'
+import { teilFehler, laufen } from '../lauf.js'
+import { kontextNeu } from '../kontext.js'
+
+const HEUTE = '2026-03-11'
+const e = (id, von, bis, o = {}, daten = {}) => ({ id, baustelle: 'Feld ' + id, von, bis, wahl: 'unterkunft', zurueckgenommen: false, mitarbeiter_id: 'm-' + id, ...o, daten: { mitarbeiterName: 'Test ' + id, nachtSchicht: false, entschiedenAm: '2026-03-01', ...daten } })
+const bau = (o) => unterkunftHaus({ heute: HEUTE, entscheidungen: [], kandidaten: [], haus: { objekte: [] }, haeuser: [], bedarf: { personen: [], summe: { offen: 0, pruefen: 0 } }, ...o })
+const wo = (h, id) => { const o = h.objekte.find((x) => x.id === id); return o && [o.stufe, o.zustand] }
+const person = (name, status, tage, o = {}) => ({ name, maId: 'm-' + name, baustelle: 'Feld ' + name, status, tage, von: tage[0], bis: tage[tage.length - 1], tageText: 'Mi, Do', fehlt: status === 'pruefen' ? ['Startadresse'] : [], ...o })
+
+describe('planspielFassung · direkt · sakra (Unterkunft)', () => {
+  it('hat die Form des Vertrags', () => { expect(teilFehler(teil)).toEqual([]); expect(teil.liefert).toEqual(['SAKRA']); expect(teil.tabellen).toContain('unterkunft_entscheidungen') })
+  it('eine Entscheidung ohne Haus erscheint: heute, vorbei, zurückgenommen', () => {
+    const h = bau({ entscheidungen: [e('a', '2026-03-10', '2026-03-12'), e('b', '2026-03-01', '2026-03-05'), e('c', '2026-03-01', '2026-03-05', { zurueckgenommen: true })] })
+    expect(wo(h, 'unterkunft:a')).toEqual(['bewohnt', 'offen']); expect(wo(h, 'unterkunft:b')).toEqual(['auszug', 'ok']); expect(wo(h, 'unterkunft:c')).toEqual(['problem', 'ohne'])
+    expect(h.antwort).toBe('1 Person ist heute untergebracht. Häuser und Betten sind in der App noch nicht erfasst.'); expect(h.objekte[0].gesten.map((g) => g.name)).toEqual(['Bett zuweisen', 'Belegung ändern'])
+  })
+  it('„Fahrt“ ist kein Bett, „offen“ ist nicht entschieden, Künftiges ist nicht vorbei, ohne Ende läuft weiter', () => {
+    const h = bau({ entscheidungen: [e('f', '2026-03-10', '2026-03-12', { wahl: 'fahrt' }), e('o', '2026-03-12', '2026-03-13', { wahl: 'offen' }), e('k', '2026-03-14', '2026-03-15'), e('u', '2026-03-02', ''), e('s', '2026-03-10', '2026-03-12', {}, { schritt: 'bedarf_bestaetigt' }), e('z', '2026-03-09', '2026-03-12', {}, { schritt: 'beendet' })] })
+    expect(wo(h, 'unterkunft:f')).toBeUndefined(); expect(wo(h, 'unterkunft:o')).toEqual(['bedarf', 'offen']); expect(wo(h, 'unterkunft:k')).toEqual(['zuweisen', 'offen']); expect(wo(h, 'unterkunft:u')).toEqual(['bewohnt', 'offen']); expect(wo(h, 'unterkunft:s')).toEqual(['zuweisen', 'blockiert']); expect(wo(h, 'unterkunft:z')).toEqual(['auszug', 'ok'])
+    expect(h.objekte.filter((o) => o.stufe !== 'auszug').some((o) => /vorbei/.test(o.grund))).toBe(false); expect(h.hinweise.join(' ')).toMatch(/1 Entscheidung lautet „täglich fahren“/)
+  })
+  it('wer schon ein Bett hat, zählt einmal; das Haus wird nicht verneint', () => {
+    const h = bau({ entscheidungen: [e('a', '2026-03-10', '2026-03-12')], haus: { objekte: [{ id: 'bett:h1:B1', art: 'bett', stufe: 'bewohnt' }, { id: 'problem:p', art: 'nachricht', stufe: 'klaeren' }] }, haeuser: [{ id: 'h1', belegungen: [{ maId: 'm-a', name: 'Test a', von: '2026-03-10', bis: '' }] }] })
+    expect(h.objekte.map((o) => [o.id, o.stufe])).toEqual([['bett:h1:B1', 'bewohnt'], ['problem:p', 'problem']]); expect(h.antwort).toBe('1 Person ist heute untergebracht.'); expect(h.hinweise.join(' ')).not.toMatch(/kein Haus/)
+  })
+  it('der Bedarf der Woche kommt aus dem Bildschirm „Bedarf“, ohne Entschiedene und ohne Vergangenes; die Zahl des Bildschirms steht dabei', () => {
+    const h = bau({ entscheidungen: [e('X', '2026-03-10', '2026-03-12', { mitarbeiter_id: null }, { mitarbeiterName: ' test  x' })], bedarf: { summe: { offen: 3, pruefen: 1 }, personen: [person('X', 'offen', [HEUTE], { name: 'Test X', baustelle: 'Feld X' }), person('A', 'offen', [HEUTE, '2026-03-12']), person('B', 'pruefen', ['2026-03-12']), person('V', 'offen', ['2026-03-09']), person('N', 'ohne_bedarf', [HEUTE])] } })
+    expect(h.objekte.filter((o) => o.stufe === 'bedarf').map((o) => [o.name, o.zustand])).toEqual([['A', 'blockiert'], ['B', 'offen']])
+    expect(h.hinweise.join(' ')).toContain('zählt diese Woche 3 offen und 1 mit fehlender Adresse; davon sind 1 schon entschieden und 1 schon vorbei.')
+  })
+  it('dieselbe Person steht nicht zweimal am Bedarf; ohne den Bildschirm bleibt, was das Modell vermutet', () => {
+    const haus = { objekte: [{ id: 'ohnebett:m-A', art: 'person', name: 'A', stufe: 'bedarf', links: ['mitarbeiter:m-A'] }, { id: 'ohnehaus:Feld A', art: 'baustelle', stufe: 'bedarf' }] }
+    const b = { summe: { offen: 2, pruefen: 0 }, personen: [person('A', 'offen', [HEUTE]), person('A', 'offen', ['2026-03-12'], { baustelle: 'Feld Z' })] }
+    const h = bau({ haus, haeuser: [{ id: 'h' }], bedarf: b }); expect(h.objekte.map((o) => o.id)).toEqual(['bedarf:m-A:Feld A', 'bedarf:m-A:Feld Z']); expect(h.antwort).toMatch(/Bei 1 Person ist der Bedarf/)
+    expect(bau({ haus, haeuser: [{ id: 'h' }], bedarf: null }).objekte.map((o) => o.id)).toEqual(['ohnebett:m-A', 'ohnehaus:Feld A'])
+  })
+  it('ein Kandidat erscheint, bis er entschieden, entfernt oder vorbei ist', () => {
+    const k = (id, von, bis, o) => ({ ...e(id, von, bis), wahl: undefined, ...o })
+    const h = bau({ entscheidungen: [e('b', '2026-03-12', '2026-03-13')], kandidaten: [k('a', '2026-03-12', '2026-03-13'), k('b', '2026-03-12', '2026-03-13'), k('c', '2026-03-12', '2026-03-13', { entfernt: true }), k('d', '2026-03-01', '2026-03-02')] })
+    expect(h.objekte.filter((o) => /^kandidat/.test(o.id)).map((o) => o.id)).toEqual(['kandidat:a'])
+  })
+  it('nicht gelesen ist nicht leer', () => {
+    const h = unterkunftHaus({ heute: HEUTE }); expect(h.antwort).toMatch(/nicht vollständig gelesen/); expect(h.nichtGelesen).toHaveLength(5); expect(h.hinweise).toEqual([]); expect(h.achse.stufen).toEqual(STUFEN)
+  })
+  it('kein Betrag, keine Adresse und kein Angebotsname verlassen den Teil', () => {
+    const h = bau({ entscheidungen: [e('a', '2026-03-10', '2026-03-12', {}, { kostenEuro: 987654, angebotName: 'Geheimhof', notiz: 'privat', lien: 'http://x' })] }); expect(JSON.stringify(h)).not.toMatch(/987654|Geheimhof|privat|http/)
+  })
+  it('ohne Sakra-Modell ist der Teil gescheitert, nicht leer', async () => {
+    const K = kontextNeu({ jetzt: Date.UTC(2026, 2, 11, 9) }), I = { innenLesen: async () => ({ art: 'fehler' }) }
+    const q = { name: 'q', braucht: [], liefert: ['Q', 'I', 'IQ'], tabellen: [], rechne: async () => ({ Q: {}, I, IQ: {} }) }
+    const { bericht } = await laufen(K, [q, teil]); expect(bericht[1]).toMatchObject({ zustand: 'fehler', grund: 'Sakra: nicht gelesen' }); expect(K.werte.has('SAKRA')).toBe(false)
+  })
+})

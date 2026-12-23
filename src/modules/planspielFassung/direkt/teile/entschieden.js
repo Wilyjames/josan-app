@@ -6,6 +6,7 @@ export const teil = {
   name: 'entschieden', braucht: [], gern: ['STUNDE', 'RECHTE'], liefert: ['ENTSCHIEDEN'],
   // une décision prise depuis la ville sonne par la clé qu'elle change (plan, Aufgabe, véhicule …), le Verlauf lui-même ne sonne pas : d'où « app_state » entier, et l'heure en rattrapage
   tabellen: ['app_state', 'event_log', 'zwilling_auftraege', 'schicht_bestaetigungen', 'unterkunft_entscheidungen', 'uhr'],
+  schluessel: ['app:stammdaten', 'state:conf2', 'state:unterkunft_entscheidungen'], kopieSelbst: ['state:conf2', 'state:unterkunft_entscheidungen'],
   async rechne(K) {
     const [{ sGet }, { leseFehlerFuer }, { namensSchluessel }, V, { verlaufGanzAus }, H, { ablaufName, schrittName, istLohnAblauf }, { innenStammdatenLesen }] = await Promise.all([import('../../../../lib/storage.js'), import('../../../../lib/leseFehler.js'), import('../../../../lib/format.js'), import('../../../../lib/verlaufTabelle.js'), import('../../../../lib/verlaufGanzAus.js'),
       import('../../../planspiel1215/host/plan1222/hand/tagebuch.js'), import('../../../planspiel1215/host/plan1222/motor/_form.js'), import('../../../planspiel1215/host/innen.js')])

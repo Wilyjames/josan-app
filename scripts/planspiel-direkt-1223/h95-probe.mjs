@@ -1,6 +1,7 @@
 // C4-ABNAHME-2 · Seite von 02:50 (h95): « Zusage da, aber Bett, Fahrzeug, Weg oder Material fehlt » an der wirklich geöffneten Seite, 1440 und 390.
 //   python3 montieren.py <bus>/docs/plan-1217/planspiel-direkt-1223 <ordner> && node h95-probe.mjs <ordner>/seite.html [bilder-ordner]     NUR=teil filtert
 //   Dieselben Proben am AUSGELIEFERTEN Programm: node h95-probe.mjs <dist-ordner mit planspiel-fassung/ und _headers> [bilder]  mit DATEN=<{d1,d2,d3}.json> (Muster, nie echte Daten)
+// K8, 23.12.: Der Fall F1 (Teamfahrzeug in der Werkstatt, stillgelegt) prüft das Fahrzeug, das der Weg wirklich nimmt : vor dem Ja und mit neuen Daten nach der Zusage.
 // Es wird geklickt wie ein Mensch (Finger bei 390). Die Welt wird nur für die Fälle « Material » verändert, und dann rechnet der echte Rechenkern der Seite.
 import { createRequire } from 'node:module'; import fs from 'node:fs'; import path from 'node:path'; import os from 'node:os'; import zlib from 'node:zlib'; import http from 'node:http';
 const { chromium } = createRequire(import.meta.url)('playwright');
@@ -40,7 +41,6 @@ for (const [name, art] of [['Fahrzeug fällt nach der Zusage aus', 'fz'], ['Pers
 await probe('Fahrzeug fällt nach der Abfahrt aus: keine Ankunft', mit(quelle, async (p, w, f) => { const { i } = await nimm(p, w, FRUEH, 0); await abfahrt(p, w, i); await p.evaluate((i) => { AN.setze('fz', AN.genommen[i].o.x.wahl[0].fz.f, 1); NEHMEN.zeig(i); }, i); await p.waitForTimeout(400); await abfahrt(p, w, i); const s = await stand(p, i); if (s.ist !== 1) f.push('Schritte gemeldet: ' + s.ist); if (s.m.sicher) f.push(s.m.sicher + ' Min. gesichert'); }));
 // der echte Rechenkern: das Fahrzeug, das am Weg « bleibt », steht in der Werkstatt ; und: die Betten sind nicht gelesen
 { const p = await auf(1440, quelle), { i } = await nimm(p, 1440, BETT, 0); WO.bleibt = await p.evaluate((i) => FZN(AN.genommen[i].o.x.wahl.find((s) => s.fz && s.fz.art === 'bleibt').fz.f), i); await p.close(); }
-// F1, Fälle von K8 (ac375256c05): mein erster Fall war falsch, er setzte ein Fahrzeug fest, das der Kern dann gar nicht mehr nahm
 for (const [status, wort] of [['werkstatt', /Werkstatt/], ['stillgelegt', /stillgelegt/i]]) {
   // vor dem Ja: Der Kern nimmt ein solches Fahrzeug in keinen Weg auf (er tauscht Fahrzeug oder Person). Geprüft wird das Fahrzeug, das der Weg wirklich nimmt.
   await probe('Teamfahrzeug ' + status + ' vor dem Ja: steht in keinem Weg', mit(welt(status, (w) => { const kurz = (x) => String(x).replace(/\W/g, ''), r = w.fahrzeug.fahrzeuge.find((q) => kurz(WO.bleibt).includes(kurz(q.eigenschaften.kennzeichen))); if (!r) throw new Error('kein Teamfahrzeug'); r.eigenschaften = { ...r.eigenschaften, status }; }), async (p, w, f) => { const { i } = await nimm(p, w, BETT, 0); if (i < 0) { f.push('kein Weg'); return; } if (await p.evaluate(([i, s]) => AN.genommen[i].o.x.wahl.some((q) => q.fz && FZN(q.fz.f) === s), [i, WO.bleibt])) f.push('das Fahrzeug steht noch im Weg'); }));

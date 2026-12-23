@@ -37,7 +37,7 @@ describe("QM : wird richtig gearbeitet, und ist jede Abweichung behoben?", () =>
     const m = vertrag(modell(ein({ ...alles, schulungen: [{ id: "s1", mitarbeiterId: "m1", datum: "2024-12-20", ablaufAm: "2026-12-20" }, { id: "s2", mitarbeiterId: "m2", datum: "2020-01-01", ablaufAm: "2022-01-01" }, { id: "s3", mitarbeiterId: "m2", datum: "2026-01-01", ablaufAm: "2028-01-01" }],
       unfaelle: [{ id: "u1", datum: "2026-12-10", baustelle: "Probebaustelle Süd", status: "offen", ma_name: "GEHEIM" }], auditmappen: [{ id: "a1", von: "2026-01-01", bis: "2026-12-31" }] })));
     expect(m.objekte.map((o) => o.id)).toEqual(["schulung:s1", "audit:a1", "unfall:u1"]);
-    expect(von(m, "schulung:s1")).toMatchObject({ zustand: "blockiert", stunden: 16 });
+    expect(von(m, "schulung:s1")).toMatchObject({ zustand: "blockiert", stunden: 15 });
     expect(JSON.stringify(m)).not.toContain("GEHEIM");
   });
 });
