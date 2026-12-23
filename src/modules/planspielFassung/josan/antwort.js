@@ -124,6 +124,14 @@ async function einspringen(q, b, rechne, { heute, fallOffen, liste }) {
   return fertig([satz(r.opt.length ? `Für ${zahl(ids.length, 'offene Schicht', 'offene Schichten')} ${wo} gibt es diese Wege.` : `Für ${zahl(ids.length, 'offene Schicht', 'offene Schichten')} ${wo} gibt es keinen Ersatz: ${ende((r.ohne && r.ohne.text) || 'kein Weg gefunden')}`), ...karten(r.opt.slice(0, 3).map((x, i) => wegKarte(x, i, b)), WEGE), grenze(NUR_GERECHNET)], [offnen({ haus: 'g2', raum: 'Hier hakt es' }, 'Im Planspiel öffnen: Besetzt')])
 }
 
+/** Sans la ville : la réponse du Wochenplan (wissen/szenario.js, la même durée), suivie de la même liste. null : l'appelant garde la réponse du Wochenplan. */
+export async function wennOhneStadt(q, liste, alt, { heute, namen }) {
+  if (andereWoche(q.wer)) return null
+  const g = finde(q.wer, namen); if (!g || g.mehrere) return null
+  const sonntag = plusTage(heute, (7 - new Date(heute + 'T12:00:00Z').getUTCDay()) % 7), r = await liste({ person: namen[g.i], von: heute, bis: sonntag }); if (!r || !r.gelesen || !r.stellen.length) return null
+  const f = alt(); return { ...f, saetze: [...L(f.saetze).filter((s) => !/Planungsassistent/.test(s.text || '')).map((s) => (s.kopf ? { ...s, text: `${s.text} ${ersatzZahl(r.stellen)}` } : s)), ...karten(r.stellen.map((s) => ersatzKarte(s)), LISTE), grenze(NUR_GERECHNET)] }
+}
+
 async function wenn(q, b, rechne, { heute, echt = heute, liste }) {
   if (andereWoche(q.wer)) return null
   if (!b.D1 || !b.kern) return fertig([satz('Der Wochenplan der Stadt ist gerade nicht gelesen. Ich kann den Ausfall nicht spielen.')])
