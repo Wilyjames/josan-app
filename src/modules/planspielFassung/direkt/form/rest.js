@@ -1,6 +1,6 @@
 // Fälle, Verlauf, die neun Motoren, Profile, Signale, Abläufe und Einstellungen: aus dem, was die Teile rechnen, wird D2 (Werkstatt: bauer/rest.mjs). Rein: kein Lesen, keine Uhr.
 // Jeder Abschnitt steht für sich: Fehlt sein Teil oder bricht seine Form, ist er `null` und steht mit seinem Grund in `ng` („nicht gelesen“). Nie eine erfundene Null.
-import { s, zc } from './worte.js'
+import { s, zc } from './worte.js'; import { ueberblickDazu } from './ueberblick.js'
 import { dranFuerFall } from '../dran.js'
 import { WER } from '../faelle/lage.js'
 
@@ -128,7 +128,7 @@ function einstellen(S) {
  * Alles zusammen. `D1`, `KENN` (Kennung → Plätze) und `mitarbeiter` (Stammdatei, in der Reihenfolge von D1) sind Pflicht; jeder andere Teil darf fehlen.
  * → D2 { f, e, t, w, hl, ar, t0, zs, za, m, um, sh, pr, si, ab, ei } ; fehlt etwas, dazu `ng`: [[Abschnitt, Grund] …].
  */
-export function restForm({ D1, KENN, mitarbeiter, heute, kw, jetzt, BAU = null, VERLAUF = null, FAELLE = null, MOTOREN = null, STUNDE = null, PROFILE = null, SIGNALE = null, ABLAEUFE = null, EINSTELLEN = null, kommtH = null, haltS = null, DRAN = null }) {
+export function restForm({ D1, KENN, mitarbeiter, heute, kw, jetzt, BAU = null, VERLAUF = null, FAELLE = null, MOTOREN = null, STUNDE = null, PROFILE = null, SIGNALE = null, ABLAEUFE = null, EINSTELLEN = null, kommtH = null, haltS = null, DRAN = null, FRISTWERK = null }) {
   const ng = [], F = finder(D1, mitarbeiter)
   const teil = (name, da, fn) => { if (!da) { ng.push([name, 'nicht gelesen']); return null } try { return fn() } catch (e) { ng.push([name, String((e && e.message) || e).slice(0, 160)]); return null } }
   const v = teil('verlauf', VERLAUF, () => verlaufTeil(VERLAUF, D1, KENN, F, kw, jetzt)) || { e: null, t: [], w: [], hl: [], ar: [], t0: jetzt, zs: [], za: null }
@@ -141,5 +141,5 @@ export function restForm({ D1, KENN, mitarbeiter, heute, kw, jetzt, BAU = null, 
   const D2 = { f, e: v.e, t: v.t, w: v.w, hl: v.hl, ar: v.ar, t0: v.t0, zs: v.zs, za: v.za, m, um: s(MOTOREN && MOTOREN.quelle), sh: teil('stunde', STUNDE, () => stunde(STUNDE, KENN)), pr: teil('profile', PROFILE, () => profile(PROFILE)), si: teil('signale', SIGNALE, () => signale(SIGNALE)), ab: teil('ablaeufe', ABLAEUFE, () => ablaeufe(ABLAEUFE)), ei: teil('einstellen', EINSTELLEN, () => einstellen(EINSTELLEN)) }
   if (VERLAUF && VERLAUF.abgeschnitten) ng.push(['verlauf', 'nur die letzten Einträge gelesen'])
   if (ng.length) D2.ng = ng
-  return D2
+  return ueberblickDazu(D2, { faelle, ABLAEUFE, DRAN, PROFILE, FRISTWERK })
 }
