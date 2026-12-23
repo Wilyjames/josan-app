@@ -545,6 +545,7 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
       "smart/RelaisVoll",   // S2-HANDELN (23.12, josan:zwilling_eins_1223) : `r` undefined = éteint → null ; pas lu et liste vide se DISENT ; peint nourri : josan-handeln-1223/relais-rendu.test.jsx
       "diagnose/SystemLage", "verwaltung/PersonalLage",   // A3 INFO-STANDARD (23.12, personal:lage_zuerst_1223) : clé AUS → rien rendu
       "ln/BoxDateienKnopf",   // A2-TERRAIN (23.12, ln:box_datei_zuerst_1223) : rien à ouvrir → null ; peint nourri : ln/__tests__/a2-terrain-1223-box-datei-zuerst
+      "fuhrpark/LetzteUebergaben1223",   // CSS-BUERO (23.12, ressourcen:info_1223) : sans véhicule lu → null ; peint nourri : fuhrpark/__tests__/a4-letzte-uebergabe-1223
       "tagesbericht/TagLage",   // A2-TERRAIN (23.12, tagesbericht:lage_zuerst_1223) : rapport pas lu → null ; peint nourri : tagesbericht/__tests__/a2-terrain-1223-tag-lage
       "projekte/HerkunftKopie", "projekte/NichtZugeordnet", "projekte/ProjektUnklar", "projekte/ProjektAuftrag" /* 23.12 : ohne Projekt `if (!id) return null` */,   // V2 §5.4 (22.12, concept:v2_identitaet_1222) : pas une copie, rien de non attribué, pas d'ambiguïté → null ; peints nourris : projekte/__tests__/identitaet-1222
       "einsatzsteuerung/UnterkunftStand1222", "ln/ZeitbefundZumLn",   // V2 §4.2 (22.12, concept:v2_parcours_1222) : aucun besoin de lit, clé AUS ou rien en attente → null ; peints nourris : v2/modell/__tests__/parcours-verlaengert-1222
