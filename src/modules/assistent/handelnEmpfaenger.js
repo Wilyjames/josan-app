@@ -20,7 +20,7 @@ const txt = (v) => String(v == null ? "" : v).trim();
 const klein = (v) => txt(v).toLowerCase();
 const gross = (s) => (s ? s[0].toUpperCase() + s.slice(1) : s);
 const worte = (s) => klein(s).split(/[^\p{L}\p{N}-]+/u).filter(Boolean);
-export const GRUPPE = Object.freeze({ PERSONEN: "personen", UNBESTAETIGT: "unbestaetigt", NACHWEIS: "nachweis", TEAM: "team" });
+export const GRUPPE = Object.freeze({ PERSONEN: "personen", UNBESTAETIGT: "unbestaetigt", NACHWEIS: "nachweis", TEAM: "team", TAUSCH: "tausch" });
 const ANSICHT = Object.freeze({ unbestaetigt: "unbest", nachweis: "dokumente", team: "plan" });
 export const ERINNERT_TUER = "bestaetigungErinnert";
 const ZU_VIELE = 200;
@@ -153,7 +153,8 @@ function planBefehl(befehl, satz, welt, jetzt) {
   const namen = personen.map((p) => p.name); const args = { was, personen: namen, iso, person: namen.join(" und "), ort: null, zeit: { datum: { jahr: Number(iso.slice(0, 4)), monat: Number(iso.slice(5, 7)), tag: Number(iso.slice(8, 10)) } }, funktion: null };
   const r = tauschPlaetze({ weeks: wochenVon(welt), args, stammdaten: sd });
   const wohin = r.ok ? [[r.a.name, r.pb], [r.b.name, r.pa]].map(([n, p]) => `${n}: ${p.baustelle} (${txt(p.z.funktion) || "ohne Funktion"})`) : [];
-  return { ...befehl, titel, auftrag: { ...befehl.auftrag, titel, schritte: [{ ...s0, args, text: `${namen.join(" und ")} am ${anzeigeTag(iso)} im Plan tauschen` }],
+  return { ...befehl, titel, gruppe: { art: GRUPPE.TAUSCH, args }, wartetAufJa: true, blockiert: true, entwurf: { art: "schicht", zeilen: [["Person", namen.join(" und ")], ["Wann", anzeigeTag(iso)]] }, pruefungen: [{ art: "tausch", stand: "offen", text: "Der Tausch wird geprüft …" }],
+    auftrag: { ...befehl.auftrag, titel, schritte: [{ ...s0, args, text: `${namen.join(" und ")} am ${anzeigeTag(iso)} im Plan tauschen` }],
     vorschau: [...wohin, "Beide Zeilen im Wochenplan in einem Schritt schreiben", "Den Vorgang im Verlauf eintragen"] } };
 }
 
@@ -179,7 +180,7 @@ export function empfaengerBefehl(befehl, satz, { welt = null, jetzt = new Date()
  */
 export async function empfaengerLesen(befehl, opt = {}) {
   let r;
-  try { r = await lesenUndBauen(befehl, opt); } catch { r = { ...befehl, blockiert: true, pruefungen: [...(befehl.pruefungen || []).filter((p) => p && p.art === "autonomie"), nein("Die Empfänger sind nicht gelesen. Es wird nichts gesendet.")] }; }
+  try { r = await lesenUndBauen(befehl, opt); } catch { r = { ...befehl, blockiert: true, pruefungen: [...(befehl.pruefungen || []).filter((p) => p && p.art === "autonomie"), nein(befehl.gruppe && befehl.gruppe.art === GRUPPE.TAUSCH ? "Der Tausch ist nicht geprüft. Es wird nichts getauscht." : "Die Empfänger sind nicht gelesen. Es wird nichts gesendet.")] }; }
   if (!r || !r.gruppe || !/:vorbereitet$/.test(txt(befehl.auftrag && befehl.auftrag.id))) return r;
   // La Stufe ne permet que de préparer : les personnes et le texte se lisent, l'ordre reste « ouvrir l'écran ».
   return { ...r, auftrag: befehl.auftrag, blockiert: false, pruefungen: r.pruefungen.map((p) => (p.stand === "verweigert" ? { ...p, stand: "offen" } : p)) };
@@ -187,6 +188,7 @@ export async function empfaengerLesen(befehl, opt = {}) {
 async function lesenUndBauen(befehl, { welt = null, kontext = null, tueren = null, jetzt = new Date(), lesen = unbestaetigtLesen } = {}) {
   const g = befehl && befehl.gruppe;
   if (!g) return befehl;
+  if (g.art === GRUPPE.TAUSCH) return (await import("./handelnTausch.js")).tauschLesen(befehl, { welt });
   const autonomie = (befehl.pruefungen || []).filter((p) => p && p.art === "autonomie");
   const halt = (text, zeilen = []) => ({ ...befehl, blockiert: true, entwurf: { art: "nachfassen", zeilen: [...zeilen, ...(g.text ? [["Text", g.text]] : [])] }, pruefungen: [...autonomie, nein(text)] });
   const menue = (() => { try { return ansichtenVon(kontext && kontext.drole) || []; } catch { return []; } })();

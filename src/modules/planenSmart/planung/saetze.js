@@ -7,7 +7,7 @@ import { norm, wort, personenIm } from "../gemeinsam/namen.js";
 import { planSatz, istPlanSatz, wochentagAus } from "../../../lib/planung/planSatz.js";
 import { emptyBlock } from "../../../lib/woche.js";
 import { vorschlagLauf, vorschlagGruende, uebergangenText, OFFEN_GRUND } from "../../../lib/planung/wochenVorschlag.js";
-import { clean, namensSchluessel } from "../../../lib/format.js";
+import { clean, namensSchluessel } from "../../../lib/format.js"; import { dayDate, isoWeek } from "../../../lib/dates.js";
 import { STRATEGIE, planungsDistanz, MATRIX_ART } from "../../einsatzsteuerung/logic.js";
 
 export const ART = Object.freeze({ PLANEN: "planen", FUELLEN: "fuellen", ERSATZ: "ersatz", TAUSCH: "tausch", DUPLIZIEREN: "duplizieren", WOCHE_KOPIEREN: "woche_kopieren",
@@ -35,14 +35,23 @@ export function baustelleIm(text, week) {
 const TAGE = ["montag", "dienstag", "mittwoch", "donnerstag", "freitag", "samstag", "sonntag"], TAG_RE = "(montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonnabend|sonntag)";
 const tagNr = (w) => (w === "sonnabend" ? 5 : TAGE.indexOf(w));
 /** Les jours nommés : « Montag bis Freitag », « Montag, Mittwoch und Freitag », « am Freitag ». */
-export function tageIm(text) {
+export function tageIm(text, week = null) {
+  const dat = week ? datumIm(text, week) : null; if (dat) return dat.d == null ? [] : [dat.d];   // « am 24.12.2026 » : la date décide
   const n = norm(text), r = new RegExp(`${TAG_RE}\\s*(?:bis|-)\\s*(?:zum\\s+)?${TAG_RE}`).exec(n);
   if (r) { const a = tagNr(r[1]), b = tagNr(r[2]); return a <= b ? Array.from({ length: b - a + 1 }, (_, i) => a + i) : []; }
   const l = [...n.matchAll(new RegExp(TAG_RE, "g"))].map((m) => tagNr(m[1]));
   return l.length ? [...new Set(l)] : wochentagAus(text) != null ? [wochentagAus(text)] : [];
 }
+/** Une date écrite TT.MM. ou TT.MM.JJJJ → { d } dans la semaine affichée, { d: null } dans une autre ; aucune date : null. */
+export function datumIm(text, week) {
+  const l = [...String(text || "").matchAll(/(?:^|[^\d.])(\d{1,2})\.(\d{1,2})\.(\d{4})?(?!\d)/g)]; if (l.length !== 1 || !week || !week.monday) return null;   // deux dates : une période, qu'on ne devine pas
+  const [, t, m, j] = l[0].map((x) => (x == null ? null : Number(x) || x));
+  for (let d = 0; d < 7; d += 1) { const x = dayDate(week.monday, d); if (x.getDate() === t && x.getMonth() + 1 === m && (j == null || x.getFullYear() === j)) return { d }; }
+  return { d: null };
+}
 const kwIm = (n) => { const m = /\b(?:kw|woche|kalenderwoche)\s*(\d{1,2})\b/.exec(n); return m ? Number(m[1]) : null; };
-export const kwVon = (week) => { const m = /(\d{1,2})/.exec(String((week && week.tag) || "")); return m ? Number(m[1]) : null; };
+/** Le numéro de semaine : du lundi (le nom d'une semaine peut commencer par une date, « 21.12. – 27.12. ») ; sans lundi, « KW 52 » dans le nom. */
+export const kwVon = (week) => { const mo = week && week.monday ? isoWeek(dayDate(week.monday, 0)) : null; if (Number.isFinite(mo)) return mo; const m = /(\d{1,2})/.exec(String((week && week.tag) || "")); return m ? Number(m[1]) : null; };
 
 const STRATEGIE_WORT = [[/ausgewogen|standard/, STRATEGIE.AUSGEWOGEN], [/gunstig|guenstig|billig/, STRATEGIE.GUENSTIG], [/wenig\w*\s+(?:wie\s+moglich\s+)?ander|wenigste|stabil/, STRATEGIE.WENIGSTE_AENDERUNGEN],
   [/gemeldet|freiwillig/, STRATEGIE.FREIWILLIGE], [/erfahren|erfahrung/, STRATEGIE.ERFAHRUNG], [/gleichmassig|gerecht|verteil/, STRATEGIE.LAST_TEILEN]];
@@ -52,7 +61,7 @@ export function satzLesen(text, { week = null, stammdaten = null } = {}) {
   const n = norm(text);
   if (!n.trim()) return null;
   const frage = (f, extra = {}) => ({ art: ART.RUECKFRAGE, frage: f, ...extra });
-  const P = personenIm(text, stammdaten), B = baustelleIm(text, week), tage = tageIm(text), kw = kwIm(n), fremd = kw != null && kwVon(week) != null && kw !== kwVon(week);
+  const P = personenIm(text, stammdaten), B = baustelleIm(text, week), tage = tageIm(text, week), kw = kwIm(n), dat = datumIm(text, week), fremd = (kw != null && kwVon(week) != null && kw !== kwVon(week)) || (!!dat && dat.d == null);
   const eine = () => (P.personen.length === 1 ? null : P.mehrdeutig.length ? frage(FRAGE.PERSON, { auswahl: P.mehrdeutig[0] }) : frage(FRAGE.PERSON));
   const bau = () => (!B ? frage(FRAGE.BAUSTELLE) : B.mehrdeutig ? frage(FRAGE.BAUSTELLE, { auswahl: B.mehrdeutig }) : null);
 
@@ -65,6 +74,7 @@ export function satzLesen(text, { week = null, stammdaten = null } = {}) {
   if (/\bduplizier|\bkopier/.test(n)) { const f = bau(); if (f) return f; if (tage.length < 2) return frage(FRAGE.ZWEI_TAGE);
     const l = [...n.matchAll(new RegExp(TAG_RE, "g"))].map((m) => tagNr(m[1])), nach = /\bauf\b.*\bbis\b/.test(n) ? tageIm(n.slice(n.indexOf(" auf "))) : l.slice(1); const von = l[0];
     const bi = B.kaesten.find((x) => clean(((week.blocks[x] || {}).titles || [])[von])); return { art: ART.DUPLIZIEREN, bi: bi ?? B.kaesten[0], baustelle: B.titel, von, nach: [...new Set(nach)].filter((d) => d !== von) }; }
+  if (dat && dat.d == null && /\btausch|\bersatz\b|\bersetz/.test(n)) return frage(FRAGE.ANDERE_WOCHE);
   if (/\btausch/.test(n)) return P.personen.length !== 2 ? frage(FRAGE.ZWEI_PERSONEN, P.mehrdeutig.length ? { auswahl: P.mehrdeutig[0] } : {}) : tage.length !== 1 ? frage(FRAGE.TAG) : { art: ART.TAUSCH, a: P.personen[0], b: P.personen[1], d: tage[0] };
   if (/\bersatz\b|\bersetz/.test(n)) return eine() || { art: ART.ERSATZ, person: P.personen[0], tage: tage.length ? tage : null };
   if (/\bwas (?:ware|passiert)\b.*\bwenn\b|\bfallt\b.*\baus\b|\bkrank\b/.test(n)) return eine() || { art: ART.WENN, person: P.personen[0] };
@@ -105,6 +115,9 @@ export function stellenVon(week, name, tage = null) {
   return out.sort((a, b) => a.d - b.d || a.bi - b.bi);
 }
 
+/** Le verdict d'un échange, le MÊME ici et chez Josan (assistent/handelnTausch.js) : `geht` seulement si les deux côtés tiennent ET que tout a été jugé. */
+export const TAUSCH_UNGEPRUEFT = "Nicht geprüft: Fahrzeug, Fahrt und Bett sind nicht gelesen. Darum gibt es hier kein Ja.";
+export const tauschGeht = (r) => !!(r && r.seiten && !r.ungeprueft && r.seiten.every((s) => s.ok));
 /** « Tausche A und B am Freitag » : chaque côté est jugé dans la semaine D'APRÈS (l'autre a déjà changé de place), par la porte et la règle du Planspiel.
  *  → { seiten: [{ stelle, kommt, geht, ok, text, fakten }] } | { fehlt: name } | { mehrere: name } */
 export function* tauschLauf({ week, a, b, d, ctxFuer, gewichte = null, stammdaten = null, richter = null }) {
@@ -113,16 +126,17 @@ export function* tauschLauf({ week, a, b, d, ctxFuer, gewichte = null, stammdate
   if (!sb.length) return { fehlt: b };
   if (sa.length > 1 || sb.length > 1) return { mehrere: sa.length > 1 ? a : b };
   const alle = ((stammdaten && stammdaten.mitarbeiter) || []).map((m) => clean(m && m.name)).filter(Boolean), idVon = (n) => ((stammdaten && stammdaten.mitarbeiter) || []).find((m) => namensSchluessel(m.name) === namensSchluessel(n))?.id || "";
-  const seiten = [];
+  const seiten = []; let ungeprueft = false;
   for (const [hier, dort, kommt, geht] of [[sa[0], sb[0], b, a], [sb[0], sa[0], a, b]]) {
     const sim = structuredClone(week), zelle = (s) => sim.blocks[s.bi].pers[s.pi].perDay[s.d];
     Object.assign(zelle(hier), { gemeldet: "", abgerechnet: "", maId: "" }); Object.assign(zelle(dort), { gemeldet: geht, abgerechnet: "", maId: idVon(geht) });
     const v = yield* vorschlagLauf({ week: sim, ctxFuer, gewichte, tage: [d], kaesten: [hier.bi], ausgeschlossen: alle.filter((x) => namensSchluessel(x) !== namensSchluessel(kommt)), richter });
+    if (!v.gemessen || v.machbarGelesen === false) ungeprueft = true;   // pas lu n'est ni un oui ni un non
     const z = v.gemessen ? v.zeilen.find((x) => x.bi === hier.bi && x.pi === hier.pi && x.d === d) : null, u = z && z.uebergangen.find((x) => namensSchluessel(x.name) === namensSchluessel(kommt));
     const ok = !!(z && z.vorschlag && namensSchluessel(z.vorschlag) === namensSchluessel(kommt));
     seiten.push({ stelle: hier, kommt, geht, ok, fakten: ok ? z.fakten : null, grund: ok ? null : u || (z && z.hindernis ? { text: z.hindernis.text, grund: "machbar" } : null) });
   }
-  return { seiten };
+  return { seiten, ...(ungeprueft ? { ungeprueft: true } : {}) };
 }
 export const tauschGrundText = (s, t = (x) => x) => (s.grund ? uebergangenText(s.grund, t) : t("die Planungsregel lässt es nicht zu"));
 
