@@ -14,7 +14,7 @@ import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { istFehler } from "../repository.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
-import { AKTION_TEXT, STUFE_TEXT, SCHUTZ_TEXT } from "../netzSteuerung.js";
+import { AKTION_TEXT, STUFE_TEXT, SCHUTZ_TEXT } from "../netzSteuerung.js"; import { tiefZu } from "../../../lib/planspielRecht1223.js"; import NurAnsehen from "../../zwillingRegler/NurAnsehen.jsx";
 import { schrittRepository, schrittAenderung, schrittPlan, schrittErgebnis, steuerungErgebnis, aenderungText, schrittVersionZeilen, schrittFehler,
   SCHRITT_TEXT, ARTEN, KATEGORIEN, GRUND_MIN, GRUND_MAX, ENDE_KATALOG } from "../schrittSteuerung.js";
 
@@ -79,7 +79,7 @@ export default function SchrittSteuerung({ verlauf = null, modelle = [], steueru
   const [sim, setSim] = useState(null);   // { a, r, p, id, schluessel }
   const [meldung, setMeldung] = useState(null);
   const [laeuft, setLaeuft] = useState(false);
-  const [gesperrt, setGesperrt] = useState(false);
+  const [gesperrt, setGesperrt] = useState(false), nurSehen = tiefZu();
   const rechnung = useRef(null);   // le calcul en cours ({ abbrechen }) : arrêté à « Verwerfen » et au démontage
   useEffect(() => () => { if (rechnung.current) rechnung.current.abbrechen(); }, []);
 
@@ -254,8 +254,8 @@ export default function SchrittSteuerung({ verlauf = null, modelle = [], steueru
               <div className="tb-ablauf-aktion sst-schritt-gesten">
                 <button type="button" className="tb-knopf" data-schritt-geste="simulieren" disabled={laeuft || !a || !!a.fehler || !grundOk}
                   title={!grundOk ? tt(SCHRITT_TEXT.grund_fehlt) : warten} onClick={simulieren}>{tt("Simulieren")}</button>{" "}
-                <button type="button" className="tb-knopf-prim" data-schritt-geste="uebernehmen" disabled={laeuft || !simAktuell || !grundOk}
-                  title={!simAktuell ? tt("Erst simulieren.") : warten} onClick={uebernehmen}>{tt("Übernehmen")}</button>{" "}
+                {nurSehen ? <NurAnsehen klasse="tb-hinweis" /> : <button type="button" className="tb-knopf-prim" data-schritt-geste="uebernehmen" disabled={laeuft || !simAktuell || !grundOk}
+                  title={!simAktuell ? tt("Erst simulieren.") : warten} onClick={uebernehmen}>{tt("Übernehmen")}</button>}{" "}
                 <button type="button" className="tb-knopf tb-knopf--leise" data-schritt-geste="verwerfen" onClick={verwerfen}>{tt("Verwerfen")}</button>
               </div>
               {ergebnis ? (
@@ -281,7 +281,7 @@ export default function SchrittSteuerung({ verlauf = null, modelle = [], steueru
                       <span className="sst-schritt-titel">{tt("Version")} {v.version} · {tt(v.feld)} · {tt(v.art)}{v.zurueckAuf ? ` ${tt("auf")} ${v.zurueckAuf}` : ""}{v.kannZurueck ? ` · ${tt("gilt")}` : ""}</span>
                       <p className="tb-hinweis">{v.element} · {v.am.slice(0, 16).replace("T", " ")} · {tt("von")} {tt(v.von)}{v.grund ? ` · ${tt("Grund")}: ${v.grund}` : ""}</p>
                     </div>
-                    {v.kannZurueck ? (
+                    {v.kannZurueck && !nurSehen ? (
                       <button type="button" className="tb-knopf" data-schritt-geste="zuruecksetzen" disabled={laeuft || !grundOk}
                         title={!grundOk ? tt(SCHRITT_TEXT.grund_fehlt) : warten} onClick={() => zuruecksetzen(v.version)}>{tt("Zurücksetzen")}</button>
                     ) : null}

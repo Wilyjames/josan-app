@@ -20,7 +20,7 @@ import LinienIcon from "../../gemeinsam/LinienIcon.jsx";   // M10-V5 (04.12) por
 import { istFehler } from "../repository.js";
 import { funktionLastRepository } from "../zwillingFunktionRegler.js";
 import { funktionSimulation, lageHeute, versionZeile, FREGLER_TEXT as T, FREGLER_MAX_LAST, BESETZUNG_WIE, BESETZUNG_KEINE, BESETZUNG_VON } from "../funktionRegler.js";
-import { WAS_WAERE_MAX_TAGE, WAS_WAERE_MAX_MEHR, WAS_WAERE_LISTE, WAS_WAERE_TEXT as WW } from "../wasWaere.js";
+import { WAS_WAERE_MAX_TAGE, WAS_WAERE_MAX_MEHR, WAS_WAERE_LISTE, WAS_WAERE_TEXT as WW } from "../wasWaere.js"; import { tiefZu } from "../../../lib/planspielRecht1223.js"; import NurAnsehen from "../../zwillingRegler/NurAnsehen.jsx";
 
 // M10-V5 (04.12) porte visuelle 6 : la coque des cartes du Cockpit, DEUX graisses (400 / --fw-text, libellés et boutons compris),
 // l'échelle --t-*, les jetons --sp-* / --bd / --r-* / --tap (jamais de px en dur), boutons à la hauteur des champs, icônes au trait,
@@ -70,7 +70,7 @@ export default function FunktionReglerKarte({ modelle = [], funktionen = [], lau
   const [ein, setEin] = useState(START);
   const [ergebnis, setErgebnis] = useState(null);
   const [grund, setGrund] = useState("");
-  const [meldung, setMeldung] = useState(null);   // { fehler: bool, text }
+  const nurSehen = tiefZu(), [meldung, setMeldung] = useState(null);   // { fehler: bool, text }
   const motorRef = useRef(undefined);   // le verlauf, lu une fois au premier « Durchspielen »
   const aktiveF = useMemo(() => (Array.isArray(funktionen) ? funktionen : []).filter((f) => f && f.id && !f.archiviert && !f.archiviert_am), [funktionen]);
   const aktiveM = useMemo(() => (Array.isArray(modelle) ? modelle : []).filter((m) => m && m.id && !m.archiviert && !m.archiviert_am), [modelle]);
@@ -200,7 +200,7 @@ export default function FunktionReglerKarte({ modelle = [], funktionen = [], lau
                       <input className="tb-feld-text" type="text" name={`${basis}-grund`} value={grund} maxLength={GRUND_MAX} onChange={(e) => setGrund(e.target.value)} data-fregler-grund="" /></label>
                     {!grundOk ? <p className="tb-hinweis" style={S.muted}>{tt("Bitte einen Grund angeben (3–300 Zeichen).")}</p> : null}
                     <div style={S.knoepfe}>
-                      <button type="button" className="tb-knopf-prim" style={S.gross} data-fregler-geste="uebernehmen" disabled={!grundOk || laeuft} title={!grundOk ? tt("Bitte einen Grund angeben (3–300 Zeichen).") : undefined} onClick={uebernehmen}><LinienIcon name="check" size={18} />{tt("Übernehmen")}</button>
+                      {nurSehen ? <NurAnsehen klasse="tb-hinweis" /> : <button type="button" className="tb-knopf-prim" style={S.gross} data-fregler-geste="uebernehmen" disabled={!grundOk || laeuft} title={!grundOk ? tt("Bitte einen Grund angeben (3–300 Zeichen).") : undefined} onClick={uebernehmen}><LinienIcon name="check" size={18} />{tt("Übernehmen")}</button>}
                       <button type="button" className="tb-knopf" style={S.gross} data-fregler-geste="verwerfen" disabled={laeuft} onClick={verwerfen}><LinienIcon name="kreuz" size={18} />{tt("Verwerfen")}</button>
                     </div>
                   </div>
@@ -214,7 +214,7 @@ export default function FunktionReglerKarte({ modelle = [], funktionen = [], lau
               {versionen.map((v) => (
                 <div key={v.version} style={S.version} data-fregler-version={v.version}>
                   <span style={S.versionText}>{versionZeile(v, funktionen)}</span>
-                  {v.gilt === true ? <button type="button" className="tb-knopf" style={S.leise} data-fregler-geste="zurueck" disabled={laeuft} onClick={() => zurueck(v.version)}><LinienIcon name="zurueck" size={18} />{tt("Zurücksetzen")}</button> : null}
+                  {v.gilt === true && !nurSehen ? <button type="button" className="tb-knopf" style={S.leise} data-fregler-geste="zurueck" disabled={laeuft} onClick={() => zurueck(v.version)}><LinienIcon name="zurueck" size={18} />{tt("Zurücksetzen")}</button> : null}
                 </div>
               ))}
             </div>

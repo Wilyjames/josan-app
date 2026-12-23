@@ -18,7 +18,7 @@ import { entwurfLeeren } from "../zwillingEntwurf.js";
 import { schwelleSignale, geltendeSchwelle, schwelleAenderung, schwelleVergleich, schwelleText, schwelleZeilen, schwelleLastZeilen,
   schwelleFehler, schwelleVersionZeilen, SCHWELLE_TEXT as T, SCHWELLE_MAX_STUNDEN } from "../signalSchwelle.js";
 import { zwillingSignalReglerAn } from "../zwillingSignalRegler.js";   // lot T6a (M10-A7, 04.12) : clé zwilling:signal_regler_1204
-import SignalReglerTeil from "./SignalReglerTeil.jsx";                 // lot T6a
+import SignalReglerTeil from "./SignalReglerTeil.jsx";               import { tiefZu } from "../../../lib/planspielRecht1223.js"; import NurAnsehen from "../../zwillingRegler/NurAnsehen.jsx";   // lot T6a
 
 const GRUND_MIN = 3;
 const GRUND_MAX = 300;
@@ -30,7 +30,7 @@ const std = (n) => (n === 0 ? tt("keine") : `${n} ${tt(n === 1 ? "Stunde" : "Stu
 export default function SignalSchwelleTeil({ verlauf, artWahl = null, entwurf = null, funktionen = [], repo = schwelleRepository, start = null, onVerwerfen = null } = {}) {
   const basis = useId();
   const [schwellen, setSchwellen] = useState(() => (start ? start : undefined));   // undefined : pas lu ; null : nicht gelesen
-  const [gesperrt, setGesperrt] = useState(null);
+  const [gesperrt, setGesperrt] = useState(null), nurSehen = tiefZu();
   const [signal, setSignal] = useState(() => (entwurf && entwurf.signal) || "");
   const [wert, setWert] = useState(() => (entwurf && entwurf.wert !== "" && entwurf.wert != null ? String(entwurf.wert) : ""));
   const [sim, setSim] = useState(null);   // { schluessel, a, r }
@@ -150,7 +150,7 @@ export default function SignalSchwelleTeil({ verlauf, artWahl = null, entwurf = 
               onChange={(e) => setGrund(e.target.value)} data-schwelle-grund="" /></label>
           {!grundOk ? <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }}>{tt(T.grund_fehlt)}</p> : null}
           <div style={S.knoepfe}>
-            {gesperrt ? null : <button type="button" className="tb-knopf-prim" style={S.gross} data-schwelle-geste="uebernehmen" disabled={!simAktuell || !grundOk || laeuft} title={!simAktuell ? tt("Erst simulieren — das Ergebnis muss zur aktuellen Schwelle passen") : !grundOk ? tt("Bitte einen Grund angeben") : undefined} onClick={uebernehmen}>✔ {tt("Übernehmen")}</button>}
+            {gesperrt || nurSehen ? <NurAnsehen klasse="tb-hinweis" /> : <button type="button" className="tb-knopf-prim" style={S.gross} data-schwelle-geste="uebernehmen" disabled={!simAktuell || !grundOk || laeuft} title={!simAktuell ? tt("Erst simulieren — das Ergebnis muss zur aktuellen Schwelle passen") : !grundOk ? tt("Bitte einen Grund angeben") : undefined} onClick={uebernehmen}>✔ {tt("Übernehmen")}</button>}
             <button type="button" className="tb-knopf" style={S.gross} data-schwelle-geste="verwerfen" disabled={laeuft} onClick={verwerfen}>✖ {tt("Verwerfen")}</button>
           </div>
         </div>
@@ -163,7 +163,7 @@ export default function SignalSchwelleTeil({ verlauf, artWahl = null, entwurf = 
             {vZeilen.slice(0, 10).map((v) => (
               <li key={v.version} style={S.versionZeile} data-schwelle-version={v.version}>
                 <span style={{ ...S.text, flex: "1 1 220px", minWidth: 0 }}><b>{v.version}</b> · {tt(v.art)} · {v.text}{v.grund ? ` — ${v.grund}` : ""}</span>
-                {v.kannZurueck && !gesperrt ? <button type="button" className="tb-knopf" style={{ ...S.gross, flex: "0 1 auto" }} data-schwelle-geste="zuruecksetzen"
+                {v.kannZurueck && !gesperrt && !nurSehen ? <button type="button" className="tb-knopf" style={{ ...S.gross, flex: "0 1 auto" }} data-schwelle-geste="zuruecksetzen"
                   disabled={laeuft} onClick={() => zuruecksetzen(v.version)}>↩ {tt("Zurücksetzen")}</button> : null}
               </li>
             ))}

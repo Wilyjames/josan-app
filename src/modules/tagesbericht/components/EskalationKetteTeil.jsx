@@ -20,7 +20,7 @@ import { lastZeilen, belegText, GRUND_MIN, GRUND_MAX } from "../rejeuReglage.js"
 import { ketteNormal, ketteAenderung, kettePlanSchritte, ketteErgebnis, ketteText, ketteZeilen, ketteFehlerText, ketteVersionZeilen,
   geltendeKette, ketteWorte, KETTE_TEXT as T, KETTE_PALIER_TEXT, KETTE_SCHUTZ_ERLAUBT, KETTE_MAX_WERKTAGE } from "../eskalationKette.js";
 import { PALIER_NAMEN, werteVon } from "../../../lib/zwilling/reglerSimulation.js";
-import { zwillingRechnen } from "../../zwillingRechner/rejeuRechner.js";
+import { zwillingRechnen } from "../../zwillingRechner/rejeuRechner.js"; import { tiefZu } from "../../../lib/planspielRecht1223.js"; import NurAnsehen from "../../zwillingRegler/NurAnsehen.jsx";
 
 const ruhe = () => new Promise((r) => { setTimeout(r, 0); });
 async function stueckweise(gen, weiter) {
@@ -45,7 +45,7 @@ export default function EskalationKetteTeil({ verlauf, entwurf = null, modelle =
   const basis = useId();
   const werte = werteVon(verlauf && verlauf.einstellungen && verlauf.einstellungen.werte);
   const [antwort, setAntwort] = useState(() => (start ? start : undefined));   // undefined : pas lu ; null : nicht gelesen
-  const [gesperrt, setGesperrt] = useState(null);
+  const [gesperrt, setGesperrt] = useState(null), nurSehen = tiefZu();
   const ablaeufe = (Array.isArray(modelle) ? modelle : []).filter((m) => m && m.id && !m.archiviert && !m.archiviert_am);
   const [ablaufId, setAblaufId] = useState(() => (entwurf && entwurf.ablaufId) || (ablaeufe[0] || {}).id || "");
   const [nr, setNr] = useState(() => String(entwurf && Number.isInteger(entwurf.nr) ? entwurf.nr : 0));
@@ -237,7 +237,7 @@ export default function EskalationKetteTeil({ verlauf, entwurf = null, modelle =
               onChange={(e) => setGrund(e.target.value)} data-kette-grund="" /></label>
           {!grundOk ? <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }}>{tt(T.grund_fehlt)}</p> : null}
           <div style={S.knoepfe}>
-            {gesperrt ? null : <button type="button" className="tb-knopf-prim" style={S.gross} data-regel-geste="uebernehmen" data-kette-geste="uebernehmen" disabled={!simAktuell || !grundOk || laeuft} title={!simAktuell ? tt("Bitte erneut simulieren.") : !grundOk ? tt(T.grund_fehlt) : laeuft ? tt("Bitte warten …") : undefined} onClick={uebernehmen}><LinienIcon name="check" size={18} />{tt("Übernehmen")}</button>}
+            {gesperrt || nurSehen ? <NurAnsehen klasse="tb-hinweis" /> : <button type="button" className="tb-knopf-prim" style={S.gross} data-regel-geste="uebernehmen" data-kette-geste="uebernehmen" disabled={!simAktuell || !grundOk || laeuft} title={!simAktuell ? tt("Bitte erneut simulieren.") : !grundOk ? tt(T.grund_fehlt) : laeuft ? tt("Bitte warten …") : undefined} onClick={uebernehmen}><LinienIcon name="check" size={18} />{tt("Übernehmen")}</button>}
             <button type="button" className="tb-knopf" style={S.gross} data-regel-geste="verwerfen" data-kette-geste="verwerfen" disabled={laeuft} onClick={verwerfen}><LinienIcon name="kreuz" size={18} />{tt("Verwerfen")}</button>
           </div>
         </div>
@@ -249,7 +249,7 @@ export default function EskalationKetteTeil({ verlauf, entwurf = null, modelle =
             {vZeilen.slice(0, 10).map((v) => (
               <li key={v.version} style={S.versionZeile} data-kette-version={v.version}>
                 <span style={S.versionText}><span style={S.stark}>{v.version}</span> · {tt(v.art)} · {v.text}{v.grund ? ` — ${v.grund}` : ""}</span>
-                {v.kannZurueck && !gesperrt ? <button type="button" className="tb-knopf" style={S.leise} data-kette-geste="zuruecksetzen"
+                {v.kannZurueck && !gesperrt && !nurSehen ? <button type="button" className="tb-knopf" style={S.leise} data-kette-geste="zuruecksetzen"
                   disabled={laeuft} onClick={() => zuruecksetzen(v.version)}><LinienIcon name="zurueck" size={18} />{tt("Zurücksetzen")}</button> : null}
               </li>
             ))}

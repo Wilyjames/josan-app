@@ -21,7 +21,7 @@ import { tagesberichtNetzAn } from "./schalter.js";
 import { fehlerAus } from "./repository.js";
 import { rejoue, werteVon, elementSchutz, stufeVon, AKTIONEN, tagPlus } from "../../lib/zwilling/reglerSimulation.js";
 import { verlaufAusschnitt, verlaufBasis } from "./rejeuReglage.js";
-import { KATALOG } from "../../lib/zwilling/katalog.js"; import { nrMax } from "../../lib/zwilling/katalogTor.js";   // ADAPT-JUMEAU-2 lot 5
+import { KATALOG } from "../../lib/zwilling/katalog.js"; import { nrMax } from "../../lib/zwilling/katalogTor.js"; import { nurAnsehen } from "../../lib/planspielRecht1223.js";   // ADAPT-JUMEAU-2 lot 5
 
 /** La LISTE FERMÉE des conditions de fin (décision du 04.12) : les 21 du catalogue, chacune à son pas — { "ablauf#nr": quelle }.
  *  Le serveur en garde la copie (netz_schritt_steuerung_ende_katalog, 20261204201000 ; banc : égalité clé par clé). */
@@ -77,7 +77,7 @@ export const SCHRITT_TEXT = Object.freeze({
 /** La réponse d'erreur d'un dépôt ({ fehler, code }) en mots. */
 export function schrittFehler(r) {
   const code = txt(r && r.code); const f = txt(r && r.fehler);
-  if (code === "42501") return { text: SCHRITT_TEXT.kein_recht, gesperrt: true };
+  if (code === "42501") return { text: nurAnsehen(SCHRITT_TEXT.kein_recht), gesperrt: true };
   if (code === "PT409") return { text: SCHRITT_TEXT.konflikt, neuLaden: true };
   if (code === "55000" && (r && r.simulation)) return { text: SCHRITT_TEXT.ohne_simulation };
   if (code === "55000") return { text: SCHRITT_TEXT.aus, gesperrt: true };
