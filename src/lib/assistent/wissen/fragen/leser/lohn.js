@@ -1,0 +1,166 @@
+// JOSAN · Fragen des Katalogs : LOHN (lohn-f1 … lohn-f9). Les points ouverts sont ceux de la clôture (abschlussPruefung), les heures celles des Zeitbefunde (zeitbefundAus, wasFehlt, istAbweichungFuerLohn).
+// AUCUNE PAIE : ni montant, ni taux, ni salaire, ni décompte d'une personne. Ce qui demande la paie (montants suspects) se renvoie à l'écran Lohn, et la réponse le dit.
+import { abschlussPruefung, monatLaeuftNoch, abschliessbarAb } from "../../../../../modules/abschluss/logic.js";
+import { lohnEinsaetzeAus, lohnMonatKonfig, lohnZaehltMarkiert } from "../../../../../modules/lohn/lohnMonatQuelle.js";
+import { statusMapAlle, konstatOffenImMonat } from "../../../../../modules/lohn/logic.js";
+import { statusMapMitIst, statusMapMitAbrechnung, abrechnungGiltAn } from "../../../../../modules/lohn/istGilt.js";
+import { offeneFaelleImMonat } from "../../../../../modules/lohn/klaerung.js";
+import { lohnSperrenBaustelle } from "../../../../../modules/lohn/lohnSperrenBaustelle.js";
+import { istUnentschieden, wasFehlt } from "../../../../../modules/zeitbefund/logic.js";
+import { zeitbefundAus } from "../../../../../modules/zeitbefund/adapter.js";
+import { befundKarte } from "../../../../../modules/zeitbefund/leser.js";
+import { istAbweichungFuerLohn } from "../../../../../modules/zeitbefund/abrechnung.js";
+import { istMedizinisch } from "../../../../../modules/verwaltung/logic.js";
+import { krankOhneAU } from "../../../../../modules/abwesenheit/logic.js";
+import { belegFehlt } from "../../../../../modules/kraftstoff/logic.js";
+import { blockDays, niemandVorOrt } from "../../../../woche.js";
+import { UEZ_REFERENZ_STANDARD } from "../../../../lohn.js";
+import { dayDate, isoDay } from "../../../../dates.js";
+import { satz, zahlWort, zeitraum, wochenIn, wochenUm, plusTage, schichtenIn, inZeit, istOrt, istPerson, datum, tagWort, monatWort, txt, liste, einmal, stunden, rueckfrage } from "../werkzeug.js";
+
+const MONAT = { view: "lohnmonat" }, LOHNZ = { view: "lohn" }, AUTO = { view: "lohnauto" };
+const vormonat = (mk) => { const [j, m] = mk.split("-").map(Number); return m === 1 ? `${j - 1}-12` : `${j}-${String(m - 1).padStart(2, "0")}`; };
+const imMonat = (iso, mk) => txt(iso).slice(0, 7) === mk;
+const zu = (P, mk) => txt((P.abschluss[mk] || {}).status) === "geschlossen";
+const ende = (mk) => plusTage(`${plusTage(`${mk}-01`, 31).slice(0, 7)}-01`, -1);
+/** Les semaines d'un mois, une de plus de chaque côté ; sans mois dit : du mois passé à celui qui court. */
+const wochenDes = (x, von, bis = von) => wochenUm(x, `${von}-01`, ende(bis));
+const einsaetzeRoh = (x) => lohnEinsaetzeAus({ weeks: x.f.zeit.genannt ? wochenDes(x, x.f.zeit.monat) : wochenDes(x, vormonat(x.heute.slice(0, 7)), x.heute.slice(0, 7)), stammdaten: x.sd });
+/** Le mois dit ; sinon celui qu'on ferme : le précédent s'il est encore ouvert et chargé, sinon celui qui court. */
+function monatVon(x, alle) {
+  if (x.f.zeit.genannt) return x.f.zeit.monat;
+  const v = vormonat(x.heute.slice(0, 7));
+  return !zu(x.q.lohnPruefung, v) && alle.some((e) => imMonat(isoDay(e.date), v)) ? v : x.heute.slice(0, 7);
+}
+/** Les points ouverts d'un mois, avec les mêmes entrées que l'écran Lohn-Monat. Trois points demandent la paie ou d'autres magasins : ils ne sont pas mesurés ici, donc pas dits. */
+const NICHT_HIER = ["belege", "kosten", "lohnpruefung"];
+function lage(x) {
+  const P = x.q.lohnPruefung, roh = einsaetzeRoh(x), mk = monatVon(x, roh), weeks = wochenDes(x, mk), data = { weeks, stammdaten: x.sd }, konfig = lohnMonatKonfig(P.konfig, x.heute, x.jetzt.getTime());
+  const statusMap = konfig.nurBestaetigt ? statusMapMitAbrechnung(statusMapMitIst(statusMapAlle(data, P.conf, P.conf2), P.ist), abrechnungGiltAn() ? P.zeitbefunde : null, data) : null;
+  const einsaetze = lohnZaehltMarkiert(roh, konfig, statusMap), im = einsaetze.filter((e) => imMonat(isoDay(e.date), mk)), je = new Map(im.map((e) => [e.id, e]));
+  const istOffen = Object.entries(P.ist).filter(([id, r]) => r && je.has(id) && istUnentschieden({ ist: r, plan: { von: je.get(id).von, bis: je.get(id).bis } })).map(([id]) => je.get(id));
+  const nachweisTage = weeks.flatMap((w) => blockDays(w).filter((t) => txt(t.status) !== "Storniert").map((t) => ({ key: `${w.tag}|${t.block}|${t.tag}`, date: dayDate(w.monday, t.tag) })).filter((t) => t.date));
+  const befund = befundKarte({ anwesen: P.anwesen, ist: P.ist, durchfuehrung: P.durchfuehrung, antraege: x.q.antraege, conf: P.conf2, zusatz: P.zeitbefunde }), klaerungen = offeneFaelleImMonat(P.klaerungen, mk);
+  const pr = abschlussPruefung({ einsaetze, statusMap, monat: mk, lnState: P.lnState, offeneIstZeiten: istOffen.length, offeneKlaerungen: klaerungen.length, nachweisTage, nurBestaetigt: konfig.nurBestaetigt, wochen: P.lnNachBox ? weeks : null,
+    offeneKonstate: P.konstatPflicht ? konstatOffenImMonat({ einsaetze, konfig, ist: P.ist, befund, monat: mk, statusMap }) : 0, konstatPflicht: P.konstatPflicht });
+  const unbestaetigt = statusMap ? im.filter((e) => e.wirk && (e.wirk.zaehlt || e.unbestaetigt) && e.zusagePflicht !== false && (statusMap.get(e.id) || {}).st !== "bestaetigt") : [];
+  return { mk, wort: monatWort(mk), im, istOffen, klaerungen, unbestaetigt, punkte: pr.punkte.filter((p) => !NICHT_HIER.includes(p.id)), laeuft: monatLaeuftNoch(mk, x.heute), zu: zu(P, mk), am: txt((P.abschluss[mk] || {}).geschlossenAm) };
+}
+const PUNKT = { bestaetigt: ["Schicht ist nicht bestätigt", "Schichten sind nicht bestätigt"], ist: ["Ist-Zeit ist nicht entschieden", "Ist-Zeiten sind nicht entschieden"], ln: ["Leistungsnachweis fehlt oder ist nicht angenommen", "Leistungsnachweise fehlen oder sind nicht angenommen"],
+  klaerung: ["Lohn-Klärung ist offen", "Lohn-Klärungen sind offen"], konstat: ["Schicht ist ohne Feststellung der Durchführung", "Schichten sind ohne Feststellung der Durchführung"] };
+const PUNKT_ZIEL = { bestaetigt: MONAT, ist: AUTO, ln: { view: "ln" }, klaerung: LOHNZ, konstat: AUTO };
+const punktText = (p) => (PUNKT[p.id] ? zahlWort(p.offen, ...PUNKT[p.id]) : `${txt(p.label)}: ${p.offen} offen`);
+const OHNE_GELD = "Beträge prüft nur der Prüfassistent im Lohn-Monat. Tankbelege und Kosten-Vorschläge zähle ich hier nicht mit.";
+const leer = (L) => satz(`${L.wort}: Im geladenen Plan steht keine Schicht. Ob der Monat fertig ist, kann ich so nicht sagen.`, [], { ziel: MONAT });
+/** Les Zeitbefunde des Schichten d'une période, comme l'écran : une journée passée, avec du monde sur place. */
+const befunde = (x, z) => { const P = x.q.lohnPruefung; return wochenIn(x, z).flatMap((week) => zeitbefundAus({ anwesen: P.anwesen, ist: P.ist, durchfuehrung: P.durchfuehrung, antraege: x.q.antraege, conf: P.conf2, week, zusatz: P.zeitbefunde }))
+  .filter((zb) => zb.plan && inZeit(zb.tag, z) && zb.tag < x.heute && !niemandVorOrt(zb.plan.status) && istOrt(x, zb.plan.baustelle) && istPerson(x, zb.person && zb.person.name, zb.person && zb.person.maId)); };
+const name = (zb) => txt(zb.person && zb.person.name);
+/** Une présence confirmée, ou personne n'a rien dit : l'heure manque. Une absence n'attend pas d'heure. */
+const istStand = (zb) => { const f = wasFehlt(zb); if (f.includes("ist_entscheidung")) return "entscheiden"; if (zb.abwesenheit || (zb.praesenz && zb.praesenz.status === "abwesend") || (zb.durchfuehrung && zb.durchfuehrung.status === "nicht_durchgefuehrt")) return ""; return zb.ist && txt(zb.ist.von) && txt(zb.ist.bis) ? "" : "fehlt"; };
+const PRUEF = ["lohnPruefung", "antraege"];
+
+export const LOHN = {
+  "lohn-f1": {
+    titel: "Lohn-Monat prüfen", quelle: "Lohn-Monat (Prüfpunkte vor dem Abschluss)", braucht: ["plan", "stammdaten", ...PRUEF],
+    leser(x) {
+      const L = lage(x); if (!L.im.length) return leer(L);
+      const auf = L.punkte.filter((p) => p.offen), gut = L.punkte.filter((p) => !p.offen), leute = einmal(L.im.map((e) => e.name)).length;
+      return satz(`${L.wort}: ${auf.length ? `${zahlWort(auf.length, "Punkt fällt", "Punkte fallen")} auf` : "Mir fällt nichts auf"} (${zahlWort(L.im.length, "Schicht", "Schichten")}, ${zahlWort(leute, "Person", "Personen")})${L.zu ? ". Der Monat ist schon geschlossen" : L.laeuft ? ". Der Monat läuft noch" : ""}.`,
+        [...auf.map((p) => ({ text: punktText(p), ziel: PUNKT_ZIEL[p.id] || MONAT })), ...gut.map((p) => ({ text: `In Ordnung: ${txt(p.label)}`, ziel: MONAT }))], { ziel: MONAT, grenze: OHNE_GELD });
+    },
+  },
+  "lohn-f2": {
+    titel: "Monatsabschluss", quelle: "Lohn-Monat (Prüfpunkte vor dem Abschluss)", braucht: ["plan", "stammdaten", ...PRUEF],
+    leser(x) {
+      const L = lage(x);
+      if (L.zu) return satz(`${L.wort} ist schon geschlossen${datum(L.am) ? `, seit ${datum(L.am)}` : ""}.`, [], { ziel: MONAT });
+      if (!L.im.length) return leer(L);
+      const auf = L.punkte.filter((p) => p.offen), frueh = L.laeuft ? `Der Monat läuft noch, der Abschluss geht ab ${datum(abschliessbarAb(L.mk))}.` : "";
+      return satz(`${L.wort}: ${auf.length ? `${zahlWort(auf.length, "Punkt hält", "Punkte halten")} den Abschluss auf.` : L.laeuft ? frueh : "Kein geprüfter Punkt hält den Abschluss auf."}`,
+        [...auf.map((p) => ({ text: punktText(p), ziel: PUNKT_ZIEL[p.id] || MONAT })), ...(auf.length && frueh ? [{ text: frueh, ziel: MONAT }] : [])], { ziel: MONAT, grenze: OHNE_GELD });
+    },
+  },
+  "lohn-f3": {
+    titel: "Abrechnung einer Person", quelle: "Lohn (Klärungen, Bestätigungen, Ist-Zeiten), Verwaltung (Nachweise)", braucht: ["plan", "stammdaten", ...PRUEF], gern: ["verwaltung"],
+    leser(x) {
+      const L = lage(x), v = x.q.verwaltung, mein = (l, n = (e) => e.name, id = (e) => e.maId) => l.filter((e) => istPerson(x, n(e), id(e)));
+      if (!x.f.person) {
+        const namen = einmal([...L.klaerungen, ...L.unbestaetigt, ...L.istOffen].map((e) => e.name)).sort((a, b) => a.localeCompare(b));
+        return namen.length ? rueckfrage(`${L.wort}: Für welche Person? Bei diesen ist noch etwas offen:`, namen) : satz(`${L.wort}: Bei keiner Person ist etwas offen.`, [], { ziel: LOHNZ, grenze: OHNE_GELD });
+      }
+      const im = mein(L.im), kl = mein(L.klaerungen, (e) => e.name, () => ""), un = mein(L.unbestaetigt), ist = mein(L.istOffen);
+      // Une pièce médicale manquante se dit « ein weiterer Nachweis », jamais laquelle.
+      const typen = v ? liste(v.dokumentTypen).map((t) => (istMedizinisch(t.kategorie) ? { ...t, name: "ein weiterer Nachweis" } : t)) : [];
+      const sperren = v ? einmal(mein(lohnSperrenBaustelle({ einsaetze: im.map((e) => ({ ...e, datum: isoDay(e.date) })), sd: x.sd, maDokumente: v.maDokumente, dokumentTypen: typen, jetzt: x.jetzt }), (e) => e.name, () => "").flatMap((e) => e.gruende).map((g) => (g.includes("ein weiterer Nachweis") ? "ein weiterer Nachweis" : g))) : [];
+      if (!im.length && !kl.length) return satz(`${x.f.person} hat im ${L.wort} keine Schicht im geladenen Plan.`, [], { ziel: LOHNZ });
+      const zeilen = [...kl.map((f) => ({ text: `Lohn-Klärung${f.nummer ? ` ${f.nummer}` : ""} ist offen`, ziel: LOHNZ })), ...un.map((e) => ({ text: `Schicht nicht bestätigt: ${tagWort(isoDay(e.date))}, ${e.baustelle}`, ziel: MONAT })),
+        ...ist.map((e) => ({ text: `Ist-Zeit nicht entschieden: ${tagWort(isoDay(e.date))}, ${e.baustelle}`, ziel: AUTO })), ...sperren.map((g) => ({ text: `Es fehlt: ${g}`, ziel: { view: "dokumente" } }))];
+      return satz(zeilen.length ? `${x.f.person}, ${L.wort}: ${zahlWort(zeilen.length, "Punkt ist", "Punkte sind")} noch offen.` : `${x.f.person}, ${L.wort}: Es ist nichts offen.`, zeilen, { ziel: LOHNZ, grenze: `${v ? "" : "Die Nachweise der Person konnte ich nicht lesen. "}Beträge prüft nur der Prüfassistent im Lohn-Monat.` });
+    },
+  },
+  "lohn-f4": {
+    titel: "Fehlende Ist-Zeiten", quelle: "Zeiterfassung (Ist-Zeiten der Schichten)", braucht: ["plan", "stammdaten", ...PRUEF],
+    leser(x) {
+      const z = zeitraum(x.f, "monat"), l = befunde(x, z).map((zb) => ({ zb, s: istStand(zb) })).sort((a, b) => a.zb.tag.localeCompare(b.zb.tag)), fehlt = l.filter((e) => e.s === "fehlt"), offen = l.filter((e) => e.s === "entscheiden");
+      if (!l.length) return satz(`${z.wort}: Es gibt noch keine vergangene Schicht im geladenen Plan.`, [], { ziel: AUTO });
+      const wer = einmal(fehlt.map((e) => name(e.zb)));
+      return satz(fehlt.length || offen.length ? `${z.wort}: ${fehlt.length ? `${zahlWort(fehlt.length, "Ist-Zeit fehlt", "Ist-Zeiten fehlen")} von ${zahlWort(wer.length, "Person", "Personen")}` : "Es fehlt keine Ist-Zeit"}${offen.length ? `, ${offen.length} ${offen.length === 1 ? "ist" : "sind"} noch nicht entschieden` : ""}.` : `${z.wort}: Alle ${l.length} Ist-Zeiten sind da.`,
+        [...fehlt, ...offen].map((e) => ({ text: `${name(e.zb)}: ${tagWort(e.zb.tag)}, ${txt(e.zb.plan.baustelle) || "ohne Baustelle"}${e.s === "fehlt" ? "" : `, gemeldet ${e.zb.ist.von}–${e.zb.ist.bis}, Entscheidung offen`}`, ziel: AUTO })), { ziel: AUTO, grenze: "Gezählt sind Schichten bis gestern. Wer abwesend war, zählt nicht mit." });
+    },
+  },
+  "lohn-f5": {
+    titel: "Zuschläge", quelle: "Regeln der Lohnabrechnung, Wochenplan (geplante Zeiten)", braucht: ["plan"],
+    leser(x) {
+      const z = zeitraum(x.f, "monat"), l = x.f.person ? schichtenIn(x, z).filter((e) => istPerson(x, e.name, e.maId)) : [], nacht = l.filter((e) => txt(e.von) && txt(e.bis) && txt(e.bis) < txt(e.von)).length, tagDer = (n) => l.filter((e) => new Date(`${e.iso}T12:00:00`).getDay() === n).length, lang = l.filter((e) => e.net > UEZ_REFERENZ_STANDARD * 60).length;
+      const regeln = ["Nacht: für die Stunden im Nachtfenster der Regel", "Sonntag und Feiertag: für Stunden an diesen Tagen", `Überstunden: für Stunden über der Tagesgrenze der Regel, üblich sind ${UEZ_REFERENZ_STANDARD} Stunden ohne Pause`, "Gibt es für einen Fall keine Regel, gibt es dafür keinen Zuschlag"].map((t) => ({ text: t, ziel: LOHNZ }));
+      const kopf = x.f.person ? l.length ? `${x.f.person}, ${z.wort}: Von ${zahlWort(l.length, "geplanten Schicht", "geplanten Schichten")} ${nacht === 1 ? "geht" : "gehen"} ${nacht} über Nacht, ${tagDer(0)} ${tagDer(0) === 1 ? "beginnt" : "beginnen"} am Sonntag, ${lang} ${lang === 1 ? "ist" : "sind"} länger als ${UEZ_REFERENZ_STANDARD} Stunden.` : `${x.f.person} hat im Zeitraum ${z.wort} keine Schicht im geladenen Plan.` : "Zuschläge kommen aus den Regeln im Modul Lohn: Nacht, Sonntag, Feiertag und Überstunden.";
+      return satz(kopf, regeln, { ziel: LOHNZ, grenze: "Sätze und Beträge einer Person zeige ich nicht. Sie stehen im Modul Lohn." });
+    },
+  },
+  "lohn-f6": {
+    titel: "Ist unter Plan", quelle: "Zeiterfassung (bestätigte Ist-Zeiten gegen den Plan)", braucht: ["plan", "stammdaten", ...PRUEF],
+    leser(x) {
+      const t = x.sd.istToleranz, toleranz = t === "" || t == null || Number.isNaN(+t) ? 15 : +t, z = zeitraum(x.f, "monat"), B = befunde(x, z);
+      const l = (istAbweichungFuerLohn(B, { toleranz }) || []).filter((e) => e.stand === "weniger").sort((a, b) => a.minuten - b.minuten), wer = einmal(l.map((e) => e.person)), offen = B.filter((zb) => istStand(zb) === "entscheiden").length;
+      return satz(l.length ? `${z.wort}: Bei ${zahlWort(wer.length, "Person", "Personen")} liegt die Ist-Zeit ohne Entscheidung unter dem Plan (${zahlWort(l.length, "Schicht", "Schichten")}).` : `${z.wort}: Keine bestätigte Ist-Zeit liegt ohne Entscheidung unter dem Plan.`,
+        l.map((e) => ({ text: `${e.person}: ${tagWort(e.tag)}, ${e.baustelle || "ohne Baustelle"}, ${-e.minuten} Minuten weniger`, ziel: AUTO })), { ziel: AUTO, grenze: `Bis ${toleranz} Minuten Unterschied zählt nicht.${offen ? ` ${zahlWort(offen, "Ist-Zeit ist", "Ist-Zeiten sind")} noch nicht bestätigt und nicht mitgezählt.` : ""}` });
+    },
+  },
+  "lohn-f7": {
+    titel: "Belege für die Abrechnung", quelle: "Kraftstoff, LN-Management, Anträge", braucht: ["plan", "stammdaten", ...PRUEF], gern: ["kraftstoff"],
+    leser(x) {
+      const L = lage(x), K = x.q.kraftstoff, ln = L.punkte.find((p) => p.id === "ln").offen;
+      const tank = K ? K.anfragen.filter((a) => belegFehlt(a, x.jetzt) && imMonat(a.schichtInfo && a.schichtInfo.datum, L.mk) && istPerson(x, a.name, a.maId)) : null;
+      // SANTÉ : un nombre seul, et rien du tout quand la question nomme une personne.
+      const au = x.f.person ? 0 : krankOhneAU(x.q.antraege, x.jetzt).filter((a) => !a.abgeschlossen && (imMonat(a.von, L.mk) || imMonat(a.bis, L.mk))).length, lnZahl = x.f.person ? 0 : ln, n = lnZahl + (tank ? tank.length : 0) + au;
+      return satz(`${x.f.person ? `${x.f.person}, ` : ""}${L.wort}: ${n ? zahlWort(n, "Beleg fehlt", "Belege fehlen") : "Es fehlt kein Beleg"} für die Abrechnung.`, [
+        ...(lnZahl ? [{ text: `${zahlWort(lnZahl, "Leistungsnachweis", "Leistungsnachweise")}, fehlend oder noch nicht angenommen`, ziel: { view: "ln" } }] : []),
+        ...(tank || []).map((a) => ({ text: `Tankbeleg: ${txt(a.name)}, ${datum(a.schichtInfo.datum)}`, ziel: { view: "fuel" } })),
+        ...(au ? [{ text: `${zahlWort(au, "Bescheinigung", "Bescheinigungen")} zu einer Abwesenheit`, ziel: { view: "antraege" } }] : []),
+      ], { ziel: LOHNZ, grenze: `${tank ? "" : "Die Tankbelege konnte ich nicht lesen. "}${x.f.person ? "Leistungsnachweise gehören zur Schicht, nicht zu einer Person. Papiere zu Abwesenheiten sind hier nicht mitgezählt. " : ""}Gezählt ist der Monat im geladenen Plan.` });
+    },
+  },
+  "lohn-f8": {
+    titel: "Überstunden im Plan", quelle: "Wochenplan (geplante Stunden ohne Pause)", braucht: ["plan"],
+    leser(x) {
+      const z = zeitraum(x.f, "monat"), grenze = `Gerechnet aus dem Plan: Stunden über ${UEZ_REFERENZ_STANDARD} je Schicht, ohne Pause. Die abgerechneten Überstunden stehen im Lohn-Monat.`;
+      if (x.f.person) return satz(`Überstunden einer Person zeige ich hier nicht. Für ${x.f.person} stehen sie im Lohn-Monat.`, [], { ziel: MONAT, grenze: "Ich rechne nur ein ganzes Team, also eine Baustelle." });
+      const l = schichtenIn(x, z).filter((e) => istOrt(x, e.baustelle)), je = new Map(), ohne = l.filter((e) => !(e.net > 0)).length;
+      if (!l.length) return satz(`${x.f.baustelle ? `${x.f.baustelle}, ` : ""}${z.wort}: Im geladenen Plan steht keine Schicht.`, [], { ziel: MONAT });
+      for (const e of l) { const a = je.get(e.baustelle) || { min: 0, n: 0, wer: new Set() }, m = Math.max(0, (e.net || 0) - UEZ_REFERENZ_STANDARD * 60); a.min += m; a.n += m ? 1 : 0; a.wer.add(e.name); je.set(e.baustelle, a); }
+      const teams = [...je].sort((a, b) => b[1].min - a[1].min), summe = teams.reduce((s, [, a]) => s + a.min, 0), g = `${grenze}${ohne ? ` ${zahlWort(ohne, "Schicht hat", "Schichten haben")} keine Uhrzeit.` : ""}`;
+      return satz(`${x.f.baustelle ? `Team ${x.f.baustelle}` : "Alle Teams"}, ${z.wort}: ${summe ? `${stunden(summe)} über ${UEZ_REFERENZ_STANDARD} Stunden je Schicht geplant` : `Keine Schicht ist länger als ${UEZ_REFERENZ_STANDARD} Stunden geplant`}.`,
+        teams.filter(([, a]) => a.min).map(([ort, a]) => ({ text: `${ort || "Ohne Baustelle"}: ${stunden(a.min)} in ${zahlWort(a.n, "Schicht", "Schichten")}, Team mit ${zahlWort(a.wer.size, "Person", "Personen")}`, ziel: MONAT })), { ziel: MONAT, grenze: g });
+    },
+  },
+  "lohn-f9": {
+    titel: "Büro und Baustelle", quelle: "Regeln der Lohnabrechnung (Lohn-Monat und Lohn-Büro)", braucht: [],
+    leser() {
+      return satz("Die Baustelle rechnet nach Schichten, das Büro nach dem Vertrag.", [
+        { text: "Baustelle: Grundlage sind Plan, Bestätigung und Ist-Zeit jeder Schicht", ziel: MONAT }, { text: "Baustelle: dazu kommen Funktion, Zuschläge und Fahrt nach den Regeln", ziel: MONAT },
+        { text: "Büro: Grundlage sind die vereinbarten Stunden, Abweichungen trägt das Büro einzeln ein", ziel: MONAT }, { text: "Beide Teile werden getrennt geprüft und getrennt abgeschlossen", ziel: MONAT },
+      ], { ziel: MONAT, grenze: "Das ist die allgemeine Regel, keine Abrechnung einer Person." });
+    },
+  },
+};

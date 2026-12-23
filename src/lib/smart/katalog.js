@@ -361,12 +361,12 @@ export function profileFuerSatz(eintrag) {
  *  Le Mitarbeiter ne reçoit que son domaine. Un profil inconnu ne reçoit rien
  *  d'autorisé : c'est un refus, pas un écran vide sans raison.
  */
-export function katalogFuer(profil) {
+export function katalogFuer(profil, dazu = []) {   // S1-FRAGEN : `dazu` = les questions neuves sous leur clé (katalogNeu1223.js) ; sans lui, la table d'hier
   const p = String(profil || "");
   const ma = p === MA_PROFIL;
   const vues = ma ? [] : (istProfil(p) ? ansichtenVon(p) : []);
   const erlaubt = [], gesperrt = [];
-  for (const e of SMART_KATALOG) {
+  for (const e of dazu.length ? [...SMART_KATALOG, ...dazu] : SMART_KATALOG) {
     const nur = e.zeigt && Array.isArray(e.zeigt.nur) ? e.zeigt.nur : null;
     const darf = ma
       ? e.domaene === MA_DOMAENE
