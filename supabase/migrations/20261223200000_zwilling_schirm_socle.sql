@@ -6,9 +6,9 @@
 --   ③ zwilling_schirm_weil(code)      pourquoi une partie manque : « kein_recht », « aus », « fehler » ; jamais un faux 0 ;
 --   ④ tagesbericht_mein_zwilling_profil_schritte : 300 ms sur 320 de « Mein Zwilling » au grand volume (la classe de protection
 --      jugée pour CHAQUE étape de CHAQUE chaîne, avant de savoir si l'étape est à moi). Clé AN : la même liste, dans le même ordre ;
---      AUS : le corps en vigueur (20261208034200) + une ligne en tête ;
+--      AUS : le corps en vigueur (20261208034200, avec le filtre d'étape 1–8 ou 1–40 trouvé en base) + une ligne en tête ;
 --   ⑤ trois index (ordres du jour, ordres de la semaine, faits de la semaine).
--- Aucune table, aucune RLS, aucun droit changé ; rien n'est écrit. RETOUR : supabase/rollback/20261223200000_zwilling_schirm_socle_inverse.sql
+-- La liste de noms de jumeau_nr_filter_setzen reçoit nos deux fonctions qui filtrent le numéro d'étape. Aucune table, aucune RLS, aucun droit changé ; rien n'est écrit. RETOUR : supabase/rollback/20261223200000_zwilling_schirm_socle_inverse.sql
 -- BANC : src/__tests__/zwilling-schirm-1223/zwilling-schirm-1223-pglite.test.js
 -- =============================================================================
 
@@ -52,16 +52,18 @@ $$;
 revoke all on function public.zwilling_schirm_lohn(text) from public, anon, authenticated;
 grant execute on function public.zwilling_schirm_lohn(text) to service_role;
 
--- ④ le corps en vigueur est celui de 20261208034200 (« profil actif ») : tout autre arrête la pose
+-- ④ le corps en vigueur est celui de 20261208034200 (« profil actif »), tel quel ou passé à 1–40 (la production) : tout autre arrête la pose
 do $z5$
 declare
   v_m text := (select md5(p.prosrc) from pg_proc p where p.oid = to_regprocedure('public.tagesbericht_mein_zwilling_profil_schritte(uuid,text[])'));
+  v_nr text;   -- le filtre du numéro d'étape en vigueur : '[1-8]' (corps du fichier) ou 1 à 40 (la production, où REPRISE a appelé jumeau_nr_filter_setzen(true) : md5 e6110b87…)
 begin
   if v_m is null then raise notice '20261223200000 : fonction absente (20261208021500) — rien n''est posé ici'; return; end if;
-  if v_m not in ('6ec1ff70f21a5d0a1c6b97bb345f7dba', 'd4bd435a9b899c99d3ed04c5a0523cdf') then
+  if v_m not in ('6ec1ff70f21a5d0a1c6b97bb345f7dba', 'd4bd435a9b899c99d3ed04c5a0523cdf', 'e6110b87e2e6c72e91826650ec095def', '12ae14c38ec98b5e0584956c35da6d6a') then
     raise exception '20261223200000 : tagesbericht_mein_zwilling_profil_schritte porte un corps inconnu (md5 %) — rien n''est écrit', v_m using errcode = '55000';
   end if;
-  execute $ddl$
+  v_nr := case when v_m in ('e6110b87e2e6c72e91826650ec095def', '12ae14c38ec98b5e0584956c35da6d6a') then '([1-9]|[1-3][0-9]|40)' else '[1-8]' end;
+  execute replace($ddl$
 -- la version rapide : même corps, les lignes « Z5 1223 » en plus
 create or replace function public.tagesbericht_mein_zwilling_profil_schritte_1223(p_ich uuid, p_meine text[])
 returns jsonb
@@ -293,7 +295,20 @@ end;
 $$;
 revoke all on function public.tagesbericht_mein_zwilling_profil_schritte(uuid, text[]) from public, anon, authenticated;
 grant execute on function public.tagesbericht_mein_zwilling_profil_schritte(uuid, text[]) to service_role;
-$ddl$;
+$ddl$, '[1-8]', v_nr);
+end
+$z5$;
+
+-- jumeau_nr_filter_setzen (20261217200700, 201100) passe les filtres « [1-8] » à 1–40 fonction par fonction, d'après une liste de noms : nos deux fonctions
+-- qui portent ce filtre y entrent, sinon un prochain appel changerait la lecture d'hier sans la nôtre. Une fonction absente est sautée. Rejouable.
+do $z5$
+declare
+  v_f regprocedure := to_regprocedure('public.jumeau_nr_filter_setzen(boolean)');
+  v_d text := pg_get_functiondef(v_f);
+begin
+  if v_d is null or position('profil_schritte_1223' in v_d) > 0 then return; end if;
+  if position('''tagesbericht_mein_zwilling_profil_schritte'', ' in v_d) = 0 then raise exception '20261223200000 : la liste de jumeau_nr_filter_setzen est inconnue — rien n''est écrit' using errcode = '55000'; end if;
+  execute replace(v_d, '''tagesbericht_mein_zwilling_profil_schritte'', ', '''tagesbericht_mein_zwilling_profil_schritte'', ''tagesbericht_mein_zwilling_profil_schritte_1223'', ''zwilling_schirm_ziele'', ');
 end
 $z5$;
 

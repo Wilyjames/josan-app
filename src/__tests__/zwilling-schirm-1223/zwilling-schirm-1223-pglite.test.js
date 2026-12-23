@@ -3,7 +3,8 @@
 //   ① clé AUS : 55000 ; le Mitarbeiter et un visiteur : 42501 ; clé AUS, « Mein Zwilling » d'aujourd'hui répond comme clé AN (15 profils) ;
 //   ② ce que les écrans reçoivent = ce que les fonctions d'aujourd'hui rendent (regler, ziele, kette, heute, stufen, stopp, zahlen, messungen), profil par profil ;
 //   ③ les refus d'aujourd'hui restent, dits par leur nom, jamais un 0 ; ④ les ordres : le vrai nombre, tous les ids, sans la paie ; l'effet d'un niveau ; ⑤ les pages des décisions ;
-//   ⑥ les chaînes : en cours seulement, avec leurs tâches, sous la RLS d'aujourd'hui ; ⑦ rien n'est écrit ; ⑧ le retour rend tout au caractère, puis la pose se rejoue.
+//   ⑥ les chaînes : en cours seulement, avec leurs tâches, sous la RLS d'aujourd'hui ; ⑦ rien n'est écrit ; ⑧ le retour rend tout au caractère, puis la pose se rejoue ;
+//   ⑨ les deux corps possibles de la fonction d'hier : celui de la production (étapes 1 à 40) et celui du fichier (1 à 8). Le reste du banc tourne dans l'état de la production.
 //  DONNÉES INVENTÉES. Lancer en UTC et en Europe/Berlin.
 // ============================================================
 import fs from "node:fs";
@@ -37,7 +38,8 @@ beforeAll(async () => {
   // les clés de garde se lisent dans le corps des fonctions : tout ce que nos écrans appellent est allumé, sauf la clé neuve
   const keys = (await q(`select distinct m[1] k from pg_proc p, regexp_matches(p.prosrc, 'value ->> ''([a-z0-9_]+:[a-z0-9_]+)''', 'g') m where p.pronamespace = 'public'::regnamespace and p.proname ~ '(_an|_tx)$' and p.proname ~ '^(zwilling|vernetzung|v2_dossier|netz_messung|netz_schritt_ende|hotfix_automatik|netz_vorschlaege_folgen|netz_motor_an|netz_eskalation)'`)).map((r) => r.k);
   grund = { ...(await q("select value from public.app_config where key = 'read_from'"))[0].value, ...Object.fromEntries([...AN, ...keys].filter((k) => k !== NEU).map((k) => [k, "an"])) };
-  await karte({});
+  // l'état de la production : jumeau_nr_filter_setzen(true) y a été appelée, les étapes 9 à 40 comptent
+  grund["concept:jumeau_ablaeufe_1216"] = "an"; await karte({}); await q("select public.jumeau_nr_filter_setzen(true)");
 }, 600000);
 afterAll(async () => { if (db) await db.close(); });
 
@@ -140,7 +142,36 @@ describe("zwilling:nach_planspiel_1223 · les lectures d'écran", () => {
     const lies = (d, f) => fs.readFileSync(`supabase/${d}/${f}.sql`, "utf8"), md5 = async () => (await q("select md5(prosrc) m from pg_proc where oid = 'public.tagesbericht_mein_zwilling_profil_schritte(uuid,text[])'::regprocedure"))[0].m;
     for (const f of [...DATEIEN].reverse()) await db.exec(lies("rollback", f + "_inverse"));
     expect((await q("select count(*)::int n from pg_proc where proname ~ '^zwilling_schirm_|_1223$' and proname ~ '^(zwilling_schirm|tagesbericht)'"))[0].n).toBe(0); expect((await q("select count(*)::int n from pg_indexes where indexname ~ '^zwilling_.*_1223_idx$'"))[0].n).toBe(0);
-    expect(await md5()).toBe("6ec1ff70f21a5d0a1c6b97bb345f7dba");   // le corps en vigueur avant ce lot (20261208034200, relevé dans la base bâtie avec les migrations d'avant)
+    // le corps en vigueur avant ce lot, tel que COORD2 l'a lu en production (20261208034200, filtre d'étape 1–40)
+    expect(await md5()).toBe("e6110b87e2e6c72e91826650ec095def");
     for (const f of DATEIEN) await db.exec(lies("migrations", f)); for (const f of DATEIEN) await db.exec(lies("migrations", f)); expect((await ruf("chefin", "zwilling_schirm_mein_lesen()")).form).toBe(1);
   }, 120000);
+
+  it("⑨ une chaîne de douze étapes, les deux corps possibles (production 1–40, fichier 1–8) : clé AN = clé AUS, l'étape 10 comprise ; pose, bascule et retour au caractère", async () => {
+    const lies = (d, f) => fs.readFileSync(`supabase/${d}/${f}.sql`, "utf8"), ZWEI = DATEIEN.filter((f) => /^2026122320[02]000/.test(f)), W40 = "([1-9]|[1-3][0-9]|40)";
+    const kopf = async (n) => (await q("select prosrc s, md5(prosrc) m from pg_proc where pronamespace = 'public'::regnamespace and proname = $1", [n]))[0], M = "tagesbericht_mein_zwilling_profil_schritte";
+    const setzer = async () => (await q("select md5(pg_get_functiondef('public.jumeau_nr_filter_setzen(boolean)'::regprocedure)) m"))[0].m, stellen = (an) => q("select public.jumeau_nr_filter_setzen($1) r", [an]).then((r) => r[0].r.ersetzt);
+    const wert = async (k) => JSON.parse((await q("select value from public.app_state where key = $1", [k]))[0].value), setz = (k, v) => q("update public.app_state set value = $2, version = version + 1 where key = $1", [k, J(v)]);
+    const ketten = await wert("state:ketten"), koord = await wert("state:koordination"), id = "funktion_folge:bank_zwoelf:x1", heute = new Date().toISOString();
+    await setz("state:ketten", [...ketten, { id, kette: "funktion_folge", kontext: { folge: { modell: { id: "bank_zwoelf", name: "Zwölf Schritte" }, schritte: Array.from({ length: 12 }, (_, i) => ({ nr: i + 1, titel: `Schritt ${i + 1}`, funktion_id: "f_bank", profil: "einsatzleiter" })) } }, schritte: [] }]);
+    await setz("state:koordination", { ...koord, todos: [...koord.todos, ...[3, 10, 12].map((n) => ({ id: `kette:${id}:folge_${n}`, titel: `Schritt ${n}`, status: "offen", createdAt: heute }))] });
+    const vergleich = async (soll) => {
+      for (const p of BUERO) { await karte({}); const aus = await ruf(p, "tagesbericht_mein_zwilling_lesen()"), z0 = await ruf(p, "zwilling_regler_lesen()"); await karte({ [NEU]: "an" }); expect(await ruf(p, "tagesbericht_mein_zwilling_lesen()"), p).toEqual(aus);
+        const z1 = await ruf(p, "zwilling_schirm_steuerung_lesen(array['ziele'])"); if (z0.ziele) expect(z1.teile.ziele, p).toEqual(z0.ziele); }
+      expect((await ruf("einsatzleiter", "tagesbericht_mein_zwilling_lesen()")).schritte.filter((x) => x.kette_id === id).map((x) => x.nr).sort((a, b) => a - b)).toEqual(soll);
+    };
+    try {
+      await vergleich([3, 10, 12]);                                                             // production
+      const e = await stellen(false); expect([e[M], e[M + "_1223"], e.zwilling_schirm_ziele]).toEqual([1, 1, 2]);   // la bascule de REPRISE passe aussi par nos deux fonctions
+      expect((await kopf(M)).m).toBe("d4bd435a9b899c99d3ed04c5a0523cdf"); await vergleich([3]);          // corps du fichier
+      for (const f of [...DATEIEN].reverse()) await db.exec(lies("rollback", f + "_inverse")); expect((await kopf(M)).m).toBe("6ec1ff70f21a5d0a1c6b97bb345f7dba"); const ohne = await setzer();
+      for (const f of DATEIEN) await db.exec(lies("migrations", f)); await vergleich([3]); expect(await setzer()).not.toBe(ohne);
+      for (const f of [...DATEIEN].reverse()) await db.exec(lies("rollback", f + "_inverse")); expect(await setzer()).toBe(ohne);
+      await stellen(true); expect((await kopf(M)).m).toBe("e6110b87e2e6c72e91826650ec095def");   // la production avant la pose : lue par COORD2
+      for (const f of DATEIEN) await db.exec(lies("migrations", f)); expect((await kopf(M)).m).toBe("12ae14c38ec98b5e0584956c35da6d6a"); await vergleich([3, 10, 12]);
+      for (const f of ZWEI) await db.exec(lies("migrations", f)); for (const n of [M, M + "_1223", "zwilling_schirm_ziele"]) { const k = (await kopf(n)).s; expect(k, n).toContain(W40); expect(k, n).not.toContain("[1-8]"); }
+      await q(`do $x$ begin execute replace(pg_get_functiondef('public.${M}(uuid,text[])'::regprocedure), 'return v_out;', 'return v_out ;'); end $x$`); await expect(db.exec(lies("migrations", ZWEI[0]))).rejects.toThrow(/corps inconnu/); await db.exec("rollback").catch(() => {});
+      await q(`do $x$ begin execute replace(pg_get_functiondef('public.${M}(uuid,text[])'::regprocedure), 'return v_out ;', 'return v_out;'); end $x$`); expect((await kopf(M)).m).toBe("12ae14c38ec98b5e0584956c35da6d6a");
+    } finally { await setz("state:ketten", ketten); await setz("state:koordination", koord); await karte({}); }
+  }, 600000);
 });
