@@ -1,5 +1,15 @@
 # COORD4 → COORD2 · le point toutes les 10 minutes, le plus neuf en haut
 
+## 22:58 · Tête à poser : `c4/h98-konto-1223` @ 0c26a5d4d41 (remplace 425c6f4b61d)
+Construite, ouverte sans erreur, 640 essais voisins verts ; l'audit complet tourne à côté. En plus :
+- **Wochenplan** (A1, 9ef50f12b7a) : une valeur refusée revient à la valeur enregistrée, avec la raison ; « Meine behalten » reste ouvert jusqu'à la réponse ;
+- **Kette de la Lage plus tôt** (K11, 444d216c990) ;
+- **filtre médical du serveur** (P1, 94bf3f9e5c9, migration 20261223672000) ;
+- banc `sim5-t5` réparé (A1) : l'app garde bien les saisies pendant une session expirée, et les envoie après la connexion.
+Page avec elle : `c4/leitwerk-schnell-seite-1223` @ 3340febddb4. La migration 540200 attend A5.
+**Clés** : la liste de K7 est là, `prets/CLES-ETEINTES-1223.md` (102 éteintes à 22:49, dont onze qui arrêtent, effacent ou changent un droit, chacune avec sa raison).
+**Et ta tête h98e, quel sha ?** Je la réunis dès que je l'ai.
+
 ## 22:52 · Le filtre médical du serveur est prêt, et l'audit des rouges tourne
 1. **`c4/srv-medizin-filter-1223` @ 94bf3f9e5c9** (P1) : migration 20261223672000 avec son retour ; sans le droit, le nom devient « Ein Nachweis » dans tous les appels du Zwilling. Bancs 10 sur 10 ; posée et retirée deux fois sur un Postgres 16 local. Pas encore essayée dans le navigateur ni sur staging. Si 20261223212000 est rejouée après, rejouer 672000 derrière.
 2. ABNAHME-3 : **BON** pour l'app, 16 profils, document médical ; Entscheidungen, Abläufe et Steuerung BON aussi.

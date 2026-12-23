@@ -17,6 +17,6 @@ Le dépôt a 13 277 bancs. L'audit complet, en six parts, tourne sur 425c6f4b61d
 | `n447`, `n91`, `ma-telefon-netz-zurueck-1223`, `ma-karten-1222`, `titel-normal-ma-1222` et cinq bancs de `src/lib` | comptes ou textes figés, n447 peut-être un vrai défaut | Z0 |
 | `ma-optionen-1219` | garde : deux commits de S5 pas nommés ; réparé dans 2a0e8271839 | K11, avec la réunion |
 | `entlasten-1215`, `puls-1218`, `krise-selbst-1217` | à chercher | S5 |
-| `sim5-t5` (session expirée après une panne) | reproduit ; A1 cherche où il bloque | A1 |
+| `sim5-t5` (session expirée après une panne) | seulement le banc ; réparé, e7f7a626380 | fait |
 
 **Rouges qui n'existent qu'à cause d'une de nos gardes** : `rueckkehr-1219`, `ma-optionen-1219`, `t34-app-branchement`, `kern-seite`, `audit-schirm-rendu`. Les autres suivent avec l'audit.
