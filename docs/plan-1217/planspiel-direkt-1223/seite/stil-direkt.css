@@ -29,3 +29,5 @@
 @media(prefers-reduced-motion:reduce){#dglanz ellipse{animation:none}#dglanz .dg2{opacity:.85}#werte .wert.dneu{animation:none;background:#ffe9b22b}}
 @media(max-width:950px){#zband.dwartet,#zband.d-aus{position:sticky;top:0;z-index:30}}
 @media(max-width:700px){#zband.direkt .zb3{display:none}#zband .dda{flex:1 1 100%;order:3}#zband .dda .zbk{margin-left:auto;min-height:36px}#zband .dwas,#zband .dng{min-height:32px}}
+/* Der Schatten des Hauses (#schnitt) ragt über die Reiter der Räume: Sie liegen darüber, sonst trifft die Maus sie nicht (gemessen von C2-PLAN-ABNAHME) */
+#raumtabs{position:relative;z-index:2}
