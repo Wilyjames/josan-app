@@ -155,7 +155,7 @@ ${k(".seg2>button.on")}{background:var(--flaeche);color:var(--tinte);box-shadow:
 .rf-komm-wa .wax-row:first-child{border-top-color:transparent}
 .rf-komm-wa .wax-row:hover{background:var(--rf-k-papier);border-color:var(--linie-weich)}
 .rf-komm-wa .wax-row.on{background:var(--rf-k-hell);box-shadow:inset 3px 0 0 var(--akzent);border-color:var(--linie-weich)}
-.rf-komm-wa .wax-rn{font-weight:650;color:var(--tinte)}
+.rf-komm-wa .wax-rn{min-width:0;font-weight:650;color:var(--tinte);white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:break-word}
 .rf-komm-wa .wax-rc{min-height:24px;display:inline-flex;align-items:center;padding:0 10px;border-radius:999px;background:var(--linie-weich);color:var(--rf-k-neu-tx);font-size:12px;font-weight:600}
 .rf-komm-wa .wax-tag{display:inline-flex;align-items:center;min-height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;letter-spacing:0}
 .rf-komm-wa .wax-tag.off{background:var(--st-warn-fl);color:var(--st-warn)}

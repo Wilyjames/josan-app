@@ -181,7 +181,7 @@
   html[data-tel-premium] :is(.kpi .kl, .mx-kpi > small, .mx-kpi > span) {
     display: -webkit-box;
     -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
+    -webkit-line-clamp: 3;
     overflow: hidden;
     font-size: var(--tp-fs-notiz);
     line-height: var(--tp-lh-notiz);
