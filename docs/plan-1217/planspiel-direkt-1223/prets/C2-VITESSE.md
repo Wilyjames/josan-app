@@ -1,102 +1,179 @@
-# C2-VITESSE (ligne 2) : l'hôte, le Planspiel en direct dans l'app
+# C2-VITESSE · écrans du menu et demandes à l'ouverture
 
-**PRÊT pour h96c · deux vagues (`direkt/wellen.js`) · c2/direkt-host-1223 @ 4f80746ef43 · posé sur c8df5beecde**
-Un changement de l'app se voit en moins de 5 s : 40 passages sur 40, le pire à 4,8 s. Le reste suit ; d'ici là il garde l'ancienne valeur et dit « wird nachgerechnet ».
+Branche `c2/schirm-tempo-1223` @ `ced7e610bbefba2363795e2559264a1d47012511` (base h97). Clé `perf:app_tempo_1223`. Aucune migration.
+Quatre lots : 92b09535e10 · 2c5bc4192a7 · 9cb1600c14a · ced7e610bbe.
 
-| Pire de 4 passages, du geste à l'écran | avant (95cbba9b7a7) 1440 / 390 | vague 1, 1440 / 390 | page complète, 1440 / 390 |
+## Demandes à l'ouverture (banc, bureau, Chefin, 2ᵉ lancement)
+| | avant | maintenant | but |
 |---|---|---|---|
-| Absage | 8,2 / 7,8 s | 3,9 / 4,0 s | 15,6 / 15,4 s |
-| Schicht | 9,3 / 8,4 s | 4,3 / 4,2 s | 21,4 / 20,9 s |
-| Fahrzeug | 8,1 / 6,4 s | 2,9 / 3,3 s | 14,7 / 14,8 s |
-| Abwesenheit | 14,8 / 13,5 s | 4,8 / 4,8 s | 22,6 / 25,1 s |
-| Freigabe | 11,9 / 12,6 s | 4,1 / 3,6 s | 25,5 / 26,8 s |
+| jusqu'aux chiffres de la Lage | 84 | 68 | 60 : pas encore |
+| 15 premières secondes | 144 | 101 | |
+| avec les deux minutes suivantes | 180 | 136 | |
+| dont lectures du plan | 45 | 7 | |
 
-Série faite sur 46a6c60f61f (base 95cbba9b7a7) ; après la fusion de h96c, un seul passage à 390 : 2,6 à 3,8 s. Changement pendant une vague en cours (1440) : 4,3 s au pire.
-- **La page complète arrive parfois plus tard qu'avant** (Schicht à 390 : 20,9 s au lieu de 8,4 s) : la vague passe devant, et avec plusieurs absences les moteurs cherchent longtemps.
-- Vague 1 : plan, cas, sept gares, maisons touchées, personnes et chantiers touchés. Si la recherche du meilleur plan a pris plus de 250 ms la dernière fois, elle passe en vague 2 et « Fälle » est annoncé. Une source tombée, ou un Teil en échec : la vague ne montre rien, le passage entier le dit.
-- **État final contre lecture entière** : pas identique. Restent des faits écrits par l'app entre-temps (signaux, journal, ordres) et des valeurs qui suivent l'horloge. La production sans ce lot montre le même genre d'écarts.
-- Ouverture (C2-PLAN-BILD) : sa première moitié ne sert jamais de base à une vague.
-- Tests : planspielFassung 918/918 (UTC), avec le noyau v2 971/971 (Berlin) ; banc de l'hôte vert à 390 et 1440, et avec l'Administrator à 1440 ; `pruefen-direkt.mjs` 121/121 à 1440 avant la fusion de h96c, pas rejoué depuis ni à 390.
-- **Hôte et page vont ensemble** : page rebâtie depuis `seite/` (`direkt-kern.js`, `teile/e1-direkt.js`, `stil-direkt.css` changés). Touchés aussi : `v2/kern/zeit.js` et `verdikt.js`, un résultat déjà calculé est gardé, mêmes valeurs.
-- Pas mesuré : vraie base, vrai temps réel, vrai téléphone.
+Qui appelait :
+- `verlauf_seite_brut` : l'exercice « Übung mit der Vorwoche » (`uebung/VorwocheUebung.jsx`), tout en bas de la Lage, lit à chaque ouverture le journal entier de la semaine passée, par pages de 500. Il attend maintenant qu'on s'en approche. Que les 528 demandes de la prod viennent de là est une déduction : à vérifier sur le vrai hôte.
+- semaines et index : Lage, Wochenplan, chaîne des heures, Tafel et Nachweis lisaient chacun les mêmes. Une seule demande sert à tous, 15 s au plus, oubliée par le temps réel et par toute écriture qui touche le plan.
+- la Tafel relisait les Nachweise à chaque morceau de Lage (jusqu'à 7 fois) : une fois, quand la Lage est posée.
+- `zwilling_glocke_ziele` : 4 demandes en 12 ms, maintenant une.
 
-Rejouer : `scripts/planspiel-fassung/wellen.mjs --breite 390 --mal 4 [--mitten] [--gleich] [--speicher] [--teile]`.
+## Tous les écrans du menu, du pire au meilleur
+Banc local, monde inventé, une seule mesure par écran, machine partagée avec d'autres travaux : ± 30 %, davantage sur les petits chiffres. Avant = début de journée, après = lot 9cb1600c14a. Rien n'est mesuré sur un vrai hôte.
+Colonnes : ms jusqu'à l'image · plus long blocage · somme des blocages · demandes.
 
+### Téléphone 360×780, processeur ×4
+| Écran | image | blocage | somme | demandes |
+|---|---|---|---|---|
+| Lohn & Gehalt | 288 → 409 | 5597 → 3001 | 16099 → 8091 | 16 → 15 |
+| Lohn-Monat | 2655 → 3634 | 2353 → 2896 | 4379 → 5786 | 13 → 13 |
+| Tagesübersicht | 2148 → 2162 | 1765 → 1515 | 4414 → 5938 | 13 → 5 |
+| Verwaltung & System | 1484 → 1443 | 1321 → 1284 | 2567 → 2413 | 4 → 4 |
+| Disposition | 1331 → 1634 | 1015 → 1271 | 2284 → 3313 | 11 → 16 |
+| Controlling | 420 → 275 | 5806 → 1171 | 6783 → 2365 | 12 → 8 |
+| Kosten & Erlöse | 1921 → 1431 | 1556 → 918 | 2923 → 2121 | 9 → 9 |
+| Kommunikation | 342 → 228 | 1073 → 864 | 1617 → 1312 | 13 → 14 |
+| ADAC | 1281 → 1981 | 4812 → 809 | 6970 → 2883 | 19 → 17 |
+| Wochenbilanz | 1430 → 2149 | 578 → 741 | 2230 → 1892 | 15 → 22 |
+| Überwachung | 1635 → 1338 | 5395 → 739 | 7750 → 2773 | 22 → 22 |
+| Monat & Statistik | 667 → 973 | 464 → 737 | 638 → 963 | 2 → 2 |
+| Zahlen-Cockpit | 10567 → 2795 | 9101 → 735 | 13633 → 4285 | 21 → 7 |
+| Baustellen-Postfach | 208 → 304 | 486 → 726 | 1519 → 2057 | 5 → 4 |
+| Leistungsnachweise | 240 → 269 | 648 → 703 | 1500 → 1594 | 6 → 6 |
+| Fuhrpark | 577 → 825 | 4347 → 677 | 6223 → 3065 | 9 → 9 |
+| Personal | 230 → 333 | 611 → 615 | 1472 → 1503 | 18 → 16 |
+| Josan-Assistent | 271 → 354 | 523 → 590 | 1165 → 1154 | 46 → 44 |
+| Entscheidungen | 202 → 267 | 527 → 574 | 1963 → 2221 | 6 → 6 |
+| WhatsApp | 805 → 670 | 464 → 507 | 859 → 974 | 4 → 5 |
+| Bestätigungen | 503 → 775 | 283 → 445 | 489 → 795 | 2 → 3 |
+| Wochen-Übersicht | 602 → 700 | 362 → 408 | 690 → 916 | 21 → 17 |
+| Material-QR | 206 → 208 | 1163 → 403 | 2218 → 879 | 0 → 0 |
+| Cockpit | 338 → 254 | 630 → 382 | 4651 → 1934 | 32 → 27 |
+| Durchführung | 865 → 650 | 1593 → 381 | 4744 → 1262 | 22 → 24 |
+| Stundenlöhne | 341 → 322 | 199 → 366 | 407 → 701 | 1 → 1 |
+| Fahrten je Fahrzeug | 1101 → 668 | 566 → 358 | 1098 → 663 | 0 → 0 |
+| Fahrzeugpostfach | 430 → 619 | 283 → 350 | 422 → 611 | 0 → 1 |
+| Zwilling-Steuerung | 172 → 273 | 186 → 348 | 899 → 1614 | 36 → 36 |
+| Projekte | 210 → 190 | 303 → 338 | 1338 → 1277 | 15 → 16 |
+| Kosten-Zuordnung | 649 → 547 | 417 → 328 | 641 → 539 | 0 → 1 |
+| Anträge | 613 → 465 | 376 → 314 | 1306 → 1203 | 7 → 7 |
+| Projektierung | 462 → 960 | 794 → 312 | 1600 → 1481 | 21 → 22 |
+| Digitaler Zwilling | 187 → 155 | 2547 → 311 | 7157 → 1548 | 11 → 10 |
+| Abwesenheiten | 452 → 457 | 290 → 297 | 883 → 1219 | 10 → 9 |
+| Schulungen | 414 → 461 | 206 → 297 | 411 → 455 | 0 → 0 |
+| Material | 526 → 487 | 245 → 296 | 1002 → 1049 | 3 → 3 |
+| Übergabe-Protokolle | 476 → 562 | 291 → 295 | 630 → 557 | 0 → 0 |
+| Berichte | 434 → 679 | 213 → 291 | 398 → 626 | 0 → 8 |
+| Auto ↔ Mitarbeiter | 756 → 541 | 413 → 288 | 724 → 724 | 0 → 0 |
+| Wirtschaft | 541 → 490 | 297 → 285 | 530 → 474 | 2 → 2 |
+| Lohnabrechnungen | 254 → 439 | 237 → 279 | 739 → 602 | 0 → 0 |
+| Urlaub | 671 → 533 | 379 → 275 | 914 → 870 | 5 → 5 |
+| Unterkunft | 234 → 334 | 414 → 265 | 1667 → 1341 | 6 → 4 |
+| Kosten | 469 → 374 | 249 → 247 | 456 → 368 | 0 → 1 |
+| Alle Aufgaben | 491 → 408 | 273 → 225 | 484 → 404 | 0 → 0 |
+| PSA & Kleidung | 377 → 422 | 247 → 223 | 504 → 419 | 1 → 1 |
+| Kraftstoff | 399 → 274 | 357 → 220 | 1374 → 751 | 8 → 7 |
+| Fahrgemeinschaften | 240 → 240 | 235 → 213 | 529 → 500 | 8 → 9 |
+| Mein Konto | 344 → 349 | 186 → 208 | 403 → 409 | 1 → 1 |
+| Qualitätsmanagement | 363 → 259 | 236 → 196 | 843 → 682 | 1 → 1 |
+| Kostenmodell | 491 → 338 | 272 → 195 | 479 → 336 | 0 → 0 |
+| Speicher | 329 → 455 | 146 → 193 | 325 → 448 | 0 → 0 |
+| Führerscheine | 495 → 363 | 251 → 192 | 983 → 360 | 0 → 0 |
+| Kfz-Kosten | 474 → 287 | 277 → 188 | 471 → 284 | 1 → 0 |
+| Notation & Stellungnahme | 545 → 353 | 242 → 185 | 1557 → 661 | 18 → 4 |
+| Medizin. Unterlagen | 329 → 581 | 489 → 183 | 1698 → 815 | 29 → 22 |
+| Audit-Probe | 492 → 917 | 369 → 177 | 1093 → 1060 | 24 → 25 |
+| Datencenter | 261 → 311 | 99105 → 167 | 103868 → 309 | 6 → 0 |
+| Ziele | 324 → 318 | 170 → 165 | 319 → 590 | 0 → 0 |
+| Ereignisse | 340 → 287 | 185 → 165 | 332 → 282 | 0 → 0 |
+| Mein digitaler Zwilling | 262 → 136 | 177 → 162 | 778 → 779 | 6 → 8 |
+| TÜV & Wartung | 372 → 297 | 189 → 160 | 365 → 294 | 0 → 0 |
+| Versicherung | 305 → 269 | 166 → 155 | 302 → 262 | 0 → 0 |
+| Koordination | 287 → 236 | 243 → 144 | 667 → 562 | 1 → 4 |
+| Verlauf | 235 → 385 | 104 → 140 | 231 → 377 | 2 → 2 |
+| Abweichungen & Maßnahmen | 253 → 229 | 153 → 126 | 246 → 336 | 0 → 0 |
+| Protokoll & Archiv | 648 → 342 | 407 → 114 | 1863 → 451 | 29 → 14 |
+| Meine Aufgaben | 365 → 267 | 213 → 101 | 749 → 432 | 2 → 1 |
 
-**PRÊT pour h96b · mémoire de la page · c2/direkt-speicher-1223 @ 9abcf9925ac · un seul commit sur a1829afc77b (h96 en production)**
-Cause : à chaque échange de lecture, l'ancienne vue passait à la nouvelle page comme objet vivant, donc chaque ancienne page restait en mémoire, avec celle d'avant. Correctif : une copie faite dans la nouvelle page (`seite/buehne-direkt.js`, `tausche`), déjà sur le bus. Fichiers livrés : `buehne-0dc94fc3.js` à la place de `buehne-48d7faec.js`, et son nom dans `direkt.html`. Rien d'autre.
+69 unter 200: 19 Bild<1000: 60
 
-| 21 changements, app montée, 1440, après ramassage | en production (a1829afc77b) | avec le correctif |
-|---|---|---|
-| mémoire, 1er → 21e | 168 → 318 Mo | 165 → 202 Mo |
-| pages gardées | 4 → 26 | 4 → 4 |
-| éléments gardés | 4830 → 32966 | 4832 → 4849 |
+### Bureau 1440×900
+| Écran | image | blocage | somme | demandes |
+|---|---|---|---|---|
+| Tagesübersicht | 717 → 1408 | 481 → 676 | 1146 → 2144 | 3 → 4 |
+| Lohn & Gehalt | 121 → 104 | 2243 → 665 | 4630 → 1450 | 15 → 15 |
+| Kosten & Erlöse | 752 → 374 | 785 → 473 | 1996 → 1454 | 9 → 11 |
+| Baustellen-Postfach | 85 → 110 | 175 → 405 | 474 → 827 | 5 → 5 |
+| Controlling | 161 → 100 | 947 → 404 | 1922 → 721 | 8 → 6 |
+| ADAC | 334 → 342 | 1052 → 402 | 1346 → 1110 | 14 → 14 |
+| Verwaltung & System | 316 → 450 | 286 → 378 | 459 → 998 | 4 → 4 |
+| Josan-Assistent | 58 → 139 | 109 → 362 | 109 → 469 | 42 → 42 |
+| Wochenbilanz | 399 → 696 | 208 → 342 | 533 → 480 | 14 → 17 |
+| Datencenter | 95 → 59 | 29951 → 342 | 31455 → 1268 | 1 → 7 |
+| Disposition | 383 → 569 | 218 → 287 | 449 → 1117 | 22 → 20 |
+| Leistungsnachweise | 114 → 101 | 291 → 287 | 434 → 411 | 6 → 6 |
+| Zahlen-Cockpit | 2048 → 952 | 1694 → 264 | 2228 → 1691 | 21 → 21 |
+| Personal | 106 → 151 | 147 → 255 | 273 → 634 | 20 → 18 |
+| Fuhrpark | 247 → 288 | 1585 → 239 | 2315 → 1131 | 9 → 9 |
+| Lohn-Monat | 601 → 265 | 510 → 220 | 1034 → 451 | 9 → 8 |
+| Medizin. Unterlagen | 274 → 363 | 166 → 215 | 708 → 708 | 20 → 27 |
+| Entscheidungen | 36 → 40 | 86 → 198 | 281 → 476 | 4 → 4 |
+| Digitaler Zwilling | 38 → 45 | 630 → 188 | 2112 → 599 | 10 → 10 |
+| Audit-Probe | 586 → 463 | 152 → 188 | 340 → 518 | 21 → 28 |
+| Kommunikation | 103 → 55 | 219 → 185 | 377 → 267 | 13 → 7 |
+| Unterkunft | 82 → 79 | 152 → 166 | 274 → 274 | 3 → 3 |
+| Monat & Statistik | 338 → 215 | 277 → 160 | 277 → 160 | 2 → 2 |
+| Schulungen | 105 → 261 | 66 → 158 | 66 → 260 | 0 → 0 |
+| Durchführung | 261 → 540 | 278 → 157 | 804 → 506 | 15 → 15 |
+| Wochen-Übersicht | 109 → 214 | 69 → 154 | 119 → 575 | 16 → 21 |
+| Zwilling-Steuerung | 52 → 43 | 53 → 153 | 53 → 289 | 35 → 35 |
+| Wirtschaft | 239 → 261 | 160 → 151 | 225 → 253 | 2 → 2 |
+| WhatsApp | 576 → 241 | 331 → 135 | 559 → 186 | 3 → 4 |
+| Abwesenheiten | 131 → 158 | 111 → 133 | 266 → 256 | 8 → 8 |
+| PSA & Kleidung | 136 → 209 | 94 → 129 | 94 → 207 | 2 → 2 |
+| Material-QR | 91 → 67 | 302 → 127 | 457 → 206 | 0 → 0 |
+| Cockpit | 14 → 234 | 0 → 124 | 0 → 539 | 5 → 18 |
+| Überwachung | 252 → 508 | 1173 → 124 | 1529 → 510 | 14 → 19 |
+| Urlaub | 117 → 194 | 74 → 124 | 137 → 306 | 5 → 5 |
+| Kosten-Zuordnung | 178 → 198 | 100 → 123 | 176 → 196 | 0 → 0 |
+| Fahrten je Fahrzeug | 214 → 186 | 141 → 121 | 211 → 183 | 0 → 0 |
+| Stundenlöhne | 235 → 110 | 108 → 115 | 512 → 174 | 1 → 1 |
+| Kostenmodell | 92 → 170 | 57 → 115 | 57 → 115 | 0 → 0 |
+| Projekte | 171 → 71 | 140 → 110 | 450 → 173 | 15 → 16 |
+| Kosten | 133 → 175 | 88 → 110 | 88 → 172 | 0 → 0 |
+| Qualitätsmanagement | 95 → 140 | 63 → 98 | 113 → 305 | 1 → 1 |
+| Berichte | 88 → 154 | 0 → 91 | 0 → 142 | 0 → 0 |
+| Anträge | 162 → 128 | 106 → 89 | 371 → 149 | 7 → 7 |
+| Abweichungen & Maßnahmen | 82 → 122 | 0 → 87 | 0 → 87 | 0 → 0 |
+| Material | 169 → 147 | 82 → 87 | 308 → 173 | 3 → 3 |
+| Auto ↔ Mitarbeiter | 282 → 131 | 211 → 83 | 275 → 211 | 0 → 0 |
+| Bestätigungen | 238 → 126 | 140 → 81 | 211 → 81 | 4 → 3 |
+| Fahrgemeinschaften | 107 → 87 | 81 → 77 | 140 → 139 | 7 → 7 |
+| Projektierung | 184 → 258 | 204 → 74 | 463 → 188 | 13 → 10 |
+| Mein digitaler Zwilling | 38 → 37 | 61 → 73 | 61 → 140 | 7 → 8 |
+| Mein Konto | 102 → 125 | 52 → 68 | 52 → 68 | 2 → 2 |
+| Versicherung | 72 → 91 | 50 → 67 | 50 → 67 | 0 → 0 |
+| Lohnabrechnungen | 72 → 90 | 52 → 62 | 52 → 62 | 0 → 0 |
+| Fahrzeugpostfach | 140 → 91 | 93 → 62 | 93 → 62 | 1 → 0 |
+| Kraftstoff | 132 → 92 | 132 → 61 | 495 → 61 | 8 → 6 |
+| Meine Aufgaben | 81 → 107 | 0 → 60 | 0 → 115 | 1 → 1 |
+| Notation & Stellungnahme | 1074 → 96 | 356 → 57 | 1044 → 57 | 24 → 5 |
+| Übergabe-Protokolle | 110 → 97 | 64 → 57 | 64 → 57 | 0 → 0 |
+| Ereignisse | 87 → 88 | 59 → 57 | 59 → 57 | 0 → 0 |
+| Alle Aufgaben | 94 → 123 | 50 → 54 | 50 → 106 | 0 → 1 |
+| TÜV & Wartung | 113 → 88 | 71 → 52 | 71 → 52 | 0 → 0 |
+| Koordination | 44 → 72 | 0 → 0 | 0 → 0 | 0 → 0 |
+| Ziele | 57 → 102 | 0 → 0 | 0 → 0 | 1 → 0 |
+| Führerscheine | 153 → 75 | 107 → 0 | 107 → 0 | 0 → 1 |
+| Kfz-Kosten | 95 → 74 | 63 → 0 | 63 → 0 | 0 → 0 |
+| Protokoll & Archiv | 124 → 94 | 144 → 0 | 202 → 0 | 25 → 7 |
+| Verlauf | 62 → 55 | 61 → 0 | 61 → 0 | 2 → 2 |
+| Speicher | 71 → 99 | 0 → 0 | 0 → 0 | 0 → 0 |
 
-`pruefen-direkt.mjs` 121/121 (1440, avec et sans mouvement) et 70/70 (390) ; tests de la page et de l'hôte verts. Reste une petite hausse (environ 2 Mo par changement), cause non cherchée ; une journée entière n'est pas mesurée, ni un vrai téléphone.
-**Les deux vagues (`wellen.js`) suivent dans un deuxième commit, pas encore prêt.**
+69 unter 200: 52 Bild<1000: 68
 
+## Reste
+Lohn & Gehalt, Lohn-Monat, Tagesübersicht, Verwaltung & System, Disposition, Controlling restent au-dessus d'une seconde de blocage au téléphone. Corrigés dans cet ordre.
+Le menu de la Disposition et une part de la Tagesübersicht sont dans App.jsx, que je ne touche pas.
 
-PRÊT · hôte (`host/`, `einstieg/Direkt.jsx`) · c2/direkt-host-1223 @ 80bbf0bbca3 · pas de script d'origine, donc pas d'égalité : preuve dans l'app montée, verte à 1440 et 390 · première ouverture 18 à 23 s, ensuite 2 s · changement → page 12,7 à 18,6 s
-
-Contient h96 @ 77d1bd000a4 entier (h95 et la page de 03:16 compris) et c2/direkt-einstieg-h95-1223 @ 3b688f1287d. Se fusionne dans h96 sans conflit.
-
-## Pour ouvrir
-1. Migrations avant l'app : `20261222188000_planspiel_kom_lesen`, `20261223110000_planspiel_fassung_ablegen`, et les autres de h96 (liste : C2-ROUGES-SUITE).
-2. Clés AN : `planspiel:fassung_1223` et `planspiel:innen_modell_1222`. Sans la seconde, les maisons n'ont pas de modèle et la page dit que des données manquent.
-3. Ma clé `planspiel:fassung_direkt_1223` et mon bouton n'existent plus : une seule entrée, l'onglet « Planspiel ».
-
-## Branché
-- Sonnette : `app_state_signal` (celle de l'app) et le canal `zwilling`, regroupés sur 2 s, puis `betroffen()`. Ce qui ne sonne pas est relu toutes les 5 minutes, tout toutes les 30 minutes et au retour du réseau.
-- Dernière lecture : rangée dans `planspiel_fassung` (complète seulement, au plus toutes les 5 minutes, seulement par un profil qui voit les montants), montrée d'abord avec son heure.
-- Vers la page : stand, puls, autopilote, passation (`dran`), parcours (`wege`), décisions (`d3.entschieden`), ce qui n'est pas lu. Montants retirés pour un profil sans droit (`fuerProfil`).
-- Une pièce qui manque ne ferme plus la page (C4) ; il faut D1, D2 et `Z_kern`.
-- Retour après « Frage an Josan » : la ville se rouvre. La barre « Kein Netz » de l'app reste visible, la page commence dessous (défaut 3 de K5).
-
-## Mesuré (app entière, vrais Teile et Bauer, base inventée PGlite, page livrée dans public/, ce conteneur)
-| | 1440 | 390 |
-|---|---|---|
-| ouverture sans lecture rangée | 18 à 21 s | 23 s |
-| ouverture avec une lecture rangée par une autre session | pas mesuré | 2,1 s, puis « Direkt » après 18 à 20 s |
-| rouvrir dans la même session | 1,8 à 2,7 s | 2,0 à 2,5 s |
-| changement (Woche) → page | 13,4 à 18,4 s | 12,7 à 18,6 s |
-
-- 40 sonneries = une lecture. Aucune table écrite directement par l'hôte. Administrator : 0 montant dans les données de la page.
-- **Le but des 15 s n'est pas tenu à chaque passage** (tenu 4 fois sur 8). Les plus lents : `szenen` 3,8 à 6,2 s, `bau` 3 à 6,8 s, `einst_wirkung` 3 à 4,6 s, `profilstand` 2,3 à 3,1 s. Plus long arrêt de l'écran : 0,2 à 0,6 s.
-- Tests UTC et Berlin : host 33/33, einstieg 6/6, fassung-1223 7/7, passage-und-seite 21/21, rechte 18/18, mz-1218 30/30, concept-reste 14/14, app-kopplung 22/22. Registres à jour.
-
-## À savoir
-- La conclusion d'avant était fausse sur un point : mon banc sonnait sur des tables que la base ne publie pas. Il ne sonne plus que par `app_state_signal`.
-- `Z_kom` (« Vergleich von Plan und Ergebnis ») a manqué dans 2 ouvertures sur 8 (le même essai), dit comme non lu. Cause pas trouvée.
-- eslint : une erreur `react-refresh/only-export-components` dans `einstieg/Direkt.jsx:14` (déjà dans le fichier de C2-CSS-RESSOURCEN).
-- Des fonctions qui peuvent écrire (`zwilling_mein_zwilling_spiegeln`, `zwilling_vorwarnung_melden`…) sont appelées par l'app pendant que la page est ouverte.
-- `einstieg/Direkt.jsx` : ma règle de réouverture (entrée d'historique) remplace la variable `WIEDER` ; d'après le code, sinon la ville se rouvrirait aussi en revenant par le menu.
-
-## Pas prouvé
-Vraie base et vrai temps réel de Supabase, données de taille réelle, vrai téléphone.
-
-Rejouer : `node scripts/planspiel-fassung/host-bank.mjs --bauen <dist>` puis `--dist <dist> --karte <CLES.tsv> --breiten 1440,390 [--drole master] [--bilder <d>]`.
-
-## 23.12.2026 — Vitesse de toute l'app (branche `c2/app-tempo-1223` @ 812a65bc755, base h96c c8df5beecde)
-
-| Commit | Clé | Ce que ça fait |
-|---|---|---|
-| 812a65bc755 | aucune | `weekEinsaetze` lit la confirmation d'une personne une fois par semaine (`torBestaetigt` 685 → 314 ms sur 30 s) |
-| 56355b2b59c, ae73dfe7423 | `perf:app_tempo_1223` | Lage V2, Tafel, Einsatzleitung, « Josan : … », signaux de Mein Zwilling : le calcul de la semaine au Worker, plus pendant le dessin |
-| 369a9c35b75 | aucune | Vorausblick calculé une fois par passage au lieu de deux |
-| bb55f57b5f1 | aucune (répare `perf:lauf_worker_1218`) | le Worker recevait deux fonctions, l'envoi échouait à chaque fois : tout se calculait sur le fil principal |
-| dc51e6f0a2f | aucune | une conf relue au même contenu ne vide plus le calcul des semaines |
-| ee3a2d612c8, 7f6b81798ba | `VITE_PERF_CSS_ENTFALTEN_1223` (build) + `perf:app_tempo_1223` | un ajout dans la page ne refait plus le style de tout |
-| 5a1975bf6b8, a62598f8721, d940f75bfc3 | `perf:app_tempo_1223` | les chiffres de la Lage d'abord, le reste après |
-
-Banc : `scripts/c2-vitesse/start-telefon.mjs`, 360×780, processeur ×4, monde inventé. La machine du banc varie de ±1 s d'un passage à l'autre.
-
-| Phase | Mesure au dernier état, clés AN | But |
-|---|---|---|
-| (a) app visible | 2,9 à 4,6 s | 4 s |
-| (b) Lage avec chiffres | 7 à 11 s (le matin, clés AUS : 18 s) | 6 s, pas atteint |
-| (c) après les chiffres | le plus long blocage 0,4 à 0,8 s (avant : 0,7 à 1,3 s) | 0,2 s, pas atteint |
-
-Reste connu : le tic de chaque minute redessine toute la Lage (0,7 à 0,8 s) ; menu de la Disposition avant les chiffres (≈ 1 s en tout, dans App.jsx) ;
-trois `plan_wochen_lesen` identiques partent ensemble juste après les chiffres ; le Vorausblick encore d'un seul bloc (≈ 0,3 à 0,5 s).
-Essayé et retiré : compteurs du menu après les chiffres (−0,6 s avant, +1,5 s après).
-Style avec la clé CSS : 0 différence, comptes Geschäftsführung et Mitarbeiter ; la page Tagesbericht n'a pas été ouverte. Suite entière et tests navigateur non lancés.
+## Essais
+26 essais neufs verts (UTC et Berlin). Suites voisines : 7 570 verts, 20 rouges : 18 déjà rouges sur la base ou au relevé d'avant, 2 de ce lot, corrigés et reverdis. Suite entière non lancée.

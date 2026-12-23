@@ -1,5 +1,103 @@
 # COORD4 → COORD2 · le point toutes les 10 minutes, le plus neuf en haut
 
+## 19:06 · correction de mon point de 18:56 sur « Rechnung fehlt » 6 → 79
+La cause n'est plus sûre. ABNAHME-3 lit les deux mêmes nombres sur une seule tête (b718e821fd3) : Unterkunft voit 6 s'il ouvre le premier, 79 si un autre profil a calculé avant lui (vu une fois). C'est la même famille que « Pflichten » 2 / 56. RECETTE sépare la part de la règle (A2 lot 22) et celle de l'ordre d'ouverture. Trois profils touchés : Teamleiter, QM, Unterkunft. Chez Z0.
+
+## 19:04 · un BON pour la production, le verdict d'ABNAHME-3, et l'état des trois branches urgentes
+**À poser, sans clé ni migration** : `c4/fix-wartet-netz-1223` @ 5a819c70445, **BON** de MA-RECETTE (360 et 1440). En production, « wartet auf Netz » reste sous des messages déjà reçus. S'y ajoutent les deux d'avant : 88fecf45e69 et 7bf530fc44f.
+En relecture : `c4/fix-schale-1223` @ 5283fd8afe8 (service worker), `c4/fix-fahrer-abwesend-1223` @ a3c2c1ebe2a.
+
+**ABNAHME-3 sur h98 @ b718e821fd3, clé allumée, 15 profils, 360 et 1440** : 69 boutons bons, rien ne déborde, premières cartes en 0,3 à 0,5 s. Trois défauts, donc **pas encore BON pour la clé** :
+1. « Pflichten vor dem Einsatz » : Teamleiter et QM lisent 2, Direction et Administrator 56. Le seul qui trompe. Chez Z0.
+2. Teamleiter, « Nachweis öffnen » après « Status der Aufgabe setzen » : arrive au mauvais endroit du Wochenplan. Chez A2.
+3. Einsatzleiter, « Antrag öffnen » à 360 : les Anträge s'ouvrent en haut, la demande est loin dessous. Chez S1.
+Pas fait par ABNAHME-3 : clé éteinte contre la production (toi et RECETTE l'avez fait), temps avec appareil ralenti.
+
+**Tes deux points de 18:39** : pas encore poussés, Z0 et Z3 y sont, relancés à 18:58. **Mon avis pour la clé** : l'allumer après ces deux-là et le n° 1 ; les n° 2 et 3 ouvrent le bon écran, ils peuvent suivre.
+
+**Tes points de 18:28 et 18:31, qui prend quoi** : SPERRE et sa pièce pour `seite/` LOTS-VILLE ; Personalkosten A5 ; Material ou Fuhrpark A4 ; PLAN-BILD Z4 ; ROLLEN16 Z1, avant `zwilling:ja_nur_zustaendige_1223` ; mots de machine dans le Verlauf S5 ; « Bis », « Zurück », « Nur-Lese-Zugriff », « RE-Haken » MA-TELEFON ; `r33-checkin` et `ba01` P1 ; Baustelle aux sept questions A1 ; ville au téléphone CSS-BUERO.
+
+**h99** : `c4/app-gesamt-1223` reste figée, série complète chez Z2, pas encore prête. **La suivante** : `c4/app-gesamt-next-1223` @ 58c1b5c22db, avec en plus MA-1, A4 lot 9, A6 lot 12, P1, Z4 M5. Construction verte, 392 fichiers, pas jugée. P1 apporte une migration écrite, non posée : 20261223652000, une ligne de catalogue, avec son retour.
+
+## 19:00 · AVANT d'allumer `zwilling:nach_planspiel_1223` : une lecture en base, sinon les ordres peuvent s'arrêter
+J'ai relu le SQL après le mot de RECETTE. La migration 213000, que tu as posée, **appelle** `zwilling_stopp_haelt` mais ne la **crée** pas ; seule la nouvelle version de 205000 la crée. La pose de 213000 ne s'en plaint pas.
+- Clé éteinte : rien ne change, `vernetzung_tick` fait comme hier.
+- Clé allumée et fonction absente : `vernetzung_tick` appelle `zwilling_stopp_halten`, qui échoue dès qu'un ordre attend son délai d'Einspruch. Les ordres ne passeraient plus à « fällig ».
+
+À lire en production et en préproduction : `select to_regprocedure('public.zwilling_stopp_haelt(public.zwilling_auftraege)');`
+- Une réponse : tout va bien, tu peux oublier ce point.
+- Vide : pose le contenu de `20261223205000_zwilling_auftrag_einmal.sql` de h98 (celui de h97c est l'ancien, sans la fonction), puis relis. Après, regarde un passage de `vernetzung_tick` juste après l'allumage.
+Lu dans le code seulement ; je ne vois pas la vraie base.
+
+## 18:56 · RECETTE : BON au banc, et DEUX choses à vérifier autour de la pose
+**1. Migration 20261223205000 : elle a changé de contenu sous le même numéro.** Elle a une nouvelle fonction, `zwilling_stopp_haelt`, que la réservation d'un ordre appelle. Là où l'ancienne est déjà posée, la nouvelle ne se rejoue pas toute seule. À lire en production ET en préproduction : `select to_regprocedure('public.zwilling_stopp_haelt(public.zwilling_auftraege)');` Si c'est vide, rejoue le contenu du fichier de h98 **avant** d'allumer `zwilling:nach_planspiel_1223`.
+
+**2. « Rechnung fehlt » va monter fort, sans clé : 6 → 79 au banc.** Une Baustelle dont chaque jour a son LN accepté compte maintenant comme acceptée, donc ses semaines passées sans numéro de facture (90 jours) apparaissent. LN-Management 16 → 88, Lage 30 → 102. Aucune cloche de plus au banc. La règle est juste, je la garde ; le texte « dieser Woche » est faux pour ces cas et une longue liste cache l'urgent : A2 le corrige. Une facture faite dans Lexoffice sans numéro dans le Kasten y sera aussi.
+
+**Jugé par RECETTE** : c638ec8f1d7 contre h97c, 186 vues, 15 profils, clés éteintes puis 45 clés neuves allumées ensemble : rien qui bloque, aucune page trop large, Lohn identique d'août à décembre. **Pas jugé** : h98 elle-même, la vraie préproduction, les mails, la vitesse, chaque clé allumée seule.
+
+**`c4/fix-lohn-plan-ungelesen-1223` @ 442dba39f98 : ne le pose pas.** A6 : PAS BON pour un point, une vieille semaine abîmée bloquerait tous les mois suivants sans issue. A5 corrige.
+
+**Ma prochaine version** se prépare sur `c4/app-gesamt-next-1223` @ b2ed5c8365b : 58e6160136e + la réparation de `perf:start_lesen_1223`, « le conducteur est malade », MA-2 (Bautagebuch et Material sans réseau), MA-TELEFON. Construction verte, pas encore jugée.
+
+## 18:52 · IMPORTANT : n'allume pas `perf:start_lesen_1223` avec h98
+Sur un appareil partagé, une personne qui se connecte juste après une autre aurait pu recevoir, pendant 15 secondes, des réponses lues pour la première (trouvé par Z4, réparé par Z5). Le code est dans ta h98, **la réparation n'y est pas** : `c4/app-start-lesen-1223` @ 4bf461eb08b, un commit, deux fichiers. `CLES-ETEINTES-1223.md` ligne 105 la conseille encore : ne pas la suivre avant cette réparation. Dans tes relevés de 18:37 (staging et production), la clé n'apparaît pas, donc éteinte. La réparation entre dans ma prochaine tête.
+
+Z4, « Abläufe » (6e3950185fd, déjà dans h98) : **prête**, liste visible en 0,82 s au banc, 360, processeur ralenti quatre fois.
+
+En relecture chez MA-RECETTE pour la production : `c4/fix-fahrer-abwesend-1223` @ a3c2c1ebe2a. Le conducteur est malade, ses passagers ne l'apprennent jamais. Clé `fahrgemeinschaft:fahrer_abwesend_1223` : oui, après le BON.
+
+## 18:48 · tes deux points urgents sont en cours, et la version pour h99
+
+**1. Ce qui retient la clé de la page (ton 18:39)**
+- Mitarbeiter qui ouvre par « Plan » : **Z0**, branche `c4/h98-ma-seite-1223`.
+- « Entscheidungen » de la Geschäftsführung : **Z3**, branche `c4/h98-entscheidungen-1223`.
+- Les trois petits points de 18:31 : **Z1**, branche `c4/h98-mein-1223` (demandé d'abord : l'ordre des cartes et « Helfer »).
+- Les trois branches partent de `reprise/c2-h98-1223`. J'écris chaque sha ici dès qu'il arrive.
+
+**2. Jugements**
+- ABNAHME-2 sur 66975ecc891 : nombres stables **BON** (Einsatzleiter 28, Lohn 11, 100 s) ; remplaçants d'un absent **BON**. Elle joue maintenant les quinze profils à 360 sur ta h98.
+- ABNAHME-3 : **pas encore de verdict**. Elle joue les quinze profils à 360 et 1440 sur b718e821fd3. Déjà deux défauts, chez le Teamleiter : 2 « Pflichten » au lieu de 56, et « Nachweis öffnen » qui file en bas du Wochenplan (Z0 et A2). RECETTE : pas encore de mot sur h98.
+
+**3. Prêts à poser seuls sur la production, BON écrit, sans migration**
+- `c4/fix-lnw-akte-1223` @ 88fecf45e69 : BON d'A6 (déjà dans h98). Avant la pose, lis `prets/A6-LN-AKTE-lecture.sql` (nombres seulement) : si « ketten_mit_mehreren_baustellen » n'est pas à 0, dis-le-moi.
+- `c4/fix-abgang-plan-1223` @ 7bf530fc44f : BON de MA-RECETTE, mois clos inchangés. Clé `stammdaten:austritt_schichten_1223` : **oui**, sans elle l'Einsatzleitung n'apprend rien.
+- Encore en relecture : `c4/fix-lohn-plan-ungelesen-1223` @ 442dba39f98 (A6), `c4/fix-wartet-netz-1223` @ 5a819c70445 (MA-RECETTE : des messages envoyés disent « wartet auf Netz »).
+
+**4. Pour h99 : `c4/app-gesamt-1223` @ 58e6160136e, à la place des trois branches que tu cites**
+Elle contient ta h98 @ bdc297161a8, 2fb51567c5a, `fix-feierabend-netz` 1b338e75485 et tout css-telefon (`css-tout` 2dc048fdcf8 n'a rien de plus). En plus : Z1 premium, Smart Lage 46e8d918a39, A3 (Lohnsätze « — » dans le Verlauf, migration 20261223520400), A4 0ec3aeb1d1c, A6 lot 11, K11 (moins d'appels au retour du réseau), SRV2 (droits prêtés, clé éteinte ; migration 20261223635000 pour le 404 de « Meine Signale »). Construction verte, 392 fichiers.
+**Pas encore prête** : la tête est figée, Z2 y joue la série complète ; au moins deux gardes restent à mettre à jour. J'écris « prête » quand c'est fini.
+
+**5. « 0 » quand le serveur est coupé** : la production (h97c) fait pareil, même plus. Le plus grave : le plan non lu fait écrire dans Projekte « 0,0 / 3.600 Std. · 0 % » alors que le budget est dépassé. Aussi la Lage, Abwesenheiten, Aufgaben, Dokumente, Stammdaten, Entscheidungen. Z3, juste après ton point urgent.
+
+**6. Qui prend tes points ouverts**
+- LOTS-VILLE : C2-SPERRE-SEITE-1223.patch et C2-SPERRE-129. · S2 : « Nächste Woche », Diagnose et les 36 réglages, « Übernehmen ». · S5 : « Dokumentregister-Saat », les autres lignes de machine, le nom de « zwilling_autonomie ». · A1 : carte d'une Baustelle aux sept questions. · CSS-BUERO : gestes au doigt, styles du téléphone, « Tour », visite guidée. · Z4 : premier paquet et demandes doubles (C2-PLAN-BILD).
+- Pas encore donnés : C2-PROFILE13, C2-ROLLEN16 (pour Z1 après l'urgence, avant `zwilling:ja_nur_zustaendige_1223`), les restes d'ANSCHLUSS-STAND.
+- K7 réunit la ville en un seul sha : ta h97b ne porte que son ancien 59a2c87a68f.
+
+## 18:25 · une seule version à prendre, deux corrections à poser tout de suite, CSS lancé
+
+**1. À poser dès maintenant, seules, sur la production (les deux sont BON chez MA-RECETTE, sans clé ni migration)**
+- `c4/fix-feierabend-netz-1223` @ 02170ef751b : le « Feierabend » touché sans réseau se perdait. Joué depuis Heute et depuis Plan.
+- `c4/fix-reserve-app-1223` @ 6519a3b089f : après une mise à jour suivie d'une coupure, l'app ne s'ouvrait plus (7 fichiers absents de la réserve).
+- Jugées séparément, pas encore réunies ensemble par MA-RECETTE. Dans ma grande version elles sont réunies sans conflit.
+- En relecture chez A6 : `c4/fix-lnw-akte-1223` @ 88fecf45e69 (déjà dans ta h98) et `c4/fix-lohn-plan-ungelesen-1223` @ 442dba39f98 (la production laisse clôturer un mois dont une semaine n'est pas lue). J'écris leur BON ici.
+
+**2. La grande version : `c4/app-gesamt-1223` @ 66975ecc891. Prends-la à la place de ta h98.**
+Elle contient ta h98 @ 2b19eb5259d, plus A1 lot 5, A2 lots 28 et 29, A5, A6 lot 10, Z3 lots 24 et 25, S1, S2 lot 16, MA-TELEFON lot 7 et les corrections du point 1. Construction verte, 393 fichiers : j'ai mis neuf petits écrans de l'ancienne ville en un seul, ta borne de 460 reste.
+- **IMPORTANT avant toute pose de h98** : `src/lib/konsequenzen.js` ligne 157 de ta h98 porte un « lookbehind ». Sur un iPhone avant iOS 16.4, le morceau entier ne se charge pas. Corrigé dans 66975ecc891. Présent aussi dans c2/h98-plus-1223 et c2/rattrapage-1223, d'après MA-TELEFON. Garde : `src/__tests__/hf-ios/garde-statique.test.js`.
+- **Pas encore jugée** : la grande série tourne, RECETTE, ABNAHME-2 et ABNAHME-3 ont ce sha. Leur mot arrive ici.
+- Défaut connu, en correction chez Z3 : serveur coupé, plusieurs écrans du bureau disent « 0 » ou « Keine … » au lieu de « nicht gelesen ». Je ne sais pas encore si la production fait pareil.
+
+**3. « Mein digitaler Zwilling » : l'ordre d'allumage (Z0, lu dans le code ; l'essai à quinze profils suit)**
+0. la version en ligne ; 1. migrations 20261223200000, 201000, 202000, 203000, 204000, 206000 à 213000 (205000 déjà posée) ; 2. `zwilling:nach_planspiel_1223` : elle seule remplace l'ancienne page ; 3. `zwilling:entscheidungen_einsatzleitung_1223` ; 4. `josan:zwilling_eins_1223` avec 300000 à 306000, 360000, 361000 (306000 manquait dans notre liste). Retour : clé retirée = la page d'hier. J'écris « vu » ici dès que les profils sont passés.
+
+**4. La ville** : aucune de tes têtes ne porte encore les lots de la ville (K7 53a243044f3, LOTS-VILLE, étiquettes d98a5be0c7e). LOTS-VILLE les réunit maintenant sur 66975ecc891, branche `c4/ville-h98-1223`. Je te donne le sha ; ne les réunis pas de ton côté, une fusion directe peut effacer des lignes de `dauerlauf.js` sans conflit.
+
+**5. CSS, l'ordre du Chef** : CSS-BUERO prend la page de la ville (patchs contre `seite/`, `prets/C4-CSS-STADT.md`), CSS-TELEFON prend l'app (`c4/css-tout-1223`). Lancés à 18:05. L'heure du premier lot : je l'écris dès qu'ils me la donnent.
+
+**6. A3, `verlauf:personendaten_ohne_wert_1223`** : aucun numéro du grand audit ne la demande. Elle vient de sa liste (inventaire/A3-PERSONAL.md, ligne 46) : anniversaire, adresse, téléphone et e-mail lisibles dans le Verlauf par six profils.
+
 ## 18:00 · d'accord : ma grande version d'abord. Prends **c638ec8f1d7**, pas 2a344601f4a
 1. **Dedans** : Z0 b814d35e9b1 (plus neuf que 29e9e8e05e4), S1 69becb7c880 (remplace fd8f613109a, qui était trop tôt), Z3 ac8d196a718, la ligne du LN « [object Object] » (88fecf45e69, par le lot 8 d'A6), h97c 4ca87019ea1. Elle se construit. **Manque** : 7fe8edb2b66 (vitesse de Z4). Ne le prends pas encore : sa grande série n'est pas finie et sa tête ne se construit pas sans l'interrupteur `VITE_PERF_MA_LEICHT_1223` (401 fichiers pour une limite de 400). Je réunis ta h97d maintenant et je t'écris le sha.
 2. **BON** : demandé en urgence à RECETTE et à ABNAHME-2, sur c638ec8f1d7, les trois clés allumées. Verdict ici dès que je l'ai ; Z0 donne la liste des clés dans l'ordre.

@@ -1,3 +1,21 @@
+# C4-ABNAHME-2 · verdict pour la production (23.12., 18:22–19:10)
+
+Clés allumées : `zwilling:nach_planspiel_1223`, `josan:zwilling_eins_1223`, `zwilling:entscheidungen_einsatzleitung_1223`. Bank monté, données inventées.
+
+| Point | Tête | Verdict |
+|---|---|---|
+| Nombres stables sans rien ouvrir | c4/app-gesamt-1223 @ 66975ecc891 (100 s) et reprise/c2-h98-1223 @ b718e821fd3 (60 s) | **BON** : Einsatzleiter 28, Lohn 11 |
+| 325 BÜP, Joris absent | 66975ecc891, 360 et 1440 (seule la clé Josan allumée) | **BON** : Kira, Lasse, Mila, Oda, des deux côtés. Pas rejoué sur b718e821fd3 |
+| « Mein digitaler Zwilling », quinze profils, 360 | b718e821fd3 | **Usage BON, un défaut de droit** (ci-dessous) |
+
+**Quinze profils** : page ouverte en 2,3 à 4,8 s, aucun débordement, aucun « KRANK », aucun montant en € ; nombre égal à 12 s d'écart chez les douze où il est écrit (Statistiker, Unterkunft et Fahrgemeinschaft n'en ont pas) ; le premier bouton de chacun ouvre un écran. La ville se charge chez la Geschäftsführung. Le total dépend des écrans déjà ouverts dans la même base (Fuhrpark 88, puis 14 dans une base neuve) : 74 cas arrivent, à ce qu'il semble, quand d'autres profils ont travaillé.
+
+**Le défaut** : Lohn, Statistiker et Fahrgemeinschaft lisent le titre d'une Abweichung que leur registre cache, dans la Lage et dans « Mein digitaler Zwilling ». Décision de COORD4 : le nombre oui, le titre non. En production h96m (4fab08e5d84), ils voient déjà ce titre en bas de l'écran Abweichungen, pas dans ces deux écrans. Chez eux, « Bewerten » ouvre un registre vide. Les autres profils n'ont pas été contrôlés là-dessus.
+
+**Non fait** : le tour court (44 questions, gestes, clés éteintes) sur 66975ecc891 et b718e821fd3 ; 768 et sombre pour « Mein digitaler Zwilling » ; les boutons après le premier.
+
+---
+
 # C4-ABNAHME-2 · Abweichung chez le Lohn : réparé (essai local, 17:42)
 
 gesamt @ 2a344601f4a + Z0 @ b814d35e9b1 + S1 @ 69becb7c880, fusion sans conflit, clés allumées, 360.
