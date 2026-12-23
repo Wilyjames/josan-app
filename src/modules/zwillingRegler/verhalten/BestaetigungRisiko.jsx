@@ -53,7 +53,7 @@ export default function BestaetigungRisikoPanel({ bild, week }) {
   const sicht = alle ? liste : liste.slice(0, MAX);
   const personen = wahl === "hoch" || wahl === "mittel" ? bild.sortiert.filter((z) => bild.risikoVon(z).stufe === wahl) : [];
   const zahl = (k, menge, ton, wort) => (
-    <li className="zvh-zahl" data-ton={menge ? ton : "ok"}><button type="button" className="zvh-k" data-anker={`zwilling.vor-montag-${k}`} aria-label={`${menge} ${tt(wort)}`} aria-pressed={wahl === k} disabled={!menge} onClick={() => setWahl(wahl === k ? "" : k)}><b>{menge}</b></button><span>{tt(wort)}</span></li>);
+    <li className="zvh-zahl" data-ton={menge ? ton : "ok"}><button type="button" className="zvh-k" data-anker={`zwilling.vor-montag-${k}`} aria-label={`${menge} ${tt(wort)}`} aria-pressed={wahl === k} disabled={!menge} title={!menge ? tt("Hier ist nichts zu zeigen.") : undefined} onClick={() => setWahl(wahl === k ? "" : k)}><b>{menge}</b></button><span>{tt(wort)}</span></li>);
   return (
     <section className="zvh no-print" data-anker="zwilling.vor-montag" aria-label={tt("Zwilling · Vor Montag")}>
       <style>{ZVH_CSS}</style>
