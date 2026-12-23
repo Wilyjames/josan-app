@@ -6,6 +6,10 @@
      je Ablauf im Katalog 1–5 mit Obergrenze ; Vertrag der Bereiche: bis 2 Vorschlag · 3 nach deinem Ja · ab 4 allein, mit Einspruch.
    · Einspruchsfrist 24 Std., höchstens 25 Aktionen je Durchgang (netz_motor_einstellungen, Fassung 5).
    · Ein Ja gilt nur für die Fassung, für die es gegeben wurde (lib/vernetzung/jaVeraltet1220.js).
+   · Das Alter kommt von der wirklichen letzten Lesung (WACHE, autopilot-wache.js). „Neu lesen“ macht dieselbe Kopie nicht jünger.
+     Zu alt oder unvollständig: er unterbricht sich. Weiter erst nach neueren Daten UND der Freigabe eines Menschen ; alles steht in der Spur.
+   Anschluss für die verbundene Seite (der Hörer ruft, NACHDEM die neuen Daten gezeigt werden):
+     AUTO.lesung({ gelesen: ms, fehlt: [Wörter] })   · AUTO.mensch({ name, darf })  der angemeldete Mensch und sein echtes Recht   · AUTO.fragen = () => …  neue, vollständige Lesung verlangen ; darf die Antwort als Versprechen { gelesen, fehlt } geben
    Die Probe schreibt nichts und sendet nichts. Lohn bleibt geschlossen. */
 const AUTO = (() => {
   const Z = ((typeof ZUSATZ !== 'undefined' && ZUSATZ && ZUSATZ.ged) || {}).auto || { regel: { vorschlag: 2, nachJa: 3, allein: 4, einspruchStd: 24, taktMin: 15, frischMin: 5, veraltetMin: 60, entscheidbar: ['frisch', 'alternd'] }, motor: { stufeMax: 3, einspruchStd: 24, maxAktionen: 25, maxGlocken: 10, maxGlockenTag: 3 }, fall: {}, profile: {}, seite: { global: [4, 'nicht gelesen'] }, schalter: { bereich: {} }, uhr: { zaehler: {} }, auftraege: { status: {}, einspruch: [] }, bereich28: {}, spur: [], regler: {} };
@@ -14,13 +18,25 @@ const AUTO = (() => {
   const WEGSCHRITT = /^(d1_app_ersatz_kette|fahrzeug_nehmen)$/;   // nur bei diesen Abläufen IST der Schritt das Übernehmen eines Weges (Ersatz, Fahrzeug)
   const NETZ = ['Aus', 'Schlägt vor', 'Macht es, wenn niemand widerspricht', 'Macht es sofort'], JA_ALT = 'Der Entwurf hat sich geändert: dieses Ja gilt nicht mehr. Bitte den neuen Entwurf prüfen.';
   const pad = n => String(n).padStart(2, '0'), min = t => +t.slice(0, 2) * 60 + +t.slice(3, 5), T0 = min(UM);
-  const zeit = m => { const t = Math.floor(m / 1440), r = m - t * 1440; return (t ? pad(22 + t) + '.12.2026, ' : '') + pad(Math.floor(r / 60)) + ':' + pad(r % 60); };
-  const stufe5 = n => (A.st.find(q => q[0] === n) || [])[1] || 'nicht gelesen', ich = () => PN[S.profil] || 'du', darfSteuern = () => !['mi', 'sa'].includes(S.profil);
-  const st = { z: 1, vorher: 1, hand: 0, selbst: '', grund: '', wer: '', seit: T0, uhr: T0, gelesen: T0, naechst: min(A.du.n), lauf: 0, fehler: 0, stoer: 0, tab: 0, filter: '', log: [], akt: null, getan: 0, eigen: 0, meld: '' };
-  const alter = () => st.uhr - st.gelesen, frische = (a = alter()) => a < 0 ? 'unbekannt' : a <= RG.frischMin ? 'frisch' : a < RG.veraltetMin ? 'alternd' : 'veraltet';
+  /* Zeit: `UHR.null0` ist Mitternacht des Bezugstages (ms). Nicht verbunden steht die echte Uhr auf der Stunde der Kopie, verbunden läuft sie. Die Probe-Uhr ist sie plus `st.vor`. */
+  const STAND_MS = (([d, m, j]) => Date.UTC(+j, m - 1, +d) + T0 * 6e4)(AN.stand.slice(0, 10).split('.'));
+  const UHR = { echt: 0, null0: STAND_MS - T0 * 6e4, tz: 'UTC' }, jetztMs = () => UHR.echt ? Date.now() : STAND_MS;
+  const tagUhr = ms => { const q = Object.fromEntries(new Intl.DateTimeFormat('de-DE', { timeZone: UHR.tz, hourCycle: 'h23', day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }).formatToParts(new Date(ms)).map(x => [x.type, x.value])); return [`${q.day}.${q.month}.${q.year}`, `${q.hour}:${q.minute}`]; };
+  const zeitMs = ms => { const [d, u] = tagUhr(ms); return (d === tagUhr(UHR.null0)[0] ? '' : d + ', ') + u; }, zeit = m => zeitMs(UHR.null0 + m * 6e4);
+  const stufe5 = n => (A.st.find(q => q[0] === n) || [])[1] || 'nicht gelesen', ich = () => PN[S.profil] || 'du';
+  /* Verbunden zählt der angemeldete Mensch mit seinem echten Recht, nicht das Profil, das gerade angesehen wird. */
+  let mensch = null; const steuerer = () => UHR.echt ? (mensch ? mensch.name : '') : ich(), darfSteuern = () => UHR.echt ? !!(mensch && mensch.darf === true) : !['mi', 'sa'].includes(S.profil);
+  const DARFNICHT = () => UHR.echt ? (mensch ? 'Das darfst du mit deinem Profil nicht.' : 'Noch nicht gelesen, wer du bist. Bitte warte kurz.') : 'Nur das Büro kann den Autopilot steuern.';
+  const st = { z: 1, vorher: 1, hand: 0, selbst: '', grund: '', wer: '', seit: T0, vor: 0, get uhr() { return Math.floor((jetztMs() - UHR.null0 + this.vor) / 6e4); }, naechst: min(A.du.n), lauf: 0, fehler: 0, stoer: 0, tab: 0, filter: '', log: [], akt: null, getan: 0, eigen: 0, meld: '' };
+  const GRENZEN = { frischMin: RG.frischMin, veraltetMin: RG.veraltetMin }, SPUR = 'josan-planspiel-autopilot';
+  let W = WACHE.wacheNeu({ jetzt: STAND_MS, lesung: STAND_MS, regel: GRENZEN });
+  /* Verbunden übersteht der Stand ein Neuladen in diesem Fenster: Neu laden ist keine Freigabe. */
+  const merke = (w, immer) => { if (w === W && !immer) return; W = w; if (UHR.echt) try { sessionStorage.setItem(SPUR, WACHE.wacheText(w)); } catch (x) { /* kein Speicher: gilt bis zum Schließen */ } };
+  const alter = () => WACHE.alterMin(W, jetztMs(), st.vor), frische = () => WACHE.frischeVon(W, jetztMs(), st.vor), alterT = () => alter() == null ? 'Alter nicht bekannt' : alter() + ' Min.', sindAlt = () => alter() == null ? 'Das Alter der Daten ist nicht bekannt' : `Die Daten sind ${alter()} Min. alt`;
+  const gelesenT = () => W.lesung == null ? 'nicht gelesen' : zeitMs(W.lesung + W.vor), WARUM = { veraltet: 'Daten veraltet', unbekannt: 'Alter der Daten nicht bekannt', luecke: 'Daten unvollständig', fehler: 'Fehler wiederholt' };
   const FW = { frisch: ['frisch', 'mint', 'Die Daten sind frisch.'], alternd: ['wird alt', 'gelb', 'Wird alt: vor einer Entscheidung neu lesen.'], veraltet: ['veraltet', 'rot', 'Veraltet: nur Geschichte, trägt keine aktuelle Entscheidung.'], unbekannt: ['Alter nicht bewertbar', 'rot', 'Alter nicht bewertbar.'] };
   const ZW = [['schlägt vor', 'blau', 'Schlägt vor'], ['führt aus', 'mint', 'Führt aus'], ['unterbrochen', 'rot', 'Unterbrochen']];
-  const log = (art, text, wer = 'Autopilot', fall) => { st.log.push({ nr: st.log.length + 1, um: st.uhr, art, text, wer, fall }); };
+  const log = (art, text, wer = 'Autopilot', fall) => { st.log.push({ nr: st.log.length + 1, um: st.uhr, z: zeit(st.uhr), art, text, wer, fall }); };
   const prot = (art, titel, grund, fall, mehr) => PROT.neu(Object.assign({ art, titel, grund, wer: art === 'korrektur' ? 'du' : 'autopilot', daten: { uhr: zeit(st.uhr), profil: art === 'korrektur' ? S.profil : undefined } }, fall ? { fall } : {}, mehr || {}));
 
   /* ----- was er bei einem Fall darf: die echte Stufe des Schritts, sonst die Stufe und Obergrenze des Ablaufs ----- */
@@ -73,7 +89,7 @@ const AUTO = (() => {
       const g0 = N.von(a.fall), g = g0 && !g0.verfallen ? g0 : null;
       if (g) {
         if (a.ueb === g) return; a.ueb = g; if (g.wer === 'autopilot') return;
-        const selbst = ['bereit', 'frist', 'fehler', 'wartetJa'].includes(a.s); a.s = 'hand'; a.um = st.uhr; a.ja = null; a.grund = `Von dir in der Simulation übernommen: ${g.kurz} · ${g.titel}.`;
+        const selbst = ['bereit', 'frist', 'fehler', 'wartetJa'].includes(a.s); a.s = 'hand'; a.um = zeit(st.uhr); a.ja = null; a.grund = `Von dir in der Simulation übernommen: ${g.kurz} · ${g.titel}.`;
         if (still) return; log('mensch', `Ein Mensch hat selbst gewählt: ${a.titel}. ${g.kurz} ist übernommen.`, ich(), a.fall);
         if (selbst) prot('korrektur', 'Von Hand übernommen statt Autopilot: ' + a.titel, g.kurz + ' · ' + g.titel, a.fall);
       } else if (a.ueb) {
@@ -85,35 +101,75 @@ const AUTO = (() => {
   }
 
   /* ----- unterbrechen, übernehmen, freigeben, neu lesen ----- */
-  function stop(art, grund) {
-    if (st.z !== 2) st.vorher = st.z; st.z = 2; st.selbst = art; st.hand = 0; st.grund = grund; st.wer = 'der Autopilot selbst'; st.seit = st.uhr;
-    log('stop', 'Unterbrochen: ' + grund); prot('autopilot', 'Autopilot unterbrochen: ' + (art === 'veraltet' ? 'Daten veraltet' : 'Fehler wiederholt'), grund, null, { daten: { uhr: zeit(st.uhr), grund: art } });
+  function gestoppt() {                                      // die Wache hat angehalten: hier wird es gesagt
+    if (st.z !== 2) st.vorher = st.z; st.z = 2; st.selbst = W.art; st.hand = 0; st.wer = 'der Autopilot selbst'; st.seit = st.uhr;
+    st.grund = W.grund + (W.art === 'fehler' ? '' : ' Der Autopilot führt nichts mehr aus.');
+    log('stop', 'Unterbrochen: ' + st.grund); prot('autopilot', 'Autopilot unterbrochen: ' + (WARUM[W.art] || W.art), st.grund, null, { daten: { uhr: zeit(st.uhr), grund: W.art } });
   }
+  const wach = () => { merke(WACHE.pruefen(W, jetztMs(), st.vor)); if (W.laeuft || st.z === 2) return false; gestoppt(); return true; };
+  function stop(art, grund) { merke(WACHE.aussetzen(W, { art, grund }, jetztMs())); gestoppt(); }
   function hand() {
-    if (!darfSteuern()) return melde('Nur das Büro kann den Autopilot steuern.');
-    if (st.z !== 2) st.vorher = st.z; st.z = 2; st.hand = 1; st.wer = ich(); st.seit = st.uhr; const g = st.selbst ? ' Er hatte sich schon selbst unterbrochen.' : '';
-    st.grund = `Von Hand übernommen von ${ich()}.${g} Der Zwilling führt nichts mehr aus, bis er wieder freigegeben wird.`;
-    log('mensch', `Von Hand übernommen.${g}`, ich()); prot('korrektur', 'Autopilot von Hand übernommen', 'Der Zwilling führt nichts mehr aus, bis er wieder freigegeben wird.'); melde('');
+    if (!darfSteuern()) return melde(DARFNICHT());
+    if (st.z !== 2) st.vorher = st.z; const wer = steuerer(), g = st.selbst ? ' Er hatte sich schon selbst unterbrochen.' : ''; st.z = 2; st.hand = 1; st.wer = wer; st.seit = st.uhr;
+    st.grund = `Von Hand übernommen von ${wer}.${g} Der Zwilling führt nichts mehr aus, bis er wieder freigegeben wird.`; merke(WACHE.aussetzen(W, { art: 'hand', grund: 'Von Hand übernommen.', wer }, jetztMs()));
+    log('mensch', `Von Hand übernommen.${g}`, wer); prot('korrektur', 'Autopilot von Hand übernommen', 'Der Zwilling führt nichts mehr aus, bis er wieder freigegeben wird.'); melde('');
   }
   function frei(ziel) {
-    if (!darfSteuern()) return melde('Nur das Büro kann den Autopilot steuern.');
-    const fr = frische();
-    if (!RG.entscheidbar.includes(fr)) { log('mensch', `Freigabe abgelehnt: Die Daten sind ${alter()} Min. alt. Erst neu lesen.`, ich()); prot('korrektur', 'Freigabe abgelehnt', `Die Daten sind ${alter()} Min. alt. Erst neu lesen.`); return melde(`Noch nicht: Die Daten sind ${alter()} Min. alt. Lies zuerst neu, dann gib wieder frei.`); }
-    const war = st.selbst; st.z = ziel != null ? ziel : st.vorher || 1; st.hand = 0; st.selbst = ''; st.fehler = 0; st.grund = ''; st.wer = ich(); st.seit = st.uhr;
-    log('frei', `Wieder freigegeben: ${ZW[st.z][0]}.${war === 'fehler' ? ' Fehler als geklärt vermerkt.' : ''}`, ich()); prot('korrektur', 'Autopilot wieder freigegeben: ' + ZW[st.z][0], `Daten ${alter()} Min. alt (${FW[fr][0]}).`); melde('');
+    const war = st.selbst, r = WACHE.freigeben(W, { wer: steuerer(), darf: darfSteuern() }, jetztMs(), st.vor); merke(r.w);
+    if (!r.ok) { log('mensch', 'Freigabe abgelehnt: ' + r.text, steuerer() || 'unbekannt'); prot('korrektur', 'Freigabe abgelehnt', r.text); return melde(darfSteuern() ? 'Noch nicht: ' + r.text : DARFNICHT()); }
+    st.z = ziel != null ? ziel : st.vorher || 1; st.hand = 0; st.selbst = ''; st.fehler = 0; st.grund = ''; st.wer = steuerer(); st.seit = st.uhr;
+    log('frei', `Wieder freigegeben: ${ZW[st.z][0]}. Daten ${alterT()} alt, gelesen um ${gelesenT()} Uhr.${war === 'fehler' ? ' Fehler als geklärt vermerkt.' : ''}`, steuerer()); prot('korrektur', 'Autopilot wieder freigegeben: ' + ZW[st.z][0], `Daten ${alterT()} alt (${FW[frische()][0]}).`); melde('');
   }
+  /* „Neu lesen“ verlangt eine Lesung. Jünger werden die Daten erst, wenn wirklich neuere angekommen sind (lesung). */
+  let warteLesung = 0;
   function lesen() {
-    const a = alter(); st.gelesen = st.uhr; log('lesen', `Daten neu gelesen (vorher ${a} Min. alt). Im Entwurf ist es dieselbe Kopie, nur das Alter beginnt neu.`, ich()); prot('korrektur', 'Daten neu gelesen', `vorher ${a} Min. alt`);
-    melde(st.z === 2 ? 'Neu gelesen. Der Autopilot bleibt unterbrochen, bis du ihn wieder freigibst.' : '');
+    if (UHR.echt && typeof api.fragen === 'function') {
+      if (warteLesung) return; log('lesen', 'Neue Lesung verlangt.', steuerer() || ich()); melde('Die Daten werden neu gelesen …');
+      warteLesung = setTimeout(() => { warteLesung = 0; log('hinweis', 'Die neue Lesung ist nicht gekommen.'); melde(`Die neue Lesung ist nicht gekommen. Es gilt weiter die Lesung von ${gelesenT()} Uhr.`); zeigen(); }, 60000);
+      const da = x => lesung(Object.assign({}, x, { antwort: 1 })); try { Promise.resolve(api.fragen()).then(x => { if (x) da(x); }, () => da({ gelesen: null, fehlt: W.fehlt })); } catch (x) { da({ gelesen: null, fehlt: W.fehlt }); } return;
+    }
+    merke(WACHE.lesungAn(W, { gelesen: W.lesung, fehlt: W.fehlt }, jetztMs(), st.vor).w); log('lesen', `Neu gelesen: Es ist dieselbe Kopie. Die Daten bleiben ${alterT()} alt.`, ich()); prot('korrektur', 'Neu gelesen: dieselbe Kopie', `Die Daten bleiben ${alterT()} alt.`);
+    melde(`Es gibt keine neuere Kopie. Die Daten bleiben vom ${AN.stand} Uhr.${st.z === 2 ? ' Der Autopilot bleibt unterbrochen. Er geht erst nach einer neueren Lesung und deiner Freigabe weiter.' : ''}`);
+  }
+  /* Eine wirkliche Lesung ist angekommen und wird gezeigt. Sie gibt ihn nie frei. */
+  function lesung(d) {
+    const j = Date.now(), erste = !UHR.echt, d0 = d || {};
+    if (erste) {
+      const vorher = st.uhr; UHR.echt = 1; UHR.tz = 'Europe/Berlin'; UHR.null0 = j - min(tagUhr(j)[1]) * 6e4 - j % 6e4; st.vor = 0;
+      const plus = st.uhr - vorher; st.seit += plus; if (st.akt) st.akt.forEach(a => { if (a.bis != null) a.bis += plus; });
+      let alt = null; try { alt = WACHE.wacheAus(sessionStorage.getItem(SPUR)); } catch (x) { /* kein Speicher */ }
+      if (alt) { alt.regel = Object.assign({}, alt.regel, GRENZEN); alt.vor = 0; }
+      const w0 = W; W = alt || WACHE.wacheNeu({ jetzt: j, lesung: d0.gelesen, fehlt: d0.fehlt, regel: GRENZEN }); if (!w0.laeuft && W.laeuft) W = WACHE.aussetzen(W, { art: w0.art, grund: w0.grund, wer: w0.wer }, j);   // schon vor der Verbindung angehalten: bleibt angehalten
+      if (!W.laeuft && W.art === 'hand' && st.z !== 2) { st.vorher = st.z; st.z = 2; st.hand = 1; st.wer = W.wer; st.grund = `Von Hand übernommen von ${W.wer}. Der Zwilling führt nichts mehr aus, bis er wieder freigegeben wird.`; }
+      setInterval(takt, 15000); document.addEventListener('visibilitychange', () => { if (!document.hidden) takt(); });
+    }
+    merke(WACHE.pruefen(W, j, st.vor)); const r = WACHE.lesungAn(W, d0, j, st.vor); merke(r.w, erste);
+    const verlangt = warteLesung && (r.neuer || d0.antwort); if (verlangt) { clearTimeout(warteLesung); warteLesung = 0; }
+    if (r.neuer && !erste) datenNeu();
+    const halt = wach();
+    if (verlangt || (st.z === 2 && r.neuer && st.gesagt !== W.lesungBeimStopp)) {
+      st.gesagt = W.lesungBeimStopp; const gut = r.neuer && !W.fehlt.length;
+      log('daten', gut ? `Neue Daten gelesen um ${gelesenT()} Uhr.` : W.fehlt.length ? `Nicht gelesen: ${W.fehlt.join(', ')}.` : `Keine neueren Daten. Es gilt die Lesung von ${gelesenT()} Uhr.`, 'Lesung');
+      melde(!gut ? (W.fehlt.length ? `Nicht gelesen: ${W.fehlt.join(', ')}.` : 'Es gibt keine neueren Daten.') + (st.z === 2 ? ' Der Autopilot bleibt unterbrochen.' : '') : st.z === 2 ? 'Neue Daten sind da. Der Autopilot bleibt unterbrochen, bis du ihn wieder freigibst.' : '');
+    }
+    if (halt || verlangt || erste || st.z === 2) zeigen(); else ziffern(); return stand();
+  }
+  function menschIst(m) { mensch = m && m.name ? { name: String(m.name), darf: m.darf === true } : null; zeigen(); }
+  const zeigen = () => { if (S.auto && window.FERTIG) tafelR(); }, ziffern = () => { const f = FW[frische()]; [['apZeitA', alterT()], ['apZeitU', zeit(st.uhr)], ['apZeitG', gelesenT()]].forEach(([i, x]) => { const e = $(i); if (e && e.textContent !== x) e.textContent = x; }); const a = $('apZeitA'); if (a) a.style.color = C[f[1]]; };
+  function takt() { if (wach()) zeigen(); else ziffern(); }   // die Runde der Uhr: nur die Ziffern, damit unter dem Finger nichts springt
+  /* Die Fälle wurden getauscht: Was gleich geblieben ist, behält seinen Stand ; ein Ja für etwas anderes gilt nicht mehr. */
+  function datenNeu() {
+    if (!st.akt) return; const alt = new Map(st.akt.map(a => [a.fall, a])); bauen();
+    st.akt = st.akt.map(a => { const b = alt.get(a.fall); if (!b) return a; if (b.titel === a.titel && b.stufeT === a.stufeT && b.art === a.art) return Object.assign(b, { k: a.k, fallN: a.fallN, ablauf: a.ablauf, wer: a.wer, vertr: a.vertr, frist: a.frist }); if (b.ja) log('ueberholt', `Ja gilt nicht mehr: ${b.titel}. Der Fall hat sich mit den neuen Daten geändert.`, 'Autopilot', a.fall); return a; });
   }
   function zustand(n) {
-    if (n === st.z) return; if (n === 2) return hand(); if (st.z === 2) return frei(n);
-    if (!darfSteuern()) return melde('Nur das Büro kann den Autopilot steuern.');
-    st.z = st.vorher = n; st.wer = ich(); st.seit = st.uhr; st.grund = '';
-    log('mensch', n ? 'Umgestellt: führt wieder aus, was seine Stufe erlaubt.' : 'Umgestellt: schlägt nur noch vor, führt nichts aus.', ich()); prot('korrektur', 'Autopilot umgestellt: ' + ZW[n][0], n ? 'führt aus, was seine Stufe erlaubt' : 'führt nichts mehr selbst aus'); melde('');
+    if (n === st.z) return; if (n === 2) return hand(); if (st.z === 2) return frei(n); if (wach()) return;
+    if (!darfSteuern()) return melde(DARFNICHT());
+    st.z = st.vorher = n; st.wer = steuerer(); st.seit = st.uhr; st.grund = '';
+    log('mensch', n ? 'Umgestellt: führt wieder aus, was seine Stufe erlaubt.' : 'Umgestellt: schlägt nur noch vor, führt nichts aus.', steuerer()); prot('korrektur', 'Autopilot umgestellt: ' + ZW[n][0], n ? 'führt aus, was seine Stufe erlaubt' : 'führt nichts mehr selbst aus'); melde('');
   }
   const melde = t => { st.meld = t; };
-  function sprung() { st.uhr += M.einspruchStd * 60; log('mensch', `Probe-Uhr ${M.einspruchStd} Std. weiter gestellt. Die Daten sind jetzt ${alter()} Min. alt.`, ich()); prot('korrektur', `Probe-Uhr ${M.einspruchStd} Std. weiter gestellt`, 'damit eine Einspruchsfrist abläuft'); melde(''); }
+  function sprung() { st.vor += M.einspruchStd * 36e5; log('mensch', `Probe-Uhr ${M.einspruchStd} Std. weiter gestellt. ${sindAlt()}.`, ich()); prot('korrektur', `Probe-Uhr ${M.einspruchStd} Std. weiter gestellt`, 'damit eine Einspruchsfrist abläuft'); melde(''); wach(); }
 
   /* ----- Annahmen haben sich geändert: wartende Aktionen sind überholt ----- */
   function annahmen() {
@@ -154,7 +210,7 @@ const AUTO = (() => {
       if (erg && !erg.ok && /schon ein Weg/.test(erg.grund || '')) { abgleich(); return false; }
       genommen = erg && erg.ok ? 1 : 0; if (genommen) a.ueb = N.von(a.fall);
     }
-    a.s = 'getan'; a.um = st.uhr; a.grund = wie; st.getan++; st.fehler = 0; a.wegT = w ? w.text : '';
+    a.s = 'getan'; a.um = zeit(st.uhr); a.grund = wie; st.getan++; st.fehler = 0; a.wegT = w ? w.text : '';
     log('getan', `Ausgeführt: ${a.titel}.${w ? ' In der Probe übernommen: ' + w.text + '.' + (genommen ? ' Die Anfrage wartet auf Antwort.' : '') : ' In der Probe nur vermerkt.'} ${wie}`, 'Autopilot', a.fall);
     /* Kennt die Übernahme der Hauptfassung diesen Fall nicht (Handgriffe der App ohne gerechnete Stunden), steht die Wahl hier im Protokoll. */
     if (w && !genommen) { PROT.neu({ art: 'vorschlag', titel: 'Gewählt: ' + w.text, grund: (w.erf ? 'Erfahrung: ' + w.erf + '. ' : 'Erster Weg der App. ') + a.stufeT + '.', fall: a.fall, opt: w.k, alt: w.alt, personen: w.pers, wer: 'autopilot', daten: { uhr: zeit(st.uhr) } }); PROT.neu({ art: 'ausfuehrung', titel: 'In der Probe vermerkt: ' + a.titel, grund: wie, fall: a.fall, opt: w.k, personen: w.pers, wer: 'autopilot', daten: { uhr: zeit(st.uhr) } }); }
@@ -163,14 +219,14 @@ const AUTO = (() => {
   }
 
   /* ----- ein Durchgang: die Probe-Uhr geht 15 Minuten weiter ----- */
-  const naechster = () => (st.uhr < st.naechst ? st.naechst : st.uhr + RG.taktMin);   // der erste Durchgang der Probe ist der nächste echte aus der Kopie, danach alle 15 Minuten
+  const naechster = () => (!UHR.echt && st.uhr < st.naechst ? st.naechst : st.uhr + RG.taktMin);   // der erste Durchgang der Probe ist der nächste echte aus der Kopie, danach alle 15 Minuten
   function lauf() {
-    akt(); st.lauf++; st.uhr = naechster(); st.letzt = st.uhr; melde('');
-    const al = alter(), fr = frische(al); log('lauf', `Durchgang ${st.lauf}. Daten ${al} Min. alt: ${FW[fr][0]}.`);
+    akt(); st.lauf++; st.vor += (naechster() - st.uhr) * 6e4; st.letzt = zeit(st.uhr); melde('');
+    const fr = frische(); log('lauf', `Durchgang ${st.lauf}. Daten ${alterT()} alt: ${FW[fr][0]}.`);
     annahmen();
     const warten = () => st.akt.filter(a => a.s === 'bereit' || a.s === 'fehler').length;
     if (st.z === 2) { log('nichts', `Unterbrochen${st.hand ? ', von Hand übernommen' : ''}: nichts ausgeführt.${warten() ? ' ' + warten() + (warten() === 1 ? ' Aktion wartet.' : ' Aktionen warten.') : ''}`); return; }
-    if (!RG.entscheidbar.includes(fr)) return stop('veraltet', `Die Daten sind ${al} Min. alt. Erlaubt sind weniger als ${RG.veraltetMin} Min. ${FW[fr][2]} Der Autopilot führt nichts mehr aus.`);
+    if (wach()) return;
     let n = 0, neuF = 0;
     for (const a of st.akt) {
       if (a.s === 'frist' && a.bis == null) { a.bis = st.uhr + M.einspruchStd * 60; neuF++; }
@@ -183,12 +239,13 @@ const AUTO = (() => {
     if (neuF) log('frist', `${neuF} ${neuF === 1 ? 'Aktion angekündigt' : 'Aktionen angekündigt'}: Einspruch möglich bis ${zeit(st.uhr + M.einspruchStd * 60)} Uhr (${M.einspruchStd} Std.).`);
     if (st.z === 0 && warten()) log('nichts', `Schlägt nur vor: ${warten()} ${warten() === 1 ? 'Aktion' : 'Aktionen'} nicht ausgeführt.`);
     if (st.z === 1 && !n && !neuF) log('nichts', 'Nichts auszuführen. Vorschläge warten auf einen Menschen.');
-    if (st.z !== 2 && fr === 'alternd' && st.hinw !== st.gelesen) { st.hinw = st.gelesen; log('hinweis', FW.alternd[2]); }
+    if (st.z !== 2 && fr === 'alternd' && st.hinw !== W.lesung) { st.hinw = W.lesung; log('hinweis', FW.alternd[2]); }
   }
 
   /* ----- Eingriffe eines Menschen bei einer Aktion ----- */
   function ja(k) {
     const a = akt()[k]; if (!a) return; if (a.lohn) return melde('Lohn ist geschlossen: Dort gibt es kein Ja für den Zwilling.'); if (a.s !== 'wartetJa') return melde('Ein Ja braucht der Zwilling nur bei „Er fragt dich“. Hier wählst du selbst oder er wartet die Einspruchsfrist ab.');
+    const hi = WACHE.hindernis(W, jetztMs(), st.vor); if (hi) return melde(`Noch kein Ja: ${hi.text} Erst neu lesen.`);
     a.ja = { wer: ich(), um: st.uhr, fassung: AN.nr, fp: a.nimmt ? wegVon(a).fp : '' }; a.fassung = AN.nr; a.s = 'bereit'; a.grund = `Ja von ${ich()} um ${zeit(st.uhr)} Uhr. Er führt es im nächsten Durchgang aus.`;
     log('mensch', `Ja gegeben: ${a.titel}.`, ich(), a.fall); prot('korrektur', 'Ja gegeben: ' + a.titel, 'gilt für die Fassung ' + AN.nr + ' der Annahmen', a.fall); melde('');
   }
@@ -199,7 +256,7 @@ const AUTO = (() => {
   }
   function selbst(k) {
     const a = akt()[k]; if (!a || a.s === 'getan' || a.s === 'hand') return; if (a.lohn) return melde('Lohn ist geschlossen: In der Probe wird dort nichts gespielt.');
-    a.s = 'hand'; a.um = st.uhr; a.ja = null; a.grund = `Von Hand erledigt von ${ich()} um ${zeit(st.uhr)} Uhr.`;
+    a.s = 'hand'; a.um = zeit(st.uhr); a.ja = null; a.grund = `Von Hand erledigt von ${ich()} um ${zeit(st.uhr)} Uhr.`;
     log('mensch', `Von Hand erledigt: ${a.titel}.`, ich(), a.fall); prot('korrektur', 'Von Hand erledigt: ' + a.titel, 'statt des Autopiloten', a.fall); melde('');
   }
   function stoerung() { st.stoer = st.stoer ? 0 : 1; log('mensch', st.stoer ? 'Probe-Störung eingeschaltet: Ausführungen gelingen nicht.' : 'Probe-Störung ausgeschaltet.', ich()); prot('korrektur', st.stoer ? 'Probe-Störung eingeschaltet' : 'Probe-Störung ausgeschaltet', 'nur in der Probe'); }
@@ -209,14 +266,15 @@ const AUTO = (() => {
   const GRUPPE = { getan: 'getan', hand: 'getan', bereit: 'verz', frist: 'verz', wartetJa: 'verz', fehler: 'verz', ueberholt: 'verz', vorschlag: 'vor', nein: 'vor', block: 'block' };
   function stand() {
     const l = akt(), z = g => l.filter(a => GRUPPE[a.s] === g).length;
-    return { z: st.z, wort: ZW[st.z][0], hand: st.hand, selbst: st.selbst, grund: st.grund, wer: st.wer, uhr: zeit(st.uhr), gelesen: zeit(st.gelesen), alter: alter(), frische: frische(), lauf: st.lauf, letzter: st.lauf ? zeit(st.letzt) : null, naechster: zeit(naechster()), getan: st.getan, fehler: st.fehler, stoer: st.stoer,
-      zahl: { getan: z('getan'), selbst: l.filter(a => a.s === 'getan').length, hand: l.filter(a => a.s === 'hand').length, vorgeschlagen: z('vor'), verzoegert: z('verz'), blockiert: z('block') }, aktionen: l.map(a => ({ k: a.k, fall: a.fall, s: a.s, art: a.art, lohn: a.lohn, weg: wegVon(a).k, nimmt: a.nimmt, uebernommen: !!a.ueb, ja: !!a.ja, bis: a.bis == null ? null : zeit(a.bis) })), protokoll: st.log.map(e => ({ nr: e.nr, um: zeit(e.um), art: e.art, text: e.text, wer: e.wer })) };
+    return { z: st.z, wort: ZW[st.z][0], hand: st.hand, selbst: st.selbst, grund: st.grund, wer: st.wer, uhr: zeit(st.uhr), gelesen: gelesenT(), alter: alter(), echt: !!UHR.echt, fehlt: W.fehlt.slice(), spur: W.spur.map(e => ({ ...e })), mensch: steuerer(), frische: frische(), lauf: st.lauf, letzter: st.lauf ? st.letzt : null, naechster: zeit(naechster()), getan: st.getan, fehler: st.fehler, stoer: st.stoer,
+      zahl: { getan: z('getan'), selbst: l.filter(a => a.s === 'getan').length, hand: l.filter(a => a.s === 'hand').length, vorgeschlagen: z('vor'), verzoegert: z('verz'), blockiert: z('block') }, aktionen: l.map(a => ({ k: a.k, fall: a.fall, s: a.s, art: a.art, lohn: a.lohn, weg: wegVon(a).k, nimmt: a.nimmt, uebernommen: !!a.ueb, ja: !!a.ja, bis: a.bis == null ? null : zeit(a.bis) })), protokoll: st.log.map(e => ({ nr: e.nr, um: e.z, art: e.art, text: e.text, wer: e.wer })) };
   }
 
   /* ----- die Tafel ----- */
   const NAV = ['Steuern', 'Aktionen', 'Rechte', 'Protokoll'], kz = (z, t, c) => `<div class="kz" style="--t:${C[c]}"><b>${z}</b><small>${t}</small></div>`, mk = (d, t, i) => `<button class="mini ap-kn" data-do="${d}">${ico(i)}${t}</button>`;
-  const LF = { lauf: 'blau', getan: 'mint', frist: 'gelb', stop: 'rot', frei: 'mint', mensch: 'lila', lesen: 'lila', fehler: 'rot', ueberholt: 'lila', nichts: 'soft', hinweis: 'gelb' };
-  const logZ = e => `<div class="log ap-log" style="--t:${C[LF[e.art] || 'soft']}"><time>${zeit(e.um).slice(-5)}</time><i class="pkt" style="color:${C[LF[e.art] || 'soft']}"></i><span>${e.text}<br><small>${e.wer}${e.art === 'mensch' || e.art === 'lesen' || e.art === 'frei' ? ' · Eingriff von Hand' : ''}</small></span></div>`;
+  const LF = { daten: 'blau', lauf: 'blau', getan: 'mint', frist: 'gelb', stop: 'rot', frei: 'mint', mensch: 'lila', lesen: 'lila', fehler: 'rot', ueberholt: 'lila', nichts: 'soft', hinweis: 'gelb' };
+  const SPW = { ausgesetzt: 'Unterbrochen', gelesen: 'Neue Daten gelesen', 'gleiche Kopie': 'Neu gelesen, keine neueren Daten', 'nicht gelesen': 'Lesung nicht gekommen', freigegeben: 'Von einem Menschen freigegeben', 'Freigabe abgelehnt': 'Freigabe abgelehnt' }, SPF = { ausgesetzt: 'rot', gelesen: 'blau', freigegeben: 'mint', 'Freigabe abgelehnt': 'gelb', 'nicht gelesen': 'gelb' };
+  const logZ = e => `<div class="log ap-log" style="--t:${C[LF[e.art] || 'soft']}"><time>${e.z.slice(-5)}</time><i class="pkt" style="color:${C[LF[e.art] || 'soft']}"></i><span>${e.text}<br><small>${e.wer}${e.art === 'mensch' || e.art === 'lesen' || e.art === 'frei' ? ' · Eingriff von Hand' : ''}</small></span></div>`;
   function tafel() {
     const l = akt(); abgleich(); const s = stand(), fw = FW[s.frische], zw = ZW[st.z], band = art => { try { return anBand(art); } catch (x) { return ''; } };
     const kopfT = teil(`<div class="split"><button class="mini" data-do="autoZu">${ico('back')}Zurück</button>${chip(zw[0], C[zw[1]])}</div><div style="margin-top:8px">${chip('Autopilot', C.lila)}</div><h2>Was der Zwilling selbst macht</h2><p>${A.x.replace(/\b(\d)(\d{3})\b/g, '$1.$2')} ${A.x28}</p><div class="chips ged-nav">${NAV.map((n, i) => `<button class="${st.tab === i ? 'an' : ''}" data-do="apT:${i}">${n}${i === 1 ? ' · ' + l.length : ''}${i === 3 && st.log.length ? ' · ' + st.log.length : ''}</button>`).join('')}</div>`);
@@ -224,10 +282,10 @@ const AUTO = (() => {
     if (st.tab === 1) return kopfT + band('neu') + tAkt(l, s) + `<div class="tun">${weiter}${steuer}</div>`;
     if (st.tab === 2) return kopfT + band('echt') + tRecht() + `<div class="tun">${kn('einstAlle:4', 'Stufen einstellen', 'gear')}</div>`;
     if (st.tab === 3) return kopfT + band('neu') + tProt(s) + `<div class="tun">${weiter}${steuer}</div>`;
-    const p = Math.min(100, Math.round(s.alter / RG.veraltetMin * 100)), wer = st.z === 2 ? (st.hand ? `Übernommen von ${st.wer}` : 'Unterbrochen vom Autopiloten selbst') + ` um ${zeit(st.seit)} Uhr. Wieder freigeben darf das Büro, nach dem Neu-Lesen.` : `Verantwortlich: Geschäftsführung (Regel für alle Bereiche: Stufe ${Z.seite.global[0]}, seit ${Z.seite.global[1]}). Leitung des Motors: ${PN[ROLLE[M.leitung] || 'el'] || 'Einsatzleitung'}.`;
-    const grund = st.z === 2 ? st.grund : st.z === 1 ? `Der Hauptschalter ist an (seit ${Z.uhr.anSeit} Uhr) und die Daten sind ${s.alter} Min. alt. Er führt aus, was seine Stufe erlaubt.` : `Umgestellt von ${st.wer} um ${zeit(st.seit)} Uhr. Er rechnet und schlägt vor, führt aber nichts selbst aus.`;
-    return kopfT + band('neu') + teil(`<h3>Zustand</h3><div class="ap-z">${ZW.map((q, i) => `<button class="${st.z === i ? 'an' : ''}" style="--t:${C[q[1]]}" data-do="apZ:${i}" ${darfSteuern() ? '' : 'disabled'}>${ico(['idea', 'play', 'pause'][i])}${q[2]}</button>`).join('')}</div><div class="ap-stand" style="--t:${C[zw[1]]}"><b>${zw[2]}${st.z !== 2 ? '' : st.hand ? ': von Hand übernommen' : st.selbst === 'veraltet' ? ': Daten veraltet' : st.selbst === 'fehler' ? ': Fehler wiederholt' : ''}</b><p>${grund}</p><p class="kleinp">${wer}</p></div>${st.meld ? `<p class="hinw ap-meld">${ico('warn')}<span>${st.meld}</span></p>` : ''}`, 'eng')
-      + teil(`<div class="split"><h3>Wie alt sind die Daten?</h3>${chip(fw[0], C[fw[1]])}</div><div class="ap-alter" style="--p:${p}%;--t:${C[fw[1]]}"><i></i><b></b><span class="m5">5</span><span class="m60">60 Min.</span></div><div class="ap-uhr"><div><small>gelesen um</small><b>${zeit(st.gelesen)}</b></div><div><small>Probe-Uhr</small><b>${zeit(st.uhr)}</b></div><div><small>Alter</small><b style="color:${C[fw[1]]}">${s.alter} Min.</b></div></div><p class="kleinp">Regel der App: bis ${RG.frischMin} Min. frisch, unter ${RG.veraltetMin} Min. „wird alt“ (er führt noch aus), ab ${RG.veraltetMin} Min. veraltet. Dann unterbricht er sich selbst. Jeder Durchgang stellt die Probe-Uhr ${RG.taktMin} Minuten weiter.</p><div style="margin-top:10px">${kn('apTag', 'Probe-Uhr ' + M.einspruchStd + ' Std. weiter', 'clock', 'neben')}</div><p class="kleinp">So läuft eine Einspruchsfrist ab. Danach sind die Daten veraltet: Er unterbricht sich, bis neu gelesen und wieder freigegeben ist.</p>`, 'eng')
+    const p = Math.min(100, Math.round((s.alter == null ? RG.veraltetMin : s.alter) / RG.veraltetMin * 100)), wer = st.z === 2 ? (st.hand ? `Übernommen von ${st.wer}` : 'Unterbrochen vom Autopiloten selbst') + ` um ${zeit(st.seit)} Uhr. Weiter geht es erst mit neueren Daten und deiner Freigabe. ${UHR.echt ? 'Freigeben darf, wer den Zwilling einstellen darf.' : 'Freigeben darf das Büro.'}` : `Verantwortlich: Geschäftsführung (Regel für alle Bereiche: Stufe ${Z.seite.global[0]}, seit ${Z.seite.global[1]}). Leitung des Motors: ${PN[ROLLE[M.leitung] || 'el'] || 'Einsatzleitung'}.`;
+    const grund = st.z === 2 ? st.grund : st.z === 1 ? `Der Hauptschalter ist an (seit ${Z.uhr.anSeit} Uhr). ${sindAlt()}. Er führt aus, was seine Stufe erlaubt.` : `Umgestellt von ${st.wer} um ${zeit(st.seit)} Uhr. Er rechnet und schlägt vor, führt aber nichts selbst aus.`;
+    return kopfT + band('neu') + teil(`<h3>Zustand</h3><div class="ap-z">${ZW.map((q, i) => `<button class="${st.z === i ? 'an' : ''}" style="--t:${C[q[1]]}" data-do="apZ:${i}" ${darfSteuern() ? '' : 'disabled'}>${ico(['idea', 'play', 'pause'][i])}${q[2]}</button>`).join('')}</div><div class="ap-stand" style="--t:${C[zw[1]]}"><b>${zw[2]}${st.z !== 2 ? '' : st.hand ? ': von Hand übernommen' : WARUM[st.selbst] ? ': ' + WARUM[st.selbst] : ''}</b><p>${grund}</p><p class="kleinp">${wer}</p></div>${st.meld ? `<p class="hinw ap-meld">${ico('warn')}<span>${st.meld}</span></p>` : ''}`, 'eng')
+      + teil(`<div class="split"><h3>Wie alt sind die Daten?</h3>${chip(fw[0], C[fw[1]])}</div><div class="ap-alter" style="--p:${p}%;--t:${C[fw[1]]}"><i></i><b></b><span class="m5">5</span><span class="m60">60 Min.</span></div><div class="ap-uhr"><div><small>gelesen um</small><b id="apZeitG">${gelesenT()}</b></div><div><small>${UHR.echt && !st.vor ? 'jetzt' : 'Probe-Uhr'}</small><b id="apZeitU">${zeit(st.uhr)}</b></div><div><small>Alter</small><b id="apZeitA" style="color:${C[fw[1]]}">${alterT()}</b></div></div>${W.fehlt.length ? `<p class="hinw">${ico('warn')}<span>Nicht gelesen: ${W.fehlt.join(', ')}.</span></p>` : ''}<p class="kleinp">${UHR.echt ? 'Das Alter zählt ab der letzten wirklichen Lesung der App.' : `Kopie vom ${AN.stand} Uhr. „Neu lesen“ macht sie nicht jünger.`} Regel der App: bis ${RG.frischMin} Min. frisch, unter ${RG.veraltetMin} Min. „wird alt“ (er führt noch aus), ab ${RG.veraltetMin} Min. veraltet. Dann unterbricht er sich selbst. Jeder Durchgang stellt die Probe-Uhr ${RG.taktMin} Minuten weiter.</p><div style="margin-top:10px">${kn('apTag', 'Probe-Uhr ' + M.einspruchStd + ' Std. weiter', 'clock', 'neben')}</div><p class="kleinp">So läuft eine Einspruchsfrist ab. Danach sind die Daten veraltet: Er unterbricht sich, bis neuere Daten da sind und ein Mensch ihn wieder freigibt.</p>`, 'eng')
       + teil(`<h3>Stand nach ${s.lauf ? s.lauf + (s.lauf === 1 ? ' Durchgang' : ' Durchgängen') : 'dem Lesen'}</h3><div class="kz4">${kz(s.zahl.getan, s.zahl.hand ? 'erledigt, davon ' + s.zahl.hand + ' von Hand' : 'ausgeführt', 'mint')}${kz(s.zahl.vorgeschlagen, 'vorgeschlagen', 'blau')}${kz(s.zahl.verzoegert, 'verzögert oder wartet', 'gelb')}${kz(s.zahl.blockiert, 'blockiert', 'rot')}</div>` + (st.log.length ? st.log.slice(-3).reverse().map(logZ).join('') : '') + `<p class="kleinp">In dieser Probe: ${s.letzter ? 'letzter Durchgang um ' + s.letzter + ' Uhr' : 'noch kein Durchgang'}, der nächste um ${s.naechster} Uhr${st.z === 2 ? ' (unterbrochen: Er führt dann nichts aus)' : ''}.</p><p class="kleinp">Echter Betrieb: letzter Durchgang ${A.du.l}, nächster um ${A.du.n}. ${A.du.t}. ${A.du.v} echte Vorschläge warten.</p>`, 'eng')
       + teil(`<h3>Störung proben</h3><button class="ap-haken${st.stoer ? ' an' : ''}" data-do="apStoer"><i></i><span>Probe: Die nächsten Ausführungen gelingen nicht</span></button><p class="kleinp">Gelingen zwei Ausführungen nacheinander nicht, unterbricht er sich selbst und wartet auf einen Menschen.</p><p class="hinw">${ico('info')}<span>${ENTW} Es geht keine Nachricht hinaus. Lohn bleibt geschlossen und wird nie gespielt.</span></p>`, 'eng fuell')
       + `<div class="tun">${weiter}${steuer}</div>`;
@@ -241,7 +299,7 @@ const AUTO = (() => {
       if (a.s === 'frist' || a.s === 'bereit' || a.s === 'fehler') kn2.push(mk('apNein:' + a.k, 'Einspruch', 'close'));
       if (a.s === 'ueberholt') kn2.push(mk('apNeu:' + a.k, 'Neu rechnen', 'undo'));
       if (!a.lohn && !['getan', 'hand', 'nein'].includes(a.s)) kn2.push(mk('apSelbst:' + a.k, 'Selbst erledigen', 'hand'));
-      const was = a.s === 'getan' ? `Ausgeführt um ${zeit(a.um)} Uhr. ${a.grund}` : a.s === 'frist' ? (a.bis == null ? `Er kündigt es im nächsten Durchgang an. Danach kannst du ${M.einspruchStd} Std. lang widersprechen.` : `Einspruch möglich bis ${zeit(a.bis)} Uhr (${M.einspruchStd} Std.). Danach führt er aus.`) : a.s === 'bereit' ? (a.grund || (st.z === 0 ? 'Bereit. Der Autopilot schlägt gerade nur vor.' : st.z === 2 ? 'Bereit. Der Autopilot ist unterbrochen: nichts wird ausgeführt.' : 'Er führt es im nächsten Durchgang aus.')) : a.s === 'wartetJa' ? 'Er führt aus, sobald du Ja sagst.' : a.s === 'vorschlag' ? (a.grund && /^(Kein Weg|Die Zusage|Die Übernahme)/.test(a.grund) ? a.grund + ' ' : '') + (w.n ? 'Er zeigt die Wege. Du wählst.' : w.rechnet ? 'Die Wege werden gerechnet …' : 'Er meldet es. Du handelst.') : a.grund;
+      const was = a.s === 'getan' ? `Ausgeführt um ${a.um} Uhr. ${a.grund}` : a.s === 'frist' ? (a.bis == null ? `Er kündigt es im nächsten Durchgang an. Danach kannst du ${M.einspruchStd} Std. lang widersprechen.` : `Einspruch möglich bis ${zeit(a.bis)} Uhr (${M.einspruchStd} Std.). Danach führt er aus.`) : a.s === 'bereit' ? (a.grund || (st.z === 0 ? 'Bereit. Der Autopilot schlägt gerade nur vor.' : st.z === 2 ? 'Bereit. Der Autopilot ist unterbrochen: nichts wird ausgeführt.' : 'Er führt es im nächsten Durchgang aus.')) : a.s === 'wartetJa' ? 'Er führt aus, sobald du Ja sagst.' : a.s === 'vorschlag' ? (a.grund && /^(Kein Weg|Die Zusage|Die Übernahme)/.test(a.grund) ? a.grund + ' ' : '') + (w.n ? 'Er zeigt die Wege. Du wählst.' : w.rechnet ? 'Die Wege werden gerechnet …' : 'Er meldet es. Du handelst.') : a.grund;
       return `<div class="wahl ap-a" data-fall="${a.fall}" data-k="${a.k}" style="--t:${C[q[1]]}"><div class="split"><b>${a.titel}</b>${chip(q[0], C[q[1]])}</div><p>${was}</p><p class="kleinp">Darf: ${a.stufeT}. ${/[.]$/.test(a.quelle) ? a.quelle : a.quelle + '.'}</p><p class="kleinp">Verantwortlich: ${a.wer}${a.vertr ? ' · Vertretung: ' + a.vertr : ''}${a.frist ? ' · Frist: ' + a.frist : ''}</p>${!a.lohn && (a.nimmt || a.s === 'vorschlag') && !['getan', 'hand', 'nein', 'block'].includes(a.s) ? (w.k >= 0 ? `<p class="kleinp">${a.s === 'vorschlag' ? 'Er empfiehlt' : 'Danach übernimmt er in der Probe'}: ${w.text}${w.erf ? ' · Erfahrung: ' + w.erf : ''}</p>` : w.rechnet ? '<p class="kleinp">Die Wege werden mit den Annahmen dieser Probe neu gerechnet …</p>' : a.nimmt && a.s !== 'vorschlag' ? `<p class="kleinp">Im Moment gibt es dafür keinen gerechneten Weg${w.sackgasse ? ': ' + w.sackgasse.replace(/[.!?…]+$/, '') : ''}. Bleibt es so, entscheidet ein Mensch.</p>` : '') : ''}${a.s === 'getan' && a.wegT ? `<p class="kleinp">In der Probe übernommen: ${a.wegT}. ${lebt ? lebt[0].toUpperCase() + lebt.slice(1) + '.' : 'Die Wahl steht im Protokoll der Probe.'}</p>` : ''}<div class="ap-kz"><button class="mini" data-do="fallId:${a.fall}">${ico('arrow')}${a.fallN}</button>${kn2.join('')}</div></div>`; };
     return teil(`<h3>Was er mit den Fällen von heute vorhat</h3><p class="kleinp">Jede Zeile sagt: was, wie weit er gehen darf, warum, wer verantwortlich ist und bis wann du widersprechen kannst.</p><div class="chips">${F.map(q => `<button class="${st.filter === q[0] ? 'an' : ''}" data-do="apF:${q[0]}">${q[1]} · ${q[2]}</button>`).join('')}</div>${ue ? `<p class="hinw ap-meld">${ico('warn')}<span>${ue} ${ue === 1 ? 'Aktion ist' : 'Aktionen sind'} überholt: Die Annahmen haben sich geändert. Nichts davon wird ausgeführt.</span></p><div style="margin-top:8px">${kn('apNeu', 'Alle neu rechnen', 'undo', 'neben')}</div>` : ''}${st.meld ? `<p class="hinw ap-meld">${ico('warn')}<span>${st.meld}</span></p>` : ''}` + (zeige.length ? zeige.map(karte).join('') : '<p class="kleinp">Keine Aktion in dieser Gruppe.</p>'), 'eng')
       + teil(`<h3>Echte Aufträge von heute (${AU.n})</h3><div class="kz4">${kz(AU.status.vorschlag || 0, 'vorgeschlagen: du wählst', 'blau')}${kz(AU.status.wartet_ja || 0, 'warten auf dein Ja', 'gelb')}${kz(AU.status.einspruch_frist || 0, 'in der Einspruchsfrist', 'gelb')}${kz(AU.ausgefuehrt, 'ausgeführt', 'soft')}</div>` + (e ? `<div class="wahl ap-a" style="--t:${C.gelb}"><div class="split"><b>${e[0]}</b>${chip('verzögert', C.gelb)}</div><p>Einspruch möglich bis ${e[4]} Uhr. Danach führt der Zwilling aus.</p><p class="kleinp">Stufe ${e[2]}: ${stufe5(e[2])}. Angekündigt am ${e[3]} Uhr.</p></div>` : '') + A.du.li.map(q => `<div class="wahl"><div class="split"><b>${q[0]}</b><strong>${q[1]}</strong></div><p>Braucht ${q[2]} · Stufe ${q[3]} · zuletzt ${q[4]}</p></div>`).join('') + `<p class="kleinp">Angelegt ${AU.von} bis ${AU.bis} Uhr. ${AU.entschieden} entschieden, ${AU.rueck} zurückgenommen, ${AU.jaUngueltig} Ja ungültig geworden.</p>`, 'eng fuell');
@@ -256,11 +314,13 @@ const AUTO = (() => {
   function tProt(s) {
     const z = a => st.log.filter(e => a.includes(e.art)).length, U = Z.uhr, sp = Z.spur[0], R0 = Z.regler, sum = k => Object.values(Z.bereich28).reduce((x, b) => x + (b[k] || 0), 0);
     return teil(`<h3>Protokoll dieser Probe</h3><div class="kz4">${kz(s.lauf, s.lauf === 1 ? 'Durchgang' : 'Durchgänge', 'blau')}${kz(z(['getan']), 'ausgeführt', 'mint')}${kz(z(['stop']), z(['stop']) === 1 ? 'Unterbrechung' : 'Unterbrechungen', 'rot')}${kz(z(['mensch', 'lesen', 'frei']), 'Eingriffe von Hand', 'lila')}</div>` + (st.log.length ? st.log.slice().reverse().map(logZ).join('') : '<p class="kleinp">Noch leer. Starte einen Durchgang: Jede Aktion und jeder Eingriff von Hand steht dann hier.</p>') + `<p class="kleinp">Jeder Eingriff von Hand steht auch im Protokoll der Probe (${PROT.l.filter(e => e.art === 'korrektur').length}). ${ENTW}</p>`, 'eng')
+      + (W.spur.length ? teil(`<h3>Unterbrochen und freigegeben</h3>` + W.spur.slice(-20).reverse().map(e => `<div class="log ap-log" style="--t:${C[SPF[e.was] || 'soft']}"><time>${zeitMs(e.um).slice(-5)}</time><i class="pkt" style="color:${C[SPF[e.was] || 'soft']}"></i><span>${SPW[e.was] || e.was}${e.mal > 1 ? ` (${e.mal} Mal)` : ''}${e.grund ? ': ' + e.grund : ''}<br><small>${e.wer}${e.lesung == null ? '' : ' · Daten von ' + zeitMs(e.lesung) + ' Uhr'}</small></span></div>`).join('') + `<p class="kleinp">${UHR.echt ? 'Diese Spur bleibt, solange dieses Fenster offen ist, auch wenn du die Seite neu lädst.' : 'Diese Spur gilt für diese Probe.'}</p>`, 'eng') : '')
       + teil(`<h3>Echter Verlauf, 28 Tage</h3><div class="kz4">${kz(sum(0), 'ausgeführt', 'soft')}${kz(sum(1), 'von Menschen korrigiert', 'soft')}${kz(sum(2), 'Fehler', 'soft')}${kz(sum(3), 'Versuche', 'blau')}</div><p>${A.x28}</p>${sp ? `<p class="kleinp">${sp[0]} Uhr: ${sp[2]} ${sp[2] === 1 ? 'Glocke' : 'Glocken'} an eine Vertretung (Bereich Kommunikation).</p>` : ''}<p class="kleinp">Uhr des Autopiloten: an seit ${U.anSeit} Uhr, letzter Lauf ${U.letzterLauf} Uhr. Dabei nachgezogen: ${U.zaehler.nachgezogen}, Glocken erloschen: ${U.zaehler.glocken_erloschen}, nicht mehr verfolgt: ${U.zaehler.nicht_mehr_verfolgt}.</p><p class="kleinp">Korrektur der Stufen: ${R0.n} am ${R0.tag}, über die Voreinstellung.</p>`, 'eng fuell');
   }
   AN.hoerer.push(() => { const v = st.akt && st.akt.some(a => ['bereit', 'frist', 'fehler'].includes(a.s) && a.fassung !== AN.nr); annahmen(); if (v && S.auto) setTimeout(() => { if (S.auto) tafelR(); }, 0); });
-  const satz = () => { const s = stand(); return `${ZW[st.z][2]}${st.z !== 2 ? '' : st.hand ? ', von Hand übernommen' : st.selbst === 'veraltet' ? ', weil die Daten veraltet sind' : st.selbst === 'fehler' ? ', weil Fehler sich wiederholt haben' : ''}. Daten ${s.alter} Min. alt. In dieser Probe: ${s.zahl.selbst} selbst ausgeführt, ${s.zahl.hand} von Hand erledigt, ${s.zahl.vorgeschlagen} vorgeschlagen, ${s.zahl.verzoegert} verzögert, ${s.zahl.blockiert} blockiert.`; };
-  return { st, stand, satz, abgleich, tafel, lauf, hand, frei, lesen, zustand, ja, nein, selbst, neuRechnen, stoerung, sprung, frische, alter, zeit, akt, rechteNeu, regel: RG };
+  const satz = () => { const s = stand(); return `${ZW[st.z][2]}${st.z !== 2 ? '' : st.hand ? ', von Hand übernommen' : WARUM[st.selbst] ? ': ' + WARUM[st.selbst] : ''}. ${sindAlt()}. In dieser Probe: ${s.zahl.selbst} selbst ausgeführt, ${s.zahl.hand} von Hand erledigt, ${s.zahl.vorgeschlagen} vorgeschlagen, ${s.zahl.verzoegert} verzögert, ${s.zahl.blockiert} blockiert.`; };
+  const api = { st, stand, satz, abgleich, tafel, lauf, hand, frei, lesen, zustand, ja, nein, selbst, neuRechnen, stoerung, sprung, frische, alter, zeit, akt, rechteNeu, regel: RG, lesung, mensch: menschIst, datenNeu, fragen: null };
+  return api;
 })();
 window.AUTO = AUTO;
 {
@@ -270,7 +330,7 @@ window.AUTO = AUTO;
   ACT.apJa = neu(n => AUTO.ja(n)); ACT.apNein = neu(n => AUTO.nein(n)); ACT.apSelbst = neu(n => AUTO.selbst(n)); ACT.apNeu = neu((n, v) => AUTO.neuRechnen(v === undefined || v === '' ? null : n));
   ACT.mauto = n => { modus(0); S.auto = 1; if (n >= 0) AUTO.st.tab = n; tafelR(true); };
   MSATZ.selbst = () => AUTO.satz();
-  LEGX.push(({ pk }) => `<h3 class="grp">Autopilot</h3><div class="lg">${pk(C.mint, 'Führt aus', 'Der Zwilling macht, was seine Stufe erlaubt.')}${pk(C.blau, 'Schlägt vor', 'Er zeigt Wege. Ein Mensch wählt.')}${pk(C.gelb, 'Verzögert', 'Die Einspruchsfrist läuft, oder er wartet auf ein Ja.')}${pk(C.rot, 'Unterbrochen oder blockiert', 'Daten älter als 60 Minuten, Fehler wiederholt, von Hand übernommen oder Lohn.')}${pk(C.lila, 'Überholt', 'Die Annahmen haben sich geändert: nicht ausgeführt, neu rechnen.')}</div>`);
+  LEGX.push(({ pk }) => `<h3 class="grp">Autopilot</h3><div class="lg">${pk(C.mint, 'Führt aus', 'Der Zwilling macht, was seine Stufe erlaubt.')}${pk(C.blau, 'Schlägt vor', 'Er zeigt Wege. Ein Mensch wählt.')}${pk(C.gelb, 'Verzögert', 'Die Einspruchsfrist läuft, oder er wartet auf ein Ja.')}${pk(C.rot, 'Unterbrochen oder blockiert', 'Daten älter als 60 Minuten oder unvollständig, Fehler wiederholt, von Hand übernommen oder Lohn.')}${pk(C.lila, 'Überholt', 'Die Annahmen haben sich geändert: nicht ausgeführt, neu rechnen.')}</div>`);
 }
 /* „Prüfen“ meldet sich an, sobald die Liste da ist (sie wird weiter hinten geladen). */
 (function autoAn() {
