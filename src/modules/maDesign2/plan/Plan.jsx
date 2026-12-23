@@ -10,7 +10,7 @@
 // ============================================================
 import { createContext, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { useBreit } from "../breit.js";
+import { useBreit } from "../breit.js"; import { maPlatzAn, tagErledigt } from "../../../lib/maPlatz1223.js";
 import { Blatt } from "../Blatt.jsx";
 import { tt } from "../../../i18n.js"; import DatumFeld from "../../../components/DatumFeld.jsx";
 import { gleicherName, fmtH, slug } from "../../../lib/format.js";
@@ -135,7 +135,7 @@ export function Plan({ k }) {
   const [offen, setOffen] = useState(null);       // id der Schicht im Blatt
   const [notfall, setNotfall] = useState(false); useEffect(() => { anwesenMerken(me && me.id, k.anwesen); }, [me, k.anwesen]);
   const andere = useMemo(() => offeneAndereWochen({ data, name, maId: (me && me.id) || "", wi, abs }), [data, name, me, wi, abs, best.conf2]);   // MA-1 : la pastille du Plan compte aussi les semaines suivantes — dire lesquelles
-  const breit = useBreit(); usePlanUngelesen(); useLetzterPlan({ data, name, meId: (me && me.id) || "", nurLesen });   // MA-3 (23.12) : une semaine pas lue n'est pas une semaine libre
+  const breit = useBreit(), platz = !breit && maPlatzAn(); usePlanUngelesen(); useLetzterPlan({ data, name, meId: (me && me.id) || "", nurLesen });   // MA-3 (23.12) : une semaine pas lue n'est pas une semaine libre
   const antwortFehlt = antwortenUngelesen(), [selbst, setSelbst] = useState(false);
   const fehlt = planTagUngelesen(data && data.weeks) || planZeitraumUngelesen(data && data.weeks, new Date(), new Date(new Date().getTime() + 21 * 864e5)) ? <PlanFehlt meId={(me && me.id) || ""} /> : antwortFehlt ? <AntwortenFehlen /> : null;
   // Deep-link der Glocke (wie MaPlan) : das Ziel öffnet sein Blatt, einmal je Ziel (t).
@@ -287,7 +287,7 @@ export function Plan({ k }) {
                   {liste.map((e) => (
                     <Karte key={e.id} e={e} d={d} heute={heute} vorbei={schichtVorbei(e, week)} sel={!!(rechts && rechts.id === e.id)} k={k}
                       bst={bstVon(e)} m={sm(e)} abw={abwesend(e)} neu={neuIds.has(e.id)} gesperrt={gesperrt}
-                      onOpen={() => setOffen(e.id)} antworte={antworte} />
+                      onOpen={() => setOffen(e.id)} antworte={antworte} platz={platz} />
                   ))}
                 </div>
               </div>
@@ -387,7 +387,7 @@ export const mitFunktionsName = (fn, zweit) => {
 /** Une Absage n'a de sens que sur une Schicht qui est encore la sienne. */
 const dieAbsageZaehlt = (bst) => !!bst && !["abgelehnt", "entzogen"].includes(bst.st);
 
-export function Karte({ e, d, heute, vorbei, sel, k, bst, m, abw, neu, gesperrt, onOpen, antworte }) { // exportée pour le banc de comportement (revue 11.11)
+export function Karte({ e, d, heute, vorbei, sel, k, bst, m, abw, neu, gesperrt, onOpen, antworte, platz = false }) { // exportée pour le banc de comportement (revue 11.11)
   const { week, data, all, name, ist, lnState, setLnForm, nurLesen } = k;   // M3 08.12 : setLnState, toast ne servaient qu'au « digital ✓ » retiré
   const [kl, pc, wort0] = kartenStatus(e, bst, { vorbei, heute, abw }), wort = laeuftWort(wort0, !vorbei && nachtLaeuft(e, week));   // M3 08.12 : « digital ✓ » retiré (ordre de la propriétaire : digital n'existe plus)
   const sak = sakraOf(week, e.block, d, data.stammdaten, all);
@@ -404,6 +404,16 @@ export function Karte({ e, d, heute, vorbei, sel, k, bst, m, abw, neu, gesperrt,
   const lnZeile = !storno && !abw && (vorbei || (heute && heuteVorbei)) && geplanteSchicht(e) && (!sak || sakraBinIch(sak, { eins: all, block: e.block, tag: d }, name, k.me && k.me.id)) && bst.st !== "entzogen";   // HF 20.11 (M3) : ligne « verlassen » (AN) — pas de ligne LN, comme « Nach der Schicht » (heure du retrait inconnue)
   const istRec = ist[e.id];
   const fz = m.fahrzeug || {};
+  // ma:platz_1223 : un jour passé où plus rien n'attend tient sur deux lignes ; le toucher ouvre la même feuille.
+  if (platz && !absage && !marke && !bst.zeile && tagErledigt({ vorbei, heute, zaehlt: e.wirk.zaehlt, st: bst.st, ist: istRec, lnZeile, ln: lnRec })) return (
+    <div id={`mcard-${e.block}-${e.tag}`} className={`mx-sc st-${kl}${sel ? " sel" : ""}`} data-platz="kurz">
+      <button className="mx-sc-m" data-anker="ma-plan-karte" onClick={onOpen}>
+        <span className="mx-sc-t"><b>{zeit(e.uhrzeit)}</b><span className={`mx-stc ${pc}`}>{tt(wort)}</span></span>{" "}
+        <span className="mx-sc-s">{e.baustelle}</span>{" "}
+        <span className="mx-hint2">{"✓ "}{tt("Ist bestätigt")}{lnZeile ? ` · ✓ ${tt("LN")} ${tt("geprüft")}` : ""}</span>
+      </button>
+    </div>
+  );
   return (
     <div id={`mcard-${e.block}-${e.tag}`} className={`mx-sc st-${kl}${heute && !storno ? " today" : ""}${sel ? " sel" : ""}`}>
       <button className="mx-sc-m" data-anker="ma-plan-karte" onClick={onOpen}>
