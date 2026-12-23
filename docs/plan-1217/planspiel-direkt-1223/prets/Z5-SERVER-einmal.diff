@@ -8,16 +8,16 @@
  import { ablaufEndeMelden } from "./ereignis.js"; import { vernetzungRueckReserviertAn } from "../zweiTabs1218/schalter.js"; import { rueckVerweigert } from "../zweiTabs1218/rueckRecht.js";   /* A44 */   // RACCORD C1 §2 (fix:vernetzung_rueckgaengig_1218)   // V7 : import statique (règle de la pose : aucun import dynamique)
  
  async function rpc(name, args) {
-@@ -35,6 +36,8 @@
+@@ -36,6 +37,8 @@
    rueckAbschliessen: (a) => rpc("zwilling_auftrag_rueckgaengig_abschliessen", a),
    jaVersion: (a) => rpc("zwilling_auftrag_ja_version", a),   // fix:v2_ja_veraltet_1220 : appelées seulement clé AN (migration écrite)
    jaEntwerten: (a) => rpc("zwilling_auftrag_ja_entwerten", a),
-+  reservieren: (a) => rpc("zwilling_auftrag_reservieren", a),   // fix:vernetzung_einmal_1223 : appelées seulement clé AN (20261223205000)
-+  abschliessen: (a) => rpc("zwilling_auftrag_abschliessen", a),
++  reservieren: (a) => rpc("zwilling_auftrag_einmal_reservieren", a),   // fix:vernetzung_einmal_1223 : appelées seulement clé AN (20261223205000)
++  abschliessen: (a) => rpc("zwilling_auftrag_einmal_abschliessen", a),
  });
  const EFFEKT = Object.freeze({ 2: "vorschlag", 3: "wartet_ja", 4: "einspruch_frist" });
  const flach = (o) => (o && typeof o === "object" && !Array.isArray(o)
-@@ -75,16 +78,27 @@
+@@ -76,16 +79,27 @@
    return { ...o, stufe5 };
  }
  
@@ -48,7 +48,7 @@
    if (r && !r.fehler) endeMelden(auftrag, porten);   // V7 : clé vernetzung:ereignis_1217 AUS → rien
    return r && !r.fehler ? { lief: true, status: r.status } : { lief: false, grund: "server" };
  }
-@@ -157,6 +171,6 @@
+@@ -158,6 +172,6 @@
    const l = await porten.lesen({ p_status: ["faellig"] });
    if (!Array.isArray(l)) return { gelesen: 0, ausgefuehrt: 0, fehler: 0 };
    let ok = 0; let ko = 0;
