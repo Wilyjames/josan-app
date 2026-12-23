@@ -17,7 +17,7 @@ Règle : le DERNIER sha poussé de chaque branche dont la fiche dit PRÊT. Un lo
 | 9 | P1, Projekte | c4/app-projekte-1223 | e720581ab23 | aucune | – | `projekte:stammdaten_bearbeiten_1223` |
 | 10 | P2, Projektierung | c4/app-projektierung-1223 | 76cb8437748 | à lire | – | – |
 | 11 | P3, projets automatiques | c4/app-projekt-auto-1223 | 62dbdf30ad8 | 20261223420000, 421000, 422000 | – | `vernetzung:wirkung_projekte_1217` éteinte : oui du Chef |
-| 12 | Z5-SERVER, serveur des écrans du Zwilling | c4/zwilling-neu-server-1223 | eda835ec775 | 20261223200000 à 210000 | – | `zwilling:nach_planspiel_1223` éteinte |
+| 12 | Z5-SERVER, serveur des écrans du Zwilling | c4/zwilling-neu-server-1223 | **09080d51c80** (remplace eda835ec775 : celui-là s'arrête à la pose) | 20261223200000 à 212000 | – | `zwilling:nach_planspiel_1223` éteinte |
 | 13 | Un ordre échu, une seule fois | `prets/Z5-SERVER-einmal-p3.diff` + son test (après 11 et 12) | – | dans 11 ou 12 (une seule des deux réservations) | – | – |
 | 14 | C2-VITESSE, Lage au téléphone (18,2 s → 8 s au banc) | c2/app-tempo-1223 | a62598f8721 | aucune | – | `perf:app_tempo_1223` (à essayer allumée en staging) |
 | 15 | COORD4, reprise après coupure sans tout redemander d'un coup | c4/fix-start-wiederholt-1223 | 351f588fdeb | aucune | – | `start_wiederholt_1223` (après elle seulement) |
