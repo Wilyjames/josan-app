@@ -160,11 +160,13 @@ const LADEN = {
     return A.kontenAuszug((await import("../../stammdaten/kontenHotfix1213.js")).kontenPruefung({ konten, mitarbeiter: sd.mitarbeiter, heute: c.tag }));
   },
   async projekte(c) {
-    const w = await c.projekte(), P = await import("../../projekte/logic.js");
-    return w ? A.projekteAuszug(w.projekte, (p) => dSicher(() => {
+    const w = await c.projekte(); if (!w) return null;
+    const rechnen = async () => { const P = await import("../../projekte/logic.js");
+    return A.projekteAuszug(w.projekte, (p) => dSicher(() => {
       const ist = P.projektIst({ weeks: w.weeks || [], projekt: p, katalogKunde: (w.kataloge || {})[p.kunde] || {}, heute: c.tag });
       return { ...P.budgetStand(p, ist, (w.nachtraege || []).filter((n) => n && n.projektId === p.id)), stunden: ist.gesamtStunden };
-    })) : null;
+    })); };
+    return c.passage ? c.passage.einmal(`projekte|${c.passage.nr(w)}|${c.tag}`, rechnen) : rechnen();
   },
   nachtraege: async (c) => { const w = await c.projekte(); return w ? A.nachtraegeAuszug(w.nachtraege, A.projekteAuszug(w.projekte, () => null)) : null; },
   // H.4 : les pièces reçues, par la lecture du Datencenter ; seulement les catégories du bâtiment ouvert
@@ -190,13 +192,13 @@ async function rechteKarte(profil) {
  * @param {object} quellen
  * @param {{ rechte?: string[], profil?: string, heute?: string, kw?: string, an?: Function, leser?: object, jetzt?: number }} o
  */
-export async function innenW3Quellen1222(domaene, quellen, { rechte = null, profil = null, heute = null, kw = null, an = schalterAn, leser = null, jetzt = Date.now() } = {}) {
+export async function innenW3Quellen1222(domaene, quellen, { rechte = null, profil = null, heute = null, kw = null, an = schalterAn, leser = null, merk: passage = null, jetzt = Date.now() } = {}) {
   if (!Object.prototype.hasOwnProperty.call(W3_QUELLEN, domaene) || !innenModell1222An(an) || !A.istObj(quellen)) return quellen;
   const g = kwGrenzen(A.txt(kw)), h = isoTag(heute) || null, tag = h && (!g || (h >= g.von && h <= g.bis)) ? h : (g && g.von) || h;
   const L = { ...W3_LESER, ...(leser || {}) }, merk = new Map();
   const einmal = (name, f) => () => { if (!merk.has(name)) merk.set(name, Promise.resolve().then(f)); return merk.get(name); };
   const spanne = tag ? monatVon(tag) : null;
-  const c = { domaene, quellen, rechte, profil, kw: g || null, tag: h || tag, jetzt, L, plan: einmal("plan", () => planAus(quellen)), statistik: einmal("statistik", () => (tag ? L.statistik(jahrVon(tag)) : null)), projekte: einmal("projekte", () => (spanne ? L.projekte(spanne) : null)),
+  const c = { domaene, quellen, rechte, profil, kw: g || null, tag: h || tag, jetzt, L, passage, plan: einmal("plan", () => (passage ? passage.einmal(`plan|${passage.nr(quellen.weeks)}|${passage.nr(quellen.baustellen)}|${passage.nr(quellen.mitarbeiter)}`, () => planAus(quellen)) : planAus(quellen))), statistik: einmal("statistik", () => (tag ? L.statistik(jahrVon(tag)) : null)), projekte: einmal("projekte", () => (spanne ? L.projekte(spanne) : null)),
     verwaltung: einmal("verwaltung", () => L.verwaltung()), stammdaten: einmal("stammdaten", () => L.schluessel("app:stammdaten")) };
   const namen = [...new Set(W3_QUELLEN[domaene])], neu = {};
   const werte = await Promise.all(namen.map((n) => {
