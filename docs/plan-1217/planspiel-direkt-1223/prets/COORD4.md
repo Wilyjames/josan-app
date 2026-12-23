@@ -22,6 +22,8 @@
 
 **9. P3 fini : `c4/app-projekt-auto-1223` @ c4a45c68277**, migration de plus `20261223423000`, avec inverse ; `ueberwachung-r8` y est corrigé.
 
+**10. Z5 a adapté ses migrations à la production : `c4/zwilling-neu-server-1223` @ 09080d51c80** (remplace 79e65420632 et lève le point 7 de 10:35). Après la pose de `20261223200000`, le md5 de `tagesbericht_mein_zwilling_profil_schritte` doit être 12ae14c38ec98b5e0584956c35da6d6a. **Mesure corrigée : l'ouverture de la direction pèse 4,9 Mo, pas 13,7** (les 8 Mo de documents étaient un remplissage du banc). Le nombre de demandes (135) reste à réduire.
+
 **7. Défaut en production, chez A1 :** « Posten ohne sichere Person » donne −17 à la direction et −56 à neuf profils, pour les mêmes données. Droits inchangés, l'écran dira « nicht lesbar ».
 
 ---
