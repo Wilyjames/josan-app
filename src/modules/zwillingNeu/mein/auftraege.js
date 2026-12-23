@@ -60,7 +60,7 @@ export function getanHeute(liste, heute, gesteVon = () => null) {
   if (!Array.isArray(liste)) return null;
   return liste.filter((a) => a && a.status === "ausgefuehrt").map((a) => ({ a, t: teile(a.ausgefuehrt_am) })).filter((x) => x.t && x.t.tag === heute)
     .sort((x, y) => String(y.a.ausgefuehrt_am).localeCompare(String(x.a.ausgefuehrt_am)))
-    .map(({ a, t }) => { const g = gesteVon(a.geste); return { id: a.id, um: t.um, was: (g && g.text) || "Schritt ohne Beschreibung", rueck: !!(g && g.rueckgaengig) && !(a.ergebnis && a.ergebnis.geklaert), geklaert: !!(a.ergebnis && a.ergebnis.geklaert), auftrag: a }; });
+    .map(({ a, t }) => { const g = gesteVon(a.geste); return { id: a.id, um: t.um, was: (g && g.text) || "Schritt ohne Beschreibung", rueck: !!(g && g.rueckgaengig) && !(a.ergebnis && a.ergebnis.geklaert) && a.darf_rueckgaengig !== false, ...(g && g.rueckgaengig && a.darf_rueckgaengig === false ? { entscheidet: a.entscheidet || NICHT_DU } : {}), geklaert: !!(a.ergebnis && a.ergebnis.geklaert), auftrag: a }; });
 }
 /** Avec Z5 : ce qui touche cette personne, puis le reste du bureau, chacun avec son vrai nombre. → { zeilen, andere, mehr } ; mehr = faits aujourd'hui mais pas dans les 50 lus */
 export function getanAusServer(teil, heute, gesteVon, { profil = null, leitung = false, zustaendig = null } = {}) {

@@ -74,4 +74,9 @@ describe("Aufträge des Zwillings, nach Thema (Z1)", () => {
     expect(auftraegeGruppieren([A("1", "rueck", "vorschlag", nein), A("2", "rueck", "vorschlag", { ...nein, entscheidet: "Das entscheidet: Material." })], von).gruppen[0]).toMatchObject({ darf: false, meins: false, entscheidet: "Dein Profil entscheidet das nicht." });
     const u = unklareVon({ anzahl: 2, zeilen: [A("1", "rueck", "fehler", nein), A("2", "rueck", "fehler")] }, von).zeilen; expect(u.map((x) => x.entscheidet)).toEqual([E, undefined]);
   });
+  it("Rückgängig (migration 662200) : refusé par le serveur, pas de bouton mais qui décide ; champ absent = hier", () => {
+    const z = (mehr) => getanHeute([A("1", "rueck", "ausgefuehrt", { ausgefuehrt_am: "2026-12-23T09:00:00Z", ...mehr })], "2026-12-23", von)[0];
+    expect(z({ darf_rueckgaengig: false, entscheidet: "Das entscheidet: Fuhrpark." })).toMatchObject({ rueck: false, entscheidet: "Das entscheidet: Fuhrpark." });
+    expect(z({ darf_rueckgaengig: true }).rueck).toBe(true); expect(z({}).rueck).toBe(true); expect("entscheidet" in z({})).toBe(false);
+  });
 });
