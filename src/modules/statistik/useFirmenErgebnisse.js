@@ -15,7 +15,7 @@ import { useStatistik } from "./hooks.js";
 import { useFirmenQuellen } from "./firmenQuellen.js";
 import { LOHNKOSTEN_QK, lohnkostenRepository, lohnkostenServerAn, lohnkostenLaden, serverMonate } from "./lohnkosten.js";   // ST-12 (41)
 import { useLohnPforte } from "./lohnPforte.js";   // LAUF 4 · R2 : la porte de la paie
-import { firmenErgebnisse, ohneLohnKeinGewinn } from "./firmenkosten.js"; import { buildGeld } from "../../lib/geld.js"; import { ERLOES_SCHICHT_QK, schichtRechnungKarte } from "../ln/erloesSchicht.js"; import { erloesSchichtRepository } from "../ln/erloesSchichtRepository.js";   // QCM A1 (K1-ERLOES)
+import { firmenErgebnisse, ohneLohnKeinGewinn } from "./firmenkosten.js"; import { buildGeld } from "../../lib/geld.js"; import { geldPlatz } from "./geldGeteilt1223.js"; import { ERLOES_SCHICHT_QK, schichtRechnungKarte } from "../ln/erloesSchicht.js"; import { erloesSchichtRepository } from "../ln/erloesSchichtRepository.js";   // QCM A1 (K1-ERLOES)
 
 const ankerText = (a) => (a instanceof Date ? a.toISOString() : String(a || ""));
 
@@ -37,7 +37,7 @@ export function useFirmenErgebnisse({ data, fin, fuelwk, rechnreg, ist, perioden
   const rechenbar = !unterwegs && !!data && !!data.weeks && data.weeks.length > 0 && (perioden || []).length > 0;
   const merken = ergebnisGemerktAn(); const eingaben = useMemo(() => [data, fin, fuelwk, rechnreg, ist, befund, lohnZaehlt, ezQ.data, st, fkQ.data, lkQ.data, schluessel], [data, fin, fuelwk, rechnreg, ist, befund, lohnZaehlt, ezQ.data, st, fkQ.data, lkQ.data, schluessel]); const schonDa = merken && rechenbar && ergebnisStelle(eingaben) >= 0; const geld = useMemo(() => {   // ST-08 (41) : EIN → geld fait seulement si le résultat de CES entrées manque
     if (!rechenbar || schonDa) return null;
-    try { return buildGeld(data, fin, { fuelwk, rechnreg, ist, befund, lohnZaehlt, schichtRechnung: schichtRechnungKarte(ezQ.data) }); }   // LAUF 4 · R2 · QCM A1 (K1-ERLOES)
+    try { return geldPlatz([data, fin, fuelwk, rechnreg, ist, befund, lohnZaehlt, ezQ.data], () => buildGeld(data, fin, { fuelwk, rechnreg, ist, befund, lohnZaehlt, schichtRechnung: schichtRechnungKarte(ezQ.data), planGemerkt: true })); }   // LAUF 4 · R2 · QCM A1 (K1-ERLOES)
     catch (e) { console.warn("[statistik] firmenErgebnisse", e); return null; }
   }, [rechenbar, schonDa, data, fin, fuelwk, rechnreg, ist, befund, lohnZaehlt, ezQ.data]);
   return useMemo(() => {
