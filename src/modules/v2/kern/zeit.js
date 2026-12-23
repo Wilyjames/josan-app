@@ -157,6 +157,13 @@ export function isoWoche(iso) {
 /** Les champs locaux Berlin d'un instant (minutes epoch). */
 export function berlinTeile(minute) {
   if (!Number.isInteger(minute)) throw new TypeError(`Minute ungültig: ${minute}`);
+  let t = TEILE.get(minute);
+  if (!t) { if (TEILE.size >= 20000) TEILE.clear(); TEILE.set(minute, t = teileRechnen(minute)); }
+  return { ...t };
+}
+// 23.12.2026 : un instant a toujours les mêmes champs, et Intl est lent ; chaque minute n'est formatée qu'une fois
+const TEILE = new Map();
+function teileRechnen(minute) {
   const p = Object.fromEntries(FMT.formatToParts(new Date(minute * MS_JE_MINUTE)).map((x) => [x.type, x.value]));
   const tag = `${p.year}-${p.month}-${p.day}`;
   return { tag, stunde: +p.hour, minute: +p.minute, uhr: `${p.hour}:${p.minute}` };
