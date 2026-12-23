@@ -1,12 +1,13 @@
 // Les chiffres de l'app, recomptés dans leur source au même instant que la page (contrat 1223, ligne 38). Pas de script d'origine : c'est l'épreuve.
 // Livre ZAHLEN = { gelesen, werte, plan } ; `pruefung/zahlen.js#vergleichen` le met en face de D1, D2 et de la Lage de la page.
+import { magasin } from '../schluessel.js'
 import { schichtenAus, zahlenApp, lageGegenPlan, geldAus } from '../pruefung/zahlen.js'
 
 const BELEGT = new Set(['akzeptiert', 'unterschrieben', 'abgeleitet'])   // angenommen, nicht nur eingereicht
 
 export const teil = {
   name: 'zahlen', braucht: ['Q', 'AS'], liefert: ['ZAHLEN'],
-  tabellen: ['plan_wochen', 'schichten', 'schicht_zeilen', 'schicht_bestaetigungen', 'app_state', 'kv_zeilen', 'projekte'],
+  tabellen: ['plan_wochen', 'schichten', 'schicht_zeilen', 'schicht_bestaetigungen', ...magasin(['state:rechnreg', 'state:rechnungzuordnung', 'state:conf', 'state:conf2']), 'projekte'],
   schluessel: ['state:rechnreg'],   // tout le reste vient de Q et d'AS
   async rechne(K) {
     const [W, IX, EI, WL, EF, LO] = await Promise.all([import('../../../../lib/woche.js'), import('../../../planspiel1215/host/plan1222/simkern/index.js'),
