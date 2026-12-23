@@ -29,7 +29,7 @@ const STRICH = { strich: [6, 4], punkt: [1.5, 3.5], strichpunkt: [8, 3, 1.5, 3] 
  * @param {object} pdfLib  le module pdf-lib déjà chargé
  * @param {object} modell  plan lu corrigé
  * @param {object} plan    résultat de planen()
- * @param {object} opt     { doc?, planKmAbsteigend, zentraleKm, status, meterJeSeite, seiten? }
+ * @param {object} opt     { doc?, planKmAbsteigend, zentraleKm, kettenBeginnKm, status, meterJeSeite, seiten? }
  * @returns {Promise<{doc:object, seiten:Array, anzahl:number, hinweise:Array<{code:string}>, fehler?:string}>}
  */
 export async function streckenbandSeiten(pdfLib, modell, plan, opt = {}) {
@@ -41,7 +41,7 @@ export async function streckenbandSeiten(pdfLib, modell, plan, opt = {}) {
   const farbe = (name) => rgb(...(FARBEN[name] || FARBEN.schwarz));
   const nutzbar = SEITE_A3.breite - 2 * SEITE_A3.rand;
   const anzahl = Math.max(1, Math.floor(opt.seiten || seitenZahl(modell, opt)));
-  const band = streckenband(modell, plan, { planKmAbsteigend: opt.planKmAbsteigend === true, zentraleKm: opt.zentraleKm, status: opt.status, breite: nutzbar, seiten: anzahl, messen });
+  const band = streckenband(modell, plan, { planKmAbsteigend: opt.planKmAbsteigend === true, zentraleKm: opt.zentraleKm, kettenBeginnKm: opt.kettenBeginnKm, status: opt.status, breite: nutzbar, seiten: anzahl, messen });
   if (band.fehler) return { doc, seiten: [], anzahl: 0, hinweise: band.hinweise, fehler: band.fehler };
 
   const seiten = [];

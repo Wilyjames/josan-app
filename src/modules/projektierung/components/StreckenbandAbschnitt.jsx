@@ -24,7 +24,8 @@ export function StreckenbandAbschnitt({ dossier, plan, modell, optionen, haus, t
   // Le tampon « ENTWURF » suit l'état de ce qui sort (ausgabeStatus.js), pas l'état du dossier.
   const status = useMemo(() => (dossier ? ausgabeStatus(dossier, { haus }) : undefined), [dossier, haus]);
   const absteigend = o.planKmAbsteigend === true;
-  const band = useMemo(() => (modell && plan ? streckenband(modell, plan, { planKmAbsteigend: absteigend, zentraleKm: o.zentraleKm, status }) : null), [modell, plan, absteigend, o.zentraleKm, status]);
+  const kettenBeginnKm = (o.aufbau || {}).kettenBeginnKm;
+  const band = useMemo(() => (modell && plan ? streckenband(modell, plan, { planKmAbsteigend: absteigend, zentraleKm: o.zentraleKm, kettenBeginnKm, status }) : null), [modell, plan, absteigend, o.zentraleKm, kettenBeginnKm, status]);
   const bild = useMemo(() => (band && !band.fehler ? `data:image/svg+xml;charset=utf-8,${encodeURIComponent(streckenbandSvg(band, { titel: tt("Streckenband") }))}` : null), [band]);
   if (!band) return null;
   const seiten = band.fehler ? 0 : seitenZahl(modell, o);
@@ -34,7 +35,7 @@ export function StreckenbandAbschnitt({ dossier, plan, modell, optionen, haus, t
     setLaeuft(true);
     try {
       const pdfLib = await import("pdf-lib");
-      const { bytes } = await streckenbandPdf(pdfLib, modell, plan, { planKmAbsteigend: absteigend, zentraleKm: o.zentraleKm, status });
+      const { bytes } = await streckenbandPdf(pdfLib, modell, plan, { planKmAbsteigend: absteigend, zentraleKm: o.zentraleKm, kettenBeginnKm, status });
       if (!bytes) throw new Error("streckenband");
       pdfZeigen(bytes, "Streckenband.pdf");   // MOBIL-B : la porte de sortie commune (lib/dateiAusgabe.js) — plus de window.open après un await
     } catch { if (toast) toast(tt("Das Streckenband konnte nicht erzeugt werden.")); } finally { setLaeuft(false); }
