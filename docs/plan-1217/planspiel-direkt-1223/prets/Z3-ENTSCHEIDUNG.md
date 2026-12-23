@@ -84,3 +84,14 @@ Clé `vernetzung:wirkung_projekte_1217` absente : aucune demande. Allumée sans 
 `c4/zwilling-neu-entscheidung-1223` @ ede93fca276. Plan coupé : Projekte dit « – / 3.600,0 Std. · Wochenplan nicht gelesen » ; Lage (Tempo), Leistungsnachweise corrigés. Tout coupé : « Projekte & Nachträge (–) ».
 Corrigé mais pas rejoué dans l'app : « Alle – / Kritisch – » (Entscheidungsfeld).
 Reste : LN-Management, Lage, « 0 % der offenen Punkte » avec le plan coupé ; adresses de Kraftstoff dans App.jsx.
+
+## Après le lot 27 (23.12., 21:30)
+
+- **Papiers personnels, corrigé.** Cacher Aufenthaltstitel, Ausweis, Führungszeugnis et Vertrag était un choix neuf. L'app ne réserve que les pièces médicales (`dokumente.medizinisch.select`). Ils sont de nouveau nommés. Branche `c4/h98-entscheidungen-recht-1223` @ b90f31a30e9.
+- **Un nom non reconnu reste caché** : le Fall ne porte pas la catégorie du document.
+- **Faux zéros, 3e partie.** Branche `c4/zwilling-neu-entscheidung-1223` @ 6646192e187. Rejoué dans l'app, monde inventé, 1440 :
+  - Lage (Leistungsnachweise), plan coupé : plus de « 0 % der offenen Punkte ».
+  - Unterkunft (Einsatzleitung), plan coupé : plus de « Buchung beenden? » ; « noch ohne Unterkunft (–) » au lieu de (0) ; la liste vide dit que le plan n'est pas chargé.
+  - Aufgaben, tout coupé : « WOCHENZIELE (–) ».
+  - Plan, Stammdaten coupées : « Die Mitarbeiter sind gerade nicht geladen. »
+- Pas essayé : 360 et 768 pour ces états coupés, sombre, production.

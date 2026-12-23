@@ -599,3 +599,58 @@ Pas d'accès : Abläufe chez Einsatzleitung, Verwaltung, QM ; Entscheidungen che
 Images : branche c4/direkt-abnahme3-1223, `scripts/planspiel-direkt-wege-1223/bilder-vorher-1940/`. Outil : `lage-platz.mjs`. Gestes : en cours.
 
 « 3 ou 9 » : 5153e2e0069 est bon (3 dans tous les ordres essayés), mais il n'est pas dans 593ffaf6b8b, qui dit encore 9 après Lohn.
+
+### « 3 ou 9 », ef30d78f522 : BON
+La Direction lit 3 après Lohn et après Unterkunft, aux deux ouvertures.
+
+### Nom d'un document médical (22:00) : écran BON, données PAS BON
+Un document médical et un ordinaire, inventés, absents chez une personne sur deux, échus chez l'autre. Seize profils, Lage, Mein digitaler Zwilling, Entscheidungen, feuilles ouvertes, messages du calcul, réponses du serveur, mémoire de l'appareil.
+
+| Où | 5817345f6a9, trois clés | Production 3e990376b56, clés H96 |
+|---|---|---|
+| Administrator, Geschäftsführung, Verwaltung | lisent le nom : juste | juste |
+| Teamleiter, à l'écran | rien | **lit personne + nom médical**, Lage, Kompass déplié |
+| Einsatzleitung, QM, à l'écran | rien | **pareil** |
+| Teamleiter, données | 17 faits avec personne et nom | 17 |
+| Einsatzleitung et QM, données | 22 faits chacun | 22 chez Einsatzleitung |
+| Dix autres profils du bureau | seulement la liste des types, sans personne | essayés : Lohn, Projektmanager : pareil |
+| Mitarbeiter | son propre document | non fait |
+
+- Appels : `zwilling_fakten_lesen`, `zwilling_schirm_lage_lesen`, `planspiel_fassung_fakten_meine_1223`. La Verwaltung publie, le serveur rend tel quel.
+- La correction 9bdb8c6354b ne regarde que `pflicht_vor_einsatz` ; sans Sperre, le même manque est `nachweis_laeuft_ab`.
+- COORD2 a compté en production : aucun fait médical aujourd'hui. La fuite est possible, elle n'a pas lieu.
+- Essai de production sans les 27 clés allumées à 20:40. Filtre de SRV2 et garde de Z0 : pas encore rejoués.
+- Banc : `scripts/planspiel-direkt-wege-1223/zwilling-medizin.mjs`.
+
+### Faux zéros de Z3, 1re partie, bf79ced13ce
+Einsatzleitung et Verwaltung à 1440, plan seul, Ketten seules, Stammdaten seules, tout coupé.
+- Partis : « noch kein Plan angelegt », « Kein Nachweis läuft », Fristen 0, Dokumente (0), « Wer ist nicht planbar (0) », « 0 läuft ». Verwaltung : aucun faux zéro.
+- Restent chez Einsatzleitung : Unterkunft, plan coupé : « Eingeplant, noch ohne Unterkunft (0) » (vrai : 32), « **Keine Schicht mehr in den nächsten 14 Tagen — Buchung beenden?** » (le plus grave : on y rendrait un lit), « Kein geplanter Einsatz … » ; Aufgaben, tout coupé : « WOCHENZIELE (0) » (vrai : 1) ; Plan, Stammdaten coupées : « 0 / 0 haben den Plan erhalten » (vrai : alle).
+- 2e partie ede93fca276 : non fait.
+
+### Ordre du Chef de 19:40, 869f10ea605 puis e9632bbc734 : en cours
+- Lage 869f10ea605 : le haut est celui de la production. Hauteur à 360 : Direction 5405 → 1603 px, Einsatzleitung 4013 → 1522, Verwaltung 3781 → 1396, QM 3991 → 1583. Quatre points chez S5.
+- « Was jetzt bei dir liegt » : « 164 offen » dans la Lage, « 5 von 21 » dans Mein digitaler Zwilling. Avant : « 21 Karten ».
+- Barre du bas, Geschäftsführung : `josan:zwilling_eins_1223` ajoute l'entrée Audit-Probe (`src/modules/smart/auditProbeMenue.js`), qui prend la place de « Digitaler Zwilling ».
+
+### Ordre de 19:40 sur e9632bbc734 : premiers verdicts (22:35)
+« Avant » pour la hauteur : 593ffaf6b8b. « Avant » pour les choses et les gestes : code de production 3e990376b56, trois clés allumées.
+
+| Écran, 360 × 780 | Hauteur avant → après | Verdict |
+|---|---|---|
+| Mein digitaler Zwilling, Direction | 4618 → 1476 | clair ; gestes : en cours |
+| Mein digitaler Zwilling, Einsatzleitung | 2463 → 1003 | **BON** : 14 choses, même ordre, mêmes endroits, ligne et feuille |
+| Mein digitaler Zwilling, Verwaltung | 2676 → 1024 | clair ; gestes : en cours |
+| Mein digitaler Zwilling, QM | 2410 → 1087 | clair ; gestes : en cours |
+| Entscheidungen, Direction | 1914 → 780 | clair, jour devant ; contenu des cas : en cours |
+| Abläufe, Direction | 3025 → 1067 | clair ; contenu : en cours |
+
+À 1440 : les mêmes trois écrans de la Direction sont clairs.
+
+**PAS BON**
+1. « Audit-Probe » passe devant Cockpit dans le menu de la Geschäftsführung, et prend la place de « Digitaler Zwilling » dans la barre du bas, dès que `josan:zwilling_eins_1223` est allumée. Cause : `auditProbeNav` (`src/modules/smart/auditProbeMenue.js`) : sans groupe SMART dans le menu, l'entrée est posée tout devant.
+2. Le jour manque à 360 sur trois lignes (Direction : Handlampe, Fahrzeug ; Verwaltung : SiPo-Schein Musterstadt). Connu, chez Z0.
+3. « 5 von 21 » a perdu le mot « Karten » : deux nombres sous le même titre avec la Lage.
+
+« Bus 5 Panne: gemeldet » : absente chez l'Einsatzleitung déjà avec h97b, pas à cause de ce lot. À demander si c'est voulu.
+Non fait : Mitarbeiter, Steuerung, Leitwerk, clés éteintes, Lage après les corrections de S5.

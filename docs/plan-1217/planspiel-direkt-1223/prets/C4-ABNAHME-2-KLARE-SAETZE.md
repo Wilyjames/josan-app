@@ -1,3 +1,18 @@
+# C4-ABNAHME-2 · Klare Sätze, 2e relecture : **BON** (23.12., 21:45)
+
+App `c4/klare-saetze-h97b-1223` @ **8f4bc6d3b60** (eea138c074e relu aussi), page = `C4-KLARE-SAETZE.patch` du bus d72a335040d, moteur bâti depuis l'app (identique sur les deux têtes). Monde inventé, app montée.
+- Deux Baustellen, deux planificateurs, même semaine : aucune fausse Baustelle. Ligne neuve : la bonne ; ligne ancienne : « Baustelle steht nicht im Verlauf ». Ligne supprimée : pareil.
+- Paie : Einsatzleiter 1440 et 360 lit « Daten einer Person geändert: der Inhalt bleibt geschlossen ». Geschäftsführung : « Angaben für den Lohn, … ». Statistiker, Fuhrpark, Lohn : pas de ligne de ce domaine.
+- « Fr 25.12. » un seul point ; « von … » dans la liste et la bulle ; aucun « N Einträge ». « Sachen in deinem Haus » : lu dans le code, pas rencontré à l'écran.
+- **Données que la page reçoit** (tous les messages de l'app vers la page, Einsatzleiter, Statistiker, Fuhrpark) : ni ancienne ni nouvelle valeur, ni champ de paie, ni motif ; la ligne de paie n'a pas de personne.
+- Bancs : 44 verts (dont les miens et ceux du rang de la Baustelle).
+
+Non bloquant : « Antrag genehmigt: der Inhalt bleibt geschlossen » et « Telefonnummer » gardent dans les données le numéro de la personne si la ligne porte `maId` (c'était déjà ainsi avant). Une proposition de Bewertung sans droit garde la Schicht dans les données si la ligne la porte (banc pur).
+
+**À part, plus ancien que ce lot : le serveur.** `verlauf_seite(_brut)` rend à l'Einsatzleiter la ligne `mitarbeiter_geaendert` entière : `vorher`, `nachher` et `details.feld`, même pour un champ de paie. La page le cache, le navigateur l'a reçu. Vu au banc avec une ligne inventée ; je n'ai pas vérifié quels champs de paie l'app écrit vraiment ainsi, ni la production.
+
+Non fait : 768, clair/sombre comparés, petit Verlauf d'un cas, Rundgang, Josan ; le cas « rang » seulement par bancs.
+
 # C4-ABNAHME-2 · phrases claires du Verlauf (ordre du Chef, 18:42) : point 3 PAS BON, points 1 et 2 bons
 
 23.12., 20:20–20:45. App `c4/klare-saetze-h98-1223` @ **055c2d3acff** (= ea6666d214f sur la production d'alors), page bâtie avec `C4-KLARE-SAETZE.patch` (bus 26f309f2d63, code b63f59ac), bank monté, monde inventé, 360 et 1440. 29 lignes écrites dans le journal comme l'app les écrit. Outils : branche c4/smart-josan-abnahme-1223, `scripts/klare-saetze-1223/`.

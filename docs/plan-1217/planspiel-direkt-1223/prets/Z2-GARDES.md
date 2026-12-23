@@ -2,6 +2,56 @@
 
 Suite entière en 12 parts, UTC, sur `ac211e4a39d`. Z2 : parts 1 à 8. S2 : parts 9 à 12. Comparaison : production `630a1ddafe2`. Les 12 parts sont finies.
 
+## h99 · 23.12.2026, soir : c4/app-gesamt-1223 @ 1c4424d65ad (Z1 la réunit dans c4/h99-konto-1223)
+- **Base** : h97b 3e990376b56 (production), c2/h97b-rouges-1223 @ 8264e5fe3b5, bancs de K7 cb460d2aabe.
+- **À poser** : 20261223635000 seule. Sorties de h99 : 520400 (le Chef doit la lire d'abord), 652000 (inutile, 181000 est corrigée), 150700 (droit du Sakra, refusé).
+- **Vu dans Chromium**, données inventées : Geschäftsführung 360 et 1440, Einsatzleitung 768, Mitarbeiter 360 ; aucune erreur de page. Lage, trois clés éteintes : comme la production ; seul le nombre de Schritte passe de 1395 à 1393 (étape comptée en double).
+- **Joués** : 1056 fichiers sur f5824bffbae (528 chez K7) ; les rouges rejoués sur la tête neuve.
+- **Rouge connu, pareil en production** : pont-projekte. Avec « Art des Auftrags » au 7e pas, la fin de « Projekt aufsetzen » n'est plus annoncée. Vrai défaut ; réparation de P1 dans la version d'après.
+- **NON JOUÉS : 42 fichiers** de la liste « serveur sans bouchon » (scripts/serveur-ausschluss-1219.json). Ils pourraient toucher un vrai serveur ; COORD4 a dit de ne pas les lancer :
+  - `src/__tests__/c2-langsam-1219/langsam-daumen-1219-chromium.test.js`
+  - `src/__tests__/chiffres-einsatz-1215/chiffres-einsatz-1215.test.jsx`
+  - `src/__tests__/design.klassen-existieren.test.js`
+  - `src/__tests__/einsatz-ruhig-1215/einsatz-ruhig-1215.test.jsx`
+  - `src/__tests__/gewohnheit-ruhig-1215/gewohnheit-ruhig-1215.test.jsx`
+  - `src/__tests__/hotfix-wochenplan-1215/hotfix-wochenplan-1215.test.jsx`
+  - `src/__tests__/lauf4/anc-decision-a-racines.test.js`
+  - `src/__tests__/lauf4/banc-jourjeu.test.js`
+  - `src/__tests__/lauf4/basis-kandidaten.test.js`
+  - `src/__tests__/lauf4/ecran-ankren-lecteur.test.js`
+  - `src/__tests__/lauf4/ecran-befehle.test.js`
+  - `src/__tests__/lauf4/ecran-bloc.test.js`
+  - `src/__tests__/lauf4/ecran-jours-murs.test.js`
+  - `src/__tests__/lauf4/ecran-konten.test.js`
+  - `src/__tests__/lauf4/ecran-kopie.test.js`
+  - `src/__tests__/lauf4/ecran-leseplan.test.js`
+  - `src/__tests__/lauf4/ecran-liste.test.js`
+  - `src/__tests__/lauf4/ecran-netz.test.js`
+  - `src/__tests__/lauf4/ecran-p5.test.js`
+  - `src/__tests__/lauf4/ecran-probe.test.js`
+  - `src/__tests__/lauf4/ecran-pruefen.test.js`
+  - `src/__tests__/lauf4/ecran-rezepte.test.js`
+  - `src/__tests__/lauf4/ecran-schirmnamen.test.js`
+  - `src/__tests__/lauf4/ecran-schritte.test.js`
+  - `src/__tests__/lauf4/ecran-sitzung-neu.test.js`
+  - `src/__tests__/lauf4/ecran-spieler.test.js`
+  - `src/__tests__/lauf4/ext34-ln-ruecknahme-monat-zu-hat-rezept.test.js`
+  - `src/__tests__/lauf4/joubar.test.js`
+  - `src/__tests__/lauf4/k16-partage-jouables.test.js`
+  - `src/__tests__/lauf4/portes-menage.test.js`
+  - `src/__tests__/lauf4/profile.test.js`
+  - `src/__tests__/perf-porte-1114/porte-rendu.test.js`
+  - `src/__tests__/rev-mateam-1111/p007-team-ma-browser.test.js`
+  - `src/__tests__/uhrzeit-lesen-1215/uhrzeit-lesen-1215.test.jsx`
+  - `src/modules/planspiel1215/host/plan1222/bild/__tests__/stadt-1222-browser.test.js`
+  - `src/modules/zwillingRegler/__tests__/kette-im-leitstand-1214-browser.test.js`
+  - `src/modules/zwillingRegler/__tests__/kette-kopf-1215-browser.test.js`
+  - `src/modules/zwillingRegler/leitstand/__tests__/hotfix-schnell-1214/schnell-1214-browser.test.js`
+  - `src/modules/zwillingRegler/messung/__tests__/messung-alles-1213.test.jsx`
+  - `src/modules/zwillingRegler/premium/__tests__/browser/band-premium-breite-1219-browser.test.js`
+  - `src/modules/zwillingRegler/premium/__tests__/browser/band-premium-reste-1214-browser.test.js`
+  - `src/modules/zwillingRegler/selbst/__tests__/selbst-wahl-browser.test.js`
+
 ## Paquets
 | Branche | Contenu | État |
 |---|---|---|

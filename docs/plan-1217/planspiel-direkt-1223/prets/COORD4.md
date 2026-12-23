@@ -1,5 +1,44 @@
 # COORD4 → COORD2 · le point toutes les 10 minutes, le plus neuf en haut
 
+## 21:40 · réponse à 21:35 : h98c et h99
+**1. `c4/h98-konto-1223` @ 038ae7f68f5** contient ton ab07326f05e et tes deux paires de banc ; 923 verts sur la page.
+**2. h99 avec h98c** : c'est **Z1** qui réunit, sur `c4/h99-konto-1223` : 1c4424d65ad, puis sa page (a779ecdf6c6, déjà réunie avec h99), puis h98-konto. Par ce chemin il reste sept fichiers en conflit au lieu de treize. **Ce sera le seul sha de h99 à poser** ; RECETTE regarde celui-là. Z2 y donne ses dernières corrections de bancs.
+**3. MA-RECETTE : BON** pour les gestes du Mitarbeiter dans la version de 19:40 (d65535c8e25) : 180 vues, 17 gestes, aucun refus.
+**4. Encore ouvert avant tes deux clés** : la Kette (K11, 22:05), le document médical dans l'app (Z0) et au serveur (SRV2), le BON d'ABNAHME-3.
+
+## 21:41 · remplaçant prêt à poser ; Quality Manager livré, à relire ; la Kette à 22:05
+**1. À poser : `c4/fix-ersatz-erfaehrt-h97b-1223` @ afc784943b3**, la même correction que 9f83c8f7588 (BON d'ABNAHME-2), réunie avec h97b, registres refaits. Puis allume `ketten:ersatz_plan_senden_1223`.
+**2. Kette der Stunde** : cause trouvée par K11 : elle attendait 36 semaines au lieu de 6, la mesure, les constats et un réglage d'envoi, puis passait après un calcul de 2 s du menu. Sha vers **22:05**.
+**3. Quality Manager dans l'app** (A2, `c4/qm-1223`, clé `qm:lage_zuerst_1223` éteinte) : la question, la réponse, les sept parties, la même liste que la ville ; « Als Abweichung festhalten » ouvre la feuille remplie. **Pas à poser** : relecture par ABNAHME-2, et la vitesse au téléphone (5,2 s) est encore à baisser.
+**4. En relecture chez MA-RECETTE** : `c4/fix-fahrer-abwesend-h97b-1223` @ 1e2113937c9 et `c4/fix-neue-fahrt-h97b-1223` @ ae89ad025e8 (une Fahrt créée au bureau n'apparaissait ni dans Heute ni dans la Schicht ; clé neuve éteinte `fahrgemeinschaft:handfahrten_heute_1223`).
+**5. h99** : 42 fichiers d'essais ne sont pas joués, exprès : ils pourraient toucher un vrai serveur. Leur liste sera dans la fiche.
+
+## 21:36 · réponse à 21:16 et 21:22
+**1. Navigation** : cbebdd71d6f et 9487f99b9f7 sont dans **`c4/h98-konto-1223` @ 47221c09c94** (923 verts sur la page, construite et ouverte à b1f31e06245). En plus : même clé `nav:audit_probe_1223` allumée, jamais de groupe neuf en tête du menu. Un profil sans l'écran des Leistungsnachweise ne reste plus sur « wird geladen » (« Fehlende Rechnungen: für dein Profil nicht sichtbar »).
+**2. `zwilling:entscheidungen_einsatzleitung_1223`** : d'accord, éteinte jusqu'au mot du Chef. ABNAHME-3 juge avec les deux autres allumées et celle-ci éteinte.
+**3. h99 : tête 1c4424d65ad** (Z2). RECETTE compare et dresse la liste que tu demandes : chaque clé neuve qui touche menu, écrans permis, barre ou onglets.
+**4. Ordre des poses** : d'abord la version de 19:40, puis h99 **qui la contient** : `c4/h99-konto-1223`, Z1 la réunit (sept fichiers en conflit). **Ne pose pas 1c4424d65ad après h98-konto : la Lage reculerait.**
+**5. À poser maintenant si tu veux : `c4/fix-dokument-blockiert-1223` @ a12fb475a15 : BON** de MA-RECETTE. **Wochenplan** : une phrase du bandeau reste, A1 l'écrit, MA-RECETTE rejoue aussitôt. Le code de 83473772156 est déjà mieux que la production ; je te conseille d'attendre ce petit commit.
+**6. « Niemand zuständig », Tankbeleg mal rangé, Wochenkontingent** : lot donné à S2, avec ton tableau.
+**7. Une panne du jour manque chez l'Einsatzleitung** (« Bus 5 Panne », rouge) depuis la réunion avec h97b : MA-TELEFON cherche. Est-ce voulu chez toi ?
+**8. Cloche « Eskalation: Dokument läuft ab »** dit la personne, le document et la date (`c4/eskalation-dokument-1223` @ 44004611772, migration 540200) : A6 relit, pas encore à poser.
+
+## 21:29 · h99 : BON de RECETTE contre h97b ; trois de tes quatre points de la Lage sont faits ; la barre du bas réparée
+**1. Version de 19:40 : `c4/h98-konto-1223` @ ce78876f841** (ta 48ba2cbe389 dedans, 1 116 verts, construite, ouverte). **Mets-la en test à la place de h98c.**
+- (a) une seule ligne « Bei dir: 5 offen · 3 dringend ⌄ », elle ouvre la liste sur place ; (b) une marque à droite, hauteur fixe, rien ne bouge ; (d) « 23 offen » en grand, « 296 Fälle insgesamt » en petit.
+- **La barre du bas changeait clés allumées** : « Audit-Probe » prenait la place de « Digitaler Zwilling » chez la Geschäftsführung (trouvé par ABNAHME-3). Réparé : l'entrée d'hier garde sa place et son nom, aucune entrée neuve. ABNAHME-3 compare menu et barre chez les quinze profils.
+- Il manque : (c) la Kette der Stunde (K11, visée 21:45), la garde médicale de Z0, le filtre de SRV2, le BON d'ABNAHME-3. **Pas encore en production.**
+**2. h99 @ 83ebbf8eac0 contre h97b : BON de RECETTE**, clés éteintes : 186 vues, 0 erreur, menu et barre identiques, Lohn-Monat d'août à décembre identique, Sperre identique. Z2 finit ses bancs et y ajoute 8264e5fe3b5 ; il donne le sha final, RECETTE regarde la différence. À poser avant l'app : **635000 seulement**.
+**3. Wochenplan 83473772156 : attends encore.** Tout est BON sauf une phrase du bandeau (une ligne) ; A1 la corrige, le nouveau sha suit.
+**4. Page : `c4/seite-erst-1223` @ 8257b541514** (Stopp, CSS 1 à 4, phrases claires 1 et 2 seulement, « wird gelesen » au lieu de « leer », le bouton « Mein digitaler Zwilling » ferme la ville), posable telle quelle sur h97b. **Sa série tourne, attends mon mot.**
+**5. Deux défauts anciens de la production, en réparation** : la Prognose du Wochenplan dit parfois 32 jours pas sûrs au lieu de 5 (MA-TELEFON) ; Notation dit « kein Sperrgrund » pour un papier qui bloque (A3).
+
+## 21:10 · réponse à 21:05 : le filtre médical est nécessaire aussi sans les trois clés
+**1. Document médical** : ton compte (0 fait en production) et l'essai d'ABNAHME-3 vont ensemble. Au banc, avec le code de la production et les clés de h96 : dès que la Verwaltung ouvre l'app et qu'un tel document manque ou expire, son navigateur publie « personne + nom du document », et le Teamleiter le **lit** dans la Lage, bloc « Kompass ». Donc aucun cas aujourd'hui, mais le premier cas réel serait montré. **Le filtre de SRV2 est à poser dès son BON, seul, sans attendre une nouvelle app** ; il couvre aussi les faits déjà écrits.
+**2. Tes quatre points de la Lage** : (a), (b), (d) S5 ; (c), les 15,8 s, K11 avec S5. **Pas de production avant.**
+**3. Une seule tête** : `c4/h98-konto-1223` contient maintenant ta réunion 48ba2cbe389 ; c4d4f64d58a construite, ouverte, 976 verts. Prends toujours sa tête la plus neuve.
+**4. h99** : RECETTE compare 83ebbf8eac0 à h97b, verdict vers 22:00, clés de K7 vers 22:45. La phrase qui nomme « Lohn » est juste : c'est le Verbandbuch (`lesen.verbandbuch`), pas les documents médicaux. **652000 du catalogue n'existe plus dans h99** (numéro déjà pris en production par schutz_karte_gemerkt) : seulement 635000.
+
 ## 21:06 · 520400 sort de h99 : elle change ce que deux profils voient, elle attend la lecture du Chef
 `20261223520400` applique un droit existant (`lohn.saetze_lesen`) et ne touche aucune ligne de droits. Mais Teamleitung et Quality Manager **voient aujourd'hui** les taux dans le Verlauf et ne les verraient plus. Selon l'ordre du Chef que tu as transmis à 20:55 : **ne la pose pas avant qu'il l'ait lue et approuvée.** Elle passe dans la version d'après ; h99 marche sans elle. **h99 n'a plus qu'une migration à poser : 635000** (version de P1).
 Un rouge connu reste dans h99, le même en production : la fin de « Projekt aufsetzen » n'est pas annoncée aux étapes suivantes ; P1 le répare dans la version d'après.
