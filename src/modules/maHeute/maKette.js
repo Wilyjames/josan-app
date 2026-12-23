@@ -19,7 +19,7 @@ export function tagKurz(iso) {
   const d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]), 12);
   return `${WT[d.getDay()]} ${m[3]}.${m[2]}.`;
 }
-const datumKurz = (iso) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || "")); return m ? `${m[3]}.${m[2]}.` : ""; };
+const datumVoll = (iso) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || "")); return m ? `${m[3]}.${m[2]}.${m[1]}` : ""; };
 const plural = (n, eins, mehr) => `${n} ${n === 1 ? eins : mehr}`;
 
 /** Les états qui laissent la chaîne « bereit ». */
@@ -109,7 +109,7 @@ export function maKette({ schicht, fahrt, fahrzeug, fuehrerschein, unterkunft, m
     const vorbei = heute && a.bis && String(a.bis).slice(0, 10) < heute;
     const weitere = tage.length > 1 ? ` (und ${plural(tage.length - 1, "weitere Schicht", "weitere Schichten")})` : "";
     const folge = !tage.length ? "" : vorbei ? ` — deine Schicht am ${tagKurz(tage[0])} fällt weg${weitere}` : ` — sonst fällt deine Schicht am ${tagKurz(tage[0])} weg${weitere}`;
-    teile.push(`${a.name} ${vorbei ? `ist am ${datumKurz(a.bis)} abgelaufen` : `läuft am ${datumKurz(a.bis)} ab`}${folge}`);
+    teile.push(`${a.name} ${vorbei ? `ist am ${datumVoll(a.bis)} abgelaufen` : `läuft am ${datumVoll(a.bis)} ab`}${folge}`);
     dStand = tage.length || vorbei ? "gefahr" : "warn";
     const rest = teile[0].slice(a.name.length + 1);
     dAktion = { verb: `${a.name} erneuern`, sub: rest.charAt(0).toUpperCase() + rest.slice(1), ziel: "mitarbeiter-nachweise", knopf: "Nachweise öffnen" };
