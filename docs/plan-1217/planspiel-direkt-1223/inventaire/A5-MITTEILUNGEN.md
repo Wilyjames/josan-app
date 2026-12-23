@@ -17,12 +17,13 @@
 | Fil ouvert par la cloche sans le message annoncé, temps réel coupé | app montée 390, Mitteilung | 71a14393ef4, `glockeNeuLesen` | même parcours : message présent, Mitteilung et Baustelle | FAIT |
 | Double cloche | app montée : Baustelle, Abteilung, groupe, Alle, Mitteilung | rien à corriger | une ligne par personne | FAIT |
 | Lien d'un push | app montée : adresse `/?notif=` | rien à corriger | bon écran, bureau et Mitarbeiter ; vrai téléphone non essayé | FAIT |
-| Message Mitarbeiter → Disposition : aucune cloche au bureau | app montée : 0 cloche | décision de Proprietaire | | MANQUE |
+| Message Mitarbeiter → Disposition : aucune cloche au bureau | app montée : 0 cloche | 69db723a635, clé `glocke:ma_nachricht_buero_1223` éteinte | app montée 1440 et 390 : une cloche, bon fil, fermée à la lecture | FAIT |
 | Réglages non lus : un appel à `notify` par cloche (106 en une minute) | banc : 106 cloches = 106 appels, deux onglets = 212 ; app montée 390 : 9 à 32 appels selon le profil | cbada1bce1c, `notifications/spiegelSammler.js` ; réunie avec K5 : 7b0672105e2 | banc : 2 à 4 appels, chaque cloche une fois ; app montée : 2 à 4, avec K5 0 pendant la panne | FAIT |
 | Serveur en 503 avec un code : la cloche était perdue | banc : 50 cloches, 0 arrivée | cbada1bce1c, `warteschlange.js` | banc : gardées, 50 arrivées une fois au retour | FAIT |
-| Fahrgemeinschaft, « Doch nicht mitfahren » : 403 en retirant la cloche du conducteur (vu par MA-3) | message de MA-3, pas encore rejoué | | | MANQUE |
+| Fahrgemeinschaft, « Doch nicht mitfahren » : 403 (vu par MA-3) | vient de l'ancien chemin du banc ; la porte de production laisse la personne retirer la cloche qu'elle a envoyée (lecture du code) | rien à corriger | pas rejoué | FAIT |
 | Abwesenheiten : les conflits partent un par un (`glocke_senden`) | app montée : 8 appels pour 8 cloches | | | MANQUE |
-| Baustellen-Postfach, réglages, vitesse | pas encore regardés | | | MANQUE |
+| « Foto hinzugefügt » ouvrait la première Baustelle de la semaine | app montée 1440 : autre Baustelle, autre semaine, même écran | f0fe9dc2a4c, `dateien/postfachZiel.js` | app montée 1440 et 390 : Baustelle et semaine nommées | FAIT |
+| Réglages des Mitteilungen, vitesse | pas encore regardés | | | MANQUE |
 
 ## Vu ailleurs, pas à moi
 - 🎤 décentré dans le rond vert du fil Team (CSS-TELEFON).

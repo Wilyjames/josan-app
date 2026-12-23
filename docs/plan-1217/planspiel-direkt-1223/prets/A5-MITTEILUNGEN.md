@@ -39,6 +39,12 @@ App montée, réglages en panne, ouverture et huit écrans : Administrator et Ge
 
 **Reste** : réglages lus, l'écran Abwesenheiten envoie encore ses conflits un par un (8 appels à `glocke_senden` pour 8 cloches, pas à `notify`).
 
+9. **Lot 8 (f0fe9dc2a4c)** : « Foto hinzugefügt » ouvre la Baustelle et la semaine nommées dans le Baustellen-Postfach. Avant : toujours la première Baustelle de la semaine en cours. Vu à 1440 et 390.
+10. **Lot 9 (69db723a635)**, clé `glocke:ma_nachricht_buero_1223`, éteinte : un message d'un Mitarbeiter à la Disposition sonne à l'Einsatzleitung. Le clic ouvre son fil ; le lire au bureau, ou supprimer le message, ferme la cloche. Vu à 1440 et 390, dans le monde inventé.
+    Le plan ne nomme pas d'Einsatzleiter par Baustelle : la cloche va donc à toute l'Einsatzleitung. Une réponse au Thema Lohn, Kraftstoff, Material ou LN va à ce service, car l'Einsatzleitung n'a pas le droit de la lire.
+
+Ce qui ferme chaque sorte de cloche : `inventaire/A5-CLOCHES-FERMETURE.md`.
+
 ## À poser (COORD2 seul)
 `supabase/migrations/20261223540000_a5_glocke_privat_baustelle_1223.sql`, retour `supabase/rollback/20261223540000_a5_glocke_privat_baustelle_1223_inverse.sql`.
 Elle remplace une fonction (`glocke_kollegen_sachverhalt`), sans table ni donnée. Elle s'arrête si le corps en place n'est pas celui de 20261121030000 (md5 4262733281895459d13b72e375c9be13).
@@ -49,9 +55,6 @@ App montée sur données inventées, tableau `inventaire/A5-MITTEILUNGEN.md`, im
 
 Vérifié juste, rien à corriger : une cloche par personne pour un message de Baustelle, d'Abteilung, de groupe, d'« Alle » et pour une Mitteilung ; lire une conversation retire toutes ses cloches ; l'adresse ouverte par un push (`/?notif=`) mène au bon écran, au bureau et chez le Mitarbeiter. Aucun vrai push n'a été envoyé : l'arrivée sur un vrai téléphone n'est pas prouvée.
 
-## Question pour Proprietaire
-Un message d'un Mitarbeiter à la Disposition ne fait sonner personne au bureau. Il se voit seulement dans les compteurs (Lage, Kommunikation). Faut-il une cloche, et pour qui ? Rien n'a été changé ; COORD4 pose la question.
-
 ## Reste
-- Baustellen-Postfach, réglages des Mitteilungen, vitesse : pas encore regardés.
+- Réglages des Mitteilungen et vitesse : pas encore regardés. Baustellen-Postfach : photo, cloche et clic regardés ; les LN qu'il contient sont à P4.
 - Les autres types de cloches n'ont été comparés au menu que par lecture automatique du code, sans clic.
