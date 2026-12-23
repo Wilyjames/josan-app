@@ -292,12 +292,12 @@
    ]
   },
   "src/modules/einsatzsteuerung/components/PlanUnterkunftHinweis.jsx": {
-   "lignes": 41,
+   "lignes": 47,
    "tranches": [
     [
      1,
-     41,
-     "Puce d'avertissement de la ligne « Plan senden » (concept manque n°312, clé concept:plan_unterkunft_1214, AUS = null avant tout hook) : lit unterkunftRepository.liste() et unterkunftRegelnRepository.lesen() sous les clés de cache du module Unterkunft, calcule ohneUnterkunft (personnes loin du chantier sans logement) et affiche « ⚠ N Personen weit weg ohne Unterkunft · Senden ist trotzdem möglich. » ou « ? Unterkunft nicht geprüft » si la lecture échoue. Lecture seule, aucune écriture, aucun profil ; n'empêche pas l'envoi (voulu). Pas de défaut vu ; qR en erreur retombe silencieusement sur REGELN_STANDARD."
+     47,
+     "Puce d'avertissement de la ligne « Plan senden » (concept manque n°312, clé concept:plan_unterkunft_1214, AUS = null avant tout hook) : lit unterkunftRepository.liste() et unterkunftRegelnRepository.lesen() sous les clés de cache du module Unterkunft, calcule ohneUnterkunft (personnes loin du chantier sans logement) et affiche « ⚠ N Personen weit weg ohne Unterkunft · Senden ist trotzdem möglich. » ou « ? Unterkunft nicht geprüft » si la lecture échoue. Lecture seule, aucune écriture, aucun profil ; n'empêche pas l'envoi (voulu). Pas de défaut vu ; qR en erreur retombe silencieusement sur REGELN_STANDARD. · Nachgelesen 23.12 (Diff seit 4709fdffb8d): clé concept:v2_parcours_1222 (parcoursAn) : AN, le stand des nuits (unterkunftStand1222) remplace la puce par UnterkunftStand ; AUS, la puce d'hier. Lecture seule."
     ]
    ]
   },
