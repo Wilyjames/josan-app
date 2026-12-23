@@ -63,6 +63,15 @@ const BUERO = [
   B("wer hat(?: noch)? (?:keinen stundensatz|keinen satz)", "Wem fehlt der Stundensatz", GELD),
   B("wie (?:hoch|viel) (?:ist|sind|macht) (?:die |der )?(?:lohnsumme|löhne|lohn insgesamt|gesamte lohn)(.*)", "Wie hoch ist die Lohnsumme$1", GELD),
   B("(?:welche|gibt es|wie viele)(?: noch)?(?: offene)? (?:abzüge|abzug)(?: .+)?", "Welcher Vorschuss ist offen", GELD),
+  B("(?:welche|gibt es)(?: neue| offene)? (?:reklamationen|stunden-reklamationen|beschwerden)(?: sind| gibt es)?(?: noch)?(?: offen| neu)?", "Welche Stunden-Reklamation ist offen", ["lohn"]),
+  B("(?:welche|wessen) stunden (?:sind|wurden|werden) reklamiert", "Welche Stunden-Reklamation ist offen"),
+  // Kunden und Angebote
+  B(`(?:wer|welcher) ist unser (?:größter|bester|wichtigster) (?:kunde|auftraggeber)${WANN}`, "Welcher Kunde hat$1 die meisten Aufträge"),
+  B(`wie viele aufträge (?:hat|haben wir (?:von|für|bei)) (?!wir\\b)(.+?)${WANN}`, "Wie viele Aufträge je Kunde bei $1$2"),
+  B(`(?:wie viele aufträge haben wir|welche kunden haben wir)${WANN}`, "Wie viele Aufträge je Kunde$1"),
+  B(`für (?:welchen kunden|wen) arbeiten wir${WANN} am meisten`, "Welcher Kunde hat$1 die meisten Aufträge"),
+  B(`(?:welcher|welche) (?:kunde|auftraggeber) (?:hat|bringt|gibt)(?: uns)?${WANN} (?:die |am )?meisten? (?:aufträge|arbeit)${WANN}`, "Welcher Kunde hat$1$2 die meisten Aufträge"),
+  B("(?:gibt es|welche|haben wir)(?: neue| offene)? anfragen(?: vom kunden| von kunden| sind neu| sind offen)?", "Welche Projektanfrage ist neu", ["projektmanager"]),
   // Fuhrpark
   B(`wer darf${WANN}(?: ein auto| autos)? fahren`, "Wer hat einen gültigen Führerschein"),
   B(`(?:welche |stehen |gibt es )?(?:reparatur|reparaturen)(?: stehen| sind| gibt es)?${WANN}${NOCH}(?: an| offen| fällig)?`, "Welche Fahrzeug-Ereignisse sind offen"),

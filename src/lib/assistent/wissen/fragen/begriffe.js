@@ -280,6 +280,11 @@ export const BEGRIFFE = Object.freeze({
   bestandvon: "stuck_haben_wir wie_viel_haben_wir_von bestand_von",
   zurueckmuss: "musste_zuruck mussten_zuruck",
   // --- les questions de Lohn, Fuhrpark, Unterkunft, Verwaltung et LN-Management (23.12)
+  reklamation: "reklam beschwerde beschwert reclamation complaint sikayet reklamac",
+  stundenreklam: "stunden_reklamation reklamierte_stunden stunden_reklamiert",
+  angebot: "=angebot =angebote =angeboten",
+  projektanfrage: "projektanfrage projektanfragen auftragsanfrage",
+  meistauftrag: "die_meisten_auftrage auftrage_je_kunde auftrage_pro_kunde grosster_kunde",
   wiehoch: "wie_hoch",
   telefon: "telefonnummer handynummer =telefon rufnummer",
   ungeprueft: "nicht_gepruft ungepruft =gepruft_nicht",
@@ -345,6 +350,7 @@ export const MUSTER = Object.freeze({
   "lohn-f4": ["stunden nicht erfasst", "stunden nicht erfasst istzeit", "wer istzeit braucht", "istzeit fehlt !unterplan", "wer nicht istzeit !unterplan", "wer stunden nicht istzeit !unterplan", "istzeit komplett", "stunden fehlt wer !person"],
   "lohn-f10": ["datev", "datev monat", "datev lohn", "datev geaendert", "datev fehlt", "datev abschluss monat"],
   "lohn-f11": ["stundennachweis", "stundennachweis wer fehlt", "stundennachweis wer nicht", "stundennachweis person fehlt"],
+  "lohn-f18": ["stundenreklam", "stundenreklam offen", "stundenreklam reklamation", "stundenreklam reklamation offen", "stundenreklam stunden reklamation offen", "stundenreklam stunden reklamation"],
   "lohn-f12": ["klaerung", "klaerung offen", "klaerung person offen", "klaerung lohn offen", "klaerung monat offen lohn"],
   "lohn-f5": ["zuschlag"],
   "lohn-f6": ["istzeit weichtab", "istzeit weichtab soll", "istzeit weichtab plan", "wer istzeit unterplan", "istzeit unterplan", "wer unterplan", "istzeit unterplan soll gegen"],
@@ -405,6 +411,9 @@ export const MUSTER = Object.freeze({
   "wi-f6": ["wieviel stunden kunde", "stunden kunde !lohn"],
   "wi-f7": ["josan verhindert"],
   // Projekte
+  "pro-f7": ["meistauftrag", "meistauftrag kunde", "meistauftrag kunde wer", "meistauftrag wer", "meistauftrag kunde auftrag", "meistauftrag auftrag"],
+  "pro-f8": ["angebot", "angebot offen", "angebot wartet", "angebot kunde", "angebot wartet kunde", "angebot offen kunde"],
+  "pro-f9": ["projektanfrage", "projektanfrage offen", "projektanfrage geaendert", "projektanfrage antrag", "projektanfrage antrag geaendert", "projektanfrage antrag offen"],
   "pro-f6": ["projektwort endet", "projektwort endet wann auftrag", "projektwort beginnt", "projektwort beginnt wann auftrag", "projektwort endet auftrag", "projektwort beginnt auftrag"],
   "pro-f1": ["luft auftrag", "luft", "kann auftrag annehmen", "kann annehmen", "annehmen auftrag", "komplett auftrag", "komplett posten auftrag"],
   "pro-f2": ["fehlt auftrag !material !dokument !nachweis !entwurf", "fehlt fueruns !material !meine !entwurf !planbar !zurueck", "braucht auftrag !annehmen !material !vergleichbar"],
@@ -413,6 +422,7 @@ export const MUSTER = Object.freeze({
   "pro-f5": ["waslos baustelle", "waslos baustelle heute", "stehtum baustelle !ln !soll !material !marge", "kette laeuft", "kette offen", "laeuft baustelle !fahrzeug !tuev !ablauf"],
   // Qualität
   "qm-f1": ["wasda mangel !baustelle", "abweichung offen", "qm offen"],
+  "qm-f8": ["reklamation", "reklamation offen", "reklamation kunde", "reklamation offen kunde", "reklamation baustelle"],
   "qm-f2": ["massnahme ueberfaellig", "massnahme wenig"],
   "qm-f3": ["abweichung baustelle"],
   "qm-f4": ["wirksamkeit", "wirksamkeit pruefen", "wirksamkeit zupruefen", "wirksamkeit pruefen auffaellig", "massnahme wirksamkeit"],

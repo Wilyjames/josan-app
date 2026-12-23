@@ -66,7 +66,7 @@ describe("Beträge", () => {
   it("lohn-f14: der Betrag, und ein fehlender Satz macht ihn zu niedrig ; Abzüge nicht gelesen: gesagt", () => {
     expect(frag("Was verdient Max Muster?").antwort.kopf).toBe("Max Muster, November 2026: 1.750,00 €."); expect(text(frag("Wie hoch ist der Lohn von Beispiel Ben?"))).toContain("Beispiel Ben, November 2026: mindestens 1.200,00 €."); expect(frag("Wie hoch ist die Lohnsumme?").antwort.kopf).toBe("2 Personen der Baustellen, November 2026: mindestens 2.950,00 €.");
     const nie = mit("lohnGeld", (g) => ({ ...g, davor: { ...g.davor, zeilen: g.jetzt.zeilen }, jetzt: { ...g.jetzt, zeilen: g.jetzt.zeilen.map((z) => ({ ...z, auszahlung: 0, ohneSatz: z.count })) } }));
-    for (const f of ["Was verdient Max Muster?", "Warum hat Max Muster weniger bekommen?"]) { const e = frag(f, nie); expect(e.antwort.gemessen, f).toBe(false); expect(e.antwort.kopf, f).not.toContain("€"); expect(e.antwort.kopf).toMatch(/Stundens(atz|ätze)/); }
+    for (const f of ["Was verdient Max Muster?", "Warum hat Max Muster weniger bekommen?"]) { const e = frag(f, nie); expect(e.antwort.gemessen, f).toBe(true); expect(e.antwort.kopf, f).not.toContain("€"); expect(e.antwort.kopf).toMatch(/Stundens(atz|ätze)/); }
     expect(frag("Was verdient Max Muster?", mit("lohnGeld", (g) => ({ ...g, jetzt: { ...g.jetzt, nichtGelesen: ["Kraftstoff"] } }))).antwort.grenze).toContain("Nicht gelesen: Abzüge aus Kraftstoff");
     expect(frag("Was verdient Max Muster?", mit("lohnGeld", (g) => ({ ...g, frueherFehlt: true }))).antwort.grenze).toContain("können falsch sein");
   });
