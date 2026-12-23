@@ -6,7 +6,7 @@
 //  La paie n'est pas lue : le maillon 6 « Freigegeben » est dit sans être lu.
 // ============================================================
 import { GLIEDER, bedarfsDeckung, planBestaetigung, einsatzBereitschaft, dokumentDeckung, reihenfolge } from "../../zeit/zahlen.js"; import { lageFreigabeAn } from "./freigabe1221.js";
-import { HORIZONTE, horizontVon } from "../../zeit/zeitachse.js"; import { zuPruefenAn, dienstGruppen } from "./zuPruefen1220.js";   // C3 n°70 L2 : fix:v2_lage_zu_pruefen_1220 (AUS : les groupes d'avant, à l'octet)
+import { gliedKlar } from "../../../zwillingRegler/leitstand/lageKlar1223.js"; import { HORIZONTE, horizontVon } from "../../zeit/zeitachse.js"; import { zuPruefenAn, dienstGruppen } from "./zuPruefen1220.js";   // C3 n°70 L2 : fix:v2_lage_zu_pruefen_1220 (AUS : les groupes d'avant, à l'octet)
 import { einFensterAn } from "../../../../lib/einFenster1222.js"; import { bestaetigungsLuecke } from "../../zeit/lage.js"; import { fermetureGruppen } from "./gruppen4.js";   // A49 (fix:v2_fermeture_1219), AUS
 import { berlinMinuten, istIsoTag, stundenText } from "../../kern/zeit.js"; import { basisText } from "./basisAuftrag1220.js";   // C3 n°70 : concept:v2_basis_auftrag_1220 (AUS : « Basis Plan » à l'octet)
 import { ortStattKennung, dokumentUngelesen, postenOffenText } from "../ohneIdNull.js"; /* K-OHNE-ID-NULL (concept:v2_ohne_id_null_1219 ; AUS : à l'octet) */ import { lageNullAn, bereitschaftUnbestimmt, horizontGelesen } from "./lageNull1219.js"; import { planPostenAn, planZusatz, planZugeteilt, rechnungStand } from "./planPosten1219.js";   /* R2 R-6 (19.12) : echte AN → les postes du PLAN, pas `fehlend` */   // ROUGES 19.12 : fix:v2_lage_null_1219 (AUS = calcul d'avant)
@@ -67,7 +67,7 @@ export function entscheidung(v, { jetzt = null } = {}) {
     rolle: Array.isArray(v.fehlend) && v.fehlend.length ? v.fehlend.join(", ") : "keine Rolle offen",
     frist, regel: v.regel || "", gruende: Array.isArray(v.gruende) ? v.gruende : [],
     quellen: Object.entries(v.quellen || {}).map(([k, s]) => ({ k, s: s === "gelesen" ? "gelesen" : "nicht gelesen" })),
-    zustaendig: v.zustaendig ? String(v.zustaendig) : "nicht gelesen",
+    zustaendig: v.zustaendig ? String(v.zustaendig) : "noch nicht benannt",
   };
 }
 
@@ -84,8 +84,8 @@ export function kette7(kette, verdikte = []) {
     if (g.nr === 6 && !lageFreigabeAn()) return { nr: 6, label: g.label, wert: "nicht gelesen", zusatz: "kein Lohn im Zwilling", gemessen: false };   // fix:v2_lage_freigabe_1221 AN : le maillon 6 de l'hôte, comme les autres
     const x = finde(g.nr);
     const gem = !!(x && x.gemessen === true && Number.isFinite(Number(x.wirksam))); const off = gem && einFensterAn() && Number(x.offen) > 0 ? Math.min(Number(x.offen), Number(x.wirksam)) : 0;   // PLAN 1222 : prouvé d'abord, l'ouvert à part (« 45 Std. (30 Std. offen) »), comme le Leitstand et la ville
-    const zus = g.nr === 2 && verdikte.length ? (planPostenAn() ? planZusatz(verdikte) : `${postenOffenText(offen, `Posten offen: ${offen}`)} · Teams vollständig: ${voll} von ${verdikte.length}`) : "";
-    return { nr: g.nr, label: g.label, wert: gem ? `${de(Number(x.wirksam) - off)} Std.${off ? ` (${de(off)} Std. offen)` : ""}` : "nicht gemessen", zusatz: zus, gemessen: gem, geschaetzt: !!(x && x.geschaetzt) };
+    const kl = gem ? null : gliedKlar(x, (n) => `${de(n)} Std.`); const zus = g.nr === 2 && verdikte.length ? (planPostenAn() ? planZusatz(verdikte) : `${postenOffenText(offen, `Posten offen: ${offen}`)} · Teams vollständig: ${voll} von ${verdikte.length}`) : "";
+    return { nr: g.nr, label: g.label, wert: gem ? `${de(Number(x.wirksam) - off)} Std.${off ? ` (${de(off)} Std. offen)` : ""}` : kl ? kl.wert : "nicht gemessen", zusatz: zus || (kl ? kl.kurz : ""), ...(kl ? { klar: true } : {}), gemessen: gem, geschaetzt: !!(x && x.geschaetzt) };
   });
 }
 

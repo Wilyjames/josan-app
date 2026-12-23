@@ -16,7 +16,7 @@ import { zpStunden } from "./zahl.js"; import { STD } from "./zahlen.js"; import
 import { ruheText } from "../messung/ziele.js";   // MESURE (13.12) : seulement quand r.messung (clé zwilling:messung_alles_1213)
 
 const ZIEL = { erreicht: "ok", abweichung: "gefahr", nicht_gemessen: "ungemessen", nicht_messbar: "offen" };
-const ZIEL_WORT = { erreicht: "erreicht", nicht_gemessen: "nicht gemessen", nicht_messbar: "noch nicht messbar" };
+const ZIEL_WORT = { erreicht: "erreicht", nicht_gemessen: "noch ohne Zahl", nicht_messbar: "noch nicht messbar" };
 const ungefaehr = (art) => (art === "geschaetzt" ? "≈ " : "");
 const menge = (x) => (x.stunden != null ? `${ungefaehr(x.stundenArt)}${zpStunden(x.stunden)} ${STD}` : `${x.spaet} ${tt(x.spaet === 1 ? "Fall" : "Fälle")}`);
 const OHNE_ZIEL = "Für diesen Schritt gibt es kein Ziel-Fenster in deinem Menü.";
@@ -46,9 +46,9 @@ export default function ProfilZieleVollPremium({ drole, r, meta, geh, gesten = n
           {gew && gew.soll_h > 0 ? <ZpChip>{tt("Soll aus dem Gesamtziel")}: {zpStunden(gew.soll_h)} {STD}</ZpChip> : null}
         </ZpChips>
         {erst ? (
-          <ZpErst titel={`${tt(erst.text)}${erst.anzahl > 1 ? ` (${erst.anzahl})` : ""}`} anker="zwilling.regelkreis.zuerst"
-            grund={`${erst.stunden != null ? `${ungefaehr(erst.stundenArt)}${zpStunden(erst.stunden)} ${STD} ${tt("werden frei")}${chiffresLageAn() ? tt(ZIEL_FENSTER) : ""}` : `${erst.anzahl} ${tt(erst.anzahl === 1 ? "Fall" : "Fälle")}`}${grundOrdnung(erst)}`}
-            knopf={<ZpAktion data-geste="regelkreis-aktion" data-regel={erst.regel} onClick={geh(erst, 0)} disabled={!geh(erst, 0)} title={ohne(erst, 0)}>{tt("Jetzt öffnen")}</ZpAktion>} />
+          <ZpErst ueber={erst.nurSehen ? "Zur Kenntnis" : undefined} titel={`${tt(erst.text)}${erst.anzahl > 1 ? ` (${erst.anzahl})` : ""}`} anker="zwilling.regelkreis.zuerst"
+            grund={`${erst.stunden != null ? `${ungefaehr(erst.stundenArt)}${zpStunden(erst.stunden)} ${STD} ${tt("werden frei")}${chiffresLageAn() ? tt(ZIEL_FENSTER) : ""}` : `${erst.anzahl} ${tt(erst.anzahl === 1 ? "Fall" : "Fälle")}`}${erst.nurSehen ? werEntscheidet(erst, tt) : grundOrdnung(erst)}`}
+            knopf={<ZpAktion data-geste="regelkreis-aktion" data-regel={erst.regel} onClick={geh(erst, 0)} disabled={!geh(erst, 0)} title={ohne(erst, 0)}>{tt(erst.nurSehen ? "Ansehen" : "Jetzt öffnen")}</ZpAktion>} />
         ) : r.alleWahr ? <ZpLeer titel={tt("Alles erledigt — dein Glied hält.")} anker="zwilling.regelkreis.ruhe" />
           : <ZpLeer neutral titel={tt(r.gelesen ? "Keine Aktion offen." : "Deine Liste wird gelesen …")} text={r.gelesen ? tt(r.messung ? ruheText(r) : "Einige Ziele sind noch nicht gemessen.") : ""} />}
         <div className="zp-raster" data-drei="">
@@ -66,7 +66,7 @@ export default function ProfilZieleVollPremium({ drole, r, meta, geh, gesten = n
               <ZpListe als="ol" label={tt("Danach")}>
                 {weiter.map((a, i) => (
                   <ZpZeile key={a.id} rang={i + 2} titel={`${tt(a.text)}${a.anzahl > 1 ? ` (${a.anzahl})` : ""}`}
-                    meta={`${a.stunden != null ? `${ungefaehr(a.stundenArt)}${zpStunden(a.stunden)} ${STD} ${tt("frei")}${chiffresLageAn() ? tt(ZIEL_FENSTER) : ""}` : `${a.anzahl} ${tt(a.anzahl === 1 ? "Fall" : "Fälle")}`}${grundOrdnung(a)}`}
+                    meta={`${a.stunden != null ? `${ungefaehr(a.stundenArt)}${zpStunden(a.stunden)} ${STD} ${tt("frei")}${chiffresLageAn() ? tt(ZIEL_FENSTER) : ""}` : `${a.anzahl} ${tt(a.anzahl === 1 ? "Fall" : "Fälle")}`}${a.nurSehen ? werEntscheidet(a, tt) : grundOrdnung(a)}`}
                     rechts={<ZpAktion art="leise" data-geste="regelkreis-aktion" data-regel={a.regel} onClick={geh(a, i + 1)} disabled={!geh(a, i + 1)} title={ohne(a, i + 1)}>{tt("Öffnen")}</ZpAktion>} />
                 ))}
               </ZpListe>
@@ -83,4 +83,4 @@ export default function ProfilZieleVollPremium({ drole, r, meta, geh, gesten = n
     </Zp>
   );
 }
-import { chiffresLageAn, ZIEL_FENSTER } from "../../../lib/hotfixChiffresLage1215.js"; import { chiffres1216An } from "../../../lib/hotfixChiffres1216.js"; import { eineQuelleAn } from "../quelle/zahlenQuelle1216.js"; import { anteil } from "./zahlen.js";   // REPRISE 15.12 hotfix:chiffres_lage_1215 (L10) — la base des heures libérées
+import { werEntscheidet } from "../../../lib/nurSehen.js"; import { chiffresLageAn, ZIEL_FENSTER } from "../../../lib/hotfixChiffresLage1215.js"; import { chiffres1216An } from "../../../lib/hotfixChiffres1216.js"; import { eineQuelleAn } from "../quelle/zahlenQuelle1216.js"; import { anteil } from "./zahlen.js";   // REPRISE 15.12 hotfix:chiffres_lage_1215 (L10) — la base des heures libérées

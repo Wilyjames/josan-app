@@ -472,7 +472,7 @@ function leserRechnungen(p, welt) {
   const zeilen = liste.map((x) => ({ text: `Rechnung fehlt: ${txt(x.baustelle) || "Baustelle"}${x.tag ? ` (letzter Tag ${tagDe(x.tag)})` : ""}`, ziel }));
   const kopf = `Rechnungen: ${zahlWort(liste.length, "aktive Baustelle", "aktive Baustellen")} ohne Rechnung`;
   if (p.ueberblick) return ueberblickAntwort(kopf, zeilen, ziel);
-  return antwort(liste.length ? `${kopf}:` : "Jede aktive Baustelle dieser Woche hat eine Rechnung oder den RE-Haken.", hat(p, ABSICHT.ZAEHLEN) ? [] : zeilen,
+  return antwort(liste.length ? `${kopf}:` : "Jede aktive Baustelle dieser Woche hat eine Rechnung oder das Häkchen „RE“ (Rechnung).", hat(p, ABSICHT.ZAEHLEN) ? [] : zeilen,
     { ziel, grenze: "Beträge nennt Josan nicht; sie stehen im Rechnungsausgang." });
 }
 

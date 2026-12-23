@@ -14,7 +14,7 @@
 //  Seulement des classes tb-* existantes (feuille du module inchangée). Aucun lien avec la paie : un code de paie
 //  n'est ni proposé ni envoyé (istLohnRegel, la garde du serveur juge de toute façon).
 // ============================================================
-import { useMemo, useState } from "react";
+import { useMemo, useState, useSyncExternalStore } from "react"; import { zustandAbonnieren, zustandVersion } from "../../zwillingZustand/zustand.js";
 import { tt } from "../../../i18n.js";
 import { fehlerKlartext } from "../../../lib/fehlerKlartext.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : aucune liste native
@@ -144,7 +144,8 @@ export function SignaleKachel({ onStamm, welt = null, drole = "", heute: heutePr
   const demo = !welt && sicher(() => demoAktiv(), false);
   const profil = demo ? DEMO_VORRAT_PROFIL : drole;
   const quelle = welt || (demo ? demoVorratWelt(heute) : null);
-  const file = useMemo(() => (quelle && profil ? sicher(() => entscheidungenFuer(profil, quelle), null) : null), [quelle, profil]);
+  const stand = useSyncExternalStore(zustandAbonnieren, zustandVersion, zustandVersion);   // la file du serveur change sans que le monde change
+  const file = useMemo(() => (quelle && profil ? sicher(() => entscheidungenFuer(profil, quelle), null) : null), [quelle, profil, stand]);   // eslint-disable-line react-hooks/exhaustive-deps
   const je = useMemo(() => (stamm ? faelleJeFunktion({ stamm, file, heute }) : null), [stamm, file, heute]);
   return (
     <section className="tb-funktion" aria-label={tt("Wochenvorrat je Funktion")} data-anker="tagesbericht.signale.kachel">

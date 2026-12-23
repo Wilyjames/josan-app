@@ -41,7 +41,7 @@ export function schichtBegonnen(schicht, jetzt) {
  * @param fuehrerschein undefined | { status: fehlt|abgelaufen|laeuft_ab|gueltig, tage? }
  * @param unterkunft    undefined | null | { name, bis: ISO }
  * @param material      undefined | [{ name, menge? }]                              (le matériel de cette Schicht)
- * @param dokumente     { unterschreiben: n|undefined, aushaenge: n|undefined, ablauf: undefined | [{ name, bis: ISO, schichtTage: [ISO] }] }
+ * @param dokumente     { unterschreiben: n|undefined, aushaenge: n|undefined, ablauf: undefined | [{ name, bis: ISO, schichtTage: [ISO], sperrt }] }
  * @param jetzt         Date : dès que cette Schicht a commencé, l'aller est fait ; on ne dit plus « sonst fällt … weg » (M6, 23.12). Absent : comme avant
  * @param heute         ISO du jour (Berlin) : une pièce déjà échue se dit « ist … abgelaufen »
  * @returns { tag, bereit, titel, glieder: [{ id, wort, wert, stand, hinweis? }] }
@@ -129,9 +129,9 @@ export function maKette({ schicht, fahrt, wagen, fahrzeug: eigenes, fuehrerschei
     const tage = (a.schichtTage || []).map((x) => (x instanceof Date ? isoDay(x) : x)).filter((t) => t && !(begonnen && String(t).slice(0, 10) === schicht.datum)).sort();   // MA-1 23.12 : le dossier donne des Date — « am weg » avait perdu son jour ; MA-2 : la Schicht en cours ne « fällt » plus
     const vorbei = heute && a.bis && String(a.bis).slice(0, 10) < heute;
     const weitere = tage.length > 1 ? ` (und ${plural(tage.length - 1, "weitere Schicht", "weitere Schichten")})` : "";
-    const folge = !tage.length ? "" : vorbei ? ` — deine Schicht am ${tagKurz(tage[0])} fällt weg${weitere}` : ` — sonst fällt deine Schicht am ${tagKurz(tage[0])} weg${weitere}`;
+    const folge = !tage.length ? "" : a.sperrt !== true ? " — deine Schicht bleibt geplant" : vorbei ? ` — deine Schicht am ${tagKurz(tage[0])} fällt weg${weitere}` : ` — sonst fällt deine Schicht am ${tagKurz(tage[0])} weg${weitere}`;
     teile.push(`${a.name} ${vorbei ? `ist am ${datumKurz(a.bis)} abgelaufen` : `läuft am ${datumKurz(a.bis)} ab`}${folge}`);
-    dStand = tage.length || vorbei ? "gefahr" : "warn";
+    dStand = a.sperrt === true && (tage.length || vorbei) ? "gefahr" : "warn";   // 23.12. : sans Sperre activée, un rappel
     const rest = teile[0].slice(a.name.length + 1);
     dAktion = { verb: `${a.name} erneuern`, sub: rest.charAt(0).toUpperCase() + rest.slice(1), ziel: "mitarbeiter-nachweise", knopf: "Nachweise öffnen" };
     if (ablauf.length > 1) teile.push(`+${ablauf.length - 1} weitere`);

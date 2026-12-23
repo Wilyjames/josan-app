@@ -114,7 +114,7 @@ for (const [regime, sd, kaputt, wort] of [
   ["(h) régime auch_fehlend · pièce jamais déposée", STRENG, (typ) => akte(typ), "fehlt"],
   ["(h) régime nur_abgelaufen · pièce périmée", MILD, (typ) => [...akte(typ), D("d-alt", typ, { ablaufAm: tag(-20) })], "abgelaufen"],
   ["(h) régime auch_fehlend · pièce périmée", STRENG, (typ) => [...akte(typ), D("d-alt", typ, { ablaufAm: tag(-20) })], "abgelaufen"],
-  ["(b) pièce valable mais jamais contrôlée", MILD, (typ) => [...akte(typ), D("d-neu", typ, { ablaufAm: tag(300), createdAt: NEU })], "noch nicht kontrolliert"],
+  ["(b) pièce valable mais jamais contrôlée", MILD, (typ) => [...akte(typ), D("d-neu", typ, { ablaufAm: tag(300), createdAt: NEU })], "liegt vor, noch nicht geprüft"],
 ]) {
   describe(`Hotfix Sperre 10.11 · chemin local · ${regime}`, () => {
     for (const typ of [BA, PSY]) {

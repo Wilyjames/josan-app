@@ -40,7 +40,7 @@ export default function MaterialModulKopf({ seg, setSeg, mat = {}, engpass = [],
     nichtGelesen ? tt("Inventar nicht gelesen") : `${artikel} ${tt("Artikel im Inventar")}`].filter(Boolean).join(" · ");
   const modell = enteteVueAn("material");   // n°1058-a : AN → ni scène ni ModulBereiche ; la bande porte les 5 Bereiche (cibles des gros boutons : ar/woche → Planung, miete → Mietmaterial, verfolgung → QR)
   useModulBandMelden("material", modell ? { bereiche: MAT_BEREICHE, aktiv: bereichVonSeg(MAT_BEREICHE, seg, "planung"), onWahl: setSeg, zahlReiter: { planung: [{ seg: "woche", n: knapp }, { seg: "ar", n: pruef }], lager: [{ seg: "bestand", n: unterMindest }], miete: [{ seg: "miete", n: mieteFaellig }] } } : null);
-  return (<><MaterialZwillingPanel mat={mat} weeks={weeks} zuSeg={setSeg} /><FallEinheiten weeks={weeks} mat={mat} zuSeg={setSeg} />
+  return (<><MaterialZwillingPanel mat={mat} weeks={weeks} zuSeg={setSeg} seg={seg} /><FallEinheiten weeks={weeks} mat={mat} zuSeg={setSeg} />
     {modell ? null : <><ModulKopf anker="material" ueber={`${tt("Material")}${wocheText ? ` · ${wocheText}` : ""}`} titel="Material" satz={satz}
       kennzahl={{ wert: total, label: "Positionen" }}
       aktionen={[

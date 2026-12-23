@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { schichtZahlen } from "../schichtZahlen1223.js";
+import { schichtZahlen, wochenStunden } from "../schichtZahlen1223.js";
 import { computeWeek, weekEinsaetze } from "../woche.js";
 
 const leer = () => ({ gemeldet: "", abgerechnet: "", funktion: "" });
@@ -24,4 +24,12 @@ describe("bestätigt und geplant, une seule porte", () => {
     expect(weekEinsaetze(week).length).toBeGreaterThan(alle.geplant);
   });
   it("sans semaine : 0, rien ne casse", () => expect(schichtZahlen(null)).toEqual({ geplant: 0, bestaetigt: 0, nettoGeplant: 0, nettoBestaetigt: 0 }));
+  it("Kosten im Wochenplan : dieselben geplanten Stunden ; wer fehlt, steht daneben, nichts geht verloren", () => {
+    const alle = weekEinsaetze(week).filter((e) => e.wirk.zaehlt || e.unbestaetigt), summe = alle.reduce((s, e) => s + e.net, 0), weg = (e) => e.name === "Anna Beispiel";
+    expect(wochenStunden(week, alle).geplant).toBe(schichtZahlen(week).nettoGeplant);
+    const w = wochenStunden(week, alle, weg);
+    expect(w.geplant).toBe(schichtZahlen(week, weg).nettoGeplant);
+    expect(w.ausfall).toBeGreaterThan(0);
+    expect(w.geplant + w.ausfall).toBe(summe);
+  });
 });

@@ -19021,13 +19021,13 @@
     {
      "geste": "leitstand.bilanzAnzeigen",
      "profil": "chefin",
-     "ecran": "src/modules/zwillingRegler/q1Konzept/BilanzSchluss.jsx:37",
-     "beleg": "src/modules/zwillingRegler/q1Konzept/BilanzSchluss.jsx:45"
+     "ecran": "src/modules/zwillingRegler/q1Konzept/BilanzSchluss.jsx:44",
+     "beleg": "src/modules/zwillingRegler/q1Konzept/BilanzSchluss.jsx:52"
     }
    ],
    "endSignal": {
     "was": "écriture du dernier pas : nichts (aucun signal de fin)",
-    "beleg": "src/modules/zwillingRegler/q1Konzept/BilanzSchluss.jsx:45",
+    "beleg": "src/modules/zwillingRegler/q1Konzept/BilanzSchluss.jsx:52",
     "abgeleitet": "écriture du dernier pas"
    },
    "weiter": [],
@@ -30053,6 +30053,12 @@
      "beleg": null
     },
     {
+     "geste": "projekte.vertragsdatenSpeichern",
+     "profil": "projektmanager",
+     "ecran": "ProjektAuftrag",
+     "beleg": null
+    },
+    {
      "geste": "projekte.baustelleZuordnen",
      "profil": "projektmanager",
      "ecran": null,
@@ -30080,12 +30086,6 @@
      "geste": "projekte.machbarkeitVarianteVerwerfen",
      "profil": "projektmanager",
      "ecran": null,
-     "beleg": null
-    },
-    {
-     "geste": "projekte.vertragsdatenSpeichern",
-     "profil": "projektmanager",
-     "ecran": "ProjektAuftrag",
      "beleg": null
     }
    ],

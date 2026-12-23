@@ -401,7 +401,7 @@ export function mitarbeiterFuerFahrzeugAm(zuordnungen, fahrzeugId, dateIso) {
 export function befristetZugeordnet(zuordnungen, fahrzeug, heuteIso) {
   if (!fahrzeug) return null;
   const z = mitarbeiterFuerFahrzeugAm(zuordnungen, fahrzeug.id, heuteIso);
-  return z && z.bis && z.mitarbeiterId && z.mitarbeiterId !== fahrzeug.mitarbeiterId
+  return z && z.bis && z.mitarbeiterId && z.beendetGrund !== "Mitarbeiter entfernt" && z.mitarbeiterId !== fahrzeug.mitarbeiterId
     ? { maId: z.mitarbeiterId, name: z.mitarbeiterName || "", bis: dtag(z.bis) } : null;
 }
 

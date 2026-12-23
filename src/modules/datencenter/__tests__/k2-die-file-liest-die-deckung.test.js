@@ -20,8 +20,9 @@
 // ============================================================
 import { describe, it, expect } from "vitest";
 import {
-  personenDeckungsLage, pflichtVorEinsatzAusLage, radarAusLage, einsaetzeImFenster, fensterVon,
+  personenDeckungsLage, pflichtVorEinsatzAusLage, radarAusLage, nachweisErinnerungenAusLage, mitNachweisErinnerungen, einsaetzeImFenster, fensterVon,
 } from "../deckungLage.js";
+import { _readFromFuerBank } from "../../../data/backendFlag.js";
 import { DECKUNG } from "../../../lib/dokument/deckung.js";
 import { entscheidungen, NICHT_GEMESSEN } from "../../../lib/entscheidungen.js";
 import { weltFuerKoordination } from "../../koordination/sichten.js";
@@ -126,13 +127,35 @@ describe("CHAÎNE · la vraie file de décision reçoit la couverture", () => {
     expect(String(e[0].text)).toContain(NICHT_GEMESSEN);
   });
 
-  it("AVEC la source, deux faits nommés, et la file ne dit plus « nicht gemessen »", () => {
+  it("23.12. (ohne Sperre kein Blockieren) : le papier échu (Sperre activée) est le cas rouge ; le papier absent est un rappel orange, « kein Sperrgrund »", () => {
+    const l = lage(), rot = pflichtVorEinsatzAusLage(l), mehr = nachweisErinnerungenAusLage(l);
+    expect(rot.map((x) => x.person)).toEqual(["G. Muster"]); expect(mehr.map((x) => [x.person, x.stand])).toEqual([["F. Beispiel", "fehlt"]]);
+    const e = entscheidungen(weltFuerKoordination({ jetzt: JETZT, pflichtVorEinsatz: rot, nachweisLaeuftAb: mehr }));
+    expect(e.filter((x) => x.regel === "pflicht_vor_einsatz").map((x) => x.schwere)).toEqual(["rot"]);
+    const [r] = e.filter((x) => x.regel === "nachweis_laeuft_ab"); expect(r).toMatchObject({ schwere: "orange", besitzer: "verwaltung" }); expect(r.text).toContain("Erinnerung"); expect(r.ursache).toContain("Kein Sperrgrund");
+  });
+  it("« sperrt auch wenn fehlt » : l'absent redevient rouge ; interrupteur général éteint : plus aucun rouge, tout reste en rappel", () => {
+    _readFromFuerBank({ "plansperre.je_funktion": "ein" });
+    try {
+      const streng = { ...VERWALTUNG, dokumentTypen: [{ ...TYPEN[0], kategorie: "schein", fehltSperrtFuerFunktionen: ["325 BÜP"] }] };
+      expect(pflichtVorEinsatzAusLage(lage({ verwaltung: streng })).map((x) => x.person).sort()).toEqual(["F. Beispiel", "G. Muster"]);
+      _readFromFuerBank({ "plansperre.je_funktion": "ein", "plansperre.haupt_1223": "aus" });
+      const l = lage({ verwaltung: streng }); expect(pflichtVorEinsatzAusLage(l)).toEqual([]); expect(radarAusLage(l) || []).toEqual([]);
+      expect(nachweisErinnerungenAusLage(l).map((x) => x.stand).sort()).toEqual(["abgelaufen", "fehlt"]);
+    } finally { _readFromFuerBank({}); }
+  });
+  it("la source des rappels : non lue, elle le reste ; lue, elle garde ses lignes", () => {
+    const q = { verwaltung: VERWALTUNG, mitarbeiter: MITARBEITER, weeks: WEEKS, stammdaten: { mitarbeiter: MITARBEITER }, jetzt: JETZT };
+    expect(mitNachweisErinnerungen(undefined, q)).toBe(undefined); expect(mitNachweisErinnerungen([{ id: "alt" }], q).map((x) => x.id)[0]).toBe("alt"); expect(mitNachweisErinnerungen([{ id: "alt" }], q)).toHaveLength(2);
+  });
+
+  it("AVEC la source, un fait nommé, et la file ne dit plus « nicht gemessen »", () => {
     const quelle = pflichtVorEinsatzAusLage(lage());
     const e = entscheidungen(weltFuerKoordination({ jetzt: JETZT, pflichtVorEinsatz: quelle }))
       .filter((x) => x.regel === "pflicht_vor_einsatz");
-    expect(e.length).toBe(2);
+    expect(e.length).toBe(1);   // 23.12. : le papier absent, sans Sperre, n'est plus un cas rouge
     expect(e.every((x) => !x.nichtGemessen)).toBe(true);
-    expect(e.map((x) => x.besitzer)).toEqual(["verwaltung", "verwaltung"]);
+    expect(e.map((x) => x.besitzer)).toEqual(["verwaltung"]);
   });
 
   it("une lage NON mesurée ne devient pas une source vide : elle n'est pas écrite", () => {

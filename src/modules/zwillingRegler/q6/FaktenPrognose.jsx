@@ -29,7 +29,7 @@ export function FaktenPrognoseKarte({ fp, option, onGehZu }) {
           {p ? (
             <>
               <b>{p.gleich ? tt("Dieselbe Ursache trifft wieder geplante Schichten.") : tt("Dieselbe Ursache trifft keine geplante Schicht.")}</b>
-              <span className="zls-fp-zahl" data-ton={p.gleich ? "gefahr" : "ok"}>{p.gleich ? `${ca(p.gleich)}${std(p.gleich.stunden)}` : chiffres1216An() ? `— · ${tt("nicht gemessen")}` : "0 Std."}</span>{/* FIX-CHIFFRES 16.12 G13 (hotfix:chiffres_1216) : jamais un « 0 Std. » écrit en dur ; AUS : comme hier */}
+              {p.gleich || !chiffres1216An() ? <span className="zls-fp-zahl" data-ton={p.gleich ? "gefahr" : "ok"}>{p.gleich ? `${ca(p.gleich)}${std(p.gleich.stunden)}` : "0 Std."}</span> : null}{/* FIX-CHIFFRES 16.12 G13 (hotfix:chiffres_1216) : jamais un « 0 Std. » écrit en dur ; AUS : comme hier */}
               <small>{`${p.zeitraum ? `${p.zeitraum}: ` : ""}${tt("Beauftragt")} ${std(p.basis)}`}{p.eng ? (chiffres1216An() ? ` · ${tt("noch offen bei")} „${tt(p.eng.label)}“: ${std(p.eng.verlust)} (${tt("kein Verlust, die Woche kommt erst")})` : ` · ${tt("Engpass")}: ${tt(p.eng.label)} (− ${std(p.eng.verlust)})`) : ` · ${tt("kein Engpass im Plan")}`}</small>
             </>
           ) : (

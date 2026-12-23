@@ -47,7 +47,7 @@ export default function FahrzeugBedarf({ fp: fpRoh = null, data = null, mitarbei
   const ruf = useRef(new Map());
   const wochen = useMemo(() => bedarfWochen(heute || new Date()), [heute]);
   const bedarf = useMemo(() => fahrzeugBedarf({ data, montage: wochen, mitarbeiter, fahrzeuge: fp.fahrzeuge || [],
-    zuordnungen: fp.zuordnungen || [], fuehrerscheine: fp.fuehrerscheine || {} }), [data, wochen, mitarbeiter, fp.fahrzeuge, fp.zuordnungen, fp.fuehrerscheine]);
+    zuordnungen: fp.zuordnungen || [], protokolle: fp.protokolle || [], fuehrerscheine: fp.fuehrerscheine || {} }), [data, wochen, mitarbeiter, fp.fahrzeuge, fp.zuordnungen, fp.protokolle, fp.fuehrerscheine]);
   const uebersicht = bedarfUebersicht(bedarf, wochen);
   const fsGesperrt = (b) => b.motive.includes("fuehrerschein");
   const [tab, setTab] = useState("bedarf");

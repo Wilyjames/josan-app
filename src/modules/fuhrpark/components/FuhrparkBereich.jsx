@@ -11,7 +11,7 @@
 //    · fzfahrten  — Fahrten je Fahrzeug (aus Einsatzplan + Anfragen)
 //    · fzkosten   — Kfz-Kosten (Steuer/Versicherung/Leasing/Reparatur)
 // ============================================================
-import { klartextBreit } from "../../../lib/klartextBreit.js"; import { bezug } from "../../gemeinsam/barrierefrei.js"; import { createContext, createElement, useContext, useEffect, useInsertionEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { adacStufe, fz4I, fz4Toast, fzI, fzS, fzT, lot3An, mitIkone, ohneEmoji } from "../fzIkon.jsx";   // M12 lot 3 · F4 (clé fuhrpark:glocke_lot3_1205 ; AUS : les emoji d'hier) ; lot 4 (clé fuhrpark:emoji_lot4_1205 ; AUS : hier)
+import { rueckholungOffen } from "../austrittRueckholung1223.js"; import { klartextBreit } from "../../../lib/klartextBreit.js"; import { bezug } from "../../gemeinsam/barrierefrei.js"; import { createContext, createElement, useContext, useEffect, useInsertionEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { adacStufe, fz4I, fz4Toast, fzI, fzS, fzT, lot3An, mitIkone, ohneEmoji } from "../fzIkon.jsx";   // M12 lot 3 · F4 (clé fuhrpark:glocke_lot3_1205 ; AUS : les emoji d'hier) ; lot 4 (clé fuhrpark:emoji_lot4_1205 ; AUS : hier)
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import LinienIcon from "../../gemeinsam/LinienIcon.jsx"; const ik = (name, size = 14) => <><LinienIcon name={name} size={size} className="zeile-ic" />{" "}</>;   /* audit M12 lot 2 · F4 : l'icône au trait devant l'étiquette, sans balise entre le bouton et son texte (gardes n°406, K4 : `{ik("plus")}{tt(…)}` comme V-C2-3) */
 
 /** Wortlaut 24.07 : « on clique sur bearbeiten en bas de liste, il faut
@@ -223,7 +223,7 @@ function FahrzeugKarte({ f, einstellungen, mitarbeiter, bearbeiten, loeschen, zu
       <div className="kf-item-z">
         <span><LinienIcon name="fuel" size={16} className="zeile-ic" /> {lKm(v.wert)}{v.quelle !== "fahrzeug" ? ` (${tt(v.quelle === "einstellung" ? "Einstellung" : "Standard")})` : ""}</span>
         {/* n°218 : un Mitarbeiter disparu se dit, il ne s'affiche pas en id nu. */}
-        <span><LinienIcon name="person" size={16} className="zeile-ic" /> {f.mitarbeiterId ? ((ma && ma.name) || f.mitarbeiterId + " · " + tt("nicht mehr vorhanden")) : befristetZugeordnet(zuordnungen, f, heuteIso()) ? tt("kein fester Fahrer") : tt("niemand zugeordnet")}<Befristet f={f} zuordnungen={zuordnungen} />
+        <span><LinienIcon name="person" size={16} className="zeile-ic" /> {f.mitarbeiterId ? ((ma && ma.name) || f.mitarbeiterId + " · " + tt("nicht mehr vorhanden")) : rueckholungOffen({ zuordnungen, protokolle: protokolle || [], fahrzeuge: [f] }, f.id) ? `${tt("noch nicht zurück")}: ${rueckholungOffen({ zuordnungen, protokolle: protokolle || [], fahrzeuge: [f] }, f.id).mitarbeiterName || ""}` : befristetZugeordnet(zuordnungen, f, heuteIso()) ? tt("kein fester Fahrer") : tt("niemand zugeordnet")}<Befristet f={f} zuordnungen={zuordnungen} />
           {periode && periode.von ? ` · ${tt("seit")} ${tagLbl(periode.von)}` : ""}</span>
         {f.halterName&&<span><LinienIcon name="schloss" size={16} className="zeile-ic" /> {tt("Halter")}: {f.halterName}</span>}
         {f.versicherungsnummer&&<span><LinienIcon name="schild" size={16} className="zeile-ic" /> {tt("Versicherung")}: {f.versicherungsnummer}</span>}
@@ -870,7 +870,7 @@ function ZuordnungKarte({ f, zuordnungen, mitarbeiter, fuehrerscheine, zuordnen,
     <div className="kf-item" data-anker="fuhrpark-zuordnen-periode" data-id={f.id}>
       <div className="kf-item-h">
         <b className="kf-item-t"><LinienIcon name={f.typ === "bus" ? "truck" : "auto"} size={18} className="zeile-ic" /> {f.kennzeichen}{f.name ? " · " + f.name : ""}</b>
-        <span className="kf-chip grau"><LinienIcon name="person" size={16} className="zeile-ic" /> {f.mitarbeiterId ? maName : befristetZugeordnet(zuordnungen, f, heuteIso()) ? tt("kein fester Fahrer") : tt("niemand zugeordnet")}<Befristet f={f} zuordnungen={zuordnungen} /></span>
+        <span className="kf-chip grau"><LinienIcon name="person" size={16} className="zeile-ic" /> {f.mitarbeiterId ? maName : rueckholungOffen({ zuordnungen, protokolle: (fp && fp.protokolle) || [], fahrzeuge: [f] }, f.id) ? `${tt("noch nicht zurück")}: ${rueckholungOffen({ zuordnungen, protokolle: (fp && fp.protokolle) || [], fahrzeuge: [f] }, f.id).mitarbeiterName || ""}` : befristetZugeordnet(zuordnungen, f, heuteIso()) ? tt("kein fester Fahrer") : tt("niemand zugeordnet")}<Befristet f={f} zuordnungen={zuordnungen} /></span>
         {/* n°332 : l'état du permis du conducteur EN PLACE — la carte le
             calculait déjà pour personne. Un permis périmé après coup ne
             défait aucune Zuordnung : au moins il se voit. */}
@@ -1268,7 +1268,7 @@ function ProtokollTab({ fp, mitarbeiter, toast, drole = "", schreibRechte = null
   const [protFz, setProtFz] = useState(null); const [akte, setAkte] = useState(null); const lf = useFuhrparkFilter(fp.fahrzeuge, fahrzeugFelder, fp, mitarbeiter);
   const [postfach, setPostfach] = useState(null);
   const maVon = (id) => (mitarbeiter || []).find((m) => m.id === id) || null;
-  const offeneAnfragen = (fp.fahrzeugAnfragen || []).filter((a) => a.status === "offen");
+  const offeneAnfragen = (fp.fahrzeugAnfragen || []).filter((a) => a.status === "offen"); const istZurueck = async (f, weg) => { /* A4 23.12 : la personne partie ne signe plus */ if (!await frage({ titel: tt("Fahrzeug und Schlüssel sind zurück?"), text: `${f.kennzeichen}${weg.mitarbeiterName ? ` · ${weg.mitarbeiterName}` : ""}`, details: tt("Danach gilt das Fahrzeug wieder als frei. Kilometerstand und Zustand bleiben ohne Protokoll unbekannt."), okLabel: tt("Ist zurück"), gefahr: false })) return; try { await fp.rueckholungZurueck({ fahrzeugId: f.id, rolle: drole, schreibRechte, akteur }); toast && toast(tt("Eingetragen: Das Fahrzeug ist zurück")); } catch (e) { toast && toast(tt(e.message), "err"); } };
   const beantworten = async (a, entscheidung = null) => {   // AUDIT 08.12 (G16, clé fuhrpark:audit_fix_1208) : « bewilligt » / « abgelehnt », réponse OBLIGATOIRE
     // La réponse part chez le Mitarbeiter : annuler la boîte n'envoie RIEN.
     // Un `window.prompt` annulé rendait `null`, que le `|| ""` transformait en
@@ -1329,18 +1329,18 @@ function ProtokollTab({ fp, mitarbeiter, toast, drole = "", schreibRechte = null
             // au bout du couloir : après le kilométrage, le réservoir, l'état,
             // les deux cases cochées et la signature au doigt. Le motif se dit
             // à l'entrée, comme il se dit déjà sur la Zuordnung (n°289).
-            const sperre = fahrzeugNutzungssperre(f);
+            const sperre = fahrzeugNutzungssperre(f), weg = rueckholungOffen(fp, f.id);   // A4 23.12 : `weg` — la personne est partie, la voiture pas encore revenue
             const warnung = fahrzeugWarnung(f);   // n°418 : l'atelier se dit, sans refuser
             return (
               <div key={f.id} className={"kf-item" + (sperre ? " rot" : "")}>
                 <div className="kf-item-h"><b className="kf-item-t"><LinienIcon name="auto" size={16} className="zeile-ic" /> {f.kennzeichen}{f.name ? ` · ${f.name}` : ""}</b>
                   {sperre && <Hinweis className="kf-chip rot" title={tt(sperre)}>{fz4I("⛔")}{tt("TÜV abgelaufen")}</Hinweis>}
                   <span className="grow" />
-                  {fahrer ? <span className="kf-chip blau"><LinienIcon name="person" size={16} className="zeile-ic" /> {fahrer.name}<Befristet f={f} zuordnungen={fp.zuordnungen} /></span> : <span className="kf-chip grau">{befristetZugeordnet(fp.zuordnungen, f, heuteIso()) ? tt("kein fester Fahrer") : tt("frei")}<Befristet f={f} zuordnungen={fp.zuordnungen} /></span>}</div>
+                  {fahrer ? <span className="kf-chip blau"><LinienIcon name="person" size={16} className="zeile-ic" /> {fahrer.name}<Befristet f={f} zuordnungen={fp.zuordnungen} /></span> : weg ? <span className="kf-chip rot" data-anker="fuhrpark-noch-nicht-zurueck"><LinienIcon name="person" size={16} className="zeile-ic" /> {tt("noch nicht zurück")}{weg.mitarbeiterName ? `: ${weg.mitarbeiterName}` : ""}</span> : <span className="kf-chip grau">{befristetZugeordnet(fp.zuordnungen, f, heuteIso()) ? tt("kein fester Fahrer") : tt("frei")}<Befristet f={f} zuordnungen={fp.zuordnungen} /></span>}</div>
                 {sperre && <div className="kf-abl">{fzI("⛔")}{tt(sperre)}</div>}
                 {!sperre && warnung && <div className="kf-abl kf-hinweis">{fz4I("⚠")}{tt(warnung)}</div>}
                 <div className="kf-lt-akt no-print" style={{ flexWrap: "wrap", gap: 6, marginTop: 6 }}>
-                  <button className="btn-prim fp-einst-btn" data-anker="fuhrpark-protokoll-unterschreiben" data-id={f.id} {...(auditFix1208An() && sperre ? { disabled: true, title: tt(sperre) } : {})} onClick={() => setProtFz(f)}>{fzI("📝")}{tt("Protokoll unterschreiben")}</button>
+                  <button className="btn-prim fp-einst-btn" data-anker="fuhrpark-protokoll-unterschreiben" data-id={f.id} {...(auditFix1208An() && sperre && !f.mitarbeiterId && !weg ? { disabled: true, title: tt(sperre) } : {})} onClick={() => setProtFz(f)}>{fzI("📝")}{tt("Protokoll unterschreiben")}</button>{weg ? <button className="btn-ghost sm" data-anker="fuhrpark-ist-zurueck" data-id={f.id} onClick={() => istZurueck(f, weg)}>{tt("Ist zurück, ohne Protokoll")}</button> : null}
                   <button className="btn-ghost sm" data-anker="fuhrpark-protokoll-papier-hochladen" data-id={f.id} onClick={() => setPostfach({ f, artStart: "uebergabeprotokoll" })}>{fzI("📥")}{tt("Papier-Protokoll hochladen")}</button>
                   {/* n°289 : la liste est écrite en dur (une étiquette, vérifié
                       à l'écran le 20.08) — mais le motif de la porte se montre. */}

@@ -18,6 +18,9 @@ export const MA_TELEFON_APP = Object.freeze([
   ['<WartetAufNetz schluessel="state:antraege" id={a.id}><span className={"st-chip "+a.status} data-anker="ma-antrag-status">{statusWort(a.status)}</span></WartetAufNetz>',
     '<span className={"st-chip "+a.status} data-anker="ma-antrag-status">{statusWort(a.status)}</span>'],
   ["psaq,anwesen,mutiereAnwesen,mappe:maMappe,", "psaq,anwesen,mappe:maMappe,"],   // MA-1 (23.12) : « Feierabend » sur Heute, la même porte que le Plan
+  // réception h98, point 7 (23.12) : une Schicht ouverte depuis un autre écran = UNE entrée d'historique
+  ['if(z.view==="plan"&&z.bi!=null&&view!=="plan"){const w=data.weeks[idx>=0?idx:wi];if(w&&w.blocks&&w.blocks[z.bi])ortObjektFolgt.current="plan";/* h98 Punkt 7 : un seul « Zurück » */}', ""],
+  ['folgtDa=folgtHier&&/\\/(person|kasten)-/.test(ortPfad)', 'folgtDa=folgtHier&&ortPfad.includes("/person-")'],
 ].map((p) => Object.freeze(p)));
 /** La première écriture de netz:wieder_lesen_1223 (2812d9b5db5), complétée par 23e630b22f5 : les gardes relisent aussi ce commit-là. Absente du fichier d'aujourd'hui. */
 const ZWISCHEN = [

@@ -71,6 +71,12 @@ export const UNTERKUNFT = {
     titel: "Wohnort", quelle: "Unterkünfte (Belegungen)", braucht: ["unterkunft", "stammdaten"],
     leser(x) {
       const tag = x.f.zeit.genannt === "tag" ? x.f.zeit.tag : x.heute, alle = haeuser(x);
+      if (!x.f.person && x.f.baustelle && x.weeks.length) {   // « Wo schlafen die Leute in Probeheim? » : wer dort an dem Tag eingeplant ist, und sein Haus
+        const wer = einmal(schichtenIn(x, { von: tag, bis: tag }).filter((e) => istOrt(x, e.baustelle)).map((e) => e.name));
+        if (!wer.length) return satz(`Am ${datum(tag)} ist auf ${x.f.baustelle} niemand eingeplant.`, [], { ziel: UK });
+        const wo = wer.map((n) => { const m = x.leute.find((p) => gleicherName(p.name, n)), d = (m && txt(m.id) && maUnterkunftAm(alle, txt(m.id), tag)) || maUnterkunftAm(alle, n, tag); return { n, h: d ? txt(d.unterkunft.name) : "" }; }), mit = wo.filter((w) => w.h);
+        return satz(`${mit.length} von ${zahlWort(wer.length, "Person", "Personen")} auf ${x.f.baustelle} ${mit.length === 1 ? "hat" : "haben"} am ${datum(tag)} ein Bett.`, [...einmal(mit.map((w) => w.h)).map((h) => ({ text: `${h}: ${mit.filter((w) => w.h === h).map((w) => w.n).join(", ")}`, ziel: UK })), ...wo.filter((w) => !w.h).map((w) => ({ text: `${w.n}: kein Haus eingetragen`, ziel: UK }))], { ziel: UK });
+      }
       if (!x.f.person) {
         const l = alle.map((u) => ({ u, wer: liste(u.belegungen).filter((b) => maUnterkunftAm([u], txt(b.maId) || txt(b.name), tag) && beruehrt(b.von, b.bis || "9999-12-31", { von: tag, bis: tag })) })).filter((h) => h.wer.length && (!x.f.haus || gleicherName(h.u.name, x.f.haus)));
         if (!l.length) return satz(`${tagWort(tag)}: Niemand ist in einem Haus eingetragen.`, [], { ziel: UK });

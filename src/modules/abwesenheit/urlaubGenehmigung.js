@@ -49,7 +49,8 @@ export function urlaubGenehmigungVorschau({ antrag, konto, standard = null, feie
   const tage = jeJahr[String(jahr)] || 0;
   const folgejahr = liste.length - tage;
   const nachher = vorher == null ? null : vorher - tage;
-  return { art: "anrechenbar", tage, folgejahr, jahr, vorher, nachher,
+  const andere = Object.keys(jeJahr).filter((j) => +j !== jahr).sort().join(" und ");   // A3 23.12 : die Zeile nennt das Jahr, dessen Konto die Tage trägt
+  return { art: "anrechenbar", tage, folgejahr, jahr, ...(folgejahr > 0 ? { andereJahre: andere } : {}), vorher, nachher,
     insMinus: nachher != null && nachher < 0, unbekannt: rest.unbekannt };
 }
 
@@ -61,7 +62,10 @@ export function vorschauZeile(v) {
   if (v.art === "ohneKonto") return "Kein Urlaubskonto — die Tage werden gezählt, ein Konto ohne Anspruch wird angelegt";   // BA06-B5 : ce que urlaubVerbuchen fait vraiment
   if (v.art === "schonGebucht") return "Bereits vom Konto abgezogen";
   if (v.art === "nichtGelesen") return "Rest nicht gelesen — die Bürotage konnten nicht geladen werden";   // N4 (13.12) : useUrlaubVorschau, lecture de state:buero tombée
-  const folge = v.folgejahr > 0 ? ` (+${v.folgejahr} außerhalb ${v.jahr || "des Kontojahres"})` : "";
+  // A3 23.12 : « Rest 28 → 28 (−0 Tage) (+5 außerhalb 2026) » verstand niemand. Welches Jahr zahlt, steht jetzt da.
+  const n = v.folgejahr > 0 ? `${v.folgejahr} ${v.folgejahr === 1 ? "Urlaubstag" : "Urlaubstage"}` : "", wo = v.andereJahre ? `vom Konto ${v.andereJahre}` : "von einem anderen Kontojahr";
+  if (n && !v.tage) return `${n} ${wo} · Konto ${v.jahr} bleibt gleich${v.vorher == null ? "" : ` (Rest ${v.vorher})`}`;
+  const folge = n ? ` · dazu ${n} ${wo}` : "";
   if (v.vorher == null) return `${v.tage} ${v.tage === 1 ? "Urlaubstag" : "Urlaubstage"}${folge} · Rest unbekannt (kein Anspruch hinterlegt)`;
   return `Rest ${v.vorher} → ${v.nachher} (−${v.tage} ${v.tage === 1 ? "Tag" : "Tage"})${folge}${v.insMinus ? " · ⚠ Konto geht ins Minus" : ""}`;
 }

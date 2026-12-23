@@ -1138,7 +1138,7 @@ export default function BaustellenPostfach(props) {
       text: `${kasten.title || "—"} · ${tt("Rechnung")} ${nrn}${summe > 0 ? " · " + eurG(summe) : ""}`
         + (manuellSumme > 0 ? `\n${tt("manuell erfasst")}: ${eurG(manuellSumme)} (${tt("unverändert")})` : ""),
       gefahr: true,
-      details: tt("Die Rechnung bleibt im Rechnungsausgang bestehen — nur ihre Zuordnung zu dieser Baustelle verschwindet, zusammen mit den RE-Haken aller Einsatztage. Dieser Schritt ist unwiderruflich: die Zuordnung muss von Hand neu gesetzt werden."),
+      details: tt("Die Rechnung bleibt im Rechnungsausgang bestehen — nur ihre Zuordnung zu dieser Baustelle verschwindet, zusammen mit dem Häkchen „RE“ (Rechnung) an allen Einsatztagen. Dieser Schritt ist unwiderruflich: die Zuordnung muss von Hand neu gesetzt werden."),
       okLabel: tt("Ja, Zuordnung entfernen"),
       eingabe: { label: tt("Grund"), pflicht: true },
     });

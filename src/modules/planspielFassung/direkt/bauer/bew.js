@@ -60,6 +60,8 @@ const DOMAENE = { personal: 'Team', fahrzeug: 'Fahrzeug', bett: 'Bett', material
 const GUT = new Set(['NUR_PERSONAL', 'FZ_ZUGETEILT', 'FAHRER_OK', 'BETT_NACHGEWIESEN', 'MAT_REICHT'])
 /** Ces domaines restent écrits à côté comme point ouvert ; ils ne retiennent pas l'équipe (décision de C4, 23.12.2026) : ils comptent pour le Leistungsnachweis et la facture. */
 const DANEBEN = new Set(['projekt'])
+// 23.12. (ordre du Chef : ohne Sperre kein Blockieren) : l'app dit « nicht gesperrt » ; un rappel à côté, jamais un arrêt
+const ERINNERUNG = new Set(['NACHWEIS_OFFEN', 'NACHWEIS_ABGELAUFEN_OFFEN', 'NACHWEIS_FEHLT_OFFEN'])
 const UHR = /^([01]?\d|2[0-3]):[0-5]\d$/, txt = (x) => String(x == null ? '' : x).trim()
 
 /**
@@ -123,7 +125,7 @@ export function abfahrtPruefen(M, { stand, r, ereignisse, id, montag, heute, aus
     if (!v) zu('Prüfung', 'nicht gelesen')
     else {
       zustand = v.zustand
-      for (const [d, x] of Object.entries(v.domaene)) if (x && x.zustand !== 'bereit') { const g = x.gruende.filter((q) => !GUT.has(q.code)); for (const q of g.length ? g : [{ text: x.zustand === 'nicht_moeglich' ? 'nicht möglich' : 'noch zu bestätigen' }]) in_(DANEBEN.has(d) ? daneben : gruende, DOMAENE[d] || d, String(q.text).replace(/\.$/, '')) }
+      for (const [d, x] of Object.entries(v.domaene)) if (x && x.zustand !== 'bereit') { const g = x.gruende.filter((q) => !GUT.has(q.code)); for (const q of g.length ? g : [{ text: x.zustand === 'nicht_moeglich' ? 'nicht möglich' : 'noch zu bestätigen' }]) in_(DANEBEN.has(d) || ERINNERUNG.has(q.code) ? daneben : gruende, DOMAENE[d] || d, String(q.text).replace(/\.$/, '')) }
       for (const [k, d] of [['fahrzeug', 'Fahrzeug'], ['betten', 'Bett'], ['material', 'Material']]) if (!W.welt[k]) zu(d, 'nicht gelesen')
       if (zustand !== 'bereit' && !gruende.length && !daneben.length) zu('Prüfung', 'noch zu bestätigen')
     }

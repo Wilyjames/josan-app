@@ -24,6 +24,9 @@ describe('les trois grandes questions', () => {
     expect(f.saetze[0].text).toContain(`reißt das ${std(p.r.summe)} auf, in ${p.r.schichten.length} Schicht`); const w0 = (await rechne({ art: 'woche' })).woche.reduce((m, s) => m + s.off, 0), rest = Math.max(0, p.r.opt[0].off - w0); expect(rest).toBeLessThanOrEqual(p.r.summe); expect(f.saetze[0].text).toContain(rest ? `Davon bleiben ${std(rest)} offen` : 'Davon bleibt nichts offen'); expect(f.saetze.find((s) => s.liste).liste).toHaveLength(p.r.schichten.length)
     expect(f.gesten[0].ziel).toEqual({ ausfall: { wie: 'person', name: p.n } }); expect(text(f)).toMatch(/Gerechnet, nicht ausgeführt/)
   }, 60000)
+  it('« für <Person> einspringen » : ses Schichten à lui, le même calcul que « wenn … ausfällt »', async () => {
+    const p = await mitSchicht(), a = await frag(`Wer kann für ${p.n} einspringen?`), b = await frag(`Was passiert, wenn ${p.n} ausfällt?`); expect(text(a)).toBe(text(b)); expect(a.gesten).toEqual(b.gesten)
+  }, 60000)
   it('wenn : plusieurs portent ce nom → on demande ; personne → hier', async () => {
     const b = stadt(); b.D1.ma[0].n = 'Kim Doppel'; b.D1.ma[1].n = 'Kim Zweifel'; const f = await frag('Was passiert, wenn Kim ausfällt?', { b }); expect(f.art).toBe('praezisierung'); expect(f.vorschlaege.map((v) => v.frage)).toEqual(['Was passiert, wenn Kim Doppel ausfällt?', 'Was passiert, wenn Kim Zweifel ausfällt?'])
     expect(await frag('Was passiert, wenn Niemandsname ausfällt?')).toBe(null)
