@@ -1,0 +1,33 @@
+// ============================================================
+//  JOSAN UND ZWILLING, EIN KOPF · « WAS LIEGT BEI MIR? » (S7-EINS, 23.12.2026) — LA liste du socle (zwillingNeu/kern/liste.js#wasLiegtBei),
+//  la même que « Mein Zwilling », la Lage et la bande : mêmes lignes, même ordre, mêmes nombres. Rien n'est compté ici.
+//  D'abord ce que l'app tient déjà (aucune lecture), puis les cas calculés dès qu'ils sont là (kern/faelle.js, comme useListe).
+// ============================================================
+import { listeAusApp } from '../../zwillingNeu/kern/teile.js'
+import { einheitVon } from '../../zwillingNeu/kern/liste.js'
+import { berechnetNeu } from '../../zwillingNeu/kern/faelle.js'
+
+export const WARTEN_MS = 45000, ZEIGEN = 6
+const L = (x) => (Array.isArray(x) ? x : []), Z = (n, e, v) => `${n.toLocaleString('de-DE')} ${n === 1 ? e : v}`, punkt = (t) => String(t).trim().replace(/[.\s]+$/, '') + '.'
+const zeile = (e) => [[e.wo, e.wann].filter(Boolean).join(' · '), e.bis ? `Bis: ${e.bis}` : '', e.warumDu, e.folge].filter(Boolean).map((t, i) => (i < 2 ? t : punkt(t))).join('\n')
+
+/** La liste du socle → la forme de l'assistant. `zahlen.offen` null : pas lu, et dit. */
+export function liegtForm(l) {
+  const n = l.eintraege.length, dringend = l.eintraege.filter((e) => e.dringend).length, vorn = L(l.vorn).length ? l.vorn : l.eintraege.slice(0, ZEIGEN), lohn = (l.zahlen || {}).lohn, rest = n - vorn.length
+  const kopf = n ? `Bei dir ${n === 1 ? 'liegt' : 'liegen'} ${Z(n, 'Sache', 'Sachen')}${dringend ? `, davon ${dringend} dringend` : ''}.` : (l.zahlen || {}).offen == null ? 'Was bei dir liegt, ist gerade nicht gelesen.' : 'Bei dir liegt gerade nichts.', wege = new Set()
+  return { sprache: 'de', art: 'antwort', saetze: [
+    { text: kopf, kopf: true }, ...vorn.map((e) => ({ text: '', block: 'zwilling_liegt', karte: { name: e.was, pastille: e.dringend ? 'dringend' : '', zeile: zeile(e) } })),
+    ...[l.hinweis, (l.zahlen || {}).offen ? `In der Lage: ${l.zahlen.offen} ${einheitVon(l.zahlen.offen)}.` : '', rest > 0 ? `${Z(rest, 'weitere Sache steht', 'weitere Sachen stehen')} in deiner Liste.` : '', lohn ? `Dazu ${Z(lohn, 'Punkt', 'Punkte')} aus dem Lohn. Dazu sagt Josan hier nichts.` : '', L(l.vertagt).length ? `Auf später gelegt: ${l.vertagt.length}.` : '',
+      l.nichtGelesen.length ? `Nicht gelesen: ${l.nichtGelesen.join(', ')}.` : '', l.stand && l.stand.text ? punkt(l.stand.text) : ''].filter(Boolean).map((text) => ({ text, grenze: true })),
+  ], gesten: vorn.filter((e) => e.ziel && e.ziel.view && !wege.has(e.ziel.pfad + e.geste) && wege.add(e.ziel.pfad + e.geste)).slice(0, 3).map((e) => ({ id: 'zwilling_liste', art: 'navigation', ziel: { view: e.ziel.view, ...(e.ziel.anker ? { anker: e.ziel.anker } : {}), ...(e.ziel.reiter ? { reiter: e.ziel.reiter } : {}) }, text: e.geste || 'Öffnen' })) }
+}
+
+const PORTEN = async (profil) => (await import('../../zwillingNeu/kern/anschluss.js')).berechnetPorten(profil)
+export async function liegtAntwort(profil, { zeig = () => {}, porten = PORTEN, liste = listeAusApp, wartenMs = WARTEN_MS } = {}) {
+  const aus = (b) => liegtForm(liste(profil, { dazu: b ? { ...(b.FAELLE ? { FAELLE: b.FAELLE } : {}), ...(b.DRAN ? { DRAN: b.DRAN } : {}), BERECHNET: { gelesen: b.gelesen, frisch: b.frisch, rechnet: b.rechnet } } : { BERECHNET: { gelesen: null, frisch: false, rechnet: true } } }))
+  zeig(aus(null)); let B = null, uhr = null
+  try {
+    B = berechnetNeu(await porten(profil))
+    return aus(await new Promise((gib) => { const sieh = () => { const s = B.stand(); if (s.frisch || !s.rechnet) return gib(s); if (s.gelesen != null) zeig(aus(s)) }; uhr = setTimeout(() => gib({ ...B.stand(), rechnet: false }), wartenMs); B.abonnieren(sieh); sieh() }))
+  } catch { return aus({ FAELLE: null, DRAN: null, gelesen: null, frisch: false, rechnet: false }) } finally { clearTimeout(uhr); if (B) B.halt() }
+}

@@ -6,23 +6,29 @@
 import { zwillingEinsAn } from './schalter.js'
 import { frageLesen } from './frage.js'
 import { stadtZeigen, stadtOeffnen } from './oeffnen.js'
+import { BUERO_PROFILE } from '../../../lib/assistent/wissen/szenario.js'
 import { fallNehmen, fallZeigen } from './post.js'
 
 // réponse, lecture et moteur : chargés à la première question pour le jumeau, jamais avant (clé éteinte : jamais)
 let TEILE = null
 const teile = () => (TEILE = TEILE || Promise.all([import('./antwort.js'), import('./lesung.js'), import('./rechenwerk.js')]).then(([A, L, W]) => ({ ...A, lesung: L.lesungNeu(), werk: W.rechenwerkNeu() })).catch((e) => { TEILE = null; throw e }))
 const darf = (kontext) => zwillingEinsAn() && !!kontext && !!kontext.drole && stadtZeigen(kontext.drole)
+const buero = (kontext) => zwillingEinsAn() && !!kontext && BUERO_PROFILE.includes(kontext.drole)
 const heuteBerlin = (ms) => new Date(ms).toLocaleDateString('sv-SE', { timeZone: 'Europe/Berlin' })
 export const WARTET = Object.freeze({ sprache: 'de', art: 'antwort', saetze: [{ text: 'Ich schaue in den Zwilling …', kopf: true }], gesten: [] })
 
 /** null : la question d'hier, la réponse d'hier. Sinon { q, fall } ; q null : seulement le cas apporté par la page, dit après la réponse d'hier. */
-export function zwillingFragt(text, kontext) { if (!darf(kontext)) return null; const q = frageLesen(text), fall = fallZeigen(); return q || fall ? { q, fall } : null }
+export function zwillingFragt(text, kontext) {
+  if (!darf(kontext)) { const q = buero(kontext) ? frageLesen(text) : null; return q && q.art === 'liegt' ? { q, fall: null } : null }   // LA liste est à chaque profil du bureau ; le reste, à qui ouvre la ville
+  const q = frageLesen(text), fall = fallZeigen(); return q || fall ? { q, fall } : null
+}
 
 /**
  * @param v ce que zwillingFragt a rendu ; `alt` : () => la réponse d'hier (si la ville ne sait pas répondre)
  * @param zeig (f) => void : la réponse sur la dernière lecture, avec son heure, pendant que la neuve arrive
  */
 export async function zwillingAntwort(v, kontext, { alt, zeig = () => {}, lesung = null, werk = null, jetzt = Date.now } = {}) {
+  if (v.q && v.q.art === 'liegt') { try { return await (await import('./liegt.js')).liegtAntwort(kontext.drole, { zeig }) } catch { return alt() } }
   let nr = 0, M = null
   const bau = async (b) => {
     const { antwortAus, mitFall, mitStand } = M, rechne = (f) => (werk || M.werk).frage(b, f), heute = (b.kern && b.kern.heute) || heuteBerlin(jetzt()), stadt = v.q ? await antwortAus(v.q, b, rechne, { heute, fallOffen: v.fall || fallNehmen(jetzt()) }) : null
