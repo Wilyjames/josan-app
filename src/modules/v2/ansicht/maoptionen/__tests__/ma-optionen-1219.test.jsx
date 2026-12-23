@@ -168,17 +168,20 @@ describe("concept 10.5 · ④ gardes", () => {
     // et du Lesejournal (ohneReiterEmoji), ceux des Wege (vorParcours), et la PREMIÈRE écriture de l'appel « Übernehmen » (93bdd43fbc9,
     // complétée par 432967d09ab : `wocheFertig` en plus). Un seul mot hors de ces listes → l'écart reste, ou l'aide lève : NON PROUVÉ.
     const HAND_ERST = HAND_APP.auf.replace("wocheFertig:props.wocheFertig,", "");
-    // 23.12 (feuilles du bureau) : des retouches faites puis rendues à l'identique (049bdae7342 ; ae1f0fa9d84 puis e8082671003). Mot pour mot,
-    // une seule fois, sinon l'écart reste.
-    const HIN_UND_ZURUECK = [['lnRecMitInhalt, lnSchichtBeendet }', 'lnRecMitInhalt }'],   // MA : la première écriture de l'import, mise à part par e80f86c92b1
-      ['onOpen={(n)=>oeffneZiel(sicheresZiel(n,{art:"dispo",drole,menu:allow}))}', 'onOpen={(n)=>oeffneZiel(sicheresZiel(n,{art:"dispo",drole}))}'],   // A5 lot 3, avant que le lot 6 (71a14393ef4) complète la même ligne
-      ['<div key={vi} className="fns" style={{opacity:.85}}>→ {tt(v.text)}</div>))}', '<div key={vi} className="fns">→ {tt(v.text)}</div>))}'],
-      [':<span style={{color:"var(--tx-muted)"}}> {tt("· noch keine Rechnung zu den A-Nummern dieser Woche")}</span>}', ':<span style={{color:"#8894A2"}}> {tt("· noch keine Rechnung zu den A-Nummern dieser Woche")}</span>}'],
-      // P6 (0b99c101d6e, rendu par ed85b34fd10) : la phrase de la Testadresse et la couleur du message d'erreur
-      [': result?.delivery==="nicht_gesendet_testadresse"?tt("Konto angelegt, keine E-Mail gesendet (Test-Adresse)"):tt("Einladung gesendet"));   /* P6 23.12 */', ': tt("Einladung gesendet"));'],
-      ['setNrEmail("");await loadKonten();}catch(e){toast&&toast(e.message,e&&["mail_versand","ms_versand","mail_unklar"].includes(e.grund)?"err":"warn");}setBusyK("");};', 'setNrEmail("");await loadKonten();}catch(e){toast&&toast(e.message,"warn");}setBusyK("");};']];
-    const ohneBlass = (t) => HIN_UND_ZURUECK.reduce((x, [da, weg]) => (x.split(da).length === 2 ? x.replace(da, () => weg) : x), t);
-    const ohneBekannt = (rev) => { const A = "src/legacy/App.jsx", t = automatikHeute(ohneP7Vorhandene(A, ohneBlass(git("show", `${rev}:${A}`)))).replace(HAND_ERST, () => HAND_APP.auf);   // P7-LOHN 23.12 : sa liste fermée, à part
+    // 23.12 (réunion « app entière ») : LISTE FERMÉE des écritures PROVISOIRES d'App.jsx, faites par un commit et défaites par le suivant du même
+    // lot, mot pour mot [provisoire, avant]. Une révision en porte une fois ou aucune ; la tête n'en porte aucune (vérifié). Un mot de plus reste un écart.
+    const ZWISCHEN = [
+      ['<div key={vi} className="fns">→ {tt(v.text)}</div>', '<div key={vi} className="fns" style={{opacity:.85}}>→ {tt(v.text)}</div>'],   // Anträge f45b04402ab → 049bdae7342
+      ['color:"var(--tx-muted)"}}> {tt("· noch keine Rechnung zu den', 'color:"#8894A2"}}> {tt("· noch keine Rechnung zu den'],   // CSS-BUERO ae1f0fa9d84 → e8082671003
+      ['result?.delivery==="nicht_gesendet_testadresse"?tt("Konto angelegt, keine E-Mail gesendet (Test-Adresse)"):tt("Einladung gesendet"));   /* P6 23.12 */', 'tt("Einladung gesendet"));'],   // P6 0b99c101d6e → ed85b34fd10
+      ['e&&["mail_versand","ms_versand","mail_unklar"].includes(e.grund)?"err":"warn"', '"warn"'],   // P6, les mêmes
+      ['lnRecMitInhalt, lnSchichtBeendet } from', 'lnRecMitInhalt } from'],   // S5-LAGE 7827dea1bdf → e80f86c92b1 (l'import à part, dans LN_APP)
+      ['onOpen={(n)=>oeffneZiel(sicheresZiel(n,{art:"dispo",drole,menu:allow}))}', 'onOpen={(n)=>oeffneZiel(sicheresZiel(n,{art:"dispo",drole}))}'],   // A5 lot 3 2c55740f8b4 → lot 6 71a14393ef4 (l'appel complet est dans A5_APP)
+      ['if(!automatik||nurLesen||!week||!week.tag||best.laedt)return;', 'if(nurLesen||!week||!week.tag||best.laedt)return;if(!automatik)return;'],   // C4-ABNAHME-3 83d8378b484 → 3d8cdf88660 : la même garde, déplacée ; l'écriture finale est dans vorAutomatik
+    ];
+    for (const [neu] of ZWISCHEN) expect(git("show", "HEAD:src/legacy/App.jsx").includes(neu), `écriture provisoire encore dans la tête : ${neu.slice(0, 60)}`).toBe(false);
+    const ohneZwischen = (q) => ZWISCHEN.reduce((s, [neu, alt]) => { const x = s.split(neu); if (x.length > 2) throw new Error(`écriture provisoire trouvée ${x.length - 1} fois : ${neu.slice(0, 60)}`); return x.join(alt); }, q);
+    const ohneBekannt = (rev) => { const A = "src/legacy/App.jsx", t = automatikHeute(ohneP7Vorhandene(A, ohneZwischen(git("show", `${rev}:${A}`)))).replace(HAND_ERST, () => HAND_APP.auf);   // P7-LOHN 23.12 : sa liste fermée, à part
      
       return ohneReiterEmoji(t.includes(PARCOURS_KOMPLEMENTE[A][0][0]) ? vorParcours(A, t, { p7: false }) : t, A); };
     // 22.12 (K8, planspiel:ville_terrain_1222, AUS : DeinStandKette ne lit pas `offen`) : LE complément de MaHeute.jsx, mot pour mot ; un autre mot → l'écart reste.

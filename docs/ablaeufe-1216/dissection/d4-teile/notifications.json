@@ -372,16 +372,16 @@
    ]
   },
   "src/modules/notifications/maMeldung.js": {
-   "lignes": 208,
+   "lignes": 209,
    "tranches": [
     [
      1,
-     110,
-     "Cloches des Meldungen MA (notfall kritisch avec anSakra, problem wichtig, absage wichtig, l.42-46) ; maMeldungEmpfaenger = profils qui ont schreiben.plan (schreibRollen('plan'), l.50-52) ; maMeldungNotifs fabrique une cloche par adresse dispo:<rolle> (+ ma:<sakraId> pour le Notfall) avec id ma-meldung:<msgId>:<an> ; mitFrist borne une promesse."
+     111,
+     "Cloches des Meldungen MA (notfall kritisch avec anSakra, problem wichtig, absage wichtig, l.42-46) ; maMeldungEmpfaenger = profils qui ont schreiben.plan (schreibRollen('plan'), l.50-52) ; maMeldungNotifs fabrique une cloche par adresse dispo:<rolle> (+ ma:<sakraId> pour le Notfall) avec id ma-meldung:<msgId>:<an> ; mitFrist borne une promesse. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     111,
-     208,
+     112,
+     209,
      "sakraHinweisNotifs (« Sakra nicht eindeutig / ohne App-Konto — bitte direkt anrufen ») ; sakraNachsenden cherche le Sakra avec délai 8 s puis repo.sendeAlle(liste) l.171 ou Hinweis l.161 ; maMeldungSenden envoie d'abord les cloches à l'Einsatzleitung repo.sendeAlle l.206 sans attendre la recherche. Écritures via notificationsRepository.sendeAlle (RPC glocke_senden), appelées depuis le geste MA (absentes du grep : repo.sendeAlle)."
     ]
    ]
@@ -742,7 +742,7 @@
     [
      2441,
      2740,
-     "Miroir push : istPushAdresse (konto: non routé par l'Edge notify, commentaire l.2441-2451), pushKetteEingerichtet, pushSpiegeln (FRISCH.delete l.2502), pushRueckzug functions.invoke notify zurueckziehen (l.2517), spiegleNotifTabelle invoke notify (l.2540). zuweisungIstNeuAufDerZelle s'appuie sur maByName de lib/lohn.js (paie, non lu). Solde n°199 (bestaetigung:gehalten_glocke_erledigt_1121) : soldeSchreiben localStorage (l.2632/2633), soldeMerken l.2641, schichtSoldeNachholen l.2644-2648. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Miroir push : istPushAdresse (konto: non routé par l'Edge notify, commentaire l.2441-2451), pushKetteEingerichtet, pushSpiegeln (FRISCH.delete l.2502), pushRueckzug functions.invoke notify zurueckziehen (l.2517), spiegleNotifTabelle invoke notify (l.2540). zuweisungIstNeuAufDerZelle s'appuie sur maByName de lib/lohn.js (paie, non lu). Solde n°199 (bestaetigung:gehalten_glocke_erledigt_1121) : soldeSchreiben localStorage (l.2632/2633), soldeMerken l.2641, schichtSoldeNachholen l.2644-2648. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici."
     ],
     [
      2741,
@@ -1567,12 +1567,12 @@
    "id": "notifications.maMeldungSenden",
    "titre_de": "Meldung an die Dispo senden (Absage, Notfall, Problem)",
    "appels": [
-    "src/modules/maDesign2/plan/planGesten.js:54",
-    "src/modules/maDesign2/plan/planGesten.js:78",
+    "src/modules/maDesign2/plan/planGesten.js:68",
+    "src/modules/maDesign2/plan/planGesten.js:92",
     "src/modules/ma/MaPlan.jsx:313",
-    "src/modules/notifications/maMeldung.js:206",
-    "src/modules/notifications/maMeldung.js:171",
-    "src/modules/notifications/maMeldung.js:161"
+    "src/modules/notifications/maMeldung.js:207",
+    "src/modules/notifications/maMeldung.js:172",
+    "src/modules/notifications/maMeldung.js:162"
    ],
    "ecrit": [
     {
@@ -1580,7 +1580,7 @@
      "cible": "glocke_senden vers la Dispo (sende / sendeAlle)"
     }
    ],
-   "ecran": "Plan MA src/modules/maDesign2/plan/planGesten.js:54 ; MaPlan src/modules/ma/MaPlan.jsx:313",
+   "ecran": "Plan MA src/modules/maDesign2/plan/planGesten.js:68 ; MaPlan src/modules/ma/MaPlan.jsx:313",
    "declencheur": "clic",
    "profil": "mitarbeiter",
    "droit": "supabase/migrations/20261208026100_glocke_umleitung_konto_inaktiv.sql:94 (ma:* seulement vers la disposition)",
@@ -1588,7 +1588,7 @@
     {
      "art": "glocke",
      "typ": "absage/notfall/problem",
-     "ou": "src/modules/notifications/maMeldung.js:206"
+     "ou": "src/modules/notifications/maMeldung.js:207"
     }
    ]
   },
@@ -2311,17 +2311,17 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "Absage / Notfall / Problem dans le plan MA",
-    "ou": "src/modules/maDesign2/plan/planGesten.js:54"
+    "ou": "src/modules/maDesign2/plan/planGesten.js:68"
    },
    "erkennung": {
-    "heute": "src/modules/notifications/maMeldung.js:190",
+    "heute": "src/modules/notifications/maMeldung.js:191",
     "brancher": "le jumeau peut aussi détecter un check-in manquant et proposer la Meldung pré-remplie"
    },
    "signal_aus": [
     {
      "art": "glocke",
      "typ": "absage/notfall/problem",
-     "ou": "src/modules/notifications/maMeldung.js:206",
+     "ou": "src/modules/notifications/maMeldung.js:207",
      "soll": false
     }
    ],
@@ -2361,11 +2361,11 @@
     {
      "geste": "notifications.maMeldungSenden",
      "profil": "mitarbeiter",
-     "ecran": "src/modules/maDesign2/plan/planGesten.js:54",
+     "ecran": "src/modules/maDesign2/plan/planGesten.js:68",
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "src/modules/notifications/maMeldung.js:190",
+      "daten": "src/modules/notifications/maMeldung.js:191",
       "schwelle": "proposer seulement (jamais d'Absage ou de Notfall au nom du MA)",
       "sichtbar": "Meldung pré-remplie à confirmer",
       "zurueck": "src/modules/notifications/absageZurueck1124.js:53 (retrait)"
@@ -2943,15 +2943,15 @@
  "bugs": [],
  "manques": [
   {
-   "ort": "src/modules/notifications/maMeldung.js:206",
+   "ort": "src/modules/notifications/maMeldung.js:207",
    "raison": "repo.sendeAlle(liste) — écriture des cloches Notfall/Problem/Absage (RPC glocke_senden) non vue par le grep (appel via paramètre repo)."
   },
   {
-   "ort": "src/modules/notifications/maMeldung.js:171",
+   "ort": "src/modules/notifications/maMeldung.js:172",
    "raison": "repo.sendeAlle(liste) — cloche du Sakra (Notfall) non vue par le grep."
   },
   {
-   "ort": "src/modules/notifications/maMeldung.js:161",
+   "ort": "src/modules/notifications/maMeldung.js:162",
    "raison": "repo.sendeAlle(l) — Hinweis « Sakra nicht eindeutig / ohne Konto » non vu par le grep."
   },
   {

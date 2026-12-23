@@ -69,10 +69,10 @@ describe("④ css:v2_ueberschriften_1222", () => {
 });
 
 describe("③ montage", () => {
-  it("hfTexte1214.js (appelé par la bande à chaque rendu) : 2 lignes complétées contre h90 ; ZentraleBand.jsx intouché", () => {
+  it("hfTexte1214.js (appelé par la bande à chaque rendu) : 2 lignes complétées contre h90, puis la zone jugée une fois par élément ; ZentraleBand.jsx intouché", () => {
     try { execFileSync("git", ["cat-file", "-e", "5f2a75edf24^{commit}"], { cwd: WURZEL }); } catch { return; }
     const git = (a) => execFileSync("git", a, { cwd: WURZEL, encoding: "utf8" }).trim();
-    expect(git(["diff", "--numstat", "5f2a75edf24", "--", "src/modules/gemeinsam/hfTexte1214.js"]).split(/\s+/).slice(0, 2)).toEqual(["2", "2"]);
+    expect(git(["diff", "--numstat", "5f2a75edf24", "--", "src/modules/gemeinsam/hfTexte1214.js"]).split(/\s+/).slice(0, 2)).toEqual(["18", "6"]);   // + C2-VITESSE 23.12 : la zone de paie jugée une fois par élément (gesperrt), même réponse : hf-zone-einmal.test.js
     expect(git(["diff", "--name-only", "5f2a75edf24", "--", "src/modules/gemeinsam/ZentraleBand.jsx"])).toBe("");
   });
 });

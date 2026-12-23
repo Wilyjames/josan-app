@@ -708,7 +708,7 @@ nb-z{white-space:nowrap}
 #rahmen.voll #seite{display:none}
 #rahmen.voll.tafel #seite{display:block;position:absolute;z-index:10;top:calc(var(--kopf) + 4px);right:12px;bottom:22px;width:clamp(330px,23vw,420px);border:1px solid #294052;border-radius:14px;box-shadow:0 18px 50px #000a;animation:tafelAuf .28s cubic-bezier(.2,.7,.2,1) both}
 @keyframes tafelAuf{from{opacity:0;transform:translateX(18px)}}
-#rahmen.voll.menue #leiste{display:flex;z-index:20}
+#rahmen.voll.menue #leiste{display:flex;z-index:40}   /* über dem Schleier (39): Mit 20 lag das Menü im Vollbild darunter, und kein Eintrag war zu treffen */
 /* Breiter Bildschirm: die Zahlen rücken in die Ecke, „Nicht verbunden“ steht daneben, die Farben unten links. So bleibt das Haus der Geschäftsführung frei. */
 @media(min-width:1400px){
 #rahmen.voll #zst{top:calc(var(--kopf) + 4px)}#rahmen.voll #werte{top:calc(var(--kopf) + 22px)}
@@ -1547,23 +1547,25 @@ button.stauk:hover b,button.stauk:hover span,button.stauu:hover span,.staur:hove
 #leisteSag[hidden]{display:none}#leisteSag b{font-size:14px;line-height:21px;font-weight:600}#leisteSag small{font-size:12.500px;line-height:18px;color:var(--txt2,#a9bccb)}
 #leisteSag.an{border-color:color-mix(in srgb,var(--mint,#61ebc5) 55%,transparent)}#leisteSag.an b{color:var(--mint,#61ebc5)}
 #leisteStand{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-/* offen: alle Namen in voller Länge */
-#rahmen.menue #leiste{display:flex;position:fixed;inset:0 auto 0 0;width:272px;gap:0;padding:8px 0;z-index:40;box-shadow:var(--hebe2,0 24px 64px #0009);animation:lauf .18s cubic-bezier(.2,.8,.2,1)}
+/* offen: alle Namen in voller Länge, dieselben Zeilen wie in den anderen Menüs (stil-zz2-menues.css) */
+#rahmen.menue #leiste{display:flex;position:fixed;inset:0 auto 0 0;width:272px;gap:0;padding:8px var(--a3,12px);overflow:hidden;z-index:40;border-color:var(--haar,#ffffff14);background:var(--p1,#0b1724);box-shadow:var(--hebe2,0 24px 64px #0009);animation:lauf .18s cubic-bezier(.2,.8,.2,1)}
 @keyframes lauf{from{transform:translateX(-12px);opacity:.4}}
-#rahmen.menue #leiste>img{width:64px;margin:6px 20px 10px}
+#rahmen.menue #leiste>img{width:64px;margin:6px 10px 10px}
 #rahmen.menue #leiste li{flex:0 0 44px;max-height:none}
-#rahmen.menue #leiste .lm,#rahmen.menue #leiste .lauf{width:auto;justify-content:flex-start;padding:0 20px;gap:14px}
-#rahmen.menue #leiste .lt{display:block;min-width:0;font-size:14px;line-height:21px;font-weight:500;color:var(--txt,#eef4f9)}
-#rahmen.menue #leiste li.hier .lt{color:var(--gold)}#rahmen.menue #leiste li.oeffnet .lt{color:var(--mint,#61ebc5)}#rahmen.menue #leiste li.oeffnet .lt em{display:inline}
-#rahmen.menue #leiste .lauf{border-top:1px solid var(--haar,#ffffff14);height:48px}
-#rahmen.menue #leiste .lz{position:relative;right:auto;top:auto;flex:none;width:52px;height:44px;border-radius:0;background:none;color:var(--gold);font-size:14px;line-height:44px;pointer-events:auto}
-#rahmen.menue #leiste li.oeffnet .lm:after{left:30px}
+#rahmen.menue #leiste .lm,#rahmen.menue #leiste .lauf{width:auto;height:44px;min-height:44px;justify-content:flex-start;padding:0 12px;gap:14px;border-radius:var(--r2,12px)}
+#rahmen.menue #leiste li.hier:before,#rahmen.menue #leiste li.oeffnet:before{top:10px;bottom:10px;border-radius:2px}
+#rahmen.menue #leiste .lt{display:block;min-width:0;font-size:14px;line-height:21px;font-weight:500;color:var(--txt,#eef4f9);white-space:nowrap}
+#rahmen.menue #leiste li.hier .lm,#rahmen.menue #leiste li.hier .lt{color:var(--gold)}#rahmen.menue #leiste li.oeffnet .lt{color:var(--mint,#61ebc5)}#rahmen.menue #leiste li.oeffnet .lt em{display:inline}
+#rahmen.menue #leiste .lauf{margin-top:9px}#rahmen.menue #leiste .lauf:before{content:"";position:absolute;left:-12px;right:-12px;top:-5px;height:1px;background:var(--haar,#ffffff14)}
+#rahmen.menue #leiste .lz{position:relative;right:auto;top:auto;flex:none;width:44px;min-width:0;height:44px;min-height:44px;padding:0;border-radius:var(--r2,12px);background:none;color:var(--gold);font-size:14px;line-height:44px;pointer-events:auto}
+@media(hover:hover){#rahmen.menue #leiste button.lz:hover{background:#ffffff0a}}
+#rahmen.menue #leiste li.oeffnet .lm:after{left:22px}
 /* Wo die schmale Leiste nicht steht (Telefon, Vollbild), öffnet dieser Knopf das Menü */
 .lknopf{display:none;width:44px;height:44px;margin:0 -4px 0 -8px;place-items:center;border-radius:var(--r2,12px);color:var(--txt2,#a9bccb);flex:none}.lknopf .ico{width:20px;height:20px}
 #rahmen.voll .lknopf{display:grid}
 @media(max-width:950px){#leiste{display:none}.lknopf{display:grid}#rahmen.menue:after{content:"";position:fixed;inset:0;background:#04101dad;z-index:39}#rahmen.menue #leiste{width:min(300px,84vw)}}
 /* Am Telefon ist neben dem Stand kein Platz für das Wort JOSAN: Es steht im offenen Menü. „‹“ behält seine volle Fläche für den Finger. */
-@media(max-width:740px){.marke b{display:none}.marke #zurApp{width:40px;height:44px;justify-content:center;margin:0 0 0 -9px;padding:0}}
+@media(max-width:740px){.marke b,#rahmen .marke #zurApp b{display:none}.marke #zurApp{width:38px;height:44px;justify-content:center;margin:0 0 0 -5px;padding:0}}
 #rahmen.voll.menue:after{content:"";position:fixed;inset:0;background:#04101d80;z-index:39}
 #rahmen.ruhig #leiste,#rahmen.ruhig #leiste li.oeffnet .lm:after{animation:none}
 @media(prefers-reduced-motion:reduce){#rahmen.menue #leiste,#leiste li.oeffnet .lm:after{animation:none}}

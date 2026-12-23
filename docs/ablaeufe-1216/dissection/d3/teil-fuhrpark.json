@@ -1120,7 +1120,7 @@
     }
    ],
    "ecran": {
-    "datei": "src/modules/fuhrpark/components/SchadenMelden.jsx:52",
+    "datei": "src/modules/fuhrpark/components/SchadenMelden.jsx:51",
     "komponente": "SchadenMelden (dans ProfilMaquette.jsx:788)",
     "knopf_de": "Schaden / Unfall melden"
    },

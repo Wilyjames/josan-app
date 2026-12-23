@@ -62,9 +62,10 @@ vi.mock("@tanstack/react-query", () => {
     invalidateQueries: () => {}, setQueryData: () => {}, getQueryData: () => undefined,
     refetchQueries: async () => {}, removeQueries: () => {}, cancelQueries: async () => {},
   });
-  class QueryClient {}
+  class QueryClient { getQueryCache() { return { subscribe: () => () => {} }; } }
   const QueryClientProvider = ({ children }) => children;
-  return { useQuery, useQueryClient, QueryClient, QueryClientProvider };
+  const onlineManager = { isOnline: () => true, subscribe: () => () => {} };   // 23.12 : data/queryClient.js le lit (reprise après une coupure)
+  return { useQuery, useQueryClient, QueryClient, QueryClientProvider, onlineManager };
 });
 
 const { default: DatencenterView } = await import("../components/DatencenterView.jsx");

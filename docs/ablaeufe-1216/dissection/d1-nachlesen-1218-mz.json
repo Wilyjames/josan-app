@@ -388,7 +388,7 @@
     [
      1,
      29,
-     "maAuOffen (sa Krankmeldung sans AU, non archivée, non refusée) et ohneNetz (navigator.onLine ou mot de l'erreur) pour le bouton « AU nachreichen ». Pur."
+     "maAuOffen (sa Krankmeldung sans AU, non archivée, non refusée) et ohneNetz (navigator.onLine ou mot de l'erreur) pour le bouton « AU nachreichen ». Pur. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -408,12 +408,12 @@
     [
      1,
      91,
-     "La porte des absences (state:antraege) : imports, ANTRAG_FEHLT_MELDUNG, frischeListe (état frais), durchSchreiber (la porte ne tient jamais la plume), alsAbwesenheit, direktSchreiber (sSet + trace antrag_aus_durchfuehrung)."
+     "La porte des absences (state:antraege) : imports, ANTRAG_FEHLT_MELDUNG, frischeListe (état frais), durchSchreiber (la porte ne tient jamais la plume), alsAbwesenheit, direktSchreiber (sSet + trace antrag_aus_durchfuehrung). · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici."
     ],
     [
      92,
      190,
-     "erfassen (id obligatoire, auVorhanden posé avec fileId, date, doublon par id, chevauchement, Vorschuss du même jour) ; entscheiden (relit, statut attendu, ueberschneidungVerdikt → Rückfrage, sans changement → unveraendert, motif d'origine gardé en antragGrund, puis gespraechTerminNach et entscheidGlockenWegNach). Écriture : state:antraege par l'écrivain passé."
+     "erfassen (id obligatoire, auVorhanden posé avec fileId, date, doublon par id, chevauchement, Vorschuss du même jour) ; entscheiden (relit, statut attendu, ueberschneidungVerdikt → Rückfrage, sans changement → unveraendert, motif d'origine gardé en antragGrund, puis gespraechTerminNach et entscheidGlockenWegNach). Écriture : state:antraege par l'écrivain passé. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici."
     ],
     [
      191,
@@ -1008,17 +1008,17 @@
     [
      1,
      44,
-     "En-tête et imports : tout vient des sources d'avant (maHeute/logic, aufgabenQuellen, Sakra-Mappe, Aushänge, checkinAusfuehren) ; Ic pose IC[n] en dangerouslySetInnerHTML (table interne, pas d'entrée utilisateur). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "En-tête et imports : tout vient des sources d'avant (maHeute/logic, aufgabenQuellen, Sakra-Mappe, Aushänge, checkinAusfuehren) ; Ic pose IC[n] en dangerouslySetInnerHTML (table interne, pas d'entrée utilisateur). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici."
     ],
     [
      45,
      105,
-     "COL/SANFT/fristKlasse, uhr/kurzTag sans timeZone explicite (heure de l'hôte, pas Europe/Berlin forcé), dauer en « Std. »/« Min. », useBreit (≥1200), Ring ; CheckinKnopf : seule écriture de l'écran, par checkinAusfuehren, absent en nurLesen. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "COL/SANFT/fristKlasse, uhr/kurzTag sans timeZone explicite (heure de l'hôte, pas Europe/Berlin forcé), dauer en « Std. »/« Min. », useBreit (≥1200), Ring ; CheckinKnopf : seule écriture de l'écran, par checkinAusfuehren, absent en nurLesen. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici."
     ],
     [
      106,
      258,
-     "Cartes HeldSchicht, HeldFrei, AushaengeKarte (+useAushaengeOffen), AufgabenKarte (squelette tant que non lu), ZurUnterschriftKarte : gestes passés par l'hôte, boutons absents en nurLesen, aucune écriture propre. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Cartes HeldSchicht, HeldFrei, AushaengeKarte (+useAushaengeOffen), AufgabenKarte (squelette tant que non lu), ZurUnterschriftKarte : gestes passés par l'hôte, boutons absents en nurLesen, aucune écriture propre. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici."
     ],
     [
      259,
@@ -1028,7 +1028,7 @@
     [
      434,
      542,
-     "Page MaHeute : `vorgabe` réservé au seed DEV ; absences accordées masquent la Schicht ; filtre des lignes déjà en carte ; Fahrgemeinschaft lue (useQuery) ; Dein Stand derrière maEinfachAn, v2TerrainHeld, MeinZwillingPlatz et GespraechTermin en imports statiques AUS=null ; « Ab morgen » le dimanche via getDay() de l'hôte. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Page MaHeute : `vorgabe` réservé au seed DEV ; absences accordées masquent la Schicht ; filtre des lignes déjà en carte ; Fahrgemeinschaft lue (useQuery) ; Dein Stand derrière maEinfachAn, v2TerrainHeld, MeinZwillingPlatz et GespraechTermin en imports statiques AUS=null ; « Ab morgen » le dimanche via getDay() de l'hôte. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -1078,7 +1078,7 @@
     [
      1,
      157,
-     "Feuille PROFIL_STIL en chaîne (classes mx-prof-*, .mx-plak nowrap, grille 4+3 sous 390, bascule sombre fp1208) : jetons seulement, aucun hex/rgba ; les px n'apparaissent que dans les commentaires et les @container/max-width. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Feuille PROFIL_STIL en chaîne (classes mx-prof-*, .mx-plak nowrap, grille 4+3 sous 390, bascule sombre fp1208) : jetons seulement, aucun hex/rgba ; les px n'apparaissent que dans les commentaires et les @container/max-width. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

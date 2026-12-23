@@ -174,6 +174,8 @@ describe("SIM5 · Schulung ① et ④ — l'écran", () => {
     expect(n("../logic.js"), "verwaltung/logic.js (85)").toBe(1473);
     expect(n("../components/VerwaltungBereich.jsx"), "VerwaltungBereich.jsx (6291)").toBe(3114);
     expect(n("../components/RueckwegKnopf.jsx"), "RueckwegKnopf.jsx (18) — PAS TOUCHÉ").toBe(77);
-    expect(n("../../notifications/ereignisse.js"), "notifications/ereignisse.js (67) — PAS TOUCHÉ").toBe(2082);
+    // A5 (23.12.2026, 9563903711d) : +8 lignes, toutes dans `chatNotifBasis` (CHAT_KANAL_PLATZ et la fin de l'id d'un message privé trop long,
+    // au-delà de l.1729, donc après chaque citation) — le serveur coupait l'id à 160 signes et la cloche tombait. Rien d'autre.
+    expect(n("../../notifications/ereignisse.js"), "notifications/ereignisse.js (67)").toBe(2090);
   });
 });
