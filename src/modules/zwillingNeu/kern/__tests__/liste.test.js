@@ -105,7 +105,7 @@ describe("gesehen in der montierten App (23.12.)", () => {
   it("nicht gelesen steht nur bei dem, den es betrifft, und bei der Direktion", () => { const F = { FAELLE: { faelle: [], nichtGelesen: [{ sorte: "Tankanfrage offen" }] }, DRAN: teile.DRAN }, ng = (p) => wasLiegtBei({ profil: p, teile: { ...F, FILES: { [p]: { faelle: [] } } }, jetzt }).nichtGelesen; expect(ng("kraftstoff")).toEqual(["Tankanfrage offen"]); expect(ng("chefin")).toEqual(["Tankanfrage offen"]); expect(ng("fuhrpark")).toEqual([]); });
   it("mehrere sagen ihre Zahl, eine Frist sagt welche, ein fremder Titel wird kurz", () => {
     const t = Object.fromEntries(liste([f("ln_fehlt", { anzahl: 16 }), f("frist_droht", { text: "Frist morgen: TÜV" }), f("unbekannt_neu", { text: "LV-Wächter · Los 2: fast verbraucht — Nachtrag prüfen" })]).eintraege.map((e) => [e.regel, e.was]));
-    expect(t).toEqual({ ln_fehlt: "Fehlende Leistungsnachweise: 16", frist_droht: "Frist morgen: TÜV", unbekannt_neu: "LV-Wächter, Los 2: fast verbraucht" });
+    expect(t).toEqual({ ln_fehlt: "Offene Leistungsnachweise der Woche: 16", frist_droht: "Frist morgen: TÜV", unbekannt_neu: "LV-Wächter, Los 2: fast verbraucht" });
   });
   it("jede Sorte, die nicht gelesen ist, hat ein Wort, auch im gebauten Code", async () => { const B = await import("../../../planspielFassung/direkt/teile/faelle_b.js"), F = await Promise.all(["betrieb", "nachlauf", "buero"].map((n) => import(`../../../planspielFassung/direkt/faelle/${n}.js`))); for (const fn of [...F[0].BETRIEB, ...F[1].NACHLAUF, ...F[2].BUERO]) expect(B.SORTE_WORT.get(fn), fn.name).toBeTruthy(); });
 });

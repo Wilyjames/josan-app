@@ -25,7 +25,7 @@ const CSS = `${PLAN_DESIGN_CSS.slice(0, PLAN_DESIGN_CSS.length - ALTBAU_CSS.leng
 .pfs-grund{display:grid;gap:.375rem;margin-top:1rem}
 .pfs-grund input{min-height:2.75rem;font:inherit;color:inherit;background:transparent;border:1px solid currentColor;border-radius:.625rem;padding:.5rem .75rem;width:100%;box-sizing:border-box}
 `;
-const wasVon = (bereich) => stoppWas({ bereich, motor: schalterAn(NETZ_MOTOR_SCHALTER), netzHaelt: zwillingNeuAn() });
+const wasVon = (bereich) => stoppWas({ bereich, motor: schalterAn(NETZ_MOTOR_SCHALTER), netzHaelt: zwillingNeuAn(), haelt: zwillingNeuAn() });
 const FRAGE = {
   stopp: { titel: "Bereich stoppen", frage: "stoppen?", ja: "Ja, stoppen", schon: "ist schon gestoppt", was: (bereich) => wasVon(bereich) },
   start: { titel: "Bereich wieder starten", frage: "wieder starten?", ja: "Ja, wieder starten", schon: "läuft schon", was: () => "Der Bereich läuft wieder genau so, wie er vor dem Stopp eingestellt war." },

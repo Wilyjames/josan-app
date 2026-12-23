@@ -5,6 +5,7 @@ const auf = vi.hoisted(() => ({ liste: "[]" }));
 vi.mock("../../../smart/speicher.js", () => ({ geraeteSpeicher: () => ({ getItem: (k) => (k === "josan:smart:aufschuebe" ? auf.liste : null), setItem() {} }) }));
 import { listeAusApp } from "../teile.js";
 import { WORTE } from "../worte.js";
+import { kurzHash } from "../../../zwillingZustand/kurzHash.js";
 import { aufschubNeu } from "../../../../lib/smart/aufschub.js";
 import { ZUSTAND_SCHALTER, zustandSetzen, _zustandZuruecksetzen } from "../../../zwillingZustand/zustand.js";
 import { _readFromFuerBank } from "../../../../data/backendFlag.js";
@@ -51,5 +52,14 @@ describe("Ereignisse des Servers", () => {
     const l = listeAusApp("einsatzleiter", { jetzt, dazu: { FAELLE } }).eintraege, von = (r) => l.find((e) => e.regel === r);
     expect(von("lv_waechter")).toMatchObject({ was: "Fast alles ist abgerufen", wo: "Projekt Übung, Los 1", geste: "Nachtrag prüfen" }); expect(von("ln_fehlt").wo).toMatch(/^zuerst: Frühort, bis Do 10\.01\.2030$/);
     expect(von("panne")).toMatchObject({ was: "Bus 5 Panne: gemeldet", folge: WORTE.panne.folge, geste: "Fahrzeug öffnen" }); const s = l.find((e) => e.id === "s"); expect(s.was).toBe("Testdorf: eine SI fehlt"); expect(s.wann).toContain("11.01.2030");
+  });
+  it("dieselbe leere Schicht als Ereignis und als Fall: eine Zeile ; derselbe Tag, eine andere Baustelle: zwei", () => {
+    auf.liste = "[]"; const W = "07.01-13.01.30", ref = (b, d) => `ereignis:ausfall:schicht:${kurzHash(`schicht:${W}|${b}|${d}`)}`, ereignis = (b, d) => fakt({ id: ref(b, d), regel: "ausfall", titel: "Schicht ohne Besetzung · 10.01.2030", daten: { tag: "2030-01-10", ziel: "plan" } });
+    const FAELLE = { faelle: [{ id: "abwesend-a", sorte: "Stelle unbesetzt", zustand: "blockiert", zustaendig: "einsatzleiter", titel: "Aort: eine SI fällt am 10.01.2030 aus", baustelle: "Aort", fristIso: "2030-01-10T07:00", objekte: ["schicht:1-3"], folgen: [{ ort: "einsatzleitung", was: "Aort, Do 10.01.2030, 07:00–15:00 Uhr: Team nicht vollständig", zustand: "offen" }], gesten: [], personen: [], rechnung: { ids: [`${W}|1|3`] } }], nichtGelesen: [] };
+    setzen([ereignis(1, 3), ereignis(3, 3)]); const l = listeAusApp("einsatzleiter", { jetzt, dazu: { FAELLE } });
+    expect(l.eintraege.map((e) => e.ids.length).sort()).toEqual([1, 2]); expect(l.eintraege.find((e) => e.id === "abwesend-a").folge).toBe("Team nicht vollständig"); expect(l.eintraege.find((e) => e.id === "abwesend-a").ids).toContain(ref(1, 3)); expect(l.eintraege.find((e) => e.regel === "ausfall").ids).toEqual([ref(3, 3)]); expect(l.zahlen.offen).toBe(2);
+    // die Leitung sieht das Ereignis: mit dem Ort des Falls, und nicht noch einmal unter « Eilig bei anderen »
+    zustandSetzen({ fakten: [ereignis(1, 3)], ich: ["chefin"], gelesenAm: "2030-01-09T08:59:00Z" }); const c = listeAusApp("chefin", { jetzt, dazu: { FAELLE, DRAN: { vorgaenge: [], nichtGelesen: [], vertretung: {} } } });
+    expect(c.eintraege.map((e) => [e.regel, e.wo])).toEqual([["ausfall", "Aort"]]); expect(c.andere).toEqual([]);
   });
 });

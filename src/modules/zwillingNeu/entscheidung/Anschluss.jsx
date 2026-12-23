@@ -17,6 +17,7 @@ import { wahlLesen } from "../../planspielFassung/geste/vertrag.js";
 import { fassungGesteAn } from "../../planspielFassung/geste/schalter.js";
 import Entscheidungen, { Fall } from "./Entscheidungen.jsx";
 import { entscheidungen, entschieden, nachricht } from "./modell.js";
+import { dossiersAus, zusammen } from "./dossiers.js";
 import { rechnerNeu, VERDECKT } from "./kosten.js";
 import { stilSetzen } from "./stil.js";
 import { quelleNeu } from "./quelle.js";
@@ -40,7 +41,7 @@ function useNehmen({ p, profil, gelesen, jetzt, nachJa }) {
   const [wahl, setWahl] = useState(null), [satz, setSatz] = useState(""), getan = useRef(false), wt = wochenTag(montagVon(berlin(gelesen || jetzt).tag));   // les places « schicht:b-t » sont celles de la semaine lue
   const nehmen = (e, w) => {
     if (!(e.meine || LEITUNG.includes(profil))) return null;
-    if (!p.handDa()) return "Diesen Weg trägst du selbst ein.";   // planspiel:fassung_geste_1223 AUS : ce geste écrit vraiment, aucune autre clé ne l'ouvre
+    if (!p.handDa()) return "Die App trägt den Weg hier noch nicht selbst ein, das ist noch nicht eingeschaltet. Such dir einen Weg aus und trag ihn selbst ein.";   // planspiel:fassung_geste_1223 AUS : ce geste écrit vraiment, aucune autre clé ne l'ouvre
     const m = nachricht(e, w, { wochenTag: wt, stand: gelesen ? new Date(gelesen).toISOString() : "", ruf: `z${jetzt.toString(36)}${w.nr}` }), r = m ? wahlLesen(m) : null;
     if (!r || !r.ok) return "Diesen Weg kann die App nicht selbst eintragen. Bitte im Wochenplan einteilen.";
     return () => { getan.current = false; setSatz(""); if (p.hier()) setWahl(r.wahl); else if (!p.uebergeben(m)) setSatz(tt("Die Liste ließ sich nicht öffnen. Bitte noch einmal versuchen.")); };
@@ -68,12 +69,13 @@ export default function EntscheidungenNeu({ profil: gegeben = null, porten = ECH
   const p = useMemo(() => ({ ...ECHT, ...porten }), [porten]), [profil] = useState(() => gegeben || profilJetzt()), Q = useRef(null), [bild, setBild] = useState(null), [mehr, setMehr] = useState(false), jetzt = useMinute(p);
   useEffect(() => { if (!profil) return undefined; const q = p.quelle({ profil, zeige: setBild }); Q.current = q; return () => q.stop(); }, [p, profil]);
   const B = bild || {}, gelesen = B.gelesen || null, stand = useStand({ ...B, profil, jetzt });
-  const gemacht = useMemo(() => (!profil || B.ENTSCHIEDEN === null ? null : B.ENTSCHIEDEN ? entschieden(B.ENTSCHIEDEN, { zeit: zeitText }) : undefined), [B.ENTSCHIEDEN, profil]);
+  const dossiers = useMemo(() => dossiersAus(B.DOSSIERS, { zeit: zeitText }), [B.DOSSIERS]);
+  const gemacht = useMemo(() => (!profil || B.ENTSCHIEDEN === null ? null : B.ENTSCHIEDEN ? zusammen(entschieden(B.ENTSCHIEDEN, { zeit: zeitText }), dossiers) : undefined), [B.ENTSCHIEDEN, dossiers, profil]);
   const N = useNehmen({ p, profil, gelesen, jetzt, nachJa: () => { if (Q.current) Q.current.neu(); } });
   return (
     <>
       {N.meldung}
-      <Entscheidungen stand={stand} gemacht={gemacht} nehmen={N.nehmen} um={B.alt && gelesen ? zeitText(gelesen) : ""} onZiel={N.ziel} />
+      <Entscheidungen stand={stand} gemacht={gemacht} dossiers={dossiers} nehmen={N.nehmen} um={B.alt && gelesen ? zeitText(gelesen) : ""} onZiel={N.ziel} />
       {weiteres ? <details className="zne-mehr" data-anker="zne.bisher" onToggle={(ev) => { if (ev.currentTarget.open) setMehr(true); }}><summary>{tt(weiteresTitel)}</summary>{mehr ? weiteres() : null}</details> : null}
       {N.blatt}
     </>

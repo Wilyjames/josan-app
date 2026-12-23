@@ -45,7 +45,7 @@ $$;
 revoke all on function public.zwilling_schirm_laufend(text) from public, anon;
 grant execute on function public.zwilling_schirm_laufend(text) to authenticated, service_role;
 
--- les ordres du Zwilling par Ablauf (garde de zwilling_auftraege_lesen) ; avec p_ablauf : ses 50 dernières lignes
+-- les ordres du Zwilling par Ablauf (garde de zwilling_auftraege_lesen), sous l'id des modèles (zwilling_schirm_ablauf_id : un ordre porte celui du code) ; avec p_ablauf : ses 50 dernières lignes
 create or replace function public.zwilling_schirm_auftraege_je_ablauf(p_ablauf text default null)
 returns jsonb language plpgsql stable security definer set search_path = '' as $$
 declare
@@ -56,12 +56,13 @@ begin
   perform public.zwilling_regler_garde();
   if p_ablauf is not null then
     return coalesce((select jsonb_agg(public.vernetzung_auftrag_zeile(a) order by a.erstellt_am desc, a.id) from (select * from public.zwilling_auftraege x
-             where x.ablauf = p_ablauf and not public.zwilling_schirm_lohn(x.ablauf) order by x.erstellt_am desc, x.id limit 50) a), '[]'::jsonb);
+             where x.ablauf in (select d.a from (select distinct z.ablauf a from public.zwilling_auftraege z) d where public.zwilling_schirm_ablauf_id(d.a) = public.zwilling_schirm_ablauf_id(p_ablauf)) and not public.zwilling_schirm_lohn(x.ablauf) order by x.erstellt_am desc, x.id limit 50) a), '[]'::jsonb);
   end if;
-  return coalesce((select jsonb_object_agg(x.ablauf, jsonb_build_object('offen', x.offen, 'heute', x.heute, 'fehler', x.fehler, 'letzte_am', x.letzte)) from (
+  return coalesce((select jsonb_object_agg(y.id, jsonb_build_object('offen', y.offen, 'heute', y.heute, 'fehler', y.fehler, 'letzte_am', y.letzte)) from (
+    select public.zwilling_schirm_ablauf_id(x.ablauf) id, sum(x.offen) offen, sum(x.heute) heute, sum(x.fehler) fehler, max(x.letzte) letzte from (
     select a.ablauf, count(*) filter (where a.status in ('vorschlag', 'wartet_ja', 'einspruch_frist', 'faellig', 'fehler')) offen, count(*) filter (where a.status = 'fehler') fehler,
            count(*) filter (where a.status = 'ausgefuehrt' and a.ausgefuehrt_am >= v_von) heute, max(greatest(a.erstellt_am, a.ausgefuehrt_am)) letzte
-      from public.zwilling_auftraege a where a.ablauf is not null and not public.zwilling_schirm_lohn(a.ablauf) group by 1) x), '{}'::jsonb);
+      from public.zwilling_auftraege a where a.ablauf is not null and not public.zwilling_schirm_lohn(a.ablauf) group by 1) x group by 1) y), '{}'::jsonb);
 end;
 $$;
 revoke all on function public.zwilling_schirm_auftraege_je_ablauf(text) from public, anon;

@@ -1,7 +1,7 @@
 // S4-VERBUNDEN · 23.12.2026 — LISTE FERMÉE des compléments de « Verbunden » et « Audit-Probe » (josan:zwilling_eins_1223) dans les fichiers
 // épinglés par d'autres lots, mot pour mot [après, avant]. Des lignes EXISTANTES complétées, aucune ajoutée. Tous présents, chacun une
 // fois → retirés ; aucun → inchangé ; tout autre compte lève ; une ligne changée ailleurs reste dans le texte, la garde tombe.
-// Écrit par scripts/smart-verbunden-1223/komplemente.mjs (base 1132842ae39).
+// Écrit par scripts/smart-verbunden-1223/komplemente.mjs (base 9e00eb3b0ba).
 export const VERBUNDEN_HOTE = Object.freeze({
  "src/legacy/App.jsx": [
   [

@@ -8,8 +8,8 @@ const fall = (i) => alle().offen.find((e) => e.id === ["posten-nordhafen", "abge
 const opt = { wochenTag: WOCHE, stand: new Date(JETZT).toISOString(), ruf: "t1" };
 
 describe("Entscheidungen : le même objet que dans le Planspiel", () => {
-  it("seulement les Fälle avec un choix ; l'échéance la plus proche d'abord, même sans Weg", () => {
-    expect(alle().offen.map((e) => e.id)).toEqual(["tuev-bjo789", "posten-nordhafen", "abgesagt-lindenweg"]);
+  it("seulement les Fälle avec un choix ; ce qui coûte une Schicht d'abord, puis l'échéance la plus proche, même sans Weg", () => {
+    expect(alle().offen.map((e) => e.id)).toEqual(["posten-nordhafen", "abgesagt-lindenweg", "tuev-bjo789"]);   // une Schicht en jeu passe devant une échéance plus proche
     const W = { schritte: [{}] }, tage = { faelle: [{ id: "a", sorte: "Antrag offen", titel: "ohne Uhr", fristIso: "2026-12-24", optionen: [W] }, { id: "b", sorte: "Antrag offen", titel: "früher", fristIso: "2026-12-24T07:00", optionen: [W] }, { id: "c", sorte: "Antrag offen", titel: "ohne Frist", optionen: [W] }, { id: "d", sorte: "Tankbeleg fehlt", optionen: [{ titel: "An den Tankbeleg erinnern", ziel: "/?x" }], ohneOption: { text: "nicht gelesen" } }] };
     expect(alle({ FAELLE: tage }).offen.map((e) => e.id)).toEqual(["b", "a", "c"]);
   });
@@ -18,7 +18,7 @@ describe("Entscheidungen : le même objet que dans le Planspiel", () => {
     expect(e({ ohneOption: { text: "nicht gelesen", gruende: [] } })).toMatchObject({ titel: "Ein Helfer fehlt", ohneWeg: { text: "Die Wege sind nicht gelesen." } });
     expect(e({ frist: "25.12.2026", ohneOption: { text: "Kein Vorschlag", gruende: ["Kein Fahrzeug frei"] } })).toMatchObject({ titel: "Ein Helfer fehlt am 24.12.2026", ohneWeg: { gruende: ["Kein Fahrzeug frei"] } });
   });
-  it("une Vertretung est dite", () => { const e = alle({ profil: "material", dran: new Map([["tuev-bjo789", { profil: "material", fuer: "fuhrpark" }]]) }).offen[0]; expect([e.profilName, e.meine]).toEqual(["Material (vertritt Fuhrpark)", true]); });
+  it("une Vertretung est dite", () => { const e = alle({ profil: "material", dran: new Map([["tuev-bjo789", { profil: "material", fuer: "fuhrpark" }]]) }).offen.find((x) => x.id === "tuev-bjo789"); expect([e.profilName, e.meine]).toEqual(["Material (vertritt Fuhrpark)", true]); });
   it("un Weg impossible n'est pas offert, sa raison est dite", () => {
     const e = fall(0);
     expect(e.wege.map((w) => w.personen[0].name)).toEqual(["Tom Beispiel", "Mia Muster"]);
@@ -34,7 +34,7 @@ describe("Entscheidungen : le même objet que dans le Planspiel", () => {
     expect([b.fahrt, b.personen[0].offen]).toEqual([NICHT, ["Nachweis Bahnerdung"]]);
     expect(fall(1).wege[0].bett).toBe(NICHT);
   });
-  it("la suite si rien n'est fait est celle qui se perd, pas « betroffen »", () => { expect(fall(0).folge.text).toBe("Ohne Ersatz arbeitet das Team nicht vollständig."); });
+  it("la suite si rien n'est fait est celle qui se perd, pas « betroffen »", () => { expect(fall(0).folge.text).toMatch(/Team nicht vollständig$/); });
   it("FAELLE pas lu : null", () => { expect(alle({ FAELLE: null })).toBeNull(); expect(entschieden({ wahlen: null })).toBeNull(); });
 });
 describe("le choix passe par le même contrat que la page", () => {

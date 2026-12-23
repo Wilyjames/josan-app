@@ -32,7 +32,7 @@ import { frageStellen, frageSchluessel, FRAGEN, ansichtFuerFrage, woerterDerWelt
 // Wortlaut 456 ④ et Wortlaut 455 lot C (08.10.2026) — les ordres appelés
 // depuis l'écran, leur retour en arrière, et l'onglet « Heute ».
 import { lernenAn, lernenLesen, lernenMerken, lernenZuruecksetzen, beispieleOrdnen, weniger as lernenWeniger, LERNEN_SCHWELLE } from "../lernenRepository.js";   // SMART JA8 (12.11) : Josan apprend des refus (josan.lernen ; AUS : rien)
-import { auftragAusSatz } from "../../../lib/assistent/auftragAusSatz.js"; import { gesteVoll, mitVollTueren, szenarioNachrechnen } from "../vollHandelnTueren.js"; import { mitAuftragGesten, vollBefehl, auftragVorWissen } from "../../../lib/assistent/wissen/vollHandeln.js"; /* Z1 josan:voll_handeln_1213 (AUS : chaque appel rend son entrée) */ import { kiBereitFuer, kiVerstanden, handbuchAntwort, kiNachdenken, handbuchNebenBefehl, befehlEintrag } from "../kiFluss.js";
+import { auftragAusSatz } from "../../../lib/assistent/auftragAusSatz.js"; import { gesteVoll, mitVollTueren, szenarioNachrechnen } from "../vollHandelnTueren.js"; import { useFragen } from "../wissen/useFragen.js"; import { mitAuftragGesten, vollBefehl, auftragVorWissen } from "../../../lib/assistent/wissen/vollHandeln.js"; /* Z1 josan:voll_handeln_1213 (AUS : chaque appel rend son entrée) */ import { kiBereitFuer, kiVerstanden, handbuchAntwort, kiNachdenken, handbuchNebenBefehl, befehlEintrag } from "../kiFluss.js";
 import { heuteLage } from "../../../lib/assistent/heute.js"; import { lesartSatz, korrigierteFrage, zeigtRueckmeldung, relaisErgebnis } from "../fadenRegeln.js";   // audit 11.11.2026
 import {
   dauerauftraegeLesen, dauerauftragNeu, dauerauftragMerken, dauerauftragSetzen, dauerauftragGetan,
@@ -160,7 +160,7 @@ function Block({ b }) {
 /** Le nom de chaque case, pour la ligne « Verstanden ». */
 const FELD_WORT = Object.freeze({
   verb: "Gemeint", objekt: "Thema", zeit: "Zeit", ort: "Baustelle",
-  kunde: "Kunde", person: "Person", funktion: "Funktion", bedingung: "Einschränkung",
+  kunde: "Kunde", person: "Person", funktion: "Funktion", bedingung: "Einschränkung", fahrzeug: "Fahrzeug", artikel: "Material", haus: "Unterkunft", auftrag: "Auftrag", kostenart: "Kostenart",
 });
 
 /**
@@ -377,7 +377,7 @@ export default function AssistentFrage({
   // Les sources de l'hôte, lues AU MOMENT où la question part. Une heure
   // injectée (`jetzt`, pour le banc) y entre : « heute » et « morgen » se
   // résolvent alors à cette heure-là, et non à celle de la machine.
-  const wissenQ = useWissenQuellen(kontext); const weltJetzt = () => {   // JOSAN VOLL (Z1, 13.12.2026, josan:wissen_voll_1213) : AUS → {} sans appel, le monde d'hier
+  const wissenQ = useWissenQuellen(kontext); const fragen = useFragen(); const weltJetzt = () => fragen.welt(weltBasis()); const weltBasis = () => {   // JOSAN VOLL (Z1, 13.12.2026, josan:wissen_voll_1213) : AUS → {} sans appel, le monde d'hier
     const w0 = typeof welt === "function" ? welt() : welt; const w = jetzt && w0 && !w0.jetzt ? { ...w0, jetzt } : w0; if (!wissenAn()) return w; const file = typeof fileWelt === "function" ? fileWelt() : fileWelt;
     return { ...(w || {}), file: file || (w && w.file) || null, ...(maWochen && !(w && w.maWochen) ? { maWochen } : {}), wissen: { ...((w && w.wissen) || {}), ...wissenQ } };   // JOSAN VOLL : + le monde de la file et ce que l'hôte a lu pour Josan
   };
@@ -394,7 +394,7 @@ export default function AssistentFrage({
     const q = maModus ? (darf("was_fehlt") ? MA_BRIEFING : null)
       : darf("tageslage") ? BRIEFING_FRAGE.tageslage : darf("was_fehlt") ? BRIEFING_FRAGE.was_fehlt : null;
     if (!q) return [];
-    const w0 = weltJetzt(); const e = frageStellen(q, kontext, w0);   // JA3 (12.11) : le même monde pour la réponse et sa provenance
+    const w1 = weltJetzt(), w0 = fragen.an() ? { ...w1, ohneFragen: true } : w1; const e = frageStellen(q, kontext, w0);   // S1-FRAGEN : le mot d'ouverture reste celui d'hier. JA3 (12.11) : le même monde pour la réponse et sa provenance
     const zeit0 = (jetzt || new Date()).toISOString();
     return [{ id: "a0", text: q, e, f: mitWoher(e, formulieren(e, sprache), { welt: w0, kontext, zeit: zeit0 }), zeit: zeit0, briefing: true }];
   });
@@ -471,7 +471,7 @@ export default function AssistentFrage({
       setErgebnis(null); setFaden((alt) => (gross ? [...alt, eintragV] : [eintragV])); setText(""); setReiter("gespraech"); merken(q, fV, eintragV.zeit);
       return;
     }
-    const zwei = !ersetzt && !befehlStatt && !kiSatz ? zwillingFragt(q, kontext) : null; if (zwei && zwei.q) { zaehler.current += 1; const z2 = (jetzt || new Date()).toISOString(), alt2 = () => { const e2 = mitAuftragGesten(frageStellen(q, kontext, w0), { kontext, welt: w0 }); return (!e2.erkannt && handbuchAntwort(q, e2, sprache, kontext)) || mitWoher(e2, formulieren(e2, sprache), { welt: w0, kontext, zeit: z2 }); }, x2 = { id: `a${zaehler.current}`, text: q, e: { erkannt: true, frage: null, verstanden: [] }, f: WARTET, zeit: z2 }; setErgebnis(null); setFaden((l) => (gross ? [...l, x2] : [x2])); setText(""); setReiter("gespraech"); vorlesenStoppen(); setSpricht(null); if (dauerId) dauerGetan(dauerId); zwillingAntwort(zwei, kontext, { alt: alt2, zeig: (f2) => fadenSetzen(x2.id, { f: f2 }) }).then((f2) => { fadenSetzen(x2.id, { f: f2 }); merken(q, f2, z2); }); return; } /* EIN KOPF (S7-EINS) : la question va au jumeau ; AUS : null */ const e = befehlStatt ? { erkannt: true, frage: null, verstanden: [] } : mitAuftragGesten(frageStellen(q, kontext, w0), { kontext, welt: w0 });   // Z1 josan:voll_handeln_1213 : les Aufträge proposés par la réponse de domaine (AUS : `e` lui-même)
+    const zwei = !ersetzt && !befehlStatt && !kiSatz ? zwillingFragt(q, kontext) : null; if (zwei && zwei.q) { zaehler.current += 1; const z2 = (jetzt || new Date()).toISOString(), alt2 = () => { const e2 = mitAuftragGesten(frageStellen(q, kontext, w0), { kontext, welt: w0 }); fragen.nach(e2, { id: x2.id, kontext, welt: w0, nochmal: () => stellen(q, { ersetzt: x2.id, ohneKi: true }) }); return (!e2.erkannt && handbuchAntwort(q, e2, sprache, kontext)) || mitWoher(e2, formulieren(e2, sprache), { welt: w0, kontext, zeit: z2 }); }, x2 = { id: `a${zaehler.current}`, text: q, e: { erkannt: true, frage: null, verstanden: [] }, f: WARTET, zeit: z2 }; setErgebnis(null); setFaden((l) => (gross ? [...l, x2] : [x2])); setText(""); setReiter("gespraech"); vorlesenStoppen(); setSpricht(null); if (dauerId) dauerGetan(dauerId); zwillingAntwort(zwei, kontext, { alt: alt2, zeig: (f2) => fadenSetzen(x2.id, { f: f2 }) }).then((f2) => { fadenSetzen(x2.id, { f: f2 }); merken(q, f2, z2); }); return; } /* EIN KOPF (S7-EINS) : la question va au jumeau ; AUS : null */ const e = befehlStatt ? { erkannt: true, frage: null, verstanden: [] } : mitAuftragGesten(frageStellen(q, kontext, w0), { kontext, welt: w0 });   // Z1 josan:voll_handeln_1213 : les Aufträge proposés par la réponse de domaine (AUS : `e` lui-même)
     // Wortlaut 456 ④ — UNE PHRASE QUI N'EST PAS UNE QUESTION PEUT ÊTRE UN ORDRE.
     // Le Faktenraum garde la priorité ; sinon le catalogue des ordres la lit, et
     // l'ordre attend son oui dans le fil, avec son aperçu.
@@ -510,11 +510,11 @@ export default function AssistentFrage({
     const zeitQ = (jetzt || new Date()).toISOString();   // JA3 (12.11) : la provenance d'une réponse du Faktenraum (pas d'une citation du manuel), interrupteur josan.woher
     const eintrag = { id: `a${zaehler.current}`, text: kiSatz ? kiSatz.frage : q, e, f: fH || mitWoher(e, f, { welt: w0, kontext, zeit: zeitQ }), zeit: zeitQ, ...(kiSatz ? { kiSatz: kiSatz.satz } : {}) };
     if (!ersetzt) setErgebnis(null);   // revue 11.11 : idem (« Die Anfrage ist gesendet » disparaissait au retour de l IA)
-    setFaden((alt) => (ersetzt ? alt.map((x) => (x.id === ersetzt ? eintrag : x)) : gross ? [...alt, eintrag] : [eintrag]));
+    setFaden((alt) => (ersetzt ? alt.map((x) => (x.id === ersetzt ? eintrag : x)) : gross ? [...alt, eintrag] : [eintrag])); fragen.nach(e, { id: eintrag.id, kontext, welt: w0, nochmal: () => stellen(q, { ersetzt: eintrag.id, ohneKi: true }) });   // S1-FRAGEN : ce qui manque se lit, puis la réponse prend la place de l'attente (AUS : rien)
     //  Audit 11.11 : la réponse en retard de l'IA (`ersetzt`) remplace son attente et ne touche à rien d'autre —
     //  ni au champ où la personne tape déjà la suite, ni à l'onglet qu'elle a ouvert, ni à la lecture en cours.
     if (!ersetzt) { setText(""); setReiter("gespraech"); vorlesenStoppen(); setSpricht(null); }
-    merken(q, fH || f, eintrag.zeit); if (zwei) zwillingAntwort(zwei, kontext, { alt: () => eintrag.f }).then((f2) => fadenSetzen(eintrag.id, { f: f2 })); /* EIN KOPF (S7-EINS) : la réponse parle aussi du cas ouvert dans la ville */ szenarioNachrechnen(e).then((e2) => { if (e2) fadenSetzen(eintrag.id, { e: e2, f: formulieren(e2, sprache) }); }, () => {});   /* Z1 josan:voll_handeln_1213 : « Was wäre wenn <Profil> » — la lecture du simulateur commun (AUS : null, aucun appel) */ // audit 11.11 : le Verlauf garde la réponse MONTRÉE (la citation du manuel, pas le refus qu'elle remplace)
+    if (!fragen.wartet(e)) merken(q, fH || f, eintrag.zeit); if (zwei && !fragen.wartet(e)) zwillingAntwort(zwei, kontext, { alt: () => eintrag.f }).then((f2) => fadenSetzen(eintrag.id, { f: f2 })); /* EIN KOPF (S7-EINS) : la réponse parle aussi du cas ouvert dans la ville */ szenarioNachrechnen(e).then((e2) => { if (e2) fadenSetzen(eintrag.id, { e: e2, f: formulieren(e2, sprache) }); }, () => {});   /* Z1 josan:voll_handeln_1213 : « Was wäre wenn <Profil> » — la lecture du simulateur commun (AUS : null, aucun appel) */ // audit 11.11 : le Verlauf garde la réponse MONTRÉE (la citation du manuel, pas le refus qu'elle remplace)
   };
   const merken = (q, f, zeit) => { const neu = verlaufMerken(sp, verlaufEintrag({ text: q, sprache, art: f.art, saetze: f.saetze, zeit })); if (neu && gross) setVerlauf(neu); };
 
@@ -729,7 +729,7 @@ export default function AssistentFrage({
   };
   const lernenRueckgaengig = (familie) => { lernenZuruecksetzen({ profil: lernProfil, familie }).then((r) => { if (r) setLernStand(r); }, () => {}); };
 
-  const vorschlag = (eintrag, v) => stellen(v.frage || `${lesartSatz(eintrag)}${v.einsetzen}`);
+  const vorschlag = (eintrag, v) => stellen(v.frage || v.ersetzen || `${lesartSatz(eintrag)}${v.einsetzen}`);
   const stern = (q) => { const neu = favoritUmschalten(sp, q); if (neu) setFavoriten(neu); };
 
   // Les exemples : ceux de l'hôte, sinon toutes les questions que CE profil

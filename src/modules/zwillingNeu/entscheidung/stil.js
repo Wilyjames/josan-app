@@ -50,7 +50,7 @@ export const ZNE_CSS = `
 .zne-reihe small{display:block;font-size:var(--fs-sm);color:var(--tx-body)}
 .zne .zne-ruhe{padding:.875rem;border:1px solid var(--linie);border-radius:.875rem;background:var(--flaeche);color:var(--tx-body)}
 .zne .zne-nicht{padding:.625rem .875rem;border:1px dashed var(--st-warn);border-radius:.875rem;color:var(--tx-body);font-size:var(--fs-sm)}
-@media (min-width:45rem){.zne-innen .zne-knopf[data-art=prim]{align-self:flex-start;min-width:14rem}}
+@media (min-width:45rem){.zne-innen .zne-knopf:not([data-art=text]){align-self:flex-start;min-width:14rem}}
 @media (min-width:75rem){.zne{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);align-items:start;gap:1.5rem}}
 `;
 export function stilSetzen(doc = typeof document !== "undefined" ? document : null) {

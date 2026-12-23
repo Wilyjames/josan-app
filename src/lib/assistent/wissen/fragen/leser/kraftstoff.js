@@ -1,0 +1,88 @@
+// JOSAN · Fragen des Katalogs : KRAFTSTOFF (fuel-f1 … fuel-f5). Les calculs sont ceux du Leitstand (belegFehlt, rueckzahlungsFaelle, kraftstoffProBaustelle, plausibilitaet).
+// Le compte d'une personne n'est jamais dit : ni solde, ni montant dû, ni retenue. La source ne les rend même pas.
+import { belegFehlt, belegFehltSeitTagen, betragDerAnfrage, anfrageZeitpunkt, kraftstoffProBaustelle, baustellenkaesten, rueckzahlungsFaelle, istGenehmigt } from "../../../../../modules/kraftstoff/logic.js";
+import { plausibilitaet, plausiUmfeldAus, PLAUSI_WORT } from "../../../../../modules/kraftstoff/plausibilitaet.js";
+import { satz, zahlWort, zeitraum, wochenIn, inZeit, istOrt, istPerson, datum, tagVon, txt, liste, lebt, einmal, euro, nameVon } from "../werkzeug.js";
+
+const FUEL = { view: "fuel" };
+const tag = (a) => { const t = anfrageZeitpunkt(a); return t ? (/T12:00:00$/.test(t) ? t.slice(0, 10) : tagVon(t)) : ""; };
+const wer = (x, a) => txt(a.name) || txt(a.maName) || nameVon(x, a.maId);
+const ort = (a) => txt(a.schichtInfo && a.schichtInfo.baustelle);
+const wofuer = (a) => [ort(a) || (a.besonderheit ? "besondere Fahrt" : ""), datum(tag(a))].filter(Boolean).join(", ");
+/** Les demandes de la question : la personne, la Baustelle, la période dite. */
+const auswahl = (x) => { const z = x.f.zeit.genannt ? zeitraum(x.f) : null; return { z, wo: `${z ? `${z.wort}: ` : ""}`, l: x.q.kraftstoff.anfragen.filter((a) => lebt(a) && istPerson(x, a.name, a.maId) && istOrt(x, ort(a)) && (!z || inZeit(tag(a), z))) }; };
+const seit = (x, a) => { const t = belegFehltSeitTagen(a, x.jetzt); return t ? `, fehlt seit ${zahlWort(t, "Tag", "Tagen")}` : ""; };
+/** Les raisons du jugement ; celles qui portent un montant se disent sans lui. */
+const ohneGeld = (u) => einmal(u.punkte.filter((p) => ["hoch", "mittel"].includes(p.schwere)).map((p) => txt(p.grund)).map((g) => (!g.includes("€") ? g.replaceAll(" — ", ", ") : /belegt/.test(g) ? "Auszahlung und Beleg passen nicht zusammen" : /ohne berechnete/.test(g) ? "hoher Betrag ohne berechnete Strecke" : "der Betrag ist hoch für die Strecke"))).join(", ");
+
+export const KRAFTSTOFF = {
+  "fuel-f1": {
+    titel: "Offene Tankanfragen", quelle: "Kraftstoff (Anfragen)", braucht: ["kraftstoff"],
+    leser(x) {
+      const { l, wo } = auswahl(x), offen = l.filter((a) => a.status === "eingereicht").sort((a, b) => txt(a.createdAt).localeCompare(txt(b.createdAt)));
+      return satz(offen.length ? `${wo}${zahlWort(offen.length, "Tankanfrage wartet", "Tankanfragen warten")} auf eine Entscheidung.` : `${wo}Keine Tankanfrage ist offen.`,
+        offen.map((a) => ({ text: `${wer(x, a)}: ${[wofuer(a), betragDerAnfrage(a) ? "" : "ohne Betrag", datum(tagVon(a.createdAt)) && `eingereicht am ${datum(tagVon(a.createdAt))}`].filter(Boolean).join(", ")}`, ziel: FUEL })), { ziel: FUEL, grenze: "Beträge nenne ich hier nicht." });
+    },
+  },
+  "fuel-f2": {
+    titel: "Fehlende Tankbelege", quelle: "Kraftstoff (Auszahlungen ohne Beleg)", braucht: ["kraftstoff"],
+    leser(x) {
+      const { l, wo } = auswahl(x), f = l.filter((a) => belegFehlt(a, x.jetzt)).sort((a, b) => tag(a).localeCompare(tag(b)));
+      return satz(f.length ? `${wo}${zahlWort(f.length, "Tankbeleg fehlt", "Tankbelege fehlen")}.` : `${wo}Es fehlt kein Tankbeleg.`, f.map((a) => ({ text: `${[wer(x, a), wofuer(a)].filter(Boolean).join(": ")}${seit(x, a)}`, ziel: FUEL })), { ziel: FUEL });
+    },
+  },
+  "fuel-f3": {
+    titel: "Wer schuldet noch etwas", quelle: "Kraftstoff (Belege, Rückzahlungen, Abweichungen)", braucht: ["plan", "kraftstoff"],
+    leser(x) {
+      const K = x.q.kraftstoff, { l, wo } = auswahl(x), drin = new Set(l.map((a) => a.id)), je = new Map(l.map((a) => [a.id, a]));
+      const durch = ({ tag: w, bi, d, pi, name }) => { const r = ((K.durchfuehrung || {})[`${w}_${name}`] || {}).schichten; return !!(r && r[`b${bi}:t${d}:p${pi}`] && r[`b${bi}:t${d}:p${pi}`].status === "nicht_durchgefuehrt"); };
+      const belege = l.filter((a) => belegFehlt(a, x.jetzt));
+      const neu = rueckzahlungsFaelle({ anfragen: l, weeks: x.weeks, rueckzahlungen: K.rueckzahlungen, durchfuehrungNicht: durch });
+      const posten = [
+        ...belege.map((a) => ({ a, was: `Tankbeleg${seit(x, a)}`, geld: false })),
+        ...K.rueckzahlungen.filter((r) => r.status === "offen" && drin.has(r.anfrageId)).map((r) => ({ a: je.get(r.anfrageId), was: "Rückzahlung ist gefordert und offen", geld: true })),
+        ...neu.map((f) => ({ a: f.anfrage, was: `Rückzahlung zu prüfen, ${txt(f.grundLabel).replaceAll(" — ", ", ") || "die Schicht fand nicht statt"}`, geld: null })),
+        ...K.belegdifferenzen.filter((d) => d.status === "offen" && drin.has(d.anfrageId)).map((d) => ({ a: je.get(d.anfrageId), was: "Differenz zwischen Auszahlung und Beleg", geld: true })),
+      ];
+      const n = (g) => einmal(posten.filter((p) => p.geld === g).map((p) => wer(x, p.a))).length, grenze = "Beträge und Konten einer Person zeige ich hier nicht. Sie stehen im Modul Kraftstoff.";
+      if (!posten.length) return satz(`${wo}${x.f.person ? `${x.f.person} schuldet` : "Niemand schuldet"} ${x.f.person ? "keinen Beleg und keinen Betrag" : "einen Beleg oder einen Betrag"}.`, [], { ziel: FUEL });
+      return satz(`${wo}${n(false) ? zahlWort(n(false), "Person schuldet", "Personen schulden") : "Niemand schuldet"} einen Beleg, ${n(true) ? zahlWort(n(true), "Person", "Personen") : "niemand"} einen Betrag${n(null) ? `. Bei ${zahlWort(n(null), "Person", "Personen")} ist eine Rückzahlung zu prüfen` : ""}.`,
+        posten.map((p) => ({ text: `${wer(x, p.a)}: ${p.was}${wofuer(p.a) ? ` (${wofuer(p.a)})` : ""}`, ziel: FUEL })), { ziel: FUEL, grenze });
+    },
+  },
+  "fuel-f4": {
+    titel: "Kraftstoff je Baustelle", quelle: "Kraftstoff (genehmigte Anfragen je Baustelle)", braucht: ["plan", "kraftstoff"],
+    leser(x) {
+      const K = x.q.kraftstoff, z = zeitraum(x.f, "monat");
+      // Les demandes de chaque Kasten du plan, comptées comme dans le dossier de la Baustelle ; une demande de deux Kästen du même chantier ne compte qu'une fois.
+      const S = { anfragen: K.anfragen.filter((a) => lebt(a) && inZeit(tag(a), z)), transaktionen: K.anfragen.map((a) => a.transaktion).filter(Boolean), belege: K.anfragen.map((a) => a.beleg).filter(Boolean) };
+      const je = new Map(), weeks = wochenIn(x, z);
+      for (const k of baustellenkaesten(weeks).filter((b) => istOrt(x, b.title))) {
+        const b = weeks.find((w) => w.tag === k.weekTag).blocks[k.bi], anrs = einmal(liste(b.days).map((d) => d.anr)), r = kraftstoffProBaustelle(S, { namen: [k.title, k.addr], anrs, weekTag: k.weekTag, bi: k.bi, tankbelegZuordnung: K.zuordnung || {} });
+        const m = je.get(k.title) || new Map(); for (const a of r.anfragen) m.set(a.id, a); je.set(k.title, m);
+      }
+      const summe = (m) => [...m.values()].reduce((s, a) => s + Math.round(betragDerAnfrage(a) * 100), 0) / 100, l = [...je].map(([name, m]) => ({ name, n: m.size, geld: summe(m) })).sort((a, b) => b.geld - a.geld), mit = l.filter((e) => e.n);
+      const grenze = `Gezählt sind genehmigte Tankanfragen von Schichten im geladenen Plan${K.zuordnung ? "" : ". Die Zuordnung einzelner Tankbelege konnte ich nicht lesen"}.`;
+      if (x.f.baustelle) {
+        const e = l.find((y) => y.name.toLowerCase() === x.f.baustelle.toLowerCase());
+        if (!e) return satz(`${x.f.baustelle}, ${z.wort}: Die Baustelle steht in dieser Zeit nicht im geladenen Plan.`, [], { ziel: FUEL });
+        return satz(e.n ? `${e.name}, ${z.wort}: Der Kraftstoff hat ${euro(e.geld)} gekostet (${zahlWort(e.n, "Anfrage", "Anfragen")}).` : `${e.name}, ${z.wort}: Es ist keine Tankanfrage genehmigt.`,
+          [...je.get(e.name).values()].sort((a, b) => tag(a).localeCompare(tag(b))).map((a) => ({ text: `${datum(tag(a))}: ${euro(betragDerAnfrage(a))}`, ziel: FUEL })), { ziel: FUEL, grenze });
+      }
+      if (!mit.length) return satz(`${z.wort}: Für keine Baustelle ist eine Tankanfrage genehmigt.`, [], { ziel: FUEL, grenze });
+      return satz(`${z.wort}: Am meisten Kraftstoff kostet ${mit[0].name} mit ${euro(mit[0].geld)}.`, mit.map((e) => ({ text: `${e.name}: ${euro(e.geld)} (${zahlWort(e.n, "Anfrage", "Anfragen")})`, ziel: FUEL })), { ziel: FUEL, grenze });
+    },
+  },
+  "fuel-f5": {
+    titel: "Auffälliges beim Kraftstoff", quelle: "Kraftstoff (Plausibilität der Anfragen und Belege)", braucht: ["kraftstoff"],
+    leser(x) {
+      const { l, wo } = auswahl(x), alle = x.q.kraftstoff.anfragen;
+      // Les demandes à décider et celles payées dont la pièce est là : ce que le Leitstand juge, avec le montant du Beleg.
+      const pruef = l.filter((a) => a.status === "eingereicht" || istGenehmigt(a.status)).map((a) => ({ a, u: plausibilitaet(a, plausiUmfeldAus(a, alle, { ...(a.beleg && a.beleg.belegBetrag != null ? { belegBetrag: a.beleg.belegBetrag } : {}) })) }));
+      const RANG = { kritisch: 0, ungewoehnlich: 1, pruefung: 2 }, f = pruef.filter((e) => e.u.stufe !== "plausibel").sort((a, b) => RANG[a.u.stufe] - RANG[b.u.stufe] || tag(b.a).localeCompare(tag(a.a)));
+      if (!pruef.length) return satz(`${wo}Es gibt keine Tankanfrage zu prüfen.`, [], { ziel: FUEL });
+      return satz(f.length ? `${wo}${f.length} von ${zahlWort(pruef.length, "Tankanfrage", "Tankanfragen")} ${f.length === 1 ? "ist" : "sind"} auffällig.` : `${wo}Bei ${zahlWort(pruef.length, "Tankanfrage", "Tankanfragen")} fällt nichts auf.`,
+        f.map(({ a, u }) => ({ text: `${wer(x, a)}${wofuer(a) ? `, ${wofuer(a)}` : ""}: ${PLAUSI_WORT[u.stufe] || u.stufe}, ${ohneGeld(u)}`, ziel: FUEL })), { ziel: FUEL, ...(f.length ? { grenze: "Die Beträge dazu stehen im Modul Kraftstoff." } : {}) });
+    },
+  },
+};
