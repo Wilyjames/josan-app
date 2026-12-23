@@ -44,3 +44,5 @@ Une livraison qui n'est pas dans la liste (`SAGT`) ne se montre pas elle-même :
 **Dans la page** (`seite/ungelesen.js`) : une partie nommée dans `D2.ng`, ou absente de D3, reçoit une forme vide et entre dans `UNGELESEN` ; chaque bloc qui la montre demande `UNGELESEN` avant d'écrire un nombre. Une lecture cassée qui ne nomme rien échoue, et la dernière bonne page reste. Sans le monde du Rechenkern, la page s'ouvre avec l'heure de la lecture et ne calcule aucune Probe.
 **Message de l'hôte** : `nichtGelesen: [{ was, grund, stand }]`. Une simple phrase est jetée par la page.
 **Épreuves** : `node abnahme/ausfall.mjs <seite> <muster> 1440|390` (page seule) et `node abnahme/ausfall-direkt.mjs <oeff> <muster>` (page dans l'app).
+
+**Une lecture que l'app avale** (elle rend `[]` ou `null`) : l'auteur d'un Teil n'a rien à faire. `frisch.js` surveille les clés `app_state`, `gefallen.js` les tables et les fonctions serveur. Un Teil qui livre lui-même `null` et sa raison le déclare : `sagtSelbst: true`. Une source sans mot humain : une ligne dans `EIGENE` (`gefallen.js`).

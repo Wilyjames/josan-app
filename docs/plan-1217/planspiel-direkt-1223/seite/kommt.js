@@ -172,8 +172,8 @@ function zstat(v) {
 }
 let ZREIHEN = null;
 function zreihen() {
-  if (ZREIHEN) return ZREIHEN; if (!ZEITD || !KOM || !kernDa()) return (ZREIHEN = []);
-  const mh = KOM.montagHeute, l = [], P = ZEITD.plan && ZEITD.plan.wochen.filter(q => q[0] < mh), I = P && ZEITD.ist && ZEITD.ist.wochen.filter(q => q[0] < mh && q[5] && q[2] / q[5] >= IST_AB), TK = ZEITD.tank && tankWochen();   // ohne Wochenplan ist nicht messbar, ob genug Ist-Zeiten da sind
+  if (ZREIHEN) return ZREIHEN; if (!KOM || !kernDa()) return (ZREIHEN = []); const ZD = ZEITD || {};   // ohne Messreihen bleiben die Wochen, die die App selbst festgehalten hat
+  const mh = KOM.montagHeute, l = [], P = ZD.plan && ZD.plan.wochen.filter(q => q[0] < mh), I = P && ZD.ist && ZD.ist.wochen.filter(q => q[0] < mh && q[5] && q[2] / q[5] >= IST_AB), TK = ZD.tank && tankWochen();   // ohne Wochenplan ist nicht messbar, ob genug Ist-Zeiten da sind
   const beleg = (M, N, was) => M ? { nach: (W, T) => znach(M, W, T), zeilenN: W => (N || {})[W] || 0, was, spaetVoll: Object.keys(M).filter(W => W < mh && (N || {})[W] && M[W][0] === N[W]).length } : { was };
   if (P) l.push(Object.assign({ id: 'plan', n: 'Geplante Stunden', q: 'Wochenplan der Kopie: Personen mal Dauer der Schicht', e: 'Std.', geld: false, wochen: P.map(q => [q[0], q[1]]) }, beleg(ZEITD.plan.nach, ZEITD.plan.zeilen, ['Schicht', 'Schichten'])));
   if (I) l.push(Object.assign({ id: 'ist', n: 'Gemeldete Ist-Stunden', q: 'Ist-Zeiten der Mitarbeiter, von Beginn bis Ende, ohne Pause', e: 'Std.', geld: false, wochen: I.map(q => [q[0], q[1]]) }, beleg(ZEITD.ist.nach, ZEITD.ist.zeilen, ['Meldung', 'Meldungen'])));
@@ -223,11 +223,12 @@ const zreihe = id => zreihen().find(r => r.id === id) || null;
 let ZKOST = null;
 function kostenVergleich() {
   if (ZKOST) return ZKOST; if (!ZEITD || !ZEITD.tank || typeof KOSTEN === 'undefined' || !KOSTEN.T) return null;
-  const T = KOSTEN.T, bet = km => zr2(km * (1 + T.toleranz / 100) * T.verbrauch / 100 * T.preis), Z = ZEITD.tank.zeilen, hat = (m, k) => { if (!m.has(k)) m.set(k, []); return m.get(k); };
+  const T = KOSTEN.T, tarifDa = [T.preis, T.verbrauch, T.toleranz].every(Number.isFinite),   /* ohne Preis (nicht gelesen oder fürs Profil verdeckt) keine eigene Schätzung: nie mit 0 gerechnet */
+    bet = km => zr2(km * (1 + T.toleranz / 100) * T.verbrauch / 100 * T.preis), Z = ZEITD.tank.zeilen, hat = (m, k) => { if (!m.has(k)) m.set(k, []); return m.get(k); };
   const A = Z.filter(q => q[6][1] != null && q[6][2] != null).map(q => ({ tag: q[0], est: q[6][1], ist: q[6][2] }));
-  const B = Z.filter(q => q[3] > 0 && q[6][2] != null).map(q => ({ tag: q[0], est: bet(q[3] * 2), ist: q[6][2] }));
+  const B = Z.filter(q => tarifDa && q[3] > 0 && q[6][2] != null).map(q => ({ tag: q[0], est: bet(q[3] * 2), ist: q[6][2] }));
   const eigen = new Map(), je = new Map(), Cl = []; let ohneKm = 0, ohneOrt = 0;
-  for (const tag of [...new Set(Z.map(q => q[0]))].sort()) {                                    // Tag für Tag: Geschätzt wird nur mit dem, was an den Tagen davor da war
+  if (tarifDa) for (const tag of [...new Set(Z.map(q => q[0]))].sort()) {                                    // Tag für Tag: Geschätzt wird nur mit dem, was an den Tagen davor da war
     const heute = Z.filter(q => q[0] === tag);
     for (const q of heute) { if (q[6][2] == null) continue; if (q[2] < 0) { ohneOrt++; continue; } const e = eigen.get(q[1] + '|' + q[2]), k = je.get(q[2]), w = e ? { km: zmed(e), art: 'eigen' } : k ? { km: zmed(k), art: 'geschaetzt' } : null; if (!w) { ohneKm++; continue; } Cl.push({ tag, est: bet(w.km * 2), ist: q[6][2], art: w.art }); }
     for (const q of heute) if (q[3] > 0 && q[2] >= 0) { hat(eigen, q[1] + '|' + q[2]).push(q[3]); hat(je, q[2]).push(q[3]); }
@@ -237,7 +238,7 @@ function kostenVergleich() {
       richtung: l.length && se ? zr1((si - se) / se * 100) : null, nah: l.filter(x => Math.abs(x.ist - x.est) <= Math.max(1, x.est * .05)).length, est: zr2(se), ist: zr2(si), von: l.length ? l[0].tag : null, bis: l.length ? l[l.length - 1].tag : null }; };
   const mitIst = Z.filter(q => q[6][2] != null).length;
   return (ZKOST = { A: sum(A), B: sum(B), C: Object.assign(sum(Cl), { eigen: Cl.filter(x => x.art === 'eigen').length, geschaetzt: Cl.filter(x => x.art === 'geschaetzt').length, ohneKm, ohneOrt }), alle: ZEITD.tank.alle, mitBetrag: Z.length, mitIst, ohneIst: Z.length - mitIst,
-    ohneKmB: Z.filter(q => q[6][2] != null && !(q[3] > 0)).length, belege: ZEITD.tank.belege, belegeMitZahl: ZEITD.tank.belegeMitZahl, bett: ZEITD.bett, tarif: T, von: Z.length ? Z[0][0] : null, bis: Z.length ? Z[Z.length - 1][0] : null });
+    ohneKmB: Z.filter(q => q[6][2] != null && !(q[3] > 0)).length, belege: ZEITD.tank.belege, belegeMitZahl: ZEITD.tank.belegeMitZahl, bett: ZEITD.bett, tarif: T, tarifDa, von: Z.length ? Z[0][0] : null, bis: Z.length ? Z[Z.length - 1][0] : null });
 }
 /* Die Annahmen der Probe (geteilter Stand, stand.js). R.kette() rechnet die laufende Woche mit dem Rechenkern der App und den Annahmen:
    je Bahnhof die Minuten, die durch die Annahmen wegfallen, dazu die Lage der Woche vorher (v, Ausgangsplan) und danach (d). null = es wird gerechnet. */

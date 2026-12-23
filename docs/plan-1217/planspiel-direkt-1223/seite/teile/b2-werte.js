@@ -1,7 +1,7 @@
 const G3 = RE.sh.b[2], g3erl = G3.wo.find(q => q[0] === 'erledigt') || ['', 0, 0];
 function werte() {
   let m; const lv = S.live ? S.live.i : S.modus === 1 ? S.vf : -1;
-  if (lv >= 0 && UNGELESEN.has('verlauf')) m = [['Verlauf', 'nicht gelesen', C.gelb]];
+  if (lv >= 0 && UNGELESEN.has('verlauf')) m = [['Verlauf', NGW, C.gelb]];
   else if (lv >= 0) m = [['Bestätigt', zugesagt(lv), C.mint, '/ ' + GES + ' Schichten'], ['Einträge', NE ? lv + 1 : 0, C.blau, '/ ' + NE], ['Geändert', ZK.pl[lv], C.gelb]];
   else if (S.modus === 2) { const RW = [['Rechnung', 'läuft …', C.lila]];
     if (S.sim === 0) { const r = RF(), l = opts(), o = l[S.opt] || l[0], gW = typeof NEHMEN !== 'undefined' && NEHMEN.werte ? NEHMEN.werte(S.fall, o, l.indexOf(o)) : null;   /* ist ein Weg übernommen, zählen seine Stunden: zugesagt und gesichert getrennt */
@@ -15,7 +15,7 @@ function werte() {
     else m = KOSTEN.werte(); }
   else if (S.modus === 3) { const h = RE.m.kommt.k.h[S.hor]; m = [['Zeitraum', h.t, C.gelb], [h.k === '1h' ? 'Sofort nötig' : 'Fristen', h.n, C.ink], ['Überfällig', RE.m.kommt.k.ue, C.rot]]; }
   else if (S.profil !== 'gf' && RE.pr.l[S.profil]) m = RE.pr.l[S.profil].z.slice(0, 3).map(([n, v, r, x]) => [n, v, r ? C.rot : C.ink, r ? r + ' rot' : S.profil === 'mi' && x && /ohne/.test(x) ? x : '']);
-  else m = [UNGELESEN.has('sh') ? ['Bestätigt', 'nicht gelesen', C.gelb] : ['Bestätigt', /* je Person, wie der Kopf des Wochenplans, sobald die Daten es sagen */ RE.sh.wo.bestaetigt === undefined ? komma(g3erl[2]) : RE.sh.wo.bestaetigt === null ? 'nicht gelesen' : komma(RE.sh.wo.bestaetigt), C.mint, '/ ' + komma(RE.sh.wo.stunden) + ' Std.'], ['Gefährdet', /* nur, was noch zu retten ist: Eine Schicht, die schon vorbei ist, zählt hier nicht mehr */ (w0 => !w0 ? 'läuft …' : !w0.gelesen || !w0.woche ? 'nicht gelesen' : stdM(w0.woche.filter(s => s.bis > ZUSATZ.kern.jetzt).reduce((n, s) => n + s.off, 0)))(R.basis({ art: 'woche' })), C.rot], ['Baustellen', AKTIV.length, C.ink, '/ ' + BS.length]];
+  else m = [UNGELESEN.has('sh') ? ['Bestätigt', NGW, C.gelb] : ['Bestätigt', /* je Person, wie der Kopf des Wochenplans, sobald die Daten es sagen */ RE.sh.wo.bestaetigt === undefined ? komma(g3erl[2]) : RE.sh.wo.bestaetigt === null ? 'nicht gelesen' : komma(RE.sh.wo.bestaetigt), C.mint, '/ ' + komma(RE.sh.wo.stunden) + ' Std.'], ['Gefährdet', /* nur, was noch zu retten ist: Eine Schicht, die schon vorbei ist, zählt hier nicht mehr */ (w0 => !w0 ? 'läuft …' : !w0.gelesen || !w0.woche ? 'nicht gelesen' : stdM(w0.woche.filter(s => s.bis > ZUSATZ.kern.jetzt).reduce((n, s) => n + s.off, 0)))(R.basis({ art: 'woche' })), C.rot], ['Baustellen', AKTIV.length, C.ink, '/ ' + BS.length]];
   const d = S.modus === 0 && S.profil !== 'gf' && !S.live ? 'haus:' + (HAUSVON[DEIN()] || ['zwilling'])[0] : 'bahnhoefe'; $('werte').innerHTML = m.map(([n, v, c, e]) => `<button class="wert" data-do="${n === 'Baustellen' ? 'haus:baustelle' : n === 'Gefährdet' ? 'sim2' : d}" title="Antippen zeigt, was dahinter steht"><small>${n}</small><b style="color:${c || ''}">${v}</b>${e ? `<em>${e}</em>` : ''}</button>`).join('');
   { const W = $('werte'), Z = $('werkzeug'); while (W.children.length > 1 && W.offsetLeft + W.offsetWidth > Z.offsetLeft - 4) W.lastElementChild.remove(); }
 }

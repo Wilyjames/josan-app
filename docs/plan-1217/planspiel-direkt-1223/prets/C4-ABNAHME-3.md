@@ -1,4 +1,22 @@
-EN COURS · ligne 46, le chemin de chaque métier · c4/direkt-abnahme3-1223 @ efdb0c9ff11 · **h95b en ligne (d34c380c434) : BON, le plein écran marche au doigt** · reste à poser : `prets/ABNAHME3-E1-h95.patch`, `prets/ABNAHME3-M3-seite.patch` · h96 : 91 Handgriffe sur 91 ouvrent l'écran prévu à 390 ; un écran est mal choisi (G1)
+EN COURS · ligne 46, le chemin de chaque métier · c4/direkt-abnahme3-1223 @ efdb0c9ff11 · **h95b en ligne (d34c380c434) : BON** · **h96, réunion d'essai 31d3d7ef1dd : direction et Einsatzleiter joués, rien ne bloque** ; à corriger : G1, G2 (direction), P1 à P3 (Einsatzleiter, avant de lui ouvrir la page)
+
+# h96, tête 31d3d7ef1dd : l'Einsatzleiter en entier (23.12.2026, 05:40)
+
+La porte est ouverte pour lui **dans ma copie seulement** ; la vraie reste à la direction et à l'Administrator (décision H2). App montée, base inventée, page du bus.
+
+- **Il entre maintenant** : ville ouverte en 12 à 13 s, 24 maisons à 1440 et 390, 0 erreur de page. `motoren3` et `einst_pult` ne l'arrêtent plus (H2 levé).
+- **0 montant** dans les données de sa page (direction : 90).
+- Handgriffe à 390, un par maison : 12 sur 13 ouvrent l'écran prévu et le Retour rend la même pièce ; le 13e est P3. Onze maisons n'ont rien d'ouvert pour lui.
+- Direction, même tête, à 390 : 23 sur 23 (Teamleiter n'a rien d'ouvert).
+- Les Frist manquantes ont disparu pour l'Einsatzleiter. Restent 15 choses sans l'une des cinq réponses, 5 sans Handgriff, et toutes les cinq disent pourquoi (« Dein Profil hat hier keinen Handgriff »).
+
+| N° | Vu par l'Einsatzleiter | Pour |
+|---|---|---|
+| **P1, trompe** | Finanzen dit « **Alles in Ordnung.** » alors que six pièces sur sept sont « für dein Profil nicht sichtbar ». Chez la direction : « An 1 Stelle geht es nicht weiter, 11 warten. » Piste, non essayée : la règle du vert dans `echt.js` cherche « nicht gelesen », pas « nicht sichtbar ». | COORD2 / C2-KONZEPT-RECHTE |
+| **P2, trompe** | Katalog der Signale : en haut « Die offenen Fälle sind nicht gelesen. », mais trois pièces disent « Hier liegt gerade nichts. » | C2-NICHT-GELESEN |
+| **P3, petit** | Der Zwilling lui propose « In „Abläufe“ klären », puis répond « Dieses Fenster ist für dein Profil nicht offen. » : vrai, mais le bouton ne devrait pas être là. | C2-PLAN-DINGE |
+
+À éclaircir (C2-KONZEPT-RECHTE) : la ville lui dit « QM : für dein Profil nicht sichtbar », alors que le menu de l'app lui montre « Qualitätsmanagement ». Pas creusé.
 
 # h95b EN LIGNE, vérifiée dans son app (23.12.2026, 05:05)
 
@@ -36,7 +54,7 @@ Aux quatre tailles : la page s'ouvre en moins d'une seconde, le plein écran s'o
 
 **V1 et V2 : posés par COORD2 dans la page du bus (2cd18d6d685, 04:22)**, mes deux épreuves y sont vertes. Mon correctif, inutile maintenant, est retiré du bus. La version en ligne garde le défaut jusqu'à la prochaine mise en ligne.
 
-**À poser encore (COORD2)**, à la racine, sur la page de 04:22 :
+**Posés par COORD2 à 04:49 (374ed7e8c00)** ; les deux fichiers sont retirés du bus. Ils contenaient :
 - `git apply …/prets/ABNAHME3-M3-seite.patch` : M3, `echt.js` seul, refait sur cette base. La maison ajoute ce qui manque : « An 4 Stellen geht es nicht weiter, 5 warten. Nicht gelesen: Konten. ». Épreuve verte.
 - `git apply …/prets/ABNAHME3-E1-h95.patch` : E1, `teile/d3-act.js` seul. « Das machst du in der App, im Bildschirm „Wochenplan“. Von hier aus öffnet er sich nicht. » L'écran est nommé pour les 72 sortes de Handgriff de l'exemplaire, d'après la table de l'app (`direkt/gesten/tabelle.js`). Ne se voit que si la page n'a pas reçu les gestes : en h96, `gesten.js` répond avant.
 
