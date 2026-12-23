@@ -1,6 +1,6 @@
 **NE PAS POSER 54342a2c430** (lot 1 seul) : une personne à qui rien ne part pouvait être marquée « Plan gesendet ». Corrigé dans la tête ci-dessous.
 
-PRÊT · lots 1 + 2 · `c4/app-a1-wochenplan-1223` @ 2b8212a2f3d · base 3ad4ba9ac80 (h96d) · aucune migration · deux clés neuves, éteintes : `planung:zutun_vorbei_1223` et `ketten:ersatz_ruhe_1223` (Empfehlung : an pour les deux)
+PRÊT · lots 1 + 2 + 3 · `c4/app-a1-wochenplan-1223` @ 38aae63cdd1 · base 3ad4ba9ac80 (h96d) · aucune migration · deux clés neuves, éteintes : `planung:zutun_vorbei_1223` et `ketten:ersatz_ruhe_1223` (Empfehlung : an pour les deux)
 
 **Ce qui se voit :**
 - Envoi du plan : la fenêtre n'est plus cachée par la bande « Wirkung » ; elle ne demande de justifier que les Schichten qui partent.
@@ -11,18 +11,25 @@ PRÊT · lots 1 + 2 · `c4/app-a1-wochenplan-1223` @ 2b8212a2f3d · base 3ad4ba9
 - Au téléphone, une semaine déjà confirmée n'affiche plus « 3 Schichten warten auf deine Antwort » pendant le chargement ; au bureau, plus de relance possible pendant le chargement.
 - Sollbesetzung : la bande ne compte plus le samedi et le dimanche sans Schicht (« 5 fehlt », plus « 11 »).
 
-Tableau entier, 33 défauts, 32 corrigés : `inventaire/A1-WOCHENPLAN.md`.
+- Lot 3 : « Posten ohne sichere Person » ne dépend plus en silence du profil (R8, R13, R6) ; « Kein Plan gesendet » dit la vraie raison (R15) ; une Schicht retenue ne compte plus « gesendet » quand le reste part.
+
+Tableau entier, 38 défauts, 37 corrigés : `inventaire/A1-WOCHENPLAN.md`.
 
 **À relire en priorité (RECETTE) :**
 1. `planSenden.js` et `nachweisSperre1213.js` : la garde « Nachweis abgelaufen » ne juge plus les jours passés ni les personnes à qui rien ne part. Tout ce qui part à partir d'aujourd'hui reste retenu sans motif de la direction, comme avant.
 2. `lib/woche.js` : un champ de plus dans la forme enregistrée (« auto », place 11 d'une ligne de matériel), écrit seulement sur les lignes GSM-R de l'app.
 3. `rueckgaengig/gsmrGleich.js` : ce que l'annulation accepte comme écrit par l'app elle-même. Toute autre saisie refuse encore.
 
-**Tests, Berlin :** 2 791 fichiers visés (domaine, voisins, lecteurs d'App.jsx), 29 901 cas verts ; puis 459 autres fichiers qui citent App.jsx, 3 588 cas verts. Rouges :
+4. `verwaltung/medizinUrteil.js` : la même porte sert à la paie. Les jugements ne changent pas ; elle ne demande plus quand le profil n'a pas le droit, et ne calcule plus deux fois si rien n'est à demander. Tous les bancs Lohn et Verwaltung verts.
+5. `lib/planKopie.js` : `kopieStempeln` saute les Schichten retenues.
+
+**Tests du lot 3, Berlin :** 1 764 fichiers visés (Lohn, Verwaltung, Einsatzsteuerung, Bestätigung, Rückgängig, Zwilling, lib, V2), 17 514 cas verts, 9 rouges dans 2 fichiers (`lage-desktop-1221`, `ueberwachung-r8`), les 9 mêmes rouges sur la base. UTC : les bancs changés et l'envoi du plan, 0 rouge. Se fusionne sans conflit avec `c4/app-entiere-tete-1223` @ 667948fcc1e.
+
+**Tests des lots 1 et 2, Berlin :** 2 791 fichiers visés (domaine, voisins, lecteurs d'App.jsx), 29 901 cas verts ; puis 459 autres fichiers qui citent App.jsx, 3 588 cas verts. Rouges :
 - `wortlaut-374-den-tag-duplizieren` : à moi, il figeait l'ancien texte de l'annulation ; mis à jour, vert ;
 - `k713-1215`, `p057-lohn-kommunikation` (deux fichiers), `meine-schritte-v2-1215` et `app-kopplung` (délais de 20 s) : rouges sur la base aussi.
 UTC : 391 fichiers du domaine visés, 3 070 cas verts, 0 rouge. Quelques fichiers visés sont exclus par la configuration des tests.
-**Pas joué :** la suite entière, la vraie base, un vrai téléphone. Prouvées sans être rejouées à l'écran : n° 4 (lecture du code seulement, sans test propre), 6, 15, 21, 25, 26, 28, 29, 33 ; en partie : n° 7, 12, 19, 20.
+**Pas joué :** la suite entière, la vraie base, un vrai téléphone. Prouvées sans être rejouées à l'écran : n° 4 (lecture du code seulement, sans test propre), 6, 15, 21, 25, 26, 28, 29, 33, 36, 37 ; en partie : n° 7, 12, 19, 20.
 
 **Gardes :** App.jsx garde ses 22 520 lignes ; mes 19 compléments sont dans une liste fermée (`c2-parcours-1222/_komplemente.js`). Fusionner la branche, ne pas l'écraser en un commit : la garde `ma-optionen-1219` lit l'histoire.
 

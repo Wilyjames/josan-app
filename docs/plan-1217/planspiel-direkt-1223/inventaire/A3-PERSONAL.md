@@ -51,10 +51,11 @@ Mesures : app montée sur le banc `planspiel-abnahme-1222` (monde inventé, clé
 | 43 | R12 (en production aussi) : au changement d'année du compte de congés, taper le même nombre de jours pris enregistrait 0 | Rouge avant | Le formulaire montre tout de suite les valeurs de l'année choisie. Ce qui est à l'écran est enregistré | Test vert, 4 cas | FAIT |
 | 44 | Jours déjà réservés dans la nouvelle année : une correction tapée était ignorée sans le dire | Rouge avant | La correction est enregistrée, l'ancienne année garde ses jours | Test vert | FAIT |
 | 45 | Le motif d'un refus ou d'une annulation partait dans le chat, lu par tout le bureau | Vu sur le banc | « Grund steht im Antrag » ; la personne le lit dans son Antrag et dans sa cloche | Test vert | FAIT |
-| 46 | Einsatzleiter et Verwaltung recevaient du Verlauf l'anniversaire, l'adresse, le téléphone et l'e-mail | Rouge avant, vraies sessions | « — » pour qui n'a pas l'écran Verlauf | Test vert, retour à l'octet | FAIT, clé AUS, migration 20261223520300 |
+| 46 | Le Verlauf gardait en clair l'anniversaire, l'adresse, le téléphone et l'e-mail d'avant et d'après, pour six profils | Rouge avant, vraies sessions | « Telefon geändert » : qui et quand, sans la valeur, pour tous | Test vert, retour à l'octet | FAIT, clé AUS, migration 20261223520300 |
 | 47 | Congé de décembre corrigé en janvier : le report ne bougeait pas | Test clé AUS | Le report suit | Test vert | FAIT, clé AUS |
 | 48 | Après une année d'entrée incomplète, le petit nombre de jours était recopié | Test clé AUS | On repart du droit entier de la fiche | Test vert | FAIT, clé AUS |
 | 49 | Un report négatif tapé était refusé, alors que la règle du 30.11 le permet | Test clé AUS | Accepté, compté, dit à l'écran | Test vert | FAIT, clé AUS |
+| 50 | Congé au prorata : 24 jours, entrée le 15.03, donnait 18, sous le minimum légal | Rouge avant | Jamais sous le minimum légal (§§ 3 à 5 BUrlG) : 23 | Test vert, 17 cas et tous les jours de l'année ; relecture A6 demandée | FAIT, clé AUS |
 
 ## Pour d'autres fenêtres
 
