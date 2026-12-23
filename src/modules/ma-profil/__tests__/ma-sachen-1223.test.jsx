@@ -7,6 +7,7 @@ import { join } from "node:path";
 import { NICHTS_GEAENDERT_TEXT, meldungTag, pushGrundText } from "../profilTexte1223.js";
 import { antragWorum, sonstigeKurz } from "../../antraege/sonstigeKurz.js";
 import { bereichTreffer, karteZeigen, SUCH_BEREICHE } from "../../ma-suche/bereiche.js";
+import { maAuOffen } from "../../abwesenheit/maAu.js";
 import { SEITEN } from "../../../lib/tutorial/seiten.js";
 
 let antwort = async () => ({ data: null, error: null });
@@ -74,6 +75,10 @@ describe("Anträge : Vorschuss et Tausch se voient", () => {
     expect(antragWorum(T, LEUTE)).toBe("Mi 23.12.2026 · Beispielhausen Bf · 07:00 · mit Elif Übungsberg · gestellt am 23.12.2026");
     expect(sonstigeKurz([T], "b", LEUTE)[0]).toMatchObject({ titel: "Tausch-Anfrage an dich", knopf: "Antworten" });
     expect(sonstigeKurz([T, V], "c", LEUTE)).toEqual([]);
+  });
+  it("une Krankmeldung retirée ne demande plus d'AU", () => {
+    const k = { typ: "krank", von: "2027-01-04", bis: "2027-01-05", status: "eingereicht" };
+    expect(maAuOffen(k)).toBe(true); expect(maAuOffen({ ...k, status: "storniert" })).toBe(false); expect(maAuOffen({ ...k, status: "genehmigt" })).toBe(true);
   });
   it("le message rouge part quand le champ est corrigé (Urlaub, Krank) ; pas de champ de fichier natif", () => {
     expect(lies("legacy/App.jsx")).toContain('useEffect(()=>{setFehler("");},[von,bis,detail,betrag]);');
