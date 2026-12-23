@@ -439,14 +439,14 @@ export default function FahrgemeinschaftBereich({ mitarbeiter: alleMitarbeiter =
                         toast && toast(tt("Ausgestiegen"));
                       } catch (e) { toast && toast(e.message, "err"); }
                     })}>
-                    ↩ {m.name || m.maId}</button>))}
-                {darfIchSchreiben && <button className="btn-ghost sm" data-anker="fg-fahrt-loeschen" data-id={f.id} onClick={async () => {
+                    ↩ {m.name || m.maId} {tt("aussteigen")}</button>))}
+                {darfIchSchreiben && <button className="btn-ghost sm" data-anker="fg-fahrt-loeschen" data-id={f.id} title={tt("Fahrt löschen")} aria-label={tt("Fahrt löschen")} onClick={async () => {
                   // 24.09.2026 — la boîte NOMME la Fahrt comme sa carte (Baustelle,
                   // conducteur) : `f.fahrer` n'existe pas sur la Fahrt de l'écran,
                   // elle retombait toujours sur l'UUID (mesuré sur le staging).
                   const a = await frage({
                     titel: tt("Fahrt wirklich löschen?"),
-                    text: `${f.datum || ""} · ${f.baustelle || "—"} · ${f.fahrerName || "—"}`, gefahr: true,
+                    text: `${tagDe(f.datum) || f.datum || ""} · ${f.baustelle || "—"} · ${f.fahrerName || "—"}`, gefahr: true,
                     // ============================================================
                     //  04.09.2026, règle (1) de Proprietaire · audit §B — LA
                     //  CORBEILLE ÉTAIT GARDÉE PLUS SÉVÈREMENT QUE LE DÉFINITIF.

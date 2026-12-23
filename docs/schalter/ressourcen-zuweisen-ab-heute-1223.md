@@ -10,8 +10,8 @@ sie es nicht hatte. Ein Bußgeld vom Montag schlägt so den falschen Fahrer vor.
 - Die freien Betten im Vorschlag zählen ab heute.
 - Ein ganz vergangener Zeitraum (Nachtrag) und ein künftiger bleiben, wie sie sind.
 
-## AUS (Standard)
-Wie bisher: der ganze Zeitraum der Planwoche.
+## Rückweg / Retour: AUS (Standard)
+„aus“ oder nicht gesetzt: wie bisher: der ganze Zeitraum der Planwoche.
 
 ## Technik
 - `app_config.read_from["ressourcen:zuweisen_ab_heute_1223"] = "an"`; fehlt oder anderer Wert: AUS. Keine Migration.
