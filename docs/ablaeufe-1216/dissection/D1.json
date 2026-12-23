@@ -25126,6 +25126,14 @@
    ],
    "raison": "Map.delete en mémoire : un fil auquel le bureau a répondu n'attend plus (komm:ohne_antwort_1223)",
    "teil": "dispoteam"
+  },
+  {
+   "appels": [
+    "src/modules/einsatzsteuerung/components/BaustelleKarte.jsx:23",
+    "src/modules/einsatzsteuerung/components/BaustelleKarte.jsx:24"
+   ],
+   "raison": "lectures (projekteRepository.kataloge, projektierungRepository.auflisten) de la carte de la Baustelle, clé baustelle:karte_1223 AUS",
+   "teil": "einsatz"
   }
  ],
  "ecrans": [

@@ -8,7 +8,7 @@
 import fs from "node:fs";
 import { PGlite } from "@electric-sql/pglite";
 import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
-import { DECOR, SEED, migrationsListe, spielen, supabaseTischrechte } from "../bugs947/l15/_pglite-dekor.js";
+import { DECOR, SEED, migrationsListe, spielen, spielenOhne, supabaseTischrechte } from "../bugs947/l15/_pglite-dekor.js";
 
 export const T2K = "20261108203000_team_anforderungen.sql";
 
@@ -39,7 +39,7 @@ export async function weltAufbauen({ ohne = [] } = {}) {
   const db = new PGlite({ extensions: { pgcrypto } });
   await db.exec(DECOR);
   const ohneNetz = ohne.includes(ABLAUF_MIGRATION);
-  for (const f of migrationsListe()) if (!ohne.includes(f) && !(ohneNetz && (NETZ_MIGRATION.test(f) || NETZ_ABHAENGIG.includes(f)))) await spielen(db, f);
+  for (const f of migrationsListe()) if (!ohne.includes(f) && !(ohneNetz && (NETZ_MIGRATION.test(f) || NETZ_ABHAENGIG.includes(f)))) await (ohne.length ? spielenOhne : spielen)(db, f);
   await db.exec(fs.readFileSync(SEED, "utf8"));
   await supabaseTischrechte(db);
   for (const k of Object.values(KONTEN)) {

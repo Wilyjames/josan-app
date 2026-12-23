@@ -11,7 +11,7 @@
 import { PGlite } from "@electric-sql/pglite";
 import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
 import fs from "node:fs";
-import { DECOR, SEED, migrationsListe, spielen, supabaseTischrechte } from "../bugs947/l15/_pglite-dekor.js";
+import { DECOR, SEED, migrationsListe, spielen, spielenOhne, supabaseTischrechte } from "../bugs947/l15/_pglite-dekor.js";
 
 export const PLAGE = "20261111425";
 export const KONTEN = Object.freeze({
@@ -27,7 +27,7 @@ export const eigeneMigrationen = () => migrationsListe().filter((f) => f.startsW
 export async function basisOhnePlage({ ohne = [] } = {}) {
   const db = new PGlite({ extensions: { pgcrypto } });
   await db.exec(DECOR);
-  for (const f of migrationsListe()) if (!f.startsWith(PLAGE) && !ohne.some((p) => f.startsWith(p))) await spielen(db, f);
+  for (const f of migrationsListe()) if (!f.startsWith(PLAGE) && !ohne.some((p) => f.startsWith(p))) await spielenOhne(db, f);
   await db.exec(fs.readFileSync(SEED, "utf8"));
   await supabaseTischrechte(db);
   await db.query("insert into public.mitarbeiter (name, source_key) values ($1, $2)", [KONTEN.ma.name, KONTEN.ma.maId]);

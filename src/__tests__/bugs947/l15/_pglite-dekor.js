@@ -38,6 +38,21 @@ export async function spielen(db, f) {
   catch (e) { throw new Error(`${f} : ${String(e.message || e).split("\n")[0]}`, { cause: e }); }
 }
 
+/** UN MONDE « SANS » (24.12.2026, P1). Un banc qui compare « avec » et « sans » une migration construit l'arbre moins elle. Les poses strictes (depuis le 21.12.) cherchent
+ *  leur phrase dans le corps d'une fonction et se refusent si elle n'y est pas : sans la migration retirée, elles n'auraient pas pu être posées. Le fichier est alors annulé
+ *  ENTIER et sauté, et `db.ausgelassen` le nomme. Rien d'autre ne passe : une erreur de syntaxe, un fichier d'avant le 21.12. qui se refuse, tout refus du monde complet remontent. */
+const STRENG_AB = "20261221";
+export async function spielenOhne(db, f) {
+  await db.exec("begin");
+  try { await spielen(db, f); await db.exec("commit"); }
+  catch (e) {
+    await db.exec("rollback");
+    const c = e.cause && e.cause.code, selbst = f >= STRENG_AB && (c === "P0001" || c === "55000");   // la migration s'est refusée elle-même (raise)
+    if (!selbst && !/does not exist/.test(String(e.message || e))) throw e;
+    (db.ausgelassen = db.ausgelassen || []).push(String(e.message || e));
+  }
+}
+
 /** LES DROITS DE TABLE QUE SUPABASE POSE PAR DEFAUT, et que les migrations ne
  *  portent donc pas. C'est EXACTEMENT pour cela que la RLS compte : la porte
  *  REST est grande ouverte, seule la policy juge. */

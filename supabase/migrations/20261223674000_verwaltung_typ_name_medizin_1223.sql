@@ -7,6 +7,7 @@
 -- SCHREIBEN : die Dispo schreibt über die Differenz (app_state_ma_einblenden) : ein Name, den sie nicht angefasst hat, bleibt der echte. Dazu verweigert die Garde
 --   jetzt (42501) jedes Schreiben, das den Namen eines solchen Typs ändert, ihn aus dem Papierkorb mit dem Ersatznamen zurückholt oder Typen ohne Nummer ersetzt.
 --   Der Mitarbeiter schreibt state:verwaltung nicht, wie gestern.
+-- GERÄTE : am Ende steigt die Version der Zeile um eins, der Wert bleibt gleich ; jedes Gerät liest sie dann neu und behält keinen alten Namen.
 -- Keine Daten geändert, role_permissions unberührt, zweimal spielbar.
 -- ZURÜCK : supabase/rollback/20261223674000_verwaltung_typ_name_medizin_1223_inverse.sql
 -- BANK : src/__tests__/zwilling-medizin-filter-1223/typ-name-pglite.test.js · NUR GESCHRIEBEN : COORD2 setzt sie.
@@ -85,3 +86,6 @@ begin
   end loop;
 end
 $do$;
+
+-- Die Geräte lesen neu : nur die Nummer der Fassung, der Wert bleibt bis aufs Zeichen.
+update public.app_state set version = version + 1 where key in ('state:verwaltung', 'demo:state:verwaltung');

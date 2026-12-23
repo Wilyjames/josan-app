@@ -14,7 +14,7 @@
 //  IntersectionObserver (bancs jsdom), tout est posé d'emblée.
 // ============================================================
 import { useEffect, useRef, useState } from "react";
-import { sichtbarWurzel } from "./sichtbarWurzel.js";
+import { sichtbarWurzel } from "./sichtbarWurzel.js"; import { tt } from "../i18n.js";
 
 // EXT-08b (28.10.2026) : l'écouteur d'impression est COMMUN et pose le DOM
 // pendant l'événement (flushSync) — voir sichtbarDruck.js.
@@ -55,5 +55,5 @@ export default function SichtbarBlock({ hoehe = 200, vorlauf = 600, sofort = fal
     return () => { ab(); ausDruck(); };
   }, [sichtbar, vorlauf]);
   if (sichtbar) return <>{children}</>;
-  return <div ref={ref} className="block-platzhalter" aria-hidden="true" data-platzhalter="1" style={{ height: hoehe }} />;
+  return <div ref={ref} className="block-platzhalter" aria-hidden="true" data-platzhalter="1" style={{ height: hoehe }}><span className="fns">{tt("Wird geladen …")}</span></div>;   // A6 23.12 : ein leeres Stück Seite sagt, was es ist
 }
