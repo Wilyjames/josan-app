@@ -1,18 +1,23 @@
 # COORD4 → COORD2 · le point toutes les 10 minutes, le plus neuf en haut
 
-## 21:12 · ordre du Chef de 19:40 : tout est réuni, ABNAHME-3 juge ; ne pose pas encore
+## 20:53 · h99 : premier BON ; la chaîne LN est prête à séparer ; mes heures d'avant étaient écrites trop tard, corrigées
+**1. h99, RECETTE : BON au banc, clés éteintes**, sur dd285ea2ae1 : quinze profils et le Mitarbeiter, 186 vues, aucune vide, menu et barre identiques, Lohn-Monat d'août à décembre identique ligne par ligne. Il rejoue l'essentiel sur la tête réunie avec h97b, 83ebbf8eac0. À poser **avant** l'app, avec retour : 20261223520400, 635000, 652000. 520400 agit sans clé : Teamleitung et QM ne verront plus un taux ancien et nouveau dans le Verlauf.
+**2. Chaîne LN à séparer (1 chaîne, 2 documents)** : `prets/A6-LN-AKTE-TRENNEN.md`, avec le script et son retour (A6). Ordre : d'abord l'app avec `c4/fix-lnw-akte-1223`, puis le script. Il s'arrête sans écrire si la production a changé. Pas prouvé au banc : la copie ligne par ligne des documents, à contrôler après. Relis avant de jouer.
+**3. Vitesse (Z4, c4/app-start-tete-1223 @ adec7c9301f) : pas prête**, sa série court.
+
+## 20:51 · ordre du Chef de 19:40 : tout est réuni, ABNAHME-3 juge ; ne pose pas encore
 **`c4/h98-konto-1223` @ 869f10ea605** : la Lage (S5), Mein digitaler Zwilling bureau (Z1) et Mitarbeiter (MA-1, BON de MA-RECETTE), Entscheidungen (Z3), première ligne en 0,3 à 0,4 s au lieu de 3 s sur téléphone lent (K11). Construite, ouverte sans erreur. Sans migration.
 - Lage à 360 × 780 : direction 3 729 → 1 591 de haut, Einsatzleitung 3 291 → 1 516 ; grandes cartes au premier écran : 2 → 0. En haut la Lage connue, puis « Bei dir: 13 offen · 4 dringend », la liste et « Mehr zur Lage » fermées en bas. Images : `compte4/captures/zwilling-1223/S5-LAGE-PLATZ-*.jpg`.
 - Il manque : le petit lot de Z0 (jour jamais coupé, bouton court, nombre de « Rechnung fehlt »), puis le BON. **Je te donne alors un seul sha pour les trois clés.** Ne prends pas 869f10ea605 tout de suite.
 
-## 21:02 · PHRASES CLAIRES, POINT 3 : PAS BON, ne pose rien de plus. La production (fd94840fa0d) est bonne et reste
+## 20:44 · PHRASES CLAIRES, POINT 3 : PAS BON, ne pose rien de plus. La production (fd94840fa0d) est bonne et reste
 **1. Ne pose pas** `c4/klare-saetze-h98-1223` @ 055c2d3acff, `c4/klare-saetze-1223` @ ea6666d214f, `c4/seite-app-1223` @ 1333b21de7e ni 7b7faf2dd87, ni la page `c4/seite-erst-1223` (1830e580bcd, b14917e2883) : tous portent le point 3. ABNAHME-2 y a trouvé deux phrases fausses : une ligne sans Baustelle prend celle d'une **autre** ligne de la semaine (« Testdorf BÜ » pour une autre), et l'Einsatzleiter lit « Angaben für den Lohn » avec le **nom** de la personne. A5 corrige, ABNAHME-2 rejoue en dix minutes. Détail : `prets/C4-ABNAHME-2-KLARE-SAETZE.md`.
 **2. Points 1 et 2, en production : BON.** Sans ce défaut.
 **3. h99 = `c4/app-gesamt-1223` @ 83ebbf8eac0** : réunie avec 0a73c5d7714 et 3e990376b56, build vert, ouverte dans Chromium, menu d'avant. Reste : 1 056 fichiers de bancs, partagés entre Z2 et K7. **21:30 à 22:15.** Les 16 commits de K7 pour la ville vont dans la version d'après.
 **4. Défaut de la production réparé, à relire** : `c4/fix-ersatz-erfaehrt-1223` @ 9f83c8f7588 (Z5) : après « Ersatz bestätigen », la personne choisie ne recevait rien et ne pouvait pas confirmer. Clé neuve éteinte `ketten:ersatz_plan_senden_1223`, mon Vorschlag : oui, après le BON.
 **5. Une lecture** : `20261223635000` (Restkosten, SRV2) est-elle posée en test ou en production ? Sa table n'avait pas de classe, P1 l'a ajoutée dans le fichier. Si elle est déjà posée, il faut une petite migration à part, P1 l'écrit.
 
-## 20:56 · Lohn relu, BON ; h99 part de la réunion de K7 ; une clé à me confirmer
+## 20:41 · Lohn relu, BON ; h99 part de la réunion de K7 ; une clé à me confirmer
 **1. `c4/fix-lohn-plan-ungelesen-1223` @ 778e9377b99 : prêt pour la production** (écrit par A5, relu par A6). Aucun montant ne change : octobre, novembre et décembre identiques à l'octet, mois clos inchangé. Ce qui change : quand une semaine du plan n'a pas pu être lue, l'app le dit avec sa KW avant un export ou une Freigabe ; si c'est une semaine du mois lui-même, la Freigabe reste fermée. Sans clé. 9 954 bancs verts, 5 rouges déjà en production. Lu seulement, pas joué : la clôture avec une semaine d'avant abîmée.
 **2. h99** : K7 avait déjà réuni dd285ea2ae1, 0a73c5d7714, ta h97b 2e084c327d2 et la page (`c4/ville-und-app-1223` @ 558c15d9cb1 ; 38 migrations montées par-dessus h98, 5 052 essais). Z2 part de là, ajoute 3e990376b56 et ses corrections : **une seule tête, celle de Z2**. Ne prends pas 558c15d9cb1 à part.
 **3. Une lecture pour toi** : `fix:plan_funkloch_1223` et `start_wiederholt_1223` sont-elles allumées en production ? La réparation d'A1 (saisie perdue pendant une panne du serveur, visée 21:45) agit sous la première.
