@@ -11136,8 +11136,8 @@
     }
    ],
    "endSignal": {
-    "was": "statut « pruefung » / « kollege » / « entfallen » / restauré (src/modules/antraege/repository.js:993, 1415, 1083, 1348)",
-    "beleg": "src/modules/antraege/repository.js:993"
+    "was": "statut « pruefung » / « kollege » / « entfallen » / restauré (src/modules/antraege/repository.js:991, 1415, 1083, 1348)",
+    "beleg": "src/modules/antraege/repository.js:991"
    },
    "weiter": [
     "D4.antraege.tauschEntscheiden",
@@ -11178,8 +11178,8 @@
     }
    ],
    "endSignal": {
-    "was": "check-in écrit (src/modules/antraege/repository.js:1603) et ma_checkin_status.vor_ort_am (RPC ma_status_melden)",
-    "beleg": "src/modules/antraege/repository.js:1603"
+    "was": "check-in écrit (src/modules/antraege/repository.js:1601) et ma_checkin_status.vor_ort_am (RPC ma_status_melden)",
+    "beleg": "src/modules/antraege/repository.js:1601"
    },
    "weiter": [
     "D4.antraege.checkinKorrigieren"
@@ -11336,8 +11336,8 @@
     }
    ],
    "endSignal": {
-    "was": "statut « umgesetzt » (src/modules/antraege/repository.js:748) et plan écrit (src/legacy/App.jsx:5049)",
-    "beleg": "src/modules/antraege/repository.js:748"
+    "was": "statut « umgesetzt » (src/modules/antraege/repository.js:746) et plan écrit (src/legacy/App.jsx:5049)",
+    "beleg": "src/modules/antraege/repository.js:746"
    },
    "weiter": [
     "D4.antraege.antragKorrigieren",
@@ -12243,8 +12243,8 @@
     }
    ],
    "endSignal": {
-    "was": "src/modules/chat/teamRechte.js:64 (message posé dans team_alle_nachrichten)",
-    "beleg": "src/modules/chat/teamRechte.js:64"
+    "was": "src/modules/chat/teamRechte.js:61 (message posé dans team_alle_nachrichten)",
+    "beleg": "src/modules/chat/teamRechte.js:61"
    },
    "weiter": [
     "D4.chat.alleModeration"

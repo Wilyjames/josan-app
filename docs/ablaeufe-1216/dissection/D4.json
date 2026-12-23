@@ -23235,7 +23235,7 @@
      "soll": false
     }
    ],
-   "endSignal": "src/modules/chat/teamRechte.js:64 (message posé dans team_alle_nachrichten)",
+   "endSignal": "src/modules/chat/teamRechte.js:61 (message posé dans team_alle_nachrichten)",
    "kette": "rien ne le démarre",
    "schritte": [
     {
@@ -27942,7 +27942,7 @@
      "soll": false
     }
    ],
-   "endSignal": "statut « umgesetzt » (src/modules/antraege/repository.js:748) et plan écrit (src/legacy/App.jsx:5049)",
+   "endSignal": "statut « umgesetzt » (src/modules/antraege/repository.js:746) et plan écrit (src/legacy/App.jsx:5049)",
    "schutz": [
     {
      "ou": "src/modules/autopilotPlanung/tauschAuto.js:21",
@@ -28060,7 +28060,7 @@
      "soll": false
     }
    ],
-   "endSignal": "statut « pruefung » / « kollege » / « entfallen » / restauré (src/modules/antraege/repository.js:993, 1415, 1083, 1348)",
+   "endSignal": "statut « pruefung » / « kollege » / « entfallen » / restauré (src/modules/antraege/repository.js:991, 1415, 1083, 1348)",
    "schutz": [],
    "trous": [],
    "alt": [],
@@ -28347,7 +28347,7 @@
      "soll": false
     }
    ],
-   "endSignal": "check-in écrit (src/modules/antraege/repository.js:1603) et ma_checkin_status.vor_ort_am (RPC ma_status_melden)",
+   "endSignal": "check-in écrit (src/modules/antraege/repository.js:1601) et ma_checkin_status.vor_ort_am (RPC ma_status_melden)",
    "schutz": [
     {
      "ou": "supabase/migrations/20261214140000_autopilot_terrain.sql:145",
