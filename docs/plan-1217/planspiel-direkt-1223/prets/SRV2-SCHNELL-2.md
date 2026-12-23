@@ -1,6 +1,6 @@
 # SRV2-SCHNELL, deuxième partie
 
-**En une phrase : trois migrations et trois clés éteintes sont prêtes. La Lage passe d'environ 60 à 36 lectures par ouverture, le journal ne ralentit plus quand il grossit, et la photo de sauvegarde ne recopie plus les fichiers. Rien n'est posé, rien n'est effacé.**
+**En une phrase : trois migrations et trois clés éteintes sont prêtes. La Lage passe d'environ 60 à 36 lectures par ouverture, le journal ne ralentit plus quand il grossit, et la photo de sauvegarde peut se faire sans les fichiers. Rien n'est posé, rien n'est effacé.**
 
 ## À prendre
 | Quoi | Branche et sha | Base |
@@ -93,18 +93,27 @@ Les avis ne ralentissent aucun appel mesuré.
 **Journal (`event_log`) :** rangé par mois, et `s2_aufbewahrung_purgen` retire déjà chaque mois ce qui a plus de 6 mois. Rien à ajouter.
 **Avis (`notifications`) :** la même tâche retire ceux de plus de 6 mois. Une autre tâche retire les avis lus de plus de 90 jours, mais sa clé `notifications:purge_gelesen_1216` n'est pas dans la liste des clés de production que j'ai. **Elle efface des données : au Chef de décider.** Comme les avis ne ralentissent rien, ce n'est pas pressé.
 
-## 4. `app_state` : 202 Mo
-Lecture en nombres pour COORD2 : `SRV2-SCHNELL-magasin.sql` (tailles et nombres par famille, aucune valeur).
+## 4. `app_state` : 202 Mo, ce sont les fichiers
+**Ma première idée était fausse.** Je croyais à des photos de sauvegarde. Les nombres de production (COORD2, 23.12., 14:31) disent autre chose : aucune photo complète dans `backup:`.
 
-**Trouvé dans le code ; les nombres de production doivent encore le confirmer :**
-1. `backup:vor_monat_oeffnen:latest`, `backup:admin_reset:latest` et `backup:werksreset:latest` gardent chacune une photo de toute la maison dans une seule valeur, contenu de tous les fichiers `file:` compris. Chaque fichier y est donc écrit une fois de plus par photo.
-2. Une photo plus lourde n'est jamais remplacée par une plus légère : elle ne peut que grossir.
-3. Les `file:` eux-mêmes augmentent : 69 le 13.11., 165 le 30.11. ; taille permise passée de 2,5 à 4 Mo le 17.11.
-4. Des blobs `state:` existent aussi ligne par ligne dans les tables `kv_zeilen`.
+| Production | Nombre | Taille |
+|---|---|---|
+| Fichiers `file:*` | 269 | 148 Mo sur 202, environ 73 % |
+| dont octobre / novembre / décembre (jusqu'au 23) | 52 / 121 / 95 | 39 / 64 / 45 Mo |
+| dont PDF / photos | | 104 / 42 Mo |
+| Copies en trop du même fichier | 25 | 20 Mo |
+| Tout le reste du magasin | 455 clés | 54 Mo |
 
-**Correction de la cause (1 et 2) :** clé `sicherung:ohne_dateien_1223`. La photo garde les données, compte les fichiers et dit qu'ils n'y sont pas ; le poids se compare sur les données seules. Conséquence à savoir : une telle photo ne ramène pas un fichier effacé. C'est pourquoi la sauvegarde de nuit de SRV3 devrait être posée avant.
-**Rien n'est effacé par nous :** les vieilles photos restent jusqu'à la prochaine photo du même nom, qui la remplace, comme aujourd'hui.
-**Pas encore proposé :** le point 4 et les `backup:okt-umschluesseln:*`. J'attends les nombres.
+**Pourquoi :** les clés `dateien_file` et `dateien_foto` sont sur « dual » en production. Chaque fichier est donc écrit deux fois : dans `app_state` et dans le stockage de fichiers (`kv-dateien`). Le passage vers le stockage, commencé le 27.10., s'est arrêté là. À ce rythme, le magasin prend environ 60 Mo par mois.
+
+**Proposition, dans cet ordre :**
+1. **Compter :** COORD2 lance `SRV2-SCHNELL-magasin-2.sql` (lecture seule). `sans_objet`, `taille_inconnue`, `autre_taille`, `abweichend` et `ohne_objekt` doivent être à 0. Sinon, l'outil existant `scripts/w2-kv/dateien-uebernahme.mjs` dépose ce qui manque ; il n'écrit jamais dans `app_state`.
+2. **Lire dans le stockage :** `dateien_file` passe de « dual » à « storage », staging d'abord, avec l'accord du Chef (étapes dans `docs/EXT-28-STORAGE.md`, 6.5). Le code existe : il compare l'empreinte et relit le magasin au moindre écart. Retour : remettre « dual », effet immédiat. Les fichiers ne passent plus par la base à la lecture, mais **le magasin ne rétrécit pas encore**.
+3. **Ne garder qu'un renvoi dans le magasin :** c'est le seul pas qui libère la place. **Il n'est pas écrit.** Il retire des octets de la base, donc il faut la décision du Chef, et une sauvegarde de nuit qui prend aussi le stockage de fichiers. Pas avant plusieurs jours sans écart au pas 2.
+
+**Pas la peine d'y toucher :** ce qui est écrit à la fois dans le magasin et dans les tables (`state:dokumente` 2,6 Mo, `state:msgs` 1,6 Mo).
+**Copies en trop :** l'app sait déjà ne ranger un fichier qu'une fois, mais seuls les Leistungsnachweise et l'AU s'en servent. N3 dit si de nouvelles copies arrivent encore ; je propose une correction seulement dans ce cas.
+**Clé `sicherung:ohne_dateien_1223` :** elle ne corrige pas les 202 Mo d'aujourd'hui. C'est une précaution pour le jour où une photo complète serait prise. Elle peut rester éteinte.
 
 ## Tests
 Les rouges restants ont été rejoués sur la base : ils y sont aussi.
