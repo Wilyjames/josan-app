@@ -904,7 +904,7 @@ function StammTextFeld({wert="",anzeigen=(v)=>String(v??""),normalisieren=(v)=>v
   // parti. Le champ du DOM porte toujours la frappe la plus récente.
   const speichern=(e)=>{const roh=e&&e.target&&typeof e.target.value==="string"?e.target.value:text;
     const neu=normalisieren(roh);setText(anzeigen(neu));
-    if(neu!==normalisieren(wert))onSpeichern&&onSpeichern(neu);};
+    if(neu!==normalisieren(wert)&&onSpeichern)Promise.resolve(onSpeichern(neu)).then(ok=>{if(ok===false)setText(extern);},()=>{});};
   return <input {...props} ref={ref} value={text} onChange={e=>setText(e.target.value)} onBlur={speichern}
     onKeyDown={e=>{if(e.key==="Enter")e.currentTarget.blur();}}/>;
 }
