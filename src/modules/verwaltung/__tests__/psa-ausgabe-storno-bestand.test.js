@@ -71,7 +71,7 @@ describe("① AUS = aujourd'hui", () => {
     expect(renderToStaticMarkup(createElement(PsaAusgabeErfassen, { mitarbeiter: MA, artikel: art, an: true, darfSchreiben: true, start: START }))).toBe(BASIS.buero);
     expect(renderToStaticMarkup(createElement(PsaAusgabeErfassen, { mitarbeiter: MA, artikel: art, an: true, darfSchreiben: true, start: START, storno: false }))).toBe(BASIS.buero);
     expect(renderToStaticMarkup(createElement(PsaAusgabeErfassen, { mitarbeiter: MA, an: true, darfSchreiben: false, start: START }))).toBe(BASIS.leser);
-    expect(renderToStaticMarkup(createElement(PsaAusgabeUnterschreiben, { person: { maId: "m-1" }, an: true, start: START }))).toBe(BASIS.ma);
+    expect(renderToStaticMarkup(createElement(PsaAusgabeUnterschreiben, { person: { maId: "m-1" }, an: true, start: START })).replace(/<small [^>]*psa-ausgabe\.satz">[^<]*<\/small>/g, "")).toBe(BASIS.ma);   // MA-2 23.12. : der eine gewollte Satz
     expect(BASIS.buero).not.toMatch(/Stornieren|storniert|Bestand/);
   });
 

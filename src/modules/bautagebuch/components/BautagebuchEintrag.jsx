@@ -12,7 +12,7 @@ import { tt } from "../../../i18n.js";
 import { prepFile, anhangOderOhneNetz } from "../../../lib/files.js";
 import { isoDay } from "../../../lib/dates.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   // pas de <select> natif : la liste maison
-import { bautagebuchRepository, wacheStarten, ausstehend, abgelehnt, abgelehntVerstanden, aufAenderung, ortSchluessel } from "../repository.js"; import { abgelehnterEntwurf } from "../abgelehntEntwurf.js";
+import { bautagebuchRepository, wacheStarten, ausstehend, abgelehnt, abgelehntVerstanden, aufAenderung, ortSchluessel } from "../repository.js"; import { abgelehnterEntwurf } from "../abgelehntEntwurf.js"; import { bautagebuchSatz } from "../../ma/infoSatz.js";
 import {
   WETTER, BEHINDERUNG_ARTEN, FOTOS_JE_EINTRAG_SAKRA, OHNE_NETZ_TEXT, FOTOS_NACHREICHEN_TEXT,
   eintragFehler, eintragFormen, personalAusSchicht, elementId, neueEintragId, tagDe,
@@ -57,7 +57,7 @@ function BautagebuchBlatt({ schicht, me, onClose, toast = null }) {
   // (le brouillon part à la reconnexion) ; tout autre refus de `schichtLesen` se dit, et l'envoi attend une relecture
   // réussie : sinon le formulaire vide remplaçait, champ par champ, l'entrée déjà écrite (par lui ou l'Einsatzleitung).
   const [lesFehler, setLesFehler] = useState("");
-  const [lesRunde, setLesRunde] = useState(0);
+  const [lesRunde, setLesRunde] = useState(0); const [da, setDa] = useState();   // undefined = (noch) nicht gelesen : dann sagt der Schirm nichts
   const patch = (p) => { setF((x) => ({ ...x, ...p })); setFehler(""); };
 
   useEffect(() => {
@@ -66,7 +66,7 @@ function BautagebuchBlatt({ schicht, me, onClose, toast = null }) {
     let lebt = true;
     // l'entrée déjà écrite (par lui ou par l'Einsatzleitung) : on la complète, on n'en crée pas une seconde
     if (!ausstehend().some((x) => ortSchluessel(x) === k))
-      bautagebuchRepository.schichtLesen(ort).then((e) => { if (!lebt) return; setLesFehler(""); if (e) { idRef.current = e.id; if (!start.zurueck) setF(ausServer(e)); } })
+      bautagebuchRepository.schichtLesen(ort).then((e) => { if (!lebt) return; setLesFehler(""); setDa(e || null); if (e) { idRef.current = e.id; if (!start.zurueck) setF(ausServer(e)); } })
         .catch((e) => { if (lebt && !(e && e.ohneNetz)) setLesFehler(klartextBreit((e && e.message) || tt("Bautagebuch nicht lesbar"))); /* hors ligne : le formulaire vide */ });
     return () => { lebt = false; ab(); };
   }, [k, lesRunde]);   // eslint-disable-line react-hooks/exhaustive-deps
@@ -132,6 +132,7 @@ function BautagebuchBlatt({ schicht, me, onClose, toast = null }) {
             {wartet && <p className="mx-info"><span>{tt(OHNE_NETZ_TEXT)}</span></p>}
             {lesFehler && <p className="mx-sd-warn sm" role="alert" data-anker="bautagebuch.lesefehler">{tt("Der Eintrag dieses Tages konnte nicht gelesen werden — erst nach dem Lesen kann gespeichert werden.")} {lesFehler} <button type="button" className="mx-lnk" onClick={() => setLesRunde((n) => n + 1)}>{tt("Erneut versuchen")}</button></p>}
             {abg && <p className="mx-sd-warn sm" role="alert">{tt("Vom Server abgelehnt")}: {abg.grund} <button type="button" className="mx-lnk" onClick={() => abgelehntVerstanden(k)}>{tt("Verstanden")}</button></p>}
+            {da !== undefined && !wartet && !abg && !lesFehler && <p className="mx-hint2" data-anker="bautagebuch.stand">{tt(bautagebuchSatz(da, { datum: schicht.dd ? isoDay(new Date(schicht.dd)) : "", von: schicht.von, bis: schicht.bis }))}</p>}
             <div className="mx-fld"><span>{tt("Wetter")}</span>
               <div className="mx-seg mtz" role="radiogroup" aria-label={tt("Wetter")}>
                 {WETTER.map((w) => <button key={w} type="button" style={ZIEL} aria-pressed={f.wetter === w} data-wetter={w} onClick={() => patch({ wetter: f.wetter === w ? "" : w })}>{tt(w)}</button>)}
