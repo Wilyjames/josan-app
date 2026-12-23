@@ -88,3 +88,29 @@ describe('Klare Sätze: alte und neue Zeilen besser gelesen', () => {
     expect(T('system', 'demo_global_an')).toBe('Demo-Modus eingeschaltet: für die ganze Firma'); expect(T('chat', 'faden_archiviert', { ref: 'k' })).toBe('Unterhaltung archiviert: der Inhalt bleibt geschlossen')
   })
 })
+
+describe('ABNAHME-2: keine Zeile borgt sich etwas bei einer anderen', () => {
+  const w2 = { wochen: [{ tag: W, blocks: [{ titles: ['Testdorf BÜ'] }, { titles: ['Musterstadt Gbf'] }] }] }
+  let n = 0; const E = (domaene, aktion, x = {}) => ({ ts: new Date(Date.UTC(2026, 11, 22, 9, n++)).toISOString(), domaene, aktion, rolle: 'einsatzleiter', akteur: 'Erika Eins', ref: W, details: {}, ...x })
+  const nimmt = (akteur, kasten) => E('plan', 'plan_kasten_uebernommen', { akteur, details: { tag: W, kasten } }), alle = (l, x = {}) => verlaufForm(l, { ...welt, ...w2, ...x }, mod).ereignisse
+  it('zwei Baustellen in derselben Woche: abgegeben ohne Baustelle heißt „steht nicht im Verlauf“', () => {
+    const l = alle([nimmt('Erika Eins', 'Testdorf BÜ'), nimmt('Theo Zwei', 'Musterstadt Gbf'), nimmt('Theo Zwei', 'Testdorf BÜ'), E('plan', 'plan_kasten_freigegeben', { akteur: 'Theo Zwei', details: { tag: W } }), E('plan', 'plan_kasten_freigegeben', { akteur: 'Max Drei', details: { tag: W } })])
+    for (const e of l.slice(3)) { expect(e.text).toBe('Planung abgegeben: Baustelle steht nicht im Verlauf, KW 52'); expect(e.baustelle).toBeUndefined() }
+  })
+  it('gelöschte Zeile, kopierte Woche, halb gespeichert: nie Baustelle oder Person der Nachbarzeile', () => {
+    const l = alle([nimmt('Erika Eins', 'Testdorf BÜ'), E('plan', 'aenderung_uebertragen', { details: { woche: W, baustelle: 'Testdorf BÜ', maId: 'ada' } }), E('plan', 'personenzeile_geloescht', { vorher: 'Bela Neu', details: { bi: 1, pi: 0, grund: 'x' } }), E('plan', 'woche_kopiert', { vorher: W, nachher: W }), E('plan', 'plan_halb_gespeichert', { details: { tag: W } })]).slice(2)
+    expect(l.length).toBe(3); expect(JSON.stringify(l)).not.toMatch(/Testdorf|Ada/); expect(l.map((e) => e.text)).toEqual(['Personenzeile gelöscht: Baustelle steht nicht im Verlauf, KW 52', 'Woche kopiert: KW 52', 'Plan nur teilweise gespeichert: KW 52'])
+  })
+  it('auch bei gleicher Nummer: Baustelle, Tag und Person kommen nie aus einer anderen Zeile', () => {
+    const l = alle([E('kraftstoff', 'anfrage_eingereicht', { ref: 'a9', details: { mitarbeiter: 'ada', baustelle: 'Testdorf BÜ' } }), E('kraftstoff', 'anfrage_angenommen', { ref: 'a9' })]); expect(l[1].text).not.toMatch(/Ada|Testdorf/); expect(l[1].baustelle).toBeUndefined()
+  })
+  it('Lohn: Name und Thema nur für den, der diese Angaben schon sieht', () => {
+    const z = () => [E('stammdaten', 'mitarbeiter_geaendert', { ref: 'ada', vorher: '1', nachher: '2', details: { feld: 'telefon' } }), E('stammdaten', 'mitarbeiter_geaendert', { ref: 'ada', vorher: '1', nachher: '2', details: { feld: 'stundenlohn', name: 'Ada Alt' } })]
+    const zu = alle(z())[1]; expect(zu.text).toBe('Daten einer Person geändert: der Inhalt bleibt geschlossen'); expect(JSON.stringify(zu)).not.toMatch(/Ada|ada|Lohn/)
+    expect(alle(z(), { darfLohn: true })[1].text).toBe('Daten einer Person geändert: Angaben für den Lohn, Ada Alt')
+  })
+  it('ein Punkt nach dem Datum, ein Doppelpunkt je Satz', () => {
+    const [e] = alle([E('plan', 'schicht_entfernt', { vorher: 'Ada Alt', details: { woche: W, block: 1, tag: 4, baustelle: 'Musterstadt Gbf' } })]); expect(e.text).toBe('Ada Alt aus der Schicht genommen: Musterstadt Gbf, Fr 25.12. Der Platz ist offen.')
+    expect(alle([E('projekte', 'checkliste_punkt_geprueft', { ref: '2026-014' })])[0].text).toBe('Checkliste, Abzeichnung geändert: Akte 2026-014')
+  })
+})

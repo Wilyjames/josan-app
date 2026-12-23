@@ -87,7 +87,7 @@ export function echteEreignisse(liste, { jahr, heute = '', nameVon = () => null,
     const hat = (y) => y.g.zurueck.some((p) => y.alt && gleich(p, y.alt))
     const folge = []; if (x.alt && f.some(hat)) folge.push(`Die Zusage von ${name2(x.alt)} gilt nicht mehr`)
     if (x.neu && /^(tausch|rein|funktion)$/.test(x.art)) { const q = f.map((y) => (y.g.e.roh.b == null ? null : zusage(y.g.e.roh.woche, y.g.e.roh.b, y.g.e.roh.ti, y.neu))).filter((v) => v != null); if (q.length) folge.push(`${NAME(x.neu)} hat ${q.every(Boolean) ? 'zugesagt' : q.some(Boolean) ? 'erst für einen Teil zugesagt' : 'noch nicht zugesagt'}`) }
-    const pl = x.art === 'raus' ? platz(f) : '', o = { ...e, art: ART[x.art], text: `${vorn}: ${ort}${pl ? '. ' + pl : ''}`, wer: z.wer || null, was: x.art, kopf: vorn + fn }
+    const pl = x.art === 'raus' ? platz(f) : '', o = { ...e, art: ART[x.art], text: `${vorn}: ${ort}${pl ? (ort.endsWith('.') ? ' ' : '. ') + pl : ''}`, wer: z.wer || null, was: x.art, kopf: vorn + fn }
     if (pl) o.platz = pl
     delete o.roh; delete o.person; delete o.personId; if (person && person.n) o.person = person.n; if (person && person.id) o.personId = person.id
     if (x.alt && x.neu) { o.alt = x.alt.n || null; if (x.alt.id) o.altId = x.alt.id }
