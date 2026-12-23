@@ -72,7 +72,7 @@ export function kartelesen(datei) {
   return aus;
 }
 
-export async function bankStarten({ karte, an = [], ohne = [], dist, bauen = !dist, neueWelt = false } = {}) {
+export async function bankStarten({ karte, an = [], ohne = [], dist, bauen = !dist, neueWelt = false, nachSchreiben = null, weltFertig = null } = {}) {
   if (!karte) throw new Error("karte : le fichier des clés de la prod manque (docs/plan-1217/controle/CLES-PROD-….tsv du bus)");
   const DIST = bauen ? appBauen({ dist }) : path.resolve(dist);
   const server = http.createServer((req, res) => {
@@ -83,6 +83,7 @@ export async function bankStarten({ karte, an = [], ohne = [], dist, bauen = !di
   await new Promise((r) => server.listen(0, "127.0.0.1", r));
   const APP = `http://bank.staging.localhost:${server.address().port}`;
   const db = await weltHolen({ neu: neueWelt });
+  if (weltFertig) await weltFertig(db);   // un banc ajuste son monde après la semaine commune
   const erwartet = ((await db.query("select value from public.app_config where key = 'abnahme_erwartet'")).rows[0] || {}).value || null;   // ce que woche.mjs a posé : l'écran doit dire la même chose
   const welt0 = (await db.query("select value from public.app_config where key = 'read_from'")).rows[0].value;
   const kartePosen = async (mehr = an, weg = ohne) => {
@@ -100,8 +101,8 @@ export async function bankStarten({ karte, an = [], ohne = [], dist, bauen = !di
     const ctx = await browser.newContext({ viewport: { width: breite, height: hoehe || (mobil ? 844 : 900) }, serviceWorkers: "block", timezoneId: "Europe/Berlin", locale: "de-DE", hasTouch: mobil, isMobile: mobil, deviceScaleFactor: skala, colorScheme: dunkel ? "dark" : "light" });
     const page = await ctx.newPage();
     if (uhr) await page.clock.install({ time: uhr });
-    const s = { page, ctx, konsole: [], http4: [], schreiben: [], rufe: [], fremd: [], zeiten: {}, stoerung };
-    let offen = 0, letzte = performance.now(); const kanaele = new Map();
+    const s = { drole, konto, rest, page, ctx, konsole: [], http4: [], schreiben: [], rufe: [], fremd: [], zeiten: {}, stoerung };
+    let offen = 0, letzte = performance.now(); const kanaele = new Map(); s.kanaele = kanaele;   // les canaux temps réel ouverts : topic → { ws, arr, jr, pg }
     /** La sonnette du serveur : « la clé K a changé » (table app_state_signal), sans la valeur, comme en vrai. → nombre de canaux joints. */
     s.klingel = (key) => { let n = 0; for (const [topic, k] of kanaele) k.pg.forEach((c, i) => { if (c.table !== "app_state_signal") return; n += 1;
       const payload = { ids: [i + 1], data: { schema: "public", table: c.table, type: "UPDATE", commit_timestamp: new Date().toISOString(), columns: [{ name: "key", type: "text" }], record: { key }, old_record: { key }, errors: null } };
@@ -118,6 +119,7 @@ export async function bankStarten({ karte, an = [], ohne = [], dist, bauen = !di
       const pfad = new URL(url).pathname; offen++; letzte = performance.now(); const t = performance.now(); let a;
       // stoerung(chemin, méthode) → vrai : cette requête tombe en 503 (panne inventée ; s.stoerung se change en route)
       if (s.stoerung && s.stoerung(pfad, r.method())) a = { status: 503, body: '{"message":"Störung (Bank)"}' }; else try { a = await rest.behandeln({ method: r.method(), url, headers: r.headers(), body: r.postData() }); } catch (e) { a = { status: 500, body: JSON.stringify({ message: String(e).slice(0, 200) }) }; }
+      if (nachSchreiben && a.status < 400 && !["GET", "HEAD"].includes(r.method()) && !/\/auth\//.test(pfad)) await nachSchreiben(s, pfad).catch((e) => log("nachSchreiben " + e.message));
       s.rufe.push([r.method(), pfad, Math.round(performance.now() - t)]);
       if (!["GET", "HEAD"].includes(r.method()) && !/\/rpc\/([a-z0-9_]*_lesen|zwilling_verteilung_stempel)$|\/auth\//.test(pfad)) s.schreiben.push({ wann: Date.now(), methode: r.method(), pfad, body: String(r.postData() || "").slice(0, 400) });
       offen--; letzte = performance.now(); if (a.status >= 400) s.http4.push(`${a.status} ${r.method()} ${pfad} ${String(a.body || "").slice(0, 160)}`);
