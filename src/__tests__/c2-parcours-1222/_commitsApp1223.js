@@ -34,4 +34,6 @@ export const FUSIONEN_APP_1223 = Object.freeze([
   "a649d35658a51f88ce680bf7f3c42a4055803017",   // Réunion : ma-tete-1223b @ 128bb9fb1a7 (Mitarbeiter)
   "b41e29191f72cd4a516dd3c9277b312d0f4ba04c",   // Réunion : app-a1-wochenplan @ 3c14b340e21
   "0889cb951f4030b9c2ac8ce8849c2155006d90cd",   // Réunion : a5-mitteilungen @ 01c36446730
+  "0f92953fd457ba605c2cb39dbbd99005393f4b57",   // Réunion : A1 lot 5 dans la grande version ; relue : deux conflits, le côté a6-lot10 pris entier (l'appel d'A1 y était déjà)
+  "19f6ddeb0af0579272a4d406fa66627c8514666d",   // Réunion : h98 @ c22b3c0af98 ; relue : un conflit, la ligne d'A1 (useVorausNachholen) et celle de Z4 (useSpaeter), une de chaque côté
 ]);
