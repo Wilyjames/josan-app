@@ -146,6 +146,8 @@ function ausFakt(f, profil, vertretung, heute, jetzt, dran) {
 
 /** « Aort, Do 24.12.2026, 07:00–15:00 Uhr: Team nicht vollständig » : la carte dit déjà où et quand ; reste la conséquence. */
 const ohneKopf = (satz, ort) => (s(ort) && satz.startsWith(`${s(ort)}, `) ? satz.replace(/^.*? Uhr: /, "") : satz).replace(/^./, (c) => c.toUpperCase());
+/** « 2 Werktage nach der Schicht » : ce jour-là est l'échéance, pas la Schicht. Écrit comme jour, un Nachweis « fehlt » pour une Schicht qui n'a pas eu lieu (RECETTE, 23.12) ; « bis » le dit déjà. */
+const nachFrist = (x) => /^\d+ Werktage? nach /.test(s(x.fristText));
 function ausFall(x, profil, q, heute, jetzt) {
   const [regel] = SORTE[x.sorte] || [null], w = wortVon(regel), iso = s(x.fristIso) || null, tag = isoTag(iso), lohn = x.zustaendig === "lohn" || istLohn(regel);
   const schwere = x.zustand === "blockiert" ? "rot" : "orange", impakt = !regel && schwere === "rot" ? "sicherheit" : regel && regelVon(regel) ? regelVon(regel).impakt : "termin", rang = rangVon({ regel, beginn: iso, tag, impakt, schwere, baustelle: x.baustelle }, heute, jetzt);
@@ -155,7 +157,7 @@ function ausFall(x, profil, q, heute, jetzt) {
   const leute = L(x.personen).length;
   const antrag = lohn ? "" : (/^abwesenheit:(.+)$/.exec(s(x.objekt)) || [])[1] || "", hier = geste && geste.z.view !== "abwesenheiten" ? geste.z : null;   // une demande sans réponse se décide chez « Anträge »
   return {
-    id: s(x.id), art: "fall", was: lohn ? w.was : (iso ? ohneTag(s(x.titel), deTag(tag)) : s(x.titel)), wo: lohn ? null : s(x.baustelle) || (leute > 1 ? null : s(x.person)) || null, wann: wannText(iso, null),
+    id: s(x.id), art: "fall", was: lohn ? w.was : (iso ? ohneTag(s(x.titel), deTag(tag)) : s(x.titel)), wo: lohn ? null : s(x.baustelle) || (leute > 1 ? null : s(x.person)) || null, wann: nachFrist(x) ? null : wannText(iso, null),
     warumDu: warumDu(profil, { fuer: q && q.fuer, traeger: q ? null : x.zustaendig }), folge: lohn ? null : w.folge || (folge ? ohneKopf(s(folge.was), x.baustelle) : null), bis: bisText(iso, heute) || s(x.frist) || null,
     dringend: x.zustand === "blockiert" || (!ohneAbfahrt(impakt) && !!tag && tag <= tagePlus(heute, 1)), ziel: antrag && !hier ? zielVon({ regel: "abwesenheit_offen", ziel: null }, profil) : geste ? geste.z : zielVon({ regel, ziel: null }, profil), quelle: "Planspiel",
     geste: geste ? s(geste.g.name) : w.geste, regel: regel || s(x.sorteId) || s(x.sorte), schwere, anzahl: 1, rang, ids: [s(x.id)], person: lohn ? null : s(x.person) || null, tag, warum: lohn ? null : s(x.was) || s(x.ursache) || null,

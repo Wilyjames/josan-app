@@ -43,7 +43,7 @@ export function startKacheln(kompass, max = START_KACHELN) {
     if (!a || !a.aktion || !txt(a.aktion.view)) return;
     const r = txt(a.regel) || txt(a.id);
     const g = je.get(r);
-    const n = /:gesamt$/.test(txt(a.id)) && Number.isInteger(a.anzahl) && a.anzahl > 0 ? a.anzahl : 1; if (g) { g.zahl += n; return; }   // P033-F2 : une source qui n'est qu'un compte (« …:gesamt ») apporte son nombre
+    const n = /:gesamt$|^rechnung_fehlt:aelter\|/.test(txt(a.id)) && Number.isInteger(a.anzahl) && a.anzahl > 0 ? a.anzahl : 1; if (g) { g.zahl += n; return; }   // P033-F2 : une source qui n'est qu'un compte (« …:gesamt ») apporte son nombre
     je.set(r, { regel: r, ic: a.ic || null, text: txt(a.text), schwere: a.schwere || null, zahl: n, erste: a, pos: i });
   });
   return [...je.values()]
