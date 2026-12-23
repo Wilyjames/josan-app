@@ -118,7 +118,7 @@
 /* .row .cnt */
 .maapp.maapp .mc-cnt{font-size:12px;font-weight:600;padding:0;background:none;color:var(--muted)}
 .maapp.maapp .mc-cnt.u{background:none;color:var(--red)}
-.maapp.maapp .mc-chip{background:var(--gold-p);color:var(--gold-d);font-weight:600;font-size:12px;padding:3px 10px}
+.maapp.maapp .mc-chip{background:var(--gold-p);color:var(--tinte);font-weight:600;font-size:12px;padding:3px 10px}
 /* .ring */
 .maapp.maapp .mc-ring{width:34px;height:34px;margin-left:auto;align-self:center;background:conic-gradient(var(--gold) calc(var(--p,0)*1%),var(--line-s) 0)}
 .maapp.maapp .mc-ring b{width:26px;height:26px;background:var(--card);font-size:12px;font-weight:700;color:var(--ink)}
@@ -241,11 +241,24 @@ html[data-theme=dark][data-maapp] .frage-bg,[data-theme=dark] .maapp .modal-bg.m
 /* « Deine Lage » en une phrase entière ; les initiales du menu lisibles ; « Baustellen-Chat » se coupe au trait */
 .maapp.maapp .mx-lage-kopf>small{white-space:normal;overflow:visible}
 .maapp.maapp.maapp.maapp .mx-row .mx-ri:not(:has(svg)){color:var(--tinte)}
-.maapp.maapp .mx-team .mx-tx>small{hyphens:auto;overflow-wrap:break-word}
+.maapp.maapp.maapp :is(.mx-team,.mx-team-dk) .mx-tx>small{hyphens:auto;overflow-wrap:anywhere}
 .maapp.maapp .mx-lage-h>b>span{display:block}
 /* « Foto (freiwillig) » : le bouton brut du navigateur, haut de 21 */
-.maapp .mam-inp[type=file]::file-selector-button{min-height:var(--sp-6);margin-inline-end:var(--sp-3);padding:0 var(--sp-3);border:1px solid var(--linie);border-radius:var(--sp-2);background:var(--flaeche);color:var(--tinte);font:inherit;font-weight:600}
+/* même bouton au Bautagebuch */
+.maapp.maapp .mx-fld>input[type=file]{height:auto;padding-block:var(--sp-2)}
+.maapp :is(.mam-inp,.mx-fld>input)[type=file]::file-selector-button{min-height:var(--sp-6);margin-inline-end:var(--sp-3);padding:0 var(--sp-3);border:1px solid var(--linie);border-radius:var(--sp-2);background:var(--flaeche);color:var(--tinte);font:inherit;font-weight:600}
 .maapp .modal .fp-form .lbl>.inp{margin-top:var(--sp-2)}   /* le cadre du champ touchait la deuxième ligne de son nom */
+/* Bautagebuch : ✕ de 11 de large, seul sous les deux champs ; il vient à côté, à 44 */
+.maapp.maapp .mx-fld .mx-prof-add{display:grid;grid-template-columns:minmax(0,1fr) var(--mx-ziel);gap:var(--sp-1) var(--sp-2);align-items:center;padding-block:var(--sp-1)}
+.maapp.maapp .mx-fld .mx-prof-add>input{grid-column:1}
+.maapp.maapp .mx-fld .mx-prof-add>.mx-lnk{grid-column:2;grid-row:1 / span 2;min-width:var(--mx-ziel);min-height:var(--mx-ziel);justify-content:center;text-align:center}
+.maapp.maapp .mx-fld>span>small{font-size:var(--mx-fs-xs)}
+/* phrase de Josan : le nom de la pièce passe dessous, la phrase garde la largeur ; solde du Kraftstoff lisible en sombre ; cloche couchée */
+.maapp.maapp .jd-zeile-knopf{flex-wrap:wrap}
+.maapp .macontent[data-ma-tab=chat] .jd-band-zeile{margin-inline:var(--sp-4)}
+.maapp.maapp.maapp .jd-zeile-knopf>.jd-zeile-text{flex:1 1 calc(100% - var(--sp-7) * 1.5)}
+[data-theme=dark] .maapp .kf-saldo:not(.neg) .kf-saldo-v{color:var(--st-ok)}
+@media (max-height:27rem) and (max-width:1023px){html[data-maapp] .nc-filter button{font-size:var(--fs-sm)}html[data-maapp] .nc-close{min-width:var(--tap);min-height:var(--tap)}.maapp .zwma-karte summary{padding-block:var(--sp-3)}.maapp .tut-kopf,.tut-karte .tut-kopf{font-size:var(--fs-sm)}}
 /* petits téléphones (moins de 384, puis 320 à 352) : deux colonnes au lieu de quatre, mots entiers */
 @media (max-width: 24rem) {
   html[data-tel-premium] .maapp.maapp .mx-tkst:has(> span:nth-child(4)) { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--tp-s2); }
