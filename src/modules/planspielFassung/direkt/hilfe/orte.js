@@ -43,18 +43,20 @@ export const HAENGT_AN = {
   "profil/mitarbeiter": MITARBEITER,
   "profil/lohn": [...OFFEN, ...kv("sonstige_antraege")],
 };
-/** La cloche : chaque maison montre ses Signale. Ces clés changent sans cesse, pour tout le monde : c'est leur contenu, pour la personne qui regarde, qui décide. */
+/** La cloche : chaque maison montre ses Signale. Ces clés changent sans cesse, pour tout le monde. Elles réveillent le Teil « glocke », qui compare leur contenu pour la
+ *  personne qui regarde et ne refait que ces compteurs ; `bau` ne les écoute pas. */
 export const GLOCKE = [...kv("notifstatus notifv2 hinweise"), "notification_quittungen", "notifications"];
 /** Les maisons sans état de confirmation : ce que la porte des Zusagen change ne les touche pas. */
 export const OHNE_TOR = new Set(["fuhrpark", "fahrgemeinschaft", "unterkunft", "material", "kraftstoff", "verwaltung", "qm", "antraege", "signale", "sakra", ...["master", "teamleiter", "verwaltung", "qm", "fuhrpark", "unterkunft", "fahrgemeinschaft", "material", "kraftstoff", "lohn"].map((p) => "profil/" + p)]);
 
+// la cloche est connue et ne touche aucune maison : arrivée avec un autre changement, elle ne fait pas tout relire
 const BEKANNT = [...new Set([...Object.values(HAENGT_AN).flat(), ...GLOCKE])];
 /**
  * PUR. Les lieux à relire ; null = tous.
- * @param {string[]} orte  @param {{ geaendert: string[], schlecht?: string[], glocke?: boolean, tor?: boolean, leitstand?: boolean }} o
- *   schlecht : mal lus la dernière fois ; glocke, tor, leitstand : les Signale, la porte des Zusagen, l'état du Leitstand ont changé.
+ * @param {string[]} orte  @param {{ geaendert: string[], schlecht?: string[], tor?: boolean, leitstand?: boolean }} o
+ *   schlecht : mal lus la dernière fois ; tor, leitstand : la porte des Zusagen, l'état du Leitstand ont changé.
  */
-export function zuLesen(orte, { geaendert, schlecht = [], glocke = false, tor = false, leitstand = false }) {
+export function zuLesen(orte, { geaendert, schlecht = [], tor = false, leitstand = false }) {
   if (!geaendert || geaendert.some((y) => !y.includes("#") && y === "app_state") || geaendert.some((y) => !BEKANNT.some((x) => trifft(x, y)))) return null;
-  return orte.filter((n) => !HAENGT_AN[n] || schlecht.includes(n) || (glocke && n !== "sakra") || (tor && !OHNE_TOR.has(n)) || (leitstand && n === "zwilling") || geaendert.some((y) => HAENGT_AN[n].some((x) => trifft(x, y))));
+  return orte.filter((n) => !HAENGT_AN[n] || schlecht.includes(n) || (tor && !OHNE_TOR.has(n)) || (leitstand && n === "zwilling") || geaendert.some((y) => HAENGT_AN[n].some((x) => trifft(x, y))));
 }

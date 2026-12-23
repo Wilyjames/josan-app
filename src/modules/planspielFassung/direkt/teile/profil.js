@@ -1,6 +1,7 @@
 // PROFILE (et PROFIL15, sa liste) : ce que la page montre de chacun des 17 profils (script d'origine : f/profil.js, fichier profile.json).
 // Écarts voulus : la semaine vient de K.kw et le maillon le plus serré de STUNDE.engpass (c'étaient des constantes) ; les deux chiffres de l'Unterkunft étaient écrits
 // à la main, ils sont lus ; « 1 Fall » au singulier ; un pas d'Ablauf compte pour un cas (le script ajoutait le nombre de pas de l'Ablauf) ; un chiffre dont la source n'est pas lue dit « nicht gelesen », jamais 0.
+import { bauMit } from './glocke.js'
 import { innenLeser } from '../hilfe/innenLauf.js'
 import { wochenTag } from '../profile/woche.js'
 const L = (x) => (Array.isArray(x) ? x : [])
@@ -49,11 +50,11 @@ export function funktionenSatz(l) {
 export const gliedName = (label, fenster, montag) => (fenster && fenster.montag === montag && fenster.vorschau !== true ? `${label} bis jetzt` : label)
 
 export const teil = {
-  name: 'profil', braucht: ['I', 'Q', 'IQ', 'BAU', 'FILES', 'PM', 'PROFILKONTEN', 'STUNDE'], gern: ['MOTM', 'NAMEN'], liefert: ['PROFIL15', 'PROFILE'],
+  name: 'profil', braucht: ['I', 'Q', 'IQ', 'BAU', 'FILES', 'PM', 'PROFILKONTEN', 'STUNDE'], gern: ['MOTM', 'NAMEN', 'GLOCKE'], liefert: ['PROFIL15', 'PROFILE'],
   tabellen: ['unterkunft_entscheidungen'],
   async rechne(K) {
     const [D, Q2, RK, EN, ZU] = await Promise.all([import('../../../planspiel1215/host/plan1222/profile/daten.js'), import('../../../planspiel1215/host/plan1222/profile/quellen1222.js'), import('../../../../lib/rechteKatalog.js'), import('../../../../lib/entscheidungen.js'), import('../../../zwillingZustand/zustand.js')])
-    const { BAU, FILES, PM, STUNDE, PROFILKONTEN: PK } = K, NAMEN = K.werte.get('NAMEN') || null, MOTM = K.werte.get('MOTM'), jetzt = new Date(K.jetzt), WK = wochenTag(K.montag), KW = `KW ${K.kw}`, SO = new Date(Date.parse(K.montag + 'T12:00:00Z') + 6 * 864e5).toISOString().slice(0, 10)
+    const { FILES, PM, STUNDE, PROFILKONTEN: PK } = K, BAU = bauMit(K), NAMEN = K.werte.get('NAMEN') || null, MOTM = K.werte.get('MOTM'), jetzt = new Date(K.jetzt), WK = wochenTag(K.montag), KW = `KW ${K.kw}`, SO = new Date(Date.parse(K.montag + 'T12:00:00Z') + 6 * 864e5).toISOString().slice(0, 10)
     const ukWoche = await K.alle('unterkunft_entscheidungen', 'id,von,bis,wahl,zurueckgenommen', (q) => q.lte('von', SO).gte('bis', K.montag).order('id')).then((l) => l.filter((x) => !x.zurueckgenommen && x.wahl === 'unterkunft').length, () => null)
     const objAus = objektFinder(BAU, WK), GES = new Set(ZU.GESCHUETZT), fenster = (z) => RK.ANSICHT_LABEL[z] || null
     // la maison de Sakra se lit par son adresse de personne (prof.sakra), pas par un domaine
