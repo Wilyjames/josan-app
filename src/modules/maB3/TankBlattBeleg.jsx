@@ -104,7 +104,7 @@ export default function TankBlattBeleg({ anfrage: a, onEinreichen, onErgaenzen, 
       } else {
         const frei = a.betragFreigegeben != null ? +a.betragFreigegeben : (a.transaktion && a.transaktion.betrag);
         const diff = r && r.differenz != null ? r.differenz : belegDifferenz(b, frei);
-        toast && toast(diff < 0 ? `${tt("Beleg gesendet")} — ${tt("Differenz")} ${euro(diff)} ${tt("wird deinem Konto belastet")}` : tt("Beleg gesendet — danke!"));
+        toast && toast(mitVorbehalt(diff < 0 ? `${tt("Beleg gesendet")} — ${tt("Differenz")} ${euro(diff)} ${tt("wird deinem Konto belastet")}` : tt("Beleg gesendet — danke!")));
       }
       setBusy(false);
       onClose && onClose();

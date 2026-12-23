@@ -82,6 +82,8 @@ describe("② 3 000 entrées", () => {
 describe("③ la pose", () => {
   const info = async () => eins("select md5(replace(prosrc, E'\\r', '')) m, proacl::text acl, prosecdef, provolatile from pg_proc where oid = to_regprocedure('public.kv_zeilen_lesen(text[])')");
   it("garde md5, rejouable, inverse, droits inchangés", async () => {
+    // 23.12 (SRV2-SCHNELL) : 20261223622000 a repris cette fonction après N5 ; son inverse rend le corps de N5, que ce banc juge
+    await W.db.exec(fs.readFileSync(path.join(process.cwd(), "supabase/rollback/20261223622000_kv_zeilen_lesen_ein_gang_1223_inverse.sql"), "utf8"));
     const neu = await info();
     expect(neu.m).not.toBe(ALT_MD5);
     await W.db.exec(MIG);

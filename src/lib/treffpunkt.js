@@ -82,3 +82,6 @@ export function treffpunktLinkLabel(host) {
   if (/apple\.com/.test(h)) return "Karte";
   return h.length > 24 ? "Karte" : h;
 }
+
+/** MA-1 (23.12.2026) — derrière dem Wort « Treffpunkt: » steht es nicht ein zweites Mal (« Treffpunkt: Treffpunkt Bahnhof »). */
+export const treffpunktOhneWort = (text) => { const t = String(text == null ? "" : text).trim(); return t.replace(/^Treffpunkt(?:\s*:\s*|\s+)(?=\S)/i, "") || t; };

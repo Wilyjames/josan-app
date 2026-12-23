@@ -47,19 +47,19 @@ export function WochenplanTafel({ data, eintraege, geltungen, heute, onOeffnen, 
         {t.hinweise.map((h) => <div key={h.code} className="hint">{tt(wochenplanText(h.code))}</div>)}
 
         {!t.zeilen.length && <div className="hint" data-anker="projektierung-tafel-leer">{tt("Keine kommende Schicht im Wochenplan nennt einen Sicherungsplan, und kein Dossier wartet.")}</div>}
-        {t.zeilen.length > 0 && <div className="table-scroll" data-anker="projektierung-tafel-liste"><table className="tbl"><thead><tr>
+        {t.zeilen.length > 0 && <div className="table-scroll" data-anker="projektierung-tafel-liste"><table className="tbl tbl-karten"><thead><tr>
           <th>{tt("Dringlichkeit")}</th><th>{tt("Sicherungsplan Nr.")}</th><th>{tt("Baustelle")}</th><th>{tt("Nächste Schicht")}</th><th className="r">{tt("Schichten")}</th>
           <th>{tt("Zustand")}</th><th>{tt("Zu tun")}</th><th /></tr></thead>
           <tbody>{t.zeilen.map((z) => (
             <tr key={z.nummer} data-anker="projektierung-tafel-zeile">
               <td><span className={`kf-chip ${z.aufgabe ? DRINGLICH_CHIP[z.dringlichkeit] : "gruen"}`}>{tt(z.aufgabe ? DRINGLICHKEIT_WORT[z.dringlichkeit] : "erledigt")}</span></td>
-              <td className="b">{z.nummer}</td><td>{z.baustelle || "—"}</td>
-              <td className="tnum">{z.naechste ? datumDe(z.naechste) : "—"}{z.tageBis != null && z.naechste ? <span className="fns">{" "}({z.tageBis === 0 ? tt("heute") : z.tageBis === 1 ? tt("morgen") : `${tt("in")} ${z.tageBis} ${tt("Tagen")}`})</span> : null}</td>
-              <td className="r tnum">{z.schichtenZahl}</td>
-              <td><span className={`kf-chip ${KLASSE_CHIP[z.klasse]}`}>{tt(KLASSE_WORT[z.klasse])}</span>
+              <td className="b" data-lbl={tt("Sicherungsplan Nr.")}>{z.nummer}</td><td data-lbl={tt("Baustelle")}>{z.baustelle || "—"}</td>
+              <td className="tnum" data-lbl={tt("Nächste Schicht")}>{z.naechste ? datumDe(z.naechste) : "—"}{z.tageBis != null && z.naechste ? <span className="fns">{" "}({z.tageBis === 0 ? tt("heute") : z.tageBis === 1 ? tt("morgen") : `${tt("in")} ${z.tageBis} ${tt("Tagen")}`})</span> : null}</td>
+              <td className="r tnum" data-lbl={tt("Schichten")}>{z.schichtenZahl}</td>
+              <td data-lbl={tt("Zustand")}><span className={`kf-chip ${KLASSE_CHIP[z.klasse]}`}>{tt(KLASSE_WORT[z.klasse])}</span>
                 {z.marken.map((m) => <span key={m}>{" "}<span className={`kf-chip ${m === "neue_fassung" || m === "geltung_unbekannt" ? "grau" : "orange"}`}>{tt(MARKE_WORT[m])}</span></span>)}
                 {z.geltung && <div className="fns tnum">{tt("gültig")} {datumDe(z.geltung.von)} – {datumDe(z.geltung.bis)}</div>}</td>
-              <td>{z.aufgabe ? tt(AUFGABE_WORT[z.aufgabe]) : "—"}</td>
+              <td data-lbl={tt("Zu tun")}>{z.aufgabe ? tt(AUFGABE_WORT[z.aufgabe]) : "—"}</td>
               <td className="no-print">
                 {z.id && onOeffnen && (geoeffnetId === z.id ? tt("geöffnet") : <button className="linkbtn" data-anker="projektierung-tafel-oeffnen" onClick={() => onOeffnen(z.id)}>{tt("Dossier öffnen")}</button>)}
                 {!z.id && onLesen && <button className="linkbtn" data-anker="projektierung-tafel-lesen" onClick={() => onLesen(z.nummer)}>{tt("Sicherungsplan lesen")}</button>}
@@ -67,10 +67,10 @@ export function WochenplanTafel({ data, eintraege, geltungen, heute, onOeffnen, 
               </td></tr>))}
           </tbody></table></div>}
 
-        {t.ohneSipla.length > 0 && <div className="table-scroll" data-anker="projektierung-tafel-ohne-sipla-liste"><table className="tbl"><thead><tr>
+        {t.ohneSipla.length > 0 && <div className="table-scroll" data-anker="projektierung-tafel-ohne-sipla-liste"><table className="tbl tbl-karten"><thead><tr>
           <th>{tt("Schicht ohne Sicherungsplan-Nummer")}</th><th>{tt("Baustelle")}</th><th>{tt("Warum ein Sicherungsplan erwartet wird")}</th><th /></tr></thead>
           <tbody>{t.ohneSipla.map((s) => (
-            <tr key={s.schluessel}><td className="tnum b">{datumDe(s.datum)} {s.uhrzeit}</td><td>{s.baustelle}</td>
+            <tr key={s.schluessel}><td className="tnum b">{datumDe(s.datum)} {s.uhrzeit}</td><td data-lbl={tt("Baustelle")}>{s.baustelle}</td>
               <td>{s.gruende.map((g) => <div key={g} className="fns">{tt(wochenplanText(g))}</div>)}</td>
               <td className="no-print">{oeffneZiel && <button className="linkbtn" data-anker="projektierung-tafel-schicht-oeffnen" onClick={() => oeffneZiel(s.ziel)}>{tt("Zur Schicht")}</button>}</td></tr>))}
           </tbody></table></div>}

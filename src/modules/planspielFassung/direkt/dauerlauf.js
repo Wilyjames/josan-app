@@ -19,23 +19,25 @@
 import { betroffen, laufen } from './lauf.js'
 import { mitLeseFenster } from './leseFenster.js'
 import { vorn } from './vorn.js'
-import { ersteTeile, berichtEins, REST } from './oeffnen.js'
+import { ersteTeile, berichtEins, REST, WIEDER } from './oeffnen.js'
 import { zeugeNeu, wiederDa } from './frisch.js'
 import { aufLeseFehler } from '../../../lib/leseFehler.js'
 
 export const WIEDER_MS = Object.freeze([10000, 30000, 60000, 300000]), GLEICH_MS = 1000
 /** Le serveur ne répond plus (tant de clés tombées) : on lui demande tous les quarts de minute, d'une seule petite lecture, s'il est revenu. */
 export const LEBT_MS = 15000, LEBT_AB = 5
+/** Une grande panne se demande jusqu'à la dernière chose relue, même s'il n'en reste que deux ; mais « il répond » trois fois sans que rien ne guérisse : ce n'est plus une panne du serveur, les délais ordinaires suffisent. */
+export const LEBT_JA = 3
 
 /** À relire : tombé, ou livré avec une source tombée (gefallen.js). */
 const schadhaft = (e) => e.zustand === 'fehler' || !!(e.luecken && e.luecken.length)
 
 export function dauerlaufNeu({ teile: alle, kontext, fertig = null, stueck = null, melde = null, ruheMs = 400, ruheMaxMs = 2000, gleichzeitig = 3, maxMs, wiederMs = WIEDER_MS, atmen, fenster = true, zeuge = zeugeNeu, auf = aufLeseFehler, wieder: daWieder = wiederDa, inZweiZeiten = () => false, lebt = null, lebtMs = LEBT_MS } = {}) {
   const teile = vorn(alle), lesend = (sb, fn) => (fenster ? mitLeseFenster(sb, fn) : fn())
-  let K = null, bericht = null, reihe = new Map(), laeuft = null, ganz = false, tab = new Set(), neuLesen = false, ruhe = null, seit = 0, wieder = null, fehlschlaege = 0, steuer = null, aus = false, paesse = 0, ganzNachholen = false, nurTeil = false, kopie = [], warKaputt = false, frageT = null
+  let K = null, bericht = null, reihe = new Map(), laeuft = null, ganz = false, tab = new Set(), neuLesen = false, ruhe = null, seit = 0, wieder = null, fehlschlaege = 0, steuer = null, aus = false, paesse = 0, ganzNachholen = false, nurTeil = false, kopie = [], warKaputt = false, frageT = null, gross = false, ja = 0
   const fragen = () => { clearTimeout(frageT); frageT = setTimeout(async () => {
     const da = () => !aus && !laeuft && wieder; if (!da()) return; let ok = false; try { ok = (await lebt()) === true } catch { /* encore parti */ }
-    if (!da()) return; if (ok) { clearTimeout(wieder); wieder = null; nochmal() } else fragen()
+    if (!da()) return; if (ok) { ja++; clearTimeout(wieder); wieder = null; nochmal() } else { ja = 0; fragen() }
   }, lebtMs) }
   const luecken = new Map()   // Teil → les clés tombées qu'il a dites lui-même : sa valeur reste, avec son trou, jusqu'à ce qu'elles se lisent de nouveau
   const halb = new Set()      // Teile qui rendent une réponse avec des sources à redemander (leur `nochmal(…)`)
@@ -70,10 +72,10 @@ export function dauerlaufNeu({ teile: alle, kontext, fertig = null, stueck = nul
         if (nur && !nur.size && bericht && !bericht.some(schadhaft)) continue
         paesse++; nurTeil = !!nur; const o = { reihe, melde: ansagen, maxMs, gleichzeitig, zeuge, abbruch: steuer.signal, ...(atmen ? { atmen } : {}) }
         const r = await lesend(neu.sb, async () => {
-          const erste = !K && fertig && inZweiZeiten() ? ersteTeile(teile) : []; if (!erste.length) return laufen(neu, teile, { ...o, tabellen })
-          neu.erst = true; const a = await laufen(neu, erste, o); neu.erst = false; if (aus || a.abgebrochen) return a
+          const wie = !K && fertig ? await inZweiZeiten() : false, erste = wie ? ersteTeile(teile, wie) : []; if (!erste.length) return laufen(neu, teile, { ...o, tabellen })
+          neu.erst = wie; const a = await laufen(neu, erste, o); neu.erst = false; if (aus || a.abgebrochen) return a
           // la ville peut s'ouvrir ; ce premier état n'est ni un compte rendu ni une « dernière lecture » : le passage continue
-          if (['D1', 'D2', 'Z_kern'].every((w) => neu.werte.has(w))) try { await fertig({ K: neu, bericht: a.bericht, fehler: a.fehler, gefallen: a.gefallen, ms: a.ms, gelesen: a.gelesen, teilweise: true, nichtGelesen: [], erst: erste }) } catch { /* l'écran ne casse pas la lecture */ }
+          if ((wie === WIEDER ? ['D1'] : ['D1', 'D2', 'Z_kern']).every((w) => neu.werte.has(w))) try { await fertig({ wie, K: neu, bericht: a.bericht, fehler: a.fehler, gefallen: a.gefallen, ms: a.ms, gelesen: a.gelesen, teilweise: true, nichtGelesen: [], erst: erste }) } catch { /* l'écran ne casse pas la lecture */ }
           const b = await laufen(neu, teile, { ...o, tabellen: [REST], vorher: a.gefallen }); return { ...b, ms: a.ms + b.ms, bericht: berichtEins(a.bericht, b.bericht) }
         })
         if (aus || r.abgebrochen) break
@@ -89,12 +91,13 @@ export function dauerlaufNeu({ teile: alle, kontext, fertig = null, stueck = nul
       const kaputt = letzter.gescheitert || letzter.bericht.some((e) => e.zustand === 'fehler'), schlecht = kaputt || letzter.bericht.some(schadhaft) || luecken.size > 0 || halb.size > 0
       if (!kaputt && warKaputt) fehlschlaege = 0   // le serveur répond de nouveau : le reste se redemande vite, pas au rythme de la longue panne
       warKaputt = kaputt
-      if (!schlecht) fehlschlaege = 0
+      if (kopie.length + letzter.bericht.filter((e) => e.zustand === 'fehler').length >= LEBT_AB) gross = true
+      if (!schlecht) { fehlschlaege = 0; gross = false; ja = 0 }
       else if (wiederMs.length) {
         // la clé se lit déjà de nouveau (un accroc, peut-être la lecture d'un autre écran) : une relecture tout de suite, une seule fois ; ensuite les délais ordinaires
         const ms = wiederMs[Math.min(fehlschlaege, wiederMs.length - 1)], gleich = !fehlschlaege && kopie.length && kopie[0] !== '*' && daWieder(kopie); fehlschlaege++
         wieder = setTimeout(() => { wieder = null; nochmal() }, gleich ? Math.min(ms, GLEICH_MS) : ms)
-        if (lebt && !gleich && ms > lebtMs && kopie.length >= LEBT_AB && kopie[0] !== '*') fragen()
+        if (lebt && !gleich && ms > lebtMs && gross && ja < LEBT_JA && kopie[0] !== '*') fragen()
       }
       if (letzter.gescheitert) break
     }

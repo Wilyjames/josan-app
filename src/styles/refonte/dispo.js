@@ -347,6 +347,11 @@ ${alle(".kf-item", "padding:12px 14px")}
  .shell .wb-bilanz .kpis>.kpi{flex-basis:calc(50% - 1px)}
 }
 /* ---- fin ANKER-css-seite-wochenbilanz ---- */
+/* CSS-TELEFON 23.12 : les deux gestes du Datencenter sur une rangée, au lieu de deux rangées en escalier */
+@media (max-width:620px){
+ .shell .rf-dispo-datencenter .sec-h>.dz-kopf{flex:1 1 auto;margin:0;padding-inline:.5rem;justify-content:center}
+}
+
 /* 12.11.2026 · M2.reste-non-fait (403, /postfach coupé de 31 px à 1024 px / 160 %, relevé chef-preuves @6199a4bd13) :
    le label « Baustelle » (.lbl.grow) s'écrasait à 40 px sous son propre mot (97 px) — .feld-reihe>.lbl{min-width:0}
    + .grow{flex:1 1 0}. Il prend la base de son champ (24ch, comme .inp.w-text) : la barre passe à la ligne. */

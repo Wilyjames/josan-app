@@ -7,7 +7,7 @@ import { tt } from "../../../i18n.js";
 import { arbeitsstandVon } from "./arbeitsstand.js";
 import { v2EchteDatenAn } from "../anschluss/schalter.js";
 
-export function ArbeitsstandMarke({ stand = "kopie" } = {}) {
+export function ArbeitsstandMarke({ stand = "kopie", wort = "" } = {}) {
   const as = arbeitsstandVon(stand, { echt: v2EchteDatenAn() });
-  return as ? <p className="v2e-chip" role="status" data-v2-arbeitsstand={as.stand}>{tt(as.text)}</p> : null;
+  return as ? <p className="v2e-chip" role="status" data-v2-arbeitsstand={as.stand}>{tt(wort || as.text)}</p> : null;
 }
