@@ -91,6 +91,7 @@ uebergabe.js
 entschieden.js
 ueberblick.js
 liegt.js
+zuerst.js
 antwort-jetzt.js
 direkt-kern.js
 neuer-stand.js
