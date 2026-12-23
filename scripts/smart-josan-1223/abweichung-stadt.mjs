@@ -1,0 +1,7 @@
+import path from "node:path"; const { bankStarten } = await import(path.resolve("scripts/planspiel-abnahme-1222/bank.mjs"));
+const bank=await bankStarten({karte:process.env.KARTE,an:["planspiel:fassung_1223","planspiel:fassung_alle_profile_1223","josan:zwilling_eins_1223","zwilling:nach_planspiel_1223","zwilling:entscheidungen_einsatzleitung_1223"],dist:process.env.DIST,bauen:false});
+{const s=await bank.sitzung({drole:"qm",breite:360,hoehe:780,planspiel:false});await s.geh("/lage");await s.page.waitForTimeout(85000);await s.zu();}
+for(const r of ["qm","statistiker","lohn","material"]){const s=await bank.sitzung({drole:r,breite:1440,planspiel:false}),p=s.page;await p.addInitScript(()=>{window.__N={n:0,t:0,a:0};addEventListener("message",e=>{let x="";try{x=JSON.stringify(e.data)||""}catch{}window.__N.n++;if(x.includes("Absperrung unv"))window.__N.t++;if(/nicht bewertet|Abweichung/.test(x))window.__N.a++;},true)});
+ await s.geh("/lage");await s.ruhig(9000,1500);await s.geh("/mein_zwilling");await s.ruhig(9000,1500);const k=p.getByText("Leitwerk",{exact:true});const c=await k.count();if(c)await k.first().click();await p.waitForTimeout(25000);
+ console.log("==",r,"Leitwerk",c,p.url().slice(-30));for(const f of p.frames()){const x=await f.evaluate(()=>({n:window.__N,t:/Absperrung unv/.test(document.documentElement.outerHTML),len:document.body.innerText.length})).catch(()=>null);console.log("  ",f.url().slice(-45),JSON.stringify(x));}await s.zu();}
+await bank.zu();process.exit(0)
