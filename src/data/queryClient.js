@@ -3,7 +3,7 @@
 //  Inoffensif tant qu'aucun composant n'utilise useQuery :
 //  le Provider est monté dans main.jsx, rien d'autre ne change.
 // ============================================================
-import { QueryClient, onlineManager } from "@tanstack/react-query"; import { geteiltVergessen, geteiltAnGlocke } from "./leseGeteilt.js";   // LOT M (11.11) : les lectures partagées suivent le compte et la cloche
+import { QueryClient } from "@tanstack/react-query"; import { geteiltVergessen, geteiltAnGlocke } from "./leseGeteilt.js";   // LOT M (11.11) : les lectures partagées suivent le compte et la cloche
 import { kanalAnschliessen } from "../lib/lesefehlerKanal.js";   // T44 I2 : une requête tombée est nommée dans « Quelle fehlt » (fehler:lesefehler_kanal, AUS : rien)
 
 export const queryClient = new QueryClient({
@@ -31,35 +31,6 @@ export const queryClient = new QueryClient({
     },
   },
 }); geteiltAnGlocke(queryClient); kanalAnschliessen(queryClient);
-
-// ============================================================
-//  MA-TELEFON 23.12.2026 — UNE RÉPONSE DU MIROIR N'EST PAS UNE NOUVELLE.
-//  Hors ligne, « offlineFirst » rend ce que le téléphone garde, et la réponse compte `staleTime` secondes comme
-//  fraîche : après une coupure de 8 s, l'écran montrait l'état d'avant comme neuf et ne relisait pas le serveur.
-//  Chaque lecture rendue sans réseau est donc notée, et refaite une fois au retour. Une lecture mise en pause repart
-//  d'elle-même (« continue ») et n'est pas demandée deux fois. En ligne : deux `Set` vides, aucune lecture de plus.
-//  Banc : __tests__/ma-telefon-offline-lesen-1223.test.js ③ ④ ⑤
-// ============================================================
-export function spiegelLesungenNachholen(client = queryClient, netz = onlineManager) {
-  const begonnen = new Set(), ausSpiegel = new Set();   // queryHash : partie sans réseau · rendue sans réseau
-  const neu = (hashes) => { if (hashes.size) client.invalidateQueries({ predicate: (q) => hashes.has(q.queryHash) && q.state.fetchStatus === "idle" }).catch(() => {}); };
-  const ab = client.getQueryCache().subscribe((e) => {
-    const h = e.query && e.query.queryHash;
-    if (e.type === "removed") { begonnen.delete(h); ausSpiegel.delete(h); return; }
-    const a = e.type === "updated" && e.action; if (!a) return;
-    if (a.type === "fetch") { if (netz.isOnline()) begonnen.delete(h); else begonnen.add(h); }
-    else if (a.type === "continue" || a.type === "error") begonnen.delete(h);
-    else if (a.type === "success" && !a.manual) {
-      const ohne = begonnen.delete(h);
-      if (!netz.isOnline()) ausSpiegel.add(h);
-      else if (ohne) setTimeout(() => neu(new Set([h])), 0);   // partie dans la coupure, rendue juste après le retour
-      else ausSpiegel.delete(h);
-    }
-  });
-  const abNetz = netz.subscribe((online) => { if (!online || !ausSpiegel.size) return; const alle = new Set(ausSpiegel); ausSpiegel.clear(); neu(alle); });
-  return () => { ab(); abNetz(); };
-}
-spiegelLesungenNachholen();
 
 // ============================================================
 //  26.10.2026 · W2 A04 — LE CACHE APPARTIENT À UNE IDENTITÉ.

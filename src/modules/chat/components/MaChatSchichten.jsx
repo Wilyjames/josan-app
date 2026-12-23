@@ -43,7 +43,7 @@ import SpracheAufnahme, { SpracheBlase } from "./ChatSprache.jsx"; import { spra
 import { spracheFehler, spracheText, welleNormieren, neueSpracheId, SPRACHE_MAX_MS, spracheAbgelaufen } from "../sprache/vertrag.js";
 // 07.11.2026 · B.ma2 t-4 : le Termin (RSVP, ma_chat_termine) — 📎 › 📅 Termin, la carte dans la bulle.
 import { TerminKarte, TerminErstellen } from "./ChatTermin.jsx"; import { useTermine } from "../useTermine.js"; import { neueTerminId, terminText } from "../termine.js";
-import { UmfrageKarte, UmfrageErstellen } from "./ChatUmfrage.jsx"; import { useUmfragen } from "../useUmfragen.js"; import { neueUmfrageId, umfrageText } from "../umfragen.js";
+import { fadenBereit } from "../fadenBereit.js"; import { UmfrageKarte, UmfrageErstellen } from "./ChatUmfrage.jsx"; import { useUmfragen } from "../useUmfragen.js"; import { neueUmfrageId, umfrageText } from "../umfragen.js";
 
 import { activeLocale } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
@@ -563,7 +563,7 @@ export function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, on
     if (nurLesen || archiviert) { sageRefus(archiviert ? "archiviert" : "nurLesen"); return; }
     if (!umfrageIdRef.current) umfrageIdRef.current = neueUmfrageId();
     const id = umfrageIdRef.current;
-    await um.anlegen(id, wert);
+    await fadenBereit(aktiv.konvId, konv.list); await um.anlegen(id, wert);
     const r = await konv.senden({ text: umfrageText(wert.frage), umfrageId: id,
       baustelle: art === "abteilung" ? (abteilung && abteilung.label) || "" : schicht.baustelle,
       sendeSchluessel: "umfrage:" + id }, { nurLesen });
@@ -581,7 +581,7 @@ export function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, on
     if (!spracheIdRef.current) spracheIdRef.current = neueSpracheId();
     const id = spracheIdRef.current;
     const welle = welleNormieren(e.pegel);
-    try { await spracheRepository.ablegen(aktiv.konvId, id, { blob: e.blob, mime: e.mime, dauerMs, welle }); }
+    await fadenBereit(aktiv.konvId, konv.list); try { await spracheRepository.ablegen(aktiv.konvId, id, { blob: e.blob, mime: e.mime, dauerMs, welle }); }
     catch (err) {
       throw new Error(err && err.code === "42501" ? "Dafür fehlt die Berechtigung."
         : err && err.code === "54000" ? "Heute schon zu viele Sprachnachrichten — bitte morgen wieder."
@@ -600,7 +600,7 @@ export function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, on
     if (nurLesen || archiviert) { sageRefus(archiviert ? "archiviert" : "nurLesen"); return; }
     if (!terminIdRef.current) terminIdRef.current = neueTerminId();
     const id = terminIdRef.current;
-    await ter.anlegen(id, wert);
+    await fadenBereit(aktiv.konvId, konv.list); await ter.anlegen(id, wert);
     const r = await konv.senden({ text: terminText(wert.titel, wert.beginn), terminId: id,
       baustelle: art === "abteilung" ? (abteilung && abteilung.label) || "" : schicht.baustelle,
       sendeSchluessel: "termin:" + id }, { nurLesen });

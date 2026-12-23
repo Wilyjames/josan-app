@@ -50,14 +50,14 @@ const rkVon = (rk, id) => (typeof rk.von === "function" ? rk.von(id) : null);
 const gleicheBulle = (a, b) => a.m === b.m && a.mine === b.mine && a.zu === b.zu && a.tt === b.tt && a.spr === b.spr && a.onOpen === b.onOpen
   && a.rk.aus === b.rk.aus && a.rk.gesten === b.rk.gesten && a.rk.waehlen === b.rk.waehlen
   && rkVon(a.rk, a.m.id) === rkVon(b.rk, b.m.id) && (a.rk.offen === a.m.id) === (b.rk.offen === b.m.id);
-const TeamFilNachricht = memo(function TeamFilNachricht({ m, mine, zu, rk, tt, onOpen, kvKey }) {
+const TeamFilNachricht = memo(function TeamFilNachricht({ m, mine, zu, rk, tt, onOpen, onKarte = null, kvKey }) {   // MA-3 23.12 : onKarte ouvre « Alle Funktionen », là où l'on répond à une Umfrage ou à un Termin (hors de gleicheBulle : toujours le même geste)
   return (
     <div data-anker={"ma-team-b1.nachricht." + m.id} className={mine ? "mx-bm me" : "mx-bm"} {...rk.gesten(m.id, zu)}>
       {!mine && <span className="mx-who">{m.vonName}</span>}
       <div className="mx-bb">
         {m.dateiId ? <span className="mx-fatt"><ChatAnhang dateiId={m.dateiId} name={m.dateiName} tt={tt} onOpen={onOpen} /></span>
           : (m.dateiName && <span className="mx-fatt"><I d={KLAMMER} />{m.dateiName}</span>)}
-        <span className="mx-txt">{m.sprache && m.sprache.id ? <SpracheInhalt m={m} tt={tt} /> : m.zurueckgezogen ? tt("Gelöscht") : <NachrichtText text={m.text} tt={tt} />}</span>
+        <span className="mx-txt">{m.sprache && m.sprache.id ? <SpracheInhalt m={m} tt={tt} /> : m.zurueckgezogen ? tt("Gelöscht") : <NachrichtText text={m.text} tt={tt} />}</span>{!zu && onKarte && (m.umfrageId || m.terminId) ? <button type="button" className="mx-btn line sm" data-anker="ma-team-b1.karte-antworten" onClick={onKarte}>{tt(m.umfrageId ? "Abstimmen" : "Zusagen")}</button> : null}
         <span className="mx-tm2">{mine && <WartetAufNetz schluessel={kvKey} id={m.id} liste="messages" klasse="" />}{zeit(m.ts || m.zeit)}</span>
       </div>
       <ReaktionenUnter rk={rk} id={m.id} tt={tt} gesperrt={zu} />
@@ -148,10 +148,10 @@ export default function TeamFil({ aktiv, name, michId, tt = (s) => s, nurLesen =
       <div className="mx-msgs">
         {anzahl ? konv.list.map((m) => {
           const mine = m.vonId ? m.vonId === michId : (!!name && m.vonName === name);   // S099-4 : l'id tranche, le nom n'est qu'un repli
-          return <TeamFilNachricht key={m.id} m={m} mine={mine} zu={gesperrt || !!m.zurueckgezogen} rk={rk} tt={tt} spr={spr} onOpen={setVorschau} kvKey={"chat:konv:" + aktiv.konvId} />;
+          return <TeamFilNachricht key={m.id} m={m} mine={mine} zu={gesperrt || !!m.zurueckgezogen} rk={rk} tt={tt} spr={spr} onOpen={setVorschau} onKarte={onVoll} kvKey={"chat:konv:" + aktiv.konvId} />;
         }) : konv.gefallen ? <div className="mx-tempty" data-anker="ma-team-b1.fil-nicht-gelesen"><b>{tt("Nachrichten nicht gelesen.")}</b></div> : /* fix:dossier_audit_1219 · FIX-TEAM 09.11 (Proprietaire : fil Einsatzleitung vide, « c'est ça ici pour écrire ? ») : l'état vide de la palette (.mx-tempty), qui montre où écrire */
           <div className="mx-tempty" data-anker="ma-team-b1.fil-leer"><I d={IKONE[art === "abteilung" ? "gruppe" : "bau"]} /><b>{tt("Noch keine Nachrichten")}</b>
-            {!gesperrt && <small>{tt("Schreib unten die erste Nachricht") + (titel ? " an " + titel : "") + "."}</small>}</div>}
+            {!gesperrt && <small>{tt("Schreib unten die erste Nachricht") + (titel ? " an " + titel : "") + (/\.$/.test(titel || "") ? "" : ".")}</small>}</div>}
         <span ref={endRef} />
       </div>
       {!archiviert && nachRest != null && <div className="mx-sysm" data-anker="ma-team-b1.nach-abschluss">{tt(nachAbschlussText(nachRest))}</div>}
