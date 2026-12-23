@@ -16,6 +16,7 @@ const { verwaltungRepository } = await import("../../modules/verwaltung/reposito
 const { nichtkonformitaetenRepository } = await import("../../lib/audit/nichtkonformitaeten.js");
 const { materialRepository } = await import("../../modules/material/repository.js");
 const { fahrgemeinschaftenRepository, fgVorschlagRepository } = await import("../../modules/fahrgemeinschaft/repository.js");
+const { notificationsRepository } = await import("../../modules/notifications/repository.js");
 const { _adminClientSetzen } = await import("../../lib/adminTuer.js");
 const { SMART_KATALOG } = await import("../../lib/smart/katalog.js");
 
@@ -118,7 +119,7 @@ it("Wochenbericht : mes tâches de la semaine, ou mon texte ; un second est anno
   await koordinationRepository.todoSpeichern({ titel: "Vertrag prüfen", besitzerRolle: "master", quelle: "selbst" }); await koordinationRepository.todoSpeichern({ titel: "Fremd", besitzerRolle: "lohn", quelle: "selbst" });
   const b = await karte("Erstell den Wochenbericht."); expect(b.entwurf.zeilen).toContainEqual(["Heute offen", "1 (Vertrag prüfen)"]); expect(JSON.stringify(b.entwurf)).not.toContain("Fremd"); const l = async () => (await koordinationRepository.uebersicht({ drole: "master" })).berichte;
   const lauf = await ja(b); await ja(b); expect(lauf.ok, JSON.stringify(lauf.bericht)).toBe(true); expect(await l()).toHaveLength(1); expect((await l())[0]).toMatchObject({ abteilung: "master", periode: "woche", autor: "Mia Master" });
-  expect(wort(await karte("Schreib den Wochenbericht: Alles ruhig"))).toContain("schon einen Bericht"); expect((await zurueck(lauf)).ok).toBe(true); expect(await l()).toHaveLength(0);
+  expect(wort(await karte("Schreib den Wochenbericht: Alles ruhig"))).toContain("schon einen Bericht"); const glocken = async () => (await notificationsRepository.meldungenVomTyp(["bericht_gemeldet"])).length; expect(await glocken()).toBeGreaterThan(0); expect((await zurueck(lauf)).ok).toBe(true); expect(await l()).toHaveLength(0); expect(await glocken()).toBe(0);
 });
 
 it("Einladung : nom et adresse avant le oui ; un oui répété n'envoie pas un second e-mail ; aucun retour promis ; compte ou adresse manquante : arrêtée", async () => {

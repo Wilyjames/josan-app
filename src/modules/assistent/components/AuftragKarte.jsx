@@ -19,9 +19,13 @@ const STAND_WORT = Object.freeze({
   [SCHRITT_STAND.NICHT_VERSUCHT]: "nicht versucht",
 });
 
+/** S2 (23.12) : le voile de fin de liste effaçait à moitié le résultat (« durchgeführt »), une ligne presque toujours seule. Clé AUS : la liste d'hier. */
+const GANZ = { maxHeight: "none", overflow: "visible", paddingBottom: 0, WebkitMaskImage: "none", maskImage: "none" };
+/** S2 (23.12) : un long mot à gauche (« Beispielhausen Bf, 14.12. bis 18.12. ») prenait toute la largeur du téléphone, le nom s'écrivait lettre par lettre. */
+const SPALTEN = { gridTemplateColumns: "min(37%, 12rem) minmax(0, 1fr)" };
 function Bericht({ bericht, anker }) {
   return (
-    <ol className="jab-bericht" data-anker={anker}>
+    <ol className="jab-bericht" data-anker={anker} style={kontoHandelnAn() ? GANZ : undefined}>
       {bericht.map((b, i) => (
         <li key={i} className={"jab-schritt jab-" + b.stand}>
           <span>{tt(b.text)}</span>
@@ -78,10 +82,10 @@ export default function AuftragKarte({ befehl, lauf = null, zurueck = null, stan
             <div data-anker="assistent.befehl.entwurf" data-art={befehl.entwurf ? befehl.entwurf.art : ""}>
               <p className="jab-sub">{tt(befehl.blockiert ? "Entwurf — so nicht möglich" : "Entwurf — wartet auf dein Ja")}</p>
               {befehl.entwurf && befehl.entwurf.zeilen.length ? (
-                <dl>{befehl.entwurf.zeilen.map(([k, w]) => <div key={k}><dt>{tt(k)}</dt><dd>{w}</dd></div>)}</dl>
+                <dl>{befehl.entwurf.zeilen.map(([k, w], i) => <div key={`${i}:${k}`} style={kontoHandelnAn() ? SPALTEN : undefined}><dt>{tt(k)}</dt><dd>{w}</dd></div>)}</dl>
               ) : null}
               <ul data-anker="assistent.befehl.pruefungen">
-                {(befehl.pruefungen || []).map((p) => <li key={p.art} data-pruefung={p.art} data-stand={p.stand}>{tt(p.text)}{pruefungZahl(p)}</li>)}
+                {(befehl.pruefungen || []).map((p, i) => <li key={`${i}:${p.art}`} data-pruefung={p.art} data-stand={p.stand}>{tt(p.text)}{pruefungZahl(p)}</li>)}
               </ul>
             </div>
           ) : null}

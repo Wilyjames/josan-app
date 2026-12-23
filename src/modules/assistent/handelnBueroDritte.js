@@ -141,16 +141,17 @@ async function einladungLesen(o) {
   return { zeilen: [...zeilen, ["Zugang", "als Mitarbeiter"]], offen: ["Die E-Mail geht sofort raus und lässt sich nicht zurücknehmen."], schritt: { porte: DRITTE_TUER.EINLADUNG, args: { maId: p.person.maId, email: mail, profil: o.kontext.drole }, text: `Die Einladung an ${mail} senden` } };
 }
 
+/** `auftrag` : la ligne de l'échelle d'autonomie. L'Einladung prend la ligne stricte (une décision), pas celle des nouvelles : elle ne se rappelle pas. */
 export const GESTEN_DRITTE = Object.freeze([
-  { id: "fahrt", titel: "Fahrt bestätigen", auftrag: "fahrzeug-zuweisen", ansichten: ["fahrgemeinschaft"], recht: ["fahrgemeinschaft"], alle: true, re: /^(?:bitte\s+)?bestätig\S*\b.*\b(?:fahrt|fahrgemeinschaft)\b/iu, lesen: fahrtLesen },
+  { id: "fahrt", titel: "Fahrt bestätigen", auftrag: "fahrgemeinschaft-zusammenstellen", ansichten: ["fahrgemeinschaft"], recht: ["fahrgemeinschaft"], alle: true, re: /^(?:bitte\s+)?bestätig\S*\b.*\b(?:fahrt|fahrgemeinschaft)\b/iu, lesen: fahrtLesen },
   { id: "ziel", titel: "Wochenziel setzen", auftrag: "aufgabe-zuweisen", ansichten: ["ziele"], recht: ["ziele"], re: /^(?:bitte\s+)?(?:setz|leg)\S*\b.*\bwochenziel/iu, lesen: zielLesen },
   { id: "massnahme", titel: "Maßnahme anlegen", auftrag: "aufgabe-zuweisen", ansichten: ["abweichungen"], recht: ["nichtkonformitaet_massnahme"], re: /^(?:bitte\s+)?(?:leg|trag|erfass)\S*\b.*(?<![\p{L}])ma(?:ß|ss)nahme/iu, lesen: massnahmeLesen },
   { id: "schulung", titel: "Schulung anlegen", auftrag: "aufgabe-zuweisen", ansichten: ["schulungen"], recht: ["verwaltung"], alle: true, re: /^(?:bitte\s+)?(?:leg|trag|plan)\S*\b.*\bschulung/iu, lesen: schulungLesen },
   { id: "unterweisung", titel: "Unterweisung zuweisen", auftrag: "aufgabe-zuweisen", ansichten: null, re: /^(?:bitte\s+)?weis\S*\b.*unterweisung/iu, lesen: unterweisungLesen },
-  { id: "ausgabe", titel: "Material ausgeben", auftrag: "fahrzeug-zuweisen", ansichten: ["material"], recht: ["material"], alle: true, re: /^(?:bitte\s+)?bereite\b.*\bausgabe\b/iu, lesen: ausgabeLesen },
+  { id: "ausgabe", titel: "Material ausgeben", auftrag: "aufgabe-zuweisen", ansichten: ["material"], recht: ["material"], alle: true, re: /^(?:bitte\s+)?bereite\b.*\bausgabe\b/iu, lesen: ausgabeLesen },
   { id: "bedarf", titel: "Bedarf anlegen", auftrag: "aufgabe-zuweisen", ansichten: ["material", "plan"], re: /^(?:bitte\s+)?(?:leg|trag|meld)\S*\b.*\bbedarf\b/iu, lesen: bedarfLesen },
   { id: "bericht", titel: "Wochenbericht senden", auftrag: "nachricht-senden", ansichten: ["berichte", "todos"], recht: ["koordination"], re: /^(?:bitte\s+)?(?:erstell|schreib|send|mach)\S*\b.*\bwochenbericht/iu, lesen: berichtLesen },
-  { id: "einladung", titel: "Zur App einladen", auftrag: "nachricht-senden", ansichten: ["stamm"], alle: true, re: /^(?:bitte\s+)?lade?\b.*\b(?:app|josan)\b/iu, lesen: einladungLesen },
+  { id: "einladung", titel: "Zur App einladen", auftrag: "aufgabe-zuweisen", ansichten: ["stamm"], alle: true, re: /^(?:bitte\s+)?lade?\b.*\b(?:app|josan)\b/iu, lesen: einladungLesen },
 ]);
 const koord = async () => (await import("../koordination/repository.js")).koordinationRepository; const chat = async () => (await import("../chat/gruppen.js")).gruppenServer;
 export const LESEN_DRITTE = Object.freeze({
@@ -188,7 +189,12 @@ export function dritteTueren() {
     [DRITTE_TUER.AUSGABE]: async ({ artikelId, menge, baustelle, empfaenger, empfaengerId, geplantFuer, orte, ruf, von: wer } = {}) => { const b = await (await mat()).bewegungBuchen({ artikelId, typ: "ausgabe", baustelle, menge, wer, empfaenger, empfaengerId, empfaengerGeplant: true, geplantFuer, gueltigeBaustellen: orte, clientRequestId: ruf }); return { ok: true, id: b.id }; },
     materialAusgabeStorno: async ({ profil: rolle, schreibRechte, ergebnis, von: wer } = {}) => { await (await mat()).ausgabeStornieren((ergebnis || {}).id, wer, RUECKNAHME, { rolle, schreibRechte }); return { ok: true }; },
     [DRITTE_TUER.BERICHT]: async ({ abteilung, titel, text, datum, ruf, von: wer } = {}) => { const b = await (await koord()).berichtSpeichern({ abteilung, titel, text, periode: "woche", datum, autor: wer, clientRequestId: ruf }); return { ok: true, id: b.id }; },
-    wochenberichtWeg: async ({ ergebnis } = {}) => { await (await koord()).berichtLoeschen((ergebnis || {}).id, RUECKNAHME); return { ok: true }; },
+    wochenberichtWeg: async ({ abteilung, ergebnis } = {}) => {
+      const id = (ergebnis || {}).id; const repo = await koord(); await repo.berichtLoeschen(id, RUECKNAHME);
+      // Les cloches « Neuer Bericht » mènent à ce rapport : elles partent avec lui. Au mieux : le rapport est déjà effacé, un refus ici ne le fait pas revenir.
+      try { const [{ berichtGemeldetNotifs }, { notificationsRepository }] = await Promise.all([import("../koordination/logic.js"), import("../notifications/repository.js")]); await notificationsRepository.zurueckziehenAlle(berichtGemeldetNotifs({ id, abteilung, periode: "woche" }).map((n) => n.id)); } catch { /* la cloche reste, le rapport est parti */ }
+      return { ok: true };
+    },
     /** L'état du compte est relu juste avant l'envoi : une invitation déjà partie n'en fait jamais partir une seconde. */
     [DRITTE_TUER.EINLADUNG]: async ({ maId, email, profil: drole } = {}) => {
       if (!darfMitarbeiterEinladen(drole)) return nein("keine_berechtigung", "Das gehört nicht zu deinem Bereich."); const [{ adminAufruf }, { mailGleich }] = await Promise.all([import("../../lib/adminTuer.js"), import("../verwaltung/einladung.js")]);
