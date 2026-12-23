@@ -8,6 +8,9 @@
 //          [--dist <dir>] [--basis-dist <dir prod>] [--neu-bauen] [--tz Europe/Berlin] [--json sortie.json] [--dazu clé1,clé2]
 //   --pruefung : module qui exporte `async function pruefen(page, { an, drole, breite })` → { ok, zeilen[] } (le contenu du paquet).
 //   --basis-dist : un build de la PROD ; clé AUS, le texte de chaque fiche et de chaque question doit être le même qu'en prod.
+//   --seed : (C2 22.12) un fichier SQL joué une fois sur le monde après sa construction (données INVENTÉES du paquet).
+//   `pruefen` reçoit aussi `planspielVerlassen()` / `planspielZurueck()` : une vérification hors du Planspiel (un autre écran de
+//   l'app) ne compte pas comme une écriture DU Planspiel ; `zurueck` rouvre l'onglet Planspiel avant le relevé des fiches.
 // ============================================================
 import fs from "node:fs";
 import http from "node:http";
@@ -55,6 +58,7 @@ const serve = async (dir) => {
 
 const { db } = await weltBauen({ log: (s) => log("[welt] " + s), lesetuer: LESETUER_STAGING });
 const nutzer = new Map(KONTEN.map((k) => [k.email, k]));
+if (arg("seed", "")) { await db.exec(fs.readFileSync(path.resolve(arg("seed", "")), "utf8")); log("seed : " + arg("seed", "")); }
 const welt0 = (await db.query("select value from public.app_config where key = 'read_from'")).rows[0].value;
 const PROD = fs.readFileSync(CLES, "utf8").split("\n").map((l) => l.trim()).filter((l) => l && !l.startsWith("#"));
 const DAZU = String(arg("dazu", "")).split(",").map((k) => k.trim()).filter(Boolean);   // clés allumées avec le paquet (AUS comme AN : la base du paquet)
@@ -80,7 +84,7 @@ async function sitzung(APP, drole, breite, an) {
   const mobil = breite <= 414;
   const ctx = await browser.newContext({ viewport: { width: breite, height: mobil ? 844 : 900 }, serviceWorkers: "block", timezoneId: TZ, locale: "de-DE", hasTouch: mobil, deviceScaleFactor: 1 });
   const page = await ctx.newPage();
-  const konsole = [], schreib = []; let offen = 0, letzte = performance.now();
+  const konsole = [], schreib = [], anfragen = []; let offen = 0, letzte = performance.now();
   await ctx.routeWebSocket(/.*/, (ws) => { ws.onMessage((roh) => { let m; try { m = JSON.parse(String(roh)); } catch { return; }
     const arr = Array.isArray(m); const [jr, ref, topic, event, payload] = arr ? m : [m.join_ref, m.ref, m.topic, m.event, m.payload];
     const antwort = (resp) => ws.send(JSON.stringify(arr ? [jr, ref, topic, "phx_reply", { status: "ok", response: resp }] : { join_ref: jr, ref, topic, event: "phx_reply", payload: { status: "ok", response: resp } }));
@@ -90,6 +94,7 @@ async function sitzung(APP, drole, breite, an) {
   await ctx.route("**/*", async (route) => { const r = route.request(); const url = r.url();
     if (url.startsWith(APP)) return route.continue(); if (!url.startsWith(FAKE)) return route.abort();
     if (imPlanspiel && r.method() !== "GET" && /\/rest\/v1\/(?!rpc\/)/.test(url)) schreib.push(`${r.method()} ${new URL(url).pathname}`);   // écriture directe en table pendant le Planspiel
+    anfragen.push(`${r.method()} ${new URL(url).pathname}`);   // toutes les requêtes à la base, pour `pruefen`
     offen++; letzte = performance.now(); let a;
     try { a = await rest.behandeln({ method: r.method(), url, headers: r.headers(), body: r.postData() }); } catch (e) { a = { status: 500, body: JSON.stringify({ message: String(e).slice(0, 200) }) }; }
     offen--; letzte = performance.now();
@@ -110,7 +115,16 @@ async function sitzung(APP, drole, breite, an) {
     if (!(await page.waitForFunction(() => window.PL_BEREIT === true, null, { timeout: 90000 }).then(() => true, () => false))) return { griff: "ville non prête", konsole };
     await page.waitForTimeout(1200); await ruhig();
     const start = await page.$(".pl-start:not([hidden]) .pl-zu"); if (start) { await start.click().catch(() => {}); await page.waitForTimeout(200); }
-    const p = await pruefen(page, { an, drole, breite });
+    const planspielVerlassen = () => { imPlanspiel = false; };
+    const planspielZurueck = async () => {
+      await page.evaluate(() => { window.history.pushState({}, "", "/mein_zwilling"); window.dispatchEvent(new PopStateEvent("popstate", { state: {} })); });
+      await page.waitForTimeout(300); await ruhig();
+      await page.waitForSelector('[data-geste="planspiel-reiter-planspiel"]', { timeout: 30000 });
+      imPlanspiel = true; await page.click('[data-geste="planspiel-reiter-planspiel"]');
+      await page.waitForFunction(() => window.PL_BEREIT === true, null, { timeout: 90000 }); await page.waitForTimeout(1200); await ruhig();
+      const st = await page.$(".pl-start:not([hidden]) .pl-zu"); if (st) { await st.click().catch(() => {}); await page.waitForTimeout(200); }
+    };
+    const p = await pruefen(page, { an, drole, breite, planspielVerlassen, planspielZurueck, ruhig, anfragen });
     const texte = await texteLesen(page);
     const regeln = await page.evaluate(() => { const s = document.querySelector(".ps1215"); return { select: s ? s.querySelectorAll("select").length : -1 }; });
     return { griff: "ok", ...p, texte, regeln, schreib, konsole };
@@ -119,7 +133,8 @@ async function sitzung(APP, drole, breite, an) {
 
 const ERG = [];
 const LAEUFE_ALLE = [["chefin", 1280, false], ["chefin", 1280, true], ["chefin", 390, true], ["einsatzleiter", 390, true], ["verwaltung", 1280, true]];
-const LAEUFE = flag("nur-an") ? LAEUFE_ALLE.slice(1, 2) : flag("nur-aus") ? LAEUFE_ALLE.slice(0, 1) : flag("kurz") ? LAEUFE_ALLE.slice(0, 3) : LAEUFE_ALLE;
+const LAEUFE = arg("laeufe", "") ? arg("laeufe", "").split(",").map((x) => { const [d, b, z] = x.split(":"); return [d, Number(b), z !== "aus"]; })   // (C2 22.12) --laeufe teamleiter:1280:an,…
+  : flag("nur-an") ? LAEUFE_ALLE.slice(1, 2) : flag("nur-aus") ? LAEUFE_ALLE.slice(0, 1) : flag("kurz") ? LAEUFE_ALLE.slice(0, 3) : LAEUFE_ALLE;
 const ich = await serve(DIST);
 for (const [drole, breite, an] of LAEUFE) {
   await karte(an);
