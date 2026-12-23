@@ -889,8 +889,7 @@ function ZuordnungKarte({ f, zuordnungen, mitarbeiter, fuehrerscheine, zuordnen,
           <option value="">{tt("— niemand (Fahrzeug freigeben) —")}</option>
           {fahrerOptionen}
         </JosanWahl>
-      </div>
-      {fsFehlt && fuehrerscheinSperre(fsVon(fsFehlt.maId)) && <div className="kf-abl" data-anker="fuhrpark-fs-fehlt">{fzI("⛔")}{fsFehlt.name} · {tt("Kein Führerschein erfasst")} — {tt(fuehrerscheinSperre(fsVon(fsFehlt.maId)).hinweis)}<div style={{ marginTop: 6 }}><FsEintragen1223 fp={fp} maId={fsFehlt.maId} name={fsFehlt.name} akte={akteVon(fsFehlt.maId)} drole={drole} toast={toast} /></div></div>}
+      </div>{fsFehlt && fuehrerscheinSperre(fsVon(fsFehlt.maId)) && <div className="kf-abl" data-anker="fuhrpark-fs-fehlt">{fzI("⛔")}{fsFehlt.name} · {tt("Kein Führerschein erfasst")} — {tt(fuehrerscheinSperre(fsVon(fsFehlt.maId)).hinweis)}<div style={{ marginTop: 6 }}><FsEintragen1223 fp={fp} maId={fsFehlt.maId} name={fsFehlt.name} akte={akteVon(fsFehlt.maId)} drole={drole} toast={toast} /></div></div>}
       {/* Saisie rapide d'une PÉRIODE précise (von→bis) — les conducteurs changent vite */}
       <div className="kf-lt-form no-print" style={{ marginTop: 6 }}>
         {!periodeOffen
