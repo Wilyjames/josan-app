@@ -1,5 +1,18 @@
 # C2-VITESSE (ligne 2) : l'hôte, le Planspiel en direct dans l'app
 
+**PRÊT pour h96b · mémoire de la page · c2/direkt-speicher-1223 @ 9abcf9925ac · un seul commit sur a1829afc77b (h96 en production)**
+Cause : à chaque échange de lecture, l'ancienne vue passait à la nouvelle page comme objet vivant, donc chaque ancienne page restait en mémoire, avec celle d'avant. Correctif : une copie faite dans la nouvelle page (`seite/buehne-direkt.js`, `tausche`), déjà sur le bus. Fichiers livrés : `buehne-0dc94fc3.js` à la place de `buehne-48d7faec.js`, et son nom dans `direkt.html`. Rien d'autre.
+
+| 21 changements, app montée, 1440, après ramassage | en production (a1829afc77b) | avec le correctif |
+|---|---|---|
+| mémoire, 1er → 21e | 168 → 318 Mo | 165 → 202 Mo |
+| pages gardées | 4 → 26 | 4 → 4 |
+| éléments gardés | 4830 → 32966 | 4832 → 4849 |
+
+`pruefen-direkt.mjs` 121/121 (1440, avec et sans mouvement) et 70/70 (390) ; tests de la page et de l'hôte verts. Reste une petite hausse (environ 2 Mo par changement), cause non cherchée ; une journée entière n'est pas mesurée, ni un vrai téléphone.
+**Les deux vagues (`wellen.js`) suivent dans un deuxième commit, pas encore prêt.**
+
+
 PRÊT · hôte (`host/`, `einstieg/Direkt.jsx`) · c2/direkt-host-1223 @ 80bbf0bbca3 · pas de script d'origine, donc pas d'égalité : preuve dans l'app montée, verte à 1440 et 390 · première ouverture 18 à 23 s, ensuite 2 s · changement → page 12,7 à 18,6 s
 
 Contient h96 @ 77d1bd000a4 entier (h95 et la page de 03:16 compris) et c2/direkt-einstieg-h95-1223 @ 3b688f1287d. Se fusionne dans h96 sans conflit.
