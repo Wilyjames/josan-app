@@ -81,7 +81,7 @@ Migration `20261223145000` et son inverse : **à poser par COORD2** ; l'app marc
 | D11 | Einsatzleitung, Material | postfach › Akte | 403 `audit_probe_ablegen` à chaque Audit-Probe | la demande ne part plus ; la probe s'affiche comme avant | FAIT |
 | D12 | profils sans l'écran `dokumente` | alerte « Nachweis läuft ab » | menait à un écran absent du menu | mène à `stamm` | FAIT |
 
-## Lots 2 et 3 : même branche @ 19e21bfd51d
+## Lots 2 et 3 : même branche @ 294bfbffac7 (remplace 75d1e1b860a : prendre la tête)
 | # | Profil | Défaut | Correction | État |
 |---|---|---|---|---|
 | D13 | Material et autres | « Jetzt öffnen » et « Erledigen » menaient à un écran fermé (Auto ↔ Mitarbeiter, TÜV & Wartung) | le pas reste dans la Lage et dit « Zuständig: … » | FAIT |
@@ -102,7 +102,8 @@ Clés allumées dans `CLES-PROD-1223-H96.tsv`, donc 404 ou 400 au banc. **Je n'a
 ## Limites
 - Droits du relevé du 22.11. ; les clics ne remplissent aucun formulaire et sont plafonnés par écran (15 à 25). « 0 refus » veut dire : pas de refus sur ce qui a été pressé.
 - Vus à 1440 : 15 profils du bureau. À 390 : les mêmes, sauf l'Administrator. Clics : Einsatzleitung, Verwaltung, LN, Material en entier ; Teamleiter 2/3, Geschäftsführung 2/5. Le reste tourne sur le nouveau build.
-- Pas encore fait : l'app du Mitarbeiter et du Sakra.
+- App du Mitarbeiter, à 390 : une personne simple (256 clics) et une Aufsicht/Sakra (277 clics), huit onglets chacune. Un seul refus, « nur für Mitarbeiter » sur `ma_status_melden`, dû à mon banc (l'UUID de la personne échangée n'était pas posé). À 1440 : pas encore fait.
+- Tests : 620 fichiers voisins à Berlin sur 19e21bfd51d, puis les bancs corrigés rejoués seuls sur 294bfbffac7. `e2-stammdaten-gleiches-dom` a été rouge une fois sous charge (8 cas), vert aux trois autres passages. Pas joué : la suite entière.
 - Le succès de `netz_cockpit_teil` pour un porteur de fonction n'a pas été rejoué ; le banc `netz-t11-1204-pglite` est sur la liste des exclus.
-- Déjà rouges sur la base sans moi : `beiseite-verweigert-ui-angebot`, `constats-repli-1219`, `audit-schirm-rendu` ⑨ (`ProjektAuftrag`), et `k713-1215` (connu de C2-JAHRESWECHSEL).
+- Déjà rouges sur la base sans moi : `ma-optionen-1219`, `dossier-warum-1219`, `dossier-audit-3-1219` (le dernier cas de chacun, `styles.js`), `beiseite-verweigert-ui-angebot`, `constats-repli-1219`, `audit-schirm-rendu` ⑨ (`ProjektAuftrag`), et `k713-1215` (connu de C2-JAHRESWECHSEL).
 - Chaque règle de la file (33) a un responsable qui peut ouvrir son écran, avec les droits du 22.11.
