@@ -1,9 +1,13 @@
 // K8, 23.12.2026 : « Kann nicht » au téléphone n'écrit QUE un message (state:msgs, « ✋ ABSAGE · chantier · jour : motif ») ; le plan ne bouge pas.
-// Livre ABSAGEMSG = { meldungen: [{ id, personId, baustelle, tag, ts }] | null, ohneTag, grund }. LECTURE SEULE. Le motif et le nom écrits dans le message ne sortent JAMAIS d'ici.
+// Livre ABSAGEMSG = { meldungen: [{ id, personId, baustelle, tag, ts }] | null, ohneTag, grund, zusagenOffen }. LECTURE SEULE. Le motif et le nom écrits dans le message ne sortent JAMAIS d'ici.
 // Le droit est celui de l'écran « Mitteilungen » : la vue « msgs » et le sujet du message (roles.js). Message effacé au téléphone → plus dans la liste.
 // Lecture tombée → `meldungen: null` et sa raison ; jamais une liste vide à la place.
+// Se raviser (K8, COORD4) : la seule trace sûre est une Bestätigung de CETTE Schicht (state:conf2) dont l'heure suit celle du message ; l'app y met l'heure de la décision
+// et ne réécrit jamais une Schicht déjà confirmée. Une réponse libre dans le fil, « gelesen » ou la cloche rangée ne disent pas que la personne vient.
 import { glocke } from '../schluessel.js'
-const KEY = 'state:msgs', NICHT = 'nicht gelesen', ZU = 'für dein Profil nicht sichtbar', t = (v) => (v == null ? '' : String(v).trim())
+import { montagVon } from '../kontext.js'
+import { wochenTag } from '../faelle/regeln.js'
+const KEY = 'state:msgs', CONF2 = 'state:conf2', glatt = (v) => t(v).replace(/\s+/g, ' '), NICHT = 'nicht gelesen', ZU = 'für dein Profil nicht sichtbar', t = (v) => (v == null ? '' : String(v).trim())
 const TAGE = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'], FORM = new RegExp(`^✋\\s*ABSAGE\\s*·\\s*(.+?)\\s*·\\s*(${TAGE.join('|')})(?:\\s+(\\d\\d)\\.(\\d\\d)\\.(\\d{4}|\\d\\d))?:`)
 /**
  * « ✋ ABSAGE · Ort · Mittwoch 23.12.26: Motif » → { baustelle, tag } ; le motif n'est pas repris. tag null : le jour n'est pas lisible.
@@ -25,16 +29,25 @@ export function absagenAus(msgs, { themen, ab, istAbsage, themaVon }) {
   }
   return { meldungen, ohneTag, grund: null }
 }
+/** Pur. Les messages (bruts) sans ceux que leur auteur a contredits en confirmant la même Schicht APRÈS. `eintrag` : le lecteur de l'app (lib/wochenEintrag.js). */
+export function ohneZugesagte(msgs, conf2, eintrag) {
+  return msgs.filter((m) => {
+    const a = absageLesen(m && m.text), um = Date.parse(t(m && m.ts)); if (!a || !a.tag || !Number.isFinite(um)) return true
+    const e = eintrag(conf2, wochenTag(montagVon(a.tag)), t(m.name), t(m.maId)); if (!e || !e.schichten || (t(e.maId) && t(e.maId) !== t(m.maId))) return true
+    return !Object.values(e.schichten).some((s) => s && s.st === 'bestaetigt' && Date.parse(t(s.ts)) > um && s.snap && s.snap.d === a.tag && glatt(s.snap.b) === glatt(a.baustelle))
+  })
+}
 export const teil = {
-  name: 'absage_gemeldet', braucht: [], liefert: ['ABSAGEMSG'], tabellen: glocke([KEY]), kopieSelbst: [KEY],
+  name: 'absage_gemeldet', braucht: [], liefert: ['ABSAGEMSG'], tabellen: glocke([KEY, CONF2]), kopieSelbst: [KEY, CONF2],
   async rechne(K) {
-    const [{ sGetStand }, R, { istAbsageNachricht }] = await Promise.all([import('../../../../lib/storage.js'), import('../../../../lib/roles.js'), import('../../../notifications/absageZurueck1124.js')])
-    const nein = (grund) => ({ ABSAGEMSG: { meldungen: null, ohneTag: 0, grund } }), themen = R.themenVon(K.profil)
+    const [{ sGetStand }, R, { istAbsageNachricht }, { wochenEintrag }] = await Promise.all([import('../../../../lib/storage.js'), import('../../../../lib/roles.js'), import('../../../notifications/absageZurueck1124.js'), import('../../../../lib/wochenEintrag.js')])
+    const nein = (grund) => ({ ABSAGEMSG: { meldungen: null, ohneTag: 0, grund, zusagenOffen: false } }), themen = R.themenVon(K.profil)
     if (!(R.ansichtenVon(K.profil) || []).includes('msgs') || !themen.includes('allgemein')) return nein(ZU)
-    let r; try { r = await sGetStand(KEY, null) } catch { return nein(NICHT) }
+    const lies = (k) => sGetStand(k, null).catch(() => ({ wert: null, gefallen: 'fehler' })), [r, c] = await Promise.all([lies(KEY), lies(CONF2)]), zusagenOffen = !!c.gefallen
     if (r.gefallen || (r.wert != null && !Array.isArray(r.wert))) return nein(NICHT)
     // une nuit peut avoir commencé hier : le jour d'avant compte encore, la Schicht finie est écartée par le Fall
     const ab = new Date(Date.parse(K.heute + 'T12:00:00Z') - 864e5).toISOString().slice(0, 10)
-    return { ABSAGEMSG: absagenAus(r.wert || [], { themen, ab, istAbsage: istAbsageNachricht, themaVon: R.msgTopic }) }
+    const alle = (r.wert || []).filter(istAbsageNachricht), gilt = zusagenOffen ? alle : ohneZugesagte(alle, c.wert || {}, wochenEintrag)
+    return { ABSAGEMSG: { ...absagenAus(gilt, { themen, ab, istAbsage: istAbsageNachricht, themaVon: R.msgTopic }), zusagenOffen: zusagenOffen && alle.length > 0 } }
   },
 }
