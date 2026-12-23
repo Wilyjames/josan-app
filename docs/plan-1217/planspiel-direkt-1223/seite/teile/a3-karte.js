@@ -1,7 +1,7 @@
 /* ---------- Karte ---------- */
 const UNTEN = new Set(['g1', 'g2', 'g3', 'g4', 'g5', 'g6', 'g7', 'prof.einsatzleiter', 'prof.lnb', 'rk.stoerung', 'bs']);
 const RANG = ['zw.tuerme', 'prof.einsatzleiter', 'bs', 'prof.fuhrpark', 'prof.unterkunft', 'prof.material', 'prof.lnb', 'prof.mitarbeiter', 'g1', 'g2', 'g3', 'g4', 'g5', 'g6', 'g7', 'prof.chefin', 'prof.projektmanager', 'prof.statistiker', 'prof.fahrgemeinschaft', 'prof.qm', 'prof.verwaltung', 'prof.kraftstoff', 'prof.teamleiter', 'ort.kanal', 'prof.sakra', 'prof.master', 'rk.stoerung', 'org.voraus', 'org.sim', 'org.vorschlag', 'org.sinne', 'org.haende', 'org.stimme', 'org.gedaechtnis', 'prof.lohn', 'netz', 'kat', 'ort.fenster', 'ort.zeit', 'ort.umsetzung'];
-const DEIN = () => oid(S.profil), kett = k => ({ n: +(k || '0')[0], a: (k || '')[1] || '' }), AKTIV = BS.map((b, i) => i).filter(i => BS[i].j), durch = i => i === 2 && (S.live || S.modus === 1) ? zugesagt(S.live ? S.live.i : S.vf) : DATEN.bahn[i][2].length, GES = DATEN.bahn[0].reduce((n, l) => n + l.length, 0); /* alle Schichten der Woche: an jedem Bahnhof liegen dieselben */
+const DEIN = () => oid(S.profil), kett = k => ({ n: +(k || '0')[0], a: (k || '')[1] || '' }), AKTIV = BS.map((b, i) => i).filter(i => BS[i].j), durch = i => i === 2 && (S.live || S.modus === 1) ? zugesagt(S.live ? S.live.i : S.vf) : DATEN.bahn[i][2].length, GES = DATEN.bahn[0].reduce((n, r) => n + r.length, 0), /* Schichten, von denen dieser Bahnhof nichts gelesen hat (sagt die App selbst, dass sie ihn nicht liest: alle) */ ungelesen = i => { const b = RE.sh.b[i] || {}; return /nicht gelesen/.test(b.x || '') ? GES : ((b.wo || []).find(q => q[0] === 'nicht gelesen') || [0, 0])[1]; };
 const zahlHaus = {}; for (const h in HAUS) if (HAUSVON[HAUS[h].o] && !/^(bs|ma|g\d|bed|mod)/.test(h)) zahlHaus[HAUS[h].o] = Math.max(zahlHaus[HAUS[h].o] || 0, h === 'finanzen' && HAUS[h].o === 'prof.chefin' ? 0 : HAUS[h].r.reduce((a, r) => a + r[3].filter(d => OBJ[d].z === 'x').length, 0));
 /* BEW: was meine Dateien erst ganz am Ende anmelden können (ACT, LEGX und PRUEF entstehen in späteren Dateien). teile/d4-eingabe.js ruft sie. */
 const BEW = [];
@@ -13,16 +13,28 @@ const KAM = { an: 0, hand: 0, vor: null };
 let LAGE0 = [0, 0];
 /* Die Ebene der Figuren (#welt2, teile/a4-akteure.js) liegt über den Schildern und bewegt sich genau wie die Karte, auch im Flug. */
 const weltStellen = t => { const a = $('welt'), b = $('welt2'); a.style.transform = t; if (b) { b.classList.toggle('flug', a.classList.contains('flug')); b.style.transform = t; } };
-const lageMass = () => { const w = $('szene').clientWidth, h = $('szene').clientHeight, kl = w < 620, rand = kl ? 128 : 160; return { w, h, kl, k: Math.min(w / (kl ? 2260 : 2470), (h - rand) / 1225) }; };
+/* KARTE: was man auf einen Blick sehen muss. Breite von Projektmanager bis Statistiker, Höhe vom Zwillingsturm bis zur letzten Baustelle, y = die Mitte davon.
+   Ringsum geht die Stadt weiter (umland.webp): Ist der Bildschirm breiter oder höher, füllt sie ihn, statt schwarze Streifen zu lassen. */
+const KARTE = { x: 1300, y: 712, b: 2184, h: 1104 };
+/* Die freie Fläche ist die Karte ohne das, was darüber liegt: oben Kopf und Zahlen, unten die Zeitleiste, im Vollbild rechts (am Telefon unten) die Tafel.
+   mx, my = die Mitte der freien Fläche ; ob = Höhe des schwebenden Kopfes im Vollbild ; rechts, blatt = Platz der Tafel. */
+const KOPFZ = document.querySelector('header');
+const lageMass = () => {
+  const w = $('szene').clientWidth, h = $('szene').clientHeight, kl = w < 620, v = !!S.voll, flach = v && h < 520, p = v && VOLL.offen() ? $('seite') : null, rechts = p && p.offsetWidth < w * .8 ? p.offsetWidth + 24 : 0, blatt = p && !rechts ? p.offsetHeight : 0;
+  const ob = v ? KOPFZ.offsetHeight : 0, oben = ob + (kl ? (v ? 112 : 46) : flach ? 24 : v ? 42 : 36), unten = blatt ? blatt + 14 : kl ? 82 : flach ? 76 : 102, f = w - rechts;
+  return { w: f, h, kl, ob, rechts, blatt, mx: f / 2, my: oben + Math.max(60, h - oben - unten) / 2, k: Math.max(.08, Math.min((f - (kl ? 16 : 124)) / KARTE.b, Math.max(120, h - oben - unten) / KARTE.h)) };
+};
+/* Wie weit man die Karte ziehen kann: bis zum Rand der Stadt und ein Stück ins Umland */
+const lageGrenze = ({ mx, my }) => [Math.max(0, 1300 * S.scale - mx) + 60, Math.max(0, 860 * S.scale - my) + 60];
 function lage() {
-  const { w, h, kl, k } = lageMass(); if (!w || !h) return; S.scale = k * S.zoom;
-  const mx = Math.max(0, 1300 * S.scale - w / 2) + 60, my = Math.max(0, 860 * S.scale - (h - 95) / 2) + 60; S.px = Math.max(-mx, Math.min(mx, S.px)); S.py = Math.max(-my, Math.min(my, S.py));
-  S.ox = w / 2 - 1300 * S.scale + S.px; S.oy = (h - (kl ? 22 : 40)) / 2 - 752 * S.scale + S.py; weltStellen(`translate(${S.ox}px,${S.oy}px) scale(${S.scale})`); LAGE0 = [S.ox, S.oy]; $('schilder').style.transform = ''; schilder(w, h, kl); folgKnopf();
+  const M = lageMass(), { w, h, kl, k } = M; if (!w || !h) return; S.scale = k * S.zoom;
+  const [mx, my] = lageGrenze(M); S.px = Math.max(-mx, Math.min(mx, S.px)); S.py = Math.max(-my, Math.min(my, S.py));
+  S.ox = M.mx - KARTE.x * S.scale + S.px; S.oy = M.my - KARTE.y * S.scale + S.py; weltStellen(`translate(${S.ox}px,${S.oy}px) scale(${S.scale})`); LAGE0 = [S.ox, S.oy]; $('schilder').style.transform = ''; schilder(w, h, kl, M); folgKnopf();
 }
 /* Nur schieben (jedes Bild, wenn die Kamera folgt): Die Schilder wandern mit. Neu gesetzt werden sie erst nach 60 px, sonst flackern sie. */
 function lageLeicht() {
-  const { w, h, kl } = lageMass(); if (!w || !h) return; const mx = Math.max(0, 1300 * S.scale - w / 2) + 60, my = Math.max(0, 860 * S.scale - (h - 95) / 2) + 60; S.px = Math.max(-mx, Math.min(mx, S.px)); S.py = Math.max(-my, Math.min(my, S.py));
-  S.ox = w / 2 - 1300 * S.scale + S.px; S.oy = (h - (kl ? 22 : 40)) / 2 - 752 * S.scale + S.py; const dx = S.ox - LAGE0[0], dy = S.oy - LAGE0[1]; if (Math.hypot(dx, dy) > 60) return lage();
+  const M = lageMass(); if (!M.w || !M.h) return; const [mx, my] = lageGrenze(M); S.px = Math.max(-mx, Math.min(mx, S.px)); S.py = Math.max(-my, Math.min(my, S.py));
+  S.ox = M.mx - KARTE.x * S.scale + S.px; S.oy = M.my - KARTE.y * S.scale + S.py; const dx = S.ox - LAGE0[0], dy = S.oy - LAGE0[1]; if (Math.hypot(dx, dy) > 60) return lage();
   weltStellen(`translate(${S.ox}px,${S.oy}px) scale(${S.scale})`); $('schilder').style.transform = `translate(${dx.toFixed(1)}px,${dy.toFixed(1)}px)`;
 }
 /* Wem folgt die Kamera? Der Hauptfigur, wenn sie unterwegs ist ; sonst der ersten Figur, die unterwegs ist ; steht alles, der Hauptfigur ; sonst dem Ort der Szene.
@@ -31,7 +43,7 @@ function kamZiel() { const Z = SZ(), l = typeof AKT === 'undefined' ? [] : AKT.f
 /* Der Ausschnitt beim Folgen: nah genug, um die Figur zu sehen, weit genug, um Start und Ziel zu ahnen. */
 const kamZoom = () => { const { kl, k } = lageMass(); return Math.max(1.5, Math.min(4.4, (kl ? .5 : .74) / (k || .4))); };
 /* px, py so, dass der Punkt p in der Mitte der freien Fläche steht (oben die Zahlen, unten Zeitleiste und Tour-Leiste) */
-const kamPunkt = p => { const { h, kl } = lageMass(), oben = kl ? 64 : 30, unten = kl ? 146 : 150, mitte = oben + (h - oben - unten) / 2; return [(1300 - p[0]) * S.scale, (752 - p[1]) * S.scale + mitte - (h - (kl ? 22 : 40)) / 2]; };
+const kamPunkt = p => { const { h, kl, my, ob, blatt } = lageMass(), oben = ob + (kl ? 64 : 30), unten = blatt ? blatt + 24 : kl ? 146 : 150, mitte = oben + (h - oben - unten) / 2; return [(KARTE.x - p[0]) * S.scale, (KARTE.y - p[1]) * S.scale + mitte - my]; };
 function kamAn(weich = true) {
   if (!KAM.vor) KAM.vor = { zoom: S.zoom, px: S.px, py: S.py }; KAM.an = 1; KAM.hand = 0; const p = kamZiel(); S.zoom = kamZoom(); const { k } = lageMass(); S.scale = k * S.zoom;
   if (weich && !S.ruhig) { $('welt').classList.add('flug'); $('schilder').classList.add('weg'); clearTimeout(kamAn.t); kamAn.t = setTimeout(() => { $('welt').classList.remove('flug'); $('schilder').classList.remove('weg'); akteure(); }, 580); }
@@ -52,7 +64,7 @@ const kamEnde = () => { if (KAM.an) kamZurueck(); else if (KAM.hand || KAM.vor) 
 function kamTakt(dt) {
   if (!KAM.an || S.haus || S.ruhig || $('welt').classList.contains('flug')) return false; const p = kamZiel(); if (!p) return false;
   /* Das Ziel liegt nie außerhalb der Karte: dieselben Grenzen wie beim Ziehen von Hand. */
-  const { w, h } = lageMass(), mx = Math.max(0, 1300 * S.scale - w / 2) + 60, my = Math.max(0, 860 * S.scale - (h - 95) / 2) + 60; let [zx, zy] = kamPunkt(p); zx = Math.max(-mx, Math.min(mx, zx)); zy = Math.max(-my, Math.min(my, zy));
+  const [mx, my] = lageGrenze(lageMass()); let [zx, zy] = kamPunkt(p); zx = Math.max(-mx, Math.min(mx, zx)); zy = Math.max(-my, Math.min(my, zy));
   const k = 1 - Math.exp(-dt * 3.2), dx = zx - S.px, dy = zy - S.py;
   /* angekommen: Die Schilder sind bis hierher nur mitgeschoben worden, jetzt werden sie einmal sauber gesetzt (keins steht halb im Rand). */
   if (Math.hypot(dx, dy) < .4) { if (Math.hypot(S.ox - LAGE0[0], S.oy - LAGE0[1]) > 1) lage(); return false; }
@@ -66,12 +78,15 @@ function folgKnopf() {
 }
 const MODVONALLE = Object.keys(HAUS).filter(h => HAUS[h].modul), ALLEBS = BS.map((b, i) => 'bs.' + i), ALLEMA = MA.map((b, i) => 'ma.' + i);
 const PLAETZE = [[0, 0], [1, 0], [2, 0], [0, 1], [0, -1], [3, 0], [2, 1], [2, -1], [1, 1], [1, -1], [4, 0], [4, 1], [4, -1], [6, 0], [5, 0], [6, 1], [6, -1], [5, 1], [5, -1], [7, 0]];
-function schilder(w, h, kl) {
+function schilder(w, h, kl, M = lageMass()) {
+  const ob = M.ob;   /* im Vollbild schwebt der Kopf über der Karte: Dort sitzt kein Schild */
   const Z = SZ(), dein = DEIN(), z = kett(Z.k), nutz = [], out = [], fokus = Z.o, zi = Z.ziel ? oid(Z.ziel) : '', org = Z.org != null ? Z.org : ORGANE[phase() - 1] || '', weit = S.scale;
   /* Ist ein Weg zu sehen, tritt alles andere zurück (kein Schild verschwindet): wichtig bleiben Ort, Ziel, Anfang und Ende jedes Weges, dein Platz. */
   const leise = !!(S.eb.wege && Z.w.length), wichtig = new Set([fokus, zi, dein, org, ...Z.w.flatMap(q => [oid(q.von), oid(q.nach)]), ...(Z.hell || []), ...Object.keys(Z.b).map(b => 'bed.' + b)]);
   const keys = [...new Set([fokus, zi, dein, ...Z.w.flatMap(q => [oid(q.nach), oid(q.von)]), org, ...Object.keys(Z.b).map(b => 'bed.' + b), ...RANG, ...(weit > .82 ? AKTIV.map(i => 'bs.' + i) : []), ...(weit > 1.5 ? ALLEBS : []), ...(S.eb.leute && weit > 1.75 ? ALLEMA : []), ...(S.eb.module || weit > 1.35 ? MODVONALLE : []), ...(Z.alleB || weit > .95 ? Object.keys(BRK).map(b => 'bed.' + b) : [])])].filter(k => O[k]);
-  const wW = $('werte'), wZ = $('werkzeug'), unR = (S.modus === 2 && !S.bezug ? 18 : kl ? 82 : 102) + ($('meldung').offsetHeight || 32) + 7; const obenL = Math.max(kl ? 0 : 372, wW.offsetLeft + wW.offsetWidth + 8), obenR = w - wZ.offsetLeft + 8, obenLh = kl ? wW.offsetTop + wW.offsetHeight + 6 : innerWidth > 950 ? 112 : 78, obenRh = wZ.offsetTop + wZ.offsetHeight + 6; let n = 0;
+  const wW = $('werte'), wZ = $('werkzeug'), unR = M.blatt ? M.blatt + 10 : (S.modus === 2 && !S.bezug ? 18 : kl ? 82 : 102) + ($('meldung').offsetHeight || 32) + 7; const obenL = Math.max(kl ? 0 : 372, wW.offsetLeft + wW.offsetWidth + 8), obenR = w - wZ.offsetLeft + 8, obenLh = kl || innerWidth <= 950 ? wW.offsetTop + wW.offsetHeight + 6 : Math.max(wW.offsetTop + wW.offsetHeight, $('legL').offsetTop < h / 2 ? $('legL').offsetTop + $('legL').offsetHeight : 0) + 5, obenRh = wZ.offsetTop + wZ.offsetHeight + 6; let n = 0;
+  /* Im Vollbild liegen die Farben unten links auf der Karte: Auch dort sitzt kein Schild. */
+  { const l = $('legL'); if (l.offsetParent && l.offsetTop > h / 2) nutz.push([l.offsetLeft, l.offsetLeft + l.offsetWidth, l.offsetTop, l.offsetTop + l.offsetHeight]); }
   /* Zuerst das Wort am Weg (es hat Vorrang vor den Schildern). Es sagt, was der Strich bedeutet: Jetzt, Passiert, Wiedergabe (durchgezogen) ; Probe, Vorschau, Kommt noch (gestrichelt) ; wartet (gepunktet).
      Es steht NEBEN dem Weg, unterhalb, mit einem kurzen Stiel: So verdeckt es weder den Strich noch die Figur, die darauf fährt (sie steht über ihrem Bodenpunkt). */
   /* Wo eine Figur losgeht und wo sie ankommt, bleibt Platz für sie: Dort sitzt kein Schild (es rückt ein Stück zur Seite). */
@@ -86,13 +101,13 @@ function schilder(w, h, kl) {
     const o = O[k], X0 = S.ox + o.x * S.scale, Y0 = S.oy + o.y * S.scale; if (X0 < -40 || X0 > w + 40 || Y0 < -80 || Y0 > h + 80) continue; if (n > (kl ? 60 : 130)) break;
     const st = /^g\d$/.test(k), bed = k.startsWith('bed.'), mod = o.art === 'modul', ma = o.art === 'person', bau = o.art === 'baustelle', hot = k === fokus || k === zi, nr = st ? +k[1] : 0; if (!S.eb.alle && !hot && !st && RANG.indexOf(k) > 14) continue; if (st && !S.eb.kette) continue; if (k === 'bs' && (weit > .82 || zi.startsWith('bs.') || fokus.startsWith('bs.'))) continue;
     let c = hot ? (k === fokus ? Z.c : C.gelb) : o.f, zus = ''; const dran = k === org; if (dran && !hot) c = MODI[S.modus][2];
-    if (st) { const d = durch(nr - 1), a = d / GES; zus = d + '/' + GES; c = a > .94 ? C.mint : a > 0 ? C.gelb : '#8fa9bb'; if (nr === z.n && z.a === '!') c = C.rot; }
+    if (st) { const d = durch(nr - 1), a = d / GES, ng = S.live || S.modus === 1 ? 0 : ungelesen(nr - 1); /* nicht gelesen ist kein 0 */ zus = ng && !d ? (ng < GES ? ng + ' ' : '') + 'nicht gelesen' : d + '/' + GES; c = a > .94 ? C.mint : a > 0 ? C.gelb : '#8fa9bb'; if (nr === z.n && z.a === '!') c = C.rot; }
     if (bed) { const v = Z.b[k.slice(4)], r = DATEN.bruecke[k.slice(4)].r; c = v ? TC[v] : r[1].length ? C.gelb : r[2].length ? C.mint : C.soft; if (r[1].length) zus = r[1].length + ''; }
     if (bau) { c = hot ? c : BS[+k.slice(3)].j ? TC[BS[+k.slice(3)].z] : C.soft; } if (k === 'bs') zus = AKTIV.length + '/' + BS.length;
     if (!st && !bed && !mod && !ma && !bau && zahlHaus[k] && k !== 'zw.tuerme' && k !== 'bs') zus = zahlHaus[k] + '';
-    const unten = UNTEN.has(k) || bau && !BS[+k.slice(3)].j, X = X0, Y = S.oy + (unten ? o.y + o.aa / 2 + (k === 'bs' ? 34 : 6) : o.y - o.hh - o.aa / 2 - 6) * S.scale; if (X < 6 || X > w - 6 || Y < 10 || Y > h - 60) continue;
+    const unten = UNTEN.has(k) || bau && !BS[+k.slice(3)].j, X = X0, Y = S.oy + (unten ? o.y + o.aa / 2 + (k === 'bs' ? 34 : 6) : o.y - o.hh - o.aa / 2 - 6) * S.scale; if (X < 6 || X > w - 6 || Y < ob + 10 || Y > h - 60) continue;
     const text = o.name, kurz = text.length > 26 ? text.slice(0, 25) + '…' : text, lang = (kurz.length + (zus ? zus.length + 1 : 0)) * (kl ? 5.75 : 6.5) + (st ? 40 : ma ? 30 : 42), bh = kl ? 23 : 28; let nurP = (!S.eb.namen || (mod && weit < 1.6) || (kl && !hot && !st && S.zoom < 1.5 && k !== dein && !['zw.tuerme', 'prof.einsatzleiter', 'bs', 'prof.fuhrpark', 'prof.unterkunft'].includes(k)) || (kl && st && S.zoom < 1.5 && nr !== z.n)) && !hot, pos = null, seite = unten, stiel = kl ? 6 : ma ? 5 : 11;
-    for (let a = 0; a < 2 && !pos; a++) { const b = nurP ? (kl ? 22 : 26) : lang, kopf = k === dein ? 17 : 0; for (const [d, sx] of nurP ? [[0, 0], [1, 0], [2, 0], [3, 0]] : ma || bau ? PLAETZE.slice(0, 10) : PLAETZE) { const u = d % 2 ? !unten : unten, li = stiel + (d >= 6 ? 50 : d >= 4 ? 34 : d >= 2 ? 18 : 0), xx = Math.max(b / 2 + 6, Math.min(w - 6 - b / 2, X + sx * (b / 2 - 13))), yy = Y + (u ? li : -li), top = u ? yy : yy - bh; if (top < 8 || top + bh + (u && k === dein ? 18 : 0) > h - unR) continue; if ((top < obenLh && xx - b / 2 < obenL) || (top < obenRh && xx + b / 2 > w - obenR)) continue; if (k === dein && !u && top < 26) continue;
+    for (let a = 0; a < 2 && !pos; a++) { const b = nurP ? (kl ? 22 : 26) : lang, kopf = k === dein ? 17 : 0; for (const [d, sx] of nurP ? [[0, 0], [1, 0], [2, 0], [3, 0]] : ma || bau ? PLAETZE.slice(0, 10) : PLAETZE) { const u = d % 2 ? !unten : unten, li = stiel + (d >= 6 ? 50 : d >= 4 ? 34 : d >= 2 ? 18 : 0), xx = Math.max(b / 2 + 6, Math.min(w - 6 - b / 2, X + sx * (b / 2 - 13))), yy = Y + (u ? li : -li), top = u ? yy : yy - bh; if (top < ob + 8 || top + bh + (u && k === dein ? 18 : 0) > h - unR) continue; if ((top < obenLh && xx - b / 2 < obenL) || (top < obenRh && xx + b / 2 > w - obenR)) continue; if (k === dein && !u && top < ob + 26) continue;
       if (!nutz.some(([l, r, t, e]) => l < xx + b / 2 + 4 && r > xx - b / 2 - 4 && t < top + bh + 4 + (u ? kopf : 0) && e > top - 4 - (u ? 0 : kopf))) { pos = [xx, yy, li, Math.max(-b / 2 + 8, Math.min(b / 2 - 8, X - xx))]; seite = u; nutz.push([xx - b / 2, xx + b / 2, top - (u ? 0 : kopf), top + bh + (u ? kopf : 0)]); if (!nurP && li > stiel) nutz.push([X - 3, X + 3, u ? Y : yy, u ? yy : Y]); break; } } if (!pos) { if (ma || (bau && !hot)) break; nurP = true; } }
     if (!pos) continue; n++;
     out.push(`<button data-ort="${k}" class="s${seite ? ' u' : ''}${hot ? ' h' : ''}${nurP ? ' p' : ''}${k === dein ? ' ich' : ''}${dran && !hot ? ' organ' : ''}${ma || bau ? ' kl' : ''}${leise && !wichtig.has(k) && !(st && nr === z.n && z.a) ? ' neb' : ''}" style="left:${pos[0].toFixed(1)}px;top:${pos[1].toFixed(1)}px;--t:${c};--l:${pos[2]}px;--sx:${(pos[3] || 0).toFixed(1)}px" title="${text}${zus && !st && !bed && k !== 'bs' ? ': ' + zus + ' blockiert' : ''}" aria-label="${text}${zus ? ', ' + zus : ''}">${st ? `<span class="nr">${nr}</span>` : ico(icV(k))}<span class="n">${kurz}</span>${zus ? `<em>${zus}</em>` : ''}</button>`);

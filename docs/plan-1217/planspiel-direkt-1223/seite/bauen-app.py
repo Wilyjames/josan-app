@@ -19,6 +19,7 @@ d = {k: eins(r'<script type="text/plain" id="' + k + r'">(.*?)</script>', h, k).
 kern = eins(r'<script id="kq">(.*?)</script>', h, 'Rechenkern')
 prog = eins(r'<script>\n(.*?)\n</script></body></html>\s*$', h, 'Programm')
 bild = eins(r'<img alt="Unsere Stadt" draggable="false" src="data:image/webp;base64,([A-Za-z0-9+/=]+)">', h, 'Stadtbild')
+bildU = eins(r'<img id="umland" alt="" draggable="false" src="data:image/webp;base64,([A-Za-z0-9+/=]+)">', h, 'Umland')
 version = eins(r'const VERSION="([^"]+)";', prog, 'Version')
 def tausch(text, alt, neu, was):
     if text.count(alt) != 1: sys.exit(f'ABBRUCH: Stelle „{was}“ {text.count(alt)}-mal gefunden, erwartet 1')
@@ -42,6 +43,8 @@ k8 = lambda b: hashlib.sha256(b).hexdigest()[:8]
 rumpf = eins(r'</head><body>(.*?)<script type="text/plain" id="d1">', h, 'Rumpf')
 bildB = base64.b64decode(bild); nBild = 'stadt-' + k8(bildB) + '.webp'
 rumpf = tausch(rumpf, 'src="data:image/webp;base64,' + bild + '"', 'src="' + PFAD + nBild + '"', 'Bild im Rumpf')
+umlB = base64.b64decode(bildU); nUml = 'umland-' + k8(umlB) + '.webp'
+rumpf = tausch(rumpf, 'src="data:image/webp;base64,' + bildU + '"', 'src="' + PFAD + nUml + '"', 'Umland im Rumpf')
 # (4) nur in der App gibt es ein Zurück: Die Marke oben links führt in die App
 rumpf = tausch(rumpf, '<div class="marke"><b>JOSAN</b>', '<div class="marke"><a id="zurApp" href="/" title="Zurück zur App" aria-label="Zurück zur App"><span aria-hidden="true">‹</span><b>JOSAN</b></a>', 'Marke')
 stil += '\n#zurApp{display:inline-flex;align-items:center;gap:7px;color:inherit;text-decoration:none;border-radius:8px;padding:4px 6px;margin:-4px -6px}#zurApp span{font-size:22px;line-height:1;color:#ffe1a0;opacity:.8}#zurApp:hover span,#zurApp:focus-visible span{opacity:1}#zurApp:focus-visible{outline:2px solid #83baff;outline-offset:2px}\n'
@@ -56,12 +59,12 @@ seite = ('<!DOCTYPE html>\n<html lang="de"><head><meta charset="UTF-8"><meta nam
   f'<script id="kq" src="{PFAD}{nKern}"></script>\n<script src="{PFAD}{nProg}"></script></body></html>\n')
 os.makedirs(ZIEL, exist_ok=True)
 for alt in os.listdir(ZIEL):
-    if re.fullmatch(r'(ps-[0-9a-f]{8}\.(js|css)|kern-[0-9a-f]{8}\.js|stadt-[0-9a-f]{8}\.webp|index\.html|version\.json)', alt): os.remove(ZIEL + alt)
+    if re.fullmatch(r'(ps-[0-9a-f]{8}\.(js|css)|kern-[0-9a-f]{8}\.js|(?:stadt|umland)-[0-9a-f]{8}\.webp|index\.html|version\.json)', alt): os.remove(ZIEL + alt)
 open(ZIEL + 'index.html', 'w', encoding='utf-8').write(seite)
 open(ZIEL + nStil, 'w', encoding='utf-8').write(stil)
 open(ZIEL + nKern, 'w', encoding='utf-8').write(kern)
 open(ZIEL + nProg, 'w', encoding='utf-8').write(prog)
-open(ZIEL + nBild, 'wb').write(bildB)
+open(ZIEL + nBild, 'wb').write(bildB); open(ZIEL + nUml, 'wb').write(umlB)
 open(ZIEL + 'version.json', 'w', encoding='utf-8').write(json.dumps({'version': version, 'code': code}, ensure_ascii=False) + '\n')
 open(DATEN, 'w', encoding='utf-8').write(json.dumps({'code': code, **d}, separators=(',', ':')))
 print('Fassung', version, '· Code', code)

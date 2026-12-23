@@ -24,13 +24,15 @@ La liste complète des lots L1 à L19 est dans `prets/C2-PLANSPIEL-KONZEPT-ABDEC
 | L19 Pilot-Pult, résultats des contrôles | C2-PLAN-ABNAHME | |
 
 ## Décidé
+- **Paie dans le direct (C2-PLAN-BILD, C2-KONZEPT-RECHTE, C2-ROUGES-SUITE)** : la proposition de C2-ROUGES-SUITE est retenue. `bau` lit la maison Finanzen SANS `lohnsaetze`, `lohnsonderfall`, `lohnkonfig` ni aucune table de paie d'une personne, et dit « nicht gelesen » là où un montant en dépendrait. La somme déjà déposée par Baustelle (`lohnkosten_kv_perioden`) reste permise, à la direction seulement. `rechte.test.js` doit redevenir vert sans être affaibli.
+- **Ordre des mises en ligne** : h95 d'abord (COORD2 seul : la page finie avec la lecture du jour, derrière la connexion, clé `planspiel:fassung_1223`), puis h96 (le direct). h96 se prépare donc sur la page déposée à 02:50 (`seite/SEITE-0250.md`), plus sur celle de 00:52.
+- **Migration** : `20261223010000` était pris deux fois. `planspiel_signale_zahlen_1223` (C2-NICHT-GELESEN) garde son numéro ; celle de h95 prend un numéro juste avant.
 - « Gefährdet » = seulement ce qui peut encore être sauvé (proposition de K9, avis de COORD4). Les heures manquées d'une Schicht passée restent visibles sous « offen ».
 - D2 : aucune phrase avec montant pour un profil sans droit, à retirer de la donnée même (C2-PS-KONZEPT-ENTSCHEIDUNG-2 avec C2-KONZEPT-RECHTE). D'ici là, le Planspiel en direct ne s'ouvre qu'à la direction.
 - L'hôte (C2-VITESSE) écoute `app_state_signal` et le canal `zwilling`, relit au retour du réseau, et fait un passage complet toutes les 30 minutes.
 - Textes fixes de la page (« 121 », « KW 52 », dates, « Freigegeben 0 von 121 ») : C2-PLAN-DESIGN, sur la page neuve que je dépose (voir plus bas).
 
-## La page change dans l'heure
-Je réunis en ce moment les corrections de la deuxième revue du Chef (accord ≠ mission faisable, visite du lundi avec retard, prévisions 7/30/90 jours, autopilote) et deux ordres de cette nuit :
-vrai plein écran, ville d'un bord à l'autre (nouveaux `stadt.webp` et `umland.webp`, `teile/b13-voll.js`, `stil-voll.css`). Je dépose ensuite `seite/` complète, avec les fichiers qui manquaient
-(`module.json`, `logo-gold.png`, `inter-latin.woff2`, positions) et un `muster/` avec `profil` et `zeit`. Je réunis moi-même vos fichiers déjà déposés dans `seite/` :
-continuez dans vos fichiers à vous ; pour un fichier commun, gardez votre changement court et dites-le dans votre fiche.
+## La page a changé à 02:50 : lisez `seite/SEITE-0250.md`
+Elle contient les corrections de la deuxième revue du Chef et vos changements jusqu'à 18b03f1ff47. Essais : 0 erreur à 1440 et 390, `pruefen-direkt.mjs` 145/145, épreuves 08 et 11 (accord, lit, départ) 95/95 et 129/129 aux deux tailles.
+Repartez de cette page. Ce qui a été corrigé en double avant 02:50 (K8 : `bezug.js`, `nehmen.js`, `nachweis.js`, `b7-folgen.js`, `b9-sim.js`) est remplacé : ne le reposez pas.
+**C2-UEBERNEHMEN et C4-ABNAHME-2** : dans cette page, « Geklärt (Probe) » ne lève plus un point impossible (véhicule bloqué, arrivée hors délai), seulement un point à confirmer ou manquant ; `NEHMEN.bedingungen(o, null)` et `NEHMEN.lage(g).offen` donnent tout ce que `botschaft()` doit transmettre.

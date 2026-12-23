@@ -7,7 +7,7 @@
 const ACT = {}, TAFEL = [], SIGX = [], LEGX = [], MSATZ = {};   // MSATZ.<motor> = () => Satz von jetzt für das Fenster „Die neun Motoren“
 const AN = {
   nr: 0,                       // Fassung der Annahmen: steigt bei jeder Änderung
-  stand: '22.12.2026, ' + UM,  // Stand der Kopie des Wochenplans
+  stand: DATUM + ', ' + UM,  // Stand der Kopie des Wochenplans
   ab: {},                      // MA-Index → 1 : springt in dieser Woche nicht ein (sagt als Ersatz ab), bleibt in eigenen Schichten
   aus: {},                     // MA-Index → 1 : fällt bis Sonntag aus
   fz: {},                      // Fahrzeug (OBJ-Index) → 1 : fällt bis Sonntag aus
@@ -17,14 +17,17 @@ const AN = {
   ohnePreis: 0,                // Probe: der Kraftstoffpreis fehlt
   geld: { bett: null, km: {} }, // Annahmen zum Geld: Bettpreis je Nacht (die App kennt keinen), eigene Entfernung „MA-Index|BS-Index“ → km einfach
   hoerer: [],                  // f() : wird nach jeder Änderung gerufen
-  geaendert() { this.nr++; this.hoerer.forEach(f => f()); },
+  gruende: {},                 // 'ab:3' → warum die Person nicht einspringt, wenn es keine Absage war (z. B. „kein Bett zu bekommen“)
+  geaendert() { for (const k in this.gruende) { const [a, i] = k.split(':'); if (!this[a] || !this[a][i]) delete this.gruende[k]; } this.nr++; this.hoerer.forEach(f => f()); },
   zahl() { return Object.keys(this.ab).length + Object.keys(this.aus).length + Object.keys(this.fz).length + this.genommen.length; },
   /* Annahmen, die nur das Geld betreffen: Sie ändern keinen Plan, also rechnet der Rechenkern dafür nicht neu */
   geldZahl() { return (this.geld.bett != null ? 1 : 0) + Object.keys(this.geld.km).length + (this.ohnePreis ? 1 : 0) + (this.kmh !== 60 ? 1 : 0); },
   geldLeeren() { this.geld = { bett: null, km: {} }; this.ohnePreis = 0; this.kmh = 60; },
   /* die Annahmen in der Form, die der Rechner versteht */
   s() { const z = o => Object.keys(o).map(Number).sort((a, b) => a - b); return { ab: z(this.ab), aus: z(this.aus), fz: z(this.fz), gen: this.genommen.filter(g => g.e).map(g => g.e) }; },
-  text(art, i) { return art === 'fz' ? (OBJ[i] ? OBJ[i].n : 'Fahrzeug') + ' fällt aus' : (MA[i] ? MA[i].n : 'Person') + (art === 'ab' ? ' springt nicht ein' : ' fällt bis Sonntag aus'); },
+  /* Warum eine Person nicht mehr einspringt, wenn es keine Absage war: Eine Bedingung des Einsatzes ist gescheitert (nehmen.js, g.grund). */
+  grundVon(art, i) { for (const g of this.genommen) if (g.grund && g.grund[art + ':' + i]) return g.grund[art + ':' + i]; return this.gruende[art + ':' + i] || ''; },
+  text(art, i) { const gr = art === 'ab' ? this.grundVon(art, i) : ''; if (gr) return (MA[i] ? MA[i].n : 'Person') + ': ' + gr; return art === 'fz' ? (OBJ[i] ? OBJ[i].n : 'Fahrzeug') + ' fällt aus' : (MA[i] ? MA[i].n : 'Person') + (art === 'ab' ? ' springt nicht ein' : ' fällt bis Sonntag aus'); },
   /* eine Annahme setzen oder lösen ; fest = sie gehört zu einem übernommenen Weg und bleibt, bis er zurückgenommen ist */
   setze(art, i, an, wer) { if (!!this[art][i] === !!an) return; if (!an && this.fest(art, i)) return toast('Diese Annahme gehört zu einem übernommenen Weg. Nimm zuerst den Weg zurück.'); if (an) this[art][i] = 1; else delete this[art][i]; PROT.neu({ art: 'annahme', titel: (an ? 'Annahme gesetzt: ' : 'Annahme gelöst: ') + this.text(art, i), wer: wer || 'du' }); this.geaendert(); },
   fest(art, i) { return this.genommen.some(g => (g.e && (g.e.an[art] || []).includes(+i)) || (g.fest && g.fest[art] && g.fest[art].includes(+i))); },
@@ -36,17 +39,25 @@ const PROT = {
   neu(e) { const d = new Date(); this.l.push(Object.assign({ nr: this.l.length + 1, fassung: AN.nr, um: [d.getHours(), d.getMinutes(), d.getSeconds()].map(x => String(x).padStart(2, '0')).join(':') }, e)); this.hoerer.forEach(f => f(e)); return e; },
 };
 const R = (() => {
-  const cache = new Map(), wartet = new Map(), fort = new Map(), hoerer = [], VOR = (typeof ZUSATZ !== 'undefined' && ZUSATZ.vorab) || {};
-  const DAT = { kern: ZUSATZ.kern, ma: MA.map(m => m.n), bs: BS.map(b => b.n) }; let W = null, raf = 0, vorn = 0;
-  const OW = ZUSATZ.kern.ohne ? { gelesen: false, grund: 'Der Wochenplan für den Rechenkern ist nicht gelesen.', opt: [], schichten: [], ng: ['Wochenplan'] } : null; if (!OW) RECHNER.los(DAT);
+  const cache = new Map(), wartet = new Map(), fort = new Map(), hoerer = []; let VOR = (typeof ZUSATZ !== 'undefined' && ZUSATZ.vorab) || {}, stand = 0;
+  const DAT = { kern: ZUSATZ.kern, ma: MA.map(m => m.n), bs: BS.map(b => b.n) }; let W = null, raf = 0;
+  /* Die Welt des Rechenkerns ist nicht gelesen (ungelesen.js): Jede Frage bekommt diese Antwort, es wird nichts gerechnet und nichts geraten. */
+  const OHNEW = { gelesen: false, grund: 'Der Wochenplan für den Rechenkern ist nicht gelesen.', opt: [], schichten: [], ng: ['Wochenplan'] }, ohne = () => !!(DAT.kern && DAT.kern.ohne);
+  if (!ohne()) RECHNER.los(DAT);
   const zeige = () => { if (raf) return; raf = requestAnimationFrame(() => { raf = 0; hoerer.forEach(f => f()); }); };
-  const da = d => { if (d.bereit) return; if (d.fort) { fort.set(d.k, d.fort); return zeige(); } if (!wartet.has(d.k)) return; wartet.delete(d.k); fort.delete(d.k); if (!d.weg) cache.set(d.k, d.r); zeige(); };
-  const vornRechnen = k => { vorn++; setTimeout(() => { const q = wartet.get(k); vorn--; if (q) da({ k, r: (() => { try { return RECHNER.frage(q.f, q.an, (a, b) => fort.set(k, [a, b])); } catch (x) { return { gelesen: false, grund: 'Die Rechnung ist abgebrochen: ' + String((x && x.message) || x).slice(0, 160) }; } })() }); }, 30); };
-  const schicke = k => { const q = wartet.get(k); if (W) W.postMessage({ k, f: q.f, an: q.an, nr: AN.nr, halten: q.halten }); else vornRechnen(k); };
-  if (!OW) try { W = new Worker(URL.createObjectURL(new Blob([document.getElementById('kq').textContent], { type: 'text/javascript' }))); W.onmessage = e => da(e.data); W.onerror = e => { if (e && e.preventDefault) e.preventDefault(); W = null; [...wartet.keys()].forEach(vornRechnen); }; W.postMessage({ los: DAT }); } catch (x) { W = null; }
-  function hole(f, an, halten) { if (OW) return OW; an = an || AN.s(); const k = RECHNER.schluessel(f, an); if (cache.has(k)) return cache.get(k); if (k in VOR) { cache.set(k, VOR[k]); return VOR[k]; } if (!wartet.has(k)) { wartet.set(k, { f, an, halten: halten ? 1 : 0 }); schicke(k); } return null; }
+  const da = d => { if (d.bereit || d.vorabFertig || (d.s != null && d.s !== stand)) return; if (d.vor && !wartet.has(d.k)) { cache.set(d.k, d.r); return; } if (d.fort) { fort.set(d.k, d.fort); return zeige(); } if (!wartet.has(d.k)) return; wartet.delete(d.k); fort.delete(d.k); if (!d.weg) cache.set(d.k, d.r); zeige(); };
+  const vornRechnen = k => { const s = stand; setTimeout(() => { const q = s === stand ? wartet.get(k) : null; if (q) da({ k, s, r: (() => { try { return RECHNER.frage(q.f, q.an, (a, b) => fort.set(k, [a, b])); } catch (x) { return { gelesen: false, grund: 'Die Rechnung ist abgebrochen: ' + String((x && x.message) || x).slice(0, 160) }; } })() }); }, 30); };
+  const schicke = k => { const q = wartet.get(k); if (W) W.postMessage({ k, f: q.f, an: q.an, nr: AN.nr, halten: q.halten, s: stand }); else vornRechnen(k); };
+  try { W = new Worker(URL.createObjectURL(new Blob([document.getElementById('kq').textContent], { type: 'text/javascript' }))); W.onmessage = e => da(e.data); W.onerror = e => { if (e && e.preventDefault) e.preventDefault(); W = null; [...wartet.keys()].forEach(vornRechnen); }; if (!ohne()) W.postMessage({ los: DAT, s: stand, vorab: !Object.keys(VOR).some(k => k !== '#') }); } catch (x) { W = null; }
+  /* Neue Daten aus der App. Gibt zurück, ob neu gerechnet wird: Ging nur die Uhr weiter, bleibt alles Gerechnete stehen (false). Offene Fragen werden mit den neuen Daten noch einmal gestellt.
+     Annahmen und übernommene Wege rührt das nicht an: Wer das ruft, fragt vorher, ob gerade eine Probe läuft. */
+  function neu(kern, ma, bs) {
+    kern = kern || { ohne: 1 }; if (ohne() ? kern.ohne : !kern.ohne && RECHNER.gleicheLage(DAT.kern, kern) && String(ma) === String(DAT.ma) && String(bs) === String(DAT.bs)) return false;
+    DAT.kern = kern; DAT.ma = ma; DAT.bs = bs; stand++; VOR = {}; cache.clear(); fort.clear(); if (ohne()) { wartet.clear(); zeige(); return true; } RECHNER.los(DAT); if (W) W.postMessage({ los: DAT, s: stand, vorab: true }); for (const k of wartet.keys()) schicke(k); zeige(); return true;
+  }
+  function hole(f, an, halten) { if (ohne()) return OHNEW; an = an || AN.s(); const k = RECHNER.schluessel(f, an); if (cache.has(k)) return cache.get(k); if (k in VOR) { cache.set(k, VOR[k]); return VOR[k]; } if (!wartet.has(k)) { wartet.set(k, { f, an, halten: halten ? 1 : 0 }); schicke(k); } return null; }
   return {
-    hole, hoerer, AN0: RECHNER.AN0,
+    hole, neu, hoerer, AN0: RECHNER.AN0,
     fall: id => hole({ art: 'fall', id }), woche: () => hole({ art: 'woche' }), einzeln: () => hole({ art: 'einzeln' }), gegen: id => hole({ art: 'gegen', id }), ziel: zid => hole({ art: 'ziel', zid: zid || 'woche' }), halt: () => hole({ art: 'halt' }), punkt: (wie, i) => hole({ art: 'punkt', wie, i }),
     /* der Ausgangsplan, ohne Annahmen (zum Vergleichen) */
     basis: f => hole(f, RECHNER.AN0, 1),
@@ -72,5 +83,5 @@ const warteT = (t = 'Wird neu gerechnet …', f) => { const p = f ? R.fortschrit
 ACT.anweg = (n, v, w) => AN.setze(v, +w, 0);
 ACT.geldWeg = (n, v) => { if (v === 'bett') AN.geld.bett = null; else if (v === 'km') AN.geld.km = {}; else if (v === 'preis') AN.ohnePreis = 0; else AN.kmh = 60; PROT.neu({ art: 'annahme', titel: 'Annahme zum Geld gelöst: ' + { bett: 'Bettpreis', km: 'eigene Entfernungen', preis: 'Kraftstoffpreis fehlt', kmh: 'Fahrzeit' }[v], wer: 'du' }); malen({ alles: true }); };
 ACT.anleer = () => { const n = AN.genommen.length, war = AN.zahl() + AN.geldZahl(); if (!war) return; if (typeof NEHMEN !== 'undefined') NEHMEN.alleZurueck(); if (n) PROT.neu({ art: 'zurueck', titel: (n === 1 ? 'Der übernommene Weg ist' : n + ' übernommene Wege sind') + ' zurückgenommen (Zurücksetzen).', wer: 'du' }); if (AN.zahl() || AN.geldZahl()) AN.leeren(); else { PROT.neu({ art: 'annahme', titel: 'Alle Annahmen gelöst. Es gilt wieder der Ausgangsplan.', wer: 'du' }); AN.geaendert(); } toast('Alle Annahmen gelöst. Es gilt wieder der Ausgangsplan.'); };
-ACT.protokoll = () => fenster('Protokoll der Probe', (PROT.l.length ? `<p>Alles, was in dieser Probe gewählt, geprüft, angefragt und zurückgenommen wurde. Nichts davon ist gespeichert oder verschickt.</p>` + PROT.l.slice().reverse().map(e => `<div class="log oz" style="--t:${{ annahme: C.lila, vorschlag: C.lila, pruefung: C.gelb, blockiert: C.rot, anfrage: C.gelb, antwort: C.mint, absage: C.rot, ausfuehrung: C.mint, zurueck: C.soft, autopilot: C.blau }[e.art] || C.soft}"><time>${e.um}</time><i class="pkt"></i><span>${e.titel}${e.grund ? `<br><small>Grund: ${e.grund}</small>` : ''}${e.alt && e.alt.length ? `<br><small>Andere Wege: ${e.alt.join(' · ')}</small>` : ''}<br><small>${e.wer === 'autopilot' ? 'Autopilot' : 'Du'} · Fassung ${e.fassung} der Annahmen</small></span></div>`).join('') : '<p>In dieser Probe ist noch nichts passiert.</p>') + `<div class="paar" style="margin-top:14px">${kn('zu', 'Schließen', 'check')}</div>`);
+ACT.protokoll = () => fenster('Protokoll der Probe', (PROT.l.length ? `<p>Alles, was in dieser Probe gewählt, geprüft, angefragt und zurückgenommen wurde. Nichts davon ist gespeichert oder verschickt.</p>` + PROT.l.slice().reverse().map(e => `<div class="log prot" style="--t:${{ annahme: C.lila, vorschlag: C.lila, pruefung: C.gelb, blockiert: C.rot, anfrage: C.gelb, antwort: C.mint, absage: C.rot, ausfuehrung: C.mint, zurueck: C.soft, autopilot: C.blau, bedingung: e.ok ? (/\(Probe\)/.test(e.titel) ? C.lila : C.mint) : C.rot }[e.art] || C.soft}"><time>${e.um}</time><i class="pkt"></i><span>${e.titel}${e.grund ? `<br><small>Grund: ${e.grund}</small>` : ''}${e.alt && e.alt.length ? `<br><small>Andere Wege: ${e.alt.join(' · ')}</small>` : ''}<br><small>${e.wer === 'autopilot' ? 'Autopilot' : 'Du'} · Fassung ${e.fassung} der Annahmen</small></span></div>`).join('') : '<p>In dieser Probe ist noch nichts passiert.</p>') + `<div class="paar" style="margin-top:14px">${kn('zu', 'Schließen', 'check')}</div>`);
 document.addEventListener('change', e => { const x = e.target, a = x.dataset && x.dataset.an; if (!a) return; const [art, i] = a.split(':'); AN.setze(art, +i, x.checked ? 1 : 0); });

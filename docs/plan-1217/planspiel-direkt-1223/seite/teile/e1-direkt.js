@@ -34,7 +34,7 @@ if (typeof BUEHNE !== 'undefined' && BUEHNE) {
     const an = v.an, setz = (art, k, l) => l.forEach(q => { const i = rein(k, q); if (i >= 0) AN[art][i] = 1; }), war = AN.zahl() + AN.geldZahl(); PROT.l.push(...v.prot);
     setz('ab', 'ma', an.ab); setz('aus', 'ma', an.aus); setz('fz', 'obj', an.fz); AN.kmh = an.kmh; AN.ohnePreis = an.ohnePreis; AN.geld.bett = an.bett; an.km.forEach(([m, b, w]) => { const i = rein('ma', m), j = rein('bs', b); if (i >= 0 && j >= 0) AN.geld.km[i + '|' + j] = w; });
     if (an.weg) { PROT.neu({ art: 'zurueck', titel: 'Neue Daten der App: ' + (an.weg === 1 ? 'Der übernommene Weg ist' : an.weg + ' übernommene Wege sind') + ' gelöst. Bitte neu prüfen.', grund: an.titel.join(' · '), wer: 'du' }); hin = (an.weg === 1 ? 'Dein übernommener Weg war' : 'Deine übernommenen Wege waren') + ' mit dem alten Stand geprüft. Bitte prüfe neu.'; }
-    if (v.einst && typeof EINST !== 'undefined' && EINST.st) { Object.assign(EINST.st, v.einst.st); if (v.einst.P) Object.assign(EINST.P, v.einst.P); }
+    if (v.einst && typeof EINST !== 'undefined' && EINST.st) { Object.assign(EINST.st, v.einst.st); if (v.einst.P) Object.assign(EINST.P, v.einst.P); EINST.putzen(); }
     if (AN.zahl() + AN.geldZahl() !== war) AN.geaendert(); if (S.modus === 2) S.opt = Math.max(0, rat());
     v.rahmen.forEach(c => $('rahmen').classList.add(c)); return hin;
   }

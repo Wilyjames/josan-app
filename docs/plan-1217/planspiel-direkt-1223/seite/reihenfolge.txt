@@ -6,6 +6,7 @@ ungelesen.js
 figuren.js
 haus.js
 wege.js
+umlaute.js
 echt.js
 teile/a1-grund.js
 stand.js
@@ -25,6 +26,7 @@ teile/b9-sim.js
 teile/b10-voraus.js
 teile/b11-einst.js
 teile/b12-auto.js
+teile/b13-voll.js
 kosten.js
 kommt.js
 gelernt.js
@@ -34,6 +36,7 @@ betrieb.js
 einstell.js
 nehmen.js
 in-app.js
+einst-app.js
 nachweis.js
 legende-mehr.js
 josan.js
@@ -44,8 +47,10 @@ teile/c2-malen.js
 teile/c3-bild.js
 teile/c4-fenster.js
 teile/c5-tour.js
+ablauf-spiel.js
 bezug.js
 dokumente.js
+gesten.js
 vergangen.js
 faktdaten.js
 teile/c6-legende.js
@@ -58,4 +63,5 @@ uebergabe.js
 entschieden.js
 direkt-kern.js
 teile/e1-direkt.js
+weg.js
 ende.js

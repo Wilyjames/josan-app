@@ -2,9 +2,11 @@
    Fällt in der App ein Teil aus (Fälle, Motoren, Stunde, Profile, Signale, Abläufe …), kommt sein Stück von D2 leer an und steht mit seinem Grund in REST.ng.
    Hier bekommt jedes fehlende Stück seine leere Form: keine Zahl, sondern „–“, und als Satz „Nicht gelesen.“. Nie eine 0, die niemand gezählt hat.
    Läuft vor allen anderen Skripten. Ist alles gelesen, ändert diese Datei nichts. UNGELESEN: die Namen der fehlenden Stücke, zum Nachfragen. */
-const UNGELESEN = new Set((REST.ng || []).map(q => q[0]));
-if (REST.e) UNGELESEN.delete('verlauf'); else UNGELESEN.add('verlauf');   // „nur die letzten Einträge gelesen“ ist gelesen
-{
+/* Ein Motor oder der Verlauf kann auch nur zum Teil fehlen (nur die letzten Einträge, nicht neu gerechnet): Dann ist er gelesen, und nur das Band nennt es. */
+const UNGELESEN = new Set((REST.ng || []).map(q => q[0]).filter(k => !/^(motor |verlauf$)/.test(k)));
+if (!REST.e && REST.ng) UNGELESEN.add('verlauf');
+/* Nur was D2 selbst als fehlend nennt (ng). Eine kaputte Lesung nennt nichts: Sie soll scheitern, dann bleibt die letzte gute Seite stehen. */
+if ((REST.ng || []).length) {
   const N = 'Nicht gelesen.', O = '–', D = REST, m = D.m || (D.m = {}), NAME = { f: 'faelle', sh: 'stunde', pr: 'profile', si: 'signale', ab: 'ablaeufe', ei: 'einstellen' }, leg = (k, form) => { if (D[k] == null) { D[k] = form; return UNGELESEN.add(k).add(NAME[k]); } };   /* beide Namen gelten: der des Stücks und der seines Teils in REST.ng */
   const motor = (id, name, k, form) => { const q = m[id] || (m[id] = { n: name, macht: '', wort: 'nicht gelesen', satz: N, um: '' }); if (q[k] == null) { q[k] = form; UNGELESEN.add('motor ' + id); } };
   leg('f', []);

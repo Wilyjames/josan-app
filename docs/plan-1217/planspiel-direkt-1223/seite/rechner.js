@@ -12,7 +12,7 @@ var RECHNER = (() => {
   const AN0 = { ab: [], aus: [], fz: [], gen: [] }, anN = an => ({ ab: L(an && an.ab), aus: L(an && an.aus), fz: L(an && an.fz), gen: L(an && an.gen) });
   const schluessel = (f, an) => JSON.stringify([f, anN(an)]);
   function los(d) {
-    Z = d.kern; ROH.clear();
+    Z = d.kern; ROH.clear(); BSI.clear(); for (const m of [pIdx, maId, fIdx, objFz]) for (const k of Object.keys(m)) delete m[k];   // neue Daten: nichts vom alten Stand bleibt
     Z.p.forEach((m, r) => { pIdx[P3(r)] = m; maId[m] = P3(r); }); Z.f.forEach((o, r) => { fIdx[F2(r)] = o; objFz[o] = F2(r); });
     d.bs.forEach((n, i) => { if (!BSI.has(String(n).trim().toLowerCase())) BSI.set(String(n).trim().toLowerCase(), i); });
     KERN.weltSetzen({ welt: Z.welt, fremd: Z.fremd, schein: Z.schein, mehrdeutig: Z.mehrdeutig, nichtGelesen: Z.nichtGelesen, namen: new Map(Z.p.map((m, r) => [P3(r), d.ma[m]])) });
@@ -132,7 +132,20 @@ var RECHNER = (() => {
     /* Gegenprobe am gemeinsamen Plan: Steht dort jemand (oder ein Fahrzeug) an zwei Baustellen zugleich? Erwartet: 0. */
     const zP = new Map(), zF = new Map(); for (const x of (w.opt[0] ? w.opt[0].wahl : [])) { for (const q of x.bes) zP.set(q.p, [...(zP.get(q.p) || []), { bn: x.bn, von: x.von, bis: x.bis }]); if (x.fz && x.fz.art !== 'bleibt' && x.fz.f >= 0) zF.set(x.fz.f, [...(zF.get(x.fz.f) || []), { bn: x.bn, von: x.von, bis: x.bis }]); }
     const zusDoppelt = kreuz(zP, 660).length + kreuz(zF, 0).length;
-    return { gelesen: true, l, summe: l.reduce((n, x) => n + x.ger, 0), zusammen: w.opt[0] ? w.opt[0].ger : 0, doppelt, doppeltFz, nach: { summe: summeNach, l: folge }, naiv: { summe: naivSumme, weg: naivWeg, l: naivL, stoss }, zusDoppelt, voll: w.suche.voll, knoten: w.suche.knoten };
+    /* Motor 4, ausdrücklich: Wer bekommt die Person? Für jede Person, die einzeln gerechnet von zwei Baustellen verlangt wird: wo jede Baustelle sie haben wollte,
+       wo sie im gemeinsamen Plan steht, und wer an den anderen Stellen steht (oder dass die Stelle offen bleibt). */
+    const gem = new Map((w.opt[0] ? w.opt[0].wahl : []).map(x => [x.id, x]));
+    const streit = doppelt.map(d => {
+      const will = wege.flatMap(g => g.wahl.filter(x => x.bes.some(q => q.p === d.p)).map(x => ({ id: x.id, o: x.o, b: g.b, bn: g.bn, von: x.von, bis: x.bis, min: x.min, fn: (x.bes.find(q => q.p === d.p) || {}).fn || '', mit: x.bes.map(q => q.p) }))).sort((a, c) => a.von - c.von || (a.bn < c.bn ? -1 : 1));
+      let luecke = null; for (let i = 0; i < will.length; i++) for (let j = i + 1; j < will.length; j++) { const a = will[i], c = will[j]; if (a.bn === c.bn) continue; const g = Math.max(c.von - a.bis, a.von - c.bis); if (g < 660 && (luecke == null || g < luecke)) luecke = g; }
+      /* nur die Schichten, um die es wirklich geht: Sie überschneiden sich mit einer Schicht einer ANDEREN Baustelle, oder es lägen weniger als 11 Std. Ruhe dazwischen */
+      const imStreit = x => will.some(y => y.bn !== x.bn && x.von < y.bis + 660 && y.von < x.bis + 660), ruhig = will.filter(x => !imStreit(x)).length;
+      const l = will.filter(imStreit).map(x => { const z = gem.get(x.id), hat = !!(z && z.bes.some(q => q.p === d.p)), statt = z && !hat ? z.bes.filter(q => q.p >= 0 && !x.mit.includes(q.p)).map(q => ({ p: q.p, fn: q.fn })) : [];
+        return { id: x.id, o: x.o, b: x.b, bn: x.bn, von: x.von, bis: x.bis, min: x.min, fn: x.fn, hat, statt, offen: !z, ohne: !!z && !hat && !statt.length }; });
+      const ids = new Set(will.map(x => x.id)), sonst = [...gem.values()].filter(x => !ids.has(x.id) && x.bes.some(q => q.p === d.p)).map(x => ({ id: x.id, b: x.b, bn: x.bn, von: x.von, bis: x.bis }));
+      return { p: d.p, luecke, l, ruhig, sonst };
+    });
+    return { gelesen: true, l, summe: l.reduce((n, x) => n + x.ger, 0), zusammen: w.opt[0] ? w.opt[0].ger : 0, doppelt, doppeltFz, nach: { summe: summeNach, l: folge }, naiv: { summe: naivSumme, weg: naivWeg, l: naivL, stoss }, zusDoppelt, streit, voll: w.suche.voll, knoten: w.suche.knoten };
   }
   /* Motor 4: Was macht ein Weg dieses Falls mit der ganzen Woche? Jeder Weg wird übernommen gedacht, dann die Woche neu gesucht. */
   function gegen(f, an) {
@@ -211,11 +224,28 @@ var RECHNER = (() => {
     switch (f.art) { case 'fall': return fall(f, an); case 'woche': return woche(f, an); case 'einzeln': return einzeln(f, an); case 'gegen': return gegen(f, an); case 'ziel': return ziel(f, an); case 'halt': return halt(f, an, fort); case 'punkt': return punkt(f, an); }
     return { gelesen: false, grund: 'Unbekannte Frage.' };
   }
-  return { los, frage, schluessel, zielWahl, AN0, faelle: () => Object.keys(Z.faelle), stand: () => ({ heute: Z.heute, jetzt: Z.jetzt, montag: MONTAG, sonntag: SONNTAG, bis: BIS }) };
+  /* Der Ausgangsstand (ohne Annahmen): was die Seite gleich zeigt, zuerst. Jede Antwort kann neue Fragen nennen (Ziele, Ausfälle). */
+  function* vorabFolge() {
+    const ids = Object.keys(Z.faelle); yield { art: 'woche' }; for (const id of ids) yield { art: 'fall', id }; for (const id of ids) yield { art: 'gegen', id };
+    const h = yield { art: 'halt' }, z = yield { art: 'ziel', zid: 'woche' }; yield { art: 'einzeln' }; for (const q of L(z && z.ziele).slice(1)) yield { art: 'ziel', zid: q.id };
+    for (const p of L(h && h.p).slice(0, 40)) yield { art: 'punkt', wie: p.art, i: p.i };
+  }
+  /* Dieselbe Lage? Nur die Uhr ging weiter, keine Schicht hat dazwischen begonnen oder geendet, und es ist keine Viertelstunde her: dann gilt das Gerechnete weiter, mit SEINER Uhrzeit. */
+  function gleicheLage(a, b) {
+    if (!a || !b || a.heute !== b.heute || !(b.jetzt >= a.jetzt) || b.jetzt - a.jetzt >= 15) return false;
+    if (L(b.welt && b.welt.engagements).some(e => [e.segment.von, e.segment.bis].some(t => t > a.jetzt && t <= b.jetzt))) return false;
+    return JSON.stringify({ ...a, jetzt: 0 }) === JSON.stringify({ ...b, jetzt: 0 });
+  }
+  return { los, frage, schluessel, zielWahl, AN0, vorabFolge, gleicheLage, faelle: () => Object.keys(Z.faelle), stand: () => ({ heute: Z.heute, jetzt: Z.jetzt, montag: MONTAG, sonntag: SONNTAG, bis: BIS }) };
 })();
-/* Im Hintergrund: Fragen der Reihe nach beantworten ; veraltete Fragen (ältere Fassung der Annahmen) werden übersprungen. */
+/* Im Hintergrund: Fragen der Reihe nach beantworten ; veraltete Fragen (ältere Fassung der Annahmen) werden übersprungen.
+   Ist nichts gefragt, rechnet er den Ausgangsstand vor, Frage für Frage, und schickt jede Antwort sofort. Eine Frage der Seite geht immer vor.
+   s = Nummer des Datenstands: Eine Antwort zu alten Daten erkennt die Seite daran und wirft sie weg. */
 if (typeof WorkerGlobalScope !== 'undefined' && typeof self !== 'undefined' && self instanceof WorkerGlobalScope) {
-  const reihe = []; let laeuft = false, neueste = 0;
-  const weiter = () => { const d = reihe.shift(); if (!d) { laeuft = false; return; } if (d.nr < neueste && !d.halten) self.postMessage({ k: d.k, weg: 1 }); else { let r; try { r = RECHNER.frage(d.f, d.an, (a, b) => self.postMessage({ k: d.k, fort: [a, b] })); } catch (x) { r = { gelesen: false, grund: 'Die Rechnung ist abgebrochen: ' + String((x && x.message) || x).slice(0, 160) }; } self.postMessage({ k: d.k, r }); } setTimeout(weiter, 0); };
-  self.onmessage = e => { const d = e.data; if (d.los) { RECHNER.los(d.los); self.postMessage({ bereit: 1 }); return; } neueste = Math.max(neueste, d.nr || 0); reihe.push(d); if (!laeuft) { laeuft = true; setTimeout(weiter, 0); } };
+  const reihe = [], fertig = new Set(); let laeuft = false, neueste = 0, stand = 0, folge = null, letzte;
+  const rechne = (k, f, an, mehr) => { let r; try { r = RECHNER.frage(f, an, (a, b) => { if (!mehr) self.postMessage({ k, s: stand, fort: [a, b] }); }); } catch (x) { r = { gelesen: false, grund: 'Die Rechnung ist abgebrochen: ' + String((x && x.message) || x).slice(0, 160) }; } self.postMessage({ k, s: stand, r, ...mehr }); return r; };
+  const vor = () => { const n = folge.next(letzte); letzte = undefined; if (n.done) { folge = null; self.postMessage({ vorabFertig: 1, s: stand }); return; } const k = RECHNER.schluessel(n.value, RECHNER.AN0); letzte = rechne(k, n.value, RECHNER.AN0, { vor: 1 }); fertig.add(k); };
+  const weiter = () => { const d = reihe.shift(); if (d) { if (d.s !== stand || fertig.has(d.k)) { /* gehört zu alten Daten, oder die Antwort ist schon unterwegs */ } else if (d.nr < neueste && !d.halten) self.postMessage({ k: d.k, s: stand, weg: 1 }); else rechne(d.k, d.f, d.an); } else if (folge) vor(); if (!reihe.length && !folge) { laeuft = false; return; } setTimeout(weiter, 0); };
+  const an = () => { if (!laeuft) { laeuft = true; setTimeout(weiter, 0); } };
+  self.onmessage = e => { const d = e.data; if (d.los) { stand = d.s || 0; reihe.length = 0; fertig.clear(); letzte = undefined; RECHNER.los(d.los); folge = d.vorab ? RECHNER.vorabFolge() : null; self.postMessage({ bereit: 1, s: stand }); if (folge) an(); return; } neueste = Math.max(neueste, d.nr || 0); reihe.push({ ...d, s: d.s || 0 }); an(); };
 }
