@@ -74,5 +74,7 @@ Image avant/après à 360 : `docs/plan-1217/compte4/captures/ma-nachweise-1223/a
 | 46 | PSA | depuis combien de jours, et ce qui manque sans signature | 360, 390, 1440 | FAIT |
 | 47 | Bautagebuch (Tagesbericht) | rien → jour vide ou déjà écrit, ce qui se passe sans lui ; en attente de réseau : écrit sous le bouton | 360, 390, avec coupure ; refus du serveur à 390 ; 1440 | FAIT |
 | 48 | Meldungen envoyées | quand, qui est dran, ce qui compte en attendant | 390 pour une Nachmeldung ; phrase de la Reklamation par test seulement | FAIT |
+| 49 | Liste des Leistungsnachweise (lignes de MA-RECETTE) | « Angefordert » → qui attend, depuis quand, quoi faire ; refus sans raison → « keinen Grund eingetragen », à qui demander ; « Nicht möglich » → la cause sans ouvrir. L'app n'a pas d'échéance | 360, 390, 1440 ; refus sans raison par test seulement (37d1325646d) | FAIT |
+| 50 | Meine Dokumente, Lohnabrechnungen | « keine Datei » → ce que ça veut dire, à qui demander ; Abrechnung → à qui poser une question. Heures payées pas ajoutées : ce serait toucher à la paie | Dokumente 360, 390, 1440 ; Abrechnung pas vue, mon monde n'en a pas (37d1325646d) | FAIT |
 
-**Compte : 48 lignes, 45 FAIT, 3 MANQUE** (9 : CSS-TELEFON, 34 : Z4, 40 : MA-TELEFON).
+**Compte : 50 lignes, 47 FAIT, 3 MANQUE** (9 : CSS-TELEFON, 34 : Z4, 40 : corrigé par MA-TELEFON dans c4/app-ma-1223 @ 6a78920921f, à revoir après la réunion).

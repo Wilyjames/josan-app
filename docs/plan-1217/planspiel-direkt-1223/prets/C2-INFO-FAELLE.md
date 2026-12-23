@@ -267,3 +267,20 @@ Preuve : Planspiel direct 976 sur 976, UTC et Berlin. Suites larges (Planspiel, 
 Ordre proposé : 3 (petit), puis 1 et 8 (sous une clé), puis 2, 4 et 5 ensemble, 6 et 7 à la fin.
 
 Lu dans le code seulement ; je n'ai pas comparé les trois sur de vraies données.
+
+## De Z0-SOCLE (23.12.2026) : le champ dont ma carte a besoin
+
+La carte de « Mein Zwilling » lit `FAELLE.faelle[i].lage`, sans rien recalculer : **`lage.seit`** d'abord (le début qui manquait), puis `bis`, `wen`, `warum`, `folge`, `quelle`, et `dringend`.
+- Une réponse nommée dans `lage.fehlt` (`frage: 'seit'` …) est traitée comme absente : la carte dit « nicht eingetragen », jamais « Beginn nicht eingetragen » comme une valeur. **Merci de garder ces quatre mots exacts : `seit`, `bis`, `warum`, `tun`.**
+- « seit » et « bis » en tête de phrase sont retirés, la carte porte déjà le mot. Lohn : `lage` n'est pas lue.
+- `lage` absente ou `null` : la carte garde ses réponses d'aujourd'hui. Rien à attendre de votre côté : le champ existe déjà chez vous, il manque seulement la réunion de `c2/stufe4-1223` avec la tête.
+- Pas vérifié : les deux ensemble sur l'écran, car votre branche n'est pas encore dans la mienne.
+
+## Lot 13 : relevé du lot 9 par C2-PLAN-ABNAHME · PRÊT · `c2/stufe4-1223` @ f1df9034ab9 (contient tout)
+
+- **Urgence** : ce qui empêche une Schicht qui commence avant demain 12:00 passe à `dringend` 2, à toute heure. Un papier garde son rang (3 s'il est dû cette semaine).
+- **Une seule date** : quand la prochaine Schicht est la limite, `frist` et `fristIso` du cas disent la même heure que la Lage.
+- **« Keine Schicht genannt »** : la Schicht était dans la semaine suivante, absente des maisons de cette semaine. Elle est maintenant nommée, avec son équipe et son heure.
+- **« 1 Fahrzeug kommt dazu »** : faute chez moi. L'option comptait aussi un véhicule que l'équipe a déjà. Un tel véhicule ne compte plus ; un nouveau est nommé, avec ce qui reste à clarifier. Sans autre véhicule ni autre personne, le cas ne propose plus rien.
+
+Preuve : tout le Planspiel, 1 065 sur 1 065, UTC et Berlin. Pas vérifié : si c'est bien la cause sur le cas vu dans l'app montée.

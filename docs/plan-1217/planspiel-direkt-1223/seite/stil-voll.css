@@ -51,7 +51,7 @@
 #rahmen.voll #seite{display:none}
 #rahmen.voll.tafel #seite{display:block;position:absolute;z-index:10;top:calc(var(--kopf) + 4px);right:12px;bottom:22px;width:clamp(330px,23vw,420px);border:1px solid var(--haar);border-radius:var(--r2);box-shadow:0 18px 50px #000a;animation:tafelAuf .28s cubic-bezier(.2,.7,.2,1) both}
 @keyframes tafelAuf{from{opacity:0;transform:translateX(18px)}}
-#rahmen.voll.menue #leiste{display:flex;z-index:20}
+#rahmen.voll.menue #leiste{display:flex;z-index:40}   /* über dem Schleier (39): Mit 20 lag das Menü im Vollbild darunter, und kein Eintrag war zu treffen */
 /* Breiter Bildschirm: die Zahlen rücken in die Ecke, „Nicht verbunden“ steht daneben, die Farben unten links. So bleibt das Haus der Geschäftsführung frei. */
 @media(min-width:1400px){
 #rahmen.voll #zst{top:calc(var(--kopf) + 4px)}

@@ -82,7 +82,7 @@ La même Schicht existe dans plusieurs maisons, et chacune en sait un morceau. L
 Décisions :
 1. La carte ouverte passe **au-dessus** du résumé de la maison. Avant, à 1440, elle s'ouvrait hors de la vue.
 2. Toucher un nom ouvre sa carte, « Zurück zu … » ramène au même endroit (douze pas en mémoire).
-3. Les Nachweise d'une personne : Geschäftsführung, Administrator, Verwaltung, Einsatzleitung, QM. Les autres profils lisent « Dein Profil sieht sie nicht ». Cette liste est mon choix, à confirmer. Elle vaut pour l'affichage de la carte ; « ce que la page reçoit » se règle côté app.
+3. Les Nachweise d'une personne : Geschäftsführung, Administrator, Verwaltung, Einsatzleitung, QM. Les autres profils lisent « Dein Profil sieht sie nicht ». **Remplacé à 15:50 (COORD2) : tous les profils du bureau lisent, le médical reste fermé à tous.** Elle vaut pour l'affichage de la carte ; « ce que la page reçoit » se règle côté app.
 4. « Arbeitet gerade laut Plan » : la page connaît le plan, pas l'arrivée réelle.
 5. Les Meldungen, Abläufe et coûts sans personne ni Baustelle gardent leur ancienne carte.
 
@@ -120,6 +120,25 @@ Décisions :
 4. Champs neufs déjà dessinés, visibles dès que la donnée arrive : `D1.inf` (`i` : le plan de la Schicht, `m` : ce que l'app sait encore, sous « Alles dazu »), `Vertragsstunden`, `Urlaub`, `PSA`, « Verlangt für … ». Le lien « /?ort=… » passe par le canal de l'app. Contrôlé avec des valeurs d'essai au format annoncé, pas encore avec une vraie livraison des deux branches.
 
 5. Ajouté à 15:30, pour C2-ANSCHLUSS-PLAN lot 3 et C2-ANSCHLUSS-MITTEL lot 2 : `vorort` est la première phrase de la carte (Schicht, Person), le plan descend d'une ligne ; `sipla_stand`, `kontrolle`, `fall`, `akte`, `note`, `worum`, `erledigt`, `geplant` ont leur ligne ; Fahrzeug : Kilometer, Mängel, Schlüssel, Vertrag, Beitrag, Verbrauch ; Tankbeleg : Tankstelle, Beleg, Tacho, Umweg, Sonderfahrt, Buchhaltung. Les identifiants des `bedingungen` n'arrivent pas dans la page : ces lignes sont reconnues à leur phrase. Si une phrase change, la valeur reste sous « Alles dazu », mais sa ligne disparaît. Les anciennes demandes de Tankgeld restent repliées sous « Alles dazu ». Contrôlé avec leurs phrases et des valeurs inventées, pas avec une vraie livraison.
+
+## Cinquième lot : les intérieurs (24 maisons, 144 pièces)
+Fichiers : `haus.js`, `teile/c1-haus.js`, `raum-lage.js`, `stil-zz2-menues.css`. Épreuve neuve : `test-36-innen.mjs`, qui ouvre chaque pièce dans la maison entière et en grand. Images avant (gauche) / après (droite) : `innen-1-haus.jpg` à `innen-6-telefon-raum.jpg`.
+
+| Textes en défaut, 144 pièces | 1440 avant | 1440 après | 390 avant | 390 après |
+|---|---|---|---|---|
+| cachés par le dessin | 228 | 0 | 179 | 0 |
+| coupés | 300 | 0 | 300 | 0 |
+| l'un sur l'autre | 238 | 0 | 5 | 0 |
+| pièces touchées | 43 | 0 | 43 | 0 |
+
+(Les onglets sous le dessin, 55 pièces chez C4-ABNAHME-3, étaient déjà réglés par `z-index` : 0 avant, 0 après. « Avant » compte aussi un texte caché plusieurs fois si on le voit dans plusieurs pièces de la même maison.)
+
+- **Noms** : dessinés en dernier, entiers, sur un petit panneau de la couleur des menus. D'abord la chose choisie, puis ce qui attend. Sans place, le nom ne s'affiche pas à moitié : une phrase dit « 68 weitere Namen stehen in der Liste ».
+- **Ce qui attend** : une lumière sur le sol, rouge ou jaune, et « 6 stehen still » ou « 19 warten » à côté du numéro. Une pièce calme reste sombre. Au téléphone, le nombre reste sous le dessin.
+- **Pièce vide** : « leer » ou « nicht gelesen » à côté du numéro ; ouverte, elle dit pourquoi et qui inscrit ici. Quand l'app ne nomme personne : « Wer hier einträgt, ist in der App nicht festgelegt » (Baustelle, Sakra, Fuhrpark, Fahrgemeinschaft, Kraftstoff, Unterkunft, Finanzen, Statistiker, Zwilling dans les données inventées).
+- Changé : dans la maison entière, les panneaux des pièces du fond n'ont plus leur petit texte (« Di niemand »), les meubles de devant le cachaient. Il se lit au survol, en grand et dans la liste.
+
+**Nachweise** : la liste de cinq profils est enlevée. Les papiers médicaux restent fermés à tous dans la carte, reconnus à leur nom (Psychologische Eignung …). C'est une seconde barrière : un papier médical au nom inhabituel passerait. La vraie barrière doit être la catégorie, au serveur.
 
 ## Règle de la maison
 Plus de `<select>` au téléphone dans Legende et Prüfen : une rangée de boutons que le doigt fait glisser.

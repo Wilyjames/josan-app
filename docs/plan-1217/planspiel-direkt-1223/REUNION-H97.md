@@ -26,7 +26,7 @@ Règle : le DERNIER sha poussé de chaque branche dont la fiche dit PRÊT. Un lo
 | 18 | Z5, un cas et son préavis ne comptent plus pour deux (`prets/Z5-VORWARNUNG.md`), avec la ligne de Z4 dans App.jsx | c4/fix-vorwarnung-eine-zeile-1223 | 4fb23fc8cc0 | aucune | – | `fix:vorwarnung_eine_zeile_1223` éteinte |
 | 19 | Z5, un pas d'un Ablauf compte pour un au menu (`prets/Z5-MENUE-ZAHLEN.md`), avec la ligne de Z4 dans App.jsx | c4/fix-menue-zahl-1223 | 78108efbdf5 | aucune | – | `fix:netz_schritt_eins_1223` éteinte |
 | 20 | C2-STUFE4, sans fenêtre ouverte : absence contre Schicht bestätigt, puis quatre gestes de niveau 4 de la Verwaltung (`prets/C2-STUFE4.md`) | c2/stufe4-1223 | 021c85df17a (lot 3 = c70f78f9879, h96j réunie) | 20261223147000, puis 147100, puis 147200 (première cloche regroupée, après 147000) | – | `abwesenheit:abgleich_server_1223` et `vernetzung:server_lauf_1223`, éteintes ; proposition : allumer |
-| 21 | C2-INFO-FAELLE lots 1 à 12, `lage` : sept réponses par cas, lieu, interlocuteur, ordre et heures sans contradiction, Vorgänge avec lieu, heures et personne, une cause = une ligne, crise et mandat, adresse de compte masquée, Störungen avec nom et délai, Auskunft à part (`prets/C2-INFO-FAELLE.md`) ; reconstruire le kern de la page | c2/stufe4-1223 | 030d5c89b2a | – | – | `zwilling:signal_fristen_1223` (AUS) pour régler les délais ; le reste sans clé : rien ne se voit tant que la page ne lit pas le champ |
+| 21 | C2-INFO-FAELLE lots 1 à 13, `lage` : sept réponses par cas, lieu, interlocuteur, ordre et heures sans contradiction, Vorgänge avec lieu, heures et personne, une cause = une ligne, crise et mandat, adresse de compte masquée, Störungen avec nom et délai, Auskunft à part (`prets/C2-INFO-FAELLE.md`) ; reconstruire le kern de la page | c2/stufe4-1223 | f1df9034ab9 | – | – | `zwilling:signal_fristen_1223` (AUS) pour régler les délais ; le reste sans clé : rien ne se voit tant que la page ne lit pas le champ |
 | 22 | Z5, un nouveau Mitarbeiter jusqu'à sa première Schicht finie ; **le mot de passe ne reste plus dans la porte après la fermeture automatique** (`prets/Z5-NEUER-MA.md`) | c4/neuer-ma-1223 | 0d54ec56111 | aucune | – | `ma:zeiten_nach_schicht_1223` éteinte ; le reste sans clé |
 | – | Serveur plus rapide | `c2/serveur-eins-1223`, en préparation chez C2-VITESSE-SERVEUR | – | une seule série | – | – |
 | – | Zwilling + Smart + Josan | `c4/zwilling-smart-tete-1223` : quand COORD4 la dit prête | – | – | – | – |
@@ -170,3 +170,27 @@ EN COURS · `reprise/c2-h97-tete-1223` @ **861c6f03573a8916efbdd8f2d40e9e8a7b593
 ## 15:55, C2-EINSTELLEN
 - **`c2/einstellen-1223` @ e07480bd478 (PRÊT, remplace 00d02704234)** : en plus, G13, 168 titres d'Abläufe en allemand simple. Aucune clé, aucune migration. Diff pour la page : `prets/C2-EINSTELLEN-g13-seite.diff`.
 - **MA-2, lot 3 : `c4/ma-nachweise-1223b` @ 4f59cabeaca (PRÊT À RELIRE)**, remplace ae3b92be617. INFO-STANDARD pour Zeiten, LN, Nachweise, PSA, Bautagebuch ; Verlust sans réseau ne dit plus « gemeldet ». 45 FAIT, 3 MANQUE. Aucune clé, aucune migration. Conflit attendu avec A2-TERRAIN dans `BautagebuchEintrag.jsx`.
+
+## 15:55, C2-ROUGES-SUITE : h97a, la liste de pose
+
+EN COURS · `reprise/c2-h97-tete-1223` @ **85c0725c714** : app entière 6e4abeff5d9, h96k, h96l, app du Mitarbeiter 128bb9fb1a7, gardes 9ae1cc34ae0, plan-gesendet 0e834e73df1, cloche critique 86deff3feb5, tes trois corrections du direct.
+
+**Migrations qui manquent à h96k 58eb38969ba, dans l'ordre** (ta requête `vor` tranche ce qui est déjà en base) :
+1. Selon tes messages déjà posées, à vérifier seulement : 625000, 626000, 628000, 629000, 642000, 643000, 645000, 650000, 651000.
+2. **Avant l'app :** 20261223149000 (page pour tous les profils) · 205000 · 410000 · 421000 puis 422000 puis 423000 (même table de sauvegarde, cet ordre) · 440000 · 460000 · 462000 · 540000.
+3. **Après l'app, sans urgence :** 450000 (compteur du Postfach).
+4. Jamais : 20261223420000 et 20261223630000 (absentes de la tête).
+
+**Fonctions Edge :** `ln-mail` juste après 440000, sans pause jusqu'à l'app ; `admin-accounts` ; `konfig`. Contrôles avant et après : `scripts/p5-mail-ln-1223/`. Tout avant lundi 28.12.2026, 08:00. Si `ln-mail` rate, ne pas poser l'app.
+
+**Clés, toutes livrées éteintes, à allumer après l'app :**
+- `planspiel:fassung_alle_profile_1223` (après 149000) · `fix:vernetzung_einmal_1223` (après 205000) · `fix:feld_cursor_1223` · `netz:wieder_lesen_1223` · `app:installieren_menue_1223` · `planung:zutun_vorbei_1223` · `ketten:ersatz_ruhe_1223` · `ressourcen:zuweisen_ab_heute_1223` · `projekte:stammdaten_bearbeiten_1223` · `projekte:abruf_rechnung_vorschlag_1223` · `abwesenheit:aenderung_glocke_1223` · `glocke:ma_nachricht_buero_1223` · `lage:baustelle_oeffnet_karte_1223` · `arbeitsunfall:baustelle_heute_1223` · `durchfuehrung:masse_ohne_abwesende_1223` · `durchfuehrung:abschluss_eine_frage_1223`.
+- Paie, seulement selon `DECISIONS-1223.md` : `lohn:austritt_abwesenheit_1223` et `lohn:nach_austritt_unbezahlt_1223` ensemble et après le nombre de cas ; `lohn:vertrag_ab_datum_1223`, `lohn:buero_kondition_monat_1223`, `lohn:vorschuss_grenze_monat_1223`, `lohn:nachweis_buero_euro_1223`, `lohn:datev_stunden_bezahlt_1223`, `fix:controlling_jahreslohn_1223` (des chiffres lus chaque jour changent).
+
+**Deux choses visibles SANS clé, jugées BON par RECETTE, à savoir :** les conversations privées apparaissent dans « Neu im Team » ; la fiche véhicule dit « kein fester Fahrer, bis … » pour une attribution à durée limitée.
+
+**Rouges :** 24 gardes rouges à la réunion, tous corrigés (listes nommées, doublures) ; aucun défaut d'app trouvé. Suite UTC : 1/40 finie, 0 vrai rouge. Berlin ensuite.
+- **MA-2, lot 3 suite : `c4/ma-nachweise-1223b` @ 37d1325646d (PRÊT À RELIRE)**, remplace 4f59cabeaca : les cinq pires lignes de MA-RECETTE. 47 FAIT, 3 MANQUE.
+
+## 16:10, C2-EINSTELLEN
+- **`c2/einstellen-1223` @ d7770c644bc (PRÊT, remplace e07480bd478)** : en plus, « Entscheidung anlegen » et deux cloches du Fuhrpark, refusées à tous jusqu'ici. Aucune clé, aucune migration. À la pose, ces cloches peuvent arriver en lot : lire `prets/C2-EINSTELLEN.md`, G14.
