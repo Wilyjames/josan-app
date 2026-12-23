@@ -2,7 +2,7 @@
 
 ## Les trois portes selon le droit (ordre du Chef, 14:53 ; `RECHTE-PLANSPIEL-1223.md`)
 
-- **App** : `c2/antworten-1223` @ `4dab54d657f` (tête actuelle `04acc45965a`), fusionnée avec `reprise/c2-h97-tete-1223`. Aucune clé, aucune migration : la porte ne fait que fermer, sur ordre du Chef. Elle remplace la table provisoire `HANDELN` de C2-PROFILE13.
+- **App** : `c2/antworten-1223` @ `4dab54d657f` (tête actuelle `1b51af0d0f6`), fusionnée avec `reprise/c2-h97-tete-1223`. Aucune clé, aucune migration : la porte ne fait que fermer, sur ordre du Chef. Elle remplace la table provisoire `HANDELN` de C2-PROFILE13.
 - **Une seule source** : `src/modules/planspielFassung/rechte/planspielRechte.js`, sur `role_permissions` (temps réel). Tant que le serveur ne connaît pas les quatre droits, la table du Chef s'applique.
 - **Page** : l'état « Nur ansehen » est à C2-PREMIUM-MODI (`nur-lesen.js`, `rechte-planspiel.js`, `buehne-direkt.js`) ; `antwort-app.js` dit « Nur ansehen. Freigeben kann der Administrator. »
 

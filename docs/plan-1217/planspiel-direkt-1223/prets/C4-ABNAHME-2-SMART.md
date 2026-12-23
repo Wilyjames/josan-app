@@ -1,3 +1,37 @@
+# C4-ABNAHME-2 · les nombres qui changent (Z0, socle 17), tête 025ef9ef281
+
+**VERDICT : beaucoup mieux, pas encore BON.** Joué sur 47983da278f (branche de Z0), puis sur la tête réunie `c4/zwilling-smart-tete-1223` @ **025ef9ef281**. Outils : `c4/smart-josan-abnahme-1223` @ d0083966ce1 (`zahl-stabil.mjs` : après chaque écran ouvert ; `zahl-frueh.mjs` : la même question dès la première seconde, pendant 75 s).
+
+## Réparé
+- Geschäftsführung : **99 dès le début**, plus 3 puis 103. Après l'écran Plan, 103 : Z0 l'explique par 4 faits « Ausfall » écrits par l'Abgleich des absences ; le compte colle (« von dir » 2 → 6).
+- « Was brennt heute? » : 8 bloqués sur 19, stable aussi après Lohn (automatisch). La phrase dit maintenant « Offene Fälle im ganzen Betrieb ».
+- Dans les premières secondes, Josan dit « Bisher in deiner Lage … Noch nicht alles gelesen » (vu une fois, Geschäftsführung, 47983da278f).
+
+## Rouge, nouveau : le nombre va et vient (Z0 / S5)
+Même question posée sans rien ouvrir d'autre, tête 025ef9ef281 :
+| Profil | Ce que Josan répond |
+|---|---|
+| Einsatzleiter | **29** (7 von dir, 13 dringend) → **24** (2 von dir, 9 dringend) → 29 → 24 → 29, en 90 secondes |
+| Lohn | « Keine von dir » → « 1 von dir » → « Keine von dir », trois fois |
+
+**Ce qui se passe** : pendant une nouvelle lecture, Josan répond avec une liste incomplète. Tout en bas il l'écrit (« Nicht gelesen: Laufende Abläufe, Aufgaben, Berechnete Fälle der Woche. Weitere Fälle werden geladen. »), mais le grand nombre en haut est donné comme sûr, sans « Bisher ». Il manque alors les choses les plus pressées : « Bus 5 Panne », « eine 200 HELFER fällt aus ».
+L'écran Lage, lui, est resté à 29 pendant 110 secondes : le défaut est chez Josan, pas dans la Lage.
+Attendu : garder la dernière liste complète pendant la nouvelle lecture ; sinon, « Bisher » en haut dès qu'une source manque.
+Aussi : la toute première réponse à « Was brennt heute? » donne la Lage (99) au lieu des cas (19), vue une fois au début d'une session.
+
+## Le reste sur 025ef9ef281
+| Point | Résultat |
+|---|---|
+| Clés éteintes, contre la production h96i @ 7bed6130f5b | **BON** : 44 réponses sur 44 identiques, jouées à la suite |
+| 44 questions, Geschäftsführung | 40 bonnes ou répondues (« Was brennt » relue à la main : bonne, mon outil butait sur « nicht gelesen »), 4 écarts Josan / ville |
+| « Stunden in Gefahr » **diese Woche** | Bien plus riche (lieu, cause, heures de chaque Schicht ; la somme est juste). Mais Josan compte **180 Std. jusqu'au lundi 28.12.**, alors que la question dit « diese Woche » ; sans le lundi : 157,5. Mon calcul sur les données de la ville, d'ici à dimanche : 112,5, et la réponse sur Joris dit aussi 112,5. **Trois nombres.** (S1 / S7) |
+| 325 BÜP | pas réparé ici : Josan Ida et Sverre ; Planungsassistent Kira, Lasse, Mila, Oda ; « für 325 zulässig » encore écrit (S2) |
+| Malade compté « frei », règle « KRANK » | pas réparé ici (S1) |
+| QM : « wartet nichts auf die Geschäftsführung » | encore là (S1) |
+| Lohn | la Lage montre « Eine Abweichung ist noch nicht bewertet » (vu sur 47983da278f), et Josan dit « Für dich sichtbar: Es ist keine Abweichung offen » : un seul des deux est juste (S5 / S1) |
+
+---
+
 # C4-ABNAHME-2 · réception de l'ordre 2 : tête réunie be920bc6da0
 
 **VERDICT : pas encore BON ; il ne reste que deux points, déjà en correction** : les nombres qui changent (S5) et les noms du 325 BÜP (S2), non rejoués ici. **Tout le reste joué ici est BON**, sauf les petits défauts plus bas. Tête : `c4/zwilling-smart-tete-1223` @ **be920bc6da0** (A6, S1, S2 lot 13 dedans). Outils et chiffres : `c4/smart-josan-abnahme-1223` @ 7c310af65d3.

@@ -23,6 +23,6 @@ Compté dans l'app montée à 360, monde inventé, menu de chaque profil. Une to
 
 **À trancher par le Chef : A ou B.** Image : `css-1223/tel-menue-a-b.jpg`.
 - **A**, `c4/css-telefon-1223b` : le menu montre seulement les Zentralen. C'est sa règle du 03.11. (« rien que les Zentralen ont le droit d'y être »).
-- **B**, `c4/css-telefon-zwei-tipps-1223` @ 939e9bcbc41 : sous chaque Zentrale, ses écrans en deux colonnes de texte. C'est son ordre du 23.12. (deux touches au plus). Le menu devient plus long à faire défiler, surtout pour la Geschäftsführung (70 écrans).
+- **B**, `c4/css-telefon-zwei-tipps-1223` @ 9d140c6b470 : sous chaque Zentrale, ses écrans en deux colonnes de texte. C'est son ordre du 23.12. (deux touches au plus). Le menu devient plus long à faire défiler, surtout pour la Geschäftsführung (70 écrans).
 Aucun droit ne change : B montre des lignes qui étaient déjà dans la page, cachées par une règle de style. Rien n'est ôté.
 **Recommandation : B**, au téléphone seulement ; l'ordinateur garde les Zentralen.

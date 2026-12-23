@@ -51,6 +51,8 @@ header>nav{padding:3px;border-radius:var(--r2)}header>nav button{min-height:38px
 
 /* ---- Schilder der Stadt: Der Name steht leise da. Nur was jetzt zählt, hat eine Fläche und seine Farbe. ---- */
 .s,.s.neb{font-size:12.5px;font-weight:500;padding:6px 8px;border:0;border-radius:var(--r1);color:#c4d3df;background:#081521cc;box-shadow:none}.s .ico{color:color-mix(in srgb,var(--t) 72%,#7f95a6);stroke-width:1.8}
+/* Ist ein Weg zu sehen, treten die anderen Namen zurück: ruhiger, aber ganz scharf (Kontrast über 7) */
+.s.neb{color:#9db0bf}.s.neb .ico{color:color-mix(in srgb,var(--t) 50%,#6f8496)}.s.neb:hover{color:var(--txt)}
 .s:after{background:linear-gradient(#ffffff38,#ffffff14)}.s:hover{color:var(--txt);background:var(--p3)}
 .s .nr{border-radius:50%;width:17px;height:17px;font-weight:600}.s .zs{width:5px;height:5px}
 .s.organ{color:var(--txt);background:var(--p1);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--t) 45%,transparent)}

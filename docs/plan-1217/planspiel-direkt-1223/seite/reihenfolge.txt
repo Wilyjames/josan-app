@@ -28,6 +28,7 @@ teile/b4-meldung.js
 teile/b5-jetzt.js
 teile/b6-live.js
 teile/b7-folgen.js
+korrektur.js
 teile/b8-verlauf.js
 teile/b8k-tagwahl.js
 teile/b9-sim.js
@@ -85,6 +86,8 @@ vergangen.js
 faktdaten.js
 ding-sieben.js
 dingkarte.js
+faden.js
+einst-vorn.js
 teile/c6-legende.js
 teile/d1-fenster.js
 teile/d2-befehl.js
@@ -103,7 +106,9 @@ neuer-stand.js
 teile/e1-direkt.js
 weg.js
 haus-takt.js
+motoren-wissen.js
 motoren-vorn.js
 empfang.js
+bereiche.js
 blatt.js
 ende.js
