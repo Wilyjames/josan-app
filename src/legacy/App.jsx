@@ -169,7 +169,7 @@ import GeduldigesFeld from "../components/GeduldigesFeld.jsx";import StammKopf f
 import { zahlUrteil, zahlWert } from "../lib/eingabeUrteil.js"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */ import { treffpunktDarf } from "../lib/treffpunktRecht.js"; import { darfBaustellenAdresseBearbeiten } from "../modules/stammdaten/baustellenAdressen.js";   // HOTFIX-FLOTTE 11.11 : Treffpunkt nur Unterkunft + Kraftstoff (+ master/chefin), Schalter AUS (ligne remplacée)
 import { planungsstil, stilText } from "../lib/planungsstil.js";
 import { vorschlaege as planVorschlaege, vorschlagUebernommen, ablehnungMerken, abgelehnteFuer }
-  from "../lib/planungsVorschlaege.js"; import { vorschlagZeilen } from "../modules/einsatzsteuerung/vorschlagZeilen.js"; import { auditFix1208An, uhrzeitWieFeld, ukElLaeuft } from "../modules/einsatzsteuerung/auditFix1208.js";   // AUDIT PLANUNG 08.12 (P1 ; clé planung:audit_fix_1208, AUS)
+  from "../lib/planungsVorschlaege.js"; import { vorschlagZeilen } from "../modules/einsatzsteuerung/vorschlagZeilen.js"; import { nachGsmrAbgleich, kastenForm as form } from "../modules/rueckgaengig/gsmrGleich.js"; import { useBogenEscape } from "../modules/einsatzsteuerung/bogenEscape1223.js"; import { auditFix1208An, uhrzeitWieFeld, ukElLaeuft } from "../modules/einsatzsteuerung/auditFix1208.js";   // AUDIT PLANUNG 08.12 (P1 ; clé planung:audit_fix_1208, AUS)
 // U0.1 — l'identifiant sur la Schicht. Le monolithe n'appelle que : il ne
 // décide ni quel identifiant écrire, ni comment lire une cellule ancienne.
 /* eslint-disable no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */ import { personDerZelle, leereZelle, leereZeile, zeileSichtbarAmTag, darfEingeplantWerden, sperrText, planungsKontext, befund as schichtBefund, befundAnsicht, wochenBefund, qualitaetsZeilen, meineAngaben , zellenEntscheidung, zellenRefusText , baremAnzeige , schichtKosten, kostenText, kostenZeilen, LAGE, LAGE_RANG, optimierbareSchichten, reparaturenListe , fallEinordnen, faelleAbgleichen, aufgabenVorschlaege, FALL_ART , achsenAbweichung, ACHSE , aktion, AKTION_ART, simulationAnlegen, simulationMarkieren, uebernahmePlan, uebernahmeBericht, nurLesefaehigkeiten , STRATEGIE, STRATEGIE_LABEL, STRATEGIE_REIHENFOLGE, STRATEGIE_SATZ, gewichteFuer , gewichteBasis , verbrauchJe100, kraftstoffKosten, planungsDistanz, MATRIX_ART , optimierungVorschlag, optimierungenEinzeln, optimierungText , korrekturFaktor, korrekturText , benachrichtigungenBuendeln, benachrichtigungText , systematikText, distanzAnzeige , optimierungAnnehmen, optimierungAblehnen  , vorschlagFestschreiben , systematikOhnePersonenurteil , fahrtKostenTeilen, streckenSumme, KOSTEN_LABEL, KOSTEN_ART, lageText , baremWechselText , korrigiertePrognose, schluesselKonflikt , prognoseGegenRealitaet, ACHSEN_REIHENFOLGE , abweichungGrundText , fahrtPosten, summe , letzteAntwort, beantwortetAberOffen , bascheVergleich
@@ -2613,7 +2613,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
       const nd={weeks,stammdaten:d?.stammdaten||normSd({mitarbeiter:[]})};
       persistAll(nd,{tags:[w.tag],stammdaten:!d?.stammdaten}).catch(e=>{console.warn("[plan] Woche nicht angelegt",e);
         toast((e&&e.message)||tt("Speichern fehlgeschlagen"),"err");});
-      setWi(weeks.findIndex(x=>x.tag===w.tag));return nd;});
+      verankerRef.current=weeks;setWi(weeks.findIndex(x=>x.tag===w.tag));return nd;});
     return created?"ok":"existiert";};
   // n°105 : « ce n'est plus nécessaire d'importer le Einsatzplan — la
   // Disposition se fait directement dans l'application. » Le démarrage à
@@ -2716,7 +2716,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
       details:{quelle:src.tag,ziel:tag,kaesten:blocks.length,
         // A13 : la trace dit AUSSI qui n'est pas venu, et pourquoi.
         abgewiesen:abgewiesen.map(a=>({name:a.name,block:a.block,tag:a.tag,gruende:a.gruende}))}}).catch(()=>{});
-    setWi(weeks.findIndex(x=>x.tag===tag));
+    verankerRef.current=weeks;setWi(weeks.findIndex(x=>x.tag===tag));
     toast("Woche kopiert → "+tag+(refus?" · "+refus:""),refus?"warn":undefined);return nd;});};
 
   const loadFile=(f)=>{const rd=new FileReader();
@@ -6969,7 +6969,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
   // Nacht, Tag ; « rund um die Uhr » sur deux ou trois Schichten, au choix).
   const [spurBogen,setSpurBogen]=useState(null);   // {bi,wahl:[codes]}
   // Concept §8.1 : la feuille de la Sollbesetzung d'une Baustelle.
-  const [sollBogen,setSollBogen]=useState(null);   // {bi,zeilen:[{funktion,anzahl}]}
+  const [sollBogen,setSollBogen]=useState(null); useBogenEscape([["wochenplan.soll-bogen",sollBogen,setSollBogen],["wochenplan.schichten-bogen",spurBogen,setSpurBogen],["kasten.uebertragen-bogen",uebBogen,setUebBogen],["wochenplan.duplizieren-bogen",dupBogen,setDupBogen]]);   // {bi,zeilen:[{funktion,anzahl}]}
   useEffect(()=>{if(!dupZurueck)return;const t=setTimeout(()=>setDupZurueck(null),Math.max(0,dupZurueck.bis-Date.now()));return()=>clearTimeout(t);},[dupZurueck]);
   const befundKarteHier=useMemo(()=>karteOder(befund,{ist}),[befund,ist]);
   // 03.09.2026 (R08/A6) — LES POSTES OUVERTS A L'INSTANT, PAR CLE
@@ -6991,7 +6991,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
   const[zDetail,setZDetail]=useState(null);
   // 02.10.2026 · SMART v1 §6 — la chaîne de remplacement ouverte depuis une
   // ligne du Kasten : `{bi,pi,d}`, ou `null`.
-  const[ersatzKette,setErsatzKette]=useState(null);const kettenOffenQ=useQuery({queryKey:["ketten","plan-offen",!!ersatzKette],queryFn:()=>kettenRepository.liste()});const ketteOffenFuer=(bi,pi,d)=>{const k=(kettenOffenQ.data||[]).find(x=>x&&x.kontext&&x.kontext.abwesender&&x.kontext.weekTag===(week&&week.tag)&&String(x.kontext.block)===String(bi)&&String(x.kontext.tag)===String(d)&&String(x.kontext.pi)===String(pi)&&(x.stand==="vorbereitet"||x.stand==="teilweise"));return k?k.kontext:null;};   /* ketten H-2 (11.11.2026) : le dossier de chaîne OUVERT d une Schicht — après l étape 1 l occupant est le remplaçant, la chaîne doit rester atteignable depuis le plan */
+  const[ersatzKette,setErsatzKette]=useState(null);useBogenEscape([["kette.fenster",ersatzKette,setErsatzKette],["plan.schicht-detail",zDetail,setZDetail]]);const kettenOffenQ=useQuery({queryKey:["ketten","plan-offen",!!ersatzKette],queryFn:()=>kettenRepository.liste()});const ketteOffenFuer=(bi,pi,d)=>{const k=(kettenOffenQ.data||[]).find(x=>x&&x.kontext&&x.kontext.abwesender&&x.kontext.weekTag===(week&&week.tag)&&String(x.kontext.block)===String(bi)&&String(x.kontext.tag)===String(d)&&String(x.kontext.pi)===String(pi)&&(x.stand==="vorbereitet"||x.stand==="teilweise"));return k?k.kontext:null;};   /* ketten H-2 (11.11.2026) : le dossier de chaîne OUVERT d une Schicht — après l étape 1 l occupant est le remplaçant, la chaîne doit rester atteignable depuis le plan */
   // ============================================================
   //  W5 · 30.09.2026, clause 241 ④ — L'ASSISTENT SELON LE STYLE.
   //
@@ -8032,12 +8032,12 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
     const plan=vorschlagZeilen(b.pers,d,v.aenderungen);
     if(plan.neueZeilen&&sim&&!simAus.current){toast(tt("Im Zwilling nicht möglich — erst übernehmen oder verwerfen."),"warn");return;}
     if(plan.neueZeilen)mut(w=>{for(let i=0;i<plan.neueZeilen;i++)w.blocks[bi].pers.push(leereZeile());});
-    plan.schritte.forEach(x=>{setP(bi,x.pi,d,x.feld,x.wert);});
+    const gelungen=plan.gelungen(v,plan.schritte.map(x=>setP(bi,x.pi,d,x.feld,x.wert)===true));if(!gelungen)return;
     // La trace, AU CLIC et jamais à la lecture : elle garde la BASE de la
     // proposition (« 7 von 9 Wochen »), parce que rejouer le style
     // d'aujourd'hui dans six mois répondrait à une question qu'on n'a pas
     // posée (même doctrine que `vorschlag_angenommen` pour le barème).
-    vorschlagUebernommen(v,{wer:((auditFix1208An()&&akteurPerson(verlaufAkteur()))||drole||"dispo"),weekTag:week.tag});};   /* AUDIT PLANUNG 08.12 (#14, clé) : la personne signe, le rôle en repli */
+    vorschlagUebernommen(gelungen,{wer:((auditFix1208An()&&akteurPerson(verlaufAkteur()))||drole||"dispo"),weekTag:week.tag});};   /* AUDIT PLANUNG 08.12 (#14, clé) : la personne signe, le rôle en repli */
   /** Les fonctions OUVERTES du jour — le filtre du panneau. `offeneFunktion`
    *  ne rend que la première ; le filtre les veut toutes. */
   const offeneFunktionen=(bi,d)=>{const b=week.blocks[bi];if(!b)return[];
@@ -8305,9 +8305,9 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
     // La comparaison se fait sur la forme STOCKÉE (packWeek) : le Kasten relu
     // après l'écriture est normalisé (champs vides complétés), et un JSON brut
     // y voyait une différence qui n'existe pas (mesuré au navigateur le 07.10).
-    const form=(w,b)=>JSON.stringify(packWeek({tag:w.tag,monday:w.monday,blocks:[b]}).blocks[0]);
+    // `form` : la forme stockée, sans la date du dernier changement (rueckgaengig/gsmrGleich.js, A1 23.12).
     for(const e of u.eintraege){const w=(data.weeks||[])[e.wi];const jetzt=w&&w.blocks[e.bi];
-      if(!jetzt||form(w,jetzt)!==form(w,e.nachher)){toast(tt("Der Kasten wurde inzwischen geändert — nichts zurückgenommen."),"warn");setDupZurueck(null);return;}}
+      if(!jetzt||![e.nachher,nachGsmrAbgleich(e.vorher,e.nachher,planMat.inventar)].some(x=>form(w,x)===form(w,jetzt))){toast(tt("Der Kasten wurde inzwischen geändert — nichts zurückgenommen."),"warn");setDupZurueck(null);return;}}
     for(const e of u.eintraege){
       // Un Kasten né de la duplication (la ligne continuée dans la semaine
       // suivante) repart s'il est encore le dernier : aucun index ne glisse.

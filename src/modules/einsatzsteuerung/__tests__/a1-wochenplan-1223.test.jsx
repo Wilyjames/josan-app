@@ -49,6 +49,20 @@ describe("la question « Nachweis abgelaufen » à l'envoi", () => {
     expect(boxen[1].titel).toBe("Nicht gesendete Schichten senden?");
     expect(boxen[1].details).toBe("Bernd Beispiel");
   });
+  it("qui n'a plus que des Schichten retenues ne reçoit rien et n'est pas compté, même avec un jour passé dans la semaine", async () => {
+    const boxen = [], gesagt = []; const marken = [];
+    setVerlaufAkteur({ name: "Test EL", rolle: "Einsatzleitung", drole: "einsatzleiter" });
+    await sSet("state:qualis", [{ maId: "ma-b", name: "SiPo", ablauf: "2026-12-22" }]);   // Bernd : lundi valable et passé, jeudi retenu ; Anna : rien à redire
+    await planAnAlleSenden({ week: WEEK, wi: 0, hinweise: {}, stammdaten: STAMM, wochen: [], eins: EINS, nurNeue: true, waState: {},
+      setMsgs: () => {}, setWaState: (f) => marken.push(typeof f === "function" ? f({}) : f), toast: (t) => gesagt.push(t), antraege: [], freigaben: null, statusMap: new Map(), kopieSchreiben: async () => {},
+      bestaetigen: async (o) => { boxen.push(o); return true; } });
+    expect(gesagt.join()).toContain("Nicht gesendet — Nachweis abgelaufen: Bernd Beispiel · 24.12."); expect(boxen[0].details).toBe("Anna Muster");
+    expect(JSON.stringify(marken)).not.toMatch(/bernd/i);
+  });
+  it("avec une Schicht à venir encore valable, la personne reste destinataire : seule la Schicht échue manque", async () => {
+    const r = await nachweisSperre({ week: WEEK, eins: [...EINS, E("b-mi", "Bernd Beispiel", "ma-b", 2, 1)], abTag: "2026-12-23", stammdaten: STAMM, akteur: () => ({ drole: "einsatzleiter" }), qualisLesen: async () => [{ maId: "ma-b", name: "SiPo", ablauf: "2026-12-23" }] });
+    expect(EINS.map((e) => r.gesperrt(e))).toEqual([false, false, false, true]);
+  });
   it("sans `abTag`, la garde juge toute la semaine, comme hier", async () => {
     const r = await nachweisSperre({ week: WEEK, eins: EINS, stammdaten: STAMM, akteur: () => ({ drole: "einsatzleiter" }) });
     expect(r.treffer).toHaveLength(4);
