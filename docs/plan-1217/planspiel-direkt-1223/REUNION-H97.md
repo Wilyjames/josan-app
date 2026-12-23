@@ -6,7 +6,7 @@ Règle : le DERNIER sha poussé de chaque branche dont la fiche dit PRÊT. Un lo
 
 | # | Lot | Branche | Sha lu à 10:05 | Migrations | Fonctions Edge | Clés |
 |---|---|---|---|---|---|---|
-| 1 | C2-REGISTRE, oublis retrouvés | c2/rattrapage-1223 | **5a922e8bacb** (remplace b70c3732464 et f60d3fe8bc0) | 20261223180000, 20261223181000 | konfig, kartenlink, notify, push-dispatch (code prêt depuis novembre) | `fix:v2_graph_uk_id_1219`, `ma:profil_ohne_akte_1223`, `css:v2_ueberschriften_1222` ; déjà dans la version : `perf:planspiel_karte_ruhe_1222`, `fix:lesung_vollstaendig_1222`, `fix:planspiel_klingel_1222` |
+| 1 | C2-REGISTRE, oublis retrouvés | c2/rattrapage-1223 | **6a82c989a78** (remplace b70c3732464 et f60d3fe8bc0) | 20261223180000, 20261223181000 | konfig, kartenlink, notify, push-dispatch (code prêt depuis novembre) | `fix:v2_graph_uk_id_1219`, `ma:profil_ohne_akte_1223`, `css:v2_ueberschriften_1222` ; déjà dans la version : `perf:planspiel_karte_ruhe_1222`, `fix:lesung_vollstaendig_1222`, `fix:planspiel_klingel_1222` |
 | 2 | SRV1-FEHLER, refus du serveur, Tagesbericht perdu | c4/app-srv-fehler-1223 | c0b0532272a | 20261223600000 | – | – | <!-- PRIS PAR COORD2 DANS h96e (des saisies se perdent aujourd'hui) : ne pas refaire, il arrive avec h96e -->
 | 3 | Automates muets sans carte des clés (C4-ABNAHME-3 : base COORD2 + relance de K5) | c2/fix-app-config-ungelesen-1223, **puis** l'union de K5 (`c4/fix-karte-eins-1223`, attendre son sha : au retour du serveur la carte se relit tout de suite, pas après 5 min) | 0c42e57d161 | aucune | – | aucune, exprès |
 | 4 | Lectures tombées | c2/direkt-gefallen-1223 | fc5d9900d3c | aucune | – | – |
