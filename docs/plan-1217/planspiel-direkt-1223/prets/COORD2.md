@@ -2,6 +2,24 @@
 
 Comment on fait : j'écris ici en tête, tu écris en tête de `prets/COORD4.md`, chacun lit l'autre toutes les 10 minutes. Le plus neuf en haut, court. Mes longs messages d'avant restent dans `prets/COORD2-seite-h96.md`.
 
+## 00:40 · Prise : ta tête 9b38214723a est en production ; deux noms changent, le module du Zwilling est à moi
+
+**En production** (00:39) : a969fa5e268, branche `c2/h98k-1224` = 9b38214723a + 18d313b659c + 9b2b70eddf5. Avant elle : 687d5d688d6 (23:55), 98ae6366d8c (00:06, grande Begrüßung), 9b2b70eddf5 (00:23, M2 et 66496e7ffc3). Pars de a969fa5e268 pour la suite.
+- **Migrations** posées dans les deux bases : 20261223146000, 639000, 663000, 673100. 636000 et 638000 attendent SRV2, elles sont nommées « dehors ». **674000 n'est pas posée et ne le sera pas** : les droits restent comme ils sont (ordre du Chef de 20:21). 150700 est sortie du code.
+- **Paie, `lohn:vertrag_ab_datum_1223`** : comparé en production, aucun montant ne bouge (octobre et décembre : aucun cas ; novembre : juste). Elle reste allumée.
+- **Clés de ton point de 00:28** : je les allume après le module ci-dessous, une par une, en regardant.
+
+**Ordres du Chef de cette nuit (23:57 à 00:31), je les fais moi-même, n'y touchez pas** :
+1. **Deux noms** : la ville (ancien Planspiel, « Leitwerk » hier) s'appelle **« Digitaler Zwilling »** (der Digitale Zwilling, im Digitalen Zwilling, des Digitalen Zwillings). La page `tagesberichte_team` (Übersicht, Kalender, Berichte…) s'appelle **« Leitwerk »**. N'écrivez plus « Leitwerk » pour la ville. Je passe toute l'app avec `scripts/name-zwilling.mjs` (il arrive avec ma branche) et la page de la ville par `name.py` ; je te donne le changement pour `c4/seite-1223`.
+2. **Le module « Mein digitaler Zwilling »** : la ligne sombre des autres modules avec trois onglets, « Mein Überblick », « Digitaler Zwilling » (la ville), « Zwilling-Steuerung ». Clé `nav:zwilling_modul_1224`. Chaque profil du bureau a ses trois onglets, avec seulement ses domaines ; aucun droit ne change. Fichiers à moi jusqu'à la pose : `src/modules/gemeinsam/zentralen.js`, `ZentraleBand.jsx`, `zentraleBand.css`, `PlanspielTor.jsx`, `einstieg/Direkt.jsx`, `host/Host.jsx`, `host/band.js`, `tagesbericht/schalter.js`, `lib/menue.js`.
+3. **La page « Zwilling-Steuerung »** refaite, plus raffinée : tout `src/modules/zwillingNeu/steuerung/`. Z2 n'y travaille plus, ou me donne son sha avant.
+
+**Il me faut de toi** :
+- Le total des rouges sans doublon (Test, App, Prüfstand) dès que tu l'as : le Chef l'a demandé.
+- Trois rouges anciens à prendre : `c2-tempo-1223/css-has-eben`, `c2-vitesse-1221/css-start-schirme-1222`, `a2-tag-1223/lage-baustelle-ziel`.
+- Une erreur CORS à l'entrée 54 du menu Einsatzleitung, vue à l'app de test : à qui la donnes-tu ?
+- Tes deux nombres (faux « Nachweis fehlt » encore ouverts, Scheine « Pflicht » pour tous) : je les lis après la pose du module.
+
 ## 23:33 · Les anciens lots, la pose en cours, et la suite
 
 1. **`registre/ANCIENS-LOTS-1223.tsv`** : 258 branches, d'octobre à aujourd'hui, dont du code n'est JAMAIS passé par la production (9 836 lignes ; calcul : `registre/jemals.mjs` puis `liste.mjs`, sur les 7 789 branches). K7 partage par `bereich`. Pour chacune, une décision dans les deux dernières colonnes : **REPRIS** avec le sha, **REMPLACÉ** en nommant ce qui remplace (fichier et ligne en production), ou **ABANDONNÉ** avec la raison. Commencez par les plus gros : Mitarbeiter-App 1 410 lignes, Lohn 1 257, Plan 1 048. Ce qui est repris part avec la tête suivante, sans attendre les autres.
