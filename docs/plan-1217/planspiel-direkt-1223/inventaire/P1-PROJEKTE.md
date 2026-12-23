@@ -1,6 +1,6 @@
 # P1-PROJEKTE : défauts et manques du module Projekte (23.12.2026)
 
-**En une phrase : la page d'un projet était devenue illisible quand beaucoup de Schichten dépassent la période ; c'est corrigé, avec dix-huit autres lignes de défauts, et trois lecteurs hors du module lisent des tables toujours vides.**
+**En une phrase : la page d'un projet était devenue illisible quand beaucoup de Schichten dépassent la période ; c'est corrigé, avec dix-neuf autres lignes de défauts, et trois lecteurs hors du module lisent des tables toujours vides.**
 
 Mesures : app montée sur le banc `planspiel-abnahme-1222` (monde inventé, clés de la prod H96), profil projektmanager, 1440 et 390 px.
 « Rouge avant » = le test échoue sur c8df5beecde et passe sur la branche.
@@ -38,13 +38,16 @@ Mesures : app montée sur le banc `planspiel-abnahme-1222` (monde inventé, clé
 | 22 | Sans aucun prix, les PDF (Projekt, Nachtrag au Kunde) et le Verlauf écrivaient « 0,00 € » | Vu dans les PDF | « — » ; Nachtrag « noch nicht beziffert » | Tests ; « — » vu à l'écran (tuiles) | FAIT 7580ebd4820 |
 | 23 | Nachtrag-Modell : « 1000.5 » dans la décision, « 1260 » au NT-Antrag, numéro répété dans la question et le nom du fichier | Vu à l'écran | « 1.000,5 », « 1.260 », une fois | Tests du module | FAIT 54b3a0764e5 |
 | 24 | Import du LV : « 15431.17 ≠ GB 999.99 » | Vu à l'écran | « 15.431,17 € ≠ GB 999,99 € » | Test | FAIT c38b6d94cb6 |
+| 25 | **« 1.250 » lu 1,25** : montant brut d'une facture (Tracker), Menge genehmigt d'un Nachtrag, Menge d'une Mehrleistung. « 1.250,50 » était refusé | Vu à l'écran pour la facture : 1.250 saisi, 1,25 enregistré ; les deux autres lus dans le code | Lecture des nombres de la maison (`zahlAusDe`) | Vu à l'écran pour la facture : 1.250 → 1250 ; tests pour les trois | FAIT f792368cbf8 |
 
 ## Essayé à l'écran, sans défaut (monde inventé)
 Projet créé, archivé, supprimé (motif et mot de confirmation exigés) · candidat vers Nachtrag, Prüfung, eingereicht, refus sans motif arrêté, genehmigt, abgerechnet avec numéro de facture obligatoire · Nachtrag aus LV (« 1.250,5 » lu juste) · Machbarkeit simulée · Dokumentation créée et enregistrée. Page ouverte avec chefin, projektmanager, statistiker, qm, lnb, teamleiter.
 Aussi : les PDF du Projekt, du Nachtrag, du NT-Antrag et de la Dokumentation · import du LV en JSON (fichier faux refusé, bon fichier repris, l'autre Los gardé) · signature, gel, puis nouvelle version de la Dokumentation · montant brut d'un LN dans le Tracker · Nachtrag-Modell : NT-Antrag, Beantragt, Genehmigt, budget 1.800,00 € + 1.000,50 € = 2.800,50 € · prix du Preiskatalog.
 
+**À vérifier dans les vraies données, par qui en a le droit :** des montants de facture ou des Mengen genehmigt mille fois trop petits, enregistrés avant la correction 25. Je n'ai pas lu la prod.
+
 ## Pas essayé
 Import Excel du LV, impression, paiement d'un LN dans le Tracker, Mehrleistung depuis le Kasten. Akte lue en partie ; Kontrolle : saisie lue, préparation pas lue ; Checkliste pas lue.
 
 ## Compte du 23.12.
-Trouvés 24 lignes · corrigés 19 · restants 5 (n° 9, 10, 11, 12, 14).
+Trouvés 25 lignes · corrigés 20 · restants 5 (n° 9, 10, 11, 12, 14).

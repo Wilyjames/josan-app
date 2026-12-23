@@ -1,4 +1,4 @@
-PRÊT · **c2/rattrapage-1223 @ b3124010c52** · base 3ad4ba9ac80 (h96d) · 5 commits · aucune migration · rien dans `public/`
+PRÊT · **c2/rattrapage-1223 @ b70c3732464** · base 3ad4ba9ac80 (h96d) · 6 commits · aucune migration · rien dans `public/`
 
 # C2-REGISTRE : ce qui avait vraiment été oublié
 
@@ -8,8 +8,11 @@ PRÊT · **c2/rattrapage-1223 @ b3124010c52** · base 3ad4ba9ac80 (h96d) · 5 co
 | 6b097bb1845 | Téléphone du Sakra : la phrase du Sakra-Kanal dit aussi BÜPs, Geschäftsführung, Administrator et Teamleitung | aucune, texte seul |
 | ccd724c11ad, bed7a81c2cd | Mitarbeiter dont le compte n'a pas d'Akte : l'app dit de prévenir la Disposition, et il peut changer son mot de passe | `ma:profil_ohne_akte_1223` |
 | b3124010c52 | Planspiel direct : après une grande panne du serveur, la page redemande jusqu'au dernier Teil au lieu d'attendre une minute (compte 4, a7be761a7ae, sorti sans le Stopp) | aucune |
+| b70c3732464 | Écrans V2 du bureau (Lage, Wochenplan, Zwilling, Datencenter) : les petits titres ne sont plus en majuscules espacées ; l'ancienne ville n'est pas touchée | `css:v2_ueberschriften_1222` |
 
 **Tests joués** (UTC et Berlin) : `v2/ansicht/zwilling` et `c2-cles-2bis` ; `ma-profil`, `maTeamB2`, `rappels-1114`, et tous les bancs qui lisent ProfilMaquette, profilHilfen ou maSakraAnsicht (415 verts, 0 rouge, 6 sautés) ; `planspielFassung/direkt/__tests__` 810/810. ESLint : aucune erreur nouvelle ; ReelModi.jsx en garde 2 anciennes.
+**Gardes de tout le dépôt** : 459 fichiers en UTC sur b3124010c52 (6 565 verts, 1 rouge) ; après b70c3732464, les 392 fichiers qui lisent les fiches de clés, les registres ou les titres, à Berlin : verts, sauf le même rouge. Quatre épreuves et un fichier avaient dépassé leur délai, machine chargée ; rejoués seuls, verts.
+**Le rouge** : `k713-1215`, une ligne de trop dans `leitstandPremium/modell.js`. Il vient de la base h96d, pas de ce lot ; la correction est déjà dans `reprise/c2-h96-direkt-1223` @ bd0a6e15ea6 : la prendre dans la réunion H97.
 **Pas joué** : suite entière, app montée, téléphone. Un seul banc changé pour laisser passer le lot : `titel-normal-ma-1222` reçoit deux compléments exacts dans sa liste fermée.
 
 ## À allumer : le code est déjà en production
@@ -44,3 +47,6 @@ Le lot lance les lectures pendant que l'app se charge encore. Il n'est pas livr�
 ## Questions au Chef
 1. Einplanung au-delà de +15 % du contrat : bloquer, ou seulement avertir comme aujourd'hui ? (`planung:vertrag_kontingent_sperre_1119`)
 2. Quatre messages d'erreur du Mitarbeiter en « Sie » : l'app lui dit « du » partout. Garder « du » ? (`bestaetigung:gehalten_sie_1122`)
+
+## Compte (23.12., 10:40)
+298 choses jugées : 186 remplacées, 25 abandonnées avec leur raison, 15 mesures ou outils, 9 déjà posées, 13 éteintes exprès, 19 pour le Chef, 29 à poser, 2 à reprendre par le compte 4 (ses têtes Zwilling, en cours). 5 vrais oublis repris ici, en 6 commits. **Sans décision : 0.** « À poser » n'est pas « en production » : c'est la réunion H97, les clés à allumer et les 4 fonctions Edge.
