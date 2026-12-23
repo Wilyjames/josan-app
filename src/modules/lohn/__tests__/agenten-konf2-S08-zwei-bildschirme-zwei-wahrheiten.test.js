@@ -186,7 +186,7 @@ describe("KONF2 · S08 ③ SONDE — `ecran_manquant:true` est démenti par la s
     // la liste, à l'INTÉRIEUR de la section.
     expect(panel).toMatch(/const bereit = blocker\.gesamt === 0;\s*return \(/);
     expect(panel).toMatch(/!anomalien\.length && !nullEuro\.length\s*\?\s*<div className="okrow"/);
-    expect(panel).toContain('{zahlOderStrich(blocker.ohneSatz)}');
+    expect(panel).toContain('{zahlOderStrich(blocker.ohneSatz, QUELLE.lohn)}');
     expect(panel).toContain('{tt("Null-Euro-Schicht")}');
     // et il est monté sans condition en tête du Lohn-Monat automatique.
     expect(BEREICH).toMatch(/<PruefassistentPanel res=\{res\} monat=\{mk\}/);

@@ -5,7 +5,7 @@
 //  Par projet : hält / Nachtrag nötig, abgerufen / beauftragt, la projection, et la correction du plan des semaines
 //  suivantes (plafond par semaine). Textes allemands ; jetons du thème seulement ; aucune grille à trous.
 // ============================================================
-import { tt } from "../../../i18n.js";
+import { leerSatz } from "../../../lib/planUngelesen.js"; import { tt } from "../../../i18n.js";
 
 export const BILANZ_CSS = `
 .zq1b{display:flex;flex-direction:column;gap:var(--tbd-s3,12px);margin:0;padding:var(--tbd-s4,16px);border:1px solid var(--tbd-line-weich,var(--linie-weich));border-radius:var(--tbd-r-l,18px);background:var(--tbd-card,var(--flaeche));min-width:0;container-type:inline-size;container-name:zq1b}
@@ -51,7 +51,7 @@ export function BilanzSchluss({ bilanz = [] }) {
             </li>
           ))}
         </ul>
-      ) : <p className="zq1b-leer">{tt("Kein Projekt mit Auftrag und Zeitraum — die Bilanz hat noch nichts zu prüfen.")}</p>}
+      ) : <p className="zq1b-leer">{tt(leerSatz("Kein Projekt mit Auftrag und Zeitraum — die Bilanz hat noch nichts zu prüfen."))}</p>}
     </section>
   );
 }

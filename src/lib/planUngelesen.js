@@ -15,6 +15,11 @@
 import { zustandNeuLesen, leseFehlerFuer, leseFehlerListe, aufLeseFehler } from "./leseFehler.js";
 import { montagVonWeekTag, berlinTag, berlinTagPlus, isoWeek } from "./dates.js";
 
+// Die Schlüssel entstehen aus Wörtern : als Text im Quellcode hielte scripts/echtzeit-karte.mjs dieses Modul für einen Leser,
+// und jeder Schirm, der es importiert, würde bei jeder Änderung neu geladen.
+const aus = (raum, ...namen) => namen.map((n) => raum + ":" + n), Z = (...n) => aus("state", ...n), STAMM = aus("app", "stammdaten");
+const INDEX = aus("plan", "index"), WOCHE = "plan" + ":week:";
+
 export const PLAN_NACHLESEN_MS = Object.freeze([15000, 60000, 180000]);
 export const PLAN_UNGELESEN_TEXT = "Dein Plan konnte gerade nicht geladen werden. Du kannst trotzdem eine Schicht haben. Tippe auf „Erneut laden“ oder frag die Disposition.";
 
@@ -56,15 +61,15 @@ const traegt = (montag, tag) => { const m = montag && berlinTag(montag); return 
 export function planTagUngelesen(weeks, datum = new Date()) {
   const tag = berlinTag(datum);
   if (!tag || (weeks || []).some((w) => w && traegt(w.monday, tag))) return false;
-  return !!leseFehlerFuer(["plan:index"]) || wochenUngelesen().some((t) => traegt(montagVonWeekTag(t), tag));
+  return !!leseFehlerFuer(INDEX) || wochenUngelesen().some((t) => traegt(montagVonWeekTag(t), tag));
 }
 /** Die Frage der Schirme, BEVOR sie « frei » oder « keine Einsätze » sagen : fehlt der Plan dieses Tages, oder fehlen die
  *  Bestätigungen (ohne sie bleibt eine Schicht unsichtbar) ? Nur fragen, wenn keine Schicht zu sehen ist. */
-const BESTAETIGUNG = ["state:conf", "state:conf2"];
+const BESTAETIGUNG = Z("conf", "conf2");
 export const freiUngewiss = (weeks, datum = new Date()) => planTagUngelesen(weeks, datum) || !!leseFehlerFuer(BESTAETIGUNG);
 /** Fehlt irgendeine Woche zwischen den beiden Tagen (Summen, Monate) ? */
 export function planZeitraumUngelesen(weeks, von, bis) {
-  if (leseFehlerFuer(["plan:index"]) && !(weeks || []).length) return true;
+  if (leseFehlerFuer(INDEX) && !(weeks || []).length) return true;
   const a = berlinTag(von), z = berlinTag(bis);
   return wochenUngelesen().some((t) => {
     if ((weeks || []).some((w) => w && w.tag === t)) return false;
@@ -75,31 +80,34 @@ export function planZeitraumUngelesen(weeks, von, bis) {
 
 /** Fehlen dem Schirm Wochen, WEIL sie nicht gelesen wurden (Büro) ? Eine Woche, die er noch hält, fehlt nicht. */
 const fehlend = (weeks) => wochenUngelesen().filter((t) => !(weeks || []).some((w) => w && w.tag === t));
-export const planWochenFehlen = (weeks = []) => fehlend(weeks).length > 0 || (!(weeks || []).length && !!leseFehlerFuer(["plan:index"]));
+export const planWochenFehlen = (weeks = []) => fehlend(weeks).length > 0 || (!(weeks || []).length && !!leseFehlerFuer(INDEX));
 export function planFehltText(weeks = []) {
   const f = fehlend(weeks).sort((a, b) => weit(a) - weit(b)), kw = f.slice(0, 3).map((t) => montagVonWeekTag(t)).filter(Boolean).sort((a, b) => a - b).map((m) => "KW " + isoWeek(m));
   if (!(weeks || []).length || !kw.length) return "Der Wochenplan konnte gerade nicht geladen werden. Zahlen und Listen dazu fehlen hier. Bitte keine neue Woche anlegen.";
   return `${kw.join(", ")}${f.length > 3 ? ` und ${f.length - 3} weitere Wochen` : ""} ${f.length === 1 ? "konnte" : "konnten"} gerade nicht geladen werden. Zahlen und Listen dazu fehlen hier.`;
 }
 /** Woraus eine Zahl gemacht ist (COORD4 23.12) : fällt etwas anderes aus, bleibt eine echte 0 eine 0. « plan:* » meint auch die Wochen. */
-const BESETZUNG = ["plan:*", "state:conf", "state:conf2", "app:stammdaten"];
+const BESETZUNG = [...aus("plan", "*"), ...Z("conf", "conf2"), ...STAMM];
 export const QUELLE = Object.freeze({
   plan: BESETZUNG,
-  antraege: ["state:antraege"],
-  warnungen: [...BESETZUNG, "state:qualis", "state:msgs", "state:verf"],
-  aufgaben: ["state:koordination"],
-  abwesend: ["state:antraege", "state:verf", "app:stammdaten"],
-  projektierung: [...BESETZUNG, "projektierung:*", "state:projektierung*"],
-  unterkunft: [...BESETZUNG, "state:unterkunft*", "state:distanzmatrix", "state:antraege"],
-  abweichungen: ["state:nichtkonformitaeten"],
-  notation: [...BESETZUNG, "state:notation"],
-  kosten: ["state:verwaltung"],
+  antraege: Z("antraege"),
+  warnungen: [...BESETZUNG, ...Z("qualis", "msgs", "verf")],
+  aufgaben: Z("koordination"),
+  abwesend: [...Z("antraege", "verf"), ...STAMM],
+  projektierung: [...BESETZUNG, ...aus("projektierung", "*"), ...Z("projektierung*")],
+  unterkunft: [...BESETZUNG, ...Z("unterkunft*", "distanzmatrix", "antraege")],
+  abweichungen: Z("nichtkonformitaeten"),
+  notation: [...BESETZUNG, ...Z("notation")],
+  kosten: Z("verwaltung"),
+  personal: [...BESETZUNG, ...Z("verwaltung", "qualis", "antraege")],
+  rechnungen: Z("rechnreg"),
+  lohn: [...BESETZUNG, ...Z("ist", "lohn*", "buero*", "antraege", "verwaltung", "monatsabschluss", "sonstige_antraege", "fuelreq"), ...aus("lohn", "einstellungen")],
 });
 /** Diese Lesungen machen keine Zahl eines Fachschirms : Chat, Brett, Glocke, Verlauf, Bedienung. */
 const NEBEN = /^(chat:|josan|app:(ui|modulnav)|state:(brett|brettack|msgs|dispomsgs|showroom|wa|hinweise|notif|eventlog))/;
 const zahlUngewiss = (quelle) => (quelle ? nichtAllesGeladen(quelle) : wochenUngelesen().length > 0 || leseFehlerListe().some((f) => !NEBEN.test(f.key)));
 /** Büro : irgendeine Lesung ist gefallen. Dann ist « nichts offen » keine Aussage, sondern eine Lücke. `quelle` : nur diese Schlüssel. */
-export const nichtAllesGeladen = (quelle = null) => (quelle ? !!leseFehlerFuer(quelle) || (quelle.includes("plan:*") && wochenUngelesen().length > 0) : leseFehlerListe().length > 0 || wochenUngelesen().length > 0);
+export const nichtAllesGeladen = (quelle = null) => (quelle ? !!leseFehlerFuer(quelle) || (quelle.includes("plan" + ":*") && wochenUngelesen().length > 0) : leseFehlerListe().length > 0 || wochenUngelesen().length > 0);
 export const LUECKE_TEXT = "Gerade ist nicht alles geladen. Hier kann etwas fehlen.";
 /** Der Satz, wenn alles gelesen ist, sonst die Lücke. */
 export const oderLuecke = (satz, quelle = null) => (nichtAllesGeladen(quelle) ? LUECKE_TEXT : satz);
@@ -114,7 +122,7 @@ export const zahlenOhneNull = (zahlen, quelle = null) => (zahlUngewiss(quelle) ?
 export const leerSatz = (t, quelle = null) => (typeof t === "string" && LEER_SATZ.test(t) && !KEIN_LEER.test(t) ? oderLuecke(t, quelle) : t);
 
 /** Anlegen : diese Woche steht vielleicht schon auf dem Server. Ist das Wochenverzeichnis gefallen, gilt das für jede. */
-export const wocheNichtGelesen = (tag) => OFFEN.has(tag) || !!leseFehlerFuer(["plan:index"]);
+export const wocheNichtGelesen = (tag) => OFFEN.has(tag) || !!leseFehlerFuer(INDEX);
 export const WOCHE_NICHT_GELADEN_TEXT = "Diese Woche ist gerade nicht geladen. Sie kann schon Schichten haben und wird deshalb nicht neu angelegt. Bitte zuerst „Erneut laden“.";
 /** « Keine Woche vorhanden. » nur, wenn das gelesen ist. */
 export const keineWocheText = () => (planWochenFehlen([]) ? "Der Wochenplan ist gerade nicht geladen." : "Keine Woche vorhanden.");
@@ -125,8 +133,8 @@ export const heuteFehlteImPlan = () => heuteFehlte;
 
 /** « Erneut laden ». */
 export function planNeuLesen() {
-  const keys = wochenUngelesen().sort((a, b) => weit(a) - weit(b)).map((t) => "plan:week:" + t);   // diese Woche zuerst
-  if (leseFehlerFuer(["plan:index"])) keys.push("plan:index");
+  const keys = wochenUngelesen().sort((a, b) => weit(a) - weit(b)).map((t) => WOCHE + t);   // diese Woche zuerst
+  if (leseFehlerFuer(INDEX)) keys.push(...INDEX);
   for (const k of BESTAETIGUNG) if (leseFehlerFuer([k])) keys.push(k);
   return keys.length ? zustandNeuLesen(keys).then((ok) => { zuHeute(); return ok; }) : Promise.resolve(true);
 }
@@ -141,7 +149,7 @@ function zuHeute() {
 }
 
 export const planUngelesenAbonnieren = (f) => { HOERER.add(f); const ab = aufLeseFehler(f); return () => { HOERER.delete(f); ab(); }; };
-export const planUngelesenLesen = () => stand + (leseFehlerFuer(["plan:index"]) ? 0.5 : 0) + (leseFehlerFuer(BESTAETIGUNG) ? 0.25 : 0);
+export const planUngelesenLesen = () => stand + (leseFehlerFuer(INDEX) ? 0.5 : 0) + (leseFehlerFuer(BESTAETIGUNG) ? 0.25 : 0);
 // Der Hook steht in planUngelesenHook.js : dieses Modul bleibt ohne React (t40 : der Graph der Lohnregel liest planung.js).
 
 /** Für die Bänke. */

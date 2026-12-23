@@ -3,7 +3,7 @@
 //  clé zwilling:q6_konzept_1213. Trois temps sur une carte : le fait (cette semaine), la prévision (semaine prochaine,
 //  même cause + chaîne), les options classées avec UN bouton principal. Calculs : q6/prognose.js.
 // ============================================================
-import { tt } from "../../../i18n.js";
+import { leerSatz, QUELLE } from "../../../lib/planUngelesen.js"; import { tt } from "../../../i18n.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { ZpAktion } from "../premium/Teile.jsx";
 import { std } from "../premium/zahlen.js"; import { chiffres1216An } from "../../../lib/hotfixChiffres1216.js";
@@ -35,7 +35,7 @@ export function FaktenPrognoseKarte({ fp, option, onGehZu }) {
           ) : (
             <>
               <b>{tt("Keine Prognose")}</b>
-              <small>{tt("Die nächste Woche ist noch nicht geplant — keine Zahl wird geschätzt.")}</small>
+              <small>{tt(leerSatz("Die nächste Woche ist noch nicht geplant — keine Zahl wird geschätzt.", QUELLE.plan))}</small>
             </>
           )}
         </div>

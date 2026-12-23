@@ -364,7 +364,7 @@ const A5_ERST = Object.freeze([
 /** MA-3, réunion du 23.12 : lignes changées sur la tête « app entière » (lib/planUngelesen.js, infoSatz.js), mot pour mot ; retirées AVANT toutes les autres. */
 const MA3_SUITE = Object.freeze({
   "src/legacy/App.jsx": Object.freeze([
-    Object.freeze([", leerSatz, zahlOderStrich, QUELLE", ""]),
+    Object.freeze([", leerSatz, zahlOderStrich, oderLuecke, QUELLE", ""]),
     Object.freeze(["pen,q", "pen"]),
     Object.freeze(["zahlOderStrich(v,q)", "v"]),
     Object.freeze(["leerSatz(inhalt)", "inhalt"]),
@@ -380,6 +380,8 @@ const MA3_SUITE = Object.freeze({
     Object.freeze(["q={QUELLE.plan} l=\"Baustellen-Tage\" v={S.bstTage}/><Kpi q={QUELLE.plan}", "l=\"Baustellen-Tage\" v={S.bstTage}/><Kpi"]),
     Object.freeze(["q={QUELLE.plan} l={`${tt(\"Netto-Stunden\")} ${tt(\"geplant\")} · ${fmtH(SZ.nettoBestaetigt)} ${tt(\"bestätigt\")}`} v={fmtH(S.net)} c={C.prim}/><Kpi q={QUELLE.plan}", "l={`${tt(\"Netto-Stunden\")} ${tt(\"geplant\")} · ${fmtH(SZ.nettoBestaetigt)} ${tt(\"bestätigt\")}`} v={fmtH(S.net)} c={C.prim}/><Kpi"]),
     Object.freeze(["zahlOderStrich(rows.length,QUELLE.plan)} {tt(\"MA ·\")} {zahlOderStrich(grid.weeks.length,QUELLE.plan)", "rows.length} {tt(\"MA ·\")} {grid.weeks.length"]),
+    Object.freeze(["oderLuecke(FIX4()?\"Noch kein Rechnungsausgang geladen — Tab „Stammdaten“ → Register hochladen. Bis dahin zählen nur manuell erfasste, bezahlte Rechnungen.\":\"Noch kein Rechnungsausgang geladen — Tab „Daten“ → Register hochladen. Bis dahin zählen nur manuell erfasste, bezahlte Rechnungen.\",QUELLE.rechnungen)", "FIX4()?\"Noch kein Rechnungsausgang geladen — Tab „Stammdaten“ → Register hochladen. Bis dahin zählen nur manuell erfasste, bezahlte Rechnungen.\":\"Noch kein Rechnungsausgang geladen — Tab „Daten“ → Register hochladen. Bis dahin zählen nur manuell erfasste, bezahlte Rechnungen.\""]),
+    Object.freeze(["(t)=>{setAntrOeffne(null);setTab(t);}", "setTab"]),
   ]),
   "src/modules/ma-profil/ProfilMaquette.jsx": Object.freeze([
     Object.freeze(["PanneSofort from \"./PanneSofort.jsx\"; import ", ""]),

@@ -36,9 +36,6 @@ const SCHWERE_FARBE = { hoch: "rot", mittel: "orange", niedrig: "grau" };
 /** Le nom d'un responsable : le libellé du profil, ou « Mitarbeiter ». */
 const verantwortlichWort = (r) => (r === "mitarbeiter" ? "Mitarbeiter" : (DROLE_LABEL[r] || r));
 
-/** Woraus der Monat hier gerechnet ist (QUELLE, lib/planUngelesen.js). */
-const LOHN_AUS = [...QUELLE.plan, "state:ist", "state:lohn*", "state:buero*", "state:antraege", "state:verwaltung", "state:monatsabschluss", "state:sonstige_antraege", "state:fuelreq", "lohn:einstellungen"];
-
 export default function PruefassistentPanel({ res, monat, vorschuesse = [],
   kraftstoff = [], vormonatBrutto = null, statusMap = null, sd, onZiel = null, vormonate = null,
   // Clause 419 ④ : les semaines payees au-dela du seuil sur leur estimation
@@ -128,7 +125,8 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
     const vergangen = vergangeneMonate({ vormonate, statusMap, sd, heute, offenIm });
     return { zeilen, punkte, kopf, res, monat, sd, heute, offen, pruefung, gedaechtnis, vergangen, orte: gedaechtnisOrte([{ monat, zeilen, res, offen }, ...vergangen]) };
   }, [smart, vormonate, statusMap, sd, heute, offenIm, offen, pruefung, gedaechtnis, zeilen, punkte, kopf, res, monat]);
-  const bereit = blocker.gesamt === 0; const luecke = sperre && sperre.art === "fehler" ? sperre : bereit && oderLuecke("", LOHN_AUS) ? { text: LUECKE_TEXT } : null;   // MA-3 23.12 : aus nicht gelesenen Daten folgt kein « abschlussbereit » ; echte Punkte bleiben stehen
+  const luecke = sperre && sperre.art === "fehler" ? sperre : blocker.gesamt === 0 && oderLuecke("", QUELLE.lohn) ? { text: LUECKE_TEXT } : null;   // MA-3 23.12 : aus nicht gelesenen Daten folgt kein « abschlussbereit » ; echte Punkte bleiben stehen
+  const bereit = blocker.gesamt === 0;
 
   return (
     // 05.09.2026 — `lohn-pruef` n'est qu'un ANCRAGE de territoire (`sec` reste
@@ -167,14 +165,14 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
         {/* La simulation AVANT clôture : la masse, ce qui reste ouvert, et
             l'écart au mois précédent. Trois chiffres, pas un tableau. */}
         <div className="kf-zahlen" style={{ marginTop: 10 }}>
-          <div className="kf-zahl"><b className="tnum">{zahlOderStrich(euroDe(sim.brutto), LOHN_AUS)}</b>
+          <div className="kf-zahl"><b className="tnum">{zahlOderStrich(euroDe(sim.brutto), QUELLE.lohn)}</b>
             <span>{tt("Brutto gesamt")}</span></div>
-          <div className="kf-zahl" data-anker="lohn-pa-stunden"><b className="tnum">{zahlOderStrich(zahlDe(sim.stunden) + " h", LOHN_AUS)}</b>
+          <div className="kf-zahl" data-anker="lohn-pa-stunden"><b className="tnum">{zahlOderStrich(zahlDe(sim.stunden) + " h", QUELLE.lohn)}</b>
             <span>{tt("Stunden")}</span>{sim.abwesenheitStunden > 0 && <small className="tnum">+ {zahlDe(sim.abwesenheitStunden)} h {tt("bezahlte Abwesenheit")}</small>}</div>
           {/* S08 — la tuile reste a l'ecran meme a 0 : c'est le passage de 1 a
               0 qui se mesure, et un chiffre qui s'efface ne se lit pas. */}
           <div className="kf-zahl"><b className={"tnum " + (blocker.ohneSatz > 0 ? "red" : "")}>
-            {zahlOderStrich(blocker.ohneSatz, LOHN_AUS)}</b>
+            {zahlOderStrich(blocker.ohneSatz, QUELLE.lohn)}</b>
             <span>{tt("Null-Euro-Schicht")}</span></div>
           {/* n°72 — Proprietaire : « on doit voir le montant général ET le montant
               avec les Abzüge ». Les deux retenues se coupent au même endroit
@@ -346,7 +344,7 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
                     <div className="fns">{tt(w.satz)} · {w.monate.map(monthLabel).join(", ")}</div>
                   </div>))}
               </div>
-              : <div className="fns">{tt(oderLuecke("Nichts wiederholt sich in den gelesenen Monaten.", LOHN_AUS))}</div>}
+              : <div className="fns">{tt(oderLuecke("Nichts wiederholt sich in den gelesenen Monaten.", QUELLE.lohn))}</div>}
           {smart && welt ? <PruefOrte orte={welt.orte} /> : null}
           {gedaechtnis.gemessen
             ? <div className="fns">{tt("Vorschüsse und Kraftstoff-Abzüge der Vormonate werden hier nicht nachgelesen.")}</div>
