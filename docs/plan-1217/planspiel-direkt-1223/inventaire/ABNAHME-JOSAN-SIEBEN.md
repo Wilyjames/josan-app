@@ -70,6 +70,6 @@ Pour S1-FRAGEN. Compté par C4-ABNAHME-2 le 23.12.2026 sur `c4/zwilling-smart-te
 4. **Une cause = une ligne** n'est pas tenu : Bett (6 fois la même phrase), Fahrt, unvollständige Schichten (une ligne par jour et par lieu pour « Material »).
 
 ## Trois défauts vus en lisant
-- **Qui est absent** : « Wer ist heute abwesend? » écrit « Den Grund einer Abwesenheit nenne ich nicht », mais « Wer arbeitet heute? » et « Wer kann … übernehmen? » écrivent « KRANK » à côté du nom (Geschäftsführung et Einsatzleiter ; aussi en production). Une seule règle, à choisir.
+- **Qui est absent** : « Wer ist heute abwesend? » écrit « Den Grund einer Abwesenheit nenne ich nicht », mais « Wer arbeitet heute? » et « Wer kann … übernehmen? » écrivent « KRANK » à côté du nom (Geschäftsführung, Einsatzleiter et Lohn ; aussi en production, vu chez les deux premiers). Une seule règle, à choisir.
 - **Un malade compté « frei »** : chez Fuhrpark, LN-Management et QM, en production, « 12 frei » et 1 absent, contre 11 frei et 4 absents chez l'Einsatzleiter. Ces profils ne voient pas les Krankmeldungen, donc Josan montre la personne comme libre. Attendu : « nicht verfügbar », sans raison.
 - **Deux Treffpunkte pour le 24.12.** (Mitarbeiter) : « Wo ist mein Treffpunkt? » → « Treffpunkt Musterstadt Gbf » ; « Wer fährt morgen? » → « Treffpunkt Lager Musterstadt ». Le premier vient du plan de la semaine, le second de la Fahrgemeinschaft. Attendu : un seul, ou les deux avec leur sens (« zum Auto », « zur Baustelle »).
