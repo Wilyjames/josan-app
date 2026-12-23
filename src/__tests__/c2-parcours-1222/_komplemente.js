@@ -105,6 +105,10 @@ export const A5_APP = Object.freeze([
   Object.freeze(["maTeamStart(z,n)", "maTeamStart(z)"]),
   Object.freeze(["dispo={dispoUnread} nurLesen={nurLesen}/>", "dispo={dispoUnread}/>"]),
   Object.freeze(["onTeamFaden:(z)=>{setTeamZiel(z);setTab(\"chat\");},", ""]),
+  // lots 3 et 6 : le clic d'une cloche suit le menu réel et relit le fil qu'il ouvre (bancs a5-ziel-menue-1223, a5-privat-1223)
+  Object.freeze(["maTeamStart, glockeNeuLesen }", "maTeamStart }"]),
+  Object.freeze(["maAnkerSpringen(maZielAnker(z));glockeNeuLesen(n,{abfragen:queryClient});", "maAnkerSpringen(maZielAnker(z));"]),
+  Object.freeze(["onOpen={(n)=>{glockeNeuLesen(n,{abfragen:queryClient});return oeffneZiel(sicheresZiel(n,{art:\"dispo\",drole,menu:allow}));}}", "onOpen={(n)=>oeffneZiel(sicheresZiel(n,{art:\"dispo\",drole}))}"]),
 ]);
 // A6-LEITUNG (23.12, c4/app-a6-leitung-1223) : corrections SANS clé de Trend, Monat & Statistik, Kosten & Erlöse et Wochenbilanz, prouvées par a6-leitung-1223/.
 // Même règle que A1 : absente, rien ; deux fois, elle lève.
