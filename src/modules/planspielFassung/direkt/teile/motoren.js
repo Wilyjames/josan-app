@@ -36,12 +36,14 @@ export function weitereWochen({ montag, wochen, engagements }) {
 
 export const teil = {
   name: 'motoren',
-  braucht: ['Q', 'ST', 'BAU', 'WO', 'ABL', 'ROH', 'VORG', 'VORSCHLAG', 'ZIEL', 'FRAG', 'KRISE', 'KRISEECHT', 'SCHWACH', 'ZIELERG', 'MACH', 'SZERG', 'WERTE', 'MOTORENZ'],
+  // un résultat amont qui manque n'éteint pas les cinq moteurs : sa partie dit « nicht gelesen »
+  braucht: ['WERTE', 'MOTORENZ'], gern: ['Q', 'ST', 'BAU', 'WO', 'ABL', 'ROH', 'VORG', 'FAELLE', 'VORSCHLAG', 'ZIEL', 'FRAG', 'KRISE', 'KRISEECHT', 'SCHWACH', 'ZIELERG', 'MACH', 'SZERG'],
   liefert: ['MOTTEIL'], tabellen: [],
   async rechne(K) {
     const [{ berlinTeile }, { funktionName }, { punktName }] = await Promise.all([import('../../../v2/kern/zeit.js'), import('../../../planspiel1215/host/plan1222/simkern/ereignisse.js'), import('../../../planspiel1215/host/plan1222/optimum/zwillingModell.js')])
-    const { Q, BAU, WO, ABL, ROH, VORG, VORSCHLAG: V, ZIEL, FRAG, KRISE, KRISEECHT: KE, SCHWACH, ZIELERG, MACH, SZERG } = K
-    const { maName, fzName, bauId, optVon } = namenVon({ BAU, ST: K.ST, montag: K.montag }), wann = wannVon(berlinTeile), kopf = kopfVon(K)
+    const [Q, ST, BAU, WO, ABL, ROH, VORG, FAELLE, V0, ZIEL, FRAG, KRISE, KE, SW, ZIELERG, MACH, SZERG] = teil.gern.map((n) => (K.werte.has(n) ? K.werte.get(n) : null))
+    const V = V0 || {}, Z = ZIEL || {}, KR = KRISE || {}, SCHWACH = SW || {}, ng = (...l) => { const f = l.filter(([x]) => x == null).map(([, t]) => t + ': nicht gelesen'); return f.length ? { nichtGelesen: f } : {} }, mitNg = (l, ...x) => [...liste(l), ...liste(ng(...x).nichtGelesen)]
+    const { maName, fzName, bauId, optVon } = namenVon({ BAU, ST, montag: K.montag }), wann = wannVon(berlinTeile), kopf = kopfVon(K)
 
     // 1 · Vom Ziel her rechnen
     const ziele = liste(ZIELERG).map(({ ziel, u }) => {
@@ -56,12 +58,12 @@ export const teil = {
         nicht: liste(u.nicht).map((n) => ({ objekt: bauId(n.engagementId), baustelle: n.baustelle, grund: n.gruende.map((g) => g.text).join(' ') })),
         uebernehmen: u.uebernehmen ? { titel: u.uebernehmen.titel, stunden: std(u.uebernehmen.minuten), aktionen: u.uebernehmen.aktionen.map((a) => a.art), handarbeit: u.uebernehmen.handarbeit.map((h) => ({ text: h.text, ort: ORT[h.profil] || null })) } : null, nichtGelesen: u.nichtGelesen || [] }
     })
-    const ziel = kopf('ziel', { woche: { mandat: ZIEL.mandat, varianten: ZIEL.varianten, satz: ZIEL.satz, hinweise: ZIEL.hinweise, nichtGelesen: ZIEL.nichtGelesen }, ziele })
+    const ziel = kopf('ziel', { woche: { mandat: liste(Z.mandat), varianten: liste(Z.varianten), satz: Z.satz || NG, hinweise: liste(Z.hinweise), nichtGelesen: mitNg(Z.nichtGelesen, [ZIEL, 'Wege zum Ziel'], [ZIELERG, 'Einzelne Ziele']) }, ziele })
 
     // 2 · Geht das überhaupt?
-    const schichten = objekte(BAU, 'profil/einsatzleiter').filter((o) => o.art === 'schicht'), mach = MACH.fuer(K.montag)
+    const schichten = objekte(BAU, 'profil/einsatzleiter').filter((o) => o.art === 'schicht'), mach = MACH ? MACH.fuer(K.montag) : {}
     const baustellen = [...new Set(schichten.map((o) => o.name))].map((n) => {
-      const s = schichten.filter((o) => o.name === n), m = MACH.fuer(K.montag, n), v = liste(V.woche).filter((x) => x.baustelle === n), bed = {}
+      const s = schichten.filter((o) => o.name === n), m = MACH ? MACH.fuer(K.montag, n) : {}, v = liste(V.woche).filter((x) => x.baustelle === n), bed = {}
       for (const [k, ziel1] of Object.entries(BED)) {
         const je = {}, tx = {}
         for (const o of s) { const b = liste(o.bedingungen).find((x) => x.id === k); if (!b) continue; je[b.zustand] = (je[b.zustand] || 0) + 1; if (b.zustand !== 'ok') (tx[b.text] ||= []).push(o.id) }
@@ -73,29 +75,29 @@ export const teil = {
     }).sort((a, b) => (b.offen || 0) - (a.offen || 0) || b.stunden - a.stunden)
     const L = V.lage && V.lage.danach
     const geht = kopf('geht', { kw: 'KW ' + K.kw, satz: V.ueberblick || V.grund || NG, schichten: L ? L.schichten : null, schichtenOffen: L ? L.schichtenOffen : null, stunden: L ? L.stunden : null, zuBestaetigen: L ? std(L.minutenZuBestaetigen) : null, sicher: L ? std(L.minutenGedeckt - L.minutenZuBestaetigen) : null, posten: mach.kurz, baustellen,
-      bedingungen: liste(V.bedingungen).map((b) => ({ id: 'bed.' + b.key, name: b.label, ort: ORT[b.profil] || null, zustand: b.danach == null ? 'nicht gelesen' : { gut: 'in Ordnung', achtung: 'zu prüfen', rot: 'nicht erfüllt' }[b.danach], faelle: b.faelle })), nichtGelesen: V.nichtGelesen,
-      weitere: weitereWochen({ montag: K.montag, wochen: Q.leitstand && Q.leitstand.weeks, engagements: WO.welt && WO.welt.engagements }) })
+      bedingungen: liste(V.bedingungen).map((b) => ({ id: 'bed.' + b.key, name: b.label, ort: ORT[b.profil] || null, zustand: b.danach == null ? 'nicht gelesen' : { gut: 'in Ordnung', achtung: 'zu prüfen', rot: 'nicht erfüllt' }[b.danach], faelle: b.faelle })), nichtGelesen: mitNg(V.nichtGelesen, [V0, 'Wochenplan'], [MACH, 'Freie Personen je Posten'], [BAU, 'Baustellen']),
+      weitere: weitereWochen({ montag: K.montag, wochen: Q && Q.leitstand && Q.leitstand.weeks, engagements: WO && WO.welt && WO.welt.engagements }) })
 
     // 3 · Was folgt daraus? (sans les droits ou sans lecture : null, jamais zéro)
-    const punkte = liste(ABL.punkte), vg = VORG ? liste(VORG.vorgaenge) : null, jeName = {}, jeArt = {}
+    const punkte = liste(ABL && ABL.punkte), vg = VORG ? liste(VORG.vorgaenge) : null, jeName = {}, jeArt = {}
     for (const p of punkte) jeName[p.name] = (jeName[p.name] || 0) + 1
     for (const v of vg || []) for (const u of v.ursachen) jeArt[u.titel] = (jeArt[u.titel] || 0) + 1
     const folgen = kopf('folgen', { ereignisse: ROH ? ROH.dossiers.length : null, vorgaenge: vg ? vg.length : null, jeArt,
       liste: (vg || []).slice(0, 30).map((v) => ({ id: v.id, titel: v.titel, wo: v.wo || null, ort: v.ort, stunden: std(v.minuten), schichten: v.schichten.map((s) => bauId(s.id) || s.id), weitereSchichten: v.folge, frist: v.fristText, profile: v.profile.map((p) => ({ ort: ORT[p.id] || null, name: p.name, rolle: p.rolle })), pruefen: v.pruefen, fertigWenn: v.abschluss })),
       laufend: Object.entries(jeName).map(([name, zahl]) => ({ name, zahl })), wartetBeiSchritt: punkte.map((p) => ({ name: p.name, schritt: p.schritt.position, von: p.schritt.von, titel: p.schritt.titel, ort: ORT[liste(p.schritt.profile)[0]] || null, frist: de(p.frist && p.frist.tag), text: p.frist && p.frist.text })),
-      verbindungen: liste(ABL.links).length, ...(vg ? {} : { nichtGelesen: ['Folgen der Ereignisse: nicht gelesen'] }) })
+      faelle: liste(FAELLE).filter((f) => f.folgen && f.folgen.length > 1).map((f) => ({ id: f.id, titel: f.titel, orte: [...new Set(f.folgen.map((x) => x.ort).filter(Boolean))], stunden: f.stunden })), verbindungen: ABL ? liste(ABL.links).length : null, ...ng([vg, 'Folgen der Ereignisse'], [ABL, 'Laufende Abläufe'], [FAELLE, 'Offene Fälle']) })
 
     // 4 · Der beste Plan
-    const plan = kopf('plan', { satz: V.ueberblick || V.grund || NG, suche: V.suche, optionen: liste(V.optionen).map((o) => ({ ...optVon(o), schritte: o.schritte.map((s) => ({ text: s.text, objekt: bauId(s.schichtId), person: s.personId ? maName(s.personId) : null, fahrzeug: s.fahrzeugId ? fzName(s.fahrzeugId) : null, zuBestaetigen: s.zuBestaetigen })), handarbeit: o.handarbeit.map((h) => ({ text: h.text, ort: ORT[h.profil] || null })) })),
+    const plan = kopf('plan', { satz: V.ueberblick || V.grund || NG, suche: V.suche || { vollstaendig: false, knoten: null }, optionen: liste(V.optionen).map((o) => ({ ...optVon(o), schritte: o.schritte.map((s) => ({ text: s.text, objekt: bauId(s.schichtId), person: s.personId ? maName(s.personId) : null, fahrzeug: s.fahrzeugId ? fzName(s.fahrzeugId) : null, zuBestaetigen: s.zuBestaetigen })), handarbeit: o.handarbeit.map((h) => ({ text: h.text, ort: ORT[h.profil] || null })) })),
       krise: { titel: kriseTitel(KE), satz: KE ? KE.satz : NG, ohneHandeln: KE ? KE.ohneHandeln : null, fristen: liste(KE && KE.fristen).map((f) => ({ objekt: bauId(f.schichtId), baustelle: f.baustelle, wann: f.wann, rest: f.restText, stunden: std(f.minutenOffen), gruende: f.gruende, ort: ORT[f.profil] || null })), plaene: liste(KE && KE.plaene).map((p) => ({ id: p.key, titel: p.titel, fehlt: p.fehlt, grund: p.grund || null, option: p.option ? optVon(p.option) : null })), empfohlen: KE ? KE.empfohlen : null },
-      engsteNacht: { ausgang: KRISE.ausgang, verstehen: KRISE.verstehen, engpass: KRISE.goulot, stoerung: KRISE.stoerung, plaene: KRISE.plaene, satz: KRISE.satz, nichtGelesen: KRISE.nichtGelesen } })
+      engsteNacht: { ausgang: KR.ausgang || { text: NG, datum: null }, verstehen: KR.verstehen, engpass: KR.goulot, stoerung: KR.stoerung, plaene: KR.plaene, satz: KR.satz || NG, nichtGelesen: KR.nichtGelesen }, ...ng([V0, 'Bester Plan'], [KRISE, 'Engste Nacht']) })
 
     // 5 · Was hält die Woche aus?
-    const szenarien = Object.entries(SZERG).map(([id, x]) => ({ id, titel: x.r.titel, gelesen: x.r.gelesen, grund: x.r.grund, gespielt: true, schritte: x.r.schritte.map((s) => { const e = s.ergebnis, o = e && e.optionen && e.optionen[0]; return { t: neutral(s.t), satz: neutral(s.satz), verloren: e && e.summe ? std(e.summe.minuten) : null, offen: e && e.lage ? std(e.lage.danach.minutenOffen) : null, orte: liste(e && e.profile).map((p) => ORT[p.key]).filter(Boolean), bester: o ? { titel: optionsTitel(o), satz: o.satz } : null, ohne: e && e.ohneOption ? e.ohneOption.text : null } }) }))
+    const szenarien = Object.entries(SZERG || {}).map(([id, x]) => ({ id, titel: x.r.titel, gelesen: x.r.gelesen, grund: x.r.grund, gespielt: true, schritte: x.r.schritte.map((s) => { const e = s.ergebnis, o = e && e.optionen && e.optionen[0]; return { t: neutral(s.t), satz: neutral(s.satz), verloren: e && e.summe ? std(e.summe.minuten) : null, offen: e && e.lage ? std(e.lage.danach.minutenOffen) : null, orte: liste(e && e.profile).map((p) => ORT[p.key]).filter(Boolean), bester: o ? { titel: optionsTitel(o), satz: o.satz } : null, ohne: e && e.ohneOption ? e.ohneOption.text : null } }) }))
     const w = SCHWACH.wert
-    const halt = kopf('halt', { satz: w ? w.satz : SCHWACH.grund || NG, geprueft: w ? w.geprueft : null, vollstaendig: w ? w.vollstaendig : false, nichtGelesen: w ? w.nichtGelesen : ['Schwachstellen der Woche: nicht gelesen'],
+    const halt = kopf('halt', { satz: w ? w.satz : SCHWACH.grund || NG, geprueft: w ? w.geprueft : null, vollstaendig: w ? w.vollstaendig : false, nichtGelesen: mitNg(w && w.nichtGelesen, [w, 'Schwachstellen der Woche'], [SZERG, 'Szenarien'], [FRAG, 'Einzelpunkte']),
       punkte: liste(w && w.punkte).map((p) => ({ art: p.art, name: punktName(p, SCHWACH.welt, maName), id: p.id, einzelpunkt: p.einzelpunkt, knapp: p.knapp, verloren: std(p.minutenVerloren), betroffen: std(p.minutenBetroffen), baustellen: p.baustellen, objekte: p.engagementIds.map(bauId), funktionen: liste(p.funktionen).map(funktionName), text: p.text })),
-      baustellen: liste(w && w.baustellen).map((b) => ({ name: b.baustelle, punkte: b.punkte, stunden: std(b.minuten) })), einzelpunkte: { satz: FRAG.text, geprueft: FRAG.geprueft, zeilen: FRAG.zeilen }, szenarien })
+      baustellen: liste(w && w.baustellen).map((b) => ({ name: b.baustelle, punkte: b.punkte, stunden: std(b.minuten) })), einzelpunkte: { satz: FRAG ? FRAG.text : NG, geprueft: FRAG ? FRAG.geprueft : null, zeilen: liste(FRAG && FRAG.zeilen) }, szenarien })
     return { MOTTEIL: { ziel, geht, folgen, plan, halt } }
   },
 }

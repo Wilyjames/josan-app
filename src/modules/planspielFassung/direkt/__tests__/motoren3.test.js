@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest'
 import { teil } from '../teile/motoren3.js'
 import { teil as m1 } from '../teile/motoren.js'
 import { teil as m2 } from '../teile/motoren2.js'
+import { restForm } from '../form/rest.js'
 import { geber, spiele } from './_motorenwelt.js'
 describe('direkt · motoren3 (Selbst, und die neun zusammen)', () => {
   it('MOTOREN trägt die neun Motoren in ihrer Reihenfolge, mit Tag, Woche und Uhr der Lesung', async () => {
@@ -12,5 +13,13 @@ describe('direkt · motoren3 (Selbst, und die neun zusammen)', () => {
   })
   it('ohne Lesung: gesagt, nicht null Versuche', async () => {
     const { K, schlecht } = await spiele([teil, m2, m1], { AUTO: null, MOTLES: { ...geber().MOTLES, selbst: null } }); expect(schlecht).toEqual([]); expect(K.MOTSELBST.ergebnis.nichtGelesen).toHaveLength(3); expect(K.MOTSELBST.ergebnis.bereiche[0].versuche28).toBe(null)
+  })
+  it('fehlt eine Lieferung (jede einzeln, dann alle), bleiben neun Motoren, und die Seite baut sich', async () => {
+    const alle = [m1, m2, teil].flatMap((t) => t.gern)
+    for (const ohne of [...new Set(alle)].map((w) => [w]).concat([alle])) {
+      const { K, schlecht } = await spiele([teil, m2, m1], {}, { ohne }); expect([ohne, schlecht]).toEqual([ohne, []]); expect(K.MOTOREN.motoren).toHaveLength(9)
+      const D2 = restForm({ D1: { bs: [{ n: 'Nord' }], ma: [], o: [], bahn: [], h: {} }, KENN: {}, mitarbeiter: [], heute: K.heute, kw: 'KW 1', jetzt: K.jetzt, BAU: K.werte.get('BAU') || null, MOTOREN: K.MOTOREN }), kaputt = D2.ng.filter(([t]) => /^motor/.test(t)); expect([ohne, kaputt.filter(([t]) => !(t === 'motor selbst' && ohne.includes('MOTM')) && !(t === 'motor kommt' && ohne.includes('BAU')))]).toEqual([ohne, []])
+      if (ohne.length === 1 && !['Q', 'ST', 'PROFIL15', 'KRISEECHT', 'MOTM'].includes(ohne[0])) expect([ohne, JSON.stringify(K.MOTOREN)]).toEqual([ohne, expect.stringMatching(/nicht gelesen/)])
+    }
   })
 })
