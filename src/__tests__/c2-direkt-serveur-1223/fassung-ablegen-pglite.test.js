@@ -3,7 +3,7 @@
 import fs from "node:fs";
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { weltAufbauen, als, code, SPALTEN } from "../m2-s-droits/_welt.js";
-import { FENSTER_LESER } from "../../modules/planspielFassung/direkt/leseFenster.js";
+import { FENSTER_LESER, OHNE_AUFTRAG, SCHREIBT_NUR_AUFTRAG } from "../../modules/planspielFassung/direkt/leseFenster.js";
 
 const NAME = "20261223110000_planspiel_fassung_ablegen_1223";
 const MIG = fs.readFileSync(`supabase/migrations/${NAME}.sql`, "utf8"), INV = fs.readFileSync(`supabase/rollback/${NAME}_inverse.sql`, "utf8");
@@ -65,5 +65,15 @@ describe("Pose, Inverse, Leser", () => {
     expect([...new Set(r.map((x) => x.n))].sort()).toEqual([...FENSTER_LESER].sort());
     expect([...new Set(r.filter((x) => x.v === "v").map((x) => x.n))].sort()).toEqual(["kv_tabellen_lesen_versioniert", "netz_zwilling_verlauf"]);
     for (const x of r.filter((y) => y.v === "v")) expect(x.s, x.n).not.toMatch(/\b(insert\s+into|update\s+public|delete\s+from)\b/i);
+  });
+  it("die eine Ausnahme : die Funktion schreibt nur zwilling_auftraege, und kein behaltener Leser liest sie", async () => {
+    const alle = new Map((await W.query("select proname n, string_agg(prosrc, chr(10)) s from pg_proc where pronamespace = 'public'::regnamespace group by 1")).rows.map((x) => [x.n, x.s]));
+    const kette = (n) => { const g = new Set([n]), offen = [n]; while (offen.length) for (const m of (alle.get(offen.pop()) || "").matchAll(/public\.([a-z_0-9]+)\s*\(/g)) if (alle.has(m[1]) && !g.has(m[1])) { g.add(m[1]); offen.push(m[1]); } return [...g].map((x) => alle.get(x) || "").join("\n"); };
+    for (const n of SCHREIBT_NUR_AUFTRAG) {
+      expect(alle.has(n), n).toBe(true); expect([...new Set([...kette(n).matchAll(/\b(?:insert\s+into|update|delete\s+from)\s+(?:only\s+)?public\.([a-z_0-9]+)/gi)].map((m) => m[1]))], n).toEqual(["zwilling_auftraege"]);
+    }
+    const aus = (await W.query("select distinct p.proname n from pg_trigger t join pg_proc p on p.oid = t.tgfoid where t.tgrelid = 'public.zwilling_auftraege'::regclass and not t.tgisinternal")).rows.map((x) => x.n);
+    for (const n of aus) expect(kette(n), n).not.toMatch(/\b(insert\s+into|update|delete\s+from)\s+public\./i);
+    for (const n of OHNE_AUFTRAG) { expect(alle.has(n), n).toBe(true); expect(kette(n), n).not.toMatch(/zwilling_auftraege/); }
   });
 });

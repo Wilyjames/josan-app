@@ -22,6 +22,10 @@ describe('planspielFassung · direkt · Lesefenster', () => {
     await sb.rest.fetch(U + 'a', { method: 'PATCH', body: '{}', headers: kopf }); await get(sb, 'a'); expect(rufe).toHaveLength(6)
     expect(leseSchluessel(U + 'rpc/zwilling_vorwarnung_melden', { method: 'POST', body: '{}' })).toBe(null)
   })
+  it('ein angelegter Auftrag vergisst alles außer Speicher, Wochen und Dokumenten', async () => {
+    const { sb, rufe } = neu(); leseFensterAuf(sb); const alle = async () => { await get(sb, 'app_state?select=value&key=eq.x'); await get(sb, 'plan_wochen?select=tag'); await get(sb, 'app_state_signal?select=key'); await rpc(sb, 'kv_tabellen_lesen_versioniert'); await rpc(sb, 'zwilling_auftraege_lesen'); await rpc(sb, 'zwilling_selbststaendigkeit_lesen') }
+    await alle(); expect(rufe).toHaveLength(6); await rpc(sb, 'zwilling_auftrag_anlegen'); await alle(); expect(rufe.slice(7).map((x) => x[1].replace(/^.*v1\/|\?.*$/g, ''))).toEqual(['app_state_signal', 'rpc/zwilling_auftraege_lesen', 'rpc/zwilling_selbststaendigkeit_lesen'])
+  })
   it('ein Fehler wird nicht behalten', async () => {
     const { sb, rufe } = neu((u, o, n) => { if (n === 1) return new Response('{}', { status: 503 }); if (n === 2) throw new TypeError('Failed to fetch'); return new Response('[1]') }); leseFensterAuf(sb)
     expect((await get(sb, 'a')).status).toBe(503); await expect(get(sb, 'a')).rejects.toThrow(/fetch/); expect((await get(sb, 'a')).status).toBe(200); await get(sb, 'a'); expect(rufe).toHaveLength(3)
