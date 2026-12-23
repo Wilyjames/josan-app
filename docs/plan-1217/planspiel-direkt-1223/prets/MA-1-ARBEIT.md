@@ -109,3 +109,11 @@ PRÊT À RELIRE · lot 1 · `c4/ma-arbeit-1223` @ 7b837fe67ec66b5b511b50dc814960
 - `c4/h98-ma-nacht-1223` @ 9ea24466f19893830f86d19a9a279b5120e5d1d3 (au-dessus de la nuit ; h98-konto f9fe83f0c0d fusionnée) : « Ist-Zeit eintragen » dans « Alles, was über dich läuft » ouvre la Schicht du 18.12., saisie ouverte ; Retour ramène à Heute. Vu à 360. Sans clé.
 - `c4/ma-nummern-1223` @ fda4fdc78b30ba4017c94db5c2893fbd65c756c5, un commit sur `c4/app-gesamt-next-1223` @ 084f3df40cb : chez le Sakra, sous SAP-Nr. et Share-ID vides, « Beide Nummern trägt die Einsatzleitung ein. Brauchst du sie jetzt, frag im Team nach. » Vu à 320 et 1440. Cette ligne n'est pas dans h98 : les cases y montrent encore « — ».
 - Bancs : verts, sauf `ma-telefon-netz-zurueck` ② (mon dossier de travail, voir plus haut).
+
+## josan:zwilling_eins_1223 chez le Mitarbeiter (COORD4, 23:07)
+
+- `c4/h98-ma-eins-1223`, sur `c4/h98-konto-1223` @ 9b86b752af5. **A** 1ed1ed639a2b3eb9d0d9a3fe6bcaab1051fb9543 · **B** e215c3ac9990c67030c95a8fd552686bf7534f9c.
+- **A :** un papier valable n'est plus « abgelaufen ». La source juge au jour de la Schicht ; la liste du Mitarbeiter, celle du bureau et « Verbunden » le disaient d'aujourd'hui. Reproduit à 360 sur Plan, Stunden et Tank, parti après. Côté bureau : bancs seulement.
+- **B :** dès 16 h, « Morgen » est juste sous la Schicht ; « Feierabend » ne descend plus. « Für morgen ist alles bereit. » seulement quand la liste de Heute est lue et vide. Vu à 320, 360 et 1440 (quatre comptes).
+- **Pas vu :** la phrase « alles bereit » à l'écran (chaque compte d'essai a encore un point ouvert) ; 390, 768, un vrai téléphone.
+- Bancs : un rouge, `terrain-1218` ⑤ (Leitstand.jsx), le même sans ce lot.

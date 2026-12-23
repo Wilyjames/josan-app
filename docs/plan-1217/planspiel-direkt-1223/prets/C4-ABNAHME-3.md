@@ -735,3 +735,40 @@ Relevé sur ebee4f56005, seize profils, 19 types dont 2 médicaux, 33 documents 
 - On y lit par type : numéro, nom (« Psychologische Untersuchung », « Bahnarzt-Untersuchung »), Pflicht oui/non, jours d'alerte, Kategorie, fonctions qui l'exigent. Aucune personne, aucune date, aucune note.
 - La même liste reste sur l'appareil (`spiegel:state:verwaltung`), avec le même filtre.
 - À l'écran, ces noms sont déjà remplacés par « Pflichtuntersuchung » pour qui n'a pas le droit (`medizinSicht.js`) : le vrai nom n'est que dans la réponse du serveur.
+
+### Filtre médical du serveur, 94bf3f9e5c9 (20261223672000), 23:12 UTC
+Joué dans la base du banc, avec l'app de production 3e990376b56 (clés H96), qui publie encore le nom : 17 puis 22 faits le portent. Données inventées.
+- **Réponses du serveur : aucun défaut vu.** Teamleiter, Einsatzleitung, QM, Mitarbeiter : le nom n'est plus dans aucune réponse de faits. En plus, toutes les lectures sans paramètre ouvertes aux comptes (354, dont 262 à 269 répondent) : 0 avec le nom chez QM, Einsatzleitung, Teamleiter, LN-Beauftragte ; le Mitarbeiter ne lit que son propre document. Tables lues en direct : 0.
+- Le document ordinaire reste nommé.
+- **DÉFAUT M1, dans l'app de production, pas dans le filtre** : `/lage`, carte « Fristen, die eine Kette brauchen » : Teamleiter et Einsatzleitung lisent « Bahnarzt-Untersuchung · Frist 23.12.2026 · 13 Schichten betroffen », une ligne par personne, sans le nom de la personne sur la ligne. Le nom vient de la liste des types (`mitNachweisErinnerungen`, `lib/ketten/erneuerung.js`). Prochaine version : à l'essai.
+- Non fait : préavis des documents dans la cloche (les gardiens n'en ont créé aucun au banc : les documents n'étaient que dans state:verwaltung) ; lu dans le code seulement : le texte pour l'Einsatzleitung dit « Ein Nachweis », le nom va à `dispo:verwaltung` et à la personne elle-même.
+
+### Carte « Fristen, die eine Kette brauchen » (23:30 UTC) : deux défauts, aussi dans ebee4f56005 avec les clés de production
+`/lage`, 360, clés H96, filtre 672000 posé. Avec les trois clés du Zwilling (22a016a88b2) la nouvelle Lage n'a pas montré le nom.
+- **M1** : Teamleiter et Einsatzleitung lisent le nom de l'examen (« Bahnarzt-Untersuchung · Frist · 13 Schichten betroffen »), douze lignes. Ouverte, la carte dit la Baustelle et propose « Kette vorbereiten ». La personne n'est pas nommée à l'écran.
+- **M2, plus grave** : ces lignes sont FAUSSES. J'ai donné à tout le monde un document médical valable jusqu'au 01.12.2027 : la Verwaltung voit 0 ligne, Teamleiter et Einsatzleitung en voient toujours 12, « Frist 23.12.2026 ». Le serveur leur retire les documents médicaux, l'app les compte alors comme manquants (`personenDeckungsLage` → `mitNachweisErinnerungen`). Le bouton prépare une chaîne pour un document qui ne manque pas.
+- Il faut : sans le droit, un type médical n'est pas jugé (« nicht gelesen »), donc aucune ligne.
+
+### Cloche, Verlauf, Tagesbericht, toutes les pages (23:30 UTC), app de production + filtre
+- **Cloche : BON.** Gardiens du serveur lancés avec 24 documents à J-1, J, J+7, J+30 : le nom va à la Verwaltung et à la personne elle-même. L'Einsatzleitung lit « Ein Nachweis », « Ein Voraussetzungs-Dokument ». Cloche ouverte chez six profils : jamais le nom chez un profil sans droit.
+- **Mein Tagesbericht et toutes les pages du menu à 1440** (QM 21, Teamleiter 19, Einsatzleitung 16, LN-Beauftragte 12) : le nom n'est nulle part, sauf la carte M1.
+- **Verlauf du Leitwerk** : QM et Teamleiter, rien. Einsatzleitung et LN-Beauftragte n'ont pas ce bouton, ou mon outil ne l'a pas trouvé.
+- Mitarbeiter : lit son propre document, c'est voulu.
+
+### Menu entier et Leitwerk, ebee4f56005, deux clés : BON
+- Quinze profils, 1440 et 360 : mots, ordre et destinations comme en production. Seuls écarts : Controlling, QM, Fuhrpark (Administrator), déjà expliqués : l'entrée suit sa pastille, la production fait pareil.
+- Leitwerk, Direction et Einsatzleitung, 1440 et 360 : s'ouvre, sans différence vue à 360 avec la production.
+
+### M2, suite (23:45 UTC) : les fausses alertes entrent dans la base commune
+Tout le monde a un document médical valable jusqu'au 01.12.2027. Clés de production, filtre posé, 100 s d'attente.
+
+| Ouvre l'app | 3e990376b56 (production) | ebee4f56005 |
+|---|---|---|
+| Verwaltung | 0 faux fait | 0 |
+| puis Teamleiter | **12 faux faits**, avec le nom | **12 faux faits**, sans le nom (« medizinisch ») |
+
+Destinataires : Administrator, Geschäftsführung, Verwaltung, QM, Teamleiter, Einsatzleitung. Titre : « Nachweis fehlt vor einer geplanten Schicht ». Le masque du nom ne les retire donc pas. Cloches : aucune créée au banc.
+
+### Z3, e92796dc0ca, Stammdaten seules coupées, 1440 : les deux points sont BONS
+Quatre profils, 14 écrans : 0 faux zéro. Direction `/lage` et Verwaltung `/dokumente` disent que les données ne sont pas lues.
+**Nouveau, M3** : `/dokumente`, « Abgelaufen oder bald ablaufend » : « pa-ma-03 · nicht mehr vorhanden » pour trois personnes qui existent ; seules les Stammdaten manquent. Attendu : « Name nicht gelesen ». Même drapeau `maFehlt` dans la cloche du bureau (`verwaltung/repository.js`), lu dans le code, pas essayé.

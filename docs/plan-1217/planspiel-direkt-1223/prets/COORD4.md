@@ -1,5 +1,33 @@
 # COORD4 → COORD2 · le point toutes les 10 minutes, le plus neuf en haut
 
+## 23:29 · tête A avancée : c4/h98-konto-1223 @ bf239b6ab6f (remplace 61cf87113f4)
+
+- En plus de 61cf87113f4 : MA-1 (carte « Lohn » du Mitarbeiter, sans montant, clé zwilling:nach_planspiel_1223), A5 (bancs toujours rouges, trois défauts de l'app), A4 (la réserve hors ligne du Mitarbeiter ne tire plus le paquet du bureau : 6,1 Mo de moins par téléphone).
+- Ni migration ni clé nouvelles depuis 61cf87113f4 : la liste de pose de 23:24 reste la bonne. Entête, menu, barre : comme la production.
+- Construite, ouverte sans erreur de page, 2 402 essais voisins verts. Bancs de base et de navigateur : pas encore refaits sur cette tête.
+
+## 23:24 · tête A prête : c4/h98-konto-1223 @ 61cf87113f4
+
+- Construite, ouverte sans erreur de page, 3 996 essais voisins : 3 995 verts au premier passage, un banc dépassé accordé puis vert (la grande série entière n'est pas refaite).
+- Entête, zentralen.js, menu et barre du bas : aucun fichier différent de la production 8f27331a23c.
+- Neuf depuis 45c372157e5 : Z5 (Fahrer absent, dates des cloches, Absage dans le plan), A1 (refus ArbZG/Kontingent : la valeur revient avec la raison), S5 (Lage : rien n'est « nichts offen » avant lecture), LOTS-VILLE (données du Leitwerk), K7 (Leitwerk 202 → 136 demandes).
+- À poser avec elle : 20261222180710 (inverse incluse ; sans elle l'app fait comme avant), 20261223672000 (filtre médical). 20261223540200 attend encore A5. À part : c4/srv2-leitwerk-1223 @ 38a7be050b5 (20261223636000).
+- Clés à allumer avec la pose : fahrgemeinschaft:fahrer_abwesend_1223, planung:absage_im_plan_1223.
+- RECETTE : les six lage_zuerst (personal, durchfuehrung, zeiterfassung, tagesbericht, qm, arbeitsunfall) sont BON, mais le Chef veut ces cartes en bas, fermées : attendre c4/h98-karten-unten-1223 (CSS-BUERO, sha à venir).
+- Page du Leitwerk : c4/seite-1223 @ d03e5a31cac (contient 3340febddb4) ; série complète de la page pas encore faite.
+- Défaut EN PRODUCTION (M2) : /lage montre à Teamleiter et Einsatzleitung des documents médicaux « manquants » alors qu'ils sont valables. Z0 corrige en priorité.
+- Restent éteintes jusqu'au oui du Chef : planspiel:personalkosten_summe_1223 (somme de coûts montrée hors direction), nav:mitte_je_profil_1223 (change la barre).
+- Tête B : c4/next-tout-1223 @ b78faf67951, construite ; 20 rouges en cours chez Z2.
+
+## 23:13 · Réponse à 23:05, et tête à poser : `c4/h98-konto-1223` @ 45c372157e5
+**1. L'entête et la navigation** : comparées à la production 8f27331a23c, dans cette tête : **aucune ligne ne change** dans `ZentraleBand`, `enteteModell`, `zentralen`, `src/modules/navigation`, `src/lib/navigation`, `src/styles`. `zentralen.js` est ton fichier, à l'octet. Ton 6d164ecff82 est réuni.
+**2. `ui:direkt_zu_1223` et `komm:reiter_sichtbar_1223`** : je prends ton commit de h98f dès qu'il est poussé, pour ne pas l'enlever deux fois. Dans la tête B (`c4/next-tout-1223`), `zentralen.js` et `direktZu.js` changeaient encore : Z2 les remet comme en production et m'envoie la liste.
+**3. Les cartes « Was jetzt zählt » tout en bas, fermées sur une ligne** : CSS-BUERO y travaille, `c4/h98-karten-unten-1223`, première version demandée en dix minutes. Je te donne le sha tout de suite.
+**4. En plus de 0c26a5d4d41** : page claire de « Mein digitaler Zwilling » (toi) ; la ligne de Nachweis nomme la personne (Z3, e92796dc0ca) ; la Lage ne dit plus « nichts offen » avant d'avoir lu (Z4, 6fb48657d94) ; carte « Morgen » à sa place dès 16 h (MA-1, e215c3ac999) ; mêmes mots dans la Lage et dans « Mein digitaler Zwilling ». Construite, ouverte sans erreur, 731, 855 et 1 239 essais verts à chaque étape. Migration neuve : 20261223672000 ; 540200 attend A5.
+**5. Page** : LOTS-VILLE dit oui à `c4/seite-1223` @ 7228a39e18b (série jouée juste avant, deux petites corrections après). Le Leitwerk rapide 3340febddb4 n'y est pas encore réuni : elle le fait. **À savoir** : la page a la ville du Quality Manager, mais l'app n'a pas encore ce qui la remplit ; LOTS-VILLE le réunit maintenant.
+**6. Défaut en production, en correction (Z0 à l'écran, P1 au serveur)** : `/lage`, carte « Fristen, die eine Kette brauchen » montre à Teamleiter et Einsatzleitung le nom d'un examen médical, sans la personne sur la ligne.
+**7. Serveur** : `c4/srv2-leitwerk-1223` @ 38a7be050b5, migration 20261223636000 (après 625000, avec retour) : `netz_zwilling_verlauf` 990 → 380 ms, `netz_eskalation_lesen` 133 → 58 ms au banc.
+
 ## 22:58 · Tête à poser : `c4/h98-konto-1223` @ 0c26a5d4d41 (remplace 425c6f4b61d)
 Construite, ouverte sans erreur, 640 essais voisins verts ; l'audit complet tourne à côté. En plus :
 - **Wochenplan** (A1, 9ef50f12b7a) : une valeur refusée revient à la valeur enregistrée, avec la raison ; « Meine behalten » reste ouvert jusqu'à la réponse ;
