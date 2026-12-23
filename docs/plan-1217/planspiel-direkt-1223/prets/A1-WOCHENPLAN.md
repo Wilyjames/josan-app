@@ -1,3 +1,5 @@
+**NE PAS POSER 54342a2c430** (11:38, dit par A1) : une personne à qui rien ne part pouvait être marquée « Plan gesendet » (Nachweis expiré en cours de semaine). Corrigé, nouveau sha avec le lot 2.
+
 PRÊT · lot 1 · `c4/app-a1-wochenplan-1223` @ 54342a2c430 · base 3ad4ba9ac80 (h96d) · aucune migration · une clé neuve, éteinte : `planung:zutun_vorbei_1223` (Empfehlung : an)
 
 **Ce qui se voit :** la fenêtre d'envoi du plan n'est plus cachée par la bande « Wirkung » ; elle ne demande de justifier que les Schichten qui partent ; la Planungsqualität ne répète plus ses lignes ; un jour supprimé ne garde plus l'ancienne Projekt-Nr. ; une Schicht annulée n'est plus « unvollständig ». Tableau entier : `inventaire/A1-WOCHENPLAN.md`.
