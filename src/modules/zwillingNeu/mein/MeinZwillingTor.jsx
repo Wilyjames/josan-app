@@ -22,6 +22,7 @@ import { zustandNeuLesen } from "../../zwillingZustand/laden.js";
 import { berlinJetzt, deTag } from "../kern/zeit.js";
 import { faul } from "../../../components/FaulerBildschirm.jsx";
 import { entscheidungDazu } from "../../v2/ansicht/entscheidung/EntscheidungAnlegen.jsx";
+import { hatRecht } from "../../../lib/rechte.js";
 import { auftraegeGruppieren, dokumentWorte, fuerAlle, getanAusServer, getanHeute, gestopptAus, gruppenAusServer, inhaltVon, LESE_GRENZE, mitStopp, OFFEN, PARTENT, unklareVon, zahl } from "./auftraege.js";
 import MeinZwillingNeu, { MeinZwillingKarte } from "./MeinZwillingNeu.jsx";
 
@@ -34,7 +35,8 @@ async function rpc(name, args) {
 }
 const PORTEN = {
   unklarLesen: () => rpc("zwilling_auftrag_unklar_lesen", {}), unklarKlaeren: (id, wie) => rpc("zwilling_auftrag_unklar_klaeren", { p_id: id, p_wie: wie }),
-  ablauf: (id, zu) => <AblaufEinzeln id={id} onSchliessen={zu} />, entscheidung: () => entscheidungDazu(),
+  ablauf: (id, zu) => <AblaufEinzeln id={id} onSchliessen={zu} />, entscheidung: (profil) => entscheidungDazu(undefined, (recht) => hatRecht(recht, profil)),   // ohne Profil antwortet hatRecht immer nein : der Bildschirm blieb allen verborgen
+ 
   dossier: { an: () => fassungGesteAn(), hat: (e, profil) => dossierLaden().then((m) => m.istEntscheidung(e.id, profil)), zeigen: (id, profil, zu) => <DossierEinzeln id={id} profil={profil} onSchliessen={zu} /> },
   // gesteOeffnen refuse cette adresse (« schon da » : il est écrit pour le Planspiel) ; même geste que son repli
   seite: () => { window.history.pushState(window.history.state, "", "/mein_zwilling"); window.dispatchEvent(new PopStateEvent("popstate", { state: null })); },
@@ -145,7 +147,7 @@ export function MeinZwillingLive({ profil, Alt, props = {}, porten = PORTEN }) {
   }, [stand, standFehlt, roh]);
   const alt = gelesenAm && porten.jetzt() - Date.parse(gelesenAm) > ALT_MS ? berlinJetzt(Date.parse(gelesenAm)) : null;
   const dossier = useMemo(() => (porten.dossier && porten.dossier.an() ? { hat: (e) => porten.dossier.hat(e, profil), zeigen: (id, zu) => porten.dossier.zeigen(id, profil, zu) } : null), [porten, profil]);
-  const zeigen = porten.entscheidung ? porten.entscheidung() : null;   // droit vérifié là-bas ; null : rien
+  const zeigen = porten.entscheidung ? porten.entscheidung(profil) : null;   // droit vérifié là-bas ; null : rien
   return <MeinZwillingNeu {...A} liste={liste} ablauf={porten.ablauf || null} dossier={dossier} entscheidungen={zeigen ? { offen: A.offeneEntscheidungen, zeigen: () => zeigen } : null} von={alt ? `${deTag(alt.tag)}, ${alt.uhr}` : null} weiteres={Alt ? () => <Alt {...props} /> : null} />;
 }
 /** Dans la Lage : la Lage montre déjà ce qui attend. La carte ne dit que ce que le Zwilling a fait, combien d'ordres attendent, et ouvre la page. */
