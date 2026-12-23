@@ -34,6 +34,8 @@ const ZUERST = (() => {
      Sonst ist, was ein anderer erledigt, nie die erste Meldung: zuerst das Eigene, darin die Reihenfolge der Tabelle. um: Beginn der ersten Schicht, die der Punkt sperrt */
   const offen = (p = S.profil) => punkte(p).filter(q => q.n).sort((a, b) => (a.um == null) - (b.um == null) || (a.um != null ? a.um - b.um : 0) || (!!a.dran && a.dran !== p) - (!!b.dran && b.dran !== p) || a.i - b.i), eigen = p => offen(p).find(q => q.um != null || !q.dran || q.dran === (p || S.profil));
   const befehl = q => q.do || (q.f && q.eins && q.n === 1 ? 'fallId:' + q.f.id : 'zuerst:' + q.i);
+  /* Was im eigenen Haus liegt und kein Fall ist: die Summe der Zeilen, die darunter stehen */
+  const haus = p => offen(p).slice(0, 5).filter(q => q.h).reduce((n, q) => n + q.n, 0);
   function auf(i) {
     const q = punkte(S.profil)[i]; if (!q || !q.l) return; const zu = kn('zu', 'Schließen', 'check');
     if (q.f && q.eins) return ZAHLEN.zeigen({ titel: `${q.t}: ${q.n}`, satz: `Stand ${UM} Uhr. ${KLAR.satz(q.f)}`, l: q.l, fall: q.f.id, zusatz: kn('zu', 'Schließen', 'check', 'neben') });
@@ -45,7 +47,7 @@ const ZUERST = (() => {
     return teil(`<h2 class="uebh">Zuerst bei dir</h2>${l.length ? `<div class="liste">${l.slice(0, 5).map(q => `<button class="zeile folge uebz zuerstZ" data-do="${befehl(q)}" data-n="${q.n}"><strong>${q.t}<small>${KLAR.fkt(q.erst)}${q.dran && q.dran !== p ? ` · dran: ${q.werT || PN[q.dran]}` : ''}</small></strong><span class="st"><b>${tsdZ(q.n)}</b>${ico('next')}</span></button>`).join('')}</div>` : `<p>${ng.length ? 'In dem, was gelesen ist, wartet nichts.' : 'Hier wartet gerade nichts.'}</p>`}${ng.length ? `<p class="kleinp">${NGW.replace(/^./, c => c.toUpperCase())}: ${ng.map(q => q.t).join(', ')}.</p>` : ''}`, 'eng uebt" id="ueb-z');
   }
   const tsdZ = n => n.toLocaleString('de-DE');
-  return { teil: teilT, offen, eigen, auf, befehl, punkte, da: p => !!P[p] };
+  return { teil: teilT, haus, offen, eigen, auf, befehl, punkte, da: p => !!P[p] };
 })();
 window.ZUERST = ZUERST;
 ACT.zuerst = n => ZUERST.auf(n);

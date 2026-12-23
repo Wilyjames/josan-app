@@ -1,0 +1,3 @@
+/* „Andere Tage prüfen“ und „Was wäre, wenn?“ mit Geld (wie-frueher.js) */
+.att{margin-top:12px}.atz{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--haar)}.atz>span{flex:1;min-width:0;overflow-wrap:anywhere}.atz small{display:block;color:var(--txt2)}.atz .mini{flex:none}
+.gwb{margin-top:16px}.gwf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px;align-items:end}.gwe{margin-top:12px}@media(max-width:380px){.gwf{grid-template-columns:minmax(0,1fr)}.atz{flex-wrap:wrap}}
