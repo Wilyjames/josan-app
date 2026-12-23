@@ -34,12 +34,12 @@ export function wartendeAntraege(stand, leser) {
   return stand.antraege.filter((a) => a && a.status === "eingereicht").length;
 }
 
-/** Les deux morceaux de la phrase : [{ zahl, text }] ; zahl null → « nicht gelesen ». */
-export function heuteBueroTeile({ schichten = null, antraege = null } = {}) {
+/** Les deux morceaux de la phrase : [{ zahl, text }] ; zahl null → « nicht gelesen », ou « wird geladen » tant que la première lecture court (23.12.). */
+export function heuteBueroTeile({ schichten = null, antraege = null, laedt = false } = {}) {
   const n = (x) => (Number.isInteger(x) && x >= 0 ? x : null);
   const s = n(schichten), a = n(antraege);
   return [
-    s == null ? { key: "schichten", zahl: null, text: "Offene Schichten heute nicht gelesen" } : { key: "schichten", zahl: s, text: s === 1 ? "Schicht heute offen" : "Schichten heute offen" },
-    a == null ? { key: "antraege", zahl: null, text: "Wartende Anträge nicht gelesen" } : { key: "antraege", zahl: a, text: a === 1 ? "Antrag wartet" : "Anträge warten" },
+    s == null ? { key: "schichten", zahl: null, text: laedt ? "Offene Schichten heute werden geladen …" : "Offene Schichten heute nicht gelesen" } : { key: "schichten", zahl: s, text: s === 1 ? "Schicht heute offen" : "Schichten heute offen" },
+    a == null ? { key: "antraege", zahl: null, text: laedt ? "Wartende Anträge werden geladen …" : "Wartende Anträge nicht gelesen" } : { key: "antraege", zahl: a, text: a === 1 ? "Antrag wartet" : "Anträge warten" },
   ];
 }
