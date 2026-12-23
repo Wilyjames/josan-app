@@ -21,3 +21,7 @@
 .zn-link{align-self:flex-start;min-height:2.75rem;padding:0;border:0;background:none;font:inherit;font-size:.875rem;font-weight:600;color:var(--zn-blau);cursor:pointer}
 .zn[data-schirm=ma]{gap:1.25rem}
 .zn[data-schirm=ma] .zn-satz:empty{display:none}
+/* La feuille du Mitarbeiter remet tous ses boutons à nu : ceux d'ici gardent leur cadre. */
+.zn[data-schirm=ma] .zn-knopf.zn-knopf{border:1px solid var(--zn-linie);font-weight:600}
+.zn[data-schirm=ma] .zn-knopf.zn-knopf:not([data-art=haupt]){background:var(--zn-flaeche)}
+.zn[data-schirm=ma] .zn-knopf.zn-knopf[data-art=haupt]{border-color:var(--zn-knopf)}
