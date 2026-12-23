@@ -1,7 +1,7 @@
 // MA-1 · 23.12.2026 — une semaine pas lue n'est pas une semaine libre : Heute, Plan, Team, Stunden, Zwilling. Signal de MA-3 (lib/planUngelesen.js). DONNÉES INVENTÉES.
 import { describe, it, expect, afterEach } from "vitest";
 import { readFileSync } from "node:fs";
-import { heldOhneEinsatz } from "../../modules/maTeamB1/heldImmer.js";
+import { heldOhneEinsatz, heldPlanFehlt } from "../../modules/maTeamB1/heldImmer.js";
 import { letzterPlanMerken, letzterPlanText } from "../../modules/ma-design/letzterPlan.js";
 import { maKette, NICHT_BEKANNT } from "../../modules/maHeute/maKette.js";
 import { freiUngewiss, planZeitraumUngelesen, wocheUngelesenMelden, wocheGelesen, _planUngelesenVergessen } from "../../lib/planUngelesen.js";
@@ -17,7 +17,7 @@ describe("plan pas lu", () => {
     wocheGelesen(TAG); expect(freiUngewiss([], heute)).toBe(false);
   });
   it("Team : « Plan nicht geladen » à la place de « Heute kein Einsatz », sans prochain Einsatz ; lu : comme avant", () => {
-    const h = heldOhneEinsatz(null, heute, {}); expect(h.titel).toBe("Plan nicht geladen"); expect(h.ort).toContain("Du kannst trotzdem eine Schicht haben"); expect(h.ort).not.toContain("Kein Einsatz");
+    const h = { ...heldOhneEinsatz(null, heute), ...heldPlanFehlt() }; expect(h.titel).toBe("Plan nicht geladen"); expect(h.ort).toContain("Du kannst trotzdem eine Schicht haben"); expect(h.ort).not.toContain("Kein Einsatz");
     expect(heldOhneEinsatz(null, heute).titel).toBe("Heute kein Einsatz");
   });
   it("Zwilling : « noch nicht bekannt », jamais « Keine Schicht geplant »", () => {
@@ -26,7 +26,7 @@ describe("plan pas lu", () => {
   it("chaque écran pose la question avant de dire « frei », « keine Einsätze », « 0:00 h » ou « alles erfasst »", () => {
     expect(lies("ma-design/MaHeute.jsx")).toMatch(/ungewiss && !V\.heute \? <PlanFehlt meId=.* : <HeldFrei/);
     const plan = lies("maDesign2/plan/Plan.jsx"); expect(plan).toContain("{fehlt || <Leer"); expect(plan).toContain("const kurz = fehlt || <LeerKw.Provider"); expect(plan).toContain('ungewiss ? "–" : tt("frei")');
-    const std = lies("maDesign2/stunden/Stunden.jsx"); expect(std).toContain('{monFehlt ? "–" : fmtH(mNet)}'); expect(std).toContain("planFehlt && !miss.length ? NG"); expect(std).toContain("uFehlt.buero || planFehlt");
+    const std = lies("maDesign2/stunden/Stunden.jsx"); expect(std).toContain('{monFehlt ? "–" : fmtH(mNet)}'); expect(std).toContain("planFehlt && !miss.length ? <span>{NG}</span>"); expect(std).toContain("uFehlt.buero || planFehlt");
   });
   it("le dernier plan connu, avec son heure : même compte, sept jours au plus, rien du passé ; la nuit d'hier reste jusqu'à midi", () => {
     const m = new Map(), speicher = { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => m.set(k, v) }, am = new Date("2026-12-23T05:12:00Z");

@@ -37,6 +37,19 @@ export const MA1_HEUTE_PAARE = Object.freeze([
     "    : ungewiss && !V.heute ? <PlanFehlt meId={meId} jetzt={zeit} /> : <HeldFrei jetzt={zeit} naechste={naechste} onPlan={onPlan}\n",
     "    : <HeldFrei jetzt={zeit} naechste={naechste} onPlan={onPlan}\n"
   ],
+  // la première écriture du même lot (34a8b61f3af)
+  [
+    "import { checkinAusfuehren } from \"../maHeute/checkin.js\"; import { tagesStand, anwesenZeile, anwesenMerken } from \"../maHeute/tagesStand.js\"; import FeierabendHeute from \"./FeierabendHeute.jsx\"; import { vorOrtZuFrueh } from \"../maHeute/vorOrtAb.js\"; import { PlanNichtGeladen } from \"./NichtGeladen.jsx\"; import { useFreiUngewiss } from \"./nichtGeladenStand.js\";   // MA-1 23.12\n",
+    "import { checkinAusfuehren } from \"../maHeute/checkin.js\"; import { tagesStand, anwesenZeile, anwesenMerken } from \"../maHeute/tagesStand.js\"; import FeierabendHeute from \"./FeierabendHeute.jsx\"; import { vorOrtZuFrueh } from \"../maHeute/vorOrtAb.js\";   // MA-1 23.12\n"
+  ],
+  [
+    "  const daten = q ? q.data : null, ungewiss = useFreiUngewiss(daten && daten.weeks, jetzt instanceof Date && !isNaN(jetzt) ? jetzt : undefined); useEffect(() => { anwesenMerken(meId, q && q.anwesen); }, [meId, q]);\n",
+    "  const daten = q ? q.data : null; useEffect(() => { anwesenMerken(meId, q && q.anwesen); }, [meId, q]);\n"
+  ],
+  [
+    "    : ungewiss && !V.heute ? <PlanNichtGeladen /> : <HeldFrei jetzt={zeit} naechste={naechste} onPlan={onPlan}\n",
+    "    : <HeldFrei jetzt={zeit} naechste={naechste} onPlan={onPlan}\n"
+  ],
   // « Vor Ort » à partir de 3 heures avant le début (COORD4)
   [
     "import { checkinAusfuehren } from \"../maHeute/checkin.js\"; import { tagesStand, anwesenZeile, anwesenMerken } from \"../maHeute/tagesStand.js\"; import FeierabendHeute from \"./FeierabendHeute.jsx\"; import { vorOrtZuFrueh } from \"../maHeute/vorOrtAb.js\";   // MA-1 23.12\n",

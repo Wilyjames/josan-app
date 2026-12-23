@@ -14,12 +14,15 @@ export function naechsteSchicht(schichten = [], heute = new Date()) {
 }
 
 /** La carte sans Einsatz aujourd'hui. */
-export function heldOhneEinsatz(naechste, heute = new Date(), ungewiss = null) {
+export function heldOhneEinsatz(naechste, heute = new Date()) {
   const wann = naechste ? new Date(naechste.datum).toLocaleDateString("de-DE", { weekday: "short", day: "2-digit", month: "2-digit", timeZone: "Europe/Berlin" }) : "";
-  return { keinEinsatz: true, konvId: null, zeit: "", titel: ungewiss ? "Plan nicht geladen" : "Heute kein Einsatz",
+  return { keinEinsatz: true, konvId: null, zeit: "", titel: "Heute kein Einsatz",
     datum: heute.toLocaleDateString("de-DE", { weekday: "long", day: "2-digit", month: "2-digit", timeZone: "Europe/Berlin" }),
-    ort: ungewiss ? ungewiss.letzter || "Du kannst trotzdem eine Schicht haben. Frag die Disposition." : naechste ? `Nächster Einsatz: ${wann}${naechste.uhrzeit ? " · " + naechste.uhrzeit : ""} · ${naechste.baustelle || ""}`.replace(/ · $/, "") : "Kein Einsatz geplant" };
+    ort: naechste ? `Nächster Einsatz: ${wann}${naechste.uhrzeit ? " · " + naechste.uhrzeit : ""} · ${naechste.baustelle || ""}`.replace(/ · $/, "") : "Kein Einsatz geplant" };
 }
+
+/** MA-1 (23.12) : le plan n'a pas été lu → jamais « Heute kein Einsatz » ; le dernier plan connu s'il y en a un. */
+export const heldPlanFehlt = (letzter = "") => ({ titel: "Plan nicht geladen", ort: letzter || "Du kannst trotzdem eine Schicht haben. Frag die Disposition." });
 
 /** Le pied de la carte, toujours présent : { zahl, text, warn }. */
 export function heldFuss({ offen = 0, ueberfaellig = 0, antraegeOffen = 0, unbekannt = null } = {}) {

@@ -281,7 +281,8 @@ export function Stunden({ data, name, befund, onZuSchicht = null, onUrlaub = nul
 
   // Blöcke der Seite ; am Bureau in zwei Spalten wie dk-stunden.png (links Held + Verlauf,
   // rechts Kacheln + Balken + Urlaub), am Telefon in der Reihenfolge der Konvertierung.
-  const held = (
+  const planKarte = planFehlt || monFehlt ? <PlanNichtGeladen /> : null;
+  const held = (<>
         <section className="mx-hero mx-sh2">
           <div className="mx-mnav">
             <button onClick={() => mi > 0 && setMon(monate[mi - 1])} disabled={mi <= 0} title={mi <= 0 ? tt("Kein früherer Monat") : tt("Vormonat")} aria-label={tt("Vormonat")} className="mx-q-ziel">{CHEV}</button>
@@ -291,13 +292,13 @@ export function Stunden({ data, name, befund, onZuSchicht = null, onUrlaub = nul
           <div className="mx-k" data-anker="ma-stunden-kopf">{tt("Netto-Arbeitsstunden")}</div>
           <h2>{monFehlt ? "–" : fmtH(mNet)}{" "}<small>h</small></h2>
           <div className="mx-meta"><span>{monFehlt ? NG : <>{done.length} {tt("Einsätze")}</>}</span>{mBoden > 0 && <span data-testid="ma-stunden-boden">{tt("davon 8-h-Minimum")} +{fmtH(mBoden)} h</span>}{mWartet > 0 && <span data-testid="ma-stunden-konstat">{tt("zählt erst nach Prüfung")} +{fmtH(mWartet)} h</span>}{mPlan > 0 && <span data-testid="ma-stunden-geplant">{tt("geplant")} +{fmtH(mPlan)} h</span>}<span data-testid="ma-stunden-gesamt">{tt("Gesamt")} {zr.label}: {fmtH(qNet)} h</span></div>
-        </section>
+        </section>{planKarte}</>
   );
   const kpis = (
         <div className="mx-kpis">
           <div className={"mx-kpi" + (saldo >= 0 ? " g" : "")}><small className="mx-q-titel">{trenne(tt("Stundenkonto"))}</small><b className={"mx-q-saldo" + (saldo < 0 ? " mx-q-neg" : "")}>{saldoTx}</b><span>{tt("Vertrag")} {vertrag}{!nichtGelesen && gs.minuten > 0 ? ` · ${tt("inkl. Gutschrift")} ${fmtH(gs.minuten)} h` : ""}</span></div>
           <div className="mx-kpi"><small className="mx-q-titel">{trenne(tt("Resturlaub"))}</small><b>{nichtGelesen ? NG : restA.unbekannt ? "—" : `${rest} ${tt("Tage")}`}</b><span>{nichtGelesen ? `${tt("davon verplant")}: —` : verplant.tage ? `${tt("davon")} ${verplant.tage} ${tt("verplant")} (${verplant.text})` : `${tt("davon verplant")}: —`}</span></div>
-          <button className={"mx-kpi" + (miss.length ? " r" : "")} onClick={() => { if (miss.length) setTagId(miss[0].id); }}><small className="mx-q-titel">{trenne(tt("Ist-Zeit fehlt"))}</small><b>{planFehlt && !miss.length ? "–" : miss.length}</b>{nurLesen && miss.length ? null : <span>{planFehlt && !miss.length ? NG : miss.length ? tt("Jetzt nachtragen") + " ›" : tt("alles erfasst")}</span>}</button>
+          <button className={"mx-kpi" + (miss.length ? " r" : "")} onClick={() => { if (miss.length) setTagId(miss[0].id); }}><small className="mx-q-titel">{trenne(tt("Ist-Zeit fehlt"))}</small><b>{planFehlt && !miss.length ? "–" : miss.length}</b>{planFehlt && !miss.length ? <span>{NG}</span> : <>{nurLesen && miss.length ? null : <span>{miss.length ? tt("Jetzt nachtragen") + " ›" : tt("alles erfasst")}</span>}</>}</button>
         </div>
   );
   const balken = (
@@ -319,7 +320,6 @@ export function Stunden({ data, name, befund, onZuSchicht = null, onUrlaub = nul
   // graphique à zéros et un « Verlauf » presque vide (page de 1578 px pour « 0:00 h »). À la place : une seule carte
   // vide, compacte. Dès qu'une heure existe (n'importe quel mois), la page d'avant revient telle quelle.
   const ganzLeer = !teil.geleistet.length && !teil.geplant.length;
-  const planKarte = planFehlt || monFehlt ? <PlanNichtGeladen /> : null;
   const leerKarte = planKarte ? null : (
         <section className="mx-card mx-q-std-leer" data-anker="ma-stunden-leer">
           <span className="mx-q-std-leer-i" aria-hidden="true">{UHR}</span>
@@ -357,11 +357,11 @@ export function Stunden({ data, name, befund, onZuSchicht = null, onUrlaub = nul
       <div className="mx-page mx-q-stunden">
         {breit ? (
           <>
-            <div className="mx-col">{held}{planKarte}{ganzLeer ? leerKarte : verlauf}</div>
+            <div className="mx-col">{held}{ganzLeer ? leerKarte : verlauf}</div>
             <div className="mx-col">{kpis}{ganzLeer ? null : balken}{urlaub}</div>
           </>
         ) : (
-          <>{held}{planKarte}{kpis}{ganzLeer ? leerKarte : <>{balken}{verlauf}</>}{urlaub}</>
+          <>{held}{kpis}{ganzLeer ? leerKarte : <>{balken}{verlauf}</>}{urlaub}</>
         )}
       </div>
       <Blatt offen={!!offen} onClose={() => setTagId(null)} label={tt("Tag")}>
