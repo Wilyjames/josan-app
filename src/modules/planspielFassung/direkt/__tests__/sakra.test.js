@@ -48,7 +48,13 @@ describe('planspielFassung · direkt · sakra (Unterkunft)', () => {
     expect(unterkunftHaus({ heute: HEUTE, entscheidungen: [], kandidaten: [], haus: { objekte: [] }, haeuser: [], bedarf: { personen: [] } }).achse.stufen[0].leer).toBe('Hier wartet nichts.')
   })
   it('kein Betrag, keine Adresse und kein Angebotsname verlassen den Teil', () => {
-    const h = bau({ entscheidungen: [e('a', '2026-03-10', '2026-03-12', {}, { kostenEuro: 987654, angebotName: 'Geheimhof', notiz: 'privat', lien: 'http://x' })] }); expect(JSON.stringify(h)).not.toMatch(/987654|Geheimhof|privat|http/)
+    const h = bau({ entscheidungen: [e('a', '2026-03-10', '2026-03-12', {}, { kostenEuro: 987654, angebotName: 'Geheimhof', notiz: 'weiter Weg, Tel. 0151 2345678', lien: 'http://x' })] }); expect(JSON.stringify(h)).not.toMatch(/987654|Geheimhof|2345678|http/)
+  })
+  it('der Grund steht auf der Karte ; ohne Recht oder ohne Eintrag sagt sie es', () => {
+    const namen = (h, id) => h.objekte.find((x) => x.id === id).bedingungen.map((b) => b.name), l = [e('a', '2026-03-10', '2026-03-12', {}, { notiz: 'weiter Weg' }), e('b', '2026-03-10', '2026-03-12'), e('z', '2026-03-01', '2026-03-05', { zurueckgenommen: true }, { notiz: 'Nachtschicht', ruecknahmeGrund: 'fährt nach Hause' }), e('f', '2026-03-10', '2026-03-12', { wahl: 'fahrt' }, { notiz: 'wohnt nah' })]
+    const h = bau({ entscheidungen: l }); expect(namen(h, 'unterkunft:a')).toContain('Bett nötig, weil: weiter Weg'); expect(namen(h, 'unterkunft:b')).toContain('Grund für das Bett nicht eingetragen')
+    expect(namen(h, 'unterkunft:z')).toEqual(expect.arrayContaining(['Bett nötig, weil: Nachtschicht', 'Zurückgenommen, weil: fährt nach Hause'])); expect(namen(h, 'bestand:unterkunftgrund')).toEqual(['Test f, Feld f ab 10.03.2026: Fahrt statt Bett, Grund: wohnt nah'])
+    const zu = bau({ entscheidungen: l, haus: null, verdeckt: true }); expect(JSON.stringify(zu)).not.toMatch(/weiter Weg|Nachtschicht\"|fährt nach Hause|wohnt nah/); expect(namen(zu, 'unterkunft:a')).toContain('Grund für das Bett: für dein Profil nicht freigegeben')
   })
   it('ohne Sakra-Modell ist der Teil gescheitert, nicht leer', async () => {
     const K = kontextNeu({ jetzt: Date.UTC(2026, 2, 11, 9) }), I = { innenLesen: async () => ({ art: 'fehler' }) }

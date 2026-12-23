@@ -32,6 +32,21 @@ export async function weltMittel(db) {
     await db.query("insert into public.kraftstoff_lexoffice_belege(beleg_id,voucher_nummer,status,beleg_datum,gesendet_am) values($1,$2,$3,$4,$5) on conflict do nothing", [`am-b${i}`, `TB-${String(i).padStart(10, "0")}`, x.lex, tag(n), x.lex === "gesendet" ? iso(n) : null]);
   }
   await legen(db, "state:fuhrpark", F); await legen(db, "state:fuelreq", K);
+  // Lot 3 : Gründe der Entscheidungen zur Unterkunft, und das Lager
+  W.bett = []; W.artikel = [];
+  for (let i = 0; i < 12; i++) {
+    const m = sd.mitarbeiter[i], art = i < 6 ? "unterkunft" : i < 9 ? "zurueck" : "fahrt", x = { wer: m.name, art, grund: `Probegrund ${i}x wegen der Nachtschicht`, weg: `Rücknahme ${i}x` };
+    const d = { id: `am-u${i}`, mitarbeiterId: m.id, mitarbeiterName: m.name, baustelle: `Probefeld ${i}`, von: tag(40 + i), bis: tag(38 + i), wahl: art === "fahrt" ? "fahrt" : "unterkunft", notiz: x.grund, schritt: "beendet", ...(art === "zurueck" ? { zurueckgenommen: true, ruecknahmeGrund: x.weg } : {}) };
+    await db.query("insert into public.unterkunft_entscheidungen(id,baustelle,von,bis,wahl,zurueckgenommen,daten) values($1,$2,$3,$4,$5,$6,$7)", [d.id, d.baustelle, d.von, d.bis, d.wahl, art === "zurueck", d]); W.bett.push(x);
+  }
+  const M = await lies(db, "state:material", {}); M.inventar = (M.inventar || []).filter((a) => !a.geloescht); M.bewegungen = M.bewegungen || [];
+  for (let i = 0; i < 16; i++) {
+    const x = { name: `Probeartikel ${i}x`, bestand: 20 + i, draussen: i % 4 ? 3 + i : 0, mindest: i === 5 ? 15 : null };   // Artikel 5 : 25 Stück, 8 draußen, 17 frei ; Artikel 9 unter dem Mindestbestand
+    if (i === 9) x.mindest = 18; x.frei = x.bestand - x.draussen; x.knapp = x.mindest != null && x.frei < x.mindest;
+    M.inventar.push({ id: `am-m${i}`, name: x.name, einheit: "Stück", bestand: x.bestand, mindest: x.mindest });
+    if (x.draussen) M.bewegungen.push({ id: `am-x${i}`, typ: "ausgabe", artikelId: `am-m${i}`, artikel: x.name, menge: x.draussen, baustelle: `Probefeld ${i}`, ts: iso(1) }); W.artikel.push(x);
+  }
+  await legen(db, "state:material", M);
   await legen(db, "state:psaq", psaq); await legen(db, "app:stammdaten", sd); await legen(db, "state:verwaltung", V);
   return W;
 }
@@ -52,4 +67,9 @@ export const FELDER = [
   { lot: 2, name: "Umweg und sein Grund", soll: (W) => W.tanken.map((x) => [x.wer, `${x.km} km Umweg, Grund: ${x.grund}`]) },
   { lot: 2, name: "Artikel und Menge vom Beleg", soll: (W) => W.tanken.map((x) => [x.wer, `Auf dem Beleg: Diesel, ${x.menge} Liter`]) },
   { lot: 2, name: "Übergabe an die Buchhaltung", soll: (W) => W.tanken.map((x) => [x.wer, new RegExp(`${x.tankstelle}.*${x.wort}`)]) },
+  { lot: 3, name: "Grund für das Bett", soll: (W) => W.bett.map((x) => [x.wer, x.grund]) },
+  { lot: 3, name: "Grund einer Rücknahme", soll: (W) => W.bett.filter((x) => x.art === "zurueck").map((x) => [x.wer, `Zurückgenommen, weil: ${x.weg}`]) },
+  { lot: 3, name: "Artikel mit eigener Karte", soll: (W) => W.artikel.map((x) => [null, `"n":"${x.name}"`]) },
+  { lot: 3, name: "im Lager und auf Baustellen", soll: (W) => W.artikel.map((x) => [x.name, `${x.frei} Stück im Lager, ${x.draussen} auf Baustellen`]) },
+  { lot: 3, name: "unter dem Mindestbestand (freier Bestand)", soll: (W) => W.artikel.filter((x) => x.knapp).map((x) => [x.name, `Nur ${x.frei} Stück frei im Lager, mindestens ${x.mindest}`]) },
 ];
