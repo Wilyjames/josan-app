@@ -206,3 +206,9 @@ export function uebertragFeld(konto, frisch) {
 export function anspruchFrei(ueb, bisher, konto) {
   return !!(ueb && ueb.gewechselt && ueb.konto.anspruch === "" && !leer(bisher && bisher.anspruch) && konto.basis && +konto.anspruch === +konto.basis.anspruch);
 }
+/** Die Tage des Übertrags, die am 01.04. gefallen sind. Ein Minus verfällt nicht. */
+export function uebertragGefallen(konto, wirksam) { return Math.max(0, (+(konto && konto.uebertrag) || 0) - Math.max(0, wirksam)); }
+/** Der Satz über der Liste : mit dem Jahreswechsel verfällt ein Übertrag nur nach einem Hinweis (U2), nicht « automatisch ». */
+export function verfallSatz(satz) {
+  return luAn(LU_SCHALTER.JAHRESWECHSEL) ? String(satz).replace("am 01.04 verfällt er automatisch, einmal dokumentiert.", "danach verfällt er nur, wenn der Mitarbeiter vor dem 01.04. darauf hingewiesen wurde.") : satz;
+}

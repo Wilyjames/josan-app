@@ -9,6 +9,7 @@ import { MEM, setDemo, VERWALTUNG_KEY } from "../../lib/storage.js";
 import { verlaufListe } from "../../lib/verlauf.js";
 import { verwaltungRepository } from "../../modules/verwaltung/repository.js";
 import { jahresUebergang, urlaubRest, urlaubRestAnzeige, urlaubKontoAnzeige, urlaubFehler, uebertragWirksam } from "../../modules/verwaltung/logic.js";
+import { uebertragGefallen, verfallSatz } from "../../modules/verwaltung/jahreswechsel.js";
 import { urlaubMaKonto } from "../../modules/verwaltung/urlaubMaAnzeige.js";
 import { urlaubGenehmigungVorschau } from "../../modules/abwesenheit/urlaubGenehmigung.js";
 import { luSchalterSetzen, LU_SCHALTER } from "../../modules/abwesenheit/luSchalter.js";
@@ -85,6 +86,10 @@ describe("Übertrag im Minus", () => {
     expect(k.uebertrag).toBe(-3);
     expect(urlaubRest(k, JAN)).toBe(21);
     expect(urlaubRest(k, new Date("2027-06-01T09:00:00"))).toBe(21);
+  });
+  it("ein Minus ist nie « verfallen » ; ein echter Rest schon", () => {
+    expect([uebertragGefallen({ uebertrag: -3 }, -3), uebertragGefallen({ uebertrag: 5 }, 5), uebertragGefallen({ uebertrag: 5 }, 2), uebertragGefallen({}, 0)]).toEqual([0, 0, 3, 0]);
+    expect(verfallSatz("gilt bis 31.03 — am 01.04 verfällt er automatisch, einmal dokumentiert.")).toBe("gilt bis 31.03 — danach verfällt er nur, wenn der Mitarbeiter vor dem 01.04. darauf hingewiesen wurde.");
   });
   it("ohne bekanntes Recht wird kein Minus erfunden", () => {
     expect(jahresUebergang({ jahr: 2026, anspruch: "", genommen: 5, uebertrag: 0 }, 2027, { standard: null }).konto.uebertrag).toBe(0);

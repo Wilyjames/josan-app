@@ -23,7 +23,7 @@ import { useVerwaltung } from "../hooks.js"; import PersonalLeseFehler from "./P
 // 04.09.2026, ronde 7 — le bouton de retour (motif obligatoire) et la liste
 // des rôles qui l'obtiennent, LUE à côté de la porte qu'elle garde plutôt que
 // recopiée ici (modèle `EINSATZ_FREIGABE_ROLLEN` de la ronde 6).
-import RueckwegKnopf from "./RueckwegKnopf.jsx"; import UrlaubJahreswechselKnopf from "./UrlaubJahreswechselKnopf.jsx"; import { uebertragHinweisAm, UEBERTRAG_HINWEIS_AB } from "../jahreswechsel.js"; /* P1 P37 (couloir LU) : le Jahreslauf pour tous et l'avertissement U2, sous urlaub:jahreswechsel_18h */ import PapierkorbAnsicht from "../../papierkorb/components/PapierkorbAnsicht.jsx";   // EXT-21 · 28.10.2026 (Hotfix 3.5.2) : le Papierkorb des Ausgangsdokumente, sous « Dokumente » — rien sans droit de lecture
+import RueckwegKnopf from "./RueckwegKnopf.jsx"; import UrlaubJahreswechselKnopf from "./UrlaubJahreswechselKnopf.jsx"; import { uebertragGefallen, verfallSatz, uebertragHinweisAm, UEBERTRAG_HINWEIS_AB } from "../jahreswechsel.js"; /* P1 P37 (couloir LU) : le Jahreslauf pour tous et l'avertissement U2, sous urlaub:jahreswechsel_18h */ import PapierkorbAnsicht from "../../papierkorb/components/PapierkorbAnsicht.jsx";   // EXT-21 · 28.10.2026 (Hotfix 3.5.2) : le Papierkorb des Ausgangsdokumente, sous « Dokumente » — rien sans droit de lecture
 import BestaetigungenTab from "./BestaetigungenTab.jsx"; import { istPflichtAusnahmeTyp, PFLICHT_AUSNAHME_TEXT } from "../pflichtAusnahme.js"; import PlansperreJeFunktion from "./PlansperreJeFunktion.jsx";   // HOTFIX PLANSPERRE 11.11.2026
 import { VERWALTUNG_RUECKWEG_ROLLEN, VERWALTUNG_KEY, PERSONALAKTE_KEY, verwaltungRepository } from "../repository.js"; import { ablaufEingabeNeu, ablaufPasseSpielen } from "../ablaufBestand.js";
 // S41 (KONF2) — ce que la maison DIT d'une saisie retenue, et à qui elle
@@ -1934,7 +1934,7 @@ export function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRuec
           {!vorlageWache && <button data-anker="verwaltung-urlaub-vorlage" className="btn-ghost sm" onClick={() => vorlageRef.current && vorlageRef.current.click()}>📤 {tt("Vorlage hochladen")}</button>}
           <input ref={vorlageRef} type="file" accept="application/pdf,image/*" style={{ display: "none" }} onChange={vorlageWaehlen}/>
         </div>
-        <div className="hint">{urlaubSaisieFestAn() ? tt("Wird beim Mitarbeiter angezeigt. Anspruch: nur der erfasste Wert (Urlaubskonto oder „Urlaub/J.“) — ohne Eintrag „nicht erfasst“, kein Wert aus dem Vertrag. Übertrag aus dem Vorjahr gilt bis 31.03 — am 01.04 verfällt er automatisch, einmal dokumentiert.") : tt("Wird beim Mitarbeiter angezeigt. Anspruch-Standard: Vollzeit 24 · Teilzeit 12 Tage (aus dem Vertrag, von Hand änderbar). Übertrag aus dem Vorjahr gilt bis 31.03 — am 01.04 verfällt er automatisch, einmal dokumentiert.")}</div>
+        <div className="hint">{verfallSatz(urlaubSaisieFestAn() ? tt("Wird beim Mitarbeiter angezeigt. Anspruch: nur der erfasste Wert (Urlaubskonto oder „Urlaub/J.“) — ohne Eintrag „nicht erfasst“, kein Wert aus dem Vertrag. Übertrag aus dem Vorjahr gilt bis 31.03 — am 01.04 verfällt er automatisch, einmal dokumentiert.") : tt("Wird beim Mitarbeiter angezeigt. Anspruch-Standard: Vollzeit 24 · Teilzeit 12 Tage (aus dem Vertrag, von Hand änderbar). Übertrag aus dem Vorjahr gilt bis 31.03 — am 01.04 verfällt er automatisch, einmal dokumentiert."))}</div>
 
         {/* ---------- n°73 : LE DOSSIER PRO MITARBEITER — d'abord ---------- */}
         <div className="ln-panel" style={{ marginTop: 10 }}>
@@ -2080,7 +2080,7 @@ export function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRuec
                 const belegt = belegtParMa[m.id] || {};
                 const gen = urlaubGenommenEffektiv(k, belegt);
                 const restA = urlaubQuelleOffen ? { wert: null, unbekannt: true } : urlaubRestAnzeige(k, now, std, belegt);   // R29A-9
-                const uebGueltig = uebertragGueltig(k, now); const uebWirk = uebertragWirksam(k, now, belegt); const uebTot = Math.max(0, (+k.uebertrag > 0 ? +k.uebertrag : 0) - uebWirk);   // audit2 restes R5 : le report qui compte au Rest (la part prise avant le 01.04 reste acquise) et la part tombée
+                const uebGueltig = uebertragGueltig(k, now); const uebWirk = uebertragWirksam(k, now, belegt); const uebTot = uebertragGefallen(k, uebWirk);   // audit2 restes R5 : le report qui compte au Rest (la part prise avant le 01.04 reste acquise) et la part tombée
                 const inEdit = edit === m.id;
                 return (
                   <tr key={m.id} data-such-key={"urlaub:" + m.id}>
@@ -2121,7 +2121,7 @@ export function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRuec
                         data-lbl={tt("Rest")}
                         className={"r b " + (!restA.unbekannt && restA.wert < 0 ? "rot" : "")}>
                         {restA.unbekannt ? "—" : restA.wert}</td>
-                      <td className="kos-datum" data-lbl={tt("Übertrag verfällt")}>{uebertragVerfaelltAm(uebertragJahrVon(k) || now.getFullYear()).split("-").reverse().join(".")}{luAn(LU_SCHALTER.JAHRESWECHSEL) && (+k.uebertrag > 0) && (uebertragJahrVon(k) || now.getFullYear()) >= UEBERTRAG_HINWEIS_AB && <span className="kf-chip" style={{ marginLeft: 6 }} data-testid="verwaltung-urlaub-hinweis-stand" title={tt("Der Übertrag verfällt nur nach einem Hinweis an den Mitarbeiter (vor dem 01.04.).")}>{uebertragHinweisAm(k, uebertragJahrVon(k)) ? tt("Hinweis") + " " + uebertragHinweisAm(k, uebertragJahrVon(k)).split("-").reverse().join(".") : tt("ohne Hinweis: kein Verfall")}</span>}</td>
+                      <td className="kos-datum" data-lbl={tt("Übertrag verfällt")}>{uebWirk < 0 ? "—" : uebertragVerfaelltAm(uebertragJahrVon(k) || now.getFullYear()).split("-").reverse().join(".")}{luAn(LU_SCHALTER.JAHRESWECHSEL) && (+k.uebertrag > 0) && (uebertragJahrVon(k) || now.getFullYear()) >= UEBERTRAG_HINWEIS_AB && <span className="kf-chip" style={{ marginLeft: 6 }} data-testid="verwaltung-urlaub-hinweis-stand" title={tt("Der Übertrag verfällt nur nach einem Hinweis an den Mitarbeiter (vor dem 01.04.).")}>{uebertragHinweisAm(k, uebertragJahrVon(k)) ? tt("Hinweis") + " " + uebertragHinweisAm(k, uebertragJahrVon(k)).split("-").reverse().join(".") : tt("ohne Hinweis: kein Verfall")}</span>}</td>
                       <td className="no-print">{!wacheFehler && <button className="linkbtn" data-anker="verwaltung-urlaubskonto-bearbeiten"
                         onClick={() => start(m)}>✎ {tt("bearbeiten")}</button>}</td>
                     </>}
