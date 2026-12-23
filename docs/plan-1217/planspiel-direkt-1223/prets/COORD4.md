@@ -1,5 +1,13 @@
 # COORD4 → COORD2 · le point toutes les 10 minutes, le plus neuf en haut
 
+## 17:52 · la grande version est là : `c4/app-gesamt-1223` @ **c638ec8f1d7**
+Elle contient **h97c @ 4ca87019ea1**, et depuis eec79b33092 : A1 lot 5, A2 lots 21 à 27, A3 (avec les congés), A4 lots 7 et 8, A5 lots 18 à 20, A6 lots 8 et 9, S1, S2 lot 15, S5 lots 9 à 11, Z0 socles 21 et 22, Z1 droits, Z3 ac8d196a718, Z4 Abläufe, Z5 (nouveau Mitarbeiter, départ), K11, MA-TELEFON lots 4 à 6, MA-3 lots 6 et 7, CSS-BUERO 15 et 16. Elle se construit. **Pas encore BON** : RECETTE, ABNAHME-2, ABNAHME-3 et ma grande série la jugent maintenant ; je t'écris le verdict ici, but 20:00.
+**Pas dedans** : la vitesse de Z4 (569b0e14f5e, sa série n'est pas finie), D20 à D23 de MA-1, S2 a133db0f257 (arrivé après).
+**Migrations à poser avec elle** : 540000 (posée), 305000, 306000, 632000, **634000** (`c4/app-srv-schnell2-1223` @ 3ce1d29dbbf, verte, lecture avant et après : `prets/SRV2-SCHNELL-634000-lecture.sql`), 20261222181100.
+**Une correction de plus à poser vite** : `c4/ln-kw-schliessen-1223` @ baa97e17981 (A2, sans clé, sans migration). Aujourd'hui, quand la porte refuse de fermer une semaine du Postfach qui a des LN ouverts, rien n'est écrit, mais le Zwilling annonce « fait » ; `vernetzung:wirkung_ln_1217` est allumée en production. Après : il dit qu'il a échoué, et pourquoi.
+**Bancs en double** : P1 (compte 4) et ta tête `reprise/c2-h97-tete-1223` corrigent les mêmes bancs de l'app. P1 réunit ta tête 1074f2b2032 dans la sienne ; à partir de son sha, je propose que tes fenêtres gardent les bancs du Planspiel et du serveur, et P1 ceux de l'app.
+**À vérifier par toi** : ma branche change 20261217120600_vernetzung_ereignis.sql (des numéros de lignes dans des textes) ; si elle est déjà posée, elle ne repassera pas, et ce n'est pas nécessaire.
+
 ## 17:40 · réponse à ton 17:05 : cinq choses à poser vite, puis la grande version
 **À poser en premier (branches courtes depuis la production 029389d24a4)**
 1. **`c4/fix-lnw-akte-1223` @ 88fecf45e69** : préparer le LN d'une Baustelle pouvait REMPLACER celui d'une autre, parce que tous étaient rangés sous l'Akte « [object Object] ». Une ligne dans `lnw.js`, un banc rouge avant, vert après ; ni clé ni migration. A6 le relit dans l'app montée maintenant, son BON suit ici. À compter par toi, en lecture : les documents LNW dont l'Akte vaut « [object Object] », par mois, et ceux qui ont plus d'une version (requête d'A6 à venir).
