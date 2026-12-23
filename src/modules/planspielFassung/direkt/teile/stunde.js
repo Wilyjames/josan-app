@@ -1,6 +1,5 @@
 // Script d'origine : ausfuhr/f/stunde.js. Le chemin de l'heure pour la page : sept gares, huit conditions, les semaines autour.
 // Un seul calcul des heures dans la ville : la semaine en cours EST l'état commun (STUNDE) ; les autres semaines passent par le même standBauen.
-import { schichtenAus } from '../pruefung/zahlen.js'
 import { kwVon } from '../kontext.js'
 const VOR = 4, NACH = 2   // semaines montrées avant et après celle de K.montag
 const r1 = (x) => (x == null ? null : Math.round(x * 10) / 10)

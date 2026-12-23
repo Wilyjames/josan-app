@@ -26,11 +26,12 @@ export function wocheHolen(eingang) {
   return { gelesen: true, grund: null, welt: w.welt, bis, jetzt, namen: w.namen, opt: { jetzt, wege: E.wege || null, gruppen: E.gruppen || [], fuehrerscheine: scheinVon(stand, bis) } };
 }
 
-/** Les personnes inscrites sur une Schicht à venir pendant leur propre absence lue : des Ausfälle déjà là. */
-export function schonAusgefallen(welt, jetzt) {
+/** Les personnes inscrites sur une Schicht à venir pendant leur propre absence lue : des Ausfälle déjà là.
+ *  `bis` : la fin de la semaine. Le monde porte aussi le lundi d'après ; une absence ce jour-là ferait compter la semaine suivante en entier. */
+export function schonAusgefallen(welt, jetzt, bis = Infinity) {
   const r = new Map(liste(welt.personal && welt.personal.ressourcen).map((x) => [x.id, x])), aus = new Map();
   for (const z of liste(welt.personal && welt.personal.zuteilungen)) {
-    if (!z.segment || z.segment.bis <= jetzt) continue;
+    if (!z.segment || z.segment.bis <= jetzt || z.segment.von >= bis) continue;
     const p = r.get(z.ressourceId);
     if (p && liste(p.eigenschaften && p.eigenschaften.sperren).some((s) => ueberlappt(s, z.segment))) aus.set(`${z.ressourceId}|${tagVon(z.segment.von)}`, { art: "ausfall", personId: z.ressourceId, von: tagVon(z.segment.von), bis: tagVon(z.segment.von), schichtId: z.engagementId });
   }
@@ -41,7 +42,7 @@ export function schonAusgefallen(welt, jetzt) {
 export function vorschlagen(eingang) {
   const w = wocheHolen(eingang);
   if (!w.gelesen) return { gelesen: false, grund: w.grund, optionen: [] };
-  const r = rechnen(eingang, schonAusgefallen(w.welt, w.jetzt), { umfang: "alle" });
+  const r = rechnen(eingang, schonAusgefallen(w.welt, w.jetzt, w.bis), { umfang: "alle" });
   if (!r.gelesen) return r;
   const o = r.optionen[0], offen = r.lage.danach.minutenOffen;
   // les heures sont dites une fois, par SIMKERN (le même compte que la semaine) : des raisons d’OPTIMUM on garde la comparaison
@@ -77,7 +78,7 @@ export function umkehrenFuer(eingang, ziel) {
 function handFuer(option, w, eingang, will) {
   const wahl = option ? option.wahl.filter((x) => will.has(x.engagementId) && x.zustand !== "nicht_moeglich") : [];
   if (!wahl.length) return null;
-  const aus = schonAusgefallen(w.welt, w.jetzt), weg = new Set(aus.map((x) => `${x.schichtId}|${x.personId}`)), o = { ...option, wahl };
+  const aus = schonAusgefallen(w.welt, w.jetzt, w.bis), weg = new Set(aus.map((x) => `${x.schichtId}|${x.personId}`)), o = { ...option, wahl };
   const verloren = liste(w.welt.personal.zuteilungen).filter((z) => weg.has(`${z.engagementId}|${z.ressourceId}`));
   const { aktionen, handarbeit } = optionLesen(o, { stand: eingang.stand, namen: w.namen, verloren, abwesend: new Set(aus.map((x) => String(x.personId))) });
   return { titel: optionTitel(o), aktionen, handarbeit, minuten: wahl.reduce((n, x) => n + x.minutenEntsperrt, 0) };
