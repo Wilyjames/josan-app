@@ -2,7 +2,7 @@
 //  C2-PS-INNEN-W1 · 22.12.2026 — LES LECTURES QUI MANQUAIENT aux intérieurs Baustelle, Baustellen, Wochenplan, Berichte, Mitarbeiter,
 //  Sakra et Projekte (modèles : lesen/innen/modell1222/domaenen). Clé commune planspiel:innen_modell_1222, AUS : le MÊME objet, rien n'est lu.
 //  Seulement des lectures que l'app fait déjà (sGetStand, la liste des documents, la liste des comptes) ; AUCUNE écriture, aucune minuterie :
-//   · bestaetigungen  state:conf + state:conf2 → le statut de lib/schichtKern.js#wochenStatusOhnePaie (la règle de l'écran, mot pour mot) ;
+//   · bestaetigungen  state:conf + state:conf2 → le statut de bestaetigung/logic.js#wochenStatus (la règle de l'écran, mot pour mot) ;
 //   · durchfuehrung   state:durchfuehrung → l'état seul ; le motif (« krank »…) n'est JAMAIS repris ;
 //   · lnStaende       state:ln → état, période, date ; la raison d'un refus seulement avec l'écran LN ; ni nom de déposant, ni fichier ;
 //   · lnDigital       la liste des documents → les Leistungsnachweise nés du plan (lib/dokument/abgeleitet.js), signés ou à signer ;
@@ -21,9 +21,9 @@ import { kontoZuMa } from "./innenQuellen1220.js";
 
 export { INNEN_MODELL_SCHALTER, innenModellAn };
 
-const SCHICHT = ["bestaetigungen", "durchfuehrung", "lnStaende", "lnDigital", "sperren"];
+const SCHICHT = ["bestaetigungen", "durchfuehrung", "lnStaende", "lnDigital", "sperren", "nachweise"];   // nachweise (23.12.) : ./nachweisGilt1223.js, la porte de planification de l'app
 /** Ce que chaque domaine reçoit en plus. */
-export const W1_QUELLEN = Object.freeze({ baustelle: [...SCHICHT, "fotos", "rechnungsdateien", "unterschriftsdokumente"], baustellen: SCHICHT, wochenplan: SCHICHT, mitarbeiter: SCHICHT, sakra: SCHICHT, projekte: SCHICHT, berichte: ["bestaetigungen", "durchfuehrung", "lnStaende", "lnDigital", "kontoMa"] });
+export const W1_QUELLEN = Object.freeze({ baustelle: [...SCHICHT, "fotos", "rechnungsdateien", "unterschriftsdokumente"], baustellen: SCHICHT, wochenplan: SCHICHT, mitarbeiter: SCHICHT, sakra: SCHICHT, projekte: [...SCHICHT, "projektStunden"], berichte: ["bestaetigungen", "durchfuehrung", "lnStaende", "lnDigital", "kontoMa"] });
 /** Les droits d'écrire que les gestes des domaines demandent. */
 export const BEREICHE = Object.freeze(["plan", "bestaetigung", "durchfuehrung", "ln", "ln_anforderung", "material", "unterkunft", "fahrgemeinschaft", "antraege", "kraftstoff", "sakra", "projekte", "nachtrag", "nachtrag_entscheiden", "dateien"]);
 
@@ -70,8 +70,8 @@ export function lnStaendeFlach(weeks, roh, { mitMotiv = false, zaehltNicht = () 
   for (const [key, rec] of Object.entries(roh)) {
     const m = /^(.*)\|(\d+)\|([0-6])$/.exec(key), montag = m ? montage.get(m[1]) : null;
     if (!montag || !istObj(rec) || !t(rec.st) || zaehltNicht(rec)) continue;
-    const z = istObj(rec.zeitraum) ? rec.zeitraum : {}, motiv = mitMotiv && t(rec.st) === "abgelehnt" ? t(rec.motiv) : "";
-    aus.push({ montag, bi: +m[2], d: +m[3], st: t(rec.st), von: isoTag(z.von) || null, bis: isoTag(z.bis) || null, am: isoTag(rec.pruefTs || rec.ts) || null, ...(motiv ? { motiv } : {}) });
+    const z = istObj(rec.zeitraum) ? rec.zeitraum : {}, abgelehnt = t(rec.st) === "abgelehnt", motiv = mitMotiv && abgelehnt ? t(rec.motiv) : "";
+    aus.push({ montag, bi: +m[2], d: +m[3], st: t(rec.st), von: isoTag(z.von) || null, bis: isoTag(z.bis) || null, am: isoTag(rec.pruefTs || rec.ts) || null, ...(motiv ? { motiv } : {}), ...(abgelehnt && !mitMotiv ? { motivZu: true } : {}) });   // motivZu : la raison n'est pas pour ce profil, ce n'est pas « ohne Begründung »
   }
   return aus;
 }
@@ -102,8 +102,8 @@ const stuecke = (name) => async (b, rechte, profil, laden = null) => {
 /** Les lectures, par source : (basis, rechte) → la valeur ou null. Injectables (les bancs ne touchent jamais la base). */
 export const W1_LESEN = Object.freeze({
   bestaetigungen: async (b) => {
-    const [K, conf, conf2] = await Promise.all([import("../../../lib/schichtKern.js"), kv("state:conf", {}), kv("state:conf2", {})]);
-    return conf == null || conf2 == null ? null : bestaetigungenFlach(b.weeks, conf, conf2, K.wochenStatusOhnePaie);
+    const [K, conf, conf2] = await Promise.all([import("../../bestaetigung/logic.js"), kv("state:conf", {}), kv("state:conf2", {})]);
+    return conf == null || conf2 == null ? null : bestaetigungenFlach(b.weeks, conf, conf2, K.wochenStatus);   // 23.12. : la fonction de l'écran Bestätigungen ; sans elle, un vieux refus se disait « nicht gelesen » alors que l'écran dit « abgelehnt »
   },
   durchfuehrung: async (b) => durchfuehrungFlach(b.weeks, await kv("state:durchfuehrung", {})),
   lnStaende: async (b, rechte) => {
@@ -115,8 +115,15 @@ export const W1_LESEN = Object.freeze({
     const dok = await Q.queryClient.fetchQuery({ ...L.dokumenteListeAbfrage(), staleTime: 60000 });   // le même cache que l'écran LN
     return lnDigitalFlach(b.weeks, dok, { index: A.abgeleiteteLnIndex, zustand: A.abgeleiteterLn });
   },
+  /** Heures Ist / Soll de l'écran Projekte, sans montant ; seulement avec le droit « projekte ». Une lecture tombée → [] : chaque projet dit « nicht gelesen ». */
+  projektStunden: async (b, rechte) => {
+    if (!rechte.includes("projekte")) return null;
+    const [{ W3_LESER }, V, D] = await Promise.all([import("./innenW3Lesen1222.js"), import("./projektVertrag1223.js"), import("../../../lib/dates.js")]);
+    return V.projektStundenFlach(await W3_LESER.projekte(null), D.berlinTag(new Date())) || [];
+  },
   fotos: stuecke("fotos"), rechnungsdateien: stuecke("rechnungsdateien"), unterschriftsdokumente: stuecke("unterschriftsdokumente"),
   sperren: async (b) => sperrenNurLesen(() => import("../../../lib/storage.js").then((m) => m.sGetStand(SPERREN_KEY, null)), { weeks: b.weeks, mitarbeiter: b.mitarbeiter }),
+  nachweise: async (b) => (await import("./nachweisGilt1223.js")).nachweisLesen({ weeks: b.weeks, mitarbeiter: b.mitarbeiter }),
   kontoMa: async (b, rechte) => {
     if (!rechte.includes("berichte") || !rechte.includes("stamm") || !Array.isArray(b.mitarbeiter)) return null;
     const { supabase } = await import("../../../supabase.js");
@@ -135,11 +142,11 @@ export async function innenW1Quellen(domaene, basis, { rechte = null, profil = n
   if (!innenModellAn(an) || !Object.prototype.hasOwnProperty.call(W1_QUELLEN, domaene) || !istObj(basis)) return basis;
   const R = Array.isArray(rechte) ? rechte : [];
   if (!["plan", "ln", "berichte", "projekte"].some((v) => R.includes(v))) return basis;
-  const namen = W1_QUELLEN[domaene].filter((n) => !Array.isArray(basis[n]) && (n === "kontoMa" || Array.isArray(basis.weeks)));
+  const namen = W1_QUELLEN[domaene].filter((n) => typeof lesen[n] === "function" && !Array.isArray(basis[n]) && (n === "kontoMa" || Array.isArray(basis.weeks)));
   const sicher = (f) => Promise.resolve().then(f).then((v) => (Array.isArray(v) ? v : null), () => null);
   const [d, ...werte] = await Promise.all([Promise.resolve().then(() => darf(profil)).then((v) => (istObj(v) ? v : null), () => null), ...namen.map((n) => sicher(() => lesen[n](basis, R, profil)))]);
   const out = { ...basis, quellenAm: { ...(istObj(basis.quellenAm) ? basis.quellenAm : {}) } };
   if (d) out.darf = { ...d, ...(istObj(basis.darf) ? basis.darf : {}) };
-  namen.forEach((n, i) => { if (werte[i]) { out[n] = werte[i]; out.quellenAm[n] = jetzt(); } });
+  namen.forEach((n, i) => { if (werte[i]) { out[n] = werte[i]; out.quellenAm[n] = jetzt(); } else if (n === "nachweise") out.nachweise = null; });   // demandée et pas lue : le modèle le dit
   return out;
 }

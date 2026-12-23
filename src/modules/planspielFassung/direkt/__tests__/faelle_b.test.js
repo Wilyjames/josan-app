@@ -1,0 +1,74 @@
+// Les cas 7 à 25, sur un petit monde inventé : rien n'est choisi à la main, l'ordre des faits ne change rien, la semaine non plus.
+import { describe, it, expect } from 'vitest'
+import { kontextNeu } from '../kontext.js'
+import { teilFehler, laufen } from '../lauf.js'
+import { hilfen, tagPlus, slug, isoAusDe } from '../faelle/hilfe.js'
+import { teil, faelleBauen } from '../teile/faelle_b.js'
+
+const de = (i) => (i ? `${String(i).slice(8, 10)}.${String(i).slice(5, 7)}.${String(i).slice(0, 4)}` : null)
+/** `tag` : le jour de la lecture. Tout le reste s'en déduit. */
+function welt(tag, { fakten = null, ohne = {}, vl = [] } = {}) {
+  const K = kontextNeu({ jetzt: Date.parse(`${tag}T09:00:00Z`) }), MO = K.montag, d = (n) => tagPlus(MO, n), so = d(6), WK = `${MO.slice(8)}.${MO.slice(5, 7)}-${so.slice(8)}.${so.slice(5, 7)}.${so.slice(2, 4)}`
+  const seg = (n) => ({ von: Date.parse(`${d(n)}T07:00:00Z`) / 1, bis: Date.parse(`${d(n)}T07:00:00Z`) + 8 * 36e5 }), eng = [0, 1, 2, 3].flatMap((t) => [['0', 'Musterstadt'], ['1', 'Beispielhausen']].map(([b, bs]) => ({ engagementId: `${WK}|${b}|${t}`, baustelle: bs, segment: { von: seg(t).von / 6e4, bis: seg(t).bis / 6e4 }, posten: [{ anzahl: 2 }] })))
+  const F = (id, regel, daten = {}, frist = null, vor = 1) => ({ id, regel, titel: regel, daten, frist, erste_am: `${tagPlus(tag, -vor)}T08:00:00.000Z`, letzte_am: `${tag}T08:00:00.000Z` })
+  const FA = fakten || [
+    F(`kompass:fahrzeug_bedarf:bedarf:auto:pa-1:${d(0)}_${d(4)}`, 'fahrzeug_bedarf', { ursache: 'u' }, d(0), 2), F('kompass:pflicht_vor_einsatz:pflicht:person-pa-2:x', 'pflicht_vor_einsatz', { objekte: ['Schein A'], baustelle: 'Beispielhausen', ursache: 'u' }, d(3)),
+    F('kompass:rechnung_fehlt:alt:y', 'rechnung_fehlt', { objekte: ['Altdorf'] }, d(-8), 9), F(`kompass:rechnung_fehlt:${WK}:x`, 'rechnung_fehlt', { objekte: ['Musterstadt'] }, d(6)), F('kompass:dokument_auffaelligkeit:1', 'dokument_auffaelligkeit', { objekte: ['Dublette'] }, null, 3), F('kompass:dokument_auffaelligkeit:2', 'dokument_auffaelligkeit', { objekte: ['Dublette'] }, null, 2),
+    F(`ereignis:schicht_offen:schicht:${WK}:0:0`, 'schicht_offen', {}, d(0)), F('kompass:traeger_ohne_recht:a', 'traeger_ohne_recht', { objekte: ['Lager'] }), F('kompass:lohn_ist_abweichung:a', 'lohn_ist_abweichung'),
+  ]
+  const maMap = new Map([['pa-1', { name: 'Person Eins' }], ['pa-2', { name: 'Person Zwei' }]]), leer = { gelesen: true, optionen: [], schichten: [], profile: [], summe: {} }
+  const abl = (id, schritt, frist) => ({ id, name: id, schritt, von: 3, schritte: [{ nr: 1, titel: 's', stand: 'jetzt', frist }] })
+  const WO = { welt: { engagements: eng, personal: { zuteilungen: eng.map((e) => ({ engagementId: e.engagementId, ressourceId: e.engagementId.includes('|0|') ? 'pa-1' : 'pa-2', rolle: '150' })) } } }
+  const bild = (objekte) => ({ m: { objekte } }), BAU = { berichte: bild([]), kraftstoff: bild([]), fuhrpark: bild([]), verwaltung: bild([]), material: bild([]), finanzen: bild([]), antraege: bild([]), projekte: bild([]), unterkunft: bild([]), qm: bild([]), wochenplan: bild([]), ...ohne }
+  const FW = {
+    WK, ORTP: {}, FAKT: FA, FEHLER: [], maMap, maName: (p) => (maMap.get(p) || {}).name || null, fzName: (x) => x, de, std: (m) => (m == null ? null : Math.round(m / 6) / 10), iso: (x) => (x ? new Date(x).toISOString() : null),
+    bauId: (e) => (e ? 'schicht:' + e.split('|').slice(1).join('-') : null), elObj: () => null, obj: (dom, id) => ((BAU[dom] || { m: { objekte: [] } }).m.objekte.find((o) => o.id === id)) || null, ablaufKat: abl, ablaufMod: abl, ablaufLaeuft: () => abl('l', 1), fakten: (r, f = () => true) => FA.filter((x) => x.regel === r && f(x)), vl: (f) => vl.filter(f),
+    kandidaten: () => [], optVon: (r) => r.optionen, folgenVon: (r, s) => [s], kernR: () => leer, startF: (ort, was, stunden, zustand) => ({ ort, was, stunden, zustand }), ohneO: () => ({ text: 'Kein Vorschlag', gruende: [] }), kombi: () => null, wannSg: () => 'Mo', ge: (o) => (o && o.gesten) || [], WO, funktion: (r) => r, FP: null,
+  }
+  for (const [k, v] of Object.entries({ FW, BAU, ABL: { punkte: [], modelle: [] }, Q: { dossiers: { ketten: [] } }, WO, FUNKNAME: (r) => r, VERLAUF: { ereignisse: [] } })) K.werte.set(k, v)
+  return { K, FW, d, E: { entscheidungen: [], kandidaten: [], vertretung: [{ profil: 'a', vertretung: 'b' }, { profil: 'c', vertretung: null }], todos: [], FP: null } }
+}
+const bau = async (w) => faelleBauen({ K: w.K, FW: w.FW, H: hilfen(w.K, w.FW), E: w.E })
+const von = (r, s) => r.faelle.find((f) => f.sorte === s)
+
+describe('planspielFassung · direkt · Fälle 7 bis 25', () => {
+  it('hat die Form des Vertrags', () => { expect(teilFehler(teil)).toEqual([]); expect(teil.liefert).toEqual(['FAELLE_B']) })
+  it('eine leere Welt gibt keinen Fall und keinen Fehler, keinen falschen Zahlwert', async () => { const r = await bau(welt('2026-03-11', { fakten: [] })); expect(r).toEqual({ faelle: [], nichtGelesen: [] }) })
+  it('findet Person, Baustelle und Frist aus den Daten', async () => {
+    const w = welt('2026-03-11'), r = await bau(w); expect(r.nichtGelesen).toEqual([])
+    expect(von(r, 'Fahrzeug benötigt')).toMatchObject({ personId: 'pa-1', baustelle: 'Musterstadt', fristIso: w.d(0) }); expect(von(r, 'Pflicht vor dem Einsatz')).toMatchObject({ personId: 'pa-2', baustelle: 'Beispielhausen' })
+    expect(von(r, 'Rechnung fehlt').was).toBe('Die älteste ist Altdorf vom ' + de(w.d(-8)) + '. In dieser Woche ist es eine.'); expect(von(r, 'Schicht nicht beendet').objekt).toBe('schicht:0-0'); expect(von(r, 'Rolle ohne Recht').weitere).toBe('Vertretung: für 1 von 2 Profilen eingetragen')
+  })
+  it('die Reihenfolge der Fakten ändert nichts', async () => { const w = welt('2026-03-11'), a = await bau(w), f = [...w.FW.FAKT].reverse(), b = await bau(welt('2026-03-11', { fakten: f })); expect(b).toEqual(a) })
+  it('in einer anderen Woche und über den Jahreswechsel: dieselben Fälle, andere Tage', async () => {
+    const a = await bau(welt('2026-03-11')), b = await bau(welt('2026-12-30')); expect(b.faelle.map((f) => f.id)).toEqual(a.faelle.map((f) => f.id)); expect(JSON.stringify(b)).not.toMatch(/03\.2026|2026-03/)
+  })
+  it('kein undefined und kein NaN in den Texten', async () => { expect(JSON.stringify(await bau(welt('2026-03-11')))).not.toMatch(/undefined|NaN|\[object/) })
+  it('eine Sorte, die nicht lesbar ist, wird genannt; die anderen bleiben', async () => {
+    const w = welt('2026-03-11'), alt = w.FW.fakten; w.FW.fakten = (r, f) => { if (r === 'rechnung_fehlt') throw new Error('kein Zugriff'); return alt(r, f) }
+    const r = await bau(w); expect(r.nichtGelesen).toEqual([{ sorte: 'rechnung', grund: 'kein Zugriff' }]); expect(von(r, 'Rechnung fehlt')).toBeUndefined(); expect(von(r, 'Lohn')).toBeTruthy()
+  })
+  it('ein bestätigter Bedarf ohne Haus: der Fall kommt; die freien Betten der App werden vorgeschlagen', async () => {
+    const w = welt('2026-03-11', { ohne: { unterkunft: { m: { objekte: [] } } } }); w.E.entscheidungen = [{ id: 'e1', baustelle: 'Musterstadt', mitarbeiter_ref: 'pa-1', von: w.d(0), bis: w.d(1), wahl: 'bedarf', zurueckgenommen: false, daten: { ts: w.d(0) + 'T08:00:00.000Z' } }, { id: 'e2', baustelle: 'Alt', von: w.d(-9), bis: w.d(-8), daten: {} }]
+    const r = await bau(w); expect(r.nichtGelesen).toEqual([]); expect(von(r, 'Unterkunft')).toMatchObject({ baustelle: 'Musterstadt', fristIso: w.d(0) }); w.E.entscheidungen = null; expect((await bau(w)).nichtGelesen[0]).toEqual({ sorte: 'unterkunft', grund: 'unterkunft_entscheidungen: nicht gelesen' })
+  })
+  it('ein Fahrzeug-Bedarf von gestern ist kein Fall mehr; ohne Rechnung in dieser Woche steht das in Worten', async () => {
+    const w = welt('2026-03-11'), F = (id, regel, daten, frist) => ({ id, regel, titel: regel, daten, frist, erste_am: '2026-03-01T08:00:00.000Z', letzte_am: '2026-03-11T08:00:00.000Z' })
+    const r = await bau(welt('2026-03-11', { fakten: [F(`kompass:fahrzeug_bedarf:bedarf:auto:pa-1:${w.d(0)}_${w.d(1)}`, 'fahrzeug_bedarf', {}, w.d(0)), F('kompass:rechnung_fehlt:alt:y', 'rechnung_fehlt', { objekte: ['Altdorf'] }, w.d(-8))] }))
+    expect(von(r, 'Fahrzeug benötigt')).toBeUndefined(); expect(von(r, 'Rechnung fehlt').was).toMatch(/In dieser Woche ist keine dabei\.$/)
+  })
+  it('fehlt nur das Haus für den Link, bleibt der Fall', async () => { const r = await bau(welt('2026-03-11', { ohne: { finanzen: undefined, qm: { m: null } } })); expect(von(r, 'Rechnung fehlt')).toBeTruthy(); expect(von(r, 'Dokument-Auffälligkeit')).toBeTruthy(); expect(r.nichtGelesen).toEqual([]) })
+  it('ein Haus, das nicht gelesen ist, ist kein leeres Haus: die Sorten, die es brauchen, werden genannt', async () => {
+    const w = welt('2026-03-11', { ohne: { berichte: { art: null, m: null }, kraftstoff: undefined } }), r = await bau(w); expect(r.nichtGelesen.map((x) => x.sorte)).toEqual(['lnFehlt', 'lnPruefen', 'tankbeleg', 'tankanfrage']); expect(r.nichtGelesen[0].grund).toBe('berichte: nicht gelesen'); expect(von(r, 'Lohn')).toBeTruthy()
+  })
+  it('Vertretung nicht gelesen: gesagt, nicht 0', async () => { const w = welt('2026-03-11'); w.E.vertretung = null; expect(von(await bau(w), 'Rolle ohne Recht').weitere).toBe('Vertretung: nicht gelesen') })
+  it('Lohn zeigt nur die Zahl', async () => { const f = von(await bau(welt('2026-03-11')), 'Lohn'); expect(f).toMatchObject({ geschlossen: true, person: null, stunden: null }) })
+  it('fehlt der Werkzeugkasten, ist der Teil ausgelassen', async () => { const K = kontextNeu({}); const { bericht } = await laufen(K, [teil]); expect(bericht[0].zustand).toBe('ausgelassen') })
+  it('kleine Helfer', () => { expect(slug('Übungs-Bf (Süd)')).toBe('uebungs-bf-sued'); expect(isoAusDe('am 05.01.2027')).toBe('2027-01-05'); expect(tagPlus('2026-12-31', 1)).toBe('2027-01-01') })
+})
+
+it('ein Fakt ohne Titel sagt nur, dass er gemeldet ist, nie „null“', () => {
+  const { K, FW } = welt('2026-12-23'), g = hilfen(K, FW).gemeldet
+  expect(g({ titel: null, erste_am: '2026-12-22T08:00:00.000Z', letzte_am: null })[0].text).toBe('Vom Zwilling gemeldet')
+  expect(g({ titel: 'Fahrzeug fehlt', erste_am: '2026-12-22T08:00:00.000Z', letzte_am: null })[0].text).toBe('Vom Zwilling gemeldet: Fahrzeug fehlt')
+})

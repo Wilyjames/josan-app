@@ -22,9 +22,10 @@ import { quelleWort } from "../../quelleWort.js";
 import { idVonNameEindeutig } from "../../_schichten.js";
 import { adresseBauen, linkAdresse } from "../../../../../../lib/navigation/adresse.js";
 import { sollAbgleich, sollNormalisieren } from "../../../../../../lib/sollBesetzung.js";
-import { funktionsCode } from "../../../../../../lib/funktionen.js";
+import { funktionsCode, normFunktion } from "../../../../../../lib/funktionen.js";
 import { isX, splitUhrzeit } from "../../../../../../lib/format.js";
 import { arbzgArbeitsMinuten } from "../../../../../../lib/pauseRegel.js";
+import { schichtZeit, uhrVon } from "../schichtZeit1223.js";
 import { gebaeude, haltepunkt, kurzVon, raumNach, wegVon } from "./_raeume.js";
 import { planBedingung, planStandVon, stundenHerkunft, vierDatenVon } from "./_planStand1222.js";   // C2-NICHT-GELESEN P11 (fix:planspiel_plan_stand_1222) : sans la source, rien ne change
 import { gruppeSorten, sortenVon, wissenVon } from "./_herkunft1222.js";   // C2-NICHT-GELESEN P12 (fix:planspiel_herkunft_1222) : idem
@@ -32,11 +33,11 @@ import { gruppeSorten, sortenVon, wissenVon } from "./_herkunft1222.js";   // C2
 export const NG = "nicht gelesen";
 export const TAGE = Object.freeze(["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"]);
 export const WORT = Object.freeze({ bestaetigungen: "Bestätigungen", lnStaende: "Leistungsnachweise", lnDigital: "Unterschriften in der App",
-  durchfuehrung: "Durchführung", sperren: "Abwesenheiten", kw: "Kalenderwoche", tbStand: "Stand der Tagesberichte",
+  durchfuehrung: "Durchführung", nachweise: "Nachweise der Mitarbeiter", sperren: "Abwesenheiten", kw: "Kalenderwoche", tbStand: "Stand der Tagesberichte",
   fotos: "Fotos der Baustelle", rechnungsdateien: "Rechnungsdateien", unterschriftsdokumente: "Dokumente zur Unterschrift" });
 export const quelleName = (n) => WORT[n] || quelleWort(n);
 /** nichtGelesen : le mot simple de chaque source absente (jamais une clé de code). */
-export const nichtGelesenVon = (gelesen, namen) => namen.filter((n) => !istGelesen(gelesen, n)).map((n) => ({ id: n, name: quelleName(n) }));
+export const nichtGelesenVon = (gelesen, namen) => [...namen, ...(istObj(gelesen) && gelesen.nachweise === null ? ["nachweise"] : [])].filter((n) => !istGelesen(gelesen, n)).map((n) => ({ id: n, name: quelleName(n) }));
 export const istGelesen = (q, n) => {
   const v = istObj(q) ? q[n] : null;
   if (n === "tbStand") return istObj(v) && Array.isArray(v.personen);
@@ -49,7 +50,7 @@ const schreibt = (q, b) => (istObj(q.darf) ? q.darf[b] === true : !Array.isArray
 /** « 14.12.2026 » ; "" si illisible. */
 export const datum = (iso) => { const s = isoTag(iso); return s ? `${s.slice(8, 10)}.${s.slice(5, 7)}.${s.slice(0, 4)}` : ""; };
 /** « 8,5 Std. » ; "" sans valeur. */
-export const std = (h) => (typeof h === "number" && Number.isFinite(h) ? `${String(Math.round(h * 100) / 100).replace(".", ",")} Std.` : "");
+export const std = (h) => (typeof h === "number" && Number.isFinite(h) ? `${(Math.round(h * 100) / 100).toLocaleString("de-DE", { useGrouping: "always", maximumFractionDigits: 2 })} Std.` : "");
 export const zahlWort = (n, eins, viele) => `${n} ${n === 1 ? eins : viele}`;
 export const rund = (h) => Math.round(h * 100) / 100;
 /** Somme des heures ; null si aucune n'est connue. */
@@ -75,9 +76,12 @@ const traegtNachweis = (f) => istSakraFunktion(f) || CODE_BUEP.has(code(f));
  * Le contexte d'un domaine. `profil` et `selbst` règlent les noms (namenRegel, la règle de l'app) ; sans profil du bureau, une
  * personne s'appelle « Mitarbeiter n ».
  */
-export function kontext({ gelesen, heute = null, kw = null, rechte = null, profil = null, selbst = null } = {}) {
+export function kontext({ gelesen, heute = null, uhr: uhr0, kw = null, rechte = null, profil = null, selbst = null } = {}) {
   const q = istObj(gelesen) ? gelesen : {};
   const tag = isoTag(heute) || null;
+  // l'heure : reçue, sinon celle de la LECTURE (`quellenAm`), pour qui appelle le modèle sans passer par l'hôte (direkt/innenViele.js) ; ni l'une ni l'autre : la règle du jour
+  const am = istObj(q.quellenAm) ? Date.parse(q.quellenAm.durchfuehrung || q.quellenAm.bestaetigungen || q.quellenAm.lnStaende || "") : NaN;
+  const uhr = uhr0 !== undefined ? uhr0 : tag && Number.isFinite(am) ? uhrVon(tag, am) : null;
   const g = kwGrenzen(kw || (tag ? kwVon(tag) : null));
   const N = namenRegel(profil, { selbst, mitarbeiter: q.mitarbeiter });
   const nr = new Map();
@@ -95,11 +99,13 @@ export function kontext({ gelesen, heute = null, kw = null, rechte = null, profi
   for (const x of liste(q.lnStaende)) if (istObj(x)) { const k = `${isoTag(x.montag)}|${x.bi}`; if (!lnListe.has(k)) lnListe.set(k, []); lnListe.get(k).push(x); }
   const sichten = Array.isArray(rechte) ? rechte : [];
   return {
-    q, heute: tag, g, kwText: g ? `KW ${Number(g.kw.slice(-2))}` : "Woche", profil, sichten,
+    q, heute: tag, uhr, g, kwText: g ? `KW ${Number(g.kw.slice(-2))}` : "Woche", profil, sichten,
     darf: (view, bereich = null) => sichten.includes(view) && (!bereich || schreibt(q, bereich)),
     anzeige, sieht: txt(profil) ? nurSelbst(profil, selbst) : () => true,   // sans profil : les droits d'écran (`rechte`) décident, et aucun nom ne sort
     bauId: baustellenIndex(q.baustellen) || (() => null), idVonName: idVonNameEindeutig(q.mitarbeiter),
     sperren: Array.isArray(q.sperren) ? new Set(q.sperren.filter(istObj).map((s) => `${txt(s.maId)}|${isoTag(s.datum)}`)) : null,
+    // les personnes dont un Nachweis ne tient pas pour une Schicht (host/nachweisGilt1223.js) ; null : demandé, pas lu ; undefined : ce lieu ne le demande pas
+    nachweise: Array.isArray(q.nachweise) ? new Map(q.nachweise.filter(istObj).map((x) => [`${isoTag(x.montag)}|${x.bi}|${isoTag(x.datum)}|${txt(x.ma)}`, x.st])) : q.nachweise === null ? null : undefined,
     bestaetigungen: idx("bestaetigungen"), durchfuehrung: idx("durchfuehrung"), lnDigital: idx("lnDigital"),
     lnGelesen: Array.isArray(q.lnStaende), lnListe,
   };
@@ -125,18 +131,37 @@ function lnVon(K, s) {
   if (s.planLn) return { st: "akzeptiert" };
   const alle = K.lnListe.get(`${s.montag}|${s.bi}`) || [];
   const eigen = alle.find((x) => String(x.d) === String(s.d) && txt(x.st));
-  if (eigen) return { st: LN_REC[txt(eigen.st)] || "eingereicht", motiv: txt(eigen.st) === "abgelehnt" ? txt(eigen.motiv) || null : null, am: isoTag(eigen.am) || null };
+  if (eigen) return { st: LN_REC[txt(eigen.st)] || "eingereicht", motiv: txt(eigen.st) === "abgelehnt" ? txt(eigen.motiv) || null : null, ...(eigen.motivZu === true ? { motivZu: true } : {}), am: isoTag(eigen.am) || null };
   const deckt = alle.find((x) => LN_DECKT.has(txt(x.st)) && isoTag(x.von) && isoTag(x.bis) && isoTag(x.von) <= s.datum && s.datum <= isoTag(x.bis));
   if (deckt) return { st: LN_REC[txt(deckt.st)], am: isoTag(deckt.am) || null, gedeckt: true };
   const dig = K.lnDigital && K.lnDigital.get(`${s.montag}|${s.bi}|${s.d}`);
   if (dig && LN_TEXT[txt(dig.st)]) return { st: txt(dig.st) };
-  if (K.heute && s.datum >= K.heute) return { st: "spaeter" };
+  if (K.heute && !s.vorbei) return { st: "spaeter" };
   if (!K.heute || !K.lnGelesen || !K.lnDigital) return { st: null };   // une source tombée : on ne dit pas « fehlt »
   return { st: "fehlt" };
 }
 
 const MAT_OFFEN = /nicht geliefert|nicht im bestand|defekt|ausstehend|teilweise|fehlgeschlagen|abgelehnt/i;
 const EINWEISUNG_TEXT = { zu_tun: "noch zu machen", geplant: "geplant", erfolgt: "erfolgt", unterschrift_ausstehend: "Unterschrift fehlt noch", nachweis_erhalten: "Nachweis erhalten" };
+
+/**
+ * Ce qui manque à une Schicht : les places du Soll sans personne ET les lignes qui portent une Funktion sans nom (« Posten offen » de l'écran :
+ * lib/planung/wochenVorschlag.js#offenePosten, la même règle, une place jamais comptée deux fois) → [{ funktion, fehlt }].
+ */
+export function postenOffen(b, d) {
+  const m = new Map(sollAbgleich(b, d).map((f) => [f.funktion, { ...f }])), leer = new Map();
+  for (const r of liste(b.pers)) {
+    const p = istObj(r) && istObj(liste(r.perDay)[d]) ? r.perDay[d] : null, f = p ? txt(p.funktion) : "";
+    if (!f || txt(p.gemeldet) || txt(p.abgerechnet)) continue;
+    const k = normFunktion(f) || f; leer.set(k, (leer.get(k) || 0) + 1);
+  }
+  for (const [funktion, n] of leer) { const da = m.get(funktion); if (!da) m.set(funktion, { funktion, fehlt: n }); else da.fehlt = Math.max(da.fehlt, n); }
+  return [...m.values()];
+}
+
+/** Le matériel d'une Schicht avec le Stand écrit au Wochenplan ; `offen` : il manque encore. La même liste pour le Wochenplan et l'Einsatzleitung. */
+export const materialDerSchicht = (b, d) => liste(b.mat).filter((m) => istObj(m) && Number(m.tag ?? 0) === d && (txt(m.name) || txt(m.artikelId)))
+  .map((m) => ({ name: txt(m.name) || "Material", menge: txt(m.menge), einheit: txt(m.einheit), status: txt(m.status), offen: MAT_OFFEN.test(txt(m.status)) }));
 
 /** Les Schichten des semaines du plan retenues par `passt(g)` (défaut : la KW du contexte) ; null si le Wochenplan n'est pas lu. */
 export function schichtenLesen(K, passt = (w) => !!K.g && w.kw === K.g.kw) {
@@ -155,7 +180,7 @@ export function schichtenLesen(K, passt = (w) => !!K.g && w.kw === K.g.kw) {
         const s = { id: `schicht:${g.von}:${bi}-${d}`, montag: g.von, kw: g.kw, bi, d, datum: g.tage[d], baustelle: name, bauId: K.bauId(name),
           von: von || (/^\d{1,2}:\d{2}/.exec(txt(day.uhrzeit)) || [null])[0], bis: bis || null, lang: dauer(von, bis), je: netto(dauer(von, bis)), anr: txt(day.anr), pnr: txt(day.pnr),
           storniert: storniert(day), ausfall: ausfall(day), problem: /^problem$/i.test(txt(day.status)), planLn: isX(day.ln), spur: { F: "Früh", T: "Tag", S: "Spät", N: "Nacht" }[txt(b.spur).toUpperCase()] || null };
-        s.vorbei = !!K.heute && s.datum < K.heute;
+        Object.assign(s, schichtZeit({ datum: s.datum, von: s.von, bis: s.bis, heute: K.heute, uhr: K.uhr }));   // finie = passée (l'écran Durchführung), pas « datée d'hier »
         const personen = [];
         liste(b.pers).forEach((r, pi) => {
           const p = istObj(r) && istObj(liste(r.perDay)[d]) ? r.perDay[d] : null;
@@ -168,13 +193,12 @@ export function schichtenLesen(K, passt = (w) => !!K.g && w.kw === K.g.kw) {
           const durch = K.durchfuehrung ? (K.durchfuehrung.get(k) || {}).st || "offen" : null;
           personen.push({ pi, maId, name: nm, anzeige: K.anzeige(maId, nm), sakra: istSakraFunktion(p.funktion) || istSakraFunktion(p.zweitfunktion),
             nachweis: traegtNachweis(p.funktion) || traegtNachweis(p.zweitfunktion), funktion: txt(p.funktion), auto: isX(p.auto),
-            abwesend: !K.sperren || !maId ? null : K.sperren.has(`${maId}|${s.datum}`), bestaetigt: best === NG ? null : best, durch });
+            abwesend: !K.sperren || !maId ? null : K.sperren.has(`${maId}|${s.datum}`), ...(K.nachweise && maId && K.nachweise.has(`${g.von}|${bi}|${s.datum}|${maId}`) ? { nachweisZu: K.nachweise.get(`${g.von}|${bi}|${s.datum}|${maId}`) } : {}), bestaetigt: best === NG ? null : best, durch });
         });
         s.personen = personen;
         s.soll = sollNormalisieren(b.soll);
-        s.sollFehlt = s.soll ? sollAbgleich(b, d) : [];
-        s.material = liste(b.mat).filter((m) => istObj(m) && Number(m.tag ?? 0) === d && (txt(m.name) || txt(m.artikelId)))
-          .map((m) => ({ name: txt(m.name) || "Material", menge: txt(m.menge), einheit: txt(m.einheit), status: txt(m.status), offen: MAT_OFFEN.test(txt(m.status)) }));
+        s.sollFehlt = postenOffen(b, d);
+        s.material = materialDerSchicht(b, d);
         const e = istObj(day.z) && istObj(day.z.einweisung) ? day.z.einweisung : null;
         s.einweisung = e && (e.pflicht === true || txt(e.status)) ? { status: txt(e.status) || null } : null;
         s.ln = lnVon(K, s);
@@ -221,6 +245,11 @@ export function schichtUrteil(K, s) {
       dazu("anwesend", weg.length ? `Abwesend: ${namenListe(weg)}` : unklar.length ? `Verfügbar: ${NG}` : "Verfügbar: alle", weg.length ? sperrt : unklar.length ? "ohne" : "ok", "Einsatzleitung");
       const dop = P.filter((p) => p.doppelt);
       if (dop.length) dazu("doppelt", `Doppelt eingeteilt: ${namenListe(dop)}, gleichzeitig auf ${[...new Set(dop.map((p) => p.doppelt))].join(", ")}`, sperrt, "Einsatzleitung");
+      if (!s.vorbei && K.nachweise !== undefined) {   // la porte de l'app, au jour de la Schicht ; une Schicht faite n'est plus jugée
+        const zu = P.filter((p) => p.nachweisZu === "ungueltig" && p.abwesend !== true), leer = P.filter((p) => p.nachweisZu === "unklar");
+        if (zu.length) dazu("gilt", `Nachweis gilt nicht: ${namenListe(zu)}`, "blockiert", "Verwaltung");
+        else dazu("gilt", K.nachweise === null || leer.length ? `Nachweise der Personen: ${NG}` : "Nachweise der Personen: gültig", K.nachweise === null || leer.length ? "ohne" : "ok", "Verwaltung");
+      }
       const pl = planBedingung(K.q, s); if (pl) dazu("plan", pl.name, pl.zustand, "Einsatzleitung");
       const nein = P.filter((p) => p.bestaetigt === "abgelehnt"), neu = P.filter((p) => p.bestaetigt === "geaendert"), ja = P.filter((p) => p.bestaetigt === "bestaetigt"), best0 = P.filter((p) => p.bestaetigt == null);
       const warten = P.length - nein.length - neu.length - ja.length - best0.length;
@@ -245,8 +274,9 @@ export function schichtUrteil(K, s) {
   const schlimm = haltepunkt(B, s.vorbei);
   const zustand = tot ? "ohne" : schlimm ? schlimm.zustand : "ok";
   const grund = tot ? (s.storniert ? "Storniert: die Schicht findet nicht statt." : "Ausfall: es wurde nicht gearbeitet.") : schlimm ? `${schlimm.name}.` : null;
-  const koepfe = P.length + (s.sollFehlt.length ? fehlend : 0);   // niemand und kein Soll : 0, die Zahl ist nicht eingetragen
+  const koepfe = P.length, leer = !tot && s.sollFehlt.length ? fehlend : 0;   // les heures comptées sont celles des personnes, comme « geplant » dans l'app ; celles des places vides sont dites à part
   const stunden = tot || s.je == null || !koepfe ? null : rund(s.je * koepfe);
+  const stundenFehlt = !leer || s.je == null ? null : rund(s.je * leer);
   const gesten = tot ? [] : schichtGesten(K, s, B);
   const ja = P.filter((p) => p.bestaetigt === "bestaetigt").length;
   const pst = tot ? null : planStandVon(K.q, s), her = tot ? null : stundenHerkunft(K.q, s, !!K.durchfuehrung), vier = vierDatenVon(K.q, s);
@@ -255,7 +285,7 @@ export function schichtUrteil(K, s) {
     zustand, grund, verantwortlich: tot || !schlimm ? null : schlimm.wer, bedingungen: B.map((b) => ({ id: b.id, name: b.name, zustand: b.zustand })), stunden, gesten, koepfe,
     frist: tot || !schlimm || s.vorbei ? null : datum(s.datum),
     fuenf: {
-      geplant: tot ? "Die Schicht war geplant und findet nicht statt." : `${datum(s.datum)}, ${s.von || "Uhrzeit fehlt"}${s.bis ? `–${s.bis}` : ""}, ${koepfe ? zahlWort(koepfe, "Person", "Personen") : `Zahl der Personen nicht eingetragen${s.je != null ? `, ${std(s.je)} je Person` : ""}`}${stunden != null ? `, ${std(stunden)} ohne die Pause` : ""}.${pst ? ` Stand: ${pst.text}.` : ""}`,
+      geplant: tot ? "Die Schicht war geplant und findet nicht statt." : `${datum(s.datum)}, ${s.von || "Uhrzeit fehlt"}${s.bis ? `–${s.bis}` : ""}, ${koepfe ? zahlWort(koepfe, "Person", "Personen") : leer ? "niemand eingeteilt" : `Zahl der Personen nicht eingetragen${s.je != null ? `, ${std(s.je)} je Person` : ""}`}${stunden != null ? `, ${std(stunden)} ohne die Pause` : ""}${leer ? `; ${leer} Posten offen${stundenFehlt != null ? ` (${std(stundenFehlt)})` : ""}` : ""}.${pst ? ` Stand: ${pst.text}.` : ""}`,
       getan: P.length ? `${zahlWort(P.length, "Person", "Personen")} eingeteilt: ${namenListe(P)}. Bestätigt: ${K.bestaetigungen ? `${ja} von ${P.length}` : NG}.` : "Niemand ist eingeteilt.",
       beweise: s.vorbei ? `Durchführung: ${K.durchfuehrung ? `${P.filter((p) => p.durch === "durchgefuehrt").length} von ${P.length} festgestellt` : NG}. Leistungsnachweis: ${s.ln.st ? LN_TEXT[s.ln.st] : NG}.${her ? ` ${her}` : ""}`
         : `Bestätigungen in der App: ${K.bestaetigungen ? ja : NG}. Der Leistungsnachweis kommt nach der Schicht.`,
@@ -271,7 +301,8 @@ function schichtGesten(K, s, B) {
   const G = [];
   if (!s.vorbei) {
     if (nichtOk("besetzt")) G.push(geste(K, "besetzen", s.personen.length ? "Fehlende Person einteilen" : "Schicht besetzen", { ...kasten, bereich: "plan" }));
-    if (nichtOk("anwesend") || nichtOk("doppelt") || s.personen.some((p) => p.bestaetigt === "abgelehnt")) G.push(geste(K, "ersatz", "Ersatz einteilen", { ...kasten, bereich: "plan" }));
+    if (nichtOk("anwesend") || nichtOk("doppelt") || nichtOk("gilt") || s.personen.some((p) => p.bestaetigt === "abgelehnt")) G.push(geste(K, "ersatz", "Ersatz einteilen", { ...kasten, bereich: "plan" }));
+    if (nichtOk("gilt")) G.push(geste(K, "nachweis_erneuern", "Nachweis erneuern", { view: "dokumente", bereich: "verwaltung" }));
     if (nichtOk("uhrzeit")) G.push(geste(K, "uhrzeit", "Uhrzeit eintragen", { ...kasten, bereich: "plan" }));
     if (z.get("plan") === "offen") G.push(geste(K, "plan_senden", "Plan senden", { view: "plan", montag: s.montag, bereich: "plan" }));   // P11 : la condition n'existe que sous sa clé
     if (z.get("bestaetigt") === "offen") G.push(geste(K, "bestaetigung", "Bestätigung nachfassen", { view: "unbest", montag: s.montag, bereich: "bestaetigung" }));
@@ -302,11 +333,11 @@ export const tagKurz = (s) => TAGE[s.d].slice(0, 2);
 const LN_KURZ = { akzeptiert: "angenommen", unterschrieben: "unterschrieben", abgeleitet: "zu signieren", eingereicht: "zu prüfen", abgelehnt: "abgelehnt", fehlt: "fehlt" };
 const nachts = (s) => { const v = minuten(s.von), b = minuten(s.bis); return v != null && (v >= 18 * 60 || (b != null && b < v)); };
 /** La pièce où une Schicht se tient (_raeume.js) : là où son travail s'arrête. */
-export const schichtRaum = (K, s, B) => raumNach(B, { tot: s.storniert || s.ausfall, vorbei: s.vorbei, heute: s.datum === K.heute });
+export const schichtRaum = (K, s, B) => raumNach(B, { tot: s.storniert || s.ausfall, vorbei: s.vorbei, heute: s.imGang });
 /** La pièce d'une personne qui a des Schichten : son arrêt (le lit ne l'arrête pas), sinon l'état de ses jours. */
 export function personRaum(K, x, B) {
   const E = x.einsaetze.map(([s]) => s);
-  const raum = raumNach(B.filter((b) => b.id !== "bett"), { heute: E.some((s) => s.datum === K.heute) });
+  const raum = raumNach(B.filter((b) => b.id !== "bett"), { heute: E.some((s) => s.imGang) });
   return raum === "bereit" && E.length && E.every((s) => s.vorbei) ? "ablage" : raum;
 }
 /** L'objet « schicht » du contrat. */
@@ -318,7 +349,7 @@ export function schichtObjekt(K, s, { stufe = null, name = null } = {}) {
   const zeit = `${s.von || "Uhrzeit fehlt"}${s.bis ? `–${s.bis}` : ""}`, tot = s.storniert || s.ausfall;
   const leer = s.sollFehlt.reduce((n, f) => n + f.fehlt, 0) || (s.personen.length ? 0 : 1);
   return { id: s.id, art: "schicht", name: name || s.baustelle, stufe: stufe || schichtRaum(K, s, u.bedingungen), ...u, links, unter: `${datum(s.datum)}, ${zeit}${s.spur ? `, ${s.spur}` : ""}`, kurz: `${tagKurz(s)} · ${tot ? (s.storniert ? "storniert" : "Ausfall") : kurzVon(u.bedingungen, u.zustand, { vorbei: s.vorbei, sonst: s.von || "Zeit fehlt" })}`,
-    bild: { nacht: nachts(s), steht: tot, leute: [...s.personen.map((p) => (p.abwesend || p.doppelt || p.bestaetigt === "abgelehnt" ? "weg" : p.bestaetigt === "bestaetigt" ? "da" : "offen")), ...Array.from({ length: Math.min(4, leer) }, () => "leer")] }, weg: wegVon(u.bedingungen, { tot }) };
+    bild: { nacht: nachts(s), steht: tot, leute: [...s.personen.map((p) => (p.abwesend || p.doppelt || (p.nachweisZu === "ungueltig" && !s.vorbei) || p.bestaetigt === "abgelehnt" ? "weg" : p.bestaetigt === "bestaetigt" ? "da" : "offen")), ...Array.from({ length: Math.min(4, leer) }, () => "leer")] }, weg: wegVon(u.bedingungen, { tot }) };
 }
 
 export const RANG = Object.freeze({ blockiert: 0, offen: 1, ohne: 2, ok: 3 });
@@ -371,6 +402,8 @@ export function personUrteil(K, x, { bett = undefined } = {}) {
       nein.some(([s]) => !s.vorbei) ? "blockiert" : nein.length || ja + leer < n ? "offen" : leer ? "ohne" : "ok");
     const dop = E.filter(([, p]) => p.doppelt);
     if (dop.length) dazu("doppelt", `Zwei Schichten gleichzeitig am ${tage(dop)}`, dop.some(([s]) => !s.vorbei) ? "blockiert" : "offen");
+    const zu = E.filter(([s, p]) => !s.vorbei && p.nachweisZu === "ungueltig");
+    if (zu.length) dazu("gilt", `Nachweis gilt nicht am ${tage(zu)}`, "blockiert");
     if (bett !== undefined) dazu("bett", bett === null ? `Unterkunft: ${NG}` : bett ? `Unterkunft: ${bett}` : "Unterkunft: keine gebucht", bett === null || !bett ? "ohne" : "ok");
     const zeigt = E.filter(([s, p]) => (p.nachweis || lnVerantwortlich(s) === "das ganze Team") && s.vorbei && /^(fehlt|abgelehnt)$/.test(s.ln.st || ""));
     if (zeigt.length) dazu("nachweis", `Leistungsnachweis offen vom ${tage(zeigt)}`, "offen");
@@ -381,7 +414,7 @@ export function personUrteil(K, x, { bett = undefined } = {}) {
   const stunden = summe(E.map(([s]) => s.je));
   const erste = offen[0] ? offen[0][0] : null, montag = E[0] ? E[0][0].montag : K.g && K.g.von;
   const z = new Map(B.map((b) => [b.id, b.zustand]));
-  const problem = E.find(([s, p]) => !s.vorbei && (p.abwesend === true || p.bestaetigt === "abgelehnt" || p.doppelt));
+  const problem = E.find(([s, p]) => !s.vorbei && (p.abwesend === true || p.bestaetigt === "abgelehnt" || p.doppelt || p.nachweisZu === "ungueltig"));
   const gesten = nurEchte([
     problem && geste(K, "ersatz", "Ersatz einteilen", { view: "plan", montag: problem[0].montag, objekt: { art: "kasten", bi: problem[0].bi }, bereich: "plan" }),
     z.get("bestaetigt") === "offen" && offen.length ? geste(K, "bestaetigung", "Bestätigung nachfassen", { view: "unbest", montag, bereich: "bestaetigung" }) : null,
@@ -390,7 +423,7 @@ export function personUrteil(K, x, { bett = undefined } = {}) {
   ]);
   const echte = B.filter((b) => b.zustand === "blockiert" || b.zustand === "offen");
   const ohne = B.filter((b) => b.zustand === "ohne" && b.id !== "bett");
-  return { zustand, grund: schlimm && n ? `${schlimm.name}.` : null, verantwortlich: schlimm && n ? (schlimm.id === "nachweis" ? x.anzeige : "Einsatzleitung") : null,
+  return { zustand, grund: schlimm && n ? `${schlimm.name}.` : null, verantwortlich: schlimm && n ? (schlimm.id === "nachweis" ? x.anzeige : schlimm.id === "gilt" ? "Verwaltung" : "Einsatzleitung") : null,
     frist: n && zustand !== "ok" && erste ? datum((problem ? problem[0] : erste).datum) : null, stunden, bedingungen: B, gesten,
     fuenf: {
       geplant: n ? `${zahlWort(n, "Schicht", "Schichten")} auf ${[...new Set(E.map(([s]) => s.baustelle))].join(", ")}${stunden != null ? `, ${std(stunden)} ohne die Pause` : ""}.` : "Diese Woche ist nichts geplant.",
@@ -416,7 +449,7 @@ export function lnObjekt(K, s, stufe) {
     ...(zustand === "ok" ? [{ id: "angenommen", name: `Angenommen: ${LN_TEXT[st]}`, zustand: "ok" }] : []),
   ];
   return { id: `ln:${s.montag}:${s.bi}-${s.d}`, art: "beleg", name: s.baustelle, titel: `Leistungsnachweis ${s.baustelle}, ${datum(s.datum)}`, kurz: `Nachweis ${datum(s.datum)} · ${warte ? (s.vorbei || s.storniert || s.ausfall ? "nicht nötig" : "kommt noch") : !st ? NG : LN_KURZ[st]}`, stufe, zustand,
-    grund: warte ? (s.storniert || s.ausfall ? "Nicht nötig: die Schicht fand nicht statt." : !s.personen.length ? (s.vorbei ? "Nicht nötig: niemand war eingeteilt." : "Noch niemand eingeteilt.") : "Erst nach der Schicht fällig.") : !st ? `Leistungsnachweis: ${NG}.` : st === "abgelehnt" ? (s.ln.motiv ? `Abgelehnt: ${s.ln.motiv}` : "Abgelehnt, ohne Begründung.") : zustand === "ok" ? null : `Leistungsnachweis ${LN_TEXT[st]}.`,
+    grund: warte ? (s.storniert || s.ausfall ? "Nicht nötig: die Schicht fand nicht statt." : !s.personen.length ? (s.vorbei ? "Nicht nötig: niemand war eingeteilt." : "Noch niemand eingeteilt.") : "Erst nach der Schicht fällig.") : !st ? `Leistungsnachweis: ${NG}.` : st === "abgelehnt" ? (s.ln.motiv ? `Abgelehnt: ${s.ln.motiv}` : s.ln.motivZu ? "Abgelehnt. Den Grund zeigt dein Profil nicht." : "Abgelehnt, ohne Begründung.") : zustand === "ok" ? null : `Leistungsnachweis ${LN_TEXT[st]}.`,
     verantwortlich: zustand === "ok" || warte ? null : wer, frist: null, stunden: stunden || null, links: nurEchte([s.id, s.bauId && `baustelle:${s.bauId}`]), bedingungen: warte ? [{ id: "faellig", name: s.vorbei || s.storniert || s.ausfall ? "Kein Nachweis nötig" : `Fällig nach dem ${datum(s.datum)}`, zustand: "ohne" }] : B, gesten,
     fuenf: { geplant: `Ein Nachweis für ${stunden != null ? std(stunden) : "die Schicht"} am ${datum(s.datum)}${wer && st !== "eingereicht" ? `, von: ${wer}` : ""}.`,
       getan: st === "fehlt" ? "Noch nichts eingereicht." : st ? `Der Nachweis ist ${LN_TEXT[st]}.` : `${NG}.`,

@@ -28,9 +28,11 @@ async function ersatzLeute(p, w) {
   const da = f.week && f.week.tag === w.weekTag && typeof f.darf === "function", m = da ? await p.plan() : null;
   const lage = da ? m.lage(f.week, { block: w.block, tag: w.tag, pi: w.pi }) : null, tag = da ? tagIso(f.week.monday, w.tag) : "";
   const e = da && typeof p.einplanen === "function" ? await p.einplanen() : null;
+  const ruht = (name) => { try { return !!(e && typeof e.ruheAchtung === "function" && e.ruheAchtung({ week: f.week, block: Number(w.block), tag: Number(w.tag), pi: Number(w.pi), name, wochen: f.weeks, feld: w.abwesender ? "abgerechnet" : "gemeldet" })); } catch { return false; } };
   return l.filter((x) => !gleich(x.name, w.abwesender || w.statt)).map((x) => {
     if (e && e.schonDa(f.week, { block: Number(w.block), tag: Number(w.tag), pi: Number(w.pi) }, x.name)) return { ...x, neben: "an diesem Tag schon eingeplant", rang: 3, zu: true };
     const r = lage ? eingeplantUrteil(f, { name: x.name, maId: x.id, datum: tag, funktion: lage.funktion }, w.weekTag) : { ok: null };
+    if (r.ok === true && ruht(x.name)) return { ...x, neben: "weniger als 11 Stunden Ruhe", rang: 1, zu: false };   // AU-7.6 : dit dès la liste, comme avant le Ja ; n'empêche rien
     return { ...x, neben: r.ok === true ? "passt" : r.ok === false ? `darf hier nicht${r.text ? `: ${r.text}` : ""}` : "nicht geprüft", rang: r.ok === true ? 0 : r.ok === false ? 2 : 1, zu: r.ok === false };
   }).sort((a, b) => a.rang - b.rang);
 }
@@ -52,6 +54,8 @@ const belegbar = (o) => [person("name", "maId", "Wer"), tagFeld("von", "Ab"), ta
 
 const NACH_TYP = {
   ablauf: (o) => (o.nr && (o.status === "wartet" || o.status === "offen") ? [G(ART.weitergeben, o.status === "wartet" ? "Weitergeben" : "Erledigt, weitergeben", { ketteId: o.id, nr: o.nr })] : []),
+  kette: (o) => (o.schritt ? [G(ART.ketteSchritt, o.status === "fehlgeschlagen" ? "Schritt wiederholen" : "Ja geben", { ketteId: o.id, schritt: o.schritt })] : [])
+    .concat(o.begonnen ? [G(ART.ketteAbbrechen, "Kette abbrechen", { ketteId: o.id }, [grund()])] : []),
   schicht(o) {
     const wer = o.person || o.name, l = [];
     if (hatZelle(o) && !wer) l.push(G(ART.besetzen, "Person einplanen", zelle(o), [person("name", "maId", "Wer arbeitet", { laden: ersatzLeute })]));
@@ -106,5 +110,5 @@ export function handFuer(objekt) {
   const o = objekt || {}, roh = txt(o.typ || o.art).toLowerCase(), typ = roh in GLEICH ? GLEICH[roh] : roh;
   if (!typ || (!o.id && typ !== "schicht")) return [];
   const l = NACH_TYP[typ] ? NACH_TYP[typ](o) : [];
-  return ["ablauf", "schicht", "person", "baustelle", "fahrzeug", "unterkunft", "projekt", "nachtrag", "signal", "pruefung"].includes(typ) ? [...l, aufgabeFuer(o)] : l;
+  return ["ablauf", "kette", "schicht", "person", "baustelle", "fahrzeug", "unterkunft", "projekt", "nachtrag", "signal", "pruefung"].includes(typ) ? [...l, aufgabeFuer(o)] : l;
 }

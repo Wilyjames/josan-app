@@ -45,10 +45,14 @@ describe("Fuhrpark — l'état réel de chaque véhicule", () => {
     expect(TUEV_BALD_TAGE).toBe(30); expect(FAHRZEUG_STATUS).toEqual(["verfuegbar", "unterwegs", "werkstatt", "stillgelegt"]);
   });
   it("le permis bloque comme dans l'app", () => {
-    for (const [fs, ok] of [[null, false], [{ nummer: "1", gueltigBis: "2026-12-21" }, false], [{ nummer: "1", gueltigBis: "2026-12-22" }, true], [{ nummer: "1" }, true]]) {
+    for (const [fs, ok] of [[null, false], [{ nummer: "1", gueltigBis: "2026-12-21" }, false], [{ nummer: "1", gueltigBis: "2027-12-22" }, true], [{ nummer: "1" }, true]]) {
       expect(fuehrerscheinStatus(fs, JETZT).fahrbereit).toBe(ok);
       expect(finde(m({ fuehrerscheine: { m1: fs } }), "fahrzeug:1").stufe).toBe(ok ? "vergeben" : "pruefen");
     }
+    // Audit 1222 (C7) : valable aujourd'hui, périmé avant la fin de l'attribution = à vérifier tout de suite.
+    const heute = { nummer: "1", gueltigBis: "2026-12-22" };
+    expect(fuehrerscheinStatus(heute, JETZT).fahrbereit).toBe(true);
+    expect(finde(m({ fuehrerscheine: { m1: heute } }), "fahrzeug:1").stufe).toBe("pruefen");
   });
   it("sans Übernahme signée : à faire ; Versicherung finie : arrêté", () => {
     expect(gesten(finde(m({ protokolle: [] }), "fahrzeug:1"))[0]).toBe("fuhrpark.protokollAufnehmen");

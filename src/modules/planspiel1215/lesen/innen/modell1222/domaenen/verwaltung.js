@@ -29,17 +29,20 @@ function dokument(k, d, typ) {
   const S = schichtenVon(k, d.mitarbeiterId, { ab: aus || ungueltig || !ablauf ? k.tag : null });
   // les Schichten que l'échéance touche : celles d'après le dernier jour valable
   const betroffen = S && stufe !== "gueltig" && stufe !== "ungeprueft" ? S.filter((s) => aus || ungueltig || s.datum > ablauf) : null;
-  const im = betroffen && betroffen.length ? betroffen.length : 0, erste = im ? betroffen.map((s) => s.datum).sort()[0] : null;
+  // un document échu n'arrête une Schicht que si l'app l'exige pour elle (sa porte de planification) ; pas su : la règle d'avant, prudente
+  const G = Array.isArray(k.gesperrt) ? new Set(k.gesperrt.filter((x) => txt(x.dok) === txt(d.id)).map((x) => `${txt(x.ma)}|${isoTag(x.datum)}|${x.kasten}`)) : null;
+  const alle = betroffen, betr = alle && G ? alle.filter((s) => G.has(`${txt(d.mitarbeiterId)}|${s.datum}|${s.kasten}`)) : alle, unnoetig = !!(G && alle && alle.length && !betr.length);
+  const im = betr && betr.length ? betr.length : 0, erste = im ? betr.map((s) => s.datum).sort()[0] : null;
   const g = (id, name) => k.geste(id, name, "dokumente", { bereich: "verwaltung" });
   return objekt({
     id: `dokument:${txt(d.id)}`, art: "dokument", name: [txt(typ.name) || "Dokument", wer].filter(Boolean).join(" – "), stufe,
     zustand: stufe === "gueltig" ? "ok" : (aus || ungueltig) && (typ.pflicht || im) ? "blockiert" : "offen",
     grund: stufe === "gueltig" ? (ablauf ? `Gültig bis ${deDatum(ablauf)}` : "Geprüft, ohne Ablaufdatum")
       : [ungueltig ? "Bei der Prüfung als ungültig markiert" : ablauf ? (n === 0 ? "Läuft heute ab" : aus ? `Abgelaufen, ${fristWort(k.tag, ablauf)}` : `Läuft ${fristWort(k.tag, ablauf)} ab`) : d.status === "unklar" ? "Prüfung unklar" : "Noch nicht geprüft",
-        im > 0 && `${im === 1 ? "1 Schicht" : `${im} Schichten`} betroffen`],
+        im > 0 && `${im === 1 ? "1 Schicht" : `${im} Schichten`} dieser Woche betroffen`, unnoetig && "für die Schichten dieser Woche nicht verlangt"],
     verantwortlich: stufe === "gueltig" ? null : "Verwaltung", frist: stufe === "gueltig" ? null : erste && (!ablauf || erste < ablauf || aus) ? erste : ablauf,
-    stunden: im ? stundenSumme(betroffen.map((s) => s.stunden)) : null,
-    links: [txt(d.mitarbeiterId) && `mitarbeiter:${txt(d.mitarbeiterId)}`, ...liste(im ? betroffen : []).map((s) => s.baustelle && `baustelle:${s.baustelle}`)],
+    stunden: im ? stundenSumme(betr.map((s) => s.stunden)) : null,
+    links: [txt(d.mitarbeiterId) && `mitarbeiter:${txt(d.mitarbeiterId)}`, ...liste(im ? betr : []).map((s) => s.baustelle && `baustelle:${s.baustelle}`)],
     bedingungen: [bedingung("geprueft", "Geprüft", ungueltig ? "blockiert" : d.status === "geprueft"), bedingung("gueltig", "Heute gültig", !k.tag || (!ablauf && unklar) ? null : aus || ungueltig ? "blockiert" : true),
       bedingung("woche", "Gültig für alle Schichten der Woche", S == null ? null : im ? "blockiert" : true)],
     fuenf: { geplant: typ.pflicht ? "Pflichtdokument" : "Freiwilliger Nachweis", getan: deDatum(d.ausgestelltAm) ? `Ausgestellt am ${deDatum(d.ausgestelltAm)}` : null,
@@ -66,7 +69,7 @@ function person(k, p, feld, wort) {
 export function modell(ein = {}) {
   const k = kontext(ein);
   const V = k.lies("verwaltung", "objekt"), P = k.lies("personen");
-  k.lies("schichten");
+  k.lies("schichten"); k.gesperrt = V && V.gesperrt;
   const typen = new Map(liste(V && V.typen).filter((t) => t && txt(t.id) && !t.medizinisch && !GESPERRT.test(txt(t.name))).map((t) => [txt(t.id), t]));
   if (V && !Array.isArray(V.dokumente)) k.fehlt("Dokumente der Mitarbeiter");
   // un document au type inconnu ne se montre pas (il pourrait être médical) ; le dernier de chaque personne et de chaque type compte
@@ -81,5 +84,5 @@ export function modell(ein = {}) {
   // un Nachweis déjà repris dans les Dokumente (id « dok-q-… ») est montré là, pas deux fois
   const da = new Set(liste(V && V.dokumente).map((d) => txt(d && d.id)));
   objekte.push(...belegObjekte(k, { neu: "ungeprueft", pruefung: "ungeprueft", fertig: "gueltig" }, { nimm: (z) => !da.has(`${Q_DOK}${txt(z.schluessel)}`) }));
-  return modellBauen(k, { frage: "Sind die Nachweise für die Woche gültig?", stufen: STUFEN, ausgang: AUSGANG, orte: INHALT_ORT, objekte: objekte.filter(Boolean) });
+  return modellBauen(k, { frage: "Sind die Nachweise für die Woche gültig?", stufen: STUFEN, leer: "verwaltung", ausgang: AUSGANG, orte: INHALT_ORT, objekte: objekte.filter(Boolean) });
 }

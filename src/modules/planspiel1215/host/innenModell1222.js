@@ -8,7 +8,7 @@ import { profilWeg, zwillingWeg } from "../lesen/innen/modell1222/ablaufWege.js"
 import { modell as signaleModell } from "../lesen/innen/modell1222/domaenen/signale.js";
 import { heuteErgaenzen } from "../lesen/innen/modell1222/heute.js";
 import { liste } from "../lesen/innen/_innen.js";
-import { fensterDazu, systemDazu } from "../lesen/innen/modell1222/hilfeGesten.js";   // C2-PS-INNEN-W3 1222 : aucun objet arrêté sans geste ; les erreurs de la Diagnose
+import { dranSagen, fensterDazu, systemDazu } from "../lesen/innen/modell1222/hilfeGesten.js";   // C2-PS-INNEN-W3 1222 : aucun objet arrêté sans geste ; les erreurs de la Diagnose
 import { ortVon } from "../lesen/innen/modell1222/uebernehmen.js";
 import { einsatzModellLesen, diagnoseZahl } from "./innenModellEinsatz1222.js";
 import { innenW3Quellen1222 } from "./innenW3Lesen1222.js";
@@ -28,7 +28,7 @@ export const PROFIL_ORT = Object.freeze({ fuhrpark: "fuhrpark", unterkunft: "unt
 
 /** Les signaux de la personne connectée (sa Glocke), par la lecture de W3 ; illisible : null. */
 async function signaleLesen(quellen, opt) {
-  try { const { rechte, profil, heute, kw, an, selbst } = opt; return signaleModell({ gelesen: await innenW3Quellen1222("signale", quellen, { rechte, profil, heute, kw, an, leser: opt.leser || null }), heute, kw, rechte, profil, selbst }); } catch { return null; }
+  try { const { rechte, profil, heute, kw, an, selbst } = opt; return signaleModell({ gelesen: await innenW3Quellen1222("signale", quellen, { rechte, profil, heute, kw, an, leser: opt.leser || null, merk: opt.merk || null }), heute, kw, rechte, profil, selbst }); } catch { return null; }
 }
 /** Le moteur et ses pièces (./plan1222/motor, C2-PLAN-MOTOR) : ce que la ville a déjà lu (`opt.stadt`) est repris, les écrans viennent par la même porte,
  *  sans bâtiment (rien ne revient ici). { modell, zimmer } ; illisible : null, les pièces le disent. `opt.motor` : la porte des bancs. */
@@ -68,7 +68,7 @@ function herkunftMit(e, M, modell, opt) {
 export async function modell1222Fertig(e, modell, quellen, opt) {
   const roh = modell.modell1222 || await eigenes(e, modell, quellen, opt);
   if (!roh || roh.verweigert) return modell;
-  const M = fensterDazu(heuteErgaenzen(roh, e.domaene === "profil" ? (PROFIL_ORT[e.ziel] && e.ziel !== "einsatzleiter" ? PROFIL_ORT[e.ziel] : `profil:${e.ziel}`) : e.domaene === "zwilling" && !liste(roh.achse && roh.achse.stufen).some((x) => x.id === "sinne") ? "werkstatt" : e.domaene), e, opt.rechte);
+  const M = dranSagen(fensterDazu(heuteErgaenzen(roh, e.domaene === "profil" ? (PROFIL_ORT[e.ziel] && e.ziel !== "einsatzleiter" ? PROFIL_ORT[e.ziel] : `profil:${e.ziel}`) : e.domaene === "zwilling" && !liste(roh.achse && roh.achse.stufen).some((x) => x.id === "sinne") ? "werkstatt" : e.domaene), e, opt.rechte));
   const sechs = sechsFuer(opt.rechte, opt.an);   // les six gestes de la fiche (planspiel:fiche_sechs_gesten_1222) ; AUS : aucun champ
   return { ...modell, modell1222: { ...herkunftMit(e, M, modell, opt), ...(sechs ? { sechs } : {}), kw: M.kw || (modell.stand && modell.stand.kw) || opt.kw || null, ort: ortVon(e, M, modell.titel, opt.offen) } };
 }

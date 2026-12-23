@@ -19,22 +19,22 @@ const CSS = `
 .we.we .wo-o{display:grid;align-content:start;gap:.5rem;min-width:0;padding:.625rem;border:1px solid var(--linie);border-radius:.875rem;background:var(--flaeche);text-align:left}
 .we.we .wo-o:hover{border-color:var(--akzent)}
 .we.we .wo-o[aria-pressed="true"]{border-color:var(--akzent);background:var(--akzent-weich)}
-.we.we .wo-o>b{font-size:.875rem;line-height:1.25;overflow-wrap:anywhere;hyphens:auto}
-.we.we .wo-o>b i{display:block;margin-bottom:.125rem;font-style:normal;font-size:.75rem;font-weight:600;color:var(--tx-muted)}
-.we.we .wo-w{display:grid;gap:.0625rem;font-size:.75rem;line-height:1.3;color:var(--tx-muted)}
-.we.we .wo-w strong{font-size:.9375rem;color:var(--tinte);font-variant-numeric:tabular-nums}
+.we.we .wo-o>b{font-size:var(--fs-md,.875rem);line-height:1.25;overflow-wrap:anywhere;hyphens:auto}
+.we.we .wo-o>b i{display:block;margin-bottom:.125rem;font-style:normal;font-size:var(--fs-xs,.75rem);font-weight:600;color:var(--tx-muted)}
+.we.we .wo-w{display:grid;gap:.0625rem;font-size:var(--fs-xs,.75rem);line-height:1.3;color:var(--tx-muted)}
+.we.we .wo-w strong{font-size:var(--fs-lg,.9375rem);color:var(--tinte);font-variant-numeric:tabular-nums}
 .we.we .wo-w[data-schlecht] strong{color:var(--st-gefahr)}.we.we .wo-w[data-gut] strong{color:var(--st-ok)}
-.we.we .wo-g{width:100%;border-collapse:collapse;font-size:.8125rem;line-height:1.35}
+.we.we .wo-g{width:100%;border-collapse:collapse;font-size:var(--fs-sm,.8125rem);line-height:1.35}
 .we.we .wo-g th,.we.we .wo-g td{padding:.4375rem .375rem;border-top:1px solid var(--linie);text-align:left;vertical-align:top;font-weight:400}
 .we.we .wo-g tr>*:first-child{padding-left:0}.we.we .wo-g tr>*:last-child{padding-right:0}
-.we.we .wo-g th b{display:block;font-weight:700}.we.we .wo-g th span{color:var(--tx-muted);font-size:.75rem}
+.we.we .wo-g th b{display:block;font-weight:700}.we.we .wo-g th span{color:var(--tx-muted);font-size:var(--fs-xs,.75rem)}
 .we.we .wo-g td{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.we.we .wo-g td[colspan]{white-space:normal;color:var(--tx-muted)}
 .we.we .wo-g td[data-z="mehr"]{color:var(--st-gefahr);font-weight:700}.we.we .wo-g td[data-z="weniger"]{color:var(--st-ok);font-weight:700}
-.we.we .wo-g thead th{border-top:0;font-size:.75rem;color:var(--tx-muted)}.we.we .wo-g thead th:not(:first-child){text-align:right}
-.we.we .wo-wer{display:grid;gap:.25rem;margin:0}.we.we .wo-wer div{display:grid;grid-template-columns:9.5rem minmax(0,1fr);gap:.5rem;font-size:.8125rem;line-height:1.4}
+.we.we .wo-g thead th{border-top:0;font-size:var(--fs-xs,.75rem);color:var(--tx-muted)}.we.we .wo-g thead th:not(:first-child){text-align:right}
+.we.we .wo-wer{display:grid;gap:.25rem;margin:0}.we.we .wo-wer div{display:grid;grid-template-columns:9.5rem minmax(0,1fr);gap:.5rem;font-size:var(--fs-sm,.8125rem);line-height:1.4}
 .we.we .wo-wer dt{color:var(--tx-muted)}.we.we .wo-wer dd{margin:0;overflow-wrap:anywhere}
 .we.we .wo-stadt{display:grid;gap:.5rem;padding:.75rem;border:1px solid var(--linie);border-radius:.875rem;background:var(--flaeche-hoch)}
-.we.we .wo-stadt small{font-size:.75rem;color:var(--tx-muted)}.we.we .wo-stadt b{font-size:.875rem}
+.we.we .wo-stadt small{font-size:var(--fs-xs,.75rem);color:var(--tx-muted)}.we.we .wo-stadt b{font-size:var(--fs-md,.875rem)}
 .we.we .wo-stadt .we-reihe .we-k{flex:1;text-align:center}
 `;
 const Std = ({ min, text, schlecht, gut }) => <span className="wo-w" {...(schlecht ? { "data-schlecht": "" } : gut ? { "data-gut": "" } : {})}><strong>{typeof min === "number" ? stundenText(min) : min}</strong>{text}</span>;
@@ -74,7 +74,7 @@ function Stadt({ schritte, markieren, danach, leise = false }) {
     <div className="wo-stadt" data-wo-stadt={i + 1}>
       <small>{`Schritt ${i + 1} von ${schritte.length}`}</small>
       <div role="status"><b>{s.titel}</b><p>{s.text}</p></div>
-      <div className="we-reihe"><button type="button" className="we-k" disabled={i === 0} onClick={() => setI(i - 1)}>Zurück</button><button type="button" className="we-k" data-wo-weiter="" onClick={() => setI(ende ? -1 : i + 1)}>{ende ? "Fertig" : "Weiter"}</button></div>
+      <div className="we-reihe"><button type="button" className="we-k" disabled={i === 0} title={i === 0 ? "Das ist der erste Schritt." : undefined} onClick={() => setI(i - 1)}>Zurück</button><button type="button" className="we-k" data-wo-weiter="" onClick={() => setI(ende ? -1 : i + 1)}>{ende ? "Fertig" : "Weiter"}</button></div>
     </div>
   );
 }
@@ -86,11 +86,11 @@ export function WennEinsOptionen({ b, ereignisse, r, namen, rechnen, merk = {}, 
   const [lauf, setLauf] = useState(0), stopp = useRef(false), [stoppt, setStoppt] = useState(false);   // P7 (R36) : « Suche beenden »
   //  AU-6.10 : la ville relit l'app pendant le jeu ; le choix suit la PERSONNE regardée, jamais la seule lettre. `weg` : il n'existe plus, « Übernehmen » attend un nouveau choix.
   const [weg, setWeg0] = useState((merk.optionen && merk.optionen.s === schluessel && merk.wahlWeg) || ""), setWeg = (t) => { merk.wahlWeg = t; setWeg0(t); };
-  const setWahl = (y) => { merk.optionWahl = y.id; setWahl0(y.id); setWeg(""); merk.wahlInhalt = O.wahlMerken(y, ereignisse); };
+  const setWahl = (y) => { merk.optionWahl = y.id; setWahl0(y.id); setWeg(""); merk.wahlInhalt = { ...O.wahlMerken(y, ereignisse, b.von), geklickt: true }; };
   useEffect(() => {
     if (x) return undefined;
     let lebt = true; const bis = Date.now() + ZEIT_MS;
-    O.optionenRechnen(b, ereignisse, r, { rechnen, weiter: () => lebt && !stopp.current && Date.now() < bis }).then((y0) => { if (!lebt) return; const y = stopp.current && y0.abgebrochen ? { ...y0, vonHand: true } : y0; merk.optionen = { b, s: schluessel, x: y }; const w = O.wahlWieder(merk.wahlInhalt, ereignisse, y.optionen); merk.optionWahl = w && w.id ? w.id : null; setWahl0(merk.optionWahl); setWeg((w && w.weg) || ""); setX(y); }, () => { if (lebt) setX({ optionen: [], fehler: true }); });
+    O.optionenRechnen(b, ereignisse, r, { rechnen, weiter: () => lebt && !stopp.current && Date.now() < bis }).then((y0) => { if (!lebt) return; const y = stopp.current && y0.abgebrochen ? { ...y0, vonHand: true } : y0; merk.optionen = { b, s: schluessel, x: y }; const w = O.wahlWieder(merk.wahlInhalt, ereignisse, y.optionen, b.von); merk.optionWahl = w && w.id ? w.id : null; setWahl0(merk.optionWahl); setWeg((w && w.weg) || ""); setX(y); }, () => { if (lebt) setX({ optionen: [], fehler: true }); });
     return () => { lebt = false; };
   }, [lauf]);   // eslint-disable-line react-hooks/exhaustive-deps
   const weitersuchen = () => { stopp.current = false; setStoppt(false); setX(null); setLauf(lauf + 1); };
@@ -101,6 +101,8 @@ export function WennEinsOptionen({ b, ereignisse, r, namen, rechnen, merk = {}, 
   const o = L.find((y) => y.id === wahl) || L.find((y) => y.empfohlen) || L[0] || null, R = o ? o.r : r;
   const verloren = O.neuUnmoeglich(r).length > 0, zeilen = alle ? R.zeilen : R.zeilen.slice(0, ZEILEN_MAX);
   const oid = o ? o.id : "";
+  //  Sans clic, l'option montrée (la recommandée) est retenue de la même façon : elle ne change pas de personne en silence.
+  useEffect(() => { if (o && x && !weg) merk.wahlInhalt = O.gezeigtMerken(merk.wahlInhalt, o, ereignisse, b.von); }, [o, x, weg]);   // eslint-disable-line react-hooks/exhaustive-deps
   const danach = useMemo(() => stadtMarkenEins(R, projekte()), [R]);   // eslint-disable-line react-hooks/exhaustive-deps
   const schritte = useMemo(() => O.stadtSchritte(b, r, namen, L.length > 1 ? o : null, projekte()), [R, oid, L.length]);   // eslint-disable-line react-hooks/exhaustive-deps
   const wer = O.betroffene(b, R), frist = O.ersteFrist(R), v = r.vorher, n = R.nachher;
@@ -110,7 +112,7 @@ export function WennEinsOptionen({ b, ereignisse, r, namen, rechnen, merk = {}, 
       <h4>{L.length > 1 ? "Deine Möglichkeiten" : "Was sich ändert"}</h4>
       {x && weg ? <p role="status" data-wo-weg=""><b>{weg}</b>{L.length === 1 ? <> <button type="button" className="we-k" onClick={() => setWahl(L[0])}>{`Weiter mit: ${L[0].wer || L[0].name}`}</button></> : null}</p> : null}
       {!x ? <p role="status">{stoppt ? "Suche wird beendet …" : "Möglichkeiten werden durchgerechnet …"}</p> : null}
-      {!x && Hand ? <button type="button" className="we-k" data-wo-stopp="" disabled={stoppt} onClick={() => { stopp.current = true; setStoppt(true); }}>Suche beenden</button> : null}
+      {!x && Hand ? <button type="button" className="we-k" data-wo-stopp="" disabled={stoppt} title={stoppt ? "Die Suche wird gerade beendet." : undefined} onClick={() => { stopp.current = true; setStoppt(true); }}>Suche beenden</button> : null}
       {x && x.fehler ? <p role="status">Weitere Möglichkeiten: nicht gerechnet.</p> : null}
       {L.length > 1 ? <div className="wo-tafel" role="group" aria-label="Möglichkeiten" style={{ "--wo-n": L.length }}>{L.map((y) => <Karte key={y.id} o={y} an={!weg && y.id === oid} waehlen={() => setWahl(y)} {...(W ? { kosten: <geld.M.KostenZeile k={W.kosten.get(y.id)} /> } : {})} />)}</div> : null}
       {L.length > 1 && o ? <p data-wo-satz=""><b>{`${o.buchstabe}: ${o.name}.`}</b>{` ${o.satz}`}</p> : null}

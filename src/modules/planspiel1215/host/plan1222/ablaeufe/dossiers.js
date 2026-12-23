@@ -122,7 +122,7 @@ function ausKette(k, ketten) {
   const st = new Map(liste(k.schritte).filter(Boolean).map((s) => [s.code, s]));
   const schritte = def.schritte.map((s) => {
     const x = st.get(s.code) || {};
-    return { nr: s.nr, titel: s.titel, funktion: s.funktion, funktionName: null, profile: s.profil ? [s.profil] : [], stand: txt(x.stand) || "offen", vonKette: true, fristWerktage: s.frist, frist: null, seit: null,
+    return { nr: s.nr, code: s.code, freigegeben: !!x.freigabe, titel: s.titel, funktion: s.funktion, funktionName: null, profile: s.profil ? [s.profil] : [], stand: txt(x.stand) || "offen", vonKette: true, fristWerktage: s.frist, frist: null, seit: null,
       erledigt: x.stand === "erledigt" ? tagVon(x.am || x.erledigtAm || (x.freigabe && x.freigabe.am)) : null, ende: s.ende, modellNr: s.modellNr, blockGrund: null };
   });
   const i = schritte.findIndex((s) => s.stand !== "erledigt");

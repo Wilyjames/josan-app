@@ -75,7 +75,7 @@ export function kartelesen(datei) {
   return aus;
 }
 
-export async function bankStarten({ karte, an = [], ohne = [], dist, bauen = !dist, neueWelt = false, zusatz = "", nachSchreiben = null, weltFertig = null } = {}) {
+export async function bankStarten({ karte, an = [], ohne = [], dist, bauen = !dist, neueWelt = false, zusatz = "", nachSchreiben = null, weltFertig = null, welt = null } = {}) {
   if (!karte) throw new Error("karte : le fichier des clés de la prod manque (docs/plan-1217/controle/CLES-PROD-….tsv du bus)");
   const DIST = bauen ? appBauen({ dist, zusatz }) : path.resolve(dist);
   const server = http.createServer((req, res) => {
@@ -88,6 +88,7 @@ export async function bankStarten({ karte, an = [], ohne = [], dist, bauen = !di
   const APP = `http://bank.staging.localhost:${server.address().port}`;
   const db = await weltHolen({ neu: neueWelt });
   if (weltFertig) await weltFertig(db);   // un banc ajuste son monde après la semaine commune
+  if (welt) log(await welt(db));   // une variante du monde (welt-voll.mjs) : posée sur la copie en mémoire, jamais dans le fichier gardé
   const erwartet = ((await db.query("select value from public.app_config where key = 'abnahme_erwartet'")).rows[0] || {}).value || null;   // ce que woche.mjs a posé : l'écran doit dire la même chose
   const welt0 = (await db.query("select value from public.app_config where key = 'read_from'")).rows[0].value;
   const kartePosen = async (mehr = an, weg = ohne) => {
@@ -99,8 +100,8 @@ export async function bankStarten({ karte, an = [], ohne = [], dist, bauen = !di
   const browser = await chromium.launch({ ...(fs.existsSync("/opt/pw-browsers/chromium") ? { executablePath: "/opt/pw-browsers/chromium" } : {}), args: ["--no-sandbox", "--host-resolver-rules=MAP bank.staging.localhost 127.0.0.1"] });
 
   /** Une session : connexion réelle, puis Mein Zwilling › Planspiel, ville prête. `ort` : une autre adresse de l'app. */
-  async function sitzung({ drole = "chefin", breite = 1440, hoehe, dunkel = false, planspiel = true, uhr = null, skala = 1, ruhig: ruheMs = 600, stoerung = null } = {}) {
-    const konto = KONTEN.find((k) => k.drole === drole); if (!konto) throw new Error("aucun compte pour " + drole);
+  async function sitzung({ drole = "chefin", person = null, breite = 1440, hoehe, dunkel = false, planspiel = true, uhr = null, skala = 1, ruhig: ruheMs = 600, stoerung = null } = {}) {
+    const konto = KONTEN.find((k) => (person ? k.person === person : k.drole === drole)); if (!konto) throw new Error("aucun compte pour " + (person || drole)); drole = konto.drole;   // person : le téléphone d'une personne précise (comptes de welt-voll.mjs)
     const rest = new PgRest(db, nutzer), mobil = breite <= 414;
     const ctx = await browser.newContext({ viewport: { width: breite, height: hoehe || (mobil ? 844 : 900) }, serviceWorkers: "block", timezoneId: "Europe/Berlin", locale: "de-DE", hasTouch: mobil, isMobile: mobil, deviceScaleFactor: skala, colorScheme: dunkel ? "dark" : "light" });
     const page = await ctx.newPage();

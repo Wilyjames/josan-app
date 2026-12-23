@@ -88,9 +88,11 @@ function halt(key) {
  * @param bestaetigungen false = la porte de confirmation (state:conf, state:conf2) n'est pas là ; wirdGelesen : les entrées encore en route (["Wochenplan", "Bestätigungen", "Offene Fälle"])
  * @param regelStand { [regel]: "leer" | "offen" } — les règles que l'app a vraiment mesurées (anschluss.js) ; absente = l'appelant garantit une file complète.
  *                  Une condition sans cas n'est « 0 » que si TOUTES ses règles sont mesurées et vides ; sinon « nicht gelesen » et pourquoi.
+ * @param gemerkt   (name, fn) → fn() ; l'appelant qui demande plusieurs profils pour les MÊMES daten, heute, jetzt, conf2, wa peut garder ici ce qui ne dépend pas
+ *                  de la file des cas (profilstand.js, une mémoire par passage) ; absent = tout est calculé, comme toujours
  * @param zeitraum  la position du Zeitregler ; absent = la semaine de départ du Leitstand
  */
-export function standBauen({ daten = null, faelle = null, faelleAm = null, heute = "", jetzt = new Date(), zeitraum = null, conf2 = null, wa = null, regelStand = null, wirdGelesen = [], bestaetigungen = true } = {}) {
+export function standBauen({ daten = null, faelle = null, faelleAm = null, heute = "", jetzt = new Date(), zeitraum = null, conf2 = null, wa = null, regelStand = null, wirdGelesen = [], bestaetigungen = true, gemerkt = (_, fn) => fn() } = {}) {
   if (!daten || !Array.isArray(daten.weeks)) return leererStand({ gelesenAm: (daten && daten.stand) || null, wirdGelesen });
   // sans les confirmations, chaque Schicht passerait pour confirmée : aucun chiffre plutôt qu'un faux
   if (!bestaetigungen) return leererStand({ gelesenAm: daten.stand || null, quelle: "Bestätigungen", wirdGelesen });
@@ -109,9 +111,10 @@ export function standBauen({ daten = null, faelle = null, faelleAm = null, heute
   const gel = { durch: !!durch, ln: !!(daten.lnState && typeof daten.lnState === "object") };
   const schichtPlan = (ws) => planSchichten(ws, { lnState: daten.lnState, durchState: durch });
   const ab = berlinTagPlus(heute, -35);   // l'envoi et la réponse : les cinq dernières semaines et le plan à venir
-  const t3 = conf2 && wa ? totzeitBestaetigung(wochenMessenVoll(daten.weeks.filter((x) => montagVonWoche(x) >= ab), { vorschau: true }).einsaetze.map((x) => ({ ...x.e, geplant: x.geplant })), { conf2, wa, jetzt }) : null;
-  const schleifen = [...totzeitMessen(schichtPlan(daten.weeks), { jetzt, gelesen: gel }), ...(t3 ? [t3] : [])];
-  const beobachter = fenster.vorschau ? [] : beobachterSchaetzen(schichtPlan(wochen), { jetzt, gelesen: gel, totzeit: schleifen.filter((x) => x.glied !== 3) }).zeilen;
+  const t3 = gemerkt("t3", () => (conf2 && wa ? totzeitBestaetigung(wochenMessenVoll(daten.weeks.filter((x) => montagVonWoche(x) >= ab), { vorschau: true }).einsaetze.map((x) => ({ ...x.e, geplant: x.geplant })), { conf2, wa, jetzt }) : null));
+  const schleifen = gemerkt("schleifen", () => [...totzeitMessen(schichtPlan(daten.weeks), { jetzt, gelesen: gel }), ...(t3 ? [t3] : [])]);
+  const jeFenster = `${fenster.montag}|${fenster.bis || ""}|${!!fenster.vorschau}`;
+  const beobachter = fenster.vorschau ? [] : gemerkt(`beobachter|${jeFenster}`, () => beobachterSchaetzen(schichtPlan(wochen), { jetzt, gelesen: gel, totzeit: schleifen.filter((x) => x.glied !== 3) }).zeilen);
 
   // ── les 7 maillons ──
   const sollZeile = (nr) => (r.soll && r.soll[nr] && fin(Number(r.soll[nr].wert)) != null ? r.soll[nr] : null);
@@ -139,7 +142,7 @@ export function standBauen({ daten = null, faelle = null, faelleAm = null, heute
   const verlust = summe(glieder.map((g) => g.verlustStunden));
 
   // ── les projets : la chaîne de chacun (kette.projekte), le Soll réparti exactement ──
-  const roh = wochenMessenVoll(wochen, { lnState: daten.lnState, istState: daten.istState, projekte: daten.projekte, bis: fenster.bis, stand: daten.stand, vorschau: fenster.vorschau, wahr: daten.wahr || null }).jeProjekt;
+  const roh = gemerkt(`roh|${jeFenster}`, () => wochenMessenVoll(wochen, { lnState: daten.lnState, istState: daten.istState, projekte: daten.projekte, bis: fenster.bis, stand: daten.stand, vorschau: fenster.vorschau, wahr: daten.wahr || null }).jeProjekt);
   const sollJe = {};
   for (const g of glieder) if (g.messung.soll != null) sollJe[g.nr] = verteilen(g.messung.soll, k.projekte.map((p) => (p.glieder[0].wirksam || 0) * Number(sollZeile(g.nr).wert)));
   const wocheLaeuft = !fenster.vorschau && !!fenster.bis && fenster.bis < berlinTagPlus(fenster.montag, 6);   // l'enveloppe du contrat vaut pour la semaine entière : tant qu'elle court, aucun écart avec un Ist « bis jetzt »
@@ -213,7 +216,7 @@ export function standBauen({ daten = null, faelle = null, faelleAm = null, heute
   };
   const schichten = r.einsaetze.map((x) => schichtAus(x, true));
   const platz = (e) => `${e.weekTag}_${e.block}_${e.tag}_${e.pi}`, schon = new Set(r.einsaetze.map((x) => platz(x.e)));
-  if (!fenster.vorschau && tagHeute) for (const x of ketteVoll(wochen, { lnState: daten.lnState, projekte: daten.projekte, stand: daten.stand, vorschau: true }).einsaetze) if (x.iso > tagHeute || (jetztBis && !schon.has(platz(x.e)))) schichten.push(schichtAus(x, false));   // les Schichten du jour pas encore finies : montrées, pas comptées
+  if (!fenster.vorschau && tagHeute) for (const x of gemerkt(`plan|${jeFenster}`, () => ketteVoll(wochen, { lnState: daten.lnState, projekte: daten.projekte, stand: daten.stand, vorschau: true }).einsaetze)) if (x.iso > tagHeute || (jetztBis && !schon.has(platz(x.e)))) schichten.push(schichtAus(x, false));   // les Schichten du jour pas encore finies : montrées, pas comptées
   if (glieder[0].vertragsZiel && !fenster.vorschau) glieder[0].vertragsZiel.geplant = summe(schichten.filter((s) => s.besetzt).map((s) => s.stunden));   // la semaine entière du plan, face à l'enveloppe de la semaine
   const jeId = new Map(projekte.map((p) => [p.id, p]));
   for (const s of schichten) { const p = jeId.get(s.projekt); if (p) p.schichten.push(s.id); }

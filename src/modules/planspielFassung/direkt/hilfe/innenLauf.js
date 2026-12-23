@@ -1,0 +1,74 @@
+// PLANSPIEL-FASSUNG, DIRECT : lire beaucoup d'intérieurs d'un coup (Teile bau et bs_alt ; utile à tout Teil qui appelle innenLesen en boucle).
+//  · `buendel` : au plus `n` lectures à la fois, résultats dans l'ordre de la liste ; entre deux lectures, l'écran respire.
+//  · `mitMeldungen` : les messages de la cloche de la personne connectée, ajoutés une fois aux sources. Sans eux, chaque maison dit « Signale: nicht gelesen ».
+//  · `jeMerken` : les sources d'un lieu (Fuhrpark, Kraftstoff …) sont lues une fois par passage, même si dix lieux les demandent. À créer DANS
+//    rechne() : gardé plus longtemps, le passage suivant montrerait les valeurs du précédent.
+// Rien n'est écrit. Deux lectures simultanées de la même clé partagent déjà leur requête (src/supabase.js) : lire ensemble les réunit.
+
+import { direktAn } from "../schalterDirekt.js";
+
+/** Combien d'intérieurs à la fois : au-delà de 8 le gain est faible (mesuré), et l'app doit garder des requêtes pour ses propres écrans. */
+export const GLEICHZEITIG = 8;
+const luft = () => new Promise((r) => setTimeout(r, 0));
+
+/** fn(x, i) pour chaque x, au plus `n` à la fois → les résultats, dans l'ordre. `fn` traite elle-même ses échecs. */
+export async function buendel(liste, n, fn, { atmen = luft } = {}) {
+  const aus = new Array(liste.length); let i = 0;
+  const arbeiter = async () => { while (i < liste.length) { const j = i++; aus[j] = await fn(liste[j], j); if (atmen) await atmen(); } };
+  await Promise.all(Array.from({ length: Math.max(1, Math.min(n, liste.length)) }, arbeiter));
+  return aus;
+}
+
+/** Une porte `jeLaden` pour innenLesen : la même lecture (lieu, vues, droits, bâtiment dessiné ou non) ne part qu'une fois par base. */
+export function jeMerken(jeLaden, { modellAn }) {
+  const merk = new WeakMap();
+  return (domaene, basis, o = {}) => {
+    if (!basis || typeof basis !== "object") return jeLaden(domaene, basis, o);
+    if (!merk.has(basis)) merk.set(basis, new Map());
+    const m = merk.get(basis), k = JSON.stringify([domaene, (o.mod && o.mod.ANSICHTEN) || null, o.rechte || null, o.profil || null, modellAn(o.an)]);
+    if (!m.has(k)) m.set(k, jeLaden(domaene, basis, o));
+    return m.get(k);
+  };
+}
+
+/** La mémoire de lecture de CE passage, une pour tous les Teile ; le suivant repart de zéro (un contexte neuf). */
+export const merkVon = (K) => K.einmal("leseMerk", async () => (await import("../../../planspiel1215/host/leseMerk1223.js")).leseMerkNeu({
+  // sous le même nom que `wirtschaft`, `kosten` et `kern` : un seul bilan par passage, qui n'arrête personne s'il tombe
+  wirtschaft: ({ heute, kosten = true }) => K.einmal(`wirtschaft:${kosten}`, async () => { try { return (await (await import("../../../planspiel1215/host/wirtschaftLesen1222.js")).wirtschaftLesen({ heute, kosten })) ?? null; } catch { return null; } }) }));
+
+/**
+ * Les sources avec `meldungen` : la même lecture que la cloche du bureau, pour le profil et le compte connectés, jamais pour quelqu'un d'autre
+ * (le serveur filtre aussi). Relue à chaque passage : la mémoire de la cloche peut avoir un message de retard sur la sonnette qui nous réveille.
+ * UN objet pour tout le passage (`quellenVon`), sinon `jeMerken` et `leseMerk` ne reconnaîtraient plus leurs sources. Clé éteinte ou lecture
+ * tombée : `quellen` lui-même (« nicht gelesen », jamais « 0 Signale »).
+ */
+export async function mitMeldungen(K, quellen, { modul = () => import("../../../planspiel1215/host/innenMeldungen1220.js") } = {}) {
+  if (!quellen || typeof quellen !== "object" || Array.isArray(quellen) || quellen.meldungen !== undefined) return quellen;
+  try {
+    const M = await modul(); if (!M.innenMeldungenAn()) return quellen;
+    const wer = M.sitzungsWer(K.profil); if (!wer) return quellen;
+    const m = await M.innenMeldungenLesen(wer, { porten: async () => ({ ...(await M.meldungenPortenLaden()), imCache: () => null }) });
+    return Array.isArray(m) ? { ...quellen, meldungen: m } : quellen;
+  } catch { return quellen; }
+}
+/** IQ avec la cloche, une fois par passage pour tous les Teile. */
+export const quellenVon = (K) => { const { IQ } = K; return K.einmal("quellenMitMeldungen", () => mitMeldungen(K, IQ)); };
+
+/**
+ * innenLesen avec la mémoire d'UN passage : (ref, { kw }) → la sortie de l'hôte.
+ * `lesen.mitMeldungen(liste | null)` : le même lecteur, sur les MÊMES sources déjà lues, avec d'autres messages (Teil « glocke ») ; null = « nicht gelesen ».
+ */
+export async function innenLeser(K) {
+  const [{ innenQuellenJe }, { innenModellAn }] = await Promise.all([import("../../../planspiel1215/host/innenQuellenJe.js"), import("../../../../lib/planspielInnenModell1222.js")]), merk = await merkVon(K);
+  const jeLaden = jeMerken(innenQuellenJe, { modellAn: innenModellAn }), { I, Q, profil, heute, uhr } = K, IQ = await quellenVon(K);
+  const leser = (quellen, laden) => (ref, { kw = null } = {}) => I.innenLesen(ref, { profil, heute, uhr, q: Q, quellen, kw, jeLaden: laden, merk, an: direktAn });
+  return Object.assign(leser(IQ, jeLaden), {
+    meldungen: Array.isArray(IQ && IQ.meldungen) ? IQ.meldungen : null,
+    mitMeldungen(liste) {
+      const mit = (q) => { const o = { ...q }; if (liste) o.meldungen = liste; else delete o.meldungen; return o; }, neu = mit(IQ);
+      return leser(neu, async (d, basis, o) => (basis === neu ? mit(await jeLaden(d, IQ, o)) : jeLaden(d, basis, o)));
+    },
+  });
+}
+/** Un échec, en clair et court (jamais une pile, jamais une valeur). */
+export const grundVon = (e) => String((e && e.message) || e || "nicht gelesen").slice(0, 150);

@@ -13,11 +13,22 @@ import { haeltVon, liste, txt } from "./daten.js";
 const f = Object.freeze;
 /** La place dont l'écran voit cette règle. */
 export const SCHIRM_REGEL = f({ schicht_problem: "g2", fahrzeug_tuev_laeuft_ab: "bed.fahrzeug", fahrzeug_bedarf: "bed.fahrzeug", panne: "bed.fahrzeug", nachweis_laeuft_ab: "bed.person_regel", einweisung_fehlt: "bed.einweisung",
-  nk_bewertung_offen: "bed.einweisung", nk_frist_ueberschritten: "bed.einweisung", nk_wirksamkeit_offen: "bed.einweisung", bestand_niedrig: "bed.material", kraftstoff_offen: "bed.kraftstoff", beleg_fehlt: "bed.kraftstoff" });
+  nk_bewertung_offen: "bed.einweisung", nk_frist_ueberschritten: "bed.einweisung", nk_wirksamkeit_offen: "bed.einweisung", bestand_niedrig: "bed.material", kraftstoff_offen: "bed.kraftstoff", beleg_fehlt: "bed.kraftstoff",
+  unterkunft_fehlt: "bed.unterkunft", fahrt_nach_planaenderung: "bed.fahrt", ma_nicht_planbar: "bed.person_regel", fuehrerschein_laeuft_ab: "bed.person_regel", material_rueckgabe_ueberfaellig: "bed.material" });   // 23.12 : ces écrans existent aussi ; sans eux, une file muette disait « erreicht »
 const NK = /^nk_/;
 /** Les règles que la chaîne des Stunden mesure elle-même : le maillon qui les prouve. */
 /** Les Schichten du plan qui contredisent « erreicht », même à venir : aucune file ne les signale encore. */
-export const offeneSchichten = (regel, stand) => { const l = liste(stand && stand.schichten); return regel === "schicht_unbestaetigt" ? l.filter((s) => s.besetzt && s.stufen && s.stufen[3] !== "ja") : regel === "schicht_problem" ? l.filter((s) => !s.besetzt) : []; };
+export const offeneSchichten = (regel, stand, plan = null) => { const l = liste(stand && stand.schichten); return regel === "schicht_unbestaetigt" ? l.filter((s) => s.besetzt && s.stufen && s.stufen[3] !== "ja") : regel === "schicht_problem" ? unbesetzte(l, plan, stand && stand.fenster && stand.fenster.montag) : []; };
+/** Une ligne de l'état = une personne ; sa Schicht = semaine | bloc | jour. */
+const zelleVon = (s) => { const m = /^(.+)_(\d+)_(\d+)_[^_]+$/.exec(txt(s.id)); return m ? `${m[1]}|${m[2]}|${m[3]}` : txt(s.id); };
+/** Des SCHICHTEN, pas des personnes : sans les annulées, avec celles à qui il manque un Posten. `plan` = schichtenAusWochen ; pas lu : ce que l'état dit seul. */
+function unbesetzte(l, plan, montag) {
+  const m = new Map(), da = Array.isArray(plan) ? new Map(plan.map((s) => [s.engagementId, s])) : null;
+  for (const s of l) if (!s.besetzt) { const k = zelleVon(s), p = da && da.get(k); if (!(p && p.storniert) && !m.has(k)) m.set(k, s); }
+  if (da && montag) { const bis = new Date(Date.parse(`${montag}T00:00:00Z`) + 6 * 86400000).toISOString().slice(0, 10);
+    for (const s of plan) if (!s.storniert && s.datum >= montag && s.datum <= bis && !m.has(s.engagementId) && ((s.offenePosten || []).length || !liste(s.personen).length)) m.set(s.engagementId, { id: s.engagementId, datum: s.datum, baustelle: s.baustelle, besetzt: false, stufen: {} }); }
+  return [...m.values()];
+}
 const KETTE_REGEL = f({ schicht_unbestaetigt: 3, ln_fehlt: 5 });
 export const ortVon = (h) => (h.art === "glied" ? `g${h.nr}` : `bed.${h.key}`);
 
@@ -50,9 +61,9 @@ export function schirmStand({ je = null, schichten = null, zeit = null, geteilt 
   const alle = (profil) => { const orte = haeltVon(profil).map(ortVon); return l.filter((b) => (b.wer ? b.wer === profil : orte.includes(b.platz))); };
   // au Wochenplan, une Schicht ou un Posten sans personne n'a pas de règle : c'est « 0 unbesetzte Schichten »
   const jeRegel = (regel) => l.filter((b) => b.regel === regel || (regel === "schicht_problem" && b.platz === "g2" && !b.regel));
-  return { zeit, quelle, alle, faellig: (p) => alle(p).filter(faelligIst), anPlatz: (platz) => l.filter((b) => b.platz === platz && faelligIst(b)), jeRegel,
+  return { zeit, schichten, quelle, alle, faellig: (p) => alle(p).filter(faelligIst), anPlatz: (platz) => l.filter((b) => b.platz === platz && faelligIst(b)), jeRegel,
     belegt: (regel, stand) => {
-      const nr = KETTE_REGEL[regel]; if (offeneSchichten(regel, stand).length) return false; if (nr) { const g = liste(stand && stand.glieder).find((x) => x.nr === nr); return !g || (!!g.messung && !g.messung.nichtGelesen && !g.messung.geschaetzt && g.messung.ist != null && g.messung.abstandStunden != null && g.messung.abstandStunden <= 0 && !g.offenStunden); }
+      const nr = KETTE_REGEL[regel]; if (offeneSchichten(regel, stand, schichten).length) return false; if (nr) { const g = liste(stand && stand.glieder).find((x) => x.nr === nr); return !g || (!!g.messung && !g.messung.nichtGelesen && !g.messung.geschaetzt && g.messung.ist != null && g.messung.abstandStunden != null && g.messung.abstandStunden <= 0 && !g.offenStunden); }
       const platz = SCHIRM_REGEL[regel]; if (!platz) return true;
       const q = quelle(platz);
       return !!q && q.zustand === "voll" && !jeRegel(regel).length && !l.some((b) => NK.test(regel) && b.wer === "qm");

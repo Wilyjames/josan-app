@@ -2287,12 +2287,12 @@
    ]
   },
   "src/modules/einsatzsteuerung/components/PlanUnterkunftHinweis.jsx": {
-   "lignes": 41,
+   "lignes": 47,
    "tranches": [
     [
      1,
-     41,
-     "Puce d'avertissement de la ligne « Plan senden » (concept manque n°312, clé concept:plan_unterkunft_1214, AUS = null avant tout hook) : lit unterkunftRepository.liste() et unterkunftRegelnRepository.lesen() sous les clés de cache du module Unterkunft, calcule ohneUnterkunft (personnes loin du chantier sans logement) et affiche « ⚠ N Personen weit weg ohne Unterkunft · Senden ist trotzdem möglich. » ou « ? Unterkunft nicht geprüft » si la lecture échoue. Lecture seule, aucune écriture, aucun profil ; n'empêche pas l'envoi (voulu). Pas de défaut vu ; qR en erreur retombe silencieusement sur REGELN_STANDARD."
+     47,
+     "Puce d'avertissement de la ligne « Plan senden » (concept manque n°312, clé concept:plan_unterkunft_1214, AUS = null avant tout hook) : lit unterkunftRepository.liste() et unterkunftRegelnRepository.lesen() sous les clés de cache du module Unterkunft, calcule ohneUnterkunft (personnes loin du chantier sans logement) et affiche « ⚠ N Personen weit weg ohne Unterkunft · Senden ist trotzdem möglich. » ou « ? Unterkunft nicht geprüft » si la lecture échoue. Lecture seule, aucune écriture, aucun profil ; n'empêche pas l'envoi (voulu). Pas de défaut vu ; qR en erreur retombe silencieusement sur REGELN_STANDARD. · Nachgelesen 23.12 (Diff seit 4709fdffb8d): clé concept:v2_parcours_1222 (parcoursAn) : AN, le stand des nuits (unterkunftStand1222) remplace la puce par UnterkunftStand ; AUS, la puce d'hier. Lecture seule."
     ]
    ]
   },
@@ -2343,6 +2343,16 @@
      501,
      685,
      "Eigentum der Maßnahme en lecture seule (marque du Kasten prioritaire, sinon import, sinon « unbekannt »). Einweisung : « Umschalten » Pflicht → einweisungPflichtSetzen l.555, choix de statut → einweisungSetzen l.573 (akteur + jetzt), ImpaktVorschau. Art der Arbeit / SiPla / Unterlagen et Betra par GeduldigesFeld onCommit → textFeldSetzen l.594/l.609 ; SchichtProjektierung montée avec drole de verlaufAkteur. Bemerkungen : « Hinzufügen » → bemerkungHinzufuegen l.639. NachweisPanel (si personen !== null) avec onLnwAendern l.677 qui ne réécrit que z.lnw (F12), onNachweisAendern/onPersonAendern/onAnrAendern/onKundeAendern transmis tels quels. Écritures toutes via onAendern, citées dans D1."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/components/UnterkunftStand1222.jsx": {
+   "lignes": 18,
+   "tranches": [
+    [
+     1,
+     18,
+     "Neu, gelesen 23.12 : Ligne « Unterkunft » de « Plan senden » (concept:v2_parcours_1222, AUS : jamais montée) : lits prouvés sur nuits nécessaires, manques et nuits à vérifier par personne et par date ; avertit, ne bloque rien (« Senden ist trotzdem möglich »). Aucune écriture."
     ]
    ]
   },
@@ -2851,6 +2861,16 @@
     ]
    ]
   },
+  "src/modules/einsatzsteuerung/unterkunftStand1222.js": {
+   "lignes": 60,
+   "tranches": [
+    [
+     1,
+     60,
+     "Neu, gelesen 23.12 : PUR : ukBedarf dit qui a besoin d'un lit, maHausStatus si la nuit est couverte ; un lit n'est prouvé que si la maison n'est pas trop pleine et que le lit nommé n'a pas un autre occupant ; une personne sur deux Kästen dort une fois ; bereit = chaque nuit nécessaire prouvée, jamais pour zéro besoin. Aucune écriture."
+    ]
+   ]
+  },
   "src/modules/einsatzsteuerung/useTelefonHoch.js": {
    "lignes": 35,
    "tranches": [
@@ -2902,12 +2922,12 @@
    ]
   },
   "src/modules/einsatzsteuerung/wochePruefen.js": {
-   "lignes": 188,
+   "lignes": 202,
    "tranches": [
     [
      1,
-     188,
-     "SMART CH9 (clé smart.zwilling_woche via zwillingWocheSchalter) : simulationsKontext, WOCHE_PRUEFEN_TEXT (bouton « Diese Woche prüfen »), offenePosten (postes ouverts par Kasten/jour, total par fonction pour que la personne posée ne couvre pas le poste ouvert), zwilling (appel de machbarkeit), wochePruefen (lignes code/benoetigt/offen/fehlt/status/mobilisierbar/zuBestaetigen/vorbehalt, couplage commun wocheGemeinsam sous hotfix:machbarkeit_paar_1215), ersatzSimulieren (conflits nommés du remplaçant avant le oui, person_unbekannt). Pur, schreibt:false, aucun droit. Incohérence : l.139 le champ zuBestaetigen est rempli avec n.unsicher.length (candidats incertains non posés) alors que machbarkeit fournit n.zuBestaetigen (posés à confirmer) — le libellé « zu bestätigen » de WocheKonflikt1215 peut compter autre chose que ce qu'il dit."
+     202,
+     "SMART CH9 (clé smart.zwilling_woche via zwillingWocheSchalter) : simulationsKontext, WOCHE_PRUEFEN_TEXT (bouton « Diese Woche prüfen »), offenePosten (postes ouverts par Kasten/jour, total par fonction pour que la personne posée ne couvre pas le poste ouvert), zwilling (appel de machbarkeit), wochePruefen (lignes code/benoetigt/offen/fehlt/status/mobilisierbar/zuBestaetigen/vorbehalt, couplage commun wocheGemeinsam sous hotfix:machbarkeit_paar_1215), ersatzSimulieren (conflits nommés du remplaçant avant le oui, person_unbekannt). Pur, schreibt:false, aucun droit. Incohérence : l.139 le champ zuBestaetigen est rempli avec n.unsicher.length (candidats incertains non posés) alors que machbarkeit fournit n.zuBestaetigen (posés à confirmer) — le libellé « zu bestätigen » de WocheKonflikt1215 peut compter autre chose que ce qu'il dit. · Nachgelesen 23.12 (Diff seit 4709fdffb8d): fix:homonyme_1222 : simulationsKontext porte ersatzMaId ; ersatzNachId juge la personne par son id, et dit « Zuordnung unklar » quand un nom ne suffit pas ; ersatzSimulieren l'emprunte seulement clé AN (homonymeAn). Rien n'est écrit (schreibt: false)."
     ]
    ]
   },
@@ -3712,12 +3732,12 @@
    ]
   },
   "src/modules/ma-design/mappeSchicht.js": {
-   "lignes": 12,
+   "lignes": 15,
    "tranches": [
     [
      1,
-     12,
-     "Fonction pure mappeSchichtVon(mappe, s0) : retrouve la Schicht de la Mappe correspondant au héros de Heute, d'abord par einsatz.id puis seulement par Baustelle. Aucune écriture, aucun profil, aucun signal ; le repli par Baustelle garde le risque historique (deux Schichten même Baustelle sans id) qu'il voulait corriger, mais seulement pour les Mappen sans id."
+     15,
+     "Fonction pure mappeSchichtVon(mappe, s0) : retrouve la Schicht de la Mappe correspondant au héros de Heute, d'abord par einsatz.id puis seulement par Baustelle. Aucune écriture, aucun profil, aucun signal ; le repli par Baustelle garde le risque historique (deux Schichten même Baustelle sans id) qu'il voulait corriger, mais seulement pour les Mappen sans id. · Nachgelesen 22.12 (Diff seit de45199782): hotfix h93c (4969999fab6, « Material de demain ») : le repli par Baustelle ne vaut plus que le MÊME jour — une fonction pure de plus, andererTag(a, b), compare weekTag puis tag quand les deux côtés les portent, et le second find exige !andererTag(x.einsatz, s0) ; la recherche par einsatz.id, d'abord, reste inchangée ; deux lignes de commentaire datées (la Mappe ne porte que les Schichten d'aujourd'hui, « Mein digitaler Zwilling » demande aussi celle de demain). Aucune écriture, aucun signal, aucun profil. Banc : maHeute/__tests__/material-morgen-1222."
     ]
    ]
   },
@@ -4827,12 +4847,12 @@
    ]
   },
   "src/modules/maHeute/aufgabenQuellen.js": {
-   "lignes": 198,
+   "lignes": 201,
    "tranches": [
     [
      1,
-     198,
-     "Hooks de la liste à faire de Heute (profil mitarbeiter, Sakra pour Präsenz) : tagKurz, teamUnterweisung (groupe unterweisung offen>0 de team_gruppen_meine), aeltesteZuerst (tri des lignes datées seit), useHeuteAufgaben (lectures useKraftstoff, useAnschlaege, gruppenServer.meine désactivé en nurLesen, fahrgemeinschaftenRepository.liste, lnRepository.list ; calcule lignes Einweisung, PSA, Präsenz, Unterweisung/Aushang, Fahrgemeinschaft, Tankbeleg, Verfügbarkeit — chaque ligne n'est qu'une porte onSchicht/onTab/onProfil/onTeamGruppe/scroll), fuerDichLaden/useFuerDichKarten (repo.fuerDich, aucun appel en vue empruntée). Seul effet de bord : qc.invalidateQueries(team-gruppen-meine) l.85 (cache, pas une écriture serveur, déjà cité). Aucune écriture persistante. Remarque : le compteur done++ pour Einweisung soldée et PSA confirmée peut compter plusieurs fois la même Schicht si mappe et heute se recouvrent."
+     201,
+     "Hooks de la liste à faire de Heute (profil mitarbeiter, Sakra pour Präsenz) : tagKurz, teamUnterweisung (groupe unterweisung offen>0 de team_gruppen_meine), aeltesteZuerst (tri des lignes datées seit), useHeuteAufgaben (lectures useKraftstoff, useAnschlaege, gruppenServer.meine désactivé en nurLesen, fahrgemeinschaftenRepository.liste, lnRepository.list ; calcule lignes Einweisung, PSA, Präsenz, Unterweisung/Aushang, Fahrgemeinschaft, Tankbeleg, Verfügbarkeit — chaque ligne n'est qu'une porte onSchicht/onTab/onProfil/onTeamGruppe/scroll), fuerDichLaden/useFuerDichKarten (repo.fuerDich, aucun appel en vue empruntée). Seul effet de bord : qc.invalidateQueries(team-gruppen-meine) l.85 (cache, pas une écriture serveur, déjà cité). Aucune écriture persistante. Remarque : le compteur done++ pour Einweisung soldée et PSA confirmée peut compter plusieurs fois la même Schicht si mappe et heute se recouvrent. · Nachgelesen 23.12 (Diff seit 4709fdffb8d): useEinStand (planspiel:plan_konzept_1222) : clé AN et hors lecture seule, la liste commune « bei dir » remplace la liste, ids suffixés « -ein » ; AUS, ein = null, la liste d'hier. Aucune écriture."
     ]
    ]
   },
@@ -4887,12 +4907,12 @@
    ]
   },
   "src/modules/maHeute/components/DeinStand.jsx": {
-   "lignes": 226,
+   "lignes": 239,
    "tranches": [
     [
      1,
-     226,
-     "Carte « Dein Stand » (clé ma:zwilling_einfach_1213, profil mitarbeiter) : maEinfachAn, BUERO_WOERTER, ohneBetrag (retire les montants), DeinStandKarte (Nächste Schicht / Jetzt dran / Alles erledigt, null en nurLesen), useMaKetteDaten (lectures useFuhrpark, unterkunftRepository.liste, plan, mappe, Lage → schicht, fahrt, fahrzeug, Führerschein, Unterkunft, Material, Dokumente), DeinStandKetteKarte (naechsterSchritt, bouton ZpAktion « Öffnen » = porte), MeinZwillingSichtbar (clé ma:mein_zwilling_sichtbar_1214, bouton « Alles ansehen » → meinZwillingOeffnen, navigation), DeinStandKette. Lecture seule, aucune écriture. · Nachgelesen 21.12 (Diff seit e404b39bb1): I156 / I157c (1b043a9add, 90378ec428 ; ma:sicht_nur_ich_1219, AUS : rien) : useMaKetteDaten passe par maHeute/nurIch1219.js — la prochaine Schicht par eigeneEinsaetze(nextShifts(…), meId), la Fahrgemeinschaft par eigeneFahrgemeinschaften(fgListe, meId, name) avant fgDerSchicht, le véhicule par eigenesFahrzeug(meinFahrzeug(…), meId) (protocole sans id ou à l'id d'un autre : pas le mien), l'Unterkunft par eigeneUnterkuenfte(ukQ.data, meId) avant maUnterkunftAm. Lecture seule, profil mitarbeiter."
+     239,
+     "Carte « Dein Stand » (clé ma:zwilling_einfach_1213, profil mitarbeiter) : maEinfachAn, BUERO_WOERTER, ohneBetrag (retire les montants), DeinStandKarte (Nächste Schicht / Jetzt dran / Alles erledigt, null en nurLesen), useMaKetteDaten (lectures useFuhrpark, unterkunftRepository.liste, plan, mappe, Lage → schicht, fahrt, fahrzeug, Führerschein, Unterkunft, Material, Dokumente), DeinStandKetteKarte (naechsterSchritt, bouton ZpAktion « Öffnen » = porte), MeinZwillingSichtbar (clé ma:mein_zwilling_sichtbar_1214, bouton « Alles ansehen » → meinZwillingOeffnen, navigation), DeinStandKette. Lecture seule, aucune écriture. · Nachgelesen 21.12 (Diff seit e404b39bb1): I156 / I157c (1b043a9add, 90378ec428 ; ma:sicht_nur_ich_1219, AUS : rien) : useMaKetteDaten passe par maHeute/nurIch1219.js — la prochaine Schicht par eigeneEinsaetze(nextShifts(…), meId), la Fahrgemeinschaft par eigeneFahrgemeinschaften(fgListe, meId, name) avant fgDerSchicht, le véhicule par eigenesFahrzeug(meinFahrzeug(…), meId) (protocole sans id ou à l'id d'un autre : pas le mien), l'Unterkunft par eigeneUnterkuenfte(ukQ.data, meId) avant maUnterkunftAm. Lecture seule, profil mitarbeiter. · Nachgelesen 23.12 (Diff seit 4709fdffb8d): DeinStandKette lit la liste commune (useBeiDirStand, seulement pour la même personne) et y dépose ses maillons (teilSetzen, mémoire de la page) ; MeinWeg chargé clé planspiel:ville_terrain_1222 AN ; « Nicht gelesen » montré si une source manque ; clés AUS : la carte d'hier. Aucune écriture serveur."
     ]
    ]
   },

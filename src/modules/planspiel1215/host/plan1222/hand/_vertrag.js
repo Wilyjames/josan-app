@@ -15,6 +15,7 @@
 //
 //    <HandUebernehmen aktionen={[AKTION…]} titel? simuliertAm={ISO} erwartetStunden?={heures gagnées selon la simulation} onNeuRechnen={() => …} onFertig={(ERGEBNIS) => …} onZu? />
 //    <HandGesten objekt={{ typ, id, name?, …champs connus }} onFertig? />
+//        ( weg? = { titel, grund } : der gewählte Weg und sein Grund, im Verlauf gemerkt )
 //
 //    await handPlan(aktionen, { simuliertAm })  → PLAN     (lit seulement ; n'écrit rien)
 //    await handAusfuehren(PLAN, { ja: true })   → ERGEBNIS (relit d'abord ; un pas dont l'état a changé ne part pas)
@@ -32,7 +33,7 @@ export const PLAN_KONZEPT_SCHALTER = "planspiel:plan_konzept_1222";
 
 /** Les actions que la main connaît. */
 export const ART = Object.freeze({
-  ersatz: "plan.ersatz", besetzen: "plan.besetzen", weitergeben: "ablauf.weitergeben", planSenden: "plan.senden", bestaetigen: "schicht.bestaetigen",
+  ersatz: "plan.ersatz", besetzen: "plan.besetzen", weitergeben: "ablauf.weitergeben", ketteSchritt: "kette.schritt", ketteAbbrechen: "kette.abbrechen", planSenden: "plan.senden", bestaetigen: "schicht.bestaetigen",
   fahrzeug: "fahrzeug.zuordnen", mitfahren: "fahrt.mitfahren", aussteigen: "fahrt.aussteigen", fahrer: "fahrt.fahrer",
   belegen: "unterkunft.belegen", belegungAendern: "unterkunft.aendern", ausziehen: "unterkunft.ausziehen",
   nachtragErfassen: "nachtrag.erfassen", nachtragStatus: "nachtrag.status",
@@ -53,6 +54,7 @@ export const WERTE = Object.freeze({
   "plan.ersatz": "weekTag block tag pi abwesender ersatz ersatzMaId?",
   "plan.besetzen": "weekTag block tag pi name maId? statt?",      // Zelle frei, oder `statt` = die Person, die raus geht ; keine gemeldete Abwesenheit nötig
   "ablauf.weitergeben": "ketteId nr",                            // nr = der Schritt, der « wartet » oder den ich gerade trage
+  "kette.schritt": "ketteId schritt", "kette.abbrechen": "ketteId grund",   // schritt = der Code (« bestaetigung_anfordern ») ; ein Ja gilt nur für diesen Schritt
   "plan.senden": "weekTag",
   "schicht.bestaetigen": "weekTag block tag pi name grund quelle",
   "fahrzeug.zuordnen": "fahrzeugId mitarbeiterId? mitarbeiterName? grund?",

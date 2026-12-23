@@ -37,7 +37,7 @@ export function UebungMinute({ woche, personen, ausfall, heute = "", merk = {}, 
             </div>); })}
         </div>
         {r ? <p className="pl-satz" role="status" data-uebung-stand="">{`${r.richtig} von ${r.von} richtig. Gerechnet wie „Jemand fällt aus“, auf deiner Kopie.`}</p>
-          : <button type="button" className="pl-kn haupt" data-uebung="loesen" disabled={!alle} onClick={() => setU({ ...u, geloest: true })}>Mit Josan vergleichen</button>}
+          : <button type="button" className="pl-kn haupt" data-uebung="loesen" disabled={!alle} title={alle ? undefined : "Erst jede Zeile beantworten."} onClick={() => setU({ ...u, geloest: true })}>Mit Josan vergleichen</button>}
         {r && a.nichtGelesen.length ? <p className="pl-hinweis">{`Nicht gelesen: ${a.nichtGelesen.join(", ")}`}</p> : null}
         {r && u.nr + 1 < u.aufgaben.length ? <button type="button" className="pl-kn" data-uebung="weiter" onClick={() => setU({ ...u, nr: u.nr + 1, antworten: {}, geloest: false })}>Nächster Fall</button> : null}
       </>}

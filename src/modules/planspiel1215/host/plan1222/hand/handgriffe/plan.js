@@ -19,11 +19,27 @@ export async function wocheStellen(p, tag) {
   for (let i = 0; i < 20; i += 1) { await p.warten(150); if (da()) return da(); }
   throw new HandNein("Die App konnte nicht prüfen, ob der Ersatz eingeplant werden darf. Nichts wurde geändert.");
 }
+/** La chaîne a écrit le plan : la semaine ouverte dans l'app reprend SEULEMENT cette case ; on attend qu'elle montre `name` (le pas suivant, Plan senden, la lit). */
+export async function wocheNachziehen(p, f, w, r, name) {
+  if (!f || typeof f.updateWeek !== "function") return;
+  const m = await p.plan();
+  f.updateWeek(w.weekTag, (x) => m.uebernehmen(x, r.woche, ort(w), (r.ergebnis || {}).nachher || null));
+  for (let i = 0; name && i < 20; i += 1) { const x = wocheApp(p, w.weekTag); if (!x || gleich((m.lage(x, ort(w)) || {}).abwesender, name)) break; await p.warten(150); }
+}
 export const abwesendGemeldet = (liste, name, tag) => liste.some((a) => a && gleich(a.name, name) && !a.deletedAt && !["abgelehnt", "storniert"].includes(txt(a.status))
   && (!tag || (txt(a.von) && txt(a.von) <= tag && tag <= (txt(a.bis) || txt(a.von)))));
 
 /** « Achtung: … weniger als 11 Stunden Ruhe » pour la phrase du geste ; "" si une étape avant change déjà cette semaine (jugé alors par la porte) ou si rien n'est lisible. */
 export async function ruheVorher(p, w, name, feld) {
+  return [await neinVorher(p, w, name, feld), await nurRuhe(p, w, name, feld)].filter(Boolean).join(" ");
+}
+/** « hat diese Schicht schon abgelehnt » : la réponse enregistrée à CETTE place ; pas lue → rien n'est affirmé. */
+async function neinVorher(p, w, name, feld) {
+  if (!txt(name) || typeof p.einplanen !== "function") return "";
+  try { const e = await p.einplanen(), n = typeof e.hatAbgelehnt === "function" ? await e.hatAbgelehnt(wocheApp(p, w.weekTag), w, name, feld) : null; return n ? `Achtung: ${name} hat diese Schicht schon abgelehnt${n.am ? ` (${datum(n.am)})` : ""}${n.grund ? `. Grund: ${n.grund.replace(/\.+$/, "")}` : ""}.` : ""; } catch { return ""; }
+}
+async function nurRuhe(p, w, name, feld) {
+  if (typeof p.fenster !== "function") return "";
   const f = p.fenster() || {}, week = wocheApp(p, w.weekTag);
   if (!txt(name) || !week || typeof p.einplanen !== "function" || (p.davor || []).some((a) => { const x = (a && a.werte) || {}; return gleich(x.statt, name) || gleich(x.abwesender, name); })) return "";
   try { const e = await p.einplanen(); return typeof e.ruheAchtung === "function" ? e.ruheAchtung({ week, ...ort(w), name, wochen: f.weeks, feld }) : ""; } catch { return ""; }
@@ -63,10 +79,7 @@ export const ersatz = {
     if (!st || !st.freigabe) neinWenn(await m.ketten.freigeben({ ketteId: id, schritte: ["plan_ersetzen"], von, drole }));
     const r = neinWenn(await m.ketten.schrittAusfuehren({ ketteId: id, schritt: "plan_ersetzen", von, drole, woche, darfEingeplant: (x) => eingeplantUrteil(p.fenster() || f, x, w.weekTag).ok }));
     if (r.art === "fehlgeschlagen") throw new HandNein(r.fehler && r.fehler.text);
-    if (r.woche) {
-      f.updateWeek(w.weekTag, (x) => m.uebernehmen(x, r.woche, ort(w), (r.ergebnis || {}).nachher || null));
-      for (let i = 0; i < 20; i += 1) { const x = wocheApp(p, w.weekTag); if (!x || gleich((m.lage(x, ort(w)) || {}).abwesender, w.ersatz)) break; await p.warten(150); }   // le pas suivant (Plan senden) lit la semaine de l'app
-    }
+    if (r.woche) await wocheNachziehen(p, f, w, r, w.ersatz);
     return { merk: { ketteId: id }, hinweis: "Die weiteren Schritte (Bescheid, Fahrt, Unterkunft) stehen in der Kette « Ersatz » und brauchen je ein eigenes Ja." };
   },
   async rueck(w, merk, p) {
@@ -74,7 +87,7 @@ export const ersatz = {
     const r = neinWenn(await m.ketten.schrittZurueckziehen({ ketteId: merk.ketteId, schritt: "plan_ersetzen", grund: RUECK_GRUND, von: wer.name, drole: wer.drole, woche }));
     if (r.art === "fehlgeschlagen" || r.fehler) throw new HandNein(r.fehler && r.fehler.text);
     const f = p.fenster();
-    if (r.woche && f && f.updateWeek) f.updateWeek(w.weekTag, (x) => m.uebernehmen(x, r.woche, ort(w), (r.ergebnis || {}).nachher || null));
+    if (r.woche) await wocheNachziehen(p, f, w, r, "");
   },
   ziel: planZiel, zielName: "Wochenplan",
 };
@@ -107,7 +120,10 @@ export const planSenden = {
     s.melden(woche, lage);
     // la garde de l'app (Nachweis, absence, refus) peut avoir écarté quelqu'un : qui n'a rien reçu est nommé, jamais « erledigt » pour tous
     for (let i = 0; i < 20 && p.fenster().waState === f.waState; i += 1) await p.warten(150);
-    const da = new Set(s.lage({ week: wocheApp(p, w.weekTag) || woche, waState: p.fenster().waState, stammdaten: f.stammdaten }).zuSenden), ohne = lage.zuSenden.filter((n) => da.has(n));
+    const fehlen = (x) => { const da = new Set(s.lage({ week: x, waState: p.fenster().waState, stammdaten: f.stammdaten }).zuSenden); return lage.zuSenden.filter((n) => da.has(n)); };
+    let ohne = fehlen(wocheApp(p, w.weekTag) || woche);
+    // l'envoi écrit aussi sa copie dans la semaine du SERVEUR ; la semaine de l'écran la reçoit plus tard : au deuxième envoi, elle seule dirait « 0 von 2 » alors que tout est parti
+    if (ohne.length) { const x = await Promise.resolve(p.woche(w.weekTag)).catch(() => null); if (x) ohne = fehlen(x).filter((n) => ohne.includes(n)); }
     return ohne.length ? { teil: true, hinweis: `Gesendet an ${lage.zuSenden.length - ohne.length} von ${lage.zuSenden.length}. Nicht gesendet an: ${ohne.join(", ")}.` } : { hinweis: `Gesendet an ${lage.zuSenden.length} von ${lage.zuSenden.length}.` };
   },
   ziel: (w) => ({ view: "plan", weekTag: w.weekTag }), zielName: "Wochenplan",

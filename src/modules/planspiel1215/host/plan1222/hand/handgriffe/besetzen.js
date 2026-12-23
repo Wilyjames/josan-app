@@ -83,7 +83,7 @@ export const besetzen = {
     if (!l.person) {
       const best = e.bestaetigung(f.wocheFertig), seit = best.marke();
       let r;
-      try { r = await e.schreiben({ weeks: () => [nurDieseZeile(woche, O)], stammdaten: () => f.stammdaten, darf: f.darf, updateWeek: (i, mut) => f.updateWeek(w.weekTag, mut), bestaetigung: best })({ was: "plane", person: w.name, ort: l.baustelle, zeit: { iso: l.datum }, funktion: l.funktion, von: wer.name }); }
+      try { r = await e.planSchreiben({ weeks: () => [nurDieseZeile(woche, O)], stammdaten: () => f.stammdaten, darf: f.darf, updateWeek: (i, mut) => f.updateWeek(w.weekTag, mut), bestaetigung: best })({ was: "plane", person: w.name, ort: l.baustelle, zeit: { iso: l.datum }, funktion: l.funktion, von: wer.name }); }
       catch (x) { if (["nicht_bestaetigt", "wartet_auf_verbindung"].includes(x && x.code)) throw new HandUnklar(x.message); throw x; }
       const b = await best.warten(w.weekTag, seit);
       if (!b || b.ok !== true) throw b && b.hart ? new HandNein(b.refus.text) : new HandUnklar(txt(b && b.refus && b.refus.text));

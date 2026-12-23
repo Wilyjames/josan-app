@@ -1,12 +1,88 @@
-// Modèle à suivre (script d'origine : ausfuhr/s1.js). Les sources du Planspiel de l'app, lues une fois : Q, ST, I, IQ.
+// Les sources du Planspiel de l'app, lues une fois : Q, ST, I, IQ (script d'origine : ausfuhr/s1.js), et QSTAND : ce qui n'est pas lu, avec son motif.
+//
+// LECTURE SEULE. Deux lectures de l'app écrivent au passage (zwilling_fakten), et une page en direct qui écrit dans une table qu'elle écoute
+// se réveille elle-même sans fin. Ici, sans ces deux gestes :
+//  · leitstandLesen sans le préavis (zwilling_vorwarnung_melden) : `vorwarnungMelden: null`, comme le fait déjà Josan (assistent/wissen) ;
+//  · « Mein Zwilling » par sa lecture pure (zwilling_mein_zwilling_profil_lesen), sans le miroir d'avant (…_spiegeln) : la file telle que l'app l'a laissée.
+import { LEITUNG } from '../rechte.js'
+import { trifft } from '../lauf.js'
+import { direktAn } from '../schalterDirekt.js'
+import { torLaden, kurzSpur } from './woche.js'
+const kv = (...k) => k.map((x) => 'app_state#' + (/^(app|plan):/.test(x) ? x : 'state:' + x))
+const ABWESEND = kv('antraege'), VERTRETUNG = ['zwilling_profil_traeger', 'zwilling_vertretung', 'tagesbericht_fenster', 'tagesbericht_tage', ...ABWESEND]
+const FUNKTIONEN = ['tagesbericht_ablaeufe', 'tagesbericht_funktionen', 'tagesbericht_funktion_abteilungen', 'tagesbericht_zuordnungen', 'tagesbericht_absagen']
+const MOTOR = ['netz_motor_stufen', 'netz_motor_einstellungen', 'netz_motor_vorgaenge', 'netz_motor_aktionen', 'netz_steuerung_versionen', 'netz_signal_schwellen', 'netz_echt_alles', 'netz_echt_entscheidung', 'netz_eskalation_ketten']
+/** Les droits et les clés : tout se relit. */
+export const FUER_ALLE = ['app_config', 'role_permissions', 'rechte_je_konto', 'zwilling_vertretung_recht']
+/** Par source de l'app, les tables et les clés dont SA réponse dépend (relevé dans les fonctions de la base, 23.12. ; gleich.mjs le redit). Une source absente d'ici est toujours relue. */
+export const HAENGT_AN = {
+  soll: ['zwilling_soll'],
+  regler: [...VERTRETUNG, ...kv('koordination'), 'tagesbericht_ablaeufe', 'zwilling_autonomie', 'zwilling_frist', 'zwilling_katalog', 'zwilling_regler_soll', 'zwilling_regler_verlauf', 'zwilling_selbststaendigkeit', 'zwilling_szenario'],
+  selbst: ['netz_motor_stufen', 'zwilling_autonomie', 'zwilling_katalog', 'zwilling_schutz_regler', 'zwilling_selbststaendigkeit'],
+  autonomie: ['zwilling_autonomie', 'zwilling_autonomie_messung', 'zwilling_katalog', 'zwilling_selbststaendigkeit'],
+  meinZwilling: [...VERTRETUNG, ...FUNKTIONEN, ...kv('ketten', 'koordination'), 'tagesbericht_auftraege', 'tagesbericht_auftrag_empfang', 'tagesbericht_signale', 'zwilling_fakten', 'zwilling_katalog', 'zwilling_selbststaendigkeit'],
+  dossiers: [...kv('ketten', 'koordination'), 'tagesbericht_ablaeufe', 'tagesbericht_funktionen'],
+  modelle: ['tagesbericht_ablaeufe'],
+  leitstand: ['plan_wochen', 'plan_bloecke', 'schichten', 'schicht_zeilen', 'zuweisungen', 'zwilling_soll', 'zwilling_fakten', 'zwilling_frist', 'zwilling_kette_woche', 'zwilling_messung_geste', 'zwilling_szenario', 'push_subscriptions', 'ln_mail_einstellungen', 'client_fehler_zaehler',
+    ...kv('plan:*', 'app:stammdaten', 'ln', 'ist', 'durchfuehrung', 'anwesen', 'monatsabschluss', 'koordination', 'nachtraege', 'projekte', 'rechnreg', 'rechnungzuordnung', 'sonstige_antraege',
+      'conf', 'conf2', 'antraege', 'fuelreq', 'notation', 'fuhrpark', 'nichtkonformitaeten', 'material', 'unterkunft', 'unterkunft_vertraege', 'fahrgemeinschaften')],   // Ersatz lit les réponses ; les Messungen, le reste de cette ligne
+  eskalation: ['netz_eskalation_ketten', 'netz_eskalation_versionen', 'netz_motor_einstellungen', 'netz_steuerung_versionen', 'netz_echt_alles', 'tagesbericht_ablaeufe', 'tagesbericht_funktionen'],
+  draehte: ['tagesbericht_draht_entscheidungen'],
+  netzVerlauf: [...VERTRETUNG, ...FUNKTIONEN, ...MOTOR, ...kv('ketten', 'koordination'), 'tagesbericht_netz_vorschlaege'],
+  verteilung: [...VERTRETUNG, 'zwilling_katalog'],
+  ereignisStarts: [...FUNKTIONEN, 'n3_ereignis_start', 'netz_motor_vorgaenge', 'tagesbericht_netz_vorschlaege'],
+  katalog: [...VERTRETUNG, 'zwilling_katalog', 'zwilling_katalog_verlauf'],
+  verteilungLesung: ['netz_profil_verteilung_versionen', 'tagesbericht_ablaeufe', 'tagesbericht_funktionen'],
+}
+const TOR = kv('conf', 'conf2'), STAMM = kv('app:stammdaten')
+/** Les sources à relire après ces changements ; null = toutes. `unklar` : celles qui n'étaient pas (bien) lues la dernière fois. */
+export function zuLesen(alle, geaendert, unklar = []) {
+  if (!geaendert || geaendert.some((y) => FUER_ALLE.some((x) => trifft(x, y)))) return null
+  return alle.filter((n) => unklar.includes(n) || !HAENGT_AN[n] || geaendert.some((y) => HAENGT_AN[n].some((x) => trifft(x, y))))
+}
+
+/** La table des lecteurs de l'app, sans ses deux gestes d'écriture. */
+export async function leserOhneSchreiben(K) {
+  const [{ LESER }, { haltendeLeser, QUELLE_NAME, quellenHaltenAn, quellenStand }, { warumNull }, { leitstandLesen, leitstandPorten }, { leitstandVorziehen }, { meinZwillingProfilLesen }, { schlangeSchirmeAn }, { tagesberichtRepository }, { vorabGesperrt, bueroSitzung }] = await Promise.all([
+    import('../../../planspiel1215/host/quellen.js'), import('../../../planspiel1215/host/plan1222/quellen/halten.js'), import('../../../planspiel1215/host/plan1222/quellen/warum.js'), import('../../../zwillingRegler/leitstand/laden.js'), import('../../../planspiel1215/host/schnell1222.js'),
+    import('../../../zwillingRegler/q2/meinZwillingProfil.js'), import('../../../zwillingRegler/q2/useSchlange.js'), import('../../../tagesbericht/repository.js'), import('../../../zwillingRegler/freigabe1216.js')])
+  const meinRein = { meinZwillingLesen: () => tagesberichtRepository.meinZwillingLesen(), async meinZwillingProfilLesen() { const { data, error } = await K.sb.rpc('zwilling_mein_zwilling_profil_lesen', {}); return error ? { fehler: String(error.message || 'nicht gelesen'), code: error.code || '' } : data } }
+  const eigene = haltendeLeser({
+    leitstand: ({ profil, heute }) => leitstandLesen(heute, { profil, vorziehen: leitstandVorziehen, porten: { ...leitstandPorten(), vorwarnungMelden: null } }),
+    meinZwilling: () => (vorabGesperrt('tagesbericht_mein_zwilling_lesen', {}, bueroSitzung) || !schlangeSchirmeAn() ? meinRein.meinZwillingLesen() : meinZwillingProfilLesen(meinRein)),
+  }, warumNull)
+  return { leser: { ...LESER, ...eigene }, warumNull, QUELLE_NAME, quellenHaltenAn, quellenStand }
+}
+
 export const teil = {
-  name: 'quellen', braucht: [], liefert: ['Q', 'ST', 'I', 'IQ'],
-  tabellen: ['plan_wochen', 'schichten', 'schicht_zeilen', 'schicht_bestaetigungen', 'ist_zeiten', 'zeitbefunde', 'app_state', 'kv_zeilen'],
-  async rechne(K) {
-    const [{ quellenLesen }, I] = await Promise.all([import('../../../planspiel1215/host/quellen.js'), import('../../../planspiel1215/host/innen.js')])
-    const Q = await quellenLesen({ profil: K.profil, heute: K.heute })
-    const ST = await I.innenStammdatenLesen()
-    const IQ = I.innenQuellen(Q, { stammdatenMitarbeiter: ST.mitarbeiter || null, baustellenNamen: ST.carnet || null })
-    return { Q, ST, I, IQ }
+  name: 'quellen', eilig: true, braucht: [], liefert: ['Q', 'ST', 'I', 'IQ', 'QSTAND'],
+  tabellen: [...new Set([...FUER_ALLE, ...Object.values(HAENGT_AN).flat(), ...TOR, ...STAMM])],
+  // l'heure de la lecture n'est pas un changement ; la porte de confirmation et la Durchführung, posées dans l'app, en sont un
+  egal: ['Q.leitstand.stand', 'Q.leitstand.messung.seit', 'Q.leitstand.soll.gelesen_am', 'Q.meinZwilling.schlange.gelesen_am', 'Q.soll.gelesen_am', 'Q.verteilung.gelesenAm'],
+  spur: (K) => K.quellenSpur || '',
+  async rechne(K, { geaendert = null, alt = null } = {}) {
+    const [{ quellenLesen }, I, w] = await Promise.all([import('../../../planspiel1215/host/quellen.js'), import('../../../planspiel1215/host/innen.js'), leserOhneSchreiben(K)])
+    // après un changement : seulement les sources qui en dépendent, et celles qui n'étaient pas lues ; les autres gardent leur réponse
+    const nur = alt ? zuLesen(Object.keys(w.leser), geaendert, alt.QSTAND.filter((x) => x.zustand !== 'kein_recht' && x.zustand !== 'aus').map((x) => (x.quelle === 'durchfuehrung' ? 'leitstand' : x.quelle))) : null, neu = nur ? Object.fromEntries(nur.map((n) => [n, w.leser[n]])) : w.leser
+    // la porte de confirmation d'abord en place : sans elle « bestätigt » se calcule faux ; elle tombe, le reste se lit quand même
+    const [Q1, tor, ST] = await Promise.all([quellenLesen({ profil: K.profil, heute: K.heute, leser: neu }), torLaden(K).then((t) => t, (e) => ({ e })), !nur || geaendert.some((y) => trifft(STAMM[0], y)) || !alt.ST.mitarbeiter ? I.innenStammdatenLesen() : alt.ST])
+    const Q = nur ? { ...alt.Q, ...Q1 } : Q1
+    // « Durchgeführt » se compte dans toute l'app par un état que seul l'écran de la Durchführung pose : sans lui, une maison dirait 0 au lieu de 3 (K9)
+    const durch = Q.leitstand && Q.leitstand.wahr && Q.leitstand.wahr.durch
+    if (durch) (await import('../../../../lib/woche.js')).setDurchfuehrung(durch)
+    K.quellenSpur = `${tor.spur || '-'}|${kurzSpur(durch || null)}`
+    const IQ = I.innenQuellen(Q, { stammdatenMitarbeiter: ST.mitarbeiter || null, baustellenNamen: ST.carnet || null, an: direktAn })
+    // ce qui manque, ou ne tient que par sa dernière valeur : dit avec son motif et, s'il y en a une, l'heure de cette valeur
+    const gut = ['gelesen', 'leer'], stand = w.quellenHaltenAn() ? new Map(w.quellenStand().map((s) => [s.quelle, s])) : new Map()
+    const QSTAND = Object.keys(w.leser).map((n) => {
+      const s = stand.get(n); if (s) return gut.includes(s.zustand) ? null : { quelle: n, name: s.name, zustand: s.zustand, grund: s.grund, gelesenAm: s.gelesenAm || null, ...(s.teile ? { teile: s.teile } : {}) }
+      if (Q[n] != null) return null
+      const m = w.warumNull(n, K.profil); return { quelle: n, name: w.QUELLE_NAME[n] || 'Weitere Daten', zustand: m ? m.zustand : 'nicht_gelesen', grund: m ? m.grund : 'fehler', gelesenAm: null }
+    }).filter(Boolean)
+    if (!durch && !QSTAND.some((x) => x.quelle === 'leitstand')) QSTAND.push({ quelle: 'durchfuehrung', name: 'Durchführung', zustand: 'nicht_gelesen', grund: 'fehler', gelesenAm: null })
+    if (tor.e) QSTAND.push({ quelle: 'bestaetigung', name: 'Bestätigungen der Schichten', zustand: 'nicht_gelesen', grund: 'fehler', gelesenAm: null })
+    // la somme de la paie déposée par Baustelle est à la direction seule (AFFECTATION-1223, COORD2) : aux autres profils, les lecteurs des maisons ne la demandent pas
+    if (!LEITUNG.includes(K.profil) && IQ && typeof IQ === 'object') IQ.ohneLohnSumme = true
+    return { Q, ST, I, IQ, QSTAND }
   },
 }

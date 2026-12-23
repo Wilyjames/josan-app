@@ -34,8 +34,8 @@ describe("aplatir, sans rien inventer", () => {
   it("lnStaende : la clé « |box » n'est pas un jour ; la raison seulement avec l'écran LN ; une pièce qui ne compte pas est ignorée", () => {
     const roh = { "w51|0|0": { st: "abgelehnt", motiv: "unleserlich", by: "Bert Beispiel", fileName: "geheim.pdf", ts: "2026-12-15T10:00:00Z", zeitraum: { von: "2026-12-14", bis: "2026-12-15" } }, "w51|0|box": { von: "2026-12-14" }, "w99|0|0": { st: "hochgeladen" }, "w51|0|1": { st: "digital" } };
     const o = { zaehltNicht: (x) => x.st === "digital" };
-    expect(lnStaendeFlach(WEEKS, roh, o)).toEqual([{ montag: MO, bi: 0, d: 0, st: "abgelehnt", von: "2026-12-14", bis: "2026-12-15", am: "2026-12-15" }]);
-    expect(lnStaendeFlach(WEEKS, roh, { ...o, mitMotiv: true })[0].motiv).toBe("unleserlich");
+    expect(lnStaendeFlach(WEEKS, roh, o)).toEqual([{ montag: MO, bi: 0, d: 0, st: "abgelehnt", von: "2026-12-14", bis: "2026-12-15", am: "2026-12-15", motivZu: true }]);   // la raison existe peut-être, elle n'est pas pour ce profil
+    expect(lnStaendeFlach(WEEKS, roh, { ...o, mitMotiv: true })[0].motiv).toBe("unleserlich"); expect(lnStaendeFlach(WEEKS, roh, { ...o, mitMotiv: true })[0].motivZu).toBeUndefined();
     expect(JSON.stringify(lnStaendeFlach(WEEKS, roh, { mitMotiv: true }))).not.toMatch(/Bert|geheim/);
   });
   it("lnDigital : signé ou à signer, par la Schicht que la pièce porte", () => {
@@ -47,7 +47,7 @@ describe("aplatir, sans rien inventer", () => {
 
 describe("innenW1Quellen", () => {
   const basis = { weeks: WEEKS, mitarbeiter: [{ id: "m1", name: "Anna Muster" }] };
-  const spione = () => Object.fromEntries(["bestaetigungen", "durchfuehrung", "lnStaende", "lnDigital", "sperren", "kontoMa", "fotos", "rechnungsdateien", "unterschriftsdokumente"].map((n) => [n, vi.fn(async () => [])]));
+  const spione = () => Object.fromEntries(["bestaetigungen", "durchfuehrung", "lnStaende", "lnDigital", "sperren", "nachweise", "kontoMa", "projektStunden", "fotos", "rechnungsdateien", "unterschriftsdokumente"].map((n) => [n, vi.fn(async () => [])]));
   const darf = async (p) => Object.fromEntries(BEREICHE.map((b) => [b, darfSchreiben(b, p, null)]));
   it("clé AUS, autre domaine ou aucun écran : le même objet, aucune lecture", async () => {
     for (const [d, o] of [["wochenplan", { an: () => false, rechte: ["plan"] }], ["finanzen", { an, rechte: ["plan"] }], ["wochenplan", { an, rechte: ["home"] }], ["wochenplan", { an: () => { throw new Error("x"); }, rechte: ["plan"] }]]) {
@@ -59,7 +59,7 @@ describe("innenW1Quellen", () => {
   it("AN : chaque domaine reçoit ses sources, une lecture tombée reste absente, une source déjà posée garde la main", async () => {
     for (const [d, namen] of Object.entries(W1_QUELLEN)) {
       const lesen = spione(); lesen.lnStaende = vi.fn(async () => { throw new Error("weg"); }); lesen.lnDigital = vi.fn(async () => null);
-      const r = await innenW1Quellen(d, { ...basis, durchfuehrung: [{ x: 1 }] }, { an, rechte: ["plan", "berichte", "stamm"], profil: "chefin", lesen, darf });
+      const r = await innenW1Quellen(d, { ...basis, durchfuehrung: [{ x: 1 }] }, { an, rechte: ["plan", "berichte", "stamm", "projekte"], profil: "chefin", lesen, darf });
       expect(r.durchfuehrung).toEqual([{ x: 1 }]);
       expect(lesen.durchfuehrung).not.toHaveBeenCalled();
       expect("lnStaende" in r || "lnDigital" in r).toBe(false);

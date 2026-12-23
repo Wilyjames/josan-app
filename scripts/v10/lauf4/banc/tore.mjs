@@ -265,6 +265,9 @@ export async function torAufloesen(name, { torDatei = null } = {}) {
     versucht.push(kandidat);
     const mod = await modulLaden(kandidat);
     const objekt = mod[repository] || (mod.default && mod.default[repository]) || null;
+    // 23.12.2026 : un fichier trouvé par le seul nom de la MÉTHODE ne prouve rien sur « xRepository.schreiben ». Le jour où un module a
+    // exporté un `schreiben` à lui (plan1222/regler/schreiben.js), toute porte inconnue de ce nom se jouait sur lui. L'objet nommé est exigé.
+    if (!objekt && /Repository$/.test(repository || "") && !dateienMitNamen(repository).includes(kandidat)) continue;
     const fn = objekt ? objekt[methode] : mod[methode];
     if (typeof fn !== "function") continue;
     return { name, repository, methode, fn: objekt ? (...a) => fn.apply(objekt, a) : fn,

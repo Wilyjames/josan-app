@@ -16,13 +16,15 @@ export const STUFEN = Object.freeze([
 export const AUSGANG = Object.freeze({ name: "Geschäftsführung", domaene: "profil/chefin" });
 /** La pièce des contenus d'aujourd'hui (Abläufe, gestes, signaux, objets d'avant) : la première règle qui convient, sinon la dernière. */
 export const INHALT_ORT = Object.freeze([[/zuordn|kosten|beleg/i, "zuordnen"], [/rechnung|erl[öo]s|abrechn|\bln\b|leistungsnachweis|zahlung/i, "ohne_rechnung"], [/defizit|rentab|marge/i, "defizit"], [/befund|entscheid|pr[üu]f|signal|unvollst/i, "befund"], [/./, "vollstaendig"]]);
-const PAIE = /lohn|gehalt|vorschuss|abzug|sozialvers/i;
 
+/** La paie n'a pas de place ici, même si une source la laissait passer (« Vorschuss » d'un Kraftstoff est un vrai coût : l'extrait a déjà tranché). */
+const PAIE = /lohn|gehalt|abzug|sozialvers/i;
+const zielVon = (p) => p.ziel || (txt(p.vorschlag) ? "baustelle" : "fehlt");
 const kosten = (k, p) => objekt({
-  id: `kosten:${txt(p.id)}`, art: "beleg", name: txt(p.bezeichnung) || "Kosten", stufe: "zuordnen", zustand: "offen", grund: [`${euro(p.betrag) || "Betrag fehlt"} ohne Baustelle`, txt(p.vorschlag) && `Vorschlag: ${txt(p.vorschlag)}`],
-  verantwortlich: "Statistik und Rechnung", links: [txt(p.vorschlag) && k.bau(p.vorschlag)], bedingungen: [bedingung("betrag", "Betrag bekannt", !!euro(p.betrag)), bedingung("baustelle", "Baustelle zugeordnet", false)],
-  fuenf: { getan: deDatum(p.datum) ? `Entstanden am ${deDatum(p.datum)}` : null, beweise: euro(p.betrag), fehlt: "Zuordnung zu einer Baustelle" },
-  gesten: [txt(p.vorschlag) && k.geste("uebernehmen", "Vorschlag übernehmen", "statzuord", { bereich: "kosten" }), k.geste("zuordnen", "Manuell zuordnen", "statzuord", { bereich: "kosten" })],
+  id: `kosten:${txt(p.id)}`, art: "beleg", name: txt(p.bezeichnung) || "Kosten", stufe: "zuordnen", zustand: "offen", grund: [euro(p.betrag) || "Betrag fehlt", zielVon(p) === "fehlt" ? "Baustelle fehlt" : `Vorschlag: ${txt(p.vorschlag) || (p.ziel === "keine" ? "nicht umlegen" : "auf alle Baustellen verteilen")}`],
+  verantwortlich: "Statistik und Rechnung", links: [txt(p.vorschlag) && k.bau(p.vorschlag)], bedingungen: [bedingung("betrag", "Betrag bekannt", !!euro(p.betrag)), bedingung("ziel", "Vorschlag vorhanden", zielVon(p) !== "fehlt"), bedingung("entschieden", "Zuordnung entschieden", false)],
+  fuenf: { getan: deDatum(p.datum) ? `Entstanden am ${deDatum(p.datum)}` : null, beweise: euro(p.betrag), fehlt: "Entscheidung über die Zuordnung" },
+  gesten: [zielVon(p) !== "fehlt" && k.geste("uebernehmen", "Vorschlag übernehmen", "statzuord", { bereich: "kosten" }), k.geste("zuordnen", "Manuell zuordnen", "statzuord", { bereich: "kosten" })],
 });
 function befund(k, b) {
   const f = isoTag(b.frist) || null, spaet = f && k.tag && f < k.tag;
@@ -44,5 +46,5 @@ export function modell(ein = {}) {
     }),
     ...liste(B).filter((b) => txt(b.id) && (b.status === "offen" || b.status === "in_arbeit")).map((b) => befund(k, b)),
   ].filter(Boolean);
-  return modellBauen(k, { frage: "Stimmen die Zahlen jeder Baustelle?", stufen: STUFEN, ausgang: AUSGANG, orte: INHALT_ORT, objekte });
+  return modellBauen(k, { frage: "Stimmen die Zahlen jeder Baustelle?", stufen: STUFEN, leer: "statistiker", ausgang: AUSGANG, orte: INHALT_ORT, objekte });
 }

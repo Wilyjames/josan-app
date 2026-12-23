@@ -289,7 +289,15 @@ const DYNAMISCHE_STELLEN = [
   //  null et rien n'est lu ni écrit (pas de clé d'appareil). Préfixe « pj:fa1:telefon: » admis le même jour
   //  (sammler.js). Valeur : un numéro de téléphone, contrôlé par telefonOk — lu, sain.
   // 21.12.2026 (h79, fix:planspiel_flux_sinn_1221) : BLICK_SPEICHER vaut la constante « planspiel.betrieb.letzterBlick » (même fichier), préfixe admis « planspiel. » — lu, sain.
+  // 22.12.2026 (réunion h94) : `lies(k)` de ville-fristen/bestand.js ne reçoit que BLICK + le profil (« josan:ville_fristen_blick:<profil> », admis) ;
+  //  valeur : identifiants, limites et empreintes (merkenAus) — lu, sain.
+  "modules/planspiel1215/host/plan1222/ville-fristen/bestand.js  k",
   "modules/planspiel1215/host/planspiel.gen.js  BLICK_SPEICHER",
+  // 23.12.2026 (h96) : AN_MARKE et ABLAGE sont des constantes de geste/vertrag.js et regeln/vertrag.js (« josan-planspiel-geste », « …-geste-an »,
+  //  « josan-planspiel-einstellen-an »), préfixes admis ; valeurs : « 1 », ou les identifiants d'un choix, pris une fois — lu, sain.
+  "modules/planspielFassung/geste/GesteEmpfang.jsx  AN_MARKE",
+  "modules/planspielFassung/geste/vertrag.js  ABLAGE",
+  "modules/planspielFassung/regeln/EinstellenEmpfang.jsx  AN_MARKE",
   "modules/projektierung/faTelefon.js  k",
   // 12.11.2026 (SMART CH3, union smart-f1) : le magasin de l'Auftragsbuch par compte. `getItem/setItem(key)`
   //  transmettent la clé de leur appelant (auftraege.js / aufschub.js : « josan:assistent:auftraege »,

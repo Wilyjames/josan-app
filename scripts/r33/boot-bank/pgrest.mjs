@@ -16,6 +16,9 @@
 //  damit die Bank sieht, was sie nicht kann.
 // ============================================================
 
+/** Une colonne `date` sort de PostgREST en « 2026-12-28 », jamais en horodatage (PGlite en ferait un Date, donc « …T00:00:00.000Z »). 1082 = date. */
+const WIE_POSTGREST = { parsers: { 1082: (w) => w } };
+
 const ident = (s) => {
   if (!/^[A-Za-z_][A-Za-z0-9_]*$/.test(s)) throw new Error("Bezeichner: " + s);
   return '"' + s + '"';
@@ -66,11 +69,20 @@ function filterSql(params, werte, praefix = "") {
   return where.length ? " where " + where.join(" and ") : "";
 }
 
-function selectSql(sel) {
+/** Teilt an den Kommas außerhalb von Klammern : „a,kind(b,c)“ → ["a", "kind(b,c)"]. */
+export function spaltenTeilen(sel) {
+  const aus = []; let tief = 0, wort = "";
+  for (const z of String(sel || "")) { if (z === "(") tief++; if (z === ")") tief--; if (z === "," && !tief) { aus.push(wort); wort = ""; } else wort += z; }
+  return wort ? [...aus, wort] : aus;
+}
+/** `kinder` : Map Kindtabelle → { spalte, eltern } (Fremdschlüssel auf die gelesene Tabelle) ; „kind(a,b)“ wird eine Liste, wie bei PostgREST. */
+function selectSql(sel, kinder = null) {
   if (!sel || sel === "*") return "*";
-  return sel.split(",").map((c) => {
+  return spaltenTeilen(sel).map((c) => {
     c = c.trim();
     if (c === "*") return "*";
+    const m = /^([a-z_][a-z0-9_]*)\(([a-z0-9_,\s]+)\)$/i.exec(c), kind = m && kinder && kinder.get(m[1]);
+    if (kind) return `coalesce((select json_agg(json_build_object(${m[2].split(",").map((x) => `'${ident(x.trim())}', k.${ident(x.trim())}`).join(", ")})) from public.${ident(m[1])} k where k.${ident(kind.spalte)} = ${kind.eltern}.id), '[]'::json) as ${ident(m[1])}`;
     if (/\(/.test(c)) throw new Error("Einbettung nicht unterstützt: " + c);
     const [name, alias] = c.includes(":") ? c.split(":").reverse() : [c, null];
     return alias ? `${ident(name)} as ${ident(alias)}` : ident(name);
@@ -191,7 +203,7 @@ export class PgRest {
     const werte = namen.map((k) => { const v = args[k]; const typ = (art.typen || [])[(art.namen || []).indexOf(k)]; return v !== null && typeof v === "object" ? (Array.isArray(v) && (typ ? typ.endsWith("[]") : v.every((x) => typeof x === "string")) ? v : json(v)) : v; });   // P063-H2 : un tableau part en tableau quand le PARAMÈTRE en est un (bigint[] : « malformed array literal "[1]" »), en JSON sinon — comme PostgREST
     const aufruf = `public.${ident(name)}(${namen.map((k, i) => `${ident(k)} => $${i + 1}`).join(", ")})`;
     const satz = art.proretset || art.typtype === "c" ? `select * from ${aufruf}` : `select ${aufruf} as v`;
-    const r = await this.alsKonto(sub, (tx) => tx.query(satz, werte));
+    const r = await this.alsKonto(sub, (tx) => tx.query(satz, werte, WIE_POSTGREST));
     let aus;
     if (art.proretset) aus = r.rows;
     else if (art.typtype === "c") aus = r.rows[0] || null;
@@ -200,6 +212,21 @@ export class PgRest {
     const einzeln = /vnd\.pgrst\.object/.test(headers.accept || "");
     if (einzeln && Array.isArray(aus)) aus = aus[0] || null;
     return { status: 200, body: json(aus) };
+  }
+
+  /** Die Kindtabellen eines select, mit ihrem Fremdschlüssel auf `tab` (einmal nachgeschlagen). */
+  async kinderVon(tab, sel) {
+    const aus = new Map();
+    for (const c of spaltenTeilen(sel)) {
+      const m = /^\s*([a-z_][a-z0-9_]*)\(/i.exec(c); if (!m) continue;
+      const k = tab + ">" + m[1]; this.kindArt = this.kindArt || new Map();
+      if (!this.kindArt.has(k)) {
+        const r = await this.seriell(() => this.db.query("select a.attname spalte from pg_constraint c join pg_attribute a on a.attrelid = c.conrelid and a.attnum = c.conkey[1] where c.contype = 'f' and array_length(c.conkey, 1) = 1 and c.conrelid = to_regclass($1) and c.confrelid = to_regclass($2) limit 1", ["public." + ident(m[1]), "public." + ident(tab)]));
+        this.kindArt.set(k, r.rows[0] ? { spalte: r.rows[0].spalte, eltern: "public." + ident(tab) } : null);
+      }
+      aus.set(m[1], this.kindArt.get(k));
+    }
+    return aus;
   }
 
   async tabelle(method, tab, u, sub, headers, body) {
@@ -211,7 +238,7 @@ export class PgRest {
     const werte = [];
     let satz;
     if (method === "GET" || method === "HEAD") {
-      satz = `select ${selectSql(sel)} from ${t}${filterSql(p, werte)}${orderSql(u.searchParams.get("order"))}`
+      satz = `select ${selectSql(sel, /\(/.test(sel || "") ? await this.kinderVon(tab, sel) : null)} from ${t}${filterSql(p, werte)}${orderSql(u.searchParams.get("order"))}`
         + (u.searchParams.get("limit") ? ` limit ${Number(u.searchParams.get("limit"))}` : "")
         + (u.searchParams.get("offset") ? ` offset ${Number(u.searchParams.get("offset"))}` : "");
     } else if (method === "POST") {
@@ -241,7 +268,7 @@ export class PgRest {
     } else if (method === "DELETE") {
       satz = `delete from ${t}${filterSql(p, werte)} returning ${selectSql(sel)}`;
     } else throw new Error("Methode nicht unterstützt: " + method);
-    const r = await this.alsKonto(sub, (tx) => tx.query(satz, werte));
+    const r = await this.alsKonto(sub, (tx) => tx.query(satz, werte, WIE_POSTGREST));
     const rows = r.rows;
     const status = method === "POST" ? 201 : 200;
     const kopf = {};
