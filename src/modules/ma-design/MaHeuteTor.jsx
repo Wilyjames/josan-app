@@ -17,7 +17,7 @@ import DeineLageKarte from "./DeineLage.jsx";
 import { deineLageSetzen } from "./deineLageQuelle.js";
 import UnterwegsLeiste from "../../components/UnterwegsLeiste.jsx";
 import { mq2StilEinsetzen } from "../maDesign2/stil.js";
-import MaKopfTor from "./MaKopfTor.jsx"; import MaAbend from "../smart/profil/MaAbend.jsx";   import { zwillingEinsAn } from "../planspielFassung/josan/schalter.js";
+import MaKopfTor from "./MaKopfTor.jsx"; import MaAbend, { MaAbendKarte } from "../smart/profil/MaAbend.jsx";   import { zwillingEinsAn } from "../planspielFassung/josan/schalter.js";
 import { heuteBasis } from "./heuteBasis.js";
 import { heuteAlt } from "./heuteSchalter.js";
 import { useNeuInTeamDaten } from "./neuInTeamDaten.js";
@@ -82,6 +82,7 @@ export default function MaHeuteTor({ lageEl = null, sakraEl = null, alt = heuteA
       onAushaenge={q && q.onBrett ? () => q.onBrett() : S.onGehZu ? () => S.onGehZu({ tab: "chat" }) : null}
       onAbweichung={oeffne('[data-anker="ma.abweichung.oeffnen"]')} onJosan={josanFeldOeffnen}
       josanHinweis={josanHinweis}
+      abend={q && zwillingEinsAn() ? (offen) => <MaAbendKarte lage={lage} data={q.data} person={{ name: L.name || S.name || "", maId: q.me && q.me.id }} jetzt={jetzt} onPlan={L.onPlan || null} offen={offen} /> : null}
       // Audit de parité (A 09.11 00:35Z) : la bande Unterwegs est la SEULE à lancer la file hors ligne (montage, `online`,
       // « Jetzt übertragen »). Sans elle, une signature prise sans réseau ne repartait plus. Habit palette, muette en ligne.
       unterwegs={sakraEl ? <UnterwegsLeiste unterwegs={S.unterwegs || null} mappe={S.mappe || null} name={S.name || ""} maId={S.maId || null}
@@ -89,7 +90,7 @@ export default function MaHeuteTor({ lageEl = null, sakraEl = null, alt = heuteA
       // Parité Heute b — « Deine Lage » (horizons, dimensions) de l'ancien Heute. DÉCISION A 09.11 02:00Z (doublon FIX-TEAM / 2c) :
       // la carte de FIX-TEAM (DeineLage.jsx, mêmes props que l'ancien LageMitarbeiter) ; MaLage.jsx de 2c n'est plus montée.
       lageKarte={lage ? <DeineLageKarte lage={lage} dimensionen={L.dimensionen || []} onDimension={L.onDimension || null} /> : null} /></div>);
-  return q && zwillingEinsAn() ? <><MaAbend lage={lage} data={q.data} person={{ name: L.name || S.name || "", maId: q.me && q.me.id }} jetzt={jetzt} onPlan={L.onPlan || null} />{seite}</> : seite;   // S3-PROFILE (23.12) : « Geändert » et le soir, au-dessus de Heute ; AUS : la page d'hier
+  return q && zwillingEinsAn() ? <><MaAbend data={q.data} person={{ name: L.name || S.name || "", maId: q.me && q.me.id }} jetzt={jetzt} onPlan={L.onPlan || null} />{seite}</> : seite;   // S3-PROFILE (23.12) : « Geändert », au-dessus de Heute (le soir : `abend`, sous la Schicht) ; AUS : la page d'hier
 }
 
 // L'en-tête passe par le même import (App.jsx L71) : <MaHeuteTor.Kopf …/>.

@@ -151,7 +151,9 @@ export default function LageNeu({ liste, jetzt, name = "", auftraege, lektionen,
   const rest = da ? l.eintraege.length - l.vorn.length : 0, dringend = da ? l.eintraege.filter((e) => tonVon(e) === "rot").length : 0;
   // les causes, rangées par urgence, et la phrase du jour : calculées seulement quand « Mehr zur Lage » est ouvert
   const start = useMemo(() => (nochNicht || !mehr ? [] : lageStart(l, jetzt)), [l, nochNicht, mehr, jetzt]), satz = nochNicht || !mehr ? "" : lageSatz(start, tagVon(plan, zeit));
-  const stand = nochNicht ? tt("wird gelesen …") : da ? [`${l.eintraege.length} ${tt("offen")}`, dringend ? `${dringend} ${tt("dringend")}` : null].filter(Boolean).join(" · ") : tt(l.nichtGelesen.length ? "soweit gelesen, nichts offen" : "nichts offen");
+  // ouverte : les mots de « Was jetzt bei dir liegt » (MeinZwillingNeu.jsx) ; fermée : ce qui presse
+  const zeilen = da && auf && !alle && karten.length > l.vorn.length ? `${l.vorn.length} ${tt("von")} ${karten.length} ${tt("Zeilen")}` : null;
+  const stand = nochNicht ? tt("wird gelesen …") : da ? [`${l.eintraege.length} ${tt("offen")}`, zeilen || (dringend ? `${dringend} ${tt("dringend")}` : null)].filter(Boolean).join(" · ") : tt(l.nichtGelesen.length ? "soweit gelesen, nichts offen" : "nichts offen");
   // Une tuile ou un lien va à un endroit rangé dans « Mehr zur Lage » : le bloc s'ouvre d'abord, puis l'endroit vient sous les yeux dès qu'il est là.
   useEffect(() => { let ziel = ""; return falteAnmelden({
     enthaelt: (a) => { ziel = a; return a === "lage.liegt" || (/^(zwilling|lage|start|v2)\./.test(a) && !hatAnker(a)); },

@@ -9,8 +9,11 @@
 // ============================================================
 import { describe, it, expect, afterEach, afterAll } from "vitest";
 import process from "node:process";
+import { existsSync } from "node:fs";
 import { chromium } from "playwright";
 
+// 23.12 : le Chromium de la machine d'abord (même idiome que les autres bancs navigateur), sinon celui de Playwright.
+const PFAD = [process.env.CHROME_PATH, "/opt/pw-browsers/chromium"].find((p) => p && existsSync(p));
 const SETUP = "./setup-horloge.mjs";
 const DateAvant = globalThis.Date;
 const envAvant = process.env.BANC_HORLOGE;
@@ -20,7 +23,7 @@ const poser = async (instant) => {
   await import(/* @vite-ignore */ `${SETUP}?navigateur=${++n}`);
 };
 const browsers = [];
-const starten = async () => { const b = await chromium.launch(); browsers.push(b); return b; };
+const starten = async () => { const b = await chromium.launch(PFAD ? { executablePath: PFAD } : {}); browsers.push(b); return b; };
 const seiteZeit = (p) => p.evaluate(() => [new Date().toISOString(), Date.now()]);
 afterEach(() => {
   globalThis.Date = DateAvant;
