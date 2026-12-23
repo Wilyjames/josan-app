@@ -9,11 +9,11 @@
 import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useEffect, useRef, useState } from "react";
 import { tt } from "../../../i18n.js"; import DatumZeitFeld from "../../../components/DatumZeitFeld.jsx";   // N4 (13.12, app-A MOYEN) : plus de datetime-local natif
 import { arbeitsunfallRepository, neueUnfallId } from "../repository.js";
-import { frage } from "../../../lib/frage.js";
+import { frage } from "../../../lib/frage.js"; import MeineUnfaelle from "./MeineUnfaelle.jsx";
 import { unfallFehler, jetztLokal, GESENDET_TEXT, AU_HINWEIS, WARTET_UNFALL_TEXT, WARTET_LISTE_TEXT, FOTO_SPAETER_TEXT, wannText } from "../logic.js";
 import { prepFile } from "../../../lib/files.js";
 import { unfallFotoAn } from "../fotoSchalter.js";
-import { unfallFotoAblegen } from "../foto.js";
+import { unfallFotoAblegen } from "../foto.js"; import { baustellenHeute } from "../baustelleHeute1223.js";
 
 const X = "M19 6.4 17.6 5 12 10.6 6.4 5 5 6.4 10.6 12 5 17.6 6.4 19l5.6-5.6 5.6 5.6 1.4-1.4-5.6-5.6L19 6.4Z";
 const KAMERA = "M9 4 7.2 6H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-3.2L15 4H9Zm3 13a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9Zm0-2a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z";
@@ -31,7 +31,8 @@ function JaNein({ id, wert, onWahl, label, ungueltig }) {
   );
 }
 
-export default function ArbeitsunfallMelden({ onZurueck, onClose, toast = null, jetzt = () => new Date() }) {
+export default function ArbeitsunfallMelden({ onZurueck, onClose, toast = null, jetzt = () => new Date(), plan = null }) {
+  const orte = plan ? baustellenHeute({ ...plan, jetzt: jetzt() }) : [];   // clé AUS : vide
   const [idRef] = useState(() => ({ current: neueUnfallId() }));   // l'identité du brouillon : le même envoi rejoué ne fait qu'une déclaration
   const [f, setF] = useState(() => ({ am: jetztLokal(jetzt()), baustelle: "", hergang: "", koerperteil: "", zeuge: "", ersteHilfe: null, arbeitsunfaehig: null }));
   const [fehler, setFehler] = useState(null);
@@ -92,13 +93,14 @@ export default function ArbeitsunfallMelden({ onZurueck, onClose, toast = null, 
           </div>
         ) : (<>
           <div className="mx-sh-b">
-            <p className="mx-sd-warn sm">{tt("Bei einer schweren Verletzung zuerst den Notruf 112 wählen.")}</p>
+            <p className="mx-sd-warn sm">{tt("Bei einer schweren Verletzung zuerst den Notruf 112 wählen.")}</p><MeineUnfaelle />
             {warten.length > 0 && <div className="mx-fld" data-anker="arbeitsunfall.warteliste"><span>{tt(WARTET_LISTE_TEXT)}</span>
               {warten.map((w) => <small key={w.id} data-wartet={w.id}>⏳ {wannText(w.am)} · {w.baustelle}{w.fehler ? " — " + tt(w.fehler) : ""} <button type="button" className="mx-btn line sm" data-verwerfen={w.id} onClick={async () => { const r = await frage({ titel: tt("Meldung verwerfen?"), text: tt("Die Unfallmeldung wurde noch NICHT gesendet. Verworfen ist sie weg."), gefahr: true, okLabel: tt("Verwerfen") }); if (!r || r.ok === false) return; await arbeitsunfallRepository.verwerfen(w.id); wartenLesen(); }}>{tt("Verwerfen")}</button></small>)}</div>}
             <label className="mx-fld"><span>{tt("Wann ist es passiert?")}<i>*</i></span>
               <DatumZeitFeld feldKlasse="mx-c2-dat" id="au-am" value={f.am} aria-invalid={bad("au-am")} onChange={(e) => patch({ am: e.target.value })} /></label>
             <label className="mx-fld"><span>{tt("Baustelle (auch eine frühere)")}<i>*</i></span>
               <input id="au-bs" type="text" value={f.baustelle} aria-invalid={bad("au-bs")} onChange={(e) => patch({ baustelle: e.target.value })} /></label>
+            {orte.map((o) => <button key={o} type="button" className="mx-btn line sm" data-anker="arbeitsunfall.baustelle-heute" aria-pressed={f.baustelle === o} onClick={() => patch({ baustelle: o })}>{tt("Heute")}: {o}</button>)}
             <label className="mx-fld"><span>{tt("Was ist passiert?")}<i>*</i></span>
               <textarea id="au-hg" rows="3" value={f.hergang} aria-invalid={bad("au-hg")} onChange={(e) => patch({ hergang: e.target.value })} /></label>
             <label className="mx-fld"><span>{tt("Verletzter Körperteil")}<i>*</i></span>

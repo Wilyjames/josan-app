@@ -146,7 +146,7 @@ export default function SakraKanal({ data, mich, toast }) {
                     <div>{m.text}</div>
                   </div>
                   {kanal.darfPinnen && (
-                    <button className="linkbtn" title={tt("Anpinnung entfernen")} onClick={() => pinToggle(m)}>✕</button>
+                    <button aria-label={tt("Anpinnung entfernen")} className="linkbtn" title={tt("Anpinnung entfernen")} onClick={() => pinToggle(m)}>✕</button>
                   )}
                 </div>
               ))}
@@ -169,9 +169,9 @@ export default function SakraKanal({ data, mich, toast }) {
                           <span className="kanal-b-ts">
                             {m.gepinnt && <span title={tt("angepinnt")}>📌 </span>}{zeit(m.ts)}
                             {kanal.darfPinnen && (
-                              <button className="linkbtn kanal-pinbtn" title={m.gepinnt ? tt("Anpinnung entfernen") : tt("Anpinnen")}
+                              <button aria-label={m.gepinnt ? tt("Anpinnung entfernen") : tt("Anpinnen")} className="linkbtn kanal-pinbtn" title={m.gepinnt ? tt("Anpinnung entfernen") : tt("Anpinnen")}
                                 onClick={() => pinToggle(m)}>{m.gepinnt ? "📌✕" : "📌"}</button>
-                            )}{kanal.darfZurueck && kanal.darfZurueck(m) && <button className="linkbtn kanal-pinbtn" data-anker="ln.kanal.zuruecknehmen" data-id={m.id} title={tt("Nachricht zurücknehmen")} onClick={() => zuruecknehmen(m)}>↩</button>}
+                            )}{kanal.darfZurueck && kanal.darfZurueck(m) && <button aria-label={tt("Nachricht zurücknehmen")} className="linkbtn kanal-pinbtn" data-anker="ln.kanal.zuruecknehmen" data-id={m.id} title={tt("Nachricht zurücknehmen")} onClick={() => zuruecknehmen(m)}>↩</button>}
                           </span>
                         </div>
                         {(() => { const z = nachrichtZiele(m);

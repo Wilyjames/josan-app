@@ -107,7 +107,7 @@ export function TankMaAktionen({ anfrage: a, me, toast, onFertig, repo = maNacht
     setBusy(false);
   };
   const korrigieren = async () => {
-    const d = await frage({ titel: tt("Anfrage korrigieren"), text: tt("Neuer Betrag in € (leer lassen: unverändert). Für Schicht, Fahrzeug oder Strecke: zurückziehen und neu anfragen."),
+    const d = await frage({ titel: tt("Betrag korrigieren"), text: tt("Neuer Betrag in € (leer lassen: unverändert). Für Schicht, Fahrzeug oder Strecke: zurückziehen und neu anfragen."),
       eingabe: { label: tt("Betrag €"), platzhalter: a.betragVorschlag != null ? euro(a.betragVorschlag) : "" }, okLabel: tt("Speichern") });
     if (!d || !d.ok) return;
     const t = String(d.text || "").trim();
@@ -117,7 +117,7 @@ export function TankMaAktionen({ anfrage: a, me, toast, onFertig, repo = maNacht
   };
   const zurueckziehen = async () => {
     const d = await frage({ titel: tt("Anfrage zurückziehen?"), text: tt("Sie bleibt in der Liste als « zurückgezogen »."), gefahr: true,
-      eingabe: { label: tt("Grund (freiwillig)") }, okLabel: tt("Zurückziehen") });
+      eingabe: { label: tt("Grund") }, okLabel: tt("Zurückziehen") });
     if (!d || !d.ok) return;
     await tun(() => repo.anfrageZurueckziehen({ anfrageId: a.id, maId, grund: d.text }), "Anfrage zurückgezogen");
   };
@@ -134,7 +134,7 @@ export function TankMaAktionen({ anfrage: a, me, toast, onFertig, repo = maNacht
     <div className="mx-sh-f" data-t04="aktionen" style={{ flexWrap: "wrap" }}>
       {a.zurueckgezogen && <p className="mx-nk-h" data-t04="zurueckgezogen">{tt("Von dir zurückgezogen")}{a.zurueckgezogen.grund ? " — " + a.zurueckgezogen.grund : ""}</p>}
       {a.belegVerlustGemeldet && !a.belegVerlust && <p className="mx-nk-h" data-t04="verlust-gemeldet">{tt("Beleg verloren gemeldet — der Kraftstoff-Manager entscheidet.")}</p>}
-      {offen && <button type="button" className="mx-btn line" data-a="tkKorrigieren" disabled={busy} onClick={korrigieren}>{tt("Korrigieren")}</button>}
+      {offen && <button type="button" className="mx-btn line" data-a="tkKorrigieren" disabled={busy} onClick={korrigieren}>{tt("Betrag korrigieren")}</button>}
       {offen && <button type="button" className="mx-btn line" data-a="tkZurueckziehen" disabled={busy} onClick={zurueckziehen}>{tt("Zurückziehen")}</button>}
       {meldbar && <button type="button" className="mx-btn line" data-a="tkBelegVerloren" disabled={busy} onClick={() => verloren()}>{tt("Beleg verloren")}</button>}{meldbar && warnung && <BelegVerlustWarnung busy={busy} verstanden={verstanden} onVerstanden={setVerstanden} onMelden={() => verloren(true)} onAbbrechen={() => setWarnung(false)} />}
     </div>

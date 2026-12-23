@@ -118,7 +118,7 @@ export const ZUSATZ_JE_VIEW = Object.freeze({
   unbest: Object.freeze({
     ids: Object.freeze(["abwesenheit_ersatz", "aushang_vor_schicht"]),
     beweis: Object.freeze([
-      { datei: QUELLE.app, enthaelt: '{view==="unbest"&&(week?<><BestaetigungsStand week={week} statusMap={ub.statusMap}/><UnbestaetigtBoard ' },
+      { datei: QUELLE.app, enthaelt: '{view==="unbest"&&(week?<><BestaetigungsStand week={week} statusMap={ub.statusMap} antraege={props.antraege}/><UnbestaetigtBoard ' },
       { datei: QUELLE.app, enthaelt: 'import UnbestaetigtBoard from "../modules/bestaetigung/components/UnbestaetigtBoard.jsx"' },
       { datei: "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx", enthaelt: 'import { ErsatzZwilling } from "../../zwillingRegler/verhalten/AlarmZwilling.jsx"' },
       { datei: "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx", enthaelt: "<ErsatzZwilling " },
@@ -142,7 +142,7 @@ export const IMPAKT_JE_VIEW = Object.freeze({
   unbest: Object.freeze({
     geste: "bestaetigung", datei: "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx", text: "Rückmeldung erfassen",
     beweis: Object.freeze([
-      { datei: QUELLE.app, enthaelt: '{view==="unbest"&&(week?<><BestaetigungsStand week={week} statusMap={ub.statusMap}/><UnbestaetigtBoard ' },
+      { datei: QUELLE.app, enthaelt: '{view==="unbest"&&(week?<><BestaetigungsStand week={week} statusMap={ub.statusMap} antraege={props.antraege}/><UnbestaetigtBoard ' },
       { datei: "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx", enthaelt: '<ImpaktVorschau geste="bestaetigung"' },
     ]),
   }),

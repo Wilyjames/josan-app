@@ -1286,7 +1286,7 @@ export function ZielBlock({ titel, ziele, p, setStatus, loeschen, abschliessen, 
                       trace de ce qui avait été visé. Le patron est celui du 🗑
                       des Aufgaben (todo/TodoEcke.jsx:210), déjà utilisé dans ce
                       fichier l.510 — même geste, même question. */}
-                  <button data-anker="teamleiter-ziel-loeschen" data-id={z.id} className="linkbtn" title={tt("Löschen")}
+                  <button aria-label={tt("Löschen")} data-anker="teamleiter-ziel-loeschen" data-id={z.id} className="linkbtn" title={tt("Löschen")}
                     onClick={() => zielLoeschenMitFrage(z, loeschen, toast)}>🗑</button>
                 </div>
               </div>

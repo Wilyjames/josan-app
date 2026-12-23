@@ -20,7 +20,7 @@
 //  leur module.
 // ============================================================
 import { useBueroProjekte } from "../ln/useBueroProjekte.js"; import { lnDokumentAbrechenbar } from "../ln/abrechenbarGlocke.js"; import { lnwVarianteFuerDokument, bueroProjektFuerDokument } from "../ln/projektBuero.js"; import { freigabeFragen } from "../ln/freigabeVersand1223.js"; import { quittungSpeichern } from "../../lib/dokument/quittung.js";   // OF-1 (03.12, AUS)
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react"; import { useAutomatikDarf } from "../../lib/automatikTor.js";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { tt } from "../../i18n.js";
 import { phaseCSchliessen, phaseCOeffnen, PHASEC_SCHIRME } from "../../lib/phasec.js"; import { vorDemSchliessen } from "../../lib/entwurfWache.js";
@@ -31,7 +31,7 @@ import { clean } from "../../lib/format.js";
 // calendaire de la maison. Cet écran s'en écrivait un second (getFullYear /
 // getMonth / getDate), qui lit le fuseau de l'APPAREIL, et ailleurs il passait
 // une Date à `clean`, qui en rend « Mon Sep 07 2026 ».
-import { berlinTag } from "../../lib/dates.js";
+import { anzeigeTag, berlinTag, isoDay } from "../../lib/dates.js";
 import { aktenRegisterAus, akteZuordnen } from "../../lib/akte.js";
 // Les compteurs d'AKTE vivent au carnet des documentations (`akte|<année>`,
 // lib/akte.js l.14) : la clé « dienste » lue ici jusqu'au 29.09 n'existait
@@ -433,9 +433,9 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
     const bund = postfachDerGruppe(weeks, checklistenGruppe);
     return bund ? checklisteEntwurf(bund, { akte: a ? a.nummer : null, verbrauchIndex: matQuelle ? verbrauchIndexFuer(bund, weeks, matQuelle) : null }) : null;
   }, [schirm, checklistenGruppe, weeks, aktenRegister, projekte, matQuelle]);
-  const checklisteNachgefuehrt = useRef("");
+  const checklisteNachgefuehrt = useRef(""); const automatik = useAutomatikDarf();   // 23.12 · C4-ABNAHME-3 : réglages pas lus = rien ne s'écrit seul (lib/automatikTor.js)
   useEffect(() => {
-    if (nachfuehrenAufKommandoAn()) return; if (!checklisteNachfuehrBereit({ darf: kannEntwurfLegen, live: checklisteLive, kette: checklistenKette, matQuelle, aktenRegister })) return; // R34 + R35 : sans Verbrauch NI registre des Akten lus, pas de suivi (sinon une version sans IST, ou sans Akte puis avec)
+    if (nachfuehrenAufKommandoAn()) return; if (!checklisteNachfuehrBereit({ darf: kannEntwurfLegen, live: checklisteLive, kette: checklistenKette, matQuelle, aktenRegister })) return; if (!automatik) return; // R34 + R35 : sans Verbrauch NI registre des Akten lus, pas de suivi (sinon une version sans IST, ou sans Akte puis avec)
     const letzte = checklistenKette[checklistenKette.length - 1];
     const u = nachfuehrEntscheid({ letzte, entwurf: checklisteLive, planStaende: planStaendeDerGruppe(weeks, checklistenGruppe) });
     if (u.art !== NACHFUEHRUNG.NACHZIEHEN) return;
@@ -453,7 +453,7 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
     }).catch(() => { if (checklisteNachgefuehrt.current === zeichen) checklisteNachgefuehrt.current = ""; /* le bouton « Neue Version » reste là, et dira le motif */ });
     // `toast` et `akteur` ne déclenchent pas un recalcul : seul le plan le fait.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [checklisteLive, checklistenKette, kannEntwurfLegen, checklistenKaesten, matQuelle, aktenRegister]);
+  }, [checklisteLive, checklistenKette, kannEntwurfLegen, checklistenKaesten, matQuelle, aktenRegister, automatik]);
 
   // ------------------------------------------------------------
   //  30.09.2026 · P5 (Wortlaut 236) — LA BAUSTELLENKONTROLLE DU CHANTIER.
@@ -950,7 +950,7 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
                   aria-pressed={a.anr === gewaehlteAnr ? "true" : "false"}
                   title={`${tt("Checkliste für")} ${a.anr} · ${a.text}`}
                   onClick={() => setAnrWahl({ fuer: zielKennung, anr: a.anr })}>
-                  <b>{a.anr}</b> <span>{a.text}</span>
+                  <b>{a.anr}</b> <span>{a.von && a.bis ? `${anzeigeTag(isoDay(a.von))} – ${anzeigeTag(isoDay(a.bis))} · ${a.tage} ${tt(a.tage === 1 ? "Einsatztag" : "Einsatztage")}` : a.text}</span>
                 </button>
               ))}
             </div>

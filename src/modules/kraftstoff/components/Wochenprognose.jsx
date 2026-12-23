@@ -29,16 +29,18 @@ const wocheLabel = (w) => { const t = wochenTage(w); return t.length ? `${w.tag}
 
 const STATUS_WORT = {
   [SOLL_IST_STATUS.IM_RAHMEN]: "im Rahmen", [SOLL_IST_STATUS.OFFEN]: "offen — Begründung fehlt",
-  [SOLL_IST_STATUS.ERKLAERT]: "erklärt", [SOLL_IST_STATUS.OHNE_PROGNOSE]: "keine Fahrt im Plan",
+  [SOLL_IST_STATUS.ERKLAERT]: "erklärt", [SOLL_IST_STATUS.OHNE_PROGNOSE]: "keine Fahrt im Plan", [SOLL_IST_STATUS.NICHT_BERECHNET]: "Prognose nicht berechnet — kein Vergleich möglich",
 };
 const ORT_WORT = { [ORT_QUELLE.TREFFPUNKT]: "Treffpunkt", [ORT_QUELLE.BASIS]: "Baustellenadresse", [ORT_QUELLE.GESCHAETZT]: "geschätzt" };
 
 function Summe({ s }) {
   if (!s || !s.anzahl) return <span className="kfv-leer">{tt("keine Fahrt im Plan")}</span>;
+  // A4 23.12 : aucun trajet chiffré — « 0,00 € · 0 km · 0 l » se lisait comme une prévision de zéro
+  if (s.offen >= s.anzahl) return <span className="kfv-offen">{`${tt("nicht berechnet")} · ${s.anzahl} ${tt(s.anzahl === 1 ? "Fahrt" : "Fahrten")}`}</span>;
   return (
     <span className="kfv-schaetz">
       <b className="tnum">{euro(s.eur)}</b>
-      <span className="kfv-klein tnum">{`${zahl(s.km)} km · ${zahl(s.liter)} l · ${s.anzahl} ${tt("Fahrten")}`}</span>
+      <span className="kfv-klein tnum">{`${zahl(s.km)} km · ${zahl(s.liter)} l · ${s.anzahl} ${tt(s.anzahl === 1 ? "Fahrt" : "Fahrten")}`}</span>
       {s.geschaetzt > 0 && <span className="kfv-offen">{`${s.geschaetzt} × ${tt("geschätzt")}`}</span>}
       {s.offen > 0 && <span className="kfv-offen">{`${s.offen} × ${tt("nicht berechnet")}`}</span>}
     </span>
@@ -128,15 +130,15 @@ export function SollIstWoche({ week, weeks, mitarbeiter, preisEurL, anfragen, bu
   [prognose, weeks, anfragen, buch, toleranzProzent, week]);
   if (laedt || !si) return <div className="kfv-leer">{tt("Wird geladen …")}</div>;
   const zeile = (wort, betrag, extra) => (
-    <tr><th scope="row">{tt(wort)}</th><td className="tnum">{euro(betrag)}</td><td>{extra}</td></tr>);
+    <tr><th scope="row">{tt(wort)}</th><td className="tnum">{betrag == null ? tt("nicht berechnet") : euro(betrag)}</td><td>{extra}</td></tr>);
   return (
     <div className="kfv-rahmen" data-anker="kraftstoff.prognose-sollist" data-status={si.status}>
       <table className="kfv-tab">
         <tbody>
-          {zeile("Prognose (Soll)", si.soll, `${tt("Toleranz")} ${zahl(si.toleranzProzent)} % → ${euro(si.grenze)}${si.sollGeschaetzt ? ` · ${si.sollGeschaetzt} × ${tt("geschätzt")}` : ""}`)}
-          {zeile(AUSGABE_TYP_WORT.plan, si.ist.plan, <b>{`${euro(si.abweichungEur)} · ${pz(si.abweichungPz)}`}</b>)}
-          {zeile(AUSGABE_TYP_WORT.punktuell, si.ist.punktuell, `${si.posten.punktuell.length} ${tt("Anfragen")}`)}
-          {zeile(AUSGABE_TYP_WORT.nicht_zugeordnet, si.ist.nicht_zugeordnet, `${si.posten.nicht_zugeordnet.length} ${tt("Anfragen")}`)}
+          {zeile("Prognose (Soll)", si.nichtBerechnet ? null : si.soll, si.nichtBerechnet ? `${si.sollOffen} ${tt(si.sollOffen === 1 ? "Fahrt" : "Fahrten")} ${tt("ohne Entfernung oder Preis")}` : `${tt("Toleranz")} ${zahl(si.toleranzProzent)} % → ${euro(si.grenze)}${si.sollGeschaetzt ? ` · ${si.sollGeschaetzt} × ${tt("geschätzt")}` : ""}`)}
+          {zeile(AUSGABE_TYP_WORT.plan, si.ist.plan, si.nichtBerechnet ? "—" : <b>{`${euro(si.abweichungEur)} · ${pz(si.abweichungPz)}`}</b>)}
+          {zeile(AUSGABE_TYP_WORT.punktuell, si.ist.punktuell, `${si.posten.punktuell.length} ${tt(si.posten.punktuell.length === 1 ? "Anfrage" : "Anfragen")}`)}
+          {zeile(AUSGABE_TYP_WORT.nicht_zugeordnet, si.ist.nicht_zugeordnet, `${si.posten.nicht_zugeordnet.length} ${tt(si.posten.nicht_zugeordnet.length === 1 ? "Anfrage" : "Anfragen")}`)}
         </tbody>
       </table>
       <div className="kfv-schwelle"><b>{tt("Status")}</b>: {tt(STATUS_WORT[si.status])}</div>

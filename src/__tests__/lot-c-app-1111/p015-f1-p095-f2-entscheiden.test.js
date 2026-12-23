@@ -38,7 +38,7 @@ describe("LOT C · P095-F2 — le message de refus survit à une collision", () 
     const { liste, rufe } = await ablehnen({ erstesOk: true });
     expect(rufe).toBe(1);
     expect(liste.map((m) => m.id)).toEqual(["alt-1", "abw:a1:abgelehnt:2026-11-11T09:00:00.000Z"]);
-    expect(liste[1].text).toBe("❌ Dein Antrag wurde abgelehnt · 20.11.2026 → 24.11.2026: Besetzung");
+    expect(liste[1].text).toBe("❌ Dein Antrag wurde abgelehnt · 20.11.2026 → 24.11.2026 — Grund steht im Antrag")   /* Entscheid 23.12 : kein Grund im Chat */;
   });
   it("écriture refusée (collision) : le message est reposé une fois sur la liste fraîche, rien d'étranger n'est perdu", async () => {
     const { liste, rufe } = await ablehnen({ erstesOk: false });

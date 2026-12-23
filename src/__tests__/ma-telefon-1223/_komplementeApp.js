@@ -1,0 +1,33 @@
+// ============================================================
+//  MA-TELEFON (23.12.2026, compte 4) — LISTE FERMÉE des compléments de legacy/App.jsx, mot pour mot [aujourd'hui, avant], sur des
+//  lignes existantes (aucune ligne ajoutée). Lue par ohneLesejournal (c2-konzept-rechte-1222), que composent les gardes des autres
+//  lots : elles comparent le texte SANS eux à leur base. Chacun au plus UNE fois (les gardes relisent aussi chaque commit du lot, où une
+//  partie seulement est là) ; répété → l'aide lève ; un mot changé reste dans le texte → la garde tombe.
+// ============================================================
+export const MA_TELEFON_APP = Object.freeze([
+  ['import WartetAufNetz from "../components/WartetAufNetz.jsx"; import { zeitraumZusatz } from "../modules/abwesenheit/zeitraumZusatz.js"; ', ""],
+  ['import { useReiterOben } from "../lib/reiterOben.js"; ', ""],
+  ["useReiterOben(tab);", ""],
+  ['import { netzWiederLesen, geraeteKopienNachlesen } from "../lib/netzWiederLesen.js"; ', ""],   // clé netz:wieder_lesen_1223, AUS
+  ["const abNetz=netzWiederLesen(toutTick),abGeraet=geraeteKopienNachlesen(planifie);", ""],
+  ["abNetz();abGeraet();", ""],
+  ['import AppInstallieren from "../modules/pwa/AppInstallieren.jsx"; ', ""],   // clé app:installieren_menue_1223, AUS
+  ["<AppInstallieren/></nav>", "</nav>"],
+  ['{zeitraumZusatz(a)}{a.fileId?tt(" · 📎 AU"):""}', '{a.von?` · ${berlinDatum(a.von)}→${berlinDatum(a.bis||a.von)}`:""}{a.fileId?tt("· 📎 AU"):""}'],
+  ['<WartetAufNetz schluessel="state:antraege" id={a.id}><span className={"st-chip "+a.status} data-anker="ma-antrag-status">{statusWort(a.status)}</span></WartetAufNetz>',
+    '<span className={"st-chip "+a.status} data-anker="ma-antrag-status">{statusWort(a.status)}</span>'],
+  ["psaq,anwesen,mutiereAnwesen,mappe:maMappe,", "psaq,anwesen,mappe:maMappe,"],   // MA-1 (23.12) : « Feierabend » sur Heute, la même porte que le Plan
+].map((p) => Object.freeze(p)));
+/** La première écriture de netz:wieder_lesen_1223 (2812d9b5db5), complétée par 23e630b22f5 : les gardes relisent aussi ce commit-là. Absente du fichier d'aujourd'hui. */
+const ZWISCHEN = [
+  ['import { netzWiederLesen } from "../lib/netzWiederLesen.js"; ', ""],
+  ["const abNetz=netzWiederLesen(toutTick);", ""],
+  ["abNetz();", ""],
+];
+export function ohneMaTelefon(text, pfad) {
+  const t = String(text);
+  if (!String(pfad || "").replace(/\\/g, "/").endsWith("src/legacy/App.jsx")) return t;
+  const n = MA_TELEFON_APP.map(([neu]) => t.split(neu).length - 1);
+  if (n.some((x) => x > 1)) throw new Error(`${pfad} : complément répété de MA-TELEFON (${n.join(", ")})`);
+  return [...MA_TELEFON_APP, ...ZWISCHEN].reduce((a, [neu, alt]) => a.replace(neu, () => alt), t);
+}

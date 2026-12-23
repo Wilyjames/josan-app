@@ -29,7 +29,8 @@ vi.mock("react", async (orig) => {
 const LAGER = { "state:antraege": [], "state:buero": [], "app:stammdaten": null };
 vi.mock("../../../lib/storage.js", async (orig) => {
   const m = await orig();
-  return { ...m, sGet: async (k, d) => (k in LAGER ? LAGER[k] : d) };
+  const sGet = async (k, d) => (k in LAGER ? LAGER[k] : d);
+  return { ...m, sGet, sGetStand: async (k, d) => ({ wert: await sGet(k, d), gefallen: false }) };
 });
 
 const R = await import("react");

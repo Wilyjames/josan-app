@@ -3,10 +3,10 @@
 // reprennent MaterialMaBereich.jsx (mêmes fonctions de logic.js / rueckgabeTuer.js, mêmes gardes).
 // Feuilles mtUeb / mtFoto / mtArt / mtScan : pas encore convertibles (option de l'outil commun en attente) —
 // en attendant, elles ouvrent l'écran existant MaterialMaBereich (Übergabe, Foto, Rückgabe, QR-Scan).
-import { useMemo, useState } from "react";
+import { heldSatz } from "../material/heldSatz.js"; import { useMemo, useState } from "react";
 import { tt } from "../../i18n.js";
 import { useBuero } from "./useBuero.js"; import { kopfDatum, kopfKuerzel, kopfGlocke } from "./kopfWerte.js";
-import { useMaterial } from "../material/hooks.js";
+import { useMaterial } from "../material/hooks.js"; import VerlustMaMelden from "../material/components/VerlustMaMelden.jsx";
 import { kartenPuces } from "../material/maKartenPuces.js";
 import { artOeffnenId } from "./materialZiel.js";
 import { meinMaterialOhneUnterwegs, meinVerlauf, matArtikelCode, matEinheitCode, matKategorieLabel, matQrKennung, uebergabeNochUnterwegs, uebergabeUnterwegsMenge, transferQuelle } from "../material/logic.js";
@@ -21,6 +21,7 @@ import MaterialBlattBs from "./MaterialBlattBs.jsx";
 import MaterialBlattPr from "./MaterialBlattPr.jsx";
 import MaterialBlattFoto from "./MaterialBlattFoto.jsx"; import MaterialBlattUebergabe from "./MaterialBlattUebergabe.jsx"; import { teilMax, stueckEinheit } from "./materialUebergabe.js"; import { useRueckTaste } from "./rueckTaste.js";
 import MaterialMaBereich from "../material/components/MaterialMaBereich.jsx"; import MaterialScan from "../material/components/MaterialScan.jsx";
+import { quelleNeuLaden } from "../../lib/leseFehlerHook.js"; import { MATERIAL_KEY } from "../material/repository.js";
 import "./ma-b3.css";
 
 // « Do., 05.11. 09:10 » (maquette) : jour abrégé + date + heure de Berlin.
@@ -33,7 +34,7 @@ const grossAnfang = (t) => (t ? String(t).charAt(0).toUpperCase() + String(t).sl
 const springe = (id) => { const el = typeof document !== "undefined" ? document.getElementById(id) : null; if (el && el.scrollIntoView) el.scrollIntoView({ behavior: "smooth", block: "start" }); };
 
 export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen = false, updateWeek, onTeam, mitKopf = false, onGlocke, onProfil, glockeZahl = 0 }) {
-  const mat = useMaterial();
+  const mat = useMaterial(); const zahl = (n) => (mat.gelesen === false && !n ? "—" : n);
   const buero = useBuero();
   const [blatt, setBlatt] = useState(null);   // "bs" | "pr" | { art: "voll" | "teil" | "ab", id } (FIX-TANK : les trois issues d'une Übergabe en un clic)
   const [fotoGesehen, setFotoGesehen] = useState({});   // Übergabe-Id → true : n°310 ⑨ — « Foto zuerst öffnen », bevor die drei Issues freigegeben sind
@@ -93,12 +94,12 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
           <h2>
             {"Alles im Blick."}
             <br />
-            {"Alles sauber zurück."}
+            {heldSatz({ gelesen: mat.gelesen, bei: mein.length, unterwegs: uebergaben.length, pruefung: pruefung.length })}
           </h2>
           <p className="mx-hp">
             {"Scanne den QR-Code beim Mitnehmen und beim Zurückbringen. So weißt du jederzeit, was noch bei dir ist."}
           </p>
-          {!nurLesen && <button className="mx-btn gold mx-mt-scan" data-a="mtScan" onClick={() => setScan(true)}>
+          {!nurLesen && <button className="mx-btn gold mx-mt-scan" data-anker="ma-material-scan" data-a="mtScan" onClick={() => setScan(true)}>
             <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M4 7.5h3l1.5-2.5h7L17 7.5h3a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 20 19.5H4A1.5 1.5 0 0 1 2.5 18V9A1.5 1.5 0 0 1 4 7.5z" />
               <circle cx="12" cy="13" r="3.5" />
@@ -112,10 +113,10 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
               </small>
             </span>
           </button>}
-          <div className="mx-hst c4">
+          <div className="mx-hst c4" data-anker="ma-material-stand">
             <button data-a="mtJump" data-v="bei" onClick={() => springe("mt-bei")}>
               <b>
-                {mein.length}
+                {zahl(mein.length)}
               </b>
               <small>
                 {"offene Positionen"}
@@ -126,7 +127,7 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
             </button>
             <button data-a="mtJump" data-v="bei" onClick={() => springe("mt-bei")}>
               <b>
-                {gesamt}
+                {zahl(gesamt)}
               </b>
               <small>
                 {"Teile bei dir"}
@@ -137,7 +138,7 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
             </button>
             <button data-a="mtBs" data-v="bs" onClick={() => setBlatt("bs")}>
               <b>
-                {baustellenAnzahl}
+                {zahl(baustellenAnzahl)}
               </b>
               <small>
                 {"Baustellen"}
@@ -148,7 +149,7 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
             </button>
             <button data-a="mtPr" data-v="pr" onClick={() => setBlatt("pr")}>
               <b>
-                {pruefung.length}
+                {zahl(pruefung.length)}
               </b>
               <small>
                 {"in Prüfung"}
@@ -248,12 +249,15 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
           ); })}
         </section>
   );
+  const ungelesen = mat.gelesen === false;   // A4 (23.12) : noch nicht oder nicht gelesen ≠ « kein Material bei dir »
   const bei = (
-        <section className="mx-card" id="mt-bei">
+        <section className="mx-card" id="mt-bei" data-anker="ma-material-bei-mir">
           <div className="mx-sec-h">
             <h3>
-              {"Noch bei mir (" + mein.length + ")"}
+              {ungelesen && !mein.length ? "Noch bei mir" : "Noch bei mir (" + mein.length + ")"}
             </h3>
+            {/* MA-2 (23.12.2026) : « Verlust melden » war in Prod an (material.ma_verlust_melden), stand aber nur im alten Schirm. Schlüssel aus oder Nur-Ansicht : nichts. */}
+            <VerlustMaMelden maName={maName} maId={maId} weeks={weeks} toast={toast} nurLesen={nurLesen} />
           </div>
           {/* 09.11 MA-DESIGN-2c (Proprietaire en prod : « carte creuse ») : rien chez le MA → un état vide soigné, pas une carte creuse. */}
           {!mein.length ? (
@@ -262,8 +266,9 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
                 <svg className="mx-i" viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5V8Z" /><path d="m3 8 9 5 9-5M12 13v8" /></svg>
               </span>
               <span className="mxb3-leer-t">
-                <b>{"Gerade ist kein Material bei dir."}</b>
-                <small>{"Nimmst du etwas mit, scanne den QR-Code — es steht dann hier, mit Baustelle und Datum."}</small>
+                <b>{!ungelesen ? "Gerade ist kein Material bei dir." : mat.fehler ? "Dein Material konnte nicht geladen werden." : "Wird geladen …"}</b>
+                {!ungelesen ? <small>{"Nimmst du etwas mit, scanne den QR-Code — es steht dann hier, mit Baustelle und Datum."}</small>
+                  : mat.fehler && <><small>{"Es kann also noch etwas bei dir sein."}</small><button className="mx-btn line" data-anker="ma-material-erneut" onClick={() => { quelleNeuLaden(MATERIAL_KEY); mat.refresh && mat.refresh(); }}>{"Erneut laden"}</button></>}
               </span>
             </div>
           ) : (
@@ -329,7 +334,7 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
           <div className="mx-rows">
             {verlauf.map((x) => { const a = artikelVon(x.artikelId); return (
                 <button key={x.id} className="mx-row" data-a="mtArt" data-v={a ? matArtikelCode(a) : x.artikelId} onClick={() => setAlt({ id: artOeffnenId(x.artikelId, a) })}>
-                  <span className={"mx-ri " + (x.typ === "ausgabe" ? "b" : x.status === "abgelehnt" ? "r" : "g")}>
+                  <span className={"mx-ri " + (x.typ === "ausgabe" ? "b" : x.status === "abgelehnt" || x.typ === "verlust" || x.typ === "schaden" ? "r" : "g")}>
                     {x.typ === "ausgabe" ? <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                       <path d="M21 3 10.5 13.5" />
                       <path d="M21 3l-6.5 18-4-7.5L3 9.5z" />
@@ -346,7 +351,7 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
                       {wochenZeit(x.ts) + " · " + (x.baustelle || "—") + (x.pruefer ? " · Prüfer: " + x.pruefer : "") + (x.pruefNotiz ? " · " + x.pruefNotiz : "")}
                     </small>
                   </span>
-                  <span className={"mx-mst " + (nieGesendet(x) ? "r" : x.typ === "pruefung" ? (x.status === "akzeptiert" ? "g" : x.status === "abgelehnt" ? "r" : "o") : x.typ === "rueckgabe" ? (x.quelle === "teilannahme" ? "o" : "g") : x.annahme === "abgelehnt" ? "r" : "")}>
+                  <span className={"mx-mst " + (nieGesendet(x) ? "r" : x.typ === "pruefung" ? (x.status === "akzeptiert" ? "g" : x.status === "abgelehnt" ? "r" : "o") : x.typ === "rueckgabe" ? (x.quelle === "teilannahme" ? "o" : "g") : x.annahme === "abgelehnt" || x.typ === "verlust" || x.typ === "schaden" ? "r" : "")}>
                     {nieGesendet(x) ? NICHT_GESENDET_WORT : verlaufEtikett(x)}
                   </span>
                 </button>
@@ -417,7 +422,7 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
               // (une autre Übergabe attend : la carte Übergabe ; sinon « bei mir », où l'article vient d'arriver).
               onFertig={() => setTimeout(() => springe(uebergaben.length > 1 ? "mt-ueb" : "mt-bei"), 60)} />) : null; })()}
         </Blatt>
-      )}{scan && !nurLesen && <MaterialScan inventar={inventar} toast={toast} onClose={scanZu} onErkannt={(id, einheit) => { setScan(false); setAlt({ id, einheit }); }} onBaustelle={(token) => { setScan(false); setAlt({ id: "bs." + token }); }} />}
+      )}{scan && !nurLesen && <MaterialScan einfach inventar={inventar} toast={toast} onClose={scanZu} onErkannt={(id, einheit) => { setScan(false); setAlt({ id, einheit }); }} onBaustelle={(token) => { setScan(false); setAlt({ id: "bs." + token }); }} />}
     </div>
   );
 }

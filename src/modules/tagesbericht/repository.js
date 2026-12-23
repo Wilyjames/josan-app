@@ -225,7 +225,7 @@ export const tagesberichtRepository = Object.freeze({
   /** Le tableau d'équipe (GF). → Team */
   team({ von, bis } = {}) {
     if (demoAktiv()) return demo(() => demoTagesbericht().team({ von, bis }));
-    return aufruf(GELESEN_NICHT, (supabase) => supabase.rpc("tagesbericht_team", { p_von: von, p_bis: bis }));
+    return aufruf(GELESEN_NICHT, (supabase) => vorabRpc("tagesbericht_team", REGEL.LEITUNG, () => supabase.rpc("tagesbericht_team", { p_von: von, p_bis: bis })));   // C2-PROFILE13 (23.12.) : tagesbericht_konto = « leitung » ; le QM (tagesbericht_stand) recevait 403
   },
   /** Le référentiel entier (GF). → Stamm */
   stammLesen() {

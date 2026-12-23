@@ -23,5 +23,6 @@ export function verlaufEtikett(x) {
   if (!x) return "";
   if (x.typ === "rueckgabe") return x.quelle === "storno" ? "Ausgabe storniert" : x.quelle === "fehlschlag" ? "Ausgabe fehlgeschlagen" : x.quelle === "teilannahme" ? "nicht angenommen" : "zurückgebracht";
   if (x.typ === "pruefung") return x.status === "akzeptiert" ? "Rückgabe akzeptiert" : x.status === "abgelehnt" ? "Rückgabe abgelehnt" : "Rückgabe in Prüfung";
+  if (x.typ === "verlust") return "als Verlust gebucht"; if (x.typ === "schaden") return "als Schaden gebucht";   // A4 23.12 : se lisaient « mitgenommen »
   return x.annahme === "abgelehnt" ? "Übergabe abgelehnt" : "mitgenommen";
 }

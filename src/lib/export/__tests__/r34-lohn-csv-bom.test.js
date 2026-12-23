@@ -27,7 +27,7 @@ describe("R34 · UTF-8-BOM für Excel-lesbare Lohn-CSVs", () => {
     expect(lb).toContain("new Blob([csvMitBom(name, text)]");
     const app = lies("../../../legacy/App.jsx");
     expect(app).toContain('downloadText(lohnDateiname("Lohn","grundlage",mk),"\\uFEFF"+out,"text/csv")');
-    expect(app).toContain('.csv`,"\\uFEFF"+out,"text/csv")');
+    expect(app).toContain('.csv`,"\\uFEFF"+csvDeutsch(out),"text/csv")');   // A6 23.12 : et des nombres allemands
     // DATEV in App.jsx unverändert ohne BOM
     expect(app).toMatch(/downloadText\(lohnDateiname\("DATEV_Lohn","grundlage",mk\),out,"text\/csv"\)/);
   });

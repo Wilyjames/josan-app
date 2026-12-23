@@ -12,7 +12,7 @@ describe('faelle_a', () => {
     expect(f.posten).toMatchObject({ titel: `Testdorf: eine 100 SI fehlt am ${D(4)}`, was: 'Verlangt sind zwei 100 SI, eingeteilt ist eine Person.', stunden: 8 })
     expect(f.abgesagt).toMatchObject({ person: 'Nora Nein', titel: 'Neinheim: zwei Schichten abgelehnt', stunden: 15, was: `Zwei Schichten am ${D(3)} und ${D(5)} sind abgelehnt. Ein Ersatz fehlt.` })
     expect(f.abgesagt.rechnung.ev.map((e) => [e.von, e.bis])).toEqual([[w.tag(3), w.tag(3)], [w.tag(5), w.tag(5)]])   // deux jours séparés : jamais le jour du milieu
-    expect(f.zusage).toMatchObject({ titel: '1 Person ohne Zusage', ursache: 'Keine Antwort', frist: `${D(4)}, 06:00 Uhr`, wennKeineAntwort: 'So wirkt es, wenn diese Person ab Donnerstag nicht kommt.' }); expect(f.zusage.rechnung.ev[0]).toMatchObject({ von: w.tag(3), bis: w.tag(6) })
+    expect(f.zusage).toMatchObject({ titel: '1 Person ohne Zusage', ursache: 'Keine Antwort', frist: `${D(4)}, 06:00 Uhr`, wennKeineAntwort: 'So wirkt es, wenn diese Person ab Donnerstag nicht kommt.' }); expect(f.zusage.eintraege.map((e) => [Boolean(e.name), e.zustand])).toEqual([[true, 'offen']]); expect(f.zusage.rechnung.ev[0]).toMatchObject({ von: w.tag(3), bis: w.tag(6) })
     expect(f.tuev).toMatchObject({ titel: 'XX-AB 1: der TÜV ist abgelaufen', person: 'Vera Wagen', objekte: ['fahrzeug:f1', 'schicht:4-4'], baustelle: 'Wagenau', stunden: 1.5 }); expect(f.tuev.was).toMatch(/an einem Tag vergeben/)
   })
   // 23.12. : l'étape « jetzt » est celle qui règle le cas. TÜV : le rendez-vous, pas l'assurance ; Zusage : la relance, pas le logement ; Absage : le remplaçant, pas ses papiers.

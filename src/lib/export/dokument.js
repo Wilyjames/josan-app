@@ -45,7 +45,7 @@ export function kpiBlock(kpis) {
 }
 
 /** Tabellen-Block. `ausrichtung` je Spalte (l/r/c). `summe` = Fußzeile. */
-export function tabelleBlock({ titel = "", kopf, zeilen, summe = null, ausrichtung = null, akzent = null }) {
+export function tabelleBlock({ titel = "", kopf, zeilen, summe = null, ausrichtung = null, akzent = null, zeilenHoehe = null }) {
   if (!Array.isArray(kopf) || !kopf.length) throw new Error("Tabelle braucht kopf[]");
   return {
     typ: "tabelle",
@@ -54,7 +54,7 @@ export function tabelleBlock({ titel = "", kopf, zeilen, summe = null, ausrichtu
     zeilen: (zeilen || []).map((z) => z.map((c) => (c == null ? "" : String(c)))),
     summe: summe ? summe.map((c) => (c == null ? "" : String(c))) : null,
     ausrichtung: ausrichtung || kopf.map((_, i) => (i === 0 ? "l" : "r")),
-    akzent,
+    akzent, ...(zeilenHoehe ? { zeilenHoehe } : {}),
   };
 }
 

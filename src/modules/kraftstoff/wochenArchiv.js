@@ -155,7 +155,7 @@ export function dossierDesMitarbeiters({ maId = "", name = "", weeks = [], live 
     const z = lw ? (lw.zeilen || []).find((x) => gleicheMa(x, maId, name)) || null : null;
     if (!z) continue;
     zeilen.push({ weekTag: w.tag, ersterTag,
-      stand: wocheVorbei(w, heuteIso) ? ARCHIV_STAND.OFFEN : ARCHIV_STAND.LAUFEND,
+      stand: wocheVorbei(w, heuteIso) ? ARCHIV_STAND.OFFEN : ARCHIV_STAND.LAUFEND, ...(ersterTag && heuteIso && ersterTag > heuteIso ? { kommt: true } : {}),   // A4 23.12 : KW 53 et KW 1 étaient dites « läuft »
       zeile: archivZeile(z, { weekTag: w.tag, ersterTag }) });
   }
   // Une semaine archivée dont le plan n'est plus chargé reste lisible.

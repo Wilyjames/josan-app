@@ -33,7 +33,7 @@
 //  par carte), cibles de 44 px, actions au pouce en bas, focus visible, deux
 //  thèmes. Chaque texte passe par `tt()`.
 // ============================================================
-import { memo, useEffect, useLayoutEffect, useMemo, useState, useRef } from "react";
+import LageZuerst from "../../durchfuehrung/components/LageZuerst.jsx"; import { zeitLage, zeitLageAn } from "../zeitLage.js"; import { memo, useEffect, useLayoutEffect, useMemo, useState, useRef } from "react";
 import SichtbarBlock from "../../../components/SichtbarBlock.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery } from "@tanstack/react-query";
@@ -78,7 +78,7 @@ import { ABRECHNUNG_KATEGORIEN, BLICK_ROLLEN, abrechnungFehler,
 import { ABRECHNUNG_NACH_ABSCHLUSS, PRAESENZ_INZWISCHEN, DURCHFUEHRUNG_INZWISCHEN, KRANKMELDUNG_NICHT_ANGELEGT } from "../repository.js"; import { KRANK_DF_GLOCKE_NICHT_GESENDET } from "../../abwesenheit/krankDfTexte.js";   // N4 (13.12)
 import { abschlussRepository } from "../../abschluss/repository.js";
 import { sakraRolleKnoepfeAn, rolleKnoepfeVerstecken, durchfuehrungLesen, GRUND_NEUTRAL } from "../sakraRolleKnoepfe.js";   /* 18.11 (propriétaire via M6) : fiche du Sakra, ce que le rôle ferme se masque, clé AUS */ import { akteurPerson } from "../../../lib/verlauf.js"; import { ZEIT_MA_NUR_IST, istGeprueft, istMaRolle, maZeitFehler } from "../maRecht.js";   // EXT-20
-import { abwesenheitWirkung } from "../../abwesenheit/wirkung.js"; import { grundNachAbschluss, spaetGesperrt } from "../spaeteKorrektur.js";
+import { abwesenheitWirkung } from "../../abwesenheit/wirkung.js"; import { grundNachAbschluss, spaetGesperrt } from "../spaeteKorrektur.js"; const SAKRA_WORT = Object.freeze({ vor_abschluss: "Nach der Schicht zu erfassen", ohne_befund: "Abwesend, Grund fehlt", abweichung: "Anders als geplant", abrechnung: "Stunden für den Lohn" });   // A2 1223 : la même mesure, dans les mots de la Baustelle
 import { zfMineursAn } from "../zfMineurs.js";   // T41 · P1 P17 (ZF-m3)
 import { monatZuVorab } from "../../abschluss/monatZuKlartext.js"; import IstOhnePerson from "./IstOhnePerson.jsx"; import { ZeitbefundAbgleichPanel } from "../../zwillingRegler/verhalten/PlanIstAbgleich.jsx"; /* Z1 fix 5 (13.12) : écarts seuls + Freigabe proposée, clé zwilling:modul_verhalten_1213 (AUS : rien) */   // T41 · P1 P18 · D6 (14.11) : « Stunden ohne Person », sous read_from zeit:ist_person_zuordnen (AUS)
 
@@ -196,7 +196,7 @@ export default function Zeiterfassung({
   const heuteIso = useMemo(() => clean(heute), [heute]);
 
   // ---- l'état de l'écran ----
-  const [marken, setMarken] = useState([]);
+  const [marken, setMarken] = useState([]); const [nur, setNur] = useState(null);   // A2-TERRAIN 1223 : la liste exacte d'une cause (zeitLage.js)
   const [wahl, setWahl] = useState({ baustelle: "", person: "", kanal: "" });
   const [zelle, setZelle] = useState("");            // la case au clavier
   const [offen, setOffen] = useState("");            // la case dépliée
@@ -295,8 +295,8 @@ export default function Zeiterfassung({
   [befunde, klaerungen, sicht, heuteIso, eigenesTeam, saetzeCent]);
   const zahlen = useMemo(() => zaehler(alleZeilen), [alleZeilen]);
   const werte = useMemo(() => filterWerte(alleZeilen), [alleZeilen]);
-  const zeilen = useMemo(() => filtern(alleZeilen, { marken, ...wahl }),
-    [alleZeilen, marken, wahl]);
+  const zeilen = useMemo(() => { const l = filtern(alleZeilen, { marken, ...wahl }); return nur && l ? l.filter((z) => nur.includes(z.id)) : l; },
+    [alleZeilen, marken, wahl, nur]);
   const gruppen = useMemo(() => gruppieren(zeilen), [zeilen]);
   const flach = useMemo(() => flachAusGruppen(gruppen) || [], [gruppen]);
   const kastenNr = useMemo(() => {
@@ -843,7 +843,7 @@ export default function Zeiterfassung({
             </p>
           ) : null;
         })()}
-      </header><ZeitbefundAbgleichPanel zeilen={alleZeilen} darf={darfFreigeben} refus={refusFreigeben} onFreigeben={rolleAus ? null : istFreigeben} sicht={sicht} />
+      </header>{zeitLageAn() && !maSitzung && sicht !== "sakra" && alleZeilen && <LageZuerst lage={zeitLage(alleZeilen)} onListe={(f) => { setMarken([]); setWahl({ baustelle: "", person: "", kanal: "" }); setNur(f.eintraege); setTimeout(() => { const e = document.querySelector(".ze-filter"); if (e) e.scrollIntoView({ block: "start", behavior: "smooth" }); }, 60); }} />}<ZeitbefundAbgleichPanel zeilen={alleZeilen} darf={darfFreigeben} refus={refusFreigeben} onFreigeben={rolleAus ? null : istFreigeben} sicht={sicht} />
 
       {/* ============================================================
           30.09.2026 · I1 (update 16, clause 222) — CE QUE LA CLÔTURE MONTRE
@@ -889,7 +889,7 @@ export default function Zeiterfassung({
           longue liste et on doit pouvoir la resserrer sans remonter. Chaque
           marque montre ce qu'elle retiendrait SEULE. */}
       <div className="ze-filter" data-anker="ze-filter" role="group"
-        aria-label={tt("Filter")}>
+        aria-label={tt("Filter")}>{nur && <button type="button" className="ze-f ze-f-an" aria-pressed="true" data-anker="ze-nur-weg" onClick={() => setNur(null)}>{tt("Alle Personentage zeigen")}</button>}
         {FILTER_MARKEN.map((f) => (
           <button key={f.id} type="button" data-anker={`ze-filter-${f.id}`}
             className={`ze-f${marken.includes(f.id) ? " ze-f-an" : ""}`}
@@ -897,7 +897,7 @@ export default function Zeiterfassung({
             disabled={zahlen == null}
             title={zahlen == null ? tt("Noch nicht gemessen — der Filter hat nichts zu zählen.") : ""}
             onClick={() => markeUm(f.id)}>
-            {tt(sicht === "sakra" && f.id === "vor_abschluss" ? "Nach der Schicht zu erfassen" : f.label)}
+            {tt((sicht === "sakra" && SAKRA_WORT[f.id]) || f.label)}
             <span className="ze-f-z" data-voll={zahlen != null && zahlen[f.id] > 0 ? "" : undefined}>{zahlen == null ? tt("nicht gemessen") : zahlen[f.id]}</span>
           </button>
         ))}
@@ -1010,7 +1010,7 @@ export default function Zeiterfassung({
                               QUI décompte — « Abrechnung » seul laisserait
                               croire à un calcul, alors que c'est une
                               décision signée. */}
-                          <th data-anker="ze-kopf-abrechnung">{tt("Abrechnung (Lohn-Manager)")}</th>
+                          <th data-anker="ze-kopf-abrechnung">{tt(sicht === "sakra" ? SAKRA_WORT.abrechnung : "Abrechnung (Lohn-Manager)")}</th>
                           <th>{tt("Präsenz")}</th>
                           <th>{tt("Durchführung")}</th>
                           <th>{tt("Mehr")}</th>
@@ -1216,7 +1216,7 @@ export const ZeiterfassungZeile = memo(function ZeiterfassungZeile({ z, darf, re
             data-anker="ze-chip-abweichung">{z.abweichung.text}</span>
           : <span className="ze-unbekannt">{tt("nicht gemessen")}</span>}
       </td>
-      <td className="ze-abr" data-label={tt("Abrechnung (Lohn-Manager)")}>
+      <td className="ze-abr" data-label={tt(sicht === "sakra" ? SAKRA_WORT.abrechnung : "Abrechnung (Lohn-Manager)")}>
         <AbrechnungZelle z={z} laeuft={laeuft} rolleAus={rolleAus}
           darfAbrechnen={darfAbrechnen} refusAbrechnen={refusAbrechnen}
           darfSehen={darfSehen} refusSehen={refusSehen} eigeneRolle={eigeneRolle}
@@ -1270,12 +1270,12 @@ export const ZeiterfassungZeile = memo(function ZeiterfassungZeile({ z, darf, re
         ) : null}
       </td>
       <td className={`ze-durch${aktiv("durchfuehrung")}`} data-label={tt("Durchführung")}>
-        <span className={`wchip ${z.durchfuehrung.chip} ze-chip`} data-anker="ze-chip-durchfuehrung">
+        {rolleAus ? null : <span className={`wchip ${z.durchfuehrung.chip} ze-chip`} data-anker="ze-chip-durchfuehrung">
           {tt(z.durchfuehrung.label)}
-        </span>
+        </span>}
         <div className="ze-zeit" data-zelle={zid("durchfuehrung")} tabIndex={0}
           onFocus={() => setZelle(zid("durchfuehrung"))}>
-          {rolleAus ? <span className="ze-durch-lesen" data-anker="ze-durch-lesen">{durchfuehrungLesen(z.durchfuehrung, tt)}</span> : <JosanWahl className="inp ze-inp" value={z.durchfuehrung.status}
+          {rolleAus ? <span className={`wchip ${z.durchfuehrung.chip} ze-chip ze-durch-lesen`} data-anker="ze-durch-lesen">{z.durchfuehrung.status === "offen" ? tt("trägt das Büro ein") : durchfuehrungLesen(z.durchfuehrung, tt)}</span> : <JosanWahl className="inp ze-inp" value={z.durchfuehrung.status}
             aria-label={tt("Durchführung")} data-anker="ze-durch-wahl"
             disabled={!!sperrGrund || laeuft} title={sperrGrund}
             onChange={(e) => onDurchfuehrung(z, e.target.value, z.durchfuehrung.grundId)}>
@@ -1619,7 +1619,7 @@ function AbrechnungZelle({ z, laeuft, darfAbrechnen, refusAbrechnen, rolleAus = 
           </label>
           <label className="ze-abr-feld ze-abr-feld-breit">
             <span className="ze-abr-l">{tt("Was war vor Ort?")}</span>
-            <GeduldigesFeld value={text} ankerName="ze-abr-eingabe-text" mehrzeilig
+            <GeduldigesFeld value={text} ankerName="ze-abr-eingabe-text" mehrzeilig sichern pauseMs={300}
               className="inp ze-inp" aria-label={tt("Was war vor Ort?")}
               placeholder={tt("Was war vor Ort? (Pflicht)")}
               onCommit={setText} />
@@ -1627,7 +1627,7 @@ function AbrechnungZelle({ z, laeuft, darfAbrechnen, refusAbrechnen, rolleAus = 
           {offen === "nachtrag" ? (
             <label className="ze-abr-feld ze-abr-feld-breit">
               <span className="ze-abr-l">{tt("Warum nach dem Monatsabschluss?")}</span>
-              <GeduldigesFeld value={nachtragGrund} ankerName="ze-abr-eingabe-nachtrag-grund" mehrzeilig
+              <GeduldigesFeld value={nachtragGrund} ankerName="ze-abr-eingabe-nachtrag-grund" mehrzeilig sichern pauseMs={300}
                 className="inp ze-inp" aria-label={tt("Warum nach dem Monatsabschluss?")}
                 placeholder={tt("Warum nach dem Monatsabschluss? (Pflicht)")}
                 onCommit={setNachtragGrund} />
@@ -1656,7 +1656,7 @@ function AbrechnungZelle({ z, laeuft, darfAbrechnen, refusAbrechnen, rolleAus = 
               onClick={speichernGesperrt}>{offen === "nachtrag" ? tt("Nachtrag eintragen") : tt("Abrechnen")}</button>
             <button type="button" className="btn-ghost ze-mini" data-anker="ze-abr-abbrechen"
               title="" onClick={() => setOffen("")}>{tt("Schließen")}</button>
-          </div>
+          </div>{formFehler ? <p className="fns" data-anker="ze-abr-fehlt" role="status">{minutenGrenzeText(tt(formFehler), z.tag)}</p> : null}
         </div>
       ) : (
         <div className="ze-abr-tat">

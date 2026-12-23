@@ -1,0 +1,28 @@
+# Schalter `ressourcen:info_1223` (A4-RESSOURCEN, 23.12.2026)
+
+## Worum es geht
+Ordre du Chef vom 23.12., 14:05 (INFO-STANDARD): Was der Zwilling über Fuhrpark, Kraftstoff, Material,
+Unterkunft und Fahrgemeinschaft sagt, war zu arm. Dieselbe Ursache stand in mehreren Zeilen, die Folge und der Grund fehlten.
+
+## AN
+- Eine Ursache ist eine Zeile: Ein Auto ohne TÜV steht einmal da, mit allen Fahrtagen und Fahrern.
+- Die Zeile sagt, was los ist, seit wann, was es kostet, und hat einen Knopf. „Alles dazu“ beantwortet die sieben Fragen:
+  Was, Wen, Seit wann bis wann, Warum, Wenn nichts geschieht, Was tun, Woher.
+- Reihenfolge: was zuerst gefahren, gebraucht oder geschlafen wird, steht oben. Bei leeren Betten das teuerste zuerst.
+- Zahlen stehen mit ihrer Gesamtzahl („9 von 24 Fahrtagen“) und öffnen die Namen dahinter.
+- Fahrgemeinschaft: der Grund aus dem Reiter „Probleme“ steht in der Zeile.
+- Material: die Baustelle und der Tag, an dem das Material fehlt.
+- Kraftstoff: fehlende Tankbelege mit Summe und ältestem Tag; Anfragen ohne berechneten Weg mit Grund. „Neu von
+  Mitarbeitern“ beginnt zugeklappt, wenn dort nur Anfragen stehen, die der Reiter darunter schon zeigt.
+- Unterkunft: der Preis leerer Nächte, geschätzt aus Monatsmiete, Plätzen und 30 Nächten. Ohne Miete kein Betrag.
+
+## Rückweg / Retour: AUS (Standard)
+„aus“ oder nicht gesetzt: die Karten wie bisher.
+
+## Technik
+- `app_config.read_from["ressourcen:info_1223"] = "an"`; fehlt oder anderer Wert: AUS. Keine Migration, nichts wird geschrieben.
+- `src/modules/zwillingRegler/verhalten/ressourcenInfo1223.js`; die Regeln der Module bleiben, nur ihre Worte ändern sich.
+- Wirkt nur mit `zwilling:modul_verhalten_1213`.
+
+## Bank
+`src/modules/zwillingRegler/__tests__/a4-info-1223.test.jsx`.

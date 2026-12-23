@@ -1,13 +1,14 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { cssKommentarePlugin } from './scripts/lib/css-kommentare.mjs'   // R3.5.5 EXT-27 P18 : les commentaires CSS de styles.js restent au dépôt, pas au paquet
+import { workerOhneNetz } from './scripts/lib/worker-ohne-netz.mjs'
 import { maVorrat } from './scripts/lib/ma-vorrat.mjs'   // FAUL-HORS-LIGNE 06.11 : les écrans faul du MA, précachés par le SW (branché sur PLAN.plugin, hors des lignes de LENTEUR)
 import { fileURLToPath } from 'node:url'
 import fs from 'node:fs'
 import process from 'node:process'   // T44.16 : process importé (eslint no-undef, ASM qq9v)
 import { chunkPlan, assetGrenze, maxAssetsAus } from './scripts/lib/chunk-plan.mjs'   // K4-GPT-PERF-BUNDLE 30.10.2026 : le découpage depuis le graphe
 import { bancOhneProd } from './scripts/lib/banc-ohne-prod.mjs'; import { ocrDevPlugin } from './scripts/lib/ocr-dev.mjs'; import { faulKarte } from './scripts/lib/faul-karte.mjs'; import { bootWacheInline } from './scripts/lib/boot-wache-inline.mjs'   // LENTEUR 06.11 · B-1bis : les URL des écrans faul, écrites dans lib/faulVorladen.js (préchargement par fetch)
-import { cssKritischPlugin } from './scripts/lib/css-kritisch-1221.mjs'; import { registerProjektionPlugin } from './scripts/lib/register-projektion.mjs'   // PERF 05.11.2026 : les registres de la Diagnose servis sans les champs que l'app ne lit jamais (build seulement)
+import { cssEntfaltenPlugin } from './scripts/lib/css-entfalten.mjs'; import { cssKritischPlugin } from './scripts/lib/css-kritisch-1221.mjs'; import { registerProjektionPlugin } from './scripts/lib/register-projektion.mjs'   // PERF 05.11.2026 : les registres de la Diagnose servis sans les champs que l'app ne lit jamais (build seulement)
 
 // 19.11.2026 (T44.16, M6) : les interrupteurs de BUILD vivent dans build-schalter.json (suivi), posés au seul
 // `vite build` (jamais sous vitest : les bancs gardent le défaut AUS). Une variable déjà dans l'environnement garde la main.
@@ -45,7 +46,7 @@ const AUSSCHLUSS = [...String(process.env.BANK_AUSSCHLUSS || '').split(',').map(
 // 30.10.2026 (K4-GPT-PERF-BUNDLE, #43 6517876057 P7) : un seul plan, partagé par le plugin et les groupes.
 const PLAN = chunkPlan()
 PLAN.plugin = [].concat(PLAN.plugin, maVorrat(), ocrDevPlugin())   // audit 10.11 tank m11 : /ocr/ servi en dev (apply serve) · FAUL-HORS-LIGNE 06.11 : scripts/lib/ma-vorrat.mjs écrit la liste dans dist/sw.js
-PLAN.plugin = [].concat(PLAN.plugin, bootWacheInline(), cssKritischPlugin())   // 12.11.2026 PR-off-l-04 : au build, public/boot-wache.js part inline dans dist/index.html (le build s'arrête si son empreinte manque dans public/_headers)
+PLAN.plugin = [].concat(PLAN.plugin, bootWacheInline(), cssKritischPlugin()); PLAN.plugin.push(...cssEntfaltenPlugin())   // 12.11.2026 PR-off-l-04 : au build, public/boot-wache.js part inline dans dist/index.html (le build s'arrête si son empreinte manque dans public/_headers)
 const MAX_ASSETS = maxAssetsAus(fs.readFileSync(new URL('./public/sw.js', import.meta.url), 'utf8'))
 
 // https://vite.dev/config/
@@ -89,6 +90,7 @@ export default defineConfig({
   //  restent à la demande ; `chunkFehler.js` ne dépend d'aucun nom.
   //  Banc : src/__tests__/r35-chunk-gruppen.test.js
   // ----------------------------------------------------------------
+  worker: { plugins: () => [workerOhneNetz(), cssKommentarePlugin()] },   // ce qu'un Worker peut faire (réseau, session, morceaux) : scripts/lib/worker-ohne-netz.mjs
   build: {
     // HF-IOS 30.11.2026 — « l app doit corriger toutes les version de iphone et de safari ». Sans cible, Vite 8 compile
     // pour 'baseline-widely-available' = safari16.4 / ios16.4 : les champs et méthodes privés (#x, Safari 15) partaient

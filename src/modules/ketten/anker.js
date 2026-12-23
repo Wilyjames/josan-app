@@ -38,6 +38,7 @@ export const KETTEN_ANKER = Object.freeze([
   "kette.start",           // le bouton « Ersatz bestätigen und Kette starten »
   "kette.stand",           // l'état après exécution, par état
   "kette.dossier",         // la condition de clôture du dossier
+  "kette.weiter",          // A1 23.12 : la personne choisie, ou le prochain pas, et le saut jusqu'à lui
   "kette.sichtbarkeit",    // « im Plan, noch nicht bestätigt », avec sa source
 ]);
 

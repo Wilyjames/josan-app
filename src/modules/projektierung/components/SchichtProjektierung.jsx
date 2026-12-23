@@ -25,7 +25,7 @@
 //
 //  Calcul : verbindung.js, meldungen.js (bancs à leur nom).
 // ============================================================
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react"; import { useAutomatikDarf } from "../../../lib/automatikTor.js";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { berlinTag, dayDate, isoDay, montagVonWeekTag } from "../../../lib/dates.js";
@@ -219,11 +219,11 @@ function Anschluss({ weeks, oeffneZiel, qualis }) {
   }, [frisch, kandidaten, gerechnet, weeks, heute, qualis, qa.data]);
   // Le Wochenplan lit ce rendu ; entre deux calculs il garde le précédent (pas de clignotement).
   useEffect(() => { if (abgleich && kastenSiplaAn()) abgleichStandSetzen({ heute, schichten: abgleichGesamt(abgleich.liste).schichten }); }, [abgleich, heute]);
-  useEffect(() => () => abgleichStandSetzen(null), []); useSinnMelden("projektierung_besetzung", (a) => projektierungKonstate(abgleichGesamt(a.liste)), abgleich && abgleich.ganz ? abgleich : null);   // Z1 fix 4 (zwilling:alle_sinne_1213, AUS : rien n'est bâti)
+  const automatik = useAutomatikDarf(); useEffect(() => () => abgleichStandSetzen(null), []); useSinnMelden("projektierung_besetzung", (a) => projektierungKonstate(abgleichGesamt(a.liste)), abgleich && abgleich.ganz ? abgleich : null);   // Z1 fix 4 (zwilling:alle_sinne_1213, AUS : rien n'est bâti)
   useEffect(() => {
     // Jamais sur une source vide ou non lue (n°266) : un plan pas encore chargé
     // ou un index lu dans le miroir ressemblerait à « plus rien à signaler ».
-    if (!Array.isArray(weeks) || !weeks.length || !frisch) return undefined;
+    if (!Array.isArray(weeks) || !weeks.length || !frisch || !automatik) return undefined;   // 23.12 · C4-ABNAHME-3 : réglages pas lus = rien ne s'écrit seul (lib/automatikTor.js)
     // Des Schichten à juger et leurs dossiers pas (encore) lus : on attend. Ranger maintenant
     // effacerait les avertissements de l'Abgleich, qui portent le même préfixe.
     // Sous-clé `projektierung:abgleich_melden` éteinte : aucune cloche d'Abgleich, et les rappels n'attendent pas son calcul.
@@ -246,7 +246,7 @@ function Anschluss({ weeks, oeffneZiel, qualis }) {
       });
     })().catch((e) => { if (!istVerweigerung(e)) console.warn("[projektierung] Erinnerungen", e); });
     return () => { lebt = false; };
-  }, [weeks, heute, frisch, q.data, tor, abgleich, adressen]);
+  }, [weeks, heute, frisch, q.data, tor, abgleich, adressen, automatik]);
   return null;
 }
 

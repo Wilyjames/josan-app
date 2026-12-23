@@ -114,6 +114,15 @@ const KARTE = "src/modules/zwillingRegler/q2rest/PrognoseIstKarte.jsx";
 const VORAUS = "src/modules/zwillingRegler/etape6/components/Vorausblick.jsx";
 const MOTOR = "src/modules/v2/bildschirme/bildschirme.js";
 
+// R8 / R13 (A1, 23.12.2026) : correction sans clé — la Deckung et la Machbarkeit se taisent quand les Nachweise ne sont pas lisibles. Liste fermée.
+const R8 = [
+  ["rolle.js\"; import { vorausblickSicht } f", "rolle.js\"; import { medizinVorab } from \"../../../verwaltung/medizinUrteil.js\"; import { nichtLesbar, gross } from \"../../../../lib/nichtLesbar1223.js\"; import { vorausblickSicht } f"],
+  ["aufGegenPlan(abl) };", "aufGegenPlan(abl) }; const { grund } = raus.abdeckung;   // R8 (23.12.2026) : la Machbarkeit juge les mêmes Nachweise — sans eux, elle se tait aussi"],
+  ["o2 = { machbarkeit: machbarkeitJeKw({ wo", "o2 = { machbarkeit: grund ? { stand: NICHT_GEMESSEN, grund, wochen: [] } : machbarkeitJeKw({ wo"],
+  ["        { const r = vorausblickRechnen(q(), f); if (lebt) setD(r)", "        { const r = await medizinVorab(() => vorausblickRechnen(q(), f)); if (lebt) setD(r)"],
+  [" {ab.stand === NICHT_GEMESSEN ? <p className=\"z6v-hinweis\">{tt(\"Nicht gemessen — der Wochenplan ist nicht geladen.\")}</p", " {ab.stand === NICHT_GEMESSEN ? <p className=\"z6v-hinweis\">{nichtLesbar(ab) ? `${tt(gross(nichtLesbar(ab).kurz))} — ${tt(nichtLesbar(ab).satz)}` : tt(\"Nicht gemessen — der Wochenplan ist nicht geladen.\")}</p"],
+];
+
 describe("③ clé AUS = l'octet de la prod 437ee538df", () => {
   it("PrognoseIstKarte.jsx : identique à la prod, caractère pour caractère", () => {
     expect(prod(KARTE).length).toBeGreaterThan(5000);
@@ -128,8 +137,12 @@ describe("③ clé AUS = l'octet de la prod 437ee538df", () => {
       // C4 23.12 : planspiel:prognose_datiert_1223 (AUS : mitVergleich rend mitIst tel quel)
       .replace('PrognoseBasenKarte from "../../q2rest/PrognoseBasen.jsx";', (x) => x + ' import { datiertAn } from "../../q2rest/prognoseDatiert.js"; import PrognoseDatiertKarte from "../../q2rest/PrognoseDatiertKarte.jsx";')
       .replace(/ {2}const mitVergleich = (.*)\n/, (_x, l) => `  const mitIst = ${l}\n  const mitVergleich = (karte) => (datiertAn() ? <>{mitIst(karte)}<PrognoseDatiertKarte /></> : mitIst(karte));   // C4 23.12 : planspiel:prognose_datiert_1223 — AUS : la ligne d'au-dessus, seule\n`)
-      .replace(b, "<>{karte}<PrognoseIstKarte v={vg} />{prognoseBasenAn() ? <PrognoseBasenKarte v={vg} /> : null}</>");
-    expect(aktuell(VORAUS)).toBe(erwartet);
+      .replace(b, "<>{karte}<PrognoseIstKarte v={vg} />{prognoseBasenAn() ? <PrognoseBasenKarte v={vg} /> : null}</>")
+      // C2-VITESSE 23.12 : le même calcul une seule fois par passage (r repris au lieu d'un second vorausblickRechnen), la semaine lue en mémoire (même liste)
+      .replace("{ const r = vorausblickRechnen(q(), f); if (lebt)", "const r = vorausblickRechnen(q(), f); { if (lebt)").replace("d: vorausblickRechnen(qv, f), ", "d: r, ")
+      .replace("{ weekEinsaetze }]", "{ weekEinsaetzeGemerkt }]").replace('import("../../../../lib/woche.js")]);', 'import("../../../../lib/weekEinsaetzeCache.js")]);').replace("weekEinsaetze(w).length", "weekEinsaetzeGemerkt(w).length");
+    const mitR8 = R8.reduce((x, [alt, neu]) => { expect(x.split(alt)).toHaveLength(2); return x.replace(alt, () => neu); }, erwartet);
+    expect(aktuell(VORAUS)).toBe(mitR8);
   });
   it("bildschirme.js = la prod + le paramètre « einheit » (défaut « Std. ») : aucune autre ligne ne change", () => {
     const p = prod(MOTOR);

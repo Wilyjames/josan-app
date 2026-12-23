@@ -43,6 +43,7 @@ export const MA_MELDUNG_ARTEN = Object.freeze({
   notfall: { typ: "ma_notfall", prioritaet: "kritisch", titel: "🚨 Notfall-Standort", anSakra: true },
   problem: { typ: "ma_problem", prioritaet: "wichtig", titel: "⚠ Problem auf der Baustelle" },
   absage: { typ: "ma_absage", prioritaet: "wichtig", titel: "✋ Absage einer Schicht" },
+  doch: { typ: "ma_absage", prioritaet: "wichtig", titel: "🙋 Kann doch kommen" },   // MA-1 23.12 : la même porte que l'Absage, le mot contraire
 });
 
 /** Die Profile, die eine Meldung des Mitarbeiters erreicht: wer den

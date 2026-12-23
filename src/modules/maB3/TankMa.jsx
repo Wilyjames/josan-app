@@ -78,9 +78,9 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
             {"dann tanken."}
           </h2>
           <p className="mx-hp">
-            {"Die Disposition prüft die Anfrage und sendet dir das Geld. Danach tippst du auf die Anfrage und sendest dort den Beleg (« Beleg senden »)."}
+            {"Die Disposition prüft die Anfrage und sendet dir das Geld. Danach tippst du auf die Anfrage und sendest dort den Beleg („Beleg senden“)."}
           </p>
-          {!nurLesen && <button className="mx-btn gold mx-hcta" data-a="tkNew" onClick={() => setAnsicht("neu")}>
+          {!nurLesen && <button className="mx-btn gold mx-hcta" data-anker="ma-tank-neu" data-a="tkNew" onClick={() => setAnsicht("neu")}>
             <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M12 5v14M5 12h14" />
             </svg>
@@ -139,7 +139,7 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
             </h3>
           </div>
           <p className="mx-lead">
-            {"Geld wurde ausgezahlt, der Beleg fehlt noch. Tippe auf die Anfrage, fotografiere den Beleg und tippe auf « Beleg senden »."}
+            {"Geld wurde ausgezahlt, der Beleg fehlt noch. Tippe auf die Anfrage, fotografiere den Beleg und tippe auf „Beleg senden“."}
           </p>
           <div className="mx-rows">
             {u.fehlt.map(({ anfrage: a, stufe }) => (
@@ -204,7 +204,7 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
   );
   const wochenArchiv = <MeineKraftstoffWochen me={me} name={name} karte leerZeile={P} />;   // M2.reste-non-fait : Wortlaut 523 ① — AUS kraftstoff:wochen_archiv : rend null
   const list = (
-        <section className="mx-card" id="tk-liste">
+        <section className="mx-card" id="tk-liste" data-anker="ma-tank-anfragen">
           <div className="mx-sec-h">
             <h3>
               {"Meine Anfragen"}
@@ -251,7 +251,7 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
                           {"✓ Freigegeben " + euro(a.betragFreigegeben) + (fahrtenText(fahrtenDerAnfrage(a)) ? " — für " + (fahrtenText(fahrtenFreigegebenDer(a), { immer: true }) || "—") : "")}
                         </i>}{tagAbsageAn() && fahrtenAbgesagtDer(a).length > 0 && <i className="mx-r" data-testid="mx-tk-absage">{"✕ Abgesagt: " + absageText(fahrtenAbgesagtDer(a))}</i>}
                         {a.beleg && a.beleg.status !== "fehlt" && <i>
-                          {"Beleg " + euro(a.beleg.belegBetrag) + (hatTeile(a.beleg) ? " · " + a.beleg.teile.length + " Tankbelege" : "")}
+                          {"Beleg " + euro(a.beleg.belegBetrag) + (hatTeile(a.beleg) ? " · " + a.beleg.teile.length + (a.beleg.teile.length === 1 ? " Tankbeleg" : " Tankbelege") : "")}
                         </i>}{a.beleg && a.beleg.stellvertretend && <i data-testid="mx-tk-stellvertretend">{"🛈 " + markeText(a.beleg.stellvertretend)}</i>}{a.beleg && a.beleg.status === "fehlt" && letzteAblehnung(a.beleg) && <i className="mx-r" data-testid="mx-tk-abgelehnt">{"✕ abgelehnt: " + letzteAblehnung(a.beleg).grund}</i>}
                         {fehlt && <i className="mx-r">
                           <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
@@ -282,7 +282,7 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
         </section>
   );
   const konto = (
-        <section className="mx-card">
+        <section className="mx-card" data-anker="ma-tank-konto">
           <div className="mx-sec-h">
             <h3>
               {"Mein Kraftstoff-Konto"}

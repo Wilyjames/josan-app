@@ -122,11 +122,18 @@ let anMaW = false, bisMa = 0;
 export const titelNormalMaAn = () => { const n = Date.now(); if (!(n < bisMa)) { bisMa = n + 1000; try { anMaW = schalterAn(TITEL_NORMAL_MA) === true; } catch { anMaW = false; } } return anMaW; };
 export function _titelNormalMaZuruecksetzen() { bisMa = 0; }
 
+// css:v2_ueberschriften_1222 (revue V2, mission 4) : « PRÜFUNG » (Datencenter, DokumentPruefung.jsx) — écrit en majuscules dans le texte.
+export const TITEL_V2_REVUE = new Map([["PRÜFUNG", "Prüfung"]]);
+let anRW = false, bisR = 0;
+const titelRevueAn = () => { const n = Date.now(); if (!(n < bisR)) { bisR = n + 1000; try { anRW = schalterAn("css:v2_ueberschriften_1222") === true; } catch { anRW = false; } } return anRW; };
+export function _titelRevueZuruecksetzen() { bisR = 0; }
+
 /** Le titre en casse normale s'il est dans une table et que SA clé est « an » ; sinon le texte tel quel. */
 export function normalTitel(s) {
   if (typeof s !== "string") return s;
   if (TITEL_V2.has(s)) return titelNormalAn() ? TITEL_V2.get(s) : s;
   if (TITEL_V2_MA.has(s)) return titelNormalMaAn() ? TITEL_V2_MA.get(s) : s;
+  if (TITEL_V2_REVUE.has(s)) return titelRevueAn() ? TITEL_V2_REVUE.get(s) : s;
   return s;   // le chemin courant : aucune lecture de clé
 }
 

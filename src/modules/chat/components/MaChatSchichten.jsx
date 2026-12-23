@@ -246,7 +246,7 @@ function MaChatSchichtenInhalt({ data, name, me, tt = (s) => s, nurLesen = false
       <TeamSuche wert={suche} onAendern={setSuche} tt={tt} />
       {/* MJ-A2 : « Meine Anträge » (liste, statut, Stellungnahmen) garde une entrée VISIBLE ; E4 : en tête de Team. */}
       <MeinStatus tt={tt} nurLesen={nurLesen} />
-      <MaEinreichen tt={tt} nurLesen={nurLesen} onWahl={oeffneEinreichen}
+      <MaEinreichen tt={tt} nurLesen={nurLesen} plan={{ data, name, maId: michId || "" }} onWahl={oeffneEinreichen}
         onMeineAntraege={einreichen ? () => einreichen({ tab: "antr" }) : null} />
       {/* 07.11 · T2-a étape 3 (Proprietaire v29, B 7z9i a) : « Meine Baustellen » d'abord, les Abteilungen ensuite. */}
       {schichten.length === 0 ? (
@@ -671,9 +671,9 @@ export function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, on
                 {m.bearbeitetAm && <span className="bub-korr"> · {tt("bearbeitet")}</span>}
                 {korrigierbar && bearbeite !== m.id && (
                   <span className="bub-akt no-print">
-                    <button className="linkbtn" data-anker={"ma-chat.nachricht-bearbeiten." + m.id} title={tt("Bearbeiten")}
+                    <button aria-label={tt("Bearbeiten")} className="linkbtn" data-anker={"ma-chat.nachricht-bearbeiten." + m.id} title={tt("Bearbeiten")}
                       onClick={() => { setBearbeite(m.id); setEntwurf(m.text || ""); }}>✎</button>
-                    <button className="linkbtn" data-anker={"ma-chat.nachricht-zurueckziehen." + m.id} title={tt("Löschen")}
+                    <button aria-label={tt("Löschen")} className="linkbtn" data-anker={"ma-chat.nachricht-zurueckziehen." + m.id} title={tt("Löschen")}
                       onClick={() => zieheZurueck(m)}>🗑</button>
                   </span>
                 )}
@@ -734,9 +734,9 @@ export function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, on
         )}
         {archiviert && <span className="csk-tag archiv">{tt("archiviert")}</span>}
         {art === "abteilung" && onEinreichen && !nurLesen &&
-          <button className="linkbtn no-print" data-anker="ma-chat.antraege" aria-expanded={blatt}
+          <button aria-label={tt("Anträge & Belege")} className="linkbtn no-print" data-anker="ma-chat.antraege" aria-expanded={blatt}
             title={tt("Anträge & Belege")} onClick={() => setBlatt((b) => !b)}>＋</button>}
-        <button className="linkbtn no-print" data-anker="ma-chat.vollbild" aria-pressed={vollbild}
+        <button aria-label={vollbild ? tt("Vollbild verlassen") : tt("Vollbild")} className="linkbtn no-print" data-anker="ma-chat.vollbild" aria-pressed={vollbild}
           title={vollbild ? tt("Vollbild verlassen") : tt("Vollbild")} onClick={() => setVollbild((v) => !v)}>{vollbild ? "⤡" : "⤢"}</button>
         {/* 04.09.2026 — R6 (audit l.266) : l'ouverture du fil signe TOUS les
             messages (l.158, effet automatique). Ce bouton rend le fil non-lu

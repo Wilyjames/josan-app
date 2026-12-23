@@ -83,7 +83,7 @@ export const PLAN_REPRISE = Object.freeze({
   "pl.koordination.aufgabeZuweisenUndPruefen.aufgabeKommentieren": {
     entwurf: (c) => ({ id: txt(c.id), text: txt(c.text) }), deckel: 3, deckelGrund: UNWIDERRUF,
     ausfuehren: async (e, ctx) => { await koordinationRepository.todoNachricht({ id: e.id, von: wer(ctx), text: e.text }); return { id: e.id }; } },
-  "pl.koordination.aufgabeZuweisenUndPruefen.aufgabePruefen": {
+  "pl.koordination.aufgabeZuweisenUndPruefen.aufgabePruefen": { vierAugen: true,   // « Wer eine Aufgabe gemeldet hat, prüft sie nicht selbst »
     entwurf: (c) => ({ id: txt(c.id) }),
     ausfuehren: async (e, ctx) => { await koordinationRepository.todoStatus({ id: e.id, status: "geprueft", wer: wer(ctx) }); return { id: e.id }; },
     rueckgaengig: async (e, ctx) => { await koordinationRepository.todoPruefungAufheben({ id: e.id, wer: wer(ctx), grund: RUECK }); } },

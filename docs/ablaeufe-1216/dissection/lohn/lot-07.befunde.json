@@ -108,7 +108,7 @@
    "ereignis": {
     "art": "app_eingabe",
     "text_de": "Der Lohnmanager speichert unter Lohn > Einstellungen eine neue Version (Schluessel, gueltig ab, Grund)",
-    "beleg": "src/modules/lohn/einstellungen/LohnEinstellungen.jsx:139"
+    "beleg": "src/modules/lohn/einstellungen/LohnEinstellungen.jsx:141"
    },
    "erkennung": {
     "heute": "Garde-Trigger trg_17_lohneinstellungen_garde supabase/migrations/20261113433315_p49_lohneinstellungen.sql:195 und _neu supabase/migrations/20261113433315_p49_lohneinstellungen.sql:200",
@@ -131,7 +131,7 @@
       "master"
      ],
      "rechtZeile": "supabase/migrations/20261113433315_p49_lohneinstellungen.sql:122",
-     "schirm": "src/modules/lohn/einstellungen/LohnEinstellungen.jsx:139",
+     "schirm": "src/modules/lohn/einstellungen/LohnEinstellungen.jsx:141",
      "stufen": {
       "1": "Regler ohne Wirkung: keine Meldung des Zwillings",
       "2": "Regler ohne Wirkung: kein Vorschlag einer Einstellung",

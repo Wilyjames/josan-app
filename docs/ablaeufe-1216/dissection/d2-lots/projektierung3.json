@@ -57,16 +57,21 @@
    ]
   },
   "src/modules/projektierung/lesebericht.js": {
-   "lignes": 302,
+   "lignes": 303,
    "tranches": [
     [
      1,
      300,
-     "Lesebericht pur : par rubrique du Vordruck 132.0118V10 (Kopf, Abschnitt 1, Abschnitte 2/3/5, voies), l'état sicher/unsicher/nicht gefunden/korrigiert/erfasst/ohne Fundstelle/entfällt avec raison ; les rubriques qui pilotent le calcul sont marquées steuert ; offeneRubriken() liste ce que la KI peut proposer. Aucune écriture : c'est la donnée que lirait une règle autopilot « Lesung ohne unklare Kästchen » (zaehler.unsicher / unklar)."
+     "Lesebericht pur : par rubrique du Vordruck 132.0118V10 (Kopf, Abschnitt 1, Abschnitte 2/3/5, voies), l'état sicher/unsicher/nicht gefunden/korrigiert/erfasst/ohne Fundstelle/entfällt avec raison ; les rubriques qui pilotent le calcul sont marquées steuert ; offeneRubriken() liste ce que la KI peut proposer. Aucune écriture : c'est la donnée que lirait une règle autopilot « Lesung ohne unklare Kästchen » (zaehler.unsicher / unklar). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
      301,
+     301,
+     "Lesebericht pur : par rubrique du Vordruck 132.0118V10 (Kopf, Abschnitt 1, Abschnitte 2/3/5, voies), l'état sicher/unsicher/nicht gefunden/korrigiert/erfasst/ohne Fundstelle/entfällt avec raison ; les rubriques qui pilotent le calcul sont marquées steuert ; offeneRubriken() liste ce que la KI peut proposer. Aucune écriture : c'est la donnée que lirait une règle autopilot « Lesung ohne unklare Kästchen » (zaehler.unsicher / unklar). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+    ],
+    [
      302,
+     303,
      "Relu par la coordination (tranche > 300 coupée) : offeneRubriken — les lignes korrigierbar à l'état UNSICHER ou FEHLT de toutes les sections. Pur, aucune écriture ni signal."
     ]
    ]
@@ -87,7 +92,7 @@
     [
      1,
      300,
-     "Saisie Lf-Signalisierung : lfLeereStelle/Eingabe, lfStelleAus → lfPlanen, lfAusPlan (pré-remplit depuis les voies à vitesse réduite du plan lu), lfAusBetra (sens déduit de la place du Lf 1), lfBetraVergleich (signal manquant / km écarté / Kennziffer), lfMaterial (somme des articles), lfBerechnen (Hinweis lf_plan_ohne_signalisierung quand le plan abaisse une vitesse sans Lf). Pur ; le matériel calculé ne part vers personne ici."
+     "Saisie Lf-Signalisierung : lfLeereStelle/Eingabe, lfStelleAus → lfPlanen, lfAusPlan (pré-remplit depuis les voies à vitesse réduite du plan lu), lfAusBetra (sens déduit de la place du Lf 1), lfBetraVergleich (signal manquant / km écarté / Kennziffer), lfMaterial (somme des articles), lfBerechnen (Hinweis lf_plan_ohne_signalisierung quand le plan abaisse une vitesse sans Lf). Pur ; le matériel calculé ne part vers personne ici. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
      301,
@@ -122,17 +127,22 @@
    ]
   },
   "src/modules/projektierung/logic.js": {
-   "lignes": 410,
+   "lignes": 426,
    "tranches": [
     [
      1,
      300,
-     "Cœur planen() (pur) : vonNach lit les bornes de 1.3, arbeitsstelle (fest/wandernd/punktuell), erkannteWerte (Räumzeit du plan), blattWerte saisis par feuille appliqués aux voies, warngeberDesBlatts (comptage punktuell/annaeherung/aufstellregel), blattMitEingaben (saisie manuelle → Hinweis blatt_wert_eingegeben avec auteur), ohneFaProjektierung (FA sans Projektierung, ordre du 17.11) ; trois étages regelwerk (maison, plan, dossier). Aucune écriture."
+     "Cœur planen() (pur) : vonNach lit les bornes de 1.3, arbeitsstelle (fest/wandernd/punktuell), erkannteWerte (Räumzeit du plan), blattWerte saisis par feuille appliqués aux voies, warngeberDesBlatts (comptage punktuell/annaeherung/aufstellregel), blattMitEingaben (saisie manuelle → Hinweis blatt_wert_eingegeben avec auteur), ohneFaProjektierung (FA sans Projektierung, ordre du 17.11) ; trois étages regelwerk (maison, plan, dossier). Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
      301,
-     410,
-     "Suite de planen() : Hinweise warngeber_berechnet / hausregel_anders / wie_blaetter, profil de système (systemPlanung, Stückliste, points d'enclenchement weichen.js), extinction de chaînes 3.6 / Anlage 3, weitereVon (Postenplan, FA, Oberleitung…), schéma gekürzt, dédoublonnage des Hinweise par clé (sert à les quittieren). Calcul pur : le seuil « Hinweise offen » que lirait une règle de passage à la Prüfung naît ici."
+     304,
+     "Cœur planen() (pur) : vonNach lit les bornes de 1.3, arbeitsstelle (fest/wandernd/punktuell), erkannteWerte (Räumzeit du plan), blattWerte saisis par feuille appliqués aux voies, warngeberDesBlatts (comptage punktuell/annaeherung/aufstellregel), blattMitEingaben (saisie manuelle → Hinweis blatt_wert_eingegeben avec auteur), ohneFaProjektierung (FA sans Projektierung, ordre du 17.11) ; trois étages regelwerk (maison, plan, dossier). Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+    ],
+    [
+     305,
+     426,
+     "Suite de planen() : Hinweise warngeber_berechnet / hausregel_anders / wie_blaetter, profil de système (systemPlanung, Stückliste, points d'enclenchement weichen.js), extinction de chaînes 3.6 / Anlage 3, weitereVon (Postenplan, FA, Oberleitung…), schéma gekürzt, dédoublonnage des Hinweise par clé (sert à les quittieren). Calcul pur : le seuil « Hinweise offen » que lirait une règle de passage à la Prüfung naît ici. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -197,17 +207,22 @@
    ]
   },
   "src/modules/projektierung/planKontrolle.js": {
-   "lignes": 395,
+   "lignes": 409,
    "tranches": [
     [
      1,
      300,
-     "Contrôle d'une Schicht par le Sicherungsplan (pur) : thèmes gueltigkeit/arbeitszeit/zustand/personal/material/ort, lignes abweichung/hinweis/ok, OFFEN_CODES et VORBEHALT_CODES, materialGegenSchicht (Soll bedarf.js contre block.mat via artikelFuerPosition), personalZeilen (rôle, qualification échue = abweichung), verdict entspricht/abweichung/offen ; schichtKontrolle et planKontrolle. Aucune écriture : un verdict « abweichung » est un événement détectable que rien ne pousse en cloche."
+     "Contrôle d'une Schicht par le Sicherungsplan (pur) : thèmes gueltigkeit/arbeitszeit/zustand/personal/material/ort, lignes abweichung/hinweis/ok, OFFEN_CODES et VORBEHALT_CODES, materialGegenSchicht (Soll bedarf.js contre block.mat via artikelFuerPosition), personalZeilen (rôle, qualification échue = abweichung), verdict entspricht/abweichung/offen ; schichtKontrolle et planKontrolle. Aucune écriture : un verdict « abweichung » est un événement détectable que rien ne pousse en cloche. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
      301,
-     395,
-     "Fin de planKontrolle (jours de Gültigkeit sans Schicht, aucune Schicht au Wochenplan), Sollvorgaben (heure 1.4 si univoque, lieu, Betra, personnel par rôle, matériel), sollvorgaben sans Wochenplan, detailWoche (semaine d'un seul Kasten pour SchichtDetail), materialAmTag. Calcul pur, aucun signal."
+     314,
+     "Contrôle d'une Schicht par le Sicherungsplan (pur) : thèmes gueltigkeit/arbeitszeit/zustand/personal/material/ort, lignes abweichung/hinweis/ok, OFFEN_CODES et VORBEHALT_CODES, materialGegenSchicht (Soll bedarf.js contre block.mat via artikelFuerPosition), personalZeilen (rôle, qualification échue = abweichung), verdict entspricht/abweichung/offen ; schichtKontrolle et planKontrolle. Aucune écriture : un verdict « abweichung » est un événement détectable que rien ne pousse en cloche. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+    ],
+    [
+     315,
+     409,
+     "Fin de planKontrolle (jours de Gültigkeit sans Schicht, aucune Schicht au Wochenplan), Sollvorgaben (heure 1.4 si univoque, lieu, Betra, personnel par rôle, matériel), sollvorgaben sans Wochenplan, detailWoche (semaine d'un seul Kasten pour SchichtDetail), materialAmTag. Calcul pur, aucun signal. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -222,12 +237,12 @@
    ]
   },
   "src/modules/projektierung/protokollePdf.js": {
-   "lignes": 218,
+   "lignes": 222,
    "tranches": [
     [
      1,
-     218,
-     "Mise en page A4 des protocoles (protokollLayout pur, coupe et débordements comptés), protokollSeiten ajoute les pages à un PDFDocument existant (dossier complet), protokollePdf crée un document en mémoire. Aucune écriture : les octets partent chez l'appelant (DossierPdfKnopf, lot projektierung1)."
+     222,
+     "Mise en page A4 des protocoles (protokollLayout pur, coupe et débordements comptés), protokollSeiten ajoute les pages à un PDFDocument existant (dossier complet), protokollePdf crée un document en mémoire. Aucune écriture : les octets partent chez l'appelant (DossierPdfKnopf, lot projektierung1). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -277,17 +292,22 @@
    ]
   },
   "src/modules/projektierung/rechenweg.js": {
-   "lignes": 367,
+   "lignes": 380,
    "tranches": [
     [
      1,
      300,
-     "Rechenweg pur pour le Prüfer : einstellung (valeur, étage Standard/Haus/Plan/Dossier, source), annaeherungWeg (Frist = Räumzeit + Zuschlag, lecture tableau DGUV 4.5.9, tableau des Langsamfahrstellen, formule v÷3,6×t, arrondi 10 m, Zuschlag 150 m), beginnSchritt, eingegebenText (qui/quand d'une saisie de feuille, jour de Berlin), warngeberWeg (saisi / AS÷Abstand / punktuell / longueur÷Abstand), festeAbsperrungWeg. Aucune écriture."
+     "Rechenweg pur pour le Prüfer : einstellung (valeur, étage Standard/Haus/Plan/Dossier, source), annaeherungWeg (Frist = Räumzeit + Zuschlag, lecture tableau DGUV 4.5.9, tableau des Langsamfahrstellen, formule v÷3,6×t, arrondi 10 m, Zuschlag 150 m), beginnSchritt, eingegebenText (qui/quand d'une saisie de feuille, jour de Berlin), warngeberWeg (saisi / AS÷Abstand / punktuell / longueur÷Abstand), festeAbsperrungWeg. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
      301,
-     367,
-     "rechenweg() assemble AS par voie, Beginn par côté et Warngeber par feuille, FA ; compare chaque résultat à la valeur du plan et lève rechenweg_weicht_ab (« bitte nicht freigeben und melden ») — un événement qui ne part vers personne ; c3oxUtc lit un instant sans fuseau en UTC. Pur."
+     313,
+     "Rechenweg pur pour le Prüfer : einstellung (valeur, étage Standard/Haus/Plan/Dossier, source), annaeherungWeg (Frist = Räumzeit + Zuschlag, lecture tableau DGUV 4.5.9, tableau des Langsamfahrstellen, formule v÷3,6×t, arrondi 10 m, Zuschlag 150 m), beginnSchritt, eingegebenText (qui/quand d'une saisie de feuille, jour de Berlin), warngeberWeg (saisi / AS÷Abstand / punktuell / longueur÷Abstand), festeAbsperrungWeg. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+    ],
+    [
+     314,
+     380,
+     "rechenweg() assemble AS par voie, Beginn par côté et Warngeber par feuille, FA ; compare chaque résultat à la valeur du plan et lève rechenweg_weicht_ab (« bitte nicht freigeben und melden ») — un événement qui ne part vers personne ; c3oxUtc lit un instant sans fuseau en UTC. Pur. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -322,7 +342,7 @@
     [
      1,
      300,
-     "Magasin KV des dossiers (projektierung:dossier:<id>, state:projektierung_index, state:projektierung_regelwerk) : un dossier par clef, PDF refusé (datei = nom + sha256), borne DOSSIER_MAX_ZEICHEN, stand {revision, version, geaendert} contre l'écrasement, spure → logEreignis domaine projektierung (l.152), dossierMangel (Vier-Augen : planer_darf_nicht_pruefen l.231), hausWerte (paramètres connus, ki {an}, bedarf), lectures auflisten/laden/regelwerkLesen. Droit : torWache(\"plan\")."
+     "Magasin KV des dossiers (projektierung:dossier:<id>, state:projektierung_index, state:projektierung_regelwerk) : un dossier par clef, PDF refusé (datei = nom + sha256), borne DOSSIER_MAX_ZEICHEN, stand {revision, version, geaendert} contre l'écrasement, spure → logEreignis domaine projektierung (l.152), dossierMangel (Vier-Augen : planer_darf_nicht_pruefen l.231), hausWerte (paramètres connus, ki {an}, bedarf), lectures auflisten/laden/regelwerkLesen. Droit : torWache(\"plan\"). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
      301,
@@ -352,17 +372,17 @@
     [
      1,
      165,
-     "Schéma des voies (pur) : GLEIS_STATUS et textes allemands, schemaGleise (≤ 5 voies : protégées, Arbeitsgleis, voisines), gleisStatus d'après la colonne 3.1, kmText / kmDreistellig / kmSpanne, schema() place voies, zone, Annäherungsstrecken, marques d'axe et symboles HFE/TD/Sipo, WG, Zentrale ; Hinweis schema_gleisbild_gekuerzt. Aucune écriture."
+     "Schéma des voies (pur) : GLEIS_STATUS et textes allemands, schemaGleise (≤ 5 voies : protégées, Arbeitsgleis, voisines), gleisStatus d'après la colonne 3.1, kmText / kmDreistellig / kmSpanne, schema() place voies, zone, Annäherungsstrecken, marques d'axe et symboles HFE/TD/Sipo, WG, Zentrale ; Hinweis schema_gleisbild_gekuerzt. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
   "src/modules/projektierung/schichtenSerie.js": {
-   "lignes": 111,
+   "lignes": 113,
    "tranches": [
     [
      1,
-     111,
-     "Série de Schichten (pur, Baustein 2) : serieTage (fenêtre 1.4 ou Gültigkeit, jamais le passé, ≤ 62 jours, déjà belegt / semaine absente, présélection « täglich »), serieAusPlan refuse sans numéro, cas d'école, droit (darf), akteur ou jour, et rend par semaine un mutator kastenAusPlan que l'écran passe à updateWeek — l'écriture est le geste projektierung.schichtenSerieAnlegen (SchichtenSerie.jsx:66, lot projektierung2)."
+     113,
+     "Série de Schichten (pur, Baustein 2) : serieTage (fenêtre 1.4 ou Gültigkeit, jamais le passé, ≤ 62 jours, déjà belegt / semaine absente, présélection « täglich »), serieAusPlan refuse sans numéro, cas d'école, droit (darf), akteur ou jour, et rend par semaine un mutator kastenAusPlan que l'écran passe à updateWeek — l'écriture est le geste projektierung.schichtenSerieAnlegen (SchichtenSerie.jsx:66, lot projektierung2). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -382,37 +402,47 @@
    ]
   },
   "src/modules/projektierung/siplaManuell.js": {
-   "lignes": 409,
+   "lignes": 440,
    "tranches": [
     [
      1,
      300,
-     "Saisie manuelle du SiPla (pur) : même modèle que siplaModell plus herkunft manuell/ergaenzt, formulaire vide (Kopf, Abschnitt 1, voies, textes 2.10–2.16, tableau 3.1, Abschnitt 3, Anlagen), formularAusModell (pré-remplit d'une lecture), modellAusFormular (Hinweise kein_sicherungsplan, mehrere/keine_massnahme, km_mehrere_abschnitte), optionenAusFormular (einschaltungWahl), début de formularPruefen. Aucune écriture ; le modèle se range par projektierung.dossierSpeichern."
+     "Saisie manuelle du SiPla (pur) : même modèle que siplaModell plus herkunft manuell/ergaenzt, formulaire vide (Kopf, Abschnitt 1, voies, textes 2.10–2.16, tableau 3.1, Abschnitt 3, Anlagen), formularAusModell (pré-remplit d'une lecture), modellAusFormular (Hinweise kein_sicherungsplan, mehrere/keine_massnahme, km_mehrere_abschnitte), optionenAusFormular (einschaltungWahl), début de formularPruefen. Aucune écriture ; le modèle se range par projektierung.dossierSpeichern. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
      301,
-     409,
-     "Suite de formularPruefen (formats km/vitesse ≤ dernière colonne du tableau, dates/heures, Gültigkeit von ≤ bis, Räumzeit avec unité, voies nommées et non doublées, mesures dans le catalogue, kein_agl_aber_zeile), fertigstellen (porte de l'écran : modèle ou refus champ par champ), mutateurs purs gleisDazu/gleisWeg/gleisDoppeln/feldSetzen. Aucune écriture."
+     324,
+     "Saisie manuelle du SiPla (pur) : même modèle que siplaModell plus herkunft manuell/ergaenzt, formulaire vide (Kopf, Abschnitt 1, voies, textes 2.10–2.16, tableau 3.1, Abschnitt 3, Anlagen), formularAusModell (pré-remplit d'une lecture), modellAusFormular (Hinweise kein_sicherungsplan, mehrere/keine_massnahme, km_mehrere_abschnitte), optionenAusFormular (einschaltungWahl), début de formularPruefen. Aucune écriture ; le modèle se range par projektierung.dossierSpeichern. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+    ],
+    [
+     325,
+     440,
+     "Suite de formularPruefen (formats km/vitesse ≤ dernière colonne du tableau, dates/heures, Gültigkeit von ≤ bis, Räumzeit avec unité, voies nommées et non doublées, mesures dans le catalogue, kein_agl_aber_zeile), fertigstellen (porte de l'écran : modèle ou refus champ par champ), mutateurs purs gleisDazu/gleisWeg/gleisDoppeln/feldSetzen. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
   "src/modules/projektierung/siplaModell.js": {
-   "lignes": 835,
+   "lignes": 852,
    "tranches": [
     [
      1,
      300,
-     "Des lignes au modèle SiPla (pur) : zahl, zellen, kopfLesen (numéro, Betra, In/Außer Kraft, Eingang, édition ; document de prolongation 132.0118V18 en lecture élargie), abschnitt1Nummern, weitereAngabenLesen (1.7, plans cités), abschnitt1Lesen (Art der Arbeiten, Ort, km, fest/wandernd/punktuell, Räumzeit, machines et dB(A)), kmWerte, faReduzierungLesen, gleisLesen (mesures cochées, sous-cases, Lage, gelegentlich). Aucune écriture."
+     "Des lignes au modèle SiPla (pur) : zahl, zellen, kopfLesen (numéro, Betra, In/Außer Kraft, Eingang, édition ; document de prolongation 132.0118V18 en lecture élargie), abschnitt1Nummern, weitereAngabenLesen (1.7, plans cités), abschnitt1Lesen (Art der Arbeiten, Ort, km, fest/wandernd/punktuell, Räumzeit, machines et dB(A)), kmWerte, faReduzierungLesen, gleisLesen (mesures cochées, sous-cases, Lage, gelegentlich). Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
      301,
-     600,
-     "tabelleLesen (colonnes par en-tête « Nachbargleis 2 », cellules « m in Richtung »), texteLesen 2.10–2.16, siplaModell() : annexes, découpe par marques, Betra reprise de 1.4, voies, tableaux 2.8/2.9/3.1, km d'Abschnitt 1 proposés à un Arbeitsgleis circulé (Hinweis km_aus_abschnitt_1 à quittancer), Abschnitt 3, lecture élargie (siplaWeitere), champ lesung (mitLesung) ; zeitraeumeLesen, kaestchenDerZeile. Pur : le Hinweis sipla_verlaengerung (prolongation) n'avertit personne hors écran."
+     317,
+     "Des lignes au modèle SiPla (pur) : zahl, zellen, kopfLesen (numéro, Betra, In/Außer Kraft, Eingang, édition ; document de prolongation 132.0118V18 en lecture élargie), abschnitt1Nummern, weitereAngabenLesen (1.7, plans cités), abschnitt1Lesen (Art der Arbeiten, Ort, km, fest/wandernd/punktuell, Räumzeit, machines et dB(A)), kmWerte, faReduzierungLesen, gleisLesen (mesures cochées, sous-cases, Lage, gelegentlich). Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     601,
-     835,
-     "ausschlussLesen (colonne Ausschlusskriterium, critères sur plusieurs lignes en lecture élargie), betriebsstellenLesen, nachAusserKraft, lesungBauen : page et certitude par rubrique (sicher/unsicher/fehlt), durée 1.4 et par voie, sens « aus beiden », Hinweise lesung_dauer_*, lesung_ausschluss_begruendung_fehlt (hiérarchie du Vordruck), cases douteuses avec part d'encre. Calcul pur, aucune écriture."
+     318,
+     617,
+     "tabelleLesen (colonnes par en-tête « Nachbargleis 2 », cellules « m in Richtung »), texteLesen 2.10–2.16, siplaModell() : annexes, découpe par marques, Betra reprise de 1.4, voies, tableaux 2.8/2.9/3.1, km d'Abschnitt 1 proposés à un Arbeitsgleis circulé (Hinweis km_aus_abschnitt_1 à quittancer), Abschnitt 3, lecture élargie (siplaWeitere), champ lesung (mitLesung) ; zeitraeumeLesen, kaestchenDerZeile. Pur : le Hinweis sipla_verlaengerung (prolongation) n'avertit personne hors écran. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+    ],
+    [
+     618,
+     852,
+     "ausschlussLesen (colonne Ausschlusskriterium, critères sur plusieurs lignes en lecture élargie), betriebsstellenLesen, nachAusserKraft, lesungBauen : page et certitude par rubrique (sicher/unsicher/fehlt), durée 1.4 et par voie, sens « aus beiden », Hinweise lesung_dauer_*, lesung_ausschluss_begruendung_fehlt (hiérarchie du Vordruck), cases douteuses avec part d'encre. Calcul pur, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -462,17 +492,22 @@
    ]
   },
   "src/modules/projektierung/streckenband.js": {
-   "lignes": 519,
+   "lignes": 532,
    "tranches": [
     [
      1,
      300,
-     "Calcul pur du Streckenband: Hinweise fixes (Warngeber/Zentrale = Vorschlag, Fahrtrichtung/Bstgrenze nicht im Plan), ausweichen des étiquettes, skala non linéaire si l'Arbeitsstelle < 25 %, seitenZahl (2 km/page, max 12), dessin titre/ENTWURF/Betriebsstelle/Arbeitsstelle/voies. Aucune écriture, aucun réglage d'autonomie."
+     "Calcul pur du Streckenband: Hinweise fixes (Warngeber/Zentrale = Vorschlag, Fahrtrichtung/Bstgrenze nicht im Plan), ausweichen des étiquettes, skala non linéaire si l'Arbeitsstelle < 25 %, seitenZahl (2 km/page, max 12), dessin titre/ENTWURF/Betriebsstelle/Arbeitsstelle/voies. Aucune écriture, aucun réglage d'autonomie. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
      301,
-     519,
-     "Suite du dessin: Warnbereich, Annäherungsstrecken, Einschaltpunkte, Warngeber et Zentrale placés en proposition (melden Hinweis), postes, Absperrposten, Feste Absperrung, Sh 2, axe km, barre d'échelle, légende limitée aux objets dessinés; seitenTeilen découpe en pages. Pur, sans effet de bord."
+     305,
+     "Calcul pur du Streckenband: Hinweise fixes (Warngeber/Zentrale = Vorschlag, Fahrtrichtung/Bstgrenze nicht im Plan), ausweichen des étiquettes, skala non linéaire si l'Arbeitsstelle < 25 %, seitenZahl (2 km/page, max 12), dessin titre/ENTWURF/Betriebsstelle/Arbeitsstelle/voies. Aucune écriture, aucun réglage d'autonomie. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+    ],
+    [
+     306,
+     532,
+     "Suite du dessin: Warnbereich, Annäherungsstrecken, Einschaltpunkte, Warngeber et Zentrale placés en proposition (melden Hinweis), postes, Absperrposten, Feste Absperrung, Sh 2, axe km, barre d'échelle, légende limitée aux objets dessinés; seitenTeilen découpe en pages. Pur, sans effet de bord. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -482,7 +517,7 @@
     [
      1,
      91,
-     "Trace les pages A3 paysage du Streckenband avec pdf-lib reçu en paramètre; streckenbandSeiten peut ajouter à un doc existant (dossier PDF complet), streckenbandPdf rend les octets. Aucune écriture en base, aucun appel extracteur."
+     "Trace les pages A3 paysage du Streckenband avec pdf-lib reçu en paramètre; streckenbandSeiten peut ajouter à un doc existant (dossier PDF complet), streckenbandPdf rend les octets. Aucune écriture en base, aucun appel extracteur. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -522,7 +557,7 @@
     [
      601,
      900,
-     "stueckliste (Warngeber, Einschaltstellen, Detektoren, Sender, Repeater, câble sans réserve), systemPruefen (codes seulement, rien n'est corrigé: Freigabe, Einschaltung, longueur, écart, bruit, capteur), systemPlanung pour logic.js, kettenAusschaltung 2.12/3.6 (aucune phrase inventée), kettenTeilen. Aucune écriture."
+     "stueckliste (Warngeber, Einschaltstellen, Detektoren, Sender, Repeater, câble sans réserve), systemPruefen (codes seulement, rien n'est corrigé: Freigabe, Einschaltung, longueur, écart, bruit, capteur), systemPlanung pour logic.js, kettenAusschaltung 2.12/3.6 (aucune phrase inventée), kettenTeilen. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
      901,
@@ -542,12 +577,12 @@
    ]
   },
   "src/modules/projektierung/verbindung.js": {
-   "lignes": 172,
+   "lignes": 176,
    "tranches": [
     [
      1,
-     172,
-     "Calcul de l'état d'une Schicht (fehlt/Entwurf/zur Prüfung/geprüft/abgelaufen) depuis les numéros du Zusatz et l'index des dossiers; geltung inconnue jamais devinée; verbindungLaden reçoit la porte de lecture (auflisten/laden), refus = eintraege null « nicht gelesen ». Lecture seule, rien n'est écrit."
+     176,
+     "Calcul de l'état d'une Schicht (fehlt/Entwurf/zur Prüfung/geprüft/abgelaufen) depuis les numéros du Zusatz et l'index des dossiers; geltung inconnue jamais devinée; verbindungLaden reçoit la porte de lecture (auflisten/laden), refus = eintraege null « nicht gelesen ». Lecture seule, rien n'est écrit. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -582,17 +617,17 @@
    ]
   },
   "src/modules/projektierung/wochenplan.js": {
-   "lignes": 451,
+   "lignes": 479,
    "tranches": [
     [
      1,
-     300,
-     "Lien Wochenplan (calcul pur, n'écrit nulle part): siplaNummern, geltung, schichtenZumPlan (schicht_ausserhalb_geltung), offeneSipla (plans cités sans dossier), wochenplanVorschlag, zusatzMitPlan (jamais d'écrasement), schichtenLesen, projektierungKurz, vorschlagFuerSchicht (ligne calculée seulement si geprüft). Importe lib/woche.js (emptyBlock) — fichier de paie non ouvert."
+     298,
+     "Lien Wochenplan (calcul pur, n'écrit nulle part): siplaNummern, geltung, schichtenZumPlan (schicht_ausserhalb_geltung), offeneSipla (plans cités sans dossier), wochenplanVorschlag, zusatzMitPlan (jamais d'écrasement), schichtenLesen, projektierungKurz, vorschlagFuerSchicht (ligne calculée seulement si geprüft). Importe lib/woche.js (emptyBlock) — fichier de paie non ouvert. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     301,
-     451,
-     "zusatzAbgleich (frei/gleich/nennt_plan/enthaelt/konflikt, champ occupé jamais remplacé), wochenplanPatch, wochenplanMutator (refait la comparaison au moment d'écrire, sid vérifié, bericht), schichtAusPlan (refus: nummer, beispiel, darf, akteur, datum, geltung, vergangen, woche) et kastenAusPlan (bloc neuf geplant, aucune personne). Mutateurs remis à updateWeek par l'écran (geste des lots projektierung1/2)."
+     299,
+     479,
+     "zusatzAbgleich (frei/gleich/nennt_plan/enthaelt/konflikt, champ occupé jamais remplacé), wochenplanPatch, wochenplanMutator (refait la comparaison au moment d'écrire, sid vérifié, bericht), schichtAusPlan (refus: nummer, beispiel, darf, akteur, datum, geltung, vergangen, woche) et kastenAusPlan (bloc neuf geplant, aucune personne). Mutateurs remis à updateWeek par l'écran (geste des lots projektierung1/2). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -617,17 +652,62 @@
    ]
   },
   "src/modules/projektierung/wochenplanBindung.js": {
-   "lignes": 538,
+   "lignes": 542,
    "tranches": [
     [
      1,
      300,
-     "Liaison dossier ↔ Schichten (calcul pur): BINDUNG_PARAMETER (pruefFristTage 1, ablaufWarnTage 7, dringlichTage 1/3/7 — réglages de la maison, remplaçables par l'appelant), dringlichkeit, arbeitszeiten (1.4 lue en deux formes seulement), planOrt/schichtOrt, zustandAm (état relu dans la spur), schichtBefunde: validité jour/heure, heures, dossier non contrôlé quand la Schicht approche, Betra, km/voie/lieu."
+     "Liaison dossier ↔ Schichten (calcul pur): BINDUNG_PARAMETER (pruefFristTage 1, ablaufWarnTage 7, dringlichTage 1/3/7 — réglages de la maison, remplaçables par l'appelant), dringlichkeit, arbeitszeiten (1.4 lue en deux formes seulement), planOrt/schichtOrt, zustandAm (état relu dans la spur), schichtBefunde: validité jour/heure, heures, dossier non contrôlé quand la Schicht approche, Betra, km/voie/lieu. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
      301,
-     538,
-     "bindung (Schichten qui citent le plan, besetzungPruefen, uebernahme sans écrasement, plan_abgelaufen/plan_laeuft_ab), zaehlerVon, bindungPatch (bouton « In den Wochenplan übernehmen », remis à wochenplanPatch), tafel: tableau de bord Wochenplan → dossiers (aufgabe lesen/projektieren/pruefen/plan_erneuern, frist, neue_fassung, ohneSipla), wochenplanVon. Rien n'est écrit ni envoyé: les aufgaben ne sont poussées à personne."
+     304,
+     "Liaison dossier ↔ Schichten (calcul pur): BINDUNG_PARAMETER (pruefFristTage 1, ablaufWarnTage 7, dringlichTage 1/3/7 — réglages de la maison, remplaçables par l'appelant), dringlichkeit, arbeitszeiten (1.4 lue en deux formes seulement), planOrt/schichtOrt, zustandAm (état relu dans la spur), schichtBefunde: validité jour/heure, heures, dossier non contrôlé quand la Schicht approche, Betra, km/voie/lieu. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+    ],
+    [
+     305,
+     542,
+     "bindung (Schichten qui citent le plan, besetzungPruefen, uebernahme sans écrasement, plan_abgelaufen/plan_laeuft_ab), zaehlerVon, bindungPatch (bouton « In den Wochenplan übernehmen », remis à wochenplanPatch), tafel: tableau de bord Wochenplan → dossiers (aufgabe lesen/projektieren/pruefen/plan_erneuern, frist, neue_fassung, ohneSipla), wochenplanVon. Rien n'est écrit ni envoyé: les aufgaben ne sont poussées à personne. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+    ]
+   ]
+  },
+  "src/modules/projektierung/leseWerte.js": {
+   "lignes": 68,
+   "tranches": [
+    [
+     1,
+     68,
+     "Neuf, lu en entier le 23.12 : lit km, Räumzeit et Pegel ; une forme douteuse rend null ou « unlesbar », rien n'est deviné ; du bruit, la valeur la plus forte ; pur."
+    ]
+   ]
+  },
+  "src/modules/projektierung/siplaNummer.js": {
+   "lignes": 40,
+   "tranches": [
+    [
+     1,
+     40,
+     "Neuf, lu en entier le 23.12 : le numéro d'un Sicherungsplan ramené à une écriture, tirets et espaces compris ; sans trait, seulement majuscules et cinq chiffres ; pur."
+    ]
+   ]
+  },
+  "src/modules/projektierung/speicherFehler.js": {
+   "lignes": 16,
+   "tranches": [
+    [
+     1,
+     16,
+     "Neuf, lu en entier le 23.12 : nomme une écriture levée : quatre yeux, droit, collision, ou non relue ; pur."
+    ]
+   ]
+  },
+  "src/modules/projektierung/zentraleKm.js": {
+   "lignes": 20,
+   "tranches": [
+    [
+     1,
+     20,
+     "Neuf, lu en entier le 23.12 : le km de la Zentrale : celui de la feuille avant celui du dossier, sinon inconnu ; signale une contradiction ; pur."
     ]
    ]
   }
@@ -707,12 +787,12 @@
    "ereignis": {
     "art": "zustand",
     "was": "eine kommende Schicht zitiert eine SiPla-Nummer ohne Dossier oder mit ungeprüftem Dossier (aufgabe lesen/projektieren/pruefen, frist ≤ pruefFristTage)",
-    "erkannt": "src/modules/projektierung/wochenplanBindung.js:481 (tafel : aufgabe) ; src/modules/projektierung/wochenplanBindung.js:478 (frist) ; Schicht ohne Nummer mit Sicherungspersonal src/modules/projektierung/wochenplanBindung.js:401",
+    "erkannt": "src/modules/projektierung/wochenplanBindung.js:485 (tafel : aufgabe) ; src/modules/projektierung/wochenplanBindung.js:482 (frist) ; Schicht ohne Nummer mit Sicherungspersonal src/modules/projektierung/wochenplanBindung.js:405",
     "brancher": "tafel() rechnet nur beim Öffnen von WochenplanTafel/HeuteZuTun ; kein Wächter, der die aufgabe jemandem zuteilt"
    },
    "endSignal": {
     "was": "Tafelzeile ohne aufgabe (Dossier geprüft, Schichten in der Geltung)",
-    "beleg": "src/modules/projektierung/wochenplanBindung.js:485",
+    "beleg": "src/modules/projektierung/wochenplanBindung.js:489",
     "soll": "Glocke an den zuständigen Planer, sobald eine Zeile eine aufgabe mit dringlichkeit sofort/hoch bekommt"
    },
    "weiter_ausloesung": [
@@ -758,12 +838,12 @@
    "ereignis": {
     "art": "zeit",
     "was": "Geltung des Plans läuft in ≤ 7 Tagen ab oder ist abgelaufen, während Schichten ihn noch zitieren ; oder zweite Fassung derselben Nummer",
-    "erkannt": "src/modules/projektierung/wochenplanBindung.js:352 (plan_abgelaufen) ; src/modules/projektierung/wochenplanBindung.js:353 (plan_laeuft_ab) ; src/modules/projektierung/wochenplanBindung.js:476 (neue_fassung) ; Erinnerung ablauf src/modules/projektierung/meldungen.js:208",
+    "erkannt": "src/modules/projektierung/wochenplanBindung.js:356 (plan_abgelaufen) ; src/modules/projektierung/wochenplanBindung.js:357 (plan_laeuft_ab) ; src/modules/projektierung/wochenplanBindung.js:480 (neue_fassung) ; Erinnerung ablauf src/modules/projektierung/meldungen.js:208",
     "brancher": ""
    },
    "endSignal": {
     "was": "Neue Fassung gelesen und im Index, Schichten innerhalb der Geltung (keine Marke abgelaufen/schichten_nach_ablauf)",
-    "beleg": "src/modules/projektierung/wochenplanBindung.js:474",
+    "beleg": "src/modules/projektierung/wochenplanBindung.js:478",
     "soll": "Anfrage der neuen Fassung bei der BzS/Betra-Stelle, nicht nur Hinweis"
    },
    "weiter_ausloesung": [
@@ -806,7 +886,7 @@
    "brancher": "zwilling_autonomie_stufe('projekte') im Wächter der Projektierung lesen (Tafel-aufgaben zuteilen, neue Fassung anfordern) ab Stufe 3–4"
   },
   {
-   "wo": "src/modules/projektierung/wochenplanBindung.js:40",
+   "wo": "src/modules/projektierung/wochenplanBindung.js:41",
    "fall": "Hausregel ohne Stufe",
    "betrifft": [
     "D2.projektierung.tafelAufgaben"

@@ -293,9 +293,9 @@ function NachfassUrlaub({ profil, antraege = null }) {
                 data-anfrage={a.id}>
                 <span className="qmu-f-n">{a.name || a.maName || a.maId}</span>
                 {a.von ? <span className="qmu-f-n">{anzeigeTag(a.von)}{a.bis && a.bis !== a.von ? ` → ${anzeigeTag(a.bis)}` : ""}</span> : null}
-                <span>{tt("wartet seit (Arbeitsstunden)")}</span>
-                <span className="qmu-z" data-anker="qm.nachfassen-urlaub.alter">
-                  {lage.werkstunden == null ? "—" : Math.round(lage.werkstunden)}</span>
+                <span>{tt(antragZeit(a) == null ? "Antragsdatum für dein Profil nicht sichtbar" : "wartet seit (Arbeitsstunden)")}</span>
+                {antragZeit(a) == null ? null : <span className="qmu-z" data-anker="qm.nachfassen-urlaub.alter">
+                  {lage.werkstunden == null ? "—" : Math.round(lage.werkstunden)}</span>}
                 {lage.ueberfaellig
                   ? <span className="qmu-z qmu-z-stumm" data-anker="qm.nachfassen-urlaub.ueberfaellig">
                     {tt("Überfällig")}</span>
@@ -318,6 +318,9 @@ function NachfassUrlaub({ profil, antraege = null }) {
     </section>
   );
 }
+
+/** A2-TERRAIN 1223 : gemessen, aber bei einem anderen Profil — das ist kein « nichts offen ». Nur die Zahl, keine Person. */
+const BeiAnderen = ({ n }) => (n ? <p className="qmu-leer" data-anker="qm.bei-anderen"><b>{n}</b> {tt(n === 1 ? "Fall liegt bei einem anderen Profil, nicht bei dir." : "Fälle liegen bei anderen Profilen, nicht bei dir.")}</p> : null);
 
 export default function QmUebersicht({ welt = null, profil = "qm", onGehZu = null,
   anfragen = null, antraege = null, parcours = null }) {
@@ -386,8 +389,8 @@ export default function QmUebersicht({ welt = null, profil = "qm", onGehZu = nul
                     ? <ul className="qmu-liste qmu-phase-top">
                       <Fakt e={p.dringend} onGehZu={onGehZu} />
                     </ul>
-                    : <p className="qmu-leer" data-anker="qm.phase.leer">
-                      {tt("Gelesen: in dieser Phase steht nichts offen.")}</p>}
+                    : p.beiAnderen ? null : <p className="qmu-leer" data-anker="qm.phase.leer">
+                      {tt("Gelesen: in dieser Phase steht nichts offen.")}</p>}<BeiAnderen n={p.beiAnderen} />
                   {p.raeume.length
                     ? <div className="qmu-phase-raeume" data-anker="qm.phase.raeume">
                       {p.raeume.map((r) => (
@@ -453,8 +456,8 @@ export default function QmUebersicht({ welt = null, profil = "qm", onGehZu = nul
                       : r.eigeneStumme.length
                         ? <p className="qmu-leer" data-anker="qm.raum.ungelesen">
                           {tt("Nicht gelesen: die Quellen dieses Raums haben nicht geantwortet.")}</p>
-                        : <p className="qmu-leer" data-anker="qm.raum.leer">
-                          {tt("Gelesen: in diesem Raum steht nichts offen.")}</p>}
+                        : r.beiAnderen ? null : <p className="qmu-leer" data-anker="qm.raum.leer">
+                          {tt("Gelesen: in diesem Raum steht nichts offen.")}</p>}<BeiAnderen n={r.beiAnderen} />
                   {(r.nimmtStumme ? r.stumm : r.eigeneStumme).length
                     ? <div className="qmu-stumm" data-anker="qm.raum.stumm-liste">
                       <span className="qmu-stumm-t">{tt("Quellen ohne Antwort")}</span>
