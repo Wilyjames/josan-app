@@ -23,7 +23,7 @@ Valent les ordres du Chef, rien de plus : aucune règle inventée. Les questions
 | S2 | « kein Konto » avant le oui, Tausch joué en entier | suite entière avec Z2 | réserve |
 | S5 | LN : un seul nombre partout | lectures avec SRV2 | réserve |
 | A1 | copie envoyée sur une Schicht retenue, R8, R13 | neuf corrections à l'écran | Zwilling d'un Kasten, vitesse |
-| A2 | FINI : l'image « fehlt · unbestätigt » est faite | réserve | réserve |
+| A2 | Quality Manager, `c4/qm-1223`, en réception chez ABNAHME-2 | réserve | réserve |
 | A3 | fait : congés PRÊT, INFO-STANDARD, Anträge à l'écran, Verlauf (`inventaire/A3-VERLAUF-WER-LIEST.md`) | grande série sur sa tête | ses lignes ouvertes de l'inventaire |
 | A4 | tests, PRÊT | vers la tête réunie | défauts restants |
 | A5 | `notify`, avis perdus | Baustellen-Postfach, réglages | vitesse des Mitteilungen |
