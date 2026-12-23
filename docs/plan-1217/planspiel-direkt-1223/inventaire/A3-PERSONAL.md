@@ -145,3 +145,14 @@ Les réponses « avant » sont comptées à la lecture. Nombre = liste sur les 5
 **Vitesse, médiane de 5, deux passages (ms, AUS puis AN) :** Schulungen 349/357 puis 350/368 ; PSA 451/462 puis 446/493. Donc 8 à 18 ms de plus pour Schulungen, 11 à 47 pour PSA : la règle « pas plus lent » n'est pas tout à fait tenue. PSA ne juge déjà plus que ses Quittungen.
 
 Tests voisins : 3 024 verts, 0 rouge. Pas joué : la grande série sur ce sha. Bestätigungen : chez A1. Kosten : chez A6.
+
+## INFO-STANDARD, suite : Verwaltung & System (`c4/app-a3-personal-1223` @ 641aa68b8ec, même clé, AUS)
+
+- **System-Health** : une phrase (« 6 von 10 Prüfungen sind in Ordnung, 2 weitere konnten nicht laufen »), puis les contrôles qui ont trouvé quelque chose, avec leur suite et qui s'en occupe. Avant : quoi et geste, 2 réponses sur 7 ; après : 7, « seit wann » étant dit non inscrit quand le contrôle ne le sait pas. Nombre = liste sur 4 listes, 1 clic jusqu'au contrôle, rien ne dépasse à 390 et 1440. Le jugement reste celui de `diagnose()`. Vitesse : pas mesurée sur cet écran.
+- **Speicher** : rien ajouté, exprès. Son geste efface pour toujours les fichiers des Leistungsnachweise ; le mettre en premier pousserait à effacer des preuves. **Question au Chef : combien de temps ces fichiers doivent-ils être gardés, et faut-il bloquer « Dateien freigeben » avant ?**
+- **Speicher, semaines mal rangées** (02.11., 03.08., 05.10. …) : déjà corrigé par C2-JAHRESWECHSEL, pas encore dans la tête réunie du compte 4.
+- **Mein Konto** : que des réglages de sa propre personne, rien d'urgent à remonter. Pas de carte.
+- « Vollbackup vorher: — » et la phrase en français de la Divergenz viennent des données du banc, pas de l'écran.
+
+## Soir du 23.12. : reste chez A3
+Anträge avec h96g à l'écran ; profils et largeurs sur les écrans pas encore ouverts ; deux nombres de personnes dans Stammdaten ; corbeille des pièces médicales ; Fuhrpark, phrase et photo ; relire C2-SPERRE lots 3 et 5 après la réunion ; la grande série sur la tête finale.
