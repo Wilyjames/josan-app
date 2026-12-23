@@ -20,8 +20,18 @@ const ANFAHRT = window.ANFAHRT = (() => {
     if (l.some(x => x.an == null)) return { s, l, laeuft, pl, an: null, mach: null, verl: 0, wartet: s.min };
     const an = l.length ? Math.max(...l.map(x => x.an)) : null, mach = an == null ? s.min : Math.min(s.min, Math.round(pl * (an >= s.bis ? 0 : RECHNER.arbeitAb(s.von, s.bis, an)))); return { s, l, laeuft, pl, an, mach, verl: s.min - mach, wartet: 0 };
   }
+  /* ---------- Nicht mehr zu erreichen ----------
+     Wer erst nach dem Ende ankäme, wird für diese Schicht nicht gefragt: kein Schritt, keine Fahrt, keine Kosten. EINE Regel für jeden Vorschlag, für „Vom Ziel her“ und für „Der beste Plan“.
+     zuSpaet(s) : jemand müsste hin, jede Fahrzeit ist da, und der Letzte käme nach dem Ende. Fehlt eine Fahrzeit, wird nichts gestrichen: Dann weiß es niemand.
+     nurErreichbar(x) : derselbe Vorschlag ohne diese Schichten und ohne die Personen und Fahrzeuge, die nur für sie gebraucht würden. x.ur = wie der Rechenkern ihn nennt: Die Stunden (plan, STUNDEN) zählen weiter alles.
+     Eine kürzere Fahrzeit (Probe) holt die Schicht zurück. Bleibt keine Schicht übrig, steht der Vorschlag noch da, damit du die Fahrzeit ändern kannst, aber er ist nicht zu übernehmen (umsonst). */
+  const zuSpaet = s => L(s.bes).some(q => q.p >= 0) && schicht(s).mach === 0, alle = x => L(x && (x.ur || x).wahl);
+  function nurErreichbar(x) {
+    if (!x || x.statisch) return x; const u = x.ur || x, da = L(u.wahl).filter(s => !zuSpaet(s)); if (da.length === L(u.wahl).length) return u; if (!da.length) return { ...u, ur: u, umsonst: 1 };
+    return { ...u, ur: u, wahl: da, p: L(u.p).filter(p => da.some(s => s.bes.some(q => q.p === p))), f: L(u.f).filter(f => da.some(s => s.fz && s.fz.art !== 'bleibt' && s.fz.f === f)) };
+  }
   /* Ein ganzer Vorschlag: voll = wie der Kern rechnet ; verl = was die Anfahrt kostet ; wartet = Minuten, für die keine Fahrzeit da ist */
-  function plan(x) { const l = L(x && x.wahl).map(schicht), sum = f => l.reduce((n, q) => n + f(q), 0), spaet = l.filter(q => q.verl > 0).sort((a, b) => a.an - b.an); return { l, voll: sum(q => q.s.min), verl: sum(q => q.verl), wartet: sum(q => q.wartet), mach: sum(q => q.mach || 0), nWartet: l.filter(q => q.wartet).length, nWeg: l.filter(q => q.mach === 0).length, erst: spaet[0] || null, gesch: l.some(q => q.verl > 0 && q.l.some(p => p.r.art === 'geschaetzt')) }; }
+  function plan(x) { const l = alle(x).map(schicht), sum = f => l.reduce((n, q) => n + f(q), 0), spaet = l.filter(q => q.verl > 0).sort((a, b) => a.an - b.an); return { l, voll: sum(q => q.s.min), verl: sum(q => q.verl), wartet: sum(q => q.wartet), mach: sum(q => q.mach || 0), nWartet: l.filter(q => q.wartet).length, nWeg: l.filter(q => q.mach === 0).length, erst: spaet[0] || null, gesch: l.some(q => q.verl > 0 && q.l.some(p => p.r.art === 'geschaetzt')) }; }
   /* Wird die Zeit knapp? Eine Schicht läuft schon, der Ersatz käme zu spät, die Fahrzeit fehlt, oder du hast eine Fahrzeit eingetragen: Dann bleibt die Tabelle stehen, auch bei 0 Minuten, damit du die Angabe wieder ändern kannst. */
   const eng1 = q => q.l.length > 0 && (q.laeuft || q.verl > 0 || q.wartet > 0 || q.l.some(p => p.r.art === 'angabe')), knapp = A => !!A && A.l.some(eng1);
   /* wovon die Anfahrt abhängt: Ändert sich das, werden die Vorschläge neu geschrieben */
@@ -60,10 +70,10 @@ const ANFAHRT = window.ANFAHRT = (() => {
   const satz = o => { const A = o.anf; if (!A || (!A.verl && !A.wartet)) return ''; const lang = A.erst ? A.erst.l.reduce((m, p) => (p.an != null && p.an >= m.an ? p : m)) : null; return [A.verl ? 'Die Anfahrt ist abgezogen' + (lang ? `: ${dauer(lang.r.min)} Fahrt${lang.r.art === 'geschaetzt' ? ', geschätzt' : ''}, Ankunft gegen ${uhr(A.erst.an)} Uhr` : '') : '', A.wartet ? `Für ${zahl(A.nWartet, 'Schicht', 'Schichten')} (${stdM(A.wartet)}) ist die Fahrzeit nicht gelesen: So viel davon übrig bleibt, wartet darauf` : ''].filter(Boolean).join('. ') + '.'; };
   /* Die Zeilen der Karte auf der ersten Seite. Nie Stunden, von denen die Anfahrt noch abgeht: Läuft die Schicht schon, stehen die machbaren Stunden und die Ankunft da ; fehlt die Fahrzeit, nur „bis zu“. */
   function kartenZeilen(o, n, alle) {
-    const A = o.anf || { verl: 0, wartet: 0, nWeg: 0 }, h = komma(o.std) + ' Std.', da = n - (A.nWeg || 0), wie = alle > 1 && n ? ` (${da} von ${alle} Schichten)` : '', sicher = o.std - o.si <= .04, wort = sicher ? 'gerettet' : 'zu retten', z = [];
+    const A = o.anf || { verl: 0, wartet: 0, nWeg: 0 }, h = komma(o.std) + ' Std.', da = (A.l ? A.l.length : n) - (A.nWeg || 0), wie = alle > 1 && n ? ` (${da} von ${alle} Schichten)` : '', sicher = o.std - o.si <= .04, wort = sicher ? 'gerettet' : 'zu retten', z = [];
     z.push([A.wartet ? `bis zu ${h}${wie}: Fahrzeit nicht gelesen` : `${h} ${wort}${A.verl ? ', Anfahrt abgezogen' : ''}${wie}`, A.wartet ? 'w' : 'ok']);
     if (A.erst) z.push([`${n > 1 ? 'erste Ankunft' : 'Ankunft'} gegen ${uhr(A.erst.an)} Uhr${A.gesch ? ', geschätzt' : ''}`, 'w']); else if (A.wartet && A.l.some(q => q.laeuft && q.wartet)) z.push(['Die Schicht läuft schon: Ankunft offen', 'w']);
     if (A.nWeg) z.push([`${zahl(A.nWeg, 'Schicht ist', 'Schichten sind')} nicht mehr zu erreichen`, 'x']); return z;
   }
-  return { kartenZeilen, zeit, person, schicht, plan, knapp, bis, stand, dauer, quelle, wort, std1, tafel, fahrten, jeBaustelle, satz, uhr };
+  return { kartenZeilen, zeit, person, schicht, zuSpaet, alle, nurErreichbar, plan, knapp, bis, stand, dauer, quelle, wort, std1, tafel, fahrten, jeBaustelle, satz, uhr };
 })();

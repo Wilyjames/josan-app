@@ -1,6 +1,6 @@
 /* ---------- Handgriffe: der Bildschirm der App, schon am Ding ----------
    Daten: ZUSATZ.gesten (Bauer `gesten`, app: src/modules/planspielFassung/direkt/gesten/form.js). Fehlt der Block, bleibt die Seite, wie sie ist.
-     z = [[Pfad, Name, am Ding? 1/0, [Montag, Kasten, Tag]?]] · o[Ding] = Nummern in z je Handgriff · w[Ding] = [Grund, Nummer in z]
+     z = [[Pfad, Name, am Ding? 1/0, [Montag, Kasten, Tag]? | 0, 1?]] (der fünfte Wert: Dieses Profil hat das Fenster nicht im Menü, also kein Knopf) · o[Ding] = Nummern in z je Handgriff · w[Ding] = [Grund, Nummer in z]
    Die Seite öffnet nichts selbst: Sie nennt der App den Ort (postMessage, gleiche Adresse), die App prüft das Recht und öffnet. Gegenstück: direkt/gesten/anschluss.js.
    Vorher merkt sie sich, wo du stehst (nur in diesem Tab): Beim Zurück steht die Stadt wieder im selben Haus, im selben Raum, beim selben Ding. */
 const GESTEN = (() => {
@@ -23,15 +23,17 @@ const GESTEN = (() => {
   }
   /* ---------- öffnen ---------- */
   const GRUND = { nicht_offen: 'Dieses Fenster ist für dein Profil nicht offen.', schon_da: 'Das entscheidest du in „Mein Zwilling“. Schließe dafür das Planspiel.' };
-  function auf(i) {
-    const q = Z() && Z().z[i]; if (!q) return toast('Zu diesem Handgriff ist kein Fenster hinterlegt.'); if (!netz()) return toast(`In der App öffnet sich hier: ${q[1]}. Diese Datei ist ohne die App geöffnet.`);
+  const offenZ = i => { const q = Z() && Z().z[i]; return !!q && !q[4]; };
+  const auf = i => hin(Z() && Z().z[i]);
+  function hin(q) {   /* q = [Pfad, Name, am Ding?, Stelle?] ; auch für Orte, die nicht in z stehen (antwort-app.js) */
+    if (!q) return toast('Zu diesem Handgriff ist kein Fenster hinterlegt.'); if (q[4]) return toast(GRUND.nicht_offen); if (!netz()) return toast(`In der App öffnet sich hier: ${q[1]}. Diese Datei ist ohne die App geöffnet.`);
     merken(); if (!imRahmen()) { location.href = '/?ort=' + encodeURIComponent(q[0]); return; }
     const nr = ++NR; clearTimeout(WART); WART = setTimeout(() => { if (nr === NR) { vergessen(); toast('Die App hat nicht geantwortet. Es ist nichts passiert.'); } }, 4000);
     parent.postMessage({ art: 'geste-oeffnen', nr, pfad: q[0], ...(q[3] ? { ln: q[3] } : {}) }, location.origin);
   }
   addEventListener('message', e => { const d = e.data; if (!imRahmen() || e.source !== parent || e.origin !== location.origin || !d || d.art !== 'geste-antwort' || d.nr !== NR) return; clearTimeout(WART); if (!d.ok) { vergessen(); toast(GRUND[d.grund] || 'Das Fenster ließ sich nicht öffnen. Es ist nichts passiert.'); } });
   /* ---------- auf der Karte eines Dings ---------- */
-  const knopf = (ruf, t, i, c) => { const q = Z().z[i]; return `<button data-do="${ruf}" style="--t:${c}" title="Öffnet in der App: ${q[1]}">${ico('hand')}<b class="gtext">${t}<small>${q[1]}</small></b></button>`; };
+  const knopf = (ruf, t, i, c) => { const q = Z().z[i]; if (typeof ANTWAPP !== 'undefined' && ANTWAPP.entscheidet(t)) return `<button data-do="antwAuf" style="--t:${C.mint}">${ico('hand')}<b class="gtext">Ja oder Nein sagen<small>gleich hier, die App fragt nach</small></b></button>`; return `<button data-do="${ruf}" style="--t:${c}" title="Öffnet in der App: ${q[1]}">${ico('hand')}<b class="gtext">${t}<small>${q[1]}</small></b></button>`; };
   /* Karten, die erst die Seite baut: Eine Person, die mehrmals in einem Raum lag, ist eine Karte. Ihre Handgriffe kommen von ihren Quellen. */
   const quellen = d => { const o = OBJ[d], n = DATEN.o.length, l = []; if (d < n || !/^(mensch|helm)$/.test(o.a)) return l; for (let i = 0; i < n; i++) if (OBJ[i].n === o.n && /^(mensch|helm)$/.test(OBJ[i].a)) l.push(i); return l; };
   function ziele(d) {
@@ -51,16 +53,16 @@ const GESTEN = (() => {
   }
   function karte(d) {
     const o = OBJ[d], z = Z(), l = ziele(d), w = grund(d);
-    if (o.h.length && l) { const suche = l.some(i => !z.z[i][2]); return `<h4>Handgriffe</h4><div class="dinge ohne">${o.h.map((t, i) => (l[i] == null ? '' : knopf(`geste:${d}:${i}`, t, l[i], C.mint))).join('')}</div>${suche ? `<p class="kleinp">Steht das Fenster nicht schon richtig, suchst du dort: ${o.n}.</p>` : ''}`; }
+    if (o.h.length && l) { const da = l.filter(i => i != null && offenZ(i)), zu = o.h.filter((t, i) => l[i] != null && !offenZ(l[i])), wo = [...new Set(l.filter(i => i != null && !offenZ(i)).map(i => z.z[i][1]))], suche = da.some(i => !z.z[i][2]); return `<h4>Handgriffe</h4>${da.length ? `<div class="dinge ohne">${o.h.map((t, i) => (l[i] == null || !offenZ(l[i]) ? '' : knopf(`geste:${d}:${i}`, t, l[i], C.mint))).join('')}</div>` : ''}${zu.length ? `<p class="kleinp">${da.length ? 'Nicht bei dir' : 'Das macht ein anderes Profil'}: ${zu.join(', ')} (${wo.map(w => '„' + w + '“').join(', ')}).</p>` : ''}${suche ? `<p class="kleinp">Steht das Fenster nicht schon richtig, suchst du dort: ${o.n}.</p>` : ''}`; }
     if (o.h.length) return null;
     const g = w ? w[0] : eigen(d);
-    return `<h4>Handgriffe</h4><p class="kleinp">${g}</p>${w ? `<div class="dinge ohne">${knopf('gschau:' + d, 'In der App ansehen', w[1], C.soft)}</div>` : ''}`;
+    return `<h4>Handgriffe</h4><p class="kleinp">${g}</p>${w && offenZ(w[1]) ? `<div class="dinge ohne">${knopf('gschau:' + d, 'In der App ansehen', w[1], C.soft)}</div>` : ''}`;
   }
-  return { da: () => !!Z(), karte, auf, zurueck, ziel: (d, i) => { const l = Z() && ziele(d); return l ? l[i] : null; }, grund: d => (Z() ? grund(d) : null) };
+  return { da: () => !!Z(), karte, auf, hin, zurueck, offen: offenZ, ziel: (d, i) => { const l = Z() && ziele(d); return l && offenZ(l[i]) ? l[i] : null; }, zu: (d, i) => { const l = Z() && ziele(d); return !!l && l[i] != null && !offenZ(l[i]); }, grund: d => (Z() ? grund(d) : null) };
 })();
 { const alt = karteDing; karteDing = (d, wo) => { const h = alt(d, wo); if (!GESTEN.da() || !OBJ[d]) return h; const k = GESTEN.karte(d); if (k == null) return h; const i = h.lastIndexOf('<h4>Handgriffe</h4>'); return (i < 0 ? h : h.slice(0, i)) + k; }; }
 BEW.push(() => {
-  ACT.geste = (n, v, w, s) => { const i = GESTEN.ziel(n, +w); if (i != null) return GESTEN.auf(i); const f = ACT.geste; delete ACT.geste; try { return act(s); } finally { ACT.geste = f; } };
+  ACT.geste = (n, v, w, s) => { const i = GESTEN.ziel(n, +w); if (i != null) return GESTEN.auf(i); if (GESTEN.zu(n, +w)) return toast('Dieses Fenster ist für dein Profil nicht offen.'); const f = ACT.geste; delete ACT.geste; try { return act(s); } finally { ACT.geste = f; } };
   ACT.gschau = n => { const q = GESTEN.grund(n); if (q) GESTEN.auf(q[1]); };
   const warte = () => (window.FERTIG ? GESTEN.zurueck() : setTimeout(warte, 60)); setTimeout(warte, 80);
 });
