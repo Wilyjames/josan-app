@@ -389,3 +389,9 @@ Non fait : images clé allumée à 768 et 1440 (en cours), temps avant et après
 - Material « Zur Lage », TÜV XX-UE 101 : trois clics sur trois amènent le véhicule dans la vue (275 px), dans une session ; dans deux autres sessions la carte ne s'est pas montrée.
 
 Restent : Entscheidungen, TÜV en retard ouvert d'abord, Weg 2 et 3 (Z3) ; onglet « Fehlend » et « Korrektur nachfassen » (A2).
+
+### Images clé allumée (6b01803a7a9) et Z0 @ 47983da278f
+
+- 16 profils à 360, 768, 1440, 183 vues dont 69 ouvertes aux profils : première chose utile visible sans défiler sur Mein Zwilling, Entscheidungen et Abläufe ; pas de débordement ; aucun mot de code trouvé par la recherche. Steuerung : 1 appel ; Administrator sans bouton, comme prévu. À l'œil : Direction seulement, 768 et 1440.
+- À dire mieux : Steuerung « nichts wartet auf dich » contre « Deine Aufgabe als Geschäftsführung » dans Mein Zwilling ; « startet das Netz selbst ».
+- 47983da278f, 360 : Direction, Lohn, Material ne perdent plus aucune carte ; la carte des 16 ne s'est pas montrée, donc « elle reste » n'est pas vu.
