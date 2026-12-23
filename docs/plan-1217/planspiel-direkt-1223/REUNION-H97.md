@@ -93,3 +93,4 @@ EN COURS · `reprise/c2-h97-tete-1223` @ **597fdd950ecf54ba24dc41612c8a88738b6b8
 - Joué : planspielFassung, planspiel1215/host, zwillingRegler, lauf4 et voisins : 8 588 verts, 1 banc corrigé et 2 délais de 20 s sous charge, verts rejoués seuls. Preuve à deux navigateurs verte à b3abed3fa74 : ouverture 8,0 s, un changement visible en 7,7 s.
 - Suite entière UTC lancée sur 1d9463795f9 (il n'y manque que la correction du contrôle des clés et son banc) ; chaque rouge corrigé au fil de l'eau, puis Berlin sur la tête finale.
 - Dehors : K5 45d9150008e (« PRÊT À JUGER », pas de verdict), K11 14443fe59c6 (« pas encore prêt »), lignes 6 à 13 (COORD4 n'a pas dit PRÊT).
+- **A2-TERRAIN, lots 1 à 4 : `c4/app-a2-terrain-1223` @ e713c4d36a5 (PRÊT)**, base 3ad4ba9ac80. Durchführung, Zeiterfassung, Präsenz, QM, Ziele des Tages, feuille Arbeitsunfall. Aucune clé, aucune migration. `prets/A2-TERRAIN.md`.
