@@ -63,3 +63,14 @@ Corrigé : Mitarbeiter, « Mein Zwilling » sur une colonne quand la place manqu
 À savoir : h99 contient aussi la « place du milieu par profil » (`mobbarMitte1223.js`, C2-ROLLEN16), clé `nav:mitte_je_profil_1223` éteinte. L'allumer changerait la barre du bas : c'est au Chef de le dire.
 
 Tests : 8232 verts, 8 rouges avant la fusion de h99, les 8 rouges aussi sans ce lot. Après la fusion : 859 verts, 2 rouges déjà connus (`css-start-schirme`, `r355`) ; la suite entière n'a pas été refaite après la fusion. Banc de navigation vert. Aucun vrai téléphone.
+
+## Lot 5 : Datencenter, recherche, tablette
+
+`c4/css-tout-1223` @ 68ba1a11afb. Image : `inventaire/css-1223/css-tout-lot-5.jpg`. Aucune clé, aucune migration, aucune règle sur le menu.
+- Datencenter : au bureau (1440 à 1906), « Von », « Stand » et tous les boutons sont visibles sans glisser. À 768 le tableau glisse encore, mais on lit Kategorie, Dokument et Zuordnung.
+- Recherche, moins de 768 : « Favoriten » et « Zuletzt geöffnet » ne touchent plus les bords.
+- 768 : les quatre chiffres de « Alle Aufgaben » et « Koordination » sur une rangée ; les deux filtres de « Meine Aufgaben » côte à côte.
+- `charte4b` était rouge depuis mon lot 2 (gris de la note « noch keine Rechnung ») et je ne l'avais pas vu : réparé.
+- 768 en sombre : 96 écrans regardés, lisibles.
+
+Tests : 4095 verts, 5 rouges, tous aussi rouges sur app-gesamt @ 493e00334e5 seul : `css-start-schirme`, `ma-karten-1222`, `n2-faden`, `hint-err-warn-paie` (2). Suite entière pas refaite.
