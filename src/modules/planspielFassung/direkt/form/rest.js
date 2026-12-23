@@ -37,7 +37,7 @@ function verlaufTeil(V, D1, KENN, { bsI, maI }, kw, jetzt) {
 function lageSeite(x, DRAN, maI) {
   const g = x.lage; if (!g) return null
   const d = dranFuerFall(x, DRAN), wer = d && d.profil && d.profil !== (x.traegerRolle || x.zustaendig) && d.profil !== x.zustaendig && WER[d.profil] ? WER[d.profil] + (d.fuer && WER[d.fuer] ? ` (für ${WER[d.fuer]})` : '') : g.wer, text = Object.fromEntries(['was', 'wen', 'seit', 'bis', 'warum', 'folge', 'tun', 'geste', 'quelle', 'versucht', 'seitUm', 'bisUm', 'ziel'].map((k) => [k, g[k] == null ? null : /Um$|^ziel$/.test(k) ? String(g[k]) : s(g[k])]))
-  return { ...text, wer: s(wer), dringend: g.dringend, ursache: String(g.ursache).replace(/^(person|nachweis):(.+)$/, (m, a, id) => (maI(null, id) >= 0 ? `${a}:${maI(null, id)}` : m)), zahl: g.zahl, fehlt: g.fehlt.map((q) => ({ frage: q.frage, was: s(q.was), geste: q.geste ? s(q.geste) : null, ziel: q.ziel })) }
+  return { ...text, wer: s(wer), dringend: g.dringend, vorort: g.vorort ? { treffpunkt: s(g.vorort.treffpunkt), kontakt: g.vorort.kontakt ? s(g.vorort.kontakt) : null } : null, ursache: String(g.ursache).replace(/^(person|nachweis):(.+)$/, (m, a, id) => (maI(null, id) >= 0 ? `${a}:${maI(null, id)}` : m)), zahl: g.zahl, fehlt: g.fehlt.map((q) => ({ frage: q.frage, was: s(q.was), geste: q.geste ? s(q.geste) : null, ziel: q.ziel })) }
 }
 /** Bei wem der Fall jetzt liegt: die Hand des laufenden Vorgangs oder die Vertretung von heute (DRAN) ; ohne DRAN das zuständige Profil. */
 const beiWem = (x, DRAN) => ROLLE[(dranFuerFall(x, DRAN) || {}).profil] || ROLLE[x.zustaendig]

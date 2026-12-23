@@ -6,7 +6,7 @@ import { hilfen } from '../faelle/hilfe.js'
 import { faelleBauen } from '../teile/faelle_b.js'
 import { teil as FAELLE } from '../teile/faelle.js'
 
-export async function lageWelt(heute = '2026-12-23', { uhr = '08:00', vor = () => {} } = {}) {
+export async function lageWelt(heute = '2026-12-23', { uhr = '08:00', vor = () => {}, profil = 'chefin' } = {}) {
   const w = faelleWelt(heute), { wk, montag, tag } = w, W = w.werte, g = (n) => plusTage(heute, n), um = (d, t = '09:00') => `${d}T${t}:00+01:00`; w.jetzt = berlinMinuten(heute, uhr) * 60000
   const F = (id, regel, daten = {}, frist = null, vorTagen = 1, x = {}) => ({ id, regel, titel: regel, daten, frist, offen: true, erste_am: um(g(-vorTagen)), letzte_am: um(heute, '07:00'), gemeldet_am: null, ...x })
   const o = (id, x) => ({ id, name: id, zustand: 'offen', stufe: null, grund: null, frist: null, stunden: null, links: [], bedingungen: [], gesten: [{ name: 'Öffnen', ziel: '/?ort=%2Fx' }], fuenf: {}, ...x }), haus = (...l) => ({ m: { objekte: l } }), person = 'mitarbeiter:p1'
@@ -26,7 +26,7 @@ export async function lageWelt(heute = '2026-12-23', { uhr = '08:00', vor = () =
     projekte: haus(o('projekt:p-1', { name: 'Projekt Eins', links: ['baustelle:Testdorf'] })), finanzen: haus(), unterkunft: haus(), qm: haus(o('dokument:q')), wochenplan: haus() })
   W.BAU.fuhrpark.m.objekte.push(o('fahrzeug:f9', { art: 'fahrzeug', name: 'XX-ZZ 9 · Bus', stufe: 'frei', grund: 'Steht im Hof.' }), o('fahrzeug:f2', { art: 'fahrzeug', name: 'XX-YY 2 · Kasten', stufe: 'werkstatt', links: [`schicht:${montag}:7-2`] }))
   W.ABL.punkte = [{ id: 'v1', ablauf: 'fahrzeug_schaden', name: 'Schaden melden', seit: um(g(-5)), schritt: { nr: 2, position: 2, von: 3, titel: 'Werkstatt beauftragen' }, schritte: [{ nr: 2, titel: 'Werkstatt beauftragen', stand: 'jetzt', profile: ['fuhrpark'] }] }]
-  W.Q = { dossiers: { ketten: [{ kette: { id: 'v1', eroeffnetAm: um(g(-5)), eroeffnetVon: 'Fuhrpark', kontext: { anlass: 'protokoll:pr1' } }, lage: [] }] } }
+  W.Q = { leitstand: { weeks: [{ tag: wk, blocks: Array.from({ length: 8 }, (_, b) => ({ days: Array.from({ length: 7 }, (_, d) => (b === 2 && d === 4 ? { tp: 'Tor 3, Bahnhofstraße', ap: 'Frau Beispiel · Tel. +49 170 0000000, beispiel@example.org' } : b === 7 ? { tp: 'https://maps.example.org/x', ap: '0170 0000000' } : {})) })) }] }, dossiers: { ketten: [{ kette: { id: 'v1', eroeffnetAm: um(g(-5)), eroeffnetVon: 'Fuhrpark', kontext: { anlass: 'protokoll:pr1' } }, lage: [] }] } }
   w.antwort.fakten.push(F(`kompass:fahrzeug_bedarf:fz-bedarf:${montag}:p2:${tag(3)}_${tag(3)}`, 'fahrzeug_bedarf', { ursache: 'Für einen Einsatz mit Auto-Bedarf im Plan ist kein passendes Fahrzeug zugeordnet.' }, tag(3), 2, { gemeldet_am: um(g(-1), '10:00') }), F('kompass:pflicht_vor_einsatz:pflicht:person-p1:x', 'pflicht_vor_einsatz', { objekte: ['Schein B'], baustelle: 'Testdorf', ursache: 'Eine Pflicht ist nicht gedeckt: der Nachweis fehlt.' }, tag(4), 3),
     F('kompass:ln_fehlt:gesamt', 'ln_fehlt', { ursache: 'Für einen geschuldeten Tag liegt kein Leistungsnachweis vor.', anzahl: 2 }), F(`kompass:ln_ruecklauf_zu_pruefen:${wk}|9|x`, 'ln_ruecklauf_zu_pruefen', { baustelle: 'Altort', ursache: 'Der Nachweis ist zurück; die Annahme fehlt noch.' }), F('kompass:beleg_fehlt:1', 'beleg_fehlt', { ursache: 'Zur Betankung wurde kein Beleg nachgereicht.' }, null, 13), F('kompass:kraftstoff_offen:1', 'kraftstoff_offen'),
     F(`kompass:rechnung_fehlt:${wk}:x`, 'rechnung_fehlt', { objekte: ['Testdorf'], ursache: 'Eine aktive Baustelle hat weder Rechnungs-Nr. noch RE-Haken.' }, tag(6)), F('kompass:abwesenheit_offen:p1', 'abwesenheit_offen'), F('kompass:material_nicht_bereit:1', 'material_nicht_bereit', { baustelle: 'Testdorf' }), F('kompass:dokument_auffaelligkeit:1', 'dokument_auffaelligkeit', { objekte: ['Dublette'] }), F('kompass:stunden_ohne_lv:1', 'stunden_ohne_lv', { objekte: ['Projekt Eins'] }),
@@ -36,6 +36,6 @@ export async function lageWelt(heute = '2026-12-23', { uhr = '08:00', vor = () =
   const { K, FAELLE_A, nichtGelesen } = await faelleLauf(w); w.antwort.fakten.find((x) => x.regel === 'planaenderung').titel = `Planänderung · KW ${K.kw} — Projekt`; K.werte.get('FAKT').find((x) => x.regel === 'planaenderung').titel = `Planänderung · KW ${K.kw} — Projekt`
   const extra = { entscheidungen: [{ id: 'e1', baustelle: 'Testdorf', mitarbeiter_id: 'p1', von: tag(3), bis: tag(4), daten: { ts: um(g(-4)) } }], kandidaten: [], vertretung: [], todos: [{ id: 't1', titel: 'Checkliste ablegen', deadline: g(-9), status: 'offen' }], FP: { protokolle: [{ id: 'pr1', fahrzeugId: 'f2', kennzeichen: 'XX-YY 2', ts: um(g(-5)), maengel: 'Kratzer' }] } }
   const FW = { ...K.FW, WO: K.WO, FP: extra.FP, funktion: K.FUNKNAME, erg: null }, B = await faelleBauen({ K, FW, H: hilfen(K, FW), E: extra })
-  K.werte.set('FAELLE_A', { faelle: FAELLE_A, nichtGelesen }); K.werte.set('FAELLE_B', B)
+  K.profil = profil; K.werte.set('FAELLE_A', { faelle: FAELLE_A, nichtGelesen }); K.werte.set('FAELLE_B', B)
   return { w, K, tag, g, um, rechne: async () => (await FAELLE.rechne(K)).FAELLE }
 }

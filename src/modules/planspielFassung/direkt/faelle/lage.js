@@ -8,6 +8,7 @@
 //  Heures : celle de Berlin. Aucune heure de lecture dans les textes : un passage qui ne trouve rien de neuf rend exactement la même Lage.
 // ============================================================
 import { berlin } from '../kontext.js'
+import { treffpunktTeile } from '../../../../lib/treffpunkt.js'
 import { L, isoAusDe, komma, mz, slug, tagPlus } from './hilfe.js'
 
 /** Le profil de l'app, comme un humain le nomme. */
@@ -19,6 +20,14 @@ export function rein(t) {
   const x = String(t ?? '').replace(/\s+/g, ' ').trim(); if (!x) return null
   if (PRIVAT.test(x) || AU.test(x)) return GRUND_VERDECKT
   return /€|\bEuro\b|\bEUR\b/.test(x) ? null : x
+}
+/** L'Ansprechpartner est un contact du client : seulement pour les profils dont les écrans (Einsatzsteuerung, Leistungsnachweise) le montrent, et jamais son numéro ni son adresse. */
+export const KONTAKT_DARF = Object.freeze(['chefin', 'master', 'einsatzleiter', 'lnb'])
+/** Le nom seul, sans téléphone ni e-mail ; `null` : rien d'inscrit. */
+export function nurName(t) {
+  const x = String(t ?? '').trim(); if (!x) return null
+  const n = x.replace(/\S*@\S*/g, ' ').replace(/\+?\d[\d\s/().-]*/g, ' ').replace(/\b(tel|telefon|mobil|handy|mail|e-mail)\b\.?:?/gi, ' ').replace(/[·|,;:()]+/g, ' ').replace(/\s+/g, ' ').replace(/^[\s-]+|[\s-]+$/g, '')
+  return /\p{L}{2}/u.test(n) ? n : 'steht im Plan'
 }
 const punkt = (t) => (/[.!?]$/.test(t) ? t : t + '.'), klein1 = (t) => t.charAt(0).toLowerCase() + t.slice(1), de = (t) => t.split('-').reverse().join('.')
 /** Les questions dont la réponse peut manquer dans l'app : la phrase qui le dit, et le nom de ce qui manque. */
@@ -60,9 +69,9 @@ const VERSUCH = /erinner|mahn|nachgefasst|vergeben:|ablauf gestartet|angefragt|b
 
 /**
  * Le constructeur pour un passage. `jetzt` en ms ; `welt` : le monde du calcul (Schichten et équipes) ou null ; `wk` : le nom de la semaine ;
- * `fakten` : les faits du Zwilling ; `objekte` : Map id → objet des maisons. Ce qui manque est `null` : la Lage dit alors moins, jamais faux.
+ * `plan(b, d)` : le jour du Wochenplan ({ tp, ap }) ou null ; `fakten` : les faits du Zwilling ; `objekte` : Map id → objet des maisons. Ce qui manque est `null` : la Lage dit alors moins, jamais faux.
  */
-export function lageBauer({ jetzt, heute, sonntag, wk = null, welt = null, fakten = null, objekte = new Map() }) {
+export function lageBauer({ jetzt, heute, sonntag, wk = null, welt = null, fakten = null, objekte = new Map(), plan = null, profil = null }) {
   const min = jetzt / 60000, morgen = tagPlus(heute, 1), eng = new Map(L(welt && welt.engagements).map((e) => [e.engagementId, e])), team = new Map(), jeRegel = new Map(), merk = new Map()
   for (const z of L(welt && welt.personal && welt.personal.zuteilungen)) { if (!team.has(z.engagementId)) team.set(z.engagementId, new Set()); team.get(z.engagementId).add(z.ressourceId) }
   for (const x of L(fakten)) { if (!jeRegel.has(x.regel)) jeRegel.set(x.regel, []); jeRegel.get(x.regel).push(x) }
@@ -73,7 +82,7 @@ export function lageBauer({ jetzt, heute, sonntag, wk = null, welt = null, fakte
 
   return function lageVon(f) {
     const zu = f.zustand === 'geschlossen', S = SORTEN[f.sorte] || { quelle: 'die App', folge: () => null, ursache: () => slug(f.sorte) }, wer = WER[f.traegerRolle] || WER[f.zustaendig] || null
-    if (zu) return { was: rein(f.titel), wen: 'Lohnbereich', seit: 'geschlossen', bis: 'geschlossen', warum: 'Der Lohn bleibt beim Lohnbüro.', folge: 'Hier ist nichts zu tun.', tun: 'Nichts: das Lohnbüro arbeitet daran.', wer, quelle: 'Lohnbereich, nur die Zahl', versucht: null, dringend: 4, ursache: 'lohn', seitUm: null, bisUm: null, zahl: { schichten: null, personen: null, std: null }, geste: null, ziel: null, fehlt: [] }
+    if (zu) return { was: rein(f.titel), wen: 'Lohnbereich', seit: 'geschlossen', bis: 'geschlossen', warum: 'Der Lohn bleibt beim Lohnbüro.', folge: 'Hier ist nichts zu tun.', tun: 'Nichts: das Lohnbüro arbeitet daran.', wer, quelle: 'Lohnbereich, nur die Zahl', versucht: null, dringend: 4, ursache: 'lohn', seitUm: null, bisUm: null, zahl: { schichten: null, personen: null, std: null }, geste: null, ziel: null, vorort: null, fehlt: [] }
     const ids = [...new Set([f.objekt, ...L(f.objekte)].map((o) => /^schicht:(\d+)-(\d+)$/.exec(String(o || ''))).filter(Boolean).map((m) => `${wk}|${m[1]}|${m[2]}`))], s = ids.map((id) => eng.get(id)).filter(Boolean).sort((a, b) => a.segment.von - b.segment.von)
     const x = { f, s: ids }, o = objekte.get(f.objekt) || null, ev = L(f.ereignisse).filter((e) => e && e.t && e.text), fk = S.regel ? S.regel.flatMap((r) => jeRegel.get(r) || []) : [], fakt = fk.find((q) => q.erste_am === f.seit) || null, std = typeof f.stunden === 'number' && f.stunden > 0 ? `${komma(f.stunden)} Std.` : null
     const laeuft = S.schicht ? s.find((e) => e.segment.von <= min && e.segment.bis > min) : null, kommt = S.schicht ? s.find((e) => e.segment.von > min) : null, fehlt = [], geste = L(f.gesten).find((g) => g && g.name) || null
@@ -114,11 +123,15 @@ export function lageBauer({ jetzt, heute, sonntag, wk = null, welt = null, fakte
     // versucht : ce que l'historique et le calcul savent déjà
     const v = [...ev].reverse().find((e) => VERSUCH.test(e.text)), vs = [v && rein(v.text) !== GRUND_VERDECKT && rein(v.text) ? `${rein(v.text)}, ${wann(v.t)}${v.wer ? (v.wer === 'Zwilling' ? ', durch den Zwilling' : `, durch ${v.wer}`) : ''}` : null, S.ersatz && er ? `${mz(er.geprueft, 'Person', 'Personen')} geprüft, ${er.moeglich ? `${er.moeglich} möglich` : 'keine möglich'}` : null].filter(Boolean)
 
+    // vorort : où et chez qui se présente l'équipe, pour la Schicht qui compte (en cours, sinon la prochaine)
+    const e0 = laeuft || kommt, tagP = e0 && plan ? plan(...e0.engagementId.split('|').slice(-2).map(Number)) : null, tp = tagP && treffpunktTeile(tagP.tp), treff = tp && (tp.text ? rein(tp.text) : tp.url ? 'Karte im Plan' : null)
+    const vorort = tagP ? { treffpunkt: treff === GRUND_VERDECKT ? 'steht im Plan' : treff || 'Treffpunkt nicht eingetragen', kontakt: KONTAKT_DARF.includes(profil) ? nurName(tagP.ap) || 'Ansprechpartner nicht eingetragen' : null } : null
+
     // quelle : la maison, et l'heure de ce qui y a été vu
     const zuletzt = letzter ? `Verlauf, ${wann(letzter.t)}` : fakt ? `zuletzt bestätigt ${wann(fakt.letzte_am)}` : ev.length ? `letzter Eintrag ${wann(ev[ev.length - 1].t)}` : null
     const tag = bisUm && bisUm.slice(0, 10), bald = kommt && kommt.segment.von <= min + 720
     const titel = rein(f.titel)
     return { was: titel && titel !== GRUND_VERDECKT ? titel : [f.baustelle, f.sorte].filter(Boolean).join(': '), wen: wen.join(' · ') || 'Keine Person und keine Schicht genannt', seit, bis, warum, folge: S.folge(std, x) || 'Die Folge ist nicht gerechnet.', tun, wer: f.zustaendig === 'mitarbeiter' && f.person ? f.person : wer || 'niemand eingetragen', quelle: [S.quelle, zuletzt].filter(Boolean).join(' · '), versucht: vs.length ? vs.join('. ') + '.' : 'Im Verlauf steht noch kein Versuch.',
-      dringend: laeuft ? 1 : bald || tag === heute ? 2 : tag && tag <= sonntag ? 3 : 4, ursache: S.ursache(x) || slug(f.sorte), seitUm, bisUm, zahl: { schichten: ids.length || null, personen: leute, std: f.stunden > 0 ? f.stunden : null }, geste: geste ? geste.name : null, ziel: (geste && geste.ziel) || null, fehlt }
+      dringend: laeuft ? 1 : bald || tag === heute ? 2 : tag && tag <= sonntag ? 3 : 4, ursache: S.ursache(x) || slug(f.sorte), seitUm, bisUm, zahl: { schichten: ids.length || null, personen: leute, std: f.stunden > 0 ? f.stunden : null }, geste: geste ? geste.name : null, ziel: (geste && geste.ziel) || null, vorort, fehlt }
   }
 }

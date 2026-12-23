@@ -1,7 +1,7 @@
 // La Lage d'un cas : sept réponses par sorte, dites même quand l'app ne les a pas ; ni montant, ni motif, ni mot médical ; la même au passage suivant.
 import { describe, it, expect } from 'vitest'
 import { lageWelt } from './_lageWelt.js'
-import { lageBauer, rein, WER, GRUND_VERDECKT } from '../faelle/lage.js'
+import { lageBauer, nurName, rein, WER, GRUND_VERDECKT } from '../faelle/lage.js'
 import { LAGE } from '../teile/faelle.js'
 import { restForm, ROLLE } from '../form/rest.js'
 import { d2Fuer } from '../form/ohneRecht.js'
@@ -38,6 +38,11 @@ describe('planspielFassung · direkt · Lage', () => {
     expect([rein('Vorschlag 45,00 €'), rein('Krank seit Montag'), rein('AU fehlt'), rein('Lohn bleibt außen'), rein(' '), rein(null)]).toEqual([null, GRUND_VERDECKT, GRUND_VERDECKT, 'Lohn bleibt außen', null, null])
     const k = await lageWelt('2026-12-23', { vor: (w) => { for (const f of w.antwort.fakten) if (f.regel !== 'lohn_ist_abweichung') f.daten = { ...f.daten, ursache: 'Krankmeldung liegt vor, Miete 850,00 €' }; for (const e of w.werte.VERLAUF.ereignisse) e.text += ', Urlaub genehmigt' } }), r = await k.rechne(), t = JSON.stringify([r.faelle.map((f) => f.lage), seite(r, k).map((f) => f.lage)])
     expect(t).not.toMatch(/krank|urlaub|€|850/i)
+  })
+  it('Treffpunkt und Ansprechpartner der nächsten Schicht: der Name nur für wen ihn die App zeigt, nie eine Nummer', async () => {
+    const r = await (await lageWelt()).rechne(), l = je(r); expect(l['Stelle unbesetzt'].vorort).toEqual({ treffpunkt: 'Tor 3, Bahnhofstraße', kontakt: 'Frau Beispiel' }); expect(l['Kein passendes Fahrzeug'].vorort).toEqual({ treffpunkt: 'Karte im Plan', kontakt: 'steht im Plan' }); expect(l['Niemand eingeteilt'].vorort).toEqual({ treffpunkt: 'Treffpunkt nicht eingetragen', kontakt: 'Ansprechpartner nicht eingetragen' }); expect(l['Rechnung fehlt'].vorort).toBeNull()
+    const k = await lageWelt('2026-12-23', { profil: 'material' }), m = await k.rechne(); expect(je(m)['Stelle unbesetzt'].vorort).toEqual({ treffpunkt: 'Tor 3, Bahnhofstraße', kontakt: null }); expect(JSON.stringify(m.faelle.map((f) => f.lage))).not.toMatch(/Beispiel/); expect(JSON.stringify([r, seite(r, k)])).not.toMatch(/0000000|example\.org/)
+    k.K.werte.delete('Q'); expect(je(await k.rechne())['Stelle unbesetzt'].vorort).toBeNull(); expect(['Herr A. Muster (0171/123 45 67)', 'Mobil: +49 170 1', '', 'Müller-Lüdenscheid 069 1'].map(nurName)).toEqual(['Herr A. Muster', 'steht im Plan', null, 'Müller-Lüdenscheid'])
   })
   it('ein Lohn-Fall sagt nur, dass er geschlossen ist', async () => { expect(je(await (await lageWelt()).rechne()).Lohn).toMatchObject({ bis: 'geschlossen', wer: 'Lohnbüro', zahl: { std: null }, fehlt: [] }) })
   it('später gelesen, nichts geändert: dieselbe Lage, damit die Seite nichts neu malt', async () => { const a = await (await lageWelt('2026-12-23', { uhr: '08:00' })).rechne(), b = await (await lageWelt('2026-12-23', { uhr: '08:20' })).rechne(); expect(b.faelle.map((f) => f.lage)).toEqual(a.faelle.map((f) => f.lage)) })

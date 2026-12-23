@@ -44,11 +44,11 @@ export function ordnenFaelle(liste, { da, traeger = new Map(), de = (x) => x, la
 }
 const teilListe = (x) => (Array.isArray(x) ? { faelle: x, nichtGelesen: [] } : { faelle: L(x && x.faelle), nichtGelesen: L(x && x.nichtGelesen) })
 export const teil = {
-  name: 'faelle', braucht: ['FAELLE_A', 'FAELLE_B', 'FW', 'BAU', 'ABL'], gern: ['WO', 'FAKT'], liefert: ['FAELLE'], tabellen: [],
+  name: 'faelle', braucht: ['FAELLE_A', 'FAELLE_B', 'FW', 'BAU', 'ABL'], gern: ['WO', 'FAKT', 'Q'], liefert: ['FAELLE'], tabellen: [],
   async rechne(K) {
     const a = teilListe(K.FAELLE_A), b = teilListe(K.FAELLE_B)
     const da = new Map(Object.values(K.BAU).flatMap((x) => L(((x && x.m) || {}).objekte).map((o) => [o.id, o]))), traeger = new Map(L(K.ABL.punkte).filter((p) => p.traeger).map((p) => [p.id, p.traeger]))
-    const wert = (n) => (K.werte.has(n) ? K.werte.get(n) : null), nichtGelesen = [...a.nichtGelesen, ...b.nichtGelesen], baue = lageBauer({ jetzt: K.jetzt, heute: K.heute, sonntag: tagPlus(K.montag, 6), wk: K.FW.WK, welt: (wert('WO') || {}).welt, fakten: wert('FAKT'), objekte: da })
+    const wert = (n) => (K.werte.has(n) ? K.werte.get(n) : null), nichtGelesen = [...a.nichtGelesen, ...b.nichtGelesen], woche = L(((wert('Q') || {}).leitstand || {}).weeks).find((x) => String(x && x.tag) === K.FW.WK) || null, baue = lageBauer({ jetzt: K.jetzt, heute: K.heute, sonntag: tagPlus(K.montag, 6), wk: K.FW.WK, welt: (wert('WO') || {}).welt, fakten: wert('FAKT'), objekte: da, profil: K.profil, plan: woche && ((b, d) => { const x = L(woche.blocks)[b]; return x && x.days ? { tp: (x.days[d] || {}).tp, ap: (x.days[d] || {}).ap } : null }) })
     const lage = (f) => { try { return baue(f) } catch (e) { nichtGelesen.push({ sorte: f.sorte, grund: `Lage: ${String((e && e.message) || e).slice(0, 120)}` }); return null } }   // une Lage qui tombe se dit, le cas reste
     const faelle = ordnenFaelle([...a.faelle, ...b.faelle], { da, traeger, de: K.FW.de, lage })
     return { FAELLE: { stand: new Date(K.jetzt).toISOString(), heute: K.heute, kw: `KW ${K.kw}`, anzahl: faelle.length, legende: LEGENDE, faelle, nichtGelesen } }
