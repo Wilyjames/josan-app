@@ -20,7 +20,7 @@ import { heuteIso } from "../../../lib/dates.js";
 import { frage } from "../../../lib/frage.js";
 import { rechtOderStandard } from "../../../lib/rechteSpeicher.js";
 import { projekteRepository } from "../repository.js";
-import { schreibGeste } from "../eingabe.js";
+import { schreibGeste } from "../eingabe.js"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx"; import { leseFehlerFuer } from "../../../lib/leseFehler.js"; import { RECHNUNG_ZUORDNUNG_KEY } from "../../ln/rechnungRepository.js"; import { NACHTRAG_KEY } from "../logic.js";
 import { nachtragNaechste } from "../nachtrag.js";
 import { mengenFuerEntscheid, mengenGenehmigtAnwenden, betragGenehmigtVorschau } from "../trackerStatus.js";
 import { modellStand, modellSchritte, ntAntragZuNachtrag, naechsteNtNr, MODELL_STATUS, brutto, preiseFixFuer, modellStatus } from "../nachtragModell.js";
@@ -164,7 +164,7 @@ export default function NachtragModellPanel({ projekt = {}, darf = false, darfNa
   const istGf = rechtOderStandard("nachtrag.entscheiden", drole, ["master", "chefin"]);   // la même règle que la commande nachtragEinreichen
   const alle = daten.nachtraege || [];
   const speichern = async (patch) => (projekt.id ? schreibGeste(() => projekteRepository.aendern(projekt.id, patch, akteur), toast) : false);
-  const ok = stand && !stand.fehler;
+  const ungelesen = q.isError || !!leseFehlerFuer(["state:rechnreg", RECHNUNG_ZUORDNUNG_KEY, NACHTRAG_KEY]); const ok = !ungelesen && stand && !stand.fehler;   // P1 (23.12) : non lu ≠ « 0 € bezahlt, alles OK »
   const lose = ok ? stand.lose : [];
   const kurz = (t) => `Los ${t.code}`;
   const losVon = (n) => (projekt.lose || []).find((l) => l && `lv:${l.id}` === clean(n && n.ref)) || null;   // D11 : le Los dont le LV fige le prix
@@ -257,7 +257,7 @@ export default function NachtragModellPanel({ projekt = {}, darf = false, darfNa
               data-testid={`nm-ansicht-${id}`} onClick={() => setAnsicht(id)}>{wort}</button>
           ))}
         </div>
-        {!ok && <div className="hint" role="alert" data-testid="nm-rechenfehler">{tt("Berechnung des Nachtrag-Modells nicht möglich")}: {stand && stand.fehler}</div>}
+        {ungelesen ? <LeseFehlerHinweis fehler onErneut={() => q.refetch()} className="hint" text={tt("Rechnungen und Nachträge nicht gelesen — Budget, Rest und Alarm nicht berechnet")} /> : !ok && <div className="hint" role="alert" data-testid="nm-rechenfehler">{tt("Berechnung des Nachtrag-Modells nicht möglich")}: {stand && stand.fehler}</div>}
 
         {ok && ansicht === "cockpit" && <>
           <TrackerCockpit projekt={projekt} stand={stand} bloecke={lose.map((t) => t.alarm)} onLos={(id) => setAnsicht(`los:${id}`)} />

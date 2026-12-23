@@ -22,6 +22,7 @@ import { queryClient } from "../../../data/queryClient.js";
 import ProjektDokumentation from "../components/ProjektDokumentation.jsx";
 import { PROJEKT_DOKU_QK } from "../projektDokuRepository.js";
 import LvDbPanel from "../components/LvDbPanel.jsx";
+import NachtragModellPanel from "../components/NachtragModellPanel.jsx";
 import MehrleistungenListe from "../components/MehrleistungenListe.jsx";
 import { MEHRLEISTUNG_QK } from "../nachtragTerrain.js";
 import { zoneDazu, zonenNorm } from "../projektDoku1214.js";
@@ -163,5 +164,14 @@ describe("LV einstellen", () => {
     await queryClient.fetchQuery({ queryKey: qk, queryFn: () => { throw new Error("Netz weg (erfunden)"); }, retry: false }).catch(() => null);
     const html = zeige(); queryClient.setQueryDefaults(qk, {}); queryClient.clear();
     expect(html).toContain("LV-Abrechnung nicht gelesen"); expect(html).not.toContain("lvdb-positionen");
+  });
+  it("vue Nachtrag-Modell : même règle, ni montants ni « OK » sur des Rechnungen non lues", async () => {
+    const qk = ["projekte", "lv-rechnungen"], pj = { id: "p1", titel: "P", lose: [{ id: "l1", kurz: "Los 1", projektNr: "X1", abrufe: [], positionen: [{ nr: "01.01.0010", kurztext: "[h] Einsatz", einheit: "h", preis: 10, mengeLV: 100 }] }] };
+    const zeige = () => renderToStaticMarkup(<QueryClientProvider client={queryClient}><NachtragModellPanel projekt={pj} darf darfNachtrag drole="projektmanager" /></QueryClientProvider>);
+    queryClient.setQueryData(qk, { reg: [], zuordnung: {}, nachtraege: [] }); expect(zeige()).toContain("nm-cockpit-register");
+    queryClient.clear(); queryClient.setQueryDefaults(qk, { retryOnMount: false });
+    await queryClient.fetchQuery({ queryKey: qk, queryFn: () => { throw new Error("Netz weg (erfunden)"); }, retry: false }).catch(() => null);
+    const html = zeige(); queryClient.setQueryDefaults(qk, {}); queryClient.clear();
+    expect(html).toContain("nicht gelesen"); expect(html).not.toContain("nm-cockpit-register");
   });
 });
