@@ -8,8 +8,17 @@
 .zn-mehr{min-width:0}
 .zn-mehr>summary{display:flex;align-items:center;min-height:2.75rem;font-size:var(--fs-md);font-weight:600;color:var(--zn-blau);cursor:pointer}
 .zn-mehr>div{display:flex;flex-direction:column;gap:.5rem;min-width:0;padding-top:.25rem}
-@container zn (min-width:64rem){.zn-zwei{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.25rem;align-items:start}}
-@container zn (max-width:63.99rem){.zn-zwei{display:contents}}
+/* Sous la liste : une ligne fermée par partie, son nombre à droite (ordre du Chef, 23.12, 19:40). */
+.zn-unten{display:flex;flex-direction:column;min-width:0;border:1px solid var(--zn-linie);border-radius:.75rem;background:var(--zn-flaeche)}
+.zn-zu{padding:0 .75rem}
+.zn-zu+.zn-zu{border-top:1px solid var(--zn-linie)}
+.zn-zu>summary{justify-content:space-between;gap:.75rem;list-style:none;color:var(--zn-tinte)}
+.zn-zu>summary::-webkit-details-marker{display:none}
+.zn-zu>summary>span{min-width:0;overflow-wrap:anywhere}
+.zn-zu>summary>small{flex:0 1 auto;margin-left:auto;font-size:var(--fs-sm);font-weight:500;color:var(--zn-leise);text-align:right}
+.zn-zu>summary::after{content:"›";color:var(--zn-leise);transition:transform .15s}
+.zn-zu[open]>summary::after{transform:rotate(90deg)}
+.zn-zu>div{padding-bottom:.75rem}
 /* Le bouton « Bisherige Ansicht » (la ville d'hier, einstieg/Direkt.jsx) passe sous l'écran : la première chose utile vient avant. Rien n'est retiré. */
 .ps1215-tor:has(>.zn-wurzel){display:flex;flex-direction:column}
 .ps1215-tor:has(>.zn-wurzel)>[data-anker="planspiel-1215.fassung"]{order:9;margin:1rem 0 0!important}
@@ -37,6 +46,8 @@
 .zn-reihen>.zn-antwort{border:0;border-radius:0;background:none}
 .zn-reihen>.zn-antwort+.zn-reihe,.zn-reihen>.zn-reihe+.zn-antwort{border-top:1px solid var(--zn-linie)}
 @container zn (max-width:34rem){.zn-reihe:has(>.zn-paar){grid-template-columns:minmax(0,1fr)}}
-/* la place d'une carte qui arrive : la hauteur d'une carte ordinaire, sans texte (« wird geladen » est dit dessous) */
-.zn-platz{min-height:9.9rem;border-style:dashed;opacity:.45}
-@container zn (max-width:34rem){.zn-platz{min-height:13rem}}
+/* la place d’une ligne qui arrive, sans texte */
+.zn-platz{min-height:3.25rem;border-style:dashed;opacity:.45}
+.zn-unklar>details{min-width:0}
+.zn-unklar>details[open]{display:flex;flex-direction:column;gap:.25rem}
+.zn-unklar summary{min-height:2.75rem;cursor:pointer;align-content:center}
