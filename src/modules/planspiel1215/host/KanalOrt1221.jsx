@@ -17,7 +17,7 @@
 //  (jamais une identité, jamais un id). Fonction absente, erreur ou rendu illisible → « nicht gelesen ». Clé AUS : rien appelé.
 // ============================================================
 import React, { useEffect, useState } from "react";
-import { schalterAn } from "../../../lib/schalterKarte.js";
+import { schalterAn } from "../../../lib/schalterKarte.js"; import { vorabRpc, REGEL } from "../../../lib/refusVorab1218.js";
 import { erinnerungSofortZustand } from "./kanalOrt1221.js";
 
 export const KANAL_ORT_CSS = `
@@ -100,7 +100,7 @@ export function rueckzugBereinigen(data) {
 export async function rueckzugLesen({ von, bis, client = null } = {}) {
   try {
     const sb = client || (await import("../../../supabase.js")).supabase;
-    const { data, error } = await sb.rpc(RUECKZUG_FUNKTION, { p_von: von, p_bis: bis });
+    const { data, error } = await vorabRpc(RUECKZUG_FUNKTION, REGEL.LEITUNG, () => sb.rpc(RUECKZUG_FUNKTION, { p_von: von, p_bis: bis }));   // zwilling_regler_leitung : un autre profil n'est pas demandé (fix:refus_vorab_1218)
     return error ? { gelesen: false } : rueckzugBereinigen(data);
   } catch { return { gelesen: false }; }
 }
