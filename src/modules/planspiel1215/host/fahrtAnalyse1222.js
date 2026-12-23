@@ -76,3 +76,12 @@ export function fahrtRechnen(d, iso, ort, { ohneFahrer = [], regeln }) {
   const einzeln = [...r.alleine, ...r.adressePruefen].map((p) => ({ name: txt(p.name), grund: txt(p.grund) })), gruppen = r.ohneFahrer.map((g) => ({ namen: g.mitglieder.map((m) => txt(m.name)), grund: txt(g.grund) }));
   return { letzte, alt, neu, anders, stand: !letzte.gab ? "nie" : anders.length ? "anders" : "gleich", einzeln, gruppen, schonUnterwegs: r.bereitsUnterwegs.length, versorgt: r.bereitsUnterwegs.length > 0 && !neu.length && !einzeln.length && !gruppen.length, bestaetigt: fest.filter((f) => tag(f.datum) === iso && slugig(f.baustelle) === slugig(ort)).length };
 }
+
+/** Le verdict en une phrase, le même dans l'ancienne ville et dans la page (planspielFassung/fahrt). */
+export function fahrtSatz(r) {
+  if (r.stand === "nie") return r.versorgt ? "Alle haben an diesem Tag schon eine Fahrt." : "Für diesen Tag wurde noch nichts gerechnet.";
+  if (r.stand === "gleich") return "Der gespeicherte Vorschlag passt noch.";
+  if (!r.neu.length) return `Der gespeicherte Vorschlag passt nicht mehr: ${r.versorgt ? "Alle haben schon eine Fahrt" : "Zurzeit ergibt sich keine gemeinsame Fahrt"}.`;
+  if (!r.alt.length) return "Seit der letzten Analyse ist eine gemeinsame Fahrt möglich geworden.";
+  return `Der gespeicherte Vorschlag passt nicht mehr: ${r.anders.join(" und ")} ${r.anders.length === 1 && r.anders[0] === "Fahrzeug" ? "hat" : "haben"} sich geändert.`;
+}

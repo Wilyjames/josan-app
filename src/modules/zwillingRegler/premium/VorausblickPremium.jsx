@@ -9,7 +9,7 @@
 //     d.ungewoehnlich, calculés par Vorausblick.jsx), côte à côte sur grand écran. AUS : d.lv/d.ungewoehnlich absents, rien.
 // ============================================================
 import { useState } from "react";
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import { anzeigeTag } from "../../../lib/dates.js";
 import { NICHT_GEMESSEN, ZU_WENIG_VERLAUF } from "../etape6/vorausblick.js";
 import { nichtLesbar, gross } from "../../../lib/nichtLesbar1223.js"; import { abwesenheitKacheln, ABW_HINWEIS } from "../q2/abwesenheitPrognose.js";   // Z1 · Q2 (13.12) : d.abwesenheit n'existe que clé zwilling:q2_konzept_1213 AN
 import { Zp, ZpKarte, ZpKopf, ZpZahlen, ZpZahl, ZpAbschnitt, ZpListe, ZpZeile, ZpStatus, ZpLeer, ZpFehler, ZpAktion } from "./Teile.jsx"; import { nennerAn, deckungFuss, fehlenWort } from "../../../lib/hotfixAbdeckungNenner1215.js"; import { ressourcenAn, deckungWort1215, deckungFuss1215 } from "../../../lib/hotfixChiffresRessourcen1215.js";   // hotfix:chiffres_ressourcen_1215 R2
@@ -75,8 +75,8 @@ export default function VorausblickPremium({ d }) {
                   <ZpListe label={tt("Nachweise")}>
                     {sicht.map((x, i) => (
                       <ZpZeile key={x.id} erst={i === 0} data-ablauf={x.id} titel={x.stueck || tt("Nachweis")}
-                        meta={x.gueltigBis ? `${tt("gültig bis")} ${kurzTag(x.gueltigBis)}` : ""}
-                        rechts={<ZpStatus stand={i === 0 ? "gefahr" : "warn"}>{x.schichten} {tt(x.schichten === 1 ? "Schicht" : "Schichten")}{x.ersteTag ? ` · ${tt("ab")} ${kurzTag(x.ersteTag)}` : ""}</ZpStatus>} />
+                        meta={x.gueltigBis ? `${tt("gültig bis")} ${anzeigeTag(String(x.gueltigBis).slice(0, 10))}` : ""}
+                        rechts={<ZpStatus stand={i === 0 && x.sperrt !== false ? "gefahr" : "warn"}>{x.schichten} {tt(x.schichten === 1 ? "Schicht" : "Schichten")}{x.ersteTag ? ` · ${tt("ab")} ${kurzTag(x.ersteTag)}` : ""}</ZpStatus>} />
                     ))}
                   </ZpListe>
                   {treffer.length > ZEIGEN ? <ZpAktion art="sek" breit onClick={() => setAlle(!alle)}>{tt(alle ? "Weniger zeigen" : `Alle ${treffer.length} zeigen`)}</ZpAktion> : null}

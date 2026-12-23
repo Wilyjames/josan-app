@@ -62,7 +62,7 @@ Total : 114 références · Auszug teilweise : 2 · vorhanden : 112
 | S19 | `src/modules/zwillingRegler/q2/neueBaustelle.js` · L24-L75 | vorhanden | an derselben Stelle · 40/44 Ankerzeilen |
 | S20 | `src/modules/zwillingRegler/conceptReste/vorplan.js` · L1-L17 | vorhanden | an derselben Stelle · 14/14 Ankerzeilen |
 | S21 | `src/modules/einsatzsteuerung/wochePruefen.js` · L99-L148 | vorhanden | an derselben Stelle · 35/37 Ankerzeilen |
-| S22 | `src/lib/zwilling/machbarkeit.js` · L387-L492 | vorhanden | heute ~L395-L500 (+8) · 80/85 Ankerzeilen |
+| S22 | `src/lib/zwilling/machbarkeit.js` · L387-L492 | vorhanden | heute ~L395-L500 (+8) · 77/85 Ankerzeilen |
 | S23 | `src/lib/zwilling/machbarkeit.js` · L604-L625 | vorhanden | heute ~L622-L643 (+18) · 16/18 Ankerzeilen |
 | S24 | `src/lib/zwilling/__tests__/_musterstadt-welt.js` | vorhanden |  |
 | S25 | `src/modules/zwillingRegler/verhalten/unterkunftZwilling.js` · L1-L20 | vorhanden | an derselben Stelle · 15/16 Ankerzeilen |
@@ -132,9 +132,9 @@ Total : 114 références · Auszug teilweise : 2 · vorhanden : 112
 
 | Réf. | Cible citée | Statut | Ligne approximative / indice |
 |---|---|---|---|
-| N01 | `src/lib/bedarfsprognose.js` · L344-L415 | vorhanden | an derselben Stelle · 54/55 Ankerzeilen |
+| N01 | `src/lib/bedarfsprognose.js` · L344-L415 | vorhanden | an derselben Stelle · 51/55 Ankerzeilen |
 | N02 | `src/modules/zwillingRegler/etape6/vorausblick.js` · L17-L31 | vorhanden | an derselben Stelle · 13/13 Ankerzeilen |
-| N03 | `src/modules/zwillingRegler/q3/vorausO2.js` · L29-L43 | vorhanden | an derselben Stelle · 11/12 Ankerzeilen |
+| N03 | `src/modules/zwillingRegler/q3/vorausO2.js` · L29-L43 | vorhanden | an derselben Stelle · 10/12 Ankerzeilen |
 | N04 | `src/modules/zwillingRegler/q3/vorausO2Laden.js` · L10-L22 | vorhanden | an derselben Stelle · 11/12 Ankerzeilen |
 | N05 | `src/modules/zwillingRegler/q3/VorausO2.jsx` · L52-L54 | vorhanden | an derselben Stelle · 2/3 Ankerzeilen |
 | N06 | `src/modules/projekte/eingabe.js` · L25-L39 | vorhanden | an derselben Stelle · 13/13 Ankerzeilen |

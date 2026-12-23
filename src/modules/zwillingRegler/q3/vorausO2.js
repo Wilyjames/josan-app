@@ -33,7 +33,7 @@ export function machbarkeitJeKw({ wochen, q = {}, pruefen, jetzt = null }) {
     let r = null;
     try {
       r = pruefen({ week, weeks: q.weeks, sd: q.sd, verf: q.verf, antraege: q.antraege, jetzt,
-        dokumente: { maDokumente: vw.maDokumente ?? null, dokumentTypen: vw.dokumentTypen ?? null, schulungen: vw.schulungen ?? null, qualis: Array.isArray(q.qualis) ? q.qualis : null } });
+        dokumente: { maDokumente: vw.maDokumente ?? null, dokumentTypen: vw.dokumentTypen ?? null, schulungen: vw.schulungen ?? null, maFunktionen: vw.maFunktionen ?? null, qualis: Array.isArray(q.qualis) ? q.qualis : null } });
     } catch { r = null; }
     const gelesen = !!(r && r.gelesen);
     const luecken = gelesen ? r.luecken : null, posten = gelesen ? r.posten : null;

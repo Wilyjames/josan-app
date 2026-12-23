@@ -15,7 +15,7 @@
 import { useEffect, useState } from "react";
 import { tt } from "../../../../i18n.js";
 import { ZpKarte, ZpKopf, ZpListe, ZpZeile, ZpAktion, ZpLeer, ZpFehler, ZpMeldung, ZpStatus, ZpAbschnitt } from "../../../zwillingRegler/premium/Teile.jsx";
-import { appSupabase, appTorTeil, appHatRecht } from "../../kern/appTor.js";   // A61 (DOSSIER) : la base, le droit et les gestes par la porte commune (plus supabase.js, rechte.js ni ausfuehren.js)
+import { meinRecht } from "../../anschluss/meinRecht1223.js"; import { appSupabase, appTorTeil } from "../../kern/appTor.js";   // A61 (DOSSIER) : la base, le droit et les gestes par la porte commune (plus supabase.js, rechte.js ni ausfuehren.js)
 import { zwillingBuero } from "../../../zwillingRegler/freigabe1216.js"; import { BUERO_PROFILE } from "../../../zwillingRegler/stand.js";   // A44 : la garde du RPC frère (profil du bureau, jamais un MA) ; A63 : la liste du bureau, injectée dans speicher.js (pur)
 import { gestenAlle } from "../../../../lib/vernetzung/gesten.js"; import { naturAn, mitNatur } from "../../dossier/gestenNatur1220.js"; import { NaturWaehlen } from "./GestenNatur1220.jsx";   /* C3 20.12 : concept:v2_gesten_natur_1220 (AUS : rien) */
 const torGesten = () => appTorTeil("vernetzungGesten");   // déposés par lib/vernetzung/ausfuehren.js (chargé par l'hôte MeinZwillingD1 → ZwillingAuftraege) ; porte vide → { lief: false }
@@ -65,7 +65,7 @@ export const ECHTE_DIENSTE = Object.freeze({
 
 /** Le branchement de l'hôte : rien quand la clé est AUS, que le profil n'a pas le droit « ansicht.entscheidungen », ou
  *  (A44) que le compte n'a pas de profil du bureau (Mitarbeiter, profil absent ou inconnu : la garde du serveur). */
-export function entscheidungDazu(karte = undefined, recht = appHatRecht, buero = zwillingBuero) {
+export function entscheidungDazu(karte = undefined, recht = meinRecht, buero = zwillingBuero) {
   if (!anlegenAn(karte)) return null;
   let darf = false;
   try { darf = recht(ANLEGEN_RECHT) === true && buero() === true; } catch { darf = false; }

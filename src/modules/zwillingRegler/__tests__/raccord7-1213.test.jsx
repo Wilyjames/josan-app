@@ -226,11 +226,11 @@ describe("⑤ l'aperçu d'impact des deux formulaires d'App.jsx", () => {
     const ImpaktVorschau = (await import("../etape5/ImpaktVorschau.jsx")).default;
     const s = r(h(ImpaktVorschau, { geste: "schicht_besetzung", schicht: { baustelle: "Baustelle Nord", datum: "2026-12-14", uhrzeit: "07:00-15:30", sid: "sid-7", personen: 2 }, welt: {}, profil: "einsatzleiter", lektionen: [] }));
     expect(s).toContain('data-geste="schicht_besetzung"');
-    expect(s).toContain("1 Schicht · 8,5 Std. laut Plan · 7 Profile betroffen");
+    expect(s).toContain("1 Schicht · 8,5 Std. laut Plan mit Pause · 7 Profile betroffen");
     expect(s).toContain("8,5 Std. ohne Besetzung");
     const u = r(h(ImpaktVorschau, { geste: "urlaub", antrag: { id: "u1", typ: "urlaub", name: "Testperson A", von: "2026-12-15", bis: "2026-12-15" }, einsaetze: [{ baustelle: "Baustelle Nord", datum: "2026-12-15", uhrzeit: "07:00-15:30" }], welt: {}, profil: "verwaltung", lektionen: [] }));
     expect(u).toContain('data-geste="urlaub"');
-    expect(u).toContain("1 Schicht · 8,5 Std. laut Plan · 4 Profile betroffen");
+    expect(u).toContain("1 Schicht · 8,5 Std. laut Plan mit Pause · 4 Profile betroffen");
     for (const x of [s, u]) expect(x).not.toMatch(/<select|type="date"|undefined|null|NaN|_[a-z]+_|Testperson/);
   });
 });

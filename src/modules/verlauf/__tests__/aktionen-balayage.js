@@ -123,6 +123,15 @@ function argument(korpus, rang) {
   return bisKomma(rest);
 }
 
+// 23.12.2026 — L'HOMONYME : `planspielFassung/direkt/autopilotWache.js` (page Planspiel) a sa PROPRE fonction `spur(w, e)`, une
+// liste en mémoire qui n'écrit rien au journal. Un fichier, nommé EN DUR, et seulement tant qu'il définit lui-même `spur`, sans
+// import ni logEreignis : sinon il redevient une porte et ses codes sont réclamés.
+const HOMONYM = /(?:^|\/)modules\/planspielFassung\/direkt\/autopilotWache\.js$/;
+export function fremdeSpur(datei, nom, src) {
+  return nom === "spur" && HOMONYM.test(datei) && /^const spur = \(w, e\) => \(\{ \.\.\.w, spur: /m.test(src)
+    && !/^\s*import\b|\brequire\(|\bimport\(|logEreignis/m.test(src);
+}
+
 export function dateienSammeln(wurzel) {
   const out = [];
   (function lauf(d) {
@@ -221,6 +230,7 @@ export function aktionenBalayen(wurzel) {
       }
     }
     for (const [nom, rang] of Object.entries(EMETTEUR_POSITION)) {
+      if (fremdeSpur(rel(f), nom, src)) continue;
       // `{...spur(…)}` : l'étalement colle TROIS points devant le nom. Le
       // garde-fou doit encore écarter le membre `x.journal(` — donc « pas
       // précédé d'un point qui ne soit pas lui-même précédé d'un point ».
@@ -232,6 +242,9 @@ export function aktionenBalayen(wurzel) {
       }
     }
   }
+  // RECHTE-1223 : le serveur écrit lui-même « planspiel_freigabe_geaendert » (planspiel_freigabe_setzen). Lu dans SA migration, nommée en dur.
+  const freigabe = path.resolve(wurzel, "../supabase/migrations/20261223661100_planspiel_freigabe_1223.sql");
+  if (fs.existsSync(freigabe)) for (const m of fs.readFileSync(freigabe, "utf8").matchAll(/p_aktion => '([^']+)'/g)) codes.set(m[1], new Set([...(codes.get(m[1]) || []), "supabase/migrations/20261223661100_planspiel_freigabe_1223.sql"]));
   // 04.11.2026 · AUD-D01-G1-009 — LA PORTE SERVEUR : `admin-accounts`.
   // Les gestes de compte (domaine `zugaenge`) ne sont plus tracés par le
   // client : l'Edge Function `supabase/functions/admin-accounts/index.ts` pose

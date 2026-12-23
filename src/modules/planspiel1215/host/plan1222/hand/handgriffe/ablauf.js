@@ -31,8 +31,8 @@ export const weitergeben = {
     if (l.stand === "wartet" && !l.leitung) return { ohneRecht: NUR_LEITUNG };
     return l.stand === "offen" && !l.aufgabeId ? "Zu diesem Schritt gibt es keine Aufgabe." : "";
   },
-  satz: (w, l) => (!l || !l.titel ? "Der Vorgang geht einen Schritt weiter." : l.stand === "wartet" ? `« ${l.name} »: der Schritt « ${l.titel} » geht an ${l.an || "die nächste Stelle"}.`
-    : `« ${l.name} »: der Schritt « ${l.titel} » ist erledigt${l.an ? ` und geht weiter an ${l.an}` : ". Danach kommt kein Schritt mehr"}.`),
+  satz: (w, l) => (!l || !l.titel ? "Der Vorgang geht einen Schritt weiter." : l.stand === "wartet" ? `„${l.name}“: der Schritt „${l.titel}“ geht an ${l.an || "die nächste Stelle"}.`
+    : `„${l.name}“: der Schritt „${l.titel}“ ist erledigt${l.an ? ` und geht weiter an ${l.an}` : ". Danach kommt kein Schritt mehr"}.`),
   betroffen: (w, l) => [l && l.an],
   zurueck: { moeglich: false, satz: "Nicht rückgängig: die nächste Stelle hat die Aufgabe dann schon." },
   async tun(w, l, p) {

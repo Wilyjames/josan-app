@@ -57,6 +57,8 @@ export const HOTE = Object.freeze({
     liste: Object.freeze([
       [` import { leerText, NICHT_GELESEN } from "../../../lib/dossierAudit3_1219.js";${FIX}`, ""],
       ["{ dossiers, onFiche, nichtGelesen = false }", "{ dossiers, onFiche }"],
+      [`import { quellenNamen } from "../quellenNamen.js"; `, ""],   // C2-ROLLEN16 (23.12) : les sources non lues par leur nom
+      ['quellenNamen(d.fehlendeQuellen)', 'd.fehlendeQuellen.join(", ")'],
       ['tt(leerText(nichtGelesen, NICHT_GELESEN.dokumente, "Noch keine Dokumente einem Objekt zugeordnet."))', 'tt("Noch keine Dokumente einem Objekt zugeordnet.")'],
     ].map((p) => Object.freeze(p))),
   }),

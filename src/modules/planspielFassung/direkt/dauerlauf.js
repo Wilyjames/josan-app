@@ -11,6 +11,8 @@
 //   . ce qui a échoué est relu de lui-même (10 s, 30 s, 1 min, puis toutes les 5 min) ; un refus de droit n'est pas relu en boucle ;
 //   . dans un passage, une même lecture ne part qu'une fois (leseFenster.js ; `fenster: false` pour mesurer sans), et la carte passe devant (vorn.js) ;
 //   . une lecture tombée sur la copie de l'appareil (frisch.js) est relue dès que l'app relit de nouveau ces clés, sans attendre le délai ;
+//   . un Teil lu avec un trou (`luecke` : une maison sur trente) compte aussi : ses clés tombées repartent avec chaque passage, jusqu'à ce qu'elles se lisent ;
+//   . une vieille erreur qu'aucun lecteur n'efface (frisch.js#liegenGeblieben) est relue par l'app, puis les Teile qui la nomment : sinon une maison disait « nicht gelesen » bien après le retour ;
 //   . le serveur entier est tombé : une petite question toutes les 15 s (`lebt`), et tout est relu dès qu'il répond, au lieu d'attendre jusqu'à 5 min ;
 //   . `gelesen` n'est jamais plus frais que ce que la page montre : maisons (D1) ou reste (D2) non relus → l'heure dite au dernier passage où ils l'étaient ;
 //   . à minuit (heure de Berlin) tout est relu : le jour, la semaine et les délais changent ;
@@ -22,7 +24,7 @@ import { betroffen, laufen, DANACH_MS } from './lauf.js'
 import { mitLeseFenster } from './leseFenster.js'
 import { vorn } from './vorn.js'
 import { ersteTeile, berichtEins, REST, WIEDER } from './oeffnen.js'
-import { zeugeNeu, wiederDa } from './frisch.js'
+import { zeugeNeu, wiederDa, liegenGeblieben, nachlesenLassen } from './frisch.js'
 import { aufLeseFehler } from '../../../lib/leseFehler.js'
 
 export const WIEDER_MS = Object.freeze([10000, 30000, 60000, 300000]), GLEICH_MS = 1000
@@ -31,10 +33,12 @@ export const LEBT_MS = 15000, LEBT_AB = 5
 /** Une grande panne se demande jusqu'à la dernière chose relue, même s'il n'en reste que deux ; mais « il répond » trois fois sans que rien ne guérisse : ce n'est plus une panne du serveur, les délais ordinaires suffisent. */
 export const LEBT_JA = 3
 
+/** Sous ce nom, dans les trous : les erreurs restées d'avant, qui ne sont à aucun Teil. */
+const ALT = ''
 /** À relire : tombé, ou livré avec une source tombée (gefallen.js). */
 const schadhaft = (e) => e.zustand === 'fehler' || !!(e.luecken && e.luecken.length)
 
-export function dauerlaufNeu({ teile: alle, kontext, fertig = null, stueck = null, melde = null, ruheMs = 400, ruheMaxMs = 2000, gleichzeitig = 3, maxMs, wiederMs = WIEDER_MS, atmen, danachMs = DANACH_MS, fenster = true, zeuge = zeugeNeu, auf = aufLeseFehler, wieder: daWieder = wiederDa, inZweiZeiten = () => false, lebt = null, lebtMs = LEBT_MS } = {}) {
+export function dauerlaufNeu({ teile: alle, kontext, fertig = null, stueck = null, melde = null, ruheMs = 400, ruheMaxMs = 2000, gleichzeitig = 3, maxMs, wiederMs = WIEDER_MS, atmen, danachMs = DANACH_MS, fenster = true, zeuge = zeugeNeu, auf = aufLeseFehler, wieder: daWieder = wiederDa, inZweiZeiten = () => false, liegen = liegenGeblieben, nachlesen = nachlesenLassen, lebt = null, lebtMs = LEBT_MS } = {}) {
   const teile = vorn(alle), lesend = (sb, fn) => (fenster ? mitLeseFenster(sb, fn) : fn())
   let K = null, bericht = null, reihe = new Map(), laeuft = null, ganz = false, tab = new Set(), neuLesen = false, ruhe = null, seit = 0, wieder = null, fehlschlaege = 0, steuer = null, aus = false, paesse = 0, ganzNachholen = false, nurTeil = false, nachholen = new Set(), kopie = [], warKaputt = false, frageT = null, gross = false, ja = 0
   const fragen = () => { clearTimeout(frageT); frageT = setTimeout(async () => {
@@ -42,6 +46,7 @@ export function dauerlaufNeu({ teile: alle, kontext, fertig = null, stueck = nul
     if (!da()) return; if (ok) { ja++; clearTimeout(wieder); wieder = null; nochmal() } else { ja = 0; fragen() }
   }, lebtMs) }
   const luecken = new Map()   // Teil → les clés tombées qu'il a dites lui-même : sa valeur reste, avec son trou, jusqu'à ce qu'elles se lisent de nouveau
+  const loch = new Set()   // les Teile retenus sur une heure passée : leurs clés repartent avec CHAQUE passage
   const halb = new Set()      // Teile qui rendent une réponse avec des sources à redemander (leur `nochmal(…)`)
   const nochmal = () => { for (const l of luecken.values()) for (const k of l) tab.add('app_state#' + k); for (const n of halb) tab.add('nochmal:' + n); neuLesen = true; los() }
   /**
@@ -65,10 +70,11 @@ export function dauerlaufNeu({ teile: alle, kontext, fertig = null, stueck = nul
   async function passen() {
     let letzter = null
     while (!aus && (ganz || tab.size || neuLesen)) {
-      const t = tab, g = ganz || ganzNachholen; for (const n of nachholen) t.add('nochmal:' + n); tab = new Set(); ganz = false; ganzNachholen = false; neuLesen = false; clearTimeout(wieder); wieder = null
+      const t = new Set([...tab, ...[...loch].flatMap((n) => luecken.get(n) || []).map((k) => 'app_state#' + k)]), g = ganz || ganzNachholen; for (const n of nachholen) t.add('nochmal:' + n); tab = new Set(); ganz = false; ganzNachholen = false; neuLesen = false; clearTimeout(wieder); wieder = null
       steuer = new AbortController(); let schon = false   // le même état n'est pas dit deux fois
       try {
-        const neu = await kontext(K)
+        if (luecken.has(ALT)) { await nachlesen(luecken.get(ALT)); if (aus) break }
+        const von = Date.now(), neu = await kontext(K)
         const alles = g || !K || neu.heute !== K.heute || neu.profil !== K.profil || neu.wer !== K.wer, nur = alles ? null : betroffen(teile, t), tabellen = alles ? null : [...t]
         // rien de touché et rien à rattraper : pas de passage pour rien
         if (nur && !nur.size && bericht && !bericht.some(schadhaft)) continue
@@ -89,8 +95,9 @@ export function dauerlaufNeu({ teile: alle, kontext, fertig = null, stueck = nul
         })
         if (aus || r.abgebrochen) break
         K = neu; bericht = r.bericht; for (const e of bericht) if (e.zustand === 'fertig') reihe.set(e.name, e.ms)
-        for (const e of bericht) if (e.luecke) luecken.set(e.name, e.luecke); else if (e.zustand !== 'behalten') luecken.delete(e.name)
+        for (const e of bericht) { const l = [...(e.luecke || []), ...(e.gehalten ? e.kopie : [])]; if (l.length) luecken.set(e.name, l); else if (e.zustand !== 'behalten') luecken.delete(e.name); if (e.gehalten) loch.add(e.name); else if (e.zustand !== 'behalten') loch.delete(e.name) }
         for (const e of bericht) if (e.nochmal) halb.add(e.name); else if (e.zustand !== 'behalten') halb.delete(e.name)
+        if (zeuge) { const l = liegen(teile.filter((x) => bericht.some((e) => e.name === x.name && e.zustand === 'fertig')), von); if (l.length) luecken.set(ALT, l); else luecken.delete(ALT) }
         kopie = [...new Set([...bericht.flatMap((e) => e.kopie || []), ...[...luecken.values()].flat()])]
         letzter = standVon(r, !!nur); schon = !!r.gesagt
       } catch (e) {   // pas même un contexte (session fermée, module absent) : dit, et retenté

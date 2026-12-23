@@ -17,6 +17,9 @@ import { bueroProjekt, bueroProjektMitLn, leereDaten } from "../../../modules/pr
 const md5 = (s) => crypto.createHash("md5").update(s).digest("hex");
 const D1 = "projekte:ln_abruf_vorschlag_1204";
 const PROD = { "projekte:nachtrag_tracker": "an" };
+// 23.12.2026 (C2-BAUSTELLE-GANZ) : ein LV ohne Rechnung sagt es, statt « alles bezahlt · OK » (rechnungOhneLv.js) ; die Zeile von vorher, zurückgesetzt.
+const vorRechnung1223 = (h) => h.replace(/<li class="trk-hb trk-hb-info"( data-testid="[^"]*-hb-rechnung">)((?:(?!<\/li>).)*)<\/li>/g, (z, a, b) => !b.includes(">noch keine<") ? z : `<li class="trk-hb trk-hb-ok"${a}${b
+  .replace("trk-st-info", "trk-st-ok").replace(">noch keine<", ">OK<").replace("Im LV ist noch keine Rechnung eingetragen", "Alle gestellten Rechnungen sind von der Auftraggeber AG (erfunden) bezahlt")}</li>`);
 const rendre = (projekt) => {
   queryClient.setQueryData(["projekte", "lv-rechnungen"], leereDaten());
   return renderToStaticMarkup(<QueryClientProvider client={queryClient}><LvLosePanel projekt={projekt} darf darfNachtrag darfLeitung /></QueryClientProvider>);
@@ -47,7 +50,7 @@ describe("lot D1 · AUS = hier à l'octet (et AN : aucun écran ne change)", () 
     it(`Nachtrag-Modell ${modellAn ? "AN" : "AUS"}, clé D1 ${d1}`, () => {
       karte = { ...PROD, ...(modellAn ? { [NACHTRAG_MODELL_SCHALTER]: "an" } : {}), ...(d1 === "an" ? { [D1]: "an" } : {}) };
       _readFromFuerBank(karte);
-      const ist = Object.fromEntries(Object.entries(SZENEN).map(([n, f]) => { const h = f(); return [n, { md5: md5(h), laenge: h.length }]; }));
+      const ist = Object.fromEntries(Object.entries(SZENEN).map(([n, f]) => { const h = vorRechnung1223(f()); return [n, { md5: md5(h), laenge: h.length }]; }));
       if (process.env.D1_BASIS_DRUCKEN) console.log(`BASIS ${modellAn ? "modell" : "heute"} ${JSON.stringify(ist)}`);
       expect(ist).toEqual(BASIS[modellAn ? "modell" : "heute"]);
     });
