@@ -192,4 +192,6 @@ const DK = (() => {
   const haus = h => (/^(ma|bs)\.\d+$/.test(h) ? html(h) : '');
   return { luecken, tagT, tag: () => tagVon(JZ()), von, html, haus, zurueck: () => (/^(ma|bs)\./.test(S.haus) && !S.ding && S.karte < 0 ? zurueck() : ''), idx, ordne };
 })();
+/* Das Verzeichnis entsteht in einer ruhigen Minute nach dem Öffnen, nicht erst beim ersten Antippen eines Hauses. */
+setTimeout(() => (window.requestIdleCallback || setTimeout)(() => { try { DK.idx(); } catch (e) { /* entsteht dann beim ersten Antippen */ } }), 1500);
 window.DK = DK;   // für die Probe (abnahme/test-35)

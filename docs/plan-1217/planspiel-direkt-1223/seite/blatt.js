@@ -12,7 +12,7 @@ const BLATT = (() => {
     if (!an()) { if (war) { delete r.dataset.blatt; r.style.removeProperty('--bl'); s.style.height = ''; S.blp = 0; zuletzt = ''; } return; }
     const h = mass(S.bl), hk = Math.min(h, mass('halb')), p = (S.voll ? NAV() : 0) + (da() ? hk : 0), sig = [S.bl, h, p, S.voll].join();
     if (sig === zuletzt) return; zuletzt = sig; r.dataset.blatt = S.bl; s.style.height = h + 'px'; g.setAttribute('aria-label', SATZ[S.bl]); g.setAttribute('aria-expanded', String(S.bl !== 'zeile')); if (S.bl === 'zeile') s.scrollTop = 0;
-    if (S.blp !== p) { S.blp = p; r.style.setProperty('--bl', p + 'px'); if (neu && window.FERTIG) { lage(); akteure(); if (S.haus) innen(); } }
+    if (S.blp !== p) { S.blp = p; r.style.setProperty('--bl', p + 'px'); if (VOLL.still) VOLL.still = 2; else if (neu && window.FERTIG) { lage(); akteure(); if (S.haus) innen(); } }
   }
   /* Am Telefon liegen Ebenen und kurze Meldung über allem, sonst auf der Karte */
   const platzieren = () => { const z = KL.matches ? r : $('stadt'); ['ebenen', 'toast'].forEach(i => { const e = $(i); if (e.parentElement !== z) z.appendChild(e); }); const f = $('fassung'); if (f) (KL.matches ? s : document.body).appendChild(f); };
