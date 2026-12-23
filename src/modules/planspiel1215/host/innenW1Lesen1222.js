@@ -24,7 +24,7 @@ export { INNEN_MODELL_SCHALTER, innenModellAn };
 
 const SCHICHT = ["bestaetigungen", "durchfuehrung", "lnStaende", "lnDigital", "sperren", "nachweise"];   // nachweise (23.12.) : ./nachweisGilt1223.js, la porte de planification de l'app
 /** Ce que chaque domaine reçoit en plus. */
-export const W1_QUELLEN = Object.freeze({ baustelle: [...SCHICHT, "fotos", "rechnungsdateien", "unterschriftsdokumente"], baustellen: SCHICHT, wochenplan: SCHICHT, mitarbeiter: [...SCHICHT, "personal", "rueckmeldungen"], sakra: SCHICHT, projekte: [...SCHICHT, "projektStunden"], berichte: ["bestaetigungen", "durchfuehrung", "lnStaende", "lnDigital", "kontoMa", "lnAnfragen"] });
+export const W1_QUELLEN = Object.freeze({ baustelle: [...SCHICHT, "fotos", "rechnungsdateien", "unterschriftsdokumente"], baustellen: SCHICHT, wochenplan: SCHICHT, mitarbeiter: [...SCHICHT, "personal", "rueckmeldungen", "wege"], sakra: SCHICHT, projekte: [...SCHICHT, "projektStunden"], berichte: ["bestaetigungen", "durchfuehrung", "lnStaende", "lnDigital", "kontoMa", "lnAnfragen"] });
 /** Les droits d'écrire que les gestes des domaines demandent. */
 export const BEREICHE = Object.freeze(["plan", "bestaetigung", "durchfuehrung", "ln", "ln_anforderung", "material", "unterkunft", "fahrgemeinschaft", "antraege", "kraftstoff", "sakra", "projekte", "nachtrag", "nachtrag_entscheiden", "dateien"]);
 
@@ -127,6 +127,7 @@ export const W1_LESEN = Object.freeze({
   nachweise: async (b) => (await import("./nachweisGilt1223.js")).nachweisLesen({ weeks: b.weeks, mitarbeiter: b.mitarbeiter }),
   personal: async (b, rechte, profil) => (await import("./innenPersonal1223.js")).personalLesen(b, rechte, profil),   // C2-ANSCHLUSS-MITTEL 23.12. : Vertragsstunden, Urlaub, PSA, chacun avec son droit
   rueckmeldungen: async (b, rechte) => (await import("./innenRueck1223.js")).rueckLesen(b, rechte),   // les retours WhatsApp et téléphone de chaque personne ; jamais leur motif
+  wege: async (b, rechte) => (await import("./innenWege1223.js")).wegeLesen(b, rechte),   // les kilomètres déjà connus de l'app ; jamais une adresse
   lnAnfragen: async (b, rechte) => (await import("./innenRueck1223.js")).lnAnfragenLesen(b.weeks, rechte),
   kontoMa: async (b, rechte) => {
     if (!rechte.includes("berichte") || !rechte.includes("stamm") || !Array.isArray(b.mitarbeiter)) return null;

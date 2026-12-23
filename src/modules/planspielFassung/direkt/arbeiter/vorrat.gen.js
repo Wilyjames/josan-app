@@ -45,6 +45,8 @@ export const RUFE = Object.freeze([
  ["POST","/rest/v1/rpc/netz_signal_regler_waechter_tage","{}",""],
  ["POST","/rest/v1/rpc/tagesbericht_team","{\"p_von\":\"‹Mo-4›\",\"p_bis\":\"‹So+0›\"}",""],
  ["POST","/rest/v1/rpc/dokumente_koepfe_stand_seit","{}",""],
+ ["POST","/rest/v1/rpc/app_state_praefix_lesen","{\"p_praefix\":\"geo:\",\"p_limit\":20000}",""],
+ ["POST","/rest/v1/rpc/app_state_praefix_lesen","{\"p_praefix\":\"route:\",\"p_limit\":20000}",""],
  ["GET","/rest/v1/app_state?select=key,value,version,updated_at&key=in.(state:auditmappen,state:anschlaege,state:finanzen,state:kundenkataloge,state:statistik_entscheidungen,state:statistik_wirtschaftregeln,state:statistik_befunde,state:unterkunft_entscheidung_regeln,state:notation,plan:week:‹W-23›,plan:week:‹W-22›,plan:week:‹W-21›,plan:week:‹W-20›,plan:week:‹W-19›,plan:week:‹W-18›,plan:week:‹W-17›,plan:week:‹W-16›,plan:week:‹W-15›,plan:week:‹W-14›,plan:week:‹W-13›,state:distanzmatrix,state:erloeszuordnung,state:statistik,state:tankbelegzuordnung,state:unterkunft_zahlungen,state:buero)","",""],
  ["POST","/rest/v1/rpc/plan_wochen_lesen","{\"p_tags\":[\"‹W-1›\",\"‹W+0›\",\"‹W+1›\"]}",""],
  ["POST","/rest/v1/rpc/tagesbericht_stand","{\"p_von\":\"‹Mo-4›\",\"p_bis\":\"‹So+0›\"}",""],

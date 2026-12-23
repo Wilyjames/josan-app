@@ -49,7 +49,7 @@ describe("aplatir, sans rien inventer", () => {
 
 describe("innenW1Quellen", () => {
   const basis = { weeks: WEEKS, mitarbeiter: [{ id: "m1", name: "Anna Muster" }] };
-  const spione = () => Object.fromEntries(["bestaetigungen", "durchfuehrung", "lnStaende", "lnDigital", "sperren", "nachweise", "kontoMa", "projektStunden", "fotos", "rechnungsdateien", "unterschriftsdokumente", "personal", "rueckmeldungen", "lnAnfragen"].map((n) => [n, vi.fn(async () => [])]));
+  const spione = () => Object.fromEntries(["bestaetigungen", "durchfuehrung", "lnStaende", "lnDigital", "sperren", "nachweise", "kontoMa", "projektStunden", "fotos", "rechnungsdateien", "unterschriftsdokumente", "personal", "rueckmeldungen", "lnAnfragen", "wege"].map((n) => [n, vi.fn(async () => [])]));
   const darf = async (p) => Object.fromEntries(BEREICHE.map((b) => [b, darfSchreiben(b, p, null)]));
   it("clé AUS, autre domaine ou aucun écran : le même objet, aucune lecture", async () => {
     for (const [d, o] of [["wochenplan", { an: () => false, rechte: ["plan"] }], ["finanzen", { an, rechte: ["plan"] }], ["wochenplan", { an, rechte: ["home"] }], ["wochenplan", { an: () => { throw new Error("x"); }, rechte: ["plan"] }]]) {

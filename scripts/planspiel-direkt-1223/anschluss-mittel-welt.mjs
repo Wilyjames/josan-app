@@ -1,4 +1,5 @@
 // Die erfundene Welt des Zählers anschluss-mittel.mjs : was die App füllt, und der Satz, an dem man es auf einer Karte erkennt. Kein echter Name, kein echter Betrag.
+import { createHash } from "node:crypto"; import { slug } from "../../src/lib/format.js";
 const lies = async (db, key, leer) => { const r = (await db.query("select value from public.app_state where key=$1", [key])).rows[0]; const v = r && r.value; return typeof v === "string" ? JSON.parse(v) : v ?? leer; };
 const legen = async (db, key, wert) => { const t = (await db.query("select data_type t from information_schema.columns where table_schema='public' and table_name='app_state' and column_name='value'")).rows[0].t; await db.query(`insert into public.app_state(key,value) values($1,$2::${t}) on conflict (key) do update set value=excluded.value`, [key, JSON.stringify(wert)]); };
 const FUNKTION = { 100: "Sicherungsposten", 150: "Sakra", 300: "Schaltantragsteller", 325: "Bahnübergangsposten" };
@@ -59,6 +60,12 @@ export async function weltMittel(db) {
   const E = [], St = []; for (let i = 0; i < 33; i++) { const m = sd.mitarbeiter[i % 20]; E.push({ id: `am-e${i}`, mitarbeiterId: m.id, quelle: i % 2 ? "ln_verspaetung" : "dokument_verspaetung", delta: -2 - (i % 3), createdAt: `${tag(3 + i)}T10:00:00.000Z`, notiz: "GEHEIM Notiz" }); W.noten.push({ wer: m.name, punkte: 2 + (i % 3), am: de(3 + i) }); }
   for (let i = 0; i < 4; i++) { const m = sd.mitarbeiter[i], da = i % 2 === 0; St.push({ id: `am-s${i}`, baustelle: "Musterstadt Gbf", betreff: `Vorfall ${i}x`, text: "GEHEIM Text", status: "offen", verursacher: [m.id], verteiler: [], antworten: da ? { [m.id]: { text: "GEHEIM Antwort", ts: iso(1) } } : {}, schuldfrage: {}, createdAt: iso(4) }); W.faelle.push({ wer: m.name, betreff: `Vorfall ${i}x`, da }); }
   await legen(db, "state:notation", { bewertungEreignisse: E, stellungnahmen: St, notenVorschlaege: [] }); await legen(db, "state:ln", L); await legen(db, "state:projekte", P);
+  // Lot 5 : was die App schon auf der Karte hat: 17 Wohnorte, 3 Baustellen, jede zweite Strecke gemessen
+  const schluessel = (pr, r) => pr + createHash("sha256").update(`${pr}\u0000${r}`).digest("hex").slice(0, 32), P4 = (p) => `${p.lat.toFixed(4)},${p.lon.toFixed(4)}`, bsAdr = Object.entries(sd.baustellenAdr).slice(0, 3); W.wege = []; W.punkte = 0;
+  const heim = sd.mitarbeiter.slice(0, 17).map((m, i) => [m, { lat: 49 + i / 20, lon: 8 + i / 25 }]), ziel = bsAdr.map(([n, a], i) => [n, a, { lat: 50 + i / 7, lon: 9 - i / 9 }]);
+  for (const [a, p] of [...heim.map(([m, p]) => [m.start, p]), ...ziel.map(([, a, p]) => [a, p])]) { await legen(db, schluessel("geo:", slug(a)), p); W.punkte++; }
+  let nr = 0; for (const [m, a] of heim) for (const [ort, , b] of ziel) { const km = nr % 2 ? null : 21.5 + nr; if (km) await legen(db, schluessel("route:", `${P4(a)}_${P4(b)}`), km); W.wege.push({ id: m.id, wer: m.name, ort, km }); nr++; }
+  if (zeile) { const w = typeof zeile.value === "string" ? JSON.parse(zeile.value) : zeile.value, plan = new Set(); (w.blocks || []).forEach((b) => (b.p || []).forEach((r) => (r || []).forEach((p, d) => { if (p && p[1]) plan.add(`${p[1]}|${(b.t || [])[d]}`); }))); for (const x of W.wege) x.geplant = plan.has(`${x.wer}|${x.ort}`); W.plan = [...plan].map((x) => x.split("|")); }
   await legen(db, "state:psaq", psaq); await legen(db, "app:stammdaten", sd); await legen(db, "state:verwaltung", V);
   return W;
 }
@@ -94,4 +101,6 @@ export const FELDER = [
   { lot: 4, name: "Kosten ohne Baustelle in einer Karte", soll: (W) => W.kosten.map((x) => [null, new RegExp(`Kosten ohne Baustelle".*${x},`)]) },
   { lot: 4, name: "Punkte der Bewertung", soll: (W) => W.noten.map((x) => [`Bewertung – ${x.wer}`, new RegExp(`−${x.punkte} Punkte: [^"]* am ${x.am}`)]) },
   { lot: 4, name: "Stellungnahme liegt vor oder fehlt", soll: (W) => W.faelle.map((x) => [x.betreff, new RegExp(`${x.wer}: Note [^"]*Stellungnahme ${x.da ? "liegt vor" : "fehlt"}`)]) },
+  { lot: 5, name: "Entfernung zur geplanten Baustelle, mit ihrer Herkunft", soll: (W) => (W.plan || []).map(([wer, ort]) => [wer, new RegExp(`Fahrt nach ${ort}: [\\d.,]+ km einfach, (aus der Tankanfrage|in der App gemessen|auf der Karte gemessen|nur geschätzt)|Fahrt nach ${ort}: (Adresse|Entfernung)`)]) },
+  { lot: 5, name: "gemessene Strecke im Rechenkern", kern: true, soll: (W) => W.wege.filter((x) => x.km).map((x) => [x.id, x.ort, x.km]) },
 ];

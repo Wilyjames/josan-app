@@ -95,7 +95,7 @@ export function betrBauen(q) {
   const gleich = (a, b) => (a === b ? 0 : 1), auff = (v, s) => v != null && !!s && v >= 3 * s
 
   // ---- bekannte Entfernungen ----
-  const kmDa = da.fuel && da.sd, KM = kmDa ? entfernungen(q.fuel.anfragen, L(q.personen), L(q.baustellen)) : [], KMMAX = KM.length ? Math.max(...KM) : null
+  const kmDa = da.fuel && da.sd, KM = kmDa ? [...entfernungen(q.fuel.anfragen, L(q.personen), L(q.baustellen)), ...L(q.wege)] : [], KMMAX = KM.length ? Math.max(...KM) : null
   const abKm = (g) => KM.filter((k) => k >= g).length, kmSatz = !kmDa ? ' Die bekannten Entfernungen sind nicht gelesen.' : ''
 
   // ================= Unterkunft =================
@@ -237,8 +237,8 @@ export async function betrQuellen(K, { lesen } = {}) {
 }
 
 export const teil = {
-  name: 'betr', braucht: [], liefert: ['Z_betr'],
+  name: 'betr', braucht: [], gern: ['KOSTENWELT'], liefert: ['Z_betr'],
   tabellen: ['app_config', ...magasin(Object.values(SCHLUESSEL)), 'mitarbeiter', 'kraftstoff_kv_eintraege', 'unterkunft_kv_eintraege', 'planung_kv_eintraege', 'notation_kv_eintraege', 'ansicht_rechte'],
   kopieSelbst: Object.values(SCHLUESSEL),   // doc() rend null, la ligne dit « nicht gelesen »
-  async rechne(K) { return { Z_betr: betrBauen(await betrQuellen(K)) } },
+  async rechne(K) { return { Z_betr: betrBauen({ ...(await betrQuellen(K)), wege: L((K.werte && K.werte.get('KOSTENWELT') || {}).kmMatrix).map((x) => x[2]) }) } },
 }
