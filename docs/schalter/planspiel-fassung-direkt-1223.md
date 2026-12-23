@@ -19,3 +19,9 @@ la page (h95) et les Teile du direct (h96) dans la même version.
 plus à ce chemin (sinon la page prenait la place de l'app hors ligne).
 
 **Bancs** : `src/modules/planspielFassung/host/__tests__/`.
+
+## Eintrag im Menü, Telefon und Tablet (C2-CSS-RESSOURCEN, `src/modules/planspielFassung/einstieg/`)
+- Mit derselben Clé und demselben Recht: der Eintrag **Planspiel** im Menü (am Ende der ersten Gruppe), Adresse `/planspielfassung`.
+  Nach einem Neuladen beginnt die App wie immer auf der Startseite (Regel vom 05.11.).
+- Sichere Ränder (Notch, untere Leiste, Seiten im Querformat), die Tastatur verdeckt nichts.
+- Zurück-Geste, Zurück-Knopf des Browsers und Esc schließen den Rahmen.

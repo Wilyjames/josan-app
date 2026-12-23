@@ -11,6 +11,7 @@ import { antriebNeu } from './antrieb.js'
 import { horchen } from './horchen.js'
 import { buehneNeu } from './buehne.js'
 import { codeHolen, letzteHolen } from './letzte.js'
+import { useTelefon } from '../einstieg/telefon.js'
 
 const GRUND = {
   daten: 'Die Daten für die Stadt sind gerade nicht vollständig lesbar. Es wird gleich noch einmal gelesen.',
@@ -36,8 +37,9 @@ export const PORTEN = {
   codeHolen, letzteHolen,
 }
 
-export default function FassungHost({ profil, onZu, onUebernehmen = null, porten = PORTEN }) {
-  const ref = useRef(null), B = useRef(null), zu = useRef(onZu), ueb = useRef(onUebernehmen)
+export default function FassungHost({ profil, onZu: raus, onUebernehmen = null, porten = PORTEN, verlauf = true }) {
+  const ref = useRef(null), rahmen = useRef(null), onZu = useTelefon(rahmen, raus, verlauf)   // téléphone et tablette : marges sûres, clavier, retour
+  const B = useRef(null), zu = useRef(onZu), ueb = useRef(onUebernehmen)
   const [b, setB] = useState({ phase: 'laden', src: null, grund: null, neu: false })
   useEffect(() => { zu.current = onZu; ueb.current = onUebernehmen }, [onZu, onUebernehmen])
   useEffect(() => {
@@ -47,7 +49,7 @@ export default function FassungHost({ profil, onZu, onUebernehmen = null, porten
     return () => { window.removeEventListener('message', X.nachricht); X.stop(); h.style.overflow = alt }
   }, [profil, porten])
   return (
-    <div className="pfh" role="dialog" aria-modal="true" aria-label={tt('Planspiel')} data-anker="planspiel-fassung.host" data-phase={b.phase}>
+    <div ref={rahmen} className="pfh" role="dialog" aria-modal="true" aria-label={tt('Planspiel')} data-anker="planspiel-fassung.host" data-phase={b.phase}>
       <style>{CSS}</style>
       {b.phase === 'seite' && b.src ? <iframe ref={ref} src={b.src} title={tt('JOSAN Planspiel')} allow="fullscreen" onLoad={(e) => B.current && B.current.geladen(e.currentTarget)} /> : null}
       {b.phase === 'laden' ? <div className="pfh-mitte"><p role="status">{tt('Die Stadt wird aufgebaut …')}</p><button type="button" data-geste="planspiel-fassung-zu" onClick={() => onZu && onZu()}>{tt('Zurück zur App')}</button></div> : null}
