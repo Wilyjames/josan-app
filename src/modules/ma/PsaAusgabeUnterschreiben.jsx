@@ -10,9 +10,9 @@
 // ============================================================
 import { useEffect, useState } from "react";
 import { tt } from "../../i18n.js";
-import { psaAusgabeAn, meineOffenenAusgaben, ausgabenLesen, ausgabeUnterschreiben, ausgabeFehlerText } from "../verwaltung/psaAusgabe.js";
+import { psaAusgabeAn, meineErledigtenAusgaben, meineOffenenAusgaben, ausgabenLesen, ausgabeUnterschreiben, ausgabeFehlerText } from "../verwaltung/psaAusgabe.js";
 
-export default function PsaAusgabeUnterschreiben({ person, an = null, start = null, lesen = ausgabenLesen, unterschreiben = ausgabeUnterschreiben, toast = null }) {
+export default function PsaAusgabeUnterschreiben({ person, an = null, start = null, lesen = ausgabenLesen, unterschreiben = ausgabeUnterschreiben, toast = null, mitErledigten = false, leer = null }) {
   const offen = an === null ? psaAusgabeAn() : an === true;
   const [zeilen, setZeilen] = useState(start);
   const [fehler, setFehler] = useState("");
@@ -23,9 +23,10 @@ export default function PsaAusgabeUnterschreiben({ person, an = null, start = nu
     lesen().then((z) => { if (!weg) setZeilen(z); }, (e) => { if (!weg) setFehler(ausgabeFehlerText(e)); });
     return () => { weg = true; };
   }, [offen, start, lesen]);
-  if (!offen) return null;
+  const erledigt = offen && mitErledigten ? meineErledigtenAusgaben(zeilen, person && person.maId) : [];
+  if (!offen) return leer;   // MA-2 (23.12.2026) : « noch keine Unterschrift » seulement si aucune PSA n'est signée non plus
   const liste = meineOffenenAusgaben(zeilen, person && person.maId);
-  if (!liste.length && !fehler) return null;
+  if (!liste.length && !fehler && !erledigt.length) return leer;
   const signieren = async (id) => {
     setLaeuft(id); setFehler("");
     try {
@@ -46,6 +47,14 @@ export default function PsaAusgabeUnterschreiben({ person, an = null, start = nu
           <span className="wchip amber">{tt("Unterschrift fehlt")}</span>
           <button type="button" className="btn-ghost sm" data-anker="ma-profil.psa-ausgabe.unterschreiben" disabled={laeuft === z.id}
             onClick={() => signieren(z.id)}>✍ {tt("Erhalt bestätigen und unterschreiben")}</button>
+        </div>))}
+      {!erledigt.length && leer}
+      {erledigt.map((z) => (
+        <div key={z.id} className="drow" data-anker="ma-profil.psa-ausgabe.erledigt">
+          <span className="b w150">{tt("PSA erhalten")}</span>
+          <span>{z.titel}</span>
+          <span className="mono">{z.unterschriebenText}</span>
+          <span className="wchip green">{tt("unterschrieben")}</span>
         </div>))}
     </div>
   );
