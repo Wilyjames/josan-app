@@ -100,10 +100,10 @@ export function projektLage({ projekt, global = {}, absender = [], perioden = nu
     if (abgewiesen) maengel.push(mangel("ohne_projekt", EINZAHL(abgewiesen, "1 LN ist keinem Projekt eindeutig zugeordnet.", "{n} LN sind keinem Projekt eindeutig zugeordnet."), { ort: "ln" }, false));
     const ohneNr = regeln.nummerPflicht ? lnsOhneNummer(wartend) : [];
     if (ohneNr.length) maengel.push(txt(projekt.lnBuchstabe)
-      ? mangel("ohne_nummer", EINZAHL(ohneNr.length, "1 freigegebener LN hat keine Nummer: « Nummer ziehen ».", "{n} freigegebene LN haben keine Nummer: « Nummer ziehen »."), { ort: "ln" })
-      : mangel("ohne_buchstabe", "Dem Projekt fehlt der LN-Buchstabe, darum haben seine LN keine Nummer.", { ort: "projekt" }));
+      ? mangel("ohne_nummer", EINZAHL(ohneNr.length, "1 freigegebener LN hat keine Nummer: « Nummer ziehen ». Bis dahin wartet sein ganzer Zeitraum.", "{n} freigegebene LN haben keine Nummer: « Nummer ziehen ». Bis dahin wartet ihr ganzer Zeitraum."), { ort: "ln" })
+      : mangel("ohne_buchstabe", "Dem Projekt fehlt der LN-Buchstabe, darum haben seine LN keine Nummer. Bis dahin geht nichts raus.", { ort: "projekt" }));
     const ohneSig = regeln.signaturPflicht && Array.isArray(signiert) ? lnsOhneSignatur(wartend, signiert, { pflicht: projekt.unterschriftVorFreigabe !== false }) : [];
-    if (ohneSig.length) maengel.push(mangel("ohne_signatur", EINZAHL(ohneSig.length, "1 freigegebener LN ist vom LN-Management nicht unterschrieben.", "{n} freigegebene LN sind vom LN-Management nicht unterschrieben."), { ort: "ln" }));
+    if (ohneSig.length) maengel.push(mangel("ohne_signatur", EINZAHL(ohneSig.length, "1 freigegebener LN ist vom LN-Management nicht unterschrieben. Bis dahin wartet sein ganzer Zeitraum.", "{n} freigegebene LN sind vom LN-Management nicht unterschrieben. Bis dahin wartet ihr ganzer Zeitraum."), { ort: "ln" }));
     if (zahlen.fehler) maengel.push(mangel("fehler", EINZAHL(zahlen.fehler, "1 LN: der Versand ist fehlgeschlagen.", "{n} LN: der Versand ist fehlgeschlagen."), V("verlauf"), false));
   }
   if (!projekt.bestaetigt) maengel.push(mangel("bestaetigung", "Noch niemand hat den automatischen Versand bestätigt.", { ort: "ja" }));

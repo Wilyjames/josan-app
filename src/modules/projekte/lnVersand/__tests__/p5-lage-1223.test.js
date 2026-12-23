@@ -1,6 +1,7 @@
 // P5-MAIL-LN (23.12.2026) — les règles pures : le secours sans fonction de bord, les phrases du passage, la liste vue. Données inventées.
 import { describe, it, expect } from "vitest";
 import { lageAusEinstellungen, laufSatz, ruecklaufSatz } from "../lnVersandLageText.js";
+import { ruecklaufUebernehmen } from "../lnRuecklauf.js";
 import { gleicheListe, darfAlleine, laufErgebnis, eindeutigeNamen } from "../lnMailLage.js";
 
 const jetzt = new Date("2026-12-23T09:00:00Z");
@@ -38,4 +39,19 @@ it("la liste vue : même contenu, versions comprises ; le oui n'est requis que p
   expect(gleicheListe(["a:1"], w)).toBe(false);
   expect(["termin", "nachtrag", "manuell", "erneut"].map((x) => darfAlleine({}, x))).toEqual([false, false, true, true]);
   expect(eindeutigeNamen([{ name: "s.pdf" }, { name: "s.pdf" }, { name: "" }, { name: "" }]).map((x) => x.name)).toEqual(["s.pdf", "s (2).pdf", "Anhang.pdf", "Anhang (2).pdf"]);
+});
+
+describe("reprendre un retour signé", () => {
+  const lauf = async (antwort) => { const erledigt = []; const gerufen = [];
+    const p = ruecklaufUebernehmen({ eingang: { id: 5, versand_id: 7, anhang_name: "x.pdf" }, dokId: "a", versandLn: [{ versand_id: 9, dok_id: "a", version: 2 }, { versand_id: 7, dok_id: "a", version: 1 }],
+      datei: async () => "data:application/pdf;base64,AA", rueckgabe: async (id, w) => { gerufen.push([id, w.version]); return antwort; }, erledigen: async (...x) => { erledigt.push(x); } });
+    return { fehler: await p.then(() => null, (e) => e), erledigt, gerufen }; };
+  it("refusé ({ refus }), vide ou ok:false : l'erreur est levée et le retour N'EST PAS marqué « bestätigt »", async () => {
+    for (const r of [{ refus: { text: "Nein" } }, null, { ok: false }]) { const x = await lauf(r); expect(x.fehler).toBeTruthy(); expect(x.erledigt).toEqual([]); }
+    expect((await lauf({ refus: { text: "Nein" } })).fehler.refus.text).toBe("Nein");
+  });
+  it("rangé : marqué ensuite, avec la version de l'envoi auquel on a répondu (pas la plus récente)", async () => {
+    const x = await lauf({ dokument: { id: "a" } });
+    expect(x).toEqual({ fehler: null, erledigt: [[5, "bestaetigt", "a"]], gerufen: [["a", 1]] });
+  });
 });

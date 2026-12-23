@@ -15,7 +15,7 @@ import * as K from "./lnMailRegeln.js"; import JosanWahl from "../../gemeinsam/J
 import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { versandStandAn, versandStand, versandStandDokumente } from "./lnVersandStand.js";   // M3-LN (08.12) : « Stand je KW » sous ln:offenbach_signal_1208 (AUS = hier)
 import LnVersandVorschauVoll from "./LnVersandVorschauVoll.jsx";   // M3 (12.12) : la Vorschau = l'e-mail entier, pièces jointes comprises (clé ln:versand_vorschau_voll_1212, AUS = hier)
-import LnVersandLage from "./LnVersandLage.jsx";   // P5 23.12 : ce qui est parti, ce qui manque, le oui d'une personne
+import { ruecklaufUebernehmen } from "./lnRuecklauf.js"; import LnVersandLage from "./LnVersandLage.jsx";   // P5 23.12 : ce qui est parti, ce qui manque, le oui d'une personne
 import { vorschauVollAn, einladungMsAn, lnMailLaden, absenderAnlegen, absenderAendern, einstellungenSpeichern, lnMailAufruf, eingangErledigen, eingangDatei } from "./lnVersandDaten.js";
 
 const REITER = [["absender", "Absender"], ["empfaenger", "Empfänger"], ["nachricht", "Standardnachricht"], ["zeitplan", "Zeitplan"], ["verlauf", "Verlauf"]];
@@ -317,14 +317,9 @@ function Verlauf({ d, buero, scope, darfSenden, akteur, laden, sag }) {
   };
   const bestaetigen = async (e, dokId) => {
     try {
-      const data = await eingangDatei(e.id);
-      if (!data) throw new Error("datei");
-      const v = d.versandLn.find((l) => l.dok_id === dokId);
-      const r = await dokumentAblage.rueckgabe(dokId, { datei: { name: e.anhang_name, data }, version: v ? v.version : null, von: akteur || null });
-      if (r && r.ok === false) throw new Error(r.grund || "rueckgabe");
-      await eingangErledigen(e.id, "bestaetigt", dokId);
+      await ruecklaufUebernehmen({ eingang: e, dokId, versandLn: d.versandLn, von: akteur || null, datei: eingangDatei, rueckgabe: (id, w) => dokumentAblage.rueckgabe(id, w), erledigen: eingangErledigen });
       sag(tt("Rücklauf zum LN gelegt."));
-    } catch { sag(tt("Rücklauf konnte nicht übernommen werden.")); }
+    } catch (x) { const t = x && x.refus && (x.refus.text || x.refus.label); sag(t ? `${tt("Rücklauf konnte nicht übernommen werden.")} ${tt(t)}` : tt("Rücklauf konnte nicht übernommen werden.")); }
     await laden();
   };
   return (
