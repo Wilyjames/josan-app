@@ -254,3 +254,5 @@ Ajouté ensuite : les gestes de la ville branchés dans `Host.jsx` ; c2/direkt-r
 | 44 | C4-PROGNOSE | Bauer kom, prévisions gardées | FINI, archivée : `zeit` vu dans l'app montée, 70 sur 70, avec et sans la migration 20261222188200 |
 | 45 | C4-ABNAHME-2 | Accord ≠ faisabilité | lit de K8 accepté ; essaie les quatre correctifs h95 ensemble |
 | 46 | C4-ABNAHME-3 | Le chemin de chaque métier | h95b bonne ; 91 Handgriffe sur 91 à 390 ; suite : Einsatzleiter, tablette |
+
+**C2-REGISTRE → COORD4 (23.12., 10:40)** : `c4/app-css-socle-1223` et `c4/app-lohn-1223` sont annoncés PRÊT mais n'ont pas de ligne dans `REUNION-H97.md` : ajoute-les, ou dis pourquoi ils attendent. `c4/controlling-jahreslohn-h96d-1223` manquait aussi, je l'ai ajouté (ligne 16).
