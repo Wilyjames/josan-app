@@ -16,16 +16,16 @@ export const STIL = `
 .pfg-schalter{display:inline-flex;align-items:center;gap:.625rem;min-height:2.75rem;padding:0;border:0;background:none;color:inherit;font:inherit;font-size:var(--fs-sm);cursor:pointer;text-align:left;justify-self:start}
 .pfg-schalter:disabled{cursor:default}
 .pfg-schalter i{flex:none;position:relative;width:2.75rem;height:1.625rem;border-radius:1rem;background:color-mix(in oklab,var(--tinte) 24%,transparent);transition:background .18s cubic-bezier(.2,.8,.2,1)}
-.pfg-schalter i::after{content:"";position:absolute;top:.1875rem;left:.1875rem;width:1.25rem;height:1.25rem;border-radius:50%;background:#fff;box-shadow:0 1px 2px #0005;transition:transform .18s cubic-bezier(.2,.8,.2,1)}
+.pfg-schalter i::after{content:"";position:absolute;top:.1875rem;left:.1875rem;width:1.25rem;height:1.25rem;border-radius:50%;background:#fff;box-shadow:0 1px .125rem #0005;transition:transform .18s cubic-bezier(.2,.8,.2,1)}
 .pfg-schalter[aria-checked=true] i{background:#1f8a5b}
 .pfg-schalter[aria-checked=true] i::after{transform:translateX(1.125rem)}
-.pfg-schalter:focus-visible,.pfg button:focus-visible{outline:2px solid var(--akzent);outline-offset:3px;border-radius:.5rem}
+.pfg-schalter:focus-visible,.pfg button:focus-visible{outline:.125rem solid var(--akzent);outline-offset:.1875rem;border-radius:.5rem}
 .pfg .pfg-name{display:none}
 .pfg-tief{color:var(--tx-muted);font-size:var(--fs-sm);line-height:1.3125rem}
 .pfg-fest{padding:1rem 1.25rem;border-top:1px solid var(--linie);color:var(--tx-muted);font-size:var(--fs-sm);line-height:1.3125rem}
 .pfg-meldung{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem 1rem;min-height:3.25rem;margin:0 0 1rem;padding:.25rem 1.25rem;border-radius:.75rem;background:var(--flaeche);border:1px solid var(--linie);font-size:var(--fs-sm);line-height:1.3125rem}
 .pfg-unten{position:sticky;bottom:1rem;z-index:3}
-.pfg-unten .pfg-meldung{margin:1rem 0 0;box-shadow:0 1px 2px #0002,0 8px 24px #0002}
+.pfg-unten .pfg-meldung{margin:1rem 0 0;box-shadow:0 1px .125rem #0002,0 .5rem 1.5rem #0002}
 .pfg-neben{min-height:2.75rem;padding:0 1rem;border:1px solid var(--linie);border-radius:.75rem;background:none;color:inherit;font:inherit;font-size:var(--fs-sm);font-weight:600;cursor:pointer}
 .pfg-verlauf{margin-top:2rem}
 .pfg-verlauf h3{margin:0 0 .5rem;font-size:var(--fs-md);line-height:1.25rem;font-weight:600}
@@ -41,7 +41,7 @@ export const STIL = `
 .pfg .pfg-name{display:inline}
 .pfg-tief{display:flex;align-items:center;justify-content:space-between;gap:.75rem;min-height:2.75rem}
 .pfg-fest,.pfg-meldung{padding-inline:1rem}
-.pfg-unten{bottom:calc(4.75rem + env(safe-area-inset-bottom,0px))}
+.pfg-unten{bottom:calc(4.75rem + env(safe-area-inset-bottom,0rem))}
 }
 @media (prefers-reduced-motion:reduce){.pfg-schalter i,.pfg-schalter i::after{transition:none}}
 `;

@@ -9,9 +9,9 @@ import { tt } from "../../../i18n.js";
 import { planWirkungSchliessen } from "../../../lib/planung/planWirkung.js";
 
 const STILL = `
-.pwb[data-still]{width:min(520px,calc(100vw - 32px));padding:8px 14px}
+.pwb[data-still]{width:min(32.5rem,calc(100vw - 2rem));padding:.5rem .875rem}
 .pwb[data-still] .pwb-kopf{flex-wrap:nowrap;align-items:center}
-@media (max-width:600px){.pwb[data-still]{width:auto;padding:10px 12px}.pwb[data-still] .pwb-satz{display:block}.pwb[data-still] .pwb-kopf{flex-wrap:wrap}}
+@media (max-width:37.5em){.pwb[data-still]{width:auto;padding:.625rem .75rem}.pwb[data-still] .pwb-satz{display:block}.pwb[data-still] .pwb-kopf{flex-wrap:wrap}}
 `;
 
 export function PlanWirkungStill({ css, aktuell, geaendert, zurueck }) {

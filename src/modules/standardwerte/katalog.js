@@ -68,7 +68,7 @@ export function funktionStandard(projekt) {
 /** La phrase d'un budget qui contient des heures chiffrées au Standardwert (projekte/logic.js#budgetStand). */
 export function standardSatzText(s) {
   const z = (x) => Number(x).toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-  return `Davon ${z(s.betrag)} € mit ${STANDARD_WORT}: ${z(s.stunden)} h ohne eigenen Preis × ${z(s.preis)} € (Durchschnitt der Preise in diesem Projekt). Den Preis im Projekt eintragen ersetzt ihn.`;
+  return `Davon ${z(s.betrag)} € mit ${STANDARD_WORT}: ${z(s.stunden)} Std. ohne eigenen Preis × ${z(s.preis)} € (Durchschnitt der Preise in diesem Projekt). Den Preis im Projekt eintragen ersetzt ihn.`;
 }
 
 /** Le budget carburant d'un mois quand la Leitung n'en a posé aucun : la moyenne des trois mois précédents qui ont des chiffres, plus 10 %. */
