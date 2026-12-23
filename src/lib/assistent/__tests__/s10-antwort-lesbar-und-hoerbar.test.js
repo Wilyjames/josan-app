@@ -38,7 +38,7 @@ describe("S10 · chaîne — la question de Proprietaire du 01.10 reçoit une r�
     const a = frageStellen(PROPRIETAIRE, EINSATZLEITUNG, mitAntraegen()).antwort;
     expect(a.geplant).toEqual([]);
     expect(a.frei).toEqual(["Adel Muster", "Stefan Beispiel", "Ion Muster", "Malik Beispiel"]);
-    expect(a.abwesend.map((x) => [x.name, x.typ, x.genehmigt])).toEqual([["Gerda Beispiel", "urlaub", true]]);
+    expect(a.abwesend.map((x) => [x.name, x.typ, x.genehmigt])).toEqual([["Gerda Beispiel", "abwesend", true]]);   // 23.12.2026 : ce profil ne lit pas le motif (krank-wort-1223)
   });
   it("le mercredi 30 septembre : trois planifiés, avec fonction, chantier et horaire", () => {
     const a = frageStellen("Wer arbeitet am 30.09.2026?", EINSATZLEITUNG, mitAntraegen()).antwort;
