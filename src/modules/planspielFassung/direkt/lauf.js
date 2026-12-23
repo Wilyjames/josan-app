@@ -19,10 +19,16 @@
 //   . entre deux Teile le navigateur reprend la main ; ce qui bloque l'écran est mesuré (`stau`, en ms) et nommé ;
 //   . une lecture qui n'a rendu que la copie de l'appareil n'est pas une lecture (frisch.js) : le Teil est « nicht gelesen », sa dernière vraie valeur garde SON heure.
 //     Un Teil dont `tabellen` dit tout `app_state` nomme ses clés : `schluessel: ['state:conf', 'plan:week']` ;
+//     Un Teil fait de plusieurs lieux peut dire lui-même lequel est touché : `gefallen()` donne les clés tombées jusqu'ici, `luecke(keys, { worte, seit })` dit qu'il
+//     les a traitées (hilfe/luecke.js). Il est alors « fertig » avec `luecke` dans le compte rendu, et relu dès que la clé revient. Une clé tombée qu'il tait le fait échouer ;
+//     `behaelt: true` : un morceau de la page (Fälle, moteurs, coûts …) garde alors sa dernière valeur DU JOUR, avec SON heure (K.zeiten) et les mots de ce qui manque
+//     (K.gehalten), aussi quand c'est un de ses besoins qui n'a eu que la copie ; sinon la page le croirait vide, ou réglé. `behaelt: ['APPSTAND']` : ces livraisons-là
+//     seulement. Sans valeur d'avant, il échoue comme les autres. Un refus, un vrai échec : rien n'est gardé. L'autopilote ne décide rien dessus ;
 //   . `allein: true` : ce Teil change un état partagé de l'app (session, profil), rien ne tourne à côté de lui ;
 //   . une seule heure de lecture par passage (K.jetzt) : aucune constante de date dans un Teil.
 // ============================================================
-import { durchatmen } from './kontext.js'
+import { berlin, durchatmen } from './kontext.js'
+import { worteFuer, istGlocke } from './hilfe/luecke.js'
 import { gleicherWert } from './vergleich.js'
 import { gefallenHoeren, nurNebensache, wortFuer } from './gefallen.js'
 import { sitzungVergessen } from './vergessen.js'
@@ -79,6 +85,8 @@ export function betroffen(teile, tabellen) {
 }
 
 export const TEIL_MAX_MS = 60000
+/** Un calcul presque fini vaut mieux qu'une deuxième livraison à la page. */
+export const DANACH_MS = 1000
 const mitFrist = (p, ms, steuer) => { let uhr; return Promise.race([p, new Promise((_, nein) => { uhr = setTimeout(() => { const e = new Error(`Zeit überschritten (${Math.round(ms / 100) / 10} s)`); steuer.abort(e); nein(e) }, ms) })]).finally(() => clearTimeout(uhr)) }
 
 /**
@@ -86,7 +94,7 @@ const mitFrist = (p, ms, steuer) => { let uhr; return Promise.race([p, new Promi
  * `nur` : un Set de noms (betroffen) ; les autres gardent leur dernière valeur, avec l'heure de leur lecture (K.zeiten).
  * `tabellen` : au lieu de `nur`, les tables changées ; la suite n'est recalculée que là où un résultat a vraiment changé.
  * `gleichzeitig` : combien de Teile indépendants attendent le réseau en même temps ; `abbruch` : un AbortSignal qui arrête le passage.
- * Un Teil reçoit (K, { signal, geaendert, alt }) : le signal tombe quand son délai est passé ou le passage arrêté ; `geaendert` = les tables changées qui
+ * Un Teil reçoit (K, { signal, geaendert, alt, gefallen, luecke }) : le signal tombe quand son délai est passé ou le passage arrêté ; `geaendert` = les tables changées qui
  * le touchent et `alt` = ses propres résultats d'avant (null tous les deux si tout est à lire) : il peut alors ne relire que ce qui a changé.
  * `reihe` : Map nom → ms du passage d'avant ; à besoins égaux, les courts passent devant : la page reçoit quelque chose plus tôt.
  * `luecken` d'une ligne : les sources tombées d'un Teil livré quand même ; `gefallen` du passage : ce qui est tombé et qu'aucune ligne ne nomme.
@@ -94,34 +102,53 @@ const mitFrist = (p, ms, steuer) => { let uhr; return Promise.race([p, new Promi
  * `zeuge` : qui dit qu'une lecture est tombée sur la copie de l'appareil (frisch.js) ; null = ne pas demander.
  * Un Teil `eilig: true` (un geste d'un collègue à montrer tout de suite) passe avant les courts : sinon, plus long qu'eux, il attend toute la file.
  * Un Teil `daneben: true` calcule dans un Worker : il part dès que ses besoins sont là, avant les autres, et ne prend la place de personne.
+ * Un Teil `danach: (K) => null | Promise` (un long calcul que le premier écran ne montre pas) le commence à côté, dès que ses besoins sont là ; null : rien à
+ * calculer. Avec `spaeter: true`, personne ne l'attend plus de `DANACH_MS` quand tout le reste est fini : il est remis. Sa valeur d'aujourd'hui reste, avec son
+ * heure ; sans elle, lui et ce qui en a besoin sont « spaeter », jamais « nicht gelesen ». Les noms remis : `spaet` du passage. Fini à temps : rien ne change.
  * Rend le compte rendu : par Teil { name, zustand, ms, stau, grund }, zustand = 'fertig' | 'fehler' | 'gesperrt' (pas le droit) |
- * 'ausgelassen' (il lui manque un résultat) | 'behalten' | 'abgebrochen'.
+ * 'ausgelassen' (il lui manque un résultat) | 'spaeter' (remis) | 'behalten' | 'abgebrochen'.
  */
-export async function laufen(K, teile, { nur = null, tabellen = null, reihe = null, melde = null, atmen = durchatmen, maxMs = TEIL_MAX_MS, gleichzeitig = 1, abbruch = null, zeuge = zeugeNeu, vorher = [] } = {}) {
+export async function laufen(K, teile, { nur = null, tabellen = null, reihe = null, melde = null, atmen = durchatmen, maxMs = TEIL_MAX_MS, gleichzeitig = 1, abbruch = null, zeuge = zeugeNeu, vorher = [], spaeter = false, danachMs = DANACH_MS } = {}) {
   const { folge, fehler, von } = ordnen(teile), bericht = [], t0 = Date.now(), offen = [...folge], laeuft = new Map(), fertig = new Set(), neuWert = new Set(), neuSpur = new Set(), tab = tabellen ? [...tabellen] : null
-  const ohr = K.ohr = gefallenHoeren(K.sb), vergiss = () => { if (K.einmalVergessen) K.einmalVergessen() }, luecken = K.luecken || new Map(), verdacht = new Set(), nurAllein = (t) => !!t.allein || verdacht.has(t.name), gesagt = new Set(), offenVon = (t) => L(t.liefert).some((w) => luecken.has(w))
+  const ohr = K.ohr = gefallenHoeren(K.sb), vergiss = () => { if (K.einmalVergessen) K.einmalVergessen() }, luecken = K.luecken || new Map(), gehalten = K.gehalten || new Map(), nurKopie = K.nurKopie || new Map(), verdacht = new Set(), nurAllein = (t) => !!t.allein || verdacht.has(t.name), gesagt = new Set(), offenVon = (t) => L(t.liefert).some((w) => luecken.has(w)), spaet = [], neben = new Map(), warten = K.spaet || (K.spaet = new Set())
   const setz = (t, e) => { const z = { name: t.name, ...e }; bericht.push(z); if (melde) try { melde(z, t, K) } catch { /* l'écran ne casse pas la lecture */ } }
   // l'ancienne valeur ne passe pas pour une lecture fraîche : elle est retirée, gardée à part avec SON heure
-  const weg = (t) => { for (const w of t.liefert) neuWert.add(w); K.spuren.delete(t.name); for (const w of t.liefert) if (K.werte.has(w)) { K.letzte.set(w, { wert: K.werte.get(w), gelesen: K.zeiten.get(w) ?? null }); K.werte.delete(w); K.zeiten.delete(w) } }
+  const weg = (t, ausser = []) => { for (const w of t.liefert) if (!ausser.includes(w)) { neuWert.add(w); gehalten.delete(w); nurKopie.delete(w); warten.delete(w) } K.spuren.delete(t.name); for (const w of t.liefert) if (!ausser.includes(w) && K.werte.has(w)) { K.letzte.set(w, { wert: K.werte.get(w), gelesen: K.zeiten.get(w) ?? null }); K.werte.delete(w); K.zeiten.delete(w) } }
+  /** Remis à plus tard, sans valeur d'aujourd'hui : rien d'ancien ne reste, et ce n'est pas une panne. */
+  const remis = (t) => { weg(t); for (const w of t.liefert) { K.letzte.delete(w); warten.add(w) } setz(t, { zustand: 'spaeter', ms: 0 }); fertig.add(t); return false }
   const zu = () => !!(abbruch && abbruch.aborted), Z = zeuge ? zeuge() : null
   K.selbstLeer = Z ? ('selbstLeer' in K && K.selbstLeer) || new Map() : null   // (le second temps d'une ouverture garde ce que le premier a dit) Teil → les clés tombées dans sa valeur, dites par lui (kopieSelbst) ; null : personne n'a regardé
   // l'écran est-il figé ? un battement toutes les 25 ms ; le plus long silence est compté aux Teile qui tournaient
   let schlag = Date.now(); const stauen = () => { const n = Date.now(), s = n - schlag - 25; schlag = n; if (s > 0) for (const m of laeuft.values()) m.stau = Math.max(m.stau, s) }
   const puls = setInterval(() => { stauen(); if (Z) Z.schau() }, 25)
+  /** Ce Teil manque seulement parce qu'une clé n'a donné que la copie : ses livraisons le retiennent, pour ce qui en dépend. */
+  const nurDaher = (t, kopie) => { if (kopie.length && !kopie.includes('*')) for (const w of t.liefert) if (!K.werte.has(w)) nurKopie.set(w, kopie) }
+  // `behaelt` : la dernière valeur du jour reste, avec son heure. true : tout le Teil est gardé ; false : il manque (en entier, ou ce qu'il ne garde pas)
+  const halten = (t, kopie, ms, stau) => {
+    const namen = t.behaelt === true ? t.liefert : L(t.behaelt); if (!namen.length || !kopie.length || kopie.includes('*')) return false
+    const da = namen.map((w) => (K.werte.has(w) ? { wert: K.werte.get(w), gelesen: K.zeiten.get(w) } : K.letzte.get(w))); if (!da.every((x) => x && typeof x.gelesen === 'number' && berlin(x.gelesen).tag === K.heute)) return false
+    const worte = worteFuer(kopie), ganz = namen.length === t.liefert.length; if (!ganz) weg(t)
+    namen.forEach((w, i) => { if (!K.werte.has(w)) { K.werte.set(w, da[i].wert); neuWert.add(w) } K.zeiten.set(w, da[i].gelesen); K.letzte.delete(w); nurKopie.delete(w); warten.delete(w); gehalten.set(w, worte) })
+    if (ganz) setz(t, { zustand: 'fertig', ms, stau, kopie, gehalten: { worte, seit: Math.min(...da.map((x) => x.gelesen)) } }); return ganz ? true : 'teils'
+  }
   const einer = async (t, m) => {
     const alt = tab && !offenVon(t) && L(t.liefert).every((w) => K.werte.has(w)) ? Object.fromEntries(t.liefert.map((w) => [w, K.werte.get(w)])) : null, geaendert = alt ? tab.filter((y) => trifftTeil(t, y)) : null
+    const behandelt = new Set(), info = { worte: [], seit: null }, gefallen = () => (Z ? Z.fuer(t, t1) : [])
+    const luecke = (keys, { worte = [], seit = null } = {}) => { for (const k of keys) behandelt.add(k); info.worte = worte; info.seit = seit }
     const erklaert = (n) => L(t.tabellen).some((x) => trifft(x, n)), t1 = Date.now(), m1 = ohr.marke(), steuer = new AbortController(), ende = () => steuer.abort(abbruch.reason); if (abbruch) abbruch.addEventListener('abort', ende, { once: true })
     try {
-      const r = (await mitFrist(Promise.resolve().then(() => t.rechne(K, { signal: steuer.signal, geaendert, alt })), t.maxMs || maxMs, steuer)) || {}
+      const r = (await mitFrist(Promise.resolve().then(() => t.rechne(K, { signal: steuer.signal, geaendert, alt, gefallen, luecke })), t.maxMs || maxMs, steuer)) || {}
       if (zu()) { setz(t, { zustand: 'abgebrochen', ms: Date.now() - t1 }); return }
-      const kopie = Z ? Z.fuer(t, t1) : []; const neben = kopie.length > 0 && nurNebensache(t, kopie) && !L(t.liefert).every((w) => !luecken.has(w) && (K.werte.has(w) || K.letzte.has(w))); if (kopie.length && !neben) throw kopieFehler(kopie)
-      const luecke = Z && Z.selbst ? Z.selbst(t) : []   // il l'a dit lui-même : lu, mais à relire
-      if (luecke.length) K.selbstLeer.set(t.name, luecke); else if (K.selbstLeer) K.selbstLeer.delete(t.name)
+      // une clé que le Teil n'a pas traitée lui-même (`luecke`) ; accessoire et rien d'avant à montrer : il se livre, la source est nommée (gefallen.js#NEBENSACHE)
+      const kopie = gefallen(), offeneK = kopie.filter((k) => k === '*' || !behandelt.has(k)), neben = offeneK.length > 0 && nurNebensache(t, offeneK) && !L(t.liefert).every((w) => !luecken.has(w) && (K.werte.has(w) || K.letzte.has(w)))
+      if (offeneK.length && !neben) { stauen(); const h = halten(t, kopie, Date.now() - t1, m.stau); if (h === true) return; throw Object.assign(kopieFehler(kopie), { behalten: h === 'teils' ? L(t.behaelt) : [] }) }
+      const eigen = Z && Z.selbst ? Z.selbst(t) : []   // il l'a dit lui-même : lu, mais à relire
+      { const l = [...eigen, ...[...behandelt].filter((k) => !istGlocke(k))]; if (K.selbstLeer) { if (l.length) K.selbstLeer.set(t.name, l); else K.selbstLeer.delete(t.name) } }
       const leer = t.liefert.filter((w) => r[w] === undefined)
       if (leer.length) throw new Error('nicht geliefert: ' + leer.join(', '))
       // l'app a avalé une lecture dont ce Teil dépend : il n'est pas lu. La dernière bonne valeur tient, avec son heure
       const eben = new Set(ohr.seit(m1)), tot = t.sagtSelbst === true ? [] : ohr.seit(0).filter((n) => !n.startsWith('app_state')).filter((n) => erklaert(n) || (eben.has(n) && wortFuer(n))), halt = t.sagtSelbst === 'rpc' ? tot.filter((n) => !n.startsWith('rpc:')) : [...tot]
-      if (neben) tot.push(...kopie.map((k) => 'app_state#' + k)); for (const n of tot) gesagt.add(n)
+      if (neben) tot.push(...offeneK.map((k) => 'app_state#' + k)); for (const n of tot) gesagt.add(n)
       if (halt.length) {
         // un autre calculait au même moment : lequel des deux l'a demandée ? Il recommence tout de suite, seul, avant que rien n'en dépende
         // ou bien il a repris un calcul partagé fait pendant la panne : seul et sans cette mémoire, il la demande lui-même ou il est innocent
@@ -131,24 +158,37 @@ export async function laufen(K, teile, { nur = null, tabellen = null, reihe = nu
       for (const w of t.liefert) if (tot.length) luecken.set(w, tot); else luecken.delete(w)
       // la même chose qu'avant : l'ancien objet reste (avec l'heure de cette lecture), la suite n'a rien à refaire
       const spur = t.spur ? String(t.spur(K)) : '', selbe = !!alt && t.liefert.every((w) => gleicherWert(alt[w], r[w], t.egal || null, w)); if (K.spuren.get(t.name) !== spur) for (const w of t.liefert) neuSpur.add(w)
-      K.spuren.set(t.name, spur); for (const w of t.liefert) { if (!selbe) { K.werte.set(w, r[w]); neuWert.add(w) } K.zeiten.set(w, K.jetzt); K.letzte.delete(w) }
-      stauen(); setz(t, { zustand: 'fertig', ms: Date.now() - t1, stau: m.stau, ...(selbe ? { gleich: true } : {}), ...(luecke.length ? { luecke } : {}), ...(tot.length ? { luecken: tot } : {}), ...(t.nochmal && t.nochmal(r) ? { nochmal: true } : {}) })
+      K.spuren.set(t.name, spur); for (const w of t.liefert) { if (!selbe) { K.werte.set(w, r[w]); neuWert.add(w) } K.zeiten.set(w, K.jetzt); K.letzte.delete(w); gehalten.delete(w); nurKopie.delete(w); warten.delete(w) }
+      stauen(); setz(t, { zustand: 'fertig', ms: Date.now() - t1, stau: m.stau, ...(selbe ? { gleich: true } : {}), ...(tot.length ? { luecken: tot } : {}), ...(eigen.length ? { luecke: eigen } : {}), ...(t.nochmal && t.nochmal(r) ? { nochmal: true } : {}), ...(behandelt.size ? { kopie: [...behandelt], gehalten: info } : {}) })
     } catch (e) {
       stauen(); if (zu()) { setz(t, { zustand: 'abgebrochen', ms: Date.now() - t1 }); return }
-      weg(t); if (e && e.gesperrt) for (const w of t.liefert) K.letzte.delete(w)   // das Recht ist weg: auch der alte Wert ist nicht mehr zu zeigen
+      weg(t, L(e && e.behalten)); if (e && e.kopie) nurDaher(t, e.kopie); if (e && e.gesperrt) for (const w of t.liefert) K.letzte.delete(w)   // das Recht ist weg: auch der alte Wert ist nicht mehr zu zeigen
       // welche Lesung ihn gekostet hat, bleibt am Namen stehen, bis er wieder gelesen ist: Wer ihn nur „gern“ nimmt, liefert ohne ihn ; der Autopilot soll es trotzdem wissen (autopilotLesung.js)
       const weil = e && e.gesperrt ? [] : (e && e.quellen) || [...L(e && e.kopie).map((k) => 'app_state#' + k), ...ohr.seit(m1).filter((n) => !n.startsWith('app_state') && (erklaert(n) || wortFuer(n)))]
       for (const w of t.liefert) if (weil.length) luecken.set(w, weil); else luecken.delete(w)
       setz(t, { zustand: e && e.gesperrt ? 'gesperrt' : 'fehler', ms: Date.now() - t1, stau: m.stau, grund: String((e && e.message) || e).slice(0, 200), ...(e && e.kopie ? { kopie: e.kopie } : {}), ...(e && e.quellen ? { quellen: e.quellen } : {}) })
     } finally { if (abbruch) abbruch.removeEventListener('abort', ende); if (ohr.seit(m1).some((n) => !n.startsWith('app_state'))) vergiss() }
   }
-  const bereit = (t) => [...L(t.braucht), ...L(t.gern)].every((b) => { const v = von.get(b); return !v || v === t || fertig.has(v) })
+  const bedient = (t) => [...L(t.braucht), ...L(t.gern)].every((b) => { const v = von.get(b); return !v || v === t || fertig.has(v) })
+  // le long calcul part dès que ses besoins sont là, sans prendre de place ; il n'est prêt qu'une fois fini (réussi ou non : `rechne` le dira)
+  const bereit = (t) => {
+    if (!bedient(t)) return false; if (!spaeter || !t.danach || !beruehrtVon(t) || L(t.braucht).some((b) => !K.werte.has(b))) return true
+    let n = neben.get(t); if (!n) { n = { fertig: false, p: null }; let p = null; try { p = t.danach(K, { signal: abbruch }) } catch { /* rechne le dira */ } if (p) n.p = Promise.resolve(p).then(() => {}, () => {}).then(() => { n.fertig = true }); else n.fertig = true; neben.set(t, n) }
+    return n.fertig
+  }
+  const lang = () => [...neben].filter(([x, n]) => !n.fertig && offen.includes(x))
+  const beruehrtVon = (t) => !L(t.liefert).every((w) => K.werte.has(w)) || (tab ? tab.some((y) => trifftTeil(t, y)) || [...L(t.braucht), ...L(t.gern)].some((b) => neuWert.has(b) || (!t.nurWert && neuSpur.has(b))) || offenVon(t) : !nur || nur.has(t.name))
   const nehmen = (t) => {
     offen.splice(offen.indexOf(t), 1)
-    const beruehrt = tab ? tab.some((y) => trifftTeil(t, y)) || [...L(t.braucht), ...L(t.gern)].some((b) => neuWert.has(b) || (!t.nurWert && neuSpur.has(b))) || offenVon(t) : !nur || nur.has(t.name)
-    if (!beruehrt && L(t.liefert).every((w) => K.werte.has(w))) { setz(t, { zustand: 'behalten', ms: 0 }); fertig.add(t); return false }
+    if (!beruehrtVon(t)) { setz(t, { zustand: 'behalten', ms: 0 }); fertig.add(t); return false }
     const fehlt = L(t.braucht).filter((b) => !K.werte.has(b))
-    if (fehlt.length) { weg(t); setz(t, { zustand: 'ausgelassen', ms: 0, grund: 'es fehlt ' + fehlt.join(', ') }); fertig.add(t); return false }
+    if (fehlt.length && fehlt.every((b) => warten.has(b))) return remis(t)
+    if (fehlt.length) { const kopie = fehlt.every((b) => nurKopie.has(b)) ? [...new Set(fehlt.flatMap((b) => nurKopie.get(b)))] : []; if (halten(t, kopie, 0, 0) !== true) { weg(t); nurDaher(t, kopie); setz(t, { zustand: 'ausgelassen', ms: 0, grund: 'es fehlt ' + fehlt.join(', ') }) } fertig.add(t); return false }
+    const n = neben.get(t)
+    if (n && !n.fertig) {
+      spaet.push(t.name); if (!L(t.liefert).every((w) => K.werte.has(w) && K.zeiten.has(w) && berlin(K.zeiten.get(w)).tag === K.heute)) return remis(t)
+      setz(t, { zustand: 'behalten', ms: 0 }); fertig.add(t); return false
+    }
     if (verdacht.has(t.name)) vergiss()
     const m = { stau: 0, allein: nurAllein(t) }; laeuft.set(t, m); if (laeuft.size > 1) for (const x of laeuft.values()) x.zuzweit = true; m.p = einer(t, m).then(() => { laeuft.delete(t); if (m.nochmal) offen.unshift(t); else fertig.add(t) }); return true
   }
@@ -159,14 +199,16 @@ export async function laufen(K, teile, { nur = null, tabellen = null, reihe = nu
       while (![...laeuft.values()].some((m) => m.allein) && !(laeuft.size && offen.some((x) => verdacht.has(x.name)))) {
         const voll = [...laeuft.keys()].filter((x) => !x.daneben).length >= Math.max(1, gleichzeitig), erst = (x) => (x.daneben ? 2 : x.eilig ? 1 : 0)
         // un cercle ne bloque pas la chaîne : sans rien de prêt ni en route, le premier est pris, et il lui manquera son besoin
-        const da = offen.filter((x) => bereit(x) && !(nurAllein(x) && laeuft.size) && (!voll || x.daneben)), t = (da.length > 1 ? da.sort((a, b) => (reihe ? erst(b) - erst(a) || (reihe.get(a.name) ?? 0) - (reihe.get(b.name) ?? 0) : !!b.daneben - !!a.daneben)) : da)[0] || (!laeuft.size ? offen[0] : null)
+        const da = offen.filter((x) => bereit(x) && !(nurAllein(x) && laeuft.size) && (!voll || x.daneben)), t = (da.length > 1 ? da.sort((a, b) => (reihe ? erst(b) - erst(a) || (reihe.get(a.name) ?? 0) - (reihe.get(b.name) ?? 0) : !!b.daneben - !!a.daneben)) : da)[0] || (!laeuft.size && !lang().length ? offen[0] : null)
         if (!t) break; nehmen(t)
       }
-      if (laeuft.size) await Promise.race([...laeuft.values()].map((m) => m.p))
+      const lg = lang()
+      if (laeuft.size) await Promise.race([...[...laeuft.values()].map((m) => m.p), ...lg.map(([, n]) => n.p)])
+      else if (lg.length && !zu()) { let uhr; await Promise.race([...lg.map(([, n]) => n.p), new Promise((ok) => { uhr = setTimeout(ok, danachMs) })]); clearTimeout(uhr); if (!zu()) for (const [x, n] of lg) if (!n.fertig) nehmen(x) }
       if (atmen) await atmen()   // laisse le navigateur dessiner entre deux Teile
     }
   } finally { clearInterval(puls); if (ohr.seit(0).length) vergiss(); K.ohr = null; ohr.ende(); if (Z) Z.halt() }
-  return { bericht, fehler, gefallen: [...new Set([...L(vorher).filter((n) => !ohr.da(n)), ...ohr.seit(0), ...ohr.fehlend()])].filter((n) => !gesagt.has(n) && !bericht.some((e) => (e.kopie || []).some((k) => k === '*' || 'app_state#' + k === n))), ms: Date.now() - t0, gelesen: K.jetzt, abgebrochen: zu() }
+  return { bericht, fehler, gefallen: [...new Set([...L(vorher).filter((n) => !ohr.da(n)), ...ohr.seit(0), ...ohr.fehlend()])].filter((n) => !gesagt.has(n) && !bericht.some((e) => (e.kopie || []).some((k) => k === '*' || 'app_state#' + k === n))), ms: Date.now() - t0, gelesen: K.jetzt, abgebrochen: zu(), spaet }
 }
 
 /** Tous les Teile et Bauer du dossier, sans registre partagé. */

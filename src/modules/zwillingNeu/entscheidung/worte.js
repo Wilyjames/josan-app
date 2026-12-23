@@ -13,6 +13,9 @@ export const fkt = (t) => txt(t).replace(CODE, (_m, v, c) => v + FN[c]).replace(
 const BERUF = new RegExp(`\\beine (${Object.values(FN).map((t) => t.replace(/[/.]/g, "\\$&")).join("|")})(?![A-Za-zÄÖÜäöüß])`, "g");
 /** Une phrase : « eine Helfer » → « eine Person als Helfer ». */
 export const satz = (t) => fkt(t).replace(BERUF, "eine Person als $1");
+/** Le titre d'une carte : « eine 200 HELFER fällt aus » → « ein Helfer fällt aus » ; ailleurs dans la phrase : comme `satz`. Jamais un code ni son numéro. */
+const EINER = new RegExp(`\\beine Person als (${Object.values(FN).map((t) => t.replace(/[/.]/g, "\\$&")).join("|")}) (?=fällt |fehlt)`, "g");
+export const kurzSatz = (t) => satz(t).replace(EINER, "ein $1 ");
 
 const TAGE = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"], plus = (t, n) => new Date(Date.parse(`${t}T12:00:00Z`) + n * 864e5).toISOString().slice(0, 10), deTag = (t) => t.split("-").reverse().join(".");
 const gross = (t) => t.charAt(0).toUpperCase() + t.slice(1), zahl = (n) => String(Math.round(n * 10) / 10).replace(".", ","), und = (l) => (l.length > 1 ? `${l.slice(0, -1).join(", ")} und ${l[l.length - 1]}` : l[0] || "");
@@ -49,6 +52,8 @@ export function klar(f, l, { min, heute }) {
   }
 }
 
+/** Le jour d'une ligne, court et jamais coupé : « Sa 26.12. ». */
+export const tagKurz = (t) => (/^\d{4}-\d\d-\d\d/.test(txt(t)) ? `${TAGE[new Date(`${txt(t).slice(0, 10)}T12:00:00Z`).getUTCDay()]} ${txt(t).slice(8, 10)}.${txt(t).slice(5, 7)}.` : "");
 /** « bis heute, 14:00 Uhr », « überfällig seit 06:00 Uhr », « überfällig seit 20.12.2026 ». */
 export function fristWort(iso, { heute, vorbei }) {
   const m = /^(\d{4}-\d\d-\d\d)(?:T(\d\d:\d\d))?/.exec(txt(iso)); if (!m) return "";

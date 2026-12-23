@@ -7,13 +7,27 @@
 .abn-wahl{display:flex;gap:.25rem;padding:.25rem;border:1px solid var(--zn-linie);border-radius:.75rem;background:var(--zn-kasten)}
 .abn-wahl button{flex:1 1 auto;min-width:0;min-height:2.75rem;padding:.25rem;border:0;border-radius:.5rem;background:transparent;color:var(--zn-leise);font:inherit;font-size:var(--fs-md);font-weight:600;white-space:nowrap;cursor:pointer}
 .abn-wahl button[aria-pressed=true]{background:var(--zn-flaeche);color:var(--zn-tinte);box-shadow:var(--zn-schatten)}
-.abn .zn-karte{grid-template-columns:minmax(0,1fr);grid-template-rows:1fr auto;gap:.625rem;align-items:start}
-.abn .zn-karte>div{gap:.375rem}
-.abn .zn-karte>.zn-knopf{position:relative;z-index:1;width:100%;align-self:end}
-.abn .abn-auf{min-height:2.75rem;margin-block:-.5rem;padding:0;border:0;background:transparent;color:var(--zn-tinte);font:inherit;font-size:var(--fs-lg);font-weight:660;line-height:1.3;text-align:start;overflow-wrap:anywhere;cursor:pointer}
-.abn-auf::after{content:"";position:absolute;inset:0;border-radius:.75rem}
+/* une ligne par chose : 44 à 56 px, deux lignes de texte au plus, le trait à gauche dit l'état */
+.abn-liste{border:1px solid var(--zn-linie);border-radius:.75rem;background:var(--zn-flaeche);min-width:0;overflow:hidden}
+.abn-liste>li+li{border-top:1px solid var(--zn-linie)}
+.abn-zeile{--t:var(--zn-mint);position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:0 .625rem;min-width:0;min-height:3rem;padding:.125rem .5rem .125rem .875rem}
+.abn-zeile::before{content:"";position:absolute;inset:0 auto 0 0;width:.25rem;background:var(--t)}
+.abn-zeile[data-ton=rot]{--t:var(--zn-rot)}.abn-zeile[data-ton=gelb]{--t:var(--zn-gelb)}
+.abn .abn-auf{flex:1 1 0;display:flex;align-items:center;gap:.625rem;min-width:0;min-height:2.75rem;padding:0;border:0;background:transparent;color:var(--zn-tinte);font:inherit;font-size:var(--fs-md);font-weight:600;line-height:1.3;text-align:start;cursor:pointer}
+.abn-auf>span:first-child{flex:1 1 auto;min-width:0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}
+.abn-auf::after{content:"";position:absolute;inset:0}
 .zn.abn .abn-auf:focus-visible{outline:0}
 .abn-auf:focus-visible::after{outline:.1875rem solid var(--zn-blau);outline-offset:-.1875rem}
+.abn-zeile>.zn-knopf{position:relative;z-index:1;flex:none;padding:.25rem .625rem}
+.zn.abn .abn-zeile>.zn-knopf{font-size:var(--fs-sm)}
+.abn-zeile>[data-anker="abn.weitergeben"]{flex:1 0 100%;display:flex;flex-direction:column;gap:.5rem;padding:.25rem 0 .5rem}
+.abn-tun{flex:none;display:inline-flex;align-items:center;min-height:2.125rem;padding:.25rem .625rem;border:1px solid var(--zn-linie);border-radius:.5625rem;font-size:var(--fs-sm)}
+.abn-pfeil{flex:none;width:.5rem;height:.5rem;margin-inline:.5rem;border:solid var(--zn-leise);border-width:.125rem .125rem 0 0;transform:rotate(45deg)}
+.abn-tag{white-space:nowrap;font-weight:500;color:var(--zn-leise)}
+.abn-hoer{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.abn-innen{display:flex;flex-direction:column;gap:.5rem;padding:.25rem .5rem .625rem .875rem}
+.abn-unten>summary{display:flex;align-items:center;min-height:2.75rem;color:var(--zn-mint);font-weight:600;cursor:pointer}
+.abn-unten>div{display:flex;flex-direction:column;gap:.75rem}
 .abn-oben{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.25rem .75rem;font-size:var(--fs-sm);color:var(--zn-leise)}
 .abn-satz{margin:0;font-size:var(--fs-md);line-height:1.4;overflow-wrap:anywhere}
 .abn-satz b{font-weight:620;color:var(--zn-leise)}
@@ -50,10 +64,9 @@ button.abn-kasten{cursor:pointer}
 .abn-meldung{padding:.625rem .875rem;border-radius:.75rem;background:color-mix(in srgb,var(--zn-mint) 14%,transparent)}
 .abn-meldung[data-fehler]{background:color-mix(in srgb,var(--zn-rot) 14%,transparent)}
 .abn-zwei{display:flex;flex-direction:column;gap:.875rem;min-width:0}
-@container zn (min-width:42rem){.abn-wahl{align-self:flex-start;min-width:26rem}.abn .zn-liste{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container zn (min-width:42rem){.abn-wahl{align-self:flex-start;min-width:26rem}.abn .zn-liste{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.abn-liste,.abn-unten{width:100%;max-width:64rem}}
 @container zn (min-width:66rem){.abn .zn-liste{grid-template-columns:repeat(3,minmax(0,1fr))}.abn-zwei{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);align-items:start}}
 .abn-hand{margin-top:.25rem;padding:.75rem 0 0;border-top:1px solid var(--zn-linie);background:transparent}
-.abn-kasten>summary{min-height:1.75rem;font-weight:650;cursor:pointer}
 /* « Neuer Ablauf » : le formulaire d'abord, les modèles dessous */
 .abn-neu>*{display:flex;flex-direction:column}
 .abn-neu [data-anker="tagesbericht.ablauf.form"]{order:-1}
@@ -63,14 +76,9 @@ button.abn-kasten{cursor:pointer}
 .shell .content:has(.abn-rahmen) .zentrale.zentrale .zentrale-glieder{padding:0;border:0}}
 /* la question « Weitergeben » passe au-dessus de la surface qui ouvre la carte : ses boutons reçoivent le doigt */
 .abn [data-anker="abn.weitergeben"] { position: relative; z-index: 2; }
-/* la situation en une phrase ; une cause, plusieurs Abläufe : une ligne pleine largeur */
+/* la situation en une phrase */
 .zn.abn .abn-lage{color:var(--zn-tinte);font-weight:680}
 .abn .abn-link{display:inline;min-height:0;padding:0;border:0;background:transparent;color:var(--zn-mint);font:inherit;text-align:start;text-decoration:underline;text-underline-offset:.1875rem;cursor:pointer}
-.abn-buendel{display:flex;flex-direction:column;gap:.5rem;min-width:0;grid-column:1/-1}
-.abn-buendel>.abn-kasten{border-inline-start:.25rem solid var(--zn-linie)}
-.abn-buendel[data-ton=rot]>.abn-kasten{border-inline-start-color:var(--zn-rot)}
-.abn-buendel[data-ton=gelb]>.abn-kasten{border-inline-start-color:var(--zn-gelb,var(--zn-rot))}
-.abn-buendel>.zn-knopf{align-self:flex-start}
 /* les réponses : le nom à gauche, la réponse à droite, sans boîte */
 .abn-fragen{display:flex;flex-direction:column;gap:.25rem;margin:0;font-size:var(--fs-md);line-height:1.4}
 .abn-fragen>div{display:grid;grid-template-columns:3.5rem minmax(0,1fr);column-gap:.5rem}

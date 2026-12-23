@@ -35,7 +35,7 @@ describe("P28 · lohn:monat_geteilt", () => {
   });
   it("③ LohnBereich pose le contexte du mois commun autour des onglets ; les balises des onglets ne bougent pas", () => {
     expect(LB).toContain("const [lohnMonat, setLohnMonat] = useState(null); const mGeteilt = monatGeteiltProps(lohnMonat, setLohnMonat);");
-    expect(LB).toContain('<MonatGeteiltKontext.Provider value={mGeteilt}>{seg === "monat" && <MonatTab ');
+    expect(LB).toContain('<MonatGeteiltKontext.Provider value={mGeteilt}>{seg === "monat" && <MonatRuhig ');
     expect(LB).toContain("</MonatGeteiltKontext.Provider>{/* P28 : fin du contexte du mois commun */}");
     expect(LB, "épingle r33-e2 tenue").toContain("<NachweisTab einsaetze={einsaetze} sd={sd} ist={ist} toast={toast} suche={suche} befund={befund} sonderfaelle={sonderfaelle}");   // P7-LOHN (23.12.2026) : `lohnRegeln` suit, la carte des Sonderfälle reste passée
     expect(LB).toContain("useContext(MonatGeteiltKontext) || {}; const [mkGewaehlt, setMk] = useState(gemeinsamerMonat || null); useEffect(() => { if (mkGewaehlt && onMonat) onMonat(mkGewaehlt); }, [mkGewaehlt, onMonat]);");

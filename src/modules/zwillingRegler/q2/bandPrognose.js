@@ -90,7 +90,7 @@ export function bandPrognose(view, letzter, { schutz = null, ansichten = null } 
     if (!t.length) return { art, ton: "ok", text: "Prognose: kein Nachweis läuft vor einem geplanten Einsatz ab" };
     const schichten = t.reduce((n, x) => n + (Number(x.schichten) || 0), 0);
     const erste = t[0] && /^\d{4}-(\d{2})-(\d{2})/.exec(String(t[0].ersteTag || ""));
-    return { art, ton: "gefahr", text: `Prognose: ${zahl(t.length, "Nachweis läuft", "Nachweise laufen")} vor ${zahl(schichten, "geplanten Schicht", "geplanten Schichten")} ab${erste ? ` · ab ${erste[2]}.${erste[1]}.` : ""}` };
+    return { art, ton: t.some((x) => x.sperrt) ? "gefahr" : "warn", text: `Prognose: ${zahl(t.length, "Nachweis läuft", "Nachweise laufen")} vor ${zahl(schichten, "geplanten Schicht", "geplanten Schichten")} ab${erste ? ` · ab ${erste[2]}.${erste[1]}.` : ""}` };
   }
   // lv
   const lv = r.lv;

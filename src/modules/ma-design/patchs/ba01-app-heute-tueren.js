@@ -8,7 +8,7 @@
 // ============================================================
 export const APP_HEUTE_TUEREN = Object.freeze({
   alt: 'if(s.block!=null&&s.tag!=null)setSchichtZiel({block:s.block,tag:s.tag,t:Date.now()});},onProfil:',
-  neu: 'if(s.block!=null&&s.tag!=null)setSchichtZiel({block:s.block,tag:s.tag,abschnitt:s.abschnitt||null,t:Date.now()});},onTeamGruppe:(gid)=>{setTeamZiel(gid?{gruppe:gid}:null);setTab("chat");},onBrett:()=>{setTeamZiel({brett:true});setTab("chat");},/* ba-01 V-18/V-19 : la section PSA, le groupe d Unterweisung, le Brett */onProfil:',
+  neu: 'if(s.block!=null&&s.tag!=null)setSchichtZiel({block:s.block,tag:s.tag,abschnitt:s.abschnitt||null,t:Date.now()});},onTeamFaden:(z)=>{setTeamZiel(z);setTab("chat");},onTeamGruppe:(gid)=>{setTeamZiel(gid?{gruppe:gid}:null);setTab("chat");},onBrett:()=>{setTeamZiel({brett:true});setTab("chat");},/* ba-01 V-18/V-19 : la section PSA, le groupe d Unterweisung, le Brett */onProfil:',   // onTeamFaden : A5 (23.12), posé au même endroit
 });
 /** Le texte d'App.jsx après le patch ; lève si l'ancre n'est pas UNE fois dans le fichier. */
 export function appHeuteTuerenAnwenden(text) {

@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
-import Ablaeufe from "../Ablaeufe.jsx";
-import { DISPO_ALLOW } from "../../../../lib/roles.js";
+import Ablaeufe, { Buendel } from "../Ablaeufe.jsx";
+import { ALLE_PROFILE, DISPO_ALLOW } from "../../../../lib/roles.js";
 import { gesteFuer, SCHIRM_NAME } from "../gesten.js";
 import { ablaeufeSicht, antwortenVon, buendeln, lageSatz, laufendJe, ursacheVon, gruppeVon, katalogSuchen, katalogSicht, meinSchritt } from "../sicht.js";
 import { hoeren, vomServer, _serverWiederFragen } from "../laden.js";
@@ -51,7 +51,7 @@ describe("Abläufe nach dem Planspiel", () => {
     for (const v of Object.keys(SCHIRM_NAME)) { expect(v).not.toMatch(/lohn/); expect(DISPO_ALLOW.master).toContain(v); }
   });
   it("la barre distingue fait, en cours et pas encore donné ; le motif d'un blocage : seulement pour la Leitung", () => {
-    const h = renderToStaticMarkup(<Ablaeufe quellen={Q} heute={PROBE_HEUTE} darf />);
+    const h = ablaeufeSicht(Q, O).eintraege.map((e) => renderToStaticMarkup(<Ablaeufe quellen={Q} heute={PROBE_HEUTE} einzeln={e.id} darf />)).join("");   // la barre est au détail : la liste n'a que des lignes
     for (const s of ["fertig", "jetzt", "wartet", "offen"]) expect(h).toContain(`<i data-s="${s}"`);
     const D = probeDossiers(); D.ketten.find((x) => x.kette.id === "v4").lage[0].aufgabe.blockGrund = "Werkstatt hat keinen Termin";
     const v4 = (darf) => ablaeufeSicht({ ...Q, dossiers: D }, { ...O, darf }).eintraege.find((e) => e.id === "v4").haengt.join(" ");
@@ -152,7 +152,7 @@ describe("Abläufe nach dem Planspiel", () => {
     const a = (id) => s.eintraege.find((x) => x.id === id).antworten;
     expect(a("v3").warum).toBe("„LN beim Kunden anfordern“ ist seit 16.12.2026 fertig, aber nicht weitergegeben. Dran: Tanken und LN oder die Geschäftsführung.");
     expect(a("v3").woher).toBe("Schritt 1 wurde am 16.12.2026 als erledigt gemeldet."); expect(a("v4").woher).toBe("Aus der Aufgabe zu diesem Schritt, gegeben am 17.12.2026.");
-    const h = renderToStaticMarkup(<Ablaeufe quellen={Q} heute={PROBE_HEUTE} profil="chefin" darf />);
+    const h = s.eintraege.map((e) => renderToStaticMarkup(<Ablaeufe quellen={Q} heute={PROBE_HEUTE} profil="chefin" darf einzeln={e.id} />)).join("");
     expect(h).toContain("Sonst"); expect(h).toContain("Noch 3 Werktage (Frist 28.12.2026)");
     expect(renderToStaticMarkup(<Ablaeufe quellen={Q} heute={PROBE_HEUTE} einzeln="k2" />)).toContain("Baustelle oder Person nicht eingetragen");
   });
@@ -163,12 +163,31 @@ describe("Abläufe nach dem Planspiel", () => {
     expect(z.flatMap((x) => (x.e ? [x.e] : x.liste)).length).toBe(l.length); expect(ursacheVon(e("x", { stand: "blockiert" }))).toBe(null);
     const D = probeDossiers(), v5 = D.ketten.find((x) => x.kette.id === "v5"); for (const id of ["w1", "w2", "w3"]) D.ketten.push({ ...v5, kette: { ...v5.kette, id } });
     const q = { ...Q, dossiers: D }, s = ablaeufeSicht(q, O), h = renderToStaticMarkup(<Ablaeufe quellen={q} heute={PROBE_HEUTE} />);
-    expect(s.zahl).toBe(ablaeufeSicht(Q, O).zahl + 3); expect(h).toContain("4 Abläufe: heute niemand da bei Material und Logistik"); expect(h).not.toContain('data-karte="w1"'); expect(h).toContain("4 weitere Schritte warten dahinter.");
+    expect(s.zahl).toBe(ablaeufeSicht(Q, O).zahl + 3); expect(h).toContain("4 Abläufe: heute niemand da bei Material und Logistik"); expect(h).not.toContain('data-karte="w1"'); expect(h).not.toContain("warten dahinter");
+    const b = buendeln(s.eintraege).find((x) => x.liste), auf = renderToStaticMarkup(<Buendel b={b} offen onOeffnen={() => {}} onGeste={() => {}} />);
+    expect(auf).toContain('data-karte="w1"'); expect(auf).toContain("4 weitere Schritte warten dahinter.");
   });
   it("INFO-STANDARD : la phrase du haut et le catalogue comptent la même liste ; pas lu : aucun nombre", () => {
     const s = ablaeufeSicht(Q, O), L = lageSatz(s), je = laufendJe(s);
     expect(L.kopf).toMatch(new RegExp(`^${s.haengt} von ${s.zahl} Abläufen hängen`)); expect(L.alt.text).toBe("Am längsten wartet „Leistungsnachweis anfordern“, Musterprojekt West: seit 4 Werktagen (16.12.2026) bei Tanken und LN.");
     expect([...je.values()].reduce((a, z) => a + z.zahl, 0)).toBe(s.eintraege.filter((e) => e.katalogId).length); for (const z of je.values()) expect(z.zahl).toBe(z.liste.length);
     expect(lageSatz({ gelesen: false })).toBe(null); expect(laufendJe({ gelesen: false })).toBe(null); expect(lageSatz({ gelesen: true, zahl: 0, eintraege: [] })).toBe(null);
+  });
+  it("Ordre du Chef, 19:40 : une ligne par chose, un bouton court, cinq puis « Alle zeigen » ; l'explication est au détail, l'information dans un bloc fermé en bas", () => {
+    const s = ablaeufeSicht(Q, { ...O, profil: "chefin", darf: true }), h = renderToStaticMarkup(<Ablaeufe quellen={Q} heute={PROBE_HEUTE} profil="chefin" darf />), zu = h.indexOf('<details class="abn-unten"');
+    expect((h.match(/data-karte=/g) || []).length).toBe(Math.min(5, s.zahl)); expect(h).toContain(`Alle zeigen (${s.zahl})`); expect(zu).toBeGreaterThan(h.lastIndexOf("data-karte="));
+    expect(h.slice(0, zu)).not.toMatch(/Sonst|Warum|Am längsten wartet|zn-karte/); expect(h.slice(zu)).toContain("Am längsten wartet"); expect(h).not.toMatch(/<details[^>]* open/);
+    for (const e of s.eintraege.slice(0, 5)) expect(h).toContain(e.name.replace(/&/g, "&amp;"));
+  });
+  it("une lecture tombée se lit sur le bloc fermé, sans l'ouvrir", () => {
+    const h = renderToStaticMarkup(<Ablaeufe quellen={{ ...Q, kettenDossiers: null }} heute={PROBE_HEUTE} />); expect(/<summary>([^<]*)<\/summary>/.exec(h)[1]).toContain("1 nicht gelesen");
+  });
+  it("der Tag steht in jeder Zeile, die einen hat, vor dem Titel", () => {
+    const l = ablaeufeSicht(Q, O).eintraege, h = renderToStaticMarkup(<Ablaeufe quellen={Q} heute={PROBE_HEUTE} />); expect(l.find((e) => e.id === "v3").tag).toMatch(/^(seit|bis) (Mo|Di|Mi|Do|Fr|Sa|So) \d\d\.\d\d\.$/);
+    for (const e of l.slice(0, 5)) if (e.tag) expect(h).toContain(`<span class="abn-tag">${e.tag}</span> · `);
+  });
+  it("eine Untersuchung im freien Text: nur wer medizinische Unterlagen lesen darf", () => {
+    const D = probeDossiers(); D.ketten.find((x) => x.kette.id === "v3").kette.kontext.anlass = "Bahnarzt-Untersuchung abgelaufen";
+    for (const profil of ALLE_PROFILE) expect([profil, JSON.stringify(ablaeufeSicht({ ...Q, dossiers: D }, { ...O, profil })).includes("Bahnarzt")]).toEqual([profil, ["master", "chefin", "verwaltung"].includes(profil)]);
   });
 });

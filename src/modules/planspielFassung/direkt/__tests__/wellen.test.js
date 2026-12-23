@@ -3,19 +3,20 @@ import { dauerlaufNeu } from '../dauerlauf.js'
 import { kontextNeu } from '../kontext.js'
 import { mitEilweg } from '../eilweg.js'
 import { alleTeile, betroffen } from '../lauf.js'
+import { leseFehlerMelden, _leseFehlerVergessen } from '../../../../lib/leseFehler.js'
 import { ersteWelle, eiligAlles, wellenHaeuser, nachgerechnet, WELLE_TEILE } from '../wellen.js'
 
 const warte = (ms) => new Promise((r) => setTimeout(r, ms)), CONF = 'app_state#state:conf2'
 /** Eine kleine Stadt : `welt.ja` steht im Plan, in den Häusern, in den Fällen ; `bau` ist langsam ; `kosten` und die Motoren kommen erst mit der zweiten Welle. */
 function stadt({ bauMs = 150 } = {}) {
-  const welt = { ja: 1, rang: ['a', 'b'], faellt: null, rufe: [] }, haus = (d) => ({ m: { objekte: [{ id: d + ':1', ja: welt.ja, links: ['mitarbeiter:m1'] }] } })
+  const welt = { ja: 1, rang: ['a', 'b'], faellt: null, kopie: null, rufe: [] }, haus = (d) => ({ m: { objekte: [{ id: d + ':1', ja: welt.ja, links: ['mitarbeiter:m1'] }] } })
   const I = { innenLesen: async ({ domaene, ziel }) => { welt.rufe.push('haus ' + domaene); return { art: 'innen', modell: { objekte: [], modell1222: haus(ziel || domaene).m } } } }
-  const T = (name, braucht, liefert, tabellen, fn, mehr = {}) => ({ name, braucht, liefert, tabellen, ...mehr, rechne: async (K, o) => { welt.rufe.push(name + (o && o.welle ? ' kurz' : '')); if (welt.faellt === name) throw new Error('weg'); return fn(K) } })
+  const T = (name, braucht, liefert, tabellen, fn, mehr = {}) => ({ name, braucht, liefert, tabellen, ...mehr, rechne: async (K, o) => { welt.rufe.push(name + (o && o.welle ? ' kurz' : '')); if (welt.faellt === name) throw new Error('weg'); if (welt.kopie === name) leseFehlerMelden('state:ln', { status: 503 }); return fn(K) } })
   const teile = [
     T('quellen', [], ['Q', 'I', 'IQ'], [CONF], async () => ({ Q: { ja: welt.ja }, I, IQ: { mitarbeiter: [], baustellen: [] } })),
     T('bau', ['Q'], ['BAU'], [CONF], async () => { await warte(bauMs); return { BAU: Object.fromEntries(['profil/einsatzleiter', 'baustelle', 'mitarbeiter', 'wochenplan', 'finanzen'].map((d) => [d, haus(d)])) } }),
     T('einzel', ['Q'], ['EINZEL', 'STAMM'], [CONF], async () => ({ EINZEL: { bs: {}, ma: { m1: { ja: welt.ja }, m2: { ja: 0 } } }, STAMM: {} })),
-    T('stunde', ['Q', 'BAU'], ['STUNDEOUT'], ['uhr'], async (K) => ({ STUNDEOUT: K.BAU['profil/einsatzleiter'].m.objekte[0].ja })),
+    T('stunde', ['Q', 'BAU'], ['STUNDEOUT'], ['uhr', 'app_state#state:ln'], async (K) => ({ STUNDEOUT: K.BAU['profil/einsatzleiter'].m.objekte[0].ja }), { behaelt: true }),
     T('motoren', ['BAU'], ['MOTOREN'], [], async (K) => ({ MOTOREN: K.BAU.finanzen.m.objekte[0].ja })), T('kosten', [], ['KOSTENWELT'], [CONF], async () => ({ KOSTENWELT: welt.ja })),
     T('haeuser', ['BAU', 'EINZEL', 'STAMM'], ['D1', 'KENN'], [], async (K) => ({ D1: { ja: K.BAU['profil/einsatzleiter'].m.objekte[0].ja, ma: K.EINZEL.ma.m1.ja }, KENN: [...welt.rang] })),
     T('kern', ['D1', 'KENN'], ['Z_kern'], [], async (K) => ({ Z_kern: K.D1.ja })), T('ged', ['D1'], ['Z_ged'], [], async () => ({ Z_ged: welt.rang.join() })),
@@ -43,6 +44,10 @@ describe('planspielFassung · direkt · zwei Wellen', () => {
   })
   it('fällt ein Teil der ersten Welle aus: nichts Halbes gezeigt, der ganze Durchgang sagt es', async () => {
     const { welt, d, aus } = stadt(); await d.start(); welt.ja = 2; welt.faellt = 'stunde'; d.geaendert([CONF]); await bis(() => aus.length >= 2); expect(aus[1].eil).toBeUndefined(); expect(aus[1].nichtGelesen.map((x) => x.name)).toContain('stunde'); d.halt()
+  })
+  it('eine Lesung fällt und ein Teil behält seinen Wert (`behaelt`): die erste Welle zeigt ihn nicht als neu, der ganze Durchgang nennt ihn', async () => {
+    _leseFehlerVergessen(); const { welt, d, aus } = stadt(); try { await d.start(); const t0 = aus[0].K.jetzt; welt.ja = 2; welt.kopie = 'stunde'; d.geaendert([CONF]); await bis(() => aus.length >= 2); const s = aus[1]
+      expect(s.eil).toBeUndefined(); expect(s.K.D2).toEqual({ ja: 2, h: 1, m: 2 }); expect(s.K.zeiten.get('STUNDEOUT')).toBe(t0); expect(s.K.gehalten.has('STUNDEOUT')).toBe(true); expect(s.bericht.find((e) => e.name === 'stunde')).toMatchObject({ zustand: 'fertig', kopie: ['state:ln'], gehalten: { seit: t0 } }) } finally { d.halt(); _leseFehlerVergessen() }
   })
   it('zwei Änderungen hintereinander: nie zurück auf den alten Wert', async () => {
     const { welt, d, aus } = stadt({ bauMs: 250 }); await d.start(); welt.ja = 2; d.geaendert([CONF]); await bis(() => aus.length >= 2); await warte(60); welt.ja = 3; d.geaendert([CONF]); await bis(() => aus.length >= 3 && aus.at(-1).K.D2.m === 3, 8000); const l = aus.slice(1).map((s) => s.K.D1.ja); expect(l).toEqual([...l].sort()); expect(l.at(-1)).toBe(3); d.halt()

@@ -18,6 +18,7 @@ import { RESSOURCEN_SCHLUESSEL, unterschied } from './ressourcen.js'
 import { RESS_HAEUSER } from './teile/ressourcen.js'
 import { extraEinmal } from './teile/faelle_b.js'
 import { SAGT } from './nichtGelesen.js'
+import { GRUND_NEU } from './oeffnen.js'
 
 const L = (x) => (Array.isArray(x) ? x : []), S = (k) => 'app_state#state:' + k, RESSOURCE = Object.values(RESSOURCEN_SCHLUESSEL).flat().map(S), einer = (muster, namen) => namen.some((n) => muster.some((m) => trifft(m, n)))
 /** Les Teile de l'app relus tels quels dans la vague 1, s'ils sont touchés. */
@@ -57,7 +58,7 @@ export async function ersteWelle({ basis, teile, kontext, namen = null, gesagt =
   const von = new Map(teile.map((t) => [t.name, t])), sag = { u: null, einzelOffen: false, spaeter: new Set() }, altBau = basis.werte.get('BAU'), orte = wellenHaeuser(alle).filter((k) => altBau[k])
   const kurz = (t) => ({ ...t, rechne: (k, o) => t.rechne(k, { ...o, welle: true, spaeter: sag.spaeter }) }), vorlesen = { name: 'welle-lesen', braucht: [], liefert: ['WELLE'], tabellen: ['app_state'], async rechne(k) { if (von.has('faelle_b')) extraEinmal(k).catch(() => null); return { WELLE: k.jetzt } } }
   const liste = [vorlesen, ...WELLE_TEILE.map((n) => von.get(n)).filter(Boolean).map(kurz), haeuserTeil(orte), einzelTeil(altBau, orte, sag, viele), ...(einer(RESSOURCEN_SCHLUESSEL.bett.map(S), alle) && von.has('sakra') ? [von.get('sakra')] : [])]
-  const a = await laufen(K, liste, { tabellen: alle, gleichzeitig: 4, melde }); if (L(a.gefallen).length || a.bericht.some((e) => !['fertig', 'behalten'].includes(e.zustand) || e.luecken)) return null   // une source est tombée : le passage entier le dit, avec sa raison
+  const a = await laufen(K, liste, { tabellen: alle, gleichzeitig: 4, melde }); if (L(a.gefallen).length || a.bericht.some((e) => !['fertig', 'behalten'].includes(e.zustand) || e.luecken || e.gehalten)) return null   // une source est tombée, ou une valeur gardée d'avant (`behaelt`) : rien de neuf à montrer, le passage entier le dit, avec sa raison
   // les pièces qui désignent une personne, un chantier ou une chose par son rang : relues seulement si un rang a bougé
   const rang = !gleicherWert(basis.werte.get('KENN'), K.werte.get('KENN')), cite = (t) => [...L(t.braucht), ...L(t.gern)].some((w) => w === 'KENN' || w === 'D1' || w === 'DINGE')
   const bauer = teile.filter((t) => ['kern', 'rest', 'bauer-profil'].includes(t.name) || (rang && cite(t))), b = await laufen(K, bauer, { nur: new Set(bauer.map((t) => t.name)), gleichzeitig: 4, melde })
@@ -70,7 +71,7 @@ export async function ersteWelle({ basis, teile, kontext, namen = null, gesagt =
 }
 
 /** Ce que la page montre elle-même (le reste se voit à travers lui). */
-const SICHTBAR = new Set(['BAU', 'EINZEL', 'SAKRA', 'BSALT', 'VERLAUF', 'FAELLE', 'MOTOREN', 'STUNDEOUT', 'PROFILE', 'SIGNALE', 'ABLAEUFE', 'EINSTELLEN']), GRUND = 'wird nachgerechnet'
+const SICHTBAR = new Set(['BAU', 'EINZEL', 'SAKRA', 'BSALT', 'VERLAUF', 'FAELLE', 'MOTOREN', 'STUNDEOUT', 'PROFILE', 'SIGNALE', 'ABLAEUFE', 'EINSTELLEN']), GRUND = GRUND_NEU
 /** Se voit dans une pièce déjà neuve (Z_kern, d3.entschieden) : dit sous son propre nom. */
 const WORT = { KOSTENWELT: 'Kosten', ENTSCHIEDEN: 'Antworten und Entscheidungen', Z_woche: 'Zeitreise', Z_daten: 'Zeitreise', Z_dok: 'Dokumente', DRAN: 'Wer gerade dran ist', VORSCHLAG: 'Fälle', STUNDEOUT: 'Stunden der anderen Wochen' }
 const HAUS = { 'profil/einsatzleiter': 'einsatzleitung', 'profil/projektmanager': 'projektmanager', 'profil/statistiker': 'statistiker', 'profil/chefin': 'chefin', 'profil/master': 'administrator', 'profil/teamleiter': 'teamleiter' }

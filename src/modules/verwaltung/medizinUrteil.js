@@ -23,7 +23,7 @@
 //  Module-feuille : il n’importe que des feuilles (rechteSpeicher.js, refusVorab1218.js) ; le client
 //  Supabase se charge à la demande (le banc injecte le sien).
 // ============================================================
-import { rechtOderStandard, liveRollen } from "../../lib/rechteSpeicher.js";
+import { rechtOderStandard, serverSagtNein, liveRollen } from "../../lib/rechteSpeicher.js"; import { kontoProfile } from "../../lib/lohnKontoProfile.js";
 import { gleicherName } from "../../lib/format.js";
 import { REGEL, vorabRpc } from "../../lib/refusVorab1218.js";
 
@@ -67,6 +67,7 @@ const IM_FLUG = new Set();          // schlüssel envoyés, sans réponse encore
 const HOERER = new Set();
 let STAND = 0;
 let GEPLANT = false;
+let SERVER_URTEIL = false;         // medizinVorfragen : le oui / non est là pour les personnes et les jours demandés
 
 const tag2 = (n) => String(n).padStart(2, "0");
 /** Le jour local d'une date (comme `tageBis` : minuit local de `now`). */
@@ -84,7 +85,7 @@ export const serverTyp = (t) => !!t && (!String(t.kategorie == null ? "" : t.kat
 export function medizinProfilSetzen(drole) {
   const p = drole == null || drole === "" ? null : String(drole);
   if (p === PROFIL) return;
-  PROFIL = p;
+  PROFIL = p; SERVER_URTEIL = false;
   CACHE.clear(); FEHLER.clear(); OFFEN.clear(); IM_FLUG.clear(); VERWEIGERT = false;
   // posé pendant le rendu de la racine : les abonnés l'apprennent au tour suivant, jamais pendant ce rendu
   Promise.resolve().then(melden);
@@ -120,7 +121,7 @@ function melden() { STAND += 1; for (const h of [...HOERER]) { try { h(); } catc
 
 /** Remise à zéro (bancs). */
 export function medizinZuruecksetzen() {
-  PROFIL = null; RPC = null; VERWEIGERT = false; CACHE.clear(); FEHLER.clear(); OFFEN.clear(); UNTERWEGS.clear(); IM_FLUG.clear(); GEPLANT = false; melden();
+  PROFIL = null; SERVER_URTEIL = false; RPC = null; VERWEIGERT = false; CACHE.clear(); FEHLER.clear(); OFFEN.clear(); UNTERWEGS.clear(); IM_FLUG.clear(); GEPLANT = false; melden();
 }
 
 /** L'horizon que le serveur accepte (planbar_medizinisch_fenster) : la paie du
@@ -174,7 +175,12 @@ function planen() {
   Promise.resolve().then(() => { GEPLANT = false; senden(); });
 }
 
+/** C2-ROLLEN16 · 23.12.2026 — la liste de planbar_medizinisch_berechtigt() : sans un de ces droits le serveur répond 403 à chaque
+ *  ouverture du plan (LN-Management, Material …). La question n'est alors pas envoyée ; l'écran dit la même chose qu'avant. */
+export const MEDIZIN_FRAGE_RECHTE = Object.freeze(["plan.anlegen", "schreiben.plan", "lohn.write", "schreiben.lohn", "sonder.lohnsperren_baustelle", MEDIZIN_RECHT]);
+
 async function rufen(fragen) {
+  if (PROFIL && serverSagtNein(MEDIZIN_FRAGE_RECHTE, kontoProfile(PROFIL))) return null;
   if (RPC) return RPC(fragen);
   const { supabase } = await import("../../supabase.js");
   // C2-PROFILE13 (23.12.) : sans aucun des droits que lit le serveur, la question ne part plus (même refus 42501, sans l'appel)
@@ -227,6 +233,17 @@ export async function medizinAbwarten() {
     await Promise.all([...UNTERWEGS]);
   }
 }
+
+/** C2-PROFILE13 (23.12.2026) — demander d'avance (personnes × jours), pour qui calcule sans écran (moteur du Planspiel).
+ *  → true : ce profil lit les pièces lui-même, ou CHAQUE question a sa réponse. Sinon false : le dossier reste « nicht gelesen ». */
+export async function medizinVorfragen(fragen) {
+  if (!medizinVerdeckt()) return true;
+  const l = (Array.isArray(fragen) ? fragen : []).filter((f) => urteilLesen(f).stand !== "ausserhalb");
+  await medizinAbwarten();
+  SERVER_URTEIL = l.length > 0 && l.every((f) => !!urteilLesen(f).urteil);
+  return SERVER_URTEIL;
+}
+export const medizinServerUrteil = () => SERVER_URTEIL;
 
 /** Juger APRÈS les réponses (tour 2, ⑦) : un calcul synchrone qui pose des
  *  questions (proposition de semaine, assistant, porte de paie) se joue une

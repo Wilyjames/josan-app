@@ -1,11 +1,11 @@
 // ============================================================
 //  RECHTE-1223 (ordre du Chef, 23.12.2026, 14:53) — QUI RÈGLE LE PLANSPIEL, dit de la même façon sur chaque écran.
-//  Clé `planspiel:rechte_1223` (celle du serveur, migration 20261223160000). AUS : chaque fonction rend la valeur d'hier, telle quelle.
+//  Clé `planspiel:rechte_1223` (celle du serveur, migration 20261223661000). AUS : chaque fonction rend la valeur d'hier, telle quelle.
 //  AN : Soll, Abläufe (Stufen, Ketten, an / aus, Schutzregler) et moteurs → planspiel.tief (l'Administrator seul) ;
 //       Fristen, Vertretung, Zuständigkeiten → planspiel.einstellen, déjà dit par le serveur (darf_regeln) ; Szenarien → planspiel.simulieren.
 //  Le serveur juge ; ici on évite seulement un bouton qu'il refuserait. Là où sa lecture porte sa propre marque, c'est elle qui compte.
 // ============================================================
-import { schalterAn } from "../data/backendFlag.js";
+import { schalterAn } from "./schalterKarte.js";   // le lecteur pur, posé par backendFlag.js : les règles (eskalationKette, rejeuReglage …) restent sans réseau ni écran
 import { hatRecht } from "./rechte.js";
 import { kontoProfile } from "./lohnKontoProfile.js";
 import { verlaufAkteur } from "./akteurKarte.js";

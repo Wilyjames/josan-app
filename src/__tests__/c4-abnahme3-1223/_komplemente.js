@@ -53,8 +53,12 @@ export const AUTOMATIK_KOMPLEMENTE = Object.freeze({
       "ion,data]);"
     ],
     [
-      "automatik=useAutomatikDarf();const vwSchale=useVerwaltung();useEffect(()=>{if(!automatik||!vwSchale.standardTypenSicherstellen||!pflegeErlaubt(drole))return;vwSchale.standardTypenSicherstellen().catch(()=>{});},[drole,automatik",
-      "vwSchale=useVerwaltung();useEffect(()=>{if(!vwSchale.standardTypenSicherstellen||!pflegeErlaubt(drole))return;vwSchale.standardTypenSicherstellen().catch(()=>{});},[drole"
+      "automatik=useAutomatikDarf();const vwSchale=useVerwaltung();",   // 23.12 (h97b) : en deux paires, un autre lot a posé son hook entre les deux
+      "vwSchale=useVerwaltung();"
+    ],
+    [
+      "useEffect(()=>{if(!automatik||!vwSchale.standardTypenSicherstellen||!pflegeErlaubt(drole))return;vwSchale.standardTypenSicherstellen().catch(()=>{});},[drole,automatik",
+      "useEffect(()=>{if(!vwSchale.standardTypenSicherstellen||!pflegeErlaubt(drole))return;vwSchale.standardTypenSicherstellen().catch(()=>{});},[drole"
     ],
     [
       "automatik||!bilanzSichtbar||!Array.isArray(bilanzW.wochen)||!Array.isArray(bilanzFile))return;   // 23.12 · C4-ABNAHME-3 : réglages pas lus = pas de photo ; elle part dès que la carte arrive",

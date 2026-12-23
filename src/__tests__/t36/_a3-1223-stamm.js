@@ -28,6 +28,8 @@ export const A3_1223_STAMM_TEXT = [
     alt: "(Standard)", anzahl: 1 },
   { neu: "onClick={()=>resetPw(a)}>{tt(\"Passwort zurücksetzen\")}</button>",   // 67484970c31 (23.12) : le mot allemand au lieu de « Reset »
     alt: "onClick={()=>resetPw(a)}>Reset</button>", anzahl: 1 },
+  { neu: "data-testid=\"stamm-konten-fehler\">⚠ {tt(\"Konten nicht gelesen\")}: {kontenFehler} <button type=\"button\" className=\"btn-ghost sm\" data-testid=\"stamm-konten-neu\" disabled={!!busyK} onClick={async()=>{setBusyK(\"konten-neu\");try{await loadKonten();}finally{setBusyK(\"\");}}}>{tt(\"Erneut laden\")}</button></span>:",   // C2-BAUSTELLE-GANZ (23.12) : « Erneut laden » à côté des comptes non lus
+    alt: "data-testid=\"stamm-konten-fehler\">⚠ {kontenFehler}</span>:", anzahl: 1 },
 ];
 /** L'écran sans ces corrections ; une correction absente ou double = erreur. */
 export function vorA3(s) {

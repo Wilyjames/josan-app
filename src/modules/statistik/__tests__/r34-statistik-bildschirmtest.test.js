@@ -201,7 +201,7 @@ describe("S5 · un LN papier accepté est un LN", () => {
 describe("S6 · la Frist est le premier Einsatz, l'expiration a son propre nom", () => {
   it("une pièce échue le 30.09 pour un Einsatz du 03.11", () => {
     const [f] = pflichtVorEinsatzAusLage({ faelle: [{ id: "p1", person: "Andrei", bezeichnung: "SIM5",
-      ergebnis: DECKUNG.ABGELAUFEN, frist: "2026-09-30",
+      ergebnis: DECKUNG.ABGELAUFEN, blockierend: true, frist: "2026-09-30",
       ersteSchicht: { tag: "2026-11-03", baustelle: "ECRAN-TEST" }, schichten: [] }] });
     expect(f.frist).toBe("2026-11-03");
     expect(f.abgelaufenAm).toBe("2026-09-30");

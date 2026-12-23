@@ -1,0 +1,16 @@
+// C2-ROLLEN16 · Bank zu 20261223661200 : Anhalten dürfen Geschäftsführung und Administrator, der Satz nennt beide ; AUS = gestern ; Umkehr wortgleich ; zweiter Lauf ändert nichts.
+//   BANK_TMP=<Ordner> KARTE=<CLES-PROD.tsv> node scripts/c2-rollen16/stopp-saetze-bank.mjs
+import fs from "node:fs"; import { weltHolen, KONTEN, kartelesen } from "../planspiel-abnahme-1222/bank.mjs";
+const N = "20261223661200_planspiel_stopp_saetze_1223", HIN = fs.readFileSync(`supabase/migrations/${N}.sql`, "utf8"), ZUR = fs.readFileSync(`supabase/rollback/${N}_inverse.sql`, "utf8"); let rot = 0;
+const soll = (ok, was) => { if (!ok) rot += 1; console.log((ok ? "✓ " : "✗ ") + was); }, db = await weltHolen(), q = async (s, p) => (await db.query(s, p)).rows;
+const karte = { ...(await q("select value from public.app_config where key='read_from'"))[0].value, ...kartelesen(process.env.KARTE), "netz:pause_fragt_1204": "an" };
+const schalter = (an) => db.query("update public.app_config set value=$1::jsonb where key='read_from'", [JSON.stringify({ ...karte, "planspiel:rechte_1223": an ? "an" : "aus" })]);
+const def = async () => JSON.stringify(await q("select pg_get_functiondef(o) d from unnest(array['public.netz_pause_fragt_setzen()'::regprocedure,'public.zwilling_bereich_stopp_setzen(text,text)'::regprocedure]) o"));
+const RUFE = ["select public.netz_pause_fragt_setzen()", "select public.zwilling_bereich_stopp_setzen('plan','Probe')"];
+const alle = async () => { const a = {}; for (const k of KONTEN.filter((x) => !x.person)) for (const r of RUFE) { await db.exec("begin"); try { await q("select set_config('request.jwt.claims',$1,true), set_config('request.jwt.claim.sub',$2,true)", [JSON.stringify({ sub: k.id, role: "authenticated" }), k.id]); await db.exec("set local role authenticated"); await q(r); a[k.drole + r] = "ok"; } catch (e) { a[k.drole + r] = `${e.code} ${e.message}`; } finally { await db.exec("rollback"); } } return a; };
+await db.exec(fs.readFileSync("supabase/rollback/20261223662000_zwilling_ja_nur_zustaendige_1223_inverse.sql", "utf8"));   // 662000 gibt die Pause danach nur dem Administrator : hier wird 661200 allein geprüft
+const mit = await def(); await db.exec(ZUR); await schalter(false); const vorDef = await def(), vor = JSON.stringify(await alle());
+await db.exec(HIN); soll((await def()) === mit, "hin gibt den Text der Welt"); await db.exec(HIN); soll((await def()) === mit, "zweiter Lauf ändert nichts"); soll(JSON.stringify(await alle()) === vor, "Schalter AUS : 32 Urteile wie davor");
+await schalter(true); const an = await alle(); const falsch = Object.entries(an).filter(([k, v]) => (/^(master|chefin)select/.test(k) ? v.startsWith("42501") : v !== "42501 Anhalten dürfen nur die Geschäftsführung und der Administrator."));
+soll(!falsch.length, "AN : beide dürfen, 14 Profile lesen den Satz mit beiden Namen"); falsch.forEach((x) => console.log("   ", x.join(" → "))); console.log("  Administrator :", RUFE.map((r) => an["master" + r]).join(" | "), "· Geschäftsführung :", RUFE.map((r) => an["chefin" + r]).join(" | "));
+await db.exec(ZUR); soll((await def()) === vorDef && !(await q("select 1 from pg_proc where proname='planspiel_stopp_garde'")).length, "Umkehr wortgleich"); console.log(rot ? `${rot} ROT` : "alles grün"); process.exit(rot ? 1 : 0);

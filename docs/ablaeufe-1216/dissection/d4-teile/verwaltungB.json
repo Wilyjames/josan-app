@@ -27,21 +27,21 @@
    ]
   },
   "src/modules/verwaltung/medizinUrteil.js": {
-   "lignes": 297,
+   "lignes": 314,
    "tranches": [
     [
      1,
-     124,
-     "Mémoire client des réponses planbar_medizinisch (oui/non médical par personne/jour) pour les profils sans dokumente.medizinisch.select (repli master/chefin/verwaltung l.97). maIdVonName refuse les homonymes (AV-15). Maps/Sets en mémoire (CACHE, FEHLER, OFFEN, IM_FLUG, HOERER) : les .delete sont en mémoire, pas des écritures. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
-    ],
-    [
      125,
-     240,
-     "medizinFenster borne l'horizon (−45 j / mois précédent, +61 j) ; urteilLesen fail-closed ; senden() regroupe 2000 questions et appelle la RPC planbar_medizinisch l.165 — RPC de LECTURE (rend planbar/gruende), aucune écriture ; medizinAbwarten/medizinVorab rejouent un calcul après les réponses (portes paie/proposition). · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
+     "Mémoire client des réponses planbar_medizinisch (oui/non médical par personne/jour) pour les profils sans dokumente.medizinisch.select (repli master/chefin/verwaltung l.97). maIdVonName refuse les homonymes (AV-15). Maps/Sets en mémoire (CACHE, FEHLER, OFFEN, IM_FLUG, HOERER) : les .delete sont en mémoire, pas des écritures. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     241,
-     297,
+     126,
+     257,
+     "medizinFenster borne l'horizon (−45 j / mois précédent, +61 j) ; urteilLesen fail-closed ; senden() regroupe 2000 questions et appelle la RPC planbar_medizinisch l.165 — RPC de LECTURE (rend planbar/gruende), aucune écriture ; medizinAbwarten/medizinVorab rejouent un calcul après les réponses (portes paie/proposition). · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+    ],
+    [
+     258,
+     314,
      "maPlanbarVerdeckt : fusionne le jugement local (types non médicaux) avec la réponse serveur ; gère `ausser` (Bahnarzt/Psycho n'ferment pas Helfer/BAE/SAS) ; sans réponse : motif « wird geprüft » / « Prüfung nicht möglich », jamais planbar. Pure logique, aucune écriture."
     ]
    ]
@@ -202,12 +202,12 @@
    ]
   },
   "src/modules/verwaltung/plansperreLage.js": {
-   "lignes": 22,
+   "lignes": 39,
    "tranches": [
     [
      1,
-     22,
-     "lageFuerFunktion : pour l'écran PLANSPERRE — JE FUNKTION, liste les hommes d'une fonction fermés / avec Hinweis via maPlanbar (homme sans fonction lu Helfer, F-PLAN-02). Lecture, aucune écriture."
+     39,
+     "lageFuerFunktion : pour l'écran PLANSPERRE — JE FUNKTION, liste les hommes d'une fonction fermés / avec Hinweis via maPlanbar (homme sans fonction lu Helfer, F-PLAN-02). Lecture, aucune écriture. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -277,12 +277,12 @@
    ]
   },
   "src/modules/verwaltung/radarSchale.js": {
-   "lignes": 31,
+   "lignes": 32,
    "tranches": [
     [
      1,
-     31,
-     "radarQuellenFuerSchale : calcule pour la coque maNichtPlanbar (nichtPlanbar) et nachweisLaeuftAb (ablaufVorschau/vorschauQuelle) seulement si la Verwaltung et les Nachweise sont lus ; sinon clé absente (« nicht gemessen »). Calcul, aucune écriture."
+     32,
+     "radarQuellenFuerSchale : calcule pour la coque maNichtPlanbar (nichtPlanbar) et nachweisLaeuftAb (ablaufVorschau/vorschauQuelle) seulement si la Verwaltung et les Nachweise sont lus ; sinon clé absente (« nicht gemessen »). Calcul, aucune écriture. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -657,7 +657,7 @@
     [
      1,
      229,
-     "En-tête (state:verwaltung, backend kv/tables) ; imports ; spure (Verlauf best-effort) ; melde l.55-59 (envoi de cloche best-effort, rend {ok,grund}) ; cascade du départ : nachweiseArchivieren (sSeriell + sSet state:qualis l.85/91, deletedAt+archiviertGrund), freigabenEntfallen (sSet state:verwaltung.urlaubFreigaben offen → entfallen l.127, garde H3), antraegeArchivieren (sSeriell + sSet state:antraege l.161/171). l.148 = commentaire. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
+     "En-tête (state:verwaltung, backend kv/tables) ; imports ; spure (Verlauf best-effort) ; melde l.55-59 (envoi de cloche best-effort, rend {ok,grund}) ; cascade du départ : nachweiseArchivieren (sSeriell + sSet state:qualis l.85/91, deletedAt+archiviertGrund), freigabenEntfallen (sSet state:verwaltung.urlaubFreigaben offen → entfallen l.127, garde H3), antraegeArchivieren (sSeriell + sSet state:antraege l.161/171). l.148 = commentaire. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
     ],
     [
      230,
@@ -702,7 +702,7 @@
     [
      2009,
      2288,
-     "urlaubSpeichern : part du compte existant, passage d'année (jahresUebergang, P1 P37), écriture en DIFFÉRENCE saisie−basis, jeton d'opération (urlaub:op_id_einmal), zielErreicht anti double-clic, sSet l.2119, Verlauf urlaubkonto_korrigiert + urlaub_jahreswechsel. urlaubJahrUebernehmen (bascule d'année sans formulaire, sSet l.2154). urlaubVerbuchen (congé approuvé : idempotent par antragId et par jour, nature non anrechenbar inscrite à 0 l.2203, fériés exclus, demi-journée 0,5, coupe au 31.12 → genommenJahre, unité figée, sSet l.2239, Verlauf urlaub_verbucht). einsatzFreigabeAnfordern : sSet urlaubFreigaben offen l.2276. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
+     "urlaubSpeichern : part du compte existant, passage d'année (jahresUebergang, P1 P37), écriture en DIFFÉRENCE saisie−basis, jeton d'opération (urlaub:op_id_einmal), zielErreicht anti double-clic, sSet l.2119, Verlauf urlaubkonto_korrigiert + urlaub_jahreswechsel. urlaubJahrUebernehmen (bascule d'année sans formulaire, sSet l.2154). urlaubVerbuchen (congé approuvé : idempotent par antragId et par jour, nature non anrechenbar inscrite à 0 l.2203, fériés exclus, demi-journée 0,5, coupe au 31.12 → genommenJahre, unité figée, sSet l.2239, Verlauf urlaub_verbucht). einsatzFreigabeAnfordern : sSet urlaubFreigaben offen l.2276. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
     ],
     [
      2289,
@@ -712,7 +712,7 @@
     [
      2569,
      2868,
-     "dokumentAblaufMelden : liste des échéances (laeuftAbListe), drossel par jour/Datenstand, lecture du Bestand des cloches, retrait des avis périmés par paquets de 50 l.2644 (seulement sur lecture sûre), cloches dispo:verwaltung et ma:<id> (Bestandsschutz maAblaufFaellig) envoyées en lot par melde l.2708 ; n'écrit pas state:verwaltung ; schonDa.delete l.2651 = Set en mémoire. einsatzFreigaben (lecture). urlaubStornieren : motif, mois clos (ou abwesenheitMonatsWache avec correction), branche orpheline (Freigabe hinfällig l.2774, cloche ma: l.2780), chemin normal : plan de storno, jours rendus par année, Freigabe hinfällig, sSet l.2840, cloche ma: urlaub-storno l.2853, Verlauf urlaub_storniert. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
+     "dokumentAblaufMelden : liste des échéances (laeuftAbListe), drossel par jour/Datenstand, lecture du Bestand des cloches, retrait des avis périmés par paquets de 50 l.2644 (seulement sur lecture sûre), cloches dispo:verwaltung et ma:<id> (Bestandsschutz maAblaufFaellig) envoyées en lot par melde l.2708 ; n'écrit pas state:verwaltung ; schonDa.delete l.2651 = Set en mémoire. einsatzFreigaben (lecture). urlaubStornieren : motif, mois clos (ou abwesenheitMonatsWache avec correction), branche orpheline (Freigabe hinfällig l.2774, cloche ma: l.2780), chemin normal : plan de storno, jours rendus par année, Freigabe hinfällig, sSet l.2840, cloche ma: urlaub-storno l.2853, Verlauf urlaub_storniert. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
     ],
     [
      2869,
@@ -742,7 +742,7 @@
     [
      3947,
      4121,
-     "Journal d'intentions de la cascade Austritt : intention l.4038, marques par branche, fermeture rendant les branches ouvertes. verwaltungKaskadenWiederaufnehmen rejoue la porte entière l.4099 et trace kaskade_wiederaufgenommen ; son appel dans OfflineLeiste n'est pas branché. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
+     "Journal d'intentions de la cascade Austritt : intention l.4038, marques par branche, fermeture rendant les branches ouvertes. verwaltungKaskadenWiederaufnehmen rejoue la porte entière l.4099 et trace kaskade_wiederaufgenommen ; son appel dans OfflineLeiste n'est pas branché. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   }
@@ -4835,17 +4835,17 @@
  "nonEcritures": [
   {
    "appels": [
-    "src/modules/verwaltung/medizinUrteil.js:181"
+    "src/modules/verwaltung/medizinUrteil.js:187"
    ],
    "raison": "RPC planbar_medizinisch de LECTURE (rend un oui/non par personne et jour), aucune écriture serveur"
   },
   {
    "appels": [
-    "src/modules/verwaltung/medizinUrteil.js:117",
-    "src/modules/verwaltung/medizinUrteil.js:189",
-    "src/modules/verwaltung/medizinUrteil.js:203",
-    "src/modules/verwaltung/medizinUrteil.js:211",
-    "src/modules/verwaltung/medizinUrteil.js:216"
+    "src/modules/verwaltung/medizinUrteil.js:118",
+    "src/modules/verwaltung/medizinUrteil.js:195",
+    "src/modules/verwaltung/medizinUrteil.js:209",
+    "src/modules/verwaltung/medizinUrteil.js:217",
+    "src/modules/verwaltung/medizinUrteil.js:222"
    ],
    "raison": "Set/Map.delete en mémoire (abonnés, file d'attente, cache des réponses) — pas une écriture"
   },

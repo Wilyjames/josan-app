@@ -22,7 +22,7 @@ import { FUNKTIONS_KATALOG } from "../../../lib/funktionen.js";
 import { dokumentRegel } from "../logic.js";
 import { lageFuerFunktion } from "../plansperreLage.js";
 import { medizinStand } from "../medizinUrteil.js";   // M10-B4 (04.12) : la Lage suit la réponse du serveur médical
-import { useSchreibWache } from "./schreibWache.js";
+import { useSchreibWache } from "./schreibWache.js"; import PlansperreHaupt from "./PlansperreHaupt.jsx";   // 23.12.2026 : l'interrupteur général et sa phrase
 import {
   STUFE, STUFE_LABEL, stufeVon, waehlbareStufen, typMitStufe, plansperreJeFunktionAn, PLANSPERRE_SCHALTER, zelleAufStandAn,
 } from "../plansperreFunktion.js";
@@ -39,7 +39,7 @@ const NICHT_GESENDET = "Nicht gesendet — die Sitzung war abgelaufen. Die Einga
 const Ic = ({ name, size }) => <span aria-hidden="true" style={{ display: "inline-flex", verticalAlign: "-0.15em", marginRight: "var(--sp-1)" }}><LinienIcon name={name} size={size} /></span>;
 const CHIP = { aus: "grau", hinweis: "blau", sperrt: "orange", streng: "rot", pflicht: "rot", ausgenommen: "grau" };
 
-export default function PlansperreJeFunktion({ vw: vwRoh = null, mitarbeiter = [], toast, einstellungen = null, akteur }) {
+export default function PlansperreJeFunktion({ vw: vwRoh = null, mitarbeiter = [], toast, einstellungen = null, akteur, rolle = "" }) {
   const vw = vwRoh && typeof vwRoh === "object" ? vwRoh : {};   // rendu hors ligne (audit-schirm-rendu) : sans magasin, l'écran se peint vide
   const an = plansperreJeFunktionAn();
   const wacheFehler = useSchreibWache("verwaltung", "dokumentTypSpeichern");
@@ -96,6 +96,7 @@ export default function PlansperreJeFunktion({ vw: vwRoh = null, mitarbeiter = [
       <div className="sec-h"><span className="sec-n">{secIkone("🚦")}</span>
         <span className="sec-t">{tt("PLANSPERRE — JE FUNKTION")}</span></div>
       <div className="sec-b">
+        <PlansperreHaupt typen={typen} mitarbeiter={mitarbeiter} maDokumente={vw.maDokumente} maFunktionen={vw.maFunktionen} einstellungen={einstellungen} rolle={rolle} toast={toast} />
         {/* BA-06 (11.11.2026) : la phrase ne montre plus la clé de l'interrupteur au lecteur — elle reste dans title/data-schalter (diagnostic). */}
         {!an && <div className="hint orange" role="status" data-testid="plansperre-schalter-aus" data-schalter={PLANSPERRE_SCHALTER} title={PLANSPERRE_SCHALTER}>
           🔒 {tt("Diese Einstellung ist noch nicht freigeschaltet: nur lesbar — die Sperre arbeitet wie bisher.")}</div>}

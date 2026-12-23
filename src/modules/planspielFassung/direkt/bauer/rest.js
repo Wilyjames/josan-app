@@ -3,17 +3,19 @@
 // Pflicht sind D1 (die Plätze der Dinge), KENN (Kennung → Platz) und die Stammdatei; jeder andere Teil darf fehlen: Dann steht hier sein letzter Wert von heute
 // (die Liste „Nicht gelesen“ nennt ihn mit seiner Uhrzeit, host/sagen.js), und ohne einen solchen steht er in D2.ng. Nach Mitternacht gilt kein Wert von gestern.
 import { berlin } from '../kontext.js'
-const GERN = ['BAU', 'VERLAUF', 'FAELLE', 'MOTOREN', 'STUNDEOUT', 'PROFILE', 'SIGNALE', 'ABLAEUFE', 'EINSTELLEN', 'KOMMTBAU', 'SZENBAU', 'DRAN']
+const GERN = ['BAU', 'VERLAUF', 'FAELLE', 'MOTOREN', 'STUNDEOUT', 'PROFILE', 'SIGNALE', 'ABLAEUFE', 'EINSTELLEN', 'KOMMTBAU', 'SZENBAU', 'DRAN', 'FRISTWERK']
 export const teil = {
   name: 'rest', braucht: ['D1', 'KENN', 'IQ'], gern: GERN, liefert: ['D2'], tabellen: ['uhr'],   // Tag und Woche; alles andere kommt durch die Teile
  
   async rechne(K) {
     const [{ restForm }, { d2Fuer }] = await Promise.all([import('../form/rest.js'), import('../form/ohneRecht.js')]), alt = (n) => { const x = K.letzte && K.letzte.get(n); return x && x.gelesen != null && berlin(x.gelesen).tag === K.heute ? x.wert : null }, da = (n) => (K.werte.has(n) ? K.werte.get(n) : alt(n)), { STUNDEOUT: STUNDE, KOMMTBAU: kommtH, SZENBAU: haltS, ...mehr } = Object.fromEntries(GERN.map((n) => [n, da(n)]))
-    const D2 = restForm({ D1: K.D1, KENN: K.KENN, mitarbeiter: K.IQ.mitarbeiter || [], heute: K.heute, kw: 'KW ' + K.kw, jetzt: K.jetzt, STUNDE, kommtH, haltS, ...mehr })
+    /* Die ganzen Ereignisse kommen nach allem anderen (teile/szenen.js): bis dahin sagt eine Zeile, dass sie laufen ; eine leere Liste kennt die Seite nicht */
+    const folgen = haltS == null && !!(K.spaet && K.spaet.has('SZERG')), haltJetzt = folgen ? { s: [['Ganze Ereignisse', [['jetzt', 'Sie werden gerade durchgespielt. Gleich stehen sie hier.', null, null, [], '', '']]]] } : haltS
+    const D2 = restForm({ D1: K.D1, KENN: K.KENN, mitarbeiter: K.IQ.mitarbeiter || [], heute: K.heute, kw: 'KW ' + K.kw, jetzt: K.jetzt, STUNDE, kommtH, haltS: haltJetzt, ...mehr })
     /* Ohne K1 stehen die Horizonte und Szenarien der Häuser da: Das wird gesagt */
-    for (const [n, wo] of [['KOMMTBAU', 'motor kommt'], ['SZENBAU', 'motor halt']]) if (da(n) == null) (D2.ng ||= []).push([wo, 'von jetzt an nicht neu gerechnet'])
+    for (const [n, wo] of [['KOMMTBAU', 'motor kommt'], ['SZENBAU', 'motor halt']]) if (da(n) == null) (D2.ng ||= []).push([wo, n === 'SZENBAU' && folgen ? 'wird gerade gerechnet' : 'von jetzt an nicht neu gerechnet'])
     if (da('DRAN') == null) (D2.ng ||= []).push(['wer ist dran', 'nicht gelesen: es steht das zuständige Profil da'])
-    if (K.erst) D2.wird = 1   // erster Schritt einer Öffnung (oeffnen.js): die Seite sagt „wird gelesen“ statt „nicht gelesen“
+    if (K.erst || folgen) D2.wird = 1   // auch ohne die Ereignisse ist die Öffnung nicht zu Ende: sonst meldete die Seite ihr Kommen als Änderung ; erster Schritt einer Öffnung (oeffnen.js): die Seite sagt „wird gelesen“ statt „nicht gelesen“
     return { D2: d2Fuer(D2, K.profil) }   // Beträge nur mit dem Recht der App darauf (ich.js)
   },
 }

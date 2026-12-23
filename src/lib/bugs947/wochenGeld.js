@@ -58,7 +58,7 @@
 //  autorite devrait trancher, et elle n'est pas dans cet ecran.
 // ============================================================
 import { clean } from "../format.js";
-import { isRegStorno, registerNummern } from "../geld.js";
+import { isRegStorno, registerNummern, gutschriftenMindern } from "../geld.js";
 import { inWoche } from "./wochenFinden.js";
 
 // ------------------------------------------------------------
@@ -136,11 +136,14 @@ export function wochenEinnahmen({fin,rechnreg,anrs,montag}={}){
   if(!ziel.size)return 0;
   const rows=(rechnreg&&rechnreg.rows)||[];
   const lebend=registerNummern(rows);
+  // 23.12.2026 : la Gutschrift mindert ici comme dans la Rentabilité et Finanzen (même règle, geld.js) — l'écran disait 2.400 € à côté de 1.900 €.
+  const gut=gutschriftenMindern(rows);
   let s=0;
   rows.forEach(r=>{
     if(!r||isRegStorno(r.status))return;
     if(!anrsDerZeile(r).some(a=>ziel.has(a)))return;
-    s+=anteil(r,+r.eingNetto||0,mo);});
+    s+=anteil(r,(+r.eingNetto||0)-(gut.jeZeile.get(r)||0)/100,mo);});
+  gut.ohneBezug.forEach(o=>{if(anrsDerZeile(o.row).some(a=>ziel.has(a)))s-=anteil(o.row,o.ct/100,mo);});
   ((fin&&fin.rechnungen)||[]).forEach(r=>{
     if(!r)return;
     // n°280 : le numero vit dans le registre, le registre l'a deja compte.
