@@ -7,7 +7,9 @@ import { fallenFuer, wortFuer, lochIn } from '../hilfe/luecke.js'
 import { mitMeldungen } from '../hilfe/innenLauf.js'
 import { lesungFuerAutopilot } from '../autopilotLesung.js'
 import { laufen } from '../lauf.js'
+import { dauerlaufNeu } from '../dauerlauf.js'
 import { kontextNeu } from '../kontext.js'
+import { sagen } from '../../host/sagen.js'
 import { schalterLeserSetzen } from '../../../../lib/schalterKarte.js'
 import { leseFehlerMelden, leseFehlerFrei, _leseFehlerVergessen } from '../../../../lib/leseFehler.js'
 
@@ -70,6 +72,17 @@ describe('der Rest der Kette', () => {
   it('ein Teil, der eine gefallene Lesung verschweigt, fällt weiter ganz', async () => {
     const t = { name: 't', braucht: [], liefert: ['T'], tabellen: ['app_state#state:a', 'app_state#state:b'], rechne: async (K, { luecke }) => { for (const k of ['state:a', 'state:b']) leseFehlerMelden(k, { status: 503, message: 'aus' }); luecke(['state:a']); return { T: 1 } } }
     expect((await laufen(K0(0), [t])).bericht[0]).toMatchObject({ zustand: 'fehler', kopie: ['state:a', 'state:b'] })
+  })
+  it('Dauerlauf: ein Haus mit Lücke wird von selbst nachgelesen, sobald der Schlüssel wieder da ist, und nur die Betroffenen', async () => {
+    const st = []; let min = 0; const d = dauerlaufNeu({ teile: [quelle, teil], kontext: async (alt) => K0(min++, alt), fertig: (s) => { st.push(s) }, wiederMs: [30, 30, 30], ruheMs: 0, atmen: null, fenster: false })
+    await d.start(); aus.add('state:fuelwk'); d.geaendert(['app_state#state:fuelwk']); await warte(60); expect(lochIn(d.stand().K.BAU)).toEqual(['Kraftstoff'])
+    d.geaendert(['app_state#state:dispomsgs']); await warte(60); expect(lochIn(d.stand().K.BAU)).toEqual(['Kraftstoff'])   // ein anderer Durchgang vergisst die Lücke nicht
+    aus.clear(); stand = 3; gelesen = []; await warte(120); expect(lochIn(d.stand().K.BAU)).toEqual([]); expect(d.stand().K.BAU.finanzen.m.stand).toBe(3); expect(gelesen).not.toContain('material')
+    const n = st.length; await warte(80); expect(st.length).toBe(n); d.halt()
+  })
+  it('die Seite nennt, was fehlt, mit der Uhr; ohne Lücke nichts', () => {
+    const e = { name: 'bau', zustand: 'fertig', kopie: ['state:fuelreq'], gehalten: { worte: ['Kraftstoff-Anfragen'], seit: J } }
+    expect(sagen([e], [teil], new Map([['bau', J + M]]))).toEqual([{ was: 'Kraftstoff-Anfragen', grund: 'keine Antwort vom Server', stand: new Date(J).toISOString() }]); expect(sagen([{ name: 'bau', zustand: 'fertig' }], [teil], new Map())).toEqual([])
   })
   it('der Autopilot entscheidet nichts auf einem Haus von vorhin', () => {
     const t = [{ name: 'bau', braucht: [], liefert: ['BAU'], tabellen: [] }, { name: 'f', braucht: ['BAU'], liefert: ['FAELLE'], tabellen: [] }], K = K0(0); for (const [n, w] of [['BAU', { fuhrpark: { m: {}, fehlt: ['Tankanfragen'], seit: J } }], ['FAELLE', []]]) { K.werte.set(n, w); K.zeiten.set(n, J) }
