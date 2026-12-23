@@ -69,6 +69,8 @@ function ladeKonfig() {
       if (error || !Array.isArray(data)) { if (!konfig) konfigSetzen(null); return tot; }   // L-REFUS-6 · T-03 (11.11) : une relecture TOMBÉE (réseau, 5xx) garde la carte déjà lue — sinon 5 min en « kv » en pleine session (lecture ET écriture changent de chemin)   // 30.10 K1-ABGEMELDET-POLL : `true` (401) arrête la relecture, cf. ./sitzungsPoll.js
       const zeile = (k) => data.find((z) => z && z.key === k);
       konfigSetzen((zeile("read_from") && zeile("read_from").value) || null);   schalterMerken((zeile("read_from") && zeile("read_from").value) || null); bootSchalterMerken((zeile("read_from") && zeile("read_from").value) || null);   // off-l-03 ③ : la dernière valeur LUE des interrupteurs « hors ligne » reste sur l'appareil
+      if (konfig && konfig["perf:start_motoren_1223"] === "an") import("../lib/motorReihe1223.js").then((m) => m.verkehrZaehlen(supabase)).catch(() => {});   // Z5 23.12 : les surveillants partent quand l'écran a fini de lire
+      if (konfig && konfig["perf:start_lesen_1223"] === "an") import("../lib/startLesen1223.js").then((m) => m.startFensterAuf(supabase)).catch(() => {});   // Z5 23.12 : le démarrage ne redemande pas ce qu'il vient de lire
       spiegelStandSetzen(zeile("kv_spiegel") ? zeile("kv_spiegel").value : null); kollisionSpurSetzen(zeile("kollision_spur") ? zeile("kollision_spur").value : null); schreibQuittungTeamSetzen(zeile("schreib_quittung") ? zeile("schreib_quittung").value : null); return data;   // Vereinigung (K3-QCM-2, Nachzug auf r363.3m) : der Schalter der Schreibquittung vom Train UND das `return data` der Welle — die Boot-Lesung gibt ihre Zeilen weiter (appConfigZeilen, R5)
     } catch { /* app_config indisponible : on reste sur 'kv' */ }
   };

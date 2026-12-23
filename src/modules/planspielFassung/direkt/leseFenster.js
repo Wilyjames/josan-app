@@ -29,7 +29,7 @@ const LESER = new Set(FENSTER_LESER), liest = (name) => istLeseRpc(name) || LESE
 // Le magasin, les semaines et les documents déjà lus restent justes ; tout le reste est oublié. Prouvé sur le corps des fonctions (banc PGlite).
 export const SCHREIBT_NUR_AUFTRAG = Object.freeze(["zwilling_auftrag_anlegen"])
 export const OHNE_AUFTRAG = Object.freeze(["kv_tabellen_lesen", "kv_tabellen_lesen_versioniert", "app_state_eigen_lesen", "app_state_eigen_viele_lesen", "plan_wochen_lesen", "dokumente_koepfe_stand_seit", "tagesbericht_team", "lohnkosten_je_baustelle"])
-const bleibt = new RegExp(`/rest/v1/(app_state|plan_wochen|rpc/(${OHNE_AUFTRAG.join("|")}))(\\?| |$)`), nurAuftrag = (u) => { const m = /\/rest\/v1\/rpc\/([A-Za-z0-9_]+)/.exec(String(u || "")); return !!m && SCHREIBT_NUR_AUFTRAG.includes(m[1]) }
+const bleibt = new RegExp(`/rest/v1/(app_state|plan_wochen|rpc/(${OHNE_AUFTRAG.join("|")}))(\\?| |$)`), nurAuftrag = (u, eigene) => { const m = /\/rest\/v1\/rpc\/([A-Za-z0-9_]+)/.exec(String(u || "")); return !!m && (SCHREIBT_NUR_AUFTRAG.includes(m[1]) || (!!eigene && eigene.includes(m[1]))) }
 
 const offen = new WeakMap()   // client.rest → fenêtre
 const kopfText = (h) => {
@@ -38,19 +38,19 @@ const kopfText = (h) => {
   return aus.sort().join("&")
 }
 /** La clé d'une lecture, ou null : la requête n'est pas une lecture (ou pas lisible d'ici) et doit partir telle quelle. */
-export function leseSchluessel(u, o = {}) {
+export function leseSchluessel(u, o = {}, mehr = null) {   // `mehr` : des lectures en plus, dites par celui qui ouvre la fenêtre (lib/startLesen1223.js)
   if (u && typeof u === "object" && "method" in u) return null   // un objet Request : son corps n'est pas lisible sans le consommer
   const url = String(u || ""), art = String(o.method || "GET").toUpperCase(), rpc = /\/rest\/v1\/rpc\/([A-Za-z0-9_]+)/.exec(url)
-  if (art === "GET" || art === "HEAD" || (art === "POST" && rpc && liest(rpc[1]))) {
+  if (art === "GET" || art === "HEAD" || (art === "POST" && rpc && (liest(rpc[1]) || (mehr && mehr.includes(rpc[1]))))) {
     if (o.body != null && typeof o.body !== "string") return null
     const k = kopfText(o.headers); return k == null ? null : `${art} ${url} ${o.body || ""} ${k}`
   }
   return null
 }
-const istLesend = (u, o = {}) => leseSchluessel(u, o) != null || /^(GET|HEAD|OPTIONS)$/i.test(String((u && u.method) || o.method || "GET"))
+const istLesend = (u, o = {}, mehr = null) => leseSchluessel(u, o, mehr) != null || /^(GET|HEAD|OPTIONS)$/i.test(String((u && u.method) || o.method || "GET"))
 
-/** Ouvre la fenêtre sur ce client Supabase. → { zu(), vergessen(), stand() } */
-export function leseFensterAuf(sb, { jetzt = Date.now } = {}) {
+/** Ouvre la fenêtre sur ce client Supabase. → { zu(), vergessen(), stand() }. `leser` : des lectures de plus ; `nurZwilling` : des écritures de plus qui, comme SCHREIBT_NUR_AUFTRAG, laissent le magasin intact. Celui qui ouvre décide. */
+export function leseFensterAuf(sb, { jetzt = Date.now, leser = null, nurZwilling = null } = {}) {
   const rest = sb && sb.rest
   if (!rest || typeof rest.fetch !== "function") return { zu() {}, vergessen() {}, stand: () => ({ netz: 0, geteilt: 0 }) }
   let f = offen.get(rest)
@@ -60,10 +60,10 @@ export function leseFensterAuf(sb, { jetzt = Date.now } = {}) {
     let geschlossen = false
     const lesen = (u, o) => {
       if (geschlossen) return echt(u, o)   // un autre (dispoteam/teamBuendel.js) s'est posé PAR-DESSUS pendant le passage : on ne peut plus se retirer, on se tait
-      const k = leseSchluessel(u, o)
+      const k = leseSchluessel(u, o, leser)
       if (k == null) {
-        z.netz++; if (istLesend(u, o)) return echt(u, o)
-        const weg = nurAuftrag(u) ? () => { for (const x of [...merk.keys()]) if (!bleibt.test(x)) merk.delete(x) } : vergessen
+        z.netz++; if (istLesend(u, o, leser)) return echt(u, o)
+        const weg = nurAuftrag(u, nurZwilling) ? () => { for (const x of [...merk.keys()]) if (!bleibt.test(x)) merk.delete(x) } : vergessen
         weg(); const p = echt(u, o); if (p && typeof p.then === "function") p.then(weg, weg); return p
       }
       let e = merk.get(k)
