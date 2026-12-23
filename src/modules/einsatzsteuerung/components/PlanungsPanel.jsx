@@ -20,10 +20,10 @@
 // ============================================================
 import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useEffect, useMemo, useRef, useState } from "react"; import { medizinVorab, medizinVerdeckt, medizinStand } from "../../verwaltung/medizinUrteil.js";   // DROITS-FUITES B2 tour 2
 import { tt } from "../../../i18n.js";
-import { wochenVorschlag, zuTun, vorschlagGruende, uebergangenText, offenText, ZU_TUN } from "../../../lib/planung/wochenVorschlag.js";
+import { wochenVorschlag, vorschlagLauf, zuTun, vorschlagGruende, uebergangenText, offenText, ZU_TUN } from "../../../lib/planung/wochenVorschlag.js";
 // 02.10.2026 · Wortlaut 340 — les lots E, F et G du concept (sections 6, 7, 8).
-import { ersatzVorschlag, fehlendeAdressen, stundenText } from "../../../lib/planung/wochenLots.js";
-import PlanungsVergleich from "./PlanungsVergleich.jsx";
+import { ersatzVorschlag, ersatzLauf, fehlendeAdressen, stundenText } from "../../../lib/planung/wochenLots.js";
+import PlanungsVergleich from "./PlanungsVergleich.jsx"; import { inRuhe } from "../../../lib/planung/inRuhe.js"; import { planenSmartAn } from "../../planenSmart/schalter.js"; import { richterHolen } from "../../planenSmart/planung/laden.js"; import { MachbarKopf, ZuBestaetigen } from "../../planenSmart/planung/Machbar.jsx";   // S6-PLANEN (josan:zwilling_eins_1223, AUS : rien ne change)
 // 07.10.2026 · Wortlaut 379 : la liste « Zu tun » se range au lieu d'énumérer.
 import { zuTunGruppieren, funktionenText, ZU_TUN_FILTER } from "../../../lib/planung/zuTunGruppen.js";
 // Lot H (section 9) : « Plane Hanau am Montag, 22 bis 6, eine SA und zwei SI ».
@@ -98,6 +98,8 @@ export default function PlanungsPanel({
   //  quand on désactive la fonction ». Le panneau qui se remonte (retour d'un
   //  autre écran, rechargement) RETROUVE le brouillon d'un Zwilling encore
   //  actif sur cette semaine (zwillingBlase.js), au lieu de repartir vide.
+  const [smart] = useState(planenSmartAn);   // S6-PLANEN : lue une fois au montage
+  const matrix = (einstellungen && einstellungen.matrix) || null, laufNr = useRef(0);
   const zwillingStart = () => {
     const bl = zwillingBlaseLesen();
     if (!bl || !week || bl.tag !== week.tag || typeof ctxFuer !== "function" || !Array.isArray(bl.kaesten) || !bl.kaesten.length) return null;
@@ -106,6 +108,7 @@ export default function PlanungsPanel({
     const umfang = bl.d != null
       ? { art: "schicht", tage: [bl.d], kaesten: [bi], d: bl.d, baustelle }
       : { art: "baustelle", kaesten: bl.kaesten, baustelle };
+    if (smart) return { tag: week.tag, umfang, r: null, rechnet: true };   // S6 : un brouillon retrouvé passe d'abord par le juge (effet plus bas)
     return { tag: week.tag, umfang,
       r: wochenVorschlag({ week, ctxFuer, gewichte, tage: umfang.tage || null, kaesten: umfang.kaesten || null }) };
   };
@@ -155,13 +158,17 @@ export default function PlanungsPanel({
   // `umfang` : { art:"woche"|"tag"|"schicht"|"baustelle", tage?, kaesten?, d?, baustelle? }.
   const vorschlagen = async (umfang = { art: "woche" }) => {   // B2 tour 2 ⑦ : sans les pièces médicales, on attend le oui / non du serveur (« wird geprüft »), puis on juge
     setStand({});
-    const u = umfang && umfang.art ? umfang : { art: "woche" }; const bauen = () => wochenVorschlag({ week, ctxFuer, gewichte, tage: u.tage || null, kaesten: u.kaesten || null });
+    const u = umfang && umfang.art ? umfang : { art: "woche" }; const nr = ++laufNr.current;
+    const bauen = !smart ? () => wochenVorschlag({ week, ctxFuer, gewichte, tage: u.tage || null, kaesten: u.kaesten || null })
+      : async () => inRuhe(vorschlagLauf({ week, ctxFuer, gewichte, tage: u.tage || null, kaesten: u.kaesten || null, richter: await richterHolen({ matrix }) }), { abgebrochen: () => nr !== laufNr.current });
+    if (smart) { setEntwurf({ tag: wochenTag, umfang: u, r: null, rechnet: true }); setReiter("vorschlag"); setTiroir(true); }
     if (medizinVerdeckt()) { setEntwurf({ tag: wochenTag, umfang: u, r: null, prueft: true }); setReiter("vorschlag"); setTiroir(true); } let fertig; try { fertig = await medizinVorab(bauen); } catch (e) { console.warn("[planung] vorschlag", e); setEntwurf({ tag: wochenTag, umfang: u, r: null, prueft: false, fehler: true }); return; } setEntwurf({ tag: wochenTag, umfang: u,   // revue 11.11 : un calcul qui lève ne laisse plus « wird geprüft » à l'écran
       r: fertig });
     setReiter("vorschlag");
     setTiroir(true);
   };
   const umfang = entwurf && entwurf.tag === wochenTag ? entwurf.umfang : null;
+  useEffect(() => { if (smart && entwurf && entwurf.rechnet && !laufNr.current) vorschlagen(entwurf.umfang); }, []);   // eslint-disable-line react-hooks/exhaustive-deps -- S6 : le brouillon retrouvé, une fois
   const umfangText = (u) => {
     if (!u || u.art === "woche") return tt("die ganze Woche");
     const tag = u.d != null && week ? tagText(isoAus(week, u.d), sprache) : "";
@@ -268,7 +275,7 @@ export default function PlanungsPanel({
   // ---- lot E : « Ersatz vorschlagen », là où le conflit se voit ----
   const ersatzZeilen = ersatz.tag === wochenTag ? ersatz.zeilen : {};
   const ersatzSuchen = async (p) => {   // B2 tour 2 ⑦ : la porte juge après le oui / non du serveur
-    let e; try { e = await medizinVorab(() => ersatzVorschlag({ week, ctxFuer, gewichte, punkt: p })); } catch (err) { console.warn("[planung] ersatz", err); e = { gemessen: false }; }   // revue 11.11 : l'échec se dit (« ließ sich nicht berechnen »)
+    let e; try { e = await medizinVorab(smart ? async () => inRuhe(ersatzLauf({ week, ctxFuer, gewichte, punkt: p, richter: await richterHolen({ matrix }) })) : () => ersatzVorschlag({ week, ctxFuer, gewichte, punkt: p })); } catch (err) { console.warn("[planung] ersatz", err); e = { gemessen: false }; }   // revue 11.11 : l'échec se dit (« ließ sich nicht berechnen »)
     setErsatz((alt) => ({ tag: wochenTag, zeilen: { ...(alt.tag === wochenTag ? alt.zeilen : null), [schluessel(p)]: e } }));
   };
   const ersetzen = async (p, name) => {
@@ -469,8 +476,8 @@ export default function PlanungsPanel({
                         <p className="pa2-gruende" data-anker="planung.ersatz-kosten">
                           {e.kosten.minuten == null ? tt("Schichtdauer nicht lesbar.")
                             : `${tt("Diese Woche")}: ${stundenText(e.kosten.wocheVorher)} → ${stundenText(e.kosten.wocheNachher)}.`}
-                          {" "}{tt("Kilometer und Unterkunft: nicht berechnet.")}
-                        </p>
+                          {smart ? null : <>{" "}{tt("Kilometer und Unterkunft: nicht berechnet.")}</>}
+                        </p>{smart ? <ZuBestaetigen fakten={e.zeile.fakten} /> : null}
                         <div className="pa2-akt">
                           <button type="button" className="pa2-btn pa2-btn-stark" data-anker="planung.ersetzen"
                             disabled={!onUebernehmen}
@@ -596,7 +603,7 @@ export default function PlanungsPanel({
             </div>
           ) : null}
           {r && umfang ? <p className="pa2-hinweis" data-anker="planung.vorschlag-umfang">{tt("Vorschlag für")}: {umfangText(umfang)}</p> : null}
-          {!r ? <p className="pa2-stumm">{entwurf && entwurf.prueft && entwurf.tag === wochenTag ? tt("Pflichtnachweise werden geprüft …") : entwurf && entwurf.fehler && entwurf.tag === wochenTag ? tt("Der Vorschlag ließ sich nicht berechnen.") : tt("Noch kein Vorschlag. „Woche vorschlagen“ füllt die offenen Posten als Entwurf.")}</p>
+          {!r ? <p className="pa2-stumm">{entwurf && entwurf.rechnet && entwurf.tag === wochenTag ? tt("Josan prüft Zeiten, Fahrzeug, Fahrt und Bett …") : entwurf && entwurf.prueft && entwurf.tag === wochenTag ? tt("Pflichtnachweise werden geprüft …") : entwurf && entwurf.fehler && entwurf.tag === wochenTag ? tt("Der Vorschlag ließ sich nicht berechnen.") : tt("Noch kein Vorschlag. „Woche vorschlagen“ füllt die offenen Posten als Entwurf.")}</p>
             : !r.gemessen ? <p className="pa2-stumm">{tt("Der Plan ist noch nicht gelesen.")}</p>
               : !r.zeilen.length ? <p className="pa2-stumm">{tt("Für diese Woche ist nichts offen.")}</p>
                 : (<>
@@ -604,7 +611,7 @@ export default function PlanungsPanel({
                     {r.zahl.vorgeschlagen} / {r.zahl.offen} {tt("offene Posten haben einen Vorschlag.")}
                     {r.zahl.leer ? ` ${r.zahl.leer} ${tt("bleiben offen.")}` : ""}
                   </p>
-                  {r36W ? <LueckeStunden luecke={lueckeInStunden(r.zeilen.filter((z) => !z.vorschlag))} /> : null}<AbdeckungSoll week={week} zeilen={r.zeilen} /><AlleVorschlaege zeilen={r.zeilen.filter((z) => !z.vorschlag || !stand[schluessel(z)])} />{(r36W ? r36W.map((w) => w.zeile) : r.zeilen).map((z, zi) => {
+                  {smart ? <MachbarKopf r={r} /> : null}{r36W ? <LueckeStunden luecke={lueckeInStunden(r.zeilen.filter((z) => !z.vorschlag))} /> : null}<AbdeckungSoll week={week} zeilen={r.zeilen} /><AlleVorschlaege zeilen={r.zeilen.filter((z) => !z.vorschlag || !stand[schluessel(z)])} />{(r36W ? r36W.map((w) => w.zeile) : r.zeilen).map((z, zi) => {
                     const s = stand[schluessel(z)] || null;
                     return (
                       <article key={schluessel(z)} className={"pa2-karte" + (s && s.name ? " pa2-karte-fest" : "")} data-anker="planung.vorschlag-zeile">
@@ -621,7 +628,7 @@ export default function PlanungsPanel({
                             </p>
                             <p className="pa2-gruende" data-anker="planung.vorschlag-gruende">
                               {vorschlagGruende(z.fakten, tt).map((g) => g.text).join(" · ")}
-                            </p>
+                            </p>{smart ? <ZuBestaetigen fakten={z.fakten} /> : null}
                             {!nurLesen && !(s && s.name) && !(s && s.abgelehnt) ? (
                               <div className="pa2-akt">
                                 <button type="button" className="pa2-btn pa2-btn-stark" data-anker="planung.uebernehmen"
@@ -676,7 +683,7 @@ export default function PlanungsPanel({
       ) : null}
 
       {reiter === "vergleich" ? (
-        <PlanungsVergleich week={week} ctxFuer={ctxFuer} gewichte={gewichte} vorschlag={r}
+        <PlanungsVergleich week={week} ctxFuer={ctxFuer} gewichte={gewichte} vorschlag={r} smart={smart} matrix={matrix}
           tagText={(iso) => tagText(iso, sprache)} />
       ) : null}
 

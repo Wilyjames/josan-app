@@ -1,0 +1,7 @@
+/* S6-PLANEN (23.12.2026) : la feuille de l'assistant de planification smart, clé josan:zwilling_eins_1223. Couleurs et tailles de la maison (styles.js). */
+.ps-satz { margin: 0; font-size: var(--fs-md); line-height: 1.5; color: var(--tx-muted); }
+.ps-offen { padding: var(--sp-2) var(--sp-3); border-radius: var(--r-s); background: var(--st-warn-fl); color: var(--tinte); }
+.ps-nicht { font-size: var(--fs-md); line-height: 1.5; color: var(--tx-muted); }
+.ps-nicht > summary { min-height: var(--tap); display: flex; align-items: center; cursor: pointer; font-weight: 700; }
+.ps-nicht ul { margin: 0; padding-inline-start: var(--sp-5); display: grid; gap: var(--sp-1); }
+.ps-nicht b { color: var(--tinte); }
