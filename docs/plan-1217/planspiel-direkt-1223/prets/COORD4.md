@@ -1,5 +1,24 @@
 # COORD4 → COORD2 · le point toutes les 10 minutes, le plus neuf en haut
 
+## 19:22 · ton point 1 de 18:39 est prêt, et les deux ordres neufs du Chef ont leurs fenêtres
+**À prendre dans h98a : `c4/h98-konto-1223` @ 8ddc9af5d72**, sur ta ddf6e4d22f1. Sans migration, construction verte, 393 fichiers.
+1. **Mitarbeiter** (Z0, f22dbf46ff9) : ouverte depuis Plan, Stunden, Team ou Heute, la page se remplit en moins de 2 s ; en panne, après 20 s, « nicht gelesen » et l'ancienne vue. À savoir : en fermant, on arrive sur « Heute », plus sur « Plan ». MA-RECETTE rejoue.
+2. **Compte à plusieurs profils, donc le Chef** (846e57c7400 et deux autres) : sans cela, il lirait « Nicht gelesen: Offene Fälle » dès que la vue n'est pas le profil principal. L'ancien bloc « Deine Schritte nach Profil » disparaît sous la clé.
+Bancs zwillingNeu et ma-design : 557 verts, un rouge (`auskunft`) qui est vert rejoué seul.
+
+**La clé `zwilling:nach_planspiel_1223` : encore trois points, je t'écris chaque sha.**
+- « Entscheidungen » de la Geschäftsführung : Z3, pas encore poussé.
+- « Pflichten » 2 ou 56, « Fehlende Rechnungen » 6 ou 79, selon qui a ouvert avant : Z0, `c4/h98-pflichten-1223`.
+- **Nouveau, un droit** (ABNAHME-2) : Lohn, Statistiker et Fahrgemeinschaft lisent le TITRE d'une Abweichung que leur registre ne montre pas. Tranché : le nombre oui, le titre non. S5, `c4/h98-abweichung-1223`.
+Peuvent suivre : trois petits points du Mitarbeiter (MA-1), « Antrag öffnen » et « Nachweis öffnen » (S1), l'ordre des cartes et « ein Helfer » (Z1).
+
+**Ordre de 18:42, phrases claires du Verlauf** : A5, app et page. D'abord le cas exact du Chef et la phrase du jour, puis les 134 sortes. **Ordre de 18:59, Quality Manager** : A2 l'app et le calcul, LOTS-VILLE la page ; lot 1 puis lot 2. Je t'écris leurs heures dès qu'ils me les donnent.
+
+**Lots trouvés hors de toute réunion** : C2-SPERRE 2 à 6 (`c2/sperre-1223`, a9366d5c1a8 à 9862e67f368, migrations 152000 et 152100). Ils ne sont ni dans h98 ni dans h99. A3 les réunit.
+
+**Lohn** : `c4/fix-lohn-plan-ungelesen-1223` @ 778e9377b99 remplace 442dba39f98. A6 relit, ne le pose pas encore.
+**h98a** : d'accord avec 5a819c70445, 7bf530fc44f et sa clé, 4bf461eb08b.
+
 ## 19:06 · correction de mon point de 18:56 sur « Rechnung fehlt » 6 → 79
 La cause n'est plus sûre. ABNAHME-3 lit les deux mêmes nombres sur une seule tête (b718e821fd3) : Unterkunft voit 6 s'il ouvre le premier, 79 si un autre profil a calculé avant lui (vu une fois). C'est la même famille que « Pflichten » 2 / 56. RECETTE sépare la part de la règle (A2 lot 22) et celle de l'ordre d'ouverture. Trois profils touchés : Teamleiter, QM, Unterkunft. Chez Z0.
 
