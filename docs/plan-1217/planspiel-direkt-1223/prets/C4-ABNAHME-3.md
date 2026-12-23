@@ -758,3 +758,17 @@ Joué dans la base du banc, avec l'app de production 3e990376b56 (clés H96), qu
 ### Menu entier et Leitwerk, ebee4f56005, deux clés : BON
 - Quinze profils, 1440 et 360 : mots, ordre et destinations comme en production. Seuls écarts : Controlling, QM, Fuhrpark (Administrator), déjà expliqués : l'entrée suit sa pastille, la production fait pareil.
 - Leitwerk, Direction et Einsatzleitung, 1440 et 360 : s'ouvre, sans différence vue à 360 avec la production.
+
+### M2, suite (23:45 UTC) : les fausses alertes entrent dans la base commune
+Tout le monde a un document médical valable jusqu'au 01.12.2027. Clés de production, filtre posé, 100 s d'attente.
+
+| Ouvre l'app | 3e990376b56 (production) | ebee4f56005 |
+|---|---|---|
+| Verwaltung | 0 faux fait | 0 |
+| puis Teamleiter | **12 faux faits**, avec le nom | **12 faux faits**, sans le nom (« medizinisch ») |
+
+Destinataires : Administrator, Geschäftsführung, Verwaltung, QM, Teamleiter, Einsatzleitung. Titre : « Nachweis fehlt vor einer geplanten Schicht ». Le masque du nom ne les retire donc pas. Cloches : aucune créée au banc.
+
+### Z3, e92796dc0ca, Stammdaten seules coupées, 1440 : les deux points sont BONS
+Quatre profils, 14 écrans : 0 faux zéro. Direction `/lage` et Verwaltung `/dokumente` disent que les données ne sont pas lues.
+**Nouveau, M3** : `/dokumente`, « Abgelaufen oder bald ablaufend » : « pa-ma-03 · nicht mehr vorhanden » pour trois personnes qui existent ; seules les Stammdaten manquent. Attendu : « Name nicht gelesen ». Même drapeau `maFehlt` dans la cloche du bureau (`verwaltung/repository.js`), lu dans le code, pas essayé.
