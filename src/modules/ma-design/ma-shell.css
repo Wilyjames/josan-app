@@ -252,7 +252,7 @@ html[data-theme=dark][data-maapp] .frage-bg,[data-theme=dark] .maapp .modal-bg.m
 /* MA-3 23.12 : le nom et son champ sont UN cadre ; il était coupé entre les deux, et le champ de date plus étroit que son nom */
 .maapp.maapp .modal .lbl:has(+.inp,+textarea,+select){margin-bottom:0}
 .maapp.maapp .modal .lbl+.datum-feld.inp{display:flex;width:100%}
-.maapp.maapp .jw.mx-inp2>.jw-knopf{padding-block:var(--sp-2)}   /* deux lignes de texte ne touchent plus les bords */
+.maapp.maapp .jw.mx-inp2{height:auto}.maapp.maapp .jw.mx-inp2>.jw-knopf{height:auto;padding-block:var(--sp-2)}.maapp.maapp .jw.mx-inp2:not(.mx-prof-font)>.jw-knopf{min-height:46px}.maapp .dta-knopf{width:var(--mx-ziel);height:var(--mx-ziel)}   /* deux lignes de texte ne touchent plus les bords */
 /* Bautagebuch : ✕ de 11 de large, seul sous les deux champs ; il vient à côté, à 44 */
 .maapp.maapp .mx-fld .mx-prof-add{display:grid;grid-template-columns:minmax(0,1fr) var(--mx-ziel);gap:var(--sp-1) var(--sp-2);align-items:center;padding-block:var(--sp-1)}
 .maapp.maapp .mx-fld .mx-prof-add>input{grid-column:1}
