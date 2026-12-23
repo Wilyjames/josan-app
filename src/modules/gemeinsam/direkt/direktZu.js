@@ -9,6 +9,7 @@
 export const DIREKT_ZU = "ui:direkt_zu_1223";
 
 const A = (x) => `[data-anker="${x}"]`, tb = (k) => `${A(`zentrale.tagesbericht.${k}`)}, .tb-werkzeug [data-reiter="${k}"]`, qm = (k) => A(`zentrale.qualitaet.${k}`), co = (k) => A(`zentrale.statistik.${k}`);
+const g = (x) => A(`zentrale.${x}`), LISTE = `${A("zwilling.modul-band")} [data-geste="liste"]`;
 const ST = A("tagesbericht.netz.steuerung"), VB = A("tagesbericht.netz.verbindungen");
 const NETZ = [tb("ablauf"), '[data-ansicht="mehr"]', A("digzw.experten.auf")], STEUER = [...NETZ, `${ST} > div > [aria-expanded]`];
 const stamm = (k) => [tb("stamm"), `[role="tab"][data-reiter="${k}"]`], gruppe = (k) => [...STEUER, `[data-steuerung-gruppe="${k}"] > div > [aria-expanded]`], verb = (k) => [...NETZ, `${VB} > div > [aria-expanded]`, `[data-verbindung-gruppe="${k}"] > div > [aria-expanded]`];
@@ -44,8 +45,44 @@ export const ZIELE = Object.freeze({
     z("belege", "Belege hinter dem Erlös", "defizit", [co("defizit"), A("wirtschaft.erloes.fakturiert.herkunft-schalter")]),
     z("datev", "DATEV-Konten einstellen", "rentab", [co("rentab"), A("statistik.datev-einstellungen")]),
     z("kontenrahmen", "Kontenrahmen wählen (SKR03, SKR04)", "rentab", [co("rentab"), A("statistik.datev-einstellungen"), `${A("statistik.datev-kontenrahmen")}[aria-expanded]`]),
-    z("ansteht", "Was im Controlling ansteht", "finanzen", [co("finanzen"), '[data-anker="zwilling.modul-band"] [data-geste="liste"]']),
+    z("ansteht", "Was im Controlling ansteht", "finanzen", [co("finanzen"), LISTE]),
     z("hinweise", "Hinweise von Josan", "finanzen", [co("finanzen"), A("josan-band-zeile")]),
+  ]),
+  planung: Object.freeze([
+    z("eingang", "Eingang im Postfach", "postfach", [g("planung.postfach"), '[data-testid="ln-postfach.sicht-eingang"]']),
+    z("zeitraum", "Nachweise nach Zeitraum", "postfach", [g("planung.postfach"), A("ln-postfach.sicht-zeitraum")]),
+    z("deckung", "Fehlende Nachweise je Baustelle", "postfach", [g("planung.postfach"), A("ln-postfach.sicht-deckung")]),
+    z("projekte", "Postfach je Projekt", "postfach", [g("planung.postfach"), '[data-testid="ln-postfach.sicht-projekte"]']),
+    z("baustelle", "Baustelle im Postfach wählen", "postfach", [g("planung.postfach"), `${A("postfach")} .jw-knopf[aria-expanded]`]),
+    z("dossiers", "Dossiers der Baustellen", "datencenter", [g("planung.datencenter"), A("datencenter.blick.dossiers")]),
+    z("klaeren", "Unterlagen klären", "datencenter", [g("planung.datencenter"), A("datencenter.blick.situationen")]),
+    z("person", "Notation zu einer Person", "notation", [g("planung.notation"), `${A("notation")} .jw-knopf[aria-expanded]`]),
+  ]),
+  kraftstoff: Object.freeze([
+    z("ausgabe", "Ausgabe und Rückgabe", "eingang", [g("kraftstoff.eingang"), A("kraftstoff.reiter-ausgabe-rueckgabe")]),
+    z("zuordnen", "Belege zuordnen", "belege", [g("kraftstoff.belege"), '[role="tab"][data-gruppe="belege"]:not([data-anker])']),
+    z("rueck", "Rückzahlungen", "belege", [g("kraftstoff.belege"), A("kraftstoff.reiter-rueck")]),
+    z("lexoffice", "An Lexoffice senden", "belege", [g("kraftstoff.belege"), A("kraftstoff.reiter-lexoffice")]),
+    z("bericht", "Bericht und CSV", "analyse", [g("kraftstoff.analyse"), '[role="tab"][data-gruppe="analyse"]:not([data-anker])']),
+    z("postfach", "Postfach Kraftstoff", "eingang", [g("kraftstoff.eingang"), A("kraftstoff.reiter-postfach")]),
+  ]),
+  material: Object.freeze([
+    z("ausgeben", "An eine Baustelle ausgeben", "verfolgung", [g("material.verfolgung"), `${A("material-je-baustelle")} .jw-knopf[aria-expanded]`]),
+    z("rueckgabe", "Alles einer Baustelle zurücknehmen", "verfolgung", [g("material.verfolgung"), `${A("material-rueckgaben-offen")} .jw-knopf[aria-expanded]`]),
+    z("jebaustelle", "Material je Baustelle", "verfolgung", [g("material.verfolgung"), `${A("material-baustelle-gruppe")} [aria-expanded]`]),
+    z("postfach", "Postfach Material", "planung", [g("material.planung"), A("material.postfach-klappe")]),
+    z("miete", "Miete: Buchhaltung", "miete", [g("material.miete"), A("material-miete-buchhaltung")]),
+  ]),
+  leistungsnachweise: Object.freeze([
+    z("eingang", "Neu im Postfach", "pruefen", [g("leistungsnachweise.pruefen"), `${A("ln.struktur.postfach-eingang")} summary`]),
+    z("erledigt", "Diese Woche erledigt", "pruefen", [g("leistungsnachweise.pruefen"), `${A("ln.struktur.erledigt-pruefen")} summary`]),
+    z("hilfe", "Womit anfangen?", "pruefen", [g("leistungsnachweise.pruefen"), `${A("ln.struktur.pruefhilfe")} summary`]),
+    z("aufraeumen", "Nachweise aufräumen", "fehlend", [g("leistungsnachweise.fehlend"), `${A("ln.struktur.menage")} summary`]),
+  ]),
+  fuhrpark: Object.freeze([
+    z("ansteht", "Was bei der Zuordnung ansteht", "fzzuord", [g("fuhrpark.fzzuord"), LISTE]),
+    z("rueckblick", "Fahrten der letzten Woche", "fzzuord", [g("fuhrpark.fzzuord"), `${A("fzbedarf")} [role="tab"] + [role="tab"]`]),
+    z("scheine", "Was bei Führerscheinen ansteht", "fzfuehrerschein", [g("fuhrpark.fzfuehrerschein"), LISTE]),
   ]),
 });
 
