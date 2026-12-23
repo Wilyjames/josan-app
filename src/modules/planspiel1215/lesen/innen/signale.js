@@ -23,6 +23,13 @@ import {
 } from "./_innen.js";
 import { mitKw, standTag } from "./_kw.js"; export { signalInnenBgAnzeigeFrist, signalInnenPushFehlt, signalInnenKvSpiegelFehler, signalInnenDauerauftrag, signalInnenNachricht, signalInnenStammdatenUnvollstaendig, signalInnenQuelleVeraltet, signalInnenV2PilotAnhalten, signalInnenV2FreigabeNeuPruefen, signalInnenRessourceZurueck, signalInnenLektionRevision } from "./signalOhneAblauf.js";   // la semaine (option kw, ordre COORD 22:52) ; P 19.12 : les 5 signaux sans Ablauf (noms hors /^lesenInnen/ : le lecteur par défaut du domaine reste lesenInnenSignale)
 
+/** Réglé, comme la cloche le dit (notifications/logic.js, istOffen et zaehleUngelesen) : « kritisch » attend l'accusé ; « wichtig » et « info »
+ *  sont réglés dès qu'ils sont lus, l'app ne leur offre aucun autre geste. Priorité inconnue : seul l'accusé règle (rien n'est caché). */
+export function erledigt(m) {
+  if (m.bestaetigt_am) return true;
+  const p = txt(m.prioritaet).toLowerCase();
+  return !!m.gelesen_am && !!p && p !== "kritisch";
+}
 export const DOMAENE = "signale";
 export const INNEN_SIGNALE_SCHALTER = "planspiel:innen_signale_1218";
 export const INNEN_SCHLUESSEL = INNEN_SIGNALE_SCHALTER;
@@ -123,7 +130,7 @@ function lesenInnenSignaleOhneKw(quellen = {}, { profil = null, heute = null, re
     const s = planTyp(m.typ);
     if (!s) continue;   // paie, ou type hors catalogue (reste tel qu'aujourd'hui, hors de cet intérieur)
     const zustand = m.bestaetigt_am ? "bestaetigt" : m.gelesen_am ? "gelesen" : "offen";
-    if (zustand === "bestaetigt") continue;   // réglé : n'est plus « en attente »
+    if (zustand === "bestaetigt" || erledigt(m)) continue;   // réglé, comme la cloche de l'app (C2-BLOCKADEN 23.12)
     if (ABWESEND.test(s.typ) || ABWESEND.test(txt(m.typ))) { abwesendOffen += 1; continue; }   // compté, jamais relié à une personne
     const id = `meldung:${txt(m.id)}`;
     objekte.push({ id, art: "meldung", titel: txt(s.name) || s.typ, zustand, zustandText: zustand === "gelesen" ? "gelesen, nicht erledigt" : "offen",

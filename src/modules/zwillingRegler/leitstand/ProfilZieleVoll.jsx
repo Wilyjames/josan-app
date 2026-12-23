@@ -12,7 +12,7 @@ import { useMemo } from "react";
 import { tt } from "../../../i18n.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { gliedText } from "../etape4/profilRegelkreis.js";
-import { REGEL_ANKER } from "../anker.js"; import { lesbarAn } from "../../../lib/hotfixLesbar1215.js";
+import { REGEL_ANKER } from "../anker.js"; import { lesbarAn } from "../../../lib/hotfixLesbar1215.js"; import { lageSichtErlaubt } from "../../smart/lageTuer.js";   // C2-ROLLEN16 (23.12) : ouvrir seulement un écran du menu
 import { verteilungStand, katalogProfileFuerRegel, katalogGibt } from "../stand.js";
 import { profilZieleVoll } from "./ziele.js";
 import { ketteVoll, sollJeGliederVoll, anteileAusHistorie, profilSollAusGesamt } from "./kette.js"; import { ordnungGrund } from "./ordnungRegel1220.js";   // ordnungGrund : lot 9 n°105 (concept:v2_ordnung_regel_1220, AUS : jamais appelé)
@@ -95,7 +95,7 @@ export function ProfilZieleVollAnsicht({ drole, r, onGehZu = null, porten = null
   if (!r) return null;
   const P = porten || null;
   const offen = r.ziele.filter((x) => x.stand === "abweichung").length;
-  const geh = (a, i) => (onGehZu && a.aktion && a.aktion.view ? () => {
+  const geh = (a, i) => (onGehZu && a.aktion && a.aktion.view && a.aktion.view !== "lage" && lageSichtErlaubt(drole, a.aktion.view) ? () => {
     const anker = REGEL_ANKER[a.regel];
     if (P && anker && a.id != null && i === 0 && !lesbarAn()) { try { P.autonomieMelden(anker.id, String(a.id), "ausgefuehrt"); } catch { /* la mesure n'empêche jamais le geste */ } }
     onGehZu({ view: a.aktion.view, anker: a.aktion.anker || null });

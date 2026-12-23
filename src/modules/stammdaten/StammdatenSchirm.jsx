@@ -7,7 +7,7 @@
 // cycle ESM sain, rien n’est lu à l’évaluation du module. App.jsx les exporte par une liste sur la l.6933,
 // importe cet écran (l.14) et le réexporte (l.6933) ; ses imports devenus muets restent (même ordre d’évaluation).
 // ============================================================
-import { klartextBreit } from "../../lib/klartextBreit.js"; import { AUSTRITT_PLAN_GRUND, austrittOffeneZusagen, austrittSchichten, austrittZelleLeeren } from "../einsatzsteuerung/logic.js";
+import { werHatRecht } from "../../lib/werDarf.js"; import { klartextBreit } from "../../lib/klartextBreit.js"; import { AUSTRITT_PLAN_GRUND, austrittOffeneZusagen, austrittSchichten, austrittZelleLeeren } from "../einsatzsteuerung/logic.js";
 import BearbeitetGerade from "../dispoteam/components/BearbeitetGerade.jsx";
 import { C } from "../../styles.js";
 import { DOKUMENT_REGELN, dokumentRegel, dokumentRegelLabel } from "../verwaltung/logic.js";
@@ -1316,7 +1316,7 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
         ============================================================ */}{ansichtenVon(drole).includes("loehne")&&<div className="hint" role="note" data-testid="stamm-saetze-nur-lesen" style={{marginTop:10}}>🔒 {tt("Nur lesen — Stundensätze werden unter „Stundenlöhne“ geändert, mit „gültig ab“.")}{onZiel&&<button type="button" className="btn-ghost sm" style={{marginLeft:8}} data-testid="stamm-saetze-zum-editor" onClick={()=>onZiel({view:"loehne"})}>{tt("Zu den Stundenlöhnen")}</button>}</div>}{ansichtenVon(drole).includes("loehne")&&<StammFaulBlock hoehe={1}><StundensatzAbweichungen sd={sd}/></StammFaulBlock>}<fieldset disabled className="nur-lesen" data-testid="stamm-saetze-feld">
     {ansichtenVon(drole).includes("loehne")
       ? <LohnSaetze data={data} setStammdaten={setStammdaten}/>
-      : <div className="hint" style={{marginTop:10}}>💶 {tt("Diese Ansicht ist für dein Profil nicht freigegeben")} ({tt(DROLE_LABEL[drole]||drole)})</div>}</fieldset>
+      : <div className="hint" style={{marginTop:10}}>💶 {tt("Diese Ansicht ist für dein Profil nicht freigegeben")} ({tt(DROLE_LABEL[drole]||drole)}). {werHatRecht("ansicht.loehne")}</div>}</fieldset>
     <Sec n="🦺" t="PSA & SICHERHEIT JE FUNKTION"
       sub="Eine Angabe pro Zeile. Links: Kleidung & Ausrüstung (PSA) · Rechts: Sicherheits-Hinweise. Leer lassen = Standardliste. Erscheint beim Mitarbeiter im Plan, in der Nächste-Schicht-Karte und im Kalender-Wecker — je nach Funktion.">
       {FUNKTIONEN.map(f=>{const c=(sd.psa||{})[f]||{};

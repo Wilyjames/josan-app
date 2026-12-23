@@ -11,7 +11,7 @@ import { fassungGesteAn } from "../../../../planspielFassung/geste/schalter.js";
 import { fassungEinstellenAn } from "../../../../planspielFassung/regeln/schalter.js";
 import { fassungStoppAn } from "../../../../planspielFassung/stopp/schalter.js";
 import { fassungAntwortAn } from "../../../../planspielFassung/antwort/schalter.js";
-import { verlaufAkteur } from "../../../../../lib/akteurKarte.js"; import { darfHandeln } from "../../fassungRecht1223.js";
+import { verlaufAkteur } from "../../../../../lib/akteurKarte.js"; import { darfHandeln, liestPlanspiel } from "../../fassungRecht1223.js";
 
 export function handAn(an = schalterAn) { try { return an(PLAN_KONZEPT_SCHALTER) === true || villeFristenAn(an); } catch { return false; } }
 
@@ -22,12 +22,12 @@ const Stopp = faul(() => import("../../../../planspielFassung/stopp/StoppEmpfang
 const Antwort = faul(() => import("../../../../planspielFassung/antwort/AntwortEmpfang.jsx"), { still: true });   // L3b : Ja, Nein, Einspruch aux propositions (planspiel:fassung_antwort_1223)
 /** Rend null (utilisable tel quel dans du JSX). PLANSPIEL-FASSUNG 23.12 (planspiel:fassung_geste_1223) : rend l'oreille de la page « In der App
  *  übernehmen », qui a besoin de cette fenêtre-ci ; les deux clés AUS : null, rien n'est chargé.
- *  Chaque oreille : sa clé ET le profil (darfHandeln). Sans oreille, la page ne trouve pas la marque de l'app et reste en lecture. */
+ *  Chaque oreille : sa clé et un profil qui lit la page ; la porte (droit relu au geste) est dans l'oreille, qui pose ou retire la marque de l'app selon le droit : sans marque, la page n'a pas de bouton. */
 const profilJetzt = () => (verlaufAkteur() || {}).drole;
 export function handFensterMelden(f, an = schalterAn, profil = profilJetzt) {
   const geste = fassungGesteAn(an);
   FENSTER = (handAn(an) || geste) && f && typeof f === "object" ? f : null;
-  const p = profil(), teile = [geste && FENSTER && darfHandeln(p, "geste") && Empfang, fassungEinstellenAn(an) && f && darfHandeln(p, "regeln") && Regeln, fassungStoppAn(an) && f && darfHandeln(p, "stopp") && Stopp, fassungAntwortAn(an) && f && darfHandeln(p, "antwort") && Antwort].filter(Boolean);
+  const p = profil(), liest = liestPlanspiel(p), teile = [geste && FENSTER && liest && Empfang, fassungEinstellenAn(an) && f && liest && Regeln, fassungStoppAn(an) && f && darfHandeln(p, "stopp") && Stopp, fassungAntwortAn(an) && f && liest && Antwort].filter(Boolean);
   return teile.length ? createElement(Suspense, { fallback: null }, ...teile.map((T, i) => createElement(T, { key: i }))) : null;
 }
 export const handFenster = () => FENSTER;

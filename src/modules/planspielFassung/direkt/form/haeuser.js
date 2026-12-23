@@ -54,7 +54,8 @@ export function haeuserForm({ BAU, EINZEL, STAMM, SAKRA = null, BSALT = null, LE
   const nimm = (o, h) => {
     const d = ding(o, h, lk), plan = [...dazu(o.id), ...L(o.auskunft)]; if (plan.length) d.i = inf(plan); const mehr = mehrVon(o); if (mehr.length) d.m = inf(mehr)
     if (o.art === 'schicht') { const z = bsNam.get(d.n.toLowerCase()); if (z) { d.l = d.l.filter((x) => !/^baustelle:/.test(x)); if (!d.l.includes(z)) d.l.unshift(z) } }
-    const k = JSON.stringify(d); let i = OM.get(k); if (i == null) { i = O.length; O.push(d); OM.set(k, i); DINGE.push([]) }
+    const k = JSON.stringify(d); let i = OM.get(k); if (i == null) { const kn = o.art === 'schicht' && /(\d+-\d+)$/.exec(o.id || ''); if (kn) d.kn = kn[1]   /* G2: Kasten und Tag. Daran erkennt die Seite dieselbe Schicht, wenn sich ihre Uhrzeit ändert ; zählt nicht beim Zusammenlegen */
+    i = O.length; O.push(d); OM.set(k, i); DINGE.push([]) }
     if (!DINGE[i].some((x) => x.o === o)) DINGE[i].push({ o, h })
     if (o.id && !NUM.has(o.id)) NUM.set(o.id, i)
     return i

@@ -47,6 +47,10 @@ describe('planspielFassung · direkt · haeuser', () => {
     expect(KENN['ziel:1'][0].slice(0, 2)).toEqual(['chefin', 1]); expect(D1.o.some((x) => x.n === 'Nirgends')).toBe(false); expect(D1.h.chefin.x).toContain('Dossiers: für dein Profil nicht freigegeben.'); expect(D1.h.berichte.ng).toEqual(['Texte der Tagesberichte'])
     expect(haeuserForm({ ...w, ANSCHLUSS: null }).D1.o.length).toBe(D1.o.length - 1)
   })
+  it('G2: jede Schicht trägt ihre Kennung (Kasten und Tag); eine neue Uhrzeit ändert sie nicht, das Zusammenlegen auch nicht', () => {
+    const w = welt(), kn = (x) => haeuserForm(x).D1.o.filter((o) => o.a === 'schicht').map((o) => o.kn), vor = kn(w), n = haeuserForm(w).D1.o.length; expect(vor.length).toBeGreaterThan(1); for (const k of vor) expect(k).toMatch(/^\d+-2$/)
+    for (const o of w.BAU['profil/einsatzleiter'].m.objekte) o.unter = o.unter.replace('Früh', 'Spät'); expect(kn(w)).toEqual(vor); expect(haeuserForm(w).D1.o).toHaveLength(n); expect(haeuserForm(w).D1.o.filter((o) => o.a !== 'schicht' && 'kn' in o)).toEqual([])
+  })
   it('eine stornierte Schicht steht an keinem Bahnhof', () => {
     const w = welt(); w.BAU['profil/einsatzleiter'].m.objekte.push({ ...schicht(7, 'Bau 0', []), weg: [{ zustand: 'entfaellt' }] })
     for (const r of haeuserForm(w).D1.bahn) expect(r.flat()).toHaveLength(2)
