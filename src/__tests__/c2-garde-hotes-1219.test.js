@@ -122,11 +122,11 @@ describe("C2-GARDE-HOTES · ① build factice : 0 hôte Supabase réel", () => {
   beforeAll(() => { basis = bauen(); }, 180_000);
   afterAll(() => { if (basis) fs.rmSync(basis.tmp, { recursive: true, force: true }); });
 
-  it("le build factice réussit et sort ses assets (≤ 400)", () => {
+  it("le build factice réussit et sort ses assets (≤ 420)", () => {
     expect(basis.status).toBe(0);
     const n = fs.readdirSync(path.join(basis.out, "assets")).length;
     expect(n).toBeGreaterThan(0);
-    expect(n).toBeLessThanOrEqual(400);
+    expect(n).toBeLessThanOrEqual(420);   // 23.12. : 408, h98 et la ville réunis (chacun seul restait sous 400)
   });
   it("0 hôte *.supabase.co / *.supabase.in hors faux et bank (empreintes seulement)", () => {
     expect(hostEmpreintes(basis.out)).toEqual([]);

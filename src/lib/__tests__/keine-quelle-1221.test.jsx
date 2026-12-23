@@ -16,7 +16,6 @@ import { schalterLeserSetzen } from "../schalterKarte.js";
 import { KEINE_QUELLE_SCHALTER, ohneQuelle, keineQuelleAn } from "../keineQuelle1221.js";
 import PilotPult from "../../modules/planspiel1215/host/pupitre/PilotPult.jsx";
 import { lageFuenfFragen } from "../../modules/v2/ansicht/lage/fuenfFragen1220.js";
-import { ohneKonzeptDaten } from "./_konzeptDaten1222.js";
 import { ficheVertragLesen, PRIORITAET_TEXT } from "../../modules/planspiel1215/host/ficheVertrag1221.js";
 
 const karte = (k) => schalterLeserSetzen(() => k);
@@ -111,7 +110,7 @@ describe("② les trois textes sans donnée", () => {
     karte(AN); expect((await ficheVertragLesen({ an: () => false })).prioritaet).toBe("steht im Kundenvertrag (Projekte): keine Quelle");
   });
   it("fünf Fragen : la ligne « Art des Auftrags » (texte du fichier, AN/AUS)", () => {
-    const src = ohneKonzeptDaten("src/modules/v2/ansicht/lage/fuenfFragen1220.js", hostLesen("src/modules/v2/ansicht/lage/fuenfFragen1220.js"));
+    const src = hostLesen("src/modules/v2/ansicht/lage/fuenfFragen1220.js");
     expect(src).toContain("text: ohneQuelle(`Geplant: ${geplant} · ${liste.gesamt} ${liste.gesamt === 1 ? \"Einsatz\" : \"Einsätze\"} · Art des Auftrags (fest, Rahmen, angefragt, Hypothese) nicht gelesen`)");
   });
   it("fünf Fragen : le texte RENDU (sans art lue) : AUS « nicht gelesen », AN « keine Quelle »", () => {
@@ -132,7 +131,7 @@ describe("③ hôtes : lignes changées en place", () => {
   it.each(Object.entries(HOSTS))("%s : %i lignes", (p, n) => {
     let alt;
     try { alt = execFileSync("git", ["show", `36289ec2303:${p}`], { cwd: WURZEL, maxBuffer: 1 << 26 }).toString("utf8").split("\n"); } catch { return; }
-    const neu = ohneKonzeptDaten(p, hostLesen(p)).split("\n");
+    const neu = hostLesen(p).split("\n");
     expect(neu.length).toBe(alt.length);
     const anders = neu.map((l, i) => (l === alt[i] ? null : i)).filter((i) => i != null);
     expect(anders.length).toBe(n);
