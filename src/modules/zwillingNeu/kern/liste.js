@@ -240,6 +240,7 @@ export function wasLiegtBei({ profil, personId = null, teile = {}, jetzt }) {
   // la file du serveur ne contient que ce qu'un poste a comparé au plan ; tant que celui-ci ne l'a pas fait, elle peut être courte sans être complète
   if (alle && file.abgeglichen === false) { nicht.push(ABGLEICH); if (T.START === true || file.abgleicht) laedt.push(ABGLEICH); }
   for (const r of L(file && file.offen)) { const w = wortVon(r).thema || r; nicht.push(w); laedt.push(w); }   // ce profil ne l'a pas encore mesurée lui-même (teilweise.js)
+  for (const r of L(file && file.ohne)) nicht.push(`${wortVon(r).thema || r}: für dein Profil nicht sichtbar`);   // elle ne viendra pas : on le dit, on n'attend pas
   // une règle que personne n'a mesurée n'est pas un zéro : elle est nommée
   for (const f of alle || []) if (f.nichtGemessen) nicht.push(wortVon(f.regel).thema || s(f.text));
   const D = T.DRAN || null, F = T.FAELLE ? (Array.isArray(T.FAELLE) ? { faelle: T.FAELLE, nichtGelesen: [] } : T.FAELLE) : null, vertretung = (D && D.vertretung) || null;
