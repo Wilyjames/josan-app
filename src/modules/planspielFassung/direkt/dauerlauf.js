@@ -11,6 +11,7 @@
 //   . ce qui a échoué est relu de lui-même (10 s, 30 s, 1 min, puis toutes les 5 min) ; un refus de droit n'est pas relu en boucle ;
 //   . dans un passage, une même lecture ne part qu'une fois (leseFenster.js ; `fenster: false` pour mesurer sans), et la carte passe devant (vorn.js) ;
 //   . une lecture tombée sur la copie de l'appareil (frisch.js) est relue dès que l'app relit de nouveau ces clés, sans attendre le délai ;
+//   . un Teil lu avec un trou (`luecke` : une maison sur trente) compte aussi : ses clés tombées repartent avec chaque passage, jusqu'à ce qu'elles se lisent ;
 //   . le serveur entier est tombé : une petite question toutes les 15 s (`lebt`), et tout est relu dès qu'il répond, au lieu d'attendre jusqu'à 5 min ;
 //   . `gelesen` n'est jamais plus frais que ce que la page montre : maisons (D1) ou reste (D2) non relus → l'heure dite au dernier passage où ils l'étaient ;
 //   . à minuit (heure de Berlin) tout est relu : le jour, la semaine et les délais changent ;
@@ -40,6 +41,7 @@ export function dauerlaufNeu({ teile: alle, kontext, fertig = null, stueck = nul
     if (!da()) return; if (ok) { ja++; clearTimeout(wieder); wieder = null; nochmal() } else { ja = 0; fragen() }
   }, lebtMs) }
   const luecken = new Map()   // Teil → les clés tombées qu'il a dites lui-même : sa valeur reste, avec son trou, jusqu'à ce qu'elles se lisent de nouveau
+  const loch = new Set()   // les Teile retenus sur une heure passée : leurs clés repartent avec CHAQUE passage
   const halb = new Set()      // Teile qui rendent une réponse avec des sources à redemander (leur `nochmal(…)`)
   const nochmal = () => { for (const l of luecken.values()) for (const k of l) tab.add('app_state#' + k); for (const n of halb) tab.add('nochmal:' + n); neuLesen = true; los() }
   /**
@@ -63,7 +65,7 @@ export function dauerlaufNeu({ teile: alle, kontext, fertig = null, stueck = nul
   async function passen() {
     let letzter = null
     while (!aus && (ganz || tab.size || neuLesen)) {
-      const t = tab, g = ganz || ganzNachholen; tab = new Set(); ganz = false; ganzNachholen = false; neuLesen = false; clearTimeout(wieder); wieder = null
+      const t = new Set([...tab, ...[...loch].flatMap((n) => luecken.get(n) || []).map((k) => 'app_state#' + k)]), g = ganz || ganzNachholen; tab = new Set(); ganz = false; ganzNachholen = false; neuLesen = false; clearTimeout(wieder); wieder = null
       steuer = new AbortController()
       try {
         const neu = await kontext(K)
@@ -80,7 +82,7 @@ export function dauerlaufNeu({ teile: alle, kontext, fertig = null, stueck = nul
         })
         if (aus || r.abgebrochen) break
         K = neu; bericht = r.bericht; for (const e of bericht) if (e.zustand === 'fertig') reihe.set(e.name, e.ms)
-        for (const e of bericht) if (e.luecke) luecken.set(e.name, e.luecke); else if (e.zustand !== 'behalten') luecken.delete(e.name)
+        for (const e of bericht) { const l = [...(e.luecke || []), ...(e.gehalten ? e.kopie : [])]; if (l.length) luecken.set(e.name, l); else if (e.zustand !== 'behalten') luecken.delete(e.name); if (e.gehalten) loch.add(e.name); else if (e.zustand !== 'behalten') loch.delete(e.name) }
         for (const e of bericht) if (e.nochmal) halb.add(e.name); else if (e.zustand !== 'behalten') halb.delete(e.name)
         kopie = [...new Set([...bericht.flatMap((e) => e.kopie || []), ...[...luecken.values()].flat()])]
         letzter = standVon(r, !!nur)

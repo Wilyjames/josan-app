@@ -20,7 +20,7 @@ export const HAENGT_AN = {
   mitarbeiter: MITARBEITER,
   baustelle: [...SCHICHT, ...KOPF, ...ABLAGE, ...WER, ...kv("fuhrpark unterkunft unterkunft_zuordnungen verwaltung"), "fahrzeuge", "netz_signal_regler"],
   fuhrpark: FUHRPARK, fahrgemeinschaft: FAHRT, unterkunft: HAUS, material: MATERIAL, kraftstoff: TANK,
-  projekte: [...SCHICHT, ...KOPF, ...PROJEKT],
+  projekte: [...SCHICHT, ...KOPF, ...PROJEKT, ...kv("verwaltung")],   // verwaltung : les Nachweise qui empêchent une Schicht (« 3 von 8 können so nicht stattfinden »)
   berichte: NACHWEIS,
   finanzen: [...GELD, ...ABLAGE, "netz_signal_regler"],
   verwaltung: [...kv(STAMM + " qualis verwaltung"), ...ABLAGE],
