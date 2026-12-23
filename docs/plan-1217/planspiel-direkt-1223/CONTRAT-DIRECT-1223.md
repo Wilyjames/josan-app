@@ -117,4 +117,5 @@ COORD4 : relance chaque fenêtre avec sa ligne, vérifie son modèle (Opus 5.6, 
 - `lage` peut être `null` (calcul tombé) : le cas reste, et `FAELLE.nichtGelesen` le nomme.
 - Les textes disent « heute » et « morgen » : ne pas les garder d'un jour à l'autre.
 - Jamais dans `lage` : un montant, le motif d'une absence, un mot médical. Une phrase qui en contient un est retirée ou remplacée.
+- L'ordre de `FAELLE.faelle` est celui d'INFO-STANDARD : `lage.dringend`, puis heures décroissantes, puis `lage.bisUm`. La page le garde tel quel.
 - Une sorte nouvelle s'ajoute dans `SORTEN` (faelle/lage.js) ; le test `lage.test.js` échoue tant qu'elle n'y a pas ses réponses.

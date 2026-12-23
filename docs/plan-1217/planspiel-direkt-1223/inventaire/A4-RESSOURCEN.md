@@ -6,7 +6,7 @@ Mesures : app montée sur le banc `planspiel-abnahme-1222` (monde inventé, clé
 
 | # | Défaut | Preuve avant | Correction | Preuve après | État |
 |---|---|---|---|---|---|
-| 1 | Kaution : « 1.250 » tapé devient 1,25 € | Vraie saisie : « Eingezahlt · 1,25 € », `a4/kaution-1250-vorher.jpg` | Faite par **P1-PROJEKTE** (0fe716b8cd8), pas refaite ici | **Pas rejoué à l'écran** : à voir sur la tête réunie | FAIT (P1) |
+| 1 | Kaution : « 1.250 » tapé devient 1,25 € | Vraie saisie : « Eingezahlt · 1,25 € », `a4/kaution-1250-vorher.jpg` | Faite par **P1-PROJEKTE** (0fe716b8cd8), pas refaite ici | Rejoué sur la tête réunie : 1.250,00 €, `a4/kaution-1250-nachher.jpg` | FAIT (P1) |
 | 2 | Material-QR : « Keine Rückgabe überfällig », et plus bas « Überfällig 1 » | `a4/mat-qr-vorher-*.jpg` | « 1 überfällige Rückgabe ist gemeldet und wartet auf die Prüfung » | `a4/mat-qr-nachher-*.jpg` | FAIT |
 | 3 | Le point de cette ligne reste vert | Vu | Point orange | `a4/mat-qr-nachher-1440.jpg` (l'image à 390 montre encore le point vert, prise avant) | FAIT |
 | 4 | Pendant le chargement, un panneau pouvait déjà dire « rien à signaler » (Material, Fuhrpark, Unterkunft, Fahrgemeinschaft, Kraftstoff) | Vu pour Material ; lu dans le code pour les autres | Le panneau attend que ses données soient lues | Test pour Material et Fuhrpark ; vu à l'écran pour Fahrgemeinschaft (vide, puis la phrase à 1,4 s) | FAIT |
@@ -89,23 +89,30 @@ Panne simulée sur le banc : caches vidés, le serveur répond 500 sur la seule 
 
 **Essayé et juste (lot 4) :** article à 1.250 pièces et 1.250,50 € ; perte de 99 refusée, de 1 enregistrée (10 → 9) ; Zahlung 0,40 et 1.250 ; einquartieren (lit déjà pris : averti, maison pleine et nom vide : refusés) ; Übergabe-Protokoll signé en entier, 50.120 km lus 50120.
 
-**À trancher :**
-- Allumer `ressourcen:zuweisen_ab_heute_1223` (n° 18 et 38) ?
-- Unterkunft : le bloc « Neue Anfragen von Mitarbeitern (32) » compte des besoins du plan ; aucun Mitarbeiter n'a demandé. Le même titre sert dans d'autres modules et une image de base le fige : je ne l'ai pas changé. Proposition : « Eingeplant, noch ohne Unterkunft ».
-- Fahrgemeinschaft : « durchgeführt » est permis à midi pour un trajet de 22 h le même jour. La règle écrite dit « le jour même ». L'heure doit-elle compter ?
+**Cloche : une alerte kritisch n'est plus cachée** (confié par COORD4, branche `c4/a4-glocke-kritisch-1223` @ 86deff3feb5, sur h96i 7bed6130f5b, sans clé)
 
-**Base inventée :** ses trajets portent le statut « bestaetigt », l'app écrit « Bestätigt ». Tant que ce n'est pas corrigé, leurs boutons et la Statistik restent vides dans les essais. Corrigé dans mon banc seulement (à celui qui tient `planspiel-abnahme-1222`).
+| Avant | Maintenant | Preuve |
+|---|---|---|
+| Les cloches non lues du même signal et du même jour devenaient une ligne, la première arrivée, sans le dire. Deux TÜV kritisch : un seul visible. L'Absperrbake à 0 : nulle part | kritisch garde sa ligne. Les autres font une ligne, la plus urgente en tête, « und N weitere », qui s'ouvre | `a4/gl-fuhrpark-*.jpg`, `a4/gl-material-*.jpg` ; banc rouge 5 sur 5, puis vert |
+| Lire la ligne marquait lues celles que personne n'avait vues | Lire une cloche ne marque qu'elle | Relu dans la base après un clic |
+
+**Trois décisions de COORD4, faites** (branche `c4/app-a4-ressourcen-1223` @ 829d873f873, réunie avec `c4/app-entiere-tete-1223` @ 6e4abeff5d9)
+
+| Décision | Fait | Preuve |
+|---|---|---|
+| Unterkunft le même jour, avec choix de la date (clé `ressourcen:zuweisen_ab_heute_1223`) | Champ « Einzug am » : aujourd'hui proposé, se change dans la semaine du plan. Qui n'a plus de Schicht ce jour-là n'est pas inscrit, son nom est dit | 25.12. choisi, 25.12. relu dans la base ; `a4/uk-einzug-*.jpg` |
+| « Eingeplant, noch ohne Unterkunft » | Titre changé, et la phrase quand il n'y a personne | À l'écran : (32) |
+| « durchgeführt » seulement après le départ | À 14:30, le trajet de 22:00 est gris : « Abfahrt ist heute um 22:00 Uhr — erst danach … ». La porte refuse aussi | À l'écran, et test |
+
+**Kaution rejouée sur la tête réunie :** « 1.250 » tapé, 1.250,00 € affiché, 1250 dans la base : `a4/kaution-1250-nachher.jpg`.
+
+**Base inventée :** corrigé dans `scripts/planspiel-abnahme-1222/woche.mjs` : les trajets portent maintenant « Bestätigt », comme dans l'app ; ceux des jours passés sont « durchgeführt ». Leurs boutons et la Statistik ne sont plus vides.
 
 **Chaîne entière du Kraftstoff jouée, base relue à chaque pas :** le Mitarbeiter demande ; 50,50 € accordés avec un motif ; il envoie le Beleg (45,50 €, « 50.120 » lu 50 120 km) ; Kraftstoff ouvre le Beleg, corrige à 44,25 €, ferme. Compte : −6,25 €. Juste. Rückgabe du Mitarbeiter avec photo : envoyée, 4 pièces en Prüfung.
 
 **« 1.250 » ailleurs, vraies saisies relues dans la base :** Kfz-Kosten 1250, Mietmaterial 1250 : justes. Bußgeld et Kraftstoff (Beleg korrigieren, Teilbelege, Meine Anfragen) passent par le même champ (`ZahlFeld`) que les Kfz-Kosten ; **pas rejoués un par un**. Mettre `zahlAusDe` derrière ce champ serait une erreur : il rend déjà 1.125 pour 1,125.
 
 **Pas un défaut, vérifié :** `zahl()` du Fuhrpark lirait « 12.500 » comme 12,5, mais ses neuf champs passent tous par `ZahlFeld`. `geldZahl()` de l'Unterkunft compare des montants déjà enregistrés.
-
-**URGENT, pour d'autres (A5 ou signaux), pas corrigé : la cloche cache des alertes kritisch.**
-- Vu avec les clés de la production. Fuhrpark : en base, « TÜV ist ABGELAUFEN » (XX-UE 101) et « TÜV läuft JETZT ab » (XX-UE 102), les deux kritisch ; à l'écran, la première seulement. Material : trois articles sous le minimum ; à l'écran, un seul, et pas l'Absperrbake à 0, qui est kritisch.
-- Cause : `src/modules/signale1216/anbindung.js`, `glockeMitKanal`, canal « digest », clé `concept:signale_v2_1216`. Les cloches non lues du même type et du même jour deviennent une ligne, la première arrivée ; le nombre (`signalAnzahl`) n'est lu par aucun écran. Lire cette ligne marque aussi les autres comme lues.
-- Proposition : kritisch jamais replié, la plus urgente en tête, « und N weitere » écrit.
 
 **Pour d'autres :**
 - 403 sur `planbar_medizinisch` pour Fuhrpark, Fahrgemeinschaft et Material (SRV1).
