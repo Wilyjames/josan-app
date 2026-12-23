@@ -223,4 +223,9 @@ ${alle(".sec .btn-ghost,.plan-toolbar .btn-ghost,.kf-lt-akt .btn-ghost,.kf-item 
 .mv-warum>summary{list-style-position:inside}
 /* 23.12 · CSS-BUERO lot 5. La carte du Zwilling décollée de la carte du dessus. */
 @media(min-width:641px){.content>.mat-verf{margin-bottom:var(--sp-4)}}
+/* 23.12 · CSS-BUERO lot 6, tablette : le nom du matériel et le lieu se lisent dans leur champ ; « × » reste visible quand le tableau glisse. */
+@media screen and (min-width:641px) and (max-width:1024px){
+.shell .mat-mod .tbl:has(td .edp-del) :is(td,th){padding-left:6px;padding-right:6px}
+.shell .mat-mod .tbl:has(td .edp-del) td:is(:nth-child(2),:nth-child(6)) .inp.cell{min-width:176px}
+.shell .mat-mod .tbl td:last-child:has(>.edp-del){position:sticky;right:0;z-index:1;background:var(--flaeche)}}
 `;
