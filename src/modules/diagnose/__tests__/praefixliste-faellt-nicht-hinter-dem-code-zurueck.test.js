@@ -297,6 +297,10 @@ const DYNAMISCHE_STELLEN = [
   //  « josan-planspiel-einstellen-an »), préfixes admis ; valeurs : « 1 », ou les identifiants d'un choix, pris une fois — lu, sain.
   "modules/planspielFassung/geste/GesteEmpfang.jsx  AN_MARKE",
   "modules/planspielFassung/geste/vertrag.js  ABLAGE",
+  // 23.12.2026 (0929b54b349, le moteur du Planspiel dans un Worker) : `speicherVon(s)` lit `s.getItem(k)` pour des clés qu'il vient d'énumérer
+  //  dans le même magasin, filtrées par la liste fermée SPEICHER du fichier ; `leihen` ne pose ou ne retire que ces noms-là, et dans la mémoire
+  //  du Worker (jamais localStorage : un Worker n'en a pas). Aucun nom neuf — lu, sain.
+  "modules/planspielFassung/host/leihe.js  k",
   "modules/planspielFassung/regeln/EinstellenEmpfang.jsx  AN_MARKE",
   "modules/projektierung/faTelefon.js  k",
   // 12.11.2026 (SMART CH3, union smart-f1) : le magasin de l'Auftragsbuch par compte. `getItem/setItem(key)`
