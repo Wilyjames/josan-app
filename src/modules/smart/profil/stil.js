@@ -1,7 +1,10 @@
+// `data-oben` : juste sous le salut, devant l'ordre de css:neu_unten_1221 ; pas chez la direction ni l'Administrator, où le
+// Leitstand vient d'abord (ordre du Chef).
 // S3-PROFILE (23.12.2026) — LA feuille de la carte « Dein Tag » (classes pt-*), posée une fois. Des jetons seulement, clair et sombre.
 export const PROFIL_TAG_STIL_ID = "smart-profil-tag-1223";
 export const PROFIL_TAG_CSS = `
 .pt{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0;margin:0;padding:var(--sp-4);border:1px solid var(--linie-weich);border-radius:var(--r-l);background:var(--flaeche);color:var(--tinte);text-align:start}
+[data-anker="lage.schirm"][data-anker="lage.schirm"][data-anker="lage.schirm"]>.pt[data-oben]{order:-2}
 .pt-kopf{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--sp-1) var(--sp-3)}
 .pt h3,.pt h4{margin:0;color:var(--tinte)}
 .pt h3{font-size:var(--t-kopf);font-weight:var(--fw-zahl)}
