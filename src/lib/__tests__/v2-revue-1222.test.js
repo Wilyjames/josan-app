@@ -74,6 +74,8 @@ describe("③ montage", () => {
     try { execFileSync("git", ["cat-file", "-e", "5f2a75edf24^{commit}"], { cwd: WURZEL }); } catch { return; }
     const git = (a) => execFileSync("git", a, { cwd: WURZEL, encoding: "utf8" }).trim();
     expect(git(["diff", "--numstat", "5f2a75edf24", "--", "src/modules/gemeinsam/hfTexte1214.js"]).split(/\s+/).slice(0, 2)).toEqual(["24", "8"]);   // + Z4 23.12 : rien à réécrire → les parents ne sont pas cherchés (hf-texte-gleich-1223.test.js) ; + C2-VITESSE 23.12 : la zone de paie jugée une fois par élément (gesperrt), même réponse : hf-zone-einmal.test.js ; + C2-VITESSE 23.12 : la zone de paie jugée une fois par élément (gesperrt), même réponse : hf-zone-einmal.test.js
-    expect(readFileSync(join(WURZEL, "src/modules/gemeinsam/ZentraleBand.jsx"), "utf8").trim()).toBe(git(["show", "5f2a75edf24:src/modules/gemeinsam/ZentraleBand.jsx"]));
+    // Chef, 23.12.2026, 23:02 : l'entête reste une ligne, exactement comme elle est. « Direkt zu » est retiré ; le fichier est celui d'alors, à l'octet.
+    const ohne = (x) => x.trim();
+    expect(ohne(readFileSync(join(WURZEL, "src/modules/gemeinsam/ZentraleBand.jsx"), "utf8"))).toBe(git(["show", "5f2a75edf24:src/modules/gemeinsam/ZentraleBand.jsx"]));
   });
 });

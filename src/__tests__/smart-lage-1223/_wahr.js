@@ -8,7 +8,7 @@ export const LAGE_APP_WAHR = Object.freeze([
   Object.freeze([">:null;const absage=lageNeu?absageLeser({msgs:props.msgs,drole,erlaubt:allow,statusMap:ub.statusMap}):null;const lageGeh=(z)=>z.bi!=null||(lageNeu&&z.unteransicht)?oeffneZiel(z):go(z.view,z.anker?{anker:z.anker}:undefined);const lagePlan=()=>({absage,weeks:data&&data", ">:null;const lagePlan=()=>({weeks:data&&data"]),
   Object.freeze([",antraege:props.antraege,absage}):null} ", ",antraege:props.antraege}):null} "]),
   Object.freeze(["   onGehZu={lageGeh}", "   onGehZu={(z)=>z.bi!=null?oeffneZiel(z):go(z.view,z.anker?{anker:z.anker}:undefined)}"]),
-  Object.freeze([")} onGehZu={lageGeh}/>} messung", ")} onGehZu={(z)=>go(z.view,z.anker?{anker:z.anker}:undefined)}/>} messung"]),
+  Object.freeze([")} onGehZu={lageGeh}/>}", ")} onGehZu={(z)=>go(z.view,z.anker?{anker:z.anker}:undefined)}/>}"]),
   Object.freeze([")});const ohneLnListe=BD.filter(x", ")});const ohneLnTage=BD.filter(x"]),
   Object.freeze([".tag)}));const ohneLnTage=ohneLnListe.length;   ", ".tag)})).length;   "]),
   Object.freeze([".amber:C.slate} zu={lnTageSatz(ohneLnListe,week,lnState)}/><Kpi ", ".amber:C.slate}/><Kpi "]),
