@@ -13,6 +13,7 @@ import Unklar from "./Unklar.jsx";
 import { Antwort, hier, Hinweis, Laedt, mitAntwort, Reihe, wo } from "./Reihe.jsx";
 import { zahl } from "./auftraege.js";
 import { flaecheVon, hoeheSetzen, obenDanach } from "./rollen.js";
+import { blattAuf } from "../kern/blattWeg.js";
 import { gemerkt, merken, vergessen, zurKarte } from "./rueckkehr.js";
 import "./mein.css";
 
@@ -74,6 +75,7 @@ export default function MeinZwillingNeu({ liste, von = null, vorschlaege, getan,
   };
   // le détail prend la place de l'écran, depuis le haut ; « Zurück » ramène à la carte d'où l'on vient
   useLayoutEffect(() => { if (zurueck.current === null) return; hoeheSetzen(flaecheVon(wurzel.current), einzeln ? 0 : zurueck.current); if (!einzeln) zurueck.current = null; }, [einzeln]);
+  useEffect(() => (einzeln ? blattAuf(() => setEinzeln(null)) : undefined), [einzeln]);   // « Zurück » du téléphone ferme le détail, il ne quitte plus la page
   const [mehrOffen, setMehrOffen] = useState(false);
   // `karten` : la même liste, ce qui est à un autre et se répète en une ligne ; `vorlaeufig` sans carte : le premier calcul court, rien n'est encore sûr
   const eintraege = L(liste && liste.eintraege), karten = (liste && liste.karten) || eintraege, vorn = L(liste && liste.vorn), danach = L(liste && liste.danach), nicht = L(liste && liste.nichtGelesen), laedt = L(liste && liste.laedt), eilig = L(liste && liste.andere), zeig = alle ? karten : vorn, wartet = !!liste && !zeig.length && eintraege.length > 0, ganz = !wartet && !laedt.length && !(liste && liste.vorlaeufig),   // `ganz` : tout est arrivé ; avant, un total bougerait sous les yeux (7, puis 103) : pas de total
