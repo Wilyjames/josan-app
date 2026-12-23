@@ -55,7 +55,7 @@ import {
   entscheidungenFuer, regelVon, ENTSCHEIDUNG_ANKER, ENTSCHEIDUNG_REGELN,
   zielFuer, NICHT_GEMESSEN, ENTSCHEIDUNG_REF_TABELLE,
 } from "../../lib/entscheidungen.js";
-import { BERICHT_ZIEL } from "./logic.js";
+import { BERICHT_ZIEL } from "./logic.js"; import { ansichtenVon, istProfil } from "../../lib/roles.js";
 
 const text = (v) => String(v == null ? "" : v).trim();
 
@@ -130,6 +130,9 @@ export function zielMitAnker(e, profil) {
   const p = text(profil);
   if (regel === "bericht_kritisch") return berichtZielMitAnker(p);
   const view = regel ? (zielFuer(regel, p) || x.ziel || null) : (x.ziel || null);
+  // C2-ROLLEN16 (23.12) : un fait reçu par le catalogue dont l'écran n'est pas au menu du profil a sa place dans la Lage
+  // (`e.ziel`, posé par la file) ; recalculer la vue ici le renvoyait vers l'écran fermé (« nicht freigegeben »).
+  if (view && x.ziel && x.ziel !== view && istProfil(p)) { const menue = ansichtenVon(p); if (!menue.includes(view) && menue.includes(x.ziel)) return { view: x.ziel, anker: null }; }
   return { view: view || null, anker: ENTSCHEIDUNG_ANKER[regel] || null };
 }
 

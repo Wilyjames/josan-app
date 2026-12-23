@@ -13,6 +13,7 @@ import { appTorSetzen, appTorTeil, _appTorLeeren } from "../../../kern/appTor.js
 import { SPEICHER_SCHALTER } from "../../../dossier/speicher.js";
 import { ANLEGEN_SCHALTER } from "../schalter.js";
 import { AUSFUEHRUNG_SCHALTER } from "../../ausfuehrung/schalter.js";
+import { akteurLeserSetzen } from "../../../../../lib/akteurKarte.js";
 import { ECHTE_DIENSTE as A2, entscheidungDazu } from "../EntscheidungAnlegen.jsx";
 import { ECHTE_DIENSTE as E, ausfuehrungDazu } from "../../ausfuehrung/V2Ausfuehrung.jsx";
 import { paieSpur } from "../../../__tests__/_paieSpur.js";
@@ -86,8 +87,9 @@ describe("③ porte remplie : les mêmes appels qu'avant", () => {
     const calls = [];
     appTorSetzen({ hatRecht: (n, p) => { calls.push([n, p]); return true; } });
     const karte = (k) => k === SPEICHER_SCHALTER || k === ANLEGEN_SCHALTER;
-    expect(entscheidungDazu(karte, undefined, () => true)).not.toBe(null);
-    expect(calls).toEqual([["ansicht.entscheidungen", undefined]]);
+    akteurLeserSetzen(() => ({ drole: "chefin" }));   // G14 (23.12.2026) : le profil de l'acteur, plus `undefined` (profil global jamais posé : refusé à tous)
+    try { expect(entscheidungDazu(karte, undefined, () => true)).not.toBe(null); } finally { akteurLeserSetzen(null); }
+    expect(calls).toEqual([["ansicht.entscheidungen", "chefin"]]);
   });
 });
 

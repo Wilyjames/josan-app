@@ -23,7 +23,7 @@
 //  Module-feuille : il n’importe que des feuilles (rechteSpeicher.js, refusVorab1218.js) ; le client
 //  Supabase se charge à la demande (le banc injecte le sien).
 // ============================================================
-import { rechtOderStandard, liveRollen } from "../../lib/rechteSpeicher.js";
+import { rechtOderStandard, serverSagtNein, liveRollen } from "../../lib/rechteSpeicher.js"; import { kontoProfile } from "../../lib/lohnKontoProfile.js";
 import { gleicherName } from "../../lib/format.js";
 import { REGEL, vorabRpc } from "../../lib/refusVorab1218.js";
 
@@ -175,7 +175,12 @@ function planen() {
   Promise.resolve().then(() => { GEPLANT = false; senden(); });
 }
 
+/** C2-ROLLEN16 · 23.12.2026 — la liste de planbar_medizinisch_berechtigt() : sans un de ces droits le serveur répond 403 à chaque
+ *  ouverture du plan (LN-Management, Material …). La question n'est alors pas envoyée ; l'écran dit la même chose qu'avant. */
+export const MEDIZIN_FRAGE_RECHTE = Object.freeze(["plan.anlegen", "schreiben.plan", "lohn.write", "schreiben.lohn", "sonder.lohnsperren_baustelle", MEDIZIN_RECHT]);
+
 async function rufen(fragen) {
+  if (PROFIL && serverSagtNein(MEDIZIN_FRAGE_RECHTE, kontoProfile(PROFIL))) return null;
   if (RPC) return RPC(fragen);
   const { supabase } = await import("../../supabase.js");
   // C2-PROFILE13 (23.12.) : sans aucun des droits que lit le serveur, la question ne part plus (même refus 42501, sans l'appel)

@@ -45,7 +45,7 @@ const NETZ = /fetch|network|timeout|load failed|kein Netz|50[234]/i
 export function kontextNeu({ sb = null, jetzt = Date.now(), profil = 'chefin', wer = profil, alt: vorher = null } = {}) {
   const alt = vorher && vorher.profil === profil && (vorher.wer ?? vorher.profil) === wer ? vorher : null   // un autre profil ne reprend rien : ce que l'un a lu, l'autre n'a peut-être pas le droit de le voir
   const { tag, uhr } = berlin(jetzt), merk = new Map(), merkAb = new Map()
-  const werte = new Map(alt ? alt.werte : []), zeiten = new Map(alt ? alt.zeiten : []), letzte = new Map(alt ? alt.letzte : []), spuren = new Map(alt ? alt.spuren : []), luecken = new Map(alt ? alt.luecken || [] : [])
+  const werte = new Map(alt ? alt.werte : []), zeiten = new Map(alt ? alt.zeiten : []), letzte = new Map(alt ? alt.letzte : []), spuren = new Map(alt ? alt.spuren : []), luecken = new Map(alt ? alt.luecken || [] : []), gehalten = new Map(alt ? alt.gehalten || [] : []), nurKopie = new Map(alt ? alt.nurKopie || [] : [])
   const K = {
     sb, jetzt, profil,
     /** La personne connectée ; `profil` est ce avec quoi le moteur lit (lesesicht.js). Les deux sont pareils, sauf « alles lesen ». */
@@ -62,6 +62,10 @@ export function kontextNeu({ sb = null, jetzt = Date.now(), profil = 'chefin', w
     spaet: new Set(alt ? alt.spaet || [] : []),
     /** Par nom livré : les sources tombées pendant son calcul (gefallen.js). Il sera relu. */
     luecken,
+    /** Par nom livré : les mots de ce qui manque, quand sa valeur est celle d'avant (`behaelt`, lauf.js) ; son heure est dans `zeiten`. */
+    gehalten,
+    /** Par nom livré : les clés, quand il ne manque que parce que leur lecture n'a donné que la copie de l'appareil. */
+    nurKopie: nurKopie,
     atmen: durchatmen, inScheiben,
     /** Un calcul partagé par plusieurs Teile, fait une seule fois par passage. Un échec n'est pas gardé : le suivant réessaie. */
     einmal(name, fn) { if (merk.has(name)) { if (K.ohr) K.ohr.geerbt(merkAb.get(name)) } else { merkAb.set(name, K.ohr ? K.ohr.marke() : 0); const p = Promise.resolve().then(fn); merk.set(name, p); p.catch(() => { if (merk.get(name) === p) merk.delete(name) }) } return merk.get(name) },

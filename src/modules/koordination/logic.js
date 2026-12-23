@@ -1742,7 +1742,7 @@ export function abteilungsKacheln(d = {}) {
       // nomme ses trois causes.
       { label: "Doku läuft ab / abgelaufen", wert: num(vw.dokLaeuftAb), alarm: num(vw.dokLaeuftAb) > 0 },
     ],
-    farbe: chip(num(vw.nichtPlanbar) + num(vw.dokLaeuftAb)),
+    farbe: num(vw.nichtPlanbar) > 0 ? "rot" : num(vw.dokLaeuftAb) > 0 ? "orange" : "gruen",
   });
 
   const lo = d.lohn || {};

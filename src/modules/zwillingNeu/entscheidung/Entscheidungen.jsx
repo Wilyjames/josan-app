@@ -38,6 +38,7 @@ export function Fall({ e, auf, onAuf, onNehmen, onZiel, um = "" }) {
         <span className="zne-oben"><span className="zne-bis">{tt(e.bisWort)}</span>{e.antworten.seit ? <span>{tt(e.antworten.seit)}</span> : null}</span>
         <span className="zne-titel">{e.titel}</span>
         <span className="zne-kurz">{[tt(e.antworten.kurz), `${tt("Entscheidet")}: ${tt(e.profilName)}`, auf ? "" : e.wege.length ? `${e.wege.length}\u00a0${tt(e.wege.length === 1 ? "Weg" : "Wege")}` : tt(e.sucht ? "Vorschlag wird gesucht" : "kein Weg möglich")].filter(Boolean).join(" · ")}</span>
+        {!auf && e.folge ? <span className="zne-kurz" data-anker="zne.sonst">{tt("Sonst")}: {tt(e.folge.text)}</span> : null}
         <span className="zne-pfeil" aria-hidden="true" />
       </button>
       {auf ? (

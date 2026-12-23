@@ -17,7 +17,7 @@
 import { tauschImpakt } from "../etape5/impakt.js"; import { nichtLesbar } from "../../../lib/nichtLesbar1223.js";
 import { funktionsSchluessel } from "../../../lib/funktionen.js";
 import { zusatzZusammenfassen, weekEinsaetze } from "../../../lib/woche.js";
-import { gleicherName } from "../../../lib/format.js"; import { vorhersageZahl } from "../../../lib/hotfixChiffresZwilling1215.js";
+import { gleicherName } from "../../../lib/format.js"; import { anzeigeTag } from "../../../lib/dates.js"; import { vorhersageZahl } from "../../../lib/hotfixChiffresZwilling1215.js";
 import { berlinTag, berlinUhr, antragWartetAufEntscheidung, antragEntscheider, kannBearbeiten } from "../../antraege/logic.js";
 import { DROLE_LABEL } from "../../../lib/roles.js"; import { hfAbdeckungAn } from "../../../lib/hotfixAbdeckung1214.js"; import { abdeckungBefund1214 } from "./abdeckungBefund1214.js";
 
@@ -198,7 +198,7 @@ export function antrBefund({ antraege = [], weeks = [], mitarbeiter = [], funkti
         try { u = pruefe(ziel.id, funktion, s.datum); } catch { u = null; }
         if (!u) warum.push("Nachweise: nicht gemessen.");
         else if (u.planbar === false) {
-          const g = (u.gruende || []).map((x) => `${x.typName || "Nachweis"} ${x.fehlt ? "fehlt" : x.ablaufAm ? `abgelaufen ${kurz(x.ablaufAm)}` : "nicht geprüft"}`);
+          const g = (u.gruende || []).map((x) => `${x.typName || "Nachweis"} ${x.fehlt ? "fehlt" : x.ablaufAm ? `abgelaufen ${anzeigeTag(String(x.ablaufAm).slice(0, 10))}` : "nicht geprüft"}`);
           setze("rot", `Nachweis am ${kurz(s.datum)}: ${g[0] || "gesperrt"}`); warum.push(`Nachweise am Tag der Schicht: ${g.join(", ") || "gesperrt"}.`);
         } else warum.push("Nachweise am Tag der Schicht: gültig.");
       } else warum.push("Nachweise: nicht gemessen.");

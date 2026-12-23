@@ -8,7 +8,8 @@ import { createPortal } from "react-dom";
 import { Blatt, Knopf, Gesten, Laden, Fehler } from "../../planspiel1215/host/plan1222/design/Bauteile.jsx";
 import { PLAN_DESIGN_CSS } from "../../planspiel1215/host/plan1222/design/stil.js";
 import { ALTBAU_CSS } from "../../planspiel1215/host/plan1222/design/altbau.css.js";
-import { AUFTRAG_PORTEN, jaSagen, neinSagen, rueckgaengigMachen } from "../../../lib/vernetzung/ausfuehren.js";
+import { AUFTRAG_PORTEN, jaSagen, neinSagen, rueckgaengigMachen, vorschlagAnnehmen } from "../../../lib/vernetzung/ausfuehren.js";
+import { zusatzGeste } from "../../../lib/vernetzung/pflege1223.js";
 import { ausfuehrerAn } from "../../../lib/vernetzung/leser.js";
 import { gesteVon } from "../../../lib/vernetzung/gesten.js";
 import { wirkungLaden } from "../../../lib/vernetzung/lauf.js";
@@ -16,12 +17,15 @@ import { sGet } from "../../../lib/storage.js";
 import { innenStammdatenLesen } from "../../planspiel1215/host/innen.js";
 import { uhrzeitBerlin } from "../../zwillingRegler/vernetzung/auftragText.js";
 import { KANAL, vonDerSeite, antwort } from "../geste/vertrag.js";
-import { AN_MARKE, WARUM, antwortWahl, moeglich, standNachricht } from "./vertrag.js";
+import { AN_MARKE, WARUM, antwortWahl, entscheidetSatz, meine, standNachricht } from "./vertrag.js";
 import { lesen, antwortTun, zurueck } from "./tun.js";
 import { worteNeu } from "./worte.js";
+import { darfPlanspiel, markeFolgen, rechtJetzt, aufAenderung, NUR_ANSEHEN, ENTZOGEN } from "../rechte/planspielRechte.js";
+import { useRecht } from "../rechte/useRecht.js";
 
 const PORTEN = {
-  an: ausfuehrerAn, auftraege: AUFTRAG_PORTEN, gestenLaden: wirkungLaden, gesteVon, jaSagen, neinSagen, rueckgaengigMachen,
+  recht: () => rechtJetzt("simulieren"),   // relu au serveur juste avant d'écrire
+  an: ausfuehrerAn, auftraege: AUFTRAG_PORTEN, gestenLaden: wirkungLaden, gesteVon, zusatz: zusatzGeste, jaSagen, vorschlagAnnehmen, neinSagen, rueckgaengigMachen,
   zustaendig: () => import("../../zwillingNeu/mein/zustaendig.gen.json").then((m) => m.default),
   worte: async () => { const [st, verwaltung] = await Promise.all([innenStammdatenLesen().catch(() => ({})), sGet("state:verwaltung", null).catch(() => null)]); return worteNeu({ mitarbeiter: st.mitarbeiter, verwaltung }); },
 };
@@ -49,59 +53,74 @@ const WAS = {
 };
 const knopfText = (tun, n) => (tun === "ja" ? `Ja, ${n} ausführen` : tun === "nein" ? `Nein, ${n} ablehnen` : `Einspruch für ${n}`);
 
-export function AntwortBlatt({ wahl, porten, onEnde, onZu }) {
-  const ref = useRef(null), [r, setR] = useState(null), [worte, setWorte] = useState(null), [an, setAn] = useState(null), [grund, setGrund] = useState(""), [laeuft, setLaeuft] = useState(null), [aus, setAus] = useState(null), [nr, setNr] = useState(0);
+/** Le cadre des deux feuilles : la question, ou une seule phrase. */
+function Rahmen({ titel, art, onZu, children }) {
+  const ref = useRef(null);
   useEffect(() => { const d = ref.current; if (d && !d.open) { if (d.showModal) d.showModal(); else d.setAttribute("open", ""); } return () => { if (d && d.open && d.close) d.close(); }; }, []);
+  return createPortal(
+    <dialog ref={ref} className="pfa-dialog" aria-label={titel} data-pfa={art} onCancel={(e) => { e.preventDefault(); onZu(); }}>
+      <style>{CSS}</style>
+      <div className="psd-wurzel" data-nacht="">{children}</div>
+    </dialog>, document.body);
+}
+const NurSatz = ({ satz, onZu }) => <Rahmen titel="Antwort aus dem Leitwerk" art="satz" onZu={onZu}><Blatt titel="Antwort aus dem Leitwerk" fuss={<Gesten><Knopf onClick={onZu}>Schließen</Knopf></Gesten>}><p role="status">{satz}</p></Blatt></Rahmen>;
+
+export function AntwortBlatt({ wahl, porten, onEnde, onZu, onWeg = null }) {
+  const [r, setR] = useState(null), [worte, setWorte] = useState(null), [an, setAn] = useState(null), [grund, setGrund] = useState(""), [laeuft, setLaeuft] = useState(null), [aus, setAus] = useState(null), [hinweis, setHinweis] = useState(""), [nr, setNr] = useState(0);
   useEffect(() => { let lebt = true; Promise.all([lesen(porten), porten.worte().catch(() => worteNeu())]).then(([x, w]) => { if (!lebt) return; setWorte(() => w); setR(x); }); return () => { lebt = false; }; }, [porten, nr]);
-  const g = r && r.gelesen ? r.gruppen.find((x) => x.id === wahl.gruppe) || null : null, darf = !!g && moeglich(g.status, g.g || {}).includes(wahl.tun), einzeln = !!(g && wahl.tun === "ja" && g.g && g.g.vorJa);
+  const roh = r && r.gelesen ? r.gruppen.find((x) => x.id === wahl.gruppe) || null : null, g = useMemo(() => (roh ? { ...roh, auftraege: meine(roh) } : null), [roh]), fremd = entscheidetSatz(roh), darf = !!g && g.darf.includes(wahl.tun), einzeln = !!(g && wahl.tun === "ja" && g.g && g.g.vorJa);
   // tout coché d'avance seulement si cela se défait ou n'écrit rien ; sinon la personne coche elle-même
   const vor = useMemo(() => (!g ? new Set() : new Set(g.auftraege.length === 1 || (!einzeln && (wahl.tun !== "ja" || (g.g && g.g.rueckgaengig))) ? g.auftraege.map((a) => a.id) : [])), [g, einzeln, wahl.tun]);
   const gew = an || vor, l = g ? g.auftraege.filter((a) => gew.has(a.id)) : [], offen = darf && !aus;
   const zu = () => { if (laeuft === null) onZu(); };   // pendant l'écriture : le résultat serait perdu
   const um = (id) => setAn(einzeln ? new Set([id]) : new Set(gew.has(id) ? [...gew].filter((x) => x !== id) : [...gew, id]));
-  const los = async () => { if (laeuft !== null || !l.length) return; setLaeuft(0); const x = await antwortTun(porten, l, wahl.tun, { grund, weiter: setLaeuft }); setLaeuft(null); setAus({ ...x, rueck: wahl.tun === "ja" && !!(g.g && g.g.rueckgaengig) && x.fertig.length > 0 }); onEnde(x); };
-  const rueck = async () => { if (laeuft !== null) return; setLaeuft(0); const x = await zurueck(porten, aus.fertig); setLaeuft(null); setAus({ ...x, fertig: [], rueck: false }); onEnde(x); };
+  useRecht("simulieren", onWeg, () => laeuft !== null || !!aus);
+  const los = async () => { if (laeuft !== null || !l.length) return; setLaeuft(0); const nein = porten.recht ? await porten.recht() : ""; if (nein) { setLaeuft(null); if (nein === ENTZOGEN && onWeg) onWeg(nein); else setHinweis(nein); return; } setHinweis(""); const x = await antwortTun(porten, l, wahl.tun, { grund, weiter: setLaeuft }); setLaeuft(null); setAus({ ...x, rueck: wahl.tun === "ja" && !!(g.g && g.g.rueckgaengig) && x.fertig.length > 0 }); onEnde(x); };
+  const rueck = async () => { if (laeuft !== null) return; setLaeuft(0); const nein = porten.recht ? await porten.recht() : ""; if (nein) { setLaeuft(null); setAus({ ...aus, stand: "nichts", satz: nein }); return; } const x = await zurueck(porten, aus.fertig); setLaeuft(null); setAus({ ...x, fertig: [], rueck: false }); onEnde(x); };
   const sperre = laeuft !== null ? "Wird gespeichert" : l.length ? "" : "Wähle zuerst eine Zeile aus";
-  return createPortal(
-    <dialog ref={ref} className="pfa-dialog" aria-label={TITEL[wahl.tun]} data-pfa={wahl.tun} onCancel={(e) => { e.preventDefault(); zu(); }}>
-      <style>{CSS}</style>
-      <div className="psd-wurzel" data-nacht="">
+  return (
+    <Rahmen titel={TITEL[wahl.tun]} art={wahl.tun} onZu={zu}>
         <Blatt titel={TITEL[wahl.tun]} unter="Aus dem Leitwerk" onZu={zu} fuss={<Gesten>{offen ? <><Knopf art="haupt" data-pfa-ja="" gesperrt={sperre} onClick={los}>{knopfText(wahl.tun, l.length)}</Knopf><Knopf gesperrt={laeuft !== null ? "Wird gespeichert" : ""} onClick={zu}>Abbrechen</Knopf></> : <>{aus && aus.rueck ? <Knopf data-pfa-rueck="" gesperrt={laeuft !== null ? "Wird zurückgenommen" : ""} onClick={rueck}>Rückgängig</Knopf> : null}<Knopf onClick={zu}>Schließen</Knopf></>}</Gesten>}>
           {!r ? <Laden>Die Vorschläge werden gelesen …</Laden>
             : aus ? (aus.stand === "ganz" || aus.stand === "zurueck" ? <p role="status">{aus.satz}</p> : <Fehler titel={aus.satz} />)
               : !r.gelesen ? <Fehler titel={`Die Vorschläge sind nicht gelesen. ${WARUM[r.code] || ""}`.trim()}><Gesten><Knopf onClick={() => { setR(null); setNr((x) => x + 1); }}>Neu lesen</Knopf></Gesten></Fehler>
                 : !g ? <p role="status">Diese Frage ist nicht mehr offen. Jemand hat sie schon beantwortet.</p>
-                  : !darf ? <p role="status">Die App kann diesen Schritt nicht selbst ausführen.</p>
+                  : !darf ? <p role="status">{fremd || "Die App kann diesen Schritt nicht selbst ausführen."}</p>
                     : <><p><strong>{g.thema}</strong></p><p>{WAS[wahl.tun](g.g)}</p>
-                      {g.mindestens ? <p>Der Server liefert höchstens 200 auf einmal. Danach siehst du die nächsten.</p> : null}
+                      {g.mindestens ? <p>Der Server liefert nicht alle auf einmal. Danach siehst du die nächsten.</p> : null}
                       {einzeln ? <p>Diese Freigabe geht nur einzeln.</p> : g.auftraege.length > 1 ? <Gesten><Knopf gesperrt={laeuft !== null ? "Wird gespeichert" : ""} onClick={() => setAn(l.length === g.auftraege.length ? new Set() : new Set(g.auftraege.map((a) => a.id)))}>{l.length === g.auftraege.length ? "Keine auswählen" : `Alle ${g.auftraege.length} auswählen`}</Knopf></Gesten> : null}
                       {wahl.tun === "ja" ? null : <label className="pfa-grund">Grund (freiwillig)<input type="text" maxLength={260} value={grund} disabled={laeuft !== null} autoComplete="off" onChange={(e) => setGrund(e.target.value)} /></label>}
                       <ul className="pfa-liste" aria-label="Betroffen">{g.auftraege.map((a) => <li key={a.id}><label><input type={einzeln ? "radio" : "checkbox"} name="pfa" checked={gew.has(a.id)} disabled={laeuft !== null} onChange={() => um(a.id)} /><span>{worte(a)}<small>{a.einspruch_bis && g.status === "einspruch_frist" ? `läuft von allein am ${uhrzeitBerlin(a.einspruch_bis)} Uhr` : `vorgeschlagen am ${uhrzeitBerlin(a.erstellt_am)} Uhr`}</small></span></label></li>)}</ul>
+                      {hinweis ? <p role="alert">{hinweis}</p> : null}
                       {laeuft !== null ? <p role="status">{`${laeuft} von ${l.length} gespeichert …`}</p> : null}</>}
         </Blatt>
-      </div>
-    </dialog>, document.body);
+    </Rahmen>);
 }
 
 /** Écoute la page ; une seule feuille à la fois. */
 export default function AntwortEmpfang({ porten = PORTEN }) {
-  const [auf, setAuf] = useState(null), offen = useRef(null);
+  const [auf, setAuf] = useState(null), offen = useRef(null), frage = useRef(null);
   const sag = useCallback((an, m) => { try { if (an) an.postMessage(m, window.location.origin); } catch { /* la page est partie : l'app garde son propre résultat */ } }, []);
   useEffect(() => {
     const hoeren = (e) => {
       const d = e.data; if (!d || d.kanal !== KANAL || !["antwort", "antwort-lesen"].includes(d.art) || !vonDerSeite(e)) return;
       const ruf = typeof d.ruf === "string" ? d.ruf : "", an = e.source;
-      if (d.art === "antwort-lesen") { lesen(porten).then((r) => sag(an, standNachricht(r, ruf, Date.now()))); return; }
+      if (d.art === "antwort-lesen") { frage.current = { an, ruf }; lesen(porten).then((r) => sag(an, standNachricht(r, ruf, Date.now(), darfPlanspiel("simulieren")))); return; }
+      if (!darfPlanspiel("simulieren")) return sag(an, antwort(ruf, "abgelehnt", NUR_ANSEHEN));
       const r = antwortWahl(d);
       if (offen.current) return sag(an, antwort(ruf, "abgelehnt", "In der App ist schon eine Frage offen. Bitte zuerst dort abschließen."));
       if (!r.ok) return sag(an, antwort(ruf, "abgelehnt", r.grund));
       const x = { wahl: r.wahl, an, fertig: false }; offen.current = x; setAuf(x); sag(an, antwort(r.wahl.ruf, "offen", "Die Frage ist in der App offen. Noch ist nichts geändert."));
     };
     window.addEventListener("message", hoeren);
-    try { window.sessionStorage.setItem(AN_MARKE, "1"); } catch { /* sans mémoire : la page garde son bouton caché */ }
-    return () => { window.removeEventListener("message", hoeren); try { window.sessionStorage.removeItem(AN_MARKE); window.sessionStorage.removeItem("josan-planspiel-antwort-stand"); } catch { /* rien */ } };
+    const marke = markeFolgen(AN_MARKE, "lesen");   // les questions se lisent aussi sans le droit d'y répondre
+    return () => { marke(); window.removeEventListener("message", hoeren); try { window.sessionStorage.removeItem(AN_MARKE); window.sessionStorage.removeItem("josan-planspiel-antwort-stand"); } catch { /* rien */ } };
   }, [porten, sag]);
-  const onEnde = (r) => { const x = offen.current; if (!x) return; x.fertig = true; sag(x.an, antwort(x.wahl.ruf, r.stand, r.satz)); lesen(porten).then((s) => sag(x.an, standNachricht(s, x.wahl.ruf, Date.now()))); };
+  // un droit donné ou retiré : la page reçoit ses questions de nouveau, avec ou sans boutons, sans recharger
+  useEffect(() => aufAenderung(() => { const f = frage.current; if (f) lesen(porten).then((r) => sag(f.an, standNachricht(r, f.ruf, Date.now(), darfPlanspiel("simulieren")))); }), [porten, sag]);
+  const onEnde = (r) => { const x = offen.current; if (!x) return; x.fertig = true; sag(x.an, antwort(x.wahl.ruf, r.stand, r.satz)); lesen(porten).then((s) => sag(x.an, standNachricht(s, x.wahl.ruf, Date.now(), darfPlanspiel("simulieren")))); };
   const zu = () => { const x = offen.current; offen.current = null; setAuf(null); if (x && !x.fertig) sag(x.an, antwort(x.wahl.ruf, "zu", "Geschlossen. Nichts wurde geändert.")); };
-  return auf ? <AntwortBlatt key={auf.wahl.ruf} wahl={auf.wahl} porten={porten} onEnde={onEnde} onZu={zu} /> : null;
+  const weg = (satz) => { const x = offen.current; if (!x || x.nein) return; sag(x.an, antwort(x.wahl.ruf, "abgelehnt", satz)); offen.current = { nein: satz, fertig: true }; setAuf({ nein: satz }); };
+  if (auf && auf.nein) return <NurSatz satz={auf.nein} onZu={zu} />;
+  return auf ? <AntwortBlatt key={auf.wahl.ruf} wahl={auf.wahl} porten={porten} onEnde={onEnde} onZu={zu} onWeg={weg} /> : null;
 }

@@ -38,7 +38,7 @@ export function ablaufGegenPlan(vorschau) {
   if (!vorschau || !Array.isArray(vorschau.dossiers)) return { stand: NICHT_GEMESSEN, treffer: [] };
   const treffer = vorschau.dossiers.filter((d) => d && (d.anzahl || 0) > 0)
     .map((d) => ({ id: d.id, stueck: d.stueck && d.stueck.name, gueltigBis: d.stueck && d.stueck.gueltigBis, schichten: d.anzahl,
-      ersteTag: d.erste && d.erste.tag, funktionen: d.funktionen || [] }))
+      ersteTag: d.erste && d.erste.tag, funktionen: d.funktionen || [], sperrt: !!d.stueck && d.stueck.quelle === "maDokument" }))
     .sort((a, b) => String(a.ersteTag || "9").localeCompare(String(b.ersteTag || "9")));
   return { stand: "gemessen", treffer, schichten: treffer.reduce((s, t) => s + t.schichten, 0) };
 }
