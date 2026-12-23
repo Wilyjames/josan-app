@@ -81,6 +81,7 @@ describe("③ les hôtes contre h90", () => {
     "src/modules/datencenter/components/DatencenterView.jsx": [["heuteIso, jahrStelle }", "heuteIso }", 1], ["year: jahrStelle()", 'year: "2-digit"', 2]],
     // c4/ma-nachweise-1223 : un Nachweis est une photo ou un PDF (contrôle au choix du fichier et à « Datei nachreichen »).
     "src/modules/ma-profil/ProfilMaquette.jsx": [["import { dokumentAbgelaufen, nachweisDateiErlaubt, NACHWEIS_DATEI_TEXT, nachweisPruefung,", "import { nachweisPruefung,", 1],
+      ['{!(c === "g" && pr && pr.status === "ungueltig") && <span className={"mx-mst " + c}>{lab}</span>}', '<span className={"mx-mst " + c}>{lab}</span>', 1],
       ['tt(dokumentAbgelaufen(d.ablauf) ? "abgelaufen am" : "gültig bis")', 'tt("gültig bis")', 1],
       [' if (!nachweisDateiErlaubt(f)) return toast(tt(NACHWEIS_DATEI_TEXT), "warn");', "", 1],
       ['const f = e.target.files?.[0] || null; e.target.value = ""; if (f && !nachweisDateiErlaubt(f)) return toast(tt(NACHWEIS_DATEI_TEXT), "warn"); setQf(f); }}', 'setQf(e.target.files?.[0] || null); e.target.value = ""; }}', 1]],
