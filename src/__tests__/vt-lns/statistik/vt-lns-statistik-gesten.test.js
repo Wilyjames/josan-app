@@ -467,7 +467,7 @@ describe("§16 · Export — les totaux du fichier sont ceux de l'écran", () =>
     const txt = rentabilitaetCsv(W.rent);
     const lignes = txt.trim().split("\r\n");
     expect(lignes[0].split(";")).toEqual(["Baustelle", "Kunde", "Erloes", "Lohn", "Kraftstoff",
-      "Material", "Unterkunft", "Sonstige", "Pauschal-Umlage", "Kosten", "Gewinn", "Marge%"]);
+      "Material", "Unterkunft", "Sonstige", "Pauschal-Umlage", "Kosten", "Gewinn mit Plan", "Marge%"]);
     expect(lignes).toHaveLength(5);
     const nombre = (s) => E2(+String(s).replace(/\./g, "").replace(",", "."));
     for (const key of KEYS) {
@@ -568,7 +568,7 @@ describe("§16 · Export — les totaux du fichier sont ceux de l'écran", () =>
         tabelleBlock({
           titel: "RENTABILITÄT JE BAUSTELLE",
           kopf: ["Baustelle", "Kunde", "Erlös", "Lohn", "Kraftstoff", "Material",
-            "Sonstige", "Pauschal-Umlage", "Kosten", "Gewinn", "Marge %"],
+            "Sonstige", "Pauschal-Umlage", "Kosten", "Gewinn mit Plan", "Marge %"],
           zeilen: W.rent.zeilen.map((r) => [r.baustelle, r.kunde, r.erloes, r.lohn,
             r.kraftstoff, r.material, r.sonstige, r.pauschalUmlage, r.kosten, r.gewinn, r.marge]),
           summe: ["Summe", "", W.rent.summe.erloes, W.rent.summe.lohn, W.rent.summe.kraftstoff,
@@ -980,7 +980,7 @@ describe("BEFUNDE — ce que les exports ont mis au jour", () => {
     // document se construit, le moteur PDF le rend, et le décalage ne se voit
     // qu'à l'œil, sur la feuille imprimée.
     const kopf = ["Baustelle", "Kunde", "Erlös", "Lohn", "Kraftstoff", "Material",
-      "Sonstige", "Pauschal-Umlage", "Kosten", "Gewinn", "Marge %"];
+      "Sonstige", "Pauschal-Umlage", "Kosten", "Gewinn mit Plan", "Marge %"];
     // L'ancienne colonne « Sonstige » portait aussi l'Unterkunft (avant R3.4 S2).
     const alteSonstige = (r) => Math.round(((+r.sonstige || 0) + (+r.unterkunft || 0)) * 100) / 100;
     const zeilen = W.rent.zeilen.map((r) => [r.baustelle, r.kunde, r.erloes, r.lohn,

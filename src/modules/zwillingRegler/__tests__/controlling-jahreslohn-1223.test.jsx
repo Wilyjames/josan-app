@@ -22,8 +22,8 @@ beforeEach(() => { KARTE.an = new Set(); });
 
 describe("Controlling · Wirtschaftlichkeit und die abgelegte Summe", () => {
   it("AUS: die Zahlen von gestern (Gewinn 5.200 €), AN: 3.200 € und ein Minus, dasselbe wie unter « Defizite »", () => {
-    expect(jahreslohnAn()).toBe(false); const aus = bild(); expect(aus).toContain("5.200 €"); expect(aus).toContain("gemessen: 260 €");
-    KARTE.an.add(JAHRESLOHN_SCHALTER); const an = bild(); expect(an).toContain("3.200 €"); expect(an).toContain("gemessen: -740 €"); expect(an).not.toContain("5.200 €"); expect(an).toMatch(/1 Baustelle laut Prognose im Minus/); expect(bild(res, "defizit")).toContain("-740 €");
+    expect(jahreslohnAn()).toBe(false); const aus = bild(); expect(aus).toContain("5.200 €"); expect(aus).toContain("bis heute: 260 €");
+    KARTE.an.add(JAHRESLOHN_SCHALTER); const an = bild(); expect(an).toContain("3.200 €"); expect(an).toContain("bis heute: -740 €"); expect(an).not.toContain("5.200 €"); expect(an).toMatch(/1 Baustelle laut Prognose im Minus/); expect(bild(res, "defizit")).toContain("-740 €");
   });
   it("ohne abgelegte Summe ändert der Schlüssel nichts ; das Wort Lohn und die Summe selbst stehen nie allein da", () => {
     const ohne = bild(roh); KARTE.an.add(JAHRESLOHN_SCHALTER); expect(bild(roh)).toBe(ohne); expect(bild()).not.toMatch(/1\.000 €/);

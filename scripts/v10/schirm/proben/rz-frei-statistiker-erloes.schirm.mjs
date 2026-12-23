@@ -102,7 +102,7 @@ export const probe = {
       });
       o.mesure(`geste:${g.id}:sum_row`, sumRow);
 
-      const colonnesKosten = sumRow ? sumRow.filter((c) => c.lbl && !["Summe", "Erlös", "Kosten", "Gewinn", "Marge"].includes(c.lbl)) : [];
+      const colonnesKosten = sumRow ? sumRow.filter((c) => c.lbl && !["Summe", "Erlös", "Kosten", "Gewinn", "Gewinn mit Plan", "Marge"].includes(c.lbl)) : [];
       const erloesLu = sumRow && sumRow.find((c) => c.lbl === "Erlös");
       const kostenLu = sumRow && sumRow.find((c) => c.lbl === "Kosten");
 
