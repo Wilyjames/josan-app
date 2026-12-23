@@ -13,7 +13,7 @@ import { ALLES } from './horchen.js'
 /**
  * @param o.teile      () => Promise<{ teile, fehler }>      (lauf.js alleTeile)
  * @param o.kontext    (alt) => K                             (kontext.js, avec le client et le profil)
- * @param o.gib        ({ gelesen, werte, nichtGelesen, lesung }) => void      à la fin de chaque passage
+ * @param o.gib        ({ gelesen, werte, nichtGelesen, lesung, bericht }) => void      à la fin de chaque passage
  * @param o.gibDran    ({ dran, faelle }) => void
  * @param o.gibWege    (WEGE) => void
  * @param o.arbeitet   (bool) => void
@@ -39,7 +39,7 @@ export function antriebNeu({ teile, kontext, gib, gibDran = () => {}, gibWege = 
     // pour qui cherche la cause (console) : chaque racine une fois, tant qu'elle ne change pas
     const w = [...zustand.values()].filter((e) => e.zustand === 'fehler' || e.zustand === 'gesperrt').map((e) => `${e.name}: ${e.grund}`).join(' | '); if (w !== gesagt) { gesagt = w; if (w) console.warn('[planspiel-fassung] nicht gelesen: ' + w) }
     // un passage qui n'a rien lu n'a pas d'heure à lui : celle d'avant reste
-    stand = { gelesen: s.gescheitert ? (stand ? stand.gelesen : null) : s.gelesen, werte: gut, nichtGelesen: ng, lesung: lesungFuerAutopilot(s.K || null, T) }
+    stand = { gelesen: s.gescheitert ? (stand ? stand.gelesen : null) : s.gelesen, werte: gut, nichtGelesen: ng, lesung: lesungFuerAutopilot(s.K || null, T), bericht: [...zustand.values()] }
     ruf(gib, stand); arbeitet(false)
   }
   const da = () => (holt = holt || (async () => {

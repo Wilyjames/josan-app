@@ -10,16 +10,16 @@ import { fuerProfil, siehtBetraege } from '../direkt/ohneBetraege.js'
 import { dranSeite } from '../direkt/dranSeite.js'
 import { wegeSeite } from '../direkt/teile/wege.js'
 
-export const PULS_MS = 20000, GEDULD_MS = 45000, ERST_BILD_MS = 5000
+export const PULS_MS = 20000, GEDULD_MS = 45000, ERST_BILD_MS = 5000, HOLEN_MS = 1500
 
 /** La dernière lecture de CETTE session (même compte, même profil) : rouvrir montre la ville tout de suite. Jamais sur le disque. */
 let SITZUNG = null
 export const sitzungVergessen = () => { SITZUNG = null }
 
 /** @param o.ich  { k, darf } (direkt/ich.js) : le profil connecté dans la langue de la page */
-export function buehneNeu({ antrieb, horcher, letzteHolen = async () => null, ursprung, wer = null, ich, mensch = null, zeige, schliessen = () => {}, planen = (f, ms) => setTimeout(f, ms), abbrechen = (t) => clearTimeout(t) }) {
+export function buehneNeu({ antrieb, horcher, letzteHolen = async () => null, ablegen = null, ursprung, wer = null, ich, mensch = null, zeige, schliessen = () => {}, planen = (f, ms) => setTimeout(f, ms), abbrechen = (t) => clearTimeout(t) }) {
   const werIch = wer ? `${wer}|${ich.k}` : null
-  let lebt = true, rahmen = null, bereit = false, da = false, H = null, A = null, liest = false, pulsT = null, geduldT = null, erstT = null, runde = 0, letzte = null, jetzt = null, dran = null
+  let lebt = true, rahmen = null, bereit = false, da = false, H = null, A = null, liest = false, pulsT = null, geduldT = null, erstT = null, holT = null, runde = 0, letzte = null, jetzt = null, dran = null
   const hat = {}   // le texte de chaque bloc que la page a déjà
   let bild = { phase: 'laden', src: null, grund: null, anteil: 0 }
   const setz = (x) => { if (!lebt) return; bild = { ...bild, ...x }; zeige(bild) }
@@ -38,6 +38,7 @@ export function buehneNeu({ antrieb, horcher, letzteHolen = async () => null, ur
       if (werIch) SITZUNG = { wer: werIch, stand: jetzt }
       if (bild.phase === 'fehler' && bild.grund === 'daten') setz({ phase: da ? 'seite' : 'laden', grund: null })
       senden(jetzt)
+      if (ablegen && siehtBetraege(ich.k)) ablegen({ gelesen: p.gelesen, teile: Object.fromEntries(BLOECKE.map((k) => [k, jetzt[k]])), bericht: p.bericht }).catch((e) => console.warn('[planspiel-fassung] Lesung nicht hinterlegt', e))   // pour la prochaine ouverture
     },
     fortschritt: (n, von) => { const a = von ? Math.floor((n / von) * 20) / 20 : 0; if (bild.phase === 'laden' && !letzte && a > bild.anteil) setz({ anteil: a }) },
     gibDran: ({ dran: d, faelle }) => dranSenden(dranSeite({ dran: d, faelle })),
@@ -51,9 +52,16 @@ export function buehneNeu({ antrieb, horcher, letzteHolen = async () => null, ur
     seite(); if (!jetzt && SITZUNG && SITZUNG.wer === werIch) letzte = { ...SITZUNG.stand, quelle: 'letzte' }
     A.tabellen().then((t) => { if (lebt && !H) H = horcher({ tabellen: t, wecken: (s) => A.wecken(s), zustand: puls }) }, (e) => console.error(e))
     // une ville déjà connue s'affiche d'abord, puis on relit : les deux ensemble se gênent (un seul fil)
-    if (letzte) { if (erstT !== null) abbrechen(erstT); erstT = planen(lesen, ERST_BILD_MS) } else A.wecken()
-    if (letzte || !siehtBetraege(ich.k)) return
-    try { const l = await letzteHolen(); if (lebt && l && l.gelesen && BLOECKE.every((k) => l[k])) { letzte = { ...l, quelle: 'letzte', nichtGelesen: l.nichtGelesen || [] }; if (!jetzt) { if (bild.grund === 'daten') setz({ phase: 'laden', grund: null }); senden(letzte) } } } catch (e) { console.warn('[planspiel-fassung] letzte Lesung nicht da', e) }
+    const erstZeigen = () => { if (erstT !== null) abbrechen(erstT); erstT = planen(lesen, ERST_BILD_MS) }
+    if (letzte) return erstZeigen()
+    if (!siehtBetraege(ich.k)) { A.wecken(); return }
+    // la lecture gardée dans la base a HOLEN_MS pour arriver ; plus lente, on lit déjà, et elle s'affiche encore si elle devance le passage
+    let liestSchon = false; const anfangen = () => { holT = null; if (lebt && !liestSchon) { liestSchon = true; A.wecken() } }
+    if (holT !== null) abbrechen(holT); holT = planen(anfangen, HOLEN_MS); let l = null
+    try { l = await letzteHolen() } catch (e) { console.warn('[planspiel-fassung] letzte Lesung nicht da', e) }
+    if (!lebt) return; if (holT !== null) { abbrechen(holT); holT = null }
+    if (!l || !l.gelesen || jetzt || !BLOECKE.every((k) => l[k])) return anfangen()
+    letzte = { ...l, quelle: 'letzte', nichtGelesen: l.nichtGelesen || [] }; if (bild.grund === 'daten') setz({ phase: 'laden', grund: null }); if (!liestSchon) { liestSchon = true; erstZeigen() } senden(letzte)
   }
   return {
     los, bild: () => bild,
@@ -69,6 +77,6 @@ export function buehneNeu({ antrieb, horcher, letzteHolen = async () => null, ur
     geladen(el) { rahmen = el; let gut; try { gut = !!el.contentWindow.PSBUEHNE } catch { gut = false } if (!gut) { if (geduldT !== null) { abbrechen(geduldT); geduldT = null } setz({ phase: 'fehler', grund: 'seite', src: null }) } },
     rahmenSetzen(el) { rahmen = el },
     async nochmal() { da = false; await los() },
-    stop() { lebt = false; for (const t of [pulsT, geduldT, erstT]) if (t !== null) abbrechen(t); if (H) H.stop(); A.stop() },
+    stop() { lebt = false; for (const t of [pulsT, geduldT, erstT, holT]) if (t !== null) abbrechen(t); if (H) H.stop(); A.stop() },
   }
 }

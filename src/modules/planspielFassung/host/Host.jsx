@@ -16,7 +16,8 @@ import { zwillingEchtzeit } from '../../zwillingZustand/echtzeit.js'
 import { antriebNeu } from './antrieb.js'
 import { horchen } from './horchen.js'
 import { buehneNeu } from './buehne.js'
-import { letzteHolen } from './letzte.js'
+import { letzteHolen, ablegenNeu } from './letzte.js'
+import { untenBleiben } from './oben.js'
 
 const GRUND = {
   daten: 'Die Daten für die Stadt sind gerade nicht vollständig lesbar. Es wird gleich noch einmal gelesen.',
@@ -44,25 +45,27 @@ const PORTEN = {
   wer: () => { try { return window.storage.kontoId() || null } catch { return null } },
   // le droit de la session, pas le profil regardé dans la page ; le serveur juge de toute façon chaque geste
   mensch: (profil) => ({ name: DROLE_LABEL[profil] || '', darf: rechtOderListe1219('sonder.zwilling_selbst_einstellen', profil, ['chefin']) === true }),
-  letzteHolen,
+  letzteHolen: () => letzteHolen(supabase),
+  ablegen: () => ablegenNeu(supabase),
 }
 
 export default function FassungHost({ profil, onZu, porten = PORTEN }) {
-  const ref = useRef(null), B = useRef(null), zu = useRef(onZu)
+  const ref = useRef(null), kasten = useRef(null), B = useRef(null), zu = useRef(onZu)
   const [b, setB] = useState({ phase: 'laden', src: null, grund: null })
   useEffect(() => { zu.current = onZu }, [onZu])
   useEffect(() => {
-    const X = B.current = buehneNeu({ antrieb: (o) => porten.antrieb(o, profil), horcher: porten.horcher, letzteHolen: porten.letzteHolen, wer: porten.wer(), ich: ichVon(profil), mensch: porten.mensch(profil), ursprung: window.location.origin, zeige: setB, schliessen: () => zu.current && zu.current() })
+    const X = B.current = buehneNeu({ antrieb: (o) => porten.antrieb(o, profil), horcher: porten.horcher, letzteHolen: porten.letzteHolen, ablegen: porten.ablegen && porten.ablegen(), wer: porten.wer(), ich: ichVon(profil), mensch: porten.mensch(profil), ursprung: window.location.origin, zeige: setB, schliessen: () => zu.current && zu.current() })
     if (ref.current) X.rahmenSetzen(ref.current)
     const josanAb = josanAnschliessen({ rahmen: () => ref.current && ref.current.contentWindow })
     window.addEventListener('message', X.nachricht); X.los()
     const h = document.documentElement, alt = h.style.overflow; h.style.overflow = 'hidden'
     return () => { window.removeEventListener('message', X.nachricht); josanAb(); X.stop(); h.style.overflow = alt }
   }, [profil, porten])
+  useEffect(() => untenBleiben(kasten.current), [])
   const rahmen = (el) => { ref.current = el; if (el && B.current) B.current.rahmenSetzen(el) }   // la page parle avant la fin de son chargement
   const zurueck = <button type="button" data-geste="planspiel-fassung-zu" onClick={() => onZu && onZu()}>{tt('Zurück zur App')}</button>
   return (
-    <div className="pfh" role="dialog" aria-modal="true" aria-label={tt('Planspiel')} data-anker="planspiel-fassung.host" data-phase={b.phase}>
+    <div className="pfh" ref={kasten} role="dialog" aria-modal="true" aria-label={tt('Planspiel')} data-anker="planspiel-fassung.host" data-phase={b.phase}>
       <style>{CSS}</style>
       {b.src ? <iframe key={b.src} ref={rahmen} src={b.src} title={tt('JOSAN Planspiel')} allow="fullscreen; clipboard-write" inert={b.phase !== 'seite'} onLoad={(e) => B.current && B.current.geladen(e.currentTarget)} /> : null}
       {b.phase === 'laden' ? <div className="pfh-mitte"><p role="status">{tt('Die Stadt wird aufgebaut …')}</p>{b.anteil > 0 ? <progress max="1" value={b.anteil} aria-label={tt('Daten der App gelesen')} /> : null}{zurueck}</div> : null}
