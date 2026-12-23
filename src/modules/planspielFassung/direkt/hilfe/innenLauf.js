@@ -3,6 +3,7 @@
 //  · `jeMerken` : les sources d'un lieu (Fuhrpark, Kraftstoff …) sont lues une fois par passage, même si dix lieux les demandent. À créer DANS
 //    rechne() : gardé plus longtemps, le passage suivant montrerait les valeurs du précédent.
 // Rien n'est écrit. Deux lectures simultanées de la même clé partagent déjà leur requête (src/supabase.js) : lire ensemble les réunit.
+import { leserOhneLohn } from "./ohneLohn.js";
 
 /** Combien d'intérieurs à la fois : au-delà de 8 le gain est faible (mesuré), et l'app doit garder des requêtes pour ses propres écrans. */
 export const GLEICHZEITIG = 8;
@@ -28,11 +29,11 @@ export function jeMerken(jeLaden, { modellAn }) {
   };
 }
 
-/** innenLesen avec la mémoire d'UN passage : (ref, { kw }) → la sortie de l'hôte. */
+/** innenLesen avec la mémoire d'UN passage, sans la paie, et avec les Signale de la personne connectée : (ref, { kw }) → la sortie de l'hôte. */
 export async function innenLeser(K) {
-  const [{ innenQuellenJe }, { innenModellAn }] = await Promise.all([import("../../../planspiel1215/host/innenQuellenJe.js"), import("../../../../lib/planspielInnenModell1222.js")]);
-  const jeLaden = jeMerken(innenQuellenJe, { modellAn: innenModellAn }), { I, Q, IQ } = K;
-  return (ref, { kw = null } = {}) => I.innenLesen(ref, { profil: K.profil, heute: K.heute, q: Q, quellen: IQ, kw, jeLaden });
+  const [{ innenQuellenJe }, { innenModellAn }, { sitzungsWer }] = await Promise.all([import("../../../planspiel1215/host/innenQuellenJe.js"), import("../../../../lib/planspielInnenModell1222.js"), import("../../../planspiel1215/host/innenMeldungen1220.js")]);
+  const { I, Q, IQ } = K, fest = { profil: K.profil, heute: K.heute, q: Q, quellen: IQ, jeLaden: jeMerken(innenQuellenJe, { modellAn: innenModellAn }), meldungenWer: sitzungsWer(K.profil), leser: leserOhneLohn(K) };
+  return (ref, { kw = null } = {}) => I.innenLesen(ref, { ...fest, kw });
 }
 /** Un échec, en clair et court (jamais une pile, jamais une valeur). */
 export const grundVon = (e) => String((e && e.message) || e || "nicht gelesen").slice(0, 150);
