@@ -7349,7 +7349,7 @@
    "id": "einsatzsteuerung.kastenAusSatzAnlegen",
    "titre_de": "Baustelle aus einem Satz anlegen",
    "appels": [
-    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:293"
+    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:317"
    ],
    "ecrit": [
     {

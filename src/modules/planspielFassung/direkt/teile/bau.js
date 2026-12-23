@@ -64,10 +64,10 @@ export const teil = {
     const nur = vor && !(uhr && alt10) && vor.heute === jetzt.heute && vor.profil === jetzt.profil && (vor.IQ === jetzt.IQ || gleicherWert(vor.IQ, jetzt.IQ))
       ? zuLesen(NAMEN, { geaendert: grund, schlecht: NAMEN.filter((n) => schlecht(alt.BAU[n])), tor: vor.tor !== jetzt.tor || vor.AS !== jetzt.AS, leitstand: vor.Q !== jetzt.Q }) : null;
     jetzt.voll = nur ? vor.voll : K.jetzt;
-    const neu = await orteLesen(lesen, K.erst === true ? FRUEH : nur || NAMEN);
+    const nurDiese = Array.isArray(K.erst) ? K.erst : null, neu = await orteLesen(lesen, nurDiese ? (nur ? nur.filter((n) => nurDiese.includes(n)) : nurDiese) : K.erst === true ? FRUEH : nur || NAMEN);   // une liste (zwillingNeu) : seulement ces maisons, et après un changement seulement celles qu'il touche
     // ces maisons comptent aussi les coûts, et la Statistik ne dit pas que ses Tankanfragen sont vieilles : « nicht gelesen », jamais un demi-compte
     if (await tankGefallen()) for (const n of KOSTEN_HAEUSER) if (neu[n]) neu[n] = { fehler: "Tankanfragen: nicht gelesen" };
-    const BAU = Object.fromEntries(NAMEN.map((n) => [n, neu[n] || (K.erst === true ? { fehler: WIRD, offen: true } : alt.BAU[n])]));
+    const BAU = Object.fromEntries(NAMEN.map((n) => [n, neu[n] || (K.erst === true || (nurDiese && !(nur && nurDiese.includes(n))) ? { fehler: WIRD, offen: true } : alt.BAU[n])]));
     for (const o of Object.values(neu)) LESER.set(o, lesen);
     if (NAMEN.every((n) => schlecht(BAU[n]) || !BAU[n].art)) throw new Error("kein Ort gelesen: " + (BAU[NAMEN[0]].fehler || "nicht gelesen"));
     // le moteur garde l'ancien objet s'il est égal au nouveau : il vient alors de la même lecture. S'il diffère, il garde sa provenance (passage abandonné → relu)

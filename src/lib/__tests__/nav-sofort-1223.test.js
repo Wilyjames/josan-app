@@ -42,6 +42,18 @@ describe("navSofort", () => {
     await p.click("#frei"); await p.click("[data-view=plan]", { modifiers: ["Control"] }); await p.evaluate(() => { window.__an = false; }); await p.click("[data-view=plan]");
     expect((await K()).map((x) => [x[0], x[2]])).toEqual([["frei", "lage,h"], ["plan", "lage,h"], ["plan", "lage,h"]]);
   });
+  it("la ligne qui court est peinte pendant que l'app travaille, aussi avec les animations réduites", async () => {
+    const css = readFileSync(new URL("../navSofort1223.css", import.meta.url), "utf8");
+    for (const reducedMotion of ["no-preference", "reduce"]) {
+      const c = await b.newContext({ reducedMotion, viewport: { width: 200, height: 100 } }), s = await c.newPage(), d = await c.newCDPSession(s), bilder = []; let seit = Infinity;
+      await s.setContent(`<style>:root{--gold:#f00}${css}</style><body style="margin:0;background:#fff">`);
+      d.on("Page.screencastFrame", (f) => { if (Date.now() > seit) bilder.push(f.data); d.send("Page.screencastFrameAck", { sessionId: f.sessionId }).catch(() => 0); });
+      await d.send("Page.startScreencast", { format: "png" }); await s.waitForTimeout(200); seit = Date.now();
+      await s.evaluate(() => new Promise((r) => { document.documentElement.setAttribute("data-nav-laeuft", ""); requestAnimationFrame(() => setTimeout(() => { const t = performance.now(); while (performance.now() - t < 900); r(); }, 0)); })); seit = Infinity;
+      const rot = await s.evaluate(async (l) => { let n = 0; for (const x of l) { const i = new Image(); i.src = "data:image/png;base64," + x; await i.decode(); const k = document.createElement("canvas"); k.width = i.width; k.height = 1; const g = k.getContext("2d"); g.drawImage(i, 0, 0); const q = g.getImageData(0, 0, i.width, 1).data; let r = 0; for (let j = 0; j < q.length; j += 4) if (q[j + 1] < 120) r++; if (r > 20) n++; } return n; }, bilder);
+      expect([reducedMotion, rot > 0]).toEqual([reducedMotion, true]); await c.close();
+    }
+  }, 20000);
   it("éteinte sans la clé, branchée au démarrage", () => {
     expect(NAV_SOFORT_SCHALTER).toBe("perf:nav_sofort_1223"); expect(navSofortAn()).toBe(false);
     expect(readFileSync(new URL("../../main.jsx", import.meta.url), "utf8")).toContain('import "./lib/navSofort1223.js";');

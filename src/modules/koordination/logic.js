@@ -978,7 +978,7 @@ export function anlageGroesse(bytes) {
   if (!(n > 0)) return "";
   if (n < 1024) return `${n} B`;
   if (n < 1024 * 1024) return `${Math.round(n / 1024)} KB`;
-  return `${(n / (1024 * 1024)).toFixed(1)} MB`;
+  return `${(n / (1024 * 1024)).toFixed(1).replace(".", ",")} MB`;
 }
 
 /** L'AUTEUR retire sa pièce TANT QUE le rapport n'est pas lu (Proprietaire :

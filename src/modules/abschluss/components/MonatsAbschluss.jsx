@@ -535,7 +535,7 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
             ============================================================ */}
         <div className="fns" style={{ marginTop: 8, color: lesbar(C.slate) }}>
           🏭 {tt("Werksreset ausgeführt")}: {tt("Monat geschlossen")} → {tt("offen")}
-          {" · "}{tt("Vorher wird ein vollständiges Backup angelegt — der Reset ist darüber umkehrbar.")}
+          {" · "}{tt("Vorher wird eine vollständige Sicherung angelegt; damit lässt sich das Zurücksetzen rückgängig machen.")}
         </div>
       </div>
     </section>

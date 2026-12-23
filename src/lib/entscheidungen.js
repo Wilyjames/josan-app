@@ -1835,3 +1835,5 @@ export function schirmUnterwegs(profil, view, welt) {
   if (!zustandAn() || !q2An()) return false;
   return zustandFehltNoch(entscheidungenFuerLokal(profil, welt).filter((e) => e && e.ziel === view && !e.nichtGemessen).map((e) => e.id));
 }
+/** S3-PROFILE (23.12) : les codes des règles ACTIVES (la table, plus celles dont la clé est « an ») — une règle éteinte n'est pas « nicht gelesen ». */
+export const regelnAktiv = () => new Set(regelnMitSchalter().map((r) => r.regel));

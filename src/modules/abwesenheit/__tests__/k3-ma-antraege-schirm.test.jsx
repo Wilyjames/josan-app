@@ -31,8 +31,9 @@ describe("MaAntragAktionen · Schirm", () => {
   it("Ansicht nur lesen : « Antworten » gesperrt", () => {
     expect(zeige({ antrag: { ...a, status: "rueckfrage", grund: "?" }, zumChat: () => {}, nurLesen: true })).toContain("disabled");
   });
-  it("offen ohne Grund, genehmigt, oder kein Antrag : nichts", () => {
-    expect(zeige({ antrag: a })).toBe("");
+  it("genehmigt ohne Datum, oder kein Antrag : nichts ; offen : seit 23.12 der Satz, was bis dahin gilt, ohne Knopf", () => {
+    expect(zeige({ antrag: a })).toContain('data-anker="ma-antrag-info"');
+    expect(zeige({ antrag: a })).not.toContain("<button");
     expect(zeige({ antrag: { ...a, status: "genehmigt", grund: "ok" } })).toBe("");
     expect(zeige({ antrag: null })).toBe("");
   });

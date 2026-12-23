@@ -155,7 +155,7 @@ const jsxDateien = (wo, aus = []) => {
   for (const n of readdirSync(wo)) {
     const p = join(wo, n);
     if (statSync(p).isDirectory()) { if (n !== "__tests__" && n !== "node_modules") jsxDateien(p, aus); continue; }
-    if (/\.jsx$/.test(n)) aus.push(p);
+    if (/\.jsx$/.test(n) && !n.startsWith(".")) aus.push(p);   // un fichier caché est la copie provisoire d'un banc, elle disparaît en cours de route
   }
   return aus;
 };

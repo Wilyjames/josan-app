@@ -1,0 +1,169 @@
+// ============================================================
+//  ZWILLING NEU · Z1 — LE BRANCHEMENT de l'onglet « Mein Zwilling » (clé zwilling:nach_planspiel_1223).
+//  AUS, ou compte sans profil du bureau : l'écran d'hier, le même élément. AN, posé dans la Lage (`eingebettet`) : la petite carte. AN, sur sa page : le nouvel écran remplace
+//  toute la pile d'hier (l'écran ET ses enveloppes : une seule liste dit s'il y a quelque chose) ; elle reste sous « Alle Funktionen und Abläufe ».
+//  Lit avec la session de la personne ; n'écrit que par ses gestes (Ja, Nein, Rückgängig : lib/vernetzung/ausfuehren.js). Les ordres échus partent
+//  par laufTakt1221.js ; ouvrir cet écran n'exécute rien.
+// ============================================================
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { verlaufAkteur } from "../../../lib/verlauf.js";
+import { gesteVon } from "../../../lib/vernetzung/gesten.js";
+import { AUFTRAG_PORTEN, auftragAusfuehren, jaSagen, neinSagen, rueckgaengigMachen } from "../../../lib/vernetzung/ausfuehren.js";
+import { wirkungLaden } from "../../../lib/vernetzung/lauf.js";
+import { ABLAUF_DOMAENE } from "../../../lib/vernetzung/domaenen.gen.js";
+import { gesteOeffnen } from "../../planspielFassung/direkt/gesten/anschluss.js";
+import { BUERO_PROFILE } from "../../zwillingRegler/stand.js";
+import { zwillingNeuAn } from "../kern/schalter.js";
+import { fassungGesteAn } from "../../planspielFassung/geste/schalter.js";
+import { useListe } from "../kern/useListe.js";
+import { schirmLesen, spiegelnDanach, WEIL_TEXT } from "../server/schirm.js";
+import { zustandStand, zustandAbonnieren } from "../../zwillingZustand/zustand.js";
+import { zustandNeuLesen } from "../../zwillingZustand/laden.js";
+import { berlinJetzt, deTag } from "../kern/zeit.js";
+import { faul } from "../../../components/FaulerBildschirm.jsx";
+import { entscheidungDazu } from "../../v2/ansicht/entscheidung/EntscheidungAnlegen.jsx";
+import { hatRecht } from "../../../lib/rechte.js";
+import { auftraegeGruppieren, dokumentWorte, fuerAlle, getanAusServer, getanHeute, gestopptAus, gruppenAusServer, inhaltVon, LESE_GRENZE, mitStopp, OFFEN, PARTENT, unklareVon, zahl } from "./auftraege.js";
+import MeinZwillingNeu, { MeinZwillingKarte } from "./MeinZwillingNeu.jsx";
+
+// le détail d'un Ablauf (Z4) apporte le catalogue : seulement au clic
+const AblaufEinzeln = faul(() => import("../ablaeufe/AblaeufeHost.jsx").then((m) => ({ default: m.AblaufEinzelnHost })));
+// le dossier d'une décision (Z3) : seulement au clic, et seulement si l'app sait inscrire le choix
+const dossierLaden = () => import("./DossierEinzeln.jsx"), DossierEinzeln = faul(dossierLaden);
+async function rpc(name, args) {
+  try { const { supabase } = await import("../../../supabase.js"), { data, error } = await supabase.rpc(name, args); return error || data == null ? { fehler: true, code: String((error && error.code) || "") } : data; } catch { return { fehler: true, code: "" }; }
+}
+const PORTEN = {
+  unklarLesen: () => rpc("zwilling_auftrag_unklar_lesen", {}), unklarKlaeren: (id, wie) => rpc("zwilling_auftrag_unklar_klaeren", { p_id: id, p_wie: wie }),
+  ablauf: (id, zu) => <AblaufEinzeln id={id} onSchliessen={zu} />, entscheidung: (profil) => entscheidungDazu(undefined, (recht) => hatRecht(recht, profil)),   // ohne Profil antwortet hatRecht immer nein : der Bildschirm blieb allen verborgen
+ 
+  dossier: { an: () => fassungGesteAn(), hat: (e, profil) => dossierLaden().then((m) => m.istEntscheidung(e.id, profil)), zeigen: (id, profil, zu) => <DossierEinzeln id={id} profil={profil} onSchliessen={zu} /> },
+  // gesteOeffnen refuse cette adresse (« schon da » : il est écrit pour le Planspiel) ; même geste que son repli
+  seite: () => { window.history.pushState(window.history.state, "", "/mein_zwilling"); window.dispatchEvent(new PopStateEvent("popstate", { state: null })); },
+  useListe, stand: zustandStand, abonnieren: zustandAbonnieren, standLesen: () => zustandNeuLesen({ an: () => true }),
+  schirm: () => schirmLesen("mein"), spiegeln: () => spiegelnDanach(),
+  zustaendig: () => import("./zustaendig.gen.json").then((m) => m.default),
+  aufgaben: async () => (await (await import("../../koordination/repository.js")).koordinationRepository.uebersicht()).todos,
+  dokumente: async () => (await import("../../../lib/dokument/ablage.js")).dokumentAblage.liste(),
+  auftraege: AUFTRAG_PORTEN, gestenLaden: wirkungLaden, oeffnen: (pfad, unteransicht = null) => gesteOeffnen({ pfad, unteransicht }, window), jetzt: () => Date.now(),
+};
+// « Abbrechen » dans la question d'avant le Ja ; un Bereich arrêté (le Ja est gardé) ; un ordre qui attend une autre personne, ou pris par un autre poste
+const NEUTRAL = new Set(["abgebrochen", "stopp", "andere_person", "laeuft", "schon"]);
+const ANDERSWO = { laeuft: "Das wird gerade an einem anderen Gerät ausgeführt.", schon: "Das ist schon erledigt." };
+/** Une file plus vieille que cela dit son heure. */
+const ALT_MS = 6 * 60 * 1000;
+const GRUND = { nicht_offen: "Dieser Bildschirm ist für dein Profil nicht offen.", schon_da: "Du bist schon auf diesem Bildschirm." };
+
+const OHNE = new Set(["PGRST202", "42883", "55000"]);
+/** Les ordres : la lecture unique de Z5 ; pas encore posée ou éteinte : les deux lectures d'aujourd'hui, à la même forme. */
+async function auftraegeHolen(porten, ohne) {
+  const [r, , zustaendig] = await Promise.all([ohne.current ? { fehler: true } : porten.schirm(), porten.gestenLaden(), porten.zustaendig ? porten.zustaendig().catch(() => null) : null]);
+  let unklar, gestoppt;
+  if (OHNE.has(r.code)) ohne.current = true;   // la fonction n'est pas là ou éteinte : cet écran ne la redemande pas
+  // les « unklar » sont des ordres « fehler » : une lecture de plus, seulement s'il y en a ; fonction pas posée : il n'en existe pas encore
+  if (!r.fehler && r.teile.auftraege && (r.teile.auftraege.gruppen || []).some((g) => g.status === "fehler")) { const u = await porten.unklarLesen(); unklar = u.fehler ? (OHNE.has(u.code) ? undefined : null) : u; }
+  // ce qui part seul est-il retenu par un Stopp ? Une lecture de plus, seulement s'il y a de tels ordres
+  if (!r.fehler && r.teile.auftraege && (r.teile.auftraege.gruppen || []).some((g) => PARTENT.includes(g.status))) gestoppt = await Promise.resolve().then(() => porten.auftraege.stopp()).then(gestopptAus, () => null);
+  if (!r.fehler) return { server: true, zustaendig, unklar, auftraege: mitStopp(r.teile.auftraege || null, gestoppt, (id) => (Object.hasOwn(ABLAUF_DOMAENE, id) ? ABLAUF_DOMAENE[id] : null)), getan: r.teile.getan || null, entscheidungen: r.teile.entscheidungen || null, ich: r.ich || {}, weil: Object.fromEntries(r.nichtGelesen.filter((x) => x.weil !== "fehler").map((x) => [x.teil, WEIL_TEXT[x.weil]])) };
+  const [offen, getan] = await Promise.all([porten.auftraege.lesen({ p_status: [...OFFEN] }), porten.auftraege.lesen({ p_status: ["ausgefuehrt"] })]);
+  return { server: false, auftraege: Array.isArray(offen) ? offen : null, getan: Array.isArray(getan) ? getan : null, weil: null };
+}
+
+/** Un ordre qui ne porte qu'un numéro interne de document (libérer un LN) : son numéro et sa période, lus au clic. Pas lu : la ligne reste, sans mot inventé. */
+async function mitDokument(l, porten) {
+  if (!porten.dokumente || !l.some((a) => /^te\.phasec\./.test(a.geste) && a.entwurf && a.entwurf.id)) return l;
+  let d; try { d = await porten.dokumente(); } catch { d = null; }
+  return Array.isArray(d) ? l.map((a) => ({ ...a, worauf: dokumentWorte(d.find((x) => x && a.entwurf && x.id === a.entwurf.id)) })) : l;
+}
+/** De même une Aufgabe : son titre, sinon la personne dirait Ja sans savoir à quoi. */
+async function mitAufgabe(l, porten) {
+  const stumm = (a) => /\.aufgabe\w+$/.test(a.geste) && a.entwurf && a.entwurf.id && !a.worauf && !inhaltVon(a.entwurf);
+  if (!porten.aufgaben || !l.some(stumm)) return l;
+  let t; try { t = await porten.aufgaben(); } catch { t = null; }
+  return Array.isArray(t) ? l.map((a) => { const x = stumm(a) && t.find((y) => y && y.id === a.entwurf.id); return x && x.titel ? { ...a, worauf: String(x.titel) } : a; }) : l;
+}
+/** Un ordre « unklar » a sa carte en haut : il ne compte pas une deuxième fois parmi les « nicht gelungen ». */
+function ohneUnklare({ auftraege: t, unklar: u }) {
+  if (!t || !u) return t;
+  return { ...t, gruppen: (t.gruppen || []).map((g) => (g.status === "fehler" ? { ...g, anzahl: g.anzahl - u.zeilen.filter((a) => a.geste === g.geste).length } : g)).filter((g) => g.anzahl > 0) };
+}
+/** Les ordres du Zwilling et leurs gestes : pour la page, et pour la carte de la Lage. */
+function useAuftraege(profil, porten, gelesenAm) {
+  const [auf, setAuf] = useState(undefined), [laeuft, setLaeuft] = useState(false), [meldung, setMeldung] = useState(null);
+  const lauf = useRef(Promise.resolve()), da = useRef(true), gespiegelt = useRef(false), ohne = useRef(false), vorher = useRef(gelesenAm);
+  // une lecture à la fois ; tombée : null, et l'écran le nomme. Le miroir de la file part après, sans que l'image l'attende.
+  const lesen = useCallback(() => (lauf.current = lauf.current.then(async () => {
+    let x; try { x = await auftraegeHolen(porten, ohne); } catch { x = { server: false, auftraege: null, getan: null, weil: null }; }
+    if (!da.current) return;
+    setAuf(x);
+    if (x.server && !gespiegelt.current) { gespiegelt.current = true; porten.spiegeln(); }
+  })), [porten]);
+  useEffect(() => { da.current = true; Promise.resolve().then(() => { if (da.current) lesen(); }); return () => { da.current = false; }; }, [lesen]);
+  // la coque relit la file au signal du serveur (canal « zwilling ») et toutes les 2 minutes : les ordres suivent, sans deuxième abonnement
+  useEffect(() => { const alt = vorher.current; vorher.current = gelesenAm; if (alt && gelesenAm && alt !== gelesenAm) lesen(); }, [gelesenAm, lesen]);
+  const heute = berlinJetzt(porten.jetzt()).tag, leitung = !!(auf && auf.ich && auf.ich.leitung);
+  const vorschlaege = useMemo(() => (!auf ? undefined : auf.server ? gruppenAusServer(ohneUnklare(auf), gesteVon, { profil, leitung, zustaendig: auf.zustaendig }) : auftraegeGruppieren(auf.auftraege, gesteVon)), [auf, profil, leitung]);
+  const getan = useMemo(() => {
+    if (!auf) return undefined; if (auf.server) return getanAusServer(auf.getan, heute, gesteVon, { profil, leitung, zustaendig: auf.zustaendig });
+    const zeilen = getanHeute(auf.getan, heute, gesteVon); return zeilen && { zeilen, andere: null, mehr: 0, luecke: auf.getan.length >= LESE_GRENZE };
+  }, [auf, heute, profil, leitung]);
+  // la réponse s'écrit à côté du bouton touché (`wo`, Reihe.jsx) ; ce qui n'est pas une erreur (NEUTRAL) a un ton neutre
+  const tun = async (f, gut, wo) => {
+    setLaeuft(true);
+    try { const r = await f(); setMeldung(r && r.lief ? { wo, text: r.text || gut } : { wo, fehler: !(r && NEUTRAL.has(r.grund)), text: r && ANDERSWO[r.grund] ? ANDERSWO[r.grund] : r && r.grund === "kein_recht" ? "Keine Berechtigung für diesen Schritt." : r && r.grund === "fehler" && !r.text ? "Nicht gelungen. Bitte selbst erledigen; der Zwilling versucht es nicht noch einmal." : (r && r.text) || "Nicht ausgeführt. Bitte noch einmal versuchen." }); await lesen(); } finally { setLaeuft(false); }
+  };
+  const unklar = useMemo(() => (auf && auf.unklar !== undefined ? unklareVon(auf.unklar, gesteVon) : undefined), [auf]);
+  const onKlaeren = (a, wie, wo) => tun(async () => {
+    const r = await porten.unklarKlaeren(a.id, wie);
+    if (!r || r.fehler) return { lief: false, text: r && r.code === "22023" ? "Das hat schon jemand beantwortet." : "Nicht gespeichert. Bitte noch einmal versuchen." };
+    if (wie === "erledigt") return { lief: true, text: "Als erledigt gespeichert." };
+    const x = await auftragAusfuehren(r, { mensch: true }, porten.auftraege); return x.lief ? { lief: true, text: "Ausgeführt." } : x.grund === "stopp" ? { lief: false, grund: "stopp", text: "Wieder freigegeben. Der Bereich ist gestoppt: Ausgeführt wird erst nach „Wieder starten“." } : { lief: false, text: "Wieder freigegeben, aber noch nicht ausgeführt." };
+  }, "", wo);
+  const einer = (art, a) => (art === "ja" ? jaSagen(a, {}, porten.auftraege) : neinSagen(a, "", porten.auftraege));
+  const gruppeLaden = async (g) => { try { const l = await porten.auftraege.lesen({ p_status: [g.status] }); return Array.isArray(l) ? await mitAufgabe(await mitDokument(l.filter((a) => a.geste === g.geste), porten), porten) : null; } catch { return null; } };
+  const onAlle = (g, l, weiter, wo) => tun(async () => {
+    const r = await fuerAlle(l, (a) => einer(g.sammel === "ja" ? "ja" : "nein", a), { gleichzeitig: g.sammel === "ja" ? 1 : 4, weiter });
+    const n = (x) => (g.status === "vorschlag" ? zahl(x, "Vorschlag", "Vorschläge") : zahl(x, "Auftrag", "Aufträge"));
+    const halt = r.gehalten ? ` ${n(r.gehalten)}: Dein Ja ist gespeichert, angehalten, bis der Bereich wieder startet.` : "";
+    return r.gestoppt ? { lief: false, text: `${n(r.fertig)} erledigt, dann abgebrochen.${halt} ${n(r.offen)} noch offen.` } : { lief: true, text: `${r.fertig || !halt ? `${n(r.fertig)} ${g.sammel === "ja" ? "ausgeführt" : g.sammel === "nein" ? "verworfen" : "gestoppt"}.` : ""}${halt}`.trim() };
+  }, "", wo);
+  const oeffnen = (ziel, e, wo) => { const g = porten.oeffnen(ziel && ziel.pfad, (ziel && ziel.unteransicht) || null);   /* l'onglet du LN-Management */ setMeldung(g ? { wo, fehler: true, text: GRUND[g] || "Der Bildschirm ließ sich nicht öffnen." } : null); return g; };
+  return { unklar, onKlaeren, offeneEntscheidungen: (auf && auf.entscheidungen && auf.entscheidungen.offen) || 0, vorschlaege, getan, weil: auf && auf.weil, jeProfil: !!(auf && auf.server), leitung, laeuft, meldung, gruppeLaden, onAlle, onZiel: oeffnen,
+    onEiner: (art, a, wo) => { const was = a.worauf || inhaltVon(a.entwurf); return tun(() => einer(art, a), `${art === "ja" ? "Ausgeführt" : a.status === "einspruch_frist" ? "Einspruch eingelegt" : "Verworfen"}${was ? `: ${was}` : ""}.`, wo); }, onRueck: (a, wo) => tun(() => rueckgaengigMachen(a, {}, porten.auftraege), "Rückgängig gemacht.", wo) };
+}
+
+export function MeinZwillingLive({ profil, Alt, props = {}, porten = PORTEN }) {
+  const useL = porten.useListe, roh = useL(profil), stand = useSyncExternalStore(porten.abonnieren, porten.stand, porten.stand), gelesenAm = (stand && stand.gelesenAm) || null;
+  const A = useAuftraege(profil, porten, gelesenAm), [standFehlt, setStandFehlt] = useState(false);
+  useEffect(() => {
+    let da = true;
+    Promise.resolve().then(() => (!da || porten.stand() ? true : porten.standLesen())).then((x) => { if (da && !x) setStandFehlt(true); }, () => { if (da) setStandFehlt(true); });
+    return () => { da = false; };
+  }, [porten]);
+  // tant que la file n'est ni lue ni tombée : « wird gelesen », jamais « nichts offen ». Ce qui est encore en route : `laedt`, dit « wird geladen » par le socle.
+  const liste = useMemo(() => {
+    if (!stand && !standFehlt && !roh.eintraege.length) return null;
+    return roh;
+  }, [stand, standFehlt, roh]);
+  const alt = gelesenAm && porten.jetzt() - Date.parse(gelesenAm) > ALT_MS ? berlinJetzt(Date.parse(gelesenAm)) : null;
+  const dossier = useMemo(() => (porten.dossier && porten.dossier.an() ? { hat: (e) => porten.dossier.hat(e, profil), zeigen: (id, zu) => porten.dossier.zeigen(id, profil, zu) } : null), [porten, profil]);
+  const zeigen = porten.entscheidung ? porten.entscheidung(profil) : null;   // droit vérifié là-bas ; null : rien
+  return <MeinZwillingNeu {...A} liste={liste} ablauf={porten.ablauf || null} dossier={dossier} entscheidungen={zeigen ? { offen: A.offeneEntscheidungen, zeigen: () => zeigen } : null} von={alt ? `${deTag(alt.tag)}, ${alt.uhr}` : null} weiteres={Alt ? () => <Alt {...props} /> : null} />;
+}
+/** Dans la Lage : la Lage montre déjà ce qui attend. La carte ne dit que ce que le Zwilling a fait, combien d'ordres attendent, et ouvre la page. */
+export function MeinZwillingKarteLive({ profil, porten = PORTEN }) {
+  const stand = useSyncExternalStore(porten.abonnieren, porten.stand, porten.stand), A = useAuftraege(profil, porten, (stand && stand.gelesenAm) || null);
+  return <MeinZwillingKarte {...A} onSeite={porten.seite} />;
+}
+
+const profilVon = (akteur) => { try { const a = akteur(); return (a && a.drole) || null; } catch { return null; } };
+// eslint-disable-next-line react-refresh/only-export-components
+export function mitZwillingNeu(Alt, { an = zwillingNeuAn, akteur = verlaufAkteur, porten = PORTEN } = {}) {
+  return function MeinZwillingWahl(props) {
+    if (!an()) return <Alt {...props} />;
+    const profil = profilVon(akteur);
+    if (!BUERO_PROFILE.includes(profil)) return <Alt {...props} />;
+    if (props && props.eingebettet) return <MeinZwillingKarteLive key={profil} profil={profil} porten={porten} />;
+    return <MeinZwillingLive key={profil} profil={profil} Alt={Alt} props={props} porten={porten} />;
+  };
+}

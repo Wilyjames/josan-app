@@ -16,7 +16,7 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { verlaufCsvText } from "../../modules/verlauf/csv.js";
-import { werName, werMail } from "../../modules/verlauf/wer.js";
+import { werName, werMail, rolleWort } from "../../modules/verlauf/wer.js";
 
 const VUE = readFileSync(new URL("../../modules/verlauf/components/VerlaufView.jsx", import.meta.url), "utf8");
 const pa = VUE.indexOf("const personText = (v) => {");
@@ -24,9 +24,9 @@ const personTextQuelle = VUE.slice(pa, VUE.indexOf("\n};", pa) + 3);
 const sa = VUE.indexOf("verlaufCsvText(gefiltert, (e) => [");
 const spaltenQuelle = VUE.slice(VUE.indexOf("(e) => [", sa), VUE.indexOf("], quelle.length)", sa) + 1);
 
-const spalten = new Function("berlinZeit", "dLabel", "aktionLabel", "tt", "DROLE_LABEL", "bezugText", "werName", "werMail",
+const spalten = new Function("berlinZeit", "dLabel", "aktionLabel", "tt", "DROLE_LABEL", "bezugText", "werName", "werMail", "rolleWort",
   personTextQuelle + "\nreturn " + spaltenQuelle + ";")(
-  () => "11.11.2026, 00:31", (d) => d, (a) => a, (s) => s, { verwaltung: "Verwaltung" }, () => "", werName, werMail);
+  () => "11.11.2026, 00:31", (d) => d, (a) => a, (s) => s, { verwaltung: "Verwaltung" }, () => "", werName, werMail, rolleWort);
 
 const personSpalte = (akteur) => {
   const text = verlaufCsvText([{ id: "x", ts: "2026-11-10T23:31:00.000Z", domaene: "antraege", aktion: "antrag_genehmigt", akteur, rolle: "verwaltung" }], spalten);

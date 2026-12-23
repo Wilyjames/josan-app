@@ -11,6 +11,7 @@ import { describe, it, expect, afterEach } from "vitest";
 import * as F from "../../data/backendFlag.js";
 import { entscheidungen, entscheidungenFuer, zaehlerFuerMenue, zaehlerUnvollstaendig, entscheidungAbgleich, regelVon,
   uebernahmeAufgabe, C2_REGELN, C2_SCHALTER, C2_ANFORDERUNG_FLUSS, ENTSCHEIDUNG_REGELN, SCHALTER_REGELN } from "../entscheidungen.js";
+import { schalterLeserSetzen } from "../schalterKarte.js";
 import { anforderungQuellen, tauschOffenQuelle, lvAlarmQuelle, bestandNiedrigQuelle, fahrzeugBedarfQuelle, rechnungFehltQuelle } from "../c2Quellen.js";
 import { istLohnRegel } from "../../modules/tagesbericht/vorrat.js";
 import { ansichtenVon } from "../roles.js";
@@ -149,6 +150,8 @@ describe("⑤ les producteurs", () => {
   });
   it("Bestand, Fahrzeugbedarf (offen seulement), Rechnung (la fonction du Vorschlag)", () => {
     expect(bestandNiedrigQuelle([{ id: "material-bestand:a1" }], "material-bestand:")).toEqual([{ id: "a1" }]);
+    const w = [{ id: "material-bestand:a1", text: "Handlampe: Bestand 1, Mindestbestand 4 — bitte nachbestellen." }];   // Z0 23.12 : le nom, seulement sous la clé
+    expect(bestandNiedrigQuelle(w, "material-bestand:")).toEqual([{ id: "a1" }]); schalterLeserSetzen(() => ({ "zwilling:nach_planspiel_1223": "an" })); try { expect(bestandNiedrigQuelle(w, "material-bestand:")).toEqual([{ id: "a1", name: "Handlampe" }]); } finally { schalterLeserSetzen(null); }
     expect(fahrzeugBedarfQuelle([{ schluessel: "k1", status: "offen", von: "2026-11-26", tage: [{ baustelle: "Nord" }] }, { schluessel: "k2", status: "gedeckt", von: "x" }]))
       .toEqual([{ id: "k1", tag: "2026-11-26", baustelle: "Nord" }]);
     const week = { tag: "48", monday: "2026-11-23", blocks: [{ titles: ["Nord"], days: [{ uhrzeit: "07:00" }, { uhrzeit: "07:00" }] },

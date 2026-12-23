@@ -786,12 +786,13 @@ export function suchLinks({ ort = "", anreise = "", abreise = "", personen = 1, 
   ];
 }
 
+const tagDe = (t) => clean(t).replace(/^(\d{4})-(\d{2})-(\d{2}).*$/, "$3.$2.$1");
 /** La fiche à copier : ce que la recherche demande, sans personne dedans. */
 export function suchFiche({ ort = "", anreise = "", abreise = "", naechte = 0, personen = 1,
   zimmer = 1, budgetEuro = null, beduerfnisse = [] } = {}) {
   const zeilen = [
     `Ziel: ${clean(ort) || "unbekannt"}`,
-    `Anreise: ${clean(anreise) || "offen"} · Abreise: ${clean(abreise) || "offen"} · ${naechte} Nacht/Nächte`,
+    `Anreise: ${tagDe(anreise) || "offen"} · Abreise: ${tagDe(abreise) || "offen"} · ${naechte} ${Number(naechte) === 1 ? "Nacht" : "Nächte"}`,
     `Personen: ${personen} · Zimmer: ${zimmer}`,
     budgetEuro != null && Number.isFinite(Number(budgetEuro)) && Number(budgetEuro) > 0
       ? `Budget gesamt: bis ${euro(budgetEuro)} (darüber lohnt sich die tägliche Fahrt eher)`

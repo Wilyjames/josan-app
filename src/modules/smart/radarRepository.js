@@ -18,6 +18,7 @@
 import { useEffect, useState } from "react";
 import { readFromKarte } from "../../data/backendFlag.js";
 import { rechtOderStandard } from "../../lib/rechteSpeicher.js";
+import { queryClient } from "../../data/queryClient.js";
 
 export const RADAR_SCHALTER = "smart.radar_lage";
 /** Les six profils du plan CH6 : le STANDARD du droit réglable
@@ -25,6 +26,8 @@ export const RADAR_SCHALTER = "smart.radar_lage";
  *  (hat_recht) ; l'écran aussi, par la table lue, et ce standard tant
  *  qu'elle ne l'est pas. */
 export const RADAR_RECHT = "sonder.smart_radar";
+/** La clé d'antémémoire des probes rangées : l'écran « Audit-Probe » et le volet « Verbunden » lisent la même. */
+export const RADAR_LAGE_QK = Object.freeze(["smart", "audit-probe-lage"]);
 export const radarRecht = (drole) => rechtOderStandard(RADAR_RECHT, String(drole || ""), ["master", "chefin", "teamleiter", "qm", "lnb", "projektmanager"]);
 
 export function radarAn(karte = null) {
@@ -51,10 +54,12 @@ export async function radarAblegen(probe, { rpc = echtesRpc, karte = null } = {}
   if (!radarAn(karte)) return undefined;
   const ziel = (probe && probe.ziel) || {};
   try {
-    return await rpc("audit_probe_ablegen", {
+    const r = await rpc("audit_probe_ablegen", {
       p_ziel_art: ziel.art || null, p_ziel_id: ziel.id || null,
       p_bezeichnung: ziel.bezeichnung || null, p_punkte: radarPunkte(probe),
     });
+    queryClient.invalidateQueries({ queryKey: RADAR_LAGE_QK });   // l'écran « Audit-Probe » et « Verbunden » suivent sans recharger
+    return r;
   } catch { return null; }
 }
 
@@ -75,7 +80,7 @@ export function radarZusammenfassung(liste) {
   return {
     gelesen: true, gemessen: gesamt > 0,
     score: gesamt > 0 ? Math.round((100 * gedeckt) / gesamt) : null,
-    luecken: liste.reduce((s, x) => s + n(x.luecken), 0),
+    luecken: liste.reduce((s, x) => s + n(x.luecken), 0), gedeckt, gesamt,
     baustellen: liste.length,
     schwaechste: [...liste].sort((a, b) => n(a.score) - n(b.score)).slice(0, 3),
   };
