@@ -239,15 +239,15 @@ describe("③ La barre mobile lit ses libellés en entier", () => {
   it("les deux lignes sont réservées : la barre garde sa hauteur quand la vue ouverte change", () => {
     const m = label(R, 375);
     expect(roh(m, "min-height")).toBe("calc(2em * var(--lh-eng))");
-    // 2 × 11,5 px × 1,25 = 28,75 px de libellé ; avec le rembourrage du bouton
+    // 2 × 12 px × 1,25 = 30 px de libellé ; avec le rembourrage du bouton
     // (6 + 6), le pictogramme (18 px mesurés) et l'écart (2), la barre fait
-    // 61,5 px au navigateur, sous les 64 px que .mobbar-platz lui réserve.
-    expect(css, "l'échelle du téléphone (≤ 640 px) : la micro vaut 11,5 px").toContain("--fs-3xs:11px; --fs-xxs:11.5px;");
+    // 62 px (12 px depuis le 23.12.2026, 11,5 avant), sous les 64 px que .mobbar-platz lui réserve.
+    expect(css, "l'échelle du téléphone (≤ 640 px) : la micro vaut 12 px").toContain("--fs-3xs:12px; --fs-xxs:12px;");
     expect(roh(mes(R, 375, el("div", "shell"), el("nav", "mobbar", "no-print"), el("button")), "font-size"))
       .toBe("var(--t-mikro)");
     expect(R.jeton("--t-mikro")).toBe("var(--fs-xxs)");
     expect(R.jeton("--lh-eng")).toBe("1.25");
-    expect(2 * 11.5 * 1.25 + 6 + 6 + 18 + 2).toBeLessThanOrEqual(64);
+    expect(2 * 12 * 1.25 + 6 + 6 + 18 + 2).toBeLessThanOrEqual(64);
     const platz = mes(R, 375, el("div", "shell"), el("div", "mobbar-platz", "no-print"));
     expect(roh(platz, "height")).toBe("calc(64px + var(--sicher-unten))");
   });
