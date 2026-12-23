@@ -13,13 +13,13 @@ const bed = (o) => ((o && o.bedingungen) || []).map((b) => ({ titel: b.titel, te
 /** Le chemin de l'app vers le Kasten d'une Schicht : /plan/kw52-2026/kasten-17 (l'année est celle de la semaine ISO). */
 export function kastenPfad(tag, eid) { const d = new Date(tag + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + 4 - (d.getUTCDay() || 7)); return `/plan/kw${kwVon(tag)}-${d.getUTCFullYear()}/kasten-${String(eid).split('|')[1]}` }
 
-/** Les cas, une sorte par étape : `schritte` dans l'ordre, puis `ergebnis` est complet. L'ordre et les calculs ne dépendent pas des pauses entre deux étapes. */
+/** Les cas, une sorte par étape (un générateur, `yield` = ici l'écran peut répondre) : `schritte` dans l'ordre, puis `ergebnis` est complet. L'ordre et les calculs ne dépendent pas des pauses entre deux étapes. */
 export function faelleSchritte({ FW, WO, SP, FUNKNAME, BAU, VORSCHLAG, HEUTEROT, LAGE, ZT, VERLAUF, ABSAGEMSG = null, heute, jetzt }) {
   const { WK, elObj, bauId, ablaufKat, kandidaten, vl, ge, std, kombi, wannSg: wann } = FW, min = jetzt / 60000, eng = new Map(WO.welt.engagements.map((e) => [e.engagementId, e]))
   const offen = offeneSchichten(WO.welt, WK, heute, ZT.tagVon), aus = [], sig = (SP.signalVon('team_posten_ohne_loesung') || {}).name || null
   const dauer = (id) => std(eng.get(id).segment.bis - eng.get(id).segment.von), beginn = (x) => { const b = ZT.berlinTeile(x.von); return { text: `${de(b.tag)}, ${b.uhr} Uhr`, iso: `${b.tag}T${b.uhr}` } }
   const naechste = (g) => g.find((x) => x.von > min) || g[0], weitere = (alle, i) => (i === 0 && alle.length > 1 ? `${alle.length - 1} weitere ${alle.length === 2 ? 'Baustelle' : 'Baustellen'} dieser Art` : null)
-  const nichtGelesen = [], schritte = [], fall = (sorte, fn) => schritte.push(() => { try { fn() } catch (x) { nichtGelesen.push({ sorte, grund: String((x && x.message) || x) }) } })   // une sorte illisible se dit, elle n'emporte pas les autres
+  const nichtGelesen = [], schritte = [], fall = (sorte, fn) => schritte.push(function* () { try { const g = fn(); if (g && g.next) yield* g } catch (x) { nichtGelesen.push({ sorte, grund: String((x && x.message) || x) }) } })   // une sorte illisible se dit, elle n'emporte pas les autres
   // 1 · niemand eingeteilt
   const gn = jeBaustelle(offen.niemand)
   fall('Niemand eingeteilt', () => gn.slice(0, JE_SORTE).forEach((g, i) => {
@@ -80,7 +80,7 @@ export function faelleSchritte({ FW, WO, SP, FUNKNAME, BAU, VORSCHLAG, HEUTEROT,
   return { schritte, ergebnis: { faelle: aus, nichtGelesen } }
 }
 /** Tout d'un trait. */
-export function faelleA(o) { const s = faelleSchritte(o); for (const f of s.schritte) f(); return s.ergebnis }
+export function faelleA(o) { const s = faelleSchritte(o); for (const f of s.schritte) { const g = f(); while (!g.next().done); } return s.ergebnis }
 
 const zustandTuev = (o) => (o.bedingungen || []).map((b) => ({ titel: b.name, zustand: b.zustand })), nurWort = (n, e, m) => (n === 1 ? e : `${zahlwort(n)} ${m}`)
 /** Cas 3 à 6 (f3.js) : Zusage abgelehnt, Zusage fehlt, TÜV abgelaufen, kein passendes Fahrzeug. Un cas par sorte, le plus lourd ; sorte absente = aucun cas. */
@@ -89,11 +89,11 @@ function ausDrei({ aus, fall, FW, WO, BAU, VORSCHLAG, HEUTEROT, LAGE, ZT, heute,
   const pid = (id) => { const x = String(id).replace(/^mitarbeiter:/, ''); return maMap.has(x) ? x : null }, eid = (oid) => WK + '|' + oid.replace('schicht:', '').replace('-', '|'), morgen = plusTage(heute, 1), sonntag = sonntagVon(morgen)
   const haus = (d, name) => { const o = BAU[d] && BAU[d].m && BAU[d].m.objekte; if (!o) throw new Error(`${name}: nicht gelesen`); return o }, L = () => haus('mitarbeiter', 'Mitarbeiter'), stObj = (id) => { const o = elObj(bauId(id)); return o && o.stunden != null ? o.stunden : null }
   // 3 · Zusage abgelehnt
-  fall('Zusage abgelehnt', () => {
+  fall('Zusage abgelehnt', function* () {
   const alleAb = absagen(L(), WK, eng, ZT.tagVon, min).filter((x) => pid(x.o.id)), ab = alleAb[0]
   if (ab) {
     const { o, ids, tage } = ab, p = pid(o.id), name = [...new Set(ids.map((i) => eng.get(i).baustelle))].join(' und '), n = ids.length
-    const ev = ab.laeufe.map(([von, bis]) => ({ art: 'ausfall', personId: p, von, bis })), r = kernR(ev), e = vl((x) => (x.personId === p && ['bestaetigung', 'plan'].includes(String(x.art).split('.')[0])) || (x.wer === o.name && /bestaetigung/.test(x.art))), wort = tage.map(de)
+    const ev = ab.laeufe.map(([von, bis]) => ({ art: 'ausfall', personId: p, von, bis })), r = kernR(ev); yield; const e = vl((x) => (x.personId === p && ['bestaetigung', 'plan'].includes(String(x.art).split('.')[0])) || (x.wer === o.name && /bestaetigung/.test(x.art))), wort = tage.map(de)
     const abl = ablaufKat('d1_app_ersatz_kette', 1, 'vor Schichtbeginn')   // der Schritt von jetzt ist der Ersatz, nicht die Krankmeldung
     aus.push({ id: 'abgesagt-' + kennung(name), sorteId: 'abgesagt', sorte: 'Zusage abgelehnt', titel: `${name}: ${nurWort(n, 'eine Schicht', 'Schichten')} abgelehnt`, was: `${n === 1 ? 'Eine Schicht' : gross(zahlwort(n)) + ' Schichten'} am ${wort.length > 1 ? wort.slice(0, -1).join(', ') + ' und ' + wort[wort.length - 1] : wort[0]} ${n === 1 ? 'ist' : 'sind'} abgelehnt. Ein Ersatz fehlt.`, ursache: 'Die eingeteilte Person hat in der App abgelehnt.',
       ort: 'einsatzleitung', objekt: bauId(ids[0]), objekte: ids.map(bauId), personObjekt: o.id, baustelle: name, person: o.name, personId: p, stunden: std((r.summe || {}).minuten) || ab.stunden, frist: de(tage[0]), fristIso: tage[0], zustaendig: 'einsatzleiter', seit: (e.find((x) => /abgelehnt/.test(x.text)) || {}).t || null, zustand: 'blockiert', signal: 'Schicht abgelehnt, ohne Ersatz', ...(alleAb.length > 1 ? { weitere: alleAb.length === 2 ? '1 weitere Person hat abgelehnt' : `${alleAb.length - 1} weitere Personen haben abgelehnt` } : {}),
@@ -101,10 +101,10 @@ function ausDrei({ aus, fall, FW, WO, BAU, VORSCHLAG, HEUTEROT, LAGE, ZT, heute,
   }
   })
   // 4 · Zusage fehlt : toutes les personnes sans réponse ; le calcul suit celle qui a le plus de Stunden
-  fall('Zusage fehlt', () => {
+  fall('Zusage fehlt', function* () {
   const l = zusagenOffen(L()), o4 = l.find((x) => pid(x.id))
   if (o4) {
-    const p = pid(o4.id), alle = haus('profil/einsatzleiter', 'Einsatzleitung').filter((x) => x.art === 'schicht' && (x.punkte || []).some((q) => /Zusage/.test(q.titel))), ev = [{ art: 'ausfall', personId: p, von: morgen, bis: sonntag }], r = kernR(ev), f = fakten('schicht_unbestaetigt')[0]
+    const p = pid(o4.id), alle = haus('profil/einsatzleiter', 'Einsatzleitung').filter((x) => x.art === 'schicht' && (x.punkte || []).some((q) => /Zusage/.test(q.titel))), ev = [{ art: 'ausfall', personId: p, von: morgen, bis: sonntag }], r = kernR(ev); yield; const f = fakten('schicht_unbestaetigt')[0]
     const sch = (o4.links || []).filter((x) => /^schicht:/.test(x)).map((x) => 'schicht:' + x.split(':').pop()), kommt = sch.map(eid).filter((x) => eng.has(x) && ZT.tagVon(eng.get(x).segment.von) >= morgen).sort((a, b) => eng.get(a).segment.von - eng.get(b).segment.von)
     const offen = [...new Set(alle.length ? alle.map((x) => eid(x.id)) : l.flatMap((x) => (x.links || []).filter((y) => /^schicht:/.test(y)).map((y) => eid('schicht:' + y.split(':').pop()))))].map((x) => eng.get(x)).filter((x) => x && x.segment.von > min).sort((a, b) => a.segment.von - b.segment.von), b = offen[0] ? beginn(offen[0].segment) : { text: null, iso: null }
     const m = /(\d+) von (\d+)/.exec(o4.grund || ''), nMax = m ? m[2] - m[1] : sch.length, np = l.length
@@ -117,10 +117,10 @@ function ausDrei({ aus, fall, FW, WO, BAU, VORSCHLAG, HEUTEROT, LAGE, ZT, heute,
   // 5 · TÜV abgelaufen : les Schichten à venir dont le seul véhicule est celui-ci
   const teamVon = new Map(); for (const z of WO.welt.personal.zuteilungen) { if (!teamVon.has(z.engagementId)) teamVon.set(z.engagementId, new Set()); teamVon.get(z.engagementId).add(z.ressourceId) }
   const mit = (fz) => WO.welt.engagements.filter((e) => String(e.engagementId).startsWith(WK + '|') && e.segment.bis > min && ((w) => w.length && w.every((x) => String(x) === fz))(LAGE.wagenVon(WO.welt, e, teamVon.get(e.engagementId) || new Set()))).sort((a, b) => a.segment.von - b.segment.von)
-  fall('TÜV abgelaufen', () => {
+  fall('TÜV abgelaufen', function* () {
   const tu = tuevAbgelaufen(haus('fuhrpark', 'Fuhrpark')).map((x) => { const s = mit(x.fz); return { ...x, s, st: Math.round(s.reduce((n, e) => n + (stObj(e.engagementId) ?? std(e.segment.bis - e.segment.von)), 0) * 10) / 10 } }).sort((a, b) => b.st - a.st || a.bis.localeCompare(b.bis) || a.fz.localeCompare(b.fz))[0]
   if (tu) {
-    const { o, fz, s, st, bis } = tu, kz = String(o.name).split(' · ')[0], alle = fakten('fahrzeug_tuev_laeuft_ab'), f = alle.find((x) => x.id.includes(fz)), ev = [{ art: 'tuev_ab', fahrzeugId: fz, ab: heute }], r = kernR(ev), tage = (o.woche || []).filter((x) => x.zustand === 'vergeben').length, b = s[0] ? beginn(s[0].segment) : { text: de(bis), iso: bis }
+    const { o, fz, s, st, bis } = tu, kz = String(o.name).split(' · ')[0], alle = fakten('fahrzeug_tuev_laeuft_ab'), f = alle.find((x) => x.id.includes(fz)), ev = [{ art: 'tuev_ab', fahrzeugId: fz, ab: heute }], r = kernR(ev); yield; const tage = (o.woche || []).filter((x) => x.zustand === 'vergeben').length, b = s[0] ? beginn(s[0].segment) : { text: de(bis), iso: bis }
     aus.push({ id: 'tuev-' + kennung(kz), sorteId: 'tuev', sorte: 'TÜV abgelaufen', titel: `${kz}: der TÜV ist abgelaufen`, was: `Der TÜV galt bis ${de(bis)}.${tage ? ` Das Fahrzeug ist diese Woche trotzdem an ${tage === 1 ? 'einem Tag' : zahlwort(tage) + ' Tagen'} vergeben.` : ''}`, ursache: o.grund, ort: 'fuhrpark', objekt: o.id, objekte: [o.id, ...s.map((e) => bauId(e.engagementId))], baustelle: s[0] ? s[0].baustelle : null, person: (o.fuenf || {}).getan && /^Zugeordnet an /.test(o.fuenf.getan) ? String(o.fuenf.getan).replace(/^Zugeordnet an /, '').replace(/\.$/, '') : null,
       stunden: s.length ? st : null, stundenText: s.length ? `${s.length === 1 ? '1 Schicht' : s.length + ' Schichten, zuerst'}: ${s[0].baustelle}, ${wann(s[0].segment)}` : 'Keine Schicht dieser Woche hängt nur an diesem Fahrzeug.', frist: b.text, fristIso: b.iso, zustaendig: 'fuhrpark', seit: f ? f.erste_am : null, zustand: 'blockiert', signal: 'TÜV wird fällig', weitere: alle.length ? `${alle.length === 1 ? '1 Fahrzeug' : alle.length + ' Fahrzeuge'} mit ablaufendem oder abgelaufenem TÜV` : null, ablauf: ablaufMod('fahrzeug', 1, `überfällig seit ${de(bis)}`), bedingungen: zustandTuev(o),
       folgen: folgenVon(r, start('fuhrpark', 'Ohne gültigen TÜV darf das Fahrzeug nicht fahren.', null, 'blockiert')), optionen: optVon(r), ohneOption: ohneO(r), gesten: ge(o), ereignisse: [{ t: new Date(ZT.berlinMinuten(plusTage(bis, 1), '00:00') * 60000).toISOString().replace('.000Z', 'Z'), text: 'TÜV abgelaufen', wer: null }, ...(f ? [{ t: f.erste_am, text: 'Vom Zwilling gemeldet: ' + (f.titel || 'TÜV'), wer: 'Zwilling' }, { t: f.letzte_am, text: 'Zuletzt geprüft, weiter offen', wer: 'Zwilling' }] : [])], rechnung: { ev } })
@@ -140,11 +140,14 @@ function ausDrei({ aus, fall, FW, WO, BAU, VORSCHLAG, HEUTEROT, LAGE, ZT, heute,
 }
 
 export const teil = {
-  name: 'faelle_a', braucht: ['FW', 'BAU', 'WO', 'SP', 'FUNKNAME', 'VERLAUF', 'VORSCHLAG', 'HEUTEROT'], gern: ['ABSAGEMSG'], liefert: ['FAELLE_A'], tabellen: [],   // tout vient des Teile nommés dans `braucht`
+  name: 'faelle_a', braucht: ['FW', 'BAU', 'WO', 'SP', 'FUNKNAME', 'VERLAUF', 'VORSCHLAG', 'HEUTEROT'], gern: ['ABSAGEMSG', 'EIN', 'OZ'], liefert: ['FAELLE_A'], tabellen: [],   // tout vient des Teile nommés dans `braucht`
   async rechne(K) {
     const [merk, ZT, LAGE] = await Promise.all([kernMerk(K), import('../../../v2/kern/zeit.js'), import('../../../planspiel1215/host/plan1222/simkern/lage.js')])
-    const luft = atem(); await luft(); const s = faelleSchritte({ FW: { ...K.FW, kernR: (e, o) => K.FW.kernR(e, { ...o, merk }) }, BAU: K.BAU, WO: K.WO, SP: K.SP, FUNKNAME: K.FUNKNAME, VERLAUF: K.VERLAUF, VORSCHLAG: K.VORSCHLAG, HEUTEROT: K.HEUTEROT, ABSAGEMSG: K.werte.get('ABSAGEMSG') || null, LAGE, ZT, heute: K.heute, jetzt: K.jetzt })
-    for (const f of s.schritte) { await luft(); f() }   // l'écran répond entre deux sortes
+    const luft = atem(); await luft();
+    // la semaine d'abord, dans la mémoire du passage : `eingang` ne l'y met plus quand il cherche dans le Worker
+    const E = K.werte.get('EIN'), OZ = K.werte.get('OZ'); if (merk && E && E.stand && OZ && OZ.wocheHolen) { OZ.wocheHolen(E, merk); await luft() }
+    const s = faelleSchritte({ FW: { ...K.FW, kernR: (e, o) => K.FW.kernR(e, { ...o, merk }) }, BAU: K.BAU, WO: K.WO, SP: K.SP, FUNKNAME: K.FUNKNAME, VERLAUF: K.VERLAUF, VORSCHLAG: K.VORSCHLAG, HEUTEROT: K.HEUTEROT, ABSAGEMSG: K.werte.get('ABSAGEMSG') || null, LAGE, ZT, heute: K.heute, jetzt: K.jetzt })
+    for (const f of s.schritte) { await luft(); const g = f(); while (!g.next().done) await luft() }   // l'écran répond entre deux sortes, et entre le moteur et la recherche des remplaçants
     return { FAELLE_A: s.ergebnis }
   },
 }

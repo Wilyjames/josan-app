@@ -5,6 +5,7 @@ import { DISPO_ALLOW } from "../../../../lib/roles.js";
 import { gesteFuer, SCHIRM_NAME } from "../gesten.js";
 import { ablaeufeSicht, gruppeVon, katalogSuchen, katalogSicht, meinSchritt } from "../sicht.js";
 import { hoeren, vomServer, _serverWiederFragen } from "../laden.js";
+import { handRecht } from "../handRecht.js";
 import { gemerkt, merken } from "../gemerkt.js";
 import { ablaeufeLesen } from "../../../planspiel1215/host/plan1222/ablaeufe/index.js";
 import { katalogHeute } from "../../../planspiel1215/host/plan1222/ablaeufe/katalog700.js";
@@ -112,5 +113,12 @@ describe("Abläufe nach dem Planspiel", () => {
     const h = renderToStaticMarkup(<Ablaeufe quellen={Q} heute={PROBE_HEUTE} einzeln="v3" />);
     expect(h).toContain("Unterschrift einholen"); expect(h).not.toContain("abn-wahl"); expect(h).not.toContain("abn-weitergeben"); expect(h).not.toContain("abn-abbrechen");
     expect(renderToStaticMarkup(<Ablaeufe quellen={Q} heute={PROBE_HEUTE} einzeln="weg" />)).toContain("Dieser Ablauf läuft nicht mehr.");
+  });
+  it("le oui d'une chaîne : bouton « Ja geben » seulement avec la main de l'app et le droit de ce pas ; sinon « ansehen »", () => {
+    const an = { an: () => true }, k = (drole, o) => ablaeufeSicht(Q, { ...O, profil: drole, darf: true, hand: handRecht(drole, o) }).eintraege.find((e) => e.id === "k1");
+    expect(k("chefin", an).geste).toEqual({ art: "ja", text: "Ja geben" }); expect(k("chefin", an).hand).toMatchObject({ id: "k1", schritt: "bestaetigung_anfordern" });
+    expect(handRecht("chefin", { an: () => false })).toBe(null); expect(k("chefin", { an: () => false }).geste.text).toBe("Freigabe ansehen");
+    expect([handRecht("chefin", an), handRecht("qm", an)].map((f) => f("abwesenheit", { code: "kundeninformation" }, "zu_genehmigen"))).toEqual([true, false]);
+    const r = handRecht("chefin", an); expect(r("abwesenheit", { code: "plan_ersetzen" }, "zu_genehmigen")).toBe(false); expect(r("abwesenheit", { code: "gibt_es_nicht" }, "offen")).toBe(false);
   });
 });
