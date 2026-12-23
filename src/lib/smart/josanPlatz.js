@@ -5,16 +5,16 @@
 //  reste, à sa taille ; sinon il se fait petit (32) et se range dans la marge de droite, au plus près de sa place.
 //  Sans React et sans état : le bouton se règle tout seul, l'app ne se redessine pas. Au téléphone : rien ne change.
 // ============================================================
-export const KLEIN = 32, AB = 768, RAND = 3;
+export const KLEIN = 32, AB = 768, RAND = 3, MINI = .75;
 const ZIEL = "button,a[href],input,textarea,summary,select,[role=button],[role=tab],[role=switch],.klickbar", DARUEBER = "[role=dialog],[role=alertdialog],.modal";
 
 /** Où poser le rond ? `ziel(x, y)` rend la chose à toucher qui est à ce point, ou null. Pur, sans DOM. */
 export function platzFinden({ x, y, d, k = KLEIN, vw, ziel }) {
   const frei = (cx, cy, r) => { for (const q of [0, .5, .8, 1]) for (let a = 0; a < (q ? 8 : 1); a++) { const w = a * Math.PI / 4; if (ziel(Math.min(cx + Math.cos(w) * (r + 1) * q, vw - 1), cy + Math.sin(w) * (r + 1) * q)) return false; } return true; };
-  if (frei(x + d / 2, y + d / 2, d / 2)) return { klein: false, dx: 0, dy: 0 };
-  const cx = vw - RAND - k / 2, unten = y + d - k / 2, dx = Math.round(cx - k / 2 - (x + d - k));
-  for (let h = 0; h <= 480; h += 8) for (const cy of h ? [unten - h] : [unten]) if (cy > 140 && frei(cx, cy, k / 2)) return { klein: true, dx, dy: -h };
-  return { klein: true, dx, dy: 0 };
+  if (frei(x + d / 2, y + d / 2, d / 2)) return { klein: false, dx: 0, dy: 0, mass: 1 };
+  const unten = y + d - k / 2, legen = (r, rand, h) => { const cx = vw - rand - r, cy = unten - h; return cy > 140 && frei(cx, cy, r) ? { klein: true, dx: Math.round(cx - k / 2 - (x + d - k)), dy: h ? -h : 0, mass: r / (k / 2) } : null; };
+  for (let h = 0; h <= 480; h += 8) { const p = legen(k / 2, RAND, h) || legen(k * MINI / 2, 1, h); if (p) return p; }   // d'abord à sa hauteur, même un peu plus petit (24) ; sinon plus haut
+  return { klein: true, dx: Math.round(vw - 1 - k * MINI / 2 - k / 2 - (x + d - k)), dy: 0, mass: MINI };
 }
 
 /** Ref-Rückruf für den Knopf : meldet sich beim Einhängen an und beim Aushängen (null) wieder ab. */
@@ -32,7 +32,7 @@ export function josanPlatzWache() {
       const x = el.offsetLeft, y = el.offsetTop, d = el.offsetWidth; el.classList.add("jd-knopf-klein"); const k = el.offsetWidth; if (!vor) el.classList.remove("jd-knopf-klein"); if (!d) return;
       let zu = false; const ziel = (px, py) => { const u = dok.elementsFromPoint(px, py).find((e) => !el.contains(e)); if (u && u.closest(DARUEBER)) zu = true; return (u && u.closest(ZIEL)) || null; };
       const p = platzFinden({ x, y, d, k, vw: dok.documentElement.clientWidth, ziel }); if (zu) return;   // une fenêtre est ouverte au-dessus : il ne bouge pas
-      el.classList.toggle("jd-knopf-klein", p.klein); const neu = p.dx || p.dy ? `translate(${p.dx}px,${p.dy}px)` : ""; if (el.style.transform !== neu) el.style.transform = neu;
+      el.classList.toggle("jd-knopf-klein", p.klein); const neu = p.klein ? `translate(${p.dx}px,${p.dy}px)${p.mass < 1 ? ` scale(${p.mass})` : ""}` : ""; if (el.style.transform !== neu) el.style.transform = neu;
     };
     const bald = () => { win.clearTimeout(t); t = win.setTimeout(richten, 140); };
     const warte = () => { if (t == null) bald(); };   // une page qui change sans cesse ne repousse pas le réglage sans fin

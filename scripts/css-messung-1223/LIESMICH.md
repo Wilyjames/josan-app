@@ -22,7 +22,7 @@ node scripts/css-messung-1223/messen.mjs --karte /tmp/cles.tsv --aus /tmp/m     
 Résultat dans `--aus` : `TABELLE.md` (par contrôle et par écran), **`URSACHEN.md` (par élément, le plus répandu d'abord : c'est là qu'on corrige à la source)**, `ergebnis.jsonl`, `bilder/<profil>-<écran>-<largeur>-<thème>-<oben|ende>.jpg`.
 Une correction : mesurer avant dans un dossier, après dans un autre, avec `--seiten` et `--breiten` (moins d'une minute).
 
-**Les boutons et les noms écrasés** (capture du Chef, Anträge, 23.12. 12:26) : `knopf_zu_hoch` (plus haut que son texte et deux lignes de plus), `knopftext_unsichtbar`, `buchstabenweise` (moins de 3 signes par ligne), `name_schmal` (un nom replié dans moins de 10 signes), `josan_deckt_knopf` (le rond « J » sur un bouton, à chaque demi-écran de la page).
+**Les boutons et les noms écrasés** (capture du Chef, Anträge, 23.12. 12:26) : `knopf_zu_hoch` (plus haut que son texte et deux lignes de plus), `knopftext_unsichtbar`, `buchstabenweise` (moins de 3 signes par ligne), `name_schmal` (un nom replié dans moins de 10 signes), `josan_deckt_knopf` (le rond « J » sur un bouton, à chaque demi-écran de la page). Connus et voulus : `nav-faden-link` (une case de la barre du haut).
 
 **`kontrast_verlauf` n'est pas un défaut prouvé** : il prend la couleur la plus sombre du dégradé, souvent l'ombre au bord d'un tableau, qui n'est pas sous le texte (23.12. : 3,97 annoncé, 4,99 à 5,31 mesurés sur les pixels). Vérifier à l'image avant de corriger.
 
