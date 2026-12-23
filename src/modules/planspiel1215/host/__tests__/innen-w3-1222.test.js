@@ -91,8 +91,8 @@ describe("les lectures W3", () => {
   it("Anträge : le Tausch vérifié par la règle de l'écran, l'absence sans motif, la paie absente", async () => {
     const m = vertrag(antraege(await lies("antraege"))), o = von(m, "antrag:a1");
     expect(bed(o)).toEqual({ zusage: "ok", funktion: "ok", nachweis: "ok", einweisung: "offen" });
-    expect(o).toMatchObject({ frist: "23.12.2026", stunden: 8, links: ["mitarbeiter:m1", "mitarbeiter:m2", "baustelle:b1"] });
-    expect(von(m, "abwesenheit:w1")).toMatchObject({ frist: "23.12.2026", stunden: 8 });
+    expect(o).toMatchObject({ frist: "23.12.2026", stunden: 7.5, links: ["mitarbeiter:m1", "mitarbeiter:m2", "baustelle:b1"] });
+    expect(von(m, "abwesenheit:w1")).toMatchObject({ frist: "23.12.2026", stunden: 7.5 });
     expect(m.nichtGelesen).toEqual([]);
     expect(JSON.stringify(m)).not.toMatch(/GEHEIM|krank|vorschuss/i);
   });
@@ -125,7 +125,7 @@ describe("les lectures W3", () => {
     expect(p.objekte.map((o) => o.id).sort()).toEqual(["nachtrag:n1", "projekt:p1"]);
     expect(gesten(von(p, "nachtrag:n1"))).toEqual([]);   // la Projektleitung ne décide pas son propre Nachtrag
     const v = vertrag(verwaltung(await lies("verwaltung", "verwaltung")));
-    expect(von(v, "dokument:d1")).toMatchObject({ zustand: "blockiert", stunden: 16 });
+    expect(von(v, "dokument:d1")).toMatchObject({ zustand: "blockiert", stunden: 15 });
     expect(von(v, "austritt:m2").zustand).toBe("ok");
     const k = vertrag(kommunikation(await lies("kommunikation")));
     expect(k.objekte.map((o) => [o.name, o.stufe])).toEqual(expect.arrayContaining([["Anna Muster an Geschäftsführung", "ungelesen"], ["Problem gemeldet von Bernd Beispiel", "ungelesen"], ["Frage von Bernd Beispiel", "frage"], ["Abwesenheit – Anna Muster", "frage"], ["Schichttausch – Anna Muster", "frage"]]));

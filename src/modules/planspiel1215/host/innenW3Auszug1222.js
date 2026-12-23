@@ -167,7 +167,7 @@ export function projekteAuszug(roh, stand) {
   return liste(roh).filter((p) => txt(p.id) && !p.archiviert && !p.geloescht && !/abgeschlossen|archiv/i.test(txt(p.status))).map((p) => {
     const z = istObj(p.zeitraum) ? p.zeitraum : {}, b = stand(p);
     return { id: txt(p.id), titel: txt(p.titel) || txt(p.name) || txt(p.pnr) || null, baustellen: (Array.isArray(p.baustellen) ? p.baustellen : []).map(txt).filter(Boolean), von: tag(z.von), bis: tag(z.bis),
-      budget: b ? { gesamt: zahl(b.gesamt), verbraucht: zahl(b.verbraucht), quote: zahl(b.quote), stufe: txt(b.stufe) || null, stunden: zahl(b.stunden) } : null };
+      budget: b ? { gesamt: zahl(b.gesamt), verbraucht: zahl(b.verbraucht), quote: zahl(b.quote), stufe: txt(b.stufe) || null, stunden: zahl(b.stunden), stundenSoll: zahl(b.stundenSoll), mehr: zahl(b.mehr) } : null };
   });
 }
 export function nachtraegeAuszug(roh, projekte) {

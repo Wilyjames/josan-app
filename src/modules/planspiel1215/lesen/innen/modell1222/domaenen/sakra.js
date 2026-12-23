@@ -35,7 +35,7 @@ export function modell(opt = {}) {
     const sakras = s.personen.filter((p) => p.sakra && (!p.maId || K.sieht(p.maId)));
     if (lnFaellig(s)) { const st = s.ln.st; objekte.push(lnObjekt(K, s, st === "eingereicht" ? "pruefung" : st === "akzeptiert" || st === "unterschrieben" ? "fertig" : "nachweis")); continue; }
     if (s.vorbei) continue;   // une Schicht passée sans personne n'a pas de preuve à rendre : elle est au Wochenplan
-    if (sakras.length) { for (const p of sakras) objekte.push(sakraObjekt(K, s, p, s.datum === K.heute ? "heute" : "bereit")); continue; }
+    if (sakras.length) { for (const p of sakras) objekte.push(sakraObjekt(K, s, p, s.imGang ? "heute" : "bereit")); continue; }
     const o = schichtObjekt(K, s, { stufe: "ohne_sakra" });
     o.id = `ohne-sakra:${s.montag}:${s.bi}-${s.d}`;
     o.links = [s.id, ...o.links];
