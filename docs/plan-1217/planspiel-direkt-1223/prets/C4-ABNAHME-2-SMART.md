@@ -1,3 +1,20 @@
+# C4-ABNAHME-2 · titre de l'Abweichung : BON sur c4/h98-abweichung-1223 @ fb10d1a6759
+
+23.12., 19:55–20:20, bank monté, 360, les trois clés allumées, quinze profils, cartes dépliées. Lage, « Mein digitaler Zwilling », Abweichungen, Aufgaben et Josan.
+
+| Profils | Registre | Titre |
+|---|---|---|
+| Lohn, Statistiker, Fahrgemeinschaft, LN-Management, Kraftstoff, Material, Unterkunft, Projektmanager, Verwaltung, Fuhrpark | vide | **nulle part** ; le cas reste compté : « Eine Abweichung ist noch nicht bewertet », « Den Inhalt kennt das Qualitätsmanagement » |
+| QM, Geschäftsführung, Administrator, Teamleiter, Einsatzleiter | 1 cas | **visible**, comme il faut |
+
+- Ni lieu, ni personne, ni cause dans la carte dépliée (lu en entier chez Material et Statistiker).
+- **Page de la ville** (Leitwerk, 1440) : chez Statistiker, Lohn et Material, le titre n'est ni affiché ni dans les données envoyées à la page ; chez le QM, il y est.
+- **Clés éteintes** (Statistiker et Lohn) : le titre a disparu aussi, y compris en bas de l'écran Abweichungen, où la production le montrait encore. La correction n'a pas de clé : elle vaut pour tous dès la pose.
+- Petit reste, non bloquant : ces dix profils ont un bouton « Bewerten » qui mène à un registre vide (S5). Clés éteintes, Josan leur dit « Keine Abweichung ist offen » alors que la Lage en compte une (S1, comme en production).
+- Seul le titre a été rejoué ici ; les autres points restent ceux de b718e821fd3.
+
+---
+
 # C4-ABNAHME-2 · h98 ddf6e4d22f1 : écrans clés éteintes, puis sombre (23.12., 19:36)
 
 Le code de l'app (`src`) est le même que sur b718e821fd3 ; seule la page de la ville change, et elle n'est pas dans cet essai.
