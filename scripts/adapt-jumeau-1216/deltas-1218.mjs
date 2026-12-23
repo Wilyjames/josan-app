@@ -11,6 +11,7 @@
 //    que le code a et que le fichier posé n'a pas ; le générateur de la migration posée les RETIRE du catalogue du code, la migration
 //    delta les INSÈRE. Une migration delta n'écrit jamais une clé.
 //  · 20261223652000 (AJOUT, « dazu », 23.12.2026) : D2 range « Art des Auftrags und Vertragspriorität setzen » au pas 2 de « Projekt aufsetzen » ; les pas 2 à 6 deviennent 3 à 7.
+//    20261223181000 (h97b, posée en préproduction) en faisait un Ablauf à part ; 652000 retire cette ligne : le geste n'est compté qu'une fois.
 // ============================================================
 export const DELTAS_1218 = Object.freeze([
   Object.freeze({

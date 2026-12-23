@@ -15,6 +15,8 @@ begin
   if to_regclass('public.jumeau_katalog_1216') is null or to_regclass('public.netz_motor_stufen') is null
     or to_regclass('public.netz_schutz_klassen') is null or to_regclass('public.signale_v2_plan') is null then return; end if;
   if not exists (select 1 from public.jumeau_katalog_1216 k where k.ablauf_id = 'projekte_ablauf_projekt_aufsetzen') then return; end if;
+  -- 20261223181000 (posée en préproduction) faisait du même geste un Ablauf à part : une seule place dans le catalogue
+  delete from public.jumeau_katalog_1216 k where k.ablauf_id = 'projekte_vertragsdaten';
   if exists (select 1 from public.jumeau_katalog_1216 k where k.ablauf_id = 'projekte_ablauf_projekt_aufsetzen' and k.titel = 'Art des Auftrags und Vertragspriorität setzen') then return; end if;
   for n in reverse 6..2 loop
     update public.jumeau_katalog_1216 k set nr = n + 1 where k.ablauf_id = 'projekte_ablauf_projekt_aufsetzen' and k.nr = n;
