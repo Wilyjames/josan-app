@@ -7,7 +7,7 @@ Valent les ordres du Chef, rien de plus : aucune règle inventée. Les questions
 |---|---|---|---|
 | MA-1 | tête `c4/ma-tete-1223b` (h96g) | conducteur : la bonne date et « fährt nicht mit » | ses lignes MANQUE |
 | MA-2 | bouton « Sturm » hors écran, son tableau | signatures et photos sans réseau | ses lignes MANQUE |
-| MA-3 | lot 8 prêt : chaque nombre lié à ses propres lectures, GF-Cockpit, provenance Tank et Lohnabrechnung, D25 (`c4/ma-sachen-next-1223` @ d03056d4a67) | 43 FAIT, 13 MANQUE | libre pour un nouveau lot |
+| MA-3 | lot 10 prêt : Lage, Fahrgemeinschaft, Material et Datencenter en panne (`c4/ma-sachen-lage-1223` @ da5e058c008) | 44 FAIT, 12 MANQUE | libre pour un nouveau lot |
 | MA-TELEFON | f37676075ce puis R11 | heure du geste « vor Ort », file d'attente au bureau | installation et vieux téléphones |
 | MA-RECETTE | verdict sur `c4/ma-tete-1223b` | les 23 écrans jamais ouverts | deuxième tour après chaque lot |
 | CSS-BUERO | ordre du Chef : cartes dans une rangée, garde-fou | 1906 et sombre, tous les profils | fenêtres ouvertes |
