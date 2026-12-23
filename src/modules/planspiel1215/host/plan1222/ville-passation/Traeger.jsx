@@ -1,11 +1,11 @@
 // PLANSPIEL 1222 · ville-passation (K5) — « Wer trägt es jetzt » : deux bureaux, les dossiers posés sur celui qui les porte. Un dossier
 // n'est dessiné qu'une fois, donc sur un seul bureau. Et la porte rouge « Eilt » : droit à la direction, par la main existante.
-import { Suspense, lazy, useState } from "react";
+import { useState } from "react"; import { faul } from "../../../../../components/FaulerBildschirm.jsx";
 import { Kiste, Mensch, P, poly } from "./bau.jsx";
 import { NG, datumText } from "./modell.js";
 import { eilAktion } from "./traeger.js";
 
-const Uebernehmen = lazy(() => import("../hand/HandUebernehmen.jsx"));
+const Uebernehmen = faul(() => import("../hand/HandUebernehmen.jsx"), { still: true });   // jamais lazy() nu : voir FaulerBildschirm.jsx
 const FACH = 6;
 function Tisch({ x, da, offen, fertig, titel }) {
   const rand = da ? "#C9B8FF" : "#3B5A70";
@@ -44,6 +44,6 @@ export function Eilt({ p, heute, hand, springen }) {
     <h5>Eilt: direkt zur Geschäftsführung</h5>
     <p>Kritische Aufgaben warten nicht auf die Vertretung. Wie viele Stunden daran hängen, spielt keine Rolle.</p>
     <div className="vp-tueren" role="group" aria-label="Kritische Aufgaben">{l.map((e) => <button type="button" key={e.id} aria-pressed={e.id === wahl} data-eng="" data-vp-eil={e.id} onClick={() => (hand ? setWahl(e.id === wahl ? null : e.id) : springen("prof.chefin"))}><b>{e.name}</b><span>{e.schritt}</span></button>)}</div>
-    {z && hand ? <Suspense fallback={null}><Uebernehmen key={z.id} eingebettet titel="An die Geschäftsführung" aktionen={[eilAktion(z, heute)]} onZu={() => setWahl(null)} /></Suspense> : null}
+    {z && hand ? <Uebernehmen key={z.id} eingebettet titel="An die Geschäftsführung" aktionen={[eilAktion(z, heute)]} onZu={() => setWahl(null)} /> : null}
   </div>;
 }
