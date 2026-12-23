@@ -21,7 +21,7 @@ for (const B of breiten.split(",").map(Number)) for (const drole of profile.spli
       await feld.fill(q); await feld.press("Enter");
       const t0 = Date.now(); let r;
       const lesen = () => s.page.evaluate(() => { const l = [...document.querySelectorAll('.ja-antwort')].pop(); return l ? l.innerText.replace(/\s+/g, " ").slice(0, 900) : ""; });
-      do { await s.page.waitForTimeout(150); r = await lesen(); } while ((/wird gelesen/.test(r) || !r) && Date.now() - t0 < 15000);
+      do { await s.page.waitForTimeout(150); r = await lesen(); } while ((/wird gelesen|Ich schaue in den Zwilling/.test(r) || !r) && Date.now() - t0 < 15000);
       const ms = Date.now() - t0; for (const [, p] of s.rufe.slice(vor)) wieOft[p] = (wieOft[p] || 0) + 1;
       const quer = await s.page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
       bericht.push({ drole, breite: B, frage: q, ms, rufe: s.rufe.length - vor, lang: await s.page.evaluate(() => Math.max(0, ...window.__lang.splice(0))), quer, antwort: r });

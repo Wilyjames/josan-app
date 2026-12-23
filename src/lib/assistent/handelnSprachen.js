@@ -8,6 +8,7 @@
 //  Un mot qui n'est compris ni comme temps, ni comme personne, ni comme chantier n'est PAS avalé : il sort dans `unklar`. Sinon
 //  « demande les heures à Cema » (nom fléchi, inconnu) écrirait à tout le monde.
 // ============================================================
+import { mitGrenze } from "../wortGrenze.js";
 const EIGEN = Object.freeze({ "ß": "s", "ł": "l", "Ł": "l", "ı": "i", "İ": "i", "ø": "o", "đ": "d", "’": "'", "ʼ": "'" });
 /** Même longueur que l'entrée : une place trouvée dans le texte plié est la même dans le texte dit. */
 export const falten = (s) => [...s].map((c) => { const x = EIGEN[c] || c.normalize("NFD")[0].toLowerCase(); return x.length === c.length ? x : c; }).join("");
@@ -102,8 +103,9 @@ const ABTEILUNG = Object.freeze([
   ["Teamleitung", "chef d'equipe|team ?lead(?:er)?|ekip lider\\w*|takim lider\\w*|kierownik\\w* zespolu|lider\\w* zespolu|sef(?:ul)?(?:ui)? de echipa"], ["Projektmanagement", "(?:chef|gestion) de projets?|project manage(?:r|ment)|proje yonetic\\w*|kierownik\\w* projektu|manager\\w* de proiect"],
   ["Geschäftsführung", "direction|management|mudur\\w*|zarzad\\w*|dyrekcj\\w*|conducere\\w*"]]);
 const EINHEIT = [[/^(?:min|dakika)/, "Minuten"], [/^(?:heure|hour|saat|godz|or[ae])/, "Stunden"], [/^(?:jour|day|gun|dni|dzien|zi)/, "Tagen"], [/^(?:semaine|week|hafta|tygod|tydz|saptam)/, "Wochen"]];
-const A = "(?<![a-z0-9])", Z = "(?![a-z0-9])";
-const bau = (() => { const m = new Map(); return (q) => { if (!m.has(q)) m.set(q, new RegExp(`${A}(?:${q})${Z}`)); return m.get(q); }; })();
+const VOR = "(?:[,;] *| +|^|([^a-z0-9,; ]))";   // virgule et blancs partent avec le mot ; un autre signe (groupe 1) reste
+const Z = "(?![a-z0-9])", amWort = (q) => mitGrenze(q, "", "a-z0-9");
+const bau = (() => { const m = new Map(); return (q) => { if (!m.has(q)) m.set(q, amWort(`(?:${q})${Z}`)); return m.get(q); }; })();
 
 /** Un texte et son pli, effacés ensemble. */
 function blatt(roh) {
@@ -152,11 +154,11 @@ function namenNehmen(b, namen) {
   return aus;
 }
 const reste = (b, L) => b.o.replace(/[,;.!?"„“”»«()]+/g, " ").split(/[\s'’]+/u).filter((w) => w && !new RegExp(`^(?:${L.fuell})$`).test(falten(w)));
-const KENN = /(?<![\p{L}\d])[A-ZÄÖÜ]{1,3}-[A-Z]{1,2}\s?\d{1,4}[EH]?(?!\d)/iu;
+const KENN = mitGrenze("[A-ZÄÖÜ]{1,3}-[A-Z]{1,2}\\s?\\d{1,4}[EH]?(?!\\d)");
 
 /** Verbe en tête (turc : à la fin) ET objet, dans la même langue. */
 function passt(b, L, verb, objekt, extra = "") {
-  const v = L.hinten ? new RegExp(`${A}(?:${verb})[ .!]*$`).exec(b.f) : new RegExp(`^ *(?:${L.hoeflich})(?:${verb})${Z}${extra}`).exec(b.f);
+  const v = L.hinten ? amWort(`(?:${verb})[ .!]*$`).exec(b.f) : new RegExp(`^ *(?:${L.hoeflich})(?:${verb})${Z}${extra}`).exec(b.f);
   const x = objekt ? b.find(objekt) : true; return v && x ? { v, o: x } : null;
 }
 const abteilungNehmen = (b) => { for (const [de, q] of ABTEILUNG) if (b.nimm(q)) return de; return null; };
@@ -184,7 +186,7 @@ function lesen(s, L, namen, orte, sprache) {
     b.weg(m); if (L.ich) b.nimm(L.ich); const z = zeiten(b, L, { uhr: true }); let rest = txt(b.o); const f = new RegExp(`^(?:${L.vorText})`).exec(falten(rest)); if (f) rest = rest.slice(f[0].length);
     return { satz: `Erinnere mich ${z.zeit}: ${text || rest.replace(/^[,\s]+|[,.!\s]+$/gu, "")}` };
   }
-  const sag = L.hinten ? new RegExp(`${A}(?:${L.sag})[ .!]*$`).exec(b.f) : new RegExp(`^ *(?:${L.hoeflich})(?:${L.sag})`).exec(b.f);
+  const sag = L.hinten ? amWort(`(?:${L.sag})[ .!]*$`).exec(b.f) : new RegExp(`^ *(?:${L.hoeflich})(?:${L.sag})`).exec(b.f);
   const wache = sag && (!L.hinten || b.find(`${L.da}|${L.bestaetigt}|(?:${L.ablauf})|${L.unter}`) && !b.find(L.besatzung));
   if (wache) {
     b.weg(sag); const rest = txt(b.o); const z = zeiten(b, L); const x = offen(b); const hat = (q) => b.find(q); const wort = (qs) => { for (const q of qs) b.nimm(q); return [x.kz, x.ziel, ...reste(b, L)].filter(Boolean).join(" "); }; const vorher = /\d+ \S+ vorher/.exec(z.zeit); const kw = /KW \d+/.exec(z.zeit);
@@ -212,7 +214,7 @@ function lesen(s, L, namen, orte, sprache) {
   b = neu(); const gib = passt(b, L, L.geben, L.aufgabe);
   if (gib) {
     b.weg(gib.v); b.weg(gib.o); const an = abteilungNehmen(b); let bis = zeiten(b, L).frist; let t = text;
-    if (!bis && t) { const e = blatt(t); const alle = [L.ueber, L.heute, L.morgen, ...L.tage, "\\d{1,2}[./]\\d{1,2}[./]?(?:\\d{2,4})?"].join("|"); const am = new RegExp(L.hinten ? `[,;]? *${A}(?:${alle})(?:${L.nachBis})[ .!]*$` : `[,;]? *${A}(?:${L.bis}) (?:${alle})[ .!]*$`).exec(e.f); if (am) { const w = zeiten(blatt(t.slice(am.index)), L).frist; if (w) { bis = w; t = txt(t.slice(0, am.index)); } } }
+    if (!bis && t) { const e = blatt(t); const alle = [L.ueber, L.heute, L.morgen, ...L.tage, "\\d{1,2}[./]\\d{1,2}[./]?(?:\\d{2,4})?"].join("|"); const am = new RegExp(L.hinten ? `${VOR}(?:${alle})(?:${L.nachBis})[ .!]*$` : `${VOR}(?:${L.bis}) (?:${alle})[ .!]*$`).exec(e.f); if (am) { const ort = am.index + (am[1] || "").length, w = zeiten(blatt(t.slice(ort)), L).frist; if (w) { bis = w; t = txt(t.slice(0, ort)); } } }
     return { satz: `Weise ${an ? `der ${an} ` : ""}eine Aufgabe zu: ${t}${bis ? `, bis ${bis}` : ""}` };
   }
   if (text && L.fragen) { b = neu(); const fr = passt(b, L, L.fragen); if (fr) { b.weg(fr.v); const an = abteilungNehmen(b); if (an) return { satz: `Frag die ${an}: ${text}` }; } }

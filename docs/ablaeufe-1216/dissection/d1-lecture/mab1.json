@@ -547,16 +547,16 @@
    ]
   },
   "src/modules/maDesign2/stil.js": {
-   "lignes": 322,
+   "lignes": 324,
    "tranches": [
     [
      1,
-     160,
-     "Feuille CSS MQ2_CSS (partie 1) : jetons d'avatar, couleurs des tuiles, cibles 44 px (::after), boutons des feuilles, champs DatumFeld/ZeitFeld palette, mise en page bureau du Plan, semaine vide, vtag, Unterkunft, pied LN empilé, bande Unterwegs. Aucune écriture, pur style."
+     162,
+     "Feuille CSS MQ2_CSS (partie 1) : jetons d'avatar, couleurs des tuiles, cibles 44 px (::after), boutons des feuilles, champs DatumFeld/ZeitFeld palette, mise en page bureau du Plan, semaine vide, vtag, Unterkunft, pied LN empilé, bande Unterwegs. Aucune écriture, pur style. · Nachgelesen 23.12 (Diff seit 630a1ddafe2): deux règles de style pour les avatars d'une même équipe (écart et anneau, thème clair). Aucun code."
     ],
     [
-     161,
-     322,
+     163,
+     324,
      "Feuille CSS (partie 2) : Stunden vide, Stundenkonto, « Deine Lage », « Weitere Schichten », bande Josan, Zeiterfassung Sakra dans la fiche, Team melden. avKlasse (classe de couleur par personne, doublon de avFarbe de Plan.jsx) et mq2StilEinsetzen (injecte <style id=mq2-stil> une fois dans head, DOM seulement). Aucune écriture persistante."
     ]
    ]

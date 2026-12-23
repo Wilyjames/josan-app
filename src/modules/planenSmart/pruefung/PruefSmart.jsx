@@ -5,17 +5,18 @@ import { tt } from "../../../i18n.js";
 import { clean } from "../../../lib/format.js";
 import BitteKarte from "../gemeinsam/BitteKarte.jsx";
 import RelaisKnopf from "../gemeinsam/RelaisKnopf.jsx";
-import { pruefAntwort, PRUEF_BEISPIELE, gesteFuer, relaisInhalt, vorschau } from "./pruefung.js";
+import { pruefAntwort, PRUEF_BEISPIELE, gesteFuer, relaisInhalt, vorschau, nachPerson } from "./pruefung.js";
 import "./pruefung.css";
 
-export function PruefVorschau({ monat, heute, punkte, zeilen, abschluss }) {
-  const v = useMemo(() => vorschau({ monat, heute, punkte, zeilen, abschluss }), [monat, heute, punkte, zeilen, abschluss]);
+export function PruefVorschau({ monat, heute, punkte, pruefung, offen, abschluss }) {
+  const v = useMemo(() => vorschau({ monat, heute, punkte, pruefung, offen, abschluss }), [monat, heute, punkte, pruefung, offen, abschluss]);
   if (!v) return null;
   return (
     <div className="psp-vorschau" data-anker="lohn-pruef-vorschau">
       <b>{tt("Vorschau")}</b>
       {v.blockiert.length ? <p className="psp-satz">{tt("Monatsende")}: {v.ende}. {tt("Noch zu klären, sonst lässt sich der Monat nicht abschließen")}: {v.blockiert.length} {tt(v.blockiert.length === 1 ? "Ursache" : "Ursachen")}.</p> : null}
       {v.unbestaetigt ? <p className="psp-satz">{v.unbestaetigt} {tt(v.unbestaetigt === 1 ? "gelaufene Schicht ist noch nicht bestätigt." : "gelaufene Schichten sind noch nicht bestätigt.")}</p> : null}
+      {v.unbestaetigt === null ? <p className="psp-satz psp-leise">{tt("Die Bestätigungen sind hier nicht gelesen.")}</p> : null}
     </div>
   );
 }
@@ -67,6 +68,13 @@ export function PruefGeste({ gruppe, zeilen, monat, profil, relais = null, darf 
       {darf ? g.relais.map((an) => <RelaisKnopf key={an} an={an} relais={relais} frage={r.frage} fakten={r.fakten} />) : null}
     </div>
   );
+}
+
+/** Unter den offenen Punkten des Monats: die beiden Anfragen, die nur die Personen selbst beantworten können. */
+export function PruefOffen({ offen, sd, darf = false, stellen = undefined }) {
+  const l = useMemo(() => (offen ? [["bestaetigung", nachPerson((offen.bestaetigung || []).filter((s) => !s.abgelehnt), sd)], ["ist", nachPerson(offen.istFehlt || [], sd)]].filter(([, p]) => p.length) : []), [offen, sd]);
+  if (!darf || !l.length) return null;
+  return <div className="psp-geste" data-anker="lohn-pruef-offen">{l.map(([art, personen]) => <BitteKarte key={art} art={art} personen={personen} {...(stellen ? { stellen } : {})} />)}</div>;
 }
 
 export function PruefOrte({ orte }) {

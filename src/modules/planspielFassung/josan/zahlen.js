@@ -5,6 +5,8 @@
 //  Pas lu, ou caché à ce profil : null et la raison, jamais 0. Aucune question de paie ici.
 //  Une question de plus = une ligne dans FRAGEN, et le test la prend tout seul.
 // ============================================================
+import { gefahrZahl } from './gefahr.js'
+
 const L = (x) => (Array.isArray(x) ? x : [])
 const komma = (v) => (Math.round(v * 10) / 10).toLocaleString('de-DE')
 const wort = (n, eins, viele) => `${n.toLocaleString('de-DE')} ${n === 1 ? eins : viele}`
@@ -38,13 +40,12 @@ const gare = (nr) => (sh) => { const j = L((L(sh.b)[nr - 1] || {}).j); return j[
 const bestaetigt = (sh) => (sh.wo && sh.wo.bestaetigt !== undefined ? sh.wo.bestaetigt : (L((L(sh.b)[2] || {}).wo).find((q) => q[0] === 'erledigt') || [])[2])
 
 /** id → { wann (regex sur la phrase aplatie), beispiel, haus (à ouvrir), lies } */
-//  Retirées le 23.12 (S1-FRAGEN, mesure ABNAHME-2) : absents, logés, lits, stock, à racheter, atelier, non confirmées. Une pièce de la ville montre où EN EST une chose, et chaque chose
+//  Retirées le 23.12 (S1-FRAGEN, mesure ABNAHME-2) : absents, logés, lits, stock, à racheter, atelier, non confirmées, et Leistungsnachweise manquants (la pièce : 2 finis ; la Lage : 16 ouverts de la semaine). Une pièce de la ville montre où EN EST une chose, et chaque chose
 //  n'est que dans une pièce : un absent encore planifié est chez « Einteilung ». Compter la pièce disait 2 absents pour 3, 9 logés pour 7, 2 articles pour 3. Les lecteurs de l'app
 //  (lib/assistent/wissen/fragen) y répondent avec le nombre de l'écran.
 export const FRAGEN = Object.freeze({
-  stunden_gefahr: { wann: /^wie viele stunden sind( in)?( dieser?)? ?(woche)? ?(in gefahr|gefahrdet)( diese woche)?$/, beispiel: 'Wie viele Stunden sind diese Woche in Gefahr?', haus: 'wochenplan', lies: ({ D1 }) => {
-    const a = String((((D1 || {}).h || {}).wochenplan || {}).a || ''), m = /so nicht stattfinden \((mindestens )?([\d.]+(?:,\d+)?) Std\.\)/.exec(a); if (!m && !/^(Ja|Noch nicht sicher)\b/.test(a)) return nicht('nicht gelesen')
-    const n = m ? +m[2].replace(/\./g, '').replace(',', '.') : 0; return { zahl: n, satz: n ? `Ab jetzt sind diese Woche ${m[1] || ''}${komma(n)} Std. in Gefahr.` : 'Ab jetzt ist diese Woche keine Stunde in Gefahr.', dinge: [] } } },
+  // le calcul de la tuile « In Gefahr » de la ville (gefahr.js), plus la phrase de la maison Wochenplan : elle ne compte pas les cas (135 pour 157,5)
+  stunden_gefahr: { wann: /^(wie viele stunden sind|welche schichten sind|was ist|wie viele schichten sind)( in)?( dieser?)? ?(woche)? ?(in gefahr|gefahrdet)( diese woche)?$/, beispiel: 'Wie viele Stunden sind diese Woche in Gefahr?', haus: 'wochenplan', lies: gefahrZahl },
   entscheidungen_gf: { wann: /^(welche|wie viele) (entscheidungen|sachen|antrage) (warten|liegen)( noch)? (auf|bei|fur) (die|der) (geschaftsfuhrung|chefin|leitung)$|^was wartet auf die (geschaftsfuhrung|chefin)$/, beispiel: 'Welche Entscheidungen warten auf die Geschäftsführung?', ...raum('chefin', ['Chefbüro'], (n) => (n ? `${wort(n, 'Entscheidung wartet', 'Entscheidungen warten')} auf die Geschäftsführung.` : 'Keine Entscheidung wartet auf die Geschäftsführung.')) },
   schichten_woche: { wann: /^wie viele schichten (haben|sind|gibt es|laufen)( wir)?( es)?( in)?( dieser?)? ?(woche)?( geplant| im plan)?$/, beispiel: 'Wie viele Schichten haben wir diese Woche?', ...woche('wochenplan', (s) => (s.wo || {}).schichten, (n) => `Diese Woche stehen ${wort(n, 'Schicht', 'Schichten')} im Plan.`) },
   stunden_woche: { wann: /^wie viele stunden (haben|sind|stehen)( wir)?( in)?( dieser?)? ?(woche)? ?(geplant|im plan)?$/, beispiel: 'Wie viele Stunden sind diese Woche geplant?', ...woche('wochenplan', (s) => (s.wo || {}).stunden, (n) => `Diese Woche stehen ${komma(n)} Std. im Plan.`) },
@@ -57,7 +58,6 @@ export const FRAGEN = Object.freeze({
   nicht_durchgefuehrt: { wann: /schichten.*nicht als durchgefuhrt bestatigt/, beispiel: 'Welche Schichten sind noch nicht als durchgeführt bestätigt?', ...bahn(4, [1, 0], (n) => `${wort(n, 'Schicht dieser Woche ist', 'Schichten dieser Woche sind')} noch nicht als durchgeführt festgestellt.`) },
   ohne_fahrt: { wann: /(schichten|personen).*(ohne|keine|noch keine) (eingetragene )?(fahrt|mitfahrt|platz)/, beispiel: 'Welche Schichten haben noch keine Fahrt?', ...raum('fahrgemeinschaft', ['Ohne Fahrt'], (n) => (n ? `${wort(n, 'kommende Schicht hat', 'kommende Schichten haben')} noch keine Fahrt.` : 'Jede kommende Schicht hat eine Fahrt.')) },
   ohne_sakra: { wann: /schichten.*(ohne|keinen|noch keinen) sakra|wo fehlt (ein |noch ein |der )?sakra/, beispiel: 'Welche Schichten haben noch keinen Sakra?', ...raum('sakra', ['Sakra bestimmen'], (n) => (n ? `${wort(n, 'kommende Schicht hat', 'kommende Schichten haben')} noch keinen Sakra.` : 'Jede kommende Schicht hat einen Sakra.')) },
-  ln_fehlen: { wann: /(leistungsnachweise|leistungsnachweis|ln) (fehlen|fehlt|stehen aus|sind offen|sind noch offen)( noch| diese woche)*$/, beispiel: 'Wie viele Leistungsnachweise fehlen?', ...raum('berichte', ['Nachweis einholen'], (n) => (n ? `${wort(n, 'Leistungsnachweis fehlt', 'Leistungsnachweise fehlen')} diese Woche für beendete Schichten.` : 'Diese Woche fehlt kein Leistungsnachweis.')) },
   ln_rueckstand: { wann: /(leistungsnachweise|ln).*(ruckstand|fruheren wochen|alte)|ruckstand.*(leistungsnachweise|ln)/, beispiel: 'Wie groß ist der Rückstand bei den Leistungsnachweisen?', ...raum('berichte', ['Rückstand'], (n) => `Im Rückstand aus früheren Wochen: ${wort(n, 'Eintrag', 'Einträge')}.`) },
   projekte: { wann: /projekte laufen/, beispiel: 'Welche Projekte laufen gerade?', ...raum('projekte', ['Läuft diese Woche'], (n) => `${wort(n, 'Projekt läuft', 'Projekte laufen')} diese Woche.`) },
   scheine_abgelaufen: { wann: /(scheine|nachweise|dokumente|unterlagen|papiere).*(abgelaufen|ungultig)/, nicht: /leistungsnachweis|\blaufen\b/, beispiel: 'Welche Scheine sind abgelaufen?', ...raum('verwaltung', ['Abgelaufen'], (n) => (n ? `${wort(n, 'Unterlage ist', 'Unterlagen sind')} abgelaufen.` : 'Keine Unterlage ist abgelaufen.')) },
@@ -84,5 +84,5 @@ export function zahlFrage(flach) {
 export function zahlAntwort(id, bloecke, { max = 6 } = {}) {
   const f = FRAGEN[id]; if (!f) return null
   const r = f.lies(bloecke), haus = r.haus || f.haus; if (r.zahl == null) return { zahl: null, grund: r.grund, haus, raum: f.raum || null }
-  return { zahl: r.zahl, satz: r.satz, ...(r.fehlt ? { fehlt: r.fehlt } : {}), ...(r.fall ? { fall: r.fall } : {}), haus, raum: r.zimmer || f.raum || null, dinge: L(r.dinge).slice(0, max).map((i) => { const o = L(bloecke.D1 && bloecke.D1.o)[i] || {}; return { n: o.n || '', k: o.k || o.u || '' } }).filter((x) => x.n), mehr: Math.max(0, L(r.dinge).length - max) }
+  return { zahl: r.zahl, satz: r.satz, ...(r.fehlt ? { fehlt: r.fehlt } : {}), ...(r.fall ? { fall: r.fall } : {}), ...(r.karten ? { karten: r.karten, regel: r.regel } : {}), haus, raum: r.zimmer || f.raum || null, dinge: L(r.dinge).slice(0, max).map((i) => { const o = L(bloecke.D1 && bloecke.D1.o)[i] || {}; return { n: o.n || '', k: o.k || o.u || '' } }).filter((x) => x.n), mehr: Math.max(0, L(r.dinge).length - max) }
 }

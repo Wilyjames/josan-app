@@ -7,11 +7,13 @@
 //  restent vides, `vorlaeufig` dit que d'autres cas suivent, et `sucht` qu'un cas attend ses Wege.
 // ============================================================
 import { FUNKTIONS_KATALOG } from "../../../lib/funktionen.js";
+import { wocheAlsDaten, wocheRechnen } from "./woche.js";
 import { montagVon, berlin } from "../../planspielFassung/direkt/kontext.js";
 
 /** Les étapes de faelle_a.js qui ne demandent que la semaine : personne inscrit, place vide. Les autres lisent une maison. */
 const SORTEN = new Set(["niemand", "abwesend", "posten"]);
 const schluessel = (ids) => [...ids].sort().join(",");
+export { wocheAlsDaten };
 const LEER = Object.freeze({ optionen: [], offen: [] });
 
 const PORTEN = {
@@ -26,11 +28,6 @@ const PORTEN = {
   atmen: () => new Promise((ok) => setTimeout(ok, 0)),
 };
 
-/** La semaine en données seules, pour le Worker : les permis déjà lus par personne ; les liens de recherche d'un lit (des fonctions, sans effet sur un Weg) restent ici. PUR. */
-export function wocheAlsDaten(WO) {
-  const { welt, opt } = WO, F = opt.fuehrerscheine, ids = ((welt.personal || {}).ressourcen || []).map((r) => r.id);
-  return { welt: welt.betten ? { ...welt, betten: { ...welt.betten, werkzeuge: {} } } : welt, opt: { ...opt, fuehrerscheine: typeof F === "function" ? Object.fromEntries(ids.map((id) => [id, F(id)])) : F } };
-}
 /** Les cas de la semaine lue. `antworten` : ce que le moteur a répondu, par groupe de Schichten ; un groupe sans réponse vaut « sucht ». PUR. → { faelle, gruppen: Fall-Id → Schichten } */
 export function faelleAusWoche({ M, WO, stand, jetzt, antworten = new Map() }) {
   const heute = berlin(jetzt).tag, montag = montagVon(heute), gruppen = new Map(), V = { ereignisse: [] };
@@ -50,16 +47,17 @@ export function faelleAusWoche({ M, WO, stand, jetzt, antworten = new Map() }) {
 
 /**
  * @param o.zeige  ({ faelle, nichtGelesen: [], vorlaeufig: true }, l'heure de la lecture) => void
- * @returns { frisch({ AS, jetzt }), stop() } ; `frisch` : l'état que « appstand » vient de livrer ; `stop` dès que le calcul complet est là.
+ * @returns { frisch({ AS, jetzt, woche }), stop() } ; `frisch` : l'état que « appstand » vient de livrer ; `stop` dès que le calcul complet est là.
  */
 export function schnellNeu({ zeige, porten = {} }) {
   const p = { ...PORTEN, ...porten }; let lebt = true, w = null, lauf = 0, M = null;
   const zu = () => { if (w) { w.terminate(); w = null; } }, stop = () => { lebt = false; zu(); };
   /** Une lecture : la liste, puis (`mitWegen`) les Wege. Une lecture plus fraîche prend la place de celle d'avant. */
-  const eine = async (stand, jetzt, mitWegen) => {
+  const eine = async (stand, jetzt, mitWegen, woche = null) => {
     const nr = ++lauf, gilt = () => lebt && nr === lauf; if (!stand || !Array.isArray(stand.weeks) || !stand.weeks.length) return;
     M ||= p.laden(); const m = await M; await p.atmen(); if (!gilt()) return;
-    const WO = m.OZ.wocheHolen(m.EI.eingangAusApp({ stand, jetzt })); await p.atmen(); if (!gilt() || !WO.gelesen) return;
+    const WO = woche || wocheRechnen(m, stand, jetzt); await p.atmen();   // du Worker de la liste si elle est venue avec : la relire ici bloquait l'écran
+    if (!gilt() || !WO.gelesen) return;
     const antworten = new Map(), bild = () => { const r = faelleAusWoche({ M: m, WO, stand, jetzt, antworten }); if (gilt()) zeige({ faelle: r.faelle, nichtGelesen: [], vorlaeufig: true }, jetzt); return r; };
     const { faelle, gruppen } = bild(); if (!mitWegen || !faelle.length || !gilt()) return;
     try { w = p.worker(); } catch { return; }   // sans Worker : le calcul complet apporte les Wege
@@ -70,5 +68,5 @@ export function schnellNeu({ zeige, porten = {} }) {
   };
   const still = (q) => q.catch((e) => { console.warn("[entscheidungen] schnell:", String((e && e.message) || e).slice(0, 200)); });
   const fertig = still(Promise.resolve().then(p.appStand).then((s) => (lauf ? null : eine(s, p.uhr(), false))));
-  return { stop, fertig, frisch: ({ AS, jetzt }) => still(Promise.resolve().then(() => eine(AS.appStand(), jetzt, true))).finally(zu) };
+  return { stop, fertig, frisch: ({ AS, jetzt, woche = null }) => still(Promise.resolve().then(() => eine(AS.appStand(), jetzt, true, woche))).finally(zu) };
 }

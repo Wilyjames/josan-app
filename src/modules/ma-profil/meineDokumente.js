@@ -25,16 +25,22 @@ export const dokAusReihe = (r) => ({
   fname: String((r && r.fname) || ""),
 });
 
+/** MA-3 (23.12) : ce que l'écran reçoit quand la lecture est tombée (jamais le silence, qui se lit « rien »). */
+export const DOK_UNLESBAR = "unlesbar";
+const TUER_FEHLT = new Set(["42883", "PGRST202"]);   // fonction pas posée : la section n'existe pas ici
+
 /** Les pièces du compte connecté, ou `null` si la porte n'est pas disponible. */
-export async function meineDokumente() {
+export async function meineDokumente({ fehlerZeigen = false } = {}) {
   if (DEMO || istGlobalDemo() || !istTeamModus()) return null;   // démonstration : jamais le monde réel
   try {
     const { supabase } = await import("../../supabase.js");
     if (!supabase) return null;
     const { data, error } = await supabase.rpc("meine_dokumente");
+    if (error && fehlerZeigen && !TUER_FEHLT.has(String(error.code || ""))) return DOK_UNLESBAR;
     if (error || !Array.isArray(data)) return null;              // 42883 (pas posée), refus : on ne sait pas
     return data.map(dokAusReihe).filter((x) => x.id);
   } catch {
+    if (fehlerZeigen) return DOK_UNLESBAR;
     return null;
   }
 }

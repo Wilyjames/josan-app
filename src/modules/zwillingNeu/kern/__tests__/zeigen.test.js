@@ -22,6 +22,7 @@ describe("la ligne de la carte sous les yeux", () => {
   it("les mots de la carte : lieu entier, ses parties, la personne ; rien sans lieu ; « zuerst: … bis … » sans ses mots", () => {
     expect(sucheVon({ wo: "Hof, XX-UE 107", person: "P-1" })).toEqual(["Hof, XX-UE 107", "Hof", "XX-UE 107", "P-1"]);
     expect(sucheVon({ wo: "zuerst: Aort, bis Do 24.12." })).toEqual(["Aort"]); expect(sucheVon({ wo: "Aort und 5 weitere Stellen" })).toEqual(["Aort"]); expect(sucheVon({ wo: null, person: null })).toEqual([]); expect(sucheVon(null)).toEqual([]);
+    expect(sucheVon({ art: "aufgabe", was: "Einweisung vorbereiten", wo: null })).toEqual(["Einweisung vorbereiten"]);
     expect(sucheVon({ was: "Bus 5 Panne: gemeldet" })).toEqual(["Bus 5"]); expect(sucheVon({ was: "XX-UE 107: TÜV läuft ab" })).toEqual(["XX-UE 107"]);
   });
   it("mot entier, ligne de liste avant un titre, jamais le menu ni une ligne cachée", async () => {
@@ -34,6 +35,11 @@ describe("la ligne de la carte sous les yeux", () => {
     await p.evaluate(() => oeffne('<p style="height:6000px">Wird geladen</p>')); await warte(400); expect(await y()).toBe(0);
     await p.evaluate(() => { document.querySelector("main").innerHTML = `<table>${zeilen(1, 80)}</table>`; }); await warte(400);
     const o = await oben("b"); expect(o).toBeGreaterThan(0); expect(o).toBeLessThan(780); expect(await p.evaluate(() => document.getElementById("b").dataset.suchziel)).toBe("an");
+  });
+  it("rangée dans une liste fermée : elle s'ouvre, mais seulement si rien de visible ne porte le mot", async () => {
+    const zu = `<details><summary>Alle 30</summary><table>${"<tr style='height:60px'><td>Zug</td></tr>".repeat(30)}<tr id="b" style="height:60px"><td>Bus 1</td></tr></table></details>`, auf = () => p.evaluate(() => document.querySelector("details").open);
+    await p.evaluate((h) => { zeigen(["Bus 1"]); oeffne(h); }, zu); await warte(500); expect(await auf()).toBe(false); await warte(1600); expect(await auf()).toBe(true); const o = await oben("b"); expect(o).toBeGreaterThan(0); expect(o).toBeLessThan(780);
+    await p.evaluate((h) => { history.pushState(null, "", "/x"); zeigen(["Bus 1"]); oeffne(`<p>Bus 1</p>${h}`); }, zu); await warte(2200); expect(await auf()).toBe(false);
   });
   it("ce qui se remplit au-dessus ne la chasse pas ; une fois calme, la page n'est plus touchée", async () => {
     await p.evaluate(() => { zeigen(["Bus 1"]); oeffne(`<div id="v"></div><table>${zeilen(1, 80)}</table>`); }); await warte(300);

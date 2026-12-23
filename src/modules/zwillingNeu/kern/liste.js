@@ -38,7 +38,7 @@ import { GESCHUETZT } from "../../zwillingZustand/zustand.js";
 import { dranFuerFall } from "../../planspielFassung/direkt/dran.js";
 import { istLohn, lohnVon, offeneVon, wieViel } from "../../planspielFassung/direkt/profile/zaehlen.js";
 import { istLeitung } from "../../planspiel1215/host/plan1222/profile/quellen1222.js";
-import { EIGENER_TEXT, LEERE_URSACHE, SORTE, SORTE_BEI, VORWARNUNG, kurzText, lvSatz, ohneTag, wortVon } from "./worte.js";
+import { ablaufWort, EIGENER_TEXT, LEERE_URSACHE, SORTE, SORTE_BEI, VORWARNUNG, kurzText, lvSatz, ohneTag, wortVon, wortZu } from "./worte.js";
 import { mitarbeiterListe } from "./listeMitarbeiter.js";
 import { berlinInstant, berlinJetzt, bisText, deTag, isoTag, tagePlus, tagWort, wannText } from "./zeit.js";
 
@@ -104,22 +104,24 @@ const EREIGNIS_IMPAKT = Object.freeze({ ausfall: "sicherheit", arbeitsunfall: "s
 const ohneSchritt = (x) => s(x).replace(/ · Schritt \d+\/\d+$/, "").replace(/ \(Ergänzung zur Kette\)$/, "");
 function schrittVon(f, profil, dran, nenne) {
   const id = s(f.id).toLowerCase(), v = L(dran && dran.vorgaenge).find((x) => x && s(x.id) && id.startsWith(`netz:${s(x.id).toLowerCase()}#`)) || null, bei = v ? s(v.dran) || null : null, mein = bei === profil;
-  return { wo: v && v.rolle === "lohn" ? null : nenne, warumDu: !bei ? "Wer dran ist: nicht gelesen." : warumDu(profil, { fuer: mein ? v.fuer : null, traeger: bei }), folge: !bei ? "Der Ablauf geht nicht weiter." : mein ? wortVon("kette_schritt_wartet").folge : `Der Ablauf wartet auf ${nameVon(bei)}.`, meins: bei ? mein : null };
+  return { dran: bei ? (mein ? profil : bei) : null, wo: v && v.rolle === "lohn" ? null : nenne, warumDu: !bei ? "Wer dran ist: nicht gelesen." : warumDu(profil, { fuer: mein ? v.fuer : null, traeger: bei }), folge: !bei ? "Der Ablauf geht nicht weiter." : mein ? wortVon("kette_schritt_wartet").folge : `Der Ablauf wartet auf ${nameVon(bei)}.`, meins: bei ? mein : null };
 }
 function ausFakt(f, profil, vertretung, heute, jetzt, dran) {
   // un préavis parle avec les mots de la chose dont l'échéance approche ; il garde sa règle, son numéro et son compte
   const vor = f.regel === VORWARNUNG && f.quelle && f.quelle.regel ? f.quelle.regel : null, sache = vor || f.regel;
-  const w = wortVon(sache), r = regelVon(sache), schutz = SCHUTZ.has(sache) || istLohn(sache), n = wieViel(f), netz = f.regel === "kette_schritt_wartet", impakt = f.impakt || (r && r.impakt) || EREIGNIS_IMPAKT[sache] || null, fahrt = !ohneAbfahrt(impakt);
+  const w = wortZu(f, sache), r = regelVon(sache), schutz = SCHUTZ.has(sache) || istLohn(sache), n = wieViel(f), netz = f.regel === "kette_schritt_wartet", impakt = f.impakt || (r && r.impakt) || EREIGNIS_IMPAKT[sache] || null, fahrt = !ohneAbfahrt(impakt);
   const tag = isoTag(f.beginn) || isoTag(f.tag), frist = isoTag(f.frist), rang = rangVon({ ...f, impakt }, heute, jetzt) + (f.regel === "ausfall" ? 1 : 0);   // à poids égal, une Schicht vide passe devant une signature
   const traeger = r && r.besitzer ? r.besitzer : null, fuer = traeger && traeger !== profil && vertretung && vertretung[traeger] === profil ? traeger : null;
-  const titelRoh = vor ? s(f.text).replace(/^Frist (heute|morgen): /, "") : s(f.text), titel = kurzText(titelRoh), lv = sache === "lv_waechter" && !schutz ? lvSatz(titelRoh) : null, was = lv ? lv.was : !schutz && EIGENER_TEXT.has(sache) && titel ? titel : n > 1 && w.was ? `${w.thema}: ${n}` : w.was || titel;
+  const titelRoh = vor ? s(f.text).replace(/^Frist (heute|morgen): /, "") : s(f.text), titel = kurzText(titelRoh), lv = sache === "lv_waechter" && !schutz ? lvSatz(titelRoh) : null, was = lv ? lv.was : !schutz && EIGENER_TEXT.has(sache) && titel ? titel : n > 1 && w.was ? `${w.thema}: ${n}` : ablaufWort(sache, isoTag(f.frist), heute) || w.was || titel;
   const schritt = netz ? schrittVon(f, profil, dran, ohneSchritt(f.ursache) || null) : null;
   return {
     id: s(f.id), art: netz ? "ablauf" : f.regel === "aufgabe_ueberfaellig" || f.regel === "aufgabe_blockiert" ? "aufgabe" : "meldung",
     was, wo: schutz ? null : (lv && lv.wo) || s(f.baustelle) || s(f.person) || L(f.objekte).slice(0, 2).map(s).filter(Boolean).join(", ") || null, wann: wannText(f.beginn, f.tag),
     warumDu: warumDu(profil, { fuer, traeger }), folge: w.folge, bis: frist ? bisText(frist, heute) : fahrt && tag && tag >= heute ? bisText(f.beginn || f.tag, heute) : null,
     dringend: f.schwere === "rot" || (!!frist && frist < heute) || (fahrt && !!tag && tag >= heute && tag <= tagePlus(heute, 1)), ziel: zielVon(vor ? { ...f, regel: vor } : f, profil), quelle: "Lage",
-    geste: (lv && lv.geste) || w.geste, regel: f.regel, schwere: f.schwere || "info", anzahl: n, rang, ids: [s(f.id)], person: schutz ? null : s(f.person) || null, tag: tag || frist || null, warum: schutz ? null : (LEERE_URSACHE.test(s(f.ursache)) ? null : s(f.ursache)) || (r && r.ursache) || null, fall: null, vor: vor ? f.quelle.id : null, meins: EIGENER_TEXT.has(f.regel) || !traeger || traeger === profil || !!fuer, spaeter: [{ id: s(f.id), stand: f.stand ?? null, anzahl: f.anzahl ?? null, schwere: f.schwere ?? null }],
+    geste: (lv && lv.geste) || w.geste, regel: f.regel, schwere: f.schwere || "info", anzahl: n, rang, ids: [s(f.id)], person: schutz ? null : s(f.person) || null, tag: tag || frist || null, warum: schutz ? null : (LEERE_URSACHE.test(s(f.ursache)) ? null : s(f.ursache)) || (r && r.ursache) || null, fall: null, vor: vor ? f.quelle.id : null, meins: EIGENER_TEXT.has(f.regel) || !traeger || traeger === profil || !!fuer,
+    dran: fuer || !traeger ? profil : traeger, seit: frist && frist < heute ? frist : null, seitUm: s(f.beleg && f.beleg.zeit) || null,   // pour les sept réponses (./info.js)
+    spaeter: [{ id: s(f.id), stand: f.stand ?? null, anzahl: f.anzahl ?? null, schwere: f.schwere ?? null }],
     ...(schritt || {}),
   };
 }
@@ -138,7 +140,7 @@ function ausFall(x, profil, q, heute, jetzt) {
     warumDu: warumDu(profil, { fuer: q && q.fuer, traeger: q ? null : x.zustaendig }), folge: lohn ? null : w.folge || (folge ? ohneKopf(s(folge.was), x.baustelle) : null), bis: bisText(iso, heute) || s(x.frist) || null,
     dringend: x.zustand === "blockiert" || (!ohneAbfahrt(impakt) && !!tag && tag <= tagePlus(heute, 1)), ziel: geste ? geste.z : zielVon({ regel, ziel: null }, profil), quelle: "Planspiel",
     geste: geste ? s(geste.g.name) : w.geste, regel: regel || s(x.sorteId) || s(x.sorte), schwere, anzahl: 1, rang, ids: [s(x.id)], person: lohn ? null : s(x.person) || null, tag, warum: lohn ? null : s(x.was) || s(x.ursache) || null,
-    fall: lohn ? null : { stunden: x.stunden ?? null, stundenText: x.stundenText || null, optionen: L(x.optionen).length, weitere: x.weitere || null }, meins: true, spaeter: [{ id: s(x.id), stand: x.zustand ?? null, anzahl: null, schwere }],
+    fall: lohn ? null : { stunden: x.stunden ?? null, stundenText: x.stundenText || null, optionen: L(x.optionen).length, weitere: x.weitere || null, leute }, dran: q || !x.zustaendig ? profil : x.zustaendig, meins: true, spaeter: [{ id: s(x.id), stand: x.zustand ?? null, anzahl: null, schwere }],
   };
 }
 
@@ -149,7 +151,7 @@ function ausVorgang(v, profil, heute, jetzt) {
     id: s(v.id), art: v.art, was: s(v.titel) || "Ein Schritt wartet auf dich", wo: aufgabe || lohn ? null : s(v.name) || null, wann: v.seit ? `seit ${tagWort(isoTag(v.seit))}` : null,
     warumDu: warumDu(profil, { fuer: v.fuer }), folge: aufgabe && !blockiert ? "Wer darauf wartet, kommt nicht weiter." : w.folge, bis: bisText(frist, heute), dringend: !!frist && frist < heute,
     ziel: { view: aufgabe ? "todosall" : "lage", anker: null, reiter: null, pfad: aufgabe ? "/todosall" : "/lage" }, quelle: aufgabe ? "Aufgaben" : "Abläufe", geste: aufgabe ? "Aufgabe öffnen" : "Schritt öffnen",
-    regel: aufgabe ? "aufgabe" : "ablauf", schwere, anzahl: 1, rang: entscheidungRang({ frist, impakt: "termin", schwere }, jetzt), ids: [s(v.id)], person: null, tag: frist, warum: s(v.grund) || null, fall: null, schritt: v.schritt ? { nr: v.schritt, von: v.von } : null, meins: true, spaeter: [{ id: s(v.id), stand: v.stand ?? null, anzahl: null, schwere }],
+    regel: aufgabe ? "aufgabe" : "ablauf", schwere, anzahl: 1, rang: entscheidungRang({ frist, impakt: "termin", schwere }, jetzt), ids: [s(v.id)], person: null, tag: frist, warum: s(v.grund) || null, fall: null, schritt: v.schritt ? { nr: v.schritt, von: v.von } : null, dran: profil, seit: isoTag(v.seit) || null, meins: true, spaeter: [{ id: s(v.id), stand: v.stand ?? null, anzahl: null, schwere }],
   };
 }
 
@@ -175,7 +177,7 @@ function fremdesZusammen(liste) {
   }
   for (const z of g.values()) {
     const orte = [...new Set(z.orte)]; delete z.orte; if (!z.mehr) continue; delete z.mehr;
-    z.was = `${wortVon(z.regel).thema || z.was}: ${z.anzahl}`; z.wann = null; z.person = null; if (orte.length > 1) z.wo = `${orte[0]} und ${orte.length === 2 ? "1 weitere Stelle" : `${orte.length - 1} weitere Stellen`}`;
+    z.was = `${wortZu(z).thema || z.was}: ${z.anzahl}`; z.wann = null; z.person = null; if (orte.length > 1) z.wo = `${orte[0]} und ${orte.length - 1} ${z.regel === "bestand_niedrig" ? (orte.length === 2 ? "weiterer" : "weitere") + " Artikel" : orte.length === 2 ? "weitere Stelle" : "weitere Stellen"}`;
   }
   return aus;
 }
@@ -191,7 +193,7 @@ export function wasLiegtBei({ profil, personId = null, teile = {}, jetzt }) {
   if (!alle) { const fremd = file && file.grund && file.grund !== "nicht gelesen", wort = fremd ? `Offene Fälle: ${file.grund}` : "Offene Fälle"; nicht.push(wort); if (T.START === true && !fremd) laedt.push(wort); }
   else if (file.ungeprueft) nicht.push(`${file.ungeprueft === 1 ? "1 weiterer Fall" : `${file.ungeprueft} weitere Fälle`}: Stand nicht gelesen`);
   // la file du serveur ne contient que ce qu'un poste a comparé au plan ; tant que celui-ci ne l'a pas fait, elle peut être courte sans être complète
-  if (alle && file.abgeglichen === false) { nicht.push(ABGLEICH); if (T.START === true) laedt.push(ABGLEICH); }
+  if (alle && file.abgeglichen === false) { nicht.push(ABGLEICH); if (T.START === true || file.abgleicht) laedt.push(ABGLEICH); }
   // une règle que personne n'a mesurée n'est pas un zéro : elle est nommée
   for (const f of alle || []) if (f.nichtGemessen) nicht.push(wortVon(f.regel).thema || s(f.text));
   const D = T.DRAN || null, F = T.FAELLE ? (Array.isArray(T.FAELLE) ? { faelle: T.FAELLE, nichtGelesen: [] } : T.FAELLE) : null, vertretung = (D && D.vertretung) || null;
@@ -222,7 +224,9 @@ export function wasLiegtBei({ profil, personId = null, teile = {}, jetzt }) {
     if (eigen) { vertagt.push({ ...e, spaeterBis: eigen }); continue; }
     if (!deckt.length && dort.length) continue;
     for (const f of deckt) { weg.add(f); e.ids.push(...f.ids); e.spaeter.push(...f.spaeter); }
-    if (deckt.length) { e.anzahl = deckt.reduce((n, f) => n + f.anzahl, 0); e.rang = Math.max(e.rang, ...deckt.map((f) => f.rang)); e.dringend = e.dringend || deckt.some((f) => f.dringend); }
+    if (deckt.length) { e.anzahl = deckt.reduce((n, f) => n + f.anzahl, 0);
+      // la Meldung compte des Zusagen (une par personne et Schicht), le cas des Schichten : les deux nombres sont justes, la carte dit les deux
+      if (regel === "schicht_unbestaetigt" && e.anzahl > 1 && !e.wo) e.wo = `${e.anzahl} Zusagen offen`; e.rang = Math.max(e.rang, ...deckt.map((f) => f.rang)); e.dringend = e.dringend || deckt.some((f) => f.dringend); }
     faelle.push(e);
   }
   // la direction : la Schicht vide est dans sa liste par l'événement, sans lieu ; le cas chez l'Einsatzleitung le connaît
@@ -288,7 +292,7 @@ export const einheitVon = (n) => (n === 1 ? "offener Punkt" : "offene Punkte");
 /** Par sujet : le même compte que le Planspiel (PROFILE.dran.jeArt), le plus grand d'abord. Le geste ouvre la liste entière de ce sujet. */
 function gruppenVon(offen, jede, profil) {
   const g = new Map();
-  offen.forEach((f, i) => { const w = wortVon(f.regel), k = f.regel, e = g.get(k) || { thema: w.thema, anzahl: 0, geste: w.geste, ziel: { ...zielVon({ regel: f.regel, ziel: f.ziel }, profil) }, regel: k, rot: 0, ids: [] }; e.anzahl += jede[i].anzahl; if (f.schwere === "rot") e.rot += 1; e.ids.push(s(f.id)); g.set(k, e); });
+  offen.forEach((f, i) => { const w = wortZu(f), k = f.regel, e = g.get(k) || { thema: w.thema, anzahl: 0, geste: w.geste, ziel: { ...zielVon({ regel: f.regel, ziel: f.ziel }, profil) }, regel: k, rot: 0, ids: [] }; e.anzahl += jede[i].anzahl; if (f.schwere === "rot") e.rot += 1; e.ids.push(s(f.id)); g.set(k, e); });
   for (const e of g.values()) e.einheit = einheitVon(e.anzahl);
   return [...g.values()].sort((a, b) => b.anzahl - a.anzahl || a.thema.localeCompare(b.thema));
 }

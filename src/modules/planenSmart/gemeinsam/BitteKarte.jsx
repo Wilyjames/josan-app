@@ -19,7 +19,7 @@ export default function BitteKarte({ art, personen = [], nurLesen = false, stell
         <ul className="psg-liste">{entwurf.bitten.map((b) => <li key={b.id}><b>{b.name}</b><span>{b.details.text}</span></li>)}</ul>
         {entwurf.ohneAkte.length ? <p className="psg-satz psg-offen">{tt("Ohne Eintrag in den Stammdaten, bitte selbst ansprechen")}: {entwurf.ohneAkte.join(", ")}</p> : null}
         <div className="psg-akt">
-          <button type="button" className="pa2-btn pa2-btn-stark" disabled={laeuft || !entwurf.bitten.length} data-anker="josan.bitte-senden" onClick={senden}>{laeuft ? tt("Wird gesendet …") : tt("Senden")}</button>
+          <button type="button" className="pa2-btn pa2-btn-stark" disabled={laeuft || !entwurf.bitten.length} title={entwurf.bitten.length ? "" : tt("Niemand davon ist in den Stammdaten, es gibt keine Anfrage zu senden.")} data-anker="josan.bitte-senden" onClick={senden}>{laeuft ? tt("Wird gesendet …") : tt("Senden")}</button>
           <button type="button" className="pa2-btn" disabled={laeuft} onClick={() => setEntwurf(null)}>{tt("Abbrechen")}</button>
         </div>
       </>) : null}

@@ -63,7 +63,8 @@ const maSitzung = (a) => !!a && (a.drole === "mitarbeiter" || a.rolle === "mitar
 
 /** Un droit de la table vivante porté par un profil du compte : true / false ; null = on ne sait pas. */
 function recht(q, name) {
-  if (!q.geladen()) return null;
+  // MA-2 (23.12.2026) : une session Mitarbeiter ne charge pas la table des droits ; aucun de ces droits de bureau n'est le sien — non, sans demander.
+  if (!q.geladen()) return maSitzung(q.akteur()) ? false : null;
   const r = q.rollen(name); const a = q.akteur();
   if (!Array.isArray(r) || !a || !a.drole) return null;
   return profileVon(a).some((d) => r.includes(d));

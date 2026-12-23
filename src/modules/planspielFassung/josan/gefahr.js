@@ -1,0 +1,71 @@
+// ============================================================
+//  JOSAN UND ZWILLING, EIN KOPF · STUNDEN IN GEFAHR, AB JETZT, UND DIE REIHENFOLGE (S1-FRAGEN, 23.12.2026). PUR.
+//  LE calcul de la ville (seite/klar.js#gefahr, tuile « In Gefahr »), ligne pour ligne : les Schichten rouges du Wochenplan ET celles qu'un cas coûte, chacune une fois,
+//  seulement si elle finit après maintenant, avec les heures de TOUTE l'équipe (un manque, et l'équipe ne peut pas travailler).
+//  Mesuré avant : Josan lisait la phrase de la maison « Wochenplan » (135), sans les cas (157,5). __tests__/gefahr.test.js joue le code de la page servie sur le même monde : même liste, même somme.
+// ============================================================
+import { berlinMinuten, berlinTeile } from '../../v2/kern/zeit.js'
+
+const L = (x) => (Array.isArray(x) ? x : [])
+const plusTage = (iso, n) => new Date(Date.parse(iso + 'T12:00:00Z') + n * 864e5).toISOString().slice(0, 10)
+const RX = /^(?:\d+ Schicht(?:en, zuerst)?: )?(.+?), (?:Mo|Di|Mi|Do|Fr|Sa|So) (\d\d)\.(\d\d)\.(\d{4}), (\d\d:\d\d)–(\d\d:\d\d) Uhr/
+const zeitraum = (tag, a, b) => { const von = berlinMinuten(tag, a); let bis = berlinMinuten(tag, b); if (bis <= von) bis = berlinMinuten(plusTage(tag, 1), b); return { tag, von, bis } }
+/** Les sortes de cas qui coûtent une Schicht (klar.js#EINSATZ), avec leur cause. */
+const GRUND = { niemand: 'niemand eingeteilt', abwesend: 'eine eingeteilte Person ist abwesend', 'absage-gemeldet': 'Absage gemeldet', abgesagt: 'abgelehnt, Ersatz fehlt', fahrzeug: 'Fahrzeug oder Fahrer fehlt', tuev: 'Auto ohne TÜV', pflicht: 'ein gültiger Nachweis fehlt', posten: 'eine Stelle ist nicht besetzt' }
+const sorte = (id) => (/^(niemand|posten|abwesend|absage-gemeldet|abgesagt|fahrzeug-bedarf|fahrzeug|tuev|pflicht|zusage|material|unterkunft|antrag|nachweis|schaden|ln-fehlt|ln-pruefen|feierabend|planaenderung|tankbeleg|tankanfrage|rechnung|aufgabe|stunden|dokument|traeger|lohn)\b/.exec(String(id || '')) || ['', ''])[1]
+const WOCHE = ['zusage', 'antrag', 'fahrzeug-bedarf', 'unterkunft', 'material'], BUERO = ['ln-pruefen', 'ln-fehlt', 'feierabend', 'rechnung', 'tankanfrage', 'tankbeleg', 'nachweis', 'schaden', 'planaenderung', 'aufgabe', 'stunden'], APP = ['dokument', 'traeger', 'lohn']
+/** Les Schichten d'un cas, dans ses propres phrases (klar.js#schichten, avant le Wochenplan). `teamStd` : les heures de l'équipe, si le plan est lu. */
+function ausFolgen(f, teamStd = () => null) {
+  const m = new Map(), aus = (t, h, d) => { const q = RX.exec(String(t || '')); if (!q) return; const z = zeitraum(`${q[4]}-${q[3]}-${q[2]}`, q[5], q[6]), k = q[1].toLowerCase() + '|' + z.von + '|' + (d >= 0 ? d : ''); if (!m.has(k)) m.set(k, { bn: q[1], d: d >= 0 ? d : -1, std: (d >= 0 && teamStd(d)) || h || null, ...z }) }
+  L(f.fo).forEach((q) => aus(q[1], q[2], q[5])); if (!m.size) aus(f.stt, f.st, -1)
+  return [...m.values()]
+}
+/** L'ordre de la page (klar.js#rang) : ce qui coûte une Schicht, la prochaine d'abord ; puis cette semaine ; puis le bureau ; enfin l'app. */
+export function rangNeu({ heute, jetzt }) {
+  const offen = (f) => ausFolgen(f).filter((s) => s.bis > jetzt).sort((a, b) => a.von - b.von), bis = (f) => { const m = / bis (\d\d)\.(\d\d)\.(\d{4})/.exec(f.x || ''); return m ? `${m[3]}-${m[2]}-${m[1]}` : '' }
+  return (f) => {
+    const s = sorte(f.id), l = offen(f), vorbei = /^(unterkunft|fahrzeug-bedarf|material)$/.test(s) && !!bis(f) && bis(f) < heute, g = GRUND[s] && l.length ? 0 : WOCHE.includes(s) && !vorbei ? 1 : APP.includes(s) ? 3 : 2, i = [...WOCHE, ...BUERO, ...APP].indexOf(s)
+    return g * 1e7 + (g === 0 ? Math.max(0, l[0].von - jetzt) * 10 + (f.z === 'x' ? 0 : 5) : (i < 0 ? 99 : i) * 1000)
+  }
+}
+
+const FN = { 100: 'Sicherungsposten', 150: 'Sakra', 175: 'Sakra Weiche', 200: 'Helfer', 225: 'Arbeiter Weiche', 250: 'Bahnerder', 275: 'Monteur / Lokführer', 300: 'Schaltantragsteller', 325: 'Bahnübergangsposten', 350: 'Hilfs-Bahnübergangsposten', 375: 'Hilfsbediener', 400: 'ATWS-Bediener', 425: 'Weichenschließer / HFE' }
+const RXD = new RegExp(`(^|[^\\d.,])(${Object.keys(FN).join('|')}) (?:SI|SA W|SA|HELFER|ARB W|ARB|BAE|BE|MO LF|SAS|HBÜP|BÜP|HIB|ATWS BED|ATWS B|WS HFE)(?![A-Za-zÄÖÜäöüß])(?: (?:${Object.values(FN).map((t) => t.replace(/[/.]/g, '\\$&')).join('|')}))?`, 'g')
+/** Codes werden Worte, wie in der Stadt : « 1 × 150 SA nicht besetzt » → « 1 × Sakra nicht besetzt ». */
+export const fkt = (t) => String(t == null ? '' : t).replace(RXD, (m, v, c) => v + FN[c])
+
+/** Les Schichten en danger, la prochaine d'abord : [{ bn, tag, von, bis, std, grund, fall, d }]. null : ni le plan ni l'heure n'ont été lus. */
+export function gefahrVon({ D1, D2, kern } = {}) {
+  if (!D1 || !Array.isArray(D1.o) || !kern || !kern.eo || !Number.isFinite(kern.jetzt)) return null
+  const O = D1.o, J = kern.jetzt, alle = Object.values(kern.eo); if (alle.length && !alle.some((d) => O[d] && L(O[d].q).length)) return null   // sans les heures des Schichten, la somme serait trop petite
+  const teamStd = (d) => { const o = O[d]; if (!o || o.a !== 'schicht') return null; const t = L(o.q)[0] || '', v = /verlangt: (\d+) Person/.exec(t), h = /(\d+(?:,\d+)?) Std\. je Person/.exec(t); return v && h ? v[1] * parseFloat(h[1].replace(',', '.')) : o.s || null }
+  const plan = alle.map((d) => { const o = O[d], z = o && /^(\d\d:\d\d)–(\d\d:\d\d) Uhr/.exec(L(o.q)[0] || ''), t = o && /^(\d\d)\.(\d\d)\.(\d{4})/.exec(o.f || ''); return z && t ? { bn: o.n, d, std: teamStd(d), ...zeitraum(`${t[3]}-${t[2]}-${t[1]}`, z[1], z[2]) } : null }).filter(Boolean)
+  const schichten = (f) => { const l = ausFolgen(f, teamStd); l.forEach((s) => { if (s.d >= 0) return; const q = plan.find((x) => x.von === s.von && x.bn.toLowerCase() === s.bn.toLowerCase()); if (q) { s.d = q.d; s.std = s.std || q.std } }); return l.filter((s) => s.bis > J) }
+  const m = new Map(), k = (s) => (s.d >= 0 ? 'd' + s.d : s.bn.toLowerCase() + '|' + s.von)
+  for (const s of plan) if (O[s.d].z === 'x' && s.bis > J) m.set(k(s), { ...s, grund: fkt(O[s.d].g || '').replace(/^Niemand/, 'niemand').replace(/[.\s]+$/, '') || 'nicht vollständig', fall: '' })
+  for (const f of L(D2 && D2.f)) { const g = GRUND[sorte(f.id)]; if (g) for (const s of schichten(f)) { const x = m.get(k(s)); if (!x) m.set(k(s), { ...s, grund: g, fall: f.id }); else if (!x.fall) x.fall = f.id } }
+  return [...m.values()].sort((a, b) => a.von - b.von || (a.bn < b.bn ? -1 : 1))
+}
+/** La somme, ou null si une seule durée manque : une somme trop petite serait fausse. */
+export const summe = (l) => (l.every((s) => s.std != null) ? Math.round(l.reduce((n, s) => n + s.std, 0) * 10) / 10 : null)
+export const uhr = (m) => berlinTeile(m).uhr
+
+const WT = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'], T = (iso) => { const [j, m, t] = iso.split('-'); return `${t}.${m}.${j}` }, wt = (iso) => new Date(iso + 'T12:00:00Z').getUTCDay()
+const komma = (v) => (Math.round(v * 10) / 10).toLocaleString('de-DE'), zahl = (n, e, v) => `${n} ${n === 1 ? e : v}`
+/** « bis Sonntag, 27.12.2026 » : la fin de la semaine jouée, ou le dernier jour touché s'il est plus loin. */
+export function bisTag(heute, l = []) { const so = plusTage(heute, (7 - wt(heute)) % 7), z = l.map((s) => s.tag).sort().pop() || so, t = z > so ? z : so; return `${WT[wt(t)]}, ${T(t)}` }
+/** Une cause = une ligne : même Baustelle, même cause. La perte de la prochaine d'abord. */
+export function gruppen(l, heute) {
+  const m = new Map(); for (const s of l) { const k = s.bn + '|' + s.grund; if (!m.has(k)) m.set(k, []); m.get(k).push(s) }
+  const tag = (t) => (t === heute ? 'heute' : t === plusTage(heute, 1) ? 'morgen' : `${WT[wt(t)].slice(0, 2)} ${T(t)}`)
+  return [...m.values()].map((q) => { const h = summe(q), w = q.map((s) => `${tag(s.tag)}, ${uhr(s.von)}–${uhr(s.bis)} Uhr`); return { name: `${q[0].bn}: ${q[0].grund}`, pastille: h == null ? '' : komma(h) + ' Std.', zeile: (q.length > 1 ? `${zahl(q.length, 'Schicht', 'Schichten')}: ` : '') + w.slice(0, 3).join(' · ') + (q.length > 3 ? ` · und ${q.length - 3} weitere` : '') + '.', fall: q.map((s) => s.fall).find(Boolean) || '' } })
+}
+/** La réponse de « Wie viele Stunden sind in Gefahr? ». Cas non lus : « mindestens », jamais une somme entière. */
+export function gefahrZahl(b) {
+  const l = gefahrVon(b); if (!l) return { zahl: null, grund: 'nicht gelesen' }
+  const ohne = !(b.D2 && Array.isArray(b.D2.f)), bis = bisTag(b.kern.heute, l), h = summe(l), n = zahl(l.length, 'Schicht', 'Schichten')
+  if (ohne && !l.length) return { zahl: null, grund: 'nicht gelesen: die Fälle' }
+  if (!l.length) return { zahl: 0, satz: `Von jetzt bis ${bis} ist keine Stunde in Gefahr.`, dinge: [] }
+  const satz = h == null ? `${n} ${l.length === 1 ? 'ist' : 'sind'} ab jetzt bis ${bis} in Gefahr. Wie viele Stunden das sind, ist nicht gelesen.` : `${ohne ? 'Mindestens ' : ''}${komma(h)} Std. sind ab jetzt bis ${bis} in Gefahr, in ${n}.`
+  return { zahl: h == null ? l.length : h, satz, dinge: [], karten: gruppen(l, b.kern.heute), regel: 'Gezählt sind die Stunden des ganzen Teams: Fehlt einer, kann das Team nicht arbeiten. Was schon vorbei ist, zählt nicht mit.', ...(ohne ? { fehlt: ['die Fälle'] } : {}) }
+}

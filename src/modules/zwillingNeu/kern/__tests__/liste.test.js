@@ -84,6 +84,12 @@ describe("ein Knopf führt nie vor eine geschlossene Tür", () => {
   });
 });
 
+describe("zwei richtige Zahlen", () => {
+  it("die Karte der Zusagen nennt Schichten und offene Zusagen", () => {
+    const x = wasLiegtBei({ profil: "einsatzleiter", teile, jetzt }).eintraege.find((e) => e.regel === "schicht_unbestaetigt" && e.art === "fall"); expect(x.was).toMatch(/Schichten ohne Zusage/); expect(x.anzahl).toBeGreaterThan(1); expect(x.wo).toBe(`${x.anzahl} Zusagen offen`);
+  });
+});
+
 describe("die Karten bleiben liegen", () => {
   const e = (id, ...mehr) => ({ id, ids: [id, ...mehr] }), l = (...x) => ({ vorn: x.slice(0, 5), eintraege: x });
   it("was kommt, geht darunter oder wird gezählt ; ein berechneter Fall nimmt den Platz seiner Meldung ; Erledigtes geht", () => {
@@ -98,6 +104,16 @@ describe("die Karten bleiben liegen", () => {
     const erst = ruhigeVorn([], el({ ...F, BERECHNET: { gelesen: null, frisch: false, rechnet: true } })), dann = el({ ...F, FAELLE: teile.FAELLE, DRAN: teile.DRAN, BERECHNET: { gelesen: jetzt, frisch: true, rechnet: false } }), r = ruhigeVorn(erst.vorn, dann);
     expect(erst.vorn.map((x) => x.regel)).toEqual(["schicht_unbestaetigt"]); expect(erst.neue).toBe(0); expect(r.vorn[0].regel).toBe("schicht_unbestaetigt"); expect(r.vorn.length).toBeGreaterThan(1);
     const zu = el(F), z = ruhigeVorn([], zu).vorn.find((x) => x.regel === "rechnung_fehlt"); expect(z.anzahl).toBe(3); expect(ruhigeVorn([z], { ...zu, vorn: [] }).vorn[0].was).toBe("Fehlende Rechnungen: 3");
+  });
+  it("eine Sammelkarte findet ihr Thema auch unter neuen Nummern ; eine einzelne Karte geht, wenn ihre Sache erledigt ist", () => {
+    const z = (id, regel, anzahl) => ({ id, ids: [id], regel, anzahl, art: "meldung", fall: null });
+    expect(ruhigeVorn([z("a", "ln_offen", 16), z("b", "panne", 1)], l(z("x", "rechnung", 1), z("n", "ln_offen", 14), z("p", "panne", 1))).vorn.map((x) => x.id)).toEqual(["n", "x", "p"]);
+    expect(ruhigeVorn([z("a", "ln_offen", 16)], l(z("x", "rechnung", 1))).vorn.map((x) => x.id)).toEqual(["x"]);
+  });
+  it("die Direktion wartet nicht auf die Rechnung: höchstens drei dringende sofort, zwei Plätze bleiben frei", () => {
+    const f = (id, dringend) => ({ ...e(id), dringend, meins: false }), wartet = { stand: { rechnet: true, gelesen: null } }, erst = { ...l(f("a", true), f("b", false), f("c", true), f("d", true), f("g", true)), ...wartet };
+    const R = ruheNeu(); expect(R.zeigen("chefin", erst).vorn.map((x) => x.id)).toEqual(["a", "c", "d"]); expect(R.zeigen("chefin", l(f("neu", true), f("fall", true), ...erst.vorn)).vorn.map((x) => x.id)).toEqual(["a", "c", "d", "neu", "fall"]);
+    expect(ruheNeu().zeigen("einsatzleiter", erst).vorn).toEqual([]);
   });
   it("„neue anzeigen“ oder ein anderes Profil: die Reihenfolge von jetzt", () => {
     const R = ruheNeu(), A = ["a", "b", "c", "d", "e"].map((x) => e(x)), neu = l(e("n"), ...A); R.zeigen("qm", l(...A)); expect(R.zeigen("qm", neu)).toMatchObject({ neue: 1 }); expect(R.zeigen("qm", neu).vorn[0].id).toBe("a");
@@ -160,6 +176,13 @@ describe("gesehen in der montierten App (23.12.)", () => {
     expect(r("fuhrpark").eintraege).toEqual([]); expect(r("fuhrpark").hinweis).toBe("Heute vertritt dich Materialwirtschaft. Dort liegt 1 Sache von dir."); expect(r("material")).toMatchObject({ hinweis: null, eintraege: [{ id: "tuev-mu-st-1", warumDu: "Du vertrittst heute Fuhrpark. Öffnen kann es: Einsatzleitung oder Kraftstoff." }] });
   });
   it("nicht gelesen steht nur bei dem, den es betrifft, und bei der Direktion", () => { const F = { FAELLE: { faelle: [], nichtGelesen: [{ sorte: "Tankanfrage offen" }] }, DRAN: teile.DRAN }, ng = (p) => wasLiegtBei({ profil: p, teile: { ...F, FILES: { [p]: { faelle: [] } } }, jetzt }).nichtGelesen; expect(ng("kraftstoff")).toEqual(["Tankanfrage offen"]); expect(ng("chefin")).toEqual(["Tankanfrage offen"]); expect(ng("fuhrpark")).toEqual([]); });
+  it("eine Regel, zwei Messungen: die Zahl der Woche und die bestätigten Schichten ohne Nachweis heißen nicht gleich", () => {
+    const was = (...x) => wasLiegtBei({ profil: "chefin", jetzt, teile: { FILES: { chefin: { faelle: x } } } }).vorn[0].was, radar = (i, n) => f("ln_fehlt", { id: `ln_fehlt:baustelle:${i}`, baustelle: `Musterort ${i}`, anzahl: n });
+    expect(was(f("ln_fehlt", { anzahl: 16 }))).toBe("Offene Leistungsnachweise der Woche: 16"); expect(was(radar(1, 2), radar(2, 1), radar(3, 1))).toBe("Bestätigte Schichten ohne Leistungsnachweis: 4");
+    // la carte des 16 ne se change pas sous les yeux en carte des 4 : elle reste, l'autre vient dessous ; plus aucune des deux : elle part
+    const L = (...x) => wasLiegtBei({ profil: "chefin", jetzt, teile: { FILES: { chefin: { faelle: x } }, FAELLE: { faelle: [], nichtGelesen: [] } } }), eins = ruhigeVorn([], L(f("ln_fehlt", { anzahl: 16 })), 5).vorn, zwei = ruhigeVorn(eins, L(radar(1, 2), radar(2, 1), radar(3, 1)), 5).vorn;
+    expect(zwei.map((e) => e.was)).toEqual(["Offene Leistungsnachweise der Woche: 16", "Bestätigte Schichten ohne Leistungsnachweis: 4"]); expect(ruhigeVorn(eins, L(radar(1, 2), radar(2, 1)), 1).neue).toBe(1); expect(ruhigeVorn(zwei, L(), 5).vorn).toEqual([]);
+  });
   it("mehrere sagen ihre Zahl, eine Frist sagt welche, ein fremder Titel wird kurz", () => {
     const t = Object.fromEntries(liste([f("ln_fehlt", { anzahl: 16 }), f("frist_droht", { text: "Frist morgen: TÜV" }), f("unbekannt_neu", { text: "LV-Wächter · Los 2: fast verbraucht — Nachtrag prüfen" })]).eintraege.map((e) => [e.regel, e.was]));
     expect(t).toEqual({ ln_fehlt: "Offene Leistungsnachweise der Woche: 16", frist_droht: "Frist morgen: TÜV", unbekannt_neu: "LV-Wächter, Los 2: fast verbraucht" });

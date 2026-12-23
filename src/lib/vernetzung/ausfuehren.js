@@ -141,7 +141,7 @@ export async function auftragAusfuehren(auftrag, ctx = {}, porten = AUFTRAG_PORT
   if (halt4) { await melden(false, { fehler: halt4.grund, text: halt4.text }); return halt4; }
   let ergebnis;
   try { ergebnis = await alsZwilling(() => g.ausfuehren(auftrag.entwurf || {}, ctx)); }   // LOT 56 : ce que fait le Zwilling ne repasse pas par le pont
-  catch (x) { await melden(false, { fehler: "ausfuehren" }); return { lief: false, grund: "fehler", ...(g.vierAugen && x && x.message ? { text: String(x.message) } : {}) }; }   // Vier Augen : la porte dit pourquoi
+  catch (x) { const warum = g.vierAugen && x && x.message ? { text: String(x.message) } : {}; await melden(false, { fehler: "ausfuehren", ...warum }); return { lief: false, grund: "fehler", ...warum }; }   // Vier Augen : la porte dit pourquoi
   const r = await melden(true, flach(ergebnis));
   if (r && !r.fehler) endeMelden(auftrag, porten);   // V7 : clé vernetzung:ereignis_1217 AUS → rien
   return r && !r.fehler ? { lief: true, status: r.status } : { lief: false, grund: "server" };

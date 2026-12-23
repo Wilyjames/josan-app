@@ -49,11 +49,21 @@ export function zerlegen(u, o = {}) {
     // « unveraendert » hat keinen Wert : nur für den, der dieselbe Version schon hat
     gut: (k, z) => z === null || z.quelle !== "unveraendert" || (v.get(k) != null && String(v.get(k)) === String(z.version)), baue: (ks, w) => ks.map((x) => w.get(x)).filter(Boolean) };
 }
+/** Nur im Worker (`schreibtNie`) : « welche Version ? » und « neuer als die, die ich habe ? », für einen Schlüssel, der gerade gelesen wurde. → { key, baue(Zeile) } oder null. */
+export function nachfrage(u, o = {}) {
+  const url = String(u || ""); if (!/\/rest\/v1\/app_state\?/.test(url) || !/^GET$/i.test(o.method || "GET")) return null;
+  const q = new URL(url, "http://x").searchParams, namen = [...q.keys()], spalten = (q.get("select") || "").split(","), k = q.get("key") || "", v = q.get("version"), w = q.get("value");
+  let nimmt; try { nimmt = new Headers(o.headers || {}).get("accept") || ""; } catch { return null; }
+  if (!k.startsWith("eq.") || nimmt.includes("vnd.pgrst") || spalten.some((s) => !SPALTEN.includes(s)) || namen.some((n) => !["select", "key", "version", "value"].includes(n)) || new Set(namen).size !== namen.length) return null;
+  if ((v !== null && !/^neq\.\d+$/.test(v)) || (w !== null && w !== "not.is.null") || (v === null && w === null)) return null;
+  const key = k.slice(3), passt = (z) => (v === null || (z.version != null && String(z.version) !== v.slice(4))) && (w === null || z.value != null);
+  return { key, gut: (z) => z === null || (["value", "version"].every((s) => s in z) && spalten.every((s) => s === "key" || s in z)), baue: (z) => (z && passt(z) ? [Object.fromEntries(spalten.map((s) => [s, s === "key" ? key : z[s]]))] : []) };
+}
 const sitzungVon = (h) => { try { const k = new Headers(h || {}); return `${k.get("authorization") || ""}|${k.get("prefer") || ""}`; } catch { return null; } };
 const antwortAus = (a) => new Response([204, 205, 304].includes(a.status) ? null : a.text, { status: a.status, statusText: a.statusText, headers: a.headers });
 
 /** Legt sich auf den Client der App. → { zu(), stand() } */
-export function schluesselFensterAuf(sb, { jetzt = Date.now } = {}) {
+export function schluesselFensterAuf(sb, { jetzt = Date.now, schreibtNie = false } = {}) {
   const rest = sb && sb.rest; if (!rest || typeof rest.fetch !== "function") return { zu() {}, stand: () => ({ netz: 0, geteilt: 0 }) };
   const echt = rest.fetch, merk = new Map(), z = { netz: 0, geteilt: 0 }, vergessen = () => merk.clear(); let zu = false;
   async function hinaus(u, o, t, wer) {
@@ -73,6 +83,12 @@ export function schluesselFensterAuf(sb, { jetzt = Date.now } = {}) {
       if (gut && !zu && da.every((e, i) => merk.get(`${wer} ${t.art} ${t.keys[i]}`) === e)) { z.geteilt++; return new Response(JSON.stringify(t.baue(t.keys, w)), { status: 200, headers: { "content-type": "application/json; charset=utf-8" } }); }
     }
     return hinaus(u, o, t, wer);
+  }
+  /** Die Nachfrage aus der Zeile beantworten, die schon da ist ; sonst hinaus, wie bisher. */
+  async function ausDerZeile(u, o, n, wer, k) {
+    const name = `${wer} app_state ${n.key}`, e = merk.get(name);
+    if (e && jetzt() - e.seit <= FENSTER_MS) { const m = await e.p, z0 = m ? m.get(n.key) : undefined; if (m && z0 !== undefined && n.gut(z0) && !zu && merk.get(name) === e) { z.geteilt++; return new Response(JSON.stringify(n.baue(z0)), { status: 200, headers: { "content-type": "application/json; charset=utf-8" } }); } }
+    return wortgleich(u, o, k);
   }
   /** Genau dieselbe Frage : dieselbe Antwort, mit Status und Kopfzeilen. */
   async function wortgleich(u, o, k) {
@@ -94,7 +110,9 @@ export function schluesselFensterAuf(sb, { jetzt = Date.now } = {}) {
     }
     const t = zerlegen(u, o); if (t && wer != null) return mitSignal(antworten(u, o, t, wer), o.signal);
     // app_state ohne Wert oder mit Filter : die Frage nach der Version, immer an den Server
-    return /\/rest\/v1\/app_state(\?|$)/.test(url) ? echt(u, o) : mitSignal(wortgleich(u, o, `= ${k}`), o.signal);
+    // (`schreibtNie` : der Client des Workers schreibt nicht in den Speicher ; dort ist auch sie nur eine Lesung)
+    const n = schreibtNie && wer != null ? nachfrage(u, o) : null; if (n) return mitSignal(ausDerZeile(u, o, n, wer, `= ${k}`), o.signal);
+    return !schreibtNie && /\/rest\/v1\/app_state(\?|$)/.test(url) ? echt(u, o) : mitSignal(wortgleich(u, o, `= ${k}`), o.signal);
   };
   const stumm = aufFrischEreignis(vergessen); rest.fetch = lesen;
   return { stand: () => ({ ...z }), zu() { if (zu) return; zu = true; stumm(); merk.clear(); if (rest.fetch === lesen) rest.fetch = echt; } };
@@ -102,9 +120,9 @@ export function schluesselFensterAuf(sb, { jetzt = Date.now } = {}) {
 
 /** Beim Öffnen ; nach 20 Sekunden ist alles wieder wie vorher. Zweimal rufen verlängert nichts. */
 let OFFEN = null;
-export function oeffnungsFenster(sb, { ms = OEFFNEN_MS } = {}) {
+export function oeffnungsFenster(sb, { ms = OEFFNEN_MS, schreibtNie = false } = {}) {
   if (OFFEN) return OFFEN;
-  const a = schluesselFensterAuf(sb); let uhr = null;
+  const a = schluesselFensterAuf(sb, { schreibtNie }); let uhr = null;
   OFFEN = { stand: a.stand, zu() { clearTimeout(uhr); a.zu(); OFFEN = null; } };
   uhr = setTimeout(OFFEN.zu, ms); return OFFEN;
 }
@@ -114,9 +132,19 @@ export const VORHER = Object.freeze([
   Object.freeze(["state:verf", "state:antraege", "state:sonstige_antraege", "state:qualis", "state:msgs", "state:ln", "state:wa", "state:hinweise", "state:notifstatus", "state:rechnungzuordnung"]),
   Object.freeze(["state:unterkunft", "state:unterkunft_zuordnungen", "state:unterkunft_vertraege", "state:unterkunft_probleme", "state:fahrgemeinschaft", "state:fahrgemeinschaft_vorschlaege", "state:durchfuehrung", "state:datencenter", "state:dateien_status", "state:baustellenfotos", "state:wa_ohne", "state:anwesen", "plan:index"]),
 ]);
+/** Im Worker fehlt auch, was die Seite beim Start schon gelesen hat. */
+export const VORHER_WORKER = Object.freeze([
+  Object.freeze([...VORHER[0], "state:koordination", "state:ketten", "state:conf2", "state:ist", "state:fuelreq"]),
+  Object.freeze([...VORHER[1], "state:fuhrpark", "state:material", "state:conf", "state:notifv2", "state:fahrgemeinschaften", "state:fahrgemeinschaft_probleme", "app:stammdaten", "state:verwaltung"]),
+]);
+/** Nur die Direktion rechnet auch mit diesen ; die anderen Profile fragen nie danach, also auch hier nicht. */
+export const VORHER_LEITUNG = Object.freeze([
+  Object.freeze([...VORHER_WORKER[0], "state:projekte", "state:rechnreg", "state:dokumentationen"]),
+  Object.freeze([...VORHER_WORKER[1], "state:monatsabschluss", "state:nachtraege", "state:nichtkonformitaeten", "state:auditmappen"]),
+]);
 /** Nur solange das Fenster offen ist ; sonst bliebe die Antwort liegen, und jeder läse doch selbst. Fällt es aus, liest jeder wie bisher. */
-export function vorherHolen(speicher) {
+export function vorherHolen(speicher, listen = VORHER) {
   if (!OFFEN || !speicher || typeof speicher.getViele !== "function") return false;
-  for (const l of VORHER) Promise.resolve().then(() => speicher.getViele([...l])).catch(() => {});
+  for (const l of listen) Promise.resolve().then(() => speicher.getViele([...l])).catch(() => {});
   return true;
 }

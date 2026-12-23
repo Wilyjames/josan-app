@@ -84,9 +84,11 @@ export const rueckfrage = (kopf, namen = []) => ({ gemessen: true, rueckfrage: t
 /** La source répond « refusé » ou « éteint » : la réponse le dit, jamais zéro. */
 export const nichtGelesen = (titel, warum = "", ziel = null) => ({ gemessen: false, kopf: `${titel}: nicht gelesen.`, zeilen: [], grenze: warum || "Diese Angabe konnte gerade nicht gelesen werden. Das ist keine Null.", ...(ziel ? { ziel } : {}) });
 
-/** Qui peut voir ce que ce profil ne voit pas : d'abord un métier, puis la direction ; deux noms au plus, jamais « master ». Aucun droit n'est changé, il est seulement nommé. */
-const LEITET = ["chefin", "teamleiter", "qm"];
-export function sehenKann(profile, eigenes = null) {
-  const l = einmal(liste(profile)).filter((p) => p && p !== "master" && p !== "mitarbeiter" && p !== eigenes).sort((a, b) => LEITET.indexOf(a) - LEITET.indexOf(b) || a.localeCompare(b));
+/** Qui peut voir ce que ce profil ne voit pas : d'abord le métier du sujet, puis l'Einsatzleitung et la direction ; deux noms au plus, jamais « master ». Aucun droit n'est changé, il est seulement nommé. */
+const FACH = { plan: "einsatzleiter", pers: "verwaltung", ln: "lnb", lohn: "lohn", mat: "material", fz: "fuhrpark", fuel: "kraftstoff", unt: "unterkunft", fg: "fahrgemeinschaft", wi: "statistiker", pro: "projektmanager", qm: "qm" };
+const DANN = ["einsatzleiter", "chefin", "teamleiter", "qm"];
+export function sehenKann(profile, eigenes = null, id = "") {
+  const fach = FACH[String(id).split("-")[0]], rang = (p) => (p === fach ? -1 : DANN.includes(p) ? DANN.indexOf(p) : DANN.length);
+  const l = einmal(liste(profile)).filter((p) => p && p !== "master" && p !== "mitarbeiter" && p !== eigenes).sort((a, b) => rang(a) - rang(b) || a.localeCompare(b));
   const n = l.map((p) => DROLE_LABEL[p] || p).slice(0, 2); return n.length ? `Sehen ${n.length > 1 ? "können" : "kann"} es: ${n.join(" oder ")}.` : "Frag die Geschäftsführung.";
 }

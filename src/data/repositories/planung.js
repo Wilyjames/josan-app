@@ -2293,6 +2293,11 @@ function funklochGrund(e) {
   if (/monat_geschlossen/.test(text)) return { grund: "monat_geschlossen", text: PLAN_TABELLEN_REFUS.monat_geschlossen };
   return /permission denied|row-level security/i.test(text) ? { grund: "recht", text: PLAN_REJEU_TEXT.recht } : g;
 }
+/** La même saisie, refusée peu avant par le chemin d'hier (clés pas encore lues) : arrivée, « NICHT gespeichert » ne vaut plus. */
+function dieselbeSaisie(e, pMeins) {
+  if (String(e.grund).startsWith("funkloch_")) return false;
+  try { return gleichwertig(ohneStand(unpackWeek(JSON.parse(e.json))), ohneStand(unpackWeek(pMeins))); } catch { return false; }
+}
 /** Au bandeau (OfflineLeiste, « Verstanden »). Deux saisies de la même semaine : les deux phrases restent. */
 function funklochMelden(tag, art, pMeins, text) {
   const da = rejeuMeine().find((x) => x.tag === tag && String(x.e.grund).startsWith("funkloch_") && x.e.grund !== "funkloch_wartet");
@@ -2311,7 +2316,7 @@ planFunklochAnschliessen({
     try { await planungRepository.writeWeekZusammengefuehrt(tag, null, { ausServer: (jetzt) => { if (!jetzt) return null; const g = planZusammenfuehren(unpackWeek(pBasis), unpackWeek(pMeins), ohneStand(jetzt)); streit = g.konflikte; woche = g.ergebnis; return g.ergebnis; } }); }
     finally { if (fenster) basisZurueck(tag, fenster); }
     if (!woche) return null;
-    vormerkungErledigt("plan:week:" + tag, pMeins); if (rejeuMeine().some((x) => x.tag === tag && x.e.grund === "funkloch_wartet")) rejeuOffenErledigt(tag);
+    vormerkungErledigt("plan:week:" + tag, pMeins); if (rejeuMeine().some((x) => x.tag === tag && (x.e.grund === "funkloch_wartet" || dieselbeSaisie(x.e, pMeins)))) rejeuOffenErledigt(tag);
     if (streit.length) funklochMelden(tag, "streit", pMeins, funklochStreitText(woche, streit));
     setTimeout(() => { zustandNeuLesen(["plan:week:" + tag]).catch(() => {}); }, 1800); return streit.length ? "strittig" : "gesendet";
   },

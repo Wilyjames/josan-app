@@ -86,7 +86,7 @@
    ]
   },
   "src/modules/lohn/buero.js": {
-   "lignes": 1535,
+   "lignes": 1536,
    "tranches": [
     [
      1,
@@ -160,8 +160,8 @@
     ],
     [
      1419,
-     1535,
-     "vierAugenFehler (QCM B6), Schalter lohn:buero_freigabe_tueren und lohn:buero_korrektur_uhr (backendFlag), freigabeTuer, fh, Sammel-Pfad eintragenVieleRoh unter buero:monat_uebernehmen_sammel: eine Schreibung state:buero, ein Verlauf; Befund: der Sammelpfad prueft Beginn=Ende (Lohn-Entscheid G) nicht und der Verlauf-ref nennt nur den ersten MA."
+     1536,
+     "vierAugenFehler (QCM B6), Schalter lohn:buero_freigabe_tueren und lohn:buero_korrektur_uhr (backendFlag), freigabeTuer, fh, Sammel-Pfad eintragenVieleRoh unter buero:monat_uebernehmen_sammel: eine Schreibung state:buero, ein Verlauf; Befund: der Sammelpfad prueft Beginn=Ende (Lohn-Entscheid G) nicht und der Verlauf-ref nennt nur den ersten MA. · Nachgelesen 23.12 (Diff seit 630a1ddafe2): vierAugenFehler refuse aussi le Zwilling comme deuxième personne (4687fb83808). Une garde de plus, aucune formule, aucun montant ne change."
     ]
    ]
   },

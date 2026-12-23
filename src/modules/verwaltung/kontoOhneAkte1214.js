@@ -46,12 +46,15 @@ export function kontoOhneAkteMessen(d) {
 
 const FELDER = ["id", "email", "role", "aktiv", "mitarbeiter_id", "last_sign_in_at", "confirmed"];
 
-async function echteListe() {
+async function listeHolen() {
   const { supabase } = await import("../../supabase.js");
   const { data, error } = await supabase.functions.invoke("admin-accounts", { body: { action: "list" } });
   if (error || !data || !Array.isArray(data.profiles)) return null;
   return data.profiles;
 }
+/** Plusieurs écrans la demandent au même instant : une seule demande en route, rien n'est gardé après la réponse. */
+let unterwegs = null;
+const echteListe = () => unterwegs || (unterwegs = listeHolen().finally(() => { unterwegs = null; }));
 
 /** La lecture (clé AN seulement) : la liste des comptes (admin-accounts « list », mêmes droits que l'écran des
  *  Stammdaten) et les fiches (app:stammdaten). Un refus ou une erreur : null (« nicht gemessen »), jamais un zéro.

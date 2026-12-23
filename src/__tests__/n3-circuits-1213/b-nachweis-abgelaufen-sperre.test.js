@@ -11,18 +11,21 @@ import * as F from "../../data/backendFlag.js";
 import { MEM, setDemo, sSet } from "../../lib/storage.js";
 import { setVerlaufAkteur } from "../../lib/verlauf.js";
 import { planAnAlleSenden } from "../../modules/einsatzsteuerung/planSenden.js";
-import { abgelaufeneEinsaetze, nachweisSperre, NACHWEIS_SPERRE_SCHALTER } from "../../modules/einsatzsteuerung/nachweisSperre1213.js";
+import { gesperrteEinsaetze, nachweisSperre, NACHWEIS_SPERRE_SCHALTER } from "../../modules/einsatzsteuerung/nachweisSperre1213.js";
 
 const AN = { [NACHWEIS_SPERRE_SCHALTER]: "an" };
 const WEEK = { tag: "14.12-20.12.26", monday: "2026-12-14", blocks: [] };
 // Anna : Mo (14.12) et Do (17.12) ; son Schein « Sicherungsposten » expire le 15.12 → Do est après l'échéance, Mo non.
 // Bernd : Mi, aucun Schein échu.
-const E = (id, name, maId, tag, pi = 0) => ({ id, name, maId, block: 0, tag, pi, baustelle: "B1", weekTag: WEEK.tag });
+const E = (id, name, maId, tag, pi = 0) => ({ id, name, maId, block: 0, tag, pi, baustelle: "B1", funktion: "100 SI", weekTag: WEEK.tag });
 const EINS = [E("e-a-mo", "Anna Muster", "ma-anna", 0), E("e-a-do", "Anna Muster", "ma-anna", 3), E("e-b-mi", "Bernd Beispiel", "ma-bernd", 2, 1)];
 const STAMM = { mitarbeiter: [{ id: "ma-anna", name: "Anna Muster" }, { id: "ma-bernd", name: "Bernd Beispiel" }] };
-const QUALIS = [{ maId: "ma-anna", name: "Sicherungsposten", ablauf: "2026-12-15" }, { maId: "ma-bernd", name: "Sicherungsposten", ablauf: "2027-06-30" }];
+// 23.12.2026 : le papier vit au registre de la Verwaltung, et la Sperre « 100 SI » y est ACTIVÉE (ordre du Chef).
+const DOK = (id, ma, ablaufAm) => ({ id, mitarbeiterId: ma, typId: "t-sipo", ablaufAm, pruefung: { status: "geprueft" } });
+const VW = { dokumentTypen: [{ id: "t-sipo", name: "Sicherungsposten", kategorie: "schein", pflicht: false, voraussetzungFuerFunktionen: ["100"] }],
+  maDokumente: [DOK("d1", "ma-anna", "2026-12-15"), DOK("d2", "ma-bernd", "2027-06-30")] };
 
-beforeEach(async () => { for (const k of Object.keys(MEM)) delete MEM[k]; setDemo(true); await sSet("state:qualis", QUALIS); setVerlaufAkteur({ name: "Test Einsatzleitung", rolle: "Disposition", drole: "einsatzleiter" }); });
+beforeEach(async () => { for (const k of Object.keys(MEM)) delete MEM[k]; setDemo(true); await sSet("state:verwaltung", VW); setVerlaufAkteur({ name: "Test Einsatzleitung", rolle: "Disposition", drole: "einsatzleiter" }); });
 afterEach(() => { F._readFromFuerBank({}); setVerlaufAkteur(null); });
 
 async function senden({ antwort = async () => true } = {}) {
@@ -37,12 +40,12 @@ const schichtenIn = (glocken) => JSON.stringify(glocken);
 
 describe("① la règle pure : jugée au JOUR de la Schicht, identifiant d'abord", () => {
   it("Anna jeudi (après le 15.12) touchée ; Anna lundi et Bernd : non", () => {
-    const t = abgelaufeneEinsaetze(EINS, QUALIS, WEEK.monday, STAMM);
+    const t = gesperrteEinsaetze(EINS, VW, WEEK.monday, STAMM);
     expect(t.map((x) => [x.e.id, x.datum, x.scheine])).toEqual([["e-a-do", "2026-12-17", ["Sicherungsposten"]]]);
   });
   it("un Schein renouvelé (même nom, valide) ne bloque plus ; sans registre (null) : []", () => {
-    expect(abgelaufeneEinsaetze(EINS, [...QUALIS, { maId: "ma-anna", name: "Sicherungsposten", ablauf: "2028-01-01" }], WEEK.monday, STAMM)).toEqual([]);
-    expect(abgelaufeneEinsaetze(EINS, null, WEEK.monday, STAMM)).toEqual([]);
+    expect(gesperrteEinsaetze(EINS, { ...VW, maDokumente: [...VW.maDokumente, DOK("d3", "ma-anna", "2028-01-01")] }, WEEK.monday, STAMM)).toEqual([]);
+    expect(gesperrteEinsaetze(EINS, null, WEEK.monday, STAMM)).toEqual([]);
   });
 });
 
@@ -58,7 +61,7 @@ describe("② le défaut, puis la garde, par la porte réelle planAnAlleSenden",
     F._readFromFuerBank(AN);
     const s = await senden();
     expect(s.r).toBe(true);
-    expect(s.toasts.find(([art]) => art === "warn")[1]).toBe("Nicht gesendet — Nachweis abgelaufen: Anna Muster · 17.12. · Sicherungsposten");
+    expect(s.toasts.find(([art]) => art === "warn")[1]).toBe("Nicht gesendet — Nachweis abgelaufen: Anna Muster · 17.12. · Sicherungsposten. Gesperrt, weil die Sperre dafür eingeschaltet ist (Verwaltung › Dokumente › Plansperre — je Funktion).");
     expect(gesendetAn(s.msgs)).toEqual(["Anna Muster", "Bernd Beispiel"]);   // Anna garde son lundi
     expect(schichtenIn(s.glocken)).not.toContain("e-a-do");
     expect(s.boxen.some((b) => /Ablauf eines Nachweises/.test(b.titel || ""))).toBe(false);   // pas de levier hors GF
@@ -90,7 +93,7 @@ describe("② le défaut, puis la garde, par la porte réelle planAnAlleSenden",
   it("AN, registre illisible : personne n'est bloqué, et l'écran le dit", async () => {
     F._readFromFuerBank(AN);
     const toasts = [];
-    const r = await nachweisSperre({ week: WEEK, eins: EINS, stammdaten: STAMM, qualisLesen: async () => { throw new Error("netz"); }, toast: (t, a) => toasts.push([a, t]) });
+    const r = await nachweisSperre({ week: WEEK, eins: EINS, stammdaten: STAMM, verwaltungLesen: async () => { throw new Error("netz"); }, toast: (t, a) => toasts.push([a, t]) });
     expect(EINS.some((e) => r.gesperrt(e))).toBe(false);
     expect(toasts).toEqual([["warn", "Nachweise nicht gelesen — abgelaufene Nachweise konnten vor dem Senden nicht geprüft werden."]]);
   });

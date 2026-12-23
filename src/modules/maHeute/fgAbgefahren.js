@@ -18,3 +18,11 @@ export function ohneAbgefahrene(fg, zeit, an = fgAbgefahrenAn()) {
     return !(String((f && f.datum) || "").slice(0, 10) === tag && /^\d{2}:\d{2}$/.test(ab) && ab <= jetztHM);
   });
 }
+
+/** MA-1 (23.12) : la Frist de « Ich komme? » pour AUJOURD'HUI ou demain. Demain → « bis heute Abend ». Une voiture qui part
+ *  aujourd'hui à 07:00 n'attend pas « heute Abend » : « bis 07:00 ». Départ inconnu ou passé : le mot d'avant. */
+export function fgFrist(f, zeit) {
+  const ab = String((f && (f.abfahrtZeit || f.abfahrtEmpfohlen)) || "");
+  const heute = zeit instanceof Date && !isNaN(zeit) && String((f && f.datum) || "").slice(0, 10) === isoDay(zeit);
+  return heute && /^\d{2}:\d{2}$/.test(ab) && ab > `${zwei(zeit.getHours())}:${zwei(zeit.getMinutes())}` ? `bis ${ab}` : "bis heute Abend";
+}

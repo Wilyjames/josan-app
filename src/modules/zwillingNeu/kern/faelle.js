@@ -40,7 +40,7 @@ const DOK = { da: () => typeof document === "undefined" || !document.hidden, hoe
  * @param o.sicht    { da: () => bool, hoeren: (f) => stop }     l'écran est visible
  * @param o.ruhe     (f) => stop      attend que l'écran soit dessiné et le navigateur libre
  */
-export function berechnetNeu({ wer, laden = teileLaden, lauf, horcher = null, weg = null, ablage = null, ruhe = nachDemBild, jetzt = Date.now, gilt = () => true, sicht = DOK }) {
+export function berechnetNeu({ wer, laden = teileLaden, lauf, horcher = null, weg = null, nebenan = null, ablage = null, ruhe = nachDemBild, jetzt = Date.now, gilt = () => true, sicht = DOK }) {
   const da = MERK.wer === wer && MERK.wert;
   let lebt = true, D = null, H = null, abRuhe = null, abSicht = null, uhr = null, S = da ? { ...da.stand, frisch: false, rechnet: true } : { ...LEER, rechnet: true };
   let wach = true, offen = null, gelaufen = false, ganz = da ? da.ganz : false;   // `offen` : ce qui a changé et attend un regard ; `ganz` : rien ne manquait au dernier résultat
@@ -56,7 +56,7 @@ export function berechnetNeu({ wer, laden = teileLaden, lauf, horcher = null, we
     setz({ FAELLE: F, DRAN: d, gelesen: F || d ? r.K.jetzt : null, frisch: false, rechnet: false });
   };
   /** L'état frais de l'app, dès qu'il est lu et tant que rien n'est montré. */
-  const stueck = (x) => { if (lebt && gilt() && S.gelesen == null && x.werte && x.werte.AS) setz({ roh: { AS: x.werte.AS, jetzt: x.gelesen } }); };
+  const stueck = (x) => { if (lebt && gilt() && S.gelesen == null && x.werte && x.werte.AS) setz({ roh: { AS: x.werte.AS, jetzt: x.gelesen, woche: x.woche || null } }); };
   const gefallen = (e) => { console.warn("[zwilling-neu] berechnete Fälle:", String((e && e.message) || e).slice(0, 200)); setz({ rechnet: false }); };
   /** Refaire ce qui attend, si quelqu'un regarde. */
   const weiter = () => {
@@ -70,9 +70,11 @@ export function berechnetNeu({ wer, laden = teileLaden, lauf, horcher = null, we
     .then((x) => { if (x && x.FAELLE && x.DRAN && Number.isFinite(x.gelesen) && jetzt() - x.gelesen < ALT_MS && S.gelesen == null) { ganz = true; setz({ FAELLE: x.FAELLE, DRAN: x.DRAN, gelesen: x.gelesen, frisch: false }); } }).catch(() => {}) : null;
   const los = async () => {
     try {
+      // rien de gardé : un écran peut montrer une première liste en attendant (entscheidung/schnell.js), avant même que le Worker ait démarré
+      Promise.resolve(geholt).then(() => { if (lebt && S.gelesen == null && S.rechnet) setz({ leer: true }); });
       const { teile } = await laden(); if (!lebt) return;
       const d = lauf({ teile, fertig, stueck }); D = d; if (horcher) H = horcher({ tabellen: [...new Set(teile.flatMap((t) => t.tabellen))], wecken: noetig });
-      await geholt; if (!lebt || gelaufen) return; if (S.gelesen == null) setz({ leer: true });   // rien de gardé : un écran peut montrer une première liste en attendant (entscheidung/schnell.js)
+      await geholt; if (!lebt || gelaufen) return;
       const alter = ganz && S.gelesen != null ? jetzt() - S.gelesen : Infinity;
       if (offen || alter >= FRISCH_MS) { noetig(["*"]); return; }
       setz({ frisch: true, rechnet: false }); uhr = setTimeout(() => noetig(["*"]), FRISCH_MS - alter);
@@ -80,7 +82,7 @@ export function berechnetNeu({ wer, laden = teileLaden, lauf, horcher = null, we
   };
   abSicht = sicht.hoeren(() => weiter()); abRuhe = ruhe(() => { if (lebt) los(); });
   return {
-    stand: () => S, abonnieren(f) { hoerer.add(f); return () => hoerer.delete(f); }, halt, lebt: () => lebt,
+    stand: () => S, abonnieren(f) { hoerer.add(f); return () => hoerer.delete(f); }, halt, lebt: () => lebt, /** le Worker de la liste, pour un calcul de plus ; null : il ne tourne pas */ nebenan: () => (lebt && nebenan ? nebenan() : null),
     /** false : plus personne ne regarde ; les changements sont notés, rien n'est calculé. true : ce qui attend est refait, et tout après 5 minutes. */
     regard(an) { wach = an; if (an) { if (gelaufen && S.gelesen != null && jetzt() - S.gelesen >= FRISCH_MS) noetig(["*"]); else weiter(); } },
   };
@@ -95,7 +97,7 @@ export function berechnetGeteilt(porten, { nach = FRISCH_MS } = {}) {
   clearTimeout(g.weg); if (++g.n === 1) g.B.regard(true);
   const mein = new Set(); let zu = false;
   return {
-    stand: g.B.stand, abonnieren(f) { const ab = g.B.abonnieren(f); mein.add(ab); return () => { mein.delete(ab); ab(); }; },
+    stand: g.B.stand, nebenan: g.B.nebenan, abonnieren(f) { const ab = g.B.abonnieren(f); mein.add(ab); return () => { mein.delete(ab); ab(); }; },
     halt() { if (zu) return; zu = true; for (const ab of mein) ab(); if (--g.n) return; g.B.regard(false); g.weg = setTimeout(g.aus, nach); },
   };
 }

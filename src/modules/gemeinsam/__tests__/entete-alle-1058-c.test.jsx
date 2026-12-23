@@ -10,7 +10,7 @@ import { renderToStaticMarkup as r } from "react-dom/server";
 import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { lmvVorA, lmvQuelle } from "../../ln/__tests__/_ln-struktur-a.js"; import { lmvVorC } from "../../ln/__tests__/_ln-struktur-c.js";   // M9 (03.12) LN-STRUKTUR A : la vue est en trois fichiers (vue + EintragKarte + BoxKarte)
-import { ohneVerbunden } from "../../../__tests__/smart-verbunden-1223/_komplementeVerbunden.js";
+import { ohneVerbunden } from "../../../__tests__/smart-verbunden-1223/_komplementeVerbunden.js"; import { ohneProjektierungNeu } from "../../projektierung/__tests__/_komplementeNach1058c.js";
 const AN = { "ui:entete_alle_1123": "an" };
 const md5 = (s) => createHash("md5").update(s, "utf8").digest("hex");
 const lies = (rel) => readFileSync(new URL(rel, import.meta.url), "utf8");
@@ -53,6 +53,8 @@ function ohne1058c(rel, s) { s = ohneVerbunden(s, rel.replace(/^(\.\.\/)+/, "src
     s = s.replace(' import ProfilTag from "../profil/ProfilTag.jsx";   // S3-PROFILE (23.12) : josan:zwilling_eins_1223 (AUS : « Heute zuerst » d\'hier)', "");
     s = s.replace("{(ma && !l.profilWelt) || (", "{ma || ("); s = s.replace("{l.profilWelt ? <ProfilTag drole={drole} lage={l} plan={vorausblick} radar={radar} jetzt={zeit} onGehZu={onGehZu} /> : null}\n", "\n");
     s = s.replace("<MorgenAbend ma={l.profilWelt ? null : ma} ", "<MorgenAbend ma={ma} ");
+    // C2-VITESSE (23.12, clé perf:app_tempo_1223, AUS : l'enfant tel quel) : <NachZahlen> autour des blocs sous les chiffres — pas de 1058-c : retiré aussi.
+    s = s.replaceAll('<NachZahlen an={drole === "chefin" || drole === "master"}>', "").replaceAll("</NachZahlen>", "").replace(' import NachZahlen from "../../../components/NachZahlen.jsx";', "");
     // N4 (13.12, clé zwilling:warum_erstes_1213, ligne 208) : « Seit wann » sur la Herkunft des comptes de la file — pas de 1058-c : retiré (paires exactes).
     s = s.replace(' import { warumErstesAn, erstesDerDimension, DIM_FILE } from "../warumErstes.js"; import { zustandStand } from "../../zwillingZustand/zustand.js";   // N4 13.12 · ligne 208', ""); s = s.replace(' import { lesbarAn, ungelesenVon, ungelesenText, NICHT_GELESEN } from "../../../lib/lesbarErledigt1215.js";', ""); s = s.replace("(ruhig === null ? zeilen.filter((z) => !z.fertig).length : ruhig ? 0 : 1) + ungelesenVon(zeilen).length;", "ruhig === null ? zeilen.filter((z) => !z.fertig).length : ruhig ? 0 : 1;"); s = s.replace(' : ungelesenVon(zeilen).length ? <span className="sx-pille" data-anker="start.erledigen.ungelesen" title={tt(ungelesenText(ungelesenVon(zeilen)))}>{tt(NICHT_GELESEN)}</span>', ""); s = s.replace(" || (lesbarAn() && (ungelesenVon(zeilen).length || !(k && k.gelesen)))", ""); s = s.replace(' import EntlastenFalte, { EntlastenGruppe, EntlastenGruss } from "../../../components/EntlastenFalte.jsx";', "").replace("<EntlastenGruss name={vn} jetzt={zeit} />", "null").replace(/<\/?EntlastenGruppe>|<EntlastenFalte id="lage\.[a-z-]+" titel=\{tt\("[^"]+"\)\}>|<\/EntlastenFalte>/g, "");   /* hotfix:entlasten_1215 (15.12) : plis et salut, pas de 1058-c — retirés (paires exactes) */
     s = s.replace(" {...(warumErstesAn() && DIM_FILE.includes(d.id) ? { erstes: () => erstesDerDimension(d.id, (zustandStand() || {}).fakten) } : {})} />", " />");
@@ -96,6 +98,7 @@ function ohne1058c(rel, s) { s = ohneVerbunden(s, rel.replace(/^(\.\.\/)+/, "src
     s = s.replace(/\n\n\/\/ M3 c3ox \(29\.11\) : un instant SANS fuseau[^\n]*\nfunction c3oxUtc\(x\) \{[^\n]*\}\n$/, "\n");
   }
   if (rel.endsWith("ProjektierungBereich.jsx")) {
+    s = ohneProjektierungNeu(s);   // 23.12 : les ajouts voulus de la Projektierung, liste fermée mot pour mot
     // Z1 audit-fix 13.12 (audit B MOYEN) : liste non lue → la kennzahl dit « — » — pas de 1058-c : retiré aussi (paire exacte).
     s = s.replace('kennzahl={{ wert: listeNichtGelesen ? "—" : liste.length, label: "Projektierungen" }}   /* Z1 audit-fix 13.12 : liste non lue → « — », pas « 0 » */', 'kennzahl={{ wert: liste.length, label: "Projektierungen" }}');
     s = s.replace(' import { enteteVueAn, useModulBandMelden } from "../../gemeinsam/enteteModell.js";   /* n°1058-c · ui:entete_alle_1123 */', "");

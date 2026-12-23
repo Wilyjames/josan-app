@@ -2,6 +2,7 @@
 // (patron de fuhrparkZieleStil.js : aucun fichier de plus dans dist/assets).
 export const JOSAN_CSS = `
 .jf-sheet{max-width:860px}
+.modal.jf-sheet>.modal-h .m-x{color:inherit}
 .jf-kopf{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:2px solid var(--gold,#b08d3c);padding-bottom:8px;margin-bottom:8px}
 .jf-logo{height:52px;width:auto}
 .jf-firma{display:flex;flex-direction:column;align-items:flex-end;font-size:var(--fs-sm);text-align:right;gap:1px}
