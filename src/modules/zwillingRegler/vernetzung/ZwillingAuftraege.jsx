@@ -43,7 +43,7 @@ export default function ZwillingAuftraege({ porten = AUFTRAG_PORTEN }) {
                 rechts={(
                   <>
                     {a.status === "wartet_ja" ? <ZpAktion disabled={laeuft} onClick={() => tun(async () => { const r = await jaSagen(a, {}, porten); if (r && r.grund === "stopp") setHalt((x) => [...x, a.id]); return r; }, "Ausgeführt.")}>{tt("Ja, ausführen")}</ZpAktion> : null}
-                    {["vorschlag", "wartet_ja", "einspruch_frist"].includes(a.status) ? <ZpAktion art="sek" disabled={laeuft} onClick={() => tun(() => neinSagen(a, "", porten), a.status === "einspruch_frist" ? "Einspruch eingelegt." : "Verworfen.")}>{tt(a.status === "einspruch_frist" ? "Einspruch" : a.status === "vorschlag" ? "Verwerfen" : "Nein")}</ZpAktion> : null}
+                    {["vorschlag", "wartet_ja", "einspruch_frist"].includes(a.status) || (a.status === "faellig" && halt.includes(a.id)) ? <ZpAktion art="sek" disabled={laeuft} onClick={() => tun(() => neinSagen(a, "", porten), a.status === "einspruch_frist" ? "Einspruch eingelegt." : "Verworfen.")}>{tt(a.status === "einspruch_frist" ? "Einspruch" : a.status === "vorschlag" ? "Verwerfen" : "Nein")}</ZpAktion> : null}
                     {a.status === "ausgefuehrt" && g && g.rueckgaengig ? <ZpAktion art="sek" disabled={laeuft} onClick={() => tun(() => rueckgaengigMachen(a, {}, porten), "Rückgängig gemacht.")}>{tt("Rückgängig")}</ZpAktion> : null}
                   </>
                 )} />

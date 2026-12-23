@@ -88,7 +88,7 @@ begin
   return (
     with r as materialized (select a from public.zwilling_auftraege a
                              where a.ausgefuehrt_am >= v_von and a.status in ('ausgefuehrt', 'rueckgaengig', 'rueckgaengig_laeuft') and not public.zwilling_schirm_lohn(a.ablauf)),
-         k as (select x.ablauf, (select jsonb_agg(distinct j.profil) from public.jumeau_katalog_1216 j where j.ablauf_id = x.ablauf and j.profil <> 'jedes') profile from (select distinct (r.a).ablauf from r) x),
+         k as (select t.ablauf, t.profile from public.zwilling_schirm_traeger(array(select distinct (r.a).ablauf from r)) t),
          m as (select r.a, k.profile, coalesce(k.profile ?| v_meine, false) mein from r left join k on k.ablauf = (r.a).ablauf),
          h as (select m.*, row_number() over (order by m.mein desc, (m.a).ausgefuehrt_am desc, (m.a).id) nr from m)
     select jsonb_build_object('anzahl', count(*) filter (where (h.a).status = 'ausgefuehrt'), 'rueckgaengig', count(*) filter (where (h.a).status <> 'ausgefuehrt'),
