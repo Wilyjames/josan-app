@@ -13,7 +13,7 @@ describe("MaNav · rolle du panneau", () => {
   it("① l'hôte passe rolle (Sakra ou rien), sur la seule ligne <MaNav>", () => {
     const app = mitN457Delta(readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8"));
     // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
-    expect(app).toContain('<MaNav tab={tab} setTab={setTab} name={name} rolle={istSakra(data,name)?tt("Sakra"):""} pastille={MaHeuteTor.palettePastille(maPastille)}/>');
+    expect(app).toContain('<MaNav tab={tab} setTab={(t)=>{setAntrOeffne(null);setTab(t);}} name={name} rolle={istSakra(data,name)?tt("Sakra"):""} pastille={MaHeuteTor.palettePastille(maPastille)}/>');
   });
   it("② le panneau dit « Profil · Sakra », et « Profil » seul sans rolle", () => {
     const mit = renderToStaticMarkup(<MaNav tab="heute" name="MA-13" rolle="Sakra" breit />);

@@ -1,11 +1,7 @@
 // MA-3 · 23.12.2026 — trois écrans surveillés mot pour mot disent « nicht gelesen » au lieu de 0 quand le plan n'a pas pu être lu.
 // Chaque ajout est nommé ici ; les bancs le retirent avant de comparer. Plan lu : l'écran d'hier.
 export const MA3_LN = [[" import { keineWocheText } from \"../../../lib/planUngelesen.js\";", ""], ["{tt(keineWocheText())}", "{tt(\"Keine Woche vorhanden.\")}"]];
-export const MA3_STAMM = [
-  { neu: "import { planWochenFehlen } from \"../../lib/planUngelesen.js\"; ", alt: "", anzahl: 1 },
-  { neu: "{!data.weeks.length&&planWochenFehlen([])?tt(\"Wochen nicht gelesen\"):<>{data.weeks.length} {tt(\"Wochen\")} {tt(\"insgesamt\")}</>}:",
-    alt: "{data.weeks.length} {tt(\"Wochen\")} {tt(\"insgesamt\")}:", anzahl: 1 },
-];
+export const MA3_STAMM = [];   // 23.12, réunion h98 : la phrase « Wochen insgesamt » vient de la production (GeleseneZahl, C4_NULL_1223_STAMM_TEXT)
 export const MA3_TAFEL = ["import { nichtAllesGeladen, QUELLE } from \"../../../../lib/planUngelesen.js\"; ", "!verdikte.length && nichtAllesGeladen(QUELLE.plan) ? \"Einsätze dieser Woche nicht gelesen\" : "];
 /** La vue LN d'hier ; un texte qui ne porte aucun des ajouts (révision d'avant) reste tel quel. */
 export function vorMa3Ln(s) {

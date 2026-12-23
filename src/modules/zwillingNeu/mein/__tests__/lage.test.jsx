@@ -21,7 +21,7 @@ describe("die Lage in einem Satz", () => {
   it("Suche in dem, was die Karte schreibt", () => { expect(K.filter((x) => passtZu(x, "FALL so")).map((x) => x.id)).toEqual(["so"]); expect(passtZu(K[0], "  ")).toBe(true); });
   const bild = (l, p = {}) => renderToStaticMarkup(<MeinZwillingNeu heute={H} liste={{ eintraege: K, karten: K, vorn: K.slice(0, 5), gruppen: [], danach: [], nichtGelesen: [], laedt: [], neue: 0, ...l }} vorschlaege={{ gruppen: [], mindestens: false }} getan={{ zeilen: [], andere: null, mehr: 0 }} onZiel={() => {}} {...p} />);
   it("ein Knopf je Gruppe mit ihrer Zahl ; solange noch geladen wird, keine Zahl", () => {
-    const h = bild(); expect([...h.matchAll(/data-stufe="(\w+)"[^>]*><b>(\d+)/g)].map((m) => `${m[1]} ${m[2]}`)).toEqual(["jetzt 1", "heute 2", "woche 2", "spaeter 2"]); expect(h).toContain("Alle zeigen (7)"); expect(h.match(/data-art="haupt"/g).length).toBe(1);
+    const h = bild(); expect([...h.matchAll(/data-stufe="(\w+)"[^>]*><b>(\d+)/g)].map((m) => `${m[1]} ${m[2]}`)).toEqual(["jetzt 1", "heute 2", "woche 2", "spaeter 2"]); expect((h.match(/data-eintrag=/g) || []).length).toBe(7); expect(h.match(/data-art="haupt"/g).length).toBe(1);   // Chef 22:31 : die ganze Liste rollt in ihrem Rahmen
     expect(bild({ laedt: ["Aufgaben"] })).not.toContain("zn-stufe"); expect(bild({ vorlaeufig: true })).not.toContain("brauchen dich");
   });
   it("Lohn : eine Zahl, kein Name, kein Betrag ; ohne Angabe steht nichts da", () => { expect(bild({}, { lohn: { was: "Dezember 2029: 3 schwere Punkte verhindern den Abschluss", unter: "x", geste: "Punkte ansehen", ziel: { pfad: "/lohnauto" }, punkte: 3 } })).toContain('data-lohn="3"'); expect(bild()).not.toContain("zn.lohn");

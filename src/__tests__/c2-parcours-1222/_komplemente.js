@@ -677,6 +677,7 @@ const MA3_QUELLE = Object.freeze({
     Object.freeze([" q={QUELLE.plan}/><Kpi l=\"Mitarbeiter\" v={S.maCount} q={QUELLE.plan", "/><Kpi l=\"Mitarbeiter\" v={S.maCount"]),
     Object.freeze([",QUELLE.plan)} {tt(\"MA ·\")} {zahlOderStrich(grid.weeks.length,QUELLE.plan", ")} {tt(\"MA ·\")} {zahlOderStrich(grid.weeks.length"]),
     Object.freeze(["oderLuecke(tt(FIX4()?\"Noch kein Rechnungsausgang geladen — Tab „Stammdaten“ → Register hochladen. Bis dahin zählen nur manuell erfasste, bezahlte Rechnungen.\":\"Noch kein Rechnungsausgang geladen — Tab „Daten“ → Register hochladen. Bis dahin zählen nur manuell erfasste, bezahlte Rechnungen.\"),QUELLE.rechnungen", "tt(FIX4()?\"Noch kein Rechnungsausgang geladen — Tab „Stammdaten“ → Register hochladen. Bis dahin zählen nur manuell erfasste, bezahlte Rechnungen.\":\"Noch kein Rechnungsausgang geladen — Tab „Daten“ → Register hochladen. Bis dahin zählen nur manuell erfasste, bezahlte Rechnungen.\""]),
+    Object.freeze(["(t)=>{setAntrOeffne(null);setTab(t);}", "setTab"]),
   ]),
   "src/modules/ma-profil/ProfilMaquette.jsx": Object.freeze([
     Object.freeze(["Vom Büro ", ""]),
