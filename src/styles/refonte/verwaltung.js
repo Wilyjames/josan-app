@@ -251,8 +251,16 @@ fieldset.diagnose .dg-mono{overflow-wrap:break-word;min-width:0}
 @media (min-width:621px){
  .shell .stamm-schirm .lbl>.inp{margin-top:5px}/* le nom du champ collait à son cadre (Parameter, Soziale Medien) */
  .shell .tbl.tbl-karten:has(>tbody>tr[data-buero-key]) :is(th,td){padding-left:7px;padding-right:7px}
- .shell .tbl.tbl-karten>tbody>tr[data-buero-key]>td:first-child{overflow-wrap:anywhere;min-width:150px}
+ .shell .tbl.tbl-karten>tbody>tr[data-buero-key]>td:first-child{overflow-wrap:break-word;min-width:150px;max-width:220px}
  .shell .tbl.tbl-karten>tbody>tr[data-buero-key]>td:last-child{position:sticky;right:0;z-index:1;background:var(--tbl-grund,var(--flaeche));white-space:nowrap;text-align:right}
  .shell .tbl.tbl-karten>tbody>tr[data-buero-key]:nth-child(even)>td:last-child{background:var(--tbl-grund-zebra,var(--flaeche))}
 }
+/* 23.12 · CSS-BUERO lot 3. Mein Konto : « E-Mail » et « Rolle » à la même hauteur, décollés de leur champ ; l'initiale se lit (2,36). */
+.rf-verwaltung-konto-foto>.av{color:var(--auf-akzent)}
+@media(min-width:641px){
+.rf-verwaltung-konto .rowbtns>.lbl>.inp{margin-top:5px}
+.rf-verwaltung-konto .rowbtns>.lbl>input.inp{min-height:44px}
+.rf-verwaltung-konto .rowbtns:has(>.lbl)>.btn-prim{min-height:44px}}
+/* 23.12 · CSS-BUERO lot 5. La carte du Zwilling décollée de la carte du dessus. */
+@media(min-width:641px){.content>.rf-verwaltung-speicher{margin-bottom:var(--sp-4)}}
 `;
