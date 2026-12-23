@@ -23,7 +23,7 @@
 //  Fonctions pures, testables sans React.
 // ============================================================
 import { tagNachweisbar, tagZaehltAlsBaustellentag } from "../../lib/tagMarken.js";
-import { weekEinsaetze } from "../../lib/woche.js";
+import { weekEinsaetze } from "../../lib/woche.js"; import { weekEinsaetzeGemerkt } from "../../lib/weekEinsaetzeCache.js";
 import { statusWirkung, isSakraFn, maByName } from "../../lib/lohn.js";
 import { isX, clean, gleicherName } from "../../lib/format.js";
 import { dayDate, isoDay } from "../../lib/dates.js";
@@ -105,7 +105,7 @@ function rangOf(e) {
  *  @param sd     stammdaten (pour tel/mail du Sakra) — optionnel */
 export function lnManagementListe(week, lnState = {}, sd = null, dokumente = null) {
   if (!week || !week.blocks) return [];
-  const eins = weekEinsaetze(week);
+  const eins = weekEinsaetzeGemerkt(week);
   const out = [];
   const abgeleitete = abgeleiteteLnIndex(dokumente);
   (week.blocks || []).forEach((b, bi) => { if (!b) return;
@@ -447,7 +447,7 @@ function boxStatus(week, bi, zaehlendTage, aktiveTage, lnState, abgeleitete = nu
  *  traiter d'abord » (ohne LN, puis ohne RE, puis komplett, puis non zählend). */
 export function lnBaustellenboxen(week, lnState = {}, sd = null, dokumente = null) {
   if (!week || !week.blocks) return [];
-  const eins = weekEinsaetze(week);
+  const eins = weekEinsaetzeGemerkt(week);
   const out = [];
   const abgeleitete = abgeleiteteLnIndex(dokumente);
   (week.blocks || []).forEach((b, bi) => { if (!b) return;
