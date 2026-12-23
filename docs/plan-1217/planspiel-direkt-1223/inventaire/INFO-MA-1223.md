@@ -88,6 +88,6 @@ Les tirages tombent surtout sur des lignes répétées (88 LN acceptés, par exe
 | « Noch keine Anträge. » | quoi toucher, où viendra la réponse | FAIT |
 | « Kraftstoff · Direkt an die Abteilung » | « Tanken, Geld, Tankbelege », et de même pour les onze Abteilungen | FAIT |
 | « Ist wird geprüft » | Zeiten, feuille du jour : « Gemeldet am 23.12. um 06:00 Uhr. Das Büro ist dran. » ; la ligne du Plan reste nue | à moitié |
-| Les quatre autres lignes de MA-1 | pas encore livrées | MANQUE |
+| Les cinq lignes de MA-1 | sur `c4/ma-info-1223` @ dd85f431bff, texte et comptes dans `MA-1-ARBEIT.md` | livré, à relire par MA-RECETTE |
 
 À corriger après l'ordre du Chef sur la Sperre : Dokumente dit encore « Sonst fällt deine Schicht am Mo 04.01. weg » même si la Sperre n'est pas activée (MA-1, n° 14 de C2-SPERRE ; je n'ai pas vérifié la clé dans mon monde).
