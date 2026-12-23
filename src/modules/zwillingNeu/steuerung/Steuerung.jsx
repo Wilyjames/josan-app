@@ -48,10 +48,12 @@ function Wahl({ d, ziel, jetzt, vorher = null, stufen, darf, laeuft, onUebernehm
 }
 
 const MEHR = 12;
+/** Pourquoi le niveau s'arrête là : la raison de l'app, sans son numéro de Stufe. */
+const grundVon = (a) => { const g = (a.schritte.find((s) => s.deckel === a.deckel && s.grund) || {}).grund; return g ? `${g.replace(/:?\s*höchstens Stufe \d.*$/, "")}.` : "Ein Mensch entscheidet."; };
 /** Les Abläufe d'un Bereich, un par un. */
 function Einzelne({ d, bereich, steht, ...rest }) {
   const [such, setSuch] = useState(""), [offen, setOffen] = useState(null), [mehr, setMehr] = useState(MEHR);
-  const alle = gruppeVon(d.pult, bereich).ablaeufe, q = such.trim().toLocaleLowerCase("de"), liste = q ? alle.filter((a) => a.titel.toLocaleLowerCase("de").includes(q)) : alle;
+  const alle = [...gruppeVon(d.pult, bereich).ablaeufe].sort((x, y) => y.deckel - x.deckel), q = such.trim().toLocaleLowerCase("de"), liste = q ? alle.filter((a) => a.titel.toLocaleLowerCase("de").includes(q)) : alle;
   return (
     <>
       {alle.length > MEHR ? <input className="zst-eingabe" type="search" value={such} placeholder={tt("Ablauf suchen")} aria-label={tt("Ablauf suchen")} onChange={(e) => { setSuch(e.target.value); setMehr(MEHR); }} /> : null}
@@ -62,7 +64,7 @@ function Einzelne({ d, bereich, steht, ...rest }) {
             <li key={a.id}>
               <button type="button" className="zst-zeile" aria-expanded={auf} data-ablauf={a.id} onClick={() => setOffen(auf ? null : a.id)}><b>{tt(a.titel)}</b><small>{n == null ? tt("nicht gelesen") : `${steht ? `${tt("Steht still, eingestellt")}: ` : ""}${tt(TUT[n])}`}</small><Mass n={steht ? 0 : n} /></button>
               {auf ? <div className="zst-auf"><Wahl d={d} ziel={{ ablauf: a.id }} jetzt={Number.isInteger(a.stufe) ? Math.min(a.stufe, a.deckel) : null} stufen={wahlFuer(d.pult, a.id)} {...rest} />
-                {a.deckel < 4 ? <p className="zst-leise">{tt("Mehr geht hier nicht:")} {tt((a.schritte.find((s) => s.deckel === a.deckel && s.grund) || {}).grund || "ein Mensch entscheidet.")}</p> : null}</div> : null}
+                {a.deckel < 4 ? <p className="zst-leise">{tt("Mehr geht hier nicht:")} {tt(grundVon(a))}</p> : null}</div> : null}
             </li>
           );
         })}
@@ -103,11 +105,11 @@ function Lage({ liste, h, stopp, darf, laeuft, onAlles, meinsAuf }) {
   return (
     <section className="zst-lage" data-steht={alle ? "" : undefined} data-anker="zst.lage">
       <div>
-        <h2>{tt(alle ? "Dein Zwilling steht still" : stehen ? `Dein Zwilling arbeitet, ${zahl(stehen, "Bereich steht", "Bereiche stehen")} still` : "Dein Zwilling arbeitet")}</h2>
+        <h2>{tt(!stopp.gelesen ? "Ob dein Zwilling arbeitet, ist nicht gelesen" : alle ? "Dein Zwilling steht still" : stehen ? `Dein Zwilling arbeitet, ${zahl(stehen, "Bereich steht", "Bereiche stehen")} still` : "Dein Zwilling arbeitet")}</h2>
         <p>{frage ? tt("Alle Bereiche stehen sofort still. Er startet und erledigt nichts mehr, bis du ihn wieder startest. Die Einstellungen bleiben.") : satz}</p>
       </div>
       <div className="zst-paar">
-        {!kannStopp ? (stopp.gelesen ? null : <p className="zst-leise">{tt("Stopp: nicht gelesen")}</p>)
+        {!kannStopp ? (stopp.gelesen ? null : <p className="zst-leise">{tt("Anhalten geht erst, wenn der Stand gelesen ist.")}</p>)
           : frage ? <><Knopf art="stoppja" data-geste="zst-alles-ja" disabled={laeuft} onClick={async () => { await onAlles("stopp"); setFrage(false); }}>{tt("Ja, alles anhalten")}</Knopf><Knopf disabled={laeuft} onClick={() => setFrage(false)}>{tt("Abbrechen")}</Knopf></>
             : <>{alle ? null : <Knopf art="stopp" data-geste="zst-alles" disabled={laeuft} onClick={() => setFrage(true)}>{tt("Alles anhalten")}</Knopf>}
               {stopp.vonAllem ? <Knopf art="prim" data-geste="zst-alles-start" disabled={laeuft} onClick={() => onAlles("start")}>{tt("Wieder starten wie vorher")}</Knopf> : null}</>}
@@ -153,7 +155,7 @@ export default function Steuerung({ d, jetzt, laeuft = false, meldung = null, on
   const darf = d.darf === true;
   return (
     <div className="zst" data-anker="zwilling-steuerung">
-      <Lage liste={liste.filter((b) => b.stoppbar)} h={h} stopp={d.stopp} darf={darf} laeuft={laeuft} onAlles={onAlles} meinsAuf={meinsAuf} />
+      <Lage liste={liste.filter((b) => b.stoppbar || !d.stopp.gelesen)} h={h} stopp={d.stopp} darf={darf} laeuft={laeuft} onAlles={onAlles} meinsAuf={meinsAuf} />
       {meldung ? <p className="zst-meldung" data-fehler={meldung.ok ? undefined : ""} role={meldung.ok ? "status" : "alert"}>{tt(meldung.text)}{meldung.zurueck ? <Knopf art="text" disabled={laeuft} data-geste="zst-eben-zurueck" onClick={() => onZurueck(meldung.zurueck)}>{tt("Rückgängig")}</Knopf> : null}</p> : null}
       <div className="zst-raster">
         <section className="zst-teil" data-anker="zst.bereiche">

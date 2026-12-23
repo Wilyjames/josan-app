@@ -34,7 +34,7 @@ export function bereiche({ pult, stopp, woche } = {}) {
     const faelle = faelleVon(woche, g);
     const zustand = gestoppt ? "gestoppt" : aus ? "aus" : stufe == null ? "einzeln" : "laeuft";
     const satz = gestoppt ? "Angehalten: er startet und erledigt hier nichts" : aus ? "Er meldet hier nur: das Ausführen ist für diesen Bereich ausgeschaltet"
-      : stufe != null ? satzVon(stufe) : BEREICH_VON[id] ? "nicht gelesen" : "Jeder Ablauf ist einzeln eingestellt";
+      : stufe != null ? satzVon(stufe) : BEREICH_VON[id] ? "nicht gelesen" : "Wird für jeden Ablauf einzeln eingestellt";
     return { id, name: BEREICH_NAME[id], stufe, zustand, satz, seit: gestoppt ? stopp.seit[id] : null, tut, ungelesen, eigene, ablaeufe: g.ablaeufe.length,
       faelle: faelle ? summe(faelle) : null, einstellbar: !!BEREICH_VON[id] && stufe != null, stoppbar: STOPP_BEREICHE.includes(id) && !!(stopp && stopp.gelesen) };
   }).filter(Boolean);
