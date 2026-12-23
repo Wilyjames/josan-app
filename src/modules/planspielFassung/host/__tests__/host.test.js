@@ -147,6 +147,10 @@ describe('bühne', () => {
     const W = welt({ letzte: { ...L, d3: 'kaputt' }, k: 'ad' }); await W.B.los(); W.von('bereit'); expect(W.art('stand')).toEqual([]); W.B.stop()
     let jetzt = 'admin'; const X = welt({ letzte: L, k: 'ad', wer: 'admin', werJetzt: () => jetzt }); const g = X.B.los(); jetzt = 'konto-2'; await g; X.von('bereit'); expect(X.art('stand')).toEqual([]); X.B.stop()
   })
+  it('Regler: für das Profil geschlossen ist etwas anderes als nicht gelesen', async () => {
+    const zu = welt({ k: 'el' }); await zu.B.los(); zu.von('bereit'); zu.pass(voll().set('Z_einst', null), 5); expect(zu.art('stand')[0].nichtGelesen).toEqual([{ was: 'Regler', grund: 'für dein Profil nicht sichtbar' }]); zu.B.stop()
+    const weg = welt({ k: 'gf' }), w = voll(); w.delete('Z_einst'); await weg.B.los(); weg.von('bereit'); weg.pass(w, 5); expect(weg.art('stand')[0].nichtGelesen).toEqual([{ was: 'Regler' }]); weg.B.stop()
+  })
   it('jedes Paket sagt der Seite, wer davor sitzt', async () => {
     for (const k of ['gf', 'ad', 'kr', 'el']) { const W = welt({ k }); await W.B.los(); W.von('bereit'); W.pass(voll(), 5); expect(JSON.parse(W.art('stand')[0].d3).profil.ich).toMatchObject({ k, geld: k === 'gf' || k === 'ad', tank: k !== 'el' }); W.B.stop() }
   })
