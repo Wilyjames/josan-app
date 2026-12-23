@@ -5,7 +5,10 @@ const app = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "u
 describe("T34 branchement App.jsx", () => {
   it("import statique + montage sous la Lage, avec la file du profil (menueWelt)", () => {
     expect(app).toContain('import CockpitMetier from "../modules/cockpitMetier/CockpitMetier.jsx";');
-    const lage = app.slice(app.indexOf('<div data-anker="lage.tor">'), app.indexOf('<div data-anker="lage.tor">') + 6000);
-    expect(lage).toMatch(/<CockpitMetier drole=\{drole\} kontoId=\{emLow\(props\.account\?\.email\)\|\|null\} welt=\{menueWelt\}/);
+    // 23.12 (S5-LAGE) : la Lage se rend en une ou deux parties, son ancre dit laquelle ; le Cockpit reste sous elle, partout sauf dans la partie du haut.
+    const debut = app.indexOf('<div data-anker={teil==="rest"?"lage.tor-rest":"lage.tor"}>');
+    expect(debut).toBeGreaterThan(-1);
+    const lage = app.slice(debut, debut + 6000);
+    expect(lage).toMatch(/\{teil!=="oben"&&<CockpitMetier drole=\{drole\} kontoId=\{emLow\(props\.account\?\.email\)\|\|null\} welt=\{menueWelt\}/);
   });
 });

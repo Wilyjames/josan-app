@@ -102,8 +102,15 @@ beforeAll(async () => {
 
 describe("LAUF 4 · liens entre modules (Wortlaut 543)", () => {
   it("① le relevé est déterministe : deux courses, le même résultat", () => {
-    const ohneZeit = (x) => JSON.stringify({ ...x, erzeugtAm: null });
-    expect(ohneZeit(zweite)).toBe(ohneZeit(erste));
+    // 23.12.2026 : le relevé entier dépasse la plus longue chaîne de V8 (536 Mo : « Invalid string length ») ; la comparaison reste
+    // totale et à l'octet, champ par champ et lien par lien. Tableaux : même longueur, même ordre.
+    expect(Object.keys(zweite)).toEqual(Object.keys(erste));
+    for (const k of Object.keys(erste).filter((x) => x !== "erzeugtAm")) {
+      if (!Array.isArray(erste[k])) { expect(JSON.stringify(zweite[k]) === JSON.stringify(erste[k]), k).toBe(true); continue; }
+      expect(zweite[k].length, k).toBe(erste[k].length);
+      const anders = erste[k].findIndex((x, i) => JSON.stringify(x) !== JSON.stringify(zweite[k][i]));
+      expect(anders, `${k} : premier élément différent`).toBe(-1);
+    }
     expect(erste.liens.length).toBeGreaterThan(0);
   });
 
