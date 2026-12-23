@@ -153,7 +153,7 @@ const NEHMEN = (() => {
     fenster('Nicht ausgeführt: Der Vorschlag ist veraltet', `<div class="sperre">${ico('lock')}<span><b>${V.kurz} wird nicht ausgeführt.</b><small>Gerechnet mit Fassung ${V.fassung} der Annahmen. Jetzt gilt Fassung ${AN.nr}.</small></span></div>${g.map(t => zeile('x', t)).join('')}<p><b>Es ist nichts hinausgegangen.</b> Vor jeder Anfrage rechnet der Zwilling neu.</p><h3 class="grp">Neu gerechnet</h3>${l.length ? l.slice(0, 3).map((o, i) => zeile('b', (r.plaene ? o.t : VORS(i)) + ': ' + o.n, std(o.std) + ' zu retten' + (o.si > .04 ? ', davon ' + std(o.si) + ' sicher' : ', Zusage fehlt noch') + ' · ' + (o.x.p.length ? o.x.p.map(NM).join(', ') : 'ohne Personenwechsel') + (o.x.f.length ? ' · ' + o.x.f.map(FZN).join(', ') : ''))).join('') : zeile('x', 'Sackgasse: ' + (r.gelesen ? (r.ohne ? r.ohne.text : 'Es gibt keinen Vorschlag mehr.') : r.grund), r.gelesen && r.ohne ? r.ohne.gruende.slice(0, 4).join(' · ') : '')}<div class="paar" style="margin-top:14px">${kn('zu', 'Schließen', '', 'neben')}${kn('neuAnsehen', l.length ? 'Neue Vorschläge ansehen' : 'Zum Fall', 'sim')}</div>`);
   }
   function ausfuehren(k, o, still) {
-    const merk = { ab: { ...AN.ab }, aus: { ...AN.aus }, fz: { ...AN.fz }, gewaehlt: { ...AN.gewaehlt }, genommen: AN.genommen.slice(), S: (({ modus, sim, opt, wert, fall, t, spielt, zi, zh, zk, haus, folgen, merk }) => ({ modus, sim, opt, wert, fall, t, spielt, zi, zh, zk, haus, folgen, merk }))(S) };
+    const merk = { ab: { ...AN.ab }, aus: { ...AN.aus }, fz: { ...AN.fz }, wenn: AN.wenn.slice(), gewaehlt: { ...AN.gewaehlt }, genommen: AN.genommen.slice(), S: (({ modus, sim, opt, wert, fall, t, spielt, zi, zh, zk, haus, folgen, merk }) => ({ modus, sim, opt, wert, fall, t, spielt, zi, zh, zk, haus, folgen, merk }))(S) };
     const g = { e: V.f ? { f: V.f, an: AN.s(), rang: o.x.rang, weg: [] } : null, weg: [], fall: V.fall, i: k, o, kurz: V.kurz, titel: o.n, fp: o.x.fp, per: personen(o, V.rolle), stufe: 0, ist: [], merk, fest: { ab: [], aus: [], fz: [] }, wer: V.wer, verfallen: false, hyp: {}, raus: [], snap: null, snapOk: false, neu: {}, grund: {}, vorJa: null, vorAb: null, erg: null,
       kurzwort() { return this.verfallen ? 'verfallen' : this.per.some(q => q.stand === 'wartet') ? 'angefragt' : (this.per.some(q => q.stand === 'nein') ? 'zum Teil zugesagt' : 'zugesagt') + (machbar(this) || this.ist.length >= 3 ? '' : ', noch nicht machbar'); },
       wort() { const teil = this.per.some(q => q.stand === 'nein') ? 'zum Teil zugesagt' : 'zugesagt';
@@ -169,7 +169,7 @@ const NEHMEN = (() => {
   const bleibt = g => g.o.x.wahl.filter(s => !g.weg.includes(s.id));
   /* Die Lage eines übernommenen Weges: Bedingungen, was offen ist, welche Schichten zugesagt und welche gesichert (zugesagt UND machbar) sind.
      Gemerkt wird sie nur, solange sich nichts geändert hat, wovon sie abhängt (Annahmen, Entfernungen, Tempo, Bett-Regel, Antworten, deine Annahmen zu Bedingungen). */
-  const MEMO = new WeakMap(), stempel = g => [R.datenStand, Object.keys(AN.ab), Object.keys(AN.aus), Object.keys(AN.fz), AN.kmh, JSON.stringify(AN.geld.km), JSON.stringify(AN.geld.min), JSON.stringify(KOSTEN.bettRegel()), g.weg.length, JSON.stringify(g.hyp), g.per.map(q => q.stand).join(), g.verfallen].join('§');
+  const MEMO = new WeakMap(), stempel = g => [R.datenStand, Object.keys(AN.ab), Object.keys(AN.aus), Object.keys(AN.fz), JSON.stringify(AN.wenn), AN.kmh, JSON.stringify(AN.geld.km), JSON.stringify(AN.geld.min), JSON.stringify(KOSTEN.bettRegel()), g.weg.length, JSON.stringify(g.hyp), g.per.map(q => q.stand).join(), g.verfallen].join('§');
   function lage(g) {
     const k = stempel(g), m = MEMO.get(g); if (m && m.k === k) return m.L;
     const B = g.verfallen ? Object.assign([], { reise: [] }) : bedingungen(g.o, g), offen = B.filter(c => c.z !== 'ok').sort((a, c) => RANG[c.z] - RANG[a.z]), sperr = new Set(offen.flatMap(c => c.ids)), spaet = new Map();
@@ -267,10 +267,10 @@ const NEHMEN = (() => {
   }
   function zurueck(gi) {
     const g = AN.genommen[gi == null ? AN.genommen.length - 1 : gi]; if (!g) return; const m = g.merk; $('toast').hidden = true; zuF();
-    AN.ab = { ...m.ab }; AN.aus = { ...m.aus }; AN.fz = { ...m.fz }; AN.gewaehlt = { ...m.gewaehlt }; AN.genommen = m.genommen.slice();
+    AN.ab = { ...m.ab }; AN.aus = { ...m.aus }; AN.fz = { ...m.fz }; AN.wenn = m.wenn.slice(); AN.gewaehlt = { ...m.gewaehlt }; AN.genommen = m.genommen.slice();
     PROT.neu({ art: 'zurueck', titel: g.kurz + ' zurückgenommen. Es gilt wieder der Stand vor der Übernahme.', fall: g.fall, wer: 'du' }); AN.geaendert(); Object.assign(S, m.S); kopf(); malen({ alles: true, oben: true }); toast('Zurückgenommen. Es gilt wieder der Stand vor der Übernahme.');
   }
-  const alleZurueck = () => { if (AN.genommen.length) { const m = AN.genommen[0].merk; AN.ab = { ...m.ab }; AN.aus = { ...m.aus }; AN.fz = { ...m.fz }; AN.gewaehlt = { ...m.gewaehlt }; AN.genommen = []; } };
+  const alleZurueck = () => { if (AN.genommen.length) { const m = AN.genommen[0].merk; AN.ab = { ...m.ab }; AN.aus = { ...m.aus }; AN.fz = { ...m.fz }; AN.wenn = m.wenn.slice(); AN.gewaehlt = { ...m.gewaehlt }; AN.genommen = []; } };
   /* ---------- 4 · Der Stand einer Übernahme: Zusage, Machbarkeit und Stunden stehen getrennt ---------- */
   const kz = (t, b, s, was, min) => `<div class="kz" style="--t:${t}" data-h="${was}" data-min="${min}"><b>${b}</b><small>${s}</small></div>`;
   /* die Stunden: zugesagt · gesichert · geleistet · verfallen (und angefragt, solange eine Antwort fehlt) */

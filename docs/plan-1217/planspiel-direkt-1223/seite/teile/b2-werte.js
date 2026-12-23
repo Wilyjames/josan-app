@@ -25,6 +25,7 @@ function werte() {
       m = !w ? RW : !w.gelesen ? [['Woche', 'nicht gelesen', C.gelb]] : [['Gedeckt', stdM(w.lage.d.ged - T.ohne), C.mint, '/ ' + stdM(w.lage.d.gef)], ['Offen', stdM(w.lage.d.off), C.gelb], ...(T.ohne ? [['Nicht gesichert', stdM(T.ohne), C.gelb]] : [])]; }
     else if (S.sim === 3) { const k = KOMB()[S.wert] || KOMB()[0]; m = !R.woche() ? RW : k ? [[k.std - k.si > .04 ? 'Zu retten' : 'Gerettet', std(k.std), C.mint], ['Bleibt offen', std(k.of), C.gelb]] : [['Plan', 'keiner nötig', C.mint]]; }
     else if (S.sim === 4) { if (S.art4 === 2) m = KRISE.werte(); else if (S.art4) m = [['Schritt', (S.sz + 1) + ' von ' + HALT.s[S.szen][1].length, C.lila], (v => ['Verloren', v == null ? 'nicht gerechnet' : std(v), v == null ? C.soft : v ? C.rot : C.mint])((HALT.s[S.szen][1][S.sz] || [])[2])]; else { const h = R.halt(), p = h && h.gelesen ? h.p[S.schock] || h.p[0] : null; m = !h ? RW : p ? [['Ohne Eingreifen offen', KRISE.dt(p.betr), C.rot], ['Gesichert', 'noch nichts', C.ink]] : [['Hält', 'alles', C.mint]]; } }
+    else if (S.sim === 6) m = WW.werte();
     else m = KOSTEN.werte(); }
   else if (S.modus === 3 && typeof VORAUSK !== 'undefined') m = VORAUSK.kopf().werte;
   else if (S.modus === 3) { const h = RE.m.kommt.k.h[S.hor]; m = [['Zeitraum', h.t, C.gelb], [h.k === '1h' ? 'Sofort nötig' : 'Fristen', h.n, C.ink], ['Überfällig', RE.m.kommt.k.ue, C.rot]]; }
