@@ -14,7 +14,7 @@
 .uebs .liste{margin-top:var(--a1)}
 .zeile.uebf{align-items:flex-start;padding:10px var(--a2)}.zeile.uebf .sym{margin-top:0}.zeile.uebf .st{line-height:20px;white-space:nowrap;color:var(--txt);font-variant-numeric:tabular-nums}
 .zeile.uebf small.uz{color:var(--txt2)}.zeile.uebf small b{color:var(--mode)}
-.zeile.uebf{position:relative}.zeile.uebf>.st{position:absolute;top:10px;right:var(--a2)}.uebpl{float:right;width:88px;height:20px}.uebpl.leer{width:28px}   /* der Text läuft unter der Zahl in voller Breite */
+.zeile.uebf{position:relative}.zeile.uebf>.st{position:absolute;top:10px;right:var(--a2)}.uebpl{float:right;width:88px;height:20px}.uebpl.kurz{width:28px}   /* der Text läuft unter der Zahl in voller Breite */
 .zeile.uebf small.uebto{display:flex;gap:6px;color:var(--mode)}.uebto .ico{width:16px;height:16px;flex:none}.zeile.uebf small.uebwa{color:var(--txt2)}.zeile.uebf small.uebqu{color:var(--txt3)}
 /* Eine Ursache mit mehreren Fällen: eine Zeile, die aufklappt */
 .uebgr{margin-top:var(--a1)}.uebgr>summary{display:flex;gap:var(--a3);list-style:none;cursor:pointer;align-items:flex-start;min-height:44px;padding:10px var(--a2);margin:0 calc(var(--a2)*-1)}.uebgr>summary::-webkit-details-marker{display:none}
@@ -36,3 +36,9 @@
 @media(max-width:740px){.uebnav .bascule button{min-height:44px}.uebzur .mini,.uebfil{min-height:44px}}
 /* „Wo es hängt“ (liegt.js) */
 .liegF{display:flex;align-items:flex-start;gap:var(--a3)}.liegF strong{flex:1;min-width:0}.liegF small{display:block}.liegF .st{white-space:nowrap}.liegB .uebgr .uebgr>summary{margin:0}
+/* Was unter dem Rand liegt, rechnet der Browser erst, wenn man hinkommt: Der Klick zurück ist am Telefon dadurch schneller */
+.uebers:not(.ganz)>.teil~.teil{content-visibility:auto;contain-intrinsic-size:auto 560px}
+/* Sofort antworten: Was du drückst, wird heller, noch bevor gerechnet wird. */
+#tafelR button:active,#werte button:active{filter:brightness(1.35)}
+/* Auch innerhalb der langen Fall-Liste: Stufe für Stufe */
+.uebers:not(.ganz) .uebs~.uebs{content-visibility:auto;contain-intrinsic-size:auto 600px}

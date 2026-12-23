@@ -1,6 +1,6 @@
 # A4-RESSOURCEN · Fuhrpark, Fahrgemeinschaft, Kraftstoff, Material, Unterkunft
 
-**Lots 1 à 4 PRÊTS À RÉUNIR** : @ 829d873f873. **Lots 5 et 6 (INFO-STANDARD) PRÊTS** : @ 48f0c874c89. Branche `c4/app-a4-ressourcen-1223`, réunie avec `c4/app-entiere-tete-1223` @ 6e4abeff5d9 · **deux clés neuves, éteintes** : `ressourcen:zuweisen_ab_heute_1223` et `ressourcen:info_1223` (une fiche chacune dans `docs/schalter/`) · aucune migration.
+**Lots 1 à 4 PRÊTS À RÉUNIR** : @ 829d873f873. **Lots 5 et 6 (INFO-STANDARD) PRÊTS** : @ 48f0c874c89. **Lot 7 PRÊT** : @ daf0bf16a5c, sans clé (stock libre contre Mindestbestand, Führerschein pas enregistré, voiture bloquée). Branche `c4/app-a4-ressourcen-1223`, réunie avec `c4/app-entiere-tete-1223` @ 6e4abeff5d9 · **deux clés neuves, éteintes** : `ressourcen:zuweisen_ab_heute_1223` et `ressourcen:info_1223` (une fiche chacune dans `docs/schalter/`) · aucune migration.
 
 51 défauts trouvés et corrigés (17 + 10 + 12 + 12), dont un par P1-PROJEKTE. Tableau, preuves et images : `inventaire/A4-RESSOURCEN.md`.
 
@@ -37,3 +37,4 @@
 **Clé `ressourcen:info_1223` allumée** : une cause = une ligne, avec le jour, l'effet et un bouton ; « Alles dazu » donne les sept réponses. Une même voiture sans TÜV tenait 3 lignes, elle en tient une. Avant / après compté : inventaire, « Lot 5 ».
 
 **À trancher :** allumer `ressourcen:info_1223` après le BON ? Je le propose. Et, pour le Chef : une personne sans Führerschein enregistré peut-elle recevoir une voiture (rappel fort), ou le refus d'aujourd'hui reste-t-il ?
+- Lot 7, trois séries : au commit 4fafc77065b, Fahrgemeinschaft et zwillingRegler, 2 291 verts. Au 7ee69981341, Material et Planspiel, 7 291 verts, 6 rouges : 4 rouges aussi sur la base, 2 venaient de moi, corrigés. Au 5aabdaf907b, Fuhrpark, Fahrgemeinschaft et les gardes, 2 700 verts, 3 rouges : 1 connu sur la base, 2 venaient de moi, corrigés. Les tests corrigés ont été rejoués seuls, verts ; les séries entières n'ont pas été relancées au commit daf0bf16a5c.

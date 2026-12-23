@@ -153,3 +153,28 @@ PRÊT · socle 1 et 2 · c4/zwilling-neu-socle-1223 @ 4c7e87b72e8 · base c8df5b
 - Sans FAELLE et DRAN, la liste ne contient que la file de la Lage et nomme le reste dans `nichtGelesen`. « Niemand eingeteilt » n'existe que dans FAELLE : il manque tant que personne ne le fournit aux écrans hors du Planspiel. À régler avec Z5 et COORD2.
 - Le titre d'un cas du Planspiel et le groupe du même sujet peuvent porter deux nombres (Schichten à venir d'un côté, faits ouverts de l'autre). Pas encore réglé.
 - La direction ne voit pas les cas « Niemand eingeteilt » des autres profils dans sa liste.
+
+## Socle 20 · `c4/zwilling-neu-socle-1223` @ f6dfbcd9bf3 (contient la tête 4b0ff78be59)
+
+1. **Steuerung** : « kein Schritt des Zwillings wartet auf dich » ; « Tages-Abläufe beginnen von selbst » (plus de « Netz »).
+2. **« Direkt zu », deux clics au plus.** Clé `ui:direkt_zu_1223`, éteinte (fiche `docs/schalter/ui-direkt-zu-1223.md`). Une rangée sous les onglets d'une Zentrale : un clic ouvre l'onglet et le panneau fermé. Rien n'est ôté ; jamais un geste, seulement onglets, panneaux et listes ; seulement les onglets que le profil a déjà. Ajouter une fonction : une ligne dans `src/modules/gemeinsam/direkt/direktZu.js`.
+
+| Module | Fonctions à plus de 2 clics, clé éteinte | Clé allumée |
+|---|---|---|
+| QM | 22 | 1 (« Liste schließen », un bouton de fermeture) |
+| Abläufe | 31 sur 161 vues | 2 sur 210 vues |
+| Controlling | 17 sur 100 | 1 sur 104 (un second Beleg), avec les trois ancres d’A6, version commune |
+
+Mesuré avec l'outil de RECETTE, complété d'un clic par bouton « Direkt zu », monde inventé, clés du banc (`nach_planspiel_1223` allumée : d'où 31 et non 48, 17 et non 40). Compté sur le code final. Reste dans Abläufe : « Zielgespräch planen » (une ligne par personne) et un bouton de fermeture.
+3. **Début des cas calculés** : la carte lit `lage.seit` (et bis, wen, warum, folge, quelle) de C2-INFO-FAELLE ; écrit dans leur fiche. Visible seulement quand `c2/stufe4-1223` sera réunie : pas vu ensemble à l'écran.
+
+Tests : 7 874 joués, 18 rouges, les mêmes que sur la tête 4b0ff78be59 sans mon travail (épingles sur App.jsx, PilotPult, ProjektierungBereich, buildGeld …). Vu : 1440 et 360, clair ; Controlling 360 en sombre. Pas vu : Safari, vrai téléphone.
+
+## Socle 21 · `c4/zwilling-neu-socle-1223` @ 29e9e8e05e4 (contient la tête 1592b2542ac)
+
+1. **Josan, 29 → 24 → 29 (ABNAHME-2)** : chaque question repartait de la liste sans les cas calculés. Le dernier résultat de la session reste jusqu'au nouveau ; si une lecture tombe, il reste aussi. Un nombre partiel se dit « Noch nicht alles gelesen. Bisher … ». Rejoué avec `zahl-frueh.mjs` : Einsatzleiter 29 sans bouger, 100 s ; Lohn « Bisher … 1 », puis 11.
+2. **Mein digitaler Zwilling à 768** : saut 0,28 → 0,06 (chefin), 0,09 → 0,06 (Einsatzleiter). La place des cinq cartes est tenue pendant la lecture. Le 0,06 qui reste vient de l'en-tête de l'app au changement d'écran.
+3. **Direkt zu, Controlling** : les trois lignes d'A6. Elles ont besoin de ses ancres, déjà dans `c4/app-gesamt-1223`.
+4. **`c2/stufe4-1223` : pas réunie.** Six fichiers en conflit dans le moteur des cas (kern-seite.test, faelle/buero, faelle/nachlauf, teile/faelle, faelle_a, faelle_werkzeug), avec de vraies différences de calcul. À réunir par C2-INFO-FAELLE. La carte garde ses réponses d'aujourd'hui en attendant.
+
+Tests : dossiers touchés, 375 verts ; série entière pas rejouée.

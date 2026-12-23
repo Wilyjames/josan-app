@@ -44,7 +44,7 @@ const LEISTE = (() => {
     const m = document.querySelector('.marke'); if (m && !m.querySelector('.lknopf')) m.insertAdjacentHTML('afterbegin', `<button class="lknopf" data-do="menue" aria-label="Menü der App öffnen">${ico('menu')}</button>`);
     stand();
   }
-  const rand = () => { const u = document.querySelector('.lmod'); if (u) u.classList.toggle('mehr', u.scrollHeight - u.clientHeight - u.scrollTop > 6); };
+  let RAND = 0; const rand = () => { if (!RAND) RAND = requestAnimationFrame(() => { RAND = 0; const u = document.querySelector('.lmod'); if (u) u.classList.toggle('mehr', u.scrollHeight - u.clientHeight - u.scrollTop > 6); }); };   /* erst im nächsten Bild messen, sonst rechnet der Klick die Seite doppelt */
   const leuchten = () => document.querySelectorAll('#leiste li').forEach(e => e.classList.toggle('oeffnet', !!AUF && e.dataset.lm === AUF));   /* nur Klassen, nichts messen: Beim Klick zählt jede Millisekunde */
   function stand() {
     const an = offen(); leuchten();

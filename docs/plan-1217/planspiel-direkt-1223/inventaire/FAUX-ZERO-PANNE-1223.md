@@ -1,5 +1,7 @@
 # Faux « 0 » et « keine » quand une lecture tombe (MA-3, 23.12.2026)
 
+**FAIT par MA-3 (f82a4e239da) pour le bureau**, sauf ce que la fiche prets/MA-3-SACHEN.md, lot 6, nomme sous « Reste ». La ligne « Mein Konto » était une erreur : le nombre était vrai. Reste ouvert : MA-1.
+
 Vu au banc sur 6f2d6daaf43, chefin, 1440, lectures en erreur 500 ; pas revu depuis. Une fenêtre a pu en corriger entre-temps : regarder d'abord la tête du moment.
 Outils prêts dans `src/lib/planUngelesen.js` : `oderLuecke("Nichts offen.", [clés])` rend la phrase, ou dit que tout n'est pas chargé ; `nichtAllesGeladen([clés])` répond oui ou non ; `usePlanUngelesen()` pour le plan. La règle des quatre états : `NICHT-GELESEN-REGEL.md`.
 

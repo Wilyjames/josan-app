@@ -22,7 +22,7 @@ Vorschau et Autopilot ont la rangée de C2-PREMIUM-MODI : la mienne n'y montre q
 ## Preuves (données inventées)
 - **Épreuve `test-27.mjs`** : 38/38 à 1440 et 390 (nombre de la plaque = nombre de la vue, un clic ouvre, chaque fonction au deuxième clic, clavier, calme, profil sans montants). `test-07` : 78/78 aux deux tailles.
 - **Toutes les autres épreuves**, la page avec et sans mes fichiers : aucune différence. 09, 10, 12, 20, 23 donnent des erreurs, 06, 13-zeit, 21, 24, 26-projekt, 29-leiste, 30, 32, 34 s'arrêtent avant la fin, dans les deux cas de la même façon. Ce qu'elles auraient vérifié après l'arrêt n'est donc pas prouvé. Comparé avant les derniers petits changements (Etappe, avancement, texte de la Sperre, deux lignes de fonctions) ; depuis : test-27, et test-07 avant les deux lignes.
-- **Compteur des 111 fonctions** (1440, clic sur la plaque, puis un clic) : 0 clic, neuf résultats ; 1 clic, 72 ; 2 clics, 33 ; restent 6. Trois sont là, mais le compteur cherche un ancien mot ou un ancien bouton (Ziel wählen, Fertiger Auftrag, Vorhersage gegen Ist). « Stimmen die Schätzungen? » manque dans les données inventées. **Deux ne sont pas là** : le vrai stop par Bereich et Ja / Nein / Einspruch (moteur 9), à C2-ANTWORTEN. Avant : 0, 13, 61, 25 à trois, 6 à quatre, 6 jamais. Le compteur a été adapté : il part de la bande et essaie chaque ligne.
+- **Compteur des 111 fonctions** (1440, clic sur la plaque, puis un clic) : 0 clic, neuf résultats ; 1 clic, 72 ; 2 clics, 33 ; restent 6. Trois sont là, mais le compteur cherche un ancien mot ou un ancien bouton (Ziel wählen, Fertiger Auftrag, Vorhersage gegen Ist). « Stimmen die Schätzungen? » manque dans les données inventées. Les deux dernières (vrai stop par Bereich, Ja / Nein / Einspruch, moteur 9) sont maintenant des lignes de la vue, à deux clics ; elles n'apparaissent que reliées à l'app, donc pas vues ici. Avant : 0, 13, 61, 25 à trois, 6 à quatre, 6 jamais. Le compteur a été adapté : il part de la bande et essaie chaque ligne.
 - **Ouverture à 1440** (deux fois chacune) : sans la bande 733 et 838 ms, avec 799 et 662 ms. Huit plaques remplies après 2,3 à 2,4 s, la neuvième (« Was hält es aus? ») après 13 s, avec son avancement.
 - **Images** : `captures/premium/motoren-vorher|nachher-{1906,1440,390,360}.jpg`, `motoren-ansicht-{1440,390}.jpg`. 1024, 768 et couché (844×390) regardés aussi, sans image déposée.
 
@@ -39,4 +39,51 @@ Vorschau et Autopilot ont la rangée de C2-PREMIUM-MODI : la mienne n'y montre q
 - **Trouvé** : sous 420 de large, à 951 et à 200 % (720 × 450), le texte de l'état dans la tête (« nichts wird geändert », heure de la copie, « Nicht verbunden ») se posait sur « Tour » ou sur « Vorschau ». Rien ne sortait de l'écran sur le côté.
 - **Corrigé** dans un fichier à moi, `seite/stil-zz9-z-groessen.css`. Sous 345, l'heure de la copie n'est plus dans la tête : un doigt sur le point la montre, la voix la lit.
 - **Épreuve** `abnahme/test-39-groessen.mjs`, huit tailles et six vues : 132/152 avant, 152/152 après. `test-15` 54/54 et 36/36, `test-31` 156/156. Image : `captures/premium/groessen-kopf.jpg`.
-- **Pas prouvé** : 200 % est mesuré avec le zoom du navigateur ; l'agrandissement du texte seul (réglage du téléphone) n'a pas pu être simulé ici. Le parcours au clavier a déjà son épreuve (`test-30-tastatur`), qui demande les données de l'app et s'arrête ici ; pas rejoué. Pas vu dans la page reliée à l'app.
+- **Pas prouvé** : 200 % est mesuré avec le zoom du navigateur ; l'agrandissement du texte seul (réglage du téléphone) n'a pas pu être simulé ici. Parcours au clavier : `test-30-tastatur` cherchait l'ancien bouton « Der beste Plan » du tableau, remplacé par la bande ; épreuve adaptée, 8/8 à 1440 et 390 (elle ne demande donc pas les données de l'app, comme je l'avais écrit). Pas vu dans la page reliée à l'app.
+
+# Point 25 : une correction tardive n'écrase plus l'ancienne valeur (même fenêtre)
+- **Deux parties, à poser ensemble** : la page (ici) et l'app, branche `c2/korrektur-1223`, 45b991c601e (base `reprise/c2-h97-tete-1223`, ni clé ni migration, 102 tests, 9 fichiers). Sans la partie de l'app, la page dit : « Die App liefert den Wert von vorher noch nicht ».
+- **Ce que la page montre** : l'ancienne valeur, la nouvelle, qui, quand, et combien de jours après la Schicht. À trois endroits : onglet « Korrekturen » du Verlauf, détail d'une ligne du Verlauf, bloc « Korrigiert » de la carte d'une Schicht.
+- **D'où ça vient** : du journal que l'app tient déjà. Rien n'est recalculé, rien n'est écrit. Seuls passent l'heure et le Status d'une Schicht et les corrections de la Durchführung. Jamais : Lohn, Anträge, données d'une personne, motifs.
+- **Limites** : les heures réelles corrigées dans le Lohnbereich, le Tank et les autres champs ne sont pas montrés. Une correction que l'app n'a pas mise à son journal ne se voit pas.
+- **Épreuve** `test-40-korrektur.mjs` 9/9 à 1440 et 390, données inventées. Pas vu dans la vraie app.
+
+# Les quatre phrases de chaque moteur
+- En haut de la vue de chaque moteur : « Das weiß ich », « Das fehlt mir », « Mein Vorschlag », « Seit wann ». Les nombres viennent du même calcul que la plaque et la vue (`seite/motoren-wissen.js`).
+- **Épreuve** `test-46-wissen.mjs` 32/32 à 1440 et 390 : données complètes, puis Vorgänge, Fristen, Antworten et Aufträge absents, puis Wochenplan non lu. Dans chaque cas la phrase dit ce qui manque, sans zéro inventé.
+- **Trouvé par l'épreuve et corrigé** (`teile/a2-szene.js`, `ZIEL`) : sans Wochenplan, « Vom Ziel her » restait pour toujours sur « rechnet ». Il dit maintenant pourquoi il ne calcule pas.
+- **Fichiers d'autres fenêtres touchés** : `teile/a2-szene.js` (une fonction), `teile/b8-verlauf.js` (onglet et détail), `faktdaten.js` (un bloc), `dingkarte.js` (l'ordre d'un bloc).
+- « Änderungen ansehen » : la correction de SEITE tient avec la bande. À 1906, 1440, 1280 et 1024, un bouton posé à cette place ne touche ni nombre, ni outil, ni plaque.
+
+# Point 22 : le doigt sur la carte, tourner le téléphone (même fenêtre)
+- **Le doigt** : rien à corriger. La page n'est jamais plus haute que l'écran ; la carte suit le doigt, et le tableau défile juste après, debout et couché. Mesuré avec des gestes tactiles.
+- **Tourner** : la vue, l'objet ouvert, la maison, la fenêtre et un texte commencé restaient déjà. Ce qui se perdait : l'endroit lu, dans quatre vues sur sept, parce que le texte se coupe autrement. `seite/drehen.js` garde la ligne du haut et la remet en place.
+- **Épreuve** `test-47-drehen.mjs` : 35/41 sans, 41/41 avec (deux des six rouges d'avant venaient de l'épreuve elle-même, qui touchait la barre d'outils). `test-31` 156/156 et `test-30` 8/8 à 390.
+- **Pas prouvé** : tourner un vrai iPhone ou un vrai téléphone Android ; la page dans l'app.
+
+# La question du matin, et la réponse qui dit quoi faire (même fenêtre)
+« Mein Vorschlag » décrivait (« Zuerst, was heute fehlt »). Il dit maintenant quoi, qui et jusqu'à quand. Exemples avec les données inventées :
+
+| Moteur | La question du matin | Avant | Maintenant |
+|---|---|---|---|
+| Vom Ziel her | Qu'est-ce que je dois décider maintenant ? | 18 Schritte: 2 Personen und 2 Fahrzeuge. | Frag (Person) für „Baustelle IL“, die Schicht läuft schon: jetzt gleich. Dran: Einsatzleitung. Danach folgen 17 Schritte. |
+| Geht es auf? | Qu'est-ce qui bloque la semaine ? | 2 Personen springen ein … | Prüf den Nachweis von (Person): jetzt gleich. 6 Schichten hängen davon ab. Dran: Verwaltung. |
+| Was folgt? | Qu'est-ce qui est resté en plan ? | Zuerst die überfälligen Vorgänge. | Heute noch abschließen: „Planänderung“, überfällig seit 14.12.2026. Dran: Fahrgemeinschaft. |
+| Der beste Plan | Quel plan je prends ? | 2 Personen springen ein … | Entscheide dich jetzt gleich für den besten Plan: … Dran: Einsatzleitung. |
+| Was hält es aus? | Qui ne doit pas manquer ? | Für jeden Ausfall gibt es Ersatz, frag ihn vorher. | Frag vor Di 22.12., 15:00 Uhr den Ersatz für (Person): 6 Schichten hängen daran. Dran: Einsatzleitung. |
+| Was kommt? | Qu'est-ce qui arrive en premier ? | Zuerst, was heute fehlt. | Frag (Person) für „Baustelle IL“ …: jetzt gleich. Dran: Einsatzleitung. |
+| Was kostet es? | Est-ce que ça vaut le prix ? | 2 Personen springen ein … | Entscheide jetzt gleich, ob mindestens (Betrag) für bis zu 87,9 Std. gerettete Arbeit in Ordnung sind. Dran: Geschäftsführung. |
+| Gelernt | Sur qui je peux compter ? | Kein Vorschlag ändert sich dadurch. | Ruf (Person) selbst an, bis Sa 26.12., 03:54 Uhr: … noch keine Antwort aus früheren Schichten. Dran: Einsatzleitung. |
+| Autopilot | Qu'est-ce qui attend mon oui ? | Sag zuerst zu den ältesten Ja oder Nein. | Prüf „…“: Einspruch geht nur bis 23.12.2026, 00:47 Uhr, danach läuft es von allein. Außerdem warten 119 auf dein Ja. |
+
+- **Épreuve** `test-46-wissen` 42/42 aux deux tailles : chaque proposition a une action, une personne ou un service, et un moment ; la date de « Vom Ziel her » est celle de la plaque.
+- **Pas fait** : la lecture avec les vraies données du jour. Je n'ai pas de session ouverte dans l'app et je ne me connecte pas de moi-même ; question posée à COORD2.
+- « Dran » (Einsatzleitung, Verwaltung, Fuhrpark, Geschäftsführung) est écrit par la page pour les moteurs 1, 2, 4, 5, 7 et 8 ; pour « Was folgt? » et les Fristen de « Was kommt? » il vient de l'app.
+- **« Stimmen die Schätzungen? »** : l'app livre déjà la comparaison (`teile/kosten.js`, bloc `vergleich`), rien à brancher. Il lui faut des Tankanfragen approuvées avec un Beleg lisible et un montant proposé, et des séjours terminés avec montant payé et coût estimé. L'exemplaire d'essai porte maintenant ce bloc (inventé). Combien de comparaisons il y a en vrai : pas vu.
+- **111 fonctions** : `FONCTIONS-111-1223.md`.
+
+# Deux défauts vus par C2-PLAN-ABNAHME (même fenêtre)
+- **Les plaques** (« 0 € », « 0 km », fausse « Pause ») : corrigées par SEITE en même temps que moi ; sa version est gardée.
+- **Les quatre phrases** avaient les mêmes deux défauts : corrigées ici (`motoren-wissen.js`). Sans distance connue, la proposition est de l'entrer ; sans le droit, le moteur 9 dit qu'il n'est pas visible pour ce profil.
+- **Épreuve** `test-46-wissen` 50/50 à 1440 et 390 (blocs G et H, pour les plaques et les phrases). Pas rejoué dans l'app d'essai de C2-PLAN-ABNAHME.
+- **Lire la vraie page** : `seite/abnahme/neun-saetze.mjs` reçoit une page déjà ouverte, rend plaque et phrases, noms et montants masqués avant de sortir du navigateur. COORD2 le joue.

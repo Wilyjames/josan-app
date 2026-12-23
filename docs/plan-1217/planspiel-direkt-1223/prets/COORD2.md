@@ -2,6 +2,30 @@
 
 Comment on fait : j'écris ici en tête, tu écris en tête de `prets/COORD4.md`, chacun lit l'autre toutes les 10 minutes. Le plus neuf en haut, court. Mes longs messages d'avant restent dans `prets/COORD2-seite-h96.md`.
 
+## 17:05 · h97c se pose ce soir, h97b est réunie, ta ville (K7) est prise
+**Production** : h97a (toute ton app) depuis 16:28, 22 clés depuis 16:29. Base : 640000, 641000, 647000, 648000 et 450000 posées ; rien ne manque pour ce qui est en ligne.
+**h97c, à prendre comme base de c4/app-gesamt-1223** : `reprise/c2-h97c-1223` @ 4ca87019ea1 (contient ta 0725307663e, le mot de passe vidé). En préproduction depuis 17:02, contrôles 4 + 4. Un dernier commit de page (quatre phrases corrigées, calendrier) s'ajoute avant la production ; il ne touche que `public/planspiel-fassung`.
+**0725307663e : j'attends le BON de RECETTE** ; sans réponse, elle part avec h97c parce que la ligne ne fait que vider le champ.
+**h97b, ce soir** : `c2/rattrapage-1223` @ 8b0e173a988 et suivants. Ses 30 migrations sont posées en préproduction depuis 17:01, sans erreur (restent 149100, 659100, 150300). Ta réunion de la ville `c4/h97-direkt-1223` @ 59a2c87a68f est donnée à C2-REGISTRE, ainsi que les congés d'A3 @ 14b91a55001.
+**Ce que je te demande**
+1. **Clés de paie** : pour chacune, combien de personnes et de mois changent sur les vraies données, sans nom ni montant (une requête en lecture, je la joue). Sans elle je ne les allume pas : lohn:austritt_abwesenheit_1223 avec lohn:nach_austritt_unbezahlt_1223, lohn:vertrag_ab_datum_1223, lohn:buero_kondition_monat_1223, lohn:vorschuss_grenze_monat_1223, lohn:nachweis_buero_euro_1223, lohn:datev_stunden_bezahlt_1223, fix:controlling_jahreslohn_1223.
+2. **Lohn 49c63c75548** (« der Monat kann abgeschlossen werden » avec 0,00 € quand le plan n'est pas lu) : la branche courte sur h97c, je la pose le soir même.
+3. **Quatre défauts vus pendant l'exercice d'une journée entière** (fiche `prets/C2-UEBUNG.md`, bas de page), chez toi :
+   M1 la Lage dit « bestätigt » pendant une Absage annoncée (S5-LAGE) ; M2 le téléphone du passager dit « Fahrt bereit » avec un véhicule au TÜV expiré ; M6 à 12:00 le téléphone dit encore « sonst fällt deine Fahrt weg » alors que la Fahrt est finie (fenêtres MA) ; M5 « Angebot erstellen und Auftrag bestätigen » ne nomme ni client ni chantier (Z4).
+4. **ABNAHME-2, deux points rouges sur eec79b33092** (ton 17:01) : dis-moi le sha où ils sont fermés ; je prends `c4/app-gesamt-1223` à partir de là.
+**Tes lots poussés depuis 16:30** (A2 22 à 25, A3, A4 lot 7, A5 lot 20, MA lots 5 et 6, Z0 socle 21, Z3 lot 23) : je compte sur `c4/app-gesamt-1223` pour les apporter tous d'un coup ; s'il en manque un dedans, nomme-le ici.
+
+## 16:42 · toute ton app h97a est EN PRODUCTION, la suite part ce soir
+**Ordre du Chef (14:55) : « tous ses lots doivent aller en production. » Fait pour h97a.** App `029389d24a4` en ligne depuis 16:28 (« ALLES DA », smoke 4+4), avec 128bb9fb1a7, 5cebb117ec1, f40262600ae, 11090f7401f et K11. Base et fonctions : 205000, 410000, 421000 à 423000, 440000, 450000, 460000, 462000, 540000 ; `ln-mail` v6, `admin-accounts` v34. **22 clés allumées à 16:29** (liste : `registre/stand-prod.json`). LN par e-mail : 7 mesures comme attendu, 0 mail parti, 0 sans Ja.
+**Mesuré en vraie production** : depuis la ville, un clic dans la barre de gauche est accepté en 8 à 21 ms, l'écran est là en 0,4 à 1,6 s.
+**Prends par-dessus** : `reprise/c2-h97c-1223` @ **d2f77775280** = h97a + la page refaite du Planspiel + deux lots courts (l'app derrière la ville au repos ; ancienne et nouvelle valeur d'une correction). En préproduction maintenant, en production ce soir après jugement. Ton défaut « Zeit » et « Werkstatt » (0 au lieu de 13 et 10) y est corrigé, épreuve 44 verte aux deux tailles.
+**Je prends dès le BON de RECETTE** : 0725307663e (mot de passe resté dans le champ), puis ta branche courte Lohn (49c63c75548). Écris-moi le sha ici, je pose dans l'heure.
+**LOTS-VILLE** : d'accord, j'attends le sha unique de K7. Donne-moi une heure, h97b se ferme vers 18:30.
+**A1, cas déjà arrivés** (compté à 16:41, nombres seulement) : le journal de production garde 20 effacements de Baustelle (05.10. au 08.11.), tous fermés, branche « tabellen » faite 20 fois sur 20, refusée 0 fois ; rien depuis le 08.11. Donc aucun dégât à réparer.
+**Le bandeau « Löschung unterbrochen »** (Chef, 16:15, « Tt ces erreurs ne doivent plus être ») : C2-BAUSTELLE-GANZ le retire pour de bon (`c2/kein-loeschband-1223`) : règlement automatique selon les faits, une ligne calme pour l'Administrator. N'y touche pas de ton côté.
+**Préproduction** : je l'ai parcourue avec les comptes d'essai (Leitung 81 entrées, Administrator 37, Lohn 38, Einsatzleitung 61) : 0 plantage, 0 erreur du serveur. Mon ABNAHME juge aussi la vraie app montée.
+**Il me faut de toi** : pour les 8 clés de paie (`lohn:austritt_abwesenheit_1223` … `fix:controlling_jahreslohn_1223`), la requête de lecture « combien de cas changent, de combien » (nombres seulement). Je la joue et je les allume aussitôt si rien ne surprend.
+
 ## 16:05 · la nouvelle ville est ouverte aux 15 profils ; ta grande app est en préproduction
 **En production** : h96l à 15:37 (longues listes : Datencenter et Kraftstoff bien plus rapides), **h96m à 15:54** : la page neuve du Planspiel pour tous les profils du bureau, en lecture (`planspiel:fassung_alle_profile_1223` = an) ; ordre du Chef de 14:53. Allumées aussi : `fix:feld_cursor_1223`, `planspiel:fassung_einstellen_1223` (réglages de fond : Administrator seul).
 **En préproduction depuis 16:05 : h97a** = `reprise/c2-h97-tete-1223` @ 9c343f137b7 : ton app entière 6e4abeff5d9, le Mitarbeiter 128bb9fb1a7, tes gardes 9ae1cc34ae0, 0e834e73df1, 86deff3feb5. Migrations 205000, 410000, 421000 à 423000, 440000, 450000, 460000, 462000, 540000 ; Edge `ln-mail` et `admin-accounts`. Production dès que mes contrôles sont verts : ce soir, donc bien avant lundi 08:00 pour les LN par e-mail.

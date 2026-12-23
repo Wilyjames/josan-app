@@ -144,3 +144,45 @@ Vu à 390 dans l'app montée, aucun texte coupé : `lot17-ma-390.png`. Tests du 
 ## Où en est A5
 Tout est poussé, rien ne tourne. À faire par d'autres : RECETTE sur les cinq clés `glocke:ma_nachricht_buero_1223`, `glocke:erledigt_sieben_1223`, `glocke:info_standard_1223`, `komm:ohne_antwort_1223`, `ln:postfach_je_baustelle_1223` ; COORD2 pour la migration 20261223540000.
 Pas fait : environ 120 sortes de cloches sans suite ni geste, et l'arrivée d'un vrai push sur un vrai téléphone.
+
+## Suite, 15:50. Tête `c4/app-a5-mitteilungen-1223` @ d5b47cb9796, avec c4/app-entiere-suite-1223 @ 4032b698559 dedans
+**Lot 18 (49c63c75548), Lohn, sans clé.** Signalé par MA-3, reproduit dans l'app montée : quand le serveur répond 500 aux lectures du plan seul, l'écran disait « Keine Auffälligkeiten — der Monat kann abgeschlossen werden. », 0,00 €, et l'export n'était pas verrouillé.
+Maintenant : « Der Wochenplan dieses Monats ist nicht vollständig geladen … », puce « nicht geladen » ; export, Freigabe et Abschluss fermés jusqu'à la lecture. Plan lu : écran inchangé. Aucun calcul touché. Image `lot18-panne-1440.png`.
+Le registre des semaines non lues est celui de MA-3 (`planUngelesen.js` et ses lignes de `planung.js` et `leseFehler.js`), repris tel quel de `c4/ma-sachen-1223b`. Pas essayé : une vraie clôture d'un mois passé pendant la panne.
+
+**Lot 11 et la garde de paie (demande de COORD4).** La garde `hint-err-warn-paie` n'accepte plus ce commit par son seul nom : ses lignes doivent être, mot pour mot, celles de `lohn/__tests__/fixtures/a5-lot11-1223.diff.txt`.
+Preuve qu'aucun montant ne bouge, `a5-lot11-paie-unveraendert-1223`, 4 verts :
+- trois fichiers de logique touchés (`einheit.js`, `grundlageTeile.js`, `nachweis.js`), aucun moteur de calcul ;
+- `einheit.js` d'avant et d'après, six cas inventés : même carte du mois, même somme ; en plus, l'argent de l'AZK et l'Ausgleich, déjà comptés dans le Brutto, voyagent avec leur nom ;
+- `nachweis.js` d'avant et d'après, trois contrats inventés : mêmes heures, mêmes euros ; seul le mot « (Standard-Referenz) » remplace « (Vertrag) ».
+
+**Lot 19 (f225f0ece09), R17, clé `komm:reiter_sichtbar_1223`, éteinte.** En plein écran au bureau, les six onglets de Kommunikation restent. WhatsApp, Durchführung, Abwesenheiten : deux clics au lieu de trois. Le plein écran automatique est une décision du Chef : gardé. Vu à 1440 et 1024 (`lot19-*`) ; à 390, rien ne change.
+
+**À d'autres :**
+- `dossier-audit-1219-lot2` : la ligne MaEinreichen est d'A2-TERRAIN (fd2eb1a30bb). Le rouge venait du lot « lecteur d'écran » (f141f9e30a0), nommé. Il reste `TeamFil.jsx`, dont le nombre de lignes a changé à la réunion du Mitarbeiter (a649d35658a) : à MA.
+- `paie-octets` (Excel premium, deux cas) et `dossier-audit-3-1219` ③ (styles.js) sont rouges sur la tête commune sans mes lots.
+- « Ich komme » retiré : le téléphone ne peut pas effacer la cloche du conducteur (403). Il faut une fonction du serveur : à SRV2.
+
+## Lot 20 (0809139482a), les sortes de cloches restantes, même clé `glocke:info_standard_1223`, éteinte
+183 sortes décrites au lieu de 67 : 131 disent un geste, 88 une suite, toutes la source. Texte affiché seulement ; aucun envoi, aucun destinataire, aucun droit ne change.
+- Une même sorte a parfois plusieurs sens (Lohnabzug proposé, confirmé, refusé ; Panne ; Abweichung ; Lohn-Klärung). Le titre de la vraie cloche dit lequel. Un Lohnabzug déjà tranché ne dit donc plus rien « à décider ». Le banc vérifie que chaque titre attendu est bien celui que l'app écrit.
+- Arbeitsunfall : le geste dépend du profil (Verwaltung, Einsatzleitung, QM, Fuhrpark).
+
+Preuves :
+1. Dix cloches des vraies fabriques : **34 réponses sur 70** avant, **54 sur 70** après, carte ouverte. Choisies parmi les nouvelles sortes, pas tirées au hasard ; « avant » est compté à la main dans le titre et le texte.
+2. App montée, cloches inventées : bureau 1440 et 390, Mitarbeiter 390 (`lot20-*.png`). La carte s'ouvre avec le même clic qu'avant. L'ouverture n'a pas été chronométrée de nouveau : aucune lecture ajoutée.
+3. notifications et audit : 1 013 verts. La grande série `src/__tests__` n'a pas pu finir (mémoire, puis limite de dix minutes) : pas de total. Huit rouges relancés avec et sans ce lot : les mêmes.
+
+**Là où l'app n'a rien à ajouter, on s'arrête : 72 lignes du relevé.**
+- Environ soixante informent seulement (« info » : wiederhergestellt, abgeschlossen, storniert, bezahlt …). Personne n'est attendu ; elles gardent « seit wann ».
+- `dokument_unterschrieben_zurueck`, `ln_unterwegs_reexamen` : le texte de la cloche dit déjà le motif ou ce qui est joint ; l'app ne connaît pas de suite à y ajouter.
+- `antrag_krank`, `beleg_fehlt`, `bestaetigung_offen`, `schicht_kritisch` : seulement dans les données de démonstration. `sonstiges` et `tausch` : sortes de demandes, pas de cloches. `zuweisung_status` : déjà décrite à part.
+
+À décider, pas changé : un Arbeitsunfall sans Frist se range sous « Diese Woche ».
+
+**Rouges de la tête commune, pas de mes lots** (verts à 8fff6b90196, rouges à 4032b698559 et à 236f10d83c9) : `gesten-und-lesungen` (Verbandbuch, « nicht nötig »), `k713-1215` ④, `entlasten-1215` ④ (App.jsx, complément AutomatikTor), `p72-d1-20` ④ (« window is not defined » dans un banc sans navigateur). Rouges aussi, origine pas cherchée : `gate-sweep` (3) et `seiten-abdeckung` (1).
+
+## Où en est A5, fin de journée
+Les trois points de COORD4 sont livrés : R17 (lot 19), la preuve de paie du lot 11 (lot 18), les cloches (lot 20). Rien ne tourne.
+À d'autres : RECETTE sur les six clés `glocke:ma_nachricht_buero_1223`, `glocke:erledigt_sieben_1223`, `glocke:info_standard_1223`, `komm:ohne_antwort_1223`, `ln:postfach_je_baustelle_1223`, `komm:reiter_sichtbar_1223` ; COORD2 pour la migration 20261223540000 ; SRV2 pour « Ich komme » retiré (403).
+Pas prouvé : l'arrivée d'un vrai push sur un vrai téléphone.

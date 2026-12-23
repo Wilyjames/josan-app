@@ -105,3 +105,8 @@ Les 14 clés que le Chef veut éteintes restent éteintes.
 - Congés avant le 01.01. : les trois clés oui, après les migrations.
 - « Mehr dazu » reste un lien au-dessus du bouton.
 - `personal:lage_zuerst_1223`, `ressourcen:info_1223`, `ln:postfach_je_baustelle_1223`, `zeiterfassung:lage_zuerst_1223` : oui après le BON.
+
+## 16:31 · suite
+- Menu du téléphone : version B, deux touches partout (ordre du 23.12.), les Zentralen en haut.
+- Wochenplan au bureau : l'ordre des bandeaux fixé par le Chef reste.
+- `ui:direkt_zu_1223`, `komm:reiter_sichtbar_1223`, `projekte:info_standard_1223`, `projekte:nachtrag_gruppe_1223` : oui après le BON ; `fix:nachtrag_quelle_1223` après sa migration 20261222181100.

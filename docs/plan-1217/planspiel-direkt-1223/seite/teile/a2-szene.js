@@ -26,7 +26,7 @@ function szene() {
   return { o: oid(s.o), c: C[s.c], w: W, k: s.k, b: s.b || {}, an: s.an, ziel: f.b >= 0 ? 'bs.' + f.f.b : f.ort, plan: s.art === 'plan' || s.art === 'danach' };
 }
 /* ---------- Die Wege kommen aus der Rechnung (R) mit den Annahmen der Probe. Nichts ist vorbereitet: Jede Ansicht fragt R. ---------- */
-const NM = i => (i >= 0 && MA[i] ? MA[i].n : 'Name nicht gelesen'), FZN = i => (i >= 0 && OBJ[i] ? OBJ[i].n : 'Fahrzeug'), stdM = m => (m == null ? 'nicht gelesen' : std(m / 60)), ABC = i => 'ABCDEF'[i] || '?';
+const NM = i => (i >= 0 && MA[i] ? MA[i].n : i < -100 ? 'Neue Person' : 'Name nicht gelesen'), FZN = i => (i >= 0 && OBJ[i] ? OBJ[i].n : 'Fahrzeug'), stdM = m => (m == null ? 'nicht gelesen' : std(m / 60)), ABC = i => 'ABCDEF'[i] || '?';
 const PKEY = { einsatzleiter: 'el', projektmanager: 'pm', teamleiter: 'tl', lnb: 'ln', statistiker: 'st', verwaltung: 'vw', qm: 'qm', fuhrpark: 'fp', fahrgemeinschaft: 'fg', unterkunft: 'uk', material: 'ma', kraftstoff: 'kr', master: 'ad', mitarbeiter: 'mi', sakra: 'sa', chefin: 'gf', lohn: 'lo' };
 /* Die Form, die Tafeln und Fenster schon kennen ; x ist der gerechnete Weg selbst (Personen, Fahrzeuge, Schichten, Kette, Bedingungen). */
 /* Der Titel zählt, was man auf der Karte sieht: verschiedene Personen und verschiedene Fahrzeuge (der Rechenkern zählt Fahrzeugwechsel je Schicht). */
@@ -73,7 +73,7 @@ function fallGleich() {
 }
 const KOMB = () => { const w = R.woche(); if (!w || !w.gelesen) return []; const k = ANFAHRT.stand() + (R.ziel('woche') ? '+' : ''); if (!w.komb || w.kombK !== k) { w.komb = einmal(w.opt.map(altO)).map((a, i) => { const o = a.x.ur || a.x, zw = R.ziel('woche'), voll = a.anf.voll, mit = zw && zw.gelesen; return { ...a, ...(mit ? { std: (voll - a.anf.verl) / 60, voll: voll / 60 } : {}), w: o.warum.map(t => t.replace(/Option (\d)/g, (_, d) => 'Plan ' + ABC(d - 1))), t: 'Plan ' + ABC(i), u: o.satz, of: (mit ? STUNDEN.rechne(zw, o.wahl).off - voll + a.anf.verl : o.off + a.anf.verl) / 60, pl: w.plaene.filter(p => a.raenge.includes(p.rang)).map(p => p.titel) }; }); w.kombK = k; } return w.komb; }, HALT = RE.m.halt.h;
 /* Vom Ziel her: das gewählte Ziel, die gewünschten Stunden, und genau die Schritte, die dafür nötig sind. */
-const ZIELE = () => { const z = R.ziel('woche'); return z && z.gelesen ? z.ziele : null; }, ZIEL = () => { const l = ZIELE(); return l ? R.ziel((l[S.zi] || l[0]).id) : null; };
+const ZIELE = () => { const z = R.ziel('woche'); return z && z.gelesen ? z.ziele : null; }, ZIEL = () => { const l = ZIELE(); if (l) return R.ziel((l[S.zi] || l[0]).id); const z = R.ziel('woche'); return z && !z.gelesen ? z : null; };
 const MZ = () => { const l = ZIELE(); return l ? l[S.zi] || l[0] : { t: 'Die ganze Woche hält' }; };
 /* h = Stellung des Reglers in ganzen Stunden ; die letzte Stellung ist genau das Mögliche, auf die Minute (H = Ziel in Stunden, nicht abgeschnitten).
    Mit einer Obergrenze gibt es mehrere Auswahlen (q.deckel.wege) ; S.zk wählt eine, 0 = die erste. Die Suche wird gemerkt, bis sich Ziel, Grenze oder ein Preis ändert. */
