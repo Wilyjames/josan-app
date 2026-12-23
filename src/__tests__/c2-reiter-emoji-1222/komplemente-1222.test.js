@@ -8,6 +8,7 @@
 //  ④ hotfix h93c (22.12.2026, AU-8.2) — la 2e liste fermée AU82_HOTE : six compléments d'App.jsx, mot pour mot, rien de plus large ;
 //     contre-épreuves ROUGES : une 7e ligne changée, un complément en double, cinq sur six, un complément réécrit.
 // ============================================================
+import { LESEJOURNAL_APP } from "../c2-konzept-rechte-1222/_komplementeLesejournal.js";
 import { vorParcours } from "../c2-parcours-1222/_komplemente.js";   // concept:v2_parcours_1222 : ses compléments nommés
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
@@ -124,8 +125,9 @@ describe("⑤ hotfix h93c (AU-8.2) : la 2e liste fermée, six compléments d'App
   it("avec les onglets : les six ET les sept onglets retirés = la prod h88 à l'octet (rien d'autre n'a changé)", () => {
     const b = basis(p);
     if (b === null) return;   // clone sans h88
-    expect(ohneReiterEmoji(t, p) === b).toBe(true);
-    expect(ohneReiterEmoji(ohneAu82(t, p), p) === b).toBe(true);   // la prod d'avant le hotfix (onglets seuls) : même base
+    const o = vorParcours(p, t);   // h96 : les compléments nommés des autres lots d'abord, chacun par sa liste fermée
+    expect(ohneReiterEmoji(o, p) === b).toBe(true);
+    expect(ohneReiterEmoji(ohneAu82(o, p), p) === b).toBe(true);   // la prod d'avant le hotfix (onglets seuls) : même base
   });
   it("contre-épreuve : une 7e ligne changée reste dans le texte rendu (la garde qui compare tombe)", () => {
     const v = ohneAu82(t, p);
@@ -136,8 +138,8 @@ describe("⑤ hotfix h93c (AU-8.2) : la 2e liste fermée, six compléments d'App
     expect(ohneAu82(`${t}// neu\n`, p)).not.toBe(v);
     const b = basis(p);
     if (b === null) return;
-    expect(ohneReiterEmoji(siebte, p) === b).toBe(false);
-    expect(ohneReiterEmoji(`${t}// neu\n`, p) === b).toBe(false);
+    expect(ohneReiterEmoji(vorParcours(p, siebte), p) === b).toBe(false);
+    expect(ohneReiterEmoji(vorParcours(p, `${t}// neu\n`), p) === b).toBe(false);
   });
   it("contre-épreuves : un complément en double, cinq sur six, un complément réécrit → lève", () => {
     expect(() => ohneAu82(`${t}\n${L[3][0]}\n`, p)).toThrow(/complément inconnu du hotfix h93c/);
@@ -149,7 +151,7 @@ describe("⑤ hotfix h93c (AU-8.2) : la 2e liste fermée, six compléments d'App
   });
   it("la liste K-R8 d'App.jsx : l'import, les onglets, puis les six compléments AU-8.2, dans cet ordre", () => {
     const l = reiterKomplementListe(p);
-    expect(l).toHaveLength(1 + new Set(REITER_HOTE[p].reiter).size + 6);
+    expect(l).toHaveLength(1 + new Set(REITER_HOTE[p].reiter).size + LESEJOURNAL_APP.length + 6);
     expect(l.slice(-6)).toEqual(L.map(([neu, alt]) => [neu, alt]));
     expect(reiterKomplementListe("src/modules/kraftstoff/components/KraftstoffLeitstand.jsx").some(([neu]) => /wocheNach/.test(neu))).toBe(false);
   });

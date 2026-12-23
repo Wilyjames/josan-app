@@ -99,6 +99,10 @@ const ERLAUBT = {
   //  repli de l'identifiant quand maId manque (9f6a7ec25c PLANSPIEL-2 C2-SICHT-MA ; 5b91f0027e F43 B4 homonymes).
   //  Entrée du 22.12 (K8, compte 4, planspiel:ville_terrain_1222 AUS) : `schicht.gemeldet` = le Sakra a-t-il déjà dit qui était là ?
   "src/modules/planspiel1215/host/plan1222/ville-terrain/wege.js": [1, AUTRE_SENS + " (vrai/faux : « Team gemeldet » du chemin du Sakra)"],
+  "src/modules/planspiel1215/host/innenModellW2Lesen1222.js": [1, "nom de la personne planifiée → identifiant (maId d'abord), abgerechnet jamais lu (paie)"],
+  "src/modules/planspielFassung/direkt/faelle/betrieb.js": [3, AUTRE_SENS + " (H.gemeldet(fall) : les événements écrits d’un Fall, une fonction, pas la colonne)"],
+  "src/modules/planspielFassung/direkt/faelle/buero.js": [4, AUTRE_SENS + " (H.gemeldet(fall) : les événements écrits d’un Fall, une fonction, pas la colonne)"],
+  "src/modules/planspielFassung/direkt/faelle/nachlauf.js": [6, AUTRE_SENS + " (H.gemeldet(fall) : les événements écrits d’un Fall, une fonction, pas la colonne)"],
   "src/modules/planspiel1215/lesen/innen/_schichten.js": [1, "nom de la personne planifiée → identifiant (maId d'abord), abgerechnet jamais lu (paie)"],
   "src/modules/planspiel1215/lesen/innen/wochenplan.js": [2, "nom de la personne planifiée → identifiant (maId d'abord) et libellé, abgerechnet jamais lu (paie)"],
   "src/modules/smart/gedaechtnisRepository.js": [1, AUTRE_SENS + " (josan-g18 : la cloche de la veille ne sonne qu'une fois ; OUI M1 10:01Z)"],

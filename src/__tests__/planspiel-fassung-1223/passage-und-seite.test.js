@@ -209,7 +209,7 @@ describe("D · les en-têtes", () => {
   const fuer = (pfad) => Object.entries(regeln()).filter(([r]) => passt(r, pfad));
   it("les fichiers à empreinte : cache long ; la page et version.json : revalidés ; jamais deux Cache-Control", () => {
     const LANG = "public, max-age=31536000, immutable";
-    const geliefert = fs.readdirSync(path.resolve(W, "public/planspiel-fassung")).filter((f) => f !== "index.html" && f !== "version.json").map((f) => "/planspiel-fassung/" + f);
+    const geliefert = fs.readdirSync(path.resolve(W, "public/planspiel-fassung")).filter((f) => !["index.html", "version.json", "direkt.html", "stadt.html"].includes(f)).map((f) => "/planspiel-fassung/" + f);
     expect(geliefert.length).toBeGreaterThan(0);
     for (const f of [...MIT_ABDRUCK, ...geliefert]) {   // une famille de fichiers NEUVE dans le dossier sans sa règle → rouge
       const cc = fuer(f).map(([, h]) => h["Cache-Control"]).filter(Boolean);
@@ -233,22 +233,26 @@ describe("D · les en-têtes", () => {
     expect(csp).toContain("frame-ancestors 'none'");
     expect(alle["X-Frame-Options"]).toBe("DENY");
     // aucune règle de la page ne touche à la sécurité
-    for (const [r, h] of Object.entries(regeln())) if (r.startsWith("/planspiel-fassung")) expect(Object.keys(h), r).toEqual(["Cache-Control"]);
+    // (h96 : les deux pages du direct, direkt.html et stadt.html, vivent dans un cadre de l'app ; elles ont leur règle à elles, gardée par host.test.js.
+    //  Aucune des deux ne touche à la page d'ici, à ses programmes ni au passage.)
+    const DIREKT = ["/planspiel-fassung/direkt*", "/planspiel-fassung/stadt*"];
+    for (const [r, h] of Object.entries(regeln())) if (r.startsWith("/planspiel-fassung") && !DIREKT.includes(r)) expect(Object.keys(h), r).toEqual(["Cache-Control"]);
+    for (const f of [...SEITEN, PASSAGE, "/planspiel-fassung/version.json", ...MIT_ABDRUCK.filter((x) => /\.(js|css)$/.test(x))]) for (const r of DIREKT) expect(passt(r, f), `${r} ${f}`).toBe(false);
   });
 });
 
 describe("E · la page livrée dans public/planspiel-fassung/", () => {
   const DIR = path.resolve(W, "public/planspiel-fassung");
   const dateien = fs.readdirSync(DIR);
-  it("index.html, version.json, et des fichiers à empreinte seulement", () => {
+  it("index.html, version.json, les deux pages du direct, et des fichiers à empreinte seulement", () => {
     expect(dateien).toContain("index.html"); expect(dateien).toContain("version.json");
-    for (const f of dateien.filter((x) => x !== "index.html" && x !== "version.json")) expect(f).toMatch(/^[a-z]+-[0-9a-f]{6,16}\.(js|css|webp)$/);
+    for (const f of dateien.filter((x) => !["index.html", "version.json", "direkt.html", "stadt.html"].includes(x))) expect(f).toMatch(/^[a-z]+-[0-9a-f]{6,16}\.(js|css|webp)$/);
     const v = JSON.parse(fs.readFileSync(path.join(DIR, "version.json"), "utf8"));
     expect(typeof v.version).toBe("string"); expect(v.code).toMatch(/^[0-9A-Za-z._-]{4,64}$/);
     expect(dateien).toContain(`ps-${v.code}.js`);
   });
-  it("aucun script en ligne, aucun gestionnaire en ligne, aucune adresse étrangère ; chaque fichier nommé existe", () => {
-    const html = fs.readFileSync(path.join(DIR, "index.html"), "utf8");
+  for (const seite of ["index.html", "direkt.html", "stadt.html"]) it(`${seite} : aucun script en ligne, aucun gestionnaire en ligne, aucune adresse étrangère ; chaque fichier nommé existe`, () => {
+    const html = fs.readFileSync(path.join(DIR, seite), "utf8");
     for (const m of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)) { expect(m[1]).toMatch(/\bsrc="\/planspiel-fassung\/[^"]+"/); expect(m[2].trim()).toBe(""); }
     expect(html).not.toMatch(/\son[a-z]+\s*=/i);
     expect(html).not.toMatch(/javascript:/i);
