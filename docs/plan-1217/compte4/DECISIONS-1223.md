@@ -71,3 +71,10 @@ Donc : ces points sont décidés, plus personne n'attend le Chef dessus. Les fen
 Une sauvegarde chez un deuxième fournisseur (`docs/sicherung/INSTALLATION-SIMPLE.md`).
 
 Les 14 clés que le Chef veut éteintes restent éteintes.
+
+## Tranché l'après-midi (selon mon Vorschlag, le Chef est informé)
+
+- 14:20 · Six sortes de cloches que rien ne ferme (A5) : oui, elles se ferment quand l'affaire est réglée, clé éteinte à la livraison.
+- 14:20 · Lohn-Einstellungen, « Ändern » : propose le mois en cours, pas le premier mois ouvert. Aucun montant enregistré ne change.
+- 14:20 · 11 h de repos et 60 h par semaine : personne proposée, classée après, le manque dit avant le oui, sauf si l'app la dit gesperrt (règle du Chef du 18.12.).
+- 14:20 · Clés `glocke:ma_nachricht_buero_1223`, `lage:baustelle_oeffnet_karte_1223`, `durchfuehrung:masse_ohne_abwesende_1223`, `fix:netz_schritt_eins_1223` : oui, après le BON.

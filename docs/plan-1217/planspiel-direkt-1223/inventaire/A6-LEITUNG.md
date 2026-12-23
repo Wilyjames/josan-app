@@ -73,3 +73,8 @@
 
 ## Pas encore regardé
 Team & Rollen avec de vrais comptes (le banc n'a pas ce service) ; impression ; vitesse ; les profils Lohn, Kraftstoff, Fuhrpark, Material, Unterkunft et QM ; un vrai téléphone.
+
+
+## Prüfassistent (ordre COORD4 de 12:05Z) · sha 81b290ef3f8
+FAIT : source unique, gestes, phrases, 4 profils (détail : `prets/A6-PRUEFASSISTENT.md`). 12 défauts trouvés, 12 corrigés.
+MANQUE : bande « Zwilling · Lohn : 0 Punkte warten » contre 204 ouverts (zwillingRegler) ; statuts de Fahrgemeinschaft du banc `woche.mjs`.
