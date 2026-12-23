@@ -50,6 +50,12 @@ Mesures : app montée sur le banc `planspiel-abnahme-1222` (monde inventé, clé
 | 42 | « 1 Schicht(en) » dans plusieurs messages | Lu dans le code | Pas touché : phrase partagée par beaucoup d'écrans et de tests | | LAISSÉ |
 | 43 | R12 (en production aussi) : au changement d'année du compte de congés, taper le même nombre de jours pris enregistrait 0 | Rouge avant | Le formulaire montre tout de suite les valeurs de l'année choisie. Ce qui est à l'écran est enregistré | Test vert, 4 cas | FAIT |
 | 44 | Jours déjà réservés dans la nouvelle année : une correction tapée était ignorée sans le dire | Rouge avant | La correction est enregistrée, l'ancienne année garde ses jours | Test vert | FAIT |
+| 45 | Le motif d'un refus ou d'une annulation partait dans le chat, lu par tout le bureau | Vu sur le banc | « Grund steht im Antrag » ; la personne le lit dans son Antrag et dans sa cloche | Test vert | FAIT |
+| 46 | Le Verlauf gardait en clair l'anniversaire, l'adresse, le téléphone et l'e-mail d'avant et d'après, pour six profils | Rouge avant, vraies sessions | « Telefon geändert » : qui et quand, sans la valeur, pour tous | Test vert, retour à l'octet | FAIT, clé AUS, migration 20261223520300 |
+| 47 | Congé de décembre corrigé en janvier : le report ne bougeait pas | Test clé AUS | Le report suit | Test vert | FAIT, clé AUS |
+| 48 | Après une année d'entrée incomplète, le petit nombre de jours était recopié | Test clé AUS | On repart du droit entier de la fiche | Test vert | FAIT, clé AUS |
+| 49 | Un report négatif tapé était refusé, alors que la règle du 30.11 le permet | Test clé AUS | Accepté, compté, dit à l'écran | Test vert | FAIT, clé AUS |
+| 50 | Congé au prorata : 24 jours, entrée le 15.03, donnait 18, sous le minimum légal | Rouge avant | Jamais sous le minimum légal (§§ 3 à 5 BUrlG) : 23 | Test vert, 17 cas et tous les jours de l'année ; relecture A6 demandée | FAIT, clé AUS |
 
 ## Pour d'autres fenêtres
 
@@ -64,11 +70,6 @@ Mesures : app montée sur le banc `planspiel-abnahme-1222` (monde inventé, clé
 
 Les profils un par un sur tous les écrans, les largeurs, la vitesse, les boutons que le serveur refuse à la GF.
 
-## Questions pour le Chef (soldes réels : je n'y touche pas)
+## Questions tranchées le 23.12 (DECISIONS-1223.md)
 
-1. Congés au prorata : la clé `verwaltung:ad4_urlaub_anteilig` vaut « an », le code attend « ein ». Le prorata ne tourne donc pas. Le veut-il ?
-2. Un congé de décembre corrigé après le changement d'année ne corrige pas le report. Faut-il le corriger ?
-3. Un report peut devenir négatif. Est-ce voulu ?
-4. L'Anspruch d'une année incomplète est recopié tel quel l'année suivante. Faut-il repartir de l'année entière ?
-5. Le Verlauf garde en clair l'anniversaire, l'adresse, le téléphone et l'e-mail d'avant et d'après. Est-ce voulu ? Liste et choix : `prets/A3-VERLAUF-LISTE-CHEF.md`.
-6. Le message de refus dans le chat porte le motif, et tout le bureau peut lire le chat. Faut-il l'enlever du message ?
+Les six questions ont leur réponse. Faites : lignes 45 à 49. Le prorata attend ses nombres : `prets/A3-PRORATA-ZAHLEN.sql`, à jouer par COORD2.

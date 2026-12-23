@@ -1,0 +1,5 @@
+/* Ja, Nein oder Einspruch zu den Vorschlägen (antwort-app.js) */
+.antz{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 14px;cursor:default}
+.antz>div:first-child{flex:1 1 200px;min-width:0}.antz b,.antz small{display:block;overflow-wrap:anywhere}.antz small{margin-top:2px}
+.antk{display:flex;flex-wrap:wrap;gap:8px}.antk>button{width:auto;min-height:44px;padding:0 16px;margin:0;white-space:nowrap}
+.antb h4{margin:14px 0 6px}

@@ -1,6 +1,6 @@
 # Z5 : l'ouverture demande moins de choses au serveur
 
-`c4/app-start-lesen-1223` @ baec41b05f7 · base 3ad4ba9ac80 · aucune migration · clé `perf:start_lesen_1223` (éteinte : l'app d'hier) · fiche `docs/schalter/perf-start-lesen-1223.md`.
+`c4/app-start-lesen-1223` @ 262b53c7361 · base 3ad4ba9ac80 · aucune migration · clé `perf:start_lesen_1223` (éteinte : l'app d'hier) · fiche `docs/schalter/perf-start-lesen-1223.md`.
 
 - **Documents** : le repère de la dernière lecture n'arrivait jamais au serveur ; toute la liste revenait à chaque fois. Réparé : 112,6 → 0,1 kB.
 - **Demandes identiques** : pendant l'ouverture (20 s), une même lecture ne part qu'une fois et sert à tous. C'est la fenêtre de C2-VITESSE (`leseFenster.js`), ouverte plus tôt ; je n'en ai pas écrit une deuxième.
@@ -20,3 +20,4 @@ Matériel, véhicules, carburant, AU, report de congé, logement, tâches : ils 
 - Sans rapport avec mon lot, mesuré en passant : C2, Z4 et moi réunis, la Lage montre ses chiffres en 9 s environ ; mon lot seul, 20 s. Le gain vient surtout de `perf:app_tempo_1223` (C2) et des calculs de Z4.
 - **À savoir pour la réunion** : C2 (`c2/app-tempo-1223`) et Z4 (`c4/app-start-rechnen-1223`) ont écrit tous deux `ficheLauf` dans `zellnameFiche.js`. Prendre un seul des deux fichiers en entier ; j'ai mesuré avec celui de Z4.
 - 6 221 tests verts ; un rouge, `k713-1215` ⑥, compte les lignes de `modell.js`, que je n'ai pas touché.
+- Une carte relue au même contenu (`conf2`, 442 kB au banc) ne relance plus le calcul des semaines. Temps mesuré, 24 passages chacun : 22,7 s éteinte, 22,3 s allumée ; ni gain ni perte prouvés.

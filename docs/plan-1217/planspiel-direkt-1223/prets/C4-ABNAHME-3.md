@@ -348,3 +348,18 @@ Envoyé : 19 boutons et liste à Z0, faux zéro et total qui bouge à Z1.
 Limite : quelques cartes ne nomment rien, ou n'étaient plus là au moment du clic ; elles ne sont ni bonnes ni mauvaises.
 
 Non fait : TÜV et premier Weg avec les lots 13 à 15 de Z3 ; clé éteinte contre la production ; 16 profils aux trois largeurs (en cours) ; temps avant et après ; liste sur la tête plus récente (en attente) ; h96c : gestes à 390 jusqu'au bout et coupures de sources.
+
+### 5982bed7c0e (écran de Z1, socle 12, Z3 lots 13 à 15) : pas encore à poser clé allumée
+
+BON : plus de faux zéro (« Deine Fälle werden geladen … ») ; première carte utile visible sans défiler pour les 16 profils à 360 ; TÜV : 45 Std. pour Direction, Administrator et QM, « Nur, wenn ein Bett gefunden wird » écrit dans le Vorschlag, QM dit « Fuhrpark (Vertretung nicht gelesen) ».
+
+ROUGE :
+1. Z0, Z1 : une carte montrée disparaît encore, 2 ouvertures sur 8 (Direction, 2e ouverture, à 8,7 s ; Einsatzleiter à froid, à 5,5 s).
+2. Z3 : Entscheidungen ouvert directement déplie le cas de demain, le TÜV en retard reste fermé ; à la 2e ouverture c'est le TÜV qui est déplié (vu deux fois).
+3. Z3 : Weg 2 et Weg 3 du TÜV sont les deux mêmes personnes dans l'autre ordre.
+4. Z1, Z4 : première ouverture de Mein Zwilling, Lohn 85 appels, Direction 121 ; deuxième ouverture 2 et 5.
+5. Z0 : les 19 boutons vus sur 93e6b82d1a0, pas rejoués ici.
+
+Clé éteinte, 93e6b82d1a0 contre la production 3ad4ba9ac80 : 180 vues sur 180 des 15 profils du bureau disent le même texte. Mitarbeiter : les 3 vues différaient par l'heure de l'essai (la Schicht du jour avançait) ; à 360, base rejouée à la même heure : seule la minute du compte à rebours change. À 360, 58 vues sur 60 sont 44 px plus courtes ; sans doute le CSS de h96g réuni entre-temps, cause pas isolée. Même texte ne veut pas dire octet identique.
+
+Non fait : 5982bed7c0e clé éteinte et à 768 et 1440 ; temps (en cours) ; h96c, gestes à 390 et coupures de sources.
