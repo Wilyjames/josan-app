@@ -291,7 +291,7 @@ export function einsatzModell(q0 = {}, { profil = null, uhr = null, heute: h0 = 
       ["unterkunft", "Unterkunft", "unterkunft", ...(!UN ? ["ng", NG] : !n ? niemand : imBett === n ? ["ja", `${zahlWort(imBett, "Bett", "Betten")} belegt`] : imBett ? ["kein", `${imBett} von ${n} mit Bett`] : ["kein", "keine Unterkunft eingetragen"])],
       ["material", "Material", "material", ...(s.material == null ? ["ng", NG] : !matN ? ["kein", "kein Material eingetragen"] : lager === matN ? ["ja", `${zahlWort(matN, "Artikel", "Artikel")} aus dem Lager`] : ["offen", `${matN - lager} von ${matN} ohne Lagerartikel`])],
       ["kraftstoff", "Kraftstoff", "kraftstoff", ...(s.tank == null ? ["ng", NG] : tankOffen ? ["offen", zahlWort(tankOffen, "Tankanfrage offen", "Tankanfragen offen")] : liste(s.tank).length ? ["ja", "Tankanfrage beantwortet"] : ["kein", "keine Tankanfrage"])],
-      ["system", "System", "master", ...(typeof q.diagnose !== "number" ? ["ng", `${NG}: das sehen nur Geschäftsführung und Administrator`] : q.diagnose ? ["offen", zahlWort(q.diagnose, "wiederholter Fehler in 14 Tagen", "wiederholte Fehler in 14 Tagen")] : ["ja", "keine wiederholten Fehler in 14 Tagen"])],
+      ["system", "System", "master", ...(typeof q.diagnose !== "number" ? ["ng", profil === "chefin" || profil === "master" ? NG : `${NG}: das sehen nur Geschäftsführung und Administrator`] : q.diagnose ? ["offen", zahlWort(q.diagnose, "wiederholter Fehler in 14 Tagen", "wiederholte Fehler in 14 Tagen")] : ["ja", "keine wiederholten Fehler in 14 Tagen"])],
     ];
     return x.map((r) => c(...r));
   }
