@@ -1578,7 +1578,7 @@ export function SchulungenTab({ vw, mitarbeiter, toast, akteur, baustellen = [],
         {/* S23 — l'imputation, à côté du total : une Gruppenschulung de maison
             ne charge aucun chantier, et cela se LIT au lieu de se supposer. */}
         {euroSicht && <div className="conf-pill" data-testid="schulung-kosten-verteilung"
-          style={{ display: "inline-block", marginBottom: 10, marginLeft: 8 }}>
+          style={{ display: "inline-block", marginBottom: 10 }}>
           {tt("davon allgemein")}: {euro(allgemein)} · {tt("davon Baustellen")}: {euro(jeBaustelle)}
         </div>}
         <div className="hint">{tt("Während der Schulung (von–bis) ist der Mitarbeiter NICHT planbar — die Planung verweigert die Zuweisung mit Grund und Daten. Die Tage zählen als UP im Nachweis.")}</div>

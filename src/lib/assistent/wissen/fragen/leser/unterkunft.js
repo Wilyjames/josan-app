@@ -1,6 +1,6 @@
 // JOSAN · Fragen des Katalogs : UNTERKUNFT (unt-f1 … unt-f6). Les calculs sont ceux de l'écran Unterkunft (ukBedarf, kapazitaetsBilanz, faelleAusPlan, erfahrung.js).
 import { ukBedarf } from "../../../../../modules/unterkunft/ukBedarf.js";
-import { maUnterkunftAm, unterkunftStatus, kapazitaetsBilanz } from "../../../../../modules/unterkunft/logic.js";
+import { maUnterkunftAm, unterkunftStatus, kapazitaetsBilanz, vertragsHinweis } from "../../../../../modules/unterkunft/logic.js";
 import { faelleAusPlan, signalFuerFall, motivText, motivListe } from "../../../../../modules/unterkunft/pruefung.js";
 import { entscheidungFuerMitarbeiter, regelMitKraftstoff } from "../../../../../modules/unterkunft/entscheidung.js";
 import { prognoseAusDossier, bekannteUnterkuenfte, preisProNachtAus } from "../../../../../modules/unterkunft/erfahrung.js";
@@ -121,6 +121,19 @@ export const UNTERKUNFT = {
       const e = l[0], r = e.rueckblick && typeof e.rueckblick.wieder === "boolean" ? e.rueckblick : null, preis = preisProNachtAus(e);
       return satz(`Letzter Aufenthalt${wo}: ${txt(e.angebotName) || "ohne Namen"}, ${spanne(e.von, e.bis)}. ${r ? (r.wieder ? "Wieder buchen: ja." : "Wieder buchen: nein.") : "Ein Rückblick wurde nicht eingetragen."}`,
         [...(r && txt(r.notiz) ? [{ text: `Rückblick: ${txt(r.notiz)}`, ziel: UK }] : []), ...(txt(e.notiz) ? [{ text: `Notiz: ${txt(e.notiz)}`, ziel: UK }] : []), ...(preis != null ? [{ text: `Preis: ${euro(preis)} je Nacht`, ziel: UK }] : []), ...(txt(e.stornoBedingungen) ? [{ text: `Storno: ${txt(e.stornoBedingungen)}`, ziel: UK }] : []), { text: `Person: ${txt(e.mitarbeiterName)}, Baustelle: ${txt(e.baustelle)}`, ziel: UK }], { ziel: UK });
+    },
+  },
+  "unt-f7": {   // le terme de l'écran Unterkunft (logic.js#vertragsHinweis) : le contrat d'abord, sinon la fiche
+    titel: "Ende der Unterkünfte", quelle: "Unterkünfte und Verträge", braucht: ["unterkunft"],
+    leser(x) {
+      if (!Array.isArray(x.q.unterkunft.vertraege)) return { gemessen: false, kopf: "Ende der Unterkünfte: nicht gelesen.", zeilen: [], grenze: "Die Verträge konnten gerade nicht gelesen werden. Das Datum auf der Karte allein kann veraltet sein.", ziel: UK };
+      const H = haeuser(x).filter((u) => txt(u.status) !== "Beendet" && istOrt(x, u.baustelle)).map((u) => ({ u, h: vertragsHinweis(u, x.q.unterkunft.vertraege, mittag(x.heute)) }));
+      if (!H.length) return satz("Es ist keine laufende Unterkunft eingetragen.", [], { ziel: UK });
+      const mit = H.filter((a) => a.h.ende).sort((a, b) => a.h.ende.localeCompare(b.h.ende)), vorbei = mit.filter((a) => a.h.art === "abgelaufen"), kommt = mit.filter((a) => a.h.art !== "abgelaufen"), ohne = H.length - mit.length;
+      const grenze = ohne ? `Bei ${zahlWort(ohne, "Unterkunft", "Unterkünften")} ist kein Enddatum eingetragen.` : "";
+      if (!mit.length) return satz("Bei keiner Unterkunft ist ein Enddatum eingetragen.", [], { ziel: UK });
+      return satz([kommt.length ? `Als Nächstes endet ${txt(kommt[0].u.name)}, am ${datum(kommt[0].h.ende)}.` : "", vorbei.length ? `${zahlWort(vorbei.length, "Unterkunft ist", "Unterkünfte sind")} schon abgelaufen.` : ""].filter(Boolean).join(" "),
+        [...vorbei, ...kommt].map(({ u, h }) => ({ text: `${txt(u.name)}${txt(u.baustelle) ? ` (${txt(u.baustelle)})` : ""}: ${h.tage < 0 ? `abgelaufen seit ${datum(h.ende)}` : `bis ${datum(h.ende)}, ${h.tage === 0 ? "heute" : `noch ${zahlWort(h.tage, "Tag", "Tage")}`}`}`, ziel: UK })), { ziel: UK, ...(grenze ? { grenze } : {}) });
     },
   },
 };

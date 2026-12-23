@@ -269,6 +269,11 @@ ${unter(ASSI, ".ja-frage,.ja-antwort")}{max-width:100%}
 ${unter(ASSI, ".ja-btn,.ja-chip,.ja-reit")}{min-height:44px}
 }
 
+/* tablette et doigt : les gestes d'une réponse et « Ja, ausführen / Nein » ont 44 px, pas 34 (23.12.) */
+@media (max-width:1024px),(pointer:coarse){
+${unter(ASSI, ".ja-btn,.ja-chip")}{min-height:44px}
+}
+
 /* Le Katalog sous le Josan-Assistent : les « Vorschläge » de la planche, une carte de lignes */
 ${KAT}{gap:16px}
 ${KAT} .kat-titel{font-size:var(--fs-3xl);font-weight:700;letter-spacing:-.02em;line-height:1.1;color:var(--rfa-tinte)}

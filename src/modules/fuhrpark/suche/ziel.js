@@ -62,7 +62,7 @@ export function zielAnwenden(wurzel, schluessel, { markeMs = MARKE_MS } = {}) {
   if (!doc || !schluessel) return null;
   const el = doc.querySelector(`[data-fuhrpark-key="${escape(schluessel)}"]`);
   if (!el) return null;
-  try { el.scrollIntoView({ block: "center", behavior: "smooth" }); } catch { /* jsdom */ }
+  for (let d = el.closest && el.closest("details"); d; d = d.parentElement && d.parentElement.closest ? d.parentElement.closest("details") : null) if (!d.open) d.open = true; const pz = el.querySelector && el.querySelector(":scope > details.pz"); if (pz) pz.open = true; try { el.scrollIntoView({ block: "center", behavior: "smooth" }); } catch { /* jsdom */ }
   el.setAttribute("data-suchziel", "an");
   if (!el.hasAttribute("tabindex")) el.setAttribute("tabindex", "-1");
   // Le focus pour le lecteur d'écran ; la marque visible est `data-suchziel` (pas un second anneau).
