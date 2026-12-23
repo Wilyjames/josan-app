@@ -8,12 +8,14 @@ import { tonVon } from "./ton.js";
 import { sucheVon, zeigen } from "./zeigen.js";
 import "./stil.css";
 
-// une adresse avec un Kasten ou un ancrage : l'app s'y pose elle-même
-export const hin = (oeffnen, x, mote) => { const r = oeffnen(x.ziel, x), selbst = !!(x.ziel && (x.ziel.anker || /\/kasten-/.test(x.ziel.pfad || ""))); zeigen(selbst ? [] : mote, { anker: selbst }); return r; };
+// une adresse avec un Kasten ou un ancrage : l'app s'y pose elle-même ; `such` : la carte connaît l'objet, c'est lui qui vient sous les yeux
+export const hin = (oeffnen, x, mote) => { const r = oeffnen(x.ziel, x), such = x.such || [], selbst = !such.length && !!(x.ziel && (x.ziel.anker || /\/kasten-/.test(x.ziel.pfad || ""))); zeigen(selbst ? [] : mote, { anker: selbst, such }); return r; };
 export const Zn = ({ children, ...p }) => <section className="zn" {...p}>{children}</section>;
 export const ZnTitel = ({ children }) => <h2 className="zn-titel">{children}</h2>;
 export const ZnAbschnitt = ({ titel, neben = null, children, ...p }) => <div className="zn-abschnitt" {...p}><h3>{titel}{neben ? <small>{neben}</small> : null}</h3>{children}</div>;
 export const ZnStand = ({ ton = "ruhig", children }) => <span className="zn-stand" data-ton={ton}>{children}</span>;
+/** Le bouton qui ouvre l'endroit d'une chose et la met sous les yeux : le même pour une carte, un sujet et « Was als Nächstes kommt ». */
+export const ZnHin = ({ ding, oeffnen, ...p }) => <ZnKnopf onClick={() => hin(oeffnen, ding, sucheVon(ding))} {...p}>{tt(ding.geste)}</ZnKnopf>;
 export const ZnKnopf = ({ haupt = false, children, onClick, ...p }) => <button type="button" className="zn-knopf" data-art={haupt ? "haupt" : undefined} onClick={onClick} {...p}>{children}</button>;
 
 /** Une chose à faire. `erste` : son bouton est le bouton principal de l'écran. */
