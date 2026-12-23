@@ -293,7 +293,7 @@
 #tafelR:has([data-do="fv:-1"]) .zeile.folge .nrb{width:24px;height:24px;border-radius:50%;background:none;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--t) 70%,transparent);font-size:12.5px;font-weight:600;color:var(--txt)}
 
 /* 13 · Telefon: jedes Fenster und jedes Menü ist ein Blatt von unten */
-@media(max-width:740px){
+@media(max-width:950px){
 #fenster,#fenster.menue,#fenster.menue:has(.gitter),#fenster.suche,#fenster.breit{width:100%;height:fit-content;max-height:88dvh;margin:auto 0 0;padding:0 var(--a4);padding-bottom:max(var(--a4),env(safe-area-inset-bottom))!important;border-width:1px 0 0;border-radius:var(--r3) var(--r3) 0 0;transition:transform var(--ruhig)}
 #fenster.suche{height:88dvh}
 #fenster:has(>.paar:last-child){padding-bottom:0!important}
@@ -314,18 +314,11 @@
 #fenster .rk4.gr{grid-template-columns:minmax(0,1fr)}
 #fenster .rk4.gr div,#fenster .rk4.gr div:first-child{display:grid;grid-template-columns:92px minmax(0,1fr);gap:0 var(--a3);align-items:baseline;padding:10px 0;border-left:0}#fenster .rk4.gr div+.ico+div{border-top:1px solid var(--haar)}#fenster .rk4.gr span{grid-column:2}
 /* Ebenen als Blatt */
-#stadt:has(#ebenen:not([hidden])){z-index:50}
-#stadt:has(#ebenen:not([hidden])):after{content:"";position:fixed;inset:0;z-index:7;background:#040b13b8;animation:mendunkel .2s ease both}
 #ebenen,#rahmen.voll #ebenen{position:fixed;top:auto;left:0;right:0;bottom:0;z-index:8;width:auto;max-width:none;max-height:88dvh;padding-bottom:max(var(--a4),env(safe-area-inset-bottom));border-width:1px 0 0;border-radius:var(--r3) var(--r3) 0 0;animation-name:blattauf;transition:transform var(--ruhig)}
 #ebenen .fkopf{padding:20px 6px 4px 28px;background:var(--p1)}
 .ebs{grid-template-columns:minmax(0,1fr);gap:var(--a4)}#ebAn:before{left:12px;right:12px;top:-8px;bottom:auto;width:auto;height:1px}
 #ebenen label,#ebenen .ebk button{min-height:44px}
 #ebenen .zoomz{gap:var(--a2);margin:0 12px var(--a2)}#ebenen .ebk .zoomz button{justify-content:center;border:1px solid var(--haar)}
-/* Meldung: über dem Knopf unten, nie unter dem Kopf */
-#rahmen #toast{position:fixed;top:auto;bottom:calc(76px + env(safe-area-inset-bottom));left:var(--a3);right:var(--a3);width:auto;max-width:none;transform:none;animation-name:toastunten}
-@keyframes toastunten{from{opacity:0;transform:translateY(8px)}}
-#rahmen:not(.voll) #stadt:has(#toast:not([hidden])){z-index:31}
-#rahmen.voll.tafel #toast{bottom:calc(var(--blatt,43dvh) + 88px)}   /* im Vollbild über der Tafel, nie auf ihr: sonst nimmt die Stadt ihr den Finger weg */
 #tourBar{padding-left:12px}
 /* Haus: Die Stationen tragen nur ihre Zahl, darüber steht der Raum, in dem man ist */
 #innenKopf{padding:12px var(--a4) 0}#innenKopf .mini{min-height:44px;margin-block:-6px}#innenKopf .knopf{min-height:44px}.haustabs button{min-height:40px}
