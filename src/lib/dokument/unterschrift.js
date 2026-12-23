@@ -357,8 +357,10 @@ export function darfZoneUnterschreiben(zone, person, dokument, einsaetze = [], {
   // LN-Manager qui en a pris la responsabilité, et sa décision est tracée.
   // La libération est celle de CETTE version : un brouillon modifié après
   // coup perd la sienne (ablage.js), et le blocage revient.
+  // 23.12.2026 · la zone du BUREAU n'attend pas la Freigabe : un LN Büro ne se libère qu'APRÈS cette signature
+  // (`bueroFreigabeRefus`). Les deux règles ensemble l'empêchaient d'être signé et libéré dès qu'un point manquait.
   const offen = offenePflicht(d);
-  if (offen.length && !letzteFreigabe(d)) return refus("pflicht_vor_unterschrift", { felder: offen.map((o) => o.label) }); if (dokUnterschriftNachFreigabeAn() && istLnwVorlage(d.vorlage) && !letzteFreigabe(d) && [RECHT_ART.ZEILE, RECHT_ART.FUNKTION].includes(zone && zone.recht && zone.recht.art)) return refus("freigabe_vor_unterschrift");   // P76 · QCM K10.6b (AN dokument:unterschrift_nach_freigabe ; retire un geste, donc AUS) : le MITARBEITER (zone ligne, zone Sakra) signe un LN seulement après la Freigabe du LN-Management ; Kunde et zones Büro comme hier
+  if (offen.length && zone.id !== BUERO_ZONE_ID && !letzteFreigabe(d)) return refus("pflicht_vor_unterschrift", { felder: offen.map((o) => o.label) }); if (dokUnterschriftNachFreigabeAn() && istLnwVorlage(d.vorlage) && !letzteFreigabe(d) && [RECHT_ART.ZEILE, RECHT_ART.FUNKTION].includes(zone && zone.recht && zone.recht.art)) return refus("freigabe_vor_unterschrift");   // P76 · QCM K10.6b (AN dokument:unterschrift_nach_freigabe ; retire un geste, donc AUS) : le MITARBEITER (zone ligne, zone Sakra) signe un LN seulement après la Freigabe du LN-Management ; Kunde et zones Büro comme hier
   // 04.11.2026 · AUD-D08-401 (Business-Audit) — UN ENTWURF SE SIGNAIT. Mesuré
   // sur Staging : deux LNW « Entwurf », jamais libérés ni envoyés, portaient la
   // signature de la Sakra (anomalie « LNW — versions » de la simulation). Le

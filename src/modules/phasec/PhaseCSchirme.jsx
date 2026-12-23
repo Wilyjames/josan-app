@@ -19,7 +19,7 @@
 //  les Stammdaten (section 4A). Les monter ici les aurait déracinées de
 //  leur module.
 // ============================================================
-import { useBueroProjekte } from "../ln/useBueroProjekte.js"; import { lnwVarianteFuerDokument } from "../ln/projektBuero.js";   // OF-1 (03.12, AUS)
+import { useBueroProjekte } from "../ln/useBueroProjekte.js"; import { lnwVarianteFuerDokument, bueroProjektFuerDokument } from "../ln/projektBuero.js";   // OF-1 (03.12, AUS)
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { tt } from "../../i18n.js";
@@ -738,7 +738,7 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
     const r = await dokumentAblage.freigeben(id, {
       von: akteur, gabarit: gabaritVon(dok) || null,
       einsaetze: (dok && einsaetzeVon(dok)) || null, empfaenger: dokEmpfaenger || null,
-      profile: null, ...o,
+      profile: null, bueroProjekt: bueroProjektFuerDokument(dok, bueroProjekte), ...o,
     });
     frisch(); await zurUnterschriftMelden(r, { empfaenger: dokEmpfaenger || null });   // AUD E6 ③ (05.11.2026) : la libération sonne chez les destinataires de la Fassung
     return r;
@@ -891,6 +891,7 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
         onTeilen={teilenGeste}
         onAppSenden={appSendenGeste}
         empfaenger={dokEmpfaenger}
+        bueroProjekt={bueroProjektFuerDokument(dokument, bueroProjekte)}
         darfSenden={kannSenden}
         /* Wortlaut 263 ② : le Leistungsnachweis-Manager corrige à la main
            avant l'envoi. L'écran de saisie ne paraît que pour un
