@@ -97,6 +97,12 @@ export const FAUL_KLEIN = [
   "/src/modules/audit/components/MaNkErklaerungen.jsx", "/src/modules/einsatzsteuerung/components/WochePruefen.jsx",
   "/src/modules/assistent/components/AssistentFrageSpaet.jsx", "/src/modules/kennzahlenSchirm/KennzahlenSchirm.jsx",
   "/src/modules/phasec/PlanVeraltetLeiste.jsx", "/src/modules/einsatzsteuerung/components/SaatPanel.jsx", "/src/modules/einsatzsteuerung/components/ImportVorschau.jsx"];
+/** Z4 (23.12.2026) : le module des composants du bureau (scripts/lib/ma-leicht.mjs, TEILE), il n'existe que sous l'interrupteur de build. */
+export const BUERO_TEILE = "/src/legacy/bueroTeile.gebaut.js";
+/** Même interrupteur : chargés à la demande par le démarrage, mais fondus jusqu'ici dans `geteilt` (≈ 430 Ko gz) — le moteur des Abläufe (laufTakt1221 : au plus tôt
+ *  20 s après l'ouverture ; pontHoerer : à la clé) et l'assistant (maStartVorladen : quand « Heute » est debout). */
+export const LAUF_WURZELN = ["/src/lib/vernetzung/lauf.js", "/src/lib/vernetzung/ausfuehren.js", "/src/lib/vernetzung/pont.js"];
+export const FRAGE_WURZEL = "/src/modules/assistent/components/AssistentFrage.jsx";
 /** Stil-Tokens : von `main.jsx` UND `styles.js` gebraucht — im stabilen Chunk, damit `stil` nicht `index` importiert. */
 export const STIL_TOKENS = /\/src\/styles\/tokens\.js$/;
 export const STIL = /\/src\/(styles\.js|styles\/tablet\.js)$/;
@@ -127,8 +133,10 @@ export function bootPlan(ids, info, startDazu = START_DAZU, huelleDazu = HUELLE_
   const start = new Set();
   for (const id of ids) if (info(id) && info(id).isEntry) huelleVon(id, info, start);
   for (const s of startDazu) for (const id of ids) if (norm(id).endsWith(s)) huelleVon(id, info, start);
+  // Z4 (23.12.2026) : sous perf:ma_leicht_1223 seulement (le module du bureau existe) — ce que START charge plus tard, à la demande, sort de la Hülle.
+  const leicht = [...ids].some((id) => norm(id).endsWith(BUERO_TEILE)), am = (liste) => (id) => liste.some((e) => norm(id).endsWith(e)), spaet = am([BUERO_TEILE, ...LAUF_WURZELN, FRAGE_WURZEL]);
   const huelle = new Set(start);
-  for (const id of start) for (const d of (info(id) && info(id).dynamicallyImportedIds) || []) huelleVon(d, info, huelle);
+  for (const id of start) for (const d of (info(id) && info(id).dynamicallyImportedIds) || []) if (!leicht || !spaet(d)) huelleVon(d, info, huelle);   // Z4 (23.12) : le bureau a son morceau
   for (const h of huelleDazu) for (const id of ids) if (norm(id).endsWith(h)) huelleVon(id, info, huelle);
   // geteilt-ma (PR-ma-l-04) : hors Hülle, src seulement, un module de la Hülle statique d'un écran MA qui est partagé
   // — par ≥ 2 écrans MA, importé aussi hors de ces écrans, ou chargé aussi par import() —, plus les écrans de MA_EIGEN eux-mêmes. Le compte
@@ -160,19 +168,23 @@ export function bootPlan(ids, info, startDazu = START_DAZU, huelleDazu = HUELLE_
     }
     for (const id of [...ziel]) for (const x of huelleVon(id, info)) if (frei(x)) ziel.add(x);
   };
-  geteiltVon(maSpaet, maSpaetGeteilt); geteiltVon(mzWurzeln, mzGeteilt);
-  return { start, huelle, ma, maGeteilt, maSpaetGeteilt, mzGeteilt };
+  geteiltVon(maSpaet, maSpaetGeteilt);
+  // Z4 (23.12.2026, même interrupteur) : trois morceaux fermés, chacun sans ce qu'un précédent tient déjà. Sous AUS : vides, aucun fichier.
+  const vergeben = new Set(), eigenVon = (wurzeln) => { const s = new Set(); if (leicht) for (const w of ids) if (am(wurzeln)(w)) for (const x of huelleVon(w, info)) if (frei(x) && !vergeben.has(x)) s.add(x); for (const x of s) vergeben.add(x); return s; };
+  const frage = eigenVon([FRAGE_WURZEL]), lauf = eigenVon(LAUF_WURZELN), buero = eigenVon([BUERO_TEILE]);   // l'ordre compte : le téléphone du Mitarbeiter prend l'assistant et le moteur après « Heute », sans tirer le bureau
+  geteiltVon(mzWurzeln, mzGeteilt); for (const x of vergeben) mzGeteilt.delete(x);
+  return { start, huelle, ma, maGeteilt, maSpaetGeteilt, mzGeteilt, frage, buero, lauf };
 }
 
 /** Plugin + Gruppen, die denselben Plan teilen. Ohne Graph (z. B. in einer Bank, die nur die Config liest) bleiben die Mengen leer. */
 export function chunkPlan({ startDazu = START_DAZU, huelleDazu = HUELLE_DAZU, maDazu = MA_DAZU, maEigen = MA_EIGEN } = {}) {
-  let plan = { start: new Set(), huelle: new Set(), ma: new Set(), maGeteilt: new Set(), maSpaetGeteilt: new Set(), mzGeteilt: new Set() };
+  let plan = { start: new Set(), huelle: new Set(), ma: new Set(), maGeteilt: new Set(), maSpaetGeteilt: new Set(), mzGeteilt: new Set(), frage: new Set(), buero: new Set(), lauf: new Set() };
   const exportAn = typeof process !== "undefined" && !!process.env && process.env.VITE_PERF_VENDOR_EXPORT_1216 === "an";
   const mzAn = typeof process !== "undefined" && !!process.env && process.env.VITE_PERF_MZ_SCHNELL_1218 === "an";   // VITESSE 4 · V2-MZ : interrupteur de BUILD, AUS par défaut (« an » seul)
   const plugin = {
     name: "k4-chunk-plan",
     apply: "build",
-    buildStart() { plan = { start: new Set(), huelle: new Set(), ma: new Set(), maGeteilt: new Set(), maSpaetGeteilt: new Set(), mzGeteilt: new Set() }; },
+    buildStart() { plan = { start: new Set(), huelle: new Set(), ma: new Set(), maGeteilt: new Set(), maSpaetGeteilt: new Set(), mzGeteilt: new Set(), frage: new Set(), buero: new Set(), lauf: new Set() }; },
     buildEnd() {
       const ids = [...this.getModuleIds()];
       plan = bootPlan(ids, (id) => this.getModuleInfo(id), startDazu, huelleDazu, maDazu, maEigen, mzAn ? MZ_WURZELN : [], MA_SPAET);
@@ -198,6 +210,8 @@ export function chunkPlan({ startDazu = START_DAZU, huelleDazu = HUELLE_DAZU, ma
     // passe AVANT geteilt-spaet, sinon geteilt-spaet la prendrait avec lui.
     { name: "geteilt-ma", test: (id) => plan.maGeteilt.has(id), priority: 12 },
     { name: "geteilt-ma-spaet", test: (id) => plan.maSpaetGeteilt.has(id), priority: 11.5 },
+    // Z4 (23.12, perf:ma_leicht_1223) : trois groupes vides sous AUS (aucun fichier)
+    { name: "geteilt-frage", test: (id) => plan.frage.has(id), priority: 11.3 }, { name: "geteilt-lauf", test: (id) => plan.lauf.has(id), priority: 11.2 }, { name: "geteilt-buero", test: (id) => plan.buero.has(id), priority: 11.1 },
     ...(mzAn ? [{ name: "geteilt-mz", test: (id) => plan.mzGeteilt.has(id), priority: 11 }] : []),   // VITESSE 4 · V2-MZ (AN seulement) : AVANT geteilt-spaet, même raison d'ordre que geteilt-ma
     { name: "geteilt-spaet", test: (id) => SRC.test(norm(id)) && !NM.test(id), priority: 10, minShareCount: 2 },   { name: "demodata", test: (id) => /\/src\/lib\/demo\/[^/]+\.demodata\.js$/.test(norm(id)), priority: 5 },   // CHUNK-PLAN 39 (M2.chef-serveur-2, jeton M4 …rgkb) : les semis de démo en UN fichier (14 → 1), APRÈS geteilt-spaet : il ne prend que les restes
     { name: "faul-klein", test: (id) => FAUL_KLEIN.some((k) => norm(id).endsWith(k)), priority: 4 },   // Q11 (13.12) : 14 petits morceaux à la demande en un fichier (14 → 1), APRÈS demodata : il ne prend que les restes
