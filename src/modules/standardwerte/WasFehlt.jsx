@@ -39,7 +39,7 @@ function Feld({ start = "", name, einheit = "", pruefen, speichern, falsch, text
     <form className="rowbtns" onSubmit={async (e) => { e.preventDefault(); if (w == null || laeuft) return; setLaeuft(true); try { await speichern(w); } finally { setLaeuft(false); } }}>
       <input className="inp" style={{ maxWidth: "14rem" }} value={t} inputMode={einheit ? "decimal" : "tel"} aria-label={`${name}${einheit ? ` (${einheit})` : ""}`} aria-invalid={t.trim() && w == null ? true : undefined} onChange={(e) => setT(e.target.value)} />
       {einheit && <span className="fns">{einheit}</span>}
-      <button type="submit" className="btn-ghost sm" disabled={w == null || laeuft}>{tt(text)}</button>
+      <button type="submit" className="btn-ghost sm" disabled={w == null || laeuft} title={w == null ? tt(t.trim() ? falsch : "Dieses Feld ist noch leer.") : undefined}>{tt(text)}</button>
       {t.trim() && w == null ? <span className="fns" role="status">{tt(falsch)}</span> : null}
     </form>
   );
