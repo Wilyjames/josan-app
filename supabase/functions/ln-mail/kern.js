@@ -50,8 +50,8 @@ export function inhaltSchluessel(projektKey, periodeSchluessel, lns) {
 }
 
 // ---------------------------------------------------------------- Absender, Empfänger, Lage (P5 23.12 : src/…/lnMailLage.js, lus aussi par l'écran)
-import { absenderWaehlen, empfaengerWaehlen, projektLage, laufErgebnis, gleicheListe, darfAlleine, eindeutigeNamen } from "../../../src/modules/projekte/lnVersand/lnMailLage.js";
-export { absenderWaehlen, empfaengerWaehlen, projektLage, laufErgebnis, gleicheListe, darfAlleine, eindeutigeNamen };
+import { absenderWaehlen, empfaengerWaehlen, projektLage, laufErgebnis, gleicheListe, darfAlleine, jaGilt, lnMarke, wegSatz, eindeutigeNamen } from "../../../src/modules/projekte/lnVersand/lnMailLage.js";
+export { absenderWaehlen, empfaengerWaehlen, projektLage, laufErgebnis, gleicheListe, darfAlleine, jaGilt, lnMarke, wegSatz, eindeutigeNamen };
 
 /** Les parties d'un envoi : pièces dans l'ordre, ≤ TEIL_MAX_B64 de base64 par partie. Une pièce seule trop grande → null. */
 export function anhangTeile(anhaenge, max = TEIL_MAX_B64) {

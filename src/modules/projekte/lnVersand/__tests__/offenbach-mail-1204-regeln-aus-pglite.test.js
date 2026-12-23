@@ -82,6 +82,7 @@ const FAELLE = {
   "D-C3-2 (Termin bloqué : aucun destinataire)": async () => {
     montag(); await nur(PK);
     await w.q("update public.ln_mail_einstellungen set an = '{}' where projekt_key = '*'");
+    await w.q("update public.ln_mail_einstellungen set bestaetigt_am = now(), bestaetigt_weg = null where projekt_key = $1", [PK.id]);   // P4 23.12 : un réglage changé fait tomber le oui ; ici une personne a confirmé de nouveau
     return [await w.dienst()];
   },
   "D-C3-3 (jeton Microsoft 401)": async () => {

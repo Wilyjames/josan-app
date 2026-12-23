@@ -43,17 +43,20 @@ describe("Stand des Versands", () => {
       await page.close();
     }, 180000);
     it(`${width} : le oui sous la liste ouverte, avec cette liste`, async () => {
-      const page = await oeffnen(width, "&lage=bereit"); const lage = page.locator("[data-anker='ln-versand.lage']");
+      const page = await oeffnen(width, "&lage=bereit&weg=1"); const lage = page.locator("[data-anker='ln-versand.lage']");
       expect(await lage.locator("[data-anker='ln-versand.bestaetigen']").count()).toBe(0);
       await lage.getByRole("button", { name: /Liste ansehen/ }).click();
       const t = await lage.innerText();
-      for (const x of ["K-2026-0001 (14.12.)", "bauueberwachung@example.com", "Danach gehen sie am nächsten Termin raus: 28.12. 08:00."]) expect(t).toContain(x);
+      for (const x of ["K-2026-0001 (14.12.)", "bauueberwachung@example.com", "Danach gehen sie am nächsten Termin raus: 28.12. 08:00.", "Neu bestätigen, weil Empfänger (An) geändert wurde.",
+        "Absender: z1@example.com · Vertretung: z2@example.com", "Ja für diese Woche: nur die LN dieser Liste gehen raus.", "Ja, auch künftig: auch jeder spätere freigegebene LN dieses Projekts geht ohne neue Frage raus."]) expect(t).toContain(x);
       expect(await mass(page)).toEqual({ breit: 0, klein: [] });
       await bild(page, `lage-ja-${width}`);
       await lage.locator("[data-anker='ln-versand.bestaetigen']").click();
       await page.waitForFunction(() => window.__rufe.some((r) => r.aktion === "bestaetigen"));
+      await lage.locator("[data-anker='ln-versand.bestaetigen-immer']").click();
+      await page.waitForFunction(() => window.__rufe.some((r) => r.art === "immer"));
       const rufe = await page.evaluate(() => window.__rufe.filter((r) => r.aktion !== "lage"));
-      expect(rufe).toEqual([{ aktion: "bestaetigen", projekt_key: "p-muster", gesehen: ["a:1", "b:1"] }]);
+      expect(rufe).toEqual(["einmal", "immer"].map((art) => ({ aktion: "bestaetigen", projekt_key: "p-muster", art, gesehen: ["a:1", "b:1"], stand: "banc" })));
       await page.close();
     }, 180000);
   }

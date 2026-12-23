@@ -16,8 +16,8 @@
 //   utilisateur (JWT + sonder.ln_mail_senden) : vorschau { projekt_key, tag? } (aucun envoi) ;
 //     senden { projekt_key, tag?, text? } (envoi manuel des freigegeben pas encore partis) ;
 //     erneut { projekt_key, tag?, grund } (renvoi motivé) ; testmail { adresse } ; eingang (lecture des retours) ;
-//     lage (P5 23.12 : ce qui manque, projet par projet ; lecture seule) ; bestaetigen { projekt_key, gesehen } (le oui d'une
-//     personne : sans lui, le tic n'envoie RIEN tout seul).
+//     lage (P5 23.12 : ce qui manque, projet par projet ; lecture seule) ; bestaetigen { projekt_key, art, gesehen, stand }
+//     (le oui d'une personne, art « einmal » = les LN vus, « immer » = aussi les suivants : sans lui, le tic n'envoie RIEN tout seul).
 // JOURNAL : ids, statuts, nombres — jamais une adresse, un nom, un secret ou un contenu.
 
 import { createClient } from "npm:@supabase/supabase-js@2";
@@ -80,7 +80,8 @@ async function kontext(sb: SB) {
 function projektSicht(p: Obj, e: Obj | undefined) {
   const anrs = Array.isArray(p.anrs) ? p.anrs.map((a: unknown) => String(a).trim()).filter(Boolean) : [];
   return { key: String(p.id), name: String(p.titel || ""), anrs, unterschriftVorFreigabe: p.unterschrift_vor_freigabe !== false, lnBuchstabe: String(p.ln_buchstabe || ""),   // M3 AUDIT C1 : le message « ohne Nummer » dit la bonne cause
-    bestaetigt: !!(e && e.bestaetigt_am),   // P5 23.12 : colonne absente ou vide = pas de oui = rien ne part tout seul
+    bestaetigt: !!(e && e.bestaetigt_am && !Array.isArray(e.bestaetigt_lns)),   // P5 23.12 : colonne absente ou vide = pas de oui = rien ne part tout seul
+    jaLns: e && e.bestaetigt_am && Array.isArray(e.bestaetigt_lns) ? e.bestaetigt_lns : null, jaWeg: (e && e.bestaetigt_weg) || null,   // P4 23.12 : oui pour ces LN seulement ; ce qui a fait tomber un oui (déclencheurs en base)
     anummer: anrs.join(", ") || String(p.pnr || ""), baustelle: Array.isArray(p.baustellen) ? p.baustellen.join(", ") : "",
     einstellungen: e ? { zustaendig: e.zustaendig, vertretung: e.vertretung, empfaenger: { an: e.an, cc: e.cc, bcc: e.bcc },
       betreff: e.betreff, text: e.text, aktiv: e.aktiv === true } : { aktiv: false }, plan: { ...(e && e.plan) } };
@@ -240,6 +241,8 @@ async function gesendetIn(sb: SB, projektKey: string, periode: string): Promise<
 
 /** P5 23.12 — L'état de chaque projet Büro (actif ou non), avec le code même de l'envoi. Lecture seule, aucun appel Microsoft. */
 async function lageLesen(sb: SB, env: Obj, r1204: Obj, nurKey: string | null = null) {
+  // l'empreinte des réglages d'abord : changés entre les deux lectures, le oui est refusé, jamais donné pour autre chose que ce qui est montré
+  const { data: staende } = await sb.rpc("ln_mail_ja_staende");
   const { buero, global: g, proEinst, abs } = await kontext(sb);
   const global = globalSicht(g); const jetzt = new Date();
   const sichten = buero.map((x) => projektSicht(x, proEinst.get(String(x.id)) as Obj | undefined));
@@ -265,7 +268,8 @@ async function lageLesen(sb: SB, env: Obj, r1204: Obj, nurKey: string | null = n
       perioden.push({ periode: K.periodeVonTag(lns[0].tag, plan.periode), marke: marke.get(s) || null, gesendet: 0, lns, abgewiesen: [], alt: true } as Obj as typeof perioden[0]);
     }
     const signiert = r1204.signaturPflicht ? await signiertLesen(sb, [...alle, ...alt].filter((l: Obj) => l.freigegeben && !l.versand)) : null;
-    out.push(K.projektLage({ projekt, global, absender: abs, perioden, signiert, regeln: r1204, eingerichtet: K.graphBereit(env), jetzt }));
+    out.push({ ...K.projektLage({ projekt, global, absender: abs, perioden, signiert, regeln: r1204, eingerichtet: K.graphBereit(env), jetzt }),
+      stand: (staende || []).find((x: Obj) => x.projekt_key === projekt.key)?.stand || null });
   }
   return out;
 }
@@ -305,7 +309,7 @@ async function faellig(sb: SB, env: Obj, r1204: Obj = {}) {
       for (const vid of [...new Set(lns.filter((l: Obj) => l.versand === "fehler").map((l: Obj) => l.versand_id))]) {
         const { data: vk } = await sb.from("ln_mail_versand").select("art,versuche").eq("id", vid).maybeSingle();
         if (!vk || vk.versuche >= 6) continue;
-        if (!K.darfAlleine(projekt, vk.art)) { wartetAufJa += lns.filter((l: Obj) => l.versand_id === vid).length; continue; }   // P5 23.12
+        if (!K.darfAlleine(projekt, vk.art, lns.filter((l: Obj) => l.versand_id === vid))) { wartetAufJa += lns.filter((l: Obj) => l.versand_id === vid).length; continue; }   // P5 23.12
         // M10-C5 D-C3-4 (clé ln:mail_regeln_1204, M40-CB ; AUS = hier) : un « Erneut senden » RÉUSSI de chaque LN de cet envoi l'a remplacé — pas de reprise (sinon le LN part deux fois)
         if (r1204.mailRegeln) {
           const teil = lns.filter((l: Obj) => l.versand_id === vid);
@@ -330,22 +334,24 @@ async function faellig(sb: SB, env: Obj, r1204: Obj = {}) {
           p_daten: { projekt: projekt.key, periode: periode.schluessel, von: periode.von } });
         continue;
       }
-      if (e.senden && !K.darfAlleine(projekt, e.art)) {   // P5 23.12 : personne n'a encore vu et confirmé — rien ne part, on le dit
+      const frei = offen.filter((l: Obj) => K.jaGilt(projekt, l));   // P4 23.12 : un oui « pour cette liste » n'emmène pas les LN arrivés après lui
+      if (e.senden && frei.length < offen.length) {   // P5 23.12 : personne n'a encore vu et confirmé — rien ne part, on le dit
         out.push({ projekt: projekt.key, periode: periode.schluessel, ok: false, grund: "bestaetigung" });
-      } else if (e.senden) {
-        const r = await versenden(sb, env, { projekt, global, abs, periode, lns: offen, art: e.art, r1204 });
+      }
+      if (e.senden && frei.length) {
+        const r = await versenden(sb, env, { projekt, global, abs, periode, lns: frei, art: e.art, r1204 });
         out.push({ projekt: projekt.key, periode: periode.schluessel, ...r });
         // M10-C5 D-C3-2 (clé ln:mail_regeln_1204, M40-CB ; AUS = hier) : un réglage manquant ne fait plus échouer le Termin en silence — cloche au LN-Management, retirée au prochain envoi réussi
         const einstSchluessel = `einst|${glSchluessel}`.slice(0, 200);
         if (r1204.mailRegeln) {
           if (!r.ok && (r.grund === "kein_absender" || r.grund === "keine_empfaenger"))
             await sb.rpc("ln_mail_glocke", { p_art: "fehler", p_schluessel: einstSchluessel, p_titel: "LN-Versand nicht möglich",
-              p_text: `${projekt.name} · ${periode.zeitraum}: ${MELDUNG[r.grund]} ${offen.length} freigegebene LN warten. Einstellungen im LN-Versand prüfen, dann « Jetzt versenden ».`,
+              p_text: `${projekt.name} · ${periode.zeitraum}: ${MELDUNG[r.grund]} ${frei.length} freigegebene LN warten. Einstellungen im LN-Versand prüfen, dann « Jetzt versenden ».`,
               p_daten: { projekt: projekt.key, periode: periode.schluessel, grund: r.grund } });
           else if (r.ok) await sb.rpc("ln_mail_glocke_zurueck", { p_art: "fehler", p_schluessel: einstSchluessel });
         }
       }
-      if (!projekt.bestaetigt && (e.markieren === "gelaufen" || ["gelaufen", "nachgeholt"].includes(String(marke.get(periode.schluessel) || "")))) wartetAufJa += offen.length;   // P5 23.12 : à chaque passage, pas seulement au Termin
+      if (!projekt.bestaetigt && (e.markieren === "gelaufen" || ["gelaufen", "nachgeholt"].includes(String(marke.get(periode.schluessel) || "")))) wartetAufJa += offen.length - frei.length;   // P5 23.12 : à chaque passage, pas seulement au Termin
       // LN pas encore freigegeben d'une période dont le Termin a eu lieu : cloche « fehlt » (mise à jour), retirée quand plus rien ne manque
       const m = marke.get(periode.schluessel) || e.markieren;
       if (m === "gelaufen" || m === "nachgeholt") {
@@ -359,7 +365,7 @@ async function faellig(sb: SB, env: Obj, r1204: Obj = {}) {
     // P5 23.12 : une cloche par projet et par Termin tant que des LN attendent le oui d'une personne (retirée par « bestaetigen »)
     if (!projekt.bestaetigt && perioden.length) {
       if (wartetAufJa) await sb.rpc("ln_mail_glocke", { p_art: "fehler", p_schluessel: jaSchluessel(projekt.key, perioden[0].schluessel), p_titel: "LN-Versand wartet auf eine Bestätigung",
-        p_text: `${projekt.name}: ${wartetAufJa} freigegebene LN sind bereit und wurden nicht gesendet. Im LN-Versand die Liste ansehen und bestätigen.`,
+        p_text: `${projekt.name}: ${wartetAufJa} freigegebene LN sind bereit und wurden nicht gesendet. ${K.wegSatz(projekt.jaWeg)} Im LN-Versand die Liste ansehen und bestätigen.`.replace(/ {2,}/g, " "),
         p_daten: { projekt: projekt.key, anzahl: wartetAufJa } });
       else await sb.rpc("ln_mail_glocke_zurueck", { p_art: "fehler", p_schluessel: jaSchluessel(projekt.key, perioden[0].schluessel) });
       if (perioden[1]) await sb.rpc("ln_mail_glocke_zurueck", { p_art: "fehler", p_schluessel: jaSchluessel(projekt.key, perioden[1].schluessel) });
@@ -457,6 +463,7 @@ const MELDUNG: Record<string, string> = {
   keine_empfaenger: "Keine Empfänger eingetragen.",
   berechtigung: "Diese Adresse ist für den Versand nicht freigegeben.",
   unvollstaendig: "Erst die fehlenden Einstellungen ergänzen, dann bestätigen.",   // P5 23.12
+  stand_geaendert: "Empfänger, Absender oder Termin haben sich geändert. Bitte neu ansehen und dann bestätigen.",   // P4 23.12
   liste_geaendert: "Die Liste hat sich geändert. Bitte neu ansehen und dann bestätigen.",
   nicht_gespeichert: "Die Bestätigung wurde nicht gespeichert.",
   nichts: "Keine freigegebenen Leistungsnachweise in diesem Zeitraum.",
@@ -535,11 +542,16 @@ Deno.serve(async (req: Request) => {
       if (!l) return antworten({ ok: false, grund: "projekt" }, 404);
       if (!l.bereit) return antworten({ ok: false, grund: "unvollstaendig", meldung: MELDUNG.unvollstaendig });
       if (!Array.isArray(b.gesehen) || !K.gleicheListe(b.gesehen, l.wartend)) return antworten({ ok: false, grund: "liste_geaendert", meldung: MELDUNG.liste_geaendert });
-      const { data: ja, error: je } = await sb.rpc("ln_mail_bestaetigen", { p_projekt_key: l.key, p_von: uid });
-      if (je || ja !== true) return antworten({ ok: false, grund: "db", meldung: MELDUNG.nicht_gespeichert });
+      const einmal = b.art === "einmal";
+      if (!einmal && b.art !== "immer") return antworten({ ok: false, grund: "form", meldung: MELDUNG.liste_geaendert }, 400);
+      const vor = l.wartend.filter((x: Obj) => !x.nur_hand).map(K.lnMarke);   // « einmal » : les LN vus qui partiraient tout seuls
+      if (einmal && !vor.length) return antworten({ ok: false, grund: "liste_geaendert", meldung: MELDUNG.liste_geaendert });
+      const { data: ja, error: je } = b.stand ? await sb.rpc("ln_mail_bestaetigen", { p_projekt_key: l.key, p_von: uid, p_stand: String(b.stand), p_lns: einmal ? vor : null }) : { data: "stand", error: null };
+      if (!je && ja === "stand") return antworten({ ok: false, grund: "stand_geaendert", meldung: MELDUNG.stand_geaendert });
+      if (je || ja !== "ok") return antworten({ ok: false, grund: "db", meldung: MELDUNG.nicht_gespeichert });
       for (const p of l.perioden.slice(0, 2)) await sb.rpc("ln_mail_glocke_zurueck", { p_art: "fehler", p_schluessel: jaSchluessel(l.key, p.schluessel) });
-      log({ ereignis: "bestaetigt", lns: l.wartend.length });
-      return antworten({ ok: true, projekt: l.key, anzahl: l.wartend.length });
+      log({ ereignis: "bestaetigt", art: b.art, lns: l.wartend.length });
+      return antworten({ ok: true, projekt: l.key, art: b.art, anzahl: einmal ? vor.length : l.wartend.length });
     }
     if (aktion === "eingang") {
       if (!bereit) return antworten({ ok: false, grund: "nicht_eingerichtet", meldung: MELDUNG.nicht_eingerichtet });

@@ -20,7 +20,7 @@ export function lageAusEinstellungen(d, buero, { mailRegeln = false, jetzt = new
     const l = projektLage({ projekt: { key: String(p.id), name: p.titel || String(p.id), bestaetigt: true, plan: (e && e.plan) || {},
       einstellungen: e ? { zustaendig: e.zustaendig, vertretung: e.vertretung, empfaenger: { an: e.an, cc: e.cc, bcc: e.bcc }, aktiv: e.aktiv === true } : { aktiv: false } },
     global, absender, perioden: null, regeln: { mailRegeln }, jetzt });
-    return { ...l, bestaetigt: null };   // le oui n'est pas jugé ici
+    return { ...l, bestaetigt: null, ja: null };   // le oui n'est pas jugé ici
   });
 }
 

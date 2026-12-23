@@ -40,9 +40,17 @@ export function gleicheListe(gesehen, wartend) {
   const b = [...new Set((Array.isArray(wartend) ? wartend : []).map(lnMarke))].sort();
   return a.length === b.length && a.every((x, i) => x === b[i]);
 }
-/** Le tic peut-il envoyer sans geste ? Un envoi qu'une personne a déclenché (manuell, erneut) garde sa reprise. */
-export function darfAlleine(projekt, art = "termin") {
-  return art === "manuell" || art === "erneut" || !!(projekt && projekt.bestaetigt);
+/** Ce LN est-il couvert par un oui ? `bestaetigt` = oui, aussi pour les suivants ; `jaLns` = oui pour ces « id:version » seulement. */
+export const jaGilt = (projekt, l) => !!(projekt && (projekt.bestaetigt || (Array.isArray(projekt.jaLns) && projekt.jaLns.includes(lnMarke(l)))));
+/** Le tic peut-il envoyer CES LN sans geste ? Un envoi qu'une personne a déclenché (manuell, erneut) garde sa reprise. */
+export function darfAlleine(projekt, art = "termin", lns = []) {
+  return art === "manuell" || art === "erneut" || !!(projekt && projekt.bestaetigt) || (lns.length > 0 && lns.every((l) => jaGilt(projekt, l)));
+}
+const WEG_TEXT = { an: "Empfänger (An)", cc: "Empfänger (CC)", bcc: "Empfänger (BCC)", absender: "Absender", termin: "Termin", aktiv: "Versand ein/aus" };
+/** « Neu bestätigen, weil … geändert wurde », ou "" : aucun oui n'est tombé. */
+export function wegSatz(weg) {
+  const l = (Array.isArray(weg) ? weg : []).map((x) => WEG_TEXT[x]).filter(Boolean);
+  return l.length ? `Neu bestätigen, weil ${l.join(", ")} geändert wurde${l.length > 1 ? "n" : ""}.` : "";
 }
 
 // où : { ort: "versand", reiter } = un onglet de cet écran ; "projekt" = le détail du projet ; "ln" = le LN-Management ; "it" = la Verwaltung
@@ -67,7 +75,7 @@ function absenderMangel(absender, wahl) {
 /** L'état d'UN projet.
  *  projekt / global : les vues de l'edge (projektSicht / globalSicht) ; perioden : [{ periode, marke, gesendet, lns, abgewiesen }],
  *  de la plus récente à la plus ancienne, ou null = LN non lus ; signiert : ids signés par le bureau, ou null = non lu.
- *  → { key, name, aktiv, bestaetigt, bereit, naechster, sofort, wartend, zahlen, maengel, perioden, empfaenger } */
+ *  → { key, name, aktiv, bestaetigt, ja (immer | einmal | null), einmal (LN qui partiraient seuls), bereit, naechster, sofort, wartend, zahlen, maengel, perioden, empfaenger, absender } */
 export function projektLage({ projekt, global = {}, absender = [], perioden = null, signiert = null, regeln = {}, eingerichtet = true, jetzt }) {
   const e = projekt.einstellungen || {};
   const g = regeln.mailRegeln ? global : {};
@@ -108,11 +116,18 @@ export function projektLage({ projekt, global = {}, absender = [], perioden = nu
     if (ohneSig.length) maengel.push({ ...mangel("ohne_signatur", EINZAHL(ohneSig.length, "1 freigegebener LN ist vom LN-Management nicht unterschrieben. Bis dahin wartet sein ganzer Zeitraum.", "{n} freigegebene LN sind vom LN-Management nicht unterschrieben. Bis dahin wartet ihr ganzer Zeitraum."), { ort: "ln" }), lns: kurzLn(ohneSig) });
     if (zahlen.fehler) maengel.push(mangel("fehler", EINZAHL(zahlen.fehler, "1 LN: der Versand ist fehlgeschlagen.", "{n} LN: der Versand ist fehlgeschlagen."), V("verlauf"), false));
   }
-  if (!projekt.bestaetigt) maengel.push(mangel("bestaetigung", "Noch niemand hat den automatischen Versand bestätigt.", { ort: "ja" }));
-  return { key: projekt.key, name: projekt.name, aktiv: e.aktiv === true, bestaetigt: !!projekt.bestaetigt, bereit: einrichtungOk,
+  // le oui : « immer », « einmal » (les LN vus), ou aucun ; un LN qui ne part que de la main n'en a pas besoin
+  const selbst = wartend.filter((l) => !l.nur_hand); const frei = selbst.filter((l) => jaGilt(projekt, l)).length;
+  const ja = projekt.bestaetigt ? "immer" : frei ? "einmal" : null;
+  const bestaetigt = ja === "immer" || (ja === "einmal" && frei === selbst.length);
+  if (!bestaetigt) maengel.push(mangel("bestaetigung", wegSatz(projekt.jaWeg)
+    || (ja ? EINZAHL(selbst.length - frei, "1 LN ist neu dazugekommen und noch nicht bestätigt.", "{n} LN sind neu dazugekommen und noch nicht bestätigt.")
+      : Array.isArray(projekt.jaLns) ? "Die Bestätigung galt nur für die damalige Liste. Für neue LN neu bestätigen."
+        : "Noch niemand hat den automatischen Versand bestätigt."), { ort: "ja" }));
+  return { key: projekt.key, name: projekt.name, aktiv: e.aktiv === true, bestaetigt, ja, einmal: selbst.length, bereit: einrichtungOk,
     naechster: e.aktiv === true ? naechsterTermin(plan, jetzt) : null, sofort: plan.nachtrag === "sofort",
     wartend: wartend.map((l) => ({ id: l.id, version: l.version, nummer: l.nummer || null, tag: l.tag, periode: l.periode, nur_hand: l.nur_hand })),
-    zahlen, maengel, empfaenger: { an: emp.an, cc: emp.cc, bcc: emp.bcc },
+    zahlen, maengel, empfaenger: { an: emp.an, cc: emp.cc, bcc: emp.bcc }, absender: { zustaendig: wahl.zustaendig || null, vertretung: wahl.vertretung || null },
     perioden: zeilen.map((p) => ({ schluessel: p.periode.schluessel, von: p.periode.von, zeitraum: p.periode.zeitraum, kw: p.periode.kw, marke: p.marke || null,
       gesendet: Number(p.gesendet) || 0, ln: (p.lns || []).length, wartend: (p.lns || []).filter(wartet).length })) };
 }
