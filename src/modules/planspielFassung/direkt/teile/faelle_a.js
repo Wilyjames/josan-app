@@ -4,6 +4,7 @@
 // d'heures en danger, puis le plus proche. Le reste est compté dans « weitere ». Une sorte absente ne donne aucun cas : rien d'inventé.
 // `rechnung` = ce que le Bauer du Rechenkern doit rejouer : ids (Schichten), ev (événements), kand (Schicht des candidats), wenn (supposition).
 import { kernMerk } from '../kern/merk.js'
+import { atem } from '../kern/atem.js'
 import { offeneSchichten, abwesendeSchichten, gemeldeteAbsagen, eiligZuerst, jeBaustelle, kennung, tageText, zahlwort, gross, zahl, de, plusTage, wochentag, zusagenOffen, absagen, tuevAbgelaufen, sonntagVon } from '../faelle/regeln.js'
 import { berlin, kwVon } from '../kontext.js'
 const JE_SORTE = 1, summe = (l, f) => Math.round(l.reduce((n, x) => n + (f(x) || 0), 0) * 10) / 10
@@ -12,12 +13,13 @@ const bed = (o) => ((o && o.bedingungen) || []).map((b) => ({ titel: b.titel, te
 /** Le chemin de l'app vers le Kasten d'une Schicht : /plan/kw52-2026/kasten-17 (l'année est celle de la semaine ISO). */
 export function kastenPfad(tag, eid) { const d = new Date(tag + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + 4 - (d.getUTCDay() || 7)); return `/plan/kw${kwVon(tag)}-${d.getUTCFullYear()}/kasten-${String(eid).split('|')[1]}` }
 
-export function faelleA({ FW, WO, SP, FUNKNAME, BAU, VORSCHLAG, HEUTEROT, LAGE, ZT, VERLAUF, ABSAGEMSG = null, heute, jetzt }) {
+/** Les cas, une sorte par étape : `schritte` dans l'ordre, puis `ergebnis` est complet. L'ordre et les calculs ne dépendent pas des pauses entre deux étapes. */
+export function faelleSchritte({ FW, WO, SP, FUNKNAME, BAU, VORSCHLAG, HEUTEROT, LAGE, ZT, VERLAUF, ABSAGEMSG = null, heute, jetzt }) {
   const { WK, elObj, bauId, ablaufKat, kandidaten, vl, ge, std, kombi, wannSg: wann } = FW, min = jetzt / 60000, eng = new Map(WO.welt.engagements.map((e) => [e.engagementId, e]))
   const offen = offeneSchichten(WO.welt, WK, heute, ZT.tagVon), aus = [], sig = (SP.signalVon('team_posten_ohne_loesung') || {}).name || null
   const dauer = (id) => std(eng.get(id).segment.bis - eng.get(id).segment.von), beginn = (x) => { const b = ZT.berlinTeile(x.von); return { text: `${de(b.tag)}, ${b.uhr} Uhr`, iso: `${b.tag}T${b.uhr}` } }
   const naechste = (g) => g.find((x) => x.von > min) || g[0], weitere = (alle, i) => (i === 0 && alle.length > 1 ? `${alle.length - 1} weitere ${alle.length === 2 ? 'Baustelle' : 'Baustellen'} dieser Art` : null)
-  const nichtGelesen = [], fall = (sorte, fn) => { try { fn() } catch (x) { nichtGelesen.push({ sorte, grund: String((x && x.message) || x) }) } }   // une sorte illisible se dit, elle n'emporte pas les autres
+  const nichtGelesen = [], schritte = [], fall = (sorte, fn) => schritte.push(() => { try { fn() } catch (x) { nichtGelesen.push({ sorte, grund: String((x && x.message) || x) }) } })   // une sorte illisible se dit, elle n'emporte pas les autres
   // 1 · niemand eingeteilt
   const gn = jeBaustelle(offen.niemand)
   fall('Niemand eingeteilt', () => gn.slice(0, JE_SORTE).forEach((g, i) => {
@@ -75,8 +77,10 @@ export function faelleA({ FW, WO, SP, FUNKNAME, BAU, VORSCHLAG, HEUTEROT, LAGE, 
       ersatz: kandidaten(id), optionen: k.optionen, ohneOption: k.kein, gesten: [{ name: 'Schicht besetzen', ziel: '/?ort=' + encodeURIComponent(kastenPfad(x.tag, id)) }], ereignisse: e.slice(-9), rechnung: { ids: [id], kand: id } })
   }))
   ausDrei({ aus, fall, FW, WO, BAU, VORSCHLAG, HEUTEROT, LAGE, ZT, heute, min, eng, beginn })
-  return { faelle: aus, nichtGelesen }
+  return { schritte, ergebnis: { faelle: aus, nichtGelesen } }
 }
+/** Tout d'un trait. */
+export function faelleA(o) { const s = faelleSchritte(o); for (const f of s.schritte) f(); return s.ergebnis }
 
 const zustandTuev = (o) => (o.bedingungen || []).map((b) => ({ titel: b.name, zustand: b.zustand })), nurWort = (n, e, m) => (n === 1 ? e : `${zahlwort(n)} ${m}`)
 /** Cas 3 à 6 (f3.js) : Zusage abgelehnt, Zusage fehlt, TÜV abgelaufen, kein passendes Fahrzeug. Un cas par sorte, le plus lourd ; sorte absente = aucun cas. */
@@ -139,6 +143,8 @@ export const teil = {
   name: 'faelle_a', braucht: ['FW', 'BAU', 'WO', 'SP', 'FUNKNAME', 'VERLAUF', 'VORSCHLAG', 'HEUTEROT'], gern: ['ABSAGEMSG'], liefert: ['FAELLE_A'], tabellen: [],   // tout vient des Teile nommés dans `braucht`
   async rechne(K) {
     const [merk, ZT, LAGE] = await Promise.all([kernMerk(K), import('../../../v2/kern/zeit.js'), import('../../../planspiel1215/host/plan1222/simkern/lage.js')])
-    return { FAELLE_A: faelleA({ FW: { ...K.FW, kernR: (e, o) => K.FW.kernR(e, { ...o, merk }) }, BAU: K.BAU, WO: K.WO, SP: K.SP, FUNKNAME: K.FUNKNAME, VERLAUF: K.VERLAUF, VORSCHLAG: K.VORSCHLAG, HEUTEROT: K.HEUTEROT, ABSAGEMSG: K.werte.get('ABSAGEMSG') || null, LAGE, ZT, heute: K.heute, jetzt: K.jetzt }) }
+    const luft = atem(); await luft(); const s = faelleSchritte({ FW: { ...K.FW, kernR: (e, o) => K.FW.kernR(e, { ...o, merk }) }, BAU: K.BAU, WO: K.WO, SP: K.SP, FUNKNAME: K.FUNKNAME, VERLAUF: K.VERLAUF, VORSCHLAG: K.VORSCHLAG, HEUTEROT: K.HEUTEROT, ABSAGEMSG: K.werte.get('ABSAGEMSG') || null, LAGE, ZT, heute: K.heute, jetzt: K.jetzt })
+    for (const f of s.schritte) { await luft(); f() }   // l'écran répond entre deux sortes
+    return { FAELLE_A: s.ergebnis }
   },
 }
