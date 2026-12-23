@@ -1,5 +1,7 @@
 # P4-LN-AUTO : lots prêts (branche `c4/app-ln-auto-1223`, base c8df5beecde)
 
+**ORDRE DE POSE : P5-MAIL-LN lot 1 (migration `20261223440000`, Edge `ln-mail`, app) AVANT le lot 1 d'ici.** Le lot 1 rend la libération possible à nouveau. Avec l'ancienne Edge, un LN libéré dans un projet bien réglé partirait seul au prochain Termin (lundi 28.12., 08:00 par défaut).
+
 ## Lot 1 · un LN Büro peut de nouveau être signé puis libéré · 22af77487d9 · PRÊT
 **Pourquoi rien n'arrivait à « freigegeben », prouvé sur la base inventée :**
 1. Signer (LN-Management) était refusé tant qu'une Pflichtangabe est ouverte et que le LN n'est pas libéré ; libérer était refusé tant que le bureau n'a pas signé. Aucun des deux gestes ne pouvait être le premier.
@@ -30,3 +32,14 @@ select vorlage, buero, zustand, count(*) as anzahl, count(*) filter (where numme
   from z group by 1, 2, 3 order by 2 desc, 1, 3;
 ```
 **`state:ln` ne peut pas dire « freigegeben »** : ses états sont hochgeladen, whatsapp, geprüft, excel, abgelehnt. C'est le dépôt papier. La Freigabe vit dans `state:dokumente`, la seule source que lit l'envoi par e-mail. Les 9 lignes sans état sont peut-être des choix « Papier / Vorbereitet » (clé finissant par `|lnart`) : à compter aussi.
+
+## Lot 2 · la facture confirmée se reprend d'un clic au Los · 82961bd24b3 · PRÊT, clé éteinte
+Avant : le LN-Management confirme la facture au Kasten, puis quelqu'un retape le même numéro au Los du projet. Après : à côté du LN « ohne Rechnung », un bouton « Rechnung <Nr.> übernehmen ». Seulement si une facture, et une seule, est confirmée pour ce LN ; jamais à la place d'un numéro déjà écrit ; rien sans clic.
+- Clé `projekte:abruf_rechnung_vorschlag_1223`, éteinte (fiche dans `docs/schalter/`). Aucune migration. Lexoffice n'est pas touché.
+- Fichiers : `lib/lv/lnRechnungVorschlag1223.js`, `AbrufRechnungVorschlag.jsx`, 2 lignes de `NachtragModellPanel.jsx` (P1 prévenu).
+
+## Lot 3 · le Postfach ne dit plus « versendet » pour un LN non libéré · a792bec377f · PRÊT
+Un LN Büro signé par le bureau s'affichait « versendet · wartet auf Unterschrift Bauüberwacher », même jamais libéré ni envoyé, avec « Fehlende Unterschrift anfordern » comme action. Personne ne pouvait voir qu'il manquait la libération. Maintenant : « Büro unterschrieben · Freigabe fehlt », action « Prüfen und freigeben … ». Libéré sans envoi noté au document : « freigegeben · wartet auf … » ; « versendet » seulement quand le document porte l'envoi.
+- Sans clé (phrase fausse). Un ancien banc (`of1-pdf-buero-1203`) attendait la phrase fausse sur un document non envoyé : son exemple est maintenant un document envoyé.
+
+**Tests des lots 2 et 3 :** la chaîne plan → LN → signature → libération → retour → acceptation → facture, par les vraies portes de l'app, UTC et Berlin ; `src/modules/projekte` 1 188, voisins du Postfach 620, tout vert, UTC. **Pas joués :** suite entière, bancs PGlite.
