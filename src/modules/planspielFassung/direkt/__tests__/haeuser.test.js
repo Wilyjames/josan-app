@@ -27,6 +27,11 @@ describe('planspielFassung · direkt · haeuser', () => {
     const w = welt(); w.BAU.verwaltung.m.nichtGelesen = ['Dokumente der Mitarbeiter', 'Schulungen']; w.BAU.verwaltung.m.hinweise = ['Hinweis.']
     const { D1 } = haeuserForm({ ...w, verdeckt: (t) => /^Dokumente/.test(t) }); expect(D1.h.verwaltung.ng).toEqual(['Schulungen']); expect(D1.h.verwaltung.x).toEqual(['Dokumente der Mitarbeiter: für dein Profil nicht sichtbar.', 'Hinweis.'])
   })
+  it('weitere Räume (PLUS) kommen hinter die eigenen, mit ihren Sachen; ohne PLUS bleibt das Haus gleich', () => {
+    const w = welt(), ohne = haeuserForm(w).D1, o = { id: 'geldweg:p1', art: 'projekt', name: 'Übungsprojekt', stufe: 'geldweg', zustand: 'offen', fuenf: { geplant: 'x' }, links: ['baustelle:Bau 1'] }
+    const { D1 } = haeuserForm({ ...w, PLUS: { finanzen: { stufen: [{ id: 'geldweg', name: 'Weg des Geldes', moebel: 'tresor', text: 'T', leer: 'L' }], objekte: [o] } } }), n = HAUS_LISTE.finanzen.r.length
+    expect(D1.def.finanzen.r).toEqual([...ohne.def.finanzen.r, ['Weg des Geldes', 'tresor']]); expect(D1.h.finanzen.r).toHaveLength(n + 1); expect(D1.o[D1.h.finanzen.r[n].d[0]]).toMatchObject({ n: 'Übungsprojekt', l: ['bs.1'] }); expect(D1.def.statistiker).toEqual(ohne.def.statistiker)
+  })
   it('hat die Form von muster/d1, und jede Verbindung zeigt auf etwas, das es gibt', () => {
     const { D1, KENN } = haeuserForm(welt())
     expect(Object.keys(D1)).toEqual(['bauStand', 'o', 'n', 'h', 'def', 'bs', 'ma', 'fz', 'achseBs', 'achseMa', 'bahn', 'bruecke']); expect(Object.keys(D1.h)).toEqual(Object.keys(HAUS_LISTE))

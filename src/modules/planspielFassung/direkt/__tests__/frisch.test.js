@@ -3,7 +3,7 @@ import { laufen } from '../lauf.js'
 import { kontextNeu } from '../kontext.js'
 import { dauerlaufNeu } from '../dauerlauf.js'
 import { deckt, schluesselVon, zeugeNeu } from '../frisch.js'
-import { leseFehlerMelden, leseFehlerFrei, _leseFehlerVergessen } from '../../../../lib/leseFehler.js'
+import { leseFehlerMelden, leseFehlerFrei, leseFehlerListe, _leseFehlerVergessen } from '../../../../lib/leseFehler.js'
 
 const J = Date.UTC(2026, 0, 5, 9), M = 60000, warte = (ms) => new Promise((r) => setTimeout(r, ms)), je = (b) => Object.fromEntries(b.map((e) => [e.name, e]))
 // Das Lager der App im Kleinen: fällt eine Lesung, kommt still die Kopie, und nur das Register weiß es (lib/storage.js#sGet)
