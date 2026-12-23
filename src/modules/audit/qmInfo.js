@@ -67,7 +67,7 @@ export function qmPunkte(lage, { jetzt = new Date() } = {}) {
       id: regel, gruppe, anzahl: n, einheit: n === 1 ? "Fall" : "Fälle",
       was: w ? `${n} ${w[n === 1 ? 0 : 1]}` : T(l[0].text), wen: [namen(wer), wo.length > 3 ? `${wo.length} Baustellen` : wo.join(", ")].filter(Boolean).join(" · "),
       seit: vorbei || (kommt && frist && frist < heute ? frist : ""), bis: kommt ? `${schicht ? "zur Schicht am " : ""}${kommt}` : frist && frist < heute ? (frist === vorbei ? "überfällig" : `überfällig seit ${frist}`) : frist, bisZeit: frist,
-      warum: gruende.length && gruende.length <= 2 ? gruende.join(" ; ") : T(r.ursache), folge: w ? w[2] : "",
+      warum: gruende.length && gruende.length <= 2 ? gruende.join(" ; ") : l.every((e) => e.zusammen) ? T((regelVon(l[0].zusammen[0].regel) || r).ursache) : T(r.ursache), folge: w ? w[2] : "",
       tun: { text: w ? w[3] : "Öffnen", dran: DROLE_LABEL[besitzer] || "", ziel: { e: l[0] } }, woher: w ? w[4] : "",
       eintraege: l.length === n ? zaehlbar(l.map((e) => ({ id: e.id, text: [T(e.person), sache(e), T(e.baustelle), de(e.tag)].filter(Boolean).join(" · ") || T(e.text), ziel: { e } }))) : [],
     };

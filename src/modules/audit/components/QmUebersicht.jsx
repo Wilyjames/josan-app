@@ -59,7 +59,7 @@ const ZEICHEN = { blitz: "⚡", kette: "⛓", info: "ℹ" }; /* un fait du serve
     <li className={`qmu-f qmu-${e.schwere || "info"}`} data-anker="qm.fakt"
       data-regel={e.regel} data-entscheidung={e.id} data-such-key={qmSchluessel(e)}>
       <span className="qmu-f-ic" aria-hidden="true">{ZEICHEN[e.ic] || e.ic}</span>
-      <span className="qmu-f-t">{tt(e.text)}</span>
+      <span className="qmu-f-t">{tt(e.text)}{(e.zusammen || []).map((x) => <span key={x.id} data-anker="qm.fakt.zusammen">{" · "}{tt(x.text)}</span>)}</span>
       {e.anzahl != null && e.anzahl > 1
         ? <span className="qmu-z" data-anker="qm.fakt.anzahl">{e.anzahl}</span>
         : null}

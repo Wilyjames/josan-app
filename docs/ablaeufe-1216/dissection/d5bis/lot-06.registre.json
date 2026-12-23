@@ -266,7 +266,7 @@
     [
      39,
      91,
-     "BandPremium: Modul-Band mit Zahlen (Punkte, Stunden im Spiel ausser bei schutz lohn, nicht gemessen), Gesten nur Navigation (go zu view/anker, 'Zuerst'), Liste, Was-waere-wenn (simAbsichtSetzen -> sessionStorage), je Fall BandReste/ZpWarum, AbwesenheitErsatz bei regel ausfall, VerbundenKnopf, BandFaden. Lohn-Schutz: s.schutz==='lohn' blendet Stunden und Objekte aus. Keine DB-Schreibung, keine Stufe. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
+     "BandPremium: Modul-Band mit Zahlen (Punkte, Stunden im Spiel ausser bei schutz lohn, nicht gemessen), Gesten nur Navigation (go zu view/anker, 'Zuerst'), Liste, Was-waere-wenn (simAbsichtSetzen -> sessionStorage), je Fall BandReste/ZpWarum, AbwesenheitErsatz bei regel ausfall, VerbundenKnopf, BandFaden. Lohn-Schutz: s.schutz==='lohn' blendet Stunden und Objekte aus. Keine DB-Schreibung, keine Stufe. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2c78c528fce9d7066dca2a9df33b5d4d6be46844) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -836,12 +836,12 @@
     [
      1,
      49,
-     "NotationFakten (q2 6.V4): faktenLesen liest Personalakte (verwaltungRepository.uebersicht) und Kraftstoff-Anfragen; faktVorschlaege berechnet Notenpunkt-Vorschlaege aus erfassten Fakten (abgelaufene Nachweise, fehlende Tankbelege); vorschlagen() schreibt notationRepository.faktVorschlagen (Vorschlag, kein Punkt), invalidiert Queries, Toast. · Nachgelesen 19.12d (Diff seit 884df560b8): E1 fix:namen_ohne_id_1219 (AUS : l'id comme hier) : un nom manquant s'affiche « eine Person », jamais l'id. Ansicht nur."
+     "NotationFakten (q2 6.V4): faktenLesen liest Personalakte (verwaltungRepository.uebersicht) und Kraftstoff-Anfragen; faktVorschlaege berechnet Notenpunkt-Vorschlaege aus erfassten Fakten (abgelaufene Nachweise, fehlende Tankbelege); vorschlagen() schreibt notationRepository.faktVorschlagen (Vorschlag, kein Punkt), invalidiert Queries, Toast. · Nachgelesen 19.12d (Diff seit 884df560b8): E1 fix:namen_ohne_id_1219 (AUS : l'id comme hier) : un nom manquant s'affiche « eine Person », jamais l'id. Ansicht nur. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ],
     [
      50,
      78,
-     "Render: Liste je Fakt mit Mitarbeitername, Quelle, Delta, Knopf 'Vorschlagen' nur wenn darf; Hinweise wenn Quellen ungelesen, nicht erfasste Quellen. Fester Ablauf Stufe 2 (vorschlagen, Mensch entscheidet in Notation); kein Regler, kein automatisches Vorschlagen."
+     "Render: Liste je Fakt mit Mitarbeitername, Quelle, Delta, Knopf 'Vorschlagen' nur wenn darf; Hinweise wenn Quellen ungelesen, nicht erfasste Quellen. Fester Ablauf Stufe 2 (vorschlagen, Mensch entscheidet in Notation); kein Regler, kein automatisches Vorschlagen. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -921,7 +921,7 @@
     [
      1,
      44,
-     "Ablage des letzten Vorausblick-Ergebnisses im Browser (vorausblickMelden, LETZTER, Hoerer), Zuordnung Ansicht -> Prognoseart (abdeckung, abwesenheit, ablauf, lv). Kein Server-Schreiben. · Nachgelesen 18.12 (Diff seit 4a832222b9): FIX-PROFILS G2 — vorausblickSicht auf die gemeldete Prognose. Rein. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
+     "Ablage des letzten Vorausblick-Ergebnisses im Browser (vorausblickMelden, LETZTER, Hoerer), Zuordnung Ansicht -> Prognoseart (abdeckung, abwesenheit, ablauf, lv). Kein Server-Schreiben. · Nachgelesen 18.12 (Diff seit 4a832222b9): FIX-PROFILS G2 — vorausblickSicht auf die gemeldete Prognose. Rein. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ],
     [
      45,

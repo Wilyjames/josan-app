@@ -30,4 +30,12 @@ describe("Mehrkosten im Worker der Liste", () => {
     await expect(gruppeNeu(leitung({ laden: async () => { throw new Error("weg"); } }).A, "kosten", () => {})).rejects.toThrow("weg");
     const da = [], G = await gruppeNeu(leitung({ rechne: async () => { throw new Error("nicht gelesen"); } }).A, "kosten", (w, s) => da.push([w.size, s.nichtGelesen.length])); await G.start(); expect(da).toEqual([[0, 1]]);
   });
+  it("der erste Lauf folgt der Liste und holt seine Schlüssel auf einmal ; nach einer Änderung liest er frisch", async () => {
+    const weiter = [], geholt = [], post = [], teil = { name: "kosten", braucht: [], liefert: ["KOSTENWELT"], tabellen: ["app_state#a"], rechne: async () => ({ KOSTENWELT: { nr: 1 } }) };
+    const W = gruppenNeu({ senden: (x) => post.push(x.art), E: { kontext: (alt, w) => { weiter.push(w); return kontextNeu({ sb: null, profil: "chefin", alt }); }, vorher: async (k) => { geholt.push([...k]); }, da: async () => {}, gehoert: async () => {}, schicken: (x) => post.push(x.art) },
+      porten: { gruppen: { kosten: { laden: async () => [teil], werte: ["KOSTENWELT"], vorher: ["state:x", "state:y"] } }, dauer: { ruheMs: 0, wiederMs: [], zeuge: null, atmen: null } } });
+    await W.nachricht({ art: "gruppe_laden", gruppe: "kosten", nr: 1 }); await W.nachricht({ art: "gruppe_los", nr: 1 }); expect(weiter).toEqual([true]); expect(geholt).toEqual([["state:x", "state:y"]]);
+    await W.nachricht({ art: "gruppe_geaendert", nr: 1, tabellen: ["app_state#a"] }); for (let i = 0; i < 100 && weiter.length < 2; i++) await ruhe(); expect(weiter).toEqual([true, false]); expect(geholt).toHaveLength(1);
+    await W.nachricht({ art: "gruppe_halt", nr: 1 });
+  });
 });

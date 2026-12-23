@@ -11,6 +11,7 @@
 //  le matin, demain le soir), `jetzt` = Date.
 // ============================================================
 import { weekEinsaetze, geplanteSchicht, ruheVerstoesse, niemandVorOrt, DURCHFUEHRUNG_LESBAR } from "./plan.js";
+import { tagKurz, plusTage } from "./tagWorte.js"; export { tagKurz, plusTage };
 import { offenePosten } from "../../../lib/planung/wochenVorschlag.js";
 import { dispoHeute } from "../../../lib/smart/startTag.js";
 import { dayDate, isoDay, berlinTag } from "../../../lib/dates.js";
@@ -33,18 +34,9 @@ import { kundeEntscheidung } from "../../../lib/kunden.js";
 
 const txt = (v) => String(v == null ? "" : v).trim();
 const L = (v) => (Array.isArray(v) ? v : []);
-const TAGE = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
 const STD = 36e5;
 
 /** « Mi 24.12. » */
-export function tagKurz(iso) {
-  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(txt(iso));
-  return m ? `${TAGE[new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])).getUTCDay()]} ${m[3]}.${m[2]}.` : "";
-}
-export function plusTage(iso, n) {
-  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(txt(iso));
-  return m ? new Date(Date.UTC(+m[1], +m[2] - 1, +m[3] + n)).toISOString().slice(0, 10) : "";
-}
 const satz = (...teile) => teile.map(txt).filter(Boolean).join(" · ");
 const mehrzahl = (liste, ton) => ({ zahl: liste.length, punkte: liste, ton: liste.length ? ton : "ok" });
 const eindeutig = (liste) => [...new Set(liste.filter(Boolean))];

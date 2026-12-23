@@ -44,7 +44,7 @@ import { leseDatencenter } from "../../lib/dokument/leser.js";
 import { deckungAusLesung, DECKUNG, DECKUNG_SATZ } from "../../lib/dokument/deckung.js";
 import { katalogAusHaus, regelStand } from "../../lib/dokument/katalog.js";
 import { pflichtId } from "../../lib/pflichten/registre.js";
-import { geplanteSchicht } from "../../lib/woche.js"; import { weekEinsaetzeGemerkt as weekEinsaetze } from "../../lib/weekEinsaetzeCache.js";   // VITESSE 1218 : une fois par semaine et par état du monde (copies), même résultat
+import { geplanteSchicht } from "../../lib/woche.js"; import { weekEinsaetzeGemerkt as weekEinsaetze } from "../../lib/weekEinsaetzeCache.js"; import { wocheBeruehrt } from "../../lib/start1223/istWoche.js";   // VITESSE 1218 : une fois par semaine et par état du monde (copies), même résultat
 import { dayDate, isoDay, revDate } from "../../lib/dates.js";
 import { clean } from "../../lib/format.js";
 import { dokumentRegel, funktionenVon } from "../verwaltung/logic.js"; import { mitStandardFunktion } from "../../lib/funktionen.js";
@@ -89,7 +89,7 @@ export function einsaetzeImFenster(weeks, fenster) {
   if (!Array.isArray(weeks) || !fenster) return null;
   const out = [];
   for (const w of weeks) {
-    if (!w || typeof w !== "object") continue;
+    if (!w || typeof w !== "object" || !wocheBeruehrt(w, fenster.vonIso, fenster.bisIso)) continue;
     for (const e of weekEinsaetze(w)) {
       if (!geplanteSchicht(e)) continue;
       const name = clean(e.name);

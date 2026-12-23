@@ -14,6 +14,7 @@
 //  (même objet), au bit près comme hier.
 // ============================================================
 import { readFromKarte } from "../../data/backendFlag.js";
+import { fremdesProfil } from "../../lib/refusVorab1218.js";
 
 export const LERNEN_SCHALTER = "josan.lernen";
 /** À partir de combien de « nein » une famille descend. */
@@ -37,6 +38,7 @@ export async function lernenLesen(profil, { rpc = echtesRpc, karte = null, jetzt
   if (!lernenAn(karte) || !txt(profil)) return undefined;
   const ruhe = LERNEN_VERWEIGERT.get(txt(profil));
   if (ruhe && jetzt() - ruhe < LERNEN_RUHE_MS) return null;   // HOTFIX 18.11 : refusé → on ne redemande pas à chaque retour sur Heute
+  if (fremdesProfil(txt(profil))) return null;   // 23.12.2026 : le compte n'a pas ce profil, le serveur refuserait (403) : même réponse, sans appel
   try { const r = await rpc("josan_rueckmeldung_lesen", { p_profil: txt(profil) }); return istStand(r) ? r : null; }
   catch (e) { if (verweigert(e)) LERNEN_VERWEIGERT.set(txt(profil), jetzt()); return null; }
 }

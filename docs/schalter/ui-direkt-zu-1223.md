@@ -5,7 +5,7 @@ In « Abläufe » (Digitaler Zwilling) lagen 48 Funktionen und in Qualität 21 b
 Teil. Ziel aus INFO-STANDARD: höchstens zwei Klicks.
 
 ## Was AN ändert (nur Anzeige; keine Daten, kein Recht, keine Lesung mehr als beim selben Weg von Hand)
-- In « Digitaler Zwilling », Qualität, Controlling, Disposition, Kraftstoff, Material und Leistungsnachweise steht unter den Reitern eine Reihe « Direkt zu »: Ziel anlegen, Belege zuordnen, Audit wählen …
+- In « Digitaler Zwilling », Qualität, Controlling, Disposition, Kraftstoff, Material, Leistungsnachweise, Projekte, Personal und Lohn steht unter den Reitern eine Reihe « Direkt zu »: Ziel anlegen, Belege zuordnen, Audit wählen …
 - Ein Klick öffnet den Reiter UND den geschlossenen Teil und zeigt die Stelle. Nichts wird entfernt oder verschoben.
 - Die Reihe drückt nur Reiter, Klappen und Listen, nie eine Handlung (« Speichern », « Senden »).
 - Sie zeigt nur Wege, deren Reiter die Person schon hat.

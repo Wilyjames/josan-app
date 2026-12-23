@@ -4,7 +4,7 @@
 //        Lage ne rend plus son gros entête (header lage.kopf : date, KW, salut, phrase, « Aktualisiert ») ; il n'a aucun bouton.
 //  AUS : les trois fichiers, une fois les ajouts de n°1058-c retirés, sont ceux de la base de1b1cdadb, octet pour octet (md5).
 //  ROUGE sur de1b1cdadb (AN rend encore le gros entête ; aucune annonce), VERT avec le correctif. Données inventées.
-import { describe, it, expect, vi, afterEach } from "vitest";
+import { describe, it, expect, vi, afterEach, beforeAll } from "vitest";
 import { createElement as h } from "react";
 import { renderToStaticMarkup as r } from "react-dom/server";
 import { readFileSync } from "node:fs";
@@ -37,6 +37,8 @@ function ohne1058c(rel, s) { s = ohneVerbunden(s, rel.replace(/^(\.\.\/)+/, "src
     s = s.replace(/ import \{ enteteVueAn \} from "\.\.\/\.\.\/gemeinsam\/enteteModell\.js";[^\n]*?\*\//, "");
   }
   if (rel.endsWith("Lage.jsx")) {
+    // S5-LAGE (23.12, clé josan:zwilling_eins_1223, AUS : la porte du plan comme hier) : « Tagesplan öffnen » ouvre le jour — pas de 1058-c : retiré d'abord (paires exactes).
+    for (const [neu, alt] of [["import { zwillingEinsAn } from \"../../planspielFassung/josan/schalter.js\"; import { herkunftVon }", "import { herkunftVon }"], ["function Heute({ h, onPlan, onGehZu, onTag = onPlan }) {", "function Heute({ h, onPlan, onGehZu }) {"], ["data-anker=\"start.heute.plan\" onClick={onTag}>", "data-anker=\"start.heute.plan\" onClick={onPlan}>"], [", tagTuer = planTuer && zwillingEinsAn() && lageSichtErlaubt(drole, \"cockpit\") ? () => onGehZu({ view: \"cockpit\", anker: null }) : planTuer;   // « Tagesplan » ouvre le jour (Tagesübersicht) ; fermé à ce profil : la semaine", ";"], ["<Heute h={heute} onPlan={planTuer} onGehZu={onGehZu} onTag={tagTuer} />", "<Heute h={heute} onPlan={planTuer} onGehZu={onGehZu} />"]]) s = s.replace(neu, () => alt);
     // A2-TERRAIN (23.12, lots 13 et 20) : « 1 Person fehlt » à côté de « unbestätigt », et la ligne d'une Baustelle qui ouvre sa carte — pas de 1058-c : défaits d'abord (paires exactes).
     { const n = s.split("function Heute({ h, onPlan, onGehZu }) {").length - 1; if (n !== 1) throw new Error(`A2 Lage.jsx : trouvé ${n} fois`); s = s.replace("function Heute({ h, onPlan, onGehZu }) {", () => "function Heute({ h, onPlan }) {"); }
     { const n = s.split("      ) : !h.schichten && !h.baustellen.length ? (").length - 1; if (n !== 1) throw new Error(`A2 Lage.jsx : trouvé ${n} fois`); s = s.replace("      ) : !h.schichten && !h.baustellen.length ? (", () => "      ) : !h.schichten ? ("); }
@@ -161,6 +163,9 @@ async function lageHtml(karte) {
 }
 
 describe("n°1058-c · Lage", () => {
+  // 23.12 (réunion c638ec8f1d7) : l'écran et ses 1383 fichiers se préparent une fois AVANT le chronomètre (production 630a1ddafe2 : 996). Le délai du test
+  // jugeait la machine (import à froid, 20,0 s seul sur la machine), jamais l'entête : mêmes mesures, même délai pour elles.
+  beforeAll(async () => { await import("../../smart/components/Lage.jsx"); await import("../../../lib/smart/lage.js"); }, 120000);
   it("AUS : le gros entête est là (lage.kopf)", async () => {
     expect(await lageHtml({})).toContain('data-anker="lage.kopf"');
   });

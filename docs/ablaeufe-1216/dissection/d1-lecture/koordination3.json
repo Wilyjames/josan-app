@@ -114,7 +114,7 @@
    "ecran": "TeamleiterBereich › Alle Aufgaben › AufgabeZeile (src/modules/koordination/components/TeamleiterBereich.jsx:668)",
    "bouton": "🗑",
    "profil": "teamleiter",
-   "droit": "src/lib/roles.js:1567 (koordination) + src/modules/koordination/logic.js:2168 (darfAufgabePruefen, facultatif si rolle nommée)",
+   "droit": "src/lib/roles.js:1567 (koordination) + src/modules/koordination/logic.js:2169 (darfAufgabePruefen, facultatif si rolle nommée)",
    "proposition": {
     "id": "koordination.aufgabeUrteilGlockeZurueckziehen",
     "titre_de": "Urteils-Glocke der gelöschten Aufgabe zurückziehen",

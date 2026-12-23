@@ -27,7 +27,7 @@ export function fadenPremiumAn() {
  *  « Warum? » ; sur un écran étroit, les chiffres du fil passent à la ligne au lieu d'être coupés. */
 const FP_CSS = ".zcr-premium{min-width:0}.zls-spalte li:has(>.zcr-premium){display:block}.zls-spalte li:has(>.zcr-premium) span{overflow:visible;white-space:normal}"
   + ".zls-drei.zls-drei:has(.zfp-offen){grid-template-columns:minmax(0,1fr)}"
-  + ".zp-raster.zp-raster[data-drei]:has(.zfp-offen){grid-template-columns:minmax(0,1fr)}.zp-raster.zp-raster[data-drei]:has(.zfp-offen)>*{grid-column:auto}"
+  + ".zp-raster.zp-raster[data-drei]:has(.zfp-offen){grid-template-columns:minmax(0,1fr)}.zp-raster.zp-raster[data-drei]:has(.zfp-offen)>:where(.zp-abschnitt,.zp-karte){grid-column:auto}"
   + ".zp-chips>.zcr-premium{flex:1 1 100%}.zcr-premium .zcr-zahlen{grid-template-columns:repeat(auto-fit,minmax(min(100%,7rem),1fr))}";
 const liste = (x, k) => (x && Array.isArray(x[k]) ? x[k] : null);
 

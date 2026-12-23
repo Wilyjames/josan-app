@@ -531,21 +531,22 @@ describe("⑤ 2 — « Löschung unterbrochen – prüfen » : l'avis, l'aperçu
   it("⑤ SOURCE — la barre ne rejoue rien au montage, au réseau, au geste ; la reprise ne part que d'un clic après l'aperçu", () => {
     const nu = (s) => s.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\{\/\*[\s\S]*?\*\/\}/g, "").replace(/\/\/[^\n]*/g, "");
     const LEISTE = nu(readFileSync(new URL("../../components/OfflineLeiste.jsx", import.meta.url), "utf8"));
+    const KARTE = nu(readFileSync(new URL("../../components/LoeschResteKarte.jsx", import.meta.url), "utf8"));   // 23.12.2026 : l'avis a quitté la barre ; les mêmes verrous se lisent dans la ligne de l'Administrator
     const effekt = (LEISTE.match(/useEffect\(\(\) => \{\s*if \(modus\(\) !== "team"\) return undefined;[\s\S]*?\}, \[\]\);/) || [""])[0];
     expect(effekt, "l'effet de montage est trouvé").not.toBe("");
     expect(effekt, "aucune reprise au montage ni au retour du réseau").not.toMatch(/Wiederaufnehm|Wiederaufnahme|kaskadenGeste|kaskadenVormerken/);
     expect(effekt, "aucun écouteur de geste global").not.toMatch(/addEventListener\("(pointerdown|keydown)"/);
-    expect(effekt, "l'ouverture LIT l'avis").toMatch(/offeneKaskadenHinweise\(/);
-    const aufrufe = LEISTE.match(/baustelleKaskadeWiederaufnehmen\(/g) || [];
+    expect(effekt, "l'ouverture fait RELIRE les faits, après le chargement").toMatch(/loeschResteKlaeren\(/);
+    expect(LEISTE, "la barre n'a plus aucune porte de reprise").not.toMatch(/baustelleKaskadeWiederaufnehmen|KASKADE_UNTERBROCHEN/);
+    const aufrufe = KARTE.match(/baustelleKaskadeWiederaufnehmen\(/g) || [];
     expect(aufrufe, "une seule porte de reprise, dans le geste de la personne").toHaveLength(1);
-    const handler = LEISTE.slice(LEISTE.indexOf("const kaskadePruefen"), LEISTE.indexOf("baustelleKaskadeWiederaufnehmen("));
+    const handler = KARTE.slice(KARTE.indexOf("const fertigLoeschen"), KARTE.indexOf("baustelleKaskadeWiederaufnehmen("));
     expect(handler, "l'aperçu d'abord").toMatch(/kaskadeWiederaufnahmeVorschau\(/);
     expect(handler, "puis la question").toMatch(/frage\(/);
-    expect(LEISTE, "le geste vient d'un bouton").toMatch(/onClick=\{\(\) => \{[^}]*kaskadePruefen\(/);
-    expect(LEISTE, "l'avis a le mot du correctif").toMatch(/tt\(KASKADE_UNTERBROCHEN\)/);
+    expect(KARTE, "le geste vient d'un bouton").toMatch(/onClick=\{\(\) => fertigLoeschen\(/);
     // tour 5 (relecture, MR15) : le bouton ne s'arme ni en vue empruntée ni hors ligne
-    expect(LEISTE, "« Prüfen » désarmé pendant un geste, en vue empruntée et hors ligne")
-      .toMatch(/disabled=\{busy \|\| nurLesen \|\| !online\}[^>]*\n?\s*onClick=\{\(\) => \{ kaskadePruefen\(/);
+    expect(KARTE, "« Fertig löschen » désarmé pendant un geste et en vue empruntée").toMatch(/const zu = laeuft \|\| nurLesen;/);
+    expect(KARTE).toMatch(/disabled=\{zu\} data-geste="loeschrest-fertig"/);
   });
 });
 
@@ -1150,11 +1151,11 @@ describe("⑪ 1 bis — après un refus de tabellen : ni archive, ni glocke, ni 
   });
   it("⑪ SOURCE — un « non » à la question n'est pas une reprise (MB3)", () => {
     const nu = (s) => s.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\{\/\*[\s\S]*?\*\/\}/g, "").replace(/\/\/[^\n]*/g, "");
-    const LEISTE = nu(readFileSync(new URL("../../components/OfflineLeiste.jsx", import.meta.url), "utf8"));
-    const handler = LEISTE.slice(LEISTE.indexOf("const kaskadePruefen"), LEISTE.indexOf("baustelleKaskadeWiederaufnehmen("));
+    const KARTE = nu(readFileSync(new URL("../../components/LoeschResteKarte.jsx", import.meta.url), "utf8"));
+    const handler = KARTE.slice(KARTE.indexOf("const fertigLoeschen"), KARTE.indexOf("baustelleKaskadeWiederaufnehmen("));
     const frageBei = handler.indexOf("frage(");
     expect(frageBei, "la question est posée").toBeGreaterThan(-1);
-    expect(handler, "la réponse « non » rend la main avant la reprise").toMatch(/const ja = await frage\([\s\S]*?\);\s*if \(!ja\) return;\s*const r = await $/);
+    expect(handler, "la réponse « non » rend la main avant la reprise").toMatch(/const ja = await frage\([\s\S]*?\);\s*if \(!ja\) return null;\s*const r = await $/);
   });
 });
 

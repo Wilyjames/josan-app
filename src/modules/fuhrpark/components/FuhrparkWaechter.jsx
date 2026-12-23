@@ -8,7 +8,7 @@
 // ============================================================
 //  n°266 — et elle sait SORTIR : une TÜV renouvelée (ou un véhicule mis hors
 //  service) retire ses propres relances. Voir `hinfaelligeMeldungIds`.
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react"; import { nachAnzeige } from "../../../lib/motorReihe1223.js";
 import { useFuhrpark as useFuhrparkRoh } from "../hooks.js"; import { fuhrparkWaechterAktiv, quelleNurMitRecht } from "../../../lib/waechterGate.js"; import { schreibRechteAktuell } from "../../../lib/roles.js"; import { useAkteurDrole } from "../../../lib/akteurDrole.js"; function useFuhrpark() { return quelleNurMitRecht(useFuhrparkRoh(), fuhrparkWaechterAktiv(useAkteurDrole(), schreibRechteAktuell())); }   // O1 fix:lesen_ohne_schreiben_1219 : sans le droit `fuhrpark`, la flotte est « nicht gelesen » pour la sentinelle — rien ne s'écrit (AUS : le même objet, la sentinelle d'hier)
 import { fuhrparkGlockeEmpfaenger } from "../logic.js"; import { useVorratRuhe, useMitRuhe, ruheEmpfaenger } from "../../tagesbericht/vorratRuhe.js"; import { berlinDatum } from "../../../lib/dates.js";   // REV-FUHRPARK 9 : la cloche dit la date en allemand
 import { notificationsRepository } from "../../notifications/repository.js"; import { lotOhne60, server60SchalterAn, TUEV_60_SERVER_SCHALTER } from "../server60.js"; import { reglerLot } from "../reglerSeuils.js"; import { tuevBezeichnung } from "../glockeLot2.js";   // M10 T4a (04.12) : le palier 60 au serveur sous sa clé (AUS : hier)   // M40-T6AB (04.12) lot T6a-bis : import { reglerLot } ajouté sur cette ligne (fichier zeilenneutral : 107 lignes, k3-fuhrpark-mittel-09)   // M9 int7 : + M12 lot 2 · D8 (prod) : « Fahrzeug » sans Kennzeichen sous fuhrpark:glocke_lot2_1205 (AUS : `${f.kennzeichen}`)
@@ -16,7 +16,7 @@ import { waechterTor, sollSignatur } from "../../notifications/waechterTor.js"; 
 
 const STUFE_TEXT = { 60: "in weniger als 2 Monaten", 30: "in weniger als 1 Monat", 7: "in weniger als 1 Woche" };
 
-export default function FuhrparkWaechter({ data = null, mitarbeiter = null } = {}) {   // HOTFIX-FLOTTE F-BEDARF : le plan (props, App.jsx) nourrit la cloche du besoin véhicule
+function FuhrparkWaechter({ data = null, mitarbeiter = null } = {}) {   /* eslint-disable-line react-refresh/only-export-components -- exporté en bas, par nachAnzeige */   // HOTFIX-FLOTTE F-BEDARF : le plan (props, App.jsx) nourrit la cloche du besoin véhicule
   const ruhe = useVorratRuhe(); const fp = useMitRuhe(useFuhrpark(), ruhe); const ruheRef = useRef(ruhe);   /* C4 (26.11, tagesbericht:vorrat_ruhe ; AUS : RUHE_LEER, mêmes objets) */
   const gesendet = useRef(new Set());
   // 26.10.2026 · PERF WP3 : un tour par soll NEUF, jamais deux en parallèle
@@ -104,4 +104,4 @@ export default function FuhrparkWaechter({ data = null, mitarbeiter = null } = {
   }, [fp.fahrzeuge, fp.protokolle, fp.geladen, tag]);   // FP.2 : die Protokolle entscheiden mit, wer die Glocke bekommt
 
   useFahrzeugBedarfGlocke({ fp, data, mitarbeiter: mitarbeiter || (data && data.stammdaten && data.stammdaten.mitarbeiter) || [] }); useOhneUebergabeGlocke({ fp, data, tag }); return <FuehrerscheinWaechter fp={fp} />;   // FZ-02 (09-K6) : le permis sonne comme le TÜV (AUS : rend null, aucune cloche)
-}
+} export default nachAnzeige(FuhrparkWaechter, "FuhrparkWaechter");   // Z5 23.12 · perf:start_motoren_1223 (AUS : comme hier)

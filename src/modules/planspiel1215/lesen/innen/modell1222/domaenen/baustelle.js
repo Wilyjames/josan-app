@@ -1,7 +1,7 @@
 // C2-PS-INNEN-W1 · 22.12.2026 — DOMAINE « Baustelle » (UNE Baustelle, `ziel` = son id ; contrat CONTRAT-INNEN-1222). Pur, voir _w1.js.
 // Le bâtiment de la Baustelle : Bedarf → Besetzung → Bestätigung → Vorbereitung (matériel, lits, véhicules) → Bereit → Einsatz →
 // Nachweis (preuves, Tagesberichte) → Ablage. Les Schichten et l'équipe se tiennent là où leur travail s'arrête. Sans `ziel` : le tri des Baustellen (baustellen.js).
-import { kontext, schichtenLesen, schichtObjekt, personenAus, personUrteil, lnObjekt, lnFaellig, nichtGelesenVon, istGelesen, modellBauen, verweigertModell, geste, gesteSatz, nurEchte, zahlWort, datum, isoTag, istObj, txt, inKw, namenListe, NG, personRaum, heutiges, vorgangObjekt } from "./_w1.js";
+import { kontext, schichtenLesen, kaestenVon, schichtObjekt, personenAus, personUrteil, lnObjekt, lnFaellig, nichtGelesenVon, istGelesen, modellBauen, verweigertModell, geste, gesteSatz, nurEchte, zahlWort, datum, isoTag, istObj, txt, inKw, namenListe, NG, personRaum, heutiges, vorgangObjekt } from "./_w1.js";
 import { raumFuerAblauf, raumFuerSignal } from "./_raeume.js";
 import { lesenInnenBaustelle } from "../../baustelle.js";
 import { modell as alleBaustellen } from "./baustellen.js";
@@ -75,7 +75,7 @@ export function modell(opt = {}) {
       bedingungen: [{ id: "eingetragen", name: `Eingetragen: ${da} von ${l.length}`, zustand: fehlt ? "offen" : "ok" }], gesten,
       fuenf: { geplant: `${zahlWort(l.length, "Bericht", "Berichte")}.`, getan: `${da} eingetragen.`, beweise: "Die Berichte in der App.", fehlt: fehlt ? `${fehlt} ${vorbei ? "überfällig" : "offen"}.` : "Nichts.", geste: gesteSatz(gesten) } });
   }
-  const kaesten = new Set(schichtenLesen(K, () => true).filter((s) => s.bauId === ziel).map((s) => `${s.montag}|${s.bi}`));   // toutes les semaines lues
+  const kaesten = kaestenVon(K, ziel);   // toutes les semaines lues
   objekte.push(...stueckObjekte(K, S, (montag, bi) => kaesten.has(`${montag}|${bi}`)));
   // les Abläufe en cours et les signaux de cette Baustelle : ce que l'intérieur d'aujourd'hui en dit déjà (motifs retirés)
   for (const v of alt && Array.isArray(alt.ketten) ? alt.ketten : []) if (istObj(v) && txt(v.ketteId)) objekte.push(vorgangObjekt(v, raumFuerAblauf("baustelle", v.modellId)));

@@ -68,8 +68,8 @@ export const WOCHENPLAN_CSS = `
  [data-anker="plan"]:has(>.wm)>.plan-toolbar>.btn-dark{flex-basis:100%}
  [data-anker="plan"]:has(>.wm)>.plan-toolbar>.conf-pill{flex:1 1 100%;justify-content:center;text-align:center;margin:0}
  [data-anker="plan"]:has(>.wm)>.plan-toolbar>.addweek{flex:1 1 100%;display:flex;flex-wrap:nowrap;gap:var(--sp-2,8px);margin:0;width:auto}
- [data-anker="plan"]:has(>.wm)>.plan-toolbar>.addweek>*{margin:0}
- [data-anker="plan"]:has(>.wm)>.plan-toolbar>.addweek>:first-child{flex:1 1 auto;min-width:0;width:auto}
+ [data-anker="plan"]:has(>.wm)>.plan-toolbar>.addweek>:where(.datum-feld,.btn-ghost){margin:0}
+ [data-anker="plan"]:has(>.wm)>.plan-toolbar>.addweek>:where(.datum-feld):first-child{flex:1 1 auto;min-width:0;width:auto}
  [data-anker="plan"]:has(>.wm)>.plan-toolbar>.addweek>button{flex:0 0 auto;min-height:var(--tap,44px);justify-content:center}
 
  /* ⑦ der Kopf des Plans : Dichte und Ansicht in EINER Zeile, die Lücken bündig */

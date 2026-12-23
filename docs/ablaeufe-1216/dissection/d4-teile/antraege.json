@@ -157,17 +157,17 @@
    ]
   },
   "src/modules/antraege/checkinStatus.js": {
-   "lignes": 111,
+   "lignes": 123,
    "tranches": [
     [
      1,
      49,
-     "Check-in à statut (unterwegs / vor Ort / feierabend) : constantes CHECKIN_STATUS, checkinStatusStufe (ponctualité depuis la tolérance de la notation, 5 min), aktuellerStatus, table des messages d'erreur serveur. Pur. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Check-in à statut (unterwegs / vor Ort / feierabend) : constantes CHECKIN_STATUS, checkinStatusStufe (ponctualité depuis la tolérance de la notation, 5 min), aktuellerStatus, table des messages d'erreur serveur. Pur. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ],
     [
      50,
-     111,
-     "statusMelden (l.50-65) ÉCRIT via RPC ma_status_melden (l.56 ; table ma_checkin_status, horodatée par le serveur, seulement pour le compte connecté — 20261108208100:104 « nur für Mitarbeiter ») ; démo : rien. statusLesen (l.67-75, RPC ma_status_lesen, l.71) et eigeneStatusLesen (select ma_checkin_status) sont des LECTURES ; statusLesen ne part que si le profil écrit le plan (darfSchreiben('plan')). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     123,
+     "statusMelden (l.50-65) ÉCRIT via RPC ma_status_melden (l.56 ; table ma_checkin_status, horodatée par le serveur, seulement pour le compte connecté — 20261108208100:104 « nur für Mitarbeiter ») ; démo : rien. statusLesen (l.67-75, RPC ma_status_lesen, l.71) et eigeneStatusLesen (select ma_checkin_status) sont des LECTURES ; statusLesen ne part que si le profil écrit le plan (darfSchreiben('plan')). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 367ea6fcb8e) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -222,7 +222,7 @@
    ]
   },
   "src/modules/antraege/logic.js": {
-   "lignes": 1170,
+   "lignes": 1172,
    "tranches": [
     [
      1,
@@ -261,8 +261,8 @@
     ],
     [
      995,
-     1170,
-     "Aides de fin de fichier : antragFeiertage, nachtLaeuftNoch, checkinPlanName, checkinWort, altTauschVorschuss, antraegeZuEntscheiden (compteur des deux magasins filtré par kannBearbeiten), vorschussAbzugText, interrupteur antraege:gespraech_teamleiter (entscheidRecht retire le Teamleiter de sonstige/gespraech), antragGlockeAuch (cloches en plus d'une reklamation sous zeit:ist_bestreiten_1121), heuteBerlinTag, antragGlockeAuchIds / antragGlockenIdsMitAuch (retrait des cloches ma:). Pur, aucune écriture."
+     1172,
+     "Aides de fin de fichier : antragFeiertage, nachtLaeuftNoch, checkinPlanName, checkinWort, altTauschVorschuss, antraegeZuEntscheiden (compteur des deux magasins filtré par kannBearbeiten), vorschussAbzugText, interrupteur antraege:gespraech_teamleiter (entscheidRecht retire le Teamleiter de sonstige/gespraech), antragGlockeAuch (cloches en plus d'une reklamation sous zeit:ist_bestreiten_1121), heuteBerlinTag, antragGlockeAuchIds / antragGlockenIdsMitAuch (retrait des cloches ma:). Pur, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -377,7 +377,7 @@
     [
      1,
      144,
-     "CheckinBlock : liste les Schichten du MA de la semaine (weekEinsaetze, nom, schichtFindetStatt), lit ses lignes ma_checkin_status (eigeneStatusLesen) ; « 📍 Ich bin vor Ort » (l.118) → check → sa.checkinBuchen (l.76, KV) PUIS statusMelden « vorort » (l.79 → RPC ma_status_melden) ; boutons Unterwegs / Feierabend (l.122) → statusMelden seul. Verrou anti double appui sous auditFix1208 (Set unterwegs, .delete l.72 en mémoire). Check-in seulement le jour de la Schicht (checkinTagFehler) ; nurLesen bloque tout. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
+     "CheckinBlock : liste les Schichten du MA de la semaine (weekEinsaetze, nom, schichtFindetStatt), lit ses lignes ma_checkin_status (eigeneStatusLesen) ; « 📍 Ich bin vor Ort » (l.118) → check → sa.checkinBuchen (l.76, KV) PUIS statusMelden « vorort » (l.79 → RPC ma_status_melden) ; boutons Unterwegs / Feierabend (l.122) → statusMelden seul. Verrou anti double appui sous auditFix1208 (Set unterwegs, .delete l.72 en mémoire). Check-in seulement le jour de la Schicht (checkinTagFehler) ; nurLesen bloque tout. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ],
     [
      145,
@@ -402,7 +402,7 @@
     [
      1,
      99,
-     "AntragKarte (bureau) : verdict N3 Q2 (tauschPruefen, sous n3:q2_reste_1213), wrap(status) (l.64) — confirmation frage() pour genehmigt/abgelehnt, document à ouvrir d'abord — puis sa.antragBearbeiten (l.85, bearbeitetVon = drole) ; umsetzen (l.93) → sa.tauschUmsetzen avec anwenden = tauschAnwenden de l'hôte (l.95, écrit le plan) ; useTauschAutoUmsetzen (l.99) : l'autopilote plan, éteint par TAUSCH_AUTO_FREIGEGEBEN = false. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "AntragKarte (bureau) : verdict N3 Q2 (tauschPruefen, sous n3:q2_reste_1213), wrap(status) (l.64) — confirmation frage() pour genehmigt/abgelehnt, document à ouvrir d'abord — puis sa.antragBearbeiten (l.85, bearbeitetVon = drole) ; umsetzen (l.93) → sa.tauschUmsetzen avec anwenden = tauschAnwenden de l'hôte (l.95, écrit le plan) ; useTauschAutoUmsetzen (l.99) : l'autopilote plan, éteint par TAUSCH_AUTO_FREIGEGEBEN = false. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ],
     [
      100,
@@ -422,7 +422,7 @@
     [
      446,
      597,
-     "StatusHeute : lecture ma_status_lesen toutes les 60 s (statusLesenFuer, droit plan) ; écran SonstigeAntraegeBereich : par type visible (sichtbarTyp), listes offen / bearbeitet triées (nachEingangAbsteigend), chip « liegen zu lange » (liegengebliebene ≥ 3 j), Papierkorb, StatusHeute, anciens Tausch/Vorschuss, protocole des check-ins avec CheckinKorrektur. Aucune écriture propre : seulement les callbacks ci-dessus. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "StatusHeute : lecture ma_status_lesen toutes les 60 s (statusLesenFuer, droit plan) ; écran SonstigeAntraegeBereich : par type visible (sichtbarTyp), listes offen / bearbeitet triées (nachEingangAbsteigend), chip « liegen zu lange » (liegengebliebene ≥ 3 j), Papierkorb, StatusHeute, anciens Tausch/Vorschuss, protocole des check-ins avec CheckinKorrektur. Aucune écriture propre : seulement les callbacks ci-dessus. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ],
     [
      598,
@@ -477,7 +477,7 @@
     [
      1,
      215,
-     "Règle pure du Tausch vérifié (clé n3:q2_reste_1213 via readFromKarte) : geforderteCodes / gehalteneCodes, tauschSchichtLesen (fonction de la case, date, Einweisung Pflicht), tauschPruefen (a) fonction du collègue (funktionenVon), (b) Nachweis échu ce jour (expiredCerts), (c) Einweisung à confirmer ; zusageFehler / genehmigenFehler. Aucune écriture — c'est la donnée d'une règle automatique de décision. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis cc8930c5703~1) ; le contenu du changement n'est pas relu ici."
+     "Règle pure du Tausch vérifié (clé n3:q2_reste_1213 via readFromKarte) : geforderteCodes / gehalteneCodes, tauschSchichtLesen (fonction de la case, date, Einweisung Pflicht), tauschPruefen (a) fonction du collègue (funktionenVon), (b) Nachweis échu ce jour (expiredCerts), (c) Einweisung à confirmer ; zusageFehler / genehmigenFehler. Aucune écriture — c'est la donnée d'une règle automatique de décision. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis cc8930c5703~1) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2c78c528fce9d7066dca2a9df33b5d4d6be46844) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -607,7 +607,7 @@
     [
      1,
      48,
-     "Verbandbuch (Verwaltung vue medizinisch, Lohn segment Büro) : lecture verbandbuch_lesen (l.20 ; 42501 → rien affiché) ; geste (l.17) → arbeitsunfallRepository.bearbeiten (RPC verbandbuch_bearbeiten) puis nkNachBearbeitung (Nichtkonformität sous arbeitsunfall:nk_auto_1130) ; export PDF (verbandbuchPdf, téléchargement) ; colonne Stand sous arbeitsunfall:bearbeitung_1130. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Verbandbuch (Verwaltung vue medizinisch, Lohn segment Büro) : lecture verbandbuch_lesen (l.20 ; 42501 → rien affiché) ; geste (l.17) → arbeitsunfallRepository.bearbeiten (RPC verbandbuch_bearbeiten) puis nkNachBearbeitung (Nichtkonformität sous arbeitsunfall:nk_auto_1130) ; export PDF (verbandbuchPdf, téléchargement) ; colonne Stand sous arbeitsunfall:bearbeitung_1130. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2c78c528fce9d7066dca2a9df33b5d4d6be46844) ; le contenu du changement n'est pas relu ici."
     ],
     [
      49,
@@ -1587,7 +1587,7 @@
    "id": "antraege.statusMelden",
    "titre_de": "Status melden (Unterwegs, Vor Ort, Feierabend)",
    "appels": [
-    "src/modules/antraege/checkinStatus.js:73",
+    "src/modules/antraege/checkinStatus.js:80",
     "src/modules/antraege/components/MaSonstigeAntraege.jsx:61",
     "src/modules/antraege/components/MaSonstigeAntraege.jsx:130"
    ],
@@ -1607,7 +1607,7 @@
    "signaux": [
     {
      "type": "glocke",
-     "ou": "src/modules/antraege/checkinStatus.js:73",
+     "ou": "src/modules/antraege/checkinStatus.js:80",
      "quoi": "keine Glocke an die Einsatzleitung: sie liest alle 60 s neu (StatusHeute)",
      "devrait": true
     }
@@ -2979,7 +2979,7 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "checkins (state:sonstige_antraege) et ma_checkin_status.vor_ort_am (src/modules/antraege/checkinStatus.js:100)",
+      "daten": "checkins (state:sonstige_antraege) et ma_checkin_status.vor_ort_am (src/modules/antraege/checkinStatus.js:112)",
       "schwelle": "écart > 10 min entre les deux horodatages du même pointage",
       "sichtbar": "cloche checkin_korrigiert au MA, Verlauf",
       "zurueck": "nouvelle correction (même porte)"
@@ -3545,7 +3545,7 @@
   },
   {
    "appels": [
-    "src/modules/antraege/checkinStatus.js:89",
+    "src/modules/antraege/checkinStatus.js:101",
     "src/modules/antraege/hooks.js:23"
    ],
    "raison": "lectures : RPC ma_status_lesen ; requête de la corbeille (papierkorb)"

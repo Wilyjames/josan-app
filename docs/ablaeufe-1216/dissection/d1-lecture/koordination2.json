@@ -32,12 +32,12 @@
    ]
   },
   "src/modules/koordination/gfAbteilungSteuerung.js": {
-   "lignes": 122,
+   "lignes": 125,
    "tranches": [
     [
      1,
-     122,
-     "Steuerungsleiste GF par Abteilung (T45.5) : interrupteur gf:abteilung_steuerung_1119 (gfAbteilungSteuerungAn), droit sonder.gf_abteilung_steuerung via rechtOderStandard (standard chefin) dans darfGfSteuerung l. 40, tables GF_STEUERUNG_GRUPPEN (groupe NAVG → rolle), GF_STEUERUNG_OHNE (Disposition/Kommunikation exclus), GF_STEUERUNG_TITEL ; gruppeVon(), gfSteuerungZiel() (droit puis interrupteur) et gfAbteilungWerkzeuge() qui compte Aufgaben offen/überfällig/blockiert, Ziele offen/gemeldet, Berichte neu (null si non lu) et liste les gestes de navigation (todosall, ziele, berichte, entscheidungen). Lecture seule, aucune écriture, aucune cloche. Incohérence : ici le profil GF est un DROIT, alors que gfKontrolle.gfNav/gfMenuGruppe testent le nom de rôle « chefin » en dur ; et le groupe LOHN mappe vers la tuile lohn (paie) pour la GF."
+     125,
+     "Steuerungsleiste GF par Abteilung (T45.5) : interrupteur gf:abteilung_steuerung_1119 (gfAbteilungSteuerungAn), droit sonder.gf_abteilung_steuerung via rechtOderStandard (standard chefin) dans darfGfSteuerung l. 40, tables GF_STEUERUNG_GRUPPEN (groupe NAVG → rolle), GF_STEUERUNG_OHNE (Disposition/Kommunikation exclus), GF_STEUERUNG_TITEL ; gruppeVon(), gfSteuerungZiel() (droit puis interrupteur) et gfAbteilungWerkzeuge() qui compte Aufgaben offen/überfällig/blockiert, Ziele offen/gemeldet, Berichte neu (null si non lu) et liste les gestes de navigation (todosall, ziele, berichte, entscheidungen). Lecture seule, aucune écriture, aucune cloche. Incohérence : ici le profil GF est un DROIT, alors que gfKontrolle.gfNav/gfMenuGruppe testent le nom de rôle « chefin » en dur ; et le groupe LOHN mappe vers la tuile lohn (paie) pour la GF. · Lignes réancrées le 23.12 (diff depuis 2c78c528fce9d7066dca2a9df33b5d4d6be46844) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -152,7 +152,7 @@
    ]
   },
   "src/modules/koordination/logic.js": {
-   "lignes": 2442,
+   "lignes": 2443,
    "tranches": [
     [
      1,
@@ -196,22 +196,22 @@
     ],
     [
      1601,
-     1800,
-     "SIGNAL berichtGelesenNotif() (cloche bericht_gelesen « Dein Bericht wurde gelesen » vers dispo:<abteilung>, id sans lecteur, ziel todos) ; Zahlen-Cockpit : num(), gfKennzahlen() (Gewinn = Erlöse − Lohn − Kraftstoff − Kfz − Verwaltung, postes non nuls), abteilungIc(), ABTEILUNG_VIEW, abteilungsKacheln() (tuiles einsatzleiter avec « nicht gemessen » sous GF-07, kraftstoff, fuhrpark, verwaltung, lohn, lnb, material, statistiker). Aucune écriture. Incohérence : seule la tuile Einsatzleitung honore nichtGemessen ; kraftstoff/fuhrpark/verwaltung/lnb/material affichent 0 vert pour un chiffre non lu ; abteilungIc ne connaît ni qm ni unterkunft (« • »). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     1801,
+     "SIGNAL berichtGelesenNotif() (cloche bericht_gelesen « Dein Bericht wurde gelesen » vers dispo:<abteilung>, id sans lecteur, ziel todos) ; Zahlen-Cockpit : num(), gfKennzahlen() (Gewinn = Erlöse − Lohn − Kraftstoff − Kfz − Verwaltung, postes non nuls), abteilungIc(), ABTEILUNG_VIEW, abteilungsKacheln() (tuiles einsatzleiter avec « nicht gemessen » sous GF-07, kraftstoff, fuhrpark, verwaltung, lohn, lnb, material, statistiker). Aucune écriture. Incohérence : seule la tuile Einsatzleitung honore nichtGemessen ; kraftstoff/fuhrpark/verwaltung/lnb/material affichent 0 vert pour un chiffre non lu ; abteilungIc ne connaît ni qm ni unterkunft (« • »). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     1801,
-     2000,
+     1802,
+     2001,
      "Fin de la tuile Statistiker (gewinn null → « nicht gemessen »), ajout lvKachel et view par ABTEILUNG_VIEW l. 1813 ; mitarbeiterDashboard() ; commentaires n°334/S74 ; ESK_NENN_MAX, eskalationsNamen(), eskalationen() (Problem-Schichten, LN fehlt dédupliqué, LN abgelehnt 2×, Bestätigungen, Kraftstoff, Belege, MA nicht planbar, überfällig ; tri rot/orange) ; KOORD_UEBER ; DROIT darfOrganisationZuruecknehmen() l. 1977 (sonder.koordination_ueber ou zugewiesenVon) ; AUFGABE_ENDZUSTAENDE, AUFGABE_WIEDEROEFFNEN_ZIELE, istEndzustand, début darfAufgabeWiederoeffnen. Aucune écriture. Incohérence : problemSchichten est compté en lignes alors que lnFehlt l'est en chantiers distincts."
     ],
     [
-     2001,
-     2219,
+     2002,
+     2220,
      "darfAufgabeWiederoeffnen() (droit sonder.koordination_ueber), wiederoeffnenNr(), SIGNAL aufgabeWiedergeoeffnetNotifs() (cloche aufgabe_wiedergeoeffnet à porteur/zugewiesenVon/gesetztVon, id avec nr), DROIT darfPruefungAufheben() l. 2048 (ueber, sonder.pruefung_aufheben standard teamleiter/master, ou geprueftVon), aufgabePoseur() (gesetztVon seulement si c'est un profil connu), AUFGABE_ESKALATION_STUNDEN, ESKALATION_AB_UEBERGABE_SCHALTER et aufgabeEskalationAb(), naechsteEskalationsZeit(), eskalationsFaelligeAufgaben() (zugewiesen, ouverte, sans organisation, statut intact, > 24 h), DROITS darfAufgabeMelden() l. 2151 et darfAufgabePruefen() l. 2168 ; en-tête HOTFIX Nr. 3 et ZIEL_AN_ALLE/DISPO/ALLE_MA, zielAnAlleEmpfaenger(). Aucune écriture. BUG l. 2160 : une tâche sans besitzerRolle (besitzerId seul) peut être déclarée erledigt par N'IMPORTE quel rôle."
     ],
     [
-     2220,
-     2442,
+     2221,
+     2443,
      "einmal(), zielEmpfaengerAufloesen() (dispo, rollen, alle MA, MA nommés ; refus Abteilung inconnue / sans destinataire), zielSendung() (voie simple ou empfaenger), zielAdresseLabel(), zielAnAllePlan() (dépliage idempotent par clientRequestId:<cible>, ne fait qu'un plan, l'écriture est dans repository.zielSpeichern) ; NUR_VORSCHLAG_ROLLEN [qm] et DROIT darfAufgabeZuweisen() l. 2300 (refus par nom de rôle qm) ; lvKachel() ; NICHT_GEMESSEN_KACHEL, KACHEL_NICHT_GEMESSEN_SCHALTER, KACHEL_GELD_DOMAENEN ; FRIST_PFLICHT_SCHALTER et fristPflichtFuerAuftrag() ; BEFUND_WIEDERKEHR_SCHALTER, befundWiederkehrAn(), WIEDERKEHR_*, wiederkehrTage(), istWiederkehrend(), wiederkehrendeFakten(), wiederkehrAufgabe() (tâche auto_vorschlag « Organisatorisches Problem klären » pour teamleiter). Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ]
    ]
@@ -222,7 +222,7 @@
     [
      1,
      150,
-     "En-tête de l'écran Teamleiter (vues koord, todosall, ziele, ueberwachung) et imports (useKoordination, sichten, EntscheidungsSicht, Leitstand, Unbestaetigt, Verwaltung, LN, NK, BerichtLeser…) ; rolleLabel/tagLbl ; hook useKennzahlen() qui lit useLeitstand, useVerwaltung, useUnbestaetigt, medizinStand et calcule kraftstoffOffen, belegeFehlen, nichtPlanbar, lnFehlt, lnAbgelehnt (eskalierteLn, seuil LN_ESKALATION_SCHWELLE), todosUeberfaellig, todosBlockiert, nachweisLaeuftAb, pflichtVorEinsatz. Lecture seule, aucune écriture, aucune garde. Profil : teamleiter (et chefin/master qui ont les vues)."
+     "En-tête de l'écran Teamleiter (vues koord, todosall, ziele, ueberwachung) et imports (useKoordination, sichten, EntscheidungsSicht, Leitstand, Unbestaetigt, Verwaltung, LN, NK, BerichtLeser…) ; rolleLabel/tagLbl ; hook useKennzahlen() qui lit useLeitstand, useVerwaltung, useUnbestaetigt, medizinStand et calcule kraftstoffOffen, belegeFehlen, nichtPlanbar, lnFehlt, lnAbgelehnt (eskalierteLn, seuil LN_ESKALATION_SCHWELLE), todosUeberfaellig, todosBlockiert, nachweisLaeuftAb, pflichtVorEinsatz. Lecture seule, aucune écriture, aucune garde. Profil : teamleiter (et chefin/master qui ont les vues). · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ],
     [
      151,
@@ -232,12 +232,12 @@
     [
      301,
      450,
-     "Rendu de la liste des Berichte (ligne cliquable klickbar → lesen, boutons « 📖 Lesen », BerichtStatusAktionen, « 🗂 Archivieren ») et de l'ARCHIV (« Aufklappen/Zuklappen », « ↩ Wiederherstellen ») ; début de KoordCockpit : zielFortschritt du jour/semaine, todoZusammenfassung, radar (radarSicht + radarNachEffekt), anfragenLage, bouton « ＋ Aufgabe zuweisen » gardé par istErreichbar(\"todosall\"), tuiles Ziele heute/Woche/Aufgaben offen/überfällig. Écritures déjà citées (via 227/246/260). Bugs : le bouton « Archivieren » l. 335 est rendu sans darfBerichtArchivieren et porte data-anker « bericht-status-setzen » (ancre d'un autre geste) ; « Wiederherstellen » l. 367 n'a pas d'ancre ; les compteurs Ziele/Aufgaben du cockpit affichent 0 sans tenir compte de ko.gelesen."
+     "Rendu de la liste des Berichte (ligne cliquable klickbar → lesen, boutons « 📖 Lesen », BerichtStatusAktionen, « 🗂 Archivieren ») et de l'ARCHIV (« Aufklappen/Zuklappen », « ↩ Wiederherstellen ») ; début de KoordCockpit : zielFortschritt du jour/semaine, todoZusammenfassung, radar (radarSicht + radarNachEffekt), anfragenLage, bouton « ＋ Aufgabe zuweisen » gardé par istErreichbar(\"todosall\"), tuiles Ziele heute/Woche/Aufgaben offen/überfällig. Écritures déjà citées (via 227/246/260). Bugs : le bouton « Archivieren » l. 335 est rendu sans darfBerichtArchivieren et porte data-anker « bericht-status-setzen » (ancre d'un autre geste) ; « Wiederherstellen » l. 367 n'a pas d'ancre ; les compteurs Ziele/Aufgaben du cockpit affichent 0 sans tenir compte de ko.gelesen. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ],
     [
      451,
      600,
-     "Fin de la ligne Anfragen, section « ESKALATIONEN & RADAR » (EntscheidungsSicht, bouton « Alle Entscheidungen » gardé par istErreichbar), montage de BerichteBlock ; LEER_TODO, WCHIP_FARBE, TAA_KPIS ; AufgabeFormular : save → onSave (todoSpeichern d'AlleAufgaben) avec quelle zugewiesen, zugewiesenVon = akteur, deadline ISO, mitwirkende ; champs An Abteilung *, Priorität, Deadline (étoile via fristPflichtFuerAuftrag), Titel, Beschreibung, Mitwirkende, Verantwortlich, Anhang (début du gestionnaire prepFile/saveFile). Écriture l. 530 citée dans D1. Profil teamleiter/chefin/master. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici."
+     "Fin de la ligne Anfragen, section « ESKALATIONEN & RADAR » (EntscheidungsSicht, bouton « Alle Entscheidungen » gardé par istErreichbar), montage de BerichteBlock ; LEER_TODO, WCHIP_FARBE, TAA_KPIS ; AufgabeFormular : save → onSave (todoSpeichern d'AlleAufgaben) avec quelle zugewiesen, zugewiesenVon = akteur, deadline ISO, mitwirkende ; champs An Abteilung *, Priorität, Deadline (étoile via fristPflichtFuerAuftrag), Titel, Beschreibung, Mitwirkende, Verantwortlich, Anhang (début du gestionnaire prepFile/saveFile). Écriture l. 530 citée dans D1. Profil teamleiter/chefin/master. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ],
     [
      601,
@@ -291,7 +291,7 @@
  "bugs": [
   "src/modules/koordination/components/TeamleiterBereich.jsx:1037 — tuiles KPI d AlleAufgaben (TAA_KPIS l. 513-518) : « offen » compte les 5 statuts ouverts mais filtre status === offen, « erledigt » compte erledigt+geprüft mais filtre erledigt, « kritisch » compte les ouvertes mais filtre toutes les kritisch — la tuile ne filtre pas ce qu elle compte.",
   "src/modules/koordination/components/TeamleiterBereich.jsx:831 — gestes de Prüfung (« Abschließen (geprüft) », « Unzureichend », « Wieder öffnen », et l. 839) rendus sans darfAufgabePruefen, alors que ZielBlock (l. 1245) consulte darfZielPruefen : l écran offre des boutons que la porte refuse (règle A1).",
-  "src/modules/koordination/logic.js:2160 — darfAufgabeMelden rend true pour TOUT rôle quand la tâche n a pas de besitzerRolle (besitzerId seul) : n importe quel profil peut déclarer erledigt une tâche confiée à une personne.",
+  "src/modules/koordination/logic.js:2161 — darfAufgabeMelden rend true pour TOUT rôle quand la tâche n a pas de besitzerRolle (besitzerId seul) : n importe quel profil peut déclarer erledigt une tâche confiée à une personne.",
   "src/modules/koordination/components/TeamleiterBereich.jsx:885 — le champ « 📎 Anhang » d une tâche existante n est pas vidé après échec (correctif S142-6 appliqué au seul formulaire l. 609) : re-choisir le même fichier ne déclenche rien.",
   "src/modules/koordination/components/TeamleiterBereich.jsx:1548 — akzeptieren appelle todoOrganisationAkzeptieren({ id }) sans wer ni rolle : la porte ne peut pas juger qui accepte une organisation.",
   "src/modules/koordination/components/TeamleiterBereich.jsx:335 — bouton « Archivieren » rendu sans darfBerichtArchivieren et portant data-anker koordination.koordination.bericht-status-setzen (ancre d un autre geste) ; « Wiederherstellen » l. 367 sans ancre.",

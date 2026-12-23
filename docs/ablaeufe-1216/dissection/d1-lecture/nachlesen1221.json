@@ -257,22 +257,22 @@
    ]
   },
   "src/modules/durchfuehrung/components/LageZuerst.jsx": {
-   "lignes": 30,
+   "lignes": 21,
    "tranches": [
     [
      1,
-     30,
-     "Neuf, lu en entier le 23.12 : la situation en une phrase puis cinq causes au plus, chacune avec sa suite, qui est dessus et d'où cela vient ; les gestes sont ceux de l'hôte (onAlle, onListe, onPraesenz), aucune écriture ici."
+     21,
+     "Neuf, lu en entier le 23.12 : la situation en une phrase puis cinq causes au plus, chacune avec sa suite, qui est dessus et d'où cela vient ; les gestes sont ceux de l'hôte (onAlle, onListe, onPraesenz), aucune écriture ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
   "src/modules/durchfuehrung/lageZuerst.js": {
-   "lignes": 124,
+   "lignes": 130,
    "tranches": [
     [
      1,
-     124,
-     "Neuf, lu en entier le 23.12 : clé durchfuehrung:lage_zuerst_1223 (AUS) : range chaque Einsatz ouvert dans une seule cause, nomme la suite pour la paie sans rien calculer en euros ; un mois clos ne va jamais dans le geste en lot ; pur."
+     130,
+     "Neuf, lu en entier le 23.12 : clé durchfuehrung:lage_zuerst_1223 (AUS) : range chaque Einsatz ouvert dans une seule cause, nomme la suite pour la paie sans rien calculer en euros ; un mois clos ne va jamais dans le geste en lot ; pur. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -297,12 +297,12 @@
    ]
   },
   "src/modules/ma-design/FeierabendHeute.jsx": {
-   "lignes": 23,
+   "lignes": 24,
    "tranches": [
     [
      1,
-     23,
-     "Neuf, lu en entier le 23.12 : le bouton « Feierabend » sur Heute : seulement « Vor Ort » déjà dit, Schicht commencée, semaine lue, jamais en lecture seule ; le clic passe par praesenz (planGesten.js), la même porte que le Plan, un seul envoi à la fois ; déjà dit : l'heure, sans bouton."
+     24,
+     "Neuf, lu en entier le 23.12 : le bouton « Feierabend » sur Heute : seulement « Vor Ort » déjà dit, Schicht commencée, semaine lue, jamais en lecture seule ; le clic passe par praesenz (planGesten.js), la même porte que le Plan, un seul envoi à la fois ; déjà dit : l'heure, sans bouton. · Lignes réancrées le 23.12 (diff depuis 367ea6fcb8e) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -317,12 +317,12 @@
    ]
   },
   "src/modules/ma-design/infoSatz.js": {
-   "lignes": 93,
+   "lignes": 97,
    "tranches": [
     [
      1,
-     93,
-     "Neuf, lu en entier le 23.12 : une phrase sous chaque demande du Mitarbeiter : depuis quand, chez qui, ce qui vaut sans réponse ; un champ absent se dit ou se tait, aucun montant calculé ; pur."
+     97,
+     "Neuf, lu en entier le 23.12 : une phrase sous chaque demande du Mitarbeiter : depuis quand, chez qui, ce qui vaut sans réponse ; un champ absent se dit ou se tait, aucun montant calculé ; pur. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -332,7 +332,7 @@
     [
      1,
      26,
-     "Neuf, lu en entier le 23.12 : quand « nicht geladen » vaut et avec quels mots ; les Lohnabrechnungen : null du serveur veut dire « je ne sais pas » ; lecture pure."
+     "Neuf, lu en entier le 23.12 : quand « nicht geladen » vaut et avec quels mots ; les Lohnabrechnungen : null du serveur veut dire « je ne sais pas » ; lecture pure. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -373,6 +373,86 @@
      1,
      22,
      "Neuf, lu en entier le 23.12 : clé komm:reiter_sichtbar_1223 : pose une marque sur la page tant que Team est en plein écran, la bande des onglets revient au bureau ; ôtée en partant ; éteinte : rien ; aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/ma-profil/PanneSofort.jsx": {
+   "lignes": 13,
+   "tranches": [
+    [
+     1,
+     13,
+     "Neuf, lu en entier le 23.12 : ouvre la déclaration de panne une fois le véhicule lu ; aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/ma-profil/profilWarten.js": {
+   "lignes": 27,
+   "tranches": [
+    [
+     1,
+     27,
+     "Neuf, lu en entier le 23.12 : la file d'attente de l'appareil pour la photo et « Nicht stören » : le dernier choix remplace celui qui attend ; écrit par les gestes ma-profil.fotoAendern, fotoEntfernen et la technique nichtStoeren."
+    ]
+   ]
+  },
+  "src/modules/maHeute/zeitenNachSchicht1223.js": {
+   "lignes": 28,
+   "tranches": [
+    [
+     1,
+     28,
+     "Neuf, lu en entier le 23.12 : clé ma:zeiten_nach_schicht_1223 ; pur."
+    ]
+   ]
+  },
+  "src/modules/maTeamB1/SchnellMelden.jsx": {
+   "lignes": 16,
+   "tranches": [
+    [
+     1,
+     16,
+     "Neuf, lu en entier le 23.12 : les annonces rapides à l'écran ; aucune écriture propre."
+    ]
+   ]
+  },
+  "src/modules/maTeamB1/schnellMeldungen.js": {
+   "lignes": 8,
+   "tranches": [
+    [
+     1,
+     8,
+     "Neuf, lu en entier le 23.12 : la table des annonces rapides ; pur."
+    ]
+   ]
+  },
+  "src/modules/bestaetigung/fallGruppe1223.jsx": {
+   "lignes": 23,
+   "tranches": [
+    [
+     1,
+     23,
+     "Neuf, lu en entier le 23.12 : une absence de plusieurs jours = une ligne, chaque Fall garde son bouton dans le dépli ; le bouton « Alle » appelle onAlle, l'écriture est dans UnbestaetigtBoard.jsx."
+    ]
+   ]
+  },
+  "src/modules/bestaetigung/fallGruppen1223.js": {
+   "lignes": 21,
+   "tranches": [
+    [
+     1,
+     21,
+     "Neuf, lu en entier le 23.12 : la réunion des Fälle (même personne, motif, Baustelle, semaine) et le compte de l'en-tête ; pur."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/karteGruende1223.js": {
+   "lignes": 48,
+   "tranches": [
+    [
+     1,
+     48,
+     "Neuf, lu en entier le 23.12 : les raisons d'un signe de la carte : qui, quoi, ce qui manque ; pur."
     ]
    ]
   }
