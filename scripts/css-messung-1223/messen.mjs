@@ -6,7 +6,7 @@
 import fs from "node:fs"; import path from "node:path"; import os from "node:os"; import { spawn } from "node:child_process";
 const arg = (n, d) => { const i = process.argv.indexOf("--" + n); return i < 0 ? d : (process.argv[i + 1] ?? "").startsWith("--") || process.argv[i + 1] === undefined ? "ja" : process.argv[i + 1]; };
 const liste = (s) => String(s || "").split(",").map((x) => x.trim()).filter(Boolean);
-export const ARTEN = { seite_breit: "page plus large que l'écran", text_abgeschnitten: "texte coupé", text_ausserhalb: "texte hors de l'écran", uebereinander: "deux textes l'un sur l'autre", von_leiste_verdeckt: "barre fixe qui cache le contenu", schrift_klein: "texte < 12 au téléphone", ziel_klein: "bouton < 44 au téléphone", kontrast: "contraste < 4,5 (grand texte : 3)", fenster_ohne_scroll: "fenêtre qu'on ne peut pas défiler", fenster_ohne_schliessen: "fenêtre sans fermeture atteignable", feld_unter_tastatur: "champ caché par le clavier", hundert_vh: "100vh au téléphone", wort_ragt_heraus: "mot qui dépasse sa boîte", tabelle_breit: "tableau plus large que sa place", springt: "la page saute au chargement (CLS > 0,1)", nicht_erreicht: "écran non atteint", fehler: "erreur de la page" };
+export const ARTEN = { seite_breit: "page plus large que l'écran", text_abgeschnitten: "texte coupé", text_ausserhalb: "texte hors de l'écran", uebereinander: "deux textes l'un sur l'autre", von_leiste_verdeckt: "barre fixe qui cache le contenu", schrift_klein: "texte < 12 au téléphone", ziel_klein: "bouton < 44 au téléphone", kontrast: "contraste < 4,5 (grand texte : 3)", kontrast_verlauf: "contraste faible à un bout d'un dégradé : regarder l'image", fenster_ohne_scroll: "fenêtre qu'on ne peut pas défiler", fenster_ohne_schliessen: "fenêtre sans fermeture atteignable", feld_unter_tastatur: "champ caché par le clavier", hundert_vh: "100vh au téléphone", wort_ragt_heraus: "mot qui dépasse sa boîte", tabelle_breit: "tableau plus large que sa place", springt: "la page saute au chargement (CLS > 0,1)", nicht_erreicht: "écran non atteint", fehler: "erreur de la page" };
 const AUS = path.resolve(arg("aus", "/tmp/css-messung")), BREITEN = liste(arg("breiten", "360,390,768,1024,1440,1906")).map(Number), THEMEN = liste(arg("thema", "hell,dunkel")), TEIL = arg("teil");
 const PROFILE = ["chefin", "master", "teamleiter", "einsatzleiter", "unterkunft", "fahrgemeinschaft", "statistiker", "projektmanager", "lohn", "kraftstoff", "fuhrpark", "verwaltung", "material", "lnb", "qm", "mitarbeiter"];
 const KLASSEN = [["tel", (b) => b <= 414], ["pc", (b) => b > 414]].map(([n, f]) => [n, BREITEN.filter(f)]).filter(([, b]) => b.length);
@@ -51,21 +51,24 @@ for (const { k, br, p, seiten } of meine) {
   const s = await bank.sitzung({ drole: p, breite: br[0], planspiel: false, ruhig: 250 }), page = s.page, tel = k === "tel"; await page.emulateMedia({ reducedMotion: "reduce" });
   await page.evaluate(() => { window.__cls = []; new PerformanceObserver((l) => { for (const e of l.getEntries()) window.__cls.push([e.startTime, e.value, (e.sources || []).map((q) => q.node && q.node.nodeType === 1 ? q.node.tagName.toLowerCase() + "." + String(q.node.className?.baseVal ?? q.node.className).trim().split(/\s+/).slice(0, 2).join(".") : "").filter(Boolean)]); }).observe({ type: "layout-shift", buffered: false }); });
   const steht = async (max = 5000) => { let alt = "", gleich = 0; for (const bis = Date.now() + max; Date.now() < bis && gleich < 2;) { const j = await page.evaluate(() => document.documentElement.scrollHeight + "|" + document.getElementsByTagName("*").length + "|" + !!document.querySelector(".laedt,.boot")); gleich = j === alt && j.endsWith("false") ? gleich + 1 : 0; alt = j; await page.waitForTimeout(120); } };
+  // au bout pour de vrai : défilement doux et zones rendues à la demande (content-visibility) changent la hauteur en route
+  const anfang = () => page.evaluate(async () => { for (let i = 0; i < 6; i++) { scrollTo({ top: 0, behavior: "instant" }); await new Promise((r) => setTimeout(r, 40)); if (scrollY === 0) break; } });
+  const ansEnde = () => page.evaluate(async () => { for (let i = 0, alt = -1; i < 12; i++) { scrollTo({ top: 1e7, behavior: "instant" }); await new Promise((r) => setTimeout(r, 50)); const j = Math.round(scrollY); if (j === alt) break; alt = j; } });
   const thema = (t) => page.evaluate((d) => { document.documentElement.dataset.theme = d ? "dark" : "light"; for (const e of document.querySelectorAll("body *")) if (e.childElementCount === 0 && /STAGING · TEST/.test(e.textContent)) { const q = getComputedStyle(e).position === "fixed" ? e : e.parentElement; q.style.display = "none"; q.dataset.messungAus = "ja"; } }, t === "dunkel");
   for (const seite of seiten) {
     const name = seite || "start"; let kopf = []; s.konsole.length = 0; await page.setViewportSize({ width: br[0], height: tel ? 844 : 900 });
     try {
-      const t0 = await page.evaluate(() => performance.now()); await page.evaluate(() => scrollTo(0, 0)); await s.geh("/" + seite); await steht();
+      const t0 = await page.evaluate(() => performance.now()); await anfang(); await s.geh("/" + seite); await steht();
       const da = await page.evaluate(() => location.pathname.split("/").filter(Boolean)); if (seite && da[0] !== seite.split("/")[0]) kopf.push({ art: "nicht_erreicht", wer: name, text: "", wert: "/" + da.join("/") });
       const cls = await page.evaluate((t) => window.__cls.filter((x) => x[0] >= t), t0), summe = cls.reduce((n, x) => n + x[1], 0); if (summe > .1) { const g = cls.sort((a, b) => b[1] - a[1])[0]; kopf.push({ art: "springt", wer: g[2].slice(0, 2).join(" , ") || name, text: "", wert: summe.toFixed(2) }); }
       for (const f of s.konsole.filter((x) => /pageerror/.test(x)).slice(0, 2)) kopf.push({ art: "fehler", wer: name, text: f, wert: "" });
       for (const breite of br) { await page.setViewportSize({ width: breite, height: tel ? 844 : breite >= 1900 ? 1080 : 900 }); await page.waitForTimeout(150); await steht(1500);
         for (const t of THEMEN) {
-          await thema(t); await page.evaluate(() => scrollTo(0, 0)); await page.waitForTimeout(60); const bild = `${p}-${name.replace(/\W/g, "_")}-${breite}-${t}`, foto = (n, o = {}) => page.screenshot({ path: path.join(AUS, "bilder", `${bild}-${n}.jpg`), type: "jpeg", quality: 60, ...o });
+          await thema(t); await anfang(); const bild = `${p}-${name.replace(/\W/g, "_")}-${breite}-${t}`, foto = (n, o = {}) => page.screenshot({ path: path.join(AUS, "bilder", `${bild}-${n}.jpg`), type: "jpeg", quality: 60, ...o });
           if (/oben/.test(BILD)) await foto("oben"); const r = await page.evaluate(pruefen, { telefon: tel }), extra = [];
           if (/ganz/.test(BILD)) await foto("ganz", { fullPage: true, clip: { x: 0, y: 0, width: breite, height: Math.min(r.mass.hoehe, 6000) } });
           if (t === THEMEN[0]) extra.push(...(await page.evaluate(verdeckt, "oben")));
-          await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight)); await page.waitForTimeout(60); if (/ende/.test(BILD) && r.mass.bildschirme > 1.05) await foto("ende"); if (t === THEMEN[0]) extra.push(...(await page.evaluate(verdeckt, "ende")));
+          await ansEnde(); if (/ende/.test(BILD) && r.mass.bildschirme > 1.05) await foto("ende"); if (t === THEMEN[0]) extra.push(...(await page.evaluate(verdeckt, "ende")));
           if (tel && t === THEMEN[0]) extra.push(...(await tastatur(page, breite)));
           strom.write(JSON.stringify({ profil: p, seite: name, breite, thema: t, bild, mass: r.mass, befunde: [...kopf, ...r.befunde, ...extra] }) + "\n"); kopf = [];
         }
@@ -87,7 +90,7 @@ async function tastatur(page, breite) {
 }
 /** 8 les fenêtres : essaie des boutons de l'écran (monde inventé), mesure chaque fenêtre qui s'ouvre, puis la ferme. */
 async function fenster(page, s, { p, name, breite, tel, seite, thema, foto }) {
-  await page.evaluate(() => scrollTo(0, 0)); const gesehen = new Set(); let auf = 0;
+  await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" })); const gesehen = new Set(); let auf = 0;
   const kand = await page.evaluate(() => { const g = new Set(), aus = []; for (const e of document.querySelectorAll(".content button,.macontent button,main button")) { const w = (e.innerText || e.getAttribute("aria-label") || e.title || "").replace(/\s+/g, " ").trim(); const k = (e.className + "|" + w.replace(/\d+/g, "")).slice(0, 90); if (g.has(k) || !e.checkVisibility() || e.disabled || /abmelden|lösch|drucken|export|pdf|download|herunterladen/i.test(w)) continue; g.add(k); e.dataset.messungKnopf = aus.length; aus.push(w); } return aus.slice(0, 60); });
   for (let i = 0; i < kand.length && auf < FENSTER; i++) {
     const vorher = await page.evaluate((d) => document.querySelectorAll(d).length, DIALOG); if (!(await page.evaluate((i) => { const e = document.querySelector(`[data-messung-knopf="${i}"]`); if (!e) return false; e.click(); return true; }, i))) continue; await page.waitForTimeout(260);

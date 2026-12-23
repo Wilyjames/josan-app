@@ -440,7 +440,7 @@ export function lokaleAnzeigeLoeschen(feld) {
 //  largeur (rotation, fenêtre) recalcule, une seule écoute pour la page.
 // ============================================================
 export const TELEFON_MEDIA = "(max-width:640px)";
-export const TELEFON_FS = { "--fs-3xs": 11, "--fs-xxs": 11.5, "--fs-xs": 12, "--fs-sm": 13, "--fs-md": 14 };
+export const TELEFON_FS = { "--fs-3xs": 12, "--fs-xxs": 12, "--fs-xs": 12, "--fs-sm": 13, "--fs-md": 14 };
 
 /** `true` quand l'écran est un téléphone (même seuil que la feuille). */
 export function telefonSchirm() {
