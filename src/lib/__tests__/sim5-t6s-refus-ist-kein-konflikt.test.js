@@ -264,7 +264,9 @@ describe("T6-S — la règle est écrite, et elle parle les cinq langues", () =>
     // lecture tombée (supabase.js:419) et écriture sans version connue (supabase.js:1115-1117, ohneErwartungSchreiben,
     // qui relit la ligne AVANT de nommer). Ils sont énumérés ici : tout AUTRE chemin fait tomber le banc.
     const H2_WEGE = [
-      "if (eigenSchluessel(key) && leseGefallen.has(key)) throw Object.assign(await kollisionsFehler(key), { leseGefallen: true });",
+      // MA-TELEFON (23.12.2026, a825d49a23c) : ce chemin redemande d'abord au serveur ; si c'est le réseau qui manque, c'est une panne, pas
+      // une collision (lib/netzOderWeiter.js, banc ma-telefon-netz-ist-keine-kollision-1223-pglite). Le serveur répond : la même collision.
+      "if (eigenSchluessel(key) && leseGefallen.has(key)) { await netzOderWeiter(() => SUPABASE_SPEICHER.get(key)); throw Object.assign(await kollisionsFehler(key), { leseGefallen: true }); }",
       "if (zeile && erw && erw.da === false) throw await kollisionsFehler(key);",
       "if (!zeile && erwV != null) throw await kollisionsFehler(key);",
       "if (zeile && erwV == null && leseGefallen.has(key)) throw Object.assign(await kollisionsFehler(key), { leseGefallen: true });",
