@@ -9,7 +9,7 @@ export const FRAGEN = [
   // Planung
   { id: "plan-heute", frage: "Wer arbeitet heute?", wort: "heute eingeplant", thema: /eingeplant/, josan: /(\d+) Personen eingeplant/, wahr: (E) => E.schichtenJeTag[tag(0)] || 0 },
   { id: "plan-heute-zahl", frage: "Wie viele Personen arbeiten heute?", wort: "heute eingeplant", thema: /eingeplant|arbeiten/, josan: /(\d+) Personen (?:sind |arbeiten |eingeplant)/, wahr: (E) => E.schichtenJeTag[tag(0)] || 0 },
-  { id: "plan-abwesend", frage: "Wer ist heute abwesend?", wort: "heute abwesend (hingelegt: 3 genehmigt, 1 beantragt)", thema: /abwesen/i, josan: /ABWESENDE \| (\d+)|(\d+) \| Personen (?:sind (?:diese Woche |heute )?)?abwesend/i, stadt: raum("mitarbeiter", "Abwesend") },
+  { id: "plan-abwesend", frage: "Wer ist heute abwesend?", wort: "heute abwesend (hingelegt: 3 genehmigt, 1 beantragt)", thema: /abwesen/i, josan: /ABWESENDE \| (\d+)|(\d+) \| Personen (?:sind (?:diese Woche |heute |im ganzen Betrieb )?)?abwesend/i, stadt: raum("mitarbeiter", "Abwesend") },
   { id: "plan-abwesend-kommt", frage: "Wer ist in der nächsten Woche abwesend?", wort: "nächste Woche abwesend (hingelegt: 1 beantragt, 0 genehmigt)", thema: /nächste Woche|KW \d/i, nicht: heuteWort },
   { id: "plan-offen", frage: "Welche Posten sind diese Woche offen?", wort: "offene Posten", thema: /offen|ohne Person|besetzt/i, josan: /^(\d+) \| (?:Schicht|Posten)|(\d+) (?:\| )?(?:offene[rn]? )?Posten|Posten ohne Person: (\d+)/, schirm: ["plan", /(\d+) Posten offen/], wahr: (E) => E.offenerBedarf },
   { id: "plan-unvollst", frage: "Welche Schichten sind unvollständig?", wort: "unvollständige Schichten", thema: /unvollständig/i, josan: /(\d+) (?:\| )?Schichten|(keine) Schicht/, schirm: ["plan", /(\d+) Schichten unvollständig/] },
@@ -27,7 +27,7 @@ export const FRAGEN = [
   { id: "pers-urlaub", frage: "Wer hat noch Resturlaub?", wort: "Resturlaub", thema: /Resturlaub|Urlaubstage/i },
   { id: "pers-planbar", frage: "Wer ist nicht planbar und warum?", wort: "nicht planbar", thema: /planbar|nicht gedeckt/i },
   // LN
-  { id: "ln-fehlt", frage: "Welche LN fehlen für diese Woche?", wort: "fehlende LN", thema: /Leistungsnachweis|LN/, josan: (t) => { const z = /„Fehlend“ im LN-Management zählt Baustellen[^:]*: (\d+)/.exec(t), k = /(\d+) \| (?:fehlen|Leistungsnachweise? fehlen|Leistungsnachweis fehlt)/.exec(t); return z ? +z[1] : k ? +k[1] : null; } /* Josan zählt Tage und nennt den Zähler des Schirms (Baustellen) dazu */, schirm: ["ln", /Fehlend \| Baustellen, für die noch ein Leistungsnachweis fehlt\. \| (\d+)/] },
+  { id: "ln-fehlt", frage: "Welche LN fehlen für diese Woche?", wort: "fehlende LN", thema: /Leistungsnachweis|LN/, josan: (t) => { const z = /„Fehlend“ im LN-Management zählt Baustellen[^:]*: (\d+)/.exec(t), b = /Auf (\d+) Baustellen fehl/.exec(t), k = /(\d+) \| (?:fehlen|Leistungsnachweise? fehlen|Leistungsnachweis fehlt)/.exec(t); return z ? +z[1] : b ? +b[1] : k ? +k[1] : null; } /* Josan zählt Tage und nennt den Zähler des Schirms (Baustellen) dazu */, schirm: ["ln", /Fehlend \| Baustellen, für die noch ein Leistungsnachweis fehlt\. \| (\d+)/] },
   { id: "ln-abgelehnt", frage: "Welche LN sind abgelehnt?", wort: "abgelehnte LN, mit Namen", thema: /LN abgelehnt|abgelehnt:|Leistungsnachweise? (?:ist|sind) abgelehnt/i, josan: /(\d+) (?:\| abgelehnt|Leistungsnachweise? (?:ist|sind) abgelehnt)/ },
   { id: "ln-scan", frage: "Welche Scans sind nicht zugeordnet?", wort: "Scans ohne Zuordnung", thema: /Scan/i },
   // Fuhrpark
@@ -46,11 +46,11 @@ export const FRAGEN = [
   { id: "mat-min", frage: "Welche Artikel liegen unter dem Mindestbestand?", wort: "Artikel unter Mindestbestand", thema: /Mindest/i, josan: /(\d+) (?:\| )?Artikel/, schirm: ["material", /(\d+) Artikel liegen unter dem Mindestbestand/], stadt: raum("material", "Nachbestellen") },
   { id: "mat-zurueck", frage: "Was ist überfällig zurück?", wort: "überfällige Rückgaben", thema: /Rückgabe/, josan: /(\d+) \| Rückgaben? (?:ist |sind )?überfällig/, stadt: raum("material", "Rückgabe prüfen") },
   // Qualität, Aufgaben, Projekte
-  { id: "qm-offen", frage: "Welche Abweichungen sind offen?", wort: "offene Abweichungen", thema: /Abweichung/, josan: /(\d+|Eine) (?:\| )?Abweichung/, schirm: ["abweichungen", /Offen \| (\d+)/], stadt: raum("qm", "Annahme"), wahr: () => 1 },
+  { id: "qm-offen", frage: "Welche Abweichungen sind offen?", wort: "offene Abweichungen", thema: /Abweichung/, josan: /(\d+|Eine|keine) (?:\| )?Abweichung/, schirm: ["abweichungen", /Offen \| (\d+)/], stadt: raum("qm", "Annahme"), wahr: () => 1 },
   { id: "qm-massnahme", frage: "Welche Maßnahmen sind überfällig?", wort: "überfällige Maßnahmen", thema: /Maßnahme/i },
   { id: "auf-offen", frage: "Wie viele Aufgaben sind offen?", wort: "offene Aufgaben", thema: /Aufgabe/, josan: /(\d+) \| offen/, schirm: ["todosall", /(\d+) offen · \d+ überfällig/] },
   { id: "auf-ueber", frage: "Welche Aufgaben sind überfällig?", wort: "überfällige Aufgaben", thema: /Aufgabe/, josan: /(\d+) (?:\| Aufgaben? (?:ist |sind )?)?überfällig/, schirm: ["todosall", /\d+ offen · (\d+) überfällig/] },
-  { id: "auf-meins", frage: "Was ist heute meins?", wort: "was bei dir liegt", thema: /dir|deine|meine/i, josan: /(\d+) \| offen|(\d+) (?:Punkte|Schritte|Aufgaben|Sachen?)/, schirm: ["mein_zwilling", /(\d+) eigene Schritte heute offen/] },
+  { id: "auf-meins", frage: "Was ist heute meins?", wort: "was bei dir liegt", thema: /dir|deine|meine/i, josan: /(\d+) \| offen|(\d+) (?:\| )?(?:Punkte|Schritte|Aufgaben|Sachen?)/, schirm: ["mein_zwilling", /(\d+) eigene Schritte heute offen/] },
   { id: "ent-gf", frage: "Welche Entscheidungen warten auf die Geschäftsführung?", wort: "Entscheidungen für die Geschäftsführung", thema: /Entscheidung/, josan: /(\d+) (?:\| offene Punkte|Entscheidungen? warte)/, stadt: raum("chefin", "Chefbüro") },
   { id: "pj-zahl", frage: "Welche Projekte laufen gerade?", wort: "laufende Projekte", thema: /Projekt/, josan: /(\d+) (?:\| )?(?:aktive |laufende )?Projekte/, stadt: satz("projekte", /(\d+) Projekte laufen/), wahr: (E) => E.projekte },
   // Schritt C: eine einzige Kopf ; planspiel: die Antwort muss DIESEN Fall in der Stadt öffnen können
