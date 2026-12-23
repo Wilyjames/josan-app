@@ -1,0 +1,72 @@
+// ZWILLING NEU — les mots de la liste, sujet par sujet (codes de règle de lib/entscheidungen.js). PUR.
+// thema : le nom du groupe ; was : une chose ; folge : ce qui arrive si rien n'est fait ; geste : le verbe du bouton.
+// Une règle absente d'ici garde son propre texte ; `folge` vaut alors null et l'écran n'écrit rien : jamais de conséquence inventée.
+const w = (thema, was, folge, geste) => Object.freeze({ thema, was, folge, geste });
+const ANFORDERUNG = w("Anforderungen ohne Antwort", "Antworten auf eine Anforderung fehlen", "Die Angaben der Mitarbeiter fehlen weiter.", "Anforderung öffnen");
+
+export const WORTE = Object.freeze({
+  schicht_problem: w("Schichten mit Problem", "Eine Schicht hat ein gemeldetes Problem", "Das Problem ist bei Schichtbeginn noch da.", "Schicht öffnen"),
+  schicht_unbestaetigt: w("Schichten ohne Zusage", "Die Zusage für eine Schicht fehlt", "Bis zum Beginn ist offen, ob die Person kommt.", "Zusagen ansehen"),
+  schicht_offen: w("Schichten ohne Feierabend", "Eine Schicht ist nicht beendet", "Die Arbeitszeit bleibt offen, der Leistungsnachweis kann nicht fertig werden.", "Zeiten öffnen"),
+  einweisung_fehlt: w("Fehlende Einweisungen", "Die Einweisung ist nicht unterschrieben", "Die Schicht beginnt ohne unterschriebene Einweisung.", "Schicht öffnen"),
+  problem_gemeldet: w("Gemeldete Probleme", "Ein Mitarbeiter hat ein Problem gemeldet", "Die Meldung bleibt ohne Antwort.", "Meldung lesen"),
+  planaenderung: w("Planänderungen", "Der Plan wurde geändert", "Fahrt, Bett und Material passen vielleicht nicht mehr zum Plan.", "Plan öffnen"),
+  tausch_offen: w("Schichttausch", "Ein Schichttausch wartet auf deine Entscheidung", "Beide Personen wissen nicht, wer arbeitet.", "Antrag öffnen"),
+  abwesenheit_offen: w("Abwesenheiten", "Eine Abwesenheit ist nicht geklärt", "Die geplante Schicht bleibt unsicher.", "Abwesenheit öffnen"),
+  krankmeldung: w("Krankmeldungen", "Eine Krankmeldung ist eingegangen", "Die geplanten Schichten bleiben ohne Ersatz.", "Abwesenheit öffnen"),
+  ln_fehlt: w("Fehlende Leistungsnachweise", "Der Leistungsnachweis fehlt", "Ohne Nachweis gibt es keine Rechnung für diese Stunden.", "Leistungsnachweise öffnen"),
+  ln_abgelehnt: w("Abgelehnte Leistungsnachweise", "Der Leistungsnachweis wurde abgelehnt", "Ohne gültigen Nachweis gibt es keine Rechnung für diese Stunden.", "Leistungsnachweis öffnen"),
+  ln_scan_ohne_zuordnung: w("Leistungsnachweise ohne Zuordnung", "Ein Leistungsnachweis gehört noch zu keiner Baustelle", "Der Nachweis zählt nicht, bis er zugeordnet ist.", "Zuordnen"),
+  ln_freigabe_ohne_empfaenger: w("Leistungsnachweise ohne Empfänger", "Ein freigegebener Leistungsnachweis ist noch nicht verschickt", "Niemand kann ihn unterschreiben.", "Empfänger wählen"),
+  ln_unterschrift_fehlt: w("Fehlende Unterschriften", "Auf dem Leistungsnachweis fehlt eine Unterschrift oder Seite", "Der Nachweis ist so nicht gültig.", "Leistungsnachweis öffnen"),
+  ln_ruecklauf_zu_pruefen: w("Leistungsnachweise zu prüfen", "Ein Leistungsnachweis ist zurück und wartet auf deine Prüfung", "Die Rechnung für diese Stunden wartet.", "Prüfen"),
+  ln_zeitbefund_offen: w("Zeiten zu klären", "Im Leistungsnachweis weichen die Zeiten ab", "Der Nachweis bleibt offen.", "Zeiten prüfen"),
+  ln_zuordnung_abweichung: w("Leistungsnachweise falsch zugeordnet", "Auf dem Leistungsnachweis steht eine andere Baustelle", "Die Stunden zählen vielleicht auf der falschen Baustelle.", "Zuordnung prüfen"),
+  ln_korrektur_angefordert: w("Korrekturen am Leistungsnachweis", "Für einen Leistungsnachweis ist eine Korrektur verlangt", "Der Nachweis bleibt offen.", "Korrektur öffnen"),
+  rechnung_fehlt: w("Fehlende Rechnungen", "Die Rechnung für diese Woche fehlt", "Die geleistete Arbeit ist nicht abgerechnet.", "Woche öffnen"),
+  rechnung_ueberfaellig: w("Überfällige Rechnungen", "Eine Rechnung ist nicht bezahlt", "Das Geld fehlt weiter.", "Rechnung öffnen"),
+  stunden_ohne_lv: w("Stunden ohne LV-Position", "Geleistete Stunden haben keine Position im Leistungsverzeichnis", "Diese Stunden lassen sich so nicht abrechnen.", "Projekt öffnen"),
+  lv_alarm: w("Projekte fast ausgeschöpft", "Das bestellte Budget ist fast verbraucht", "Weitere Stunden sind nicht mehr gedeckt.", "Projekt öffnen"),
+  kraftstoff_offen: w("Tankanfragen", "Eine Tankanfrage wartet auf deine Antwort", "Die Person kann nicht tanken.", "Anfrage öffnen"),
+  beleg_fehlt: w("Fehlende Tankbelege", "Ein Tankbeleg fehlt", "Die Ausgabe bleibt ohne Beleg.", "Belege öffnen"),
+  fahrzeug_bedarf: w("Fehlende Fahrzeuge", "Für einen Einsatz fehlt ein passendes Fahrzeug", "Das Team kommt so nicht zur Baustelle.", "Fahrzeug zuordnen"),
+  fahrzeug_tuev_laeuft_ab: w("TÜV", "Der TÜV eines Fahrzeugs ist fällig", "Ohne gültigen TÜV darf das Fahrzeug nicht fahren.", "Fahrzeug öffnen"),
+  fuehrerschein_laeuft_ab: w("Führerscheine", "Der Führerschein eines Fahrers ist am Schichttag nicht gültig", "Diese Person darf nicht fahren.", "Führerschein öffnen"),
+  fahrt_nach_planaenderung: w("Fahrgemeinschaften", "Eine Fahrgemeinschaft passt nicht mehr zum Plan", "Platz oder Treffpunkt stimmen nicht.", "Fahrt öffnen"),
+  unterkunft_fehlt: w("Fehlende Unterkünfte", "Für eine Schicht ist kein Bett gebucht", "Das Team hat vor Ort keinen Schlafplatz.", "Unterkunft buchen"),
+  material_nicht_bereit: w("Fehlendes Material", "Material für eine Schicht ist nicht bereit", "Das Team fährt ohne dieses Material los.", "Material öffnen"),
+  material_rueckgabe_ueberfaellig: w("Material nicht zurück", "Material ist nicht zurückgegeben", "Es fehlt im Lager für den nächsten Einsatz.", "Rückgabe öffnen"),
+  bestand_niedrig: w("Lager fast leer", "Ein Artikel ist fast aufgebraucht", "Beim nächsten Einsatz fehlt er.", "Bestand öffnen"),
+  ma_nicht_planbar: w("Mitarbeiter nicht planbar", "Einer Person fehlt ein gültiger Nachweis", "Die Person darf nicht eingeplant werden.", "Nachweise öffnen"),
+  pflicht_vor_einsatz: w("Pflichten vor dem Einsatz", "Vor dem Einsatz fehlt ein Pflicht-Nachweis", "Die Person darf die Schicht nicht beginnen.", "Nachweis öffnen"),
+  nachweis_laeuft_ab: w("Ablaufende Nachweise", "Ein Nachweis läuft vor einer geplanten Schicht ab", "Ab dann darf die Person nicht arbeiten.", "Nachweis öffnen"),
+  kontrolle_offen: w("Offene Kontrollen", "Eine Kontrolle ist nicht fertig", "Der Nachweis gilt noch nicht als geprüft.", "Kontrolle öffnen"),
+  dokument_auffaelligkeit: w("Dokumente mit Unklarheiten", "In den Dokumenten ist etwas unklar", "Vielleicht wird eine alte Fassung benutzt.", "Dokumente öffnen"),
+  bericht_kritisch: w("Kritische Berichte", "Ein kritischer Bericht ist nicht bearbeitet", "Eine mögliche Gefahr bleibt offen.", "Bericht lesen"),
+  bg_anzeige_frist: w("Arbeitsunfälle", "Über die Unfallanzeige an die BG ist nicht entschieden", "Die gesetzliche Frist von drei Tagen läuft ab.", "Unfall öffnen"),
+  nk_wirksamkeit_offen: w("Korrekturen zu prüfen", "Ob eine Korrektur gewirkt hat, ist nicht geprüft", "Der Mangel kann wieder auftreten.", "Abweichung öffnen"),
+  nk_frist_ueberschritten: w("Überfällige Maßnahmen", "Eine Maßnahme zu einem Mangel ist überfällig", "Der Mangel besteht weiter.", "Abweichung öffnen"),
+  nk_bewertung_offen: w("Neue Abweichungen", "Eine Abweichung ist noch nicht bewertet", "Vorher beginnt keine Maßnahme.", "Bewerten"),
+  aufgabe_ueberfaellig: w("Überfällige Aufgaben", "Eine Aufgabe ist überfällig", "Wer darauf wartet, kommt nicht weiter.", "Aufgabe öffnen"),
+  aufgabe_blockiert: w("Blockierte Aufgaben", "Eine Aufgabe ist blockiert", "Sie bleibt stehen, bis jemand entscheidet.", "Aufgabe öffnen"),
+  kette_schritt_wartet: w("Schritte in Abläufen", "Ein Schritt wartet auf dich", "Der Ablauf bleibt bei dir stehen.", "Schritt öffnen"),
+  frist_droht: w("Nahe Fristen", "Eine Frist läuft bald ab", "Danach ist die Sache überfällig.", "Öffnen"),
+  traeger_ohne_recht: w("Fehlende Rechte", "Eine Person kann ihren Schritt nicht öffnen", "Kommt der Schritt zu ihr, bleibt er liegen.", "Rechte öffnen"),
+  lohn_ist_abweichung: w("Lohn", "Im Lohn ist etwas zu klären", null, "Lohn öffnen"),
+  lohn_abrechnung_ungesehen: w("Lohn", "Im Lohn ist etwas anzusehen", null, "Öffnen"),
+  lohn_pruefung: w("Lohn", "Im Lohn ist etwas zu prüfen", null, "Lohn öffnen"),
+  monat_nicht_abschliessbar: w("Monatsabschluss", "Der Monat lässt sich noch nicht abschließen", "Der Abschluss des Monats verschiebt sich.", "Monat öffnen"),
+  anforderung_ueberfaellig_bestaetigung: ANFORDERUNG, anforderung_ueberfaellig_ln: ANFORDERUNG, anforderung_ueberfaellig_kraftstoff: ANFORDERUNG,
+  anforderung_ueberfaellig_verfuegbarkeit: ANFORDERUNG, anforderung_ueberfaellig_anschlaege: ANFORDERUNG, anforderung_ueberfaellig_checkliste: ANFORDERUNG,
+});
+const LEER = w(null, null, null, "Öffnen");
+export const wortVon = (regel) => (Object.prototype.hasOwnProperty.call(WORTE, regel) ? WORTE[regel] : LEER);
+
+/** Un cas du Planspiel (sa sorte) → la règle de la Lage qui dit la même chose, et s'il en porte TOUS les faits (`alle`) ou un seul. Sans ligne ici : un cas que seul le Planspiel calcule. */
+export const SORTE = Object.freeze({
+  "Zusage fehlt": ["schicht_unbestaetigt", true], "Leistungsnachweis fehlt": ["ln_fehlt", true], "Leistungsnachweis zu prüfen": ["ln_ruecklauf_zu_pruefen", true], "Rechnung fehlt": ["rechnung_fehlt", true],
+  "Tankbeleg fehlt": ["beleg_fehlt", true], "Tankanfrage offen": ["kraftstoff_offen", true], "Antrag offen": ["abwesenheit_offen", true], "Dokument-Auffälligkeit": ["dokument_auffaelligkeit", true],
+  "Schicht nicht beendet": ["schicht_offen", true], Planänderung: ["planaenderung", true], "Rolle ohne Recht": ["traeger_ohne_recht", true], Lohn: ["lohn_ist_abweichung", true],
+  "TÜV abgelaufen": ["fahrzeug_tuev_laeuft_ab", false], "Fahrzeug benötigt": ["fahrzeug_bedarf", false], "Pflicht vor dem Einsatz": ["pflicht_vor_einsatz", false], "Nachweis abgelaufen": ["nachweis_laeuft_ab", false],
+  "Material nicht bereit": ["material_nicht_bereit", false], Unterkunft: ["unterkunft_fehlt", false], "Stunden ohne LV-Position": ["stunden_ohne_lv", false], "Aufgabe überfällig": ["aufgabe_ueberfaellig", false],
+});
