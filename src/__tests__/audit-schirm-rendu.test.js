@@ -535,6 +535,7 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
     //  seule façon qu'a un rendu hors ligne de voir un écran s'éteindre.
     const VIDE_PAR_DESSEIN = [
       "durchfuehrung/LageZuerst",   // A2-TERRAIN (23.12, durchfuehrung:lage_zuerst_1223) : sans Lage lue → null ; peint nourri : durchfuehrung/__tests__/a2-terrain-1223-lage-zuerst
+      "ln/BoxDateienKnopf",   // A2-TERRAIN (23.12, ln:box_datei_zuerst_1223) : rien à ouvrir → null ; peint nourri : ln/__tests__/a2-terrain-1223-box-datei-zuerst
       "tagesbericht/TagLage",   // A2-TERRAIN (23.12, tagesbericht:lage_zuerst_1223) : rapport pas lu → null ; peint nourri : tagesbericht/__tests__/a2-terrain-1223-tag-lage
       "projekte/HerkunftKopie", "projekte/NichtZugeordnet", "projekte/ProjektUnklar",   // V2 §5.4 (22.12, concept:v2_identitaet_1222) : pas une copie, rien de non attribué, pas d'ambiguïté → null ; peints nourris : projekte/__tests__/identitaet-1222
       "einsatzsteuerung/UnterkunftStand1222", "ln/ZeitbefundZumLn",   // V2 §4.2 (22.12, concept:v2_parcours_1222) : aucun besoin de lit, clé AUS ou rien en attente → null ; peints nourris : v2/modell/__tests__/parcours-verlaengert-1222
