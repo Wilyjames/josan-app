@@ -10,7 +10,7 @@
 // ============================================================
 export const ZIEL = Object.freeze(["FAELLE", "DRAN"]);
 const T = "../../planspielFassung/direkt/teile/";
-/** Seulement ces fichiers : tout le dossier ferait télécharger 78 morceaux. Un banc relit `braucht` et `gern` et refuse un oubli. */
+/** Seulement ces fichiers : tout le dossier ferait télécharger 78 morceaux. Un banc relit `braucht` et `gern` et refuse un oubli ; seul `verlaufSachen` (des noms pour les phrases du Verlauf, neuf lectures) reste dehors. */
 // dans une fonction : un banc qui assemble l'écran sans vite ne connaît pas import.meta.glob, et n'en a pas besoin (il donne ses porten)
 const TEILE = () => import.meta.glob(["../../planspielFassung/direkt/teile/{faelle,faelle_a,faelle_b,faelle_werkzeug,bau,quellen,ablaufKatalog,ablaeufe,verlauf,wochenwelt,eingang,appstand,dran,absage_gemeldet,verlaufRoh,woche}.js"]);
 export const teileNamen = () => Object.keys(TEILE()).map((p) => p.slice(T.length, -3)).sort();

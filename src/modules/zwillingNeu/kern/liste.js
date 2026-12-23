@@ -32,7 +32,7 @@ import { entscheidungRang, zielFuer, ENTSCHEIDUNG_ANKER, reiterFuer, regelVon } 
 import { aufschubFuer } from "../../../lib/kompass.js";
 import { ansichtenVon, darfFuhrparkSchreiben, darfSchreiben, DROLE_LABEL, istProfil, profileMitAnsicht, schreibRechteAktuell } from "../../../lib/roles.js";
 import { isoWeek, isoJahr } from "../../../lib/dates.js";
-import { istNachweis, nachweisFall, nachweisZeile } from "./nachweisZeile.js";
+import { allesFehlt, istNachweis, nachweisFall, nachweisZeile } from "./nachweisZeile.js";
 import { schichtKetteAusSchluessel } from "../../zwillingZustand/objektSchluessel1213.js";
 import { kurzHash } from "../../zwillingZustand/kurzHash.js";
 import { GESCHUETZT } from "../../zwillingZustand/zustand.js";
@@ -154,6 +154,8 @@ function ausFakt(f, profil, vertretung, heute, jetzt, dran) {
 
 /** « Aort, Do 24.12.2026, 07:00–15:00 Uhr: Team nicht vollständig » : la carte dit déjà où et quand ; reste la conséquence. */
 const ohneKopf = (satz, ort) => (s(ort) && satz.startsWith(`${s(ort)}, `) ? satz.replace(/^.*? Uhr: /, "") : satz).replace(/^./, (c) => c.toUpperCase());
+/** « 2 Werktage nach der Schicht » : ce jour-là est l'échéance, pas la Schicht. Écrit comme jour, un Nachweis « fehlt » pour une Schicht qui n'a pas eu lieu (RECETTE, 23.12) ; « bis » le dit déjà. */
+const nachFrist = (x) => /^\d+ Werktage? nach /.test(s(x.fristText));
 function ausFall(x, profil, q, heute, jetzt) {
   const [regel] = SORTE[x.sorte] || [null], w = wortVon(regel), iso = s(x.fristIso) || null, tag = isoTag(iso), lohn = x.zustaendig === "lohn" || istLohn(regel);
   const schwere = x.zustand === "blockiert" ? "rot" : "orange", impakt = !regel && schwere === "rot" ? "sicherheit" : regel && regelVon(regel) ? regelVon(regel).impakt : "termin", rang = rangVon({ regel, beginn: iso, tag, impakt, schwere, baustelle: x.baustelle }, heute, jetzt);
@@ -163,7 +165,7 @@ function ausFall(x, profil, q, heute, jetzt) {
   const leute = L(x.personen).length;
   const antrag = lohn ? "" : (/^abwesenheit:(.+)$/.exec(s(x.objekt)) || [])[1] || "", hier = geste && geste.z.view !== "abwesenheiten" ? geste.z : null;   // une demande sans réponse se décide chez « Anträge »
   return {
-    id: s(x.id), art: "fall", was: lohn ? w.was : (iso ? ohneTag(s(x.titel), deTag(tag)) : s(x.titel)), wo: lohn ? null : s(x.baustelle) || (leute > 1 ? null : s(x.person)) || null, wann: wannText(iso, null),
+    id: s(x.id), art: "fall", was: lohn ? w.was : (iso ? ohneTag(s(x.titel), deTag(tag)) : s(x.titel)), wo: lohn ? null : s(x.baustelle) || (leute > 1 ? null : s(x.person)) || null, wann: nachFrist(x) ? null : wannText(iso, null),
     warumDu: warumDu(profil, { fuer: q && q.fuer, traeger: q ? null : x.zustaendig }), folge: lohn ? null : w.folge || (folge ? ohneKopf(s(folge.was), x.baustelle) : null), bis: bisText(iso, heute) || s(x.frist) || null,
     dringend: x.zustand === "blockiert" || (!ohneAbfahrt(impakt) && !!tag && tag <= tagePlus(heute, 1)), ziel: antrag && !hier ? zielVon({ regel: "abwesenheit_offen", ziel: null }, profil) : geste ? geste.z : zielVon({ regel, ziel: null }, profil), quelle: "Planspiel",
     geste: geste ? s(geste.g.name) : w.geste, regel: regel || s(x.sorteId) || s(x.sorte), schwere, anzahl: 1, rang, ids: [s(x.id)], person: lohn ? null : s(x.person) || null, tag, warum: lohn ? null : s(x.was) || s(x.ursache) || null,
@@ -208,7 +210,7 @@ function fremdesZusammen(liste) {
   }
   for (const z of g.values()) {
     const orte = [...new Set(z.orte)]; delete z.orte; if (!z.mehr) continue; delete z.mehr;
-    z.was = `${wortZu(z).thema || z.was}: ${sachen(z)}`; z.wann = null; z.person = null; delete z.kurz; if (orte.length > 1) z.wo = `${orte[0]} und ${orte.length - 1} ${z.regel === "bestand_niedrig" ? (orte.length === 2 ? "weiterer" : "weitere") + " Artikel" : orte.length === 2 ? "weitere Stelle" : "weitere Stellen"}`;
+    z.was = `${wortZu(z).thema || z.was}: ${sachen(z)}`; z.wann = null; z.person = null; delete z.kurz; delete z.wer; if (orte.length > 1) z.wo = `${orte[0]} und ${orte.length - 1} ${z.regel === "bestand_niedrig" ? (orte.length === 2 ? "weiterer" : "weitere") + " Artikel" : orte.length === 2 ? "weitere Stelle" : "weitere Stellen"}`;
   }
   return aus;
 }
@@ -217,25 +219,18 @@ function fremdesZusammen(liste) {
 function pflichtenZusammen(liste) {
   const g = new Map(), aus = [];
   for (const e of liste) {
-    const k = e.dokument && e.meins !== false && e.wo && e.tag ? `${e.wo}|${e.tag}` : null, z = k && g.get(k);
+    const k = e.dokument && e.meins !== false && e.wo && e.tag ? `${e.regel}|${e.wo}|${e.tag}` : null, z = k && g.get(k);
     if (!z) { const n = k ? { ...e, ids: [...e.ids], spaeter: [...e.spaeter], teile: [e] } : e; if (k) g.set(k, n); aus.push(n); continue; }
     z.teile.push(e); z.ids.push(...e.ids); z.spaeter.push(...e.spaeter); z.anzahl += e.anzahl; z.vorab = (z.vorab || 0) + (e.vorab || 0); z.dringend = z.dringend || e.dringend; if (e.schwere === "rot") z.schwere = "rot";
   }
   for (const z of g.values()) {
     if (z.teile.length < 2) { delete z.teile; continue; }
-    z.was = `Fehlende Nachweise vor dem Einsatz: ${z.teile.length}`; z.kurz = `Fehlende Nachweise: ${z.teile.length}`; z.person = null; delete z.dokument;
+    delete z.wer; const fehlt = allesFehlt(z.teile); z.was = `${fehlt ? "Fehlende Nachweise vor dem Einsatz" : "Nachweise vor dem Einsatz zu klären"}: ${z.teile.length}`; z.kurz = `${fehlt ? "Fehlende Nachweise" : "Nachweise zu klären"}: ${z.teile.length}`; z.person = null; delete z.dokument;
     z.teile.sort((a, b) => s(a.person).localeCompare(s(b.person), "de") || a.dokument.localeCompare(b.dokument, "de"));
   }
   return aus;
 }
 
-export const TEILWEISE_SATZ = "Dein Profil sieht hier nicht alles. Es können mehr sein.";
-/** `file.teilweise` (teilweise.js) : « … : 2 » devient « … : mindestens 2 » sur les cartes et les thèmes de ces règles. */
-export function teilweiseSagen(regeln, karten, gruppen) {
-  const r = new Set(regeln || []); if (!r.size) return;
-  for (const e of karten) if (e.art === "meldung" && r.has(e.regel)) { e.was = e.was.replace(/: (\d+)$/, ": mindestens $1"); if (e.kurz) e.kurz = e.kurz.replace(/: (\d+)$/, ": mindestens $1"); e.warumDu = `${e.warumDu} ${TEILWEISE_SATZ}`; }
-  for (const g of gruppen) if (r.has(g.regel)) g.einheit = `${g.einheit}, mindestens`;
-}
 const MA = "mitarbeiter";
 export function wasLiegtBei({ profil, personId = null, teile = {}, jetzt }) {
   const p = s(profil), T = teile && typeof teile === "object" ? teile : {}, ms = jetzt instanceof Date ? jetzt.getTime() : Number.isFinite(jetzt) ? jetzt : Date.parse(jetzt);
@@ -248,8 +243,7 @@ export function wasLiegtBei({ profil, personId = null, teile = {}, jetzt }) {
   else if (file.ungeprueft) nicht.push(`${file.ungeprueft === 1 ? "1 weiterer Fall" : `${file.ungeprueft} weitere Fälle`}: Stand nicht gelesen`);
   // la file du serveur ne contient que ce qu'un poste a comparé au plan ; tant que celui-ci ne l'a pas fait, elle peut être courte sans être complète
   if (alle && file.abgeglichen === false) { nicht.push(ABGLEICH); if (T.START === true || file.abgleicht) laedt.push(ABGLEICH); }
-  for (const r of L(file && file.offen)) { const w = wortVon(r).thema || r; nicht.push(w); laedt.push(w); }   // ce profil ne l'a pas encore mesurée lui-même (teilweise.js)
-  for (const r of L(file && file.ohne)) nicht.push(`${wortVon(r).thema || r}: für dein Profil nicht sichtbar`);   // elle ne viendra pas : on le dit, on n'attend pas
+  for (const r of L(file && file.ungelesen)) nicht.push(wortVon(r).thema || r);   // ni ce profil ne la mesure, ni un autre ne l'a fait savoir (teilweise.js)
   // une règle que personne n'a mesurée n'est pas un zéro : elle est nommée
   for (const f of alle || []) if (f.nichtGemessen) nicht.push(wortVon(f.regel).thema || s(f.text));
   const D = T.DRAN || null, F = T.FAELLE ? (Array.isArray(T.FAELLE) ? { faelle: T.FAELLE, nichtGelesen: [] } : T.FAELLE) : null, vertretung = (D && D.vertretung) || null;
@@ -313,7 +307,6 @@ export function wasLiegtBei({ profil, personId = null, teile = {}, jetzt }) {
   const alles = [...faelle, ...jede.filter((f) => !weg.has(f)), ...vorgaenge].sort(nachRang);
   const eintraege = alles.filter((e) => !spaeter(e, heute)), danach = alles.filter((e) => spaeter(e, heute)).sort((a, b) => a.tag.localeCompare(b.tag) || nachRang(a, b));
   const lohn = lohnF.length, karten = pflichtenZusammen(fremdesZusammen(eintraege));
-  teilweiseSagen(file && file.teilweise, karten, gruppen);
   return {
     eintraege, karten, vorn: vorneVon(karten), gruppen, andere, stand: standVon(T.BERECHNET, heute), hinweis: hinweisVon(p, D, F), danach, vertagt: vertagt.sort(nachRang),
     zahlen: { offen: alle ? offen.length : null, rot: alle ? offen.filter((f) => f.schwere === "rot").length : null, lohn: alle ? lohn : null, faelle: F && Array.isArray(F.faelle) ? faelle.length : null, vorgaenge: D && !L(D.nichtGelesen).length ? vorgaenge.length : null },

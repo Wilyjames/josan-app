@@ -10,18 +10,14 @@
 /** Qui tient le dossier du personnel : la même liste que GESUNDHEIT_REPLI (medizinSicht.js), recopiée pour ne pas charger la Verwaltung ici ; le banc compare. */
 export const LESEN = Object.freeze(["master", "chefin", "verwaltung"]);
 
+import { geheim } from "../kern/nachweisName.js";
 import { grundText } from "../../planspielFassung/direkt/entschieden.js";
 import { rechtOderStandard } from "../../../lib/rechteSpeicher.js";
 
 export const WORT = "Pflichtnachweis";
-const MED = /untersuch|arzt|ärzt|medizin|psych|tauglich|eignung|attest|krank|gesund|impf|befund|sehtest|hörtest|drogen|alkohol|blut|schwanger|behinder|reha\b|\bG\s?\d{2}\b|\bAU\b/i;
-const HARMLOS = /schein|unterweisung|lehrgang|ausbildung|schulung|erste.?hilfe|befähig|qualifikation|führer|zertifikat|ausweis|einweisung|prüfung|nachweis|sakra|sipo|bahnerder|bediener|posten|ersthelfer|brandschutz|stapler|kran\b|aufenthalt|erlaubnis|reisepass|\bpass\b|visum|visa\b|führungszeugnis|steuer|sozialversicherung|geburts|heirat|meldebescheinigung|vertrag|quittung|\bpsa\b/i;
 /** Un nom d'examen, où qu'il soit écrit : « Psychologische Untersuchung », « Bahnarzt-Untersuchung », « Attest ». */
 const IM_TEXT = /(?:[A-ZÄÖÜ][a-zäöüß]+(?:sche|sches|scher|che|ches)\s)?[\wäöüÄÖÜß-]*(?:[Uu]ntersuchung|[Aa]ttest|[Tt]auglichkeit)[\wäöüß-]*|Schwerbehindertenausweis/g;
 export const siehtMedizin = (profil) => !!profil && rechtOderStandard("dokumente.medizinisch.select", profil, [...LESEN]) === true;
-const geheim = (name) => MED.test(name) || !HARMLOS.test(name);
-/** Le nom d'une pièce seule, pour une ligne (kern/nachweisZeile.js) : une pièce médicale devient « ein Nachweis » sans le droit. */
-export const nachweisName = (name, profil) => (siehtMedizin(profil) || !geheim(name) ? name : "ein Nachweis");
 /** Un texte libre d'un Ablauf (l'occasion, la raison) : la même règle, pour une phrase seule. */
 export const textOhne = (t, profil) => (typeof t !== "string" || siehtMedizin(profil) ? t : tausche(t, []));
 

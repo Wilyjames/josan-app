@@ -201,7 +201,7 @@ describe("gesehen in der montierten App (23.12.)", () => {
     const r = wasLiegtBei({ profil: "verwaltung", jetzt, teile: { FILES: { verwaltung: { faelle: fakten } } } });
     expect(r.zahlen.offen).toBe(5); expect(r.eintraege).toHaveLength(5); expect(r.karten).toHaveLength(3);
     const g = r.karten.find((e) => e.teile); expect(g).toMatchObject({ was: "Fehlende Nachweise vor dem Einsatz: 3", kurz: "Fehlende Nachweise: 3", wo: "Musterstadt", person: null, anzahl: 3 }); expect(g.ids).toHaveLength(3); expect(g.spaeter).toHaveLength(3);
-    expect(g.teile.map((t) => [t.person, t.dokument])).toEqual([["Alba Test", "Schein A"], ["Alba Test", "Schein C"], ["Zoe Muster", "Schein B"]]); expect(r.karten.filter((e) => !e.teile).map((e) => e.kurz)).toEqual(["Alba Test: Schein A fehlt", "Alba Test: Schein A fehlt"]);
+    expect(g.teile.map((t) => [t.person, t.dokument])).toEqual([["Alba Test", "Schein A"], ["Alba Test", "Schein C"], ["Zoe Muster", "Schein B"]]); expect(r.karten.filter((e) => !e.teile).map((e) => e.kurz)).toEqual(["Fehlt: Schein A", "Fehlt: Schein A"]);
     expect(r.eintraege.every((e) => e.was === "Vor dem Einsatz fehlt ein Pflicht-Nachweis")).toBe(true);
     // der Name kann eine ärztliche Untersuchung sein: ohne das Recht steht er nirgends
     const med = [x(1, "Alba Test", "Bahnarzt-Untersuchung"), x(2, null, "Bahnarzt-Untersuchung", null)];
@@ -249,4 +249,14 @@ describe("wird geladen", () => {
     const b = geh({ START: false, BERECHNET: { gelesen: null, frisch: false, rechnet: false } }); expect(b.laedt).toEqual([]); expect(b.nichtGelesen).toEqual(a.nichtGelesen);
     expect(geh({ START: true, FILES: { lnb: { faelle: null, grund: "keine Berechtigung" } } }).laedt).toEqual([]);   // un refus n'est pas un chargement
   });
+});
+
+describe("ein Tag nach der Schicht ist eine Frist, nicht die Schicht (RECETTE, 23.12.)", () => {
+  const ln = (mehr) => ({ id: "ln-fehlt", sorte: "Leistungsnachweis fehlt", titel: "5 Leistungsnachweise dieser Woche fehlen", zustand: "offen", zustaendig: "lnb", baustelle: "Musterort", fristIso: "2026-12-24", gesten: [], folgen: [], optionen: [], ...mehr });
+  const karte = (x) => wasLiegtBei({ profil: "lnb", teile: { FAELLE: { faelle: [x], nichtGelesen: [] } }, jetzt: new Date("2026-12-23T12:00:00+01:00") }).eintraege[0];
+  it("„fehlen“ steht nie neben dem Tag von morgen ; „bis morgen“ bleibt", () => {
+    expect(karte(ln({ fristText: "2 Werktage nach der Schicht" }))).toMatchObject({ wo: "Musterort", wann: null, bis: "morgen" });
+    expect(karte(ln({ sorte: "Leistungsnachweis zu prüfen", fristText: "1 Werktag nach dem Eingang" })).wann).toBe(null);
+  });
+  it("ein Fall, dessen Tag die Schicht ist, behält ihn", () => { expect(karte(ln({ sorte: "Stelle unbesetzt" })).wann).toMatch(/24\.12\.2026/); });
 });
