@@ -12,7 +12,7 @@ const legen = (wer, x, vor = "0 seconds", f = "0a1b2c3d") => als(W, wer, async (
 /** ce que la base rend à ce compte : toutes les lignes, sans filtre */
 const sieht = (wer) => als(W, wer, async () => (await W.query("select distinct inhalt i from public.planspiel_fassung order by 1")).rows.map((z) => z.i)).catch((e) => e.code);
 /** la lecture de la page, avec le vrai ablage.js */
-const seite = (wer, f = "0a1b2c3d") => als(W, wer, () => letzteLesung({ from: () => ({ select: () => ({ like: (s, m) => ({ in: async (_, n) => ({ data: (await W.query(`select teil, inhalt, hinterlegt_am from public.planspiel_fassung where ${s} like $1 and teil = any($2)`, [m, n])).rows }) }) }) }) }, f, ["d1", "d2", "d3"]));
+const seite = (wer, f = "0a1b2c3d") => als(W, wer, () => letzteLesung({ from: () => ({ select: () => ({ like: (s, m) => ({ in: async (_, n) => ({ data: (await W.query(`select teil, inhalt, hinterlegt_am from public.planspiel_fassung where ${s} like $1 and teil = any($2)`, [m.replace(/\*/g, "%"), n])).rows }) }) }) }) }, f, ["d1", "d2", "d3"]));
 const entziehen = (p) => W.query("delete from public.role_permissions where rolle = 'geschaeftsfuehrung' and permission = $1", [p]), geben = (p) => W.query("insert into public.role_permissions (rolle, permission) values ('geschaeftsfuehrung', $1) on conflict do nothing", [p]);
 beforeAll(async () => { W = await weltAufbauen(); }, 240000);
 beforeEach(async () => { await W.exec("delete from public.planspiel_fassung"); });
