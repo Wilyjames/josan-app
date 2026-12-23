@@ -27,7 +27,8 @@ export function dauerlaufNeu({ teile: alle, kontext, fertig = null, stueck = nul
   const teile = vorn(alle), lesend = (sb, fn) => (fenster ? mitLeseFenster(sb, fn) : fn())
   let K = null, bericht = null, reihe = new Map(), laeuft = null, ganz = false, tab = new Set(), neuLesen = false, ruhe = null, seit = 0, wieder = null, fehlschlaege = 0, steuer = null, aus = false, paesse = 0, ganzNachholen = false, nurTeil = false, kopie = []
   const luecken = new Map()   // Teil → les clés tombées qu'il a dites lui-même : sa valeur reste, avec son trou, jusqu'à ce qu'elles se lisent de nouveau
-  const nochmal = () => { for (const l of luecken.values()) for (const k of l) tab.add('app_state#' + k); neuLesen = true; los() }
+  const halb = new Set()      // Teile qui rendent une réponse avec des sources à redemander (leur `nochmal(…)`)
+  const nochmal = () => { for (const l of luecken.values()) for (const k of l) tab.add('app_state#' + k); for (const n of halb) tab.add('nochmal:' + n); neuLesen = true; los() }
   /**
    * L'heure que la page peut dire. D1 ou D2 non relus : la ville reste celle du dernier passage où les deux étaient là, avec l'heure dite alors
    * (pas celle de leur calcul : un D1 inchangé depuis dix minutes a été confirmé à chaque passage). null : jamais lus.
@@ -60,13 +61,14 @@ export function dauerlaufNeu({ teile: alle, kontext, fertig = null, stueck = nul
         if (aus || r.abgebrochen) break
         K = neu; bericht = r.bericht; for (const e of bericht) if (e.zustand === 'fertig') reihe.set(e.name, e.ms)
         for (const e of bericht) if (e.luecke) luecken.set(e.name, e.luecke); else if (e.zustand !== 'behalten') luecken.delete(e.name)
+        for (const e of bericht) if (e.nochmal) halb.add(e.name); else if (e.zustand !== 'behalten') halb.delete(e.name)
         kopie = [...new Set([...bericht.flatMap((e) => e.kopie || []), ...[...luecken.values()].flat()])]
         letzter = standVon(r, !!nur)
       } catch (e) {   // pas même un contexte (session fermée, module absent) : dit, et retenté
         if (aus) break; letzter = { K, bericht: bericht || [], fehler: [String((e && e.message) || e).slice(0, 200)], ms: 0, gelesen: K ? K.jetzt : null, teilweise: false, nichtGelesen: [], gescheitert: true }; ganzNachholen = g || !K; for (const x of t) tab.add(x)
       }
       if (fertig) try { await fertig(letzter) } catch { /* l'écran ne casse pas la lecture */ }
-      const schlecht = letzter.gescheitert || letzter.bericht.some((e) => e.zustand === 'fehler') || luecken.size > 0
+      const schlecht = letzter.gescheitert || letzter.bericht.some((e) => e.zustand === 'fehler') || luecken.size > 0 || halb.size > 0
       if (!schlecht) fehlschlaege = 0
       else if (wiederMs.length) {
         // la clé se lit déjà de nouveau (un accroc, peut-être la lecture d'un autre écran) : une relecture tout de suite, une seule fois ; ensuite les délais ordinaires
