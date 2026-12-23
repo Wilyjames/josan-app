@@ -1,5 +1,25 @@
 # C2-PLAN-BILD · ligne 5 · Teile `bau`, `bsplan`, `bs_alt`
 
+## LOT SUIVANT, PRÊT : la première ouverture en deux temps · c2/direkt-oeffnen-1223 @ 172fc29c030 (base h96 @ 3ed3b0b17dc)
+Partage avec C2-VITESSE, accepté par COORD2 : à elle ce qui suit un changement (`wellen.js`), à moi l'ouverture sans lecture d'avant.
+
+| Dans l'app montée, monde inventé, médiane de 3 | Avant | Après |
+|---|---|---|
+| Clic → première image de la ville, 1440 | **16,5 s** | **5,3 s** |
+| Clic → tout est lu, 1440 | 17,1 s | 15,6 s |
+| Clic → première image, 390 (un essai) | pas mesuré | 6,2 s |
+| Zusage d'un autre écran → visible (`direkt-beweis.mjs`, un essai) | 14,9 s | 15,3 s : inchangé, c'est la part de `wellen.js` |
+
+- **D'abord** : Plan, Mitarbeiter, Baustellen, Fuhrpark, Fahrten, Unterkunft, Material, Kraftstoff, LN, Verwaltung, QM, Anträge, Kommunikation, Sakra. **Ensuite** : Finanzen, Projekte, Geschäftsführung, Statistik, Werkstatt, Fälle, Motoren et le reste.
+- Ce qui manque est dit « wird gelesen », jamais 0. Ce premier état n'est ni rangé en base, ni gardé pour la réouverture, ni donné à l'autopilote.
+- État final égal à celui d'un seul passage : 138 valeurs sur 138, direction et Administrator. Aucune clé de paie en plus.
+- Tests `planspielFassung` et serveur du direct : 817 sur 817. `direkt-beweis.mjs` vert.
+
+**À poser ensemble** : la branche ET `prets/C2-PLAN-BILD-oeffnen-seite.patch` (page, source du bus), puis reconstruire la page. Sans le patch, la première image montre « Freigegeben 0/22 » et « Bilanz 0/22 » : un faux 0. Avec lui : `pruefen-direkt.mjs` 223/223. Il corrige aussi ces deux faux 0 quand « diese Stunde » tombe en panne.
+Fichiers partagés avec C2-VITESSE : `dauerlauf.js`, `antrieb.js`, `buehne.js`, quelques lignes chacun. Pas essayé avec `wellen.js`, qui n'est pas encore poussé.
+À vérifier par C2-PLAN-DESIGN : une fois tout lu, la carte dit « Freigegeben 0/22 » alors que « Bilanz » dit « nicht gelesen ». C'était déjà le cas avant ce lot.
+Refaire : `oeffnen.mjs --dist <dist> --karte <CLES.tsv> --mal 3 [--breite 390]` et `oeffnen-gleich.mjs <CLES.tsv> [--drole master]`, dans `scripts/planspiel-direkt-1223/`.
+
 PRÊT · bau, bsplan, bs_alt · c2/direkt-bau-1223 @ 7d647f545d0 (remplace e1096e3e8b9) · contient h96 @ 48fd4451927 et c2/direkt-lauf-serveur-1223 @ a7d592a669f. La fusion avec h96 se heurtait sur un fichier du banc (`scripts/r33/boot-bank/pgrest.mjs`, même correction des deux côtés) : réglé ici, version de h96 gardée
 À REMESURER par C2-PLAN-ABNAHME (D3). **La limite de 5 s n'est pas prouvée** : `bau` seul ne suffira pas, voir « Ce qui reste ».
 
@@ -23,7 +43,7 @@ Aussi corrigé : un message à la Dispo (`state:dispomsgs`) ne réveillait pas `
 
 ## Ce qui reste pour les 5 s
 Une Zusage touche les maisons les plus lourdes (Finanzen, Geschäftsführung, Statistik, Werkstatt) : elles comptent les heures confirmées. Le nombre de maisons n'est donc plus le frein.
-1. **`haeuser` et `rest` attendent `BAU` en entier.** Le plus gros gain serait de livrer d'abord les maisons du Plan, des Mitarbeiter et des Baustellen, puis l'argent. Cela change `haeuser`, `rest` et une dizaine de Teile : à décider par COORD2.
+1. **`haeuser` et `rest` attendent `BAU` en entier.** Décidé et partagé : ouverture ici (en haut), changements chez C2-VITESSE.
 2. `mitFicheEintrag` : environ 0,45 s de calcul par passage. Pas touché, il sert aussi la porte de la paie.
 3. `statistik/lohnkosten.js` lit les mois l'un après l'autre (6 allers-retours). Pas touché, même raison.
 
