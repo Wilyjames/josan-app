@@ -27,7 +27,7 @@ await probe('test-02', process.argv[2], async (T) => {
   T.pruefe('Nach „Zurücknehmen“ ist alles wie vor dem Ja (Annahmen, Auswahl, Karte, Tafel, Zahlen, Schritt „Danach“)', zurueck1 === davor, zurueck1 === davor ? '' : 'Unterschied bei ' + (() => { const a = JSON.parse(davor), b = JSON.parse(zurueck1); return Object.keys(a).filter(k => JSON.stringify(a[k]) !== JSON.stringify(b[k])).join(', '); })());
   await T.zeig('#tafelR'); await T.bild('zurueckgenommen');
   const d2 = await lauf(2); const zurueck2 = await T.js(SIG);
-  const ohneF = (t) => t.replace(/Fassung \d+ der Probe/g, 'Fassung n der Probe'), fas = (t) => +((/Fassung (\d+) der Probe/.exec(t) || [])[1] || 0);
+  const ohneF = (t) => t.replace(/Probe Nr\. \d+/g, 'Probe Nr. n'), fas = (t) => +((/Probe Nr\. (\d+)/.exec(t) || [])[1] || 0);
   T.pruefe('Noch einmal gespielt: derselbe Zustand „Danach“ (bis auf die Nummer der Fassung)', ohneF(d1) === ohneF(d2)); T.pruefe('Die Fassung der Probe zählt weiter: jede Änderung ist eine neue Fassung', fas(d1) >= 1 && fas(d2) > fas(d1), fas(d1) + ' → ' + fas(d2)); T.pruefe('Und wieder vollständig zurück', zurueck2 === davor);
   T.pruefe('Das Protokoll hat beide Übernahmen und beide Rücknahmen behalten', await T.js(() => PROT.l.filter(e => e.art === 'vorschlag').length === 2 && PROT.l.filter(e => e.art === 'zurueck').length === 2));
   await T.tu('protokoll'); await T.bild('protokoll'); await T.tu('zu');

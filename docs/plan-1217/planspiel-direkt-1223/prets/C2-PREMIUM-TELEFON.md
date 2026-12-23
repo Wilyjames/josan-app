@@ -35,6 +35,9 @@ Au-dessus de 950 de large, rien ne change.
 - Épreuve 15 : « la maison est sous l'en-tête » cherchait les quatre onglets en haut. Elle vérifie maintenant, s'ils sont en bas, que la maison finit au-dessus d'eux.
 
 ## Preuves
+- Tourner le téléphone (390 × 844, couché, retour) : le cas, la maison, le moteur, la Vorschau, le plein écran et la recherche restent les mêmes, et le défilement aussi.
+- Vrai glissement du doigt à 390, 360 et couché : sur la ville, elle bouge et la page ne roule pas ; sur la feuille, la feuille monte (debout) ou son contenu défile (couché). La carte ne retient donc plus la lecture.
+- Tête e8750a25a5a : 03 15/15, 04 24/24, 08 95/95, 28 71/71, 30 8/8, 17 24/24 à 1440 ; `pruefen-direkt` 130/130 à 1440 (juste avant deux retouches de style).
 - Tête réunie avec MODI et UEBERBLICK (0ec9a466647) : 31 156/156, 15 36/36 à 390 et 54/54 à 1440, `pruefen-direkt` 78/78 à 390. Avant l'arrivée d'UEBERBLICK : 17 24/24, 08 95/95, 28 69/69, 30 8/8.
 - Rouge avec et sans mes changements : 07 (77/78, « Vorschau auf einen Blick : keine internen Wörter »), `pruefen-gesten` à 1440 (« die App bekommt einen Ort », s'arrête là).
 - Après réunion avec MENUES, GRUND, Tasten et MOTOREN-VORNE : 31 156 sur 156, 28 69 sur 69, 30 8 sur 8, 15 36 sur 36.

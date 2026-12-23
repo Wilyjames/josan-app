@@ -151,7 +151,7 @@ ACT.geldLeer = () => { AN.geldLeeren(); PROT.neu({ art: 'annahme', titel: 'Annah
 /* ---------- Die Entscheidungskarte: ein Blatt für Vorfall, Frist, „ohne Handeln“, alle Wege, Empfehlung mit Grund und Restrisiko ---------- */
 function entscheidungsKarte() {
   if (!hatFall()) return; const f = F().f, r = RF(), l = opts();
-  if (!GERECHNET(S.fall) || !r || !r.gelesen) return fenster('Entscheidungskarte', `<p><b>${klarF(f.ti)}</b></p><p class="kleinp">${GERECHNET(S.fall) ? (r ? r.grund : 'Die Vorschläge werden noch gerechnet. Öffne die Karte gleich noch einmal.') : 'Für diesen Fall rechnet der Rechenkern keine Stunden. Es gibt die Handgriffe der App, aber keine Vorschläge mit Stunden und Kosten.'}</p><div class="paar" style="margin-top:14px">${kn('zu', 'Schließen', 'check')}</div>`);
+  if (!GERECHNET(S.fall) || !r || !r.gelesen) return fenster('Entscheidungskarte', `<p><b>${klarF(f.ti)}</b></p><p class="kleinp">${GERECHNET(S.fall) ? (r ? r.grund : 'Die Vorschläge werden noch gerechnet. Öffne die Karte gleich noch einmal.') : 'Für diesen Fall rechnet die App keine Stunden. Es gibt die Handgriffe der App, aber keine Vorschläge mit Stunden und Kosten.'}</p><div class="paar" style="margin-top:14px">${kn('zu', 'Schließen', 'check')}</div>`);
   const G = R.gegen(S.fall), emp = rat(), jetzt = ZUSATZ.kern.jetzt, gf = KOSTEN.darf();
   const frist = o => { const t = o.x.wahl.flatMap(s => (s.bes.length ? s.bes.map(q => s.beginn - (KOSTEN.fahrzeit(q.p, s.b) || 0)) : [s.beginn])); return t.length ? Math.min(...t) : null; }, fristT = t => (t == null ? 'nicht gelesen' : t <= jetzt ? 'sofort' : uhrM(t));
   const erste = l.map(frist).filter(t => t != null), ohne = r.st, eigen0 = (r.schichten || []).filter(s => r.ids.includes(s.id)), W0 = eigen0.length ? null : R.basis({ art: 'woche' }), quelle0 = eigen0.length ? eigen0 : ((W0 && W0.gelesen && W0.woche) || []).filter(s => r.ids.includes(s.id)), e0 = KOSTEN.erloes({ wahl: quelle0.map(s => ({ id: s.id, b: s.b, bn: s.bn, min: s.off, bes: [] })) });   /* war die Schicht schon im Ausgangsplan offen, führt die Rechnung des Falls sie nicht als Änderung: dann aus der Woche */
@@ -172,7 +172,7 @@ function rangGrund(l, emp, G) {
     else if (Math.abs(E.si - A.si) > .04) g = 'hat ' + std(Math.abs(E.si - A.si)) + (E.si > A.si ? ' mehr' : ' weniger') + ' sichere Stunden';
     else if (E.k.U.some((u, n) => u !== A.k.U[n]) || Math.abs(E.k.eur - A.k.eur) > .005) g = E.k.eur <= A.k.eur + .005 && E.k.U.every((u, n) => u <= A.k.U[n]) ? 'ist in den Kosten in keinem Punkt teurer' : 'ist in den Kosten nicht sicher zu vergleichen';
     else if (Math.abs(E.stoer - A.stoer) > .001) g = E.stoer < A.stoer ? 'bewegt weniger Personen und Fahrzeuge' : 'bewegt mehr Personen und Fahrzeuge';
-    else g = 'ist gleichwertig; es gilt die Reihenfolge des Rechenkerns';
+    else g = 'ist gleichwertig; es gilt die Reihenfolge der App';
     t.push('Gegenüber Vorschlag ' + ABC(i) + ': ' + g + '.'); });
   return (t.join(' ') || 'Es gibt nur diesen einen Vorschlag.') + ' <small>Geprüft wird in dieser Reihenfolge: Wirkung auf die ganze Woche, gerettete Stunden, sichere Stunden, Mehrkosten, bewegte Personen und Fahrzeuge. Diese Reihenfolge ist ein Vorschlag: Die Geschäftsführung legt sie fest.</small>';
 }
