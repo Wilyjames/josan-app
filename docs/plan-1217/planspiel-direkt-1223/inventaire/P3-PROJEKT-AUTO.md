@@ -1,4 +1,4 @@
-# P3-PROJEKT-AUTO · défauts trouvés (branche `c4/app-projekt-auto-1223` @ 70ffe8f138b)
+# P3-PROJEKT-AUTO · défauts trouvés (branche `c4/app-projekt-auto-1223` @ 62dbdf30ad8)
 
 | Nr | Défaut | Preuve avant | Correction | Preuve après | État |
 |---|---|---|---|---|---|
@@ -9,3 +9,8 @@
 | 5 | Mehrleistung reprise sans être marquée ; Rückgängig incomplet | l'ancien geste n'écrit que le Nachtrag | marquée, puis rouverte au retour | même banc | FAIT |
 | 6 | Deux postes exécutent le même ordre | lecture du code ; vu aussi par Z1 | réservation au serveur, 20261223420000 | `reservieren-pglite`, `welt-pglite` | FAIT, projets seulement |
 | 7 | Un poste sans le droit fait échouer l'ordre pour tous | lecture du code | l'ordre attend un poste qui a le droit | `projekt-auto.test.js` | FAIT, projets seulement |
+| 8 | Un Los en LV-Alarm : l'app sonne, mais personne ne prépare le Nachtrag | bouton « Nachtrag beantragen » à la main seulement | brouillon chiffré après un Ja, `projekteLos1223.js` | `projekt-auto.test.js`, lot 2 | FAIT |
+| 9 | Nachtrag qui dort (genehmigt non facturé, ou en attente) : calculé à l'écran, dit à personne | `nachtrag.js:295` | — | — | MANQUE |
+| 10 | Nachweis pas encore confirmé : aucun signal du Zwilling | lecture du code | — | — | MANQUE |
+| 11 | Aushang non confirmé : aucun rappel | lecture du code | — | — | MANQUE |
+| 12 | Behinderung → proposition de Nachtrag ; numéro du plan sans projet | lecture du code | — | — | MANQUE |
