@@ -20,7 +20,7 @@ import { weekEinsaetze } from "../../../lib/woche.js";
 // n°310 (famille (ii), Wortlaut 162) : le mot du verrou vient de son
 // autorite unique — roles.js l. 400-402.
 import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js"; import { baustellenPersonal } from "../../../lib/einsatzbereich.js";
-import { useSonstigeAntraege } from "../hooks.js"; import { tauschSchichten } from "../tauschSchichten.js"; import { heuteIso } from "../../../lib/dates.js"; import { auditFix1208An } from "../../ma/auditFix1208.js";   // ma-audit-fix-1208 : B2 (N, N+1, N+2, dès aujourd'hui), CONFORT 6 (clé)
+import { useSonstigeAntraege } from "../hooks.js"; import TauschWasMitWem from "./TauschWasMitWem.jsx"; import { tauschSchichten } from "../tauschSchichten.js"; import { heuteIso } from "../../../lib/dates.js"; import { auditFix1208An } from "../../ma/auditFix1208.js";   // ma-audit-fix-1208 : B2 (N, N+1, N+2, dès aujourd'hui), CONFORT 6 (clé)
 import {
   ANTRAG_TYP, typInfo, statusInfo, antragFehler, antraegeVon,
   schichtStartIso, puenktlichkeitInfo, schonEingecheckt, schichtFindetStatt, checkinTagFehler, checkinRef, vorschussAbzugText,
@@ -535,7 +535,7 @@ export default function MaSonstigeAntraege({ me, mitarbeiter = [], week, weeks =
                         les séparer. `data-status` porte la clé, jamais le mot
                         traduit — aucun changement visuel. */}
                     <WartetAufNetz schluessel={SONSTIGE_KEY} liste="antraege" id={a.id} klasse="kf-chip orange"><span className={"kf-chip " + st.farbe} data-status={st.key}>{tt(st.label)}</span></WartetAufNetz></div>
-                  {a.grund && <div className="kf-item-g">{a.grund}</div>}{a.typ === "vorschuss" && vorschussAbzugText(a) && <div className="kf-item-g" data-testid="ma-vorschuss-abzug">✂ {vorschussAbzugText(a, new Date(), tt)}</div>}{/* M1.ba-01 (12.11) : ce qui est retenu, et quand le reste est dû (antraege/logic.js vorschussAbzugText) */}
+                  <TauschWasMitWem a={a} mitarbeiter={mitarbeiter} />{a.grund && <div className="kf-item-g">{a.grund}</div>}{a.typ === "vorschuss" && vorschussAbzugText(a) && <div className="kf-item-g" data-testid="ma-vorschuss-abzug">✂ {vorschussAbzugText(a, new Date(), tt)}</div>}{/* M1.ba-01 (12.11) : ce qui est retenu, et quand le reste est dû (antraege/logic.js vorschussAbzugText) */}
                   {a.bearbeitungNotiz && <div className="kf-item-g">📝 {a.bearbeitungNotiz}</div>}
                   {/* 03.09.2026 — « entfallen » SANS SON MOTIF ne dirait rien :
                       le Mitarbeiter lirait une fin sans savoir si on l'a
