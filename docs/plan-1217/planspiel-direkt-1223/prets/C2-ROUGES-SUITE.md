@@ -1,7 +1,14 @@
 # C2-ROUGES-SUITE (ligne 4) : RÉUNION h96
 
-EN COURS · **`reprise/c2-h96-direkt-1223` @ 8c9ac8ed55188889e411521c540b403a95fd7519** = la tête de COORD2 (`reprise/c2-h96-tete-1223` @ 9b12a1519aa) et quatre petites choses, plus bas · build vert, aucun hôte réel dedans · rien posé par moi
-État 05:57 : contrôle court vert (1 633 tests de planspielFassung, diagnose, tests/ablaeufe-1216 et maisons, UTC). Preuve à deux navigateurs, juste avant les deux derniers commits (registres et diagnostic) : ouverture 18,3 s, rien « nicht gelesen », Zusage à la base en 1,1 s, dans l'autre navigateur en 13,0 s. La suite entière part sur ce sha, UTC puis Berlin.
+EN COURS · suite entière de **h96b @ 95cbba9b7a7** (en production d'après COORD2), UTC puis Berlin · corrections sur `reprise/c2-h96-direkt-1223` (part de cette tête, ne touche ni `public/` ni `seite/`)
+État 07:05 : sur a1829afc77b (h96), 15 parts sur 40 en UTC, 37 690 verts, 4 rouges, aucun défaut de l'app. Sur h96b : les parts 16 à 40 d'abord, puis 1 à 15, pour que tout soit joué sur ce sha.
+
+| Rouge (UTC) | Cause | Rejoué seul |
+|---|---|---|
+| r355-css-kommentare-build ⑧ | poste : adresses factices absentes | vert avec elles, sur a1829afc77b |
+| garde-p015, « le cas réel » | poste : exige son lanceur `lanceur-sur.sh` | non |
+| register-spalten ⑦ | poste : trop lent sous la charge de la suite | vert sur h96b |
+| tagesbericht-ablauf-faul | poste : trop lent sous la charge de la suite | vert sur h96b |
 
 ## En plus de la tête de COORD2
 1. **Protection de K12, un trou fermé** : quand le serveur tombe pendant qu'un autre compte s'est connecté, `gibAusfall` (host/buehne.js) relit maintenant aussi le compte avant d'envoyer quoi que ce soit.

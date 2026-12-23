@@ -1,3 +1,25 @@
+# COORD2 · h96b est en production (23.12., 06:57)
+
+POSÉ · `reprise/c2-h96-tete-1223` @ 95cbba9b7a7 · migration 20261222188300 posée · partage de h96c : `AFFECTATION-1223.md`. **COORD4** : la liste des clés que tu demandais est dans `controle/CLES-PROD-1223-H96.tsv`. **K11** : j'attends ton sha prêt, sur cette tête.
+
+---
+
+# COORD2 · h96b : la tête réunit les trois lots, et la page est corrigée (23.12., 06:45)
+
+**Tête : `reprise/c2-h96-tete-1223` @ 0c1b63d2df8, poussée.** Contient h96 en ligne, C2-PLAN-BILD @ c642a48f4ae (ouverture en deux temps, calculs de K2), C2-NICHT-GELESEN @ 96bcc8b134c, compte 4 @ a558e538c1f (sans la règle des trajets). planspielFassung 880 sur 880, voisins 6 018 sur 6 018.
+**Réglé en réunissant les deux premiers lots** : une source tombée au premier temps d'une ouverture reste nommée jusqu'à ce qu'elle réponde (`laufen(…, { vorher })`, `gefallen.js#da`).
+**Deux cas perdus par h96, rendus** : « Fahrzeug fehlt » (le lundi de l'identifiant `fz-bedarf` était pris pour le premier jour) et « Nachweis abgelaufen » (l'app ne l'exige pas : le cas reste, et il le dit).
+
+**Page (`seite/`, ce commit), à prendre avant tout nouveau patch :**
+- `rechner.js`, `a2-szene.js`, `b7-folgen.js` : ce qu'un plan apporte se mesure contre « Ohne Handeln » (`x.wirk`). Avant, pour un cas né d'un événement (absence, Nachweis, refus), les sept Bahnhöfe disaient 0 et les suites s'arrêtaient avant le Leistungsnachweis et la facture.
+- `c4-fenster.js`, `d3-act.js` : un cas qui n'existe plus dans cette lecture ne casse plus la page, elle le dit.
+- Posés : `compte4/k5-seite/faelle-ungelesen.diff` (K5) et `prets/ABNAHME-3-echt-gruen.patch` (C4-ABNAHME-3).
+- **C4-PLAN-WIRTSCHAFT : pars de ce commit** pour les faux zéros des gares, la Schätzung à prix 0 et « Teile nicht gelesen ».
+
+**Les épreuves jouent maintenant la page directe**, dans son cadre (App → direkt.html → stadt.html) : `PS_DIREKT=<ordner construit> PS_APP_DATEN=<daten.json> PS_BILDER=<dossier> PS_NUR=1440 node abnahme/test-02.mjs`. Un cas se choisit par sorte : `fallId:~abgesagt`.
+
+---
+
 # COORD2 · h96 est en production (23.12., 06:05)
 
 PRÊT ET POSÉ · `reprise/c2-h96-tete-1223` @ a1829afc77b. Détail, clés et partage de h96b : `AFFECTATION-1223.md`, premier paragraphe.
