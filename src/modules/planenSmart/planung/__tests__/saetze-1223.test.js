@@ -6,7 +6,7 @@ import { fahrzeugNutzungssperre, fuehrerscheinStatus } from "../../../fuhrpark/l
 import { sitzplaetze } from "../../../fahrgemeinschaft/logic.js";
 import { KARTE } from "../../../planspiel1215/host/plan1222/simkern/__tests__/_woche.js";
 import { amStueck } from "../../../../lib/planung/inRuhe.js";
-import { wochenVorschlag } from "../../../../lib/planung/wochenVorschlag.js";
+import { wochenVorschlag, zuBestaetigen } from "../../../../lib/planung/wochenVorschlag.js";
 import { planWelt } from "./_welt.js";
 import { richterBauen } from "../richter.js";
 import { freiLauf } from "../useFreiUrteile.js";
@@ -57,10 +57,12 @@ describe("planifier plusieurs jours", () => {
   it("« Nachtschicht » sans heures : l'heure manque, rien n'est inventé", () => { const r = S("Plane Hanau Montag bis Freitag, Nachtschicht, eine SA"); expect(r.satz.fehlend).toEqual(["uhrzeit"]); expect(kastenMehrereTage(r)).toBeNull(); });
 });
 describe("« Frei geworden » par le juge", () => {
-  it("un poste sans lit ne s'offre plus, avec sa raison ; un poste proche reste", () => {
+  it("un poste loin sans lit reste offert ; un poste où la personne est déjà prise ne s'offre plus, avec sa raison", () => {
     const w = planWelt({ betten: 0 }), l = [{ name: "Adel Muster", von: { bi: 0, d: 2 }, vorschlaege: [{ bi: 1, pi: 2, d: 2, funktion: "100 SI", adresse: w.week.blocks[1].addr }, { bi: 0, pi: 0, d: 1, funktion: "100 SI", adresse: w.week.blocks[0].addr }] }];
     const [f] = amStueck(freiLauf(richterBauen({ stand: w.stand, matrix: w.matrix })(w.week), l));
-    expect(f.vorschlaege.map((v) => v.bi)).toEqual([0]); expect(f.nicht[0].urteil.gruende[0].text).toBe("kein Bett in den erfassten Unterkünften");
+    expect(f.vorschlaege.map((v) => v.bi)).toEqual([1, 0]);
+    const d = planWelt(), m = [{ name: "Malik Beispiel", von: { bi: 0, d: 2 }, vorschlaege: [{ bi: 1, pi: 2, d: 2, funktion: "100 SI", adresse: d.week.blocks[1].addr }] }];
+    const [g] = amStueck(freiLauf(richterBauen({ stand: d.stand, matrix: d.matrix })(d.week), m)); expect(g.vorschlaege).toEqual([]); expect(g.nicht[0].urteil.gruende[0].text).toBeTruthy();
   });
 });
 describe("répondre", () => {
@@ -92,7 +94,10 @@ describe("répondre", () => {
     expect(r.seiten.map((s) => [s.kommt, s.stelle.baustelle, s.ok])).toEqual([["Malik Beispiel", "Musterstadt Nord", true], ["Adel Muster", "Beispielhausen Süd", true]]);
     const eng = planWelt({ betten: 0 }); eng.week.blocks[0] = n; eng.stand.unterkuenfte = [];
     const r2 = amStueck(tauschLauf({ week: eng.week, a: "Adel Muster", b: "Malik Beispiel", d: 2, ctxFuer: eng.ctxFuer, stammdaten: eng.sd, richter: richterBauen({ stand: eng.stand, matrix: eng.matrix }) }));
-    expect(r2.seiten[1].ok).toBe(false); expect(tauschGrundText(r2.seiten[1])).toBe("470 km, kein Bett in den erfassten Unterkünften");
+    expect(r2.seiten[1].ok).toBe(true); expect(zuBestaetigen(r2.seiten[1].fakten)).toContain("Bett noch buchen (470 km)");
+    const weg = planWelt(); weg.week.blocks[0] = n; weg.stand.verf.ma1 = { ...weg.stand.verf.ma1, "2026-12-23": "nein" };
+    const r3 = amStueck(tauschLauf({ week: weg.week, a: "Adel Muster", b: "Malik Beispiel", d: 2, ctxFuer: weg.ctxFuer, stammdaten: weg.sd, richter: richterBauen({ stand: weg.stand, matrix: weg.matrix }) }));
+    expect(r3.seiten[1].ok).toBe(false); expect(tauschGrundText(r3.seiten[1])).toBeTruthy();
     expect(amStueck(tauschLauf({ week: w.week, a: "Ion Muster", b: "Malik Beispiel", d: 2, ctxFuer: w.ctxFuer, stammdaten: w.sd }))).toEqual({ fehlt: "Ion Muster" });
   });
 });

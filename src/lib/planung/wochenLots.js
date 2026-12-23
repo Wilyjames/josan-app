@@ -188,7 +188,7 @@ function wegUndNaechte(v) {
   const z = v.zeilen.filter((x) => x.vorschlag && x.fakten && x.fakten.machbar), mit = z.filter((x) => kmVon(x) != null);
   const bett = z.map((x) => x.fakten.machbar.unterkunft).filter(Boolean);
   return { km: mit.length ? Math.round(mit.reduce((n, x) => n + kmVon(x), 0)) : null, kmUngelesen: z.length - mit.length,
-    naechte: bett.filter((b) => b.art === "belegt" || b.art === "frei").length, naechteUngelesen: bett.filter((b) => b.art === "nicht_gelesen").length + (z.length - bett.length) };
+    naechte: bett.filter((b) => b.art === "belegt" || b.art === "frei" || b.art === "suchen").length, naechteUngelesen: bett.filter((b) => b.art === "nicht_gelesen").length + (z.length - bett.length) };
 }
 
 /**

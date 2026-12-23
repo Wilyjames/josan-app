@@ -10509,7 +10509,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
               onUebernehmen={(v)=>vorschlagAnwenden(v)}
               onAblehnen={(v)=>setVorschlagAbgelehnt(z=>ablehnungMerken(z,v,week.tag))}
               onSchliessen={()=>setFreiOpen({...freiOpen,[d]:false})}
-              bedarf={bedarfVorschau} machbar={planenSmartAn()?{week,matrix:distQ.data||null,posten:{bi,d,funktion:zielFn,adresse:bAddr,baustelle:b.titles[d]||""}}:null}
+              bedarf={bedarfVorschau} machbar={planenSmartAn()?{week,matrix:distQ.data||null,posten:{bi,d,funktion:zielFn,adresse:bAddr,baustelle:b.titles[d]||""},onBett:oeffneZiel?()=>oeffneZiel({view:"unterkunft"}):null}:null}
               kopfExtra={<>
               <div style={{display:"flex",flexWrap:"wrap",gap:6,alignItems:"center"}}>
                 <span className={"wchip "+(hatSakra?"green":"red")}>{hatSakra?tt("⭐ Sakra ok"):tt("⚠ kein Sakra")}</span>

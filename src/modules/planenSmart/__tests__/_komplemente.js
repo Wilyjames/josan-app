@@ -3,7 +3,7 @@
 export const PLANEN_KOMPLEMENTE_APP = Object.freeze([
   ["planenSmartAn } from \"../modules/planenSmart/schalter.js\"; import { UnklarGruppen, IstLuecken } from \"../modules/planenSmart/planung/Luecken.jsx\"; /* S6-PLANEN */ import { ", ""],   // l.281
   [" kontoId={(props.account&&props.account.id)||null}", ""],   // l.5891
-  [" machbar={planenSmartAn()?{week,matrix:distQ.data||null,posten:{bi,d,funktion:zielFn,adresse:bAddr,baustelle:b.titles[d]||\"\"}}:null}", ""],   // l.10512
+  [" machbar={planenSmartAn()?{week,matrix:distQ.data||null,posten:{bi,d,funktion:zielFn,adresse:bAddr,baustelle:b.titles[d]||\"\"},onBett:oeffneZiel?()=>oeffneZiel({view:\"unterkunft\"}):null}:null}", ""],   // l.10512
   ["(werte.tage||[werte.d]).some((d)=>monatSperrt(d)))return false;   /* S6 : un ordre sur plusieurs jours, chaque jour passe la garde du mois */", "monatSperrt(werte.d))return false;"],   // l.11337
   ["Duplizieren={nurLesen?null:(bi,von,ziele)=>{const b=week.blocks[bi];if(!b)return;setDupBogen({bi,von,ziele,teile:{infos:true,team:true,material:true},modi:Object.fromEntries(ziele.map(d=>[d,zielBelegt(b,d)?\"\":DUP_MODUS.UEBERSCHREIBEN]))});}}   /* S6 : la même feuille que « Tag duplizieren », jours déjà choisis */ onWocheKopieren={nurLesen?null:()=>copyWeek(wi,tuerFuerName)} on", ""],   // l.11339
   ["const unklarFaelle=[];   /* S6-PLANEN : le même tri, avec ce qu'il faut pour nommer la donnée qui manque */", ""],   // l.11616
