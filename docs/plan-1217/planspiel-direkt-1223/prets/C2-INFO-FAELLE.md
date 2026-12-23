@@ -117,3 +117,26 @@ Pas vérifié : combien des 45 vrais Vorgänge sont retrouvés, et l'affichage.
 Pas fait ici :
 - Lit à 400 km / 180 Min. : le code dit déjà 400 km, c'est la valeur enregistrée en production (1 500 km / 18 000 Min.) qui le remplace. À COORD2 de la changer.
 - Mandat du moteur 1, crise du moteur 4 : déjà livrés (`ziel.w.ma`, `plan.p.kr`), à montrer par C2-MOTOREN-VORNE.
+
+## Lots 5 à 8 · PRÊTS · `c2/stufe4-1223` @ bb005a2101b (contient tout)
+
+| Lot | Sha | Contenu |
+|---|---|---|
+| 5 | a0a25a7fd8d | **L'adresse de compte d'une personne ne s'affiche plus**, ni dans un cas, ni dans l'historique : « durch das Büro ». Fahrzeug fehlt : la vraie raison (Werkstatt, stillgelegt, TÜV, Ausfall) |
+| 6 | 05d6835803f | Point A, une cause = une ligne |
+| 7 | 5450ccde0a0 | Point B, la personne visée et la taille de l'équipe |
+| 8 | bb005a2101b | Point C, crise et mandat avec les sept réponses |
+
+**Point A.** Dans les maisons Statistiker et Störungen, ce qui a la même cause, la même étape et le même état fait une ligne : `D1.o[i].m` = la liste entière `[[Name, Grund, Frist], …]`, à ouvrir par la page. Les anciens liens mènent à la ligne.
+- Semaine inventée : 80 cartes de coûts identiques → 1 ligne ; une carte d'une autre cause reste seule.
+- Une Meldung sans délai dit pourquoi : « Für diese Art Meldung ist keine Frist festgelegt. »
+- Vrais nombres des Störungen : `prets/C2-INFO-FAELLE-zaehlen.sql` (lecture seule, essayé sur PGlite avec des données inventées), à jouer par COORD2. Les coûts ne se comptent pas en SQL, l'app les calcule.
+- 66 des 117 signaux du plan n'ont pas de délai : c'est là qu'il faut en fixer, si le Chef en veut.
+
+**Point B.** `RE.m.folgen.e.li[i]` : [11] personne visée, [12] personnes dans l'équipe. Jamais le titre du papier ni un motif. Pour une « Schicht ohne Besetzung », aucun nom : ce serait dire qui est absent.
+
+**Point C.** `ziel.w.lage` et `plan.p.kr.lage` : was, wen, seit, bis, warum, folge, tun, wer, quelle, dringend. Pas de crise → `null`, le titre le dit.
+
+« Dran: Materiallager (für Fuhrpark) » : ce texte vient de la suppléance du jour (DRAN). Je n'ai pas trouvé de faute de calcul ; le monde inventé donne sans doute cette suppléance. À confirmer sur la vraie lecture.
+
+Preuve : tout le Planspiel, 1 056 sur 1 056, UTC et Berlin. Pas vérifié : vraies données et affichage.
