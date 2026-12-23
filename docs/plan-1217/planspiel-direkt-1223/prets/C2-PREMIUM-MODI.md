@@ -47,7 +47,7 @@ Les données d'exemple portent un vieil état calculé d'avance (`vorab`) : avec
 Aucun débordement à 1440 et 390 sur les vues mesurées. Avec les données d'exemple, les épreuves 06, 12, 13, 17 et deux points de la 21 (A3, A16) échouent. 12, 13, 17 et 21 échouent pareil sur la page sans mes changements ; 06 s'arrêtait à la même erreur sur une page d'avant plus ancienne.
 
 ## Reste
-Planches avant / après à refaire sur la dernière version ; vieilles règles à retirer.
+Vieilles règles de style à retirer.
 
 ## Droits (`RECHTE-PLANSPIEL-1223.md`)
 `seite/rechte-planspiel.js` est le seul endroit qui lit les droits : `RECHTP.sim()`, `RECHTP.ein()`, `RECHTP.tief()`. Il cache les boutons et les champs fermés par une règle de style, arrête le même ordre venu d'ailleurs, et pose une seule phrase en tête. Le serveur vérifie à l'écriture ; la page ne fait que montrer.
@@ -55,3 +55,8 @@ Planches avant / après à refaire sur la dernière version ; vieilles règles �
 - Dans un bâtiment, une ligne dont la page ne connaît pas la sorte compte comme « tief ».
 - L'arrêt réel d'un domaine (`stopp-app.js`) garde ses propres droits, donnés par l'app.
 - Épreuve : `abnahme/test-38-rechte.mjs`, lire, Einsatzleitung, direction, Administrator, et le champ absent.
+
+## Dernier passage (57812a3265c, 23.12.)
+Vertes à 1440 et 390 : 07, 08, 10, 19, 23, 25-was-waere, 27, 29-zwei-wege, 30, 31, 33-nur-ansehen (119/119, bloc « gestes » vide), 38-rechte.
+Rouges : 11 à 390 (Legende, 17 éléments dépassent), 24 à 390 (des maisons disent « nicht gelesen » au lieu de « wird gelesen »).
+Pas repassées sur cette tête, rouges sur a02630669df : 06, 12, 13, 21 (A3, A16), 09 (M3 : l'épreuve compte les lignes ajoutées par L11).

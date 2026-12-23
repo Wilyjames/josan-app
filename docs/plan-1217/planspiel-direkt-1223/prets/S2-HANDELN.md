@@ -1,3 +1,33 @@
+# PRÊT · S2-HANDELN · lot 14, une seule Ersatzliste (325 BÜP), 11 h et 60 h dits, textes (23.12.2026)
+
+- Branche `c4/smart-josan-handeln-1223`, sha `145d03e4cbb`. La tête `c4/zwilling-smart-tete-1223` @ 1592b2542ac y est réunie.
+- Aucune migration neuve, aucune clé neuve, rien n'est posé ni allumé.
+
+## 325 BÜP : les mêmes noms, dans le même ordre (ABNAHME-2, point 3)
+Josan prenait les Wege de la ville (Ida, Sverre), le Planungsassistent son brouillon (Kira, Lasse, Mila, Oda). Josan prend maintenant la liste du Planungsassistent (`assistent/handelnErsatz.js`, sous `josan:zwilling_eins_1223`).
+- « Was passiert, wenn … ausfällt? », « Wer kann am … die 325 BÜP in … übernehmen? » et « Wer kann einspringen? » (places ouvertes) : mêmes personnes, même ordre, mêmes raisons que « Such einen Ersatz ». Ni « zulässig » ni « gerettet ».
+- Ordre partout : sans obstacle, puis Nachweis manquant ou échu, puis repos et heures.
+- Liste pas lue : Josan garde les Wege de la ville et dit que d'autres noms peuvent se trouver au plan.
+- À rejouer : `BANK_TMP=<d> node scripts/josan-handeln-1223/ersatz-gleich.mjs --karte <CLES.tsv>` compare les trois réponses dans l'app entière. Résultat à 360 : tout vert, Kira, Lasse, Mila, Oda aux trois endroits, pour les deux jours.
+
+## 11 h de repos et 60 h par semaine
+Dits avant le oui (« nur 9 Std. Ruhe zwischen zwei Schichten », « 63 Std. in dieser Woche »), la personne passe derrière les autres et reste proposée. Si le réglage `planung:arbzg_streng` est allumé (éteint aujourd'hui), l'app refuserait l'écriture : la personne n'est alors pas proposée. Vaut pour le brouillon, l'Ersatz, l'échange et Josan.
+
+## Textes
+- Corrigés : umlauts, dates TT.MM.JJJJ, mois « 12.2026 » au lieu de « 2026-12 », milliers avec point, noms de champs et de fichiers à l'écran, boutons anglais, guillemets français, 16 actions du Verlauf sans nom allemand, noms de profils en clair.
+- Outil : `scripts/texte-1223/app-texte.mjs` parcourt chaque écran et ses onglets pour un profil et relève ce qui reste. Dix profils du bureau parcourus avant les dernières corrections : la Geschäftsführung est passée de 70 trouvailles à 5, corrigées depuis.
+- App.jsx : sept textes, nommés dans une liste fermée (`src/__tests__/texte-1223/_komplemente.js`).
+
+## Tests
+3094 voisins verts sur l'état réuni. Trois rouges, présents aussi dans la tête sans mes commits : `audit-schirm-rendu` (`onlineManager` absent du mock), `archivieren-kollision-vor-dem-depot` ③, `k1676` ② (« Freigabe abgelehnt », `lexofficeStatus.js`).
+
+## Pas fait
+- `ersatz-gleich.mjs` joué à 360 seulement. Le banc des gestes (`app-bank.mjs --teil rest`) n'a pas été rejoué depuis le lot 13 ; son essai « 325 BÜP » attend encore l'ancien texte.
+- Dans la ville elle-même, « … fällt aus » montre toujours ses propres Wege (Ida, Sverre) : c'est le calcul de COORD2.
+- Une absence, un Nachweis ou un véhicule dans « Wer kann einspringen? » : encore les Wege de la ville.
+
+---
+
 # PRÊT · S2-HANDELN · lot 13, une seule règle pour proposer, « kein Konto » avant le oui, Tausch joué en entier (23.12.2026)
 
 - Branche `c4/smart-josan-handeln-1223`, sha `5e59baa8ad7`. La tête `c4/zwilling-smart-tete-1223` y est réunie.
