@@ -15,7 +15,7 @@ const TAEGLICH = (() => {
     { n: 'Kraftstoff anfragen', z: 97, k: 'Anfrage senden (Schicht oder Besonderheit)', h: 'kraftstoff', a: NIX, w: 'sp', s: 'Keine Stunde ändert sich. Bis jemand entscheidet, ist das Geld für diese Fahrt offen.', tun: 'Anfrage prüfen und entscheiden.' },
     { n: 'Kraftstoff-Anfrage annehmen', z: 90, k: 'Anfrage annehmen & senden (Betrag freigeben)', h: 'kraftstoff', a: NIX, w: 'sp', s: 'Keine Stunde ändert sich. Danach ist das Geld für diese Fahrt freigegeben, und es fehlt noch der Tankbeleg.', tun: 'Tankbeleg einreichen lassen.' },
     { n: 'Anwesenheit qualifizieren', z: 80, k: 'Anwesenheit gemeldet: bitte qualifizieren', h: 'baustelle', a: NIX, w: 's', s: 'Keine Schicht fällt aus. Bis jemand entscheidet, ist die gemeldete Zeit für den Lohn ungeklärt.', tun: 'Gemeldete Zeit bestätigen oder ändern.' },
-    { n: 'Änderung auf andere Tage übertragen', z: 72, k: 'Tag duplizieren / Übertragen auf andere Tage / Team vom Vortag / Rückgängig', h: 'wochenplan', a: NIX, mehr: 1, s: 'Die Schicht selbst bleibt, wie sie ist. Dieselbe Änderung gilt danach auch an den Tagen, die du auswählst.', r: 'plan', tun: 'Tage auswählen, danach die Zusagen für diese Tage holen.' },
+    { n: 'Änderung auf andere Tage übertragen', z: 72, k: 'Tag duplizieren / Übertragen auf andere Tage / Team vom Vortag / Rückgängig', h: 'wochenplan', a: NIX, w: 'sp', mehr: 1, s: 'Die Schicht selbst bleibt, wie sie ist. Dieselbe Änderung gilt danach auch an den Tagen, die du auswählst.', r: 'plan', tun: 'Tage auswählen, danach die Zusagen für diese Tage holen.' },
     { n: 'Tankbeleg einreichen', z: 61, k: 'Tankbeleg einreichen (Foto + Betrag, Baustellen, km-Stand)', h: 'kraftstoff', a: NIX, w: 'sp', s: 'Keine Stunde ändert sich. Danach fehlt noch die Prüfung.', r: 'beleg', tun: 'Beleg prüfen.' },
     { n: 'Tankbeleg einer Baustelle zuordnen', z: 59, k: 'Tankbeleg einer Baustelle zuordnen (Vorschlag übernehmen / manuell / ändern / aufheben)', h: 'kraftstoff', a: NIX, w: 'sp', s: 'Keine Stunde ändert sich. Erst danach stehen die Kosten bei dieser Baustelle.', r: 'zuordnung', tun: 'Baustelle wählen.' },
     { n: 'Tankbeleg prüfen', z: 55, k: 'Tankbeleg prüfen: Eingabe behalten / OCR übernehmen / Korrigieren', h: 'kraftstoff', a: NIX, w: 'sp', s: 'Keine Stunde ändert sich. Danach ist der Betrag geklärt.', r: 'pruefen', tun: 'Betrag mit dem Foto vergleichen.' },
@@ -37,6 +37,7 @@ const TAEGLICH = (() => {
     if (!KOSTEN.darf()) return (k.km ? KOSTEN.kmT(k.km) + ' hin und zurück. ' : '') + 'Beträge sieht die Geschäftsführung.';
     const f = k.fehlt.length ? 'Es fehlt: ' + esc(k.fehlt.map(t => t.replace(/ fehlt$/, '')).join(', ')) + '.' : ''; return k.unvoll && !k.eur ? 'Betrag fehlt. ' + f : `${k.unvoll ? 'mindestens ' : k.gesch ? 'ca. ' : ''}${KOSTEN.eu(k.eur)} für ${zahl(k.fahrten, 'Fahrt', 'Fahrten')}${k.naechte ? ' und ' + zahl(k.naechte, 'Nacht', 'Nächte') : ''}. ${f}`;
   }
+  const bett = k => (k.naechte ? zahl(k.naechte, 'Nacht', 'Nächte') + ', die Fahrt ist zu weit für einen Tag' : k.ohneKm ? 'nicht zu sagen, die Entfernung fehlt' : 'keines nötig');
   /** q = Zeile, a = Art, z = Wirkung (spielen.js), s = gewählte Schicht, p = gewählte Person, team = Personen der Schicht, woche = kommende Schichten */
   function folgen(q, a, z, s, p, team, woche) {
     const t = q.tg || {}, nurP = t.w === 'sp', verlust = ['person', 'einmal', 'nachweis', 'schein', 'fz', 'tuev', 'zusage', 'einteil'].includes(a), l = z.l || [], R1 = []; if (a === 'nichts' && !q.tg) return ''; if (!s && !l.length) return '';
@@ -48,10 +49,10 @@ const TAEGLICH = (() => {
     if (verlust && m) R1.push([t.neu ? 'Neue Person' : 'Ersatz', ers.length ? 'Vorschlag: ' + namen([...new Set(ers.flatMap(w => w.bes.map(y => y.p)))]) + ', Zusage fehlt noch' : 'niemand gefunden']);
     const wo = ers.length ? ' des Ersatzes' : a === 'weg' ? ', die wegfällt' : '', nix = verlust && m ? 'nicht zu rechnen, solange kein Ersatz da ist' : 'keine zu rechnen, niemand ist eingeteilt';
     R1.push(['Fahrt' + wo, k ? fahrt(k) : nix]);
-    R1.push(['Bett', !k ? 'nicht zu rechnen' : k.naechte ? zahl(k.naechte, 'Nacht', 'Nächte') + ', die Fahrt ist zu weit für einen Tag' : k.ohneKm ? 'nicht zu sagen, die Entfernung fehlt' : 'keines nötig']);
+    R1.push(['Bett', k ? bett(k) : 'nicht zu rechnen']);
     R1.push([a === 'weg' ? 'Kosten, die wegfallen' : 'Kosten', k ? kosten(k) : 'nicht zu rechnen']);
     R1.push(['Jetzt zu tun', t.tun || (a === 'einteil' || (verlust && m) ? (ers.length ? 'Ersatz fragen und Zusage holen.' : 'Verstärkung suchen oder die Baustelle informieren.') : a === 'ln' ? 'Leistungsnachweis holen.' : a === 'weg' ? 'Freie Personen neu einplanen.' : a === 'haengt' ? 'Ursache vor dem Beginn klären.' : 'Nichts.')]);
     return `<h4>Was daraus folgt</h4><dl class="tgf" data-tg-folgen>${R1.map(([x, y]) => `<div data-tg="${x.split(/[ ,]/)[0]}"><dt>${x}</dt><dd>${y}</dd></div>`).join('')}</dl>${k && k.z.length > 1 && !ers.length ? '<p class="kleinp">Jede Person ist mit eigener Fahrt gerechnet. Fahren sie zusammen, kostet es weniger.</p>' : ''}`;
   }
-  return { T, zeilen, gruppe, karte, folgen };
+  return { T, zeilen, gruppe, karte, folgen, fahrt, bett, kosten };
 })();

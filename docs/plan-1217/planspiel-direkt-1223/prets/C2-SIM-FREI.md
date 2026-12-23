@@ -178,3 +178,14 @@ Encore absent :
 | Rundgang der Prüfungen (essais E1 à R.6 rejoués) | outil de contrôle pour l'Administrator, reste dans le Steuerpult de l'app | COORD2 : le garder là, c'est mon choix |
 
 V.1 reste « en partie » jusque-là.
+
+## Choisir soi-même la personne, et les jours un par un (23.12., 17:43)
+
+Demande de COORD2. Page : `selbst-waehlen.js` (nouveau), question « person » dans `rechner.js`, `spielen.js`, `taeglich.js`. Essai : `abnahme/test-51-selbst-waehlen.mjs`, 17/17 à 1440, 390, 360.
+
+- **Champ « Wer soll es machen? »** sous « Person einplanen », « Andere Person eintragen », « Person aus der Schicht nehmen » et chaque absence dans une schicht. On tape un nom, on le touche. Sans choix, la proposition du Zwilling reste.
+- **« Deine Wahl »** montre : oui ou non avec la raison (déjà ailleurs à la même heure, moins de 11 heures de repos, pas de Nachweis, bloqué), heures couvertes, ce que la personne a déjà cette semaine, trajet, lit, coût, quoi faire. Même un « non » montre toute la suite.
+- C'est le même juge que pour les propositions : chacune des personnes de la Kartei reçoit une réponse, et un « non » a toujours une raison.
+- **« Änderung auf andere Tage übertragen »** : chaque autre schicht du chantier se coche seule. Chacune a son oui ou non et dit qui y est aujourd'hui. En bas, tout ensemble : jours, heures, trajet, lit, coût. Deux jours choisis avec trop peu de repos : l'écran le dit.
+- Rien n'est planifié ni envoyé.
+- Limite : seulement jusqu'à dimanche, la page ne lit que cette semaine. Une personne absente de la Kartei du Wochenplan n'est pas trouvée, et l'écran le dit.
