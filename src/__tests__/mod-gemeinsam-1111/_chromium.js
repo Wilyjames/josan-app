@@ -25,8 +25,10 @@ export const bancUhr = () => UHR;
  *  mais les cibles sont celles que rolldown a réellement laissées à part, pas une liste écrite à la main.
  *  Un assemblage impossible n'est JAMAIS silencieux : le script rendu lève l'erreur dans la page (chaque test qui s'en
  *  sert échoue, `window.__buendelFehler` la porte) et elle est écrite sur stderr. */
-export async function buendeln(quelle) {
-  try { return await zusammensetzen(quelle); } catch (e) {
+/** `horsScene` : des fichiers de l'app (fin de chemin) que la scène n'atteint que par un import() derrière une clé qu'elle ne pose pas. Dans le vrai build
+ *  ils restent dans leur propre morceau ; ici tout tient en UN morceau, ils y entreraient avec leurs dépendances. Jamais silencieux : les charger lève. */
+export async function buendeln(quelle, { horsScene = [] } = {}) {
+  try { return await zusammensetzen(quelle, horsScene); } catch (e) {
     const grund = String((e && e.message) || e).split("\n").filter(Boolean).slice(0, 3).join(" ");
     console.error(`[buendeln] Assemblage impossible : ${grund}`);
     return `window.__buendelFehler = ${JSON.stringify(grund)}; throw new Error(${JSON.stringify(`[buendeln] Assemblage impossible : ${grund}`)});`;
@@ -111,7 +113,7 @@ export async function einSkript(bauen) {
   return (await b2.generate({ format: "iife", codeSplitting: false })).output[0].code;
 }
 
-async function zusammensetzen(quelle) {
+async function zusammensetzen(quelle, horsScene = []) {
   const { rolldown } = await import("rolldown");
   const dir = mkdtempSync(path.join(process.cwd(), "node_modules", ".mod-gemeinsam-"));
   const eingang = path.join(dir, "eingang.jsx");
@@ -120,7 +122,8 @@ async function zusammensetzen(quelle) {
     return await einSkript((zusatz) => rolldown({
       input: eingang,
       transform: { jsx: "react-jsx", define: { "process.env.NODE_ENV": '"production"', "import.meta.env.DEV": "false", "import.meta.env.PROD": "true", "import.meta.env.MODE": '"production"' } },
-      plugins: [{ name: "css-leer", load(id) { return /\.css$/.test(id) || id.startsWith("\0leer:") ? { code: "export default ''", moduleType: "js" } : null; },
+      plugins: [...(horsScene.length ? [{ name: "hors-scene", load(id) { const z = horsScene.find((x) => id.split("\\").join("/").endsWith("/" + x));
+        return z ? { code: `throw new Error(${JSON.stringify(`banc : ${z} hors scène`)});`, moduleType: "js" } : null; } }] : []), { name: "css-leer", load(id) { return /\.css$/.test(id) || id.startsWith("\0leer:") ? { code: "export default ''", moduleType: "js" } : null; },
         // Les imports d'actifs Vite (`?url`, `?raw`, `?worker`, ex. le worker de pdf.js, src/lib/pdfjsLaden.js) ne se
         // chargent pas hors de Vite (UNLOADABLE_DEPENDENCY) : ils rendent un module vide, comme dans le harnais a2-ma-0607.
         // Un tel import faisait déjà échouer l'assemblage : aucune scène qui s'assemblait ne change.

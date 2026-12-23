@@ -11,11 +11,12 @@ import { abschlussRepository } from "../../../../abschluss/repository.js";
 import { notificationsRepository, schichtGlockenErledigen } from "../../../../notifications/repository.js";
 import { bestaetigungRepository } from "../../../../bestaetigung/repository.js";
 import { wochenStatus } from "../../../../bestaetigung/logic.js";
+import { wKeySuchen } from "../../../../bestaetigung/homonymSchluessel.js";
 import { logEreignis } from "../../../../../lib/verlauf.js";
 import { idFuerName } from "../../../../einsatzsteuerung/logic.js";
 
 const hilfe = { logEreignis, istGeschlossen: (mk) => abschlussRepository.istGeschlossen(mk), sende: (n) => notificationsRepository.sende(n) };
-export const schreiben = (h) => planSchreibenTuer({ ...hilfe, ...h });
+export const planSchreiben = (h) => planSchreibenTuer({ ...hilfe, ...h });
 export const zurueck = (h) => planZuruecknehmenTuer({ ...hilfe, ...h });
 export const bestaetigung = (fertig) => planBestaetigungTuer({ fertig, ausstehend: ausstehendeSchreibungen, text: schreibFehlerText });
 export const schonDa = (woche, o, name) => !!schonEingeplantAmTag(woche, o, name);
@@ -34,6 +35,14 @@ export function ruheAchtung({ week, block, tag, pi, name, wochen, feld }) {
   const neu = wocheMitZelle(week, block, pi, tag, feld, name); if (!neu) return "";
   const { verstoesse } = arbzgSchreibPruefung({ alt: week, neu, ...wochenNachbarn(wochen, week) });
   return verstoesse.some((v) => v.name.trim().toLowerCase() === String(name).trim().toLowerCase() && v.regeln.includes("ruhe")) ? `Achtung: ${name} hat dann weniger als 11 Stunden Ruhe zwischen zwei Schichten.` : "";
+}
+/** Cette personne a-t-elle déjà refusé CETTE place ? → { am, grund } | null. Un refus qui porte l'empreinte d'une autre Schicht (heure, lieu changés) ne compte plus : le juge de l'app décide. */
+export async function hatAbgelehnt(week, w, name, feld) {
+  if (!week) return null;
+  const d = (await bestaetigungRepository.list(week.tag)) || {}, O = [Number(w.block), Number(w.pi), Number(w.tag)], e = (((d.conf2 || {})[wKeySuchen(d.conf2 || {}, week.tag, name, w.maId || w.ersatzMaId || "")] || {}).schichten || {})[`b${O[0]}:t${O[2]}:p${O[1]}`];
+  if (!e || e.st !== "abgelehnt") return null;
+  if (e.snap) { const neu = wocheMitZelle(week, ...O, feld, name), s = neu && wochenStatus(neu, d.conf || {}, d.conf2).get(`${week.tag}_${O[0]}_${O[2]}_${O[1]}`); if (!s || s.st !== "abgelehnt") return null; }
+  return { am: String(e.ts || "").slice(0, 10), grund: String(e.grund || "").trim() };
 }
 export async function hatZugesagt(week, w) {
   const d = (await bestaetigungRepository.list(week.tag)) || {}, s = wochenStatus(week, d.conf || {}, d.conf2 || {}).get(`${week.tag}_${Number(w.block)}_${Number(w.tag)}_${Number(w.pi)}`);

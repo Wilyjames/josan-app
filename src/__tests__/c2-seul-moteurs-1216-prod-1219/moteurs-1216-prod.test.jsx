@@ -30,7 +30,9 @@ const SRC = path.join(WURZEL, "src");
 const MOTOREN = { l0: "concept:v2_l0_1216", personal: "concept:v2_personal_1216", propagation: "concept:v2_propagation_1216",
   ressourcen: "concept:v2_ressourcen_1216", szenario: "concept:v2_szenario_1216", zeit: "concept:v2_zeit_1216" };
 const TORE = { personal: "v2PersonalAn", propagation: "v2PropagationAn", ressourcen: "v2RessourcenAn", szenario: "v2SzenarioAn" };
-const LESER_ERLAUBT = ["src/modules/v2/pilot/plan.js"];   // comme le banc tête : la liste des clés du pilote (affichage) ; absente de la prod 1ec2cda549
+const LESER_ERLAUBT = ["src/modules/v2/pilot/plan.js",   // comme le banc tête : la liste des clés du pilote (affichage) ; absente de la prod 1ec2cda549
+  "src/modules/planspiel1215/host/plan1222/motor/motoren.js",   // 22.12 : la table des moteurs de la ville nomme la clé pour dire « an / aus » ; elle n'ouvre rien
+  "src/modules/planspielFassung/direkt/kern/schalter.js"];   // 23.12 : la liste des clés dont le Bauer « kern » transporte la valeur vers la page ; elle n'ouvre rien dans l'app
 
 const paieName = (p) => { const r = path.relative(WURZEL, p).split(path.sep).join("/"); return PAIE_NAME.test(r) || PAIE_NAME.test(`${r}/`); };
 const dateien = (() => { const aus = []; const geh = (d) => { for (const n of fs.readdirSync(d)) { const p = path.join(d, n); if (paieName(p)) continue;   // PAIE : exclu par son NOM, AVANT stat et lecture

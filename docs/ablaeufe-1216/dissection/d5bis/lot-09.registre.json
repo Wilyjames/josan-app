@@ -31,17 +31,17 @@
    ]
   },
   "src/modules/zwillingRegler/verhalten/leitungZwilling.js": {
-   "lignes": 126,
+   "lignes": 129,
    "tranches": [
     [
      1,
-     83,
-     "Kopf Leitung Berichte/Cockpit (Schalter zwilling:modul_verhalten_1213), reine Logik; aufgabeHemmnis (blockiert/kritisch/überfällig), berichteBefund: offener Bericht mit hemmender Aufgabe (refTabelle berichte) = kritisch, Status neu > 3 Tage = ungelesen; Aktion nur 'Bericht öffnen' (Navigation, keine Schreibung, keine Stufe)."
+     84,
+     "Kopf Leitung Berichte/Cockpit (Schalter zwilling:modul_verhalten_1213), reine Logik; aufgabeHemmnis (blockiert/kritisch/überfällig), berichteBefund: offener Bericht mit hemmender Aufgabe (refTabelle berichte) = kritisch, Status neu > 3 Tage = ungelesen; Aktion nur 'Bericht öffnen' (Navigation, keine Schreibung, keine Stufe). · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ],
     [
-     84,
-     126,
-     "kettenBefund: misst die Stundenkette der Woche (wocheMessen/ketteSumme/bedingungenMessen aus stundenKette.js), Verlust je Glied und Projekt, Bedingungen aus faelle; Engpass rot; Aktion 'Zu den Entscheidungen' als Navigation. Keine Schreibung, kein Autonomie-Regler, Erkennung nur bei Anzeige."
+     85,
+     129,
+     "kettenBefund: misst die Stundenkette der Woche (wocheMessen/ketteSumme/bedingungenMessen aus stundenKette.js), Verlust je Glied und Projekt, Bedingungen aus faelle; Engpass rot; Aktion 'Zu den Entscheidungen' als Navigation. Keine Schreibung, kein Autonomie-Regler, Erkennung nur bei Anzeige. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ]
    ]
   },
@@ -606,7 +606,7 @@
    ]
   },
   "src/modules/zwillingZustand/zustand.js": {
-   "lignes": 162,
+   "lignes": 171,
    "tranches": [
     [
      1,
@@ -620,8 +620,8 @@
     ],
     [
      124,
-     162,
-     "Veröffentlichung höchstens einmal je Minute und nur bei geänderter Messung: zustandBeobachten plant, zustandJetztMelden ruft über das Tor RPC zwilling_fakten_melden (p_quelle kompass). Läuft im Browser des angemeldeten Nutzers, kein Server-Cron; ohne geöffnete App keine Messung."
+     171,
+     "Veröffentlichung höchstens einmal je Minute und nur bei geänderter Messung: zustandBeobachten plant, zustandJetztMelden ruft über das Tor RPC zwilling_fakten_melden (p_quelle kompass). Läuft im Browser des angemeldeten Nutzers, kein Server-Cron; ohne geöffnete App keine Messung. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ]
    ]
   },

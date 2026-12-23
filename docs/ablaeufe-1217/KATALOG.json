@@ -39,7 +39,7 @@
   },
   "alt_widerspruch": 2,
   "gestes_ohne_ablauf": {
-   "D5": 216,
+   "D5": 221,
    "DL": 16
   }
  },
@@ -19015,7 +19015,7 @@
    "ereignis": {
     "art": "signal",
     "was": "Prognose abgerufener Stunden > Auftrag + 5 % oder Rest < 0.",
-    "beleg": "src/modules/zwillingRegler/q1Konzept/q1Konzept.js:322"
+    "beleg": "src/modules/zwillingRegler/q1Konzept/q1Konzept.js:325"
    },
    "schritte": [
     {
@@ -19829,37 +19829,37 @@
     {
      "geste": "ketten.probe_ziehen",
      "profil": "teamleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:257",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
      "beleg": "src/lib/ketten/auditProbe.js:50"
     },
     {
      "geste": "ketten.luecken_schliessen",
      "profil": "teamleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:257",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
      "beleg": "src/lib/ketten/auditProbe.js:52"
     },
     {
      "geste": "ketten.nachweis_paket_erstellen",
      "profil": "teamleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:257",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
      "beleg": "src/lib/ketten/auditProbe.js:54"
     },
     {
      "geste": "ketten.meldung_vorbereiten",
      "profil": "teamleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:257",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
      "beleg": "src/lib/ketten/auditProbe.js:56"
     },
     {
      "geste": "ketten.vorbereiten",
      "profil": "jedes",
      "ecran": "src/modules/ketten/components/AufgabenKetteBlock.jsx:106",
-     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:237"
+     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:240"
     }
    ],
    "endSignal": {
     "was": "écriture du dernier pas : Kettenregister; Aufgaben probe_ziehen, luecken_schliessen, nachweis_paket_erstellen, meldung_vorbereiten (ausserhalb der App) (aucun signal de fin)",
-    "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:237",
+    "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:240",
     "abgeleitet": "écriture du dernier pas"
    },
    "weiter": [],
@@ -19887,43 +19887,43 @@
     {
      "geste": "ketten.stammdaten_anlegen",
      "profil": "teamleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:257",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
      "beleg": "src/lib/ketten/aufnahme.js:51"
     },
     {
      "geste": "ketten.pflichtdokumente_einholen",
      "profil": "teamleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:257",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
      "beleg": "src/lib/ketten/aufnahme.js:53"
     },
     {
      "geste": "ketten.unterweisungen_zuweisen",
      "profil": "teamleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:257",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
      "beleg": "src/lib/ketten/aufnahme.js:55"
     },
     {
      "geste": "ketten.konto_einladen",
      "profil": "teamleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:257",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
      "beleg": "src/lib/ketten/aufnahme.js:60"
     },
     {
      "geste": "ketten.planbar_pruefen",
      "profil": "teamleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:257",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
      "beleg": "src/lib/ketten/aufnahme.js:63"
     },
     {
      "geste": "ketten.vorbereiten",
      "profil": "jedes",
      "ecran": "src/modules/ketten/components/AufgabenKetteBlock.jsx:106",
-     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:237"
+     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:240"
     }
    ],
    "endSignal": {
     "was": "écriture du dernier pas : Kettenregister; Aufgaben stammdaten_anlegen, pflichtdokumente_einholen, unterweisungen_zuweisen, konto_einladen (unumkehrbar), planbar_pruefen (aucun signal de fin)",
-    "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:237",
+    "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:240",
     "abgeleitet": "écriture du dernier pas"
    },
    "weiter": [
@@ -19953,50 +19953,50 @@
     {
      "geste": "ketten.ln_abschliessen",
      "profil": "teamleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:257",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
      "beleg": "src/lib/ketten/baustellenende.js:56"
     },
     {
      "geste": "ketten.material_zuruecknehmen",
      "profil": "teamleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:257",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
      "beleg": "src/lib/ketten/baustellenende.js:57"
     },
     {
      "geste": "ketten.unterkunft_beenden",
      "profil": "teamleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:257",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
      "beleg": "src/lib/ketten/baustellenende.js:58"
     },
     {
      "geste": "ketten.unterlagen_nachfordern",
      "profil": "teamleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:257",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
      "beleg": "src/lib/ketten/baustellenende.js:59"
     },
     {
      "geste": "ketten.abschluss_vorbereiten",
      "profil": "teamleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:257",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
      "beleg": "src/lib/ketten/baustellenende.js:60"
     },
     {
      "geste": "ketten.lektion_beachten",
      "profil": "teamleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:257",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
      "beleg": "src/lib/ketten/repository.js:1224"
     },
     {
      "geste": "ketten.vorbereiten",
      "profil": "jedes",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:236",
-     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:237"
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:239",
+     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:240"
     },
     {
      "geste": "ketten.freigeben",
      "profil": "jedes",
      "ecran": "src/modules/ketten/components/ErsatzVorbereiten.jsx:246",
-     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:256"
+     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:259"
     },
     {
      "geste": "ketten.lektionBeachten",
@@ -20038,13 +20038,13 @@
     {
      "geste": "ketten.fuehrerschein_erneuern",
      "profil": "einsatzleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:257",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
      "beleg": "src/lib/ketten/erneuerung.js:66"
     },
     {
      "geste": "ketten.fuehrerschein_einsaetze_sichern",
      "profil": "einsatzleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:257",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
      "beleg": "src/lib/ketten/erneuerung.js:57"
     }
    ],
@@ -20080,13 +20080,13 @@
     {
      "geste": "ketten.materialrueckgabe_erneuern",
      "profil": "einsatzleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:257",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
      "beleg": "src/lib/ketten/erneuerung.js:68"
     },
     {
      "geste": "ketten.materialrueckgabe_einsaetze_sichern",
      "profil": "einsatzleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:257",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
      "beleg": "src/lib/ketten/erneuerung.js:57"
     }
    ],
@@ -20122,25 +20122,25 @@
     {
      "geste": "ketten.nachweis_erneuern",
      "profil": "einsatzleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:257",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
      "beleg": "src/lib/ketten/erneuerung.js:62"
     },
     {
      "geste": "ketten.nachweis_einsaetze_sichern",
      "profil": "einsatzleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:257",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
      "beleg": "src/lib/ketten/erneuerung.js:57"
     },
     {
      "geste": "ketten.vorbereiten",
      "profil": "teamleiter",
      "ecran": "src/modules/ketten/components/ErneuerungVorschlaege.jsx:58",
-     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:237"
+     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:240"
     }
    ],
    "endSignal": {
     "was": "écriture du dernier pas : Kettenregister; Aufgaben *_erneuern und *_einsaetze_sichern (aucun signal de fin)",
-    "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:237",
+    "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:240",
     "abgeleitet": "écriture du dernier pas"
    },
    "weiter": [
@@ -20172,13 +20172,13 @@
     {
      "geste": "ketten.tuev_erneuern",
      "profil": "einsatzleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:257",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
      "beleg": "src/lib/ketten/erneuerung.js:64"
     },
     {
      "geste": "ketten.tuev_einsaetze_sichern",
      "profil": "einsatzleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:257",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
      "beleg": "src/lib/ketten/erneuerung.js:57"
     }
    ],
@@ -20249,13 +20249,13 @@
     {
      "geste": "ketten.ersatz_schichten_suchen",
      "profil": "einsatzleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:257",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
      "beleg": "src/lib/ketten/erneuerung.js:73"
     },
     {
      "geste": "ketten.ersatz_nachweis_pruefen",
      "profil": "einsatzleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:257",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
      "beleg": "src/lib/ketten/erneuerung.js:75"
     }
    ],
@@ -20295,74 +20295,74 @@
     {
      "geste": "ketten.plan_ersetzen",
      "profil": "einsatzleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:257",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
      "beleg": "src/lib/ketten/repository.js:342"
     },
     {
      "geste": "ketten.bestaetigung_anfordern",
      "profil": "einsatzleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:257",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
      "beleg": "src/lib/ketten/repository.js:391"
     },
     {
      "geste": "ketten.informationen",
      "profil": "einsatzleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:257",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
      "beleg": "src/lib/ketten/repository.js:419"
     },
     {
      "geste": "ketten.dokumente_pruefen",
      "profil": "einsatzleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:257",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
      "beleg": "src/lib/ketten/repository.js:443"
     },
     {
      "geste": "ketten.unterkunft_fahrt",
      "profil": "einsatzleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:257",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
      "beleg": "src/lib/ketten/repository.js:581"
     },
     {
      "geste": "ketten.kundeninformation",
      "profil": "einsatzleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:257",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
      "beleg": "src/lib/ketten/repository.js:599"
     },
     {
      "geste": "ketten.vorbereiten",
      "profil": "jedes",
      "ecran": "src/modules/ketten/components/ErsatzVorbereiten.jsx:161",
-     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:253"
+     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:256"
     },
     {
      "geste": "ketten.starten",
      "profil": "jedes",
      "ecran": "src/modules/ketten/components/ErsatzVorbereiten.jsx:307",
-     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:255"
+     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:258"
     },
     {
      "geste": "ketten.freigeben",
      "profil": "jedes",
      "ecran": "src/modules/ketten/components/ErsatzVorbereiten.jsx:246",
-     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:256"
+     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:259"
     },
     {
      "geste": "ketten.schrittAusfuehren",
      "profil": "jedes",
      "ecran": "src/modules/ketten/components/ErsatzVorbereiten.jsx:251",
-     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:257"
+     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:260"
     },
     {
      "geste": "ketten.schrittZurueckziehen",
      "profil": "jedes",
      "ecran": "src/modules/ketten/components/KetteSteuerung.jsx:134",
-     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:259"
+     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:262"
     },
     {
      "geste": "ketten.ersatzAbgelehntWeiter",
      "profil": "jedes",
      "ecran": "src/modules/ketten/components/ErsatzAbgelehnt.jsx:20",
-     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:249"
+     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:252"
     },
     {
      "geste": "ketten.abbrechen",
@@ -20412,49 +20412,49 @@
     {
      "geste": "ketten.baustelle_anlegen",
      "profil": "einsatzleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:257",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
      "beleg": "src/lib/ketten/neuerAuftrag.js:56"
     },
     {
      "geste": "ketten.machbarkeit_entscheiden",
      "profil": "einsatzleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:257",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
      "beleg": "src/lib/ketten/neuerAuftrag.js:152"
     },
     {
      "geste": "ketten.posten_eroeffnen",
      "profil": "einsatzleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:257",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
      "beleg": "src/lib/ketten/neuerAuftrag.js:154"
     },
     {
      "geste": "ketten.material_planen",
      "profil": "einsatzleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:257",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
      "beleg": "src/lib/ketten/neuerAuftrag.js:156"
     },
     {
      "geste": "ketten.unterkunft_pruefen",
      "profil": "einsatzleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:257",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
      "beleg": "src/lib/ketten/neuerAuftrag.js:158"
     },
     {
      "geste": "ketten.einweisung_vorbereiten",
      "profil": "einsatzleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:257",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
      "beleg": "src/lib/ketten/neuerAuftrag.js:160"
     },
     {
      "geste": "ketten.vorbereiten",
      "profil": "jedes",
      "ecran": "src/modules/ketten/components/AufgabenKetteBlock.jsx:106",
-     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:237"
+     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:240"
     }
    ],
    "endSignal": {
     "was": "écriture du dernier pas : Kettenregister; Schritte baustelle_anlegen, machbarkeit_entscheiden, posten_eroeffnen, material_planen, unterkunft_pruefen, einweisung_vorbereiten als Aufgaben (aucun signal de fin)",
-    "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:237",
+    "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:240",
     "abgeleitet": "écriture du dernier pas"
    },
    "weiter": [],
@@ -20778,7 +20778,7 @@
    "ereignis": {
     "art": "datenaenderung",
     "was": "Ein Fakt der Entscheidungsliste mit Aktion entsteht (Regel z.B. schicht_problem, ln_fehlt, lv_alarm)",
-    "beleg": "src/modules/zwillingRegler/leitstand/ausnahmen.js:57"
+    "beleg": "src/modules/zwillingRegler/leitstand/ausnahmen.js:58"
    },
    "schritte": [
     {
@@ -20811,7 +20811,7 @@
    "ereignis": {
     "art": "signal",
     "was": "Bei jeder Leitstand-Lesung liegt ein gemessenes Glied der Kette der Stunde unter seinem Soll (groesste Luecke = Engpass).",
-    "beleg": "src/modules/zwillingRegler/q1Konzept/q1Konzept.js:58"
+    "beleg": "src/modules/zwillingRegler/q1Konzept/q1Konzept.js:61"
    },
    "schritte": [
     {
@@ -20856,14 +20856,14 @@
    "ereignis": {
     "art": "frist",
     "was": "Eine Frist läuft heute oder morgen ab",
-    "beleg": "src/modules/zwillingRegler/leitstand/laden.js:48"
+    "beleg": "src/modules/zwillingRegler/leitstand/laden.js:49"
    },
    "schritte": [
     {
      "geste": "leitstand.vorwarnungMelden",
      "profil": "chefin",
-     "ecran": "src/modules/zwillingRegler/leitstand/ProfilZieleVoll.jsx:187",
-     "beleg": "src/modules/zwillingRegler/leitstand/laden.js:170"
+     "ecran": "src/modules/zwillingRegler/leitstand/ProfilZieleVoll.jsx:188",
+     "beleg": "src/modules/zwillingRegler/leitstand/laden.js:190"
     }
    ],
    "endSignal": {
@@ -20889,20 +20889,20 @@
    "ereignis": {
     "art": "frist",
     "was": "Eine Woche ist abgeschlossen (Montag) — heute nur erkannt, wenn chefin/master den Leitstand öffnet",
-    "beleg": "src/modules/zwillingRegler/leitstand/laden.js:303"
+    "beleg": "src/modules/zwillingRegler/leitstand/laden.js:318"
    },
    "schritte": [
     {
      "geste": "leitstand.vorwocheSichern",
      "profil": "chefin",
      "ecran": "src/modules/zwillingRegler/leitstand/Leitstand.jsx:339",
-     "beleg": "src/modules/zwillingRegler/leitstand/laden.js:245"
+     "beleg": "src/modules/zwillingRegler/leitstand/laden.js:260"
     },
     {
      "geste": "leitstand.prognoseSichern",
      "profil": "chefin",
      "ecran": "src/modules/zwillingRegler/leitstand/Leitstand.jsx:339",
-     "beleg": "src/modules/zwillingRegler/leitstand/laden.js:273"
+     "beleg": "src/modules/zwillingRegler/leitstand/laden.js:288"
     },
     {
      "geste": "leitstand.gesamtSollAusLernen",
@@ -20913,7 +20913,7 @@
    ],
    "endSignal": {
     "was": "Soll gespeichert (zwilling_soll gesamt)",
-    "beleg": "src/modules/zwillingRegler/leitstand/laden.js:52"
+    "beleg": "src/modules/zwillingRegler/leitstand/laden.js:53"
    },
    "weiter": [],
    "suite_hors": [],
@@ -21746,19 +21746,19 @@
    "ereignis": {
     "art": "signal",
     "was": "Geplante Schicht einer aktiven Person, die laut push_erreichbarkeit kein Konto hat.",
-    "beleg": "src/modules/zwillingRegler/q1Konzept/q1Konzept.js:116"
+    "beleg": "src/modules/zwillingRegler/q1Konzept/q1Konzept.js:119"
    },
    "schritte": [
     {
      "geste": "master.kontoAnlegenOeffnen",
      "profil": "master",
      "ecran": "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx:182",
-     "beleg": "src/modules/zwillingRegler/q1Konzept/q1Konzept.js:127"
+     "beleg": "src/modules/zwillingRegler/q1Konzept/q1Konzept.js:130"
     }
    ],
    "endSignal": {
     "was": "écriture du dernier pas : nichts (Fall im Leitstand-Modell) (aucun signal de fin)",
-    "beleg": "src/modules/zwillingRegler/q1Konzept/q1Konzept.js:127",
+    "beleg": "src/modules/zwillingRegler/q1Konzept/q1Konzept.js:130",
     "abgeleitet": "écriture du dernier pas"
    },
    "weiter": [],
@@ -21925,18 +21925,18 @@
      "geste": "regler.szenarioSpeichern",
      "profil": "chefin",
      "ecran": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:324",
-     "beleg": "src/modules/zwillingRegler/etape7/stand.js:71"
+     "beleg": "src/modules/zwillingRegler/etape7/stand.js:78"
     },
     {
      "geste": "regler.szenarioAnnehmen",
      "profil": "chefin",
      "ecran": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:400",
-     "beleg": "src/modules/zwillingRegler/etape7/stand.js:76"
+     "beleg": "src/modules/zwillingRegler/etape7/stand.js:83"
     }
    ],
    "endSignal": {
     "was": "Szenario angenommen (Verlauf zwilling_szenario)",
-    "beleg": "src/modules/zwillingRegler/etape7/stand.js:78"
+    "beleg": "src/modules/zwillingRegler/etape7/stand.js:85"
    },
    "weiter": [],
    "suite_hors": [],
@@ -22318,12 +22318,12 @@
      "geste": "verhalten.ersatzVorschlagen",
      "profil": "einsatzleiter",
      "ecran": "src/modules/zwillingRegler/verhalten/ErsatzNachWirkung.jsx:20",
-     "beleg": "src/modules/zwillingRegler/verhalten/ersatzNachWirkung.js:36"
+     "beleg": "src/modules/zwillingRegler/verhalten/ersatzNachWirkung.js:37"
     }
    ],
    "endSignal": {
     "was": "écriture du dernier pas : nichts (RPC zwilling_ersatz_optionen nur lesend) (aucun signal de fin)",
-    "beleg": "src/modules/zwillingRegler/verhalten/ersatzNachWirkung.js:36",
+    "beleg": "src/modules/zwillingRegler/verhalten/ersatzNachWirkung.js:37",
     "abgeleitet": "écriture du dernier pas"
    },
    "weiter": [],
@@ -22992,19 +22992,19 @@
    "ereignis": {
     "art": "eingabe",
     "was": "Knopf 'Machbarkeit pruefen' im Projekt.",
-    "beleg": "src/lib/zwilling/machbarkeit.js:328"
+    "beleg": "src/lib/zwilling/machbarkeit.js:333"
    },
    "schritte": [
     {
      "geste": "zwilling.machbarkeit",
      "profil": "projektmanager",
      "ecran": "src/lib/zwilling/anker.js:16",
-     "beleg": "src/lib/zwilling/machbarkeit.js:328"
+     "beleg": "src/lib/zwilling/machbarkeit.js:333"
     }
    ],
    "endSignal": {
     "was": "écriture du dernier pas : nichts (schreibt:false) (aucun signal de fin)",
-    "beleg": "src/lib/zwilling/machbarkeit.js:328",
+    "beleg": "src/lib/zwilling/machbarkeit.js:333",
     "abgeleitet": "écriture du dernier pas"
    },
    "weiter": [],
@@ -23193,13 +23193,13 @@
     {
      "geste": "zwillingMa.bruecheZeigen",
      "profil": "jedes",
-     "ecran": "src/modules/zwillingMa/ZwillingMaAnsicht.jsx:127",
-     "beleg": "src/modules/zwillingMa/ZwillingMaAnsicht.jsx:127"
+     "ecran": "src/modules/zwillingMa/ZwillingMaAnsicht.jsx:120",
+     "beleg": "src/modules/zwillingMa/ZwillingMaAnsicht.jsx:120"
     }
    ],
    "endSignal": {
     "was": "écriture du dernier pas : nichts (nur Anzeige) (aucun signal de fin)",
-    "beleg": "src/modules/zwillingMa/ZwillingMaAnsicht.jsx:127",
+    "beleg": "src/modules/zwillingMa/ZwillingMaAnsicht.jsx:120",
     "abgeleitet": "écriture du dernier pas"
    },
    "weiter": [],
@@ -23431,7 +23431,7 @@
    "suite_hors": [],
    "trous": [
     "Cron Monatsabschluss — Am Monatsende Vorschlag als Fakt in die Schlange stellen.",
-    "D5.leitstand.engpassRegelschleife — Gelerntes Gesamt-Soll wirkt auf engpassNachSoll (src/modules/zwillingRegler/q1Konzept/q1Konzept.js:58); Regelschleife danach neu bewerten."
+    "D5.leitstand.engpassRegelschleife — Gelerntes Gesamt-Soll wirkt auf engpassNachSoll (src/modules/zwillingRegler/q1Konzept/q1Konzept.js:61); Regelschleife danach neu bewerten."
    ],
    "niveau": {
     "regler": "keiner",
@@ -31062,7 +31062,11 @@
     "src/lib/zwilling/entsprechung1216.gen.json",
     "src/lib/zwilling/katalog.js",
     "src/lib/zwilling/katalogModelle-1204.gen.json",
+    "src/modules/planspiel1215/host/plan1222/ablaeufe/rattachement.js",
+    "src/modules/planspiel1215/host/plan1222/dinge/_form.js",
+    "src/modules/planspiel1215/host/plan1222/simkern/ablaeufe.js",
     "src/modules/planspiel1215/host/planspiel.gen.js",
+    "src/modules/planspiel1215/host/spielNachtrag1222.gen.json",
     "src/modules/planspiel1215/lesen/fiche.gen.json",
     "src/modules/planspiel1215/lesen/innen/zuordnung.gen.json",
     "src/modules/tagesbericht/profilVerteilungV2.json",
@@ -31245,7 +31249,11 @@
     "src/lib/zwilling/katalog.js",
     "src/lib/zwilling/katalogModelle-1204.gen.json",
     "src/lib/zwilling/katalogModelle.gen.json",
+    "src/modules/planspiel1215/host/plan1222/ablaeufe/rattachement.js",
+    "src/modules/planspiel1215/host/plan1222/dinge/_form.js",
+    "src/modules/planspiel1215/host/plan1222/simkern/ablaeufe.js",
     "src/modules/planspiel1215/host/planspiel.gen.js",
+    "src/modules/planspiel1215/host/spielNachtrag1222.gen.json",
     "src/modules/planspiel1215/lesen/fiche.gen.json",
     "src/modules/planspiel1215/lesen/innen/zuordnung.gen.json",
     "src/modules/tagesbericht/netzVorschlaege.js",
@@ -31276,7 +31284,11 @@
     "src/lib/zwilling/entsprechung1216.gen.json",
     "src/lib/zwilling/katalog.js",
     "src/lib/zwilling/katalogModelle-1204.gen.json",
+    "src/modules/planspiel1215/host/plan1222/ablaeufe/rattachement.js",
+    "src/modules/planspiel1215/host/plan1222/dinge/_form.js",
+    "src/modules/planspiel1215/host/plan1222/simkern/ablaeufe.js",
     "src/modules/planspiel1215/host/planspiel.gen.js",
+    "src/modules/planspiel1215/host/spielNachtrag1222.gen.json",
     "src/modules/planspiel1215/lesen/fiche.gen.json",
     "src/modules/planspiel1215/lesen/innen/zuordnung.gen.json",
     "src/modules/tagesbericht/profilVerteilungV2.json",
@@ -31302,6 +31314,7 @@
     "supabase/migrations/20261214121100_netz_woerter_schnell.sql",
     "supabase/migrations/20261217201900_alt_ablaeufe_weg.sql",
     "supabase/migrations/20261222110000_perf_netz_wort_memo_1221.sql",
+    "supabase/migrations/20261222125200_perf_netz_schutz_wort_1222.sql",
     "supabase/rollback/20261202000520_netz_echt_alles_inverse.sql",
     "supabase/rollback/20261204100020_netz_reglage_schutz_3_inverse.sql",
     "supabase/rollback/20261204100030_netz_reglage_schutz_4_inverse.sql",
@@ -31464,7 +31477,11 @@
     "src/lib/zwilling/katalog.js",
     "src/lib/zwilling/katalogModelle-1204.gen.json",
     "src/lib/zwilling/katalogModelle.gen.json",
+    "src/modules/planspiel1215/host/plan1222/ablaeufe/rattachement.js",
+    "src/modules/planspiel1215/host/plan1222/dinge/_form.js",
+    "src/modules/planspiel1215/host/plan1222/simkern/ablaeufe.js",
     "src/modules/planspiel1215/host/planspiel.gen.js",
+    "src/modules/planspiel1215/host/spielNachtrag1222.gen.json",
     "src/modules/planspiel1215/lesen/fiche.gen.json",
     "src/modules/planspiel1215/lesen/innen/zuordnung.gen.json",
     "src/modules/tagesbericht/profilVerteilungV2.json",
@@ -31731,7 +31748,9 @@
    "id": "inventur",
    "urteil": "veraltet",
    "durch": [],
-   "spuren": [],
+   "spuren": [
+    "src/modules/planspiel1215/host/spielNachtrag1222.gen.json"
+   ],
    "quellen": [
     {
      "quelle": "B3",
@@ -31752,7 +31771,11 @@
     "src/lib/zwilling/katalog.js",
     "src/lib/zwilling/katalogModelle-1204.gen.json",
     "src/lib/zwilling/katalogModelle.gen.json",
+    "src/modules/planspiel1215/host/plan1222/ablaeufe/rattachement.js",
+    "src/modules/planspiel1215/host/plan1222/dinge/_form.js",
+    "src/modules/planspiel1215/host/plan1222/simkern/ablaeufe.js",
     "src/modules/planspiel1215/host/planspiel.gen.js",
+    "src/modules/planspiel1215/host/spielNachtrag1222.gen.json",
     "src/modules/planspiel1215/lesen/fiche.gen.json",
     "src/modules/planspiel1215/lesen/innen/zuordnung.gen.json",
     "src/modules/tagesbericht/profilVerteilungV2.json",
@@ -31778,6 +31801,7 @@
     "supabase/migrations/20261214121100_netz_woerter_schnell.sql",
     "supabase/migrations/20261217201900_alt_ablaeufe_weg.sql",
     "supabase/migrations/20261222110000_perf_netz_wort_memo_1221.sql",
+    "supabase/migrations/20261222125200_perf_netz_schutz_wort_1222.sql",
     "supabase/rollback/20261202000520_netz_echt_alles_inverse.sql",
     "supabase/rollback/20261204100020_netz_reglage_schutz_3_inverse.sql",
     "supabase/rollback/20261204100030_netz_reglage_schutz_4_inverse.sql",
@@ -32272,7 +32296,11 @@
     "src/lib/zwilling/entsprechung1216.gen.json",
     "src/lib/zwilling/katalog.js",
     "src/lib/zwilling/katalogModelle-1204.gen.json",
+    "src/modules/planspiel1215/host/plan1222/ablaeufe/rattachement.js",
+    "src/modules/planspiel1215/host/plan1222/dinge/_form.js",
+    "src/modules/planspiel1215/host/plan1222/simkern/ablaeufe.js",
     "src/modules/planspiel1215/host/planspiel.gen.js",
+    "src/modules/planspiel1215/host/spielNachtrag1222.gen.json",
     "src/modules/planspiel1215/lesen/fiche.gen.json",
     "src/modules/planspiel1215/lesen/innen/zuordnung.gen.json",
     "src/modules/tagesbericht/profilVerteilungV2.json",
@@ -32303,7 +32331,11 @@
     "src/lib/zwilling/entsprechung1216.gen.json",
     "src/lib/zwilling/katalogModelle-1204.gen.json",
     "src/lib/zwilling/katalogModelle.gen.json",
+    "src/modules/planspiel1215/host/plan1222/ablaeufe/rattachement.js",
+    "src/modules/planspiel1215/host/plan1222/dinge/_form.js",
+    "src/modules/planspiel1215/host/plan1222/simkern/ablaeufe.js",
     "src/modules/planspiel1215/host/planspiel.gen.js",
+    "src/modules/planspiel1215/host/spielNachtrag1222.gen.json",
     "src/modules/planspiel1215/lesen/fiche.gen.json",
     "src/modules/planspiel1215/lesen/innen/zuordnung.gen.json",
     "src/modules/tagesbericht/profilVerteilungV2.json",
@@ -32333,7 +32365,11 @@
     "src/lib/zwilling/entsprechung1216.gen.json",
     "src/lib/zwilling/katalog.js",
     "src/lib/zwilling/katalogModelle-1204.gen.json",
+    "src/modules/planspiel1215/host/plan1222/ablaeufe/rattachement.js",
+    "src/modules/planspiel1215/host/plan1222/dinge/_form.js",
+    "src/modules/planspiel1215/host/plan1222/simkern/ablaeufe.js",
     "src/modules/planspiel1215/host/planspiel.gen.js",
+    "src/modules/planspiel1215/host/spielNachtrag1222.gen.json",
     "src/modules/planspiel1215/lesen/fiche.gen.json",
     "src/modules/planspiel1215/lesen/innen/zuordnung.gen.json",
     "src/modules/tagesbericht/profilVerteilungV2.json",
@@ -32401,7 +32437,14 @@
     "src/lib/zwilling/katalog.js",
     "src/lib/zwilling/katalogModelle-1204.gen.json",
     "src/lib/zwilling/katalogModelle.gen.json",
+    "src/modules/planspiel1215/host/kriseFinanzende1222.js",
+    "src/modules/planspiel1215/host/plan1222/ablaeufe/rattachement.js",
+    "src/modules/planspiel1215/host/plan1222/dinge/_form.js",
+    "src/modules/planspiel1215/host/plan1222/motor/stoerungen.js",
+    "src/modules/planspiel1215/host/plan1222/simkern/ablaeufe.js",
     "src/modules/planspiel1215/host/planspiel.gen.js",
+    "src/modules/planspiel1215/host/spielNachtrag1222.gen.json",
+    "src/modules/planspiel1215/host/spielNachtrag1222.js",
     "src/modules/planspiel1215/lesen/fiche.gen.json",
     "src/modules/planspiel1215/lesen/innen/zuordnung.gen.json",
     "src/modules/tagesbericht/profilVerteilungV2.json",
@@ -32426,6 +32469,7 @@
     "supabase/migrations/20261214121100_netz_woerter_schnell.sql",
     "supabase/migrations/20261217201900_alt_ablaeufe_weg.sql",
     "supabase/migrations/20261222110000_perf_netz_wort_memo_1221.sql",
+    "supabase/migrations/20261222125200_perf_netz_schutz_wort_1222.sql",
     "supabase/rollback/20261202000520_netz_echt_alles_inverse.sql",
     "supabase/rollback/20261204100020_netz_reglage_schutz_3_inverse.sql",
     "supabase/rollback/20261204100030_netz_reglage_schutz_4_inverse.sql",
@@ -32520,7 +32564,11 @@
     "src/lib/zwilling/entsprechung1216.gen.json",
     "src/lib/zwilling/katalog.js",
     "src/lib/zwilling/katalogModelle-1204.gen.json",
+    "src/modules/planspiel1215/host/plan1222/ablaeufe/rattachement.js",
+    "src/modules/planspiel1215/host/plan1222/dinge/_form.js",
+    "src/modules/planspiel1215/host/plan1222/simkern/ablaeufe.js",
     "src/modules/planspiel1215/host/planspiel.gen.js",
+    "src/modules/planspiel1215/host/spielNachtrag1222.gen.json",
     "src/modules/planspiel1215/lesen/fiche.gen.json",
     "src/modules/planspiel1215/lesen/innen/zuordnung.gen.json",
     "src/modules/tagesbericht/profilVerteilungV2.json",
@@ -32547,6 +32595,7 @@
     "supabase/migrations/20261214121100_netz_woerter_schnell.sql",
     "supabase/migrations/20261217201900_alt_ablaeufe_weg.sql",
     "supabase/migrations/20261222110000_perf_netz_wort_memo_1221.sql",
+    "supabase/migrations/20261222125200_perf_netz_schutz_wort_1222.sql",
     "supabase/rollback/20261202000520_netz_echt_alles_inverse.sql",
     "supabase/rollback/20261204100020_netz_reglage_schutz_3_inverse.sql",
     "supabase/rollback/20261204100030_netz_reglage_schutz_4_inverse.sql",
@@ -32579,7 +32628,13 @@
     "src/lib/zwilling/katalog.js",
     "src/lib/zwilling/katalogModelle-1204.gen.json",
     "src/lib/zwilling/katalogModelle.gen.json",
+    "src/modules/planspiel1215/host/kriseFinanzende1222.js",
+    "src/modules/planspiel1215/host/plan1222/ablaeufe/rattachement.js",
+    "src/modules/planspiel1215/host/plan1222/dinge/_form.js",
+    "src/modules/planspiel1215/host/plan1222/simkern/ablaeufe.js",
     "src/modules/planspiel1215/host/planspiel.gen.js",
+    "src/modules/planspiel1215/host/spielNachtrag1222.gen.json",
+    "src/modules/planspiel1215/host/spielNachtrag1222.js",
     "src/modules/planspiel1215/lesen/fiche.gen.json",
     "src/modules/planspiel1215/lesen/innen/zuordnung.gen.json",
     "src/modules/tagesbericht/profilVerteilungV2.json",
@@ -32612,7 +32667,11 @@
     "src/lib/zwilling/katalog.js",
     "src/lib/zwilling/katalogModelle-1204.gen.json",
     "src/lib/zwilling/katalogModelle.gen.json",
+    "src/modules/planspiel1215/host/plan1222/ablaeufe/rattachement.js",
+    "src/modules/planspiel1215/host/plan1222/dinge/_form.js",
+    "src/modules/planspiel1215/host/plan1222/simkern/ablaeufe.js",
     "src/modules/planspiel1215/host/planspiel.gen.js",
+    "src/modules/planspiel1215/host/spielNachtrag1222.gen.json",
     "src/modules/planspiel1215/lesen/fiche.gen.json",
     "src/modules/planspiel1215/lesen/innen/zuordnung.gen.json",
     "src/modules/tagesbericht/profilVerteilungV2.json",
@@ -32637,6 +32696,7 @@
     "supabase/migrations/20261214121000_netz_schutz_einmal.sql",
     "supabase/migrations/20261214121100_netz_woerter_schnell.sql",
     "supabase/migrations/20261217201900_alt_ablaeufe_weg.sql",
+    "supabase/migrations/20261222125200_perf_netz_schutz_wort_1222.sql",
     "supabase/rollback/20261201001300_netz_motor_schutz_stufen_inverse.sql",
     "supabase/rollback/20261201001500_netz_motor_schutz_einstellungen_3_inverse.sql",
     "supabase/rollback/20261201003500_netz_motor_schutz_4_inverse.sql",
@@ -32911,7 +32971,11 @@
     "src/lib/zwilling/katalog.js",
     "src/lib/zwilling/katalogModelle-1204.gen.json",
     "src/lib/zwilling/katalogModelle.gen.json",
+    "src/modules/planspiel1215/host/plan1222/ablaeufe/rattachement.js",
+    "src/modules/planspiel1215/host/plan1222/dinge/_form.js",
+    "src/modules/planspiel1215/host/plan1222/simkern/ablaeufe.js",
     "src/modules/planspiel1215/host/planspiel.gen.js",
+    "src/modules/planspiel1215/host/spielNachtrag1222.gen.json",
     "src/modules/planspiel1215/lesen/fiche.gen.json",
     "src/modules/planspiel1215/lesen/innen/zuordnung.gen.json",
     "src/modules/tagesbericht/profilVerteilungV2.json",
@@ -32936,6 +33000,7 @@
     "supabase/migrations/20261214121100_netz_woerter_schnell.sql",
     "supabase/migrations/20261217201900_alt_ablaeufe_weg.sql",
     "supabase/migrations/20261222110000_perf_netz_wort_memo_1221.sql",
+    "supabase/migrations/20261222125200_perf_netz_schutz_wort_1222.sql",
     "supabase/rollback/20261202000520_netz_echt_alles_inverse.sql",
     "supabase/rollback/20261204100020_netz_reglage_schutz_3_inverse.sql",
     "supabase/rollback/20261204100030_netz_reglage_schutz_4_inverse.sql",
@@ -33120,7 +33185,11 @@
     "src/lib/zwilling/entsprechung1216.gen.json",
     "src/lib/zwilling/katalog.js",
     "src/lib/zwilling/katalogModelle-1204.gen.json",
+    "src/modules/planspiel1215/host/plan1222/ablaeufe/rattachement.js",
+    "src/modules/planspiel1215/host/plan1222/dinge/_form.js",
+    "src/modules/planspiel1215/host/plan1222/simkern/ablaeufe.js",
     "src/modules/planspiel1215/host/planspiel.gen.js",
+    "src/modules/planspiel1215/host/spielNachtrag1222.gen.json",
     "src/modules/planspiel1215/lesen/fiche.gen.json",
     "src/modules/planspiel1215/lesen/innen/zuordnung.gen.json",
     "src/modules/tagesbericht/profilVerteilungV2.json",
@@ -33143,7 +33212,11 @@
     "src/lib/zwilling/katalog.js",
     "src/lib/zwilling/katalogModelle-1204.gen.json",
     "src/lib/zwilling/katalogModelle.gen.json",
+    "src/modules/planspiel1215/host/plan1222/ablaeufe/rattachement.js",
+    "src/modules/planspiel1215/host/plan1222/dinge/_form.js",
+    "src/modules/planspiel1215/host/plan1222/simkern/ablaeufe.js",
     "src/modules/planspiel1215/host/planspiel.gen.js",
+    "src/modules/planspiel1215/host/spielNachtrag1222.gen.json",
     "src/modules/planspiel1215/lesen/fiche.gen.json",
     "src/modules/planspiel1215/lesen/innen/zuordnung.gen.json",
     "src/modules/tagesbericht/netzVorschlaege.js",
@@ -33164,7 +33237,11 @@
     "src/lib/zwilling/entsprechung1216.gen.json",
     "src/lib/zwilling/katalog.js",
     "src/lib/zwilling/katalogModelle-1204.gen.json",
+    "src/modules/planspiel1215/host/plan1222/ablaeufe/rattachement.js",
+    "src/modules/planspiel1215/host/plan1222/dinge/_form.js",
+    "src/modules/planspiel1215/host/plan1222/simkern/ablaeufe.js",
     "src/modules/planspiel1215/host/planspiel.gen.js",
+    "src/modules/planspiel1215/host/spielNachtrag1222.gen.json",
     "src/modules/planspiel1215/lesen/fiche.gen.json",
     "src/modules/planspiel1215/lesen/innen/zuordnung.gen.json",
     "src/modules/tagesbericht/profilVerteilungV2.json",
@@ -33190,6 +33267,7 @@
     "supabase/migrations/20261214121100_netz_woerter_schnell.sql",
     "supabase/migrations/20261217201900_alt_ablaeufe_weg.sql",
     "supabase/migrations/20261222110000_perf_netz_wort_memo_1221.sql",
+    "supabase/migrations/20261222125200_perf_netz_schutz_wort_1222.sql",
     "supabase/rollback/20261202000520_netz_echt_alles_inverse.sql",
     "supabase/rollback/20261204100020_netz_reglage_schutz_3_inverse.sql",
     "supabase/rollback/20261204100030_netz_reglage_schutz_4_inverse.sql",
@@ -33212,7 +33290,11 @@
     "src/lib/zwilling/katalog.js",
     "src/lib/zwilling/katalogModelle-1204.gen.json",
     "src/lib/zwilling/katalogModelle.gen.json",
+    "src/modules/planspiel1215/host/plan1222/ablaeufe/rattachement.js",
+    "src/modules/planspiel1215/host/plan1222/dinge/_form.js",
+    "src/modules/planspiel1215/host/plan1222/simkern/ablaeufe.js",
     "src/modules/planspiel1215/host/planspiel.gen.js",
+    "src/modules/planspiel1215/host/spielNachtrag1222.gen.json",
     "src/modules/planspiel1215/lesen/fiche.gen.json",
     "src/modules/planspiel1215/lesen/innen/zuordnung.gen.json",
     "src/modules/tagesbericht/profilVerteilungV2.json",
@@ -33227,7 +33309,9 @@
   },
   {
    "id": "inventur",
-   "dateien": []
+   "dateien": [
+    "src/modules/planspiel1215/host/spielNachtrag1222.gen.json"
+   ]
   },
   {
    "id": "jahresabschluss",
@@ -33238,7 +33322,11 @@
     "src/lib/zwilling/katalog.js",
     "src/lib/zwilling/katalogModelle-1204.gen.json",
     "src/lib/zwilling/katalogModelle.gen.json",
+    "src/modules/planspiel1215/host/plan1222/ablaeufe/rattachement.js",
+    "src/modules/planspiel1215/host/plan1222/dinge/_form.js",
+    "src/modules/planspiel1215/host/plan1222/simkern/ablaeufe.js",
     "src/modules/planspiel1215/host/planspiel.gen.js",
+    "src/modules/planspiel1215/host/spielNachtrag1222.gen.json",
     "src/modules/planspiel1215/lesen/fiche.gen.json",
     "src/modules/planspiel1215/lesen/innen/zuordnung.gen.json",
     "src/modules/tagesbericht/profilVerteilungV2.json",
@@ -33264,6 +33352,7 @@
     "supabase/migrations/20261214121100_netz_woerter_schnell.sql",
     "supabase/migrations/20261217201900_alt_ablaeufe_weg.sql",
     "supabase/migrations/20261222110000_perf_netz_wort_memo_1221.sql",
+    "supabase/migrations/20261222125200_perf_netz_schutz_wort_1222.sql",
     "supabase/rollback/20261202000520_netz_echt_alles_inverse.sql",
     "supabase/rollback/20261204100020_netz_reglage_schutz_3_inverse.sql",
     "supabase/rollback/20261204100030_netz_reglage_schutz_4_inverse.sql",
@@ -33288,7 +33377,11 @@
     "src/lib/zwilling/entsprechung1216.gen.json",
     "src/lib/zwilling/katalog.js",
     "src/lib/zwilling/katalogModelle-1204.gen.json",
+    "src/modules/planspiel1215/host/plan1222/ablaeufe/rattachement.js",
+    "src/modules/planspiel1215/host/plan1222/dinge/_form.js",
+    "src/modules/planspiel1215/host/plan1222/simkern/ablaeufe.js",
     "src/modules/planspiel1215/host/planspiel.gen.js",
+    "src/modules/planspiel1215/host/spielNachtrag1222.gen.json",
     "src/modules/planspiel1215/lesen/fiche.gen.json",
     "src/modules/planspiel1215/lesen/innen/zuordnung.gen.json",
     "src/modules/tagesbericht/profilVerteilungV2.json",
@@ -33309,7 +33402,11 @@
     "src/lib/zwilling/entsprechung1216.gen.json",
     "src/lib/zwilling/katalogModelle-1204.gen.json",
     "src/lib/zwilling/katalogModelle.gen.json",
+    "src/modules/planspiel1215/host/plan1222/ablaeufe/rattachement.js",
+    "src/modules/planspiel1215/host/plan1222/dinge/_form.js",
+    "src/modules/planspiel1215/host/plan1222/simkern/ablaeufe.js",
     "src/modules/planspiel1215/host/planspiel.gen.js",
+    "src/modules/planspiel1215/host/spielNachtrag1222.gen.json",
     "src/modules/planspiel1215/lesen/fiche.gen.json",
     "src/modules/planspiel1215/lesen/innen/zuordnung.gen.json",
     "src/modules/tagesbericht/profilVerteilungV2.json",
@@ -33329,7 +33426,11 @@
     "src/lib/zwilling/entsprechung1216.gen.json",
     "src/lib/zwilling/katalog.js",
     "src/lib/zwilling/katalogModelle-1204.gen.json",
+    "src/modules/planspiel1215/host/plan1222/ablaeufe/rattachement.js",
+    "src/modules/planspiel1215/host/plan1222/dinge/_form.js",
+    "src/modules/planspiel1215/host/plan1222/simkern/ablaeufe.js",
     "src/modules/planspiel1215/host/planspiel.gen.js",
+    "src/modules/planspiel1215/host/spielNachtrag1222.gen.json",
     "src/modules/planspiel1215/lesen/fiche.gen.json",
     "src/modules/planspiel1215/lesen/innen/zuordnung.gen.json",
     "src/modules/tagesbericht/profilVerteilungV2.json",
@@ -33351,7 +33452,14 @@
     "src/lib/zwilling/katalog.js",
     "src/lib/zwilling/katalogModelle-1204.gen.json",
     "src/lib/zwilling/katalogModelle.gen.json",
+    "src/modules/planspiel1215/host/kriseFinanzende1222.js",
+    "src/modules/planspiel1215/host/plan1222/ablaeufe/rattachement.js",
+    "src/modules/planspiel1215/host/plan1222/dinge/_form.js",
+    "src/modules/planspiel1215/host/plan1222/motor/stoerungen.js",
+    "src/modules/planspiel1215/host/plan1222/simkern/ablaeufe.js",
     "src/modules/planspiel1215/host/planspiel.gen.js",
+    "src/modules/planspiel1215/host/spielNachtrag1222.gen.json",
+    "src/modules/planspiel1215/host/spielNachtrag1222.js",
     "src/modules/planspiel1215/lesen/fiche.gen.json",
     "src/modules/planspiel1215/lesen/innen/zuordnung.gen.json",
     "src/modules/tagesbericht/profilVerteilungV2.json",
@@ -33376,6 +33484,7 @@
     "supabase/migrations/20261214121100_netz_woerter_schnell.sql",
     "supabase/migrations/20261217201900_alt_ablaeufe_weg.sql",
     "supabase/migrations/20261222110000_perf_netz_wort_memo_1221.sql",
+    "supabase/migrations/20261222125200_perf_netz_schutz_wort_1222.sql",
     "supabase/rollback/20261202000520_netz_echt_alles_inverse.sql",
     "supabase/rollback/20261204100020_netz_reglage_schutz_3_inverse.sql",
     "supabase/rollback/20261204100030_netz_reglage_schutz_4_inverse.sql",
@@ -33396,7 +33505,11 @@
     "src/lib/zwilling/entsprechung1216.gen.json",
     "src/lib/zwilling/katalog.js",
     "src/lib/zwilling/katalogModelle-1204.gen.json",
+    "src/modules/planspiel1215/host/plan1222/ablaeufe/rattachement.js",
+    "src/modules/planspiel1215/host/plan1222/dinge/_form.js",
+    "src/modules/planspiel1215/host/plan1222/simkern/ablaeufe.js",
     "src/modules/planspiel1215/host/planspiel.gen.js",
+    "src/modules/planspiel1215/host/spielNachtrag1222.gen.json",
     "src/modules/planspiel1215/lesen/fiche.gen.json",
     "src/modules/planspiel1215/lesen/innen/zuordnung.gen.json",
     "src/modules/tagesbericht/profilVerteilungV2.json",
@@ -33423,6 +33536,7 @@
     "supabase/migrations/20261214121100_netz_woerter_schnell.sql",
     "supabase/migrations/20261217201900_alt_ablaeufe_weg.sql",
     "supabase/migrations/20261222110000_perf_netz_wort_memo_1221.sql",
+    "supabase/migrations/20261222125200_perf_netz_schutz_wort_1222.sql",
     "supabase/rollback/20261202000520_netz_echt_alles_inverse.sql",
     "supabase/rollback/20261204100020_netz_reglage_schutz_3_inverse.sql",
     "supabase/rollback/20261204100030_netz_reglage_schutz_4_inverse.sql",
@@ -33445,7 +33559,13 @@
     "src/lib/zwilling/katalog.js",
     "src/lib/zwilling/katalogModelle-1204.gen.json",
     "src/lib/zwilling/katalogModelle.gen.json",
+    "src/modules/planspiel1215/host/kriseFinanzende1222.js",
+    "src/modules/planspiel1215/host/plan1222/ablaeufe/rattachement.js",
+    "src/modules/planspiel1215/host/plan1222/dinge/_form.js",
+    "src/modules/planspiel1215/host/plan1222/simkern/ablaeufe.js",
     "src/modules/planspiel1215/host/planspiel.gen.js",
+    "src/modules/planspiel1215/host/spielNachtrag1222.gen.json",
+    "src/modules/planspiel1215/host/spielNachtrag1222.js",
     "src/modules/planspiel1215/lesen/fiche.gen.json",
     "src/modules/planspiel1215/lesen/innen/zuordnung.gen.json",
     "src/modules/tagesbericht/profilVerteilungV2.json",
@@ -33468,7 +33588,11 @@
     "src/lib/zwilling/katalog.js",
     "src/lib/zwilling/katalogModelle-1204.gen.json",
     "src/lib/zwilling/katalogModelle.gen.json",
+    "src/modules/planspiel1215/host/plan1222/ablaeufe/rattachement.js",
+    "src/modules/planspiel1215/host/plan1222/dinge/_form.js",
+    "src/modules/planspiel1215/host/plan1222/simkern/ablaeufe.js",
     "src/modules/planspiel1215/host/planspiel.gen.js",
+    "src/modules/planspiel1215/host/spielNachtrag1222.gen.json",
     "src/modules/planspiel1215/lesen/fiche.gen.json",
     "src/modules/planspiel1215/lesen/innen/zuordnung.gen.json",
     "src/modules/tagesbericht/profilVerteilungV2.json",
@@ -33493,6 +33617,7 @@
     "supabase/migrations/20261214121000_netz_schutz_einmal.sql",
     "supabase/migrations/20261214121100_netz_woerter_schnell.sql",
     "supabase/migrations/20261217201900_alt_ablaeufe_weg.sql",
+    "supabase/migrations/20261222125200_perf_netz_schutz_wort_1222.sql",
     "supabase/rollback/20261201001300_netz_motor_schutz_stufen_inverse.sql",
     "supabase/rollback/20261201001500_netz_motor_schutz_einstellungen_3_inverse.sql",
     "supabase/rollback/20261201003500_netz_motor_schutz_4_inverse.sql",
@@ -33518,7 +33643,11 @@
     "src/lib/zwilling/katalog.js",
     "src/lib/zwilling/katalogModelle-1204.gen.json",
     "src/lib/zwilling/katalogModelle.gen.json",
+    "src/modules/planspiel1215/host/plan1222/ablaeufe/rattachement.js",
+    "src/modules/planspiel1215/host/plan1222/dinge/_form.js",
+    "src/modules/planspiel1215/host/plan1222/simkern/ablaeufe.js",
     "src/modules/planspiel1215/host/planspiel.gen.js",
+    "src/modules/planspiel1215/host/spielNachtrag1222.gen.json",
     "src/modules/planspiel1215/lesen/fiche.gen.json",
     "src/modules/planspiel1215/lesen/innen/zuordnung.gen.json",
     "src/modules/tagesbericht/profilVerteilungV2.json",
@@ -33543,6 +33672,7 @@
     "supabase/migrations/20261214121100_netz_woerter_schnell.sql",
     "supabase/migrations/20261217201900_alt_ablaeufe_weg.sql",
     "supabase/migrations/20261222110000_perf_netz_wort_memo_1221.sql",
+    "supabase/migrations/20261222125200_perf_netz_schutz_wort_1222.sql",
     "supabase/rollback/20261202000520_netz_echt_alles_inverse.sql",
     "supabase/rollback/20261204100020_netz_reglage_schutz_3_inverse.sql",
     "supabase/rollback/20261204100030_netz_reglage_schutz_4_inverse.sql",
@@ -34199,6 +34329,31 @@
     "id": "server.edge.tagesbericht-anhang-loeschen",
     "titel_de": "Fonction serveur tagesbericht-anhang-loeschen",
     "profil": "system"
+   },
+   {
+    "id": "plan1222.regler_schreiben",
+    "titel_de": "Einen Regler im Planspiel setzen",
+    "profil": "chefin"
+   },
+   {
+    "id": "plan1222.einfach_uebernehmen",
+    "titel_de": "Entwurf übernehmen oder rückgängig machen",
+    "profil": "chefin"
+   },
+   {
+    "id": "plan1222.hand_einplanen",
+    "titel_de": "Person einplanen oder herausnehmen (Glocke, Verlauf)",
+    "profil": "einsatzleiter"
+   },
+   {
+    "id": "plan1222.auftrag_an_disposition",
+    "titel_de": "Machbarkeit eines Auftrags an die Disposition geben",
+    "profil": "einsatzleiter"
+   },
+   {
+    "id": "plan1222.autopilot_stufe",
+    "titel_de": "Autopilot-Stufe in der Stadt setzen",
+    "profil": "chefin"
    },
    {
     "id": "ketten.aufgabe",

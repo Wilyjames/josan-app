@@ -17,13 +17,13 @@ const html = fs.readFileSync(datei, 'utf8'), muster = id => new RegExp('(<script
 const lies = id => JSON.parse(zlib.inflateRawSync(Buffer.from(muster(id).exec(html)[2].trim(), 'base64')).toString('utf8'));
 const d1 = lies('d1'), d2 = lies('d2'), d3 = lies('d3'), ALLE = 'gf pm el tl ln lo st vw qm fp fg uk ma kr ad mi sa'.split(' '), LEITUNG = ['gf', 'ad'];
 const liste = d3.profil && d3.profil.liste ? d3.profil.liste : ALLE.map(k => { const l = k === 'lo' ? [] : d2.f.filter(f => f.id !== 'lohn-aussen' && f.p.includes(k)); return [k, ((l.find(f => f.wer === k) || l[0]) || { id: null }).id]; });
-const BETRAEGE = {}, ICH = k => { const p = Object.keys(SEITE_VON).find(q => SEITE_VON[q] === k); return p ? ichVon(p) : { k, darf: [k] }; };
+const BETRAEGE = {}, ICH = k => { const p = Object.keys(SEITE_VON).find(q => SEITE_VON[q] === k); return p ? ichVon(p) : { k, darf: [k], geld: false, tank: false }; };
 function fassungFuer(k) { const z = { ...d3, profil: { ...(d3.profil || {}), liste, ich: process.env.OHNE_ICH ? undefined : ICH(k) } }; const ziel = path.join(aus, 'fassung-' + k + '.html');
-  const P = process.env.UNGEFILTERT ? { d1, d2, d3: z } : fuerProfil({ d1, d2, d3: z }, k), pack = x => zlib.deflateRawSync(Buffer.from(JSON.stringify(x)), { level: 6 }).toString('base64'); BETRAEGE[k] = k === 'gf' ? [] : ['d1', 'd2', 'd3'].map(n => ({ block: n, ...betraege({ d: P[n], n }) })).filter(q => q.n);
+  const P = process.env.UNGEFILTERT ? { d1, d2, d3: z } : fuerProfil({ d1, d2, d3: z }, ICH(k)), pack = x => zlib.deflateRawSync(Buffer.from(JSON.stringify(x)), { level: 6 }).toString('base64'); TANKFREI = ICH(k).tank; BETRAEGE[k] = ICH(k).geld ? [] : ['d1', 'd2', 'd3'].map(n => ({ block: n, ...betraege({ d: P[n], n }) })).filter(q => q.n);
   fs.writeFileSync(ziel, ['d1', 'd2', 'd3'].reduce((h, n) => h.replace(muster(n), (m, a, x, c) => a + pack(P[n]) + c), html)); return ziel; }
 
 // Verdeckt ist nicht gesperrt: Beträge, die im Paket eines Profils liegen, liest jeder im Browser aus. Gezählt je Datenblock, ohne Wert.
-const betraege = o => { let n = 0; const orte = new Map(); (function geh(x, w) { if (typeof x === 'string') { const m = x.match(/\d[\d.]*(?:,\d+)?\s?€/g); if (m) { n += m.length; orte.set(w, (orte.get(w) || 0) + m.length); } } else if (Array.isArray(x)) x.forEach(y => geh(y, w)); else if (x && typeof x === 'object') for (const q in x) geh(x[q], w.split('.').length < 2 ? w + '.' + q : w); })(o.d, o.n); return { n, orte: [...orte].sort((a, b) => b[1] - a[1]).slice(0, 5).map(q => q.join(' ')) }; };
+let TANKFREI = false; const betraege = o => { let n = 0; const orte = new Map(); (function geh(x, w) { if (typeof x === 'string') { const m = (TANKFREI ? x.replace(/(Vorschlag |Freigegeben: )\d[\d.]*(,\d+)?\s?€/g, '') : x).match(/\d[\d.]*(?:,\d+)?\s?€/g); if (m) { n += m.length; orte.set(w, (orte.get(w) || 0) + m.length); } } else if (Array.isArray(x)) x.forEach(y => geh(y, w)); else if (x && typeof x === 'object') for (const q in x) geh(x[q], w.split('.').length < 2 ? w + '.' + q : w); })(o.d, o.n); return { n, orte: [...orte].sort((a, b) => b[1] - a[1]).slice(0, 5).map(q => q.join(' ')) }; };
 
 /** läuft in der Seite: ein Profil von Anfang bis Ende */
 async function weg(k) {
@@ -43,7 +43,7 @@ async function weg(k) {
       const titel = [...e.querySelectorAll('[title],[aria-label]')].map(x => (x.getAttribute('title') || '') + ' ' + (x.getAttribute('aria-label') || '')).join(' ');
       let m = TECHNIK.exec(t); if (m) fund('wort', wo + ' · ' + id, '„' + t.slice(Math.max(0, m.index - 25), m.index + 35) + '“');
       m = LOHN.exec(t) || LOHN.exec(titel); if (m) fund('lohn', wo + ' · ' + id, 'Bezahlung steht da');
-      if (k !== 'gf') { m = /[^ ]* ?\d[\d.]*(?:,\d+)?\s?€/.exec(t) || /[^ ]* ?\d[\d.]*(?:,\d+)?\s?€/.exec(titel); if (m) fund('betrag', wo + ' · ' + id, 'Betrag sichtbar: „' + m[0].replace(/\d/g, '#') + '“'); }
+      if (!(ZUSATZ.profil.ich ? ZUSATZ.profil.ich.geld : k === 'gf' || k === 'ad')) { const ohneTank = x => (ZUSATZ.profil.ich && ZUSATZ.profil.ich.tank ? x.replace(/(Vorschlag|Freigegeben:)\s+\d[\d.]*(,\d+)?\s?€/g, '') : x); if (ohneTank(t) !== t) z.tankgeld = (z.tankgeld || 0) + 1; m = /[^ ]* ?\d[\d.]*(?:,\d+)?\s?€/.exec(ohneTank(t)) || /[^ ]* ?\d[\d.]*(?:,\d+)?\s?€/.exec(ohneTank(titel)); if (m) fund('betrag', wo + ' · ' + id, 'Betrag sichtbar: „' + m[0].replace(/\d/g, '#') + '“'); }
     }
     gleichFall(wo);
   };
@@ -84,7 +84,7 @@ async function weg(k) {
   // Tour und zurück
   profil(k); S.spielt = false; for (const t of ['tourAlle', 'tourMot', 'tourFall']) { try { act(t); await warte(80); } catch (e) { fund('fehler', 'Tour', String(e.message).slice(0, 140)); } lies('Tour'); try { act('tourEnde'); } catch (e) { fund('fehler', 'Tour Ende', String(e.message).slice(0, 140)); } lies('Tour Ende'); }
   // kann das Profil auf ein anderes wechseln?
-  zuF(); const andere = document.querySelector('[data-do="profile"]'); let wechsel = false; if (andere) { act('profile'); if (k !== 'gf' && document.querySelector('#fenster [data-do="profil:gf"]')) fund('rechte', 'Profil wechseln', 'Die Geschäftsführung ist wählbar'); wechsel = document.querySelectorAll('#fenster [data-do^="profil:"]').length > 1; zuF(); }
+  zuF(); const andere = document.querySelector('[data-do="profile"]'); let wechsel = false; if (andere) { act('profile'); if (!['gf', 'ad'].includes(k) && document.querySelector('#fenster [data-do="profil:gf"]')) fund('rechte', 'Profil wechseln', 'Die Geschäftsführung ist wählbar'); wechsel = document.querySelectorAll('#fenster [data-do^="profil:"]').length > 1; zuF(); }
   profil(k); S.spielt = false; malen({ alles: true, oben: true });
   return { k, texte, name, ankunft, z, einst, wechsel, funde: funde.map(({ art, wo, was, n }) => ({ art, wo, was, n })) };
 }
@@ -106,7 +106,7 @@ for (const k of liste.map(q => q[0]).filter(k => !NUR.length || NUR.includes(k))
     for (const q of BETRAEGE[k]) r.funde.push({ art: 'daten', wo: 'Paket ' + q.block, was: 'Beträge im Browser lesbar: ' + q.orte.join(', '), n: q.n });
     if (process.env.TEXTE) fs.writeFileSync(path.join(aus, `${w}-${k}.txt`), r.texte.join('\n')); delete r.texte;
     fehler.forEach(x => r.funde.push({ art: 'seite', wo: '', was: x, n: 1 })); alles.push(r); rot += r.funde.length;
-    console.log(`${w} ${r.name}: ${r.funde.length ? r.funde.length + ' Funde' : 'in Ordnung'} · ${r.z.faelle} Fälle, ${r.z.schritte} Schritte, ${r.z.haeuser} Häuser, ${r.z.raeume} Räume, ${r.z.tafeln} Tafeln · ${r.ankunft.erster || 'ohne Fall'} · ${r.ms} ms`);
+    console.log(`${w} ${r.name}: ${r.funde.length ? r.funde.length + ' Funde' : 'in Ordnung'} · ${r.z.faelle} Fälle, ${r.z.schritte} Schritte, ${r.z.haeuser} Häuser, ${r.z.raeume} Räume, ${r.z.tafeln} Tafeln${r.z.tankgeld ? ', ' + r.z.tankgeld + '× Tankgeld' : ''} · ${r.ankunft.erster || 'ohne Fall'} · ${r.ms} ms`);
     for (const f of r.funde.slice(0, +process.env.ZEILEN || 12)) console.log(`   ${f.art} · ${f.wo} · ${f.was}${f.n > 1 ? ' (' + f.n + '×)' : ''}`);
     await p.close();
   }

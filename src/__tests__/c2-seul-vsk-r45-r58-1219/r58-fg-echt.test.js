@@ -100,9 +100,11 @@ describe("R58 · covoiturage du lendemain, conducteur changé — lecteur réel 
     expect(zeitDe("2026-07-01T22:15:00.000Z")).toBe("02.07.2026 00:15 Uhr");
     expect(zeitDe("kaputt")).toBeNull();
   });
-  it("app identique à l'octet : un seul fichier de src (hors bancs) importe fgEcht.js — l'hôte nommé du patch I167c/03 (AUS : fgEchtLesen rend { aus: true }, FgEcht rend null)", () => {
+  it("app identique à l'octet : hors du Planspiel, un seul fichier de src (hors bancs) importe fgEcht.js — l'hôte nommé du patch I167c/03 (AUS : fgEchtLesen rend { aus: true }, FgEcht rend null) ; dans le Planspiel, deux fichiers nommés", () => {
     let out = "";
     try { out = execFileSync("git", ["grep", "-lE", "from ['\"][./]*.*fahrgemeinschaft/fgEcht", "--", "src", ...PAIE_AUSSCHLUSS, ":(exclude,glob)**/__tests__/**"], { cwd: W }).toString(); } catch (e) { if (e.status !== 1) throw e; }
-    expect(out.trim()).toBe("src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx");   // B pose n (19.12) : hôte posé par besoins/I167c/r58-fg/03 (I167d/I167e)
+    expect(out.trim().split("\n")).toEqual(["src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx",
+      // 22.12 : le Planspiel (derrière ses clés) n'en prend que des fonctions pures — zeitDe pour l'heure, fahrerAmTag et fgZeilen pour les lignes ; il n'ouvre pas le lecteur
+      "src/modules/planspiel1215/host/FahrtAnalyse1222.jsx", "src/modules/planspiel1215/host/plan1222/ville-passation/fach.js"]);   // B pose n (19.12) : hôte posé par besoins/I167c/r58-fg/03 (I167d/I167e)
   });
 });
