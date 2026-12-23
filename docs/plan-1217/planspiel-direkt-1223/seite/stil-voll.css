@@ -24,7 +24,7 @@
 #rahmen.voll #zband button{pointer-events:auto;text-shadow:none}
 /* Auf der Stadt braucht der kleine Text einen ruhigen Grund */
 #rahmen.voll #zband:not(.aus):not(.da) .zb1,#rahmen.voll #zband:not(.aus):not(.da) .zb3{background:var(--p0);border-radius:var(--r1);padding:3px 9px;text-shadow:none}
-#rahmen.voll #zband:not(.aus):not(.da) .zb3{padding:2px 3px 2px 9px;flex:0 0 auto}
+
 /* nie zweizeilig: Wird es eng, kürzt sich „Kopie vom …“, das Wort „Nicht verbunden“ bleibt */
 #rahmen.voll #zband:not(.aus):not(.da){flex-wrap:nowrap}
 #rahmen.voll #zband:not(.aus):not(.da) .zb1{flex:0 1 auto}
