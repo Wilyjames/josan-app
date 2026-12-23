@@ -34,7 +34,7 @@ const EMPF = (() => {
   const stand = () => { const z = Z(); return z && z.gelesen ? ` · gelesen ${esc(String(z.gelesen).replace(/^(\d{4})-(\d\d)-(\d\d)T(\d\d:\d\d).*$/, '$3.$2.$1, $4'))}` : ''; };
   /** Der Block „Wer bekommt es“ auf der Karte eines Signals oder Ablaufs */
   function block(o) {
-    if (o.si != null) { const x = nimm('s' + o.si); return x ? `<h4>Wer bekommt es</h4>${x.w.map(q => wer1(...q)).join('') || '<p>Kein Empfänger genannt.</p>'}${FUSS}` : ''; }
+    if (o.si != null) { const x = nimm('s' + o.si); return x ? `${SPIEL.knopf(x.k)}<h4>Wer bekommt es</h4>${x.w.map(q => wer1(...q)).join('') || '<p>Kein Empfänger genannt.</p>'}${FUSS}` : ''; }
     return '';
   }
   function detail(x) {
@@ -76,7 +76,7 @@ const EMPF = (() => {
   const TAB = ['Regeln', 'Signale', 'Abläufe', 'Aufgaben', 'Alte Wege'];
   function zeig(behalte) {
     const x = st.z ? nimm(st.z) : null;
-    if (x) { fenster(x.n, `<button class="mini" data-do="wbZu">${ico('back')}${st.von ? 'Zur Liste' : 'Alle Zeilen'}</button><p class="emn">${['Signal', 'Ablauf', 'Aufgabe'][x.art]} · ${x.g}</p>${detail(x)}`, 'empf'); return; }
+    if (x) { fenster(x.n, `<button class="mini" data-do="wbZu">${ico('back')}${st.von ? 'Zur Liste' : 'Alle Zeilen'}</button><p class="emn">${['Signal', 'Ablauf', 'Aufgabe'][x.art]} · ${x.g}</p>${x.art === 1 ? '' : SPIEL.knopf(x.k)}${detail(x)}`, 'empf'); return; }
     fenster('Wer bekommt was?', `<div class="emkopf"><label class="emsuch">${ico('search')}<input id="wbs" type="search" autocomplete="off" placeholder="Meldung, Ablauf, Aufgabe oder Profil" aria-label="Meldung, Ablauf, Aufgabe oder Profil suchen" value="${esc(st.such)}"></label><div class="emtabs" role="tablist">${TAB.map((t, i) => `<button role="tab" aria-selected="${st.tab === i && !st.such}" class="${st.tab === i && !st.such ? 'an' : ''}" data-do="wbT:${i}">${t}</button>`).join('')}</div></div><div id="wbl">${inhalt()}</div>`, 'empf');
     if (behalte) $('fenster').scrollTop = st.y;
   }
@@ -146,6 +146,6 @@ const EMPF = (() => {
     Object.entries(ASS).forEach(([id, a]) => dazu([a.n, 'Prüf-Assistent · ' + haus(a.h), 'ass:' + id, a.ic, '#c7a6ff'])); alle().forEach(x => { if (x.art === 2) dazu([x.n, 'Aufgabe · ' + kurzW(x), 'wbZ:' + x.k, 'users', C.blau]); });
     LEGX.push(({ pk, li }) => `<h3 class="grp">Netz und Assistenten</h3><div class="lg">${li(C.rot, '', 'Netz, roter Pfeil', 'Beim Lieferanten steht etwas still. Das trifft das Gebäude an der Pfeilspitze.')}${li(C.gelb, '', 'Netz, gelber Pfeil', 'Beim Lieferanten wartet etwas.')}${pk('#c7a6ff', 'Violettes Pult', 'Ein Prüf-Assistent: Planung, Leistungsnachweise oder Lohn.')}</div>`);
   }
-  return { alle, da, nimm, regel, kanten, zst, st, ASS, LOHN, ALT, REG, PN };
+  return { wer1, detail, pname, alle, da, nimm, regel, kanten, zst, st, ASS, LOHN, ALT, REG, PN };
 })();
 window.EMPF = EMPF;   // für die Probe (abnahme/test-36)

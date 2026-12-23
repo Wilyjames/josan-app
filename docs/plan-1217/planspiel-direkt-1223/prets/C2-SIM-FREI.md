@@ -63,3 +63,11 @@ Les mêmes nombres sur le bus sans mes changements ; test-04 est passé au vert.
 - Les 129 lignes de la recette du 22.12. ont un verdict : `RECETTE-129-1223.md`, épreuve `seite/abnahme/recette-129.mjs` (verte à 1440 et 390).
 - Défaut corrigé : le Regelkreis mêlait heures et objectifs (app be16d63c59c, 54 tests verts en UTC et à Berlin). Pas vu dans la vraie app.
 - Reste : les 18 lignes « APP », les 5 « NON ».
+
+## 6.3 et 6.5 : jouer un signal, jouer un geste (23.12.)
+
+- Simulation › « Was wäre wenn? », deux cases neuves : « Signal kommt » (145 : les 117 de l'app et 28 cas des règles) et « Handgriff » (toutes les lignes du catalogue). Deux clics jusqu'au résultat ; la personne, la Schicht ou le véhicule est déjà choisi et se change.
+- Le résultat dit : heures ouvertes aujourd'hui et après, ce que le meilleur plan rattrape et avec qui, Schichten, places, jours, qui reçoit le signal et selon quelle règle, qui agit. Aussi depuis la carte d'un signal ou d'une tâche : « Durchspielen ».
+- Même calcul que « Person fällt aus » et « Fahrzeug fällt aus » (égalité vérifiée). Rien n'est écrit ni supposé avant « Als Annahme dazunehmen ». Vérifié avec le profil Einsatzleitung.
+- Limites : pour un signal, l'effet vient de la table de l'app (`seite/signal-wirkung.js`, copie de `signale117.js` : à refaire si la table change). Pour un geste, l'app ne donne pas l'effet : il est déduit du nom, et c'est écrit sur la page. Lit, matériel, trajet, preuve : les heures de la Schicht sont comptées comme suspendues, le meilleur plan ne cherche pas de lit ni de matériel.
+- `seite/spielen.js`, `signal-wirkung.js`, `stil-spielen.css`. test-40-spielen 25/25 en 1440, 390, 360 ; test-36 23/23, test-38-rechte 43/43, pruefen-direkt 78/78 (390). test-25-was-waere attendait cinq cases, il attend maintenant exactement les sept. Pas essayé dans la vraie app.
