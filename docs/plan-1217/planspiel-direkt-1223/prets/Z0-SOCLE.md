@@ -1,13 +1,15 @@
-PRÊT · socle 7 · c4/zwilling-neu-socle-1223 @ 5a7623acc2b · remplace le 6b ci-dessous, qu'il contient · clé éteinte
+PRÊT · socle 7b · c4/zwilling-neu-socle-1223 @ 757f5d41314 · remplace le 6b ci-dessous, qu'il contient · clé éteinte
 
 **Les deux textes signalés par S3**
 - « Eine Frist läuft bald ab » : un préavis du serveur est l'ombre d'une autre chose, qu'il nomme (`quelle_fakt`, `quelle_regel`). La liste prend maintenant les mots, le lieu, le responsable et le bouton de cette chose, et l'échéance : « Die Rechnung für diese Woche fehlt · … · Bis: heute ». Si la chose est déjà dans la liste : une seule ligne, les deux restent comptés, donc le même nombre que la Lage.
 - « Gemeldet im gemeinsamen Zustand » : n'apparaît plus dans `warum`. À la place, la raison de la règle, sinon rien.
 - Seulement dans la liste du socle. La phrase vient de `zwillingZustand/zustand.js`, que je n'ai pas changé : un écran qui lit la file sans passer par `wasLiegtBei` la montre encore.
 
+**7b** : textes seulement. Repris de Z1 : LV-Wächter en phrase simple, et « zuerst: Baustelle, bis Tag » sur une carte qui en réunit plusieurs. Une panne dit sa conséquence et « Fahrzeug öffnen ». Un jour déjà écrit sous le titre n'y est plus répété.
+
 **Demandes du premier calcul** : 12 maisons lues au lieu de 18 (`HAEUSER` dans `kern/anschluss.js` ; `teile/bau.js` accepte une liste, le Planspiel ne change pas). Mêmes FAELLE pour la direction et l'Einsatzleitung, heures du banc mises à part. Direction 89 → 76 à 83, Einsatzleitung 60 à 66 → 60, Fuhrpark 54 → 48.
 Le reste, ce sont les lectures de l'app elle-même (clés `app_state`, tables versionnées, réglages du Zwilling) : la lecture unique de Z5 ne peut pas les remplacer sans changer les lecteurs du moteur. Ce qui compte pour la personne : avec le rangement de Z5, une réouverture dans les 5 minutes fait 1 demande.
-**Tests** : kern et bau 74/74 en UTC et à Berlin. Suite complète : en cours sur ce sha, compter plusieurs heures.
+**Tests** : kern 63/63 en UTC et à Berlin sur 7b ; bau vert sur 7. Suite complète : en cours sur le socle 7 (5a7623acc2b), compter plusieurs heures.
 
 ---
 
