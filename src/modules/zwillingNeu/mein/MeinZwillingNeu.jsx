@@ -7,7 +7,7 @@
 // ============================================================
 import { useLayoutEffect, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
-import { Zn, ZnTitel, ZnAbschnitt, ZnKnopf, ZnGruppe, ZnUngelesen, ZnEintrag, ZnNeue, ZnZeit } from "../kern/Karten.jsx";
+import { Zn, ZnTitel, ZnAbschnitt, ZnHin, ZnKnopf, ZnGruppe, ZnUngelesen, ZnEintrag, ZnNeue, ZnZeit } from "../kern/Karten.jsx";
 import Auftraege from "./Auftraege.jsx";
 import Unklar from "./Unklar.jsx";
 import { Antwort, hier, Hinweis, Laedt, mitAntwort, Reihe, wo } from "./Reihe.jsx";
@@ -77,7 +77,7 @@ export default function MeinZwillingNeu({ liste, von = null, vorschlaege, getan,
         {unklar === null ? <ZnUngelesen nichtGelesen={["Unklare Aufträge"]} /> : null}
         {!liste ? <Laedt /> : wartet ? <Hinweis role="status" data-anker="zn.wartet">{tt("Deine Fälle werden geladen …")}</Hinweis> : eintraege.length ? <Jetzt eintraege={zeig} oeffnen={oeffnen} meldung={meldung} zwischen={eiligVorn ? <div data-andere={eilig.length}><p className="zn-zwischen">{tt("Eilig bei anderen")}</p>{eiligListe}</div> : null} />
           : <Hinweis data-anker="zn.nichts">{tt(laedt.length > 0 ? "Bisher liegt nichts bei dir. Weitere Fälle werden noch gelesen …" : nicht.length ? "Nichts offen, soweit gelesen." : unklar && unklar.zeilen.length ? "Sonst liegt gerade nichts bei dir." : "Gerade liegt nichts bei dir.")}</Hinweis>}
-        {!alle && laedt.length > 0 && zeig.length > 0 && zeig.length < VORN ? <ul className="zn-liste" aria-hidden="true" data-anker="zn.platz">{Array.from({ length: VORN - zeig.length }, (_, i) => <li key={i} className="zn-karte zn-platz" />)}</ul> : null}
+        {!alle && laedt.length > 0 && zeig.length > 0 && zeig.length < VORN ? <ul className="zn-liste" aria-hidden="true" data-anker="zn.platz">{Array.from({ length: VORN - zeig.length }, (_, i) => <li key={i} className="zn-zeile zn-platz" />)}</ul> : null}
         {!alle && !wartet && liste ? <ZnNeue neue={liste.neue} zeigen={liste.neueZeigen} /> : null}
         {!alle && !wartet && karten.length > vorn.length ? <ZnKnopf data-geste="zn-alle" onClick={() => setAlle(true)}>{tt("Alle ansehen")}{ganz ? `: ${zahl(karten.length, "Karte", "Karten")}` : ""}</ZnKnopf> : null}
         {von ? <Hinweis data-anker="zn.alt">{tt("Letzte Lesung")}: {von} {tt("Uhr")}</Hinweis> : <ZnZeit stand={mitUhr(liste && liste.stand)} />}
@@ -91,7 +91,7 @@ export default function MeinZwillingNeu({ liste, von = null, vorschlaege, getan,
           {getan ? null : ["getan", "getan-andere"].some((x) => hier(meldung, x)) ? <Antwort meldung={meldung} /> : null}
         </ZnAbschnitt>
         <ZnAbschnitt data-anker="zn.danach" titel={tt("Was als Nächstes kommt")}>
-          {!liste ? <Laedt /> : danach.length ? <ul className="zn-reihen">{mitAntwort("danach", danach.slice(0, 5), (d, i) => <Reihe key={d.id} data-danach={d.id} was={tt(d.was)} unter={[d.wo, d.wann || (d.bis ? `${tt("bis")} ${d.bis}` : "")].filter(Boolean).join(" · ")} knopf={<ZnKnopf onClick={() => oeffnen(d.ziel, d, wo("danach", d.id, i))}>{tt(d.geste)}</ZnKnopf>} />, meldung)}</ul>
+          {!liste ? <Laedt /> : danach.length ? <ul className="zn-reihen">{mitAntwort("danach", danach.slice(0, 5), (d, i) => <Reihe key={d.id} data-danach={d.id} was={tt(d.was)} unter={[d.wo, d.wann || (d.bis ? `${tt("bis")} ${d.bis}` : "")].filter(Boolean).join(" · ")} knopf={<ZnHin ding={d} oeffnen={(z, x) => oeffnen(z, x, wo("danach", d.id, i))} />} />, meldung)}</ul>
             : <Hinweis>{tt(nicht.length || laedt.length > 0 ? "Nichts geplant, soweit gelesen." : "Es ist nichts weiter geplant.")}</Hinweis>}
         </ZnAbschnitt>
       </div>
