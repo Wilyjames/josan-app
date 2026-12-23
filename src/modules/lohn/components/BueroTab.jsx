@@ -502,6 +502,7 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
       fixgehalt: k.fixgehalt ?? "", stundenTag: k.stundenTag ?? "",
       stundenWoche: k.stundenWoche ?? "", stundenMonat: k.stundenMonat ?? "", notiz: k.notiz || "" });
   };
+  const [kMonat, setKMonat] = useState(monat); if (monat !== kMonat) { setKMonat(monat); if (kForm.maId && konditionMonatAn()) kWahl(kForm.maId); }   // P7-LOHN : autre mois affiché, sa condition ; sinon « Speichern » poserait ici celle du mois d'avant
 
   return (
     <div className="kf-lt"><BueroPersonal sd={sd} drole={drole} toast={toast} mutiere={mutiereStammdaten} schreibRechte={schreibRechte} urlaubKonto={(abwVwQ.data && abwVwQ.data.urlaubKonto) || null} />{/* 12.11 · le compte Urlaub de la Verwaltung (abwVwQ, l.360 — aucune requête de plus) */}
