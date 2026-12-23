@@ -35,3 +35,11 @@
 /* Was hinter einer gemeinsamen Ursache liegt: in der Karte die ersten, im Fenster alle */
 .dkalle{display:inline-flex;align-items:center;gap:6px;margin-top:var(--a2);min-height:var(--griff,40px)}.dkalle .ic,.dkalle svg{width:16px;height:16px}
 .dkliste{margin:var(--a3) 0}.dkliste .dkb{margin:0;padding:var(--a2) 0;border-top:1px solid var(--haar)}.dkliste .dkb:first-child{border-top:0}.dkliste .dkb small{display:block;margin-top:2px}
+/* 23.12., 19:40 (Auftrag des Chefs): oben, was jetzt zählt, und EIN Knopf ; was nur informiert, geschlossen darunter */
+.dk .dkwas{margin:0;padding-left:12px;border-left:2px solid var(--t)}.dkwas strong{display:block;font-size:14px;line-height:20px;font-weight:600;color:var(--txt)}.dkwas small+small{margin-top:2px}
+.dk dl>div:first-child{border-top:0}.dkgr{display:grid}.dkg:last-of-type{border-bottom:0}.dkfuss,.dkfuss .dkmehr{margin-top:0}.dkarte .dkmehr{margin-top:0}
+.dkg>summary b{font-size:14px;line-height:20px;font-weight:500}.dkg>summary span{display:inline-flex;align-items:center;gap:6px;flex:none;max-width:58%}.dkg>summary .pkt{width:7px;height:7px;border-radius:50%;background:var(--t);box-shadow:none}
+.dkg .dkf{padding-top:0;border-top:0}.dkg .fad{margin-top:0;border-top:0}.dkg>summary .ico{width:16px;height:16px}
+@media(max-width:950px){.dkarte .dkopf svg.stueck{width:auto;height:auto;max-width:56px;max-height:48px}.dkarte .dkopf{gap:var(--a3);margin:0}}
+@media(max-width:950px){.dk dl>div{padding:3px 0}.dk dl>div:not(:has(.dkl)){padding:9px 0}.dk .dk7>div,.dk .dk7>div:not(:has(.dkl)){padding:0}}
+@media(max-width:950px){.dk .dkb:has(>.dkl)+.dkb{margin-top:0}}

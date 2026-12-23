@@ -76,6 +76,7 @@ const STAU = (() => {
     ['niemand', o => /^(signal|uhr)$/.test(o.a) && !o.v],
     ['ablauf', (o, t) => o.a === 'uhr' && (o.z === 'x' || /Frist abgelaufen/.test(t))],
     ['recht', (o, t) => /ohne Recht|Recht für den Ablauf/.test(t)],
+    ['beleg', (o, t) => /Tankbeleg fehlt|[Kk]ein (Tankb|B)eleg nachgereicht/.test(t)],   // vor „pruefen“: „kein Beleg nachgereicht“ wartet auf keine Prüfung, der Beleg fehlt (COORD2, 23.12.: 19 Fälle)
     ['pruefen', (o, t) => /[Nn]och nicht geprüft|Prüfung (fehlt|unklar|durch)|warten? auf (die )?Prüfung|Rücklauf liegt vor|Zu klären|nachgereicht|Auffälligkeit|Erhalten, Prüfung/.test(t)],
     ['ja', (o, t) => o.a === 'brief' || /nicht entschieden|Anfrage wartet auf|auf die Entscheidung|die Antwort fehlt/.test(t)],
     ['bett', (o, t) => /Unterkunft ist noch nicht gefunden|ohne Unterkunft|kein Haus und kein Bett dafür/.test(t)],

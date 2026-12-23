@@ -11,7 +11,7 @@ for (const [w, h] of [[1440, 900], [390, 844]]) {
   await auf();
   // 1. eine Schicht mit Handgriffen: jeder Knopf nennt sein Fenster
   const wo = await js(() => { for (const h in HAUS) if (!HAUS[h].modul && h === 'wochenplan') for (let r = 0; r < HAUS[h].r.length; r++) { const k = HAUS[h].r[r][3].findIndex(d => OBJ[d].a === 'schicht' && OBJ[d].h.length); if (k >= 0) { oeffnen(h, r); const d = HAUS[h].r[r][3][k]; S.ding = r + ':' + k; malen(); return { h, r, d, n: OBJ[d].h.length }; } } });
-  const kn = await js(() => [...document.querySelectorAll('.dkarte [data-do^="geste:"]')].map(q => q.innerText.replace(/\s+/g, ' ')));
+  await js(() => document.querySelectorAll('.dkarte details').forEach(e => { e.open = true; })); const kn = await js(() => [...document.querySelectorAll('.dkarte [data-do^="geste:"]')].map(q => q.innerText.replace(/\s+/g, ' ')));
   ok(N + 'jeder Handgriff hat einen Knopf mit Fenster', kn.length === wo.n && kn.every(t => t.length > 12), kn); ok(N + 'Knopf hoch genug', await js(() => [...document.querySelectorAll('.dkarte [data-do^="geste:"]')].every(q => q.getBoundingClientRect().height >= 40)));
   if (BILD) { await js(() => document.querySelector('.dkarte [data-do^="geste:"]').scrollIntoView({ block: 'center' })); await p.screenshot({ path: path.join(BILD, `gesten-${w}-mit.png`) }); }
   await klick('.dkarte [data-do^="geste:"]'); await p.waitForTimeout(200); let m = await ruf(); ok(N + 'die App bekommt einen Ort', m && /^\/[a-z_]+(\/kw\d+-\d{4})?(\/kasten-\d+)?$/.test(m.pfad), JSON.stringify(m)); await antwort(m.nr, { ok: true });
