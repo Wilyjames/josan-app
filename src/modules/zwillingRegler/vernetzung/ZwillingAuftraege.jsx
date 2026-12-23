@@ -23,13 +23,11 @@ export default function ZwillingAuftraege({ porten = AUFTRAG_PORTEN }) {
   const [meldung, setMeldung] = useState(null);
   const [laeuft, setLaeuft] = useState(false);
   const lesen = async () => { const l = await porten.lesen({ p_status: OFFEN }); setListe(Array.isArray(l) ? l : { fehler: true }); };
-  const automatik = useAutomatikDarf();
-  useEffect(() => {
+  const automatik = useAutomatikDarf(); useEffect(() => {
     let weg = false;
     const zeigen = async () => { const l = await porten.lesen({ p_status: OFFEN }); if (!weg) setListe(Array.isArray(l) ? l : { fehler: true }); };
     (async () => {
-      await zeigen();
-      if (!automatik) return;   // sans la carte des clés, aucun passage automatique ; il part dès qu'elle est là (f06060c9646)
+      await zeigen(); if (!automatik) return;   // app_config pas lue : la liste se montre, rien ne s’exécute
       const frisch = vernetzungLaufAm() > 0 && Date.now() - vernetzungLaufAm() < TAKT_MS; let neu = 0;
       if (!frisch) { await wirkungLaden(); const r = await vernetzungLauf(porten); neu = (r && r.neu) || 0; }
       const f = await faelligeAusfuehren({}, porten);

@@ -159,7 +159,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
   // Bloc 22 : « le matériel retourne AUTOMATIQUEMENT au Lager » — une
   // Übergabe jamais répondue depuis 14 jours est verbuchée fehlgeschlagen
   // (retour documenté, l'Ausgabe reste visible). Une seule fois par id.
-  const fehlschlagGebucht = useRef(new Set()); const qrRufe = useRef(new Map()); const automatik = useAutomatikDarf(); /* 23.12.2026 : la carte des clés pas lue = la veille attend (lib/automatikTor.js) */ // 27.10.2026 · audit n°7 — les envois en vol du réglage QR (`qrKategorieRuf`)
+  const fehlschlagGebucht = useRef(new Set()); const qrRufe = useRef(new Map()); const automatik = useAutomatikDarf(); // 23.12.2026 : app_config pas lue = la clé de la veille ne retient plus, la veille attend · 27.10.2026 · audit n°7 — les envois en vol du réglage QR (`qrKategorieRuf`)
   useEffect(() => {
     // MT-03 · E2 : la veille écrit au nom du « System ». Sous sa clé (fehlschlagWache.js, AUS),
     // seul un rôle qui a le droit d'écrire le Material la déclenche (un Teamleiter en lecture seule n'écrit
