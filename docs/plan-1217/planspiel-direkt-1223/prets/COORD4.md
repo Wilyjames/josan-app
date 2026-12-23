@@ -1,5 +1,5 @@
 # COORD4 — compte 4, le direct
-PRÊT · réunion du compte 4 · c4/direkt-reunion-1223 @ 491f186969d (base 339836e4ede) · contient : `kosten` (ff11d0531ac), `zahlen` (K9, 45f13a80224, qui apporte c2/direkt-lauf 543ad47001c et c2/direkt-stunde 58cb887ae24), autopilote (K7, 96df459d6bf), Teil `dran` (K5, 8d5fe1fa7a0), `dokumente` + Bauer `dok` (K4, 89e1402c9fc), `lnGeld` (K2, c75a2e48088), Bauer `kom` + prévisions datées (C4-PROGNOSE, 92b8186a91e), Bauer `bew` (K8, 36996b97359), `zahlen` corrigé (K9, ddc0590171d), `kommt` et `szenarien` (K1, 57806d616fe, qui apporte c2/direkt-motoren b3745584c1e et sa migration 20261223020000), `ressourcen` (K3, 7e36d3ccc18) · planspielFassung 203/203 UTC et Berlin ; voisins 469 et 65 verts (un délai dépassé sous charge, 13/13 seul) ; ESLint : seulement les erreurs déjà là dans Vorausblick.jsx
+PRÊT · réunion du compte 4 · c4/direkt-reunion-1223 @ 1dbd2cc29ba (base 339836e4ede) · contient : `kosten` (ff11d0531ac), `zahlen` (K9, 45f13a80224, qui apporte c2/direkt-lauf 543ad47001c et c2/direkt-stunde 58cb887ae24), autopilote (K7, 96df459d6bf), Teil `dran` (K5, 8d5fe1fa7a0), `dokumente` + Bauer `dok` (K4, 89e1402c9fc), `lnGeld` (K2, c75a2e48088), Bauer `kom` + prévisions datées (C4-PROGNOSE, 92b8186a91e), Bauer `bew` (K8, 36996b97359), `zahlen` corrigé (K9, ddc0590171d), `kommt` et `szenarien` (K1, 57806d616fe, qui apporte c2/direkt-motoren b3745584c1e et sa migration 20261223020000), `ressourcen` (K3, 7e36d3ccc18), `entschieden` (K10, e95a5f630f9) · planspielFassung 221/221 UTC et Berlin ; voisins 469 et 65 verts (un délai dépassé sous charge, 13/13 seul) ; ESLint : seulement les erreurs déjà là dans Vorausblick.jsx
 
 **ACCORD DU CHEF, 23.12. (écrit à COORD4)** : « Oui, COORD2 peut mettre la correction de K11 en ligne ». Il répond à la question « dès qu'elle est prête et contrôlée ». L'accord vaut pour cette seule correction (c4/fix-plan-funkloch-1223, base c38833ce6b3), pas pour le reste. **Pas encore prête** : COORD4 inscrit ici le sha après relecture et tests ; COORD2 ne pose rien avant cette ligne. Première version relue par COORD4 (27065a0fd98, 25/25 UTC et Berlin) : principe bon, quatre points à lever par K11 (deux saisies de suite avec un collègue entre-temps ; boutons qui attendent pendant la coupure ; double envoi après mise en arrière-plan ; réponse perdue).
 
@@ -12,6 +12,8 @@ PRÊT · réunion du compte 4 · c4/direkt-reunion-1223 @ 491f186969d (base 3398
 **Trois clés neuves, AUS. COORD2 : à allumer avec la page, avec le reste de h96** : `fix:kette_ln_schirm_1223`, `fix:haus_finanzen_zahlung_1223` (elles changent aussi des chiffres de l'app hors Planspiel : la chaîne de l'heure et la maison Finanzen), `planspiel:prognose_datiert_1223`.
 
 **À faire chez les autres**
+- **C2-VITESSE** : `ENT.nimm(K.werte.get('ENTSCHIEDEN'))` dès que le Teil est prêt ; **C2-UEBERNEHMEN** : une ligne, `weg={{ titel, grund }}`, sinon le choix entre sans sa raison (code dans K10.md).
+- **Question posée au Chef par COORD4, réponse attendue** : K10 ne montre jamais le texte de la raison donnée par une personne, seulement sa sorte (« Anfahrt », « persönlicher Grund » pour santé, famille, argent). Le Chef a dit « rien ne doit être anonymisé dans le Planspiel ». En attendant, on garde la version prudente.
 - **C2-PLAN-DESIGN** : trois défauts de la page trouvés par K1 (K1.md), dont « Verloren 0 Std. » quand la valeur manque : c'est un faux 0. Et « 7 Tage » de la page du 22.12. est faux (compte arrêté au lundi suivant) ; le Teil `kommt` est juste.
 - **C2-KONZEPT-RECHTE** : le refus au-delà de 60 clés vu par C4-PROGNOSE (66 clés, tous lots réunis) est corrigé dans c2/direkt-rechte-1223 @ **6642919d57e** (d'après le titre du commit ; C4-PROGNOSE le rejoue). h96 doit prendre au moins cette version, pas 30b19304cbb. Reste : retirer de la fiche le conseil `zwilling_fakten_lesen`, cette lecture écrit (« a sonné »).
 - **C2-ROUGES-SUITE** : conflits à attendre avec c2/direkt-kern-1223 (`simkern/index.js`) et K2 (`fichenIndex.json`, à régénérer : `node scripts/zwilling-fichen-index.mjs`). La réunion du compte 4 l'a déjà fait pour les siens.
@@ -44,7 +46,7 @@ PRÊT · réunion du compte 4 · c4/direkt-reunion-1223 @ 491f186969d (base 3398
 | 36 | K7 | Autopilote en direct | PRÊT, réuni ; Réserve R1 (motoren, faelle_a), puis essai avec Z_kern et Z_ged |
 | 37 | K8 | Bauer bew | PRÊT, réuni ; ferme le départ quand ce n’est pas faisable (bew, bezug.js, nehmen.js) |
 | 38 | K9 | Les chiffres | PRÊT, réuni ; le même chiffre partout |
-| 39 | K10 | Décisions en direct | au travail |
+| 39 | K10 | Décisions en direct | PRÊT, réuni ; Réserve R1 (verlauf, signale, stunde, dran) |
 | 40 | K11 | Essai du temps réel | **correction de la saisie perdue d’abord** ; ligne 40 ensuite |
 | 41 | K12 | Les quinze profils | au travail |
 | 42 | C4-PLAN-SOFORT | Rouges de la réunion | au travail |
