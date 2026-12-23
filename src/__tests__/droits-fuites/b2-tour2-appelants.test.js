@@ -66,7 +66,7 @@ describe("B2 tour 2 ① — chaque appel du juge médical porte maId", () => {
       "lib/smart/verbunden.js", "lib/vorschauAblauf.js", "modules/verwaltung/regimeVorschau.js",
       "modules/verwaltung/angefragteSperren.js", "modules/verwaltung/components/VerwaltungBereich.jsx",
       "modules/einsatzsteuerung/logic.js", "modules/lohn/repository.js", "modules/lohn/sammelfreigabe.js",
-      "modules/lohn/lohnSperrenBaustelle.js", "modules/lohn/components/LohnBereich.jsx", "modules/verwaltung/logic.js"]) {
+      "modules/lohn/lohnSperrenBaustelle.js", "modules/lohn/lohnSperren1223.js" /* 23.12 : das Urteil aus LohnBereich.jsx */, "modules/verwaltung/logic.js"]) {
       expect(wo.has(d), d).toBe(true);
     }
     expect(liste.length).toBeGreaterThanOrEqual(20);
