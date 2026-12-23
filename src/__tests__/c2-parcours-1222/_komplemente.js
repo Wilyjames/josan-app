@@ -229,7 +229,7 @@ const A6_ERST = Object.freeze([
   Object.freeze(["l=\"Wocheneinsätze noch ohne Erlös\"", "l=\"noch ohne Erlös\""]),
 ]);
 // K11 (23.12, perf:wochen_nachlesen_1223, AUS : `vorleser` rend Date.now() et ne lit rien) : les semaines relues par vagues au retour du réseau.
-const K11_APP = Object.freeze([
+export const K11_APP = Object.freeze([
   Object.freeze([" import { wochenVorleser } from \"../lib/wochenNachlesen1223.js\";", ""]),
   Object.freeze(["const vorleser=wochenVorleser(wochenTags,{lesen:l=>wochenLesen(l,{basis:false,werfen:true}),tippt:inTipparbeit});   // K11 23.12 : beaucoup de semaines = par vagues (clé perf:wochen_nachlesen_1223)", ""]),
   Object.freeze(["const losAm=await vorleser(tag);", "const losAm=Date.now();"]),
