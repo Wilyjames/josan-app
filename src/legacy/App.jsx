@@ -9470,7 +9470,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
     tageMitName.forEach(d=>{try{const eff=effektivePerson(row.perDay[d],data.stammdaten);meldeEntfernt(bi,pi,d,eff.name,eff.maId);meldeAenderung(bi,d,null,pi);}catch(err){console.warn("[plan] Änderungs-Notif",err);}});   // 27.10.2026 R3.3 : die geloeschte Zeile verliert ihre Glocken und bekommt kein « neu bestätigen »
     mut(w=>{w.blocks[bi].pers.splice(pi,1);});
     logEreignis({domaene:"plan",aktion:"personenzeile_geloescht",ref:week.tag,vorher:namen.join(", ")||null,nachher:null,
-      details:{bi,pi,grund:zeileGrund}}).catch(()=>{});
+      details:{bi,pi,grund:zeileGrund,baustelle:((week.blocks[bi]||{}).titles||[]).find(Boolean)||null}}).catch(()=>{});
     toast(tt("Zeile gelöscht"));
     // Wortlaut 456 ③ (08.10.2026) : les rangées sous `pi` sont remontées d'un
     // cran ; leurs Bestätigungen et leurs constats de Durchführung, clés par
@@ -9555,7 +9555,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
           lnOffen:!!(b&&b.days&&b.days[d]&&clean(b.days[d].ln))}});
       logEreignis({domaene:"planung",aktion:"aus_schicht_entfernt",
         ref:{weekTag:week.tag,block:bi,tag:d,baustelle},nachher:clean(altName),
-        details:entferntMitMaId({wirkung:{bestaetigungenZurueck:1,betroffene:[clean(altName)],
+        details:entferntMitMaId({funktion:(((((b||{}).pers||[])[pi]||{}).perDay||[])[d]||{}).funktion||null,wirkung:{bestaetigungenZurueck:1,betroffene:[clean(altName)],
           fahrgemeinschaft:fgSt==="fahrer"||fgSt==="mitfahrer",
           material:(b&&b.mat?b.mat:[]).filter(m=>(+(m.tag??0))===d).length,
           notifikationen:1},folgen:imp.folgen},{maId:altId,name:altName,stammdaten:data.stammdaten})})   /* 22.11 (AUS) : + details.maId */
@@ -19588,7 +19588,7 @@ function MA({data:weltRoh,name,maId,wi,setWi,updateWeek,antraege,setAntraege,hin
   const maDokumente=maAnzeige.dokumente;
   // QUI SIGNE : le nom du compte, son dossier et son profil. Jamais un
   // libellé de rôle — un rôle ne signe pas (Wortlaut 260).
-  const maPerson=useMemo(()=>({name,maId:me?me.id:null,drole:"mitarbeiter"}),[name,me]);const maUnterschreiber=useMemo(()=>unterschriftPerson(maPerson,{konto,mitarbeiter:data.stammdaten?.mitarbeiter||null}),[maPerson,konto,data.stammdaten]);/* QCM MSK.A (30.10.2026) — la carte « Heute » du démarrage allégé. JAMAIS sous nurLesen/viewAs : elle porte le compte CONNECTÉ, et en vue empruntée elle appartiendrait au mauvais — le cas « téléphone partagé ». Interrupteur ma:heute_karte, ÉTEINT : rien n'est posé tant qu'il l'est. */const maHeuteKonto=(nurLesen||viewAs)?null:kontoAktuell();const maHeuteAn=useMemo(()=>heuteKarteSchalterLesen(schalterAn),[]);   /* T44 · kastenKarte (16.11, DIAG) : kastenKarte(clé) était toujours faux ; schalterAn + clé de lecture ma:heute_karte_lesung (AUS) */useEffect(()=>{if(!maHeuteKonto||!maHeuteAn)return;heuteKarteSchreiben(heuteKarteBauen({zeilen:nextShifts(data,name).slice(0,15).map(e=>({tag:isoDay(e.start),ort:e.baustelle,zeit:e.uhrzeit})),konto:maHeuteKonto,heute:isoDay(new Date())}),undefined,{schalter:true});},[data,name,maHeuteKonto,maHeuteAn]);   // K1-BAU-SIGNATUR : die maId der Unterschrift wie am Server (Profil, E-Mail, dann Name — lib/dokument/unterschriftKennung.js)
+  const maPerson=useMemo(()=>({name,maId:me?me.id:null,drole:"mitarbeiter"}),[name,me]);const maUnterschreiber=useMemo(()=>unterschriftPerson(maPerson,{konto,mitarbeiter:data.stammdaten?.mitarbeiter||null}),[maPerson,konto,data.stammdaten]);/* QCM MSK.A (30.10.2026) — la carte « Heute » du démarrage allégé. JAMAIS sous nurLesen/viewAs : elle porte le compte CONNECTÉ, et en vue empruntée elle appartiendrait au mauvais — le cas « téléphone partagé ». Interrupteur ma:heute_karte, ÉTEINT : rien n'est posé tant qu'il l'est. */const maHeuteKonto=(nurLesen||viewAs)?null:kontoAktuell();const maHeuteAn=useMemo(()=>heuteKarteSchalterLesen(schalterAn),[]);   /* T44 · kastenKarte (16.11, DIAG) : kastenKarte(clé) était toujours faux ; schalterAn + clé de lecture ma:heute_karte_lesung (AUS) */useEffect(()=>{if(!maHeuteKonto||!maHeuteAn)return;heuteKarteSchreiben(heuteKarteBauen({zeilen:nextShifts(data,name,new Date(new Date().setHours(-18,0,0,0))).slice(0,15).map(e=>({tag:isoDay(e.start),ort:e.baustelle,zeit:e.uhrzeit,von:e.von,bis:e.bis})),konto:maHeuteKonto,heute:isoDay(new Date())}),undefined,{schalter:true});},[data,name,maHeuteKonto,maHeuteAn]);   // K1-BAU-SIGNATUR : die maId der Unterschrift wie am Server (Profil, E-Mail, dann Name — lib/dokument/unterschriftKennung.js)
   // 07.10.2026 · SMART v2 (concept V2 §4.2 dernier tableau, §5 ligne 1) — LA
   // VORSCHAU RESTREINTE À LUI : `vorschauFuerPerson` appelle la Vorschau de la
   // maison et ne garde que SES pièces et SES vacations, AVANT l'écran. La

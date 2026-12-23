@@ -173,7 +173,7 @@ const _anschlaegeRepositoryRoh = {
       if (quittungen) await sSet(LESUNGEN_KEY, rest);
       await logEreignis({
         domaene: "anschlaege", aktion: "verdraengt", akteur: von || null, ref: a.id,
-        details: { grenze: MAX, verdraengt, quittungen },
+        details: { grenze: MAX, verdraengt, quittungen, titel: alle.slice(0, alle.length - items.length).map((x) => x && x.titel).filter(Boolean).slice(0, 3).join(", ") || null },
       });
     }
     invalidate();
