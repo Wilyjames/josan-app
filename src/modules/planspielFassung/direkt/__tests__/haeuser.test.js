@@ -96,7 +96,7 @@ describe('planspielFassung · direkt · haeuser', () => {
   it('ohne Recht heißt „für dein Profil nicht sichtbar“, eine gefallene Lesung bleibt „nicht gelesen“', () => {
     const w = welt(); w.BAU.verwaltung.m = { ...w.BAU.verwaltung.m, antwort: null, nichtGelesen: ['Dokumente der Mitarbeiter', 'Eintritt und Austritt'], hinweise: ['Signale: nicht gelesen.'], achse: { stufen: stufen(HAUS_LISTE.verwaltung.r.length).map((q, i) => ({ ...q, leer: i ? 'Dokumente der Mitarbeiter, Eintritt und Austritt: nicht gelesen.' : 'Eintritt und Austritt: nicht gelesen.' })) } }
     const V = haeuserForm({ ...w, verdeckt: (t, h) => h === 'verwaltung' && t === 'Dokumente der Mitarbeiter' }).D1.h.verwaltung, zu = 'Dokumente der Mitarbeiter: für dein Profil nicht sichtbar.'
-    expect(V.ng).toEqual(['Eintritt und Austritt']); expect(V.x).toEqual([zu, 'Signale: nicht gelesen.']); expect(V.a).toBe(zu); expect(V.r[0].l).toBe('Eintritt und Austritt: nicht gelesen.'); expect(V.r[1].l).toBe('Eintritt und Austritt: nicht gelesen. ' + zu)
+    expect(V.ng).toEqual(['Eintritt und Austritt']); expect(V.x).toEqual([zu, 'Signale: nicht gelesen.']); expect(V.a).toBe(zu); expect(V.r[0].l).toBe('Eintritt und Austritt: nicht gelesen. Das heißt nicht, dass nichts da ist: Die App hat dazu keine Daten bekommen. Seite neu laden; bleibt es so, dem Administrator melden.'); expect(V.r[1].l).toBe('Eintritt und Austritt: nicht gelesen. ' + zu)
     expect(haeuserForm(w).D1.h.verwaltung.ng).toEqual(['Dokumente der Mitarbeiter', 'Eintritt und Austritt'])
   })
   it('die verdeckten Wörter folgen den Rechten der App, und ein Wort gilt nur in einem Haus, das diese Quelle liest', async () => {

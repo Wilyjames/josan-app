@@ -15,7 +15,7 @@ import { magasin } from '../schluessel.js'
 import { innenLeser } from '../hilfe/innenLauf.js'
 import { UNTERKUNFT_SCHRITTE, SCHRITT_MIT_ANGEBOT, schrittVon } from '../../../unterkunft/entscheidung.js'
 
-export const STUFEN = Object.freeze([['bedarf', 'Bedarf klären', 'Wer braucht für welche Nacht ein Bett?'], ['zuweisen', 'Bett zuweisen', 'Der Bedarf steht fest, das Bett fehlt.'], ['bewohnt', 'Bewohnt', 'Wer heute Nacht untergebracht ist.'], ['bestaetigen', 'Aufenthalt bestätigen', 'Wer wirklich da war.'], ['problem', 'Problem klären', 'Doppelt belegt, zurückgenommen oder nicht erreichbar.'], ['auszug', 'Auszug', 'Der Aufenthalt ist vorbei.']].map(([id, name, text]) => ({ id, name, text, leer: 'Hier wartet nichts.' })))
+export const STUFEN = Object.freeze([['bedarf', 'Bedarf klären', 'Wer braucht für welche Nacht ein Bett?'], ['zuweisen', 'Bett zuweisen', 'Wer ein Bett braucht, und welches Bett frei ist.'], ['bewohnt', 'Bewohnt', 'Wer heute Nacht untergebracht ist.'], ['bestaetigen', 'Aufenthalt bestätigen', 'Wer wirklich da war.'], ['problem', 'Problem klären', 'Doppelt belegt, zurückgenommen oder nicht erreichbar.'], ['auszug', 'Auszug', 'Der Aufenthalt ist vorbei.']].map(([id, name, text]) => ({ id, name, text, leer: 'Hier wartet nichts.' })))
 /** Les sources dont vit chaque pièce : une pièce vide dit d'abord ce qu'elle n'a pas pu lire. */
 const HAUS = 'Häuser und Betten', FALL = 'Entscheidungen zur Unterkunft'
 const QUELLEN = { bedarf: [HAUS, FALL, 'Kandidaten für eine Unterkunft', 'Bedarf der Woche'], zuweisen: [HAUS, FALL], bewohnt: [HAUS, FALL], bestaetigen: [HAUS], problem: [HAUS, FALL], auszug: [HAUS, FALL] }
@@ -137,7 +137,7 @@ async function register(schluessel, fn) {
 }
 
 export const teil = {
-  name: 'sakra', braucht: ['Q', 'I', 'IQ'], liefert: ['SAKRA'],
+  name: 'sakra', behaelt: true, braucht: ['Q', 'I', 'IQ'], liefert: ['SAKRA'],
   tabellen: ['uhr', ...magasin(['app:stammdaten', 'state:antraege', 'state:conf', 'state:conf2', 'state:durchfuehrung', 'state:ln', 'state:unterkunft', 'state:unterkunft_probleme', 'state:unterkunft_regeln', 'state:unterkunft_vertraege', 'state:unterkunft_zuordnungen', 'state:wa', 'state:wa_ohne']), 'unterkunft_entscheidungen', 'unterkunft_kandidaten'],
   async rechne(K) {
     const [uk, storage, { ukBedarf }, { REGELN_STANDARD }, { baustellenPersonal }, { STAMMDATEN_SCHLUESSEL }, { kwVon }] = await Promise.all([import('../../../unterkunft/repository.js'), import('../../../../lib/storage.js'), import('../../../unterkunft/ukBedarf.js'), import('../../../unterkunft/logic.js'), import('../../../../lib/einsatzbereich.js'), import('../../../planspiel1215/host/baustellenQuelle.js'), import('../../../gemeinsam/modulNavigation.js')])

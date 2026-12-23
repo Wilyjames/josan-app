@@ -55,7 +55,7 @@ import { NICHT_SICHTBAR } from '../rechte.js'
 export const stundenBestaetigt = (einsaetze, opt) => schichtenAus(einsaetze, opt).flatMap((s) => s.leute).reduce((n, l) => n + (l.bestaetigt === false ? 0 : l.minuten), 0) / 60
 
 export const teil = {
-  name: 'stunde', braucht: ['Q', 'STUNDE', 'CONF2', 'WA', 'BAU', 'FILES'], gern: ['PROFIL15', 'MOTTEIL2', 'LNGELD', 'LEIT'], liefert: ['STUNDEOUT'],
+  name: 'stunde', behaelt: true, braucht: ['Q', 'STUNDE', 'CONF2', 'WA', 'BAU', 'FILES'], gern: ['PROFIL15', 'MOTTEIL2', 'LNGELD', 'LEIT'], liefert: ['STUNDEOUT'],
   tabellen: ['uhr'],   // le jour et la semaine ; plan, confirmations, Durchführung, LN passent par Q, STUNDE et BAU
   // `welle` (wellen.js, première vague) : la semaine en cours ; les autres semaines gardent leurs nombres jusqu'au passage entier, et la page le dit
   async rechne(K, { alt = null, welle = false } = {}) {

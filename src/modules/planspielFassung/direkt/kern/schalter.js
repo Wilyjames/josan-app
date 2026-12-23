@@ -2,6 +2,7 @@
 // allumée dans l'app (lit, matériel, places comptés deux fois …) serait éteinte dans la page, et les deux donneraient un autre plan pour la même semaine.
 // Le Bauer « kern » en transporte les valeurs dans Z_kern.welt.schalter ; lesen-seite.js les pose. Le banc kern-seite.test.js relit les fichiers bâtis : une clé oubliée = rouge.
 export const KERN_SCHALTER = Object.freeze([
+  'fix:klartext_1223',
   'concept:v2_befund_l2_1218', 'concept:v2_ereignisse_r10_1218', 'concept:v2_identitaet_1222', 'concept:v2_perf_1219', 'concept:v2_personal_1216', 'concept:v2_wochen_ordnung_1219',
   'css:v2_titel_normal_1222', 'css:v2_titel_normal_ma_1222',
   'fix:bestand_ungelesen_1219', 'fix:dates_berlin_cache_1220', 'fix:datum_jjjj_1222', 'fix:n91_euro_texte_1220', 'fix:v2_bett_doppelabzug_1222', 'fix:v2_fahrzeug_kette_1223', 'fix:v2_fahrzeug_plaetze_1222', 'fix:v2_fermeture_1219',

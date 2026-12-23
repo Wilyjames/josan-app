@@ -42,13 +42,13 @@ const vonSelbst = (l) => ({ ...l[0], name: l.length === 1 ? '1 Meldung hat sich 
   auch: l.map((o) => o.id), mitglieder: l.map((o) => [o.name, o.grund, null, o.id]) })
 
 /** Eine Meldung über ein Fahrzeug sagt, wer es an den nächsten Tagen dieser Woche fährt (aus dem Fuhrpark-Haus ; nicht gelesen bleibt nicht gelesen). */
-export function mitFahrern(objekte, fuhrpark, heute) {
+export function mitFahrern(objekte, fuhrpark, heute, zu = false) {
   const F = fuhrpark ? new Map(L(fuhrpark.objekte).filter((o) => /^fahrzeug:/.test(o.id)).map((o) => [o.id, o])) : null
   return L(objekte).map((o) => {
     const id = /^signal:/.test(o.id) && FZ(o); if (!id) return o
     const f = F && F.get(id), w = f && Array.isArray(f.woche) && f.woche.some((x) => x.tag === heute) ? f.woche.filter((x) => x.tag >= heute) : null
     const name = f && /^(seit|bis) |^$/.test(hinten(o.name)) ? `${vorn(o.name)} – ${[f.name, hinten(o.name)].filter(Boolean).join(', ')}` : o.name   // die Meldung nennt kein Kennzeichen : das aus dem Fuhrpark
-    if (!w || w.some((x) => x.zustand == null)) return { ...o, name, grund: [o.grund, 'Wer damit fährt, ist nicht gelesen'].filter(Boolean).join('. ') + '.' }
+    if (!w || w.some((x) => x.zustand == null)) return { ...o, name, grund: [o.grund, zu ? 'Wer damit fährt, ist für dein Profil nicht sichtbar' : 'Wer damit fährt, ist nicht gelesen'].filter(Boolean).join('. ') + '.' }
     const wer = [...new Set(w.filter((x) => x.zustand === 'vergeben').map((x) => x.name || 'eine Person'))]
     return { ...o, name, grund: [o.grund, wer.length ? `Bis Sonntag fährt damit: ${wer.join(', ')}` : 'Bis Sonntag fährt niemand damit'].filter(Boolean).join('. ') + '.' }
   })

@@ -79,7 +79,9 @@ describe("① clé AUS = à l'octet", () => {
       const neu = lies(p).split("\n"), alt = basis(p).split("\n");
       expect(neu.length, p).toBe(alt.length);
       const anders = neu.map((l, i) => (l === alt[i] ? null : i)).filter((i) => i != null);
-      for (const i of anders) if (!/return <TafelAnsicht bild=/.test(alt[i])) expect(neu[i].startsWith(alt[i]), `${p}:${i + 1}`).toBe(true);
+      // C2-VITESSE (perf:app_tempo_1223) : UNE ligne nommée, `stand` passe par useLaufRuhig (AUS : le même objet)
+      const ruhig = (i) => neu[i].replace("useLaufRuhig(useAppStand(), heuteIso())", "useAppStand()") === alt[i];
+      for (const i of anders) if (!/return <TafelAnsicht bild=/.test(alt[i]) && !ruhig(i)) expect(neu[i].startsWith(alt[i]), `${p}:${i + 1}`).toBe(true);
     }
     const s = lies("src/modules/v2/ansicht/tafel/V2Tafel.jsx");
     expect(s).toContain("tafelBild(quelle, { ...(umfang54 ? { luecke, umfang54 } : { luecke }), ...(quellenFrische ? { quellenFrische } : {}) })");   // banc audit06-1219

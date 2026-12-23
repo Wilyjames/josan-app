@@ -50,7 +50,7 @@ export function modell(opt = {}) {
   const z = (id) => objekte.filter((o) => (id === "frei" || id === "abwesend" ? o.stufe === id : !["frei", "abwesend"].includes(o.stufe) && o.zustand === id)).length;
   const bei = new Map(objekte.map((o) => [o.id, o.stufe])), vorgaenge = vorgaengeAus(alt).map(([v, id, name]) => { const o = vorgangObjekt(v, bei.get(`mitarbeiter:${id}`) || "besetzung", id ? [`mitarbeiter:${id}`] : []); return name ? { ...o, name: `${o.name}, ${name}` } : o; });
   return modellBauen({ frage, ...bau, kw: K.g ? K.g.kw : null, objekte: [...objekte, ...vorgaenge], nichtGelesen,
-    antwort: !objekte.length ? null : `${z("ok")} einsatzbereit, ${z("blockiert")} nicht wie geplant, ${z("offen")} zu klären${z("ohne") ? `, ${z("ohne")} nicht vollständig gelesen` : ""}, ${z("frei")} ohne Schicht, ${z("abwesend")} abwesend.`,
+    antwort: !objekte.length ? null : `${z("ok")} einsatzbereit, ${z("blockiert")} können nicht wie geplant arbeiten, ${z("offen")} mit offener Aufgabe${z("ohne") ? `, ${z("ohne")} nicht vollständig gelesen` : ""}, ${z("frei")} ohne Schicht, ${z("abwesend")} abwesend.`,
     leer: objekte.length ? null : "Keine Person im Wochenplan und in den Stammdaten." });
 }
 
