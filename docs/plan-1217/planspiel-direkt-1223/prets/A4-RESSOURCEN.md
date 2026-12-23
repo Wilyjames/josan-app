@@ -66,3 +66,12 @@
 - Réuni avec `c4/app-gesamt-next-1223` @ 6a34d38bd87.
 - Tests : 19 617 verts, 25 rouges au commit 47b2af6e4a8. 22 sont rouges aussi sur la base, 3 à moi, corrigés ; Kraftstoff entier et les fichiers touchés rejoués, 2 474 verts. Pas joué : la suite entière du dépôt.
 - À trancher : toucher `App.jsx` pour replier les Baustellen du Material.
+
+## Lot 14, 23.12. au soir : PRÊT, `c4/app-a4-ressourcen-1223` @ 8ba9fd00e91
+
+- L'ordre de 19:40 sur la semaine du Material, Unterkunft, Fahrgemeinschaft et tout le Fuhrpark. Même clé `ressourcen:platz_1223`, éteinte. Pas de migration. Détail, mesures et images : inventaire, « Lot 14 ».
+- **La clé du lot 13 ne s'allume pas sans ce lot** : « Direkt zu : Fahrer wechseln » y était cassé.
+- Réuni avec `c4/app-gesamt-next-1223` @ ab3cbbd9952.
+- Tests au 6406c5e4a15 : 20 823 verts, 21 rouges, les mêmes 21 sur la base. Au 73c3185c213 (Fahrgemeinschaft, gemeinsam, v2, gardes) : 12 798 verts, 21 rouges : 18 aussi sur la base, 2 à moi, corrigés et rejoués, 1 sous charge (« Krise »), vert rejoué seul.
+- Pas joué : la suite entière du dépôt, la vraie base, « Ja, übernehmen » au banc.
+- Rouges de la base à donner à leurs auteurs : `verwaltung/UrlaubVoraus` et `koordination/HauptZahl` ne sont pas déclarés dans `audit-schirm-rendu`. Tant qu'ils y sont, ils cachent les oublis des autres.

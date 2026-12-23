@@ -44,3 +44,10 @@ Aucune règle sur le menu.
 Tests : 2789 verts, 6 rouges. Les 6 mêmes sont rouges sur app-gesamt @ 725577be7f3 sans ce lot.
 
 Reste : Datencenter (à 1440, la colonne « Von » est en partie sous les actions fixes ; il faut faire défiler) ; pages qui sautent au chargement (43 écrans) ; fenêtres ouvertes avec longs textes ; sombre et 390 à regarder pour le reste.
+
+## Lot 3 : l'écran ne saute plus au chargement
+
+`c4/css-tout-1223` @ 75b9bb27277. Tant que le bloc principal montre son squelette, les bandes du bas gardent leur place sans se montrer.
+Saut mesuré à 390 (app ouverte, on change d'écran), avant → après : Audit-Mappe 0,75 → 0 ; Kosten-Zuordnung 0,52 → 0 ; Wirtschaft 0,57 → 0 ; Kostenmodell 0,57 → 0 ; Projekte 0,58 → 0,02 ; Rentabilität 0,55 → 0,01 ; Lohn (automatisch) 0,48 → 0,01 ; Verlauf 0,44 → 0. Au bureau, Lohn (automatisch) garde 0,32 et Wirtschaft 0,17.
+Reste : Kosten & Erlöse 0,77 (la carte Zwilling arrive 1,5 s après et pousse le contenu ; `FinanzenWirtschaft` dans `zwillingRegler/verhalten`, fenêtre du Zwilling) ; Meine Aufgaben 0 à 0,6 selon le passage ; System-Health 0,28 ; les écrans à semaine 0,11 à 0,14 (la barre du haut grandit : pas touchée).
+Tests : 749 verts, 3 rouges déjà présents sur app-gesamt.

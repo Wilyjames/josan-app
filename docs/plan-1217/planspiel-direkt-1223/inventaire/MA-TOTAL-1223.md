@@ -1,8 +1,33 @@
 # L'app du Mitarbeiter : le total (fenêtre MA-RECETTE)
 
-État le 23.12., 19:45. MA-RECETTE n'écrit aucune correction. App montée, données inventées, clés de production (`CLES-PROD-1223-H96.tsv`). Banc : `scripts/ma-recette-1223/`, branche `c4/ma-recette-1223`.
+État le 23.12., 22:30. MA-RECETTE n'écrit aucune correction. App montée, données inventées, clés de production (`CLES-PROD-1223-H96.tsv`). Banc : `scripts/ma-recette-1223/`, branche `c4/ma-recette-1223`.
 
-**En une phrase : la tête du Mitarbeiter 1d5b303d759, le téléphone 17da3323127 et la suite de MA-3 53d37a35920 sont BON ; la page « Mein digitaler Zwilling » de h98 ne l'est pas encore ; pas FINI : restent D7, D16 et D26 à D30, un vrai téléphone et les suites de tests.**
+**En une phrase : l'app du Mitarbeiter et sa page « Mein digitaler Zwilling » (h98) sont BON ; deux points restent PAS BON avec des clés pas encore allumées (S1, S2), un troisième attend le lot suivant (S3) ; pas FINI : restent D6, D7, D16, un vrai téléphone et les suites de tests.**
+
+## Les verdicts de 19:45 à 22:30
+| Sha | Quoi | Verdict | Joué |
+|---|---|---|---|
+| 15ca5eec40d | réunion du Mitarbeiter | BON | 180 vues, 17 gestes, 11 Feierabend, 15 lectures coupées |
+| fc6e877d2fd, 936f54ffa1b, d65535c8e25 | MA-1, page Zwilling de h98 | BON | 180 vues, 17 gestes ; retours au Plan, à Stunden, à la conversation |
+| 997b3f596a1 | MA-2 | BON | 180 vues, 17 gestes |
+| 5cc9ffc76b7, cb1e4660b92 | MA-TELEFON, Zwilling du bureau | BON | fiches ouvertes une par une, Retour |
+| 038ae7f68f5 | tête h98-konto, clé `zwilling:nach_planspiel_1223` | BON | 180 vues, 17 gestes |
+| 038ae7f68f5 | la même, clé `josan:zwilling_eins_1223` allumée | **PAS BON pour le Mitarbeiter (S1)** | 180 vues, clé allumée puis éteinte |
+| 732688279a4 | clé `ma:platz_1223` : l'information en bas | BON | 180 vues, 17 gestes ; Stunden de jour et de nuit, 01:30 compris |
+| b414d6a07cd | écran d'ouverture : la Schicht du jour reste « Heute » jusqu'à minuit | BON | 13:30, 21:55, 23:50, 00:10, un jour sans Einsatz |
+| 26f091771af | « Plan senden » | BON | avant et après |
+| 5283fd8afe8 | réserve hors ligne après une mise à jour | BON | cinq cas |
+| d35ac6bcf01 | Wochenplan : une saisie pendant une panne du serveur ne se perd plus | BON | 503, 504, rechargement, deux personnes, refus simulés, dix minutes |
+| a12fb475a15 | cloche : le document qui empêche de travailler passe devant | BON | un, deux et trois avis, 360 et 1024 |
+| ae89ad025e8 | « Neue Fahrt » du bureau dans Heute et dans la Schicht | BON | clé éteinte puis allumée |
+| 1e2113937c9 | conducteur absent | clé éteinte : BON. Clé allumée : **PAS BON (S2)** | trois accords, deux « → offen », une annulation |
+
+### Ce qui reste PAS BON
+| Nr. | Quoi | Chez qui | État |
+|---|---|---|---|
+| S1 | Avec `josan:zwilling_eins_1223` : « SiPo-Schein: abgelaufen » alors qu'il vaut jusqu'au 01.01.2027 ; carte « Morgen » au-dessus de « Feierabend » dès 16 h ; « alles bereit » alors qu'une réponse manque | S3-PROFILE | MANQUE |
+| S2 | Conducteur absent, après « → offen » : le passager lit « Der Fahrer fährt doch » alors que rien n'est décidé | Z5 | MANQUE |
+| S3 | Wochenplan : le choix « Meine behalten / Die andere behalten » disparaît au rechargement ; la production fait pareil (dit par A1 et COORD4) | A1 | lot suivant |
 
 ## Les verdicts du soir
 | Sha | Quoi | Verdict | Joué |
@@ -111,11 +136,11 @@ Le tour des 180 vues a été refait sur les trois lots, sans régression vue : a
 | D23 | La clôture du mois n'est pas lue : « Dezember 2026 · abgeschlossen », et « Jetzt nachtragen » disparaît | MA-1 | FAIT, revu sur fb899a1099f |
 | D24 | Réseau affiché mais mort : Krankmeldung et absence arrivent, mais la cloche au bureau, « Vor Ort » au serveur et la photo de profil attendent la réouverture de l'app | MA-TELEFON | FAIT, revu sur 17da3323127 |
 | D25 | Team montre les chats à la place du formulaire, qui se ferme | MA-3 | FAIT, revu sur 782ae638f47 |
-| D26 | Zwilling neu : « Fahrgemeinschaft: Ich komme? » arrive sur « Meine Verfügbarkeit » | Z0 | MANQUE |
-| D27 | Zwilling neu : « Mehr dazu » ne montre que des « nicht eingetragen » | Z0 | MANQUE |
-| D28 | Zwilling neu : « Nichts in Arbeit, soweit gelesen. » alors que tout ce qui est affiché est lu | Z0 | MANQUE |
-| D29 | Zwilling neu : ouvert depuis Plan puis fermé, on se retrouve sur Heute | Z0 | MANQUE |
-| D30 | « Ist-Zeit eintragen » d'un jour de la semaine passée ouvre le Plan de cette semaine | MA-1 | MANQUE |
+| D26 | Zwilling neu : « Fahrgemeinschaft: Ich komme? » arrive sur « Meine Verfügbarkeit » | Z0 | FAIT, revu sur fc6e877d2fd |
+| D27 | Zwilling neu : « Mehr dazu » ne montre que des « nicht eingetragen » | Z0 | FAIT, revu sur fc6e877d2fd |
+| D28 | Zwilling neu : « Nichts in Arbeit, soweit gelesen. » alors que tout ce qui est affiché est lu | Z0 | FAIT, revu sur fc6e877d2fd |
+| D29 | Zwilling neu : ouvert depuis Plan puis fermé, on se retrouve sur Heute | Z0 | FAIT, revu sur d65535c8e25 |
+| D30 | « Ist-Zeit eintragen » d'un jour de la semaine passée ouvre le Plan de cette semaine | MA-1 | FAIT, revu sur 936f54ffa1b |
 
 **À revérifier :** « Datei nicht gefunden » en ouvrant un Tankbeleg. Mes données d'essai n'avaient pas de vrai envoi ; pas compté comme défaut.
 

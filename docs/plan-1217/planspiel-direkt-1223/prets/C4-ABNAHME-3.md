@@ -654,3 +654,47 @@ Einsatzleitung et Verwaltung à 1440, plan seul, Ketten seules, Stammdaten seule
 
 « Bus 5 Panne: gemeldet » : absente chez l'Einsatzleitung déjà avec h97b, pas à cause de ce lot. À demander si c'est voulu.
 Non fait : Mitarbeiter, Steuerung, Leitwerk, clés éteintes, Lage après les corrections de S5.
+
+### Navigation contre la production (22:55) : BON pour les mots et l'ordre
+47221c09c94, clés H96 plus `zwilling:nach_planspiel_1223` et `josan:zwilling_eins_1223`, contre 3e990376b56.
+- Quinze profils du bureau, 1440 et 360 : menu, tiroir, onglets, barre du bas identiques mot pour mot. Mitarbeiter à 360 : barre identique.
+- Chaque entrée ouverte à 1440 : aucun écran fermé ou vide.
+- Six entrées arrivent sur un autre sous-écran : Administrator (Controlling, Qualitätsmanagement, Fuhrpark), Geschäftsführung, Teamleiter, QM (Koordination). Pas jugé : essai strict en cours.
+- Non fait : clés éteintes (en cours) ; les 27 clés allumées à 20:40.
+Outils : `navigation-gleich.mjs`, `menue-zahlen.mjs`.
+
+### Mein digitaler Zwilling, bureau (23:05) : BON sur les choses et les gestes
+e9632bbc734 contre 3e990376b56, trois clés allumées des deux côtés.
+
+| Profil | Choses avant | après | Ordre | Endroits, ligne et feuille |
+|---|---|---|---|---|
+| Direction | 31 | 31 | gleich | mêmes |
+| Einsatzleitung | 14 | 14 | gleich | mêmes |
+| Verwaltung | 65 | 65 | gleich | mêmes |
+| QM | 21 | 21 | gleich | mêmes |
+
+- Une chose de chaque sorte est ouverte, pas les 131.
+- Deux changements voulus : « Abwesenheit » ouvre Anträge (5eb013596a0) ; Verwaltung, Abweichung : « Das entscheidet: Qualitätsmanagement » sans bouton (b2c81cbe238).
+- Direction, second relevé d'avant : 26 ; les autres faits arrivent du serveur plus tard.
+- Restent : le jour coupé à 360 (Z0), « 5 von 21 » (Z1).
+- Six entrées du menu : file vide, Administrator et Geschäftsführung ouvrent les mêmes endroits en production et avec deux clés. File remplie : en cours.
+
+### Navigation, clés éteintes (23:10) : BON
+47221c09c94 contre 3e990376b56, clés H96 : quinze profils du bureau, 1440 et 360, identiques ; chaque entrée arrive au même endroit. Les six entrées qui arrivent ailleurs ne le font donc qu'avec les deux clés, et seulement quand la file des cas est remplie. Compte en cause : en cours.
+
+### Les six entrées du menu (23:25) : conclusion
+File remplie, page ouverte 0,5 / 1 / 3 / 6 minutes, quatre profils, production 3e990376b56 contre 47221c09c94 avec deux clés.
+
+| Entrée | Production | Deux clés | Verdict |
+|---|---|---|---|
+| Controlling | /finanzen, pastille 1 | pareil | pas un défaut |
+| Qualitätsmanagement | /abweichungen, 1 | pareil | pas un défaut |
+| Fuhrpark | /fzfuehrerschein, 3 | pareil | pas un défaut |
+| Koordination | /koord, pas de pastille, même à 6 min | /todosall, pastille 3 | **changement réel** ; le 3 est juste ; à décider |
+
+Koordination : compte `aufgabe_ueberfaellig`. Laquelle des deux clés : pas séparé.
+Défaut : Direction, « 2 Aufgaben sind überfällig » et « Überfällige Aufgaben: 3 » sur la même page (l'un compte par jour, l'autre à l'heure).
+
+### Faux zéros de Z3, sha réuni cd7d936cf5b, 1440
+Plan seul coupé : BON (14 écrans, quatre profils). Tout coupé : BON chez Einsatzleitung, Verwaltung, Geschäftsführung ; lnb en cours.
+Stammdaten seules coupées : **PAS BON** : Lage de la Geschäftsführung (ZU PRÜFEN 0, BEREIT 0, Bedarfsdeckung 0 %, huit Kennzahlen) ; Dokumente de la Verwaltung (« Heute gesperrt: 0 Personen », vrai 1).

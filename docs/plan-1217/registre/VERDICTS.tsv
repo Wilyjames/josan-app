@@ -465,3 +465,16 @@ annonce	c4/z1-info-1223	À POSER	compte 4 : annoncé prêt après h98, entre qua
 annonce	c4/z1-rechte-1223	À POSER	compte 4 : annoncé prêt après h98, entre quand COORD4 dit BON.	C2-REGISTRE	23.12. 19:30
 migration	20261223150700_sakra_recht_1223.sql	CHEF	Refusé par le Chef le 23.12.2026 à 20:27 : le Sakra ne doit plus avoir le droit de corriger son Leistungsnachweis. Ne jamais poser. Droit retiré de la préproduction, jamais posé en production.	COORD2	23.12.
 clé	ln:sakra_aendern	CHEF	Éteinte exprès dans les deux bases le 23.12.2026 à 20:28, mot du Chef : « il ne doit plus avoir ce droit ». Remplace la décision du 14.11.2026. Ne jamais rallumer sans un nouvel ordre.	COORD2	23.12.
+clé	planspiel:josan_antwort_1223	POSÉE	Allumée en production le 23.12. à 21:58 après essai dans l'app de test : quatre questions, réponse dans la même fenêtre en moins d'une seconde, avec sa source ; 0 erreur.	COORD2	23.12. 21:58
+clé	planspiel:fassung_projekt_1223	POSÉE	Allumée en production le 23.12. à 21:58 après essai dans l'app de test : « Als Projekt vorbereiten » ouvre « Neues Projekt » prérempli, rien n'est écrit sans « Anlegen ».	COORD2	23.12. 21:58
+clé	planspiel:ville_prognose_1222	POSÉE	Décidée oui (compte4/DECISIONS-1223.md:104), allumée en production le 23.12. à 21:58. Ancienne ville seulement.	COORD2	23.12. 21:58
+clé	planspiel:ville_modi_netz_1223	REMPLACÉ	Ancienne ville seulement ; la nouvelle page a ses quatre vues et ses dépendances (h98b). Éteinte, sans effet visible.	COORD2	23.12. 21:58
+clé	planspiel:ville_autopilot_bild_1222	REMPLACÉ	Un dessin de l'ancienne ville, remplacée par la nouvelle page (h98b). Reste éteinte.	COORD2	23.12. 21:58
+clé	nav:audit_probe_1223	ÉTEINTE EXPRÈS	Ordre du Chef, 23.12. 19:18 : la navigation reste comme elle était. Ne pas allumer sans son mot.	COORD2	23.12. 21:58
+clé	nav:mitte_je_profil_1223	ÉTEINTE EXPRÈS	Ordre du Chef, 23.12. 19:18 : la navigation reste comme elle était. Ne pas allumer sans son mot.	COORD2	23.12. 21:58
+clé	zwilling:entscheidungen_einsatzleitung_1223	CHEF	Ajoute l'onglet « Entscheidungen » à l'Einsatzleitung, donc la navigation : attend son oui.	COORD2	23.12. 21:58
+clé	signale:ein_name_1223	À POSER	Allumée en test depuis le 23.12. 20:40 ; production après une nuit en test (COORD2).	COORD2	23.12. 21:58
+clé	ln:mail_ersatz_lnb_1223	À POSER	Avec la règle d'envoi de P4 (c4/app-ln-auto-1223).	COORD2	23.12. 21:58
+clé	stammdaten:liste_einlesen_1223	À POSER	Quand le Chef a rendu sa liste Excel.	COORD2	23.12. 21:58
+annonce	c4/ma-sachen-next-1223	À POSER	Compte 4 : entre avec h99 quand COORD4 dit BON.	COORD2	23.12. 21:58
+annonce	c4/z1-entscheidet-1223	À POSER	Compte 4 : l'app lit darf_entscheiden ; avant la clé zwilling:ja_nur_zustaendige_1223.	COORD2	23.12. 21:58
