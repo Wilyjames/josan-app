@@ -48,5 +48,5 @@ it("Prognose gegen Ist: nur Tage des Monats, keine Abweichung für laufende und 
   expect(w["2026-W53"]).toMatchObject({ planNaechte: 4, stand: "kommt", abweichung: null, abweichungPz: null });
   expect(w["2026-W52"]).toMatchObject({ stand: "laeuft", abweichung: null });
   expect(w["2026-W51"].stand).toBe("vorbei"); expect(w["2026-W51"].abweichung).not.toBeNull();
-  expect(prognoseCsv(r)).toMatch(/2026-W53;4;[\d,]+;4;[\d,]+;;\n/);
+  expect(prognoseCsv(r)).toMatch(/KW 53 · 28\.12\.2026–03\.01\.2027;4;[\d,]+;4;[\d,]+;;\n/);
 });

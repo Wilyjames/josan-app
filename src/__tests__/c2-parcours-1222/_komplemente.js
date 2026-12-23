@@ -418,6 +418,25 @@ export const RECHTE_APP = Object.freeze([
   Object.freeze(["{view===\"planspiel_freigabe\"&&<PlanspielFreigabe tt={tt}/>}{view===\"stamm\"&&<FreigabeTuer drole={drole} onZiel={oeffneZiel} tt={tt}/>}", ""]),
 ]);
 export const A6_APP = Object.freeze([
+  // Lot 15 (23.12) : les deux tables du Material sont des cartes au téléphone, chaque case porte son mot
+  Object.freeze(["table-scroll tbl-karten\"><table cla", "table-scroll\"><table cla"]),
+  Object.freeze(["        <td data-l={tt(\"Tag · Datum\")} style={{whit", "        <td style={{whit"]),
+  Object.freeze(["         <td data-l={tt(\"Material\")}><Geduldiges", "         <td><Geduldiges"]),
+  Object.freeze(["         <td data-l={tt(\"Menge\")}><Geduldiges", "         <td><Geduldiges"]),
+  Object.freeze(["         <td data-l={tt(\"Box\")}>{istAtws(m)", "         <td>{istAtws(m)"]),
+  Object.freeze(["         <td data-l={tt(\"Status\")}><JosanWahl ", "         <td><JosanWahl "]),
+  Object.freeze(["         <td data-l={tt(\"Standort\")}><Geduldiges", "         <td><Geduldiges"]),
+  Object.freeze(["table-scroll tbl-karten tk-dicht\"><table cla", "table-scroll\"><table cla"]),
+  Object.freeze(["lassName=\"b\" data-l={tt(\"Artikel\")}>{artikelLag", "lassName=\"b\">{artikelLag"]),
+  Object.freeze(["ssName=\"fns\" data-l={tt(\"Kategorie\")}>{tt(matKate", "ssName=\"fns\">{tt(matKate"]),
+  Object.freeze(["ssName=\"fns\" data-l={tt(\"Gruppe\")}>{a.gruppe||", "ssName=\"fns\">{a.gruppe||"]),
+  Object.freeze(["ame=\"r mono\" data-l={tt(\"Gesamt\")}>{a.bestand}", "ame=\"r mono\">{a.bestand}"]),
+  Object.freeze(["ame=\"r mono\" data-l={tt(\"Draußen\")}>{a.draussen", "ame=\"r mono\">{a.draussen"]),
+  Object.freeze(["me=\"r mono\" data-l={tt(\"Defekt\")} style={{colo", "me=\"r mono\" style={{colo"]),
+  Object.freeze(["=\"r mono b\" data-l={tt(\"Verfügbar\")} style={{colo", "=\"r mono b\" style={{colo"]),
+  Object.freeze(["ame=\"r mono\" data-l={tt(\"Mindest\")}>{a.mindest?", "ame=\"r mono\">{a.mindest?"]),
+  Object.freeze(["ame=\"r mono\" data-l={tt(\"Wert €\")}>{a.preis?eu", "ame=\"r mono\">{a.preis?eu"]),
+  Object.freeze(["ssName=\"fns\" data-l={tt(\"Standort\")}>{a.standort", "ssName=\"fns\">{a.standort"]),
   Object.freeze(["  const send=async()=>{const t=clean(txt);if(!t)return toast(tt(\"Bitte zuerst die Nachricht", "  const send=()=>{const t=clean(txt);if(!t)return toast(tt(\"Bitte zuerst die Nachricht"]),
   Object.freeze(["    setTxt(\"\");if((await setMsgs(ft3()?(p=>[...(p||msgs||[]),...add]):[...msgs,...add]))===false){setTxt(x=>x||t);return;}   // A6 23.12 : abgelehnt → der Text kommt zurück, keine Glocke, kein « gesendet »", "    if(ft3())setMsgs(p=>[...(p||msgs||[]),...add]);else setMsgs([...msgs,...add]);setTxt(\"\");"]),
   Object.freeze(["if(!t)return toast(tt(\"Bitte zuerst die Nachricht schreiben.\"),\"warn\");", "if(!t)return;"]),
@@ -573,6 +592,12 @@ export const NEXT_APP = Object.freeze([
 /** C2-SPERRE (23.12.2026, ordre du Chef : ohne Sperre kein Blockieren), sans clé, prouvé par c2-sperre-1223 : mot pour mot [aujourd'hui, avant].
  *  Absente (révision d'avant), une paire ne retire rien ; trouvée deux fois, elle lève. */
 export const SPERRE_1223 = Object.freeze({
+  // A6 lot 15 (23.12) : l'onglet ouvert reste visible
+  "src/modules/unterkunft/components/UnterkunftBereich.jsx": Object.freeze([
+    Object.freeze([" import { useReiterSichtbar } from \"../../../lib/reiterSichtbar.js\";", ""]),
+    Object.freeze(["useState(\"entscheidung\"), reiterRef = useReiterSichtbar(seg);   // A6 23.12 : der offene Reiter bleibt im Bild", "useState(\"entscheidung\");"]),
+    Object.freeze(["<div ref={reiterRef} className=\"seg2 wide no-print\" data-reiter=\"uk\"", "<div className=\"seg2 wide no-print\" data-reiter=\"uk\""]),
+  ]),
   "src/legacy/App.jsx": Object.freeze([
     Object.freeze([" import { nachweisMarke } from \"../modules/verwaltung/sperreFrage1223.js\";", ""]),
     Object.freeze(["<span className=\"wchip amber\" data-anker=\"plan-nachweis-erinnerung\" title={nachweisMarke(exp,[]).titel}>{tt(\"Nachweis abgelaufen\")}</span>}{/* 23.12 : ce candidat a passé la porte — un rappel, jamais du rouge */}", "<span className=\"wchip red\" title={exp.join(\", \")}>{tt(\"⚠ Zert.\")}</span>}"]),

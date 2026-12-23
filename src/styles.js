@@ -15960,7 +15960,7 @@ span.lnp-titel{min-height:0}.lnp-titel{font-weight:700;color:${C.ink};text-align
 .nk-inp{width:100%;box-sizing:border-box;min-height:var(--tap);
  padding:var(--sp-2) var(--sp-3);border:var(--bd-soft);border-radius:var(--r-s);
  background:var(--flaeche-hoch);color:var(--tinte);font-family:inherit;font-size:var(--t-klein)}
-.nk-inp:focus-visible{outline:none;box-shadow:var(--ring)}
+.nk-inp:focus-visible{outline:none;box-shadow:var(--ring)}.nk-inp.jw{border:0;padding:0;background:none;min-height:0}
 
 @media(max-width:430px){
  /* UNE colonne, et les gestes au pouce, pleine largeur. */

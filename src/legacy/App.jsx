@@ -15649,28 +15649,28 @@ function MaterialView({data,week,updateWeek,wocheFertig=null,msgs,setMsgs,toast,
     <Kurz {...wochenTitel(planBloecke,engpass,{week,tt})}>{planBloecke.map(({b,bi},anzeigeIndex)=>{const title=b.titles.find(Boolean)||("Baustelle "+((ft3()?bi:anzeigeIndex)+1));
       return(<Kurz key={bi} {...blockZeile(b,title,engpass,{week,tt})}><Sec anker="mat.baustelle" n={String(anzeigeIndex+1).padStart(2,"0")} t={title.toUpperCase()}
         sub={"Baustellen-Tage: "+(dayLabels(b)||"—")}>
-        {b.mat.length>0?<Spalten><div className="table-scroll"><table className="tbl">
+        {b.mat.length>0?<Spalten><div className="table-scroll tbl-karten"><table className="tbl">
           {/* UPDATE 15 · 29.09.2026 (clause 220) : la colonne existe pour toute
               la table — une colonne qui apparaîtrait et disparaîtrait d'une
               ligne à l'autre casserait l'alignement ; c'est la CELLULE qui
               reste vide hors ATWS. Même choix qu'au Wochenplan. */}
           <thead><tr><th>{tt("Tag · Datum")}</th><th>{tt("Material")}</th><th>{tt("Menge")}</th><th>{tt("Box")}</th><th>{tt("Status")}</th><th>{tt("Standort")}</th><th/></tr></thead>
           <tbody>{b.mat.map((m,mi)=>{const auto=materialPlanStatus(m,title,mat.inventar,mat.bewegungen,mat.rueckgaben);const matZu=matMonatUrteil(matTagVon(bi,mi));return(<tr key={mi} data-anker="mat.position" data-such-key={`pos:${bi}:${mi}`} title={matZu||undefined}>
-            <td style={{whiteSpace:"nowrap"}}><JosanWahl className="inp cell" disabled={!kannMaterial||!!matZu} value={m.tag??0} onChange={e=>mut(w=>{w.blocks[bi].mat[mi].tag=+e.target.value;},m.tag??0,+e.target.value)}>
+            <td data-l={tt("Tag · Datum")} style={{whiteSpace:"nowrap"}}><JosanWahl className="inp cell" disabled={!kannMaterial||!!matZu} value={m.tag??0} onChange={e=>mut(w=>{w.blocks[bi].mat[mi].tag=+e.target.value;},m.tag??0,+e.target.value)}>
               {DAYS_S.map((d,i)=><option key={i} value={i}>{d}</option>)}</JosanWahl>
               <span className="fns" style={{marginLeft:6,fontSize:"var(--fs-xs)"}}>{(()=>{const dd=dayDate(week.monday,m.tag??0);return dd?dateLabel(dd):"";})()}</span></td>
-            <td><GeduldigesFeld className="inp cell" readOnly={!kannMaterial||!!matZu} listId={`material-stammdaten-${bi}`} value={m.name||""} placeholder={tt("Material")} sichern pauseMs={800} onCommit={v=>setPlanMaterial(bi,mi,"name",v)}/></td>
+            <td data-l={tt("Material")}><GeduldigesFeld className="inp cell" readOnly={!kannMaterial||!!matZu} listId={`material-stammdaten-${bi}`} value={m.name||""} placeholder={tt("Material")} sichern pauseMs={800} onCommit={v=>setPlanMaterial(bi,mi,"name",v)}/></td>
             {/* UPDATE 15 : la CELLULE dit la position entière — « 130 m · 4 Box ».
                 Le mot vient de l'écran (`tt("Box")`, cinq langues) : `matAnzeige`
                 reste pure et ne tire pas i18n.js dans lib/. La légende
                 n'apparaît que pour un ATWS ; ailleurs elle répéterait mot pour
                 mot les champs d'à côté. */}
-            <td><GeduldigesFeld className="inp cell mat-mg" readOnly={!kannMaterial||!!matZu} value={m.menge??""} placeholder={tt("Mg.")} sichern pauseMs={800} onCommit={v=>setPlanMaterial(bi,mi,"menge",v)}/>
+            <td data-l={tt("Menge")}><GeduldigesFeld className="inp cell mat-mg" readOnly={!kannMaterial||!!matZu} value={m.menge??""} placeholder={tt("Mg.")} sichern pauseMs={800} onCommit={v=>setPlanMaterial(bi,mi,"menge",v)}/>
               {istAtws(m)&&matAnzeige(m,{boxWort:tt("Box")})&&<span className="fns">{matAnzeige(m,{boxWort:tt("Box")})}</span>}</td>
             {/* UPDATE 15 : le champ n'EXISTE que pour un ATWS. Hors ATWS la
                 cellule est vide — pas un « 0 » grisé : zéro Box est un fait,
                 l'absence est une question (n°450). */}
-            <td>{istAtws(m)?<GeduldigesFeld className="inp cell mat-mg" inputMode="numeric" readOnly={!kannMaterial||!!matZu} value={m.boxen??""} placeholder={tt("Box")} sichern pauseMs={800} onCommit={v=>setPlanMaterial(bi,mi,"boxen",v)}/>:null}</td>
+            <td data-l={tt("Box")}>{istAtws(m)?<GeduldigesFeld className="inp cell mat-mg" inputMode="numeric" readOnly={!kannMaterial||!!matZu} value={m.boxen??""} placeholder={tt("Box")} sichern pauseMs={800} onCommit={v=>setPlanMaterial(bi,mi,"boxen",v)}/>:null}</td>
             {/* n°141 : DIRE D'OÙ VIENT LE STATUT AUTOMATIQUE — l'écran du
                 Wochenplan le fait depuis toujours (« QR · bei Mitarbeiter ») ;
                 celui-ci, qui porte le MÊME réglage, affichait « Automatisch:
@@ -15682,10 +15682,10 @@ function MaterialView({data,week,updateWeek,wocheFertig=null,msgs,setMsgs,toast,
                 le texte du fichier, que la valeur sélectionnée porte bien le
                 choix HUMAIN (`m.status`) et non le statut deviné. Le verrou
                 d'écriture se pose APRÈS, il n'a rien à dire sur la provenance. */}
-            <td><JosanWahl className="inp cell" value={m.status||""} data-anker="mat.position-status" disabled={!kannMaterial||!!matZu} onChange={e=>setPlanMaterial(bi,mi,"status",e.target.value)}>
+            <td data-l={tt("Status")}><JosanWahl className="inp cell" value={m.status||""} data-anker="mat.position-status" disabled={!kannMaterial||!!matZu} onChange={e=>setPlanMaterial(bi,mi,"status",e.target.value)}>
               <option value="">{tt("Automatisch")}: {tt(auto.status)}</option>{MAT_STATUS.filter(Boolean).map(s=><option key={s} value={s}>{tt(s)}</option>)}</JosanWahl>
               {!m.status&&<span className="fns">{tt("QR ·")} {tt(auto.status)}</span>}</td>
-            <td><GeduldigesFeld className="inp cell" readOnly={!kannMaterial||!!matZu} value={m.standort||""} placeholder={auto.standort||tt("Standort")} sichern pauseMs={800} onCommit={v=>setPlanMaterial(bi,mi,"standort",v)}/></td>
+            <td data-l={tt("Standort")}><GeduldigesFeld className="inp cell" readOnly={!kannMaterial||!!matZu} value={m.standort||""} placeholder={auto.standort||tt("Standort")} sichern pauseMs={800} onCommit={v=>setPlanMaterial(bi,mi,"standort",v)}/></td>
             {/* 04.09.2026, règle (1) — A1-38, deuxième porte (Materialplanung). */}
             <td>{kannMaterial&&<button className="edp-del" title={tt("Position löschen")} aria-label={tt("Position löschen")} data-anker="material-woche-position-editer" data-id={bi+":"+mi} onClick={async()=>{
               if(!await frage({titel:tt("Position löschen?"),
@@ -15863,18 +15863,18 @@ function MaterialView({data,week,updateWeek,wocheFertig=null,msgs,setMsgs,toast,
           <button className="btn-prim fp-einst-btn" data-anker="material-artikel-anlegen" onClick={invSpeichern}>{tt("Speichern")}</button>
           <button className="btn-ghost sm" onClick={()=>setInvForm(null)}>{tt("Abbrechen")}</button></div>
       </div>}
-      {inventar.length?<div className="table-scroll"><table className="tbl">
+      {inventar.length?<div className="table-scroll tbl-karten tk-dicht"><table className="tbl">
         <thead><tr><th>{tt("Artikel")}</th><th>{tt("Kategorie")}</th><th>{tt("Gruppe")}</th><th className="r">{tt("Gesamt")}</th><th className="r">{tt("Draußen")}</th><th className="r">{tt("Defekt")}</th><th className="r">{tt("Verfügbar")}</th><th className="r">{tt("Mindest")}</th><th className="r">{tt("Wert €")}</th><th>{tt("Standort")}</th><th className="no-print"/></tr></thead>
         <tbody>{inventar.filter(a=>invLager==="alle"||artikelLager(a)===invLager).map(a=>(<tr key={a.id} data-such-key={"artikel:"+a.id}>
-          <td className="b">{artikelLager(a)==="buero"&&<span title={tt("Büro & Firmen-Inventar")}>🏢 </span>}{a.name}{a.unterMindest&&<span className="wchip red" style={{marginLeft:6}}>{tt("nachbestellen")}</span>}</td>
-          <td className="fns">{tt(matKategorieLabel(a.kategorie))}</td>
-          <td className="fns">{a.gruppe||"—"}<div><MaterialVerbrauchsart artikel={a} lesen={!kannMaterial} sperrGrund={kannMaterial?"":"Nur die Materialverwaltung darf die Verbrauchsart eines Artikels festlegen"} onSetzen={async(art,grund)=>{try{return await mat.verbrauchsartSetzen(a.id,art,{wer:akteurPerson(verlaufAkteur()),grund,rolle:drole,schreibRechte:(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null});}catch(e){toast(tt(e&&e.message?e.message:String(e)),"err");throw e;}}}/></div></td>
-          <td className="r mono">{a.bestand} {a.einheit}</td>
-          <td className="r mono">{a.draussen||"–"}</td>
+          <td className="b" data-l={tt("Artikel")}>{artikelLager(a)==="buero"&&<span title={tt("Büro & Firmen-Inventar")}>🏢 </span>}{a.name}{a.unterMindest&&<span className="wchip red" style={{marginLeft:6}}>{tt("nachbestellen")}</span>}</td>
+          <td className="fns" data-l={tt("Kategorie")}>{tt(matKategorieLabel(a.kategorie))}</td>
+          <td className="fns" data-l={tt("Gruppe")}>{a.gruppe||"—"}<div><MaterialVerbrauchsart artikel={a} lesen={!kannMaterial} sperrGrund={kannMaterial?"":"Nur die Materialverwaltung darf die Verbrauchsart eines Artikels festlegen"} onSetzen={async(art,grund)=>{try{return await mat.verbrauchsartSetzen(a.id,art,{wer:akteurPerson(verlaufAkteur()),grund,rolle:drole,schreibRechte:(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null});}catch(e){toast(tt(e&&e.message?e.message:String(e)),"err");throw e;}}}/></div></td>
+          <td className="r mono" data-l={tt("Gesamt")}>{a.bestand} {a.einheit}</td>
+          <td className="r mono" data-l={tt("Draußen")}>{a.draussen||"–"}</td>
           {/* 09.08 : la casse a sa colonne. Sans elle, « Verfügbar » tombe
               sous « Gesamt » sans que rien n'explique pourquoi — et le
               magasinier croit à une erreur de comptage. */}
-          <td className="r mono" style={{color:a.defekt?kvFarbe(C.red):undefined}}
+          <td className="r mono" data-l={tt("Defekt")} style={{color:a.defekt?kvFarbe(C.red):undefined}}
             title={a.defekt?tt("Als defekt zurückgegeben — im Lager, aber nicht einsatzbereit"):""}>{a.defekt||"–"}</td>
           {/* 03.09.2026 — PROPRIETAIRE TRANCHE (renvoi (d) de la vague 3) : LA
               BRANCHE AMBRE EST MORTE, ELLE S'EN VA. Elle disait
@@ -15891,10 +15891,10 @@ function MaterialView({data,week,updateWeek,wocheFertig=null,msgs,setMsgs,toast,
               peut pas se declencher n'avertit personne — elle fait seulement
               croire que le cas est couvert. Le cas, lui, est desormais dit
               ailleurs : `unterMindest` (rouge) et le Nachbestell-Radar. */}
-          <td className="r mono b" style={{color:a.unterMindest?kvFarbe(C.red):undefined}}>{a.verfuegbar}</td>
-          <td className="r mono">{a.mindest??(a.mindestStandard?`${a.mindestStandard} (Standardwert)`:"–")}</td>
-          <td className="r mono">{a.preis?euro(a.preis):a.preisStandard?`${euro(a.preisStandard)} (Standardwert)`:"–"}</td>
-          <td className="fns">{a.standort||"–"}</td>
+          <td className="r mono b" data-l={tt("Verfügbar")} style={{color:a.unterMindest?kvFarbe(C.red):undefined}}>{a.verfuegbar}</td>
+          <td className="r mono" data-l={tt("Mindest")}>{a.mindest??(a.mindestStandard?`${a.mindestStandard} (Standardwert)`:"–")}</td>
+          <td className="r mono" data-l={tt("Wert €")}>{a.preis?euro(a.preis):a.preisStandard?`${euro(a.preisStandard)} (Standardwert)`:"–"}</td>
+          <td className="fns" data-l={tt("Standort")}>{a.standort||"–"}</td>
           <td className="no-print">{kannMaterial&&<><button className="linkbtn" aria-label={tt("Bearbeiten")} onClick={()=>setInvForm({...a,bestand:a.bestand,mindest:a.mindest??"",preis:a.preis,_basis:a})}>✎</button> <button className="linkbtn" aria-label={tt("Löschen")} data-anker="material-artikel-supprimer" data-id={a.id} onClick={()=>invLoeschen(a)}>🗑</button></>}</td>
         </tr>))}
         </tbody></table></div>:<Empty>{tt("Noch kein Artikel im Lager-Inventar — „+ Artikel“ oder Demo laden.")}</Empty>}
