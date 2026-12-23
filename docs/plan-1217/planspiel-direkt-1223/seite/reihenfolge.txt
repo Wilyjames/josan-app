@@ -112,5 +112,8 @@ empfohlen.js
 eine-antwort.js
 empfang.js
 bereiche.js
+ketten-daten.js
+ketten.js
+auffaellig.js
 blatt.js
 ende.js
