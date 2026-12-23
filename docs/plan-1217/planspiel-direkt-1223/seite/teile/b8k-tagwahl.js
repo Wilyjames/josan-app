@@ -127,6 +127,6 @@ const TAGWAHL = (() => {
     R.addEventListener('touchend', e => { loesen(); tipp = Date.now(); if (zieht && zieht.f) { if (e.cancelable) e.preventDefault(); stumm = Date.now(); ende(); F0 = null; return; } if (!F0) return; const q = e.changedTouches[0], x = q.clientX - F0[0], y = q.clientY - F0[1]; F0 = null; if (Math.abs(x) > 44 && Math.abs(x) > Math.abs(y) * 1.6) { if (e.cancelable) e.preventDefault(); act('kalm:' + (x < 0 ? 1 : -1)); } });
     R.addEventListener('touchcancel', () => { loesen(); zieht = null; F0 = null; }); R.addEventListener('contextmenu', e => { if (Date.now() - tipp < 3000 && e.target.closest('.vkg')) e.preventDefault(); });
   });
-  return { zeile, plan, auf, zr, zrName, weiter, MONAT, WT, kwVon, fest, plusM, heute, voll, de };
+  return { /* lange gedrückt: Der Finger wählt Tage, das Blatt bleibt stehen (blatt.js) */ imZug: () => !!(zieht && zieht.f), zeile, plan, auf, zr, zrName, weiter, MONAT, WT, kwVon, fest, plusM, heute, voll, de };
 })();
 window.TAGWAHL = TAGWAHL;
