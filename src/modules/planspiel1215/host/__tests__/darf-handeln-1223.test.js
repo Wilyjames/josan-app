@@ -1,6 +1,6 @@
 // RECHTE-PLANSPIEL-1223, étape 2 : la page est ouverte en lecture à tout le bureau ; agir suit les droits du serveur (sans eux : la table du Chef), même toutes clés allumées.
 import { afterEach, describe, expect, it } from "vitest";
-import { HANDELN, darfHandeln } from "../fassungRecht1223.js";
+import { HANDELN, darfHandeln } from "../fassungHandeln1223.js";
 import { PLANSPIEL_PROFILE } from "../schalter.js";
 import { handFenster, handFensterMelden } from "../plan1222/hand/fenster.js";
 import { akteurLeserSetzen } from "../../../../lib/akteurKarte.js";

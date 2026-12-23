@@ -11,7 +11,7 @@ import { fassungGesteAn } from "../../../../planspielFassung/geste/schalter.js";
 import { fassungEinstellenAn } from "../../../../planspielFassung/regeln/schalter.js";
 import { fassungStoppAn } from "../../../../planspielFassung/stopp/schalter.js"; import { fassungProjektAn } from "../../../../planspielFassung/projekt/schalter.js"; import { fahrtAnalyseAn } from "../../fahrtAnalyseOrt1222.js"; import { vorliebenAn } from "../../../../planspielFassung/vorlieben/schalter.js";
 import { fassungAntwortAn } from "../../../../planspielFassung/antwort/schalter.js";
-import { verlaufAkteur } from "../../../../../lib/akteurKarte.js"; import { darfHandeln, liestPlanspiel } from "../../fassungRecht1223.js";
+import { verlaufAkteur } from "../../../../../lib/akteurKarte.js"; import { darfHandeln, liestPlanspiel } from "../../fassungHandeln1223.js";
 
 export function handAn(an = schalterAn) { try { return an(PLAN_KONZEPT_SCHALTER) === true || villeFristenAn(an); } catch { return false; } }
 
