@@ -1389,7 +1389,10 @@ function zustandInhaber(regel) {
 
 export { entscheidungenFuerLokal as entscheidungenFuerOhneVeroeffentlichung }; function entscheidungenFuerLokal(profil, welt, nurRechtEin = nurRechtAn()) {   // Z1 5b (13.12) : la file d'un profil SANS publication au serveur — l'aperçu d'impact compare un monde SUPPOSÉ, jamais mesuré
   const p = text(profil);
-  const alle = entscheidungen(welt);
+  return verteilt(p, entscheidungen(welt), nurRechtEin);
+}
+/** Ce qui, parmi ces faits, va à ce profil (le même chemin pour la file et pour `regelnVerdeckt`). */
+function verteilt(p, alle, nurRechtEin) {
   if (!istProfil(p)) return [];
   const erreichbar = new Set(ansichtenVon(p));
   const kat = katalogVerteilung();   // Z1 (13.12) : clé zwilling:katalog_verteilung_1213 — AUS ou rien lu : null, le chemin d'hier à l'octet
@@ -1400,6 +1403,12 @@ export { entscheidungenFuerLokal as entscheidungenFuerOhneVeroeffentlichung }; f
       return ziel === e.ziel ? e : { ...e, ziel };
     })
     .filter((e) => erreichbar.has(e.ziel) && regelDarf(regelVon(e.regel), p, nurRechtEin) && (!Array.isArray(e.fuer) || e.fuer.includes(p)));   // SMART CH7 : un fait nommé `fuer` ne va qu'à ces profils
+}
+
+/** Les règles d'un Besitzer dont les faits n'arrivent JAMAIS chez ce profil (droit ou écran manquant). Josan s'en sert pour ne pas dire « nichts » à qui ne peut pas voir. Pure, aucun droit changé. */
+export function regelnVerdeckt(profil, besitzer, nurRechtEin = nurRechtAn()) {
+  const p = text(profil);
+  return regelnMitSchalter().filter((r) => r.besitzer === besitzer && !verteilt(p, [{ regel: r.regel, ziel: r.ziel }], nurRechtEin).length).map((r) => r.regel);
 }
 
 /** Z1 · ÉTAPE 1 (13.12.2026) — LA FILE QUAND LE CATALOGUE DISTRIBUE (clé AN, état lu).

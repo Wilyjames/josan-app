@@ -44,6 +44,9 @@ describe("S1-FRAGEN · Qualität", () => {
   it("qm-f1 bis qm-f4: ohne Register « nicht gelesen »", () => {
     for (const t of ["Welche Abweichungen sind offen?", "Welche Maßnahmen sind überfällig?", "Welche Abweichungen gibt es auf einer Baustelle?", "Wessen Wirksamkeit ist noch zu prüfen?"]) { const e = frag(t, { ...welt(), abweichungen: undefined }); expect(e.antwort.gemessen, t).toBe(false); expect(e.antwort.kopf).toContain("nicht gelesen"); }
   });
+  it("qm-f1: jede Zeile sagt, warum sie noch offen ist", () => {
+    const l = frag("Welche Abweichungen sind offen?").antwort.zeilen.map((z) => z.text).join("\n"); expect(l).toContain("eine Maßnahme ist über der Frist"); expect(l).toContain("die Ursache ist noch nicht eingetragen");
+  });
   it("qm-f2: überfällige Maßnahmen mit Frist und Person", () => {
     expect(text(frag("Welche Maßnahmen sind überfällig?", W()))).toContain("Absperrung fehlt: Gleis Beispiel, Frist war 12.12.2026, verantwortlich Beispiel Ben");
   });
