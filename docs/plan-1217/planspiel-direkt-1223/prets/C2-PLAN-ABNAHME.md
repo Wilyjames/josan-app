@@ -1,6 +1,20 @@
-EN COURS · ligne 29, recette du direct · c2/direkt-abnahme-1223 @ c51dc5e8197 · **le direct marche de bout en bout dans l'app montée, mais en 10 à 31 s au lieu de 5** · gestes de la page seule 18/18 à 1440 et 390
+EN COURS · ligne 29, recette du direct · c2/direkt-abnahme-1223 @ c51dc5e8197 · **le direct marche de bout en bout dans l'app montée, en 12 à 16 s au dernier passage, au lieu de 5** · gestes de la page seule 18/18 à 1440 et 390
 
-## Ce qui a été joué (23.12., 03:10 à 03:40, monde inventé, clé `planspiel:fassung_direkt_1223` AN)
+## Dernier passage (23.12., 03:43 à 03:52) : h96 @ 77d1bd000a4, sa propre page, plus hôte @ 5d5cace7ea9, bau @ e1096e3e8b9 et lauf-serveur @ bc74e235553
+Réunis dans mon arbre local, jamais poussés. Conflits : les deux registres générés (hôte) ; `innen.js`, `innenLauf.js`, `bau.js` (branche bau) : j'ai gardé la version de h96, donc **le nouveau `bau` n'est mesuré qu'en partie**.
+
+| Quoi | 1440 (13/16) | 390 (12/16) |
+|---|---|---|
+| Zusage → lisible | **12,1 s** | **12,0 s** |
+| Absage → lisible | **12,1 s** | **15,8 s** |
+| « Neue Daten sind da » pendant une Probe, en moins de 5 s | vert | ROUGE (même cause : les données arrivent trop tard) |
+| Panne dite par la page | vert, 40 s | vert, 10 s |
+| Tête de la ville libre pendant la panne (D4) | ROUGE | ROUGE |
+| Tout le reste | vert | vert |
+
+Moteur seul : passage complet 25,3 s (74 Teile, aucun en échec ; avant : 27 à 49 s). `bau` 10,3 s, `appstand` 5,4 s, `szenen` 4,6 s, `quellen` 4,5 s. Après une Zusage : `quellen` 6,7 s, `einzel` 12,9 s, `bau` 22,0 s, `haeuser` (D1) 22,0 s, `rest` (D2) 23,5 s. Pour tenir 5 s, il faut que la maison touchée parte sans attendre `bau` entier.
+
+## Premiers passages : ce qui a été joué (23.12., 03:10 à 03:40, monde inventé, clé `planspiel:fassung_direkt_1223` AN)
 Réunion d'ESSAI, locale, jamais poussée : h96 @ f0f9ce72ec4 + hôte c2/direkt-host-1223 @ ca65e56a12f + c2/direkt-lauf-serveur-1223 @ e725a63f5fe + page du bus @ b56d046d399. L'hôte n'est pas encore dans h96. La fusion ne se heurte que sur deux fichiers générés (`fichenIndex.json`, `schalterManifest.json`).
 
 | Quoi | 1440 | 390 |
