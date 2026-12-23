@@ -468,12 +468,6 @@ const A6_ERST = Object.freeze([
   Object.freeze(["l=\"Wocheneinsätze mit Erlös\"", "l=\"mit Erlös\""]),
   Object.freeze(["l=\"Wocheneinsätze noch ohne Erlös\"", "l=\"noch ohne Erlös\""]),
 ]);
-/** C2-SPERRE (23.12.2026), sans clé, prouvé par c2-sperre-1223 : hors App.jsx (App.jsx : SPERRE_APP), [aujourd'hui, avant]. */
-export const SPERRE_1223 = Object.freeze({
-  "src/modules/zwillingRegler/verhalten/AppZwilling.jsx": Object.freeze([Object.freeze([" maFunktionen: (vw && vw.maFunktionen) || null,", ""])]),
-  "src/modules/v2/ansicht/libellen/PlanAbdeckung.jsx": Object.freeze([Object.freeze([" maFunktionen: (vw && vw.maFunktionen) || null,", ""])]),
-});
-
 /** 23.12.2026 (C2-BAUSTELLE-GANZ) : A-Nr. / Projekt-Nr. füllt leere Felder, Marken « Übertragen » vidées, Abwesenheiten für « Dein Stand » — nos fragments exacts d'App.jsx, retirés avant de comparer à la base. */
 export const BAUSTELLE_GANZ_APP = Object.freeze([
   ["erledigteMarken, ", ""],
