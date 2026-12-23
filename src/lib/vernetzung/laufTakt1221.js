@@ -10,6 +10,8 @@ import { taktDarf } from "./bueroTor1222.js";   // fix:auftrag_nur_buero_1222 (A
 
 export const TAKT_SCHALTER = "planspiel:ablaeufe_takt_1221";
 export const TAKT_MS = 5 * 60 * 1000;
+/** Le premier passage attend que l'app soit à l'écran : au démarrage il prenait le réseau et le processeur aux premiers chiffres (23.12.). */
+export const START_RUHE_MS = 20000;
 
 let zuletzt = 0; let laeuft = null;
 const LADEN = () => Promise.all([import("./lauf.js"), import("./ausfuehren.js")]);
@@ -21,12 +23,13 @@ export function taktFaellig(karte, jetzt, letzter = zuletzt) {
 }
 
 /** Appelé à chaque carte. `laden` / `umgebung` : bancs. → la promesse du passage, ou null. */
-export function laufTaktKarte(karte, { laden = LADEN, umgebung = typeof window !== "undefined" ? window : null, jetzt = Date.now() } = {}) {
+export function laufTaktKarte(karte, { laden = LADEN, umgebung = typeof window !== "undefined" ? window : null, jetzt = Date.now(), ruhe = laden === LADEN && !zuletzt ? START_RUHE_MS : 0 } = {}) {
   if (!umgebung || laeuft || !taktFaellig(karte, jetzt) || !taktDarf()) return null;
   try { if (umgebung.document && umgebung.document.hidden) return null; } catch { /* sans document : on passe */ }
   zuletzt = jetzt;
   laeuft = (async () => {
     try {
+      if (ruhe > 0) await new Promise((r) => { setTimeout(r, ruhe); });
       const [lauf, aus] = await laden();
       await lauf.wirkungLaden();
       const r = await lauf.vernetzungLauf();

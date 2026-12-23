@@ -73,11 +73,27 @@ export function ausloeserRegistrieren(a) {
 }
 export const ausloeserAlle = () => [...ausloeser.values()];
 
-let laeuft = null;
+let laeuft = null; let fertigAm = 0;
+/** L'heure de fin du dernier passage de cette session (0 : aucun). « Mein Zwilling » n'en refait pas un juste après. */
+export const vernetzungLaufAm = () => fertigAm;
+/**
+ * 23.12.2026 (Chef : « l'application est devenue très lente ») — UN ORDRE QUI EXISTE DÉJÀ N'EST PLUS REDEMANDÉ. Avant : un appel
+ * zwilling_auftrag_anlegen par fait, à chaque passage et dans chaque session du bureau (en production 218 d'affilée, toutes les
+ * 5 min, pour des ordres déjà là). Maintenant : UNE lecture des clés du passage (zwilling_auftraege_schluessel_lesen), puis
+ * l'appel seulement pour ce qui manque. Lecture impossible : comme avant, le serveur juge chaque fait.
+ */
+async function bekannteOrdres(faelle, porten) {
+  const keys = [...new Set(faelle.map((f) => txt(f.schluessel)))];
+  if (keys.length < 2 || typeof porten.bekannt !== "function") return new Map();
+  const teile = []; for (let i = 0; i < keys.length; i += 1000) teile.push(keys.slice(i, i + 1000));
+  const da = new Map();
+  for (const p_schluessel of teile) { const l = await porten.bekannt({ p_schluessel }); if (Array.isArray(l)) for (const z of l) if (z && z.schluessel) da.set(z.schluessel, z); }
+  return da;
+}
 /**
  * Un passage : pour chaque déclencheur d'un domaine allumé, ses faits → stufeHandeln. Jamais d'exception ; un seul passage
  * à la fois (un second appel pendant le premier rend le même résultat).
- * → { gelesen, faelle, ergebnisse: { [effekt]: n }, fehler }
+ * → { gelesen, faelle, ergebnisse: { [effekt]: n }, fehler, neu? }   neu : les ordres vraiment demandés au serveur (absent : aucun)
  */
 export function vernetzungLauf(porten = AUFTRAG_PORTEN) {
   if (laeuft) return laeuft;
@@ -86,22 +102,25 @@ export function vernetzungLauf(porten = AUFTRAG_PORTEN) {
     if (!ausfuehrerAn()) return out;
     const cache = new Map();
     const quellen = laufQuellen();
+    const alle = [];
     for (const a of ausloeser.values()) {
       if (!wirkungAn(a.domaene)) continue;
       let faelle;
       try { faelle = await a.finden(cache); } catch { out.fehler += 1; continue; }
       out.gelesen += 1;
-      for (const f of Array.isArray(faelle) ? faelle : []) {
-        if (!f || !txt(f.schluessel)) continue;
-        out.faelle += 1;
-        const r = await stufeHandeln({ geste: a.geste, ablauf: a.ablauf, schritt: a.schritt, schluessel: f.schluessel, ctx: f.ctx || {} }, quellen, porten);
-        const k = r.lief ? r.effekt : `nicht:${r.grund}`;
-        out.ergebnisse[k] = (out.ergebnisse[k] || 0) + 1;
-      }
+      for (const f of Array.isArray(faelle) ? faelle : []) if (f && txt(f.schluessel)) alle.push({ a, f, schluessel: f.schluessel });
+    }
+    const da = await bekannteOrdres(alle, porten);
+    const tueren = { ...porten, anlegen: (x) => { const z = da.get(txt(x && x.p_schluessel)); if (z) return Promise.resolve({ ...z, neu: false }); out.neu = (out.neu || 0) + 1; return porten.anlegen(x); } };
+    for (const { a, f } of alle) {
+      out.faelle += 1;
+      const r = await stufeHandeln({ geste: a.geste, ablauf: a.ablauf, schritt: a.schritt, schluessel: f.schluessel, ctx: f.ctx || {} }, quellen, tueren);
+      const k = r.lief ? r.effekt : `nicht:${r.grund}`;
+      out.ergebnisse[k] = (out.ergebnisse[k] || 0) + 1;
     }
     return out;
   })();
-  return laeuft.finally(() => { laeuft = null; });
+  return laeuft.finally(() => { laeuft = null; fertigAm = Date.now(); });
 }
 /**
  * V6.verw.2 — LE NIVEAU D'UN AUTOMATISME QUI EXISTE DÉJÀ (une inscription, une proposition qui part sans lire de niveau).
@@ -119,4 +138,4 @@ export function automatikStufe({ ablauf, schritt = null } = {}) {
   return Math.max(0, Math.min(4, Number(r.wirksam) || 0));
 }
 /** Bancs seulement. */
-export function _bancLaufLeeren() { ausloeser.clear(); geladen.clear(); laeuft = null; }
+export function _bancLaufLeeren() { ausloeser.clear(); geladen.clear(); laeuft = null; fertigAm = 0; }
