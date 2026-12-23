@@ -48,6 +48,7 @@ describe("clé signale:ein_name_1223", () => {
     an();
     for (const r of ENTSCHEIDUNG_REGELN) {
       const e = entscheidungen({ [r.quellen[0]]: [{ id: "a", name: "Banc" }] }).find((x) => x.regel === r.regel), name = regelName(r.regel); if (!e) continue;
+      if (/^(nachweis|fahrzeug_tuev|fuehrerschein)_laeuft_ab$/.test(r.regel)) { expect(e.text).toBe(r.text); continue; }   // deux états : la Lage a déjà une phrase pour chacun
       if (name) expect(e.text.startsWith(name), `${r.regel}: ${e.text}`).toBe(true); else { expect(r.regel).toMatch(/lohn|monat/); expect(e.text).toBe(r.text); }
     }
     expect(lageText("schicht_problem", "Schicht auf Problem-Status — Ursache klären")).toBe("Problem auf der Baustelle — Ursache klären");

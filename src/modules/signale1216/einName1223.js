@@ -6,6 +6,7 @@
 import { readFromKarte } from "../../lib/schalterKarte.js";
 import { signalVon, neuVon } from "./signalPlan.js";
 import { bekannterName, istAuskunft, EINFACH } from "./signalName.js";
+import { ZWEI_STAENDE, meldungName } from "./signalAblauf.js";
 import { erledigt } from "./signalErledigt.js";
 
 export const EIN_NAME_SCHALTER = "signale:ein_name_1223";
@@ -17,10 +18,12 @@ export function regelName(regel) {
   const r = String(regel || ""), s = neuVon(`regel:${r}`) || signalVon(r);
   return s ? EINFACH[s.typ] || s.name : /lohn/.test(r) ? null : bekannterName(r);
 }
+/** « läuft ab », « fehlt », « abgelaufen » : la Lage a déjà une phrase par état, le nom de la sorte la contredirait. */
+const zweiStaende = (regel) => { const s = neuVon(`regel:${regel}`) || signalVon(regel); return !!s && Object.prototype.hasOwnProperty.call(ZWEI_STAENDE, s.typ); };
 /** La phrase de la Lage : d'abord le nom du signal, puis ce que la règle ajoute (son état, ou l'indication après « — »). */
 export function lageText(regel, text, zustand = false) {
   const name = regelName(regel), t = String(text || "");
-  if (!name || t === name || t.startsWith(`${name} —`)) return t;
+  if (!name || zweiStaende(regel) || t === name || t.startsWith(`${name} —`)) return t;
   const rest = zustand ? t : t.split(" — ").slice(1).join(" — ");
   return rest ? `${name} — ${rest}` : name;
 }
@@ -33,6 +36,6 @@ export function glockeOffen(n, prioritaet) {
 /** Le nom du signal sous le titre d'une cloche, quand le titre ne le dit pas déjà ; null : clé AUS, paie, ou sorte sans nom. */
 export function signalZeile(n) {
   if (!n || !einNameAn()) return null;
-  const name = /lohn|vorschuss|gehalt/.test(String(n.typ || "")) ? null : bekannterName(n.typ);
+  const name = /lohn|vorschuss|gehalt/.test(String(n.typ || "")) ? null : bekannterName(n.typ) && meldungName(n);
   return name && !String(n.titel || "").toLowerCase().includes(name.toLowerCase()) ? name : null;
 }

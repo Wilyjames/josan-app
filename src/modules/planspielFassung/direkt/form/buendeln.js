@@ -11,10 +11,19 @@ const iso = (d) => { const m = /^(\d\d)\.(\d\d)\.(\d{4})$/.exec(d || ''); return
 const geste = (o) => L(o.gesten).map((g) => g.name).join('|')
 /** Warum eine Meldung keine Frist hat. */
 const OHNE_FRIST = 'Für diese Art Meldung ist keine Frist festgelegt', OHNE_DATUM = 'Das Eingangsdatum fehlt, darum gibt es keine Frist'
+/** Ein Fahrzeug wird immer genannt, auch in einer Sammelzeile (die ersten drei). */
+const wen = (l) => { const w = l.filter((o) => FZ(o)).map((o) => hinten(o.name).replace(/, (seit|bis) .*$/, '')).filter(Boolean); return w.length ? `: ${w.slice(0, 3).join(', ')}${w.length > 3 ? ` und ${w.length - 3} weitere` : ''}` : '' }
+/** Mehrere Fristen einer Art : der Satz nennt die früheste, nicht die erste der Liste. */
+const ablaufGrund = (l) => {
+  const x = l.map((o) => /^(Abgelaufen seit|Schon abgelaufen|Gilt noch bis)(?: (\d\d\.\d\d\.\d{4}))?/.exec(o.grund || '')); if (!x.every(Boolean)) return null
+  const d = x.map((m) => m[2]).filter(Boolean).sort((a, b) => iso(a).localeCompare(iso(b)))[0]
+  return x[0][1] === 'Gilt noch bis' ? `Die erste läuft am ${d} ab` : d ? `Abgelaufen, die älteste seit ${d}` : 'Schon abgelaufen'
+}
+const FZ = (o) => L(o.links).map((x) => (typeof x === 'string' ? x : (x && (x.id || x.ziel)) || '')).find((x) => x.startsWith('fahrzeug:'))
 const ART = {
   statistiker: { von: (o) => /^kosten:/.test(o.id), ursache: (o) => ohneBetrag(o.grund), name: (n) => `${n} Kosten ohne Baustelle`, grund: (l) => ohneBetrag(l[0].grund), zeile: (o) => [o.name, o.grund] },
-  signale: { von: (o) => /^signal:/.test(o.id), ursache: (o) => vorn(o.name), name: (n, l) => `${n} × ${vorn(l[0].name)}`, zeile: (o) => [hinten(o.name) || o.name, o.grund],
-    grund: (l) => { const seit = l.map((o) => +((/seit (\d+) Tag/.exec(o.grund || '') || [])[1] || 0)), m = Math.max(...seit); return m ? `Die älteste ist seit ${m === 1 ? '1 Tag' : `${m} Tagen`} ${l[0].stufe === 'ueberfaellig' ? 'überfällig' : 'offen'}` : l[0].grund } },
+  signale: { von: (o) => /^signal:/.test(o.id), ursache: (o) => vorn(o.name), name: (n, l) => `${n} × ${vorn(l[0].name)}${wen(l)}`, zeile: (o) => [hinten(o.name) || o.name, o.grund],
+    grund: (l) => { const ab = ablaufGrund(l); if (ab) return ab; const seit = l.map((o) => +((/seit (\d+) Tag/.exec(o.grund || '') || [])[1] || 0)), m = Math.max(...seit); return m ? `Die älteste ist seit ${m === 1 ? '1 Tag' : `${m} Tagen`} ${l[0].stufe === 'ueberfaellig' ? 'überfällig' : 'offen'}` : l[0].grund } },
 }
 /** Ohne Frist : der Satz, der sagt warum. */
 const mitFristGrund = (o) => (o.stufe !== 'ohne_frist' || o.frist || !/^signal:/.test(o.id) ? o : { ...o, grund: [o.grund, /Ohne Datum/.test(o.grund || '') ? OHNE_DATUM : OHNE_FRIST].filter(Boolean).join('. ') + '.' })
@@ -37,6 +46,19 @@ const kostenGruppe = (o) => {
   if (!/^kosten-gruppe:/.test(o.id)) return o
   const eins = L(o.bedingungen).filter((b) => /^k:/.test(b.id)), kopf = (Array.isArray(o.grund) ? o.grund : String(o.grund || '').split(' · ')).filter((x) => x && !/€/.test(x)).join(' · ')
   return { ...o, grund: kopf, fuenf: { ...(o.fuenf || {}), beweise: null }, bedingungen: L(o.bedingungen).filter((b) => !eins.includes(b)), mitglieder: eins.map((b) => { const [, n, rest] = /^(.*?), ((?:-?[\d.]+(?:,\d+)?\s*€|Betrag fehlt).*)$/.exec(b.name || '') || [null, b.name || '', '']; return [n, rest, null, b.id.replace(/^k:/, 'kosten:')] }) }
+}
+
+/** Eine Meldung über ein Fahrzeug sagt, wer es an den nächsten Tagen dieser Woche fährt (aus dem Fuhrpark-Haus ; nicht gelesen bleibt nicht gelesen). */
+export function mitFahrern(objekte, fuhrpark, heute, zu = false) {
+  const F = fuhrpark ? new Map(L(fuhrpark.objekte).filter((o) => /^fahrzeug:/.test(o.id)).map((o) => [o.id, o])) : null
+  return L(objekte).map((o) => {
+    const id = /^signal:/.test(o.id) && FZ(o); if (!id) return o
+    const f = F && F.get(id), w = f && Array.isArray(f.woche) && f.woche.some((x) => x.tag === heute) ? f.woche.filter((x) => x.tag >= heute) : null
+    const name = f && /^(seit|bis) |^$/.test(hinten(o.name)) ? `${vorn(o.name)} – ${[f.name, hinten(o.name)].filter(Boolean).join(', ')}` : o.name   // die Meldung nennt kein Kennzeichen : das aus dem Fuhrpark
+    if (!w || w.some((x) => x.zustand == null)) return { ...o, name, grund: [o.grund, zu ? 'Wer damit fährt, ist für dein Profil nicht sichtbar' : 'Wer damit fährt, ist nicht gelesen'].filter(Boolean).join('. ') + '.' }
+    const wer = [...new Set(w.filter((x) => x.zustand === 'vergeben').map((x) => x.name || 'eine Person'))]
+    return { ...o, name, grund: [o.grund, wer.length ? `Bis Sonntag fährt damit: ${wer.join(', ')}` : 'Bis Sonntag fährt niemand damit'].filter(Boolean).join('. ') + '.' }
+  })
 }
 
 /** @returns die Objekte des Hauses ; gleiche Ursache in derselben Stufe zu einer Zeile mit `auch: [id]` und `mitglieder: [[Name, Grund, Frist, Kennung]]` */

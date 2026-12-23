@@ -51,8 +51,8 @@ describe("20261223147400", () => {
     await kv("state:antraege", "{kaputt"); await kv("state:sonstige_antraege", "[]");
     expect(await lauf("2026-12-22T23:30:00Z")).toBe(0); expect(await lauf("2026-12-23T12:30:00Z")).toBe(1); expect((await weil())["antrag:b1"]).toBe(null);
   });
+  const text = async () => { await q("delete from public.notifications where typ = 'signal_sammlung'"); await q("select public.signale_v2_digest_zustellen()"); return (await q("select titel, text from public.notifications where typ = 'signal_sammlung' and empfaenger_id = $1", [sub]))[0]; };
   it("Sammelmeldung, clé signale:ein_name_1223 : à faire d'abord, l'Auskunft à part, rien de réglé ; AUS comme 147300", async () => {
-    const text = async () => { await q("delete from public.notifications where typ = 'signal_sammlung'"); await q("select public.signale_v2_digest_zustellen()"); return (await q("select titel, text from public.notifications where typ = 'signal_sammlung' and empfaenger_id = $1", [sub]))[0]; };
     await karte({}); const d = (typ, o = {}) => ({ am: new Date().toISOString(), daten: { signal_kanal: "digest", signal_typ: typ }, ...o });
     await glocke("d1", "zuweisung_status", d("zuweisung_status")); await glocke("d2", "zuweisung_status", d("zuweisung_status")); await glocke("d3", "notenvorschlag_offen", d("notenvorschlag_offen")); await glocke("d4", "bestaetigung_offen", d("bestaetigung_offen", { ziel: { weekTag: "07.12-13.12.20", tag: 1 } }));
     const S = "concept:signale_v2_1216"; await karte({ [S]: "an" });
@@ -61,12 +61,20 @@ describe("20261223147400", () => {
     const t = await text(); expect(t.titel).toBe("Deine Sammelmeldung: 1 zu tun, 2 zur Kenntnis"); expect(t.text).toMatch(/^Zu tun: 1 × [^.]+\. Nur zur Kenntnis: 2 × Antworten auf den Wochenplan$/);
     await q("update public.notifications set zurueckgezogen_am = now() where quelle_id = 'd3'"); expect((await text()).titel).toBe("Deine Sammelmeldung: 2 zur Kenntnis");
   });
+  it("147500 : un TÜV expiré s'appelle « TÜV abgelaufen » dans la Sammelmeldung, pas « wird fällig »", async () => {
+    await karte({});
+    await glocke("fz-tuev:f1:2026-01-01:abgelaufen", "fz_tuev", { am: new Date().toISOString(), daten: { signal_kanal: "digest", signal_typ: "fahrzeug_tuev" } });
+    await karte({ "concept:signale_v2_1216": "an", "signale:ein_name_1223": "an" });
+    const t = await text(); expect(t.text).toContain("1 × TÜV abgelaufen"); expect(t.text).not.toContain("wird fällig");
+  });
   it("personne n'appelle ces fonctions depuis l'app ; l'inverse, puis la reprise", async () => {
     for (const f of ["signale_faelle_zu_1223(timestamptz)", "signal_einsatz_tag(jsonb)", "signal_schicht_vorbei_typen()"]) for (const r of ["anon", "authenticated"]) expect((await q(`select has_function_privilege('${r}', 'public.${f}', 'execute') x`))[0].x, f).toBe(false);
-    const def = async () => (await q("select prosrc s from pg_proc where proname = 'signale_v2_digest_zustellen'"))[0].s, neu = await def();
+    const def = async () => (await q("select prosrc s from pg_proc where proname = 'signale_v2_digest_zustellen'"))[0].s;
     const lade = (p) => W.exec(__anwenden(() => fs.readFileSync(p, "utf8")));
+    const V = "20261223147500_signal_abgelaufen_1223", mit = await def(); await lade(`supabase/rollback/${V}_inverse.sql`); const neu = await def(); expect(neu).not.toBe(mit);   // 147500, posée après, part d'abord
     await W.exec("create or replace function cron.unschedule(job_name text) returns boolean language sql as $f$ with d as (delete from cron.job where jobname = job_name returning 1) select exists (select 1 from d) $f$");
     await lade(R); const alt = await def(); await lade(A3); expect(await def()).toBe(alt); expect((await q("select 1 from pg_proc where proname like 'signal_offen_1223' or proname = 'signale_faelle_zu_1223'")).length).toBe(0); expect((await q("select 1 from cron.job where jobname = 'signale-faelle-zu'")).length).toBe(0);
     await lade(M); expect(await def()).toBe(neu); await lade(M); expect((await q("select 1 from cron.job where jobname = 'signale-faelle-zu'")).length).toBe(1);
+    await lade(`supabase/migrations/${V}.sql`); expect(await def()).toBe(mit); expect((await q("select has_function_privilege('authenticated', 'public.signal_vorbei_name_1223(text,text,text,text,date)', 'execute') x"))[0].x).toBe(false);
   });
 });

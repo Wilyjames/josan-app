@@ -5,6 +5,7 @@
 // premiers jours lus, plus une date écrite ; une règle ou un type inconnu garde son code au lieu d'arrêter tout ; hors direction,
 // « warn » et « meld » valent null et `nichtGelesen` dit pourquoi ; `dat` en plus : les prévisions datées (20261222188100).
 import { bekannterName } from '../../../signale1216/signalName.js'
+import { ZWEI_STAENDE, sorteName } from '../../../signale1216/signalAblauf.js'
 import { regelName } from '../../../signale1216/einName1223.js'
 import { prognosenBewerten } from '../../../v2/ansicht/prognose134/prognoseEcht.js'
 import { lernenMonat } from '../../../zwillingRegler/leitstand/lernen.js'
@@ -41,7 +42,7 @@ const ART = { zuweisung_status: 'Antworten auf den Wochenplan', kraftstoff_freig
   schicht_ohne_ersatz_eskalation: 'Schicht ohne Ersatz, weitergereicht', dispo_nachricht: 'Nachricht der Disposition', fz_tuev: 'TÜV wird fällig', zwilling_kette_woche_fehlt: 'Wochenmessung fehlt', aufgabe_zugewiesen: 'Aufgabe zugewiesen',
   fz_protokoll: 'Fahrzeugprotokoll eingegangen', tankbeleg_doppelt: 'Möglicher Doppelbeleg', tagesbericht_vertretung: 'Vertretung beim Tagesbericht', geld_autopilot_lexoffice_hinweis: 'Hinweis zur Rechnung', aufgabe_rueckmeldung: 'Rückmeldung zur Aufgabe' };
 /** Le nom du signal (signalName.js, la seule source), sinon celui d'ici : les règles des trois assistants et les faits qui ne sont pas des signaux. */
-const name = (woerter, code) => (woerter === REGEL && /^(planung_|ln_pruefscore)/.test(code || '') ? null : woerter === REGEL ? regelName(code) : bekannterName(code)) || woerter[code] || (code ? 'Weitere Art: ' + code.replace(/_/g, ' ') : 'Ohne Angabe der Art')
+const name = (woerter, code) => (woerter === ART && ZWEI_STAENDE[code] ? sorteName(code) : woerter === REGEL && /^(planung_|ln_pruefscore)/.test(code || '') ? null : woerter === REGEL ? regelName(code) : bekannterName(code)) || woerter[code] || (code ? 'Weitere Art: ' + code.replace(/_/g, ' ') : 'Ohne Angabe der Art')
 
 /** ① ② La chaîne de l'heure, ses corrections, la prévision d'une semaine gardée par l'app. */
 function ketteBauen(r, montag) {
