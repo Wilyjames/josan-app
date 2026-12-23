@@ -33,7 +33,7 @@ export function kostenWarum(bild) {
 }
 
 export const teil = {
-  name: 'motoren2', braucht: ['ST', 'BAU', 'WO', 'HEUTEROT', 'MOTM', 'WIRT', 'MOTLES', 'WERTE', 'MOTORENZ'], liefert: ['MOTTEIL2'], tabellen: [],
+  name: 'motoren2', braucht: ['ST', 'BAU', 'WO', 'HEUTEROT', 'MOTM', 'WIRT', 'MOTLES', 'WERTE', 'MOTORENZ'], liefert: ['MOTTEIL2'], tabellen: ['uhr'],
   async rechne(K) {
     const [{ berlinTeile, berlinMinuten }, PR, SP, LERN] = await Promise.all([import('../../../v2/kern/zeit.js'), import('../../../planspiel1215/host/plan1222/optimum/prognose.js'), import('../../../signale1216/signalPlan.js'), import('../../../planspiel1215/lesen/lernen1221.js')])
     const { BAU, WO, HEUTEROT, MOTM, WIRT, MOTLES, heute } = K, kopf = kopfVon(K), wann = wannVon(berlinTeile), { bauId } = namenVon({ BAU, ST: K.ST, montag: K.montag })
