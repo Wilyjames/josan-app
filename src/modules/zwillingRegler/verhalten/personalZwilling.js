@@ -218,13 +218,13 @@ export function unterweisungBefund({ mitarbeiter = [], schulungen = [], schichte
       if (bis === "9999-12-31") continue;
       const nach = sch.filter((s) => s.datum > bis);
       if (!nach.length) continue;
-      zeilen.push({ key: `uw|${m.id}|${thema}`, tag: tagKurz(nach[0].datum), klein: n1(nach.length, "Schicht", "Schichten"), wer: m.name || "Person", was: thema, ton: "rot", art: "ablauf", datum: nach[0].datum, anzahl: nach.length, maId: m.id,
+      zeilen.push({ key: `uw|${m.id}|${thema}`, tag: tagKurz(nach[0].datum), klein: n1(nach.length, "Schicht", "Schichten"), wer: m.name || "Person", was: thema, ton: "orange", art: "ablauf", datum: nach[0].datum, anzahl: nach.length, maId: m.id,
         grund: `${bis < heute ? "abgelaufen seit" : "gilt nur bis"} ${kurz(bis)} — Schicht ${tagKurz(nach[0].datum)}`,
-        warum: ["Ohne gültige Unterweisung keine Schicht: Bedingung vor dem ersten Einsatz danach.", `${nach[0].funktion ? `Funktion ${nach[0].funktion}` : "Ohne Funktion im Plan"}${nach[0].baustelle ? ` · ${nach[0].baustelle}` : ""}`, nach.length > 1 ? `Danach ${n1(nach.length - 1, "weitere Schicht", "weitere Schichten")}` : ""].filter(Boolean) });
+        warum: ["Die Unterweisung ist vor dieser Schicht zu erneuern. Gesperrt ist die Person dadurch nicht.", `${nach[0].funktion ? `Funktion ${nach[0].funktion}` : "Ohne Funktion im Plan"}${nach[0].baustelle ? ` · ${nach[0].baustelle}` : ""}`, nach.length > 1 ? `Danach ${n1(nach.length - 1, "weitere Schicht", "weitere Schichten")}` : ""].filter(Boolean) });
     }
   }
-  zeilen.sort((a, b) => (a.ton === b.ton ? 0 : a.ton === "rot" ? -1 : 1) || (a.datum < b.datum ? -1 : a.datum > b.datum ? 1 : 0));
-  const rot = zeilen.filter((z) => z.ton === "rot");
+  zeilen.sort((a, b) => (a.art === b.art ? 0 : a.art === "ablauf" ? -1 : 1) || (a.datum < b.datum ? -1 : a.datum > b.datum ? 1 : 0));
+  const rot = zeilen.filter((z) => z.art === "ablauf");   // 23.12 : aucune Sperre ne tient à une Unterweisung ; à renouveler, donc orange, jamais rouge
   const gefaehrdet = rot.reduce((s, z) => s + z.anzahl, 0);
   return {
     titel: rot.length ? `${n1(gefaehrdet, "Schicht", "Schichten")} nach dem Ende einer Unterweisung geplant` : ohne ? `${n1(ohne, "Person", "Personen")} im Plan ohne erfasste Unterweisung` : "Jede Unterweisung gilt bis zu den geplanten Schichten",
@@ -233,8 +233,8 @@ export function unterweisungBefund({ mitarbeiter = [], schulungen = [], schichte
     ruhigSub: "Ein Katalog der Pflicht-Unterweisungen ist nicht hinterlegt — fehlende Themen werden nicht gemessen.",
     sub: "Erfasste Unterweisungen gegen den Tag der Schicht. Ein Katalog der Pflicht-Unterweisungen ist nicht hinterlegt — welches Thema fehlt, wird nicht gemessen.",
     zahlen: [
-      { n: gefaehrdet, text: "Schichten gefährdet", ton: gefaehrdet ? "rot" : "ok" },
-      { n: new Set(rot.map((z) => z.maId)).size, text: new Set(rot.map((z) => z.maId)).size === 1 ? "Person betroffen" : "Personen betroffen", ton: rot.length ? "rot" : "ok" },
+      { n: gefaehrdet, text: "Schichten danach geplant", ton: gefaehrdet ? "orange" : "ok" },
+      { n: new Set(rot.map((z) => z.maId)).size, text: new Set(rot.map((z) => z.maId)).size === 1 ? "Person betroffen" : "Personen betroffen", ton: rot.length ? "orange" : "ok" },
       { n: ohne, text: "ohne Eintrag", ton: ohne ? "orange" : "ok" },
     ],
     zeilen,

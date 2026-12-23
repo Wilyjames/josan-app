@@ -35,15 +35,15 @@ afterEach(() => setActiveLang("de"));
 describe("finition i18n · le motif du verrou du mois", () => {
   it("① les DEUX parties fixes sont des clefs, et le fragment collé a disparu", () => {
     expect(SRC).toContain('tt("Nur")');
-    expect(SRC).toContain('tt("schliessen einen Monat")');
+    expect(SRC).toContain('tt("schließen einen Monat")');
     expect(SRC, "plus aucun fragment collé au « + »")
-      .not.toContain('+ " schliessen einen Monat"');
+      .not.toContain('+ " schließen einen Monat"');
     expect(SRC).toMatch(/import \{ tt \} from "\.\.\/\.\.\/i18n\.js"/);
   });
 
   it("② l'ALLEMAND ne bouge pas d'un caractère, et il NOMME toujours la liste effective", async () => {
     const e = await ferme("mitarbeiter");
-    expect(e.message).toMatch(/^Nur .+ schliessen einen Monat$/);
+    expect(e.message).toMatch(/^Nur .+ schließen einen Monat$/);
     expect(e.message, "la liste effective, pas trois noms en dur")
       .toContain("Geschäftsführung");
   });

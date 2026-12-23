@@ -21,7 +21,7 @@
     [
      1,
      150,
-     "Importe (backup, Geraeteschluessel, weekEinsaetzeCache, einsatzWelt) und Beginn ERLAUBTE_PREFIXE: Liste erlaubter localStorage/KV-Praefixe (state:, plan:, spiegel:, josan:*, tagesbericht:* usw.) fuer Diagnosekontrolle Schluessel ausserhalb Schema. Reine Konstante, schreibt nichts. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Importe (backup, Geraeteschluessel, weekEinsaetzeCache, einsatzWelt) und Beginn ERLAUBTE_PREFIXE: Liste erlaubter localStorage/KV-Praefixe (state:, plan:, spiegel:, josan:*, tagesbericht:* usw.) fuer Diagnosekontrolle Schluessel ausserhalb Schema. Reine Konstante, schreibt nichts. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ],
     [
      151,
@@ -161,12 +161,12 @@
    ]
   },
   "src/modules/ketten/anker.js": {
-   "lignes": 119,
+   "lignes": 120,
    "tranches": [
     [
      1,
-     119,
-     "Ankerkonstanten der Ketten-Bildschirme: KETTEN_ANKER (Vorschau, Kandidaten, gesperrt, Schritte, unumkehrbar, eigenes-ja, start, stand, dossier), Schritt-/Kandidat-Praefixe, KETTEN_BLOCK_TEILE mit kettenBlockAnker/istKettenBlockAnker, Steueranker abbrechen/wiederholen/zurueckziehen. Nur Testanker, keine Schreibgeste, keine Stufe."
+     120,
+     "Ankerkonstanten der Ketten-Bildschirme: KETTEN_ANKER (Vorschau, Kandidaten, gesperrt, Schritte, unumkehrbar, eigenes-ja, start, stand, dossier), Schritt-/Kandidat-Praefixe, KETTEN_BLOCK_TEILE mit kettenBlockAnker/istKettenBlockAnker, Steueranker abbrechen/wiederholen/zurueckziehen. Nur Testanker, keine Schreibgeste, keine Stufe. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -241,12 +241,12 @@
     [
      1,
      180,
-     "Ersatz-vorbereiten-Bildschirm (fuehrt nichts selbst aus): Kopf mit Zaehlerstand, Sichtbarkeit des unbestaetigten Ersatzes mit Quelle, Kandidatenliste mit Verfuegbarkeit, Quelle, nachgereiht und Waehlen-Knopf (onErsatzWaehlen), gesperrte Kandidaten mit Motiv-Zaehlung. Nur Anzeige und Rueckruf an Host. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Ersatz-vorbereiten-Bildschirm (fuehrt nichts selbst aus): Kopf mit Zaehlerstand, Sichtbarkeit des unbestaetigten Ersatzes mit Quelle, Kandidatenliste mit Verfuegbarkeit, Quelle, nachgereiht und Waehlen-Knopf (onErsatzWaehlen), gesperrte Kandidaten mit Motiv-Zaehlung. Nur Anzeige und Rueckruf an Host. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ],
     [
      181,
      348,
-     "Vorschau der Schritte mit Stand, Wirkung, Tor/Bereich, Recht (darf false -> ohne Recht), Zieltor/OHNE_TUER, Traeger (DROLE_LABEL), Unumkehrbares, Freigabe von/Rolle/Rang, Refus; Knoepfe Ja geben (onJa), Ausfuehren nach Freigabe, Zurueckziehen nur umkehrbar+erledigt; Sammelblock eigenes Ja zeigt s.hand.grund und Stufe (Z1 fix 4, Zeile 295); Start-Knopf nur mit sichtbaren Schritten (304); Zaehler erledigt/fehlgeschlagen/blockiert/zu_genehmigen; Dossierabschluss mit ungelesen. Stufe 3 Nach Ja sichtbar; Stufe kommt von der Porte. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Vorschau der Schritte mit Stand, Wirkung, Tor/Bereich, Recht (darf false -> ohne Recht), Zieltor/OHNE_TUER, Traeger (DROLE_LABEL), Unumkehrbares, Freigabe von/Rolle/Rang, Refus; Knoepfe Ja geben (onJa), Ausfuehren nach Freigabe, Zurueckziehen nur umkehrbar+erledigt; Sammelblock eigenes Ja zeigt s.hand.grund und Stufe (Z1 fix 4, Zeile 295); Start-Knopf nur mit sichtbaren Schritten (304); Zaehler erledigt/fehlgeschlagen/blockiert/zu_genehmigen; Dossierabschluss mit ungelesen. Stufe 3 Nach Ja sichtbar; Stufe kommt von der Porte. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -291,17 +291,17 @@
    ]
   },
   "src/modules/ketten/wortlaut.js": {
-   "lignes": 317,
+   "lignes": 319,
    "tranches": [
     [
      1,
      170,
-     "Wortlaut-Tabellen der Ketten: SCHRITT_WORT fuer Abwesenheits-Ersatz (6 Schritte), Baustellenende, lektion_beachten, neuer Auftrag, Aufnahme, Erneuerungsketten CH8, Audit-Probe; WIRKUNG_WORT (Plan schreiben, Glocke, Nachricht, Aufgaben an zustaendige Stelle, meldung_vorbereiten ohne Tuer); UNUMKEHRBAR_WORT; STAND/SICHTBAR/VERFUEGBAR-Worte und Farben; QUELLE_WORT. Reine Konstanten, belegen welche Schritte welche Tuer schreiben."
+     "Wortlaut-Tabellen der Ketten: SCHRITT_WORT fuer Abwesenheits-Ersatz (6 Schritte), Baustellenende, lektion_beachten, neuer Auftrag, Aufnahme, Erneuerungsketten CH8, Audit-Probe; WIRKUNG_WORT (Plan schreiben, Glocke, Nachricht, Aufgaben an zustaendige Stelle, meldung_vorbereiten ohne Tuer); UNUMKEHRBAR_WORT; STAND/SICHTBAR/VERFUEGBAR-Worte und Farben; QUELLE_WORT. Reine Konstanten, belegen welche Schritte welche Tuer schreiben. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ],
     [
      171,
-     317,
-     "SCHIRM_WORT (startHinweis: jedes Ja gilt nur fuer einen Schritt bis GF ueber Sammel-Freigabe entscheidet), STEUER_WORT, FEHLER_WORT mit fehlerText, TUER_WORT (planungRepository.writeWeekZusammengefuehrt, notificationsRepository.sende/sendeAlle, todoRepository.todoSpeichern, admin-accounts usw.), BEREICH_WORT, GESPERRT_WORT, VORBEDINGUNG_WORT (inkl. ersatz_plan_gesendet unter ketten:bestaetigung_nach_senden_1130), ZURUECK_WORT, ABGEBROCHEN_WEITER, KETTE_STAND_WORT. Keine Logik, keine Stufe. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     319,
+     "SCHIRM_WORT (startHinweis: jedes Ja gilt nur fuer einen Schritt bis GF ueber Sammel-Freigabe entscheidet), STEUER_WORT, FEHLER_WORT mit fehlerText, TUER_WORT (planungRepository.writeWeekZusammengefuehrt, notificationsRepository.sende/sendeAlle, todoRepository.todoSpeichern, admin-accounts usw.), BEREICH_WORT, GESPERRT_WORT, VORBEDINGUNG_WORT (inkl. ersatz_plan_gesendet unter ketten:bestaetigung_nach_senden_1130), ZURUECK_WORT, ABGEBROCHEN_WEITER, KETTE_STAND_WORT. Keine Logik, keine Stufe. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

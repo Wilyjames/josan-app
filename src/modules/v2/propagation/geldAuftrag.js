@@ -32,6 +32,18 @@ export const eventsFacturesAn = () => { try { return schalterAn(V2_EVENTS_FACTUR
 export const V2_AUFTRAG_EIN_FAKT_SCHALTER = "concept:v2_auftrag_ein_fakt_1219";
 export const auftragEinFaktAn = () => { try { return schalterAn(V2_AUFTRAG_EIN_FAKT_SCHALTER) === true; } catch { return false; } };
 
+// G 16 / B4.2 (K11, 23.12) : l'app écrit ses Nachträge dans state:nachtraege ; les deux tables restent vides, donc jamais aucun
+// changement de commande. Clé AN : la vraie source ; storniert n'est pas une commande. AUS : les tables. Fiche docs/schalter/fix-nachtrag-quelle-1223.md.
+export const NACHTRAG_QUELLE_SCHALTER = "fix:nachtrag_quelle_1223";
+const nachtragQuelleAn = () => { try { return schalterAn(NACHTRAG_QUELLE_SCHALTER) === true; } catch { return false; } };
+/** state:nachtraege → les deux formes qu'auftragEreignisse attend. Rien d'autre n'est gardé : ni montant, ni nom, ni notiz. */
+export function nachtraegeAusState(wert) {
+  let l = wert; if (typeof l === "string") { try { l = JSON.parse(l); } catch { l = null; } }
+  const da = (Array.isArray(l) ? l : []).filter((n) => n && txt(n.id) && n.status !== "storniert");
+  return { nachtraege: da.map((n) => ({ id: n.id, projekt_id: n.projektId, typ: n.typ })),
+    verlauf: da.flatMap((n) => (Array.isArray(n.verlauf) ? n.verlauf : []).filter(Boolean).map((v) => ({ nachtrag_id: n.id, nach_status: v.nach, ts: v.ts }))) };
+}
+
 /** Qui lit quoi. Rechnung : profils Geld seulement. Auftrag geändert : les profils qui réagissent (ereignisse.js, sperrpause) + chefin. */
 export const RECHNUNG_LESER = GELD_PROFILE;
 export const AUFTRAG_LESER = Object.freeze(["chefin", "einsatzleiter", "projektmanager", "fahrgemeinschaft", "unterkunft", "lnb"]);
@@ -156,6 +168,11 @@ export async function geldAuftragLesen(client, { profil, baustellen = null } = {
     }
   }
   if (rechtOderListe1219("sonder.v2_auftrag_aenderung_sehen", p, AUFTRAG_LESER)) {
+    if (nachtragQuelleAn()) {
+      let r; try { r = await client.from("app_state").select("value").eq("key", "state:nachtraege").maybeSingle(); } catch { r = null; }
+      if (!r || r.error) nichtGelesen.push("state:nachtraege: nicht gelesen"); else ereignisse.push(...auftragEreignisse(nachtraegeAusState(r.data && r.data.value)));
+      return { aus: false, ereignisse: fuerLeser(ereignisse, p), nichtGelesen, fehlend, summe };
+    }
     const nachtraege = await sel("nachtraege", "id,projekt_id,typ");
     const verlauf = await sel("nachtrag_verlauf", "nachtrag_id,nach_status,ts");
     if (nachtraege && verlauf) ereignisse.push(...auftragEreignisse({ nachtraege, verlauf }));

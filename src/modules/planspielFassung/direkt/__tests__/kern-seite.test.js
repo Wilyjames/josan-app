@@ -17,7 +17,7 @@ import { rechnen } from '../../../planspiel1215/host/plan1222/simkern/index.js'
 import { voll, DI, MI, MO, SO, IDS, KARTE } from '../../../planspiel1215/host/plan1222/simkern/__tests__/_woche.js'
 
 // ni une clé de l'app, ni une question de calcul : des magasins, des signaux, et des vues de rôle ou de style que ce calcul ne lit pas
-const KEINE = /^(state|tor|app|rm|stoerung|gf|rechte|rollen):/, ANDERE = new Set(['fuhrpark:team_sicht', 'lohn:teamleiter_lesen', 'projekte:nachtrag_terrain_1208', 'css:v2_ueberschriften_1222'])
+const KEINE = /^(state|tor|app|rm|stoerung|gf|rechte|rollen):/, ANDERE = new Set(['zwilling:entscheidungen_einsatzleitung_1223', 'zwilling:nach_planspiel_1223', 'fuhrpark:team_sicht', 'lohn:teamleiter_lesen', 'projekte:nachtrag_terrain_1208', 'css:v2_ueberschriften_1222'])
 const alleAn = Object.fromEntries(KERN_SCHALTER.map((k) => [k, /^(funktion|plan|plansperre)\.|av02/.test(k) ? 'ein' : 'an']))
 let bau, KERN
 beforeAll(async () => { bau = await kernBauen(); KERN = vm.runInNewContext(bau.code + ';KERN', { Intl, Date, Map, Set, TextEncoder, console }); v2WerkzeugeSetzen({ fahrzeugNutzungssperre, fuehrerscheinStatus, sitzplaetze }) }, 60000)
@@ -37,7 +37,7 @@ function beide(karte, ereignis, opt, mehr) {
 describe('planspielFassung · direkt · kern.js der Seite', () => {
   it('jeder Schalter, den die gebauten Dateien nennen, steht in der Liste (sonst rechnet die Seite anders als die App)', () => {
     const da = new Set()
-    for (const d of bau.dateien) { if (!/^src\//.test(d)) continue; for (const m of fs.readFileSync(d, 'utf8').matchAll(/(["'`])([a-z][a-z0-9_]*:[a-z][a-z0-9_]{3,}|(?:funktion|plan|plansperre)\.(?:sipo|sperre|je_)[a-z0-9_]*)\1/g)) if (!KEINE.test(m[2]) && !ANDERE.has(m[2])) da.add(m[2]) }
+    for (const d of bau.dateien) { if (!/^src\//.test(d)) continue; for (const m of fs.readFileSync(d, 'utf8').matchAll(/(["'`])([a-z][a-z0-9_]*:[a-z][a-z0-9_]{3,}|(?:funktion|plan|plansperre)\.(?:sipo|sperre|je_|haupt_)[a-z0-9_]*)\1/g)) if (!KEINE.test(m[2]) && !ANDERE.has(m[2])) da.add(m[2]) }
     expect([...da].filter((k) => !KERN_SCHALTER.includes(k))).toEqual([]); expect(KERN_SCHALTER.filter((k) => !da.has(k))).toEqual([])
   })
   it('in der Seite sind keine Namen, keine Adresse und keine Umgebung verbaut', () => { expect(bau.code).not.toMatch(/import\.meta|supabase\.co|sb_publishable|https?:\/\/(?!www\.w3\.org)/) })

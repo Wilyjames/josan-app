@@ -76,7 +76,7 @@ describe("À blanc ② · la poignée `.wm-resize` se dit, s'atteint et se dépl
     expect(h).toMatch(/aria-orientation="horizontal"/);
     expect(h, "atteignable à la tabulation").toMatch(/tabIndex=\{0\}/);
     expect(h, "l'étiquette passe par `tt()` — pas de mot neuf hors traduction")
-      .toMatch(/aria-label=\{tt\("Ziehen, um die Grösse anzupassen"\)\}/);
+      .toMatch(/aria-label=\{tt\("Ziehen, um die Größe anzupassen"\)\}/);
     expect(h, "le glissé n'a rien perdu").toMatch(/onMouseDown=\{startResize\}/);
     expect(h).toMatch(/onTouchStart=\{startResize\}/);
     expect(h, "et le clavier est branché").toMatch(/onKeyDown=\{resizeTaste\}/);

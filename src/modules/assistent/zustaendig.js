@@ -24,6 +24,7 @@
 // ============================================================
 import { zustaendigkeitLesen, PROZESS_TEXT, ROLLEN_TEXT } from "../../lib/zustaendigkeit.js";
 import { JOSAN_SCHALTER, josanSchalterAn } from "./josanSchalter.js";
+import { fragenAn } from "../../lib/assistent/wissen/fragen/schalter.js";
 
 /** La vue demandée → le processus du système qualité qui la porte. Une vue
  *  absente n'a pas de processus : c'est un manque, il se dit. */
@@ -78,6 +79,7 @@ export function zustaendigFuer({ ansicht = null, matrixRoh = null } = {}) {
 export function mitZustaendig(vorschlag, { ansicht = null, matrixRoh = null } = {}) {
   if (!vorschlag || !josanSchalterAn(JOSAN_SCHALTER.ZUSTAENDIG)) return vorschlag;
   const z = zustaendigFuer({ ansicht, matrixRoh });
+  if (z.niemand && fragenAn()) return vorschlag;   // S1-FRAGEN : « Niemand zuständig » juste au-dessus de « Zuständig: Verwaltung … » se contredisait
   const zustaendig = z.person
     ? { prozess: z.prozess, personId: z.person.personId, name: z.person.name, rolle: z.person.rolle }
     : { prozess: z.prozess, niemand: true, grund: z.grund };

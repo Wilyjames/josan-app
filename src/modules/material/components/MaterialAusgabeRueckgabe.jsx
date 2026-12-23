@@ -13,7 +13,7 @@
 //  Geschrieben wird hier nichts ; die Sammel-Gesten bleiben in « Material je
 //  Baustelle » (QR-Verfolgung), die Prüfung in deren Prüf-Liste.
 // ============================================================
-import { useMemo } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { oderLuecke } from "../../../lib/planUngelesen.js"; import { useMemo } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { tt } from "../../../i18n.js";
 import { AusgabeRueckgabe, MaAnfragen } from "../../gemeinsam/AusgabeRueckgabe.jsx";
 import { useOrdnung } from "../../gemeinsam/useOrdnung.js"; import { useBerlinJetzt } from "../hooks.js";
@@ -30,7 +30,7 @@ export default function MaterialAusgabeRueckgabe({ mat, weeks = [], week = null,
   if (!ar) return teil === "anfragen" ? null : <div className="empty" role="status">{tt("Wird geladen …")}</div>;
   if (teil === "anfragen") { if (mat.fehler) return null;   // A4 (23.12) : Lager nicht gelesen ≠ « keine Rückgabe wartet » — der Kopf sagt es
     return <MaAnfragen nav={nav} anfragen={ar.maAnfragen} titel="Neue Rückgaben von Mitarbeitern" einheit={["Rückgabe", "Rückgaben"]}
-      leer="Keine eingereichte Rückgabe von Mitarbeitern wartet auf Prüfung." />;
+      leer={oderLuecke("Keine eingereichte Rückgabe von Mitarbeitern wartet auf Prüfung.", ["state:material"])} />;
   }
   return (
     <section className="sec" data-anker="material.ausgabe-rueckgabe">

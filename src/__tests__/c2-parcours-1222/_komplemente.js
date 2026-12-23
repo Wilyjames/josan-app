@@ -4,6 +4,11 @@
 //  Les gardes restent entières : elles comparent le fichier SANS ces ajouts. Aucune ligne ajoutée (sauf ZwillingModulBand.jsx : son enveloppe, 7 lignes, retirée mot pour mot).
 //  Les autres lots du 22.12 posés sur les mêmes fichiers figés sont nommés ici aussi ; dans App.jsx, « Übernehmen » et le Lesejournal ont leur liste dans ohneReiterEmoji (à composer).
 // ============================================================
+import { LAGE_APP } from "../smart-lage-1223/_komplemente.js";   // S5-LAGE (23.12, josan:zwilling_eins_1223, AUS) : sa propre liste fermée
+import { STEUERUNG_APP } from "../zwilling-steuerung-1223/_komplemente.js";   // Z2-STEUERUNG (23.12, zwilling:nach_planspiel_1223, AUS) : sa propre liste fermée
+import { PLANEN_KOMPLEMENTE_APP } from "../../modules/planenSmart/__tests__/_komplemente.js";   // S6-PLANEN 23.12, mêmes règles
+import { TEXTE_APP } from "../texte-1223/_komplemente.js";   // S2-HANDELN (23.12) : cinq textes corrigés
+import { ASSISTENT_FRAGE } from "../smart-assistent-1223/_komplemente.gen.js";   // S1, S2, S7 (23.12) : AssistentFrage.jsx, liste générée
 import { vorAutomatik } from "../c4-abnahme3-1223/_komplemente.js";   // 23.12 : la porte des automates, sa propre liste fermée
 export const PARCOURS_KOMPLEMENTE = Object.freeze({
   "src/legacy/App.jsx": Object.freeze([
@@ -12,6 +17,10 @@ export const PARCOURS_KOMPLEMENTE = Object.freeze({
     ["frischDann(week,()=>dupAusfuehren(bg),(t)=>toast(tt(t),\"warn\"))", "dupAusfuehren(bg)"],
     ["<WirkungAuswahl week={week} bogen={bg} art=\"ueb\" gesperrt={(d)=>!!monatUrteil(d)}/>", ""],
     ["<WirkungAuswahl week={week} bogen={bg} art=\"dup\" gesperrt={(d)=>!!monatSperrt(d)}/>", ""],
+    ...LAGE_APP,
+    ...STEUERUNG_APP,
+    ...PLANEN_KOMPLEMENTE_APP,
+    ...TEXTE_APP,
   ].map((p) => Object.freeze(p))),
   // PLAN 1222 T11 (6b81a9ad37d, « Im Planspiel zeigen » ; planLinkAn AUS : <Band/> seule, la bande d'avant) : l'import, le nom de la bande, l'enveloppe.
   // fix:planspiel_stand_heute_1222 (AUS : heuteLaden rend null) et PLAN 1222 T11 (plan_konzept AUS : planZielDa rend false, l'onglet « zwilling »).
@@ -39,6 +48,9 @@ export const PARCOURS_KOMPLEMENTE = Object.freeze({
     [" import GliedHerkunft from \"../leitstand/GliedHerkunft.jsx\"; import { parcoursAn } from \"../../../lib/parcours1222.js\";   // V2 §4.2 [T11] concept:v2_parcours_1222 (AUS : rien)", ""],
     ["{parcoursAn() ? <GliedHerkunft offen={offen} setOffen={setOffen} zeitraum={zeitraum} setZeitraum={setZeitraum} glieder={kette.glieder} zeitraumName={(k) => (ZEITRAEUME.find((x) => x.key === k) || freiZeitraum(k, heute) || { label: \"anderer Zeitraum\" }).label} /> : null}", ""],
   ].map((p) => Object.freeze(p))),
+  // SMART-JOSAN 23.12.2026 (ordre du Chef ; josan:zwilling_eins_1223 et les clés de S2-HANDELN, AUS) : EIN KOPF (S7), catalogue des questions (S1), Josan handelt (S2).
+  // Liste écrite par scripts/smart-assistent-1223/komplemente.mjs, mot pour mot ; ses paires retirées, le fichier est celui d'avant à l'octet.
+  "src/modules/assistent/components/AssistentFrage.jsx": ASSISTENT_FRAGE,
 });
 
 /** P7-LOHN (23.12.2026) : « Meine Lohnabrechnungen » pas lues ≠ aucune ; l'import du Rechnungsausgang attend la réponse du serveur ;
@@ -69,6 +81,23 @@ export const ohneP7Vorhandene = (pfad, quelle) => (P7_KOMPLEMENTE[pfad] || []).r
 /** MA-3 · MEINE SACHEN (23.12.2026, c4/ma-sachen-1223) : corrections SANS clé des écrans du Mitarbeiter, prouvées par ma-profil/__tests__/ma-sachen-1223.
  *  Absente (révision d'avant), une paire ne retire rien ; trouvée deux fois, elle lève. */
 export const MA3_APP = Object.freeze([
+  // MA-3, 23.12 : « nicht geladen » au lieu de « nichts da » (lib/planUngelesen.js), à retirer d'abord
+  Object.freeze(["PlanUngelesenBand from \"../components/PlanUngelesenBand.jsx\"; import { heuteZeigenSetzen, keineWocheText, planWochenFehlen, wocheNichtGelesen, WOCHE_NICHT_GELADEN_TEXT } from \"../lib/planUngelesen.js\"; import ", ""]),
+  Object.freeze(["if(planWochenFehlen([]))return <PlanUngelesenBand/>;", ""]),
+  Object.freeze(["}>{tt(keineWocheText()", "}>{tt(\"Keine Woche vorhanden.\""]),
+  Object.freeze(["heuteZeigenSetzen(()=>{const j=weekIndexForDate({weeks:(frisch.current&&frisch.current.weeks)||[]},today0());if(j>=0)setWi(j);});", ""]),
+  Object.freeze(["if(wocheNichtGelesen(w.tag)){toast(tt(WOCHE_NICHT_GELADEN_TEXT),\"warn\");return \"frage\";}   // MA-3 23.12 : eine nicht gelesene Woche wird nie leer angelegt", ""]),
+  Object.freeze(["if(wocheNichtGelesen(w.tag)){toast(tt(WOCHE_NICHT_GELADEN_TEXT),\"warn\");return;}", ""]),
+  Object.freeze(["<PlanUngelesenBand weeks={data.weeks}>", ""]),
+  Object.freeze(["</PlanUngelesenBand>", ""]),
+  Object.freeze(["if(!week&&planWochenFehlen([]))return <Empty>{tt(keineWocheText())}</Empty>;", ""]),
+  Object.freeze(["n<Empty>{tt(keineWocheText()", "n<Empty>{tt(\"Keine Woche vorhanden.\""]),
+  Object.freeze(["v>:<Empty>{tt(keineWocheText()", "v>:<Empty>{tt(\"Keine Woche vorhanden.\""]),
+  Object.freeze(["/>:<Empty>{tt(keineWocheText()", "/>:<Empty>{tt(\"Keine Woche vorhanden.\""]),
+  Object.freeze(["&<Empty>{tt(keineWocheText()", "&<Empty>{tt(\"Keine Woche vorhanden.\""]),
+  Object.freeze(["eamZiel({dispo:true});setT", ""]),
+  Object.freeze(["te onTeam={zuTeam} ", "te "]),
+  Object.freeze([" {tt(\"Tippe oben an, was du brauchst. Hier siehst du dann die Antwort.\")}", ""]),
   Object.freeze([" import MaSonstigeKurz from \"../modules/antraege/components/MaSonstigeKurz.jsx\";", ""]),
   Object.freeze([":null}<MaSonstigeKurz me={me} mitarbeiter={data.stammdaten.mitarbeiter} onOeffnen={setBereich} leer={meine.length?null:<Empty quelle={[\"state:antraege\",\"state:sonstige_antraege\"]}>{tt(\"Noch keine Anträge.\")}</Empty>}/>", ":<Empty quelle={[\"state:antraege\",\"state:sonstige_antraege\"]}>{tt(\"Noch keine Anträge.\")}</Empty>}"]),
   Object.freeze(["useEffect(()=>{setFehler(\"\");},[von,bis,detail,betrag]);", ""]),
@@ -77,6 +106,19 @@ export const MA3_APP = Object.freeze([
 
 /** MA-3 (même lot) : ProfilMaquette.jsx, mot pour mot. */
 export const MA3_PROFIL = Object.freeze([
+  // MA-3, 23.12 : « nicht geladen » au lieu de « nichts da » (lib/planUngelesen.js), à retirer d'abord
+  Object.freeze([" } from \"../lohn/meineAbrechnungen.js\"; import { NichtGeladen } from \"../ma-design/NichtGeladen.jsx\"; import { lohnStand, verfNichtGeladen } from \"../ma-design/nichtGeladenStand.js\";   // MA-3 (23.12) : nicht geladen ≠ nichts da", ", abrechnungenUngelesen, ABRECHNUNGEN_UNGELESEN_TEXT } from \"../lohn/meineAbrechnungen.js\";"]),
+  Object.freeze(["onTeam = null, ", ""]),
+  Object.freeze(["undefined);   // MA-3 (23.12) : undefined = wird geladen", "null); const [lohnGefragt, setLohnGefragt] = useState(false);"]),
+  Object.freeze(["setVomServer(r); }).catch(() => { if (lebt) setVomServer(null", "{ setVomServer(r); setLohnGefragt(true); } }).catch(() => { if (lebt) setLohnGefragt(true"]),
+  Object.freeze([" const lohnLage = viewAs ? \"da\" : lohnStand(vomServer, meine.length);", ""]),
+  Object.freeze(["{l.fileId ? null : <span className=\"mx-mst p\" data-wert=\"ohne-datei\" style={{ whiteSpace: \"normal\", display: \"inline-block\" }}>{tt(\"Datei nicht mehr vorhanden\")}</span>}", ""]),
+  Object.freeze(["null}{!l.fileId && onTeam && !viewAs && !nurLesen ? <button className=\"mx-mini\" data-anker=\"ma-lohn-nachfragen\" onClick={() => onTeam(\"lohn\")}>{tt(\"Nachfragen\")}</button> : null", "<span className=\"mx-mst p\" data-wert=\"ohne-datei\">{tt(\"Datei nicht mehr vorhanden\")}</span>"]),
+  Object.freeze(["lohnLage === \"laedt\" ? <div className=\"mx-none\">{tt(\"Wird geladen …\")}</div> : lohnLage === \"fehlt\" ? <NichtGeladen was=\"lohn\" onErneut={() => meineLohnabrechnungen().then(setVomServer)} /> : <div className=\"mx-none\">{", "<div className=\"mx-none\">{!viewAs && abrechnungenUngelesen({ gefragt: lohnGefragt, vomServer, anzahl: meine.length }) ? tt(ABRECHNUNGEN_UNGELESEN_TEXT) : "]),
+  Object.freeze(["> : <span className=\"mx-mst p\" data-wert=\"ohne-datei\" style={{ whiteSpace: \"normal\", display: \"inline-block\" }}", "> : <span className=\"mx-mst p\" data-wert=\"ohne-datei\""]),
+  Object.freeze(["(leseFehlerFuer([\"state:qualis\"]) ? <NichtGeladen was=\"nachweise\" quelle=\"state:qualis\" /> : <div className=\"mx-none\">{tt(\"Deine Nachweise werden geladen …\")}</div>)", "<div className=\"mx-none\">{tt(QUALIS_UNGELESEN_TEXT)}</div>"]),
+  Object.freeze(["{verfNichtGeladen(verf, me.id) ? <div className=\"mx-pfs-b\"><NichtGeladen was=\"verfuegbarkeit\" quelle=\"state:verf\" /></div> : ", ""]),
+  Object.freeze(["\n      </div>}", "\n      </div>"]),
   Object.freeze([", DOK_UNLESBAR", ""]),
   Object.freeze([" import { NICHTS_GEAENDERT_TEXT, pushGrundText, meldungTag } from \"./profilTexte1223.js\";   // MA-3 (23.12)", ""]),
   Object.freeze(["{ fehlerZeigen: true }", ""]),
@@ -299,6 +341,16 @@ export const A6_APP = Object.freeze([
   Object.freeze(["onatlich\"):anzeigeTag(a.datum)}</span>", "onatlich\"):a.datum}</span>"]),
   Object.freeze(["selM:selW}.csv`,\"\\uFEFF\"+csvDeutsch(out),\"text/csv\")", "selM:selW}.csv`,\"\\uFEFF\"+out,\"text/csv\")"]),
   Object.freeze(["const csv=()=>{const esc=(x)=>'\"'+String(x??\"\").replace(/^(?=[=+@])/,\"'\").replace(", "const csv=()=>{const esc=(x)=>'\"'+String(x??\"\").replace("]),
+  Object.freeze(["import { lohnKarteFiche, lohnKarteZeile, lohnKartePrueflinge } from \"../modules/lohn/lohnGruppeMaId.js\"; import { grundlageFragen, FREIGEGEBEN_SPALTE } from \"../modules/lohn/grundlageFreigabe.js\";", "import { lohnKarteFiche, lohnKarteZeile, lohnKartePrueflinge } from \"../modules/lohn/lohnGruppeMaId.js\";"]),
+  Object.freeze(["    const fg=await grundlageFragen(rows,mk,sd,tt(\"CSV exportieren\"),frage);if(!fg)return;const ntAn=Object.values(rows).some(v=>+v.nachtraege>0); let out=\"Mitarbeiter;", "    const ntAn=Object.values(rows).some(v=>+v.nachtraege>0); let out=\"Mitarbeiter;"]),
+  Object.freeze(["+VERMERK_SPALTEN+\";\"+FREIGEGEBEN_SPALTE+\"\\n\";", "+VERMERK_SPALTEN+\"\\n\";"]),
+  Object.freeze(["[String(+v.nachtraege||0)]:[]),vm,fg.wort(v)].join(\";\")+\"\\n\";});", "[String(+v.nachtraege||0)]:[]),vm].join(\";\")+\"\\n\";});"]),
+  Object.freeze(["{frage,toast})))return;if(!(await grundlageFragen(rows,mk,sd,tt(\"DATEV-Export\"),frage)))return;const vm=await vermerkFuerExport();   /* F2", "{frage,toast})))return;const vm=await vermerkFuerExport();   /* F2"]),
+  Object.freeze([" import { MonatInfo, EingangInfo } from \"../modules/statistik/components/ZahlenInfo.jsx\";", ""]),
+  Object.freeze(["    <MonatInfo zeitraum={mode===\"quartal\"?tt(\"Alle geladenen Wochen\"):monthLabel(mk)} liste={list} plan={mode===\"quartal\"?monatsQuelle:monatsQuelle.filter(e=>monthKey(e.date)===mk)} agg={agg} istVon={monatIstAn()?istVonQuelle(befund,ist):null} drole={drole} goto={goto} lohn={kannLohn?()=>goto(\"lohnauto\",{tab:\"monat\",monat:mk}):null}><div className=\"kpis big\">", "    <div className=\"kpis big\">"]),
+  Object.freeze(["    </div></MonatInfo>", "    </div>"]),
+  Object.freeze(["        <EingangInfo zeitraum={label} zeilen={()=>rowsB.map(r=>({...r,rechnr:clean((((data.weeks[r.wi]||{}).blocks||[])[r.bi]||{}).rechnr||\"\")}))} eingegangen={sum.ein} registerDa={!!(rechnreg&&rechnreg.stand)} drole={drole} goto={goto}><div className=\"kpis\">", "        <div className=\"kpis\">"]),
+  Object.freeze(["        </div></EingangInfo>", "        </div>"]),
 ]);
 /** La PREMIÈRE écriture de deux mots (lot 1), réécrite au lot 3 : seulement dans les commits d'avant. */
 const A6_ERST = Object.freeze([
@@ -310,19 +362,26 @@ const A5_ERST = Object.freeze([
   Object.freeze(['onOpen={(n)=>oeffneZiel(sicheresZiel(n,{art:"dispo",drole,menu:allow}))}', 'onOpen={(n)=>oeffneZiel(sicheresZiel(n,{art:"dispo",drole}))}']),
 ]);
 /** Le fichier sans les ajouts de ce lot. Un fichier hors de la liste est rendu tel quel. */
-export function vorParcours(pfad, quelle, { p7 = true } = {}) {
+export function vorParcours(pfad, quelle, { p7 = true, ohnePlanen = false, liste = PARCOURS_KOMPLEMENTE[pfad] || [] } = {}) {   // ohnePlanen : une révision d'AVANT S6-PLANEN (23.12) ; `liste` : les paires que porte une révision plus ancienne (ma-optionen)
   let s = vorAutomatik(pfad, quelle);
   if (pfad === "src/styles.js") {   // CSS-SOCLE (23.12) : lignes entières de CSS_STYLES, une fois chacune ou absentes (fichier d'avant)
     const z = s.split("\n");
     for (const [neu, alt] of CSS_STYLES) { const n = z.filter((x) => x === neu).length; if (n > 1) throw new Error(`NON PROUVÉ : styles.js : ligne trouvée ${n} fois`); if (n) z[z.indexOf(neu)] = alt; }
     s = z.join("\n");
   }
-  for (const [neu, alt] of [...(PARCOURS_KOMPLEMENTE[pfad] || []), ...((p7 && P7_KOMPLEMENTE[pfad]) || [])]) {
+  // MA-3 a récrit les lignes de P7 dans le Profil : ses paires se retirent AVANT celles de P7 (réunion c4/app-gesamt-1223)
+  if (pfad === "src/modules/ma-profil/ProfilMaquette.jsx") for (const [neu, alt] of MA3_PROFIL) {
+    const n = s.split(neu).length - 1;
+    if (n > 1) throw new Error(`NON PROUVÉ : ${pfad} : complément MA-3 trouvé ${n} fois : ${neu.slice(0, 80)}`);
+    if (n === 1) s = s.replace(neu, () => alt);
+  }
+  for (const [neu, alt] of [...liste, ...((p7 && P7_KOMPLEMENTE[pfad]) || [])]) {
+    if (ohnePlanen && [...PLANEN_KOMPLEMENTE_APP, ...TEXTE_APP].some((p) => p[0] === neu)) continue;
     const n = s.split(neu).length - 1;
     if (n !== 1) throw new Error(`NON PROUVÉ : ${pfad} : complément trouvé ${n} fois : ${neu.slice(0, 80)}`);
     s = s.replace(neu, () => alt);
   }
-  for (const [neu, alt] of pfad === "src/legacy/App.jsx" ? [...SPERRE_APP, ...A6_APP, ...A6_ERST, ...A1_APP, ...MA_APP, ...LN_APP, ...A5_APP, ...A5_ERST, ...A2_APP, ...A3_APP, ...MA3_APP] : pfad === "src/modules/ma-profil/ProfilMaquette.jsx" ? MA3_PROFIL : []) {
+  for (const [neu, alt] of pfad === "src/legacy/App.jsx" ? [...SPERRE_APP, ...A6_APP, ...A6_ERST, ...A1_APP, ...MA_APP, ...LN_APP, ...A5_APP, ...A5_ERST, ...A2_APP, ...A3_APP, ...MA3_APP] : false ? MA3_PROFIL : []) {
     const n = s.split(neu).length - 1;
     if (n > 1) throw new Error(`NON PROUVÉ : ${pfad} : complément A1 trouvé ${n} fois : ${neu.slice(0, 80)}`);
     if (n === 1) s = s.replace(neu, () => alt);

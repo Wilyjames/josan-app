@@ -1069,7 +1069,7 @@ export default function DiagnoseView(props) {
         // du module `abschluss` mesurent l'absence pour dire qu'un profil n'a
         // pas le droit — une ligne d'explication ne le recopie pas.
         + "\n" + "🔒 " + tt("Monat geschlossen") + " → " + tt("offen")
-        + "\n" + tt("Vorher wird ein vollständiges Backup angelegt — der Reset ist darüber umkehrbar.")
+        + "\n" + tt("Vorher wird eine vollständige Sicherung angelegt; damit lässt sich das Zurücksetzen rückgängig machen.")
         + "\n" + tt("Ohne dieses Backup ist der Schritt unwiderruflich.")
         + "\n" + tt("Die App startet danach leer."),
       eingabe: { label: tt("Grund (Pflicht)"), pflicht: true },

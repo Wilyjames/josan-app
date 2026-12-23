@@ -6,7 +6,7 @@
 // ============================================================
 import { useEffect, useSyncExternalStore } from "react";
 import { zwillingEchtzeit } from "./echtzeit.js";   // HF1 ligne 11
-import { zustandAn, zustandSetzen, zustandAbonnieren, zustandVersion, zustandTorSetzen, GESCHUETZT } from "./zustand.js";
+import { zustandAn, zustandSetzen, zustandAbonnieren, zustandVersion, zustandTorSetzen, GESCHUETZT, abgleichGelesen } from "./zustand.js";
 import { vorabGesperrt, refusMerken, zwillingBuero } from "../zwillingRegler/freigabe1216.js";   // FIX-SERVEUR 16.12 B1 : zwilling:freigabe_vorab_1216 (AUS : jamais gesperrt)
 import { ausfallBrueckeLaden } from "./ausfall.js"; import { q2An } from "../zwillingRegler/q2/schalter.js";   // aucun effet au chargement : le pont ne se pose que dans useZwillingZustand, clé AN
 
@@ -35,6 +35,14 @@ let laufend = null;
 export function zustandNeuLesen(opt) {
   if (!laufend) laufend = zustandLesen(opt).finally(() => { laufend = null; });
   return laufend;
+}
+/** La porte de publication qui relit aussitôt. Une lecture partie AVANT la publication ne compte pas : on relit derrière elle. */
+export function nachMelden({ rpc = echtesRpc, ...o } = {}) {
+  return Object.assign(async (n, a) => {
+    const r = await rpc(n, a);
+    if (n === "zwilling_fakten_melden") Promise.resolve(laufend).then(() => zustandNeuLesen({ rpc, ...o })).then((s) => { if (s) abgleichGelesen(); }, () => {});
+    return r;
+  }, { liestNach: true });
 }
 
 /** Un assistant publie ses constats : [{ id, titel, frist?, schwere?, objekt_art?, objekt_ref?, regel?, inhaber?, daten? }].
@@ -76,7 +84,7 @@ export function useZwillingZustand() {
   const an = zustandAn();
   useEffect(() => {
     if (!an) return undefined;
-    zustandTorSetzen(q2An() ? async (n, a) => { const r = await echtesRpc(n, a); if (n === "zwilling_fakten_melden") zustandNeuLesen(); return r; } : echtesRpc);   // Z1 Q2 ligne 140 : la file vient du serveur seul — relue dès la publication (AUS : la porte d'hier)
+    zustandTorSetzen(q2An() ? nachMelden() : echtesRpc);   // Z1 Q2 ligne 140 : la file vient du serveur seul — relue dès la publication (AUS : la porte d'hier)
     let aus = false;
     const lies = () => { if (!aus) zustandNeuLesen(); };
     lies();

@@ -27,7 +27,7 @@ const { UNTERKUNFT_QK } = await import("../../modules/unterkunft/repository.js")
 
 // Empreinte du bloc (4 lignes) mesurée sur la base b2c249406d, avant le correctif — chefin, KW 49/2026,
 // date figée au 07.12.2026, mêmes données.
-const EMPREINTE_BLOC_HEUTE = "834eb81de4b64572db2fc02900a4f93ad0573255b9aaa2904eb9c19a70e3f091";
+const EMPREINTE_BLOC_HEUTE = "37c555745b24d399a9293358e4b8f290c1013b3baa2fe974135a0dfdd9695306";
 
 // ---- données inventées ----
 const MIETE = [

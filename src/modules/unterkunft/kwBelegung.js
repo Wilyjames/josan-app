@@ -145,7 +145,7 @@ export function kwBelegung({ kw, unterkuenfte = [], zuordnungen = [], weeks = []
       eingeplant: [], mitBett: [], ohneBett: [], pruefen: [], ohneBedarf: [] };
     b.eingeplant.push(p.name);
     if (stufe === "vorhanden") b.mitBett.push(p.name);
-    else if (stufe === "fehlt") { b.ohneBett.push(p.name); konflikte.push({ art: "ohne_bett", name: p.name, text: `${p.name} (${p.baustelle}): kein Bett ${ohneTage.length} Nacht/Nächte` }); }
+    else if (stufe === "fehlt") { b.ohneBett.push(p.name); konflikte.push({ art: "ohne_bett", name: p.name, text: `${p.name} (${p.baustelle}): ${ohneTage.length === 1 ? "eine Nacht" : `${ohneTage.length} Nächte`} ohne Bett` }); }
     else if (stufe === "pruefung") b.pruefen.push(p.name);
     else b.ohneBedarf.push(p.name);
     je.set(p.baustelle.toLowerCase(), b);

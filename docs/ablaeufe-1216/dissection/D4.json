@@ -2718,7 +2718,7 @@
    "id": "verwaltung.psaAusgabeUnterschreiben",
    "titre_de": "PSA-Ausgabe quittieren (Unterschrift)",
    "appels": [
-    "src/modules/ma/PsaAusgabeUnterschreiben.jsx:49",
+    "src/modules/ma/PsaAusgabeUnterschreiben.jsx:50",
     "src/modules/verwaltung/psaAusgabe.js:130"
    ],
    "ecrit": [
@@ -2727,7 +2727,7 @@
      "cible": "psa_ausgabe_unterschreiben (psa_ausgaben.unterschrieben_am/von, unterschrift_sid)"
     }
    ],
-   "ecran": "Profil Mitarbeiter › PSA erhalten (src/modules/ma/PsaAusgabeUnterschreiben.jsx:49)",
+   "ecran": "Profil Mitarbeiter › PSA erhalten (src/modules/ma/PsaAusgabeUnterschreiben.jsx:50)",
    "bouton": "✍ Erhalt bestätigen und unterschreiben",
    "declencheur": "clic",
    "suivants": [],
@@ -3816,8 +3816,8 @@
    "id": "statistik.datevEinstellungenSetzen",
    "titre_de": "DATEV-Einstellungen (Buchungsstapel) speichern",
    "appels": [
-    "src/modules/statistik/components/DatevEinstellungen.jsx:37",
-    "src/modules/statistik/components/DatevEinstellungen.jsx:69",
+    "src/modules/statistik/components/DatevEinstellungen.jsx:40",
+    "src/modules/statistik/components/DatevEinstellungen.jsx:72",
     "src/modules/statistik/repository.js:996",
     "src/modules/statistik/components/StatistikBereich.jsx:1273",
     "src/modules/statistik/repository.js:978",
@@ -5293,12 +5293,12 @@
    "id": "notifications.maMeldungSenden",
    "titre_de": "Meldung an die Dispo senden (Absage, Notfall, Problem)",
    "appels": [
-    "src/modules/maDesign2/plan/planGesten.js:54",
-    "src/modules/maDesign2/plan/planGesten.js:78",
+    "src/modules/maDesign2/plan/planGesten.js:68",
+    "src/modules/maDesign2/plan/planGesten.js:92",
     "src/modules/ma/MaPlan.jsx:313",
-    "src/modules/notifications/maMeldung.js:206",
-    "src/modules/notifications/maMeldung.js:171",
-    "src/modules/notifications/maMeldung.js:161"
+    "src/modules/notifications/maMeldung.js:207",
+    "src/modules/notifications/maMeldung.js:172",
+    "src/modules/notifications/maMeldung.js:162"
    ],
    "ecrit": [
     {
@@ -5306,7 +5306,7 @@
      "cible": "glocke_senden vers la Dispo (sende / sendeAlle)"
     }
    ],
-   "ecran": "Plan MA src/modules/maDesign2/plan/planGesten.js:54 ; MaPlan src/modules/ma/MaPlan.jsx:313",
+   "ecran": "Plan MA src/modules/maDesign2/plan/planGesten.js:68 ; MaPlan src/modules/ma/MaPlan.jsx:313",
    "declencheur": "clic",
    "profil": "mitarbeiter",
    "droit": "supabase/migrations/20261208026100_glocke_umleitung_konto_inaktiv.sql:94 (ma:* seulement vers la disposition)",
@@ -5314,7 +5314,7 @@
     {
      "art": "glocke",
      "typ": "absage/notfall/problem",
-     "ou": "src/modules/notifications/maMeldung.js:206"
+     "ou": "src/modules/notifications/maMeldung.js:207"
     }
    ],
    "lot": "notifications"
@@ -6071,8 +6071,8 @@
    "id": "chat.alleSenden",
    "titre_de": "Nachricht an „Alle Mitarbeiter“ senden",
    "appels": [
-    "src/modules/chat/components/AlleMitarbeiterKanal.jsx:96",
-    "src/modules/chat/components/AlleMitarbeiterKanal.jsx:199",
+    "src/modules/chat/components/AlleMitarbeiterKanal.jsx:99",
+    "src/modules/chat/components/AlleMitarbeiterKanal.jsx:203",
     "src/modules/chat/alleKanal.js:65",
     "src/modules/chat/teamRechte.js:43",
     "src/modules/chat/teamRechte.js:64",
@@ -6084,7 +6084,7 @@
      "cible": "team_alle_senden / team_alle_zitat_senden (team_alle_nachrichten)"
     }
    ],
-   "ecran": "AlleMitarbeiterKanal (src/modules/chat/components/AlleMitarbeiterKanal.jsx:39)",
+   "ecran": "AlleMitarbeiterKanal (src/modules/chat/components/AlleMitarbeiterKanal.jsx:40)",
    "declencheur": "clic",
    "profil": "mitarbeiter",
    "droit": "serveur team_alle_mitglied (tout compte actif disposition ou mitarbeiter, hors compte de test) supabase/migrations/20261108202200_team_t2i_alle_mitarbeiter.sql:64 ; écran darfSchreiben = membre et pas nurLesen src/modules/chat/alleKanal.js:40 — aucun droit de rôle vérifié (geste ouvert à tout membre)",
@@ -6106,9 +6106,9 @@
    "id": "chat.alleGratulieren",
    "titre_de": "Geburtstagsglückwunsch in „Alle“ senden",
    "appels": [
-    "src/modules/chat/components/AlleMitarbeiterKanal.jsx:123",
-    "src/modules/chat/components/AlleMitarbeiterKanal.jsx:124",
+    "src/modules/chat/components/AlleMitarbeiterKanal.jsx:126",
     "src/modules/chat/components/AlleMitarbeiterKanal.jsx:127",
+    "src/modules/chat/components/AlleMitarbeiterKanal.jsx:130",
     "src/modules/chat/components/GeburtstagKarte.jsx:25",
     "src/modules/chat/teamRechte.js:64"
    ],
@@ -6133,7 +6133,7 @@
    "id": "chat.alleGelesen",
    "titre_de": "„Alle“-Nachrichten als gelesen markieren",
    "appels": [
-    "src/modules/chat/components/AlleMitarbeiterKanal.jsx:65",
+    "src/modules/chat/components/AlleMitarbeiterKanal.jsx:66",
     "src/modules/chat/teamRechte.js:69"
    ],
    "ecrit": [
@@ -6142,7 +6142,7 @@
      "cible": "team_alle_gelesen_setzen (team_alle_gelesen)"
     }
    ],
-   "ecran": "AlleMitarbeiterKanal (src/modules/chat/components/AlleMitarbeiterKanal.jsx:62)",
+   "ecran": "AlleMitarbeiterKanal (src/modules/chat/components/AlleMitarbeiterKanal.jsx:63)",
    "declencheur": "ouverture d'écran",
    "profil": "mitarbeiter",
    "droit": "serveur team_alle_mitglied (tout compte actif disposition ou mitarbeiter, hors compte de test) supabase/migrations/20261108202200_team_t2i_alle_mitarbeiter.sql:64 ; écran darfSchreiben = membre et pas nurLesen src/modules/chat/alleKanal.js:40 — aucun droit de rôle vérifié (geste ouvert à tout membre) ; jamais en nurLesen (l.65)",
@@ -6157,8 +6157,8 @@
    "id": "chat.alleZurueckziehen",
    "titre_de": "Eigene „Alle“-Nachricht zurückziehen",
    "appels": [
-    "src/modules/chat/components/AlleMitarbeiterKanal.jsx:136",
-    "src/modules/chat/components/AlleMitarbeiterKanal.jsx:155",
+    "src/modules/chat/components/AlleMitarbeiterKanal.jsx:139",
+    "src/modules/chat/components/AlleMitarbeiterKanal.jsx:158",
     "src/modules/chat/teamRechte.js:70"
    ],
    "ecrit": [
@@ -6167,7 +6167,7 @@
      "cible": "team_alle_zurueckziehen"
     }
    ],
-   "ecran": "AlleMitarbeiterKanal › Bulle (src/modules/chat/components/AlleMitarbeiterKanal.jsx:154)",
+   "ecran": "AlleMitarbeiterKanal › Bulle (src/modules/chat/components/AlleMitarbeiterKanal.jsx:157)",
    "declencheur": "clic",
    "profil": "mitarbeiter",
    "droit": "serveur team_alle_mitglied (tout compte actif disposition ou mitarbeiter, hors compte de test) supabase/migrations/20261108202200_team_t2i_alle_mitarbeiter.sql:64 ; écran darfSchreiben = membre et pas nurLesen src/modules/chat/alleKanal.js:40 — aucun droit de rôle vérifié (geste ouvert à tout membre) ; auteur seul (n.mein, l.154)",
@@ -8589,10 +8589,10 @@
     "src/modules/dateien/components/BaustellenPostfach.jsx:396",
     "src/modules/dateien/components/BaustellenPostfach.jsx:400",
     "src/modules/dateien/logic.js:544",
-    "src/modules/dateien/components/BaustellenPostfach.jsx:1737",
-    "src/modules/dateien/components/BaustellenPostfach.jsx:1758",
-    "src/modules/dateien/components/BaustellenPostfach.jsx:1760",
-    "src/modules/dateien/components/BaustellenPostfach.jsx:1761"
+    "src/modules/dateien/components/BaustellenPostfach.jsx:1738",
+    "src/modules/dateien/components/BaustellenPostfach.jsx:1759",
+    "src/modules/dateien/components/BaustellenPostfach.jsx:1761",
+    "src/modules/dateien/components/BaustellenPostfach.jsx:1762"
    ],
    "ecrit": [
     {
@@ -8670,8 +8670,8 @@
    "titre_de": "Tankbeleg im Baustellen-Postfach hochladen und zuordnen",
    "appels": [
     "src/modules/dateien/components/BaustellenPostfach.jsx:490",
-    "src/modules/dateien/components/BaustellenPostfach.jsx:1711",
-    "src/modules/dateien/components/BaustellenPostfach.jsx:1718",
+    "src/modules/dateien/components/BaustellenPostfach.jsx:1712",
+    "src/modules/dateien/components/BaustellenPostfach.jsx:1719",
     "src/modules/dateien/components/BaustellenPostfach.jsx:495"
    ],
    "ecrit": [
@@ -8694,7 +8694,7 @@
     "dateien.tankbelegEntfernen"
    ],
    "profil": "kraftstoff",
-   "droit": "src/modules/dateien/components/BaustellenPostfach.jsx:87 (DARF_TANK) ; src/modules/dateien/components/BaustellenPostfach.jsx:283 rechtOderStandard(\"sonder.postfach_tankbeleg\") ; second Beleg : darfDoppelbelegFreigeben src/modules/dateien/components/BaustellenPostfach.jsx:1713 ; src/lib/roles.js:1255 (kraftstoff)",
+   "droit": "src/modules/dateien/components/BaustellenPostfach.jsx:87 (DARF_TANK) ; src/modules/dateien/components/BaustellenPostfach.jsx:283 rechtOderStandard(\"sonder.postfach_tankbeleg\") ; second Beleg : darfDoppelbelegFreigeben src/modules/dateien/components/BaustellenPostfach.jsx:1714 ; src/lib/roles.js:1255 (kraftstoff)",
    "doutes": "Le DOPPELBELEG refusé sonne chez le Kraftstoff-Manager côté repository (commentaire l.1707) — non vérifié dans ce lot.",
    "lot": "dateien"
   },
@@ -8764,8 +8764,8 @@
    "id": "dateien.fotoLoeschen",
    "titre_de": "Baustellen-Foto in den Papierkorb legen",
    "appels": [
-    "src/modules/dateien/components/BaustellenPostfach.jsx:967",
-    "src/modules/dateien/components/BaustellenPostfach.jsx:990",
+    "src/modules/dateien/components/BaustellenPostfach.jsx:968",
+    "src/modules/dateien/components/BaustellenPostfach.jsx:991",
     "src/modules/dateien/repository.js:483",
     "src/modules/dateien/repository.js:524",
     "src/modules/dateien/repository.js:802"
@@ -8780,14 +8780,14 @@
      "cible": "statusEntfernen (state:dateien_status)"
     }
    ],
-   "ecran": "BaustellenPostfach › Fotos (src/modules/dateien/components/BaustellenPostfach.jsx:1529)",
+   "ecran": "BaustellenPostfach › Fotos (src/modules/dateien/components/BaustellenPostfach.jsx:1530)",
    "bouton": "🗑 entfernen",
    "suivants": [
     "dateien.fotoWiederherstellen",
     "dateien.statusEntfernen"
    ],
    "profil": "einsatzleiter",
-   "droit": "src/modules/dateien/components/BaustellenPostfach.jsx:1543 (canFoto && kannSchreiben) ; src/modules/dateien/components/BaustellenPostfach.jsx:739 nichtSchreiben ; porte src/modules/dateien/repository.js:464 darfDateien",
+   "droit": "src/modules/dateien/components/BaustellenPostfach.jsx:1544 (canFoto && kannSchreiben) ; src/modules/dateien/components/BaustellenPostfach.jsx:739 nichtSchreiben ; porte src/modules/dateien/repository.js:464 darfDateien",
    "doutes": "korbOhneFantome (l.802) est le nettoyage d'un rejeu croisé, rangé ici.",
    "lot": "dateien"
   },
@@ -8815,8 +8815,8 @@
    "id": "dateien.fotoWiederherstellen",
    "titre_de": "Baustellen-Foto aus dem Papierkorb zurückholen",
    "appels": [
-    "src/modules/dateien/components/BaustellenPostfach.jsx:1018",
-    "src/modules/dateien/components/BaustellenPostfach.jsx:1025",
+    "src/modules/dateien/components/BaustellenPostfach.jsx:1019",
+    "src/modules/dateien/components/BaustellenPostfach.jsx:1026",
     "src/modules/dateien/repository.js:588",
     "src/modules/dateien/repository.js:603",
     "src/modules/dateien/repository.js:604"
@@ -8827,11 +8827,11 @@
      "cible": "state:baustellenfotos + state:baustellenfotos_papierkorb"
     }
    ],
-   "ecran": "BaustellenPostfach › Fotos › Papierkorb (src/modules/dateien/components/BaustellenPostfach.jsx:1578)",
+   "ecran": "BaustellenPostfach › Fotos › Papierkorb (src/modules/dateien/components/BaustellenPostfach.jsx:1579)",
    "bouton": "↩ Wiederherstellen",
    "suivants": [],
    "profil": "einsatzleiter",
-   "droit": "src/modules/dateien/components/BaustellenPostfach.jsx:1588 (canFoto && kannSchreiben) ; porte src/modules/dateien/repository.js:574 darfDateien",
+   "droit": "src/modules/dateien/components/BaustellenPostfach.jsx:1589 (canFoto && kannSchreiben) ; porte src/modules/dateien/repository.js:574 darfDateien",
    "lot": "dateien"
   },
   {
@@ -8858,8 +8858,8 @@
    "id": "dateien.fotoVerschieben",
    "titre_de": "Baustellen-Foto in ein anderes Postfach verschieben",
    "appels": [
-    "src/modules/dateien/components/BaustellenPostfach.jsx:1053",
-    "src/modules/dateien/components/BaustellenPostfach.jsx:1065",
+    "src/modules/dateien/components/BaustellenPostfach.jsx:1054",
+    "src/modules/dateien/components/BaustellenPostfach.jsx:1066",
     "src/modules/dateien/repository.js:685"
    ],
    "ecrit": [
@@ -8868,11 +8868,11 @@
      "cible": "state:baustellenfotos (deux Kästen)"
     }
    ],
-   "ecran": "BaustellenPostfach › Fotos (src/modules/dateien/components/BaustellenPostfach.jsx:1546)",
+   "ecran": "BaustellenPostfach › Fotos (src/modules/dateien/components/BaustellenPostfach.jsx:1547)",
    "bouton": "↪ verschieben / Verschieben",
    "suivants": [],
    "profil": "einsatzleiter",
-   "droit": "src/modules/dateien/components/BaustellenPostfach.jsx:1546 (canFoto && kannSchreiben) ; porte src/modules/dateien/repository.js:667 darfDateien",
+   "droit": "src/modules/dateien/components/BaustellenPostfach.jsx:1547 (canFoto && kannSchreiben) ; porte src/modules/dateien/repository.js:667 darfDateien",
    "lot": "dateien"
   },
   {
@@ -8886,10 +8886,10 @@
    "id": "dateien.lnEntfernen",
    "titre_de": "Leistungsnachweise einer Baustelle entfernen",
    "appels": [
-    "src/modules/dateien/components/BaustellenPostfach.jsx:1083",
-    "src/modules/dateien/components/BaustellenPostfach.jsx:1101",
-    "src/modules/dateien/components/BaustellenPostfach.jsx:1105",
-    "src/modules/dateien/components/BaustellenPostfach.jsx:1106"
+    "src/modules/dateien/components/BaustellenPostfach.jsx:1084",
+    "src/modules/dateien/components/BaustellenPostfach.jsx:1102",
+    "src/modules/dateien/components/BaustellenPostfach.jsx:1106",
+    "src/modules/dateien/components/BaustellenPostfach.jsx:1107"
    ],
    "ecrit": [
     {
@@ -8901,13 +8901,13 @@
      "cible": "plan:week:<tag> ln=\"\" (planSchreiben)"
     }
    ],
-   "ecran": "BaustellenPostfach › Leistungsnachweise & Rechnung (src/modules/dateien/components/BaustellenPostfach.jsx:1373)",
+   "ecran": "BaustellenPostfach › Leistungsnachweise & Rechnung (src/modules/dateien/components/BaustellenPostfach.jsx:1374)",
    "bouton": "🗑 LN entfernen",
    "suivants": [
     "dateien.lnHochladen"
    ],
    "profil": "lnb",
-   "droit": "src/modules/dateien/components/BaustellenPostfach.jsx:1392 (canLn && kannSchreiben) ; src/modules/dateien/components/BaustellenPostfach.jsx:957 rechtOderStandard(\"sonder.postfach_ln\") ; src/lib/roles.js:1159",
+   "droit": "src/modules/dateien/components/BaustellenPostfach.jsx:1393 (canLn && kannSchreiben) ; src/modules/dateien/components/BaustellenPostfach.jsx:958 rechtOderStandard(\"sonder.postfach_ln\") ; src/lib/roles.js:1159",
    "doutes": "Les croix LN effacées ne reviennent pas avec la restauration du Papierkorb LN : à reposer à la main (texte l.1091).",
    "lot": "dateien"
   },
@@ -8920,7 +8920,7 @@
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/modules/dateien/components/BaustellenPostfach.jsx:1146",
+     "ou": "src/modules/dateien/components/BaustellenPostfach.jsx:1147",
      "quoi": "Verlauf de la porte aufheben seulement sous ln:rechnung_aufheben_nr_1206 AN (nr passée)",
      "devrait": false
     }
@@ -8929,9 +8929,9 @@
    "id": "dateien.rechnungZuordnungEntfernen",
    "titre_de": "Rechnungs-Zuordnung einer Baustelle entfernen",
    "appels": [
-    "src/modules/dateien/components/BaustellenPostfach.jsx:1121",
-    "src/modules/dateien/components/BaustellenPostfach.jsx:1146",
-    "src/modules/dateien/components/BaustellenPostfach.jsx:1147"
+    "src/modules/dateien/components/BaustellenPostfach.jsx:1122",
+    "src/modules/dateien/components/BaustellenPostfach.jsx:1147",
+    "src/modules/dateien/components/BaustellenPostfach.jsx:1148"
    ],
    "ecrit": [
     {
@@ -8943,13 +8943,13 @@
      "cible": "plan:week:<tag> rechnr=\"\" re=\"\""
     }
    ],
-   "ecran": "BaustellenPostfach › Rechnung (src/modules/dateien/components/BaustellenPostfach.jsx:1424)",
+   "ecran": "BaustellenPostfach › Rechnung (src/modules/dateien/components/BaustellenPostfach.jsx:1425)",
    "bouton": "🗑 Rechnungs-Zuordnung entfernen",
    "suivants": [
     "dateien.rechnungZuordnen"
    ],
    "profil": "lnb",
-   "droit": "src/modules/dateien/components/BaustellenPostfach.jsx:1459 (canRech && kannSchreiben) ; src/modules/dateien/components/BaustellenPostfach.jsx:958",
+   "droit": "src/modules/dateien/components/BaustellenPostfach.jsx:1460 (canRech && kannSchreiben) ; src/modules/dateien/components/BaustellenPostfach.jsx:959",
    "doutes": "Sans corbeille (irréversible). Sous la clé AUS un Kasten sans entrée state:rechnungzuordnung sort muet (postfachRechnungAufheben.js:5).",
    "lot": "dateien"
   },
@@ -8965,10 +8965,10 @@
    "id": "dateien.tankbelegEntfernen",
    "titre_de": "Tankbeleg aus dem Baustellen-Postfach entfernen",
    "appels": [
-    "src/modules/dateien/components/BaustellenPostfach.jsx:1187",
-    "src/modules/dateien/components/BaustellenPostfach.jsx:1212",
-    "src/modules/dateien/components/BaustellenPostfach.jsx:1216",
-    "src/modules/dateien/components/BaustellenPostfach.jsx:1221"
+    "src/modules/dateien/components/BaustellenPostfach.jsx:1188",
+    "src/modules/dateien/components/BaustellenPostfach.jsx:1213",
+    "src/modules/dateien/components/BaustellenPostfach.jsx:1217",
+    "src/modules/dateien/components/BaustellenPostfach.jsx:1222"
    ],
    "ecrit": [
     {
@@ -8980,11 +8980,11 @@
      "cible": "lnManagementRepository.tankbelegDateiLoeschen / tankbelegAufheben → state:tankbelegzuordnung"
     }
    ],
-   "ecran": "BaustellenPostfach › Kraftstoff & Tankbelege (src/modules/dateien/components/BaustellenPostfach.jsx:1464)",
+   "ecran": "BaustellenPostfach › Kraftstoff & Tankbelege (src/modules/dateien/components/BaustellenPostfach.jsx:1465)",
    "bouton": "🗑 (Tankbeleg entfernen)",
    "suivants": [],
    "profil": "kraftstoff",
-   "droit": "src/modules/dateien/components/BaustellenPostfach.jsx:1492 (canTank && kannSchreiben) ; src/modules/dateien/components/BaustellenPostfach.jsx:959 ; src/lib/roles.js:1255",
+   "droit": "src/modules/dateien/components/BaustellenPostfach.jsx:1493 (canTank && kannSchreiben) ; src/modules/dateien/components/BaustellenPostfach.jsx:960 ; src/lib/roles.js:1255",
    "lot": "dateien"
   },
   {
@@ -9891,8 +9891,8 @@
    "titre_de": "Antrag stellen (Schichttausch oder Vorschuss)",
    "appels": [
     "src/modules/antraege/repository.js:415",
-    "src/modules/antraege/components/MaSonstigeAntraege.jsx:246",
-    "src/modules/antraege/components/MaSonstigeAntraege.jsx:331",
+    "src/modules/antraege/components/MaSonstigeAntraege.jsx:252",
+    "src/modules/antraege/components/MaSonstigeAntraege.jsx:337",
     "src/modules/antraege/aktionen.js:36"
    ],
    "ecrit": [
@@ -9901,7 +9901,7 @@
      "cible": "state:sonstige_antraege"
     }
    ],
-   "ecran": "MA-App › Anträge › Schicht-Tausch / Vorschuss beantragen (src/modules/antraege/components/MaSonstigeAntraege.jsx:461)",
+   "ecran": "MA-App › Anträge › Schicht-Tausch / Vorschuss beantragen (src/modules/antraege/components/MaSonstigeAntraege.jsx:467)",
    "bouton": "Antrag senden",
    "declencheur": "clic",
    "suivants": [
@@ -9941,8 +9941,8 @@
    "titre_de": "Eigenen Schichttausch zurückziehen",
    "appels": [
     "src/modules/antraege/repository.js:1085",
-    "src/modules/antraege/components/MaSonstigeAntraege.jsx:446",
-    "src/modules/antraege/components/MaSonstigeAntraege.jsx:554",
+    "src/modules/antraege/components/MaSonstigeAntraege.jsx:452",
+    "src/modules/antraege/components/MaSonstigeAntraege.jsx:560",
     "src/modules/antraege/hooks.js:63"
    ],
    "ecrit": [
@@ -9951,7 +9951,7 @@
      "cible": "state:sonstige_antraege"
     }
    ],
-   "ecran": "MA-App › Anträge › Meine Tauschanträge (src/modules/antraege/components/MaSonstigeAntraege.jsx:550)",
+   "ecran": "MA-App › Anträge › Meine Tauschanträge (src/modules/antraege/components/MaSonstigeAntraege.jsx:556)",
    "bouton": "↩ Zurückziehen",
    "declencheur": "clic",
    "suivants": [],
@@ -9986,7 +9986,7 @@
    "titre_de": "Schichttausch als Kollege zusagen oder ablehnen",
    "appels": [
     "src/modules/antraege/repository.js:479",
-    "src/modules/antraege/components/MaSonstigeAntraege.jsx:416",
+    "src/modules/antraege/components/MaSonstigeAntraege.jsx:422",
     "src/modules/anforderungen/components/MaFuerDich.jsx:86",
     "src/modules/anforderungen/tauschAntragRoute.js:44",
     "src/modules/antraege/hooks.js:54"
@@ -9997,7 +9997,7 @@
      "cible": "state:sonstige_antraege"
     }
    ],
-   "ecran": "MA-App › Anträge › Tausch-Anfragen an mich (src/modules/antraege/components/MaSonstigeAntraege.jsx:475) ; Heute › Für dich (src/modules/anforderungen/components/MaFuerDich.jsx:111)",
+   "ecran": "MA-App › Anträge › Tausch-Anfragen an mich (src/modules/antraege/components/MaSonstigeAntraege.jsx:481) ; Heute › Für dich (src/modules/anforderungen/components/MaFuerDich.jsx:111)",
    "bouton": "Ich tausche mit dir / Geht bei mir nicht (Annehmen / Ablehnen)",
    "declencheur": "clic",
    "suivants": [
@@ -10496,7 +10496,7 @@
     "src/modules/antraege/repository.js:1603",
     "src/modules/antraege/repository.js:1626",
     "src/modules/antraege/components/MaSonstigeAntraege.jsx:77",
-    "src/modules/antraege/components/MaSonstigeAntraege.jsx:120",
+    "src/modules/antraege/components/MaSonstigeAntraege.jsx:126",
     "src/modules/antraege/hooks.js:46"
    ],
    "ecrit": [
@@ -10509,7 +10509,7 @@
      "cible": "notationRepository.puenktlichkeitBuchen (notenVorschlag Pünktlichkeit)"
     }
    ],
-   "ecran": "MA-App › Anträge › Check-in (src/modules/antraege/components/MaSonstigeAntraege.jsx:453)",
+   "ecran": "MA-App › Anträge › Check-in (src/modules/antraege/components/MaSonstigeAntraege.jsx:459)",
    "bouton": "📍 Ich bin vor Ort",
    "declencheur": "clic",
    "suivants": [
@@ -10536,7 +10536,7 @@
    "appels": [
     "src/modules/antraege/checkinStatus.js:73",
     "src/modules/antraege/components/MaSonstigeAntraege.jsx:61",
-    "src/modules/antraege/components/MaSonstigeAntraege.jsx:124"
+    "src/modules/antraege/components/MaSonstigeAntraege.jsx:130"
    ],
    "ecrit": [
     {
@@ -10544,7 +10544,7 @@
      "cible": "ma_status_melden (table ma_checkin_status)"
     }
    ],
-   "ecran": "MA-App › Anträge › Check-in › Dein Status (src/modules/antraege/components/MaSonstigeAntraege.jsx:115)",
+   "ecran": "MA-App › Anträge › Check-in › Dein Status (src/modules/antraege/components/MaSonstigeAntraege.jsx:121)",
    "bouton": "🚗 Unterwegs / 🟢 Vor Ort / 🏁 Feierabend",
    "declencheur": "clic",
    "suivants": [],
@@ -11454,8 +11454,8 @@
    "id": "audit.nkErklaerungAbgeben",
    "titre_de": "Erklärung abgeben (Mitarbeiter)",
    "appels": [
-    "src/modules/audit/components/MaNkErklaerungen.jsx:86",
-    "src/modules/audit/components/MaNkErklaerungen.jsx:55",
+    "src/modules/audit/components/MaNkErklaerungen.jsx:88",
+    "src/modules/audit/components/MaNkErklaerungen.jsx:57",
     "src/lib/audit/nichtkonformitaeten.js:981"
    ],
    "ecrit": [
@@ -19885,7 +19885,7 @@
     {
      "geste": "verwaltung.psaAusgabeUnterschreiben",
      "profil": "mitarbeiter",
-     "ecran": "Profil Mitarbeiter › PSA erhalten (src/modules/ma/PsaAusgabeUnterschreiben.jsx:49)",
+     "ecran": "Profil Mitarbeiter › PSA erhalten (src/modules/ma/PsaAusgabeUnterschreiben.jsx:50)",
      "auto": "automatisierbar",
      "regel": {
       "akteur": "Regler",
@@ -19904,7 +19904,7 @@
      "ausfuehrung": {
       "1": "supabase/migrations/20261130170200_psa_ausgabe_signatur.sql:213 (psa_ausgabe_erinnern_ticken, hors niveau)",
       "2": "Regler ohne Wirkung",
-      "3": "src/modules/ma/PsaAusgabeUnterschreiben.jsx:49 (clic du MA)",
+      "3": "src/modules/ma/PsaAusgabeUnterschreiben.jsx:50 (clic du MA)",
       "4": "Regler ohne Wirkung",
       "5": "Regler ohne Wirkung"
      }
@@ -20086,7 +20086,7 @@
     "D4.statistik.wirtschaftsAlarme"
    ],
    "weiter_extern": [
-    "Rentabilität je Baustelle liest die Entscheidungen neu (rentabilitaetJeBaustelle src/modules/statistik/logic.js:1371) — Bildschirm Rentabilität/Wirtschaft (Paket statistikA)",
+    "Rentabilität je Baustelle liest die Entscheidungen neu (rentabilitaetJeBaustelle src/modules/statistik/logic.js:1372) — Bildschirm Rentabilität/Wirtschaft (Paket statistikA)",
     "Cockpit GF et Kosten & Erlöse via useFirmenErgebnisse (src/modules/statistik/useFirmenErgebnisse.js:22)"
    ],
    "schritte": [
@@ -20498,7 +20498,7 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "le Buchungsstapel est refusé faute de Berater/Mandant/comptes, ou une catégorie n'a pas de compte",
-    "ou": "src/modules/statistik/components/StatistikBereich.jsx:1232"
+    "ou": "src/modules/statistik/components/StatistikBereich.jsx:1234"
    },
    "erkennung": {
     "heute": "src/modules/statistik/components/DatevEinstellungen.jsx:27 (datevKopfFehlt, « unvollständig » au rendu seulement)",
@@ -20525,7 +20525,7 @@
    "kette": "rien ne le démarre : l'export DATEV (StatistikBereich.jsx:1215) reste un téléchargement manuel",
    "schutz": [
     {
-     "ou": "src/modules/statistik/components/StatistikBereich.jsx:1232",
+     "ou": "src/modules/statistik/components/StatistikBereich.jsx:1234",
      "plafond": "export refusé si l'en-tête manque",
      "quoi": "buchungsstapelExtf rend ok=false"
     },
@@ -20565,7 +20565,7 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "Regler",
-      "daten": "skrVorschlag(d.skr) (src/modules/statistik/components/DatevEinstellungen.jsx:33) et DATEV_KATEGORIEN",
+      "daten": "skrVorschlag(d.skr) (src/modules/statistik/components/DatevEinstellungen.jsx:36) et DATEV_KATEGORIEN",
       "schwelle": "ne remplir seul que les comptes vides avec la proposition SKR ; Berater/Mandant restent humains",
       "sichtbar": "Verlauf datev_einstellungen_gesetzt avec vorher/nachher",
       "zurueck": "fehlt (aucun retour : on ressaisit)"
@@ -21972,17 +21972,17 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "Absage / Notfall / Problem dans le plan MA",
-    "ou": "src/modules/maDesign2/plan/planGesten.js:54"
+    "ou": "src/modules/maDesign2/plan/planGesten.js:68"
    },
    "erkennung": {
-    "heute": "src/modules/notifications/maMeldung.js:190",
+    "heute": "src/modules/notifications/maMeldung.js:191",
     "brancher": "le jumeau peut aussi détecter un check-in manquant et proposer la Meldung pré-remplie"
    },
    "signal_aus": [
     {
      "art": "glocke",
      "typ": "absage/notfall/problem",
-     "ou": "src/modules/notifications/maMeldung.js:206",
+     "ou": "src/modules/notifications/maMeldung.js:207",
      "soll": false
     }
    ],
@@ -22022,11 +22022,11 @@
     {
      "geste": "notifications.maMeldungSenden",
      "profil": "mitarbeiter",
-     "ecran": "src/modules/maDesign2/plan/planGesten.js:54",
+     "ecran": "src/modules/maDesign2/plan/planGesten.js:68",
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "src/modules/notifications/maMeldung.js:190",
+      "daten": "src/modules/notifications/maMeldung.js:191",
       "schwelle": "proposer seulement (jamais d'Absage ou de Notfall au nom du MA)",
       "sichtbar": "Meldung pré-remplie à confirmer",
       "zurueck": "src/modules/notifications/absageZurueck1124.js:53 (retrait)"
@@ -23215,10 +23215,10 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "Ouverture du fil Alle / anniversaire du jour (team_alle_geburtstage_heute)",
-    "ou": "src/modules/chat/components/AlleMitarbeiterKanal.jsx:82"
+    "ou": "src/modules/chat/components/AlleMitarbeiterKanal.jsx:83"
    },
    "erkennung": {
-    "heute": "src/modules/chat/components/AlleMitarbeiterKanal.jsx:78 (relecture 30 s) ; src/modules/chat/geburtstagFeier.js:87 (anniversaires du jour, lecture)",
+    "heute": "src/modules/chat/components/AlleMitarbeiterKanal.jsx:79 (relecture 30 s) ; src/modules/chat/geburtstagFeier.js:87 (anniversaires du jour, lecture)",
     "brancher": "cron serveur matinal qui pose l'événement « Geburtstag heute » (aujourd'hui seule la carte à l'ouverture)"
    },
    "signal_aus": [
@@ -23243,7 +23243,7 @@
      "profil": "mitarbeiter",
      "ecran": "AlleMitarbeiterKanal",
      "auto": "automatisch",
-     "auto_beleg": "src/modules/chat/components/AlleMitarbeiterKanal.jsx:65 (quittance de tout non-lu à chaque lecture)",
+     "auto_beleg": "src/modules/chat/components/AlleMitarbeiterKanal.jsx:66 (quittance de tout non-lu à chaque lecture)",
      "stufen": {
       "1": "compter le non-lu",
       "2": "aucun",
@@ -23255,7 +23255,7 @@
       "1": "Regler ohne Wirkung — niveau 1 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm ») ; le code agit toujours seul",
       "2": "Regler ohne Wirkung — niveau 2 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm ») ; le code agit toujours seul",
       "3": "Regler ohne Wirkung — niveau 3 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm ») ; le code agit toujours seul",
-      "4": "src/modules/chat/components/AlleMitarbeiterKanal.jsx:65 (quittance de tout non-lu à chaque lecture)",
+      "4": "src/modules/chat/components/AlleMitarbeiterKanal.jsx:66 (quittance de tout non-lu à chaque lecture)",
       "5": "Regler ohne Wirkung — niveau 5 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm ») ; le code agit toujours seul"
      }
     },
@@ -23269,7 +23269,7 @@
       "daten": "fil Alle et compteurs src/modules/chat/alleKanal.js:28",
       "schwelle": "jamais un message au nom d'une personne",
       "sichtbar": "message dans le fil",
-      "zurueck": "src/modules/chat/components/AlleMitarbeiterKanal.jsx:136 (zurückziehen)"
+      "zurueck": "src/modules/chat/components/AlleMitarbeiterKanal.jsx:139 (zurückziehen)"
      },
      "stufen": {
       "1": "aucun",
@@ -23281,7 +23281,7 @@
      "ausfuehrung": {
       "1": "Regler ohne Wirkung — niveau 1 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm »)",
       "2": "Regler ohne Wirkung — niveau 2 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm »)",
-      "3": "src/modules/chat/components/AlleMitarbeiterKanal.jsx:96 (le geste humain est aujourd'hui le seul « Ja » ; rien n'est préparé avant)",
+      "3": "src/modules/chat/components/AlleMitarbeiterKanal.jsx:99 (le geste humain est aujourd'hui le seul « Ja » ; rien n'est préparé avant)",
       "4": "Regler ohne Wirkung — niveau 4 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm »)",
       "5": "Regler ohne Wirkung — niveau 5 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm »)"
      },
@@ -25917,7 +25917,7 @@
       "daten": "state:ln (BaustellenPostfach.jsx:357), cibles ablageZiele (logic.js:493), pièce entrante (Datencenter / canal)",
       "schwelle": "une seule cible non storniert, pas de LN geprüft sur le jour (lnZieleTeilen logic.js:614)",
       "sichtbar": "toast + LN « zu prüfen » au LnPostfach",
-      "zurueck": "src/modules/dateien/components/BaustellenPostfach.jsx:1101 (dateiLoeschen → Papierkorb LN)"
+      "zurueck": "src/modules/dateien/components/BaustellenPostfach.jsx:1102 (dateiLoeschen → Papierkorb LN)"
      },
      "stufen": {
       "1": "cloche : « LN pour Kasten X arrivé, non rangé »",
@@ -25944,7 +25944,7 @@
       "daten": "rechnreg (ausgangNummern, BaustellenPostfach.jsx:313) et A-Nr du Kasten",
       "schwelle": "une seule Nr. du registre dont l'A-Nr correspond et LN coché sur tous les jours",
       "sichtbar": "ligne 🧾 + chip doppelt (l.1438)",
-      "zurueck": "src/modules/dateien/components/BaustellenPostfach.jsx:1146 (aufheben)"
+      "zurueck": "src/modules/dateien/components/BaustellenPostfach.jsx:1147 (aufheben)"
      },
      "stufen": {
       "1": "signaler un Kasten LN complet sans Rechnung",
@@ -25995,7 +25995,7 @@
     "wo": [
      "src/lib/lnPapier.js (lnPapierErhaltenDarf, clés ln:*)",
      "src/modules/dateien/components/BaustellenPostfach.jsx:372 schalter ln.box_manuell_nur_ln",
-     "src/modules/dateien/components/BaustellenPostfach.jsx:1146 ln:rechnung_aufheben_nr_1206"
+     "src/modules/dateien/components/BaustellenPostfach.jsx:1147 ln:rechnung_aufheben_nr_1206"
     ],
     "granularite": "aucun"
    },
@@ -26084,7 +26084,7 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "erreur de dépôt constatée dans le dossier",
-    "ou": "src/modules/dateien/components/BaustellenPostfach.jsx:1393"
+    "ou": "src/modules/dateien/components/BaustellenPostfach.jsx:1394"
    },
    "erkennung": {
     "heute": null,
@@ -26094,21 +26094,21 @@
     {
      "art": "verlauf",
      "typ": "aufheben (sous clé nr)",
-     "ou": "src/modules/dateien/components/BaustellenPostfach.jsx:1146",
+     "ou": "src/modules/dateien/components/BaustellenPostfach.jsx:1147",
      "soll": false
     }
    ],
    "endSignal": null,
    "regler": {
     "wo": [
-     "src/modules/dateien/components/BaustellenPostfach.jsx:1146 ln:rechnung_aufheben_nr_1206"
+     "src/modules/dateien/components/BaustellenPostfach.jsx:1147 ln:rechnung_aufheben_nr_1206"
     ],
     "granularite": "aucun"
    },
    "kette": "rien ne le démarre",
    "schutz": [
     {
-     "ou": "src/modules/dateien/components/BaustellenPostfach.jsx:1142",
+     "ou": "src/modules/dateien/components/BaustellenPostfach.jsx:1143",
      "plafond": "garde-fou : Grund exigé",
      "quoi": "motif obligatoire"
     }
@@ -26136,7 +26136,7 @@
       "daten": "Beleg (montant betragAus l.172), cibles ablageZiele",
       "schwelle": "montant lisible, cible unique, pas DOPPELBELEG",
       "sichtbar": "toast + ligne ⛽ du dossier",
-      "zurueck": "src/modules/dateien/components/BaustellenPostfach.jsx:1212 (Papierkorb Tankbelege)"
+      "zurueck": "src/modules/dateien/components/BaustellenPostfach.jsx:1213 (Papierkorb Tankbelege)"
      },
      "stufen": {
       "1": "cloche : Beleg reçu sans Kasten",
@@ -26205,7 +26205,7 @@
    "endSignal": "Zuordnung écrite (src/modules/dateien/components/BaustellenPostfach.jsx:495)",
    "regler": {
     "wo": [
-     "src/modules/dateien/components/BaustellenPostfach.jsx:1713 darfDoppelbelegFreigeben"
+     "src/modules/dateien/components/BaustellenPostfach.jsx:1714 darfDoppelbelegFreigeben"
     ],
     "granularite": "aucun"
    },
@@ -27724,7 +27724,7 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "le Mitarbeiter ouvre « Schicht-Tausch beantragen »",
-    "ou": "src/modules/antraege/components/MaSonstigeAntraege.jsx:461"
+    "ou": "src/modules/antraege/components/MaSonstigeAntraege.jsx:467"
    },
    "erkennung": {
     "heute": null,
@@ -27790,7 +27790,7 @@
      "ausfuehrung": {
       "1": "Regler ohne Wirkung (nicht gelesen)",
       "2": "Regler ohne Wirkung (nicht gelesen)",
-      "3": "Regler ohne Wirkung (nicht gelesen ; aujourd'hui geste humain src/modules/antraege/components/MaSonstigeAntraege.jsx:246)",
+      "3": "Regler ohne Wirkung (nicht gelesen ; aujourd'hui geste humain src/modules/antraege/components/MaSonstigeAntraege.jsx:252)",
       "4": "Regler ohne Wirkung (nicht gelesen)",
       "5": "Regler ohne Wirkung (nicht gelesen)"
      }
@@ -27877,7 +27877,7 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "tauschPruefen (src/modules/antraege/tauschPruefung1213.js:137), schonEingeplantAmTag (src/modules/antraege/logic.js:781)",
+      "daten": "tauschPruefen (src/modules/antraege/tauschPruefung1213.js:131), schonEingeplantAmTag (src/modules/antraege/logic.js:781)",
       "schwelle": "collègue déjà planifié ce jour ou non qualifié → Absage proposée ; sinon rien de seul",
       "sichtbar": "cloche tausch_kollege au demandeur",
       "zurueck": "tauschKollegeAntwortZuruecknehmen (src/modules/antraege/repository.js:1376)"
@@ -27972,7 +27972,7 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "tauschPruefen (src/modules/antraege/tauschPruefung1213.js:137), couverture einreichenImpakt (src/modules/antraege/einreichenImpakt1213.js:88), kollegeAntwort = ja",
+      "daten": "tauschPruefen (src/modules/antraege/tauschPruefung1213.js:131), couverture einreichenImpakt (src/modules/antraege/einreichenImpakt1213.js:88), kollegeAntwort = ja",
       "schwelle": "stufe OK, couverture qui ne baisse pas, Schicht à venir",
       "sichtbar": "cloche antrag_entschieden au MA, Verlauf antrag_genehmigt",
       "zurueck": "genehmigungZuruecknehmen (src/modules/antraege/repository.js:971)"
@@ -28197,7 +28197,7 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "le Mitarbeiter ouvre « Vorschuss beantragen »",
-    "ou": "src/modules/antraege/components/MaSonstigeAntraege.jsx:507"
+    "ou": "src/modules/antraege/components/MaSonstigeAntraege.jsx:513"
    },
    "erkennung": {
     "heute": "src/modules/antraege/repository.js:439 (cloche antrag_neu)",
@@ -28265,7 +28265,7 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "formulaire Vorschuss du Mitarbeiter",
-    "ou": "src/modules/antraege/components/MaSonstigeAntraege.jsx:513"
+    "ou": "src/modules/antraege/components/MaSonstigeAntraege.jsx:519"
    },
    "erkennung": {
     "heute": null,
@@ -29625,7 +29625,7 @@
       "5": "aucun apprentissage sur la parole d'une personne"
      },
      "ausfuehrung": {
-      "1": "src/modules/audit/components/MaNkErklaerungen.jsx:65 (carte affichée tant qu'une question attend)",
+      "1": "src/modules/audit/components/MaNkErklaerungen.jsx:67 (carte affichée tant qu'une question attend)",
       "2": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
       "3": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
       "4": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
@@ -35393,12 +35393,12 @@
    "id": "tech.glockeWarteschlange",
    "titre_de": "Warteschlange offline gesendeter Glocken",
    "appels": [
+    "src/modules/notifications/warteschlange.js:25",
     "src/modules/notifications/warteschlange.js:26",
-    "src/modules/notifications/warteschlange.js:27",
-    "src/modules/notifications/warteschlange.js:52",
-    "src/modules/notifications/warteschlange.js:94",
-    "src/modules/notifications/warteschlange.js:108",
-    "src/modules/notifications/warteschlange.js:138"
+    "src/modules/notifications/warteschlange.js:48",
+    "src/modules/notifications/warteschlange.js:72",
+    "src/modules/notifications/warteschlange.js:87",
+    "src/modules/notifications/warteschlange.js:117"
    ],
    "raison": "mécanisme partagé : file localStorage des envois glocke_senden échoués pour raison provisoire, rejouée au retour du réseau (24 h max) ; garantit la livraison des signaux de tous les gestes.",
    "lot": "notifications"
@@ -35407,10 +35407,10 @@
    "id": "tech.rueckzugWarteschlange",
    "titre_de": "Warteschlange offline Rückzüge",
    "appels": [
-    "src/modules/notifications/warteschlange.js:186",
-    "src/modules/notifications/warteschlange.js:196",
-    "src/modules/notifications/warteschlange.js:205",
-    "src/modules/notifications/warteschlange.js:225"
+    "src/modules/notifications/warteschlange.js:165",
+    "src/modules/notifications/warteschlange.js:175",
+    "src/modules/notifications/warteschlange.js:184",
+    "src/modules/notifications/warteschlange.js:204"
    ],
    "raison": "mécanisme partagé sous clé notifications:rueckzug_warteschlange_1121 (AUS) : file localStorage des retraits glocke_zurueckziehen échoués.",
    "lot": "notifications"
@@ -35431,7 +35431,7 @@
     "src/modules/notifications/repository.js:463",
     "src/modules/notifications/repository.js:2525"
    ],
-   "note": "Porte d'écriture commune de toutes les cloches de l'app (appelée par les autres modules) : sSet state:notifv2, rpc glocke_senden, miroir Edge notify ; statusVergessen(Alle) efface le statut d'un avis remplacé.",
+   "note": "Porte d'écriture commune de toutes les cloches de l'app (appelée par les autres modules) : sSet state:notifv2, rpc glocke_senden, miroir Edge notify ; statusVergessen(Alle) efface le statut d'un avis remplacé. 23.12 (A5) : l.2525, l'envoi groupé du miroir (spiegelSammler), même porte.",
    "lot": "notifications"
   },
   {
@@ -35441,10 +35441,10 @@
     "src/modules/notifications/repository.js:858",
     "src/modules/notifications/repository.js:1043",
     "src/modules/notifications/repository.js:1619",
-    "src/modules/notifications/repository.js:2509",
+    "src/modules/notifications/repository.js:2517",
     "src/modules/notifications/repository.js:2526"
    ],
-   "note": "Retrait d'avis : kv (bleibt), rpc glocke_zurueckziehen, retrait du push par Edge notify. Appelée par aufraeumen, relais, schichtGlockenErledigen, mitarbeiterEntfernt, raeumeAuf.",
+   "note": "Retrait d'avis : kv (bleibt), rpc glocke_zurueckziehen, retrait du push par Edge notify. Appelée par aufraeumen, relais, schichtGlockenErledigen, mitarbeiterEntfernt, raeumeAuf. 23.12 (A5) : l.2526, l'envoi groupé du miroir (spiegelSammler), même porte.",
    "lot": "notifications"
   },
   {
@@ -35977,18 +35977,18 @@
   },
   {
    "appels": [
-    "src/modules/verwaltung/medizinUrteil.js:165"
+    "src/modules/verwaltung/medizinUrteil.js:181"
    ],
    "raison": "RPC planbar_medizinisch de LECTURE (rend un oui/non par personne et jour), aucune écriture serveur",
    "lot": "verwaltungB"
   },
   {
    "appels": [
-    "src/modules/verwaltung/medizinUrteil.js:103",
-    "src/modules/verwaltung/medizinUrteil.js:173",
-    "src/modules/verwaltung/medizinUrteil.js:187",
-    "src/modules/verwaltung/medizinUrteil.js:195",
-    "src/modules/verwaltung/medizinUrteil.js:200"
+    "src/modules/verwaltung/medizinUrteil.js:117",
+    "src/modules/verwaltung/medizinUrteil.js:189",
+    "src/modules/verwaltung/medizinUrteil.js:203",
+    "src/modules/verwaltung/medizinUrteil.js:211",
+    "src/modules/verwaltung/medizinUrteil.js:216"
    ],
    "raison": "Set/Map.delete en mémoire (abonnés, file d'attente, cache des réponses) — pas une écriture",
    "lot": "verwaltungB"
@@ -36129,7 +36129,7 @@
   },
   {
    "appels": [
-    "src/modules/notifications/warteschlange.js:160"
+    "src/modules/notifications/warteschlange.js:139"
    ],
    "raison": "Map.delete en mémoire (nachgespieltMerk), pas une écriture persistante.",
    "lot": "notifications"
@@ -36364,7 +36364,7 @@
   },
   {
    "appels": [
-    "src/modules/dateien/components/BaustellenPostfach.jsx:1011"
+    "src/modules/dateien/components/BaustellenPostfach.jsx:1012"
    ],
    "raison": "fotoPapierkorb : lecture de la corbeille.",
    "lot": "dateien"
@@ -37169,17 +37169,17 @@
    "lot": "statistikB"
   },
   {
-   "ort": "src/modules/notifications/maMeldung.js:206",
+   "ort": "src/modules/notifications/maMeldung.js:207",
    "raison": "repo.sendeAlle(liste) — écriture des cloches Notfall/Problem/Absage (RPC glocke_senden) non vue par le grep (appel via paramètre repo).",
    "lot": "notifications"
   },
   {
-   "ort": "src/modules/notifications/maMeldung.js:171",
+   "ort": "src/modules/notifications/maMeldung.js:172",
    "raison": "repo.sendeAlle(liste) — cloche du Sakra (Notfall) non vue par le grep.",
    "lot": "notifications"
   },
   {
-   "ort": "src/modules/notifications/maMeldung.js:161",
+   "ort": "src/modules/notifications/maMeldung.js:162",
    "raison": "repo.sendeAlle(l) — Hinweis « Sakra nicht eindeutig / ohne Konto » non vu par le grep.",
    "lot": "notifications"
   },
@@ -37349,12 +37349,12 @@
    "lot": "dateien"
   },
   {
-   "ort": "src/modules/dateien/components/BaustellenPostfach.jsx:1737",
+   "ort": "src/modules/dateien/components/BaustellenPostfach.jsx:1738",
    "raison": "lnPapierOhnePlantagAblegen",
    "lot": "dateien"
   },
   {
-   "ort": "src/modules/dateien/components/BaustellenPostfach.jsx:1758",
+   "ort": "src/modules/dateien/components/BaustellenPostfach.jsx:1759",
    "raison": "lnPapierMehrfachAblegen",
    "lot": "dateien"
   },
@@ -41375,7 +41375,7 @@
    "schritt": 1,
    "stufe": 2,
    "fall": "nicht gelesen",
-   "brancher": "appeler la porte src/modules/ma/PsaAusgabeUnterschreiben.jsx:49 derrière autopilotDarf('res', 2) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27",
+   "brancher": "appeler la porte src/modules/ma/PsaAusgabeUnterschreiben.jsx:50 derrière autopilotDarf('res', 2) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27",
    "lot": "verwaltungB"
   },
   {
@@ -41383,7 +41383,7 @@
    "schritt": 1,
    "stufe": 4,
    "fall": "nicht gelesen",
-   "brancher": "appeler la porte src/modules/ma/PsaAusgabeUnterschreiben.jsx:49 derrière autopilotDarf('res', 4) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27",
+   "brancher": "appeler la porte src/modules/ma/PsaAusgabeUnterschreiben.jsx:50 derrière autopilotDarf('res', 4) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27",
    "lot": "verwaltungB"
   },
   {
@@ -41391,7 +41391,7 @@
    "schritt": 1,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "appeler la porte src/modules/ma/PsaAusgabeUnterschreiben.jsx:49 derrière autopilotDarf('res', 5) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27",
+   "brancher": "appeler la porte src/modules/ma/PsaAusgabeUnterschreiben.jsx:50 derrière autopilotDarf('res', 5) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27",
    "lot": "verwaltungB"
   },
   {
@@ -43863,7 +43863,7 @@
    "schritt": 2,
    "stufe": 1,
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 1) sur src/modules/chat/components/AlleMitarbeiterKanal.jsx:96 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
+   "brancher": "brancher autopilotDarf('komm', 1) sur src/modules/chat/components/AlleMitarbeiterKanal.jsx:99 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
    "lot": "chat"
   },
   {
@@ -43871,7 +43871,7 @@
    "schritt": 2,
    "stufe": 2,
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 2) sur src/modules/chat/components/AlleMitarbeiterKanal.jsx:96 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
+   "brancher": "brancher autopilotDarf('komm', 2) sur src/modules/chat/components/AlleMitarbeiterKanal.jsx:99 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
    "lot": "chat"
   },
   {
@@ -43879,7 +43879,7 @@
    "schritt": 2,
    "stufe": 4,
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 4) sur src/modules/chat/components/AlleMitarbeiterKanal.jsx:96 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
+   "brancher": "brancher autopilotDarf('komm', 4) sur src/modules/chat/components/AlleMitarbeiterKanal.jsx:99 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
    "lot": "chat"
   },
   {
@@ -43887,7 +43887,7 @@
    "schritt": 2,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 5) sur src/modules/chat/components/AlleMitarbeiterKanal.jsx:96 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
+   "brancher": "brancher autopilotDarf('komm', 5) sur src/modules/chat/components/AlleMitarbeiterKanal.jsx:99 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
    "lot": "chat"
   },
   {

@@ -100,7 +100,7 @@ import { useLohnabzuege, useVerbrauchsWochen } from "../../kraftstoff/hooks.js";
 // Pruefassistent, lue par la meme porte que le Leitstand du Kraftstoff.
 import { verbrauchPruefPunkte, wochenTage } from "../../kraftstoff/verbrauchSchaetzung.js";
 // P8 : la clôture vit là où les chiffres du mois se forment.
-import MonatsAbschluss from "../../abschluss/components/MonatsAbschluss.jsx"; import { abschlussPruefung, abweichungZumSchnappschuss, KONSTAT_PFLICHT_SCHALTER } from "../../abschluss/logic.js"; import { abschlussRepository } from "../../abschluss/repository.js";
+import MonatsAbschluss from "../../abschluss/components/MonatsAbschluss.jsx"; import { abschlussPruefung, abweichungZumSchnappschuss, KONSTAT_PFLICHT_SCHALTER } from "../../abschluss/logic.js"; import { istOffenImMonat, offenImMonat } from "../../abschluss/offen.js"; import { abschlussRepository } from "../../abschluss/repository.js";
 import {
   PERIODEN, periodeLabel, periodenKey, periodenTitel,
   berechneLohnMonat, maVerlauf, maMonatDetail, monateVerfuegbar,
@@ -129,9 +129,9 @@ import { lohnZeilenAus, lohnAnomalien, lohnBlocker as lohnBlockerVon } from "../
 // Export premium (gabarit unique navy/or — PLAN-V2 §11)
 import { neuesDokument, kpiBlock, tabelleBlock, textBlock } from "../../../lib/export/dokument.js";
 import { erzeugePremiumPdf } from "../../../lib/export/pdf.js"; import { exportGesagt } from "../exportGesagt.js";
-import { erzeugePremiumExcel } from "../../../lib/export/excel.js"; import { bussgeldAbzugAn } from "../../fuhrpark/bussgeld.js"; import { abzugSperreVon, lohnSperreVon, LOHN_QUELLEN } from "../abzugSperre.js"; import { useLeseFehler } from "../../../lib/leseFehlerHook.js"; import { fuhrparkAbzugRepository } from "../fuhrparkAbzug.js";   // T07
+import { erzeugePremiumExcel } from "../../../lib/export/excel.js"; import { bussgeldAbzugAn } from "../../fuhrpark/bussgeld.js"; import { abzugSperreVon, lohnSperreVon, LOHN_QUELLEN } from "../abzugSperre.js"; import { useLeseFehler } from "../../../lib/leseFehlerHook.js"; import { usePlanUngelesen, planZeitraumUngelesen } from "../../../lib/planUngelesen.js"; import { fuhrparkAbzugRepository } from "../fuhrparkAbzug.js";   // T07
 import { exEuro, exStundenDez, dateiName, lohnDateiname, csvMitBom } from "../../../lib/export/brand.js"; import LohnEinstellungen from "../einstellungen/LohnEinstellungen.jsx"; import { lohnEinstellungenAn } from "../einstellungen/repository.js";   // LOHN-EINSTELLUNGEN T1 (14.11.2026) : Reiter nur unter read_from["lohn:einstellungen"] = "ein"
-import { mitarbeiterVerlaufDokument } from "../export.js"; import { LOHN_BRUTTO_HINWEIS, bruttoHinweisAn } from "../bruttoHinweis.js";   /* P24 (lohn:brutto_hinweis) */ import { geprueftSchreiben } from "../stammdatenRueckleser.js"; import AzkAuszahlungFelder from "./AzkAuszahlungFelder.jsx"; import VmaAussendienstFeld from "./VmaAussendienstFeld.jsx"; import AzkModusJeMa from "./AzkModusJeMa.jsx"; import FeiertageListe from "./FeiertageListe.jsx"; import { StammdatenSchreiben } from "./nachweis/stammdatenSchreiben.js"; import AzkMonatsentscheid from "./AzkMonatsentscheid.jsx"; import { useAzkAuszahlung, AZK_EINSTELLUNGEN_QK, AZK_AUSZAHLUNG_KETTE_QK, azkAuszahlungKetteLesen, azkEinstellungenLesen } from "../useAzkAuszahlung.js"; import { lohnMonatZeileRechner, geldMonateVon } from "../lohnMonatRezept.js"; import { lohnAusgleichBauer } from "../lohnMonatQuelle.js"; import { kategorienJeMaBauer, lohnEinsaetzeAus, lohnMonatKonfig, lohnMonatArgumente, ausgleichArgument, useLohnStatusMap, lohnZaehltMarkiert } from "../lohnMonatQuelle.js"; import { istUnentschieden } from "../../zeitbefund/logic.js"; import { lohnZeileSchluessel, lohnZeileFreigabeId, lohnZeileAnzeigeKey } from "../lohnGruppeMaId.js"; import { lnVorbereitetNurAufWunsch } from "../../../lib/lnPapier.js";   // EXT-15 · B-13 (K1E-17) · ZF-04 : istUnentschieden (l'import AVANT le commentaire, train 24) ; 12.11 abschluss-ln-box : lnVorbereitetNurAufWunsch (ligne neutre)
+import { mitarbeiterVerlaufDokument } from "../export.js"; import { LOHN_BRUTTO_HINWEIS, bruttoHinweisAn } from "../bruttoHinweis.js";   /* P24 (lohn:brutto_hinweis) */ import { geprueftSchreiben } from "../stammdatenRueckleser.js"; import AzkAuszahlungFelder from "./AzkAuszahlungFelder.jsx"; import VmaAussendienstFeld from "./VmaAussendienstFeld.jsx"; import AzkModusJeMa from "./AzkModusJeMa.jsx"; import FeiertageListe from "./FeiertageListe.jsx"; import { StammdatenSchreiben } from "./nachweis/stammdatenSchreiben.js"; import AzkMonatsentscheid from "./AzkMonatsentscheid.jsx"; import { useAzkAuszahlung, AZK_EINSTELLUNGEN_QK, AZK_AUSZAHLUNG_KETTE_QK, azkAuszahlungKetteLesen, azkEinstellungenLesen } from "../useAzkAuszahlung.js"; import { lohnMonatZeileRechner, geldMonateVon } from "../lohnMonatRezept.js"; import { lohnAusgleichBauer } from "../lohnMonatQuelle.js"; import { kategorienJeMaBauer, lohnEinsaetzeAus, lohnMonatKonfig, lohnMonatArgumente, ausgleichArgument, useLohnStatusMap, lohnZaehltMarkiert } from "../lohnMonatQuelle.js"; import { h3SicherGelesen } from "../../verwaltung/sichereLesung.js"; import { lohnZeileSchluessel, lohnZeileFreigabeId, lohnZeileAnzeigeKey } from "../lohnGruppeMaId.js"; import { lnVorbereitetNurAufWunsch } from "../../../lib/lnPapier.js";   // EXT-15 · B-13 (K1E-17) · ZF-04 : istUnentschieden (l'import AVANT le commentaire, train 24) ; 12.11 abschluss-ln-box : lnVorbereitetNurAufWunsch (ligne neutre)
 
 // Bloc 11 (mission 48) : le filtre de la recherche globale par Mitarbeiter.
 const sucheTrifft = (suche, name) =>
@@ -328,7 +328,7 @@ const KEINE_WOCHEN = Object.freeze([]);
 // de l'App la lit aussi) ; ré-exportée ici pour ses lecteurs.
 export { kategorienJeMaBauer }; export { MonatTab };   // ZF-04 (train 24) : MonatTab exporté pour le banc qui le rend avec une Ist-Zeit du mois
 
-function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, goto, onZiel, lnState = {}, fremdJeWoche = [], monatZiel = null, sonderfaelle = undefined, wer = null, lohnkostenRechnen = null,
+function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, goto, onZiel, lnState = {}, fremdJeWoche = [], monatZiel = null, sonderfaelle = undefined, wer = null, kontoId = null, lohnkostenRechnen = null, bestaetigungGelesen = true,
   // S06 (KONF2) : les jours de chantier actifs avec leur clé de LN et leur
   // date. Ils arrivent tout faits de `LohnBereich` — le banc voisin
   // `agenten-r01-monatstab-freier-bezeichner` ② interdit le mot `data` nu
@@ -461,10 +461,10 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
   // vert qui ne regardait rien. Une Ist-Zeit non tranchée porte `st:"offen"` ;
   // on ne compte que celles du mois affiché.
   const offeneIstZeiten = useMemo(() => {   // 06.11.2026 · ZF-04 : UNE règle pour les deux clôtures, `istUnentschieden` (zeitbefund/logic.js) — « offen », ou des heures sans « ok » ≠ plan (Präsenz-Kontrolle, anciennes cases) ; `st === "offen"` seul les laissait hors du point
-    const imMonat = new Map(einsaetze
-      .filter((e) => e.date && monthKey(e.date) === mk).map((e) => [e.id, e]));
-    return Object.entries(ist || {})
-      .filter(([id, r]) => r && imMonat.has(id) && istUnentschieden({ ist: r, plan: { von: imMonat.get(id).von, bis: imMonat.get(id).bis } })).length;
+    // A6 (23.12) : le compte est la longueur de la liste NOMMÉE (abschluss/offen.js), celle que lit le Prüfassistent.
+    // Même règle qu'avant (`istUnentschieden`, le mois affiché) : un nombre ne peut plus dire autre chose que ses noms.
+    return (istOffenImMonat({ einsaetze, ist: ist || {}, monat: mk }) || []).length;
+    // Les trois listes d'un mois (`offenIm`, plus bas) disent « nicht gelesen » quand leur source manque.
   }, [ist, einsaetze, mk]);
   // CORRECTION 08.08 (S001) : `lnState` n'était PAS transmis. Il valait donc
   // `{}` et aucun Leistungsnachweis n'était jamais retrouvé : le point
@@ -509,7 +509,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
     () => mitAbzuegen(res, abzuegeJeMitarbeiter({
       antraege: ((vorQ.data || {}).antraege) || [], kraftstoff: az.liste || [], monat: mk, fuhrpark: fpAbzListe || [], sd })),   // lohn:gruppe_maid_1122 (M3.w12b) : `sd` — sous AN, les retenues d'un nom partagé suivent la fiche ; AUS : sans effet
     [res, vorQ.data, az.liste, mk, fpAbzListe, sd]
-  ); const quelleGefallen = useLeseFehler(LOHN_QUELLEN); const abzugSperre = lohnSperreVon({ abzug: abzugSperreVon([vorQ, { isError: !!az.fehler, error: az.fehler, isLoading: !!az.laedt }, fpAbzugAn ? fpAbzQ : null]), leseFehler: quelleGefallen, azk: azkSperre }); const abzugGesperrt = () => { if (!abzugSperre) return false; toast && toast(tt(abzugSperre.text) + (abzugSperre.detail ? ` (${abzugSperre.detail})` : ""), abzugSperre.art === "fehler" ? "err" : undefined); return true; };   // M3 08.12 (audit Lohn n°10/11) : une lecture de retenues qui court ou est tombée → `resA` sans retenues : ni export ni clôture (modèle azkSperre ; rien n'est calculé ici)
+  ); const quelleGefallen = useLeseFehler(LOHN_QUELLEN); usePlanUngelesen(); const planFehlt = planZeitraumUngelesen(alleWochen, new Date(+mk.slice(0, 4), +mk.slice(5, 7) - 1, 1, 12), new Date(+mk.slice(0, 4), +mk.slice(5, 7), 0, 12)); const abzugSperre = lohnSperreVon({ abzug: abzugSperreVon([vorQ, { isError: !!az.fehler, error: az.fehler, isLoading: !!az.laedt }, fpAbzugAn ? fpAbzQ : null]), leseFehler: quelleGefallen, azk: azkSperre, planFehlt }); const abzugGesperrt = () => { if (!abzugSperre) return false; toast && toast(tt(abzugSperre.text) + (abzugSperre.detail ? ` (${abzugSperre.detail})` : ""), abzugSperre.art === "fehler" ? "err" : undefined); return true; };   // M3 08.12 (audit Lohn n°10/11) : une lecture de retenues qui court ou est tombée → `resA` sans retenues : ni export ni clôture (modèle azkSperre ; rien n'est calculé ici)
   // Les anomalies GRAVES + les vacations payées zéro euro : c'est cela qui
   // doit empêcher de fermer un mois. Mêmes lignes que le panneau §8.2.
   // Le 3ᵉ argument est la date du jour : c'est ici qu'on connaît le calendrier,
@@ -551,7 +551,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
   const pruefung = useMemo(() => abschlussPruefung({ einsaetze, statusMap, monat: mk,
     offeneIstZeiten, lnState, lohnBlocker: lohnBlocker.gesamt,
     offeneKlaerungen: offeneKlaerungen.length, nachweisTage, nurBestaetigt: !!(konfig && konfig.nurBestaetigt), wochen: lnVorbereitetNurAufWunsch() ? alleWochen : null, offeneKonstate: konstatOffenAnzahl, konstatPflicht: (() => { try { return schalterAn(KONSTAT_PFLICHT_SCHALTER); } catch { return false; } })() }),   // 12.11 abschluss-ln-box : la box entière, comme l'écran 07 (AUS : c502)   // + FAUTE-A2-partiels-21 : constats ouverts (AUS abschluss.durchfuehrung_pflicht)
-  [einsaetze, statusMap, mk, offeneIstZeiten, lnState, lohnBlocker, offeneKlaerungen, nachweisTage, konfig, alleWochen, konstatOffenAnzahl]);
+  [einsaetze, statusMap, mk, offeneIstZeiten, lnState, lohnBlocker, offeneKlaerungen, nachweisTage, konfig, alleWochen, konstatOffenAnzahl]); const verbundenMonat = useMemo(() => ({ ...verbundenWelt, pruefung }), [verbundenWelt, pruefung]); const offenIm = useCallback((m) => offenImMonat({ einsaetze, monat: m, statusMap: bestaetigungGelesen ? statusMap : null, ist: h3SicherGelesen("state:ist") ? ist || {} : null, befund: h3SicherGelesen("state:ist") ? befund : null, jetztMs: Date.now() }), [einsaetze, statusMap, bestaetigungGelesen, ist, befund]);   // S4-VERBUNDEN 23.12 : ce qui sperre, tel que l'écran le compte
 
   // BUGS-947 · S165-2 / S165-5 — LE MOIS D'AVANT EST CELUI DU CALENDRIER,
   // pas « la case précédente de la barre ». `monate` ne liste que les mois
@@ -745,7 +745,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
   //  par `toast`, il ne double pas la garde.
   // ============================================================
   const schreibRechte = (sd && sd.schreibrechte) || null;
-  const darfFreigeben = darfLohn("lohn", drole || "", schreibRechte);
+  const darfFreigeben = darfLohn("lohn", drole || "", schreibRechte); const relaisLohn = useMemo(() => ({ profil: drole || null, kontoId, akteur: wer ? { name: wer, rolle: drole || null } : null }), [drole, kontoId, wer]);   // S6-PLANEN : « Schick das an … » du Prüfassistent
   const darfExport = darfLohn("lohn_export", drole || "", schreibRechte);
   const freigabenQ = useQuery(Q_FREIGABEN);
   const freigaben = freigabenQ.data || {};
@@ -784,7 +784,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
   // service reste le dernier recours quand aucune personne n'est nommée.
   const freigabeAkteur = () => akteurPerson(verlaufAkteur()) || tt("Lohnbuchhaltung");
   const [freigabeWartet, setFreigabeWartet] = useState({}); const [gesteZustand] = useState(() => ({})); const wartKey = (name, A = null) => (schalterAn(FIX_GROS1) ? maIdVon(name, A) : name);   /* gros-1 n°16/18 */ const freigeben = async (name, auszahlung = null, A = null) => {
-    { const g = einmal(gesteZustand, schalterAn(FIX_GROS1), "freigeben", () => freigeben(name, auszahlung, A)); if (g) return g; }   // gros-1 n°18 : un geste à la fois
+    { const g = einmal(gesteZustand, schalterAn(FIX_GROS1), "freigeben", () => freigeben(name, auszahlung, A)); if (g) return g; } if (planFehlt && abzugGesperrt()) return;   // gros-1 n°18 : un geste à la fois
     // 05.09.2026 · S24 — LE CADENAS PARLE AVANT LA QUESTION. La porte refuse
     // de toute façon (`lohnRepository.dokumentSperre`, seule autorité) ; on ne
     // pose pas une question dont la réponse « oui » ne peut que se cogner.
@@ -1048,7 +1048,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
       <PruefassistentPanel res={res} monat={mk} sd={sd} statusMap={statusMap}
         vorschuesse={vorschuesseOffen} kraftstoff={kraftstoffOffen}
         vormonatBrutto={vormonatBrutto} auszahlungBisher={resA.summe.auszahlung} onZiel={onZiel} vormonate={vormonate}
-        kraftstoffVerbrauch={kraftstoffVerbrauch} konstatOffen={konstatOffenAnzahl} bstStand={bstStand} abschluss={abschlussSatz} /><VerbundenKnopf objekt={{ art: "monat", monat: mk }} welt={verbundenWelt} profil={drole} onGehZu={onZiel || null} />
+        kraftstoffVerbrauch={kraftstoffVerbrauch} konstatOffen={konstatOffenAnzahl} bstStand={bstStand} pruefung={pruefung} offenIm={offenIm} abschluss={abschlussSatz} profil={drole || ""} darf={darfFreigeben} relais={relaisLohn} sperre={abzugSperre} /><VerbundenKnopf objekt={{ art: "monat", monat: mk }} welt={verbundenMonat} profil={drole} onGehZu={onZiel || null} />
       <section className="sec">
         <div className="sec-h"><span className="sec-n">€</span>
           <span className="sec-t" data-anker="lohn-monat-ouvrir">{tt("LOHN-MONAT — AUTOMATISCH")}</span><span className="wchip" data-testid="abrechnung-baustelle-chip" style={{ marginLeft: 8 }} title={tt("Abrechnung Baustelle: Grundlohn + Funktionszusatz je Code, Zuschläge ÜZ/NZ/SZ/FZ auf den Grundlohn, VMA, AZK (Aufbau einbehalten, im Folgemonat ausgezahlt). Das Büro rechnet getrennt unter Lohn › Büro.")}>🛠 {tt("Abrechnung Baustelle")}</span>
@@ -1126,7 +1126,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
               <button className="btn" onClick={pdf} disabled={nurLesen} title={nurLesen ? tt("Noch keine Einsätze in diesem Monat — Vorschau, schreibgeschützt.") : tt("Premium-PDF (Navy/Gold, Kopf & Logo)")}>{tt("PDF")}</button>
               <button className="btn" onClick={excel} disabled={nurLesen} title={nurLesen ? tt("Noch keine Einsätze in diesem Monat — Vorschau, schreibgeschützt.") : tt("Premium-Excel mit Summenformeln")}>{tt("Excel")}</button>
               <button className="btn" onClick={csv} disabled={nurLesen} title={nurLesen ? tt("Noch keine Einsätze in diesem Monat — Vorschau, schreibgeschützt.") : ""}>{tt("CSV")}</button>
-              <button className="btn" onClick={datev} disabled={nurLesen} data-anker="lohn-export-datev" title={nurLesen ? tt("Noch keine Einsätze in diesem Monat — Vorschau, schreibgeschützt.") : azkSperre ? tt(azkSperre.text) : tt("Eine Zeile je Mitarbeiter und Lohnart — für DATEV/Steuerberater")}>{tt("DATEV")}</button>{azkSperre && azkSperre.art === "fehler" && <span className="wchip red" data-testid="lohn-azk-datev-sperre" style={{ marginLeft: 6 }}>{tt("DATEV gesperrt: AZK-Kette nicht geladen")}</span>}{abzugSperre && abzugSperre.art === "fehler" && <span className="wchip red" data-testid="lohn-abzug-export-sperre" title={tt(abzugSperre.text)} style={{ marginLeft: 6 }}>{tt("Export gesperrt: Abzüge nicht geladen")}</span>}{/* M3 08.12 n°10 */}{/* B-13 Folge r363.6 */}
+              <button className="btn" onClick={datev} disabled={nurLesen} data-anker="lohn-export-datev" title={nurLesen ? tt("Noch keine Einsätze in diesem Monat — Vorschau, schreibgeschützt.") : azkSperre ? tt(azkSperre.text) : tt("Eine Zeile je Mitarbeiter und Lohnart — für DATEV/Steuerberater")}>{tt("DATEV")}</button>{azkSperre && azkSperre.art === "fehler" && <span className="wchip red" data-testid="lohn-azk-datev-sperre" style={{ marginLeft: 6 }}>{tt("DATEV gesperrt: AZK-Kette nicht geladen")}</span>}{abzugSperre && abzugSperre.art === "fehler" && <span className="wchip red" data-testid="lohn-abzug-export-sperre" title={tt(abzugSperre.text)} style={{ marginLeft: 6 }}>{tt(planFehlt ? "Export gesperrt: Wochenplan nicht geladen" : "Export gesperrt: Abzüge nicht geladen")}</span>}{/* M3 08.12 n°10 */}{/* B-13 Folge r363.6 */}
               {/* Décision 42 : le troisième fichier, à côté des deux autres,
                   jamais à leur place. */}
               <button className="btn" onClick={gesamt} disabled={nurLesen} data-anker="lohn.export-gesamt" title={nurLesen ? tt("Noch keine Einsätze in diesem Monat — Vorschau, schreibgeschützt.") : tt("Lohn-CSV und die Spalte Abgerechnet in einer Datei, mit Erstellungsdatum im Namen — ersetzt keine der beiden anderen Dateien")}>{tt("Gesamt")}</button>
@@ -2641,7 +2641,7 @@ function upRegelAbSetzen(sd, setStammdaten, journal, wert, toast = null) {
 // ============================================================
 //  Écran — onglets internes
 // ============================================================
-export default function LohnBereich({ data, ist = {}, setStammdaten, mutiereStammdaten = null, toast, drole, goto, onZiel, lnState = {}, rechnreg = null, setRechnreg = null,   // G1 (Proprietaire 09.11.2026) : le Rechnungsausgang, importé par Lohn chaque mois (onglet Büro)
+export default function LohnBereich({ data, ist = {}, setStammdaten, mutiereStammdaten = null, toast, drole, goto, onZiel, lnState = {}, rechnreg = null, setRechnreg = null, kontoId = null,   // G1 (Proprietaire 09.11.2026) : le Rechnungsausgang, importé par Lohn chaque mois (onglet Büro)
   // 07.10.2026 · SMART v2, lot J : `onVorschau(quellen)` — voir MonatTab.
   onVorschau = null,
   // I1 · update 16 : la carte des Befunds descend de App.jsx avec le sidecar
@@ -2790,7 +2790,7 @@ export default function LohnBereich({ data, ist = {}, setStammdaten, mutiereStam
   };
   const lohnkostenRechnen = abschlussRechnerFuer({ data, rechnreg, ist, befund, konfig: kfg, statusMap });   // T41 ST-03 (relecture paie) : la clôture dépose ce que la rentabilité dépose (lohnkosten.js)
   const gemein = { einsaetze, sd, konfig: kfg, ist, statusMap, lohnkostenRechnen, toast, drole, suche,
-    goto, onZiel: zielOeffnen, lnState, nachweisTage, befund, sonderfaelle, alleWochen: data.weeks, onVorschau, wer };
+    goto, onZiel: zielOeffnen, lnState, nachweisTage, befund, sonderfaelle, alleWochen: data.weeks, kontoId, onVorschau, wer };
   /* 14.10.2026, ANC3 — la racine de l'écran porte le nom de la vue : `lohnauto`
      (7 cit., KONTROLLE) et `hoch474-lohnauto` (4 cit., V3) demandent la MÊME
      valeur, comme `BilanzSchirm.jsx:39`. Une seule pose. */
@@ -2818,7 +2818,7 @@ export default function LohnBereich({ data, ist = {}, setStammdaten, mutiereStam
           placeholder={tt("Mitarbeiter suchen …")} onChange={(e) => setSuche(e.target.value)}
           title={tt("Gilt in allen Lohn-Bereichen: Monat, Verlauf, Nachweis/AZK, Büro, Abzüge")}/>
       </div>
-      <MonatGeteiltKontext.Provider value={mGeteilt}>{seg === "monat" && <MonatTab {...gemein} fremdJeWoche={fremdJeWoche} monatZiel={tabZiel && tabZiel.monat ? tabZiel : null} />}
+      <MonatGeteiltKontext.Provider value={mGeteilt}>{seg === "monat" && <MonatTab {...gemein} fremdJeWoche={fremdJeWoche} bestaetigungGelesen={!!confQ.data && !confQ.isError} monatZiel={tabZiel && tabZiel.monat ? tabZiel : null} />}
       {seg === "verlauf" && <VerlaufTab {...gemein} />}
       {/* n°275 : le Stundenzettel reçoit le constat de Durchführung, comme la
           porte de paie. Sans lui il imprimait le PLAN à côté d'un euro calculé

@@ -7,8 +7,11 @@
 // ============================================================
 import fs from "node:fs";
 import path from "node:path";
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi } from "vitest";
 import { erreichbar, estPaie, MA_WURZELN, kette } from "../c2-sicht-ma/pruefen.mjs";
+
+vi.mock("../../src/lib/schalterKarte.js", async (o) => ({ ...(await o()), schalterAn: (k) => ["josan:zwilling_eins_1223", "planspiel:fassung_1223"].includes(k) }));
+vi.mock("../../src/modules/planspiel1215/host/schalter.js", async (o) => ({ ...(await o()), fassungAn: () => true }));
 
 const WURZEL = process.cwd();
 const leser = {
@@ -25,6 +28,15 @@ export const MA_APP = Object.freeze([
   "src/modules/notation/components/MaStellungnahme.jsx", "src/modules/maDesign2/stunden/Stunden.jsx", "src/modules/unterkunft/components/MaUnterkunftKommend.jsx",
   "src/modules/maTabbar/MaNav.jsx", "src/modules/smart/components/JosanKnopf.jsx", "src/modules/notifications/components/NotificationBell.jsx",
 ]);
+
+// EIN KOPF (S7-EINS, clé josan:zwilling_eins_1223 AUS) : Josan charge le jumeau à la demande, derrière la porte de rôle de kopf.js
+// (`darf` : qui ouvre la ville ; `buero` : les profils du bureau). Un compte Mitarbeiter n'y passe jamais : le banc « la porte » ci-dessous
+// le prouve, clé AN. Ces quatre chargements sont donc nommés mot pour mot, chacun une seule fois dans le fichier ; un cinquième est rouge.
+export const NUR_BUERO = Object.freeze({
+  "src/modules/planspielFassung/josan/kopf.js": ["import('./antwort.js')", "import('./lesung.js')", "import('./rechenwerk.js')", "import('./liegt.js')"],
+});
+const ohneBuero = (rel, t) => (NUR_BUERO[rel] || []).reduce((x, i) => x.replace(i, "null"), t);
+const leserMa = { ...leser, lire: (rel) => { const t = leser.lire(rel); return t == null ? t : ohneBuero(rel, t); } };
 
 // les écrans V2 (.jsx) que l'app MA atteint, et par où ils s'affichent
 export const MA_V2_SCHIRME = Object.freeze({
@@ -59,7 +71,23 @@ const BUERO = ["ansicht/pilot/pilotHost.jsx", "ansicht/tafel/tafelHost.jsx", "an
 
 describe("C2-SICHT-MA-TETE · inventaire des écrans V2 de l'app Mitarbeiter", () => {
   const racines = [...MA_WURZELN, ...MA_APP];
-  const p = erreichbar(racines, leser);
+  const p = erreichbar(racines, leserMa);
+
+  it("la porte : les chargements du bureau sont nommés, uniques, et fermés à un compte Mitarbeiter, clé allumée", async () => {
+    for (const [f, l] of Object.entries(NUR_BUERO)) {
+      const t = leser.lire(f);
+      expect(l.map((i) => t.split(i).length - 1)).toEqual(l.map(() => 1));
+      expect((ohneBuero(f, t).replace(/^\s*(\/\/|\*|\/\*).*$/gm, "").match(/\bimport\(/g) || []).length).toBe(0);
+    }
+    const { zwillingFragt, zwillingWaermen, zwillingOeffnen } = await import("../../src/modules/planspielFassung/josan/kopf.js");
+    const fragen = ["Was liegt bei mir?", "Was brennt heute?", "Wer kann einspringen?"];
+    expect(fragen.map((q) => !!zwillingFragt(q, { drole: "chefin" }))).toEqual([true, true, true]);   // contre-épreuve : la porte s'ouvre au bureau
+    for (const drole of ["mitarbeiter", "", null, undefined]) {
+      expect(fragen.map((q) => zwillingFragt(q, { drole }))).toEqual([null, null, null]);
+      expect(zwillingOeffnen({ ziel: { haus: "wochenplan" } }, { drole }).ok).toBe(false);
+      expect(zwillingWaermen({ drole })).toBe(undefined);
+    }
+  }, 60_000);   // le premier import de Josan compile tout son arbre : 10 s machine chargée
 
   it("toutes les racines existent", () => {
     expect(racines.filter((r) => !leser.existe(r))).toEqual([]);

@@ -14,6 +14,6 @@ it("Kamera : der rohe Fehlername bleibt dem Büro ; der Mitarbeiter liest nur de
   expect(scan).toMatch(/kameraFehler\.code && !einfach \?/);
   for (const f of ["src/modules/maB3/MaterialMa.jsx", "src/modules/material/components/MaterialMaBereich.jsx"]) expect(lies(f)).toMatch(/<MaterialScan einfach /); });
 it("Bautagebuch : die sechs Wetter brechen um, « Sturm » fällt bei 360 nicht aus dem Bild", () => {
-  expect(lies("src/modules/bautagebuch/components/BautagebuchEintrag.jsx")).toMatch(/className="mx-seg" style=\{\{ flexWrap: "wrap"/); });
+  expect(lies("src/modules/bautagebuch/components/BautagebuchEintrag.jsx")).toMatch(/className="mx-seg mtz"/); expect(lies("src/styles/ma-app.js")).toMatch(/\.mx-seg\.mtz\{display:flex;flex-wrap:wrap/); });   // A2-TERRAIN : même effet, par la classe de la maison
 it("Bautagebuch : das gewählte Wetter ist lesbar (die Linkfarbe Gold stand auf Nachtblau)", () => {
   expect(lies("src/modules/bautagebuch/components/BautagebuchEintrag.jsx").match(/<button[^>]*data-wetter/)[0]).not.toMatch(/mx-lnk/); });

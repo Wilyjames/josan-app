@@ -934,7 +934,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Dieser Kandidat ist bereits eingetragen.",
-      "quelle": "src/modules/unterkunft/repository.js:2108"
+      "quelle": "src/modules/unterkunft/repository.js:2111"
      },
      "gelesen": "un seul candidat actif pour m05, B07 et le 2026-12-02 : le second appel trouve le candidat déjà là et se fait refuser"
     },
@@ -1204,7 +1204,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Ein Schritt zurück braucht einen Grund.",
-    "quelle": "src/modules/unterkunft/entscheidung.js:1139"
+    "quelle": "src/modules/unterkunft/entscheidung.js:1140"
    },
    "lesen": [
     {
@@ -1226,7 +1226,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Ein Schritt zurück braucht einen Grund.",
-     "quelle": "src/modules/unterkunft/entscheidung.js:1139"
+     "quelle": "src/modules/unterkunft/entscheidung.js:1140"
     }
    ],
    "deckt": [
@@ -1337,7 +1337,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Dieser Schritt ist bereits gesetzt.",
-      "quelle": "src/modules/unterkunft/entscheidung.js:1140"
+      "quelle": "src/modules/unterkunft/entscheidung.js:1141"
      },
      "gelesen": "une seule étape gebucht et une seule entrée dans schritte : le second appel trouve l'étape déjà posée et se fait refuser"
     },
@@ -2932,7 +2932,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Ein Entfernen braucht einen Grund.",
-    "quelle": "src/modules/unterkunft/repository.js:2144"
+    "quelle": "src/modules/unterkunft/repository.js:2147"
    },
    "lesen": [
     {
@@ -2954,7 +2954,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Ein Entfernen braucht einen Grund.",
-     "quelle": "src/modules/unterkunft/repository.js:2144"
+     "quelle": "src/modules/unterkunft/repository.js:2147"
     }
    ],
    "deckt": [
@@ -3062,7 +3062,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Dieser Kandidat wurde bereits entfernt.",
-      "quelle": "src/modules/unterkunft/repository.js:2151"
+      "quelle": "src/modules/unterkunft/repository.js:2154"
      },
      "gelesen": "un seul retrait et une seule ligne unterkunft_kandidat_entfernt : le second appel trouve entfernt déjà posé et se fait refuser"
     },
@@ -3250,7 +3250,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Dieser Kandidat wurde bereits entfernt.",
-    "quelle": "src/modules/unterkunft/repository.js:2151",
+    "quelle": "src/modules/unterkunft/repository.js:2154",
     "werte": [
      {
       "was": "collision du magasin",
@@ -3290,7 +3290,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Dieser Kandidat wurde bereits entfernt.",
-     "quelle": "src/modules/unterkunft/repository.js:2151",
+     "quelle": "src/modules/unterkunft/repository.js:2154",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
