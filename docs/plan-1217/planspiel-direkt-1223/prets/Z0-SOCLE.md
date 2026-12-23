@@ -1,3 +1,5 @@
+PRÊT · socle 3 · c4/zwilling-neu-socle-1223 @ ad7ab93f362 · « Später » (teile.SPAETER, vertagt), ziel.text, échéance courte · kern 34/34 en UTC et Europe/Berlin ; suite complète et app montée non jouées
+
 PRÊT · socle 1 et 2 · c4/zwilling-neu-socle-1223 @ 4c7e87b72e8 · base c8df5beecde · clé `zwilling:nach_planspiel_1223` éteinte, encore lue par aucun écran
 
 **Dedans** (`src/modules/zwillingNeu/kern/`) : `schalter.js`, `liste.js` (wasLiegtBei), `teile.js` (listeAusApp : la liste depuis ce que l'app tient déjà, aucune lecture de plus), `worte.js` (une phrase, une conséquence et un bouton par sujet), `listeMitarbeiter.js`, `stil.css`, `Karten.jsx`, `beispiel.js` (monde inventé).
