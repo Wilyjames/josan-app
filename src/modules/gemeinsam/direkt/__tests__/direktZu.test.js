@@ -25,6 +25,10 @@ describe("Direkt zu", () => {
     expect(zieleFuer({ id: "tagesbericht", ...g("ziele", "cockpit") }).map((x) => x.id)).toEqual(["ziel", "entwicklung"]);
     for (const z of [{ id: "qualitaet", ...g("abweichungen") }, { id: "unbekannt", ...g("lohn") }, null]) expect(zieleFuer(z)).toEqual([]);
   });
+  it("LN-Versand : les onglets visés par leur place sont toujours les bons", () => {
+    const q = fs.readFileSync(new URL("../../../projekte/lnVersand/LnVersandSchirm.jsx", import.meta.url), "utf8"), r = [.../const REITER = (\[\[.*?\]\]);/.exec(q)[1].matchAll(/\["(\w+)"/g)].map((m) => m[1]);
+    for (const x of ZIELE.projekt.slice(1)) expect(r[Number(/nth-of-type\((\d)\)/.exec(x.weg[1])[1]) - 1]).toBe(x.id);
+  });
   it("onglet, puis panneau qui arrive plus tard ; chaque pas une seule fois ; un pas absent est sauté", async () => {
     const r = await p.evaluate(async () => { const a = neu('<button role="tab" id="a" aria-selected="false">A</button>');
       a.addEventListener("click", () => { a.setAttribute("aria-selected", "true"); setTimeout(() => { const x = neu('<button id="b" aria-expanded="false">B</button>'); x.addEventListener("click", () => x.setAttribute("aria-expanded", "true")); }, 150); });
