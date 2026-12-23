@@ -24,6 +24,8 @@ export const AUSLOESER_SCHRITTE = Object.freeze([
   "D4.stammdaten.planungNachVertrag|stammdaten.wochenkontingentSetzen", "D4.verwaltung.nachweisAblauf|verwaltung.dokumentAnfordern", "D4.verwaltung.nachweisAblauf|verwaltung.dokumentPruefen",
   "D4.verwaltung.nachweisAblauf|verwaltung.dokumentLoeschen", "D4.verwaltung.dokumentTypen|verwaltung.dokumentTypLoeschen", "D4.verwaltung.dokumentTypen|verwaltung.dokumentTypEndgueltigLoeschen",
   "D4.verwaltung.psaBestand|verwaltung.psaBestellungSpeichern", "D4.verwaltung.psaAusgabe|verwaltung.psaBestandZurueckbuchen",
+  "projekte.ablauf.nachtragKreislauf|projekte.mehrleistungAlsNachtrag", "projekte.ablauf.nachtragKreislauf|projekte.nachtragStatusSetzen", "projekte.ablauf.nachtragKreislauf|projekte.nachtragNachweisSetzen",
+  "projekte.ablauf.nachtragBeantragen|projekte.nachtragAusLosBeantragen", "D2.anschlaege.erinnern|anschlaege.erinnern",   // P3 (23.12)
 ]);
 const V8 = new Map(), FOLGE = new Map();
 for (const l of Object.values(FOLGEN_ROH)) for (const [nach, schritt, , kreis] of l) { const k = `${nach}|${schritt}`; FOLGE.set(k, Math.max(FOLGE.get(k) || 0, kreis === 1 ? KREIS : 4)); }

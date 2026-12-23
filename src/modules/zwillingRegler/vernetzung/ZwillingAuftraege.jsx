@@ -12,16 +12,16 @@ import { ZpKarte, ZpKopf, ZpListe, ZpZeile, ZpAktion, ZpLeer, ZpFehler, ZpMeldun
 import { gesteVon, gesteGrenzeText } from "../../../lib/vernetzung/gesten.js";
 import { AUFTRAG_PORTEN, faelligeAusfuehren, jaSagen, neinSagen, rueckgaengigMachen, HALT_TEXT } from "../../../lib/vernetzung/ausfuehren.js";
 import { AUFTRAG_STATUS_TEXT, uhrzeitBerlin } from "./auftragText.js";
-import { wirkungLaden, vernetzungLauf, vernetzungLaufAm } from "../../../lib/vernetzung/lauf.js";
+import { wirkungLaden, vernetzungLauf, vernetzungLaufAm, wirkungAn } from "../../../lib/vernetzung/lauf.js";
 import { TAKT_MS } from "../../../lib/vernetzung/laufTakt1221.js";
 
 const OFFEN = ["vorschlag", "wartet_ja", "einspruch_frist", "faellig", "ausgefuehrt", "fehler"];
 
 /** `porten` : bancs ; sinon le vrai serveur. */
-export default function ZwillingAuftraege({ porten = AUFTRAG_PORTEN }) {
+export default function ZwillingAuftraege({ porten = AUFTRAG_PORTEN, nur = "" }) {   /* P3 : `nur` = début de l'id des gestes montrés ("" : tous) */ const filtern = (l) => (nur ? l.filter((a) => a && String(a.geste || "").startsWith(nur)) : l);
   const [liste, setListe] = useState(null); const [meldung, setMeldung] = useState(null); const [laeuft, setLaeuft] = useState(false); const [halt, setHalt] = useState([]);   // halt : les ordres qu'un Stopp retient (clé AUS : toujours vide)
-  const lesen = async () => { const l = await porten.lesen({ p_status: OFFEN }); setListe(Array.isArray(l) ? l : { fehler: true }); };
-  useEffect(() => { let weg = false; const zeigen = async () => { const l = await porten.lesen({ p_status: OFFEN }); if (!weg) setListe(Array.isArray(l) ? l : { fehler: true }); }; (async () => { await zeigen(); const frisch = vernetzungLaufAm() > 0 && Date.now() - vernetzungLaufAm() < TAKT_MS; let neu = 0; if (!frisch) { await wirkungLaden(); const r = await vernetzungLauf(porten); neu = (r && r.neu) || 0; } const f = await faelligeAusfuehren({}, porten); if (!weg && f && f.angehalten) setHalt(f.angehalten); if (!weg && (neu || (f && f.gelesen))) await zeigen(); })(); return () => { weg = true; }; }, []);   // eslint-disable-line react-hooks/exhaustive-deps
+  const lesen = async () => { const l = await porten.lesen({ p_status: OFFEN }); setListe(Array.isArray(l) ? filtern(l) : { fehler: true }); };
+  useEffect(() => { let weg = false; const zeigen = async () => { const l = await porten.lesen({ p_status: OFFEN }); if (!weg) setListe(Array.isArray(l) ? filtern(l) : { fehler: true }); }; (async () => { await zeigen(); const frisch = vernetzungLaufAm() > 0 && Date.now() - vernetzungLaufAm() < TAKT_MS; let neu = 0; if (!frisch) { await wirkungLaden(); const r = await vernetzungLauf(porten); neu = (r && r.neu) || 0; } const f = await faelligeAusfuehren({}, porten); if (!weg && f && f.angehalten) setHalt(f.angehalten); if (!weg && (neu || (f && f.gelesen))) await zeigen(); })(); return () => { weg = true; }; }, []);   // eslint-disable-line react-hooks/exhaustive-deps
   const tun = async (f, gut) => {
     setLaeuft(true);
     try { const r = await f(); setMeldung(r && r.lief ? { ton: "ok", text: gut } : { ton: r && ["abgebrochen", "stopp", "andere_person"].includes(r.grund) ? "ok" : "fehler", text: r && r.grund === "kein_recht" ? "Keine Berechtigung für diesen Schritt." : (r && r.text) || "Nicht ausgeführt — bitte erneut versuchen." }); await lesen(); } finally { setLaeuft(false); }
@@ -30,13 +30,13 @@ export default function ZwillingAuftraege({ porten = AUFTRAG_PORTEN }) {
   if (liste.fehler) return <ZpKarte anker="zwilling-auftraege"><ZpFehler titel={tt("Aufträge nicht gelesen")} onErneut={lesen} /></ZpKarte>;
   return (
     <ZpKarte anker="zwilling-auftraege" label={tt("Aufträge des Zwillings")}>
-      <ZpKopf titel={tt("Aufträge des Zwillings")} satz={tt("Was der Zwilling vorschlägt, nach deinem Ja tut oder nach der Einspruchsfrist selbst erledigt.")} zahl={liste.length} />
+      <ZpKopf titel={tt("Aufträge des Zwillings")} satz={tt("Was der Zwilling vorschlägt, nach deinem Ja tut oder nach der Einspruchsfrist selbst erledigt.")} zahl={{ wert: liste.length, label: tt("Aufträge") }} />
       {meldung ? <ZpMeldung fehler={meldung.ton === "fehler"}>{tt(meldung.text)}</ZpMeldung> : null}
       {!liste.length ? <ZpLeer titel={tt("Keine offenen Aufträge")} neutral /> : (
         <ZpListe>
           {liste.map((a) => {
             const g = gesteVon(a.geste);
-            const werte = Object.entries(a.entwurf || {}).map(([k, v]) => `${k}: ${v}`).join(" · ");
+            const werte = Object.entries(a.entwurf || {}).filter(([k, v]) => v !== "" && !(nur && OHNE_NUTZEN.test(k))).map(([k, v]) => `${nur ? tt(WORT[k] || k) : k}: ${nur && k === "status" ? tt(WORT[v] || v) : v}`).join(" · ");
             const meta = [tt(a.status === "faellig" && halt.includes(a.id) ? HALT_TEXT.stopp : AUFTRAG_STATUS_TEXT[a.status] || a.status), a.status === "einspruch_frist" && a.einspruch_bis ? `${tt("Einspruch bis")} ${uhrzeitBerlin(a.einspruch_bis)}` : "", werte, g ? tt(gesteGrenzeText(g)) : tt("Geste unbekannt")].filter(Boolean).join(" — ");
             return (
               <ZpZeile key={a.id} titel={g ? tt(g.text) : a.geste} meta={meta} data-auftrag={a.id} data-status={a.status}
@@ -54,3 +54,10 @@ export default function ZwillingAuftraege({ porten = AUFTRAG_PORTEN }) {
     </ZpKarte>
   );
 }
+/** Dans la carte des projets : ni identifiant technique ni phrase répétée, des mots lisibles. */
+const OHNE_NUTZEN = /^id$|Id$|^notiz$/;
+const WORT = Object.freeze({ nr: "Nr.", projektNr: "Projekt-Nr.", los: "Los", positionen: "Positionen", tag: "Tag", art: "Art", vom: "Vom", gueltigBis: "Gültig bis", stand: "Stand", seit: "Seit", von: "Von", status: "Neuer Status", pruefung: "in Prüfung",
+  menge: "Menge", einheit: "Einheit", baustelle: "Baustelle" });
+const SCHMAL = "@media (max-width:37.5rem){.pj-auftraege .zp-zeile{display:flex;flex-direction:column;align-items:stretch;gap:.625rem}.pj-auftraege .zp-zeile-rechts{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:flex-start}}";
+/** P3 (23.12) : les ordres des projets seulement, pour « Mein Zwilling » (MeinZwillingFokus.jsx). Clé vernetzung:wirkung_projekte_1217 AUS : rien. */
+export function ProjektAuftraege() { return wirkungAn("projekte") ? <div className="pj-auftraege"><style>{SCHMAL}</style><ZwillingAuftraege nur="pj." /></div> : null; }

@@ -36,8 +36,8 @@ const MIG5 = "supabase/migrations/20261222124100_auto_max_d1_nachtrag_1222.sql";
 const INV5 = "supabase/rollback/20261222124100_auto_max_d1_nachtrag_1222_inverse.sql";
 const MIG6 = "supabase/migrations/20261222124200_auto_max_p6_nachzug_1222.sql";
 const INV6 = "supabase/rollback/20261222124200_auto_max_p6_nachzug_1222_inverse.sql";
-// P3-PROJEKT-AUTO (23.12.2026) : 124200 figée sur le gel GEL4 (copie à l'octet de autoMax.gen.json @ c8df5beecde) ; ce qui a bougé
-// depuis (projekte : nachtragKreislauf 3 → 4, pruefung 4 → 3) part dans la migration écrite à la main 20261223421000.
+// P3-PROJEKT-AUTO (23.12.2026) : 124100 et 124200 figées sur le gel GEL4 (copie à l'octet de autoMax.gen.json @ c8df5beecde) ; ce qui a bougé
+// depuis (projekte : nachtragKreislauf 3 → 4, pruefung 4 → 3) part dans les migrations écrites à la main 20261223421000 et 20261223422000 (nachtragBeantragen, nouveau : 3), 20261223423000 (anschlaege.erinnern 1 → 2).
 const GEL4 = "src/lib/vernetzung/autoMax.124200.json";
 const INV4 = "supabase/rollback/20261218600000_projekte_deckel_inverse.sql";
 const CHECK = process.argv.includes("--check");
@@ -492,8 +492,8 @@ end $kl$;
 `;
 
 // ---- C2-ROUGES-SUITE p14 · 124100 : les Abläufe NOUVEAUX du code (absents des gels 202200 et 600000), hors paie ----------------
-const neu5 = Object.entries(heute.ablaeufe).filter(([id, a]) => !a.paie && !neu.ablaeufe[id] && !gel600.ablaeufe[id]);
-const paie5 = Object.entries(heute.ablaeufe).filter(([id, a]) => a.paie && !neu.ablaeufe[id] && !gel600.ablaeufe[id]);
+const neu5 = Object.entries(gel1242.ablaeufe).filter(([id, a]) => !a.paie && !neu.ablaeufe[id] && !gel600.ablaeufe[id]);
+const paie5 = Object.entries(gel1242.ablaeufe).filter(([id, a]) => a.paie && !neu.ablaeufe[id] && !gel600.ablaeufe[id]);
 const vals5 = `(values\n${neu5.map(([id, a]) => `    (${sq(id)}, ${a.deckel}, ${sq(a.domaene)})`).join(",\n")}\n  ) v(id, deckel, domaene) join public.zwilling_ablauf_kette k on k.ablauf_id = v.id and not k.paie`;
 const liste5 = neu5.map(([id, a]) => `--    ${id} (${a.domaene}) : (neu) → ${a.deckel}`).join("\n");
 const mig5 = neu5.length ? `-- ============================================================
