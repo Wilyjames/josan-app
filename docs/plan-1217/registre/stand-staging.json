@@ -1,6 +1,6 @@
 {
- "am": "2026-12-23T13:19:52.745Z",
- "paket": "index-C2Tbi87y.js",
+ "am": "2026-12-23T13:59:19.512Z",
+ "paket": "index-BalsgTud.js",
  "migrationen": [
   "20260717000000",
   "20260717000001",
@@ -1698,6 +1698,7 @@
   "20261223130000",
   "20261223134000",
   "20261223135000",
+  "20261223180000",
   "20261223520000",
   "20261223520100",
   "20261223520200",
@@ -1715,6 +1716,8 @@
   "20261223642000",
   "20261223643000",
   "20261223645000",
+  "20261223646000",
+  "20261223647000",
   "20261223650000",
   "20261223651000"
  ],
@@ -2278,6 +2281,7 @@
   "fix:lesen_ohne_schreiben_1219": "an",
   "fix:leser_akteur_1218": "an",
   "fix:lesung_vollstaendig_1222": "an",
+  "fix:ln_frisch_nach_urteil_1222": "an",
   "fix:material_gsmr_1218": "an",
   "fix:n91_euro_1219": "an",
   "fix:n91_euro_texte_1220": "an",
@@ -2289,6 +2293,7 @@
   "fix:null_statt_0_1218": "an",
   "fix:nur_hauptprofil_1213": "an",
   "fix:pilot_kopie_wort_1219": "an",
+  "fix:plan_funkloch_1223": "an",
   "fix:planspiel_ablauf_ohne_pfad_1220": "an",
   "fix:planspiel_antraege_tuer_1219": "an",
   "fix:planspiel_belege_heute_1222": "an",
@@ -3297,6 +3302,7 @@
   "papierkorb:zeitbefund_monat_zu_1130": "an",
   "perf:abwesenheit_einmal_1222": "an",
   "perf:akte_nur_mit_recht": "an",
+  "perf:app_tempo_1223": "an",
   "perf:autopilot_heute_1221": "an",
   "perf:datei_ansicht_merken": "an",
   "perf:dokumente_archiv_hinten_1216": "an",
@@ -3364,8 +3370,9 @@
   "planspiel:eingestellt_real_1221": "an",
   "planspiel:fahrt_analyse_1222": "an",
   "planspiel:fassung_1223": "an",
+  "planspiel:fassung_antwort_1223": "an",
   "planspiel:fassung_einstellen_1223": "aus",
-  "planspiel:fassung_geste_1223": "aus",
+  "planspiel:fassung_geste_1223": "an",
   "planspiel:fassung_stopp_1223": "aus",
   "planspiel:fiche_vertrag_1221": "an",
   "planspiel:gruppen_namen_1222": "an",
@@ -3730,6 +3737,7 @@
   "stammdaten.loehne_entfernen_lohn": "ein",
   "stammdaten.schreiben_ohne_plan": "ein",
   "start_wache_netz_tot": "an",
+  "start_wiederholt_1223": "an",
   "statistik:alarm_glocken_raeumen_1121": "an",
   "statistik:befund_abschluss_besitzer_1130": "an",
   "statistik:datum_klartext": "an",
@@ -4073,9 +4081,9 @@
  },
  "funktionen": [
   {
-   "name": "admin-accounts",
-   "version": 23,
-   "am": "2026-12-18T14:56:07.220Z"
+   "name": "backfill",
+   "version": 19,
+   "am": "2026-11-11T23:07:05.862Z"
   },
   {
    "name": "tagesbericht-anhang-loeschen",
@@ -4088,19 +4096,9 @@
    "am": "2026-11-11T17:00:13.137Z"
   },
   {
-   "name": "ln-mail",
-   "version": 5,
-   "am": "2026-12-12T15:37:33.968Z"
-  },
-  {
-   "name": "lexoffice-tankbeleg",
-   "version": 9,
-   "am": "2026-12-14T17:20:14.229Z"
-  },
-  {
-   "name": "backfill",
-   "version": 19,
-   "am": "2026-11-11T23:07:05.862Z"
+   "name": "netz-vorschlaege",
+   "version": 15,
+   "am": "2026-12-14T20:15:53.510Z"
   },
   {
    "name": "push-dispatch",
@@ -4108,9 +4106,14 @@
    "am": "2026-12-23T12:35:25.408Z"
   },
   {
-   "name": "konfig",
-   "version": 17,
-   "am": "2026-12-23T12:35:15.103Z"
+   "name": "lexoffice-tankbeleg",
+   "version": 9,
+   "am": "2026-12-14T17:20:14.229Z"
+  },
+  {
+   "name": "ln-mail",
+   "version": 5,
+   "am": "2026-12-12T15:37:33.968Z"
   },
   {
    "name": "notify",
@@ -4118,14 +4121,19 @@
    "am": "2026-12-23T12:35:19.981Z"
   },
   {
+   "name": "admin-accounts",
+   "version": 23,
+   "am": "2026-12-18T14:56:07.220Z"
+  },
+  {
    "name": "kartenlink",
    "version": 6,
    "am": "2026-12-23T12:35:11.492Z"
   },
   {
-   "name": "netz-vorschlaege",
-   "version": 15,
-   "am": "2026-12-14T20:15:53.510Z"
+   "name": "konfig",
+   "version": 17,
+   "am": "2026-12-23T12:35:15.103Z"
   }
  ]
 }

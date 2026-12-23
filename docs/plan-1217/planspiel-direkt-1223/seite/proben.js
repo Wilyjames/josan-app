@@ -40,7 +40,7 @@ const PROBEN = (() => {
     for (const [re, a, was] of [[/^frist\.vorwarnung\.fahrzeug_tuev_laeuft_ab#/, 'tuev', 'TÜV'], [/^frist\.vorwarnung\.fuehrerschein_laeuft_ab#/, 'schein', 'Führerschein'], [/^frist\.vorwarnung\.nachweis$/, 'nachweis', 'Nachweis']]) for (const id of ids.filter(x => re.test(x))) for (const q of L(D.faelle).filter(x => x.was === a)) { const t = f => f(() => { const n = NUM(id); return n == null ? 'nicht gelesen' : 'ab ' + WW.tagN(KERN.plusTage(q.ab, -n)); }); dazu(id, rein(EINST.rid(id)[3]), t(vor), t(nach)); }
     /* 4 · hält das Ziel noch? */
     if (probe('soll.glied.2') && D.quote && D.quote.gef) { const id = 'soll.glied.2', ist = Math.floor((D.quote.gef - D.quote.off) / D.quote.gef * 1000) / 10, t = f => f(() => { const n = NUM(id); return n == null ? 'kein Ziel' : `${komma(n)} %: ${ist >= n ? 'erreicht' : 'verfehlt'}`; }); dazu(id, `Ziel „Stunden geplant“ (mit diesem Ausfall ${komma(ist)} %)`, t(vor), t(nach)); }
-    const nicht = [...ids.filter(id => !benutzt.has(id)).map(id => rein(EINST.rid(id)[3])), ...aus.filter(d => !benutzt.has('ausf:' + d)).map(d => 'Ausführer ' + rein((EINST.Z.doml.find(x => x[0] === d) || [0, d])[1])), ...H.ohne];
+    const nicht = [...ids.filter(id => !benutzt.has(id)).map(id => rein(EINST.rid(id)[3])), ...aus.filter(d => !benutzt.has('ausf:' + d)).map(d => 'Selbstständig handeln: ' + rein((EINST.Z.doml.find(x => x[0] === d) || [0, d])[1])), ...H.ohne];
     return { zeilen, nicht, n: ids.length + aus.length + H.ohne.length };
   }
   function tafel(D, titel = 'Mit deinen Einstellungen') {
