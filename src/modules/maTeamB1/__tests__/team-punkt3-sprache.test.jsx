@@ -31,10 +31,12 @@ const fake = ({ ablegen = async () => "ok", senden = async () => ({ ok: true }) 
 };
 const aktiv = { konvId: "k-1", art: "gruppe", schicht: { baustelle: "BS-014 Nordring" } };
 
+const da = async () => true;   // A5 (23.12) : le fil existe déjà ; la conversation neuve est jugée dans chat/__tests__/a5-erste-nachricht-1223.test.js
+
 describe("Team point 3 · le vocal côté Mitarbeiter, dans le fil de Team", () => {
   it("① le son, puis la bulle ; même id au rejeu", async () => {
     const f = fake(); const idRef = { current: null };
-    await teamSpracheSenden(e, { aktiv, konv: f.konv, repo: f.repo, idRef, neueId: () => "spr-abc123" });
+    await teamSpracheSenden(e, { da, aktiv, konv: f.konv, repo: f.repo, idRef, neueId: () => "spr-abc123" });
     expect(f.log[0][0]).toBe("ablegen"); expect(f.log[0][1]).toBe("k-1"); expect(f.log[0][2]).toBe("spr-abc123");
     expect(f.log[0][3]).toMatchObject({ mime: "audio/webm;codecs=opus", dauerMs: 4200 });
     expect(f.log[1][0]).toBe("senden");
@@ -43,26 +45,26 @@ describe("Team point 3 · le vocal côté Mitarbeiter, dans le fil de Team", () 
     expect(idRef.current).toBe(null);
     // rejeu après un échec réseau de la bulle : le même id, pas un second son
     const g = fake({ senden: async () => { throw new Error("net"); } }); const r2 = { current: null }; let n = 0;
-    await expect(teamSpracheSenden(e, { aktiv, konv: g.konv, repo: g.repo, idRef: r2, neueId: () => "spr-id" + (n++) + "xyz" })).rejects.toThrow();
+    await expect(teamSpracheSenden(e, { da, aktiv, konv: g.konv, repo: g.repo, idRef: r2, neueId: () => "spr-id" + (n++) + "xyz" })).rejects.toThrow();
     expect(r2.current).toBe("spr-id0xyz");
     const h = fake();
-    await teamSpracheSenden(e, { aktiv, konv: h.konv, repo: h.repo, idRef: r2, neueId: () => "spr-autre" });
+    await teamSpracheSenden(e, { da, aktiv, konv: h.konv, repo: h.repo, idRef: r2, neueId: () => "spr-autre" });
     expect(h.log[0][2]).toBe("spr-id0xyz");
   });
   it("② les refus disent pourquoi, rien ne part", async () => {
     for (const o of [{ nurLesen: true }, { archiviert: true }]) {
       const f = fake();
-      await expect(teamSpracheSenden(e, { aktiv, konv: f.konv, repo: f.repo, idRef: { current: null }, ...o })).rejects.toThrow();
+      await expect(teamSpracheSenden(e, { da, aktiv, konv: f.konv, repo: f.repo, idRef: { current: null }, ...o })).rejects.toThrow();
       expect(f.log).toEqual([]);
     }
     const k = fake();
-    await expect(teamSpracheSenden({ ...e, dauerMs: 100 }, { aktiv, konv: k.konv, repo: k.repo, idRef: { current: null } })).rejects.toThrow("Aufnahme zu kurz");
+    await expect(teamSpracheSenden({ ...e, dauerMs: 100 }, { da, aktiv, konv: k.konv, repo: k.repo, idRef: { current: null } })).rejects.toThrow("Aufnahme zu kurz");
     expect(k.log).toEqual([]);
     const err = (code) => async () => { const x = new Error("x"); x.code = code; throw x; };
-    await expect(teamSpracheSenden(e, { aktiv, ...fake({ ablegen: err("42501") }), idRef: { current: null } })).rejects.toThrow("Dafür fehlt die Berechtigung.");
-    await expect(teamSpracheSenden(e, { aktiv, ...fake({ ablegen: err("54000") }), idRef: { current: null } })).rejects.toThrow("Heute schon zu viele Sprachnachrichten");
+    await expect(teamSpracheSenden(e, { da, aktiv, ...fake({ ablegen: err("42501") }), idRef: { current: null } })).rejects.toThrow("Dafür fehlt die Berechtigung.");
+    await expect(teamSpracheSenden(e, { da, aktiv, ...fake({ ablegen: err("54000") }), idRef: { current: null } })).rejects.toThrow("Heute schon zu viele Sprachnachrichten");
     const v = fake({ senden: async () => ({ ok: false, grund: "archiviert" }) }); const r = { current: null };
-    await expect(teamSpracheSenden(e, { aktiv, konv: v.konv, repo: v.repo, idRef: r, neueId: () => "spr-verdikt1" })).rejects.toThrow();
+    await expect(teamSpracheSenden(e, { da, aktiv, konv: v.konv, repo: v.repo, idRef: r, neueId: () => "spr-verdikt1" })).rejects.toThrow();
     expect(r.current).toBe("spr-verdikt1");
   });
   it("③ la bulle d'un vocal : lecteur, échue, retirée", () => {
