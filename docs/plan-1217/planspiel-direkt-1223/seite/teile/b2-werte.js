@@ -21,6 +21,8 @@ function gefahrWert(g, h, ohne) {
 }
 /* Zu eng? Am Telefon haben die Zahlen eine eigene Zeile (dann bricht sie um), sonst stoßen sie an die Werkzeuge. */
 const werteEng = (W, Z) => (S.blp || (innerWidth <= 950 && !S.voll) ? W.scrollHeight > W.clientHeight + 6 : W.offsetLeft + W.offsetWidth > Z.offsetLeft - 4);
+/* Der Engpass der Woche (Rezept 11.1): der Bahnhof, an dem die meisten Stunden fehlen, wie die App ihn rechnet (RE.pr.eng). Ohne Engpass stehen dort die Baustellen dieser Woche. */
+const engpassWert = () => { const g = (RE.pr || {}).eng, k = g && g.bahnhof; return k && g.stunden > 0 && !UNGELESEN.has('sh') ? ['Engpass: ' + ({ g1: 'Auftrag', g2: 'Planung', g3: 'Zusagen', g4: 'Durchführung', g5: 'Nachweise', g6: 'Freigabe', g7: 'Bilanz' }[k] || g.name), komma(g.stunden) + ' Std.', C.gelb, 'fehlen', 'haus:' + k] : ['Baustellen', AKTIV.length, C.ink, 'diese Woche', 'haus:baustelle']; };
 function werte() {
   let m; const lv = S.live ? S.live.i : S.modus === 1 ? S.vf : -1;
   if (baldAn()) m = [[BALDT[S.modus][1], NGW, C.gelb]]; else
@@ -43,7 +45,7 @@ function werte() {
   else if (!KLAR.leitung(S.profil) && RE.pr.l[S.profil]) m = profilWerte(S.profil);
   else { /* Leitung: die ganze laufende Woche. Jede Zahl mit Einheit und Zeitraum ; „In Gefahr“ ist die Summe der Liste, die sich beim Antippen öffnet (klar.js). */
     const wo = RE.sh.wo, be = wo.bestaetigt === undefined ? g3erl[2] : wo.bestaetigt, g = KLAR.gefahr(), h = KLAR.summe(g), ohne = UNGELESEN.has('sh') || UNGELESEN.has('faelle');
-    m = [['Bestätigt, KW ' + KWH, UNGELESEN.has('sh') || be === null ? NGW : komma(be), UNGELESEN.has('sh') || be === null ? C.gelb : C.mint, UNGELESEN.has('sh') ? '' : 'von ' + komma(wo.stunden) + ' Std.', 'bahnhoefe'], gefahrWert(g, h, ohne), ['Baustellen', AKTIV.length, C.ink, 'diese Woche', 'haus:baustelle']]; }
+    m = [['Bestätigt, KW ' + KWH, UNGELESEN.has('sh') || be === null ? NGW : komma(be), UNGELESEN.has('sh') || be === null ? C.gelb : C.mint, UNGELESEN.has('sh') ? '' : 'von ' + komma(wo.stunden) + ' Std.', 'bahnhoefe'], gefahrWert(g, h, ohne), engpassWert()]; }
   const d = S.modus === 0 && !KLAR.leitung(S.profil) && !S.live ? 'haus:' + (HAUSVON[DEIN()] || ['zwilling'])[0] : 'bahnhoefe'; $('werte').innerHTML = m.map(([n, v, c, e, z]) => `<button class="wert" data-do="${z || d}" title="Antippen zeigt, was dahinter steht"><small>${n}</small><b style="color:${c || ''}">${v}</b>${e ? ` <em>${e}</em>` : ''}</button>`).join('');
   zahlenPassen();
 }

@@ -21,7 +21,7 @@ var RECHNER = (() => {
     BIS = KERN.berlinMinuten(KERN.plusTage(MONTAG, 7), '00:00'); TAG0 = KERN.berlinMinuten(Z.heute, '00:00');
     E0 = { heute: Z.heute, jetzt: Z.jetzt, wege: null, gruppen: null, huellen: Z.huellen && Object.keys(Z.huellen).length ? Z.huellen : null, ln: null, katalog: null };
   }
-  const oi = id => (Z.eo[id] == null ? -1 : Z.eo[id]), bi = n => { const i = BSI.get(String(n || '').trim().toLowerCase()); return i == null ? -1 : i; }, mi = id => (pIdx[id] == null ? -1 : pIdx[id]), fi = id => (fIdx[id] == null ? -1 : fIdx[id]);
+  const oi = id => (Z.eo[id] == null ? -1 : Z.eo[id]), bi = n => { const i = BSI.get(String(n || '').trim().toLowerCase()); return i == null ? -1 : i; }, mi = id => (pIdx[id] == null ? (String(id).startsWith('neu:e') ? -100 - +String(id).slice(5) : -1) : pIdx[id]) /* unter −100: eine neue Person der Probe (wenn-welt.js) */, fi = id => (fIdx[id] == null ? -1 : fIdx[id]);
   /* Ein Zeitraum, in dem jemand nicht vorgeschlagen wird, ohne seine eigenen Schichten anzufassen (wie im Kern: ohneEigene). */
   function ohneEigene(id, zeit, zut) { let l = [zeit]; for (const z of L(zut)) if (z.ressourceId === id) l = l.flatMap(s => (z.segment.von >= s.bis || z.segment.bis <= s.von ? [s] : [{ von: s.von, bis: z.segment.von }, { von: z.segment.bis, bis: s.bis }].filter(x => x.von < x.bis))); return l.map(s => ({ id, ...s })); }
 
@@ -34,7 +34,7 @@ var RECHNER = (() => {
   let SCHJ = '[]';
   function mitSchein(an, f) {
     const setz = j => { SCHJ = j; const l = JSON.parse(j); KERN.weltSetzen(l.length ? { ...WELT, schein: WENNWELT.scheine(Z.schein, l, WH, Z.welt) } : WELT); };
-    const vor = SCHJ, k = JSON.stringify(L(anN(an).wenn).filter(q => q.art === 'schein')); if (k === vor) return f(); setz(k); try { return f(); } finally { setz(vor); }
+    const vor = SCHJ, k = JSON.stringify(L(anN(an).wenn).filter(q => q.art === 'schein' || q.art === 'dazu')); if (k === vor) return f(); setz(k); try { return f(); } finally { setz(vor); }
   }
   function weltOhne(an) {
     const g = anN(an).gen; if (!g.length) return null;

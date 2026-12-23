@@ -79,6 +79,11 @@ Aucun nouvel échec causé par l'Überblick. 04, 07, 09, 14, 20, 22b, 24 et 26 o
 - `test-23` B1 à 390 a échoué une fois, puis plus ; il échoue aussi sans mes fichiers.
 - Déjà rouges avant moi, avec les données inventées : 06, 09 (M3), 13, 17, 21 (A3, A16), 23 (A2, A3).
 
+## Troisième travail : liste G, n° 26
+- **Cent événements d'un coup** : `test-41-hundert`, 9 sur 9 à 1440 et à 390, page directe, données inventées. Cent changements en un message : un seul trajet, le plus grave, « Dazu 99 weitere ». Cent entrées de Verlauf : cent de plus, aucune double. Cent lectures à la suite : la dernière est affichée. Aucun code changé.
+- **Chaque maison aux neuf instants** : pas fait. `BEZUG.da` est faux avec `muster/` (`bew` sans `zeit` ni `kandidaten`) : la Probe n'existe pas. C'est aussi pourquoi 06, 12 et 13 ne finissent pas. Il faut un `bew` neuf dans `muster/`, ou jouer dans l'app montée.
+- **Côte à côte avec la maquette du Chef** : pas commencé.
+
 ## Pas fait
 - « La même personne est proposée dans quatre à cinq cas », dit une fois en tête : pas fait. « Ein Plan für alle » (liste « in Gefahr ») répond en partie.
 - `kz` avec les vrais chiffres de l'app : à voir après la pose de C2-ANTWORTEN (prendre la tête de sa branche, l'heure des Schichten y est corrigée).

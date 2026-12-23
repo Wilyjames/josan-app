@@ -1,0 +1,3 @@
+/* Einstellen: erst das Ziel, dann höchstens drei Stellen (einst-vorn.js) */
+.ezw>h3{margin:var(--a4,20px) 0 var(--a2)!important;font-size:15px;line-height:21px;font-weight:600;color:var(--txt);text-wrap:balance}.ezw:first-child>h3{margin-top:0!important}
+.ezw>h3 small{display:block;font-size:12.5px;line-height:18px;font-weight:400;color:var(--txt2)}.ezrest[hidden]{display:none}.ezrest{margin-top:var(--a3)}
