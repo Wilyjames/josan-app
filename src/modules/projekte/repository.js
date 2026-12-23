@@ -24,7 +24,7 @@ import { abschlussWecken } from "../abschluss/monatVeraendertSchalter.js";   // 
 import { notificationsRepository } from "../notifications/repository.js"; import { nachtragAutorStempel, nachtragAutorGlocke } from "./nachtragAutor.js";   // NUIT 30.11 · L3 (C18) : la décision revient à l'auteur, sous projekte:nachtrag_autor_glocke_1130 (AUS)
 import { PROJEKTE_KEY, NACHTRAG_KEY, KATALOG_KEY, NACHTRAG_STATUS, NACHTRAG_TYP, NACHTRAG_G24_SCHALTER } from "./logic.js"; import { nachtragNrVergeben, nachtragAnfrage } from "./nachtragNummer.js";; import { lvDbAn } from "./lvDb.js";   // LOT G 3 (11.11.2026) · M3 LV DB (08.12) : lvDbAn
 import { AKTEN_KEY, aktenRegisterAus, aktenRegisterZurueck, normAktenRegister } from "../../lib/akte.js"; import { akteKonsolidierenMitServer } from "../../lib/akteNummer.js";   // LOT G 3, suite (11.11.2026)
-import { DOKUMENTATIONEN_KEY } from "../dokumentation/archiv.js"; import { betreffAnzeige } from "./kandidatenGruppen.js";   // P1 23.12 : « 13.07.2026 » dans la cloche ; le Betreff enregistré ne change pas
+import { DOKUMENTATIONEN_KEY } from "../dokumentation/archiv.js"; import { betreffAnzeige } from "./kandidatenGruppen.js"; import { refsVon } from "./nachtragGruppe1223.js";   // P1 23.12 : « 13.07.2026 » dans la cloche ; le Betreff enregistré ne change pas
 import { darfSchreiben, schreibRechteAktuell, istProfil } from "../../lib/roles.js";
 import { nachtragUebergangFehler, NACHTRAG_ZAHLUNG_SCHALTER, nachtragZahlungFehler, nachtragNachweis } from "./nachtrag.js";   /* PN-07, PN-08 */ import { mengenGenehmigtAnwenden } from "./trackerStatus.js";   // T51 W3 : Menge genehmigt (E4)
 import { varianteBauen, varianteAnnehmenAnwenden, varianteText } from "../../lib/zwilling/variante.js";
@@ -634,7 +634,7 @@ const _projekteRepositoryRoh = {
   /** Erfassen — depuis un candidat de la machine OU librement. */
   /** @rueckweg nachtragStatus — un Nachtrag saisi se retire par son statut (storniert). */
   async nachtragErfassen({ projektId, ref = null, typ = "frei", betreff, menge = 0, einheit = "",
-    betrag = 0, begruendung = "", dateien = [], positionen = null, nrKunde = "", clientRequestId = "" }, akteur) {   // T51 W5 : nrKunde (« Nr. beim Auftraggeber »), clientRequestId (un geste = un Nachtrag : rejoué, même après Prüfung, il retrouve SON Nachtrag)
+    betrag = 0, begruendung = "", dateien = [], positionen = null, nrKunde = "", clientRequestId = "", refs = null }, akteur) {   // T51 W5 : nrKunde (« Nr. beim Auftraggeber »), clientRequestId (un geste = un Nachtrag : rejoué, même après Prüfung, il retrouve SON Nachtrag)
     if (!projektId) throw new Error("Projekt fehlt");
     if (!clean(betreff)) throw new Error("Betreff angeben"); if (+betrag < 0) throw new Error("Betrag darf nicht negativ sein"); if (schalterAn(NACHTRAG_G24_SCHALTER) && +menge < 0) throw new Error("Menge darf nicht negativ sein");   // audit 11.11 : même règle que nachtragAendern — un Nachtrag à −500 € se saisissait, puis ne se modifiait plus · G24 n°669 (M8, 22.11), sous `projekte:nachtrag_g24_1122` : la Menge suit la même règle (AUS : une Menge < 0 s'enregistre, comme avant)
     let neu = null; const nrAnfrage = nachtragAnfrage();   // LOT G 3 : une demande par geste — le rejeu de la file garde le même numéro
@@ -656,8 +656,12 @@ const _projekteRepositoryRoh = {
         // VOULUE — le même objet se réclame deux fois dans deux mois.
         && frischGeschrieben(x.ts)) || null;
       if (schon) return;
-      const crid = clean(clientRequestId), gleicherGeste = crid ? alle.find((x) => x && x.projektId === projektId && x.clientRequestId === crid) : null; if (gleicherGeste) { schon = gleicherGeste; return; } neu = { id: uid(), projektId, nr: await nachtragNrVergeben(alle, projektId, nrAnfrage),
-        ref, typ, typLabel: NACHTRAG_TYP[typ] || typ, betreff: clean(betreff), ...(clean(nrKunde) ? { nrKunde: clean(nrKunde) } : {}), ...(crid ? { clientRequestId: crid } : {}),
+      const crid = clean(clientRequestId), gleicherGeste = crid ? alle.find((x) => x && x.projektId === projektId && x.clientRequestId === crid) : null; if (gleicherGeste) { schon = gleicherGeste; return; }
+      // G 16 (K11, 23.12) : une Schicht tenue par un Nachtrag de groupe ne se réclame pas une seconde fois, ni seule ni dans un autre groupe.
+      const meine = [ref, ...(Array.isArray(refs) ? refs : [])].filter(Boolean), gehalten = new Set(alle.filter((x) => x && x.projektId === projektId && x.status !== "abgelehnt" && x.status !== "storniert" && (Array.isArray(refs) || Array.isArray(x.refs))).flatMap(refsVon));
+      const doppelt = meine.filter((r) => gehalten.has(r)).length; if (doppelt) throw new Error(doppelt === 1 ? "Eine dieser Schichten steht schon in einem Nachtrag. Es wurde nichts gespeichert." : `${doppelt} dieser Schichten stehen schon in einem Nachtrag. Es wurde nichts gespeichert.`);
+      neu = { id: uid(), projektId, nr: await nachtragNrVergeben(alle, projektId, nrAnfrage),
+        ref, ...(Array.isArray(refs) && refs.length ? { refs: refs.map(String) } : {}), typ, typLabel: NACHTRAG_TYP[typ] || typ, betreff: clean(betreff), ...(clean(nrKunde) ? { nrKunde: clean(nrKunde) } : {}), ...(crid ? { clientRequestId: crid } : {}),
         menge: +menge || 0, einheit, betrag: Math.round((+betrag || 0) * 100) / 100,
         begruendung: clean(begruendung), dateien: dateien || [],
         // Audit 10.11.2026 (baustelle-ln M1/M2) : un Nachtrag LV porte ses positions (Nr., Menge-NT, Preis) —
