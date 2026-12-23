@@ -4,6 +4,7 @@
 //
 //  Un TEIL est un petit module : il dit ce qu'il lui faut, ce qu'il livre et les tables dont il dépend, puis il calcule.
 //    export const teil = { name, braucht: ['Q'], liefert: ['BAU'], tabellen: ['schichten'], async rechne(K) { return { BAU: … } } }
+//  `gern` (facultatif) : ce qu'il prend s'il est là. Calculé avant lui, recalcule avec lui, mais son absence ne l'arrête pas : il dit lui-même ce qui manque.
 //  Un BAUER a la même forme ; il livre un morceau des données de la page (D1, D2, Z_kern, Z_kom …).
 //  Personne n'inscrit son module à la main : les dossiers `teile/` et `bauer/` sont lus d'un coup (aucun fichier partagé, aucun conflit).
 //
@@ -20,6 +21,7 @@ export function teilFehler(t) {
   if (!t || typeof t !== 'object') return ['kein Teil']
   if (typeof t.name !== 'string' || !t.name) f.push('name fehlt')
   for (const k of ['braucht', 'liefert', 'tabellen']) if (!Array.isArray(t[k])) f.push(k + ' ist keine Liste')
+  if (t.gern !== undefined && !Array.isArray(t.gern)) f.push('gern ist keine Liste')
   if (!L(t.liefert).length) f.push('liefert nichts')
   if (typeof t.rechne !== 'function') f.push('rechne fehlt')
   return f
@@ -35,6 +37,7 @@ export function ordnen(teile) {
     if (fertig.get(t) === 1) { fehler.push('Kreis: ' + [...weg, t.name].join(' → ')); return }
     fertig.set(t, 1)
     for (const b of L(t.braucht)) { const v = von.get(b); if (!v) fehler.push(`${t.name} braucht ${b}, und niemand liefert es`); else if (v !== t) geh(v, [...weg, t.name]) }
+    for (const b of L(t.gern)) { const v = von.get(b); if (v && v !== t) geh(v, [...weg, t.name]) }
     fertig.set(t, 2); folge.push(t)
   }
   for (const t of teile) geh(t, [])
@@ -44,7 +47,7 @@ export function ordnen(teile) {
 /** Les Teile touchés par un changement dans ces tables, avec tout ce qui en dépend. */
 export function betroffen(teile, tabellen) {
   const tab = new Set(tabellen), { folge } = ordnen(teile), neu = new Set(), namen = new Set()
-  for (const t of folge) if (L(t.tabellen).some((x) => tab.has(x)) || L(t.braucht).some((b) => neu.has(b))) { namen.add(t.name); for (const w of t.liefert) neu.add(w) }
+  for (const t of folge) if (L(t.tabellen).some((x) => tab.has(x)) || [...L(t.braucht), ...L(t.gern)].some((b) => neu.has(b))) { namen.add(t.name); for (const w of t.liefert) neu.add(w) }
   return namen
 }
 
