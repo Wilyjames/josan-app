@@ -3,6 +3,8 @@
 import { buendeln } from './buendeln.js'
 import { genau, s, zc } from './worte.js'
 import { NAME as INFO_NAME } from '../../../../lib/planAuskunft1223.js'
+import { absageSicht, roteSchichten } from './absage.js'
+import { vorOrtSicht } from './vorOrt.js'
 import { ding, linkId } from './ding.js'
 import { MEHR_NAME, mehrVon } from './mehr.js'
 import { ANSCHLUSS_NAME, NICHT_FREI } from '../anschluss/dinge.js'
@@ -33,7 +35,14 @@ const eindeutig = (l) => [...new Set(l)]
  *   Ein gehaltenes Haus (BAU[x].fehlt/seit, EINZEL.luecke, sakraSeit) zeigt seinen letzten guten Stand, sagt was fehlt und nennt die Uhr DIESER Lesung.
  * @returns {{ D1: object, KENN: object, DINGE: object[][] }}  KENN: Kennung der App → [[Haus, Raum, Ding], …] ; DINGE[i]: die Objekte der App hinter dem Ding i, je Haus (für die Handgriffe: gesten/form.js)
  */
-export function haeuserForm({ BAU, EINZEL, STAMM, SAKRA = null, BSALT = null, LEIT = null, ANSCHLUSS = null, PLUS = null, sakraSeit = null, sakraFehlt = null, heute, verdeckt = () => false }) {
+export function haeuserForm({ BAU, EINZEL, STAMM, SAKRA = null, BSALT = null, LEIT = null, ANSCHLUSS = null, PLUS = null, sakraSeit = null, sakraFehlt = null, heute, uhr = '', absagen = null, checkin = null, verdeckt = () => false }) {
+  // ce que le téléphone a annoncé se voit partout où la Schicht est dessinée : une Absage (elle attend), puis « vor Ort »
+  for (const A of [absageSicht(absagen, { heute, uhr }), vorOrtSicht(checkin, { heute, uhr })]) {
+    const je = (o) => Object.fromEntries(Object.entries(o || {}).map(([k, m]) => [k, A.haus(m)]))
+    BAU = Object.fromEntries(Object.entries(BAU).map(([k, b]) => { const m = b && b.m ? A.haus(b.m) : null; return [k, m && m !== b.m ? { ...b, m } : b] })); EINZEL = { ...EINZEL, bs: je(EINZEL.bs), ma: je(EINZEL.ma) }
+    if (SAKRA) SAKRA = je(SAKRA)
+    if (LEIT && LEIT.schichten) LEIT = { ...LEIT, schichten: A.liste(LEIT.schichten) }
+  }
   const modell = (h) => { const m = h === 'sakra' ? SAKRA && SAKRA.sakra : h === 'unterkunft' ? SAKRA && SAKRA.unterkunft : (BAU[PROFIL[h] || h] || {}).m; return m && m.achse ? mitPlus(m, PLUS && PLUS[h]) : null }
   // refus ≠ panne (C2-KONZEPT-RECHTE) : l'app n'ouvre pas ce bâtiment à ce profil. Il reste debout, fermé, et le dit ; il n'est jamais « nicht gelesen ».
   const zu = (h) => { const b = BAU[PROFIL[h] || h] || BAU[h]; return !modell(h) && !!b && b.art === 'verweigert' }
@@ -112,6 +121,8 @@ export function haeuserForm({ BAU, EINZEL, STAMM, SAKRA = null, BSALT = null, LE
       r: dinge(m, 'baustelle'), a: eins.achse && !ohnePlan ? haltSatz(luB, 'baustelle') + txt(m.antwort) : NICHT,
     }
   })
+  // Une Schicht à venir déjà rouge à l'Einsatzleitung (véhicule sans TÜV …) : sa Baustelle ne dit plus « Ja, mit … » à côté d'elle (C2-UEBUNG 23.12.)
+  for (const x of roteSchichten(leit.objekte, { heute, uhr })) for (const b of bs) if (b.j && b.z !== 'x' && b.n.toLowerCase() === s(x.name).toLowerCase() && /^(Ja|Noch nicht sicher)\b/.test(b.a)) { b.z = 'x'; b.a = txt(`Nein: ${s(x.grund).replace(/\.$/, '')}, am ${x.tag}.`) }
   const achse = (o) => { const m = Object.values(o).find((x) => x && x.achse); return L(m && m.achse.stufen).map((q) => [s(q.name), s(q.text), s(q.leer)]) }
   const achseBs = achse(EINZEL.bs)
 

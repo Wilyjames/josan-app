@@ -68,7 +68,32 @@ export function glockenUmleitenMitHerkunft(lot, ziele, { ersetzen = false, mehre
     umleitenEine(n, ziele, ersetzen, mehrere, out);
     for (let j = vor; j < out.length; j += 1) von.push(i);
   }
-  return { lot: out, von };
+  return ohneKopien(liste, out, von);
+}
+/**
+ * C2-UEBUNG 23.12 · une Absage écrite à chefin, einsatzleiter et master est UNE nouvelle : si la ligne du catalogue les
+ * conduit toutes chez l'Einsatzleitung, elle n'y sonne qu'une fois (avant : trois). Même destinataire, même contenu, même
+ * id à l'adresse près, et au moins une des deux conduite ici ; sinon rien n'est touché. La cloche écrite pour ce
+ * destinataire garde sa place. `fuer[i]` : où est partie la cloche i de l'émetteur.
+ */
+function ohneKopien(liste, out, von) {
+  const lot = [], neuVon = [], fuer = [], platz = new Map();
+  out.forEach((n, j) => {
+    const i = von[j];
+    const id = n && typeof n === "object" && n.id ? String(n.id) : "";
+    const k = id ? JSON.stringify([n.an, id.replace(/:dispo:[a-z_]+$/, ""), n.typ, n.prioritaet, n.titel, n.text]) : "";
+    const da = k ? platz.get(k) : undefined;
+    const eigen = n === liste[i];
+    if (da !== undefined && neuVon[da] !== i && !(eigen && lot[da] === liste[neuVon[da]])) {
+      if (eigen) lot[da] = n;
+      if (fuer[i] === undefined) fuer[i] = da;
+      return;
+    }
+    if (k && da === undefined) platz.set(k, lot.length);
+    if (fuer[i] === undefined) fuer[i] = lot.length;
+    lot.push(n); neuVon.push(i);
+  });
+  return { lot, von: neuVon, fuer };
 }
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 /** La réponse du serveur pour une ligne : { profile: [...], konten?: [...] } (konten : seulement pour un compte du bureau). */
@@ -172,7 +197,7 @@ export function katalogGlockeAnbringen(repo, { backend = () => "", an = ueberall
   const sendeAlle = repo.sendeAlle;
   if (typeof sende !== "function" || typeof sendeAlle !== "function") return repo;
   const ein = () => { try { return an() === true; } catch { return false; } };
-  const gleich = (lot) => ({ lot, von: lot.map((_, i) => i) }), gemerkt = new Map();   // 23.12.2026 : l'id de la première cloche d'un fait, par compte
+  const gleich = (lot) => ({ lot, fuer: lot.map((_, i) => i) }), gemerkt = new Map();   // 23.12.2026 : l'id de la première cloche d'un fait, par compte
   const umleiten = async (lot) => {
     const ids = lot.map((n) => (n && typeof n === "object" ? glockeZeileQ1(n.typ) : null)).filter((z, i) => z && bueroAdresse(lot[i].an));   // Q1 #9 : clé AUS = glockeZeile
     if (!ids.length) return gleich(lot);
@@ -183,7 +208,7 @@ export function katalogGlockeAnbringen(repo, { backend = () => "", an = ueberall
     let ers = false;
     try { ers = ersetzen() === true; } catch { ers = false; }
     const u = glockenUmleitenMitHerkunft(lot, ziele, { ersetzen: ers, mehrere });
-    return mehrere ? { lot: gleicheIdJeKonto(u.lot, lot, gemerkt), von: u.von } : u;
+    return mehrere ? { lot: gleicheIdJeKonto(u.lot, lot, gemerkt), fuer: u.fuer } : u;
   };
   // AUS : l'appel d'hier, sans même un tour de plus (la fonction n'est pas async : la promesse rendue est celle d'hier)
   repo.sende = function sendeNachKatalog(n) {
@@ -204,12 +229,12 @@ export function katalogGlockeAnbringen(repo, { backend = () => "", an = ueberall
   async function sendeAlleAn(liste) {
     const lot = Array.isArray(liste) ? liste.filter(Boolean) : [];
     if (!lot.length) return sendeAlle.call(this, liste);
-    const { lot: neu, von } = await umleiten(lot);
+    const { lot: neu, fuer } = await umleiten(lot);
     if (neu.length === lot.length && neu.every((x, i) => x === lot[i])) return sendeAlle.call(this, liste);
     const r = await sendeAlle.call(this, neu);
     if (!Array.isArray(r)) return r;
     // le retour suit le lot de l'ÉMETTEUR (une entrée par cloche écrite par lui : celle de sa première adresse)
-    const zurueck = lot.map((_, i) => r[von.indexOf(i)]);
+    const zurueck = lot.map((_, i) => r[fuer[i]]);
     // le compte rendu du serveur que porte le tableau (mitServerBericht, propriété non énumérable) suit aussi
     for (const k of Object.getOwnPropertyNames(r)) {
       if (/^\d+$/.test(k) || k === "length") continue;
