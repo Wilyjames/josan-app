@@ -1,3 +1,23 @@
+# C4-ABNAHME-2 · h98 ddf6e4d22f1 : écrans clés éteintes, puis sombre (23.12., 19:36)
+
+Le code de l'app (`src`) est le même que sur b718e821fd3 ; seule la page de la ville change, et elle n'est pas dans cet essai.
+
+**Clés éteintes, h96m contre h98, 360, huit profils, 30 écrans** (Lage, Assistent, Mein Zwilling, Aufgaben ; Heute et Plan du Mitarbeiter). Aucun écran vide, rien qui bloque. 28 écrans ont un texte différent :
+| Ce qui change | Lecture |
+|---|---|
+| « LN fehlt » : 16 → 6 | voulu : les Schichten à venir ne comptent plus |
+| Malade : « 12 frei » → « 11 frei », motif « ABWESEND » | voulu |
+| Quellen « 2 nicht gelesen » → « 0 nicht gelesen, 2 zu prüfen (Wochenplan, Abwesenheiten : Widerspruch) » (Geschäftsführung, Einsatzleiter, Verwaltung ; reste 1 non lue chez Lohn et QM) | mieux |
+| « Stunden im Spiel: nicht gemessen » retiré ; « Planspiel » devient « Leitwerk » | voulu, à ce qu'il semble |
+| **Lage du LN-Management : « Bei dir » 16 → 88 ; du QM : 43 → 113 offene Punkte** | **à savoir** : environ 80 vieux points de plus, très probablement les « Rechnung fehlt » depuis septembre, que l'Einsatzleitung comptait déjà en production. En ligne, ces deux profils peuvent voir leur nombre bondir. Même famille que 101 → 171 chez la Geschäftsführung. c4/h98-pflichten-1223 @ b7f3e594e96 y travaille |
+
+**Sombre, clés allumées, Geschäftsführung, sept écrans, 360 et 1440** : aucun débordement, aucun texte sur dégradé non mesuré ; restent les 24 initiales blanches sur or (CSS-BUERO) et une ligne « JOSAN » que l'outil trouve illisible mais qui ne se voit pas sur l'image de la Lage à 360. Image relue : la Lage à 360 est nette. À 1440, 74 petites cibles (< 32 px) dans le Plan et 33 dans le Prüfassistent, comme avant.
+
+**Attendu** : S5 sur c4/h98-abweichung-1223 (pas encore poussé à 19:36), à rejouer sur les quinze profils.
+**Non fait** : sombre pour « Mein digitaler Zwilling » ; sombre clés éteintes ; sept profils de bureau clés éteintes.
+
+---
+
 # C4-ABNAHME-2 · tour court sur h98 b718e821fd3 (23.12., 19:00–19:20)
 
 **Rien de nouveau ne bloque.** Reste le point de droit du verdict juste en dessous (titre d'une Abweichung).
