@@ -169,7 +169,7 @@ describe("⑥ lot B · écrans", () => {
 });
 
 // A4 (23.12) : ressourcen:zuweisen_ab_heute_1223 — deux compléments nommés de FahrzeugBedarf.jsx, retirés mot pour mot avant la comparaison.
-const ohneAbHeute = (s) => [' import { abHeute } from "../../../lib/abHeute1223.js";', " const b = abHeute(roh);   // ressourcen:zuweisen_ab_heute_1223 (AUS : l'objet reçu)"].reduce((t, k) => t.split(k).join(""), s).replace("const zuordnen = async (roh, v) => {", "const zuordnen = async (b, v) => {");
+const ohneAbHeute = (s) => [' import { abHeute } from "../../../lib/abHeute1223.js";', " const b = abHeute(roh);   // ressourcen:zuweisen_ab_heute_1223 (AUS : l'objet reçu)"].reduce((t, k) => t.split(k).join(""), s).replace("const zuordnen = async (roh, v) => {", "const zuordnen = async (b, v) => {").replace("fp.zuordnungen || [], protokolle: fp.protokolle || [], fuehrerscheine", "fp.zuordnungen || [], fuehrerscheine").replace("fp.zuordnungen, fp.protokolle, fp.fuehrerscheine]", "fp.zuordnungen, fp.fuehrerscheine]");   // les deux derniers : voiture pas encore rendue après un départ
 // A4 (23.12) : FahrzeugAkte.jsx — l'affectation à durée limitée se lit dans la fiche ; quatre compléments nommés, remis mot pour mot avant la comparaison.
 const ohneBefristet = (s) => [["import { berlinTag, heuteIso } from", "import { berlinTag } from"], [", befristetZugeordnet } from", " } from"], [" const befristet = befristetZugeordnet(fp.zuordnungen, f, heuteIso());   // A4 23.12", ""],
   [' : befristet ? tt("kein fester Fahrer") : tt("frei")}</b>{befristet && <small>{tt("bis")} {datumDe(befristet.bis)}: {befristet.name || maName(befristet.maId) || tt("eine Person")}</small>}</div>', ' : tt("frei")}</b></div>']].reduce((t, [a, b]) => t.replace(a, () => b), s);
