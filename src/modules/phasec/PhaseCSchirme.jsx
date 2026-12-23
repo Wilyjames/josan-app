@@ -19,7 +19,7 @@
 //  les Stammdaten (section 4A). Les monter ici les aurait déracinées de
 //  leur module.
 // ============================================================
-import { useBueroProjekte } from "../ln/useBueroProjekte.js"; import { lnwVarianteFuerDokument, bueroProjektFuerDokument } from "../ln/projektBuero.js"; import { freigabeFragen } from "../ln/freigabeVersand1223.js"; import { quittungSpeichern } from "../../lib/dokument/quittung.js";   // OF-1 (03.12, AUS)
+import { useBueroProjekte } from "../ln/useBueroProjekte.js"; import { lnDokumentAbrechenbar } from "../ln/abrechenbarGlocke.js"; import { lnwVarianteFuerDokument, bueroProjektFuerDokument } from "../ln/projektBuero.js"; import { freigabeFragen } from "../ln/freigabeVersand1223.js"; import { quittungSpeichern } from "../../lib/dokument/quittung.js";   // OF-1 (03.12, AUS)
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { tt } from "../../i18n.js";
@@ -744,7 +744,7 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
     return r;
   };
   const lnwKorrekturAnfordernGeste = async (id, o = {}) => {
-    const r = await dokumentAblage.korrekturAnfordern(id, { von: akteur, gabarit: gabaritVon(dokVon(id)) || null, ...o });
+    const r = await dokumentAblage.korrekturAnfordern(id, { von: akteur, gabarit: gabaritVon(dokVon(id)) || null, ...o }); lnDokumentAbrechenbar(r);   // P4 (23.12) : plus d'acceptation, plus d'« abrechenbar »
     frisch();
     return r;
   };
