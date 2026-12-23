@@ -2,7 +2,7 @@
 // la même ville au bureau et sur le téléphone. rem seulement, 1px pour un trait ; toute couleur a aussi son mot.
 export const FARBE = Object.freeze({ mitarbeiter: "#FFD27A", sakra: "#F5A66B", ok: "#3FE0B0", info: "#9FEAFF", offen: "#FFB547", warn: "#FFB547", gefahr: "#FF8A80", ungemessen: "#8FA6BC", kommt: "#8FA6BC", abgelehnt: "#FF8A80" });
 export const WEG_CSS = `
-.vt-weg{container-type:inline-size;color:#D5E3EE;font-family:var(--jf,inherit);line-height:1.4;min-width:0}
+.vt-weg{container-type:inline-size;color:#D5E3EE;font-family:var(--jf);line-height:1.4;min-width:0}
 .vt-weg *{box-sizing:border-box}
 .vt-karte{border:1px solid #1D3549;border-radius:1rem;background:#0A1826;padding:.875rem;min-width:0}
 .vt-karte h3{margin:0;color:#F2F7FA;font-size:var(--fs-lg,1.0625rem);line-height:1.25}
