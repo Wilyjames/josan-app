@@ -61,6 +61,8 @@ const GED = (() => {
   const probe = i => { const l = antworten().filter(e => pers(e).includes(i)), ab = l.filter(istAb); return { ab, zu: l.filter(istZu), an: !!(AN.ab[i] && !ab.length) }; };
   const annahmeUm = i => { const t = 'Annahme gesetzt: ' + AN.text('ab', i); for (let k = PROT.l.length - 1; k >= 0; k--) if (PROT.l[k].art === 'annahme' && PROT.l[k].titel === t) return uhr(PROT.l[k]); return ''; };
 
+  /* Die Regel der App auf die Gewohnheit g = [Wochen, Antworten, abgelehnt, unsicher, gemessen, spät]: Punkte Abzug (dieselben Schwellen wie unten in erf) */
+  const abzug8 = g => !g || !g[0] ? 0 : (g[1] >= 4 && g[2] / g[1] >= .25 ? 2 : 0) + (g[4] >= 2 && g[5] / g[4] >= .5 ? 1 : 0) + (g[3] >= 2 ? 1 : 0);
   /* ----- Erfahrung mit einer Person (nurEcht = ohne diese Probe, für den Vergleich mit dem Ausgangsplan) ----- */
   function erf(i, bs, nurEcht) {
     i = +i; const r = P[i], pr = nurEcht ? { ab: [], zu: [], an: false } : probe(i), we = echt('absagen', i) || KEINE;
@@ -134,10 +136,11 @@ const GED = (() => {
   const wirkung = sofort => FALL.filter(f => ger(f.id)).map(f => empfehlung(f.id, sofort)).filter(Boolean);
 
   /* ----- Entscheidungen dieser Probe: je Wahl ein Eintrag mit Grund, anderen Wegen, Prüfung, Anfragen, Antworten, Ergebnis, Lehre ----- */
-  const FAM = new Set(['vorschlag', 'gewaehlt', 'pruefung', 'anfrage', 'antwort', 'zusage', 'absage', 'ausfuehrung', 'ausgefuehrt', 'zurueck', 'blockiert', 'autopilot', 'korrektur']);
+  const FAM = new Set(['vorschlag', 'gewaehlt', 'pruefung', 'anfrage', 'antwort', 'zusage', 'absage', 'ausfuehrung', 'ausgefuehrt', 'zurueck', 'blockiert', 'autopilot', 'korrektur', 'bedingung']);
+  const bedT = e => String(e.titel || 'Bedingung').replace(/^Bedingung (geklärt|gescheitert)( \(Probe\))?:?\s*/, '') || String(e.key || 'Bedingung');
   function entscheidungen() {
     verbinden(); const l = [], offen = new Map();
-    const neu = (key, e) => { const f = e.fall != null ? fallVon(e.fall) : null, r = { key, fall: fallNr(e.fall), titel: f ? f.n : 'Die ganze Woche', wahl: null, bei: {}, alt: [], grund: '', wer: e.wer || 'du', pers: [], pruef: null, anfragen: [], antworten: [], stufen: [], zurueck: null, gesperrt: null, aktionen: [], g: null, weg: false, gilt: true, versuch: 1, absagen: 0, zusagen: 0, lehre: [] }; offen.set(key, r); l.push(r); return r; };
+    const neu = (key, e) => { const f = e.fall != null ? fallVon(e.fall) : null, r = { key, fall: fallNr(e.fall), titel: f ? f.n : 'Die ganze Woche', wahl: null, bei: {}, alt: [], grund: '', wer: e.wer || 'du', pers: [], pruef: null, bed: [], gescheitert: 0, anfragen: [], antworten: [], stufen: [], zurueck: null, gesperrt: null, aktionen: [], g: null, weg: false, gilt: true, versuch: 1, absagen: 0, zusagen: 0, lehre: [] }; offen.set(key, r); l.push(r); return r; };
     for (const e of PROT.l) {
       if (!FAM.has(e.art)) continue; const key = e.fall == null ? '*' : e.fall, b = BEI.get(e.nr) || {};
       if (e.fall == null && (e.art === 'autopilot' || e.art === 'korrektur')) continue;        // Zustand des Autopiloten: steht in seinem eigenen Protokoll
@@ -146,7 +149,7 @@ const GED = (() => {
       if (e.art === 'blockiert') { const alt = offen.get(key), r = neu(key, e); r.gesperrt = e; if (alt) offen.set(key, alt); else offen.delete(key); continue; }
       let r = (b.g && l.find(x => x.g === b.g)) || offen.get(key);
       if (!r) { if (e.fall == null) continue; r = neu(key, e); }                               // z. B. ein Schritt des Autopiloten zu einem Fall, zu dem noch nichts gewählt ist
-      if (e.art === 'pruefung') r.pruef = e; else if (e.art === 'anfrage') r.anfragen.push(e); else if (istAntwort(e)) r.antworten.push(e); else if (istAus(e)) r.stufen.push(e);
+      if (e.art === 'pruefung') r.pruef = e; else if (e.art === 'bedingung') r.bed.push(e); else if (e.art === 'anfrage') r.anfragen.push(e); else if (istAntwort(e)) r.antworten.push(e); else if (istAus(e)) r.stufen.push(e);
       else if (e.art === 'zurueck') { r.zurueck = e; offen.delete(key); } else r.aktionen.push(e);
     }
     const zaehl = {};
@@ -154,8 +157,11 @@ const GED = (() => {
       if (r.fall != null && r.wahl) { zaehl[r.fall] = (zaehl[r.fall] || 0) + 1; r.versuch = zaehl[r.fall]; }
       r.weg = !!(r.g && !AN.genommen.includes(r.g) && !r.zurueck); r.gilt = !r.zurueck && !r.weg && !r.gesperrt;
       r.absagen = r.antworten.filter(istAb).length; r.zusagen = r.antworten.filter(istZu).length;
+      r.gescheitert = r.bed.filter(e => e.ok === false).length;                                   // jede gescheiterte Bedingung ist ein Vorfall, auch wenn sie später geklärt wird
+      { const letzt = new Map(); r.bed.forEach(e => letzt.set(e.key || e.titel, e)); r.bedOffen = [...letzt.values()].filter(e => e.ok === false); }
       const le = [];
-      r.antworten.forEach(a => { const p = pers(a), wer = p.length ? p.map(name).join(', ') : (BEI.get(a.nr) || {}).rolle || 'Das Büro'; le.push(istAb(a) ? (p.length ? `${wer} hat abgesagt. Alle Fälle sind sofort ohne ${wer} neu gerechnet. Bei der Erfahrung zählt das als Absage dieser Woche: 3 Punkte Abzug.` : `${wer} hat abgesagt: Der Weg ist verfallen.`) : (p.length ? `${wer} hat zugesagt: Diese Stunden sind jetzt sicher. Die Zusage steht bei der Erfahrung.` : `${wer} hat zugesagt.`)); });
+      r.antworten.forEach(a => { const p = pers(a), wer = p.length ? p.map(name).join(', ') : (BEI.get(a.nr) || {}).rolle || 'Das Büro'; le.push(istAb(a) ? (p.length ? `${wer} hat abgesagt. Alle Fälle sind sofort ohne ${wer} neu gerechnet. Bei der Erfahrung zählt das als Absage dieser Woche: 3 Punkte Abzug.` : `${wer} hat abgesagt: Der Weg ist verfallen.`) : (p.length ? `${wer} hat zugesagt. Die Zusage steht bei der Erfahrung.` : `${wer} hat zugesagt.`)); });
+      r.bed.filter(e => e.ok === false).forEach(e => le.push(`Bedingung gescheitert: ${pkt(bedT(e))}${e.grund ? ' Grund: ' + pkt(e.grund) : ''} Das zählt als Vorfall für diesen Weg.`));
       if (r.zurueck || r.weg) le.push('Zurückgenommen: Es gilt wieder der Stand davor. Die Antworten dieses Versuchs zählen nicht mehr. Der Eintrag bleibt.');
       if (r.gesperrt) le.push('Der Vorschlag war veraltet und wurde nicht ausgeführt. Vor jedem Ja rechnet der Zwilling neu: Es ist nichts hinausgegangen.');
       const ende = r.stufen.find(s => (BEI.get(s.nr) || {}).stufe === 4) || (r.stufen.length >= 5 ? r.stufen[4] : null); if (ende) le.push('Vorhersage gegen Ergebnis: ' + String(ende.titel).replace(/^[^:]*:\s*/, ''));
@@ -165,8 +171,8 @@ const GED = (() => {
   }
   /* Vorfälle eines Weges in dieser Probe: gleicher Fall, gleiche Personen */
   function weg(id, k) {
-    const e = empfehlung(id); if (!e || !e.liste[k]) return null; const w = e.liste[k], sch = p => p.slice().sort((a, b) => a - b).join(','), key = sch(w.pers), z = { gewaehlt: 0, absage: 0, zusage: 0, zurueck: 0, ausgefuehrt: 0 };
-    entscheidungen().forEach(r => { if (r.fall !== id || !r.wahl || sch(r.pers) !== key) return; z.gewaehlt++; z.absage += r.absagen; z.zusage += r.zusagen; if (r.zurueck || r.weg) z.zurueck++; if (r.stufen.length) z.ausgefuehrt++; });
+    const e = empfehlung(id); if (!e || !e.liste[k]) return null; const w = e.liste[k], sch = p => p.slice().sort((a, b) => a - b).join(','), key = sch(w.pers), z = { gewaehlt: 0, absage: 0, zusage: 0, zurueck: 0, ausgefuehrt: 0, gescheitert: 0, gruende: [] };
+    entscheidungen().forEach(r => { if (r.fall !== id || !r.wahl || sch(r.pers) !== key) return; z.gewaehlt++; z.absage += r.absagen; z.zusage += r.zusagen; if (r.zurueck || r.weg) z.zurueck++; if (r.stufen.length) z.ausgefuehrt++; z.gescheitert += r.gescheitert; r.bed.filter(e => e.ok === false).forEach(e => z.gruende.push(bedT(e) + (e.grund ? ': ' + e.grund : ''))); });
     return Object.assign({ faellt: '', probe: z }, w);
   }
   /* wie oft ist für einen Fall in dieser Probe schon abgesagt worden (nur was noch gilt) */
@@ -200,8 +206,33 @@ const GED = (() => {
   const fensterAuf = i => fenster('Erfahrung: ' + name(i), warum(i));
   function spielen(i, an) { i = +i; AN.setze('ab', i, an ? 1 : 0); if ($('fenster').open) fensterAuf(i); }
 
+  /* ----- Gedächtnis auf Dauer (Audit vom 23.12., Motor 8): jede Woche noch einmal, nur mit den Antworten der Wochen davor -----
+     Daten: ZUSATZ.zeit.antw (kern/zeit/zeit-bauen.py) = je Person (Index) und Planwoche [Woche, Antworten, abgelehnt, unsicher, gemessen, spät].
+     Für jede Woche wird die Gewohnheit der Person aus ihren höchstens 8 Wochen DAVOR gebildet und mit abzug8 bewertet (dieselbe Regel wie heute).
+     Dann steht daneben, wie in dieser Woche wirklich geantwortet wurde. „Schlecht“ heißt: abgelehnt oder unsicher.
+     ohne Gedächtnis = alle Antworten der Woche · mit Gedächtnis = nur Personen ohne Abzug. Die laufende Woche wird gezeigt, aber nicht mitgezählt. */
+  let DAUER = null;
+  function aufDauer() {
+    if (DAUER) return DAUER; const ZT = typeof ZUSATZ !== 'undefined' && ZUSATZ && ZUSATZ.zeit, A = ZT && ZT.antw; if (!A) return null;
+    const W = A.wochen, mh = ZT.montagHeute, leer = () => ({ n: 0, s: 0, p: 0 }), grp = () => ({ mit: leer(), ohne: leer(), neu: leer(), p1: leer(), p2: leer() });
+    const wo = W.map((w, k) => ({ w, k, lauf: w >= mh, zaehlt: false, ...grp() })), sum = grp(), jetzt = {};
+    /* Wissen von damals: Eine Antwort zählt erst ab dem Montag nach ihrer Entscheidung. Späte Antworten (A.spaet) werden für die Wochen davor herausgerechnet. */
+    const SP = A.spaet || {}, damals = (l, x, sp) => { const mV = W[l[x][0]]; return l.slice(0, x).map(q => { const ab = sp.filter(s => s[0] === q[0] && (s[1] == null || s[1] > mV)); if (!ab.length) return q; const r = q.slice(); ab.forEach(s => { for (let j = 1; j <= 5; j++) r[j] -= s[j + 1]; }); return r; }).filter(q => q[1] > 0).slice(-8); };
+    for (const [i, l] of Object.entries(A.p)) {
+      const sp = SP[i] || [];
+      l.forEach((e, x) => { const vor = damals(l, x, sp), g = [vor.length, 0, 0, 0, 0, 0]; vor.forEach(q => { for (let j = 1; j <= 5; j++) g[j] += q[j]; });
+        const a = abzug8(g), k = a > 0 ? 'mit' : g[0] ? 'ohne' : 'neu', z = wo[e[0]], add = o => { o.n += e[1]; o.s += e[2] + e[3]; o.p++; };
+        add(z[k]); if (a === 1) add(z.p1); else if (a > 1) add(z.p2); });
+      const vor = l.filter(q => W[q[0]] < mh).slice(-8), g = [vor.length, 0, 0, 0, 0, 0]; vor.forEach(q => { for (let j = 1; j <= 5; j++) g[j] += q[j]; }); jetzt[i] = g;   // die Gewohnheit von heute: muss g8 des Gedächtnisses genau treffen
+    }
+    const erste = wo.findIndex(z => z.mit.n + z.ohne.n > 0);                                   // die erste Woche, in der überhaupt jemand eine Vorgeschichte hat
+    wo.forEach(z => { z.zaehlt = erste >= 0 && z.k >= erste && !z.lauf; if (z.zaehlt) for (const k of ['mit', 'ohne', 'neu', 'p1', 'p2']) { sum[k].n += z[k].n; sum[k].s += z[k].s; sum[k].p += z[k].p; } });
+    const q = o => o.n ? Math.round(o.s / o.n * 1000) / 10 : null, alle = { n: sum.mit.n + sum.ohne.n + sum.neu.n, s: sum.mit.s + sum.ohne.s + sum.neu.s }, frei = { n: sum.ohne.n + sum.neu.n, s: sum.ohne.s + sum.neu.s }, gez = wo.filter(z => z.zaehlt);
+    return (DAUER = { wochen: wo, sum, alle, frei, faelle: alle.n, quoteOhne: q(alle), quoteMit: q(frei), quoteAbzug: q(sum.mit), quote1: q(sum.p1), quote2: q(sum.p2), erkannt: alle.s ? Math.round(sum.mit.s / alle.s * 1000) / 10 : null, anteilAbzug: alle.n ? Math.round(sum.mit.n / alle.n * 1000) / 10 : null,
+      von: gez.length ? gez[0].w : null, bis: gez.length ? gez[gez.length - 1].w : null, n: gez.length, voll: gez.filter(z => z.k >= 8).length, jetzt, genug: sum.mit.n >= 100 && gez.length >= 13, noetig: 13, spaet: A.spaetN == null ? null : A.spaetN, datiert: !!A.spaet });
+  }
   /* ----- die Tafel „Gelernt“ ----- */
-  const NAV = ['Überblick', 'Entscheidungen', 'Antworten', 'Vorhersage'], band = art => { try { return anBand(art); } catch (x) { return ''; } };
+  const NAV = ['Überblick', 'Entscheidungen', 'Antworten', 'Vorhersage', 'Auf Dauer'], band = art => { try { return anBand(art); } catch (x) { return ''; } };
   const wegT = w => `${wegN(w.k)} · ${w.pers.length ? w.pers.map(name).join(', ') : w.fz.length ? w.fz.map(FZN).join(', ') : w.n} · ${std(w.std)}`;
   const kennt = () => [...new Set([...Object.keys(P), ...Object.keys(AN.ab), ...antworten().flatMap(pers)].map(Number))];
   const satz = () => { const pe = antworten().length, an = Object.keys(AN.ab).filter(i => !probe(+i).ab.length).length; return (DA ? `${de(G.n)} echte Antworten gelesen, ${de(G.ab)} Absagen. ` : 'Die echten Antworten sind nicht gelesen. ') + (pe || an ? `In dieser Probe dazugelernt: ${pe === 1 ? 'eine Antwort' : pe + ' Antworten'}${an ? ', ' + (an === 1 ? 'eine Annahme' : an + ' Annahmen') + ' „springt nicht ein“' : ''}.` : 'In dieser Probe ist noch nichts dazugekommen.'); };
@@ -211,10 +242,11 @@ const GED = (() => {
     if (v === 1) return kopfT + echt('tafel') + band('neu') + tEntsch(l0) + `<div class="tun"><div class="paar">${kn('sim2gv', 'Zur Simulation', 'sim', 'neben')}${zurueck}</div></div>`;
     if (v === 2) return kopfT + echt('gruende') + band('neu') + tAntw() + `<div class="tun">${zurueck}</div>`;
     if (v === 3) return kopfT + band('echt') + tVor() + `<div class="tun"><div class="paar">${kn('modus:3', 'Je Bahnhof', 'future', 'neben')}${zurueck}</div></div>`;
+    if (v === 4) return kopfT + band('echt') + tDauer() + `<div class="tun"><div class="paar">${kn('gv:2', 'Wer gerade Abzug hat', 'memo', 'neben')}${zurueck}</div></div>`;
     return kopfT + band('neu') + teil(`<div class="kz4">${kz(l0.vo, 'Vorschläge', C.blau)}${kz(l0.en, 'entschieden', C.soft)}${kz(l0.au, 'selbst ausgeführt', C.soft)}${kz(l0.ge[0], 'Störungen gelöst', C.mint)}</div><p>${l0.et}</p>`, 'eng')
       + tWirkung()
       + teil('<h3>Lehren aus den echten Antworten</h3>' + lehren().map(t => `<div class="log oz" style="--t:${C.blau}"><i class="pkt" style="color:${C.blau}"></i><span>${t}</span></div>`).join(''), 'eng')
-      + teil(`<h3>Was gelöst wurde${l0.ge[1] == null ? '' : `, im Mittel nach ${l0.ge[1]} Tagen`}</h3>` + (l0.ge[2].length ? '' : `<p class="kleinp">${UNGELESEN.has('motor gelernt') ? 'Nicht gelesen.' : 'Bis jetzt noch keine gelöste Störung.'}</p>`) + l0.ge[2].map(([n, z]) => `<div class="balken" style="--p:${Math.round(z / l0.ge[2][0][1] * 100)}%;--t:${C.mint}"><span>${n}</span><i></i><span>${z}</span></div>`).join(''), 'eng')
+      + teil(`<h3>Was gelöst wurde${l0.ge[1] == null ? '' : `, im Mittel nach ${l0.ge[1]} Tagen`}</h3>` + (l0.ge[2].length ? '' : `<p class="kleinp">${typeof UNGELESEN !== 'undefined' && UNGELESEN.has('motor gelernt') ? 'Nicht gelesen.' : 'Bis jetzt noch keine gelöste Störung.'}</p>`) + l0.ge[2].map(([n, z]) => `<div class="balken" style="--p:${Math.round(z / l0.ge[2][0][1] * 100)}%;--t:${C.mint}"><span>${n}</span><i></i><span>${z}</span></div>`).join(''), 'eng')
       + teil('<h3>So lernt der Zwilling, Stufe für Stufe</h3>' + l0.st.map(q => `<div class="log" style="--t:${C.blau}"><time>${q[0]}</time><i class="pkt" style="color:${C.blau}"></i><span><b>${q[1]}</b><br><small>${q[2]}</small></span></div>`).join(''), 'eng fuell') + `<div class="tun"><div class="paar">${kn('sim2gv', 'Zur Simulation', 'sim', 'neben')}${zurueck}</div></div>`;
   }
   /* Was diese Probe und die echten Antworten an den Empfehlungen ändern: Weg des Ausgangsplans, Weg von jetzt, Grund */
@@ -233,9 +265,11 @@ const GED = (() => {
     const jetztT = id => { const q = W.find(x => x.fall === id), N = nehmen(), g = N ? N.von(id) : null; if (g && !g.verfallen) return `${g.kurz} ist übernommen: ${g.wort()}`; if (!q || q.rechnet) return 'wird neu gerechnet …'; return q.mit >= 0 ? 'Empfohlen: ' + wegT(q.liste[q.mit]) : `<b style="color:${C.rot}">${pkt(q.sackgasse || 'Es gibt keinen Weg mehr')}</b>`; };
     const mehr = Object.keys(abF).filter(id => abF[id] >= 2 && !ge.some(q => q.fall === id)).map(id => `<div class="wahl ged-e ged-mehr"><div class="split"><b>${fallVon(id).n}</b>${chip(abF[id] + '-mal abgesagt', C.rot)}</div>${zl('Abgesagt', werAb(id).join('<br>'))}${zl('Jetzt', jetztT(id))}<p class="kleinp" style="color:${C.rot}">Für diesen Fall ist in dieser Probe schon ${abF[id]}-mal abgesagt worden. Die Versuche stehen bei den Entscheidungen.</p><div class="ap-kz">${mk('gedFall:' + id, 'Fall ansehen', 'sim')}${mk('gv:1', 'Entscheidungen', 'memo')}</div></div>`).join('');
     const geS = ge.slice().sort((a, b) => (abF[b.fall] || 0) - (abF[a.fall] || 0));   // was am öftesten abgesagt wurde, steht oben
+    /* gescheiterte Bedingungen dieser Probe: Jede ist ein Vorfall für ihren Weg, mit ihrem Grund. Sie bleibt stehen, auch wenn der Weg zurückgenommen wird. */
+    const geschT = E.filter(r => r.gescheitert > 0).map(r => `<div class="wahl ged-e ged-gesch" data-n="${r.gescheitert}"><div class="split"><b>${r.titel}</b>${chip(r.gescheitert === 1 ? 'Bedingung gescheitert' : r.gescheitert + ' Bedingungen gescheitert', C.rot)}</div>${zl('Weg', r.wahl ? String(r.wahl.titel || '').replace(/^Gewählt:\s*/, '') : '')}${zl('Grund', r.bed.filter(e => e.ok === false).map(e => pkt(bedT(e)) + (e.grund ? ' ' + pkt(e.grund) : '')).join('<br>'))}<p class="kleinp" style="color:${C.rot}">Das zählt als Vorfall für diesen Weg${r.zurueck || r.weg ? ', auch nach dem Zurücknehmen' : ''}.</p><div class="ap-kz">${r.fall != null ? mk('gedFall:' + r.fall, 'Fall ansehen', 'sim') : ''}${mk('gv:1', 'Entscheidungen', 'memo')}</div></div>`).join('');
     return teil(`<h3>Was die Erfahrung jetzt ändert</h3><p>Wer in dieser Probe absagt, wird in dieser Woche nicht mehr vorgeschlagen: Alle Fälle werden sofort neu gerechnet. ${draht ? 'Bei gleichen Stunden entscheidet die Erfahrung aus den echten Antworten.' : 'Die Erfahrung aus den echten Antworten steht bei jedem Weg.'}</p><div class="kz4">${kz(de(G.personen), 'Personen mit echten Antworten', C.blau)}${kz(mitAbzug, 'haben gerade Abzug', mitAbzug ? C.rot : C.soft)}${kz(pe, 'in dieser Probe gelernt', pe ? C.lila : C.soft)}${kz(rech && !ge.length ? '…' : ge.length, rech ? 'Empfehlungen geändert · es wird noch gerechnet' : ge.length === 1 ? 'Empfehlung geändert' : 'Empfehlungen geändert', ge.length ? C.gelb : C.soft)}</div>`
       + (rech ? `<div class="warte" role="status" style="margin-top:10px"><i></i><span>${rech === 1 ? 'Ein Fall wird' : rech + ' Fälle werden'} neu gerechnet …<small>Der Rechenkern der App rechnet mit den Annahmen dieser Probe.</small></span></div>` : '')
-      + mehr + geS.map(zeile).join('')
+      + mehr + geschT + geS.map(zeile).join('')
       + (!ge.length && !rech ? `<p class="kleinp">${AN.zahl() ? 'Mit den Annahmen dieser Probe bleibt jede Empfehlung, wie sie war.' : 'Im Moment ändert die Erfahrung keine Empfehlung: In dieser Probe hat noch niemand abgesagt, und in den gerechneten Wegen hat keine Person Abzug.'} So probierst du es: in der Simulation einen Weg übernehmen und die Anfrage mit „Absage (Probe)“ beantworten.</p>` : '')
       + (hin.length ? '<h3 class="grp">Hinweis der Erfahrung</h3>' + hin.map(q => `<div class="wahl ged-e"><div class="split"><b>${fallVon(q.fall).n}</b>${chip('Hinweis', C.lila)}</div>${zl('Empfohlen', wegT(q.liste[q.mit]))}${zl('Ohne Abzug', wegT(q.liste[q.tipp]))}${zl('Grund', pkt(q.grund))}<div class="ap-kz">${mk('gedFall:' + q.fall, 'Fall ansehen', 'sim')}</div></div>`).join('') : ''), 'eng ged-w');
   }
@@ -246,7 +280,14 @@ const GED = (() => {
     `${G.mehrfachZahl} ${G.mehrfachZahl === 1 ? 'Platz wurde' : 'Plätze wurden'} von mehr als einer Person abgelehnt.`,
     `${de(G.versand.ohneAntwort)}-mal ging ein Wochenplan hinaus und es kam keine Antwort.`,
     !G.tag[0] || !G.nacht[0] ? 'Tag und Nacht lassen sich nicht vergleichen: Zu einer der beiden gibt es keine Antwort.' : G.tag[1] / G.tag[0] >= G.nacht[1] / G.nacht[0] ? `Tagschichten werden öfter abgelehnt als Nachtschichten: ${G.tag[1]} von ${de(G.tag[0])} gegen ${G.nacht[1]} von ${de(G.nacht[0])}.` : `Nachtschichten werden öfter abgelehnt als Tagschichten: ${G.nacht[1]} von ${de(G.nacht[0])} gegen ${G.tag[1]} von ${de(G.tag[0])}.`];
-  const CHIPE = r => r.gesperrt ? ['gesperrt', C.rot] : r.zurueck || r.weg ? ['zurückgenommen', C.gelb] : r.g ? (r.g.verfallen ? ['verfallen', C.rot] : r.g.per.some(q => q.stand === 'wartet') ? ['wartet auf Antwort', C.gelb] : r.g.per.some(q => q.stand === 'nein') ? ['zum Teil zugesagt', C.gelb] : ['zugesagt', C.mint]) : r.wahl ? (r.absagen ? ['abgesagt', C.rot] : r.stufen.length ? ['ausgeführt', C.mint] : r.zusagen ? ['zugesagt', C.mint] : ['gewählt', C.lila]) : ['Autopilot', C.lila];
+  /* Stunden einer Übernahme: gelesen aus NEHMEN.minuten(g), mit den gemeinsamen Wörtern. Welche Schlüssel NEHMEN liefert, entscheidet NEHMEN. */
+  const MINW = [['gesichert', ['gesichert', 'sicher'], 1], ['zugesagt, noch nicht machbar', ['zugesagt', 'nichtMachbar', 'bedingt', 'zugesagtOffen', 'wartetMachbar'], 0], ['angefragt', ['angefragt', 'offen'], 1], ['geleistet', ['geleistet'], 0], ['verfallen', ['verfallen', 'weg'], 0]];
+  const minT = m => MINW.map(([wort, ks, immer]) => { const k = ks.find(x => typeof m[x] === 'number'); return k == null || (!immer && !m[k]) ? '' : wort + ' ' + stdM(m[k]); }).filter(Boolean).join(' · ');
+  /* Zustand einer Übernahme: das Wort sagt NEHMEN (kurzwort). Grün ist sie erst, wenn keine Stunde mehr offen ist. */
+  const standG = g => { const N = nehmen(), w = typeof g.kurzwort === 'function' ? g.kurzwort() : g.verfallen ? 'verfallen' : 'übernommen', m = N && AN.genommen.includes(g) ? N.minuten(g) : null, ges = m ? (m.gesichert != null ? m.gesichert : m.sicher) || 0 : 0;
+    if (g.verfallen || /verfallen|gescheitert/.test(w)) return [w, C.rot]; if (/^angefragt/.test(w)) return ['wartet auf Antwort', C.gelb];
+    return [w, m && ges > 0 && ges >= m.alle - (m.weg || 0) && !/noch nicht|zum Teil|offen|fehlt/.test(w) ? C.mint : C.gelb]; };
+  const CHIPE = r => r.gesperrt ? ['gesperrt', C.rot] : r.zurueck || r.weg ? ['zurückgenommen', C.gelb] : r.g && r.g.verfallen ? ['verfallen', C.rot] : r.bedOffen && r.bedOffen.length ? ['Bedingung gescheitert', C.rot] : r.g ? standG(r.g) : r.wahl ? (r.absagen ? ['abgesagt', C.rot] : r.stufen.length ? ['ausgeführt', C.mint] : r.zusagen ? ['zugesagt', C.gelb] : ['gewählt', C.lila]) : ['Autopilot', C.lila];
   function tEntsch(l0) {
     const l = entscheidungen(), ZE = Z.ent || {}, U = ZE.unterkunft, RG = (Z.auto || {}).regler, A = (Z.auto || {}).auftraege, TN = { zwilling_entscheidungen: 'Entscheidungen des Zwillings', ln_entscheidungen: 'Entscheidungen zu Leistungsnachweisen', statistik_entscheidungen: 'Entscheidungen der Statistik', autopilot_planung_spur: 'Spur des Planungs-Autopiloten' }, nl = t => `<div class="wahl ged-e"><div class="split"><b>${t}</b><strong>nicht gelesen</strong></div></div>`, st0 = n => n == null ? 'ohne eigene Stufe' : 'Stufe ' + n, N = nehmen(), pu = e => uhr(e) + ' Uhr' + (e.daten && e.daten.uhr ? ' (Probe-Uhr ' + e.daten.uhr + ')' : ''), gross = t => t ? t[0].toUpperCase() + t.slice(1) : '';
     const karte = r => { const s = CHIPE(r), w = r.wahl, b = r.bei || {}, lebt = !!(r.g && AN.genommen.includes(r.g)), m = lebt && N ? N.minuten(r.g) : null;
@@ -254,11 +295,11 @@ const GED = (() => {
         + (r.versuch > 1 ? `<p class="kleinp" style="color:${C.gelb}">${r.versuch}. Versuch für diesen Fall in dieser Probe.</p>` : '')
         + zl('Gewählt', w ? `<b>${String(w.titel || '').replace(/^Gewählt:\s*/, '') || (b.weg != null ? wegN(b.weg) : 'Weg')}</b><br>um ${pu(w)}, ${w.wer === 'autopilot' ? 'vom Autopilot' : 'von dir'}` : '')
         + zl('Grund', w ? pkt(r.grund || 'kein Grund eingetragen') : '') + zl('Andere Wege', w ? (r.alt.length ? r.alt.join(' · ') : 'keine') : '')
-        + zl('Geprüft', r.pruef ? String(r.pruef.titel).replace(/^Vor dem Ja geprüft:\s*/, '') : '')
+        + zl('Geprüft', [r.pruef ? String(r.pruef.titel).replace(/^Vor dem Ja geprüft:\s*/, '') : '', ...r.bed.map(e => `<span class="ged-bed" data-ok="${e.ok === false ? 0 : 1}">${uhr(e)} Uhr · Bedingung <b style="color:${e.ok === false ? C.rot : C.mint}">${e.ok === false ? 'gescheitert' : 'erfüllt'}</b>: ${bedT(e)}${e.grund ? '<br><small>' + pkt(e.grund) + '</small>' : ''}</span>`)].filter(Boolean).join('<br>'))
         + zl('Angefragt', r.anfragen.map(a => String(a.titel).replace(/^Anfrage an\s*/, '')).join('<br>'))
         + zl('Antwort', r.antworten.map(a => { const p = pers(a), wer = p.length ? p.map(name).join(', ') : (BEI.get(a.nr) || {}).rolle || 'Das Büro'; return `${uhr(a)} Uhr · ${wer} hat <b style="color:${istAb(a) ? C.rot : C.mint}">${istAb(a) ? 'abgesagt' : 'zugesagt'}</b>`; }).join('<br>') || (w && !r.zurueck && !r.weg ? 'noch keine Antwort' : ''))
         + zl('Vorhersage', w && b.std != null ? `${std(b.std)} gerettet: So stand es im Vorschlag` : '')
-        + zl('Eingetroffen', !w ? '' : r.zurueck || r.weg ? 'zurückgenommen: Es gilt wieder der Stand davor' : m ? `sicher ${stdM(m.sicher)} · angefragt ${stdM(m.offen)}${m.weg ? ' · verfallen ' + stdM(m.weg) : ''}` : '')
+        + zl('Eingetroffen', !w ? '' : r.zurueck || r.weg ? 'zurückgenommen: Es gilt wieder der Stand davor' : m ? minT(m) : '')
         + zl('Ergebnis', [lebt && !r.stufen.length ? gross(r.g.wort()) : '', ...r.stufen.map(a => `${uhr(a)} Uhr · ${String(a.titel).replace(' (Probe)', '')}`), r.gesperrt ? `${uhr(r.gesperrt)} Uhr · ${r.gesperrt.titel}${r.gesperrt.grund ? '<br><small>' + r.gesperrt.grund + '</small>' : ''}` : '', r.zurueck ? `${uhr(r.zurueck)} Uhr · ${r.zurueck.titel}` : r.weg ? 'Mit einer früheren Übernahme zurückgenommen' : ''].filter(Boolean).join('<br>'))
         + zl('Autopilot', r.aktionen.map(a => `${pu(a)} · ${a.titel}${a.grund ? '<br><small>' + a.grund + '</small>' : ''}`).join('<br>'))
         + zl('Lehre', r.lehre.join('<br>'))
@@ -289,7 +330,24 @@ const GED = (() => {
       + teil(`<h3>Eingetroffen je Woche</h3><table class="tab ged-t"><thead><tr><th>Woche ab</th>${BN.map(n => `<th>${n}</th>`).join('')}</tr></thead><tbody>${V.wochen.map(q => `<tr><td>${q[0].slice(0, 6)}</td>${q[1].slice(0, 3).map(x => `<td>${x == null ? '<span style="color:' + C.soft + '">nicht gelesen</span>' : komma(x)}</td>`).join('')}</tr>`).join('')}</tbody></table><p class="kleinp">Stunden. Durchgeführt, Nachgewiesen, Freigegeben und Bilanz: für diese Wochen nicht gelesen. ${V.korrekturen} spätere Korrekturen an alten Wochen sind vermerkt.</p>`, 'eng')
       + (!F0 ? NGT('Warnungen und was aus ihnen wurde') : teil(`<h3>Warnungen und was aus ihnen wurde</h3><div class="kz4">${kz(F0.n, 'Meldungen' + (F0.seit ? ' seit dem ' + F0.seit.slice(0, 6) : ''), C.blau)}${kz(F0.zu, 'gelöst' + (F0.mitteTage == null ? '' : ', in der Mitte nach ' + komma(F0.mitteTage) + ' Tagen'), C.mint)}${kz((F0.ende.nicht_mehr_gemeldet || 0), 'ohne Folge verschwunden', C.soft)}${kz(F0.offenUeber7, 'länger als 7 Tage offen', C.rot)}</div><p>${F0.fristVorbei} offene Meldungen haben eine Frist, die schon vorbei ist.</p><p class="kleinp">Verpasste Risiken (etwas ist passiert, ohne dass vorher gewarnt wurde): nicht gelesen. Die App führt dazu keine Tabelle.</p>`, 'eng fuell'));
   }
-  return { erfahrung, warum, weg, empfehlung, wirkung, rat: ratMit, entscheidungen, vorhersage, antworten, personen: pers, absagenJeFall, tafel, fensterAuf, spielen, verdrahtet, satz, daten: Z, name };
+  /* „Auf Dauer“: Hat der Abzug Absagen vorher erkannt ? Zahl der Fälle, Quote ohne und mit Gedächtnis, Zeitraum, und was das nicht zeigt. */
+  function tDauer() {
+    const D = aufDauer(); if (!D) return teil('<h3>Hilft das Gedächtnis auf Dauer?</h3><p class="ngl">nicht gelesen: Die Antworten je Woche fehlen in dieser Fassung.</p>', 'eng fuell');
+    const pz = v => v == null ? 'nicht gelesen' : komma(v) + ' %', kwN = t => { const d = new Date(t + 'T12:00:00Z'), w = new Date(d); w.setUTCDate(d.getUTCDate() + 3 - ((d.getUTCDay() + 6) % 7)); const j = new Date(Date.UTC(w.getUTCFullYear(), 0, 4)); return 1 + Math.round(((w - j) / 864e5 - 3 + ((j.getUTCDay() + 6) % 7)) / 7); }, tg = t => t.slice(8, 10) + '.' + t.slice(5, 7) + '.' + t.slice(0, 4), A = Z.auto ? Z.auto.auftraege : null;
+    const besser = D.quoteMit != null && D.quoteOhne != null && D.quoteMit < D.quoteOhne, warnt = D.quoteAbzug != null && D.quoteOhne != null && D.quoteAbzug > D.quoteOhne;
+    const urteil = !D.faelle ? 'Noch keine Woche lässt sich nachspielen.' : (D.genug ? '' : `Für ein Urteil auf Dauer ist das noch zu wenig: ${D.n} Wochen und ${de(D.sum.mit.n)} Antworten von Personen mit Abzug. Nötig sind mindestens ${D.noetig} Wochen und 100 Antworten. Bis jetzt: `)
+      + (warnt ? `Personen mit Abzug haben öfter abgesagt: <b class="hell">${pz(D.quoteAbzug)}</b> gegen ${pz(D.quoteOhne)} bei allen. ` : `Personen mit Abzug haben nicht öfter abgesagt: ${pz(D.quoteAbzug)} gegen ${pz(D.quoteOhne)} bei allen. `)
+      + (besser ? `Bei Personen ohne Abzug waren es <b class="hell">${pz(D.quoteMit)}</b> statt ${pz(D.quoteOhne)} bei allen.` : `Bei Personen ohne Abzug waren es nicht weniger: ${pz(D.quoteMit)} gegen ${pz(D.quoteOhne)} bei allen.`);
+    const zelle = o => o.n ? `${o.s} von ${o.n}` : '<span class="ngl">–</span>';
+    return teil(`<h3 class="ged-dT">Hilft das Gedächtnis auf Dauer?</h3><p class="kleinp">Nachgespielt in der Reihenfolge der Zeit: Jede Woche wird noch einmal bewertet, nur mit den Antworten der Wochen davor, und nur mit denen, die an ihrem Montag schon in der App standen. Daneben steht, wie in dieser Woche wirklich geantwortet wurde.</p>`
+      + `<div class="kz4 ged-dK">${kz(de(D.faelle), 'Antworten nachgespielt', C.blau)}${kz(pz(D.quoteOhne), 'abgelehnt oder unsicher · ohne Gedächtnis', C.soft)}${kz(pz(D.quoteMit), 'bei Personen ohne Abzug · mit Gedächtnis', besser ? C.mint : C.gelb)}${kz(pz(D.quoteAbzug), 'bei Personen mit Abzug', warnt ? C.rot : C.soft)}</div>`
+      + `<p class="zurteil" id="gedUrteil">${urteil}</p>`
+      + `<p class="kleinp">Zeitraum: ${D.von ? `KW ${kwN(D.von)} bis KW ${kwN(D.bis)} (${tg(D.von)} bis ${tg(new Date(new Date(D.bis + 'T12:00:00Z').getTime() + 6 * 864e5).toISOString().slice(0, 10))}), ${D.n} Wochen` : 'nicht gelesen'}. Die Regel schaut 8 Wochen zurück: In ${D.voll} dieser Wochen gab es schon 8 Wochen davor. ${D.erkannt != null ? `Von allen ${de(D.alle.s)} Absagen und unsicheren Antworten kamen ${de(D.sum.mit.s)} von Personen mit Abzug (${pz(D.erkannt)}). Sie gaben ${pz(D.anteilAbzug)} aller Antworten.` : ''}${D.datiert ? ` <span id="gedSpaet">${D.spaet ? de(D.spaet) + (D.spaet === 1 ? ' Antwort kam' : ' Antworten kamen') + ' erst nach ihrer Woche in die App: Sie zählen erst ab dem Montag danach.' : 'Keine Antwort kam erst nach ihrer Woche in die App.'} Die App bewahrt nur die letzte Antwort auf.</span>` : ' <span id="gedSpaet">Wann eine Antwort in die App kam, ist in dieser Fassung nicht gelesen.</span>'}</p>`, 'eng')
+      + teil(`<h3>Woche für Woche</h3><p class="kleinp">Abgelehnt oder unsicher von allen Antworten der Gruppe. Der Abzug kommt immer aus den Wochen davor.</p><div class="breit"><table class="tab ged-t ged-dt"><thead><tr><th>Woche</th><th>mit Abzug</th><th>ohne Abzug</th><th>ohne Vor&shy;geschichte</th></tr></thead><tbody>${D.wochen.filter(z => z.zaehlt || z.lauf).map(z => `<tr data-w="${z.w}"${z.lauf ? ' class="ged-lauf"' : ''}><td>KW ${kwN(z.w)}${z.lauf ? '<br><small>läuft, zählt nicht</small>' : ''}</td><td${z.mit.s ? ` style="color:${C.rot}"` : ''}>${zelle(z.mit)}</td><td>${zelle(z.ohne)}</td><td>${zelle(z.neu)}</td></tr>`).join('')}</tbody><tfoot><tr><td>zusammen</td><td>${zelle(D.sum.mit)}</td><td>${zelle(D.sum.ohne)}</td><td>${zelle(D.sum.neu)}</td></tr></tfoot></table></div>`
+        + `<p class="kleinp">Nach Punkten: 1 Punkt Abzug ${D.sum.p1.n ? zelle(D.sum.p1) + ' (' + pz(D.quote1) + ')' : 'kein Fall'} · 2 und mehr Punkte ${D.sum.p2.n ? zelle(D.sum.p2) + ' (' + pz(D.quote2) + ')' : 'kein Fall'}.</p>`, 'eng')
+      + teil(`<h3>Was das zeigt, und was nicht</h3>${[['Das zeigt: ob der Abzug eine Absage vorher erkennt. Gemessen an echten Antworten, ohne Wissen von später: Eine Antwort zählt erst, wenn sie in der App stand.', C.mint], [`Das zeigt nicht: ob eine Entscheidung dadurch besser wurde. Dafür muss die App festhalten, welcher Weg empfohlen war, welcher gewählt wurde und was daraus wurde.${A ? ` In der Kopie: ${A.ergebnis} von ${A.n} Vorschlägen mit eingetragenem Ergebnis.` : ''}`, C.gelb], ['Der Grund bleibt nachlesbar: Bei jeder Person steht, welche Regel den Abzug gibt und aus welchen Antworten. Der Grund einer Absage wird nie gelesen.', C.blau]].map(([t, c]) => `<div class="log oz" style="--t:${c}"><i class="pkt" style="color:${c}"></i><span>${t}</span></div>`).join('')}<p class="hinw" style="margin-top:12px">${ico('info')}<span>In dieser Probe zählt das Gedächtnis schon: Bei gleichen Stunden wird ein Weg ohne Abzug empfohlen. Probiere es in der Simulation.</span></p>`, 'eng fuell');
+  }
+  return { erfahrung, warum, weg, empfehlung, wirkung, rat: ratMit, entscheidungen, vorhersage, antworten, personen: pers, absagenJeFall, tafel, fensterAuf, spielen, verdrahtet, satz, daten: Z, name, abzug8, aufDauer };
 })();
 window.GED = GED; if (!window.PROT) window.PROT = PROT; if (!window.AN) window.AN = AN;
 ACT.gv = n => { S.gv = n; tafelR(true); };
@@ -303,6 +361,6 @@ LEGX.push(({ pk }) => `<h3 class="grp">Gedächtnis</h3><div class="lg">${pk(C.li
 (function gedAn() {
   try {
     const g = GED.daten.g || { n: 0, ab: 0 };
-    PRUEF.push(['Gedächtnis', [['Gelernt: was diese Probe und die echten Antworten an den Empfehlungen ändern', go(() => act('mgelernt:0'))], ['Entscheidungen dieser Probe: Wahl, Grund, andere Wege, Antwort, Ergebnis, Lehre', go(() => act('mgelernt:1'))], ['Echte Antworten: ' + g.n.toLocaleString('de-DE') + ' Antworten, ' + g.ab + ' Absagen, Antwortzeit', go(() => act('mgelernt:2'))], ['Vorhersage von damals gegen das Ergebnis von heute', go(() => act('mgelernt:3'))]]]);
+    PRUEF.push(['Gedächtnis', [['Gelernt: was diese Probe und die echten Antworten an den Empfehlungen ändern', go(() => act('mgelernt:0'))], ['Entscheidungen dieser Probe: Wahl, Grund, andere Wege, Antwort, Ergebnis, Lehre', go(() => act('mgelernt:1'))], ['Echte Antworten: ' + g.n.toLocaleString('de-DE') + ' Antworten, ' + g.ab + ' Absagen, Antwortzeit', go(() => act('mgelernt:2'))], ['Vorhersage von damals gegen das Ergebnis von heute', go(() => act('mgelernt:3'))], ['Auf Dauer: jede Woche nachgespielt, Absagen mit und ohne Gedächtnis', go(() => act('mgelernt:4'))]]]);
   } catch (e) { if ((gedAn.n = (gedAn.n || 0) + 1) < 600) setTimeout(gedAn, 5); else console.error('Gedächtnis: Anmeldung bei „Prüfen“ gescheitert', e); }
 })();

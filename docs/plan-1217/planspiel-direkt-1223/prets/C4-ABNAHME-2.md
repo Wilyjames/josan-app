@@ -1,6 +1,6 @@
 # C4-ABNAHME-2 · ligne 45 · Accord ≠ faisabilité, en direct
 
-EN COURS · K8 : départ fermé 18/18, **« Geklärt (Probe) » 0/4, pas encore accepté** · « In der App übernehmen » éprouvé : 6 défauts pour C2-UEBERNEHMEN · c4/direkt-abnahme2-1223 @ 57fd31f419a
+EN COURS · K8 : départ fermé 18/18, **« Geklärt (Probe) » 0/4 et 0/6, pas encore accepté** · « In der App übernehmen » : 7 défauts, tous en épreuves rouges, pour C2-UEBERNEHMEN · c4/direkt-abnahme2-1223 @ 9fa113683e2
 
 ## 1. Départ fermé (K8, dbcd78f7dd9 et 4b3ff9ec457) : la fermeture est juste, « Geklärt » ne l'est pas
 
@@ -15,7 +15,10 @@ Rejoué sur V2 · 23.12.2026 02:37 · e52998ea : toujours 10/10 et 8/8.
 Attendu : le point reste affiché, « Unterkunft: als geklärt angenommen (Probe) » avec sa raison et un moyen de revenir en arrière ; les heures s'appellent par exemple « sicher, wenn die Annahmen stimmen (Probe) ».
 La version finale de K8 (durée de trajet estimée, défaut de projet) sera rejouée avec les trois épreuves.
 
-À savoir : dans la Probe, « Geklärt » lève aussi un véhicule bloqué, pas seulement un point à confirmer (lu dans le code, pas essayé). Le trajet inconnu, lui, ne se lève jamais.
+**« Geklärt » sur du bloqué (`blockiert-probe.mjs`, 1440 et 390 : 0/6)**, essayé cette fois : véhicule au TÜV expiré, Material bloqué, Unterkunft bloquée. Un seul clic ouvre le départ. (Aucun chemin du muster n'est bloqué : c'est l'épreuve qui bloque, après la Zusage.) Attendu : « Geklärt » lève un point « noch zu bestätigen », jamais un point bloqué.
+4. Unterkunft bloquée : la raison affichée est « Kein Bett nötig. », le contraire de ce qui ferme.
+5. **« Material für diese Schichten » n'est pas pour ces Schichten.** `pruefliste` lit `x.bed`, qui est l'état le plus grave de toute la semaine (`simkern/wirkung.js`, `bedingungenBauen`). Depuis la correction, un Material ou une Unterkunft rouge sur un autre chantier fermerait donc tous les départs. Lu dans le code, pas encore vu dans des données.
+6. « Fahrzeug und Plätze : Kein Fahrzeug wechselt » est vert même quand aucun véhicule n'est connu pour la Schicht : 81 Schichten sur 90 dans le muster.
 **Reste : l'app montée en direct**, qui n'existe pas encore.
 
 ## 2. « In der App übernehmen » (C2-UEBERNEHMEN, c2/direkt-uebernehmen-1223 @ 5e018182ca1)
@@ -46,11 +49,21 @@ Essayé dans l'app montée, base inventée, clés de CLES-CONTROLE-H94 plus `pla
 4. **« Gesendet an 0 von 2 » alors que les deux messages sont partis.** À la deuxième Übernahme de la même semaine : au serveur, l'heure d'envoi est neuve et il y a bien un message de plus par personne. La personne risque d'envoyer une deuxième fois. Cause probable, lue dans le code : `planSenden` attend le nouveau `waState`, mais pas la copie envoyée que la semaine porte (`handgriffe/plan.js`). Vu trois fois.
 5. **Une Aufgabe sans date ne peut pas partir.** Un chemin sans Schicht, ou une Schicht déjà commencée, ne donne pas de `deadline` : « Angabe fehlt », sans champ pour la saisir. 2 chemins sur 50.
 6. **Pas encore de réponse.** La règle de l'app (placer, envoyer, puis demander) est respectée, mais il manque la phrase « hat noch nicht zugesagt ».
+7. **Quelqu'un qui a déjà refusé cette même Schicht est replacé sans un mot.** Refus posé dans la base inventée, puis la Probe propose à nouveau la personne : « bereit », placée, plan envoyé ; celle qui avait dit oui apprend qu'elle n'y va plus. Le refus est pourtant enregistré à cette place (`state:conf2`). À dire avant le Ja : « hat diese Schicht schon abgelehnt ».
 
 À savoir : après le changement du collègue, « Plan senden » reste seul prêt ; un Ja enverrait alors le plan du collègue.
 
+**Quand est-ce fini ?** Tout doit être vert, sans perdre les gardes (S) :
+
+| Épreuve | Aujourd'hui |
+|---|---|
+| `geste-probe.mjs` | D1 à D7 rouges ; S vertes : tout est là, Urlaub, TÜV, collègue, double clic, Rückgängig, droit |
+| `botschaft-probe.mjs` | 1/4 : lit 0 sur 3, trajet inconnu 0 sur 21, début plus tardif 0 sur 6, véhicule 2 sur 2 |
+
+Une autre phrase allemande que celle attendue peut être juste : dans ce cas, dites-le-moi et j'adapte l'épreuve. Le cas « recht » se joue avec `einsatzleiter`.
+
 **Rejouer** : `BAUM=<arbre> BANK_TMP=<dossier avec dist/> KARTE=<clés>.tsv node scripts/planspiel-direkt-1223/geste-probe.mjs 1440 chefin` ; `node scripts/planspiel-direkt-1223/botschaft-probe.mjs <page montée>`.
-**Non fait** : la vraie page dans le vrai cadre de l'app ; une personne qui a déjà refusé cette même Schicht ; le Ja pour le trajet inconnu ; plusieurs vrais appareils à la fois (le collègue écrit par la porte du serveur, sans signal temps réel).
+**Non fait** : la vraie page dans le vrai cadre de l'app ; un refus enregistré avec l'empreinte de la Schicht (le mien n'en a pas : l'app pourrait alors ne pas lui envoyer le plan) ; le Ja pour le trajet inconnu ; plusieurs vrais appareils à la fois (le collègue écrit par la porte du serveur, sans signal temps réel).
 
 ---
 

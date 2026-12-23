@@ -132,7 +132,20 @@ var RECHNER = (() => {
     /* Gegenprobe am gemeinsamen Plan: Steht dort jemand (oder ein Fahrzeug) an zwei Baustellen zugleich? Erwartet: 0. */
     const zP = new Map(), zF = new Map(); for (const x of (w.opt[0] ? w.opt[0].wahl : [])) { for (const q of x.bes) zP.set(q.p, [...(zP.get(q.p) || []), { bn: x.bn, von: x.von, bis: x.bis }]); if (x.fz && x.fz.art !== 'bleibt' && x.fz.f >= 0) zF.set(x.fz.f, [...(zF.get(x.fz.f) || []), { bn: x.bn, von: x.von, bis: x.bis }]); }
     const zusDoppelt = kreuz(zP, 660).length + kreuz(zF, 0).length;
-    return { gelesen: true, l, summe: l.reduce((n, x) => n + x.ger, 0), zusammen: w.opt[0] ? w.opt[0].ger : 0, doppelt, doppeltFz, nach: { summe: summeNach, l: folge }, naiv: { summe: naivSumme, weg: naivWeg, l: naivL, stoss }, zusDoppelt, voll: w.suche.voll, knoten: w.suche.knoten };
+    /* Motor 4, ausdrücklich: Wer bekommt die Person? Für jede Person, die einzeln gerechnet von zwei Baustellen verlangt wird: wo jede Baustelle sie haben wollte,
+       wo sie im gemeinsamen Plan steht, und wer an den anderen Stellen steht (oder dass die Stelle offen bleibt). */
+    const gem = new Map((w.opt[0] ? w.opt[0].wahl : []).map(x => [x.id, x]));
+    const streit = doppelt.map(d => {
+      const will = wege.flatMap(g => g.wahl.filter(x => x.bes.some(q => q.p === d.p)).map(x => ({ id: x.id, o: x.o, b: g.b, bn: g.bn, von: x.von, bis: x.bis, min: x.min, fn: (x.bes.find(q => q.p === d.p) || {}).fn || '', mit: x.bes.map(q => q.p) }))).sort((a, c) => a.von - c.von || (a.bn < c.bn ? -1 : 1));
+      let luecke = null; for (let i = 0; i < will.length; i++) for (let j = i + 1; j < will.length; j++) { const a = will[i], c = will[j]; if (a.bn === c.bn) continue; const g = Math.max(c.von - a.bis, a.von - c.bis); if (g < 660 && (luecke == null || g < luecke)) luecke = g; }
+      /* nur die Schichten, um die es wirklich geht: Sie überschneiden sich mit einer Schicht einer ANDEREN Baustelle, oder es lägen weniger als 11 Std. Ruhe dazwischen */
+      const imStreit = x => will.some(y => y.bn !== x.bn && x.von < y.bis + 660 && y.von < x.bis + 660), ruhig = will.filter(x => !imStreit(x)).length;
+      const l = will.filter(imStreit).map(x => { const z = gem.get(x.id), hat = !!(z && z.bes.some(q => q.p === d.p)), statt = z && !hat ? z.bes.filter(q => q.p >= 0 && !x.mit.includes(q.p)).map(q => ({ p: q.p, fn: q.fn })) : [];
+        return { id: x.id, o: x.o, b: x.b, bn: x.bn, von: x.von, bis: x.bis, min: x.min, fn: x.fn, hat, statt, offen: !z, ohne: !!z && !hat && !statt.length }; });
+      const ids = new Set(will.map(x => x.id)), sonst = [...gem.values()].filter(x => !ids.has(x.id) && x.bes.some(q => q.p === d.p)).map(x => ({ id: x.id, b: x.b, bn: x.bn, von: x.von, bis: x.bis }));
+      return { p: d.p, luecke, l, ruhig, sonst };
+    });
+    return { gelesen: true, l, summe: l.reduce((n, x) => n + x.ger, 0), zusammen: w.opt[0] ? w.opt[0].ger : 0, doppelt, doppeltFz, nach: { summe: summeNach, l: folge }, naiv: { summe: naivSumme, weg: naivWeg, l: naivL, stoss }, zusDoppelt, streit, voll: w.suche.voll, knoten: w.suche.knoten };
   }
   /* Motor 4: Was macht ein Weg dieses Falls mit der ganzen Woche? Jeder Weg wird übernommen gedacht, dann die Woche neu gesucht. */
   function gegen(f, an) {
