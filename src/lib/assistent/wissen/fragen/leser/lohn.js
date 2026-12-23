@@ -4,7 +4,7 @@ import { abschlussPruefung, monatLaeuftNoch, abschliessbarAb } from "../../../..
 import { lohnEinsaetzeAus, lohnMonatKonfig, lohnZaehltMarkiert } from "../../../../../modules/lohn/lohnMonatQuelle.js";
 import { statusMapAlle, konstatOffenImMonat } from "../../../../../modules/lohn/logic.js";
 import { statusMapMitIst, statusMapMitAbrechnung, abrechnungGiltAn } from "../../../../../modules/lohn/istGilt.js";
-import { punktText } from "../../../../../modules/abschluss/offen.js";
+import { punktText, schichtBeendet } from "../../../../../modules/abschluss/offen.js";
 import { offeneFaelleImMonat } from "../../../../../modules/lohn/klaerung.js";
 import { lohnSperrenBaustelle } from "../../../../../modules/lohn/lohnSperrenBaustelle.js";
 import { istUnentschieden, istStand } from "../../../../../modules/zeitbefund/logic.js";
@@ -51,8 +51,8 @@ const PUNKT_ZIEL = { bestaetigt: MONAT, ist: AUTO, ln: { view: "ln" }, klaerung:
 const OHNE_GELD = "Beträge prüft nur der Prüfassistent im Lohn-Monat. Tankbelege und Kosten-Vorschläge zähle ich hier nicht mit.";
 const leer = (L) => satz(`${L.wort}: Im geladenen Plan steht keine Schicht. Ob der Monat fertig ist, kann ich so nicht sagen.`, [], { ziel: MONAT });
 /** Les Zeitbefunde des Schichten d'une période, comme l'écran : une journée passée, avec du monde sur place. */
-const befunde = (x, z) => { const P = x.q.lohnPruefung; return wochenIn(x, z).flatMap((week) => zeitbefundAus({ anwesen: P.anwesen, ist: P.ist, durchfuehrung: P.durchfuehrung, antraege: x.q.antraege, conf: P.conf2, week, zusatz: P.zeitbefunde }))
-  .filter((zb) => zb.plan && inZeit(zb.tag, z) && zb.tag < x.heute && !niemandVorOrt(zb.plan.status) && istOrt(x, zb.plan.baustelle) && istPerson(x, zb.person && zb.person.name, zb.person && zb.person.maId)); };
+const befunde = (x, z, beendet = (zb) => zb.tag < x.heute) => { const P = x.q.lohnPruefung; return wochenIn(x, z).flatMap((week) => zeitbefundAus({ anwesen: P.anwesen, ist: P.ist, durchfuehrung: P.durchfuehrung, antraege: x.q.antraege, conf: P.conf2, week, zusatz: P.zeitbefunde }))
+  .filter((zb) => zb.plan && inZeit(zb.tag, z) && beendet(zb) && !niemandVorOrt(zb.plan.status) && istOrt(x, zb.plan.baustelle) && istPerson(x, zb.person && zb.person.name, zb.person && zb.person.maId)); };
 const name = (zb) => txt(zb.person && zb.person.name);
 const PRUEF = ["lohnPruefung", "antraege"];
 
@@ -98,11 +98,11 @@ export const LOHN = {
   "lohn-f4": {
     titel: "Fehlende Ist-Zeiten", quelle: "Zeiterfassung (Ist-Zeiten der Schichten)", braucht: ["plan", "stammdaten", ...PRUEF],
     leser(x) {
-      const z = zeitraum(x.f, "monat"), l = befunde(x, z).map((zb) => ({ zb, s: istStand(zb) })).sort((a, b) => a.zb.tag.localeCompare(b.zb.tag)), fehlt = l.filter((e) => e.s === "fehlt"), offen = l.filter((e) => e.s === "entscheiden");
-      if (!l.length) return satz(`${z.wort}: Es gibt noch keine vergangene Schicht im geladenen Plan.`, [], { ziel: AUTO });
+      const z = zeitraum(x.f, "monat"), l = befunde(x, z, (zb) => schichtBeendet(zb.tag, zb.plan.von, zb.plan.bis, x.jetzt.getTime())).map((zb) => ({ zb, s: istStand(zb) })).sort((a, b) => a.zb.tag.localeCompare(b.zb.tag)), fehlt = l.filter((e) => e.s === "fehlt"), offen = l.filter((e) => e.s === "entscheiden");
+      if (!l.length) return satz(`${z.wort}: Es gibt noch keine beendete Schicht im geladenen Plan.`, [], { ziel: AUTO });
       const wer = einmal(fehlt.map((e) => name(e.zb)));
       return satz(fehlt.length || offen.length ? `${z.wort}: ${fehlt.length ? `${zahlWort(fehlt.length, "Ist-Zeit fehlt", "Ist-Zeiten fehlen")} von ${zahlWort(wer.length, "Person", "Personen")}` : "Es fehlt keine Ist-Zeit"}${offen.length ? `, ${offen.length} ${offen.length === 1 ? "ist" : "sind"} noch nicht entschieden` : ""}.` : `${z.wort}: Alle ${l.length} Ist-Zeiten sind da.`,
-        [...fehlt, ...offen].map((e) => ({ text: `${name(e.zb)}: ${tagWort(e.zb.tag)}, ${txt(e.zb.plan.baustelle) || "ohne Baustelle"}${e.s === "fehlt" ? "" : `, gemeldet ${e.zb.ist.von}–${e.zb.ist.bis}, Entscheidung offen`}`, ziel: AUTO })), { ziel: AUTO, grenze: "Gezählt sind Schichten bis gestern. Wer abwesend war, zählt nicht mit." });
+        [...fehlt, ...offen].map((e) => ({ text: `${name(e.zb)}: ${tagWort(e.zb.tag)}, ${txt(e.zb.plan.baustelle) || "ohne Baustelle"}${e.s === "fehlt" ? "" : `, gemeldet ${e.zb.ist.von}–${e.zb.ist.bis}, Entscheidung offen`}`, ziel: AUTO })), { ziel: AUTO, grenze: "Gezählt sind beendete Schichten. Wer abwesend war, zählt nicht mit." });
     },
   },
   "lohn-f5": {

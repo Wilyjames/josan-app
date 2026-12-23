@@ -3,6 +3,8 @@
 import { describe, it, expect } from "vitest";
 import { lohnZeilenAus, lohnAnomalien, pruefPunkte, beifahrerKopf } from "../../../lohn/pruefassistent.js";
 import { monate, SD, abschlussWelt } from "./_lohn.js";
+import { istFehltImMonat } from "../../../abschluss/offen.js";
+import { befundKarte } from "../../../zeitbefund/leser.js";
 import { pruefAntwort, abschlussOffen, vorschau } from "../pruefung.js";
 
 const HEUTE = "2026-12-27", M = monate(), A = abschlussWelt({ mehr: true }), offen = A.offenIm("2026-12");
@@ -45,4 +47,9 @@ describe("nicht gelesen n'est jamais « keine »", () => {
 });
 it("le montant d'une personne : refusé avec le chemin ; un ordre de planification : renvoyé au Wochenplan", () => {
   expect(F("Wie viel verdient Malik?")).toMatchObject({ titel: "Beträge einer Person nenne ich hier nicht.", ziel: { lohnSeg: "nachweis" } }); expect(F("Fülle die offenen Posten").ziel).toEqual({ view: "plan" });
+});
+it("fehlt = beendet, à l'heure de Berlin : la nuit qui court encore ne doit rien, la Schicht finie ce matin oui", () => {
+  const e = (id, von, bis, d) => ({ id, name: "Adel Muster", date: new Date(2026, 11, d, 12), von, bis, wirk: { zaehlt: true } }), einsaetze = [e("nacht", "22:00", "06:00", 22), e("frueh", "06:00", "14:00", 23)], befund = befundKarte({ ist: {} });
+  const um = (t) => istFehltImMonat({ einsaetze, befund, monat: "2026-12", jetztMs: Date.parse(t) }).map((x) => x.id);
+  expect(um("2026-12-23T02:00:00+01:00")).toEqual([]); expect(um("2026-12-23T07:00:00+01:00")).toEqual(["nacht"]); expect(um("2026-12-23T14:05:00+01:00")).toEqual(["nacht", "frueh"]);
 });

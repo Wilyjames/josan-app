@@ -5,10 +5,11 @@
 //  Une source absente rend `null` (« nicht gelesen »), jamais une liste vide. Aucun montant n'entre ici.
 // ============================================================
 import { clean } from "../../lib/format.js";
-import { monthKey, isoDay } from "../../lib/dates.js";
+import { monthKey, isoDay, berlinTag } from "../../lib/dates.js";
 import { niemandVorOrt } from "../../lib/woche.js";
 import { istUnentschieden, istStand } from "../zeitbefund/logic.js";
 import { nichtBestaetigt } from "./logic.js";
+import { schichtVorbei } from "../planenSmart/gemeinsam/bitte.js";
 
 /** Une Schicht ouverte : qui, quand, où, et de quoi ouvrir sa case du plan. */
 const schichtVon = (e, extra = {}) => ({ id: e.id, maId: clean(e.maId), name: clean(e.name), datum: e.date ? isoDay(e.date) : "", baustelle: clean(e.baustelle) || clean(e.kunde), kunde: clean(e.kunde), weekTag: e.weekTag || null, block: e.block ?? null, tag: e.tag ?? null, ...extra });
@@ -27,10 +28,12 @@ export function istOffenImMonat({ einsaetze = [], ist = null, monat }) {
   return imMonat(einsaetze, monat).filter((e) => ist[e.id] && istUnentschieden({ ist: ist[e.id], plan: { von: e.von, bis: e.bis } }))
     .map((e) => schichtVon(e, { von: clean(ist[e.id].von), bis: clean(ist[e.id].bis) })).sort(nachTag);
 }
-/** Fehlende Ist-Zeiten, bis gestern : la règle de Josan (`istStand`). Qui était absent ne doit pas d'heures. */
-export function istFehltImMonat({ einsaetze = [], befund = null, monat, heute = "" }) {
+/** Beendet, à l'heure de Berlin ; sans heure lisible, dès le lendemain. Une nuit qui court encore ne doit rien. */
+export const schichtBeendet = (datum, von, bis, jetztMs) => { const v = schichtVorbei(datum, von, bis, jetztMs); return v === null ? datum < berlinTag(new Date(jetztMs)) : v; };
+/** Fehlende Ist-Zeiten des beendeten Schichten : la règle de Josan (`istStand`). Qui était absent ne doit pas d'heures. */
+export function istFehltImMonat({ einsaetze = [], befund = null, monat, jetztMs }) {
   if (!befund || !befund.magazine || !befund.magazine.ist) return null;
-  return imMonat(einsaetze, monat).filter((e) => isoDay(e.date) < heute && !niemandVorOrt(e.status) && istStand(befund.fuerEinsatz(e)) === "fehlt").map((e) => schichtVon(e)).sort(nachTag);
+  return imMonat(einsaetze, monat).filter((e) => schichtBeendet(isoDay(e.date), e.von, e.bis, jetztMs) && !niemandVorOrt(e.status) && istStand(befund.fuerEinsatz(e)) === "fehlt").map((e) => schichtVon(e)).sort(nachTag);
 }
 
 const MIT_ZAHL = {
@@ -43,5 +46,5 @@ export const punktText = (p) => (MIT_ZAHL[p.id] ? `${p.offen} ${MIT_ZAHL[p.id][p
 export const PUNKT_ZIEL = Object.freeze({ bestaetigt: { view: "unbest" }, ist: { view: "cockpit" }, belege: { view: "fuel" }, ln: { view: "ln" }, kosten: { view: "statzuord" }, konstat: { view: "durchfuehrung" }, klaerung: { lohnSeg: "klaerung" } });
 
 /** Les trois listes d'un mois, d'un coup : { bestaetigung, istOffen, istFehlt }, chacune `null` quand sa source n'est pas lue. */
-export const offenImMonat = ({ einsaetze, monat, statusMap = null, ist = null, befund = null, heute = "" }) => ({
-  bestaetigung: unbestaetigteImMonat({ einsaetze, statusMap, monat }), istOffen: istOffenImMonat({ einsaetze, ist, monat }), istFehlt: istFehltImMonat({ einsaetze, befund, monat, heute }) });
+export const offenImMonat = ({ einsaetze, monat, statusMap = null, ist = null, befund = null, jetztMs }) => ({
+  bestaetigung: unbestaetigteImMonat({ einsaetze, statusMap, monat }), istOffen: istOffenImMonat({ einsaetze, ist, monat }), istFehlt: istFehltImMonat({ einsaetze, befund, monat, jetztMs }) });

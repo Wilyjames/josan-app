@@ -175,7 +175,7 @@ export function pruefAntwort(frage, welt) {
     const f = offen.istFehlt && nur(offen.istFehlt), o = nur(offen.istOffen || []), leute = nachPerson(f || [], sd), rest = o.length ? `${o.length} ${o.length === 1 ? "ist" : "sind"} noch nicht entschieden` : "";
     return antwort(kopfVon + (!f ? `Welche Ist-Zeiten fehlen, ist hier nicht gelesen${rest ? `; ${rest}` : ""}.` : f.length ? `${anz(f.length, "Ist-Zeit fehlt", "Ist-Zeiten fehlen")}${kopfVon ? "" : ` (${anz(leute.length, "Person", "Personen")})`}${rest ? `, ${rest}` : ""}` : rest ? `Es fehlen keine Ist-Zeiten, ${rest}` : "Es fehlen keine Ist-Zeiten."),
       [...(f || []).map((s) => schichtZeile(s.name, s)), ...o.map((s) => ({ text: `${schichtZeile(s.name, s).text}, gemeldet ${s.von}–${s.bis}, Entscheidung offen`, ziel: PUNKT_ZIEL.ist }))],
-      { bitte: leute.length ? { art: "ist", personen: leute } : null, hinweis: "Gezählt sind Schichten bis gestern. Wer abwesend war, zählt nicht mit.", ...(o.length ? { ziel: PUNKT_ZIEL.ist, knopf: "Ist-Zeiten entscheiden" } : {}) });
+      { bitte: leute.length ? { art: "ist", personen: leute } : null, hinweis: "Gezählt sind beendete Schichten. Wer abwesend war, zählt nicht mit.", ...(o.length ? { ziel: PUNKT_ZIEL.ist, knopf: "Ist-Zeiten entscheiden" } : {}) });
   }
   if (mehr && /\bblockier|\bpruf|\berklar|\bzeig|\bzuschlag|\bbetrag|\bvertrag/.test(n)) return mehr;
   const dm = /\b(\d{1,2})\.(\d{1,2})\b/.exec(n);
