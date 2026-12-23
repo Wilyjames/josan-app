@@ -7,7 +7,8 @@ un clic sur « Erneut versuchen » suffit. Aucune clé d'aujourd'hui ne redemand
 `netz:app_config_wache` évite une lecture sans session.
 
 **Ce que fait la clé** (`src/lib/startWiederholt.js`) : la même demande que « Erneut versuchen », toute seule. Toutes les 15 s la première minute, puis 30 s
-pendant deux minutes, puis chaque minute ; tout de suite au retour du réseau ou de la page, jamais deux demandes en moins de 10 s. Page cachée ou navigateur
+pendant deux minutes, puis chaque minute ; dans les 5 s au retour du réseau ou de la page, jamais deux demandes en moins de 10 s. Chaque demande est décalée au hasard de 0 à 5 s :
+cent appareils simulés, tombés ou revenus ensemble, font 25 demandes par seconde au plus (100 dans la première version, 602808c75f8). Page cachée ou navigateur
 hors ligne : rien. L'écran, « Erneut versuchen » et « Abmelden » ne bougent pas pendant la demande. Vaut pour les deux écrans de panne : profil non lu, session
 non lue. Une réponse du serveur (droit, session morte, trop de demandes) n'est jamais redemandée.
 
@@ -15,8 +16,8 @@ non lue. Une réponse du serveur (droit, session morte, trop de demandes) n'est 
 appareil ne connaît donc la clé qu'après une ouverture réussie depuis qu'elle est allumée. Rien à constater côté serveur.
 
 **Essayé à l'écran** (23.12, banc à base inventée, clés de la prod, 1440 et 390 ; serveur muet à l'ouverture, appareil sans profil retenu) :
-- profil non lu, serveur muet encore 20 s puis de retour : clé « an », l'app s'ouvre seule 14,3 s après le retour ; clé absente, l'écran reste (70 s attendues) ;
-- page cachée 50 s, ou navigateur hors ligne 40 s, serveur revenu : aucune demande ; dès la page visible ou « online », l'app s'ouvre en 3,9 à 5,3 s ;
+- profil non lu, serveur muet encore 20 s puis de retour : clé « an », l'app s'ouvre seule 14,3 s après le retour (11,2 à 14,8 s avec l'étalement) ; clé absente, l'écran reste (70 s attendues) ;
+- page cachée 50 s, ou navigateur hors ligne 40 s, serveur revenu : aucune demande ; dès la page visible ou « online », l'app s'ouvre en 5,8 à 8,5 s (3,9 à 5,3 s avant l'étalement) ;
 - les boutons restent, l'écran ne clignote pas, aucune déconnexion.
 
 **Ce que la clé ne règle pas** : l'écran « Die Sitzung ließ sich noch nicht laden » (jeton expiré, renouvellement sans réponse). Si la connexion casse ou si la
