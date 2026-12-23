@@ -588,7 +588,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
               <b>{q.name}</b>
               <small>{q.ablauf ? tt("gültig bis") + " " + anzeigeTag(q.ablauf) : tt("kein Ablaufdatum hinterlegt")}</small>
             </span>
-            <span className={"mx-mst " + c}>{lab}</span>
+            {!(c === "g" && pr && pr.status === "ungueltig") && <span className={"mx-mst " + c}>{lab}</span>}
             {pr && <span className={"mx-mst " + pr.c} data-anker="nachweis-pruefung">{tt(pr.lab)}</span>}
             {pr && pr.grund && <small className="mx-prof-sm">{tt("Verwaltung")}: {pr.grund}</small>}{folgen && nachweisFolgeText(folgen[q.id], { vorbei: dl != null && dl < 0 }) && <small className="mx-prof-sm" data-anker="ma-profil.nachweis-folge">{nachweisFolgeText(folgen[q.id], { vorbei: dl != null && dl < 0 })}</small>}
             {dateiNachreichenMoeglich(q, pr) && !nurLesen && <button type="button" className="mx-mini" onClick={() => { setNachId(q.id); if (refNach.current && typeof refNach.current.click === "function") refNach.current.click(); }}>{tt("Datei nachreichen")}</button>}   {/* M9 L5-v2 (30.11) · C40 : sous ma:nachreichen_unklar_1130, aussi sur une pièce « unklar » / « ungültig » (hier : seulement une ligne partie sans fichier) */}
@@ -843,7 +843,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
     </section>);
   const sFg = (
     <section className="mx-card mx-pfs" id="pf-fg" data-anker="mitarbeiter-fahrgemeinschaft" key="fg">
-      <Kopf n="gruppe" t={tt("MEINE FAHRGEMEINSCHAFT")} sub={tt("Mit wem du fährst, wann und wo ihr euch trefft. Absagen bitte MIT Grund — deine Schicht bleibt davon unberührt.")} />
+      <Kopf n="gruppe" t={tt("MEINE FAHRGEMEINSCHAFT")} sub={tt(fgMeine.length || nurLesen ? "Mit wem du fährst, wann und wo ihr euch trefft. Absagen bitte MIT Grund — deine Schicht bleibt davon unberührt." : "Mit wem du fährst, wann und wo ihr euch trefft. Du kannst nicht mitfahren? Schreib der Disposition im Team.")} />
       <div className="mx-pfs-b">
         {fgQ.isLoading ? <div className="mx-none">{tt("wird geladen …")}</div> : fgMeine.length ? fgMeine.map((f) => {
           const binFahrer = ich(f.fahrer), lebt = f.status === "Bestätigt" || f.status === "Problem";

@@ -30,7 +30,7 @@ import { nextShifts, weekEinsaetze } from "../../../lib/woche.js";
 import { schichtModell } from "../../../lib/planNachricht.js";
 import { isoDay } from "../../../lib/dates.js";
 import { ZU_ART } from "../../../lib/sakra-mappe.js";
-import { fgDerSchicht } from "../logic.js";
+import { fgDerSchicht } from "../logic.js"; import { schichtZuEnde } from "../../maDesign2/plan/vorbei.js";
 import { maKette, naechsterSchritt, ersteOffene, STAND_WORT, NICHT_BEKANNT } from "../maKette.js";
 import { useFuhrpark } from "../../fuhrpark/hooks.js";
 import { meinFahrzeug, fuehrerscheinStatus } from "../../fuhrpark/logic.js";
@@ -116,7 +116,8 @@ export function useMaKetteDaten({ q, name, zeit, lage, zurUnterschrift, aushaeng
   let schicht, e = null;
   if (!daten || !Array.isArray(daten.weeks)) schicht = undefined;
   else {
-    e = (eigeneEinsaetze(nextShifts(daten, name, zeit) || [], meId) || []).find((x) => x && x.start instanceof Date && isoDay(x.start) >= heute) || null;
+    // MA-1 (23.12) : la Schicht d'aujourd'hui jusqu'à sa vraie fin, la nuit comprise (avant : dès 6 h après le début, « Stand für » passait à demain).
+    e = (eigeneEinsaetze(nextShifts(daten, name, new Date(zeit.getTime() - 18 * 36e5)) || [], meId) || []).find((x) => x && x.start instanceof Date && !schichtZuEnde(x, { monday: x.monday }, zeit)) || null;
     // La carte du Plan (schichtModell) : qui conduit (« du », ou le collègue) et le matériel de la Schicht ce jour-là.
     const woche = e ? daten.weeks.find((w) => w && w.tag === e.weekTag) || null : null;
     let sm = null;

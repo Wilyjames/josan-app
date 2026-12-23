@@ -26,7 +26,7 @@
 //  tel et il ne compte pas comme une tâche ouverte : il compte comme une
 //  source qui n'a pas répondu, et l'espace le dit avec ses mots.
 // ============================================================
-import { entscheidungenFuer, ENTSCHEIDUNG_REGELN, zielFuer, regelVon } from "../../lib/entscheidungen.js";
+import { entscheidungenFuer, ENTSCHEIDUNG_REGELN, zielFuer, regelVon, regelkreisLesen } from "../../lib/entscheidungen.js";
 import { ansichtenVon } from "../../lib/roles.js";
 
 /** Les six espaces fonctionnels du §8 du concept, dans son ordre, avec les
@@ -202,6 +202,12 @@ export function qmLage(welt, { profil = "qm" } = {}) {
     else ausserhalb.push(e);
   }
 
+  // A2-TERRAIN 1223 — UN FAIT MESURÉ QUI VA À UN AUTRE N'EST PAS « RIEN ». Le catalogue du Zwilling donne des règles
+  //  (Nachweis, Einweisung …) à d'autres profils ; la file de la QM ne les porte plus, et l'écran écrivait « Gelesen:
+  //  … nichts offen » avec un Schein expiré planifié. `regelkreisLesen` dit par règle : à ce profil ? mesurée ? combien ?
+  const lesung = regelkreisLesen(prof, QM_RAEUME.flatMap((r) => r.regeln), welt);
+  const beiAnderen = (regeln) => regeln.reduce((n, g) => n + (lesung[g] && !lesung[g].gibt && lesung[g].faelle ? lesung[g].faelle : 0), 0);
+
   const raeume = QM_RAEUME.map((r) => {
     const fakten = parRaum.get(r.code) || [];
     // L'espace de la qualité des données prend les sources muettes : elles
@@ -237,6 +243,7 @@ export function qmLage(welt, { profil = "qm" } = {}) {
       // Le compte des faits OUVERTS. Un inconnu n'y entre pas : il a sa propre
       // ligne, parce qu'une source qui se tait n'est pas une tâche faite.
       offen: faelle(fakten),
+      beiAnderen: beiAnderen(r.regeln),
       ungemessen: stummeHier.length,
     };
   });
@@ -263,6 +270,7 @@ export function qmLage(welt, { profil = "qm" } = {}) {
       code: p.code, wort: p.wort, satz: p.satz,
       raeume: inhalt,
       offen,
+      beiAnderen: beiAnderen(QM_RAEUME.flatMap((r) => r.regeln).filter((g) => phaseVonRegel(g) === p.code)),
       // Le fait le plus grave de la phase, pour que l'écran montre QUOI et
       // non seulement COMBIEN. `schwere` vient de la règle, comme partout.
       dringend: inhalt.flatMap((r) => r.fakten)

@@ -60,4 +60,12 @@ describe("Urlaubskonto · Kontojahr wechseln", () => {
     await tippe(feld("Genommen"), "8"); await speichern();
     expect([lies().jahr, lies().genommen, lies().genommenJahre["2026"]]).toEqual([2027, 8, 4]);
   });
+  it("negativer Übertrag (urlaub:uebertrag_minus_1223) : die Liste sagt « im Voraus genommen »", async () => {
+    const { jahresregelSetzen, UEBERTRAG_MINUS } = await import("../urlaubJahresregeln.js"); const j = new Date().getFullYear();
+    try {
+      jahresregelSetzen(UEBERTRAG_MINUS, true); await oeffnen({ anspruch: 24, genommen: 0, uebertrag: -2, jahr: j }); await druecke("✕");
+      expect(text(finden(baum, "data-anker", "urlaub-uebertrag")[0])).toBe("-2im Voraus genommen");
+      jahresregelSetzen(UEBERTRAG_MINUS, false); await neu(); expect(text(finden(baum, "data-anker", "urlaub-uebertrag")[0])).toBe("-2");
+    } finally { jahresregelSetzen(UEBERTRAG_MINUS, null); }
+  });
 });

@@ -636,7 +636,7 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
                         <td className="tnum" data-label={tt("Monat")}>{datumDe(z.monat)}</td><td className="r tnum" data-label={tt("Soll")}>{euro(z.soll)}</td>
                         <td className="r tnum" data-label={tt("Bezahlt")}>{z.ist ? euro(z.ist) : "—"}</td>
                         <td data-label={tt("Stand")}><span className={"wchip " + (z.status === "bezahlt" ? "green" : z.status === "teilweise" ? "amber" : "red")}>
-                          {tt(z.status)}</span></td>
+                          {tt(z.status)}</span>{z.ist - z.soll >= 0.01 ? <span className="wchip amber">{euro(z.ist - z.soll)} {tt("zu viel")}</span> : null}</td>
                       </tr>))}
                   </tbody></table>
                 </div>}
@@ -648,7 +648,7 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
                       {/* 04.09.2026, R6 : de l'ARGENT ENCAISSÉ. Le rôle décide,
                           le motif est Pflicht, le mois clos refuse. */}
                       {darfIchSchreiben &&
-                      <button className="edp-del no-print" style={{ marginLeft: 4 }}
+                      <button aria-label={tt("Zahlung löschen — Grund ist Pflicht")} className="edp-del no-print" style={{ marginLeft: 4 }}
                         title={tt("Zahlung löschen — Grund ist Pflicht")}
                         onClick={async () => {
                           const a = await frage({ titel: tt("Zahlung löschen — warum? (Pflicht, bleibt im Verlauf)"),

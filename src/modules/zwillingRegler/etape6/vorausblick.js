@@ -16,6 +16,8 @@ export const ZU_WENIG_VERLAUF = "zu_wenig_verlauf";
 /** Les 4 prochaines KW : besoin, capacité, déficit ; null zeilen → nicht gemessen. */
 export function abdeckung4Wochen(bedarf, wochen = 4) {
   if (!bedarf || !Array.isArray(bedarf.zeilen)) return { stand: NICHT_GEMESSEN, wochen: [] };
+  // R8 (23.12.2026) : le jugement médical manque pour TOUT le monde (droit, réponse en route, panne) : aucun nombre juste n'existe.
+  if (bedarf.stand && bedarf.stand.medizin) return { stand: NICHT_GEMESSEN, grund: bedarf.stand.medizin, wochen: [] };
   const m = new Map();
   for (const z of bedarf.zeilen) {
     const k = `${z.isoJahr || ""}-${String(z.kw).padStart(2, "0")}`;

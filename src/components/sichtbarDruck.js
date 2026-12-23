@@ -15,7 +15,7 @@
 //  mise en page d'impression. Un bloc posé ainsi monte ses lignes avec le
 //  drapeau déjà levé (`druckLaeuft()`), donc entières, dans le même passage.
 // ============================================================
-import { flushSync } from "react-dom";
+import { flushSync } from "react-dom"; import { druckStilEinsetzen } from "../styles/druck1223.js";   // le papier : posé au premier « Drucken »
 
 let druckt = false;
 const aufrufe = new Set();
@@ -33,6 +33,7 @@ function themaZurueck() {
 
 if (typeof window !== "undefined" && typeof window.addEventListener === "function") {
   window.addEventListener("beforeprint", () => {
+    druckStilEinsetzen();
     try { const r = document.documentElement; if (r.dataset.theme === "dark") { themaVorDruck = "dark"; r.dataset.theme = "light"; } } catch { /* sans document : rien à poser */ }
     druckt = true;
     const alle = [...aufrufe];

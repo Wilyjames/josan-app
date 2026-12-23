@@ -41,7 +41,7 @@ export default function LohnEinstellungen({ sd, konfig = null, einsaetze = [], i
   const versionen = useMemo(() => (Array.isArray(versionenQ.data) ? versionenQ.data : []), [versionenQ.data]);
   const abschluesse = abschlussQ.data || {};
   const ersterOffen = ersterOffenerMonat(abschluesse);
-  const monat = ersterOffen || heuteIso().slice(0, 7);
+  const monat = heuteIso().slice(0, 7);   // A5 (23.12) : « Wert, der HEUTE gilt ». Le premier mois ouvert reste la borne d'un changement (min, gueltigAb), pas le mois montré : sans clôture il était un an en arrière et un réglage en vigueur se lisait « Standard »
   const gefallen = !!useLeseFehler([LOHN_EINSTELLUNGEN_KEY]) || versionenQ.isError; const gelesen = !gefallen && versionenQ.data !== undefined;   // 23.12 : « Standard » ne se dit que si les versions ont été LUES
   const darf = darfLohnEinstellungen(drole) && gelesen;
   const [nurGeaendert, setNurGeaendert] = useState(false);

@@ -260,6 +260,18 @@ function kompassFuer(welt, schichten, name) {
   return { gelesen, punkte: gelesen ? [...punkte.values()] : [] };
 }
 
+/** MA-1 (23.12) : le même Nachweis tenu deux fois (la Qualifikation ET la pièce de la Verwaltung : même nom, même date) compte une fois ;
+ *  avant : « 2 Nachweise erneuern » pour un seul SiPo-Schein. Sans nom ou sans date, rien n'est rapproché. */
+export function jeStueckEinmal(liste) {
+  const da = new Map(), aus = [];
+  for (const d of liste) {
+    const s = (d && d.stueck) || {}, k = txt(s.name) && txt(s.gueltigBis) ? `${txt(s.name).toLowerCase()}|${txt(s.gueltigBis).slice(0, 10)}` : null;
+    if (k && da.has(k)) { const i = da.get(k); if (((d.schichten || []).length) > ((aus[i].schichten || []).length)) aus[i] = d; continue; }
+    if (k) da.set(k, aus.length);
+    aus.push(d);
+  }
+  return aus;
+}
 /** Les pièces qui ne seront plus valables à la fin de l'horizon : expirées,
  *  ou dont la fin de validité tombe avant `bis`. Une date illisible n'est
  *  pas « valable » : elle reste à vérifier, et elle compte. */
@@ -280,5 +292,5 @@ function nachweiseBis(meine, bis) {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(g)) return true;
     return g <= bis;
   });
-  return { gelesen: true, liste };
+  return { gelesen: true, liste: jeStueckEinmal(liste) };
 }

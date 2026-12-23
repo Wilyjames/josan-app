@@ -225,6 +225,7 @@ const DYNAMISCHE_STELLEN = [
   // 16.10.2026 (BUGS-947) : le magasin hors ligne du LN (platteLesen/
   //  platteLoeschen) lit et retire par la clef de son appelant — lu, sain.
   "lib/unterwegs-mappe.js  key",
+  "lib/warteliste.js  vor + uid",   // MA-TELEFON 23.12.2026 : `vor` est l’un des deux préfixes nommés au sammler (Schaden, Kanal), `uid` la session
   // 01.10.2026 · L6 — regardé à la main : `platteLesen`, `platteSchreiben` et
   // `platteLoeschen` ne reçoivent que les trois clés UNTERWEGS_* de
   // lib/geraete-schluessel.js, toutes sous le préfixe admis « unterwegs: ».
