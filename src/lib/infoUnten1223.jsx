@@ -18,25 +18,25 @@ import { schalterAn } from "./schalterKarte.js";
 export const INFO_UNTEN = "css:info_unten_1223";
 export const infoUntenAn = () => { try { return schalterAn(INFO_UNTEN) === true; } catch { return false; } };
 
-const P = '.content .dispo-plan[data-anker="plan"]', Z = '[data-anker^="zwilling."]', S = ".kf-lt.stk";
+const P = '.content .dispo-plan[data-anker="plan"]', Z = '[data-anker^="zwilling."]', S = ".kf-lt.stk", N = `:is(${S}+${S},${S}+.iu-ort+${S})`;
 const BANNER = '.geld-banner:not(.gb-fokus,[style*="dashed"],[data-anker="plan.senden-zeile"])';
 
 export const infoUntenCss = () => `@media screen and (min-width:1024px){
 ${P}>.pa2{order:1}
 ${P}>:is(${BANNER},.dist-korr,.card.ja,.v2e){order:2}
 ${P}>:is([data-anker="zwilling.woche"],[data-anker="zwilling.impakt"],[data-anker="autopilot.planung"]){order:3}
-.content:has(>${S}+.iu-ort+${S}){display:flex;flex-direction:column}
-.content>${S}:has(+.iu-ort+${S}){order:1}
-.content:has(>${S}+.iu-ort+${S})>${Z}{order:2}
-.content:has(>${S}+.iu-ort+${S})>[data-anker="josan-band-ende"]{order:3}
+.content:has(>${N}){display:flex;flex-direction:column}
+.content>${S}:has(+${S},+.iu-ort+${S}){order:1}
+.content:has(>${N})>${Z}{order:2}
+.content:has(>${N})>[data-anker="josan-band-ende"]{order:3}
 .content :is([data-anker="statistik.wirtschaft"],.co-finanzen,.rf-dispo-postfach){display:flex;flex-direction:column}
 .content :is([data-anker="statistik.wirtschaft"],.co-finanzen,.rf-dispo-postfach)>${Z}{order:1;margin-top:var(--sp-4)}
-.content>${S}+.iu-ort+${S}>.sec>.sec-b:has(>.st-period){display:flex;flex-direction:column}
-.content>${S}+.iu-ort+${S}>.sec>.sec-b:has(>.st-period)>:is(.hint,details,.st-pausch,.st-fuelchips){order:1;flex:none}}
+.content>${N}>.sec>.sec-b:has(>.st-period){display:flex;flex-direction:column}
+.content>${N}>.sec>.sec-b:has(>.st-period)>:is(.hint,details,.st-pausch,.st-fuelchips){order:1;flex:none}}
 @media screen and (min-width:768px){.content>.rf-komm-wa{display:flex;flex-direction:column}
 .content>.rf-komm-wa>${Z}{order:1;margin-top:var(--sp-4)}}
 .iu-ort{display:none}
-@media screen and (min-width:1024px){.iu-ort{display:block}}
+@media screen and (min-width:1024px){.iu-ort{display:block;min-height:3.25rem}}
 .iu-zeile{display:flex;flex-wrap:wrap;align-items:center;gap:0 var(--sp-4);margin:0 0 var(--sp-2);font-size:var(--t-klein);color:var(--tx-muted)}
 .iu-zeile>button{min-height:2.75rem;padding:0;border:0;background:none;font:inherit;font-weight:600;color:var(--tinte);cursor:pointer}
 .iu-zeile>button:hover{text-decoration:underline}`;
@@ -63,10 +63,10 @@ function Zeile() {
       if (f.e.previousSibling !== host) f.e.parentNode.insertBefore(host, f.e);
       setZiele((alt) => (alt.map((z) => z[0]).join() === f.ziele.map((z) => z[0]).join() ? alt : f.ziele));
     };
-    setzen(); let bild = 0;
-    const mo = typeof MutationObserver === "function" ? new MutationObserver(() => { if (!bild) bild = requestAnimationFrame(() => { bild = 0; setzen(); }); }) : null;
+    setzen();
+    const mo = typeof MutationObserver === "function" ? new MutationObserver(setzen) : null;   // avant l'image, pas après : la ligne ne pousse rien
     if (mo) mo.observe(wurzel, { childList: true, subtree: true });
-    return () => { if (mo) mo.disconnect(); cancelAnimationFrame(bild); host.remove(); };
+    return () => { if (mo) mo.disconnect(); host.remove(); };
   }, []);
   return <><span ref={anker} hidden />{ort && ziele.length ? createPortal(
     <div className="iu-zeile" data-anker="info-unten.zeile"><span>{tt("Weiter unten")}:</span>
