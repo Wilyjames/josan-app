@@ -1,7 +1,7 @@
 // ============================================================
 //  C2-ANSCHLUSS-MITTEL · 23.12.2026 — WAS DIE APP VON EINER PERSON WEISS UND DIE STADT NICHT ZEIGTE : Vertragsstunden, Urlaub, PSA.
 //  Relevé ANSCHLUSS-1223 (lignes 9, « Urlaub », « PSA ») : 59 personnes avec un contrat, 17 comptes de congé, 17 PSA confirmées, 0 sur les cartes.
-//  Aucune règle ici : les heures du contrat (lohn/vertragsWochen.js, la règle du Stundenkonto et du Wochenplan), le reste de congé
+//  Aucune règle ici : les heures du contrat (lib/vertragsWochen.js, la règle du Stundenkonto et du Wochenplan), le reste de congé
 //  (abwesenheit/resturlaub.js, la colonne de l'écran Abwesenheiten), la confirmation de PSA (state:psaq, posée dans l'app du Mitarbeiter).
 //  LES DROITS sont ceux de l'app : sans le droit, la valeur n'est pas lue et la ligne dit « zu » (« für dein Profil nicht freigegeben »).
 //  Quatre réponses, jamais mélangées : « da » (la valeur), « leer » (rien d'écrit dans l'app), « zu » (pas ce profil), « ng » (lecture tombée).
@@ -54,7 +54,7 @@ export function personalAus(weeks, { sd, urlaub = null, psaq = null, darf, heute
 
 /** Le droit et le reste d'une personne, par les fonctions des deux écrans qui les montrent. */
 async function regelnLaden() {
-  const [V, R, U, F, S] = await Promise.all([import("../../lohn/vertragsWochen.js"), import("../../abwesenheit/resturlaub.js"), import("../../verwaltung/logic.js"), import("../../verwaltung/urlaubSaisieFest.js"), import("../../../lib/vertrag.js")]);
+  const [V, R, U, F, S] = await Promise.all([import("../../../lib/vertragsWochen.js"), import("../../abwesenheit/resturlaub.js"), import("../../verwaltung/logic.js"), import("../../verwaltung/urlaubSaisieFest.js"), import("../../../lib/vertrag.js")]);
   const G = await import("../../../lib/urlaubRegel.js");
   return {
     vertragsWochenstunden: V.vertragsWochenstunden,
