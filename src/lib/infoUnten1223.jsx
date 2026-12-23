@@ -55,7 +55,8 @@ export const ORTE = [
     ["Alarme", `.content>${S} .sec:has([data-anker="statistiker-alarme"])`], ["Baustellen-Pilotage", `.content>${S} .sec:has([data-baustelle])`], ["Hinweise", `.content>${S}+.iu-ort+${S}>.sec>.sec-b>.st-period~.hint`]]],
 ];
 const finde = (wo) => { for (const [vor, ziele] of ORTE) { const e = wo.querySelector(vor); if (e) return { e, ziele: ziele.filter(([, z]) => wo.querySelector(z)) }; } return null; };
-const hin = (sel) => { const e = document.querySelector(sel); if (!e) return; if (!e.hasAttribute("tabindex")) e.tabIndex = -1; e.scrollIntoView({ block: "center" }); e.focus({ preventScroll: true }); };
+const hin = (sel) => { const e = document.querySelector(sel); if (!e) return; e.scrollIntoView({ block: "center" }); const f = e.querySelector(".ja-inp") || e;   // la question à Josan : son champ (la carte se réveille au focus et le garde)
+  if (f === e && !e.hasAttribute("tabindex")) e.tabIndex = -1; f.focus({ preventScroll: true }); };
 
 function Zeile() {
   const anker = useRef(null), [ort, setOrt] = useState(null), [ziele, setZiele] = useState([]);
