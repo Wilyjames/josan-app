@@ -17,6 +17,12 @@ export function vorlageLegen(v) {
 export const vorlageSehen = () => VORLAGE;
 export const vorlageWeg = () => { VORLAGE = null; };
 
+/** « Nachfassen » depuis la ville : le numéro du cas seulement. La QM-Übersicht le retrouve dans SA liste : ni destinataire ni texte ne viennent de la page. */
+let NACHFASS = null;
+export const nachfassLegen = (id) => (NACHFASS = s(id).slice(0, 220) || null);
+export const nachfassSehen = () => NACHFASS;
+export const nachfassWeg = () => { NACHFASS = null; };
+
 /** Ce que la feuille montre au départ. La Baustelle n'est choisie que si la liste la connaît ; sinon la chose est écrite, jamais une Baustelle devinée. */
 export function felderAus(v, baustellen = []) {
   if (!v) return { herkunft: "", zielArt: "baustelle", zielId: "", titel: "", beschreibung: "" };

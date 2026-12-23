@@ -6,14 +6,15 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { _readFromFuerBank } from "../../../data/backendFlag.js";
 import { NK_QK } from "../../../lib/audit/nichtkonformitaeten.js";
 import { gesteOeffnen, gestenAnschliessen } from "../../planspielFassung/direkt/gesten/anschluss.js";
-import { felderAus, QM_AN_MARKE, vorlageLegen, vorlageSehen, vorlageWeg } from "../abweichungVorlage.js";
+import { felderAus, nachfassSehen, nachfassWeg, QM_AN_MARKE, vorlageLegen, vorlageSehen, vorlageWeg } from "../abweichungVorlage.js";
+import { nachfassGlocken, nachfassMeldung } from "../nachfassen.js";
 import NkRegister from "../components/NkRegister.jsx";
 import QmUebersicht from "../components/QmUebersicht.jsx";
 import { QmTafelSicht } from "../components/QmTafel.jsx";
 import { qmInfoAn, QM_INFO_SCHALTER } from "../qmInfo.js";
 import { qmLeitwerk } from "../qmLeitwerk.js";
 import { qmLage } from "../qmLage.js";
-import { vorlageVon, zeileVon } from "../qmTafel.js";
+import { nachfassBlatt, nachfassVon, vorlageVon, zeileVon } from "../qmTafel.js";
 
 const fehlt = vi.hoisted(() => ({ noch: false }));
 vi.mock("../../zwillingZustand/zustand.js", async (orig) => ({ ...(await orig()), zustandFehltNoch: (ids) => (fehlt.noch && ids.length > 0 ? "unterwegs" : false) }));
@@ -57,7 +58,7 @@ describe("la QM-Übersicht", () => {
 describe("« Als Abweichung festhalten »", () => {
   const B = [{ id: "Probeheim Strecke", name: "Probeheim Strecke" }], fall = qmLeitwerk(DATEI, { heute: HEUTE }).teile[0].faelle[0];
   it("depuis chaque cas sauf une Abweichung ; jamais le nom de la personne", () => {
-    expect(zeileVon(fall, HEUTE).auch.geste).toBe("Als Abweichung festhalten"); expect(JSON.stringify(vorlageVon(fall))).not.toContain("Demowski");
+    expect(zeileVon(fall, HEUTE).auch.map((x) => x.geste)).toEqual(["Als Abweichung festhalten"]); expect(JSON.stringify(vorlageVon(fall))).not.toContain("Demowski");
     const e = { ...fall, wer: "qm" }; expect([zeileVon(e, HEUTE).warumDu, zeileVon(e, HEUTE, "chefin").warumDu]).toEqual(["Dran bist du.", "Dran ist Qualitätsmanagement."]);
     const nk = qmLeitwerk([], { heute: HEUTE, abweichungen: [{ id: "x", titel: "Absperrung", erfasstAm: "2026-12-20T08:00:00Z", ziel: { art: "baustelle", id: "Ort 1" } }] }).teile.find((t) => t.teil === 3).faelle[0]; expect(zeileVon(nk, HEUTE).auch).toBe(undefined); expect(zeileVon(nk, HEUTE).such).toEqual(["nk:x"]);
   });
@@ -78,4 +79,20 @@ describe("« Als Abweichung festhalten »", () => {
     gestenAnschliessen({ rahmen: () => null, fenster }); expect(m.has(QM_AN_MARKE)).toBe(false);
     _readFromFuerBank({ [QM_INFO_SCHALTER]: "an" }); gestenAnschliessen({ rahmen: () => null, fenster }); expect(m.get(QM_AN_MARKE)).toBe("1");
   });
+});
+
+describe("« Bei … nachfassen »", () => {
+  const fall = { ...qmLeitwerk(DATEI, { heute: HEUTE }).teile[0].faelle[0], wer: "verwaltung" };
+  it("seulement chez un autre profil, et avec le droit", () => {
+    const g = (f, p, n) => zeileVon(f, HEUTE, p, n).auch.map((x) => x.geste); expect(g(fall, "qm", () => {})[0]).toBe("Bei Verwaltung nachfassen"); expect(g(fall, "qm", null)).toHaveLength(1); expect(g({ ...fall, wer: "qm" }, "qm", () => {})).toHaveLength(1); expect(g(fall, "verwaltung", () => {})).toHaveLength(1);
+  });
+  it("la Glocke va au profil responsable, avec la sorte et le lieu, jamais la personne ; un profil inconnu ou le QM : rien", () => {
+    const m = nachfassMeldung({ ...nachfassVon(fall), autor: "QM", ts: "x" }), [n] = nachfassGlocken(m); expect(m.rollen).toEqual(["verwaltung"]); expect(n.an).toBe("dispo:verwaltung"); expect(n.titel).toBe("Nachfassen: Nachweis fehlt vor der Schicht"); expect(n.text).toContain("Probeheim Strecke"); expect(JSON.stringify(m)).not.toContain("Demowski"); expect(n.ziel.view).toBeTruthy();
+    for (const wer of ["qm", "niemand", ""]) expect(nachfassMeldung({ ...nachfassVon(fall), wer })).toBe(null);
+  });
+  it("la ville ne donne que le numéro du cas", () => {
+    const hand = () => ({ weeks: [], ziel: () => true }); expect(gesteOeffnen({ pfad: "/qmcockpit", qm: { tun: "nachfassen", fall: fall.id, wer: "master", titel: "fremd" } }, {}, hand)).toBe(""); expect(nachfassSehen()).toBe(fall.id); nachfassWeg();
+    expect(gesteOeffnen({ pfad: "/qmcockpit", qm: { tun: "nachfassen" } }, {}, hand)).toBe("ziel_ungueltig");
+  });
+  it("la feuille demande un Ja et dit le dernier rappel", () => { const b = nachfassBlatt(fall, "2026-12-22T13:05:00Z"); expect(b).toMatchObject({ was: "Bei Verwaltung nachfassen?", geste: "Jetzt erinnern" }); expect(b.warumDu).toContain("Zuletzt erinnert am 22.12.2026, 14:05 Uhr."); expect(nachfassBlatt(fall, "").warumDu).not.toContain("Zuletzt"); });
 });

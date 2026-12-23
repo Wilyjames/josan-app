@@ -177,6 +177,7 @@ export const ERLAUBTE_PREFIXE = [
   "josan-planspiel-fahrt-an",            // « 1 » : l'app écoute ; rien d'autre, ôté en partant (fahrt/vertrag.js, FahrtEmpfang.jsx)
   "josan-planspiel-vorlieben-an",        // « 1 » : l'app écoute les préférences ; rien d'autre, ôté en partant (vorlieben/vertrag.js, VorliebenEmpfang.jsx)
   "josan-planspiel-einstellen",          // « Einstellen » : des réglages, dix minutes au plus ; « …-an » = « 1 » (regeln/vertrag.js)
+  "josan-planspiel-qm-an",               // « 1 » : l'app sait ouvrir « Abweichung » et « Nachfassen » pour la ville du QM ; rien d'autre, ôté en partant (gesten/anschluss.js)
   "josan-planspiel-stopp",               // « …-an » = « 1 » : l'app écoute le Stopp d'un Bereich ; rien d'autre, ôté en partant (stopp/vertrag.js, StoppEmpfang.jsx)
   "josan-planspiel-projekt",             // « Als Projekt vorbereiten » : le choix, dix minutes au plus ; « …-an » = « 1 » (projekt/vertrag.js)
   "josan-planspiel-fahrt-an",            // « 1 » : l'app répond à « Passen die Vorschläge noch? » ; rien d'autre (fahrt/vertrag.js)

@@ -95,7 +95,7 @@ const _roh = {
 
   /** POINTER une demande ouverte. Rend la cloche à envoyer et le nouveau
    *  dernier regard. N'écrit RIEN dans la demande — voir l'en-tête. */
-  async nachfassen({ art, refId, werkstunden = null, jetzt = null } = {}) {
+  async nachfassen({ art, refId, werkstunden = null, jetzt = null, wer = null, titel = "", ort = "", view = "" } = {}) {
     const a = clean(art), r = clean(refId);
     if (!a || !r) throw new Error("Nachfassen ohne Anfrage");
     const schluessel = nachfassId(a, r);
@@ -104,7 +104,7 @@ const _roh = {
     // R3.3 (Inhaber, Etappe 2 point 4) : le rang de la relance, lu au magasin.
     const vor = eintraege[schluessel];
     const vorNummer = vor ? (Number.isInteger(vor.nummer) && vor.nummer > 0 ? vor.nummer : 1) : 0;
-    const meldung = nachfassMeldung({ art: a, refId: r, werkstunden, nummer: vorNummer + 1,
+    const meldung = nachfassMeldung({ art: a, refId: r, wer, titel, ort, view, werkstunden, nummer: vorNummer + 1,
       autor: (verlaufAkteur() || {}).name || "", ts: jetzt || new Date().toISOString() });
     if (!meldung) throw new Error("Nachfassen: unbekannte Warteschlange „" + a + "“");
     // LE SECOND CLIC EST RECONNU ET RENDU, SANS RIEN ÉCRIRE. La garde teste un CHAMP du regard relu (son ts), et non son absence.
