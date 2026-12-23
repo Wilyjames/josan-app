@@ -13,14 +13,14 @@ KERNQ=[z.strip()[1:].strip() for z in r('reihenfolge.txt').split('\n') if z.star
 REIHE=[f for f in REIHE if not f.startswith('!')]
 CSS=''.join(r(f[len(D):]) for f in sorted(glob.glob(D+'stil-*.css')) if not f.endswith('stil-neu.css'))
 ZUS={os.path.basename(f)[7:-5]:json.loads(open(f,encoding='utf-8').read()) for f in sorted(glob.glob(D+'echt/bau/zusatz-*.json'))}
-open(D+'echt/bau/zusatz.json','w',encoding='utf-8').write(json.dumps(ZUS,ensure_ascii=False,separators=(',',':')))
 if 'vorab' in ZUS:
     hh=hashlib.sha256(open(D+'kern/kern.js','rb').read()+open(D+'rechner.js','rb').read()+open(D+'echt/bau/zusatz-kern.json','rb').read()).hexdigest()[:16]
-    if ZUS['vorab'].get('#')!=hh: print('ACHTUNG: Der Ausgangsstand (zusatz-vorab.json) ist älter als der Rechner. Neu rechnen: node kern/vorab.mjs')
+    if ZUS['vorab'].get('#')!=hh: print('ACHTUNG: Der Ausgangsstand (zusatz-vorab.json) ist älter als der Rechner und bleibt draußen: Die Seite rechnet ihn selbst.'); del ZUS['vorab'] # alte Ergebnisse haben andere Felder: Sie zeigten „0 Std. offen“
+open(D+'echt/bau/zusatz.json','w',encoding='utf-8').write(json.dumps(ZUS,ensure_ascii=False,separators=(',',':')))
 d1,n1=pack('echt/bau/haeuser.json'); d2,n2=pack('echt/bau/rest.json'); d3,n3=pack('echt/bau/zusatz.json')
 st=json.loads(r('maq/stadt.json'))
 st={k:{q:v[q] for q in('x','y','aa','hh','f','art','name','links','reihe') if v.get(q) is not None} for k,v in st.items()}
-GLOB='KLAR GESTEN faelleVon hatFall BETR EINST EINAPP STOPPAPP ANTWAPP WER abhaengig rangGrund entscheidungsKarte NACHWEIS std stdM komma zahl uhrM szene ALT GERECHNET MZ ZIELE AN R PROT NEHMEN KOSTEN RECHNER KERN ZUSATZ RF KOMB ZIEL zielSchritte fallGleich NM FZN S PROFIL FALL FAKT HAUS OBJ BS MA O NAM TAGL DATEN REST SUCHL PRUEF MOTOR ALLE BHF BRK profil faelle fallSetzen malen oeffnen act modus ortOeffnen zumDing lage flug schritt stufe F hausZustand opts KOMB HALT WOLIEGT EIN unter kopf innen'.split()
+GLOB='WW PROJEKTVOR KLAR GESTEN faelleVon hatFall BETR EINST EINAPP STOPPAPP ANTWAPP WER abhaengig rangGrund entscheidungsKarte NACHWEIS std stdM komma zahl uhrM szene ALT GERECHNET MZ ZIELE AN R PROT NEHMEN KOSTEN RECHNER KERN ZUSATZ RF KOMB ZIEL zielSchritte fallGleich NM FZN S PROFIL FALL FAKT HAUS OBJ BS MA O NAM TAGL DATEN REST SUCHL PRUEF MOTOR ALLE BHF BRK profil faelle fallSetzen malen oeffnen act modus ortOeffnen zumDing lage flug schritt stufe F hausZustand opts KOMB HALT WOLIEGT EIN unter kopf innen'.split()
 js='\n'.join(['(async()=>{',
  # die Daten sind gepackt; der Browser packt sie selbst aus, ganz ohne Netz
  '''const auspacken=b=>{let aus=new Uint8Array(1<<22),n=0,pos=0,bit=0,voll=0;const hole=k=>{while(voll<k){bit|=b[pos++]<<voll;voll+=8}const v=bit&((1<<k)-1);bit>>>=k;voll-=k;return v},platz=k=>{if(n+k>aus.length){const g=new Uint8Array(aus.length*2);g.set(aus);aus=g}},baum=l=>{const z=new Uint16Array(16),o=new Uint16Array(16),s=new Uint16Array(l.length);for(const x of l)z[x]++;z[0]=0;for(let i=1;i<16;i++)o[i]=o[i-1]+z[i-1];for(let i=0;i<l.length;i++)if(l[i])s[o[l[i]]++]=i;return{z,s}},lies=t=>{let c=0,f=0,i=0;for(let k=1;k<16;k++){c|=hole(1);const z=t.z[k];if(c-z<f)return t.s[i+(c-f)];i+=z;f+=z;f<<=1;c<<=1}throw new Error('Daten')};

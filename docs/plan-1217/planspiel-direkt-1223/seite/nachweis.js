@@ -10,7 +10,7 @@ const NACHWEIS = (() => {
     const d = w.lage.d, T = NEHMEN.wocheTeil(w), ang = T.ang, nm = T.nm, ver = T.ver, ohne = T.ohne, t = new Date(), jetzt = ZUSATZ.kern.jetzt;
     const bedOffen = AN.genommen.flatMap(g => (g.verfallen ? [] : NEHMEN.lage(g).offen.map(c => ({ g, c }))));
     const offene = w.woche.filter(z => z.off > 0).sort((a, b) => a.von - b.von), naechste = offene.find(z => z.von > jetzt), warten = AN.genommen.flatMap(g => (g.verfallen ? [] : g.per.filter(q => q.stand === 'wartet').map(q => ({ g, q }))));
-    const annahmen = [...['ab', 'aus', 'fz'].flatMap(a => Object.keys(AN[a]).map(i => AN.text(a, +i))), ...AN.genommen.map(g => g.kurz + ' übernommen (' + g.kurzwort() + ')')];
+    const annahmen = [...['ab', 'aus', 'fz'].flatMap(a => Object.keys(AN[a]).map(i => AN.text(a, +i))), ...AN.wenn.map(WW.text), ...AN.genommen.map(g => g.kurz + ' übernommen (' + g.kurzwort() + ')')];
     return { w, bed: NEHMEN.bedMit(w.bed), d, ang, nm, ver, ohne, bedOffen, offene, naechste, warten, annahmen, ts: z2(t.getDate()) + '.' + z2(t.getMonth() + 1) + '.' + t.getFullYear() + ', ' + z2(t.getHours()) + ':' + z2(t.getMinutes()) + ':' + z2(t.getSeconds()),
       kopf: [['Erstellt', null], ['Umfang', 'Woche ' + ZUSATZ.kern.wk.replace(/^(\d\d\.\d\d)-(\d\d\.\d\d)\.(\d\d)$/, '$1. bis $2.20$3') + ': ' + zahl(d.n, 'Schicht', 'Schichten') + ' auf ' + zahl(w.bau.length, 'Baustelle', 'Baustellen') + ', ' + stdM(d.gef)], ['Stand des Wochenplans', 'Kopie von ' + AN.stand + ' Uhr'],
         ['Fassung der Probe', AN.nr + (annahmen.length ? ' · mit ' + zahl(annahmen.length, 'Annahme', 'Annahmen') : ' · ohne Annahmen: Das ist der Ausgangsplan')],

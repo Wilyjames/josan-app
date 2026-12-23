@@ -2,6 +2,7 @@
    Neue Teile nehmen nur diese Werte: fünf Größen, drei Rundungen, eine Linie, vier Flächen. */
 :root{
 --p0:#06101a;--p1:#0b1724;--p2:#101f2e;--p3:#17293b;--haar:#ffffff14;--licht:inset 0 1px 0 #ffffff12;
+--hauch:#ffffff0a;--schiene:#ffffff1f;
 --txt:#eef4f9;--txt2:#a9bccb;--txt3:#8299ab;
 --r1:8px;--r2:12px;--r3:18px;--a1:4px;--a2:8px;--a3:12px;--a4:16px;--a5:24px;--a6:32px;
 --hebe1:0 1px 2px #0006,0 8px 24px #0005;--hebe2:0 24px 64px #0009;--ruhig:.18s cubic-bezier(.2,.8,.2,1);
@@ -18,7 +19,7 @@ p,.t-kopf>p{font-size:14px;line-height:21px;color:var(--txt2);text-wrap:pretty}
 small,.kleinp{font-size:12.5px;line-height:18px;font-weight:450;color:var(--txt3);letter-spacing:0}
 b,strong{font-weight:600}
 button{transition:background-color var(--ruhig),border-color var(--ruhig),color var(--ruhig),opacity var(--ruhig),transform var(--ruhig),filter var(--ruhig)}
-button:hover{background:#ffffff0a}
+button:hover{background:var(--hauch)}
 button:focus-visible,[tabindex]:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--mode);outline-offset:2px}
 
 /* ---- Flächen: Karte der Stadt trägt „Glas“, die Tafel ist eine ruhige Fläche ohne Verlauf ---- */
@@ -33,7 +34,7 @@ aside{background:var(--p1);border-left:1px solid var(--haar);scrollbar-color:#ff
 .haupt,.haupt:hover{color:#06151c;background:linear-gradient(#ffffff30,#ffffff00 60%) var(--mode);box-shadow:inset 0 1px 0 #ffffff59,0 1px 2px #0006}
 .haupt:hover{filter:brightness(1.06)}
 .neben{color:var(--txt);background:none;border:1px solid var(--haar)}
-.neben:hover{background:#ffffff0a;border-color:#ffffff29}
+.neben:hover{background:#ffffff0a;border-color:var(--schiene)}
 .haupt:active,.neben:active,.knopf:active{transform:scale(.98)}
 .haupt .ico,.neben .ico{width:17px;height:17px}
 .paar{gap:var(--a2)}.paar .haupt,.paar .neben,#fenster .paar button{font-size:14px;padding:0 var(--a3)}
@@ -45,11 +46,11 @@ aside{background:var(--p1);border-left:1px solid var(--haar);scrollbar-color:#ff
 
 /* ---- Umschalter: eine Schiene, die gewählte Stelle ist gehoben (nav und .fragen, höchstens vier) ---- */
 nav,.fragen,.bascule,.haustabs,.etabs{border:1px solid var(--haar);background:var(--p0);border-radius:var(--r2);padding:3px;gap:2px}
-nav button,.fragen button,.bascule button,.haustabs button,.etabs button{min-height:36px;border:0;border-radius:9px;color:var(--txt2);font-size:12.5px;font-weight:500;background:none}
+nav button,.fragen button,.bascule button,.haustabs button,.etabs button{min-height:36px;border:0;border-radius:var(--r1);color:var(--txt2);font-size:12.5px;font-weight:500;background:none}
 nav button{font-size:14px;padding:0 14px}
 @media(max-width:1240px){nav button{padding:0 10px}}@media(max-width:740px){nav button{padding:0 2px;font-size:12.5px;gap:5px}}
 .haustabs{display:inline-flex;width:max-content;max-width:100%}.bascule{display:grid;grid-auto-flow:column;grid-auto-columns:1fr}
-nav button:hover,.fragen button:hover,.bascule button:hover,.haustabs button:hover,.etabs button:hover{color:var(--txt);background:#ffffff08}
+nav button:hover,.fragen button:hover,.bascule button:hover,.haustabs button:hover,.etabs button:hover{color:var(--txt);background:var(--hauch)}
 nav button.an,.fragen button.an,.bascule button.an,.bascule [aria-pressed=true],.haustabs button.an,.etabs button.an,.etabs button[aria-selected=true]{color:var(--txt);background:var(--p3);box-shadow:var(--licht),0 1px 3px #0007}
 nav button.an .ico,.fragen button.an .ico,.bascule button.an .ico{color:var(--mode)}
 
@@ -77,7 +78,7 @@ nav button.an .ico,.fragen button.an .ico,.bascule button.an .ico{color:var(--mo
 .wahl .kz,.karte .kz,.karte .hinw,.wahl .hinw{border:0;background:none;padding:0}
 
 /* ---- Zustand: ein Punkt und ein Wort, kein farbiger Kasten ---- */
-.chip{padding:0;border:0;background:none;font-size:12.5px;line-height:18px;font-weight:600;gap:var(--a2)}.pkt{width:7px;height:7px}
+.chip{padding:0;border:0;background:none;font-size:12.5px;line-height:18px;font-weight:600;gap:var(--a2)}.pkt{width:7px;height:7px}/* Rand unsichtbar, aber da: Die Vorhersage bleibt gestrichelt, auch an ihrem Zeichen */.zchip{padding:0;border:1px solid transparent;background:none;font-size:12.5px;line-height:18px;font-weight:600}
 .hinw{padding:0;border:0;background:none;gap:10px;font-size:12.5px;line-height:18px;color:var(--txt2)}.hinw .ico{width:16px;height:16px;margin-top:1px}
 
 /* ---- Zahl: die Zahl, darunter was sie heißt ---- */
@@ -90,14 +91,14 @@ nav button.an .ico,.fragen button.an .ico,.bascule button.an .ico{color:var(--mo
 .chips{gap:6px}.chips button,.module button,.staufil button,.efil button{min-height:34px;padding:0 var(--a3);border:1px solid var(--haar);border-radius:99px;background:none;color:var(--txt2);font-size:12.5px;font-weight:500}
 .chips.bzvar button,.bzh .chips button{padding:var(--a2) var(--a3);border-radius:var(--r2)}
 .chips button.an,.chips .an,.module button.an,.staufil button.an,.efil button.an{background:var(--p3);border-color:transparent;color:var(--txt);box-shadow:inset 0 0 0 1px var(--mode)}
-.dinge button,.dinge span,.leutez button,.stuecke button,.gitter button{border:0;border-radius:var(--r1);background:#ffffff08;font-size:12.5px;line-height:18px;font-weight:500}
+.dinge button,.dinge span,.leutez button,.stuecke button,.gitter button{border:0;border-radius:var(--r1);background:var(--hauch);font-size:12.5px;line-height:18px;font-weight:500}
 .dinge button:hover,.leutez button:hover,.stuecke button:hover,.gitter button:hover{background:var(--p3)}
 .dinge .an,.stuecke .an,.gitter .an{background:var(--p3);box-shadow:inset 2px 0 0 var(--mode)}.gitter button{min-height:52px;padding:var(--a2) var(--a3)}
 
 /* ---- Felder: 44 hoch, der Name darüber, die Hilfe darunter ---- */
 input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea,#suche{min-height:44px;padding:0 var(--a3);border:1px solid var(--haar);border-radius:var(--r2);background:var(--p0);color:var(--txt);font:inherit;font-size:14px}
 textarea{padding:var(--a3)}input::placeholder,textarea::placeholder{color:var(--txt3)}
-input:not([type=checkbox]):not([type=radio]):not([type=range]):hover,select:hover,textarea:hover{border-color:#ffffff29}
+input:not([type=checkbox]):not([type=radio]):not([type=range]):hover,select:hover,textarea:hover{border-color:var(--schiene)}
 input[type=checkbox],input[type=radio]{width:18px;height:18px;accent-color:var(--mode)}
 .haken{min-height:44px;padding:0;font-size:14px;color:var(--txt)}
 @media(max-width:740px){input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea,#suche{font-size:16px}} /* unter 16 vergrößert das iPhone die ganze Seite */
@@ -105,7 +106,7 @@ input[type=checkbox],input[type=radio]{width:18px;height:18px;accent-color:var(-
 /* ---- Tabelle, Verlauf, Balken ---- */
 .tab{font-size:14px;line-height:20px}.tab td,.tab th{padding:12px var(--a2);border-bottom:1px solid var(--haar)}.tab th{font-size:12.5px;font-weight:500;color:var(--txt3)}
 .log{font-size:14px;line-height:20px;color:var(--txt2)}.log time{font-size:12.5px;font-weight:500;color:var(--txt3)}.log:first-child{color:var(--txt)}
-.balken{font-size:12.5px;line-height:18px}.balken i,.bahnz i{height:4px;background:#ffffff14}
+.balken{font-size:12.5px;line-height:18px}.balken i,.bahnz i{height:4px;background:var(--schiene)}
 
 /* ---- Menü: 8 unter seinem Knopf, Zeilen von 44, der Haken rechts. Klasse .aufklapp (dazu .tt für den Gruppentitel, .an für das Gewählte) ---- */
 #ebenen,.aufklapp{padding:var(--a2);border:1px solid var(--haar);border-radius:var(--r3);background:color-mix(in srgb,var(--p1) 96%,transparent);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:var(--licht),var(--hebe2)}
@@ -120,7 +121,7 @@ input[type=checkbox],input[type=radio]{width:18px;height:18px;accent-color:var(-
 #fenster::backdrop{background:#02080ed0}#fenster p{margin:var(--a2) 0 var(--a3)}#fenster .grp,.grp{margin:var(--a5) 0 var(--a1)}
 @media(max-width:740px){#fenster{padding:var(--a4)}
 #fenster.feuille,.feuille{position:fixed;inset:auto 0 0;width:100%;max-width:none;max-height:88dvh;margin:0;overflow:auto;border-radius:var(--r3) var(--r3) 0 0;border-width:1px 0 0;padding-top:28px;padding-bottom:max(16px,env(safe-area-inset-bottom))}
-.feuille:before{content:"";position:absolute;top:10px;left:calc(50% - 18px);width:36px;height:4px;border-radius:99px;background:#ffffff2e}}
+.feuille:before{content:"";position:absolute;top:10px;left:calc(50% - 18px);width:36px;height:4px;border-radius:99px;background:var(--schiene)}}
 #toast,#toast.x,#toast.w{padding:var(--a3) var(--a4);border:1px solid var(--haar);border-radius:var(--r2);background:var(--p3);color:var(--txt);font-size:14px;box-shadow:var(--licht),var(--hebe2)}#toast button{color:var(--mode)}
 
 /* ---- Bewegung: 180 ms, nur Deckkraft und wenige Pixel ---- */
