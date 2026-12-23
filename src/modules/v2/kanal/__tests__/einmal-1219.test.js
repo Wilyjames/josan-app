@@ -17,7 +17,7 @@ import { resolve } from "node:path";
 vi.mock("../../../../data/backendFlag.js", () => ({ schalterAn: () => undefined }));   // seul symbole lu par le graphe restant ; clés absentes = AUS
 vi.mock("../../../zwillingZustand/echtzeit.js", () => ({ ZWILLING_THEMA: "zwilling", zwillingEchtzeit: () => () => {} }));   // abonné du crochet, hors ereignisEinmal
 vi.mock("../../../zwillingZustand/ausfall.js", () => ({ ausfallBrueckeLaden: async () => {} }));   // pont du crochet, hors ereignisEinmal
-vi.mock("../../../../lib/lohnKontoProfile.js", () => ({ kontoProfile: (d) => [String(d == null ? "" : d)], andereProfile: () => [], istLohnRecht: () => false }));   // 23.12 : règle de droits (profils du compte), aucun montant ; atteinte par le droit médical, coupée ici comme dans les bancs V2 voisins
+vi.mock("../../../zwillingZustand/abweichungTitel.js", () => ({ faktenFuer: (_p, f) => f, siehtAbweichungen: () => false }));   // 23.12 (fb10d1a6759) : quel profil lit le titre d’une Abweichung (droits, lib/roles.js) ; hors ereignisEinmal
 vi.mock("../../../../supabase.js", () => { throw new Error("C2-EINMAL-PUR : supabase.js (et la paie derrière) chargé par le banc"); });
 
 /** Modules chargés par vitest dans ce fichier (registre du moteur ; vide = garde aveugle, donc refusée). */
