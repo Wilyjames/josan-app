@@ -5,6 +5,7 @@
 //   . personnes et Baustellen sont des indices de D1 ; dans les textes du moteur, leur nom devient {MA:i} ou {BS:i} (la page le remet à l'écran).
 // Lecture seule. Le motif d'une absence n'est jamais lu ni montré.
 import { montagVon } from '../kontext.js'
+import { abwesenheitInKraft } from '../../../abwesenheit/regeln.js'
 
 /** Minutes entre l'heure de la visite et le début de la Schicht. */
 export const VORLAUF = 20
@@ -38,6 +39,17 @@ export function kommende(welt, ab) {
   return L(welt.engagements).filter((e) => e.segment && e.segment.von >= ab)
     .map((e) => { const alle = je.get(e.engagementId) || []; return { e, erste: L(e.posten).map((p) => alle.find((z) => z.rolle === p.funktion)).filter(Boolean), alle: [...new Set([...L(e.posten).flatMap((p) => alle.filter((z) => z.rolle === p.funktion)), ...alle])] } })
     .filter((x) => x.erste.length).sort((a, b) => a.e.segment.von - b.e.segment.von || (a.e.engagementId < b.e.engagementId ? -1 : 1))
+}
+
+/** L'absence en vigueur de cette personne qui touche ces jours (mêmes sortes que le plan de l'app). */
+const abwesend = (id, name, von, bis) => (a) => !!a && ['urlaub', 'krank', 'abwesend'].includes(a.typ) && abwesenheitInKraft(a) && (a.maId ? String(a.maId) === String(id) : klein(a.name) === klein(name)) && !!a.von && a.von <= bis && (a.bis || a.von) >= von
+/**
+ * Une absence déjà réelle : le moteur ne trouve rien à perdre quand la personne manque déjà, et la Schicht était sautée. On lui rend donc l'état d'avant (ces jours-là
+ * ôtés de l'absence, les autres jours restent), puis on rejoue la même absence. Les autres personnes ne changent pas.
+ */
+export function ohneAbwesenheit(stand, id, name, von, bis) {
+  const trifft = abwesend(id, name, von, bis)
+  return { ...stand, antraege: L(stand.antraege).flatMap((a) => (!trifft(a) ? [a] : [...(a.von < von ? [{ ...a, bis: plusTage(von, -1) }] : []), ...((a.bis || a.von) > bis ? [{ ...a, von: plusTage(bis, 1) }] : [])])) }
 }
 
 /** Les domaines du verdict de l'app, en mots ; et les raisons qui disent « c'est bon » : elles n'expliquent pas une porte fermée. */
@@ -174,14 +186,15 @@ export function bezugRechnen(M, D) {
   for (let w = 0; w < WOCHEN && !fall; w++) {
     const W = M.weltLesen(D.stand, [plusTage(montag, 7 * w)]); if (!W.gelesen) throw new Error(W.grund)
     for (const x of kommende(W.welt, minute + VORLAUF)) {
-      const { e } = x, z0 = x.erste[0], bs = bsVon.get(klein(wieD1(e.baustelle))), name = (id) => W.namen.get(String(id)), aus = nr(z0.ressourceId, name(z0.ressourceId))
+      const { e } = x, t0 = M.berlinTeile(e.segment.von).tag, t1 = M.berlinTeile(e.segment.bis - 1).tag, fehlt = (z) => L(D.stand.antraege).some(abwesend(z.ressourceId, W.namen.get(String(z.ressourceId)), t0, t1))
+      const echt = x.alle.find(fehlt) || null, z0 = echt || x.erste[0], stand = echt ? ohneAbwesenheit(D.stand, z0.ressourceId, W.namen.get(String(z0.ressourceId)), t0, t1) : D.stand, bs = bsVon.get(klein(wieD1(e.baustelle))), name = (id) => W.namen.get(String(id)), aus = nr(z0.ressourceId, name(z0.ressourceId))
       if (bs == null || aus < 0 || versucht >= VERSUCHE) continue
       versucht++
       const um = e.segment.von - VORLAUF, tag = M.berlinTeile(e.segment.von).tag, tagUm = M.berlinTeile(um).tag
-      const ereignisse = [{ art: 'ausfall', personId: z0.ressourceId, von: tag, bis: tag }], r = M.rechnen({ stand: D.stand, heute: tagUm, jetzt: um, wege: null, gruppen: null, huellen: null, ln: null, katalog: null }, ereignisse, { anzahl: 3, roh: true })
+      const ereignisse = [{ art: 'ausfall', personId: z0.ressourceId, von: tag, bis: tag }], r = M.rechnen({ stand, heute: tagUm, jetzt: um, wege: null, gruppen: null, huellen: null, ln: null, katalog: null }, ereignisse, { anzahl: 3, roh: true })
       if (r.schreibt) throw new Error('Der Rechenkern will schreiben')
       const s = r.gelesen ? r.schichten.find((q) => q.schichtId === e.engagementId) : null
-      if (s) { fall = { ...x, r, s, ereignisse, bs, aus, um, tag, tagUm, name, welt: W.welt }; break }
+      if (s) { fall = { ...x, erste: [z0, ...x.erste.filter((z) => z !== z0)], stand, echt: !!echt, r, s, ereignisse, bs, aus, um, tag, tagUm, name, welt: echt ? M.weltLesen(stand, [plusTage(montag, 7 * w)]).welt : W.welt }; break }
     }
   }
   if (!fall) return { da: false, fahrtRegel: M.fahrtRegel, grund: versucht ? 'Der Rechenkern konnte keine der nächsten Schichten rechnen.' : 'In den gelesenen Wochen steht keine besetzte Schicht mehr bevor.' }
@@ -218,17 +231,17 @@ export function bezugRechnen(M, D) {
   const regel = D.regel || null, tageInFolge = 1   // la personne qui remplace n'est proposée que pour ce jour
   const betten = welt.betten || {}, STD = M.standard
   const jetztTeile = M.berlinTeile(minute), LOS = um + SCHRITTE[5][1], F = D.fahrt || {}
-  const ab = abfahrtPruefen(M, { stand: D.stand, r, ereignisse: fall.ereignisse, id: ID, montag: mo, heute: fall.tagUm, aus: fall.erste[0].ressourceId, wege: { ab: LOS, beginn: e.segment.von, ende, baustelle: e.baustelle, tag, regel, km: F.km, kmMatrix: F.kmMatrix, luecken: F.luecken, vorher: new Set(fall.alle.map((z) => String(z.ressourceId))),
+  const ab = abfahrtPruefen(M, { stand: fall.stand, r, ereignisse: fall.ereignisse, id: ID, montag: mo, heute: fall.tagUm, aus: fall.erste[0].ressourceId, wege: { ab: LOS, beginn: e.segment.von, ende, baustelle: e.baustelle, tag, regel, km: F.km, kmMatrix: F.kmMatrix, luecken: F.luecken, vorher: new Set(fall.alle.map((z) => String(z.ressourceId))),
     fest: festeFahrten(F, { tag, baustelle: e.baustelle, beginn: e.segment.von, berlinMinuten: M.berlinMinuten }) } })
   const { bett, ...abfahrt } = ab, mindest = Number((regel && regel.mindestTageInFolge) || STD.mindestTageInFolge)
   const an = ab.offen ? LOS + ab.fahrt.minuten : null   // la page calcule la suite ; la table des heures garde la Kontrolle fixe
-  const tat = schichtTatsachen(M, { stand: D.stand, fall, ma, wo, text, uhr: hm, hofBereit: fzBereit >= 0 ? fzHaus[fzBereit].d : [] })
+  const tat = schichtTatsachen(M, { stand: fall.stand, fall, ma, wo, text, uhr: hm, hofBereit: fzBereit >= 0 ? fzHaus[fzBereit].d : [] })
   return {
     stand: `${deTag(jetztTeile.tag)}, ${jetztTeile.uhr} Uhr`,
     quelle: { heute: fall.tagUm, um: hm(um), jetzt: um, einsatz: ID, ereignis: 'ausfall', vertrag: r.vertrag, schreibt: r.schreibt, kopie: new Date(D.jetzt).toISOString(), gerechnetFuer: r.gerechnetFuer },
     schicht: { obj: schichtO.map((q) => q.obj), orte: schichtO.map((q) => [q.haus, q.raum]), bs: bsI, tag: tagDe, von: hm(e.segment.von), bis: hm(ende), posten: e.posten.map((p) => [p.funktion, p.anzahl]), personen: fall.alle.map((z) => ma(z.ressourceId)), wann: text(s.wann), minuten: s.minuten, vorher: s.vorher, danach: s.danach, grund: text(s.gruende.map((g) => g.text)),
       bedingungen: schichtO.length ? L(OBJ[schichtO[0].obj].b) : null },   // celles de CETTE Schicht : [nom, état, qui] ; null = pas lues
-    aus: fall.aus, rolle: fall.erste[0].rolle,
+    aus: fall.aus, rolle: fall.erste[0].rolle, ...(fall.echt ? { ausfallEcht: true } : {}),   // ausfallEcht : l'absence est déjà dans l'app, ce n'est pas une supposition
     ereignis: text(r.ereignisse.map((x) => [x.titel, x.satz])),
     lage: { vor: lage(r.lage.vorher, text), nach: lage(r.lage.danach, text), mit: r.optionen[0] ? lage(r.optionen[0].lage, text) : null },
     summe: { minuten: r.summe.minuten, text: text(r.summe.text) },
