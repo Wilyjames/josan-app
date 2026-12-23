@@ -1,4 +1,4 @@
-PRÊT À RELIRE · troisième sha de la tête du Mitarbeiter · `c4/ma-tete-1223b` @ 5aeddfe5f8d08a7b4f1454ee69f548d0dd086d89 · base h96j @ 2be00040a3f · aucune migration nouvelle · **« prêt pour la pose » : pas encore, la série large tourne**
+PRÊT À RELIRE · troisième sha de la tête du Mitarbeiter, D20 à D23 corrigés · `c4/ma-tete-1223b` @ fb899a1099f20488e17e81643db85db4f30568a9 (5aeddfe5f8d + 2 commits) · base h96j @ 2be00040a3f · aucune migration nouvelle · **« prêt pour la pose » : pas encore, la série large tourne**
 
 **Dedans :** les lots de MA-2 (ae3b92be617), MA-3 (6f2d6daaf43), MA-TELEFON (4cb994bd671), CSS-TELEFON (c648b94e750), et les miens.
 
@@ -8,6 +8,8 @@ PRÊT À RELIRE · troisième sha de la tête du Mitarbeiter · `c4/ma-tete-1223
 - « Ich bin vor Ort » à partir de 3 heures avant le début ; plus tôt, l'heure est dite.
 - Après « Kann nicht » : « Ich kann doch kommen ». Le conducteur lit qui ne vient plus.
 - Le Zwilling reste sur la Schicht du jour jusqu'à sa vraie fin.
+- D20 : « Feierabend » sans réseau garde l'arrivée notée par l'équipe et l'heure du toucher. Vu : 07:55 et 16:09 dans la base au retour, 0 refus.
+- D21, D22, D23 : semaine, réponses ou clôture pas lues : l'app le dit. Plus de Plan en juillet, plus de Schicht confirmée redevenue « offen », plus de mois « abgeschlossen » à tort.
 
 **À relire en priorité :** `ma-design/letzterPlan.js` (gardé sur le téléphone : jour, heure, lieu ; lié au compte ; effacé à l'Abmelden), `antraege/checkinStatus.js#vorOrtBestaetigen` (appelle `ma_status_nachmelden`, mêmes gardes serveur), `lib/planUngelesenHook.js`. Droits et paie : rien ne change.
 
