@@ -17,7 +17,9 @@ export async function inDerApp(bank, w, PROFIL, g = null) {
   await s.ruhig(6000); await p.mouse.click(2, 2); await p.waitForTimeout(9000);   // les rappels de l'app passent d'abord
   const vorher = s.schreiben.length, t = Date.now(); await p.click(K);
   if (!(await p.waitForSelector('.pfh[data-phase="seite"]', { timeout: 150000 }).then(() => true, () => false))) return { s, nein: "Rahmen bleibt zu: " + (await p.evaluate(() => (document.querySelector(".pfh") || document.body).innerText.slice(0, 300))) };
-  return { s, vorher, ms: Date.now() - t };
+  const ms = Date.now() - t; return { s, vorher, ms, voll: await volleStadt(p) };
 }
 /** La ville que la personne voit : le cadre sans classe. Il change à chaque nouvelle lecture. */
 export async function sichtbareStadt(p) { for (let i = 0; i < 200; i += 1) { for (const f of p.frames()) if (/\/stadt\.html/.test(f.url())) try { if (await f.evaluate(() => window.FERTIG === 1 && window.frameElement.className === "")) return f; } catch { /* il part */ } await p.waitForTimeout(50); } throw new Error("keine sichtbare Stadt"); }
+/** Seit h96b öffnet die Stadt in zwei Schritten: erst das Bild (der Rest „wird gelesen“, BALD), dann alles. Wartet auf die direkte Lesung und auf den zweiten Schritt. → ms, oder null nach `max`. */
+export async function volleStadt(p, max = 120000) { const t = Date.now(); while (Date.now() - t < max) { if (await sichtbareStadt(p).then((f) => f.evaluate(() => window.parent.PSBUEHNE.meta(window).quelle === "direkt" && !(typeof BALD !== "undefined" && BALD))).catch(() => false)) return Date.now() - t; await p.waitForTimeout(500); } return null; }
