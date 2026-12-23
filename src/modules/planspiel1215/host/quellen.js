@@ -14,6 +14,7 @@
 //   · profilNamen : DROLE_LABEL (lib/roles.js) — lecture locale
 //  Les lecteurs purs (lesen/*.js, lots O1–O4) reçoivent cet objet tel quel.
 // ============================================================
+import { lesenDarf } from "../../../lib/planspielRecht1223.js";
 import { sollLesen } from "../../zwillingRegler/stundenKetteLaden.js";
 import { reglerPorten } from "../../zwillingRegler/etape7/stand.js";
 import { selbstPorten } from "../../zwillingRegler/selbst/selbst.js";
@@ -33,10 +34,10 @@ export const LESER = haltendeLeser({
   soll: () => sollLesen(),
   regler: () => reglerPorten().lesen(),
   selbst: () => selbstPorten().lesen(),
-  autonomie: ({ profil } = {}) => (rechtOderListe1219("sonder.vollzugriff", profil, PLANSPIEL_LEITUNG) ? reglerPorten().autonomieLesen() : null),
+  autonomie: ({ profil } = {}) => (lesenDarf(rechtOderListe1219("sonder.vollzugriff", profil, PLANSPIEL_LEITUNG)) ? reglerPorten().autonomieLesen() : null),
   meinZwilling: () => (schlangeSchirmeAn() ? meinZwillingProfilLesen(tagesberichtRepository) : tagesberichtRepository.meinZwillingLesen()),
   dossiers: () => ablaufGesten.liste(),
-  modelle: ({ profil } = {}) => (rechtOderListe1219("sonder.vollzugriff", profil, PLANSPIEL_LEITUNG) ? ablaufRepository.lesen() : null),
+  modelle: ({ profil } = {}) => (lesenDarf(rechtOderListe1219("sonder.vollzugriff", profil, PLANSPIEL_LEITUNG)) ? ablaufRepository.lesen() : null),
   ...LESER_PLUS,   // O2–O4 : Leitstand, Eskalation, Drähte, Netz-Verlauf, Katalog-Verteilung, Ereignis-Starts
 }, warumNull);
 /** Les clés que les lecteurs demandent (lecture locale de la carte des clés, rien d'autre). */

@@ -10,13 +10,14 @@ import { stufe5Porten, stufe5An } from "../../../../zwillingRegler/stufe5/stand.
 import { fristenKatalog, BEDINGUNG_FRISTEN } from "../../../../zwillingRegler/leitstand/fristenWirken.js";
 import { bedingungSollAn } from "../../../gesten/soll.js";
 import { dossierLesen } from "../../../../zwillingRegler/conceptReste/reglerReste.js";
+import { lesenDarf } from "../../../../../lib/planspielRecht1223.js";
 import { pultLesen } from "../../pupitre/pupitreDaten.js";
 import { schalterAn } from "../../../../../lib/schalterKarte.js";
 import { hatRecht } from "../../../../../lib/rechte.js";
 import { RECHTE_1223 } from "../../../../planspielFassung/regeln/tiefe.js";
 
 const LEITUNG = ["chefin", "master"];
-const nurLeitung = (f) => (o) => (LEITUNG.includes(o.profil) ? f(o) : null);
+const nurLeitung = (f) => (o) => (lesenDarf(LEITUNG.includes(o.profil)) ? f(o) : null);
 /** S2-HANDELN (23.12.2026) — Zuständigkeit und Verteilung stellt jeder ein, der das Recht planspiel.einstellen hat (ordre du Chef, 14:53 : aussi die Einsatzleitung).
  *  Le serveur les rend à tout le bureau et dit lui-même `darf_regeln` ; sans la clé planspiel:rechte_1223 : la direction seule, comme hier. */
 const EINSTELLER = ["master", "chefin", "einsatzleiter"];

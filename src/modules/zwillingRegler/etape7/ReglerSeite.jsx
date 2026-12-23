@@ -237,8 +237,7 @@ function Ziele({ daten, P, melden, neu, zielStart, kette = null }) {
   );
 }
 
-function Ziel({ modell, P, darf, melden, neu, zurueck, start }) {
-  const darfSoll = tiefDarf(darf), darfSim = simulierenDarf(darf);   // RECHTE-1223
+function Ziel({ modell, P, darf, melden, neu, zurueck, start }) { const darfSoll = tiefDarf(darf), darfSim = simulierenDarf(darf);   // RECHTE-1223
   const [z, setZ] = useState(start);
   const [wahl, setWahl] = useState({});
   const [sim, setSim] = useState(null);
@@ -433,8 +432,7 @@ function Autonomie({ P, melden, start }) {
   return (
     <>
       <p className="zrg-hinweis">{tt("Jede Zeile des Katalogs hat eine Stufe. Alles beginnt bei 1 oder 2; höher erst nach gemessenem Verlauf. Lohn bleibt bei 1. Nichts läuft von allein ohne diese Einstellung.")}</p>
-      <NurAnsehen darf={darf} klasse="zrg-hinweis" />
-      {schutzReglerAn() ? <SchutzRegler /> : null}
+      <NurAnsehen darf={darf} klasse="zrg-hinweis" />{schutzReglerAn() ? <SchutzRegler /> : null}
       {ketteAn() ? <KettenRegler /> : null}
       <ul className="zrg-chips" aria-label={tt("Stufen")}>
         {STUFEN.map((s) => <li key={s.n}><span className="zrg-marke" title={tt(s.rolle)}>{s.n} · {tt(s.name)}</span></li>)}

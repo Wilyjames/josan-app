@@ -226,7 +226,7 @@ export default function VergleichPremium({ daten, P, lesen = null, neu = null })
   const beide = async () => { setLaeuft(true); try { const ra = await rechnen(a), rb = await rechnen(b); setErg(vergleichen(ra, rb)); setRoh({ A: ra, B: rb }); setGespeichertText(null); setFehlt([["A", ra], ["B", rb]].filter(([, x]) => x && x.fehler && FEHLER_GRUND[x.fehler]).map(([n, x]) => `${n}: ${tt(FEHLER_GRUND[x.fehler])}`));
       setHinweise([["A", ra], ["B", rb]].flatMap(([n, x]) => [...(x && Array.isArray(x.fehlt) ? x.fehlt.map(teilHinweis).filter(Boolean).map((t) => `${n}: ${tt(t)}`) : []), ...(x && x.paar ? [`${n}: ${paarText(x.paar)}`] : [])])); } finally { setLaeuft(false); } };
   // Q6 l.166 : un Personal- ou Baustelle-Ausfall durchgespielt → « Entwurf » avec ses Aktionen (les cases exactes, sans nom)
-  const darfPlan = q6An() && daten && simulierenDarf(daten.darf_regeln === true) && P && typeof P.speichern === "function";
+  const darfPlan = q6An() && daten && daten.darf_regeln === true && simulierenDarf(true) && P && typeof P.speichern === "function";
   const planSpeichern = async (name, w) => {
     const r = roh[name];
     if (w.art === "neue_baustelle") { await neuSpeichern(name, w, r); return; }   // Q6 l.166, reste
