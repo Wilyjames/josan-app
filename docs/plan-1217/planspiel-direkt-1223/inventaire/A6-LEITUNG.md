@@ -95,14 +95,15 @@ INFO-STANDARD : Rentabilität, Monat, Eingegangen, Kosten-Zuordnung et loupe, de
 ## MANQUE, trouvés et pas encore corrigés
 | Écran | Défaut |
 |---|---|
-| Rentabilität | deux montants par Baustelle : le Zwilling jusqu'à aujourd'hui, le tableau avec les Schichten planifiées |
 | Lohn-Grundlage, papier | la file « Lohn-Freigabe » s'imprime derrière le tableau |
 
 | LN, PDF | « Text läuft über » sans dire quel champ |
 
 Lot 8 (détail : `prets/A6-LOT8-AUSGABEN.md`) : 11 trouvés, 10 corrigés.
 
-Total : 73 trouvés, 70 corrigés, 3 restants.
+Lot 9 (détail : `prets/A6-LOT9-RENTABILITAET-NOMS.md`) : les deux montants de la Rentabilität ont deux noms.
+
+Total : 73 trouvés, 71 corrigés, 2 restants.
 
 ## Pour d'autres fenêtres
 - **MA-TELEFON** : la recherche du Mitarbeiter ne trouve ni « Lohn », ni « Urlaub », ni « Einstellungen » ; une Baustelle y donne une longue liste de Schichten répétées.

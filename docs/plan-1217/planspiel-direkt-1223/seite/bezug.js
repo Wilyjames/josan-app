@@ -113,7 +113,7 @@ const BEZUG = (() => {
   const bettDa = b => (!!KA[b] && !!KA[b].bett && KA[b].bett.art === 'belegt') || (!b && !!D.bett && D.bett.vergeben === true);
   const bettWort = b => { const L = lauf(); if (b && !L.fahrtDa) return bettDa(1) ? 'vergeben' : 'nicht gelesen'; if (!L.fahrtDa || !b !== !L.b) return D.bett.stand === 'pruefen' ? 'zu prüfen (' + D.bett.gruende.join(', ') + ')' : D.bett.kandidat ? 'nach der Regel der App nötig, ' + (D.bett.vergeben ? 'vergeben' : 'nicht vergeben') + ' (' + D.bett.gruende.join(', ') + ')' : 'nach der Regel der App nicht nötig';
     const g = typeof KOSTEN !== 'undefined' && KOSTEN.bettKurz ? KOSTEN.bettKurz() : 'Fahrt über 3 Std. oder 400 km'; return bettNoetig(L) ? (bettDa(L.b) ? `vergeben (nötig: ${g})` : `zu suchen, nötig (${g})`) : `nicht nötig (${L.h.fahrt === 'fuss' ? 'Weg' : 'Fahrt'} ${L.N} Min. in der Probe; ein Bett braucht es erst bei: ${g})`; };
-  const stdA = () => stdM(D.summe.minuten);
+  const stdA = () => dauerT(MIN);   /* die Stunden dieser Schicht, dieselben wie in der Zahl oben. Nicht die Änderung der Woche: Steht der Ausfall schon in der App, ist sie 0, und der Satz sagte „0 Std. bleiben in Gefahr“ */
   /* ausfallEcht: Die Abwesenheit steht schon in der App, sie ist keine Annahme. Die Verfügbarkeit kommt aus dem gerechneten Weg, nie aus einem festen Satz. */
   const ANN = D.ausfallEcht ? 'In der App steht schon: ' : 'Angenommen: ', verfOffen = b => { const o = D.optionen[b ? 1 : 0]; return !o || o.zuBestaetigen.some(x => String(x).includes('Verfügbarkeit nicht erklärt')); };
 

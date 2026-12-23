@@ -96,3 +96,24 @@ Décisions prises :
 - La clé `ui:kaskade_leiste_kompakt` n'est plus lue ; le repli de l'ancien bandeau et ses deux bancs sont retirés avec lui.
 
 Preuves : `loeschreste-fakten-1223` 20/20 ; 353 verts sur les bancs touchés ; joué dans l'app montée avec les vraies fonctions du serveur, 1440 et 390 (quatre entrées : deux réglées seules, deux en ligne, les deux gestes faits). Berlin pas encore passé. Deux rouges de la base h97c vus au passage : `app-kopplung` (empreinte d'AuthGate.jsx) et `beiseite-verweigert-ui-angebot` (ligne de notifications/hooks.js).
+
+## La barre du haut, message par message (point 3)
+Dans `c2/baustelle-ganz-1223`, déjà réunie avec h97c. Fermée, la barre fait 2,5 rem, soit 40 px mesurés à 1440 et à 390.
+
+| Message | Quand, et est-ce vrai ? | Se règle seul ? | Avant | Après |
+|---|---|---|---|---|
+| Löschung unterbrochen | suppression coupée ; souvent faux, il n'y avait plus rien à faire | oui, sauf à moitié faite | toujours là | parti (lot ci-dessus) |
+| Eingabe vom Server abgelehnt | refus de droit ; vrai | non, la saisie serait perdue | plusieurs lignes | une ligne, **la première** ; « Kopieren » et « Verstanden » visibles |
+| Eingabe konnte nicht gesendet werden | refus au rejeu ; vrai | seulement si la cause disparaît | plusieurs lignes | une ligne, « Erneut versuchen » visible |
+| Plan-Woche nicht übernommen | semaine rejouée non prise ; vrai | non | plusieurs lignes | une ligne, gestes sous « Mehr » |
+| Quelle fehlt | lecture tombée en ligne ; vrai | oui, l'app relit déjà seule | ne le disait pas | une ligne, elle le dit |
+| Keine Verbindung zum Server | plan servi par l'appareil ; vrai | oui | une ligne | une ligne, la dernière |
+| Eingeschränkte Sicht | le droit du profil ; vrai, mais permanent et sans geste | non, ce n'est pas un défaut | toujours là | **plus de barre** |
+| Kein Netz / Netz antwortet nicht | hors ligne ; vrai | oui | jusqu'à 99 px au téléphone | une ligne |
+
+- Avant, plusieurs barres s'empilaient. Maintenant une seule paraît, la plus grave ; la suivante vient quand elle est réglée.
+- **À relire** : enlever « Eingeschränkte Sicht » revient sur une décision d'octobre (K4). Si tu veux la garder, dis-le, je la remets en dernière.
+- Bancs adaptés parce que la règle change : `quelle-fehlt-lesematrix`, `quelle-fehlt-recht`, `beiseite-verweigert-ui-angebot`, `dark-inline-styles`, `hotfix-anzeige-1214`. Neuf : `off-eine-zeile-1223`.
+
+## Réunion avec h97c : 7b5379294bc
+Douze conflits tranchés, 1 114 verts sur les 39 fichiers concernés. Ma branche d'avant est passée à Berlin : 17 787 verts, 6 rouges, tous de la base. La suite réunie à Berlin tourne encore.
