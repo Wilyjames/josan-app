@@ -197,9 +197,9 @@ async function wochenNachLnSchirm(weeks, lnState, sGet, quellen = lnSchirmQuelle
  * Tout ce que lit le Leitstand complet. `porten`, `lesen` : bancs et scène.
  * → { weeks, lnState, istState, projekte, lvMeldungen, soll, historie, fristen, quellen, stand }
  */
-export async function leitstandLesen(heute, { porten = leitstandPorten(), profil = null, standLeser = null, messungLeser = null, vorziehen = null, zuerst = null } = {}) {   // vorziehen : perf:planspiel_schnell_1222 (host/schnell1222.js) ; absent : l'ordre d'hier
+export async function leitstandLesen(heute, { porten = leitstandPorten(), profil = null, standLeser = null, messungLeser = null, vorziehen = null, zuerst = null, mitsehen = null } = {}) {   // vorziehen : perf:planspiel_schnell_1222 (host/schnell1222.js) ; absent : l'ordre d'hier
   const M = (typeof vorziehen === "function" && vorziehen.module && vorziehen.module()) || null; const { sGet } = M ? M.storage : await import("../../../lib/storage.js");
-  const sicher = (p) => p.catch(() => null); const merke = zuerst || ((_, p) => p);   // S5-LAGE 23.12 : ce qui est lu se montre d'abord (zuerst1223.js ; AUS : rien)
+  const sicher = (p) => p.catch(() => null); const merke = mitsehen || ((_, p) => p);   // S5-LAGE 23.12 : ce qui est lu se montre d'abord (zuerst1223.js ; AUS : rien) ; `mitsehen` regarde passer les lectures, `zuerst` (K11) reçoit la Kette entière dès que ses sources sont là
   const leitung = profil == null || profil === "chefin" || profil === "master";
   if (q6An() && porten.vorwarnungMelden) vorwarnungNachMeldung(porten.vorwarnungMelden); const schnell = leitstandSchnellAn(); if (schnell) leitstandVorladen(); const vorab = schnell ? { wahr: wahrheitAn() ? wahrLesenLeitstand({ stand: standLeser, mitIst: leitung }) : null, f2b: leitung ? f2bQuellenLesen(profil, { weeks: null, lv: null, sGet }).catch(() => ({})) : null, e: leitung && q1KonzeptAn() ? sicher((async () => { const { erreichbarkeitLesen } = await import("../../notifications/erreichbarkeit.js"); return erreichbarkeitLesen(); })()) : null } : null;   // Q6 annexe 6 : sans attendre — la porte ne lève jamais (tor), la lecture n'en dépend pas
   const vorn = typeof vorziehen === "function" ? vorziehen({ lnVersand: q1KonzeptAn() ? () => lnVersandLesen() : null, messung: messungAn() && !messungLeser ? () => import("../messung/laden.js").then((m) => m.messungPorten().lesen(messungProfil(profil) || null)) : null }) : null;
@@ -358,7 +358,7 @@ export function useLeitstandDaten(heute, { lesen: eigen = null, profil = null, p
     (async () => {
       const P = porten || leitstandPorten();
       const lauf = async () => {
-        const r = await leitstandLesen(heute, { porten: P, profil, zuerst: zuerstFuer(heute, profil), ...(fr ? { zuerst: (x) => { fr.wert = x; for (const o of [...fr.ohren]) o(x); } } : {}), ...(appTempoAn() || zwillingEinsAn() ? { vorziehen: leitstandVorziehen } : {}) });   /* perf:app_tempo_1223 : Versandtermin et Messung partent avec la première vague, plus l'un après l'autre (AUS : l'ordre d'hier) */
+        const r = await leitstandLesen(heute, { porten: P, profil, mitsehen: zuerstFuer(heute, profil), ...(fr ? { zuerst: (x) => { fr.wert = x; for (const o of [...fr.ohren]) o(x); } } : {}), ...(appTempoAn() || zwillingEinsAn() ? { vorziehen: leitstandVorziehen } : {}) });   /* perf:app_tempo_1223 : Versandtermin et Messung partent avec la première vague, plus l'un après l'autre (AUS : l'ordre d'hier) */
         if ((profil === "chefin" || profil === "master") && leitstandSchnellAn()) { Promise.resolve().then(() => vorwocheSichern(r, heute, { porten: P })).catch(() => {}).then(() => prognoseSichern(r, heute, { porten: P })).catch(() => {}); return r; } if (profil === "chefin" || profil === "master") { try { await vorwocheSichern(r, heute, { porten: P }); } catch { /* l'historique attend la prochaine ouverture */ } }
         if (profil === "chefin" || profil === "master") { try { await prognoseSichern(r, heute, { porten: P }); } catch { /* la prévision attend la prochaine ouverture */ } }   // lot F2B
         return r;

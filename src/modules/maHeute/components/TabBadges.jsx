@@ -15,7 +15,7 @@
 import { useContext, useMemo } from "react";
 import { useKraftstoff } from "../../kraftstoff/hooks.js";
 import { useMaBaustellen, useSchichtUnread, useMeineAbteilungsFaeden } from "../../chat/hooks.js"; import { usePrivatFaeden } from "../../chat/privatFaeden.js";
-import { useBestaetigung } from "../../bestaetigung/hooks.js"; import { maeClientAn } from "../../bestaetigung/maeClient.js"; import { naechsteVeroeffentlichteWoche } from "../planPastilleN1.js"; import { offeneAndereWochen } from "../../maDesign2/plan/andereWochen.js"; import { antwortenUngelesen } from "../../../lib/antwortenUngelesen.js"; import { useLeseFehler } from "../../../lib/leseFehlerHook.js";   // n°150
+import { useBestaetigung } from "../../bestaetigung/hooks.js"; import { maeClientAn } from "../../bestaetigung/maeClient.js"; import { naechsteVeroeffentlichteWoche } from "../planPastilleN1.js"; import { offeneAndereWochen } from "../../maDesign2/plan/andereWochen.js";   // n°150
 import { wochenplanListe } from "../../bestaetigung/wochenplanBestaetigen.js";
 import { weekIndexForDate } from "../../../lib/woche.js";
 import { tankUebersicht } from "../../kraftstoff/tankHeld.js";
@@ -61,6 +61,5 @@ export function PlanPastille({ data, name, me = null, ausser = null, freigegeben
   const liste1 = wochenplanListe(n1, name, best1.statusMap, { ausser, conf2: best1.conf2 });
   // MA-1 (23.12) : les semaines d'après aussi — le même compte que les lignes « KW n » du Plan et que Heute
   const rest = n1 && !best1.laedt ? offeneAndereWochen({ data, name, maId: (me && me.id) || "", wi: data.weeks.indexOf(week), ausser, freigegeben }).filter((w) => data.weeks[w.wi] !== n1).reduce((s, w) => s + w.n, 0) : 0;
-  const c1 = useLeseFehler("state:conf"), c2 = useLeseFehler("state:conf2"); if ((c1 || c2) && antwortenUngelesen()) return null;   // MA-RECETTE D22 : réponses pas lues → aucun nombre inventé
   return <Pastille n={offen + rest + (best1.laedt ? 0 : liste1.faellige.length + liste1.aktualisiert.length)} anker="ma-tab-plan-badge" />;
 }
