@@ -156,4 +156,15 @@ export const FUSIONEN_APP_1223 = Object.freeze([
   "59bcc8b81506bf02f50be8f92ef6181048c8fca3",   // LOTS-RESTES : « nicht gelesen » (A3)
   "bc6e82bf3f25f00e5c34bd37dfb21be4de52b6e5",   // Réunion h99-konto : une seule ligne en conflit (Lage), les deux côtés gardés : vorausblick (h98f) et teil (l'ordre du Chef, 19:40)
   "fe480e37d7faae0cccaf431ebcd2122fa0b35e1b",   // LOTS-RESTES : réunion avec la tête fraîche de Z2
+  "13e30c011b2a3cafd445a59d33512bea4a29e9f9",   // Z2 : Réunion : LOTS-RESTES, suite (7bcbd484071)
+  "16094196769f63f75cd0d9b886f116628b30c9aa",   // Z2 : Réunion : tête fraîche de c4/h98-konto-1223 (bf239b6ab6f)
+  "c2c860cfee6e1b4f39c8939a7a903968b5a35b1b",   // Z2 : Réunion : A5, bancs rouges (3ab48fe6bd9)
+  "c0b9ca8b8e32cfd93ae7f07c6316145c9119250b",   // Z2 : Réunion : c4/h98-konto-1223, la version de production, nos gestes par-dessus
+  "8777f4795b357bfa53e68debb0f37f61565e0b3e",   // Z2 : Réunion : c4/h99-konto-1223 de Z1 (Konto, Lage de 19:40), nos gestes par-dessus
+  "aeb4a1b0d44ac1c44482c111eced61d2b1ea4710",   // Z2 : Réunion : A6 lot 15 (Material, Unterkunft, QM au téléphone)
+  "e9b3c3e391903d633bbe8955c740be662e6c7b85",   // Z2 : Réunion : A4 lots 14 et 15
+  "0a8da6df0183064b1738127b9d9bf52acd7cf471",   // Z2 : Réunion : A4, Fuhrpark, Material et Kraftstoff (8ba9fd00e91, ressourcen:platz_1223)
+  "4bcf4f4c8538ac2baf084eb2a76a74d701ae9f93",   // Z2 : Réunion : c4/app-gesamt-1223 @ 493e00334e5 (h99) dans la version d'après
+  "047f983f331e37eea8a739adcb364da74fb00741",   // Z2 : Réunion : c4/app-gesamt-next-1223 @ c19350329b8 (la porte Ersatz garde sa cible, les cartes sans code gardent les points 6 et 8)
+  "3bbd118fa74284126dfeb97cbb7882e960e7a7c6",   // Z2 : Réunion : a1-lot6 @ 808fe6fa995
 ]);

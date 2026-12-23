@@ -155,7 +155,9 @@ describe("① clé AUS : les écrans touchés sont ceux de la prod cea39e9d30, �
       expect(existsSync(ref)).toBe(true);
       const base = JSON.parse(readFileSync(ref, "utf8"));
       expect(Object.keys(r).sort()).toEqual(Object.keys(base).sort());
-      for (const key of Object.keys(base)) expect(r[key], key).toBe(base[key]);
+      // seul écart voulu, mot pour mot (CSS 23.12) : le nom d'un Ablauf passe à la ligne au lieu d'être coupé
+      const ABLAUF = [".tb-wbl-ablauf{min-width:0;max-width:100%;font-size:var(--tbd-t-sm);font-weight:600;color:var(--tbd-body);overflow-wrap:break-word}", ".tb-wbl-ablauf{min-width:0;max-width:100%;font-size:var(--tbd-t-sm);font-weight:600;color:var(--tbd-body);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}"];
+      for (const key of Object.keys(base)) expect(r[key].replace(ABLAUF[0], ABLAUF[1]), key).toBe(base[key]);
     });
   }
 });

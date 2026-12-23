@@ -16,10 +16,10 @@
 .pz[open]>summary>:is(b,span),.pz[data-art=bereich]>summary>:is(b,span){white-space:normal}
 .mat-mod .pz-innen{display:grid;gap:var(--sp-2)}
 /* fermé en bas : le bloc qui contient une explication ou un réglage se range en colonne */
-:has(>.pz[data-unten]){display:flex;flex-direction:column;align-items:stretch;gap:var(--sp-2)}
+:has(>.pz[data-unten]):not(:where(.content,.shell,.maapp)){display:flex;flex-direction:column;align-items:stretch;gap:var(--sp-2)}
 /* les balises par leur nom, jamais « > * » : sous un :has(), « * » refait le style de toute la page (scripts/lib/css-seitenweit.mjs) */
-:has(>.pz[data-unten])>:where(div,section,article,details,fieldset,form,table,figure,header,footer,nav,aside,main,p,h1,h2,h3,h4,h5,h6,ul,ol,dl,pre,hr,button,a,label,input,textarea,span,b,strong,small,em,i,img,svg,canvas,output){min-width:0}
-:has(>.pz[data-unten])>.pz[data-unten]{order:9}
+:has(>.pz[data-unten]):not(:where(.content,.shell,.maapp))>:where(div,section,article,details,fieldset,form,table,figure,aside,main,p,h1,h2,h3,h4,h5,h6,ul,ol,dl,pre,hr,button,a,label,input,textarea,span,b,strong,small,em,i,img,svg,canvas,output){min-width:0}
+:has(>.pz[data-unten]):not(:where(.content,.shell,.maapp))>.pz[data-unten]{order:9}
 @media print{.pz>summary{display:none}}
 /* une ligne qui est elle-même le bouton (Fahrzeugpostfach) */
 .pz-knopf{display:flex;align-items:center;gap:var(--sp-2);width:100%;min-height:var(--tap,2.75rem);padding:0 var(--sp-3);font:inherit;text-align:left;cursor:pointer}

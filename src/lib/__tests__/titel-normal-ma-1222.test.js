@@ -8,6 +8,7 @@
 //  ③ les hôtes : ProfilMaquette.jsx et MaKopfTor.jsx, 2 lignes complétées chacun contre h90 ; legacy/App.jsx et
 //    DatencenterView.jsx intouchés.
 // ============================================================
+import { HOTE } from "../../__tests__/c3-dossier-audit-3-1219/_hoteKomplemente.js";
 import { ohneHerkunft } from "../../__tests__/c2-parcours-1222/_komplementeMaKopf1223.js";
 import { describe, it, expect, afterEach } from "vitest";
 import { execFileSync } from "node:child_process";
@@ -118,10 +119,10 @@ describe("③ les hôtes contre h90", () => {
     "src/modules/ma-design/MaKopfTor.jsx": [[' import { maKartenStil } from "../../lib/maKarten1222.jsx";   // css:v2_ma_karten_1222 (AUS : null)', "", 1], ["{maKartenStil()}", "", 1],
       // MA-TELEFON (23.12.2026) : « App installieren » (app:installieren_menue_1223, AUS)
       [' import AppInstallieren from "../pwa/AppInstallieren.jsx";', "", 1], ['<AppInstallieren form="ma" icon={<Ic n="plus" />} />', "", 1]],
-    "src/modules/datencenter/components/DatencenterView.jsx": [["heuteIso, jahrStelle }", "heuteIso }", 1], ["year: jahrStelle()", 'year: "2-digit"', 2]],
   };
   const ohneFremd = (p) => {
     let t = ohneReiterEmoji(vorParcours(p, readFileSync(join(WURZEL, p), "utf8")), p);
+    if (p.endsWith("/DatencenterView.jsx")) for (const [neu, alt] of HOTE.DatencenterView.liste) t = t.replace(neu, () => alt);   // liste fermée de C3-DOSSIER-AUDIT, chaque paire prouvée là-bas
     if (p === "src/modules/ma-design/MaKopfTor.jsx") t = ohneHerkunft(t);   // 23.12 : f22dbf46ff9, fc6e877d2fd, 624f0cf1932
     for (const [neu, alt, n] of FREMD[p] || []) { expect(t.split(neu).length - 1, `${p} : ${neu}`).toBe(n); t = t.split(neu).join(alt); }
     return t;

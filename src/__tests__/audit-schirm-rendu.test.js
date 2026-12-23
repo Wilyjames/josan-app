@@ -614,6 +614,7 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
       // différents (gemeldet ≠ abgerechnet als) ; son banc de livraison le
       // mesure ainsi (einsatzsteuerung/__tests__/qcm-pk-1-ersatz-liste).
       "einsatzsteuerung/ErsatzListe",
+      "einsatzsteuerung/BaustelleKarte",   // A1 23.12, clé baustelle:karte_1223 éteinte : rien avant toute lecture ; peinte nourrie dans son propre banc
       // 08.10.2026 · Wortlaut 474 — la rangée des dépliants de la Dispo n'est
       // qu'un rangement : au bureau (sans `telefon`) elle rend ses enfants
       // tels quels, et sans enfants elle ne rend rien. Elle peint au

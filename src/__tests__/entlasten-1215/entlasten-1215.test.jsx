@@ -272,7 +272,7 @@ describe("③ AN : accueil, blocs repliés avec une ligne, rien de retiré", () 
 describe("④ les règles du dépôt", () => {
   const ZEILEN = { "src/legacy/App.jsx": 22520, "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx": 236, "src/modules/zwillingRegler/etape5/ZwillingModulBand.jsx": 195,
     "src/modules/einsatzsteuerung/components/DispoFalten.jsx": 67, "src/modules/smart/components/Lage.jsx": 600, "src/modules/zwillingRegler/leitstand/Leitstand.jsx": 350,
-    "src/modules/zwillingRegler/verhalten/ZwillingBefund.jsx": 131, "src/modules/ma-design/MaKopfTor.jsx": 161 /* 154 + 7 : f22dbf46ff9 (23.12), « Mein digitaler Zwilling » se remplit depuis Plan, Stunden, Team */, "src/modules/zwillingRegler/premium/kachelHf1214.jsx": 112 };
+    "src/modules/zwillingRegler/verhalten/ZwillingBefund.jsx": 131, "src/modules/ma-design/MaKopfTor.jsx": 154, "src/modules/zwillingRegler/premium/kachelHf1214.jsx": 112 };
   it("fichiers touchés : nombre de lignes de la base, aucune ligne ajoutée", () => {
     for (const [f, n] of Object.entries(ZEILEN)) expect((f.endsWith("/MaKopfTor.jsx") ? ohneHerkunft(lies(f)) : vorParcours(f, lies(f))).split("\n").length - 1, f).toBe(n);   // les compléments nommés du 22.12 retirés mot pour mot
   });

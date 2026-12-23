@@ -457,46 +457,46 @@
   html[data-tel-premium] body:not(:has(.maapp)) :is(.tpr-chip, .tbl) small { font-size: max(0.75rem, 0.85em); }
 
   /* ---- 9c · TEXTES LONGS, TOUS LES ÉCRANS (ordre du Chef, 23.12. : « corriger tous les défauts de CSS ») ----
-     Une pastille n'est pas un bouton : elle garde la hauteur de son texte, et un rayon qui va aussi à deux lignes. */
-  html[data-tel-premium] body:not(:has(.maapp)) .kf-chip:not(button, a, [role="button"], label) { min-height: 1.625rem; padding: var(--tp-s1) var(--tp-s3); border-radius: var(--tp-r); }
-  html[data-tel-premium] body:not(:has(.maapp)) :is(.kf-chip, .abw-chip) { border-radius: var(--tp-r); }
-  html[data-tel-premium] body:not(:has(.maapp)) .kf-chip.kf-chip { align-items: center; }
+     Une pastille n'est pas un bouton : elle garde la hauteur de son texte, et un rayon qui va aussi à deux lignes.
+     Rien ici n'atteint l'entête, les onglets, le menu ni la barre du bas (ordre du Chef, 23.12., 23:05) : tout vit dans la page ou dans une fenêtre. */
+  html[data-tel-premium] body:not(:has(.maapp)) :where(.content, .modal) .kf-chip:not(button, a, [role="button"], label) { min-height: 1.625rem; padding: var(--tp-s1) var(--tp-s3); border-radius: var(--tp-r); }
+  html[data-tel-premium] body:not(:has(.maapp)) :where(.content, .modal) :is(.kf-chip, .abw-chip) { border-radius: var(--tp-r); }
+  html[data-tel-premium] body:not(:has(.maapp)) :where(.content, .modal) .kf-chip.kf-chip { align-items: center; }
   /* un titre de bloc sur deux lignes ne touche plus le bord de la carte */
   html[data-tel-premium] body:not(:has(.maapp)) .content .sec > .sec-h.sec-h.sec-h.sec-h { padding-top: var(--tp-s3); }
-  html[data-tel-premium] body:not(:has(.maapp)) .sec-h > div:has(> .sec-t) { flex: 1 1 0; min-width: 0; }
+  html[data-tel-premium] body:not(:has(.maapp)) :where(.content, .modal) .sec-h > div:has(> .sec-t) { flex: 1 1 0; min-width: 0; }
   /* boutons larges : le texte au milieu ; liens sur plusieurs lignes : à gauche, à leur hauteur */
   html[data-tel-premium] body:not(:has(.maapp)) .content :is(.btn, .btn-ghost, .btn-prim, .btn-dark) { justify-content: center; }
   html[data-tel-premium] body:not(:has(.maapp)) .content :is(.antrag-body, .kf-item) .linkbtn { height: auto; justify-content: flex-start; text-align: start; }
   html[data-tel-premium] body:not(:has(.maapp)) .content .kf-item-h > .linkbtn { margin-block: 0; gap: var(--tp-s2); }
   html[data-tel-premium] body:not(:has(.maapp)) .content .kf-item-h > .linkbtn > .kf-item-t { text-align: start; }
   /* listes de choix : un seul cadre, et de l'air autour d'un texte de deux lignes */
-  html[data-tel-premium] body:not(:has(.maapp)) .jw.inp.inp { min-height: 0; padding: 0; border: 0; background: none; box-shadow: none; }
-  html[data-tel-premium] body:not(:has(.maapp)) .jw.inp.inp > .jw-knopf { margin-bottom: 0; }
-  html[data-tel-premium] body:not(:has(.maapp)) .jw > .jw-knopf.jw-knopf { padding-block: var(--tp-s2); }
+  html[data-tel-premium] body:not(:has(.maapp)) :where(.content, .modal) .jw.inp.inp { min-height: 0; padding: 0; border: 0; background: none; box-shadow: none; }
+  html[data-tel-premium] body:not(:has(.maapp)) :where(.content, .modal) .jw.inp.inp > .jw-knopf { margin-bottom: 0; }
+  html[data-tel-premium] body:not(:has(.maapp)) :where(.content, .modal) .jw > .jw-knopf.jw-knopf { padding-block: var(--tp-s2); }
   /* une note et son bouton : l'un sous l'autre, jamais le texte dans un tiers de la largeur */
-  html[data-tel-premium] body:not(:has(.maapp)) .hint:has(> .btn-ghost) { flex-wrap: wrap; }
+  html[data-tel-premium] body:not(:has(.maapp)) :where(.content, .modal) .hint:has(> .btn-ghost) { flex-wrap: wrap; }
   /* chiffres en bande : un filet, pas une barre */
-  html[data-tel-premium] body:not(:has(.maapp)) :is(.co-finanzen, .co-monat, .pj) .kpis.kpis { gap: 1px; }
-  html[data-tel-premium] body:not(:has(.maapp)) :is(.co-finanzen, .co-monat) .kpis.kpis > .kpi { flex: 1 1 100%; }
-  html[data-tel-premium] body:not(:has(.maapp)) .mat-verf .kpis > .kpi { align-items: flex-start; text-align: start; }
-  html[data-tel-premium] body:not(:has(.maapp)) .kos-summen .lbl { letter-spacing: 0; hyphens: auto; }
+  html[data-tel-premium] body:not(:has(.maapp)) :where(.content, .modal) :is(.co-finanzen, .co-monat, .pj) .kpis.kpis { gap: 1px; }
+  html[data-tel-premium] body:not(:has(.maapp)) :where(.content, .modal) :is(.co-finanzen, .co-monat) .kpis.kpis > .kpi { flex: 1 1 100%; }
+  html[data-tel-premium] body:not(:has(.maapp)) :where(.content, .modal) .mat-verf .kpis > .kpi { align-items: flex-start; text-align: start; }
+  html[data-tel-premium] body:not(:has(.maapp)) :where(.content, .modal) .kos-summen .lbl { letter-spacing: 0; hyphens: auto; }
   /* tableaux larges : la colonne des noms laisse voir les chiffres ; une longue phrase a sa place */
-  html[data-tel-premium] body:not(:has(.maapp)) .matrix-scroll > .matrix :is(th, td).stick { width: 9.5rem; min-width: 9.5rem; max-width: 9.5rem; white-space: normal; overflow-wrap: break-word; }
-  html[data-tel-premium] body:not(:has(.maapp)) [data-anker="auditmappe.zustaendigkeit.tabelle"] :is(th, td) { min-width: 8rem; }
-  html[data-tel-premium] body:not(:has(.maapp)) [data-anker="auditmappe.zustaendigkeit.tabelle"] :is(th, td):last-child { min-width: 40rem; }
+  html[data-tel-premium] body:not(:has(.maapp)) :where(.content, .modal) .matrix-scroll > .matrix :is(th, td).stick { width: 9.5rem; min-width: 9.5rem; max-width: 9.5rem; white-space: normal; overflow-wrap: break-word; }
+  html[data-tel-premium] body:not(:has(.maapp)) :where(.content, .modal) [data-anker="auditmappe.zustaendigkeit.tabelle"] :is(th, td) { min-width: 8rem; }
+  html[data-tel-premium] body:not(:has(.maapp)) :where(.content, .modal) [data-anker="auditmappe.zustaendigkeit.tabelle"] :is(th, td):last-child { min-width: 40rem; }
   /* rangées : la flèche reste à droite du titre, l'état garde sa largeur */
-  html[data-tel-premium] body:not(:has(.maapp)) .koo-betraege .kf-lt-b > b { font-size: 1.125rem; white-space: nowrap; }
-  html[data-tel-premium] body:not(:has(.maapp)) .pjp-kopf { flex-wrap: nowrap; }
-  html[data-tel-premium] body:not(:has(.maapp)) .pjp-kopf > .pjp-titelblock { flex: 1 1 0; min-width: 0; }
-  html[data-tel-premium] body:not(:has(.maapp)) .pjp-zahl > .pjp-zahl-w { white-space: normal; }
-  html[data-tel-premium] body:not(:has(.maapp)) .kf-item-z-klick.kf-item-z-klick { flex-wrap: nowrap; }
-  html[data-tel-premium] body:not(:has(.maapp)) .taa-row.taa-row > .dchip.dchip > .wchip { width: auto; }
-  html[data-tel-premium] body:not(:has(.maapp)) .conf-badge { flex: 0 0 auto; white-space: nowrap; }
-  html[data-tel-premium] body:not(:has(.maapp)) .wm .wm-k1 > .wm-marke { order: 9; margin-inline-start: 0; }
-  html[data-tel-premium] body:not(:has(.maapp)) [data-anker="todos"] .seg2.wide { border-radius: var(--tp-r); }
-  html[data-tel-premium] body:not(:has(.maapp)) .fz-akte-karte { padding: var(--tp-s2) var(--tp-s3); }
-  html[data-tel-premium] body:not(:has(.maapp)) [data-anker="geraet.berechtigungen"] > :where(div):first-child { margin-bottom: var(--tp-s2); }
-  html[data-tel-premium] body:not(:has(.maapp)) [data-anker="speicher"] .sec-b > .chk { margin-block: 0 var(--tp-s2); }
+  html[data-tel-premium] body:not(:has(.maapp)) :where(.content, .modal) .koo-betraege .kf-lt-b > b { font-size: 1.125rem; white-space: nowrap; }
+  html[data-tel-premium] body:not(:has(.maapp)) :where(.content, .modal) .pjp-kopf { flex-wrap: nowrap; }
+  html[data-tel-premium] body:not(:has(.maapp)) :where(.content, .modal) .pjp-kopf > .pjp-titelblock { flex: 1 1 0; min-width: 0; }
+  html[data-tel-premium] body:not(:has(.maapp)) :where(.content, .modal) .pjp-zahl > .pjp-zahl-w { white-space: normal; }
+  html[data-tel-premium] body:not(:has(.maapp)) :where(.content, .modal) .kf-item-z-klick.kf-item-z-klick { flex-wrap: nowrap; }
+  html[data-tel-premium] body:not(:has(.maapp)) :where(.content, .modal) .taa-row.taa-row > .dchip.dchip > .wchip { width: auto; }
+  html[data-tel-premium] body:not(:has(.maapp)) :where(.content, .modal) .conf-badge { flex: 0 0 auto; white-space: nowrap; }
+  html[data-tel-premium] body:not(:has(.maapp)) :where(.content, .modal) .wm .wm-k1 > .wm-marke { order: 9; margin-inline-start: 0; }
+  html[data-tel-premium] body:not(:has(.maapp)) :where(.content, .modal) .fz-akte-karte { padding: var(--tp-s2) var(--tp-s3); }
+  html[data-tel-premium] body:not(:has(.maapp)) :where(.content, .modal) [data-anker="geraet.berechtigungen"] > :where(div):first-child { margin-bottom: var(--tp-s2); }
+  html[data-tel-premium] body:not(:has(.maapp)) :where(.content, .modal) [data-anker="speicher"] .sec-b > .chk { margin-block: 0 var(--tp-s2); }
 
   /* ---- 10 · FOCUS VISIBLE sur les écrans de T3 ------------------------------------------- */
   html[data-tel-premium] body:not(:has(.maapp)) :is(.tb-modul, .tb-ablauf, .zpl-karte, .ncenter, .nav-faden, .side, .mz-zeile, [data-anker="todos"], .pfl-deckung, .dka-block, .fsearch-bar, [data-anker="lage.cockpit-metier"], [data-anker="auditmappe.kennzahlen"]) :is(a, button, input, textarea, [tabindex]):focus-visible,
