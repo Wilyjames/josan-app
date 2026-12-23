@@ -36,7 +36,7 @@ export const UNTERWEISUNG_QUELLE = "state:verwaltung";
 /** Les causes d'illisibilite, en allemand, passees a `tt` au rendu. */
 export const UW_GRUND = Object.freeze({
   KEIN_PROFIL: "Dein Konto ist mit keinem Mitarbeiter-Profil verknüpft, die Schulungen der Verwaltung lassen sich dir nicht zuordnen.",
-  ABLAGE_FEHLT: "Die Ablage der Verwaltung (Schulungen) ist von diesem Gerät aus nicht lesbar.",
+  ABLAGE_FEHLT: "Deine Schulungen und Unterweisungen konnten gerade nicht geladen werden. Versuch es später noch einmal.",
   LISTE_UNLESBAR: "Die Schulungsliste der Verwaltung hat eine unlesbare Form.",
 });
 

@@ -34,7 +34,7 @@ import { qualisVon, qualisMit, qualisOhne, QUALIS_UNGELESEN_TEXT } from "../../l
 import { eigeneUnterweisungen } from "../../lib/eigene-unterweisungen.js";
 import { UNTERWEISUNG_QUELLE, unterweisungenAusAblage } from "../../lib/unterweisung-zeilen.js";
 import { treffpunktTeile } from "../../lib/treffpunkt.js";
-import { meineLohnabrechnungen, abrechnungenAnzeigen } from "../lohn/meineAbrechnungen.js";
+import { meineLohnabrechnungen, abrechnungenAnzeigen } from "../lohn/meineAbrechnungen.js"; import { NichtGeladen } from "../ma-design/NichtGeladen.jsx"; import { lohnStand, verfNichtGeladen } from "../ma-design/nichtGeladenStand.js";   // MA-3 (23.12) : nicht geladen ≠ nichts da
 import { meineDokumente, DOK_UNLESBAR } from "./meineDokumente.js";   // E7 433050 (K3 04-1) : SES pièces avec fichier, sous read_from[ma:meine_dokumente] AUS
 import { SCHRIFTEN, SCHRIFT_STUFEN, stufeVerschieben, normUi, lokaleAnzeigeLoeschen } from "../../lib/ui-schrift.js";
 import { getPushStatus, subscribeToPush, unsubscribeFromPush } from "../notifications/push.js";
@@ -145,7 +145,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
   const [maVorschau, setMaVorschau] = useState(null);
   const [p1, setP1] = useState(""); const [p2, setP2] = useState(""); const [showP, setShowP] = useState(false); const [busyPw, setBusyPw] = useState(false);
   const [meineUw, setMeineUw] = useState(null);
-  const [vomServer, setVomServer] = useState(null);
+  const [vomServer, setVomServer] = useState(undefined);   // MA-3 (23.12) : undefined = wird geladen
   const [meineDok, setMeineDok] = useState(null);   // E7 433050 : null = je ne sais pas, [] = rien (AUS compris)
   const [push, setPush] = useState(null); const [pushBusy, setPushBusy] = useState(false);
   const [ns, setNs] = useState(null);
@@ -308,7 +308,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
   }; const nachweisEntfernen = async (q) => { if (nurLesen) return sperrHinweis(); if (!Array.isArray(qualis)) return toast(tt(QUALIS_UNGELESEN_TEXT), "warn"); if (!await frage({ titel: tt("Nachweis entfernen?"), text: q.name || "", details: tt("Der Nachweis verschwindet aus deiner Liste und aus der Ablauf-Warnung der Disposition. Du kannst ihn jederzeit neu hinterlegen."), gefahr: true, okLabel: tt("Ja, entfernen") })) return; try { const r = await rueckmeldung(setQualis(qualisOhne(qualis, q.id)), "state:qualis"); if (r.ok) toast(r.wartet ? tt(WARTET_TEXT) : tt("Nachweis entfernt")); } catch (err) { toast(tt(schreibFehlerText(err)), "err"); } };   // REV 1111 P006-F2 (TRANCHÉ : avec confirmation)
   const angefordert = angeforderteKarten(glocken);   // nuit 21.11 : sous ma:anforderung_karte_bis_dokument_1121 le carton reste jusqu'à la pièce (anforderungKarte.js) ; AUS = les cloches non lues, comme avant
   // ---------- Lohnabrechnungen (ST-03) ----------
-  const meine = abrechnungenAnzeigen(viewAs ? null : vomServer, (lohn || []).filter((l) => l.maId === me.id));
+  const meine = abrechnungenAnzeigen(viewAs ? null : vomServer, (lohn || []).filter((l) => l.maId === me.id)); const lohnLage = viewAs ? "da" : lohnStand(vomServer, meine.length);
   const lohnNeu = glocken.some((n) => n.typ === "lohn_verfuegbar" && !n.gelesen_am);
   //  P57 A ① et ③ — hors ligne, absent et refusé ne se confondent plus, et le
   //  dernier bulletin ouvert reste en mémoire (lié au COMPTE). AUS : getFile nu
@@ -522,7 +522,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
           </span>
           {l.fileId ? <button className="mx-mini" onClick={() => maAnsehen(l.fileId, "Lohn_" + l.monat + ".pdf")}>{tt("ansehen")}</button> : <span className="mx-mst p" data-wert="ohne-datei">{tt("Datei nicht mehr vorhanden")}</span>}
           {l.fileId ? <button className="mx-mini" onClick={() => down(l)}>{tt("Herunterladen")}</button> : null}   {/* REV 1111 : Datei freigegeben (fileId leer) → keine toten Knöpfe */}
-        </div>) : <div className="mx-none">{tt("Noch keine Lohnabrechnungen abgelegt — die Disposition stellt sie hier bereit.")}</div>}
+        </div>) : lohnLage === "laedt" ? <div className="mx-none">{tt("Wird geladen …")}</div> : lohnLage === "fehlt" ? <NichtGeladen was="lohn" onErneut={() => meineLohnabrechnungen().then(setVomServer)} /> : <div className="mx-none">{tt("Noch keine Lohnabrechnungen abgelegt — die Disposition stellt sie hier bereit.")}</div>}
       </div>
     </section>);
   // E7 433050 (K3 04-1) : « Meine Dokumente » — un bloc DANS la carte « Meine Nachweise » (pas de 15e pastille, inventaire n°13),
@@ -579,7 +579,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
             {(n.typName ? n.typName + " — " : "") + (n.text || "") + " · von der Verwaltung"}
           </span>
         </div>)}
-        {meineQ === null ? <div className="mx-none">{tt(QUALIS_UNGELESEN_TEXT)}</div> : meineQ.length ? meineQ.map((q) => {
+        {meineQ === null ? (leseFehlerFuer(["state:qualis"]) ? <NichtGeladen was="nachweise" quelle="state:qualis" /> : <div className="mx-none">{tt("Deine Nachweise werden geladen …")}</div>) : meineQ.length ? meineQ.map((q) => {
           const dl = q.ablauf ? berlinTageDiff(t0, q.ablauf) : null;
           const [c, lab] = dl == null ? ["p", tt("ohne Ablauf")] : dl < 0 ? ["r", tt("abgelaufen")] : dl <= 30 ? ["o", dl === 0 ? tt("läuft heute ab") : (p57aAn() ? ttSatz(`noch ${dl} ${dl === 1 ? "Tag" : "Tage"}`) : `noch ${dl} ${dl === 1 ? "Tag" : "Tage"}`)]   /*  P57 A ⑤ : la phrase ENTIÈRE passe par ttSatz  */ : ["g", "gültig"];
           const pr = verwMa ? nachweisPruefung(q, verwMa.verw, [...glocken, ...verwMa.eigene]) : null;   // TERRAIN documents (ba-04) : le verdict du bureau — nachweisStand.js ①
@@ -696,7 +696,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
   const sVerf = (
     <section className="mx-card mx-pfs" id="pf-verf" key="verf">
       <Kopf n="kalender" t="MEINE VERFÜGBARKEIT — NÄCHSTE 3 WOCHEN" sub="Antippen zum Wechseln: frei → ✚ möchte gern arbeiten → ✕ nicht verfügbar. Die Disposition sieht das live bei der Planung." />
-      <div className="mx-pfs-b">
+      {verfNichtGeladen(verf, me.id) ? <div className="mx-pfs-b"><NichtGeladen was="verfuegbarkeit" quelle="state:verf" /></div> : <div className="mx-pfs-b">
         <div className="mx-vgrid" data-anker="ma-verfuegbarkeit">
           {tage.map((d) => {
             const iso = isoDay(d), st = meineVerf[iso] || "frei", [sy, txt, c] = VST[st] || VST.frei, wd = WT[(d.getDay() + 6) % 7], k = d.getDate() + "." + (d.getMonth() + 1) + ".";
@@ -715,7 +715,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
           <span className="mx-r"><i>✕</i>{vNein} {vNein === 1 ? tt("Tag nicht verfügbar") : tt("Tage nicht verfügbar")}</span>
         </div>
         <p className="mx-hint2">{tt("✓ frei · ✚ möchte gern zusätzlich arbeiten · ✕ nicht verfügbar. Kein Ersatz für einen Urlaubsantrag!")}</p>
-      </div>
+      </div>}
     </section>);
   const sPush = viewAs ? null : (
     <section className="mx-card mx-pfs" id="pf-push" data-anker="ma-profil.benachrichtigungen" key="push">

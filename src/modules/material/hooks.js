@@ -8,7 +8,7 @@
 import { useEffect, useMemo, useState } from "react"; import { rueckgabenNachholenBeimOeffnen, ausstehendeSenden } from "./rueckgabeTuer.js";   // K1-MATERIAL-FIX 31.10 : les Rückgaben garées, rattrapées (Schalter, Standard AUS)
 import { useQuery } from "@tanstack/react-query";
 import { queryClient } from "../../data/queryClient.js";
-import { materialRepository } from "./repository.js";
+import { materialRepository, MATERIAL_KEY } from "./repository.js"; import { useLeseFehler } from "../../lib/leseFehlerHook.js";
 import { materialNichtBereitQuelle } from "./nichterhalten.js";
 import { materialRueckgabeQuelle } from "../../lib/vorschau/material.js";
 
@@ -18,7 +18,7 @@ export function useMaterial() {
   const q = useQuery({
     queryKey: ["material", "inventar"],
     queryFn: () => materialRepository.uebersicht(),
-  });
+  }); const gefallen = !!useLeseFehler(MATERIAL_KEY);   // MA-3 23.12 : die Lesung ist gefallen (sGet wirft nie)
   const daten = q.data || LEER; useEffect(() => { if (q.data) { ausstehendeSenden().catch(() => {}); rueckgabenNachholenBeimOeffnen(); } }, [q.data]);   // K1-BAU-MAT3 (M2) : was auf das Netz wartete, geht über die Tür — ohne Schalter
 
   return useMemo(() => {
@@ -35,7 +35,7 @@ export function useMaterial() {
       return r;
     };
     return {
-      laedt: q.isLoading, gelesen: q.data !== undefined, fehler: !!q.isError && q.data === undefined,   // Z1 audit-fix 13.12 : « gelesen » ≠ « leer » (ligne existante, hooks.js est cité par numéro)
+      laedt: q.isLoading, gefallen, gelesen: q.data !== undefined, fehler: !!q.isError && q.data === undefined,   // Z1 audit-fix 13.12 : « gelesen » ≠ « leer » (ligne existante, hooks.js est cité par numéro)
       inventar: daten.inventar || [],
       bewegungen: daten.bewegungen || [],
       rueckgaben: daten.rueckgaben || [],
@@ -105,7 +105,7 @@ export function useMaterial() {
       mieteSpeichern: aktion((a) => materialRepository.mieteSpeichern(a)), mieteRueckgabeBestaetigen: aktion((a) => materialRepository.mieteRueckgabeBestaetigen(a)), mieteRueckgabeZuruecknehmen: aktion((a) => materialRepository.mieteRueckgabeZuruecknehmen(a)), mieteArchivieren: aktion((a) => materialRepository.mieteArchivieren(a)), mieteWiederherstellen: aktion((a) => materialRepository.mieteWiederherstellen(a)), mieteKautionSetzen: aktion((a) => materialRepository.mieteKautionSetzen(a)),   /* 10.11.2026 · Mietmaterial : les cinq portes (repository.js, fin de fichier) */ verlustBuchen: aktion((a) => materialRepository.verlustBuchen(a)), defektErledigen: aktion((a) => materialRepository.defektErledigen(a)), // 27.10.2026 · audit n°12 — réparer ou mettre au rebut une pièce defekt
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [q.data, q.isLoading, q.isError]);
+  }, [q.data, q.isLoading, q.isError, gefallen]);
 }
 
 /**
