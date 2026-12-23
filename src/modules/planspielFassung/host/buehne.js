@@ -2,10 +2,12 @@
 //  PLANSPIEL-FASSUNG · HÔTE — LE DÉROULEMENT (sans React, testable) :
 //   ① la page et le premier passage partent ensemble ; ② la page dit « bereit » : elle reçoit la dernière lecture gardée, datée ;
 //   ③ puis chaque passage, en entier, dès qu'il est fini ; ④ un « puls » au moins toutes les 20 s (la page dit « Keine Nachricht » après 90 s).
+//  Une pièce qui manque ne ferme pas la page (stuecke.js) ; seuls D1, D2 et Z_kern sont exigés.
 //  Un profil qui ne voit pas les montants reçoit des blocs sans montant (direkt/ohneBetraege.js) : retirés ICI, avant tout envoi.
 //  Bild (ce que Host.jsx montre) : { phase: 'laden' | 'seite' | 'fehler', src, grund, anteil }   anteil : part du premier passage déjà lue, 0 à 1
 // ============================================================
 import { nachricht, vonSeite, startFehlt, bloeckeVon, iso, SEITE, BLOECKE } from './protokoll.js'
+import { stueckeFuellen } from './stuecke.js'
 import { fuerProfil, siehtBetraege } from '../direkt/ohneBetraege.js'
 import { dranSeite } from '../direkt/dranSeite.js'
 
@@ -33,7 +35,9 @@ export function buehneNeu({ antrieb, horcher, letzteHolen = async () => null, ur
     gib: (p) => {
       if (!lebt) return
       if (p.gelesen == null || startFehlt(p.werte).length) { if (jetzt) senden(jetzt = { ...jetzt, nichtGelesen: p.nichtGelesen }); return }
-      const b = fuerProfil(bloeckeVon(p.werte), ich.k); jetzt = { quelle: 'direkt', gelesen: p.gelesen, nichtGelesen: p.nichtGelesen, lesung: p.lesung }; for (const k of BLOECKE) jetzt[k] = JSON.stringify(b[k])
+      const b = fuerProfil(bloeckeVon(p.werte), ich.k), { d3, ng, rang } = stueckeFuellen({ d1: b.d1, d3: b.d3, ng: p.nichtGelesen, alt: jetzt || letzte })
+      b.d3 = { ...d3, profil: { ...d3.profil, ich } }   // le profil connecté vient d'ici, jamais d'une lecture : sans lui la page ouvrirait toutes les vues (seite/wer.js)
+      jetzt = { quelle: 'direkt', gelesen: p.gelesen, nichtGelesen: ng, lesung: p.lesung, rang }; for (const k of BLOECKE) jetzt[k] = JSON.stringify(b[k])
       if (werIch) SITZUNG = { wer: werIch, stand: jetzt }
       if (bild.phase === 'fehler' && bild.grund === 'daten') setz({ phase: da ? 'seite' : 'laden', grund: null })
       senden(jetzt)

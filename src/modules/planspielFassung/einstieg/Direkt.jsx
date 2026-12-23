@@ -1,0 +1,48 @@
+// ============================================================
+//  PLANSPIEL-FASSUNG · UNE SEULE ENTRÉE (ordre COORD2, 23.12.2026) — clé planspiel:fassung_1223, Leitung, et le cadre de
+//  l'hôte présent : l'onglet « Planspiel » ouvre directement la nouvelle version en plein cadre ; la ville d'hier reste
+//  derrière le petit bouton « Bisherige Ansicht ». PlanspielTor.jsx n'est pas touché : le clic sur son onglet est pris au
+//  passage (écouteur sur la porte, avant que la page ne le reçoive). Fermer rend « Mein Zwilling », où l'on était.
+// ============================================================
+import { useEffect, useRef, useState } from "react";
+import { tt } from "../../../i18n.js";
+import { useTelefon } from "./telefon.js";
+
+export const REITER = '[data-geste="planspiel-reiter-planspiel"]';
+
+/** Prend le clic sur l'onglet « Planspiel » de la porte `tor` ; `frei.current` vrai : le clic passe (l'ancienne ville). */
+export function reiterNehmen(tor, frei, oeffnen) {
+  const klick = (e) => {
+    if (!e.target.closest || !e.target.closest(REITER) || frei.current) return;
+    e.preventDefault(); e.stopPropagation(); oeffnen();
+  };
+  tor.addEventListener("click", klick, true);
+  return () => tor.removeEventListener("click", klick, true);
+}
+
+function Offen({ Host, profil, onZu }) {
+  const schliessen = useTelefon(onZu);
+  return <Host profil={profil} onZu={schliessen} />;
+}
+
+const REIHE = { marginBottom: "1rem" };
+export default function Direkt({ profil, Host }) {
+  const ref = useRef(null), frei = useRef(false);
+  const [offen, setOffen] = useState(false);
+  useEffect(() => {
+    const tor = ref.current && ref.current.closest(".ps1215-tor");
+    return tor ? reiterNehmen(tor, frei, () => setOffen(true)) : undefined;
+  }, []);
+  const bisher = () => {
+    const tor = ref.current.closest(".ps1215-tor"), reiter = tor && tor.querySelector(REITER);
+    if (!reiter) return;
+    frei.current = true;
+    reiter.click();
+  };
+  return (
+    <div ref={ref} style={REIHE} data-anker="planspiel-1215.fassung">
+      <button type="button" className="btn-ghost" data-geste="planspiel-fassung-bisher" onClick={bisher}>{tt("Bisherige Ansicht")}</button>
+      {offen ? <Offen Host={Host} profil={profil} onZu={() => setOffen(false)} /> : null}
+    </div>
+  );
+}
