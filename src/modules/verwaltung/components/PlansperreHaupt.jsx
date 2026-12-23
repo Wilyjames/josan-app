@@ -52,7 +52,7 @@ export default function PlansperreHaupt({ typen = [], mitarbeiter = [], maDokume
     <div data-testid="plansperre-haupt" data-anker="verwaltung.plansperre-haupt" data-schalter={PLANSPERRE_HAUPT_SCHALTER} style={{ marginBottom: "var(--sp-2)" }}>
       <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "var(--sp-2)" }}>
         <b>{tt("Plansperre")}: {tt(an ? "ein" : "aus")}</b>
-        {darf && <button type="button" className="btn-ghost sm" disabled={laeuft || gefallen} data-testid="plansperre-haupt-knopf" onClick={umlegen}>
+        {darf && <button type="button" className="btn-ghost sm" disabled={laeuft || gefallen} title={ungelesen ? tt("Mitarbeiter oder Dokumente sind gerade nicht geladen.") : laeuft ? tt("Wird gespeichert …") : ""} data-testid="plansperre-haupt-knopf" onClick={umlegen}>
           {tt(an ? "Ausschalten" : "Einschalten")}</button>}
       </div>
       {gefallen ? <LeseFehlerHinweis quelle={QUELLEN} className="hint" text={tt("Gerade nicht gelesen: wie viele Personen gesperrt sind, steht hier, sobald alles geladen ist.")} />

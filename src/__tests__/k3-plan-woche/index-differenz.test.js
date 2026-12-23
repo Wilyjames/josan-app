@@ -18,6 +18,7 @@ import path from "node:path";
 import process from "node:process";
 import { indexDifferenz, indexMischen } from "../../lib/indexDifferenz.js";
 import { wochenBehalten } from "../../lib/refreshLauf.js";
+import { wochenVorleser } from "../../lib/wochenNachlesen1223.js";   // K11 23.12 : la même ligne d'App.jsx prépare la lecture par vagues (le vrai module, clé éteinte)
 
 const APP = readFileSync(path.join(process.cwd(), "src", "legacy", "App.jsx"), "utf8");
 const bis = (a, b) => { const i = APP.indexOf(a); expect(i, a).toBeGreaterThan(-1); const j = APP.indexOf(b, i); expect(j, b).toBeGreaterThan(i); return APP.slice(i, j); };
@@ -41,7 +42,7 @@ async function lauf({ start, index, tout = false, keys = ["plan:index"], tipp = 
   };
   const ks = new Set(keys);
   const inTipparbeit = (t) => tipp.includes(t);
-  const deps = { wochenVorleser, tout, keys: ks, indexStand, planungRepository, wochenLesen: wl(planungRepository), inBloecken, inTipparbeit, planBasisUebernehmen: () => {},
+  const deps = { wochenVorleser, tout, keys: ks, indexStand, planungRepository, wochenLesen: wl(planungRepository), wochenVorleser, inBloecken, inTipparbeit, planBasisUebernehmen: () => {},
     indexDifferenz, indexMischen, wochenBehalten, verankerRef: { current: null }, setWi: () => {}, wocheNeuVerankern: (a, b, i) => i,
     setData: (fn) => { d = fn(d); } };
   const n = Object.keys(deps);
