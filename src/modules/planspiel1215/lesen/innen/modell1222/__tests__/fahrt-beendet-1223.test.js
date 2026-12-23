@@ -1,0 +1,23 @@
+// K9 · 23.12.2026 — une Fahrgemeinschaft « Beendet » compte pour une Schicht PASSÉE (le trajet reste dans l'histoire), jamais pour une Schicht
+// en cours ou à venir (plus personne ne roule), ni quand elle n'était qu'un Vorschlag. « Heute » = mercredi 16.12.2026.
+import { describe, expect, it } from "vitest";
+import { objektVon } from "../einsatzWoche.js";
+import { modell, QUELLEN } from "./_szene.js";
+
+const g = (status, x = {}) => ["2026-12-14", "2026-12-16", "2026-12-17"].map((datum) => ({ id: `g-${datum}`, datum, baustelle: "Bahnhof Musterstadt", fahrer: { maId: "m1" }, mitfahrer: [{ maId: "m2" }], fahrzeugId: "f4", status, ...x }));
+const lesen = async (fahrgemeinschaft) => { const M = await modell({ quellen: { ...QUELLEN, fahrgemeinschaft } }); return [0, 2, 3].map((d) => objektVon(M, `schicht:0-${d}`).bedingungen.find((b) => b.key === "fahrt").zustand); };
+
+describe("Fahrgemeinschaft « Beendet »", () => {
+  it("passée : comptée ; en cours et à venir : non", async () => {
+    expect(await lesen({ fahrgemeinschaften: g("Beendet"), vorschlaege: [] })).toEqual(["ja", "kein", "kein"]);
+  });
+  it("« Bestätigt » compte partout, « Abgelehnt » nulle part", async () => {
+    expect(await lesen({ fahrgemeinschaften: g("Bestätigt"), vorschlaege: [] })).toEqual(["ja", "ja", "ja"]);
+    expect(await lesen({ fahrgemeinschaften: g("Abgelehnt"), vorschlaege: [] })).toEqual(["kein", "kein", "kein"]);
+  });
+  it("un Vorschlag terminé n'a jamais roulé ; d'autres personnes, un autre chantier : pas cette Schicht", async () => {
+    expect(await lesen({ fahrgemeinschaften: [], vorschlaege: g("Beendet") })).toEqual(["kein", "kein", "kein"]);
+    expect(await lesen({ fahrgemeinschaften: g("Beendet", { baustelle: "Brücke Testtal" }), vorschlaege: [] })).toEqual(["kein", "kein", "kein"]);
+    expect(await lesen({ fahrgemeinschaften: g("Beendet", { fahrer: { maId: "m8" }, mitfahrer: [] }), vorschlaege: [] })).toEqual(["kein", "kein", "kein"]);
+  });
+});
