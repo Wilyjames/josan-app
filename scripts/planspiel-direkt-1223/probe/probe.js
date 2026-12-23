@@ -1,6 +1,6 @@
 // Page de banc, jamais dans le build de l'app : la chaîne entière du direct, avec le client et la session de l'app, dans un vrai navigateur.
 import { supabase } from "../../../src/supabase.js";
-import { alleTeile, ordnen } from "../../../src/modules/planspielFassung/direkt/lauf.js";
+import { alleTeile, laufen, ordnen } from "../../../src/modules/planspielFassung/direkt/lauf.js";
 import { kontextNeu } from "../../../src/modules/planspielFassung/direkt/kontext.js";
 import { dauerlaufNeu } from "../../../src/modules/planspielFassung/direkt/dauerlauf.js";
 import { ersterStand } from "../../../src/modules/planspielFassung/direkt/vorn.js";
@@ -15,8 +15,14 @@ setVerlaufAkteur({ name: "Bank", drole: profil }); setRechteProfil(profil); awai
 const { teile, fehler } = await alleTeile(), passe = [], wahl = new URLSearchParams(location.search);
 // ?latenz=80 : jede Anfrage braucht so viel länger (das Netz) ; ?fenster=0 : ohne das gemeinsame Lesen, zum Vergleich
 const netz = supabase.rest.fetch, latenz = +(wahl.get("latenz") || 0); let anfragen = 0; supabase.rest.fetch = async (u, o) => { anfragen++; if (latenz) await new Promise((r) => setTimeout(r, latenz)); return netz(u, o); };
+// ce que la page montre après un changement, contre un passage tout neuf, chaque lecture faite pour de vrai : les chemins qui diffèrent
+// (deux heures de lecture ne sont pas une différence : une valeur gardée garde l'heure où elle a été lue)
+const uhr = (x) => typeof x === "string" && /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d/.test(x);
+const wege = (a, b, w, aus) => { if (Object.is(a, b) || aus.length > 400 || (uhr(a) && uhr(b))) return aus; const o = (x) => x && typeof x === "object"; if (!o(a) || !o(b) || Array.isArray(a) !== Array.isArray(b)) { if (typeof a !== "function" || typeof b !== "function") aus.push([w, String(a).slice(0, 60), String(b).slice(0, 60)]); return aus; }
+  const l = (x) => (x instanceof Map ? Object.fromEntries(x) : x instanceof Set ? [...x] : x), p = l(a), q = l(b); for (const k of new Set([...Object.keys(p), ...Object.keys(q)])) wege(p[k], q[k], w + "." + k, aus); return aus; };
+const gegenprobe = async () => { const alt = d.stand().K, neu = await kontextNeu({ sb: supabase, profil }); await laufen(neu, teile, {}); const aus = []; for (const n of new Set([...alt.werte.keys(), ...neu.werte.keys()])) wege(alt.werte.get(n), neu.werte.get(n), n, aus); return aus; };
 const zuerst = ersterStand(teile), offen = new Set(zuerst); let t0 = performance.now(), karte = null;
 const d = dauerlaufNeu({ teile, fenster: wahl.get("fenster") !== "0", melde: (e) => { offen.delete(e.name); if (!offen.size && karte == null) karte = Math.round(performance.now() - t0); }, gleichzeitig: +(new URLSearchParams(location.search).get("g") || 3), kontext: async (alt) => kontextNeu({ sb: supabase, profil, alt }),
   stueck: (x) => { if (window.DIREKT && window.DIREKT.stuecke) window.DIREKT.stuecke.push([x.name, Math.round(performance.now() - window.DIREKT.t0)]); },
   fertig: (s) => { passe.push({ ms: s.ms, karte, zuerst: [...zuerst], anfragen, teilweise: s.teilweise, bericht: s.bericht, nichtGelesen: s.nichtGelesen, werte: [...s.K.werte.keys()] }); document.getElementById("stand").textContent = `fertig ${passe.length}`; } });
-t0 = performance.now(); window.DIREKT = { d, passe, lang, form: fehler, kette: ordnen(teile).fehler, wert: (n) => d.stand().K.werte.get(n) }; await d.start();
+t0 = performance.now(); window.DIREKT = { d, passe, lang, form: fehler, kette: ordnen(teile).fehler, wert: (n) => d.stand().K.werte.get(n), gegenprobe }; await d.start();
