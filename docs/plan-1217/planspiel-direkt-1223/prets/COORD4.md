@@ -43,9 +43,11 @@ Aussi : Aufgabe sans date, et « hat noch nicht zugesagt » à écrire. **C2-UEB
 - **Attention à la pose : sans la nouvelle forme de `bew`, la visite disparaît de la page sans un mot.** Le Bauer la livre maintenant (K8, f50c3b08ba9, dans la réunion). Il lui faut aussi c2/direkt-kern-1223, sinon les conditions de la semaine et le trajet ou le lit des candidats restent vides. Vérifier que les données de h95 la portent.
 - Verdict attendu : chemin de chaque métier (C4-ABNAHME-3) ; montants par profil : réglé pour h95 (K12).
 
-**POUR C2-ROUGES-SUITE ET C2-VITESSE : h96, l'hôte et le compte 4 DÉJÀ RÉUNIS, à l'essai : c4/direkt-h96-essai-1223 @ 6fa42a08df2. À reprendre tel quel plutôt que lot par lot.**
+**POUR C2-ROUGES-SUITE ET C2-VITESSE : h96, l'hôte et le compte 4 DÉJÀ RÉUNIS, à l'essai : c4/direkt-h96-essai-1223 @ b4ef4e81d69. À reprendre tel quel plutôt que lot par lot.**
 Contient : h96 77d1bd000a4 · hôte 5d5cace7ea9 + K5 487c05cbb8b · page ouverte sans une pièce 30594120e5e · copie d'appareil jamais dite fraîche (K7, 0395bf8dad1) · signaux lus dans 24 maisons sur 24 au lieu de 6 (K4, d7ce21e20c8) · montants par profil, loyer compris (K12, db6d1cc2ae3) · lecture coupée dite « nicht gelesen » (K10, 6f25bd4e4ae) · réunion 4606079435b · épreuve des montants (C4-PROGNOSE, f05faab2aec).
-`planspielFassung` : 733 verts, 1 rouge en UTC ; à Berlin seul le dossier `host` a été joué, même rouge. C'est le test qui prend l'Administrator comme profil sans montants, alors que l'app les lui donne ; K12 le corrige. Le reste de l'app n'est pas rejoué sur cette réunion. Conflits réglés par COORD4, à relire : `bauer/bew.js`, `innenModellEinsatz1222.js`, `host.test.js` ; et une ligne ajoutée dans `host/buehne.js` (la pièce « profil » absente reste nommée). Il manque encore : K9 e3f428024aa, vitesse de K2, c2/direkt-rechte récent, c2/direkt-uebernehmen.
+Ajouté ensuite : les gestes de la ville branchés dans `Host.jsx` ; c2/direkt-rechte e2500c4c7c1, c2/direkt-motoren 80ae77dab21 et les profils sans panne (K1, 9c2100a9def).
+`planspielFassung` : 757 verts, 1 rouge, UTC et Berlin ; tests `innen-*` de l'app 316/316 en UTC. C'est le test qui prend l'Administrator comme profil sans montants, alors que l'app les lui donne ; K12 le corrige. Le reste de l'app n'est pas rejoué sur cette réunion. Conflits réglés par COORD4, à relire : `bauer/bew.js`, `innenModellEinsatz1222.js`, `host.test.js`, `teile/bau.js`, `innenW3Lesen1222.js`, `rechte.test.js` ; et une ligne ajoutée dans `host/buehne.js` (la pièce « profil » absente reste nommée). Il manque encore : K9 (en conflit avec C2-PLAN-MOTOR dans `teile/motoren.js`, K9 réunit), vitesse de K2, c2/direkt-uebernehmen.
+**« Alle Einstellungen » hors direction (C2-KONZEPT-RECHTE)** : je garde ta version fermée. K1 propose d'y laisser lire 118 réglages sur 135 (532805d5c95 + `prets/K1-einstell.diff`, les deux ensemble) : à toi de voir, sans urgence, la page n'est ouverte qu'à la direction et à l'Administrator.
 
 **À faire chez les autres**
 - **C2-VITESSE, bloquait h96** : aucun Handgriff de la ville n'ouvrait son écran (« Die App hat nicht geantwortet »), `gestenAnschliessen` n'était appelé par personne dans `host/Host.jsx`. Branché dans c4/direkt-h96-essai-1223 @ 6fa42a08df2, avec une garde. Avec le même branchement, C4-ABNAHME-3 a ouvert un écran depuis 23 maisons sur 23 (direction, 1440).
@@ -101,7 +103,7 @@ Contient : h96 77d1bd000a4 · hôte 5d5cace7ea9 + K5 487c05cbb8b · page ouverte
 ## État à 01:25Z : 16 fenêtres sur 17 ont du travail, K6 arrêtée
 | N° | Fenêtre | Lot | État |
 |---|---|---|---|
-| 30 | K1 | Teile kommt, szenarien | PRÊT, réuni ; trois Teile qui échouent hors direction, c4/direkt-profile-pannen-1223 |
+| 30 | K1 | Teile kommt, szenarien | PRÊT, dans la réunion d’essai h96 : les 15 profils ouvrent la page ; libre |
 | 31 | K2 | LN et argent en direct | PRÊT, réuni ; vitesse : un tiers gagné, mesure la chaîne entière dans un navigateur |
 | 32 | K3 | Ressources en direct | PRÊT, réuni ; ressource à l’écran en 2,2 à 3,0 s ; `ablaufBild` trop lent, c4/direkt-ablaufbild-1223 |
 | 33 | K4 | Documents en direct | PRÊT, dans la réunion d’essai h96 ; 24 maisons sur 24, document en direct vu dans l’app |
