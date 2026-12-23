@@ -268,6 +268,7 @@ EN COURS · `reprise/c2-h97-tete-1223` @ **85c0725c714** : app entière 6e4abeff
 
 ## 18:27, CSS-TELEFON
 - **`c4/css-telefon-1223b` @ a391ff653fc (PRÊT À RELIRE)**, remplace c333367eba8, contient app-gesamt @ c638ec8f1d7. Menu du téléphone, version B : tout écran du menu à deux touches, 15 profils. Aucune clé, aucune migration. `inventaire/TEL-ZWEI-TIPPS.md`.
+- **`c4/app-css-buero-1223` @ b2e7b920999 (lot 17, PRÊT)** : base `c4/app-gesamt-1223` @ 7ca26743ee1, contient tout CSS-BUERO. Aucune clé, aucune migration. `prets/CSS-BUERO.md`.
 ## 18:35, C2-BAUSTELLE-GANZ
 - **`c2/baustelle-ganz-1223` : 59164982bc0 puis 877dea0c7bb (PRÊT À RELIRE)**, base h98. Migrations 146000 et 146100 avec inverses ; messages que l’app montre d’elle-même. Détail et reste ouvert : `prets/C2-BAUSTELLE-GANZ.md`. Attention : les lots 2 à 5 (4958fb74b81) ne sont pas dans h98.
 
