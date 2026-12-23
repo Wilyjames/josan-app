@@ -129,7 +129,7 @@ export const ECHTZEIT_KARTE = {
   "lohn:teamleiter_lesen": [["abschluss"],["akten"],["alle-profil"],["anschlaege"],["auditmappen"],["bestaetigung"],["chat-unread"],["dateien"],["datencenter"],["dokumente"],["eventlog"],["fahrgemeinschaft"],["fin"],["fuhrpark"],["ketten"],["koordination"],["kraftstoff"],["lehren"],["ln"],["lohn"],["material"],["nichtkonformitaeten"],["notifications"],["planungsfaelle"],["postfach"],["projekte"],["projektierung"],["qm-freigaben"],["smart"],["sonstige_antraege"],["tagesbericht"],["team-gruppen-meine"],["unbestaetigt"],["unterkunft"],["verwaltung"],["zeitbefund"]],
   "lohn:uez_je_tag": [["abschluss"],["antraege"],["erloeszuordnung"],["ln"],["lohn"],["nachweis"]],
   "lohn:uez_wochentag_sperre_1118": [["abschluss"],["alle-profil"],["anschlaege"],["antraege"],["bestaetigung"],["dokumente"],["durchfuehrung"],["einsatzsteuerung"],["erloeszuordnung"],["eventlog"],["kraftstoff"],["ln"],["lohn"],["lohnkosten"],["nachweis"],["notifications"],["projekte"],["team-gruppen-meine"],["unterkunft"],["verwaltung"]],
-  "lohn:urlaub_arbeit_mit_ist_1117": [["antraege"],["nachweis"],["verwaltung"]],
+  "lohn:urlaub_arbeit_mit_ist_1117": [["antraege"],["lohn"],["nachweis"],["verwaltung"]],
   "lohn:urlaub_kuerzung_entscheidung": [["lohn"]],
   "lohn:urlaub_mois_clos_fige_1128": [["abschluss"]],
   "lohn:urlaub_ohne_vertrag_unbezahlt": [["antraege"],["dokumente"],["erloeszuordnung"],["kraftstoff"],["ln"],["lohn"],["nachweis"]],
