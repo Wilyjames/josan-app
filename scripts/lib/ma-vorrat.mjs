@@ -50,6 +50,9 @@ export const MA_FAUL = [
   "src/modules/chat/components/AlleMitarbeiterKanal.jsx",
   "src/modules/ma-profil/ProfilMaquette.jsx",
   "src/modules/smart/components/LageMitarbeiter.jsx",
+  // MA-TELEFON 23.12.2026 : le protocole de véhicule (panneau Fahrzeug du MA) et les preuves de groupe, que le banc ne voyait pas.
+  "src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx",
+  "src/modules/chat/components/TeamGruppen.jsx",
 ];
 
 export const MARKE = "[] /*__MA_VORRAT__*/"; export const MARKE_BUILD = "[] /*__BUILD_ASSETS__*/";   // audit2 perf P3 (10.11.2026) : la liste des fichiers /assets/ de ce build, pour le ménage du cache (public/sw.js, zuVielAssets)

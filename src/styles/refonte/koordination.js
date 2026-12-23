@@ -220,5 +220,25 @@ export const REFONTE_KOORDINATION_CSS = `
 @media (max-width:640px){
  .shell .ko-schirm .kf-lt-betraege>.kf-lt-b,.shell .ko-schirm .kpis>.kpi,.shell .aufg ~ .kf-lt .kf-lt-betraege>.kf-lt-b{flex-basis:calc(50% - 1px)}
 }
+/* CSS-TELEFON 23.12 : « ‹ Zeitraum › » ne se sépare plus à la ligne ; les quatre gestes de la Steuerung en deux colonnes égales */
+.shell .content .aufg-z-meta svg{display:inline-block;vertical-align:-.15em;margin-right:.25rem}
+@media (max-width:620px){
+ .shell [data-anker="kostenblick-abteilung"] .row>.seg{flex:1 1 100%}
+ .shell [data-anker="kostenblick-abteilung"] .row>b{flex:1 1 0;min-width:0;text-align:center;font-size:var(--fs-sm)}
+ .shell [data-anker="kostenblick-abteilung"] .row>.btn-ghost{flex:none}
+ .shell .content .gf-leiste-gesten{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;margin-top:.75rem}
+ .shell .content .gf-leiste-gesten>.btn{width:100%;margin:0;padding-inline:.5rem;justify-content:center;text-align:center;white-space:normal}
+}
 /* ---- fin ANKER-css-seite-koordination ---- */
+/* 23.12 · CSS-BUERO : la bande du Zwilling (posée dessous par order) et la carte « Meine Aufgaben » collaient à ce qui précède ;
+   le repère de lieu et le nom du service se lisent sur une ligne ; une note ne colle plus au bouton ni au cadre qui suit. */
+@media (min-width:621px){
+ .content>.ko-schirm,.content>.aufg,:has(>.ko-schirm)>.ko-schirm{margin-bottom:var(--sp-4)}
+ .ko-schirm .sec-b>.hint+div,[data-anker="todo.erinnerungen"] .sec-b>.hint+*{margin-top:10px}
+}
+.aufg .aufg-z-meta .td-ic{display:inline-flex;vertical-align:-.15em;margin-right:4px}
+/* 23.12 · CSS-BUERO : « Digitaler Zwilling », dix tuiles sur une ligne : « Entscheidungen » sortait de la sienne à 1440 ; chaque tuile garde au moins son mot. (tagesbericht.js est gardé à l'octet.) */
+@media (min-width:1180px){
+ :root:has(.tb-modul[data-design][data-anker="tagesbericht.team"]) .shell .content .zentrale.zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-glieder{grid-template-columns:repeat(10,minmax(min-content,1fr))}
+}
 `;

@@ -11,9 +11,9 @@
 
   /* ---- 0 · LA PASTILLE DE L'ASSISTANT (.jd-knopf) -------------------------------------------
      Base : au téléphone elle s'asseyait DANS la barre du bas (à droite, la barre se rétrécissait pour elle).
-     Décision T3 : compacte (2.75rem), posée AU-DESSUS de la barre du bas, zone sûre comprise ; la barre
-     reprend toute sa largeur ; la place réservée sous le contenu (.mobbar-platz) grandit de la hauteur de
-     la pastille, pour que la dernière ligne d'un écran puisse toujours défiler hors d'elle.
+     T3 l'avait posée AU-DESSUS de la barre : elle y couvrait « Öffnen », « Fragen » et la fin des lignes (signalé à 360,
+     23.12.2026). Elle est de nouveau DANS la barre, à droite, à sa place à elle, comme sur les écrans V2 ; compacte
+     (2.75rem), zone sûre comprise. Sans barre du bas, elle reste au-dessus du bord.
      Hauteur de barre : la plus grande des deux, celle de la maison (--mobbar-h) ou la compacte de T1. */
   html[data-tel-premium] {
     --t3-fuss: max(var(--mobbar-h, 0rem), var(--tp-fuss-hoehe, 3.5rem));
@@ -25,7 +25,7 @@
     height: var(--t3-pille);
     right: calc(var(--tp-rand, 1rem) + env(safe-area-inset-right, 0rem));
     bottom: var(--t3-pille-unten);
-    z-index: 39; /* sous la barre du bas (40) et les feuilles, au-dessus du contenu */
+    z-index: 39; /* sous les feuilles, au-dessus du contenu */
     border: 1px solid var(--tp-linie);
     background: var(--tp-flaeche);
     color: var(--tp-gold-text);
@@ -33,18 +33,24 @@
   }
   html[data-tel-premium] body:not(:has(.maapp)) .jd-knopf.jd-knopf-rot { border-color: var(--tp-rot); }
   html[data-tel-premium] body:not(:has(.maapp)) .jd-knopf .jd-zahl { top: -0.375rem; right: -0.375rem; }
+  html[data-tel-premium] body:not(:has(.maapp)):has(.mobbar) .jd-knopf.jd-knopf {
+    right: calc(var(--tp-s2) + env(safe-area-inset-right, 0rem));
+    bottom: calc((var(--t3-fuss) - var(--t3-pille)) / 2 + env(safe-area-inset-bottom, 0rem));
+    z-index: 41; /* sur la barre (40), à la place que la barre lui laisse */
+    box-shadow: none;
+  }
   html[data-tel-premium] body:not(:has(.maapp)):has(.jd-knopf) .mobbar {
-    padding-right: env(safe-area-inset-right, 0rem);
+    padding-right: calc(var(--t3-pille) + 2 * var(--tp-s2) + env(safe-area-inset-right, 0rem));
   }
   html[data-tel-premium] body:not(:has(.maapp)):has(.jd-knopf) .mobbar-platz {
-    min-height: calc(var(--t3-fuss) + var(--t3-pille) + var(--tp-s4, 1rem));
+    min-height: calc(var(--t3-fuss) + var(--tp-s4, 1rem));
   }
-  /* le « Neue Nachricht » du chat s'empile au-dessus de la pastille, jamais dessus */
+  /* le « Neue Nachricht » du chat se pose au-dessus de la barre */
   html[data-tel-premium] body:not(:has(.maapp)) .chat-fab.chat-fab {
     width: var(--t3-pille);
     height: var(--t3-pille);
     right: calc(var(--tp-rand, 1rem) + env(safe-area-inset-right, 0rem));
-    bottom: calc(var(--t3-pille-unten) + var(--t3-pille) + var(--tp-s3, 0.75rem));
+    bottom: var(--t3-pille-unten);
     box-shadow: var(--tp-schatten-hoch);
   }
 
@@ -231,6 +237,18 @@
     min-height: var(--tp-ziel);
     border-radius: var(--tp-r-pille);
   }
+
+  /* « Wirkung dieser Änderung » (Wochenplan) : trois grands boutons et quatre pastilles restaient posés sur la barre du bas et
+     cachaient le plan. Le bandeau se pose au-dessus de la barre et ne montre d'avance que ce qui alerte ; le reste sous « Einzelheiten ». */
+  html[data-tel-premium] .pwb.pwb {
+    bottom: calc(var(--t3-fuss) + var(--tp-s2) + env(safe-area-inset-bottom, 0rem));
+    padding: var(--tp-s3);
+    gap: var(--tp-s2);
+  }
+  html[data-tel-premium] .pwb:not([data-offen]) .pwb-kurz li:not([data-ton=gefahr], [data-ton=warn]) { display: none; }
+  html[data-tel-premium] .pwb:not([data-offen]) .pwb-kurz:not(:has([data-ton=gefahr], [data-ton=warn])) { display: none; }
+  /* le zéro d'une matrice reste discret, mais lisible (3,2:1 avant) */
+  html[data-tel-premium] .tb-modul[data-design] .tb-cp .tb-spiegel > table td[data-null] { color: var(--tp-leise); }
 
   /* ---- 5 · NAVIGATION : fil d'Ariane, menu latéral, recherche ------------------------------- */
   html[data-tel-premium] body:not(:has(.maapp)) .nav-faden {

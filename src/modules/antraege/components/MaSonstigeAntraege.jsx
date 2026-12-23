@@ -60,6 +60,7 @@ function CheckinBlock({ me, week, sa, toast, nurLesen = false }) {
   const melden = async (s, key) => {
     const r = await statusMelden({ ref: s.ref, status: key, startIso: s.startIso, baustelle: s.baustelle });
     if (r.ok && r.zeile) setStatus((alt) => ({ ...alt, [s.ref]: r.zeile }));
+    if (r.wartet) setStatus((alt) => ({ ...alt, [s.ref]: { ...(alt[s.ref] || {}), [{ unterwegs: "unterwegsAm", vorort: "vorOrtAm", feierabend: "feierabendAm" }[key]]: new Date().toISOString() } }));   // MA-TELEFON 23.12 : sans réseau, le geste se voit tout de suite
     return r;
   };
   // ma-audit-fix-1208 CONFORT 6 (clé) : double appui — tant qu'un « vor Ort » court pour CETTE Schicht, le second ne part pas
@@ -83,7 +84,8 @@ function CheckinBlock({ me, week, sa, toast, nurLesen = false }) {
     if (key === "vorort") { await check(s); return; }   // check dit déjà « Check-in gespeichert »
     const r = await melden(s, key);
     const st = CHECKIN_STATUS.find((x) => x.key === key);
-    if (r.ok) toast && toast(tt(st.toast));
+    if (r.wartet) toast && toast(tt("Kein Netz — wird automatisch gesendet, sobald Netz da ist."));
+    else if (r.ok) toast && toast(tt(st.toast));
     else toast && toast(tt(r.fehler || "Status nicht gespeichert"), "warn");
   };
   if (!schichten.length) return <div className="hint">{tt("Diese Woche keine eingeplanten Schichten.")}</div>;

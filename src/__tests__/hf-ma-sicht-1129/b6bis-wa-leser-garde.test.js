@@ -81,7 +81,7 @@ export const LESER = {
   "src/modules/einsatzsteuerung/aviseNurOffen.js": [1, "nennt", "commentaire"],
   "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx": [12, "nom", "planSendenLage / letzterVersand (préfixe « <tag>_ », typeof string) / planAnAlleSenden"],
   "src/modules/einsatzsteuerung/personen.js": [1, "nennt", "commentaire"],
-  "src/modules/einsatzsteuerung/planSenden.js": [57, "objet", "écrit « # » (waMaIdEintraege) ; lit par waMaIdGesendet / waMaIdWoche (zellUrteil, zelleBestaetigbar, schichtFreigegeben, glockeFuerMaGesendet) ; le reste par la clé par nom ou le préfixe « <tag>_ » (nichtGesendeteSchichten, waZelleGesendet, letzterVersand, waPersonGesendet) ; waSicht copie la carte"],
+  "src/modules/einsatzsteuerung/planSenden.js": [58, "objet", "23.12 (A1) : + 1 ligne, les destinataires calculés avant la question « Nachweis abgelaufen » passent state:wa ENTIÈRE à planSendenLage ; écrit « # » (waMaIdEintraege) ; lit par waMaIdGesendet / waMaIdWoche (zellUrteil, zelleBestaetigbar, schichtFreigegeben, glockeFuerMaGesendet) ; le reste par la clé par nom ou le préfixe « <tag>_ » (nichtGesendeteSchichten, waZelleGesendet, letzterVersand, waPersonGesendet) ; waSicht copie la carte"],
   "src/modules/einsatzsteuerung/planStille.js": [3, "nom", "offeneEmpfaenger : ws[wKey]"],
   "src/modules/koordination/components/GfAbteilungLeiste.jsx": [2, "nennt", "prop → GfCockpit"],
   "src/modules/koordination/components/GfCockpit.jsx": [5, "nom", "useUnbestaetigt → rueck.js"],

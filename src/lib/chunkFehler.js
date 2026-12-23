@@ -36,7 +36,8 @@ export function istVeralteterChunk(fehler) {
     /importing a module script failed/i.test(txt) ||
     /expected a javascript(-or-wasm)? module script/i.test(txt) ||
     /non-javascript mime type/i.test(txt) ||
-    /is not a valid javascript mime type/i.test(txt)
+    /is not a valid javascript mime type/i.test(txt) ||
+    /unable to preload css/i.test(txt)   // MA-TELEFON 23.12.2026 : Vite, quand la feuille de l'écran manque — hors ligne le Mitarbeiter lisait « Aktion fehlgeschlagen, Admin informieren »
   );
 }
 

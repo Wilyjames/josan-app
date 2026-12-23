@@ -7,7 +7,8 @@ import fs from "node:fs";
 import { weltAufbauen } from "../m2-s-droits/_welt.js";
 
 const SQL = fs.readFileSync("docs/plan-1217/C5-sicherung-verif.sql", "utf8").split("\n").filter((z) => !/k8_registre/.test(z)).join("\n");
-const OHNE = ["20261113433820_sicherung_tabellen_in_teilen.sql", "20261113433830_sicherung_aufbewahrung_7_12.sql", "20261213500100_n5_sicherung_schlank.sql"];
+const OHNE = ["20261113433820_sicherung_tabellen_in_teilen.sql", "20261113433830_sicherung_aufbewahrung_7_12.sql", "20261213500100_n5_sicherung_schlank.sql",
+  "20261223650000_sicherung_altes_magasin_1223.sql"];   // SRV3 23.12 : redéfinit aussi sicherung_export_tabellen (comme N5)
 const lesen = async (db) => Object.fromEntries((await db.query(SQL)).rows.map((r) => [r.k, Number(r.n)]));
 let voll, ohne, V, O;
 

@@ -55,7 +55,7 @@ describe("AUDIT reste ④ · Büro : fichiers = écran", () => {
 describe("L-M10 · l'écran passe la règle au moteur", () => {
   it("NachweisTab.jsx donne `stundenProTag` de la fiche Büro à kategorienAusDaten", () => {
     const src = readFileSync(new URL("../../components/NachweisTab.jsx", import.meta.url), "utf8");
-    expect(src).toMatch(/stundenProTag: bueroNachweisStundenProTag\(ma, \(quellen\.bkonfig \|\| \{\}\)\[ma\.id\]\)/);
+    expect(src).toMatch(/stundenProTag: bueroNachweisStundenProTag\(ma, konfigImMonat\(quellen\.bkonfig, monat\)\[ma\.id\]\)/);
     expect(bueroNachweisStundenProTag({ id: "x", einsatzbereich: "baustelle" }, KONFIG.i1), "chantier : 8 h comme avant").toBeUndefined();
   });
 });

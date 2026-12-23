@@ -285,4 +285,6 @@ export const WOCHENPLAN_CSS = `
 @media screen and (min-width:621px) and (hover:none){
  .wm .wm-linien .wm-card .wm-k1 .wm-del,.wm .wm-linien .wm-card .wm-k1 .wm-dup,.wm .wm-linien .wm-card .wm-k1 .wm-ztag{display:inline-flex;position:static;box-shadow:none;width:auto;min-width:44px;min-height:44px}
 }
+/* CSS-TELEFON 23.12 : « Schichten der Baustelle » — l'étiquette Früh/Tag/Spät/Nacht se met à la hauteur de sa case */
+.k2-marke>.wm-spur{align-self:center}
 `;

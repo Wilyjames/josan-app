@@ -384,10 +384,10 @@ export function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, on
   const { schicht, art, partner, archiviert, abteilung } = aktiv;
   const konv = useKonversation(aktiv.konvId, michId, { michName: name });
   const rk = useReaktionen(aktiv.konvId, { aus: !aktiv.konvId, stand: konv.list.length, ichName: name, nurLesen });   // MJ-V4   // étape 4
-  const statusVon = useFadenStatus(aktiv.konvId, { aus: !aktiv.konvId, stand: konv.list.length });   // B.ma2 t-1
+  const statusVon = useFadenStatus(aktiv.konvId, { aus: !aktiv.konvId || !konv.list.length, stand: konv.list.length });   // B.ma2 t-1 ; SRV1 (23.12) : un fil sans message n'existe pas encore au serveur (403) et n'a ni Status, ni Umfrage, ni Termin : rien n'est demandé
   // B.ma2 t-2 : les Umfragen du fil ; un refus du serveur se dit sous le fil.
   const [umfrageFehlerText, setUmfrageFehlerText] = useState("");
-  const um = useUmfragen(aktiv.konvId, { aus: !aktiv.konvId, stand: konv.list.length, ichName: name, nurLesen,   // MJ-V2
+  const um = useUmfragen(aktiv.konvId, { aus: !aktiv.konvId || !konv.list.length, stand: konv.list.length, ichName: name, nurLesen,   // MJ-V2
     onFehler: (e) => setUmfrageFehlerText(e && e.code === "42501" ? tt("Dafür fehlt die Berechtigung.") : tt("Das hat nicht geklappt — bitte erneut versuchen.")) });
   const [umfrageNeu, setUmfrageNeu] = useState(false);
   const umfrageIdRef = useRef(null);   // une rédaction, une Umfrage : le rejeu après coupure retombe sur la même
@@ -396,7 +396,7 @@ export function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, on
   const nimmtAuf = ["startet", "nimmt-auf", "stoppt", "fertig"].includes(sprachPhase);
   const spracheIdRef = useRef(null);
   // B.ma2 t-4 : les Termine du fil ; un refus du serveur se dit sous le fil (même ligne que les Umfragen).
-  const ter = useTermine(aktiv.konvId, { aus: !aktiv.konvId, stand: konv.list.length, ichName: name, nurLesen,   // MJ-V3
+  const ter = useTermine(aktiv.konvId, { aus: !aktiv.konvId || !konv.list.length, stand: konv.list.length, ichName: name, nurLesen,   // MJ-V3
     onFehler: (e) => setUmfrageFehlerText(e && e.code === "42501" ? tt("Dafür fehlt die Berechtigung.") : tt("Das hat nicht geklappt — bitte erneut versuchen.")) });
   const [terminNeu, setTerminNeu] = useState(false);
   const terminIdRef = useRef(null);   // une rédaction, un Termin : le rejeu après coupure retombe sur le même

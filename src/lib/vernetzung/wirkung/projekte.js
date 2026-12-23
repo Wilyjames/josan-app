@@ -1,18 +1,22 @@
 // ============================================================
 //  VERNETZUNG V6.projekte (17.12.2026, B5) — BRANCHEMENT DU DOMAINE projekte : AUSHÄNGE, BAUTAGEBUCH, DOKUMENTATION,
 //  PROJEKTIERUNG, NACHTRAG (17 Abläufe D2 et le Kreislauf du Nachtrag, 18 Abläufe, 29 pas). Clé vernetzung:wirkung_projekte_1217 ; chargé par lauf.js SEULEMENT sous la clé.
-//  AUCUN déclencheur ; exécuteurs depuis V6.reprise (projekteReprise.js, LOT 45) — à l'origine : la Projektierung (Sicherungsplan, Dossier, Vier-Augen-Prüfung, Schichten) et ce qui
+//  Deux déclencheurs depuis P3 (projekteAuto1223.js, 23.12) ; exécuteurs depuis V6.reprise (projekteReprise.js, LOT 45) — à l'origine : la Projektierung (Sicherungsplan, Dossier, Vier-Augen-Prüfung, Schichten) et ce qui
 //  part au Auftraggeber sont humains ; le Mitarbeiter écrit son Bautagebuch et confirme ses Aushänge ; le Monatsarchiv suit
 //  le Monatsabschluss. Les Glocken de la Projektierung sont déjà automatiques. Piste notée : la relance d'un Aushang non
 //  confirmé pourrait suivre le modèle du rappel d'Anforderung (après Ja) — non posée ici.
 // ============================================================
 import { gesteRegistrieren } from "../gesten.js";
 import { zeilenGesten } from "./zeilen.js";
-import { wirkungKarteLesen } from "../lauf.js";
+import { wirkungKarteLesen, ausloeserRegistrieren } from "../lauf.js";
 import { ichTuerGesten } from "./ichTuer.js";   // V9c : les pas IDENTITAET par la porte ich, sous sa clé (AUS)
 import { objektTuerGesten, OBJEKT_SCHALTER } from "./objektTuer.js";   // V9b : le brouillon structuré, sous sa clé (AUS)
 import { ICH_SCHALTER } from "../ich.js";
 import { PROJEKTE_REPRISE } from "./projekteReprise.js";   // V6.reprise (LOT 45) : le plafond = ce que la porte permet
+import { projekteSichern, PROJEKTE_AUTO_AUSLOESER } from "./projekteAuto1223.js";   // P3 (23.12) : plafonds sûrs, deux Auslöser
+import { HINWEIS_GESTEN, HINWEIS_AUSLOESER } from "./projekteHinweise1223.js";   // P3 lot 4 : Aushang, Nachweis, Behinderung : trois lignes
+import { LIEGT_GESTEN, LIEGT_AUSLOESER } from "./projekteLiegt1223.js";   // P3 lot 3 : un Nachtrag qui dort est dit
+import { LOS_GESTEN, LOS_AUSLOESER } from "./projekteLos1223.js";   // P3 lot 2 : LV-Alarm → brouillon de Nachtrag, après un Ja
 import { ABLAUF_DOMAENE } from "../domaenen.gen.js";   // LOT projekte-deckel : un pas de paie → signal seul
 
 export const D = "projekte";
@@ -75,12 +79,16 @@ export function projekteDeckeln(g, ohneDeckel = wirkungKarteLesen(OHNE_DECKEL_SC
   if (Number.isInteger(g.deckel) && g.deckel <= max) return g;
   return Object.freeze({ ...g, deckel: max, deckelGrund: paie ? PROJEKTE_PAIE_GRUND : PROJEKTE_DECKEL_GRUND });
 }
-export const PROJEKTE_GESTEN = Object.freeze(zeilenGesten("pj", ZEILEN, PROJEKTE_REPRISE).map(projekteDeckeln));
-export const PROJEKTE_AUSLOESER = Object.freeze([]);
+const PROJEKTE_ROH = zeilenGesten("pj", ZEILEN, PROJEKTE_REPRISE);
+export const PROJEKTE_GESTEN = Object.freeze(PROJEKTE_ROH.map((g) => projekteDeckeln(g, false)));   // la liste du pupitre : toujours plafonnée
+export const PROJEKTE_AUSLOESER = Object.freeze([...PROJEKTE_AUTO_AUSLOESER, ...LOS_AUSLOESER, ...LIEGT_AUSLOESER, ...HINWEIS_AUSLOESER]);
 
 /** Appelé par lauf.js (wirkungLaden) quand la clé du domaine est AN. */
 export function registrieren() {
-  for (const g of PROJEKTE_GESTEN) gesteRegistrieren(g);
-  if (wirkungKarteLesen(ICH_SCHALTER)) for (const g of ichTuerGesten(PROJEKTE_GESTEN)) gesteRegistrieren(projekteDeckeln(g));   // V9c : par-dessus, même id
-  if (wirkungKarteLesen(OBJEKT_SCHALTER)) for (const g of objektTuerGesten(PROJEKTE_GESTEN)) gesteRegistrieren(projekteDeckeln(g));   // V9b : par-dessus, même id
+  const setzen = (g) => gesteRegistrieren(projekteSichern(projekteDeckeln(g)));   // P3 : le plafond réglé se lit ICI (« .map(projekteDeckeln) » passait l'indice à la place de la clé)
+  for (const g of PROJEKTE_ROH) setzen(g);
+  for (const g of [...LOS_GESTEN, ...LIEGT_GESTEN, ...HINWEIS_GESTEN]) setzen(g);   // hors de PROJEKTE_GESTEN : son Ablauf n'a pas de Regler propre
+  if (wirkungKarteLesen(ICH_SCHALTER)) for (const g of ichTuerGesten(PROJEKTE_ROH)) setzen(g);   // V9c : par-dessus, même id
+  if (wirkungKarteLesen(OBJEKT_SCHALTER)) for (const g of objektTuerGesten(PROJEKTE_ROH)) setzen(g);   // V9b : par-dessus, même id
+  for (const a of PROJEKTE_AUSLOESER) { const g = [...PROJEKTE_ROH, ...LOS_GESTEN, ...LIEGT_GESTEN, ...HINWEIS_GESTEN].find((x) => x.id === a.geste); ausloeserRegistrieren({ ...a, domaene: D, ablauf: g.ablauf, schritt: g.schritt }); }
 }

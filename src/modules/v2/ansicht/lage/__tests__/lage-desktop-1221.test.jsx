@@ -28,9 +28,17 @@ const BASIS = { "concept:v2_heute_buero_1219": "an", "concept:v2_echte_daten_121
 let karte = { ...BASIS };
 const setzen = (eigen, ordre) => { karte = { ...BASIS }; if (eigen !== undefined) karte[V2_LAGE_DESKTOP] = eigen; if (ordre !== undefined) karte[V2_LAGE_DESKTOP_ORDRE] = ordre; };
 let prodDazu;
+// 23.12. (308135888ed, voulu, en production) : au démarrage « werden geladen … » au lieu de « nicht gelesen ». Ces quatre mots, et eux seuls, sont posés sur la copie d'avant C2-LAGE-DESKTOP.
+const LADEPHASE = [
+  ['import { useMemo } from "react";', 'import { useMemo } from "react"; import { useLadephase } from "../../../../lib/ladephase.js";'],
+  ["schichten = null, antraege = null }) {\n  const teile = heuteBueroTeile({ schichten, antraege });", "schichten = null, antraege = null, laedt = false }) {\n  const teile = heuteBueroTeile({ schichten, antraege, laedt });"],
+  ["const heute = heuteIso();", "const heute = heuteIso(), laedt = useLadephase();"],
+  ["antraege={antraege} />;", "antraege={antraege} laedt={laedt} />;"],
+];
 
 beforeAll(async () => {
-  const quelle = execFileSync("git", ["show", "7ddc0be2d0:src/modules/v2/ansicht/heuteBuero/HeuteBuero.jsx"], { cwd: WURZEL, encoding: "utf8" });
+  let quelle = execFileSync("git", ["show", "7ddc0be2d0:src/modules/v2/ansicht/heuteBuero/HeuteBuero.jsx"], { cwd: WURZEL, encoding: "utf8" });
+  for (const [alt, neu] of LADEPHASE) { expect(quelle.split(alt).length - 1, alt).toBe(1); quelle = quelle.replace(alt, () => neu); }
   writeFileSync(PROD_PFAD, quelle.replace(/from "(\.{1,2}\/)/g, (_, a) => `from "${a === "./" ? "../" : "../" + a}`));
   prodDazu = (await import(/* @vite-ignore */ PROD_PFAD)).heuteBueroDazu;
   schalterLeserSetzen(() => karte);

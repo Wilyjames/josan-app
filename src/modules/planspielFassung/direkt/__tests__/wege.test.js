@@ -26,6 +26,10 @@ describe('Propagation: ein Handgriff, ein Weg', () => {
 describe('Teil wege', () => {
   const K = (RESS, davor) => ({ RESS, ...TAG, jetzt: Date.parse('2026-03-04T09:00:00Z'), werte: new Map(davor ? [['WEGE', davor]] : []), letzte: new Map() })
   it('hat die Form eines Teils', () => expect(teilFehler(teil)).toEqual([]))
+  it('nach dem Ausfall fragt er von selbst noch einmal, ein fehlendes Haus allein tut das nicht', async () => {
+    const K = (RESS, WEGE) => ({ ...TAG, RESS, jetzt: 0, werte: new Map(WEGE ? [['WEGE', WEGE]] : []) }); leseFehlerMelden('state:fuhrpark', { status: 503 }); const weg = await teil.rechne(K(welt())); expect(teil.nochmal(weg)).toBe(true)
+    leseFehlerFrei('state:fuhrpark'); const da = await teil.rechne(K(welt(), weg.WEGE)); expect([teil.nochmal(da), da.WEGE.nichtGelesen]).toEqual([false, false]); expect(teil.nochmal(await teil.rechne(K({ ...welt(), fuhrpark: { fehler: 'kein Recht' } })))).toBe(false)
+  })
   it('eine gefallene Lesung erfindet nichts, und danach wird mit dem letzten guten Stand verglichen', async () => {
     const eins = (await teil.rechne(K(welt()))).WEGE; expect(eins.l).toEqual([]); leseFehlerMelden('state:fuhrpark', { status: 503 })
     const zwei = (await teil.rechne(K(welt({ fz: [], sch: S({ fahrzeug: 'blockiert' }) }), eins))).WEGE; expect([zwei.l, zwei.nichtGelesen]).toEqual([[], true]); expect(wegeSeite(zwei)).toBe(null); leseFehlerFrei('state:fuhrpark')

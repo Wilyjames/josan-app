@@ -38,7 +38,7 @@ import {
   DISPO_VERZEICHNIS_KEY, FICHE_RECHT_FEHLT, KONDITION_RECHT_FEHLT, DATEV_PNR_RECHT_FEHLT, EMAIL_RECHT_FEHLT, darfBueroLoeschen, darfBueroWiederherstellen, bueroPersonLoeschen, bueroPersonWiederherstellen, LOESCH_GRUND_FEHLT, WIEDERHERSTELLEN_RECHT_FEHLT,
 } from "../bueroPersonal.js";
 // 11.11.2026 · revue complète lohn (P-1, P-2) — les règles pures de cet écran.
-import { konfigStand, konditionenSperre, fehlerText, KONDITIONEN_LESEFEHLER } from "./bueroPersonalSchirm.js";
+import { krankAmAustrittHinweis } from "../krankAmAustritt.js"; import { konfigStand, konditionenSperre, fehlerText, KONDITIONEN_LESEFEHLER } from "./bueroPersonalSchirm.js";
 import ArbeitstageKaesten from "./ArbeitstageKaesten.jsx";   /* T44 · P1 P54 (d2) (c) : les cases « jours de travail », M6 rv0j */
 import { ficheFelderMitTagen, arbeitstageText } from "../arbeitstageFeld.js";
 import { urlaubRegelTageAn } from "../../../lib/arbeitstage.js";
@@ -102,6 +102,7 @@ export default function BueroPersonal({ sd, drole, toast = null, mutiere = null,
   };
   const set = (f) => (e) => setForm({ ...form,
     [f]: f === "datevPersonalnr" ? datevPnrEingabe(e.target.value) : f === "nichtAbrechnen" ? e.target.checked : e.target.value });
+  const gueltig = (f) => (g) => setLesbar((x) => ({ offen, felder: { ...(x.offen === offen ? x.felder : {}), [f]: g } }));   // 23.12 : « 3.000 » se lit 3 000 € (hier : 3,00 €), une frappe illisible ferme « Speichern »
   const geaendert = (f) => String(form[f] ?? "") !== String(start[f] ?? "");
   const ficheFelder = () => {
     const out = {};
@@ -137,7 +138,7 @@ export default function BueroPersonal({ sd, drole, toast = null, mutiere = null,
         }
         const kr = konditionen && kGeaendert() ? await bueroMitFrist(bueroKonditionenSetzen({ maId: fiche.id, k: kWerte(),
           ab: form.eintritt && (form.eintritt > heute || !start.stundenlohn || !!start.stundenlohnAb) ? form.eintritt : heute, akteur: wer, drole, schreibRechte }), tt(BUERO_LOHNSATZ_FRIST)) : null;   // K3-FIX-BUERO (ii) : galt heute noch kein Satz, gilt der erste ab dem Eintritt (die Tür schiebt ihn auf den ersten offenen Monat)
-        toast && toast(`✓ ${form.name} · ${tt("gespeichert")}${giltAb(kr && kr.gueltigAb, heute)}`);
+        toast && toast(`✓ ${form.name} · ${tt("gespeichert")}${giltAb(kr && kr.gueltigAb, heute)}`); if (fiche && form.austritt && form.austritt !== start.austritt) { const kh = await krankAmAustrittHinweis(fiche, form.austritt); if (kh && toast) toast(kh, "warn"); }
       }
       // R355 : die Liste wird im finally aufgefrischt — auch im Fehlerfall (#25 6477110335)
       setOffen(null);
@@ -151,7 +152,7 @@ export default function BueroPersonal({ sd, drole, toast = null, mutiere = null,
     try {
       const r = await bueroMitFrist(bueroFicheAendern({ sd, maId: fiche.id, felder: { austritt: datum }, mutiere, drole, schreibRechte }), tt(BUERO_FICHE_FRIST));
       if (!r.ok) { setFehler(r.fehler); toast && toast(r.fehler, "warn"); return; }
-      toast && toast(`✓ ${fiche.name} · ${tt("Austritt")} ${tag(datum)}`);
+      toast && toast(`✓ ${fiche.name} · ${tt("Austritt")} ${tag(datum)}`); const kh = await krankAmAustrittHinweis(fiche, datum); if (kh && toast) toast(kh, "warn");
       setOffen(null);
     } catch (e) { const t = fehlerText(e); setFehler(t); toast && toast(t, "warn"); }   // P-2 : un rejet de la porte ne se tait plus
     finally { setLaeuft(false); try { qc.invalidateQueries({ queryKey: BUERO_QK }); } catch { /* hors React */ } }
@@ -258,7 +259,7 @@ export default function BueroPersonal({ sd, drole, toast = null, mutiere = null,
             <label>{tt("Austritt")}<DatumFeld className="inp" value={form.austritt} disabled={ficheGesperrt} onChange={set("austritt")} /></label>
             <label>{tt("DATEV-PNr.")}<input className="inp" inputMode="numeric" maxLength={5} value={form.datevPersonalnr}
               disabled={ficheGesperrt || !pnr} title={pnr ? tt("DATEV-Personalnummer: 1–5 Ziffern, eindeutig") : tt(DATEV_PNR_RECHT_FEHLT)} onChange={set("datevPersonalnr")} /></label>
-            <label>{tt("Urlaubsanspruch (Tage/Jahr)")}<ZahlFeld className="inp" nachkomma={1} min="0" max="60" value={form.urlaubTage} placeholder={urlaubSaisieFestAn() ? (fiche && droitFest(fiche) != null ? String(droitFest(fiche)) : tt(URLAUB_NICHT_ERFASST)) : undefined} disabled={ficheGesperrt} onGueltig={(g) => setLesbar({ offen, felder: { urlaubTage: g } })} onChange={set("urlaubTage")} /></label>
+            <label>{tt("Urlaubsanspruch (Tage/Jahr)")}<ZahlFeld className="inp" nachkomma={1} min="0" max="60" value={form.urlaubTage} placeholder={urlaubSaisieFestAn() ? (fiche && droitFest(fiche) != null ? String(droitFest(fiche)) : tt(URLAUB_NICHT_ERFASST)) : undefined} disabled={ficheGesperrt} onGueltig={gueltig("urlaubTage")} onChange={set("urlaubTage")} /></label>
           </div>
           {urlaubRegelTageAn() && <ArbeitstageKaesten wert={form.arbeitstage} disabled={ficheGesperrt}
             onChange={(v) => setForm({ ...form, arbeitstage: v })} />}
@@ -272,11 +273,11 @@ export default function BueroPersonal({ sd, drole, toast = null, mutiere = null,
                 <option value="stunden">{tt("Stundenlohn (Grundlohn)")}</option>
               </JosanWahl></label>
             {form.modus === "fix"
-              ? <label>{tt("Fixgehalt (€/Monat)")}<input className="inp" inputMode="decimal" value={form.fixgehalt} disabled={!konditionen} onChange={set("fixgehalt")} /></label>
-              : <label>{tt("Stundenlohn (€/h)")}<input className="inp" inputMode="decimal" value={form.stundenlohn} disabled={!konditionen} onChange={set("stundenlohn")} />{form.stundenlohnAb && <span className="hint" data-anker="lohn.buero-personal.satz-ab">{tt("gilt ab")} {tag(form.stundenlohnAb)}</span>}</label>}
-            <label>{tt("Soll Tag (h)")}<input className="inp" inputMode="decimal" value={form.stundenTag} disabled={!konditionen} onChange={set("stundenTag")} /></label>
-            <label>{tt("Soll Woche (h)")}<input className="inp" inputMode="decimal" value={form.stundenWoche} disabled={!konditionen} onChange={set("stundenWoche")} /></label>
-            <label>{tt("Soll Monat (h)")}<input className="inp" inputMode="decimal" value={form.stundenMonat} disabled={!konditionen} onChange={set("stundenMonat")} /></label>
+              ? <label>{tt("Fixgehalt (€/Monat)")}<ZahlFeld className="inp" geld value={form.fixgehalt} disabled={!konditionen} onGueltig={gueltig("fixgehalt")} onChange={set("fixgehalt")} /></label>
+              : <label>{tt("Stundenlohn (€/h)")}<ZahlFeld className="inp" punktIstDezimal value={form.stundenlohn} disabled={!konditionen} onGueltig={gueltig("stundenlohn")} onChange={set("stundenlohn")} />{form.stundenlohnAb && <span className="hint" data-anker="lohn.buero-personal.satz-ab">{tt("gilt ab")} {tag(form.stundenlohnAb)}</span>}</label>}
+            <label>{tt("Soll Tag (h)")}<ZahlFeld className="inp" punktIstDezimal value={form.stundenTag} disabled={!konditionen} onGueltig={gueltig("stundenTag")} onChange={set("stundenTag")} /></label>
+            <label>{tt("Soll Woche (h)")}<ZahlFeld className="inp" punktIstDezimal value={form.stundenWoche} disabled={!konditionen} onGueltig={gueltig("stundenWoche")} onChange={set("stundenWoche")} /></label>
+            <label>{tt("Soll Monat (h)")}<ZahlFeld className="inp" punktIstDezimal value={form.stundenMonat} disabled={!konditionen} onGueltig={gueltig("stundenMonat")} onChange={set("stundenMonat")} /></label>
           </div>
           {fehler && <div className="hint" role="alert">{fehler}</div>}
           <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 10 }}>
