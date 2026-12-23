@@ -1,0 +1,24 @@
+// ============================================================
+//  JOSAN · CE QUE L'HÔTE LIT POUR UNE QUESTION (S1-FRAGEN, 23.12.2026). Clé josan:zwilling_eins_1223, AUS : jamais appelé.
+//  nom → async (ctx, f) => données. Une source n'est lue que si LA question posée en a besoin, et seulement après le contrôle du droit (fragen/index.js).
+//  Chaque lecture passe par la porte que l'écran du module emploie déjà : mêmes droits, même serveur, aucune écriture. undefined ou une chute → null (« nicht gelesen »).
+// ============================================================
+import { berlinTag, berlinTagPlus } from "../../../../lib/dates.js";
+
+const L = (x) => (Array.isArray(x) ? x : null);
+const O = (x) => (x && typeof x === "object" ? x : null);
+/** Une clé lue pour de vrai (jamais le repli d'une lecture tombée). */
+export async function kv(k, leer) { const { schluesselLesen } = await import("../../../statistik/baustellenKosten1222.js"); return schluesselLesen(k, leer); }
+
+export const QUELLEN = {
+  async verwaltung() { const { verwaltungRepository } = await import("../../../verwaltung/repository.js"); const d = O(await verwaltungRepository.uebersicht()); return d && Array.isArray(d.maDokumente) && Array.isArray(d.dokumentTypen) ? d : null; },
+  async antraege() { return L(await kv("state:antraege", [])); },
+  async buero() { return L(await kv("state:buero", [])); },
+  async sonstige() { const { sonstigeAntraegeRepository } = await import("../../../antraege/repository.js"); const s = await sonstigeAntraegeRepository.uebersicht(); return s ? L(s.antraege) : null; },
+  async verlauf(ctx, f) {
+    const { verlaufListe } = await import("../../../../lib/verlauf.js");
+    const heute = berlinTag(new Date()), z = f.zeit, von = z.genannt === "tag" ? z.tag : z.genannt === "woche" ? z.woche.montag : berlinTagPlus(heute, -1);
+    const l = await verlaufListe(null, { von, bis: heute }); if (!Array.isArray(l) || l.unvollstaendig) return null;
+    return l.filter((e) => e && e.domaene !== "lohn").map((e) => ({ ts: e.ts || "", domaene: e.domaene || "", aktion: e.aktion || "", ref: typeof e.ref === "string" ? e.ref : "", akteur: typeof e.akteur === "string" ? e.akteur : (e.akteur && e.akteur.name) || "" }));
+  },
+};
