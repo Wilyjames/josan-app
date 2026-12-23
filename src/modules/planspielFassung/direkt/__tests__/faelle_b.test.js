@@ -48,6 +48,14 @@ describe('planspielFassung · direkt · Fälle 7 bis 25', () => {
     const w = welt('2026-03-11'), alt = w.FW.fakten; w.FW.fakten = (r, f) => { if (r === 'rechnung_fehlt') throw new Error('kein Zugriff'); return alt(r, f) }
     const r = await bau(w); expect(r.nichtGelesen).toEqual([{ sorte: 'rechnung', grund: 'kein Zugriff' }]); expect(von(r, 'Rechnung fehlt')).toBeUndefined(); expect(von(r, 'Lohn')).toBeTruthy()
   })
+  it('ein bestätigter Bedarf ohne Haus: der Fall kommt; die freien Betten der App werden vorgeschlagen', async () => {
+    const w = welt('2026-03-11', { ohne: { unterkunft: { m: { objekte: [] } } } }); w.E.entscheidungen = [{ id: 'e1', baustelle: 'Musterstadt', mitarbeiter_ref: 'pa-1', von: w.d(0), bis: w.d(1), wahl: 'bedarf', zurueckgenommen: false, daten: { ts: w.d(0) + 'T08:00:00.000Z' } }, { id: 'e2', baustelle: 'Alt', von: w.d(-9), bis: w.d(-8), daten: {} }]
+    const r = await bau(w); expect(r.nichtGelesen).toEqual([]); expect(von(r, 'Unterkunft')).toMatchObject({ baustelle: 'Musterstadt', fristIso: w.d(0) }); w.E.entscheidungen = null; expect((await bau(w)).nichtGelesen[0]).toEqual({ sorte: 'unterkunft', grund: 'unterkunft_entscheidungen: nicht gelesen' })
+  })
+  it('fehlt nur das Haus für den Link, bleibt der Fall', async () => { const r = await bau(welt('2026-03-11', { ohne: { finanzen: undefined, qm: { m: null } } })); expect(von(r, 'Rechnung fehlt')).toBeTruthy(); expect(von(r, 'Dokument-Auffälligkeit')).toBeTruthy(); expect(r.nichtGelesen).toEqual([]) })
+  it('ein Haus, das nicht gelesen ist, ist kein leeres Haus: die Sorten, die es brauchen, werden genannt', async () => {
+    const w = welt('2026-03-11', { ohne: { berichte: { art: null, m: null }, kraftstoff: undefined } }), r = await bau(w); expect(r.nichtGelesen.map((x) => x.sorte)).toEqual(['lnFehlt', 'lnPruefen', 'tankbeleg', 'tankanfrage']); expect(r.nichtGelesen[0].grund).toBe('berichte: nicht gelesen'); expect(von(r, 'Lohn')).toBeTruthy()
+  })
   it('Vertretung nicht gelesen: gesagt, nicht 0', async () => { const w = welt('2026-03-11'); w.E.vertretung = null; expect(von(await bau(w), 'Rolle ohne Recht').weitere).toBe('Vertretung: nicht gelesen') })
   it('Lohn zeigt nur die Zahl', async () => { const f = von(await bau(welt('2026-03-11')), 'Lohn'); expect(f).toMatchObject({ geschlossen: true, person: null, stunden: null }) })
   it('fehlt der Werkzeugkasten, ist der Teil ausgelassen', async () => { const K = kontextNeu({}); const { bericht } = await laufen(K, [teil]); expect(bericht[0].zustand).toBe('ausgelassen') })

@@ -14,6 +14,10 @@ export const klein = (t) => String(t || '').toLowerCase().replace(/\s+/g, ' ').t
 /** Un morceau d'id : lettres et chiffres seulement. */
 export const slug = (t) => klein(t).replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40)
 export const mz = (n, eins, viele) => `${n} ${n === 1 ? eins : viele}`
+/** Les objets d'une maison lue. Une maison qui n'a pas pu être lue n'est pas une maison vide : le cas qui en dépend est nommé « nicht gelesen ». */
+export function hausVon(K, d) { const b = K.BAU[d]; if (!b || !b.m || !Array.isArray(b.m.objekte)) throw new Error(`${d}: nicht gelesen`); return b.m.objekte }
+/** Quand la maison ne donne qu'un lien : le cas vient d'ailleurs, il reste sans lien. */
+export const linkHaus = (K, d) => L(K.BAU[d] && K.BAU[d].m && K.BAU[d].m.objekte)
 const link = (o, art) => { const x = L(o && o.links).find((y) => String(y).startsWith(art + ':')); return x ? String(x).slice(art.length + 1) : null }
 
 /** Ce que les cas partagent pour un passage. `FW` : les outils de la première moitié (f0). */

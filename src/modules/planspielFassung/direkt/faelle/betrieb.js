@@ -1,6 +1,6 @@
 // PLANSPIEL-FASSUNG, DIRECT · Fälle 7 à 11 (script d'origine : f/f4.js, retouches de f/f9.js et f/f8.js comprises) :
 // Fahrzeug benötigt, Panne oder Schaden, Pflicht vor dem Einsatz, Nachweis abgelaufen, Material nicht bereit. PUR.
-import { ausfallAb, isoAusDe, klein, L, mz, slug } from './hilfe.js'
+import { ausfallAb, hausVon, isoAusDe, klein, L, mz, slug } from './hilfe.js'
 import { werktageZwischen } from '../../../planspiel1215/host/plan1222/ablaeufe/zeit.js'
 
 // 7 · le besoin le plus urgent qui nomme une personne connue
@@ -8,7 +8,7 @@ export function fahrzeugBedarf({ K, FW, H }) {
   const f = H.nachFrist(FW.fakten('fahrzeug_bedarf')).find((x) => H.personAus(x)); if (!f) return null
   const p = H.personAus(f), t = String(f.id).match(/\d{4}-\d{2}-\d{2}/g) || [], von = t[0] || H.faktTag(f), bis = t[1] || von, { startF: start, de, iso, bauId, maName } = FW
   const s = von ? H.imPlan(p, von, bis) : H.imPlan(p), bs = (f.daten || {}).baustelle || (H.schicht(s[0]) || {}).baustelle || null, std = H.std(s) || null
-  const frei = L(K.BAU.fuhrpark.m && K.BAU.fuhrpark.m.objekte).filter((o) => o.art === 'fahrzeug' && o.stufe === 'frei')
+  const frei = hausVon(K, 'fuhrpark').filter((o) => o.art === 'fahrzeug' && o.stufe === 'frei')
   return { id: `fahrzeug-bedarf-${slug(bs || maName(p))}`, sorte: 'Fahrzeug benötigt', titel: `${bs || maName(p)}: ein Fahrzeug fehlt${bis ? ` bis ${de(bis)}` : ''}`, was: von ? `Im Plan steht Auto-Bedarf vom ${de(von)} bis ${de(bis)}, zugeordnet ist keines.` : 'Im Plan steht Auto-Bedarf, zugeordnet ist keines.',
     ursache: (f.daten || {}).ursache || null, ort: 'fuhrpark', objekt: bauId(s[0]) || null, objekte: s.map(bauId).filter(Boolean), baustelle: bs, person: maName(p), personId: p, stunden: std, frist: von ? de(von) : null, fristIso: von, zustaendig: 'fuhrpark', seit: iso(f.erste_am), zustand: 'offen', signal: 'Fahrzeug fehlt im Wochenplan',
     ablauf: FW.ablaufMod('fahrzeug_nehmen', 1, H.fristWort('1 Werktag', von)),
@@ -27,7 +27,7 @@ export function schaden({ K, FW, H }) {
   const auf = k ? L(k.lage).map((x) => x.aufgabe && x.aufgabe.createdAt && x.nr === schritt.nr && { t: x.aufgabe.createdAt, text: `Aufgabe vergeben: ${x.titel}`, wer: 'Zwilling' }).filter(Boolean) : [], frist = p.frist && p.frist.tag
   const maengel = pr ? String(pr.maengel || '').replace(/Krätze/g, 'Kratzer').replace(/\s+/g, ' ').trim() : ''
   return { id: `schaden-${slug(name)}`, sorte: 'Panne oder Schaden', titel: pr ? `${name}: Schaden bei der Rückgabe` : `${name}: gemeldet`, was: `${pr ? `Mangel im Protokoll vom ${de(pr.ts)}${maengel ? `: ${maengel}` : ''}. ` : ''}${wartet}`, ursache: pr ? 'Das Rückgabeprotokoll meldet einen Mangel.' : 'Eine Panne oder ein Schaden ist gemeldet.', ort: 'fuhrpark', objekt: o ? o.id : pr ? 'fahrzeug:' + pr.fahrzeugId : null, objekte: [o ? o.id : null, ...s].filter(Boolean), baustelle: o ? H.baustelle(o) : null, person: null,
-    stunden: o ? o.stunden ?? (s.length ? null : 0) : null, stundenText: !o ? 'nicht gelesen: der Ablauf nennt kein Fahrzeug' : s.length ? `${mz(s.length, 'Schicht', 'Schichten')} dieser Woche mit diesem Fahrzeug` : 'Diese Woche ist das Fahrzeug keiner Schicht zugeteilt.', frist: frist ? de(frist) : null, fristIso: frist || null, zustaendig: 'fuhrpark', seit, zustand: 'offen', signal: 'Panne gemeldet', weitere: l.length === 1 ? '1 Ablauf dieser Art läuft' : `${l.length} Abläufe dieser Art laufen`, ablauf: a,
+    stunden: o ? o.stunden ?? (s.length ? null : 0) : null, stundenText: !o ? (FW.FP ? 'nicht gelesen: der Ablauf nennt kein Fahrzeug' : 'nicht gelesen: der Fuhrpark ist gerade nicht lesbar') : s.length ? `${mz(s.length, 'Schicht', 'Schichten')} dieser Woche mit diesem Fahrzeug` : 'Diese Woche ist das Fahrzeug keiner Schicht zugeteilt.', frist: frist ? de(frist) : null, fristIso: frist || null, zustaendig: 'fuhrpark', seit, zustand: 'offen', signal: 'Panne gemeldet', weitere: l.length === 1 ? '1 Ablauf dieser Art läuft' : `${l.length} Abläufe dieser Art laufen`, ablauf: a,
     folgen: [start('fuhrpark', `Schritt ${schritt.position} wartet: ${schritt.titel}.`, null, frist && frist < K.heute ? 'in Verzug' : 'wartet'), ...a.schritte.filter((x) => x.stand === 'offen' && x.ort).map((x) => ({ ort: x.ort, was: x.titel, stunden: null, zustand: 'wartet' }))], optionen: [],
     ohneOption: { text: 'Kein Vorschlag', gruende: [s.length ? `Es fehlt die Meldung „erledigt“ für Schritt ${schritt.position}.` : `Kein Einsatz dieser Woche hängt an dem Fahrzeug. Es fehlt nur die Meldung „erledigt“ für Schritt ${schritt.position}.`] },
     gesten: [{ name: 'Vom Netz gestarteten Schritt als erledigt melden', ziel: '/?ort=%2Flage' }, ...FW.ge(o).filter((g) => !/erledigt/.test(g.name))].slice(0, 4),
@@ -47,7 +47,7 @@ export function pflicht({ K, FW, H }) {
 
 // 10 · le document expiré qui touche le plus d'heures de la semaine
 export function nachweis({ K, FW, H }) {
-  const { bauId, maName, maMap } = FW, dok = L(K.BAU.verwaltung.m && K.BAU.verwaltung.m.objekte), l = dok.filter((o) => o.zustand === 'blockiert').sort((a, b) => (b.stunden || 0) - (a.stunden || 0) || String(a.id).localeCompare(String(b.id))), o = l[0]; if (!o) return null
+  const { bauId, maName, maMap } = FW, dok = hausVon(K, 'verwaltung'), l = dok.filter((o) => o.zustand === 'blockiert').sort((a, b) => (b.stunden || 0) - (a.stunden || 0) || String(a.id).localeCompare(String(b.id))), o = l[0]; if (!o) return null
   const p = H.link(o, 'mitarbeiter'), da = p != null && maMap.has(p), s = da ? H.imPlan(p) : [], ev = da ? ausfallAb(H, p) : null, r = da ? FW.kernR(ev) : { gelesen: false, grund: 'Person nicht gelesen', optionen: [] }, ne = H.nachFrist(FW.fakten('nachweis_laeuft_ab')).find((x) => da && H.personAus(x) === p) || null, opt = FW.optVon(r), zahl = (st) => dok.filter((x) => x.stufe === st).length, wenn = 'Gerechnet für den Fall, dass die Person ohne gültigen Nachweis nicht arbeiten darf.'
   return { id: 'nachweis-abgelaufen', sorte: 'Nachweis abgelaufen', titel: `Abgelaufen: ${o.name.split(' – ')[0]}`, was: `${String(o.grund || '').replace(/\.$/, '')}.`, ursache: 'Der Nachweis ist nicht erneuert worden.', ort: 'verwaltung', objekt: o.id, objekte: [o.id, ...s.map(bauId).filter(Boolean)], baustelle: H.baustelle(o), person: da ? maName(p) : null, personId: da ? p : null, stunden: o.stunden ?? null, frist: o.frist || null, fristIso: isoAusDe(o.frist), zustaendig: 'verwaltung', seit: ne ? FW.iso(ne.erste_am) : null, seitText: o.grund, zustand: 'blockiert', signal: 'Nachweis läuft ab',
     weitere: `${zahl('abgelaufen')} abgelaufen, ${zahl('bald')} laufen bald ab; ${l.filter((x) => x.stunden).length} davon treffen Schichten dieser Woche`, personen: l.map((x) => ({ nachweis: x.name, grund: x.grund, stunden: x.stunden, objekt: x.id })), ablauf: FW.ablaufMod('nachweis_ablauf', 1, 'überfällig'), bedingungen: H.ds(o), folgen: FW.folgenVon(r, FW.startF('verwaltung', 'Der Nachweis gilt nicht mehr.', null, 'blockiert')), optionen: opt, optionenHinweis: wenn, ohneOption: opt.length ? null : FW.ohneO(r), gesten: FW.ge(o), ereignisse: ne ? H.gemeldet(ne).slice(0, 1) : [], ...(da ? { rechnung: { ev, wenn } } : {}) }
@@ -55,7 +55,7 @@ export function nachweis({ K, FW, H }) {
 
 // 11 · le besoin ouvert dont la date vient en premier (un matériel de la semaine sans sortie du stock)
 export function material({ K, FW, H }) {
-  const alle = L(K.BAU.material.m && K.BAU.material.m.objekte).filter((x) => x.stufe === 'bedarf'), offen = alle.filter((x) => x.zustand !== 'ok').sort((a, b) => String(isoAusDe(a.frist) || '9').localeCompare(String(isoAusDe(b.frist) || '9')) || String(a.id).localeCompare(String(b.id))), o = offen[0]; if (!o) return null
+  const alle = hausVon(K, 'material').filter((x) => x.stufe === 'bedarf'), offen = alle.filter((x) => x.zustand !== 'ok').sort((a, b) => String(isoAusDe(a.frist) || '9').localeCompare(String(isoAusDe(b.frist) || '9')) || String(a.id).localeCompare(String(b.id))), o = offen[0]; if (!o) return null
   const bs = H.baustelle(o), tag = isoAusDe(o.frist), stoff = String(o.name || '').replace(/ für .*$/, ''), menge = /^(\d+) Stück/.exec(((o.fuenf || {}).geplant) || ''), { startF: start, bauId } = FW, artikel = String(o.id).split('|').slice(1).join('|')
   const sch = [...L(FW.WO.welt.engagements)].filter((e) => String(e.engagementId).startsWith(FW.WK) && klein(e.baustelle) === klein(bs) && H.tagVon(e.engagementId) === tag), e0 = sch[0] || null
   //  le même matériel, relié à un article du stock, ailleurs dans la semaine : la sortie est possible
