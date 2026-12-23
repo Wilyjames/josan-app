@@ -216,7 +216,7 @@ const CSS = `
    atteignable AVANT toute connexion : c est une page statique servie par
    Cloudflare (public/impressum.html), donc une vraie navigation, pas une
    route React. Cible tapable 44 px comme tout ce qui se touche ici. */
-.jg-recht{display:inline-block;min-height:44px;line-height:44px;padding:0 10px;color:rgba(255,255,255,.62);font-size:var(--fs-xs);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.jg-recht{display:inline-block;min-height:44px;line-height:44px;padding:0 10px;color:rgba(255,255,255,.62);font-size:max(12px,var(--fs-xs));font-weight:700;text-decoration:underline;text-underline-offset:3px}
 /* 13.09.2026 — 44 px est une cible TACTILE, pas une hauteur de ligne.
    Sur un ecran a souris, ces deux liens coutaient 44 px de hauteur pour rien,
    et poussaient la mention legale sous le bord de la fenetre (mesure : bas de
