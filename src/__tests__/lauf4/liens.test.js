@@ -98,12 +98,18 @@ beforeAll(async () => {
   registre = existsSync(ZIEL) ? registreLesen(ZIEL) : null;
   plan = registre ? planBerechnen(RACINE, registre) : null;
   planGeschrieben = existsSync(PLAN) ? JSON.parse(readFileSync(PLAN, "utf8")) : null;
-}, 600000);
+}, 1800000);   // 23.12 : deux relevés entiers de 9641 liens, plusieurs minutes chacun sur une machine chargée
 
 describe("LAUF 4 · liens entre modules (Wortlaut 543)", () => {
   it("① le relevé est déterministe : deux courses, le même résultat", () => {
-    const ohneZeit = (x) => JSON.stringify({ ...x, erzeugtAm: null });
-    expect(ohneZeit(zweite)).toBe(ohneZeit(erste));
+    // 23.12.2026 : le relevé entier dépasse la plus longue chaîne de Node (« Invalid string length ») ; chaque liste se compare ligne par ligne.
+    const { erzeugtAm: _z1, ...e } = erste, { erzeugtAm: _z2, ...z } = zweite;
+    expect(Object.keys(z)).toEqual(Object.keys(e));
+    for (const k of Object.keys(e)) {
+      if (!Array.isArray(e[k])) { expect(JSON.stringify(z[k]), k).toBe(JSON.stringify(e[k])); continue; }
+      expect(z[k].length, k).toBe(e[k].length);
+      expect(e[k].findIndex((x, i) => JSON.stringify(x) !== JSON.stringify(z[k][i])), `${k} : première ligne différente`).toBe(-1);
+    }
     expect(erste.liens.length).toBeGreaterThan(0);
   });
 

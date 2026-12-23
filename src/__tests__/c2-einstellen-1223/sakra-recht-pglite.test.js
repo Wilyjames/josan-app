@@ -1,12 +1,13 @@
 // ============================================================
-//  C2-EINSTELLEN C1 (23.12.2026) — 20261223150600 + 20261223150700 : der Sakra bekommt sein Recht, und kein Mitarbeiter
-//  kommt dadurch an ein unterschriebenes Dokument. Alle Migrationen, Produktionsrechte, keine echte Basis. DATEN ERFUNDEN.
+//  C2-EINSTELLEN C1 (23.12.2026) — 20261223150600 : kein Mitarbeiter kommt an ein unterschriebenes Dokument, auch dann nicht, wenn die
+//  Rolle eine Zeile trägt. Der Chef hat das Recht des Sakra am 23.12. ABGELEHNT : 20261223150700 ist aus dem Baum genommen ; die Zeile
+//  schreibt hier nur der Bank selbst, als Probe. Alle Migrationen, Produktionsrechte, keine echte Basis. DATEN ERFUNDEN.
 // ============================================================
 import fs from "node:fs";
 import { describe, it, expect, beforeAll } from "vitest";
 import { weltAufbauen, KONTEN } from "../m2-s-droits/_welt.js";
 
-const M600 = "20261223150600_signiert_ma_sitzung_1223.sql", M700 = "20261223150700_sakra_recht_1223.sql";
+const M600 = "20261223150600_signiert_ma_sitzung_1223.sql";
 const mig = (f) => fs.readFileSync("supabase/migrations/" + f, "utf8");
 const inverse = (f) => fs.readFileSync("supabase/rollback/" + f.replace(".sql", "_inverse.sql"), "utf8");
 const KEY = "state:dokumente";
@@ -44,7 +45,7 @@ const ganz = (wer, docs) => als(konto(wer), "with u as (update public.app_state 
 
 let vorher;
 beforeAll(async () => {
-  db = await weltAufbauen({ ohne: [M600, M700] });
+  db = await weltAufbauen({ ohne: [M600] });
   await roh("insert into public.app_state (key, value, version) values ('plan:week:KW41', $1, 1) on conflict (key) do update set value = excluded.value", [JSON.stringify(WOCHE)]);
   await schluessel(AN); vorher = await koerper();
 }, 600000);
@@ -58,7 +59,7 @@ describe("C1 · Recht des Sakra, Schutz der unterschriebenen Dokumente", () => {
     expect((await tuer("ma2", SIGNIERT, neu))?.regel).not.toBe("unterschrieben");
     await roh("delete from public.role_permissions where rolle = 'mitarbeiter'");
   });
-  it("150700 vor 150600: keine Zeile", async () => { await lauf(mig(M700)); expect(await zeilen()).toBe(0); });
+  it("das abgelehnte Recht liegt in keiner Migration", () => { expect(fs.readdirSync("supabase/migrations").filter((f) => /sakra_recht_1223/.test(f))).toEqual([]); });
   it("150600: dieselbe Antwort wie der alte Test, für jedes Konto, Schutz an und aus", async () => {
     await lauf(mig(M600)); await lauf(mig(M600));
     expect(await koerper()).not.toBe(vorher);
@@ -74,11 +75,10 @@ describe("C1 · Recht des Sakra, Schutz der unterschriebenen Dokumente", () => {
     expect(await als({ role: "anon" }, "select public.dokumente_ma_sitzung() r")).toBe("42501");
     expect(await als(konto("ma"), "select public.app_state_ma_sitzung() r"), "direkt bleibt sie zu: deshalb die Hülle").toBe("42501");
   });
-  it("Kontoschutz aus: 150700 schreibt keine Zeile", async () => { await schluessel({}); await lauf(mig(M700)); expect(await zeilen()).toBe(0); });
-  it("ohne das Recht wird die Fassung des Sakra abgelehnt, mit 150700 geschrieben", async () => {
+  it("ohne das Recht wird die Fassung des Sakra abgelehnt, mit der Zeile (Probe) geschrieben", async () => {
     await schluessel(AN); await stand([LN("lnw-a")]);
     expect(await setzen("ma", V2(LN("lnw-a"), "lnw-a-2"))).toBe("42501");
-    await lauf(mig(M700)); await lauf(mig(M700));
+    await roh("insert into public.role_permissions (rolle, permission) values ('mitarbeiter', 'ln.sakra_aendern')");
     expect(await zeilen()).toBe(1);
     expect(await setzen("ma", V2(LN("lnw-a"), "lnw-a-2"))).toMatchObject({ ok: true });
     const l = await liste();
@@ -105,7 +105,7 @@ describe("C1 · Recht des Sakra, Schutz der unterschriebenen Dokumente", () => {
   });
   it("Rückweg: 150600 weigert sich, solange die Zeile steht; danach ist der Körper wieder der alte, Zeichen für Zeichen", async () => {
     await expect(lauf(inverse(M600))).rejects.toThrow(/150700/);
-    await lauf(inverse(M700)); expect(await zeilen()).toBe(0);
+    await roh("delete from public.role_permissions where rolle = 'mitarbeiter'"); expect(await zeilen()).toBe(0);
     await lauf(inverse(M600)); expect(await koerper()).toBe(vorher);
   });
 });
