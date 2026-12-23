@@ -15,22 +15,23 @@ import { q1Rechnen } from "../q1Konzept/rechnen.js"; import { chiffresC1217An } 
 
 const isoVonWoche = (w) => { const m = w && w.monday ? dayDate(w.monday, 0) : null; return m ? isoDay(m) : ""; };
 
-/** Le Leitstand d'une période : null sans plan lu. */
-export function leitstandRechnen(datenRoh, faelle = [], heute, zeitraum = "woche") {
+/** Le Leitstand d'une période : null sans plan lu. `gemerkt` (name, fn) → fn() : ce qui ne dépend pas de la file des cas, gardé par qui demande plusieurs profils pour les
+ *  mêmes données (planspiel1215 …/stunde/stand.js) ; absent = tout est calculé. Ce qui est gardé se lit, ne se modifie pas. */
+export function leitstandRechnen(datenRoh, faelle = [], heute, zeitraum = "woche", { gemerkt = (_, fn) => fn() } = {}) {
   const daten = ohneHalbeNachweise(datenRoh);   /* C2-PLAN-QUELLEN 1222 (fix:lesung_vollstaendig_1222, AUS : le même objet) */ if (!daten || !Array.isArray(daten.weeks)) return null;
   const fenster = fensterFrei(zeitraum, heute);
   const w = daten.weeks.filter((x) => isoVonWoche(x) === fenster.montag);
-  if (!w.length && Array.isArray(daten.wochenGefallen) && daten.wochenGefallen.includes(fenster.montag)) return null; /* la semaine est tombée : « nicht gelesen », pas « 0 Std. » */  const v = chiffresV(ketteVoll(w, { lnState: daten.lnState, istState: daten.istState, projekte: daten.projekte, bis: fenster.bis, stand: daten.stand, vorschau: fenster.vorschau, wahr: daten.wahr || null, historie: daten.historie }));   // ligne 44 : le même chemin que le Leitstand classique · MESURE ligne 53 : historie
+  if (!w.length && Array.isArray(daten.wochenGefallen) && daten.wochenGefallen.includes(fenster.montag)) return null; /* la semaine est tombée : « nicht gelesen », pas « 0 Std. » */  const jeF = `${zeitraum}|${heute}|${fenster.montag}|${fenster.bis || ""}`, v = gemerkt(`leit|${jeF}`, () => chiffresV(ketteVoll(w, { lnState: daten.lnState, istState: daten.istState, projekte: daten.projekte, bis: fenster.bis, stand: daten.stand, vorschau: fenster.vorschau, wahr: daten.wahr || null, historie: daten.historie })));   // ligne 44 : le même chemin que le Leitstand classique · MESURE ligne 53 : historie
   const q1 = q1Rechnen(daten, faelle, v, heute);
   const fq = q1 ? q1.faelle : faelle;
   // HF1 ligne C #34 (fix:stundenkette_wahrheit_1213) : les conditions sur les 4 semaines À VENIR (hier : jours échus) ; Vorwoche rejouée
-  const bed = bedingungenMessen(fq, wahrheitAn() && zeitraum !== "vorwoche" && !(chiffresC1217An() && fenster && fenster.bis && heute && (fenster.bis < heute || einFensterAn())) ? bedingungsEinsaetze(daten.weeks, heute, { lnState: daten.lnState, stand: daten.stand || null }) : v.einsaetze);
+  const bed = bedingungenMessen(fq, wahrheitAn() && zeitraum !== "vorwoche" && !(chiffresC1217An() && fenster && fenster.bis && heute && (fenster.bis < heute || einFensterAn())) ? gemerkt(`bed|${heute}`, () => bedingungsEinsaetze(daten.weeks, heute, { lnState: daten.lnState, stand: daten.stand || null })) : v.einsaetze);
   const soll = sollJeGliederVoll(daten.soll ? daten.soll.soll : [], anteileAusHistorie(daten.historie ? daten.historie.zeilen : []), { gemessen: v.gemessen, ...(q1 ? { fristen: q1.fristen, vertrag: q1.vertrag } : {}) });
   const kq0 = q1 ? ketteMitSollEngpass(v.kette, soll) : v.kette; const eU = eineQuelleAn() ? engpassEinheitlich(v.kette, soll) : undefined; const kq = eU === undefined ? kq0 : eU && eU.regel === "verlust" ? (() => { const r = { ...kq0, engpass: eU.nr }; delete r.engpassLuecke; return r; })() : { ...kq0, engpass: eU ? eU.nr : null };   // Q1 #47 (décision Z1) : goulot = plus grand écart au Soll ; AUS : la chaîne d'hier · FIX-CHIFFRES 16.12 G8 (hotfix:eine_quelle_1216) : LA règle de la source unique (sous le Soll, sinon la plus grande perte)
   const c16 = chiffres1216An(); const ausAlle = ausnahmen(fq, { einsaetze: v.einsaetze, fenster, deckel: ausnahmenDeckel(v.kette), katalogProfile: (regel) => katalogProfileFuerRegel(regel), engpass: q1 ? kq.engpass : null, kette: q1 ? kq : null, ...(c16 ? { max: Infinity } : {}) })   /* FIX-CHIFFRES 16.12 B5 (hotfix:chiffres_1216) : toutes les règles comptées, 6 montrées ; AUS : 6 */
     .map((a) => { const seit = aeltesterFall(faelle, a.regel); return { ...a, seit, alter: alterText(seit, heute) }; }); const aus = c16 ? ausnahmenAnzeige(ausAlle) : ausAlle;
   const gewichte = profilSollAusGesamt(kq, soll, q1 ? [...bed, q1.organisation] : bed, { leitung: daten.soll ? daten.soll.soll : null });   // HF1 ligne 13 : Soll des conditions
-  return { ...v, fenster, bed, soll, aus, gewichte, kacheln: chiffresKacheln(pruefenKachelnModell(zustandKacheln({ kette: kq, bed, aus: ausAlle }), kq, fenster), { fenster, heute, zeitraum }), ...(q1 ? { kette: kq, bilanz: q1.bilanz } : {}), ...(chiffresLageAn() ? { ohneUhrzeit: ohneUhrzeitFenster(w, fenster) } : {}) };
+  return { ...v, fenster, bed, soll, aus, gewichte, kacheln: chiffresKacheln(pruefenKachelnModell(zustandKacheln({ kette: kq, bed, aus: ausAlle }), kq, fenster), { fenster, heute, zeitraum }), ...(q1 ? { kette: kq, bilanz: q1.bilanz } : {}), ...(chiffresLageAn() ? { ohneUhrzeit: gemerkt(`uhr|${jeF}`, () => ohneUhrzeitFenster(w, fenster)) } : {}) };
 }
 
 /** La phrase du héros : { satz, ton } — le goulot et ce qu'il coûte, ou « die Kette hält ». */
