@@ -8,7 +8,7 @@
 //   · repli : localStorage « ma.kopf » = « alt » → l'en-tête d'avant, inchangé.
 // ============================================================
 import { Children, isValidElement, useEffect, useState } from "react";
-import { Ic, Sheet } from "./MaHeute.jsx";
+import { Ic, Sheet } from "./MaHeute.jsx"; import AppInstallieren from "../pwa/AppInstallieren.jsx";
 import { nichtStoerenLesen } from "../notifications/nichtStoeren.js";
 import { tt } from "../../i18n.js";
 import { kopfDatum, heuteSchichten, heuteHauptSchicht, schichtPhase } from "../maHeute/logic.js";
@@ -71,7 +71,7 @@ export function KopfGesten({ altEl = null, zu = () => {}, onLage = null, lage = 
       {lage && typeof onLage === "function" ? <button type="button" className="mx-row" data-anker="ma-kopf-lage" onClick={() => { zu(); onLage(); }}>
         <span className="mx-ri" aria-hidden="true"><Ic n="plan" /></span><span className="mx-tx"><b>{tt("Deine Lage")}</b><small>{tt("Heute, 7 und 30 Tage")}</small></span><Ic n="chev" /></button> : null}
       <button type="button" className="mx-row" data-anker="ma-kopf-josan" onClick={() => { zu(); josanUeberKnopf(); }}>
-        <span className="mx-ri" aria-hidden="true"><Ic n="spark" /></span><span className="mx-tx"><b>{tt("Frag Josan")}</b></span><Ic n="chev" /></button>
+        <span className="mx-ri" aria-hidden="true"><Ic n="spark" /></span><span className="mx-tx"><b>{tt("Frag Josan")}</b></span><Ic n="chev" /></button><AppInstallieren form="ma" icon={<Ic n="plus" />} />
     </div>);
 }
 
