@@ -32,6 +32,8 @@ export const ZnGruppe = ({ gruppe: g, oeffnen }) => <li className="zn-gruppe" da
 export const ZnGruppen = ({ gruppen, oeffnen }) => <ul className="zn-liste">{gruppen.map((g) => <ZnGruppe key={g.regel} gruppe={g} oeffnen={oeffnen} />)}</ul>;
 /** La direction : ce qui presse chez un autre et que personne n'a pris. Rien : rien ne s'écrit. */
 export const ZnAndere = ({ andere, oeffnen }) => (andere && andere.length ? <ZnAbschnitt titel={tt("Eilig bei anderen")} data-andere={andere.length}><ul className="zn-liste">{andere.slice(0, 5).map((e) => <ZnEintrag key={e.id} eintrag={e} oeffnen={oeffnen} />)}</ul>{andere.length > 5 ? <p className="zn-satz">{andere.length - 5} {tt("weitere")}</p> : null}</ZnAbschnitt> : null);
+/** Ce qui est arrivé pendant que l'écran est ouvert, sans déplacer les cartes déjà montrées (liste.neue, liste.neueZeigen). */
+export const ZnNeue = ({ neue, zeigen }) => (neue ? <ZnKnopf data-geste="zn-neue" onClick={zeigen}>{neue} {tt("neue anzeigen")}</ZnKnopf> : null);
 /** L'heure des cas calculés. */
 export const ZnZeit = ({ stand }) => (stand && stand.text ? <p className="zn-satz" data-stand={stand.frisch ? "frisch" : "alt"}>{tt(stand.text)}</p> : null);
 /** Ce qui manque, nommé. Rien ne manque : rien ne s'écrit. `laedt` (liste.laedt) : ce qui est encore en route se dit « wird geladen », pas « nicht gelesen ». */
