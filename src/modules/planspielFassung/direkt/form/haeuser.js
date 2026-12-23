@@ -6,6 +6,7 @@ import { ding, linkId } from './ding.js'
 import { MEHR_NAME, mehrVon } from './mehr.js'
 import { ANSCHLUSS_NAME, NICHT_FREI } from '../anschluss/dinge.js'
 import { HAUS_LISTE } from './hausListe.js'
+import { qmSechs } from './qmRaeume.js'
 import { mitRecht, trennen } from '../rechteHaus.js'
 import { antwortMitDingen, raumInhalt } from './raumInhalt.js'
 import { baustellenSetzen, personenSetzen } from './plaetze.js'
@@ -30,7 +31,8 @@ const eindeutig = (l) => [...new Set(l)]
  * @returns {{ D1: object, KENN: object, DINGE: object[][] }}  KENN: Kennung der App → [[Haus, Raum, Ding], …] ; DINGE[i]: die Objekte der App hinter dem Ding i, je Haus (für die Handgriffe: gesten/form.js)
  */
 export function haeuserForm({ BAU, EINZEL, STAMM, SAKRA = null, BSALT = null, LEIT = null, ANSCHLUSS = null, heute, verdeckt = () => false }) {
-  const modell = (h) => { const m = h === 'sakra' ? SAKRA && SAKRA.sakra : h === 'unterkunft' ? SAKRA && SAKRA.unterkunft : (BAU[PROFIL[h] || h] || {}).m; return m && m.achse ? m : null }
+  const lesen = (h) => { const m = h === 'sakra' ? SAKRA && SAKRA.sakra : h === 'unterkunft' ? SAKRA && SAKRA.unterkunft : (BAU[PROFIL[h] || h] || {}).m; return m && m.achse ? m : null }
+  let qm; const modell = (h) => (h === 'qm' ? (qm === undefined ? (qm = qmSechs(lesen('qm'), lesen, HAUS_LISTE)) : qm) : lesen(h))   // das Haus QM steht wie die QM-Übersicht der App
   // refus ≠ panne (C2-KONZEPT-RECHTE) : l'app n'ouvre pas ce bâtiment à ce profil. Il reste debout, fermé, et le dit ; il n'est jamais « nicht gelesen ».
   const zu = (h) => { const b = BAU[PROFIL[h] || h] || BAU[h]; return !modell(h) && !!b && b.art === 'verweigert' }
   // Les gares et les ponts sont à tous : l'Einsatzleitung fermée à ce profil, LEIT porte les Schichten de la semaine lues avec SES droits (teile/wochenkette.js).

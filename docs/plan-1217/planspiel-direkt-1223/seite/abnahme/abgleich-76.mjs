@@ -73,7 +73,7 @@ export const SCHIRME = [
   ['Speicher', null, 'technischer Schirm'], ['Mein Konto', null, 'technischer Schirm'],
   ['Stammdaten', 'stamm', [['Mitarbeiter', klammer('Mitarbeiter'), w('personen')]]],
   ['Projekte & Nachträge', 'projekte', [['Projekte', klammer('PROJEKTE & NACHTRÄGE'), h('projekte', 'Projekte?')]]],
-  ['QM-Übersicht', 'qmcockpit', [['offen', davor('offen'), w('qmOffen')]]],
+  ['QM-Übersicht', 'qmcockpit', [['Raum Abweichungen und Maßnahmen', rx('Abweichungen und Maßnahmen\\n([\\d.]+)\\nAbweichungen, Maßnahmen'), h('qm', 'Abweichung(?:en)?'), 'die Stadt nennt nur Abweichungen, der Schirm auch ihre Fristen']]],
   ['Abweichungen & Maßnahmen', 'abweichungen', [['offen', danach('Offen'), h('qm', 'Abweichung(?:en)?', [0, 1, 2, 3, 4])]]],
   ['Audit-Mappe', 'auditmappe', 'der Schirm nennt keine Anzahl der Mappen'],
   ['Dokumentation', 'dokumentation', 'der Schirm nennt keine Anzahl'],
@@ -94,8 +94,7 @@ export async function stadtZahlen(frame, { warte = 90000 } = {}) {
     })
     const sh = RE.sh || {}, ich = (((RE.pr || {}).l || {})[S.profil] || {}).z || [], liste = ich.find((q) => /Offen in der Liste/.test(q[0])), bil = OBJ.find((o) => o.n === 'Wochenbilanz' && o.i != null), bt = bil ? JSON.stringify((DATEN.inf || [])[bil.i] || '') : ''
     const vor = (t, wort) => { const m = new RegExp('(\\d+) ' + wort).exec(t); return m ? Number(m[1]) : null }
-    return { haeuser: aus, seite: { woche: sh.wo ? sh.wo.schichten : null, einsaetze: sh.wo ? sh.wo.einsaetze : null, liste: liste ? zahl(liste[1]) : null, personen: MA.length, baustellen: BS.length, bilanzSchichten: vor(bt, 'Schicht'), bilanzPersonen: vor(bt, 'Person'),
-      qmOffen: HAUS.qm && HAUS.qm.r ? new Set(HAUS.qm.r.slice(0, 5).flatMap((r) => (Array.isArray(r[3]) ? r[3] : []))).size : null }, fassung: window.VERSION || '', profil: S.profil }
+    return { haeuser: aus, seite: { woche: sh.wo ? sh.wo.schichten : null, einsaetze: sh.wo ? sh.wo.einsaetze : null, liste: liste ? zahl(liste[1]) : null, personen: MA.length, baustellen: BS.length, bilanzSchichten: vor(bt, 'Schicht'), bilanzPersonen: vor(bt, '(?:Mitarbeiter|Person)') }, fassung: window.VERSION || '', profil: S.profil }
   }, suche)
 }
 

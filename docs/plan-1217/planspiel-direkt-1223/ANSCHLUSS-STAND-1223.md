@@ -1,4 +1,4 @@
-# Le Planspiel lit-il toute l'app ? Les 76 écrans, 23.12.2026
+# Le Leitwerk (ancien nom : Planspiel) lit-il toute l'app ? Les 76 écrans, 23.12.2026
 
 **Non, pas tout, mais plus aucun écran n'est ignoré.** Sur les 58 écrans où il y a quelque chose à lire, 55 arrivent en entier, 3 en partie, 0 pas du tout.
 
@@ -17,7 +17,7 @@
 **« Tout »** = chaque valeur utile de l'écran arrive sur une carte, ou la carte dit qu'elle n'est pas saisie. Un profil sans le droit lit « nicht freigegeben ». Restent dehors, c'est voulu : textes des messages, motifs, téléphones, adresses, paie, médical.
 
 ## Une ligne par écran
-| N° | Écran | Il montre | Avant | Après | Ce que le Planspiel en montre, ce qui manque | Maison | Vide faute de saisie | Fenêtre |
+| N° | Écran | Il montre | Avant | Après | Ce que le Leitwerk en montre, ce qui manque | Maison | Vide faute de saisie | Fenêtre |
 |---|---|---|---|---|---|---|---|---|
 | 1 | Lage | les signaux de l’app | tout | tout | signaux, gravité, échéance | Störungen, Administrator | 1 340 signaux sur 1 546 n’ont pas d’échéance | PLAN |
 | 2 | Entscheidungen | ordres et décisions du Zwilling | tout | tout | propositions, état, ce qui a été fait | Der Zwilling | – | PLAN |
@@ -82,7 +82,7 @@
 | 61 | Mein Konto | mot de passe, appareil | technique | technique | sans objet | – | – | PLAN |
 | 62 | Stammdaten | personnes et chantiers | **en partie** | tout | fonctions, heures du contrat, avec le droit | Mitarbeiter, Verwaltung | – | MITTEL |
 | 63 | Projekte & Nachträge | contrats et suppléments | **en partie** | tout | donneur d’ordre, Vergabe, Maßnahme, Lose, prix, quantités | Projekte, Projektmanager | – | MITTEL |
-| 64 | QM-Übersicht | la qualité en six blocs | **en partie** | **en partie** | points et Stellungnahmen. Manque : les six blocs de l’écran, rangés autrement dans la maison | QM | 0 Abweichung, 0 audit | PLAN |
+| 64 | QM-Übersicht | la qualité en six blocs | **en partie** | **en partie** | la maison a les six blocs de l’écran, dans son ordre. Manque : les Baustellenkontrollen commencées et pas finies | QM | 0 Abweichung, 0 audit | PLAN |
 | 65 | Abweichungen & Maßnahmen | écarts et mesures | vide | vide | branché, rien à lire | QM | 0 écart | PLAN |
 | 66 | Audit-Mappe | dossiers d’audit | vide | vide | branché, rien à lire | QM | 0 dossier | PLAN |
 | 67 | Dokumentation | dossiers d’un chantier | vide | vide | branché, rien à lire | LN-Management | 0 dossier | PLAN |
@@ -98,10 +98,26 @@
 
 Le Showroom (fil d'échange de la Disposition) n'était pas dans le premier compte. Il n'est pas lu : ce sont des textes de messages.
 
-## Les trois « en partie »
-- **Zahlen-Cockpit** : il faut saisir des factures et des dépenses. Rien à brancher.
-- **QM-Übersicht** : ranger la maison QM comme les six blocs de l'écran.
-- **Josan-Assistent** : sa mémoire n'est pas jointe.
+## L'app et la ville donnent-elles le même nombre ?
+Le script `seite/abnahme/abgleich-76.mjs` ouvre chaque écran et compare. Dans le banc, avec la vraie page et des données inventées : identiques : 39 · nicht veridentiques :bar 31 · différents : 3 · vides dans l’app : 7. Les écarts :
+- **Ziele** : 1 dans l'app, 2 dans la ville, qui montre aussi le but d'hier.
+- **Kosten-Zuordnung** : 6 et 7, la ville ajoute une carte « Kosten ohne Baustelle ».
+- **WhatsApp** : 1 et 2, l'écran compte seulement les personnes qu'il peut relancer.
+
+Pour le lancer en production, lecture seule :
+1. Se connecter à l'app (Geschäftsführung) et ouvrir le Leitwerk, attendre que la ville soit là.
+2. `import { abgleich76, alsText } from './abgleich-76.mjs'` puis `console.log(alsText(await abgleich76(page)))`, `page` étant la page de l'app. Compter 3 à 4 minutes.
+3. Lire les lignes « anders ». Il ne sort que des nombres et des phrases fixes. Recharger l'app ensuite.
+
+## Ce qui reste ouvert
+- **Production** : le script n'y a pas encore été joué.
+- **QM-Übersicht** : lire les Baustellenkontrollen commencées et pas finies. Le total de l'écran bouge avec les écrans déjà ouverts (6, 14 puis 68 dans le même banc), il ne se compare donc pas ; seul le bloc « Abweichungen und Maßnahmen » est comparé.
+- **Josan-Assistent** : joindre sa mémoire (combien de souvenirs, de quand, à quoi ils servent), par `josan_gedaechtnis_lesen`. Pas commencé.
+- **Zahlen-Cockpit** : dire quoi saisir, qui, avec le bouton, tant qu'il y a 0 facture et 0 dépense. Pas commencé.
+- **App du Mitarbeiter** : ses huit écrans se comparent seulement avec le compte d'un Mitarbeiter.
+- **Base neuve** : au premier jour, l'app crée ses ordres un par un (52 dans le banc). Un seul appel groupé serait mieux ; confié à C2-VITESSE par COORD2.
+- **Relecture** : MITTEL doit relire ses 30 lignes.
+- **Test rouge ancien** : `ablaeufe-v2-1216.test.js` cite `PlanungsPanel.jsx:293`, une ligne vide. Rouge aussi avec le code en production.
 
 ## Venu en plus, hors des 76
 Sicherungspläne (Projektierung), Prüfung der Einsatzleitung, Planungsfälle, Dossiers, numéros d'Akte.
