@@ -64,4 +64,27 @@ export const QUELLEN = {
     const f = (eigenesFahrzeug(meinFahrzeug(fp, id ? { id, name } : name), id) || {}).fahrzeug || null;
     return { fahrzeug: f ? { kennzeichen: f.kennzeichen || "" } : null, fuehrerschein: (fp.fuehrerscheine && fp.fuehrerscheine[id]) || null };
   },
+  /** Ses Tankanfragen, jugées par la règle de l'écran « Tanken » (belegFehlt) : le jour, le lieu, ce qui manque. Aucun montant ne sort. */
+  async maBelege(ctx) {
+    const { id } = wer(ctx); if (!id) return null;
+    const [{ kraftstoffRepository, FUELREQ_KEY }, { belegFehlt, belegEinreichbar }] = await Promise.all([import("../../../kraftstoff/repository.js"), import("../../../kraftstoff/logic.js")]);
+    const d = await kraftstoffRepository.uebersicht(id), jetzt = new Date(); if (!d || !Array.isArray(d.anfragen) || !gelesen(FUELREQ_KEY)) return null;
+    return d.anfragen.filter((a) => a && !a.geloescht && txt(a.maId) === id).map((a) => ({ id: a.id, datum: txt(a.schichtInfo && a.schichtInfo.datum), ort: txt(a.schichtInfo && a.schichtInfo.baustelle), besonderheit: !!a.besonderheit, fehlt: belegFehlt(a, jetzt), moeglich: belegEinreichbar(a, jetzt) }));
+  },
+  /** Ses Lohnabrechnungen par la porte étroite du serveur (celle de son Profil) : quel mois, fichier là ou non. Jamais le contenu, jamais un montant.
+   *  La porte rend celles du compte CONNECTÉ : dans la vue empruntée d'un Mitarbeiter (le bureau regarde, sans compte dans le contexte), rien n'est lu. */
+  async maAbrechnungen(ctx) {
+    if (!ctx.kontoId || !wer(ctx).id) return null;
+    const { meineLohnabrechnungen } = await import("../../../lohn/meineAbrechnungen.js"), l = await meineLohnabrechnungen();
+    return Array.isArray(l) ? l.map((a) => ({ id: a.id, monat: a.monat, ts: a.ts, datei: !!a.fileId })) : null;
+  },
+  /** « Meine Nachweise » de son Profil : ses titres, le contrôle de la Verwaltung (sans le motif), son Führerschein. */
+  async maNachweise(ctx) {
+    const { id } = wer(ctx); if (!id) return null;
+    const [{ qualisVon }, { nachweisPruefung }, { fuhrparkRepository, FUHRPARK_KEY }, { verwaltungRepository }, qualis] = await Promise.all([import("../../../../lib/qualisStand.js"), import("../../../ma-profil/nachweisStand.js"), import("../../../fuhrpark/repository.js"), import("../../../verwaltung/repository.js"), kv("state:qualis", [])]);
+    const l = qualisVon(qualis, id); if (!l) return null;
+    const still = (p) => p.catch(() => null), [fp, vw] = await Promise.all([still(fuhrparkRepository.uebersicht()), still(verwaltungRepository.uebersicht())]);
+    const verw = vw && gelesen("state:verwaltung") ? vw : null, fs = fp && gelesen(FUHRPARK_KEY) ? (fp.fuehrerscheine && fp.fuehrerscheine[id]) || null : undefined;
+    return { liste: l.map((q) => ({ id: q.id, name: txt(q.name), ablauf: txt(q.ablauf).slice(0, 10), pruefung: (nachweisPruefung(q, verw) || {}).status || null })), fuehrerschein: fs ? { nummer: fs.nummer ? "x" : "", gueltigBis: txt(fs.gueltigBis).slice(0, 10) } : fs };
+  },
 };

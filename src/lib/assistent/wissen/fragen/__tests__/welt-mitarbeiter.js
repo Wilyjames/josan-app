@@ -13,6 +13,13 @@ export const quellen = () => ({
     { id: "f1", status: "Bestätigt", datum: "2026-12-16", baustelle: "Bahnhof Muster", fahrer: { maId: "m2", name: "Beispiel Ben" }, mitfahrer: [{ maId: "m1", name: "Max Muster" }], abfahrtZeit: "05:00", treffpunkt: "Parkplatz Süd", kennzeichen: "MU-ST 1", absagen: {}, empfangZurueckgezogen: {} },
     { id: "f2", status: "Problem", datum: "2026-12-17", baustelle: "Bahnhof Muster", fahrer: { maId: "m1", name: "Max Muster" }, mitfahrer: [{ maId: "m2", name: "Beispiel Ben" }, { maId: "m3", name: "Anna Musterfrau" }], abfahrtZeit: "05:15", treffpunkt: "", kennzeichen: "MU-ST 1", absagen: { m3: { maId: "m3", name: "Anna Musterfrau" } }, empfangZurueckgezogen: {} },
   ] },
+  maBelege: [
+    { id: "t1", datum: "2026-12-14", ort: "Bahnhof Muster", besonderheit: false, fehlt: true, moeglich: true },
+    { id: "t2", datum: "2026-12-17", ort: "Gleis Beispiel", besonderheit: false, fehlt: false, moeglich: true },
+    { id: "t3", datum: "2026-12-01", ort: "Bahnhof Muster", besonderheit: false, fehlt: false, moeglich: false },
+  ],
+  maAbrechnungen: [{ id: "l1", monat: "2026-10", ts: "2026-11-12T08:00:00Z", datei: false }, { id: "l2", monat: "2026-11", ts: "2026-12-11T08:00:00Z", datei: true }],
+  maNachweise: { liste: [{ id: "n1", name: "Ersthelfer", ablauf: "2026-12-10", pruefung: "geprueft" }, { id: "n2", name: "Tauglichkeit G25", ablauf: "2026-12-30", pruefung: null }, { id: "n3", name: "Sakra-Schein", ablauf: "2027-08-01", pruefung: "ungueltig" }], fuehrerschein: { nummer: "x", gueltigBis: "2030-01-31" } },
   maFahrzeug: { fahrzeug: { kennzeichen: "MU-ST 1" }, fuehrerschein: { nummer: "X", gueltigBis: "2026-12-16" } },
 });
 /** La Mappe que l'hôte pose dans le monde du Mitarbeiter (sakra-mappe.js, zurUnterschrift). */

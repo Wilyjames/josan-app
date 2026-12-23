@@ -167,7 +167,7 @@ export function zeitLesen(text, jetzt) {
 const MONATE = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
 const SUITE = /^(und|et|and|ve|si|i|a|was ist mit|et pour|what about|peki|co z|dar)\b/;
 const ORT_VOR = new Set(["auf", "in", "bei", "fur", "von", "nach", "sur", "a", "pour", "at", "on", "for", "na", "w", "dla", "pe", "la", "pentru", "icin", "baustelle", "chantier", "site"]);
-const RUECKBLICK = /^(ma-f5|lohn-|wi-|fuel-f4|fz-f5|pers-f7)/;
+const RUECKBLICK = /^(ma-f5|ma-f13|lohn-|wi-|fuel-f4|fz-f5|pers-f7)/;
 /** idée dite → la catégorie de coûts de la Statistik (kostenKategorien.js). */
 const KOSTENART = [["tank", "kraftstoff"], ["haus", "unterkunft"], ["psa", "psa_kleidung"], ["schulung", "ausbildung"], ["material", "material"], ["fahrzeug", "kfz"]];
 const satzNorm = (t) => teile(t).join(" ");
