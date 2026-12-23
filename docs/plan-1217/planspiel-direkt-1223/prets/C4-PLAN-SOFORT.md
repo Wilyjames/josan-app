@@ -1,4 +1,6 @@
-EN COURS · Rouges de la réunion (ligne 42) · liste finale de Berlin faite sur a558e538c1f (dans h96b) ; contrôle de h96c @ 7159756ce8d en cours
+FINI · Rouges de la réunion (ligne 42) · liste finale de Berlin faite sur a558e538c1f (dans h96b) ; h96c @ 7159756ce8d contrôlée
+
+**h96c @ 7159756ce8d, Berlin** (pas la suite entière : 941 fichiers, dont tous ceux qui ont eu un vrai rouge de la réunion) : 10 515 tests verts, 1 rouge sous la charge, l'écran Krise de c2-recette-pose-n-1219-chromium, vert 3 fois sur 3 rejoué seul. Registre des liens 11/11. **La suite entière de h96c reste à C2-ROUGES-SUITE.**
 
 **Rien à réunir de c4/direkt-sofort-h96b-1223 après a558e538c1f** : mon dernier commit (52d9997f94a, listes b6bis et k436) corrige ce que h96c a déjà corrigé de son côté. Gardez votre version.
 
