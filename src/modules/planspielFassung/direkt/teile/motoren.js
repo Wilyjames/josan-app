@@ -1,6 +1,7 @@
 // Moteurs 1 à 5 : Ziel, Geht, Folgen, Plan, Halt (script d'origine : ausfuhr/f/motoren.js). Rien n'est recalculé ici : les résultats des modules de l'app sont écrits dans la forme de la page.
 import { kwVon } from '../kontext.js'
 import { nachWoche, ortFinder, vorgangOrt } from '../motoren/vorgangOrt.js'
+import { kriseLage, mandatLage } from '../motoren/motorLage.js'
 import { ORT, de, kopfVon, liste, mehrzahl, namenVon, objekte, ohneEuro, ohneKosten, plus, rund, schichtenDerWoche, std, wannVon, wochenStand } from '../motoren/hilfen.js'
 
 const BED = Object.freeze({ person: 'bed.person_regel', einweisung: 'bed.einweisung', fahrzeug: 'bed.fahrzeug', fahrt: 'bed.fahrt', unterkunft: 'bed.unterkunft', material: 'bed.material', kraftstoff: 'bed.kraftstoff', system: 'bed.system' })
@@ -82,7 +83,7 @@ export const teil = {
         nicht: liste(u.nicht).map((n) => ({ objekt: bauId(n.engagementId), baustelle: n.baustelle, grund: n.gruende.map((g) => g.text).join(' ') })),
         uebernehmen: u.uebernehmen ? { titel: u.uebernehmen.titel, stunden: std(u.uebernehmen.minuten), aktionen: u.uebernehmen.aktionen.map((a) => a.art), handarbeit: u.uebernehmen.handarbeit.map((h) => ({ text: h.text, ort: ORT[h.profil] || null })) } : null, nichtGelesen: u.nichtGelesen || [] }
     })
-    const ziel = kopf('ziel', { woche: { mandat: liste(Z.mandat), varianten: liste(Z.varianten), satz: Z.satz || NG, hinweise: liste(Z.hinweise), nichtGelesen: mitNg(Z.nichtGelesen, [ZIEL, 'Wege zum Ziel'], [ZIELERG, 'Einzelne Ziele']) }, ziele })
+    const ziel = kopf('ziel', { woche: { lage: mandatLage(liste(ZIELERG).find((x) => x.ziel && x.ziel.id === 'woche'), { wann, um: K.uhr }), mandat: liste(Z.mandat), varianten: liste(Z.varianten), satz: Z.satz || NG, hinweise: liste(Z.hinweise), nichtGelesen: mitNg(Z.nichtGelesen, [ZIEL, 'Wege zum Ziel'], [ZIELERG, 'Einzelne Ziele']) }, ziele })
 
     // 2 · Geht das überhaupt?
     const schichten = objekte(BAU, 'profil/einsatzleiter').filter((o) => o.art === 'schicht'), mach = MACH ? MACH.fuer(K.montag) : {}
@@ -122,8 +123,9 @@ export const teil = {
 
     // 4 · Der beste Plan
     const ruhig = K.werte.has('KRISEECHT') && !!L   // gelesen, und keine Störung zum Durchspielen
+    const krLage = kriseLage(KE, { titel: kriseTitel(KE), um: K.uhr, titelVon: optionsTitel })
     const plan = kopf('plan', { satz: lageSatz, suche: V.suche || { vollstaendig: false, knoten: null }, optionen: liste(V.optionen).map((o) => ({ ...optVon(o), schritte: o.schritte.map((s) => ({ text: s.text, objekt: bauId(s.schichtId), person: s.personId ? maName(s.personId) : null, fahrzeug: s.fahrzeugId ? fzName(s.fahrzeugId) : null, zuBestaetigen: s.zuBestaetigen })), handarbeit: o.handarbeit.map((h) => ({ text: h.text, ort: ORT[h.profil] || null })) })),
-      krise: { titel: KE || ruhig ? kriseTitel(KE) : 'Störungen: nicht gelesen', satz: KE ? KE.satz : ruhig ? 'Es gibt nichts durchzuspielen.' : NG, ohneHandeln: KE ? KE.ohneHandeln : null, fristen: liste(KE && KE.fristen).map((f) => ({ objekt: bauId(f.schichtId), baustelle: f.baustelle, wann: f.wann, rest: f.restText, stunden: std(f.minutenOffen), gruende: f.gruende, ort: ORT[f.profil] || null })), plaene: liste(KE && KE.plaene).map((p) => ({ id: p.key, titel: p.titel, fehlt: p.fehlt, grund: p.grund || null, option: p.option ? optVon(p.option) : null })), empfohlen: KE ? KE.empfohlen : null },
+      krise: { titel: KE || ruhig ? kriseTitel(KE) : 'Störungen: nicht gelesen', satz: KE ? KE.satz : ruhig ? 'Es gibt nichts durchzuspielen.' : NG, ohneHandeln: KE ? KE.ohneHandeln : null, fristen: liste(KE && KE.fristen).map((f) => ({ objekt: bauId(f.schichtId), baustelle: f.baustelle, wann: f.wann, rest: f.restText, stunden: std(f.minutenOffen), gruende: f.gruende, ort: ORT[f.profil] || null })), plaene: liste(KE && KE.plaene).map((p) => ({ id: p.key, titel: p.titel, fehlt: p.fehlt, grund: p.grund || null, option: p.option ? optVon(p.option) : null })), empfohlen: KE ? KE.empfohlen : null, lage: krLage },
       engsteNacht: { ausgang: KR.ausgang || { text: NG, datum: null }, verstehen: KR.verstehen, engpass: KR.goulot, stoerung: KR.stoerung, plaene: KR.plaene, satz: KR.satz || NG, nichtGelesen: KR.nichtGelesen }, ...ng([V0, 'Bester Plan'], [KRISE, 'Engste Nacht']) })
 
     // 5 · Was hält die Woche aus?
