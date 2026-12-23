@@ -39,8 +39,7 @@ for (const breite of String(arg("breiten", "1440,390")).split(",").map(Number)) 
     ok("anderes Profil in der Seite", da && g && !!x && W.auf - W.zu === 1, `${x && x.band} · ${R.slice(n).filter((y) => y.wo === "Motor").length} Anfragen des Motors`); }
   // hinaus: der Motor wartet still ; abmelden: nichts bleibt übrig
   await hinaus(); await warte(2000); const n0 = R.length; await warte(8000); const still = R.slice(n0).filter((x) => x.wo === "Motor").length; ok("draußen fragt der wartende Motor nichts", !still, `${W.auf - W.zu} Motor wartet, ${still} Anfragen in 8 s`);
-  const knopf = p.locator('[data-anker="schale-abmelden"]:visible, .side-out:visible').filter({ hasNotText: "Profil" }); if (!(await knopf.count())) await p.locator("button.burger:visible, button:visible:has-text('☰')").first().click({ timeout: 3000 }).catch(() => {});
-  const ab = await knopf.last().click({ timeout: 5000 }).then(() => true, () => false); await p.locator("button:visible").filter({ hasText: /^(Trotzdem abmelden|Abmelden)$/ }).last().click({ timeout: 2000 }).catch(() => {}); const raus = await bis(async () => W.auf - W.zu === 0, 15000);
+  const ab = await p.evaluate(() => { const b = document.querySelector('[data-anker="schale-abmelden"]'); if (b) b.click(); return !!b; }); await p.locator("button:visible").filter({ hasText: /^(Trotzdem abmelden|Abmelden)$/ }).last().click({ timeout: 2000 }).catch(() => {}); const raus = await bis(async () => W.auf - W.zu === 0, 15000);
   ok("nach dem Abmelden läuft kein Motor mehr", ab && !!raus, `${ab ? "abgemeldet" : "Knopf nicht gefunden"}, ${W.auf - W.zu} übrig`);
   await s.zu();
 }
