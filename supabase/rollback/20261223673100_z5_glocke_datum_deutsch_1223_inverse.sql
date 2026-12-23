@@ -1,4 +1,5 @@
 -- ZURÜCK zu 20261223673100_z5_glocke_datum_deutsch_1223 : der Ausdruck von gestern (ISO-Tag). Keine Daten.
+-- Zuerst diese, dann erst der Rückweg von 20261223540000 : jener kennt nur seinen eigenen Rumpf.
 
 do $z5gdr$
 declare
