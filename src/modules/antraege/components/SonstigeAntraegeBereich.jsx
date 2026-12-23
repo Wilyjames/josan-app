@@ -160,8 +160,8 @@ export function AntragKarte({ a, sa, drole, toast, mitarbeiter, tauschAnwenden }
   };
 
   const dateiOeffnen = async () => {
-    const f = await getFile(a.dateiId);
-    if (!f) return toast && toast(tt("Datei nicht gefunden"), "err");
+    let f; try { f = await getFile(a.dateiId); } catch (e) { return toast && toast(tt((e && e.message) || "Datei konnte nicht geladen werden"), "err"); }
+    if (!f) { setDateiGeprueft(true); return toast && toast(tt("Datei nicht gefunden — Entscheidung ohne Dokument möglich"), "warn"); }   // A3-PERSONAL 23.12 : comme l'AU (App.jsx openAU), une pièce perdue ne bloque plus la décision pour toujours
     setDateiGeprueft(true);
     setDatei(f);
   };

@@ -2264,10 +2264,10 @@ const kv = {
     if (!antragId) throw new Error("Antrag fehlt");
     const S = norm(await sGet(VERWALTUNG_KEY, null)); h3RegisterGeprueft();
     const offen = { ...(S.urlaubFreigaben || {}) };
-    if (offen[antragId] && offen[antragId].status !== "offen") return offen[antragId];
+    const alt = offen[antragId]; if (alt && !["offen", "hinfaellig"].includes(alt.status) && !alt.stornoAm) return alt;   // A3-PERSONAL 23.12 : un congé rouvert ou raccourci, puis accordé de nouveau, redemande sa libération (l'ancienne entrée « hinfällig » restait, personne ne pouvait trancher)
     // 03.09.2026 — REJEU n°158 : on retient l'état d'AVANT pour ne pas
     // raconter deux fois la même saisine.
-    const schonOffen = !!offen[antragId];
+    const schonOffen = !!alt && alt.status === "offen";
     offen[antragId] = {
       antragId, maId: maId || null, maName: maName || null, von: von || null, bis: bis || null,
       schichten, status: "offen", angefordertAm: new Date().toISOString(),
@@ -2722,7 +2722,7 @@ const kv = {
    *  encore ne se libère pas — il se transfère à cet Antrag (le jour reste
    *  pris). Un jour qu'une entrée restante compte déjà disparaît sans rendre
    *  (double historique). Le plan est calculé en pur par `urlaubStornoPlan`. */
-  async urlaubStornieren({ maId, antragId, akteur, grund = "", korrektur = null, ma = null }) {   // 27.10.2026 (R3.2) : `korrektur` { rolle, grund } — le mois clos se corrige avec un motif, comme les Ist-Zeiten
+  async urlaubStornieren({ maId, antragId, akteur, grund = "", korrektur = null, ma = null, kuerzung = null }) {   // A3-PERSONAL 23.12 : `kuerzung` { von, bis } = la période qui RESTE ; la cloche dit « verkürzt », pas « storniert »    // 27.10.2026 (R3.2) : `korrektur` { rolle, grund } — le mois clos se corrige avec un motif, comme les Ist-Zeiten
     // 17.09.2026 (Gate Sweep ⑤) — ANNULER UN CONGE DEJA COMPTE, c'est rendre
     // des jours et remettre un homme dans ses Schichten : le journal dit
     // pourquoi. L'ecran des Antraege pose la question avant d'appeler.
@@ -2769,7 +2769,7 @@ const kv = {
       const offen0 = antragId ? (S.urlaubFreigaben || {})[antragId] : null;
       if (offen0 && offen0.status === "offen") {
         const weg = { ...offen0, status: "hinfaellig",
-          grund: "Urlaub storniert — keine Freigabe mehr nötig",
+          grund: kuerzung ? "Urlaub verkürzt" : "Urlaub storniert — keine Freigabe mehr nötig",
           entschiedenVon: akteur || null, entschiedenAm: new Date().toISOString() };
         await sSet(VERWALTUNG_KEY, { ...S,
           urlaubFreigaben: { ...(S.urlaubFreigaben || {}), [antragId]: weg } });
@@ -2779,8 +2779,8 @@ const kv = {
         // cloche par Antrag, qui remplace la precedente.
         if (maId) await melde({ an: "ma:" + maId, typ: "urlaub_storniert",
           id: `urlaub-storno:${antragId}`, prioritaet: "wichtig",
-          titel: "Urlaub storniert",
-          text: `${zeitraumDe(offen0.von, offen0.bis)} — ${clean(grund)}`,
+          titel: kuerzung ? "Urlaub verkürzt" : "Urlaub storniert",
+          text: `${kuerzung ? `${zeitraumDe(kuerzung.von, kuerzung.bis)} (vorher ${zeitraumDe(offen0.von, offen0.bis)})` : zeitraumDe(offen0.von, offen0.bis)} — ${clean(grund)}`,
           ziel: { view: "konto" } });
         await spure({ aktion: "urlaub_storniert", akteur: akteur || null,
           ref: { mitarbeiterId: maId, antragId, von: offen0.von, bis: offen0.bis },
@@ -2834,9 +2834,9 @@ const kv = {
     const f = antragId && freigaben[antragId];
     if (f && f.status === "offen") {
       freigaben[antragId] = { ...f, status: "hinfaellig",
-        grund: "Urlaub storniert — keine Freigabe mehr nötig",
+        grund: kuerzung ? "Urlaub verkürzt" : "Urlaub storniert — keine Freigabe mehr nötig",
         entschiedenVon: akteur || null, entschiedenAm: new Date().toISOString() };
-    }
+    } else if (f && !kuerzung) freigaben[antragId] = { ...f, stornoAm: new Date().toISOString() };   // A3-PERSONAL : la décision reste lisible, mais elle ne vaut plus pour un nouvel accord
     await sSet(VERWALTUNG_KEY, {
       ...S,
       urlaubKonto: { ...(S.urlaubKonto || {}), [maId]: neu },
@@ -2852,8 +2852,8 @@ const kv = {
     // précédente.
     if (maId) await melde({ an: "ma:" + maId, typ: "urlaub_storniert",
       id: `urlaub-storno:${antragId || maId}`, prioritaet: "wichtig",
-      titel: "Urlaub storniert",
-      text: `${zeitraumDe(eintrag.von, eintrag.bis)} — ${clean(grund)}`,
+      titel: kuerzung ? "Urlaub verkürzt" : "Urlaub storniert",
+      text: `${kuerzung ? `${zeitraumDe(kuerzung.von, kuerzung.bis)} (vorher ${zeitraumDe(eintrag.von, eintrag.bis)})` : zeitraumDe(eintrag.von, eintrag.bis)} — ${clean(grund)}`,
       ziel: { view: "konto" } });
     // n°210 : le compteur bouge — le Verlauf le dit, comme pour la Vorlage.
     // BUGS-947 · annexe B-006 — …ET IL DIT POURQUOI. `grund` est obligatoire à
