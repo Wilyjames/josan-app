@@ -7,6 +7,8 @@ import { join } from "node:path";
 import { NICHTS_GEAENDERT_TEXT, meldungTag, pushGrundText } from "../profilTexte1223.js";
 import { antragWorum, sonstigeKurz } from "../../antraege/sonstigeKurz.js";
 import { bereichTreffer, karteZeigen, SUCH_BEREICHE } from "../../ma-suche/bereiche.js";
+import { maAuOffen } from "../../abwesenheit/maAu.js";
+import { unlesbarText } from "../../maB3/tankBeleg.js";
 import { SEITEN } from "../../../lib/tutorial/seiten.js";
 
 let antwort = async () => ({ data: null, error: null });
@@ -44,6 +46,10 @@ describe("Profil : chaque bouton répond, chaque ligne se comprend", () => {
   });
 });
 
+it("Fahrgemeinschaft : « Absagen bitte MIT Grund » seulement là où il y a un bouton pour absagen", () => {
+  expect(PROFIL).toMatch(/fgMeine\.length \|\| nurLesen \? "Mit wem du fährst[^"]*Absagen bitte MIT Grund[^"]*" : "[^"]*Schreib der Disposition im Team\."/);
+});
+
 describe("Meine Dokumente : une lecture tombée se dit", () => {
   it("erreur du serveur → « unlesbar » ; porte pas posée → pas de section ; sans l'option, comme avant", async () => {
     const { meineDokumente, DOK_UNLESBAR } = await import("../meineDokumente.js");
@@ -60,22 +66,50 @@ describe("Anträge : Vorschuss et Tausch se voient", () => {
   const zeige = async (meId) => { const { default: K } = await import("../../antraege/components/MaSonstigeKurz.jsx"); return renderToStaticMarkup(createElement(K, { me: { id: meId }, mitarbeiter: LEUTE, onOeffnen: () => {}, leer: createElement("p", null, "Noch keine Anträge.") })); };
   it("un Vorschuss envoyé remplace « Noch keine Anträge. » ; le jour est celui de Berlin", async () => {
     laden = { antraege: [V], laedt: false }; const h = await zeige("a");
-    expect(h).not.toContain("Noch keine Anträge."); expect(h).toContain("Vorschuss"); expect(h.replace(/\u00a0/g, " ")).toContain("1.250,50 €"); expect(h).toContain("gestellt am 23.12.2026");
+    expect(h).not.toContain("Noch keine Anträge."); expect(h).toContain("Vorschuss"); expect(h.replace(/\u00a0/g, " ")).toContain("1.250,50 €"); expect(h).toContain("von dir gestellt am 23.12.2026");
   });
   it("rien → la phrase vide ; pendant la lecture → jamais un faux « keine »", async () => {
     laden = { antraege: [], laedt: false }; expect(await zeige("a")).toContain("Noch keine Anträge.");
     laden = { antraege: [], laedt: true }; expect(await zeige("a")).not.toContain("Noch keine Anträge.");
   });
   it("un Tausch dit la Schicht et le collègue ; le collègue voit la demande qui l'attend ; un tiers ne voit rien", () => {
-    expect(antragWorum(T, LEUTE)).toBe("Mi 23.12.2026 · Beispielhausen Bf · 07:00 · mit Elif Übungsberg · gestellt am 23.12.2026");
+    expect(antragWorum(T, LEUTE)).toBe("Mi 23.12.2026 · Beispielhausen Bf · 07:00 · mit Elif Übungsberg · von dir gestellt am 23.12.2026");
     expect(sonstigeKurz([T], "b", LEUTE)[0]).toMatchObject({ titel: "Tausch-Anfrage an dich", knopf: "Antworten" });
     expect(sonstigeKurz([T, V], "c", LEUTE)).toEqual([]);
+  });
+  it("une Krankmeldung retirée ne demande plus d'AU", () => {
+    const k = { typ: "krank", von: "2027-01-04", bis: "2027-01-05", status: "eingereicht" };
+    expect(maAuOffen(k)).toBe(true); expect(maAuOffen({ ...k, status: "storniert" })).toBe(false); expect(maAuOffen({ ...k, status: "genehmigt" })).toBe(true);
   });
   it("le message rouge part quand le champ est corrigé (Urlaub, Krank) ; pas de champ de fichier natif", () => {
     expect(lies("legacy/App.jsx")).toContain('useEffect(()=>{setFehler("");},[von,bis,detail,betrag]);');
     expect(lies("modules/ma-einreichen/MaC2Antrag.jsx")).toContain('setFeld([]); setFehler("");');
     expect(lies("modules/antraege/components/MaSonstigeAntraege.jsx")).toContain('"Foto / PDF auswählen"');
   });
+});
+
+describe("Aucun mot technique à l'écran du Mitarbeiter", () => {
+  it("Push au Plan : la cause en mots simples, jamais le code entre parenthèses", () => {
+    const plan = lies("modules/ma/MaPlan.jsx"); expect(plan).toContain("tt(pushGrundText(r.grund))"); expect(plan).not.toMatch(/"\s*\("\s*\+\s*r\.grund/);
+  });
+  it("Kamera : les deux scans du Mitarbeiter ne montrent pas « (NotFoundError) » ; le bureau garde le code", () => {
+    for (const f of ["modules/maB3/MaterialMa.jsx", "modules/material/components/MaterialMaBereich.jsx"]) expect(lies(f), f).toContain("<MaterialScan einfach");
+    expect(lies("modules/material/components/MaterialScan.jsx")).toContain("kameraFehler.code && !einfach"); expect(lies("modules/material/components/MaterialVerfolgung.jsx")).not.toContain("<MaterialScan einfach");
+  });
+  it("Material nicht erhalten : plus d'« Eigentum der Maßnahme nicht gelesen » ni de « Zelle »", () => {
+    expect(lies("lib/entscheidungen.js")).not.toMatch(/Eigentum der Maßnahme nicht gelesen|Zusatz der Zelle wurde nicht gelesen/);
+  });
+});
+
+describe("Tankbeleg : un montant illisible se dit simplement, et la phrase part une fois le montant saisi", () => {
+  it("un Beleg, plusieurs Belege, rien", () => {
+    expect(unlesbarText(1, 1, true)).toBe("Der Betrag auf dem Beleg ist nicht lesbar. Bitte trag ihn selbst ein."); expect(unlesbarText(1, 1, false)).toBe("");
+    expect(unlesbarText(1, 3, false)).toContain("prüfe die Summe"); expect(unlesbarText(0, 2, true)).toBe("");
+    const b = lies("modules/maB3/TankBlattBeleg.jsx"); expect(b).not.toContain("Datei(en)"); expect(b).toContain("ocrNichtGelesen: ungelesen");
+  });
+});
+describe("Vorschuss ohne Netz", () => {
+  it("la ligne dit « wartet auf Netz » comme les autres demandes", () => { expect(lies("modules/antraege/components/MaSonstigeKurz.jsx")).toContain('<WartetAufNetz schluessel="state:sonstige_antraege" id={z.id} liste="antraege">'); });
 });
 
 describe("Suche : les écrans du Mitarbeiter se trouvent", () => {

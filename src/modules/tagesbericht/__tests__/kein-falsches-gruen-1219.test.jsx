@@ -27,6 +27,8 @@ import { NeuInTeam } from "../../maHeute/components/HeuteKarten.jsx";
 import { basisOrdner } from "../../../__tests__/_basisDatei.js";   // C2-ROUGES-URGENT (21.12) : les copies d'avant hors de src/ (course ENOENT des parcours de src/)
 import { ohneReiterEmoji, reiterKomplementListe } from "../../../__tests__/c2-reiter-emoji-1222/_komplemente.js";   // css:v2_reiter_ohne_emoji_1222 (P6b, choix (a) COORD2 22.12)
 
+import { vorGewollt } from "../../../__tests__/c4-gardes-1223/_gewollt.js";   // C4-GARDES (23.12) : liste fermée des lignes voulues
+
 const WURZEL = path.resolve(__dirname, "../../../..");
 const PROD = "1ec2cda549";
 const KLAR = "fix:kein_falsches_gruen_1219";
@@ -182,10 +184,10 @@ describe("⑦ clé AUS · chaque fichier touché, ligne à ligne contre 1ec2cda5
     "src/modules/fuhrpark/components/FahrzeugBedarf.jsx", "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
   ];
   // une ligne changée porte la clé, ou la valeur que seule la clé allume (false / null / [] sous AUS).
-  const TRAEGER = /keinFalschesGruen|dossierAudit|PROJEKTE_NICHT_GELESEN|durchUngelesen|nichtGelesen|versucht|gelesenZahl|stammUnbekannt|stammLage|teilGelesen|gesamtText|ohne === null|funktionen === null|fehler|A1 23\.12 : 55/;   // A1 : la bande « Wirkung » passe sous les fenêtres
+  const TRAEGER = /keinFalschesGruen|dossierAudit|PROJEKTE_NICHT_GELESEN|durchUngelesen|nichtGelesen|versucht|gelesenZahl|stammUnbekannt|stammLage|teilGelesen|gesamtText|ohne === null|funktionen === null|fehler|nachPlanspielAn|A1 23\.12 : (?:49|55)|usePrivatFaeden|nurLesen = false|abteilungen: abt, privat,/;   // A5 lot 2 : les messages privés dans « Neu in Team » (trois lignes, sans clé) ; A1 : la bande « Wirkung » passe sous les fenêtres · Z4 (23.12) : l'onglet « Abläufe » sous zwilling:nach_planspiel_1223 (AUS : l'écran d'hier)
   for (const d of DATEIEN) it(d, () => {
     const alt = execFileSync("git", ["show", `${PROD}:${d}`], { cwd: WURZEL, maxBuffer: 1 << 26 }).toString("utf8").split("\n");
-    const neu = ohneBefristet(ohneAbHeute(lies(d))).split("\n");
+    const neu = ohneBefristet(ohneAbHeute(vorGewollt(d, lies(d)))).split("\n");
     expect(neu.length).toBe(alt.length);
     const anders = neu.map((l, i) => [i + 1, l, alt[i]]).filter(([, l, a]) => l !== a);
     expect(anders.length).toBeGreaterThan(0);

@@ -7,7 +7,7 @@
    "ereignis": {
     "art": "app_eingabe",
     "text_de": "Der Prüfassistent-Schirm des Lohn-Monats wird geöffnet; erst dann werden die Anomalien berechnet und gemeldet.",
-    "beleg": "src/modules/lohn/components/PruefassistentPanel.jsx:101"
+    "beleg": "src/modules/lohn/components/PruefassistentPanel.jsx:104"
    },
    "erkennung": {
     "heute": "src/modules/lohn/pruefassistent.js:200 (lohnAnomalien) + src/modules/lohn/pruefassistent.js:192 (lohnBlocker)",
@@ -30,13 +30,13 @@
       "master"
      ],
      "rechtZeile": "src/modules/lohn/rechte.js:26",
-     "schirm": "src/modules/lohn/components/PruefassistentPanel.jsx:101",
+     "schirm": "src/modules/lohn/components/PruefassistentPanel.jsx:104",
      "stufen": {
       "1": "Der Zwilling meldet jeden Ursachencode mit den verantwortlichen Rollen (PRUEF_URSACHE) als Fakt in die geschützte Warteschlange – ohne Beträge, Namen oder maId.",
-      "2": "Regler ohne Wirkung: kein Vorschlag je Anomalie (z. B. ‚Klärungsfall anlegen‘ oder ‚Vorschuss abziehen‘); anzuschließen an pruefGruppen(ziel) in src/modules/lohn/pruefassistent.js:559.",
+      "2": "Regler ohne Wirkung: kein Vorschlag je Anomalie (z. B. ‚Klärungsfall anlegen‘ oder ‚Vorschuss abziehen‘); anzuschließen an pruefGruppen(ziel) in src/modules/lohn/pruefassistent.js:560.",
       "3": "Regler ohne Wirkung: keine Ausführung nach Ja; möglich wäre lohnKlaerungRepository-Anlage je Ursache, nach Bestätigung durch lohn.",
       "4": "Regler ohne Wirkung: Schutz paie (katalog.js:154) deckelt auf 1; nichts korrigiert sich selbst – die Regel ‚jamais un chiffre corrigé en douce‘ steht im Kopf.",
-      "5": "Regler ohne Wirkung: pruefGedaechtnis (src/modules/lohn/pruefassistent.js:619) zählt wiederkehrende Ursachen über drei Monate, aber nichts liest es, um Schwellen (LOHN_PRUEF_REGELN_STANDARD) zu lernen."
+      "5": "Regler ohne Wirkung: pruefGedaechtnis (src/modules/lohn/pruefassistent.js:620) zählt wiederkehrende Ursachen über drei Monate, aber nichts liest es, um Schwellen (LOHN_PRUEF_REGELN_STANDARD) zu lernen."
      },
      "ausfuehrung": {
       "1": "src/modules/zwillingZustand/lohnPruefung.js:36",
@@ -56,7 +56,7 @@
      "nr": 2,
      "geste": "lohn.beifahrerKopf",
      "titel_de": "Kopfsatz ‚Monat abschließbar?‘ mit blockierenden Ursachen",
-     "beleg": "src/modules/lohn/pruefassistent.js:589",
+     "beleg": "src/modules/lohn/pruefassistent.js:590",
      "schreibt": "nichts (Anzeige)",
      "profil": "lohn",
      "auch": [
@@ -64,7 +64,7 @@
       "qm"
      ],
      "rechtZeile": "src/modules/lohn/rechte.js:91",
-     "schirm": "src/modules/lohn/components/PruefassistentPanel.jsx:101",
+     "schirm": "src/modules/lohn/components/PruefassistentPanel.jsx:104",
      "stufen": {
       "1": "Regler ohne Wirkung: der Kopfsatz wird nur am Schirm gezeigt; der Zwilling meldet ‚abschließbar‘ nicht als eigenen Fakt (Regel monat_nicht_abschliessbar ist serverseitig vorgesehen, hier nicht gesendet).",
       "2": "Regler ohne Wirkung: kein Vorschlag ‚Monat jetzt schließen‘, wenn beifahrerKopf.abschliessbar true wird.",
@@ -82,7 +82,7 @@
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/lohn/pruefassistent.js:589"
+      "beleg": "src/modules/lohn/pruefassistent.js:590"
      },
      "schutz": "S-katalog-paie-ablauf"
     }
@@ -470,7 +470,7 @@
    "ereignis": {
     "art": "app_eingabe",
     "text_de": "Änderung einer Einstellung im Lohn-Bereich.",
-    "beleg": "src/modules/lohn/components/LohnBereich.jsx:2040"
+    "beleg": "src/modules/lohn/components/LohnBereich.jsx:2041"
    },
    "erkennung": {
     "heute": null,
@@ -493,7 +493,7 @@
       "master"
      ],
      "rechtZeile": "src/modules/lohn/repository.js:1050",
-     "schirm": "src/modules/lohn/components/LohnBereich.jsx:2040",
+     "schirm": "src/modules/lohn/components/LohnBereich.jsx:2041",
      "stufen": {
       "1": "Regler ohne Wirkung: keine Glocke, kein Fakt – eine Regeländerung mit Geldwirkung bleibt still (anders als VMA/Kondition).",
       "2": "Regler ohne Wirkung: kein Vorschlag.",
@@ -539,7 +539,7 @@
    "ereignis": {
     "art": "app_eingabe",
     "text_de": "Speichern der VMA-Regel in den Konditionen.",
-    "beleg": "src/modules/lohn/components/LohnBereich.jsx:2225"
+    "beleg": "src/modules/lohn/components/LohnBereich.jsx:2226"
    },
    "erkennung": {
     "heute": null,
@@ -562,7 +562,7 @@
       "master"
      ],
      "rechtZeile": "src/modules/lohn/repository.js:748",
-     "schirm": "src/modules/lohn/components/LohnBereich.jsx:2225",
+     "schirm": "src/modules/lohn/components/LohnBereich.jsx:2226",
      "stufen": {
       "1": "Regler ohne Wirkung: Glocke an chefin und lohn (src/modules/lohn/repository.js:806), aber kein Zwilling-Fakt.",
       "2": "Regler ohne Wirkung: kein Vorschlag.",
@@ -1213,14 +1213,14 @@
      "nr": 1,
      "geste": "lohn.uezUmwandelnEintragen",
      "titel_de": "Neue Version Typ ueberstunden ab erstem offenen Monat, Journal",
-     "beleg": "src/modules/lohn/zuschlagSaetze.js:286",
+     "beleg": "src/modules/lohn/zuschlagSaetze.js:287",
      "schreibt": "state:lohnsaetze über setStammdaten + Verlauf (optional)",
      "profil": "lohn",
      "auch": [
       "chefin",
       "master"
      ],
-     "rechtZeile": "src/modules/lohn/zuschlagSaetze.js:281",
+     "rechtZeile": "src/modules/lohn/zuschlagSaetze.js:282",
      "schirm": "src/modules/lohn/components/ZuschlagRegelZusatz.jsx:73",
      "stufen": {
       "1": "Regler ohne Wirkung: kein Fakt ‚falsche ÜZ-Regel aktiv‘.",
@@ -1239,14 +1239,14 @@
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/lohn/zuschlagSaetze.js:280"
+      "beleg": "src/modules/lohn/zuschlagSaetze.js:281"
      },
      "schutz": "S-monat-zu"
     }
    ],
    "endSignal": {
     "name": "Journal zuschlag_regel_geaendert",
-    "beleg": "src/modules/lohn/zuschlagSaetze.js:288"
+    "beleg": "src/modules/lohn/zuschlagSaetze.js:289"
    },
    "weiter": [],
    "weiter_soll": [],
@@ -1685,7 +1685,7 @@
    "urteil": "ersetzt",
    "durch": null,
    "beleg": "src/modules/lohn/pruefassistent.js:363",
-   "text_de": "Schritt 3 (personal_lohn, Abzug) wird im Los nur als Erkennung getragen: Regel ⑦ vorschuss_offen blockiert den Monat; der eigentliche Abzug liegt in antraege (D4 antraege.vorschussAbziehen), die Fälligkeit über vorschussImLohnMonat (src/modules/lohn/pruefassistent.js:664)."
+   "text_de": "Schritt 3 (personal_lohn, Abzug) wird im Los nur als Erkennung getragen: Regel ⑦ vorschuss_offen blockiert den Monat; der eigentliche Abzug liegt in antraege (D4 antraege.vorschussAbziehen), die Fälligkeit über vorschussImLohnMonat (src/modules/lohn/pruefassistent.js:665)."
   }
  ],
  "schreibgesten": [
@@ -1796,10 +1796,10 @@
   },
   {
    "id": "lohn.uezUmwandelnEintragen",
-   "beleg": "src/modules/lohn/zuschlagSaetze.js:286",
+   "beleg": "src/modules/lohn/zuschlagSaetze.js:287",
    "schreibt": "state:lohnsaetze (zuschlaege) über setStammdaten + Journal",
    "profil": "lohn",
-   "rechtZeile": "src/modules/lohn/zuschlagSaetze.js:281"
+   "rechtZeile": "src/modules/lohn/zuschlagSaetze.js:282"
   },
   {
    "id": "lohn.stundenlohnSetzen",
@@ -1839,7 +1839,7 @@
  ],
  "zweifel": [
   "sammelFreigeben (src/modules/lohn/sammelfreigabe.js:195) prüft den Monat nur VOR dem Schreiben; die Einzeltür (src/modules/lohn/repository.js:627) prüft auch danach und setzt zurück (freigabeNachAbschlussZurueck). Rennen Sammel-Freigabe ↔ Monatsschließung bleibt offen.",
-  "assistenten.js:388 sagt ‚NON BRANCHÉ‘ für lohnPruefKonstate, aber PruefassistentPanel.jsx:101 ruft useLohnPruefMelden – der Kommentar ist veraltet; der Sinn ist verdrahtet (unter zwilling:lohn_pruefung_1213).",
+  "assistenten.js:388 sagt ‚NON BRANCHÉ‘ für lohnPruefKonstate, aber PruefassistentPanel.jsx:104 ruft useLohnPruefMelden – der Kommentar ist veraltet; der Sinn ist verdrahtet (unter zwilling:lohn_pruefung_1213).",
   "Die Zwilling-Meldung der Lohnprüfung entsteht nur, wenn jemand den Prüfassistent-Schirm öffnet; ohne Schirm keine Erkennung.",
   "sonderfall.aufheben und urlaubKuerzung.zuruecknehmen senden keine Glocke an den Mitarbeiter, ihre Gegenstücke schon (sonderfall.js:101, urlaubKuerzungRepository.js:51).",
   "konfigSetzen ändert geldwirksame Regeln (Ausfall-Zuschläge, nur bestätigt) ohne Glocke, VMA und Konditionen mit Glocke an chefin/lohn.",

@@ -46,11 +46,11 @@ describe('planspielFassung · direkt · Fälle 7 bis 25', () => {
   it('kein undefined und kein NaN in den Texten', async () => { expect(JSON.stringify(await bau(welt('2026-03-11')))).not.toMatch(/undefined|NaN|\[object/) })
   it('eine Sorte, die nicht lesbar ist, wird genannt; die anderen bleiben', async () => {
     const w = welt('2026-03-11'), alt = w.FW.fakten; w.FW.fakten = (r, f) => { if (r === 'rechnung_fehlt') throw new Error('kein Zugriff'); return alt(r, f) }
-    const r = await bau(w); expect(r.nichtGelesen).toEqual([{ sorte: 'rechnung', grund: 'kein Zugriff' }]); expect(von(r, 'Rechnung fehlt')).toBeUndefined(); expect(von(r, 'Lohn')).toBeTruthy()
+    const r = await bau(w); expect(r.nichtGelesen).toEqual([{ sorte: 'Rechnung fehlt', grund: 'kein Zugriff' }]); expect(von(r, 'Rechnung fehlt')).toBeUndefined(); expect(von(r, 'Lohn')).toBeTruthy()
   })
   it('ein bestätigter Bedarf ohne Haus: der Fall kommt; die freien Betten der App werden vorgeschlagen', async () => {
     const w = welt('2026-03-11', { ohne: { unterkunft: { m: { objekte: [] } } } }); w.E.entscheidungen = [{ id: 'e1', baustelle: 'Musterstadt', mitarbeiter_ref: 'pa-1', von: w.d(0), bis: w.d(1), wahl: 'bedarf', zurueckgenommen: false, daten: { ts: w.d(0) + 'T08:00:00.000Z' } }, { id: 'e2', baustelle: 'Alt', von: w.d(-9), bis: w.d(-8), daten: {} }]
-    const r = await bau(w); expect(r.nichtGelesen).toEqual([]); expect(von(r, 'Unterkunft')).toMatchObject({ baustelle: 'Musterstadt', fristIso: w.d(0) }); w.E.entscheidungen = null; expect((await bau(w)).nichtGelesen[0]).toEqual({ sorte: 'unterkunft', grund: 'unterkunft_entscheidungen: nicht gelesen' })
+    const r = await bau(w); expect(r.nichtGelesen).toEqual([]); expect(von(r, 'Unterkunft')).toMatchObject({ baustelle: 'Musterstadt', fristIso: w.d(0) }); w.E.entscheidungen = null; expect((await bau(w)).nichtGelesen[0]).toEqual({ sorte: 'Unterkunft', grund: 'unterkunft_entscheidungen: nicht gelesen' })
   })
   it('ein Fahrzeug-Bedarf von gestern ist kein Fall mehr; ohne Rechnung in dieser Woche steht das in Worten', async () => {
     const w = welt('2026-03-11'), F = (id, regel, daten, frist) => ({ id, regel, titel: regel, daten, frist, erste_am: '2026-03-01T08:00:00.000Z', letzte_am: '2026-03-11T08:00:00.000Z' })
@@ -71,11 +71,34 @@ describe('planspielFassung · direkt · Fälle 7 bis 25', () => {
   })
   it('fehlt nur das Haus für den Link, bleibt der Fall', async () => { const r = await bau(welt('2026-03-11', { ohne: { finanzen: undefined, qm: { m: null } } })); expect(von(r, 'Rechnung fehlt')).toBeTruthy(); expect(von(r, 'Dokument-Auffälligkeit')).toBeTruthy(); expect(r.nichtGelesen).toEqual([]) })
   it('ein Haus, das nicht gelesen ist, ist kein leeres Haus: die Sorten, die es brauchen, werden genannt', async () => {
-    const w = welt('2026-03-11', { ohne: { berichte: { art: null, m: null }, kraftstoff: undefined } }), r = await bau(w); expect(r.nichtGelesen.map((x) => x.sorte)).toEqual(['lnFehlt', 'lnPruefen', 'tankbeleg', 'tankanfrage']); expect(r.nichtGelesen[0].grund).toBe('berichte: nicht gelesen'); expect(von(r, 'Lohn')).toBeTruthy()
+    const w = welt('2026-03-11', { ohne: { berichte: { art: null, m: null }, kraftstoff: undefined } }), r = await bau(w); expect(r.nichtGelesen.map((x) => x.sorte)).toEqual(['Leistungsnachweis fehlt', 'Leistungsnachweis zu prüfen', 'Tankbeleg fehlt', 'Tankanfrage offen']); expect(r.nichtGelesen[0].grund).toBe('berichte: nicht gelesen'); expect(von(r, 'Lohn')).toBeTruthy()
   })
   it('Vertretung nicht gelesen: gesagt, nicht 0', async () => { const w = welt('2026-03-11'); w.E.vertretung = null; expect(von(await bau(w), 'Rolle ohne Recht').weitere).toBe('Vertretung: nicht gelesen') })
   it('Lohn zeigt nur die Zahl', async () => { const f = von(await bau(welt('2026-03-11')), 'Lohn'); expect(f).toMatchObject({ geschlossen: true, person: null, stunden: null }) })
   it('fehlt der Werkzeugkasten, ist der Teil ausgelassen', async () => { const K = kontextNeu({}); const { bericht } = await laufen(K, [teil]); expect(bericht[0].zustand).toBe('ausgelassen') })
+  it('hinter jeder Zahl liegt ihre Liste: so viele Zeilen, wie der Titel nennt, jede mit Namen, keine über Lohn', async () => {
+    const F = (id, regel, daten = {}, frist = null, titel = regel) => ({ id, regel, titel, daten, frist, erste_am: '2026-03-09T08:00:00.000Z', letzte_am: '2026-03-11T08:00:00.000Z' }), n = (k, f) => Array.from({ length: k }, (_, i) => f(i)), WK = '09.03.-15.03.26'
+    const o = (id, stufe, zustand, x = {}) => ({ id, name: `Ding ${id}`, stufe, zustand, grund: 'g', links: [], punkte: [], gesten: [], ...x }), haus = (...l) => ({ m: { objekte: l } })
+    const w = welt('2026-03-11', {
+      fakten: [
+        ...n(11, (i) => F(`kompass:traeger_ohne_recht:${i}`, 'traeger_ohne_recht', { objekte: [`Funktion ${i} (Vertretung) — fehlt „Menü: Punkt ${i}“`] })), ...n(8, (i) => F(`kompass:dokument_auffaelligkeit:${i}`, 'dokument_auffaelligkeit', { objekte: ['Dublette'] })),
+        ...n(12, (i) => F(`ereignis:planaenderung:projekt:P-${i}`, 'planaenderung', {}, null, 'Planänderung · KW 11 — Projekt')), F('ereignis:planaenderung:projekt:alt', 'planaenderung', {}, null, 'Planänderung · KW 10 — Projekt'),
+        ...n(60, (i) => F(`kompass:rechnung_fehlt:alt:${i}`, 'rechnung_fehlt', { objekte: [`Ort ${i}`] }, '2026-02-20')), ...n(5, (i) => F(`kompass:stunden_ohne_lv:${i}`, 'stunden_ohne_lv', { objekte: [`Projekt ${i} · Funktion`] })),
+        ...n(3, (i) => F(`ereignis:schicht_offen:schicht:${WK}:${i % 2}:${i}`, 'schicht_offen', {}, '2026-03-09')), F('ereignis:schicht_offen:schicht:alt', 'schicht_offen'), ...n(14, (i) => F(`kompass:ln_ruecklauf_zu_pruefen:02.03.-08.03.26|${i}|ln_manager`, 'ln_ruecklauf_zu_pruefen', { objekte: ['ln_manager'], baustelle: i ? `Ort ${i}` : null })),
+        F('kompass:lohn_ist_abweichung:a', 'lohn_ist_abweichung'),
+      ],
+      ohne: {
+        berichte: haus(...n(37, (i) => o(`ln:${i % 2}-${i % 4}`, 'offen', 'offen', { stunden: 8 })), o('ln:9-9', 'zurueck', 'offen', { grund: 'wird geprüft' })), projekte: haus(...n(12, (i) => o(`projekt:p-${i}`, 'x', 'ok', { name: `Projekt ${i}` }))),
+        kraftstoff: haus(...n(43, (i) => o(`tank:${i}`, 'beleg', 'blockiert', { grund: `Beleg fehlt seit ${i} Tagen` })), ...n(4, (i) => o(`frage:${i}`, 'angefragt', 'offen'))), antraege: haus(...n(7, (i) => o(`abwesenheit:${i}`, 'offen', 'offen'))),
+      },
+    }); w.E.todos = n(37, (i) => ({ id: `t${i}`, titel: `Aufgabe ${i}`, deadline: '2026-03-02', status: 'offen' }))
+    const r = await bau(w), zahl = (s) => { const f = von(r, s); return f && [f.eintraege.length, f.titel] }; expect(r.nichtGelesen).toEqual([])
+    for (const [s, k] of [['Rolle ohne Recht', 11], ['Dokument-Auffälligkeit', 8], ['Planänderung', 12], ['Rechnung fehlt', 60], ['Schicht nicht beendet', 4], ['Leistungsnachweis zu prüfen', 14], ['Leistungsnachweis fehlt', 37], ['Tankbeleg fehlt', 43], ['Tankanfrage offen', 4], ['Aufgabe überfällig', 37]]) { expect(zahl(s)[0], s).toBe(k); expect(zahl(s)[1], s).toMatch(new RegExp(`(^|\\s)${k}\\s`)) }
+    expect(von(r, 'Stunden ohne LV-Position').eintraege).toHaveLength(5); expect(von(r, 'Antrag offen').eintraege).toHaveLength(7); expect(von(r, 'Lohn').eintraege).toBeUndefined()
+    for (const f of r.faelle) for (const e of f.eintraege || []) { expect(e.name, f.sorte).toBeTruthy(); expect(JSON.stringify(e), f.sorte).not.toMatch(/undefined|NaN|null,null|ln_manager/) }
+    expect(von(r, 'Rolle ohne Recht').eintraege[0]).toEqual({ name: 'Funktion 0 (Vertretung)', neben: 'fehlt „Menü: Punkt 0“ · gemeldet am 09.03.2026', zustand: 'offen', objekt: null })
+    expect(von(r, 'Planänderung').eintraege.map((e) => e.objekt).sort()).toEqual(n(12, (i) => `projekt:p-${i}`).sort()); expect(von(r, 'Leistungsnachweis zu prüfen').eintraege.map((e) => e.name)).toContain('Leistungsnachweis')
+  })
   it('kleine Helfer', () => { expect(slug('Übungs-Bf (Süd)')).toBe('uebungs-bf-sued'); expect(isoAusDe('am 05.01.2027')).toBe('2027-01-05'); expect(tagPlus('2026-12-31', 1)).toBe('2027-01-01') })
 })
 

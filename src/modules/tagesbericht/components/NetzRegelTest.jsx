@@ -32,7 +32,7 @@ import { globalRechnenNetz, globalRechnerSchliessen, globalRunde } from "../../z
 import { prozent } from "../steuerungTempo.js";
 import VerlaufAbdeckung, { nachgespieltSatz } from "./VerlaufAbdeckung.jsx";   // Z1 V394 (13.12) : clé zwilling:verlauf_ehrlich_1213 (AUS : rien, la phrase d'hier)
 import LinienIcon from "../../gemeinsam/LinienIcon.jsx";   // M10-V5 (décision 66) : en-tête premium sous G2 AN
-import { netzLinienAn, netzIc } from "../netzLinien.jsx";   // M9 (05.12) lot E : les emoji → icônes au trait sous netz:audit_bild_1205 (AUS : l'octet d'hier)
+import { netzLinienAn, netzIc } from "../netzLinien.jsx"; import { tiefZu } from "../../../lib/planspielRecht1223.js"; import NurAnsehen from "../../zwillingRegler/NurAnsehen.jsx";   // M9 (05.12) lot E : les emoji → icônes au trait sous netz:audit_bild_1205 (AUS : l'octet d'hier)
 
 const ARTEN = Object.freeze([{ id: "frist", text: "Frist eines Schritts" }, { id: "traeger", text: "Träger eines Schritts" },
   { id: "stufe", text: "Stufe des Netzes" }, { id: "eskalation", text: "Eskalation" }]);
@@ -60,7 +60,7 @@ export default function NetzRegelTest({ modelle = [], funktionen = [], verlaufRe
   const [offen, setOffen] = useState(() => !!start || !!entwurfAktuell());
   const [verlauf, setVerlauf] = useState(() => (start ? start.verlauf : undefined));   // undefined : pas lu ; null : nicht gelesen
   const [versionen, setVersionen] = useState(() => (start ? start.versionen : undefined));
-  const [gesperrt, setGesperrt] = useState(null);
+  const [gesperrt, setGesperrt] = useState(null), nurSehen = tiefZu();
   const [form, setForm] = useState(() => (entwurfAktuell() ? ausEntwurf(entwurfAktuell()) : leer()));
   const [sim, setSim] = useState(null);   // { schluessel, a, r }
   const [grund, setGrund] = useState("");
@@ -315,7 +315,7 @@ export default function NetzRegelTest({ modelle = [], funktionen = [], verlaufRe
             onChange={(e) => setGrund(e.target.value)} data-regel-grund="" /></label>
         {!grundOk ? <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }}>{tt(R.grund_fehlt)}</p> : null}
         <div style={P.knoepfe}>
-          {gesperrt ? null : <button type="button" className="tb-knopf-prim" style={P.gross} data-regel-geste="uebernehmen" disabled={!simAktuell || !grundOk || laeuft} title={!simAktuell ? tt("Erst simulieren — das Ergebnis muss zur aktuellen Regel passen") : !grundOk ? tt("Bitte einen Grund angeben") : undefined} onClick={uebernehmen}>{glob ? <LinienIcon name="check" size={18} /> : "✔ "}{tt("Übernehmen")}</button>}
+          {gesperrt || nurSehen ? <NurAnsehen klasse="tb-hinweis" /> : <button type="button" className="tb-knopf-prim" style={P.gross} data-regel-geste="uebernehmen" disabled={!simAktuell || !grundOk || laeuft} title={!simAktuell ? tt("Erst simulieren — das Ergebnis muss zur aktuellen Regel passen") : !grundOk ? tt("Bitte einen Grund angeben") : undefined} onClick={uebernehmen}>{glob ? <LinienIcon name="check" size={18} /> : "✔ "}{tt("Übernehmen")}</button>}
           <button type="button" className="tb-knopf" style={P.gross} data-regel-geste="verwerfen" disabled={laeuft} onClick={verwerfen}>{glob ? <LinienIcon name="kreuz" size={18} /> : netzIc("✖ ", li)}{tt("Verwerfen")}</button>
         </div>
       </div>
@@ -383,7 +383,7 @@ export default function NetzRegelTest({ modelle = [], funktionen = [], verlaufRe
                 onChange={(e) => setGrund(e.target.value)} data-regel-grund="" /></label>
             {!grundOk ? <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }}>{tt(R.grund_fehlt)}</p> : null}
             <div style={P.knoepfe}>
-              {gesperrt ? null : <button type="button" className="tb-knopf-prim" style={P.gross} data-regel-geste="uebernehmen" disabled={!simAktuell || !grundOk || laeuft} title={!simAktuell ? tt("Erst simulieren — das Ergebnis muss zur aktuellen Regel passen") : !grundOk ? tt("Bitte einen Grund angeben") : undefined} onClick={uebernehmen}>{glob ? <LinienIcon name="check" size={18} /> : "✔ "}{tt("Übernehmen")}</button>}
+              {gesperrt || nurSehen ? <NurAnsehen klasse="tb-hinweis" /> : <button type="button" className="tb-knopf-prim" style={P.gross} data-regel-geste="uebernehmen" disabled={!simAktuell || !grundOk || laeuft} title={!simAktuell ? tt("Erst simulieren — das Ergebnis muss zur aktuellen Regel passen") : !grundOk ? tt("Bitte einen Grund angeben") : undefined} onClick={uebernehmen}>{glob ? <LinienIcon name="check" size={18} /> : "✔ "}{tt("Übernehmen")}</button>}
               <button type="button" className="tb-knopf" style={P.gross} data-regel-geste="verwerfen" disabled={laeuft} onClick={verwerfen}>{glob ? <LinienIcon name="kreuz" size={18} /> : netzIc("✖ ", li)}{tt("Verwerfen")}</button>
             </div>
           </div>
@@ -397,7 +397,7 @@ export default function NetzRegelTest({ modelle = [], funktionen = [], verlaufRe
               {vZeilen.slice(0, 10).map((v) => (
                 <li key={v.version} style={P.versionZeile} data-regel-version={v.version}>
                   <span style={{ ...P.text, flex: glob ? "1 1 14rem" : "1 1 220px", minWidth: 0 }}>{glob ? <span style={V5_KOPF.stark}>{v.version}</span> : <b>{v.version}</b>} · {tt(v.art)} · {v.text}{v.grund ? ` — ${v.grund}` : ""}</span>
-                  {v.kannZurueck && !gesperrt ? <button type="button" className="tb-knopf" style={glob ? SG.leise : { ...P.gross, flex: "0 1 auto" }} data-regel-geste="zuruecksetzen"
+                  {v.kannZurueck && !gesperrt && !nurSehen ? <button type="button" className="tb-knopf" style={glob ? SG.leise : { ...P.gross, flex: "0 1 auto" }} data-regel-geste="zuruecksetzen"
                     disabled={laeuft} onClick={() => zuruecksetzen(v.version)}>{glob ? <LinienIcon name="zurueck" size={18} /> : netzIc("↩ ", li)}{tt("Zurücksetzen")}</button> : null}
                 </li>
               ))}

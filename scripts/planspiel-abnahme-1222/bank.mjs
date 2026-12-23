@@ -53,8 +53,8 @@ export function appBauen({ dist = path.join(TMP, "dist"), neu = false, zusatz = 
 /** Une colonne `date` sort comme chez PostgREST (« 2026-12-28 »), pas comme un instant JS : sans cela, un Teil juste échoue ici et marche en ligne. */
 const ausDatei = (datei) => new PGlite({ extensions: { pgcrypto }, parsers: { 1082: (v) => v }, loadDataDir: new Blob([fs.readFileSync(datei)]) });
 /** Le monde inventé, gardé dans un fichier par (migrations, boot-bank, woche.mjs, jour). */
-async function weltHolen({ neu = false } = {}) {
-  const h = crypto.createHash("sha1").update(new Date().toDateString());
+export async function weltHolen({ neu = false } = {}) {
+  const h = crypto.createHash("sha1").update(new Date().toDateString() + (process.env.BANK_WELT || ""));
   for (const f of fs.readdirSync("supabase/migrations").sort()) h.update(f + fs.statSync(path.join("supabase/migrations", f)).size);
   for (const f of ["scripts/r33/boot-bank/welt.mjs", "scripts/planspiel-abnahme-1222/woche.mjs", "src/lib/demoData.js"]) h.update(fs.readFileSync(f));
   const datei = path.join(TMP, `welt-${h.digest("hex").slice(0, 12)}.tar`);
@@ -100,7 +100,7 @@ export async function bankStarten({ karte, an = [], ohne = [], dist, bauen = !di
   const browser = await chromium.launch({ ...(fs.existsSync("/opt/pw-browsers/chromium") ? { executablePath: "/opt/pw-browsers/chromium" } : {}), args: ["--no-sandbox", "--host-resolver-rules=MAP bank.staging.localhost 127.0.0.1"] });
 
   /** Une session : connexion réelle, puis Mein Zwilling › Planspiel, ville prête. `ort` : une autre adresse de l'app. */
-  async function sitzung({ drole = "chefin", person = null, breite = 1440, hoehe, dunkel = false, planspiel = true, uhr = null, skala = 1, ruhig: ruheMs = 600, stoerung = null, zone = "Europe/Berlin" } = {}) {
+  async function sitzung({ drole = "chefin", person = null, breite = 1440, hoehe, dunkel = false, planspiel = true, uhr = null, skala = 1, ruhig: ruheMs = 600, stoerung = null, zone = "Europe/Berlin", ankunft = null, fremdRest = null } = {}) {   // ankunft : la page s'ouvre sur ce lien (e-mail d'invitation) et s'arrête là ; fremdRest(req) → réponse d'une fonction du serveur que le double ne connaît pas, ou null
     const konto = KONTEN.find((k) => (person ? k.person === person : k.drole === drole)); if (!konto) throw new Error("aucun compte pour " + (person || drole)); drole = konto.drole;   // person : le téléphone d'une personne précise (comptes de welt-voll.mjs)
     const rest = new PgRest(db, nutzer), mobil = breite <= 414;
     const ctx = await browser.newContext({ viewport: { width: breite, height: hoehe || (mobil ? 844 : 900) }, serviceWorkers: "block", timezoneId: zone, locale: "de-DE", hasTouch: mobil, isMobile: mobil, deviceScaleFactor: skala, colorScheme: dunkel ? "dark" : "light" });
@@ -123,7 +123,7 @@ export async function bankStarten({ karte, an = [], ohne = [], dist, bauen = !di
       if (!url.startsWith(FAKE)) { s.fremd.push(new URL(url).host); return route.abort(); }
       const pfad = new URL(url).pathname; offen++; letzte = performance.now(); const t = performance.now(); let a;
       // stoerung(chemin, méthode) → vrai : cette requête tombe en 503 (panne inventée ; s.stoerung se change en route)
-      if (s.stoerung && s.stoerung(pfad, r.method())) a = { status: 503, body: '{"message":"Störung (Bank)"}' }; else try { a = await rest.behandeln({ method: r.method(), url, headers: r.headers(), body: r.postData() }); } catch (e) { a = { status: 500, body: JSON.stringify({ message: String(e).slice(0, 200) }) }; }
+      if (s.stoerung && s.stoerung(pfad, r.method())) a = { status: 503, body: '{"message":"Störung (Bank)"}' }; else try { a = (fremdRest && await fremdRest({ method: r.method(), url, pfad, headers: r.headers(), body: r.postData() }, rest)) || await rest.behandeln({ method: r.method(), url, headers: r.headers(), body: r.postData() }); } catch (e) { a = { status: 500, body: JSON.stringify({ message: String(e).slice(0, 200) }) }; }
       if (nachSchreiben && a.status < 400 && !["GET", "HEAD"].includes(r.method()) && !/\/auth\//.test(pfad)) await nachSchreiben(s, pfad).catch((e) => log("nachSchreiben " + e.message));
       s.rufe.push([r.method(), pfad, Math.round(performance.now() - t)]);
       if (!["GET", "HEAD"].includes(r.method()) && !/\/rpc\/([a-z0-9_]*_lesen|zwilling_verteilung_stempel)$|\/auth\//.test(pfad)) s.schreiben.push({ wann: Date.now(), methode: r.method(), pfad, body: String(r.postData() || "").slice(0, 400) });
@@ -148,6 +148,7 @@ export async function bankStarten({ karte, an = [], ohne = [], dist, bauen = !di
     s.text = (sel = ".ps1215") => page.evaluate((x) => [...document.querySelectorAll(x)].map((e) => e.innerText).join("\n"), sel);
     s.zu = () => ctx.close();
     const t0 = performance.now(), mark = (n) => { s.zeiten[n] = Math.round(performance.now() - t0); };
+    if (ankunft) { await page.goto(APP + ankunft, { waitUntil: "domcontentloaded" }); await s.ruhig(15000); mark("ankunft"); return s; }
     await page.goto(APP + "/", { waitUntil: "domcontentloaded" }); await page.waitForSelector("input[type=email]", { timeout: 90000 }); mark("anmeldung");
     if (drole !== "mitarbeiter") { await page.getByText("Disposition", { exact: true }).first().click().catch(() => {}); await page.waitForTimeout(200); }
     await page.fill("input[type=email]", konto.email); await page.fill("input[type=password]", PASSWORT);
@@ -166,5 +167,5 @@ export async function bankStarten({ karte, an = [], ohne = [], dist, bauen = !di
     const start = await page.$(".pl-start:not([hidden]) .pl-zu"); if (start) { await start.click().catch(() => {}); await page.waitForTimeout(200); }
     return s;
   }
-  return { APP, db, browser, erwartet, sitzung, kartePosen, zu: async () => { await browser.close(); server.close(); await db.close(); } };
+  return { APP, db, browser, nutzer, erwartet, sitzung, kartePosen, zu: async () => { await browser.close(); server.close(); await db.close(); } };
 }

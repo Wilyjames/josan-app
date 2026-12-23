@@ -646,7 +646,7 @@
     [
      1,
      75,
-     "wahrQuellen und premiumSchichten: je Schicht Weg durch Glieder 1..5 (Wahrheitsmodus schichtWeg ja/offen/nein, sonst verlorenAm), Sakra je Baustelle/Tag unter wahrheitAn (sakraOf aus lib/woche.js, Lohn-Sperrbereich nicht geöffnet). Reine Berechnung."
+     "wahrQuellen und premiumSchichten: je Schicht Weg durch Glieder 1..5 (Wahrheitsmodus schichtWeg ja/offen/nein, sonst verlorenAm), Sakra je Baustelle/Tag unter wahrheitAn (sakraOf aus lib/woche.js, Lohn-Sperrbereich nicht geöffnet). Reine Berechnung. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
      76,
@@ -881,7 +881,7 @@
     [
      1,
      97,
-     "Kopf Impakt-Vorschau (zwilling:modul_band_1213, Erweiterungen raccord7, autopilot:plan_1214, impakt_mehr, n3:q2_reste_1213), CSS ziv-*, ZivFolgen (Bett/Einweisung/Material-Folgen), impaktSatz fasst Schichten/Stunden/Profile/öffnende/schließende Punkte zusammen. Nur Anzeige."
+     "Kopf Impakt-Vorschau (zwilling:modul_band_1213, Erweiterungen raccord7, autopilot:plan_1214, impakt_mehr, n3:q2_reste_1213), CSS ziv-*, ZivFolgen (Bett/Einweisung/Material-Folgen), impaktSatz fasst Schichten/Stunden/Profile/öffnende/schließende Punkte zusammen. Nur Anzeige. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ],
     [
      98,

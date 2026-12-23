@@ -59,7 +59,7 @@ import { kommServer, terminAnzeige, FADEN_GRUPPE, GRUPPE_ANHANG_SERVER, gruppeEr
 import { teamPushHinweisSichtbar } from "../modern.js"; import { tagesberichtDialogAn } from "../../tagesbericht/schalter.js"; import { b4DmFaden, b4TermineLesen } from "./b4Termine.js";   /* couture jeton R1 : la clé du patch B4-3 */
 import { teamNamen, nameFuer, volleNamenFuerInfo, gruppeMitNamen, nameJeAdresse, volleMitProfilen, besserName, nameGuete } from "./teamNamen.js"; import { nachrichtBearbeiten, bearbeitbar, bearbeitenFehler, textVon, MAX_ZEICHEN } from "./nachrichtBearbeiten.js";   // KOMM-12 ⑦ : noms complets (fiche Stammdaten) au lieu des coupures d'e-mail
 import { frage } from "../../../lib/frage.js"; import { fixGros3An, postMaFinden, kontoSchluessel, blasenName } from "../../../lib/fixGros31208.js";   /* M3 08.12 : projekte:fix_gros3_1208 (AUS = comme avant), même ligne */
-import { maFaedenListe, maIdAus, maSuche, maZeilenId, msgsZielInChats, maGelesen } from "./maFaeden.js"; import PostfachAktionen from "./PostfachAktionen.jsx"; import { anrufHref } from "../../../lib/kontakt.js"; import MaFaden from "./MaFaden.jsx"; import { maNachrichtWeg } from "../../notifications/maNachrichtGlocke.js"; import AnfragenRubrik, { AnfrageDetail } from "./AnfragenTeam.jsx";   // 09.11 KOMM-12 : les fils Dispo ↔ Mitarbeiter dans Team
+import { maFaedenListe, maIdAus, maSuche, maZeilenId, msgsZielInChats, maGelesen } from "./maFaeden.js"; import PostfachAktionen from "./PostfachAktionen.jsx"; import { anrufHref } from "../../../lib/kontakt.js"; import MaFaden from "./MaFaden.jsx"; import { maNachrichtWeg } from "../../notifications/maNachrichtGlocke.js"; import OhneAntwort from "./OhneAntwort.jsx"; import { useOhneAntwort } from "./ohneAntwortHook.js"; import AnfragenRubrik, { AnfrageDetail } from "./AnfragenTeam.jsx";   // 09.11 KOMM-12 : les fils Dispo ↔ Mitarbeiter dans Team
 //  « Neue Gruppe » (créer, membres) : le composant des groupes, tel quel, dans le panneau « Neuer Chat ».
 const DispoFaden = faul(() => import("../../chat/components/DispoChatFaeden.jsx").then((m) => ({ default: m.DispoFaden })), { still: true }); const GruppeBearbeiten = faul(() => import("../../chat/components/TeamGruppen.jsx").then((m) => ({ default: m.GruppeBearbeiten })), { still: true }); const DispoGruppeProfil = faul(() => import("./DispoGruppeProfil.jsx"), { still: true });   /* KOMM-12 : le groupe Dispo n'a pas de liste de membres — sa composition EST le rôle ; sa fenêtre est donc la sienne */ import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : pas de <select> natif   /* DispoFaden : le fil MA → Abteilung, le même composant que l'ancien écran (lire + répondre) */
 const DispoAnforderungen = faul(() => import("../../anforderungen/components/DispoAnforderungen.jsx"), { still: true });   // audit2 F2 : faul() et non lazy() nu — un chunk qui ne vient pas (hors ligne, déploiement) laisse l'écran Team debout
@@ -1127,8 +1127,8 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
   };
 
   // --- la colonne gauche (renderLeft) ---
-  const zeileKnopf = (z) => (
-    <button key={z.id} className={"row " + (z.u || marke.has(z.id) ? "unread" : "")} style={{ "--c": z.farbe }} data-online={String(z.id).startsWith("dm:") && onlineMenge.has(String(z.id).slice(3)) ? "" : undefined} aria-current={z.id === cur && !mobil ? "true" : "false"} onClick={() => oeffnen(z.id)} data-anker={"team.zeile." + z.id}>
+  const { wartet: wartetListe, von: wartetVon, sicht: zeilenSicht } = useOhneAntwort({ msgs, themen, weeks: data && data.weeks, jetzt, alle: zeilenAlle, zeilen, filter }); /* A5 (23.12, clé komm:ohne_antwort_1223) */ const zeileKnopf = (z) => (
+    <button key={z.id} className={"row " + (z.u || marke.has(z.id) ? "unread" : "")} style={{ "--c": z.farbe, ...(wartetVon(z.id) ? { height: "auto", paddingBlock: "var(--sp-2)" } : null) }} data-online={String(z.id).startsWith("dm:") && onlineMenge.has(String(z.id).slice(3)) ? "" : undefined} aria-current={z.id === cur && !mobil ? "true" : "false"} onClick={() => oeffnen(z.id)} data-anker={"team.zeile." + z.id}>
       <Av z={mitFoto(z)} />
       <span className="body">
         <span className="l"><span className="nm">{tt(z.titel)}</span><span className="tm">{tt(z.tm)}</span></span>
@@ -1136,7 +1136,7 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
           <span className="ics">{stummZeilen.has(z.id) && <span className="km-stumm" title={tt("Stummgeschaltet")} aria-label={tt("Stummgeschaltet")} data-anker="team.zeile.stumm"><Ic n="mute" /></span>}{z.pin && <Ic n="pin" />}{z.u > 0 && <span className={"badge" + (z.urg ? " urg" : "")} data-anker={z.urg ? "team.zeile.dringend" : undefined}>{z.u}</span>}
             <span className="rowmenu" role="button" tabIndex={0} aria-label={tt("Chat-Menü")} aria-haspopup="menu" data-anker={"team.zeile.menue." + z.id}
               onClick={(e) => { e.stopPropagation(); const a = e.currentTarget; setMenue((x) => (x && x.anker === a ? null : { art: "zeile", anker: a, z })); }}
-              onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.stopPropagation(); const a = e.currentTarget; setMenue({ art: "zeile", anker: a, z }); } }}><Ic n="chev" /></span></span></span>
+              onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.stopPropagation(); const a = e.currentTarget; setMenue({ art: "zeile", anker: a, z }); } }}><Ic n="chev" /></span></span></span>{wartetVon(z.id) && <span className="km-wartet-z" data-anker="team.zeile.wartet">{tt(wartetVon(z.id).satz)}</span>}
       </span>
     </button>);
   let links;
@@ -1185,9 +1185,9 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
           <PersonAv foto={fotoVonAdresse(k.email)} ab={avatarFarbe(k.email)} ini={initialen(wer(k))} label={wer(k)} /><span className="km-on-n">{vornameAnzeige(wer(k))}</span></button>))}</div>}
     </div>
     <div className="list" id="clist">
-      {!q && zeilenArchiv.length > 0 && <ArchivZeile zahl={zeilenArchiv.filter((z) => z.u > 0).length} onClick={() => panelWahl("archived")} />}
-      {zeilen.map((z, i) => [(i === 0 || zeilen[i - 1].seite !== z.seite) && <div key={"seite-" + (z.seite || "dispo")} className="km-seite" role="heading" aria-level={3} data-anker={"team.chats.seite." + (z.seite || "dispo")}>{tt(SEITEN[z.seite] || SEITEN.dispo)}</div>, zeileKnopf(z)])}   {/* HOTFIX 09.11 (Proprietaire) : Dispo et Mitarbeiter, deux côtés titrés */}
-      {!zeilen.length && <div className="empty-l">{tt(q ? "Keine Chats oder Kontakte gefunden" : "Keine Chats")}</div>}
+      {!q && wartetListe && <OhneAntwort liste={wartetListe} an={filter === "wartet"} onWahl={setFilter} />}{!q && zeilenArchiv.length > 0 && <ArchivZeile zahl={zeilenArchiv.filter((z) => z.u > 0).length} onClick={() => panelWahl("archived")} />}
+      {zeilenSicht.map((z, i) => [(i === 0 || zeilenSicht[i - 1].seite !== z.seite) && <div key={"seite-" + (z.seite || "dispo")} className="km-seite" role="heading" aria-level={3} data-anker={"team.chats.seite." + (z.seite || "dispo")}>{tt(SEITEN[z.seite] || SEITEN.dispo)}</div>, zeileKnopf(z)])}   {/* HOTFIX 09.11 (Proprietaire) : Dispo et Mitarbeiter, deux côtés titrés */}
+      {!zeilenSicht.length && <div className="empty-l">{tt(q ? "Keine Chats oder Kontakte gefunden" : "Keine Chats")}</div>}
     </div></>;
 
   // --- le rail (renderRail) : Chats · Mitteilungen · Postfach | Aufgaben · Anträge · Anforderung ---

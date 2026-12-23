@@ -111,7 +111,7 @@ export function zwillingVorschauTuer(ctx = {}) {
       weeks, anzeige: wert(ctx.anzeige, 0) || 0, args, stammdaten, darf,
       jetzt: fn(ctx.jetzt) ? ctx.jetzt() : undefined,
     });
-    if (!r || !r.ok) return null;
+    if (!r || !r.ok || r.art === "tausch") return null;   // S2 23.12 : la simulation ne juge qu’une place ; un échange se dit « nicht gelesen »
     const week = weeks[r.wi];
     const b = week && Array.isArray(week.blocks) ? week.blocks[r.bi] : null;
     const kontext = simulationsKontext({

@@ -147,6 +147,7 @@ export function lohnMonatKarte(res, sd = null) {   // lohn:gruppe_maid_1122 : `s
       ...(A.mindest != null ? { mindest: A.mindest, mindestTage: A.mindestTage, mindestMin: A.mindestMin, mindestLohnart: A.mindestLohnart } : {}),
       // 01.10.2026 · décision 40 : les journées payées par un Nachtrag posé
       // après la clôture — l'écran LOHN-GRUNDLAGE et son fichier les lisent ici.
+      ...(+A.azkAuszahlung ? { azkAuszahlung: A.azkAuszahlung } : {}), ...(+A.ausgleich ? { ausgleich: A.ausgleich } : {}),   // A5 (23.12) : comptés dans le Brutto, ils voyagent avec lui
       nachtraege: +A.nachtraege || 0,
       rows: (A.rows || []).map((r) => ({ ...r, L: beideNamen(r.L) })),
     };

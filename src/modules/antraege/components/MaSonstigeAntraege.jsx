@@ -23,9 +23,9 @@ import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js"; import { baustelle
 import { useSonstigeAntraege } from "../hooks.js"; import { tauschSchichten } from "../tauschSchichten.js"; import { antragWorum } from "../sonstigeKurz.js"; import { heuteIso } from "../../../lib/dates.js"; import { auditFix1208An } from "../../ma/auditFix1208.js";   // ma-audit-fix-1208 : B2 (N, N+1, N+2, dès aujourd'hui), CONFORT 6 (clé)
 import {
   ANTRAG_TYP, typInfo, statusInfo, antragFehler, antraegeVon,
-  schichtStartIso, puenktlichkeitInfo, schonEingecheckt, schichtFindetStatt, checkinTagFehler, checkinRef, vorschussAbzugText,
+  schichtStartIso, puenktlichkeitInfo, dauerWort, schonEingecheckt, schichtFindetStatt, checkinTagFehler, checkinRef, vorschussAbzugText,
 } from "../logic.js";
-import { CHECKIN_STATUS, checkinStatusStufe, aktuellerStatus, statusMelden, eigeneStatusLesen } from "../checkinStatus.js"; import { tauschPruefungAn } from "../tauschPruefung1213.js"; import { MaTauschZusage } from "./TauschPruefung1213.jsx";   // N3 Q2 (13.12)   // 07.11. ma-checkin-ns (c)
+import { tagesStand, anwesenDerSchicht } from "../../maHeute/tagesStand.js"; import { useAnwesen } from "../../maHeute/useAnwesen.js"; import { vorOrtZuFrueh } from "../../maHeute/vorOrtAb.js"; import { CHECKIN_STATUS, checkinStatusStufe, aktuellerStatus, statusMelden, eigeneStatusLesen } from "../checkinStatus.js"; import { tauschPruefungAn } from "../tauschPruefung1213.js"; import { MaTauschZusage } from "./TauschPruefung1213.jsx";   // N3 Q2 (13.12)   // 07.11. ma-checkin-ns (c)
 
 const tagLbl = (iso) => (iso ? dateLabel(new Date(iso)) : "—");
 
@@ -41,7 +41,7 @@ function CheckinBlock({ me, week, sa, toast, nurLesen = false }) {
         const dd = dayDate(week.monday, e.tag);
         return {
           ref: checkinRef(week, e, me.id),
-          tag: e.tag, baustelle: e.baustelle, uhrzeit: e.von,
+          tag: e.tag, block: e.block, baustelle: e.baustelle, uhrzeit: e.von,
           dd, startIso: schichtStartIso(dd, e.von), bis: e.bis,
         };
       })
@@ -88,25 +88,31 @@ function CheckinBlock({ me, week, sa, toast, nurLesen = false }) {
     else if (r.ok) toast && toast(tt(st.toast));
     else toast && toast(tt(r.fehler || "Status nicht gespeichert"), "warn");
   };
+  const anwesen = useAnwesen(me.id);   // MA-3 (23.12) : « Vor Ort » dit au Plan ou à Heute vaut ici aussi (même lecture que Heute, MA-1)
   if (!schichten.length) return <div className="hint">{tt("Diese Woche keine eingeplanten Schichten.")}</div>;
+  const andererTag = !nurLesen && schichten.some((s) => checkinTagFehler(s.dd, new Date(), { von: s.uhrzeit, bis: s.bis }));
   return (
     <div className="kf-liste">
+      {andererTag && <div className="hint" data-anker="mitarbeiter-checkin-tag">{tt("Du kannst dich nur am Tag der Schicht melden.")}</div>}
       {schichten.map((s) => {
         const ci = (sa.checkins || []).find((c) => c.zuweisungRef === s.ref);
-        const done = schonEingecheckt(sa.checkins, s.ref);
-        const tagFehler = checkinTagFehler(s.dd, new Date(), { von: s.uhrzeit, bis: s.bis });   // R3.3 : seulement le jour de la Schicht — X3 : ou la nuit de la veille encore en cours
+        const plan = ci ? null : tagesStand({ anw: anwesenDerSchicht(anwesen, { weekTag: week.tag, block: s.block, tag: s.tag, name: me.name }) });
+        const planOrt = plan && plan.st !== "unterwegs" ? plan : null;
+        const done = schonEingecheckt(sa.checkins, s.ref) || !!planOrt;
+        const tagFehler = checkinTagFehler(s.dd, new Date(), { von: s.uhrzeit, bis: s.bis }), frueh = tagFehler || done ? null : vorOrtZuFrueh(s.startIso);   // R3.3 : seulement le jour de la Schicht — X3 : ou la nuit de la veille encore en cours
         return (
           <div key={s.ref} className="kf-item" data-anker="mitarbeiter-checkin" data-id={s.ref}>
             <div className="kf-item-h"><b className="kf-item-t">{tt(DAYS[s.tag])} · {s.baustelle || "—"}</b>
               <span className="grow" /><span className="kf-chip grau">{s.uhrzeit || "—"}</span></div>
-            {done && <div className="checkin-ok">{puenktlichkeitInfo(ci.stufe).ic} {tt("Vor Ort gemeldet")} · {tagLbl(ci.am)}{ci.minuten > 0 ? ` (+${ci.minuten}′)` : ""}</div>}
+            {planOrt && <div className="checkin-ok">{tt(planOrt.st === "feierabend" ? "Feierabend gemeldet" : "Vor Ort gemeldet")}{planOrt.ts ? " · " + tagLbl(planOrt.ts) : ""}</div>}
+            {ci && done && <div className="checkin-ok">{puenktlichkeitInfo(ci.stufe).ic} {tt("Vor Ort gemeldet")} · {tagLbl(ci.am)}{ci.minuten > 0 ? ` · ${dauerWort(ci.minuten)} zu spät` : ""}</div>}
             {(() => {
               // 07.11.2026 · ma-checkin-ns (c) — « Dein Status ». Règle de mise en page
               // (maquette v22, responsive) : le bouton principal « 📍 Ich bin vor Ort »
               // tient sur UNE ligne (flex 1 1 150px, nowrap) ; les autres passent
               // en dessous quand la place manque (320×568, 360×740, 568×320).
               const z = status[s.ref];
-              const akt = aktuellerStatus(z) || (done ? "vorort" : null);
+              const akt = aktuellerStatus(z) || (planOrt ? planOrt.st : done ? "vorort" : null);
               const minuten = z && z.minuten != null ? z.minuten : (ci ? ci.minuten : null);
               const zeigeStatus = !nurLesen && !tagFehler;
               const neben = CHECKIN_STATUS.filter((st) => done || st.key !== "vorort");
@@ -114,13 +120,13 @@ function CheckinBlock({ me, week, sa, toast, nurLesen = false }) {
                 <div className="no-print" data-anker="mitarbeiter-checkin-status" data-id={s.ref}>
                   <div role="group" aria-label={tt("Dein Status")}
                     style={{ display: "flex", flexWrap: "wrap", gap: "var(--sp-2)", alignItems: "stretch" }}>
-                    {!done && <button className="checkin-btn no-print" disabled={nurLesen || !!tagFehler}
+                    {!done && <button className="checkin-btn no-print" disabled={nurLesen || !!tagFehler || !!frueh}
                       style={{ flex: "1 1 150px", whiteSpace: "nowrap", width: "auto", minWidth: 0 }}
-                      title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : (tagFehler ? tt(tagFehler) : undefined)}
-                      onClick={() => { if (nurLesen || tagFehler) return; check(s); }}>📍 {tt("Ich bin vor Ort")}</button>}
+                      title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : (tagFehler ? tt(tagFehler) : frueh ? tt(frueh.text) : undefined)}
+                      onClick={() => { if (nurLesen || tagFehler || frueh) return; check(s); }}>📍 {tt(frueh ? frueh.text : "Ich bin vor Ort")}</button>}
                     {zeigeStatus && neben.map((st) => (
                       <button key={st.key} type="button" className={akt === st.key ? "btn-prim sm" : "btn-ghost sm"}
-                        aria-pressed={akt === st.key} style={{ width: "auto", flex: "0 0 auto", whiteSpace: "nowrap" }}
+                        aria-pressed={akt === st.key} disabled={st.key === "unterwegs" && (akt === "vorort" || akt === "feierabend")} style={{ width: "auto", flex: "0 0 auto", whiteSpace: "nowrap" }}
                         onClick={() => statusGeste(s, st.key)}>{tt(st.label)}</button>
                     ))}
                   </div>

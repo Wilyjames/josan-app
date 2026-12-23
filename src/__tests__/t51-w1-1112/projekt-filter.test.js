@@ -22,7 +22,7 @@ describe("facettenOptionen — les options d'une semaine", () => {
     const o = facettenOptionen(woche(b), [...proj, P2]);
     expect(o.map((x) => x.wert)).toEqual(["p:p1", "l:p1:los_9002", "o:p1", "k:", "m:"]);
     expect(o[0].text).toBe("Strecke Erfunden · alle Lose");
-    expect(o[1].text).toBe("Strecke Erfunden · Los Los 011");
+    expect(o[1].text).toBe("Strecke Erfunden · Los 011");
   });
   it("une semaine vide : aucune option", () => { expect(facettenOptionen({ blocks: [] }, proj)).toEqual([]); expect(facettenOptionen(null, proj)).toEqual([]); });
 });

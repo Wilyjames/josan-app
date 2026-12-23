@@ -6,12 +6,14 @@
 // ============================================================
 import { describe, it, expect, afterEach } from "vitest";
 import { execFileSync } from "node:child_process";
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { schalterLeserSetzen } from "../schalterKarte.js";
-import { V2_LESBAR, LESBAR_REGELN, v2RevueCss, v2RevueMelden, _v2RevueZuruecksetzen } from "../v2Revue1222.js";
+import { V2_LESBAR, LESBAR_REGELN, V2_UEBERSCHRIFTEN, UEBERSCHRIFTEN_REGELN, v2RevueCss, v2RevueMelden, _v2RevueZuruecksetzen } from "../v2Revue1222.js";
+import { TITEL_V2, TITEL_V2_MA, TITEL_V2_REVUE, normalTitel, _titelRevueZuruecksetzen } from "../titelV2_1222.js";
 
 const WURZEL = join(new URL(".", import.meta.url).pathname, "../../..");
-const setzen = (k) => { schalterLeserSetzen(() => k); _v2RevueZuruecksetzen(); };
+const setzen = (k) => { schalterLeserSetzen(() => k); _v2RevueZuruecksetzen(); _titelRevueZuruecksetzen(); };
 afterEach(() => setzen({}));
 const falsch = () => {
   const kinder = [];
@@ -50,11 +52,30 @@ describe("② AN", () => {
   });
 });
 
+describe("④ css:v2_ueberschriften_1222", () => {
+  it("chaque clé ne pose que ses règles ; les deux ensemble, dans l'ordre", () => {
+    setzen({ [V2_UEBERSCHRIFTEN]: "an" }); expect(v2RevueCss()).toBe(UEBERSCHRIFTEN_REGELN.join("\n"));
+    setzen({ [V2_LESBAR]: "an" }); expect(v2RevueCss()).toBe(LESBAR_REGELN.join("\n"));
+    setzen({ [V2_LESBAR]: "an", [V2_UEBERSCHRIFTEN]: "an" }); expect(v2RevueCss()).toBe([...LESBAR_REGELN, ...UEBERSCHRIFTEN_REGELN].join("\n"));
+  });
+  it("casse et interlettrage seulement ; Planspiel exclu ; aucun !important, aucun px", () => {
+    for (const r of UEBERSCHRIFTEN_REGELN) { expect(r.endsWith("{text-transform:none;letter-spacing:normal}")).toBe(true); expect(r).not.toMatch(/!important|\d+px/); expect(r.startsWith("html:root body ")).toBe(true); }
+    expect(UEBERSCHRIFTEN_REGELN[0]).toContain(':not([data-anker="planspiel-1215"] *)');
+  });
+  it("« PRÜFUNG » : AUS tel quel, AN « Prüfung » ; table disjointe des deux autres", () => {
+    setzen({}); expect(normalTitel("PRÜFUNG")).toBe("PRÜFUNG");
+    setzen({ [V2_UEBERSCHRIFTEN]: "an" }); expect(normalTitel("PRÜFUNG")).toBe("Prüfung");
+    for (const [k, v] of TITEL_V2_REVUE) { expect(v.toUpperCase()).toBe(k); expect(TITEL_V2.has(k) || TITEL_V2_MA.has(k)).toBe(false); }
+  });
+});
+
 describe("③ montage", () => {
-  it("hfTexte1214.js (appelé par la bande à chaque rendu) : 2 lignes complétées contre h90 ; ZentraleBand.jsx intouché", () => {
+  it("hfTexte1214.js (appelé par la bande à chaque rendu) : 2 lignes complétées contre h90, plus le raccourci de Z4 (23.12) ; ZentraleBand.jsx intouché", () => {
     try { execFileSync("git", ["cat-file", "-e", "5f2a75edf24^{commit}"], { cwd: WURZEL }); } catch { return; }
     const git = (a) => execFileSync("git", a, { cwd: WURZEL, encoding: "utf8" }).trim();
-    expect(git(["diff", "--numstat", "5f2a75edf24", "--", "src/modules/gemeinsam/hfTexte1214.js"]).split(/\s+/).slice(0, 2)).toEqual(["2", "2"]);
-    expect(git(["diff", "--name-only", "5f2a75edf24", "--", "src/modules/gemeinsam/ZentraleBand.jsx"])).toBe("");
+    expect(git(["diff", "--numstat", "5f2a75edf24", "--", "src/modules/gemeinsam/hfTexte1214.js"]).split(/\s+/).slice(0, 2)).toEqual(["24", "8"]);   // Z4 23.12 : knotenNeu ne cherche plus les parents d un texte qui n a rien à réécrire (même résultat, banc hf-texte-gleich-1223)
+    // depuis : seulement la rangée « Direkt zu » (clé ui:direkt_zu_1223, AUS : null) ; sans ses deux ajouts, le fichier d'alors à l'octet
+    const ohne = (x) => x.replace('import DirektZu from "./direkt/DirektZu.jsx"; ', "").replace("{konto ? null : <DirektZu zentrale={z} />}", "").trim();
+    expect(ohne(readFileSync(join(WURZEL, "src/modules/gemeinsam/ZentraleBand.jsx"), "utf8"))).toBe(git(["show", "5f2a75edf24:src/modules/gemeinsam/ZentraleBand.jsx"]));
   });
 });

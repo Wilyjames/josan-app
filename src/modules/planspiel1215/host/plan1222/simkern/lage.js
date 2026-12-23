@@ -9,6 +9,7 @@
 import { gesamtPruefen } from "../../../../v2/szenario/gesamt.js";
 import { stundenText, ueberlappt } from "../../../../v2/kern/zeit.js";
 import { arbzgArbeitsMinuten } from "../../../../../lib/pauseRegel.js";
+import { sperreIn } from "../../../../v2/ressourcen/sperreIn1223.js";
 import { GLIED_VON } from "./_vertrag.js";
 import { liste } from "./lesen.js";
 import { funktionName } from "./ereignisse.js";
@@ -24,7 +25,7 @@ const DOM = { fahrzeug: { bedingung: "fahrzeug", text: "Fahrzeug oder Fahrer feh
 /** Ce véhicule est-il hors service pendant ce temps ? (atelier, arrêté, TÜV, sorti de la liste ou panne jouée) */
 export function fahrzeugAus(F, id, segment) {
   const f = liste(F.fahrzeuge).find((x) => x.id === id);
-  return !f || ["werkstatt", "stillgelegt"].includes((f.eigenschaften || {}).status) || !!(f.eigenschaften || {}).sperre || liste(F.belegt).some((b) => b.rolle === "ausfall" && b.ressourceId === id && ueberlappt(b.segment, segment));
+  return !f || ["werkstatt", "stillgelegt"].includes((f.eigenschaften || {}).status) || !!sperreIn(f.eigenschaften, segment) || liste(F.belegt).some((b) => b.rolle === "ausfall" && b.ressourceId === id && ueberlappt(b.segment, segment));
 }
 /** Les véhicules que l'équipe tient pendant sa Schicht. */
 export const wagenVon = (welt, e, team) => [...new Set(liste(welt.fahrzeug && welt.fahrzeug.belegt).filter((b) => b.rolle !== "ausfall" && b.personId && team.has(b.personId) && ueberlappt(b.segment, e.segment)).map((b) => b.ressourceId))];

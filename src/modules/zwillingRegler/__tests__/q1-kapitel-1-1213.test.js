@@ -143,7 +143,7 @@ describe("Audit A · Chapitre 1 — L'idée", () => {
     expect(HAND_NOETIG_ALLEIN).toBe(4);
     expect(handDeckt(hand(3), def, { nr: 2 })).toBe(true);
     expect(handDeckt(hand(2), def, { nr: 2 })).toBe(false);
-    expect(handVermerk(hand(2), def, { nr: 2 }, false).hand.grund).toMatch(/Wartet auf Ja/);
+    expect(handVermerk(hand(2), def, { nr: 2 }, false).hand.grund).toMatch(/Braucht ein eigenes Ja/);
     expect(dauerauftragHand(hand(4)).darf).toBe(true);
     expect(dauerauftragHand(hand(3)).darf).toBe(false);
     expect(handDeckt(null, def, { nr: 2 })).toBe(false);   // clé éteinte : rien de couvert

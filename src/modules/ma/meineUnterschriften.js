@@ -19,8 +19,11 @@
 import { normDokument, aktuelleVersion } from "../../lib/dokument/objekt.js";
 import { wortDerVorlage } from "../../lib/sakra-mappe.js";
 import { weekEinsaetze } from "../../lib/woche.js";
-import { anzeigeTag } from "../../lib/dates.js";
+import { anzeigeTag, dayDate, isoDay } from "../../lib/dates.js";
 import { clean, gleicherName } from "../../lib/format.js";
+
+/** MA-3 (23.12) : le jour de la Schicht, pas le nom interne de la semaine (« 21.12-27.12.26 »). */
+const schichtAm = (f) => { const d = dayDate(f.w.monday, f.e.tag); return d ? "Schicht am " + anzeigeTag(isoDay(d)) : f.w.tag || ""; };
 
 /** Est-ce SA signature ? */
 export function istMeineUnterschrift(u, person = {}) {
@@ -78,7 +81,7 @@ export function meineUnterschriften({ dokumente, person = {}, psaq = null, weeks
       liste.push({
         id: "psa:" + eid, art: "psa",
         titel: "PSA-Bestätigung",
-        zusatz: f ? [clean(f.e.baustelle) !== "—" ? clean(f.e.baustelle) : "", f.w.tag || ""].filter(Boolean).join(" · ") : "",
+        zusatz: f ? [clean(f.e.baustelle) !== "—" ? clean(f.e.baustelle) : "", schichtAm(f)].filter(Boolean).join(" · ") : "",
         datum: clean(q.ts), datumText: anzeigeTag(clean(q.ts)) || "—",
         status: "bestätigt", neuere: false, oeffnen: false,
       });

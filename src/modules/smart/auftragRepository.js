@@ -27,7 +27,7 @@
 //     `KONTO_ERBE_KEY`) — c'était déjà la liste de cet appareil.
 //  Trois états inchangés : une liste illisible reste `null`, jamais `[]`.
 // ============================================================
-import { AUFTRAEGE_KEY, AUFTRAEGE_MAX, istSolde } from "../../lib/assistent/auftraege.js";
+import { zwillingEinsAn } from "../planspielFassung/josan/schalter.js"; import { AUFTRAEGE_KEY, AUFTRAEGE_MAX, istSolde } from "../../lib/assistent/auftraege.js";
 import { AUFSCHUB_KEY, AUFSCHUB_MAX } from "../../lib/smart/aufschub.js";
 import { schalterAn } from "../../data/backendFlag.js";
 // 19.11.2026 · hf-lenteur-2-7 (CTRL 0epc / M3 xzqt) — le lot 5 de lenteur-1118 (au repos, le compte SMART se LIT au lieu
@@ -171,12 +171,22 @@ export function kontoSpeicher({ lokal, rpc, konto, melden = () => {}, ruheLesen 
     if (!erbe) { try { lokal.setItem(KONTO_ERBE_KEY, kontoId); } catch { /* marque non posée : on reprendra au prochain tour */ } }
   }
 
+  // JOSAN HANDELN (S2, 23.12.2026) — les premières millisecondes, le compte n'est pas encore connu : ce qui s'écrit attend ici et rejoint CE
+  //  compte dès qu'il est connu ; la liste sans compte (peut-être celle d'une autre personne sur ce poste) ne se montre pas. AUS : hier.
+  const vorab = new Map(); const vorabAn = () => { try { return zwillingEinsAn() === true; } catch { return false; } };
+  function vorabUebernehmen() {
+    for (const [key, wert] of vorab) {
+      const lk = kontoSchluessel(key, kontoId); const mein = parse(lokalLesen(lk)), neu = parse(wert); if (mein === null || neu === null) continue;
+      try { lokal.setItem(lk, JSON.stringify(listenVereinen(KONTO_LISTEN[key], mein, neu))); vorab.delete(key); } catch { /* reste en attente */ }
+    }
+  }
+
   /** Lit le compte et aligne les deux listes. Rend `true` si tout est aligné. */
   async function laden() {
     const id = await konto();
     if (!id) return false;
     if (kontoId !== id) { kontoId = id; for (const k of Object.keys(stand)) delete stand[k]; for (const k of Object.keys(synchron)) delete synchron[k]; }
-    erbeUebernehmen();
+    erbeUebernehmen(); vorabUebernehmen();
     const r = await Promise.all(Object.keys(KONTO_LISTEN).map(anstellen));
     return r.every(Boolean);
   }
@@ -186,6 +196,7 @@ export function kontoSpeicher({ lokal, rpc, konto, melden = () => {}, ruheLesen 
     get bereit() { return !!kontoId; },
     getItem(key) {
       if (KONTO_LISTEN[key] && kontoId) return lokal.getItem(kontoSchluessel(key, kontoId));
+      if (KONTO_LISTEN[key] && vorabAn() && (vorab.has(key) || lokalLesen(KONTO_ERBE_KEY))) return vorab.has(key) ? vorab.get(key) : null;
       return lokal.getItem(key);
     },
     setItem(key, wert) {
@@ -194,6 +205,7 @@ export function kontoSpeicher({ lokal, rpc, konto, melden = () => {}, ruheLesen 
         anstellen(key);
         return;
       }
+      if (KONTO_LISTEN[key] && vorabAn()) { vorab.set(key, wert); return; }
       lokal.setItem(key, wert);
     },
     removeItem(key) { return lokal.removeItem(key); },

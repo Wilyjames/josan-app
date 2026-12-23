@@ -23,6 +23,7 @@ import { postfachAktionen } from "../../../modules/dispoteam/komm/postfachAktion
 import { koordinationRepository } from "../../../modules/koordination/repository.js";
 import { anforderungenRepository } from "../../../modules/anforderungen/anforderungen.js";
 import { grundVon, wer } from "../wer.js";
+import { aufgabePruefbar } from "./aufgabePruefbar1223.js";
 
 const txt = (v) => (v == null ? "" : String(v).trim());
 const liste = (v) => txt(v).split(",").map((x) => x.trim()).filter(Boolean);
@@ -101,7 +102,7 @@ export const KOMM_REPRISE = Object.freeze({
     async (e, ctx) => { await koordinationRepository.todoOrganisation({ id: e.id, organisationDeadline: e.organisationDeadline, wer: wer(ctx) }); return { id: e.id }; },
     async (e, ctx) => { await koordinationRepository.todoOrganisationZurueckziehen({ id: e.id, wer: wer(ctx), grund: RUECK }); }),
   "km.todo.aufgabeZuweisen.aufgabeZuweisen": AUFGABE_NEU("zugewiesen"),
-  "km.todo.aufgabePruefen.aufgabePruefen": { vierAugen: true, ...paar((c) => ({ id: txt(c.id) }),
+  "km.todo.aufgabePruefen.aufgabePruefen": { vierAugen: true, vorJa: aufgabePruefbar, ...paar((c) => ({ id: txt(c.id) }),
     async (e, ctx) => { await koordinationRepository.todoStatus({ id: e.id, status: "geprueft", wer: wer(ctx) }); return { id: e.id }; },
     async (e, ctx) => { await koordinationRepository.todoPruefungAufheben({ id: e.id, wer: wer(ctx), grund: RUECK }); }) },
   "km.todo.aufgabeWiederoeffnen.aufgabeWiederoeffnen": STATUS("offen"),

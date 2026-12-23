@@ -20,6 +20,14 @@ const LESEFEHLER = ' import { useLeseFehler } from "../../../lib/leseFehlerHook.
 
 // A5-MITTEILUNGEN (23.12, lots 4 et 5, SANS clé) : la cloche du bureau ouvre le fil ou le Brett qu'elle nomme ; prouvé par a5-mitteilungen-1223/team-glocke-oeffnet-baustelle. LISTE FERMÉE.
 export const A5_KOMM = Object.freeze([
+  // lot 14, clé komm:ohne_antwort_1223, éteinte : banc dispoteam/komm/__tests__/a5-ohne-antwort-1223
+  Object.freeze([' import OhneAntwort from "./OhneAntwort.jsx"; import { useOhneAntwort } from "./ohneAntwortHook.js";', '']),
+  Object.freeze(['const { wartet: wartetListe, von: wartetVon, sicht: zeilenSicht } = useOhneAntwort({ msgs, themen, weeks: data && data.weeks, jetzt, alle: zeilenAlle, zeilen, filter }); /* A5 (23.12, clé komm:ohne_antwort_1223) */ ', '']),
+  Object.freeze([', ...(wartetVon(z.id) ? { height: "auto", paddingBlock: "var(--sp-2)" } : null) }}', ' }}']),
+  Object.freeze(['{wartetVon(z.id) && <span className="km-wartet-z" data-anker="team.zeile.wartet">{tt(wartetVon(z.id).satz)}</span>}', '']),
+  Object.freeze(['{!q && wartetListe && <OhneAntwort liste={wartetListe} an={filter === "wartet"} onWahl={setFilter} />}', '']),
+  Object.freeze(['{zeilenSicht.map((z, i) => [(i === 0 || zeilenSicht[i - 1].seite !== z.seite)', '{zeilen.map((z, i) => [(i === 0 || zeilen[i - 1].seite !== z.seite)']),
+  Object.freeze(['{!zeilenSicht.length && <div className="empty-l">{tt(q', '{!zeilen.length && <div className="empty-l">{tt(q']),
   Object.freeze([' maNachrichtWeg(msgs.filter((m, i) => m && n[i] !== m)); /* A5 */', '']),
   Object.freeze([' import { maNachrichtWeg } from "../../notifications/maNachrichtGlocke.js";', '']),
   Object.freeze([' if (n !== msgs) maNachrichtWeg(msgs.filter((m, i) => m && n[i] !== m));', '']),

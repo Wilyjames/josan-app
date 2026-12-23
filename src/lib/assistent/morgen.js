@@ -40,8 +40,8 @@ export const MORGEN_JE_PROFIL = Object.freeze({
   einsatzleiter: [
     { wort: "Nicht bestätigte Schichten", liest: ["schicht_unbestaetigt"] },
     { wort: "Schichten auf Problem-Status", liest: ["schicht_problem"] },
-    { wort: "Löcher im Plan", liest: [], fehlt: "Eine Regel « Schicht ohne Besetzung » gibt es nicht; der Plan kennt die Lücke, die Warteschlange nicht." },
-    { wort: "Zu kurze Ruhezeiten", liest: [], fehlt: "Die Ruhezeit wird beim Einplanen geprüft (arbzg.js), sie erzeugt aber keinen Fakt der Warteschlange." },
+    { wort: "Löcher im Plan", liest: [], fehlt: "Eine Regel „Schicht ohne Besetzung“ gibt es nicht; der Plan kennt die Lücke, die Warteschlange nicht." },
+    { wort: "Zu kurze Ruhezeiten", liest: [], fehlt: "Die Ruhezeit wird beim Einplanen geprüft, sie erzeugt aber keinen Fakt der Warteschlange." },
   ],
   teamleiter: [
     { wort: "Entscheidungen, die auf dich warten", liest: ["schicht_problem", "kontrolle_offen", "bericht_kritisch", "aufgabe_blockiert"] },
@@ -50,13 +50,13 @@ export const MORGEN_JE_PROFIL = Object.freeze({
   ],
   chefin: [
     { wort: "Was zu entscheiden ist", liest: ["bericht_kritisch", "nk_wirksamkeit_offen", "nk_frist_ueberschritten", "ln_abgelehnt"] },
-    { wort: "Das Haus in fünf Zahlen", liest: [], fehlt: "Die fünf Zahlen des Hauses kommen aus der Statistik (wirtschaft.js), nicht aus der Warteschlange: sie sind kein Fakt, sondern eine Rechnung." },
+    { wort: "Das Haus in fünf Zahlen", liest: [], fehlt: "Die fünf Zahlen des Hauses kommen aus der Statistik, nicht aus der Warteschlange: sie sind kein Fakt, sondern eine Rechnung." },
   ],
   lohn: [
     // 02.10.2026 · SMART v1 §5 : l écart réel avant le décompte, puis le décompte non vu.
     { wort: "Ist-Stunden, die vom Plan abweichen", liest: ["lohn_ist_abweichung"] },
     { wort: "Abgerechnete Stunden, die niemand angesehen hat", liest: ["lohn_abrechnung_ungesehen"] },
-    { wort: "Fertige Monate und offene Ist-Stunden", liest: [], fehlt: "Der Monatsabschluss kennt seinen Stand (abschluss.js), aber keine Regel der Warteschlange meldet « Monat bereit »." },
+    { wort: "Fertige Monate und offene Ist-Stunden", liest: [], fehlt: "Der Monatsabschluss kennt seinen Stand, aber keine Regel der Warteschlange meldet „Monat bereit“." },
   ],
   verwaltung: [
     { wort: "Nachweise, die vor einer Schicht ablaufen", liest: ["nachweis_laeuft_ab"] },
@@ -81,7 +81,7 @@ export const MORGEN_JE_PROFIL = Object.freeze({
   kraftstoff: [
     { wort: "Offene Kraftstoff-Anfragen", liest: ["kraftstoff_offen"] },
     { wort: "Fehlende Tankbelege", liest: ["beleg_fehlt"] },
-    { wort: "Offene Salden", liest: [], fehlt: "Der Saldo wird gerechnet (kraftstoff/logic.js), er ist kein Fakt der Warteschlange." },
+    { wort: "Offene Salden", liest: [], fehlt: "Der Saldo wird gerechnet, er ist kein Fakt der Warteschlange." },
   ],
   unterkunft: [
     { wort: "Schichten ohne gebuchte Unterkunft", liest: ["unterkunft_fehlt"] },

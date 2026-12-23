@@ -592,7 +592,7 @@ async function tabellenAbgleichen(tag, ausTabellen, ausKv, schreiben = true) {  
     const neu = await tabellenSchreiben(tag, ausKv); _kvOffen.delete(tag); abgleichZaehlen("planung", "nachgezogen");
     try {
       await logEreignis({ domaene: "plan", aktion: "plan_tabellen_nachgezogen", ref: tag,
-        details: { tag, grund: "KV ausserhalb der Tabellen geschrieben" } });
+        details: { tag, grund: "außerhalb der Tabellen geschrieben" } });
     } catch { /* journal best-effort */ }
     return neu;
   } catch (e) { logSyncFehler(tag, e); _kvOffen.add(tag); abgleichZaehlen("planung", "fehlgeschlagen"); return ausKv; }
@@ -888,7 +888,7 @@ const _planungRepositoryRoh = {
   //  17 h 52, la KW 42 du classeur 8 effacée). Un lecteur qui ne remplace pas
   //  l'écran passe `{ basis: false }` ; l'écran qui adopte une semaine lue
   //  ainsi la retient par `planBasisUebernehmen`.
-  async readWeek(tag, { basis = true } = {}) { const { ohneKv = false } = arguments[1] || {};   /* P122 : option lue comme writeWeekZusammengefuehrt lit les siennes — la signature ne bouge pas (bancs sim5 et umzug d9 la citent) */
+  async readWeek(tag, { basis = true } = {}) { const { ohneKv = false } = arguments[1] || {}; const vor = !basis && !ohneKv ? vorgelesen(tag) : null; if (vor) return vor.w;   /* P122 : option lue comme writeWeekZusammengefuehrt lit les siennes — la signature ne bouge pas (bancs sim5 et umzug d9 la citent) */
     if ((await planungBackendBereit()) !== "tables") {
       const w = await kv.readWeek(tag); kvPanneWerfen(tag, w);   // F23 : une lecture tombée n'est pas une semaine absente
       if (basis) basisMerken(tag, w);             // W2 : la base de la fusion
@@ -1309,21 +1309,21 @@ export async function wochenLesen(tags, { basis = true, werfen = false } = {}) {
   const ausTab = tables ? await ((!basis && fondLesenOhneCasAn()) ? fondLesen(_fondKarten(), _fondBeiseite, liste, () => tabellenLesenViele(liste)) : tabellenLesenViele(liste)).catch(() => null) : null;   // M10-B1 (04.12, AUS = tabellenLesenViele seul)
   const kvWerte = await kvRoh;
   if (!kvWerte || (tables && !ausTab)) return einzeln();
-  const je = new Map();
+  const je = new Map(), gefallen = new Set();
   await Promise.all(liste.map(async (tag) => {
     try {
       const p = kvWerte["plan:week:" + tag];
       const ausKv = p ? unpackWeek(p) : null;
       if (!tables) { if (basis) basisMerken(tag, ausKv); je.set(tag, ausKv); return; }
-      const w = ausTab.get(tag);
+      const w = ausTab.get(tag); if (wochenNachlesenAn() && (w || !kvPanneFuer(tag))) planAusGeraetVorbei(tag);   // K11 23.12 : le serveur a répondu, la semaine n'est plus la copie de l'appareil (comme readWeek)
       const raus = w ? await tabellenAbgleichen(tag, w, ausKv, abgleichBeimLesen("planung")) : ausKv;
       if (basis) basisMerken(tag, raus, { vomServer: !!w && !_kvOffen.has(tag) });
       je.set(tag, raus);
-    } catch (e) { if (werfen) throw e; je.set(tag, null); }
+    } catch (e) { if (werfen) throw e; je.set(tag, null); gefallen.add(tag); }
   }));
-  if (tables) funklochAlleNachholen(); return tags.map((t) => (je.has(t) ? je.get(t) : null));   // K11 23.12
+  if (tables) funklochAlleNachholen(); wochenStandMerken(liste, gefallen); return tags.map((t) => (je.has(t) ? je.get(t) : null));   // K11 23.12 · MA-3 23.12 : welche Woche nicht gelesen wurde
 }
-import { sGetViele } from "../../lib/storage.js";   // R3.3 P1 — import en bas (hissé par le langage) : les lignes du haut sont citées par numéro
+import { vorgelesen, wochenNachlesenAn } from "../../lib/wochenNachlesen1223.js"; import { sGetViele } from "../../lib/storage.js";   // R3.3 P1 — import en bas (hissé par le langage) : les lignes du haut sont citées par numéro
 /** Banc : la porte groupée est-elle à nouveau à essayer. */
 export function _wochenTuerFuerBank() { _wochenTuerFehlt = false; }
 
@@ -2293,6 +2293,11 @@ function funklochGrund(e) {
   if (/monat_geschlossen/.test(text)) return { grund: "monat_geschlossen", text: PLAN_TABELLEN_REFUS.monat_geschlossen };
   return /permission denied|row-level security/i.test(text) ? { grund: "recht", text: PLAN_REJEU_TEXT.recht } : g;
 }
+/** La même saisie, refusée peu avant par le chemin d'hier (clés pas encore lues) : arrivée, « NICHT gespeichert » ne vaut plus. */
+function dieselbeSaisie(e, pMeins) {
+  if (String(e.grund).startsWith("funkloch_")) return false;
+  try { return gleichwertig(ohneStand(unpackWeek(JSON.parse(e.json))), ohneStand(unpackWeek(pMeins))); } catch { return false; }
+}
 /** Au bandeau (OfflineLeiste, « Verstanden »). Deux saisies de la même semaine : les deux phrases restent. */
 function funklochMelden(tag, art, pMeins, text) {
   const da = rejeuMeine().find((x) => x.tag === tag && String(x.e.grund).startsWith("funkloch_") && x.e.grund !== "funkloch_wartet");
@@ -2311,8 +2316,23 @@ planFunklochAnschliessen({
     try { await planungRepository.writeWeekZusammengefuehrt(tag, null, { ausServer: (jetzt) => { if (!jetzt) return null; const g = planZusammenfuehren(unpackWeek(pBasis), unpackWeek(pMeins), ohneStand(jetzt)); streit = g.konflikte; woche = g.ergebnis; return g.ergebnis; } }); }
     finally { if (fenster) basisZurueck(tag, fenster); }
     if (!woche) return null;
-    vormerkungErledigt("plan:week:" + tag, pMeins); if (rejeuMeine().some((x) => x.tag === tag && x.e.grund === "funkloch_wartet")) rejeuOffenErledigt(tag);
+    vormerkungErledigt("plan:week:" + tag, pMeins); if (rejeuMeine().some((x) => x.tag === tag && (x.e.grund === "funkloch_wartet" || dieselbeSaisie(x.e, pMeins)))) rejeuOffenErledigt(tag);
     if (streit.length) funklochMelden(tag, "streit", pMeins, funklochStreitText(woche, streit));
     setTimeout(() => { zustandNeuLesen(["plan:week:" + tag]).catch(() => {}); }, 1800); return streit.length ? "strittig" : "gesendet";
   },
 });
+
+// ============================================================
+//  23.12.2026 · MA-3 — welche Woche zuletzt NICHT gelesen werden konnte (lib/planUngelesen.js).
+//  `wochenLesen` gibt für sie `null`, und der Start ließ sie still weg : « Heute frei » für jemanden mit Schicht.
+//  Hier wird nur gemerkt ; was `readWeek` und `wochenLesen` zurückgeben oder werfen, bleibt gleich.
+// ============================================================
+import { wocheGelesen, wocheUngelesenMelden } from "../../lib/planUngelesen.js";
+function wochenStandMerken(liste, gefallen) { for (const t of liste) { if (gefallen.has(t)) wocheUngelesenMelden(t); else wocheGelesen(t); } }
+{
+  const _puReadWeek = planungRepository.readWeek;
+  planungRepository.readWeek = async function readWeek(tag, ...rest) {
+    try { const w = await _puReadWeek.call(this, tag, ...rest); wocheGelesen(tag); return w; }
+    catch (e) { wocheUngelesenMelden(tag); throw e; }
+  };
+}

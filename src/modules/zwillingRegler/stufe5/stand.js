@@ -4,7 +4,7 @@
 //  « bald » comme hier. Les portes rendent { … } ou { fehler, code } ; le texte montré vient de REFUS5 (allemand, sans
 //  mot technique), jamais le message brut du serveur.
 // ============================================================
-import { schalterAn } from "../../../data/backendFlag.js";
+import { schalterAn } from "../../../data/backendFlag.js"; import { nurAnsehen } from "../../../lib/planspielRecht1223.js";
 
 export const STUFE5_SCHALTER = "zwilling:stufe5_1213";
 export const STUFE5_MARKE = "Stufe 5 · passt eigene Schwellen an";
@@ -20,7 +20,7 @@ export const REFUS5 = Object.freeze({
   "23P01": "Noch zu wenig gemessener Verlauf für Stufe 5 (wie für Stufe 4).",
 });
 export const REFUS5_SONST = "Nicht gespeichert — bitte erneut versuchen.";
-export const refus5Text = (r) => REFUS5[String((r && r.code) || "")] || REFUS5_SONST;
+export const refus5Text = (r) => { const c = String((r && r.code) || ""), t = REFUS5[c] || REFUS5_SONST; return c === "42501" ? nurAnsehen(t) : t; };
 
 async function echtesRpc(name, args) {
   const { supabase } = await import("../../../supabase.js");

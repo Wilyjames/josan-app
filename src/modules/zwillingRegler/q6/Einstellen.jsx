@@ -16,7 +16,7 @@ import { Held, Teil, Marke, Filter, Leer, Skelett } from "../premium/leitstandBa
 import { anteil } from "../premium/zahlen.js";
 import { ReglerHuelle } from "../reglerPremium/ZielePremium.jsx";
 import { einstellZeilen, MAX_ELEMENTE, titulareKarte } from "./einstellen.js";
-import { EINSTELLEN_CSS } from "./stil.js";
+import { EINSTELLEN_CSS } from "./stil.js"; import { nurAnsehen, planspielRechteAn, tiefDarf } from "../../../lib/planspielRecht1223.js"; import NurAnsehen from "../NurAnsehen.jsx";
 
 const profilName = (p) => tt(DROLE_LABEL[p] || p);
 
@@ -76,7 +76,7 @@ function StufeElement({ z, zuTab }) {
     <div className="zqe-el" data-element="stufe">
       <span className="zqe-el-kopf"><b>{tt("Selbstständigkeit")}</b><small>{`${s.anzahl} ${tt(s.anzahl === 1 ? "Eintrag" : "Einträge")}`}</small></span>
       <span className="zqe-el-wert">{s.min === s.max ? `${tt("Stufe")} ${s.min}` : `${tt("Stufe")} ${s.min}–${s.max}`}</span>
-      <span className="zqe-el-tun"><button type="button" className="zpl-knopf" data-geste="einstellen-stufe" onClick={() => zuTab("autonomie")}>{tt("Einstellen")}</button></span>
+      <span className="zqe-el-tun"><button type="button" className="zpl-knopf" data-geste="einstellen-stufe" onClick={() => zuTab("autonomie")}>{tt(tiefDarf(true) ? "Einstellen" : "Ansehen")}</button></span>
     </div>
   );
 }
@@ -115,7 +115,7 @@ export default function EinstellenPremium({ daten, P, melden = () => {}, neu: re
   const r = useMemo(() => (ls ? leitstandRechnen(ls, [], heute, "woche") : null), [ls, heute]);
   const matrix = useMemo(() => (daten && Array.isArray(daten.matrix) ? daten.matrix : []), [daten]);
   const zeilen = useMemo(() => einstellZeilen(matrix, { glieder: r ? r.kette.glieder : [], soll: r ? r.soll : {}, autonomie: auto }), [matrix, r, auto]);
-  const darf = !!(daten && daten.darf_regeln === true);
+  const darf = !!(daten && daten.darf_regeln === true), darfSoll = planspielRechteAn() ? !!(ls && ls.soll && ls.soll.darf_regeln === true) : darf;   // RECHTE-1223 : le Soll selon la marque de sa propre lecture
 
   if (!matrix.length) return <ReglerHuelle anker="zwilling.regler.premium.einstellen"><Leer titel={tt("Noch keine Profile")} text={tt("Die Matrix der Profile ist leer — es gibt nichts einzustellen.")} /></ReglerHuelle>;
   const ohneVertretung = zeilen.filter((z) => !z.vertretung).length;
@@ -133,7 +133,7 @@ export default function EinstellenPremium({ daten, P, melden = () => {}, neu: re
             <Teil titel={profilName(z.profil)} rechts={z.glied ? <Marke>{`${tt("Glied")} ${z.glied.nr}`}</Marke> : null} />
             <Traeger liste={titulare ? titulare.get(z.profil) : null} konten={(matrix.find((m) => m.profil === z.profil) || {}).konten} />
             <div className="zqe-elemente">
-              {z.elemente.includes("ziel") ? <ZielElement z={z} darf={darf} LP={LP} melden={melden} neu={neu} /> : null}
+              {z.elemente.includes("ziel") ? <ZielElement z={z} darf={darfSoll} LP={LP} melden={melden} neu={neu} /> : null}
               {z.elemente.includes("vertretung") ? <VertretungElement z={z} alle={matrix.map((m) => m.profil)} darf={darf} melden={melden} neu={reglerNeu} /> : null}
               {z.elemente.includes("stufe") ? <StufeElement z={z} zuTab={zuTab} /> : null}
             </div>
@@ -141,7 +141,7 @@ export default function EinstellenPremium({ daten, P, melden = () => {}, neu: re
         ))}
       </ul>
       <p className="zpl-leise">{`${tt("Höchstens")} ${MAX_ELEMENTE} ${tt("Einstellungen je Profil. Alles Weitere bleibt in den Reitern Ziele, Glieder, Fristen und Selbstständigkeit.")}`}</p>
-      {!darf ? <p className="zpl-leise">{tt("Nur die Geschäftsführung stellt ein — du siehst die Werte.")}</p> : null}
+      {!darf ? <p className="zpl-leise">{tt(nurAnsehen("Nur die Geschäftsführung stellt ein — du siehst die Werte."))}</p> : <NurAnsehen darf={darfSoll} />}
     </ReglerHuelle>
   );
 }

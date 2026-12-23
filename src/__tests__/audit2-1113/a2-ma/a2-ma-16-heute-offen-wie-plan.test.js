@@ -34,9 +34,9 @@ describe("AUDIT2-1113 · A2-ma-16 · Heute compte ce que le Plan laisse confirme
     expect(lage().bestaetigen.unbestaetigt).toBe(3);
     expect(lage({ zaehlt: "pas une fonction" }).bestaetigen.unbestaetigt).toBe(3);
   });
-  it("③ App.jsx : les deux appels de lageMitarbeiter portent la règle de la pastille du Plan", () => {
+  it("③ App.jsx : les trois appels de lageMitarbeiter portent la règle de la pastille du Plan", () => {
     const appels = APP.match(/lageMitarbeiter\(\{data,person:maPerson,[^\n]*?\}\)\}/g) || [];
-    expect(appels.length).toBe(2);
+    expect(appels.length).toBe(3);   // S5-LAGE (23.12) : la bande du Mitarbeiter, avec la même règle
     for (const a of appels) {
       expect(a).toContain("zaehlt:(e)=>");
       expect(a).toContain("schichtFreigegeben({tag:w.tag,monday:w.monday,name,waState})");

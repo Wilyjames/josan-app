@@ -16,7 +16,7 @@
 //     besoin d'un lit) × leurs nuits × le prix moyen par nuit mesuré sur la
 //     période (sinon `regeln.prognosePreisNacht`, marqué « geschätzt »).
 // ============================================================
-import { clean } from "../../lib/format.js";
+import { clean } from "../../lib/format.js"; import { csvFeld } from "../../lib/export/datev.js";   // A6 23.12 : LE csvFeld de la maison (un nom qui commence par « = » n'est pas une formule)
 import { berlinTagPlus, heuteIso } from "../../lib/dates.js";
 import { kwAus, kwVon, kwSchluessel, kwVerschieben, kwLabel } from "../gemeinsam/modulNavigation.js";
 import { sollKostenMonat, koepfeAm, monatsKostenAm } from "./logic.js";
@@ -185,14 +185,13 @@ export function freiePlaetze(u, tage = [], zuordnungen = []) {
 }
 
 const zahlDe = (x) => (x == null ? "" : String(R2(x)).replace(".", ","));
-const csvFeld = (v) => { const s = v == null ? "" : String(v); return /[";\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
 
 /** Export CSV (Semikolon, Dezimalkomma) eines Récapitulatifs. */
 export function buchhaltungCsv(zeilen = [], achse = "monat") {
   const titel = (BUCHHALTUNG_ACHSEN[achse] || BUCHHALTUNG_ACHSEN.monat).titel;
   const kopf = [titel, "Nächte", "Personen", "Betten", "Kosten €", "€ pro Nacht", "€ pro Person"];
   return [kopf, ...zeilen.map((z) => [z.schluessel, z.naechte, z.personen, z.betten, zahlDe(z.kosten),
-    zahlDe(z.kostenProNacht), zahlDe(z.kostenProPerson)])].map((r) => r.map(csvFeld).join(";")).join("\n") + "\n";
+    zahlDe(z.kostenProNacht), zahlDe(z.kostenProPerson)])].map((r) => r.map((f) => csvFeld(f)).join(";")).join("\n") + "\n";
 }
 
 /** Export CSV der Prognose gegen Ist. */
@@ -200,7 +199,7 @@ export function prognoseCsv(prog) {
   const kopf = ["KW", "Plan-Nächte", "Prognose €", "Ist-Nächte", "Ist €", "Abweichung €", "Abweichung %"];
   return [kopf, ...(prog.wochen || []).map((w) => [w.kw, w.planNaechte, zahlDe(w.prognose), w.istNaechte,
     zahlDe(w.istKosten), w.abweichung == null ? "" : zahlDe(w.abweichung), w.abweichungPz == null ? "" : zahlDe(w.abweichungPz)])]
-    .map((r) => r.map(csvFeld).join(";")).join("\n") + "\n";
+    .map((r) => r.map((f) => csvFeld(f)).join(";")).join("\n") + "\n";
 }
 
 // ------------------------------------------------------------

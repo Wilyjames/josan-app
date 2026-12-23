@@ -20,6 +20,10 @@ describe('planspielFassung · direkt · rest (D2)', () => {
     const d = restForm({ ...basis, SIGNALE: { signale: null }, FAELLE: [{ id: 'x', titel: 'Bus <1>', ort: 'baustelle', baustelle: 'Testdorf', zustaendig: 'fuhrpark', objekt: 'schicht:0-1', frist: '2026-12-24' }], MOTOREN: { quelle: 'q', motoren: [{ id: 'halt', name: 'Hält', wort: 'bereit', satz: 'gut', ergebnis: {} }] } })
     expect(d.si).toBe(null); expect(d.f[0]).toMatchObject({ haus: 'bs.0', ort: 'bs.0', ti: 'Bus &lt;1&gt;', bis: '24.12.2026', wer: 'fp', ob: [0], ro: { einsatzleitung: 2, wochenplan: 1 }, p: ['gf', 'fp'] }); expect(d.m.halt).toMatchObject({ n: 'Hält', wort: 'nicht gelesen' }); expect(d.ng.map((x) => x[0])).toEqual(expect.arrayContaining(['signale', 'motor halt']))
   })
+  it('ein Fall trägt die ganze Liste hinter seiner Zahl, auch über 40 hinaus; ein Ding, das es nicht gibt, hat keinen Platz', () => {
+    const eintraege = [{ name: 'Rolle <A>', neben: 'fehlt „Menü“', zustand: 'blockiert', objekt: 'schicht:0-1' }, ...Array.from({ length: 59 }, (_, i) => ({ name: `N${i}`, neben: null, zustand: 'offen', objekt: i ? null : 'schicht:9-9' }))]
+    const f = restForm({ ...basis, FAELLE: [{ id: 'x', titel: 'X', ort: 'qm', zustaendig: 'qm', eintraege }, { id: 'y', titel: 'Y', ort: 'qm', zustaendig: 'qm' }] }).f; expect(f[0].li).toHaveLength(60); expect(f[0].li.slice(0, 2)).toEqual([['Rolle &lt;A&gt;', 'fehlt „Menü“', 'x', 0], ['N0', '', 'w', -1]]); expect(f[1].li).toEqual([])
+  })
   it('Fristen: nur was nicht in Ordnung ist und eine Frist hat, dazu jeder TÜV, nach Tag', () => {
     const o = (id, art, zustand, frist, x) => ({ id, art, zustand, frist, name: id, grund: 'g', ...x }); expect(fristen({ 'profil/einsatzleiter': { m: { objekte: [o('s', 'schicht', 'offen', '24.12.2026, 06:00 Uhr', { stunden: 8 }), o('p', 'person', 'offen', '23.12.2026')] } }, fuhrpark: { m: { objekte: [o('f', 'fahrzeug', 'ok', '23.12.2026', { bedingungen: [{ name: 'TÜV bis 22.12.2026' }] })] } }, qm: { fehler: 'x' } }).map((x) => [x[0], x[1], x[5]])).toEqual([['2026-12-22', 'fuhrpark', 'f'], ['2026-12-24', 'einsatzleitung', 's']])
   })
@@ -34,6 +38,10 @@ describe('planspielFassung · direkt · rest (D2)', () => {
   it('wer ist dran: die Hand des laufenden Vorgangs, sonst die Vertretung, ohne DRAN das zuständige Profil', () => {
     const FAELLE = [{ id: 'a', titel: 'A', ort: 'fuhrpark', zustaendig: 'fuhrpark', ablauf: { vorgang: 'k1' } }, { id: 'b', titel: 'B', ort: 'qm', zustaendig: 'qm' }], DRAN = { vorgaenge: [{ id: 'k1', dran: 'material' }], vertretung: null, verdeckt: [] }
     expect(restForm({ ...basis, FAELLE }).f.map((q) => q.wer)).toEqual(['fp', 'qm']); const f = restForm({ ...basis, FAELLE, DRAN }).f; expect(f.map((q) => q.wer)).toEqual(['ma', 'qm']); expect(f[0].p).toEqual(expect.arrayContaining(['gf', 'ma', 'fp']))
+  })
+  it('eine Korrektur bringt beide Werte mit; ohne gelesenen Verlauf fehlt das Zeichen dafür', () => {
+    const d = restForm({ ...basis, VERLAUF: { ereignisse: [V.ereignisse[0], { ...V.ereignisse[1], korrektur: { was: 'Uhrzeit', alt: '06:00–14:30', neu: '07:00–15:30', spaet: 2 } }] } })
+    expect(d.kor).toBe(1); expect(d.e[0]).toHaveLength(9); expect(d.e[1][9]).toEqual(['Uhrzeit', '06:00–14:30', '07:00–15:30', 2]); expect(restForm({ ...basis, VERLAUF: null })).not.toHaveProperty('kor')
   })
   it('kein Betrag in D2 und Z_ged außer mit dem Recht der App auf Beträge ; ein unbekanntes Profil hat kein Recht', () => {
     const z = (einheit, wert, text) => ['Wert', 'Satz', 'Regeln', 'zahl', wert, text, einheit, 777, 7770, 77, [[777, '777 €', 0]], 'Standard', '', 777, 1, '', [[777, 'x', '', [], 777]], '']

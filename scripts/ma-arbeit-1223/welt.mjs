@@ -34,6 +34,8 @@ export const ma1Welt = async (db) => {
   const nk = (await db.query("select 1 from public.app_state where key = 'state:notifv2'")).rows.length ? await hol("state:notifv2") : [];
   nk.push({ id: "ma1-ersatz", created_at: eben, prioritaet: "wichtig", an: "ma:" + E.id, typ: "schicht_bestaetigung", titel: "Ersatzschicht — bitte bestätigen", text: "Du bist als Ersatz für eine Schicht eingeplant. Bitte bestätige sie.", ziel: { tab: "plan", weekTag: tag, block: 3, tag: 4 }, gelesen: false });
   await setz("state:notifv2", nk);
+  // comme en production : la cloche vit dans la table, où le serveur réécrit titre et texte entre collègues (constat MA-RECETTE)
+  await db.query("update public.app_config set value = value || '{\"notifications\":\"tables\",\"notifications:kv\":\"aus\",\"chat:bilanz\":\"server\"}'::jsonb where key = 'read_from'");
   const sp = (await db.query("select value from public.app_config where key = 'kv_spiegel'")).rows[0], fehler = [];
   for (const k of Object.keys((sp && sp.value) || {})) await db.query("select public.kv_spiegel_angleichen($1, true)", [k]).catch((e) => fehler.push(k + ": " + e.message.slice(0, 80)));
   return `ma1Welt (Posten ${pi}, Plan ${JSON.stringify(erg).slice(0, 80)}) : ${Object.values(WER).join(", ")}${fehler.length ? " — Fehler: " + fehler.join(" | ") : ""}`;

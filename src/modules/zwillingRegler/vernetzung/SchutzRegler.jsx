@@ -10,7 +10,7 @@
 import { useEffect, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { schutzReglerLaden } from "../../../lib/vernetzung/leser.js"; import "../../../lib/vernetzung/leserRpc.js";   // C21 : l'appel serveur par défaut
-import { PLAFOND_NAME, SCHUTZ_FEHLER } from "./schutzText.js";
+import { PLAFOND_NAME, SCHUTZ_FEHLER } from "./schutzText.js"; import { nurAnsehen } from "../../../lib/planspielRecht1223.js"; import NurAnsehen from "../NurAnsehen.jsx"; const fehlerWort = (c) => (c === "42501" ? nurAnsehen(SCHUTZ_FEHLER[c]) : SCHUTZ_FEHLER[c]);
 
 const GRUND_MIN = 3;
 const GRUND_MAX = 300;
@@ -35,14 +35,14 @@ export default function SchutzRegler({ porten = null }) {
   const holen = async () => { setD(await lesen()); };
   useEffect(() => { let weg = false; lesen().then((r) => { if (!weg) setD(r); }); return () => { weg = true; }; }, []);   // eslint-disable-line react-hooks/exhaustive-deps
   if (!d) return <p className="zrg-leer" role="status">{tt("Wird geladen …")}</p>;
-  if (d.fehler) return <p className="zrg-meldung" data-ton="fehler" role="alert">{tt(SCHUTZ_FEHLER[d.code] || "Nicht geladen — bitte erneut versuchen.")}</p>;
+  if (d.fehler) return <p className="zrg-meldung" data-ton="fehler" role="alert">{tt(fehlerWort(d.code) || "Nicht geladen — bitte erneut versuchen.")}</p>;
   const zeilen = Array.isArray(d.zeilen) ? d.zeilen : [];
   const plafonds = zeilen.filter((z) => z.leser);
   const inventar = zeilen.filter((z) => !z.leser);
   const grundOk = grund.trim().length >= GRUND_MIN && grund.trim().length <= GRUND_MAX;
   const stellen = async (z, n) => {
     const r = await setzen({ p_id: z.id, p_wert: n, p_grund: grund.trim() });
-    if (r && r.fehler) { setMeldung({ fehler: true, text: SCHUTZ_FEHLER[r.code] || "Nicht gespeichert — bitte erneut versuchen." }); return; }
+    if (r && r.fehler) { setMeldung({ fehler: true, text: fehlerWort(r.code) || "Nicht gespeichert — bitte erneut versuchen." }); return; }
     setMeldung({ fehler: false, text: `${PLAFOND_NAME[z.id] || z.id}: Stufe ${n}` });
     setGrund("");
     await holen();
@@ -68,7 +68,7 @@ export default function SchutzRegler({ porten = null }) {
     <section className="zrg-block" aria-label={tt("Schutz als Regler")} data-vernetzung="schutz">
       <h3>{tt("Schutz als Regler")}</h3>
       <p className="zrg-hinweis">{tt("Jeder Schutz hat eine Obergrenze. Standard ist der Wert von heute. Ändern nur mit Grund; jede Änderung steht im Verlauf.")}</p>
-      {d.darf ? <input className="zrg-eingabe" type="text" value={grund} onChange={(e) => setGrund(e.target.value)} maxLength={GRUND_MAX} placeholder={tt("Grund (Pflicht)")} aria-label={tt("Grund")} /> : null}
+      {d.darf ? <input className="zrg-eingabe" type="text" value={grund} onChange={(e) => setGrund(e.target.value)} maxLength={GRUND_MAX} placeholder={tt("Grund (Pflicht)")} aria-label={tt("Grund")} /> : <NurAnsehen klasse="zrg-hinweis" />}
       {meldung ? <p className="zrg-meldung" data-ton={meldung.fehler ? "fehler" : "ok"} role="status">{tt(meldung.text)}</p> : null}
       <ul className="zrg-liste">{plafonds.map(zeile)}</ul>
       <button type="button" className="zrg-chip" aria-expanded={alle} onClick={() => setAlle(!alle)}>{alle ? tt("Weitere Schutz-Stellen ausblenden") : `${tt("Weitere Schutz-Stellen")} (${inventar.length})`}</button>

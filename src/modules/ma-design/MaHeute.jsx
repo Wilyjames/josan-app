@@ -32,7 +32,7 @@ import { useHeuteAufgaben } from "../maHeute/aufgabenQuellen.js"; import { zeitB
 import { useMaBaustellen, useSchichtUnread } from "../chat/hooks.js";
 import { useSonstigeAntraege } from "../antraege/hooks.js";
 import { puenktlichkeitInfo, checkinTagFehler } from "../antraege/logic.js";
-import { checkinAusfuehren } from "../maHeute/checkin.js"; import { tagesStand, anwesenZeile, anwesenMerken } from "../maHeute/tagesStand.js";   // MA-1 23.12
+import { checkinAusfuehren } from "../maHeute/checkin.js"; import { tagesStand, anwesenZeile, anwesenMerken } from "../maHeute/tagesStand.js"; import FeierabendHeute from "./FeierabendHeute.jsx"; import { vorOrtZuFrueh } from "../maHeute/vorOrtAb.js";   // MA-1 23.12
 import { anschlaegeRepository, ANSCHLAEGE_QK, LESUNGEN_QK } from "../anschlaege/repository.js";
 import { aushaengeZuBestaetigen, alleAnschlaege } from "../anschlaege/logic.js";
 import { autorAnzeige } from "../anschlaege/autorAnzeige.js";
@@ -90,7 +90,7 @@ export function Ring({ erledigt = 0, gesamt = 0, prozent = 0 }) {
 function CheckinKnopf({ me, schicht, nurLesen, toast, phase, jetzt = null, anwesen = null }) {
   const sa = useSonstigeAntraege();
   const ci = (sa.checkins || []).find((c) => c.zuweisungRef === schicht.ref) || null;
-  if (ci) {
+  if (ci && (tagesStand({ anw: anwesenZeile(anwesen, { id: schicht.id, name: (me && me.name) || "", maId: (me && me.id) || "" }), checkin: ci }) || {}).st !== "feierabend") {
     const p = puenktlichkeitInfo(ci.stufe);
     return <span className="mx-btn here" data-anker="heute.checkin.ok" role="status"><Ic n="check" />{tt("Vor Ort seit")} {uhr(ci.am)} · {tt(p.label)}</span>;
   } const st = tagesStand({ anw: anwesenZeile(anwesen, { id: schicht.id, name: (me && me.name) || "", maId: (me && me.id) || "" }) }); if (st && st.st !== "unterwegs") return <span className="mx-btn here" data-anker="heute.checkin.plan" role="status"><Ic n="check" />{tt(st.st === "feierabend" ? "Feierabend" : "Vor Ort seit")} {uhr(st.ts)}</span>;   /* MA-1 (23.12) : « Vor Ort » ou « Feierabend » dit au Plan vaut ici aussi — Heute ne redemande pas « Ich bin vor Ort ». */
@@ -98,12 +98,12 @@ function CheckinKnopf({ me, schicht, nurLesen, toast, phase, jetzt = null, anwes
   // 11.11.2026 · zéro rouge : une Schicht d'HIER finie (vortag) garde le bouton grisé avec son motif — le refus se lit, il ne disparaît pas.
   if (nurLesen || (phase === "nach" && !schicht.vortag)) return null;
   const tagFehler = checkinTagFehler(schicht.dd, jetzt instanceof Date && !isNaN(jetzt) ? jetzt : new Date(), { von: schicht.von, bis: schicht.bis });   // X3 (corr-antraege 7a7de5daf2) : la nuit d'hier pointe jusqu'à sa fin
-  return <button type="button" className="mx-btn gold" data-anker="heute.checkin" disabled={!!tagFehler || sa.laedt}
+  const frueh = tagFehler ? null : vorOrtZuFrueh(schicht.startIso, jetzt instanceof Date && !isNaN(jetzt) ? jetzt : new Date()); return frueh ? <span className="mx-btn here" data-anker="heute.checkin.frueh" role="status">{tt(frueh.text)}</span> : <button type="button" className="mx-btn gold" data-anker="heute.checkin" disabled={!!tagFehler || sa.laedt}
     title={tagFehler ? tt(tagFehler) : (sa.laedt ? tt("Wird geladen") : undefined)}
     onClick={() => checkinAusfuehren({ sa, me, schicht, nurLesen, tagFehler, toast })}>📍 {tt("Ich bin vor Ort")}</button>;
 }
 
-export function HeldSchicht({ schicht, jetzt, me, nurLesen = false, toast = null, zuUnterschrift = null, zuWartet = 0, onUnterschrift = null, onFahrgemeinschaft = null, onChat = null, fgText = "", anr = "", anwesen = null }) {
+export function HeldSchicht({ schicht, jetzt, me, nurLesen = false, toast = null, zuUnterschrift = null, zuWartet = 0, onUnterschrift = null, onFahrgemeinschaft = null, onChat = null, fgText = "", anr = "", anwesen = null, mutiereAnwesen = null, wochen = [] }) {
   const ph = schichtPhase(schicht, jetzt);
   const kick = ph.phase === "vor" ? (ph.minuten != null && ph.minuten <= 180 ? `${tt("Beginn in")} ${dauer(ph.minuten)}` : tt("Heute im Einsatz"))
     : ph.phase === "laeuft" ? `${tt("Läuft")} · ${tt("noch")} ${dauer(ph.minuten || 0)}` : tt("Schicht beendet");
@@ -127,7 +127,7 @@ export function HeldSchicht({ schicht, jetzt, me, nurLesen = false, toast = null
         {ph.phase === "nach" && typeof zuUnterschrift === "number" ? (zuUnterschrift > 0
           ? (onUnterschrift ? <button type="button" className="mx-btn gold" data-anker="heute.zur-unterschrift" onClick={onUnterschrift}><Ic n="pen" />{tt("Zur Unterschrift")} · {zuUnterschrift}</button> : null)
 : zuWartet > 0 ? null   /* AUDIT2-1113 A2-ma-18 : sa signature reste due (zone « wartet ») — pas de coche verte */           : <span className="mx-btn here" data-anker="heute.zur-unterschrift"><Ic n="check" />{tt("Alles unterschrieben")}</span>) : null}
-        {ph.phase !== "nach" || schicht.vortag ? <CheckinKnopf me={me} schicht={schicht} nurLesen={nurLesen} toast={toast} phase={ph.phase} jetzt={jetzt} anwesen={anwesen} /> : null}
+        {ph.phase !== "nach" || schicht.vortag ? <CheckinKnopf me={me} schicht={schicht} nurLesen={nurLesen} toast={toast} phase={ph.phase} jetzt={jetzt} anwesen={anwesen} /> : null}<FeierabendHeute me={me} schicht={schicht} phase={ph.phase} nurLesen={nurLesen} toast={toast} anwesen={anwesen} mutiereAnwesen={mutiereAnwesen} wochen={wochen} />
         {route && ph.phase !== "nach" ? <a className="mx-btn glass" data-anker="heute.route" href={route} target="_blank" rel="noreferrer"><Ic n="route" />{tt("Route")}</a> : null}
         {/* Téléphone, vor : check-in + Route, puis le Chat seul sur la ligne suivante (heute-vor.png) ;
             läuft : « Vor Ort seit » prend toute la rangée, Route + Chat la suivante — le saut est caché (.here~.mx-brk,
@@ -450,7 +450,7 @@ export default function MaHeute({ q, name = "", jetzt = null, basis = [], basisG
   const ph = s0 ? schichtPhase(s0, zeit) : null;
   // Le Zusatz brut d'un Einsatz (Einweisung : art, zeit, ort, akteur) et les stammdaten (PSA par fonction).
   const zusatzFuer = useCallback((e) => (daten ? zusatzDerSchicht(daten, e) : null), [daten]);
-  const quellen = { basis, me: q && q.me, name, sd: daten ? daten.stammdaten || null : null, zusatzFuer, verf: q && q.verf, psaq: q && q.psaq, anwesen: q && q.anwesen, heute, mappe: q && q.mappe, istSakra: q && q.istSakra,
+  const quellen = { basis, ist: (q && q.ist) || null, me: q && q.me, name, sd: daten ? daten.stammdaten || null : null, zusatzFuer, verf: q && q.verf, psaq: q && q.psaq, anwesen: q && q.anwesen, heute, mappe: q && q.mappe, istSakra: q && q.istSakra,
     jetzt: zeit, onTab: q && q.onTab, onSchicht: q && q.onSchicht, onProfil: q && q.onProfil, onAushaenge, onTeamGruppe: (q && q.onTeamGruppe) || null, basisGelesen, nurLesen: !!(q && q.nurLesen) };
   const A = useHeuteAufgaben(quellen);
   const { liste: alle, erledigt, gelesen } = V.aufgaben || A;
@@ -488,7 +488,7 @@ const zuWartetN = zurUnterschrift && zurUnterschrift.gemessen ? zurUnterschrift.
   const jetztZeile = null;
   const stand = maEinfachAn() && !nurLesen ? <DeinStandKette q={q} name={name} zeit={zeit} lage={lage} zurUnterschrift={zurUnterschrift} aushaenge={aushaengeListe} fgListe={fgQ.isSuccess ? fgQ.data || [] : undefined} jetzt={jetztZeile} nurLesen={nurLesen} offen={{ liste, gelesen }} /> : null;   // HF5 bis (13.12) : sa chaîne (concept ch. 6) + la seule prochaine action ; `offen` (planspiel:ville_terrain_1222) : la même liste que « Noch offen », lue seulement clé AN
   const heldKern = s0
-    ? <HeldSchicht schicht={s0} jetzt={zeit} me={q.me} nurLesen={nurLesen} toast={q.toast} anwesen={q.anwesen} zuUnterschrift={zurUnterschrift && zurUnterschrift.gemessen && zurUnterschrift.liste.length ? zuListe.length : null /* MA-1 : aucun document → on ne dit pas « Alles unterschrieben » */} zuWartet={zuWartetN}
+    ? <HeldSchicht schicht={s0} jetzt={zeit} me={q.me} nurLesen={nurLesen} toast={q.toast} anwesen={q.anwesen} mutiereAnwesen={q.mutiereAnwesen} wochen={(q.data && q.data.weeks) || []} zuUnterschrift={zurUnterschrift && zurUnterschrift.gemessen && zurUnterschrift.liste.length ? zuListe.length : null /* MA-1 : aucun document → on ne dit pas « Alles unterschrieben » */} zuWartet={zuWartetN}
       onUnterschrift={zuZeigen} onFahrgemeinschaft={q.onSchicht} onChat={q.onChat ? () => q.onChat(s0) : null} fgText={fgText} anr={ms && ms.einsatz ? ms.einsatz.anr : ""} />
     : <HeldFrei jetzt={zeit} naechste={naechste} onPlan={onPlan}
       fristHeute={fristHeuteZahl({ aufgaben: liste, fuerDich: null, gelesen, jetzt: zeit })} />;

@@ -28,7 +28,7 @@ export const QUER = Object.freeze({
     { glied: 4, art: "hilft", warum: "Ohne Fahrzeug, Material und Bett wird die Schicht nicht durchgeführt." },
     { bedingung: "kraftstoff", art: "belastet", warum: "Unterkunft oder Tankgeld: die eine Entscheidung ändert die andere." },
   ],
-  konformitaet: [{ glied: 4, art: "hilft", warum: "Eine Person ohne Nachweis oder Einweisung darf nicht arbeiten." }],
+  konformitaet: [{ glied: 4, art: "hilft", warum: "Eine Person ohne Einweisung darf nicht arbeiten, ohne gültigen Nachweis nur dann nicht, wenn die Sperre dafür eingeschaltet ist." }],
   terrain: [{ glied: 5, art: "hilft", warum: "Was auf der Baustelle festgehalten ist, kann nachgewiesen werden." }],
   leistung: [{ glied: 7, art: "hilft", warum: "Ein versendeter Nachweis wird zur Bilanz." }],
   geld: [{ glied: 7, art: "hilft", warum: "Geld, das freigegeben oder nachgetragen ist, schließt die Bilanz." }, { glied: 1, art: "hilft", warum: "Ein Nachtrag vergrößert die Hülle." }],

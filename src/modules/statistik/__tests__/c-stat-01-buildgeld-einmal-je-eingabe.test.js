@@ -31,8 +31,8 @@ vi.mock("react", async () => {
     const wert = fn(); R.slots[n] = { deps, wert }; return wert;
   };
   const useState = (init) => [typeof init === "function" ? init() : init, () => {}];
-  const useEffect = () => {};
-  return { ...echt, default: { ...echt.default, useMemo, useState, useEffect }, useMemo, useState, useEffect };
+  const useEffect = () => {}; const useSyncExternalStore = (_, lesen) => lesen();   // lib/automatikTor.js lit sa porte par là
+  return { ...echt, default: { ...echt.default, useMemo, useState, useEffect, useSyncExternalStore }, useMemo, useState, useEffect, useSyncExternalStore };
 });
 const Q = { daten: new Map() };
 vi.mock("@tanstack/react-query", async () => {
@@ -66,7 +66,8 @@ beforeAll(() => {
   Q.daten.set(JSON.stringify(FIRMEN_QUELLEN_QK), { data: { antraege: [], schulungen: [], buero: [], bueroKonfig: {}, azk: null }, isLoading: false });
 });
 afterAll(() => vi.useRealTimers());
-beforeEach(() => { R.slots = []; zaehler.n = 0; ST.wert = stNeu(); });
+const { _merkVergessen } = await import("../../../lib/merkPlaetze1223.js");   // 23.12 : buildGeld se partage aussi ENTRE les écrans ; chaque cas part sans mémoire
+beforeEach(() => { _merkVergessen(); R.slots = []; zaehler.n = 0; ST.wert = stNeu(); });
 
 const hookRentab = useRentabilitaet, hookErgebnisse = useFirmenErgebnisse;   // joués comme des fonctions (voir l'en-tête) : pas des hooks de composant
 const rentab = (st, mehr) => { neuerLauf(); return hookRentab({ ...W, st, ksAnfragen: [], periode: "monat", anker: ANKER, sortBy: "gewinn", ablegen: false, ...mehr }); };

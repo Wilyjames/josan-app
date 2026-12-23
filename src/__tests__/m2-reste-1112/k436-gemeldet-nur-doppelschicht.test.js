@@ -41,6 +41,8 @@ export function treffer(text) {
 
 const AUTRE_SENS = "autre « gemeldet » : quantités du LN, compteur de cloches ou booléen — pas la cellule du plan";
 const ERLAUBT = {
+  //  Entrée du 23.12 (S2-HANDELN) : tauschPlaetze cherche la place d'une personne ; les DEUX colonnes sont lues à égalité, jamais une indication fondée sur « gemeldet » seul.
+  "src/lib/assistent/planTausch.js": [1, "tauschPlaetze : à qui est la case (gemeldet → maId, et la personne de la case entière) — identité, pas une indication"],
   "src/components/UnterwegsLeiste.jsx": [2, "compteur de notifications envoyées (number)"],
   "src/legacy/App.jsx": [7, "2 × Doppelschicht (dayCount, la seule exception admise) ; 3 × « vorher » du Verlauf d'une écriture de la colonne gemeldet ; 2 × le champ de saisie « gemeldet als » lui-même"],
   "src/lib/assistent/planTuer.js": [1, "« vorher » du Verlauf d'une écriture de la colonne"],

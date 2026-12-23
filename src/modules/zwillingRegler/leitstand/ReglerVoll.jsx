@@ -28,7 +28,7 @@ import { HebelRejeu } from "../q6/HebelRejeu.jsx";
 import FristDurchspielen from "../q1Konzept/FristDurchspielen.jsx";   // Q1 #68 (zwilling:q1_konzept_1213) : l'effet avant « Speichern » ; AUS : rien
 import { zielOhneHebelGrund } from "./ziele.js";   // Q1 #22 (zwilling:q1_konzept_1213) : pas d'objectif sans levier ; AUS : null
 import { FRISTEN_KATALOG } from "./fristenWirken.js";
-import { GliederVoll, VergleichVoll } from "./ReglerF2b.jsx";
+import { GliederVoll, VergleichVoll } from "./ReglerF2b.jsx"; import { nurAnsehen, planspielRechteAn } from "../../../lib/planspielRecht1223.js"; import NurAnsehen from "../NurAnsehen.jsx";
 
 const zahl = (x) => (x == null ? "—" : new Intl.NumberFormat("de-DE", { maximumFractionDigits: 1 }).format(x));
 const profilName = (p) => DROLE_LABEL[p] || p;
@@ -69,7 +69,7 @@ export function FristenTab({ daten, P, melden, neu, start = null }) {
   const wertOk = wert !== "" && Number.isFinite(n) && n > 0 && n <= 3650;
   const refOk = portee === "firma" || String(ref).trim().length > 0;
   const elOk = /^[A-Za-z0-9_#:.-]{1,120}$/.test(element.trim());
-  const grund = !darf ? "Nur die Leitung stellt Fristen ein." : !elOk ? "Zuerst ein Element wählen oder eingeben." : !refOk ? "Zuerst Profil oder Projekt wählen." : zielOhneHebelGrund(art, element.trim()) || (!wertOk ? "Bitte einen Wert über 0 eingeben." : null);   // Q1 #22 : AUS → null, la chaîne d'hier
+  const grund = !darf ? nurAnsehen("Nur die Leitung stellt Fristen ein.") : !elOk ? "Zuerst ein Element wählen oder eingeben." : !refOk ? "Zuerst Profil oder Projekt wählen." : zielOhneHebelGrund(art, element.trim()) || (!wertOk ? "Bitte einen Wert über 0 eingeben." : null);   // Q1 #22 : AUS → null, la chaîne d'hier
   const setzen = async (w) => {
     setLaeuft(true);
     try {
@@ -115,10 +115,10 @@ export function FristenTab({ daten, P, melden, neu, start = null }) {
         </div>{q2An() ? <FristRejeu key={`${art}:${element}:${einheit}:${wertOk ? n : ""}`} art={art} element={element} einheit={einheit} neu={wertOk ? n : null} fristen={liste} rpc={P && P.fristRejeu ? P.fristRejeu : null} /> : null}
         <FristDurchspielen art={art} element={element} wert={wertOk ? n : null} P={P} />
         {darf && elOk && refOk && zielOhneHebelGrund(art, element.trim()) ? <p className="zrg-hinweis" role="note" data-ton="warn">{tt(zielOhneHebelGrund(art, element.trim()))}</p> : null}
-        <div className="zrg-reihe">
-          <button type="button" className="zrg-knopf" disabled={laeuft || !darf || !elOk || !refOk} title={!darf ? tt("Nur die Leitung stellt Fristen ein.") : !elOk || !refOk ? tt(grund) : undefined} onClick={() => setzen(null)}>{tt("Entfernen")}</button>
+        {!darf && planspielRechteAn() ? <NurAnsehen klasse="zrg-hinweis" /> : <div className="zrg-reihe">
+          <button type="button" className="zrg-knopf" disabled={laeuft || !darf || !elOk || !refOk} title={!darf ? tt(nurAnsehen("Nur die Leitung stellt Fristen ein.")) : !elOk || !refOk ? tt(grund) : undefined} onClick={() => setzen(null)}>{tt("Entfernen")}</button>
           <button type="button" className="zrg-knopf" data-haupt="" data-geste="frist-speichern" disabled={laeuft || !!grund} title={grund && !laeuft ? tt(grund) : undefined} onClick={() => setzen(n)}>{tt("Speichern")}</button>
-        </div>
+        </div>}
       </section>
     </>
   );

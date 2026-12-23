@@ -478,7 +478,7 @@ describe("règle « erledigt » (propriétaire 03.12) : réglé → sort du « �
     const [afNach, erlNach] = teile(nach.sicht("fehlend"));
     expect(afNach).not.toContain(`data-boxkarte="${box}"`);
     expect(erlNach).toContain(`data-boxkarte="${box}"`);
-    expect(nach.z.fehlend).toBe(vor.z.fehlend - 1);
+    expect(nach.z.fehlend).toBe(vor.z.fehlend - 4);   // S5 23.12 : la pastille compte les Schichten finies sans LN (le nombre du menu), pas les boxes : cette box en portait quatre
     // reprise (Zuordnung aufheben) : la box redevient sans LN → elle revient
     const zurueck = welt({});
     expect(teile(zurueck.sicht("fehlend"))[0]).toContain(`data-boxkarte="${box}"`);

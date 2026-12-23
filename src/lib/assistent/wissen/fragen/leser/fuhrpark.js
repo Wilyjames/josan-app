@@ -1,0 +1,111 @@
+// JOSAN · Fragen des Katalogs : FUHRPARK (fz-f1 … fz-f7). Les calculs sont ceux du module (fahrzeugFrei, halterAbweichung, wartungFaellig, fuehrerscheinStatus, effizienzDatenJeFahrzeug, mitarbeiterFuerFahrzeugAm).
+import { statusInfo, fahrzeugNutzungssperre, wartungFaellig, tuevWartungInfo, fuehrerscheinStatus, mitarbeiterFuerFahrzeugAm, panneStatusInfo } from "../../../../../modules/fuhrpark/logic.js";
+import { fahrzeugFrei } from "../../../../../modules/fuhrpark/planBedarf.js";
+import { halterAbweichung } from "../../../../../modules/fuhrpark/fahrzeugAkte.js";
+import { ohneUebergabeGlocken, planEinsaetze, OHNE_UEBERGABE_PRAEFIX } from "../../../../../modules/fuhrpark/akteLot2.js";
+import { effizienzDatenJeFahrzeug } from "../../../../../modules/fuhrpark/effizienz.js";
+import { satz, zahlWort, zeitraum, inZeit, istPerson, datum, spanne, tagVon, monatWort, txt, lebt, aktive, nameVon, plusTage, euro, naechsteSchicht } from "../werkzeug.js";
+
+const gleich = (a, b) => !!txt(a) && txt(a).toLowerCase() === txt(b).toLowerCase();
+const fzName = (v) => { const n = txt(v && (v.name || [v.marke, v.modell].filter(Boolean).join(" "))); return txt(v && v.kennzeichen) ? `${txt(v.kennzeichen)}${n ? ` (${n})` : ""}` : n || "Fahrzeug ohne Kennzeichen"; };
+const istFz = (x, v) => !x.f.fahrzeug || [v.kennzeichen, v.name, [v.marke, v.modell].filter(Boolean).join(" ")].some((n) => gleich(n, x.f.fahrzeug));
+const wagen = (x) => x.q.fuhrpark.fahrzeuge.filter((v) => lebt(v) && istFz(x, v));
+const mittag = (iso) => new Date(`${iso}T12:00:00`);
+const tageWort = (t) => (t < 0 ? `seit ${zahlWort(-t, "Tag", "Tagen")} abgelaufen` : t === 0 ? "läuft heute ab" : `noch ${zahlWort(t, "Tag", "Tage")}`);
+/** « in den nächsten 30 Tagen » ou la période dite ; null = la règle d'alerte du module (60 jours). */
+const frist = (x) => (x.f.zeit.tage ? { von: x.heute, bis: plusTage(x.heute, x.f.zeit.tage), wort: `in den nächsten ${x.f.zeit.tage} Tagen` } : x.f.zeit.genannt ? { ...zeitraum(x.f), wort: `im Zeitraum ${zeitraum(x.f).wort}` } : null);
+/** Le conducteur attribué ce jour-là : la Zuordnung datée, sinon la fiche (la règle de fahrzeugFrei). */
+const fahrerAm = (x, v, iso) => { const z = mitarbeiterFuerFahrzeugAm(x.q.fuhrpark.zuordnungen, v.id, iso); return txt(z ? z.mitarbeiterId : v.mitarbeiterId); };
+function fahrerSpannen(x, v, z) {
+  const out = [];
+  for (let t = z.von; t <= z.bis; t = plusTage(t, 1)) { const id = fahrerAm(x, v, t), l = out[out.length - 1]; if (l && l.id === id) l.bis = t; else out.push({ id, von: t, bis: t }); }
+  return out.filter((s) => s.id);
+}
+
+export const FUHRPARK = {
+  "fz-f1": {
+    titel: "Freie Fahrzeuge", quelle: "Fuhrpark (Zuordnungen, Status, TÜV)", braucht: ["fuhrpark", "stammdaten"],
+    leser(x) {
+      const z = zeitraum(x.f, "tag"), ziel = { view: "fzzuord" }, alle = wagen(x), frei = [], nicht = [];
+      for (const v of alle) {
+        const sperre = ["werkstatt", "stillgelegt"].includes(v.status) ? statusInfo(v.status).label : fahrzeugNutzungssperre(v, mittag(z.bis)) ? "TÜV abgelaufen" : "";
+        if (sperre) nicht.push({ v, warum: sperre });
+        else if (fahrzeugFrei({ fahrzeug: v, zuordnungen: x.q.fuhrpark.zuordnungen, von: z.von, bis: z.bis })) frei.push(v);
+        else { const s = fahrerSpannen(x, v, z); nicht.push({ v, warum: `bei ${[...new Set(s.map((a) => nameVon(x, a.id)))].join(", ")}` }); }
+      }
+      if (!alle.length) return satz("Im Fuhrpark ist kein Fahrzeug angelegt.", [], { ziel });
+      return satz(x.f.fahrzeug && alle.length === 1 ? `${z.wort}: ${fzName(alle[0])} ist ${frei.length ? "frei" : `nicht frei (${nicht[0].warum})`}.` : `${z.wort}: ${frei.length ? zahlWort(frei.length, "Fahrzeug ist", "Fahrzeuge sind") : "Kein Fahrzeug ist"} frei.`,
+        x.f.fahrzeug ? [] : [...frei.map((v) => ({ text: `Frei: ${fzName(v)}`, ziel })), ...nicht.map((n) => ({ text: `Nicht frei: ${fzName(n.v)}, ${n.warum}`, ziel }))], { ziel, max: 20 });
+    },
+  },
+  "fz-f2": {
+    titel: "Übergabe-Protokolle", quelle: "Fuhrpark (Zuordnungen und Protokolle), Wochenplan (Fahrten von heute)", braucht: ["fuhrpark", "plan", "stammdaten"],
+    leser(x) {
+      const q = x.q.fuhrpark, ziel = { view: "fzprotokoll" }, da = wagen(x);
+      const ids = new Set(ohneUebergabeGlocken({ fahrzeuge: da, protokolle: q.protokolle, zuordnungen: q.zuordnungen, einsaetze: planEinsaetze({ weeks: x.weeks, stammdaten: x.sd }), mitarbeiter: x.leute, tag: x.heute, jetzt: x.jetzt.getTime() }).soll.map((s) => s.slice(OHNE_UEBERGABE_PRAEFIX.length)));
+      const fehlt = da.filter((v) => ids.has(`${v.id}:${x.heute}`));
+      const anders = da.filter((v) => v.status !== "stillgelegt" && !fehlt.includes(v)).map((v) => ({ v, a: halterAbweichung(v, q.protokolle, (id) => nameVon(x, id)) })).filter((e) => e.a);
+      return satz(`${fehlt.length ? `Bei ${zahlWort(fehlt.length, "Fahrzeug", "Fahrzeugen")} fehlt das Übergabe-Protokoll` : "Es fehlt kein Übergabe-Protokoll"}${anders.length ? `, bei ${anders.length} ${anders.length === 1 ? "passt" : "passen"} Protokoll und Zuordnung nicht zusammen` : ""}.`,
+        [...fehlt.map((v) => ({ text: `${fzName(v)}: ${txt(v.mitarbeiterId) ? `bei ${nameVon(x, v.mitarbeiterId)}, ohne Protokoll` : "fährt heute laut Plan, ohne Protokoll"}`, ziel })), ...anders.map((e) => ({ text: `${fzName(e.v)}: ${e.a.text}`, ziel }))], { ziel });
+    },
+  },
+  "fz-f3": {
+    titel: "TÜV", quelle: "Fuhrpark (TÜV-Termine)", braucht: ["fuhrpark"],
+    leser(x) {
+      const ziel = { view: "fzwartung" }, alle = wagen(x), z = frist(x);
+      if (x.f.fahrzeug && alle.length === 1) { const v = alle[0], t = tuevWartungInfo(v.tuevBis, x.jetzt); return satz(t ? `${fzName(v)}: Der TÜV ${t.tage < 0 ? `ist am ${datum(v.tuevBis)} abgelaufen` : `gilt bis ${datum(v.tuevBis)} (${tageWort(t.tage)})`}.` : `${fzName(v)}: Es ist kein TÜV-Termin eingetragen.`, [], { ziel }); }
+      const faellig = z ? alle.map((v) => ({ fahrzeug: v, tuev: tuevWartungInfo(v.tuevBis, x.jetzt) })).filter((e) => e.tuev && (e.tuev.tage < 0 || inZeit(e.fahrzeug.tuevBis, z))).sort((a, b) => a.tuev.tage - b.tuev.tage) : wartungFaellig(alle, x.jetzt);
+      const weg = faellig.filter((e) => e.tuev.tage < 0), bald = faellig.filter((e) => e.tuev.tage >= 0), ohne = alle.filter((v) => v.status !== "stillgelegt" && !tuevWartungInfo(v.tuevBis, x.jetzt)).length;
+      return satz(`${bald.length ? `Bei ${zahlWort(bald.length, "Fahrzeug", "Fahrzeugen")} läuft` : "Bei keinem Fahrzeug läuft"} der TÜV ${z ? z.wort : "in den nächsten 60 Tagen"} ab${weg.length ? `, bei ${weg.length} ist er schon abgelaufen` : ""}.`,
+        [...weg, ...bald].map((e) => ({ text: `${fzName(e.fahrzeug)}: bis ${datum(e.fahrzeug.tuevBis)} (${tageWort(e.tuev.tage)})${e.fahrzeug.status === "stillgelegt" ? ", stillgelegt" : ""}`, ziel })), { ziel, ...(ohne ? { grenze: `Bei ${zahlWort(ohne, "Fahrzeug", "Fahrzeugen")} ist kein TÜV-Termin eingetragen.` } : {}) });
+    },
+  },
+  "fz-f4": {
+    titel: "Führerscheine", quelle: "Fuhrpark (Führerscheine der Mitarbeiter)", braucht: ["fuhrpark", "stammdaten"], gern: ["plan"],
+    leser(x) {
+      const ziel = { view: "fzfuehrerschein" }, z = frist(x), F = x.q.fuhrpark.fuehrerscheine;
+      const alle = aktive(x).filter((m) => istPerson(x, m.name, m.id)).map((m) => ({ m, bis: (F[m.id] || {}).gueltigBis, s: fuehrerscheinStatus(F[m.id], x.jetzt) }));
+      if (x.f.person && alle.length === 1) { const { m, bis, s } = alle[0]; return satz(s.status === "fehlt" ? `${m.name}: Es ist kein Führerschein eingetragen.` : `${m.name}: Der Führerschein ${s.status === "abgelaufen" ? `ist am ${datum(bis)} abgelaufen` : bis ? `gilt bis ${datum(bis)}` : "ist eingetragen, ohne Ablaufdatum"}.`, [], { ziel }); }
+      const weg = alle.filter((e) => e.s.status === "abgelaufen"), bald = alle.filter((e) => (z ? e.s.status !== "fehlt" && e.s.status !== "abgelaufen" && inZeit(e.bis, z) : e.s.status === "laeuft_ab"));
+      const naechste = (e) => { const s = naechsteSchicht(x, e.m.name, e.m.id); return s ? `, nächste Schicht ${datum(s.iso)}${txt(s.baustelle) ? `, ${txt(s.baustelle)}` : ""}` : ""; };
+      const ohne = alle.filter((e) => e.s.status === "fehlt").length, offen = alle.filter((e) => e.s.status !== "fehlt" && !e.bis).length, nach = (a, b) => txt(a.bis).localeCompare(txt(b.bis));
+      return satz(`${bald.length ? zahlWort(bald.length, "Führerschein läuft", "Führerscheine laufen") : "Kein Führerschein läuft"} ${z ? z.wort : "in den nächsten 60 Tagen"} ab${weg.length ? `, ${weg.length} ${weg.length === 1 ? "ist" : "sind"} schon abgelaufen` : ""}.`,
+        [...weg.sort(nach).map((e) => ({ text: `${e.m.name}: abgelaufen am ${datum(e.bis)}${naechste(e)}`, ziel })), ...bald.sort(nach).map((e) => ({ text: `${e.m.name}: bis ${datum(e.bis)}${naechste(e)}`, ziel }))],
+        { ziel, ...(ohne || offen ? { grenze: [ohne && `Bei ${zahlWort(ohne, "Person", "Personen")} ist kein Führerschein eingetragen.`, offen && `Bei ${zahlWort(offen, "Person", "Personen")} fehlt das Ablaufdatum.`].filter(Boolean).join(" ") } : {}) });
+    },
+  },
+  "fz-f5": {
+    titel: "Kosten je Fahrzeug", quelle: "Fuhrpark (Kfz-Kosten und Ereignisse)", braucht: ["fuhrpark"],
+    leser(x) {
+      const q = x.q.fuhrpark, ziel = { view: "fzkosten" }, mk = x.f.zeit.monat, alle = wagen(x);
+      const D = effizienzDatenJeFahrzeug({ fahrzeuge: alle, ereignisse: q.ereignisse, kfzKosten: q.kfzKosten, zuordnungen: q.zuordnungen, monat: mk, heute: x.heute });
+      const l = alle.map((v) => ({ v, n: D[v.id].kostenMonat })).sort((a, b) => b.n - a.n), mit = l.filter((e) => e.n > 0), wort = monatWort(mk);
+      const grenze = `Nur gebuchte Kosten aus dem Fuhrpark, ohne Kraftstoff${q.versicherungen.some((s) => alle.some((v) => v.id === s.fahrzeugId)) ? " und ohne die laufenden Versicherungs-Verträge" : ""}.${mk === x.heute.slice(0, 7) ? " Der Monat läuft noch." : ""}`;
+      if (x.f.fahrzeug && l.length === 1) return satz(l[0].n > 0 ? `${fzName(l[0].v)} kostet im ${wort} ${euro(l[0].n)}.` : `${fzName(l[0].v)}: Im ${wort} sind keine Kosten gebucht.`, [], { ziel, grenze });
+      if (!mit.length) return satz(`Im ${wort} sind für kein Fahrzeug Kosten gebucht.`, [], { ziel, grenze });
+      return satz(`Im ${wort} ${mit.length === 1 ? "hat 1 Fahrzeug" : `haben ${mit.length} Fahrzeuge`} Kosten, am meisten ${fzName(mit[0].v)} mit ${euro(mit[0].n)}.`, mit.map((e) => ({ text: `${fzName(e.v)}: ${euro(e.n)}`, ziel })), { ziel, grenze });
+    },
+  },
+  "fz-f6": {
+    titel: "Wer fährt was", quelle: "Fuhrpark (Zuordnungen)", braucht: ["fuhrpark", "stammdaten"],
+    leser(x) {
+      const z = zeitraum(x.f), ziel = { view: "fzzuord" }, alle = wagen(x).filter((v) => v.status !== "stillgelegt"), je = alle.map((v) => ({ v, s: fahrerSpannen(x, v, z).filter((s) => istPerson(x, nameVon(x, s.id), s.id)) }));
+      const mit = je.filter((e) => e.s.length), text = (e) => e.s.map((s) => `${nameVon(x, s.id)}${s.von === z.von && s.bis === z.bis ? "" : ` (${spanne(s.von, s.bis)})`}`).join(", ");
+      if (x.f.fahrzeug && alle.length === 1) return satz(`${z.wort}: ${mit.length ? `${fzName(alle[0])} fährt mit ${text(mit[0])}.` : `${fzName(alle[0])} ist niemandem zugeordnet.`}`, [], { ziel });
+      if (x.f.person) return satz(mit.length ? `${z.wort}: ${x.f.person} fährt ${mit.map((e) => fzName(e.v)).join(", ")}.` : `${z.wort}: ${x.f.person} hat kein Fahrzeug.`, mit.filter((e) => e.s.some((s) => s.von !== z.von || s.bis !== z.bis)).map((e) => ({ text: `${fzName(e.v)}: ${text(e)}`, ziel })), { ziel });
+      return satz(`${z.wort}: ${zahlWort(mit.length, "Fahrzeug ist", "Fahrzeuge sind")} vergeben, ${alle.length - mit.length} ohne Fahrer.`,
+        [...mit.map((e) => ({ text: `${fzName(e.v)}: ${text(e)}`, ziel })), ...je.filter((e) => !e.s.length).map((e) => ({ text: `${fzName(e.v)}: niemand`, ziel }))], { ziel, max: 20 });
+    },
+  },
+  "fz-f7": {
+    titel: "Offene Ereignisse", quelle: "Fuhrpark (Pannen und Anfragen der Mitarbeiter)", braucht: ["fuhrpark", "stammdaten"],
+    leser(x) {
+      const q = x.q.fuhrpark, ziel = { view: "fzereignis" }, je = new Map(q.fahrzeuge.map((v) => [v.id, v])), passt = (id) => !x.f.fahrzeug || (je.has(id) && istFz(x, je.get(id)));
+      const pannen = q.ereignisse.filter((e) => lebt(e) && e.typ === "panne" && e.panneStatus !== "erledigt" && e.status !== "erledigt" && passt(e.fahrzeugId)).sort((a, b) => txt(a.datum).localeCompare(txt(b.datum)));
+      const anfragen = q.fahrzeugAnfragen.filter((a) => lebt(a) && a.status !== "erledigt" && passt(a.fahrzeugId) && istPerson(x, a.maName, a.maId));
+      const kopf = pannen.length || anfragen.length ? `${[pannen.length && zahlWort(pannen.length, "Panne", "Pannen"), anfragen.length && zahlWort(anfragen.length, "Fahrzeug-Anfrage", "Fahrzeug-Anfragen")].filter(Boolean).join(" und ")} ${pannen.length + anfragen.length === 1 ? "ist" : "sind"} offen.` : "Es ist keine Panne und keine Fahrzeug-Anfrage offen.";
+      return satz(kopf, [...pannen.map((e) => ({ text: `Panne ${je.has(e.fahrzeugId) ? fzName(je.get(e.fahrzeugId)) : "an einem gelöschten Fahrzeug"}, ${datum(e.datum) || "ohne Datum"}: ${panneStatusInfo(e.panneStatus, e).label}`, ziel })),
+        ...anfragen.map((a) => ({ text: `Anfrage von ${txt(a.maName) || nameVon(x, a.maId)}${txt(a.kennzeichen) ? ` zu ${txt(a.kennzeichen)}` : ""}${datum(tagVon(a.createdAt)) ? `, ${datum(tagVon(a.createdAt))}` : ""}`, ziel }))], { ziel, grenze: "Unfälle, Wartungen und TÜV-Einträge haben keinen Stand „offen“ oder „erledigt“." });
+    },
+  },
+};

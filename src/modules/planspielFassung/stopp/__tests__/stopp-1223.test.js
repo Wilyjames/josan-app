@@ -1,7 +1,7 @@
 // PLANSPIEL-FASSUNG · STOPP (L3) — le message, l'état jamais deviné, le geste après le « Ja ». Portes factices, monde inventé.
 import { describe, it, expect } from "vitest";
 import { handFensterMelden } from "../../../planspiel1215/host/plan1222/hand/fenster.js";
-import { STOPP_BEREICHE } from "../../../planspiel1215/host/pupitre/stopp.js";
+import { STOPP_BEREICHE, stoppWas } from "../../../planspiel1215/host/pupitre/stopp.js";
 import { fassungStoppAn, FASSUNG_STOPP_SCHALTER } from "../schalter.js";
 import { stoppWahl, standNachricht } from "../vertrag.js";
 import { lesen, stoppTun } from "../tun.js";
@@ -36,7 +36,7 @@ describe("Vertrag", () => {
 describe("Schalter", () => {
   it("AUS: kein Ohr ; an: nur seines", () => {
     expect(fassungStoppAn(() => "an")).toBe(false); expect(fassungStoppAn(() => { throw new Error("x"); })).toBe(false);
-    const n = (...an) => { const e = handFensterMelden({ a: 1 }, (k) => an.includes(k)); return e ? e.props.children.length ?? 1 : 0; };
+    const n = (...an) => { const e = handFensterMelden({ a: 1 }, (k) => an.includes(k), () => "master"); return e ? e.props.children.length ?? 1 : 0; };
     expect(n()).toBe(0); expect(n(FASSUNG_STOPP_SCHALTER)).toBe(1); handFensterMelden(null, () => false);
   });
 });
@@ -53,6 +53,12 @@ describe("Das Ja", () => {
   it("Weigerung und Fehler werden gesagt, nichts wird behauptet", async () => {
     expect(await stoppTun(welt({ weist: "42501" }).P, { bereich: "geld", tun: "stopp" })).toMatchObject({ stand: "nichts", satz: "Nur die Geschäftsführung stoppt einen Bereich. Es ist nichts geändert." });
     expect((await stoppTun(welt({ nichts: true }).P, { bereich: "geld", tun: "stopp" })).stand).toBe("nichts");
+  });
+  it("Z2: vor dem Ja steht, was weiterläuft ; die Seite bekommt denselben Satz", () => {
+    expect(stoppWas({ bereich: "plan" })).toContain("Auch die Tages-Abläufe im Netz laufen weiter"); expect(stoppWas({ bereich: "plan", motor: false })).not.toContain("Netz");
+    expect(stoppWas({ bereich: "plan", netzHaelt: true })).toContain("Die stoppst du unter „Abläufe & Netz“"); expect(stoppWas({ bereich: "netz", netzHaelt: true })).toContain("schlagen nur noch vor");
+    for (const id of STOPP_BEREICHE) { expect(stoppWas({ bereich: id })).toContain("bleibt liegen, bis du wieder startest"); expect(stoppWas({ bereich: id, haelt: false })).toContain("läuft trotzdem, bis du widersprichst"); }   // haelt : ausfuehren.js relit le Stopp, clé zwilling:nach_planspiel_1223 AN
+    const m = standNachricht({ an: true, darf: true, gestoppt: {} }, "r", 0, (id) => stoppWas({ bereich: id })); expect(m.bereiche[0].was).toBe(stoppWas({ bereich: m.bereiche[0].id })); expect(standNachricht(null, "r", 0, () => "x")).toMatchObject({ gelesen: false });
   });
   it("die Antwort ging verloren: die neue Lesung sagt, was gilt ; ohne Lesung heißt es „nicht gelesen“", async () => {
     expect(await stoppTun(welt({ stumm: true }).P, { bereich: "geld", tun: "stopp" })).toMatchObject({ stand: "ganz", satz: "Geld: gestoppt." });

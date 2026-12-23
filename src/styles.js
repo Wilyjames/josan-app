@@ -896,7 +896,7 @@ button.btn-wa:disabled{opacity:.55;cursor:default}
  .no-print,.side,.mainbar,.toasts,.shell :is(.no-print,.mainbar,.nav-faden,.nbell-wrap,.jd-knopf,[role=tablist]){display:none!important} /* M8 21.11 (druck-kopf, OUI M3) : à la largeur A4 (794 px) la règle mobile (max-width:1020px) qui force .mainbar en flex réaffichait barre et cloche — le poids (0,2,0) la passe ; onglets de vue hors papier */
  .print-only{display:inline!important}
  .shell{display:block}.content{padding:0;max-width:none}
- .table-scroll,.tbl-wrap,.matrix-scroll,.shell .sec-b{max-height:none!important;overflow:visible!important;max-width:none} @page quer{size:A4 landscape}.app-bg:has([data-anker=lohnauto],[data-anker=quartal]){page:quer} /* M8 21.11 (druck-tabellen, OUI M3) : tableaux larges entiers sur le papier, lohnauto et quartal en A4 paysage */
+ .table-scroll,.tbl-wrap,.matrix-scroll,.shell .sec-b{max-height:none!important;overflow:visible!important;max-width:none} @page quer{size:A4 landscape}.app-bg:has([data-anker=lohnauto],[data-anker=lohnmonat],[data-anker=quartal]){page:quer} /* M8 21.11 (druck-tabellen, OUI M3) : tableaux larges entiers sur le papier, lohnauto et quartal en A4 paysage */
  .table-scroll thead th,.matrix .sumcol{position:static!important} /* M8 21.11 : la colonne Σ H n'est plus collée à droite sur le papier */
  .app-bg{background:#fff}
  .print-title{display:block;font-size:var(--fs-xl);font-weight:900;margin-bottom:12px}
@@ -17108,7 +17108,7 @@ textarea.mam-inp{min-height:calc(var(--tap) * 2);resize:vertical}
    rien tant que la bascule ne s ouvre pas. */
 .tut-anstoss{display:inline-flex;align-items:center;gap:var(--sp-1);min-height:var(--tap);padding:0 var(--sp-2);border:1px solid var(--akzent);border-radius:var(--r-s);background:var(--akzent-weich);color:var(--tinte);font:inherit;font-size:var(--fs-md);font-weight:800;cursor:pointer}
 .tut-anstoss:focus-visible{outline:none;box-shadow:var(--ring)}
-.tut-anstoss-stand{font-size:var(--fs-sm);font-weight:700;opacity:.85}
+.tut-anstoss-stand{font-size:var(--fs-sm);font-weight:700}
 @media print{.tut-schleier,.tut-halo,.tut-finger,.tut-karte,.tut-blatt,.tut-leiste,.tut-tor,.tut-anstoss,.tut-vitre{display:none}}
 /* 02.10.2026 · Wortlaut 360 ; Wortlaut 361 : LA FEUILLE DU TUTORIAL, PREMIUM. Une tete
    bleu nuit au filet d or, comme le menu de la maison ; le nom du profil en

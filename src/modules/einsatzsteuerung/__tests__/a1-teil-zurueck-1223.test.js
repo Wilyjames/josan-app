@@ -10,6 +10,9 @@ import { leereZeile } from "../logic.js";
 import { planAnAlleSenden, planSendenLage } from "../planSenden.js";
 import { NACHWEIS_SPERRE_SCHALTER } from "../nachweisSperre1213.js";
 
+// 23.12 (ordre du Chef, C2-SPERRE) : le papier vit au registre de la Verwaltung, et la Sperre « 100 SI » y est ACTIVÉE.
+const VW = (ablauf) => ({ dokumentTypen: [{ id: "t-sipo", name: "SiPo", kategorie: "schein", pflicht: false, voraussetzungFuerFunktionen: ["100"] }],
+  maDokumente: Object.entries(ablauf).map(([ma, ablaufAm]) => ({ id: `d-${ma}`, mitarbeiterId: ma, typId: "t-sipo", ablaufAm, pruefung: { status: "geprueft" } })) });
 const STAMM = { mitarbeiter: [{ id: "ma-b", name: "Bernd Beispiel" }] };
 const woche = (...tage) => { const b = emptyBlock(), z = leereZeile();
   for (const d of tage) { b.titles[d] = "Probeort"; Object.assign(b.days[d], { active: true, uhrzeit: "07:00-15:00", sid: `s${d}` }); z.perDay[d] = { ...z.perDay[d], funktion: "100 SI", gemeldet: "Bernd Beispiel", maId: "ma-b" }; }
@@ -18,7 +21,7 @@ const kopien = (w) => w.blocks[0].days.map((D, d) => (kopieVon(D, "bernd beispie
 
 /** Un clic sur « Plan senden » : la semaine après l'envoi, l'heure d'envoi, les messages, ce que l'écran a dit. */
 async function klick(week, waState, ablauf, drole = "einsatzleiter", text = "") {
-  await sSet("state:qualis", ablauf ? [{ maId: "ma-b", name: "SiPo", ablauf }] : []); setVerlaufAkteur({ name: "Test", rolle: "x", drole });
+  await sSet("state:verwaltung", VW(ablauf ? { "ma-b": ablauf } : {})); setVerlaufAkteur({ name: "Test", rolle: "x", drole });
   let msgs = [], wa = waState, w = week; const gesagt = [];
   await planAnAlleSenden({ week, wi: 0, hinweise: {}, stammdaten: STAMM, wochen: [], nurNeue: true, waState, setMsgs: (f) => { msgs = f(msgs); }, setWaState: (f) => { wa = f(wa); }, toast: (t) => gesagt.push(t),
     antraege: [], freigaben: null, statusMap: new Map(), kopieSchreiben: async (tag, namen, am, ohne) => { w = kopieStempeln(w, namen, am, ohne); }, bestaetigen: async (o) => (o.eingabe ? { ok: !!text, text } : true) });

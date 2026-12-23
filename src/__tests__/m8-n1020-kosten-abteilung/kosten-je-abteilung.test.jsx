@@ -23,7 +23,7 @@ const { berichtAggregat } = await import("../../modules/kraftstoff/logic.js");
 const { UNTERKUNFT_QK } = await import("../../modules/unterkunft/repository.js");
 
 // Empreinte du rendu d'aujourd'hui (base bc4cd2320d, mesurée avant le correctif, date figée au 22.11.2026).
-const EMPREINTE_HEUTE = "c93bceacf2986c03a0f131f3034faaa479d41ef15db10199faa84398b7c39c8a";
+const EMPREINTE_HEUTE = "5cc6b4cb99615271c369945864b98635aa75a2e33ae678f6b17c381999970053";
 
 // ---- données inventées ----
 const anfrage = (id, tag, vorschlag, gesendet, status = "angenommen") => ({ id, besonderheit: true, createdAt: `${tag}T10:00:00Z`,

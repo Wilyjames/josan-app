@@ -18,7 +18,7 @@ import { ersatzVergleich, fristVergleich, berlinTag, berlinUhr } from "./modell.
 import { q6An } from "../q6/schalter.js";   // Q6 l.166 : le Personal- / Baustelle-Ausfall s'übernimmt dans le plan
 import { PLAN_ARTEN } from "../leitstand/simulator.js";
 import { aktionenAnwenden } from "../q6/planUebernehmen.js";
-import { MODUL_ARTEN, projektVorlageSetzen } from "../q6/weitere.js"; import { zuAnsicht } from "./navigation.js";   // Q6 l.166, reste : « Neue Baustelle » → le formulaire de Projekte
+import { MODUL_ARTEN, projektVorlageSetzen } from "../q6/weitere.js"; import { zuAnsicht } from "./navigation.js"; import { simulierenDarf } from "../../../lib/planspielRecht1223.js";   // Q6 l.166, reste : « Neue Baustelle » → le formulaire de Projekte
 
 const wann = (iso) => { const t = berlinTag(iso); return t ? `${t.slice(8, 10)}.${t.slice(5, 7)}. · ${berlinUhr(iso)} Uhr` : ""; };
 
@@ -68,7 +68,7 @@ function FristErgebnis({ sim }) {
 }
 
 export default function SzenarienPremium({ daten, P, melden, neu }) {
-  const darf = daten.darf_regeln === true;
+  const darf = simulierenDarf(daten.darf_regeln === true);
   const [abw, setAbw] = useState([]);
   const [vt, setVt] = useState({});
   const [offen, setOffen] = useState(null);

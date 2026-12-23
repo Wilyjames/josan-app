@@ -85,7 +85,7 @@ export function anomalienKarten({ belegeFehlen = 0, dokAblauf = 0, dokAbgelaufen
     karte("belege", "Fehlende Belege (Kraftstoff)", belegeFehlen),
     karte("dokumente", "Dokumente/Scheine laufen ab", dokAblauf),
     karte("dokAbgelaufen", "Abgelaufene Dokumente", dokAbgelaufen, true),
-    karte("ln", "Leistungsnachweise offen", lnOffen),
+    karte("ln", "Leistungsnachweise fehlen", lnOffen),
     karte("bestaetigung", "Schichten nicht bestätigt", schichtUnbestaetigt),
     karte("antraege", "Anträge offen", antraegeOffen),
   ];

@@ -343,8 +343,9 @@ describe("② H1.2 — kaskadeVorpruefung fail-closed : avant l'intention et tou
 describe("③ 1 bis — tabellen refusée : le lot `speicher` ne part pas", () => {
   const FAELLE = [
     ["passage refusé (42501)", { baustellen_loeschlauf_oeffnen: () => ({ data: null, error: { code: "42501", message: "Diese Rolle darf keinen Loeschlauf oeffnen" } }) }],
-    ["suppression refusée", { baustelle_tabellen_loeschen: () => ({ data: null, error: { code: "P0001", message: "Name mehrdeutig" } }) }],
-    ["réseau coupé", { baustelle_tabellen_loeschen: () => ABGELEHNT }],
+    // 23.12 : la passe à blanc part maintenant AVANT l'intention (⑨ bis) ; ici elle passe, et le réel tombe.
+    ["suppression refusée", { baustelle_tabellen_loeschen: (a) => (a.p_trocken ? { data: { gesperrt: [] }, error: null } : { data: null, error: { code: "P0001", message: "Name mehrdeutig" } }) }],
+    ["réseau coupé", { baustelle_tabellen_loeschen: (a) => (a.p_trocken ? { data: { gesperrt: [] }, error: null } : ABGELEHNT) }],
   ];
   for (const [fall, regeln] of FAELLE) {
     it(`③ ${fall} — refus nommé ; aucun magasin du lot, aucune semaine ; la marque de divergence reste`, async () => {
@@ -907,6 +908,25 @@ describe("⑨ ce qui part AVANT tabellen (déclaré : le réordonnancement est l
     expect(e.fehler && e.fehler.chat, "chat est marquée TOMBÉE : déplacée, index non écrit").toBeTruthy();
     expect(e.fehler.chat.angaben, "avec la marque : déplacée, pour ce plan (⑩)").toEqual({ verschoben: 2, planAbdruck: K.kaskadePlanAbdruck(planB()), tage: [TAG] });
   });
+  // 23.12 — l'autre moitié du « train 22 » : ce que le serveur refuse d'avance (droit, nom ambigu, réseau coupé)
+  //  arrête AVANT la première écriture. Avant ce jour, le chat et le fichier étaient partis (mesuré : rouge).
+  for (const [fall, regel] of [["droit refusé", () => ({ data: null, error: { code: "42501", message: "Diese Rolle darf keine Baustelle loeschen" } })],
+    ["deux Baustellen du même nom", () => ({ data: null, error: { code: "P0001", message: "Mehrere Baustellen heissen so" } })], ["réseau coupé", () => ABGELEHNT]]) {
+    it(`⑨ bis ${fall} — rien n'est écrit : ni chat, ni fichier, ni intention`, async () => {
+      await welt();
+      const SL = slug(TAG);
+      await sSet("state:chatindex", [`b_${SL}_b1`, `b_${SL}_b2`]);
+      await sSet(`chat:konv:b_${SL}_b2`, [{ text: "C03" }]);
+      await sSet("state:elkontrolle", { [`${TAG}|1|0`]: { fotoId: "f-b02" } });
+      await sSet("file:f-b02", { data: "x" });
+      REGELN.baustelle_tabellen_loeschen = regel;
+      const r = await mitSpur(() => geste(planB()));
+      expect(String(r.e && r.e.message)).toMatch(/Der Server hat die Tabellen nicht gelöscht .*Es wurde nichts gelöscht/);
+      expect(r.keys, "aucune écriture").toEqual([]);
+      expect(await sGet("file:f-b02", null)).toEqual({ data: "x" });
+      expect(await J.kaskadeLesen(KID_B)).toBeFalsy();
+    });
+  }
 });
 
 // ============================================================

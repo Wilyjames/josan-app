@@ -391,7 +391,7 @@
         [
           999,
           1100,
-          "demoSchalten (globalDemoAktivieren/Deaktivieren mit Rueckfrage, Akteur = Name), resetStarten (werksReset mit Pflichtgrund, Hinweis dass geschlossene Monate wieder offen werden, Toast mit Fotodatum, nicht neu gelesene Magazine); Beginn des Renderns. Profil master."
+          "demoSchalten (globalDemoAktivieren/Deaktivieren mit Rueckfrage, Akteur = Name), resetStarten (werksReset mit Pflichtgrund, Hinweis dass geschlossene Monate wieder offen werden, Toast mit Fotodatum, nicht neu gelesene Magazine); Beginn des Renderns. Profil master. · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici."
         ],
         [
           1101,

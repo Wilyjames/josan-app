@@ -1,0 +1,8 @@
+/* S6-PLANEN : la carte « Josan fragt nach », commune à la planification et à la paie. */
+.psg-bitte { display: grid; gap: var(--sp-2); justify-items: start; }
+.psg-satz { margin: 0; font-size: var(--fs-md); line-height: 1.5; color: var(--tinte); }
+.psg-offen { padding: var(--sp-2) var(--sp-3); border-radius: var(--r-s); background: var(--st-warn-fl); }
+.psg-liste { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--sp-2); width: 100%; }
+.psg-liste li { display: grid; padding: var(--sp-2) var(--sp-3); border: 1px solid var(--linie); border-radius: var(--r-s); font-size: var(--fs-md); line-height: 1.5; }
+.psg-liste span { white-space: pre-line; color: var(--tx-muted); }
+.psg-akt { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
