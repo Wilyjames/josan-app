@@ -11,15 +11,16 @@ if (typeof BUEHNE !== 'undefined' && BUEHNE) {
   const ortRaus = h => { const m = /^(bs|ma)\.(\d+)$/.exec(h || ''); return m ? m[1] + '=' + raus(m[1], m[2]) : h || ''; }, ortRein = h => { const m = /^(bs|ma)=([^]*)$/.exec(h || ''); if (!m) return h && (O[h] || HAUS[h]) ? h : ''; const i = rein(m[1], m[2]); return i < 0 ? '' : m[1] + '.' + i; };
   const kopie = x => { try { return JSON.parse(JSON.stringify(x)); } catch (e) { return undefined; } };
   /* ---------- Die Ansicht mitgeben ---------- */
-  const NICHT = new Set(['scale', 'ox', 'oy', 'live', 'tour', 'bezug', 'merk', 'fall', 'haus', 'ding', 'karte', 'vf', 'tag', 't', 'ein', 'opt', 'wert', 'schock', 'zi', 'zk', 'fv']);
+  const NICHT = new Set(['scale', 'ox', 'oy', 'live', 'tour', 'bezug', 'merk', 'fall', 'haus', 'ding', 'karte', 'vf', 'tag', 't', 'ein', 'opt', 'wert', 'schock', 'zi', 'zk', 'fv', 'woche', 'wo']);
   function sicht() {
     const s = {}; for (const k in S) if (!NICHT.has(k)) { const x = kopie(S[k]); if (x !== undefined) s[k] = x; }
     const f = FALLE(S.fall), d = /^(\d+):(\d+)$/.exec(S.ding || ''), rd = S.haus && HAUS[S.haus] ? HAUS[S.haus].r : null, a = document.activeElement;
     const mb = (o, k) => Object.keys(o).map(i => raus(k, i)).filter(q => q != null);
     return { s, fall: S.fall, fallN: f ? f.karte[0] : '', stufe: f ? stufe() : 0, bei: f ? S.t - stufe() * DAU : 0, jetzt: !!f && stufe() === f.j, haus: ortRaus(S.haus), ding: d && rd && rd[d[1]] && rd[d[1]][3][d[2]] != null ? raus('obj', rd[d[1]][3][d[2]]) : null, karte: S.karte >= 0 ? raus('obj', S.karte) : null,
       vf: S.vf >= NF - 1 ? null : raus('fakt', S.vf), merk: kopie(S.merk), kam: { an: KAM.an, hand: KAM.hand },
-      an: { ab: mb(AN.ab, 'ma'), aus: mb(AN.aus, 'ma'), fz: mb(AN.fz, 'obj'), kmh: AN.kmh, ohnePreis: AN.ohnePreis, bett: AN.geld.bett, km: Object.entries(AN.geld.km).map(([k, v]) => { const [m, b] = k.split('|'); return [raus('ma', m), raus('bs', b), v]; }), weg: AN.genommen.length, titel: AN.genommen.map(g => g.kurz + ': ' + g.titel) }, prot: kopie(PROT.l) || [],
+      an: { ab: mb(AN.ab, 'ma'), aus: mb(AN.aus, 'ma'), fz: mb(AN.fz, 'obj'), kmh: AN.kmh === TEMPO() ? null : AN.kmh, ohnePreis: AN.ohnePreis, bett: AN.geld.bett, km: Object.entries(AN.geld.km).map(([k, v]) => { const [m, b] = k.split('|'); return [raus('ma', m), raus('bs', b), v]; }), weg: AN.genommen.length, titel: AN.genommen.map(g => g.kurz + ': ' + g.titel) }, prot: kopie(PROT.l) || [],
       einst: typeof EINST !== 'undefined' && EINST.st ? { st: kopie(EINST.st), P: kopie(EINST.P) } : null,
+      woche: typeof WOCHE !== 'undefined' && WOCHE.an() ? { von: WOCHE.w().von, wo: ortRaus(S.wo) } : null,
       seite: $('seite').scrollTop, tabs: $('raumtabs').scrollLeft, y: ICH.scrollY, rahmen: $('rahmen').className.split(/\s+/).filter(c => c === 'menue'), fokus: a && a !== document.body ? (a.id ? '#' + CSS.escape(a.id) : a.dataset && a.dataset.do ? '[data-do="' + CSS.escape(a.dataset.do) + '"]' : '') : '' };
   }
   function stelle(v) {
@@ -29,10 +30,10 @@ if (typeof BUEHNE !== 'undefined' && BUEHNE) {
     S.vf = v.vf == null || rein('fakt', v.vf) < 0 ? NF - 1 : rein('fakt', v.vf); { const i = TAGL.findIndex((q, k) => k === TAGL.length - 1 || TAGL[k + 1].i > S.vf); S.tag = i; }
     S.haus = ortRein(v.haus); if (v.haus && !S.haus) { S.nah = 0; hin = hin || 'Der Ort, den du offen hattest, steht nicht mehr im Plan.'; }
     if (S.haus) { const r = HAUS[S.haus].r; S.raum = Math.max(0, Math.min(S.raum, r.length - 1)); const d = v.ding == null ? -1 : rein('obj', v.ding); S.ding = ''; if (d >= 0) for (let i = 0; i < r.length && !S.ding; i++) { const q = (S.raum + i) % r.length, k = r[q][3].indexOf(d); if (k >= 0) { S.raum = q; S.ding = q + ':' + k; S.seite = Math.floor(k / 60); } } if (!S.ding) S.seite = Math.min(S.seite, Math.floor(Math.max(0, r[S.raum][3].length - 1) / 60)); }
-    S.karte = v.karte == null ? -1 : rein('obj', v.karte); S.hor = Math.min(S.hor || 0, RE.m.kommt.k.h.length - 1); S.szen = Math.min(S.szen || 0, HALT.s.length - 1); S.sz = Math.min(S.sz || 0, HALT.s[S.szen][1].length - 1); if (v.merk && v.merk.t != null) S.merk = v.merk; KAM.an = v.kam.an; KAM.hand = v.kam.hand;
+    S.karte = v.karte == null ? -1 : rein('obj', v.karte); S.hor = Math.min(S.hor || 0, RE.m.kommt.k.h.length - 1); S.szen = Math.max(0, Math.min(S.szen || 0, HALT.s.length - 1)); S.sz = HALT.s[S.szen] ? Math.max(0, Math.min(S.sz || 0, HALT.s[S.szen][1].length - 1)) : 0; if (v.merk && v.merk.t != null) S.merk = v.merk; KAM.an = v.kam.an; KAM.hand = v.kam.hand;
     /* Die Annahmen bleiben und gelten für den neuen Plan. Ein übernommener Weg war mit dem alten Plan geprüft: Er wird gelöst und genannt. */
     const an = v.an, setz = (art, k, l) => l.forEach(q => { const i = rein(k, q); if (i >= 0) AN[art][i] = 1; }), war = AN.zahl() + AN.geldZahl(); PROT.l.push(...v.prot);
-    setz('ab', 'ma', an.ab); setz('aus', 'ma', an.aus); setz('fz', 'obj', an.fz); AN.kmh = an.kmh; AN.ohnePreis = an.ohnePreis; AN.geld.bett = an.bett; an.km.forEach(([m, b, w]) => { const i = rein('ma', m), j = rein('bs', b); if (i >= 0 && j >= 0) AN.geld.km[i + '|' + j] = w; });
+    setz('ab', 'ma', an.ab); setz('aus', 'ma', an.aus); setz('fz', 'obj', an.fz); if (an.kmh != null) AN.kmh = an.kmh; AN.ohnePreis = an.ohnePreis; AN.geld.bett = an.bett; an.km.forEach(([m, b, w]) => { const i = rein('ma', m), j = rein('bs', b); if (i >= 0 && j >= 0) AN.geld.km[i + '|' + j] = w; });
     if (an.weg) { PROT.neu({ art: 'zurueck', titel: 'Neue Daten der App: ' + (an.weg === 1 ? 'Der übernommene Weg ist' : an.weg + ' übernommene Wege sind') + ' gelöst. Bitte neu prüfen.', grund: an.titel.join(' · '), wer: 'du' }); hin = (an.weg === 1 ? 'Dein übernommener Weg war' : 'Deine übernommenen Wege waren') + ' mit dem alten Stand geprüft. Bitte prüfe neu.'; }
     if (v.einst && typeof EINST !== 'undefined' && EINST.st) { Object.assign(EINST.st, v.einst.st); if (v.einst.P) Object.assign(EINST.P, v.einst.P); EINST.putzen(); }
     if (AN.zahl() + AN.geldZahl() !== war) AN.geaendert(); if (S.modus === 2) S.opt = Math.max(0, rat());
@@ -79,18 +80,21 @@ if (typeof BUEHNE !== 'undefined' && BUEHNE) {
   ACT.dnimm = () => { zuF(); BUEHNE.nimm(); };
   ACT.dwas = () => { if (!WAS) return; const l = WAS.l, s = { eintrag: C.blau, fall: C.gelb, weg: C.mint, ding: C.soft }; return fenster('Was sich geändert hat', `<p>${zahl(l.length, 'Änderung', 'Änderungen')} mit dem Stand von ${K.stand(M.gelesen)} Uhr.</p><div class="pl dliste">${l.slice(0, 40).map(q => { const k = ortRein(q.k), d = q.ding ? rein('obj', q.ding) : -1, z = q.fall ? 'data-do="fallId:' + q.fall + '"' : d >= 0 ? 'data-ziel="' + d + '"' : k ? 'data-ort="' + k + '"' : 'disabled'; return `<button ${z}>${sym(k ? icV(k) : 'live', s[q.art])}<span>${q.t}<small>${q.u}</small></span></button>`; }).join('')}</div>${l.length > 40 ? `<p class="kleinp">Die ersten 40 von ${l.length}.</p>` : ''}`); };
   /* ---------- Vollbild gehört der Bühne: Sonst endet es bei jedem Tausch ---------- */
-  { const D = ICH.parent.document, w = D.documentElement; Element.prototype.requestFullscreen = o => w.requestFullscreen(o); document.exitFullscreen = () => D.exitFullscreen(); Object.defineProperty(document, 'fullscreenElement', { configurable: true, get: () => (D.fullscreenElement ? document.documentElement : null) }); Object.defineProperty(document, 'fullscreenEnabled', { configurable: true, get: () => D.fullscreenEnabled });
-    const f = () => { if (!ICH.parent) return D.removeEventListener('fullscreenchange', f); document.dispatchEvent(new Event('fullscreenchange')); }; D.addEventListener('fullscreenchange', f); ICH.addEventListener('pagehide', () => D.removeEventListener('fullscreenchange', f)); }
+  { const D = ICH.parent.document, w = D.documentElement; const g = w.requestFullscreen || w.webkitRequestFullscreen, z = D.exitFullscreen || D.webkitExitFullscreen, da = () => D.fullscreenElement || D.webkitFullscreenElement; Element.prototype.requestFullscreen = g ? o => g.call(w, o) : undefined; Element.prototype.webkitRequestFullscreen = undefined; document.exitFullscreen = z ? () => z.call(D) : undefined; Object.defineProperty(document, 'fullscreenElement', { configurable: true, get: () => (da() ? document.documentElement : null) }); Object.defineProperty(document, 'fullscreenEnabled', { configurable: true, get: () => D.fullscreenEnabled });
+    const f = () => { if (!ICH.parent) return D.removeEventListener('fullscreenchange', f); document.dispatchEvent(new Event('fullscreenchange')); }; ['fullscreenchange', 'webkitfullscreenchange'].forEach(n => { D.addEventListener(n, f); ICH.addEventListener('pagehide', () => D.removeEventListener(n, f)); }); }
   document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('#zurApp'); if (a) { e.preventDefault(); BUEHNE.anApp({ art: 'zurueck' }); } }, true);
   const API = {
-    frei, sicht, abdruck,
+    alterSetzen: () => alterSetzen(), frei, sicht, abdruck,
     lage: (m, neues) => { M = m; NEUES = neues; if (window.FERTIG) zband(); },
-    zeig: (v, war) => { M = BUEHNE.meta(ICH); let hin = ''; if (v) { hin = stelle(v); kopf(); malen({ alles: true }); $('seite').scrollTop = v.seite; $('raumtabs').scrollLeft = v.tabs; ICH.scrollTo(0, v.y); } if (war) { const u = K.unterschied(war, abdruck()); WAS = u; if (u.hell.length || u.zahl.length) leuchten(u); } zband(); if (hin) toast(hin); wecken(); },
+    zeig: (v, war) => { M = BUEHNE.meta(ICH); let hin = ''; if (v) { hin = stelle(v); if (typeof VOLL !== 'undefined' && VOLL.echt()) VOLL.war = true;   /* Escape führt auch nach dem Tausch hinaus */ kopf(); malen({ alles: true });
+      if (v.woche && typeof WOCHE !== 'undefined' && WOCHE.da()) { const i = ZUSATZ.woche.w.findIndex(w => w.von === v.woche.von); if (i >= 0) { S.wo = ortRein(v.woche.wo); WOCHE.geh(i); } else hin = 'Diese Woche liegt nicht mehr in den gelesenen Wochen.'; } $('seite').scrollTop = v.seite; $('raumtabs').scrollLeft = v.tabs; ICH.scrollTo(0, v.y); } if (war) { const u = K.unterschied(war, abdruck()); WAS = u; if (u.hell.length || u.zahl.length) leuchten(u); } zband(); if (hin) toast(hin); wecken(); },
     fokus: q => { const x = q && document.querySelector(q); if (x) x.focus({ preventScroll: true }); },
     gescheitert: g => { FEHL = g; zband(); }, nachricht: d => {
       if (d.art === 'autopilot' && typeof AUTO !== 'undefined' && AUTO.lesung) { AUTO.fragen = () => { BUEHNE.anApp({ art: 'lesen' }); }; if (d.mensch) AUTO.mensch(d.mensch); if (d.lesung) AUTO.lesung(d.lesung); return; }
       if (d.art === 'dran' && typeof UEBERGABE !== 'undefined') { UEBERGABE.nimm(d.dran); return; }
       ICH.dispatchEvent(new CustomEvent('ps-app', { detail: d })); },
   };
+  /* Ohne eigene Nachricht der App gilt für den Autopiloten die Uhrzeit dieser Lesung, und was nicht gelesen ist, fehlt ihm. Nie die Probe-Uhr einer Kopie. */
+  const alterSetzen = () => { if (typeof AUTO !== 'undefined' && AUTO.lesung && K.ms(M.gelesen) != null) { AUTO.fragen = () => { BUEHNE.anApp({ art: 'lesen' }); }; AUTO.lesung({ gelesen: K.ms(M.gelesen), fehlt: M.ng.map(q => q.was) }); } };
   window.PSDIREKT = API; setTimeout(() => BUEHNE.bereit(ICH, API), 0);
 }

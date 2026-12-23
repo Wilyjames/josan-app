@@ -42,7 +42,7 @@ const gut = await probe('test-12-bezug', process.argv[2], async (T) => {
       lies() {
         const Q = BEZUG.stand(), L = Q.L, Z = BEZUG.szene(), R = q('#tafelR'), text = R ? R.innerText : '', a = q('#tafelR .bza'), an = q('#tafelR .bzvar button[aria-pressed="true"]');
         const bed = {}; document.querySelectorAll('#tafelR .bzbed [data-bed]').forEach(e => { bed[e.dataset.bed] = [e.dataset.st, tx(q('em', e)), tx(q('u', e))]; });
-        const fz = /\(Probe\): (\d+) Min\. \(([\d,]+) km einfach, ([^,]+), (\d+) km\/h angenommen\)\. Abfahrt (\d\d:\d\d) Uhr, Ankunft (\d\d:\d\d) Uhr\./.exec(tx(q('#tafelR .bzbed [data-bed="fahrt"] small')));
+        const fz = /\(Probe\): (\d+) Min\. \(([\d,]+) km einfach, ([^,]+), (?:geschätzt nach der Regel der App: )?(\d+) km\/h(?: angenommen)?\)\. Abfahrt (\d\d:\d\d) Uhr, Ankunft geschätzt (\d\d:\d\d) Uhr\./.exec(tx(q('#tafelR .bzbed [data-bed="fahrt"] small')));
         const pj = [...document.querySelectorAll('#tafelR .bzj > div')].map(e => [tx(q('time', e)), /Ankunft/.test(tx(q('span', e))), /wieder gedeckt/.test(tx(q('span', e)))]);
         return { t: S.bezug ? S.bezug.t : null, uhr: tx(q('#uhrZ')), meldung: tx(q('#meldung')), titel: tx(q('#tafelR .bzk h2')), chip: tx(q('#tafelR .bzk .chip')), schritt: tx(q('#tafelR .bzwo small')),
           werte: [...document.querySelectorAll('#werte .wert')].map(b => [tx(q('small', b)), tx(q('b', b))]), kv: [...document.querySelectorAll('#tafelR .kv > span')].map(e => [tx(q('small', e)), tx(q('b', e))]),

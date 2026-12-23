@@ -5,6 +5,8 @@
           R.x() gibt das Ergebnis oder null, solange gerechnet wird ; kommt das Ergebnis, wird neu gezeichnet. */
 /* Erweiterungspunkte, früh erklärt, damit jedes Modul sich beim Laden anmelden kann */
 const ACT = {}, TAFEL = [], SIGX = [], LEGX = [], MSATZ = {};   // MSATZ.<motor> = () => Satz von jetzt für das Fenster „Die neun Motoren“
+/* Das Tempo der App (fahrgemeinschaft/fahrzeit.js), mit den Daten gelesen (Z_bew.fahrtRegel). null: nicht gelesen, dann rechnet die Seite keine Fahrzeit. */
+const TEMPO = () => { const r = ZUSATZ.bew && ZUSATZ.bew.fahrtRegel; return r ? r.kmh : null; }, FPUFFER = () => { const r = ZUSATZ.bew && ZUSATZ.bew.fahrtRegel; return r ? r.puffer : 0; };
 const AN = {
   nr: 0,                       // Fassung der Annahmen: steigt bei jeder Änderung
   stand: DATUM + ', ' + UM,  // Stand der Kopie des Wochenplans
@@ -13,7 +15,7 @@ const AN = {
   fz: {},                      // Fahrzeug (OBJ-Index) → 1 : fällt bis Sonntag aus
   gewaehlt: {},                // Fall-Id → Index des gewählten Weges
   genommen: [],                // übernommene Wege, in der Reihenfolge der Übernahme (nehmen.js) ; jeder trägt e = { f, an, rang, weg }
-  kmh: 60,                     // Annahme für die Fahrzeit: Die App kennt Kilometer, aber keine Fahrzeiten
+  kmh: TEMPO(),                // Tempo der Fahrzeit: die Regel der App ; ein anderes ist deine Annahme
   ohnePreis: 0,                // Probe: der Kraftstoffpreis fehlt
   geld: { bett: null, km: {} }, // Annahmen zum Geld: Bettpreis je Nacht (die App kennt keinen), eigene Entfernung „MA-Index|BS-Index“ → km einfach
   hoerer: [],                  // f() : wird nach jeder Änderung gerufen
@@ -21,8 +23,8 @@ const AN = {
   geaendert() { for (const k in this.gruende) { const [a, i] = k.split(':'); if (!this[a] || !this[a][i]) delete this.gruende[k]; } this.nr++; this.hoerer.forEach(f => f()); },
   zahl() { return Object.keys(this.ab).length + Object.keys(this.aus).length + Object.keys(this.fz).length + this.genommen.length; },
   /* Annahmen, die nur das Geld betreffen: Sie ändern keinen Plan, also rechnet der Rechenkern dafür nicht neu */
-  geldZahl() { return (this.geld.bett != null ? 1 : 0) + Object.keys(this.geld.km).length + (this.ohnePreis ? 1 : 0) + (this.kmh !== 60 ? 1 : 0); },
-  geldLeeren() { this.geld = { bett: null, km: {} }; this.ohnePreis = 0; this.kmh = 60; },
+  geldZahl() { return (this.geld.bett != null ? 1 : 0) + Object.keys(this.geld.km).length + (this.ohnePreis ? 1 : 0) + (this.kmh !== TEMPO() ? 1 : 0); },
+  geldLeeren() { this.geld = { bett: null, km: {} }; this.ohnePreis = 0; this.kmh = TEMPO(); },
   /* die Annahmen in der Form, die der Rechner versteht */
   s() { const z = o => Object.keys(o).map(Number).sort((a, b) => a - b); return { ab: z(this.ab), aus: z(this.aus), fz: z(this.fz), gen: this.genommen.filter(g => g.e).map(g => g.e) }; },
   /* Warum eine Person nicht mehr einspringt, wenn es keine Absage war: Eine Bedingung des Einsatzes ist gescheitert (nehmen.js, g.grund). */
@@ -75,13 +77,13 @@ const AN_TEXT = { neu: 'Diese Ansicht ist mit deinen Annahmen neu gerechnet.', a
 function anBand(art = 'neu', mehr = '') {
   const n = AN.zahl() + AN.geldZahl(); if (!n) return '';
   const l = [...['ab', 'aus', 'fz'].flatMap(a => Object.keys(AN[a]).map(i => `<button class="anx" data-do="anweg:${a}:${i}" title="Annahme lösen"${AN.fest(a, i) ? ' disabled' : ''}>${AN.text(a, +i)}${AN.fest(a, i) ? '' : ico('close')}</button>`)), ...AN.genommen.map((g, i) => `<button class="anx gen" data-do="nehmenZeig:${i}" title="Stand der Übernahme ansehen">${g.kurz} übernommen${ico('next')}</button>`),
-    ...[AN.geld.bett != null ? ['bett', 'Bettpreis ' + AN.geld.bett.toLocaleString('de-DE') + ' € je Nacht'] : null, Object.keys(AN.geld.km).length ? ['km', zahl(Object.keys(AN.geld.km).length, 'eigene Entfernung', 'eigene Entfernungen')] : null, AN.ohnePreis ? ['preis', 'Kraftstoffpreis fehlt'] : null, AN.kmh !== 60 ? ['kmh', 'Fahrzeit mit ' + AN.kmh + ' km/h'] : null].filter(Boolean).map(q => `<button class="anx geld" data-do="geldWeg:${q[0]}" title="Annahme zum Geld lösen">${q[1]}${ico('close')}</button>`)];
+    ...[AN.geld.bett != null ? ['bett', 'Bettpreis ' + AN.geld.bett.toLocaleString('de-DE') + ' € je Nacht'] : null, Object.keys(AN.geld.km).length ? ['km', zahl(Object.keys(AN.geld.km).length, 'eigene Entfernung', 'eigene Entfernungen')] : null, AN.ohnePreis ? ['preis', 'Kraftstoffpreis fehlt'] : null, AN.kmh !== TEMPO() ? ['kmh', 'Fahrzeit mit ' + AN.kmh + ' km/h'] : null].filter(Boolean).map(q => `<button class="anx geld" data-do="geldWeg:${q[0]}" title="Annahme zum Geld lösen">${q[1]}${ico('close')}</button>`)];
   return `<div class="anband ${art}" role="status"><div class="split"><span class="row">${ico('sim')}<b>Probe mit ${zahl(n, 'Annahme', 'Annahmen')}</b></span><button class="mini" data-do="anleer">Zurücksetzen${ico('undo')}</button></div><div class="anl">${l.join('')}</div><p>${AN_TEXT[art]} Plan-Stand: ${AN.stand} Uhr · Fassung ${AN.nr} der Probe · ${(typeof PN !== 'undefined' && PN[S.profil]) || 'Profil'}.${R.laeuft ? ' <b>Es wird noch gerechnet …</b>' : ''}</p>${mehr}</div>`;
 }
 /* Solange gerechnet wird: nie eine alte Zahl zeigen */
 const warteT = (t = 'Wird neu gerechnet …', f) => { const p = f ? R.fortschritt(f) : null; return `<div class="warte" role="status"><i></i><span>${t}${p ? ` ${p[0]} von ${p[1]} geprüft.` : ''}<small>Der Rechenkern der App rechnet die Woche mit deinen Annahmen durch.</small></span></div>`; };
 ACT.anweg = (n, v, w) => AN.setze(v, +w, 0);
-ACT.geldWeg = (n, v) => { if (v === 'bett') AN.geld.bett = null; else if (v === 'km') AN.geld.km = {}; else if (v === 'preis') AN.ohnePreis = 0; else AN.kmh = 60; PROT.neu({ art: 'annahme', titel: 'Annahme zum Geld gelöst: ' + { bett: 'Bettpreis', km: 'eigene Entfernungen', preis: 'Kraftstoffpreis fehlt', kmh: 'Fahrzeit' }[v], wer: 'du' }); malen({ alles: true }); };
+ACT.geldWeg = (n, v) => { if (v === 'bett') AN.geld.bett = null; else if (v === 'km') AN.geld.km = {}; else if (v === 'preis') AN.ohnePreis = 0; else AN.kmh = TEMPO(); PROT.neu({ art: 'annahme', titel: 'Annahme zum Geld gelöst: ' + { bett: 'Bettpreis', km: 'eigene Entfernungen', preis: 'Kraftstoffpreis fehlt', kmh: 'Fahrzeit' }[v], wer: 'du' }); malen({ alles: true }); };
 ACT.anleer = () => { const n = AN.genommen.length, war = AN.zahl() + AN.geldZahl(); if (!war) return; if (typeof NEHMEN !== 'undefined') NEHMEN.alleZurueck(); if (n) PROT.neu({ art: 'zurueck', titel: (n === 1 ? 'Der übernommene Weg ist' : n + ' übernommene Wege sind') + ' zurückgenommen (Zurücksetzen).', wer: 'du' }); if (AN.zahl() || AN.geldZahl()) AN.leeren(); else { PROT.neu({ art: 'annahme', titel: 'Alle Annahmen gelöst. Es gilt wieder der Ausgangsplan.', wer: 'du' }); AN.geaendert(); } toast('Alle Annahmen gelöst. Es gilt wieder der Ausgangsplan.'); };
 ACT.protokoll = () => fenster('Protokoll der Probe', (PROT.l.length ? `<p>Alles, was in dieser Probe gewählt, geprüft, angefragt und zurückgenommen wurde. Nichts davon ist gespeichert oder verschickt.</p>` + PROT.l.slice().reverse().map(e => `<div class="log prot" style="--t:${{ annahme: C.lila, vorschlag: C.lila, pruefung: C.gelb, blockiert: C.rot, anfrage: C.gelb, antwort: C.mint, absage: C.rot, ausfuehrung: C.mint, zurueck: C.soft, autopilot: C.blau, bedingung: e.ok ? (/\(Probe\)/.test(e.titel) ? C.lila : C.mint) : C.rot }[e.art] || C.soft}"><time>${e.um}</time><i class="pkt"></i><span>${e.titel}${e.grund ? `<br><small>Grund: ${e.grund}</small>` : ''}${e.alt && e.alt.length ? `<br><small>Andere Wege: ${e.alt.join(' · ')}</small>` : ''}<br><small>${e.wer === 'autopilot' ? 'Autopilot' : 'Du'} · Fassung ${e.fassung} der Annahmen</small></span></div>`).join('') : '<p>In dieser Probe ist noch nichts passiert.</p>') + `<div class="paar" style="margin-top:14px">${kn('zu', 'Schließen', 'check')}</div>`);
 document.addEventListener('change', e => { const x = e.target, a = x.dataset && x.dataset.an; if (!a) return; const [art, i] = a.split(':'); AN.setze(art, +i, x.checked ? 1 : 0); });

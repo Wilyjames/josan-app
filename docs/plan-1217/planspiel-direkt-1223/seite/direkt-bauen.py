@@ -26,21 +26,11 @@ tausch('holen(PAKET[i])', "(t=>t.trim()[0]==='{'?JSON.parse(t):holen(t.trim()))(
 # (2) Uhr, Tag, Woche aus der Lesung
 m = re.search(r"const UM='\d\d:\d\d'(?:,DATUM='[\d.]*',KWH=\d+)?;", prog)   # die Seite trägt Uhr, Tag und Woche selbst aus der Lesung ein
 if not m: sys.exit('ABBRUCH: Die Uhr (UM) ist nicht gefunden')
-tausch(m.group(0), "if(!ZUSATZ.kern){const j=Math.floor(Date.parse(BUEHNE.meta(window).gelesen)/6e4);ZUSATZ.kern={ohne:1,jetzt:j,heute:KERN.berlinTeile(j).tag}}/* Welt des Rechenkerns nicht gelesen: Die Uhr ist die der Lesung */const UM=KERN.berlinTeile(ZUSATZ.kern.jetzt).uhr,TAGH=ZUSATZ.kern.heute,TAGD=TAGH.slice(8,10)+'.'+TAGH.slice(5,7)+'.'+TAGH.slice(0,4),DATUM=TAGD,KWH=(d=>{d.setUTCDate(d.getUTCDate()+4-(d.getUTCDay()||7));return Math.ceil(((d-Date.UTC(d.getUTCFullYear(),0,1))/864e5+1)/7)})(new Date(TAGH+'T12:00:00Z')),SCHH=DATEN.bahn[0].reduce((n,r)=>n+r.length,0),FREIH=DATEN.bahn[5][2].length;", 'Uhr')
-WEICH = [  # (Muster, Ersatz): darf fehlen, wenn die Quelle es inzwischen selbst richtig macht
- (r"Kopie (?:der App )?vom 22\.12\.2026, ' \+", "Stand ' + TAGD + ', ' +"),
+tausch(m.group(0), "if(!ZUSATZ.kern){const j=Math.floor(Date.parse(BUEHNE.meta(window).gelesen)/6e4);ZUSATZ.kern={ohne:1,jetzt:j,heute:KERN.berlinTeile(j).tag}}/* Welt des Rechenkerns nicht gelesen: Die Uhr ist die der Lesung */const UM=KERN.berlinTeile(ZUSATZ.kern.jetzt).uhr,TAGH=ZUSATZ.kern.heute,TAGD=TAGH.slice(8,10)+'.'+TAGH.slice(5,7)+'.'+TAGH.slice(0,4),DATUM=TAGD,KWH=(d=>{d.setUTCDate(d.getUTCDate()+4-(d.getUTCDay()||7));return Math.ceil(((d-Date.UTC(d.getUTCFullYear(),0,1))/864e5+1)/7)})(new Date(TAGH+'T12:00:00Z'));", 'Uhr')
+WEICH = [  # (Muster, Ersatz) ; die Seite trägt Uhr, Tag, Woche und Summen selbst ein, hier bleibt nur, was im Text „Kopie vom“ heißt
  (r"Kopie (?:der App )?vom ' \+ DATUM \+", "Stand ' + DATUM +"),
- (r"'Unterkunft gebraucht, KW 52': 'Bett gebraucht, KW 52'", "['Unterkunft gebraucht, KW ' + KWH]: 'Bett gebraucht, KW ' + KWH"),
- (r"j === '2026'", "j === TAGH.slice(0, 4)"), (r"t => t\.replace\(/\\\.2026/, '\.'\)", "t => t.replace('.' + TAGH.slice(0, 4), '.')"),
- (r"'22\.12\.2026, ' \+", "TAGD + ', ' +"),
  (r"Date\.UTC\(2026, 11, 22,", "Date.UTC(+TAGH.slice(0, 4), +TAGH.slice(5, 7) - 1, +TAGH.slice(8, 10),"),
- (r"\bGES = 121\b", "GES = SCHH"),
- (r"'Freigegeben: 0 von 121 Schichten', 'KW 52', 'w', \{ k: '0 von 121' \}", "'Freigegeben: ' + FREIH + ' von ' + SCHH + ' Schichten', 'KW ' + KWH, 'w', { k: FREIH + ' von ' + SCHH }"),
- (r"' von 121 Schichten", "' von ' + SCHH + ' Schichten"),
- (r"'KW 52, bis jetzt'", "'KW ' + KWH + ', bis jetzt'"),
- (r"e: '0 von ' \+ GES", "e: FREIH + ' von ' + GES"), (r"seit dem 14\.12\.'", "seit dem ' + FAKT[0].tag"),
- (r"<p>KW 52: ", "<p>KW ${KWH}: "), (r"Schichten in KW 52<", "Schichten in KW ${KWH}<"),
- (r"'705 Abläufe'", "RE.ab.z.katalog + ' Abläufe'"),
+ (r"j === '2026'", "j === TAGH.slice(0, 4)"), (r"t => t\.replace\(/\\\.2026/, '\.'\)", "t => t.replace('.' + TAGH.slice(0, 4), '.')"),
 ]
 # (3) Worte: von lang nach kurz ; gilt nur in Texten der Seite
 WORTE = [
@@ -58,15 +48,14 @@ WORTE = [
  (r"Es gilt wieder der Entwurf: die Werte der App", "Es gelten wieder die Werte der App"),
  (r"füllt der Entwurf mit dem Standard", "füllt das Planspiel mit dem Standard"), (r"Der Entwurf setzt deshalb", "Das Planspiel setzt deshalb"),
  (r"in diesem Entwurf gerechnet", "hier gerechnet"), (r"\bIm Entwurf übernommen", "In der Probe übernommen"), (r"\bIm Entwurf geändert", "In der Probe geändert"), (r"<dt>Im Entwurf</dt>", "<dt>Im Planspiel</dt>"),
- (r"Im Entwurf ist es dieselbe Kopie", "Es ist derselbe Stand"),
  (r"auf derselben Kopie", "mit demselben Stand"), (r"Echte Einträge der Kopie laufen", "Echte Einträge laufen"), (r"echten Einträge der Kopie", "echten Einträge der App"), (r"Letzter Eintrag der Kopie", "Letzter Eintrag"),
  (r"So stand es in der Kopie von", "So stand es in der App um"), (r"So stand es in der Kopie\b", "So stand es in der App"),
  (r"zum Stand der Kopie:", "jetzt:"), (r"mit dem Stand der Kopie vom", "mit dem Stand vom"),
  (r"mit der Kopie des Wochenplans von", "mit dem Wochenplan vom"), (r"mit der Kopie der Bücher von", "mit den Büchern von"), (r"auf der Kopie von", "mit dem Stand von"), (r"Stand: Kopie des Wochenplans von", "Stand: Wochenplan vom"),
  (r"In der Kopie von heute", "In der App"), (r"in der Kopie von heute", "in der App"), (r"'Kopie der App vom ' ?\+", "'Stand der App vom ' +"), (r"'Kopie von '", "'Lesung vom '"),
- (r"dieselbe Kopie", "derselbe Stand"), (r"gleiche Kopie", "gleicher Stand"), (r"keine neuere Kopie", "keinen neueren Stand"), (r"`Kopie vom \$\{AN", "`Stand vom ${AN"),
  (r"in dieser Kopie", "in dieser Lesung"), (r"\b([Ii])n der Kopie\b", r"\1n der App"), (r"aus der Kopie\b", "aus der App"), (r"Entscheidungen der Kopie", "Entscheidungen der App"), (r"Die Kopie führt", "Die App führt"),
  (r"Die Kopie bleibt erhalten", "Der letzte Stand bleibt erhalten"), (r"Die Kopie bleibt, wie sie ist", "Der Stand bleibt, wie er ist"),
+ (r"\bKopie\b", "Lesung"),   # was übrig ist: gleiches Geschlecht, gleicher Fall („dieselbe Kopie“, „eine neuere Kopie“)
 ]
 KOMM = re.compile(r'/\*.*?\*/|(?<!:)//[^\n\'"`]*$', re.S | re.M)
 fehlt = [a for a, _ in WEICH if not re.search(a, prog)]
