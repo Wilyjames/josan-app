@@ -25,6 +25,26 @@
 | « Foto hinzugefügt » ouvrait la première Baustelle de la semaine | app montée 1440 : autre Baustelle, autre semaine, même écran | f0fe9dc2a4c, `dateien/postfachZiel.js` | app montée 1440 et 390 : Baustelle et semaine nommées | FAIT |
 | Réglages et vitesse | app montée : 2 000 cloches, 0,2 à 1,1 s pour ouvrir ; réglages au bureau | rien à corriger | push « aktiv » non essayé dans l'app | FAIT |
 
+## Une semaine de Lohn, du Nachweis à la clôture (lot 11, 455be54904d ; affichage seulement, aucun montant ne change, sans clé)
+App montée, profil Lohn, 1440 et 390, monde inventé : Lohn-Monat, Lohn (automatisch) et ses dix onglets, Lohnabrechnungen, Stundenlöhne, clôture de novembre (possible) et de décembre (en cours). Aucune erreur de console, aucun refus du serveur, rien ne déborde.
+
+| Défaut | Preuve avant | Correction | Preuve après | État |
+|---|---|---|---|---|
+| Lohn-Monat : le Brutto dépasse ses colonnes sans raison dite (1.657,50 + 331,50, mais 2.099,50) | app montée | chaque ligne et la Summe nomment « Aufstockung 8 h », « AZK-Geld », « Ausgleich Vormonat » ; Urlaub, UP et Feiertag en jours, comme à « Lohn (automatisch) » | app montée 1440 et 390 | FAIT |
+| CSV « Grundlage » : même trou | lecture du code | les colonnes du CSV de « Lohn (automatisch) », seulement si le mois en porte | banc | FAIT |
+| Lohn-Einstellungen : la valeur montrée était celle du premier mois ouvert (12.2025), pas celle d'aujourd'hui ; un réglage en vigueur s'y lisait « Standard » | app montée | le mois en cours | app montée : 12.2026 | FAIT |
+| Prüfassistent : « Nichts wiederholt sich » alors que le Stundensatz manque chaque mois | app montée | le taux manquant compte dans la mémoire | app montée : 10 personnes, 3 mois sur 3 | FAIT |
+| Klärung : « 20 von 24 », les quatre autres introuvables | app montée | « alle zeigen » | app montée : 24 | FAIT |
+| Journal AZK : « Soll 173,33 h (Vertrag) » pour une personne sans contrat | app montée | « (Standard-Referenz) », comme le tableau du dessus | banc | FAIT |
+| Impression du Lohn-Monat : dix pages, « Abgerechnet » coupé, boutons et liste LO sur le papier | PDF de l'app | A4 en largeur, la table seule, une ligne reste entière | PDF : trois pages de contenu ; une page vide peut encore suivre quand la dernière est pleine | FAIT |
+| Mois et jours écrits « 2026-12 », « Bloc 12 », « Inhaber 27.10.2026 », ponctuation française | app montée | dates et phrases allemandes | six rendus comparés à la base : seuls ces textes changent | FAIT |
+
+Pas à moi ou à décider :
+- La carte « Zwilling · Lohn » dit « 0, ruhig » pendant que 119 points bloquent la clôture : aucune règle du Zwilling ne lit le Prüfassistent.
+- Lohn-Einstellungen, « Ändern » : le mois proposé reste le premier mois ouvert, donc 12.2025 tant qu'aucun mois n'est clos. Un changement partirait un an en arrière si personne ne corrige le mois. Règle de paie, pas touchée.
+- Impression de « Lohn (automatisch) » : la table AZK-Entscheid est coupée à droite.
+- Pas essayé : ouvrir vraiment les fichiers PDF, Excel et DATEV (A6), et clore un mois.
+
 ## Vu ailleurs, pas à moi
 - 🎤 décentré dans le rond vert du fil Team (CSS-TELEFON).
 - `bautagebuch_liste` 403 à l'ouverture d'un Mitarbeiter, sur le banc (SRV1).

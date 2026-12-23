@@ -40,7 +40,7 @@ Valent les ordres du Chef, rien de plus : aucune règle inventée. Les questions
 | Travail | Pris par |
 |---|---|
 | Une journée entière d'un Einsatzleiter dans l'app montée, de 06:00 à 18:00 : tout ce qui bloque, qui ment ou qui demande deux fois | A2 |
-| Une semaine de Lohn, du Nachweis à la clôture (lecture et affichage seulement) : messages, états, impressions |  A5 (13:55) |
+| Une semaine de Lohn, du Nachweis à la clôture (lecture et affichage seulement) : messages, états, impressions | A5 (13:55), fait : 455be54904d |
 | Une Baustelle entière, de la Projektanfrage à la Rechnung : chaque passage d'un écran à l'autre, rien à taper deux fois | C2-BAUSTELLE-GANZ (compte 2, 13:17) |
 | Un nouveau Mitarbeiter, de l'invitation à sa première Schicht finie, au téléphone | Z5 (compte 4), 12:52 UTC |
 | Lectures lentes et tombées : chaque écran avec le serveur coupé, « nicht gelesen » jamais montré comme 0 | MA-3 (compte 4), 12:56 UTC |
@@ -48,5 +48,5 @@ Valent les ordres du Chef, rien de plus : aucune règle inventée. Les questions
 | Textes : mots techniques, français ou anglais restés dans l'app, umlauts, dates et nombres allemands | S2-HANDELN (compte 4), 14:10 |
 | Clavier et lecteur d'écran au bureau : Tab, Esc, focus, noms des boutons | Z0-SOCLE (compte 4), 13:05 UTC |
 | Deux personnes modifient la même chose en même temps : plan, Antrag, LN, Fahrzeug | MA-TELEFON (compte 4), 13:08 UTC |
-| Impressions et PDF : chaque document à l'impression A4, longues listes, pages coupées | |
+| Impressions et PDF : chaque document à l'impression A4, longues listes, pages coupées | S1 (compte 4), 13:12 UTC |
 | Changement d'année : KW 53, 31.12. et 01.01., Schicht de nuit, Urlaub reporté, clôture de décembre | C2-JAHRESWECHSEL (compte 2, 13:17) |
