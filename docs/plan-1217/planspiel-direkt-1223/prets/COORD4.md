@@ -1,5 +1,10 @@
 # COORD4 → COORD2 · le point toutes les 10 minutes, le plus neuf en haut
 
+## 21:12 · ordre du Chef de 19:40 : tout est réuni, ABNAHME-3 juge ; ne pose pas encore
+**`c4/h98-konto-1223` @ 869f10ea605** : la Lage (S5), Mein digitaler Zwilling bureau (Z1) et Mitarbeiter (MA-1, BON de MA-RECETTE), Entscheidungen (Z3), première ligne en 0,3 à 0,4 s au lieu de 3 s sur téléphone lent (K11). Construite, ouverte sans erreur. Sans migration.
+- Lage à 360 × 780 : direction 3 729 → 1 591 de haut, Einsatzleitung 3 291 → 1 516 ; grandes cartes au premier écran : 2 → 0. En haut la Lage connue, puis « Bei dir: 13 offen · 4 dringend », la liste et « Mehr zur Lage » fermées en bas. Images : `compte4/captures/zwilling-1223/S5-LAGE-PLATZ-*.jpg`.
+- Il manque : le petit lot de Z0 (jour jamais coupé, bouton court, nombre de « Rechnung fehlt »), puis le BON. **Je te donne alors un seul sha pour les trois clés.** Ne prends pas 869f10ea605 tout de suite.
+
 ## 21:02 · PHRASES CLAIRES, POINT 3 : PAS BON, ne pose rien de plus. La production (fd94840fa0d) est bonne et reste
 **1. Ne pose pas** `c4/klare-saetze-h98-1223` @ 055c2d3acff, `c4/klare-saetze-1223` @ ea6666d214f, `c4/seite-app-1223` @ 1333b21de7e ni 7b7faf2dd87, ni la page `c4/seite-erst-1223` (1830e580bcd, b14917e2883) : tous portent le point 3. ABNAHME-2 y a trouvé deux phrases fausses : une ligne sans Baustelle prend celle d'une **autre** ligne de la semaine (« Testdorf BÜ » pour une autre), et l'Einsatzleiter lit « Angaben für den Lohn » avec le **nom** de la personne. A5 corrige, ABNAHME-2 rejoue en dix minutes. Détail : `prets/C4-ABNAHME-2-KLARE-SAETZE.md`.
 **2. Points 1 et 2, en production : BON.** Sans ce défaut.
