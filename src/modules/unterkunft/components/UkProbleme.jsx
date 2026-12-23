@@ -7,7 +7,7 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
-import { frage } from "../../../lib/frage.js";
+import { frage } from "../../../lib/frage.js"; import { Erklaerung } from "../../gemeinsam/Platz1223.jsx";   /* ressourcen:platz_1223 */
 import { darfSchreiben } from "../../../lib/roles.js";
 import { getFile, downloadDataUrl } from "../../../lib/files.js"; import { useLeseFehler } from "../../../lib/leseFehlerHook.js";
 import { ukProblemeListe, unterkunftProblemErledigen, unterkunftProblemUebernehmen, UK_PROBLEM_QK, UK_PROBLEM_KEY } from "../repository.js"; import { LeereListeOderFehler, leereListeAn } from "../../gemeinsam/LeereListeOderFehler.jsx";   // T44 I4
@@ -54,7 +54,7 @@ export default function UkProbleme({ toast, akteur, drole = "verwaltung", schrei
         <span className="sec-t">{tt("GEMELDETE PROBLEME")} ({ungelesen ? tt("nicht gelesen") : `${offen.length} ${tt("offen")}`})</span></div>
       <div className="sec-b">
         {q.isError && !vorgegeben && !leereListeAn() && <div className="hint" role="alert">{tt("Die gemeldeten Probleme konnten nicht geladen werden — die Liste ist also nicht unbedingt leer.")}</div>}
-        <div className="hint">{tt("Jede Meldung bleibt offen, bis jemand antwortet: Übernehmen (in Bearbeitung), dann Erledigt mit Antwort. Jeder Schritt geht an den Mitarbeiter und in den Verlauf.")}</div>
+        <Erklaerung><div className="hint">{tt("Jede Meldung bleibt offen, bis jemand antwortet: Übernehmen (in Bearbeitung), dann Erledigt mit Antwort. Jeder Schritt geht an den Mitarbeiter und in den Verlauf.")}</div></Erklaerung>
         {offen.map((p) => (
           <div key={p.id} className="drow" data-anker="unterkunft.problem-offen" data-id={p.id}>
             <span className="w150 dchip">{p.status === "in_bearbeitung" ? <span className="wchip amber" data-status="in_bearbeitung">{tt("In Bearbeitung")}</span> : <span className="wchip red">{tt("Offen")}</span>}</span>

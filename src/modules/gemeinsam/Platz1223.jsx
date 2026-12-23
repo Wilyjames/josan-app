@@ -9,7 +9,7 @@ import "./platz1223.css";
 
 /** Une chose = une ligne ; la toucher ouvre ce qui était là avant. `wert` : ce qui compte, à droite. `ton` : rot | orange. `art` : "bereich" (un bloc entier). */
 export function Kurz({ was, wert = "", ton = "", art = "", unten = false, children }) {
-  if (!usePlatz()) return <>{children}</>;
+  const an = usePlatz(); if (!an || !was) return <>{children}</>;   // sans titre : rien à plier
   return (
     <details className="pz" data-ton={ton || undefined} data-art={art || undefined} data-unten={unten || undefined} data-anker="platz.zeile">
       <summary><b>{was}</b>{wert ? <span>{wert}</span> : null}</summary>

@@ -113,7 +113,13 @@ const volet = (el) => /^(mat-volet-|material\.verfolgung-tab-)/.test(el.getAttri
 export const nurAuf = (el) => el.tagName === "SUMMARY" || el.getAttribute("role") === "tab" || el.hasAttribute("aria-expanded") || el.hasAttribute("data-ansicht") || el.classList.contains("zentrale-glied") || volet(el);
 export const istAuf = (el) => (el.tagName === "SUMMARY" ? !!(el.parentElement && el.parentElement.open) : ["aria-expanded", "aria-selected", "aria-pressed"].some((a) => el.getAttribute(a) === "true") || el.getAttribute("aria-current") === "page" || (volet(el) && el.classList.contains("on")));
 const zuSehen = (el) => !!el && !el.disabled && (typeof el.checkVisibility !== "function" || el.checkVisibility());
-const finde = (wahl, doc) => [...doc.querySelectorAll(wahl)].find(zuSehen) || null;
+/** ressourcen:platz_1223 : le but est dans une ligne fermée du téléphone (details.pz, visible elle-même) — elle s'ouvre, rien d'autre. */
+const ausZeile = (el) => {
+  const zu = []; for (let d = el.closest("details:not([open])"); d; d = d.parentElement && d.parentElement.closest("details:not([open])")) { if (!d.classList.contains("pz")) return false; zu.push(d); }
+  if (!zu.length || !zuSehen(zu[zu.length - 1])) return false;
+  zu.forEach((d) => { d.open = true; }); return zuSehen(el);
+};
+const finde = (wahl, doc) => { const alle = [...doc.querySelectorAll(wahl)]; return alle.find(zuSehen) || alle.find(ausZeile) || null; };
 
 /** Seule la surface qui défile vraiment bouge : scrollIntoView décalerait aussi la coque de l'app. */
 function zeige(el) {
