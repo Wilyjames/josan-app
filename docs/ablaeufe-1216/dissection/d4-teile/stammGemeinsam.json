@@ -172,12 +172,12 @@
     [
      1,
      64,
-     "Bande de Zentrale : imports (zentralen.js, enteteModell, ueberlauf, hfTexteMelden), sigles KURZ, zumAbschnitt (défilement dans Mein Konto), ramenen/zeigeAktiv : mesure après peinture (rAF+setTimeout) et à resize ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici."
+     "Bande de Zentrale : imports (zentralen.js, enteteModell, ueberlauf, hfTexteMelden), sigles KURZ, zumAbschnitt (défilement dans Mein Konto), ramenen/zeigeAktiv : mesure après peinture (rAF+setTimeout) et à resize ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
     ],
     [
      65,
      103,
-     "Composant : hfTexteMelden(view) à chaque rendu (réécriture DOM sous clé hotfix:texte_1214), bande modèle sous ui:entete_modell_1123/entete_alle_1123, glieder cliquables → go(view) (navigation, droits de go), onglets Team ; aucune écriture persistante. · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici."
+     "Composant : hfTexteMelden(view) à chaque rendu (réécriture DOM sous clé hotfix:texte_1214), bande modèle sous ui:entete_modell_1123/entete_alle_1123, glieder cliquables → go(view) (navigation, droits de go), onglets Team ; aucune écriture persistante. · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -527,7 +527,7 @@
     [
      1,
      62,
-     "Panneau central des adresses de chantier : PruefZelle géocode l'adresse (lib/geo.js adressePruefen, fetch de lecture) puis l.48 écrit lat/lon/geprueft via schreiben(…, gemessen) si le droit est là et que l'adresse mesurée est encore la même (mitKoordinaten). · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici."
+     "Panneau central des adresses de chantier : PruefZelle géocode l'adresse (lib/geo.js adressePruefen, fetch de lecture) puis l.48 écrit lat/lon/geprueft via schreiben(…, gemessen) si le droit est là et que l'adresse mesurée est encore la même (mitKoordinaten). · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
     ],
     [
      63,
@@ -537,7 +537,7 @@
     [
      93,
      123,
-     "Rendu : compte des adresses, Rückgängig, mention nur-lesen / Freigabe je Konto, bouton archives ; tableau avec champs (onBlur), colonne Bundesland sous lohn:feiertag_arbeitsort (l.112 mutiereStammdaten(mitBaustellenBundesland)), prüfen, Einsätze, Archivieren. Imports en bas (jeKontoFreigabe, feiertageLand, n3Emittenten1213). · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici."
+     "Rendu : compte des adresses, Rückgängig, mention nur-lesen / Freigabe je Konto, bouton archives ; tableau avec champs (onBlur), colonne Bundesland sous lohn:feiertag_arbeitsort (l.112 mutiereStammdaten(mitBaustellenBundesland)), prüfen, Einsätze, Archivieren. Imports en bas (jeKontoFreigabe, feiertageLand, n3Emittenten1213). · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -877,7 +877,7 @@
     [
      1,
      72,
-     "Écran Stammdaten sorti d'App.jsx (T36) : imports (rôles, verwaltungRepository, distanzRepository, notificationsRepository, austrittLohnMelden, supabase, kontenHotfix, Eintritt…) ; composants restés dans App.jsx importés en cycle (BaustellenAdressenPanel, BueroPersonal, LohnSaetze, ZertPflege, KundenStammdaten, rechteGesten, meldeZugangEntzug). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 01c82af2eae) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici."
+     "Écran Stammdaten sorti d'App.jsx (T36) : imports (rôles, verwaltungRepository, distanzRepository, notificationsRepository, austrittLohnMelden, supabase, kontenHotfix, Eintritt…) ; composants restés dans App.jsx importés en cycle (BaustellenAdressenPanel, BueroPersonal, LohnSaetze, ZertPflege, KundenStammdaten, rechteGesten, meldeZugangEntzug). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 01c82af2eae) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
     ],
     [
      73,
@@ -887,7 +887,7 @@
     [
      116,
      198,
-     "werKlassiert (nom de la personne pour la trace) ; droits darfBetriebsregeln/darfRechteAendern/stamm:rechte_zu ; darfDokumentRegel ; registerFortschritt ; dokRegelWechseln l.176-198 : prévision (vorschauSatz), frage gefahr, dokumentRegelSetzen avec schreiben l.194 = setStammdaten (relu sous stamm:fix_gros1_1208), toast « neu gesperrt ». · Lignes réancrées le 23.12 (diff depuis 8c676cc8c4b) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici."
+     "werKlassiert (nom de la personne pour la trace) ; droits darfBetriebsregeln/darfRechteAendern/stamm:rechte_zu ; darfDokumentRegel ; registerFortschritt ; dokRegelWechseln l.176-198 : prévision (vorschauSatz), frage gefahr, dokumentRegelSetzen avec schreiben l.194 = setStammdaten (relu sous stamm:fix_gros1_1208), toast « neu gesperrt ». · Lignes réancrées le 23.12 (diff depuis 8c676cc8c4b) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
     ],
     [
      199,
@@ -907,7 +907,7 @@
     [
      388,
      531,
-     "del (Austritt) : austrittMonatsKarte, austrittSchichten/offeneZusagen comptés avant ; frage avec LÖSCHEN ; l.456 mitarbeiterEntfernt nurPruefen (refus mois clos), l.457 mitarbeiterEntfernen sur app:stammdaten ; l.471 updateWeek(austrittZelleLeeren) + Verlauf aus_schicht_entfernt l.472 ; toasts ; Verlauf mitarbeiter_entfernt l.491 (sans taux) ; l.509 austrittLohnMelden (cloche paie) ; l.528 cascade verwaltungRepository.mitarbeiterEntfernt('Austritt') puis relecture state:qualis. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici."
+     "del (Austritt) : austrittMonatsKarte, austrittSchichten/offeneZusagen comptés avant ; frage avec LÖSCHEN ; l.456 mitarbeiterEntfernt nurPruefen (refus mois clos), l.457 mitarbeiterEntfernen sur app:stammdaten ; l.471 updateWeek(austrittZelleLeeren) + Verlauf aus_schicht_entfernt l.472 ; toasts ; Verlauf mitarbeiter_entfernt l.491 (sans taux) ; l.509 austrittLohnMelden (cloche paie) ; l.528 cascade verwaltungRepository.mitarbeiterEntfernt('Austritt') puis relecture state:qualis. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
     ],
     [
      532,
@@ -942,7 +942,7 @@
     [
      998,
      1086,
-     "KUNDEN (KundenStammdaten d'App, droit darfRegelnAendern) ; BAUSTELLEN-ADRESSEN (panneau) ; SPERRREGEL radio l.1042 → dokRegelWechseln, avancement du registre ; VORSCHAU-HORIZONT l.1075-1086 : sous fix_gros1 GeduldigesFeld + geprueftSchreiben l.1081 + Verlauf regeln_geaendert, sinon setStammdaten direct l.1085 sans trace. · Lignes réancrées le 23.12 (diff depuis 8c676cc8c4b) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2c78c528fce9d7066dca2a9df33b5d4d6be46844) ; le contenu du changement n'est pas relu ici."
+     "KUNDEN (KundenStammdaten d'App, droit darfRegelnAendern) ; BAUSTELLEN-ADRESSEN (panneau) ; SPERRREGEL radio l.1042 → dokRegelWechseln, avancement du registre ; VORSCHAU-HORIZONT l.1075-1086 : sous fix_gros1 GeduldigesFeld + geprueftSchreiben l.1081 + Verlauf regeln_geaendert, sinon setStammdaten direct l.1085 sans trace. · Lignes réancrées le 23.12 (diff depuis 8c676cc8c4b) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2c78c528fce9d7066dca2a9df33b5d4d6be46844) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1087,

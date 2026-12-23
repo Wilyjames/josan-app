@@ -86,7 +86,7 @@
     [
      56,
      109,
-     "materialBefund: unter Mindestbestand rot, Mindestbestand innerhalb 21 Tagen orange mit Datum, überfällige Rückgaben (Baustellenende/entfallen/zu lange draußen); Aktion nur Navigation zuSeg('bestand'|'ar'). Keine Bestellung, keine Rückgabe ausgelöst trotz Kopf 'Retours lancés' — nur Anzeige, keine Stufe. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici."
+     "materialBefund: unter Mindestbestand rot, Mindestbestand innerhalb 21 Tagen orange mit Datum, überfällige Rückgaben (Baustellenende/entfallen/zu lange draußen); Aktion nur Navigation zuSeg('bestand'|'ar'). Keine Bestellung, keine Rückgabe ausgelöst trotz Kopf 'Retours lancés' — nur Anzeige, keine Stufe. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -316,7 +316,7 @@
     [
      1,
      50,
-     "ZVH_CSS: Stylesheet der Zwilling-Panels (Präfix zvh-, Titel, Zahlenkacheln mit Ton rot/orange/ok/info, Liste mit Tonbalken, Warum-Details, Knöpfe, Mobil- und Touch-Regeln). Reines CSS als String, keine Logik, keine Schreibung. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici."
+     "ZVH_CSS: Stylesheet der Zwilling-Panels (Präfix zvh-, Titel, Zahlenkacheln mit Ton rot/orange/ok/info, Liste mit Tonbalken, Warum-Details, Knöpfe, Mobil- und Touch-Regeln). Reines CSS als String, keine Logik, keine Schreibung. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -536,7 +536,7 @@
     [
      1,
      51,
-     "Warteschlange lesen und melden (zwilling:ein_zustand_1213): echtesRpc via supabase.rpc; zustandLesen ruft RPC zwilling_fakten_lesen und setzt den Zustand; zustandNeuLesen bündelt; assistentMelden schreibt per RPC zwilling_fakten_melden (p_quelle assistent, Name-Regex, katalog_id ausser bei GESCHUETZT-Regeln). Profil = angemeldeter Nutzer, Recht prüft der Server. · Nachgelesen 18.12 (Diff seit cc7daa157e): FIX-SERVEUR 16.12 B1 — zwilling_fakten_lesen nur mit Büro-Profil (vorabGesperrt). Nur Lesen. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici."
+     "Warteschlange lesen und melden (zwilling:ein_zustand_1213): echtesRpc via supabase.rpc; zustandLesen ruft RPC zwilling_fakten_lesen und setzt den Zustand; zustandNeuLesen bündelt; assistentMelden schreibt per RPC zwilling_fakten_melden (p_quelle assistent, Name-Regex, katalog_id ausser bei GESCHUETZT-Regeln). Profil = angemeldeter Nutzer, Recht prüft der Server. · Nachgelesen 18.12 (Diff seit cc7daa157e): FIX-SERVEUR 16.12 B1 — zwilling_fakten_lesen nur mit Büro-Profil (vorabGesperrt). Nur Lesen. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
     ],
     [
      52,
@@ -606,22 +606,22 @@
    ]
   },
   "src/modules/zwillingZustand/zustand.js": {
-   "lignes": 238,
+   "lignes": 246,
    "tranches": [
     [
      1,
      62,
-     "Ein Zustand (zwilling:ein_zustand_1213): GESCHUETZT-Regeln (lohn_ist_abweichung, monat_nicht_abschliessbar, lohn_abrechnung_ungesehen, abwesenheit_offen, lohn_pruefung, krankmeldung) nur an Inhaber und ohne katalog_id — Schutz, Lohn — D-LOHN; FELDER-Whitelist; zustandSetzen/Abonnieren; faktAlsEintrag formt Server-Fakt (quelle netz/ereignis/kompass) zur Eintragsform, Netz-Fakt zeigt Ablaufname und Schritt nr/anzahl. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 367ea6fcb8e) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici."
+     "Ein Zustand (zwilling:ein_zustand_1213): GESCHUETZT-Regeln (lohn_ist_abweichung, monat_nicht_abschliessbar, lohn_abrechnung_ungesehen, abwesenheit_offen, lohn_pruefung, krankmeldung) nur an Inhaber und ohne katalog_id — Schutz, Lohn — D-LOHN; FELDER-Whitelist; zustandSetzen/Abonnieren; faktAlsEintrag formt Server-Fakt (quelle netz/ereignis/kompass) zur Eintragsform, Netz-Fakt zeigt Ablaufname und Schritt nr/anzahl. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 367ea6fcb8e) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
     ],
     [
      63,
      125,
-     "zustandMischen fügt Server-Fakten der eigenen Profile zur lokalen Liste; zustandNurServer (Q2 zwilling:q2_konzept_1213) nur Server-Liste; messungAus baut aus gemessenen Regeln die Fakten mit katalog_id aus REGEL_ANKER, objekt_art/ref (objektFuerFakt unter conceptResteAn), inhaber je Regel. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici."
+     "zustandMischen fügt Server-Fakten der eigenen Profile zur lokalen Liste; zustandNurServer (Q2 zwilling:q2_konzept_1213) nur Server-Liste; messungAus baut aus gemessenen Regeln die Fakten mit katalog_id aus REGEL_ANKER, objekt_art/ref (objektFuerFakt unter conceptResteAn), inhaber je Regel. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
     ],
     [
      126,
-     238,
-     "Veröffentlichung höchstens einmal je Minute und nur bei geänderter Messung: zustandBeobachten plant, zustandJetztMelden ruft über das Tor RPC zwilling_fakten_melden (p_quelle kompass). Läuft im Browser des angemeldeten Nutzers, kein Server-Cron; ohne geöffnete App keine Messung. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 367ea6fcb8e) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
+     246,
+     "Veröffentlichung höchstens einmal je Minute und nur bei geänderter Messung: zustandBeobachten plant, zustandJetztMelden ruft über das Tor RPC zwilling_fakten_melden (p_quelle kompass). Läuft im Browser des angemeldeten Nutzers, kein Server-Cron; ohne geöffnete App keine Messung. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 367ea6fcb8e) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

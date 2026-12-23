@@ -67,7 +67,7 @@
         [
           1,
           68,
-          "Carte verte du haut de Team, pure : naechsteSchicht, heldOhneEinsatz ('Heute kein Einsatz', prochain Einsatz), heldFuss (offene Punkte / laden / Anträge warten / Keine), standardFaden (fil ouvert d'office au bureau), heldMitFuerDich (chiffre de Für dich, état unbekannt laedt/fehler), schichtZeit et laufendeSchicht (Schicht de nuit de la veille prioritaire). Aucune écriture. Incohérence : tag0 calcule minuit dans le fuseau de l'appareil alors que l'affichage force Europe/Berlin. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici."
+          "Carte verte du haut de Team, pure : naechsteSchicht, heldOhneEinsatz ('Heute kein Einsatz', prochain Einsatz), heldFuss (offene Punkte / laden / Anträge warten / Keine), standardFaden (fil ouvert d'office au bureau), heldMitFuerDich (chiffre de Für dich, état unbekannt laedt/fehler), schichtZeit et laufendeSchicht (Schicht de nuit de la veille prioritaire). Aucune écriture. Incohérence : tag0 calcule minuit dans le fuseau de l'appareil alors que l'affichage force Europe/Berlin. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
         ]
       ]
     },
@@ -287,7 +287,7 @@
         [
           1,
           100,
-          "useTeamMaChats : agrège les lectures de la liste Team (useMaBaustellen, useSchichtUnread, useQueries chatRepository.nachrichten, useMeineAbteilungsFaeden, team-alle, team-gruppen-meine, alleProfilRepository.lesen, Sakra-Kanal, Schwarzes Brett) en chatsZeilen/chatsZahlen, seed palette en DEV. useTeamMaHeld : carte verte (laufendeSchicht, heldOhneEinsatz, chiffre de Für dich) et ÉCRITURE l.85 checkinAusfuehren « Ich bin da » (check-in, cité D1 maTeamB1.ichBinDa), garde nurLesen l.82. Profil mitarbeiter. Défaut : le verrou du check-in est l'état `busy` (pas une ref), deux touchers avant le rendu peuvent lancer deux check-ins. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici."
+          "useTeamMaChats : agrège les lectures de la liste Team (useMaBaustellen, useSchichtUnread, useQueries chatRepository.nachrichten, useMeineAbteilungsFaeden, team-alle, team-gruppen-meine, alleProfilRepository.lesen, Sakra-Kanal, Schwarzes Brett) en chatsZeilen/chatsZahlen, seed palette en DEV. useTeamMaHeld : carte verte (laufendeSchicht, heldOhneEinsatz, chiffre de Für dich) et ÉCRITURE l.85 checkinAusfuehren « Ich bin da » (check-in, cité D1 maTeamB1.ichBinDa), garde nurLesen l.82. Profil mitarbeiter. Défaut : le verrou du check-in est l'état `busy` (pas une ref), deux touchers avant le rendu peuvent lancer deux check-ins. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
         ]
       ]
     },
@@ -337,7 +337,7 @@
         [
           1,
           57,
-          "Rendu du Schwarzes Brett MA : en-tête, cartes Aushang (titre, texte, pour qui, 'Geändert · bitte erneut lesen'), bouton a.knopf « Gelesen & verstanden » (l.38 → onBestaetigen) et « Bestätigung zurücknehmen » (l.43 → onZuruecknehmen), aucun bouton en Nur-Ansicht (NUR_LESEN_BRETT). Composant de présentation : les écritures vivent dans BrettSchirm. · Lignes réancrées le 23.12 (diff depuis 2c78c528fce9d7066dca2a9df33b5d4d6be46844) ; le contenu du changement n'est pas relu ici."
+          "Rendu du Schwarzes Brett MA : en-tête, cartes Aushang (titre, texte, pour qui, 'Geändert · bitte erneut lesen'), bouton a.knopf « Gelesen & verstanden » (l.38 → onBestaetigen) et « Bestätigung zurücknehmen » (l.43 → onZuruecknehmen), aucun bouton en Nur-Ansicht (NUR_LESEN_BRETT). Composant de présentation : les écritures vivent dans BrettSchirm. · Lignes réancrées le 23.12 (diff depuis 2c78c528fce9d7066dca2a9df33b5d4d6be46844) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
         ]
       ]
     },
@@ -493,7 +493,7 @@
     }
   ],
   "bugs": [
-    "src/modules/maTeamB1/useTeamMaChats.js:87 — le verrou de « Ich bin da » est l'état React `busy` (pas une ref) : deux touchers avant le rendu suivant passent tous deux la garde et lancent deux checkinAusfuehren (les autres envois du module utilisent des refs : sendeSperre.js, useTeamFuerDich laufend).",
+    "src/modules/maTeamB1/useTeamMaChats.js:88 — le verrou de « Ich bin da » est l'état React `busy` (pas une ref) : deux touchers avant le rendu suivant passent tous deux la garde et lancent deux checkinAusfuehren (les autres envois du module utilisent des refs : sendeSperre.js, useTeamFuerDich laufend).",
     "src/modules/maTeamB2/maGruppeAnsicht.js:17 — darfSchreiben exige g.verwalter : un MA simple membre d'un groupe Allgemein/Projekt ne voit jamais la saisie, alors que useMaGruppe.js:46-48 annonce le rétablissement de l'écriture du MA dans ces groupes et que sendenGeste (useMaGruppe.js:53) ne vérifie que l'Unterweisung — UI et geste incohérents.",
     "src/modules/maTeamB1/useTeamFuerDich.js:77 — ts1 appelle w.ts1Grund (dialogue frage du motif) AVANT le verrou `sperre`/laufend : un double toucher sur « Nein » ouvre deux dialogues et peut envoyer deux réponses TS-1 successives.",
     "src/modules/maTeamB1/heldImmer.js:7 — tag0 met minuit dans le fuseau de l'appareil, alors que les dates affichées forcent Europe/Berlin : hors fuseau Berlin, « prochain Einsatz » / « Heute kein Einsatz » peuvent viser le mauvais jour.",

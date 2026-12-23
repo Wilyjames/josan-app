@@ -97,7 +97,7 @@
     [
      1,
      171,
-     "En-tête du panneau « Planungs-Assistent » (W4) : il n'écrit rien lui-même, les gestes sortent vers l'appelant. Imports (tapSperre anti-double-tap, useSinnMelden/planungHerkunft du Zwilling, planungsErklaerung, planungsVorschlaege, sperrText, interrupteurs r36/q3), constantes TAGE, ART_TON/ART_WORT (Offene Funktion, Sakra, Stammteam, Person, Hinweis), AUSNAHME_WORT (motifs de la Bedarfsprognose), HINDERNIS_WORT (« Monat abgeschlossen », « Nur lesen », « Keine freie Zeile »), basisText (« 7 von 9 Wochen » ou « nicht bekannt »), GrundZeile (une raison de rang), début de la signature du composant (props du jour, candidats, pruefe, nurLesen…). Aucune écriture dans la tranche. · Nachgelesen 23.12 (Diff seit 630a1ddafe2): clé josan:zwilling_eins_1223 : AN, l'hôte donne `machbar` et useTagUrteile juge les candidats (véhicule, trajet, lit) ; qui ne peut pas venir sort de la liste et sa raison se lit dessous (KommtNicht) ; AUS, machbar = null, la liste d'hier. Aucune écriture nouvelle, onEinplanen reste le seul geste. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici."
+     "En-tête du panneau « Planungs-Assistent » (W4) : il n'écrit rien lui-même, les gestes sortent vers l'appelant. Imports (tapSperre anti-double-tap, useSinnMelden/planungHerkunft du Zwilling, planungsErklaerung, planungsVorschlaege, sperrText, interrupteurs r36/q3), constantes TAGE, ART_TON/ART_WORT (Offene Funktion, Sakra, Stammteam, Person, Hinweis), AUSNAHME_WORT (motifs de la Bedarfsprognose), HINDERNIS_WORT (« Monat abgeschlossen », « Nur lesen », « Keine freie Zeile »), basisText (« 7 von 9 Wochen » ou « nicht bekannt »), GrundZeile (une raison de rang), début de la signature du composant (props du jour, candidats, pruefe, nurLesen…). Aucune écriture dans la tranche. · Nachgelesen 23.12 (Diff seit 630a1ddafe2): clé josan:zwilling_eins_1223 : AN, l'hôte donne `machbar` et useTagUrteile juge les candidats (véhicule, trajet, lit) ; qui ne peut pas venir sort de la liste et sa raison se lit dessous (KommtNicht) ; AUS, machbar = null, la liste d'hier. Aucune écriture nouvelle, onEinplanen reste le seul geste. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
     ],
     [
      172,
@@ -282,12 +282,12 @@
    ]
   },
   "src/modules/einsatzsteuerung/components/NichtGesendetMarke.jsx": {
-   "lignes": 28,
+   "lignes": 30,
    "tranches": [
     [
      1,
-     28,
-     "Marque « nicht gesendet » (LAUF 4, ma-erreichbarkeit) commune à la grille de semaine et à la table du Kasten : icône seule (HF8, Kasten de taille uniforme) avec mots en aria-label/title — 📵 « nicht zustellbar (ohne Akte) » pour une cellule sans fiche, 📨 « nicht gesendet » (ajouté après le dernier « Plan senden ») ou « Änderung nicht gesendet » (Schicht/équipe modifiée après l'envoi). Aucune écriture, aucun profil, aucun signal ; pas de défaut vu."
+     30,
+     "Marque « nicht gesendet » (LAUF 4, ma-erreichbarkeit) commune à la grille de semaine et à la table du Kasten : icône seule (HF8, Kasten de taille uniforme) avec mots en aria-label/title — 📵 « nicht zustellbar (ohne Akte) » pour une cellule sans fiche, 📨 « nicht gesendet » (ajouté après le dernier « Plan senden ») ou « Änderung nicht gesendet » (Schicht/équipe modifiée après l'envoi). Aucune écriture, aucun profil, aucun signal ; pas de défaut vu. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

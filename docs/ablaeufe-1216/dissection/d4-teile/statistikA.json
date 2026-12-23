@@ -217,25 +217,25 @@
     [
      1,
      137,
-     "En-tête de l'écran Wirtschaft (8 blocs, aucune arithmétique locale) ; liste BESITZER des 9 profils porteurs d'un Befund (l.59) ; StufenKarte (l.83) affiche une somme, sa formule et ses Belege ; Wirtschaft (l.131) garde l'absence de ctx. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici."
+     "En-tête de l'écran Wirtschaft (8 blocs, aucune arithmétique locale) ; liste BESITZER des 9 profils porteurs d'un Befund (l.59) ; StufenKarte (l.83) affiche une somme, sa formule et ses Belege ; Wirtschaft (l.131) garde l'absence de ctx. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
     ],
     [
      138,
-     310,
-     "WirtschaftInhalt : darf = darfSchreiben('kosten') l.149 ; Baustelle de départ lue en sessionStorage DEFIZIT_SEL (l.152), selEff seule autorité ; calcule erlösStufen, vergleichsReferenz, vollstaendigkeit, defizitUrteil, doppelVerdacht, beitragsRangliste, budgetAbweichung (lecture state:projekte l.245), séries et simulateur local (rechnen l.288, n'écrit rien) ; lecture des Befunde par befundRepository.liste (l.301). · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici."
+     315,
+     "WirtschaftInhalt : darf = darfSchreiben('kosten') l.149 ; Baustelle de départ lue en sessionStorage DEFIZIT_SEL (l.152), selEff seule autorité ; calcule erlösStufen, vergleichsReferenz, vollstaendigkeit, defizitUrteil, doppelVerdacht, beitragsRangliste, budgetAbweichung (lecture state:projekte l.245), séries et simulateur local (rechnen l.288, n'écrit rien) ; lecture des Befunde par befundRepository.liste (l.301). · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     311,
-     380,
+     316,
+     385,
      "befundMonateZu (lecture state:abschluss) ; formulaire Befund local, vorschlagen (l.319) pré-remplit depuis un Beitrag (porteur verwaltung / lnb / einsatzleiter) ; anlegen (l.327) → befundRepository.befundAnlegen (l.344) avec vorherWert = gewinn de la ligne et mois de Berlin ; ruf (l.354) enveloppe les gestes avec refetch et toast. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     381,
-     644,
-     "Rendu : en-tête collant (sélecteur de Baustelle, complétude, verdict), trois niveaux d'Erlös, « Wer trägt die Lücke » avec bouton « Als Befund » (l.461, ne fait que remplir le formulaire), référence comparable (choix du Nenner en mémoire), séries KW/Monat, budget du projet, simulateur « Szenario rechnen » (l.608, aucune écriture). · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici."
+     386,
+     651,
+     "Rendu : en-tête collant (sélecteur de Baustelle, complétude, verdict), trois niveaux d'Erlös, « Wer trägt die Lücke » avec bouton « Als Befund » (l.461, ne fait que remplir le formulaire), référence comparable (choix du Nenner en mémoire), séries KW/Monat, budget du projet, simulateur « Szenario rechnen » (l.608, aucune écriture). · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     645,
+     652,
      758,
      "Bloc Befunde : formulaire (titre, Eigentümer, Frist, Nachweis, nature de la cause), bouton « Befund anlegen » (l.662, fermé si !darf ou faute) ; liste par Baustelle avec « Aufgabe anlegen » → aufgabeVerknuepfen (l.707), champ « Ergebnis nachher » + « Abschließen » → befundAbschliessen (l.734, grund automatique « Korrektur nachgewiesen: » + nachweis) et BefundRueckwege (l.740)."
     ]
@@ -806,8 +806,8 @@
    "id": "statistik.befundAnlegen",
    "titre_de": "Befund anlegen",
    "appels": [
-    "src/modules/statistik/components/Wirtschaft.jsx:354",
-    "src/modules/statistik/components/Wirtschaft.jsx:676",
+    "src/modules/statistik/components/Wirtschaft.jsx:359",
+    "src/modules/statistik/components/Wirtschaft.jsx:683",
     "src/modules/statistik/befunde.js:127",
     "src/modules/statistik/befunde.js:172"
    ],
@@ -817,7 +817,7 @@
      "cible": "state:statistik_befunde (befunde[] + nouveau, status offen)"
     }
    ],
-   "ecran": "StatistikBereich › defizit › Wirtschaft › Befunde und Aufgaben (src/modules/statistik/components/Wirtschaft.jsx:644)",
+   "ecran": "StatistikBereich › defizit › Wirtschaft › Befunde und Aufgaben (src/modules/statistik/components/Wirtschaft.jsx:651)",
    "bouton": "Befund anlegen",
    "declencheur": "clic",
    "suivants": [
@@ -857,7 +857,7 @@
    "id": "statistik.befundAufgabeVerknuepfen",
    "titre_de": "Aufgabe zum Befund anlegen",
    "appels": [
-    "src/modules/statistik/components/Wirtschaft.jsx:721",
+    "src/modules/statistik/components/Wirtschaft.jsx:728",
     "src/modules/statistik/befunde.js:284",
     "src/modules/statistik/befunde.js:301",
     "src/modules/statistik/befunde.js:314"
@@ -872,7 +872,7 @@
      "cible": "state:statistik_befunde (status in_arbeit, aufgabeId)"
     }
    ],
-   "ecran": "StatistikBereich › defizit › Wirtschaft › Befund (src/modules/statistik/components/Wirtschaft.jsx:719)",
+   "ecran": "StatistikBereich › defizit › Wirtschaft › Befund (src/modules/statistik/components/Wirtschaft.jsx:726)",
    "bouton": "Aufgabe anlegen",
    "declencheur": "clic",
    "suivants": [
@@ -905,7 +905,7 @@
    "id": "statistik.befundAbschliessen",
    "titre_de": "Befund mit Vorher/Nachher abschließen",
    "appels": [
-    "src/modules/statistik/components/Wirtschaft.jsx:748",
+    "src/modules/statistik/components/Wirtschaft.jsx:755",
     "src/modules/statistik/befunde.js:217",
     "src/modules/statistik/befunde.js:237"
    ],
@@ -915,7 +915,7 @@
      "cible": "state:statistik_befunde (status abgeschlossen, nachherWert, wirkung)"
     }
    ],
-   "ecran": "StatistikBereich › defizit › Wirtschaft › Befund (src/modules/statistik/components/Wirtschaft.jsx:741)",
+   "ecran": "StatistikBereich › defizit › Wirtschaft › Befund (src/modules/statistik/components/Wirtschaft.jsx:748)",
    "bouton": "Abschließen",
    "declencheur": "clic",
    "suivants": [
@@ -2069,10 +2069,10 @@
    "ereignis": {
     "art": "signal",
     "quoi": "un Beitrag de la lacune (doublon, coût au-dessus de la médiane, facture manquante) sur une Baustelle déficitaire",
-    "ou": "src/modules/statistik/components/Wirtschaft.jsx:213"
+    "ou": "src/modules/statistik/components/Wirtschaft.jsx:218"
    },
    "erkennung": {
-    "heute": "src/modules/statistik/components/Wirtschaft.jsx:213 (beitragsRangliste au rendu) ; le Leitstand du statistiker lit les Befunde ouverts (src/modules/zwillingRegler/leitstand/ziele.js:207)",
+    "heute": "src/modules/statistik/components/Wirtschaft.jsx:218 (beitragsRangliste au rendu) ; le Leitstand du statistiker lit les Befunde ouverts (src/modules/zwillingRegler/leitstand/ziele.js:207)",
     "brancher": "calculer beitragsRangliste côté serveur et signaler un Beitrag bestätigt non suivi d'un Befund"
    },
    "signal_aus": [
@@ -2145,7 +2145,7 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "beitragsRangliste et vorschlagen(b) (src/modules/statistik/components/Wirtschaft.jsx:329)",
+      "daten": "beitragsRangliste et vorschlagen(b) (src/modules/statistik/components/Wirtschaft.jsx:334)",
       "schwelle": "Beitrag « bestätigt » (acte nommé) sur Baustelle en déficit, sans Befund ouvert identique ; une hypothèse reste proposée",
       "sichtbar": "cloche statistik_befund au porteur + Verlauf befund_angelegt",
       "zurueck": "befundZuruecknehmen src/modules/statistik/befunde.js:190"
@@ -2172,7 +2172,7 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "Befund offen sans aufgabeId (src/modules/statistik/components/Wirtschaft.jsx:719)",
+      "daten": "Befund offen sans aufgabeId (src/modules/statistik/components/Wirtschaft.jsx:726)",
       "schwelle": "tout Befund offen non zurückgenommen reçoit sa tâche (idempotente par clientRequestId)",
       "sichtbar": "cloche wichtig au porteur (befunde.js:319)",
       "zurueck": "aufgabeTrennen src/modules/statistik/befunde.js:329"

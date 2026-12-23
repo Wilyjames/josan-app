@@ -662,7 +662,7 @@
     [
      1941,
      2081,
-     "rechtEntzogenNotif (konto:<id> kritisch), chatNachrichtNotifs (une cloche par destinataire, jamais à l'émetteur), mitteilungNotif, chatNotifIdsFuerKanal, schulungAngekuendigtNotif (ma:<id> ou ma:*), entscheidungGeschlossen/Vertagt/Abgelehnt/AufschubZurueck/GeoeffnetNotif (dispo:<besitzer>). Fabriques pures appelées par les modules émetteurs (hors lot). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "rechtEntzogenNotif (konto:<id> kritisch), chatNachrichtNotifs (une cloche par destinataire, jamais à l'émetteur), mitteilungNotif, chatNotifIdsFuerKanal, schulungAngekuendigtNotif (ma:<id> ou ma:*), entscheidungGeschlossen/Vertagt/Abgelehnt/AufschubZurueck/GeoeffnetNotif (dispo:<besitzer>). Fabriques pures appelées par les modules émetteurs (hors lot). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

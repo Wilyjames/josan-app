@@ -20,8 +20,6 @@ import { DIMENSION, DIMENSIONEN, dimensionVonRegel } from "../../lib/smart/dimen
 import { BEIFAHRER_GRUND, BEIFAHRER_MAX, fremderSatz, gleicheZusammen } from "../../lib/smart/beifahrer.js";
 import { erfahrungSaetze } from "../../lib/smart/erfahrungSaetze.js";
 import { HORIZONT, horizontVon } from "../../lib/smart/lage.js";
-import { leerSatz, nichtAllesGeladen } from "../../lib/planUngelesen.js";
-import { absageText } from "./absageHeute.js";
 import { zwillingEinsAn } from "../planspielFassung/josan/schalter.js";
 
 export const lageNeuAn = () => zwillingEinsAn();

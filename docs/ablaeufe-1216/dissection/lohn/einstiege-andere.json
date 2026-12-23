@@ -232,7 +232,7 @@
  {
   "quelle": "D4",
   "ablauf_oder_id": "antraege.antragStellen",
-  "text": "id=antraege.antragStellen | titre_de=Antrag stellen (Schichttausch oder Vorschuss) | ecran=MA-App › Anträge › Schicht-Tausch / Vorschuss beantragen (src/modules/antraege/components/MaSonstigeAntraege.jsx:469) | bouton=Antrag senden | declencheur=clic | profil=mitarbeiter | droit=src/modules/antraege/repository.js:1823 (torWache('antraege') se tait devant le rôle mitarbeiter, cf. src/lib/torwache.j"
+  "text": "id=antraege.antragStellen | titre_de=Antrag stellen (Schichttausch oder Vorschuss) | ecran=MA-App › Anträge › Schicht-Tausch / Vorschuss beantragen (src/modules/antraege/components/MaSonstigeAntraege.jsx:470) | bouton=Antrag senden | declencheur=clic | profil=mitarbeiter | droit=src/modules/antraege/repository.js:1823 (torWache('antraege') se tait devant le rôle mitarbeiter, cf. src/lib/torwache.j"
  },
  {
   "quelle": "D4",
@@ -307,12 +307,12 @@
  {
   "quelle": "D4",
   "ablauf_oder_id": "abschluss.monatSchliessen",
-  "text": "type=verlauf | ou=src/modules/abschluss/components/MonatsAbschluss.jsx:209 | quoi=lohn/lohn_ausgleich_vorgemerkt (si ausgleich)"
+  "text": "type=verlauf | ou=src/modules/abschluss/components/MonatsAbschluss.jsx:210 | quoi=lohn/lohn_ausgleich_vorgemerkt (si ausgleich)"
  },
  {
   "quelle": "D4",
   "ablauf_oder_id": "abschluss.monatsbuecherArchivieren",
-  "text": "id=abschluss.monatsbuecherArchivieren | titre_de=Monatsbücher aller Abteilungen archivieren | ecran=MonatsAbschluss (panneau du Lohn-Monat, vue lohnauto) src/modules/abschluss/components/MonatsAbschluss.jsx:255 (en fond, après la clôture) | declencheur=geste:abschluss.monatSchliessen | profil=lohn | droit=src/modules/abschluss/repository.js:419 (drole = rolle de la clôture, défaut master) ; src/li"
+  "text": "id=abschluss.monatsbuecherArchivieren | titre_de=Monatsbücher aller Abteilungen archivieren | ecran=MonatsAbschluss (panneau du Lohn-Monat, vue lohnauto) src/modules/abschluss/components/MonatsAbschluss.jsx:256 (en fond, après la clôture) | declencheur=geste:abschluss.monatSchliessen | profil=lohn | droit=src/modules/abschluss/repository.js:419 (drole = rolle de la clôture, défaut master) ; src/li"
  },
  {
   "quelle": "D4",
@@ -507,7 +507,7 @@
  {
   "quelle": "D4",
   "ablauf_oder_id": "D4.antraege.vorschuss",
-  "text": "art=eingabe | quoi=le Mitarbeiter ouvre « Vorschuss beantragen » | ou=src/modules/antraege/components/MaSonstigeAntraege.jsx:515"
+  "text": "art=eingabe | quoi=le Mitarbeiter ouvre « Vorschuss beantragen » | ou=src/modules/antraege/components/MaSonstigeAntraege.jsx:516"
  },
  {
   "quelle": "D4",
@@ -522,7 +522,7 @@
  {
   "quelle": "D4",
   "ablauf_oder_id": "D4.antraege.vorschussStellen",
-  "text": "art=eingabe | quoi=formulaire Vorschuss du Mitarbeiter | ou=src/modules/antraege/components/MaSonstigeAntraege.jsx:521"
+  "text": "art=eingabe | quoi=formulaire Vorschuss du Mitarbeiter | ou=src/modules/antraege/components/MaSonstigeAntraege.jsx:522"
  },
  {
   "quelle": "D4",
@@ -577,17 +577,17 @@
  {
   "quelle": "D4",
   "ablauf_oder_id": "D4.abschluss.monatSchliessen",
-  "text": "geste=abschluss.monatSchliessen | profil=lohn | ecran=MonatsAbschluss (panneau du Lohn-Monat, vue lohnauto) src/modules/abschluss/components/MonatsAbschluss.jsx:255 | auto=Lohn — à disséquer après décision de la Chefin"
+  "text": "geste=abschluss.monatSchliessen | profil=lohn | ecran=MonatsAbschluss (panneau du Lohn-Monat, vue lohnauto) src/modules/abschluss/components/MonatsAbschluss.jsx:256 | auto=Lohn — à disséquer après décision de la Chefin"
  },
  {
   "quelle": "D4",
   "ablauf_oder_id": "D4.abschluss.monatSchliessen",
-  "text": "geste=abschluss.monatsbuecherArchivieren | profil=lohn | ecran=MonatsAbschluss (panneau du Lohn-Monat, vue lohnauto) src/modules/abschluss/components/MonatsAbschluss.jsx:255 | auto=automatisch | auto_beleg=src/modules/abschluss/repository.js:290 (monatsBuecher appelé par schliessen, sans geste humain)"
+  "text": "geste=abschluss.monatsbuecherArchivieren | profil=lohn | ecran=MonatsAbschluss (panneau du Lohn-Monat, vue lohnauto) src/modules/abschluss/components/MonatsAbschluss.jsx:256 | auto=automatisch | auto_beleg=src/modules/abschluss/repository.js:290 (monatsBuecher appelé par schliessen, sans geste humain)"
  },
  {
   "quelle": "D4",
   "ablauf_oder_id": "D4.abschluss.monatSchliessen",
-  "text": "brancher=un cron serveur au 1er du mois qui calcule abschlussPruefung et pose une cloche dispo:lohn « Monat X schließbar » ; aujourd'hui seul l'écran le montre (src/modules/abschluss/components/MonatsAbschluss.jsx:328)"
+  "text": "brancher=un cron serveur au 1er du mois qui calcule abschlussPruefung et pose une cloche dispo:lohn « Monat X schließbar » ; aujourd'hui seul l'écran le montre (src/modules/abschluss/components/MonatsAbschluss.jsx:329)"
  },
  {
   "quelle": "D4",
@@ -602,7 +602,7 @@
  {
   "quelle": "D4",
   "ablauf_oder_id": "D4.abschluss.monatOeffnen",
-  "text": "geste=abschluss.monatOeffnen | profil=lohn | ecran=MonatsAbschluss (panneau du Lohn-Monat, vue lohnauto) src/modules/abschluss/components/MonatsAbschluss.jsx:255 | auto=Lohn — à disséquer après décision de la Chefin"
+  "text": "geste=abschluss.monatOeffnen | profil=lohn | ecran=MonatsAbschluss (panneau du Lohn-Monat, vue lohnauto) src/modules/abschluss/components/MonatsAbschluss.jsx:256 | auto=Lohn — à disséquer après décision de la Chefin"
  },
  {
   "quelle": "D4",
@@ -672,7 +672,7 @@
  {
   "quelle": "D4",
   "ablauf_oder_id": null,
-  "text": "ort=src/modules/abschluss/components/MonatsAbschluss.jsx:210 | raison=lohnkostenBeimAbschluss écrit (selon son commentaire) un coût salarial par chantier ; appel non repéré par le grep (paie, non lu) | lot=schale"
+  "text": "ort=src/modules/abschluss/components/MonatsAbschluss.jsx:211 | raison=lohnkostenBeimAbschluss écrit (selon son commentaire) un coût salarial par chantier ; appel non repéré par le grep (paie, non lu) | lot=schale"
  },
  {
   "quelle": "D4",
@@ -1002,7 +1002,7 @@
  {
   "quelle": "D5bis",
   "ablauf_oder_id": null,
-  "text": "src/modules/zwillingMa/quellen.js:15 Import weekEinsaetze aus lib/woche.js (Schichten, Ist fehlt)."
+  "text": "src/modules/zwillingMa/quellen.js:16 Import weekEinsaetze aus lib/woche.js (Schichten, Ist fehlt)."
  },
  {
   "quelle": "D5bis",
@@ -1022,12 +1022,12 @@
  {
   "quelle": "D5bis",
   "ablauf_oder_id": null,
-  "text": "src/modules/zwillingMa/quellen.js:200 Kraftstoff-Lohnabzüge des MA werden gelesen und als Faden 'Lohnabzug Kraftstoff' angezeigt (kette.js:273)."
+  "text": "src/modules/zwillingMa/quellen.js:216 Kraftstoff-Lohnabzüge des MA werden gelesen und als Faden 'Lohnabzug Kraftstoff' angezeigt (kette.js:273)."
  },
  {
   "quelle": "D5bis",
   "ablauf_oder_id": null,
-  "text": "src/modules/zwillingMa/quellen.js:144 abschlussRepository.istGeschlossen(Monat) für die letzten 3 Monate (Monatsabschluss)."
+  "text": "src/modules/zwillingMa/quellen.js:145 abschlussRepository.istGeschlossen(Monat) für die letzten 3 Monate (Monatsabschluss)."
  },
  {
   "quelle": "D5bis",
@@ -1062,12 +1062,12 @@
  {
   "quelle": "D5bis",
   "ablauf_oder_id": null,
-  "text": "src/modules/zwillingRegler/leitstand/laden.js:113 Lesen von state:ist und state:monatsabschluss (auf Status reduziert)"
+  "text": "src/modules/zwillingRegler/leitstand/laden.js:127 Lesen von state:ist und state:monatsabschluss (auf Status reduziert)"
  },
  {
   "quelle": "D5bis",
   "ablauf_oder_id": null,
-  "text": "src/modules/zwillingRegler/leitstand/laden.js:181 Vorschuss-Anträge für Profil lohn/chefin gelesen, Betrag entfernt (ohneBetrag)"
+  "text": "src/modules/zwillingRegler/leitstand/laden.js:195 Vorschuss-Anträge für Profil lohn/chefin gelesen, Betrag entfernt (ohneBetrag)"
  },
  {
   "quelle": "D5bis",

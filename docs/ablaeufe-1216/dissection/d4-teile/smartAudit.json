@@ -67,7 +67,7 @@
     [
      1,
      62,
-     "Pur : nkListeNachGeste remplace/insère le dossier rendu dans le cache react-query ; NK_GESTE_WORT donne le mot allemand des 13 gestes du registre ; nkSchreibFehler traduit un refus serveur (42501/403 → keine_berechtigung, kollision, sinon abgelehnt). Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici."
+     "Pur : nkListeNachGeste remplace/insère le dossier rendu dans le cache react-query ; NK_GESTE_WORT donne le mot allemand des 13 gestes du registre ; nkSchreibFehler traduit un refus serveur (42501/403 → keine_berechtigung, kollision, sinon abgelehnt). Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -132,17 +132,17 @@
     [
      1,
      135,
-     "En-tête, tables de mots (statut, Fehlt, Schwere, Art), filtres (offen, Wirksamkeit offen, nicht wirksam, geschlossen, alle) et composant Geste : bouton désactivé si darfSchreiben(bereich, drole, schreibRechte) faux, avec le motif en infobulle (l.115-133). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici."
+     "En-tête, tables de mots (statut, Fehlt, Schwere, Art), filtres (offen, Wirksamkeit offen, nicht wirksam, geschlossen, alle) et composant Geste : bouton désactivé si darfSchreiben(bereich, drole, schreibRechte) faux, avec le motif en infobulle (l.115-133). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
     ],
     [
      136,
      320,
-     "NkRegister : lit le registre (NK_QK), filtre par nkSichtbarFuer ; `porte` (l.189-215) est le SEUL appelant de toutes les écritures : REGISTER[nom](args) l.198 → state:nichtkonformitaeten, clientRequestId pour massnahmeHinzufuegen/erklaerungAnfordern, cache mis à jour puis invalidation NK_QK et audit/mappe-quellen, toast nkGesteWort. Bouton « Abweichung erfassen » sous NK_BEREICH.melden (l.250-255). L.198 n'est PAS dans le grep (appel indexé REGISTER[nom]). · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici."
+     "NkRegister : lit le registre (NK_QK), filtre par nkSichtbarFuer ; `porte` (l.189-215) est le SEUL appelant de toutes les écritures : REGISTER[nom](args) l.198 → state:nichtkonformitaeten, clientRequestId pour massnahmeHinzufuegen/erklaerungAnfordern, cache mis à jour puis invalidation NK_QK et audit/mappe-quellen, toast nkGesteWort. Bouton « Abweichung erfassen » sous NK_BEREICH.melden (l.250-255). L.198 n'est PAS dans le grep (appel indexé REGISTER[nom]). · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
     ],
     [
      321,
      545,
-     "Dossier : affichage (Herkunft, Ergänzungen, Schwere, Wesentlich, Sofortmaßnahme, Wirksamkeit, Fehlt) et gestes par état : Erledigt melden / Zurückziehen (massnahme), Frage zurückziehen, Bewerten, Ursachen, Erklärung anfordern (bearbeiten), Sofortmaßnahme, Maßnahme hinzufügen (massnahme), Wirksamkeit prüfen seulement quand toutes les mesures sont déclarées faites (S093-7), Dossier schließen / Wieder öffnen (abschluss). · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici."
+     "Dossier : affichage (Herkunft, Ergänzungen, Schwere, Wesentlich, Sofortmaßnahme, Wirksamkeit, Fehlt) et gestes par état : Erledigt melden / Zurückziehen (massnahme), Frage zurückziehen, Bewerten, Ursachen, Erklärung anfordern (bearbeiten), Sofortmaßnahme, Maßnahme hinzufügen (massnahme), Wirksamkeit prüfen seulement quand toutes les mesures sont déclarées faites (S093-7), Dossier schließen / Wieder öffnen (abschluss). · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
     ],
     [
      546,
@@ -152,7 +152,7 @@
     [
      840,
      941,
-     "ErfassenPanel : herkunft (NK_HERKUNFT), ziel baustelle/person/sache (entrées sans id écartées, S094-2), titre, description → onErfassen l.878 → porte('erfassen') ; warumVorher reprend les Warum déjà écrits (ursacheFesthalten remplace l'analyse) ; NkUrsache affiche les cinq Warum."
+     "ErfassenPanel : herkunft (NK_HERKUNFT), ziel baustelle/person/sache (entrées sans id écartées, S094-2), titre, description → onErfassen l.878 → porte('erfassen') ; warumVorher reprend les Warum déjà écrits (ursacheFesthalten remplace l'analyse) ; NkUrsache affiche les cinq Warum. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -177,42 +177,42 @@
    ]
   },
   "src/modules/audit/components/QmUebersicht.jsx": {
-   "lignes": 522,
+   "lignes": 532,
    "tranches": [
     [
      1,
      100,
-     "QM-Übersicht (vue qmcockpit, App.jsx:5709) : imports qmLage, recherche SucheKopf, antwortLage, darfSchreiben('nachfassen'), nachfassenRepository ; Fakt = ligne d'un fait de la file de décision avec bouton « Öffnen » (onGehZu, navigation seule). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 367ea6fcb8e) ; le contenu du changement n'est pas relu ici."
+     "QM-Übersicht (vue qmcockpit, App.jsx:5709) : imports qmLage, recherche SucheKopf, antwortLage, darfSchreiben('nachfassen'), nachfassenRepository ; Fakt = ligne d'un fait de la file de décision avec bouton « Öffnen » (onGehZu, navigation seule). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 367ea6fcb8e) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
     ],
     [
      101,
      218,
-     "NachfassTankanfragen : lit regardJe('tankanfrage') (state:nachfassen), filtre les Tankanfragen ouvertes attendant « haus » par antwortLage, tri par Werkstunden ; relancer l.139-161 : ÉCRITURE nachfassenRepository.nachfassen l.143 (state:nachfassen) puis nachfassGlockeLaeuten l.147 (cloches qm_nachfass) ; bouton « Nachfassen » rendu seulement si darfSchreiben('nachfassen') (l.121, l.197). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2c78c528fce9d7066dca2a9df33b5d4d6be46844) ; le contenu du changement n'est pas relu ici."
+     "NachfassTankanfragen : lit regardJe('tankanfrage') (state:nachfassen), filtre les Tankanfragen ouvertes attendant « haus » par antwortLage, tri par Werkstunden ; relancer l.139-161 : ÉCRITURE nachfassenRepository.nachfassen l.143 (state:nachfassen) puis nachfassGlockeLaeuten l.147 (cloches qm_nachfass) ; bouton « Nachfassen » rendu seulement si darfSchreiben('nachfassen') (l.121, l.197). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2c78c528fce9d7066dca2a9df33b5d4d6be46844) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
     ],
     [
      219,
      320,
-     "NachfassUrlaub : même patron sur les Urlaubsanträge non décidés (abwesenheitUnentschieden, art antrag) ; ÉCRITURE nachfassenRepository.nachfassen l.270 + nachfassGlockeLaeuten l.272 ; bouton gardé par darfSchreiben l.253/305. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2c78c528fce9d7066dca2a9df33b5d4d6be46844) ; le contenu du changement n'est pas relu ici."
+     "NachfassUrlaub : même patron sur les Urlaubsanträge non décidés (abwesenheitUnentschieden, art antrag) ; ÉCRITURE nachfassenRepository.nachfassen l.270 + nachfassGlockeLaeuten l.272 ; bouton gardé par darfSchreiben l.253/305. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2c78c528fce9d7066dca2a9df33b5d4d6be46844) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
     ],
     [
      321,
-     522,
-     "QmUebersicht : qmLage(welt, profil) range les faits en 3 phases et 6 espaces, montre les sources muettes, les faits hors espace et les règles non rangées ; carte AuditKennzahlenKarte sous audit:parcours_gefuehrt ; QmRisikoPanel (clé zwilling:modul_verhalten_1213). Aucune écriture hors des deux Nachfass. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
+     532,
+     "QmUebersicht : qmLage(welt, profil) range les faits en 3 phases et 6 espaces, montre les sources muettes, les faits hors espace et les règles non rangées ; carte AuditKennzahlenKarte sous audit:parcours_gefuehrt ; QmRisikoPanel (clé zwilling:modul_verhalten_1213). Aucune écriture hors des deux Nachfass. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
   "src/modules/audit/nachfassen.js": {
-   "lignes": 175,
+   "lignes": 179,
    "tranches": [
     [
      1,
-     110,
-     "Pur : NACHFASS_DOMAENE (tankanfrage→kraftstoff, antrag→antraege), destinataires demandés à SCHREIB_BEREICHE[...].standard sans qm (ohneQm), nachfassId 'qm-nachfass:<art>:<refId>', nachfassMeldung (typ qm_nachfass, priorité/titre par antwortStufe(werkstunden), rang nummer)."
+     114,
+     "Pur : NACHFASS_DOMAENE (tankanfrage→kraftstoff, antrag→antraege), destinataires demandés à SCHREIB_BEREICHE[...].standard sans qm (ohneQm), nachfassId 'qm-nachfass:<art>:<refId>', nachfassMeldung (typ qm_nachfass, priorité/titre par antwortStufe(werkstunden), rang nummer). · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     111,
-     175,
-     "Pur : NACHFASS_ZIEL (fuel, antr), nachfassGlocken = une cloche par profil, id '<id>#n:<rolle>', an dispo:<rolle> ; nachfassRegardeVon = dernier regard {ts, autor, akteurRolle} par refId. Aucune écriture."
+     115,
+     179,
+     "Pur : NACHFASS_ZIEL (fuel, antr), nachfassGlocken = une cloche par profil, id '<id>#n:<rolle>', an dispo:<rolle> ; nachfassRegardeVon = dernier regard {ts, autor, akteurRolle} par refId. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -227,7 +227,7 @@
     [
      96,
      138,
-     "nachfassen l.98 : refuse sans art/refId, rang lu au magasin, second clic < 60 s rendu sans écrire (wiederholung) ; ÉCRITURE sSet(NACHFASSEN_KEY) l.119 ; Verlauf qm_nachgefasst l.121 ; seriellesRepository gardé par torWache('nachfassen') l.137 (roles.js:1608 master, chefin, qm)."
+     "nachfassen l.98 : refuse sans art/refId, rang lu au magasin, second clic < 60 s rendu sans écrire (wiederholung) ; ÉCRITURE sSet(NACHFASSEN_KEY) l.119 ; Verlauf qm_nachgefasst l.121 ; seriellesRepository gardé par torWache('nachfassen') l.137 (roles.js:1608 master, chefin, qm). · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
     ],
     [
      139,
@@ -542,12 +542,12 @@
    ]
   },
   "src/modules/smart/components/LageKetten.jsx": {
-   "lignes": 63,
+   "lignes": 64,
    "tranches": [
     [
      1,
-     63,
-     "Carte « Ketten » de la Lage (kettenLage, smart.kette_kompass) : ce qui attend ce profil depuis quand ; bouton « Ketten öffnen » (navigation). Lecture seule. · Lignes réancrées le 23.12 (diff depuis efedd1cf1a3) ; le contenu du changement n'est pas relu ici."
+     64,
+     "Carte « Ketten » de la Lage (kettenLage, smart.kette_kompass) : ce qui attend ce profil depuis quand ; bouton « Ketten öffnen » (navigation). Lecture seule. · Lignes réancrées le 23.12 (diff depuis efedd1cf1a3) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -652,16 +652,16 @@
    ]
   },
   "src/modules/smart/morgenAbend.js": {
-   "lignes": 101,
+   "lignes": 102,
    "tranches": [
     [
      1,
-     74,
-     "Sous smart.morgen_abend : morgenAusKompass range le Kompass déjà jugé par les lectures du matin du poste (MORGEN_JE_PROFIL), « zuerst » = première lecture avec tâche, sinon tâche la plus haute ; non lu → gelesen false. Pur. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici."
+     77,
+     "Sous smart.morgen_abend : morgenAusKompass range le Kompass déjà jugé par les lectures du matin du poste (MORGEN_JE_PROFIL), « zuerst » = première lecture avec tâche, sinon tâche la plus haute ; non lu → gelesen false. Pur. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     75,
-     101,
+     78,
+     102,
      "lageMorgenAbend : à partir de 16 h, abendBericht + abendSaetze sur l'Auftragsbuch de la Lage et le Kompass ; AUS → null. Pur, aucune écriture."
     ]
    ]
@@ -822,7 +822,7 @@
     [
      1,
      181,
-     "Page du dossier : sections repliables (clé = leer), Ungelesen, Zustand (stand, Lösung festgestellt, aufgeschoben bis, erledigt) ; mots des gestes et questions de confirmation. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici."
+     "Page du dossier : sections repliables (clé = leer), Ungelesen, Zustand (stand, Lösung festgestellt, aufgeschoben bis, erledigt) ; mots des gestes et questions de confirmation. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
     ],
     [
      182,
@@ -831,11 +831,11 @@
     ],
     [
      301,
-     533,
-     "DossierSchirm : non lu / clos, garde de lien (smart:dossier_link_sicht), tête du fait, Ursprung, Folgen, Kette, Beteiligte, Abschluss (« se ferme sur un fait »), Aufschub, Verlauf, VerbundenKnopf. Aucune écriture hors des gestes. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici."
+     524,
+     "DossierSchirm : non lu / clos, garde de lien (smart:dossier_link_sicht), tête du fait, Ursprung, Folgen, Kette, Beteiligte, Abschluss (« se ferme sur un fait »), Aufschub, Verlauf, VerbundenKnopf. Aucune écriture hors des gestes. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     534,
+     525,
      567,
      "dossierLinkGesperrt (clé smart:dossier_link_sicht, dossierSichtbar) et DossierGesperrt. Garde d'affichage."
     ]
@@ -877,7 +877,7 @@
     [
      40,
      131,
-     "Composant Herkunft : bouton « Warum? » repliable, règle, sources avec stand gelesen/stumm, ligne de calcul ; HerkunftZeitleiste/erstes sous zwilling:warum_erstes_1213 ; bouton « Was wäre, wenn … » seulement si onSimulation est donné. Rendu pur, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici."
+     "Composant Herkunft : bouton « Warum? » repliable, règle, sources avec stand gelesen/stumm, ligne de calcul ; HerkunftZeitleiste/erstes sous zwilling:warum_erstes_1213 ; bouton « Was wäre, wenn … » seulement si onSimulation est donné. Rendu pur, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -967,7 +967,7 @@
     [
      1,
      69,
-     "En-tête Lage (lot B, r363.8, lage-real) et imports : Kompass, Herkunft, radarRepository (useRadarLage), relaisRepository (useRelaisLage), zwillingRegler (StundenKette, Regelkreis, Vorausblick, AblaufKontrolle), morgenAbend ; interrupteurs smart.* et zwilling:* tous AUS par défaut. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2c78c528fce9d7066dca2a9df33b5d4d6be46844) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis efedd1cf1a3) ; le contenu du changement n'est pas relu ici."
+     "En-tête Lage (lot B, r363.8, lage-real) et imports : Kompass, Herkunft, radarRepository (useRadarLage), relaisRepository (useRelaisLage), zwillingRegler (StundenKette, Regelkreis, Vorausblick, AblaufKontrolle), morgenAbend ; interrupteurs smart.* et zwilling:* tous AUS par défaut. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2c78c528fce9d7066dca2a9df33b5d4d6be46844) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis efedd1cf1a3) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
     ],
     [
      70,
@@ -977,27 +977,27 @@
     [
      132,
      203,
-     "EntwuerfeWartend (brouillons « Wartet auf dein Ja », le oui se donne dans l'assistant) ; RelaisKarte : questions adressées au profil et « Deine Fragen » avec réponse — la réponse s'écrit dans la cloche (smart.relaisBeantworten), pas ici ; Stat."
+     "EntwuerfeWartend (brouillons « Wartet auf dein Ja », le oui se donne dans l'assistant) ; RelaisKarte : questions adressées au profil et « Deine Fragen » avec réponse — la réponse s'écrit dans la cloche (smart.relaisBeantworten), pas ici ; Stat. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
     ],
     [
      204,
      290,
-     "Heute (plan du jour : Leute, Baustellen, Schichten, unbestätigt) avec porte Tagesplan ; Erledigen : une ligne par porte avec compte, « Alles erledigt » seulement si tout est lu (zwilling:katalog_verteilung_1213), ungelesen dit. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2c78c528fce9d7066dca2a9df33b5d4d6be46844) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis efedd1cf1a3) ; le contenu du changement n'est pas relu ici."
+     "Heute (plan du jour : Leute, Baustellen, Schichten, unbestätigt) avec porte Tagesplan ; Erledigen : une ligne par porte avec compte, « Alles erledigt » seulement si tout est lu (zwilling:katalog_verteilung_1213), ungelesen dit. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2c78c528fce9d7066dca2a9df33b5d4d6be46844) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis efedd1cf1a3) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
     ],
     [
      291,
      357,
-     "MorgenAbend (smart.morgen_abend) : « Heute zuerst » la tâche la plus urgente et le soir fait/reste ; WarnZeile (hotfix 13.11) une ligne par nature d'alerte avec porte Öffnen ; SCHWERE_TON. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis efedd1cf1a3) ; le contenu du changement n'est pas relu ici."
+     "MorgenAbend (smart.morgen_abend) : « Heute zuerst » la tâche la plus urgente et le soir fait/reste ; WarnZeile (hotfix 13.11) une ligne par nature d'alerte avec porte Öffnen ; SCHWERE_TON. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis efedd1cf1a3) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
     ],
     [
      358,
      445,
-     "Lage : charge radar et relais (lecture), calcule ouvert/ruhig, en-tête du jour, Leitstand ou StundenKette pour chefin/master, Regelkreis, Mein Zwilling, MorgenAbend, Heute + Erledigen ; tout est rendu et renvoi. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2c78c528fce9d7066dca2a9df33b5d4d6be46844) ; le contenu du changement n'est pas relu ici."
+     "Lage : charge radar et relais (lecture), calcule ouvert/ruhig, en-tête du jour, Leitstand ou StundenKette pour chefin/master, Regelkreis, Mein Zwilling, MorgenAbend, Heute + Erledigen ; tout est rendu et renvoi. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2c78c528fce9d7066dca2a9df33b5d4d6be46844) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
     ],
     [
      446,
      512,
-     "Carte « Deine Aufgaben » groupée par règle, brouillons, règles muettes « Nicht gemessen », Kompass complet replié avec onVertagen (écriture portée par Kompass/hôte, hors lot) ; replis Ablauf-Kontrolle, Vorausblick, Ketten, Fristketten, Ziele, Relais, Radar (Öffnen sous radarOeffnenErlaubt). · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis efedd1cf1a3) ; le contenu du changement n'est pas relu ici."
+     "Carte « Deine Aufgaben » groupée par règle, brouillons, règles muettes « Nicht gemessen », Kompass complet replié avec onVertagen (écriture portée par Kompass/hôte, hors lot) ; replis Ablauf-Kontrolle, Vorausblick, Ketten, Fristketten, Ziele, Relais, Radar (Öffnen sous radarOeffnenErlaubt). · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis efedd1cf1a3) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
     ],
     [
      513,
@@ -2614,7 +2614,7 @@
      "soll": false
     }
    ],
-   "endSignal": "dossier écrit dans state:nichtkonformitaeten (src/lib/audit/nichtkonformitaeten.js:598), repris par la règle nk_bewertung_offen (src/lib/entscheidungen.js:1669)",
+   "endSignal": "dossier écrit dans state:nichtkonformitaeten (src/lib/audit/nichtkonformitaeten.js:598), repris par la règle nk_bewertung_offen (src/lib/entscheidungen.js:1670)",
    "domaene": "terrain",
    "regler": {
     "wo": [],
@@ -2673,7 +2673,7 @@
     "ou": "src/lib/audit/nichtkonformitaeten.js:598"
    },
    "erkennung": {
-    "heute": "src/lib/entscheidungen.js:1669 (règle nk_bewertung_offen, clé qm:nk_bewertung_offen) ; cloche nichtkonformitaeten.js:604",
+    "heute": "src/lib/entscheidungen.js:1670 (règle nk_bewertung_offen, clé qm:nk_bewertung_offen) ; cloche nichtkonformitaeten.js:604",
     "brancher": "allumer qm:nk_bewertung_offen par défaut et faire lire la règle par un moteur qui lance l'évaluation proposée"
    },
    "signal_aus": [
@@ -2706,7 +2706,7 @@
    "domaene": "terrain",
    "regler": {
     "wo": [
-     "src/lib/entscheidungen.js:1641 (interrupteur qm:nk_bewertung_offen — signal, pas de niveau)",
+     "src/lib/entscheidungen.js:1642 (interrupteur qm:nk_bewertung_offen — signal, pas de niveau)",
      "src/lib/audit/nichtkonformitaeten.js:59 (interrupteur qm:nk_eigene_glocke — signal)"
     ],
     "granularite": "aucun"
@@ -2766,7 +2766,7 @@
       "akteur": "autopilot",
       "daten": "herkunft, ziel et dossiers du même chantier (nkFuerBaustellen, src/lib/audit/nichtkonformitaeten.js:1175)",
       "schwelle": "proposer schwere/wesentlich ; l'acte reste humain au-delà du niveau 3",
-      "sichtbar": "fait nk_bewertung_offen (src/lib/entscheidungen.js:1669) + Verlauf",
+      "sichtbar": "fait nk_bewertung_offen (src/lib/entscheidungen.js:1670) + Verlauf",
       "zurueck": "fehlt (une nouvelle évaluation réécrit, aucun retour daté)"
      },
      "stufen": {
@@ -2777,7 +2777,7 @@
       "5": "apprendre la gravité à partir des évaluations passées"
      },
      "ausfuehrung": {
-      "1": "src/lib/entscheidungen.js:1669 (règle nk_bewertung_offen, sous clé)",
+      "1": "src/lib/entscheidungen.js:1670 (règle nk_bewertung_offen, sous clé)",
       "2": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
       "3": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
       "4": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
@@ -3279,7 +3279,7 @@
     "Pas de retrait d'une relance (zurück fehlt)."
    ],
    "weiter_extern": [
-    "kraftstoff : décision de la Tankanfrage (vue fuel, src/modules/audit/nachfassen.js:130)",
+    "kraftstoff : décision de la Tankanfrage (vue fuel, src/modules/audit/nachfassen.js:134)",
     "antraege : décision de l'Urlaubsantrag (vue antr)"
    ],
    "schritte": [
