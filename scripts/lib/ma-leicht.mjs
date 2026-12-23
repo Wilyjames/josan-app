@@ -34,7 +34,7 @@ export const BUERO = [
   { von: APP, module: ["../modules/koordination/components/GfAbteilungLeiste.jsx", "../modules/zwillingRegler/etape5/ZwillingModulBand.jsx",
     "../modules/bestaetigung/components/UnbestaetigtBoard.jsx", "../modules/einsatzsteuerung/components/PlanSendenKnopf.jsx",
     "../modules/zwillingRegler/etape5/ImpaktVorschau.jsx", "../components/GlobalSearch.jsx", "../modules/projektierung/components/SchichtProjektierung.jsx",
-    "../modules/projektierung/components/KastenSipla.jsx", "../modules/smart/components/BilanzWoche.jsx", "../modules/dispoteam/components/DispoTeamKopf.jsx",
+    "../modules/projektierung/components/KastenSipla.jsx", "../modules/smart/components/BilanzWoche.jsx", "../modules/smart/components/LageTag.jsx", "../modules/dispoteam/components/DispoTeamKopf.jsx",
     "../modules/fuhrpark/components/FuhrparkWaechter.jsx", "../modules/rechte/RechteMatrix.jsx", "../modules/rechte/ModuleJeProfil.jsx",
     "../modules/projekte/components/EinsatzProjektChip.jsx", "../modules/koordination/components/KoordinationWaechter.jsx",
     "../modules/stammdaten/PlanungNachVertrag.jsx", "../modules/unterkunft/components/UnterkunftWaechter.jsx",
