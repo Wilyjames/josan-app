@@ -3,7 +3,7 @@
    Warum, Folge, Stunden und Handgriff stehen schon auf der Karte (ding-sieben.js, dingkarte.js). Zusammen sind das die sechs Griffe des Konzepts.
    Quelle ist nur der gelesene Verlauf der App (FAKT). Ein Eintrag gehört zu einer Sache, wenn die App sie dort nennt. Nennt er nur Baustelle und Tag, und dort liegen mehrere Schichten, steht das dabei: Es wird nichts geraten. */
 const FADEN = (() => {
-  const L = x => (Array.isArray(x) ? x : []), E = t => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]), deT = t => t.split('-').reverse().join('.');
+  const L = x => (Array.isArray(x) ? x : []), E = t => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   const da = () => !!NE && !UNGELESEN.has('verlauf');
   /* ---------- Welche Einträge nennen diese Sache? ---------- */
   let M = null, MO = null;
@@ -21,8 +21,8 @@ const FADEN = (() => {
     if (o.a === 'bau' && bss.length === 1 && BS[bss[0]].n === o.n) return { ...von('bs.' + bss[0]), n: o.n };
     const s = ix.je.get(ref), set = new Set();
     if (s) {
-      s.d.forEach(d => L(v.d.get(d)).forEach(i => set.add(i))); const T = deT(s.t), tag = L(ix.bS.get(s.b)).filter(x => x.t === s.t), art = s.art && new RegExp(s.art, 'i');
-      L(v.b.get(s.b)).forEach(i => { const q = FAKT[i]; if (set.has(i) || !q.l.includes(T)) return; if (q.d >= 0 && !s.d.includes(q.d) && ix.je.has(q.d)) return; const andere = q.m >= 0 && !s.ma.includes(q.m) && tag.some(x => x !== s && x.ma.includes(q.m)); if (andere) return; set.add(i); if (tag.length > 1 && !(q.m >= 0 && s.ma.includes(q.m)) && !(art && art.test(q.l))) aus.lose.add(i); });
+      s.d.forEach(d => L(v.d.get(d)).forEach(i => set.add(i))); const tag = L(ix.bS.get(s.b)).filter(x => x.t === s.t), art = s.art && new RegExp(s.art, 'i');
+      L(v.b.get(s.b)).forEach(i => { const q = FAKT[i]; if (set.has(i) || !SCHICHTTAGE(q).includes(s.t)) return; if (q.d >= 0 && !s.d.includes(q.d) && ix.je.has(q.d)) return; const andere = q.m >= 0 && !s.ma.includes(q.m) && tag.some(x => x !== s && x.ma.includes(q.m)); if (andere) return; set.add(i); if (tag.length > 1 && !(q.m >= 0 && s.ma.includes(q.m)) && !(art && art.test(q.l))) aus.lose.add(i); });
       aus.n = `${o.n}, ${DK.tagT(s.t)}`;
     } else { L(v.d.get(ref)).forEach(i => set.add(i)); if (o.a === 'wagen') nenntName(ix.kz(o.n)).forEach(i => set.add(i)); else if (/\d/.test(o.n) && o.n.length > 5) nenntName(o.n).forEach(i => set.add(i)); }
     aus.l = [...set].sort((a, b) => a - b); const nur = x => [...new Set(x)]; nur(mas).slice(0, 4).forEach(i => { if (L(v.m.get(i)).length) aus.dazu.push(['ma.' + i, MA[i].n]); }); nur(bss).slice(0, 2).forEach(i => { if (L(v.b.get(i)).length) aus.dazu.push(['bs.' + i, BS[i].n]); });
@@ -46,7 +46,7 @@ const FADEN = (() => {
   /* ---------- Die Zeilen. Im Haus einer Person oder Baustelle steht „Fällt aus: durchrechnen“ schon ---------- */
   function html(ref) {
     const k = DK.von(ref); if (!k || k.zu) return ''; const x = von(ref); if (!x) return ''; const q = x.l.length ? FAKT[x.l[x.l.length - 1]] : null, w = typeof ref === 'number' ? wenn(ref) : [], q0 = typeof ref === 'number' ? quelleS(ref) : null, Z = zwilling(ref), G = (n, t, tu) => (tu ? `<button data-do="${tu}"><span><small>${n}</small><b>${t}</b></span>${ico('next')}</button>` : `<p><small>${n}</small><b>${t}</b></p>`);
-    const zuletzt = !da() ? 'nicht gelesen' : q ? `${E(q.l)}<i>${wann(q)}${x.l.length > 1 ? `, ${x.l.length} Einträge` : ''}</i>` : `Kein Eintrag seit ${ab()}`;
+    const zuletzt = !da() ? 'nicht gelesen' : q ? `${E(q.l)}<i>${wann(q)}${x.l.length > 1 ? `, ${x.l.length} Ereignisse` : ''}</i>` : `Kein Eintrag seit ${ab()}`;
     return `<div class="fad" role="group" aria-label="Geschichte, Zwilling und Versuch">${G('Zuletzt', zuletzt, da() && (q || x.dazu.length) ? 'faden:' + ref : '')}${G(Z[0], E(Z[1]), Z[2] ? 'fadZw:' + ref : '')}${w.length ? G('Was wäre, wenn …', w.length === 1 ? `${E(w[0][1])}?` : `${zahl(w.length, 'Versuch', 'Versuche')} mit dieser Sache`, w.length === 1 ? w[0][0] : 'fadWenn:' + ref) : ''}${q0 != null ? G('In der Stadt', 'Alles zu dieser Schicht zeigen', 'licht:' + q0) : ''}${typeof ref === 'number' && FADEN.zusatz ? FADEN.zusatz(ref) : ''}</div>`;
   }
   /* ---------- Die ganze Geschichte ---------- */
@@ -54,7 +54,7 @@ const FADEN = (() => {
   function zeig(ref) {
     const x = von(ref); if (!x) return; if (!da()) return toast('Der Verlauf ist nicht gelesen.'); const l = x.l.slice().reverse(); let tag = '';
     const zeilen = l.slice(0, 120).map(i => { const q = FAKT[i], h = q.tag !== tag ? `<h3 class="grp">${(tag = q.tag)}</h3>` : ''; return `${h}<button class="log lauf fadz" style="--t:${C[q.c] || C.blau}" data-do="fadZeit:${i}"><time>${q.z}</time><i class="pkt"></i><span>${E(q.l)}<br><small>${[q.wer && 'von ' + E(q.wer), x.lose.has(i) && 'genannt sind nur Baustelle und Tag'].filter(Boolean).join(' · ') || 'ohne Namen eingetragen'}</small></span></button>`; }).join('');
-    fenster('Geschichte: ' + E(x.n), `<p>${l.length ? `${zahl(l.length, 'Eintrag', 'Einträge')} im Verlauf seit ${ab()}, der neueste zuerst. Ein Tipp zeigt den Moment in der Stadt.` : `Im Verlauf steht seit ${ab()} kein Eintrag, der diese Sache nennt.`}</p>${zeilen}${l.length > 120 ? `<p class="kleinp">und ${l.length - 120} ältere</p>` : ''}<p class="kleinp">Weiter zurück als ${ab()} ist der Verlauf hier nicht gelesen.</p>${x.dazu.length ? `<h3 class="grp">Mehr dazu</h3><div class="dinge ohne">${x.dazu.map(([r, n]) => `<button data-do="faden:${r}">${ico('past')}<b class="gtext">${E(n)}</b></button>`).join('')}</div>` : ''}`);
+    fenster('Geschichte: ' + E(x.n), `<p>${l.length ? `${zahl(l.length, 'Ereignis', 'Ereignisse')} im Verlauf seit ${ab()}, das neueste zuerst. Ein Tipp zeigt den Moment in der Stadt.` : `Im Verlauf steht seit ${ab()} kein Eintrag, der diese Sache nennt.`}</p>${zeilen}${l.length > 120 ? `<p class="kleinp">und ${l.length - 120} ältere</p>` : ''}<p class="kleinp">Weiter zurück als ${ab()} ist der Verlauf hier nicht gelesen.</p>${x.dazu.length ? `<h3 class="grp">Mehr dazu</h3><div class="dinge ohne">${x.dazu.map(([r, n]) => `<button data-do="faden:${r}">${ico('past')}<b class="gtext">${E(n)}</b></button>`).join('')}</div>` : ''}`);
   }
   const rf = s => { const v = s.slice(s.indexOf(':') + 1); return /^\d+$/.test(v) ? +v : v; };
   ACT.faden = (n, v, w, s) => zeig(rf(s));
