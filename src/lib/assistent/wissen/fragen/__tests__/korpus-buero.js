@@ -309,4 +309,10 @@ What is unusual about fuel? / fuel anomalies
 Yakıtta olağandışı ne var? / yakıt anomalileri
 Co jest nietypowe przy paliwie? / anomalie paliwa
 Ce este neobișnuit la combustibil? / anomalii la carburant`),
+  "mat-f7": z(`Welche Artikel liegen unter dem Mindestbestand? / Was müssen wir nachbestellen
+Quels articles sont sous le stock minimum ? / articles sous le seuil minimum
+Which items are below minimum stock? / items under the minimum stock
+Hangi ürünler asgari stok altında? / asgari stoğun altındaki malzeme
+Które artykuły są poniżej minimalnego stanu? / materiał poniżej stanu minimalnego
+Ce articole sunt sub stocul minim? / material sub stocul minim`),
 };

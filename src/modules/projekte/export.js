@@ -89,7 +89,7 @@ export function projektDokument({ projekt, ist, budget, ansicht = "kw" }) {
           exZahl((ist && ist.gesamtStunden) || 0, 2), exEuro((ist && ist.verbraucht) || 0)],
       }),
       ...(budget && budget.ohnePreis ? [textBlock(tt("Kein Preis hinterlegt — Budgetverbrauch nicht messbar"), "hinweis")] : []),
-      ...(ist && ist.korrigiert ? [textBlock(tt("Das Ist wurde von Hand korrigiert — Summe und Budget folgen der Korrektur; die Zeilen zeigen den Plan."), "hinweis")] : []),   // m1/ba-04 (revue F7) : la phrase de l'écran — sans elle, Summe ≠ lignes sans explication
+      ...(ist && ist.korrigiert ? [textBlock(tt(schalterAn("projekte:ist_korrektur_perioden") ? "Das Ist wurde von Hand korrigiert — Summe, Budget und Zeilen folgen der Korrektur (verteilt nach den Stunden im Plan)." : "Das Ist wurde von Hand korrigiert — Summe und Budget folgen der Korrektur; die Zeilen zeigen den Plan."), "hinweis")] : []),   // m1/ba-04 (revue F7) : la phrase de l'écran — sans elle, Summe ≠ lignes sans explication
     ],
   });
 }

@@ -16,6 +16,9 @@
 // ============================================================
 import { schalterAn } from "../../data/backendFlag.js";
 import { notificationsRepository } from "../notifications/repository.js";
+import { dayDate, isoDay } from "../../lib/dates.js";
+import { D_ANGENOMMEN } from "../../lib/dokument/objekt.js";
+import { rechnungRepository } from "./rechnungRepository.js";
 
 export const LN_ABRECHENBAR_SCHALTER = "ln:abrechenbar_glocke_1130";
 
@@ -50,4 +53,34 @@ export async function lnAbrechenbarErledigt(keys = []) {
   for (const k of [...new Set((keys || []).map(txt).filter(Boolean))]) {
     try { await notificationsRepository.zurueckziehen(abrechenbarId(k)); } catch (err) { console.warn("[ln] abrechenbar zurück", err); }
   }
+}
+
+// ---- P4-LN-AUTO (23.12.2026) : un LN DOCUMENT accepté au Postfach se facture comme un dépôt papier accepté. ----
+const tagDe = (iso) => txt(iso).split("-").reverse().join(".");
+const kaestenVon = (dok) => [...new Set([...(Array.isArray(dok && dok.baustellen) ? dok.baustellen : []), dok && dok.baustelle].map(txt))].filter((k) => /^.+\|\d+$/.test(k));
+
+/** Les entrées à annoncer : un Kasten = une cloche, au premier jour couvert, seulement s'il n'a pas encore sa facture. PUR. */
+export function dokumentAbrechenbar(dok, { weeks = [], zuordnung = {} } = {}) {
+  const von = txt(dok && dok.zeitraum && dok.zeitraum.von), bis = txt(dok && dok.zeitraum && dok.zeitraum.bis) || von;
+  if (!von) return [];
+  return kaestenVon(dok).flatMap((kasten) => {
+    const i = kasten.lastIndexOf("|"), weekTag = kasten.slice(0, i), bi = Number(kasten.slice(i + 1));
+    const w = (weeks || []).find((x) => x && x.tag === weekTag); const b = w && (w.blocks || [])[bi];
+    if (!b || !w.monday) return [];
+    const tage = [0, 1, 2, 3, 4, 5, 6].filter((d) => { const t = isoDay(dayDate(w.monday, d)); return t && t >= von && t <= bis; });
+    const z = (zuordnung || {})[kasten];
+    if (!tage.length || txt(b.rechnr) || (z && z.bestaetigt) || tage.some((d) => txt(b.days && b.days[d] && b.days[d].re) === "X")) return [];
+    const d = tage[0];
+    return [{ e: { key: `${kasten}|${d}`, bi, d, title: txt((b.titles || [])[d]) }, opt: { weekTag, datum: bis === von ? tagDe(von) : `${tagDe(von)} – ${tagDe(bis)}` } }];
+  });
+}
+/** Après un geste sur un document (`r` = la réponse de l'ablage) : accepté → la cloche ; Korrektur après acceptation → retirée.
+ *  Clé AUS ou autre geste : rien. Best-effort : ne lève jamais, une facturation illisible se tait plutôt que d'annoncer à tort. */
+export async function lnDokumentAbrechenbar(r, { weeks = [], zuordnungLesen = () => rechnungRepository.list() } = {}) {
+  try {
+    const dok = r && !r.refus && r.dokument;
+    if (!dok || !lnAbrechenbarGlockeAn()) return;
+    if (r.annahme) { for (const x of dokumentAbrechenbar(dok, { weeks, zuordnung: await zuordnungLesen() })) await lnAbrechenbarMelden(x.e, x.opt); return; }
+    if (r.korrektur && (dok.entscheidungen || []).some((e) => e && e.art === D_ANGENOMMEN)) await lnAbrechenbarErledigt(kaestenVon(dok).flatMap((k) => [0, 1, 2, 3, 4, 5, 6].map((d) => `${k}|${d}`)));
+  } catch (err) { console.warn("[ln] abrechenbar Dokument", err); }
 }

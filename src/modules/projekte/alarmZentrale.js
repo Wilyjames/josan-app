@@ -29,7 +29,7 @@ import { trackerParameter } from "./trackerEinstellungen.js";
 import { schalterAn } from "../../data/backendFlag.js"; import { NACHTRAG_MODELL_SCHALTER, modellProjekt, modellStand } from "./nachtragModell.js";   // M10-C5 D3 : un projet du Nachtrag-Modell sonne depuis le modèle
 
 export { TRACKER_SCHALTER, trackerAn } from "./trackerEinstellungen.js";
-const R2 = (x) => Math.round((+x || 0) * 100) / 100;
+/** Sans nom saisi, « Auftraggeber » est masculin ; un nom de société garde « der » (P1, 23.12). */ export const firmaMit = (fall, f) => (clean(f) && clean(f) !== "Auftraggeber" ? `${fall === "vom" ? "von der" : "der"} ${clean(f)}` : fall === "vom" ? "vom Auftraggeber" : "des Auftraggebers"); const R2 = (x) => Math.round((+x || 0) * 100) / 100;
 const nrKey = (x) => clean(x).replace(/\.+$/, "");
 const tag = (x) => { const s = String(x || "").slice(0, 10); return /^\d{4}-\d{2}-\d{2}$/.test(s) ? s : null; };
 const deDatum = (iso) => (iso ? `${iso.slice(8, 10)}.${iso.slice(5, 7)}.${iso.slice(0, 4)}` : "");
@@ -129,9 +129,9 @@ export function handlungsbedarf(lz) {
   if (offen.length) {
     const x = offen[0];
     const teile = [x.rechnungBrutto > 0 ? `${euro(R2(x.rechnungBrutto))} brutto` : null, tag(x.datum) ? `LN vom ${deDatum(tag(x.datum))}` : null,
-      `Zahlung der ${lz.parameter.firma} ausstehend`, offen.length > 1 ? `+${offen.length - 1} weitere` : null].filter(Boolean);
+      `Zahlung ${firmaMit("des", lz.parameter.firma)} ausstehend`, offen.length > 1 ? `+${offen.length - 1} weitere` : null].filter(Boolean);
     rechnung = { zeile1: `Rechnung ${clean(x.rechnungNr)} (${clean(x.ln)})`, badge: "Zahlung prüfen", zeile2: teile.join(" · ") };
-  } else rechnung = { zeile1: "Keine offenen Rechnungen", badge: "OK", zeile2: `Alle gestellten Rechnungen sind von der ${lz.parameter.firma} bezahlt` };
+  } else rechnung = { zeile1: "Keine offenen Rechnungen", badge: "OK", zeile2: `Alle gestellten Rechnungen sind ${firmaMit("vom", lz.parameter.firma)} bezahlt` };
   return { positionen, rechnung };
 }
 

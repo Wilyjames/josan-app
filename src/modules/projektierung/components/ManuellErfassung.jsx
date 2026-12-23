@@ -18,7 +18,7 @@ import { tt } from "../../../i18n.js";
 import {
   A3_TEXTE, ARTEN, AUSGABEN, EINSCHALTUNGEN, GELEGENTLICH_FELDER, HERKUNFT, LAGEN, MASSNAHMEN_ANZAHL, ORTE, T31_FELDER, TEXT_NUMMERN, UNTER_FELDER,
   feldSetzen, fertigstellen, formularAusModell, formularPruefen, gleisDazu, gleisDoppeln, gleisWeg, istVonHand,
-  leereAnlage, leereMaschine, leererAbschnitt1, leererPunkt, leeresFormular,
+  leereAnlage, leereMaschine, leererAbschnitt1, leererPunkt, leeresFormular, pfadTeile,
 } from "../siplaManuell.js";
 import { manuellSatz } from "../hinweisTextManuell.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
@@ -51,7 +51,7 @@ const TEXT_WORT = Object.freeze({
 const A3_WORT = Object.freeze({ "3.2": "3.2 Fahrzeuge mit Warnsignalgeber", "3.4": "3.4 Sicherheitsraum (Austrittseite)", "3.5": "3.5 ATWS-Signalgeber", anlagen: "Anlagen" });
 /** Ce qui manque ne se reproche qu'après un premier « Übernehmen ». */
 const ERST_NACH_VERSUCH = new Set(["nummer_fehlt", "gleis_name_fehlt", "gleise_fehlen"]);
-const lesen = (wurzel, pfad) => String(pfad).split(".").reduce((o, s) => (o == null ? o : o[s]), wurzel);
+const lesen = (wurzel, pfad) => pfadTeile(pfad).reduce((o, s) => (o == null ? o : o[s]), wurzel);
 const istModell = (x) => !!x && typeof x === "object" && Array.isArray(x.hinweise);
 
 /** La marque de provenance d'un modèle, à poser près du numéro du dossier. */

@@ -131,6 +131,15 @@ describe("③ niveau ≥ 3 + écriture + inverse → une fois, Verlauf, Rückgä
       expect(spur.umkehren).toHaveLength(1);
     }
   });
+  it("23.12.2026 : l'action seule reste « Zwilling » et dit la session ; Rückgängig (un clic) nomme la personne", async () => {
+    const { handlungen } = doublure();
+    const verlauf = vi.fn(async (e) => e);
+    const erg = await bandHandelnLauf({ ...basis(), handlungen, lesen: async () => handMit(3), verlauf, hat: async () => false, person: () => "Anna Beispiel" });
+    expect(verlauf.mock.calls[0][0]).toMatchObject({ akteur: "Zwilling", details: { sitzung: "Anna Beispiel" } });
+    expect(verlauf.mock.calls[0][0].details).not.toHaveProperty("ueber");
+    await erg.rueckgaengig();
+    expect(verlauf.mock.calls[1][0]).toMatchObject({ aktion: BAND_HANDELN_VERLAUF.zurueck, akteur: "Anna Beispiel", details: { ueber: "Mein digitaler Zwilling" } });
+  });
   it("une seule fois par fait : même onglet (einmalJeTab) et après rechargement (Verlauf)", async () => {
     const { spur, handlungen } = doublure();
     const verlauf = vi.fn(async (e) => e);

@@ -92,6 +92,7 @@ export function projektZustand(d) {
   if (z === "gesendet") return "versendet";
   if (d.freigabe) return "freigegeben";
   if (us.some((u) => u && u.zone === "ln_management")) return "buero";
+  if (z === "zu ergänzen" && d.bueroStand === null && Array.isArray(d.offenePflicht) && !d.offenePflicht.length) return "entwurf";   // LN Büro né avec « Sakra » seul : rien ne manque
   if (z === "zu ergänzen") return "vorbereitet";
   if (z === "Entwurf") return Array.isArray(d.offenePflicht) && d.offenePflicht.length ? "vorbereitet" : "entwurf";
   return "vorbereitet";
