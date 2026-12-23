@@ -1,7 +1,7 @@
 {
  "regel": "n°46 / n°48 — NON PROUVÉ (PGlite) : hors suite par défaut, la garde les refuse si on les lance",
  "quelle": "docs/c3/garde-pglite-1219-bancs.txt",
- "anzahl": 1816,
+ "anzahl": 1818,
  "pfade": [
   "scripts/c2-403/__tests__/c2-403-c2.test.mjs",
   "scripts/c2-403/__tests__/c2-403-erschoepft.test.mjs",
@@ -1092,6 +1092,7 @@
   "src/__tests__/srv2-schnell2-1223/cockpit-ohne-403.test.js",
   "src/__tests__/srv2-schnell2-1223/kenntnis-genommen.test.js",
   "src/__tests__/srv2-schnell2-1223/oeffnung-buendel.test.js",
+  "src/__tests__/srv2-schnell2-1223/planbar-medizin.test.js",
   "src/__tests__/srv2-schnell2-1223/verlauf-gezielt.test.js",
   "src/__tests__/srv3-grund-1223/dok-ablauf-schnell-pglite.test.js",
   "src/__tests__/srv3-grund-1223/sicherung-kv-pglite.test.js",
@@ -1425,6 +1426,7 @@
   "src/__tests__/zwei-tabs-c1/dossier-r6-zwei-tabs-pglite.test.js",
   "src/__tests__/zwei-tabs-c1/selbst-stopp-zwei-tabs.test.js",
   "src/__tests__/zwilling-medizin-filter-1223/filter-pglite.test.js",
+  "src/__tests__/zwilling-medizin-filter-1223/typ-name-pglite.test.js",
   "src/__tests__/zwilling-schirm-1223/zwilling-direkt-1223-pglite.test.js",
   "src/__tests__/zwilling-schirm-1223/zwilling-einmal-1223-pglite.test.js",
   "src/__tests__/zwilling-schirm-1223/zwilling-schirm-1223-pglite.test.js",
