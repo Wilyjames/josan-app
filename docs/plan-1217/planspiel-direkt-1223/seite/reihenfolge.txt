@@ -65,6 +65,7 @@ ablauf-spiel.js
 bezug.js
 dokumente.js
 gesten.js
+zeit-neu.js
 vergangen.js
 faktdaten.js
 teile/c6-legende.js
