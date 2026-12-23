@@ -12,4 +12,6 @@ export const ROLLEN16_PAARE = [
   [`{zeigAnfordern && <button`, "<button"], [`${ANF}}`, ANF],
   [`{zeigDateien && ${DC}`, DC], [`${DC_ENDE}}`, DC_ENDE],
 ];
-export const ohneRollen16 = (s) => (s.includes("zeigAnfordern") ? ROLLEN16_PAARE.reduce((x, [jetzt, vorher]) => x.split(jetzt).join(vorher), s) : s);
+// LnManagementView.jsx : « RE setzen » ohne LN des Tages sagt den Grund.
+const VUE_PAARE = [[` import { reOhneLnText } from "../rechnungLnPflicht.js";`, ""], [`\` : tt(reOhneLnText(e) || ""); };`, `\` : ""; };`]];
+export const ohneRollen16 = (s) => [...(s.includes("zeigAnfordern") ? ROLLEN16_PAARE : []), ...VUE_PAARE].reduce((x, [jetzt, vorher]) => x.split(jetzt).join(vorher), s);

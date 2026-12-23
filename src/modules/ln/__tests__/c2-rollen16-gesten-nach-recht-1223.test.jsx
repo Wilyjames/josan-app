@@ -9,6 +9,7 @@ import { boxKarte } from "../components/BoxKarte.jsx";
 import GeoLauf from "../../einsatzsteuerung/components/GeoLauf.jsx";
 import { distanzRepository } from "../../einsatzsteuerung/repository.js";
 import { fehlendeStrecken } from "../../einsatzsteuerung/logic.js";
+import { reOhneLnText } from "../rechnungLnPflicht.js";
 import { SCHREIB_BEREICHE } from "../../../lib/roles.js";
 
 const setzen = (o) => setRechteZeilen(Object.entries(o).flatMap(([permission, r]) => r.map((d) => ({ rolle: DROLE_ZU_ROLLE[d], permission }))));
@@ -48,5 +49,14 @@ describe("Matrix füllen", () => {
     const lnb = renderToStaticMarkup(h(GeoLauf, { ...p, drole: "lnb" })), el = renderToStaticMarkup(h(GeoLauf, { ...p, drole: "einsatzleiter" }));
     expect(lnb).not.toContain("Matrix füllen"); expect(lnb).toContain("geo-lauf-wer"); expect(lnb).toContain("Einsatzleitung");
     expect(el).toContain("Matrix füllen"); expect(el).not.toContain("geo-lauf-wer");
+  });
+});
+
+describe("RE setzen ohne LN des Tages", () => {
+  const an = { "db:pflichten": "ein" };
+  it("sagt den Grund vorher; mit LN-Haken, mit Dokument oder bei AUS bleibt der Knopf offen", () => {
+    expect(reOhneLnText({ planX: false }, an)).toMatch(/erst mit Leistungsnachweis/);
+    expect(reOhneLnText({ planX: true }, an)).toBeNull(); expect(reOhneLnText({ planX: false, dokument: { id: "d" } }, an)).toBeNull();
+    expect(reOhneLnText({ planX: false }, {})).toBeNull();
   });
 });
