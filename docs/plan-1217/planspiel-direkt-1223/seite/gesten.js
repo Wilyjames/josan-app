@@ -25,13 +25,14 @@ const GESTEN = (() => {
   const GRUND = { nicht_offen: 'Dieses Fenster ist für dein Profil nicht offen.', schon_da: 'Das entscheidest du in „Mein Zwilling“. Schließe dafür das Planspiel.' };
   const offenZ = i => { const q = Z() && Z().z[i]; return !!q && !q[4]; };
   const auf = i => hin(Z() && Z().z[i]);
-  function hin(q) {   /* q = [Pfad, Name, am Ding?, Stelle?] ; auch für Orte, die nicht in z stehen (antwort-app.js) */
-    if (!q) return toast('Zu diesem Handgriff ist kein Fenster hinterlegt.'); if (q[4]) return toast(GRUND.nicht_offen); if (!netz()) return toast(`In der App öffnet sich hier: ${q[1]}. Diese Datei ist ohne die App geöffnet.`);
+  let DANACH = null; const sagt = (ok, grund) => !!(DANACH && DANACH(ok, grund));   /* wer die Antwort selbst sagt (leiste.js), gibt danach(ok, grund) mit und 1 zurück ; grund „still“: keine Antwort, „datei“: ohne die App geöffnet */
+  function hin(q, danach = null) {   /* q = [Pfad, Name, am Ding?, Stelle?] ; auch für Orte, die nicht in z stehen (antwort-app.js) */
+    DANACH = danach; if (!q) return toast('Zu diesem Handgriff ist kein Fenster hinterlegt.'); if (q[4]) return toast(GRUND.nicht_offen); if (!netz()) return sagt(false, 'datei') || toast(`In der App öffnet sich hier: ${q[1]}. Diese Datei ist ohne die App geöffnet.`);
     merken(); if (!imRahmen()) { location.href = '/?ort=' + encodeURIComponent(q[0]); return; }
-    const nr = ++NR; clearTimeout(WART); WART = setTimeout(() => { if (nr === NR) { vergessen(); toast('Die App hat nicht geantwortet. Es ist nichts passiert.'); } }, 4000);
+    const nr = ++NR; clearTimeout(WART); WART = setTimeout(() => { WART = setTimeout(() => { if (nr === NR) { vergessen(); if (!sagt(false, 'still')) toast('Die App hat nicht geantwortet. Es ist nichts passiert.'); } }, 200); }, 4000);   /* zweimal: Hat die App so lange gerechnet, liegt ihre Antwort schon da und kommt zuerst */
     parent.postMessage({ art: 'geste-oeffnen', nr, pfad: q[0], ...(q[3] ? { ln: q[3] } : {}) }, location.origin);
   }
-  addEventListener('message', e => { const d = e.data; if (!imRahmen() || e.source !== parent || e.origin !== location.origin || !d || d.art !== 'geste-antwort' || d.nr !== NR) return; clearTimeout(WART); if (!d.ok) { vergessen(); toast(GRUND[d.grund] || 'Das Fenster ließ sich nicht öffnen. Es ist nichts passiert.'); } });
+  addEventListener('message', e => { const d = e.data; if (!imRahmen() || e.source !== parent || e.origin !== location.origin || !d || d.art !== 'geste-antwort' || d.nr !== NR) return; clearTimeout(WART); if (!d.ok) vergessen(); if (!sagt(!!d.ok, d.grund) && !d.ok) toast(GRUND[d.grund] || 'Das Fenster ließ sich nicht öffnen. Es ist nichts passiert.'); });
   /* ---------- auf der Karte eines Dings ---------- */
   const knopf = (ruf, t, i, c) => { const q = Z().z[i]; if (typeof ANTWAPP !== 'undefined' && ANTWAPP.entscheidet(t)) return `<button data-do="antwAuf" style="--t:${C.mint}">${ico('hand')}<b class="gtext">Ja oder Nein sagen<small>gleich hier, die App fragt nach</small></b></button>`; return `<button data-do="${ruf}" style="--t:${c}" title="Öffnet in der App: ${q[1]}">${ico('hand')}<b class="gtext">${t}<small>${q[1]}</small></b></button>`; };
   /* Karten, die erst die Seite baut: Eine Person, die mehrmals in einem Raum lag, ist eine Karte. Ihre Handgriffe kommen von ihren Quellen. */
