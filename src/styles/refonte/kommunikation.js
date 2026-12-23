@@ -325,5 +325,5 @@ ${k(".seg2>button.on")}{background:var(--flaeche);color:var(--tinte);box-shadow:
 @media(min-width:768px){.rf-komm-wa .wax-rn{white-space:normal;overflow-wrap:anywhere;line-height:1.35}
 .rf-komm-wa .wax-row{flex-shrink:0}.rf-komm-wa .wax-dname>span{white-space:nowrap}}
 /* 23.12 · CSS-BUERO : à 1024, « bestätigt » passait sous « Tag zurücknehmen » */
-@media(min-width:768px) and (max-width:1200px){.rf-komm-wa .wax-tagz{gap:4px 8px;flex-wrap:wrap}.rf-komm-wa .wax-tagn{min-width:72px}.rf-komm-wa .wax-tagst{flex:none;padding-inline:0}}
+@media(min-width:768px) and (max-width:1200px){.rf-komm-wa .wax-tagz{gap:6px 8px;flex-wrap:wrap;padding-block:8px}.rf-komm-wa .wax-tagn{min-width:72px}.rf-komm-wa .wax-tagst{flex:none;padding-inline:0}}
 `;
