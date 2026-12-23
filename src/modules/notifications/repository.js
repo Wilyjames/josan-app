@@ -22,7 +22,7 @@
 import { sGet, sSet, sSeriell, DEMO, dualSchreiben, KOLLISION_MELDUNG } from "../../lib/storage.js";
 import { torWache, mitWache } from "../../lib/torwache.js";
 import { backendFuer, edgeFehler, kvAus, konfigWarten } from "../../data/backendFlag.js"; const konfigBereit = () => { try { return konfigWarten(); } catch { return null; /* banc sans konfigWarten : comme avant */ } };   // PERF-0311 (ligne neutre)
-import { notifyKoerper, notifyKoerperFehler, notifyAbweisungMelden } from "./notifyForm.js"; import { glockeErledigtRaeumtAn, stabileGlockeId } from "./erledigtRaeumt.js";   // n°1061-a
+import { notifyKoerper, notifyKoerperFehler, notifyAbweisungMelden } from "./notifyForm.js"; import { glockeErledigtRaeumtAn, stabileGlockeId } from "./erledigtRaeumt.js"; import { spiegelSammler, voruebergehend } from "./spiegelSammler.js";   // n°1061-a
 import { DISPO_ALLOW, ansichtenVon } from "../../lib/roles.js";
 import { queryClient } from "../../data/queryClient.js"; import { glockeZeilen, zeilenSeit, LESESTAND_EINBETTUNG } from "./glockeZeilen.js";   // W2 P14 — lecture incrémentale de la table
 // 04.09.2026 - R6 : le motif obligatoire d une correction se nettoie comme partout.
@@ -35,7 +35,7 @@ import { hinweiseZuNotifications, wendeStatusAn, wirdGeliefert, nochGeplant, ist
 import { hinfaelligeMeldungIds, beantworteteSchichtNotifs, SCHICHT_ANTWORT_TYPEN } from "./ereignisse.js";
 import { ANRUFEN_MA, ohneAnrufFelder, melderAusDaten } from "./anrufMa.js";
 import { wochenEintrag } from "../../lib/wochenEintrag.js";   // notif-bout-en-bout A12 : la clé de semaine de state:conf2 (HF 19.11 : maId d'abord sous A22, le nom sinon — wKey)
-import { istVorlaeufig, merken as warteschlangeMerken, abspielen as warteschlangeAbspielen, anzahl as warteschlangeAnzahl, vergessen as warteschlangeVergessen, vergessenGleiche as warteschlangeVergessenGleiche, nachgespielt as warteschlangeNachgespielt, enthaelt as warteschlangeEnthaelt, gesteMerken, gestenLesen, gesteErledigt, gestenRueckzugVergessen } from "./warteschlange.js"; import { rueckzugAn, rueckzugAnzahl, rueckzugMerken, rueckzugVergessen, rueckzugAbspielen } from "./warteschlange.js";   /* n°188 E (21.11) : le retrait hors réseau gardé, sous notifications:rueckzug_warteschlange_1121 */   // notif-bout-en-bout A5   // 06.11.2026 · anrufen-glocke (B)
+import { istVorlaeufig, merken as warteschlangeMerken, abspielen as warteschlangeAbspielen, anzahl as warteschlangeAnzahl, vergessen as warteschlangeVergessen, vergessenGleiche as warteschlangeVergessenGleiche, nachgespielt as warteschlangeNachgespielt, mitStatus, enthaelt as warteschlangeEnthaelt, gesteMerken, gestenLesen, gesteErledigt, gestenRueckzugVergessen } from "./warteschlange.js"; import { rueckzugAn, rueckzugAnzahl, rueckzugMerken, rueckzugVergessen, rueckzugAbspielen } from "./warteschlange.js";   /* n°188 E (21.11) : le retrait hors réseau gardé, sous notifications:rueckzug_warteschlange_1121 */   // notif-bout-en-bout A5   // 06.11.2026 · anrufen-glocke (B)
 
 /** notif-bout-en-bout A5 — spielt die ohne Netz gemerkten Glocken DIESES
  *  Kontos nach. Ein Lauf zugleich ; ohne Sitzung, in der Demo : nichts. */
@@ -1550,7 +1550,7 @@ const tables = {
     const lot = (Array.isArray(liste) ? liste : []).filter((n) => n && n.an);
     if (!lot.length) return { geschrieben: 0, empfaenger: 0 }; rueckzugVergessen(lot.map((n) => n && n.id)); gestenRueckzugVergessen(lot.map((n) => n && n.id));   // n°188 E : renvoyée, la cloche est plus neuve que son retrait gardé
     const supabase = await sb();
-    const { data, error } = await supabase.rpc("glocke_senden", { p_liste: lot });
+    const { data, error: roh, status } = await supabase.rpc("glocke_senden", { p_liste: lot }); const error = mitStatus(roh, status);   // 23.12.2026 : un 503 qui porte un code (PGRST002) est une panne, pas un refus
     tabelleGeaendert();
     if (error) {
       // notif-bout-en-bout A5 : ohne Netz bleibt das Lot auf dem Gerät und wird
@@ -1616,7 +1616,7 @@ const tables = {
     if (!liste.length) return 0;
     const supabase = await sb();
     warteschlangeVergessen(liste);   // m-A5 : une cloche retirée ne renaît pas au rejeu
-    const { data, error } = await supabase.rpc("glocke_zurueckziehen", { p_ids: liste });
+    const { data, error: roh, status } = await supabase.rpc("glocke_zurueckziehen", { p_ids: liste }); const error = mitStatus(roh, status);
     tabelleGeaendert();
     if (error) { if (rueckzugAn() && istVorlaeufig(error)) { try { rueckzugMerken(await eigeneId(), liste); } catch { /* sans session : rien à garder */ } } throw new Error("glocke_zurueckziehen: " + error.message); }   // n°188 E : hors réseau, le retrait est gardé (glockenNachholen le rejoue)
     return data || 0;
@@ -1675,8 +1675,8 @@ const tables = {
   async istPushKetteBereit() {
     try {
       const supabase = await sb();
-      const { data, error } = await supabase.rpc("push_kette_bereit");
-      if (error || !data || typeof data !== "object") return { bereit: false, eingerichtet: false, fehler: error ? error.message : "leer" };
+      const { data, error, status } = await supabase.rpc("push_kette_bereit");
+      if (error || !data || typeof data !== "object") return { bereit: false, eingerichtet: false, fehler: error ? error.message : "leer", ...(voruebergehend(error, status, istVorlaeufig) ? { voruebergehend: true } : {}) };
       return data;
     } catch (e) {
       return { bereit: false, eingerichtet: false, fehler: String((e && e.message) || e) };
@@ -2154,7 +2154,7 @@ const _notificationsRepositoryRoh = {
     }
     const r = await backends[be].sende(n);
     const neu = be !== "kv" || FRISCH.has(r);    // kv : une réémission identique n'a rien écrit
-    if (be !== "demo" && dualSchreiben()) spiegleNotifTabelle(n);
+    if (be !== "demo" && dualSchreiben()) sammler.senden({ ...n, id: (r && r.id) || n.id }, true);
     else if (be !== "demo") pushSpiegeln(r);
     if (neu) queryClient.invalidateQueries({ queryKey: ["notifications"] });
     return r;
@@ -2211,7 +2211,7 @@ const _notificationsRepositoryRoh = {
     }
     const r = await backends[be].sendeAlle(lot);
     const neu = be !== "kv" || (r || []).some((x) => FRISCH.has(x));
-    if (be !== "demo" && dualSchreiben()) for (const n of lot) spiegleNotifTabelle(n);
+    if (be !== "demo" && dualSchreiben()) lot.forEach((n, i) => sammler.senden({ ...n, id: (r && r[i] && r[i].id) || n.id }, true));
     else if (be !== "demo") for (const x of r || []) pushSpiegeln(x);
     if (neu) queryClient.invalidateQueries({ queryKey: ["notifications"] });
     return r;
@@ -2487,7 +2487,7 @@ async function pushKetteEingerichtet() {
   if (pushKetteStand.bis > jetzt) return pushKetteStand.eingerichtet;
   if (!pushKetteFrage) {
     pushKetteFrage = tables.istPushKetteBereit().then((z) => {
-      pushKetteStand = { bis: Date.now() + 5 * 60 * 1000, eingerichtet: !!(z && z.eingerichtet === true) };
+      if (z && z.voruebergehend) throw new Error("push_kette_bereit: " + z.fehler); pushKetteStand = { bis: Date.now() + 5 * 60 * 1000, eingerichtet: !!(z && z.eingerichtet === true) };   // 23.12.2026 : une panne n'est pas « keine Kette » (5 min sans push)
       return pushKetteStand.eingerichtet;
     }).finally(() => { pushKetteFrage = null; });
   }
@@ -2500,23 +2500,14 @@ const pushSchluesselImBuild = () => !!(import.meta.env && import.meta.env.VITE_V
 function pushSpiegeln(x) {
   if (!x || !FRISCH.has(x)) return;
   FRISCH.delete(x); // consommee : un meme objet ne part qu une fois
-  if (!istPushAdresse(x.an) || !pushSchluesselImBuild()) return;
-  (async () => {
-    if (!(await pushKetteEingerichtet())) return;
-    spiegleNotifTabelle(x);
-  })().then(undefined, (e) => console.warn("[notifications] Spiegel push", e));
+  if (!istPushAdresse(x.an) || !pushSchluesselImBuild()) return; if (notifyKoerperFehler(notifyKoerper(x))) { spiegleNotifTabelle(x); return; }   // jamais acceptée : le refus se dit ici, sans appel
+  sammler.senden(x);
 }
 
 /** Un avis retire de la cloche ne part pas quand meme sur un telephone. */
 function pushRueckzug(ids) {
-  const liste = (Array.isArray(ids) ? ids : []).filter(Boolean).map(String).slice(0, 50);
-  if (!liste.length || !pushSchluesselImBuild()) return;
-  (async () => {
-    if (!(await pushKetteEingerichtet())) return;
-    const supabase = await sb();
-    const { data, error } = await supabase.functions.invoke("notify", { body: { aktion: "zurueckziehen", ids: liste } });
-    if (error) await notifyAntwortLesen(error, data, { typ: "zurueckziehen", an: null });
-  })().then(undefined, (e) => console.warn("[notifications] Rückzug push", e));
+  const liste = (Array.isArray(ids) ? ids : []).filter(Boolean).map(String);
+  if (liste.length && pushSchluesselImBuild()) sammler.zurueckziehen(liste);
 }
 
 // Lot 522 : `functions.invoke` ne jette pas sur un 400, il rend `{ error }`.
@@ -2529,17 +2520,26 @@ async function notifyAntwortLesen(error, data, { typ, an }) {
   notifyAbweisungMelden({ grund, status, typ, an });
 }
 
-function spiegleNotifTabelle(n) {
+const sammler = spiegelSammler({
+  bereit: pushKetteEingerichtet, sonst: istVorlaeufig, melden: (e) => console.warn("[notifications] Spiegel push", e),
+  senden: async (liste) => (await sb()).rpc("glocke_senden", { p_liste: liste }),
+  zurueckziehen: async (ids) => (await sb()).rpc("glocke_zurueckziehen", { p_ids: ids }),
+  einzeln: (n) => spiegleNotifTabelle(n), einzelnZurueck: (ids) => notifyRufen({ aktion: "zurueckziehen", ids: ids.slice(0, 50) }, { typ: "zurueckziehen", an: null }),
+  behalten: async (liste) => warteschlangeMerken(await eigeneId(), liste), vergessen: warteschlangeVergessen,
+  nachher: () => { if (warteschlangeAnzahl()) glockenNachholen().catch(() => {}); },
+});
+try { window.addEventListener("pagehide", () => { sammler.sichern(); }); } catch { /* hors navigateur */ }
+async function notifyRufen(body, wer) {
+  const { data, error } = await (await sb()).functions.invoke("notify", { body });   // rend « vrai » : panne passagère, à rejouer
+  if (error && voruebergehend(error, error.context && Number(error.context.status) > 0 ? error.context.status : 0)) return true;
+  if (error) await notifyAntwortLesen(error, data, wer);
+  return false;
+}
+async function spiegleNotifTabelle(n) {
   const koerper = notifyKoerper(n);
-  // Ce que la fonction refuserait en 400 ne part pas : le refus se dit ici,
-  // avec le mot même qu'elle aurait rendu.
-  const fehler = notifyKoerperFehler(koerper);
-  if (fehler) { notifyAbweisungMelden({ grund: fehler, status: 0, typ: koerper.typ || null, an: koerper.an || null }); return; }
-  (async () => {
-    const supabase = await sb();
-    const { data, error } = await supabase.functions.invoke("notify", { body: koerper });
-    if (error) await notifyAntwortLesen(error, data, { typ: koerper.typ || null, an: koerper.an });
-  })().catch((e) => console.warn("[notifications] Spiegel tables", e));
+  const fehler = notifyKoerperFehler(koerper);   // ce que la fonction refuserait en 400 ne part pas : le refus se dit ici, avec son mot
+  if (fehler) { notifyAbweisungMelden({ grund: fehler, status: 0, typ: koerper.typ || null, an: koerper.an || null }); return false; }
+  return notifyRufen(koerper, { typ: koerper.typ || null, an: koerper.an });
 }
 
 // ============================================================

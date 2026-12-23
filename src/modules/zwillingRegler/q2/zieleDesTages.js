@@ -15,10 +15,17 @@ import { themenAmTag } from "../../tagesbericht/logic.js";
 
 const txt = (v) => String(v == null ? "" : v).replace(/[\r\n]+/g, " ").trim();
 
+/** A2-TERRAIN 23.12.2026 : OÙ et QUAND, tels que la file les porte (« Baustelle · TT.MM. ») — sans eux, trois « Rechnung fehlt »
+ *  se ressemblent et rien ne se fait. Jamais une personne, jamais un lieu deviné : "" quand la file ne le dit pas. */
+export function ortVon(a) {
+  const d = /^\d{4}-(\d{2})-(\d{2})/.exec(String((a && a.tag) || ""));
+  return [txt(a && a.baustelle), d ? `${d[2]}.${d[1]}.` : ""].filter(Boolean).join(" · ");
+}
+
 /** La ligne de « Geplant » d'une action : son texte, le nombre de cas s'il dépasse un. */
 export function zielZeile(a) {
   if (!a || !txt(a.text)) return "";
-  const teile = [txt(a.text)];
+  const teile = [txt(a.text), txt(a.ort)].filter(Boolean);
   if (Number.isFinite(a.anzahl) && a.anzahl > 1) teile.push(`${a.anzahl} Fälle`);
   return teile.join(" · ");
 }
@@ -33,7 +40,7 @@ export function ersteThemaId(bericht, datum) {
  * @param {{ drole:string, welt:object|null, bericht?:object|null, datum?:string, heute?:string, jetzt?:string }} p
  * @returns {{ stand:"kein_regelkreis" } | { stand:"nicht_gemessen", rolle } |
  *           { stand:"gemessen", rolle, ziele:[{id,text,faelle,stunden,geschaetzt}], offen:number, gesamt:number,
- *             aktionen:[{id,text,anzahl,stunden,geschaetzt,zeile}], themaId:string|null, uebernehmbar:boolean }}
+ *             aktionen:[{id,text,ort,anzahl,stunden,geschaetzt,zeile}], themaId:string|null, uebernehmbar:boolean }}
  */
 export function zieleDesTages({ drole = "", welt = null, bericht = null, datum = "", heute = "", jetzt = "" } = {}) {
   let kompass;
@@ -47,7 +54,9 @@ export function zieleDesTages({ drole = "", welt = null, bericht = null, datum =
   const messbar = r.ziele.filter((z) => z.stand === "abweichung" || z.stand === "erreicht");
   const ziele = r.ziele.filter((z) => z.stand === "abweichung")
     .map((z) => ({ id: z.id, text: z.text, faelle: z.faelle, stunden: z.stunden, geschaetzt: z.geschaetzt }));
-  const aktionen = r.aktionen.map((a) => ({ id: a.id, text: a.text, anzahl: a.anzahl, stunden: a.stunden, geschaetzt: a.geschaetzt, zeile: zielZeile(a) }))
+  const ort = new Map((kompass.aufgaben || []).map((a) => [a.id, ortVon(a)]));
+  const aktionen = r.aktionen.map((a) => ({ id: a.id, text: a.text, ort: ort.get(a.id) || "", anzahl: a.anzahl, stunden: a.stunden, geschaetzt: a.geschaetzt }))
+    .map((a) => ({ ...a, zeile: zielZeile(a) }))
     .filter((a) => a.zeile);
   const themaId = ersteThemaId(bericht, datum);
   const tagOk = /^\d{4}-\d{2}-\d{2}$/.test(String(datum)) && (!heute || String(datum) <= String(heute));

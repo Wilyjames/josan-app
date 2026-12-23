@@ -395,6 +395,16 @@ export function mitarbeiterFuerFahrzeugAm(zuordnungen, fahrzeugId, dateIso) {
   return cands[0];
 }
 
+/** A4 23.12 — « Zuordnen » depuis le plan écrit une période BORNÉE : le conducteur permanent ne bouge pas (n°330), et
+ *  trois écrans disaient « niemand zugeordnet » ou « frei » d'une voiture attribuée ce jour-là. La période en cours qui
+ *  nomme quelqu'un d'autre que le permanent, ou `null` : un fait à côté du permanent, jamais à sa place. */
+export function befristetZugeordnet(zuordnungen, fahrzeug, heuteIso) {
+  if (!fahrzeug) return null;
+  const z = mitarbeiterFuerFahrzeugAm(zuordnungen, fahrzeug.id, heuteIso);
+  return z && z.bis && z.mitarbeiterId && z.mitarbeiterId !== fahrzeug.mitarbeiterId
+    ? { maId: z.mitarbeiterId, name: z.mitarbeiterName || "", bis: dtag(z.bis) } : null;
+}
+
 /** DÉFAUT n°330 — la carte disait « personne » ET « depuis le 22.08 ».
  *  `mitarbeiterFuerFahrzeugAm` rend N'IMPORTE QUELLE période couvrant le jour,
  *  y compris une période BORNÉE (von→bis) qui, par construction, ne rend

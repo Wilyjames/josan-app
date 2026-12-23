@@ -166,6 +166,22 @@ describe("⑥ lot B · écrans", () => {
   });
 });
 
+// A4 (23.12) : ressourcen:zuweisen_ab_heute_1223 — deux compléments nommés de FahrzeugBedarf.jsx, retirés mot pour mot avant la comparaison.
+const ohneAbHeute = (s) => [' import { abHeute } from "../../../lib/abHeute1223.js";', " const b = abHeute(roh);   // ressourcen:zuweisen_ab_heute_1223 (AUS : l'objet reçu)"].reduce((t, k) => t.split(k).join(""), s).replace("const zuordnen = async (roh, v) => {", "const zuordnen = async (b, v) => {");
+// A5 et A4 (23.12, app entière, sans clé, BON de RECETTE) : les fils privés dans « Neu im Team » et le conducteur d'une période
+// dans la fiche véhicule. Retirés mot pour mot, un par un ; chacun DOIT être là une seule fois, tout autre mot changé reste un écart.
+const APP_ENTIERE = {
+  "src/modules/maHeute/components/NeuInTeamQuellen.jsx": [
+    [' import { usePrivatFaeden } from "../../chat/privatFaeden.js";', ""], ["onTeam, nurLesen = false })", "onTeam })"],
+    [" const privat = usePrivatFaeden(baustellen, name, michId, { aus: !!nurLesen }).liste;", ""],
+    ["abteilungen: abt, privat,", "abteilungen: abt,"], ["schichten: unread, privat,", "schichten: unread,"]],
+  "src/modules/fuhrpark/components/FahrzeugAkte.jsx": [
+    ["import { berlinTag, heuteIso }", "import { berlinTag }"], ["fahrzeugWarnung, befristetZugeordnet }", "fahrzeugWarnung }"],
+    [" const befristet = befristetZugeordnet(fp.zuordnungen, f, heuteIso());   // A4 23.12", ""],
+    [' : befristet ? tt("kein fester Fahrer") : tt("frei")', ' : tt("frei")'],
+    ['{befristet && <small>{tt("bis")} {datumDe(befristet.bis)}: {befristet.name || maName(befristet.maId) || tt("eine Person")}</small>}', ""]],
+};
+const ohneAppEntiere = (d, s) => (APP_ENTIERE[d] || []).reduce((t, [neu, alt]) => { expect(t.split(neu).length, `${d} : ${neu}`).toBe(2); return t.replace(neu, () => alt); }, s);
 describe("⑦ clé AUS · chaque fichier touché, ligne à ligne contre 1ec2cda549", () => {
   const DATEIEN = [
     "src/modules/tagesbericht/components/ZieleTeam.jsx", "src/modules/tagesbericht/components/LernVorschlaege.jsx",
@@ -177,10 +193,10 @@ describe("⑦ clé AUS · chaque fichier touché, ligne à ligne contre 1ec2cda5
     "src/modules/fuhrpark/components/FahrzeugBedarf.jsx", "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
   ];
   // une ligne changée porte la clé, ou la valeur que seule la clé allume (false / null / [] sous AUS).
-  const TRAEGER = /keinFalschesGruen|dossierAudit|PROJEKTE_NICHT_GELESEN|durchUngelesen|nichtGelesen|versucht|gelesenZahl|stammUnbekannt|stammLage|teilGelesen|gesamtText|ohne === null|funktionen === null|fehler/;
+  const TRAEGER = /keinFalschesGruen|dossierAudit|PROJEKTE_NICHT_GELESEN|durchUngelesen|nichtGelesen|versucht|gelesenZahl|stammUnbekannt|stammLage|teilGelesen|gesamtText|ohne === null|funktionen === null|fehler|A1 23\.12 : 55/;   // A1 : la bande « Wirkung » passe sous les fenêtres
   for (const d of DATEIEN) it(d, () => {
     const alt = execFileSync("git", ["show", `${PROD}:${d}`], { cwd: WURZEL, maxBuffer: 1 << 26 }).toString("utf8").split("\n");
-    const neu = lies(d).split("\n");
+    const neu = ohneAppEntiere(d, ohneAbHeute(lies(d))).split("\n");
     expect(neu.length).toBe(alt.length);
     const anders = neu.map((l, i) => [i + 1, l, alt[i]]).filter(([, l, a]) => l !== a);
     expect(anders.length).toBeGreaterThan(0);

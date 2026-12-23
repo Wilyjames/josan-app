@@ -159,7 +159,7 @@ export function sucheAlles(q, quellen = {}) {
   const allow = q0.allow || [], uebersetze = q0.uebersetze || ((s) => s);
   const tt = uebersetze;
   const out = [];
-  const add = (art, ic, titel, sub, view, ziel) => out.push({ art, ic, titel, sub, view, ziel });
+  const amEnde = []; const add = (art, ic, titel, sub, view, ziel) => out.push({ art, ic, titel, sub, view, ziel });
 
   // ------------------------------------------------------------
   //  07.10.2026 · CLAUSE 407, LOT N3 — LA LOUPE CONNAÎT LES ÉCRANS.
@@ -185,11 +185,11 @@ export function sucheAlles(q, quellen = {}) {
 
   const maPrivat = !(typeof q0.maPrivatNurStamm === "boolean" ? q0.maPrivatNurStamm : maPrivatNurStammAn()) || allow.includes("stamm") || allow.includes("bestaetigungen");   // Mitarbeiter — nom, téléphone, e-mail, fonction, adresse de départ · SICHT-01 : `maPrivatNurStamm` (booléen) passe devant l'interrupteur
   for (const m of (sd.mitarbeiter || []).filter(Boolean)) {   // T12 (mod-lib, 11.11) : un trou dans l'état ne blanchit pas la recherche
-    const hay = norm((maPrivat ? [m.name, m.tel, m.email, m.funktion, m.start] : [m.name, m.tel, m.funktion]).filter(Boolean).join(" "));   // SICHT-01 : sans droit Stammdaten (sous AN), ni l'adresse privée ni l'e-mail
+    const hay = norm((maPrivat ? [m.name, m.tel, m.email, m.funktion, m.start] : [m.name, m.tel, m.funktion]).filter(Boolean).join(" ")); const nurAdresse = !norm([m.name, m.tel, m.email, m.funktion].filter(Boolean).join(" ")).includes(query); /* A6 (23.12.) : « Musterstadt » zeigte erst alle, die dort wohnen, dann die Baustelle ; jetzt hinten, mit dem Grund, vor dem Kappen bei 50 */   // SICHT-01 : sans droit Stammdaten (sous AN), ni l'adresse privée ni l'e-mail
     if (hay.includes(query))
       // N3 : la personne s'ouvre sur sa Personalakte quand le profil l'a ;
       // sinon, comme avant, sur les Stammdaten ou le plan.
-      add(tt("Mitarbeiter"), "👷", m.name, [m.funktion, m.tel].filter(Boolean).join(" · "),
+      (nurAdresse ? (...a) => amEnde.push(a) : add)(tt("Mitarbeiter"), "👷", m.name, [m.funktion, m.tel, nurAdresse ? tt("wohnt dort oder startet dort") : ""].filter(Boolean).join(" · "),
         ersteErlaubte(allow, "bestaetigungen", "stamm", "plan"),
         allow.includes("bestaetigungen") && m.id ? { personId: String(m.id) } : undefined);
   }
@@ -372,7 +372,7 @@ export function sucheAlles(q, quellen = {}) {
     add(tt("Entscheidung"), "⚖", clean(e.titel) || tt("Entscheidung"), clean(e.sub),
       ersteErlaubte(allow, "lage", "entscheidungen"), { dossierId: String(e.id) });
   }
-  return out.slice(0, MAX_TREFFER);
+  for (const a of amEnde) add(...a); return out.slice(0, MAX_TREFFER);
 }
 
 // A.l-zero (11.11.2026) : posés en fin de module pour ne décaler aucune ligne citée par le registre des liens (lauf4/liens).

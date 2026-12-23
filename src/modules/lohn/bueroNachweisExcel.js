@@ -74,7 +74,7 @@ export function bueroNachweisModell(n) {
   const jeTag = new Map();
   for (const z of (n && n.zeilen) || []) if (z && z.art === "kategorie") { if (!jeTag.has(z.datum)) jeTag.set(z.datum, []); jeTag.get(z.datum).push(z); }
   const tage = j && m ? new Date(j, m, 0).getDate() : 0;
-  let r = ERSTE;
+  let r = ERSTE, vmaSumme = 0;
   for (let d = 1; d <= tage; d++) {
     const iso = `${monat}-${String(d).padStart(2, "0")}`;
     const wd = new Date(j, m - 1, d).getDay();
@@ -84,12 +84,14 @@ export function bueroNachweisModell(n) {
       zellen[`B${r}`] = TAGE[wd]; zellen[`C${r}`] = d;
       const t = bueroTagesZeile(z);
       if (t) { zellen[`D${r}`] = t.als; zellen[`E${r}`] = zeit(t.von); zellen[`F${r}`] = zeit(t.bis); zellen[`G${r}`] = zeit(t.pause); zellen[`M${r}`] = t.ort; }
+      if (z && +z.vma > 0) { zellen[`O${r}`] = R2(z.vma); vmaSumme = R2(vmaSumme + +z.vma); }   // P7-LOHN 23.12 : VMA Außendienst — versé au DATEV (1005), il manquait au document
       r++;
     }
   }
   for (let k = ERSTE; k <= LETZTE; k++) zellen[`H${k}`] = { formel: `((F${k}-E${k}-G${k})*24)` };
   zellen[`E${GESAMT}`] = "Gesamt";
   for (const c of "HIJKL") zellen[`${c}${GESAMT}`] = { formel: `SUM(${c}${ERSTE}:${c}${LETZTE})` };
+  if (vmaSumme > 0) zellen[`O${GESAMT}`] = vmaSumme;
   return { blatt: String(m || 1).padStart(2, "0"), zellen, zeilenBelegt: r - ERSTE };
 }
 
@@ -142,6 +144,7 @@ export function bueroNachweisMappe(ExcelJS, dokumente = []) {
     // Gesamt
     const unten = { top: dunn, left: dunn, right: dunn, bottom: { style: "medium" } };
     for (const c of "EFGHIJKL") Object.assign(ws.getCell(`${c}${GESAMT}`), { font: schrift(true), border: unten, numFmt: c >= "H" ? "0.00" : "General", alignment: { horizontal: "center" } });
+    if (typeof ws.getCell(`O${GESAMT}`).value === "number") Object.assign(ws.getCell(`O${GESAMT}`), { font: schrift(true), border: unten, numFmt: '#,##0.00\\ "€"', alignment: { horizontal: "center" } });
     ws.pageSetup.printArea = `B2:O${GESAMT}`;
   }
   return wb;

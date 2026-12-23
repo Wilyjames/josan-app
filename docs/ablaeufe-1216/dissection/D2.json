@@ -25,8 +25,8 @@
   "paie": "hors dissection (lohn* non lus) ; ABL garde les titres existants",
   "n_gestes": 241,
   "n_ablaeufe": 111,
-  "n_techniques": 48,
-  "n_lectures": 146,
+  "n_techniques": 50,
+  "n_lectures": 150,
   "decompte_profils": {
    "projektmanager": 36,
    "mitarbeiter": 31,
@@ -678,13 +678,13 @@
    "titre_de": "Bautagebuch-Eintrag der Schicht speichern",
    "fichier_ligne": "src/modules/bautagebuch/repository.js:66",
    "appels": [
-    "src/modules/bautagebuch/components/BautagebuchEintrag.jsx:92",
+    "src/modules/bautagebuch/components/BautagebuchEintrag.jsx:97",
     "src/modules/bautagebuch/repository.js:66",
     "src/modules/bautagebuch/repository.js:61"
    ],
    "autres_lieux": [
     "src/modules/bautagebuch/repository.js:85 (brouillon localStorage bautagebuch:ausstehend sans réseau)",
-    "src/modules/bautagebuch/components/BautagebuchEintrag.jsx:77 (anhangOderOhneNetz : photo)"
+    "src/modules/bautagebuch/components/BautagebuchEintrag.jsx:82 (anhangOderOhneNetz : photo)"
    ],
    "ecrit": [
     {
@@ -700,7 +700,7 @@
      "cible": "bautagebuch-behinderung:<eintrag>:<b> à dispo:einsatzleiter (wichtig, ziel dokumentation) par Behinderung neuve"
     }
    ],
-   "ecran": "BautagebuchEintrag src/modules/bautagebuch/components/BautagebuchEintrag.jsx:85 (Heute › 📓 Bautagebuch)",
+   "ecran": "BautagebuchEintrag src/modules/bautagebuch/components/BautagebuchEintrag.jsx:90 (Heute › 📓 Bautagebuch)",
    "bouton": "« Bautagebuch speichern » (BautagebuchEintrag.jsx:175)",
    "declencheur": "clic",
    "suivants": [
@@ -724,7 +724,7 @@
     },
     {
      "type": "toast",
-     "ou": "src/modules/bautagebuch/components/BautagebuchEintrag.jsx:93",
+     "ou": "src/modules/bautagebuch/components/BautagebuchEintrag.jsx:98",
      "quoi": "« Bautagebuch gespeichert » ou texte hors ligne",
      "devrait": false
     },
@@ -2422,7 +2422,7 @@
    ],
    "autres_lieux": [
     "src/modules/ln/components/LnwTab.jsx:292",
-    "src/modules/phasec/PhaseCSchirme.jsx:301",
+    "src/modules/phasec/PhaseCSchirme.jsx:302",
     "src/modules/projekte/repository.js:264"
    ],
    "ecrit": [
@@ -3103,7 +3103,7 @@
      "cible": "dispo:lnb ln-eingereicht:<key> (src/modules/ln/repository.js:401)"
     }
    ],
-   "ecran": "SakraLnBereich src/modules/ln/components/SakraLnBereich.jsx:37 (useSakraLn)",
+   "ecran": "SakraLnBereich src/modules/ln/components/SakraLnBereich.jsx:40 (useSakraLn)",
    "bouton": "« Hochladen » (PDF/Foto)",
    "declencheur": "clic",
    "profil": "mitarbeiter",
@@ -3188,7 +3188,7 @@
      "cible": "state:ln rec retiré via lnRepository.entfernen (lot ln3), cloche ln-eingereicht retirée (repository.js:353)"
     }
    ],
-   "ecran": "SakraLnBereich src/modules/ln/components/SakraLnBereich.jsx:37",
+   "ecran": "SakraLnBereich src/modules/ln/components/SakraLnBereich.jsx:40",
    "bouton": "« Entfernen » + Grund",
    "declencheur": "clic",
    "profil": "mitarbeiter",
@@ -3762,7 +3762,7 @@
    "stufen": {
     "1": {
      "tut": "lnb accepte le Vorschlag ; cloche « abrechenbar » (sous clé)",
-     "pfad": "src/modules/ln/abrechenbarGlocke.js:43"
+     "pfad": "src/modules/ln/abrechenbarGlocke.js:46"
     },
     "ref": "ln",
     "regler": "selbststaendigkeit_bereich « leistung » (domaine, supabase/migrations/20261214120200_autopilot_autonomie.sql:177) — lu par autopilot_stufen_lesen, aucun lecteur ln"
@@ -4592,7 +4592,7 @@
    "ereignis": {
     "art": "db",
     "was": "LN accepté sans Rechnungsnummer (cloche abrechenbar)",
-    "erkannt": "src/modules/ln/abrechenbarGlocke.js:43 (sous clé)",
+    "erkannt": "src/modules/ln/abrechenbarGlocke.js:46 (sous clé)",
     "brancher": "—"
    },
    "signal_aus": "Verlauf re_gesetzt + cloche abrechenbar retirée",
@@ -6379,7 +6379,7 @@
    "ereignis": {
     "art": "db",
     "was": "dossier du Postfach dont une zone de signature reste ouverte (naechsteAktion = unterschrift_anfordern, postfach.js:738-740 ; règle ln_unterschrift_fehlt)",
-    "erkannt": "src/modules/ln/postfach.js:1447 (postfachQuellen.lnUnterschriftFehlt) et src/modules/zwillingRegler/verhalten/bandHandeln.js:119 (bandHandelnPruefen)",
+    "erkannt": "src/modules/ln/postfach.js:1464 (postfachQuellen.lnUnterschriftFehlt) et src/modules/zwillingRegler/verhalten/bandHandeln.js:119 (bandHandelnPruefen)",
     "brancher": "détacher l'action de bande du bandKontext (écran LnPostfach ouvert, bandHandlungLn.js:9-10) : un Wächter serveur ou planifié qui envoie la demande sans écran"
    },
    "signal_aus": "cloche ln_unterschrift_angefordert (src/modules/ln/unterschriftAnfordern.js:41)",
@@ -6388,7 +6388,7 @@
     "regel": {
      "akteur": "autopilot",
      "liest": [
-      "src/modules/ln/postfach.js:738-740 (zone ouverte, pas de retour papier)",
+      "src/modules/ln/postfach.js:751-740 (zone ouverte, pas de retour papier)",
       "src/modules/ln/postfachFile.js:317 (anfrageEntwurf : le manque précis)",
       "src/modules/zwillingRegler/verhalten/bandHandlungLn.js:54-56 (garde : cloche déjà envoyée → rien)"
      ],
@@ -6401,7 +6401,7 @@
    "stufen": {
     "1": {
      "tut": "La règle ln_unterschrift_fehlt s'affiche dans la file et la bande ; lnb envoie à la main",
-     "pfad": "src/modules/ln/postfach.js:1447"
+     "pfad": "src/modules/ln/postfach.js:1464"
     },
     "2": {
      "tut": "La bande propose « Zuerst » qui ouvre l'ancre du fait (aucune écriture)",
@@ -6433,7 +6433,7 @@
    ],
    "autres_lieux": [
     "src/modules/ln/components/LnPostfach.jsx:676 (après dokumentAblage.freigeben)",
-    "src/modules/phasec/PhaseCSchirme.jsx:743"
+    "src/modules/phasec/PhaseCSchirme.jsx:744"
    ],
    "ecrit": [
     {
@@ -6478,7 +6478,7 @@
    "stufen": {
     "1": {
      "tut": "Cloche aux destinataires dès la libération ; rappels serveur",
-     "pfad": "src/modules/ln/zurUnterschrift.js:79"
+     "pfad": "src/modules/ln/zurUnterschrift.js:80"
     },
     "ref": "keiner",
     "regler": "aucun : la cloche suit toujours la libération ; la libération elle-même reste un clic"
@@ -6495,8 +6495,8 @@
     "src/modules/notation/repository.js:501"
    ],
    "autres_lieux": [
-    "src/modules/antraege/repository.js:1624 (checkinBuchen, cascade)",
-    "src/modules/antraege/repository.js:1721 (checkinKorrigieren, nouvelle proposition)"
+    "src/modules/antraege/repository.js:1626 (checkinBuchen, cascade)",
+    "src/modules/antraege/repository.js:1723 (checkinKorrigieren, nouvelle proposition)"
    ],
    "ecrit": [
     {
@@ -6539,13 +6539,13 @@
    "ereignis": {
     "art": "db",
     "was": "state:sonstige_antraege.checkins insert (pointage avec retard ou à l'heure)",
-    "erkannt": "src/modules/antraege/repository.js:1624 (checkinBuchen appelle puenktlichkeitBuchen)",
+    "erkannt": "src/modules/antraege/repository.js:1626 (checkinBuchen appelle puenktlichkeitBuchen)",
     "brancher": ""
    },
    "signal_aus": "cloche notenvorschlag_offen à dispo:einsatzleiter (src/modules/notation/repository.js:501) + Verlauf notenvorschlag_erstellt (src/modules/notation/repository.js:492) + constat 4ce18e1d5b vers le jumeau (src/modules/zwillingZustand/assistenten.js:306 via src/modules/notation/components/StellungnahmeBereich.jsx:658)",
    "auto": {
     "klasse": "automatisch",
-    "beleg": "src/modules/antraege/repository.js:1624 (cascade du check-in, sans geste humain) ; src/modules/notation/repository.js:463"
+    "beleg": "src/modules/antraege/repository.js:1626 (cascade du check-in, sans geste humain) ; src/modules/notation/repository.js:463"
    },
    "stufen": {
     "1": {
@@ -6637,7 +6637,7 @@
      "liest": [
       "src/modules/notation/repository.js:466-470 (proposition, minutes, refId)",
       "src/modules/notation/logic.js:266-275 (puenktlichkeitDelta, toleranz/leicht/stark)",
-      "src/modules/antraege/repository.js:1660 (checkinKorrigieren : pas de correction en cours)"
+      "src/modules/antraege/repository.js:1662 (checkinKorrigieren : pas de correction en cours)"
      ],
      "schwelle": "proposition ouverte depuis ≥ 3 jours ouvrés sans correction du check-in : abgelehnt si |delta| = bonus (+1) ou retard ≤ toleranzMinuten ; angenommen avec Begründung « Zwilling: Check-in +N′, keine Korrektur binnen 3 Tagen » si retard > leichtMinuten",
      "sichtbar": "ligne VorschlagZeile marquée « Zwilling », Verlauf notenvorschlag_entschieden akteur Zwilling",
@@ -6772,7 +6772,7 @@
     "src/modules/notation/repository.js:427"
    ],
    "autres_lieux": [
-    "src/modules/antraege/repository.js:1719 (checkinKorrigieren)"
+    "src/modules/antraege/repository.js:1721 (checkinKorrigieren)"
    ],
    "ecrit": [
     {
@@ -6791,7 +6791,7 @@
     "notation.puenktlichkeitVorschlagen"
    ],
    "profil": "einsatzleiter",
-   "droit": "src/modules/antraege/repository.js:1661 darfSchreiben(\"durchfuehrung\") → src/lib/roles.js:1106 (master, chefin, einsatzleiter, teamleiter, lohn) ; src/modules/notation/repository.js:1178 ohneWache",
+   "droit": "src/modules/antraege/repository.js:1663 darfSchreiben(\"durchfuehrung\") → src/lib/roles.js:1106 (master, chefin, einsatzleiter, teamleiter, lohn) ; src/modules/notation/repository.js:1178 ohneWache",
    "peutAussi": [
     "master",
     "chefin",
@@ -6807,7 +6807,7 @@
     },
     {
      "type": "cloche",
-     "ou": "src/modules/antraege/repository.js:1735",
+     "ou": "src/modules/antraege/repository.js:1737",
      "quoi": "checkin_korrigiert au Mitarbeiter (posée par antraege)",
      "devrait": false
     }
@@ -6816,13 +6816,13 @@
    "ereignis": {
     "art": "db",
     "was": "state:sonstige_antraege.checkins update (correction)",
-    "erkannt": "src/modules/antraege/repository.js:1719",
+    "erkannt": "src/modules/antraege/repository.js:1721",
     "brancher": ""
    },
    "signal_aus": "Verlauf puenktlichkeit_storniert (src/modules/notation/repository.js:418) + retrait de la cloche notenvorschlag (src/modules/notation/repository.js:427)",
    "auto": {
     "klasse": "automatisch",
-    "beleg": "src/modules/antraege/repository.js:1719 (cascade de la correction du check-in)"
+    "beleg": "src/modules/antraege/repository.js:1721 (cascade de la correction du check-in)"
    },
    "stufen": {
     "1": {
@@ -8204,14 +8204,14 @@
   {
    "id": "projekte.lvDbStammdatenSetzen",
    "titre_de": "LV einstellen: Vergabe, Auftraggeber, G-Nummer, LV-Import (JSON)",
-   "fichier_ligne": "src/modules/projekte/components/LvDbPanel.jsx:44",
+   "fichier_ligne": "src/modules/projekte/components/LvDbPanel.jsx:46",
    "appels": [
-    "src/modules/projekte/components/LvDbPanel.jsx:44"
+    "src/modules/projekte/components/LvDbPanel.jsx:46"
    ],
    "autres_lieux": [
-    "src/modules/projekte/components/LvDbPanel.jsx:70",
-    "src/modules/projekte/components/LvDbPanel.jsx:86",
-    "src/modules/projekte/components/LvDbPanel.jsx:118"
+    "src/modules/projekte/components/LvDbPanel.jsx:74",
+    "src/modules/projekte/components/LvDbPanel.jsx:90",
+    "src/modules/projekte/components/LvDbPanel.jsx:122"
    ],
    "ecrit": [
     {
@@ -8219,7 +8219,7 @@
      "cible": "state:projekte (vertrag.*, lose[].gNummer, lose[].lv via lvDbAnwenden)"
     }
    ],
-   "ecran": "LvDbPanel src/modules/projekte/components/LvDbPanel.jsx:46 (sous projekte:lv_db_1208)",
+   "ecran": "LvDbPanel src/modules/projekte/components/LvDbPanel.jsx:48 (sous projekte:lv_db_1208)",
    "bouton": "champs (onBlur) / « Übernehmen » de l'import JSON",
    "declencheur": "clic",
    "suivants": [
@@ -8241,7 +8241,7 @@
     },
     {
      "type": "toast",
-     "ou": "src/modules/projekte/components/LvDbPanel.jsx:121",
+     "ou": "src/modules/projekte/components/LvDbPanel.jsx:125",
      "quoi": "LV übernommen",
      "devrait": false
     }
@@ -8250,7 +8250,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "saisie des Stammdaten / fichier JSON josan-lv/1",
-    "erkannt": "src/modules/projekte/components/LvDbPanel.jsx:104",
+    "erkannt": "src/modules/projekte/components/LvDbPanel.jsx:108",
     "brancher": ""
    },
    "signal_aus": "Verlauf projekt_geaendert ; toast",
@@ -8296,9 +8296,9 @@
   {
    "id": "projekte.nachtragAusLvErfassen",
    "titre_de": "Nachtrag aus LV erfassen (Positionen, Aufmaß, Nachtragsposition neu)",
-   "fichier_ligne": "src/modules/projekte/components/LvDbPanel.jsx:193",
+   "fichier_ligne": "src/modules/projekte/components/LvDbPanel.jsx:197",
    "appels": [
-    "src/modules/projekte/components/LvDbPanel.jsx:193"
+    "src/modules/projekte/components/LvDbPanel.jsx:197"
    ],
    "ecrit": [
     {
@@ -8306,7 +8306,7 @@
      "cible": "state:nachtraege (erfasst ; positions neu avec preisFreigabe offen)"
     }
    ],
-   "ecran": "NachtragAusLv src/modules/projekte/components/LvDbPanel.jsx:174",
+   "ecran": "NachtragAusLv src/modules/projekte/components/LvDbPanel.jsx:178",
    "bouton": "« Nachtrag erfassen »",
    "declencheur": "clic",
    "suivants": [
@@ -8327,7 +8327,7 @@
     },
     {
      "type": "cloche",
-     "ou": "src/modules/projekte/components/LvDbPanel.jsx:211",
+     "ou": "src/modules/projekte/components/LvDbPanel.jsx:215",
      "quoi": "EP zur Freigabe: nur ein Hinweis auf dem Bildschirm, keine Glocke an die Person, die den Preis festlegt",
      "devrait": true
     }
@@ -8336,7 +8336,7 @@
    "ereignis": {
     "art": "signal",
     "was": "position Aufmaß > Soll (aufmassUeberSoll) ou stufe nachtrag/erschoepft/ueber",
-    "erkannt": "src/modules/projekte/components/LvDbPanel.jsx:235 (affichage)",
+    "erkannt": "src/modules/projekte/components/LvDbPanel.jsx:239 (affichage)",
     "brancher": "même détection dans LvWaechter"
    },
    "signal_aus": "Verlauf nachtrag_erfasst ; aucune cloche",
@@ -8357,7 +8357,7 @@
    "stufen": {
     "1": {
      "tut": "Avis « EP zur Freigabe » à l'écran seulement",
-     "pfad": "src/modules/projekte/components/LvDbPanel.jsx:211 (nur Schirm)"
+     "pfad": "src/modules/projekte/components/LvDbPanel.jsx:215 (nur Schirm)"
     },
     "2": {
      "tut": "Proposition prête dans Mein Zwilling (brouillon du geste)",
@@ -8775,15 +8775,15 @@
   {
    "id": "projekte.mehrleistungAlsNachtrag",
    "titre_de": "Gemeldete Mehrleistung als Nachtrag erfassen",
-   "fichier_ligne": "src/modules/projekte/components/MehrleistungenListe.jsx:30",
+   "fichier_ligne": "src/modules/projekte/components/MehrleistungenListe.jsx:33",
    "appels": [
-    "src/modules/projekte/components/MehrleistungenListe.jsx:30",
+    "src/modules/projekte/components/MehrleistungenListe.jsx:33",
     "src/modules/projekte/nachtragTerrainRepository.js:71",
     "src/modules/projekte/nachtragTerrainRepository.js:80",
     "src/modules/projekte/nachtragTerrainRepository.js:83"
    ],
    "autres_lieux": [
-    "src/modules/projekte/components/MehrleistungenListe.jsx:31"
+    "src/modules/projekte/components/MehrleistungenListe.jsx:34"
    ],
    "ecrit": [
     {
@@ -8795,7 +8795,7 @@
      "cible": "nachtragTerrainRepository.mehrleistungUebernehmen (status uebernommen, nachtragId)"
     }
    ],
-   "ecran": "MehrleistungenListe src/modules/projekte/components/MehrleistungenListe.jsx:42 (ProjekteBereich › Nachträge)",
+   "ecran": "MehrleistungenListe src/modules/projekte/components/MehrleistungenListe.jsx:45 (ProjekteBereich › Nachträge)",
    "bouton": "« Als Nachtrag erfassen »",
    "declencheur": "clic (après geste:projekte.mehrleistungMelden)",
    "suivants": [
@@ -8818,7 +8818,7 @@
     },
     {
      "type": "toast",
-     "ou": "src/modules/projekte/components/MehrleistungenListe.jsx:32",
+     "ou": "src/modules/projekte/components/MehrleistungenListe.jsx:35",
      "quoi": "Nachtrag erfasst",
      "devrait": false
     },
@@ -8839,7 +8839,7 @@
    "ereignis": {
     "art": "db",
     "was": "Mehrleistung status gemeldet (nachtragTerrainRepository)",
-    "erkannt": "src/modules/projekte/components/MehrleistungenListe.jsx:24 (offeneMehrleistungen, affichage)",
+    "erkannt": "src/modules/projekte/components/MehrleistungenListe.jsx:25 (offeneMehrleistungen, affichage)",
     "brancher": ""
    },
    "signal_aus": "Verlauf nachtrag_erfasst + Mehrleistung uebernommen (visible dans le Kasten, MehrleistungMelden.jsx:113)",
@@ -8859,7 +8859,7 @@
    "stufen": {
     "1": {
      "tut": "Liste jaune « Gemeldete Mehrleistungen » dans le projet (et cloche envoyée par mehrleistungMelden, hors lot)",
-     "pfad": "src/modules/projekte/components/MehrleistungenListe.jsx:37 (nur Schirm)"
+     "pfad": "src/modules/projekte/components/MehrleistungenListe.jsx:40 (nur Schirm)"
     },
     "2": {
      "tut": "Proposition prête dans Mein Zwilling (brouillon du geste)",
@@ -9523,7 +9523,7 @@
     "projekte.projektDokuUnterschreiben"
    ],
    "profil": "projektmanager",
-   "droit": "src/modules/projekte/projektDoku1214.js:383 (projekte || nachtrag || plan || baustellen.write) ; serveur supabase/migrations/20261214100000_projekt_dokumentation.sql:129-139 (projekt_doku_garde : projekte.select + schreiben.projekte|nachtrag|plan|baustellen.write) ; src/lib/roles.js:1574",
+   "droit": "src/modules/projekte/projektDoku1214.js:389 (projekte || nachtrag || plan || baustellen.write) ; serveur supabase/migrations/20261214100000_projekt_dokumentation.sql:129-139 (projekt_doku_garde : projekte.select + schreiben.projekte|nachtrag|plan|baustellen.write) ; src/lib/roles.js:1574",
    "peutAussi": [
     "master",
     "chefin",
@@ -9611,7 +9611,7 @@
    "declencheur": "clic",
    "suivants": [],
    "profil": "einsatzleiter",
-   "droit": "src/modules/projekte/projektDoku1214.js:383 (projekte || nachtrag || plan || baustellen.write) ; serveur supabase/migrations/20261214100000_projekt_dokumentation.sql:129-139 (projekt_doku_garde : projekte.select + schreiben.projekte|nachtrag|plan|baustellen.write) ; src/lib/roles.js:1574",
+   "droit": "src/modules/projekte/projektDoku1214.js:389 (projekte || nachtrag || plan || baustellen.write) ; serveur supabase/migrations/20261214100000_projekt_dokumentation.sql:129-139 (projekt_doku_garde : projekte.select + schreiben.projekte|nachtrag|plan|baustellen.write) ; src/lib/roles.js:1574",
    "peutAussi": [
     "master",
     "chefin",
@@ -10670,9 +10670,9 @@
     "src/modules/projekte/components/NachtragModellPanel.jsx:166"
    ],
    "autres_lieux": [
-    "src/modules/projekte/components/TrackerLos.jsx:125",
+    "src/modules/projekte/components/TrackerLos.jsx:126",
     "src/modules/projekte/components/TrackerLos.jsx:145",
-    "src/modules/projekte/components/TrackerLos.jsx:153"
+    "src/modules/projekte/components/TrackerLos.jsx:155"
    ],
    "ecrit": [
     {
@@ -10680,7 +10680,7 @@
      "cible": "state:projekte (projekt.lose[].abrufe[i] : bemerkung, rechnungBrutto, bezahltAm ; ligne retirée)"
     }
    ],
-   "ecran": "TrackerLos src/modules/projekte/components/TrackerLos.jsx:119",
+   "ecran": "TrackerLos src/modules/projekte/components/TrackerLos.jsx:120",
    "bouton": "champs LN (blur) / « Korrektur speichern » / « Zeile entfernen » → « Ja, entfernen »",
    "declencheur": "clic",
    "suivants": [
@@ -10928,7 +10928,7 @@
     "src/modules/projekte/lnVersand/lnVersandDaten.js:65"
    ],
    "autres_lieux": [
-    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:177"
+    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:179"
    ],
    "ecrit": [
     {
@@ -10936,27 +10936,27 @@
      "cible": "ln_mail_absender (insert adresse)"
     }
    ],
-   "ecran": "LnVersandSchirm › Absender src/modules/projekte/lnVersand/LnVersandSchirm.jsx:145",
+   "ecran": "LnVersandSchirm › Absender src/modules/projekte/lnVersand/LnVersandSchirm.jsx:147",
    "bouton": "« Hinzufügen »",
    "declencheur": "clic",
    "suivants": [
     "projekte.lnVersandTestmail"
    ],
    "profil": "chefin",
-   "droit": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:84 (darfSchreiben = istAdmin, src/lib/roles.js:832) ; RLS supabase/migrations/20261203001200_ln_mail.sql:254-256 (sonder.vollzugriff + ln_mail_an)",
+   "droit": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:85 (darfSchreiben = istAdmin, src/lib/roles.js:832) ; RLS supabase/migrations/20261203001200_ln_mail.sql:254-256 (sonder.vollzugriff + ln_mail_an)",
    "peutAussi": [
     "master"
    ],
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:371",
+     "ou": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:368",
      "quoi": "ln_mail_einstellungen_verlauf (Änderungen der Einstellungen, trigger serveur)",
      "devrait": false
     },
     {
      "type": "toast",
-     "ou": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:115",
+     "ou": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:116",
      "quoi": "Absender hinzugefügt.",
      "devrait": false
     }
@@ -11017,8 +11017,8 @@
     "src/modules/projekte/lnVersand/lnVersandDaten.js:68"
    ],
    "autres_lieux": [
-    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:168",
-    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:169"
+    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:170",
+    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:171"
    ],
    "ecrit": [
     {
@@ -11026,19 +11026,19 @@
      "cible": "ln_mail_absender (abwesend, aktiv)"
     }
    ],
-   "ecran": "LnVersandSchirm › Absender src/modules/projekte/lnVersand/LnVersandSchirm.jsx:162",
+   "ecran": "LnVersandSchirm › Absender src/modules/projekte/lnVersand/LnVersandSchirm.jsx:164",
    "bouton": "case « abwesend » / « Deaktivieren »",
    "declencheur": "clic",
    "suivants": [],
    "profil": "chefin",
-   "droit": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:84 (darfSchreiben = istAdmin, src/lib/roles.js:832) ; RLS supabase/migrations/20261203001200_ln_mail.sql:254-256 (sonder.vollzugriff + ln_mail_an)",
+   "droit": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:85 (darfSchreiben = istAdmin, src/lib/roles.js:832) ; RLS supabase/migrations/20261203001200_ln_mail.sql:254-256 (sonder.vollzugriff + ln_mail_an)",
    "peutAussi": [
     "master"
    ],
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:371",
+     "ou": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:368",
      "quoi": "ln_mail_einstellungen_verlauf",
      "devrait": false
     }
@@ -11099,12 +11099,12 @@
     "src/modules/projekte/lnVersand/lnVersandDaten.js:79"
    ],
    "autres_lieux": [
-    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:181",
-    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:186",
-    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:193",
-    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:217",
-    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:257",
-    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:297"
+    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:183",
+    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:188",
+    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:195",
+    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:219",
+    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:259",
+    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:299"
    ],
    "ecrit": [
     {
@@ -11112,27 +11112,27 @@
      "cible": "ln_mail_einstellungen (zustaendig, vertretung, an/cc/bcc, betreff, text, plan, aktiv, einladung_absender)"
     }
    ],
-   "ecran": "LnVersandSchirm src/modules/projekte/lnVersand/LnVersandSchirm.jsx:135-138",
+   "ecran": "LnVersandSchirm src/modules/projekte/lnVersand/LnVersandSchirm.jsx:137-138",
    "bouton": "« Speichern » / listes Zuständig, Vertretung",
    "declencheur": "clic",
    "suivants": [
     "projekte.lnVersandSenden"
    ],
    "profil": "chefin",
-   "droit": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:84 (darfSchreiben = istAdmin, src/lib/roles.js:832) ; RLS supabase/migrations/20261203001200_ln_mail.sql:254-256 (sonder.vollzugriff + ln_mail_an)",
+   "droit": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:85 (darfSchreiben = istAdmin, src/lib/roles.js:832) ; RLS supabase/migrations/20261203001200_ln_mail.sql:254-256 (sonder.vollzugriff + ln_mail_an)",
    "peutAussi": [
     "master"
    ],
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:371",
+     "ou": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:368",
      "quoi": "ln_mail_einstellungen_verlauf",
      "devrait": false
     },
     {
      "type": "toast",
-     "ou": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:115",
+     "ou": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:116",
      "quoi": "Gespeichert / Zeitplan gespeichert",
      "devrait": false
     }
@@ -11141,7 +11141,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "nouveau projet Büro (ln_modus infrago_buero) sans réglage propre",
-    "erkannt": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:86",
+    "erkannt": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:87",
     "brancher": "le Standard « * » s'applique déjà (repli serveur sous ln:mail_regeln_1204)"
    },
    "signal_aus": "Verlauf des Einstellungen ; prochain Termin affiché",
@@ -11193,10 +11193,10 @@
     "src/modules/projekte/lnVersand/lnVersandDaten.js:94"
    ],
    "autres_lieux": [
-    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:313",
+    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:315",
+    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:328",
     "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:331",
-    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:334",
-    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:345",
+    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:342",
     "supabase/migrations/20261203001200_ln_mail.sql:774"
    ],
    "ecrit": [
@@ -11205,14 +11205,14 @@
      "cible": "ln-mail (senden/erneut) → ln_mail_versand, ln_mail_versand_ln ; Verlauf du LN sous ln:mail_verlauf_1204"
     }
    ],
-   "ecran": "LnVersandSchirm › Verlauf src/modules/projekte/lnVersand/LnVersandSchirm.jsx:302",
+   "ecran": "LnVersandSchirm › Verlauf src/modules/projekte/lnVersand/LnVersandSchirm.jsx:304",
    "bouton": "« Jetzt versenden (nur freigegebene) » / « Erneut senden » / « Jetzt versenden » (verpasst)",
    "declencheur": "cron:ln-mail (supabase/migrations/20261203001200_ln_mail.sql:774, toutes les 10 min) + clic",
    "suivants": [
     "projekte.lnVersandRuecklaufErledigen"
    ],
    "profil": "lnb",
-   "droit": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:85 (sonder.ln_mail_senden, src/lib/rechteKatalog.js:244 : lnb, chefin, master) ; edge ln-mail juge le droit",
+   "droit": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:86 (sonder.ln_mail_senden, src/lib/rechteKatalog.js:244 : lnb, chefin, master) ; edge ln-mail juge le droit",
    "peutAussi": [
     "chefin",
     "master"
@@ -11232,7 +11232,7 @@
     },
     {
      "type": "cloche",
-     "ou": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:344",
+     "ou": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:341",
      "quoi": "Termin verpasst : liste seulement, aucune cloche",
      "devrait": true
     }
@@ -11283,7 +11283,7 @@
     "src/modules/projekte/lnVersand/lnVersandDaten.js:94"
    ],
    "autres_lieux": [
-    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:152"
+    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:154"
    ],
    "ecrit": [
     {
@@ -11291,19 +11291,19 @@
      "cible": "ln-mail testmail → ln_mail_absender.testmail_status/_am/_fehler"
     }
    ],
-   "ecran": "LnVersandSchirm › Absender src/modules/projekte/lnVersand/LnVersandSchirm.jsx:167",
+   "ecran": "LnVersandSchirm › Absender src/modules/projekte/lnVersand/LnVersandSchirm.jsx:169",
    "bouton": "« Testmail senden »",
    "declencheur": "clic (après geste:projekte.lnVersandAbsenderAnlegen)",
    "suivants": [],
    "profil": "chefin",
-   "droit": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:84 (darfSchreiben = istAdmin, src/lib/roles.js:832) ; RLS supabase/migrations/20261203001200_ln_mail.sql:254-256 (sonder.vollzugriff + ln_mail_an)",
+   "droit": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:85 (darfSchreiben = istAdmin, src/lib/roles.js:832) ; RLS supabase/migrations/20261203001200_ln_mail.sql:254-256 (sonder.vollzugriff + ln_mail_an)",
    "peutAussi": [
     "master"
    ],
    "signaux": [
     {
      "type": "toast",
-     "ou": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:153",
+     "ou": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:155",
      "quoi": "Testmail gesendet / fehlgeschlagen",
      "devrait": false
     }
@@ -11312,7 +11312,7 @@
    "ereignis": {
     "art": "db",
     "was": "Absender neu (testmail_status ungeprueft)",
-    "erkannt": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:160",
+    "erkannt": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:162",
     "brancher": ""
    },
    "signal_aus": "chip « Testmail OK » / « Nicht freigegeben »",
@@ -11363,9 +11363,9 @@
     "src/modules/projekte/lnVersand/lnVersandDaten.js:106"
    ],
    "autres_lieux": [
-    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:323",
-    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:350",
-    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:321"
+    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:320",
+    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:347",
+    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:320"
    ],
    "ecrit": [
     {
@@ -11377,12 +11377,12 @@
      "cible": "state:dokumente (rueckgabe du PDF signé, lot dokument)"
     }
    ],
-   "ecran": "LnVersandSchirm › Verlauf › Rückläufe src/modules/projekte/lnVersand/LnVersandSchirm.jsx:377",
+   "ecran": "LnVersandSchirm › Verlauf › Rückläufe src/modules/projekte/lnVersand/LnVersandSchirm.jsx:374",
    "bouton": "« Unterschrift Bauüberwacher vorhanden ✓ » / « Verwerfen »",
    "declencheur": "clic",
    "suivants": [],
    "profil": "lnb",
-   "droit": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:85 (sonder.ln_mail_senden, src/lib/rechteKatalog.js:244 : lnb, chefin, master) ; edge ln-mail juge le droit ; supabase/migrations/20261203001200_ln_mail.sql:572 (hat_recht sonder.ln_mail_senden)",
+   "droit": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:86 (sonder.ln_mail_senden, src/lib/rechteKatalog.js:244 : lnb, chefin, master) ; edge ln-mail juge le droit ; supabase/migrations/20261203001200_ln_mail.sql:572 (hat_recht sonder.ln_mail_senden)",
    "peutAussi": [
     "chefin",
     "master"
@@ -11390,13 +11390,13 @@
    "signaux": [
     {
      "type": "toast",
-     "ou": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:324",
+     "ou": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:321",
      "quoi": "Rücklauf zum LN gelegt.",
      "devrait": false
     },
     {
      "type": "cloche",
-     "ou": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:349",
+     "ou": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:346",
      "quoi": "unterschriebene Rückgabe eingegangen: keine Glocke, die Liste wartet",
      "devrait": true
     }
@@ -11426,7 +11426,7 @@
    "stufen": {
     "1": {
      "tut": "Liste Rückläufe sans cloche",
-     "pfad": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:348"
+     "pfad": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:345"
     },
     "2": {
      "tut": "Proposition prête dans Mein Zwilling (brouillon du geste)",
@@ -11452,10 +11452,10 @@
   {
    "id": "projekte.auditProbeAblegen",
    "titre_de": "Audit-Probe der Akte ablegen (Radar-Lage)",
-   "fichier_ligne": "src/modules/projekte/components/AkteAnsicht.jsx:262",
+   "fichier_ligne": "src/modules/projekte/components/AkteAnsicht.jsx:263",
    "appels": [],
    "autres_lieux": [
-    "src/modules/projekte/components/AkteAnsicht.jsx:262",
+    "src/modules/projekte/components/AkteAnsicht.jsx:263",
     "src/modules/smart/radarRepository.js:54"
    ],
    "ecrit": [
@@ -11464,7 +11464,7 @@
      "cible": "audit_probe_ablegen (smart.radar_lage)"
     }
    ],
-   "ecran": "AkteAnsicht src/modules/projekte/components/AkteAnsicht.jsx:744",
+   "ecran": "AkteAnsicht src/modules/projekte/components/AkteAnsicht.jsx:746",
    "bouton": "« Audit-Probe » / « Nachweis-Paket vorbereiten »",
    "declencheur": "geste:clic Audit-Probe (effet sur probe)",
    "suivants": [],
@@ -11486,7 +11486,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "clic Audit-Probe",
-    "erkannt": "src/modules/projekte/components/AkteAnsicht.jsx:481",
+    "erkannt": "src/modules/projekte/components/AkteAnsicht.jsx:483",
     "brancher": "probe périodique par Akte (cron) pour une Lage sans clic"
    },
    "signal_aus": "ligne de Lage (audit_probe_lage) ; aucune cloche",
@@ -11496,7 +11496,7 @@
      "akteur": "cron",
      "liest": [
       "src/lib/audit/probe.js (auditProbe)",
-      "src/modules/projekte/components/AkteAnsicht.jsx:408 (probeQuellen)"
+      "src/modules/projekte/components/AkteAnsicht.jsx:410 (probeQuellen)"
      ],
      "schwelle": "chaque Akte active, une fois par semaine ou à la fin de chantier",
      "sichtbar": "Radar-Lage ; Mängel listés",
@@ -11539,7 +11539,7 @@
     "src/modules/projekte/kontrolleErfassungSpeichern.js:35",
     "src/modules/projekte/kontrolleErfassungSpeichern.js:44",
     "src/modules/projekte/kontrolleErfassungSpeichern.js:50",
-    "src/modules/phasec/PhaseCSchirme.jsx:1027"
+    "src/modules/phasec/PhaseCSchirme.jsx:1032"
    ],
    "ecrit": [
     {
@@ -11564,7 +11564,7 @@
    "declencheur": "clic",
    "suivants": [],
    "profil": "qm",
-   "droit": "src/modules/phasec/PhaseCSchirme.jsx:1027 (dateien || qm_freigabe) ; src/lib/roles.js:1608 (qm_freigabe : master, chefin, teamleiter, qm), src/lib/roles.js:1338 (dateien), NK : src/lib/roles.js:1661, 1681",
+   "droit": "src/modules/phasec/PhaseCSchirme.jsx:1032 (dateien || qm_freigabe) ; src/lib/roles.js:1608 (qm_freigabe : master, chefin, teamleiter, qm), src/lib/roles.js:1338 (dateien), NK : src/lib/roles.js:1661, 1681",
    "peutAussi": [
     "master",
     "chefin",
@@ -11640,11 +11640,11 @@
   {
    "id": "projekte.kontrolleNachfuehrenAuto",
    "titre_de": "Kontrollbogen dem geänderten Plan automatisch nachführen",
-   "fichier_ligne": "src/modules/projekte/components/KontrolleVorbereiten.jsx:156",
+   "fichier_ligne": "src/modules/projekte/components/KontrolleVorbereiten.jsx:157",
    "appels": [],
    "autres_lieux": [
-    "src/modules/projekte/components/KontrolleVorbereiten.jsx:156",
-    "src/modules/projekte/components/KontrolleVorbereiten.jsx:238"
+    "src/modules/projekte/components/KontrolleVorbereiten.jsx:157",
+    "src/modules/projekte/components/KontrolleVorbereiten.jsx:239"
    ],
    "ecrit": [
     {
@@ -11652,7 +11652,7 @@
      "cible": "dokumentAblage.nachfuehren (hôte PhaseCSchirme : nouvelle version liée, trace Verlauf)"
     }
    ],
-   "ecran": "KontrolleVorbereiten src/modules/projekte/components/KontrolleVorbereiten.jsx:146",
+   "ecran": "KontrolleVorbereiten src/modules/projekte/components/KontrolleVorbereiten.jsx:147",
    "bouton": "aucun (effet) ; manuel : « Kontrollbogen vorbereiten » l.512",
    "declencheur": "événement:plan du Kasten changé (planStaendeDesKastens) pendant que l'écran est ouvert",
    "suivants": [
@@ -11670,13 +11670,13 @@
    "signaux": [
     {
      "type": "toast",
-     "ou": "src/modules/projekte/components/KontrolleVorbereiten.jsx:241",
+     "ou": "src/modules/projekte/components/KontrolleVorbereiten.jsx:242",
      "quoi": "Kontrollbogen vorbereitet (manuel seulement)",
      "devrait": false
     },
     {
      "type": "verlauf",
-     "ou": "src/modules/projekte/components/KontrolleVorbereiten.jsx:130",
+     "ou": "src/modules/projekte/components/KontrolleVorbereiten.jsx:131",
      "quoi": "trace au Verlauf par dokumentAblage.nachfuehren (hôte)",
      "devrait": false
     }
@@ -11685,18 +11685,18 @@
    "ereignis": {
     "art": "db",
     "was": "plan (weeks) du Kasten modifié après la dernière version du Bogen",
-    "erkannt": "src/modules/projekte/components/KontrolleVorbereiten.jsx:149 (nachfuehrEntscheid, écran ouvert)",
+    "erkannt": "src/modules/projekte/components/KontrolleVorbereiten.jsx:150 (nachfuehrEntscheid, écran ouvert)",
     "brancher": "même décision côté Wächter/serveur sur la modification du plan"
    },
    "signal_aus": "nouvelle version du document + Verlauf (porte hôte) ; aucun toast en mode auto",
    "auto": {
     "klasse": "automatisch",
-    "beleg": "src/modules/projekte/components/KontrolleVorbereiten.jsx:146-196 (useEffect, AUS de dokument:nachfuehren_auf_kommando)"
+    "beleg": "src/modules/projekte/components/KontrolleVorbereiten.jsx:147-196 (useEffect, AUS de dokument:nachfuehren_auf_kommando)"
    },
    "stufen": {
     "1": {
      "tut": "Aucun signal : la version suit seule tant que l'écran est ouvert",
-     "pfad": "src/modules/projekte/components/KontrolleVorbereiten.jsx:156"
+     "pfad": "src/modules/projekte/components/KontrolleVorbereiten.jsx:157"
     },
     "2": {
      "tut": "Proposition prête dans Mein Zwilling (brouillon du geste)",
@@ -11708,7 +11708,7 @@
     },
     "4": {
      "tut": "Suivre seul (ce qu'il fait déjà, sans niveau)",
-     "pfad": "src/modules/projekte/components/KontrolleVorbereiten.jsx:146 (automatique sans réglage de niveau)"
+     "pfad": "src/modules/projekte/components/KontrolleVorbereiten.jsx:147 (automatique sans réglage de niveau)"
     },
     "5": {
      "tut": "Apprendre les seuils des corrections mesurées",
@@ -11830,13 +11830,13 @@
    "titre_de": "Mehrleistung auf dem Nachtrag bestätigen (Einsatzleitung)",
    "fichier_ligne": "src/modules/projekte/components/NachtragTerrainKarte.jsx:41",
    "appels": [
-    "src/modules/projekte/nachtragTerrainRepository.js:118",
-    "src/modules/projekte/nachtragTerrainRepository.js:125",
-    "src/modules/projekte/nachtragTerrainRepository.js:128"
+    "src/modules/projekte/nachtragTerrainRepository.js:137",
+    "src/modules/projekte/nachtragTerrainRepository.js:144",
+    "src/modules/projekte/nachtragTerrainRepository.js:147"
    ],
    "autres_lieux": [
     "src/modules/projekte/components/NachtragTerrainKarte.jsx:41",
-    "src/modules/projekte/nachtragTerrainRepository.js:130"
+    "src/modules/projekte/nachtragTerrainRepository.js:149"
    ],
    "ecrit": [
     {
@@ -11874,13 +11874,13 @@
     },
     {
      "type": "verlauf",
-     "ou": "src/modules/projekte/nachtragTerrainRepository.js:128",
+     "ou": "src/modules/projekte/nachtragTerrainRepository.js:147",
      "quoi": "mehrleistung_bestaetigt",
      "devrait": false
     },
     {
      "type": "cloche",
-     "ou": "src/modules/projekte/nachtragTerrainRepository.js:130",
+     "ou": "src/modules/projekte/nachtragTerrainRepository.js:149",
      "quoi": "Mehrleistung bestätigt → Projektmanager (info)",
      "devrait": false
     }
@@ -11937,9 +11937,9 @@
    "titre_de": "LN / Nachweis zum Nachtrag beifügen (Terrain)",
    "fichier_ligne": "src/modules/projekte/components/NachtragTerrainKarte.jsx:53",
    "appels": [
-    "src/modules/projekte/nachtragTerrainRepository.js:93",
-    "src/modules/projekte/nachtragTerrainRepository.js:104",
-    "src/modules/projekte/nachtragTerrainRepository.js:107"
+    "src/modules/projekte/nachtragTerrainRepository.js:112",
+    "src/modules/projekte/nachtragTerrainRepository.js:123",
+    "src/modules/projekte/nachtragTerrainRepository.js:126"
    ],
    "autres_lieux": [
     "src/modules/projekte/components/NachtragTerrainKarte.jsx:47",
@@ -11978,13 +11978,13 @@
     },
     {
      "type": "verlauf",
-     "ou": "src/modules/projekte/nachtragTerrainRepository.js:107",
+     "ou": "src/modules/projekte/nachtragTerrainRepository.js:126",
      "quoi": "nachtrag_nachweis_ergaenzt",
      "devrait": false
     },
     {
      "type": "cloche",
-     "ou": "src/modules/projekte/nachtragTerrainRepository.js:107",
+     "ou": "src/modules/projekte/nachtragTerrainRepository.js:126",
      "quoi": "keine Glocke an den projektmanager, der einreichen muss",
      "devrait": true
     }
@@ -12435,7 +12435,7 @@
     "src/modules/projekte/qmFreigabe.js:129"
    ],
    "autres_lieux": [
-    "src/modules/phasec/PhaseCSchirme.jsx:828"
+    "src/modules/phasec/PhaseCSchirme.jsx:829"
    ],
    "ecrit": [
     {
@@ -12447,7 +12447,7 @@
      "cible": "qm_freigabe (info) → dispo:chefin, dispo:teamleiter, dispo:qm sauf l'auteur"
     }
    ],
-   "ecran": "PhaseCSchirme (Kontrollbogen / QM) src/modules/phasec/PhaseCSchirme.jsx:828",
+   "ecran": "PhaseCSchirme (Kontrollbogen / QM) src/modules/phasec/PhaseCSchirme.jsx:829",
    "bouton": "« QM-Freigabe erteilen »",
    "declencheur": "clic",
    "suivants": [
@@ -12536,7 +12536,7 @@
     "src/modules/projekte/qmFreigabe.js:189"
    ],
    "autres_lieux": [
-    "src/modules/phasec/PhaseCSchirme.jsx:831",
+    "src/modules/phasec/PhaseCSchirme.jsx:832",
     "src/modules/projekte/qmFreigabe.js:190",
     "src/modules/projekte/qmFreigabe.js:198"
    ],
@@ -12550,7 +12550,7 @@
      "cible": "qm_freigabe (wichtig) → dispo:chefin, dispo:teamleiter, dispo:qm sauf l'auteur"
     }
    ],
-   "ecran": "PhaseCSchirme src/modules/phasec/PhaseCSchirme.jsx:1055",
+   "ecran": "PhaseCSchirme src/modules/phasec/PhaseCSchirme.jsx:1060",
    "bouton": "« Freigabe zurückziehen » (Grund obligatoire)",
    "declencheur": "clic",
    "suivants": [],
@@ -12579,7 +12579,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "le qm constate un défaut du modèle libéré",
-    "erkannt": "src/modules/phasec/PhaseCSchirme.jsx:831 (saisie)",
+    "erkannt": "src/modules/phasec/PhaseCSchirme.jsx:832 (saisie)",
     "brancher": ""
    },
    "signal_aus": "Verlauf qm_freigabe_zurueckgezogen + cloches wichtig (src/modules/projekte/qmFreigabe.js:198)",
@@ -12625,7 +12625,7 @@
   },
   {
    "autres_lieux": [
-    "src/modules/phasec/PhaseCSchirme.jsx:292"
+    "src/modules/phasec/PhaseCSchirme.jsx:293"
    ],
    "suivants": [],
    "doutes": "Écran hors périmètre D2 (phasec). La porte n'est pas sous mitWache : le droit est jugé dans la méthode.",
@@ -12647,7 +12647,7 @@
      "cible": "state:akten (eintraege) + compteur akte|… dans state:dokumentationen"
     }
    ],
-   "ecran": "PhaseCSchirme src/modules/phasec/PhaseCSchirme.jsx:292",
+   "ecran": "PhaseCSchirme src/modules/phasec/PhaseCSchirme.jsx:293",
    "profil": "projektmanager",
    "droit": "src/lib/roles.js:1574 (projekte) jugé sur le profil de session src/modules/projekte/repository.js:161",
    "peutAussi": [
@@ -12712,7 +12712,7 @@
   },
   {
    "autres_lieux": [
-    "src/modules/phasec/PhaseCSchirme.jsx:519",
+    "src/modules/phasec/PhaseCSchirme.jsx:520",
     "src/modules/projekte/punktFolge.js:22"
    ],
    "suivants": [],
@@ -12733,7 +12733,7 @@
      "cible": "state:akten (eintraege[].pruefungen[punkt] {geprueft, von, am, rolle})"
     }
    ],
-   "ecran": "PhaseCSchirme (Checkliste) src/modules/phasec/PhaseCSchirme.jsx:519",
+   "ecran": "PhaseCSchirme (Checkliste) src/modules/phasec/PhaseCSchirme.jsx:520",
    "profil": "einsatzleiter",
    "droit": "src/lib/roles.js:1575 (checkliste_abzeichnen : master, chefin, statistiker, projektmanager, qm, einsatzleiter, material) ; src/modules/projekte/repository.js:210 ; serveur supabase/migrations/20261028030900_w4_checkliste_abzeichnen.sql:12",
    "peutAussi": [
@@ -12755,7 +12755,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "contrôle fait sur place",
-    "erkannt": "src/modules/phasec/PhaseCSchirme.jsx:519",
+    "erkannt": "src/modules/phasec/PhaseCSchirme.jsx:520",
     "brancher": ""
    },
    "signal_aus": "Verlauf checkliste_punkt_geprueft (src/modules/projekte/repository.js:239)",
@@ -12808,7 +12808,7 @@
     "src/modules/projektierung/components/PlanungAusSipla.jsx:71"
    ],
    "autres_lieux": [
-    "src/modules/projektierung/wochenplan.js:407 (schichtAusPlan : mutator pur, refuse date hors Geltung / beispiel / sans droit)"
+    "src/modules/projektierung/wochenplan.js:405 (schichtAusPlan : mutator pur, refuse date hors Geltung / beispiel / sans droit)"
    ],
    "ecrit": [
     {
@@ -12820,7 +12820,7 @@
      "cible": "logEreignis domaine plan, aktion kasten_angelegt, details.quelle projektierung, sipla"
     }
    ],
-   "ecran": "PlanungAusSipla monté par WochenplanAbschnitt (src/modules/projektierung/components/WochenplanAbschnitt.jsx:49) et ErgebnisSeite (src/modules/projektierung/components/ErgebnisSeite.jsx:179)",
+   "ecran": "PlanungAusSipla monté par WochenplanAbschnitt (src/modules/projektierung/components/WochenplanAbschnitt.jsx:49) et ErgebnisSeite (src/modules/projektierung/components/ErgebnisSeite.jsx:182)",
    "bouton": "« Schicht im Wochenplan anlegen » (+ Datum)",
    "declencheur": "clic",
    "suivants": [
@@ -12867,7 +12867,7 @@
      "akteur": "autopilot",
      "liest": [
       "src/modules/projektierung/components/PlanungAusSipla.jsx:53 (planKontrolle : soll.geltung, arbeitszeit, schichten)",
-      "src/modules/projektierung/wochenplan.js:407 (schichtAusPlan)"
+      "src/modules/projektierung/wochenplan.js:405 (schichtAusPlan)"
      ],
      "schwelle": "dossier geprueft, Datum dans la Geltung et ≥ heute, aucune Schicht du jour qui cite déjà le plan, Arbeitszeit 1.4 lisible",
      "sichtbar": "Kasten marqué quelle projektierung + Verlauf plan kasten_angelegt + cloche au Teamleiter",
@@ -12922,7 +12922,7 @@
      "cible": "logEreignis domaine plan, aktion schicht_geaendert, quelle projektierung, positionen"
     }
    ],
-   "ecran": "BesetzungAbgleich (src/modules/projektierung/components/BesetzungAbgleich.jsx:111) monté par ProjektierungBereich (src/modules/projektierung/components/ProjektierungBereich.jsx:722), onglet Abgleich",
+   "ecran": "BesetzungAbgleich (src/modules/projektierung/components/BesetzungAbgleich.jsx:115) monté par ProjektierungBereich (src/modules/projektierung/components/ProjektierungBereich.jsx:800), onglet Abgleich",
    "bouton": "« N offene Positionen im Wochenplan anlegen »",
    "declencheur": "clic",
    "suivants": [],
@@ -12931,7 +12931,7 @@
     "master",
     "chefin"
    ],
-   "droit": "src/lib/roles.js:922 (DISPO_PLAN_SCHREIBT, standard de SCHREIB_BEREICHE.plan src/lib/roles.js:1096) ; garde écran darfSchreiben('plan', drole) src/modules/projektierung/components/BesetzungAbgleich.jsx:110",
+   "droit": "src/lib/roles.js:922 (DISPO_PLAN_SCHREIBT, standard de SCHREIB_BEREICHE.plan src/lib/roles.js:1096) ; garde écran darfSchreiben('plan', drole) src/modules/projektierung/components/BesetzungAbgleich.jsx:114",
    "signaux": [
     {
      "type": "verlauf",
@@ -12947,7 +12947,7 @@
     },
     {
      "type": "cloche",
-     "ou": "src/modules/projektierung/besetzungAbgleich.js:167",
+     "ou": "src/modules/projektierung/besetzungAbgleich.js:168",
      "quoi": "besetzungMeldungen bereitet meldung:besetzung:* an dispo:* vor; das Senden geschieht außerhalb des Pakets (ProjektierungAnschluss), nicht bei der Geste",
      "devrait": true
     }
@@ -12965,7 +12965,7 @@
     "regel": {
      "akteur": "autopilot",
      "liest": [
-      "src/modules/projektierung/besetzungAbgleich.js:167 (verdict + Meldungen)",
+      "src/modules/projektierung/besetzungAbgleich.js:168 (verdict + Meldungen)",
       "src/modules/projektierung/components/BesetzungVorschlag.jsx:45 (fehlendePositionen)"
      ],
      "schwelle": "fehlt > 0, date ≥ heute (besetzungVorschlag.js:105), plan geprueft, aucune ligne ouverte déjà posée (anlegen > 0)",
@@ -13020,7 +13020,7 @@
      "cible": "registerRepository.ablegen fiche ausgangsdokument + zeigerSetzenViele vers les Kästen du plan"
     }
    ],
-   "ecran": "DossierPdfKnopf (src/modules/projektierung/components/DossierPdfKnopf.jsx:40) et ErgebnisSeite (src/modules/projektierung/components/ErgebnisSeite.jsx:60) via onPdf = ProjektierungBereich.pdfAblegen (src/modules/projektierung/components/ProjektierungBereich.jsx:503-508)",
+   "ecran": "DossierPdfKnopf (src/modules/projektierung/components/DossierPdfKnopf.jsx:40) et ErgebnisSeite (src/modules/projektierung/components/ErgebnisSeite.jsx:63) via onPdf = ProjektierungBereich.pdfAblegen (src/modules/projektierung/components/ProjektierungBereich.jsx:569-508)",
    "declencheur": "clic",
    "profil": "einsatzleiter",
    "peutAussi": [
@@ -13060,14 +13060,14 @@
   {
    "id": "projektierung.dossierSpeichern",
    "titre_de": "Projektierungs-Dossier speichern (Lesung, Korrektur, Optionen, Hinweise quittieren, zur Prüfung geben, Prüfung abschließen, Unterschrift, Zeichnungen)",
-   "fichier_ligne": "src/modules/projektierung/components/ProjektierungBereich.jsx:290",
+   "fichier_ligne": "src/modules/projektierung/components/ProjektierungBereich.jsx:335",
    "appels": [
-    "src/modules/projektierung/components/ProjektierungBereich.jsx:290"
+    "src/modules/projektierung/components/ProjektierungBereich.jsx:335"
    ],
    "autres_lieux": [
-    "src/modules/projektierung/components/ProjektierungBereich.jsx:286",
-    "src/modules/projektierung/components/ProjektierungBereich.jsx:428",
-    "src/modules/projektierung/components/ProjektierungBereich.jsx:343"
+    "src/modules/projektierung/components/ProjektierungBereich.jsx:326",
+    "src/modules/projektierung/components/ProjektierungBereich.jsx:491",
+    "src/modules/projektierung/components/ProjektierungBereich.jsx:395"
    ],
    "ecrit": [
     {
@@ -13075,7 +13075,7 @@
      "cible": "KV projektierung:dossier:<id> + Index (projektierungRepository.speichern)"
     }
    ],
-   "ecran": "ProjektierungBereich src/modules/projektierung/components/ProjektierungBereich.jsx:639 (Reiter Übersicht, Tabelle, Kontrolle, Prüfliste, Unterschriften, Lageplan)",
+   "ecran": "ProjektierungBereich src/modules/projektierung/components/ProjektierungBereich.jsx:709 (Reiter Übersicht, Tabelle, Kontrolle, Prüfliste, Unterschriften, Lageplan)",
    "bouton": "chaque saisie (Option, Korrektur, « Quittieren », « Zur Prüfung geben », « Prüfung abschließen », Unterschrift) — enregistrement à la suite (kette) sans bouton Speichern",
    "declencheur": "clic",
    "suivants": [
@@ -13107,7 +13107,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "nouveau Sicherungsplan PDF lu (siplaModell) ou saisie dans le dossier ouvert",
-    "erkannt": "src/modules/projektierung/components/ProjektierungBereich.jsx:394 (dateiLesen : lecture du PDF choisi, reprise de l'ancienne lecture du même numéro)",
+    "erkannt": "src/modules/projektierung/components/ProjektierungBereich.jsx:446 (dateiLesen : lecture du PDF choisi, reprise de l'ancienne lecture du même numéro)",
     "brancher": ""
    },
    "signal_aus": "Verlauf projektierung (src/modules/projektierung/repository.js:152) ; statut dossier.zustand dans le KV ; Erinnerung au gardien (src/modules/projektierung/components/SchichtProjektierung.jsx:244) au prochain rendu",
@@ -13116,9 +13116,9 @@
     "regel": {
      "akteur": "autopilot",
      "liest": [
-      "src/modules/projektierung/components/ProjektierungBereich.jsx:247 (ausgabeStatus : Hinweise offen)",
+      "src/modules/projektierung/components/ProjektierungBereich.jsx:256 (ausgabeStatus : Hinweise offen)",
       "src/modules/projektierung/dossier.js (zurPruefungGeben, Hinweise quittiert)",
-      "src/modules/projektierung/components/ProjektierungBereich.jsx:262 (regelwerkLesen : Hausregeln)"
+      "src/modules/projektierung/components/ProjektierungBereich.jsx:271 (regelwerkLesen : Hausregeln)"
      ],
      "schwelle": "Lesung ohne unklare Kästchen, alle Werte innerhalb der Hausregeln, keine offenen Hinweise (ausgabeStatus) → « Zur Prüfung geben » ; die Prüfung selbst bleibt Vier-Augen (planer_darf_nicht_pruefen)",
      "sichtbar": "Zustand « zur Prüfung » im Dossier + Verlauf projektierung + Erinnerung an den Prüfer",
@@ -13133,7 +13133,7 @@
     },
     "2": {
      "tut": "Bedarf aus dem Sicherungsplan gegen die Vorplanung im Zwilling-Panel (Schlüssel zwilling:modul_verhalten_1213)",
-     "pfad": "Regler ohne Wirkung (nur Schirm) — src/modules/projektierung/components/ProjektierungBereich.jsx:639 ProjektierungZwillingPanel, liest keine Stufe"
+     "pfad": "Regler ohne Wirkung (nur Schirm) — src/modules/projektierung/components/ProjektierungBereich.jsx:709 ProjektierungZwillingPanel, liest keine Stufe"
     },
     "3": {
      "tut": "Schritt nach einem Ja ausführen",
@@ -13155,9 +13155,9 @@
   {
    "id": "projektierung.dossierLoeschen",
    "titre_de": "Projektierungs-Dossier löschen (mit Grund)",
-   "fichier_ligne": "src/modules/projektierung/components/ProjektierungBereich.jsx:716",
+   "fichier_ligne": "src/modules/projektierung/components/ProjektierungBereich.jsx:794",
    "appels": [
-    "src/modules/projektierung/components/ProjektierungBereich.jsx:716"
+    "src/modules/projektierung/components/ProjektierungBereich.jsx:794"
    ],
    "autres_lieux": [],
    "ecrit": [
@@ -13166,7 +13166,7 @@
      "cible": "KV projektierung:dossier:<id> entfernt + Index (projektierungRepository.loeschen)"
     }
    ],
-   "ecran": "DossierListe src/modules/projektierung/components/ProjektierungBereich.jsx:711 (Übersicht ohne offenes Dossier)",
+   "ecran": "DossierListe src/modules/projektierung/components/ProjektierungBereich.jsx:789 (Übersicht ohne offenes Dossier)",
    "bouton": "« Löschen » + Grund",
    "declencheur": "clic",
    "suivants": [],
@@ -13185,7 +13185,7 @@
     },
     {
      "type": "toast",
-     "ou": "src/modules/projektierung/components/ProjektierungBereich.jsx:717",
+     "ou": "src/modules/projektierung/components/ProjektierungBereich.jsx:795",
      "quoi": "Refus (Stand veraltet, Grund fehlt)",
      "devrait": false
     }
@@ -13204,7 +13204,7 @@
      "akteur": "autopilot",
      "liest": [
       "src/modules/projektierung/dossier.js (vorgaenger, zustand)",
-      "src/modules/projektierung/components/ProjektierungBereich.jsx:250 (auflisten : Index mit Nummer, Zustand)"
+      "src/modules/projektierung/components/ProjektierungBereich.jsx:259 (auflisten : Index mit Nummer, Zustand)"
      ],
      "schwelle": "Dossier im Zustand entwurf, durch eine neuere Lesung derselben Sicherungsplan-Nummer ersetzt (neueLesungUebernehmen) und älter als 30 Tage",
      "sichtbar": "Eintrag im Verlauf mit Grund « durch neuere Lesung ersetzt »",
@@ -13241,12 +13241,12 @@
   {
    "id": "projektierung.hausregelnAendern",
    "titre_de": "Hausregeln der Projektierung ändern oder zurücksetzen (Regelwerk, Material-Vorgaben, KI-Hilfe)",
-   "fichier_ligne": "src/modules/projektierung/components/ProjektierungBereich.jsx:729",
+   "fichier_ligne": "src/modules/projektierung/components/ProjektierungBereich.jsx:807",
    "appels": [
-    "src/modules/projektierung/components/ProjektierungBereich.jsx:729",
-    "src/modules/projektierung/components/ProjektierungBereich.jsx:734",
-    "src/modules/projektierung/components/ProjektierungBereich.jsx:743",
-    "src/modules/projektierung/components/ProjektierungBereich.jsx:750"
+    "src/modules/projektierung/components/ProjektierungBereich.jsx:807",
+    "src/modules/projektierung/components/ProjektierungBereich.jsx:812",
+    "src/modules/projektierung/components/ProjektierungBereich.jsx:821",
+    "src/modules/projektierung/components/ProjektierungBereich.jsx:828"
    ],
    "autres_lieux": [],
    "ecrit": [
@@ -13255,7 +13255,7 @@
      "cible": "KV Regelwerk projektierung (projektierungRepository.regelwerkSpeichern / regelwerkZuruecksetzen, versionniert)"
     }
    ],
-   "ecran": "Reiter Hausregeln : RegelwerkEditor src/modules/projektierung/components/ProjektierungBereich.jsx:727, MaterialHausregeln src/modules/projektierung/components/ProjektierungBereich.jsx:740 (Schlüssel material_hausregeln), KiHilfeEinstellung src/modules/projektierung/components/ProjektierungBereich.jsx:748",
+   "ecran": "Reiter Hausregeln : RegelwerkEditor src/modules/projektierung/components/ProjektierungBereich.jsx:805, MaterialHausregeln src/modules/projektierung/components/ProjektierungBereich.jsx:818 (Schlüssel material_hausregeln), KiHilfeEinstellung src/modules/projektierung/components/ProjektierungBereich.jsx:826",
    "bouton": "« Speichern » (mit Grund) / « Zurücksetzen » / KI-Hilfe an-aus",
    "declencheur": "clic",
    "suivants": [],
@@ -13264,7 +13264,7 @@
     "master",
     "chefin"
    ],
-   "droit": "src/lib/roles.js:922 (DISPO_PLAN_SCHREIBT : master, chefin, einsatzleiter = standard de SCHREIB_BEREICHE.plan src/lib/roles.js:1096) ; porte src/modules/projektierung/repository.js:488 (torWache(\"plan\")) ; à l'écran darfAendern = Boolean(akteur) seulement (src/modules/projektierung/components/ProjektierungBereich.jsx:727)",
+   "droit": "src/lib/roles.js:922 (DISPO_PLAN_SCHREIBT : master, chefin, einsatzleiter = standard de SCHREIB_BEREICHE.plan src/lib/roles.js:1096) ; porte src/modules/projektierung/repository.js:488 (torWache(\"plan\")) ; à l'écran darfAendern = Boolean(akteur) seulement (src/modules/projektierung/components/ProjektierungBereich.jsx:805)",
    "signaux": [
     {
      "type": "verlauf",
@@ -13274,7 +13274,7 @@
     },
     {
      "type": "cloche",
-     "ou": "src/modules/projektierung/components/ProjektierungBereich.jsx:729",
+     "ou": "src/modules/projektierung/components/ProjektierungBereich.jsx:807",
      "quoi": "die planenden Personen, deren offene Akten das Urteil wechseln, werden nicht benachrichtigt",
      "devrait": true
     }
@@ -13292,7 +13292,7 @@
     "regel": {
      "akteur": "Regler",
      "liest": [
-      "src/modules/projektierung/components/ProjektierungBereich.jsx:262 (regelwerkLesen)",
+      "src/modules/projektierung/components/ProjektierungBereich.jsx:271 (regelwerkLesen)",
       "src/modules/projektierung/components/RegelwerkEditor.jsx (bornes par champ)"
      ],
      "schwelle": "aucune modification automatique : le jumeau ne propose une valeur que si la même correction manuelle d'un champ revient sur ≥ 3 dossiers ; bornes WERT_AUSSERHALB (repository.js:108)",
@@ -13330,9 +13330,9 @@
   {
    "id": "projektierung.wochenplanUebernehmen",
    "titre_de": "Projektierung in den Wochenplan übernehmen (Schichten-Angaben aus dem Plan)",
-   "fichier_ligne": "src/modules/projektierung/components/ProjektierungBereich.jsx:443",
+   "fichier_ligne": "src/modules/projektierung/components/ProjektierungBereich.jsx:509",
    "appels": [
-    "src/modules/projektierung/components/ProjektierungBereich.jsx:443"
+    "src/modules/projektierung/components/ProjektierungBereich.jsx:509"
    ],
    "autres_lieux": [],
    "ecrit": [
@@ -13341,7 +13341,7 @@
      "cible": "state:weeks (updateWeek, wochenplanMutator)"
     }
    ],
-   "ecran": "WochenplanAbschnitt via src/modules/projektierung/components/ProjektierungBereich.jsx:594 (onWochenplan)",
+   "ecran": "WochenplanAbschnitt via src/modules/projektierung/components/ProjektierungBereich.jsx:664 (onWochenplan)",
    "bouton": "« In den Wochenplan übernehmen »",
    "declencheur": "clic",
    "suivants": [
@@ -13356,13 +13356,13 @@
    "signaux": [
     {
      "type": "toast",
-     "ou": "src/modules/projektierung/components/ProjektierungBereich.jsx:444",
+     "ou": "src/modules/projektierung/components/ProjektierungBereich.jsx:510",
      "quoi": "In den Wochenplan übernommen.",
      "devrait": false
     },
     {
      "type": "cloche",
-     "ou": "src/modules/projektierung/components/ProjektierungBereich.jsx:443",
+     "ou": "src/modules/projektierung/components/ProjektierungBereich.jsx:509",
      "quoi": "die Teamleiter/Mitarbeiter der geänderten Schichten werden durch diese Geste nicht benachrichtigt",
      "devrait": true
     }
@@ -13381,7 +13381,7 @@
      "akteur": "autopilot",
      "liest": [
       "src/modules/projektierung/components/WochenplanAbschnitt.jsx (patch des wochen)",
-      "src/modules/projektierung/components/ProjektierungBereich.jsx:443 (wochenplanMutator)"
+      "src/modules/projektierung/components/ProjektierungBereich.jsx:509 (wochenplanMutator)"
      ],
      "schwelle": "dossier geprueft, plan valable pour les jours visés, aucune Schicht déjà renseignée autrement (bericht vide de conflit)",
      "sichtbar": "Schichten marquées « aus Projektierung » + Verlauf plan",
@@ -13418,9 +13418,9 @@
   {
    "id": "projektierung.lagerMelden",
    "titre_de": "Materialbedarf des Dossiers in die Schichten des Wochenplans schreiben",
-   "fichier_ligne": "src/modules/projektierung/components/ProjektierungBereich.jsx:519",
+   "fichier_ligne": "src/modules/projektierung/components/ProjektierungBereich.jsx:589",
    "appels": [
-    "src/modules/projektierung/components/ProjektierungBereich.jsx:519"
+    "src/modules/projektierung/components/ProjektierungBereich.jsx:589"
    ],
    "autres_lieux": [],
    "ecrit": [
@@ -13438,17 +13438,17 @@
     "master",
     "chefin"
    ],
-   "droit": "src/lib/roles.js:922 (DISPO_PLAN_SCHREIBT, standard de SCHREIB_BEREICHE.plan src/lib/roles.js:1096) ; updateWeek de la coque (src/legacy/App.jsx:6018 passe props.updateWeek) ; écran darfMelden src/modules/projektierung/components/ProjektierungBereich.jsx:532",
+   "droit": "src/lib/roles.js:922 (DISPO_PLAN_SCHREIBT, standard de SCHREIB_BEREICHE.plan src/lib/roles.js:1096) ; updateWeek de la coque (src/legacy/App.jsx:6018 passe props.updateWeek) ; écran darfMelden src/modules/projektierung/components/ProjektierungBereich.jsx:602",
    "signaux": [
     {
      "type": "toast",
-     "ou": "src/modules/projektierung/components/ProjektierungBereich.jsx:522",
+     "ou": "src/modules/projektierung/components/ProjektierungBereich.jsx:592",
      "quoi": "Der Materialbedarf steht in den Schichten des Wochenplans.",
      "devrait": false
     },
     {
      "type": "cloche",
-     "ou": "src/modules/projektierung/components/ProjektierungBereich.jsx:519",
+     "ou": "src/modules/projektierung/components/ProjektierungBereich.jsx:589",
      "quoi": "das Profil material (Lager) wird nicht benachrichtigt: der Bedarf ist nur in den Schichten zu sehen",
      "devrait": true
     }
@@ -13467,7 +13467,7 @@
      "akteur": "autopilot",
      "liest": [
       "src/modules/projektierung/kalkulation.js (Bedarf)",
-      "src/modules/projektierung/components/ProjektierungBereich.jsx:511 (lignes par semaine)"
+      "src/modules/projektierung/components/ProjektierungBereich.jsx:577 (lignes par semaine)"
      ],
      "schwelle": "dossier geprueft, Schichten du plan présentes, ligne de matériel pas encore dans blocks[].mat (même article)",
      "sichtbar": "lignes de matériel marquées dans la Schicht + cloche au profil material",
@@ -13666,15 +13666,15 @@
   {
    "id": "projektierung.lageplanSeiteBehalten",
    "titre_de": "Lageplan-Seite mit der Projektierung speichern oder entfernen",
-   "fichier_ligne": "src/modules/projektierung/components/ProjektierungBereich.jsx:316",
+   "fichier_ligne": "src/modules/projektierung/components/ProjektierungBereich.jsx:365",
    "appels": [
-    "src/modules/projektierung/components/ProjektierungBereich.jsx:290"
+    "src/modules/projektierung/components/ProjektierungBereich.jsx:335"
    ],
    "autres_lieux": [
-    "src/modules/projektierung/components/ProjektierungBereich.jsx:321",
-    "src/modules/projektierung/components/ProjektierungBereich.jsx:325",
+    "src/modules/projektierung/components/ProjektierungBereich.jsx:370",
+    "src/modules/projektierung/components/ProjektierungBereich.jsx:377",
     "src/modules/projektierung/lageplanAblage.js:116",
-    "src/modules/projektierung/components/ProjektierungBereich.jsx:333"
+    "src/modules/projektierung/components/ProjektierungBereich.jsx:385"
    ],
    "ecrit": [
     {
@@ -13701,7 +13701,7 @@
    "signaux": [
     {
      "type": "toast",
-     "ou": "src/modules/projektierung/components/ProjektierungBereich.jsx:326",
+     "ou": "src/modules/projektierung/components/ProjektierungBereich.jsx:378",
      "quoi": "Die Lageplan-Seite ist mit der Projektierung gespeichert.",
      "devrait": false
     }
@@ -17347,14 +17347,14 @@
   {
    "id": "tagesbericht.uebergabeNotizSchreiben",
    "titre_de": "Übergabe-Notiz für eine Funktion schreiben, ändern oder archivieren",
-   "fichier_ligne": "src/modules/tagesbericht/components/UebergabeNotiz.jsx:158",
+   "fichier_ligne": "src/modules/tagesbericht/components/UebergabeNotiz.jsx:159",
    "appels": [
     "src/modules/tagesbericht/uebergabe.js:89",
     "src/modules/tagesbericht/uebergabe.js:121"
    ],
    "autres_lieux": [
-    "src/modules/tagesbericht/components/UebergabeNotiz.jsx:160",
-    "src/modules/tagesbericht/components/UebergabeNotiz.jsx:172",
+    "src/modules/tagesbericht/components/UebergabeNotiz.jsx:161",
+    "src/modules/tagesbericht/components/UebergabeNotiz.jsx:173",
     "src/modules/tagesbericht/uebergabe.js:89"
    ],
    "schreibt_in_lot": [
@@ -17366,7 +17366,7 @@
      "cible": "tagesbericht_uebergabe_schreiben → tagesbericht_uebergaben (versionnée, PT409)"
     }
    ],
-   "ecran": "Mein Tagesbericht › Übergabe › Meine Übergaben src/modules/tagesbericht/components/UebergabeNotiz.jsx:289",
+   "ecran": "Mein Tagesbericht › Übergabe › Meine Übergaben src/modules/tagesbericht/components/UebergabeNotiz.jsx:290",
    "bouton": "« Speichern » / « Archivieren »",
    "declencheur": "clic",
    "suivants": [
@@ -17418,7 +17418,7 @@
    "stufen": {
     "1": {
      "tut": "la personne écrit la note à la main",
-     "pfad": "src/modules/tagesbericht/components/UebergabeNotiz.jsx:186"
+     "pfad": "src/modules/tagesbericht/components/UebergabeNotiz.jsx:187"
     },
     "ref": "keiner",
     "regler": "aucun"
@@ -17430,13 +17430,13 @@
   {
    "id": "tagesbericht.uebergabeQuittieren",
    "titre_de": "Übergabe als „Gelesen und übernommen“ quittieren",
-   "fichier_ligne": "src/modules/tagesbericht/components/UebergabeNotiz.jsx:46",
+   "fichier_ligne": "src/modules/tagesbericht/components/UebergabeNotiz.jsx:47",
    "appels": [
     "src/modules/tagesbericht/uebergabeQuittung.js:83",
     "src/modules/tagesbericht/uebergabeQuittung.js:139"
    ],
    "autres_lieux": [
-    "src/modules/tagesbericht/components/UebergabeNotiz.jsx:47",
+    "src/modules/tagesbericht/components/UebergabeNotiz.jsx:48",
     "src/modules/tagesbericht/uebergabeQuittung.js:83"
    ],
    "schreibt_in_lot": [
@@ -17448,7 +17448,7 @@
      "cible": "tagesbericht_uebergabe_quittieren → tagesbericht_uebergabe_quittungen (par version de note)"
     }
    ],
-   "ecran": "Mein Tagesbericht › Übergabe › Für dich src/modules/tagesbericht/components/UebergabeNotiz.jsx:275",
+   "ecran": "Mein Tagesbericht › Übergabe › Für dich src/modules/tagesbericht/components/UebergabeNotiz.jsx:276",
    "bouton": "« Gelesen und übernommen »",
    "declencheur": "clic",
    "suivants": [
@@ -17460,7 +17460,7 @@
    "signaux": [
     {
      "type": "texte",
-     "ou": "src/modules/tagesbericht/components/UebergabeNotiz.jsx:43",
+     "ou": "src/modules/tagesbericht/components/UebergabeNotiz.jsx:44",
      "quoi": "« Gelesen und übernommen am … » ; le titulaire et la Leitung voient « gelesen » :207/:317",
      "devrait": false
     },
@@ -17500,7 +17500,7 @@
    "stufen": {
     "1": {
      "tut": "le remplaçant quitte à la main",
-     "pfad": "src/modules/tagesbericht/components/UebergabeNotiz.jsx:52"
+     "pfad": "src/modules/tagesbericht/components/UebergabeNotiz.jsx:53"
     },
     "ref": "keiner",
     "regler": "aucun"
@@ -17511,14 +17511,14 @@
   {
    "id": "tagesbericht.rueckgabeSchreiben",
    "titre_de": "Rückgabe-Notiz nach der Vertretung schreiben oder archivieren",
-   "fichier_ligne": "src/modules/tagesbericht/components/UebergabeNotiz.jsx:83",
+   "fichier_ligne": "src/modules/tagesbericht/components/UebergabeNotiz.jsx:84",
    "appels": [
     "src/modules/tagesbericht/uebergabeQuittung.js:108",
     "src/modules/tagesbericht/uebergabeQuittung.js:146"
    ],
    "autres_lieux": [
-    "src/modules/tagesbericht/components/UebergabeNotiz.jsx:84",
-    "src/modules/tagesbericht/components/UebergabeNotiz.jsx:90",
+    "src/modules/tagesbericht/components/UebergabeNotiz.jsx:85",
+    "src/modules/tagesbericht/components/UebergabeNotiz.jsx:91",
     "src/modules/tagesbericht/uebergabeQuittung.js:108"
    ],
    "schreibt_in_lot": [
@@ -17530,7 +17530,7 @@
      "cible": "tagesbericht_rueckgabe_schreiben → tagesbericht_rueckgaben (versionnée)"
     }
    ],
-   "ecran": "Mein Tagesbericht › Übergabe › Rückgabe schreiben src/modules/tagesbericht/components/UebergabeNotiz.jsx:337",
+   "ecran": "Mein Tagesbericht › Übergabe › Rückgabe schreiben src/modules/tagesbericht/components/UebergabeNotiz.jsx:338",
    "bouton": "« Speichern » / « Archivieren »",
    "declencheur": "clic",
    "suivants": [],
@@ -17540,7 +17540,7 @@
    "signaux": [
     {
      "type": "liste",
-     "ou": "src/modules/tagesbericht/components/UebergabeNotiz.jsx:326",
+     "ou": "src/modules/tagesbericht/components/UebergabeNotiz.jsx:327",
      "quoi": "le titulaire lit « Rückgabe — zurück in deiner Funktion »",
      "devrait": true
     },
@@ -17579,7 +17579,7 @@
    "stufen": {
     "1": {
      "tut": "le remplaçant écrit à la main",
-     "pfad": "src/modules/tagesbericht/components/UebergabeNotiz.jsx:100"
+     "pfad": "src/modules/tagesbericht/components/UebergabeNotiz.jsx:101"
     },
     "ref": "keiner",
     "regler": "aucun"
@@ -21410,12 +21410,12 @@
    "ereignis": {
     "art": "signal",
     "was": "Fassung libérée (dokumentAblage.freigeben) ; puis zone de signature restée ouverte (règle ln_unterschrift_fehlt)",
-    "erkannt": "src/modules/ln/zurUnterschrift.js:74 ; src/modules/ln/postfach.js:1447",
+    "erkannt": "src/modules/ln/zurUnterschrift.js:74 ; src/modules/ln/postfach.js:1464",
     "brancher": ""
    },
    "endSignal": {
     "was": "cloches ln_unterschrift_angefordert chez les destinataires ; rappels J+2/J+4 et retrait à la signature par le serveur (ma-fristen-glocken)",
-    "beleg": "src/modules/ln/zurUnterschrift.js:79",
+    "beleg": "src/modules/ln/zurUnterschrift.js:80",
     "soll": "un signal au LN-Management quand la Fassung revient signée (aujourd'hui seulement la règle ln_ruecklauf_zu_pruefen dans la file, postfach.js:1448)"
    },
    "stufe_kette": {
@@ -21444,7 +21444,7 @@
    "ereignis": {
     "art": "db",
     "was": "state:sonstige_antraege.checkins insert",
-    "erkannt": "src/modules/antraege/repository.js:1624",
+    "erkannt": "src/modules/antraege/repository.js:1626",
     "brancher": ""
    },
    "endSignal": {
@@ -21754,7 +21754,7 @@
    "ereignis": {
     "art": "db",
     "was": "statut Durchführung nicht_durchgefuehrt / correction de check-in",
-    "erkannt": "src/modules/durchfuehrung/repository.js:428 ; src/modules/antraege/repository.js:1719",
+    "erkannt": "src/modules/durchfuehrung/repository.js:428 ; src/modules/antraege/repository.js:1721",
     "brancher": ""
    },
    "endSignal": {
@@ -21765,7 +21765,7 @@
    "weiter_ausloesung": [
     {
      "ablauf": "D2.notation.puenktlichkeitVorschlag",
-     "wie": "automatisch src/modules/antraege/repository.js:1721 (nouvelle proposition après correction)",
+     "wie": "automatisch src/modules/antraege/repository.js:1723 (nouvelle proposition après correction)",
      "brancher": ""
     }
    ],
@@ -22441,7 +22441,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "projet Büro nouveau ou adresse nouvelle",
-    "erkannt": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:86",
+    "erkannt": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:87",
     "brancher": ""
    },
    "schritte": [
@@ -22658,7 +22658,7 @@
    ],
    "endSignal": {
     "was": "Verlauf nachtrag_nachweis_ergaenzt",
-    "beleg": "src/modules/projekte/nachtragTerrainRepository.js:107",
+    "beleg": "src/modules/projekte/nachtragTerrainRepository.js:126",
     "soll": "cloche « Nachweis ergänzt » au projektmanager et à l'einsatzleiter qui doit bestätigen"
    },
    "lot": "projekte2"
@@ -22676,7 +22676,7 @@
    "weiter_ausloesung": [
     {
      "ablauf": "projekte.ablauf.nachtragKreislauf",
-     "wie": "automatisch src/modules/projekte/nachtragTerrainRepository.js:130 (cloche info) — einreichen par clic",
+     "wie": "automatisch src/modules/projekte/nachtragTerrainRepository.js:149 (cloche info) — einreichen par clic",
      "brancher": "à niveau ≥ 4 : pruefung → eingereicht quand confirmé + Nachweis (règle de projekte.nachtragStatusSetzen)"
     }
    ],
@@ -22698,7 +22698,7 @@
    ],
    "endSignal": {
     "was": "mehrleistungBestaetigt posé + cloche mehrleistung_bestaetigt au projektmanager",
-    "beleg": "src/modules/projekte/nachtragTerrainRepository.js:130",
+    "beleg": "src/modules/projekte/nachtragTerrainRepository.js:149",
     "soll": ""
    },
    "lot": "projekte2"
@@ -22728,7 +22728,7 @@
    "ereignis": {
     "art": "signal",
     "was": "cloches lv_alarm / lv-verbrauch / mehrleistung_gemeldet / mehrleistung_bestaetigt",
-    "erkannt": "src/modules/projekte/lvVerbrauchLauf1213.js:19 ; src/modules/projekte/nachtragTerrainRepository.js:61 ; src/modules/projekte/nachtragTerrainRepository.js:130",
+    "erkannt": "src/modules/projekte/lvVerbrauchLauf1213.js:19 ; src/modules/projekte/nachtragTerrainRepository.js:61 ; src/modules/projekte/nachtragTerrainRepository.js:149",
     "brancher": ""
    },
    "schritte": [
@@ -23145,7 +23145,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "contrôle fait sur place",
-    "erkannt": "src/modules/phasec/PhaseCSchirme.jsx:519",
+    "erkannt": "src/modules/phasec/PhaseCSchirme.jsx:520",
     "brancher": ""
    },
    "schritte": [
@@ -23293,7 +23293,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "PDF du Sicherungsplan (Vordruck 132.0118V10) choisi",
-    "erkannt": "src/modules/projektierung/components/ProjektierungBereich.jsx:394",
+    "erkannt": "src/modules/projektierung/components/ProjektierungBereich.jsx:446",
     "brancher": "réception automatique du PDF (mail/BzS) non branchée : le fichier se choisit à la main"
    },
    "endSignal": {
@@ -23342,7 +23342,7 @@
    },
    "endSignal": {
     "was": "dossier geprueft puis document au registre",
-    "beleg": "src/modules/projektierung/components/ProjektierungBereich.jsx:506",
+    "beleg": "src/modules/projektierung/components/ProjektierungBereich.jsx:572",
     "soll": "cloche au planificateur et au chantier : « Dossier geprüft und abgelegt »"
    },
    "weiter_ausloesung": [
@@ -23442,12 +23442,12 @@
    "weiter_ausloesung": [
     {
      "ablauf": "D2.projektierung.planLesen",
-     "wie": "rien (la cloche ouvre le dossier par sprungNehmen src/modules/projektierung/components/ProjektierungBereich.jsx:265)",
+     "wie": "rien (la cloche ouvre le dossier par sprungNehmen src/modules/projektierung/components/ProjektierungBereich.jsx:274)",
      "brancher": "nouvelle lecture proposée quand le plan läuft ab"
     },
     {
      "ablauf": "D2.projektierung.pruefung",
-     "wie": "rien (la cloche ouvre le dossier par sprungNehmen src/modules/projektierung/components/ProjektierungBereich.jsx:265)",
+     "wie": "rien (la cloche ouvre le dossier par sprungNehmen src/modules/projektierung/components/ProjektierungBereich.jsx:274)",
      "brancher": ""
     }
    ],
@@ -23517,12 +23517,12 @@
    "ereignis": {
     "art": "zustand",
     "was": "eine kommende Schicht zitiert eine SiPla-Nummer ohne Dossier oder mit ungeprüftem Dossier (aufgabe lesen/projektieren/pruefen, frist ≤ pruefFristTage)",
-    "erkannt": "src/modules/projektierung/wochenplanBindung.js:481 (tafel : aufgabe) ; src/modules/projektierung/wochenplanBindung.js:478 (frist) ; Schicht ohne Nummer mit Sicherungspersonal src/modules/projektierung/wochenplanBindung.js:401",
+    "erkannt": "src/modules/projektierung/wochenplanBindung.js:485 (tafel : aufgabe) ; src/modules/projektierung/wochenplanBindung.js:482 (frist) ; Schicht ohne Nummer mit Sicherungspersonal src/modules/projektierung/wochenplanBindung.js:405",
     "brancher": "tafel() rechnet nur beim Öffnen von WochenplanTafel/HeuteZuTun ; kein Wächter, der die aufgabe jemandem zuteilt"
    },
    "endSignal": {
     "was": "Tafelzeile ohne aufgabe (Dossier geprüft, Schichten in der Geltung)",
-    "beleg": "src/modules/projektierung/wochenplanBindung.js:485",
+    "beleg": "src/modules/projektierung/wochenplanBindung.js:489",
     "soll": "Glocke an den zuständigen Planer, sobald eine Zeile eine aufgabe mit dringlichkeit sofort/hoch bekommt"
    },
    "weiter_ausloesung": [
@@ -23569,12 +23569,12 @@
    "ereignis": {
     "art": "zeit",
     "was": "Geltung des Plans läuft in ≤ 7 Tagen ab oder ist abgelaufen, während Schichten ihn noch zitieren ; oder zweite Fassung derselben Nummer",
-    "erkannt": "src/modules/projektierung/wochenplanBindung.js:352 (plan_abgelaufen) ; src/modules/projektierung/wochenplanBindung.js:353 (plan_laeuft_ab) ; src/modules/projektierung/wochenplanBindung.js:476 (neue_fassung) ; Erinnerung ablauf src/modules/projektierung/meldungen.js:208",
+    "erkannt": "src/modules/projektierung/wochenplanBindung.js:356 (plan_abgelaufen) ; src/modules/projektierung/wochenplanBindung.js:357 (plan_laeuft_ab) ; src/modules/projektierung/wochenplanBindung.js:480 (neue_fassung) ; Erinnerung ablauf src/modules/projektierung/meldungen.js:208",
     "brancher": ""
    },
    "endSignal": {
     "was": "Neue Fassung gelesen und im Index, Schichten innerhalb der Geltung (keine Marke abgelaufen/schichten_nach_ablauf)",
-    "beleg": "src/modules/projektierung/wochenplanBindung.js:474",
+    "beleg": "src/modules/projektierung/wochenplanBindung.js:478",
     "soll": "Anfrage der neuen Fassung bei der BzS/Betra-Stelle, nicht nur Hinweis"
    },
    "weiter_ausloesung": [
@@ -25294,8 +25294,8 @@
   {
    "id": "ln.tech.abrechenbarGlocke",
    "appels": [
-    "src/modules/ln/abrechenbarGlocke.js:43",
-    "src/modules/ln/abrechenbarGlocke.js:51"
+    "src/modules/ln/abrechenbarGlocke.js:46",
+    "src/modules/ln/abrechenbarGlocke.js:54"
    ],
    "raison": "Cloche ln_abrechenbar à dispo:lnb après acceptation (hooks.js:350, :478) et son retrait quand la Rechnung est posée ou l'acceptation reprise (hooks.js:249, :371, :416) ; mécanisme partagé des gestes akzeptieren/setRechnung (hooks.js, autre lot)",
    "lot": "ln1"
@@ -25529,9 +25529,27 @@
    "lot": "projekte2"
   },
   {
+   "id": "projekte.tech.mehrleistungWiederOeffnen",
+   "appels": [
+    "src/modules/projekte/nachtragTerrainRepository.js:93",
+    "src/modules/projekte/nachtragTerrainRepository.js:100",
+    "src/modules/projekte/nachtragTerrainRepository.js:103"
+   ],
+   "raison": "Retour de projekte.mehrleistungAlsNachtrag par « Rückgängig » d'un ordre du Zwilling (lib/vernetzung/wirkung/projekteAuto1223.js, clé vernetzung:wirkung_projekte_1217, AUS) : la Mehrleistung redevient « gemeldet » ; aucun bouton propre",
+   "lot": "projekte2"
+  },
+  {
+   "id": "projekte.tech.vertragsdatenPorte",
+   "appels": [
+    "src/modules/projekte/vertragsdaten.js:97"
+   ],
+   "raison": "Porte vertragsdatenSpeichern (projekt_auftrag) ; geste neuf chez l'appelant ProjektAuftrag.jsx, sous planspiel:konzept_auftrag_daten_1222 (AUS), pas encore rangé dans un Ablauf",
+   "lot": "projekte2"
+  },
+  {
    "id": "projektierung.tech.indexNeuAufbauen",
    "appels": [
-    "src/modules/projektierung/components/ProjektierungBereich.jsx:720"
+    "src/modules/projektierung/components/ProjektierungBereich.jsx:798"
    ],
    "raison": "Reconstruction de l'index des dossiers à partir des dossiers stockés (réparation dérivée, sans valeur métier propre) — bouton « Index neu aufbauen »",
    "lot": "projektierung2"
@@ -25675,7 +25693,7 @@
     "src/modules/bautagebuch/repository.js:110",
     "src/modules/bautagebuch/repository.js:134",
     "src/modules/bautagebuch/components/BautagebuchBuero.jsx:27",
-    "src/modules/bautagebuch/components/BautagebuchEintrag.jsx:64"
+    "src/modules/bautagebuch/components/BautagebuchEintrag.jsx:69"
    ],
    "raison": "bautagebuch_schicht_lesen / bautagebuch_liste : lectures RPC (entrée du jour, liste de la période, livre Einsatzleitung).",
    "lot": "anschlaege1"
@@ -25772,6 +25790,13 @@
     "src/modules/ln/dossierRepository.js:123"
    ],
    "raison": "abschlussRepository.istGeschlossen : serrure du mois avant pose/retrait d'une phase",
+   "lot": "ln1"
+  },
+  {
+   "appels": [
+    "src/modules/ln/abrechenbarGlocke.js:79"
+   ],
+   "raison": "rechnungRepository.list : lecture de la facturation avant de sonner « abrechenbar » (la cloche elle-même : ln.tech.abrechenbarGlocke)",
    "lot": "ln1"
   },
   {
@@ -25927,36 +25952,36 @@
   },
   {
    "appels": [
-    "src/modules/projekte/components/AkteAnsicht.jsx:205"
+    "src/modules/projekte/components/AkteAnsicht.jsx:206"
    ],
    "raison": "projekteRepository.liste : lecture des projets pour le rapprochement de l'Akte",
    "lot": "projekte1"
   },
   {
    "appels": [
-    "src/modules/projekte/components/AkteAnsicht.jsx:220"
+    "src/modules/projekte/components/AkteAnsicht.jsx:221"
    ],
    "raison": "nichtkonformitaetenRepository.liste : lecture du registre NK pour l'Audit-Probe",
    "lot": "projekte1"
   },
   {
    "appels": [
-    "src/modules/projekte/components/AkteAnsicht.jsx:363"
+    "src/modules/projekte/components/AkteAnsicht.jsx:365"
    ],
    "raison": "lnRepository.list : lecture des LN (Verbunden)",
    "lot": "projekte1"
   },
   {
    "appels": [
-    "src/modules/projekte/components/AkteAnsicht.jsx:368",
-    "src/modules/projekte/components/AkteAnsicht.jsx:369"
+    "src/modules/projekte/components/AkteAnsicht.jsx:370",
+    "src/modules/projekte/components/AkteAnsicht.jsx:371"
    ],
    "raison": "unterkunftRepository.liste / lehrenRepository.liste : lectures au clic « Weitere Quellen lesen »",
    "lot": "projekte1"
   },
   {
    "appels": [
-    "src/modules/projekte/components/AkteAnsicht.jsx:387"
+    "src/modules/projekte/components/AkteAnsicht.jsx:389"
    ],
    "raison": "unterkunftEntscheidungRegelnRepository.lesen : lecture des règles pour la chaîne neuer Auftrag",
    "lot": "projekte1"
@@ -25994,6 +26019,13 @@
   },
   {
    "appels": [
+    "src/modules/projekte/components/AbrufRechnungVorschlag.jsx:17"
+   ],
+   "raison": "rechnungRepository.list : lecture de la facturation pour proposer un numéro (clé projekte:abruf_rechnung_vorschlag_1223, AUS)",
+   "lot": "projekte1"
+  },
+  {
+   "appels": [
     "src/modules/projekte/wochenplanProjekte.js:7"
    ],
    "raison": "projekteRepository.liste() : lecture de state:projekte pour le Wochenplan (nurLesen, repository.js:758)",
@@ -26001,49 +26033,49 @@
   },
   {
    "appels": [
-    "src/modules/projektierung/components/ProjektierungBereich.jsx:250"
+    "src/modules/projektierung/components/ProjektierungBereich.jsx:259"
    ],
    "raison": "auflisten : lecture de l'index des dossiers",
    "lot": "projektierung2"
   },
   {
    "appels": [
-    "src/modules/projektierung/components/ProjektierungBereich.jsx:262"
+    "src/modules/projektierung/components/ProjektierungBereich.jsx:271"
    ],
    "raison": "auflisten + regelwerkLesen au montage",
    "lot": "projektierung2"
   },
   {
    "appels": [
-    "src/modules/projektierung/components/ProjektierungBereich.jsx:270"
+    "src/modules/projektierung/components/ProjektierungBereich.jsx:279"
    ],
    "raison": "laden du dossier demandé par un lien (sprung) ou retenu",
    "lot": "projektierung2"
   },
   {
    "appels": [
-    "src/modules/projektierung/components/ProjektierungBereich.jsx:302"
+    "src/modules/projektierung/components/ProjektierungBereich.jsx:355"
    ],
    "raison": "laden à l'ouverture d'un dossier",
    "lot": "projektierung2"
   },
   {
    "appels": [
-    "src/modules/projektierung/components/ProjektierungBereich.jsx:405"
+    "src/modules/projektierung/components/ProjektierungBereich.jsx:460"
    ],
    "raison": "laden de l'ancienne lecture du même numéro (reprise)",
    "lot": "projektierung2"
   },
   {
    "appels": [
-    "src/modules/projektierung/components/ProjektierungBereich.jsx:455"
+    "src/modules/projektierung/components/ProjektierungBereich.jsx:521"
    ],
    "raison": "laden du vorgaenger pour la comparaison",
    "lot": "projektierung2"
   },
   {
    "appels": [
-    "src/modules/projektierung/components/ProjektierungBereich.jsx:713"
+    "src/modules/projektierung/components/ProjektierungBereich.jsx:791"
    ],
    "raison": "laden pour « Duplizieren » (Vorlage)",
    "lot": "projektierung2"
@@ -26053,6 +26085,20 @@
     "src/modules/projektierung/components/SchichtProjektierung.jsx:62"
    ],
    "raison": "laden + regelwerkLesen pour le contrôle d'une Schicht contre son plan",
+   "lot": "projektierung2"
+  },
+  {
+   "appels": [
+    "src/modules/projektierung/components/ProjektierungBereich.jsx:301"
+   ],
+   "raison": "regelwerkLesen : relecture des Hausregeln après une panne",
+   "lot": "projektierung2"
+  },
+  {
+   "appels": [
+    "src/modules/projektierung/components/ProjektierungBereich.jsx:458"
+   ],
+   "raison": "auflisten : liste relue avant de créer un dossier, contre le doublon",
    "lot": "projektierung2"
   },
   {
@@ -26935,11 +26981,11 @@
   },
   {
    "lot": "projektierung2",
-   "text": "src/modules/projektierung/components/ProjektierungBereich.jsx:519 — lagerMelden pousse les lignes de matériel sans dédoublonnage : un second clic double le Bedarf dans la Schicht."
+   "text": "src/modules/projektierung/components/ProjektierungBereich.jsx:589 — lagerMelden pousse les lignes de matériel sans dédoublonnage : un second clic double le Bedarf dans la Schicht."
   },
   {
    "lot": "projektierung2",
-   "text": "src/modules/projektierung/components/ProjektierungBereich.jsx:333 — « Gespeicherte Seite entfernen » ne retire que le renvoi ; le fichier pj-lageplan-<id> reste au magasin, et loeschen (l.716) ne le retire pas non plus."
+   "text": "src/modules/projektierung/components/ProjektierungBereich.jsx:385 — « Gespeicherte Seite entfernen » ne retire que le renvoi ; le fichier pj-lageplan-<id> reste au magasin, et loeschen (l.716) ne le retire pas non plus."
   },
   {
    "lot": "projektierung3",
@@ -27326,7 +27372,7 @@
    "lot": "projektierung2"
   },
   {
-   "wo": "src/modules/projektierung/components/ProjektierungBereich.jsx:639",
+   "wo": "src/modules/projektierung/components/ProjektierungBereich.jsx:709",
    "fall": "nur Schirm",
    "betrifft": [
     "projektierung.dossierSpeichern"
@@ -27355,7 +27401,7 @@
    "lot": "projektierung3"
   },
   {
-   "wo": "src/modules/projektierung/wochenplanBindung.js:40",
+   "wo": "src/modules/projektierung/wochenplanBindung.js:41",
    "fall": "Hausregel ohne Stufe",
    "betrifft": [
     "D2.projektierung.tafelAufgaben"
@@ -28330,7 +28376,7 @@
   },
   {
    "lot": "projektierung2",
-   "text": "Aucun fichier de src/modules/projektierung ne lit le niveau « projekte » (git grep autonomie/autopilot : 0) ; seuls ProjektierungZwillingPanel (src/modules/projektierung/components/ProjektierungBereich.jsx:639, nur Schirm) et useSinnMelden('projektierung_besetzung') (src/modules/projektierung/components/SchichtProjektierung.jsx:222, clé zwilling:alle_sinne_1213) touchent le jumeau."
+   "text": "Aucun fichier de src/modules/projektierung ne lit le niveau « projekte » (git grep autonomie/autopilot : 0) ; seuls ProjektierungZwillingPanel (src/modules/projektierung/components/ProjektierungBereich.jsx:709, nur Schirm) et useSinnMelden('projektierung_besetzung') (src/modules/projektierung/components/SchichtProjektierung.jsx:222, clé zwilling:alle_sinne_1213) touchent le jumeau."
   },
   {
    "lot": "projektierung2",

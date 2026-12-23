@@ -16,7 +16,7 @@ export const WEG_CSS = `
 .vt-naechst[data-ruhe] small{color:#3FE0B0}
 .vt-naechst b{display:block;color:#F2F7FA;font-size:var(--fs-lg,1.0625rem)}
 .vt-naechst p{margin:.125rem 0 0;font-size:var(--fs-sm,.875rem)}
-.vt-felder{margin:0;display:grid;grid-template-columns:minmax(0,7.5rem) minmax(0,1fr);gap:.375rem .75rem;font-size:var(--fs-sm,.875rem)}
+.vt-felder{margin:0;display:grid;grid-template-columns:minmax(0,7.5rem) minmax(min(6rem,50%),1fr);gap:.375rem .75rem;font-size:var(--fs-sm,.875rem)}
 .vt-felder dt{color:#8FA6BC}.vt-felder dd{margin:0;color:#F2F7FA;overflow-wrap:anywhere}
 .vt-weg button.vt-knopf.vt-knopf{min-height:2.75rem;padding:.5rem 1rem;border:1px solid #2A4A61;border-radius:.75rem;background:#13283A;color:#F2F7FA;font:inherit;font-size:var(--fs-sm,.875rem);font-weight:700;cursor:pointer}
 .vt-weg button.vt-knopf.vt-knopf[data-haupt]{margin-top:.625rem;background:#FFD27A;border-color:#FFD27A;color:#0A1826}

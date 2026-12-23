@@ -27,6 +27,7 @@
 import { clean, isX, splitUhrzeit } from "./format.js";
 import { tagGeplant, markenVon, tagNurMitPersonen } from "./tagMarken.js";
 import { sollAbgleich } from "./sollBesetzung.js";
+import { istStorniert } from "./istStorniert.js";
 
 /** Les manques, dans l'ordre où l'œil les cherche dans le Kasten. Les
  *  libellés sont des clés que `tt()` traduit. */
@@ -61,6 +62,7 @@ export function schichtLuecken(b, d) {
   const D = b.days[d];
   // HOTFIX 1119 : sous AN, le jour qui ne porte que des personnes est une Schicht montrée — donc incomplète (« Uhrzeit » manque…).
   if (!tagGeplant(D) && !tagNurMitPersonen(b, d)) return out;
+  if (istStorniert(D && D.status)) return out;   // A1 23.12 : une Schicht annulée n'a rien à compléter
   const titel = clean((b.titles || [])[d]) || clean((b.titles || []).find(Boolean));
   if (!titel) out.push({ ...LUECKE.NAME });
   const uz = clean(D.uhrzeit);

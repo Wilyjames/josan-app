@@ -26,6 +26,7 @@ export const GUT_MS = 150000, FRAGE_MS = 8000
  *  Quiconque d'autre ouvre la ville l'efface : elle ne reste pas en mémoire sous un autre compte. */
 let SITZUNG = null
 export const sitzungVergessen = () => { SITZUNG = null }
+export const sitzungDa = (wer) => !!(SITZUNG && wer && SITZUNG.wer.startsWith(wer + '|'))
 
 /** @param o.ich  { k, darf } (direkt/ich.js) : le profil connecté dans la langue de la page
  *  @param o.lebt      () => Promise<boolean> : le serveur répond-il ? (Host.jsx) ; sans lui, cinq clés tombées suffisent à dire « unterbrochen »

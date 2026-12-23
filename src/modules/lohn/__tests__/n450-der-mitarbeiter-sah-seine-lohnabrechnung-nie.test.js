@@ -140,9 +140,9 @@ describe("② le repli : rien ne casse avant la migration", () => {
 
 describe("③ l'écran du Mitarbeiter lit par la porte étroite", () => {
   it("il demande ses bulletins au serveur et garde le magasin comme repli", () => {
-    expect(APP).toContain('import { meineLohnabrechnungen, abrechnungenAnzeigen } from "../modules/lohn/meineAbrechnungen.js";');
+    expect(APP).toContain('import { meineLohnabrechnungen, abrechnungenAnzeigen, abrechnungenUngelesen, ABRECHNUNGEN_UNGELESEN_TEXT } from "../modules/lohn/meineAbrechnungen.js";');
     expect(APP).toContain("const meine=abrechnungenAnzeigen(vomServer,lohn.filter(l=>l.maId===me.id));");
-    expect(APP).toContain("meineLohnabrechnungen().then(r=>{if(lebt)setVomServer(r);})");
+    expect(APP).toContain("meineLohnabrechnungen().then(r=>{if(lebt){setVomServer(r);setLohnGefragt(true);}})");
     // Le crochet vit AVANT le retour anticipé « Profil nicht gefunden » :
     // un crochet conditionnel casse l'ordre des rendus (react-hooks).
     //

@@ -45,7 +45,7 @@ describe("D-C3-2 · le Termin du lundi échoue EN SILENCE quand un réglage manq
     // M10-C3 (reprise) : la cloche « fehlt » de lnf3 (LN non freigegeben, sans rapport avec l'échec) rendait ce cas vert à tort.
     // Seule compte une trace de l'ÉCHEC d'envoi : une cloche autre que « fehlt », ou une ligne au journal des envois.
     const g = await w.glocken();
-    expect(g.filter((x) => x.typ === "ln_mail_fehlt").map((x) => x.text)[0]).toContain("versendet wurden nur die freigegebenen");   // et elle dit le faux : rien n'est parti
+    expect(g.filter((x) => x.typ === "ln_mail_fehlt").map((x) => x.text)[0]).toContain("für diese KW wurde noch nichts versendet");   // P5 23.12 : corrigé, elle disait le faux (« versendet wurden nur die freigegebenen »)
     const spur = g.filter((x) => x.typ !== "ln_mail_fehlt").length + (await w.versand()).length;
     expect(spur).toBeGreaterThan(0);                                         // aujourd'hui : 0 — et la période est marquée « gelaufen »
   });

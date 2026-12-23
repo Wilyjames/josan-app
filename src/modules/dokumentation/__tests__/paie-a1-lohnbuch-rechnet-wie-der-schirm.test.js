@@ -135,3 +135,16 @@ describe("paie A1 ⑥ — EXT-15 tient : le personnel Büro n'a pas de ligne au 
     expect([zeile(chantier, VZ).katStunden, zeile(chantier, VZ).katBetrag]).toEqual([24, 360]);
   });
 });
+
+describe("P7-LOHN (23.12) ⑦ — la chaîne AZK ne se coupe pas au bord de la période", () => {
+  it("novembre lu seul : 560,00 € ; avec toutes les semaines : 672,00 €, comme l'écran", () => {
+    const nur = lohnMonatRechner({ einsaetze: E.filter((e) => e.date >= "2026-10-25"), sd: SD, konfig: KONFIG, statusMap: null, lager: LAGER });
+    expect(zeile(nur("2026-11"), TZ).brutto).toBe(560);
+    expect(zeile(heute()("2026-11"), TZ).brutto).toBe(672);
+  });
+  it("le lecteur du livre lit toutes les semaines", () => {
+    const D = readFileSync(new URL("../repository.js", import.meta.url), "utf8");
+    const fn = D.slice(D.indexOf("LESER.lohn = async"), D.indexOf("LESER.verwaltung = async"));
+    expect(fn).toContain("wochenLesen(null)");
+  });
+});

@@ -11,6 +11,7 @@
 // ============================================================
 export const WS_KEY = "josan.glocke.warteschlange";
 export const WS_MAX = 200;
+export const WS_LOT = 100;
 export const WS_FRIST_MS = 24 * 3600 * 1000;
 
 const lesen = () => {
@@ -31,11 +32,14 @@ const schreiben = (l) => {
 export function istVorlaeufig(error) {
   if (!error) return false;
   const status = Number(error.status || 0);
-  if (status >= 500) return true;
+  if (status >= 500 || status === 408 || status === 429) return true;   // 23.12.2026 : délai, trop d'appels
   if (status >= 400) return false;
-  if (error.code) return false;
+  if (error.code) return false;   // sans statut seulement : un 503 de l'API porte aussi un code (PGRST002), voir mitStatus
   return /fetch|network|load failed|timeout|timed out|abort|offline|ECONN|ENOTFOUND|socket/i.test(String(error.message || error));
 }
+
+/** 23.12.2026 (A5) : supabase-js rend le statut À CÔTÉ de l'erreur ; sans lui, un 503 passait pour un refus et la cloche était perdue. */
+export const mitStatus = (error, status) => (error && error.status == null && Number(status) > 0 ? { message: error.message, code: error.code, status: Number(status) } : error);
 
 export function anzahl() { return lesen().length; }
 
@@ -54,17 +58,36 @@ export async function abspielen({ uid, senden, jetzt = Date.now() } = {}) {
   const aus = { gesendet: 0, offen: 0, verworfen: 0 };
   const alle = lesen();
   if (!uid || !alle.length) return aus;
-  const bleibt = [];
+  const bleibt = [], dran = [];
   for (const e of alle) {
     if (e.uid !== uid) { bleibt.push(e); continue; }
     if (jetzt - Number(e.am || 0) > WS_FRIST_MS) { aus.verworfen++; continue; }
+    dran.push(e);
+  }
+  // 23.12.2026 (A5) : ce qui attend part en lots (au plus WS_LOT cloches), plus un appel par geste. Un lot refusé (ou un 500, une seule
+  // cloche peut en être la cause) se rejoue geste par geste ; une panne du réseau ou du serveur arrête le passage : le reste attend.
+  let panne = false;
+  const spielen = async (lot) => {
+    if (panne) { aus.offen += lot.length; bleibt.push(...lot); return; }
     let r;
-    try { r = await (e.karte ? senden(e.liste, e) : senden(e.liste)); }
+    try { const l = lot.flatMap((e) => e.liste); r = await (lot[0].karte ? senden(l, lot[0]) : senden(l)); }
     catch (err) { r = { error: { message: String((err && err.message) || err) } }; }
-    if (!r || !r.error) { aus.gesendet++; for (const n of e.liste) if (ohneKennung(n)) nachgespieltMerk.set(inhalt(n), { am: Date.now(), n }); continue; }   // audit 11.11 (D2) : voir `nachgespielt`, en bas
-    if (istVorlaeufig(r.error)) { aus.offen++; bleibt.push(e); continue; }
+    if (!r || !r.error) {
+      aus.gesendet += lot.length;
+      for (const n of lot.flatMap((e) => e.liste)) if (ohneKennung(n)) nachgespieltMerk.set(inhalt(n), { am: Date.now(), n });   // audit 11.11 (D2) : voir `nachgespielt`, en bas
+      return;
+    }
+    const fehler = mitStatus(r.error, r.status), spaeter = istVorlaeufig(fehler);
+    if (spaeter && Number(fehler.status) !== 500) { panne = true; aus.offen += lot.length; bleibt.push(...lot); return; }
+    if (lot.length > 1) { for (const e of lot) await spielen([e]); return; }
+    if (spaeter) { aus.offen++; bleibt.push(...lot); return; }
     aus.verworfen++;
-    console.warn("[notifications] nachgeholte Glocke abgewiesen", r.error.message || r.error);
+    console.warn("[notifications] nachgeholte Glocke abgewiesen", fehler.message || fehler);
+  };
+  for (let i = 0; i < dran.length;) {
+    const lot = [dran[i++]]; let zahl = lot[0].liste.length;
+    while (i < dran.length && !dran[i].karte === !lot[0].karte && zahl + dran[i].liste.length <= WS_LOT) { zahl += dran[i].liste.length; lot.push(dran[i++]); }
+    await spielen(lot);
   }
   // Was während des Nachspielens neu gemerkt wurde, bleibt erhalten.
   const neu = lesen().filter((e) => !alle.some((a) => a.uid === e.uid && a.am === e.am && JSON.stringify(a.liste) === JSON.stringify(e.liste)));
@@ -194,7 +217,7 @@ export async function rueckzugAbspielen({ uid, ruecknehmen, jetzt = Date.now() }
     let r;
     try { r = await ruecknehmen(e.ids); } catch (err) { r = { error: { message: String((err && err.message) || err) } }; }
     if (!r || !r.error) { aus.gesendet++; continue; }
-    if (istVorlaeufig(r.error)) { aus.offen++; bleibt.push(e); continue; }
+    if (istVorlaeufig(mitStatus(r.error, r.status))) { aus.offen++; bleibt.push(e); continue; }
     aus.verworfen++;
     console.warn("[notifications] nachgeholter Rückzug abgewiesen", r.error.message || r.error);
   }

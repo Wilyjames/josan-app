@@ -16,8 +16,8 @@
    Banc : src/__tests__/css-ma-1111/ma-kontrast-cible.test.js (mesure l'app réelle, clair et sombre). */
 
 /* ①②③ — le vert qui porte du blanc */
-.maapp.maapp.maapp.maapp.maapp.maapp.maapp :is(.mx-team,.mx-team-dk) :is(.mx-trow .mx-ub,.mx-team-push .mx-btn,.mx-tseg>button>i){background:var(--st-ok);color:var(--mx-auf-nacht)}
-[data-theme="dark"] .maapp.maapp.maapp.maapp.maapp.maapp.maapp :is(.mx-team,.mx-team-dk) :is(.mx-trow .mx-ub,.mx-team-push .mx-btn,.mx-tseg>button>i){color:var(--auf-akzent)}
+.maapp.maapp.maapp.maapp.maapp.maapp.maapp :is(.mx-team,.mx-team-dk) :is(.mx-trow .mx-ub,.mx-rows .mx-ub,.mx-team-push .mx-btn,.mx-tseg>button>i){background:var(--st-ok);color:var(--mx-auf-nacht)}
+[data-theme="dark"] .maapp.maapp.maapp.maapp.maapp.maapp.maapp :is(.mx-team,.mx-team-dk) :is(.mx-trow .mx-ub,.mx-rows .mx-ub,.mx-team-push .mx-btn,.mx-tseg>button>i){color:var(--auf-akzent)}
 
 /* ④ — l'heure dans la bulle « moi » */
 .maapp.maapp.maapp.maapp.maapp.maapp .mx-chat .mx-bm.me .mx-bb .mx-tm2{color:color-mix(in srgb,var(--tinte) 80%,transparent)}
@@ -40,3 +40,6 @@ html:not([data-theme="dark"]) .maapp :is(.mx-team-leiste>.mx-team-voll:not([aria
    A 10:03Z), 3,87:1 sur --st-gefahr-fl. Décision Z1 (13.12) : >= 4,5:1 en gardant l'image — la MÊME teinte, plus
    sombre (82 % du rouge, 18 % de l encre --tinte, jetons MA seuls) : le rouge de --st-gefahr (jeton teamRot) mêlé à --tinte, 5,1:1. La nuit ne change pas. */
 html:not([data-theme="dark"]) .maapp .mx-team-ueber{color:color-mix(in srgb,var(--st-gefahr) 82%,var(--tinte))}
+/* MA-CSS 23.12.2026 : « Antrag » prend le vert foncé du héros, le pied du héros un voile de nuit (blanc sur vert clair : 1,9 à 4,1) */
+.maapp.maapp.maapp:has(.mx-top[data-tab="chat"]) .mx-top .mx-einr{background:var(--mx-team-held-a)}
+.maapp .mx-team .mx-team-held .mx-team-held-fuss{background:color-mix(in srgb,var(--mx-nacht) 16%,transparent)}

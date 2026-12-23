@@ -6,8 +6,8 @@
 // ============================================================
 export const MA_APP_CSS = `
 /* ---------- Jetons de l'image (tailles, graisse), une seule fois ---------- */
-.maapp{--mx-fs-11:11px;--mx-fs-12:12px;--mx-fs-13:13px;--mx-fs-14:14px;--mx-fs-15:15px;--mx-fs-16:16px;--mx-fs-17:17px;--mx-fs-18:18px;--mx-fs-20:20px;--mx-fs-21:21px;--mx-fs-26:26px;--mx-fs-3xs:11px;--mx-fs-xxs:12px;--mx-fs-xs:12px;--mx-fs-sm:13px;--mx-fs-md:14px;--mx-fs-lg:15px;--mx-fs-xl:17px;--mx-fs-2xl:19px;--mx-fs-3xl:22px;--mx-fs-4xl:26px;--mx-fs-5xl:30px;--mx-fs-11-5:11.5px;--mx-fs-12-5:12.5px;--mx-fs-13-5:13.5px;--mx-fs-14-5:14.5px;--mx-fs-15-5:15.5px;--mx-fs-16-5:16.5px;--mx-fw-stark:700}
-@media (min-width:1024px){.maapp{--mx-fs-3xs:9px;--mx-fs-xxs:10px;--mx-fs-xs:11px;--mx-fs-sm:12px;--mx-fs-md:13px;--mx-fs-lg:15px;--mx-fs-xl:17px;--mx-fs-2xl:19px;--mx-fs-3xl:22px;--mx-fs-4xl:26px;--mx-fs-5xl:30px}}
+.maapp{--mx-fs-11:12px;--mx-fs-12:12px;--mx-fs-13:13px;--mx-fs-14:14px;--mx-fs-15:15px;--mx-fs-16:16px;--mx-fs-17:17px;--mx-fs-18:18px;--mx-fs-20:20px;--mx-fs-21:21px;--mx-fs-26:26px;--mx-fs-3xs:12px;--mx-fs-xxs:12px;--mx-fs-xs:12px;--mx-fs-sm:13px;--mx-fs-md:14px;--mx-fs-lg:15px;--mx-fs-xl:17px;--mx-fs-2xl:19px;--mx-fs-3xl:22px;--mx-fs-4xl:26px;--mx-fs-5xl:30px;--mx-fs-11-5:12px;--mx-fs-12-5:12.5px;--mx-fs-13-5:13.5px;--mx-fs-14-5:14.5px;--mx-fs-15-5:15.5px;--mx-fs-16-5:16.5px;--mx-fw-stark:700}
+@media (min-width:1024px){.maapp{--mx-fs-3xs:12px;--mx-fs-xxs:12px;--mx-fs-xs:12px;--mx-fs-sm:12px;--mx-fs-md:13px;--mx-fs-lg:15px;--mx-fs-xl:17px;--mx-fs-2xl:19px;--mx-fs-3xl:22px;--mx-fs-4xl:26px;--mx-fs-5xl:30px}}
 /* ---------- Base du prototype (absente de la palette) ---------- */
 .maapp :where([class*="mx-"]),.maapp :where([class*="mx-"] *){box-sizing:border-box}
 .maapp :where(.mx-app,.mx-top,.mx-page){color:var(--tinte);font-family:var(--jf);font-size:var(--mx-fs-lg);line-height:1.45;-webkit-font-smoothing:antialiased}
@@ -1381,7 +1381,7 @@ export const MA_APP_CSS = `
 }
 /* Titre de tuile KPI (« STUNDENKONTO » coupé, 2b, A 05:42Z) : la règle téléphone de styles.js
    « .maapp .macontent :is(small,.kf-entry small,…) » pèse (0,3,1) ; ici (0,4,1), classe répétée, sans !important.
-   Plus petit palier (--fs-3xs, 11 px), espacement 0 (à 0,02 em il manquait 2 px à 390), et 10 px de côté sur la tuile. */
+   Plus petit palier (--fs-3xs, 12 px depuis le 23.12.2026), espacement 0 (à 0,02 em il manquait 2 px à 390), et 10 px de côté sur la tuile. */
 .maapp .mx-kpi.mx-kpi.mx-kpi small{font-size:var(--mx-fs-3xs);letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .maapp .mx-kpi.mx-kpi{padding-left:10px;padding-right:10px}
 /* 3. le bouton « kopieren » ne recouvre plus le numéro SAP : la place lui est gardée à droite. */

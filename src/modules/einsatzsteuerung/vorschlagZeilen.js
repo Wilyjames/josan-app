@@ -46,5 +46,17 @@ export function vorschlagZeilen(pers, d, aenderungen) {
     }
     schritte.push({ pi, feld: a.feld, wert: a.wert });
   }
-  return { schritte, neueZeilen };
+  return { schritte, neueZeilen, gelungen: (v, ok) => vorschlagGelungen(v, schritte, ok) };
+}
+
+/** A1-WOCHENPLAN 23.12 — CE QUI A VRAIMENT ÉTÉ POSÉ, pour le journal. `setP` peut refuser (Doppelbelegung, repos,
+ *  absence) : le journal écrivait quand même « übernommen », avec tous les noms. `ok[i]` : l'écriture i a passé.
+ *  Rend la proposition avec les seuls noms posés, ou null si rien n'est à retenir. */
+export function vorschlagGelungen(v, schritte, ok) {
+  const posee = (_, i) => ok[i] === true;
+  const personen = schritte.filter((s) => s.feld === "gemeldet" && clean(s.wert));
+  if (!personen.length) return schritte.some(posee) ? v : null;
+  const namen = schritte.filter(posee).filter((s) => personen.includes(s)).map((s) => clean(s.wert));
+  if (!namen.length) return null;
+  return namen.length === personen.length ? v : { ...v, daten: { ...(v.daten || {}), namen } };
 }

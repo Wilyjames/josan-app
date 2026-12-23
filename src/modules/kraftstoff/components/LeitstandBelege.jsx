@@ -480,7 +480,7 @@ export default function LeitstandBelege({ lt, wer, toast, fahrzeuge = [], preisE
       if (phase === "eingereicht")
         return (
           <div key={phase} className="hint">
-            {ic} {liste.length} {tt("Anfrage(n) warten auf Freigabe — Reiter „Anfragen“.")}
+            {ic} {liste.length} {tt(liste.length === 1 ? "Anfrage wartet auf Freigabe — Reiter „Anfragen“." : "Anfragen warten auf Freigabe — Reiter „Anfragen“.")}
           </div>
         );
       return (

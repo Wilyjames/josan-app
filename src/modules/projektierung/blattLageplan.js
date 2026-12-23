@@ -16,7 +16,7 @@
 //  Le PDF du Sicherungsplan n'est pas gardé : sans lui (dossier rouvert un
 //  autre jour), la feuille garde son schéma seul, comme avant.
 // ============================================================
-import { OBJEKT_ID, zeichnen } from "./lageplan.js";
+import { OBJEKT_ART, OBJEKT_ID, freieObjekte, zeichnen } from "./lageplan.js";
 import { ansichtFeld, bildZuSeite } from "./lageplanAnsicht.js";
 
 const endlich = (z) => typeof z === "number" && Number.isFinite(z);
@@ -110,11 +110,26 @@ export function lageplanOrte(blatt, zeichnung, lp) {
   try { r = zeichnen(blatt, zeichnung, bild); } catch { return null; }
   if (!r || r.fehler) return null;
   const orte = {};
-  for (const [ort, id] of Object.entries(ORT_VON_OBJEKT)) {
-    const o = r.objekte.find((x) => x.id === id);
-    if (!o || o.sichtbar === false) continue;
-    const p = bildPunktZuOrt(o, bild, lp, zeichnung.ansicht);
+  const frei = freieObjekte(r.zeichnung);
+  const setzen = (ort, o) => {
+    const p = o && o.sichtbar !== false ? bildPunktZuOrt(o, bild, lp, zeichnung.ansicht) : null;
     if (p) orte[ort] = p;
+  };
+  const posten = (o) => o.art === OBJEKT_ART.POSTEN_HFE || (o.art === OBJEKT_ART.EINSCHALTPUNKT && blatt.einschaltArt === "technisch");
+  for (const [ort, id] of Object.entries(ORT_VON_OBJEKT)) {
+    // Un symbole que le planificateur a posé ou déplacé passe devant la place calculée.
+    const seite = ort.endsWith("_links") ? "links" : "rechts";
+    const eigen = ort === "zp" ? frei.find((o) => o.art === OBJEKT_ART.ZENTRALE)
+      : ort.startsWith("zfs") ? frei.find((o) => posten(o) && o.seite === seite && !o.fahrweg) : null;
+    if (eigen) { setzen(ort, eigen); continue; }
+    const o = r.objekte.find((x) => x.id === id);
+    // Au bord de l'image, le symbole n'est pas à son km : la feuille ne le dit pas « eingezeichnet ».
+    if (o && !o.ausserhalb) setzen(ort, o);
+  }
+  for (const f of blatt.fahrwegPunkte || []) {
+    const eigen = frei.find((o) => posten(o) && o.fahrweg === f.fahrweg);
+    const p = eigen || (typeof f.beginnKm === "number" ? r.eichung.kmZuPunkt(f.beginnKm) : null);
+    if (eigen ? !eigen.ausserhalb : p && p.imBild) setzen(`fahrweg_${f.fahrweg}`, p);
   }
   return Object.keys(orte).length ? orte : null;
 }

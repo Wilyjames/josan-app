@@ -33,6 +33,7 @@ import { EingabeRest } from "./ThemaKarte.jsx";
 
 const liste = (x) => (Array.isArray(x) ? x : []);
 const text = (x) => (typeof x === "string" ? x : "");
+const ERST_SCHREIBEN = "Schreib zuerst die Notiz, dann kannst du speichern.";   // une note qui n'existe pas encore ne s'archive pas : le refus du serveur ne vaut que pour une note vidée
 const quittungAnSicher = () => { try { return tagesberichtUebergabeQuittungAn() === true; } catch { return false; } };
 const rueckgabeAnSicher = () => { try { return tagesberichtRueckgabeAn() === true; } catch { return false; } };
 
@@ -66,7 +67,7 @@ function RueckgabeEintrag({ eintrag, schreiben, laeuft }) {
   const wert = entwurf !== null ? entwurf : (r ? text(r.text) : "");
   const fehler = rueckgabePruefen(wert);
   const unveraendert = !!r && uebergabeText(wert) === text(r.text);
-  const grund = fehler ? fehler : unveraendert ? tt("Nichts geändert") : "";
+  const grund = !r && !uebergabeText(wert) ? tt(ERST_SCHREIBEN) : fehler ? fehler : unveraendert ? tt("Nichts geändert") : "";
   const name = text(eintrag && eintrag.funktion) || text(eintrag && eintrag.funktion_id);
   const feldId = `${basis}-text`;
   const zaehlerId = `${basis}-zaehler`;
@@ -141,7 +142,7 @@ function EigeneNotiz({ fenster, funktion, schreiben, laeuft, gelesenNach }) {
   const wert = entwurf !== null ? entwurf : (notiz ? text(notiz.text) : "");
   const fehler = uebergabePruefen(wert);
   const unveraendert = !!notiz && uebergabeText(wert) === text(notiz.text);
-  const grund = fehler ? fehler : unveraendert ? tt("Nichts geändert") : "";
+  const grund = !notiz && !uebergabeText(wert) ? tt(ERST_SCHREIBEN) : fehler ? fehler : unveraendert ? tt("Nichts geändert") : "";
   const name = text(funktion && funktion.name) || text(funktion && funktion.funktion_id);
   const feldId = `${basis}-text`;
   const zaehlerId = `${basis}-zaehler`;

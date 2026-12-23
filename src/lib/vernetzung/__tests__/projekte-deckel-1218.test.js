@@ -36,7 +36,7 @@ describe("① aucun pas pj.* au-dessus de 2", () => {
   it("30 gestes, chacun ≤ 2, sous chaque combinaison de portes et pour chaque fait", () => {
     for (const keys of FAELLE) {
       laden(keys);
-      expect(pj().length, keys.join("+") || "ohne").toBe(30); // C2-ROUGES p14 (22.12.2026) : D1 réassemblé (488 gestes) — 29 → 30 (D1.projekte.planLvGlockeSenden, plafond 1)
+      expect(pj().length, keys.join("+") || "ohne").toBe(35); // P3 lots 2 à 4 (23.12) : + trois lignes (Aushang, Nachweis, Behinderung) : + le brouillon de Nachtrag du LV-Alarm, + le Nachtrag qui dort · C2-ROUGES p14 (22.12.2026) : D1 réassemblé (488 gestes) — 29 → 30 (D1.projekte.planLvGlockeSenden, plafond 1)
       const zuHoch = pj().flatMap((g) => CTX.map((c) => [g.id, c === undefined ? "-" : JSON.stringify(c), gesteDeckel(g, c)])).filter(([, , d]) => d > PROJEKTE_DECKEL);
       expect(zuHoch, keys.join("+") || "ohne").toEqual([]);
     }
@@ -65,15 +65,16 @@ describe("② la Freigabe vers l'Auftraggeber ne part jamais sans Ja", () => {
       expect(R.rufe).toEqual([]);
     });
   }
-  it("les 7 exécuteurs : jamais un ordre au-dessus de 2", async () => {
+  it("les 7 exécuteurs, brouillon vide : aucun ordre (P3, 23.12)", async () => {
     laden([ICH_SCHALTER, OBJEKT_SCHALTER]);
     expect(AUSFUEHRER).toHaveLength(7);
     for (const id of AUSFUEHRER) {
       const g = gesteVon(id);
       const h = await stufeHandeln({ geste: id, ablauf: g.ablauf, schritt: g.schritt, schluessel: `x:${id}`, ctx: {} }, { ablauf: { [g.ablauf]: 5 } }, porten);
-      expect([id, h.stufe]).toEqual([id, ABLAUF_DOMAENE[g.ablauf] === "lohn" ? 1 : 2]);   // paie : signal seul, aucun ordre
+      expect([id, h.stufe]).toEqual([id, 1]);   // signal seul
+      expect(gesteDeckel(g)).toBe(ABLAUF_DOMAENE[g.ablauf] === "lohn" ? 1 : 2);
     }
-    expect(porten.anlegen.mock.calls.every(([a]) => a.p_stufe <= 2)).toBe(true);
+    expect(porten.anlegen).not.toHaveBeenCalled();
     expect(R.rufe).toEqual([]);
   });
 });

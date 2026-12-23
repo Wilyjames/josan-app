@@ -226,6 +226,12 @@ describe("NUIT 21.11 · Fuhrpark — reprise par QR : le conducteur précédent 
     // le seul bloc de la fonction dans la migration du 07.11 — c'est le RETOUR écrit en tête du fichier
     const block0711 = () => { const t = sql(VON_0711); const a = t.indexOf("create or replace function public.glocke_kollegen_sachverhalt("); return t.slice(a, t.indexOf("end $$;", a) + "end $$;".length); };
 
+    // 23.12.2026 (A5) : 20261223540000 complète la même fonction (cloche du fil privé d'une Baustelle). Ces cas
+    // éprouvent CETTE migration-ci : on revient d'abord à son corps par le retour livré avec la suivante.
+    beforeAll(async () => {
+      expect(await spiele(fs.readFileSync(path.join(MIG, "..", "rollback", "20261223540000_a5_glocke_privat_baustelle_1223_inverse.sql"), "utf8"))).toBe("ok");
+    }, 120000);
+
     it("le fichier ne porte ni DELETE, ni DROP, ni TRUNCATE, ni table, ni glocke_senden redéfinie", () => {
       const code = sql(DATEI).split("\n").filter((l) => !/^\s*--/.test(l)).join("\n");
       expect(code).not.toMatch(/\b(delete\s+from|drop\s|truncate|alter\s+table|create\s+table|insert\s+into|update\s+public)/i);

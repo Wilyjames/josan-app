@@ -70,6 +70,7 @@ export const LAGEPLAN_CODE = Object.freeze({
   // — objets libres (posés à la main ou par lageplanAuto.js)
   FREI_UNBEKANNT: "freies_objekt_unbekannt",
   FREI_UNGUELTIG: "freies_objekt_ungueltig",
+  AUTO_VERALTET: "auto_objekte_veraltet",
 });
 const C = LAGEPLAN_CODE;
 
@@ -605,7 +606,7 @@ export function lageplanObjekte(blatt, eich, optionen = {}) {
   // Un plan de postes n'a ni centrale ni Warngeber (KONZEPT, section 12 bis).
   if (blatt.blattArt === "warnsystem") {
     symbol(OBJEKT_ID.WARNGEBER_LINKS, OBJEKT_ART.WARNGEBER, L.km, { seite: "links" });
-    symbol(OBJEKT_ID.ZENTRALE, OBJEKT_ART.ZENTRALE, mitteKm, {});
+    symbol(OBJEKT_ID.ZENTRALE, OBJEKT_ART.ZENTRALE, endlich(blatt.zentraleKm) ? blatt.zentraleKm : mitteKm, {});
     symbol(OBJEKT_ID.WARNGEBER_RECHTS, OBJEKT_ART.WARNGEBER, R.km, { seite: "rechts" });
     const fern = objekte.filter((o) => (o.art === OBJEKT_ART.WARNGEBER || o.art === OBJEKT_ART.ZENTRALE) && o.ausserhalb).map((o) => o.id);
     if (fern.length) hinweise.push({ code: C.OBJEKT_NICHT_IM_BILD, objekte: fern });
@@ -788,6 +789,32 @@ export function autoObjekteErsetzen(zeichnung, neue) {
   return { ...z, objekte: [...manuell, ...auto] };
 }
 
+/** Deux km sont le même endroit à 1,5 m près. */
+const GLEICHER_KM = 0.0015;
+
+/**
+ * Un objet AUTOMATIQUE dit-il encore vrai ? Il garde le km et l'ancre du jour où il a été posé : si la
+ * feuille (vitesse, limites, Zentrale, itinéraires) ou le calage ont changé depuis, il montre un ancien
+ * endroit. Un objet posé à la main n'est jamais jugé ici ; un déplacement (`verschoben`) ne change pas l'ancre.
+ */
+export function autoObjektVeraltet(o, blatt, eich, einheit) {
+  if (!o || o.auto !== true || !blatt || !endlich(o.km)) return false;
+  const anders = (km) => endlich(km) && Math.abs(km - o.km) > GLEICHER_KM;
+  const S = o.seite === "links" ? blatt.links : o.seite === "rechts" ? blatt.rechts : null;
+  if (o.art === OBJEKT_ART.WARNBEREICH_GRENZE) { if (S && anders(S.km)) return true; }
+  else if (o.art === OBJEKT_ART.ZENTRALE) { if (anders(blatt.zentraleKm)) return true; }
+  else if ([OBJEKT_ART.POSTEN_HFE, OBJEKT_ART.HANDSCHALTER, OBJEKT_ART.EINSCHALTPUNKT].includes(o.art)) {
+    if (o.fahrweg) {
+      const f = (blatt.fahrwegPunkte || []).find((x) => x.fahrweg === o.fahrweg);
+      if (f && anders(f.beginnKm)) return true;
+    } else if (S && anders(S.beginnKm) && !(blatt.fahrwegPunkte || []).some((x) => endlich(x.beginnKm) && !anders(x.beginnKm))) return true;
+  }
+  if (!eich || !o.anker || !endlich(o.anker.x) || !endlich(o.anker.y)) return false;
+  const p = eich.kmZuPunkt(o.km);
+  if (o.ausserhalb) return Boolean(p && p.imBild);
+  return !p || !p.imBild || Math.hypot(p.x - o.anker.x, p.y - o.anker.y) > einheit * 0.5;
+}
+
 /**
  * Tout d'un coup, pour l'écran : le dessin ramené à l'image, le calage, les
  * objets et les alertes. Un refus du calage n'empêche pas de rendre le
@@ -802,7 +829,12 @@ export function zeichnen(blatt, zeichnung, bild, optionen = {}) {
   if (eich.fehler) return { ...leer, zeichnung: z, fehler: eich.fehler, detail: eich };
   const o = lageplanObjekte(blatt, eich, { ...optionen, bild, versatz: z.versatz });
   if (o.fehler) return { ...leer, zeichnung: z, eichung: eich, hinweise: eich.hinweise, fehler: o.fehler };
-  return { zeichnung: z, eichung: eich, objekte: o.objekte, hinweise: [...eich.hinweise, ...o.hinweise], einheit: o.einheit, fehler: null };
+  // Un symbole automatique périmé n'est pas dessiné : la place calculée le remplace, et l'alerte le dit.
+  const alt = freieObjekte(z).filter((x) => autoObjektVeraltet(x, blatt, eich, o.einheit));
+  const gezeigt = alt.length ? { ...z, objekte: z.objekte.filter((x) => !alt.includes(x)) } : z;
+  const veraltet = alt.length ? [{ code: C.AUTO_VERALTET, anzahl: alt.length, objekte: alt.map((x) => x.id) }] : [];
+  // `zeichnungVoll` : le dessin tel que gardé, pour l'écran qui l'édite (rien ne se perd, un écart posé à la main non plus).
+  return { zeichnung: gezeigt, zeichnungVoll: z, eichung: eich, objekte: o.objekte, hinweise: [...veraltet, ...eich.hinweise, ...o.hinweise], einheit: o.einheit, fehler: null };
 }
 
 // ────────────────────────────────────────────────────────────

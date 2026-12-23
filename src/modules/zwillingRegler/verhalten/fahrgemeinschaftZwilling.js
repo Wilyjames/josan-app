@@ -28,7 +28,7 @@ export function fahrgemeinschaftBefund({ weeks = [], fahrgemeinschaften = [], vo
   const planJe = new Map();
   const planAm = (t) => { if (!planJe.has(t)) planJe.set(t, planEintraegeAm(weeks, t)); return planJe.get(t); };
   const zeilen = [];
-  let neu = 0;
+  let neu = 0, problem = 0;   // A4 23.12 : un groupe au statut « Problem » n'est jamais « passt zum Plan »
   const benutzt = new Set();
   for (const fg of (Array.isArray(fahrgemeinschaften) ? fahrgemeinschaften : []).filter((f) => f && imFenster(f.datum) && ["Bestätigt", "Problem"].includes(f.status))) {
     const raus = new Map();
@@ -38,7 +38,13 @@ export function fahrgemeinschaftBefund({ weeks = [], fahrgemeinschaften = [], vo
       const n = (/^Fahrer (.+?) ist nicht mehr/.exec(p.text) || /^(.+?) ist nicht mehr eingeplant/.exec(p.text) || [])[1] || "";
       if (n && !raus.has(norm(n))) raus.set(norm(n), { name: ohneIdAn() && [fg.fahrer, ...(fg.mitfahrer || [])].some((x) => x && !x.name && x.maId === n) ? "eine Person" : n, warum: "nicht mehr eingeplant", fahrer: p.typ === "fahrer_ausgefallen" });
     }
-    if (!raus.size) continue;
+    if (!raus.size) {
+      if (fg.status !== "Problem") continue;
+      problem++;
+      zeilen.push({ key: fg.id || `${fg.datum}|${fg.baustelle}`, tag: kurz(fg.datum), klein: "Problem offen", wer: fg.baustelle || "Fahrgemeinschaft", was: `Fahrer ${nameZeigen(fg.fahrer) || "—"}`,
+        grund: "Problem gemeldet, noch nicht geklärt", warum: ["Der Grund steht unter „Probleme“. Danach die Fahrgemeinschaft wieder aktivieren oder beenden."], ton: "orange", rang: 1 });
+      continue;
+    }
     neu++;
     const alle = [fg.fahrer, ...(fg.mitfahrer || [])].filter(Boolean);
     const bleiben = alle.filter((p) => !raus.has(norm(nameVon(p))));
@@ -65,7 +71,7 @@ export function fahrgemeinschaftBefund({ weeks = [], fahrgemeinschaften = [], vo
   }
   zeilen.sort((a, b) => a.rang - b.rang);
   return {
-    titel: neu ? `${neu} ${neu === 1 ? "Fahrgemeinschaft muss" : "Fahrgemeinschaften müssen"} neu zusammengesetzt werden` : offen.length ? `${km(kmSumme)} sparbar mit ${offen.length} offenen Vorschlägen` : "Alle Fahrgemeinschaften passen zum Plan",
+    titel: neu ? `${neu} ${neu === 1 ? "Fahrgemeinschaft muss" : "Fahrgemeinschaften müssen"} neu zusammengesetzt werden` : problem ? `${problem} ${problem === 1 ? "Fahrgemeinschaft hat ein offenes Problem" : "Fahrgemeinschaften haben ein offenes Problem"}` : offen.length ? `${km(kmSumme)} sparbar mit ${offen.length} ${offen.length === 1 ? "offenen Vorschlag" : "offenen Vorschlägen"}` : "Alle Fahrgemeinschaften passen zum Plan",
     ruhig: !zeilen.length,
     ruhigText: "Alle Fahrgemeinschaften der nächsten 14 Tage passen zum aktuellen Plan",
     sub: "Bei jeder Planänderung und jeder Absage neu gerechnet; die übrigen Mitfahrer werden genannt, der neue Vorschlag nimmt den besten Kompromiss der Kilometer.",

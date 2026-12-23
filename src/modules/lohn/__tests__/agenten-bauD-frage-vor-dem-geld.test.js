@@ -158,7 +158,7 @@ describe("A1-5 · Vorschuss « am 15. abgezogen » — plein montant ET Teilbetr
 
   it("le montant NOMMÉ est celui qui part vraiment — le Teilbetrag quand il y en a un", () => {
     const b = boiteUm(ABZUEGE, "Vom Lohn abziehen?");
-    expect(b).toContain("euro(teil == null ? a.betrag : teil)");
+    expect(b).toContain("euro(teil == null ? offenerRest(a) : teil)");   // RÉÉCRITURE DÉCLARÉE 23.12 (P7) : après une coupe partielle, c'est le RESTE qui part ; `a.betrag` annonçait 800 € pour 500 € retenus
     expect(b).toContain("der Rest bleibt offen.");
   });
 
