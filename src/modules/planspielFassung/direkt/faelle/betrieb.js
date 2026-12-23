@@ -3,10 +3,11 @@
 import { ausfallAb, hausVon, isoAusDe, klein, L, mz, slug } from './hilfe.js'
 import { werktageZwischen } from '../../../planspiel1215/host/plan1222/ablaeufe/zeit.js'
 
-// 7 · le besoin le plus urgent qui nomme une personne connue
+// 7 · le besoin le plus urgent qui nomme une personne connue ; un besoin dont les jours sont passés n'est plus un cas
+const tageVon = (f) => String(f.id).match(/\d{4}-\d{2}-\d{2}/g) || []
 export function fahrzeugBedarf({ K, FW, H }) {
-  const f = H.nachFrist(FW.fakten('fahrzeug_bedarf')).find((x) => H.personAus(x)); if (!f) return null
-  const p = H.personAus(f), t = String(f.id).match(/\d{4}-\d{2}-\d{2}/g) || [], von = t[0] || H.faktTag(f), bis = t[1] || von, { startF: start, de, iso, bauId, maName } = FW
+  const f = H.nachFrist(FW.fakten('fahrzeug_bedarf')).find((x) => H.personAus(x) && (tageVon(x)[1] || tageVon(x)[0] || K.heute) >= K.heute); if (!f) return null
+  const p = H.personAus(f), t = tageVon(f), von = t[0] || H.faktTag(f), bis = t[1] || von, { startF: start, de, iso, bauId, maName } = FW
   const s = von ? H.imPlan(p, von, bis) : H.imPlan(p), bs = (f.daten || {}).baustelle || (H.schicht(s[0]) || {}).baustelle || null, std = H.std(s) || null
   const frei = hausVon(K, 'fuhrpark').filter((o) => o.art === 'fahrzeug' && o.stufe === 'frei')
   return { id: `fahrzeug-bedarf-${slug(bs || maName(p))}`, sorte: 'Fahrzeug benötigt', titel: `${bs || maName(p)}: ein Fahrzeug fehlt${bis ? ` bis ${de(bis)}` : ''}`, was: von ? `Im Plan steht Auto-Bedarf vom ${de(von)} bis ${de(bis)}, zugeordnet ist keines.` : 'Im Plan steht Auto-Bedarf, zugeordnet ist keines.',
