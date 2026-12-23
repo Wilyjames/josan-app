@@ -8,7 +8,7 @@
 // ============================================================
 import { ort, PROFILE } from "../../planspielFassung/geste/vertrag.js";
 import { berlin } from "../../planspielFassung/direkt/kontext.js";
-import { fkt, satz, fristWort, griffWort, gruppeVon, klar, mittelVon, schichtenVon, tageVon, verlustVon, wegTitel, zeitraumVon } from "./worte.js";
+import { fallsWort, fkt, satz, fristWort, gruppeVon, klar, mittelVon, schichtenVon, tageVon, verlustVon, wegTitel, zeitraumVon, zieleVon } from "./worte.js";
 
 export const NICHT = "nicht gelesen";
 const L = (x) => (Array.isArray(x) ? x : []), txt = (x) => (x == null ? "" : String(x)).trim(), eins = (l) => [...new Set(l.filter(Boolean))];
@@ -102,7 +102,7 @@ export function entscheidungAus(f, { jetzt, profil = null, liegtBei = null, kost
     stunden: f.stunden ?? null, profil: wer, profilName: `${PROFIL_NAME[wer] || NICHT}${fuer ? ` (vertritt ${PROFIL_NAME[fuer] || fuer})` : ""}`, meine: !!profil && wer === profil, folgen, folge: folgen.find((x) => SCHLIMM.has(x.zustand)) || folgen[0] || null,
     faelltAus: L(f.rechnung && f.rechnung.ev).filter((x) => x.art === "ausfall" && f.person && String(x.personId) === String(f.personId)).map((x) => ({ name: txt(f.person), id: txt(x.personId), von: x.von, bis: x.bis })),
     wege: wege.sort((a, b) => (b.gerettet ?? -1) - (a.gerettet ?? -1) || a.nr - b.nr), raus, ohneWeg: wege.length ? null : { text: ohne && ohne.text === NICHT ? "Die Wege sind nicht gelesen." : "Die App findet keinen möglichen Weg.", gruende: eins([...L(Array.isArray(ohne) ? ohne : ohne && ohne.gruende).map(fkt), ...raus.map((r) => `${r.titel}: ${r.grund}`)]) },
-    ziel: L(f.gesten).find((g) => g && g.ziel) || null, ziele: [...(txt(f.sorte) === "TÜV abgelaufen" && wege.length ? [{ name: "Anderes Fahrzeug zuordnen", ziel: "/?ort=%2Ffzzuord" }] : []), ...new Map([...L(f.gesten).filter((g) => g && g.ziel), ...griffe].map((g) => ({ ...g, name: griffWort(g.name) })).map((g) => [g.name, g])).values(), ...(L(f.gesten).some((g) => g && g.ziel) || griffe.length || !wege.length ? [] : [/Fahrzeug|TÜV/.test(txt(f.sorte)) ? { name: "Fahrzeug zuordnen", ziel: "/?ort=%2Ffzzuord" } : { name: "Wochenplan öffnen", ziel: "/?ort=%2Fplan" }])].slice(0, 3), weitere: txt(f.weitere) };
+    ziel: L(f.gesten).find((g) => g && g.ziel) || null, ziele: zieleVon(f, griffe, wege.length > 0, wege.length > 0 && wege[0].schichten.some((s) => s.fahrzeug)), vorschlag: fallsWort(f), weitere: txt(f.weitere) };
 }
 
 /**

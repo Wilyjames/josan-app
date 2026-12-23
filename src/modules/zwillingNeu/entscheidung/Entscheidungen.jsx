@@ -13,7 +13,7 @@ const Knopf = ({ art = "sek", children, onClick, ...rest }) => <button type="but
 const Wert = ({ name, wert, klein = "", ruhig = false, zu = false }) => (wert ? <><dt>{tt(name)}</dt><dd data-nicht={wert === NICHT ? "" : undefined} data-zu={zu ? "" : undefined}>{wert === NICHT ? tt(NICHT) : wert}{klein ? <small data-ruhig={ruhig ? "" : undefined}>{klein}</small> : null}</dd></> : null);
 
 /** « 45 Std. gerettet, heute und morgen » : jamais des heures sans leurs jours. */
-const gerettet = (w) => (w.gerettet == null ? tt(NICHT) : `${std(w.gerettet)} ${tt("gerettet")}${w.zeitraum ? `, ${w.zeitraum}` : ""}`);
+const gerettet = (w) => (w.gerettet == null ? `${tt("Gerettete Stunden")}: ${tt(NICHT)}` : `${std(w.gerettet)} ${tt("gerettet")}${w.zeitraum ? `, ${w.zeitraum}` : ""}`);
 
 function Weg({ w, erst, onNehmen, gesagt = "" }) {
   const offen = w.personen.filter((p) => !p.sicher).flatMap((p) => (p.offen.length ? p.offen : ["Zusage"]));
@@ -44,7 +44,7 @@ export function Fall({ e, auf, onAuf, onNehmen, onZiel }) {
       {auf ? (
         <div className="zne-innen" id={id}>
           <p className="zne-satz">{e.was}</p>
-          {erst ? <p className="zne-vorschlag" data-anker="zne.vorschlag"><small>{tt("Vorschlag")}</small><b>{erst.titel}</b><span data-nicht={erst.gerettet == null ? "" : undefined}>{gerettet(erst)}</span></p> : <div className="zne-nicht" data-anker="zne.kein-weg"><b>{tt(e.ohneWeg.text)}</b>
+          {erst ? <p className="zne-vorschlag" data-anker="zne.vorschlag"><small>{tt(e.vorschlag)}</small><b>{erst.titel}</b><span data-nicht={erst.gerettet == null ? "" : undefined}>{gerettet(erst)}</span></p> : <div className="zne-nicht" data-anker="zne.kein-weg"><b>{tt(e.ohneWeg.text)}</b>
             {e.ohneWeg.gruende.length ? <ul>{e.ohneWeg.gruende.map((t) => <li key={t}>{t}</li>)}</ul> : <p>{tt("Warum")}: {tt(NICHT)}</p>}
             <p>{tt("Das hilft jetzt")}: {e.ziele.length ? tt("selbst weitermachen, oder klären mit") : tt("klären mit")} {tt(e.profilName)}.</p></div>}
           {hand ? <p className="zne-satz" data-anker="zne.von-hand">{tt(hand)}</p> : null}
