@@ -105,8 +105,9 @@ async function ziele(wert) {
 }
 
 // Empreintes de l'écran d'aujourd'hui (cea39e9d30), relevées par ce même banc sur la base, UTC et Europe/Berlin
+// LAGE KLAR (23.12, sans clé : défaut signalé par le Chef) : woche, vorwoche, naechste, leer relevées à nouveau, « nicht gemessen » y est devenu la valeur et sa raison ; les quatre autres inchangées.
 const GOLD_AUS = {
-  woche: "599cfcc93c4e25e36dd564bea73b15e9", vorwoche: "48d7bc72b6ba34eca22597c7138a0888", naechste: "73958b49405936bcfd0cf7d7e2256b2a", leer: "31828987855eeb2d6d02b161093c8915",
+  woche: "dd3441bc921063505b11f730f4dfa33c", vorwoche: "a0e83fafd3bb07f5c70734f86b03d1ac", naechste: "7d2547bc438542aa3b6668261a0f42db", leer: "6a84871a37af8d69945391d7e4482ccd",
   beobachter: "40e8480649b0206d41651be37131e027", beobachterDatum: "4bf961ebaf2c3aa81d5f430d8b851596", vorausblick: "af928cb52c9424d4f24f866c16bd0c88", ziele: "c704cdb9652bb993dcdf8176f8446675",
 };
 const SZENEN = {
@@ -192,9 +193,9 @@ describe("AN — les chiffres justes", () => {
     expect(t).toMatch(/\(bis \d+ Tage\)/);
     expect(text(await beobachter(null))).not.toMatch(/\(bis \d+ Tage\)/);
   });
-  it("L8 : aucune semaine de plan → « Noch keine Stunde gemessen. »", async () => {
+  it("L8 : aucune semaine de plan → une phrase, pas sept cases vides (LAGE KLAR 23.12)", async () => {
     const t = text(await ansicht("an", "woche", DIENSTAG, (d) => ({ ...d, weeks: [] })));
-    expect(t).toContain("Noch keine Stunde gemessen.");
+    expect(t).toContain("In diesem Zeitraum ist noch niemand eingeplant."); expect(t).not.toContain("nicht gemessen");
     expect(t).not.toContain("Kein Glied liegt unter seinem Soll.");
   });
   it("L9 : le Beobachter dit sa période (KW de Berlin de la plus ancienne Schicht échue)", async () => {

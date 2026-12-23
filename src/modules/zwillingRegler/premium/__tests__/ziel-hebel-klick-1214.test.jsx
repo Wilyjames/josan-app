@@ -16,6 +16,7 @@ import { createElement as h } from "react";
 import { renderToStaticMarkup as r } from "react-dom/server";
 
 const WURZEL = path.resolve(__dirname, "../../../../..");
+// LAGE KLAR 23.12 : dans la capture, le mot de l'état « nicht gemessen » est devenu « noch ohne Zahl » ; rien d'autre
 const GOLD = JSON.parse(fs.readFileSync(path.join(__dirname, "fixtures/hebel-aus-46145857ee.json"), "utf8"));
 const PROFILE = Object.keys(GOLD);
 const BASIS = { "zwilling:leitstand_voll_1213": "an", "zwilling:premium_ueberall_1213": "an", "zwilling:q1_konzept_1213": "an" };

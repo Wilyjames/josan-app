@@ -31,14 +31,15 @@ export function lageFuenfFragen({ kopf = null, liste = null, glieder = [], hinde
     const g2 = (Array.isArray(glieder) ? glieder : []).find((g) => g && g.nr === 2);
     const geplant = g2 && g2.gemessen ? txt(g2.wert) : "nicht gemessen";
     a.zusichern = { text: ((s) => (typeof art === "string" && art ? `${s}${art}` : ohneQuelle(`${s}Art des Auftrags (fest, Rahmen, angefragt, Hypothese) nicht gelesen`)))(`Geplant: ${geplant} · ${liste.gesamt} ${liste.gesamt === 1 ? "Einsatz" : "Einsätze"} · `), quelle: LAGE };
-    const teile = (Array.isArray(liste.gruppen) ? liste.gruppen : []).map((g) => `${g.gemessen === false ? "nicht gemessen" : g.eintraege.length} ${txt(g.text)}`);
+    const teile = (Array.isArray(liste.gruppen) ? liste.gruppen : []).filter((g) => g.gemessen !== false).map((g) => `${g.eintraege.length} ${txt(g.text)}`);
     if (teile.length) a.zusammen = { text: teile.join(" · "), quelle: LAGE };
     a.hindernis = hindernis
       ? { text: [`Baustelle ${txt(hindernis.ort)}`, txt(hindernis.zeit), `Offene Rolle: ${txt(hindernis.rolle)}`, txt(hindernis.frist)].filter(Boolean).join(" · "), quelle: LAGE }
       : { text: "Kein Hindernis in diesem Umfang", quelle: LAGE };
   }
   if (kopf && kopf.gemessen) a.ergebnis = { text: [txt(kopf.satz), txt(kopf.zahl), txt(kopf.folge)].filter(Boolean).join(" · "), quelle: LAGE };
-  // 4 « Was ändert jede Option ? » : les variantes ne sont calculées que dans le dossier, pas dans la Lage → « nicht gelesen ».
+  // 4 « Was ändert jede Option ? » : les variantes ne sont calculées que dans le dossier — LAGE KLAR 23.12 : dire où, pas « nicht gelesen ».
+  if (gelesen && liste) a.optionen = { text: "Wird gerechnet, sobald du unten bei einem Einsatz „Varianten öffnen“ wählst.", quelle: LAGE };
   return fuenfFragen(a);
 }
 
