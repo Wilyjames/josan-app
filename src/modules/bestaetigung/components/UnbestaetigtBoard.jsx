@@ -163,7 +163,7 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
   //  un ecran blanc. `standProPerson` passe par `zaehlende` -> `weekEinsaetze`,
   //  la MEME lecture que `planEins` juste au-dessus : une semaine absente y est
   //  deja sans danger, donc remonter ne change aucun resultat.
-  const personen = useMemo(() => standProPerson(week, ub.statusMap), [week, ub.statusMap]);
+  const personen = useMemo(() => standProPerson(week, ub.statusMap, abwesend), [week, ub.statusMap, abwesend]);
   const zaehlungPro = useMemo(
     () => new Map(personen.map((p) => [p.schluessel, p])), [personen]);   // audit 10.11 (ln m4 = Urlaub m5) : la garde vit dans `hatGeantwortet` (plus bas, train 25)
   // quelqu'un qui n'est pas déjà attendu ailleurs ce jour-là ; sans cette
@@ -569,7 +569,7 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
   //  mesuree par le lot B (8b659fdcc). Le motif de la REGLE reste ici, ou on
   //  lit le stand ; seuls les crochets ont bouge.
   const stand = {
-    bestaetigt: personen.filter((p) => p.n === p.m).map((p) => p.name),
+    bestaetigt: personen.filter((p) => p.m > 0 && p.n === p.m).map((p) => p.name),
     abgelehnt: personen.filter((p) => p.stati.includes("abgelehnt")).map((p) => p.name),
   };
   const abgelehnteSchichten = planEins.map((e) => ({ e, st: ub.statusMap && ub.statusMap.get(e.id) })).filter((x) => x.st && x.st.st === "abgelehnt"); const amText = (iso) => iso ? new Date(iso).toLocaleString(activeLocale(),   // HOTFIX 10.11.2026 — CHAQUE REFUS DE LA SEMAINE, ET SON GESTE DE CORRECTION : un refus déjà « entschieden » (inscrit en Vertretung) quitte « Wer hat nicht bestätigt » (rueck.js, `abgelehntEntschieden`) et « Rückgängig » ne remet que la situation antérieure — sans cette liste, un homme qui a refusé puis travaillé ne pouvait plus être confirmé
@@ -807,7 +807,7 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
             chacun est une liste longue : elle défile dans sa hauteur standard. */}
         {personen.length > 0 && <div className="ub-personen" data-anker="bestaetigung.personen">{(nurUnbest ? personen.filter((p) => p.n < p.m) : personen).map((p) => (
           <div key={p.schluessel} className="ub-meta">
-            <span className={"bst-pill " + (p.n === p.m ? "gruen" : "rot")}>{p.n}/{p.m}</span>
+            <span className={"bst-pill " + (!p.m ? "blau" : p.n === p.m ? "gruen" : "rot")}>{p.m ? `${p.n}/${p.m}` : tt("abwesend")}</span>
             {" "}{p.name}</div>))}</div>}
         {entschiedene.length ? <div className="ub-hist feed-scroll">
           {entschiedene.map((r) => {
