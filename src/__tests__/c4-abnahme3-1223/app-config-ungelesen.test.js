@@ -60,7 +60,7 @@ describe("app_config non lue", () => {
     const b = await PF.planFolgen(DATEN, { ablage: A, akteMitCheckliste: false, bueroProjekte: null });
     expect(A.rufe.every((a) => a.keineGeburt)).toBe(true); A.rufe.length = 0; expect(b.checkliste.angelegt).toEqual([]); expect(b.ln.angelegt).toEqual([]);
     const lager = { getItem: () => null, setItem: vi.fn(), removeItem: vi.fn() };
-    expect((await PF.planFolgenAufGeraet(DATEN, { ablage: A, wer: "chefin", lager, darf: () => true })).schalterNichtGelesen).toBe(true);
+    expect((await PF.planFolgenAufGeraet(DATEN, { ablage: A, wer: "chefin", lager, darf: () => true, rechteFrist: 1 })).nichtGemessen).toBe(true);   // la raison : planfolger-ohne-schalterkarte-1223 (COORD4)
     expect(A.rufe).toEqual([]); expect(lager.removeItem).not.toHaveBeenCalled();
     let da = false; const wartet = T.automatikWarten().then(() => { da = true; }); await ruhe(); expect(da).toBe(false);
     // une relecture qui tombe encore ne relance rien
