@@ -4607,7 +4607,7 @@ function Dispo(props){const [stammStart,setStammStart]=useState({suche:"",n:0});
   // la garde évite de la redemander à chaque rendu.
   const bilanzGefragt=BILANZ_GEFRAGT;   // AUD-D04-G2-005 : la garde survit au remontage de la vue (useRef se perdait)
   useEffect(()=>{
-    if(!bilanzSichtbar||!Array.isArray(bilanzW.wochen)||!Array.isArray(bilanzFile))return;
+    if(!automatik||!bilanzSichtbar||!Array.isArray(bilanzW.wochen)||!Array.isArray(bilanzFile))return;   // 23.12 · C4-ABNAHME-3 : réglages pas lus = pas de photo ; elle part dès que la carte arrive
     const jetztIso=new Date().toISOString();
     if(!wochenbildFaellig(bilanzW.wochen,{file:bilanzFile,jetzt:jetztIso}))return;
     const schluessel=(wocheVon(jetztIso)||{}).woche||jetztIso.slice(0,10);
@@ -4615,7 +4615,7 @@ function Dispo(props){const [stammStart,setStammStart]=useState({suche:"",n:0});
     bilanzGefragt.current=schluessel;
     bilanzW.vormerken({file:bilanzFile,jetzt:jetztIso,wer:akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||drole,rolle:drole})
       .catch(()=>{/* R3.4 (27.10.2026) : UN essai par semaine civile et par page, même raté (benannte Ausnahme `wochenbild`, Koordinator 28.10) — l'ancien « on réessaie » redemandait la photo à chaque rendu (banc Wächter : 3 POST state:smart-bilanz refusés au boot) */});
-  },[bilanzSichtbar,bilanzW,bilanzFile,drole]);
+  },[bilanzSichtbar,bilanzW,bilanzFile,drole,automatik]);
   // LE TIROIR DE JOSAN (concept V2 §2.1) : ouvert sur l'écran courant.
   const[josanTiroir,setJosanTiroir]=useState(false);
   // Les badges d'avant, sous forme de table : la file a le dernier mot là où

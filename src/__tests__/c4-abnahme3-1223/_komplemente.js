@@ -48,6 +48,14 @@ export const AUTOMATIK_KOMPLEMENTE = Object.freeze({
       "vwSchale=useVerwaltung();useEffect(()=>{if(!vwSchale.standardTypenSicherstellen||!pflegeErlaubt(drole))return;vwSchale.standardTypenSicherstellen().catch(()=>{});},[drole"
     ],
     [
+      "automatik||!bilanzSichtbar||!Array.isArray(bilanzW.wochen)||!Array.isArray(bilanzFile))return;   // 23.12 · C4-ABNAHME-3 : réglages pas lus = pas de photo ; elle part dès que la carte arrive",
+      "bilanzSichtbar||!Array.isArray(bilanzW.wochen)||!Array.isArray(bilanzFile))return;"
+    ],
+    [
+      "le,drole,automatik]);",
+      "le,drole]);"
+    ],
+    [
       "    if(!automatik||!Array.is",
       "    if(!Array.is"
     ],
@@ -296,7 +304,7 @@ export const AUTOMATIK_KOMPLEMENTE = Object.freeze({
       "useEffect(() => {"
     ],
     [
-      ", automatik",
+      "automatik, ",
       ""
     ]
   ],

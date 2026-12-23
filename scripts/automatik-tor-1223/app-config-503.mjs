@@ -34,7 +34,8 @@ for (const drole of PROFILE) {
   });
   const zahl = () => alle.reduce((o, x) => ({ ...o, [x.art]: (o[x.art] || 0) + 1 }), {});
   const rund = async () => { for (const o of ORTE) { await s.geh(o); await p.waitForTimeout(1800); ist.add(new URL(p.url()).pathname); } };
-  neu = Date.now(); await p.reload({ waitUntil: "domcontentloaded" }); await p.waitForSelector("nav", { timeout: 90000 }); await s.ruhig(9000); await rund(); await p.waitForTimeout(6000);
+  const wo = p.url(); await p.goto("about:blank"); await p.waitForTimeout(1500);   // l'ancienne page, qui avait ses clés, est vraiment partie avant de compter
+  alle.length = 0; neu = Date.now(); await p.goto(wo, { waitUntil: "domcontentloaded" }); await p.waitForSelector("nav", { timeout: 90000 }); await s.ruhig(9000); await rund(); await p.waitForTimeout(6000);
   sagen(alle.length === 0, `${drole} ${BREITE} ① 503 beim Start, ${ORTE.length} Schirme: ${JSON.stringify(zahl())}`); [...new Set(alle.map((x) => x.was))].slice(0, 25).forEach((x) => console.log("     ", x));
   alle.length = 0; zu = false; await p.waitForTimeout(25000); const nach = zahl();
   sagen(gelesen > 0, `${drole} ② die Karte kommt ohne Neuladen (${gelesen} Lesungen)`); console.log("      danach geschrieben, am selben Schirm:", JSON.stringify(nach)); await rund(); await p.waitForTimeout(6000); console.log("      nach dem Rundgang:", JSON.stringify(zahl()));

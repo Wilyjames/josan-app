@@ -128,6 +128,12 @@ describe("l'annonce de la carte (le montage dans l'app : scripts/automatik-tor-1
 
 describe("⑥ le texte", () => {
   const lies = (p) => fs.readFileSync(path.join(__dirname, "../..", p), "utf8");
+  it("le passage d'une semaine : la photo du bilan attend la carte et part dès qu'elle arrive", () => {
+    const app = lies("legacy/App.jsx"), i = app.indexOf("const bilanzGefragt="), stueck = app.slice(i, app.indexOf("const[josanTiroir", i));
+    const tor = stueck.indexOf("if(!automatik||!bilanzSichtbar");
+    expect(tor).toBeGreaterThan(0); expect(tor).toBeLessThan(stueck.indexOf("bilanzGefragt.current=schluessel"));   // l'essai de la semaine n'est pas consommé porte fermée
+    expect(stueck).toMatch(/\},\[[^\]]*\bautomatik\]\)/);
+  });
   it("chaque sentinelle de la coque est derrière <AutomatikTor>", () => {
     const app = lies("legacy/App.jsx");
     for (const w of ["MaterialWaechter", "FuhrparkWaechter", "KraftstoffWaechter", "AbwesenheitWaechter", "UebertragVerfallWaechter", "UnterkunftWaechter", "KoordinationWaechter"]) {
@@ -143,6 +149,6 @@ describe("⑥ le texte", () => {
     "modules/statistik/components/StatistikBereich.jsx", "modules/verwaltung/components/VerwaltungBereich.jsx",
     "modules/phasec/PhaseCSchirme.jsx", "modules/projekte/components/KontrolleVorbereiten.jsx",
     "modules/zwillingRegler/vernetzung/ZwillingAuftraege.jsx"])("%s : l'effet demande la porte et repasse avec elle", (p) => {
-    const t = lies(p); expect(t).toMatch(/const automatik = useAutomatikDarf\(\)/); expect(t).toMatch(/if \([^\n]*!automatik\b[^\n]*\) return|if \(automatik\)/); expect(/[[ ]automatik\]\)/.test(t), "Abhängigkeit").toBe(true);
+    const t = lies(p); expect(t).toMatch(/const automatik = useAutomatikDarf\(\)/); expect(t).toMatch(/if \([^\n]*!automatik\b[^\n]*\) return|if \(automatik\)/); expect(/[[ ]automatik(, geladen)?\]\)/.test(t), "Abhängigkeit").toBe(true);
   });
 });
