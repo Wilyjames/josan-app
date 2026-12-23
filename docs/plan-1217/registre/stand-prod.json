@@ -1,6 +1,6 @@
 {
- "am": "2026-12-23T07:59:30.558Z",
- "paket": "index-DsoaV6kr.js",
+ "am": "2026-12-23T08:17:02.149Z",
+ "paket": "index-JrnH5qRO.js",
  "migrationen": [
   "20260717000000",
   "20260717000001",
@@ -1689,7 +1689,9 @@
   "20261223011000",
   "20261223020000",
   "20261223023000",
-  "20261223110000"
+  "20261223110000",
+  "20261223120000",
+  "20261223130000"
  ],
  "schalter": {
   "abschluss:lohnkosten_beim_abschluss": "an",
@@ -4032,44 +4034,9 @@
  },
  "funktionen": [
   {
-   "name": "assistent-ki",
-   "version": 7,
-   "am": "2026-11-11T17:02:03.910Z"
-  },
-  {
-   "name": "notify",
-   "version": 21,
-   "am": "2026-11-11T23:08:33.174Z"
-  },
-  {
    "name": "push-dispatch",
    "version": 15,
    "am": "2026-11-11T17:02:08.000Z"
-  },
-  {
-   "name": "netz-vorschlaege",
-   "version": 15,
-   "am": "2026-12-14T20:15:57.840Z"
-  },
-  {
-   "name": "tagesbericht-anhang-loeschen",
-   "version": 5,
-   "am": "2026-11-28T15:04:02.708Z"
-  },
-  {
-   "name": "ln-mail",
-   "version": 5,
-   "am": "2026-12-12T15:42:26.603Z"
-  },
-  {
-   "name": "admin-accounts",
-   "version": 33,
-   "am": "2026-12-18T14:56:37.524Z"
-  },
-  {
-   "name": "konfig",
-   "version": 19,
-   "am": "2026-11-11T17:02:02.792Z"
   },
   {
    "name": "kartenlink",
@@ -4077,14 +4044,49 @@
    "am": "2026-11-04T11:08:39.936Z"
   },
   {
-   "name": "lexoffice-tankbeleg",
-   "version": 10,
-   "am": "2026-12-14T17:20:18.086Z"
+   "name": "konfig",
+   "version": 19,
+   "am": "2026-11-11T17:02:02.792Z"
+  },
+  {
+   "name": "ln-mail",
+   "version": 5,
+   "am": "2026-12-12T15:42:26.603Z"
   },
   {
    "name": "backfill",
    "version": 35,
    "am": "2026-11-11T23:08:34.320Z"
+  },
+  {
+   "name": "admin-accounts",
+   "version": 33,
+   "am": "2026-12-18T14:56:37.524Z"
+  },
+  {
+   "name": "assistent-ki",
+   "version": 7,
+   "am": "2026-11-11T17:02:03.910Z"
+  },
+  {
+   "name": "tagesbericht-anhang-loeschen",
+   "version": 5,
+   "am": "2026-11-28T15:04:02.708Z"
+  },
+  {
+   "name": "lexoffice-tankbeleg",
+   "version": 10,
+   "am": "2026-12-14T17:20:18.086Z"
+  },
+  {
+   "name": "netz-vorschlaege",
+   "version": 15,
+   "am": "2026-12-14T20:15:57.840Z"
+  },
+  {
+   "name": "notify",
+   "version": 21,
+   "am": "2026-11-11T23:08:33.174Z"
   }
  ]
 }
