@@ -4901,6 +4901,16 @@
     ]
    ]
   },
+  "src/modules/ma-design/FeierabendHeute.jsx": {
+   "lignes": 23,
+   "tranches": [
+    [
+     1,
+     23,
+     "Neuf, lu en entier le 23.12 : le bouton « Feierabend » sur Heute : seulement « Vor Ort » déjà dit, Schicht commencée, semaine lue, jamais en lecture seule ; le clic passe par praesenz (planGesten.js), la même porte que le Plan, un seul envoi à la fois ; déjà dit : l'heure, sans bouton."
+    ]
+   ]
+  },
   "src/modules/ma-design/MaKopfTor.jsx": {
    "lignes": 154,
    "tranches": [
@@ -6518,6 +6528,26 @@
      1,
      41,
      "Store mémoire du reste de Team (team:pastille_vollstaendig_1121) : teamPastilleAn, teamRestSumme (alle non lus non miens, Gruppen max(ungelesen, offen), Sakra bilanz, Brett), teamRestSetzen/teamRestStand/abonnieren/useTeamRest via useSyncExternalStore. Variable module, aucune écriture persistante (l.39 citée dans D1)."
+    ]
+   ]
+  },
+  "src/modules/maHeute/useAnwesen.js": {
+   "lignes": 22,
+   "tranches": [
+    [
+     1,
+     22,
+     "Neuf, lu en entier le 23.12 : relit une fois state:anwesen à l'ouverture de Team et du Check-in ; lecture tombée : la copie du même compte reste ; aucune écriture au magasin."
+    ]
+   ]
+  },
+  "src/modules/maHeute/vorOrtAb.js": {
+   "lignes": 15,
+   "tranches": [
+    [
+     1,
+     15,
+     "Neuf, lu en entier le 23.12 : « Vor Ort » offert à partir de 3 heures avant le début ; plus tôt, la phrase dit l'heure ; heure illisible : jamais « trop tôt » ; pur."
     ]
    ]
   },

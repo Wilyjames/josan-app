@@ -338,6 +338,8 @@ const DYNAMISCHE_STELLEN = [
   // 13.12.2026 (Z1 fusion, Q6 l.166) : q6/weitere.js `setzen(k, v)` / `nehmen(k)` ne reçoivent que PROJEKT_KEY
   //  « zwilling:projekt_vorlage » et NETZ_KEY « zwilling:netz_reiter » (sessionStorage, lus une fois puis ôtés) — lu, sain.
   "modules/zwillingRegler/q6/weitere.js  k",
+  // 23.12 (K11, fix:sitzung_haengt_1223) : LECTURE seule de la session qu'auth-js garde déjà (sb-<projet>-auth-token) ; aucun magasin nouveau.
+  "supabase.js  a.storageKey",
 ];
 
 describe("Le contrôle des clés suit le code, pas une photo", () => {

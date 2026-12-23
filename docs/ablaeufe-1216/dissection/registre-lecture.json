@@ -1596,6 +1596,16 @@
     ]
    ]
   },
+  "src/modules/ln/lnFrischNachUrteil.js": {
+   "lignes": 22,
+   "tranches": [
+    [
+     1,
+     22,
+     "Neuf, lu en entier le 23.12 : après une décision sur un LN, clé fix:ln_frisch_nach_urteil_1222 : AN, l'écran relit state:ln au lieu d'y reposer sa copie d'avant ; relecture tombée ou vide : rien n'est posé ; AUS : comme hier."
+    ]
+   ]
+  },
   "src/modules/ln/lnMonatSperre.js": {
    "lignes": 85,
    "tranches": [
@@ -3028,6 +3038,16 @@
      1,
      40,
      "Garde d'écriture concurrente : fokusMerken/feldGeaendert n'écrivent au blur que si la valeur a changé depuis le focus (évite d'écraser la saisie d'un collègue), nurGeaendert pour « Bearbeiten » d'un Nachtrag ; zahlWort accorde le mot. Technique, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/projekte/handlungsbedarf.js": {
+   "lignes": 39,
+   "tranches": [
+    [
+     1,
+     39,
+     "Neuf, lu en entier le 23.12 : les trois positions les plus pressantes d'un Los et la première facture non payée, sorties mot pour mot d'alarmZentrale.js pour couper un cycle ; sans prognose, le dit ; pur."
     ]
    ]
   },
@@ -7938,6 +7958,16 @@
      464,
      706,
      "G3 lernen_annehmen (l.471) et _ablehnen (l.487). D2 vertretungRpc (l.524) : lesen, plan, fenster_schreiben (l.527), kann_nicht (l.528) ; rangSetzen/geteiltSetzen (l.559/563) passent par stamm_schreiben. Canal Team : kanalVermerken deux essais (l.589, rpc l.594), teamSendenEcht → dispoNachrichtenRepository.senden (l.615, cloche du message direct). Ziele : ziele_schreiben (l.650), messpunkt (l.655), zielbezug (l.665), lectures jauge/auszuege. A+3 stufen_schwaerzen (l.700). Aucun niveau d'autonomie lu, aucun événement émis hors cloche Team. · Relu 23.12 (diff depuis 3ad4ba9ac80) : planLesen passe par vorabRpc (REGEL.LEITUNG) : un profil que le serveur refuserait ne demande pas. Lecture seule."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/ruhigeSignale1223.jsx": {
+   "lignes": 17,
+   "tranches": [
+    [
+     1,
+     17,
+     "Neuf, lu en entier le 23.12 : clé perf:app_tempo_1223 : enveloppe de « Mein Zwilling » qui redessine quand le Worker a compté ; une clé éteinte : l'écran seul ; aucune écriture."
     ]
    ]
   },
