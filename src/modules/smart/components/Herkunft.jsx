@@ -77,7 +77,7 @@ export default function Herkunft({ herkunft, titel = "", onSimulation = null, er
               {herkunft.tabelle ? (<><dt>{tt("Gelesen aus")}</dt><dd data-anker="herkunft.tabelle">{herkunft.tabelle}</dd></>) : null}
               {herkunft.datum ? (<><dt>{tt("Stand")}</dt><dd data-anker="herkunft.datum">{datumZeit(herkunft.datum)}</dd></>) : null}
               {herkunft.filter && herkunft.filter.length ? (
-                <><dt>{tt("Filter")}</dt><dd data-anker="herkunft.filter">{herkunft.filter.map((x) => `${tt(x.feld)}: ${x.wert}`).join(" · ")}</dd></>
+                <><dt>{tt("Filter")}</dt><dd data-anker="herkunft.filter">{herkunft.filter.map((x) => `${tt(x.feld)}: ${x.text || x.wert}`).join(" · ")}</dd></>
               ) : null}
             </dl>
           ) : null}
