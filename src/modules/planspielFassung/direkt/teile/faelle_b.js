@@ -16,6 +16,8 @@ export async function extraLesen(K) {
   ])
   return { entscheidungen, kandidaten, vertretung, todos, FP }
 }
+/** Une fois par passage : la première vague (wellen.js) la commence avant que les maisons soient prêtes. */
+export const extraEinmal = (K) => K.einmal('faelle_b:extra', () => extraLesen(K))
 /** Les cas, l'un après l'autre. `X` : { K, FW, H, E }. */
 export async function faelleBauen(X, liste = [...BETRIEB, ...NACHLAUF, ...BUERO], atmen = null) {
   const faelle = [], nichtGelesen = []
@@ -26,7 +28,7 @@ export const teil = {
   name: 'faelle_b', braucht: ['FW', 'BAU', 'ABL', 'Q', 'WO', 'FUNKNAME', 'VERLAUF', 'MELDTYP'], liefert: ['FAELLE_B'],
   tabellen: ['zwilling_fakten', 'unterkunft_entscheidungen', 'unterkunft_kandidaten', 'zwilling_vertretung', 'app_state#state:fuhrpark', 'app_state#state:koordination', 'schichten', 'schicht_zeilen', 'uhr'],
   async rechne(K) {
-    const E = await extraLesen(K), FW = { ...K.FW, WO: K.WO, FP: E.FP, funktion: K.FUNKNAME }
+    const E = await extraEinmal(K), FW = { ...K.FW, WO: K.WO, FP: E.FP, funktion: K.FUNKNAME }
     return { FAELLE_B: await faelleBauen({ K, FW, H: hilfen(K, FW), E }, undefined, () => new Promise((r) => setTimeout(r, 0))) }
   },
 }

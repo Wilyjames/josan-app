@@ -39,7 +39,8 @@ import { NICHT_SICHTBAR } from '../rechte.js'
 export const teil = {
   name: 'stunde', braucht: ['Q', 'STUNDE', 'CONF2', 'WA', 'BAU', 'FILES'], gern: ['PROFIL15', 'MOTTEIL2', 'LEIT'], liefert: ['STUNDEOUT'],
   tabellen: ['uhr'],   // le jour et la semaine ; plan, confirmations, Durchführung, LN passent par Q, STUNDE et BAU
-  async rechne(K) {
+  // `welle` (wellen.js, première vague) : la semaine en cours ; les autres semaines gardent leurs nombres jusqu'au passage entier, et la page le dit
+  async rechne(K, { alt = null, welle = false } = {}) {
     const [B, EF, D, W, LO, { DROLE_LABEL }] = await Promise.all([import('../../../planspiel1215/host/plan1222/stunde/stand.js'), import('../../../../lib/einFenster1222.js'), import('../../../planspiel1215/host/plan1222/profile/daten.js'),
       import('../../../../lib/woche.js'), import('../../../../lib/schichtKern.js'), import('../../../../lib/roles.js')])
     const { STUNDE, BAU, Q } = K, S = STUNDE, jetzt = new Date(K.jetzt), f = K.FILES[K.profil] || K.FILES.chefin || {}
@@ -57,10 +58,11 @@ export const teil = {
     // le Leitstand ne connaît que la prochaine semaine : la suivante est la « prochaine » d'un jour plus tard (un plan à venir ne dépend pas du jour)
     const stand = (montag, i) => { EF._uhrSetzen(() => jetzt)
       try { const s = B.standBauen({ daten: Q.leitstand, faelle: f.faelle, faelleAm: f.am, regelStand: f.regelStand, bestaetigungen: true, wirdGelesen: [], heute: i > 1 ? plus(K.heute, 7 * (i - 1)) : K.heute, jetzt, zeitraum: lage(montag, i), conf2: K.CONF2, wa: K.WA }); return s && s.fenster && s.fenster.montag === montag ? s : null } finally { EF._uhrSetzen(null) } }
-    const wochen = []
+    const wochen = [], vorher = welle && alt && alt.STUNDEOUT && Array.isArray(alt.STUNDEOUT.wochen) ? alt.STUNDEOUT.wochen : null
     for (let i = -VOR; i <= NACH; i += 1) {
       const m = plus(K.montag, 7 * i)
       if (i === 0 && S.fenster.montag === m) { wochen.push(wocheZeile(m, S)); continue }
+      const w0 = vorher && vorher.find((w) => w.montag === de(m)); if (w0) { wochen.push(w0); continue }
       if (gefallen.has(m)) { wochen.push(ohnePlan(m, 'Wochenplan nicht gelesen.')); continue }
       if (!da.has(m)) { wochen.push(ohnePlan(m, i > 0 ? 'Noch kein Wochenplan in der App.' : 'Kein Wochenplan in der App.')); continue }
       await new Promise((ok) => setTimeout(ok, 0)); const s = stand(m, i)   // l'écran respire entre deux semaines

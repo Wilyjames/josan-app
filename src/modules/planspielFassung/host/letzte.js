@@ -14,11 +14,14 @@ export async function packen(text) {
   let t = ''; for (let i = 0; i < b.length; i += 32768) t += String.fromCharCode.apply(null, b.subarray(i, i + 32768))
   return btoa(t)
 }
+/** L'inverse : le texte JSON. */
+export async function auspacken(b64) { return new Response(new Blob([Uint8Array.from(atob(b64), (c) => c.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text() }
 /** → { holen, ablegen } pour une page ouverte. Rien ici ne gêne la page : un échec rend null, ou n'est pas rangé. */
 export function letzteNeu(sb, { code = codeHolen, abstandMs = 300000, jetzt = () => Date.now() } = {}) {
   let c = null, ab = null, am = -Infinity; const fassung = () => (c = c || code().catch(() => null))
   return {
-    async holen() { const f = await fassung(); if (!f) return null; const l = await letzteLesung(sb, f, [...BLOECKE]); return l && l.teile ? { ...l.teile, gelesen: l.gelesen } : null },
+    /** `ich` : le profil connecté. La lecture rangée porte celui de la personne qui l'a rangée ; il est remplacé avant que la page la voie. */
+    async holen(ich) { const f = await fassung(); if (!f) return null; const l = await letzteLesung(sb, f, [...BLOECKE]); if (!l || !l.teile) return null; const d3 = JSON.parse(await auspacken(l.teile.d3)); return { ...l.teile, d3: JSON.stringify({ ...d3, profil: { ...d3.profil, ich } }), gelesen: l.gelesen } },
     /** `x` : { gelesen, d1, d2, d3 (textes), nichtGelesen }. Un passage troué n'est jamais rangé ; au plus un toutes les 5 minutes. */
     async ablegen(x) {
       if (x.nichtGelesen.length || jetzt() - am < abstandMs) return null

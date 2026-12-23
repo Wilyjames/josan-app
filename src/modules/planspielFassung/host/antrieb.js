@@ -1,16 +1,19 @@
 // ============================================================
 //  PLANSPIEL-FASSUNG · HÔTE — DES PASSAGES À LA PAGE. Le moteur est celui du direct (direkt/dauerlauf.js) : jamais deux passages à la fois,
 //  seulement les Teile touchés, relecture de ce qui a échoué, nouveau jour = tout. Ici, ce qui sort d'un passage :
-//   · tout d'un coup, à sa fin : la page ne mélange jamais un bloc neuf avec un bloc d'avant ;
+//   · deux vagues (direkt/wellen.js) : d'abord ce que la page montre tout de suite, le reste nommé « wird nachgerechnet » avec son heure ; puis le passage entier ;
 //   · la dernière bonne valeur de ce qui n'est plus lu reste, nommée et AVEC son heure (sagen.js) ;
 //   · deux exceptions : une passation (Teil « dran ») et le chemin d'un changement (Teil « wege ») partent dès qu'ils sont lus ;
 //   · une lecture tombée que l'app a remplacée en silence par la copie de l'appareil est nommée (lib/leseFehler.js).
 // ============================================================
 import { dauerlaufNeu } from '../direkt/dauerlauf.js'
+import { mitEilweg } from '../direkt/eilweg.js'
+import { ersteWelle, eiligAlles, nachgerechnet } from '../direkt/wellen.js'
 import { autopilotLesungNeu, AUTOPILOT_BRAUCHT } from '../direkt/autopilotLesung.js'
 import { spaeter } from '../direkt/ressourcen.js'
 import { sagen } from './sagen.js'
 import { ALLES } from './horchen.js'
+import { iso } from './protokoll.js'
 
 /**
  * @param o.teile      () => Promise<{ teile, fehler }>      (lauf.js alleTeile)
@@ -26,8 +29,8 @@ export function antriebNeu({ teile, kontext, gib, gibDran = () => {}, gibWege = 
   let lebt = true, D = null, holt = null, T = [], jetzt = null, stand = null, gesagt = '', lesung = null, langsam = false, namen = new Set()
   const gut = new Map(), zustand = new Map(), wann = new Map()   // gut : nom → dernière bonne valeur ; zustand : Teil → dernier état ; wann : Teil → dernière vraie lecture
   const ruf = (f, x) => { try { f(x) } catch (e) { console.error(e) } }
-  // la durée de chaque Teil, dans les mesures du navigateur (Performance › « psf: ») : aucune donnée, seulement un nom et des ms
-  const messen = (e) => { if (e.ms > 0) try { const n = performance.now(); performance.measure('psf:' + e.name, { start: Math.max(0, n - e.ms), end: n, detail: { stau: e.stau || 0 } }) } catch { /* ancien navigateur */ } }
+  // la durée de chaque Teil, dans les mesures du navigateur (Performance › « psf: », « psf1: » pour la première vague) : aucune donnée, seulement un nom et des ms
+  const messen = (e, vor = 'psf:') => { if (e.ms > 0) try { const n = performance.now(); performance.measure(vor + e.name, { start: Math.max(0, n - e.ms), end: n, detail: { stau: e.stau || 0 } }) } catch { /* ancien navigateur */ } }
   const melde = (e, t) => {
     messen(e)
     if (!lebt || e.zustand === 'abgebrochen' || (e.zustand === 'behalten' && zustand.has(e.name))) return
@@ -39,20 +42,22 @@ export function antriebNeu({ teile, kontext, gib, gibDran = () => {}, gibWege = 
   }
   const fertig = (s) => {
     if (!lebt) return
+    if (s.eil) for (const t of T) for (const w of t.liefert) if (s.K.werte.has(w)) { gut.set(w, s.K.werte.get(w)); wann.set(t.name, s.K.zeiten.get(w) ?? wann.get(t.name)) }
     const ng = sagen([...zustand.values()], T, wann, gut.get('RECHTE') || null, gut.get('QSTAND') || []); if (s.gescheitert) ng.unshift({ was: 'Neue Daten' })
+    if (s.offen) for (const x of nachgerechnet(s.offen, T, s.K)) if (!ng.some((y) => y.was === x.was)) ng.push({ was: x.was, grund: x.grund, ...(x.ausser ? { ausser: x.ausser } : {}), ...(x.gelesen != null ? { stand: iso(x.gelesen) } : {}) })   // la deuxième vague les apporte
     const L = lesung ? lesung(s.K || null) : null
     for (const w of (L && L.fehlt) || []) if (!Object.values(AUTOPILOT_BRAUCHT).includes(w) && !ng.some((x) => x.was === w)) ng.push({ was: w, grund: 'keine Antwort vom Server' })
     // pour qui cherche la cause (console) : chaque racine une fois, tant qu'elle ne change pas
     const w = [...zustand.values()].filter((e) => e.zustand === 'fehler' || e.zustand === 'gesperrt').map((e) => `${e.name}: ${e.grund}`).join(' | '); if (w !== gesagt) { gesagt = w; if (w) console.warn('[planspiel-fassung] nicht gelesen: ' + w) }
     // un passage qui n'a rien lu n'a pas d'heure à lui : celle d'avant reste
     stand = { gelesen: s.gescheitert ? (stand ? stand.gelesen : null) : s.gelesen, werte: gut, nichtGelesen: ng, lesung: L }
-    ruf(gib, stand); arbeitet(false)
+    const n0 = performance.now(); ruf(gib, stand); messen({ name: 'senden', ms: performance.now() - n0 }, s.eil ? 'psf1:' : 'psf:'); arbeitet(false)
     if (langsam && namen.size) { const n = spaeter([...namen]); namen = new Set(); if (n.length) D.geaendert(n) }   // les Teile lents suivent, une fois
   }
   const da = () => (holt = holt || (async () => {
     const a = await teile(); T = a.teile; for (const f of a.fehler || []) console.error('[planspiel-fassung] ' + f)
     lesung = autopilotLesungNeu(T, leseFehler); langsam = T.some((t) => t.tabellen.some((x) => x.startsWith('spaeter:')))
-    if (lebt) D = dauerlaufNeu({ ruheMs: 0, ...dauer, teile: T, melde, fertig, kontext: async (alt) => { arbeitet(true); jetzt = await kontext(alt); return jetzt } })
+    if (lebt) D = mitEilweg({ ruheMs: 0, eil: (o) => ersteWelle({ ...o, melde: (e) => messen(e, 'psf1:') }), istEilig: eiligAlles, ...dauer, teile: T, melde, fertig, kontextEil: kontext, kontext: async (alt) => { arbeitet(true); jetzt = await kontext(alt); return jetzt } }, dauerlaufNeu)
   })().catch((e) => { holt = null; throw e }))
   return {
     /** Tout relire (défaut), ou seulement ce que ces tables touchent. */

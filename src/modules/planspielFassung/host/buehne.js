@@ -59,7 +59,7 @@ export function buehneNeu({ antrieb, horcher, letzte: ablage = null, ursprung, w
     // une ville déjà connue s'affiche d'abord, puis on relit : les deux ensemble se gênent (un seul fil)
     if (letzte) { if (erstT !== null) abbrechen(erstT); erstT = planen(lesen, ERST_BILD_MS) } else A.wecken()
     if (letzte || !ablage || !siehtBetraege(ich.k)) return
-    try { const l = await ablage.holen(); if (lebt && l && l.gelesen && BLOECKE.every((k) => l[k])) { letzte = { ...l, quelle: 'letzte', nichtGelesen: l.nichtGelesen || [] }; if (!jetzt) { if (bild.grund === 'daten') setz({ phase: 'laden', grund: null }); senden(letzte) } } } catch (e) { console.warn('[planspiel-fassung] letzte Lesung nicht da', e) }
+    try { const l = await ablage.holen(ich); if (lebt && l && l.gelesen && BLOECKE.every((k) => l[k])) { letzte = { ...l, quelle: 'letzte', nichtGelesen: l.nichtGelesen || [] }; if (!jetzt) { if (bild.grund === 'daten') setz({ phase: 'laden', grund: null }); senden(letzte) } } } catch (e) { console.warn('[planspiel-fassung] letzte Lesung nicht da', e) }
   }
   return {
     los, bild: () => bild,

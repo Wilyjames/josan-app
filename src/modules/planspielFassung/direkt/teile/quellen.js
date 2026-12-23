@@ -59,10 +59,11 @@ export const teil = {
   // l'heure de la lecture n'est pas un changement ; la porte de confirmation et la Durchführung, posées dans l'app, en sont un
   egal: ['Q.leitstand.stand', 'Q.leitstand.messung.seit', 'Q.leitstand.soll.gelesen_am', 'Q.meinZwilling.schlange.gelesen_am', 'Q.soll.gelesen_am', 'Q.verteilung.gelesenAm'],
   spur: (K) => K.quellenSpur || '',
-  async rechne(K, { geaendert = null, alt = null } = {}) {
+  // `welle` (wellen.js, première vague) : le Leitstand seul, il porte le plan ; les autres sources gardent leur réponse jusqu'au passage entier, qui suit
+  async rechne(K, { geaendert = null, alt = null, welle = false } = {}) {
     const [{ quellenLesen }, I, w] = await Promise.all([import('../../../planspiel1215/host/quellen.js'), import('../../../planspiel1215/host/innen.js'), leserOhneSchreiben(K)])
     // après un changement : seulement les sources qui en dépendent, et celles qui n'étaient pas lues ; les autres gardent leur réponse
-    const nur = alt ? zuLesen(Object.keys(w.leser), geaendert, alt.QSTAND.filter((x) => x.zustand !== 'kein_recht' && x.zustand !== 'aus').map((x) => (x.quelle === 'durchfuehrung' ? 'leitstand' : x.quelle))) : null, neu = nur ? Object.fromEntries(nur.map((n) => [n, w.leser[n]])) : w.leser
+    const nur = alt ? zuLesen(Object.keys(w.leser), geaendert, alt.QSTAND.filter((x) => x.zustand !== 'kein_recht' && x.zustand !== 'aus').map((x) => (x.quelle === 'durchfuehrung' ? 'leitstand' : x.quelle)))?.filter((n) => !welle || n === 'leitstand') ?? null : null, neu = nur ? Object.fromEntries(nur.map((n) => [n, w.leser[n]])) : w.leser
     // la porte de confirmation d'abord en place : sans elle « bestätigt » se calcule faux ; elle tombe, le reste se lit quand même
     const [Q1, tor, ST] = await Promise.all([quellenLesen({ profil: K.profil, heute: K.heute, leser: neu }), torLaden(K).then((t) => t, (e) => ({ e })), !nur || geaendert.some((y) => trifft(STAMM[0], y)) || !alt.ST.mitarbeiter ? I.innenStammdatenLesen() : alt.ST])
     const Q = nur ? { ...alt.Q, ...Q1 } : Q1

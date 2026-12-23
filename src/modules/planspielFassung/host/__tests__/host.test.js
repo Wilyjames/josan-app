@@ -76,6 +76,10 @@ describe('letzte Lesung', () => {
     let t = 0; const rpc = vi.fn(async () => ({ data: { ok: true } })), l = letzteNeu({ rpc }, { code: async () => '0a1b2c3d', jetzt: () => t }); await l.ablegen({ ...x, nichtGelesen: [{ was: 'q' }] }); expect(rpc).not.toHaveBeenCalled(); await l.ablegen(x); await l.ablegen({ ...x, gelesen: 9 }); expect(rpc).toHaveBeenCalledTimes(1); const a = rpc.mock.calls[0][1]; expect(a.p_fassung).toBe('0a1b2c3d'); expect(zlib.inflateRawSync(Buffer.from(a.p_teile.d1, 'base64')).toString('utf8')).toBe(x.d1); t = 300000; await l.ablegen({ ...x, gelesen: 400000 }); expect(rpc).toHaveBeenCalledTimes(2)
     expect(await letzteNeu({}, { code: async () => { throw new Error('x') } }).holen()).toBe(null)
   })
+  it('eine abgelegte Lesung trägt das Profil dessen, der sie ablegte: ersetzt durch das eigene, bevor die Seite sie sieht', async () => {
+    const pack = (o) => zlib.deflateRawSync(Buffer.from(JSON.stringify(o))).toString('base64'), zeilen = [['d1', { a: 1 }], ['d2', { b: 2 }], ['d3', { kern: 'ä', profil: { liste: [1], ich: { k: 'gf' } } }]].map(([teil, o]) => ({ teil, inhalt: pack(o), hinterlegt_am: '2026-01-05T06:00:00Z' })), q = { select: () => q, eq: () => q, in: async () => ({ data: zeilen, error: null }) }
+    const l = await letzteNeu({ from: () => q }, { code: async () => '0a1b2c3d' }).holen({ k: 'ad' }); expect(JSON.parse(l.d3)).toEqual({ kern: 'ä', profil: { liste: [1], ich: { k: 'ad' } } }); expect(l.d1).toBe(zeilen[0].inhalt); expect(l.gelesen).toBe(Date.parse('2026-01-05T06:00:00Z'))
+  })
   it('Code der Seite: nur aus echtem JSON (die App als Ersatzseite zählt nicht)', async () => { const r = (typ, j) => async () => ({ ok: true, headers: { get: () => typ }, json: async () => j }); expect(await codeHolen(r('application/json', { code: '0a1b2c3d' }))).toBe('0a1b2c3d'); expect(await codeHolen(r('text/html', {}))).toBe(null); expect(await codeHolen(r('application/json', { code: '<x>' }))).toBe(null) })
 })
 
@@ -116,7 +120,7 @@ describe('bühne', () => {
     W.pass(voll(2), 60000, [{ was: 'Motoren' }]); const t = W.art('stand').at(-1); expect(Object.keys(t).filter((k) => /^d\d$/.test(k))).toEqual(['d1']); expect(t.nichtGelesen).toEqual([{ was: 'Motoren' }]); W.B.stop(); expect(W.H.stop).toHaveBeenCalled(); expect(vi.getTimerCount()).toBe(0)
   })
   it('ohne Recht auf Beträge: kein Betrag verlässt den Host, und die Lesung der Geschäftsführung wird nicht einmal geholt', async () => {
-    const W = welt({ letzte: L, k: 'ad' }); await W.B.los(); expect(W.holen).not.toHaveBeenCalled(); W.von('bereit'); expect(W.art('stand')).toEqual([]); W.pass(voll(), 5); expect(W.ablegen).not.toHaveBeenCalled(); expect(W.art('stand')).toHaveLength(1); expect(JSON.stringify(W.post)).not.toMatch(/1\.250/); expect(W.art('stand')[0].d1).toContain('••• €'); W.B.stop()
+    const W = welt({ letzte: L, k: 'tl' }); await W.B.los(); expect(W.holen).not.toHaveBeenCalled(); W.von('bereit'); expect(W.art('stand')).toEqual([]); W.pass(voll(), 5); expect(W.ablegen).not.toHaveBeenCalled(); expect(W.art('stand')).toHaveLength(1); expect(JSON.stringify(W.post)).not.toMatch(/1\.250/); expect(W.art('stand')[0].d1).toContain('••• €'); W.B.stop()
     const G = welt({ letzte: null }); await G.B.los(); G.von('bereit'); expect(G.art('stand')).toEqual([]); G.B.stop()   // dasselbe Konto, anderes Profil: nichts von vorher
   })
   it('fehlt etwas Nötiges: nichts gesendet, gesagt ; der nächste gute Durchgang öffnet doch ; fehlt es später, bleibt der Stand und nennt es', async () => {
