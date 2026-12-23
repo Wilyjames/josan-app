@@ -47,9 +47,9 @@ export const teil = {
   sagtSelbst: true,   // chaque nombre non lu y vaut null, et `nichtGelesen` porte la raison
   name: 'signale', braucht: [], liefert: ['SIGNALE'], tabellen: ['zwilling_fakten', 'notifications'],
   async rechne(K) {
-    const [SP, S117, K1, K7] = await Promise.all([import('../../../signale1216/signalPlan.js'), import('../../../planspiel1215/host/plan1222/simkern/signale117.js'), import('../../../planspiel1215/lesen/ablaeufeV2_1216.gen.json'), import('../../../planspiel1215/host/plan1222/ablaeufe/katalog700.js')])
+    const [{ katalogLesbar }, SP, S117, K1, K7] = await Promise.all([import('../ablaufNamen.js'), import('../../../signale1216/signalPlan.js'), import('../../../planspiel1215/host/plan1222/simkern/signale117.js'), import('../../../planspiel1215/lesen/ablaeufeV2_1216.gen.json'), import('../../../planspiel1215/host/plan1222/ablaeufe/katalog700.js')])
     let zahlen = null, grund = null
     try { const { data, error } = await K.sb.rpc('planspiel_signale_zahlen', {}); if (error) grund = nichtLesbar(error); else if (data && data.faelle && data.meldungen) zahlen = data; else grund = 'nicht gelesen' } catch (e) { grund = nichtLesbar(e) }
-    return { SIGNALE: signaleBauen({ zahlen, grund, SP, WIRKUNG: S117.WIRKUNG_117, K1216: K1.default || K1, KH: K7.katalogHeute(), heute: K.heute, kw: K.kw, jetzt: K.jetzt }) }
+    return { SIGNALE: signaleBauen({ zahlen, grund, SP, WIRKUNG: S117.WIRKUNG_117, K1216: katalogLesbar(K1.default || K1), KH: katalogLesbar(K7.katalogHeute()), heute: K.heute, kw: K.kw, jetzt: K.jetzt }) }
   },
 }

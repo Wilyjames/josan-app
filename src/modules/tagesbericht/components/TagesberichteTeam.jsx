@@ -47,6 +47,8 @@ import { tagesberichtDialogAn } from "../schalter.js";
 import { tagesberichtZieleAn } from "../schalter.js";
 import ZieleTeam from "./ZieleTeam.jsx";
 import { faul } from "../../../components/FaulerBildschirm.jsx"; import { useNetzReiter } from "../../zwillingRegler/q6/netzReiter.js"; import { ablaufReiterNeu } from "../../zwillingRegler/ablaeufeNeu/schalter.js";   /* HF-TEXTE Abläufe neu (14.12) : « Entscheidungen & Abläufe » (AUS : l'objet d'hier) */   // Z1 · Q6 l.166 (13.12)
+import { nachPlanspielAn } from "../../zwillingNeu/ablaeufe/schalter.js";   // Z4 (23.12) : clé zwilling:nach_planspiel_1223 (AUS : jamais monté, l'onglet d'hier)
+const AblaeufeNachPlanspiel = faul(() => import("../../zwillingNeu/ablaeufe/AblaeufeHost.jsx"));
 const AblaufVerwaltung = faul(() => import("./AblaufVerwaltung.jsx")); export const ablaufVorladen = () => AblaufVerwaltung.vorladen(); const ablaufVorlauf = () => { ablaufVorladen().catch(() => {}); };   // échec : le clic passe par faul (Grenze, rechargement)   // Z1 Q11 (13.12) : l'onglet « Abläufe » (clé tagesbericht:ablauf, jamais la première vue : Cockpit) dans SON morceau — plus de la moitié du Tagesbericht (réseau, régleur, simulations) ; chargé au premier clic sur l'onglet, aucun préchargement ; même écran une fois chargé ; `ablaufVorladen` : survol/focus de l'onglet (intention, jamais au démarrage) et bancs de rendu synchrone
 // E4 (25.11.2026) : les Zielgespräche sous l'onglet « Ziele », SEULEMENT sous la clé tagesbericht:zielgespraech.
 import { tagesberichtZielgespraechAn } from "../schalter.js";
@@ -446,7 +448,7 @@ export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpi
       {reiter === "ziele" ? <LageAus lage={zieleLage(lagen.ziele)} /> : null}
       {reiter === "vorschlaege" ? <LageAus lage={lernenLage(lagen.vorschlaege)} /> : null}
       {reiter === "stamm" ? <StammLage heute={heute} /> : null}
-      {reiter === "ablauf" ? <LageAus lage={ablaufLage(lagen.ablauf)} /> : null}
+      {reiter === "ablauf" && !nachPlanspielAn() ? <LageAus lage={ablaufLage(lagen.ablauf)} /> : null}
       {zeigeNavi ? periodeNavi : null}
       <>
         {reiter === "cockpit" ? <>{heuteKarte}{dialogAn() ? <>{nurLesenHier("cockpit") ? <p className="tb-nur-lesen-zeile"><NurLesenMarke /></p> : null}<OffenePunkte namen={namen} onTagOeffnen={onTagOeffnen} /></> : null}
@@ -466,7 +468,7 @@ export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpi
         {reiter === "vorschlaege" ? <LernVorschlaege heute={heute} namen={namen} onLage={melden.vorschlaege} /> : null}
         {reiter === "vertretung" ? <><Vertretungsplan heute={heute} namen={namen} onLage={melden.vertretung} />{designAn() && uebergabeAnSicher() ? <UebergabeLeitung namen={namen} /> : null}</> : null}
         {reiter === "ziele" ? <><ZieleTeam heute={heute} namen={namen} onLage={melden.ziele} />{zielgespraechAn() ? <ZielgespraecheTeam heute={heute} namen={namen} /> : null}</> : null}
-        {reiter === "ablauf" ? <AblaufVerwaltung heute={heute} {...(ablaufProps || {})} onLage={melden.ablauf} /> : null}
+        {reiter === "ablauf" ? nachPlanspielAn() ? <AblaeufeNachPlanspiel heute={heute} weiteres={() => <AblaufVerwaltung heute={heute} {...(ablaufProps || {})} onLage={melden.ablauf} />} /> : <AblaufVerwaltung heute={heute} {...(ablaufProps || {})} onLage={melden.ablauf} /> : null}
       </>
       <style data-anker="digzw.stil">{DIGZW_CSS}</style>
     </div>
@@ -541,7 +543,7 @@ export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpi
           ? <><Vertretungsplan heute={heute} namen={namen} /><UebergabeLeitung namen={namen} /></>
           : <Vertretungsplan heute={heute} namen={namen} />)}
         {reiter === "ziele" && <ZieleTeam heute={heute} namen={namen} />}
-        {reiter === "ablauf" && <AblaufVerwaltung heute={heute} />}
+        {reiter === "ablauf" && (nachPlanspielAn() ? <AblaeufeNachPlanspiel heute={heute} weiteres={() => <AblaufVerwaltung heute={heute} />} /> : <AblaufVerwaltung heute={heute} />)}
         {reiter === "ziele" && zielgespraechAn() && <ZielgespraecheTeam heute={heute} namen={namen} />}
       </div>)}
       {/* Design lot 7 (n° 2) : le Leitsatz EN BAS, une fois, AUSSI sous la bande (elle porte la phrase du Ressort) ;
