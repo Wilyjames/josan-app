@@ -9,7 +9,8 @@ import { innenLesen } from '../../../planspiel1215/host/innen.js'
 import { basis, HEUTE } from '../../../planspiel1215/lesen/innen/modell1222/__tests__/_szene.js'
 import { innenViele } from '../innenViele.js'
 import { kontextNeu } from '../kontext.js'
-import { teil, zuerst } from '../teile/einzel.js'
+import { halten, offenLassen, teil, zuerst } from '../teile/einzel.js'
+import { lochIn } from '../hilfe/luecke.js'
 
 const ohneUhr = (x) => JSON.parse(JSON.stringify(x, (k, v) => (['gelesenAm', 'quellenAm', 'gelesen', 'seit'].includes(k) ? undefined : v)))
 // comme en vrai : les états viennent de la lecture, pas de la scène
@@ -42,6 +43,12 @@ describe('planspielFassung · direkt · einzel', () => {
   }, 60000)
   it('ohne Stammdaten ist der Teil ein Fehler mit Grund, keine leere Stadt', async () => {
     await expect(teil.rechne(K({ mitarbeiter: [] }))).rejects.toThrow(/Baustellen: nicht gelesen/); await expect(teil.rechne(K({ baustellen: [] }))).rejects.toThrow(/Mitarbeiter: nicht gelesen/)
+  })
+  it('eine Quelle fällt beim ersten Öffnen: nur ihre Seite sagt „nicht gelesen“, mit ihren Räumen und ohne eine einzige Zahl; die andere bleibt frisch', () => {
+    const achse = { stufen: [{ id: 'a', name: 'A' }] }, aus = { bs: { x: { achse, objekte: [1] } }, ma: { m0: { achse, objekte: [1] }, m1: { fehler: 'x' } } }
+    const n = offenLassen({ keys: ['state:msgs'], aus }); expect(Object.keys(n)).toEqual(['luecke', 'ma']); expect(n.ma).toEqual({ m0: { fehler: 'Nachrichten: nicht gelesen', raeume: achse }, m1: { fehler: 'Nachrichten: nicht gelesen', raeume: achse } })
+    expect(n.luecke).toEqual({ ma: { fehlt: ['Nachrichten'], seit: null } }); expect(lochIn({ ...aus, ...n })).toEqual(['Nachrichten'])
+    const { heute } = kontextNeu({ jetzt: Date.parse(HEUTE + 'T09:00:00Z') }); expect(halten({ keys: ['state:msgs'], davor: { wert: { ...aus, ...n }, gelesen: Date.parse(HEUTE + 'T09:00:00Z') }, heute })).toBe(null)   // beim nächsten Durchgang ist „nicht gelesen“ kein guter Stand von vorhin
   })
   it('zuerst, was die Karte diese Woche zeigt', () => {
     const l = [{ id: 'a' }, { id: 'b' }, { id: 'c' }], s = [{ datum: '2026-12-21', baustelle: 'c' }, { datum: '2026-12-28', baustelle: 'b' }]
