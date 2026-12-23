@@ -77,3 +77,36 @@ Les profils un par un sur tous les écrans, les largeurs, la vitesse.
 ## Questions tranchées le 23.12 (DECISIONS-1223.md)
 
 Les six questions ont leur réponse. Faites : lignes 45 à 49. Le prorata attend ses nombres : `prets/A3-PRORATA-ZAHLEN.sql`, à jouer par COORD2.
+
+## INFO-STANDARD (ordre du Chef, 23.12.) : la première vue de quatre écrans
+
+Clé `personal:lage_zuerst_1223`, livrée AUS. Fiche : `docs/schalter/personal-lage-zuerst-1223.md`. Banc, personnes inventées, clés de production.
+
+**Avant :** aucune phrase de situation. La même cause (un Nachweis périmé) était dans quatre listes de l'écran Dokumente. **Après :** la situation en une phrase, puis au plus cinq causes, la plus pressée d'abord.
+
+### Dix lignes, les sept réponses comptées (à la lecture)
+Les lignes d'avant sont celles qui portaient le même fait, sur le même écran. « Woher » et « Warum » s'ouvrent au toucher.
+
+| Fait | Avant | Après |
+|---|---|---|
+| Nachweis périmé, 10 Schichten | 4 (quoi, qui, depuis quand, geste) | 7 |
+| Nachweis qui expire avant une Schicht | 4 | 7 |
+| Nachweis périmé, aucune Schicht touchée | 4 | 7 |
+| Pièce cachée à QM | 2 | 7, et la phrase dit qu'elle est cachée |
+| Absent encore dans le plan | 2 (qui, quand) | 7 |
+| Krankmeldungen sans AU | 4 | 7 |
+| Demande sans réponse, avec Schichten | 3 | 7 |
+| Demande sans réponse, sans Schicht | 3 | 7 |
+| Comptes sans droit inscrit | 2 (24 lignes « nicht erfasst ») | 7, une seule ligne |
+| Personnes du plan sans e-mail | 1 | 7 |
+
+### Les autres preuves
+| Règle | Résultat |
+|---|---|
+| Nombre = liste ouverte | égal sur les 8 listes des 4 écrans, et exigé par le test pour toute ligne |
+| Clics jusqu'au geste, depuis l'écran (après : joué au banc ; avant : compté à la lecture) | Nachweis demandé : 1 (avant 1, sous le bord) ; Schicht d'un absent dans le bon Wochenplan : 1 (avant 3 et chercher la semaine) ; demande à décider : 1 (avant 2) ; droit à inscrire : 1 |
+| Images | `inventaire/a3/info-vor-*`, `info-nach-*`, 1440 et 390 ; rien ne dépasse à 390, 768, 1440 ; boutons ≥ 44 au téléphone |
+| Vitesse, médiane de 5, deux passages (ms, AUS puis AN) | Dokumente 178/159 puis 163/157 ; Urlaub 112/111 puis 119/116 ; Stammdaten 190/186 puis 199/190 ; Abwesenheiten 175/122 puis 143/150 |
+| Profils | Einsatzleitung, Teamleitung, GF, Lohn, QM, Verwaltung, Unterkunft : chacun ne voit que le bouton qu'il a le droit d'utiliser. QM et Unterkunft lisent « Abwesenheit », jamais « Krankmeldung » |
+
+**Reste :** Schulungen, PSA, Bestätigungen, Kosten n'ont pas encore leur première vue. Les listes d'avant restent dessous : le même Nachweis y est encore répété, et le panneau du Zwilling aussi (fenêtres Zwilling).

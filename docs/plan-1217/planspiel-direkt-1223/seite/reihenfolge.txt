@@ -8,6 +8,7 @@ nur-lesen.js
 figuren.js
 haus.js
 wege.js
+titel-klar.js
 umlaute.js
 stau.js
 echt.js
@@ -52,6 +53,7 @@ geld-ende.js
 zwei-wege.js
 handy.js
 fahrt-noch.js
+vorlieben.js
 in-app.js
 einst-app.js
 stopp-app.js

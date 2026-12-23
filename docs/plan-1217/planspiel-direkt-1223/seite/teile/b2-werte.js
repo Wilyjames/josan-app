@@ -9,13 +9,15 @@ function ohneFall(p) {
   return ma.length ? { n: ma.length, k: 'wartet', h, t: ma.length === 1 ? '1 Maßnahme wartet auf ein Ja' : ma.length + ' Maßnahmen warten auf ein Ja', x: KLAR.kurzJahr(KLAR.fkt(ma[0][2] || ma[0][1] || '')), kurz: zahl(ma.length, 'Maßnahme', 'Maßnahmen') } : null;
 }
 function profilWerte(p) { const l = faelleVon(p), of = l.length || UNGELESEN.has('faelle') || p === 'lo' ? null : ohneFall(p), rot = l.filter(f => f.z === 'x').length, z = RE.pr.l[p].z.filter(q => !/^(Offen in der Liste|Aktionen im Katalog)$/.test(q[0])).slice(0, p === 'lo' ? 3 : 2).map(([n, v, r, x]) => [PWORT[n] || n, v, r ? C.rot : C.ink, r ? r + ' rot' : p === 'mi' && x && /ohne/.test(x) ? x : '']); return p === 'lo' ? z : [['Deine Fälle', UNGELESEN.has('faelle') ? NGW : l.length, UNGELESEN.has('faelle') ? C.gelb : rot ? C.rot : l.length ? C.ink : of ? (of.k === 'steht' ? C.rot : C.gelb) : C.mint, UNGELESEN.has('faelle') ? '' : rot ? rot + ' dringend' : l.length ? 'offen' : of ? of.kurz : 'alles ruhig', 'faelle'], ...z]; }
-/* „In Gefahr“ zählt der Wochenplan UND die Fälle. Fehlen die Fälle, ist die Zahl nur ein Teil: beim Öffnen „wird gelesen“, nach einem Ausfall „mindestens“.
+/* Der Zeitraum steht neben der Zahl: ab jetzt, bis zum letzten Tag der Woche. Josan sagt dieselbe Zahl mit demselben Zeitraum (src/modules/planspielFassung/josan/gefahr.js).
+   „In Gefahr“ zählt der Wochenplan UND die Fälle. Fehlen die Fälle, ist die Zahl nur ein Teil: beim Öffnen „wird gelesen“, nach einem Ausfall „mindestens“.
    Ist nichts in Gefahr, aber jemand hat noch nicht zugesagt, steht das da (gelb) und nicht „nichts“. */
 function gefahrWert(g, h, ohne) {
   const n = zahl(g.length, 'Schicht', 'Schichten');
-  if (ohne && (BALD || !g.length)) return ['In Gefahr', NGW, C.gelb, '', 'gefahr'];
-  if (g.length) return ['In Gefahr', (ohne ? 'mind. ' : '') + komma(h) + ' Std.', C.rot, n, 'gefahr'];
-  const z = KLAR.wartet(); return z.length ? ['Zusage fehlt', KLAR.hs(KLAR.summe(z)) || zahl(z.length, 'Schicht', 'Schichten'), C.gelb, zahl(z.length, 'Schicht', 'Schichten'), 'gefahr'] : ['In Gefahr', 'nichts', C.mint, '', 'gefahr'];
+  const ab = 'In Gefahr ab jetzt';
+  if (ohne && (BALD || !g.length)) return [ab, NGW, C.gelb, '', 'gefahr'];
+  if (g.length) return [ab, (ohne ? 'mind. ' : '') + komma(h) + ' Std.', C.rot, n, 'gefahr'];
+  const z = KLAR.wartet(); return z.length ? ['Zusage fehlt', KLAR.hs(KLAR.summe(z)) || zahl(z.length, 'Schicht', 'Schichten'), C.gelb, zahl(z.length, 'Schicht', 'Schichten'), 'gefahr'] : [ab, 'nichts', C.mint, '', 'gefahr'];
 }
 /* Zu eng? Am Telefon haben die Zahlen eine eigene Zeile (dann bricht sie um), sonst stoßen sie an die Werkzeuge. */
 const werteEng = (W, Z) => (S.blp || (innerWidth <= 950 && !S.voll) ? W.scrollHeight > W.clientHeight + 6 : W.offsetLeft + W.offsetWidth > Z.offsetLeft - 4);

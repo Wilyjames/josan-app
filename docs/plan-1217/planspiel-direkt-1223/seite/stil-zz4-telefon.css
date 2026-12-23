@@ -35,22 +35,37 @@ html,body{overscroll-behavior:none}
 /* Der Stand: ein Punkt, ein Wort, die Uhrzeit. Antippen zeigt alles andere. */
 #rahmen #zband,#rahmen #zband.direkt:not(.aus):not(.da),#rahmen.voll #zband:not(.aus):not(.da){position:static;display:flex;flex:0 1 auto;min-width:0;min-height:0;margin:0 0 0 var(--a1);padding:0;border:0;background:none}
 #rahmen #zband .zb1,#rahmen.voll #zband:not(.aus):not(.da) .zb1{min-height:44px;padding:0 6px;background:none;border:0}
-#rahmen #zband .zb1 .zchip,#rahmen #zband.direkt:not(.aus):not(.da) .zb1 .zchip,#rahmen.voll #zband:not(.aus):not(.da) .zb1 .zchip,#rahmen.voll #zband.direkt:not(.aus):not(.da) .zb1 .zchip,#rahmen.voll #zband.direkt:not(.aus):not(.da) .zb2z .zchip{display:grid;grid-template-columns:8px auto;grid-template-rows:auto auto;gap:0 7px;align-items:center;justify-items:start;padding:0;border:0;background:none;box-shadow:none;max-width:none}
+#rahmen #zband .zb1 .zchip,#rahmen #zband.direkt:not(.aus):not(.da) .zb1 .zchip,#rahmen.voll #zband:not(.aus):not(.da) .zb1 .zchip,#rahmen.voll #zband.direkt:not(.aus):not(.da) .zb1 .zchip,#rahmen.voll #zband.direkt:not(.aus):not(.da) .zb2z .zchip{display:grid;grid-template-columns:8px auto minmax(0,1fr);grid-template-rows:auto auto;gap:0 7px;align-items:center;justify-items:start;padding:0;border:0;background:none;box-shadow:none;max-width:none}
 #rahmen #zband .zb1 .zchip:not(:has(.pkt)):before{content:"";width:8px;height:8px;border-radius:50%;background:var(--zc);grid-column:1;grid-row:1}
 #rahmen #zband .zb1 .zchip>.ico{display:none}
 #rahmen #zband .zb1 .pkt{grid-column:1;grid-row:1;width:8px;height:8px;margin:0}
 #rahmen #zband .zb1 .zchip>b,#rahmen #zband.direkt .zb2z .dz1 b:first-child{grid-column:2;grid-row:1;font-size:12.5px;line-height:16px;font-weight:600;letter-spacing:0;color:var(--zc)}
 #rahmen #zband.direkt:not(.aus):not(.da) .zb2z .zchip .dz1,#rahmen.voll #zband.direkt:not(.aus):not(.da) .zb1 .zchip .dz1{display:contents}
-#rahmen #zband .zb2z .dz1 .dles{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-#rahmen #zband.direkt .zb1 .zchip>span:not(.dz1),#rahmen.voll #zband.direkt:not(.aus):not(.da) .zb1 .zchip>span:not(.dz1){display:block;grid-column:2;grid-row:2;font-size:12px;line-height:15px;letter-spacing:0;color:var(--txt3);white-space:nowrap}#rahmen #zband .zb1 .zchip>span:before,#rahmen #zband .zb1 .zchip>.dz2>span:before{content:none!important}
+/* Gleich neben „Live“, gleich groß: „vollständig“ oder „teilweise“. Das ganze Wort („vollständig gelesen“) liest die Stimme, und das Fenster nennt jede Quelle. */
+#rahmen #zband.direkt .zb2z .dz1 .dles{grid-column:3;grid-row:1;min-width:0;margin-left:-3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12.5px;line-height:16px;font-weight:500;letter-spacing:0;color:var(--txt2)}#rahmen #zband.direkt .zb2z .k-teil .dz1 .dles{color:var(--gelb)}
+#rahmen #zband .zb2z .dz1 .dles:before{margin-right:4px}#rahmen #zband .zb2z .dlk{display:inline}
+#rahmen #zband .zb2z .dlv{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#rahmen #zband .zb1.zb2z{padding-right:0}
+#rahmen #zband.direkt .zb1 .zchip>span:not(.dz1),#rahmen.voll #zband.direkt:not(.aus):not(.da) .zb1 .zchip>span:not(.dz1){display:block;grid-column:2/-1;grid-row:2;font-size:12px;line-height:15px;letter-spacing:0;color:var(--txt3);white-space:nowrap}#rahmen #zband .zb1 .zchip>span:before,#rahmen #zband .zb1 .zchip>.dz2>span:before{content:none!important}
 #rahmen #zband.direkt .zb2z .dz2 .dfe{display:none}
 #rahmen #zband .zb2z .k-teil .dz2{color:var(--gelb)}
 /* Vorhersage: gestrichelt, auch hier */
 #rahmen #zband.direkt:not(.aus):not(.da) .zb1 .zchip.k-vor{border:0 dashed}#rahmen #zband .zb1 .zchip.k-vor:not(:has(.pkt)):before{width:9px;height:9px;border:1.5px dashed var(--zc);background:none}
-/* „Änderungen ansehen“ und „Neue Daten sind da“: unter den Zahlen, nie auf der Tafel */
-#rahmen #zband .dwas,#rahmen #zband .dda{position:fixed;left:var(--a3);right:auto;bottom:auto;top:calc(var(--ob) + 60px);min-height:44px;max-width:calc(100vw - 24px);padding:0 var(--a3);border:1px solid var(--haar);border-radius:var(--r2);background:var(--p2);box-shadow:var(--hebe1);font-size:12.5px;color:var(--txt)}
-#rahmen #zband .dda{padding-right:var(--a1);z-index:30}#rahmen #zband .dda .zbk{min-height:36px}
+/* Kopie: ein hohler Punkt, kein zweiter darunter */
+#rahmen #zband .zb1 .zchip>span:not(.dz1){grid-column:2;grid-row:2}#rahmen #zband .zb1 .zchip:has(.zoff):before{content:none}#rahmen #zband .zb1 .zoff{grid-column:1;grid-row:1;width:8px;height:8px}
+#zband i:is(.lw,.kw){font-style:normal}
+/* Keine Verbindung: Es steht in jeder Ansicht in Worten da, mit der Uhrzeit ; der Knopf der Tour gibt dafür sein Wort her */
+header:has(#zband.d-aus) .tour .kurz{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#rahmen #zband.d-aus .zb1 .zchip>span:not(.dz1){white-space:normal;text-align:left}
+#rahmen#rahmen #zband.d-aus:has(.dng){position:relative}#rahmen #zband.d-aus:has(.dng) .zb1 .zchip{transform:translateY(-8px)}
+#rahmen #zband.d-aus>.dng{position:absolute;left:0;top:50%;width:max-content;min-width:0;min-height:22px;padding:0 6px 0 21px;border:0;background:none}#rahmen #zband.d-aus>.dng .ico{display:none}#rahmen #zband.d-aus>.dng span{display:block;font-size:12px;line-height:15px}
+/* „Änderungen ansehen“ und „Neue Daten sind da“: unter den Werkzeugen, nie auf ihnen und nie auf der Tafel */
+#rahmen #zband.direkt .dwas,#rahmen #zband.direkt .dda,#rahmen.voll #zband.direkt .dwas,#rahmen.voll #zband.direkt .dda{position:fixed;left:var(--a3);right:auto;bottom:auto;top:calc(var(--ob) + 102px);min-height:44px;max-width:calc(100vw - 24px);padding:0 var(--a3);border:1px solid var(--haar);border-radius:var(--r2);background:var(--p2);box-shadow:var(--hebe1);font-size:12.5px;color:var(--txt)}
+#rahmen #zband.direkt .dda{padding-right:var(--a1);z-index:30;justify-content:flex-start}#rahmen #zband .dda .zbk{min-height:36px}
 }
+
+/* sehr schmal (unter 350): neben „Live“ ist kein Platz für ein zweites Wort */
+@media(max-width:349px){#rahmen #zband.direkt .zb2z .dz1 .dles{position:absolute;width:1px;height:1px;clip-path:inset(50%)}}
 
 /* ---------- hoch: Stadt, Tafel, Ansichten ---------- */
 @media(max-width:950px) and (min-height:521px){
@@ -103,7 +118,9 @@ html,body{overscroll-behavior:none}
 #rahmen[data-blatt=zeile] #griff{height:52px;flex-direction:column;justify-content:flex-start;padding:10px var(--a4) 0;gap:7px}
 #rahmen[data-blatt=zeile] #griff span{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px;line-height:22px;font-weight:600;color:var(--txt)}
 #rahmen[data-blatt=zeile] #seite{overflow:hidden}
-#rahmen[data-blatt=zeile] #tafelR{visibility:hidden}#rahmen[data-blatt=zeile] #tafelR .tun>.haupt{visibility:visible}
+#rahmen[data-blatt=zeile] #tafelR{visibility:hidden}#rahmen[data-blatt=zeile] #tafelR .tun>.haupt,#rahmen[data-blatt=zeile] #tafelR .vgtun>*{visibility:visible}
+/* Verlauf: eine ruhige Zeile statt des vollen Knopfes, auch sie bleibt stehen */
+#rahmen #tafelR .vgtun{padding:var(--a2) var(--rand) 10px;background:var(--p1)}#rahmen #tafelR .vgtun>button{min-height:48px;font-size:14px}
 #rahmen #tafelR{min-height:calc(100% - 24px)}
 #rahmen #tafelR>.teil:first-child{padding-top:var(--a1)}
 /* Das Haus: die Zeichnung in der freien Fläche, der Titel steht in der Tafel */
@@ -117,11 +134,11 @@ html,body{overscroll-behavior:none}
 /* ---------- Tafel, hoch und quer ---------- */
 @media(max-width:950px){
 /* Der eine volle Knopf: immer da, auf eigenem Grund, der Text endet darüber */
-#rahmen #tafelR .tun{display:contents}
-#rahmen #tafelR .tun>*{position:static;width:auto;min-height:48px;margin:var(--a2) var(--rand) 0;box-shadow:none;order:3}
+#rahmen #tafelR .tun:not(.vgtun){display:contents}
+#rahmen #tafelR .tun:not(.vgtun)>*{position:static;width:auto;min-height:48px;margin:var(--a2) var(--rand) 0;box-shadow:none;order:3}
 #rahmen #tafelR .tun>p{min-height:0;margin:var(--a3) var(--rand) 0}
 #rahmen #tafelR .tun>.haupt,#rahmen.voll #tafelR .tun>.haupt{position:sticky;bottom:10px;z-index:7;order:99;flex:none;min-height:48px;margin:14px var(--rand) 10px;border-radius:var(--r2);box-shadow:-20px -10px 0 var(--p1),20px -10px 0 var(--p1),-20px 10px 0 var(--p1),20px 10px 0 var(--p1),0 -26px 14px -4px var(--p1)}
-#rahmen #tafelR .tun>:last-child:not(:first-child){margin-bottom:0}
+#rahmen #tafelR .tun:not(.vgtun)>:last-child:not(:first-child){margin-bottom:0}
 #rahmen #tafelR .tun>.haupt:disabled{opacity:1;color:var(--txt3);background:var(--p3)}   /* gesperrt, aber nicht durchsichtig: Er steht über dem Text */
 
 #rahmen #tafelR .teil{padding:var(--a4) var(--rand)}
@@ -167,7 +184,10 @@ html,body{overscroll-behavior:none}
 #rahmen:not(.voll) header>nav{margin:0 auto;height:44px;padding:0;border:0;background:none;display:flex}
 #rahmen:not(.voll) header>nav button{height:44px;padding:0 9px;border:0;border-radius:0;background:none;box-shadow:none;font-size:14px;color:var(--txt3)}#rahmen:not(.voll) header>nav button .ico{display:none}#rahmen:not(.voll) header>nav button.an{color:var(--mode);box-shadow:inset 0 -2px 0 var(--mode)}
 }
+@media(max-width:950px) and (max-height:520px){#rahmen #zband.direkt .dwas,#rahmen #zband.direkt .dda{top:calc(var(--ob) + 60px)}#rahmen.voll #zband.direkt .dwas,#rahmen.voll #zband.direkt .dda{top:calc(var(--kopf) + 80px)}}
 @media(max-width:389px) and (min-height:521px){#rahmen .rechts .tour{padding:0}#rahmen .rechts .tour .kurz{display:none}}
 @media(max-width:950px){.blaett .bl,#rahmen #tafelR .blaett .bl{height:44px;min-height:44px;margin:0;border:0;background:none;font-size:14px;color:var(--txt2)}}
 @media(prefers-reduced-motion:reduce){#rahmen #seite,#fenster[open],#rahmen>#ebenen{transition:none;animation:none}}
 .ruhig #seite{transition:none!important}
+/* ganz schmal: Ohne Verbindung geht der Satz vor, die Tour steht weiter in „Ebenen“ */
+@media(max-width:380px){header:has(#zband.d-aus) #rechts .tour:not(.an){display:none}}

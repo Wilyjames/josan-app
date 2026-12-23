@@ -9,9 +9,13 @@ Branche `c2/einstellen-1223`, base `reprise/c2-h96h-1223` @ c0a636e28fb. Je n'ai
 | K3, menu du remplaçant, « heute in Vertretung für … » | 7ce792859cb | aucune | `rollen:vertretung_menue_1223` | oui, après C2 (horloge) et W2 ; il faut aussi `fix:vertretung_recht_1217` |
 | C7, congé approuvé du bureau vu | 0982077250a | 20261223150000 | `fix:eine_abwesenheit_1217`, déjà allumée | l'effet est immédiat à la pose |
 | W10, responsable des LN absent : le LN-Management envoie, l'app le dit | d4b5192abc6 | 20261223150200 | `ln:mail_ersatz_lnb_1223` | oui, après C7 |
+| W9, objectif global 95 % et un objectif par profil, marqués « Standard » | fba9ef3d87a | 20261223150300, à poser APRÈS l'app | aucune | effet à la pose |
+| W8, un prix manque : l'app calcule avec un Standardwert, marqué, avec sa source | 359d3961dff + 00d02704234 | 20261223150400 | `standardwerte:rechnen_1223` | oui |
+| W8, un seul prix du litre : les Stammdaten décident, `app_config` suit | 359d3961dff | 20261223150500 | aucune | effet à la pose |
+| Page « Einstellungen: was fehlt », dans Stammdaten au-dessus de « Parameter » | 2a8d1443ba3 | aucune | `einstellungen:was_fehlt_1223` | oui, avec W8 |
 
 ## À la fusion
-- Liste NACH de `vertretung-pglite` : ajouter 150000, 150100 et 150200. Je ne l'ai pas fait, `c4/tete-gardes-4-1223` change la même ligne.
+- Liste NACH de `vertretung-pglite` : ajouter 150000, 150100, 150200, 150300, 150400 et 150500. Je ne l'ai pas fait, `c4/tete-gardes-4-1223` change la même ligne.
 - **W10 et P4** (`c4/app-ln-auto-1223` @ 7ece663f0a6) : fusion essayée. L'Edge et `kern.js` passent seuls. `LnVersandSchirm.jsx` : garder les deux imports. Puis `prets/C2-EINSTELLEN-w10-sur-p4.diff`, pour que la « Lage » juge comme l'envoi. Résultat sur cette fusion : lnVersand 97 verts, écran 22 contrôles verts.
 - Ordre de W10 : migration, Edge `ln-mail`, app, clé. Edge posée avant la migration : elle garde le choix d'hier.
 - W10 demande une adresse du LN-Management dans la liste des Absender, avec un Testmail réussi. Sans elle, l'écran le dit et rien ne part.
@@ -22,5 +26,21 @@ Branche `c2/einstellen-1223`, base `reprise/c2-h96h-1223` @ c0a636e28fb. Je n'ai
 - Rouges déjà là sur la base : nach-vollstaendig, dossier-warum-1219, ma-optionen-1219, ueberwachung-r8, app-kopplung ⑤ (import de plus de 20 s).
 - Pas fait : suite entière sur la tête, K3 dans l'app montée, vraie base.
 
-## Suite
-W9 (objectifs), W8 (valeurs standard, un seul prix du litre), page « Einstellungen: was fehlt ».
+## W8 : ce qu'il faut savoir
+- Valeurs : nuit 35 €, kilomètre 0,30 €, véhicule 85 € par jour, article sans prix 25 € (ou le Richtpreis de l'app), minimum 1 pièce. Fonction sans prix : moyenne du projet. Budget carburant : trois mois précédents plus 10 %.
+- Jamais dans une facture, un Nachtrag, une retenue ni la paie. Une valeur propre passe toujours devant.
+- 150500 change le montant proposé par le serveur pour les prochaines Anfragen de carburant : il prendra le prix des Stammdaten. Les anciennes ne bougent pas.
+- **Page du Planspiel** : `prets/C2-EINSTELLEN-w8-seite.diff` sur `seite/kosten.js`, pour la fenêtre qui tient la page. Syntaxe vérifiée et le diff s'applique ; pas joué dans la page. Sans lui, la page continue de dire « Preis fehlt ».
+- Restent à saisir par une personne, sans standard possible : téléphone de la Geschäftsführung, adresses des Baustellen, Startpunkt. La page les réclame.
+
+## Tests de W8 et de la page
+- Berlin : 5532 verts sur 5533 (projets, Unterkunft, Planspiel, app-kopplung, bancs des migrations) ; l'autre moitié (Material, Statistik, Stammdaten, t36) 3223 verts sur 3231. Les 8 rouges sont `e2-stammdaten-gleiches-dom`, dus à la charge : seul, il passe 8 sur 8. UTC : Material, Statistik, projets 4388 verts.
+- Navigateur : page « was fehlt » 36 contrôles verts (1440 et 390, clair et sombre). La confirmation « Standard übernehmen » de la règle du lit n'est pas jouée, et le bloc n'est pas vu dans l'app montée.
+- Rouge déjà sur la base : `kern-seite` (`css:v2_ueberschriften_1222` manque dans `kern/schalter.js`). Laissé à la fenêtre du Planspiel.
+- Pas fait : suite entière sur la tête, vraie base.
+
+## G13 : mots et titres
+- App @ e07480bd478 : 168 titres d'Abläufe nés d'un nom de code (« Ohne ersatz melden » devient « Fehlenden Ersatz melden »). Affichage seul : ni id, ni catalogue changés, aucune clé. Liste : `heute/titel1223.js` ; un banc vérifie qu'elle colle au catalogue.
+- Page : `prets/C2-EINSTELLEN-g13-seite.diff`. Les mêmes titres (`seite/titel-klar.js`, avant `umlaute.js`), « Bezugsminute » devient « Probetag », « Regelkreis » devient « Ziel und Maßnahmen ». Deux épreuves (`test-06`, `test-12-bezug`) suivent le nouveau mot.
+- Vérifié : le diff s'applique, la syntaxe est bonne, la liste joue seule en 14 ms. Pas joué dans la page : les données pour la construire ne sont pas ici.
+- « Rechenkern », « Ausgangsplan », « Datenstrom » n'étaient déjà plus à l'écran. « Durchgang » et « Fassung » restent : ce sont des mots allemands courants.

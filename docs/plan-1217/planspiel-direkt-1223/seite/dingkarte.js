@@ -60,7 +60,7 @@ const DK = (() => {
   /* Was der Wochenplan zu dieser Schicht sagt (D1.inf): schon nach Wichtigkeit geordnet. „zu“ = hier nicht gezeigt, im Plan zu öffnen */
   const planR = s => infR(s.d.find(x => SIEBEN.info(x, 'i').length));
   function infR(d) {
-    const alle = d == null ? [] : SIEBEN.info(d, 'i'); if (!alle.length) return null; const m = new Map(), fehlt = []; alle.forEach(x => { if (x.k === 'vorort') return; if (x.stand === 'fehlt') return fehlt.push(x.name); const h = x.stand === 'zu' && x.ziel ? `<button class="dkl" data-do="dkOrt:${x.ort}">${x.t}</button>` : x.t; m.set(x.name, [...(m.get(x.name) || []), h]); });
+    const alle = d == null ? [] : SIEBEN.info(d, 'i'); if (!alle.length) return null; const m = new Map(), fehlt = []; alle.forEach(x => { if (x.k === 'vorort') return; if (x.stand === 'fehlt') return fehlt.push(x.name); const h = x.ziel ? `<button class="dkl" data-do="dkOrt:${x.ort}">${x.t}</button>` : x.t; m.set(x.name, [...(m.get(x.name) || []), h]); });
     return { fehlt, ort: ohneP((alle.find(x => x.k === 'vorort' && !x.stand) || {}).t), r: [...m].map(([n, l]) => reihe(n, l.map(h => block(h)).join(''))) };
   }
   /* „Vor Ort“ ist gemeldet, nicht geplant: Es steht zuoberst, der Plan rückt eine Zeile tiefer */
