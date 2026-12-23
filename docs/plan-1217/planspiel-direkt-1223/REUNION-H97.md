@@ -348,3 +348,5 @@ Edge : `ln-mail` change aussi, à poser après 150200.
 - h98 @ 81700f278a8 ne démarrait plus (accents graves dans `menues.js`) : déjà réparé par COORD2, 77d4d83ed4f, repris ici.
 ## C4-CSS-BUERO, lot 18
 - `c4/app-css-buero-1223` @ b3fe9d72945 (PRÊT), base `c4/app-gesamt-1223` @ 83ebbf8eac0. Remplace 9dd0f065cac. Aucune clé, aucune migration, navigation intacte.
+## C4-CSS-BUERO, lot 19
+- `c4/app-css-buero-1223` @ a799a2fa987 (PRÊT), base `c4/app-gesamt-1223` @ f5824bffbae. Remplace b3fe9d72945. Clé neuve éteinte `css:info_unten_1223`, aucune migration.
