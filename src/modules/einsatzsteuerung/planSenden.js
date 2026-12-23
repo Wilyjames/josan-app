@@ -1009,7 +1009,7 @@ export async function kopieInWocheSchreiben(tag, namen, am, ohne = null) {
   const r = await planungRepository.writeWeekZusammengefuehrt(tag, null,
     { kopie: true, ausServer: (server) => (server ? kopieStempeln(server, namen, am, ohne) : null) });
   //  Pas de semaine relue (semaine absente du magasin) : rien à copier.
-  return r;
+  if (r && r.gespeichert) wocheNachlesen(tag); return r;
 }
 /** Les semaines dont un envoi est en cours (garde du double clic). */
 const LAUFEND = new Set();
@@ -1125,6 +1125,11 @@ export function zurueckGehalten(week, nachweis) {
   if (!nachweis || nachweis.grund || !(nachweis.treffer || []).length) return null;
   return new Set(nachweis.treffer.map(({ e }) => `${namensSchluessel(e.name)}|${(((week.blocks || [])[e.block] || {}).days || [])[e.tag]?.sid}`));
 }
+/** A1 23.12.2026 — L'ÉCRAN APPREND SON PROPRE ENVOI. La copie s'écrit sur la semaine du serveur ; l'écran ignore l'écho de ses écritures
+ *  (1600 ms) et gardait la semaine d'avant : dès le DEUXIÈME envoi, « 3 / 15 haben den aktuellen Plan noch nicht erhalten » et 📨 restaient
+ *  jusqu'au rechargement, et le bouton proposait de renvoyer à tous. Même relecture ciblée que planung.js (R7, K11) : une saisie en cours passe avant. */
+const wocheNachlesen = (tag) => { setTimeout(() => { zustandNeuLesen(["plan:week:" + tag]).catch(() => {}); }, 1800); };
+import { zustandNeuLesen } from "../../lib/leseFehler.js";
 /** 23.12.2026 — « Zurückgehalten: Testa Eins (24.12., 25.12. · SiPo-Schein abgelaufen) » ; "" quand rien n'est retenu ou que la direction a motivé l'envoi. */
 export function zurueckText(nachweis) {
   if (!nachweis || nachweis.grund || !(nachweis.treffer || []).length) return "";
