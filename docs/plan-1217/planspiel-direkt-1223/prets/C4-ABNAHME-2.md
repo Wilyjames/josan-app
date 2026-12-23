@@ -10,6 +10,8 @@
 
 **Correctif de K8 (`prets/K8-h95.patch`, version bbc0a27a7ef) : ACCEPTÉ, à poser.** M1, M2, B1 et le vrai trou F1 corrigés, vus à 1440 et 390 (section « Correctif de K8 »).
 
+**h96 EN PRODUCTION (a1829afc77b, page `direkt-8e566891.js`) : BON pour la ligne 45, aucun rouge**, sur base inventée et avec les clés de la production (section « h96 en production »).
+
 **DERNIER CONTRÔLE AVANT LA POSE DE h96 : BON pour la ligne 45**, avec la page `direkt-8e566891.js` (tête commune c4/h96-tete-plus-1223 @ 326f3049fcc, et COORD2 @ a1829afc77b). **Ne pas poser la page de c290031bea7** (`direkt-a73887fe.js`) : elle date d'avant le correctif du lit (section « Dernier contrôle »).
 
 **Les quatre correctifs ensemble : BON.** Le reste du lit est posé par COORD2 (79c44f35715, `prets/K8-h96.patch`) ; `prets/ABNAHME2-bett-seite.patch` n'est plus à poser.
@@ -141,6 +143,13 @@ Données et base inventées, clés `planspiel:fassung_direkt_1223` et `planspiel
 `direkt-8e566891` : `pruefen.mjs` parties 1 à 5, 0 erreur et 0 constat à 1440 et 390 ; `pruefen-direkt` 223/223.
 
 Pas fait : les vraies données, un vrai téléphone, un départ ouvert ou un lit attribué avec le vrai Bauer dans l'app montée.
+
+### h96 en production (a1829afc77b)
+Base inventée, jamais la vraie. 1440 et 390. Épreuves @ 5ce63867710.
+- App montée, `besuch-live` 7/7 et `neue-daten-live` 6/6, avec deux cartes de clés : (1) `CLES-CONTROLE-H94.tsv`, plus `planspiel:fassung_1223` et les 4 clés neuves de `PROD-SHA`, sans `concept:v2_lesejournal_1222` ; (2) la même, plus 13 clés `_1222` que cette carte ne contient pas. Dans les deux, `fassung_geste`, `fassung_einstellen` et `wenn_geld_frisch` sont éteintes.
+- Pourquoi deux cartes : aucune liste écrite sur le bus ne donne les 61 clés une à une. Le résultat est le même avec les deux.
+- Page seule, rebâtie depuis 493ddd14b15, même code que la page servie : `h95-probe` 48/48, `abfahrt` 16/16, `abfahrt-uebernahme` 11/11, `test-11` 129/129 (joué juste avant la pose).
+- Pas fait : l'adresse réelle, les vraies données, un vrai téléphone.
 
 ## 1. ANCIENNE page (avant 02:50), remplacée par la section 0 · Départ fermé (K8, dbcd78f7dd9 et 4b3ff9ec457) : la fermeture est juste, « Geklärt » ne l'est pas
 
