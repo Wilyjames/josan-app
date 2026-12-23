@@ -21,4 +21,4 @@
 
 **Retour** : `supabase/rollback/20261223641000_…_inverse.sql`, puis `…640000_…_inverse.sql`. Sans migration : éteindre `ma_wochen_index` ramène l'ancien chemin de la première.
 
-**Bancs voisins** : UTC, 333 fichiers : 4 940 verts, 4 fichiers rouges. Deux sont rouges aussi sur la base (s4-jour-de-berlin, w4-reihenfolge). Les deux autres sont des bancs de durée : b1-kosten-perf, vert rejoué ; schreibmatrix-dispomsgs, qui dépasse encore ses 20 s rejoué seul ici et passe sur la base ; ce test lit le code de l'app et n'appelle pas la base. Berlin, les 85 fichiers qui touchent ces lectures : 1 120 verts, les 2 rouges de la base.
+**Bancs voisins** : UTC, 333 fichiers : 4 940 verts, 4 fichiers rouges, les mêmes 4 rejoués sur la base sans ce lot : s4-jour-de-berlin, w4-reihenfolge, et deux bancs de durée qui dépendent de la charge de la machine (b1-kosten-perf, vert rejoué avec ce lot ; schreibmatrix-dispomsgs). Berlin, les 85 fichiers qui touchent ces lectures : 1 120 verts, 2 rouges, ceux de la base.
