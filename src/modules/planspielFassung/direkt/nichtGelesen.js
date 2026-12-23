@@ -28,6 +28,12 @@ export const SAGT = Object.freeze({
   D1: ['Häuser und Dinge der Stadt', 'ganze Stadt'], D2: ['Fälle, Profile, Signale und Abläufe', 'ganze Stadt'],
   Z_kern: ['Welt des Rechenkerns', 'Proben'], Z_vorab: ['Ausgangslage der Probe', 'Proben'], Z_kom: ['Vergleich von Plan und Ergebnis', 'Zwilling'], Z_ged: ['frühere Entscheidungen', 'Gedächtnis'], Z_betr: ['Betriebswerte', 'Zwilling'], Z_bew: ['Führung an der nächsten Schicht', 'Bezugsfall'], Z_einst: ['Regler', 'Einstellungen'], Z_profil: ['Startfall des Profils', 'Profile'], Z_zeit: ['Zeitachse', 'Zeit'],
 })
+/** Ce qu'un Teil sans mot dans SAGT lisait : dit seulement s'il échoue lui-même. Jamais son nom de code à l'écran. */
+export const WAS_SONST = Object.freeze({
+  ablaeufe: 'Abläufe', ablaufKatalog: 'Abläufe', autopilot: 'Autopilot', dokumente: 'Dokumente', dran: 'Wer dran ist', einst_katalog: 'Regler', einst_pult: 'Regler', einst_wirkung: 'Wirkung der Regler', entschieden: 'Entscheidungen', faelle_b: 'Fälle', faelle_werkzeug: 'Meldungen zu den Fällen',
+  faktdaten: 'Verlauf', files: 'Fälle', funk: 'Funkspruch', kosten: 'Kosten', kurz: 'Namen', lnGeld: 'Leistungsnachweise und Rechnungen', motorenlesen: 'Motoren', motorstand: 'Motoren', netzv: 'Netz der Abläufe', profilstand: 'Aufgaben der Profile', rechte: 'Rechte', ressourcen: 'Fahrzeuge, Unterkunft und Material',
+  vergangen: 'Vergangene Tage', wirtschaft: 'Wirtschaft', woche: 'Wochenplan', wochenpruefung: 'Prüfung der Woche', zahlen: 'Zahlen der Stadt',
+})
 const datum = (ms) => { const { tag, uhr } = berlin(ms), [j, m, t] = tag.split('-'); return `${t}.${m}.${j} ${uhr}` }
 
 /** Après chaque passage : l'heure de la dernière vraie lecture par Teil (« behalten » garde la sienne). */
@@ -48,7 +54,7 @@ export function nichtGelesenListe(bericht, teile, zuletzt = new Map()) {
   return bericht.filter((e) => e.zustand === 'fehler' || e.zustand === 'ausgelassen').flatMap((e) => {
     const weil = e.zustand === 'ausgelassen' ? wurzeln(e.name) : [], sagt = ((teil.get(e.name) || {}).liefert || []).map((w) => SAGT[w]).filter(Boolean)
     if (!sagt.length && e.zustand === 'ausgelassen') return []
-    const was = sagt.length ? [...new Set(sagt.map((x) => x[0]))].join(', ') : e.name, wo = [...new Set(sagt.map((x) => x[1]))].join(', ')
+    const was = sagt.length ? [...new Set(sagt.map((x) => x[0]))].join(', ') : WAS_SONST[e.name] || 'Weitere Daten', wo = [...new Set(sagt.map((x) => x[1]))].join(', ')
     const recht = weil.length ? weil.every((n) => grundVon(n) === KEIN_RECHT) : grundVon(e.name) === KEIN_RECHT, kurz = recht ? KEIN_RECHT : NICHT_GELESEN
     const t = zuletzt.has(e.name) ? datum(zuletzt.get(e.name)) : null, ursache = weil.map((n) => { const s = ((teil.get(n) || {}).liefert || []).map((w) => SAGT[w]).find(Boolean); return s ? s[0] : n })
     return [{ teil: e.name, was, wo, kurz, satz: `${was}: ${kurz}.${ursache.length && !recht ? ` Es fehlt: ${ursache.join(', ')}.` : ''}${t && !recht ? ` Letzter Stand: ${t}.` : ''}`, weil, zuletzt: recht ? null : t }]
