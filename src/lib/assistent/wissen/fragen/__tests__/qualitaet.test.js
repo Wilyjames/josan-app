@@ -1,9 +1,12 @@
 // S1-FRAGEN · Qualität : das Register kommt mit der Welt ; ungelesen ist keine Null. Erfundene Namen und Beträge.
 import { describe, it, expect } from "vitest";
+import { _readFromFuerBank } from "../../../../../data/backendFlag.js";
 import { fragenStellen } from "../index.js";
 import { welt } from "./welt.js";
 import { abweichungen } from "./welt-qualitaet.js";
 import { wochenJeBaustelle } from "../werkzeug.js";
+import { regelkreisLesen } from "../../../../entscheidungen.js";
+import { nkQuellen } from "../../../../audit/nichtkonformitaeten.js";
 import { baustellenAusWochen, wochenBefunde } from "../../../../../modules/audit/mappeQuellen.js";
 const chefin = { drole: "chefin", person: { name: "Muster Chefin" } };
 const frag = (t, w = welt(), k = chefin) => fragenStellen(t, k, w);
@@ -19,6 +22,14 @@ describe("S1-FRAGEN · Qualität", () => {
     const e = frag("Welche Abweichungen sind offen?", W()); expect(e.antwort.kopf).toBe("3 Abweichungen sind offen, 1 davon mit hoher Schwere."); expect(e.antwort.zeilen[0].text).toContain("Schwere hoch");
     expect(frag("Welche Abweichungen sind im November offen?", W()).antwort.kopf).toBe("November 2026: 1 Abweichung ist offen.");
     const f = frag("Welche Abweichungen sind offen?", W(), { drole: "fuhrpark", person: { name: "Fuhrpark Muster" } }); expect(f.antwort.kopf).toMatch(/^Für dich sichtbar: /); expect(f.antwort.grenze).toContain("Du siehst nur Abweichungen, die dich betreffen");
+  });
+  it("qm-f1: wer nur seine sieht, hört die Zahl seiner Lage, ohne Inhalt ; ohne Messung bleibt der Satz von gestern", () => {
+    _readFromFuerBank({ "qm:nk_bewertung_offen": "an" });
+    const fremd = [{ id: "NK-9", titel: "Geheimer Titel", status: "erfasst", erfasstAm: "2026-12-15", ziel: { bezeichnung: "Gleis Beispiel" }, massnahmen: [] }], file = nkQuellen(fremd, { jetzt: "2026-12-16T09:00:00.000Z" }), k = { drole: "lohn", person: { name: "Lohn Muster" } };
+    const zahl = regelkreisLesen("lohn", ["nk_bewertung_offen"], file).nk_bewertung_offen; expect(zahl).toMatchObject({ gemessen: true, faelle: 1 });
+    const e = frag("Welche Abweichungen sind offen?", { ...welt(), abweichungen: fremd, file }, k); expect(e.antwort.kopf).toBe("Im ganzen Haus: 1 Abweichung ist noch nicht bewertet. Dich betrifft davon keine."); expect(text(e)).not.toContain("Geheimer Titel");
+    expect(frag("Welche Abweichungen sind offen?", { ...welt(), abweichungen: fremd, file: null }, k).antwort.kopf).toMatch(/^Für dich sichtbar: /);
+    _readFromFuerBank({});
   });
   it("qm-f1 bis qm-f4: ohne Register « nicht gelesen »", () => {
     for (const t of ["Welche Abweichungen sind offen?", "Welche Maßnahmen sind überfällig?", "Welche Abweichungen gibt es auf einer Baustelle?", "Wessen Wirksamkeit ist noch zu prüfen?"]) { const e = frag(t, { ...welt(), abweichungen: undefined }); expect(e.antwort.gemessen, t).toBe(false); expect(e.antwort.kopf).toContain("nicht gelesen"); }
