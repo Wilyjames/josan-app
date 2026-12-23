@@ -187,7 +187,7 @@ export async function leitstandLesen(heute, { porten = leitstandPorten(), profil
   const M = (typeof vorziehen === "function" && vorziehen.module && vorziehen.module()) || null; const { sGet } = M ? M.storage : await import("../../../lib/storage.js");
   const sicher = (p) => p.catch(() => null);
   const leitung = profil == null || profil === "chefin" || profil === "master";
-  if (q6An() && porten.vorwarnungMelden) porten.vorwarnungMelden(); const schnell = leitstandSchnellAn(); if (schnell) leitstandVorladen(); const vorab = schnell ? { wahr: wahrheitAn() ? wahrLesenLeitstand({ stand: standLeser, mitIst: leitung }) : null, f2b: leitung ? f2bQuellenLesen(profil, { weeks: null, lv: null, sGet }).catch(() => ({})) : null, e: leitung && q1KonzeptAn() ? sicher((async () => { const { erreichbarkeitLesen } = await import("../../notifications/erreichbarkeit.js"); return erreichbarkeitLesen(); })()) : null } : null;   // Q6 annexe 6 : sans attendre — la porte ne lève jamais (tor), la lecture n'en dépend pas
+  if (q6An() && porten.vorwarnungMelden) vorwarnungNachMeldung(porten.vorwarnungMelden); const schnell = leitstandSchnellAn(); if (schnell) leitstandVorladen(); const vorab = schnell ? { wahr: wahrheitAn() ? wahrLesenLeitstand({ stand: standLeser, mitIst: leitung }) : null, f2b: leitung ? f2bQuellenLesen(profil, { weeks: null, lv: null, sGet }).catch(() => ({})) : null, e: leitung && q1KonzeptAn() ? sicher((async () => { const { erreichbarkeitLesen } = await import("../../notifications/erreichbarkeit.js"); return erreichbarkeitLesen(); })()) : null } : null;   // Q6 annexe 6 : sans attendre — la porte ne lève jamais (tor), la lecture n'en dépend pas
   const vorn = typeof vorziehen === "function" ? vorziehen({ lnVersand: q1KonzeptAn() ? () => lnVersandLesen() : null, messung: messungAn() && !messungLeser ? () => import("../messung/laden.js").then((m) => m.messungPorten().lesen(messungProfil(profil) || null)) : null }) : null; const [weeks, lnState, ist, lv, soll, hist, fr, koord, bef, antr, ersatz, vorausblick] = await Promise.all([
     sicher(q6An() ? (() => { const x = spanne(heute); return wochenLesenZwischen(x.von, x.bis, M); })() : wochenLesen3(heute, M)),   // Q6 15.6 : le curseur libre (AUS : ±1 semaine)
     sicher(sGet("state:ln", null)),
@@ -314,17 +314,17 @@ export function useLeitstandDaten(heute, { lesen: eigen = null, profil = null, p
     (async () => {
       const P = porten || leitstandPorten();
       const lauf = async () => {
-        const r = await leitstandLesen(heute, { porten: P, profil });
+        const r = await leitstandLesen(heute, { porten: P, profil, ...(appTempoAn() ? { vorziehen: leitstandVorziehen } : {}) });   /* perf:app_tempo_1223 : Versandtermin et Messung partent avec la première vague, plus l'un après l'autre (AUS : l'ordre d'hier) */
         if ((profil === "chefin" || profil === "master") && leitstandSchnellAn()) { Promise.resolve().then(() => vorwocheSichern(r, heute, { porten: P })).catch(() => {}).then(() => prognoseSichern(r, heute, { porten: P })).catch(() => {}); return r; } if (profil === "chefin" || profil === "master") { try { await vorwocheSichern(r, heute, { porten: P }); } catch { /* l'historique attend la prochaine ouverture */ } }
         if (profil === "chefin" || profil === "master") { try { await prognoseSichern(r, heute, { porten: P }); } catch { /* la prévision attend la prochaine ouverture */ } }   // lot F2B
         return r;
       };
       const schl = `${heute}|${profil}`; const garde = !lesen && !porten && zwillingSchnell1216An(); const r = garde ? await zeitGarde(schl, () => (n > 0 ? lauf() : geteilteLesung(schl, lauf)), { frisch: n > 0 }) : lesen ? await lesen() : (porten || n > 0 ? await lauf() : await geteilteLesung(`${heute}|${profil}`, lauf));   /* FIX-VITESSE 1216 (perf:zwilling_schnell_1216) : ≈ 12 lectures gardées 90 s par jour et profil ; neu() relit et remplace ; AUS : la ligne d'hier */
-      if (lebt && (!j || kasse.gilt(j, heute))) setD(j ? periodeStand(j, r) : r);   /* R28 : une réponse d'un autre jour (ou dépassée) est ignorée ; AUS : la ligne d'hier */
+      if (lebt && (!j || kasse.gilt(j, heute))) { setD(j ? periodeStand(j, r) : r); zahlenDa(); }   /* R28 : une réponse d'un autre jour (ou dépassée) est ignorée ; AUS : la ligne d'hier */
     })();
     return () => { lebt = false; };
   }, [an, heute, lesen, profil, porten, n, pj]);
   const neu = () => setN((x) => x + 1);
   return { daten: useLesungVollstaendig(periodeWert(d, heute), neu), neu };   /* R28 : la valeur d'un autre jour n'est jamais montrée sous celui-ci (AUS : d tel quel) */
 }
-import { q6An } from "../q6/schalter.js"; import { spanne, HISTORIE_WOCHEN } from "../q6/zeitraum.js"; import { leitstandSchnellAn, leitstandVorladen } from "./schnell.js"; import { zwillingSchnell1216An, zeitGarde } from "../perfVitesse1216.js"; /* FIX-VITESSE 1216 (AUS : rien) */ /* HOTFIX 14.12 hotfix:leitstand_schnell_1214 (AUS : rien) */   // Z1 · Q6 15.6 (13.12) : le curseur libre
+import { appTempoAn, zahlenDa } from "../../../lib/appTempo1223.js"; import { leitstandVorziehen } from "../../planspiel1215/host/schnell1222.js"; import { q6An } from "../q6/schalter.js"; import { vorwarnungNachMeldung } from "../../zwillingZustand/zustand.js"; import { spanne, HISTORIE_WOCHEN } from "../q6/zeitraum.js"; import { leitstandSchnellAn, leitstandVorladen } from "./schnell.js"; import { zwillingSchnell1216An, zeitGarde } from "../perfVitesse1216.js"; /* FIX-VITESSE 1216 (AUS : rien) */ /* HOTFIX 14.12 hotfix:leitstand_schnell_1214 (AUS : rien) */   // Z1 · Q6 15.6 (13.12) : le curseur libre

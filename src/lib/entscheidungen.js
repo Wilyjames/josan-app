@@ -1055,8 +1055,8 @@ const BERLIN_FMT = new Intl.DateTimeFormat("en-CA", {
   year: "numeric", month: "2-digit", day: "2-digit",
   hour: "2-digit", minute: "2-digit", second: "2-digit",
 });
-/** Le decalage de Berlin, en millisecondes, a l instant donne. */
-function berlinVersatz(ms) {
+/** Le decalage de Berlin, en millisecondes, a l instant donne. */ const VERSATZ = new Map();   // C2-TEMPO 1223 : il ne change qu'a une heure pleine UTC ; une lecture d'Intl par heure, pas par ligne
+function berlinVersatz(ms) { if (!(ms >= 0 && Number.isInteger(ms))) return versatzLesen(ms); const h = Math.floor(ms / 3600000); let v = VERSATZ.get(h); if (v === undefined) { if (VERSATZ.size > 5000) VERSATZ.clear(); VERSATZ.set(h, v = versatzLesen(h * 3600000)); } return v - (ms % 1000); } function versatzLesen(ms) {
   const p = {};
   for (const x of BERLIN_FMT.formatToParts(new Date(ms))) if (x.type !== "literal") p[x.type] = x.value;
   // Certaines versions d ICU ecrivent minuit « 24 » : le modulo le ramene.
@@ -1064,7 +1064,16 @@ function berlinVersatz(ms) {
   return alsWaereEsUtc - ms;
 }
 /** L instant du premier moment du jour donne, A BERLIN. */
+const MITTERNACHT = new Map();   // VITESSE 23.12 (Z4) : le même jour rend toujours le même instant ; mesuré 70 à 160 ms par tour de la file
 function berlinMitternacht(jahr, monat, tag) {
+  const k = `${jahr}|${monat}|${tag}`, da = MITTERNACHT.get(k);
+  if (da !== undefined) return da;
+  const ms = berlinMitternachtRechnen(jahr, monat, tag);
+  if (MITTERNACHT.size > 4000) MITTERNACHT.clear();
+  MITTERNACHT.set(k, ms);
+  return ms;
+}
+function berlinMitternachtRechnen(jahr, monat, tag) {
   const grob = Date.UTC(jahr, monat - 1, tag);
   const v1 = berlinVersatz(grob);
   let ms = grob - v1;
