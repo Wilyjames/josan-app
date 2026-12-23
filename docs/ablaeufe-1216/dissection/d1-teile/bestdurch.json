@@ -1434,7 +1434,7 @@
           "cible": "state:anwesen (écrit par l'hôte MaPlan, hors part)"
         }
       ],
-      "ecran": "MaPlan (MA-App) src/modules/ma/MaPlan.jsx:586 et src/modules/maDesign2/plan/planGesten.js:131 — hors part",
+      "ecran": "MaPlan (MA-App) src/modules/ma/MaPlan.jsx:586 et src/modules/maDesign2/plan/planGesten.js:135 — hors part",
       "bouton": "⭐ Team melden (Sakra)",
       "declencheur": "clic",
       "suivants": [
@@ -1743,7 +1743,7 @@
     {
       "id": "bestaetigung.uhrzeitMarkeQuittieren",
       "appels": [
-        "src/modules/bestaetigung/logic.js:496",
+        "src/modules/bestaetigung/logic.js:497",
         "src/modules/bestaetigung/components/SchichtBestaetigung.jsx:55"
       ],
       "raison": "« Verstanden » sur la marque « Uhrzeit geändert » : mémoire « déjà vu » par appareil (localStorage), préférence d'affichage"

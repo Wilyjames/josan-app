@@ -284,7 +284,7 @@
       "von": "D5.ln.lnMailVersand",
       "nach": "D5.ln.ruecklaufSignal",
       "art": "code",
-      "schreibt": "supabase/functions/ln-mail/index.ts:353",
+      "schreibt": "supabase/functions/ln-mail/index.ts:447",
       "liest": "supabase/migrations/20261208003400_ln_offenbach_signal.sql:150",
       "signal": "RPC ln_mail_eingang_ablegen → INSERT ln_mail_eingang → Trigger trg_ln_mail_eingang_signal_ins"
     },
@@ -340,7 +340,7 @@
       "von": "D5.band.bandHandeln",
       "nach": "D5.ln.lnAnfordern",
       "art": "code",
-      "schreibt": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:47",
+      "schreibt": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:48",
       "liest": "src/modules/zwillingRegler/verhalten/bandHandlungLn.js:94",
       "signal": "bandHandelnAusfuehren für Fakt regel ln_fehlt → Handlung lnAnfordern"
     },
@@ -348,7 +348,7 @@
       "von": "D5.band.bandHandeln",
       "nach": "D5.ln.unterschriftAnfordern",
       "art": "code",
-      "schreibt": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:47",
+      "schreibt": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:48",
       "liest": "src/modules/zwillingRegler/verhalten/bandHandlungLn.js:23",
       "signal": "bandHandelnAusfuehren für Fakt regel ln_unterschrift_fehlt → Handlung unterschriftAnfordern"
     },

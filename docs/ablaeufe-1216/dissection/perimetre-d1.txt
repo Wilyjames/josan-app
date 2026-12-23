@@ -65,6 +65,8 @@ src/modules/bestaetigung/conf2RejeuTor.js
 src/modules/bestaetigung/erfassenNachConf2Schalter.js
 src/modules/bestaetigung/erinnernGlocke.js
 src/modules/bestaetigung/erinnerungenWoche.js
+src/modules/bestaetigung/fallGruppe1223.jsx
+src/modules/bestaetigung/fallGruppen1223.js
 src/modules/bestaetigung/gehalteneGlocke.js
 src/modules/bestaetigung/gehaltenerVerlauf.js
 src/modules/bestaetigung/glockeInstant.js
@@ -234,6 +236,7 @@ src/modules/einsatzsteuerung/entferntMaId.js
 src/modules/einsatzsteuerung/entferntWieder.js
 src/modules/einsatzsteuerung/ersatzListe.js
 src/modules/einsatzsteuerung/fahrzeugTuevHinweis.js
+src/modules/einsatzsteuerung/karteGruende1223.js
 src/modules/einsatzsteuerung/kastenAuftrag.js
 src/modules/einsatzsteuerung/kastenFluss1121.js
 src/modules/einsatzsteuerung/kopieNurEigene.js
@@ -253,6 +256,8 @@ src/modules/einsatzsteuerung/planSendenGespeichert.js
 src/modules/einsatzsteuerung/planStille.js
 src/modules/einsatzsteuerung/planUnterkunft1214.js
 src/modules/einsatzsteuerung/planWirkung/PlanWirkungBand.jsx
+src/modules/einsatzsteuerung/planWirkung/PlanWirkungStill.jsx
+src/modules/einsatzsteuerung/planWirkung/ohneFolgen.js
 src/modules/einsatzsteuerung/planWirkung/wirkungRechnen.js
 src/modules/einsatzsteuerung/planungsPanel1218.js
 src/modules/einsatzsteuerung/praesenzSchlag.js
@@ -470,6 +475,7 @@ src/modules/maHeute/kopfNichtStoeren.js
 src/modules/maHeute/logic.js
 src/modules/maHeute/maKette.js
 src/modules/maHeute/nurIch1219.js
+src/modules/maHeute/ohneAbwesenheit.js
 src/modules/maHeute/planPastilleN1.js
 src/modules/maHeute/sakraAushangMaId.js
 src/modules/maHeute/stil.js

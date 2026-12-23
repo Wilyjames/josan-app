@@ -35,7 +35,7 @@
     },
     {
      "type": "verlauf",
-     "ou": "src/modules/einsatzsteuerung/nachweisSperre1213.js:71",
+     "ou": "src/modules/einsatzsteuerung/nachweisSperre1213.js:86",
      "quoi": "plan.nachweis_abgelaufen_freigegeben: Begründung der GF, eine Schicht nach Ablauf eines Nachweises zu senden (Schalter business:nachweis_abgelaufen_sperre_1213, AUS)",
      "devrait": false
     },
@@ -799,7 +799,7 @@
    "bouton": "Für diese Woche freigeben",
    "declencheur": "clic",
    "profil": "einsatzleiter",
-   "droit": "src/lib/rechteKatalog.js:240 (sonder.vertrag_kontingent_freigabe : master, chefin, einsatzleiter) ; garde KontingentPanel.jsx:56 hatRecht ; serveur supabase/migrations/20261119142000_hf_vertrag_kontingent_freigabe_recht.sql:39 et 20261120094200_hf_vertrag_kontingent_durchgehend.sql"
+   "droit": "src/lib/rechteKatalog.js:241 (sonder.vertrag_kontingent_freigabe : master, chefin, einsatzleiter) ; garde KontingentPanel.jsx:56 hatRecht ; serveur supabase/migrations/20261119142000_hf_vertrag_kontingent_freigabe_recht.sql:39 et 20261120094200_hf_vertrag_kontingent_durchgehend.sql"
   },
   {
    "signaux": [],
@@ -825,7 +825,7 @@
    "bouton": "Freigabe zurücknehmen",
    "declencheur": "clic",
    "profil": "einsatzleiter",
-   "droit": "src/lib/rechteKatalog.js:240 (sonder.vertrag_kontingent_freigabe) ; serveur supabase/migrations/20261120094200_hf_vertrag_kontingent_durchgehend.sql"
+   "droit": "src/lib/rechteKatalog.js:241 (sonder.vertrag_kontingent_freigabe) ; serveur supabase/migrations/20261120094200_hf_vertrag_kontingent_durchgehend.sql"
   },
   {
    "signaux": [],

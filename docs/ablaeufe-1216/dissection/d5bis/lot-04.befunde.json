@@ -314,14 +314,14 @@
    "id": "RoW.profilziel.soll",
    "art": "gelesen_ohne_wirkung",
    "regler": "Profilziel-Soll (zwilling_profilziel_soll_setzen)",
-   "beleg": "src/modules/zwillingRegler/conceptReste/reglerZiele.js:31",
+   "beleg": "src/modules/zwillingRegler/conceptReste/reglerZiele.js:34",
    "anschluss_de": "Soll ändert nur den Stand erreicht/abweichung (eineSeite/sollZieleRein.js:33); Abweichung sollte eine Aktion/Glocke auslösen."
   },
   {
    "id": "RoW.bedingung.soll",
    "art": "gelesen_ohne_wirkung",
    "regler": "Bedingungs-Soll (bedingung:<key> über zwilling_leitstand_soll_setzen)",
-   "beleg": "src/modules/zwillingRegler/eineSeite/SollZiele.jsx:99",
+   "beleg": "src/modules/zwillingRegler/eineSeite/SollZiele.jsx:102",
    "anschluss_de": "In Lot 04 nur Anzeige (bedingungSollKarte); Überschreitung der zulässigen blockierten Stunden sollte den Bedingungs-Halter alarmieren."
   },
   {
@@ -369,7 +369,7 @@
    "id": "D5.schutz.lohnSchrittNieSelbst",
    "art": "lohn_nach_ja",
    "deckel": 3,
-   "beleg": "src/modules/planspiel1215/lesen/signale.js:257",
+   "beleg": "src/modules/planspiel1215/lesen/signale.js:264",
    "text_de": "Ereignisstart in einen Lohn-Schritt (nicht_anwendbar grund lohn) wird als 'grau, startet nie von selbst, nur mit Ja' ausgewiesen (signale.js:276).",
    "als_regler_de": "Höchststufe je Lohn-Schritt, Standard 3."
   },
@@ -506,17 +506,17 @@
   },
   {
    "id": "zwillingRegler.profilzielSollSetzen",
-   "beleg": "src/modules/zwillingRegler/eineSeite/sollZiele.js:93",
+   "beleg": "src/modules/zwillingRegler/eineSeite/sollZiele.js:95",
    "schreibt": "RPC zwilling_profilziel_soll_setzen",
    "profil": "chefin",
    "rechtZeile": "supabase/migrations/20261213736100_zwilling_profilziel_soll.sql:1"
   },
   {
    "id": "zwillingRegler.bedingungSollSetzen",
-   "beleg": "src/modules/zwillingRegler/eineSeite/sollZiele.js:95",
+   "beleg": "src/modules/zwillingRegler/eineSeite/sollZiele.js:97",
    "schreibt": "zwilling_leitstand_soll_setzen (ziel bedingung:<key>)",
    "profil": "chefin",
-   "rechtZeile": "src/modules/zwillingRegler/eineSeite/SollZiele.jsx:85"
+   "rechtZeile": "src/modules/zwillingRegler/eineSeite/SollZiele.jsx:86"
   },
   {
    "id": "zwillingRegler.stoerungMelden",
