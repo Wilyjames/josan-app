@@ -59,7 +59,7 @@ export function bestaetigenPruefung({ g, datumIso, abwesend = () => null, jetzt 
  *  personnes AVANT le oui ; vide quand il n'y en a pas. */
 export function nochOhneLohn(eintraege, wort, tagText) {
   const x = (eintraege || []).filter((e) => e && e.unbestaetigt);
-  return x.length ? ` — ${wort}: ${x.map((e) => `${e.name} (${tagText(e).trim()})`).join(", ")}` : "";
+  return x.length ? `\n\n⚠ ${wort}: ${x.map((e) => `${e.name} (${tagText(e).trim()})`).join(", ")}` : "";
 }
 
 /** Clé (AUS) : sous elle, le oui en lot LAISSE OUVERTES les Schichten d'une personne

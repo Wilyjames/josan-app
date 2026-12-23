@@ -50,7 +50,7 @@ describe("Durchführungs-Board", () => {
   it("das Ja für alle nennt, wer ohne Lohn bleibt", () => {
     const tag = () => " Di 22.12. ";
     expect(nochOhneLohn([{ name: "Alba Testmann" }], "W", tag)).toBe("");
-    expect(nochOhneLohn([{ name: "Alba Testmann" }, { name: "Bruno Probe", unbestaetigt: true }], "W", tag)).toBe(" — W: Bruno Probe (Di 22.12.)");
+    expect(nochOhneLohn([{ name: "Alba Testmann" }, { name: "Bruno Probe", unbestaetigt: true }], "W", tag)).toBe("\n\n⚠ W: Bruno Probe (Di 22.12.)");
   });
   it("wer laut genehmigtem Antrag fehlt, steht da ; das Sammel-Ja lässt ihn erst mit dem Schalter offen", async () => {
     const krank = [{ id: "a1", typ: "krank", status: "genehmigt", name: "Alba Testmann", von: "2026-12-14", bis: "2026-12-15" }];
@@ -62,7 +62,7 @@ describe("Durchführungs-Board", () => {
     _readFromFuerBank({ [MASSE_ABWESEND_SCHALTER]: "an" });
     expect(schirm(krank)).toContain("als durchgeführt bestätigen (1)"); expect(schirm(krank)).toContain("df-abwesend");
     _readFromFuerBank({});
-    expect(abwesendeNamen([{ name: "Alba Testmann" }, { name: "Cleo Muster" }], (e) => e.name === "Alba Testmann", "W", () => "Mo")).toBe(" — W: Alba Testmann (Mo)");
+    expect(abwesendeNamen([{ name: "Alba Testmann" }, { name: "Cleo Muster" }], (e) => e.name === "Alba Testmann", "W", () => "Mo")).toBe("\n\n⚠ W: Alba Testmann (Mo)");
   });
   it("noch am Lesen : keine Zahl, kein Sammelknopf", () => {
     stelle([zeile(0, 0, "Alba Testmann", "offen")], { laedt: true, state: {} });
