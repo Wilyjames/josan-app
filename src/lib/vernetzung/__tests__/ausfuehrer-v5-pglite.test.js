@@ -109,8 +109,8 @@ describe("VERNETZUNG V5 · migration 20261217120400", () => {
     const fremd = await sicht("master", drei.id);
     expect(fremd).toMatchObject({ entschieden_name: "Chefin Banc", entschieden_ich: false });   // un autre compte : le nom, pas « ich »
     expect(J(fremd)).not.toContain(KONTEN.chefin.sub);
-    await q("update public.profiles set name = '  ' where id = $1", [KONTEN.chefin.sub]);
-    expect(await sicht("master", drei.id)).toMatchObject({ entschieden_name: null, entschieden_ich: false });   // nom vide = inconnu
+    await q("update public.profiles set name = '  ', email = 'anna.beispiel@example.invalid' where id = $1", [KONTEN.chefin.sub]);
+    expect(await sicht("master", drei.id)).toMatchObject({ entschieden_name: "Anna Beispiel", entschieden_ich: false });   // compte sans nom : tiré de l'adresse, jamais l'adresse
     await q("update public.profiles set name = 'Chefin Banc' where id = $1", [KONTEN.chefin.sub]);
     const vier = await anlegen("k-wer-vier", 4);
     await q("update public.zwilling_auftraege set einspruch_bis = now() - interval '1 minute' where id = $1", [vier.id]);
