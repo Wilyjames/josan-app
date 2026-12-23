@@ -187,7 +187,7 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
             <div className="kf-zahl"><b className="tnum red">−{euroDe(sim.kraftstoff)}</b>
               <span>{tt("Kraftstoff-Abzüge offen")}</span></div>}
           {sim.abzuege > 0 &&
-            <div className="kf-zahl"><b className="tnum">{euroDe(sim.auszahlung)}</b>
+            <div className="kf-zahl"><b className="tnum">{zahlOderStrich(euroDe(sim.auszahlung), QUELLE.lohn)}</b>
               <span>{tt("voraussichtliche Auszahlung")}</span></div>}
           {/* HOTFIX 11.11 ① : mois en cours → pas de chiffre (11 jours contre un mois complet) ; couleur neutre, l'écart ne juge pas */}
           {vergleich && (vergleich.laeuft
