@@ -30,7 +30,7 @@ export function antriebNeu({ teile, kontext, gib, gibDran = () => {}, arbeitet =
   }
   const fertig = (s) => {
     if (!lebt) return
-    const ng = sagen([...zustand.values()], T, wann, gut.get('RECHTE') || null); if (s.gescheitert) ng.unshift({ was: 'Neue Daten' })
+    const ng = sagen([...zustand.values()], T, wann, gut.get('RECHTE') || null, { gefallen: s.gefallen || [], quellen: gut.get('QSTAND') || [] }); if (s.gescheitert) ng.unshift({ was: 'Neue Daten' })
     // un passage qui n'a rien lu n'a pas d'heure à lui : celle d'avant reste
     stand = { gelesen: s.gescheitert ? (stand ? stand.gelesen : null) : s.gelesen, werte: gut, nichtGelesen: ng, lesung: lesungFuerAutopilot(s.K || null, T) }
     ruf(gib, stand); arbeitet(false)
