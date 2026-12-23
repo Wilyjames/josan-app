@@ -71,6 +71,7 @@ wer.js
 teile/d4-eingabe.js
 uebergabe.js
 entschieden.js
+ueberblick.js
 direkt-kern.js
 neuer-stand.js
 teile/e1-direkt.js
