@@ -246,3 +246,6 @@ Contient `c4/h98-konto-1223` @ f69f3b499a4 et A2 c6ba7a3a31e (semaines groupées
 - **Banc, profils l'un après l'autre** : unterkunft, lohn (« nicht gelesen »), chefin 73, unterkunft 73, lohn 73 ; et lnb, unterkunft, lohn, einsatzleiter, verwaltung : 73 partout. Lignes de 52 px, boutons de 44 px.
 - **Tests** : 6848 verts, 6 rouges, tous aussi rouges sur f69f3b499a4 : `chiffres-lage-1215` (4) et `k713-1215` (1), « clé éteinte = identique à l'octet » ; `rueckkehr-1219` (1), MeinZwillingNeu.jsx importe le moteur Rückkehr. Pour k713, premier rouge : d90ce8d8c9b, la réunion de 3e990376b56.
 - **Pas fait** : suite entière, Safari, vrai téléphone, vraie base.
+
+## Remplacé par 8f32a15a38c159c4776ab32bdfcf1d20eaccfbd6 (même branche)
+Contient h98-konto @ f9fe83f0c0d. En plus : droit médical lu à un seul endroit (banc w4 vert) ; « dran » dit la même personne que « Zuständig ist ». Tests larges : 6955 verts, les 6 mêmes rouges que la base. Banc dans l'app : fait sur 53acefb20d0, pas refait ici.
