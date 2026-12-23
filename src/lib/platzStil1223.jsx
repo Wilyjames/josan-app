@@ -3,5 +3,6 @@
 // Clé zwilling:modul_verhalten_1213 absente (la carte ne viendra pas) : null, aucun nœud. Posé par le fil d'Ariane avec css:neu_unten_1221.
 import { modulVerhaltenAn } from "../modules/zwillingRegler/verhalten/schalter.js";
 
-export const PLATZ_CSS = "@media screen and (min-width:768px){.content>.co-finanzen:not(:has(>.zvh,>.zvh-platz)){padding-top:616px}}";
+export const PLATZ_CSS = "@media screen and (min-width:768px){.content>.co-finanzen:not(:has(>.zvh,>.zvh-platz)){padding-top:616px}}"
+  + "@media screen and (max-width:767.98px){.content>.co-finanzen:not(:has(>.zvh,>.zvh-platz)){padding-top:min(616px,85svh)}}";   // téléphone : un écran de place (CSS-TELEFON, 24.12)
 export function platzStil({ an = modulVerhaltenAn } = {}) { return an() ? <style data-platz="">{PLATZ_CSS}</style> : null; }

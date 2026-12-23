@@ -59,6 +59,10 @@ export const LANGE_TEXTE_1223_CSS = `
    elles étaient peintes sous le squelette, puis poussées hors de l'écran par le contenu */
 .shell .content:has(>:is(.skel-karte,.koo-skel,.vlf-skel),>.kf-lt.stk>.sec:only-child>.sec-b>.skel-karte,>.kf-lt.stk>.sec>.sec-b[aria-busy="true"],>.rf-qm-projekte [aria-busy="true"])>:is([data-anker="zwilling.modul-band"],[data-anker="t45-5.gf-abteilung-steuerung"],.jd-band-ende){visibility:hidden}
 .shell [data-anker="auditmappe.schirm"]:has(>[data-anker="auditmappe.laedt"])~*{visibility:hidden}
+/* « Mein digitaler Zwilling » : tant que les étapes sont lues, ce qui suit garde sa place sans se montrer */
+.content .tb-mzf>.tb-mzf-hinweis~*{visibility:hidden}
+/* « Meine Aufgaben », liste pas encore lue : un écran de place, comme à partir de 768 (koordination.js) */
+@media (max-width:767.98px){.content>.aufg:has(>.aufg-leer){margin-bottom:100svh}}
 /* ③ tablette : une colonne au lieu de deux trop étroites, 44 px pour le doigt */
 @media (max-width:1024px){
  .shell .content .rf-komm-wa .wax-tagz{gap:var(--sp-2)}
