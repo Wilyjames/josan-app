@@ -6,6 +6,7 @@ import { HAUS_LISTE } from './hausListe.js'
 import { mitRecht, trennen } from '../rechteHaus.js'
 import { standSatz } from '../hilfe/luecke.js'
 import { mitPlus } from './raeumePlus.js'
+import { antwortMitDingen, raumInhalt } from './raumInhalt.js'
 import { baustellenSetzen, personenSetzen } from './plaetze.js'
 const L = (x) => (Array.isArray(x) ? x : [])
 const NICHT = 'Nicht gelesen.', BALD = 'Wird gelesen.', ZU = 'Für dein Profil nicht sichtbar.'
@@ -54,11 +55,13 @@ export function haeuserForm({ BAU, EINZEL, STAMM, SAKRA = null, BSALT = null, LE
   }
   const N = [], NM = new Map(), nam = (t) => { t = s(t); let i = NM.get(t); if (i == null) { i = N.length; N.push(t); NM.set(t, i) } return i }
   const zimmer = (m, h, nurObj) => {
-    const ob = L(m && m.objekte), inh = L(m && m.inhalte)
+    const ob = L(m && m.objekte), inh = L(m && m.inhalte), inhalt = nurObj ? null : raumInhalt(h, ob)
     return L(m && m.achse && m.achse.stufen).map((q, ri) => {
-      const d = ob.filter((o) => o.stufe === q.id).sort((a, b) => rang(a) - rang(b)).map((o) => { const i = nimm(o, h); if (!nurObj) merke(o.id, h, ri, i); return i })
+      const R = inhalt ? inhalt(q.id) : { zahl: ob.filter((o) => o.stufe === q.id), dazu: [], satz: '' }
+      const d = [...R.zahl].sort((a, b) => rang(a) - rang(b)).map((o) => { const i = nimm(o, h); if (!nurObj) merke(o.id, h, ri, i); return i })
+      for (const o of R.dazu) merke(o.id, h, ri, nimm(o, h))   // zählt nicht mit, bleibt aber über seine Verbindungen und seine Handgriffe erreichbar
       const w = (a) => eindeutig(inh.filter((x) => x.stufe === q.id && x.art === a).map((x) => nam(x.name)))
-      return { n: s(q.name), t: s(q.text), l: s(q.leer), d, i: nurObj ? null : [w('ablauf'), w('signal'), w('geste'), w('schirm'), w('haus')] }
+      return { n: s(q.name), t: [s(q.text), R.satz].filter(Boolean).join(' '), l: s(q.leer), d, i: nurObj ? null : [w('ablauf'), w('signal'), w('geste'), w('schirm'), w('haus')] }
     })
   }
   const dinge = (m, h) => zimmer(m, h, true).map((r) => r.d)
@@ -75,9 +78,9 @@ export function haeuserForm({ BAU, EINZEL, STAMM, SAKRA = null, BSALT = null, LE
     if (!m && zu(h)) { H[h] = { r: a.r.map(([n]) => ({ n, t: '', l: ZU, d: [], i: null })), q: '', a: ZU, kw: '', x: [], ng: [], fehlt: 1, zu: 1 }; def[h] = { ...a }; continue }
     const lu = halt(h)
     if (!m) { const bald = !!(BAU[PROFIL[h] || h] || {}).offen, satz = bald ? BALD : NICHT, was = !bald && lu.fehlt.length ? lu.fehlt.map((x) => `${x}: nicht gelesen`) : [`${a.n}: ${bald ? 'wird gelesen' : 'nicht gelesen'}`]; ng.push([h, was.join(', ')]); H[h] = { r: a.r.map(([n]) => ({ n, t: '', l: satz, d: [], i: null })), q: '', a: satz, kw: '', x: [], ng: was, fehlt: 1 }; def[h] = { ...a }; continue }
-    const nie = (t) => verdeckt(t, h), selbst = L(m.nichtGelesen).map((x) => txt(x) || s(x && x.name)).filter(Boolean), fehlt = trennen(eindeutig([...lu.fehlt, ...selbst, ...L(lu.ohne).filter((w) => ![...selbst, ...L(m.hinweise).map(s)].some((x) => x.startsWith(w)))]), nie)   // refus ≠ panne, aussi pour une seule pièce de la maison
+    const inhalt = raumInhalt(h, m.objekte), nie = (t) => verdeckt(t, h), selbst = L(m.nichtGelesen).map((x) => txt(x) || s(x && x.name)).filter(Boolean), fehlt = trennen(eindeutig([...lu.fehlt, ...selbst, ...L(lu.ohne).filter((w) => ![...selbst, ...L(m.hinweise).map(s)].some((x) => x.startsWith(w)))]), nie)   // refus ≠ panne, aussi pour une seule pièce de la maison
     const r = zimmer(m, h).map((x) => ({ ...x, l: mitRecht(x.l, nie) })), mehr = [fehlt.satz, ohneRaum(m)].filter(Boolean)
-    H[h] = { r, q: s(m.frage), a: (haltSatz(lu, h) + (txt(m.antwort) || (r.every((x) => !x.d.length) && fehlt.satz) || '')).trim(), kw: s(m.kw), x: [...mehr, ...L(m.hinweise).map((x) => mitRecht(s(x), nie)).slice(0, 6)], ng: fehlt.ng }
+    H[h] = { r, q: s(m.frage), a: (haltSatz(lu, h) + (antwortMitDingen(txt(m.antwort), eindeutig(st.flatMap((q) => inhalt(q.id).zahl)), h) || (r.every((x) => !x.d.length) && fehlt.satz) || '')).trim(), kw: s(m.kw), x: [...mehr, ...L(m.hinweise).map((x) => mitRecht(s(x), nie)).slice(0, 6)], ng: fehlt.ng }
     const neu = PLUS && PLUS[h] ? PLUS[h].stufen.length : 0, eigen = st.length - neu, raumVon = (q) => [s((q.raum && q.raum.name) || q.name), MOEBEL[(q.raum && q.raum.moebel) || q.moebel] || 'buero']; def[h] = { ...a, r: eigen === a.r.length ? [...a.r, ...st.slice(eigen).map(raumVon)] : st.map(raumVon) }
   }
 

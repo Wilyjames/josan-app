@@ -7,11 +7,13 @@ import { fallenFuer, wortFuer, lochIn } from '../hilfe/luecke.js'
 import { mitMeldungen } from '../hilfe/innenLauf.js'
 import { lesungFuerAutopilot } from '../autopilotLesung.js'
 import { laufen } from '../lauf.js'
+import { dauerlaufNeu } from '../dauerlauf.js'
 import { kontextNeu } from '../kontext.js'
+import { sagen } from '../../host/sagen.js'
 import { schalterLeserSetzen } from '../../../../lib/schalterKarte.js'
 import { leseFehlerMelden, leseFehlerFrei, _leseFehlerVergessen } from '../../../../lib/leseFehler.js'
 
-const J = Date.UTC(2026, 0, 5, 9), M = 60000, warte = (ms) => new Promise((r) => setTimeout(r, ms)), NAMEN = [...DOMAENEN, ...PROFILE.map((p) => 'profil/' + p)]
+const J = Date.UTC(2026, 0, 5, 9), M = 60000, warte = (ms) => new Promise((r) => setTimeout(r, ms)), bis = async (f) => { for (let i = 0; i < 400 && !f(); i++) await warte(10) }, NAMEN = [...DOMAENEN, ...PROFILE.map((p) => 'profil/' + p)]
 const KEYS = teil.tabellen.filter((t) => t.startsWith('app_state#')).map((t) => t.slice(10).replace('week:*', 'week:05.01-11.01.26'))
 let aus = new Set(), stand = 1, gelesen = []
 // die App im Kleinen: Fällt der Schlüssel, liefert sie still einen anderen Inhalt (die Kopie), und nur das Register weiß es
@@ -71,13 +73,24 @@ describe('der Rest der Kette', () => {
     const t = { name: 't', braucht: [], liefert: ['T'], tabellen: ['app_state#state:a', 'app_state#state:b'], rechne: async (K, { luecke }) => { for (const k of ['state:a', 'state:b']) leseFehlerMelden(k, { status: 503, message: 'aus' }); luecke(['state:a']); return { T: 1 } } }
     expect((await laufen(K0(0), [t])).bericht[0]).toMatchObject({ zustand: 'fehler', kopie: ['state:a', 'state:b'] })
   })
+  it('Dauerlauf: ein Haus mit Lücke wird von selbst nachgelesen, sobald der Schlüssel wieder da ist, und nur die Betroffenen', async () => {
+    const st = []; let min = 0; const d = dauerlaufNeu({ teile: [quelle, teil], kontext: async (alt) => K0(min++, alt), fertig: (s) => { st.push(s) }, wiederMs: [30, 30, 30], ruheMs: 0, atmen: null, fenster: false })
+    await d.start(); aus.add('state:fuelwk'); d.geaendert(['app_state#state:fuelwk']); await bis(() => lochIn(d.stand().K.BAU).length); expect(lochIn(d.stand().K.BAU)).toEqual(['Kraftstoff'])
+    d.geaendert(['app_state#state:dispomsgs']); await warte(60); expect(lochIn(d.stand().K.BAU)).toEqual(['Kraftstoff'])   // ein anderer Durchgang vergisst die Lücke nicht
+    aus.clear(); stand = 3; gelesen = []; await bis(() => !lochIn(d.stand().K.BAU).length); expect(lochIn(d.stand().K.BAU)).toEqual([]); expect(d.stand().K.BAU.finanzen.m.stand).toBe(3); expect(gelesen).not.toContain('material')
+    const n = st.length; await warte(80); expect(st.length).toBe(n); d.halt()
+  })
+  it('die Seite nennt, was fehlt, mit der Uhr; ohne Lücke nichts', () => {
+    const e = { name: 'bau', zustand: 'fertig', kopie: ['state:fuelreq'], gehalten: { worte: ['Kraftstoff-Anfragen'], seit: J } }
+    expect(sagen([e], [teil], new Map([['bau', J + M]]))).toEqual([{ was: 'Kraftstoff-Anfragen', grund: 'keine Antwort vom Server', stand: new Date(J).toISOString() }]); expect(sagen([{ name: 'bau', zustand: 'fertig' }], [teil], new Map())).toEqual([])
+  })
   it('der Autopilot entscheidet nichts auf einem Haus von vorhin', () => {
     const t = [{ name: 'bau', braucht: [], liefert: ['BAU'], tabellen: [] }, { name: 'f', braucht: ['BAU'], liefert: ['FAELLE'], tabellen: [] }], K = K0(0); for (const [n, w] of [['BAU', { fuhrpark: { m: {}, fehlt: ['Tankanfragen'], seit: J } }], ['FAELLE', []]]) { K.werte.set(n, w); K.zeiten.set(n, J) }
     expect(lesungFuerAutopilot(K, t, { braucht: { FAELLE: 'Fälle' } }).fehlt).toEqual(['Tankanfragen']); K.werte.set('BAU', { fuhrpark: { m: {} } }); expect(lesungFuerAutopilot(K, t, { braucht: { FAELLE: 'Fälle' } }).fehlt).toEqual([])
   })
   it('Signale: die Glocke ist gefallen, dann ohne ihre Kopie („Signale: nicht gelesen“)', async () => {
-    const modul = async () => ({ innenMeldungenAn: () => true, sitzungsWer: () => ({}), innenMeldungenLesen: async () => ['alt'] }), q = { weeks: [] }, einmal = (_, f) => f()
-    expect(await mitMeldungen({ profil: 'chefin', einmal }, q, { modul })).toEqual({ weeks: [], meldungen: ['alt'] }); leseFehlerMelden('state:notifv2', { status: 503, message: 'aus' }); expect(await mitMeldungen({ profil: 'chefin', einmal }, q, { modul })).toBe(q)
+    const modul = async () => ({ innenMeldungenAn: () => true, sitzungsWer: () => ({}), innenMeldungenLesen: async () => ['alt'] }), q = { weeks: [] }
+    expect(await mitMeldungen(K0(0), q, { modul })).toEqual({ weeks: [], meldungen: ['alt'] }); leseFehlerMelden('state:notifv2', { status: 503, message: 'aus' }); expect(await mitMeldungen(K0(0), q, { modul })).toBe(q)
   })
   it('die Glocke fällt: jedes Haus bleibt frisch und nennt die Signale; das Haus „Signale“ behält seinen Stand mit SEINER Uhr, auch über eine ganze Lesung; danach ist alles wieder da', async () => {
     const A0 = fest.IQ; fest.IQ = { weeks: [], meldungen: ['a'] }

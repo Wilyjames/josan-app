@@ -1,4 +1,5 @@
 import { bandFolgen, bandUnten } from '../band.js'
+import { Werte, packe, auspacke } from '../texte.js'
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import fs from 'node:fs'
 import vm from 'node:vm'
@@ -112,10 +113,10 @@ describe('antrieb', () => {
     const ng = gibAusfall.mock.calls[0][0].nichtGelesen; expect(ng).toContainEqual({ was: 'Fälle', grund: 'wird gelesen' }); expect(ng.filter((x) => x.was === 'Zahlen der Stadt')).toMatchObject([{ grund: 'keine Antwort vom Server' }])
     expect(letzte().erst).toBeUndefined(); expect(JSON.stringify(letzte().nichtGelesen)).not.toMatch(/wird gelesen/); a.stop()
   })
-  it('der Server fällt MITTEN im Durchgang aus: sofort gesagt, nicht erst am Ende ; ein einzelner Schlüssel heißt nicht „Server weg“', async () => {
+  it('der Server fällt MITTEN im Durchgang aus: sofort gesagt, nicht erst am Ende ; schon ein einzelner Schlüssel lässt nachfragen, ob der Server antwortet (buehne.js)', async () => {
     let keys = ['state:a'], tor = null; const gibAusfall = vi.fn(), kaputt = (k) => { throw Object.assign(new Error('Failed to fetch: nur die Kopie des Geräts'), { kopie: k }) }
     const { a, letzte, wach } = bau([T('zahlen', [], ['ZAHLEN'], ['ta'], async () => (tor ? kaputt(keys) : { ZAHLEN: 1 })), T('d1', ['ZAHLEN'], ['D1'], [], async () => ({ D1: 1 })), T('langsam', [], ['L'], ['ta'], async () => { if (tor) await tor; return { L: 1 } })], { gibAusfall })
-    await a.wecken(); expect(gibAusfall).not.toHaveBeenCalled(); expect(letzte().weg).toBe(false); let auf; tor = new Promise((r) => { auf = r }); await wach('ta'); await ruhe(); expect(gibAusfall.mock.calls.at(-1)[0]).toMatchObject({ weg: false, nichtGelesen: [{ was: 'Zahlen der Stadt', grund: 'keine Antwort vom Server' }] }); auf(); await ruhe(); await ruhe()
+    await a.wecken(); expect(gibAusfall).not.toHaveBeenCalled(); expect(letzte().weg).toBe(false); let auf; tor = new Promise((r) => { auf = r }); await wach('ta'); await ruhe(); expect(gibAusfall.mock.calls.at(-1)[0]).toMatchObject({ weg: true, nichtGelesen: [{ was: 'Zahlen der Stadt', grund: 'keine Antwort vom Server' }] }); auf(); await ruhe(); await ruhe()
     keys = ['a', 'b', 'c', 'd', 'e']; tor = Promise.resolve(); await wach('ta'); await ruhe(); await ruhe(); expect(gibAusfall.mock.calls.at(-1)[0].weg).toBe(true); expect(letzte().weg).toBe(true); tor = null; await wach('ta'); await ruhe(); await ruhe(); expect(letzte()).toMatchObject({ weg: false, nichtGelesen: [] }); a.stop()
   })
   it('die Bausteine laden nicht: gesagt, ohne Uhrzeit zu erfinden ; der nächste Versuch gelingt', async () => {
@@ -143,6 +144,14 @@ describe('bühne', () => {
     expect(W.HO).toBeUndefined(); W.von('gezeigt'); expect(W.A.wecken).toHaveBeenCalledTimes(1); await vi.advanceTimersByTimeAsync(0); expect(W.HO).toBeDefined(); expect(W.b().phase).toBe('seite'); W.pass(voll(), 50000); const s = W.art('stand').at(-1); expect(s).toMatchObject({ quelle: 'direkt', gelesen: '1970-01-01T00:00:50.000Z' }); expect(JSON.stringify(s)).not.toContain('geheim'); expect(JSON.parse(s.d1)).toEqual({ x: 1, t: '1.250,50 € offen' }); expect(Object.keys(JSON.parse(s.d3)).sort()).toEqual(['betr', 'bew', 'einst', 'ged', 'kern', 'kom', 'profil', 'zeit']); expect(W.art('autopilot').at(-1)).toMatchObject({ lesung: { gelesen: 50000 }, mensch: { darf: true } })
     W.pass(voll(2), 60000, [{ was: 'Motoren' }]); const t = W.art('stand').at(-1); expect(Object.keys(t).filter((k) => /^d\d$/.test(k))).toEqual(['d1']); expect(t.nichtGelesen).toEqual([{ was: 'Motoren' }]); W.B.stop(); expect(W.H.stop).toHaveBeenCalled(); expect(vi.getTimerCount()).toBe(0)
   })
+  it('aus dem Worker kommen die Blöcke als Text: die Seite bekommt Zeichen für Zeichen dasselbe, mit und ohne Recht auf Beträge, auch wenn ein Stück fehlt', async () => {
+    const welten = [['ganz', () => {}], ['ohne ged und kom', (m) => { m.delete('Z_ged'); m.delete('Z_kom') }], ['einst zu', (m) => m.set('Z_einst', null)], ['entschieden', (m) => m.set('ENTSCHIEDEN', { a: ['5,00 €'] })], ['andere Liste', (m) => { m.delete('Z_bew'); m.set('D1', { ma: [{ n: 'B' }], bs: [], o: [] }) }]]
+    for (const k of ['gf', 'el']) for (const [name, f] of welten) {
+      const d1 = { x: 1, ma: [{ n: 'A „x“' }], bs: [{ n: 'BS 1', weg: undefined }], o: [{ a: 'v', n: 'Bus' }], t: '1.250,50 € offen' }, erst = voll(); erst.set('D1', d1).set('Z_profil', { liste: [['gf', 1]] }); const dann = new Map(erst); f(dann)
+      const lauf = async (form) => { const W = welt({ k, wer: `${k} ${name} ${form}` }); await W.B.los(); W.von('bereit'); const M = new Werte(); for (const [i, m] of [erst, dann].entries()) { if (form) for (const n of [...M.keys()]) if (!m.has(n)) M.delete(n); if (form) for (const [n, w] of m) M.set(n, auspacke(packe(n, w))); W.pass(form ? M : m, 50000 + i, m === dann ? [{ was: 'Motoren' }] : []) } W.B.stop(); return W.art('stand') }
+      const alt = await lauf(false), neu = await lauf(true); expect(neu, `${k} ${name}`).toEqual(alt); expect(alt).toHaveLength(2)
+    }
+  })
   it('Server weg, Netz da: die alte Lesung behält ihre Uhrzeit, der Puls sagt „nicht verbunden“ NACH dem Stand, und sagt es wieder richtig, sobald gelesen ist', async () => {
     const W = welt(); await W.B.los(); W.von('bereit'); W.pass(voll(), 50000); W.von('gezeigt'); expect(W.art('puls').at(-1).verbunden).toBe(true)
     W.G.arbeitet(true); W.G.gibAusfall({ nichtGelesen: [{ was: 'Kosten' }], weg: false }); expect(W.art('stand').at(-1)).toMatchObject({ gelesen: '1970-01-01T00:00:50.000Z', nichtGelesen: [{ was: 'Kosten' }] }); expect(W.art('puls').at(-1).verbunden).toBe(true)
@@ -164,6 +173,11 @@ describe('bühne', () => {
     vi.advanceTimersByTime(FRAGE_MS); W.G.gibAusfall(aus); await ruhe(); expect(lebt).toHaveBeenCalledTimes(2); vi.advanceTimersByTime(FRAGE_MS); expect(P()).toMatchObject({ verbunden: false, netz: 'weg' }); antwort(true); await ruhe(); expect(P().verbunden).toBe(true)
     vi.advanceTimersByTime(FRAGE_MS); W.G.gibAusfall(aus); await ruhe(); antwort(false); await ruhe(); expect(P().verbunden).toBe(false); W.pass(voll(2), 60000); expect(P().verbunden).toBe(true)
     W.G.gibAusfall(aus); await ruhe(); W.B.stop(); expect(vi.getTimerCount()).toBe(0)
+  })
+  it('einmal unterbrochen, dann bleibt nur ein Schlüssel gefallen: antwortet der Server wieder, sagt die Seite es, auch wenn der Durchgang noch etwas Gefallenes nennt', async () => {
+    let da = false; const lebt = vi.fn(async () => da), W = welt({ lebt }), P = () => W.art('puls').at(-1), aus = { nichtGelesen: [{ was: 'Kosten' }], weg: true }
+    await W.B.los(); W.von('bereit'); W.pass(voll(), 50000); W.G.gibAusfall(aus); await ruhe(); expect(P().verbunden).toBe(false); W.G.gibAusfall(aus); await ruhe(); expect(P().verbunden).toBe(false)
+    da = true; W.G.gibAusfall(aus); await ruhe(); expect(P().verbunden).toBe(true); expect(W.art('stand').at(-1).nichtGelesen).toEqual([{ was: 'Kosten' }]); W.B.stop()
   })
   it('erste Öffnung in zwei Schritten: die Stadt steht, aber nur die ganze Lesung wird aufbewahrt', async () => {
     const W = welt(); await W.B.los(); expect(W.G.inZweiZeiten()).toBe(true); W.von('bereit'); const erst = { gelesen: 5, werte: new Map([['D1', {}], ['D2', { wird: 1 }], ['Z_kern', {}]]), nichtGelesen: [{ was: 'Fälle', grund: 'wird gelesen' }], lesung: null, erst: true }; W.G.gib(erst)

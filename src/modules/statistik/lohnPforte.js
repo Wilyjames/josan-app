@@ -9,7 +9,7 @@
 // ============================================================
 import { useMemo } from "react";
 import { zaehltMit } from "../lohn/logic.js";
-import { useLohnKonfig } from "../lohn/hooks.js";
+import { useLohnKonfig } from "../lohn/hooks.js"; import { merkPlaetze } from "../../lib/merkPlaetze1223.js"; const pforteGeteilt = merkPlaetze(2);   // 23.12 : la même porte (même objet) pour chaque écran → buildGeld se partage
 import { lohnMonatKonfig, useLohnStatusMap } from "../lohn/lohnMonatQuelle.js"; import { statusMapMitIst, statusMapMitAbrechnung } from "../lohn/istGilt.js";
 
 /** Pur : la porte de la paie pour une Konfig et une carte de statuts. */
@@ -25,7 +25,7 @@ export function useLohnPforte(data) {
   const konfig = useMemo(() => lohnMonatKonfig(kf.konfig), [kf.konfig]);
   const { statusMap, confQ } = useLohnStatusMap(data, konfig);
   const bereit = !kf.laedt && (!konfig.nurBestaetigt || !!confQ.isSuccess);
-  return useMemo(() => (bereit ? lohnPforte(konfig, statusMap) : null), [bereit, konfig, statusMap]);
+  return useMemo(() => (bereit ? pforteGeteilt([JSON.stringify({ ...konfig, bisTag: null, bisJetzt: null }), statusMap], () => lohnPforte(konfig, statusMap)) : null), [bereit, konfig, statusMap]);
 }
 
 /** Hors React (lecteurs asynchrones, p. ex. dokumentation/repository.js LESER.statistik) :
