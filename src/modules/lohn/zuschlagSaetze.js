@@ -204,7 +204,7 @@ export async function zuschlagSatzEintragen({ sd, eingabe, drole, geschlossen = 
   const fehler = eingabePruefen(eingabe, { sd, geschlossen });
   if (fehler.length) { const err = new Error(fehler.join(" · ")); err.code = "eingabe"; err.fehler = fehler; throw err; }
   const r = satzAbDatum(sd, eingabe);
-  await schreiben(r.sd);
+  if ((await schreiben(r.sd)) === false) throw new Error(NICHT_GESPEICHERT);   // 23.12 : `setStammdaten` ne rejette jamais, il rend `false` — un refus n'est pas « gespeichert », et le Verlauf n'en dit rien
   if (typeof journal === "function") {
     try {
       const vma = eingabe.art === ART_VMA;
@@ -276,6 +276,7 @@ export function uezNach8hUmwandeln(sd, i, { gueltigAb, referenz = UEZ_REFERENZ_S
     vorher: `${String(satzVon(alt)).replace(".", ",")} ${einheitZeichen(alt)} auf alle Stunden (Wochentag Mo–So)`,
     nachher: `${String(satzVon(neu)).replace(".", ",")} ${einheitZeichen(neu)} nach ${String(ref).replace(".", ",")} h/Tag ab ${datumDe(gueltigAb)}` };
 }
+const NICHT_GESPEICHERT = "Nicht gespeichert — der Server hat die Änderung nicht übernommen. Bitte neu laden und erneut versuchen.";
 /** DIE TÜR des Knopfs : Recht, Prüfung, Schreiben, Verlauf (wie zuschlagSatzEintragen). */
 export async function uezUmwandelnEintragen({ sd, i, drole, gueltigAb, referenz, geschlossen = [], schreiben, journal = null }) {
   if (!darfZuschlaegeBearbeiten(drole)) {
@@ -283,7 +284,7 @@ export async function uezUmwandelnEintragen({ sd, i, drole, gueltigAb, referenz,
     err.code = "kein_recht"; throw err;
   }
   const r = uezNach8hUmwandeln(sd, i, { gueltigAb, referenz, geschlossen });
-  await schreiben(r.sd);
+  if ((await schreiben(r.sd)) === false) throw new Error(NICHT_GESPEICHERT);   // 23.12 : `setStammdaten` ne rejette jamais, il rend `false` — un refus n'est pas « gespeichert », et le Verlauf n'en dit rien
   if (typeof journal === "function") {
     try { journal("zuschlag_regel_geaendert", { regel: r.name || "—", feld: "Art", gueltigAb: datumDe(gueltigAb) }, r.vorher, r.nachher); }
     catch { /* der Verlauf hält das Schreiben nie auf */ }

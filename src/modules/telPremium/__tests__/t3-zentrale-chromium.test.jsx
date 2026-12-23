@@ -6,7 +6,7 @@
 //   ② clé AN : pas de défilement en largeur, aucun texte coupé ;
 //   ③ AN : cibles tactiles ≥ 2.75rem (44) sur les boutons des écrans ;
 //   ④ AN : contraste AA (4.5:1) des textes mesurés ;
-//   ⑤ AN : la pastille de l'assistant ne recouvre ni la barre du bas ni la dernière ligne (page défilée au bout) ;
+//   ⑤ AN : la pastille de l'assistant est dans la barre du bas, à sa place : ni un bouton de la barre, ni la dernière ligne ne sont recouverts (page défilée au bout) ;
 //   ⑥ aucune erreur de page.
 //  CAPTURES (facultatif) : T3_BILDER=<dossier> écrit les captures ; sans elle, rien n'est écrit.
 // ============================================================
@@ -125,7 +125,9 @@ function MESSEN() {
   const k = document.querySelector(".jd-knopf"); const bar = document.querySelector(".mobbar");
   const kb = k.getBoundingClientRect(); const bb = bar.getBoundingClientRect();
   const schneidet = (a, b) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
-  aus.pilleUeberBar = schneidet(kb, bb);
+  /* 23.12.2026 : la pastille est DANS la barre, à sa place ; elle ne touche aucun de ses boutons */
+  aus.pilleInBar = kb.top >= bb.top && kb.bottom <= bb.bottom;
+  aus.pilleUeberKnopf = [...bar.querySelectorAll("button")].filter((e) => schneidet(kb, e.getBoundingClientRect())).map((e) => e.textContent.trim());
   aus.pilleUeberInhalt = [];
   for (const e of document.querySelectorAll("#z-buehne *")) {
     if (!sichtbar(e) || e.closest(".jt-tor") || e.children.length) continue;
@@ -170,7 +172,8 @@ describe("TEL-PREMIUM T3 · Chromium 390 (clair / sombre, AUS / AN)", () => {
         expect(m.abgeschnitten, `${wo} ② texte coupé`).toEqual([]);
         expect(m.klein, `${wo} ③`).toEqual([]);
         expect(m.kontrast, `${wo} ④`).toEqual([]);
-        expect(m.pilleUeberBar, `${wo} ⑤ barre ${m.pille}`).toBe(false);
+        expect(m.pilleInBar, `${wo} ⑤ barre ${m.pille}`).toBe(true);
+        expect(m.pilleUeberKnopf, `${wo} ⑤ boutons de la barre`).toEqual([]);
         expect(m.pilleUeberInhalt, `${wo} ⑤ contenu`).toEqual([]);
         expect(m.pille.slice(0, 2), `${wo} pastille compacte`).toEqual([44, 44]);
         expect(page.fehler, `${wo} ⑥`).toEqual([]);

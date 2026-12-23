@@ -14,7 +14,7 @@
 // ============================================================
 import { schalterAn } from "../../data/backendFlag.js";
 import { berlinTag, heuteIso } from "../../lib/dates.js";
-import { clean } from "../../lib/format.js";
+import { clean, zahlAusDe } from "../../lib/format.js";
 
 export const PSA_AUSGABE_SCHALTER = "psa:ausgabe_signatur_1130";
 export function psaAusgabeAn() { try { return schalterAn(PSA_AUSGABE_SCHALTER) === true; } catch { return false; } }
@@ -27,7 +27,7 @@ export function ausgabeFehler(f = {}, heute = heuteIso()) {
   const fehler = [];
   if (!maKennung(f.mitarbeiterId)) fehler.push({ feld: "mitarbeiterId", text: "Mitarbeiter wählen" });
   if (!clean(f.artikelName)) fehler.push({ feld: "artikelName", text: "Artikel oder PSA-Art angeben" });
-  const n = Number(String(f.menge ?? "").replace(",", "."));
+  const n = zahlAusDe(f.menge) ?? NaN;
   if (!(Number.isFinite(n) && n > 0)) fehler.push({ feld: "menge", text: "Menge muss größer als 0 sein" });
   const tag = clean(f.datum);
   if (tag && !/^\d{4}-\d{2}-\d{2}$/.test(tag)) fehler.push({ feld: "datum", text: "Ausgabedatum ungültig" });
@@ -88,6 +88,9 @@ export function meineErledigtenAusgaben(zeilen, maId) {
     .map(ausgabeZeile);
 }
 
+const PSA_NETZ = /failed to fetch|networkerror|load failed|fetch failed|network request failed/i;
+/** MA-TELEFON 23.12 — une LECTURE tombée n'est pas un enregistrement manqué. */
+export function ausgabeLeseText(e) { return PSA_NETZ.test(String((e && e.message) || e || "")) ? "PSA-Ausgabe: ohne Netz nicht geladen." : "PSA-Ausgabe: nicht geladen."; }
 /** Le refus du serveur, dit en clair. */
 export function ausgabeFehlerText(e) {
   const m = String((e && e.message) || e || "");
@@ -95,6 +98,7 @@ export function ausgabeFehlerText(e) {
   if (/schon unterschrieben/.test(m)) return "Schon unterschrieben."; if (/storniert/.test(m)) return "Diese Ausgabe wurde vom Büro storniert — nichts zu unterschreiben.";   // M9 (30.11) : le verrou trg_10_storniert_sperre (hier : « Nicht gespeichert: … »)
   if (/nicht deine/.test(m)) return "Diese Ausgabe gehört nicht zu dir.";
   if (/keine Berechtigung/.test(m)) return "Keine Berechtigung für die PSA-Ausgabe.";
+  if (PSA_NETZ.test(m)) return "Keine Verbindung — nicht gespeichert. Bitte mit Netz noch einmal.";   // MA-TELEFON 23.12 : « Nicht gespeichert: TypeError: Failed to fetch »
   return m ? "Nicht gespeichert: " + m.replace(/^PSA-Ausgabe:\s*/, "") : "Nicht gespeichert.";
 }
 
@@ -113,7 +117,7 @@ export async function ausgabeAnlegen({ mitarbeiterId, artikelName, artikelRef = 
   const supabase = await sb();
   const { data, error } = await supabase.rpc("psa_ausgabe_anlegen", {
     p_mitarbeiter_id: maKennung(mitarbeiterId), p_artikel_name: clean(artikelName),
-    p_menge: Number(String(menge).replace(",", ".")), p_artikel_ref: clean(artikelRef) || null,
+    p_menge: zahlAusDe(menge), p_artikel_ref: clean(artikelRef) || null,
     p_ausgegeben_am: ausgabeInstant(datum), p_client_request_id: clientRequestId || null,
   });
   if (error) throw new Error(error.message || "abgelehnt");

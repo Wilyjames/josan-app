@@ -55,7 +55,7 @@ function StandZelle({ r, busy, bgAm, setBgAm, geste }) {
   return (
     <td data-anker="verbandbuch.stand" data-stand={st.key}>
       <div className="hint">{st.key === "erledigt" ? tt(st.text) : <b>{tt(st.text)}</b>}</div>
-      <div className="no-print">
+      <div className="no-print" style={{ display: "grid", gap: "var(--sp-2)", justifyItems: "start", marginTop: "var(--sp-2)" }}>
         {!(r && r.bearbeitet_am) && <button type="button" className="btn-ghost sm" disabled={zuBusy} data-anker="verbandbuch.bearbeitet" onClick={() => geste(r, null)}>{tt("Als bearbeitet markieren")}</button>}
         {r && r.arbeitsunfaehig === true && !r.bg_anzeige && <>
           <label className="hint">{tt("Unfallanzeige am")} <DatumFeld value={(bgAm && bgAm[id]) || ""} onChange={(e) => setBgAm((m) => ({ ...m, [id]: e.target.value }))} /></label>

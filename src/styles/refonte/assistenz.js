@@ -135,7 +135,7 @@ ${LAGE} [data-anker="lage.abend"] .sx-zeile-li>b{font-size:15px;font-weight:700;
 ${LAGE} .sx-zeile{grid-template-columns:110px minmax(0,1fr) auto auto}
 }
 @media (max-width:759px){
-${LAGE} .sx-zeile{padding:12px 16px}
+${LAGE} .sx-zeile{padding:12px 16px;grid-template-areas:"zeit ort ort" "zeit wer pille"} /* CSS-TELEFON 23.12 : le nom de la Baustelle prend toute la largeur (« Beispielhause|n Bf »), la pastille passe à côté de l'effectif */
 ${LAGE} [data-anker="lage.abend"]>.sx-h{padding:12px 16px 4px}
 ${LAGE} [data-anker="lage.abend"] .sx-zeile-li{padding:10px 16px}
 ${LAGE} .sx-tun-zeile{padding:12px 16px;gap:12px}

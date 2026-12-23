@@ -22,7 +22,7 @@ import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 const meterText = (v) => (v == null ? "—" : String(v).replace(".", ","));
 const schritt = (liste, nr) => { const i = liste.indexOf(nr); return i < 0 ? "—" : String(i + 1); };
 
-export function AufbauAbschnitt({ plan, modell, optionen, setzen, haus, nurLesen, toast, firma }) {
+export function AufbauAbschnitt({ plan, modell, optionen, setzen, haus, nurLesen, toast, firma, status }) {
   const [laeuft, setLaeuft] = useState(false);
   const opt = optionen || {};
   const aufbau = opt.aufbau && typeof opt.aufbau === "object" ? opt.aufbau : {};
@@ -55,7 +55,7 @@ export function AufbauAbschnitt({ plan, modell, optionen, setzen, haus, nurLesen
     setLaeuft(true);
     try {
       const pdfLib = await import("pdf-lib");
-      const { bytes } = await protokollePdf(pdfLib, pr.protokolle, { arten, firma: firma && firma.name ? firma.name : undefined });
+      const { bytes } = await protokollePdf(pdfLib, pr.protokolle, { arten, status, firma: firma && firma.name ? firma.name : undefined });
       pdfZeigen(bytes, "Protokolle.pdf");   // MOBIL-B : la porte de sortie commune (lib/dateiAusgabe.js) — plus de window.open après un await
     } catch { if (toast) toast(tt("Die Protokolle konnten nicht erzeugt werden.")); } finally { setLaeuft(false); }
   }
@@ -73,7 +73,7 @@ export function AufbauAbschnitt({ plan, modell, optionen, setzen, haus, nurLesen
               <option value="">—</option>
               <option value="links">{tt("links der Gleisachse (in Richtung steigender Kilometer)")}</option>
               <option value="rechts">{tt("rechts der Gleisachse (in Richtung steigender Kilometer)")}</option></JosanWahl></label>
-          <label>{tt("Beginn der Kette [km]")}<ZahlFeld anker="projektierung-aufbau-beginn" wert={aufbau.kettenBeginnKm} gesperrt={nurLesen} onWert={(v) => feldSetzen("kettenBeginnKm", v)} /></label>
+          <label>{tt("Beginn der Kette [km]")}<ZahlFeld km anker="projektierung-aufbau-beginn" wert={aufbau.kettenBeginnKm} gesperrt={nurLesen} onWert={(v) => feldSetzen("kettenBeginnKm", v)} /></label>
           {mitAus && <label>{tt("Ausschaltstellen [km], durch Leerzeichen getrennt")}<TextFeld anker="projektierung-aufbau-ausschalt" wert={(aufbau.ausschaltKm || []).map((x) => String(x).replace(".", ",")).join(" ")} gesperrt={nurLesen} onWert={ausschaltSetzen} /></label>}
         </div>
 

@@ -98,7 +98,11 @@ export function betraAusText(eingabe, { gestrichen = null, lfErweitert = false }
   }
   const geltungen = [];
   for (const z of db ? [] : zeilen) {
+    // Une négation (« nicht gesperrt », « darf nicht befahren werden ») ne se lit jamais comme son contraire : à la main.
+    if (/\b(?:nicht|kein(?:e|er|es)?|ohne|aufgehoben)\b/i.test(z) && RE_THEMA.test(z.replace(/\b(?:nicht|kein\w*|ohne)\b/gi, "")) && RE_ANGABE.test(z) && /gesperrt|Sperrung|befahren|km\/h/i.test(z)) { unklar.push(z); continue; }
     let m = RE_SPERRUNG.exec(z);
+    // Des heures par jour APRÈS la période : la forme libre ne les range pas, la ligne reste à saisir.
+    if (m && /\b(?:täglich|jeweils|nachts|nur)\b|\d{1,2}[:.]\d\d\s*Uhr/i.test(z.slice(m.index + m[0].length))) { unklar.push(z); continue; }
     if (m) {
       const vonDatum = isoDatum(m[4]); const bisDatum = isoDatum(m[6]);
       const wort = String(m[2] || m[3] || "").trim().toLowerCase();
@@ -124,7 +128,8 @@ export function betraAusText(eingabe, { gestrichen = null, lfErweitert = false }
     if (m) {
       const g = RE_GLEIS.exec(z);
       const vKmh = Number(m[3]);
-      if (vKmh > 0) { betra.langsamfahrstellen.push({ gleis: g ? g[1] : null, planGleis: null, kmVon: zahl(m[1]), kmBis: zahl(m[2]), vKmh }); erkannt += 1; } else unklar.push(z);
+      // Deux vitesses sur la ligne : laquelle vaut où ? À la main.
+      if (vKmh > 0 && [...z.matchAll(RE_KMH)].length === 1) { betra.langsamfahrstellen.push({ gleis: g ? g[1] : null, planGleis: null, kmVon: zahl(m[1]), kmBis: zahl(m[2]), vKmh }); erkannt += 1; } else unklar.push(z);
       continue;
     }
     m = RE_GELTUNG.exec(z);
@@ -137,7 +142,7 @@ export function betraAusText(eingabe, { gestrichen = null, lfErweitert = false }
     // Voie voisine ouverte : une voie, UNE vitesse, et un mot qui dit qu'on y roule.
     const g = RE_GLEIS.exec(z);
     const kmh = [...z.matchAll(RE_KMH)].map((x) => Number(x[1]));
-    if (g && kmh.length === 1 && kmh[0] > 0 && /befahren|Nachbargleis|in Betrieb/i.test(z) && !/gesperrt/i.test(z)) {
+    if (g && [...z.matchAll(/gleis\s+[A-Za-z]?\d/gi)].length === 1 && kmh.length === 1 && kmh[0] > 0 && /befahren|Nachbargleis|in Betrieb/i.test(z) && !/gesperrt/i.test(z)) {
       betra.gleise.push({ gleis: g[1], planGleis: null, vKmh: kmh[0] });
       erkannt += 1;
       continue;

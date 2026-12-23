@@ -8,6 +8,7 @@
 //      nombre de lignes qu'à e975655dc8 et chaque ligne changée porte la clé.
 //  Données inventées. Aucun fichier de paie ouvert (les modules qui en importent ne sont qu'exécutés).
 // ============================================================
+import { MA1_HEUTE_ZEILEN } from "./_ma1-1223-zeilen.js";
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
@@ -229,7 +230,7 @@ const DATEIEN = ["src/modules/ma-design/neuInTeamDaten.js", "src/modules/ma-desi
 
 // Lignes de ce fichier changées PAR UN AUTRE LOT, sous SA propre clé (R-MA1 ma:sicht_nur_ich_1219 et les lignes voisines de MaHeute.jsx, entrées avec l'essai pose-1218-n) : référence EXACTE,
 // ligne entière. Rien n'est retiré de l'assertion : toute AUTRE ligne changée doit toujours porter la clé de ce lot-ci.
-const FREMDE_ZEILEN = [
+const FREMDE_ZEILEN = [...MA1_HEUTE_ZEILEN,
   "  const stand = maEinfachAn() && !nurLesen ? <DeinStandKette q={q} name={name} zeit={zeit} lage={lage} zurUnterschrift={zurUnterschrift} aushaenge={aushaengeListe} fgListe={fgQ.isSuccess ? fgQ.data || [] : undefined} jetzt={jetztZeile} nurLesen={nurLesen} offen={{ liste, gelesen }} /> : null;   // HF5 bis (13.12) : sa chaîne (concept ch. 6) + la seule prochaine action ; `offen` (planspiel:ville_terrain_1222) : la même liste que « Noch offen », lue seulement clé AN",   // 22.12 · K8 (planspiel:ville_terrain_1222), AU-4.2c
   "  const n = tage.reduce((s, t) => s + t.schichten.length, 0); const ohneId = tage.some((t) => t && t.ohneId === true);   // R-MA1 (ma:sicht_nur_ich_1219) : semaine non attribuable",
   "        <small data-anker=\"start.ma.woche.zahl\">{kw ? `${kw} · ` : \"\"}{ohneId ? tt(\"nicht gelesen\") : <>{n} {tt(n === 1 ? \"Schicht\" : \"Schichten\")}</>}</small>",
@@ -248,7 +249,7 @@ describe("④ AUS à l'octet · forme des fichiers touchés", () => {
       expect(neu.length, d).toBe(alt.length);
       const anders = neu.filter((z, i) => z !== alt[i]);
       expect(anders.length, d).toBeGreaterThan(0);
-      for (const z of anders) expect(/dossierAudit|dossier_audit|nichtGelesen/.test(z) || FREMDE_ZEILEN.includes(z), `${d} : ${z.slice(0, 120)}`).toBe(true);
+      for (const z of anders) expect(/dossierAudit|dossier_audit|nichtGelesen|A1 23\.12 : 55/.test(z) || FREMDE_ZEILEN.includes(z), `${d} : ${z.slice(0, 120)}`).toBe(true);
     }
   });
   it("ohneFn : les props AUS de Neu in Team n'ont que les trois clés d'hier", () => {

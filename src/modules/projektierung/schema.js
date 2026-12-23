@@ -155,11 +155,11 @@ export function schema(blatt, rahmen) {
       { art: "posten", x: (zone.x0 + zone.x1) / 2, y: symbolY, kuerzel: KUERZEL.posten },
       { art: "posten", x: x1, y: symbolY, kuerzel: KUERZEL.posten },
     ] : [
-      { art: "posten", x: x0, y: symbolY, kuerzel: KUERZEL[blatt.einschaltArt] || KUERZEL.handschalter },
+      { art: "posten", x: x0, y: symbolY, kuerzel: KUERZEL[blatt.einschaltArt] || "offen" },
       { art: "warngeber", x: zone.x0, y: symbolY, kuerzel: "WG" },
       { art: "zentrale", x: (zone.x0 + zone.x1) / 2, y: symbolY, kuerzel: "Zentrale" },
       { art: "warngeber", x: zone.x1, y: symbolY, kuerzel: "WG" },
-      { art: "posten", x: x1, y: symbolY, kuerzel: KUERZEL[blatt.einschaltArt] || KUERZEL.handschalter },
+      { art: "posten", x: x1, y: symbolY, kuerzel: KUERZEL[blatt.einschaltArt] || "offen" },
     ],
   };
 }

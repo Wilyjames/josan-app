@@ -96,7 +96,7 @@ async function pruefen({ monat, kandidaten = [], stammdaten = null, lohnRes = nu
   try { if (!sd) sd = await sGet(STAMMDATEN_KEY, null); } catch { sd = null; }
   const [alleRoh, faelleRoh, vw] = await Promise.all([
     sGet(LOHN_FREIGABE_KEY, {}),
-    sGet(klaerung.LOHN_KLAERUNG_KEY, []).catch((e) => { console.warn("[lohn-sammelfreigabe] Fälle unlesbar", e); return []; }),
+    klaerung.klaerungFaelleGelesen()   /* 23.12 : non lues → refus, comme à l'unité */,
     (async () => {
       try {
         const { verwaltungRepository } = await import("../verwaltung/repository.js");

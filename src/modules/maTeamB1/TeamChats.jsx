@@ -22,7 +22,7 @@ import { fadenFarben } from "./fadenFarbe.js";   // MA-13 (Proprietaire : « mul
 const SUCHE = "M15.5 14h-.8l-.3-.3A6.5 6.5 0 1 0 14 15.5l.3.3v.8l5 5 1.5-1.5-5-5Zm-6 0a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9Z";
 const ZURUECK = "M15.4 7.4 14 6l-6 6 6 6 1.4-1.4-4.6-4.6 4.6-4.6Z";
 // FIX-TEAM 09.11 (passe sombre) : groupe et Brett lisent la table partagée — --tx-muted / --mx-avatar-neu devenaient pâles en sombre (2,5 / 2,1:1)
-const AB = { bau: "var(--mx-team-bau)", alle: "var(--mx-team-alle)", gruppe: ABTEILUNG_IKONE_LEER.farbe, unterweisung: "var(--mx-team-unterweisung)", sakra: "var(--mx-team-sakra)", brett: ABTEILUNG_IKONEN.brett.farbe };
+const AB = { direkt: "var(--mx-team-alle)", bau: "var(--mx-team-bau)", alle: "var(--mx-team-alle)", gruppe: ABTEILUNG_IKONE_LEER.farbe, unterweisung: "var(--mx-team-unterweisung)", sakra: "var(--mx-team-sakra)", brett: ABTEILUNG_IKONEN.brett.farbe };
 
 const WAEHLE = (
   <div className="mx-tempty">
@@ -143,7 +143,7 @@ export default function TeamChats({ zeilen = [], mitteilungen = [], zahlen = {},
             {/* FIX-TEAM 09.11 (ordre de Proprietaire, maquette) : le pied est TOUJOURS là — offene Punkte, sinon Anträge en attente, sinon « Keine offenen Punkte » */}
             {fuss && (
               <button type="button" className="mx-team-held-fuss" data-a="w-tab" data-v="todo" data-anker="ma-team-b1.held-fuss" onClick={() => onTab("todo")}>
-                {fuss.zahl > 0 && <i className="mx-ub">{fuss.zahl}</i>}<span>{fuss.text}</span>
+                {fuss.zahl > 0 && <i className="mx-ub">{fuss.zahl}</i>}<span>{fuss.text}{fuss.text === "Keine offenen Punkte" ? " im Team" : "" /* MA-1 : ce pied ne compte que Team ; Plan a sa pastille */}</span>
                 {fuss.ueberfaellig > 0 && <em className="mx-team-ueber">{`${fuss.ueberfaellig} überfällig`}</em>}
                 <span aria-hidden="true">{"›"}</span>
               </button>

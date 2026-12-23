@@ -49,12 +49,12 @@ export function abgelaufeneEinsaetze(eins, qualis, monday, stammdaten = null) {
  *  Injectables : `qualisLesen`, `bestaetigen` (frage), `toast`, `akteur` (() => { drole }), `protokoll`.
  */
 export async function nachweisSperre({ week, eins, stammdaten = null, bestaetigen, toast = () => {}, akteur = () => null,
-  qualisLesen = () => sGet("state:qualis", null), protokoll = null } = {}) {
+  qualisLesen = () => sGet("state:qualis", null), protokoll = null, abTag = "" } = {}) {
   if (!nachweisSperreAn()) return KEIN;
   let qualis;
   try { qualis = await qualisLesen(); } catch { qualis = null; }
   if (!Array.isArray(qualis)) { toast("Nachweise nicht gelesen — abgelaufene Nachweise konnten vor dem Senden nicht geprüft werden.", "warn"); return KEIN; }
-  const treffer = abgelaufeneEinsaetze(eins, qualis, week && week.monday, stammdaten);
+  const treffer = abgelaufeneEinsaetze(eins, qualis, week && week.monday, stammdaten).filter((t) => !abTag || t.datum >= abTag);   // A1 23.12 : une Schicht déjà passée ne se retient plus
   if (!treffer.length) return KEIN;
   const zeilen = treffer.map((t) => `${t.name} · ${de(t.datum)} · ${t.scheine.join(", ")}`);
   const a = (() => { try { return akteur() || null; } catch { return null; } })();
@@ -75,6 +75,11 @@ export async function nachweisSperre({ week, eins, stammdaten = null, bestaetige
     }
   }
   const zu = new Set(treffer.map((t) => schluessel(t.e)));
+  if (abTag) {   // A1 23.12 : tout ce qui vient est retenu → ses seuls jours PASSÉS ne font pas d'elle une destinataire (sinon « Plan gesendet » pour qui n'a rien reçu)
+    const wer = (e) => namensSchluessel(e.name), kommt = (e) => isoDay(dayDate(week.monday, e.tag)) >= abTag, alle = eins.filter((e) => e && e.name && Number.isInteger(e.tag));
+    const frei = new Set(alle.filter((e) => kommt(e) && !zu.has(schluessel(e))).map(wer)), betroffen = new Set(treffer.map((t) => wer(t.e)));
+    for (const e of alle) if (betroffen.has(wer(e)) && !frei.has(wer(e))) zu.add(schluessel(e));
+  }
   toast(`Nicht gesendet — Nachweis abgelaufen: ${zeilen.join(" · ")}`, "warn");
   return { gesperrt: (e) => zu.has(schluessel(e)), treffer, grund: "" };
 }

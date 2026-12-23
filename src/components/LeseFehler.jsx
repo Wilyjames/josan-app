@@ -7,9 +7,27 @@
 //  Zustands : deutscher Satz, « Erneut laden ». Ohne eigenes `onErneut` liest
 //  der Knopf die gefallenen Schlüssel neu und invalidiert deren Abfragen.
 // ============================================================
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { tt } from "../i18n.js";
 import { useLeseFehler, quelleNeuLaden } from "../lib/leseFehlerHook.js";
+
+/** Solange der Hinweis steht : ein « online » → einmal neu lesen. Gibt das Abmelden zurück. */
+export function beiNetzNeuLesen(zeigt, lesen, fenster = typeof window === "undefined" ? null : window, warten = 1500) {
+  if (!zeigt || !fenster || !fenster.addEventListener) return undefined;
+  let t = 0;
+  const an = () => { clearTimeout(t); t = setTimeout(lesen, warten); };
+  fenster.addEventListener("online", an);
+  return () => { clearTimeout(t); fenster.removeEventListener("online", an); };
+}
+
+/** MA-TELEFON 23.12 : kommt das Netz zurück, liest der Hinweis von allein neu — derselbe Weg wie der Knopf. Vorher blieb
+ *  « konnte nicht geladen werden » stehen, bis jemand tippte. 1,5 s Abstand : zuerst geht die Warteschlange raus. */
+function NetzNochmal({ lesen }) {
+  const letzte = useRef(lesen);
+  useEffect(() => { letzte.current = lesen; });
+  useEffect(() => beiNetzNeuLesen(true, () => letzte.current()), []);
+  return null;
+}
 
 /**
  * Die Fehlerform eines leeren Zustands.
@@ -28,6 +46,7 @@ export function LeseFehlerHinweis({ quelle = null, fehler = false, onErneut = nu
       <span>{text || tt("Konnte nicht geladen werden — die Daten wurden nicht gelesen, die Liste ist also nicht unbedingt leer.")}</span>{" "}
       <button type="button" className="btn-ghost sm" onClick={erneut} disabled={laeuft}>
         {laeuft ? tt("Wird geladen …") : tt("Erneut laden")}</button>
+      <NetzNochmal lesen={erneut} />
     </div>);
 }
 

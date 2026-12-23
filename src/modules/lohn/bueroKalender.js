@@ -55,7 +55,7 @@
 // ============================================================
 import { tt } from "../../i18n.js";
 import { isoDay } from "../../lib/dates.js"; import { feiertageFuerJahr } from "../../lib/lohn.js";
-import { gleicherName } from "../../lib/format.js"; import { abwesenheitInKraft } from "../abwesenheit/regeln.js";
+import { antragDerFiche } from "./lohnGruppeKategorien.js"; import { abwesenheitInKraft } from "../abwesenheit/regeln.js";
 // L'autorité des heures prévues du bureau est `bueroSoll`, et elle est
 // UNIQUE : ce fichier la lit, il ne la recopie pas (Bloc 15).
 import { bueroSoll, BUERO_QUELLEN, bueroImArbeitsverhaeltnis } from "./buero.js";
@@ -140,11 +140,11 @@ export function sollProTag(konfigMa) {
  *  Werktage) : la proposition du calendrier ne peut pas dire autre chose que
  *  ce que le bulletin fabriquera. n°111 : Krank l'emporte sur Urlaub le jour
  *  où les deux tombent, exactement comme `KATEGORIE_VORRANG`. */
-export function antragTage(antraege, ma, monat) {
+export function antragTage(antraege, ma, monat, sd = null) {
   const je = new Map();
   for (const a of antraege || []) {
     if (!a || !abwesenheitInKraft(a)) continue;   // 27.10.2026 (F8) : archivée = hors vigueur
-    if (!gleicherName(a.name, ma && ma.name)) continue;
+    if (!antragDerFiche(a, ma, sd)) continue;   // P7-LOHN : sous lohn:gruppe_maid_1122, un homonyme ne pose plus son Urlaub ici ; AUS = le nom, comme hier
     const art = a.typ === "krank" ? "krank" : a.typ === "urlaub" ? "urlaub" : null;
     if (!art) continue;
     const ende = String(a.bis || a.von || "");
@@ -183,7 +183,7 @@ export function kalenderVorschlag({ ma, konfigMa = null, monat, feiertage = [],
   // la complète par `feiertageFuerJahr` (nachweis.js). Le calendrier lisait la liste brute : le 01.01.2027
   // sortait « nach Vertrag » ici et « Feiertag » sur le bulletin. Même lecture des deux côtés (règle ① de l'en-tête).
   const feierSet = new Set(feiertageFuerJahr(feiertage, Number(String(monat).slice(0, 4)), sd).map((f) => String(f || "")));
-  const antrag = antragTage(antraege, ma, monat);
+  const antrag = antragTage(antraege, ma, monat, sd);
 
   // Les écritures déjà posées sur ce mois, par date. Plusieurs le même jour
   // est possible (deux demi-journées saisies à la main) : on les garde

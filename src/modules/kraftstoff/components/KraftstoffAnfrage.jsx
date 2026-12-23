@@ -503,6 +503,8 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
       schichtInfo: { baustelle: s.baustelle, uhrzeit: s.uhrzeit, tagLabel: DAYS[s.tag], datum: dateLabel(s.datum) },
       baustellen: [], bisSchichtId: s.schichtId, wegeJe: {}, // cs4n : la période repart du jour choisi
     });
+    // MA-TELEFON 23.12 : « Heute geplant → Diese Schicht wählen » cochait une carte deux semaines plus bas, hors de l'écran.
+    setTimeout(() => { const el = typeof document !== "undefined" && document.querySelector(".kfs-list .kfs-schicht.on"); if (el && el.scrollIntoView) el.scrollIntoView({ block: "nearest" }); }, 60);
   };
 
   // n°139 : `multiple` sur l'input ET cumul des choix successifs — un

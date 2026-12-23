@@ -66,7 +66,7 @@ export default function UrlaubJahreswechselKnopf({ vw = {}, mitarbeiter = [], no
   };
   return (
     <div className="hint orange no-print" role="status" style={{ marginTop: 10 }} data-testid="verwaltung-urlaub-im-vorjahr">
-      ⚠ {liste.length} {tt("Urlaubskonten stehen noch im Vorjahr. Die Liste zeigt sie schon im neuen Jahr; gebucht ist der Wechsel noch nicht.")}{" "}
+      ⚠ {liste.length} {tt(liste.length === 1 ? "Urlaubskonto steht noch im Vorjahr. Die Liste zeigt es schon im neuen Jahr; gebucht ist der Wechsel noch nicht." : "Urlaubskonten stehen noch im Vorjahr. Die Liste zeigt sie schon im neuen Jahr; gebucht ist der Wechsel noch nicht.")}{" "}
       {!wacheFehler && <button className="btn-ghost sm" data-testid="verwaltung-urlaub-jahreswechsel-alle"
         disabled={!faktenDa} title={faktenDa ? "" : faktenFehler ? tt("Anträge konnten nicht gelesen werden — kein Jahreswechsel ohne die genommenen Tage.") : tt("Anträge werden noch geladen …")}
         onClick={buchen}>↻ {tt("Jahreswechsel")} {jahr} {tt("für alle buchen")}</button>}

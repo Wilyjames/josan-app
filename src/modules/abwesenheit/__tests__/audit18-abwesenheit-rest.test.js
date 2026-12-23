@@ -41,8 +41,8 @@ describe("18-K1 · le champ de l'année du compte dit son nom (clé AN)", () => 
 describe("18-M5 · le champ « Genommen » montre le registre à côté (clé AN)", () => {
   const zeile = VERW.split("\n").find((l) => l.includes("value={entwurf.genommen}")) || "";
   it("le registre de l'année du compte est lu par `gebuchteUrlaubstage`, seulement clé AN", () => {
-    expect(VERW).toMatch(/gebuchteUrlaubstage,/);
-    expect(zeile).toMatch(/\{luAn\(LU_SCHALTER\.KONTOJAHR_ANZEIGE\) && \(\(\) => \{ const reg = gebuchteUrlaubstage\(vw\.urlaubKonto\[m\.id\]\)\.filter\(\(t\) => t\.startsWith\(String\(entwurf\.jahr\)\)\)\.length/);
+    expect(VERW).toMatch(/gebuchteTageImJahr,/);
+    expect(zeile).toMatch(/\{luAn\(LU_SCHALTER\.KONTOJAHR_ANZEIGE\) && \(\(\) => \{ const reg = gebuchteTageImJahr\(vw\.urlaubKonto\[m\.id\], entwurf\.jahr\)/);
   });
   it("un écart entre saisie et registre est NOMMÉ, pas caché", () => {
     expect(zeile).toMatch(/laut Register/);
