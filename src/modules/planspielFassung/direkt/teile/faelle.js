@@ -6,7 +6,7 @@ import { L, komma, runde } from '../faelle/hilfe.js'
 /** Sorte → [gare du Graph, pont de condition]. L'ordre de cette liste est l'ordre à l'écran. */
 export const LAGE = new Map(Object.entries({
   'Niemand eingeteilt': ['g2', 'bed.person_regel'], 'Stelle unbesetzt': ['g2', 'bed.person_regel'], 'Kein passendes Fahrzeug': ['g4', 'bed.fahrzeug'], 'Pflicht vor dem Einsatz': ['g2', 'bed.person_regel'],
-  'Zusage fehlt': ['g3', null], 'Zusage abgelehnt': ['g3', 'bed.person_regel'], 'TÜV abgelaufen': ['g4', 'bed.fahrzeug'], 'Leistungsnachweis fehlt': ['g5', null], 'Nachweis abgelaufen': ['g2', 'bed.person_regel'],
+  'Zusage fehlt': ['g3', null], 'Zusage abgelehnt': ['g3', 'bed.person_regel'], 'Absage gemeldet': ['g3', 'bed.person_regel'], 'TÜV abgelaufen': ['g4', 'bed.fahrzeug'], 'Leistungsnachweis fehlt': ['g5', null], 'Nachweis abgelaufen': ['g2', 'bed.person_regel'],
   'Antrag offen': ['g2', 'bed.person_regel'], Unterkunft: ['g4', 'bed.unterkunft'], 'Material nicht bereit': ['g4', 'bed.material'], 'Fahrzeug benötigt': ['g4', 'bed.fahrzeug'], 'Panne oder Schaden': [null, 'bed.fahrzeug'],
   'Schicht nicht beendet': ['g4', null], 'Leistungsnachweis zu prüfen': ['g5', null], Planänderung: ['g2', 'bed.fahrt'], 'Tankbeleg fehlt': [null, 'bed.kraftstoff'], 'Tankanfrage offen': ['g4', 'bed.kraftstoff'],
   'Rechnung fehlt': ['g7', null], 'Aufgabe überfällig': [null, 'bed.system'], 'Stunden ohne LV-Position': ['g1', null], 'Dokument-Auffälligkeit': [null, null], 'Rolle ohne Recht': [null, 'bed.system'], Lohn: ['g6', null],

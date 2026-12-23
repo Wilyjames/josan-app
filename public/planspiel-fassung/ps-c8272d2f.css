@@ -345,6 +345,8 @@ body .paar .neben,body .paar .haupt{white-space:normal;line-height:1.2;overflow:
 #fassung{position:fixed;right:6px;bottom:2px;z-index:60;font-size:10px;line-height:1;color:#9db5c6;opacity:1;pointer-events:none;background:#07121d;border:1px solid #1b3142;padding:3px 6px;border-radius:5px;white-space:nowrap}
 /* Telefon: die Fassung als eigener Streifen ganz unten; die Leiste mit den Knöpfen bleibt darüber frei */
 @media(max-width:700px){#fassung{left:0;right:0;bottom:0;border-radius:0;border-width:1px 0 0;text-align:center;font-size:9px;padding:3px 4px;overflow:hidden;text-overflow:ellipsis}body .tun{bottom:16px}body #rahmen{padding-bottom:16px}}
+/* Breiter Bildschirm: das Schild liegt unten rechts, die Knöpfe enden darüber */
+@media(min-width:701px){body .tun{padding-bottom:24px}}
 /* Ein Feld mit Einheit: Die Einheit bleibt neben dem Feld, auch in einer schmalen Spalte (sonst rutscht „km“ allein in die nächste Zeile). Der Text davor darf umbrechen. */
 label.feld{flex-wrap:nowrap}
 label.feld input,label.feld>span{flex:none}
@@ -609,6 +611,8 @@ label.feld input,label.feld>span{flex:none}
 
 /* Protokoll: Uhrzeit mit Sekunden, Punkt in der Farbe des Eintrags, Text daneben */
 .log.prot{grid-template-columns:62px 12px minmax(0,1fr);align-items:start;gap:8px}.log.prot time{font-variant-numeric:tabular-nums}.log.prot .pkt{color:var(--t);margin-top:6px}
+/* Kette der drei Schläge: Das Urteil rechts darf umbrechen, sonst schiebt es am Telefon die ganze Seite auf */
+[data-kette]>.split{flex-wrap:wrap;row-gap:4px}[data-kette]>.split>strong{min-width:0;white-space:normal;overflow-wrap:anywhere;text-align:right}
 /* Zahl und Einheit auf einer Zeile */
 nb-z{white-space:nowrap}
 /* Probe, Annahmen, Übernahme (Audit V2) */

@@ -208,7 +208,7 @@ export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, p
   // Qui est prévu sur une Baustelle sans être dans aucun trajet. La case « Auto » du Wochenplan dit qui vient avec une voiture : cette personne
   // n'attend aucune Fahrt. Les autres : rien ne dit comment elles viennent, et on nomme la voiture déjà prévue sur leur Schicht.
   // Une Schicht (un Kasten, un jour) = un objet : la même règle et le même compte que l'Einsatzleitung (fahrtRegel1223.js).
-  const fahrtVon = fahrtRegel({ fahrgemeinschaften: FG, fahrten: FT, autos: AU });
+  const fahrtVon = fahrtRegel({ fahrgemeinschaften: FG, fahrten: FT, autos: AU, plan: liste(S).map((s) => ({ ma: s.ma, datum: s.datum, baustelle: s.baustelleName || s.baustelle })) });
   const wagenVon = (ma, t) => { const z = liste(AZ).find((x) => txt(x.mitarbeiterId) === ma && tagAus(x.von) && tagAus(x.von) <= t && (!tagAus(x.bis) || t <= tagAus(x.bis))); return z ? fz.get(txt(z.fahrzeugId)) || null : null; };
   if (P.team && S && FG && FT && tage.length) for (const t of tage) {
     if (tag && t < tag) continue;
@@ -216,7 +216,7 @@ export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, p
     for (const s of S) if (tagAus(s.datum) === t && txt(s.ma) && s.abwesend !== true && (txt(s.baustelle) || txt(s.baustelleName))) { const k = `${txt(s.baustelle) || txt(s.baustelleName)}|${s.kasten == null ? "" : s.kasten}`; je.set(k, [...(je.get(k) || []), s]); }
     for (const sch of je.values()) {
       const bid = txt(sch[0].baustelle), wo = bid || txt(sch[0].baustelleName), mehrere = [...je.values()].filter((l) => (txt(l[0].baustelle) || txt(l[0].baustelleName)) === wo).length > 1, eigen = mehrere ? `:${sch[0].kasten}` : "";
-      const alle = [...new Set(sch.map((s) => txt(s.ma)))], fahrt = (m) => fahrtVon(m, t, { vorbei: schichtZeit({ datum: t, von: sch[0].von, bis: sch[0].bis, heute: tag, uhr: tag ? uhrVon(tag) : null }).vorbei, baustelle: sch[0].baustelleName || sch[0].baustelle }), offen = alle.filter((m) => fahrt(m) !== "fahrt"), selbstFahrt = offen.filter((m) => fahrt(m) === "auto"), ohne = offen.filter((m) => !selbstFahrt.includes(m));
+      const alle = [...new Set(sch.map((s) => txt(s.ma)))], dort = { vorbei: schichtZeit({ datum: t, von: sch[0].von, bis: sch[0].bis, heute: tag, uhr: tag ? uhrVon(tag) : null }).vorbei, baustelle: sch[0].baustelleName || sch[0].baustelle }, fahrt = (m) => fahrtVon(m, t, dort), offen = alle.filter((m) => fahrt(m) !== "fahrt"), selbstFahrt = offen.filter((m) => fahrt(m) === "auto"), pruefen = offen.filter((m) => fahrt(m) === "pruefen"), ohne = offen.filter((m) => !fahrt(m));
       const name = `${txt(sch[0].baustelleName) || "Baustelle"}${mehrere && txt(sch[0].von) ? `, ${txt(sch[0].von)} Uhr` : ""}`, wer = (m) => P.name(m) || "eine Person", stunden = (l) => { const h = stundenSumme(sch.filter((s) => l.includes(txt(s.ma)))); if (h == null) ohneStunden = true; return h; };
       if (selbstFahrt.length) {
         const zeilen = selbstFahrt.map((m) => {
@@ -230,6 +230,16 @@ export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, p
           grund: weg.length ? `Der Führerschein von ${reihe(weg.map(wer))} ist an diesem Tag abgelaufen.` : leer.length ? `Für ${reihe(leer.map(wer))} ist kein Führerschein eingetragen, bitte prüfen.` : "Im Wochenplan mit Auto eingeplant.",
           verantwortlich: weg.length || leer.length ? "Fuhrpark" : "Fahrgemeinschaft", frist: weg.length || leer.length ? t : null, stunden: stunden(selbstFahrt), links: [bid && `baustelle:${bid}`, ...selbstFahrt.map(P.link)], bedingungen: zeilen.map((z) => z.b),
           geplant: `${mehr(selbstFahrt.length, "Auto", "Autos")} für ${name}.`, getan: "Im Wochenplan ist „Auto“ angekreuzt.", beweise: "Der Wochenplan.", fehlt: weg.length || leer.length ? "Ein gültiger Führerschein." : "Nichts.", gesten: geste(ohne.length ? G.anlegen : null),
+        }), tag: t });
+      }
+      if (pruefen.length) {   // un trajet est écrit, mais pas pour cette Baustelle : ni réglé, ni « ohne Fahrt »
+        const F = [...new Set(pruefen.flatMap((m) => fahrtVon.zuPruefen(m, t, dort)))], orte = [...new Set(F.map((f) => (txt(f.baustelle) ? `„${txt(f.baustelle)}“` : "keine Baustelle")))], hand = F.every((f) => FT.includes(f));
+        objekte.push({ ...objekt({
+          id: `fahrtpruefen:${t}:${wo}${eigen}`, art: "schicht", name: `${name}: ${mehr(pruefen.length, "Person", "Personen")}, Fahrt da, Baustelle prüfen`, stufe: "anpassen", zustand: "offen",
+          grund: `In der Fahrt steht ${reihe(orte)}, im Wochenplan „${txt(sch[0].baustelleName) || wo}“.`,
+          verantwortlich: "Fahrgemeinschaft", frist: t, stunden: stunden(pruefen), links: [bid && `baustelle:${bid}`, ...F.map((f) => (imBild.get(txt(f.id)) || {}).id), ...pruefen.map(P.link)], bedingungen: pruefen.map((m) => bed(`ma-${m}`, `${P.name(m) || "Person"}: Fahrt da, Baustelle prüfen`, false)),
+          geplant: `${mehr(alle.length, "Person", "Personen")} auf ${name}.`, getan: `Eine Fahrt an diesem Tag ist eingetragen.`, beweise: "Der Wochenplan und die eingetragenen Fahrten.",
+          fehlt: "Die Baustelle der Fahrt, wie sie im Wochenplan steht.", gesten: geste(hand ? G.fahrtAendern : F.some((f) => txt(f.status) === "Bestätigt") ? G.melden : null),
         }), tag: t });
       }
       if (!ohne.length) continue;
