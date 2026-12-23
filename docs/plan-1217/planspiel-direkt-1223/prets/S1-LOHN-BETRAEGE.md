@@ -1,6 +1,6 @@
 # S1 : le Lohn avec les montants, puis clients, offres et réclamations
 
-Branche `c4/smart-josan-fragen-1223` @ d72d4200a8b (contient 7b0b7f07743, bbe71d523f1, ade0b118d46, d1a047a8b8a, 0f5b99e2fc1). Base `reprise/c2-h96-tete-1223` @ c8df5beecde. Aucune migration, aucune clé neuve : sous `josan:zwilling_eins_1223`. Ordre : `CHEF-2243-LOHN-UND-ALLES.md`.
+Branche `c4/smart-josan-fragen-1223` @ e2517eabd0c (contient d72d4200a8b, 7b0b7f07743, bbe71d523f1, ade0b118d46, d1a047a8b8a, 0f5b99e2fc1). Base `reprise/c2-h96-tete-1223` @ c8df5beecde. Aucune migration, aucune clé neuve : sous `josan:zwilling_eins_1223`. Ordre : `CHEF-2243-LOHN-UND-ALLES.md`.
 
 ## Le Lohn
 | Question | Réponse |
@@ -25,11 +25,14 @@ Branche `c4/smart-josan-fragen-1223` @ d72d4200a8b (contient 7b0b7f07743, bbe71d
 | Welche Projektanfragen sind neu? | Machbarkeiten enregistrées au projet, pas encore décidées |
 | Welche Reklamationen sind offen? | origine « Reklamation eines Auftraggebers » du registre |
 
-## Pas répondu
-« Wann ist das nächste Audit? » et « Gab es diese Woche einen Unfall? » : Josan dit qu'il n'a pas compris et propose une question voisine. « Welche Maßnahme hat nicht gewirkt? » donne les contrôles encore à faire, pas les mesures sans effet.
+## Audit et accident
+- **Wann ist das nächste Audit?** L'app n'a aucune date d'Audit. Josan le dit à tout le bureau, sans renvoyer vers quelqu'un qui ne l'aurait pas non plus.
+- **Gab es diese Woche einen Unfall?** Le nombre d'accidents déclarés et ceux pas finis. Jamais un nom, un lieu ou une blessure. Seulement pour qui lit le Verbandbuch : Verwaltung, Lohn, Geschäftsführung, Administrator. Au Fuhrpark, la même phrase donne les Ereignisse des véhicules.
+- Reste : « Welche Maßnahme hat nicht gewirkt? » donne les contrôles encore à faire, pas les mesures sans effet.
+- `kern-seite.test.js` : vert (21 sur 21) sur `c4/h98-konto-1223` @ 951edcbcf66, donc déjà réparé là-bas.
 
 ## Tests
-Verts en UTC et à Berlin : 2558 (assistant, catalogue), puis 4442 (Lohn, livres, et tout test qui les utilise) après le dernier changement. planspielFassung joué avant les dernières corrections : seul rouge, `kern-seite.test.js` (42 attendu, 38), rouge avant ce travail. Questions posées dans l'app montée à 360 pour chefin, lohn, projektmanager, qm. Les réponses des nouvelles questions sur Reklamationen, Angebote et Projektanfragen y étaient vides : les cas remplis ne sont vus qu'en test. À la première question du Lohn, l'écran se figeait jusqu'à 219 ms (limite : 200). Une pause entre les deux mois a été ajoutée dans `dokumentation/repository.js` ; trois mesures après : 168, 132 et 130 ms, mêmes montants. 768 et 1440 pas vus, série entière pas jouée.
+Verts en UTC et à Berlin : 2567 (assistant, catalogue), puis 4442 (Lohn, livres, et tout test qui les utilise) après le changement du livre Lohn. planspielFassung joué avant les dernières corrections : seul rouge, `kern-seite.test.js` (42 attendu, 38), rouge avant ce travail. Questions posées dans l'app montée à 360 pour chefin, lohn, projektmanager, qm. Les réponses des nouvelles questions sur Reklamationen, Angebote et Projektanfragen y étaient vides : les cas remplis ne sont vus qu'en test. À la première question du Lohn, l'écran se figeait jusqu'à 219 ms (limite : 200). Une pause entre les deux mois a été ajoutée dans `dokumentation/repository.js` ; trois mesures après : 168, 132 et 130 ms, mêmes montants. 768 et 1440 pas vus, série entière pas jouée.
 
 Images : `compte4/captures/zwilling-1223/s1-lohn-warum-360.jpg`, `s1-lohn-ohne-satz-360-dunkel.jpg`, `s1-kunde-auftraege-360.jpg`.
 
