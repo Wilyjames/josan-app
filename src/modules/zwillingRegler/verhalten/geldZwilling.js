@@ -13,7 +13,7 @@
 //  AUCUN montant de paie : la colonne Lohn n'est jamais lue seule ni montrée ; une position de catégorie Lohn est
 //  écartée des listes de coûts.
 // ============================================================
-import { kostenPositionLabel } from "../../statistik/logic.js"; import { wirtschaftBefund1215, defizitBefund1215 } from "../../../lib/hotfixChiffresRessourcen1215.js";
+import { kostenPositionLabel, kostenQuelleWort } from "../../statistik/logic.js"; import { wirtschaftBefund1215, defizitBefund1215 } from "../../../lib/hotfixChiffresRessourcen1215.js";
 
 export const PROGNOSE_TAGE = 56;
 const LOHN = /lohn|gehalt|paie/i;
@@ -66,7 +66,7 @@ export function zuordnungBefund({ liste = [], heute = "" } = {}) {
       grund: v.offen ? (v.label || "Direkt gewünscht — Baustelle fehlt") : ziel,
       warum: [
         v.offen ? "Das Kostenmodell will diese Kategorie direkt auf eine Baustelle buchen, aber keine Baustelle passt." : kp.zielBaustelle ? "Das Kostenmodell bucht diese Kategorie direkt auf die genannte Baustelle." : "Das Kostenmodell legt diese Kategorie auf alle Baustellen um.",
-        ...(kp.quelle ? [`Quelle: ${kp.quelle}`] : []),
+        ...(kp.quelle ? [`Quelle: ${kostenQuelleWort(kp.quelle)}`] : []),
         "Bestätigen, ändern oder ablehnen in der Liste unten.",
       ],
       ton,

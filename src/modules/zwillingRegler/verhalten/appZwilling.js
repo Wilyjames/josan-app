@@ -17,13 +17,13 @@
 import { tauschImpakt } from "../etape5/impakt.js";
 import { funktionsSchluessel } from "../../../lib/funktionen.js";
 import { zusatzZusammenfassen, weekEinsaetze } from "../../../lib/woche.js";
-import { gleicherName } from "../../../lib/format.js";
+import { gleicherName } from "../../../lib/format.js"; import { vorhersageZahl } from "../../../lib/hotfixChiffresZwilling1215.js";
 import { berlinTag, berlinUhr, antragWartetAufEntscheidung, antragEntscheider, kannBearbeiten } from "../../antraege/logic.js";
 import { DROLE_LABEL } from "../../../lib/roles.js"; import { hfAbdeckungAn } from "../../../lib/hotfixAbdeckung1214.js"; import { abdeckungBefund1214 } from "./abdeckungBefund1214.js";
 
 const txt = (v) => (v == null ? "" : String(v)).trim();
 const kurz = (t) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(t || "")); return m ? `${m[3]}.${m[2]}.` : ""; };
-const fmtH = (h) => String(Math.round((Number(h) || 0) * 10) / 10).replace(".", ",");
+const fmtH = (h) => { const n = Math.round((Number(h) || 0) * 10) / 10; return vorhersageZahl(String(n).replace(".", ","), n); };
 const TAGE = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
 const wochentag = (iso) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || "")); return m ? TAGE[new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])).getUTCDay()] : ""; };
 const ORDNUNG = { rot: 0, orange: 1, info: 2, ok: 3 };
@@ -314,7 +314,7 @@ export function verhindertBefund({ bilanz = null, einsaetze = [], recht = true }
     sub: `${zr}: Verhindert heißt: ein Fall der Warteschlange stand auf der Momentaufnahme, wurde mit einer Geste im Verlauf geschlossen, und zwar vor Beginn seiner Schicht. Die Stunden sind die der Schicht im Plan.${verschwunden ? ` ${plural(verschwunden, "Fall ist", "Fälle sind")} ohne Geste verschwunden — Ursache nicht gemessen, nicht gezählt.` : ""}`,
     ruhig: !zeilen.length,
     ruhigText: "Diese Woche wurde noch nichts vor seiner Schicht gelöst",
-    ruhigSub: `Woche ${zr}.${verschwunden ? ` ${plural(verschwunden, "Fall", "Fälle")} ohne Geste verschwunden — Ursache nicht gemessen.` : ""}`,
+    ruhigSub: `Woche ${zr}${verschwunden ? ` ${plural(verschwunden, "Fall", "Fälle")} ohne Geste verschwunden — Ursache nicht gemessen.` : ""}`,
     zahlen: [
       { n: `${fmtH(stunden)} Std.`, text: "verhindert", ton: stunden ? "ok" : "info" },
       { n: verhindert, text: "vor Beginn", ton: verhindert ? "ok" : "info" },

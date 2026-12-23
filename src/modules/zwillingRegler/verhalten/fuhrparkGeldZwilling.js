@@ -168,7 +168,7 @@ export function fzPostfachBefund({ fahrzeuge = [], dokumente = [], kfzKosten = [
       fehlt += 1;
       zeilenRoh.push({ key: `p|${f.id}`, _w: 1e13 - (Date.parse(`${geplant[0]}T12:00:00Z`) || 0), tag: kurz(geplant[0]), klein: "erste Fahrt", wer: k, was: `${geplant.length} Einsatztag${geplant.length === 1 ? "" : "e"} geplant`,
         grund: `${ohne.join(" und ")} fehlt im Postfach`, ton: "rot",
-        warum: [`Laut Plan fährt ${k} ab ${kurz(geplant[0])}.`, `Im Postfach: ${eigen.length ? [...new Set(eigen.map((d) => DOK[d.art] || "Sonstiges"))].join(", ") : "kein Dokument"}.`] });
+        warum: [`Laut Plan fährt ${k} ab ${kurz(geplant[0])}`, `Im Postfach: ${eigen.length ? [...new Set(eigen.map((d) => DOK[d.art] || "Sonstiges"))].join(", ") : "kein Dokument"}.`] });
     }
     for (const d of eigen) {
       const t = iso(d.ts);

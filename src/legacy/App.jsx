@@ -13125,7 +13125,7 @@ function WhatsAppExport({data,week,wi,hinweise,conf,setConf,waState,setWaState,t
               <span className={"wax-tagst st-"+z.st}>{tt(z.st==="bestaetigt"?"bestätigt":z.st==="abgelehnt"?"abgelehnt":"offen")}</span>
               <span className="grow"/>
               <button className="btn-ghost sm" disabled={z.st!=="bestaetigt"}
-                title={tt("Nur diesen Tag auf « offen » zurücksetzen — Grund Pflicht.")}
+                title={tt("Nur diesen Tag auf „offen“ zurücksetzen — Grund Pflicht.")}
                 onClick={()=>tagRuecknahme(z)}>{tt("↩ Tag zurücknehmen")}</button>
             </div>))}
         </div>}
