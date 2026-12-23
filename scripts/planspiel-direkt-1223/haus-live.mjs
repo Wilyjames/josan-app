@@ -11,7 +11,7 @@ const bis = async (f, max) => { const t = Date.now(); while (Date.now() - t < ma
 try {
   for (const breite of String(arg("breiten", "1440,390")).split(",").map(Number)) {
     console.log(`——— ${breite}`); const s = await bank.sitzung({ drole: "chefin", breite, planspiel: false, skala: arg("bilder") ? 2 : 1 }), p = s.page, sagt = []; p.on("console", (m) => { if (/planspiel-fassung/.test(m.text())) sagt.push(m.text().slice(0, 700)); });
-    await s.ctx.addInitScript(() => { if (!/direkt\.html/.test(location.pathname)) return; window.__m = []; addEventListener("message", (e) => { const d = e.data; if (d && d.von === "josan-app" && d.art === "stand") window.__m.push({ gelesen: d.gelesen, quelle: d.quelle, ng: d.nichtGelesen || [] }); }); });
+    await s.ctx.addInitScript(() => { window.__m = []; addEventListener("message", (e) => { const d = e.data; if (d && d.von === "josan-app" && d.art === "stand") window.__m.push({ gelesen: d.gelesen, quelle: d.quelle, ng: d.nichtGelesen || [] }); }); });
     await p.reload({ waitUntil: "domcontentloaded" }); await p.waitForSelector("nav", { timeout: 90000 }); await s.ruhig(15000); await s.geh("/mein_zwilling");
     const K = '[data-geste="planspiel-reiter-planspiel"]'; await p.waitForSelector(K, { timeout: 60000 }); await s.ruhig(6000); await p.mouse.click(2, 2); await warte(6000); await p.click(K);
     const stadt = async () => { for (const f of p.frames()) if (/\/stadt\.html/.test(f.url())) try { if (await f.evaluate(() => window.FERTIG === 1 && window.frameElement.className === "")) return f; } catch { /* il part */ } return null; };

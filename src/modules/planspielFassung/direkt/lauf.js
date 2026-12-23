@@ -132,17 +132,16 @@ export async function laufen(K, teile, { nur = null, tabellen = null, reihe = nu
     try {
       const r = (await mitFrist(Promise.resolve().then(() => t.rechne(K, { signal: steuer.signal, geaendert, alt, gefallen, luecke })), t.maxMs || maxMs, steuer)) || {}
       if (zu()) { setz(t, { zustand: 'abgebrochen', ms: Date.now() - t1 }); return }
-      const kopie = gefallen(), offenK = kopie.some((k) => k === '*' || !behandelt.has(k))
-      // à la première ouverture, une clé mineure tombée ne cache pas ce Teil : il est livré avec son trou ; ensuite, sa dernière valeur du jour vaut mieux
-      const neben = offenK && nurNebensache(t, kopie) && !L(t.liefert).every((w) => !luecken.has(w) && (K.werte.has(w) || K.letzte.has(w)))
-      if (offenK && !neben) { stauen(); const h = halten(t, kopie, Date.now() - t1, m.stau); if (h === true) return; throw Object.assign(kopieFehler(kopie), { behalten: h === 'teils' ? L(t.behaelt) : [] }) }
+      // une clé que le Teil n'a pas traitée lui-même (`luecke`) ; accessoire et rien d'avant à montrer : il se livre, la source est nommée (gefallen.js#NEBENSACHE)
+      const kopie = gefallen(), offeneK = kopie.filter((k) => k === '*' || !behandelt.has(k)), neben = offeneK.length > 0 && nurNebensache(t, offeneK) && !L(t.liefert).every((w) => !luecken.has(w) && (K.werte.has(w) || K.letzte.has(w)))
+      if (offeneK.length && !neben) { stauen(); const h = halten(t, kopie, Date.now() - t1, m.stau); if (h === true) return; throw Object.assign(kopieFehler(kopie), { behalten: h === 'teils' ? L(t.behaelt) : [] }) }
       const eigen = Z && Z.selbst ? Z.selbst(t) : []   // il l'a dit lui-même : lu, mais à relire
       { const l = [...eigen, ...[...behandelt].filter((k) => !istGlocke(k))]; if (K.selbstLeer) { if (l.length) K.selbstLeer.set(t.name, l); else K.selbstLeer.delete(t.name) } }
       const leer = t.liefert.filter((w) => r[w] === undefined)
       if (leer.length) throw new Error('nicht geliefert: ' + leer.join(', '))
       // l'app a avalé une lecture dont ce Teil dépend : il n'est pas lu. La dernière bonne valeur tient, avec son heure
       const eben = new Set(ohr.seit(m1)), tot = t.sagtSelbst === true ? [] : ohr.seit(0).filter((n) => !n.startsWith('app_state')).filter((n) => erklaert(n) || (eben.has(n) && wortFuer(n))), halt = t.sagtSelbst === 'rpc' ? tot.filter((n) => !n.startsWith('rpc:')) : [...tot]
-      if (neben) tot.push(...kopie.map((k) => 'app_state#' + k)); for (const n of tot) gesagt.add(n)
+      if (neben) tot.push(...offeneK.map((k) => 'app_state#' + k)); for (const n of tot) gesagt.add(n)
       if (halt.length) {
         // un autre calculait au même moment : lequel des deux l'a demandée ? Il recommence tout de suite, seul, avant que rien n'en dépende
         // ou bien il a repris un calcul partagé fait pendant la panne : seul et sans cette mémoire, il la demande lui-même ou il est innocent
