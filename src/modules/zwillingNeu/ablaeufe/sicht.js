@@ -3,7 +3,7 @@
 //  par `ablaufNamen.js`, comme le catalogue du Planspiel. Un mot non lu dit « nicht gelesen ».
 import { ablaeufeLesen } from "../../planspiel1215/host/plan1222/ablaeufe/index.js";
 import { katalogHeute } from "../../planspiel1215/host/plan1222/ablaeufe/katalog700.js";
-import { werktageZwischen } from "../../planspiel1215/host/plan1222/ablaeufe/zeit.js";
+import { tagVon, werktageZwischen } from "../../planspiel1215/host/plan1222/ablaeufe/zeit.js";
 import { ablaufName, katalogLesbar } from "../../planspielFassung/direkt/ablaufNamen.js";
 import { weitergabePruefen, weitergebenText } from "../../tagesbericht/ablauf.js";
 import { rollenVon } from "../../tagesbericht/profilEmpfang.js";
@@ -55,9 +55,18 @@ export function ablaeufeSicht(quellen, { heute, profil = null, darf = false } = 
   for (const k of L(quellen && quellen.kettenDossiers)) kontext.set(String(k.id), String((k.kontext && k.kontext.baustelle) || ""));
   // seulement ce que CETTE lecture devait rendre ; la Besetzung, lue après, manque sans rien fausser et se dit au détail
   const nichtGelesen = A.nichtGelesen.filter((n) => ["Laufende Abläufe", "Ketten"].includes(n.quelle)).map((n) => n.text);
-  if (!A.punkte) return { gelesen: false, zahl: null, eintraege: [], haengt: null, laeuft: null, beiMir: null, nichtGelesen };
+  if (!A.punkte) return { gelesen: false, zahl: null, eintraege: [], haengt: null, laeuft: null, beiMir: null, nichtGelesen, fertig: null };
   const eintraege = ordnen(A.punkte.map((p) => eintrag(p, kontext.get(p.id) || "", heute, darf ? profil : null))), n = (f) => eintraege.filter(f).length;
-  return { gelesen: true, zahl: eintraege.length, eintraege, haengt: n((e) => e.zustand !== "gruen"), laeuft: n((e) => e.zustand === "gruen"), beiMir: n((e) => e.beiMir), nichtGelesen };
+  return { gelesen: true, zahl: eintraege.length, eintraege, haengt: n((e) => e.zustand !== "gruen"), laeuft: n((e) => e.zustand === "gruen"), beiMir: n((e) => e.beiMir), nichtGelesen, fertig: fertigHeute(quellen, heute) };
+}
+
+/** Les Abläufe finis aujourd'hui : ils ne comptent plus dans « Laufend », ils restent visibles ici. null = pas lu. */
+export function fertigHeute(quellen, heute) {
+  const D = quellen && quellen.dossiers; if (!D || !Array.isArray(D.ketten) || quellen.fertigGelesen === false) return null;
+  return D.ketten.filter((d) => d && d.kette && !d.kette.abgebrochen && L(d.lage).length && d.lage.every((z) => z && z.stand === "erledigt"))
+    .map((d) => ({ id: String(d.kette.id), name: ablaufName(((((d.kette.kontext || {}).folge || {}).modell || {}).name) || "Ablauf ohne Namen"), anlass: anlassText(d.kette), schritte: d.lage.length,
+      am: d.lage.flatMap((z) => [z.aufgabe, ...L(z.teile).map((x) => x && x.aufgabe)]).map((a) => tagVon(a && a.erledigtAm)).filter(Boolean).sort().pop() || null }))
+    .filter((x) => x.am === heute);
 }
 
 /** « Erledigt melden » : la tâche de l'étape de maintenant, si l'app dit qu'elle est à cette personne (weitergabePruefen, la règle d'aujourd'hui) ; sinon null. */
@@ -71,6 +80,11 @@ export function meinSchritt(quellen, id, nr, ich) {
   return null;
 }
 
+/** Le catalogue et les modèles, préparés en deux pauses pendant que la lecture est en route : la liste arrive sans un long calcul d'un bloc. → arrêt */
+export function vorbereiten(heute, spaeter = (f) => setTimeout(f, 0), weg = clearTimeout) {
+  let t = spaeter(() => { katalogLesbar(katalogHeute()); t = spaeter(() => { ablaeufeSicht({ dossiers: { ketten: [] }, kettenDossiers: [] }, { heute }); }); });
+  return () => weg(t);
+}
 /** Le catalogue d'aujourd'hui, par domaine ; Lohn : le nom du domaine et le nombre, jamais une étape. */
 export const katalogSicht = () => katalogLesbar(katalogHeute()).bereiche.filter((b) => b.ablaeufe.length);
 /** Chercher par mots dans les noms, les domaines et les étapes. */
