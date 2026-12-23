@@ -78,17 +78,23 @@ export function zeilePruefen(text, datei = "") {
   return e;
 }
 
+/** Textes du compte 1 posés dans une ligne que le compte 2 a touchée ailleurs (git blame attribue la LIGNE entière) : nommés à
+ *  l'octet, un fichier, une fois. Le reste de la ligne est jugé comme toujours.
+ *  M9 KRANKOFFEN (30.11, clé plan:krank_offen_hinweis_1130) ; ligne reprise par C2-SPERRE (65c634ae928) pour les Nachweise. */
+export const COMPTE1_TEXT = { "src/legacy/App.jsx": ['title={tt("Krankmeldung noch nicht entschieden — nur ein Hinweis, keine Sperre")}'] };
+export const ohneCompte1 = (z, d) => (COMPTE1_TEXT[d] || []).reduce((t, x) => t.replace(x, () => ""), z);
+
 const STAND = { dateien: [], c2: [], kandidaten: 0 };
 beforeAll(() => {
   STAND.dateien = alleDateien();
   const c2 = c2Beruehrt();
   for (const d of STAND.dateien) {
     const zeilen = fs.readFileSync(path.join(WURZEL, d), "utf8").split("\n");
-    const treffer = zeilen.map((z, i) => [i, zeilePruefen(z, d)]).filter(([, e]) => e.length);
+    const treffer = zeilen.map((z, i) => [i, zeilePruefen(ohneCompte1(z, d), d)]).filter(([, e]) => e.length);
     STAND.kandidaten += treffer.length;
     if (!treffer.length || !c2.has(d)) continue;
     const autoren = blame(d);
-    for (const [i, e] of treffer) if (autoren[i] === "COMPTE2") STAND.c2.push(`${d}:${i + 1} · ${e.join(" ; ")}`);
+    for (const [i] of treffer) if (autoren[i] === "COMPTE2") { const e = zeilePruefen(ohneCompte1(zeilen[i], d), d); if (e.length) STAND.c2.push(`${d}:${i + 1} · ${e.join(" ; ")}`); }
   }
 }, 600000);
 
@@ -101,6 +107,18 @@ describe("C2-REGLES-ECRAN-APP · les règles d'écran du Chef sur toute l'app, l
 
   it("aucune ligne COMPTE2 ne viole une règle d'écran (select, px, h, motif, montant, date, lookbehind)", () => {
     expect(STAND.c2).toEqual([]);
+  });
+
+  it("les textes nommés du compte 1 existent une fois, et n'excusent qu'eux-mêmes", () => {
+    for (const [d, l] of Object.entries(COMPTE1_TEXT)) {
+      const s = fs.readFileSync(path.join(WURZEL, d), "utf8");
+      for (const x of l) {
+        expect(s.split(x).length - 1, x).toBe(1);
+        expect(zeilePruefen(ohneCompte1(`<i ${x}/>`, d), d)).toEqual([]);
+        expect(zeilePruefen(ohneCompte1(`<i ${x}/><b>Krank</b>`, d), d)).toContain("R-motif");
+        expect(zeilePruefen(ohneCompte1(`<i ${x}/>`, "src/x.jsx"), "src/x.jsx")).toContain("R-motif");
+      }
+    }
   });
 
   it("le patch du compte 1 (besoins/I162) existe et ne touche ni la paie ni un fichier épinglé", () => {

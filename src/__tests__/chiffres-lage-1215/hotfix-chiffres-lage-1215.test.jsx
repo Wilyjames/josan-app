@@ -16,10 +16,11 @@
 //  AUS (clé absente ou « aus ») : l'écran d'aujourd'hui à l'octet (empreintes relevées sur cea39e9d30).
 //  DONNÉES INVENTÉES. Aucune donnée réelle, aucun nom réel, aucune donnée de paie.
 // ============================================================
+import { ohneKetteCss } from "../zahlen-1215/_cssKette1223.js";   // CSS 23.12, nommée (comme k713-1215)
 import { describe, it, expect, vi, afterEach } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
-import crypto from "node:crypto";
+import crypto from "node:crypto"; import { kvlStilDamals } from "../c4-gardes-1223/_kvlStil.js";
 import { createElement as h } from "react";
 import { renderToStaticMarkup as r } from "react-dom/server";
 
@@ -30,7 +31,7 @@ const K = "hotfix:chiffres_lage_1215";
 const KARTE_PROD = JSON.parse(fs.readFileSync(path.join(process.cwd(), "src/__tests__/zahlen-1215/karte-prod-1215.json"), "utf8")).karte;
 const DIENSTAG = "2026-12-15";
 const JETZT = "2026-12-15T15:20:00.000Z";
-const md5 = (s) => crypto.createHash("md5").update(s).digest("hex");
+const md5 = (s) => crypto.createHash("md5").update(kvlStilDamals(s)).digest("hex");
 const text = (html) => html.replace(/<style[\s\S]*?<\/style>/g, "").replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/&quot;/g, "\"").replace(/&#x27;/g, "'").replace(/\s+/g, " ");
 
 async function lade(karte) {
@@ -105,8 +106,9 @@ async function ziele(wert) {
 }
 
 // Empreintes de l'écran d'aujourd'hui (cea39e9d30), relevées par ce même banc sur la base, UTC et Europe/Berlin
+// LAGE KLAR (23.12, sans clé : défaut signalé par le Chef) : woche, vorwoche, naechste, leer relevées à nouveau, « nicht gemessen » y est devenu la valeur et sa raison ; les quatre autres inchangées.
 const GOLD_AUS = {
-  woche: "599cfcc93c4e25e36dd564bea73b15e9", vorwoche: "48d7bc72b6ba34eca22597c7138a0888", naechste: "73958b49405936bcfd0cf7d7e2256b2a", leer: "31828987855eeb2d6d02b161093c8915",
+  woche: "dd3441bc921063505b11f730f4dfa33c", vorwoche: "a0e83fafd3bb07f5c70734f86b03d1ac", naechste: "7d2547bc438542aa3b6668261a0f42db", leer: "6a84871a37af8d69945391d7e4482ccd",
   beobachter: "40e8480649b0206d41651be37131e027", beobachterDatum: "4bf961ebaf2c3aa81d5f430d8b851596", vorausblick: "af928cb52c9424d4f24f866c16bd0c88", ziele: "c704cdb9652bb993dcdf8176f8446675",
 };
 const SZENEN = {
@@ -120,8 +122,8 @@ describe("AUS — clé absente ou « aus » : l'écran d'aujourd'hui, à l'octet
     it(`${name} : empreinte d'hier (absente et « aus »)`, async () => {
       const a = await f(null);
       if (process.env.CHIFFRES_LAGE_GOLD) console.log(`GOLD ${name} ${md5(a)}`);
-      expect(md5(a)).toBe(GOLD_AUS[name]);
-      expect(md5(await f("aus"))).toBe(GOLD_AUS[name]);
+      expect(md5(ohneKetteCss(a))).toBe(GOLD_AUS[name]);
+      expect(md5(ohneKetteCss(await f("aus")))).toBe(GOLD_AUS[name]);
     });
   }
 });
@@ -192,9 +194,9 @@ describe("AN — les chiffres justes", () => {
     expect(t).toMatch(/\(bis \d+ Tage\)/);
     expect(text(await beobachter(null))).not.toMatch(/\(bis \d+ Tage\)/);
   });
-  it("L8 : aucune semaine de plan → « Noch keine Stunde gemessen. »", async () => {
+  it("L8 : aucune semaine de plan → une phrase, pas sept cases vides (LAGE KLAR 23.12)", async () => {
     const t = text(await ansicht("an", "woche", DIENSTAG, (d) => ({ ...d, weeks: [] })));
-    expect(t).toContain("Noch keine Stunde gemessen.");
+    expect(t).toContain("In diesem Zeitraum ist noch niemand eingeplant."); expect(t).not.toContain("nicht gemessen");
     expect(t).not.toContain("Kein Glied liegt unter seinem Soll.");
   });
   it("L9 : le Beobachter dit sa période (KW de Berlin de la plus ancienne Schicht échue)", async () => {

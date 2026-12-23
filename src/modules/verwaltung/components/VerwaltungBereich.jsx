@@ -10,7 +10,7 @@
 //    · kosten       — Kfz-/PSA-/Verpflegungs-/Ausbildungs-/Leasing-Kosten
 //    · medizinisch  — medizinische Unterlagen (Art. 9 DSGVO, accès loggé)
 // ============================================================
-import { oderLuecke, zahlOderStrich } from "../../../lib/planUngelesen.js"; import { bezug } from "../../gemeinsam/barrierefrei.js"; import { useEffect, useMemo, useRef, useState } from "react"; import { useAutomatikDarf } from "../../../lib/automatikTor.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import Verbandbuch from "../../arbeitsunfall/components/Verbandbuch.jsx"; import { ARBEITSUNFALL_SCHALTER } from "../../arbeitsunfall/logic.js"; import { schalterAn as t01SchalterAn } from "../../../data/backendFlag.js";   /* T01 (12.11) : le Verbandbuch, derrière read_from["ma:arbeitsunfall"] */
+import { oderLuecke, zahlOderStrich } from "../../../lib/planUngelesen.js"; import { UrlaubVoraus } from "./UrlaubVoraus.jsx"; import { bezug } from "../../gemeinsam/barrierefrei.js"; import { useEffect, useMemo, useRef, useState } from "react"; import { useAutomatikDarf } from "../../../lib/automatikTor.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import Verbandbuch from "../../arbeitsunfall/components/Verbandbuch.jsx"; import { ARBEITSUNFALL_SCHALTER } from "../../arbeitsunfall/logic.js"; import { schalterAn as t01SchalterAn } from "../../../data/backendFlag.js";   /* T01 (12.11) : le Verbandbuch, derrière read_from["ma:arbeitsunfall"] */
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { allEinsaetze } from "../../../lib/woche.js"; import { rechtOderStandard } from "../../../lib/rechteSpeicher.js";
 import ZentraleKopf from "../../gemeinsam/ZentraleKopf.jsx"; import { tt } from "../../../i18n.js"; import { montageMelden } from "../montageMeldung.js"; import { sipoAutomatisch, SIPO_AUTO_TEXT } from "../sipo425.js";   // H3 : un abandon du montage se dit
 import { frage } from "../../../lib/frage.js"; import BearbeitetGerade from "../../dispoteam/components/BearbeitetGerade.jsx";   // 11.11 · Lot E
@@ -1979,7 +1979,7 @@ export function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRuec
                     Nachweis du même homme comptait moins de jours. Deux écrans,
                     deux vérités sur un droit du salarié — le tableau et la
                     fiche lisent maintenant le même effectif. */}
-                <span>{tt("Genommen")}: <b>{wartet ? "…" : gen.effektiv}</b>
+                <span>{tt("Genommen")}: <b>{wartet ? "…" : gen.effektiv}</b><UrlaubVoraus konto={k} />
                   {!wartet && gen.verdraengt > 0 && <span className="kf-chip" style={{ marginLeft: 6 }}
                     title={gen.tage.map((t) => t.tag + " → " + t.statt).join(" · ")}>
                     {tt("gebucht")} {gen.gebucht} · −{gen.verdraengt} {tt("verdrängt")}</span>}</span>
@@ -2104,7 +2104,7 @@ export function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRuec
                       {/* n°235 : le nombre RÉSERVÉ reste visible — c'est le
                           procès-verbal — mais celui qui compte est l'effectif,
                           et l'écart est NOMMÉ jour par jour. */}
-                      <td className="r" data-lbl={tt("Genommen")}>{gen.effektiv}
+                      <td className="r" data-lbl={tt("Genommen")}>{gen.effektiv}<UrlaubVoraus konto={k} />
                         {/* 03.09.2026, Q22 — le chiffre replié n'est pas encore
                             ÉCRIT : la ligne le dit, elle ne le cache pas. */}
                         {anzJahr.uebernommen > 0 && <span className="kf-chip" style={{ marginLeft: 6 }}

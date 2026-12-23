@@ -6,7 +6,7 @@
 //  null : la ville ne sait pas répondre à cela (nom inconnu, autre semaine) ; Josan répond alors comme hier. Pas lu : dit, jamais 0.
 // ============================================================
 import { faelleVon, fallVon, fallZurSchicht, siehtGanzes, beiDir } from './stadt.js'
-import { finde, imSatz, tagAus, andereWoche, plusTage } from './frage.js'
+import { finde, flach, imSatz, tagAus, andereWoche, plusTage } from './frage.js'
 import { zahlAntwort } from './zahlen.js'
 import { wasJetzt } from '../../../lib/assistent/wissen/fragen/folgen.js'
 import { erfahrungSatz, entschiedenAntwort } from './gedaechtnis.js'
@@ -101,6 +101,7 @@ export async function postenAntwort(q, liste, { heute }) {
 const WEGE = 'zwilling_wege'
 const EINSATZ = /^(Niemand eingeteilt|Stelle unbesetzt|Zusage abgelehnt|Zusage fehlt|Pflicht vor dem Einsatz|Nachweis abgelaufen)$/
 async function einspringen(q, b, rechne, { heute, fallOffen, liste }) {
+  const fuer = / fur (.+?) (?:einspringen|springt|springen|aushelfen|einspringt)\b/.exec(` ${flach(q.text)} `), wen = fuer && b.D1 && b.kern && fuer[1].split(' ').filter((w) => w.length > 2).map((w) => finde(w, L(b.D1.ma).map((m) => m.n))).find((g) => g && g.i >= 0); if (wen) return wenn({ wer: b.D1.ma[wen.i].n }, b, rechne, { heute, liste })   // « Wer kann für Joris einspringen? » : ses Schichten à lui, jamais le cas d'un autre
   if (q.nurOffen) return null   // « Wer kann … übernehmen? » : Josan juge les Nachweise plus strictement que la ville ; il répond, le bouton mène à la ville
   if (andereWoche(q.text)) return null
   if (!b.D1 || !b.D2 || !b.kern) return fertig([satz('Der Wochenplan der Stadt ist gerade nicht gelesen. Ich kann keinen Ersatz rechnen.')])
@@ -141,9 +142,16 @@ async function wenn(q, b, rechne, { heute, echt = heute, liste }) {
   const wie = p ? 'person' : 'fahrzeug', i = p ? g.i : wagen[g.i], n = name(g.i), sonntag = plusTage(heute, (7 - new Date(heute + 'T12:00:00Z').getUTCDay()) % 7), r = await rechne({ art: 'punkt', wie, i })
   if (!r.gelesen) return fertig([satz(`Den Ausfall von ${n} kann ich gerade nicht rechnen: ${ende(r.grund)}`)])
   const zeit = heute !== echt ? (heute === sonntag ? `am ${T(heute)}` : `vom ${T(heute)} bis Sonntag, ${T(sonntag)}`) : heute === sonntag ? `heute, ${T(heute)}` : `von heute bis Sonntag, ${T(sonntag)}`, knopf = [offnen({ ausfall: { wie, name: n } }, `Im Leitwerk öffnen: ${n} fällt aus`)], S = L(r.schichten), o = r.opt[0]
-  if (!S.length) return fertig([satz(`Fällt ${n} aus (${zeit}), wird dadurch keine Schicht offen.`), grenze(NUR_GERECHNET)], knopf)
   // une personne : qui la remplace vient du Planungsassistent, le même calcul et le même ordre que « Such einen Ersatz » (ABNAHME-2, 325 BÜP)
   const plan = p && liste ? await liste({ person: n, von: heute, bis: sonntag }).catch(() => null) : null
+  if (!S.length) {   // le moteur ne nomme que les Schichten qui CHANGENT : celles d'une personne au Nachweis périmé sont déjà ouvertes chez lui. « Keine Schicht » serait faux, elle en a.
+    if (!p) return fertig([satz(`Fällt ${n} aus (${zeit}), wird dadurch keine Schicht offen.`), grenze(NUR_GERECHNET)], knopf)
+    if (!plan || !plan.gelesen) return fertig([satz(`Fällt ${n} aus (${zeit}), kommt im Leitwerk keine neue offene Schicht dazu.`), grenze('Ob diese Person in der Zeit eingeteilt ist, konnte ich gerade nicht lesen.'), grenze(NUR_GERECHNET)], knopf)
+    if (!plan.stellen.length) return fertig([satz(`${n} hat in dieser Zeit (${zeit}) keine Schicht. Fällt die Person aus, wird nichts offen.`), grenze(NUR_GERECHNET)], knopf)
+    const f = (faelleVon(b) || []).find((x) => String(x.ti || '').includes(n))
+    return fertig([satz(`Fällt ${n} aus (${zeit}), ${plan.stellen.length === 1 ? 'fehlt die Person in 1 Schicht' : `fehlt die Person in ${plan.stellen.length} Schichten`}. ${ersatzZahl(plan.stellen)}`), ...karten(plan.stellen.map((s) => ersatzKarte(s)), LISTE),
+      grenze(`Das Leitwerk zählt ${plan.stellen.length === 1 ? 'diese Schicht' : 'diese Schichten'} schon jetzt als offen${f ? `: ${ende(f.ti)}` : '.'} Es kommen also keine neuen Stunden dazu.`), grenze(NUR_GERECHNET)], [...knopf, ...(f ? [fallKnopf(f)] : [])])
+  }
   if (plan && plan.gelesen && plan.stellen.length) return fertig([
     satz(`Fällt ${n} aus (${zeit}), reißt das ${stdM(r.summe)} auf, in ${zahl(S.length, 'Schicht', 'Schichten')}. ${ersatzZahl(plan.stellen)}`),
     { text: '', block: 'zwilling_schichten', liste: S.map((s) => `${s.bn}, ${s.wann}`) },

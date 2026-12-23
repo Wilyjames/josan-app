@@ -4,7 +4,7 @@
 //  Seulement pour qui peut ouvrir la ville (oeffnen.js#stadtZeigen) : les autres gardent le Josan d'hier, exactement.
 // ============================================================
 import { zwillingEinsAn } from './schalter.js'
-import { frageLesen } from './frage.js'
+import { frageLesen, flach } from './frage.js'
 import { stadtZeigen, stadtOeffnen } from './oeffnen.js'
 import { darfSchreiben, schreibRechteAktuell } from '../../../lib/roles.js'
 import { BUERO_PROFILE } from '../../../lib/assistent/wissen/szenario.js'
@@ -23,9 +23,12 @@ export const WARTET = Object.freeze({ sprache: 'de', art: 'antwort', saetze: [{ 
 /** « Wer kann … übernehmen? » sans Schicht ouverte : Josan dit qui est libre, et un doigt mène à la semaine dans la ville. */
 const mitWeg = (f, q) => (q && q.nurOffen && f && f.art === 'antwort' ? { ...f, gesten: [...(f.gesten || []), { id: 'zwilling', art: 'zwilling', ziel: { haus: 'wochenplan' }, text: 'Im Leitwerk öffnen: Wochenplan' }] } : f)
 
+/** « Was muss ich heute noch entscheiden? » chez qui n'a pas la ville : ce qui est à LUI, pas ce qui attend la direction. */
+const ENTSCHEIDEN = /^was (muss|soll|darf) ich( heute| jetzt| noch| alles)* entscheiden[ ?!.]*$/
+
 /** null : la question d'hier, la réponse d'hier. Sinon { q, fall } ; q null : seulement le cas apporté par la page, dit après la réponse d'hier. */
 export function zwillingFragt(text, kontext) {
-  if (!darf(kontext)) { const q = buero(kontext) ? frageLesen(text) : null; return q && (q.art === 'liegt' || q.art === 'brennt') ? { q: { art: 'liegt' }, fall: null } : q && (q.art === 'wenn' || q.nurOffen) && planer(kontext) ? { q, fall: null, ohneStadt: true } : null }   // LA liste est à chaque profil du bureau, aussi pour « Was brennt heute? » (sans elle, Josan y voyait un ordre) ; le reste, à qui ouvre la ville
+  if (!darf(kontext)) { const q = buero(kontext) ? frageLesen(text) : null; return q && (q.art === 'liegt' || q.art === 'brennt') || (buero(kontext) && ENTSCHEIDEN.test(flach(text))) ? { q: { art: 'liegt' }, fall: null } : q && (q.art === 'wenn' || q.nurOffen) && planer(kontext) ? { q, fall: null, ohneStadt: true } : null }   // LA liste est à chaque profil du bureau, aussi pour « Was brennt heute? » (sans elle, Josan y voyait un ordre) ; le reste, à qui ouvre la ville
   const q = frageLesen(text), fall = fallZeigen(); return q || fall ? { q, fall } : null
 }
 

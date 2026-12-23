@@ -11,7 +11,7 @@
 //    · fzfahrten  — Fahrten je Fahrzeug (aus Einsatzplan + Anfragen)
 //    · fzkosten   — Kfz-Kosten (Steuer/Versicherung/Leasing/Reparatur)
 // ============================================================
-import { klartextBreit } from "../../../lib/klartextBreit.js"; import { bezug } from "../../gemeinsam/barrierefrei.js"; import { createContext, createElement, useContext, useEffect, useInsertionEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { adacStufe, fz4I, fz4Toast, fzI, fzS, fzT, lot3An, mitIkone, ohneEmoji } from "../fzIkon.jsx";   // M12 lot 3 · F4 (clé fuhrpark:glocke_lot3_1205 ; AUS : les emoji d'hier) ; lot 4 (clé fuhrpark:emoji_lot4_1205 ; AUS : hier)
+import { rueckholungOffen } from "../austrittRueckholung1223.js"; import { klartextBreit } from "../../../lib/klartextBreit.js"; import { bezug } from "../../gemeinsam/barrierefrei.js"; import { createContext, createElement, useContext, useEffect, useInsertionEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { adacStufe, fz4I, fz4Toast, fzI, fzS, fzT, lot3An, mitIkone, ohneEmoji } from "../fzIkon.jsx";   // M12 lot 3 · F4 (clé fuhrpark:glocke_lot3_1205 ; AUS : les emoji d'hier) ; lot 4 (clé fuhrpark:emoji_lot4_1205 ; AUS : hier)
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import LinienIcon from "../../gemeinsam/LinienIcon.jsx"; const ik = (name, size = 14) => <><LinienIcon name={name} size={size} className="zeile-ic" />{" "}</>;   /* audit M12 lot 2 · F4 : l'icône au trait devant l'étiquette, sans balise entre le bouton et son texte (gardes n°406, K4 : `{ik("plus")}{tt(…)}` comme V-C2-3) */
 
 /** Wortlaut 24.07 : « on clique sur bearbeiten en bas de liste, il faut
@@ -1329,18 +1329,18 @@ function ProtokollTab({ fp, mitarbeiter, toast, drole = "", schreibRechte = null
             // au bout du couloir : après le kilométrage, le réservoir, l'état,
             // les deux cases cochées et la signature au doigt. Le motif se dit
             // à l'entrée, comme il se dit déjà sur la Zuordnung (n°289).
-            const sperre = fahrzeugNutzungssperre(f);
+            const sperre = fahrzeugNutzungssperre(f), weg = rueckholungOffen(fp, f.id);   // A4 23.12 : `weg` — la personne est partie, la voiture pas encore revenue
             const warnung = fahrzeugWarnung(f);   // n°418 : l'atelier se dit, sans refuser
             return (
               <div key={f.id} className={"kf-item" + (sperre ? " rot" : "")}>
                 <div className="kf-item-h"><b className="kf-item-t"><LinienIcon name="auto" size={16} className="zeile-ic" /> {f.kennzeichen}{f.name ? ` · ${f.name}` : ""}</b>
                   {sperre && <Hinweis className="kf-chip rot" title={tt(sperre)}>{fz4I("⛔")}{tt("TÜV abgelaufen")}</Hinweis>}
                   <span className="grow" />
-                  {fahrer ? <span className="kf-chip blau"><LinienIcon name="person" size={16} className="zeile-ic" /> {fahrer.name}<Befristet f={f} zuordnungen={fp.zuordnungen} /></span> : <span className="kf-chip grau">{befristetZugeordnet(fp.zuordnungen, f, heuteIso()) ? tt("kein fester Fahrer") : tt("frei")}<Befristet f={f} zuordnungen={fp.zuordnungen} /></span>}</div>
+                  {fahrer ? <span className="kf-chip blau"><LinienIcon name="person" size={16} className="zeile-ic" /> {fahrer.name}<Befristet f={f} zuordnungen={fp.zuordnungen} /></span> : weg ? <span className="kf-chip rot" data-anker="fuhrpark-noch-nicht-zurueck"><LinienIcon name="person" size={16} className="zeile-ic" /> {tt("noch nicht zurück")}{weg.mitarbeiterName ? `: ${weg.mitarbeiterName}` : ""}</span> : <span className="kf-chip grau">{befristetZugeordnet(fp.zuordnungen, f, heuteIso()) ? tt("kein fester Fahrer") : tt("frei")}<Befristet f={f} zuordnungen={fp.zuordnungen} /></span>}</div>
                 {sperre && <div className="kf-abl">{fzI("⛔")}{tt(sperre)}</div>}
                 {!sperre && warnung && <div className="kf-abl kf-hinweis">{fz4I("⚠")}{tt(warnung)}</div>}
                 <div className="kf-lt-akt no-print" style={{ flexWrap: "wrap", gap: 6, marginTop: 6 }}>
-                  <button className="btn-prim fp-einst-btn" data-anker="fuhrpark-protokoll-unterschreiben" data-id={f.id} {...(auditFix1208An() && sperre ? { disabled: true, title: tt(sperre) } : {})} onClick={() => setProtFz(f)}>{fzI("📝")}{tt("Protokoll unterschreiben")}</button>
+                  <button className="btn-prim fp-einst-btn" data-anker="fuhrpark-protokoll-unterschreiben" data-id={f.id} {...(auditFix1208An() && sperre && !f.mitarbeiterId && !weg ? { disabled: true, title: tt(sperre) } : {})} onClick={() => setProtFz(f)}>{fzI("📝")}{tt("Protokoll unterschreiben")}</button>
                   <button className="btn-ghost sm" data-anker="fuhrpark-protokoll-papier-hochladen" data-id={f.id} onClick={() => setPostfach({ f, artStart: "uebergabeprotokoll" })}>{fzI("📥")}{tt("Papier-Protokoll hochladen")}</button>
                   {/* n°289 : la liste est écrite en dur (une étiquette, vérifié
                       à l'écran le 20.08) — mais le motif de la porte se montre. */}

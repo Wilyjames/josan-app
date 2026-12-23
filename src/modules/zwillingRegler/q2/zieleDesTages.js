@@ -55,7 +55,7 @@ export function zieleDesTages({ drole = "", welt = null, bericht = null, datum =
   const ziele = r.ziele.filter((z) => z.stand === "abweichung")
     .map((z) => ({ id: z.id, text: z.text, faelle: z.faelle, stunden: z.stunden, geschaetzt: z.geschaetzt }));
   const ort = new Map((kompass.aufgaben || []).map((a) => [a.id, ortVon(a)]));
-  const aktionen = r.aktionen.map((a) => ({ id: a.id, text: a.text, ort: ort.get(a.id) || "", anzahl: a.anzahl, stunden: a.stunden, geschaetzt: a.geschaetzt }))
+  const aktionen = r.aktionen.filter((a) => !a.nurSehen).map((a) => ({ id: a.id, text: a.text, ort: ort.get(a.id) || "", anzahl: a.anzahl, stunden: a.stunden, geschaetzt: a.geschaetzt }))
     .map((a) => ({ ...a, zeile: zielZeile(a) }))
     .filter((a) => a.zeile);
   const themaId = ersteThemaId(bericht, datum);

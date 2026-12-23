@@ -20,7 +20,7 @@ const ORT = {
   nicht_durchgefuehrt: ['g4', 'Hier hakt es', 'Kommt an'], ohne_sakra: ['sakra', 'Sakra bestimmen'], ln_rueckstand: ['berichte', 'Rückstand'],
   projekte: ['projekte', 'Läuft diese Woche'], scheine_pruefen: ['verwaltung', 'Prüfbüro'],
   ohne_schicht: ['mitarbeiter', 'Wartet auf eine Schicht'],
-  rechnung_fehlt: 'fall', rechnung_ueberfaellig: ['finanzen', 'Mahnbüro'],
+  rechnung_fehlt: 'fall', rechnung_offen: ['finanzen', 'Posteingang', 'Mahnbüro'], rechnung_ueberfaellig: ['finanzen', 'Mahnbüro'],
 }
 const de = (v) => (Math.round(v * 10) / 10).toLocaleString('de-DE')
 

@@ -105,7 +105,7 @@ function CheckinBlock({ me, week, sa, toast, nurLesen = false }) {
             <div className="kf-item-h"><b className="kf-item-t">{tt(DAYS[s.tag])} · {s.baustelle || "—"}</b>
               <span className="grow" /><span className="kf-chip grau">{s.uhrzeit || "—"}</span></div>
             {planOrt && <div className="checkin-ok">{tt(planOrt.st === "feierabend" ? "Feierabend gemeldet" : "Vor Ort gemeldet")}{planOrt.ts ? " · " + tagLbl(planOrt.ts) : ""}</div>}
-            {ci && done && <div className="checkin-ok">{puenktlichkeitInfo(ci.stufe).ic} {tt("Vor Ort gemeldet")} · {tagLbl(ci.am)}{ci.minuten > 0 ? ` · ${dauerWort(ci.minuten)} zu spät` : ""}</div>}
+            {ci && done && <div className="checkin-ok">{puenktlichkeitInfo(ci.stufe).ic} {tt("Vor Ort gemeldet")} · {tagLbl(ci.am)}{ci.minuten > 0 ? ` · ${dauerWort(ci.minuten)} ${tt("zu spät")}` : ""}</div>}
             {(() => {
               // 07.11.2026 · ma-checkin-ns (c) — « Dein Status ». Règle de mise en page
               // (maquette v22, responsive) : le bouton principal « 📍 Ich bin vor Ort »

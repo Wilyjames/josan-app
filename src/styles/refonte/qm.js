@@ -373,6 +373,6 @@ ${k(".dok-regeln>summary", D)}{font-size:14px;font-weight:650;color:var(--tinte)
 /* 23.12 · CSS-BUERO : la page ne saute plus au chargement (principe de .skel-lade, voir la fin de koordination.js). */
 const RUHIG = `
 @media (min-width:768px){.content>[data-anker="auditmappe.tor"]:has(.skel-lade){padding-bottom:100vh;padding-bottom:100svh}
-.amp-leer[data-anker="auditmappe.laedt"],.pjp .hint[aria-busy="true"]{margin-bottom:100vh;margin-bottom:100svh}}
+.amp-leer[data-anker$="laedt"],.pjp .hint[aria-busy="true"]{margin-bottom:100vh;margin-bottom:100svh}}
 `;
 export const REFONTE_QM_CSS = TOKENS + KIT + PROJEKTE + QMU + NK + AMP + VERLAUF + DOKU + RUHIG;
