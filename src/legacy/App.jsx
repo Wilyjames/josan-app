@@ -17822,8 +17822,8 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
         geste de compte apparaissait 2× au Verlauf. */
       toast&&toast(result?.delivery==="smtp_accepted"
         ? tt("Einladung an den E-Mail-Server übergeben. Bitte auch den Spam-Ordner prüfen.")
-        : tt("Einladung gesendet"));
-      setNrEmail("");await loadKonten();}catch(e){toast&&toast(e.message,"warn");}setBusyK("");};
+        : result?.delivery==="nicht_gesendet_testadresse"?tt("Konto angelegt, keine E-Mail gesendet (Test-Adresse)"):tt("Einladung gesendet"));   /* P6 23.12 */
+      setNrEmail("");await loadKonten();}catch(e){toast&&toast(e.message,e&&["mail_versand","ms_versand","mail_unklar"].includes(e.grund)?"err":"warn");}setBusyK("");};
   // ============================================================
   //  13.08 · DÉFAUT n°127 — LES ACTES SUR LES COMPTES NE LAISSAIENT AUCUNE
   //  TRACE.
