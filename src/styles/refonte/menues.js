@@ -9,15 +9,15 @@
 const F = ".modal-bg>.modal";
 const BAND = '.shell .content .zentrale:not([data-rf-bande-pleine]):not([data-kompakt]):not([data-anker^="zentrale.tagesbericht"])';
 export const REFONTE_MENUES_CSS = `
-:root{--me-rund:18px;--me-schatten:0 1px 2px rgba(16,26,44,.08),0 24px 64px -12px rgba(16,26,44,.34);--me-ruhig:.18s cubic-bezier(.2,.8,.2,1)}
-[data-theme=dark]{--me-schatten:0 0 0 1px rgba(0,0,0,.4),0 24px 64px -8px rgba(0,0,0,.7)}
+:root{--me-rund:18px;--me-wahl:var(--flaeche-tief);--me-schatten:0 1px 2px rgba(16,26,44,.08),0 24px 64px -12px rgba(16,26,44,.34);--me-ruhig:.18s cubic-bezier(.2,.8,.2,1)}
+[data-theme=dark]{--me-wahl:var(--flaeche-hoch);--me-schatten:0 0 0 1px rgba(0,0,0,.4),0 24px 64px -8px rgba(0,0,0,.7)}
 @keyframes me-auf{from{opacity:0;transform:translateY(-6px)}}
 @media (min-width:768px){
 /* ── 1 · la liste de choix (JosanWahl) ── */
 .jw-blatt.jw-blatt{margin:4px 0;padding:8px;border:1px solid var(--linie);border-radius:var(--me-rund);background:var(--flaeche);box-shadow:var(--me-schatten);animation:me-auf var(--me-ruhig)}
 .jw-blatt .jw-zeile{min-height:44px;padding:0 12px;border-radius:12px;font-size:14px;color:var(--tinte);transition:background-color var(--me-ruhig)}
-.jw-blatt .jw-zeile.jw-an{font-weight:600;background:var(--flaeche-tief)}
-.jw-blatt .jw-zeile.jw-zeiger:not(:disabled):not(.jw-an){background:color-mix(in srgb,var(--flaeche-tief) 60%,transparent)}
+.jw-blatt .jw-zeile.jw-an{font-weight:600;background:var(--me-wahl)}
+.jw-blatt .jw-zeile.jw-zeiger:not(:disabled):not(.jw-an){background:color-mix(in srgb,var(--me-wahl) 60%,transparent)}
 .jw-blatt .jw-zeile:focus-visible{outline:2px solid var(--fokus);outline-offset:-2px}
 .jw-blatt .jw-haken{color:var(--akzent-tx);font-weight:700}
 /* ── 2 · la cloche ── */
@@ -49,7 +49,7 @@ ${F}>.modal-h::before,${F}>.modal-h::after{display:none}
 ${F}>.modal-h :is(b,h3){font-size:18px;font-weight:600;letter-spacing:-.01em;line-height:1.3;color:var(--tinte)}
 ${F}>.modal-h .antrag-ic{width:36px;height:36px;border-radius:12px;font-size:16px;box-shadow:none}
 ${F}>.modal-h .m-x{width:36px;height:36px;border-radius:12px;color:var(--tx-muted);font-size:20px}
-${F}>.modal-h .m-x:hover{background:var(--flaeche-tief);color:var(--tinte)}
+${F}>.modal-h .m-x:hover{background:var(--me-wahl);color:var(--tinte)}
 ${F}>.m-actions,[data-theme=dark] ${F}>.m-actions{margin-top:24px;padding:16px 24px;border-top:1px solid var(--linie-weich);background:transparent}
 /* ── 4 · la recherche dans toute l'app : une liste, plus des boîtes ── */
 .modal.suche-modal>.suche-feld{width:calc(100% - 48px);min-height:48px;margin:4px 24px 0;font-size:15px}
@@ -60,8 +60,8 @@ ${F}>.m-actions,[data-theme=dark] ${F}>.m-actions{margin-top:24px;padding:16px 2
 .modal.suche-modal>.suche-josan{width:calc(100% - 24px);margin:12px 12px 0}
 .modal.suche-modal .suche-merk-kopf{padding:0 12px 4px;font-size:12.5px;font-weight:600;letter-spacing:0;text-transform:none}
 .modal.suche-modal .suche-zeile.suche-zeile.suche-zeile{min-height:52px;padding:6px 12px;border:1px solid transparent;border-radius:12px;background:transparent;box-shadow:none;transform:none;outline-offset:-2px}
-.modal.suche-modal .suche-zeile.suche-zeile.suche-zeile:hover:not(:disabled){background:color-mix(in srgb,var(--flaeche-tief) 60%,transparent)}
-.modal.suche-modal .suche-zeile.suche-zeile.suche-zeile.suche-zeile-aktiv{outline:0;background:var(--flaeche-tief);box-shadow:inset 2px 0 0 var(--akzent)}
+.modal.suche-modal .suche-zeile.suche-zeile.suche-zeile:hover:not(:disabled){background:color-mix(in srgb,var(--me-wahl) 60%,transparent)}
+.modal.suche-modal .suche-zeile.suche-zeile.suche-zeile.suche-zeile-aktiv{outline:0;background:var(--me-wahl);box-shadow:inset 2px 0 0 var(--akzent)}
 .modal.suche-modal .suche-zeile.suche-zeile>.suche-ic{width:28px;height:28px;border:0;background:transparent;box-shadow:none;font-size:18px;display:inline-flex;align-items:center;justify-content:center;line-height:1}
 .modal.suche-modal .suche-zeile .suche-pfeil{color:var(--tx-muted)}
 /* ── 5 · la visite guidée et les petites confirmations suivent l'arrondi ── */
@@ -76,7 +76,7 @@ ${BAND} .zentrale-glied.an .zentrale-glied-t{font-weight:600;color:var(--nacht-e
 ${BAND} .zentrale-glied.an::after{content:"";position:absolute;left:12px;right:12px;bottom:2px;height:2px;border-radius:2px;background:var(--nacht-gold)}
 /* ── 7 · les gestes de la barre du haut : des signes, plus huit cadres côte à côte ; le fond vient au survol ── */
 .shell .main>.mainbar .mainbar-tools.mainbar-tools :is(.mbt,.nbell,.tut-anstoss):not(:focus-visible){border-color:transparent;outline-color:transparent;border-radius:12px;background:transparent;box-shadow:none;transition:background-color var(--me-ruhig),color var(--me-ruhig)}
-.shell .main>.mainbar .mainbar-tools.mainbar-tools :is(.mbt,.nbell,.tut-anstoss):not(:focus-visible):hover{background:var(--flaeche-tief);color:var(--tinte);transform:none}
+.shell .main>.mainbar .mainbar-tools.mainbar-tools :is(.mbt,.nbell,.tut-anstoss):not(:focus-visible):hover{background:var(--me-wahl);color:var(--tinte);transform:none}
 .shell .main>.mainbar .mainbar-tools.mainbar-tools{gap:4px}
 /* ── 8 · la barre de gauche : des lignes calmes, l'entrée ouverte sur un fond doux et un trait fin ── */
 .side .side-nav.side-nav .side-grp-items>button,.side .side-nav.side-nav .nav-fav-zeile>button:first-child{border-radius:12px;transition:background-color var(--me-ruhig),color var(--me-ruhig)}
