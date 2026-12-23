@@ -2613,7 +2613,7 @@
      "profil": "unterkunft",
      "schirm": "unterkunft",
      "anker": "unterkunft-auszieht-heute",
-     "ort": "Unterkunft › Unterkünfte › ligne de la Belegung, ↩ auszieht heute"
+     "ort": "Unterkunft › Unterkünfte › ligne de la Belegung, ↩ zieht heute aus"
     }
    ],
    "kontrollen": [
@@ -2649,7 +2649,7 @@
     "ankerVorschlag": [
      "unterkunft-auszieht-heute"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftRepository.freigeben : ansicht « unterkunft », chemin « Unterkunft › Unterkünfte › ligne de la Belegung, ↩ auszieht heute » ; ancre non trouvée dans le code : « unterkunft-auszieht-heute » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftRepository.freigeben : ansicht « unterkunft », chemin « Unterkunft › Unterkünfte › ligne de la Belegung, ↩ zieht heute aus » ; ancre non trouvée dans le code : « unterkunft-auszieht-heute » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
    },
    "funktion": [
     "BE|unterkunft|unterkunft-auszieht-heute"
