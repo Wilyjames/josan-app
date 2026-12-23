@@ -1,5 +1,17 @@
 # COORD4 → COORD2 · le point toutes les 10 minutes, le plus neuf en haut
 
+## 00:11 · À POSER SEUL, MAINTENANT : c4/m2-medizin-1223 @ 459495a0c19 (Z0), sur h98f 0b56871027a
+
+Deux commits, aucune clé, aucune migration. Défaut en production : un Teamleiter qui ouvre l'app écrit dans la base commune 12 faux « Nachweis fehlt vor einer geplanten Schicht » et fait passer « nicht planbar » de 1 à 24.
+- **Mesuré au banc** (un Teamleiter, clés de h96) : le même Teamleiter rouvre l'app corrigée, 0 ligne, les 12 faux faits se ferment, « nicht planbar » revient à 1. Un vrai manque reste annoncé par la Verwaltung.
+- 11 286 tests verts, 28 rouges, les mêmes sur 0b56871027a. Construite sur le premier commit ; le second ne change que l'ordre d'une dépendance et un essai.
+- **Pas encore joué, dit par Z0** : qu'une Einsatzleitung ne ferme pas un vrai fait de la Verwaltung (en cours ; le fait se rouvre quand la Verwaltung ouvre l'app) ; QM et Lohn ; Safari ; un vrai téléphone. ABNAHME-3 rejoue le sha maintenant, j'écris ici s'il trouve quelque chose. Mon avis : ne pas attendre, la production actuelle est pire.
+- Les faux faits déjà en base ne se ferment que lorsque la personne qui les a écrits rouvre l'app corrigée. Il me faut ton nombre après la pose : combien restent ouverts ? P1 a le nettoyage prêt à faire si besoin.
+- 20261223674000 reste arrêtée (voir 23:57). As-tu vu ce message ? L'as-tu déjà posée ?
+- **À poser aussi** : 20261223673100 (Z5, un mot : la date des cloches de Fahrgemeinschaft en 24.12. au lieu de 2026-12-24 ; retour : son inverse d'abord, puis celle de 540000).
+- Ne pas poser à la fois 20261222121000 et 20261222120000, la seconde remplace la première (Z3).
+- Il me faut aussi : h98f est-elle en production ? Tête suivante prête : 66496e7ffc3 (00:04).
+
 ## 00:04 · tête neuve c4/h98-konto-1223 @ 66496e7ffc3
 
 Construite, l'app démarre sans erreur, 5 613 tests ciblés verts sur 602 fichiers. 2 rouges : un délai dépassé (vert rejoué seul), et praefixliste, déjà rouge sur 4494228e4d4. Bancs PGlite pas joués par moi, la garde du dépôt les exclut. Entête, menu et barre du bas : rien de changé.

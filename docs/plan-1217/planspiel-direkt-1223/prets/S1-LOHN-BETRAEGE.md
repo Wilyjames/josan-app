@@ -1,0 +1,34 @@
+# S1 : le Lohn avec les montants, puis clients, offres et réclamations
+
+Branche `c4/smart-josan-fragen-1223` @ 7b0b7f07743 (contient bbe71d523f1, ade0b118d46, d1a047a8b8a, 0f5b99e2fc1). Base `reprise/c2-h96-tete-1223` @ c8df5beecde. Aucune migration, aucune clé neuve : sous `josan:zwilling_eins_1223`. Ordre : `CHEF-2243-LOHN-UND-ALLES.md`.
+
+## Le Lohn
+| Question | Réponse |
+|---|---|
+| Warum hat … weniger bekommen? | deux mois finis comparés : l'écart, la plus grande raison, chaque partie |
+| Was verdient …? / Wie hoch ist die Lohnsumme? | l'Auszahlung et ses parties ; mois en cours : « bisher » |
+| Welcher Vorschuss ist offen? | reste à retenir, et demandes qui attendent |
+| Wessen Lohn ist noch nicht freigegeben? | les personnes, avec la règle de l'écran |
+| Wem fehlt der Stundensatz? | les personnes et leurs Schichten |
+| Welche Reklamationen sind offen? (profil Lohn) | Stunden-Reklamationen, sans le motif |
+
+- **Même chiffre que l'écran.** Comparé dans l'app montée : Lohnsumme de novembre et de décembre, trois personnes en novembre, une en décembre. Égal au centime.
+- **Qui voit les montants :** Lohnbuchhaltung, Geschäftsführung, Administrator, comme `LohnBetragHinweis.jsx`. Tous les autres, QM et Teamleiter compris, reçoivent un refus qui nomme qui peut le voir. Jamais un taux.
+- **Stundensatz manquant :** jamais 0 €. Josan dit « lässt sich nicht sagen » ou « mindestens ».
+- **Mitarbeiter :** il a son propre Vorschuss avec montants. Le montant de son Abrechnung n'est que dans le PDF, l'app ne l'a pas en chiffre : Josan le dit et renvoie au fichier.
+
+## Clients et projets
+| Question | Réponse |
+|---|---|
+| Welcher Kunde hat die meisten Aufträge? / Wie viele Aufträge hat …? | A-Nummern du Wochenplan par client, période dite |
+| Welche Angebote sind offen? | l'app ne tient pas d'offres : dit d'abord, puis les Nachträge qui attendent le client |
+| Welche Projektanfragen sind neu? | Machbarkeiten enregistrées au projet, pas encore décidées |
+| Welche Reklamationen sind offen? | origine « Reklamation eines Auftraggebers » du registre |
+
+## Pas répondu
+« Wann ist das nächste Audit? » et « Gab es diese Woche einen Unfall? » : Josan dit qu'il n'a pas compris et propose une question voisine. « Welche Maßnahme hat nicht gewirkt? » donne les contrôles encore à faire, pas les mesures sans effet.
+
+## Tests
+Verts en UTC et à Berlin : 2558 (assistant, catalogue), puis 4442 (Lohn, livres, et tout test qui les utilise) après le dernier changement. planspielFassung joué avant les dernières corrections : seul rouge, `kern-seite.test.js` (42 attendu, 38), rouge avant ce travail. Questions posées dans l'app montée à 360 pour chefin, lohn, projektmanager, qm. Les réponses des nouvelles questions sur Reklamationen, Angebote et Projektanfragen y étaient vides : les cas remplis ne sont vus qu'en test. À la première question du Lohn, l'écran se figeait jusqu'à 219 ms (limite : 200). Une pause entre les deux mois a été ajoutée dans `dokumentation/repository.js` ; trois mesures après : 168, 132 et 130 ms, mêmes montants. 768 et 1440 pas vus, série entière pas jouée.
+
+Images : `compte4/captures/zwilling-1223/s1-lohn-warum-360.jpg`, `s1-lohn-ohne-satz-360-dunkel.jpg`, `s1-kunde-auftraege-360.jpg`.

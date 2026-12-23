@@ -1,6 +1,6 @@
 {
- "am": "2026-12-23T22:55:56.212Z",
- "paket": "index-D2bXVzof.js",
+ "am": "2026-12-23T23:10:00.516Z",
+ "paket": "index-D9ztZDaj.js",
  "migrationen": [
   "20260717000000",
   "20260717000001",
@@ -4304,11 +4304,6 @@
  },
  "funktionen": [
   {
-   "name": "backfill",
-   "version": 19,
-   "am": "2026-11-11T23:07:05.862Z"
-  },
-  {
    "name": "ln-mail",
    "version": 7,
    "am": "2026-12-23T19:38:24.404Z"
@@ -4357,6 +4352,11 @@
    "name": "push-dispatch",
    "version": 14,
    "am": "2026-12-23T12:35:25.408Z"
+  },
+  {
+   "name": "backfill",
+   "version": 19,
+   "am": "2026-11-11T23:07:05.862Z"
   }
  ]
 }
