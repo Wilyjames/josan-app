@@ -1,6 +1,6 @@
 # Z5-SERVER · le serveur des écrans du Zwilling
 
-`c4/zwilling-neu-server-1223` @ a4702cc0d5d · base 3ad4ba9ac80 · clé `zwilling:nach_planspiel_1223`. À poser dans l'ordre, par COORD2 seul ; chaque migration a son inverse.
+`c4/zwilling-neu-server-1223` @ eda835ec775 · base 3ad4ba9ac80 · clé `zwilling:nach_planspiel_1223`. À poser dans l'ordre, par COORD2 seul ; chaque migration a son inverse.
 
 | Migration | Ce qu'elle apporte | Qui l'attend |
 |---|---|---|
@@ -10,6 +10,7 @@
 | 20261223207000 | « für dich » ; le dernier FAELLE + DRAN de chaque compte | Z0, Z1 |
 | 20261223208000 | la partie `pult` de la Steuerung | Z2 |
 | 20261223209000 | un réglage, un Stopp ou un ordre changé sonne sur « zwilling » | Z2, tous les écrans |
+| 20261223210000 | Abläufe : finies aujourd'hui, modèle vivant, qui manque aujourd'hui | Z4 |
 
 ## 0. COORD2, à jouer AVANT de poser (lecture seule)
 ```sql
@@ -32,7 +33,7 @@ Attendu : trois lignes « gut ». 200000 modifie `tagesbericht_mein_zwilling_pro
 **L'appel, prêt : `Z5-SERVER-einmal.diff`** (à côté de cette fiche ; `git apply` passe sur 3ad4ba9ac80). Sous une clé neuve, éteinte, `fix:vernetzung_einmal_1223` : sa fiche `docs/schalter/` reste à écrire. Migration absente : le chemin d'hier. Panne au moment de réserver : rien n'est écrit, l'ordre attend.
 Essayé sur une copie du fichier, avec un serveur inventé, 6 sur 6 (`Z5-SERVER-einmal.test.js.txt`, à mettre dans `src/lib/vernetzung/__tests__/vernetzung-einmal-1223.test.js`) : deux sessions, « Ja » pendant un autre passage, geste qui échoue, réservation expirée, Stopp, serveur en panne. Pas essayé dans l'app montée.
 
-**Une seule réservation.** P3-PROJEKT-AUTO en a écrit une autre (20261223420000, `zwilling_auftrag_reservieren`). Je lui ai proposé de garder celle-ci : elle a une marque, relit le Stopp et signale une reprise. J'ai donné d'autres noms aux miennes, car le même nom rendrait l'appel ambigu. `Z5-SERVER-einmal-p3.diff` est le même changement pour sa tête (70ffe8f138b) : sa ligne `g.reservieren` part, son `darf` passe avant la réservation. Attention : chez P3, migration absente = rien n'est exécuté ; ici = comme hier.
+**Une seule réservation, d'accord avec P3-PROJEKT-AUTO** (son message du 23.12) : celle-ci reste, il retire 20261223420000. Le même changement pour sa tête (70ffe8f138b) est `Z5-SERVER-einmal-p3.diff`, essayé 8 sur 8, avec ses deux règles : un geste marqué `reservieren` ne s'exécute jamais sans réservation, même clé éteinte ou migration absente ; `darf` est lu avant de réserver. **Si la branche de P3 est réunie, c'est ce diff-là qu'il faut, pas l'autre.** En plus, un geste marqué `wiederholbar` est refait après une réservation expirée (à passer aussi dans `gesten.js`) ; les autres deviennent « unklar ».
 
 **Ton choix à faire :** après une réservation expirée, je propose de ne PAS refaire l'ordre seul, mais de le montrer (« nicht sicher, ob ausgeführt »). Le serveur ne peut pas savoir si l'appareil est mort avant ou après avoir écrit. Un message envoyé deux fois à un Mitarbeiter ne se reprend pas. L'ordre devient `fehler` avec `ergebnis.fehler = "unklar"`. Si tu veux refaire, retire la ligne « wiederholt ».
 
