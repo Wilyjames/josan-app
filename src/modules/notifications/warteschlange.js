@@ -44,11 +44,11 @@ export const mitStatus = (error, status) => (error && error.status == null && Nu
 export function anzahl() { return lesen().length; }
 
 /** Das Lot merken — dasselbe Lot desselben Kontos nur einmal ; die ältesten fallen zuerst. */
-export function merken(uid, liste, jetzt = Date.now()) {
+export function merken(uid, liste, jetzt = Date.now(), mehr = null) {
   if (!uid || !Array.isArray(liste) || !liste.length) return;
   const sig = JSON.stringify(liste);
   const l = lesen().filter((e) => !(e.uid === uid && JSON.stringify(e.liste) === sig));
-  l.push({ uid, am: jetzt, liste });
+  l.push({ uid, am: jetzt, liste, ...(mehr || {}) });
   schreiben(l.slice(-WS_MAX));
 }
 
@@ -224,4 +224,34 @@ export async function rueckzugAbspielen({ uid, ruecknehmen, jetzt = Date.now() }
   const neu = rzLesen().filter((e) => !alle.some((a) => a.uid === e.uid && a.am === e.am && JSON.stringify(a.ids) === JSON.stringify(e.ids)));
   rzSchreiben([...bleibt, ...neu]);
   return aus;
+}
+/** 23.12.2026 : liegt dieses Lot dieses Kontos wirklich in der Warteschlange ? (privates Fenster, Speicher voll : nein) */
+export function enthaelt(uid, liste) { const sig = JSON.stringify(liste); return lesen().some((e) => e.uid === uid && JSON.stringify(e.liste) === sig); }
+
+// ------------------------------------------------------------
+//  23.12.2026 · C4-ABNAHME-3 (Folge) — DIE GESTEN AN DER CLOCHE, die ohne Schalterkarte getippt wurden (gelesen, Quittung, Ablehnung, Rückzug …).
+//  Je Konto, in der Reihenfolge des Tippens. Eine Quittung ist ein Nachweis : 14 Tage (ein Tablet bleibt über das Wochenende zu) ;
+//  ein Rückzug 24 h wie das Senden (danach kann dieselbe Kennung etwas Neues sagen). Das Nachspielen steht in repository.js (gestenNachspielen).
+// ------------------------------------------------------------
+export const GESTEN_KEY = "josan.glocke.gesten";
+export const GESTE_FRIST_MS = 14 * 24 * 3600 * 1000;
+const istRueckzug = (e) => /^(zurueckziehen|mitarbeiterEntfernt)/.test(e.geste);
+export function gestenLesen(uid = null, jetzt = Date.now()) {
+  try {
+    const roh = window.localStorage.getItem(GESTEN_KEY); const l = roh ? JSON.parse(roh) : [];
+    return (Array.isArray(l) ? l : []).filter((e) => e && e.uid && e.geste && Array.isArray(e.args) && jetzt - Number(e.am || 0) <= (istRueckzug(e) ? WS_FRIST_MS : GESTE_FRIST_MS) && (!uid || e.uid === uid));
+  } catch { return []; }
+}
+const gestenSchreiben = (l) => { try { if (l.length) window.localStorage.setItem(GESTEN_KEY, JSON.stringify(l)); else window.localStorage.removeItem(GESTEN_KEY); } catch { /* gesteMerken prüft, ob es drin ist */ } };
+/** true = die Geste liegt wirklich auf dem Gerät (privates Fenster, Speicher voll : false, der Aufrufer sagt es der Person). */
+export function gesteMerken(e) {
+  const k = e.am + "-" + Math.random().toString(36).slice(2, 10);
+  gestenSchreiben([...gestenLesen(), { ...e, k }]);
+  return gestenLesen().some((x) => x.k === k);
+}
+export function gesteErledigt(k) { gestenSchreiben(gestenLesen().filter((e) => e.k !== k)); }
+/** Dieselbe Kennung wurde danach neu gesendet : ihr wartender Rückzug gilt nicht mehr. */
+export function gestenRueckzugVergessen(ids) {
+  const neu = new Set((Array.isArray(ids) ? ids : []).filter(Boolean).map(String)); const alle = gestenLesen(); if (!neu.size || !alle.some(istRueckzug)) return;
+  gestenSchreiben(alle.map((e) => (e.geste.startsWith("zurueckziehen") ? { ...e, geste: "zurueckziehenAlle", args: [[].concat(e.args[0]).filter((i) => !neu.has(String(i)))] } : e)).filter((e) => !e.geste.startsWith("zurueckziehen") || e.args[0].length));
 }
