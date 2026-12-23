@@ -1,5 +1,5 @@
 # Z2-STEUERUNG · Zwilling-Steuerung
-EN COURS · lot 3 · c4/zwilling-neu-steuerung-1223 @ 628dd6434ee · base 3ad4ba9ac80 (production), avec Z0 (socle), Z5 (serveur) et le Stopp de K7 (a8aa3b917ed) fusionnés · clé `zwilling:nach_planspiel_1223`, éteinte = la page d'hier
+EN COURS · lot 3 · c4/zwilling-neu-steuerung-1223 @ 7848fa796e7 (= `c4/zwilling-smart-tete-1223`) · base 3ad4ba9ac80 (production), avec Z0 (socle), Z5 (serveur) et le Stopp de K7 (a8aa3b917ed) fusionnés · clé `zwilling:nach_planspiel_1223`, éteinte = la page d'hier
 
 ## Ce qui a changé depuis le lot 2
 - **La phrase d'un Bereich est vraie.** Elle compte ce que le Zwilling commence lui-même : « Macht 2 von 22 allein, fragt dich bei 1, schlägt 3 vor ». Un niveau 4 ne suffit pas : sans rien qui lance l'Ablauf, l'écran dit « Beginnt er nicht selbst ».
@@ -10,7 +10,7 @@ EN COURS · lot 3 · c4/zwilling-neu-steuerung-1223 @ 628dd6434ee · base 3ad4ba
 - Une seule lecture au serveur : la partie `pult` de Z5.
 
 ## Bancs d'App.jsx
-Les trois rouges venaient de mes deux lignes (225 et 6130). Elles sont déclarées comme une couche du registre (`ZWSTEUERUNG-APP-PATCH.md`), comparée mot pour mot comme les autres. Contre-épreuve : un mot changé dans la ligne 6130 rend le banc rouge.
+Les trois rouges venaient de mes deux lignes (225 et 6130). Mes trois ajouts sont nommés mot pour mot dans `src/__tests__/zwilling-steuerung-1223/_komplemente.js`, la méthode de S5 ; les gardes comparent le fichier sans eux. Verts dans la tête commune.
 
 ## À décider ou à poser (COORD2)
 - **Un ordre déjà préparé s'exécute pendant un Stopp** : `vernetzung_tick` et `ausfuehren.js` ne relisent pas le Stopp. L'écran le dit. Quand le changement d'`ausfuehren.js` est posé, passer `AUFTRAEGE_HALTEN` à `true` dans `pupitre/stopp.js`.
