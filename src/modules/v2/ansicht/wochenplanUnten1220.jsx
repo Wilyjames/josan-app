@@ -13,7 +13,7 @@ import { createPortal } from "react-dom";
 import { tt } from "../../../i18n.js";
 import { planNach } from "./wochenplanUnten1220Schalter.js";
 import { v2WochenplanAn } from "./schalter.js";
-import { V2WochenplanBand } from "./V2WochenplanBand.jsx";
+import { V2WochenplanBand } from "./V2WochenplanBand.jsx"; import { planFallDa } from "../../planspiel1215/host/plan1222/ville-modi/fallZiel.js";   /* planspiel:ville_modi_netz_1223 : un lien ?v2fall= ouvre le bloc du verdict (AUS : replié comme hier) */
 import { v2TerrainLeitungDazu } from "./terrain/V2TerrainLeitung.jsx";
 import { terrainAn } from "./terrain/schalter.js";
 
@@ -27,7 +27,7 @@ const bloeckeFuer = (hinweise) => [
 
 /** Un bloc : `titel`, `el()` (le composant d'hier, appelé seulement à l'ouverture), `zaehlen` (sélecteur du compteur). */
 function Block({ b }) {
-  const [auf, setAuf] = useState(false);
+  const [auf, setAuf] = useState(() => b.k === "verdikt" && planFallDa());
   const [zahl, setZahl] = useState(null);
   const koerper = useRef(null);
   useEffect(() => {
@@ -52,7 +52,7 @@ function Block({ b }) {
 }
 
 function Analyse({ bloecke }) {
-  const [offen, setOffen] = useState(false);
+  const [offen, setOffen] = useState(() => planFallDa());
   return (
     <section className="wp-analyse no-print" data-anker="wochenplan.analyse" aria-label={tt("Analyse der Woche")} style={{ margin: "var(--sp-4, 1rem) 0" }}>
       <button type="button" className="btn-ghost" aria-expanded={offen} onClick={() => setOffen((o) => !o)} data-anker="wochenplan.analyse.knopf"
