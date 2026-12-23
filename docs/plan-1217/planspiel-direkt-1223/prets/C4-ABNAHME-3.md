@@ -704,3 +704,18 @@ cd7d936cf5b, suite : tout coupé, lnb : BON ; 360, plan coupé, Einsatzleitung e
 - **Jour à 360 : BON.** 58 lignes avec une date chez cinq profils, 58 dates entières. À relire : « Führerschein ungültig · bis 04.01. ».
 - **Rechnung fehlt : BON.** Trois ordres d'ouverture, 80 s chacun : 73 ou pas de ligne ; jamais un petit nombre, jamais un chargement sans fin. L'Einsatzleitung qui ouvre la première n'a pas la ligne ; la phrase « für dein Profil nicht sichtbar » n'a pas été trouvée.
 - **Document médical : en cours, neuf profils sur seize.** L'app ne publie plus le nom (0 fait sur 225). Filtre du serveur : SRV2, pas rejoué.
+
+### Document médical, 22a016a88b2, les seize profils (22:58 UTC) : BON pour l'app
+Trois clés, 360, 100 s par profil, lignes et feuilles ouvertes, données inventées (un document médical et un document ordinaire périmés).
+- **Publication** : l'app publie 3 à 9 fois par profil ; le nom médical n'y est jamais ; 225 faits dans la base, 0 avec ce nom, 23 avec le document ordinaire.
+- **Écran** : le nom n'est lu que par Administrator, Geschäftsführung, Verwaltung, et par le Mitarbeiter pour son propre document. Douze autres profils : jamais.
+- **Document ordinaire** : arrive toujours (QM 46 textes).
+- **Reste** : la liste des types de documents de l'entreprise arrive chez tous les profils du bureau, sans personne. Relevé séparé, en cours.
+- **Non fait** : cloche, Verlauf, Tagesbericht ; le filtre du serveur (SRV2) ; les 27 clés allumées à 20:40.
+
+### Entscheidungen et Abläufe ouverts, e9632bbc734 contre 3e990376b56 : BON
+Direction 10 et 8 cas, Einsatzleitung 9, QM 9 : mêmes cas, même ordre, mêmes boutons, mêmes destinations. Seuls mots partis : l'heure du relevé et deux tournures (« überfällig seit 22:00 Uhr » → « bis heute » ; « nicht geklärt » → « Gestellt · beginnt heute »).
+
+### Steuerung, 47221c09c94 contre production : BON
+1440 : 182 → 124 mots, page 1366 → 1025. 360 : 99 → 70 mots, 1779 → 1015. Tous les boutons sont là (158 → 159). « Macht 3 von 150 allein, fragt dich bei 9 » est maintenant dans le Bereich ouvert.
+Leitwerk : 1440 vu, une image chacun, pas jugé à 360 (mon outil a buté sur le menu ouvert).
