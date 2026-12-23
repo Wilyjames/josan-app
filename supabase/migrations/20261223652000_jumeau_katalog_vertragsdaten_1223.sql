@@ -14,5 +14,7 @@ begin
   insert into public.jumeau_katalog_1216 (ablauf_id, ablauf_name, nr, titel, profil, auch, frist_werktage) values
     ('projekte_ablauf_projekt_aufsetzen', 'Projekt aufsetzen: anlegen, Baustellen zuordnen, Soll, Preise, Machbarkeit', 7, 'Art des Auftrags und Vertragspriorität setzen', 'projektmanager', array['master', 'chefin']::text[], null)
   on conflict do nothing;
+  -- 20261223181000 (posée en préproduction) faisait du même geste un Ablauf à part : une seule place dans le catalogue
+  delete from public.jumeau_katalog_1216 k where k.ablauf_id = 'projekte_vertragsdaten';
 end
 $vertragsdaten$;
