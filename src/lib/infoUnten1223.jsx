@@ -24,7 +24,9 @@ const KARTE = '[data-anker="statistik.wirtschaft"],.co-finanzen,.rf-dispo-postfa
 const BANNER = '.geld-banner:not(.gb-fokus,[style*="dashed"],[data-anker="plan.senden-zeile"])';
 
 export const infoUntenCss = () => `@media screen and (min-width:1024px){
-${P}>.pa2>.pa2-kopf{margin:0}
+${P}:has(>.skel-lade):not(:has(>.pa2))>.plan-toolbar{margin-bottom:7.375rem}
+${P}>.pa2:not(:has(>.pa2-auf))>.pa2-kopf{margin:0;justify-content:flex-start}
+${P}>.pa2:not(:has(>.pa2-auf))>.pa2-kopf>.pa2-titel{margin-right:auto}
 ${P}>.pa2>.pa2-kopf>.pa2-griff{display:inline-flex;align-items:center;gap:var(--sp-2);flex:none;width:auto}
 ${P}>.pa2>.pa2-koerper:not(.pa2-auf),${P}>.pa2:has(>.pa2-auf)>.pa2-kopf>.pa2-griff,${P}>.pa2 .pa2-tiroir-kopf>b{display:none}
 ${P}>.pa2>.pa2-auf>.pa2-tiroir-kopf{display:flex;justify-content:flex-end}
