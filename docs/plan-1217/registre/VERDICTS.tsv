@@ -7,16 +7,16 @@ annonce	c3/app-stand-relais-1220	ABANDONNÉ	Mesuré le 20.12. : aucun gain (2,5�
 annonce	c3/croisement-r48-team-1219	REMPLACÉ	Ses 2 clés sont dans v2/pilot/plan.js de la tête (refait par croisement-r48-team-v2). MESSAGES-C3.md l.1063 et 1212.	C2-REGISTRE	23.12.
 annonce	c3/experte-codes-1219	REMPLACÉ	Par concept:v2_lage_komplett_1219 et concept:v2_ohne_id_null_1219, allumées (LageKomplett.jsx, V2LageVoll.jsx). destinations.tsv l.366, bancs 41/41.	C2-REGISTRE	23.12.
 annonce	c3/verdicts-a9-1219	MESURE	Branche de bus (documents seuls), PRETS.md C3 17:51Z.	C2-REGISTRE	23.12.
-annonce	c4/direkt-k5-eilig-1223	REMPLACÉ	Par c4/direkt-k5-eilig-h96-1223 @ 05530410f79, ancêtre de la tête (git merge-base).	C2-REGISTRE	23.12.
-annonce	c4/direkt-rueckkehr-h96plus-1223	À POSER	Son correctif sans clé (a7be761a7ae, retour du serveur) est repris seul dans c2/rattrapage-1223 @ b3124010c52, 810/810. L'autre moitié est le vrai Stopp : voir c4/direkt-stopp-1223.	C2-REGISTRE	23.12.
-annonce	c4/direkt-stopp-1223	CHEF	Porte le vrai Stopp (planspiel:fassung_stopp_1223, 23f80ebb3c3) : il ÉCRIT dans l'app ; COORD2 le relit à part et l'allumage attend le oui du Chef (prets/K7.md l.163, C2-ROUGES-SUITE l.55).	C2-REGISTRE	23.12.
-annonce	c4/fix-plan-cursor-1223	CHEF	fix:feld_cursor_1223 : son annonce dit « attend le Chef » (prets/K11.md l.1). Le correctif de la coupure (c4/fix-plan-funkloch-h96-1223) est dans la tête.	C2-REGISTRE	23.12.
+annonce	c4/direkt-k5-eilig-1223	REMPLACÉ	En production sous sa forme h96, 05530410f79 ; eilig est dans lauf.js l.160 et quellen.js l.59	C2-REGISTRE	23.12.
+annonce	c4/direkt-rueckkehr-h96plus-1223	REMPLACÉ	Sa correction est b3124010c52, dans h97 ; son Stopp est a8aa3b917ed, en production, clé éteinte	C2-REGISTRE	23.12.
+annonce	c4/direkt-stopp-1223	REMPLACÉ	Le Stopp en production est a8aa3b917ed, plus récent ; seule une phrase a changé	C2-REGISTRE	23.12.
+annonce	c4/fix-plan-cursor-1223	À POSER	C2-REGISTRE, fait : Perte de données : un curseur posé sans rien taper effaçait ce qu'un collègue venait d'écrire. Repris dans c2/rattrapage-1223 @ 6a82c989a78, clé fix:feld_cursor_1223, décidée oui (DECISIONS-1223)	C2-REGISTRE	23.12.
 annonce	c4/h96b-wirtschaft-1223	REMPLACÉ	Même patch que la tête (git cherry : « - »), réuni par 3453befdbc1.	C2-REGISTRE	23.12.
 annonce	c4/h96c-wirtschaft-1223	REMPLACÉ	Mêmes 2 patchs que la tête (git cherry : « - »).	C2-REGISTRE	23.12.
-annonce	c4/wirtschaft-fix1-1222	REMPLACÉ	Refait par c4/h96c-wirtschaft-1223, dans la tête (prets/C4-PLAN-WIRTSCHAFT.md l.5) ; Finanzen nommées et somme par année comprises.	C2-REGISTRE	23.12.
-annonce	c4/wirtschaft-frisch-1223	REMPLACÉ	Même lot refait dans c4/h96c-wirtschaft-1223 (f693476e446), dans la tête ; sa clé planspiel:wenn_geld_frisch_1223 attend le oui du Chef.	C2-REGISTRE	23.12.
+annonce	c4/wirtschaft-fix1-1222	REMPLACÉ	Refait par c4/h96c-wirtschaft-1223 et c4/wenn-frisch-h96-1223, comptés « aucune ligne ne manque » dans cet inventaire ; les Finanzen nommées y sont	C2-REGISTRE	23.12.
+annonce	c4/wirtschaft-frisch-1223	REMPLACÉ	Refait par c4/h96c-wirtschaft-1223 et c4/wenn-frisch-h96-1223, comptés « aucune ligne ne manque » dans cet inventaire ; les Finanzen nommées y sont	C2-REGISTRE	23.12.
 annonce	reprise/zwilling-vorrang-1219	ABANDONNÉ	Voir lot c3/oubli-zwilling-vorrang-1221.	C2-REGISTRE	23.12.
-annonce	c4/fix-controlling-jahreslohn-1223	REMPLACÉ	Absent de la tête, remplacé par c4/controlling-jahreslohn-h96d-1223 @ bf2f1650248, à réunir clé éteinte. L'allumage de fix:controlling_jahreslohn_1223 attend le oui du Chef (prets/C4-PLAN-WIRTSCHAFT.md l.1).	C2-REGISTRE	23.12.
+annonce	c4/fix-controlling-jahreslohn-1223	REMPLACÉ	Même lot, remplacé par bf2f1650248, dans h97	C2-REGISTRE	23.12.
 lot	c3/oubli-zwilling-vorrang-1221	ABANDONNÉ	Gain mesuré seulement au banc en HTTP/1.1 (6 connexions). La production sert en HTTP/2 (REPRISE-COORD-COMPTE2.md l.251) : le navigateur n'y fait pas la queue, et le lot limiterait les lectures à 6 ou 12 à la fois. Risque de ralentir, aucun gain prouvé.	C2-REGISTRE	23.12.
 fiche	perf-zwilling-vorrang-1219	ABANDONNÉ	Gain mesuré seulement au banc en HTTP/1.1 (6 connexions). La production sert en HTTP/2 (REPRISE-COORD-COMPTE2.md l.251) : le navigateur n'y fait pas la queue, et le lot limiterait les lectures à 6 ou 12 à la fois. Risque de ralentir, aucun gain prouvé.	C2-REGISTRE	23.12.
 lot	c2/vitesse-p1-lage-zuerst-1222	ABANDONNÉ	Mesuré le 23.12. sur 3ad4ba9ac80 (390, CPU ×4, 9 Mbit/s, base inventée) : après 6 s de frappe, 3,41 s sans et 3,31 s avec (3 passages, dans le bruit) ; connexion immédiate, 7,10 s sans et 8,40 s avec (5 passages) : plus lent. Le code reste sur sa branche.	C2-REGISTRE	23.12.
@@ -284,7 +284,7 @@ lot	c2/plan-bild-1222	ABANDONNÉ	Sauvegarde d'une scène arrêtée sur l'ordre d
 lot	c2/plan-fragen-1222	CHEF	La fiche « cinq questions » de l'ancienne ville : sa place est vide dans la tête (plan1222/fragen/teil.js = null) et ne s'ouvrirait que derrière planspiel:plan_konzept_1222, qui attend son oui. À réunir seulement s'il dit oui.	C2-REGISTRE	23.12.
 clé	fix:plan_funkloch_1223	À POSER	À ALLUMER, oui du Chef donné. Staging d'abord ; production seulement après le prochain sha de K11 (page rechargée pendant la coupure), prets/COORD4.md point 1.	C2-REGISTRE	23.12.
 clé	planspiel:wenn_geld_frisch_1223	CHEF	Attend son oui ; sans effet seule : « Wenn? » (planspiel:wenn_eins_1222) est éteint (prets/C4-PLAN-WIRTSCHAFT.md l.15).	C2-REGISTRE	23.12.
-annonce	c4/controlling-jahreslohn-h96d-1223	À POSER	Manquait dans la liste H97 : ajouté, ligne 16. À réunir clé éteinte ; l'allumage attend le oui du Chef.	C2-REGISTRE	23.12.
+annonce	c4/controlling-jahreslohn-h96d-1223	À POSER	bf2f1650248 est un ancêtre de h97 ; clé fix:controlling_jahreslohn_1223, décidée oui	C2-REGISTRE	23.12.
 annonce	c4/app-mail-ln-1223	À POSER	Réunion H97, ligne 6.	C2-REGISTRE	23.12.
 annonce	c4/app-mail-konto-1223	À POSER	Réunion H97, ligne 8.	C2-REGISTRE	23.12.
 annonce	c4/app-projekt-auto-1223	À POSER	Réunion H97, ligne 11.	C2-REGISTRE	23.12.
@@ -296,7 +296,7 @@ annonce	c4/app-entiere-tete-1223	À POSER	Compte 4 : la tête qui réunit ses lo
 annonce	c4/app-css-socle-1223	À POSER	Compte 4 : annoncé dans prets/CSS-SOCLE.md, pas encore dans la réunion H97 ; signalé à COORD2 et COORD4.	C2-REGISTRE	23.12.
 annonce	c4/app-lohn-1223	À POSER	Compte 4 : annoncé dans prets/P7-LOHN.md, pas encore dans la réunion H97 ; signalé à COORD2 et COORD4. Ses clés de paie restent éteintes : le Chef les décide lui-même.	C2-REGISTRE	23.12.
 annonce	c4/app-srv-fehler-1223	POSÉE	Dans h96e, en production (c0b0532272a), migration 20261223600000 posée.	C2-REGISTRE	23.12.
-lot	c4/fix-stunde-tor-1222	REMPLACÉ	La variable fautive n'existe plus : stunde/anschluss.js lit « da = tor() » dans la tête (l.81).	C2-REGISTRE	23.12.
+lot	c4/fix-stunde-tor-1222	REMPLACÉ	La variable fautive n'existe plus (stunde/anschluss.js, da = tor())	C2-REGISTRE	23.12.
 lot	c2/ps-konzept-daten-1222	À POSER	Oublié pour de vrai (Art des Auftrags, Vertragspriorität, Stand der Lose ; le Chef, 20.12. : « Ça vient du contrat. »). repris dans c2/rattrapage-1223 @ 9aee573dfc6, migration renumérotée 20261223180000, clé planspiel:konzept_auftrag_daten_1222.	C2-REGISTRE	23.12.
 clé	planspiel:fassung_stopp_1223	À POSER	Décidé oui (ENTSCHIEDEN-C2-1223.md) ; à allumer après les migrations 205000 à 213000 de Z5.	C2-REGISTRE	23.12.
 annonce	c4/fix-urlaubsgrund-1223	À POSER	41ef008b71b est dans h96h (de1a6de72ff) ; ses trois migrations sont posées depuis 13:00 (prets/COORD2.md).	C2-REGISTRE	23.12.
@@ -313,10 +313,10 @@ clé	planspiel:fassung_geste_1223	À POSER	Décidé oui le 23.12. (ENTSCHIEDEN-C
 clé	planspiel:fassung_einstellen_1223	À POSER	Décidé oui le 23.12. (ENTSCHIEDEN-C2-1223.md) : à allumer, staging puis production.	C2-REGISTRE	23.12.
 lot	c2/ps-konzept-daten-stadt-1222	REMPLACÉ	Lié à l'ancienne ville (plan_konzept_1222, éteinte exprès). La mémoire des refus (AU-6.8) et la commande dans les deux sens (AU-6.20) existent dans la nouvelle page, en production (prets/K10.md). La partie Projekte (Art, Priorität, Lose) est reprise dans c2/rattrapage-1223.	C2-REGISTRE	23.12.
 clé	bestaetigung:gehalten_sie_1122	ABANDONNÉ	La production dit déjà « du », ce que COORD2 a confirmé (13:33). Allumer la clé mettrait « Sie ».	C2-REGISTRE	23.12.
-lot	c4/essai-ensemble-1222	REMPLACÉ	Propagation dans l'ancienne ville (plan_konzept_1222, éteinte exprès) ; sa correction de stunde/anschluss.js est déjà sans objet en production (da = tor()).	C2-REGISTRE	23.12.
-lot	c4/prognose-p1-1222	REMPLACÉ	Prévision dans l'ancienne ville ; la nouvelle page a la sienne (1, 4 et 13 semaines), clé planspiel:prognose_datiert_1223 allumée.	C2-REGISTRE	23.12.
+lot	c4/essai-ensemble-1222	REMPLACÉ	Même commit que ville-propagation-1222 (d4be0deb4a0), traité là	C2-REGISTRE	23.12.
+lot	c4/prognose-p1-1222	REMPLACÉ	C4-LOTS-VILLE : Ancienne ville. La nouvelle page a la prévision (1, 4 et 13 semaines, « Vorhersage gegen Ist »). À vérifier et porter dans la page : prévu contre arrivé en minutes, par Baustelle	C2-REGISTRE	23.12.
 lot	c2/planspiel-innen-modell-1222	REMPLACÉ	Intérieurs de l'ancienne ville (innen_modell_1222, éteinte exprès) ; la nouvelle page a ses 24 maisons, essayées (C4-ABNAHME-3).	C2-REGISTRE	23.12.
-lot	c4/wirtschaft-p2-1222	REMPLACÉ	Chemin de l'argent dessiné dans l'ancienne ville ; la nouvelle page lit les coûts par planspiel:wirtschaft_1222, allumée. Le reste des Finanzen est suivi sous AU-4.2k.	C2-REGISTRE	23.12.
+lot	c4/wirtschaft-p2-1222	REMPLACÉ	C4-LOTS-VILLE : Ancienne ville. La nouvelle page lit les coûts. À porter si absent : constat, cause et effet prouvé séparés, avec le nombre de cas (AU-9.3), et les coûts engagés (AU-4.2k)	C2-REGISTRE	23.12.
 lot	c2/plan-motor-1222	REMPLACÉ	Moteur de l'ancienne ville ; Regelkreis dans la nouvelle page (d1-fenster.js). Deux points restent à prouver là-bas : AU-3.10 et AU-9.7.	C2-REGISTRE	23.12.
 lot	c2/plan-design-1222	REMPLACÉ	Mise en page de l'ancienne ville ; remplacée par la nouvelle page et l'ordre PREMIUM du 23.12., 13:42.	C2-REGISTRE	23.12.
 lot	c2/ma-app-ein-stand-1222	REMPLACÉ	« Bei dir » calculé une fois dépend de la clé planspiel:plan_konzept_1222, éteinte exprès ; le dessin est retiré chez le Mitarbeiter (ordre du Chef, 13:06). Le reste vise l'ancienne ville.	C2-REGISTRE	23.12.
@@ -330,14 +330,59 @@ annonce	c4/app-a4-ressourcen-1223	À POSER	Compte 4 : d6ae7584831, lots 1 à 4, 
 annonce	c4/ma-sachen-1223	À POSER	Compte 4 : 05e0694e241 n'est pas un ancêtre de la tête en production (17775954119) ; prêt à relire, recette pas passée.	C2-REGISTRE	23.12.
 annonce	c4/ma-sachen-1223b	À POSER	Compte 4 : lot 3, c22c1eefdeb, prêt à relire ; recette pas passée.	C2-REGISTRE	23.12.
 annonce	c4/z1-tete-1223	À POSER	Compte 4 : entre par c4/zwilling-smart-tete-1223 quand COORD4 la dit BON.	C2-REGISTRE	23.12.
-annonce	c2/rattrapage-1223	À POSER	Lot Art des Auftrags complet : 5a922e8bacb, posé sur h97 (efd25d6cf75), 9 fichiers d'écart.	C2-REGISTRE	23.12.
+annonce	c2/rattrapage-1223	À POSER	Lot Art des Auftrags complet : 6a82c989a78, posé sur h97 (efd25d6cf75), 9 fichiers d'écart.	C2-REGISTRE	23.12.
 lot	c2/fix-ln-frisch-1222	À POSER	Oublié pour de vrai : un LN déposé pendant que le bureau décide était effacé sans message. Repris dans c2/rattrapage-1223 @ ecf51e64dd4, clé fix:ln_frisch_nach_urteil_1222 éteinte, fiche « an ».	C2-REGISTRE	23.12.
 lot	c2/plan-einstellen-p3-1222	REMPLACÉ	Einstellen de l'ancienne ville (plan_konzept_1222, éteinte exprès), remplacé par la nouvelle page. Une correction d'app en est sortie : lits libres vérifiés sur tout le séjour, c2/rattrapage-1223 @ 5a922e8bacb (clé fix:naechte_voll_1222 déjà allumée). La Frist par client : voir fiche fix-frist-kunde-1222.	C2-REGISTRE	23.12.
 lot	c2/regler-audit-1222	REMPLACÉ	Einstellen de l'ancienne ville (plan_konzept_1222, éteinte exprès), remplacé par la nouvelle page. Une correction d'app en est sortie : lits libres vérifiés sur tout le séjour, c2/rattrapage-1223 @ 5a922e8bacb (clé fix:naechte_voll_1222 déjà allumée).	C2-REGISTRE	23.12.
 fiche	fix-frist-kunde-1222	À REPRENDRE	Audit AU-9.6 : une Frist pour tout un client. Serveur et calcul écrits (c2/plan-einstellen-p3-1222 @ 0ae95acc12a), mais le geste n'existe que dans l'ancienne ville : à porter dans la nouvelle page par C2-EINSTELLEN.	C2-REGISTRE	23.12.
 migration	20261222181000_frist_kunde_1222.sql	À REPRENDRE	Audit AU-9.6 : une Frist pour tout un client. Serveur et calcul écrits (c2/plan-einstellen-p3-1222 @ 0ae95acc12a), mais le geste n'existe que dans l'ancienne ville : à porter dans la nouvelle page par C2-EINSTELLEN.	C2-REGISTRE	23.12.
 migration	20261222181100_plan_regler_faelle_1222.sql	REMPLACÉ	Essai sur quatre semaines du Einstellen de l'ancienne ville ; la nouvelle page a son propre essai.	C2-REGISTRE	23.12.
-lot	c4/wirtschaft-p3-1222	REMPLACÉ	Même raison que c4/wirtschaft-p2-1222 : l'argent dessiné dans l'ancienne ville.	C2-REGISTRE	23.12.
+lot	c4/wirtschaft-p3-1222	REMPLACÉ	C4-LOTS-VILLE : Ancienne ville. La nouvelle page lit les coûts. À porter si absent : constat, cause et effet prouvé séparés, avec le nombre de cas (AU-9.3), et les coûts engagés (AU-4.2k)	C2-REGISTRE	23.12.
 lot	c2/konzept-optimum-1222	REMPLACÉ	« Frag den Plan » de l'ancienne ville ; la nouvelle page a « Vom Ziel her » et « Der beste Plan ».	C2-REGISTRE	23.12.
 annonce	c4/ma-nachweise-1223	À POSER	Compte 4 : f1b026c1c7a, prêt à relire, recette pas passée.	C2-REGISTRE	23.12.
-annonce	c4/ma-tete-1223	REMPLACÉ	Par c4/ma-tete-1223b @ 17775954119, en production avec h96i.	C2-REGISTRE	23.12.
+annonce	c4/ma-tete-1223	REMPLACÉ	Remplacée par c4/ma-tete-1223b @ 17775954119, en production avec h96i	C2-REGISTRE	23.12.
+lot	c4/h96e-tete-1223	À REPRENDRE	C2-NICHT-GELESEN : Fini, essayé (2 791 tests, haus-live), jamais réuni. Quand une clé ne se lit pas : la maison garde sa dernière valeur du jour avec son heure, et aucun Fall n'est annoncé disparu à tort. Prendre e971cd3e9a1 (contient direkt-maisons b8b1dc42637). Conflits dans 6 fichiers de planspielFassung/direkt (lauf, kontext, dauerlauf, innenLauf, bau, einzel), que C2-NICHT-GELESEN a réécrits autrement : à elle de choisir la règle	C2-REGISTRE	23.12.
+lot	c4/direkt-maisons-1223	À REPRENDRE	C2-NICHT-GELESEN : Fini, essayé (2 791 tests, haus-live), jamais réuni. Quand une clé ne se lit pas : la maison garde sa dernière valeur du jour avec son heure, et aucun Fall n'est annoncé disparu à tort. Prendre e971cd3e9a1 (contient direkt-maisons b8b1dc42637). Conflits dans 6 fichiers de planspielFassung/direkt (lauf, kontext, dauerlauf, innenLauf, bau, einzel), que C2-NICHT-GELESEN a réécrits autrement : à elle de choisir la règle	C2-REGISTRE	23.12.
+lot	c4/ville-module-planung-1222	À REPRENDRE	C4-LOTS-VILLE : Ment à l'écran : une clé absente s'affiche comme une liste vide au lieu de « nicht gelesen » (de9e143d820). L'ancienne ville est encore celle de 13 profils (clé allumée)	C2-REGISTRE	23.12.
+lot	c4/ville-autopilot-1222	À REPRENDRE	C4-LOTS-VILLE : Ment à l'écran : une Einspruchsfrist passée reste « en cours » (d7752bc4dc4). Prendre cette correction d'abord ; migration 20261222180700 et le dessin sous clé à part : seulement si la nouvelle page ne le fait pas	C2-REGISTRE	23.12.
+lot	c4/fix-zurueck-zahl-1222	À REPRENDRE	C4-LOTS-APP : Compte faux possible : « Rückgängig » doit compter tous les pas, et garder le lit tant que la Schicht est au plan. hand/index.js sert aussi à la nouvelle page. Inachevé : 1 test sur 5 rouge	C2-REGISTRE	23.12.
+lot	c4/direkt-profile-pannen-1223	À REPRENDRE	C2-PROFILE13 : Réglages pour les profils hors direction : 135 livrés, le reste dit « für dein Profil nicht sichtbar » au lieu de « nicht gelesen ». Choisir entre 532805d5c95 et la version fermée de C2-KONZEPT-RECHTE (prets/K1.md l.55) ; avec elle, prets/K1-einstell.diff	C2-REGISTRE	23.12.
+lot	c4/abnahme-profile-1222	REMPLACÉ	Déjà fait autrement en production : lib/neuladung.js, istDateiFehler. K3 a comparé : « n'apporte rien, ne pas le prendre » (prets/K3.md l.204)	C2-REGISTRE	23.12.
+lot	c4/fix-neuladung-nur-chunk-1222	REMPLACÉ	Déjà fait autrement en production : lib/neuladung.js, istDateiFehler. K3 a comparé : « n'apporte rien, ne pas le prendre » (prets/K3.md l.204)	C2-REGISTRE	23.12.
+lot	c4/direkt-faelle-h96-1223	REMPLACÉ	Aucune ligne d'app ne manque (cherchées une à une dans la production, h97, h97a et les deux têtes du compte 4) ; la page se bâtit depuis seite/	C2-REGISTRE	23.12.
+lot	c4/direkt-seite-h96-1223	REMPLACÉ	Aucune ligne d'app ne manque (cherchées une à une dans la production, h97, h97a et les deux têtes du compte 4) ; la page se bâtit depuis seite/	C2-REGISTRE	23.12.
+lot	c4/direkt-seite-h96b-1223	REMPLACÉ	Aucune ligne d'app ne manque (cherchées une à une dans la production, h97, h97a et les deux têtes du compte 4) ; la page se bâtit depuis seite/	C2-REGISTRE	23.12.
+lot	c4/direkt-sofort-1223	REMPLACÉ	Aucune ligne d'app ne manque (cherchées une à une dans la production, h97, h97a et les deux têtes du compte 4) ; la page se bâtit depuis seite/	C2-REGISTRE	23.12.
+lot	c4/sofort-reste-1223	REMPLACÉ	Aucune ligne d'app ne manque (cherchées une à une dans la production, h97, h97a et les deux têtes du compte 4) ; la page se bâtit depuis seite/	C2-REGISTRE	23.12.
+lot	c4/fix-funkloch-karte-1223	REMPLACÉ	Aucune ligne d'app ne manque (cherchées une à une dans la production, h97, h97a et les deux têtes du compte 4) ; la page se bâtit depuis seite/	C2-REGISTRE	23.12.
+lot	c4/direkt-k5-rueckkehr-1223	REMPLACÉ	K5 : « à NE PAS réunir », remplacé par la correction de K7, en production (be248670740)	C2-REGISTRE	23.12.
+lot	c4/direkt-rueckkehr-ohne-stopp-1223	REMPLACÉ	Réécrit par be248670740 et 0b9e38827a4, en production	C2-REGISTRE	23.12.
+lot	c4/direkt-stopp-h96plus-1223	REMPLACÉ	Le Stopp en production est a8aa3b917ed, plus récent ; seule une phrase a changé	C2-REGISTRE	23.12.
+lot	c4/fix-ersatzkette-horaire-1222	REMPLACÉ	Perte d'horaire corrigée en production depuis h93c (95c68090306 remplace ce lot, ETAT-COORD4.md l.38)	C2-REGISTRE	23.12.
+lot	c4/fix-glocken-ohne-schalterkarte-1223	REMPLACÉ	K5 : « à ne pas fusionner », remplacé par ce0817a7884 et bc3e603810f, en production	C2-REGISTRE	23.12.
+lot	c4/h96-wirtschaft-1223	REMPLACÉ	Refait par c4/h96c-wirtschaft-1223 et c4/wenn-frisch-h96-1223, comptés « aucune ligne ne manque » dans cet inventaire ; les Finanzen nommées y sont	C2-REGISTRE	23.12.
+lot	c4/essai	REMPLACÉ	Même commit que ville-propagation-1222 (d4be0deb4a0), traité là	C2-REGISTRE	23.12.
+lot	c4/k1-reste-1223	REMPLACÉ	Même commit que ville-propagation-1222 (d4be0deb4a0), traité là	C2-REGISTRE	23.12.
+lot	c4/prognose-p2-1222	REMPLACÉ	C4-LOTS-VILLE : Ancienne ville. La nouvelle page a la prévision (1, 4 et 13 semaines, « Vorhersage gegen Ist »). À vérifier et porter dans la page : prévu contre arrivé en minutes, par Baustelle	C2-REGISTRE	23.12.
+lot	c4/prognose-p3-1222	À REPRENDRE	C4-LOTS-VILLE : Ancienne ville. Inachevé. Deux idées absentes de la nouvelle page à ma connaissance : promesse contre résultat (AU-1.6), besoins par service	C2-REGISTRE	23.12.
+lot	c4/ville-chiffres-1222	REMPLACÉ	C4-LOTS-VILLE : Ancienne ville. Les 7,5 Std. s'ouvrent dans la nouvelle page (AU-2.2). À vérifier pour les 13 profils : « Bahnhof 5 » ne compte que ce qui est prouvé (e29f9c54780)	C2-REGISTRE	23.12.
+lot	c4/ville-modi-1222	REMPLACÉ	Ancienne ville. Le livrable était e712a25b82e ; ce reste était « ne pas livrer ». La nouvelle page a ses quatre modes	C2-REGISTRE	23.12.
+lot	c4/ville-passation-1222	À REPRENDRE	C4-LOTS-VILLE : Ancienne ville. À porter dans la page si absent : un seul porteur par dossier, urgence critique droit à la direction (AU-5.16, AU-10.C11), les sept états d'une décision (AU-8.7)	C2-REGISTRE	23.12.
+lot	c4/ville-propagation-1222	REMPLACÉ	C4-LOTS-VILLE : Ancienne ville. « Alle Folgen » existe dans la nouvelle page. À vérifier : une urgence comptée une seule fois, l'absence en trois temps	C2-REGISTRE	23.12.
+lot	c4/ville-terrain-1222	À REPRENDRE	C4-LOTS-VILLE : Ancienne ville. Deux lignes : la note du bureau sur un Nachweis refusé s'affiche avec le refus. À vérifier dans l'app du Mitarbeiter	C2-REGISTRE	23.12.
+lot	c4/ville-uploads-1222	REMPLACÉ	C4-LOTS-VILLE : Ancienne ville. À vérifier dans la page : une relecture trop lente garde l'image d'avant avec son heure	C2-REGISTRE	23.12.
+lot	c4/fix-ville-verlassen-1222	À REPRENDRE	C2-PROFILE13 : Une pièce refusée doit dire « Nicht freigegeben für dein Profil », pas « nicht gelesen ». Compte surtout pour les 13 profils	C2-REGISTRE	23.12.
+lot	c2/planspiel-wenn-eins-p11-1222	REMPLACÉ	Ancienne ville, remplacée par la nouvelle page ; aucune ligne d'app oubliée (LOTS-DECISIONS-1223.md).	C2-REGISTRE	23.12.
+lot	c2/konzept-rechte-audit-1222	REMPLACÉ	Ancienne ville, remplacée par la nouvelle page ; aucune ligne d'app oubliée (LOTS-DECISIONS-1223.md).	C2-REGISTRE	23.12.
+lot	c2/plan-abweichung-1222	REMPLACÉ	Ancienne ville, remplacée par la nouvelle page ; aucune ligne d'app oubliée (LOTS-DECISIONS-1223.md).	C2-REGISTRE	23.12.
+lot	c2/planspiel-innen-inhalt-1222	REMPLACÉ	Ancienne ville, remplacée par la nouvelle page ; aucune ligne d'app oubliée (LOTS-DECISIONS-1223.md).	C2-REGISTRE	23.12.
+lot	c2/planspiel-innen-w1-1222	REMPLACÉ	Ancienne ville, remplacée par la nouvelle page ; aucune ligne d'app oubliée (LOTS-DECISIONS-1223.md).	C2-REGISTRE	23.12.
+lot	c2/planspiel-innen-w2-1222	REMPLACÉ	Ancienne ville, remplacée par la nouvelle page ; aucune ligne d'app oubliée (LOTS-DECISIONS-1223.md).	C2-REGISTRE	23.12.
+lot	c2/plan-leben-1222	REMPLACÉ	Ancienne ville, remplacée par la nouvelle page ; aucune ligne d'app oubliée (LOTS-DECISIONS-1223.md).	C2-REGISTRE	23.12.
+lot	c2/plan-dinge-audit-1222	REMPLACÉ	Ancienne ville, remplacée par la nouvelle page ; aucune ligne d'app oubliée (LOTS-DECISIONS-1223.md).	C2-REGISTRE	23.12.
+lot	c2/planspiel-tempo-1222	REMPLACÉ	Ancienne ville, remplacée par la nouvelle page ; aucune ligne d'app oubliée (LOTS-DECISIONS-1223.md).	C2-REGISTRE	23.12.
+lot	c2/plan-bild-ruhe-1222	REMPLACÉ	Ancienne ville, remplacée par la nouvelle page ; aucune ligne d'app oubliée (LOTS-DECISIONS-1223.md).	C2-REGISTRE	23.12.
+lot	c2/plan-simkern-1222	REMPLACÉ	Ancienne ville, remplacée par la nouvelle page ; aucune ligne d'app oubliée (LOTS-DECISIONS-1223.md).	C2-REGISTRE	23.12.
+lot	c2/plan-profile-kopf-1222	REMPLACÉ	Ancienne ville, remplacée par la nouvelle page ; aucune ligne d'app oubliée (LOTS-DECISIONS-1223.md).	C2-REGISTRE	23.12.
+lot	c2/planspiel-wenn-eins-p9-1222	REMPLACÉ	Ancienne ville, remplacée par la nouvelle page ; aucune ligne d'app oubliée (LOTS-DECISIONS-1223.md).	C2-REGISTRE	23.12.
+lot	c2/vitesse-planspiel-schnell-1222	REMPLACÉ	Ancienne ville, remplacée par la nouvelle page ; aucune ligne d'app oubliée (LOTS-DECISIONS-1223.md).	C2-REGISTRE	23.12.
