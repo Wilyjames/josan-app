@@ -15,7 +15,7 @@ export default function TankPlanVorschlag({ vorschlag, onAnfrage = null }) {
   const v = vorschlag;
   const wo = [tagKurz(v.datumIso), v.baustelle, v.km != null ? `${kmWort(v.km)} hin und zurück` : ""].filter(Boolean).join(" · ");
   const titel = v.eur != null ? `${tt("Vorschlag")} ca. ${euro(v.eur)}` : tt("Betrag noch nicht berechenbar");
-  const grund = v.eur != null ? `${wo} — ${tt("geschätzt aus Plan und Fahrzeug, die Disposition prüft")}` : `${wo}${v.grund ? ` — ${tt(v.grund)}` : ""}`;
+  const grund = v.eur != null ? `${wo} — ${tt("geschätzt aus Plan und Fahrzeug, die Disposition prüft")}` : `${wo}${v.grund ? ` — ${tt(v.grund === "nicht berechnet" ? "die Strecke ist noch nicht bekannt, du kannst trotzdem anfragen" : v.grund)}` : ""}`;
   return (
     <Zp anker="tank.plan-vorschlag" data-eur={v.eur != null ? String(v.eur) : ""}>
       <ZpErst anker="tank.plan-vorschlag.erst" ueber="Nach deinem Plan" titel={titel} grund={grund}

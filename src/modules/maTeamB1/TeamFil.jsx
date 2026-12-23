@@ -10,7 +10,7 @@
 //  ChatFil de prod, ouvert par « Alle Funktionen » (onVoll) — parce que les recopier ici doublerait des règles
 //  (R6, MJ-V2/V3, t-3) ; le plus réversible : rien n'est perdu, la palette porte le fil de tous les jours.
 // ============================================================
-import { memo, useEffect, useRef, useState } from "react";
+import { memo, useEffect, useRef, useState } from "react"; import { abteilungWofuer } from "../ma-design/infoSatz.js";
 import { useKonversation } from "../chat/hooks.js";
 import { chatRepository } from "../chat/repository.js";
 import { neuerSendeSchluessel, sendeGelungen, brouillonNachSenden } from "../chat/logic.js"; import { sendeFehlerText } from "../chat/sendeFehler.js";
@@ -132,7 +132,7 @@ export default function TeamFil({ aktiv, name, michId, tt = (s) => s, nurLesen =
       <div className="mx-ch-h">
         <button type="button" className="mx-ib0" data-a="w-back" aria-label={tt("Zurück")} onClick={onZurueck}><I d={ZURUECK} /></button>
         <span className="mx-cav" data-ikone={g.motiv} style={{ "--c": g.farbe }}><I d={g.pfad} /></span>
-        <span className="mx-tx"><b>{titel}</b><small>{art === "abteilung" ? tt("Direkt an die Abteilung") : art === "direkt" ? [tt("Privat"), schicht && schicht.baustelle].filter(Boolean).join(" · ") : tt("Baustellen-Chat")}</small></span>
+        <span className="mx-tx"><b>{titel}</b><small>{art === "abteilung" ? tt(abteilungWofuer(abteilung && abteilung.id)) : art === "direkt" ? [tt("Privat"), schicht && schicht.baustelle].filter(Boolean).join(" · ") : tt("Baustellen-Chat")}</small></span>
         {vb && <TeamVollbildKnopf {...vb} tt={tt} stelle="fil" />}
         {onVoll && <button type="button" className="mx-ib0" data-a="w-voll" aria-label={tt("Alle Funktionen")} title={tt("Alle Funktionen")} onClick={onVoll}><I d={MEHR} /></button>}
       </div>

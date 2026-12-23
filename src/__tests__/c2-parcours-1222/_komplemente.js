@@ -74,6 +74,8 @@ export const MA3_APP = Object.freeze([
   Object.freeze(["v>:<Empty>{tt(keineWocheText()", "v>:<Empty>{tt(\"Keine Woche vorhanden.\""]),
   Object.freeze(["/>:<Empty>{tt(keineWocheText()", "/>:<Empty>{tt(\"Keine Woche vorhanden.\""]),
   Object.freeze(["&<Empty>{tt(keineWocheText()", "&<Empty>{tt(\"Keine Woche vorhanden.\""]),
+  Object.freeze(["eamZiel({dispo:true});setT", ""]),
+  Object.freeze(["te onTeam={zuTeam} ", "te "]),
   Object.freeze([" import MaSonstigeKurz from \"../modules/antraege/components/MaSonstigeKurz.jsx\";", ""]),
   Object.freeze([":null}<MaSonstigeKurz me={me} mitarbeiter={data.stammdaten.mitarbeiter} onOeffnen={setBereich} leer={meine.length?null:<Empty quelle={[\"state:antraege\",\"state:sonstige_antraege\"]}>{tt(\"Noch keine Anträge.\")}</Empty>}/>", ":<Empty quelle={[\"state:antraege\",\"state:sonstige_antraege\"]}>{tt(\"Noch keine Anträge.\")}</Empty>}"]),
   Object.freeze(["useEffect(()=>{setFehler(\"\");},[von,bis,detail,betrag]);", ""]),
@@ -84,9 +86,13 @@ export const MA3_APP = Object.freeze([
 export const MA3_PROFIL = Object.freeze([
   // MA-3, 23.12 : « nicht geladen » au lieu de « nichts da » (lib/planUngelesen.js), à retirer d'abord
   Object.freeze([" import { NichtGeladen } from \"../ma-design/NichtGeladen.jsx\"; import { lohnStand, verfNichtGeladen } from \"../ma-design/nichtGeladenStand.js\";   // MA-3 (23.12) : nicht geladen ≠ nichts da", ""]),
+  Object.freeze(["onTeam = null, ", ""]),
   Object.freeze(["undefined);   // MA-3 (23.12) : undefined = wird geladen", "null);"]),
   Object.freeze([" const lohnLage = viewAs ? \"da\" : lohnStand(vomServer, meine.length);", ""]),
+  Object.freeze(["{l.fileId ? null : <span className=\"mx-mst p\" data-wert=\"ohne-datei\" style={{ whiteSpace: \"normal\", display: \"inline-block\" }}>{tt(\"Datei nicht mehr vorhanden\")}</span>}", ""]),
+  Object.freeze(["null}{!l.fileId && onTeam && !viewAs && !nurLesen ? <button className=\"mx-mini\" data-anker=\"ma-lohn-nachfragen\" onClick={() => onTeam(\"lohn\")}>{tt(\"Nachfragen\")}</button> : null", "<span className=\"mx-mst p\" data-wert=\"ohne-datei\">{tt(\"Datei nicht mehr vorhanden\")}</span>"]),
   Object.freeze(["lohnLage === \"laedt\" ? <div className=\"mx-none\">{tt(\"Wird geladen …\")}</div> : lohnLage === \"fehlt\" ? <NichtGeladen was=\"lohn\" onErneut={() => meineLohnabrechnungen().then(setVomServer)} /> : ", ""]),
+  Object.freeze(["> : <span className=\"mx-mst p\" data-wert=\"ohne-datei\" style={{ whiteSpace: \"normal\", display: \"inline-block\" }}", "> : <span className=\"mx-mst p\" data-wert=\"ohne-datei\""]),
   Object.freeze(["(leseFehlerFuer([\"state:qualis\"]) ? <NichtGeladen was=\"nachweise\" quelle=\"state:qualis\" /> : <div className=\"mx-none\">{tt(\"Deine Nachweise werden geladen …\")}</div>)", "<div className=\"mx-none\">{tt(QUALIS_UNGELESEN_TEXT)}</div>"]),
   Object.freeze(["{verfNichtGeladen(verf, me.id) ? <div className=\"mx-pfs-b\"><NichtGeladen was=\"verfuegbarkeit\" quelle=\"state:verf\" /></div> : ", ""]),
   Object.freeze(["\n      </div>}", "\n      </div>"]),

@@ -6,6 +6,7 @@
 //  pied du héros, bouton flottant) : team-b1.css, écrit à la main, jetons MA seulement.
 //  Aucune feuille de team.html. Données : chatsZeilen.js (inchangé) ; comportements : props.
 // ============================================================
+import { abteilungWofuer } from "../ma-design/infoSatz.js";
 import { useState } from "react"; import { useWurzelMarke } from "../gemeinsam/wurzelMarke.js";
 import "./team-b1.css";
 import "./team-kontrast-1111.css";   // W3-ma (M3.css-ma, 11.11) : contraste et cibles — team-b1.css est à sa borne 79/80
@@ -179,7 +180,7 @@ export default function TeamChats({ zeilen = [], mitteilungen = [], zahlen = {},
             {verzeichnis.map((r) => (
               <button type="button" key={r.id} className="mx-row" data-a="w-open" data-v={r.id} data-verz="1" onClick={() => onOeffne(r)} style={{ "--c": r.farbe }}>
                 <span className="mx-cav" data-ikone={r.motiv} style={{ "--c": r.farbe }}><I d={r.ikone || IKONE.gruppe} /></span>
-                <span className="mx-tx"><b>{r.titel}</b><small>{r.art === "dispo" ? "Einsatzplan, Schichten, Verfügbarkeit" : "Direkt an die Abteilung"}</small></span>
+                <span className="mx-tx"><b>{r.titel}</b><small>{r.art === "dispo" ? "Einsatzplan, Schichten, Verfügbarkeit" : abteilungWofuer(r.schluessel)}</small></span>
                 {r.ungelesen > 0 && <i className="mx-ub">{r.ungelesen}</i>}
               </button>
             ))}

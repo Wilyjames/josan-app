@@ -157,6 +157,7 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
                   </b>
                   <small>
                     {(a.nummer ? a.nummer + " · " : "") + euro(anfrageBetrag(a)) + " am " + tagKurz(a)}
+                    <br />{tankSatz(a)}
                   </small>
                   <span className={"mx-mst " + (stufe.dringend ? "r" : "o")}>
                     {stufe.tage >= 14 ? "seit zwei Wochen offen" : stufe.tage >= 7 ? "seit einer Woche offen" : stufe.titel}
@@ -263,6 +264,7 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
                           {"Tankbeleg fehlt"}
                         </i>}
                       </span>
+                      {!fehlt && tankSatz(a) && <small data-testid="mx-tk-info">{tankSatz(a)}</small>}
                       {a.status === "abgelehnt" && a.ablehnungsgrund && <span className="mx-tkc-x">
                         {"✕ Ablehnungsgrund: " + a.ablehnungsgrund}
                       </span>}
@@ -387,4 +389,4 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
   );
 }
 import { hatTeile } from "../kraftstoff/mehrereBelege.js";   // M9 (01.12) kraftstoff-mehrere-belege (hier : la somme des Teilbelege et leur nombre ; sans Teile, l'écran d'aujourd'hui)
-import TankPlanVorschlag from "./TankPlanVorschlag.jsx"; import { naechsteFahrtVorschlag } from "../kraftstoff/naechsteFahrt.js"; import { maEinfachAn } from "../maHeute/components/DeinStand.jsx"; import { heuteIso } from "../../lib/dates.js";   // J2 13.12 (Z1) : « Nach deinem Plan »
+import { tankSatz } from "../ma-design/infoSatz.js"; import TankPlanVorschlag from "./TankPlanVorschlag.jsx"; import { naechsteFahrtVorschlag } from "../kraftstoff/naechsteFahrt.js"; import { maEinfachAn } from "../maHeute/components/DeinStand.jsx"; import { heuteIso } from "../../lib/dates.js";   // J2 13.12 (Z1) : « Nach deinem Plan »

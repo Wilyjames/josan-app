@@ -3,7 +3,7 @@
 // Pur : aucune lecture, aucune écriture. Un argument inconnu rend null (Team s'ouvre sur sa liste, comme avant).
 import { CHAT_ABTEILUNGEN } from "../chat/logic.js";
 
-const ALIAS = Object.freeze({ kraftstoff: "kraftstoff", kraft: "kraftstoff", tank: "kraftstoff", mat: "material", material: "material" });
+const ALIAS = Object.freeze({ kraftstoff: "kraftstoff", kraft: "kraftstoff", tank: "kraftstoff", mat: "material", material: "material", lohn: "lohn" });
 
 /** "kraftstoff" | "mat" | … → { id, label } de l'Abteilung, ou null. */
 export function teamAbteilungZiel(arg) {
@@ -21,6 +21,7 @@ export function teamStartUnter(start, { nurLesen = false } = {}) {
   if (!start || typeof start !== "object") return null;
   if (start.gruppe) return nurLesen ? null : { art: "gruppe", id: String(start.gruppe) };
   if (start.brett) return { art: "brett", id: null };
+  if (start.dispo) return { art: "dispo", id: null };   // MA-3 23.12 : « Antworten » / « Nachfragen » sous une demande ouvre le fil de la Disposition, plus la liste
   if (start.alle) return { art: "alle", id: null };   // 18.11 HF-GLOCKE-ZIEL : la cloche d'Alle ouvre le fil Alle
   return null;
 }
