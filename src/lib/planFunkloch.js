@@ -19,7 +19,7 @@
 //  de 24 h → le bandeau nomme les valeurs, et seulement alors l'appareil les oublie.
 // ============================================================
 import { konfigAusstehend, schalterAn } from "../data/backendFlag.js";
-import { istNetzAusfall } from "./netzAusfall.js"; import { konfliktOrt, planZusammenfuehren } from "./planMerge.js";
+import { istNetzAusfall, istServerPanne } from "./netzAusfall.js"; import { konfliktOrt, planZusammenfuehren } from "./planMerge.js";
 
 export const PLAN_FUNKLOCH_SCHALTER = "fix:plan_funkloch_1223";
 export function planFunklochAn() { try { return schalterAn(PLAN_FUNKLOCH_SCHALTER) === true; } catch { return false; } }
@@ -38,6 +38,7 @@ const vergessen = (fach) => { const o = ablage(); if (!o[fach]) return; delete o
  *  Une case par attente : ni un autre compte, ni une saisie d'une page d'avant ne sont recouverts. */
 export function funklochAblegen(tag, woche) {
   const h = gehalten.get(String(tag)); if (!h || !anschluss || !anschluss.packen) return;
+  if (h.panne && anschluss.sagen) { try { anschluss.sagen(String(tag), "wartet", anschluss.packen(h.basis), anschluss.packen(woche)); } catch { /* le bandeau ne retient pas la saisie */ } }   // le serveur est en panne, l'appareil est en ligne : personne d'autre ne le dirait
   ablegen({ ...ablage(), [h.fach]: { tag: String(tag), konto: h.konto, am: Date.now(), basis: anschluss.packen(h.basis), meins: anschluss.packen(woche) } });
 }
 const laeuft = new Set();
@@ -60,11 +61,11 @@ async function einNachholen(t, fach, e) {
   try {
     const r = await anschluss.nachholen(t, e.basis, e.meins);
     if (!r) { sagen("wartet"); return "wartet"; }   // la semaine ne se lit pas : rien n'est parti
-    vergessen(fach); return r;
+    vergessen(fach); clearTimeout(nochmalUhr); nochmalUhr = null; nochmalPause = 5000; return r;
   } catch (f) {
     console.warn("[plan] Funkloch nachholen", f);
     if (istNetzAusfall(f)) return "wartet";          // le bandeau de coupure le dit déjà
-    if (!endgueltig(f)) { sagen("wartet", f); return "wartet"; }
+    if (!endgueltig(f)) { sagen("wartet", f); if (istServerPanne(f)) spaeterNochmal(); return "wartet"; }
     sagen("abgelehnt", f); vergessen(fach); return "abgelehnt";
   }
 }
@@ -83,7 +84,7 @@ export function funklochStreitText(woche, konflikte) {
 export function funklochBleibtText(art, basis, meins, grund = "") {
   const m = planZusammenfuehren(basis, meins, basis);
   const was = liste(m.uebernommen.map((p) => (p.startsWith("blocks.+") ? "neuer Kasten" : `${stelle(m.ergebnis, p)}: ${wert(p.split(".").reduce((x, t) => (x == null ? x : x[t]), m.ergebnis))}`))) || "Wochenplan";
-  if (art === "wartet") return `Deine Eingabe aus der Unterbrechung ist noch nicht gespeichert (${was}). Sie bleibt auf diesem Gerät und wird wieder gesendet, sobald der Plan neu geladen wird.`;
+  if (art === "wartet") return `Deine Eingabe aus der Unterbrechung ist noch nicht gespeichert (${was}). Sie bleibt auf diesem Gerät und wird von selbst gesendet, sobald der Server wieder antwortet.`;
   return `Deine Eingabe aus der Unterbrechung wurde nicht gesendet (${was}). ${art === "alt" ? "Sie ist älter als 24 Stunden." : grund} Bitte im Wochenplan prüfen und bei Bedarf neu eintragen.`.replace(/ {2,}/g, " ");
 }
 /** Le plan vient d'être lu au serveur : tout ce que l'appareil garde encore, une semaine après l'autre, après le rendu. */
@@ -96,6 +97,13 @@ function aufKarteWarten() {
   if (kartenUhr || !Object.keys(ablage()).length) return;
   try { if (!konfigAusstehend()) return; } catch { return; }
   kartenUhr = setTimeout(() => { kartenUhr = null; funklochAlleNachholen(); }, 3000);
+}
+
+/** Le serveur est en panne après un rechargement : aucune lecture ne viendra réessayer toute seule. Une seule horloge, de plus en plus lente. */
+let nochmalUhr = null, nochmalPause = 5000;
+function spaeterNochmal() {
+  if (nochmalUhr) return;
+  nochmalUhr = setTimeout(async () => { nochmalUhr = null; nochmalPause = Math.min(60000, nochmalPause * 2); funklochAlleNachholen(); }, nochmalPause);
 }
 
 /** Tenue au retour du réseau, ou après `ms` : sans événement « online » (Wi-Fi sans Internet), on réessaie quand même. */
@@ -113,7 +121,7 @@ export async function mitFunkloch(tag, wert, schreiben, { sagen = null, beginnt 
   if (!an() || !anschluss) return schreiben(tag, wert);   // AUS : comme hier
   const t = String(tag), basis = anschluss.basis(tag), konto = anschluss.konto();
   if (!basis) {   // aucune lecture de confiance (semaine montrée depuis la copie de l'appareil) : pas de fusion possible, donc pas d'envoi seul — la saisie attend l'accord de la personne
-    try { return await schreiben(tag, wert); } catch (e) { if (istNetzAusfall(e) && anschluss.ohneBasis && anschluss.konto() === konto) anschluss.ohneBasis(tag, wert); throw e; }
+    try { return await schreiben(tag, wert); } catch (e) { if ((istNetzAusfall(e) || istServerPanne(e)) && anschluss.ohneBasis && anschluss.konto() === konto) anschluss.ohneBasis(tag, wert); throw e; }
   }
   let gesagt = false, pause = 5000, behalten = false;
   try {
@@ -122,12 +130,13 @@ export async function mitFunkloch(tag, wert, schreiben, { sagen = null, beginnt 
         if (gehalten.has(t) && r && r.konflikte && r.konflikte.length && anschluss.konflikte) anschluss.konflikte(tag, r.konflikte);   // une 2e saisie attend souvent derrière : son écriture sans conflit refermait le choix de la 1re, sans un mot
         return r; }
       catch (e) {
-        const netz = istNetzAusfall(e), h = gehalten.has(t);
+        const netz = istNetzAusfall(e), panne = !netz && istServerPanne(e) && !endgueltig(e), h = gehalten.has(t);
         if (anschluss.konto() !== konto) { behalten = true; throw e; }   // un autre compte : jamais rejoué ici, gardé pour le sien
-        if (!netz && !(h && !endgueltig(e))) { if (h && anschluss.sagen) anschluss.sagen(t, "abgelehnt", anschluss.packen(basis), anschluss.packen(wert), e); throw e; }   // un refus du serveur garde son chemin
+        if (!netz && !panne && !(h && !endgueltig(e))) { if (h && anschluss.sagen) anschluss.sagen(t, "abgelehnt", anschluss.packen(basis), anschluss.packen(wert), e); throw e; }   // un refus du serveur garde son chemin
         if (!h) gehalten.set(t, { basis, konto: konto || null, fach: `${konto || ""}|${t}|${Date.now()}-${++nummer}` });
+        gehalten.get(t).panne = panne || gehalten.get(t).panne;
         funklochAblegen(tag, wert); if (beginnt) beginnt();
-        if (!gesagt && sagen && !(typeof navigator !== "undefined" && navigator && navigator.onLine === false)) { gesagt = true; sagen(e); }
+        if (!gesagt && sagen && !(panne && anschluss.sagen) && !(typeof navigator !== "undefined" && navigator && navigator.onLine === false)) { gesagt = true; sagen(e); }
         await warten(pause); pause = netz ? 5000 : Math.min(60000, pause * 2);
         if (anschluss.konto() !== konto) { behalten = true; throw e; }
       }
