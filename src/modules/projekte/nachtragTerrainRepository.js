@@ -86,7 +86,7 @@ export const nachtragTerrainRepository = {
     return m;
   },
 
-  /** P3 (23.12) — le retour du pas 2 : la Mehrleistung reliée à CE Nachtrag redevient « gemeldet » (rien d'autre ne change). */
+  /** P3 (23.12) — le retour du pas 2 : la Mehrleistung reliée à CE Nachtrag redevient « gemeldet » (rien d'autre ne change). @rueckweg mehrleistungUebernehmen */
   async mehrleistungWiederOeffnen(id, { nachtragId } = {}, akteur) {
     pruefen(wacheVoll, "mehrleistungWiederOeffnen");
     let m = null;
