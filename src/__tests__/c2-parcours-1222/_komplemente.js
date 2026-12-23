@@ -7,6 +7,7 @@
 import { LAGE_APP } from "../smart-lage-1223/_komplemente.js";   // S5-LAGE (23.12, josan:zwilling_eins_1223, AUS) : sa propre liste fermée
 import { STEUERUNG_APP } from "../zwilling-steuerung-1223/_komplemente.js";   // Z2-STEUERUNG (23.12, zwilling:nach_planspiel_1223, AUS) : sa propre liste fermée
 import { RECHTE_COCKPIT } from "../planspiel-rechte-1223/_komplemente.js";   // RECHTE-1223 (23.12, planspiel:rechte_1223, AUS) : NetzCockpit.jsx, sa propre liste fermée
+import { LOHN_BAND } from "../zwilling-lohn-1223/_komplemente.js";   // Z1 (23.12, zwilling:nach_planspiel_1223, AUS) : le bandeau du Lohn, sa propre liste fermée
 import { PLANEN_KOMPLEMENTE_APP } from "../../modules/planenSmart/__tests__/_komplemente.js";   // S6-PLANEN 23.12, mêmes règles
 import { TEXTE_APP } from "../texte-1223/_komplemente.js";   // S2-HANDELN (23.12) : cinq textes corrigés
 import { ASSISTENT_FRAGE } from "../smart-assistent-1223/_komplemente.gen.js";   // S1, S2, S7 (23.12) : AssistentFrage.jsx, liste générée
@@ -33,6 +34,7 @@ export const PARCOURS_KOMPLEMENTE = Object.freeze({
     ["useState(() => (planZielDa() ? \"planspiel\" : \"zwilling\"));   // PLAN 22.12 : « Im Planspiel zeigen » d'un écran ; AUS : toujours « zwilling »", "useState(\"zwilling\");"],
   ].map((p) => Object.freeze(p))),
   "src/modules/zwillingRegler/etape5/ZwillingModulBand.jsx": Object.freeze([
+    ...LOHN_BAND,
     ["import { planLinkAn } from \"../../planspiel1215/host/plan1222/profile/planZiel.js\"; import PlanLink from \"../../planspiel1215/host/plan1222/profile/PlanLink.jsx\"; import { MODUL_KARTE } from \"./modulKarte.js\";   // PLAN 22.12 (planspiel:plan_konzept_1222 ; AUS : la bande seule)\n", ""],
     ["\nfunction Band({ view", "\nexport default function ZwillingModulBand({ view"],
     ["\n/** La bande, puis « Im Planspiel zeigen » (PLAN 22.12, T11) : chaque écran connaît son lieu dans la ville. Clé AUS : la bande d'hier. */\nexport default function ZwillingModulBand(p = {}) {\n  const link = !!MODUL_KARTE[p.view] && p.view !== \"mein_zwilling\" && (p.an === undefined ? modulBandAn() : !!p.an) && planLinkAn(p.drole);\n  return link ? <><Band {...p} /><PlanLink view={p.view} /></> : <Band {...p} />;\n}\n", ""],

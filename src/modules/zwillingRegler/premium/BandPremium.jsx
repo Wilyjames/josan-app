@@ -40,7 +40,7 @@ export default function BandPremium({ s, view, drole, welt, go, listeOffen = fal
   const [liste, setListe] = useState(!!listeOffen);
   const [alle, setAlle] = useState(false);
   const lohn = s.schutz === "lohn";
-  const gehe = (e) => { if (typeof go === "function") go(view, e && e.anker ? { anker: e.anker } : undefined); };
+  const gehe = (e) => { if (typeof go === "function") go((e && e.sicht) || view, e && e.anker ? { anker: e.anker } : undefined); };
   const sicht = alle ? s.faelle : s.faelle.slice(0, MAX);
   const lueckig = !s.anzahl && nichtAllesGeladen(); const laedt = !s.anzahl && (!!s.laedt || lueckig); const ruhig = !s.anzahl && !s.ungemessen && !laedt;
   return (
