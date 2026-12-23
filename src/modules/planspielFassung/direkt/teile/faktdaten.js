@@ -8,6 +8,7 @@ const KEYS = { antraege: 'state:antraege', sonstige: 'state:sonstige_antraege', 
 export const teil = {
   name: 'faktdaten', braucht: ['Q'], gern: ['VERLAUF'], liefert: ['FAKTDATEN'],
   tabellen: [...Object.values(KEYS).map((k) => 'app_state#' + k), 'plan_wochen', 'schichten', 'app_state#state:ln', 'app_state#state:durchfuehrung', 'kv_zeilen', 'projekte'],
+  kopieSelbst: Object.values(KEYS),   // lies() rend null, la source est alors nommée dans `ng`
   async rechne(K) {
     const [SG, W, EF, V, { dwKey, dsKey }, ZT] = await Promise.all([import('../../../../lib/storage.js'), import('../../../../lib/woche.js'), import('../../../../lib/einFenster1222.js'), import('../../../verwaltung/logic.js'),
       import('../../../durchfuehrung/logic.js'), import('../../../v2/kern/zeit.js')])
