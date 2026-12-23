@@ -128,13 +128,17 @@ describe('bühne', () => {
 })
 
 describe('ringsum: Kopfzeilen und Service Worker', () => {
-  it('nur /planspiel-fassung/* darf gerahmt werden, und nur von uns', () => {
-    const h = lies('public/_headers'), b = h.split(/\n(?=\/)/).map((x) => x.split('\n').filter((z) => z && !z.startsWith('#'))), alle = b.find((x) => x[0] === '/*').join('\n'), ps = b.find((x) => x[0] === '/planspiel-fassung/*').join('\n')
-    expect(alle).toMatch(/frame-ancestors 'none'/); expect(alle).toMatch(/X-Frame-Options: DENY/); expect(ps).toMatch(/! Content-Security-Policy\n/); expect(ps).toMatch(/! X-Frame-Options\n/); expect(ps).toMatch(/frame-ancestors 'self'/); expect(ps).toMatch(/connect-src 'self';/); expect(h.match(/frame-ancestors 'self'/g).length).toBe(2)
+  it('nur direkt.html und stadt.html dürfen gerahmt werden, und nur von uns ; die abgelegte Seite (h95) bleibt streng', () => {
+    const h = lies('public/_headers'), b = h.split(/\n(?=\/)/).map((x) => x.split('\n').filter((z) => z && !z.startsWith('#'))), alle = b.find((x) => x[0] === '/*').join('\n')
+    expect(alle).toMatch(/frame-ancestors 'none'/); expect(alle).toMatch(/X-Frame-Options: DENY/)
+    const offen = b.filter((x) => x.some((z) => /frame-ancestors 'self'/.test(z))); expect(offen.map((x) => x[0])).toEqual(['/planspiel-fassung/direkt*', '/planspiel-fassung/stadt*'])
+    for (const x of offen.map((y) => y.join('\n'))) { expect(x).toMatch(/! Content-Security-Policy\n/); expect(x).toMatch(/! X-Frame-Options\n/); expect(x).toMatch(/connect-src 'self';/); expect(x).toMatch(/X-Frame-Options: SAMEORIGIN/) }
+    expect(h.match(/X-Frame-Options: SAMEORIGIN/g).length).toBe(2)
   })
-  it('sw.js fasst die Seite nicht an: keine Antwort, nichts abgelegt ; andere Seiten wie gestern', () => {
+  it('sw.js fasst die direkte Seite nicht an: keine Antwort, nichts abgelegt ; andere Seiten wie gestern', () => {
     const H = {}, ablage = vi.fn(), ctx = { self: { addEventListener: (t, f) => { (H[t] = H[t] || []).push(f) }, location: { origin: 'https://a.de', href: 'https://a.de/sw.js' }, registration: {}, clients: {} }, caches: { open: async () => ({ put: ablage }), match: async () => undefined, keys: async () => [] }, fetch: async () => new Response('x', { headers: { 'content-type': 'text/html' } }), URL, Response, Request, Set, Map, Promise, setTimeout, clearTimeout, console, Date }
     ctx.globalThis = ctx; vm.createContext(ctx); vm.runInContext(lies('public/sw.js'), ctx); const ruf = (p) => { const respondWith = vi.fn((x) => { Promise.resolve(x).catch(() => {}) }); for (const f of H.fetch) f({ request: { method: 'GET', url: 'https://a.de' + p, headers: { get: () => null }, mode: 'navigate' }, respondWith, waitUntil: () => {} }); return respondWith.mock.calls.length }
-    expect(ruf('/planspiel-fassung/')).toBe(0); expect(ruf('/planspiel-fassung/direkt.html?n=1')).toBe(0); expect(ruf('/planspiel-fassung/?von=laden&n=1')).toBe(0); expect(ruf('/planspiel-fassung/ps-0a1b2c3d.js')).toBe(0); expect(ruf('/mein_zwilling')).toBe(1); expect(ruf('/planspiel-fassung-laden')).toBe(1)
+    for (const p of ['direkt.html?n=1', 'direkt', 'stadt.html', 'stadt', 'direkt-0a1b2c3d.js', 'buehne-0a1b2c3d.js']) expect(ruf('/planspiel-fassung/' + p), p).toBe(0);   // die abgelegte Seite (h95) hat ihre eigenen Regeln : planspiel-fassung-1223/passage-und-seite.test.js
+    expect(ruf('/mein_zwilling')).toBe(1); expect(ruf('/planspiel-fassung-laden')).toBe(1)
   })
 })

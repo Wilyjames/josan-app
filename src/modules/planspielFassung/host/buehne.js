@@ -32,7 +32,7 @@ export function buehneNeu({ antrieb, horcher, letzteHolen = async () => null, ur
   A = antrieb({
     gib: (p) => {
       if (!lebt) return
-      if (p.gelesen == null || startFehlt(p.werte).length) { if (jetzt) senden(jetzt = { ...jetzt, nichtGelesen: p.nichtGelesen }); return }
+      if (p.gelesen == null || startFehlt(p.werte).length) { console.warn(`[planspiel-fassung] die Stadt braucht noch: ${startFehlt(p.werte).join(', ')} · ${(p.nichtGelesen || []).map((x) => x.was + (x.grund ? ` (${x.grund})` : '')).join(' · ')}`); if (jetzt) senden(jetzt = { ...jetzt, nichtGelesen: p.nichtGelesen }); return }
       const b = fuerProfil(bloeckeVon(p.werte), ich.k); jetzt = { quelle: 'direkt', gelesen: p.gelesen, nichtGelesen: p.nichtGelesen, lesung: p.lesung }; for (const k of BLOECKE) jetzt[k] = JSON.stringify(b[k])
       if (werIch) SITZUNG = { wer: werIch, stand: jetzt }
       if (bild.phase === 'fehler' && bild.grund === 'daten') setz({ phase: da ? 'seite' : 'laden', grund: null })

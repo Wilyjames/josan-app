@@ -1,7 +1,7 @@
 {
  "regel": "n°46 / n°48 — NON PROUVÉ (PGlite) : hors suite par défaut, la garde les refuse si on les lance",
  "quelle": "docs/c3/garde-pglite-1219-bancs.txt",
- "anzahl": 1726,
+ "anzahl": 1727,
  "pfade": [
   "scripts/c2-403/__tests__/c2-403-c2.test.mjs",
   "scripts/c2-403/__tests__/c2-403-erschoepft.test.mjs",
@@ -859,6 +859,7 @@
   "src/__tests__/perf-h10-1114/h10-kv-familien-befunde-pglite.test.js",
   "src/__tests__/plan-mineurs/projektion-kopie-pglite.test.js",
   "src/__tests__/plan-mineurs/ps06-m1-verschiebung-plan-pglite.test.js",
+  "src/__tests__/planspiel-fassung-1223/planspiel-fassung-rls-pglite.test.js",
   "src/__tests__/policies-initplan-1201/policies-initplan-pglite.test.js",
   "src/__tests__/pose-270900/nicht-regression-270900.test.js",
   "src/__tests__/preuves-1111/p004-02-uebergabe-tuer-pglite.test.js",
