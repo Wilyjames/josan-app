@@ -16,7 +16,7 @@ import { v2EchteDatenAn } from "../../anschluss/schalter.js";
 import { terrainAn } from "./schalter.js";
 import { v2LageAn, v2WochenplanAn } from "../schalter.js";
 import { heuteKarten, zaehlungText } from "./leitungModell.js"; import { useKennungNamen } from "./kennungNamen.js";   /* A25 (fix:v2_leitung_kennung_1219 ; AUS : null, rien chargé) */
-import { useOnline } from "./netz.js";
+import { useOnline } from "./netz.js"; import { useLadephase } from "../../../../lib/ladephase.js";
 import { kennungText, kennungTitel } from "../ohneIdNull.js"; /* K-OHNE-ID-NULL (concept:v2_ohne_id_null_1219 ; AUS : à l'octet) */ import { V2T_CSS } from "./stil.js"; import { stempelDazu } from "../../quellen/montage.jsx";   /* QUELLEN : tampon « Stand hh:mm · Quelle » (concept:v2_quellen_1218 ; AUS : rien) */
 
 const ORTE = {
@@ -37,7 +37,7 @@ export function zumVerdikt(id, ort = "lage", doc = typeof document !== "undefine
 }
 
 /** La vue (pure, testable). */
-export function TerrainLeitungKarten({ karten, kopie = false, online = true, onGehZu = null, ort = null, nichtGelesen = false }) {
+export function TerrainLeitungKarten({ karten, kopie = false, online = true, onGehZu = null, ort = null, nichtGelesen = false, laedt = false }) {
   if (!karten) return null;
   const sprung = ort && ORTE[ort] ? ORTE[ort] : null;
   const n = zaehlungText(karten.zaehlung);
@@ -48,7 +48,7 @@ export function TerrainLeitungKarten({ karten, kopie = false, online = true, onG
         <NeuMarke />
         <div className="v2t-kopf"><h3>{tt("Heute auf den Baustellen")}</h3>{n ? <span className="v2t-stand">{tt(n)}</span> : null}</div>
         {!online ? <p className="v2t-netz" role="status" data-v2t-offline="">{tt("Offline · letzter Stand, Verdikte nicht neu berechnet")}</p> : null}
-        {kopie ? <KopieBand /> : null}{nichtGelesen ? <p className="v2e-chip" role="status" data-v2-arbeitsstand="nicht_gelesen" data-gelesen="nein">{tt("Wochenplan")}: {tt("nicht gelesen")}</p> : <ArbeitsstandMarke stand={kopie ? "kopie" : "real"} />}
+        {kopie ? <KopieBand /> : null}{nichtGelesen ? <p className="v2e-chip" role="status" data-v2-arbeitsstand="nicht_gelesen" data-gelesen="nein">{tt("Wochenplan")}: {tt(laedt ? "wird geladen …" : "nicht gelesen")}</p> : <ArbeitsstandMarke stand={kopie ? "kopie" : "real"} />}
         {nichtGelesen ? <p className="v2e-leise" data-v2t-nicht-gelesen="">{tt("Wochenplan nicht gelesen: keine Aussage über die Einsätze von heute.")}</p> : karten.leer ? <p className="v2e-leise" data-v2t-leer="">{tt("Heute ist kein Einsatz mit Pflichtteam geplant.")}</p> : (
           <div className="v2t-karten">
             {karten.karten.map((k) => (
@@ -84,8 +84,9 @@ export function V2TerrainLeitung({ onGehZu = null, ort = null }) {
   const online = useOnline(); const kn = useKennungNamen();   // A25 : la Kennung d'une raison → le nom selon namenRegel (AUS : null)
   const karten = useMemo(() => heuteKarten(kn ? kn(verdikte) : verdikte, { heute: echt ? heuteIso() : null }), [verdikte, echt, kn]);
   const da = ort && ORTE[ort] && ORTE[ort].an() ? ort : null;
+  const laedt = useLadephase();   // 23.12. : au démarrage « wird geladen »
   const stand = useAppStand(); const ng = echt && !stand && repliAn();   // I164 §5.5 : rien déposé par le relais = rien lu, jamais « Real festgestellt »
-  return <TerrainLeitungKarten karten={karten} kopie={!echt} online={online} onGehZu={onGehZu} ort={da} {...(ng ? { nichtGelesen: true } : {})} />;
+  return <TerrainLeitungKarten karten={karten} kopie={!echt} online={online} onGehZu={onGehZu} ort={da} {...(ng ? { nichtGelesen: true, laedt } : {})} />;
 }
 
 /** Le relais des hôtes (Lage, Wochenplan : ligne existante complétée). Clé AUS : `el` lui-même. */

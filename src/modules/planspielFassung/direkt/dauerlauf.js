@@ -26,16 +26,18 @@ import { aufLeseFehler } from '../../../lib/leseFehler.js'
 export const WIEDER_MS = Object.freeze([10000, 30000, 60000, 300000]), GLEICH_MS = 1000
 /** Le serveur ne répond plus (tant de clés tombées) : on lui demande tous les quarts de minute, d'une seule petite lecture, s'il est revenu. */
 export const LEBT_MS = 15000, LEBT_AB = 5
+/** Une grande panne se demande jusqu'à la dernière chose relue, même s'il n'en reste que deux ; mais « il répond » trois fois sans que rien ne guérisse : ce n'est plus une panne du serveur, les délais ordinaires suffisent. */
+export const LEBT_JA = 3
 
 /** À relire : tombé, ou livré avec une source tombée (gefallen.js). */
 const schadhaft = (e) => e.zustand === 'fehler' || !!(e.luecken && e.luecken.length)
 
 export function dauerlaufNeu({ teile: alle, kontext, fertig = null, stueck = null, melde = null, ruheMs = 400, ruheMaxMs = 2000, gleichzeitig = 3, maxMs, wiederMs = WIEDER_MS, atmen, fenster = true, zeuge = zeugeNeu, auf = aufLeseFehler, wieder: daWieder = wiederDa, inZweiZeiten = () => false, lebt = null, lebtMs = LEBT_MS } = {}) {
   const teile = vorn(alle), lesend = (sb, fn) => (fenster ? mitLeseFenster(sb, fn) : fn())
-  let K = null, bericht = null, reihe = new Map(), laeuft = null, ganz = false, tab = new Set(), neuLesen = false, ruhe = null, seit = 0, wieder = null, fehlschlaege = 0, steuer = null, aus = false, paesse = 0, ganzNachholen = false, nurTeil = false, kopie = [], warKaputt = false, frageT = null
+  let K = null, bericht = null, reihe = new Map(), laeuft = null, ganz = false, tab = new Set(), neuLesen = false, ruhe = null, seit = 0, wieder = null, fehlschlaege = 0, steuer = null, aus = false, paesse = 0, ganzNachholen = false, nurTeil = false, kopie = [], warKaputt = false, frageT = null, gross = false, ja = 0
   const fragen = () => { clearTimeout(frageT); frageT = setTimeout(async () => {
     const da = () => !aus && !laeuft && wieder; if (!da()) return; let ok = false; try { ok = (await lebt()) === true } catch { /* encore parti */ }
-    if (!da()) return; if (ok) { clearTimeout(wieder); wieder = null; nochmal() } else fragen()
+    if (!da()) return; if (ok) { ja++; clearTimeout(wieder); wieder = null; nochmal() } else { ja = 0; fragen() }
   }, lebtMs) }
   const luecken = new Map()   // Teil → les clés tombées qu'il a dites lui-même : sa valeur reste, avec son trou, jusqu'à ce qu'elles se lisent de nouveau
   const halb = new Set()      // Teile qui rendent une réponse avec des sources à redemander (leur `nochmal(…)`)
@@ -89,12 +91,13 @@ export function dauerlaufNeu({ teile: alle, kontext, fertig = null, stueck = nul
       const kaputt = letzter.gescheitert || letzter.bericht.some((e) => e.zustand === 'fehler'), schlecht = kaputt || letzter.bericht.some(schadhaft) || luecken.size > 0 || halb.size > 0
       if (!kaputt && warKaputt) fehlschlaege = 0   // le serveur répond de nouveau : le reste se redemande vite, pas au rythme de la longue panne
       warKaputt = kaputt
-      if (!schlecht) fehlschlaege = 0
+      if (kopie.length + letzter.bericht.filter((e) => e.zustand === 'fehler').length >= LEBT_AB) gross = true
+      if (!schlecht) { fehlschlaege = 0; gross = false; ja = 0 }
       else if (wiederMs.length) {
         // la clé se lit déjà de nouveau (un accroc, peut-être la lecture d'un autre écran) : une relecture tout de suite, une seule fois ; ensuite les délais ordinaires
         const ms = wiederMs[Math.min(fehlschlaege, wiederMs.length - 1)], gleich = !fehlschlaege && kopie.length && kopie[0] !== '*' && daWieder(kopie); fehlschlaege++
         wieder = setTimeout(() => { wieder = null; nochmal() }, gleich ? Math.min(ms, GLEICH_MS) : ms)
-        if (lebt && !gleich && ms > lebtMs && kopie.length >= LEBT_AB && kopie[0] !== '*') fragen()
+        if (lebt && !gleich && ms > lebtMs && gross && ja < LEBT_JA && kopie[0] !== '*') fragen()
       }
       if (letzter.gescheitert) break
     }

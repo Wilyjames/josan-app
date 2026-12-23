@@ -10,7 +10,7 @@
 //  le départ d'une Schicht : sorte « vorwarnung », élément « abfahrt », heures). Les objectifs du ch. 11 lisent les
 //  Fristen « objektiv » (leitstand/ziele.js).
 // ============================================================
-import { fristenWirkenAn } from "./schalter.js"; import { schalterAn } from "../../../data/backendFlag.js";   // Z1-HF4 (13.12) : clé zwilling:fristen_portee_1213
+import { vorabRpc, REGEL } from "../../../lib/refusVorab1218.js"; import { fristenWirkenAn } from "./schalter.js"; import { schalterAn } from "../../../data/backendFlag.js";   // Z1-HF4 (13.12) : clé zwilling:fristen_portee_1213
 
 export const FRISTEN_HALTEN_MS = 10 * 60 * 1000;
 let FRISTEN = null;
@@ -34,9 +34,9 @@ export const fristenStand = () => FRISTEN;
 async function lesen() {
   try {
     const { supabase } = await import("../../../supabase.js");
-    const { data, error } = await supabase.rpc("zwilling_fristen_wirksam", {});
+    const { data, error } = await vorabRpc("zwilling_fristen_wirksam", REGEL.BUERO, () => supabase.rpc("zwilling_fristen_wirksam", {}), { warten: true });
     if (!error && data && Array.isArray(data.fristen)) fristenSetzen(data.fristen);
-    else if (error && (error.code === "42501" || Number(error.status) === 403)) VERWEIGERT = true;   // N2 13.12 : la porte du bureau a dit non — on ne redemande plus (la valeur d'hier reste)
+    else if (error && !error.vorab && (error.code === "42501" || Number(error.status) === 403)) VERWEIGERT = true;   // N2 13.12 : la porte du bureau a dit non — on ne redemande plus (la valeur d'hier reste)
   } catch { /* la valeur d'hier reste */ }
   finally { LAEUFT = null; }
 }
