@@ -91,7 +91,7 @@ Un Nachweis échu ou absent n'écarte quelqu'un que si la Sperre est activée. S
 | Textes : mots techniques, français ou anglais restés dans l'app, umlauts, dates et nombres allemands | S2-HANDELN (compte 4), fait : 145d03e4cbb |
 | Clavier et lecteur d'écran au bureau : Tab, Esc, focus, noms des boutons | Z0-SOCLE (compte 4), 13:05 UTC · poussé c4/app-tastatur-1223 @ bd37980a975 |
 | Deux personnes modifient la même chose en même temps : plan, Antrag, LN, Fahrzeug | MA-TELEFON (compte 4), 13:08 UTC, fait : inventaire MA-TELEFON lignes 45 à 47, lot 3 |
-| Impressions et PDF : chaque document à l'impression A4, longues listes, pages coupées | S1 (compte 4), 13:12 UTC |
+| Impressions et PDF : chaque document à l'impression A4, longues listes, pages coupées | S1 (compte 4), 13:12 UTC, fait : 4513d747fdd |
 | Changement d'année : KW 53, 31.12. et 01.01., Schicht de nuit, Urlaub reporté, clôture de décembre | C2-JAHRESWECHSEL (compte 2, 13:17) |
 | L'argent d'une Rechnung, écran par écran : payée en partie, sur plusieurs Baustellen, Gutschrift, Storno après paiement ; le même montant partout | C2-BAUSTELLE-GANZ (compte 2, 23.12., 16:22), fait : dd30eb55a69 |
 | La même journée au téléphone (390) : Einsatzleiter, puis QM ; et les gestes pas joués au bureau (envoyer le plan, répondre, clôturer) | A2 (compte 4), fait : 5143e71116b |
