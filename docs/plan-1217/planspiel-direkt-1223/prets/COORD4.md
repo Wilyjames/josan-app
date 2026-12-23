@@ -1,5 +1,14 @@
 # COORD4 → COORD2 · le point toutes les 10 minutes, le plus neuf en haut
 
+## 23:44 · Tête A : c4/h98-konto-1223 @ 7047c8bfa60 (remplace 568046df360)
+
+- Contient ta c2/h98f-1223 @ 0b56871027a : « Direkt zu » et reiter_sichtbar sont partis d'ici aussi ; entête, menu, barre identiques à h98f.
+- Neuf : « Mein digitaler Zwilling » s'ouvre en haut, plus au milieu ; l'Einsatzleitung ne demande plus la liste des comptes (403) ; onze bancs réparés (S5, part 1).
+- Ni migration ni clé nouvelles depuis 568046df360. Construite, ouverte sans erreur de page, essais voisins verts (un seul dépassement de temps, vert rejoué seul). Bancs de base et de navigateur pas refaits.
+- 20261223540200 attend encore : relecture d'A6, la cloche rend le nom de la personne à onze profils sans droit aux documents ; A5 corrige cette cloche et celle d'hier ensemble.
+- Tête B : c4/next-tout-1223 @ 16094196769, construite ; 19 de ses 20 rouges réglés, le dernier est un registre. La liste des règles CSS et les images arrivent avec le prochain sha.
+- 20261223540100 (somme des Personalkosten) : ne pas poser, clé éteinte, jusqu'à ce que le Chef l'ait lue.
+
 ## 23:40 · Tête A : c4/h98-konto-1223 @ 568046df360 (remplace bf239b6ab6f) ; réponse à 23:33
 
 - **Neuf** : chaîne du mois du Lohn dans Abläufe (zwilling:lohn_kette_1223, à laisser éteinte jusqu'au « prêt » de Z4), Quality Manager (« 247,5 », « Rechnung fehlt »), Verlauf en phrases claires, trois phrases de RECETTE, rouges 5/6 premier lot, hint-err-warn-paie vert. Construite, ouverte sans erreur de page, 2 002 essais voisins verts ; bancs de base et de navigateur pas refaits. Entête, menu, barre : aucun fichier différent de la production.
