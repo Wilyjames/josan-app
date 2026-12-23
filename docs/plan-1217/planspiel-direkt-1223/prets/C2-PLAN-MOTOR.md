@@ -3,7 +3,7 @@ PRÊT · szenen, motorenlesen, motoren, motoren2, motoren3 (→ MOTOREN) · c2/d
 **À poser avec : la migration 20261223020000** (fonction `planspiel_motoren_lesen_1223`, lecture seule, direction, des comptes seulement ; inverse fournie). Sans elle : « nicht gelesen » pour Vorschläge, réglages changés, cas résolus et règle par Bereich ; le reste marche.
 
 Contient c2/direkt-lauf-1223 @ 543ad47001c et c2/direkt-rest-1223 @ 08abb09be6a (pour `gern`).
-Tests : dossier `planspielFassung` vert en UTC et Berlin (68, avant le dernier correctif ; le fichier motoren rejoué après : 6 sur 6), 4 sur PGlite, eslint 0, `nichts-festes` de C2-PLAN-EINSTELLEN vert. Audits statiques du dépôt liés aux migrations : 3 rouges, aucun ne nomme un fichier de ce lot (Modi/Platz ; zimmer.js et baustellenJeKonto ; REFERENZEN-20). Pas joué : la suite entière, la page à l'écran.
+Tests : dossier `planspielFassung` vert en UTC et Berlin (60 sur 60 en UTC après le dernier correctif ; Berlin joué juste avant lui), 4 sur PGlite, eslint 0, `nichts-festes` de C2-PLAN-EINSTELLEN vert. Audits statiques du dépôt liés aux migrations : 3 rouges, aucun ne nomme un fichier de ce lot (Modi/Platz ; zimmer.js et baustellenJeKonto ; REFERENZEN-20). Pas joué : la suite entière, la page à l'écran.
 
 Besoins obligatoires : WERTE et MOTORENZ seulement. Tout le reste est `gern` : s'il manque, la partie dit « nicht gelesen » et les neuf moteurs restent (vérifié en retirant chaque livraison une à une, jusqu'au Bauer `rest`).
 
@@ -21,7 +21,7 @@ SZERG est livré ici (`szenen`) ; K1 peut le lire au lieu de recalculer (2 à 3 
 ## R1, chaîne réelle : quellen, graph, faden, folgen, wochenwelt, signale, ablaeufe, eingang, einst_*, einzel, sakra, verlauf, betr et les miens, à trois dates
 22.12. (KW 52), 29.12. (KW 53) et 05.01.2027 (KW 1, sans Wochenplan) : tous finissent, sauf `stunde` (attend FILES) et `rest` (attend D1, KENN). Résultats seulement regardés pour les moteurs. Trouvé :
 1. **Phrase fausse de l'app** : une semaine sans aucun plan rend `VORSCHLAG.ueberblick` = « Diese Woche ist jede Stunde besetzt. Nichts zu tun. ». Corrigé dans mes moteurs ; à corriger à la source (simkern / `vorschlagen`, C2-KONZEPT-OPTIMUM) pour les autres lecteurs.
-2. `folgen` a échoué une fois sur sept passages (« Rechte des Profils: nicht gelesen ») : les droits n'étaient pas encore lus au départ. Je n'ai pas cherché pourquoi ; l'hôte devrait attendre les droits avant le premier passage.
+2. `folgen` a échoué une fois sur onze passages (« Rechte des Profils: nicht gelesen ») : les droits n'étaient pas encore lus au départ. Je n'ai pas cherché pourquoi ; l'hôte devrait attendre les droits avant le premier passage.
 3. Temps où l'écran est figé (Node) : quellen 1,3 s, einst_katalog 1,2 s, einst_wirkung 1,0 s, szenen 0,8 s, graph 0,4 s.
 
 ## Pour toutes les fenêtres : tables fermées à la session (42501, vu au banc en Geschäftsführung)
