@@ -91,13 +91,13 @@ describe("③ AustauschAbschnitt : la ligne « Herkunft » de l'aperçu d'import
 
   for (const [fall, zeit, tag] of FAELLE) {
     it(`${fall} → « entwurf · v1 · ${tag} »`, async () => {
-      expect(await herkunft(zeit)).toBe(`entwurf · v1 · ${tag}`);
+      expect(await herkunft(zeit)).toBe(`Entwurf · Version 1 · ${tag.split("-").reverse().join(".")}`);
     });
   }
   it("jour seul : inchangé", async () => {
-    expect(await herkunft("2026-11-20")).toBe("entwurf · v1 · 2026-11-20");
+    expect(await herkunft("2026-11-20")).toBe("Entwurf · Version 1 · 20.11.2026");
   });
   it("illisible : la date se tait", async () => {
-    expect(await herkunft("kaputt")).toBe("entwurf · v1");
+    expect(await herkunft("kaputt")).toBe("Entwurf · Version 1");
   });
 });

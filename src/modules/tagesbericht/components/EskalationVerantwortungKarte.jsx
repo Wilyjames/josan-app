@@ -19,7 +19,7 @@ import { lastZeilen, GRUND_MIN, GRUND_MAX } from "../rejeuReglage.js";
 import { verantwortungAenderung, verantwortungPlanSchritte, verantwortungErgebnis, verantwortungText, verantwortungZeilen, verantwortungFehlerText,
   verantwortungVersionZeilen, verantwortungZeile, verantwortungWort, erlaubtVon, antwortLesbar, VERANTWORTUNG_TEXT as T } from "../eskalationVerantwortung.js";
 import EskalationKetteTeil from "./EskalationKetteTeil.jsx";
-import { zwillingRechnen } from "../../zwillingRechner/rejeuRechner.js";
+import { zwillingRechnen } from "../../zwillingRechner/rejeuRechner.js"; import { tiefZu } from "../../../lib/planspielRecht1223.js"; import NurAnsehen from "../../zwillingRegler/NurAnsehen.jsx";
 
 const ruhe = () => new Promise((r) => { setTimeout(r, 0); });
 async function stueckweise(gen, weiter) {
@@ -36,7 +36,7 @@ export default function EskalationVerantwortungKarte({ modelle = [], funktionen 
   const [offen, setOffen] = useState(() => !!start);
   const [verlauf, setVerlauf] = useState(() => (start ? start.verlauf : undefined));   // undefined : pas lu ; null : nicht gelesen
   const [antwort, setAntwort] = useState(() => (start ? start.antwort : undefined));
-  const [gesperrt, setGesperrt] = useState(null);
+  const [gesperrt, setGesperrt] = useState(null), nurSehen = tiefZu();
   const [art, setArt] = useState("verantwortung");
   const ablaeufe = (Array.isArray(modelle) ? modelle : []).filter((m) => m && m.id && !m.archiviert && !m.archiviert_am);
   const [ablaufId, setAblaufId] = useState(() => (ablaeufe[0] || {}).id || "");
@@ -214,7 +214,7 @@ export default function EskalationVerantwortungKarte({ modelle = [], funktionen 
                     onChange={(e) => setGrund(e.target.value)} data-verantwortung-grund="" /></label>
                 {!grundOk ? <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }}>{tt(T.grund_fehlt)}</p> : null}
                 <div style={S.knoepfe}>
-                  {gesperrt ? null : <button type="button" className="tb-knopf-prim" style={S.gross} data-verantwortung-geste="uebernehmen" disabled={!simAktuell || !grundOk || laeuft || motorFehlt} title={uebGrund} onClick={uebernehmen}>{tt("Übernehmen")}</button>}
+                  {gesperrt || nurSehen ? <NurAnsehen klasse="tb-hinweis" /> : <button type="button" className="tb-knopf-prim" style={S.gross} data-verantwortung-geste="uebernehmen" disabled={!simAktuell || !grundOk || laeuft || motorFehlt} title={uebGrund} onClick={uebernehmen}>{tt("Übernehmen")}</button>}
                   <button type="button" className="tb-knopf" style={S.gross} data-verantwortung-geste="verwerfen" disabled={laeuft} onClick={verwerfen}>{tt("Verwerfen")}</button>
                 </div>
               </div>
@@ -226,7 +226,7 @@ export default function EskalationVerantwortungKarte({ modelle = [], funktionen 
                   {vZeilen.slice(0, 10).map((v) => (
                     <li key={v.version} style={S.versionZeile} data-verantwortung-version={v.version}>
                       <span style={{ ...S.text, flex: "1 1 220px", minWidth: 0 }}>{v.version} · {tt(v.art)} · {v.text}{v.grund ? ` — ${v.grund}` : ""}</span>
-                      {v.kannZurueck && !gesperrt && !motorFehlt ? <button type="button" className="tb-knopf" style={{ ...S.gross, flex: "0 1 auto" }} data-verantwortung-geste="zuruecksetzen"
+                      {v.kannZurueck && !gesperrt && !nurSehen && !motorFehlt ? <button type="button" className="tb-knopf" style={{ ...S.gross, flex: "0 1 auto" }} data-verantwortung-geste="zuruecksetzen"
                         disabled={laeuft} onClick={() => zuruecksetzen(v.version)}>{tt("Zurücksetzen")}</button> : null}
                     </li>
                   ))}

@@ -9,4 +9,6 @@ export const MA3_FADEN_ZEILEN = Object.freeze([
   "        <span className=\"mx-txt\">{m.sprache && m.sprache.id ? <SpracheInhalt m={m} tt={tt} /> : m.zurueckgezogen ? tt(\"Gelöscht\") : <NachrichtText text={m.text} tt={tt} />}</span>{!zu && onKarte && (m.umfrageId || m.terminId) ? <button type=\"button\" className=\"mx-btn line sm\" data-anker=\"ma-team-b1.karte-antworten\" onClick={onKarte}>{tt(m.umfrageId ? \"Abstimmen\" : \"Zusagen\")}</button> : null}",
   "          return <TeamFilNachricht key={m.id} m={m} mine={mine} zu={gesperrt || !!m.zurueckgezogen} rk={rk} tt={tt} spr={spr} onOpen={setVorschau} onKarte={onVoll} />;",
   "            {!gesperrt && <small>{tt(\"Schreib unten die erste Nachricht\") + (titel ? \" an \" + titel : \"\") + (/\\.$/.test(titel || \"\") ? \"\" : \".\")}</small>}</div>}",
+  "import { memo, useEffect, useRef, useState } from \"react\"; import { abteilungWofuer } from \"../ma-design/infoSatz.js\";",
+  "        <span className=\"mx-tx\"><b>{titel}</b><small>{art === \"abteilung\" ? tt(abteilungWofuer(abteilung && abteilung.id)) : art === \"direkt\" ? [tt(\"Privat\"), schicht && schicht.baustelle].filter(Boolean).join(\" · \") : tt(\"Baustellen-Chat\")}</small></span>",
 ]);

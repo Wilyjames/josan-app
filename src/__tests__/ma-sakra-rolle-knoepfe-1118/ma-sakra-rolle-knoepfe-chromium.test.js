@@ -36,7 +36,7 @@ const WURZEL = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..
 const KEY = "ze:sakra_rolle_knoepfe_aus";
 // fermés par le RÔLE dans la vue du Sakra (titres mesurés : refus du rôle ou « wird im Lohn-Monat … / liegt im LN-Management »)
 const ROLLE = ["ze-export-nachweis", "ze-export-lnw", "ze-abschluss", "ze-alle-anwesend", "ze-nach-plan", "ze-kasten-durchgefuehrt",
-  "ze-ist-freigeben", "ze-abr-oeffnen", "ze-korrektur", "ze-durch-wahl", "ze-abwesenheit", "ze-ruecknahme", "ze-abr-zurueck", "ze-abr-gesehen"];
+  "ze-ist-freigeben", "ze-abr-oeffnen", "ze-korrektur", "ze-durch-wahl", "ze-abwesenheit", "ze-ruecknahme", "ze-abr-zurueck", "ze-abr-gesehen", "ze-wo"];   // ze-wo (23.12) : les phrases qui expliquent ces boutons
 const ROLLE_TITEL = /nur Ist-Zeiten ein|im Lohn-Monat (übergeben|abgeschlossen)|liegt im LN-Management|kann eine Korrektur nicht als gesehen/;
 let server, browser;
 const fremd = [];

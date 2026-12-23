@@ -22,7 +22,7 @@ import { klartextBreit } from "../../lib/klartextBreit.js";
 import SignaturPad from "../../components/SignaturPad.jsx";
 import ZahlFeld from "../../components/ZahlFeld.jsx";
 import { auditFix1208An } from "./auditFix1208.js";   // AUDIT 08.12 (C4, clé fuhrpark:audit_fix_1208)
-import { fuehrerscheinSperrGrund, fuehrerscheinSperreHinweis } from "./logic.js";
+import { fuehrerscheinSperrGrund, fuehrerscheinSperreHinweis } from "./logic.js"; import FsEintragen1223 from "./components/FsEintragen1223.jsx";
 import { laufendePeriodeDesFahrers, fuehrerscheinStatus, fuehrerscheinSperre, letztesProtokoll, tuevSperrGrund, protokollFehler, protokollZuordnungMeldung } from "./logic.js";
 import { uebernahmeStatusSperre, rueckgabeFremdSperre, startArtFuer } from "./qrSperren.js";   // AUDIT 08.12 (G2, G3)
 import { protokollDatumAn, protokollZeitFehler, lokalNachIso, isoNachLokal, NACHTRAG_AB_MIN } from "./protokollZeit.js";
@@ -48,7 +48,7 @@ function Kreuz({ checked, onChange, children, name, anker }) {
   );
 }
 
-export default function JosanProtokollSheet({ fahrzeug, fp, mitarbeiter = [], wer, rolle = null, selbst = false, maVorgabe = null, toast, onClose }) {
+export default function JosanProtokollSheet({ fahrzeug, fp, mitarbeiter = [], wer, rolle = null, selbst = false, maVorgabe = null, toast, onClose, fsRolle = "" }) {
   josanStil();
   const letzte = letztesProtokoll(fp.protokolle, fahrzeug.id);
   const [art, setArt] = useState(() => startArtFuer(letzte, fahrzeug, { maId: maVorgabe && maVorgabe.id, rolle }));   // AUDIT 08.12 (G3)
@@ -147,25 +147,25 @@ export default function JosanProtokollSheet({ fahrzeug, fp, mitarbeiter = [], we
           {(statusSperre || rueckSperre) && <div className="okrow warte" data-anker="fuhrpark-protokoll-sperre">{fzI("⛔")}<span><b>{tt(statusSperre || rueckSperre)}</b></span></div>}
           {uebernahme && (ma || maName) && fuehrerscheinSperre(fs) && (auditFix1208An()
             ? (() => { const sp = fuehrerscheinSperre(fs); const g = fuehrerscheinSperrGrund(fsAkte);   // C4 (clé) : le motif et sa date, comme la feuille Fuhrpark — et quoi faire
-              return <div className="okrow warte" data-anker="jf-fuehrerschein-sperre">{fzI("🪪")}<span>{tt("Führerschein")}: <b>{tt(g ? g.wort : sp.grund)}{g && g.datum ? " " + g.datum : ""}</b> — {tt("Übernahme nicht möglich")} · {tt(fuehrerscheinSperreHinweis(sp, selbst))}</span></div>; })()
+              return <div className="okrow warte" data-anker="jf-fuehrerschein-sperre">{fzI("🪪")}<span>{tt("Führerschein")}: <b>{tt(g ? g.wort : sp.grund)}{g && g.datum ? " " + g.datum : ""}</b> — {tt("Übernahme nicht möglich")} · {tt(fuehrerscheinSperreHinweis(sp, selbst))}</span>{sp.art === "fehlt" && !selbst && fsRolle && <FsEintragen1223 fp={fp} maId={ma?.id} name={ma?.name} akte={fsAkte} drole={fsRolle} toast={toast} />}</div>; })()
             : <div className="okrow warte">{fzI("🪪")}<span>{tt("Führerschein")}: <b>{tt(fs.label)}</b> — {tt("Übernahme nicht möglich")}</span></div>)}
 
           <section className="jf-ab"><h4>1 {ABSCHNITT_1.titel}</h4>
-            {zeile(ABSCHNITT_1.datum, zeitAn ? <><DatumZeitFeld value={zeitLokal} max={isoNachLokal(new Date(offenSeit + 5 * 60000).toISOString())} onChange={(e) => setZeitLokal(e.target.value)} /><span className="hint">{tt(zeitLokal ? "Nachträglich erfasst — Erfassung und angegebene Zeit werden beide gespeichert." : "Leer = jetzt.")}</span></> : <b>{zeitText(new Date(offenSeit).toISOString())}</b>)}
-            {zeitAn && nachtrag && zeile("Begründung für die nachträgliche Erfassung", <input className="inp" value={zeitGrund} onChange={(e) => setZeitGrund(e.target.value)} />)}
-            {zeile(ABSCHNITT_1.ort, <input className="inp" value={f.uebergabeort} onChange={(e) => setze("uebergabeort", e.target.value)} />)}
-            {uebernahme && zeile(ABSCHNITT_1.rueckgabe, <DatumZeitFeld value={f.rueckgabeGeplant} onChange={(e) => setze("rueckgabeGeplant", e.target.value)} />)}
-            {zeile(uebernahme ? ABSCHNITT_1.empfaenger : ABSCHNITT_1.uebergeber, maVorgabe ? <b>{maVorgabe.name}</b> : <><input className="inp" list="jf-ma" value={maName} onChange={(e) => setMaName(e.target.value)} /><datalist id="jf-ma">{(mitarbeiter || []).map((m) => <option key={m.id} value={m.name} />)}</datalist>{clean(maName) && !ma && <span className="hint orange">{tt("Nicht in der Mitarbeiterliste — bitte einen Namen aus der Liste wählen.")}</span>}</>, "jf-ma")}
-            {zeile(uebernahme ? ABSCHNITT_1.uebergeber : "Empfangende Person", <input className="inp" value={f.uebergeber} placeholder={tt("Name")} onChange={(e) => setze("uebergeber", e.target.value)} />)}
+            {zeile(ABSCHNITT_1.datum, zeitAn ? <><DatumZeitFeld aria-label={tt(ABSCHNITT_1.datum)} value={zeitLokal} max={isoNachLokal(new Date(offenSeit + 5 * 60000).toISOString())} onChange={(e) => setZeitLokal(e.target.value)} /><span className="hint">{tt(zeitLokal ? "Nachträglich erfasst — Erfassung und angegebene Zeit werden beide gespeichert." : "Leer = jetzt.")}</span></> : <b>{zeitText(new Date(offenSeit).toISOString())}</b>)}
+            {zeitAn && nachtrag && zeile("Begründung für die nachträgliche Erfassung", <input className="inp" aria-label={tt("Begründung für die nachträgliche Erfassung")} value={zeitGrund} onChange={(e) => setZeitGrund(e.target.value)} />)}
+            {zeile(ABSCHNITT_1.ort, <input className="inp" aria-label={tt(ABSCHNITT_1.ort)} value={f.uebergabeort} onChange={(e) => setze("uebergabeort", e.target.value)} />)}
+            {uebernahme && zeile(ABSCHNITT_1.rueckgabe, <DatumZeitFeld aria-label={tt(ABSCHNITT_1.rueckgabe)} value={f.rueckgabeGeplant} onChange={(e) => setze("rueckgabeGeplant", e.target.value)} />)}
+            {zeile(uebernahme ? ABSCHNITT_1.empfaenger : ABSCHNITT_1.uebergeber, maVorgabe ? <b>{maVorgabe.name}</b> : <><input className="inp" aria-label={tt(uebernahme ? ABSCHNITT_1.empfaenger : ABSCHNITT_1.uebergeber)} list="jf-ma" value={maName} onChange={(e) => setMaName(e.target.value)} /><datalist id="jf-ma">{(mitarbeiter || []).map((m) => <option key={m.id} value={m.name} />)}</datalist>{clean(maName) && !ma && <span className="hint orange">{tt("Nicht in der Mitarbeiterliste — bitte einen Namen aus der Liste wählen.")}</span>}</>, "jf-ma")}
+            {zeile(uebernahme ? ABSCHNITT_1.uebergeber : "Empfangende Person", <input className="inp" aria-label={tt(uebernahme ? ABSCHNITT_1.uebergeber : "Empfangende Person")} value={f.uebergeber} placeholder={tt("Name")} onChange={(e) => setze("uebergeber", e.target.value)} />)}
           </section>
 
           <section className="jf-ab"><h4>2 {ABSCHNITT_2.titel}</h4>
             {zeile(ABSCHNITT_2.kennzeichen, <b className="mono">{fahrzeug.kennzeichen}</b>)}
-            {zeile(ABSCHNITT_2.modell, <input className="inp" value={f.modell} onChange={(e) => setze("modell", e.target.value)} />)}
-            {zeile(t.km, <><ZahlFeld className="inp" min="0" nachkomma={0} value={km} onChange={(e) => setKm(e.target.value)} />{letzte && Number(letzte.km) >= 0 && <span className="hint">{fzI("📍")}{tt("Zuletzt eingetragen")}: {letzte.km} km</span>}</>, "jf-km")}
-            {zeile(ABSCHNITT_2.fin, <input className="inp" value={f.fin} onChange={(e) => setze("fin", e.target.value)} />)}
+            {zeile(ABSCHNITT_2.modell, <input className="inp" aria-label={tt(ABSCHNITT_2.modell)} value={f.modell} onChange={(e) => setze("modell", e.target.value)} />)}
+            {zeile(t.km, <><ZahlFeld className="inp" aria-label={tt(t.km)} min="0" nachkomma={0} value={km} onChange={(e) => setKm(e.target.value)} />{letzte && Number(letzte.km) >= 0 && <span className="hint">{fzI("📍")}{tt("Zuletzt eingetragen")}: {letzte.km} km</span>}</>, "jf-km")}
+            {zeile(ABSCHNITT_2.fin, <input className="inp" aria-label={tt(ABSCHNITT_2.fin)} value={f.fin} onChange={(e) => setze("fin", e.target.value)} />)}
             {zeile(ABSCHNITT_2.tank, <div className="jf-reihe" role="radiogroup" aria-label={ABSCHNITT_2.tank}>{TANK_KRANZ.map(([v, l]) => <label key={v} className="jf-kreuz"><input type="radio" name="jf-tank" checked={tank === v} onChange={() => setTank(v)} /><span>{l}</span></label>)}</div>, "jf-tank")}
-            {zeile(ABSCHNITT_2.schluessel, <ZahlFeld className="inp jf-kurz" min="0" nachkomma={0} value={f.schluesselAnzahl} onChange={(e) => setze("schluesselAnzahl", e.target.value)} />)}
+            {zeile(ABSCHNITT_2.schluessel, <ZahlFeld className="inp jf-kurz" aria-label={tt(ABSCHNITT_2.schluessel)} min="0" nachkomma={0} value={f.schluesselAnzahl} onChange={(e) => setze("schluesselAnzahl", e.target.value)} />)}
           </section>
 
           <section className="jf-ab"><h4>3 {t.zustand}</h4><p className="jf-hinweis">{ABSCHNITT_3.hinweis}</p>
@@ -182,10 +182,10 @@ export default function JosanProtokollSheet({ fahrzeug, fp, mitarbeiter = [], we
           </section>
 
           <section className="jf-ab"><h4>5 {ABSCHNITT_5.titel}</h4>
-            <textarea className="inp ta" rows={3} value={f.bemerkungen} onChange={(e) => setze("bemerkungen", e.target.value)} />
+            <textarea className="inp ta" aria-label={tt(ABSCHNITT_5.titel)} rows={3} value={f.bemerkungen} onChange={(e) => setze("bemerkungen", e.target.value)} />
             <div className="jf-reihe"><Kreuz checked={f.keineVorschaeden} onChange={(v) => setze("keineVorschaeden", v)}>{ABSCHNITT_5.keine}</Kreuz>
               <Kreuz checked={f.schaedenDokumentiert} onChange={(v) => setze("schaedenDokumentiert", v)}>{ABSCHNITT_5.dokumentiert}</Kreuz></div>
-            <div className="jf-zeile"><span className="jf-l">{tt("Schadensskizze")}</span><div className="jf-w"><SignaturPad onChange={setSkizze} height={120} /></div></div>
+            <div className="jf-zeile"><span className="jf-l">{tt("Schadensskizze")}</span><div className="jf-w"><SignaturPad onChange={setSkizze} height={120} worte={["Schäden hier einzeichnen", "eingezeichnet"]} /></div></div>
             <label className="jf-zeile" data-anker="jf-fotos"><span className="jf-l">{tt("Fotos")} <span className="hint">{fotos.length}/{FZ_FOTOS_MAX}</span></span>
               <div className="jf-w"><input className="inp" type="file" accept="image/*" multiple disabled={busy || fotos.length >= FZ_FOTOS_MAX} onChange={async (e) => { const liste = [...(e.target.files || [])]; e.target.value = ""; try { const neu = await fotosVorbereiten(liste, fotos); setFotos((a) => [...a, ...neu]); } catch (x) { setFehler(klartextBreit(tt(x.message))); } }} />
                 {fotos.length > 0 && <span className="hint">{fotos.map((x) => x.name).join(" · ")}</span>}</div></label>

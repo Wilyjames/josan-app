@@ -19,7 +19,7 @@ import { psaFuer } from "../../lib/psa.js";
 import { belegFehltSeitTagen } from "../kraftstoff/logic.js";
 import { gruppenServer } from "../chat/gruppen.js"; import { lesbarAn } from "../../lib/lesbarErledigt1215.js";
 import { lnRepository } from "../ln/repository.js";
-import { usePaletteSaatBereit } from "../ma-design/paletteSaat.js"; import { einStandAn } from "../zwillingMa/beiDir1222.js"; import { useEinStand } from "../zwillingMa/EinStand1222.jsx";
+import { zeitenAufgaben, zeitenNachSchichtAn } from "./zeitenNachSchicht1223.js"; import { usePaletteSaatBereit } from "../ma-design/paletteSaat.js"; import { einStandAn } from "../zwillingMa/beiDir1222.js"; import { useEinStand } from "../zwillingMa/EinStand1222.jsx";
 
 /** Le contact d'Einweisung du Zusatz → le mot de la ligne (« Einweisung SAS »). */
 const EINWEISUNG_ART = { einweisung_sas: "SAS", einweisung_flapo: "FLAPO" };
@@ -67,7 +67,7 @@ export function aeltesteZuerst(liste = []) {
 }
 
 export function useHeuteAufgaben({ basis = [], basisErledigt = 0, basisGelesen = false, me, name, verf, psaq = {}, anwesen = {}, heute = [],
-  mappe = null, istSakra = false, jetzt, onTab, onSchicht, onProfil, onAushaenge, sd = null, zusatzFuer = null, nurLesen = false, onTeamGruppe = null }) {
+  mappe = null, istSakra = false, jetzt, onTab, onSchicht, onProfil, onAushaenge, sd = null, zusatzFuer = null, nurLesen = false, onTeamGruppe = null, ist = null }) {
   const zeit = jetzt || new Date();
   const kf = useKraftstoff(me);
   const leser = useMemo(() => ({ istDispo: false, istSakra: !!istSakra, id: (me && me.id) || null, name: (me && me.name) || name || "" }), [me, istSakra, name]);
@@ -99,7 +99,8 @@ export function useHeuteAufgaben({ basis = [], basisErledigt = 0, basisGelesen =
     const hinten = basis.filter((z) => z && z.id !== "unterschreiben");
     const L = [...vorne]; let done = basisErledigt;
     const vorBeginn = (s) => { if (s.vortag) return false; const m = /^(\d{1,2}):(\d{2})/.exec(s.von || ""); return m ? zeit.getHours() * 60 + zeit.getMinutes() < +m[1] * 60 + +m[2] : true; };
-    const schicht = [], einweisungen = [];
+    const zs = zeitenNachSchichtAn() ? zeitenAufgaben({ heute, ist, zeit, onSchicht, tt }) : null; done += zs ? zs.erledigt : 0;
+    const schicht = zs ? [...zs.zeilen] : [], einweisungen = [];
     for (const ms of (mappe && Array.isArray(mappe.schichten) ? mappe.schichten : [])) {
       const e = ms && ms.einweisung && ms.einweisung.einweisung;
       // Une Einweisung obligatoire soldée (Nachweis erhalten) est le geste du jour déjà fait (« ✓ 1 heute erledigt »).
@@ -170,7 +171,7 @@ export function useHeuteAufgaben({ basis = [], basisErledigt = 0, basisGelesen =
       sub: tt("Nächste 3 Wochen · im Profil"), due: "kein Termin", tuer: onProfil ? () => onProfil("ma-verfuegbarkeit") : null });
     return { liste: aeltesteZuerst(L), erledigt: done };
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [basis, basisErledigt, kf.anfragen, fgQ.data, gruppenQ.data, nurLesen, verf, psaq, anwesen, heute, mappe, aushaengeOffen, name, me, sd, zusatzFuer]);
+  }, [basis, basisErledigt, kf.anfragen, fgQ.data, gruppenQ.data, nurLesen, verf, psaq, anwesen, heute, mappe, aushaengeOffen, name, me, sd, zusatzFuer, ist]);
   // PLAN 22.12 (AU-4.2c, planspiel:plan_konzept_1222) : « bei dir » se compte UNE fois, pour Heute et pour « Mein digitaler Zwilling ». AUS : ein = null.
   const ein = useEinStand({ an: einStandAn() && !nurLesen, aufgaben: liste, gelesen, person: (me && me.id) || "", zeit, tueren: { chat: onTab ? () => onTab("chat") : null, profil: onProfil } });
   if (ein) return { liste: ein.zeilen.map((z) => ({ ...z, id: `${z.id}-ein` })), erledigt, gelesen: gelesen && ein.bereit };   // « -ein » : la carte du même sujet reste à côté, la ligne aussi, sinon les deux nombres divergent

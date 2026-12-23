@@ -29,7 +29,7 @@
 //  vrac) et `rueckgabeEntscheiden` (la seule porte qui décharge un homme du
 //  matériel qu'il porte).
 // ============================================================
-import { sGet, sSet as sSetRoh, DEMO, seriellesRepository, istTeamModus, ausstandEintrag, versionVergessen } from "../../lib/storage.js"; import { uebergabeTuerAn, uebergabeTuerSenden } from "./uebergabeTuer.js"; import { rueckgabeTuerSenden, mitGesendeten, gesendetAufraeumen, nichtGesendetIds, ohneUngesendete, ausstehendMerken, ausstehendMeldungSetzen, rueckgabeNachSendenSetzen } from "./rueckgabeTuer.js"; rueckgabeNachSendenSetzen(async (m) => { if (m && m.verlauf) await logEreignis(m.verlauf); if (m && m.notiz) materialMelden(rgPruefungGlocke(m.notiz)); });   // K1-MATERIAL-FIX 31.10 (Teil A) : la Rückgabe du MA par sa porte étroite ; Deploy L4 : une Rückgabe en attente de réseau ne s'annonce qu'une fois envoyée
+import { sGet, sSet as sSetRoh, DEMO, seriellesRepository, istTeamModus, ausstandEintrag, versionVergessen } from "../../lib/storage.js"; import { uebergabeTuerAn, uebergabeTuerSenden } from "./uebergabeTuer.js"; import { rueckgabeTuerSenden, mitGesendeten, gesendetAufraeumen, nichtGesendetIds, ohneUngesendete, mitWartenden, ausstehendMerken, ausstehendMeldungSetzen, rueckgabeNachSendenSetzen } from "./rueckgabeTuer.js"; rueckgabeNachSendenSetzen(async (m) => { if (m && m.verlauf) await logEreignis(m.verlauf); if (m && m.notiz) materialMelden(rgPruefungGlocke(m.notiz)); });   // K1-MATERIAL-FIX 31.10 (Teil A) : la Rückgabe du MA par sa porte étroite ; Deploy L4 : une Rückgabe en attente de réseau ne s'annonce qu'une fois envoyée
 import { entwurfVeraltet } from "./entwurfVeraltet.js";   // MT-05 · P064-02, sous clé AUS
 import { bestandStrengFehler } from "./bestandStreng.js"; import { torWache } from "../../lib/torwache.js"; import "./schreibZeile.js"; import "./stueckJuge.js";   // K1-UMZUG-U4 : state:material meldet sich beim KERN an (Schalter schreib_zeile.material, Standard AUS)
 import { queryClient } from "../../data/queryClient.js"; import { readFromKarte as verwCKarte } from "../../data/backendFlag.js";   // PR-verw-c-01 (12.11) : interrupteur material.fiche_fassung (fin du fichier)
@@ -326,14 +326,14 @@ const kv = {
     //
     //
     //
-    const S = norm(await sGet(MATERIAL_KEY, null));
+    const roh = await sGet(MATERIAL_KEY, null); const S = norm(roh);
     if (!ausstandEintrag(MATERIAL_KEY)) gesendetAufraeumen(S.rueckgaben); const neu = { ...S, rueckgaben: mitGesendeten(S.rueckgaben) };   // K1-MATERIAL-FIX : un état garé ne connaît pas ce que la porte étroite a déjà remis — on l'ajoute, sans rien remplacer
     // 01.10.2026 · DÉCISION 38 — APRÈS l'écriture, jamais avant : chaque fiche
     // consommable reçoit le solde de ses Verbrauch confirmés, pour que les
     // écrans qui n'ont que les `bewegungen` comptent « draußen » comme la
     // porte (`verbrauchsart.js#inventarMitVerbrauch`). Le magasin n'en garde
     // rien.
-    return { ...neu, inventar: inventarMitVerbrauch(mitLeseStand(neu.inventar), neu.verbrauch) };   // PR-verw-c-01 (11.11, fin du fichier) : l'empreinte de lecture `_fp`, jamais persistée
+    return { ...neu, inventar: inventarMitVerbrauch(mitLeseStand(neu.inventar), neu.verbrauch), ohneStand: roh == null };   // A4 (23.12) `ohneStand` : nur der Grundkatalog, kein gespeicherter Stand (fehlt er NACH einem Lesefehler, ist das Lager nicht gelesen) · PR-verw-c-01 (11.11, fin du fichier) : l'empreinte de lecture `_fp`, jamais persistée
   },
 
   /** ============================================================
@@ -1253,7 +1253,7 @@ const kv = {
    *  refus, ou réception partielle documentée ». Le refus et le reliquat d'une
    *  réception partielle REVIENNENT au Lager par un mouvement compensatoire ;
    *  l'écriture d'origine reste, marquée — un statut ne disparaît pas. */
-  async uebergabeBestaetigen(id, maName, { zustand, notiz, annahme = "voll", mengeErhalten, maengel, fotoId, fotoName, restFehlt = false } = {}) {
+  async uebergabeBestaetigen(id, maName, { zustand, notiz, annahme = "voll", mengeErhalten, maengel, fotoId, fotoName, restFehlt = false, am = null } = {}) {
     if (!["voll", "teilweise", "abgelehnt"].includes(annahme)) throw new Error("Unbekannte Annahme");
     const S = norm(await sGet(MATERIAL_KEY, null));
     const alt = S.bewegungen.find((b) => b.id === id);
@@ -1268,7 +1268,7 @@ const kv = {
     const draussen = uebergabeUnterwegsMenge(alt, S.bewegungen);   if (schalterAn(UEBERGABE_NUR_EMPFAENGER) && clean(alt.empfaenger) && normName(maName) !== normName(alt.empfaenger)) throw new Error("Diese Übergabe ist nicht für dich");   // audit ba-16 MA-02 : seul le DESTINATAIRE répond (AUS par défaut, docs/schalter/material-uebergabe-nur-empfaenger.md)
     if (!(draussen > 0))
       throw new Error("Das Material dieser Übergabe ist bereits zurück im Lager — nichts mehr zu bestätigen");
-    const ts = new Date().toISOString();
+    const ts = am || new Date().toISOString();   // MA-TELEFON 23.12 : l'heure du geste, si la réponse a attendu le réseau
     const gesamt = zahl(alt.menge);
     const erhalten = annahme === "voll" ? gesamt
       : annahme === "abgelehnt" ? 0
@@ -1882,7 +1882,7 @@ const kv = {
     if (!(m > 0)) throw new Error("Menge muss größer 0 sein");
     const offen = meinMaterial(S.inventar, S.bewegungen, maName)
       .find((x) => x.artikelId === artikelId && normName(x.baustelle) === normName(baustelle));
-    const pending = offeneRueckgabeMenge(ohneUngesendete(mitGesendeten(S.rueckgaben), nichtGesendetIds(ausstandEintrag(MATERIAL_KEY))), { artikelId, baustelle, maId, maName });   // K1-MATERIAL-FIX : + ce que CE poste a déjà remis par la porte étroite ; -2 : moins ce qui n'est que garé (le MA la redonne)
+    const pending = offeneRueckgabeMenge(mitWartenden(ohneUngesendete(mitGesendeten(S.rueckgaben), nichtGesendetIds(ausstandEintrag(MATERIAL_KEY)))), { artikelId, baustelle, maId, maName });   // K1-MATERIAL-FIX : + ce que CE poste a déjà remis par la porte étroite ; -2 : moins ce qui n'est que garé (le MA la redonne)
     { const f = stueckRestFehler(artikel, m, offen ? Math.max(0, offen.menge - pending) : 0); if (f) throw new Error(f); }   // P004-01 : une pièce se rend entière (une longueur garde ses décimales) — §17.22 : juge de FAMILLE ; verdict A …2zfy : le reste exact d'une ancienne demi-pièce rentre
     if (!clean(baustelle)) throw new Error("Baustelle wählen");
     if (!clean(maName)) throw new Error("Mitarbeiter fehlt");

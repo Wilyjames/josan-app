@@ -109,8 +109,8 @@ describe("§F · « ✕ Ablehnen & benachrichtigen » — la question avant le r
 
   it("② la garde « ouvrir avant de juger » passe AVANT la boîte", () => {
     const t = b();
-    expect(t.indexOf("if (mussOeffnen(e))")).toBeGreaterThan(-1);
-    expect(t.indexOf("if (mussOeffnen(e))")).toBeLessThan(t.indexOf("await frage({"));
+    expect(t.indexOf("if (mussOeffnen(e)")).toBeGreaterThan(-1);
+    expect(t.indexOf("if (mussOeffnen(e)")).toBeLessThan(t.indexOf("await frage({"));
   });
 
   it("③ la note DÉJÀ écrite est rappelée ; sinon la boîte la demande (Pflicht)", () => {
@@ -136,7 +136,7 @@ describe("§F · « ✕ Ablehnen & benachrichtigen » — la question avant le r
 
   it("⑤ PAS de mot d'irréversibilité — le Sakra corrige et redépose", () => {
     expect(b()).not.toMatch(IRREVERSIBLE);
-    expect(b()).toContain('tt("Wer den Nachweis geschickt hat, wird benachrichtigt und kann ihn korrigiert neu hochladen.")');
+    expect(b()).toContain('tt("Der Sakra wird benachrichtigt und kann den Nachweis korrigiert neu hochladen.")');
   });
 });
 
@@ -169,11 +169,12 @@ describe("§F · LN-Management — aucun chemin direct ne reste ouvert", () => {
   it("le verrou « zuerst öffnen » n'est pas retiré des boutons", () => {
     // REV-LN 1111 · P062-4 : le verrou reste EN TÊTE de `disabled` ; s'y ajoute seulement la marque « läuft » (réécrit aussi strict)
     expect(MGMT).toMatch(/<button className="btn-mini green" disabled=\{mussOeffnen\(e\) \|\| entschLaeuft === e\.key\}[\s\S]{0,220}?onClick=\{\(\) => akzeptieren\(e\)\}>/);
-    expect(MGMT).toMatch(/<button className="btn-mini red" disabled=\{mussOeffnen\(e\) \|\| entschLaeuft === e\.key\}[\s\S]{0,220}?onClick=\{\(\) => ablehnenStart\(e\)\}>/);
+    // A2-TERRAIN 23.12 : une pièce qui ne s'ouvre pas laisse ablehnen, jamais annehmen (a2-terrain-1223-ln-ziel)
+    expect(MGMT).toMatch(/<button className="btn-mini red" disabled=\{\(mussOeffnen\(e\) && !nichtLesbar\(e\)\) \|\| entschLaeuft === e\.key\}[\s\S]{0,220}?onClick=\{\(\) => ablehnenStart\(e\)\}>/);
   });
 
   it("et les deux boutons disent le motif du verrou", () => {
-    expect(MGMT.split('title={mussOeffnen(e) ? tt("zuerst öffnen") : ""}').length - 1).toBe(2);
+    expect(MGMT.split(/title=\{mussOeffnen\(e\)(?: && !nichtLesbar\(e\))? \? tt\("zuerst öffnen"\) : ""\}/).length - 1).toBe(2);
   });
 });
 

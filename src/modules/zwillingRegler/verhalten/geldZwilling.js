@@ -145,18 +145,15 @@ export function kostenBefund({ posten = [], einsaetze = [], heute = "", von = ""
     };
   }));
   const gem = liste.reduce((s, x) => s + x.gem, 0), prog = liste.reduce((s, x) => s + (x.prog || 0), 0);
-  // C2 23.12 : keine Baustelle mit Prognose = « noch nicht möglich », kein falsches « 0 € » (dieselben Worte wie fzKostenBefund)
-  const geplant = liste.filter((x) => x.pt > 0), mitProg = geplant.filter((x) => x.prog != null).length, ohneProg = geplant.length > 0 && !mitProg;
-  const teilProg = mitProg > 0 && mitProg < geplant.length ? ` (${mitProg} von ${geplant.length} Baustellen)` : "";
   return {
-    titel: auffaellig ? `${auffaellig} Baustelle${auffaellig === 1 ? "" : "n"} mit auffälligen Kosten` : `Kosten je Baustelle: ${eur0(gem)} gemessen, ${ohneProg ? "Prognose noch nicht möglich" : `${eur0(prog)} vorhergesagt${teilProg}`}`,
+    titel: auffaellig ? `${auffaellig} Baustelle${auffaellig === 1 ? "" : "n"} mit auffälligen Kosten` : `Kosten je Baustelle: ${eur0(gem)} gemessen, ${eur0(prog)} vorhergesagt`,
     ruhig: !liste.length,
     ruhigText: "Keine Kosten mit Baustelle gemessen und kein Einsatztag geplant",
     ruhigSub: "Sobald eine Position eine Baustelle nennt, erscheint hier ihre Prognose.",
     sub: `Gemessen ${kurz(von)}–${kurz(heute)} (${quelle}). Prognose aus den gemessenen Kosten je Einsatztag × den geplanten Einsatztagen der nächsten 8 Wochen.`,
     zahlen: [
       { n: eur0(gem), text: "gemessen", ton: "info" },
-      { n: ohneProg ? "–" : eur0(prog), text: ohneProg ? "Prognose 8 Wochen — nicht gemessen" : `Prognose 8 Wochen${teilProg}`, ton: "info" },
+      { n: eur0(prog), text: "Prognose 8 Wochen", ton: "info" },
       { n: auffaellig, text: "auffällig", ton: auffaellig ? "rot" : "ok" },
     ],
     zeilen,
@@ -184,7 +181,7 @@ export function mitSummeOhneTag(z) {
 }
 
 export function wirtschaftBefund({ zeilen = [], einsaetze = [], heute = "", von = "", bis = "", ohneLohn = false } = {}) {
-  const ende = bis && bis < heute ? bis : heute;
+  const ende = bis && bis < heute ? bis : heute, stand = ende < heute ? `bis ${kurz(ende)}` : "bis heute";   // le tableau de la Rentabilität dit « mit Plan » : deux montants, deux noms
   const { mess, plan } = einsatzTage(einsaetze, { von, bis: ende, heute });
   let minus = 0, gemGewinn = 0, progGewinn = 0;
   const rows = (Array.isArray(zeilen) ? zeilen : []).filter((z) => z && z.baustelle && z.baustelle !== "—").map((z) => {
@@ -204,7 +201,7 @@ export function wirtschaftBefund({ zeilen = [], einsaetze = [], heute = "", von 
     else grund = pt ? "Keine Prognose" : "Kein Einsatztag geplant";
     return {
       key: b, _w: Math.abs(prog || 0), tag: String(pt), klein: pt === 1 ? "Tag geplant" : "Tage geplant", wer: b,
-      was: erloes > 0 ? `gemessen: ${eur0(erloes - kosten)} · Marge ${prozent(((erloes - kosten) / erloes) * 100)}` : `gemessen: Kosten ${eur0(kosten)}, kein Erlös`,
+      was: erloes > 0 ? `${stand}: ${eur0(erloes - kosten)} · Marge ${prozent(((erloes - kosten) / erloes) * 100)}` : `${stand}: Kosten ${eur0(kosten)}, kein Erlös`,
       grund, ton,
       warum: [
         `Gemessen bis ${kurz(ende)}: ${mt} Einsatztag${mt === 1 ? "" : "e"}, Erlös ${eur0(erloes)}, Kosten ${eur0(kosten)}.`,
@@ -218,9 +215,9 @@ export function wirtschaftBefund({ zeilen = [], einsaetze = [], heute = "", von 
     titel: minus ? `${minus} Baustelle${minus === 1 ? "" : "n"} laut Prognose im Minus` : `Prognose der nächsten 8 Wochen: ${eur0(progGewinn)} Gewinn`,
     ruhig: !rows.length,
     ruhigText: "Keine Baustelle mit Aktivität im gewählten Zeitraum",
-    sub: `Gemessen im gewählten Zeitraum bis heute. Prognose aus Erlös und Kosten je gemessenem Einsatztag × den geplanten Einsatztagen der nächsten 8 Wochen.${ohneLohn ? " Ohne Lohnkosten — dieses Profil sieht sie nicht." : ""}`,
+    sub: `Gemessen im gewählten Zeitraum ${stand}, ohne die Schichten danach. Prognose aus Erlös und Kosten je gemessenem Einsatztag × den geplanten Einsatztagen der nächsten 8 Wochen.${ohneLohn ? " Ohne Lohnkosten — dieses Profil sieht sie nicht." : ""}`,
     zahlen: [
-      { n: eur0(gemGewinn), text: "Gewinn gemessen", ton: gemGewinn < 0 ? "rot" : "info" },
+      { n: eur0(gemGewinn), text: `Gewinn ${stand}`, ton: gemGewinn < 0 ? "rot" : "info" },
       { n: eur0(progGewinn), text: "Prognose 8 Wochen", ton: progGewinn < 0 ? "rot" : "info" },
       { n: minus, text: "Prognose im Minus", ton: minus ? "rot" : "ok" },
     ],

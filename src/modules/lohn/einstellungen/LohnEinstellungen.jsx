@@ -41,7 +41,7 @@ export default function LohnEinstellungen({ sd, konfig = null, einsaetze = [], i
   const versionen = useMemo(() => (Array.isArray(versionenQ.data) ? versionenQ.data : []), [versionenQ.data]);
   const abschluesse = abschlussQ.data || {};
   const ersterOffen = ersterOffenerMonat(abschluesse);
-  const monat = ersterOffen || heuteIso().slice(0, 7);
+  const monat = heuteIso().slice(0, 7);   // A5 (23.12) : « Wert, der HEUTE gilt ». Le premier mois ouvert reste la borne d'un changement (min, gueltigAb), pas le mois montré : sans clôture il était un an en arrière et un réglage en vigueur se lisait « Standard »
   const gefallen = !!useLeseFehler([LOHN_EINSTELLUNGEN_KEY]) || versionenQ.isError; const gelesen = !gefallen && versionenQ.data !== undefined;   // 23.12 : « Standard » ne se dit que si les versions ont été LUES
   const darf = darfLohnEinstellungen(drole) && gelesen;
   const [nurGeaendert, setNurGeaendert] = useState(false);
@@ -61,7 +61,7 @@ export default function LohnEinstellungen({ sd, konfig = null, einsaetze = [], i
   const naechste = versionen.filter((v) => v.gueltigAb > monat).map((v) => v.gueltigAb).sort()[0] || null;
 
   const eingabeSchluessel = (e) => JSON.stringify([e.schluessel, form.wert, form.gueltigAb]);
-  const oeffnen = (e, modus) => { setOffen(offen && offen.id === e.id && offen.modus === modus ? null : { id: e.id, modus }); setForm({ wert: "", gueltigAb: ersterOffen || "", grund: "", bestaetigt: false }); setVorschau(null); };
+  const oeffnen = (e, modus) => { setOffen(offen && offen.id === e.id && offen.modus === modus ? null : { id: e.id, modus }); setForm({ wert: "", gueltigAb: ersterOffen ? monat : "", grund: "", bestaetigt: false }); setVorschau(null); };   // A5 (23.12, COORD4) : le mois en cours est proposé ; reculer jusqu'au premier mois ouvert reste un choix
 
   const vorschauRechnen = (e) => {
     const p = versionPruefen({ schluessel: e.schluessel, wert: form.wert, gueltigAb: form.gueltigAb, grund: form.grund || "—", bestaetigt: e.bestaetigen ? form.bestaetigt : false }, { versionen, abschluesse, ersterOffen });

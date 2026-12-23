@@ -206,7 +206,7 @@ function TeamMaB1Innen({ data, name, me, antraege: hostAntraege = null, msgs = [
 ausBlatt.current = z.art === "formular" && !!einreichen;   /* A2-ma-20 */     if (z.art === "formular") { if (einreichen) einreichen(z.formular); return; }
     zurAbteilung(z);
   }, [nurLesen, einreichen, zurAbteilung]);
-  const blattEl = blatt && !nurLesen ? <MaC2EinreichenBlatt nurLesen={nurLesen} onClose={() => setBlatt(false)} onWahl={wahl} plan={{ data, name, maId: (me && me.id) || "" }} /> : null;
+  const blattEl = blatt && !nurLesen ? <MaC2EinreichenBlatt nurLesen={nurLesen} onClose={() => setBlatt(false)} onWahl={wahl} plan={{ data, name, maId: (me && me.id) || "" }} start={blatt === "unfall" ? "unfall" : "menu"} /> : null;
   const neuEl = neuBlatt && !nurLesen ? <NeuNachrichtBlatt zeilen={zeilen} onClose={() => setNeuBlatt(false)} onWahl={(z) => { setNeuBlatt(false); oeffne(z); }} /> : null;
   // FIX-TEAM 09.11 (A 01:32Z, finesse bureau) : au bureau, Für dich / Gesendet gardent le fil ouvert dans le volet droit
   const filOffen = !!aktiv && (ansicht === "fil" || (breit && (ansicht === "todo" || ansicht === "sent")));
@@ -249,7 +249,7 @@ ausBlatt.current = z.art === "formular" && !!einreichen;   /* A2-ma-20 */     if
     <TeamChats zeilen={zeilen} mitteilungen={mitteilungsListe} tab={ansicht === "bell" ? "bell" : ansicht === "archiv" ? "archive" : "list"} zahlen={kopf.zahlen} held={pz ? held : heldMitFuerDich(held, fd.daten)} nurLesen={nurLesen}
       pushAus={push.pushAus} onEinschalten={push.onEinschalten} onSpaeter={push.onSpaeter}
       onOeffne={oeffne} onTab={tab} onCheckin={checkin} onNeu={neu} vb={vb}
-      onAntraege={antraege} breit={breit} rechts={fil || dispo || unterEl} antraegeOffen={(offeneAntraege(hostAntraege, { id: me && me.id, name }) || []).length} />
+      onAntraege={antraege} einreichen={einreichen} onBlatt={setBlatt} breit={breit} rechts={fil || dispo || unterEl} antraegeOffen={(offeneAntraege(hostAntraege, { id: me && me.id, name }) || []).length} />
     {blattEl}{neuEl}
   </>);
 }

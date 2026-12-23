@@ -22,7 +22,7 @@ function Kachel({ label, wert, unter, testid, status }) {
   );
 }
 
-export default function TrackerCockpit({ projekt = {}, stand, onLos = null, bloecke = [], onErfassen = null }) {
+export default function TrackerCockpit({ projekt = {}, stand, onLos = null, bloecke = [] }) {
   if (!stand) return <div className="hint" data-testid="tracker-cockpit-leer">{tt("Noch keine Tracker-Daten (kein LV importiert).")}</div>;
   const c = stand.cockpit;
   const ag = clean(projekt.vertrag && projekt.vertrag.auftraggeber) || tt("Auftraggeber");
@@ -53,7 +53,7 @@ export default function TrackerCockpit({ projekt = {}, stand, onLos = null, bloe
         })}
       </div>
       <TrackerKurve monate={stand.monate} lose={stand.lose} projektLose={lose} />
-      <TrackerLoseVergleich projekt={projekt} stand={stand} bloecke={bloecke} onErfassen={onErfassen} />
+      <TrackerLoseVergleich projekt={projekt} stand={stand} bloecke={bloecke} />
     </div>
   );
 }

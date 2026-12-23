@@ -411,7 +411,7 @@ describe("L16 · II — reparations gardees dans legacy/App.jsx et AuthGate.jsx"
   });
 
   it("A#53 — le bandeau Geld passe par wochenEinnahmen, avec le lundi", () => {
-    expect(APP).toContain("const rech=wochenEinnahmen({fin:normFin(fin),rechnreg:regBez,anrs,montag:revDate(week.monday)});");
+    expect(APP).toContain("const rech=wochenEinnahmen({fin:normFin(fin),rechnreg,anrs,montag:revDate(week.monday)});");
     expect(APP).not.toContain("const rech=(normFin(fin).rechnungen||[]).filter(r=>r.anr&&anrs.has(clean(r.anr))).reduce((s,r)=>s+(+r.betrag||0),0);");
   });
 

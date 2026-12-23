@@ -393,6 +393,7 @@ export function mieteKennzahlen(liste, heute, endeVon = () => "") {
   return k;
 }
 const deTag = (tag) => { const t = mieteTag(tag); return t ? `${t.slice(8, 10)}.${t.slice(5, 7)}.${t.slice(0, 4)}` : ""; };
+const dePreis = (n) => (n == null || n === "" ? "" : deZahl(n));   // A6 23.12. : ein fehlender Preis ist leer, nicht 0,00
 const deZahl = (n) => rund(n).toFixed(2).replace(".", ",");
 /** relecture C11 (b) — la Menge à l'allemande : « 2,5 », pas « 2.5 » (Excel
  *  allemand lirait « 2.5 » comme une date ou un texte). */
@@ -408,13 +409,13 @@ export const csvText = (v) => { const s = v == null ? "" : String(v); return /^[
 export function mieteCsv(liste, { heute = "", monat = "", endeVon = () => "" } = {}) {
   // relecture C13 : « Notiz » et « Notiz zur Rückgabe » étaient saisies et ne sortaient nulle part.
   const kopf = ["Bezeichnung", "Menge", "Vermieter", "Kontakt", "Baustelle", "Mietschein", "Notiz", "Beginn", "Rückgabe geplant",
-    "Rückgabe", "Bestätigt von", "Notiz zur Rückgabe", "Tage", "Preisart", MIETE_PREIS_FELD.tag, MIETE_PREIS_FELD.pauschal, "Nebenkosten", "Kaution", monat ? `Kosten ${monat}` : "Kosten gesamt", "Status"];
+    "Rückgabe", "Bestätigt von", "Notiz zur Rückgabe", "Tage", "Preisart", MIETE_PREIS_FELD.tag, MIETE_PREIS_FELD.pauschal, "Nebenkosten", "Kaution", monat ? `Kosten ${monat.split("-").reverse().join(".")}` : "Kosten gesamt", "Status"];
   const zeilen = [kopf.map((f) => csvFeld(f)).join(";")];
   for (const m of liste || []) {
     const k = mietKosten(m, heute);
     zeilen.push([csvText(m.bezeichnung), deMenge(m.menge), csvText(m.vermieter && m.vermieter.name), csvText(m.vermieter && m.vermieter.kontakt), csvText(m.baustelle),
       csvText(m.vertragNr), csvText(m.notiz), deTag(m.beginn), deTag(m.rueckgabeGeplant), deTag(m.rueckgabeIst), csvText(m.rueckgabeVon), csvText(m.rueckgabeNotiz),
-      k.tage, MIETE_PREIS_WORT[m.preisArt] || "", m.preisArt === "pauschal" ? "" : deZahl(m.preis), m.preisArt === "pauschal" ? deZahl(m.preis) : "", deZahl(k.neben), deZahl(k.kaution),
+      k.tage, MIETE_PREIS_WORT[m.preisArt] || "", m.preisArt === "pauschal" ? "" : dePreis(m.preis), m.preisArt === "pauschal" ? dePreis(m.preis) : "", deZahl(k.neben), deZahl(k.kaution),
       deZahl(zeilenKosten(m, heute, monat)),
       istArchiviert(m) ? MIETE_ARCHIV_WORT[m.archiv.art] || "Archiviert" : MIETE_STATUS_WORT[mieteStatus(m, heute, endeVon(m.baustelle))]]
       .map((f) => csvFeld(f)).join(";"));

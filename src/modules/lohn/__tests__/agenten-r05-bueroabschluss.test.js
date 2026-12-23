@@ -116,7 +116,7 @@ describe("R05 A1 — qui ferme la paie du Buero, et qui se voit refuser", () => 
   // passait de role. La preuve se joue desormais sur le COMPORTEMENT.
   it("monatSchliessen refuse un profil non autorise, comme le verrou du mois", async () => {
     await expect(bueroRepository.monatSchliessen(MONAT, "Material", "material"))
-      .rejects.toThrow(/schliessen einen Monat/);
+      .rejects.toThrow(/schließen einen Monat/);
     expect(Object.keys(await sGet(BUERO_ABSCHLUSS_KEY, {})),
       "rien ne reste derriere le refus").toEqual([]);
     const ok = await bueroRepository.monatSchliessen(MONAT, "Lohnbüro", "lohn");
@@ -131,13 +131,13 @@ describe("R05 A1 — qui ferme la paie du Buero, et qui se voit refuser", () => 
   it("la surcharge de la matrice vaut pour le Buero comme pour le mois", async () => {
     const ohneLohn = { abschluss: ["master", "chefin"] };
     await expect(bueroRepository.monatSchliessen(MONAT, "Lohnbüro", "lohn", ohneLohn))
-      .rejects.toThrow(/Administrator, Geschäftsführung schliessen einen Monat/);
+      .rejects.toThrow(/Administrator, Geschäftsführung schließen einen Monat/);
     const mitVerwaltung = { abschluss: ["master", "chefin", "verwaltung"] };
     const zu = await bueroRepository.monatSchliessen(MONAT, "Verwaltung", "verwaltung", mitVerwaltung);
     expect(zu.status).toBe("geschlossen");
     // Et la reouverture juge la meme table : on ne rouvre pas plus large qu'on ne ferme.
     await expect(bueroRepository.monatOeffnen(MONAT, "Irrtum", "Lohnbüro", "lohn", mitVerwaltung))
-      .rejects.toThrow(/schliessen einen Monat/);
+      .rejects.toThrow(/schließen einen Monat/);
   });
 
   // 03.09.2026 : le droit juge dans le depot ET s'affiche dans l'ecran. Le
@@ -155,7 +155,7 @@ describe("R05 A1 — qui ferme la paie du Buero, et qui se voit refuser", () => 
   it("MESURE VOISINE — le verrou du mois, lui, refuse un profil non autorise", async () => {
     const { abschlussRepository } = await import("../../abschluss/repository.js");
     await expect(abschlussRepository.schliessen({ monat: MONAT, akteur: "Material", rolle: "material" }))
-      .rejects.toThrow(/schliessen einen Monat/);
+      .rejects.toThrow(/schließen einen Monat/);
   });
 });
 

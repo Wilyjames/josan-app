@@ -217,7 +217,7 @@ describe("⑦ App.jsx — deux lignes", () => {
   });
   it("Notfall, Problem, Absage partent comme avant le lot : pas de Melder", () => {
     for (const art of ["notfall", "problem", "absage"])
-      expect(app, art).toContain(`maMeldungSenden(notificationsRepository,"${art}",{msgId:m.id,text:m.text})`);
+      expect(app, art).toContain(`maMeldungSenden(notificationsRepository,"${art}",{msgId:m.id,text:m.text, von: name})`);
     expect(app).not.toMatch(/melder:\{/);
   });
   // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré (App.jsx garde 22520 lignes (compte de wc -l)", () => { expect((app…).

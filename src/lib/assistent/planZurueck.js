@@ -14,7 +14,7 @@
 // ============================================================
 import { clean } from "../format.js";
 import { PLAN_AKTEUR } from "./planTuer.js"; import { planBestaetigungFuer, bildschirmZurueck } from "../../modules/assistent/planBestaetigt.js"; import { updaterZeuge, PLAN_UPDATER_REFUS } from "../../modules/assistent/planUpdaterWarten.js";   // n°1021 (même ligne : ce fichier est cité par numéro de ligne)
-import { dayDate, monthKey, monthLabel } from "../dates.js";
+import { tauschZuruecknehmen } from "./planTausch.js"; import { dayDate, monthKey, monthLabel } from "../dates.js";
 import { ersterGesperrterMonat } from "../bugs947/monatsgarde.js";
 
 const R = (code, text) => Object.freeze({ code, text });
@@ -72,6 +72,7 @@ async function hatteBestaetigt(h, r) {
 export function planZuruecknehmenTuer(h = {}) {
   return async function planZuruecknehmen(args = {}) {
     const wirf = (refus) => { const err = new Error(refus.text); err.code = refus.code; throw err; };
+    if (args && args.ergebnis && args.ergebnis.art === "tausch") return tauschZuruecknehmen(h, args);   // S2 23.12
     const von = clean(args && args.von);
     if (!von) wirf(PLAN_ZURUECK_REFUS.ohne_freigabe);
     if (typeof h.updateWeek !== "function" || typeof h.logEreignis !== "function") wirf(PLAN_ZURUECK_REFUS.ohne_tuer);

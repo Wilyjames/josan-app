@@ -13,13 +13,13 @@
 //  Banc : src/__tests__/lot-c-app-1111/p076-f1-lage-radar-gemessen.test.js
 // ============================================================
 import { brauchtQuelle } from "../../lib/entscheidungen.js";
-import { nichtPlanbar } from "./logic.js"; import { dossierGelesen } from "./dossierGelesen.js";
+import { nichtPlanbar } from "./logic.js";
 import { ablaufVorschau, vorschauQuelle } from "../../lib/vorschauAblauf.js";
 
 export function radarQuellenFuerSchale({ drole, verwaltung, stammdaten, weeks, qualis, jetzt = new Date() } = {}) {
   const aus = {};
   const vw = verwaltung || {};
-  if (!dossierGelesen(vw) || !Array.isArray(vw.maDokumente) || !Array.isArray(vw.dokumentTypen) || !stammdaten) return aus;
+  if (vw.laedt || !Array.isArray(vw.maDokumente) || !Array.isArray(vw.dokumentTypen) || !stammdaten) return aus;
   if (brauchtQuelle(drole, ["maNichtPlanbar"]))
     aus.maNichtPlanbar = nichtPlanbar(stammdaten.mitarbeiter || [], vw.maDokumente, vw.dokumentTypen, vw.maFunktionen, jetzt, stammdaten).length;
   if (brauchtQuelle(drole, ["nachweisLaeuftAb"]) && Array.isArray(qualis)) {

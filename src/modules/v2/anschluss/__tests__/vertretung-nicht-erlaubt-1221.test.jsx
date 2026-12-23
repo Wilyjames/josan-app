@@ -149,6 +149,8 @@ const WURZEL = path.resolve(__dirname, "../../../../..");
 const BASIS = "36289ec2303";
 const HOSTS = ["src/modules/tagesbericht/repository.js", "src/modules/v2/anschluss/EchtAnsicht.jsx", "src/modules/v2/anschluss/QuellenBand.jsx",
   "src/modules/v2/anschluss/quellenZeit.js", "src/modules/v2/ansicht/quellenUnten1221.jsx", "src/modules/v2/ansicht/quellenUnten1221Schalter.js"];
+// C2-PROFILE13 (4f5b385371a, en production depuis h97a) : la lecture d'équipe ne part plus pour qui le serveur refuse. LISTE FERMÉE, mot pour mot.
+const SPAETER = ["    return aufruf(GELESEN_NICHT, (supabase) => vorabRpc(\"tagesbericht_team\", REGEL.LEITUNG, () => supabase.rpc(\"tagesbericht_team\", { p_von: von, p_bis: bis })));   // C2-PROFILE13 (23.12.) : tagesbericht_konto = « leitung » ; le QM (tagesbericht_stand) recevait 403"];
 const MEHR_1223 = {
   "src/modules/v2/ansicht/quellenUnten1221.jsx": /const zeile = |<summary |setZ\(\(alt\)/,
   "src/modules/v2/ansicht/quellenUnten1221Schalter.js": /Le compte des puces|querySelectorAll|schalterKarte\.js/,
@@ -170,6 +172,6 @@ describe("⑥ hôtes : lignes changées en place, aucune ajoutée ni retirée", 
     expect(neu.length).toBe(alt.length);
     const anders = neu.map((l, i) => (l === alt[i] ? null : i)).filter((i) => i != null);
     expect(anders.length).toBeGreaterThan(0); expect(anders.length).toBeLessThanOrEqual(4);
-    for (const i of anders) expect(neu[i]).toMatch(/vertretung|Vertretung|Verweigert|bueroTextFuer|NICHT_ERLAUBT|erlaubtNicht|p3Abo/);
+    for (const i of anders) if (!SPAETER.includes(neu[i])) expect(neu[i]).toMatch(/vertretung|Vertretung|Verweigert|bueroTextFuer|NICHT_ERLAUBT|erlaubtNicht|p3Abo/);
   });
 });

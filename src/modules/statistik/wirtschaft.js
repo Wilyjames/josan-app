@@ -9,13 +9,13 @@
 //  une deuxième saisie. La SIMULATION (§L) est pure par construction :
 //  elle rend un nouveau calcul, jamais une écriture.
 // ============================================================
-import { clean, euro, prozent, zahlAusDe } from "../../lib/format.js"; import { anteilDerRechnung, restNetto } from "../../lib/geld.js"; import { schalterAn as eingSchalterAn } from "../../lib/schalterKarte.js";   // M2 hotfix marge : la part d'une facture, une seule règle · ST-17 : lecteur statistik:eingang_gedeckelt
+import { clean, euro, prozent, zahlAusDe } from "../../lib/format.js"; import { anteilDerRechnung } from "../../lib/geld.js"; import { schalterAn as eingSchalterAn } from "../../lib/schalterKarte.js";   // M2 hotfix marge : la part d'une facture, une seule règle · ST-17 : lecteur statistik:eingang_gedeckelt
 // 30.09.2026 · §E1 (update 9, Wortlaut 219) — la SEMAINE ISO et la MÉDIANE
 // viennent de leur domicile unique : `lib/dates.js` et `statistik/logic.js`.
 // Une seconde copie de l'une ou de l'autre finit toujours par diverger, et
 // c'est précisément la médiane qui décide ici si un chantier est « au-dessus
 // des autres » — deux médianes, deux verdicts.
-import { isoWeek, isoDay, tagStart } from "../../lib/dates.js"; import { schalterAn as wirtSchalterAn } from "../../lib/schalterKarte.js";   // ST-02 (train 41) : statistik.entscheidung_frist_pflicht
+import { isoWeek, isoDay, tagStart, monatZahl } from "../../lib/dates.js"; import { schalterAn as wirtSchalterAn } from "../../lib/schalterKarte.js";   // ST-02 (train 41) : statistik.entscheidung_frist_pflicht
 import { median, inPeriode, positionenDerPeriode, expandRecurring, kostenHorizont } from "./logic.js";
 import { VERLAUF_EHRLICH_SCHALTER, WIRTSCHAFT_MINDEST_TAGE, wirtschaftVerlaufText } from "../../lib/zwilling/verlaufEhrlichText.js";   // Z1 V394 (13.12) : clé zwilling:verlauf_ehrlich_1213, lue par le lecteur de la carte (AUS : la ligne d'hier)
 
@@ -66,7 +66,7 @@ export function doppelVerdacht(positionen = []) {
     const ids = [...new Set(liste.map((p) => p.id))];
     if (ids.length > 1)
       out.push({ typ: "gleiche_identitaet", quelle: ident, positionen: ids,
-        text: `${liste[0].kategorie} · ${euro(liste[0].betrag)} — ${ids.length} Buchungen mit derselben Herkunft, demselben Monat und derselben Baustelle — sicher doppelt.` });
+        text: `${liste[0].kategorie} · ${euro(liste[0].betrag)}${clean(liste[0].baustelle) ? ` · ${clean(liste[0].baustelle)}` : ""} · ${monatZahl(liste[0].datum)}: ${ids.length === 2 ? "zwei" : ids.length} Positionen aus derselben Quelle, für denselben Monat und dieselbe Baustelle — sicher doppelt.` });
   }
   const jeQuelle = new Map();
   for (const p of positionen || []) {
@@ -1339,9 +1339,9 @@ export function erloesStufenJeBaustelle({ zeile = null, forderungen = [], erbrac
     .map((f) => ({ f, q: anteilHier(f) })).filter((x) => x.q > 0);
   const fordOhneAbgleich = alleForderungen.filter((f) => ("anteile" in f) && !f.anteile && gleich(f.baustelle));
   const alsPosten = (liste) => liste
-    .map(({ f, q }) => betragPosten({ wert: f.offen == null || f.offen === "" ? null : R2(restNetto(f) * q),
+    .map(({ f, q }) => betragPosten({ wert: f.offen == null || f.offen === "" ? null : R2(+f.offen * q),
       art: "rechnung", id: clean(f.nr) || null, quelle: "rechnungsregister",
-      label: `${clean(f.nr) || "Rechnung"} offen${restNetto(f) !== +f.offen ? " (netto)" : ""}${q < 1 ? ` (Anteil ${String(R2(q * 100)).replace(".", ",")} %)` : ""}`,
+      label: `${clean(f.nr) || "Rechnung"} offen${q < 1 ? ` (Anteil ${String(R2(q * 100)).replace(".", ",")} %)` : ""}`,
       grund: f.offen == null ? "Offener Betrag unbekannt" : "" }));
   const fordPosten = alsPosten(fordDerBaustelle);
   const fordPeriode = mitPeriode ? alsPosten(fordDerBaustelle.filter((x) => inDerPeriode(x.f))) : fordPosten;
@@ -1377,7 +1377,7 @@ export function erloesStufenJeBaustelle({ zeile = null, forderungen = [], erbrac
     // AUD-D17-001 : ce que le registre nomme pour cette Baustelle sans que le
     // Rechnungsabgleich l'ait rapproché — ni 0 muet, ni Erlös.
     nichtZugeordnet: betragSumme(fordOhneAbgleich.map((f) => betragPosten({ zustand: "nicht_zugeordnet",
-      schaetzwert: f.offen == null || f.offen === "" ? null : restNetto(f), art: "rechnung", id: clean(f.nr) || null,
+      schaetzwert: f.offen == null || f.offen === "" ? null : +f.offen, art: "rechnung", id: clean(f.nr) || null,
       quelle: "rechnungsregister", label: `${clean(f.nr) || "Rechnung"} offen`,
       grund: "nicht zugeordnet — Rechnungsabgleich offen" })), { titel: "Rechnungen nicht zugeordnet",
       formel: "offene Rechnungen dieser Baustelle, die der Rechnungsabgleich keinem Einsatz zuordnet" }),
@@ -1496,7 +1496,7 @@ export function erloesOffenJeBaustelle(forderungen = [], zeilen = []) {
   for (const z of zeilen || []) {
     const k = clean(z && z.baustelle).toLowerCase();
     if (!k || k in by) continue;
-    const s = R2((forderungen || []).reduce((t, f) => t + restNetto(f) * rechnungsAnteil(f, z.baustelle), 0));
+    const s = R2((forderungen || []).reduce((t, f) => t + (+((f && f.offen) || 0) || 0) * rechnungsAnteil(f, z.baustelle), 0));
     if (s > 0) by[k] = s;
   }
   return by;

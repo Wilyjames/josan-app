@@ -25,7 +25,7 @@ export const UK_BEDARF_CSS = `
 .ukb-anfrage-bau{font-weight:600;color:var(--tinte);font-size:var(--fs-sm,13px);padding-bottom:var(--sp-1);border-bottom:1px solid var(--linie-weich);margin-bottom:var(--sp-1)}
 .ukb-anfrage{display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:var(--sp-2);row-gap:0;align-items:center;padding:6px 0;min-height:var(--tap,44px)}
 .ukb-anfrage+.ukb-anfrage{border-top:1px dashed var(--linie-weich)}
-.ukb-anfrage .ukb-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ukb-anfrage .ukb-name{overflow-wrap:break-word} /* 23.12 CSS-BUERO : un long nom se lit en entier, il était coupé à la moitié */
 .ukb-anfrage .ukb-unter{grid-column:2/4;font-size:var(--fs-xs,12px)}
 .ukb-anfrage .wchip{white-space:nowrap}
 .ukb-kw{font-variant-numeric:tabular-nums;font-size:var(--fs-xs,12px);font-weight:700;color:var(--tx-gold);background:${C.primPale};border-radius:var(--r-s,6px);padding:2px 6px;grid-row:1/3}

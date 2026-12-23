@@ -18,6 +18,18 @@ export const A3_1223_STAMM_TEXT = [
     alt: ";", anzahl: 1 },
   { neu: "(sd.mitarbeiter||[]).some(m=>einladeStand(m).st===\"unbekannt\")?tt(\"Stand der Konten nicht gelesen — bitte die Seite neu laden.\"):(()=>{const n=(sd.mitarbeiter||[]).filter(m=>[\"ohne_mail\",\"doppelt\"].includes(einladeStand(m).st)).length;return n?`${tt(\"Niemand einladbar\")} · ${n} ${tt(\"ohne eigene E-Mail\")}`:tt(\"Alle eingeladen — niemand offen.\");})(",
     alt: "tt(\"Alle eingeladen — niemand offen.\"", anzahl: 1 },
+  { neu: "import { StammLage } from \"../verwaltung/components/PersonalLage.jsx\"; ",   // INFO-STANDARD : personal:lage_zuerst_1223, AUS = rien rendu
+    alt: "", anzahl: 1 },
+  { neu: "<StammLage sd={sd} weeks={data.weeks} vw={vwFn} qualis={qualis} kontaktLesbar={maDarf} drole={drole}/>",
+    alt: "", anzahl: 1 },
+  { neu: "mit eingeschalteter Sperre sperrt.",   // Ordre du Chef 23.12 : ohne Sperre kein Blockieren
+    alt: "sperrt.", anzahl: 2 },
+  { neu: "mit eingeschalteter Sperre (Standard)",
+    alt: "(Standard)", anzahl: 1 },
+  { neu: "onClick={()=>resetPw(a)}>{tt(\"Passwort zurücksetzen\")}</button>",   // 67484970c31 (23.12) : le mot allemand au lieu de « Reset »
+    alt: "onClick={()=>resetPw(a)}>Reset</button>", anzahl: 1 },
+  { neu: "data-testid=\"stamm-konten-fehler\">⚠ {tt(\"Konten nicht gelesen\")}: {kontenFehler} <button type=\"button\" className=\"btn-ghost sm\" data-testid=\"stamm-konten-neu\" disabled={!!busyK} onClick={async()=>{setBusyK(\"konten-neu\");try{await loadKonten();}finally{setBusyK(\"\");}}}>{tt(\"Erneut laden\")}</button></span>:",   // C2-BAUSTELLE-GANZ (23.12) : « Erneut laden » à côté des comptes non lus
+    alt: "data-testid=\"stamm-konten-fehler\">⚠ {kontenFehler}</span>:", anzahl: 1 },
 ];
 /** L'écran sans ces corrections ; une correction absente ou double = erreur. */
 export function vorA3(s) {

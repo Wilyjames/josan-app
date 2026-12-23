@@ -158,7 +158,7 @@ const RACINES = [
   { name: ".aufg ~ .kf-lt", regel: "koordination.js:182", jeton: "aufg", montages: ["src/modules/todo/components/AufgabePanel.jsx:506"],
     starts: ["file:src/modules/todo/components/TodoEcke.jsx"], funde: [], zahlFeld: [] },   // le .kf-lt qui suit .aufg : TodoEcke, App.jsx:6126
   { name: ".rf-komm (sans .rf-komm-abw)", regel: "kommunikation.js:87", jeton: "rf-komm",
-    montages: [`${APP}:13065`, `${APP}:13501`, `${APP}:18213`, "src/modules/antraege/components/SonstigeAntraegeBereich.jsx:496", "src/modules/bestaetigung/components/BestaetigungsStand.jsx:78",
+    montages: [`${APP}:13065`, `${APP}:13501`, `${APP}:18213`, "src/modules/antraege/components/SonstigeAntraegeBereich.jsx:496", "src/modules/bestaetigung/components/BestaetigungsStand.jsx:81",
       "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:578", "src/modules/chat/components/DispoChatFaeden.jsx:132", "src/modules/chat/components/DispoPosteingang.jsx:131",   // M9 (01.12) : même montage .rf-komm, descendu de 5 lignes par c3353d3b2d (F3 C03, Planungs-Fälle dans le board) (hier : UnbestaetigtBoard.jsx:573)
       "src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx:323", "src/modules/mitteilungen/MsgsView.jsx:116", "src/modules/mitteilungen/components/MitteilungenZentrale.jsx:185"],
     starts: ["app:WhatsAppExport", "app:Antraege", "app:ShowroomView", "file:src/modules/antraege/components/SonstigeAntraegeBereich.jsx", "file:src/modules/bestaetigung/components/BestaetigungsStand.jsx",
@@ -170,7 +170,7 @@ const RACINES = [
   { name: ".rf-log.rf-log-uk", regel: "logistik.js:59", jeton: "rf-log-uk", montages: ["src/modules/unterkunft/components/UnterkunftBereich.jsx:290"],
     starts: ["file:src/modules/unterkunft/components/UnterkunftBereich.jsx"], funde: [ZF],
     zahlFeld: [`${UH}:129`, `${UH}:133`, `${UH}:830`, `${UV}:412`, `${UV}:414`, `${UV}:416`, `${UV}:456`] },
-  { name: ".rf-log.rf-log-fg", regel: "logistik.js:59", jeton: "rf-log-fg", montages: ["src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:289"],
+  { name: ".rf-log.rf-log-fg", regel: "logistik.js:59", jeton: "rf-log-fg", montages: ["src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:288"],
     starts: ["file:src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx"], funde: [ZF], zahlFeld: [`${FG}:196`, `${FG}:199`] },
   { name: ".rf-personal-root", regel: "personal.js:24", jeton: "rf-personal-root",
     montages: [`${VB}:1561`, `${VB}:3101`, `${VB}:3102`, `${VB}:3103`, `${VB}:3104`, `${VB}:3108`, `${VB}:3110`],   // :3101 = .rf-personal-urlaub (UrlaubTab), PAIE : exclu
@@ -199,7 +199,7 @@ const UK = n("div", "kf-lt stk uk-bereich rf-log rf-log-uk", [                  
   n("section", "sec", [kopf("REGELN"), n("div", "sec-b", [note("Die Schwellen (Probe)."),   // :433, :436, :437
     n("div", "fgrid no-print", [lab("", "Warnung unterbelegt unter (0–1)", `${UV}:456`)])])]),         // :448, :455-:456
 ]);
-const FGW = n("div", "kf-lt fg-bereich rf-log rf-log-fg", [                             // FahrgemeinschaftBereich.jsx:289 (FgStatistik :336)
+const FGW = n("div", "kf-lt fg-bereich rf-log rf-log-fg", [                             // FahrgemeinschaftBereich.jsx:288 (FgStatistik :335)
   n("section", "sec", [kopf("REGELN"), n("div", "sec-b", [note("Die Schwellen (Probe)."),   // FgStatistik.jsx:163, :166, :167
     n("div", "fgrid no-print", [lab("", "Verbrauch (L/100 km)", `${FG}:196`), lab("", "Kraftstoffpreis (€/L)", `${FG}:199`)])])]),   // :185, :195-:199
 ]);
@@ -430,7 +430,7 @@ describe("③ garde statique : le recensement, les lignes citées, les règles",
     L(UV, 433, '<section className="sec">'); L(UV, 436, '<div className="sec-b">'); L(UV, 437, '<div className="hint">'); L(UV, 448, '<div className="fgrid no-print"');
     L(UV, 455, "<label>{tt(\"Warnung unterbelegt unter (0–1)\")}"); L(UV, 456, '<ZahlFeld className="inp" min="0.05" max="1"');
     const FB = "src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx";
-    L(FB, 289, 'className="kf-lt fg-bereich rf-log rf-log-fg"'); L(FB, 336, "<FgStatistik ");
+    L(FB, 288, 'className="kf-lt fg-bereich rf-log rf-log-fg"'); L(FB, 335, "<FgStatistik ");
     L(FG, 163, '<section className="sec">'); L(FG, 166, '<div className="sec-b">'); L(FG, 167, '<div className="hint">'); L(FG, 185, '<div className="fgrid no-print"');
     L(FG, 195, '<label>{tt("Verbrauch (L/100 km)")}'); L(FG, 196, '<ZahlFeld className="inp" nachkomma={1}'); L(FG, 198, '<label>{tt("Kraftstoffpreis (€/L)")}'); L(FG, 199, '<ZahlFeld className="inp" nachkomma={3}');
     L(VB, 1561, '<section data-anker="schulungen" className="sec rf-personal-root rf-personal-schulungen">'); L(VB, 1571, '<div className="sec-b">'); L(VB, 1584, '<div className="hint">');

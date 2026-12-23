@@ -6,5 +6,5 @@ import { planZielSetzen } from "./planZiel.js";
 
 export default function PlanLink({ view }) {
   return <Zp><div className="no-print" data-anker="planspiel.modul-link" style={{ display: "flex", justifyContent: "flex-end", margin: "0 0 .75rem" }}>
-    <ZpAktion art="leise" data-geste="im-planspiel-zeigen" onClick={() => { planZielSetzen(`mod.${view}`); zuSchirm("mein_zwilling", ""); }}>{tt("Im Planspiel zeigen")}</ZpAktion></div></Zp>;
+    <ZpAktion art="leise" data-geste="im-planspiel-zeigen" onClick={() => { planZielSetzen(`mod.${view}`); zuSchirm("mein_zwilling", ""); }}>{tt("Im Leitwerk zeigen")}</ZpAktion></div></Zp>;
 }

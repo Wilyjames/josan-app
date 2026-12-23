@@ -17,8 +17,7 @@
 import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { clean, euroOderStrich } from "../../../lib/format.js";
-import { DAYS_S, anzeigeTag } from "../../../lib/dates.js";
-import { rechnungBetragText } from "../rechnung.js";
+import { DAYS_S, isoTageLesbar } from "../../../lib/dates.js";
 import { isRegStorno } from "../../../lib/geld.js";
 import { schichtNummern } from "../erloesSchicht.js";
 import { rechnungZuNr, rechnungFelder, vorschlaegeFuerSchicht } from "../registerV5.js";
@@ -48,7 +47,7 @@ function NummerFeld({ id, rechnreg, ausgang = [], busy, vorschlaege = [], onSetz
     <input className="inp" list={listId} value={wert} disabled={busy} placeholder={tt("Rechnungsnummer")}
       aria-label={label} onChange={(ev) => setWert(ev.target.value)} />
     <datalist id={listId}>
-      {ausgang.map((r) => <option key={r.nr} value={clean(r.nr)}>{`${rechnungBetragText(r)}${r.baustelle ? " · " + r.baustelle : ""}`}</option>)}
+      {ausgang.map((r) => <option key={r.nr} value={clean(r.nr)}>{`${eur(r.eingNetto)}${r.baustelle ? " · " + r.baustelle : ""}`}</option>)}
     </datalist>
     <button type="button" className="btn" disabled={busy || !clean(wert)} onClick={() => setzen(wert)}>{tt("Zuordnen")}</button>
     {clean(wert) && !row && <div className="hint">{tt("Diese Nummer steht nicht im Rechnungsausgang.")}</div>}
@@ -56,7 +55,7 @@ function NummerFeld({ id, rechnreg, ausgang = [], busy, vorschlaege = [], onSetz
     {vorschlaege.length > 0 && <div className="hint">{tt("Vorschläge (gleiche A-Nr.)")}{": "}
       {vorschlaege.slice(0, 6).map((r) => <button key={r.nr} type="button" className="btn" disabled={busy}
         title={rechnungFelder(r, eur).filter(([, w]) => w).map(([k, w]) => `${k}: ${w}`).join("\n")}
-        onClick={() => setzen(clean(r.nr))}>{`Nr. ${r.nr} · ${rechnungBetragText(r)}`}</button>)}
+        onClick={() => setzen(clean(r.nr))}>{`Nr. ${r.nr} · ${eur(r.eingNetto)}`}</button>)}
     </div>}
   </div>;
 }
@@ -73,7 +72,7 @@ export default function ErloesMehrfach({ schichten = [], zuordnung = {}, rechnre
     const storno = row && isRegStorno(row.status);
     return <span key={nr} className="chip" data-anker={"erloes-nr-" + s.key + "-" + nr}
       title={row ? rechnungFelder(row, eur).filter(([, w]) => w).map(([k, w]) => `${k}: ${w}`).join("\n") : tt("nicht im Rechnungsausgang")}>
-      {`Nr. ${nr}${row ? " · " + rechnungBetragText(row) : ""}${storno ? " · " + tt("storniert") : ""}`}
+      {`Nr. ${nr}${row ? " · " + eur(row.eingNetto) : ""}${storno ? " · " + tt("storniert") : ""}`}
       {darf && <button type="button" className="btn" disabled={busy} aria-label={tt("Entfernen")} onClick={() => onEntfernen(s, nr)}>×</button>}
     </span>;
   };
@@ -87,7 +86,7 @@ export default function ErloesMehrfach({ schichten = [], zuordnung = {}, rechnre
         {schichten.map((s) => {
           const nrs = schichtNummern(zuordnung[s.key]);
           return <tr key={s.key} data-anker={"erloes-schicht-" + s.key}>
-            <td data-lbl={tt("Tag")}>{`${DAYS_S[s.d] || ""} ${anzeigeTag(s.datum)}`}</td>
+            <td data-lbl={tt("Tag")}>{`${DAYS_S[s.d] || ""} ${isoTageLesbar(String(s.datum || ""))}`}</td>
             <td data-lbl={tt("Baustelle")}>{s.baustelle || "—"}</td>
             <td data-lbl={tt("A-Nr.")}>{s.anr || "—"}</td>
             <td data-lbl={tt("Rechnung (Kasten)")}>{s.kastenNr || "—"}</td>

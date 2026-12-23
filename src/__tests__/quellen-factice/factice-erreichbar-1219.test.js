@@ -124,6 +124,7 @@ export const REGISTRE = Object.freeze({
   // PLAN 1222 (22.12, h93), derrière planspiel:plan_konzept_1222 : le mot seul, aucune donnée inventée
   "src/modules/planspiel1215/host/plan1222/heute/stand.js": { klasse: "KEIN_FAKE", wachen: [PLAN_1222], warum: "lit les signaux et les Abläufe du code ; docs/planspiel-1215/daten.json n'est cité que dans la note" },
   "src/modules/planspiel1215/host/plan1222/profile/module.js": { klasse: "KEIN_FAKE", wachen: [PLAN_1222], warum: "la liste des 73 modules ; « Beispieldaten » décrit le module maTabbarB2" },
+  "src/modules/planspielFassung/direkt/ablaufNamen.js": { klasse: "KEIN_FAKE", wachen: [], warum: "la table des noms de bureau des Abläufe ; « Demo laden: Beispieldaten anlegen » est le nom d'un Ablauf, aucune donnée" },
 });
 
 const S = spur();

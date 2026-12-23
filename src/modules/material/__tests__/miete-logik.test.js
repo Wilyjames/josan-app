@@ -189,7 +189,7 @@ describe("⑤ totaux, filtres, CSV", () => {
     const csv = mieteCsv(mieteFiltern(liste, { heute }), { heute, monat: "2026-11" });
     const z = csv.split("\r\n");
     expect(z[0]).toMatch(/^Bezeichnung;Menge;Vermieter;/);
-    expect(z[0]).toMatch(/Kosten 2026-11;Status$/);
+    expect(z[0]).toMatch(/Kosten 11\.2026;Status$/);
     expect(z).toHaveLength(5);
     expect(z[1]).toMatch(/;450,00;Zurückgegeben$/);
     expect(z[2]).toMatch(/;0,00;Zurückgegeben$/);

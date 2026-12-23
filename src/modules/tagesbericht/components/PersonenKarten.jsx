@@ -7,7 +7,7 @@
 //  Un clic ouvre le rapport de la personne (onPersonOeffnen). Composant PUR.
 // ============================================================
 /* eslint-disable react-refresh/only-export-components -- la couleur et le monogramme sont exportés pour le banc */
-import { tt } from "../../../i18n.js";
+import { nichtAllesGeladen } from "../../../lib/planUngelesen.js"; import { tt } from "../../../i18n.js";
 import { farbeFuer } from "../farben.js";
 
 /** La couleur d'une personne : déplacée dans ../farben.js (module non-composant, lu aussi par
@@ -78,7 +78,7 @@ function KartenDesign({ liste, onPersonOeffnen }) {
         const farbe = farbeFuer(p.profil_id, p.farbe);
         const name = p.name == null || p.name === "" ? tt("Person") : p.name;
         const q = typeof p.quote === "number" && Number.isFinite(p.quote) ? p.quote : null;
-        const quote = p.quoteText == null || p.quoteText === "" ? "—" : p.quoteText;
+        const ungelesen = !q && nichtAllesGeladen(); const quote = ungelesen || p.quoteText == null || p.quoteText === "" ? "—" : p.quoteText;
         const funk = p.funktionen && p.funktionen.length ? p.funktionen.join(" · ") : tt("Keine Funktion");
         return (
           <button key={p.profil_id} type="button" className={"tb-person-karte tb-cp-person tb-farbe-" + farbe} data-person={p.profil_id}
@@ -89,11 +89,11 @@ function KartenDesign({ liste, onPersonOeffnen }) {
               <span className="tb-cp-funktionen">{funk}</span>
             </span>
             <span className="tb-cp-person-quote">
-              {q === 0 ? <span className="tb-d3-pastille" data-ton="warn">{quote}</span> : <span className="tb-person-quote">{quote}</span>}
+              {q === 0 && !ungelesen ? <span className="tb-d3-pastille" data-ton="warn">{quote}</span> : <span className="tb-person-quote">{quote}</span>}
             </span>
             <span className="tb-cp-balken" aria-hidden="true"><span style={{ width: (q === null ? 0 : Math.round(q * 1000) / 10) + "%" }} /></span>
             <span className="tb-cp-zuletzt">
-              {p.nie ? <span className="tb-d3-pastille" data-ton="warn">{tt("Noch nie erfasst")}</span>
+              {ungelesen ? tt("nicht gelesen") : p.nie ? <span className="tb-d3-pastille" data-ton="warn">{tt("Noch nie erfasst")}</span>
                 : <>{tt("Zuletzt erfasst")} <span className="tb-cp-datum">{p.letzterTagText == null || p.letzterTagText === "" ? tt("noch nie") : p.letzterTagText}</span></>}
             </span>
           </button>

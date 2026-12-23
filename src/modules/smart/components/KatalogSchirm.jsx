@@ -35,12 +35,16 @@ import { useEffect, useMemo, useState } from "react"; import { startFrageNehmen 
 import { tt } from "../../../i18n.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { SMART_DOMAENEN, ART, STAND, MA_PROFIL, katalogFuer } from "../../../lib/smart/katalog.js";
+import { FRAGEN_NEU } from "../../../lib/smart/katalogNeu1223.js";
 import LinienIcon from "../../gemeinsam/LinienIcon.jsx";
-import { katalogLesbar, OHNE_LESER } from "../../../lib/smart/katalogZiel1214.js";   // Z1 14.12
+import { katalogLesbar as lesbarGestern, OHNE_LESER } from "../../../lib/smart/katalogZiel1214.js"; import { fragenAn } from "../../../lib/assistent/wissen/fragen/schalter.js"; import { frageHatLeser } from "../../../lib/assistent/wissen/fragen/tuer.js";   // Z1 14.12 ; S1-FRAGEN
 
 /** Le nom lisible d'un profil. Le Mitarbeiter n'est pas dans `DROLE_LABEL`
  *  (il n'est pas un profil de bureau) : il a son mot à lui. */
 const profilWort = (p) => (p === MA_PROFIL ? tt("Mitarbeiter") : (DROLE_LABEL[p] || p));
+
+/** Une question est « lesbar » quand elle a son lecteur (S1-FRAGEN, clé josan:zwilling_eins_1223) ; AUS : la règle d'hier. */
+const katalogLesbar = (e) => lesbarGestern(e) || (fragenAn() && e.art === ART.FRAGE && frageHatLeser(e.id));
 
 /** La comparaison d'une phrase à ce qui est tapé : sans casse, sans accent,
  *  pour qu'on retrouve « Ruhezeit » en tapant « ruhe ». */
@@ -56,7 +60,7 @@ export default function KatalogSchirm({ profil, onFrage, onOeffnen = null }) {
   // Une phrase déposée par la carte du Planspiel passe par la même porte qu'une phrase touchée ici ; rien de déposé : rien.
   useEffect(() => { const t = typeof onFrage === "function" ? startFrageNehmen() : ""; if (t) onFrage(t); }, []);   // eslint-disable-line react-hooks/exhaustive-deps
 
-  const { erlaubt, gesperrt } = useMemo(() => katalogFuer(profil), [profil]);
+  const { erlaubt, gesperrt } = useMemo(() => katalogFuer(profil, fragenAn() ? FRAGEN_NEU : []), [profil]);
 
   /** Une seule liste, chaque phrase portant son droit, pour que l'ordre du
    *  concept (domaine par domaine, questions puis ordres) reste visible et que

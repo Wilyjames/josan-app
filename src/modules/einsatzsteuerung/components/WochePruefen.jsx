@@ -74,7 +74,7 @@ export default function WochePruefen({ week = null, weeks = null, sd = null, ver
       {!offen
         ? <button type="button" className="btn-ghost sm" data-anker="zwilling.woche.pruefen" onClick={() => setOffen(true)}>🧪 {tt(WOCHE_PRUEFEN_TEXT.KNOPF)}</button>
         : <>
-          <button type="button" className="btn-ghost sm" data-anker="zwilling.woche.schliessen" onClick={() => setOffen(false)}>✕</button>
+          <button aria-label={tt("Schließen")} type="button" className="btn-ghost sm" data-anker="zwilling.woche.schliessen" onClick={() => setOffen(false)}>✕</button>
           <WochePruefenLauf week={week} weeks={weeks} sd={sd} verf={verf} antraege={antraege} qualis={qualis} />
         </>}
     </section>

@@ -72,9 +72,13 @@ describe("la question « Nachweis abgelaufen » à l'envoi", () => {
 });
 
 describe("la bande « Wirkung dieser Änderung »", () => {
-  it("reste sous toute fenêtre ouverte (.modal-bg 80, .frage-bg 1100)", () => {
-    const z = Number(/\.pwb\{[^}]*z-index:(\d+)/.exec(fs.readFileSync("src/modules/einsatzsteuerung/planWirkung/PlanWirkungBand.jsx", "utf8"))[1]);
-    expect(z).toBeGreaterThan(41); expect(z).toBeLessThan(80);
+  it("reste sous toute fenêtre ouverte, au bureau et au téléphone, et au-dessus du Kasten ouvert", () => {
+    const b = fs.readFileSync("src/modules/einsatzsteuerung/planWirkung/PlanWirkungBand.jsx", "utf8"), css = fs.readFileSync("src/styles.js", "utf8");
+    const buero = Number(/\.pwb\{position[^}]*z-index:(\d+)/.exec(b)[1]), telefon = Number(/max-width:620px\)\{\.pwb\{z-index:(\d+)/.exec(b)[1]);
+    const fenster = [...css.matchAll(/\.modal-bg\{[^}]*?z-index:(\d+)/g)].map((m) => Number(m[1])), blatt = Number(/\.k2-detail\{position:fixed[^}]*z-index:(\d+)/.exec(css)[1]);
+    expect(fenster).toEqual([50, 80]);
+    expect(buero).toBeGreaterThan(45); expect(buero).toBeLessThan(fenster[0]);
+    expect(telefon).toBeGreaterThan(blatt); expect(telefon).toBeLessThan(fenster[1]);
   });
 });
 

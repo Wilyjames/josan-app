@@ -105,12 +105,12 @@ export const POSTFACH_TELEFON_CSS = `
   html[data-schirm-postfach] .zentrale .zentrale-glied::after{content:"";position:absolute;left:0;right:0;top:50%;height:44px;transform:translateY(-50%);pointer-events:none}
 
   /* ---- barre du bas : une seule ligne, pastille compacte ---- */
-  html[data-schirm-postfach] nav.mobbar>button{height:54px;min-height:54px;padding:4px 2px;font-size:var(--fs-xxs)}
+  html[data-schirm-postfach] nav.mobbar>button{height:54px;min-height:54px;padding:4px 2px;font-size:max(12px,var(--fs-xxs))}
   /* styles.js tient le libelle sur DEUX lignes ('-webkit-line-clamp:2' et une hauteur
      plancher de 2 em) : c'est la clause 270 ③, qui prefere une fin coupee a un mot coupe.
      Sur CET ecran seulement, la barre revient a une ligne — il faut donc defaire les deux,
      la hauteur plancher comme le clamp, sans quoi la boite garde ses 28 px. */
-  html[data-schirm-postfach] nav.mobbar>button>span{display:block;max-width:100%;font-size:var(--fs-xxs);line-height:14px;
+  html[data-schirm-postfach] nav.mobbar>button>span{display:block;max-width:100%;font-size:max(12px,var(--fs-xxs));line-height:14px;
     white-space:nowrap;overflow:hidden;text-overflow:ellipsis;-webkit-line-clamp:1;min-height:0}
   html[data-schirm-postfach] nav.mobbar .mobbar-n{font-size:var(--fs-3xs);min-width:16px;height:16px;line-height:16px;padding:0 4px}
 
@@ -121,7 +121,7 @@ export const POSTFACH_TELEFON_CSS = `
      etait un exemple, pas une borne. Sans cet elargissement, entre 400 et 480 px
      le libelle long s'elidait — ce que la clause 270 ③ refuse justement. */
   html[data-schirm-postfach] nav.mobbar>button[data-anker="mobbar-postfach"]>span{font-size:0;line-height:14px}
-  html[data-schirm-postfach] nav.mobbar>button[data-anker="mobbar-postfach"]>span::after{content:"Postfach";font-size:var(--fs-xxs);line-height:14px}
+  html[data-schirm-postfach] nav.mobbar>button[data-anker="mobbar-postfach"]>span::after{content:"Postfach";font-size:max(12px,var(--fs-xxs));line-height:14px}
 }
 `;
 

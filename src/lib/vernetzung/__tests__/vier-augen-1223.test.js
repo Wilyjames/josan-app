@@ -22,6 +22,7 @@ import { auftragAusfuehren, faelligeAusfuehren, jaSagen, PERSON_TEXT } from "../
 import { akteurLeserSetzen } from "../../akteurKarte.js";
 import { vierAugenFehler } from "../../../modules/lohn/buero.js";
 import { wer } from "../wer.js";
+import { koordinationRepository } from "../../../modules/koordination/repository.js";
 const ID = "lo.DL.lohn.bueroStundenPruefen.bueroPruefen", ANNA = "Anna Beispiel", BERND = "Bernd Probe";
 let sitzung, server;
 const A = (mehr = {}) => ({ id: "a", geste: ID, status: "faellig", stufe: 3, entwurf: { id: "z1", rolle: "lohn" }, ...mehr });
@@ -44,6 +45,15 @@ describe("Vier Augen", () => {
   it("⑤ ses propres heures : refusé avant le serveur", async () => {
     R.zeilen = [{ id: "z1", akteur: ANNA }]; const r = await jaSagen(A({ status: "wartet_ja" }), {}, porten);
     expect(r).toMatchObject({ lief: false }); expect(r.text).toMatch(/Vier-Augen-Prinzip/); expect([R.rufe, server]).toEqual([[], []]);
+  });
+  it("⑤b une Aufgabe qu'on a soi-même gemeldet : refusée avant le serveur, avec la phrase de la porte ; celle d'un autre passe", async () => {
+    const G = "km.todo.aufgabePruefen.aufgabePruefen", t = (von) => ({ id: "t1", titel: "Probe", status: "erledigt", zugewiesenVon: "chefin", besitzerRolle: "lnb", statusVerlauf: [{ nach: "erledigt", wer: von }] });
+    sitzung = { name: ANNA, drole: "chefin" }; gesteRegistrieren({ id: G, text: "Aufgabe prüfen", ...KOMM_REPRISE[G] }); const lesen = vi.spyOn(koordinationRepository, "uebersicht"), tun = vi.spyOn(koordinationRepository, "todoStatus").mockResolvedValue({});
+    const ja = (von) => { lesen.mockResolvedValue({ todos: [t(von)] }); return jaSagen(A({ geste: G, status: "wartet_ja", entwurf: { id: "t1" } }), {}, { ...porten, ja: async () => { server.push(["ja"]); return A({ geste: G, entwurf: { id: "t1" }, entschieden_ich: true }); } }); };
+    const r = await ja(ANNA); expect(r).toMatchObject({ lief: false, grund: "vier_augen", text: "Wer eine Aufgabe gemeldet hat, prüft sie nicht selbst" }); expect(server).toEqual([]); expect(tun).not.toHaveBeenCalled();
+    expect(await ja(BERND)).toMatchObject({ lief: true }); expect(tun).toHaveBeenCalledWith({ id: "t1", status: "geprueft", wer: ANNA });
+    lesen.mockRejectedValue(new Error("Netz")); expect(await jaSagen(A({ geste: G, status: "wartet_ja", entwurf: { id: "t1" } }), {}, porten)).toMatchObject({ lief: false, grund: "nicht_gelesen" });   // pas lu : pas de Ja
+    vi.restoreAllMocks();
   });
   it("⑥ session sans nom : le Ja ne part pas", async () => { sitzung = { name: "", drole: "lohn" }; expect(await jaSagen(A({ status: "wartet_ja" }), {}, porten)).toMatchObject({ lief: false, grund: "ohne_person", text: PERSON_TEXT.ohne }); expect(server).toEqual([]); });
   it("⑦ un geste ordinaire fini ailleurs porte le nom de celui qui a dit Ja", async () => {

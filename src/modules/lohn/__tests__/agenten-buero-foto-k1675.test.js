@@ -295,7 +295,7 @@ describe("K-1675 ③ la MÉCANIQUE de la photo du mois clos (sous la garde de r�
   it("un refus de clôture ne laisse AUCUNE photo derrière lui", async () => {
     await monatErfassen();
     await expect(bueroRepository.monatSchliessen(MONAT, "Material", "material"))
-      .rejects.toThrow(/schliessen einen Monat/);
+      .rejects.toThrow(/schließen einen Monat/);
     expect(await sGet(BUERO_ABSCHLUSS_KEY, {})).toEqual({});
     expect((await bueroSpalte("einsatzleiter"))[ANNA]).toEqual({ wert: "—", foto: false });
   });

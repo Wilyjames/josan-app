@@ -14,16 +14,16 @@
 //               les heures sont celles de la Schicht au plan (une Schicht ne compte qu'une fois).
 //   · finanzen et cockpit réutilisent wirtschaftBefund (geldZwilling.js) et kettenBefund (leitungZwilling.js).
 // ============================================================
-import { tauschImpakt } from "../etape5/impakt.js";
+import { tauschImpakt } from "../etape5/impakt.js"; import { nichtLesbar } from "../../../lib/nichtLesbar1223.js";
 import { funktionsSchluessel } from "../../../lib/funktionen.js";
 import { zusatzZusammenfassen, weekEinsaetze } from "../../../lib/woche.js";
-import { gleicherName } from "../../../lib/format.js";
+import { gleicherName } from "../../../lib/format.js"; import { vorhersageZahl } from "../../../lib/hotfixChiffresZwilling1215.js";
 import { berlinTag, berlinUhr, antragWartetAufEntscheidung, antragEntscheider, kannBearbeiten } from "../../antraege/logic.js";
 import { DROLE_LABEL } from "../../../lib/roles.js"; import { hfAbdeckungAn } from "../../../lib/hotfixAbdeckung1214.js"; import { abdeckungBefund1214 } from "./abdeckungBefund1214.js";
 
 const txt = (v) => (v == null ? "" : String(v)).trim();
 const kurz = (t) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(t || "")); return m ? `${m[3]}.${m[2]}.` : ""; };
-const fmtH = (h) => String(Math.round((Number(h) || 0) * 10) / 10).replace(".", ",");
+const fmtH = (h) => { const n = Math.round((Number(h) || 0) * 10) / 10; return vorhersageZahl(String(n).replace(".", ","), n); };
 const TAGE = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
 const wochentag = (iso) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || "")); return m ? TAGE[new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])).getUTCDay()] : ""; };
 const ORDNUNG = { rot: 0, orange: 1, info: 2, ok: 3 };
@@ -36,6 +36,7 @@ export const QUELLE_WORT = Object.freeze({ weeks: "Plan", maDokumente: "Nachweis
 
 /** `abdeckung` = abdeckung4Wochen(bedarfsprognose(...)) ; `oeffnen(w)` ouvre la semaine dans le plan (facultatif). */
 export function abdeckungBefund({ abdeckung = null, oeffnen = null } = {}) { if (hfAbdeckungAn()) return abdeckungBefund1214({ abdeckung, oeffnen }, { QUELLE_WORT, ORDNUNG });   // hotfix:abdeckung_1214
+  const ohneZahl = nichtLesbar(abdeckung); if (ohneZahl) { const t = `Abdeckung der nächsten Wochen: ${ohneZahl.kurz}`; return { titel: t, ruhig: true, ruhigText: t, ruhigSub: ohneZahl.satz, zahlen: [], zeilen: [] }; }   // R8/R13 (23.12.2026)
   if (!abdeckung || abdeckung.stand === "nicht_gemessen" || !Array.isArray(abdeckung.wochen)) {
     return { titel: "Abdeckung der nächsten Wochen: nicht gemessen", ruhig: true, ruhigText: "Abdeckung der nächsten Wochen: nicht gemessen", ruhigSub: "Der Plan der kommenden Wochen ist nicht gelesen — nichts wird angenommen.", zahlen: [], zeilen: [] };
   }

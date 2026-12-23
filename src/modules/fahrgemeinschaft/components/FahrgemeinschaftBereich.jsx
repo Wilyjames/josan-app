@@ -25,14 +25,14 @@ import { unterkunftRepository, UNTERKUNFT_QK } from "../../unterkunft/repository
 import { weekEinsaetze } from "../../../lib/woche.js";
 import { dayDate, berlinTag, heuteIso as heute } from "../../../lib/dates.js";
 import { sGet } from "../../../lib/storage.js";
-import FgVorschlaege from "./FgVorschlaege.jsx"; import { FgEcht } from "../../v2/ansicht/fahrgemeinschaft/FgEcht.jsx"; import { fgEchtLesen } from "../../v2/ansicht/fahrgemeinschaft/fgEcht.js";   // I167d R58 (concept:v2_fg_echt_1219, AUS → rien rendu)
+import FgVorschlaege from "./FgVorschlaege.jsx"; import { FgEcht } from "../../v2/ansicht/fahrgemeinschaft/FgEcht.jsx"; import { fgEchtLesen, fgEchtAn } from "../../v2/ansicht/fahrgemeinschaft/fgEcht.js";   // I167d R58 (concept:v2_fg_echt_1219, AUS → rien rendu)
 import FgNichtOptimiert from "./FgNichtOptimiert.jsx";
 import FgProbleme from "./FgProbleme.jsx";
 import FgStatistik from "./FgStatistik.jsx"; import { FG_NUR_LESEN, mitfahrerEinsetzen, teilErfolgSatz } from "../fgSchreibweg.js"; import { einmalSperre, tagDe, FG_WER_FEHLT } from "../fgTueren1111.js";   // 30.10.2026 · audit 07-B-03, B-10
 // n°124 : la boîte de la maison remplace la fenêtre système —
 // invisible en WebView native, et validée d'un geste distrait.
 import { frage } from "../../../lib/frage.js"; import ImVorschlag from "../../zwillingRegler/q3/ImVorschlag.jsx";
-import DatumFeld from "../../../components/DatumFeld.jsx"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx"; import { FAHRG_KEY } from "../repository.js"; import ImpaktVorschau from "../../zwillingRegler/etape5/ImpaktVorschau.jsx";   // T28 (12.11) : la panne n'est pas « rien »
+import DatumFeld from "../../../components/DatumFeld.jsx"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx"; import { FAHRG_KEY, FAHRG_VORSCHLAG_KEY } from "../repository.js"; import { leseFehlerFuer } from "../../../lib/leseFehler.js"; import ImpaktVorschau from "../../zwillingRegler/etape5/ImpaktVorschau.jsx";   // T28 (12.11) : la panne n'est pas « rien »
 // 04.09.2026, R7 — la matrice d'écriture (roles.js:784), lue par l'écran.
 import { darfSchreiben } from "../../../lib/roles.js"; import { baustellenPersonal, baustellenAuswahl } from "../../../lib/einsatzbereich.js";   // EXT-15 : Büro-Personal fährt nicht zur Baustelle
 
@@ -95,7 +95,7 @@ export default function FahrgemeinschaftBereich({ mitarbeiter: alleMitarbeiter =
   const qP = useQuery({ queryKey: ["fahrgemeinschaft", "probleme"], queryFn: () => fgProblemRepository.liste() });
   const qU = useQuery({ queryKey: UNTERKUNFT_QK, queryFn: () => unterkunftRepository.liste() });
   const qKs = useQuery({ queryKey: ["fahrgemeinschaft", "fuelanfragen"],
-    queryFn: async () => ((await sGet("state:fuelreq", {})) || {}).anfragen || [] });
+    queryFn: async () => ((await sGet("state:fuelreq", {})) || {}).anfragen || [] }); const qVr = useQuery({ queryKey: ["fahrgemeinschaft", "vorschlaege", "stand"], enabled: fgEchtAn(), queryFn: async () => { const w = await sGet(FAHRG_VORSCHLAG_KEY, null); return leseFehlerFuer(FAHRG_VORSCHLAG_KEY) && !w ? null : { ...(w || {}), vorschlaege: (w && w.vorschlaege) || [] }; } });   // A4 (23.12) : R58 lit ce que CET écran lit — le relais V2 n'est rempli que par une vue V2, l'écran disait donc toujours « nicht gelesen »
 
   const alle = useMemo(() => q.data || [], [q.data]);
   const papierkorb = useMemo(() => qK.data || [], [qK.data]);
@@ -220,8 +220,7 @@ export default function FahrgemeinschaftBereich({ mitarbeiter: alleMitarbeiter =
       const fahrer = v.fahrerKandidaten[0];
       if (!fahrer) { toast && toast(tt("Kein Fahrer mit Auto — Fahrzeug unten von Hand wählen."), "warn"); return; }
       const neu = await fahrgemeinschaftRepository.anlegen({ datum: v.datum,
-        baustelle: v.baustellen[0], abfahrtZeit: "",   // 23.12.2026 : der Schichtbeginn ist keine Abfahrt
-       
+        baustelle: v.baustellen[0], abfahrtZeit: v.uhrzeit,
         fahrerId: fahrer.maId, fahrerName: fahrer.name,
         fahrzeugId: fahrer.fahrzeugId, privatAuto: fahrer.art === "privat",
         plaetze: fahrer.art === "privat" ? sitzplaetze({ typ: "auto" })
@@ -311,7 +310,7 @@ export default function FahrgemeinschaftBereich({ mitarbeiter: alleMitarbeiter =
           <DatumFeld className="inp" value={datum} onChange={(e) => setDatum(e.target.value)} /></label>
       </div>
 
-      {seg === "vorschlaege" && <FgEcht r={fgEchtLesen({ profil: drole })} />}{seg === "vorschlaege" &&
+      {seg === "vorschlaege" && <FgEcht r={qVr.isLoading ? null : fgEchtLesen({ profil: drole, stand: { fgVorschlaege: qVr.data || null, fuhrpark: fpk.geladen === false ? null : { zuordnungen: fpk.zuordnungen || [] } } })} />}{seg === "vorschlaege" &&
         <FgVorschlaege datum={datum} weeks={weeks} mitarbeiter={mitarbeiter}
           unterkuenfte={unterkuenfte} fuehrerscheine={fpk.fuehrerscheine || {}}
           zuordnungen={fpk.zuordnungen || []} fahrzeuge={fahrzeuge}

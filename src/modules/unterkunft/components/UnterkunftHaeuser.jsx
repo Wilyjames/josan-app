@@ -322,7 +322,7 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
     } catch (e) { if (ruf) setVorlaeufige((l) => l.filter((v) => v.belegung.clientRequestId !== ruf)); toast && toast(e.message, "err"); }
   };
   // R33 — LES CELLULES DE DATE SUIVENT LA DONNÉE. `DatumFeld` non contrôlé
-  // ne lit `defaultValue` qu'au montage : après « ↩ auszieht heute » ou
+  // ne lit `defaultValue` qu'au montage : après « ↩ zieht heute aus » ou
   // « ↺ Auszug zurücknehmen » le calque disait encore l'ancienne date (et un
   // champ déjà touché pouvait la réécrire au blur suivant). La clef porte la
   // date — elle remonte au changement ; un refus remonte aussi la cellule
@@ -531,7 +531,7 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
                       L'audit ENTSCHEIDUNGEN-OHNE-RUECKWEG (§3, note « ⚠ Trois
                       gestes d'écriture Unterkunft échappent au garde de rôle »)
                       a mesuré ici quatre portes ouvertes : les deux
-                      `<input type=date>` (von / bis), le « auszieht heute » et
+                      `<input type=date>` (von / bis), le « zieht heute aus » et
                       le « × » du loyer — tous AU-DESSUS du bloc
                       `darfIchSchreiben` qui ne commençait qu'aux Actions.
 
@@ -591,7 +591,7 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
                             await unterkunftRepository.freigeben(u.id, b.id, heute(), akteur);
                             toast && toast(tt("Freigegeben ✓"));
                           } catch (e) { toast && toast(e.message, "err"); }
-                        })}>↩ {tt("auszieht heute")}</button>
+                        })}>↩ {tt("zieht heute aus")}</button>
                         /* R34 : un séjour À VENIR n'a pas eu d'Auszug — il se retire. */
                         : aufenthaltKuenftig(b, heute()) ? <button className="linkbtn" data-anker="unterkunft.haeuser.karte.aufenthalt-entfernen"
                           title={tt("Der Aufenthalt hat noch nicht begonnen — er wird entfernt")}
@@ -636,7 +636,7 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
                         <td className="tnum" data-label={tt("Monat")}>{datumDe(z.monat)}</td><td className="r tnum" data-label={tt("Soll")}>{euro(z.soll)}</td>
                         <td className="r tnum" data-label={tt("Bezahlt")}>{z.ist ? euro(z.ist) : "—"}</td>
                         <td data-label={tt("Stand")}><span className={"wchip " + (z.status === "bezahlt" ? "green" : z.status === "teilweise" ? "amber" : "red")}>
-                          {tt(z.status)}</span></td>
+                          {tt(z.status)}</span>{z.ist - z.soll >= 0.01 ? <span className="wchip amber">{euro(z.ist - z.soll)} {tt("zu viel")}</span> : null}</td>
                       </tr>))}
                   </tbody></table>
                 </div>}
@@ -648,7 +648,7 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
                       {/* 04.09.2026, R6 : de l'ARGENT ENCAISSÉ. Le rôle décide,
                           le motif est Pflicht, le mois clos refuse. */}
                       {darfIchSchreiben &&
-                      <button className="edp-del no-print" style={{ marginLeft: 4 }}
+                      <button aria-label={tt("Zahlung löschen — Grund ist Pflicht")} className="edp-del no-print" style={{ marginLeft: 4 }}
                         title={tt("Zahlung löschen — Grund ist Pflicht")}
                         onClick={async () => {
                           const a = await frage({ titel: tt("Zahlung löschen — warum? (Pflicht, bleibt im Verlauf)"),

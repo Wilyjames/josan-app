@@ -144,25 +144,6 @@ export async function zieleLesen(ids, { rpc = echtesRpc, jetzt = Date.now() } = 
 }
 
 // ------------------------------------------------------------
-//  23.12.2026 — UN FAIT, UN COMPTE, UNE CLOCHE. L'émetteur écrit une cloche par profil (« ln-abgelehnt-esk:einsatzleiter:… »,
-//  « …:projektmanager:… ») ; le catalogue les remettait toutes au même compte, chacune sous son id : la personne lisait
-//  deux fois la même phrase. Une cloche remise à un compte prend l'id de la première qui dit la même chose (même type,
-//  titre, texte) et dont l'id ne diffère QUE par le nom du profil : le serveur ne garde alors qu'une ligne.
-// ------------------------------------------------------------
-const ohneProfil = (id) => String(id).split(":").map((t) => (BUERO_PROFILE.includes(t) ? "*" : t)).join(":");
-export function gleicheIdJeKonto(lot, original, gemerkt) {
-  return lot.map((n) => {
-    if (!n || original.includes(n) || !n.id || !String(n.an || "").startsWith("konto:")) return n;
-    const k = JSON.stringify([n.an, n.typ, n.titel, n.text, ohneProfil(n.id)]);
-    const erste = gemerkt.get(k);
-    if (erste) return erste === n.id ? n : { ...n, id: erste };
-    if (gemerkt.size >= 500) gemerkt.delete(gemerkt.keys().next().value);
-    gemerkt.set(k, n.id);
-    return n;
-  });
-}
-
-// ------------------------------------------------------------
 //  L'ACCROCHE AU DÉPÔT DE LA GLOCKE (une ligne en fin de notifications/repository.js, comme signalEinmalAnbringen).
 //  `sende` et `sendeAlle` passent par la règle ; le retrait, la lecture et les gestes ne changent pas.
 // ------------------------------------------------------------
@@ -172,7 +153,7 @@ export function katalogGlockeAnbringen(repo, { backend = () => "", an = ueberall
   const sendeAlle = repo.sendeAlle;
   if (typeof sende !== "function" || typeof sendeAlle !== "function") return repo;
   const ein = () => { try { return an() === true; } catch { return false; } };
-  const gleich = (lot) => ({ lot, von: lot.map((_, i) => i) }), gemerkt = new Map();   // 23.12.2026 : l'id de la première cloche d'un fait, par compte
+  const gleich = (lot) => ({ lot, von: lot.map((_, i) => i) });
   const umleiten = async (lot) => {
     const ids = lot.map((n) => (n && typeof n === "object" ? glockeZeileQ1(n.typ) : null)).filter((z, i) => z && bueroAdresse(lot[i].an));   // Q1 #9 : clé AUS = glockeZeile
     if (!ids.length) return gleich(lot);
@@ -182,8 +163,7 @@ export function katalogGlockeAnbringen(repo, { backend = () => "", an = ueberall
     try { mehrere = backend() === "tables"; } catch { mehrere = false; }
     let ers = false;
     try { ers = ersetzen() === true; } catch { ers = false; }
-    const u = glockenUmleitenMitHerkunft(lot, ziele, { ersetzen: ers, mehrere });
-    return mehrere ? { lot: gleicheIdJeKonto(u.lot, lot, gemerkt), von: u.von } : u;
+    return glockenUmleitenMitHerkunft(lot, ziele, { ersetzen: ers, mehrere });
   };
   // AUS : l'appel d'hier, sans même un tour de plus (la fonction n'est pas async : la promesse rendue est celle d'hier)
   repo.sende = function sendeNachKatalog(n) {

@@ -59,7 +59,7 @@ describe("R34 · la ligne SUCHEN ouvre la recherche Booking / Airbnb", () => {
     expect(html).toContain('data-anker="unterkunft.uebersicht.suche.airbnb"');
     expect(html).toContain("airbnb.de/s/" + encodeURIComponent("Hauptstraße 1, 67346 Speyer"));
     expect(html).toContain('data-anker="unterkunft.uebersicht.suche.fiche"');
-    expect(s.fiche).toContain("Anreise: 2026-11-02");
+    expect(s.fiche).toContain("Anreise: 02.11.2026");
   });
 
   it("② deux domaines, aucun nom de personne dans un lien", async () => {
