@@ -94,6 +94,10 @@ describe('Autopilot · die wirkliche letzte Lesung hinter den Bauern', () => {
     let melde; const t = teile(), lies = autopilotLesungNeu(t, { liste: () => [], auf: (f) => { melde = f } }), K = kontextNeu({ jetzt: T0 }); melde([{ key: 'plan:index', am: T0 - M }]); await laufen(K, t); expect(lies(K).fehlt).toEqual([])
     const K2 = kontextNeu({ jetzt: T0 + M, alt: K }); await laufen(K2, t); melde([{ key: 'plan:index', am: T0 + M + 5 }]); expect(lies(K2).fehlt).toEqual(['Wochenplan'])
   })
+  it('Server wieder da: ein noch offener Fehler von VOR dem Durchgang hält ihn nicht an ; einer aus diesem Durchgang schon', async () => {
+    let offen = []; const t = teile(), lies = autopilotLesungNeu(t, { liste: () => offen }), lauf = async (am) => { offen = [{ key: 'plan:index', am }]; const K = kontextNeu({ jetzt: T0 }); await laufen(K, t); return lies(K).fehlt }
+    expect(await lauf(T0 - M)).toEqual([]); expect(await lauf(T0 + 1)).toEqual(['Wochenplan'])
+  })
   it('eine gehaltene Quelle zählt mit der Uhr ihrer eigenen Lesung', async () => {
     const t = teile(), K = kontextNeu({ jetzt: T0 }); await laufen(K, t); const mit = (q) => { K.werte.set('QSTAND', q); return lesungFuerAutopilot(K, t) }, iso = (min) => new Date(T0 - min * M).toISOString()
     expect(mit([{ quelle: 'leitstand', name: 'Leitstand', zustand: 'teilweise', gelesenAm: iso(5), teile: [{ name: 'Wochenplan', gelesenAm: iso(40) }, { name: 'Soll', gelesenAm: iso(7) }] }])).toEqual({ gelesen: T0 - 40 * M, fehlt: [] })
