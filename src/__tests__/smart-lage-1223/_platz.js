@@ -5,7 +5,9 @@ export const LAGE_APP_PLATZ = Object.freeze([
   Object.freeze([":undefined)}/>}</div>;return", ":undefined)}/></div>;return"]),
 ]);
 export const LEITSTAND_PLATZ = Object.freeze([
-  Object.freeze([" offenStart = null, teil = null }) {", " offenStart = null }) {"]),
+  Object.freeze([" offenStart = null, teil = null, zuerst = null }) {", " offenStart = null }) {"]),
+  Object.freeze(["  if (!daten) return <Huelle>{zuerst ? <KetteZuerst da={zuerst} heute={heute} zeitraumStart={zeitraumStart} sonst={<Skelett zeilen={5} />} /> : <Skelett zeilen={5} />}</Huelle>;", "  if (!daten) return <Huelle><Skelett zeilen={5} /></Huelle>;"]),   // zuerst1223.js : ce qui est lu, d'abord
+  Object.freeze([" import { KetteZuerst } from \"./KetteZuerst.jsx\";", ""]),
   Object.freeze(["  const schonOben = teil === \"rest\" && zeitraum === zeitraumHotfix(zeitraumStart, heute) /* la Kette et ses tuiles sont en haut de la Lage ; un autre Zeitraum choisi ici les montre ici */; const bedRuhig =", "  const bedRuhig ="]),
   Object.freeze(["      {teil === \"oben\" ? null : <><Held auge={", "      <Held auge={"]),
   Object.freeze([" }} /></>}{kopf && !schonOben ? <KetteKopf ", " }} />{kopf ? <KetteKopf "]),
