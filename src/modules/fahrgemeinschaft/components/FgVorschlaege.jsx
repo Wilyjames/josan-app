@@ -40,7 +40,7 @@ const STATUS_FARBE = { Vorschlag: "blue", "Bestätigt": "green", Abgelehnt: "red
 export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unterkuenfte = [],
   fuehrerscheine = {}, zuordnungen = [], fahrzeuge = [], fahrten = [],
   vorschlaege = [], fahrgemeinschaften = [], regeln = {}, baustellenAdr = {},
-  tagEintraege = [], toast, akteur = "Einsatzleitung", drole = "einsatzleiter",
+  tagEintraege = [], probleme = [], toast, akteur = "Einsatzleitung", drole = "einsatzleiter",
   schreibRechte = null }) {
   const [zielBs, setZielBs] = useState("");
   const [bestForm, setBestForm] = useState(null); // { vorschlagId, treffpunkt, abfahrtZeit }
@@ -442,6 +442,7 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
                   {f.durchgefuehrt && <span className="wchip green">✓ {tt("durchgeführt — Ersparnis real")}</span>}
                 </div>
                 {!!planNeu.length && <div className="warnrow">⚠ {tt("Plan geändert, Fahrt wird geprüft")}: {planNeu.map((p) => p.text).join(" · ")}</div>}{/* R6 : le refus a un MOTIF — il se lit avant de se lever. */}
+                {f.status === "Problem" && probleme.filter((p) => p && p.status === "offen" && p.fgId === f.id && p.text).map((p) => <div key={p.id} className="warnrow" data-anker="fg.entschieden.problem">⚠ {tt("Problem")}: {tt(p.text)}</div>)}
                 {f.status === "Abgelehnt" && f.ablehnGrund &&
                   <div className="warnrow">✗ {tt("Grund der Ablehnung")}: {f.ablehnGrund}</div>}
                 {f.status === "Änderung erforderlich" && f.bestaetigungAufgehobenGrund &&

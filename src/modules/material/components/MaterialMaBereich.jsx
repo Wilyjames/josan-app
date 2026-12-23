@@ -5,7 +5,7 @@
 //  EXACTEMENT — il rescanne pour rendre. Verlauf personnel de tous ses scans.
 //  Deep-link ?mat=<id> (appareil photo natif iPhone/Android) ouvre l'article ici.
 // ============================================================
-import { useEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { heldSatz } from "../heldSatz.js"; import { useEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { kartenPuces } from "../maKartenPuces.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
@@ -222,7 +222,7 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
       <section className="ma-mat-hero">
         <div className="ma-mat-hero-copy">
           <span className="ma-mat-eyebrow">{secIkone("📦")} {tt("Mein Material")}</span>
-          <h2>{tt("Alles im Blick. Alles sauber zurück.")}</h2>
+          <h2>{tt("Alles im Blick.")} {tt(heldSatz({ gelesen: mat.gelesen, bei: mein.length, unterwegs: uebergaben.length, pruefung: pruefung.length }))}</h2>
           <p>{tt("Scanne den QR-Code beim Mitnehmen und beim Zurückbringen. So weißt du jederzeit, was noch bei dir ist.")}</p>
         </div>
         <button className="ma-mat-scan no-print" disabled={nurLesen} data-anker="ma-material-scan"
@@ -680,6 +680,7 @@ function MaMaterialSheet({ artikel, bewegungen, rueckgaben = [], maName, maId, b
                   onClick={() => buchen("nehmen")}>✓ {tt("Mitnehmen")}</button>
                 <button className="btn-ghost sm" disabled={busy} onClick={() => setModus(null)}>{tt("Abbrechen")}</button>
               </div>
+              {(!clean(baustelle) || !(mengeNum > 0)) && <div className="hint ma-mat-form-error" data-anker="ma-material-nehmen-fehlt">{tt(!clean(baustelle) ? "Zuerst die Baustelle angeben" : "Zuerst eine Menge größer als 0 angeben")}</div>}
               {mengeNum > stand.imLager && <div className="hint ma-mat-form-error">{tt("Diese Menge ist nicht im Lager verfügbar.")}</div>}
             </div>
           )}
@@ -717,6 +718,8 @@ function MaMaterialSheet({ artikel, bewegungen, rueckgaben = [], maName, maId, b
                  salarié voyait un bouton gris et une astérisque, sans savoir
                  lequel des quatre champs le retenait. C'est la règle posée le
                  même jour pour les refus : nommer le motif, toujours. */}
+              {/* A4 (23.12) : « 1,5 » ou un champ vide ne le disaient que dans l'infobulle, invisible au doigt. */}
+              {(!(mengeNum > 0) || halbesStueck) && !(rueckMax <= 0 && schonPruefung > 0) && <div className="hint ma-mat-form-error" data-anker="ma-material-rueck-menge">{tt(!(mengeNum > 0) ? "Zuerst eine Menge größer als 0 angeben" : "Stückzahl muss eine ganze Zahl sein")}</div>}
               {!foto && !rueckUngueltig &&
                 <div className="hint ma-mat-form-error">{tt("Noch ein Foto des Materials — ohne Foto kann die Rückgabe nicht geprüft werden.")}</div>}
               {rueckMax <= 0 && schonPruefung > 0
