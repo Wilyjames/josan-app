@@ -2,7 +2,7 @@
    fenster(titel, html, art): '' = Fenster in der Mitte · 'menue:<data-do>' = geht unter dem Knopf auf, der so heißt · 'suche' = oben, immer gleich hoch · 'breit' = mit Verzeichnis der Abschnitte.
    Am Telefon ist jedes davon ein Blatt von unten: Griff, Titel und Kreuz oben, der Finger zieht sie zu. Aussehen: stil-zz2-menues.css. */
 const MEN = (() => {
-  const klein = () => innerWidth <= 740, sichtbar = e => !!e && e.getClientRects().length > 0;
+  const klein = () => innerWidth <= 950, sichtbar = e => !!e && e.getClientRects().length > 0;
   let ART = '', EBKNOPF = null;
   /* unter dem Knopf, rechts bündig, nie über den Rand */
   function lege(f) {
@@ -56,6 +56,9 @@ const MEN = (() => {
   addEventListener('resize', () => { if ($('fenster').open) lege($('fenster')); });
   BEW.push(() => { ACT.ebenenZu = () => ebenen(false, true); ACT.absatz = n => springe(n); });
   /* Alles finden: unter welcher Überschrift ein Treffer steht */
-  const sorte = ([, u, d]) => { const [a, h = ''] = d.split(':'); return a === 'fallId' ? 'Fälle' : a === 'ding' ? 'Schichten, Dokumente und Dinge' : /^Kette/.test(u) ? 'Ketten' : /^Wer bekommt|^alter Weg/.test(u) ? 'Verteilung' : /^Funktion/.test(u) ? 'Funktionen' : /^führt zu/.test(u) ? 'Andere Namen' : /^bs\./.test(h) ? 'Baustellen' : /^ma\./.test(h) ? 'Mitarbeiter' : HAUS[h] && HAUS[h].modul ? 'Module' : 'Gebäude'; };
+  /* Jede Funktion ist in zwei Klicks da: Lupe, dann ihre Zeile. Sie stehen zuoberst und sind mit ihrem Namen zu finden */
+  const DIREKT = [['Die neun Motoren', 'Was die Seite rechnet, mit dem Ergebnis von jetzt', 'motoren', 'gear'], ['Mitteilungen', 'Was die App meldet, und wer es bekommt', 'glocke', 'bell'], ['Wiedergabe', 'Die letzten Einträge noch einmal ansehen', 'live', 'undo'], ['Organisation, 17 Profile', 'Mit den Augen eines Profils ansehen', 'profile', 'users'], ['Übung', 'Einen Tag durchspielen, nichts wird gespeichert', 'uebung', 'sim'], ['Prüfen, Bild für Bild', 'Jede Ansicht der Seite ansehen', 'liste', 'check']];
+  BEW.push(() => { const um = t => t.toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss'); [...DIREKT].reverse().forEach(([n, u, d, i]) => { SUCHL.unshift([n, u, d, i, C.mint]); SUCHT.unshift(um(n + ' ' + u)); }); });
+  const sorte = ([, u, d]) => { const [a, h = ''] = d.split(':'); return !h ? 'Direkt öffnen' : a === 'fallId' ? 'Fälle' : a === 'ding' ? 'Schichten, Dokumente und Dinge' : /^Kette/.test(u) ? 'Ketten' : /^Wer bekommt|^alter Weg/.test(u) ? 'Verteilung' : /^Funktion/.test(u) ? 'Funktionen' : /^führt zu/.test(u) ? 'Andere Namen' : /^bs\./.test(h) ? 'Baustellen' : /^ma\./.test(h) ? 'Mitarbeiter' : HAUS[h] && HAUS[h].modul ? 'Module' : 'Gebäude'; };
   return { ort, ebenen, sorte };
 })();

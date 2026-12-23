@@ -3,9 +3,9 @@
    was hilft und was sonst noch kommt. Alles andere steht hinter „Mehr zur Vorhersage“: bestätigter Stand, Stunden je Bahnhof, Grundlage, Annahmen
    und „Vorhersage gegen Ist“ (Motor 6). Eine festgehaltene Vorhersage wird nie geändert ; was nie nachgerechnet werden konnte, heißt so, nie 0. */
 function pVoraus() {
-  const K = RE.m.kommt.k, t = S.vk ? 1 : 0, GER = DATUM + ', ' + RE.m.kommt.um + ' Uhr';
-  const reiter = `<div class="bahn vkt" role="tablist">${[['Überblick', !t && !S.vm], ['Einzeln', !t && !!S.vm], ['Trifft sie zu?', !!t], ['Kosten', false]].map(([n, an], i) => `<button role="tab" aria-selected="${an}" class="${an ? 'an' : ''}" data-do="vsicht:${i}">${n}</button>`).join('')}</div>`;
-  return t ? vIst(K, reiter) : vKommt(K, reiter, GER);
+  const K = RE.m.kommt.k, t = S.vk === 2 ? 2 : S.vk ? 1 : 0, GER = DATUM + ', ' + RE.m.kommt.um + ' Uhr';
+  const reiter = `<div class="bahn vkt" role="tablist">${[['Überblick', !t && !S.vm, 0], ['Einzeln', !t && !!S.vm, 1], ['Zwei Wege', t === 2, 4], ['Trifft sie zu?', t === 1, 2], ['Kosten', false, 3]].map(([n, an, i]) => `<button role="tab" aria-selected="${an}" class="${an ? 'an' : ''}" data-do="vsicht:${i}">${n}</button>`).join('')}</div>`;
+  return t === 2 ? ZWEIWEGE.tafel(reiter) : t ? vIst(K, reiter) : vKommt(K, reiter, GER);
 }
 /* ---------- VORAUSK: je Zeitraum die Risiken in klaren Sätzen ----------
    Quellen: der gerechnete Wochenplan (R.woche, mit den Annahmen der Probe), die roten Zeilen der Vorschau (RE.m.kommt.k.h[0].rot), die Fälle (FALL), die Fristen mit
@@ -35,11 +35,11 @@ const VORAUSK = (() => {
   }
   const RXS = /^(?:\d+ Schicht(?:en, zuerst)?: )?(.+?), (?:Mo|Di|Mi|Do|Fr|Sa|So) (\d\d)\.(\d\d)\.(\d{4}), (\d\d:\d\d)–(\d\d:\d\d) Uhr/, FA = { 'absage-gemeldet': 'Absage, Ersatz fehlt', abgesagt: 'Absage, Ersatz fehlt', pflicht: 'Prüfungsschein fehlt', abwesend: 'Person ist abwesend' };
   function schichten() {
-    const m = new Map(), jz = J(), w = typeof R !== 'undefined' && R && typeof R.woche === 'function' ? R.woche() : undefined, da = !!(w && w.gelesen), best = new Map(da && w.opt.length ? w.opt[0].wahl.map(x => [x.o, x]) : []);
+    const m = new Map(), jz = J(), w = typeof R !== 'undefined' && R && typeof R.woche === 'function' ? R.woche() : undefined, da = !!(w && w.gelesen), best = new Map(da && w.opt.length ? w.opt[0].wahl.map(x => [x.o >= 0 ? x.o : x.id, x]) : []);
     const neu = (k, q) => { const a = m.get(k); if (!a) m.set(k, q); else for (const e in q) if (a[e] == null) a[e] = q[e]; };
     if (da) {
-      for (const s of w.woche) if (s.off > 0 && s.bis > jz) neu(s.o, { o: s.o, b: s.b, bn: s.bn, von: s.von, bis: s.bis, std: s.off / 60, ...grund(s.gr, s.o) });
-      for (const x of best.values()) if (x.bis > jz && !x.bes.length && x.fz && x.fz.art === 'neu') neu(x.o, { o: x.o, b: x.b, bn: x.bn, von: x.von, bis: x.bis, std: x.min / 60, art: 'fz', was: 'Fahrzeug fehlt' });
+      for (const s of w.woche) if (s.off > 0 && s.bis > jz) neu(s.o >= 0 ? s.o : s.id /* eine neue Baustelle aus „Was wäre wenn?“ hat noch keinen Platz in der Stadt */, { o: s.o, b: s.b, bn: s.bn, von: s.von, bis: s.bis, std: s.off / 60, ...grund(s.gr, s.o) });
+      for (const x of best.values()) if (x.bis > jz && !x.bes.length && x.fz && x.fz.art === 'neu') neu(x.o >= 0 ? x.o : x.id, { o: x.o, b: x.b, bn: x.bn, von: x.von, bis: x.bis, std: x.min / 60, art: 'fz', was: 'Fahrzeug fehlt' });
     }
     /* was die App selbst für heute rot sieht: Hier zählen nur die Stunden, die ab jetzt noch zu retten sind */
     for (const q of L(K().h[0].rot)) { const o = q[5] ? q[5][2] : null, x = o == null ? null : m.get(o) || ausDing(o); if (!x) continue; const fe = /^Es fehlt: (.+?)\.(?: |$)/.exec(q[1] || ''), fn = fe ? fkt(fe[1]) : ''; neu(o, { ...x, o, ...(/Fahrzeug/.test(q[1]) ? { art: 'fz', was: 'Fahrzeug fehlt' } : { art: 'platz', was: fn ? fn + ' fehlt' : 'Person fehlt', fn, n: 1 }) }); Object.assign(m.get(o), { std: q[4] == null ? m.get(o).std : q[4], tun: q[3] || '' }); }
@@ -50,7 +50,7 @@ const VORAUSK = (() => {
       for (const s of l) { const k = s.o >= 0 ? s.o : s.bn + s.von, vor = m.get(k); if (vor) vor.fall = vor.fall || f.id; else if (FA[so]) neu(k, { ...s, art: so === 'pflicht' ? 'schein' : 'absage', was: FA[so], std: f.st ? f.st / l.length : null, fall: f.id }); }
       if (!l.length && f.f.b >= 0) { const z = /^(\d\d)\.(\d\d)\.(\d{4}), (\d\d:\d\d)/.exec(f.f.bis || f.bis || ''); if (z && KERN.berlinMinuten) { const von = KERN.berlinMinuten(`${z[3]}-${z[2]}-${z[1]}`, z[4]); for (const s of m.values()) if (s.b === f.f.b && s.von === von) s.fall = s.fall || f.id; } }
     }
-    for (const s of m.values()) { if (!s.fall && s.o >= 0 && typeof kfall === 'function') s.fall = kfall(s.o) || ''; s.weg = best.get(s.o) || null; s.tag = tagV(s.von); s.zr = s.von <= jz + 60 ? 0 : s.tag === HEUTE() ? 1 : 2; }
+    for (const [kk, s] of m) { if (!s.fall && s.o >= 0 && typeof kfall === 'function') s.fall = kfall(s.o) || ''; s.weg = best.get(kk) || null; s.tag = tagV(s.von); s.zr = s.von <= jz + 60 ? 0 : s.tag === HEUTE() ? 1 : 2; }
     return { l: [...m.values()].sort((a, b) => a.von - b.von), rechnet: w === null, da };
   }
   const HAUSF = { fz: 'fuhrpark', tuev: 'fuhrpark', schein: 'verwaltung' }, stdW = h => (h == null ? '' : std(runde(h)));
