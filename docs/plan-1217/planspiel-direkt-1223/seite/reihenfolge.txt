@@ -87,6 +87,7 @@ tasten.js
 uebergabe.js
 entschieden.js
 ueberblick.js
+liegt.js
 antwort-jetzt.js
 direkt-kern.js
 neuer-stand.js
