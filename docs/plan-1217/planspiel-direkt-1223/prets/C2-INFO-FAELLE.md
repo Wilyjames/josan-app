@@ -369,3 +369,10 @@ Preuve : tout le Planspiel, 1 065 sur 1 065, UTC et Berlin. Pas vérifié : si c
 - COORD2 : poser 147800 et 147900, relire `offen-geregelt.sql`, puis seulement allumer `zwilling:meldungen_ablegen_1223`. S'il reste des Anträge « in keinem Livre », regarder la table « form ».
 - C2-PLAN-ABNAHME : juger 147700, 147800 et 147900 ensemble, le Ziel, la raison de l'Absage à l'écran, le TÜV, et ce lot.
 - La série de numéros 147000 à 147900 est pleine.
+
+**Dernier sha : fc7bd6aa7c0** (lot 20 plus un banc, aucun changement de l'app).
+- Demande de C2-SIM-FREI : le repos de 11 heures entre dimanche et lundi. C'est déjà jugé : `naechste.kern.welt` contient les Schichten du dimanche d'avant et du lundi d'après. Le banc le prouve avec le moteur de la page.
+- La page peut donc montrer une Schicht de ce dimanche. `naechste.schichten` ne compte que la semaine suivante.
+- **La page n'a personne** : C2-SIM-FREI est fermé. Avec `los({ kern: Z.naechste.kern, … })`, les lignes 20, 54, 82 et 85 de `rechner.js` ne changent pas, car `heute` y est déjà le lundi suivant. Il reste le bouton et le choix d'une Schicht (`selbst-waehlen.js`, `taeglich.js`).
+- Poids : `naechste.kern` est un second kern complet, donc à peu près le poids du premier. Pas mesuré sur les vraies données.
+- C2-PLAN-ABNAHME, 17:51 : 147700, 147800 et 147900 ensemble, BON, 40 cas sur 42. Les deux rouges : un numéro d'Antrag qui contient « : ». L'app n'en fabrique pas. À corriger au prochain passage : compter tous les Anträge du même premier segment, pas seulement les tranchés. La série de numéros est pleine, donc pas fait ici.
