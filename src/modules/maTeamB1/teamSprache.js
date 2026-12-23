@@ -12,13 +12,13 @@
 // ============================================================
 import { spracheRepository } from "../chat/sprache/repository.js";
 import { spracheFehler, spracheText, welleNormieren, neueSpracheId, SPRACHE_MAX_MS } from "../chat/sprache/vertrag.js";
-import { sendeGelungen } from "../chat/logic.js";
+import { sendeGelungen } from "../chat/logic.js"; import { fadenBereit } from "../chat/fadenBereit.js";   // MA-3 23.12 : le premier message d'un chat peut être vocal
 import { MA_ANSICHT_SPERRWORT } from "../../lib/roles.js";
 
 export const ARCHIVIERT_TEXT = "Diese Baustelle ist abgeschlossen — der Chat ist archiviert (nur lesen).";
 export const NOCHMAL_TEXT = "Das hat nicht geklappt — bitte erneut versuchen.";
 
-export async function teamSpracheSenden(e, { aktiv, konv, nurLesen = false, archiviert = false, idRef, repo = spracheRepository, neueId = neueSpracheId }) {
+export async function teamSpracheSenden(e, { aktiv, konv, nurLesen = false, archiviert = false, idRef, repo = spracheRepository, neueId = neueSpracheId, faden = fadenBereit }) {
   if (nurLesen) throw new Error(MA_ANSICHT_SPERRWORT);
   if (archiviert) throw new Error(ARCHIVIERT_TEXT);
   const dauerMs = Math.min(SPRACHE_MAX_MS, Math.round(Number(e && e.dauerMs) || 0));
@@ -27,6 +27,7 @@ export async function teamSpracheSenden(e, { aktiv, konv, nurLesen = false, arch
   if (!idRef.current) idRef.current = neueId();
   const id = idRef.current;
   const welle = welleNormieren(e.pegel);
+  await faden(aktiv.konvId, konv.list);
   try { await repo.ablegen(aktiv.konvId, id, { blob: e.blob, mime: e.mime, dauerMs, welle }); }
   catch (err) {
     throw new Error(err && err.code === "42501" ? "Dafür fehlt die Berechtigung."

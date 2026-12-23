@@ -10,7 +10,7 @@
 //   ④ forme : même nombre de lignes qu'à b1eebe51f3, chaque ligne changée porte la clé.
 //  Données inventées. Aucun fichier de paie ouvert (exécution transitive seulement, 3 modules de paie remplacés par nom).
 // ============================================================
-import { SRV1_TEAM_ZEILEN } from "./_ma1-1223-zeilen.js";
+import { SRV1_TEAM_ZEILEN } from "./_ma1-1223-zeilen.js"; import { MA3_FADEN_ZEILEN } from "./_ma3-1223-zeilen.js";
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
@@ -113,7 +113,7 @@ describe("④ AUS à l'octet · forme des fichiers touchés (lot 2)", () => {
       expect(neu.length, d).toBe(alt.length);
       const anders = neu.filter((z, i) => z !== alt[i]);
       expect(anders.length, d).toBeGreaterThan(0);
-      for (const z of anders) expect(/dossierAudit|dossier_audit|gefallen|Gefallen/.test(z) || SRV1_TEAM_ZEILEN.includes(z), `${d} : ${z.slice(0, 120)}`).toBe(true);
+      for (const z of anders) expect(/dossierAudit|dossier_audit|gefallen|Gefallen/.test(z) || SRV1_TEAM_ZEILEN.includes(z) || MA3_FADEN_ZEILEN.includes(z), `${d} : ${z.slice(0, 120)}`).toBe(true);
     }
   });
 });
