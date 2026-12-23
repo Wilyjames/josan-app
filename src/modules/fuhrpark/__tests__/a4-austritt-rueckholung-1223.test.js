@@ -4,6 +4,7 @@ import { MEM, setDemo, sSet, sGet } from "../../../lib/storage.js";
 import { berlinTag, berlinTagPlus, berlinDatum } from "../../../lib/dates.js";
 import { fuhrparkRepository, FUHRPARK_KEY } from "../repository.js";
 import { FAHRGN_KEY } from "../../fahrgemeinschaft/repository.js";
+import { fahrzeugVorschlaege } from "../planBedarf.js";
 import { notificationsRepository } from "../../notifications/repository.js";
 import { rueckholMeldung, rueckholId, wagenBeiPerson, rueckholungOffen } from "../austrittRueckholung1223.js";
 
@@ -65,5 +66,13 @@ describe("la demande tombe", () => {
     expect(rueckholungOffen(S, "F1")).toMatchObject({ mitarbeiterName: "Anna Übung" }); expect(rueckholungOffen(S, "F2")).toBe(null);
     const p = (ts, w) => ({ ...S, protokolle: [{ fahrzeugId: "F1", art: "rueckgabe", ts, widerrufen: w }] });
     expect(rueckholungOffen(p("2099-01-01T00:00:00.000Z"), "F1")).toBe(null); expect(rueckholungOffen(p("2099-01-01T00:00:00.000Z", true), "F1")).not.toBe(null); expect(rueckholungOffen(p("2020-01-01T00:00:00.000Z"), "F1")).not.toBe(null);
+  });
+});
+describe("une voiture pas encore revenue n'est pas « frei »", () => {
+  it("la proposition la met en dernier et le dit ; revenue, elle redevient une voiture comme les autres", async () => {
+    await geht(); const S = await sGet(FUHRPARK_KEY, null), F3 = { ...FZ[1], id: "F3", kennzeichen: "XX-UE 3", mitarbeiterId: null };
+    const v = (protokolle) => fahrzeugVorschlaege({ bedarf: { von: tag(1), bis: tag(1), plaetzeNoetig: 1, maId: "x" }, fahrzeuge: [...S.fahrzeuge, F3], zuordnungen: S.zuordnungen, protokolle }).filter((x) => x.kennzeichen !== "XX-UE 2");
+    expect(v([]).map((x) => [x.kennzeichen, x.gruende[0]])).toEqual([["XX-UE 3", "frei im Zeitraum"], ["XX-UE 1", "noch nicht zurück von Anna Übung"]]);
+    expect(v([{ fahrzeugId: "F1", art: "rueckgabe", ts: "2099-01-01T00:00:00.000Z" }]).every((x) => x.gruende[0] === "frei im Zeitraum")).toBe(true);
   });
 });
