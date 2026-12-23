@@ -30053,6 +30053,12 @@
      "beleg": null
     },
     {
+     "geste": "projekte.vertragsdatenSpeichern",
+     "profil": "projektmanager",
+     "ecran": "ProjektAuftrag",
+     "beleg": null
+    },
+    {
      "geste": "projekte.baustelleZuordnen",
      "profil": "projektmanager",
      "ecran": null,
@@ -30080,12 +30086,6 @@
      "geste": "projekte.machbarkeitVarianteVerwerfen",
      "profil": "projektmanager",
      "ecran": null,
-     "beleg": null
-    },
-    {
-     "geste": "projekte.vertragsdatenSpeichern",
-     "profil": "projektmanager",
-     "ecran": "ProjektAuftrag",
      "beleg": null
     }
    ],
