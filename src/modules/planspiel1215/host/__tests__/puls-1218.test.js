@@ -102,7 +102,9 @@ describe("④ le texte et le montage", () => {
     const HEUTE = [['import { heuteLaden } from "./plan1222/heute/platz.js"; ', ""], ["altLaden(altAn), heuteLaden(datenLaden)]).then(([gen, alt, heute]) => {", "altLaden(altAn)]).then(([gen, alt]) => {"],
       [" if (heute && !app.heute) app.heute = heute;   // PLAN 1222 (fix:planspiel_stand_heute_1222 ; AUS : null, rien)", ""],
       // C2-PLAN-PROFILE 22.12. (planspiel:plan_konzept_1222) : « Im Planspiel zeigen » d'un écran ouvre l'onglet ; AUS : planZielDa() est faux, « zwilling »
-      ['import { planZielDa } from "./plan1222/profile/planZiel.js"; ', ""], ['useState(() => (planZielDa() ? "planspiel" : "zwilling"));   // PLAN 22.12 : « Im Planspiel zeigen » d\'un écran ; AUS : toujours « zwilling »', 'useState("zwilling");']];
+      ['import { planZielDa } from "./plan1222/profile/planZiel.js"; ', ""], ['useState(() => (planZielDa() || stadtFallDa() ? "planspiel" : "zwilling"));   // PLAN 22.12 : « Im Planspiel zeigen » d\'un écran, ou un cas du Wochenplan (planspiel:ville_modi_1222) ; AUS : toujours « zwilling »', 'useState("zwilling");'],
+      // VILLE-MODI 22.12. (planspiel:ville_modi_1222) : un cas ouvert depuis le Wochenplan ouvre l'onglet ; AUS : stadtFallDa() est faux
+      ['import { stadtFallDa } from "./plan1222/ville-modi/fallZiel.js"; ', ""]];
     // FASSUNG 1223 (planspiel:fassung_1223, ordre du Chef 23.12.) : LISTE FERMÉE de deux compléments nommés (l'import du bouton à la fin de la
     // ligne des imports de schalter.js, le bouton à la fin de la ligne qui ferme la rangée des onglets), chacun trouvé une seule fois et retiré.
     const FASSUNG = [[" import { FassungKnopf } from \"./fassungKnopf1223.jsx\";   /* FASSUNG 1223 (planspiel:fassung_1223 ; AUS : null, rien) */", ""], ["<FassungKnopf profil={profil} />{/* FASSUNG 1223 */}", ""]];
