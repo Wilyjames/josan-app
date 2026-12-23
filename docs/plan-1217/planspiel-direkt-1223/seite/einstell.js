@@ -13,7 +13,7 @@ const EINST = (() => {
   if (!Z) return { da: false, tafel: () => teil('<h2>Alle Einstellungen</h2><p>' + (RECHTP.ein() ? 'nicht gelesen' : 'Für dein Profil nicht sichtbar. Die Einstellungen deiner Häuser findest du in den Häusern.') + '</p>'), zahlen: () => null, bild: () => null, stufeGlobal: () => null };
   const R = Z.r, K = Z.kat, ZU = Z.zust, HKL = Z.hkl, n0 = v => Number(v || 0).toLocaleString('de-DE'), esc = t => String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
   const idx = new Map(R.map((r, i) => [r[0], i])), rid = id => R[idx.get(id)];
-  const st = { tab: 0, fil: 'alle', such: '', mehr: 40, offen: '', haus: '', ber: -1, kl: '', von: '', fam: -1, mitStd: true };   /* mitStd: Was in der App leer ist, füllt der Entwurf mit dem Standard */
+  const st = { tab: 0, fil: 'alle', such: '', mehr: innerWidth < 701 ? 12 : 40, offen: '', haus: '', ber: -1, kl: '', von: '', fam: -1, mitStd: true };   /* mitStd: Was in der App leer ist, füllt der Entwurf mit dem Standard */
   const P = { w: {}, ausf: {}, fest: [] };   /* die Probe: neue Werte je Einstellung · Ausführer eines Bereichs an · übernommene Fassungen */
   const darf = () => RECHTP.ein(), zuTief = r => !!r && RECHTP.tiefId(r[0]) && !RECHTP.tief(), frei = r => darf() && !zuTief(r), lohnProfil = () => S.profil === 'lo';
   const HAUSN = { einsatzleitung: 'Einsatzleitung', wochenplan: 'Wochenplan', baustelle: 'Baustellen', mitarbeiter: 'Mitarbeiter', sakra: 'Sakra', berichte: 'Berichte und Leistungsnachweise', projektmanager: 'Projektmanager', projekte: 'Projekte', teamleiter: 'Teamleiter', antraege: 'Anträge', fuhrpark: 'Fuhrpark', fahrgemeinschaft: 'Fahrgemeinschaft', kraftstoff: 'Kraftstoff', unterkunft: 'Unterkunft', material: 'Material', verwaltung: 'Verwaltung', qm: 'Qualitätsmanagement', kommunikation: 'Kommunikation', finanzen: 'Finanzen', statistiker: 'Statistiker', chefin: 'Geschäftsführung', signale: 'Signale', administrator: 'Administrator', zwilling: 'Zwilling', lohn: 'Lohn' };
@@ -185,12 +185,12 @@ const EINST = (() => {
   /* ----- Befehle ----- */
   const neu = () => { tafelR(); if (typeof AUTO !== 'undefined' && AUTO.neuRechnen) try { if (AUTO.rechteNeu) AUTO.rechteNeu(); AUTO.neuRechnen(); } catch (x) { /* der Autopilot rechnet beim nächsten Öffnen */ } };
   const grundwert = r => (st.mitStd && ZU[r[17]] === 'fehlt' && vorschlag(r) ? vorschlag(r)[2] : r[6]), setze = (r, v) => { if (v === grundwert(r)) delete P.w[r[0]]; else P.w[r[0]] = v; };
-  ACT.einstAlle = (n, v) => { st.von = S.einst && S.einst !== '*' ? S.einst : ''; st.haus = v && HAUSN[v] ? v : ''; if (!st.haus && v !== undefined && v !== '' && !isNaN(n)) st.tab = n; st.fil = 'alle'; st.such = ''; st.mehr = 40; st.offen = ''; S.auto = 0; S.einst = '*'; tafelR(true); };
+  ACT.einstAlle = (n, v) => { st.von = S.einst && S.einst !== '*' ? S.einst : ''; st.haus = v && HAUSN[v] ? v : ''; if (!st.haus && v !== undefined && v !== '' && !isNaN(n)) st.tab = n; st.fil = 'alle'; st.such = ''; st.mehr = innerWidth < 701 ? 12 : 40; st.offen = ''; S.auto = 0; S.einst = '*'; tafelR(true); };
   ACT.eZu = () => { S.einst = st.von || ''; st.von = ''; st.haus = ''; tafelR(true); };
-  ACT.eTab = n => { st.haus = ''; st.tab = n > 7 ? 0 : n; st.fil = 'alle'; st.such = ''; st.mehr = 40; st.offen = ''; st.ber = -1; st.kl = ''; tafelR(true); };
-  ACT.eFil = (n, v) => { st.fil = v || 'alle'; st.mehr = 40; st.offen = ''; tafelR(); };
-  ACT.eBer = n => { st.ber = n; st.mehr = 40; st.offen = ''; tafelR(); };
-  ACT.eKl = (n, v) => { st.kl = v || ''; st.mehr = 40; st.offen = ''; tafelR(); };
+  ACT.eTab = n => { st.haus = ''; st.tab = n > 7 ? 0 : n; st.fil = 'alle'; st.such = ''; st.mehr = innerWidth < 701 ? 12 : 40; st.offen = ''; st.ber = -1; st.kl = ''; tafelR(true); };
+  ACT.eFil = (n, v) => { st.fil = v || 'alle'; st.mehr = innerWidth < 701 ? 12 : 40; st.offen = ''; tafelR(); };
+  ACT.eBer = n => { st.ber = n; st.mehr = innerWidth < 701 ? 12 : 40; st.offen = ''; tafelR(); };
+  ACT.eKl = (n, v) => { st.kl = v || ''; st.mehr = innerWidth < 701 ? 12 : 40; st.offen = ''; tafelR(); };
   ACT.eAuf = (n, v) => { st.offen = st.offen === v ? '' : v; tafelR(); };
   ACT.eMehr = () => { st.mehr += 40; tafelR(); };
   ACT.eFam = n => { st.fam = st.fam === n ? -1 : n; tafelR(); };
@@ -208,7 +208,7 @@ const EINST = (() => {
       + `<p class="kleinp">${EINAPP.geht() ? '' : 'In der App nennst du dazu einen Grund (3 bis 300 Zeichen). '}Jede Änderung steht im Verlauf und lässt sich zurücknehmen. Geld und Lohn: nur mit Ja der Geschäftsführung.</p>${a.length && EINAPP.geht() ? '<p class="kleinp">Ob ein Bereich selbst handelt, kannst du hier nur in der Probe umschalten.</p>' : ''}${EINAPP.knopf('alle')}<div class="paar">${kn('eFertig', 'Übernehmen (Probe)', 'check', EINAPP.geht() ? 'neben' : '')}${kn('zu', 'Nichts ändern', 'back', 'neben')}</div>`); };
   ACT.eFertig = () => { const n = Object.keys(P.w).length + Object.keys(P.ausf).length; P.fest.push({ n, w: { ...P.w }, ausf: { ...P.ausf }, um: new Date() }); PROT.neu({ art: 'annahme', titel: `${zahl(n, 'Einstellung', 'Einstellungen')} in der Probe übernommen`, wer: 'du' }); zuF(); tafelR(true); toast(`Im Entwurf übernommen. ${ENTW}`, ['eRueck', 'Zurücknehmen']); };
   ACT.eRueck = () => { if (!P.fest.length) return; P.fest.pop(); P.w = {}; P.ausf = {}; $('toast').hidden = true; PROT.neu({ art: 'zurueck', titel: 'Übernahme der Einstellungen zurückgenommen. Es gelten wieder die Werte der App.', wer: 'du' }); toast('Zurückgenommen. Es gelten wieder die Werte der App.'); neu(); };
-  document.addEventListener('input', e => { const x = e.target; if (!x.dataset || !('esuch' in x.dataset)) return; st.such = x.value; st.mehr = 40; st.offen = ''; clearTimeout(EINST_T); EINST_T = setTimeout(() => { tafelR(); const f = document.querySelector('[data-esuch]'); if (f) { f.focus(); try { f.setSelectionRange(f.value.length, f.value.length); } catch (y) { /* Suchfeld ohne Auswahl */ } } }, 220); });
+  document.addEventListener('input', e => { const x = e.target; if (!x.dataset || !('esuch' in x.dataset)) return; st.such = x.value; st.mehr = innerWidth < 701 ? 12 : 40; st.offen = ''; clearTimeout(EINST_T); EINST_T = setTimeout(() => { tafelR(); const f = document.querySelector('[data-esuch]'); if (f) { f.focus(); try { f.setSelectionRange(f.value.length, f.value.length); } catch (y) { /* Suchfeld ohne Auswahl */ } } }, 220); });
   TAFEL.push([() => S.einst === '*', tafel]);
   /* Was in der App inzwischen gilt oder dort nicht mehr steht, ist keine Probe mehr */
   const putzen = () => { for (const id of Object.keys(P.w)) { const r = rid(id); if (!r || P.w[id] === r[6]) delete P.w[id]; } };
