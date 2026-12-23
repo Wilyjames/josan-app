@@ -3127,9 +3127,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.antworten (src/modules/lohn/klaerung.js:574)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.antworten (src/modules/lohn/klaerung.js:576)",
    "tor": "lohnKlaerungRepository.antworten",
-   "torOrt": "src/modules/lohn/klaerung.js:574",
+   "torOrt": "src/modules/lohn/klaerung.js:576",
    "eingabe": {
     "id": "<id du cas au statut « Frage gesendet »>",
     "antwort": "LAUF 4, essai : la Schicht a eu lieu, M05 était sur place",
@@ -3164,7 +3164,7 @@
      "porte": "lohnKlaerungRepository.antworten",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:768",
+     "zeile": "src/modules/lohn/klaerung.js:770",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Durchführung“ nicht schreiben",
@@ -6962,9 +6962,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.anlegen (src/modules/lohn/klaerung.js:478)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.anlegen (src/modules/lohn/klaerung.js:480)",
    "tor": "lohnKlaerungRepository.anlegen",
-   "torOrt": "src/modules/lohn/klaerung.js:478",
+   "torOrt": "src/modules/lohn/klaerung.js:480",
    "eingabe": {
     "name": "Mitarbeiter 5",
     "monat": "2026-11",
@@ -7002,7 +7002,7 @@
      "porte": "lohnKlaerungRepository.anlegen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:768",
+     "zeile": "src/modules/lohn/klaerung.js:770",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Lohn-Freigabe“ nicht schreiben",
@@ -7027,7 +7027,7 @@
     "anker": [
      "lohn-klaerung-anlegen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KlaerungTab.jsx:256 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.anlegen : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KlaerungTab.jsx:257 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.anlegen : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung »"
    },
    "funktion": [
     "BE|lohn|lohn-klaerung-anlegen"
@@ -7050,9 +7050,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.fallVerwerfen (src/modules/lohn/klaerung.js:704)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.fallVerwerfen (src/modules/lohn/klaerung.js:706)",
    "tor": "lohnKlaerungRepository.fallVerwerfen",
-   "torOrt": "src/modules/lohn/klaerung.js:704",
+   "torOrt": "src/modules/lohn/klaerung.js:706",
    "eingabe": {
     "id": "<id d'un cas ouvert au statut « Klärung erforderlich », rendu par lohnKlaerungRepository.anlegen>",
     "grund": "LAUF 4, essai : cas ouvert sur le mauvais homme",
@@ -7088,7 +7088,7 @@
      "porte": "lohnKlaerungRepository.fallVerwerfen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:768",
+     "zeile": "src/modules/lohn/klaerung.js:770",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Lohn-Freigabe“ nicht schreiben",
@@ -7113,7 +7113,7 @@
     "anker": [
      "lohn-klaerung-verwerfen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KlaerungTab.jsx:505 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.fallVerwerfen : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KlaerungTab.jsx:507 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.fallVerwerfen : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung »"
    },
    "funktion": [
     "BE|lohn|lohn-klaerung-verwerfen"
@@ -7137,9 +7137,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.fragen (src/modules/lohn/klaerung.js:520)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.fragen (src/modules/lohn/klaerung.js:522)",
    "tor": "lohnKlaerungRepository.fragen",
-   "torOrt": "src/modules/lohn/klaerung.js:520",
+   "torOrt": "src/modules/lohn/klaerung.js:522",
    "eingabe": {
     "id": "<id du cas ouvert par anlegen (K-2026-11-001)>",
     "frage": "LAUF 4, essai : la Schicht du 26.11. a-t-elle bien eu lieu ?",
@@ -7174,7 +7174,7 @@
      "porte": "lohnKlaerungRepository.fragen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:768",
+     "zeile": "src/modules/lohn/klaerung.js:770",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Lohn-Freigabe“ nicht schreiben",
@@ -7199,7 +7199,7 @@
     "anker": [
      "lohn-klaerung-fragen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KlaerungTab.jsx:435 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.fragen : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KlaerungTab.jsx:437 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.fragen : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung »"
    },
    "funktion": [
     "BE|lohn|lohn-klaerung-fragen"
@@ -7223,9 +7223,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.freigabeZuruecknehmen (src/modules/lohn/klaerung.js:646)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.freigabeZuruecknehmen (src/modules/lohn/klaerung.js:648)",
    "tor": "lohnKlaerungRepository.freigabeZuruecknehmen",
-   "torOrt": "src/modules/lohn/klaerung.js:646",
+   "torOrt": "src/modules/lohn/klaerung.js:648",
    "eingabe": {
     "id": "<id du cas au statut « für Lohn freigegeben »>",
     "grund": "LAUF 4, essai : libération posée par erreur",
@@ -7261,7 +7261,7 @@
      "porte": "lohnKlaerungRepository.freigabeZuruecknehmen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:768",
+     "zeile": "src/modules/lohn/klaerung.js:770",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Lohn-Freigabe“ nicht schreiben",
@@ -7309,9 +7309,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.freigeben (src/modules/lohn/klaerung.js:625)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.freigeben (src/modules/lohn/klaerung.js:627)",
    "tor": "lohnKlaerungRepository.freigeben",
-   "torOrt": "src/modules/lohn/klaerung.js:625",
+   "torOrt": "src/modules/lohn/klaerung.js:627",
    "eingabe": {
     "id": "<id du cas au statut « geklärt »>",
     "akteur": "Lohnbuchhaltung",
@@ -7345,7 +7345,7 @@
      "porte": "lohnKlaerungRepository.freigeben",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:768",
+     "zeile": "src/modules/lohn/klaerung.js:770",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Lohn-Freigabe“ nicht schreiben",
@@ -7370,7 +7370,7 @@
     "anker": [
      "lohn-klaerung-freigeben"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KlaerungTab.jsx:482 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.freigeben : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KlaerungTab.jsx:484 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.freigeben : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung »"
    },
    "funktion": [
     "BE|lohn|lohn-klaerung-freigeben"
@@ -7393,9 +7393,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.geklaert (src/modules/lohn/klaerung.js:595)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.geklaert (src/modules/lohn/klaerung.js:597)",
    "tor": "lohnKlaerungRepository.geklaert",
-   "torOrt": "src/modules/lohn/klaerung.js:595",
+   "torOrt": "src/modules/lohn/klaerung.js:597",
    "eingabe": {
     "id": "<id du cas au statut « Antwort erhalten »>",
     "entscheidung": "LAUF 4, essai : Schicht bezahlt, Bestätigung nachgetragen",
@@ -7430,7 +7430,7 @@
      "porte": "lohnKlaerungRepository.geklaert",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:768",
+     "zeile": "src/modules/lohn/klaerung.js:770",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Lohn-Freigabe“ nicht schreiben",
@@ -7455,7 +7455,7 @@
     "anker": [
      "lohn-klaerung-geklaert"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KlaerungTab.jsx:458 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.geklaert : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KlaerungTab.jsx:460 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.geklaert : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung »"
    },
    "funktion": [
     "BE|lohn|lohn-klaerung-geklaert"
@@ -7478,9 +7478,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.verwerfenZuruecknehmen (src/modules/lohn/klaerung.js:744)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.verwerfenZuruecknehmen (src/modules/lohn/klaerung.js:746)",
    "tor": "lohnKlaerungRepository.verwerfenZuruecknehmen",
-   "torOrt": "src/modules/lohn/klaerung.js:744",
+   "torOrt": "src/modules/lohn/klaerung.js:746",
    "eingabe": {
     "id": "<id d'un cas écarté par fallVerwerfen>",
     "grund": "LAUF 4, essai : cas écarté par erreur",
@@ -7516,7 +7516,7 @@
      "porte": "lohnKlaerungRepository.verwerfenZuruecknehmen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:768",
+     "zeile": "src/modules/lohn/klaerung.js:770",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Lohn-Freigabe“ nicht schreiben",
@@ -7541,7 +7541,7 @@
     "anker": [
      "lohn-klaerung-verwerfen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KlaerungTab.jsx:505 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.verwerfenZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KlaerungTab.jsx:507 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.verwerfenZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung »"
    },
    "funktion": [
     "BE|lohn|lohn-klaerung-verwerfen"
@@ -7974,7 +7974,7 @@
     "anker": [
      "lohn-konfig-auto"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:2241 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.konfigSetzen : ansicht « lohnauto », chemin « Lohn (automatisch) › Konditionen › Automatischer Lohn »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:2242 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.konfigSetzen : ansicht « lohnauto », chemin « Lohn (automatisch) › Konditionen › Automatischer Lohn »"
    },
    "funktion": [
     "BE|lohn|lohn-konfig-auto"
@@ -9764,7 +9764,7 @@
     "anker": [
      "mitarbeiter-fahrgemeinschaft"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:845 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.empfangBestaetigen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ✓ Ich komme »"
+    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:844 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.empfangBestaetigen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ✓ Ich komme »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-fahrgemeinschaft"
@@ -12621,7 +12621,7 @@
     "anker": [
      "lnb-rechnung-manuel-zeitraum-anr"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1459 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.zeitraumZuordnen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Zuordnen par Leistungszeitraum »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1461 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.zeitraumZuordnen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Zuordnen par Leistungszeitraum »"
    },
    "funktion": [
     "BE|lnb|lnb-rechnung-manuel-zeitraum-anr"
@@ -12889,7 +12889,7 @@
     "anker": [
      "lohn.buero.bearbeiten"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:798 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.bearbeiten : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:799 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.bearbeiten : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
    },
    "funktion": [
     "BE|lohn|lohn-buero-bearbeiten"
@@ -12959,7 +12959,7 @@
     "anker": [
      "lohn-buero-eintragen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:661 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.eintragen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:662 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.eintragen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
    },
    "funktion": [
     "BE|lohn|lohn-buero-eintragen"
@@ -13032,7 +13032,7 @@
     "anker": [
      "lohn-buero-konditionen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:588 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.konditionSetzen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:589 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.konditionSetzen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
    },
    "funktion": [
     "BE|lohn|lohn-buero-konditionen"
@@ -13098,7 +13098,7 @@
     "anker": [
      "lohn-buero-pruefen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:915 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.monatPruefen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:916 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.monatPruefen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
    },
    "funktion": [
     "BE|lohn|lohn-buero-pruefen"
@@ -13165,7 +13165,7 @@
     "anker": [
      "lohn-buero-abschluss"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:924 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.monatSchliessen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:925 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.monatSchliessen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
    },
    "funktion": [
     "BE|lohn|lohn-buero-abschluss"
@@ -13231,7 +13231,7 @@
     "anker": [
      "lohn-buero-pruefen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:915 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.pruefen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:916 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.pruefen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
    },
    "funktion": [
     "BE|lohn|lohn-buero-pruefen"
@@ -13379,9 +13379,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.anlegen (src/modules/lohn/klaerung.js:478)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.anlegen (src/modules/lohn/klaerung.js:480)",
    "tor": "lohnKlaerungRepository.anlegen",
-   "torOrt": "src/modules/lohn/klaerung.js:478",
+   "torOrt": "src/modules/lohn/klaerung.js:480",
    "eingabe": {
     "name": "<le nom de m05 au monde — le même homme que l'eingabe du passage>",
     "monat": "2026-11",
@@ -13411,7 +13411,7 @@
      "porte": "lohnKlaerungRepository.anlegen",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:457",
+     "zeile": "src/modules/lohn/klaerung.js:459",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Der Monat {monat} ist geschlossen.{} Monat wieder öffnen",
@@ -13434,7 +13434,7 @@
     "anker": [
      "lohn-klaerung-anlegen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KlaerungTab.jsx:256 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.anlegen : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KlaerungTab.jsx:257 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.anlegen : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung »"
    },
    "funktion": [
     "BE|lohn|lohn-klaerung-anlegen"
@@ -13927,7 +13927,7 @@
     "anker": [
      "material-rueckgabe-freigeben"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1173 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.rueckgabeEntscheiden : ansicht « matverfolgung », chemin « QR-Verfolgung › Prüfung › ✓ Freigeben / Ablehnen »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1177 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.rueckgabeEntscheiden : ansicht « matverfolgung », chemin « QR-Verfolgung › Prüfung › ✓ Freigeben / Ablehnen »"
    },
    "funktion": [
     "BE|material|material-rueckgabe-freigeben",
@@ -14142,7 +14142,7 @@
     "anker": [
      "material-verlust-melden"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1586 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.verlustFeststellen : ansicht « matverfolgung », chemin « QR-Verfolgung › ⚠ Verlust melden (feuille « Material als verloren melden ») »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1590 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.verlustFeststellen : ansicht « matverfolgung », chemin « QR-Verfolgung › ⚠ Verlust melden (feuille « Material als verloren melden ») »"
    },
    "funktion": [
     "BE|material|material-verlust-melden"
@@ -15342,7 +15342,7 @@
     "anker": [
      "unterkunft-entscheidung.fall.festhalten"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:937 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftEntscheidungRepository.entscheidungFesthalten : ansicht « unterkunft », chemin « Unterkunft › Entscheidung › Entscheidung festhalten »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:939 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftEntscheidungRepository.entscheidungFesthalten : ansicht « unterkunft », chemin « Unterkunft › Entscheidung › Entscheidung festhalten »"
    },
    "funktion": [
     "U|unterkunft-entscheidung|ue-r2",
@@ -15411,7 +15411,7 @@
     "anker": [
      "unterkunft-entscheidung.fall.schritt.weiter"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:942 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftEntscheidungRepository.schrittSetzen : ansicht « unterkunft », chemin « Unterkunft › Entscheidung › étape suivante / étape précédente »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:944 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftEntscheidungRepository.schrittSetzen : ansicht « unterkunft », chemin « Unterkunft › Entscheidung › étape suivante / étape précédente »"
    },
    "nach": [
     "2026-11-30|unterkunft|passage|unterkunftEntscheidungRepository.entscheidungFesthalten#kontrolle"
@@ -15664,7 +15664,7 @@
      "profil": "unterkunft",
      "schirm": "unterkunft",
      "anker": "unterkunft-auszieht-heute",
-     "ort": "Unterkunft › Unterkünfte › ligne de la Belegung, ↩ auszieht heute"
+     "ort": "Unterkunft › Unterkünfte › ligne de la Belegung, ↩ zieht heute aus"
     }
    ],
    "kontrollen": [
@@ -15698,7 +15698,7 @@
     "ankerVorschlag": [
      "unterkunft-auszieht-heute"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftRepository.freigeben : ansicht « unterkunft », chemin « Unterkunft › Unterkünfte › ligne de la Belegung, ↩ auszieht heute » ; ancre non trouvée dans le code : « unterkunft-auszieht-heute » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftRepository.freigeben : ansicht « unterkunft », chemin « Unterkunft › Unterkünfte › ligne de la Belegung, ↩ zieht heute aus » ; ancre non trouvée dans le code : « unterkunft-auszieht-heute » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
    },
    "funktion": [
     "BE|unterkunft|unterkunft-auszieht-heute"
@@ -16525,7 +16525,7 @@
     "anker": [
      "unterkunft-zuordnung-anlegen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftZuordnungen.jsx:349 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftZuordnungRepository.anlegen : ansicht « unterkunft », chemin « Unterkunft › Baustellen › + Zuordnung anlegen »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftZuordnungen.jsx:353 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftZuordnungRepository.anlegen : ansicht « unterkunft », chemin « Unterkunft › Baustellen › + Zuordnung anlegen »"
    },
    "funktion": [
     "BE|unterkunft|unterkunft-zuordnung-anlegen"
@@ -16593,7 +16593,7 @@
     "anker": [
      "unterkunft-zuordnung-beenden"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftZuordnungen.jsx:278 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftZuordnungRepository.beenden : ansicht « unterkunft », chemin « Unterkunft › Baustellen › ⏹ Zuordnung beenden »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftZuordnungen.jsx:282 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftZuordnungRepository.beenden : ansicht « unterkunft », chemin « Unterkunft › Baustellen › ⏹ Zuordnung beenden »"
    },
    "funktion": [
     "BE|unterkunft|unterkunft-zuordnung-beenden"
@@ -17947,7 +17947,7 @@
     "anker": [
      "mitarbeiter-fahrgemeinschaft"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:845 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.empfangZurueckziehen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ↩ Doch nicht mitfahren »"
+    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:844 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.empfangZurueckziehen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ↩ Doch nicht mitfahren »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-fahrgemeinschaft"
@@ -18149,7 +18149,7 @@
     "anker": [
      "mitarbeiter-fahrgemeinschaft"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:845 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.mitfahrtAbsagen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ✗ Kann nicht mitfahren »"
+    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:844 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.mitfahrtAbsagen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ✗ Kann nicht mitfahren »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-fahrgemeinschaft"
@@ -19362,7 +19362,7 @@
     "anker": [
      "kraftstoff-postfach-entfernen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1491 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tankbelegDirektLoeschen : ansicht « postfach », chemin « Baustellen-Postfach › ⛽ Tankbeleg › 🗑 Tankbeleg entfernen »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1493 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tankbelegDirektLoeschen : ansicht « postfach », chemin « Baustellen-Postfach › ⛽ Tankbeleg › 🗑 Tankbeleg entfernen »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-postfach-entfernen"
@@ -19941,7 +19941,7 @@
     "anker": [
      "lnb-rechnung-manuel-zeitraum-anr"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1459 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.aufheben : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Zuordnung aufheben »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1461 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.aufheben : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Zuordnung aufheben »"
    },
    "funktion": [
     "BE|lnb|lnb-rechnung-manuel-zeitraum-anr"
@@ -20009,7 +20009,7 @@
     "anker": [
      "lnb-rechnung-manuel-zeitraum-anr"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1459 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.zuruecksetzen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Zuordnung (manuell / Leistungszeitraum / A-Nummer) › le plan refuse : l'état d'avant revient »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1461 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.zuruecksetzen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Zuordnung (manuell / Leistungszeitraum / A-Nummer) › le plan refuse : l'état d'avant revient »"
    },
    "funktion": [
     "BE|lnb|lnb-rechnung-manuel-zeitraum-anr"
@@ -20202,7 +20202,7 @@
     "anker": [
      "lohn-buero-konditionen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:588 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.konditionEntfernen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:589 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.konditionEntfernen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
    },
    "funktion": [
     "BE|lohn|lohn-buero-konditionen"
@@ -20338,7 +20338,7 @@
     "anker": [
      "lohn-buero-abschluss"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:924 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.monatOeffnen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:925 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.monatOeffnen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
    },
    "funktion": [
     "BE|lohn|lohn-buero-abschluss"
@@ -20406,7 +20406,7 @@
     "anker": [
      "lohn.buero.pruefung-aufheben"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:713 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.pruefungAufheben : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/BueroTab.jsx:714 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.pruefungAufheben : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro »"
    },
    "funktion": [
     "BE|lohn|lohn-buero-pruefung-aufheben"
@@ -20424,9 +20424,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.fallVerwerfen (src/modules/lohn/klaerung.js:704)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.fallVerwerfen (src/modules/lohn/klaerung.js:706)",
    "tor": "lohnKlaerungRepository.fallVerwerfen",
-   "torOrt": "src/modules/lohn/klaerung.js:704",
+   "torOrt": "src/modules/lohn/klaerung.js:706",
    "eingabe": {
     "id": "<id d'un cas ouvert de novembre, rendu par lohnKlaerungRepository.anlegen>",
     "grund": "LAUF 4, essai : cas écarté après la clôture de novembre",
@@ -20454,7 +20454,7 @@
      "porte": "lohnKlaerungRepository.fallVerwerfen",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:457",
+     "zeile": "src/modules/lohn/klaerung.js:459",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Der Monat {monat} ist geschlossen.{} Monat wieder öffnen",
@@ -20477,7 +20477,7 @@
     "anker": [
      "lohn-klaerung-verwerfen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KlaerungTab.jsx:505 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.fallVerwerfen : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KlaerungTab.jsx:507 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.fallVerwerfen : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung »"
    },
    "funktion": [
     "BE|lohn|lohn-klaerung-verwerfen"
@@ -20495,9 +20495,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.freigabeZuruecknehmen (src/modules/lohn/klaerung.js:646)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.freigabeZuruecknehmen (src/modules/lohn/klaerung.js:648)",
    "tor": "lohnKlaerungRepository.freigabeZuruecknehmen",
-   "torOrt": "src/modules/lohn/klaerung.js:646",
+   "torOrt": "src/modules/lohn/klaerung.js:648",
    "eingabe": {
     "id": "<id d'un cas de novembre libéré avant la clôture du 03.12>",
     "grund": "LAUF 4, essai : reprise tentée après la clôture de novembre",
@@ -20525,7 +20525,7 @@
      "porte": "lohnKlaerungRepository.freigabeZuruecknehmen",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:457",
+     "zeile": "src/modules/lohn/klaerung.js:459",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Der Monat {monat} ist geschlossen.{} Monat wieder öffnen",
@@ -20887,7 +20887,7 @@
     "anker": [
      "material-storno-position"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1506 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.ausgabeStornieren : ansicht « matverfolgung », chemin « QR-Verfolgung › Übersicht / Journal › ↩ Storno »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1510 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.ausgabeStornieren : ansicht « matverfolgung », chemin « QR-Verfolgung › Übersicht / Journal › ↩ Storno »"
    },
    "funktion": [
     "BE|material|material-storno-position",
@@ -21666,7 +21666,7 @@
     "anker": [
      "projekte.mehrleistung-erfassen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/projekte/components/MehrleistungenListe.jsx:42 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nachtragTerrainRepository.mehrleistungUebernehmen : ansicht « projekte », chemin « Projekte › fiche du projet › Nachträge › Gemeldete Mehrleistungen › Als Nachtrag erfassen »"
+    "quelle": "ancre relevée dans le code : src/modules/projekte/components/MehrleistungenListe.jsx:45 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nachtragTerrainRepository.mehrleistungUebernehmen : ansicht « projekte », chemin « Projekte › fiche du projet › Nachträge › Gemeldete Mehrleistungen › Als Nachtrag erfassen »"
    },
    "nach": [
     "2026-11-26|projektmanager|passage|projekteRepository.nachtragErfassen#kontrolle"
@@ -22181,7 +22181,7 @@
     "anker": [
      "unterkunft-entscheidung.fall.zuruecknehmen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:964 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftEntscheidungRepository.entscheidungZuruecknehmen : ansicht « unterkunft », chemin « Unterkunft › Entscheidung › Entscheidung zurücknehmen »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:966 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftEntscheidungRepository.entscheidungZuruecknehmen : ansicht « unterkunft », chemin « Unterkunft › Entscheidung › Entscheidung zurücknehmen »"
    },
    "funktion": [
     "U|unterkunft-entscheidung|ue-r2"
@@ -22665,7 +22665,7 @@
     "anker": [
      "unterkunft-zuordnung-wieder-oeffnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftZuordnungen.jsx:312 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftZuordnungRepository.wiederOeffnen : ansicht « unterkunft », chemin « Unterkunft › Baustellen › Beendete Zuordnungen › ↺ wieder öffnen »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftZuordnungen.jsx:316 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftZuordnungRepository.wiederOeffnen : ansicht « unterkunft », chemin « Unterkunft › Baustellen › Beendete Zuordnungen › ↺ wieder öffnen »"
    },
    "funktion": [
     "BE|unterkunft|unterkunft-zuordnung-wieder-oeffnen"
@@ -23922,9 +23922,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.verwerfenZuruecknehmen (src/modules/lohn/klaerung.js:744)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.verwerfenZuruecknehmen (src/modules/lohn/klaerung.js:746)",
    "tor": "lohnKlaerungRepository.verwerfenZuruecknehmen",
-   "torOrt": "src/modules/lohn/klaerung.js:744",
+   "torOrt": "src/modules/lohn/klaerung.js:746",
    "eingabe": {
     "id": "<id d'un cas de novembre écarté avant la clôture du 03.12>",
     "grund": "LAUF 4, essai : reprise tentée après la clôture de novembre",
@@ -23952,7 +23952,7 @@
      "porte": "lohnKlaerungRepository.verwerfenZuruecknehmen",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:457",
+     "zeile": "src/modules/lohn/klaerung.js:459",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Der Monat {monat} ist geschlossen.{} Monat wieder öffnen",
@@ -23975,7 +23975,7 @@
     "anker": [
      "lohn-klaerung-verwerfen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KlaerungTab.jsx:505 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.verwerfenZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KlaerungTab.jsx:507 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.verwerfenZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung »"
    },
    "funktion": [
     "BE|lohn|lohn-klaerung-verwerfen"
@@ -24109,7 +24109,7 @@
     "anker": [
      "projekte.mehrleistung-erfassen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/projekte/components/MehrleistungenListe.jsx:42 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nachtragTerrainRepository.mehrleistungWiederOeffnen : ansicht « projekte », chemin « Projekte › fiche du projet › Nachträge › Gemeldete Mehrleistungen › Als Nachtrag erfassen »"
+    "quelle": "ancre relevée dans le code : src/modules/projekte/components/MehrleistungenListe.jsx:45 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nachtragTerrainRepository.mehrleistungWiederOeffnen : ansicht « projekte », chemin « Projekte › fiche du projet › Nachträge › Gemeldete Mehrleistungen › Als Nachtrag erfassen »"
    },
    "nach": [
     "2026-11-26|projektmanager|passage|projekteRepository.nachtragErfassen#kontrolle"
@@ -24593,7 +24593,7 @@
     "anker": [
      "material.material.annahme-korrigieren"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1577 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.annahmeKorrigieren : ansicht « matverfolgung », chemin « QR-Verfolgung › Journal › ✎ Doch abgelehnt »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1581 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.annahmeKorrigieren : ansicht « matverfolgung », chemin « QR-Verfolgung › Journal › ✎ Doch abgelehnt »"
    },
    "funktion": [
     "BE|material|material-annahme-korrigieren"
