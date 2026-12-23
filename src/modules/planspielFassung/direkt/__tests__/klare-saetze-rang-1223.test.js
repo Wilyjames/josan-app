@@ -15,7 +15,6 @@ describe('Nur der Rang der Baustelle', () => {
     const [e] = lies([alt()]); expect(e.text).toContain('Musterstadt Gbf'); expect(e.baustelle).toBe('Musterstadt Gbf'); expect(e.objekt).toBe('schicht:1-2')
   })
   for (const [name, z] of [
-    ['hinzugefügt', () => Z('plan', 'kasten_angelegt', { woche: W, block: 1 })],
     ['dupliziert', () => Z('plan', 'kasten_dupliziert', { woche: W, quelleBlock: 0, zielBlock: 1 })],
     ['gelöscht (welche Woche, steht nicht da)', () => Z('planung', 'baustelle_geloescht', { geloescht: ['Neudorf'], kaesten: 1 })],
     ['gelöscht in dieser Woche', () => Z('planung', 'baustelle_teilweise_geloescht', { geloescht: ['Neudorf'], wochen: [W] })],
@@ -25,9 +24,12 @@ describe('Nur der Rang der Baustelle', () => {
   ]) it(`danach ${name}: kein Name, kein Platz im Plan`, () => {
     const [e] = lies([alt(), z()]); expect(e.text).toContain(OHNE); expect(e.text).not.toMatch(/Musterstadt|Altdorf/); expect(e.baustelle).toBeUndefined(); expect(e.objekt).toBeUndefined(); expect(e.kw).toBe('KW 52')
   })
+  it('danach am ENDE der Woche hinzugefügt: der Rang der anderen bleibt, der Name auch', () => {
+    for (const z of [Z('plan', 'kasten_angelegt', { woche: W, block: 2 }), Z('plan', 'kasten_dupliziert', { woche: W, quelleBlock: 0, zielBlock: 2, ansEnde: true }), Z('plan', 'tag_dupliziert', { woche: W, block: 2, nach: [0], neu: true })]) expect(lies([alt(), z])[0].text).toContain('Musterstadt Gbf')
+  })
   it('davor hinzugefügt, eine andere Woche oder nur eine Personenzeile verschoben: der Name bleibt', () => {
-    expect(lies([Z('plan', 'kasten_angelegt', { woche: W, block: 1 }), alt()])[1].text).toContain('Musterstadt Gbf')
-    expect(lies([alt(), Z('plan', 'kasten_angelegt', { woche: V, block: 1 })])[0].text).toContain('Musterstadt Gbf')
+    expect(lies([Z('plan', 'kasten_dupliziert', { woche: W, quelleBlock: 0, zielBlock: 1 }), alt()])[1].text).toContain('Musterstadt Gbf')
+    expect(lies([alt(), Z('plan', 'kasten_dupliziert', { woche: V, quelleBlock: 0, zielBlock: 1 })])[0].text).toContain('Musterstadt Gbf')
     expect(lies([alt(), Z('planung', 'baustelle_geloescht', { geloescht: ['Neudorf'], wochen: [V] })])[0].text).toContain('Musterstadt Gbf')
     expect(lies([alt(), Z('bestaetigung', 'bestaetigungen_verschoben', { tag: W, block: 1, zeile: 0 }, { ref: W })])[0].text).toContain('Musterstadt Gbf')
   })
