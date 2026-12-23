@@ -216,3 +216,34 @@ EN COURS · `reprise/c2-h97-tete-1223` @ **85c0725c714** : app entière 6e4abeff
 
 ## 17:08, C2-BAUSTELLE-GANZ
 - **`c2/baustelle-ganz-1223` @ 4958fb74b81 (PRÊT À RELIRE)**, base c0a636e28fb, contient les lots d'avant. L'argent d'une Rechnung, le même partout (payée, en partie, deux Baustellen, Gutschrift, Storno après paiement) ; une preuve renouvelée et contrôlée ferme son cas partout ; l'Unterlagenkasten vient sous les yeux ; une Schicht compte une fois ; dossier non lu = « nicht gemessen ». **Une migration à poser : 20261223146000_zwilling_stiller_zeuge_1223** (inverse jointe, `zwilling_fakten_melden` non touchée) ; l'app marche sans elle, un cas réglé reste alors en tête tant que l'autre compte n'est pas revenu. Aucune clé. UTC vert hors rouges de la base ; Berlin tourne. Conflit de plus avec la tête du compte 4 : `lib/vorschauAblauf.js` ③ (garder leur boucle, y passer `gedeckt`). `prets/C2-BAUSTELLE-GANZ.md`.
+
+## 17:20, C2-REGISTRE : h97b réunie, sha par sha
+
+**Tête : `c2/rattrapage-1223` @ 940d76f1ef8** (base h97a 029389d24a4 et h97c 3fa9753750d). Tests touchés en cours ; la page est à reconstruire. Pas encore PRÊT.
+
+| Lot | Dernier sha dedans | Conflits, et comment ils sont tranchés |
+|---|---|---|
+| h97c | 3fa9753750d | aucun |
+| stufe4 et info-faelle, lots 1 à 16 | b1e4f896ecc | `haeuser.js`, `buendeln.js` : la phrase d'une pièce compte chaque chose, la liste groupe les mêmes causes ; `mitFahrern` passe avant le compte |
+| sperre | 57b170dd2b9 | la vraie porte (`ablaufSperrtFrage`) remplace le calcul d'A3 ; personne absente de la fiche : pas de blocage inventé |
+| blockaden | 0558de934cd | aucun |
+| einstellen | 017300070ee | listes et noms : les deux côtés |
+| worte-app, info, adressen, leere-raeume | 50a043c9ade | deux listes de titres : les mots de la page d'abord, puis les fixes, puis `titel1223.js` ; `leerSatz` seulement pour une pièce vraiment vide |
+| baustelle-ganz | 4958fb74b81 | `rechnungHinweis` porté dans `projekte/handlungsbedarf.js` ; `vorschauAblauf.js` : boucle A3 gardée, avec `gedeckt` ; dossier pas lu : la source est laissée dehors |
+| sim-frei | be16d63c59c | Projekt, Fahrt et Vorlieben vérifient eux-mêmes leurs droits |
+| anschluss-plan | dc71cf6a31a | hôte : la liste reste dans `host/porten.js` |
+| anschluss-mittel | f50a1049d6e | chaque article a sa carte ; `sakra.js` garde aussi sa dernière valeur |
+| antworten | 72a7d2fa840 | `Host.jsx` : les deux nettoyages gardés |
+| rollen16 | 8958395912e | `wer` (la personne) et la vue de lecture restent séparés |
+| app-tempo | 812a65bc755 | aucun |
+| profile13 | 2e42b325217 | lecture ouverte aux 13 profils, écriture jugée avec le vrai profil |
+| jahreswechsel | 547fee037e4 | dates avec l'année et règle de la Sperre ensemble ; `ueberall.js` : `fuer` et l'id unique par compte ensemble |
+| ville du compte 4 (K7) | 59a2c87a68f, contient ed6c32b5d78 | `lauf.js` : version de K7 ; `kontext.js` : la nôtre (elle sépare aussi les personnes) |
+| congés avant le 01.01. | 14b91a55001 | `medizinUrteil.js` : refus du serveur et question d'avance ensemble ; `Vorausblick.jsx` : un seul calcul, après la question médicale |
+| mot de passe vidé | 0725307663e | aucun |
+
+**Pour SEITE :** les lignes d'une cause commune s'appellent `gl` ([Name, Grund, Frist]) ; `m` reste le numéro de `D1.inf`.
+**Corrigé pendant la réunion :** la pièce « Auskunft » vide n'avait pas de phrase ; les coûts groupés montraient un montant en tête ; sans connexion, l'image des Abläufe tombait.
+**Tests :** planspielFassung entier, 1 402 verts, 1 rouge (`kern-seite` : la page ne connaît pas encore `css:v2_ueberschriften_1222`, réglé par la reconstruction). Le reste est en cours. Pas joués : suite entière, app montée, téléphone.
+
+**Congés A3, ses quatre migrations, dans cet ordre :** 520000 (aucune garde qui arrête) · 520100 (arrête si une fonction manque ou si le nombre de lectures du motif n'est pas celui attendu) · 520200 (arrête si 520100 n'est pas posée) · 520300 (arrête si une fonction manque ou si son texte n'est pas celui attendu ; de préférence après 624000). Les trois premières étaient déjà dans h97c ; seule 520300 est neuve.
