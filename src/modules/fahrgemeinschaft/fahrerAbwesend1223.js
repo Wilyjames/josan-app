@@ -8,7 +8,7 @@ import { sGet } from "../../lib/storage.js";
 import { clean, gleicherName } from "../../lib/format.js";
 import { heuteIso, berlinDatum } from "../../lib/dates.js";
 import { buildAbsences, isAbsent } from "../../lib/woche.js";
-import { fgFahrerFehltGlockenId } from "./glocken.js";
+import { fgFahrerFehltGlockenId } from "./glocken.js"; import { mitHandfahrten } from "./handfahrten1223.js";
 
 export const FAHRER_ABWESEND_SCHALTER = "fahrgemeinschaft:fahrer_abwesend_1223";
 export const fahrerAbwesendAn = () => { try { return schalterAn(FAHRER_ABWESEND_SCHALTER) === true; } catch { return false; } };
@@ -56,7 +56,9 @@ export function fahrerDochGlocken(a, liste, heute = heuteIso(), seit = new Date(
 export const fahrerFehltLaut = (glocken, datum, fahrer) => (glocken || []).some((g) => g && g.fahrerWeg && clean(g.fahrtTag) === tag(datum)
   && (fahrer || []).some((n) => gleicherName(n, g.fahrerWeg)));
 
-const fgListe = async () => { const s = await sGet("state:fahrgemeinschaften", null); return (s && s.fahrgemeinschaften) || []; };
+/** Les deux registres : les Fahrgemeinschaften confirmées et les Fahrten saisies au bureau (« Neue Fahrt »). */
+const fgListe = async () => { const [s, h] = await Promise.all([sGet("state:fahrgemeinschaften", null), sGet("state:fahrgemeinschaft", null).catch(() => null)]);
+  return mitHandfahrten((s && s.fahrgemeinschaften) || [], (h && h.fahrten) || []); };
 const port = async () => (await import("../notifications/repository.js")).notificationsRepository;
 const NOCH_OFFEN = ["offen", "in_pruefung", "rueckfrage"];
 /** Rouverte puis refusée, annulée ou effacée : aucun accord ne change, mais le passager attend encore la réponse. */
