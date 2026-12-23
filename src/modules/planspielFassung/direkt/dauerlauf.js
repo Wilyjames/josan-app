@@ -1,0 +1,65 @@
+// ============================================================
+//  PLANSPIEL-FASSUNG, DIRECT (23.12.2026) — la lecture qui dure : un premier passage complet, puis seulement ce qui a changé.
+//  L'hôte de la page s'en sert ainsi :
+//    const d = dauerlaufNeu({ teile, kontext: (alt) => kontextNeu({ sb, profil, alt }), fertig: (stand) => …, melde: (e) => … })
+//    d.start() · d.geaendert(['schichten', 'app_state#state:conf2']) · d.stand() · d.halt()
+//  Règles tenues ici :
+//   . jamais deux passages en même temps ; un changement arrivé pendant un passage en déclenche UN après lui, pas un par ligne ;
+//   . une rafale ne fait qu'une relecture (`ruheMs` de calme, au plus tard après `ruheMaxMs`) ;
+//   . ce qui a échoué est relu de lui-même (10 s, 30 s, 1 min, puis toutes les 5 min) ; un refus de droit n'est pas relu en boucle ;
+//   . à minuit (heure de Berlin) tout est relu : le jour, la semaine et les délais changent ;
+//   . un Teil qui dépend de l'heure le dit : tabellen: ['uhr'] ; l'hôte appelle alors geaendert(['uhr']) quand il veut les rafraîchir.
+// ============================================================
+import { betroffen, laufen } from './lauf.js'
+
+export const WIEDER_MS = Object.freeze([10000, 30000, 60000, 300000])
+
+export function dauerlaufNeu({ teile, kontext, fertig = null, melde = null, ruheMs = 400, ruheMaxMs = 2000, gleichzeitig = 3, maxMs, wiederMs = WIEDER_MS, atmen } = {}) {
+  let K = null, bericht = null, laeuft = null, ganz = false, tab = new Set(), neuLesen = false, ruhe = null, seit = 0, wieder = null, fehlschlaege = 0, steuer = null, aus = false, paesse = 0, ganzNachholen = false, nurTeil = false
+  const standVon = (r, teilweise) => ({
+    K, bericht: r.bericht, fehler: r.fehler, ms: r.ms, gelesen: r.gelesen, teilweise,
+    // à dire sur la page : « nicht gelesen » avec sa raison, et l'heure de la dernière valeur s'il y en a une
+    nichtGelesen: r.bericht.filter((e) => ['fehler', 'gesperrt', 'ausgelassen'].includes(e.zustand)).map((e) => {
+      const t = teile.find((x) => x.name === e.name), z = t.liefert.map((w) => K.letzte.get(w)).filter((x) => x && x.gelesen != null).map((x) => x.gelesen)
+      return { name: e.name, liefert: t.liefert, zustand: e.zustand, grund: e.grund, zuletzt: z.length ? Math.min(...z) : null }
+    }),
+  })
+  async function passen() {
+    let letzter = null
+    while (!aus && (ganz || tab.size || neuLesen)) {
+      const t = tab, g = ganz || ganzNachholen; tab = new Set(); ganz = false; ganzNachholen = false; neuLesen = false; clearTimeout(wieder); wieder = null
+      steuer = new AbortController()
+      try {
+        const neu = await kontext(K)
+        const alles = g || !K || neu.heute !== K.heute || neu.profil !== K.profil, nur = alles ? null : betroffen(teile, t)
+        // rien de touché et rien à rattraper : pas de passage pour rien
+        if (nur && !nur.size && bericht && bericht.every((e) => e.zustand !== 'fehler')) continue
+        paesse++; nurTeil = !!nur; const r = await laufen(neu, teile, { nur, melde, maxMs, gleichzeitig, abbruch: steuer.signal, ...(atmen ? { atmen } : {}) })
+        if (aus || r.abgebrochen) break
+        K = neu; bericht = r.bericht; letzter = standVon(r, !!nur)
+      } catch (e) {   // pas même un contexte (session fermée, module absent) : dit, et retenté
+        if (aus) break; letzter = { K, bericht: bericht || [], fehler: [String((e && e.message) || e).slice(0, 200)], ms: 0, gelesen: K ? K.jetzt : null, teilweise: false, nichtGelesen: [], gescheitert: true }; ganzNachholen = g || !K; for (const x of t) tab.add(x)
+      }
+      if (fertig) try { await fertig(letzter) } catch { /* l'écran ne casse pas la lecture */ }
+      const schlecht = letzter.gescheitert || letzter.bericht.some((e) => e.zustand === 'fehler')
+      if (!schlecht) fehlschlaege = 0
+      else if (wiederMs.length) wieder = setTimeout(() => { wieder = null; neuLesen = true; los() }, wiederMs[Math.min(fehlschlaege++, wiederMs.length - 1)])
+      if (letzter.gescheitert) break
+    }
+    return letzter
+  }
+  function los() { if (aus) return Promise.resolve(null); if (!laeuft) laeuft = passen().finally(() => { laeuft = null; if (!aus && (ganz || tab.size) && !ruhe && !wieder) los() }); return laeuft }
+  const leeren = () => { clearTimeout(ruhe); ruhe = null; seit = 0; return los() }
+  return {
+    /** Un passage complet (ouverture, retour au premier plan). Un passage complet déjà en route : le même est attendu. */
+    start() { if (!laeuft || nurTeil) ganz = true; clearTimeout(ruhe); ruhe = null; seit = 0; return los() },
+    /** Des tables ont changé. Regroupé ; pendant un passage, attend sa fin. */
+    geaendert(tabellen) {
+      if (aus) return; for (const t of tabellen) tab.add(t); if (!tab.size) return
+      const n = Date.now(); if (!seit) seit = n; clearTimeout(ruhe); ruhe = setTimeout(leeren, Math.max(0, Math.min(ruheMs, seit + ruheMaxMs - n)))
+    },
+    stand: () => ({ laeuft: !!laeuft, K, bericht, paesse }),
+    /** Fin : page fermée, déconnexion, changement de profil. Plus rien n'est rendu ensuite. */
+    halt() { aus = true; clearTimeout(ruhe); clearTimeout(wieder); ruhe = wieder = null; if (steuer) steuer.abort(new Error('beendet')) },
+  }
+}
