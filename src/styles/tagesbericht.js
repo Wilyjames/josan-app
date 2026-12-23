@@ -1289,7 +1289,7 @@ fieldset.tb-ablauf-schritt>legend{padding:0 var(--sp-1)}
 .tb-modul[data-design] .tb-cp .tb-matrix[data-filter]>table{width:100%;border-collapse:collapse}
 .tb-modul[data-design] .tb-cp .tb-matrix[data-filter]>table :is(th,td){height:52px;padding:0 var(--tbd-s4);border-bottom:1px solid var(--tbd-line-weich);text-align:left;vertical-align:middle;font-size:var(--tbd-t-sm);font-weight:450;letter-spacing:0;text-transform:none;white-space:normal;color:var(--tbd-body);background:transparent;font-variant-numeric:tabular-nums}
 .tb-modul[data-design] .tb-cp .tb-matrix[data-filter]>table thead :is(th,td){height:40px;font-size:var(--tbd-t-xs);font-weight:650;letter-spacing:.06em;text-transform:uppercase;color:var(--tbd-muted)}
-.tb-modul[data-design] .tb-cp .tb-matrix[data-filter]>table tbody tr:last-child>*{border-bottom:0}
+.tb-modul[data-design] .tb-cp .tb-matrix[data-filter]>table tbody tr:last-child>:where(td,th){border-bottom:0}
 .tb-modul[data-design] .tb-cp .tb-matrix[data-filter]>table th[scope=row]>.tb-knopf{min-height:var(--tap);padding:0 var(--tbd-s2);margin-inline-start:calc(-1 * var(--tbd-s2));border-color:transparent;background:transparent;color:var(--tbd-ink);font-weight:600}
 .tb-modul[data-design] .tb-cp .tb-matrix[data-filter]>table th[scope=row]>.tb-knopf:hover{background:var(--tbd-or-blass)}
 /* Schnellzugriff : grille régulière, 3 cartes au plus, sans trait de couleur ; avatar en teinte douce de la personne */
@@ -1372,12 +1372,12 @@ fieldset.tb-ablauf-schritt>legend{padding:0 var(--sp-1)}
 .tb-modul[data-design] .tb-cp .tb-spiegel>table{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;font-variant-numeric:tabular-nums}
 .tb-modul[data-design] .tb-cp .tb-spiegel>table :is(th,td){width:auto;height:var(--tbd-zeile);padding:0 6px;box-sizing:border-box;border:0;border-bottom:1px solid var(--tbd-line-weich);background:transparent;color:var(--tbd-body);font-size:var(--tbd-t-md);font-weight:450;letter-spacing:0;text-align:center;text-transform:none;vertical-align:middle;white-space:nowrap}
 .tb-modul[data-design] .tb-cp .tb-spiegel>table>thead :is(th,td){height:auto;padding-block:var(--tbd-s2) var(--tbd-s3);border-bottom:1px solid var(--tbd-line);vertical-align:bottom;padding-inline:4px;font-size:var(--tbd-t-xs);font-weight:600;letter-spacing:0;line-height:1.3;color:var(--tbd-muted);white-space:normal;hyphens:manual;overflow-wrap:normal}
-.tb-modul[data-design] .tb-cp .tb-spiegel>table :is(tbody>tr,thead>tr:first-child)>:first-child{width:18%;padding-inline-start:var(--tbd-pad);text-align:left;color:var(--tbd-ink);font-weight:600;white-space:normal}
+.tb-modul[data-design] .tb-cp .tb-spiegel>table :is(tbody>tr,thead>tr:first-child)>:where(td,th):first-child{width:18%;padding-inline-start:var(--tbd-pad);text-align:left;color:var(--tbd-ink);font-weight:600;white-space:normal}
 .tb-modul[data-design] .tb-cp .tb-spiegel>table>thead :is(th,td):first-child{color:var(--tbd-muted);font-weight:650}
-.tb-modul[data-design] .tb-cp .tb-spiegel>table :is(tbody>tr,thead>tr:first-child)>:last-child{padding-inline-end:var(--tbd-pad)}
-.tb-modul[data-design] .tb-cp .tb-spiegel>table>thead>tr:first-child>:last-child{width:10%}
+.tb-modul[data-design] .tb-cp .tb-spiegel>table :is(tbody>tr,thead>tr:first-child)>:where(td,th):last-child{padding-inline-end:var(--tbd-pad)}
+.tb-modul[data-design] .tb-cp .tb-spiegel>table>thead>tr:first-child>:where(td,th):last-child{width:10%}
 /* au téléphone : chaque colonne prend la largeur de ses chiffres et de son en-tête, le tableau défile DANS sa carte */
-@media(max-width:640px){.tb-modul[data-design] .tb-cp .tb-spiegel>table{table-layout:auto}.tb-modul[data-design] .tb-cp .tb-spiegel>table :is(th,td){padding-inline:var(--tbd-s2)}.tb-modul[data-design] .tb-cp .tb-spiegel>table :is(tbody>tr,thead>tr:first-child)>:first-child{padding-inline-start:var(--tbd-pad)}}
+@media(max-width:640px){.tb-modul[data-design] .tb-cp .tb-spiegel>table{table-layout:auto}.tb-modul[data-design] .tb-cp .tb-spiegel>table :is(th,td){padding-inline:var(--tbd-s2)}.tb-modul[data-design] .tb-cp .tb-spiegel>table :is(tbody>tr,thead>tr:first-child)>:where(td,th):first-child{padding-inline-start:var(--tbd-pad)}}
 .tb-modul[data-design] .tb-cp .tb-spiegel>table>thead>tr.tb-cp-sp-gruppen>th.tb-cp-sp-gruppe{padding-block:var(--tbd-s2);border-bottom:1px solid var(--tbd-line-weich);color:var(--tbd-ink);text-align:center;letter-spacing:.06em;text-transform:uppercase}
 .tb-modul[data-design] .tb-cp .tb-spiegel>table>thead>tr.tb-cp-sp-gruppen>th[rowspan]{vertical-align:bottom}
 .tb-modul[data-design] .tb-cp .tb-spiegel>table>thead>tr.tb-cp-sp-gruppen>th.tb-cp-sp-gruppe+th.tb-cp-sp-gruppe,.tb-modul[data-design] .tb-cp .tb-spiegel>table :is(th,td):is([data-status=urlaub],[data-wert=themen]){box-shadow:inset 1px 0 0 var(--tbd-line-weich)}
@@ -1671,7 +1671,7 @@ fieldset.tb-ablauf-schritt>legend{padding:0 var(--sp-1)}
 .tb-modul[data-design] .tb-tk .tb-tk-zelle>.tb-nachgetragen{position:absolute;top:6px;right:8px;padding:0;border:0;background:transparent;color:var(--tbd-warn);font-size:var(--tbd-t-lg);line-height:1}
 /* survol : la rangée, et la colonne (les 32 premières : mois et KW) — à peine teintées */
 .tb-modul[data-design] .tb-tk .tb-tk-zeile:hover>.tb-tk-zelle:not(:hover){background-color:color-mix(in oklab,var(--tbd-line-weich) 55%,var(--tbd-card))}
-${Array.from({ length: 32 }, (_, i) => `.tb-modul[data-design] .tb-tk-scroll:has(.tb-tk-zeile>.tb-tk-zelle:nth-child(${i + 2}):hover) :is(.tb-tk-zeile,.tb-tk-kopf)>:nth-child(${i + 2}):not(:hover)`).join(",")}{background-color:color-mix(in oklab,var(--tbd-line-weich) 55%,var(--tbd-card))}
+${Array.from({ length: 32 }, (_, i) => `.tb-modul[data-design] .tb-tk-scroll:has(.tb-tk-zeile>.tb-tk-zelle:nth-child(${i + 2}):hover) :is(.tb-tk-zeile,.tb-tk-kopf)>:where(.tb-tk-zelle,.tb-tk-tag):nth-child(${i + 2}):not(:hover)`).join(",")}{background-color:color-mix(in oklab,var(--tbd-line-weich) 55%,var(--tbd-card))}
 .tb-modul[data-design] .tb-tk .tb-tk-legende{gap:var(--tbd-s2) var(--tbd-s5);margin:0;padding:0;font-size:var(--tbd-t-sm);color:var(--tbd-muted)}
 .tb-modul[data-design] .tb-tk .tb-tk-legende .tb-legende-punkt{width:8px;height:8px;box-sizing:border-box}
 .tb-modul[data-design] .tb-tk .tb-tk-legende .tb-legende-punkt.tb-monat-tag--offen{border:2px solid var(--tbd-warn);border-radius:50%;background:var(--tbd-card)}
@@ -2461,14 +2461,14 @@ ${Array.from({ length: 32 }, (_, i) => `.tb-modul[data-design] .tb-tk-scroll:has
 .tb-modul[data-design] [data-anker="tagesbericht.vertretungsplan"] .tb-matrix thead th{letter-spacing:0}
 /* Aufträge : le formulaire sur 8 colonnes de 12, Frist Tag et Uhrzeit côte à côte ; la liste sous un filet */
 .tb-modul[data-design] [data-anker="tagesbericht.team.auftraege"]>div:first-of-type{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--tbd-s5) var(--tbd-grille-gap)}
-.tb-modul[data-design] [data-anker="tagesbericht.team.auftraege"]>div:first-of-type>*{grid-column:1/span 8;min-width:0;max-width:none}
-.tb-modul[data-design] [data-anker="tagesbericht.team.auftraege"]>div:first-of-type>div:has(>label+label){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--tbd-grille-gap)}
+.tb-modul[data-design] [data-anker="tagesbericht.team.auftraege"]>div.tb-auftrag-form>*{grid-column:1/span 8;min-width:0;max-width:none}
+.tb-modul[data-design] [data-anker="tagesbericht.team.auftraege"]>div.tb-auftrag-form>div:has(>label+label){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--tbd-grille-gap)}
 /* Abläufe : 24 px entre les deux cartes (Vorlagen, Laufende), comme partout */
 .tb-modul[data-design] div.tb-stamm[data-anker="tagesbericht.ablauf"]{gap:var(--tbd-karten)}
 .tb-modul[data-design] [data-anker="tagesbericht.team.auftraege"]>header~header{margin-top:var(--tbd-s5);padding-top:var(--tbd-s6);border-top:1px solid var(--tbd-line-weich)}
 @media(max-width:1023.98px){
   .tb-modul[data-design] .tb-lernen-liste>*{flex-basis:calc((100% - var(--tbd-grille-gap)) / 2)}
-  .tb-modul[data-design] [data-anker="tagesbericht.team.auftraege"]>div:first-of-type>*{grid-column:1/-1}
+  .tb-modul[data-design] [data-anker="tagesbericht.team.auftraege"]>div.tb-auftrag-form>*{grid-column:1/-1}
 }
 @media(max-width:640px){
   .tb-modul[data-design] .tb-lernen-liste>*{flex-basis:100%}
@@ -2478,7 +2478,7 @@ ${Array.from({ length: 32 }, (_, i) => `.tb-modul[data-design] .tb-tk-scroll:has
   .tb-modul[data-design] [data-anker="tagesbericht.vertretungsplan"] .tb-matrix :is(th,td){padding-inline:var(--tbd-s2);white-space:nowrap}
   .tb-modul[data-design] [data-anker="tagesbericht.vertretungsplan"]>.tb-kachel-reihe{grid-template-columns:minmax(0,1fr)}
   .tb-modul[data-design] [data-anker="tagesbericht.vertretungsplan"]>.tb-kachel-reihe>.tb-kachel:not(:last-child){border-right:0;border-bottom:1px solid var(--tbd-line-weich)}
-  .tb-modul[data-design] [data-anker="tagesbericht.team.auftraege"]>div:first-of-type>div:has(>label+label){grid-template-columns:minmax(0,1fr)}
+  .tb-modul[data-design] [data-anker="tagesbericht.team.auftraege"]>div.tb-auftrag-form>div:has(>label+label){grid-template-columns:minmax(0,1fr)}
 }
 /* — M8 heute (HOTFIX 27.11, clé tagesbericht:design ; demande de la propriétaire : « le Tagesbericht du jour doit être
    rapidement disponible ») — bloc NEUF, aucune règle existante touchée. La carte « Heute » en tête du Cockpit (filet d'or
