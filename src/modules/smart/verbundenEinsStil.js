@@ -31,7 +31,7 @@ button.vbe-zeile:hover{background:var(--akzent-weich)}
 .vbe-schirm{margin:0 auto;padding:var(--sp-3);gap:var(--sp-4)}
 .vbe-kopf{display:grid;gap:var(--sp-1);justify-items:start}
 .vbe-gross{margin:0;font-size:var(--fs-md);color:var(--tx-muted)}
-.vbe-gross b{font-size:2rem;color:var(--tinte);font-variant-numeric:tabular-nums}
+.vbe-gross b{font-size:var(--fs-3xl,2rem);color:var(--tinte);font-variant-numeric:tabular-nums}
 .vbe-zahl{font-size:var(--fs-md)}
 .vbe-still button{min-height:var(--tap);border:0;background:none;color:var(--akzent-tx);font:inherit;font-weight:600;cursor:pointer;padding:0 var(--sp-2)}
 `;

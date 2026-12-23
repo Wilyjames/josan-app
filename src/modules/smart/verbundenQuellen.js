@@ -67,6 +67,9 @@ export function quellenPlan(noetig, welt, { darf, drole }) {
   return { laden, gesperrt };
 }
 
+// Chaque clé est celle d'un écran qui lit déjà la même chose : scripts/echtzeit-karte.mjs la connaît par LUI. Écrite en raccourci
+// (`{ queryKey }`), elle ne lui prête pas de lecteur inventé (il lisait « q.key » comme toutes les constantes nommées `q`).
+const abfrage = (q) => { const queryKey = q.key; return { queryKey, queryFn: () => lesen(q), retry: 1, staleTime: 30000 }; };
 const NICHTS = Object.freeze([]);
 const sammeln = (A) => ({ daten: A.map((a) => (a.isError ? null : a.data ?? null)), offen: A.map((a) => a.isPending) });
 
@@ -74,7 +77,7 @@ const sammeln = (A) => ({ daten: A.map((a) => (a.isError ? null : a.data ?? null
 export function useVerbundenQuellen(noetig, basis, { darf, drole, objekt }) {
   const plan = useMemo(() => quellenPlan(noetig, basis, { darf, drole }), [noetig, basis, darf, drole]);
   // `combine` garde le même objet tant que rien n'a bougé : le volet ne se recalcule pas à chaque rendu.
-  const antwort = useQueries({ queries: plan.laden.map((q) => ({ queryKey: q.key, queryFn: () => lesen(q), retry: 1, staleTime: 30000 })), combine: sammeln }, queryClient);
+  const antwort = useQueries({ queries: plan.laden.map(abfrage), combine: sammeln }, queryClient);
   // DEUX AFFICHAGES, PAS HUIT : ce que l'écran a déjà se montre tout de suite ; les réponses, qui arrivent groupées, d'un seul
   // coup (ou après 2,5 s si l'une traîne). Chaque affichage remet en page l'écran entier sur un petit téléphone.
   const [genug, setGenug] = useState(false);
@@ -91,5 +94,5 @@ export function useVerbundenQuellen(noetig, basis, { darf, drole, objekt }) {
     return w;
   }, [basis, plan, daten, noetig, objekt]);
   return { welt, gesperrt: plan.gesperrt, laedt: plan.laden.flatMap((q, i) => (!offen || offen[i] ? q.fuer : [])),
-    erneut: () => plan.laden.forEach((q) => { if (queryClient.getQueryState(q.key)?.status === "error") queryClient.refetchQueries({ queryKey: q.key, exact: true }); }) };
+    erneut: () => plan.laden.forEach((q) => { if (queryClient.getQueryState(q.key)?.status === "error") { const { queryKey } = abfrage(q); queryClient.refetchQueries({ queryKey, exact: true }); }; }) };
 }
