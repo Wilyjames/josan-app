@@ -18,8 +18,10 @@ await probe('test-30', process.argv[2], async (T) => {
 
   await T.js(() => document.querySelector('#modi [data-do="modus:2"]').focus()); await taste('Enter', 500); await T.rechnet(); const m = await wo(), mo = await T.js(() => S.modus);
   T.pruefe('T2 „Simulation“ mit der Eingabetaste: Die Ansicht wechselt, der Fokus bleibt auf dem Knopf', mo === 2 && !!m && m.d === 'modus:2', m ? m.d : 'Fokus verloren');
-  await T.js(() => document.querySelector('#tafelR [data-do="sim:3"]').focus()); await taste('Enter', 500); await T.rechnet(); const v = await wo();
-  T.pruefe('T3 „Der beste Plan“ mit der Eingabetaste: Der Fokus steht in der Tafel', !!v && (v.tafel || v.id === 'tafelR'), v ? v.d || v.id : 'Fokus verloren');
+  /* „Der beste Plan“ steht seit dem Band der neun Motoren oben (motoren-vorn.js). In seiner Ansicht wählt ein Knopf der Tafel, wonach sortiert wird, und die Tafel wird dabei neu gemalt. */
+  await T.js(() => document.querySelector('#motoren [data-do="motor:3"]').focus()); await taste('Enter', 500); await T.rechnet(); const offen = await T.js(() => S.modus === 2 && S.sim === 3), band = await wo();
+  await T.js(() => document.querySelector('#tafelR [data-do^="wert:"]:not(.an)').focus()); const vorher = await wo(); await taste('Enter', 500); await T.rechnet(); const v = await wo();
+  T.pruefe('T3 „Der beste Plan“ mit der Eingabetaste: Die Ansicht ist offen, und nach einem Knopf der Tafel steht der Fokus noch darauf', offen && !!band && band.d === 'motor:3' && !!v && v.tafel && v.d === vorher.d, `${band ? band.d : 'nichts'} ; ${vorher ? vorher.d : 'nichts'} → ${v ? v.d || v.id : 'Fokus verloren'}`);
   await taste('Tab'); const v2 = await wo(); T.pruefe('T3 Der nächste Tab geht in der Tafel weiter', !!v2 && v2.tafel, v2 ? v2.d : 'nichts');
 
   await T.js(() => { act('modus:0'); document.activeElement.blur(); }); const l = []; let leer = 0; for (let i = 0; i < 160 && leer < 3; i++) { await taste('Tab', 5); const q = await wo(); if (q) l.push(q); else leer++; }

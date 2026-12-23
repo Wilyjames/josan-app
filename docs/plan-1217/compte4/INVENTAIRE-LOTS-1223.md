@@ -30,46 +30,46 @@ Mesuré : chaque branche `c4/…` contre la production, puis contre les deux ver
 |---|---|---|---|---|
 | `c4/abnahme-profile-1222` | 53496599555 | 13 | personne | DÉPASSÉ. Déjà fait autrement en production : `lib/neuladung.js`, `istDateiFehler`. K3 a comparé : « n'apporte rien, ne pas le prendre » (`prets/K3.md` l.204) |
 | `c4/controlling-jahreslohn-h96d-1223` | bf2f1650248 | 16 | réuni | DANS H97. bf2f1650248 est un ancêtre de h97 ; clé `fix:controlling_jahreslohn_1223`, décidée oui |
-| `c4/direkt-faelle-h96-1223` | 62c8b34f3e5 | 29 | personne | DÉPASSÉ. Aucune ligne d'app ne manque (cherchées une à une dans la production, h97, h97a et les deux têtes du compte 4) ; la page se bâtit depuis `seite/` |
-| `c4/direkt-k5-eilig-1223` | a7628f656f8 | 2 | personne | DÉPASSÉ. En production sous sa forme h96, 05530410f79 ; `eilig` est dans `lauf.js` l.160 et `quellen.js` l.59 |
-| `c4/direkt-k5-rueckkehr-1223` | 6a6abd54755 | 1 | personne | DÉPASSÉ. K5 : « à NE PAS réunir », remplacé par la correction de K7, en production (be248670740) |
-| `c4/direkt-maisons-1223` | b8b1dc42637 | 125 | C2-NICHT-GELESEN | À REPRENDRE. Fini, essayé (2 791 tests, haus-live), jamais réuni. Quand une clé ne se lit pas : la maison garde sa dernière valeur du jour avec son heure, et aucun Fall n'est annoncé disparu à tort. Prendre e971cd3e9a1 (contient direkt-maisons b8b1dc42637). Conflits dans 6 fichiers de `planspielFassung/direkt` (lauf, kontext, dauerlauf, innenLauf, bau, einzel), que C2-NICHT-GELESEN a réécrits autrement : à elle de choisir la règle |
-| `c4/direkt-profile-pannen-1223` | 532805d5c95 | 19 | C2-PROFILE13 | À REPRENDRE. Réglages pour les profils hors direction : 135 livrés, le reste dit « für dein Profil nicht sichtbar » au lieu de « nicht gelesen ». Choisir entre 532805d5c95 et la version fermée de C2-KONZEPT-RECHTE (`prets/K1.md` l.55) ; avec elle, `prets/K1-einstell.diff` |
-| `c4/direkt-rueckkehr-h96plus-1223` | a7be761a7ae | 1 | personne | DÉPASSÉ. Sa correction est b3124010c52, dans h97 ; son Stopp est a8aa3b917ed, en production, clé éteinte |
-| `c4/direkt-rueckkehr-ohne-stopp-1223` | 5720a7be374 | 3 | personne | DÉPASSÉ. Réécrit par be248670740 et 0b9e38827a4, en production |
-| `c4/direkt-seite-h96-1223` | ee787807664 | 9 | personne | DÉPASSÉ. Aucune ligne d'app ne manque (cherchées une à une dans la production, h97, h97a et les deux têtes du compte 4) ; la page se bâtit depuis `seite/` |
-| `c4/direkt-seite-h96b-1223` | b79d891ba49 | 35 | personne | DÉPASSÉ. Aucune ligne d'app ne manque (cherchées une à une dans la production, h97, h97a et les deux têtes du compte 4) ; la page se bâtit depuis `seite/` |
-| `c4/direkt-sofort-1223` | e89a3835082 | 6 | personne | DÉPASSÉ. Aucune ligne d'app ne manque (cherchées une à une dans la production, h97, h97a et les deux têtes du compte 4) ; la page se bâtit depuis `seite/` |
-| `c4/direkt-stopp-1223` | 23f80ebb3c3 | 1 | personne | DÉPASSÉ. Le Stopp en production est a8aa3b917ed, plus récent ; seule une phrase a changé |
-| `c4/direkt-stopp-h96plus-1223` | 8a15d9c9c9b | 4 | personne | DÉPASSÉ. Le Stopp en production est a8aa3b917ed, plus récent ; seule une phrase a changé |
-| `c4/essai` | 1f1175751a2 | 25 | personne | DÉPASSÉ. Même commit que `ville-propagation-1222` (d4be0deb4a0), traité là |
-| `c4/essai-ensemble-1222` | 1f1175751a2 | 25 | personne | DÉPASSÉ. Même commit que `ville-propagation-1222` (d4be0deb4a0), traité là |
+| `c4/direkt-faelle-h96-1223` | 62c8b34f3e5 | 29 | C4-LOTS-VILLE | DÉJÀ LÀ AUTREMENT. Aucune ligne d'app ; fichiers construits de la page |
+| `c4/direkt-k5-eilig-1223` | a7628f656f8 | 2 | C4-LOTS-VILLE | DÉJÀ LÀ AUTREMENT. `quellen.js` l.59 et `lauf.js` (`eilig`), en production |
+| `c4/direkt-k5-rueckkehr-1223` | 6a6abd54755 | 1 | C4-LOTS-VILLE | DÉJÀ LÀ AUTREMENT. `autopilotLesung.js` (même règle), `autopilotWache.test.js` l.93 à 101 |
+| `c4/direkt-maisons-1223` | b8b1dc42637 | 125 | C4-LOTS-VILLE | RAMENÉE avec h96e-tete, qui la contient |
+| `c4/direkt-profile-pannen-1223` | 532805d5c95 | 19 | C4-LOTS-VILLE | RAMENÉE (81c0c15625a) |
+| `c4/direkt-rueckkehr-h96plus-1223` | a7be761a7ae | 1 | C4-LOTS-VILLE | DÉJÀ LÀ AUTREMENT. `autopilotLesung.js` l.58 (`unvollstaendig`), `autopilotWache.test.js` l.105 à 128 |
+| `c4/direkt-rueckkehr-ohne-stopp-1223` | 5720a7be374 | 3 | C4-LOTS-VILLE | DÉJÀ LÀ AUTREMENT. Réécrit par be248670740 ; mêmes preuves que h96plus |
+| `c4/direkt-seite-h96-1223` | ee787807664 | 9 | C4-LOTS-VILLE | DÉJÀ LÀ AUTREMENT. Ancienne page construite ; la page se bâtit depuis `seite/`, qui contient ses corrections ou une forme plus récente |
+| `c4/direkt-seite-h96b-1223` | b79d891ba49 | 35 | C4-LOTS-VILLE | DÉJÀ LÀ AUTREMENT. Comme h96 ; lignes des patchs ABNAHME cherchées une à une dans `seite/` |
+| `c4/direkt-sofort-1223` | e89a3835082 | 6 | C4-LOTS-VILLE | RAMENÉE (8bb3ce67fc3). Sa migration, déjà posée, est restée telle quelle ; la classe est posée par 20261222188300 |
+| `c4/direkt-stopp-1223` | 23f80ebb3c3 | 1 | C4-LOTS-VILLE | DÉJÀ LÀ AUTREMENT. `stopp/StoppEmpfang.jsx`, a8aa3b917ed ; une phrase corrigée depuis |
+| `c4/direkt-stopp-h96plus-1223` | 8a15d9c9c9b | 4 | C4-LOTS-VILLE | DÉJÀ LÀ AUTREMENT. `stopp/StoppEmpfang.jsx`, a8aa3b917ed ; une phrase corrigée depuis |
+| `c4/essai` | 1f1175751a2 | 25 | C4-LOTS-VILLE | Même commit que `essai-ensemble-1222` |
+| `c4/essai-ensemble-1222` | 1f1175751a2 | 25 | C4-LOTS-VILLE | DÉJÀ LÀ AUTREMENT. Réunion d'essai ; ses paquets sont ramenés un à un, ses deux corrections sont en production (voir k1-reste) |
 | `c4/fix-controlling-jahreslohn-1223` | f2ed6a771b6 | 16 | personne | DÉPASSÉ. Même lot, remplacé par bf2f1650248, dans h97 |
 | `c4/fix-ersatzkette-horaire-1222` | ceaa6e3aa30 | 17 | personne | DÉPASSÉ. Perte d'horaire corrigée en production depuis h93c (95c68090306 remplace ce lot, `ETAT-COORD4.md` l.38) |
 | `c4/fix-funkloch-karte-1223` | 74466bdbcac | 16 | personne | DÉPASSÉ. Aucune ligne d'app ne manque (cherchées une à une dans la production, h97, h97a et les deux têtes du compte 4) ; la page se bâtit depuis `seite/` |
 | `c4/fix-glocken-ohne-schalterkarte-1223` | 19e6967ebd3 | 71 | personne | DÉPASSÉ. K5 : « à ne pas fusionner », remplacé par ce0817a7884 et bc3e603810f, en production |
 | `c4/fix-neuladung-nur-chunk-1222` | 0592ca70512 | 13 | personne | DÉPASSÉ. Déjà fait autrement en production : `lib/neuladung.js`, `istDateiFehler`. K3 a comparé : « n'apporte rien, ne pas le prendre » (`prets/K3.md` l.204) |
 | `c4/fix-plan-cursor-1223` | 422f38bea37 | 9 | C2-REGISTRE, fait | DANS H97A. Perte de données : un curseur posé sans rien taper effaçait ce qu'un collègue venait d'écrire. Repris dans `c2/rattrapage-1223` @ 6a82c989a78, clé `fix:feld_cursor_1223`, décidée oui (DECISIONS-1223) |
-| `c4/fix-stunde-tor-1222` | 8342fc59895 | 5 | personne | DÉPASSÉ. La variable fautive n'existe plus (`stunde/anschluss.js`, `da = tor()`) |
-| `c4/fix-ville-verlassen-1222` | 9668ec25aa6 | 17 | C2-PROFILE13 | À REPRENDRE. Une pièce refusée doit dire « Nicht freigegeben für dein Profil », pas « nicht gelesen ». Compte surtout pour les 13 profils |
-| `c4/fix-zurueck-zahl-1222` | 37ebc09e14b | 19 | C4-LOTS-APP | À REPRENDRE. Compte faux possible : « Rückgängig » doit compter tous les pas, et garder le lit tant que la Schicht est au plan. `hand/index.js` sert aussi à la nouvelle page. Inachevé : 1 test sur 5 rouge |
-| `c4/h96-wirtschaft-1223` | f392e0e0145 | 10 | personne | DÉPASSÉ. Refait par `c4/h96c-wirtschaft-1223` et `c4/wenn-frisch-h96-1223`, comptés « aucune ligne ne manque » dans cet inventaire ; les Finanzen nommées y sont |
-| `c4/h96e-tete-1223` | e971cd3e9a1 | 157 | C2-NICHT-GELESEN | À REPRENDRE. Fini, essayé (2 791 tests, haus-live), jamais réuni. Quand une clé ne se lit pas : la maison garde sa dernière valeur du jour avec son heure, et aucun Fall n'est annoncé disparu à tort. Prendre e971cd3e9a1 (contient direkt-maisons b8b1dc42637). Conflits dans 6 fichiers de `planspielFassung/direkt` (lauf, kontext, dauerlauf, innenLauf, bau, einzel), que C2-NICHT-GELESEN a réécrits autrement : à elle de choisir la règle |
-| `c4/k1-reste-1223` | b90cf2e3649 | 25 | personne | DÉPASSÉ. Même commit que `ville-propagation-1222` (d4be0deb4a0), traité là |
+| `c4/fix-stunde-tor-1222` | 8342fc59895 | 5 | C4-LOTS-VILLE | DÉJÀ LÀ AUTREMENT. Commits contenus ; corrigé par 4b3b4699aa4 (`stunde/anschluss.js` l.96, torBild) |
+| `c4/fix-ville-verlassen-1222` | 9668ec25aa6 | 17 | C4-LOTS-VILLE | RAMENÉE (4cf5c4edf37) et accordée à « Weg des Geldes », qui plantait avec elle (f1e48fe66ba) |
+| `c4/fix-zurueck-zahl-1222` | 37ebc09e14b | 19 | C4-LOTS-VILLE | RAMENÉE (33a636a33f1), avec les règles plus récentes de la production ; le test rouge est vert (`zurueck-1222.test.js`) |
+| `c4/h96-wirtschaft-1223` | f392e0e0145 | 10 | C4-LOTS-VILLE | DÉJÀ LÀ AUTREMENT. Refait par `h96c-wirtschaft-1223` 3e8b3f59d59, en production |
+| `c4/h96e-tete-1223` | e971cd3e9a1 | 157 | C4-LOTS-VILLE | RAMENÉE (227eb8ae9dc) ; la part de l'hôte en patch pour COORD2 : `prets/LOTS-VILLE-hote.patch` |
+| `c4/k1-reste-1223` | b90cf2e3649 | 25 | C4-LOTS-VILLE | DÉJÀ LÀ AUTREMENT. Hors ville-propagation (ramenée) : deux corrections déjà en production (`stunde/anschluss.js` ; la ligne qui faisait planter « Wenn? » est absente de `WennEins1222.jsx`) et un outil d'essai |
 | `c4/ma-tete-1223` | 6e64e5631b2 | 1 | personne | DÉPASSÉ. Remplacée par `c4/ma-tete-1223b` @ 17775954119, en production avec h96i |
-| `c4/prognose-p1-1222` | 01a83cc4abe | 680 | C4-LOTS-VILLE | DÉPASSÉ, sauf un point. Ancienne ville. La nouvelle page a la prévision (1, 4 et 13 semaines, « Vorhersage gegen Ist »). À vérifier et porter dans la page : prévu contre arrivé en minutes, par Baustelle |
-| `c4/prognose-p2-1222` | d72a6eb647a | 794 | C4-LOTS-VILLE | DÉPASSÉ, sauf un point. Ancienne ville. La nouvelle page a la prévision (1, 4 et 13 semaines, « Vorhersage gegen Ist »). À vérifier et porter dans la page : prévu contre arrivé en minutes, par Baustelle |
-| `c4/prognose-p3-1222` | 7577c131cac | 921 | C4-LOTS-VILLE | À REPRENDRE. Ancienne ville. Inachevé. Deux idées absentes de la nouvelle page à ma connaissance : promesse contre résultat (AU-1.6), besoins par service |
-| `c4/sofort-reste-1223` | c9acabd0ed5 | 1 | personne | DÉPASSÉ. Aucune ligne d'app ne manque (cherchées une à une dans la production, h97, h97a et les deux têtes du compte 4) ; la page se bâtit depuis `seite/` |
-| `c4/ville-autopilot-1222` | fa2b36e25e7 | 258 | C4-LOTS-VILLE | À REPRENDRE. Ment à l'écran : une Einspruchsfrist passée reste « en cours » (d7752bc4dc4). Prendre cette correction d'abord ; migration 20261222180700 et le dessin sous clé à part : seulement si la nouvelle page ne le fait pas |
-| `c4/ville-chiffres-1222` | cc5278bc063 | 82 | C4-LOTS-VILLE | DÉPASSÉ, sauf un point. Ancienne ville. Les 7,5 Std. s'ouvrent dans la nouvelle page (AU-2.2). À vérifier pour les 13 profils : « Bahnhof 5 » ne compte que ce qui est prouvé (e29f9c54780) |
-| `c4/ville-modi-1222` | 93f2fb09bd6 | 153 | personne | DÉPASSÉ. Ancienne ville. Le livrable était e712a25b82e ; ce reste était « ne pas livrer ». La nouvelle page a ses quatre modes |
-| `c4/ville-module-planung-1222` | de9e143d820 | 15 | C4-LOTS-VILLE | À REPRENDRE. Ment à l'écran : une clé absente s'affiche comme une liste vide au lieu de « nicht gelesen » (de9e143d820). L'ancienne ville est encore celle de 13 profils (clé allumée) |
-| `c4/ville-passation-1222` | 166c65f25f5 | 299 | C4-LOTS-VILLE | À REPRENDRE. Ancienne ville. À porter dans la page si absent : un seul porteur par dossier, urgence critique droit à la direction (AU-5.16, AU-10.C11), les sept états d'une décision (AU-8.7) |
-| `c4/ville-propagation-1222` | 6b1b2da31aa | 172 | C4-LOTS-VILLE | DÉPASSÉ, sauf un point. Ancienne ville. « Alle Folgen » existe dans la nouvelle page. À vérifier : une urgence comptée une seule fois, l'absence en trois temps |
-| `c4/ville-terrain-1222` | 143ce9b86cc | 2 | C4-LOTS-VILLE | À REPRENDRE. Ancienne ville. Deux lignes : la note du bureau sur un Nachweis refusé s'affiche avec le refus. À vérifier dans l'app du Mitarbeiter |
-| `c4/ville-uploads-1222` | 57842bfc8fd | 31 | C4-LOTS-VILLE | DÉPASSÉ, sauf un point. Ancienne ville. À vérifier dans la page : une relecture trop lente garde l'image d'avant avec son heure |
-| `c4/wirtschaft-fix1-1222` | 927db7f511e | 17 | personne | DÉPASSÉ. Refait par `c4/h96c-wirtschaft-1223` et `c4/wenn-frisch-h96-1223`, comptés « aucune ligne ne manque » dans cet inventaire ; les Finanzen nommées y sont |
-| `c4/wirtschaft-frisch-1223` | 808d9a8a658 | 17 | personne | DÉPASSÉ. Refait par `c4/h96c-wirtschaft-1223` et `c4/wenn-frisch-h96-1223`, comptés « aucune ligne ne manque » dans cet inventaire ; les Finanzen nommées y sont |
-| `c4/wirtschaft-p2-1222` | 343e0bd82c0 | 201 | C4-LOTS-VILLE | DÉPASSÉ, sauf un point. Ancienne ville. La nouvelle page lit les coûts. À porter si absent : constat, cause et effet prouvé séparés, avec le nombre de cas (AU-9.3), et les coûts engagés (AU-4.2k) |
-| `c4/wirtschaft-p3-1222` | 3f5bbd1af9c | 284 | C4-LOTS-VILLE | DÉPASSÉ, sauf un point. Ancienne ville. La nouvelle page lit les coûts. À porter si absent : constat, cause et effet prouvé séparés, avec le nombre de cas (AU-9.3), et les coûts engagés (AU-4.2k) |
+| `c4/prognose-p1-1222` | 01a83cc4abe | 680 | C4-LOTS-VILLE | RAMENÉE dans `c4/lots-ville-1223` (a1dad0d0565). Nouvelle page : Zwilling › « Was eingetroffen ist », en minutes par Baustelle et par Lage. Test `raeumePlus.test.js`, vu à 1440 et 390 |
+| `c4/prognose-p2-1222` | d72a6eb647a | 794 | C4-LOTS-VILLE | RAMENÉE avec p1 (a1dad0d0565), même pièce |
+| `c4/prognose-p3-1222` | 7577c131cac | 921 | C4-LOTS-VILLE | RAMENÉE (a1dad0d0565, import manquant corrigé). Nouvelle page : Zwilling › « Versprochen und gehalten ». Besoins par service : déjà dans « Vorschau » (`b10-voraus.js`) |
+| `c4/sofort-reste-1223` | c9acabd0ed5 | 1 | C4-LOTS-VILLE | DÉJÀ LÀ AUTREMENT. La ligne est dans `ville-chiffres/modell.js`, réécrite (`(x, h) => (h ? x : "")`) |
+| `c4/ville-autopilot-1222` | fa2b36e25e7 | 258 | C4-LOTS-VILLE | RAMENÉE (84a388041bb). La nouvelle page avait le même défaut : une Einspruchsfrist passée n'y compte plus comme en cours (`form/ged.js` fristGenau, `ged.test.js`). Migration 20261222180700 et clé `zwilling:aussetzen_1222` pour COORD2 |
+| `c4/ville-chiffres-1222` | cc5278bc063 | 82 | C4-LOTS-VILLE | RAMENÉE (98c011ee829). Nouvelle page : déjà là, `teile/stunde.js` nachweisStand ne compte que ce qui est prouvé (`stunde.test.js` l.50) |
+| `c4/ville-modi-1222` | 93f2fb09bd6 | 153 | C4-LOTS-VILLE | PAS RÉUNIE, doute. e712a25b82e est en production ; le reste (93f2fb09bd6) dit « essai pas terminé, ne pas livrer ». La branche garde tout. Proposition dans `prets/LOTS-VILLE.md` |
+| `c4/ville-module-planung-1222` | de9e143d820 | 15 | C4-LOTS-VILLE | RAMENÉE (4a833812882) : une clé absente dit « nicht gelesen » |
+| `c4/ville-passation-1222` | 166c65f25f5 | 299 | C4-LOTS-VILLE | RAMENÉE (c0733827ed8). Nouvelle page : un seul porteur, déjà là (`direkt/dran.js`) ; portés : « Entschieden » (sept étapes) et « Eilt, Zuständige fehlen » |
+| `c4/ville-propagation-1222` | 6b1b2da31aa | 172 | C4-LOTS-VILLE | RAMENÉE (1fcdb9dbf03). La nouvelle page calcule avec ce même `ville-propagation/modell.js` (`teile/folgen.js`) |
+| `c4/ville-terrain-1222` | 143ce9b86cc | 2 | C4-LOTS-VILLE | RAMENÉE (22b7456b046). App du Mitarbeiter : la note s'affichait déjà avec le refus (`ln/components/SakraLnSuivi.jsx` l.74) |
+| `c4/ville-uploads-1222` | 57842bfc8fd | 31 | C4-LOTS-VILLE | RAMENÉE (498e5c30a26), test « relecture trop lente ». Nouvelle page : les maisons gardent leur dernière valeur avec son heure (h96e-tete) |
+| `c4/wirtschaft-fix1-1222` | 927db7f511e | 17 | C4-LOTS-VILLE | DÉJÀ LÀ AUTREMENT. Refait par `h96c-wirtschaft-1223` 3e8b3f59d59, en production. Les lignes de ses commits 927db7f511e, c9e98237a77 et 4ad0a09530f y sont toutes, cherchées une à une |
+| `c4/wirtschaft-frisch-1223` | 808d9a8a658 | 17 | C4-LOTS-VILLE | DÉJÀ LÀ AUTREMENT. Comme wirtschaft-fix1 ; la relecture à l'ouverture est `wenn-frisch-h96-1223` f42a0dccfeb, en production |
+| `c4/wirtschaft-p2-1222` | 343e0bd82c0 | 201 | C4-LOTS-VILLE | RAMENÉE (95dc379706c). Nouvelle page : Finanzen › « Weg des Geldes », coûts engagés compris. Vu à 1440 et 390 |
+| `c4/wirtschaft-p3-1222` | 3f5bbd1af9c | 284 | C4-LOTS-VILLE | RAMENÉE (95dc379706c). Nouvelle page : Statistiker › « Geplant und erreicht », constat, cause et effet séparés, nombre de cas |

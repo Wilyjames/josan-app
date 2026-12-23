@@ -8,6 +8,7 @@ nur-lesen.js
 figuren.js
 haus.js
 wege.js
+titel-klar.js
 umlaute.js
 stau.js
 echt.js

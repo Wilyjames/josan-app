@@ -1,3 +1,38 @@
+# C4-ABNAHME-2 · réception de l'ordre 2 : tête réunie be920bc6da0
+
+**VERDICT : pas encore BON ; il ne reste que deux points, déjà en correction** : les nombres qui changent (S5) et les noms du 325 BÜP (S2), non rejoués ici. **Tout le reste joué ici est BON**, sauf les petits défauts plus bas. Tête : `c4/zwilling-smart-tete-1223` @ **be920bc6da0** (A6, S1, S2 lot 13 dedans). Outils et chiffres : `c4/smart-josan-abnahme-1223` @ 7c310af65d3.
+
+| Essai | Résultat |
+|---|---|
+| Prüfassistent dans la tête réunie | **BON** : 24 Bestätigungen, 8 et 7 Ist-Zeiten, 6 causes ; Lohn 360 et Geschäftsführung 1440 ; clé éteinte, il n'est pas là |
+| Clés Josan et Zwilling éteintes, contre la production h96i @ 7bed6130f5b (la base de cette tête) | **BON** : 44 réponses sur 44 identiques ; 37 écrans de 8 profils à 360 identiques, sauf les durées qui avancent et une notification qui passe |
+| Mode sombre, 360 et 1440 | **BON** pour Lage, Josan, plan, Prüfassistent : aucun texte faible, aucun débordement. Cette fois les textes sur dégradé sont mesurés aussi (la pire couleur du dégradé compte) |
+
+**Réserve de la quatrième réunion levée.** La liste de l'Einsatzleiter (9 / 7) et de la Geschäftsführung (18 / 17 cas) différait parfois entre production et tête. Production contre elle-même, quatre fois : la même différence apparaît 2 fois sur 4. Ce n'est donc pas la nouvelle tête : **la production elle-même donne des nombres qui dépendent de l'ordre de chargement**. Pour S5.
+
+## Les 44 questions, huit profils de bureau
+| Profil | Bonnes | Hors de son droit | « nicht gelesen » | Reste |
+|---|---|---|---|---|
+| Geschäftsführung | 41 | 0 | 0 | 3 écarts Josan / ville |
+| QM | 39 | 0 | 1 | 4 |
+| Teamleiter | 33 | 8 | 1 | 2 |
+| Einsatzleiter | 30 | 10 | 2 | 2 |
+| Verwaltung | 23 | 16 | 2 | 3 |
+| Lohn | 21 | 19 | 2 | 2 |
+| Fuhrpark | 18 | 21 | 2 | 3 |
+| LN-Management | 17 | 23 | 2 | 2 |
+
+Aucune réponse vide. Le « reste » des sept derniers profils, relu : une réponse juste dans un autre comptage que celui de mon outil (« Was brennt heute? » donne la Lage ; la Fahrt compte des personnes, pas des Schichten ; « keine Abweichung » pour qui ne voit que les siennes). À regarder : QM lit « In der Entscheidungsliste wartet nichts auf die Geschäftsführung » quand elle en a 3.
+Pas joués : Administrator, Kraftstoff, Material, Projektmanager, Statistiker, Unterkunft, Fahrgemeinschaft.
+
+## Petits défauts
+| Fenêtre | Défaut |
+|---|---|
+| S1 | Encore là : une personne malade comptée « frei » (12 frei, 1 absent) chez Fuhrpark, LN-Management et QM. Règle de COORD4 pour le motif : transmise à S1. |
+| CSS-BUERO | Sombre, 1440, menu de gauche « Mitarbeiter-Ansicht » : initiales blanches sur or, contraste 2,4 au plus clair. Pas de Smart ni de Josan. |
+
+---
+
 # C4-ABNAHME-2 · Prüfassistent d'A6 : BON
 
 Jugé sur la branche d'A6 seule, **81b290ef3f8** (posée sur 6b01803a7a9), Lohn, 360, clés allumées au banc. **Pas encore jugé dans la tête réunie** : la réunion avec c3b02919a46 donne un conflit dans `src/modules/assistent/handelnBuero.js` (deux lignes voisines de `STANDARD_LESEN` ; S2 y a mis `ohneKonto`, A6 `anwesen` et `durchfuehrung` : il semble qu'il faille garder les trois).

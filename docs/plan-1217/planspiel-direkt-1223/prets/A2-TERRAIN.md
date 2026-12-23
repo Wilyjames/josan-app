@@ -1,4 +1,4 @@
-PRÊT · lots 1 à 17 · `c4/app-a2-terrain-1223` @ 5143e71116b · base `c4/app-entiere-tete-1223` @ 667948fcc1e (fusionnée) · aucune migration · 4 clés neuves, ÉTEINTES : `arbeitsunfall:baustelle_heute_1223`, `lage:baustelle_oeffnet_karte_1223`, `durchfuehrung:masse_ohne_abwesende_1223`, `durchfuehrung:abschluss_eine_frage_1223`
+PRÊT · lots 1 à 21 · `c4/app-a2-terrain-1223` @ f742f391c8e · base `c4/app-entiere-tete-1223` @ 667948fcc1e (fusionnée) · aucune migration · contient `c4/info-zeile-1223` @ c447d2c7da9 (Z0) · 6 clés neuves, ÉTEINTES : `arbeitsunfall:baustelle_heute_1223`, `lage:baustelle_oeffnet_karte_1223`, `durchfuehrung:masse_ohne_abwesende_1223`, `durchfuehrung:abschluss_eine_frage_1223`, `durchfuehrung:lage_zuerst_1223`, `zeiterfassung:lage_zuerst_1223`
 
 **Ce qui se voit :** la Durchführung ne dit plus « genau wie geplant » pour ce que personne n'a constaté ; un jour à venir dit « kommt noch » au lieu de compter comme oublié ; une lecture tombée ne montre plus des zéros à confirmer ; les Ziele des Tages disent quel chantier ; la feuille « Arbeitsunfall melden » se lit et se touche au téléphone. Lots 6 à 12 : le Sakra retrouve et enregistre le Bautagebuch ; « Dossier schließen » dit ce qui manque ; l'Audit dit la période comptée et écrit les jours en allemand ; « Abrechnen » se libère pendant la frappe ; la Checkliste montre un Zeitraum au lieu de 26 ; la Zeiterfassung du Teamleiter parle comme le chantier ; un onglet du LN-Management s'ouvre seul. Détail : `inventaire/A2-TERRAIN.md`.
 
@@ -23,3 +23,18 @@ App.jsx, une ligne : nommée dans `A2_APP` (`c2-parcours-1222/_komplemente.js`),
 **Pas joué :** la suite entière, la vraie base, un vrai téléphone, l'envoi d'une vraie pièce jointe.
 
 **Captures :** `compte4/captures/a2/`. **Retour :** revenir au commit d'avant.
+
+## Paie d'un malade qui porte « durchgeführt » (demande de COORD4)
+Aujourd'hui, la journée Krank est payée EN PLUS des heures de la Schicht confirmée, que le constat soit « durchgeführt » ou manquant ; seul « nicht durchgeführt » retire les heures. Le Prüfassistent lève alors une anomalie haute qui empêche de clore le mois ; pour l'Urlaub, c'est le travail qui l'emporte. (Banc `agenten-lns-006-abwesend-mit-stunden`, 10 verts, rien changé.)
+**Proposition :** au constat, demander ce qui est vrai : la personne a travaillé, et la Krankmeldung s'arrête ce jour-là ; ou elle n'a pas travaillé, et c'est « nicht durchgeführt ». Les absents restent hors du geste en lot. Tout changement de calcul passe par P7-LOHN.
+
+## INFO-STANDARD : Durchführung et Zeiterfassung (lots 18, 19, 21, clés éteintes)
+Banc : Einsatzleiter, monde inventé, mercredi 23.12., 12:00.
+1. **Sept réponses.** Il n'y a que huit causes dans ces deux écrans à cette heure, donc huit lignes et pas dix. Après : 7 sur 7 pour chacune, compté à l'écran par le script. Avant : aucune ligne par cause ; la ligne d'une personne (« Dario Beispiel, Mo 21.12.2026, 07:00-15:00, Beispielhausen Bf, Noch nicht festgestellt, Durchgeführt / Nicht durchgeführt ») donne 4 réponses, comptées à la main : quoi, qui, quand, quoi faire. Ni pourquoi, ni suite, ni source.
+2. **Nombre = liste :** 8/8, 1/1, 1/1, 1/1, 1/1 et 7/7, 4/4, 13/13, à 1440 et à 390.
+3. **Clics :** ouvrir une cause, toucher une personne : 2, et sa ligne est seule à l'écran. Avant, la cause n'avait pas de ligne à toucher.
+4. **Images :** `captures/a2/l21-*`, 1440 et 390.
+5. **Vitesse, Durchführung, 9 ouvertures chacune :** 2,2 s éteinte, 2,4 s allumée en moyenne ; les mesures vont de 1,2 à 3,2 s. L'écart est plus petit que le bruit : je ne peux ni l'écarter ni l'affirmer. Zeiterfassung : pas mesurée.
+
+**Tests, lots 18 à 21, à Berlin :** 1 782 verts (Durchführung, Zeiterfassung, ligne commune, rendu des écrans) ; 1 868 verts (LN) ; autour du lot 20, 5 277 verts et 14 rouges. Les miens sont corrigés, dont deux laissés par mes lots 13 et 18 (`entete-alle-1058-c`, `audit-schirm-rendu`). Les délais sous charge : trois rejoués seuls, verts ; un d'`entete-alle-1058-c`, rejoué vert avec son fichier. Pas de moi : `ablaeufe-v2-1216` (4) et `lauf4/kontrollen` (1), des numéros de ligne de Phasec, ErsatzKette, Kraftstoff et Anträge.
+**Bancs adaptés au lot 20 :** la vue LN figée (`_ln-ziel-a2-1223.js`), `agenten-bauE-frage-ln` (un fichier illisible laisse refuser, jamais accepter), `p032-3`.
