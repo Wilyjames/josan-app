@@ -449,7 +449,7 @@ export function nichtGesendeteSchichten({ week, waState, stammdaten, ausser = nu
     const b = (week.blocks || [])[e.block];
     const D = b && Array.isArray(b.days) ? b.days[e.tag] : null;
     const neuRegel = planAmAn(); const am = neuRegel ? (D ? planAm(D.stand) : null) : D && D.stand && D.stand.am;   // HF5 : sous plan:nicht_gesendet_plan_am, le tampon d'un MA ne compte pas (planAm, comme la Lage)
-    const kk = neuRegel && gesendet ? namensSchluessel(e.name) : ""; const kopieRegime = !!kk && hatKopieInWoche(week, kk); const jetzt = kopieRegime ? personInhalt(b, e.tag, kk) : null; const kopie = kopieRegime ? kopieVon(D, kk) : null; const grund = !gesendet ? "neu" : kopieRegime ? (jetzt && (!kopie || !inhaltGleich(kopie.i, jetzt)) ? "geaendert" : null) : (am && (neuRegel ? amVergleich(am, gesendet) > 0 : am > gesendet)) ? "geaendert" : null;   // HF6 (17.11) : dès que la personne a une copie envoyée, la marque se juge comme le bouton (planSendenLage, veraltet) — sur SA copie, plus sur le tampon du jour, que la ligne d'un collègue ou le matériel font bouger : « Plan senden » ne renvoyait pas à ces personnes et leur marque restait. Banc : src/__tests__/hf6/hf6-nicht-gesendet-nach-plan-senden.test.js
+    const kk = neuRegel && gesendet ? namensSchluessel(e.name) : ""; const kopieRegime = !!kk && hatKopieInWoche(week, kk); const jetzt = kopieRegime ? personInhalt(b, e.tag, kk) : null; const kopie = kopieRegime ? kopieVon(D, kk) : null; const grund = !gesendet ? "neu" : kopieRegime ? (jetzt && (!kopie || !inhaltGleich(kopie.i, jetzt)) ? "geaendert" : null) : (am && (neuRegel ? amVergleich(am, gesendet) > 0 : am > gesendet)) ? (uebergangBestaetigt({ week, bi: e.block, d: e.tag, pi: null, k: namensSchluessel(e.name), status: null }) ? null : "geaendert") : null;   /* A1 23.12 : sans copie envoyée, la marque suit la règle de la Lage — une confirmation encore valable ne se marque pas « nicht gesendet » */   // HF6 (17.11) : dès que la personne a une copie envoyée, la marque se juge comme le bouton (planSendenLage, veraltet) — sur SA copie, plus sur le tampon du jour, que la ligne d'un collègue ou le matériel font bouger : « Plan senden » ne renvoyait pas à ces personnes et leur marque restait. Banc : src/__tests__/hf6/hf6-nicht-gesendet-nach-plan-senden.test.js
     if (grund) out.set(`${week.tag}_${e.block}_${e.tag}_${e.pi}`, grund);
   });
   return out;
@@ -872,7 +872,14 @@ export async function planAnAlleSenden({ week, wi, hinweise, stammdaten, wochen,
   const maeAn = maeClientAn();   //  D5 (39) : le lot sous mae:client ; AUS = l'envoi du 38
   const abwesend = await abwesenheitsLeser({ antraege, freigaben, monday: week && week.monday, ...(maeAn ? { freigabenStand, freigabenLesen } : {}) });
   const abgelehnt = await abgelehntLeser({ week, statusMap }); const entfernt = await entferntGlockenLesen();   // CONF2-3 : AUS → null, rien n'est lu
-  const nachweis = await nachweisSperre({ week, eins: eins || planSendenEinsaetze(week), stammdaten, bestaetigen, toast, akteur: akteurDerSitzung });   // Z1 N3 (13.12, business:nachweis_abgelaufen_sperre_1213, AUS : rien lu, personne bloqué) : une Schicht après l'échéance d'un Nachweis ne part pas sans motif de la GF (nachweisSperre1213.js)
+  //  A1 23.12.2026 — LA QUESTION NE PORTE QUE SUR CE QUI PART. Elle jugeait toute la semaine : pour envoyer à deux
+  //  personnes, la GF devait justifier neuf Schichten d'autres personnes, déjà envoyées. Les destinataires se
+  //  calculent donc d'abord, par la même Lage que l'envoi ; les jours passés tombent dans nachweisSperre (`abTag`).
+  const ohneAusser = (eins || planSendenEinsaetze(week)).filter((e) => !abwesend(maeAn ? zellSicht(e) : e) && !abgelehnt(e));
+  const vorab = maeAn ? personenKanon(ohneAusser, stammdaten) : { eins: ohneAusser, namenVon: (n) => [n] };
+  const empfaengerVorab = new Set((nurNeue ? planSendenLage({ week, waState, stammdaten, eins: vorab.eins, entfernt }).zuSenden : planEmpfaenger(vorab.eins))
+    .flatMap((n) => [n, ...vorab.namenVon(n)]).map(namensSchluessel));
+  const nachweis = await nachweisSperre({ week, eins: ohneAusser.filter((e) => e && empfaengerVorab.has(namensSchluessel(e.name))), abTag: heuteIso(), stammdaten, bestaetigen, toast, akteur: akteurDerSitzung });   // Z1 N3 (13.12, business:nachweis_abgelaufen_sperre_1213, AUS : rien lu, personne bloqué) : une Schicht après l'échéance d'un Nachweis ne part pas sans motif de la GF (nachweisSperre1213.js)
   const { eins: einsaetze, namenVon } = maeAn ? personenKanon(   //  Tour 3 (R2) : un message par personne (maId)
     (eins || planSendenEinsaetze(week)).filter((e) => !abwesend(zellSicht(e)) && !abgelehnt(e) && !nachweis.gesperrt(e)), stammdaten)
     : { eins: (eins || planSendenEinsaetze(week)).filter((e) => !abwesend(e) && !abgelehnt(e) && !nachweis.gesperrt(e)), namenVon: (n) => [n] };
@@ -880,7 +887,7 @@ export async function planAnAlleSenden({ week, wi, hinweise, stammdaten, wochen,
     ? planSendenLage({ week, waState, stammdaten, eins: einsaetze, entfernt }).zuSenden
     : planEmpfaenger(einsaetze);
   if (!names.length) { const roh = eins || planSendenEinsaetze(week); const stumm = nurNeue ? planSendenLage({ week, waState, stammdaten, eins: roh, entfernt }).zuSenden : planEmpfaenger(roh); if (!stumm.length && maeAn) toast(tt("Niemand angesprochen"), "warn"); else if (stumm.length) toast(`${tt("Kein Plan gesendet")}: ${stumm.join(", ")} — ${tt("Abwesenheit genehmigt oder Schicht abgelehnt")}`, "info"); return false; }   //  11.11 (audit F2) : le bouton comptait ces hommes et restait muet   //  D5 (39) · tour 4 (P3), sous mae:client : jamais un clic muet
-  if (!await bestaetigen({ titel: tt("Einsatzplan an alle Eingeplanten senden?"), gefahr: false,
+  if (!await bestaetigen({ titel: nurNeue ? tt("Nicht gesendete Schichten senden?") : tt("Einsatzplan an alle Eingeplanten senden?"), gefahr: false,
     text: `${names.length} ${tt("eingeplante Mitarbeiter erhalten eine App-Mitteilung.")}`,
     details: names.join(", "), okLabel: tt("Senden") })) return false;
   const now = new Date().toISOString(); const add = []; const ohneStamm = [];
