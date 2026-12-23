@@ -9,8 +9,8 @@
 const F = ".modal-bg>.modal";
 const BAND = '.shell .content .zentrale:not([data-rf-bande-pleine]):not([data-kompakt]):not([data-anker^="zentrale.tagesbericht"])';
 export const REFONTE_MENUES_CSS = `
-:root{--me-rund:18px;--me-wahl:var(--flaeche-tief);--me-schatten:0 1px 2px rgba(16,26,44,.08),0 24px 64px -12px rgba(16,26,44,.34);--me-ruhig:.18s cubic-bezier(.2,.8,.2,1)}
-[data-theme=dark]{--me-wahl:var(--flaeche-hoch);--me-schatten:0 0 0 1px rgba(0,0,0,.4),0 24px 64px -8px rgba(0,0,0,.7)}
+:root{--me-rund:18px;--me-wahl:var(--flaeche-tief);--me-schatten:0 1px 2px color-mix(in srgb,black 8%,transparent),0 24px 64px -12px color-mix(in srgb,black 34%,transparent);--me-ruhig:.18s cubic-bezier(.2,.8,.2,1)}
+[data-theme=dark]{--me-wahl:var(--flaeche-hoch);--me-schatten:0 0 0 1px color-mix(in srgb,black 40%,transparent),0 24px 64px -8px color-mix(in srgb,black 70%,transparent)}
 @keyframes me-auf{from{opacity:0;transform:translateY(-6px)}}
 @media (min-width:768px){
 /* ── 1 · la liste de choix (JosanWahl) ── */
@@ -42,7 +42,7 @@ export const REFONTE_MENUES_CSS = `
 .nbell-panel[data-gl2] .nc-x{font-size:14px}
 .nbell-panel[data-gl2] .nc-akt{border-radius:12px;font-weight:600}
 /* ── 3 · les fenêtres : même tête partout, claire ── */
-.modal-bg{background:rgba(10,17,30,.5);backdrop-filter:blur(6px)}
+.modal-bg{background:color-mix(in srgb,black 50%,transparent);backdrop-filter:blur(6px)}
 ${F}{border:1px solid var(--linie);border-radius:var(--me-rund);background:var(--flaeche);box-shadow:var(--me-schatten)}
 ${F}>.modal-h{background:transparent;color:var(--tinte);padding:20px 24px 12px;overflow:visible;font-size:18px}
 ${F}>.modal-h::before,${F}>.modal-h::after{display:none}
@@ -53,15 +53,15 @@ ${F}>.modal-h .m-x:hover{background:var(--me-wahl);color:var(--tinte)}
 ${F}>.m-actions,[data-theme=dark] ${F}>.m-actions{margin-top:24px;padding:16px 24px;border-top:1px solid var(--linie-weich);background:transparent}
 /* ── 4 · la recherche dans toute l'app : une liste, plus des boîtes ── */
 .modal.suche-modal>.suche-feld{width:calc(100% - 48px);min-height:48px;margin:4px 24px 0;font-size:15px}
-.modal.suche-modal>:is(.suche-hinweis,.suche-leer){margin:8px 24px 0!important;padding:0;border:0;background:transparent;color:var(--tx-muted);font-size:12.5px}
-.modal.suche-modal>.suche-merk{margin:16px 12px 0;gap:0}
-.modal.suche-modal>.suche-treffer{margin:12px 12px 16px}
-.modal.suche-modal>.suche-merk:last-child{margin-bottom:16px}
-.modal.suche-modal>.suche-josan{width:calc(100% - 24px);margin:12px 12px 0}
-.modal.suche-modal .suche-merk-kopf{padding:0 12px 4px;font-size:12.5px;font-weight:600;letter-spacing:0;text-transform:none}
-.modal.suche-modal .suche-zeile.suche-zeile.suche-zeile{min-height:52px;padding:6px 12px;border:1px solid transparent;border-radius:12px;background:transparent;box-shadow:none;transform:none;outline-offset:-2px}
-.modal.suche-modal .suche-zeile.suche-zeile.suche-zeile:hover:not(:disabled){background:color-mix(in srgb,var(--me-wahl) 60%,transparent)}
-.modal.suche-modal .suche-zeile.suche-zeile.suche-zeile.suche-zeile-aktiv{outline:0;background:var(--me-wahl);box-shadow:inset 2px 0 0 var(--akzent)}
+.modal.suche-modal>:is(.suche-hinweis,.suche-leer){margin:8px 24px 0;padding:0;border:0;background:transparent;color:var(--tx-muted);font-size:12.5px}
+.modal.suche-modal>.suche-merk{margin:16px 24px 0;gap:0}
+.modal.suche-modal>.suche-treffer{margin:12px 24px 24px}
+.modal.suche-modal>.suche-merk:last-child{margin-bottom:24px}
+.modal.suche-modal>.suche-josan{width:calc(100% - 48px);margin:12px 24px 0}
+.modal.suche-modal .suche-merk-kopf{padding:0 0 4px;font-size:12.5px;font-weight:600;letter-spacing:0;text-transform:none}
+.modal.suche-modal .suche-zeile.suche-zeile.suche-zeile{padding:8px 12px;border:1px solid var(--flaeche);border-radius:var(--r-m);background:var(--flaeche);box-shadow:none;transform:none;outline-offset:-2px}
+.modal.suche-modal .suche-zeile.suche-zeile.suche-zeile:hover:not(:disabled):not(.suche-zeile-aktiv){background:var(--me-wahl)}
+.modal.suche-modal .suche-zeile.suche-zeile.suche-zeile.suche-zeile-aktiv{outline:0;border-color:var(--fokus);background:var(--akzent-weich)}
 .modal.suche-modal .suche-zeile.suche-zeile>.suche-ic{width:28px;height:28px;border:0;background:transparent;box-shadow:none;font-size:18px;display:inline-flex;align-items:center;justify-content:center;line-height:1}
 .modal.suche-modal .suche-zeile .suche-pfeil{color:var(--tx-muted)}
 /* ── 5 · la visite guidée et les petites confirmations suivent l'arrondi ── */
@@ -72,6 +72,7 @@ ${BAND} .zentrale-glied.zentrale-glied{position:relative;height:40px;min-height:
 ${BAND} .zentrale-glied .zentrale-glied-t{font-size:13.5px;font-weight:500;color:var(--nacht-dunst)}
 ${BAND} .zentrale-glied:hover{background:color-mix(in srgb,var(--nacht-elfenbein) 7%,transparent)}
 ${BAND} .zentrale-glied:hover .zentrale-glied-t{color:var(--nacht-elfenbein)}
+${BAND} .zentrale-glied.zentrale-glied.an{background:color-mix(in srgb,var(--nacht-elfenbein) 7%,transparent)}
 ${BAND} .zentrale-glied.an .zentrale-glied-t{font-weight:600;color:var(--nacht-elfenbein)}
 ${BAND} .zentrale-glied.an::after{content:"";position:absolute;left:12px;right:12px;bottom:2px;height:2px;border-radius:2px;background:var(--nacht-gold)}
 /* ── 7 · les gestes de la barre du haut : des signes, plus huit cadres côte à côte ; le fond vient au survol ── */
