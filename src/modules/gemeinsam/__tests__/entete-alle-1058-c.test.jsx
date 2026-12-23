@@ -10,7 +10,7 @@ import { renderToStaticMarkup as r } from "react-dom/server";
 import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { lmvVorA, lmvQuelle } from "../../ln/__tests__/_ln-struktur-a.js"; import { lmvVorC } from "../../ln/__tests__/_ln-struktur-c.js";   // M9 (03.12) LN-STRUKTUR A : la vue est en trois fichiers (vue + EintragKarte + BoxKarte)
-import { ohneVerbunden } from "../../../__tests__/smart-verbunden-1223/_komplementeVerbunden.js";
+import { ohneVerbunden } from "../../../__tests__/smart-verbunden-1223/_komplementeVerbunden.js"; import { ohneProjektierungNeu } from "../../projektierung/__tests__/_komplementeNach1058c.js";
 const AN = { "ui:entete_alle_1123": "an" };
 const md5 = (s) => createHash("md5").update(s, "utf8").digest("hex");
 const lies = (rel) => readFileSync(new URL(rel, import.meta.url), "utf8");
@@ -98,6 +98,7 @@ function ohne1058c(rel, s) { s = ohneVerbunden(s, rel.replace(/^(\.\.\/)+/, "src
     s = s.replace(/\n\n\/\/ M3 c3ox \(29\.11\) : un instant SANS fuseau[^\n]*\nfunction c3oxUtc\(x\) \{[^\n]*\}\n$/, "\n");
   }
   if (rel.endsWith("ProjektierungBereich.jsx")) {
+    s = ohneProjektierungNeu(s);   // 23.12 : les ajouts voulus de la Projektierung, liste fermée mot pour mot
     // Z1 audit-fix 13.12 (audit B MOYEN) : liste non lue → la kennzahl dit « — » — pas de 1058-c : retiré aussi (paire exacte).
     s = s.replace('kennzahl={{ wert: listeNichtGelesen ? "—" : liste.length, label: "Projektierungen" }}   /* Z1 audit-fix 13.12 : liste non lue → « — », pas « 0 » */', 'kennzahl={{ wert: liste.length, label: "Projektierungen" }}');
     s = s.replace(' import { enteteVueAn, useModulBandMelden } from "../../gemeinsam/enteteModell.js";   /* n°1058-c · ui:entete_alle_1123 */', "");
