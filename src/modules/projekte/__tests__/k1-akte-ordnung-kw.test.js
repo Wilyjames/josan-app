@@ -55,7 +55,7 @@ describe("④ der Schirm", () => {
   it("die Wahl steht im Teil Dokumente, Standard « kw »", () => {
     expect(q).toContain('data-ordnung="akte-dokumente"');
     expect(q).toContain('useState("kw")');
-    expect(q).toContain("akteDokumenteOrdnen(dokumente, dokOrdnung)");
+    expect(q).toContain("akteDokumenteOrdnen(dokumente, dokOrdnung, { typLabel: vorlageWort })");
   });
   it("der Knopf « Dokument-Ansicht öffnen » bleibt", () => {
     expect(q).toContain('data-anker="akte.dokument-oeffnen"');

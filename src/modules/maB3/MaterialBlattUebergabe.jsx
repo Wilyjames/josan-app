@@ -107,6 +107,7 @@ export default function MaterialBlattUebergabe({ art, b, artikel, draussen, stri
         </label>
         {foto && <div className="mxb3-datei"><b>{foto.name}</b>
           <button type="button" className="mx-lnk r" onClick={() => setFoto(null)}>{tt("entfernen")}</button></div>}
+        {fehlt && <p className="hint" role="status" data-a="uebFehlt">{tt(fehlt)}</p>}{/* A4 (23.12) : le motif du bouton gris n'était que dans l'infobulle, invisible au doigt */}
       </div>
       <div className="mx-sh-f">
         <button type="button" className="mx-btn line" onClick={onClose}>{tt("Abbrechen")}</button>

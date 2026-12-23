@@ -70,7 +70,7 @@ export function monateQuelle(abschluss, heuteIso, fehler = null) {
       const m = vorMonat(h.slice(0, 7), n);
       if (zu.has(m)) continue;
       out.push({ id: "monat:" + m, domaene: "lohn", art: "monat", titel: `Lohnmonat ${m.slice(5, 7)}.${m.slice(0, 4)} ist noch nicht abgeschlossen`,
-        objekt: m, zeitraum: m, stand: POSTFACH_STAND.NEU, herkunft: HERKUNFT.monate, geste: { seg: "monat" }, datum: m + "-01" });
+        objekt: m, zeitraum: m, stand: POSTFACH_STAND.NEU, herkunft: HERKUNFT.monate, geste: { seg: "monat", monat: m }, datum: m + "-01" });
     }
     return out;
   });

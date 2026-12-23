@@ -66,17 +66,18 @@ describe("kraftstoff/logic.js · BETRAG_RE (OCR des Tankbelege, chemin Tank)", (
 describe("projektierung · PLAN_NUMMER / NUMMER (SiPla)", () => {
   const ALT = /(?<![A-Za-z0-9])([A-Za-z]{2}\d)-(\d{2})-(\d{5})(?!\d)/g;
   const N1 = literal("modules/projektierung/siplaModell.js", "const PLAN_NUMMER = ");
-  const N2 = literal("modules/projektierung/wochenplan.js", "const NUMMER = ");
+  // APP-1223 : le numéro du Wochenplan se lit dans siplaNummer.js, plus large (tirets, barres, espaces) ;
+  // il reconnaît au moins tout ce que l'ancien motif reconnaissait.
+  const N2 = lies("modules/projektierung/siplaNummer.js");
   const grp = (re, s) => [...s.matchAll(neu(re))].map((m) => [m[1], m[2], m[3]]);
-  it("plus de lookbehind", () => { expect(LB.test(N1.source) || LB.test(N2.source)).toBe(false); });
-  it("mêmes numéros, sur corpus et tirage ; planNummernIn / siplaNummern inchangés", () => {
+  it("plus de lookbehind", () => { expect(LB.test(N1.source) || LB.test(N2)).toBe(false); });
+  it("mêmes numéros, sur corpus et tirage ; planNummernIn inchangé, siplaNummern ne perd rien", () => {
     const ref = (s) => [...new Set(grp(ALT, s).map((m) => `${m[0].toUpperCase()}-${m[1]}-${m[2]}`))];
     const nommes = ["AB1-26-00001", "xAB1-26-00001", "AB1-26-00001AB2-26-00002", "AB1-26-00001 ab2-26-000033", "1AB1-26-00001", "-AB1-26-00001", "AB1-26-000012"];
     for (const s of [...nommes, ...korpus(["AB1-26-00001", "a", "B", "1", "-", " ", "x", "0", "Z9-", "ab1-26-1234"], 4000, 99, 6)]) {
       expect(grp(N1, s), s).toEqual(grp(ALT, s));
-      expect(grp(N2, s), s).toEqual(grp(ALT, s));
       expect(planNummernIn(s), s).toEqual(ref(s));
-      expect(siplaNummern(s), s).toEqual(ref(s));
+      expect(siplaNummern(s), s).toEqual(expect.arrayContaining(ref(s)));
     }
   });
 });

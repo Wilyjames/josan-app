@@ -70,7 +70,7 @@ import { wochenFenster, inBloecken, ordneNachIndex, laufendeWocheFehlt, indexMit
 import { laufendeWocheAnlegen } from "../lib/laufendeWoche.js";
 import { letzterTagMitTeam, teamVomVortagAnwenden } from "../lib/vortag.js";import "../modules/ma-design/ma-stil.js";import { maAppMarke } from "../modules/ma-design/maAppMarke.js";import { useWurzelMarke } from "../modules/gemeinsam/wurzelMarke.js";import MaHeuteTor from "../modules/ma-design/MaHeuteTor.jsx";import { grussVorname } from "../modules/ma-design/kopfLogik.js";import { meinMaterialNetto } from "../modules/maB3/meinNetto.js";import { ersterGesperrterMonat, gesperrterWochenMonat, wochenMonate } from "../lib/bugs947/monatsgarde.js";import { sichtbareWahl, wahlIstSichtbar } from "../lib/bugs947/sichtbareWahl.js";import { deMenge } from "../lib/bugs947/deZahl.js";import { frischerWert } from "../lib/bugs947/frischerWert.js";import { wocheDesTages } from "../lib/bugs947/wochenFinden.js";import { monatlicheAusgabeZaehlt, vorMonatSchluessel } from "../lib/bugs947/periode.js";import { esc, sichereUrl } from "../lib/bugs947/htmlText.js";import { tempPasswort } from "../lib/bugs947/zufall.js";import { istHM } from "../lib/bugs947/zeit.js";import { geburtstagHeute } from "../lib/bugs947/geburtstag.js";import { wochenEinnahmen } from "../lib/bugs947/wochenGeld.js";import { umbenennenPlan, wocheUmbenennen, karteUmhaengen } from "../lib/bugs947/umbenennen.js";import { lnLohnWirkungText, lnNachAbschlussText, useGeschlosseneMonate } from "../modules/ln/lnMonatSperre.js"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/ma/MaPlan.jsx */   // R3.5.1 L-B1 (Inhaber-Entscheid 28.10 11:40Z) : le LN passe toujours, le mois clos se DIT (keine Lohnwirkung)
 import { kopieDurchDieTuer } from "../lib/kopieTuer.js"; import { useSakraGsmrAbgleich } from "../hooks/useSakraGsmrAbgleich.js"; import { tagKurz } from "../lib/tagKurz.js";   // M9 lot (9) 03.12 : plan:sakra_gsmr_auto_1203 (AUS) ; M9 04.12 hotfix Schrift : le jour court du Planungsassistent
-import { gemerkt, wochenFuerMonate, wochenUm } from "../lib/planSelektoren.js"; import { emLow, tsLabel, clean, gleicherName, namensSchluessel, arbzgHinweise, schluesselKarteNormalisieren, isX, euro, euroTausend, fmtH, stunden, initials, normTel, formatTel, waLink, slug, uid, fmtCountdown, splitUhrzeit } from "../lib/format.js"; import { uhrzeitAnzeige } from "../lib/uhrzeitAnzeige.js"; import { meineFiche } from "../modules/einsatzsteuerung/meineSchicht.js"; import NichtGesendetMarke from "../modules/einsatzsteuerung/components/NichtGesendetMarke.jsx"; import ZuvorBestaetigtMarke from "../modules/bestaetigung/components/ZuvorBestaetigtMarke.jsx"; import { maeClientAn } from "../modules/bestaetigung/maeClient.js";   /* R35 Cockpit : l heure se lit d une seule graphie */ import { msgsErinnerungErneuern } from "../lib/msgsErneuern.js"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/ma/MaPlan.jsx */
+import { gemerkt, wochenFuerMonate, wochenUm } from "../lib/planSelektoren.js"; import { emLow, tsLabel, clean, gleicherName, namensSchluessel, arbzgHinweise, schluesselKarteNormalisieren, isX, euro, euroTausend, prozent, fmtH, stunden, initials, normTel, formatTel, waLink, slug, uid, fmtCountdown, splitUhrzeit } from "../lib/format.js"; import { uhrzeitAnzeige } from "../lib/uhrzeitAnzeige.js"; import { meineFiche } from "../modules/einsatzsteuerung/meineSchicht.js"; import NichtGesendetMarke from "../modules/einsatzsteuerung/components/NichtGesendetMarke.jsx"; import ZuvorBestaetigtMarke from "../modules/bestaetigung/components/ZuvorBestaetigtMarke.jsx"; import { maeClientAn } from "../modules/bestaetigung/maeClient.js";   /* R35 Cockpit : l heure se lit d une seule graphie */ import { msgsErinnerungErneuern } from "../lib/msgsErneuern.js"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/ma/MaPlan.jsx */
 import { planNachricht, planNachrichtenAlle, planEmpfaenger, spracheVon, findetStatt, planModell, planBildBegleittext, schichtModell } from "../lib/planNachricht.js"; import MaSchichtInfo from "../components/MaSchichtInfo.jsx"; import { planAnAlleSenden, weltFuerMa, schichtFreigegeben, nichtGesendeteSchichten, planAusschluss, waGesendet, waMaIdEinzeln, waPersonGesendet, zellNamenImText, personenKanon, waOhneUmhaengen } from "../modules/einsatzsteuerung/planSenden.js"; export { WochenboardGrid }; import PlanSendenZeile, { PlanNichtGesendetHinweis } from "../modules/einsatzsteuerung/components/PlanSendenKnopf.jsx"; import { nichtGesendetHinweisAn } from "../modules/einsatzsteuerung/nichtGesendetSchalter.js"; import { useErinnerungenWoche } from "../modules/bestaetigung/erinnerungenWoche.js"; import { useWaOhne } from "../modules/einsatzsteuerung/useWaOhne.js"; import WaZeileHinweis from "../modules/einsatzsteuerung/components/WaZeileHinweis.jsx"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/ma/MaPlan.jsx */   // 24.10 : l'envoi du plan a UN fabricant, et sa ligne vit au Planungsassistent apres Zwilling (imports poses sur une ligne existante — App.jsx est cite par numero de ligne)
 import { planBildBlob } from "../lib/planBild.js";
 // SMART · lot E (§2.4) — « Verbunden » : tout ce qui est relié à une personne,
@@ -169,7 +169,7 @@ import GeduldigesFeld from "../components/GeduldigesFeld.jsx";import StammKopf f
 import { zahlUrteil, zahlWert } from "../lib/eingabeUrteil.js"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */ import { treffpunktDarf } from "../lib/treffpunktRecht.js"; import { darfBaustellenAdresseBearbeiten } from "../modules/stammdaten/baustellenAdressen.js";   // HOTFIX-FLOTTE 11.11 : Treffpunkt nur Unterkunft + Kraftstoff (+ master/chefin), Schalter AUS (ligne remplacée)
 import { planungsstil, stilText } from "../lib/planungsstil.js";
 import { vorschlaege as planVorschlaege, vorschlagUebernommen, ablehnungMerken, abgelehnteFuer }
-  from "../lib/planungsVorschlaege.js"; import { vorschlagZeilen } from "../modules/einsatzsteuerung/vorschlagZeilen.js"; import { auditFix1208An, uhrzeitWieFeld, ukElLaeuft } from "../modules/einsatzsteuerung/auditFix1208.js";   // AUDIT PLANUNG 08.12 (P1 ; clé planung:audit_fix_1208, AUS)
+  from "../lib/planungsVorschlaege.js"; import { vorschlagZeilen } from "../modules/einsatzsteuerung/vorschlagZeilen.js"; import { nachGsmrAbgleich, kastenForm as form } from "../modules/rueckgaengig/gsmrGleich.js"; import { useBogenEscape } from "../modules/einsatzsteuerung/bogenEscape1223.js"; import { auditFix1208An, uhrzeitWieFeld, ukElLaeuft } from "../modules/einsatzsteuerung/auditFix1208.js";   // AUDIT PLANUNG 08.12 (P1 ; clé planung:audit_fix_1208, AUS)
 // U0.1 — l'identifiant sur la Schicht. Le monolithe n'appelle que : il ne
 // décide ni quel identifiant écrire, ni comment lire une cellule ancienne.
 /* eslint-disable no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */ import { personDerZelle, leereZelle, leereZeile, zeileSichtbarAmTag, darfEingeplantWerden, sperrText, planungsKontext, befund as schichtBefund, befundAnsicht, wochenBefund, qualitaetsZeilen, meineAngaben , zellenEntscheidung, zellenRefusText , baremAnzeige , schichtKosten, kostenText, kostenZeilen, LAGE, LAGE_RANG, optimierbareSchichten, reparaturenListe , fallEinordnen, faelleAbgleichen, aufgabenVorschlaege, FALL_ART , achsenAbweichung, ACHSE , aktion, AKTION_ART, simulationAnlegen, simulationMarkieren, uebernahmePlan, uebernahmeBericht, nurLesefaehigkeiten , STRATEGIE, STRATEGIE_LABEL, STRATEGIE_REIHENFOLGE, STRATEGIE_SATZ, gewichteFuer , gewichteBasis , verbrauchJe100, kraftstoffKosten, planungsDistanz, MATRIX_ART , optimierungVorschlag, optimierungenEinzeln, optimierungText , korrekturFaktor, korrekturText , benachrichtigungenBuendeln, benachrichtigungText , systematikText, distanzAnzeige , optimierungAnnehmen, optimierungAblehnen  , vorschlagFestschreiben , systematikOhnePersonenurteil , fahrtKostenTeilen, streckenSumme, KOSTEN_LABEL, KOSTEN_ART, lageText , baremWechselText , korrigiertePrognose, schluesselKonflikt , prognoseGegenRealitaet, ACHSEN_REIHENFOLGE , abweichungGrundText , fahrtPosten, summe , letzteAntwort, beantwortetAberOffen , bascheVergleich
@@ -311,7 +311,7 @@ import { austrittsDatum } from "../lib/stammdaten.js";
 import { tagesSpanne } from "../lib/spanne.js";
 // S32 (04.09.2026) — la porte des comptes refusait (401 mesuré) et l'écran
 // disait « Noch keine Rollen-Zugänge. » : le statut HTTP est le fait, il vit là.
-import { adminAntwortFehler } from "../lib/kontenFehler.js"; import { adminMitFrist } from "../modules/verwaltung/einladung.js"; import { stammNeueFiche } from "../modules/verwaltung/neueFiche.js"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */   // K4-BUERO-NAME : Frist des Einladungs-Panels, eine Fiche je Doppelklick
+import { adminAntwortFehler } from "../lib/kontenFehler.js"; import { adminMitFrist, passwortUnsicher, kontoFristText, kontenMitStand } from "../modules/verwaltung/einladung.js"; import { stammNeueFiche } from "../modules/verwaltung/neueFiche.js"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */   // K4-BUERO-NAME : Frist des Einladungs-Panels, eine Fiche je Doppelklick
 // S26 (04.09.2026) : « Lädt … » n'est plus le repli d'une fiche introuvable.
 import { maStartZiel, eigeneAkte, profilEinstieg, EIGENE_AKTE, sitzungsWelt, maWeltEinstieg, WELT_MA } from "../lib/profil-laden.js"; import { unterschriftPerson, kontoOhneAkte } from "../lib/dokument/unterschriftKennung.js"; import UnterschriftNachgesendetHinweis from "../components/UnterschriftNachgesendetHinweis.jsx"; import { maStartUrteil, maStartLeseFehler, maStartNeuLaden, MA_START_QUELLE } from "../lib/maStartLesung.js"; import PlanLeerNeuLaden from "../components/PlanLeerNeuLaden.jsx";   // K29.29 : un Lesefehler n'est pas « keine_akte »
 import { PSA_BASE, PSA, SAFE_BASE, SAFE, psaFuer, safeFuer } from "../lib/psa.js"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */
@@ -417,14 +417,14 @@ import { rueckRepository } from "../modules/bestaetigung/repository.js"; import 
 import { abschlussRepository } from "../modules/abschluss/repository.js";
 import MitAutoRecap from "../modules/kraftstoff/components/MitAutoRecap.jsx"; import { useLeitstand, useLeitstandBadge } from "../modules/kraftstoff/hooks.js"; import { seedeDemoKraftstoff, FUELREQ_KEY } from "../modules/kraftstoff/repository.js"; import { wocheDynamisch, besondereFahrten, schichtTag, kraftstoffProBaustelle, baustellenkaesten, pauschalKraftstoff, fuelPrognose, belegFehlt, schichtKoordinaten } from "../modules/kraftstoff/logic.js"; import { fuelPrognoseEhrlich, anomalieBasisReicht } from "../modules/kraftstoff/prognoseVerlauf.js"; import KraftstoffWaechter from "../modules/kraftstoff/components/KraftstoffWaechter.jsx";
 // n°110 : le gros Warnung du Mitarbeiters — SES LN manquants (Sakra/BÜP).
-import { useMaLnOffen } from "../modules/ln/hooks.js"; import { lnFreigabeDateien } from "../modules/ln/speicherFreigabe.js"; /* doku-d123 D-1 */ import { maZielTab, maTeamStart } from "../modules/notifications/maZiel.js"; /* E5 4b : un compte des LN manquants, Heute = Anträge */ import { lnTagGedeckt } from "../modules/ln/dossier.js"; /* R3.4 S5 : LN akzeptiert = LN */ import { kastenDuplikatZiel, DUPLIKAT_ANS_ENDE_HINWEIS } from "../modules/ln/kastenNummern.js"; /* R3.3 a : dupB, Kopie ans Ende statt Umnummerierung */ import { maZielAnker, maAnkerSpringen } from "../modules/notifications/maZiel.js"; /* n°159 */
+import { useMaLnOffen } from "../modules/ln/hooks.js"; import { lnFreigabeDateien } from "../modules/ln/speicherFreigabe.js"; /* doku-d123 D-1 */ import { maZielTab, maTeamStart, glockeNeuLesen } from "../modules/notifications/maZiel.js"; /* E5 4b : un compte des LN manquants, Heute = Anträge */ import { lnTagGedeckt } from "../modules/ln/dossier.js"; /* R3.4 S5 : LN akzeptiert = LN */ import { kastenDuplikatZiel, DUPLIKAT_ANS_ENDE_HINWEIS } from "../modules/ln/kastenNummern.js"; /* R3.3 a : dupB, Kopie ans Ende statt Umnummerierung */ import { maZielAnker, maAnkerSpringen } from "../modules/notifications/maZiel.js"; /* n°159 */
 import { lnAnfrageRepository } from "../modules/ln/anfrageRepository.js"; import { ERLOES_SCHICHT_QK, schichtRechnungKarte } from "../modules/ln/erloesSchicht.js"; import { erloesSchichtRepository } from "../modules/ln/erloesSchichtRepository.js";   // QCM A1 (K1-ERLOES) : la Nr. du Rechnungsausgang posée sur la Schicht, lue par FinanzenView
 // 30.09.2026 · E3 (update 11) — `lnKey` arrive d'ICI et n'est plus réécrit en
 // bas du fichier : « lnKey écrit une seule fois » est la phrase du concept, et
 // la maison l'exporte depuis `ln/logic.js` l.29 depuis longtemps. Avec elle,
 // `klassischNurLesen` (le motif de la lecture seule de Klassisch, décision 15)
 // et les deux portes du dossier.
-import { seedeDemoLn } from "../modules/ln/repository.js"; import { seedeDemoLnManagement, lnManagementRepository, TANKBELEG_ZUORDNUNG_QK, LN_ESKALATION_SCHWELLE, lnAblehnungEskalieren } from "../modules/ln/index.js"; import { seedeDemoSakraKanal } from "../modules/ln/kanalRepository.js"; import { istSakra, istLnPflichtig, lnKey, lnRecMitInhalt } from "../modules/ln/logic.js"; import { istSakraRolle } from "../lib/sakraMaId.js"; import { sakraAushangMaIdAn } from "../modules/maHeute/sakraAushangMaId.js";   /* n°1038 (M3.w5) : les Aushänge jugent le Sakra au maId sous ma:sakra_aushang_maid_1122, AUS = istSakra(data,name) ; fiche docs/schalter/ma-sakra-aushang-maid-1122.md */ import { tankbelegDateien } from "../modules/ln/management.js"; import { rechnungRepository } from "../modules/ln/rechnungRepository.js"; import { klassischNurLesen } from "../modules/ln/dossier.js"; import { lnDossierRepository } from "../modules/ln/dossierRepository.js"; import { anschreibenGesperrt } from "../modules/ln/anschreibenSperre.js";
+import { seedeDemoLn } from "../modules/ln/repository.js"; import { seedeDemoLnManagement, lnManagementRepository, TANKBELEG_ZUORDNUNG_QK, LN_ESKALATION_SCHWELLE, lnAblehnungEskalieren } from "../modules/ln/index.js"; import { seedeDemoSakraKanal } from "../modules/ln/kanalRepository.js"; import { istSakra, istLnPflichtig, lnKey, lnRecMitInhalt } from "../modules/ln/logic.js"; import { istSakraRolle } from "../lib/sakraMaId.js"; import { lnSchichtBeendet } from "../modules/ln/logic.js"; import { sakraAushangMaIdAn } from "../modules/maHeute/sakraAushangMaId.js";   /* n°1038 (M3.w5) : les Aushänge jugent le Sakra au maId sous ma:sakra_aushang_maid_1122, AUS = istSakra(data,name) ; fiche docs/schalter/ma-sakra-aushang-maid-1122.md */ import { tankbelegDateien } from "../modules/ln/management.js"; import { rechnungRepository } from "../modules/ln/rechnungRepository.js"; import { klassischNurLesen } from "../modules/ln/dossier.js"; import { lnDossierRepository } from "../modules/ln/dossierRepository.js"; import { anschreibenGesperrt } from "../modules/ln/anschreibenSperre.js";
 import { reTageDesBlocks, boxKey } from "../modules/ln/management.js"; import { istGutschrift, gutschriftBezug } from "../modules/ln/rechnung.js"; /* R3.3 : Gutschrift im LN-Dossier */ import { registerVergleich, registerErsatzFrage } from "../modules/ln/registerErsatz.js"; /* EXT-05 : Vorschau vor dem Register-Ersatz */
 // 01.10.2026 · Wortlaut 305 (mission MENU-305) — les producteurs des sources du
 // Leistungsnachweis, des Nichtkonformitäten et du Material, lus par `menueWelt`.
@@ -547,7 +547,7 @@ import { LOHN_KONFIG_KEY, LOHN_KONDITIONEN_KEY } from "../modules/lohn/repositor
 import { konditionenAnwenden, lohnMotorNachziehen } from "../modules/lohn/konditionen.js"; import { StundensatzAbweichungen } from "../modules/lohn/components/StundensatzMatrix.jsx"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */   // Inhaber 30.10.2026 : Abweichungen alte Matrix ↔ Stundenlöhne, nur lesend
 import { saetzeCentAm } from "../modules/zeitbefund/zeiterfassung.js"; import { istRueckfrage } from "../modules/zeitbefund/zeiterfassung.js"; import { useLnDigitalAn } from "../modules/maDesign2/plan/lnDigitalAn.js";   /* P062, P002-4 */ /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/ma/MaPlan.jsx */
 // 24.09.2026 — la porte ETROITE des bulletins du salarie (voir le fichier).
-import { meineLohnabrechnungen, abrechnungenAnzeigen } from "../modules/lohn/meineAbrechnungen.js";
+import { meineLohnabrechnungen, abrechnungenAnzeigen, abrechnungenUngelesen, ABRECHNUNGEN_UNGELESEN_TEXT } from "../modules/lohn/meineAbrechnungen.js";
 // Le domaine `lohn_export` (décision C5 du 04.09) se lit par CE fichier-là et
 // pas par la matrice nue : un domaine ABSENT n'est pas un domaine VIDE.
 import { darfLohn } from "../modules/lohn/rechte.js";import { NUR_SUIVI_ROLLEN } from "../modules/lohn/rechte.js"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */
@@ -581,7 +581,7 @@ import { seedeDemoLnKlaerung, klaerungRepository, KLAERUNG_QK } from "../modules
 // 04.09.2026 — S20 : l'Ist-Zeit d'un mois CLOS ne s'écrit plus en silence ;
 // elle ouvre un cas de Klärung chez la paie (voir `saveIst`, MaPlan).
 import { lohnKlaerungRepository } from "../modules/lohn/klaerung.js"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/ma/MaPlan.jsx */
-import { seedeDemoStatistik } from "../modules/statistik/repository.js"; import { useFirmenErgebnisse } from "../modules/statistik/useFirmenErgebnisse.js"; import { useStatistik } from "../modules/statistik/hooks.js"; import { kraftstoffJeEinsatz, ohneEinsatzEinbuchen, OHNE_EINSATZ } from "../modules/statistik/finanzenKraftstoff.js"; import { periodeSchreiben } from "../modules/statistik/logic.js"; import { gfCockpitPeriodeAn } from "../modules/koordination/gfPeriode.js"; import { istStundenJeMitarbeiter, istVonQuelle } from "../modules/statistik/istStunden.js"; import { monatIstAn } from "../modules/statistik/monatIst.js";   /* R17 : l'Ist dans Monat & Statistik (clé AUS) */   // GF-06 (gf:cockpit_periode) : la Wochen-Übersicht ouvre la Statistik sur le Quartal
+import { seedeDemoStatistik } from "../modules/statistik/repository.js"; import { useFirmenErgebnisse } from "../modules/statistik/useFirmenErgebnisse.js"; import { useStatistik } from "../modules/statistik/hooks.js"; import { kraftstoffJeEinsatz, ohneEinsatzEinbuchen, OHNE_EINSATZ } from "../modules/statistik/finanzenKraftstoff.js"; import { periodeSchreiben } from "../modules/statistik/logic.js"; import { gfCockpitPeriodeAn } from "../modules/koordination/gfPeriode.js"; import { istStundenJeMitarbeiter, istVonQuelle } from "../modules/statistik/istStunden.js"; import { monatIstAn } from "../modules/statistik/monatIst.js"; import { letzteBegonneneWochen } from "../modules/statistik/trendWochen.js";   /* R17 : l'Ist dans Monat & Statistik (clé AUS) */   // GF-06 (gf:cockpit_periode) : la Wochen-Übersicht ouvre la Statistik sur le Quartal
 import { seedeDemoLohn } from "../modules/lohn/repository.js";
 import { seedeDemoKoordination } from "../modules/koordination/repository.js"; import KoordinationWaechter from "../modules/koordination/components/KoordinationWaechter.jsx";
 import StellungnahmeBanner from "../modules/notation/components/StellungnahmeBanner.jsx"; import { seedeDemoNotation } from "../modules/notation/repository.js"; import { useNotation } from "../modules/notation/hooks.js"; import { hinweiseFuerPersonen, hatOffeneStellungnahme, verursacherFuerBaustelle } from "../modules/notation/logic.js";
@@ -605,7 +605,7 @@ import { FIN_DEF, normFin, KM_EINHEIT, KM_KAT, isRegStorno, buildGeld, calcFuelW
 // cet écran lui passe ce qu'il a lu, elle rend ce qu'il doit écrire.
 import { baustellenLoeschplan, baustellenLoeschplanAlle, loeschplanWochenText, baustelleSidecarsLoeschen, nachDuplikationReindexieren,
   DUPLIKATION_PIPE_SPEICHER, DUPLIKATION_SCHICHT_SPEICHER, nachZeilenLoeschungReindexieren } from "../lib/baustelleCascade.js"; import { duplikationSchreiben } from "../lib/duplikationSchreiben.js"; import { duplikatNeuZuordnen } from "../lib/duplikatNeuZuordnen.js"; /* FAUTE-A2-plan-14 */ import { positionsUmbau } from "../lib/umzug/d6Ziele.js"; import { wocheNochFrisch, DUPLIZIEREN_VERALTET, kastenKennungen, duplikatGespeichert, DUPLIKAT_NICHT_NACHGEZOGEN, duplikatAnlegen, DUPLIKAT_NEU_ZUORDNEN, DUPLIKAT_NEU_ZUORDNEN_FRAGE } from "../lib/duplikationFrisch.js"; import { offenerKastenSchritt } from "../lib/offenerKasten.js"; import { zeileEinsatzSpeicherNachziehen } from "../lib/zeileEinsatzNachziehen.js"; import { ZEILE_EINSATZ_SPEICHER } from "../lib/schichtSpeicher.js";
-import { VERTRAGSARTEN, STEUERKLASSEN, steuerklasseLabel, vertragWechsel } from "../lib/vertrag.js";
+import { VERTRAGSARTEN, STEUERKLASSEN, steuerklasseLabel, vertragWechsel, vertragsart } from "../lib/vertrag.js"; import { vertragAbFragen } from "../modules/lohn/vertragAbFrage.js"; import { vertragNochBis } from "../modules/lohn/vertragAbDatum.js";
 // Bloc 6 (Wortlaut 41/42) : les deux interrupteurs du master.
 import { setGlobalDemo, istGlobalDemo, kuerzlichGeschrieben, antwortAnwenden, sGetViele, leseImFlugVergessen } from "../lib/storage.js";   // W2 P03 : sGetViele (relecture groupée)
 import TutorialHost, { TutorialLeiste } from "../modules/tutorial/TutorialHost.jsx";
@@ -904,7 +904,7 @@ function StammTextFeld({wert="",anzeigen=(v)=>String(v??""),normalisieren=(v)=>v
   // parti. Le champ du DOM porte toujours la frappe la plus récente.
   const speichern=(e)=>{const roh=e&&e.target&&typeof e.target.value==="string"?e.target.value:text;
     const neu=normalisieren(roh);setText(anzeigen(neu));
-    if(neu!==normalisieren(wert))onSpeichern&&onSpeichern(neu);};
+    if(neu!==normalisieren(wert)&&onSpeichern)Promise.resolve(onSpeichern(neu)).then(ok=>{if(ok===false)setText(extern);},()=>{});};
   return <input {...props} ref={ref} value={text} onChange={e=>setText(e.target.value)} onBlur={speichern}
     onKeyDown={e=>{if(e.key==="Enter")e.currentTarget.blur();}}/>;
 }
@@ -1984,7 +1984,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
   const setQualis=(v)=>{const n=typeof v==="function"?v(frisch.current.qualis||qualis):v;if(!Array.isArray(n))return;   // B3 : jamais écrire un registre « pas lu »
     frisch.current.qualis=n;setQualisS(n);const z=spiegelSchreiben("state:qualis",n);   // W1-f : le verdict remonte (addQuali)
     try{queryClient.invalidateQueries({queryKey:["qualis"]});}catch{/* hors React */}return z;};
-  const setRechnreg=(v)=>{setRechnregS(v);spiegelSchreiben("state:rechnreg",v);};
+  const setRechnreg=(v)=>{setRechnregS(v);return spiegelSchreiben("state:rechnreg",v);};
   const setLnState=(v)=>{const n=frischerWert(frisch,"lnState",v);setLnStateS(n);return spiegelSchreiben("state:ln",n);};   // nuit 1121 · W1-f : le verdict remonte (dépôt du LN, MaPlan upLn)
   // ============================================================
   //  29.09.2026 · Z4, CLAUSE 226 — LES DEUX CARTES PASSENT PAR LES PORTES.
@@ -2613,7 +2613,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
       const nd={weeks,stammdaten:d?.stammdaten||normSd({mitarbeiter:[]})};
       persistAll(nd,{tags:[w.tag],stammdaten:!d?.stammdaten}).catch(e=>{console.warn("[plan] Woche nicht angelegt",e);
         toast((e&&e.message)||tt("Speichern fehlgeschlagen"),"err");});
-      setWi(weeks.findIndex(x=>x.tag===w.tag));return nd;});
+      verankerRef.current=weeks;setWi(weeks.findIndex(x=>x.tag===w.tag));return nd;});
     return created?"ok":"existiert";};
   // n°105 : « ce n'est plus nécessaire d'importer le Einsatzplan — la
   // Disposition se fait directement dans l'application. » Le démarrage à
@@ -2716,7 +2716,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
       details:{quelle:src.tag,ziel:tag,kaesten:blocks.length,
         // A13 : la trace dit AUSSI qui n'est pas venu, et pourquoi.
         abgewiesen:abgewiesen.map(a=>({name:a.name,block:a.block,tag:a.tag,gruende:a.gruende}))}}).catch(()=>{});
-    setWi(weeks.findIndex(x=>x.tag===tag));
+    verankerRef.current=weeks;setWi(weeks.findIndex(x=>x.tag===tag));
     toast("Woche kopiert → "+tag+(refus?" · "+refus:""),refus?"warn":undefined);return nd;});};
 
   const loadFile=(f)=>{const rd=new FileReader();
@@ -4343,7 +4343,7 @@ function Dispo(props){const [stammStart,setStammStart]=useState({suche:"",n:0});
       if(!(tagGeplant(D)))continue;
       if(clean(D.status)==="Storniert")continue;
       if(isX(D.ln))continue;
-      if(box&&box.bestaetigt)continue;
+      if(box&&box.bestaetigt)continue;if(!lnSchichtBeendet(D,dayDate(week.monday,d)))continue;
       const rec=lnRecMitInhalt((props.lnState||{})[lnKey(week.tag,bi,d)]);
       if(!rec||rec.st==="abgelehnt")n++;}});return n;})();
   // P2 : badge « Wer hat nicht bestätigt » — MA en attente + retours WhatsApp
@@ -4752,7 +4752,7 @@ function Dispo(props){const [stammStart,setStammStart]=useState({suche:"",n:0});
     // l'écran : sans ce champ, il ramenait le lecteur sur la file « Nach Tag ».
     // Les cibles qui ne le portent pas se comportent exactement comme hier.
     if(z.view==="ln"&&z.lnKey)setLnZiel({key:z.lnKey,weekTag:z.weekTag||null,
-      unteransicht:z.unteransicht||null,t:Date.now()});
+      unteransicht:z.unteransicht||null,t:Date.now()});else if(z.view==="ln"&&z.unteransicht)setLnZiel({key:"",weekTag:z.weekTag||null,unteransicht:z.unteransicht,t:Date.now()});
     // 04.09.2026 (20 h 05) : « Neue Nachricht: <Baustelle> » ouvre LE fil, pas
     // l'écran. Même doctrine que le Kasten et le LN ci-dessus.
     if(z.view==="msgs"&&z.konvId)setChatZiel(z.konvId);
@@ -5578,7 +5578,7 @@ function Dispo(props){const [stammStart,setStammStart]=useState({suche:"",n:0});
           {/* P2 : cloche unifiée (PLAN-V2 §5) — le ziel navigue vers la vue legacy concernée.
               A5 : sicheresZiel garantit une cible ouvrable par le rôle courant (jamais de clic mort). */}
           <NotificationBell who={glockeWer} toast={props.toast} stammdaten={data&&data.stammdaten} wochen={data&&data.weeks}
-            onOpen={(n)=>oeffneZiel(sicheresZiel(n,{art:"dispo",drole}))}/>
+            onOpen={(n)=>{glockeNeuLesen(n,{abfragen:queryClient});return oeffneZiel(sicheresZiel(n,{art:"dispo",drole,menu:allow}));}}/>
           <button className="mbt" data-anker="schale-suche-oeffnen" title={tt("Suche in der ganzen App")} onClick={()=>setSucheOpen(true)}><LinienIcon name="suche" size={18}/></button>
           {/* m-dup : outils déjà présents dans le pied du tiroir ☰ → masqués sur
               petit écran pour que la barre tienne sur UNE ligne (titre lisible). */}
@@ -5680,7 +5680,7 @@ function Dispo(props){const [stammStart,setStammStart]=useState({suche:"",n:0});
           livre des ordres. Les sources que la coque ne lit pas encore (chaînes,
           variantes, leçons) arrivent `undefined` : la Lage écrit « nicht
           gemessen » et le mot de ce qui manque, jamais zéro. */}
-      <ZentraleBand view={view} nav={NAV} go={go}/><ZwillingModulBand view={view} drole={drole} welt={menueWelt} ansichten={allow} go={go}/>{view==="lage"&&<MinutenTakt render={()=><div data-anker="lage.tor"><LageSchirm drole={drole} warnungen={vorwarnZeilen({drole,week,jetzt:new Date().toISOString(),...vorwarnQuellen({drole})})} name={akteurPerson(verlaufAkteur())||""} jetzt={new Date().toISOString()} heute={allow.includes("plan")?dispoHeute({weeks:data&&data.weeks,jetzt:new Date()}):null} erledigen={dispoErledigen({bestaetigung:(week&&!ub.laedt)?dispoBestaetigung(ub,week):null,lnOffen:week?lnOffen:null,antraegeOffen:openA,antraegeEntscheidbar:openAEnt,ungelesen:unread,ungelesenView:postUngelesen?"showroom":null,/* P067-3 : la porte suit la source du compte */erlaubt:allow,handeln:allow.filter(v=>v==="unbest"?darfSchreiben("bestaetigung",drole,data&&data.stammdaten&&data.stammdaten.schreibrechte):v==="antr"?darfSchreiben("antraege",drole,data&&data.stammdaten&&data.stammdaten.schreibrechte):true)})}
+      <ZentraleBand view={view} nav={NAV} go={go}/><ZwillingModulBand view={view} drole={drole} welt={menueWelt} ansichten={allow} go={go}/>{view==="lage"&&<MinutenTakt render={()=><div data-anker="lage.tor"><LageSchirm drole={drole} warnungen={vorwarnZeilen({drole,week,jetzt:new Date().toISOString(),...vorwarnQuellen({drole})})} name={akteurPerson(verlaufAkteur())||""} jetzt={new Date().toISOString()} heute={allow.includes("plan")?dispoHeute({weeks:data&&data.weeks,jetzt:new Date(),antraege:props.antraege}):null} erledigen={dispoErledigen({bestaetigung:(week&&!ub.laedt)?dispoBestaetigung(ub,week):null,lnOffen:week?lnOffen:null,antraegeOffen:openA,antraegeEntscheidbar:openAEnt,ungelesen:unread,ungelesenView:postUngelesen?"showroom":null,/* P067-3 : la porte suit la source du compte */erlaubt:allow,handeln:allow.filter(v=>v==="unbest"?darfSchreiben("bestaetigung",drole,data&&data.stammdaten&&data.stammdaten.schreibrechte):v==="antr"?darfSchreiben("antraege",drole,data&&data.stammdaten&&data.stammdaten.schreibrechte):true)})}
         lage={lageFuer(drole,menueWelt,{jetzt:new Date().toISOString(),aufschuebe:smartAufschuebeAlle,erlaubt:allow,
           quellen:{auftraege:smartAuftraegeLesen(smartSpeicher()),lektionen:erfahrungLage.lektionen,
             // Wortlaut 455, lot C : les chaînes qui courent et les variantes ouvertes.
@@ -5688,7 +5688,7 @@ function Dispo(props){const [stammStart,setStammStart]=useState({suche:"",n:0});
         bilanz={bilanzSichtbar?<div data-anker="lage.bilanz-tor"><BilanzWoche wochen={bilanzW.wochen} fileJetzt={bilanzFile}
           verlauf={verlaufBilanzQ.isSuccess?(verlaufBilanzQ.data||[]):null}
           aufschuebe={bilanzAufschuebe} akten={bilanzAkten} jetzt={new Date().toISOString()}/></div>:null}
-        onGehZu={(z)=>go(z.view,z.anker?{anker:z.anker}:undefined)}
+        onGehZu={(z)=>z.bi!=null?oeffneZiel(z):go(z.view,z.anker?{anker:z.anker}:undefined)}
         onSpaeter={(satz)=>{smartSpaeter(smartSpeicher(),{aufgabe:satz,wer:akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||drole});setSmartAufschubTick(t=>t+1);}}
         onVertagen={(a)=>{smartSpaeter(smartSpeicher(),{aufgabe:a,wer:akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||drole});setSmartAufschubTick(t=>t+1);}}
         onAuftragAnnehmen={(a)=>{smartAuftragSetzen(smartSpeicher(),a&&a.id,SMART_AUFTRAG_STAND.ERLEDIGT);setSmartAufschubTick(t=>t+1);}}
@@ -6235,16 +6235,16 @@ function Cockpit({data,antraege,antraegeSicht,msgs,goto,qualis,drole,waState,fin
   const abs=useMemo(()=>buildAbsences(antraege),[antraege]);
   // Décision 18.07 : l'alerte « Ruhezeit < 11 h » a été retirée du Cockpit
   // (Wortlaut : « les Ruhezeit ne doivent pas entrer là-dedans »).
-  const trendPerioden=useMemo(()=>data.weeks.slice(-12).map(w=>({periode:"woche",anker:isoDay(revDate(w.monday)||new Date())})),[data.weeks]);
+  const trendWochen=useMemo(()=>letzteBegonneneWochen(data.weeks,{montagVon:w=>revDate(w.monday)}),[data.weeks]);const trendPerioden=useMemo(()=>trendWochen.map(w=>({periode:"woche",anker:isoDay(revDate(w.monday)||new Date())})),[trendWochen]);
   const trendErg=useFirmenErgebnisse({data,fin,fuelwk,rechnreg,ist,perioden:trendPerioden,befund});
-  const trend=useMemo(()=>{const wks=data.weeks.slice(-12);
+  const trend=useMemo(()=>{const wks=trendWochen;
     const hs=wks.map(w=>computeWeek(w).net/60);
     // 27.10.2026 (liste des modules n°6) — le Gewinn de la semaine est celui de la
     // Statistik (Erlös − TOUS les coûts), lu semaine par semaine : plus de calcul
     // « Rechnungen − Lohn − Kraftstoff » propre au Cockpit. Sans Erlös ni coût mesuré : rien.
     // (une semaine sans mesure compte 0 dans le trait, comme avant).
     const gw=trendErg&&trendErg.some(e=>e&&e.res&&e.res.summe&&(+e.res.summe.erloes||+e.res.summe.kosten))?trendErg.map(e=>(e&&e.res&&e.res.summe?+e.res.summe.gewinn||0:0)):null;
-    return{wks,hs,gw,gwLohnFehlt:(trendErg||[]).filter(e=>e&&e.lohnFehlt).length};},[data,trendErg]);   /* R3.3 : semaines sans Lohn (ni taux ni agrégat) — pas de Gewinn, et on le dit */
+    return{wks,hs,gw,gwLohnFehlt:(trendErg||[]).filter(e=>e&&e.lohnFehlt).length};},[trendWochen,trendErg]);   /* R3.3 : semaines sans Lohn (ni taux ni agrégat) — pas de Gewinn, et on le dit */
   const withE=[...new Set(E.map(e=>e.name))];
   // ============================================================
   //  SCÉNARIO S003/S011 (campagne 150, 08.08) — LE COCKPIT COMPTAIT SUR
@@ -6525,7 +6525,7 @@ function WochenboardGrid({week,conf,bestVon,ngVon=null,search,filters,maxH,quali
   const hasFilter=!!(query||F.status||F.kunde||F.ma||F.funktion||F.auto||F.projekt);
   const matchCard=(b,d)=>{const D=b.days[d];const tp=b.pers.map(p=>p.perDay[d]);
     if(query){const hay=[b.titles[d],b.titles.find(Boolean),D.kunde,D.anr,D.tp,D.ap,b.rechnr,
-      ...tp.flatMap(pd=>[pd.gemeldet,pd.abgerechnet,pd.funktion,pd.zweitfunktion]),...(b.mat||[]).map(m=>m.name)].map(x=>clean(x)).join(" ").toLowerCase();
+      ...tp.flatMap(pd=>[pd.gemeldet,pd.abgerechnet,pd.funktion,pd.zweitfunktion]),...(b.mat||[]).filter(m=>m&&(+(m.tag??0))===d).map(m=>m.name)].map(x=>clean(x)).join(" ").toLowerCase();   // A1 23.12 : le matériel du JOUR, comme la carte le montre
       if(!hay.includes(query))return false;}
     if(F.status&&clean(D.status)!==F.status)return false;
     if(F.kunde&&clean(D.kunde)!==F.kunde)return false;if(F.projekt&&!F.projekt.passt(b,d))return false;
@@ -6885,7 +6885,7 @@ function WochenboardGrid({week,conf,bestVon,ngVon=null,search,filters,maxH,quali
               <span className="wm-slot-ic">＋</span><span className="wm-slot-t">{tt("Baustelle")}</span></button></div>))}
         </div>
       </section>}
-      {filterAn&&!zeilen.length&&<div className="wm-free wm-free-zeile">—</div>}
+      {filterAn&&!zeilen.length&&<div className="wm-free wm-free-zeile" role="status">{nurLuecken&&!hasFilter?tt("Keine unvollständige Schicht in dieser Woche."):tt("Keine Schicht dieser Woche passt zu Suche und Filter.")}</div>}
     </div></div>
   </div>);
 }
@@ -6969,7 +6969,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
   // Nacht, Tag ; « rund um die Uhr » sur deux ou trois Schichten, au choix).
   const [spurBogen,setSpurBogen]=useState(null);   // {bi,wahl:[codes]}
   // Concept §8.1 : la feuille de la Sollbesetzung d'une Baustelle.
-  const [sollBogen,setSollBogen]=useState(null);   // {bi,zeilen:[{funktion,anzahl}]}
+  const [sollBogen,setSollBogen]=useState(null); useBogenEscape([["wochenplan.soll-bogen",sollBogen,setSollBogen],["wochenplan.schichten-bogen",spurBogen,setSpurBogen],["kasten.uebertragen-bogen",uebBogen,setUebBogen],["wochenplan.duplizieren-bogen",dupBogen,setDupBogen]]);   // {bi,zeilen:[{funktion,anzahl}]}
   useEffect(()=>{if(!dupZurueck)return;const t=setTimeout(()=>setDupZurueck(null),Math.max(0,dupZurueck.bis-Date.now()));return()=>clearTimeout(t);},[dupZurueck]);
   const befundKarteHier=useMemo(()=>karteOder(befund,{ist}),[befund,ist]);
   // 03.09.2026 (R08/A6) — LES POSTES OUVERTS A L'INSTANT, PAR CLE
@@ -6991,7 +6991,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
   const[zDetail,setZDetail]=useState(null);
   // 02.10.2026 · SMART v1 §6 — la chaîne de remplacement ouverte depuis une
   // ligne du Kasten : `{bi,pi,d}`, ou `null`.
-  const[ersatzKette,setErsatzKette]=useState(null);const kettenOffenQ=useQuery({queryKey:["ketten","plan-offen",!!ersatzKette],queryFn:()=>kettenRepository.liste()});const ketteOffenFuer=(bi,pi,d)=>{const k=(kettenOffenQ.data||[]).find(x=>x&&x.kontext&&x.kontext.abwesender&&x.kontext.weekTag===(week&&week.tag)&&String(x.kontext.block)===String(bi)&&String(x.kontext.tag)===String(d)&&String(x.kontext.pi)===String(pi)&&(x.stand==="vorbereitet"||x.stand==="teilweise"));return k?k.kontext:null;};   /* ketten H-2 (11.11.2026) : le dossier de chaîne OUVERT d une Schicht — après l étape 1 l occupant est le remplaçant, la chaîne doit rester atteignable depuis le plan */
+  const[ersatzKette,setErsatzKette]=useState(null);useBogenEscape([["kette.fenster",ersatzKette,setErsatzKette],["plan.schicht-detail",zDetail,setZDetail]]);const kettenOffenQ=useQuery({queryKey:["ketten","plan-offen",!!ersatzKette],queryFn:()=>kettenRepository.liste()});const ketteOffenFuer=(bi,pi,d)=>{const k=(kettenOffenQ.data||[]).find(x=>x&&x.kontext&&x.kontext.abwesender&&x.kontext.weekTag===(week&&week.tag)&&String(x.kontext.block)===String(bi)&&String(x.kontext.tag)===String(d)&&String(x.kontext.pi)===String(pi)&&(x.stand==="vorbereitet"||x.stand==="teilweise"));return k?k.kontext:null;};   /* ketten H-2 (11.11.2026) : le dossier de chaîne OUVERT d une Schicht — après l étape 1 l occupant est le remplaçant, la chaîne doit rester atteignable depuis le plan */
   // ============================================================
   //  W5 · 30.09.2026, clause 241 ④ — L'ASSISTENT SELON LE STYLE.
   //
@@ -8032,12 +8032,12 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
     const plan=vorschlagZeilen(b.pers,d,v.aenderungen);
     if(plan.neueZeilen&&sim&&!simAus.current){toast(tt("Im Zwilling nicht möglich — erst übernehmen oder verwerfen."),"warn");return;}
     if(plan.neueZeilen)mut(w=>{for(let i=0;i<plan.neueZeilen;i++)w.blocks[bi].pers.push(leereZeile());});
-    plan.schritte.forEach(x=>{setP(bi,x.pi,d,x.feld,x.wert);});
+    const gelungen=plan.gelungen(v,plan.schritte.map(x=>setP(bi,x.pi,d,x.feld,x.wert)===true));if(!gelungen)return;
     // La trace, AU CLIC et jamais à la lecture : elle garde la BASE de la
     // proposition (« 7 von 9 Wochen »), parce que rejouer le style
     // d'aujourd'hui dans six mois répondrait à une question qu'on n'a pas
     // posée (même doctrine que `vorschlag_angenommen` pour le barème).
-    vorschlagUebernommen(v,{wer:((auditFix1208An()&&akteurPerson(verlaufAkteur()))||drole||"dispo"),weekTag:week.tag});};   /* AUDIT PLANUNG 08.12 (#14, clé) : la personne signe, le rôle en repli */
+    vorschlagUebernommen(gelungen,{wer:((auditFix1208An()&&akteurPerson(verlaufAkteur()))||drole||"dispo"),weekTag:week.tag});};   /* AUDIT PLANUNG 08.12 (#14, clé) : la personne signe, le rôle en repli */
   /** Les fonctions OUVERTES du jour — le filtre du panneau. `offeneFunktion`
    *  ne rend que la première ; le filtre les veut toutes. */
   const offeneFunktionen=(bi,d)=>{const b=week.blocks[bi];if(!b)return[];
@@ -8305,9 +8305,9 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
     // La comparaison se fait sur la forme STOCKÉE (packWeek) : le Kasten relu
     // après l'écriture est normalisé (champs vides complétés), et un JSON brut
     // y voyait une différence qui n'existe pas (mesuré au navigateur le 07.10).
-    const form=(w,b)=>JSON.stringify(packWeek({tag:w.tag,monday:w.monday,blocks:[b]}).blocks[0]);
+    // `form` : la forme stockée, sans la date du dernier changement (rueckgaengig/gsmrGleich.js, A1 23.12).
     for(const e of u.eintraege){const w=(data.weeks||[])[e.wi];const jetzt=w&&w.blocks[e.bi];
-      if(!jetzt||form(w,jetzt)!==form(w,e.nachher)){toast(tt("Der Kasten wurde inzwischen geändert — nichts zurückgenommen."),"warn");setDupZurueck(null);return;}}
+      if(!jetzt||![e.nachher,nachGsmrAbgleich(e.vorher,e.nachher,planMat.inventar)].some(x=>form(w,x)===form(w,jetzt))){toast(tt("Der Kasten wurde inzwischen geändert — nichts zurückgenommen."),"warn");setDupZurueck(null);return;}}
     for(const e of u.eintraege){
       // Un Kasten né de la duplication (la ligne continuée dans la semaine
       // suivante) repart s'il est encore le dernier : aucun index ne glisse.
@@ -8338,7 +8338,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
   const sollSpeichern=(bogen)=>{if(nurLesen||!bogen)return;
     const soll=sollNormalisieren(bogen.zeilen);
     const b0=week.blocks[bogen.bi];if(!b0)return;
-    const zl=clean(b0.zeile);
+    const zl=clean(b0.zeile);if(!soll&&!week.blocks.some((b,i)=>b&&b.soll&&(i===bogen.bi||(zl&&clean(b.zeile)===zl)))){setSollBogen(null);return;}   /* A1 23.12 : rien avant, rien après : ni écriture ni « entfernt » */
     // La Sollbesetzung vaut pour la BAUSTELLE : toutes les Spuren de la ligne.
     const sollZurueck=(!soll&&b0.soll)?week.blocks.map((b,i)=>b&&(i===bogen.bi||(zl&&clean(b.zeile)===zl))?{wi,bi:i,vorher:JSON.parse(JSON.stringify(b)),nachher:(n=>{delete n.soll;return n;})(JSON.parse(JSON.stringify(b)))}:null).filter(Boolean):[];   /* T29 3e geste (M2 13:00Z) : la photo avant/après de chaque Spur de la ligne, pour « Rückgängig » */ mut(w=>{w.blocks.forEach((b,i)=>{if(!b)return;if(i===bogen.bi||(zl&&clean(b.zeile)===zl)){if(soll)b.soll=soll.map(x=>({...x}));else delete b.soll;}});});
     logEreignis({domaene:"plan",aktion:"sollbesetzung_gesetzt",ref:week.tag,
@@ -8416,7 +8416,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
     // vaut maintenant pour toutes. Le prédicat est celui du procès verbal
     // ci-dessus, au caractère près : ce qui est compté est exactement ce qui
     // est retiré (n°326 — la boîte ne ment ni en trop, ni en moins).
-    const leeren=z=>{Object.assign(z.days[d],{uhrzeit:"",kunde:"",anr:"",ln:"",lo:"",re:"",status:"",kritisch:"",tp:"",ap:""});delete z.days[d].marken;z.titles[d]="";z.pers.forEach(p=>Object.assign(p.perDay[d],leereZelle()));z.mat=(z.mat||[]).filter(x=>!(x&&Number(x.tag)===d));};   // T29 (12.11) : le vidage porte un NOM — il sert deux fois, à l'écran et sur la photo d'« après » ; `mut` est différé (setData), cette photo ne peut pas se relire
+    const leeren=z=>{Object.assign(z.days[d],{uhrzeit:"",kunde:"",anr:"",ln:"",lo:"",re:"",status:"",kritisch:"",tp:"",ap:"",pnr:"",shareId:"",sap:""});delete z.days[d].marken;z.titles[d]="";z.pers.forEach(p=>Object.assign(p.perDay[d],leereZelle()));z.mat=(z.mat||[]).filter(x=>!(x&&Number(x.tag)===d));};   // T29 (12.11) : le vidage porte un NOM — il sert deux fois, à l'écran et sur la photo d'« après » ; `mut` est différé (setData), cette photo ne peut pas se relire
       const vorher=JSON.parse(JSON.stringify(b));const nachher=JSON.parse(JSON.stringify(b));leeren(nachher);
     mut(w=>{const z=w.blocks[bi];if(!z)return;leeren(z);});setOpenBi(null);return{wi,bi,vorher,nachher};};
   const delSchicht=(bi,d)=>{const b=week.blocks[bi];if(!b)return;
@@ -8831,7 +8831,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
           if(id&&!seen.has(id)){seen.add(id);melde(schichtAenderungNotif(id,baustelle,{wi,weekTag:week.tag,block:bi,tag:d}));}});
         if(seen.size)aendNotifiziert.current.add(key);}}
     mut(w=>{const b=w.blocks[bi];const D=b.days[d];
-    if(tagGeplant(D)){Object.assign(D,{uhrzeit:"",kunde:"",anr:"",ln:"",lo:"",re:"",status:"",kritisch:"",tp:"",ap:""});delete D.marken;b.titles[d]="";
+    if(tagGeplant(D)){Object.assign(D,{uhrzeit:"",kunde:"",anr:"",ln:"",lo:"",re:"",status:"",kritisch:"",tp:"",ap:"",pnr:"",shareId:"",sap:""});delete D.marken;b.titles[d]="";
       // 02.09.2026 — les 245 : le matériel du jour désactivé part avec lui
       // (même geste que `delSchichtAusfuehren`, même prédicat).
       b.mat=(b.mat||[]).filter(x=>!(x&&Number(x.tag)===d));if(auditFix1208An())(b.pers||[]).forEach(p=>{if(p&&p.perDay&&p.perDay[d])Object.assign(p.perDay[d],leereZelle());});}   /* AUDIT PLANUNG 08.12 (#5, clé planung:audit_fix_1208) : « werden von diesem Tag entfernt » et la cloche « Aus Schicht entfernt » sont vrais — les cases du jour se vident comme dans delSchichtAusfuehren */
@@ -10053,7 +10053,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
               (« Kein Material nötig », « Ohne Fahrzeug »). */}
           {(()=>{const lk=schichtLuecken(b,d);const mk=markenVon(D);
             return(<div className={"k2-luecken"+(lk.length?" rot":"")} data-anker="kasten.luecken">
-              {lk.length>0&&<b className="k2-luecken-t">⛔ {tt("UNVOLLSTÄNDIG")} · {lk.length} {tt("fehlen")}: {lk.map(l=>lueckeKurz(l,tt)).join(", ")}</b>}
+              {lk.length>0&&<b className="k2-luecken-t">⛔ {tt("UNVOLLSTÄNDIG")} · {lk.length} {lk.length===1?tt("fehlt"):tt("fehlen")}: {lk.map(l=>lueckeKurz(l,tt)).join(", ")}</b>}
               <span className="k2-marken">
                 <label className="k2-marke"><input type="checkbox" checked={!!mk.ohneMaterial} disabled={nurLesen}
                   onChange={e=>setMarke(bi,d,"ohneMaterial",e.target.checked)}/> {tt("Kein Material nötig")}</label>
@@ -11204,8 +11204,8 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
       // jour à son mois » il peut tomber dans DEUX mois. Son `title` le dit,
       // ou dit que la semaine est encore comptée à l'ancienne règle.
       const fuTitel=fu?wochenMonatsTitel(fuelwk[week.tag]):"";
-      const saldo=rech-lohnS-fu;
-      return(<DispoFalte k="kosten" telefon={telefon} titel={tt("Kosten")} zahl={euro(lohnS)}><div className="geld-banner no-print">🕒 {fmtH(EV.reduce((s,x)=>s+x.net,0))} {tt("h geplant · Lohn ≈")} <b>{euro(lohnS)}</b>{fu?<> {tt("· Kraftstoff")} <b title={fuTitel||undefined}>{euro(fu)}</b></>:null}
+      const saldo=rech-lohnS-fu;const ohneSatz=new Set(EV.filter(x=>x.net>0&&statusWirkung(x.status).lohn&&!(rateFor(data.stammdaten,personDerZelle(data.stammdaten,{gemeldet:x.name,maId:x.maId}).ma?.id,x.funktion,dayDate(week.monday,x.tag))>0)).map(x=>namensSchluessel(x.name))).size;   /* A1 23.12 : une personne sans Stundensatz compte 0 € dans l estimation ; le montant ne change pas, le bandeau le DIT */
+      return(<DispoFalte k="kosten" telefon={telefon} titel={tt("Kosten")} zahl={euro(lohnS)}><div className="geld-banner no-print">🕒 {fmtH(EV.reduce((s,x)=>s+x.net,0))} {tt("h geplant · Lohn ≈")} <b>{euro(lohnS)}</b>{ohneSatz?<span data-anker="wochenplan.lohn-ohne-satz" style={{color:"var(--st-warn)"}}> {tt("· nicht vollständig: Stundensatz fehlt bei")} {ohneSatz} {ohneSatz===1?tt("Person"):tt("Personen")}</span>:null}{fu?<> {tt("· Kraftstoff")} <b title={fuTitel||undefined}>{euro(fu)}</b></>:null}
         {rech?<> {tt("· Rechnungen (A-Nr. der Woche)")} <b>{euro(rech)}</b> {tt("· Saldo")} <b style={{color:saldo>=0?"var(--st-ok)":"var(--st-gefahr)"}}>{euro(saldo)}</b></>
           :<span style={{color:"#8894A2"}}> {tt("· noch keine Rechnung zu den A-Nummern dieser Woche")}</span>}
       </div></DispoFalte>);})()}
@@ -11240,7 +11240,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
         <b>{tt("Planungsqualität")}</b>
         {bannerVeraltet&&<em className="fns" style={{fontStyle:"normal",color:kvFarbe(C.slate)}}>{tt("Aktualisiert beim Schließen")}</em>}
         {zeilen.map(z=>(
-          <button key={z.code} className="linkbtn" title={`${tt(z.fix)} — ${z.schichten.map(x=>`${x.baustelle} ${tt(DAYS[x.tag])}`).join(", ")}`}
+          <button key={z.ebene+"|"+z.code+"|"+z.text} className="linkbtn" title={`${tt(z.fix)} — ${z.schichten.map(x=>`${x.baustelle} ${tt(DAYS[x.tag])}`).join(", ")}`}
             onClick={()=>{const s=z.schichten[0];if(!s)return;openKasten(s.bi);
               // REVUE E1 : ouvrir le bloc sans le JOUR faisait atterrir le
               // planificateur sur le lundi quand le probleme etait mercredi,
@@ -11936,7 +11936,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
         <div className="fsearch-bar"><span className="fsearch-ic"><LinienIcon name="suche" size={18}/></span>
           <SuchFeldSpaet value={search} onChange={setSearch} placeholder={telefon?tt("Baustelle, Name, A-Nr. …"):tt("Suchen — Baustelle · A-Nr. · Mitarbeiter · Material · Treffpunkt · Funktion …")} aria-label={tt("Suchen — Baustelle · A-Nr. · Mitarbeiter · Material · Treffpunkt · Funktion …")}/>
           <button className={"fsearch-fbtn"+(filterOpen||nf?" on":"")} onClick={()=>setFilterOpen(!filterOpen)}><LinienIcon name="einstellungen" size={16}/> {tt("Filter")}{nf?` · ${nf}`:""}</button>
-          {(search||nf)&&<button className="fsearch-x" onClick={clearAll} title={tt("Zurücksetzen")}>{tt("×")}</button>}</div>
+          {(search||nf>0)&&<button className="fsearch-x" onClick={clearAll} title={tt("Zurücksetzen")}>{tt("×")}</button>}</div>
         {filterOpen&&<div className="fsearch-facets">
           <JosanWahl value={filters.status} onChange={e=>setFilters({...filters,status:e.target.value})}><option value="">{tt("Status: alle")}</option>{STATUS.filter(Boolean).map(s=><option key={s} value={s}>{tt(s)}</option>)}</JosanWahl>
           <JosanWahl value={filters.kunde} onChange={e=>setFilters({...filters,kunde:e.target.value})}><option value="">{tt("Kunde: alle")}</option>{kunden.map(k=><option key={k} value={k}>{k}</option>)}</JosanWahl><ProjektFacette week={week} filters={filters} setFilters={setFilters} drole={drole} tt={tt}/>
@@ -12342,7 +12342,7 @@ function Bilanz({week,sd,drole,anfragen,lnState,antraege}){
   // portant 22:30 h — tout en listant, deux sections plus bas, les 5 memes
   // Schichten « ohne LN ». Le Wortlaut du 04.08 ne l autorise a exclure que
   // storniert/geloescht.
-  const abwP0=useAbwesenheitsPruefer(antraege||[],{monday:week&&week.monday});const bstB=useBestaetigung(week);const abgB=useMemo(()=>{const m=bstB.statusMap;return(e)=>!!(m&&e&&(m.get(e.id)||{}).st==="abgelehnt");},[bstB.statusMap]);const abwP=useMemo(()=>(e)=>abwP0(e)||abgB(e),[abwP0,abgB]);const abgelehntN=useMemo(()=>weekEinsaetze(week).filter(e=>geplanteSchicht(e)&&!abwP0(e)&&abgB(e)).length,[week,abwP0,abgB]);/* AUD-D04-G2-008 (suite) : une Schicht REFUSÉE (conf2) ne produit pas d'heures — comptée à part */const S=useMemo(()=>computeWeek(week,(e)=>e.ab||e.gm,{basis:"geplant",ausser:abwP}),[week,abwP]);   // AUD-D04-G2-008 : une absence accordée ne produit pas d'heures
+  const abwP0=useAbwesenheitsPruefer(antraege||[],{monday:week&&week.monday});const bstB=useBestaetigung(week);const abgB=useMemo(()=>{const m=bstB.statusMap;return(e)=>!!(m&&e&&(m.get(e.id)||{}).st==="abgelehnt");},[bstB.statusMap]);const abwP=useMemo(()=>(e)=>abwP0(e)||abgB(e),[abwP0,abgB]);const abgelehntN=useMemo(()=>weekEinsaetze(week).filter(e=>geplanteSchicht(e)&&!abwP0(e)&&abgB(e)).length,[week,abwP0,abgB]);const abwesendN=useMemo(()=>weekEinsaetze(week).filter(e=>geplanteSchicht(e)&&abwP0(e)).length,[week,abwP0]);/* AUD-D04-G2-008 (suite) : une Schicht REFUSÉE (conf2) ne produit pas d'heures — comptée à part */const S=useMemo(()=>computeWeek(week,(e)=>e.ab||e.gm,{basis:"geplant",ausser:abwP}),[week,abwP]);   // AUD-D04-G2-008 : une absence accordée ne produit pas d'heures
   // n°116 : STORNIERT = STORNIERT PARTOUT. Les listes lisaient les données
   // BRUTES : un Schicht storniert restait visible et CONTREDISAIT le compteur
   // (qui, lui, l'excluait déjà). Ici, listes et compteurs voient la même chose.
@@ -12357,7 +12357,7 @@ function Bilanz({week,sd,drole,anfragen,lnState,antraege}){
       <Kpi l="Baustellen-Tage" v={S.bstTage}/><Kpi l="Schichten" v={S.schichten}/>
       <Kpi l="Netto-Stunden" v={fmtH(S.net)} c={C.prim}/><Kpi l="Mitarbeiter" v={S.maCount}/>
       <Kpi l="Erfolgreich" v={S.status["Erfolgreich"]||0} c={C.green}/><Kpi l="Kritisch" v={S.kritisch} c={S.kritisch?C.red:C.slate}/>
-      <Kpi l="ohne LN" v={ohneLnTage} c={ohneLnTage?C.amber:C.slate}/><Kpi l="Doppel (Gemeldet)" v={S.doppel.length} c={S.doppel.length?C.amber:C.slate}/>{abgelehntN>0&&<Kpi l="Abgelehnt (nicht gezählt)" v={abgelehntN} c={C.red}/>}</div></Sec>}
+      <Kpi l="ohne LN" v={ohneLnTage} c={ohneLnTage?C.amber:C.slate}/><Kpi l="Doppel (Gemeldet)" v={S.doppel.length} c={S.doppel.length?C.amber:C.slate}/>{abgelehntN>0&&<Kpi l="Abgelehnt (nicht gezählt)" v={abgelehntN} c={C.red}/>}{abwesendN>0&&<Kpi l="Abwesend (nicht gezählt)" v={abwesendN} c={C.amber}/>}</div></Sec>}
     {showSec("02")&&<Sec n="02" t="STUNDEN PRO FUNKTION">{Object.entries(S.perFn).sort((a,b)=>b[1].net-a[1].net).map(([fn,v])=>(
       <div key={fn} className="bar"><span className="bl">{fn}{isSakraFn(fn)&&" ⭐"}</span>
         <div className="bt"><div className="bf" style={{width:`${v.net/maxFn*100}%`,background:C.prim}}/></div>
@@ -12628,8 +12628,8 @@ function MonatView({data,drole,toast,goto,
           <thead><tr><th>{tt("Mitarbeiter")}</th><th className="r">{tt("Einsätze")}</th><th className="r">{tt("Netto h")}</th>{istH&&<th className="r">{tt("Ist h")}</th>}</tr></thead>
           <tbody>{Object.entries(agg.perMA).sort((a,b)=>b[1].net-a[1].net).map(([n,v])=>(
             <tr key={n}><td className="b">{v.name||n}</td><td className="r">{v.count}</td>
-              <td className="r pet">{fmtH(v.net)}</td>{istH&&<td className="r" data-anker="monat.ist-h">{istH.perMA[n]?fmtH(istH.perMA[n].ist):"—"}</td>}</tr>))}</tbody></table></div>
-        <div className="hint" style={{marginTop:8}}>{tt("Stunden aus dem Plan. Verdienst und Lohnsumme berechnet nur der Lohn (automatisch).")}</div>
+              <td className="r pet">{fmtH(v.net)}</td>{istH&&<td className="r" data-anker="monat.ist-h">{istH.perMA[n]?fmtH(istH.perMA[n].ist):"—"}{istH.perMA[n]&&istH.perMA[n].ohneIst>0&&<small className="muted" style={{display:"block"}}>{istH.perMA[n].mitIst} {tt("von")} {v.count} {tt("erfasst")}</small>}</td>}</tr>))}</tbody></table></div>
+        <div className="hint" style={{marginTop:8}}>{tt("Stunden aus dem Plan. Verdienst und Lohnsumme berechnet nur der Lohn (automatisch).")}{istH&&istH.ohneIst>0&&<> <b>{tt("Ist h")}</b>: {istH.ohneIst} {tt("von")} {agg.count} {tt("Einsätzen haben noch keine bestätigte Ist-Zeit; sie zählen bis dahin mit dem Plan.")}</>}</div>
       </Sec>
       <div>
         <Sec n="FN" t="FUNKTIONEN">{Object.entries(agg.perFn).sort((a,b)=>b[1].net-a[1].net).map(([fn,v])=>(
@@ -14122,10 +14122,10 @@ function LohnSaetze({data,setStammdaten,satzZiel}){
             {L.zusaetze&&Object.keys(L.zusaetze).length>0&&<span className="wchip blue" title={tt("hat eigene Zusätze")}>±{Object.keys(L.zusaetze).length}</span>}
           </td>
             <td><JosanWahl className="inp cell w-vertrag" disabled={!!lohnSperre} value={m.vertrag||""}
-              onChange={e=>{const v3=e.target.value,alt3=m.vertrag;if(!ft3())journal("vertragsart_geaendert",{mitarbeiter:m.name},m.vertrag,e.target.value);
-                Promise.resolve(setMa(m.id,vertragWechsel(m,e.target.value,ft3Heute(ft3())))).then(ok=>{if(ft3()&&ok!==false)journal("vertragsart_geaendert",{mitarbeiter:m.name},alt3,v3);});}}>
+              onChange={async e=>{const v3=e.target.value,alt3=m.vertrag;const vab=await vertragAbFragen({ma:m,neuLabel:(vertragsart(v3)||{}).label,heute:ft3Heute(ft3()),frage});if(!vab.ab){if(vab.fehler)frage({titel:tt("Vertrag nicht geändert"),text:vab.fehler,okLabel:tt("OK")});return;}if(!ft3())journal("vertragsart_geaendert",{mitarbeiter:m.name},m.vertrag,v3);
+                Promise.resolve(setMa(m.id,vertragWechsel(m,v3,vab.ab))).then(ok=>{if(ft3()&&ok!==false)journal("vertragsart_geaendert",{mitarbeiter:m.name},alt3,v3);});}}>
               <option value="">{tt("— kein Vertrag —")}</option>
-              {VERTRAGSARTEN.map(v=><option key={v.id} value={v.id}>{v.label}{volumenVon(v)?` → ${volumenVon(v)} h`:""}</option>)}</JosanWahl></td>
+              {VERTRAGSARTEN.map(v=><option key={v.id} value={v.id}>{v.label}{volumenVon(v)?` → ${volumenVon(v)} h`:""}</option>)}</JosanWahl>{(()=>{const nb=vertragNochBis(m,heuteIso());return nb?<small className="hint">{tt("bis")} {nb.text}: {(vertragsart(nb.vertrag)||{}).label||nb.vertrag}</small>:null;})()}</td>
             {/* n°102 : les six classes portent leur libellé légal (§38b EStG) —
                 la largeur est BORNÉE (classe stkl), le libellé complet vit
                 dans le title et le menu déroulant. */}
@@ -17175,7 +17175,7 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
     if(aBstMap[e.baustelle]&&bstNet[e.baustelle])k+=aBstMap[e.baustelle]*e.net/bstNet[e.baustelle];
     if(aAllg&&totNet)k+=aAllg*e.net/totNet;return k;};
   const agg=(keyFn)=>{const m={};pe.forEach(e=>{const k=keyFn(e)||"—";
-    const o=m[k]=m[k]||{h:0,ein:0,lohn:0,zu:0,fuel:0,aus:0,n:0};
+    const o=m[k]=m[k]||{h:0,ein:0,lohn:0,zu:0,fuel:0,aus:0,n:0,ohne:0};if(!(G.lohnBy[e.id]>0)&&statusWirkung(e.status).lohn)o.ohne+=(G.netBy[e.id]||e.net)/60;
     o.h+=(G.netBy[e.id]||e.net)/60;o.n++;o.ein+=G.erloes[e.id]||0;o.lohn+=G.lohnBy[e.id]||0;
     o.zu+=G.zuBy[e.id]||0;o.fuel+=fuE(e);o.aus+=kostZ(e);});
     return m;};
@@ -17231,27 +17231,27 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
   // n°7 : la liste des chantiers servait seulement au formulaire de dépense parti à l’Abteilung.
   // n°6 : <Neg> (le Gewinn coloré de cet écran) est parti — le Gewinn se lit dans la Statistik.
   const csv=()=>{const esc=(x)=>'"'+String(x??"").replace(/"/g,'""')+'"';
-    let out="Ebene;Schluessel;Stunden;Einnahmen;Lohn;Kraftstoff;Ausgaben\n";
+    let out="Ebene;Schluessel;Stunden;Eingegangen;Lohn;Kraftstoff;Ausgaben\n";
     const dump=(lvl,m)=>Object.entries(m).forEach(([k,o])=>{out+=[lvl,esc(k),o.h.toFixed(2),o.ein.toFixed(2),o.lohn.toFixed(2),o.fuel.toFixed(2),o.aus.toFixed(2)].join(";")+"\n";});
     dump("Tag",byTag);dump("Baustelle",byBst);dump("Funktion",byFn);dump("Kunde",byKunde);
     downloadText(`Josan_Kosten_Erloese_${mode==="monat"?selM:selW}.csv`,"\uFEFF"+out,"text/csv");toast(tt("CSV exportiert"));};
   const bericht=useMemo(()=>{
     const cur=proMonat[selM]||{ein:0,lohn:0,fuel:0,h:0};
     const prev=proMonat[vorMonatSchluessel(selM)]||null;
-    const gw=SE?SE.gewinn:null;const marge=SE&&SE.marge!=null?Math.round(SE.marge):null;
+    const gw=SE?SE.gewinn:null;const marge=SE&&SE.marge!=null?prozent(SE.marge):null;
     const topB=[...SZ].sort((a,b)=>(+b.gewinn||0)-(+a.gewinn||0));
-    const flopB=topB.slice(-1)[0];const best=topB[0];
+    const flopB=topB.slice(-1)[0];const best=topB[0]&&+topB[0].gewinn>0?topB[0]:null;const minusN=topB.filter(b=>+b.gewinn<0).length;const nochOffen=pe.some(e=>e.date>today0());
 
     let t=mode==="woche"?`JOSAN-BAHNBETRIEB · WOCHENBERICHT ${String(label).toUpperCase()}\n\n`:`JOSAN-BAHNBETRIEB · MONATSBERICHT ${monthLabel(selM).toUpperCase()}\n\n`;
-    t+=SE?`ERGEBNIS (Statistik)\n${label}: Erlös ${euro(SE.erloes)} · alle Kosten ${euro(SE.kosten)} → GEWINN ${euro(gw)}${marge!=null?` (Marge ${marge} %)`:""}${SE.zuKassieren!=null?` · noch zu kassieren ${euro(SE.zuKassieren)}`:""}.\n`:`ERGEBNIS\n${label}: Gewinn nicht gemessen — ${erg&&erg[0]&&erg[0].lohnFehlt?"Lohn noch nicht berechnet (kein Lohnkosten-Stand für diesen Zeitraum).":"die Statistik hat für diesen Zeitraum nichts berechnet."}\n`;
-    if(prev&&mode!=="woche"){const d=cur.ein-prev.ein;t+=`Einnahmen ${d>=0?"+":""}${euro(d)} gegenüber Vormonat.\n`;}
+    t+=SE?`ERGEBNIS (Statistik)\n${label}: Erlös ${euro(SE.erloes)} · alle Kosten ${euro(SE.kosten)} → GEWINN ${euro(gw)}${marge!=null?` (Marge ${marge})`:""}${SE.zuKassieren!=null?` · noch zu kassieren ${euro(SE.zuKassieren)}`:""}.\n`:`ERGEBNIS\n${label}: Gewinn nicht gemessen — ${erg&&erg[0]&&erg[0].lohnFehlt?"Lohn noch nicht berechnet (kein Lohnkosten-Stand für diesen Zeitraum).":"die Statistik hat für diesen Zeitraum nichts berechnet."}\n`;
+    if(prev&&mode!=="woche"){const d=cur.ein-prev.ein;t+=`Eingegangen ${d>=0?"+":""}${euro(d)} gegenüber Vormonat.\n`;}
     if(vorjahr&&mode!=="woche")t+=`Vorjahresmonat: ${euro(vorjahr.ein)} eingegangen (${vorjahr.n} Rechnungen) → ${sum.ein>=vorjahr.ein?"+":""}${euro(sum.ein-vorjahr.ein)}.\n`;
-    t+=`Geleistet: ${stunden(sum.h).replace(/ h$/,"")} Netto-Stunden${SE?` · Lohn ${euro(SE.lohn)} · Kraftstoff ${euro(SE.kraftstoff)} · übrige Kosten ${euro(Math.round((SE.kosten-SE.lohn-SE.kraftstoff)*100)/100)}`:""}.\n\n`;
+    t+=`Netto-Stunden laut Plan: ${stunden(sum.h).replace(/ h$/,"")}${SE?` · Lohn ${euro(SE.lohn)} · Kraftstoff ${euro(SE.kraftstoff)} · übrige Kosten ${euro(Math.round((SE.kosten-SE.lohn-SE.kraftstoff)*100)/100)}`:""}.\n${nochOffen?"Der Zeitraum läuft noch: Stunden und Lohn enthalten auch geplante Schichten, die noch kommen.\n":""}\n`;
     if(best)t+=`STÄRKSTE BAUSTELLE: ${best.baustelle} (${euro(best.gewinn)}).\n`;
-    if(flopB&&flopB.gewinn<0)t+=`VERLUSTBAUSTELLE: ${flopB.baustelle} (${euro(flopB.gewinn)}) — prüfen.\n`;
+    if(flopB&&flopB.gewinn<0)t+=minusN>1?`VERLUSTBAUSTELLEN: ${minusN}, am stärksten ${flopB.baustelle} (${euro(flopB.gewinn)}) — prüfen.\n`:`VERLUSTBAUSTELLE: ${flopB.baustelle} (${euro(flopB.gewinn)}) — prüfen.\n`;
     if(radar.length)t+=`\nHINWEISE\n${radar.map(r=>"• "+r.t).join("\n")}\n`;
     t+=`\nStand: ${new Date().toLocaleDateString(activeLocale())} · Quelle: Einsatzplanung + Rechnungsausgang${rechnreg&&rechnreg.stand?` (Register vom ${new Date(rechnreg.stand).toLocaleDateString(activeLocale())})`:""}`;
-    return t;},[proMonat,selM,sum,SE,SZ,G,radar,vorjahr,erg]);
+    return t;},[proMonat,selM,sum,SE,SZ,G,radar,vorjahr,erg,pe]);
   const copyB=async()=>{try{await navigator.clipboard.writeText(bericht);}catch{
     const ta=document.createElement("textarea");ta.value=bericht;document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove();}
     toast(tt("Bericht kopiert"));};
@@ -17291,7 +17291,7 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
         if(e.anr)o.anrs.add(e.anr);if(e.kunde)o.kunden.add(e.kunde);
         if(e.date<o.von)o.von=e.date;if(e.date>o.bis)o.bis=e.date;
         o.net+=e.net;o.n++;o.ein+=G.erloes[e.id]||0;o.ids.push(e.id);});
-      const rowsB=Object.values(kmap).sort((a,b)=>a.wtag.localeCompare(b.wtag)||a.title.localeCompare(b.title));const bstTrifft=(r)=>{const q=bstSuche.trim().toLowerCase();return !q||[r.title,r.wtag,...r.kunden,...r.anrs].some(x=>String(x||"").toLowerCase().includes(q));};
+      const moB=(r)=>+(revDate((data.weeks[r.wi]||{}).monday)||0);const rowsB=Object.values(kmap).sort((a,b)=>moB(a)-moB(b)||a.title.localeCompare(b.title));const bstTrifft=(r)=>{const q=bstSuche.trim().toLowerCase();return !q||[r.title,r.wtag,...r.kunden,...r.anrs].some(x=>String(x||"").toLowerCase().includes(q));};
       // 12.08 · DÉFAUT n°82 — L'APP ANNONÇAIT UN ENREGISTREMENT QUI N'AVAIT
       // PAS EU LIEU. `setKasten` refuse une facture stornierte et sort — c'est
       // juste. Mais il sortait SANS LE DIRE À SON APPELANT, qui enchaînait un
@@ -17354,13 +17354,13 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
         return true;};
       const offenB=rowsB.filter(r=>r.ein<=0.005);
       return(<>
-      <Sec n="🏗" t={`ERLÖS JE BAUSTELLE · ${label.toUpperCase()}`}
-        sub="Alles beginnt bei der Baustelle — je Baustelle der ⬇ Erlös, Tag für Tag. Kosten und Gewinn je Baustelle rechnet die Statistik (Rentabilität je Baustelle), mit allen Kosten. Erlös zuordnen: AUTOMATISCH — Rechnungs-Nr. am Kasten (aus der Excel gelesen oder hier eingetragen) holt die Beträge aus der stillen Rechnungsausgang-Datenbank. Oder MANUELL — Nr. + Betrag für den Einsatzzeitraum. Verteilung pro-rata der Netto-Stunden je Tag; was eine Baustelle verbraucht, wird für die anderen abgezogen.">
+      <Sec n="🏗" t={`EINGEGANGEN JE BAUSTELLE · ${label.toUpperCase()}`}
+        sub="Alles beginnt bei der Baustelle — je Baustelle, was eingegangen ist (netto), Tag für Tag. Kosten und Gewinn je Baustelle rechnet die Statistik (Rentabilität je Baustelle), mit allen Kosten. Erlös zuordnen: AUTOMATISCH — Rechnungs-Nr. am Kasten (aus der Excel gelesen oder hier eingetragen) holt die Beträge aus der stillen Rechnungsausgang-Datenbank. Oder MANUELL — Nr. + Betrag für den Einsatzzeitraum. Verteilung pro-rata der Netto-Stunden je Tag; was eine Baustelle verbraucht, wird für die anderen abgezogen.">
         <div className="kpis">
-          <Kpi l="Baustellen in der Periode" v={rowsB.length} c={C.prim}/>
-          <Kpi l="mit Erlös" v={rowsB.length-offenB.length} c={C.green}/>
-          <Kpi l="noch ohne Erlös" v={offenB.length} c={offenB.length?C.amber:C.green}/>
-          <Kpi l="Erlös der Periode" v={euro(sum.ein)} c={C.green}/>
+          <Kpi l="Baustellen in der Periode" v={new Set(rowsB.map(r=>clean(r.title).toLowerCase())).size} c={C.prim}/>
+          <Kpi l="Wocheneinsätze mit Zahlungseingang" v={rowsB.length-offenB.length} c={C.green}/>
+          <Kpi l="Wocheneinsätze ohne Zahlungseingang" v={offenB.length} c={offenB.length?C.amber:C.green}/>
+          <Kpi l="Eingegangen (netto)" v={euro(sum.ein)} c={C.green}/>
         </div>
         {/* ------------------------------------------------------------
             12.08 · DEFAUT n°83 — LA FACTURE QUI NE TROUVAIT PAS SON CHANTIER
@@ -17425,7 +17425,7 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
               <span className="fns">{r.wtag} · {dateLabel(r.von)}–{dateLabel(r.bis)} · {[...r.kunden].join(", ")||"—"} · {anrArr.join(", ")||tt("ohne A-Nr.")} · {stunden(r.net/60)}</span>
               <span className="grow"/>
               <span className={"wchip "+(r.ein>0?"green":"amber")}>
-                {r.ein>0?`⬇ ${euro(r.ein)}`:tt("noch ohne Erlös")}</span>
+                {r.ein>0?`⬇ ${euro(r.ein)}`:tt("noch nichts eingegangen")}</span>
               {zurStatistik&&<button className="linkbtn" data-testid="bst-renta-statistik"
                 onClick={zurStatistik}>{tt("Kosten & Gewinn")}
                 {" → "}{tt("Statistik")}</button>}
@@ -17435,7 +17435,7 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
                 ?`Rechnung ${kastenNr} ist im Rechnungsausgang STORNIERT (${kastenStorno.status}) — sie darf dieser Baustelle nicht mehr zugeordnet sein. Bitte Rechnungs-Nr. ändern oder entfernen.`
                 :`${manuStorno.length} manuell erfasste Rechnung(en) sind inzwischen storniert (${manuStorno.map(m=>m.nr).join(", ")}) — bitte prüfen und ändern.`}</div>}
             <div className="table-scroll" style={{margin:"4px 0 2px"}}><table className="tbl bst-days">
-              <thead><tr><th>{tt("Tag")}</th><th className="r">⬇ {tt("Einnahmen")}</th></tr></thead>
+              <thead><tr><th>{tt("Tag")}</th><th className="r">⬇ {tt("Eingegangen")}</th></tr></thead>
               <tbody>{Object.entries(tage).sort((x,y)=>x[0].localeCompare(y[0])).map(([k,T])=>{const dd=revDate(k);
                 return(<tr key={k}><td className="b">{dd?dd.toLocaleDateString(activeLocale(),{weekday:"short",day:"2-digit",month:"2-digit"}):k}</td>
                   <td className="r">{T.ein?euro(T.ein):"–"}</td>
@@ -17498,7 +17498,7 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
     <div className="kpis big">
       <Kpi l={"Eingegangen (netto) "+label} v={euro(sum.ein)} c={C.green}/>
       <Kpi l={"GEWINN "+label} v={SE?euro(SE.gewinn):(erg&&erg[0]&&erg[0].lohnFehlt?tt("Lohn noch nicht berechnet"):tt("nicht gemessen"))} c={SE&&SE.gewinn<0?C.red:C.green} onOpen={kannStatistik?()=>goto("rentab"):undefined}/>
-      <Kpi l="Marge" v={SE&&SE.marge!=null?Math.round(SE.marge)+" %":"–"} c={SE&&SE.gewinn<0?C.red:C.green}/>{SE&&SE.zuKassieren!=null&&<Kpi l={"Noch zu kassieren "+label} v={euro(SE.zuKassieren)} c={C.amber}/>}
+      <Kpi l="Marge" v={SE&&SE.marge!=null?prozent(SE.marge):"–"} c={SE&&SE.gewinn<0?C.red:C.green}/>{SE&&SE.zuKassieren!=null&&<Kpi l={"Noch zu kassieren "+label} v={euro(SE.zuKassieren)} c={C.amber}/>}
       <Kpi l="Lohn" v={SE?euro(SE.lohn):"–"}/>
       <Kpi l="Kraftstoff" v={SE&&SE.kraftstoff?euro(SE.kraftstoff):"–"} c={C.amber}/>
       <Kpi l="Übrige Kosten (Statistik)" v={SE?euro(Math.round((SE.kosten-SE.lohn-SE.kraftstoff)*100)/100):"–"} c={C.lilac}/>
@@ -17506,17 +17506,17 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
     </div>
     {radar.length>0&&<Sec n="!" t="Abweichungs-Radar">
       {radar.map((r,i)=><div key={i} className="warnrow" style={{borderLeftColor:r.c}}>{r.t}</div>)}</Sec>}
-    <Sec n="↗" t="Einnahmen je Woche" sub="Jede Markierung = eine geladene Woche, eingegangene Einnahmen (bezahlt). Der Gewinn je Woche steht im Cockpit und in der Statistik.">
+    <Sec n="↗" t="Eingegangen je Woche" sub="Jede Markierung = eine geladene Woche, eingegangene Beträge (netto). Der Gewinn je Woche steht im Cockpit und in der Statistik.">
       <LineChart labels={proWoche.map(w=>w.tag)} fmt={euro}
         series={[
-                 {name:"Einnahmen",color:C.green,values:proWoche.map(w=>w.ein)}]}/></Sec>
+                 {name:"Eingegangen",color:C.green,values:proWoche.map(w=>w.ein)}]}/></Sec>
     <Sec n="⬛" t="Kosten-Struktur je Woche">
       <StackBars items={proWoche.map(w=>({label:w.tag.slice(0,5),parts:[
         {name:"Lohn",v:w.lohn,color:C.ink2},{name:"Kraftstoff",v:w.fuel,color:C.amber}]}))}/>
       <div className="hint">{tt("Ausgaben/Pauschalen sind zeitraumbezogen und erscheinen in den Perioden-Summen (oben) — nicht in der Wochenstruktur.")}</div></Sec>
     <Sec n="T" t={`Pro Tag · ${label.toUpperCase()}`}>
       <div className="table-scroll"><table className="tbl">
-        <thead><tr><th>{tt("Tag")}</th><th className="r">h</th><th className="r">{tt("Einnahmen")}</th><th className="r">{tt("Lohn")}</th><th className="r">{tt("Kraftstoff")}</th><th className="r">{tt("Ausg./Pausch.")}</th></tr></thead>
+        <thead><tr><th>{tt("Tag")}</th><th className="r">h</th><th className="r">{tt("Eingegangen")}</th><th className="r">{tt("Lohn")}</th><th className="r">{tt("Kraftstoff")}</th><th className="r">{tt("Ausg./Pausch.")}</th></tr></thead>
         <tbody>{Object.entries(byTag).sort((a,b)=>a[0].localeCompare(b[0])).map(([d,o])=>{const dd=revDate(d);
           return(<tr key={d}><td className="b">{dd?dd.toLocaleDateString(activeLocale(),{weekday:"short",day:"2-digit",month:"2-digit"}):d}</td>
             <td className="r">{stunden(o.h).replace(/ h$/,"")}</td><td className="r">{euro(o.ein)}</td><td className="r">{euro(o.lohn)}</td>
@@ -17524,7 +17524,7 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
             </tr>);})}
         {orphan>0&&<tr><td colSpan="5" className="fns">{tt("nicht zuordenbare Ausgaben")}</td><td className="r">{euro(orphan)}</td></tr>}
         </tbody></table></div>
-      {!pe.length&&<Empty>{tt("Keine Einsätze im Zeitraum.")}</Empty>}</Sec>
+      {SE&&SE.lohn-sum.lohn>0.005&&<div className="hint" data-anker="finanzen.lohn-ohne-einsatz">{tt("Die Tabelle zeigt den Lohn je Einsatz. Oben kommt dazu, was zu keinem Einsatz gehört (z. B. Mindestlohn-Aufstockung):")} {euro(SE.lohn-sum.lohn)}</div>}{!pe.length&&<Empty>{tt("Keine Einsätze im Zeitraum.")}</Empty>}</Sec>
     </>}
     {tab==="zeit"&&<>
     <Sec n="M" t="Monat für Monat" sub={vorjahr?`Vorjahresvergleich aus dem Register (Blatt ${FIX4()&&selM?(+String(selM).slice(0,4)-1):2025}).`:`Vorjahresdaten erscheinen automatisch, wenn das Register ${FIX4()&&selM?(+String(selM).slice(0,4)-1):2025}-Rechnungen enthält.`}>
@@ -17538,7 +17538,7 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
         </tbody></table></div>
       {vorjahr&&<div className="hint">{tt("Vorjahresmonat (")}{monthLabel(selM).split(" ")[0]} {+selM.slice(0,4)-1}): {euro(vorjahr.ein)} {tt("eingegangen ·")} {vorjahr.n} {tt("Rechnungen →")} {sum.ein>=vorjahr.ein?"▲":"▼"} {euro(Math.abs(sum.ein-vorjahr.ein))}.</div>}
     </Sec>
-    <Sec n="h" t="NETTO-STUNDEN JE WOCHE" sub="Geleistete Netto-Stunden (ohne Pausen) je geladener Woche — erkennbar, ob Auslastung wächst oder fällt."><LineChart labels={proWoche.map(w=>w.tag)} fmt={(v)=>stunden(v)}
+    <Sec n="h" t="NETTO-STUNDEN JE WOCHE" sub="Netto-Stunden laut Plan (ohne Pausen) je geladener Woche, kommende Wochen eingeschlossen — erkennbar, ob Auslastung wächst oder fällt."><LineChart labels={proWoche.map(w=>w.tag)} fmt={(v)=>stunden(v)}
       series={[{name:"Stunden",color:C.prim,values:proWoche.map(w=>w.h)}]}/></Sec>
     </>}
     {tab==="renta"&&<>
@@ -17547,9 +17547,9 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
     <Sec n="FN" t={`Selbstkosten je Funktion · ${label.toUpperCase()}`}
       sub={`Selbstkosten €/h = (Lohn + Kraftstoff + Pauschalen + Ausgaben) ÷ Stunden — automatisch. Ziel = Selbstkosten + ${+F.margeZiel||0} % (Marge-Ziel im Tab ${FIX4()?"Stammdaten":"Daten"}).`}>
       <div className="table-scroll"><table className="tbl"><thead><tr><th>{tt("Funktion")}</th><th className="r">h</th><th className="r">{tt("Selbst €/h → Ziel")}</th></tr></thead>
-        <tbody>{Object.entries(byFn).sort((a,b)=>b[1].h-a[1].h).map(([k,o])=>{const s=o.h>0?(o.lohn+o.fuel+o.aus)/o.h:0;return(<tr key={k}><td className="b">{k}</td><td className="r">{stunden(o.h).replace(/ h$/,"")}</td><td className="r">{euro(s)} → {euro(s*(1+(+F.margeZiel||0)/100))}</td></tr>);})}</tbody></table></div></Sec>
+        <tbody>{Object.entries(byFn).sort((a,b)=>b[1].h-a[1].h).map(([k,o])=>{const s=o.h>0?(o.lohn+o.fuel+o.aus)/o.h:0;return(<tr key={k}><td className="b">{k}</td><td className="r">{stunden(o.h).replace(/ h$/,"")}</td><td className="r">{o.ohne>0&&!(o.lohn>0)?tt("nicht berechenbar — Lohn fehlt"):<>{euro(s)} → {euro(s*(1+(+F.margeZiel||0)/100))}{o.ohne>0&&<small className="muted" style={{display:"block"}}>{tt("Lohn fehlt für")} {stunden(o.ohne)}</small>}</>}</td></tr>);})}</tbody></table></div></Sec>
     <Sec n="KD" t={`Pro Kunde · ${label.toUpperCase()}`} sub="Kunde je Einsatztag aus dem Wochenplan. Anteil = Abhängigkeit vom Kunden.">
-      <div className="table-scroll"><table className="tbl"><thead><tr><th>{tt("Kunde")}</th><th className="r">{tt("Einnahmen")}</th><th className="r">{tt("Anteil")}</th></tr></thead>
+      <div className="table-scroll"><table className="tbl"><thead><tr><th>{tt("Kunde")}</th><th className="r">{tt("Eingegangen")}</th><th className="r">{tt("Anteil")}</th></tr></thead>
         <tbody>{Object.entries(byKunde).sort((a,b)=>b[1].ein-a[1].ein).map(([k,o])=>(<tr key={k}><td className="b">{k}</td><td className="r">{euro(o.ein)}</td><td className="r">{sum.ein>0?Math.round(o.ein/sum.ein*100)+" %":"–"}</td></tr>))}</tbody></table></div></Sec>
     {/* n°6 : les tables Gewinn par Baustelle et par Mitarbeiter sont parties — la Statistik et le Lohn les rendent. */}
     <Sec n="✕" t={`Was kosten die Status? · ${label.toUpperCase()}`}>
@@ -17615,7 +17615,7 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
           fois si elle était aussi saisie à l'Abteilung. Les anciennes lignes
           restent lisibles et comptées ; on ne les supprime plus d'ici. */}
       {F.ausgaben.length?F.ausgaben.slice().sort((a,b)=>String(b.datum).localeCompare(String(a.datum))).map(a=>(
-        <div key={a.id} className="drow"><span className="mono">{a.monatlich?tt("monatlich"):a.datum}</span>
+        <div key={a.id} className="drow"><span className="mono">{a.monatlich?tt("monatlich"):anzeigeTag(a.datum)}</span>
           <span className="b w150">{a.typ}</span>
           <span className="fns">{a.funktion||""}{a.funktion&&a.baustelle?" · ":""}{a.baustelle||""}</span>
           {gedeckt(a)&&<span className="wchip green">{tt("→ Deckungs-Vergleich")}</span>}
@@ -17793,7 +17793,7 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
   const[nrEmail,setNrEmail]=useState("");const[nrRole,setNrRole]=useState("einsatzleiter");
   const callAdmin=async(body)=>{
     if(demoOn)return demoAdmin(body,sd);
-    const{data:d,error}=await adminMitFrist(supabase.functions.invoke("admin-accounts",{body}));
+    const{data:d,error}=await adminMitFrist(supabase.functions.invoke("admin-accounts",{body}),undefined,kontoFristText(body.action));
     // S32 (04.09.2026, scenarios terrain) — LE STATUT ETAIT JETE ICI, exactement
     // comme au n°339. Le corps seul ne separe pas « je ne sais pas qui tu es »
     // (401) de « je sais, et non » (403) : lib/kontenFehler.js lit les deux, et
@@ -17801,7 +17801,7 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
     if(error)throw await adminAntwortFehler(error);
     if(d&&d.error)throw new Error(d.error);return d;};
   // S32 — « échec ≠ absence » (même famille que les n°57 / n°165 / n°339).
-  const kontenSchl=(drole||"")+"|"+(demoOn?"demo":"live");const loadKonten=async()=>{try{kontenCacheBinden(supabase);const d=await callAdmin({action:"list"});if(kontenJetzt.current&&kontenJetzt.current.schl!==kontenSchl)return;setKonten(kontenMerken(kontenSchl,d.profiles||[]));setKontenFehler("");}   /* 04.11.2026 · AUD-D01-G1-012 : liste gardée 60 s (lib/kontenCache.js), relue après chaque écriture */
+  const kontenSchl=(drole||"")+"|"+(demoOn?"demo":"live");const loadKonten=async()=>{try{kontenCacheBinden(supabase);const d=await callAdmin({action:"list"});if(kontenJetzt.current&&kontenJetzt.current.schl!==kontenSchl)return;setKonten(kontenMerken(kontenSchl,kontenMitStand(d)));setKontenFehler("");}   /* 04.11.2026 · AUD-D01-G1-012 : liste gardée 60 s (lib/kontenCache.js), relue après chaque écriture */
     catch(e){if(kontenJetzt.current&&kontenJetzt.current.schl!==kontenSchl)return;setKonten(k=>k||[]);const kt=klartextBreit((e&&e.message)||tt("Dieser Bereich konnte nicht geladen werden."));setKontenFehler(kt);toast&&toast(kt,"warn");}};   /* M3 audit-fix 08.12 (17) : la réponse d'une AUTRE clé (profil changé entre-temps) ne se pose pas ; le toast dit le Klartext, jamais e.message */
   const kontenAngefragt=useRef("");const kontenGesehen=useRef(false);const kontenJetzt=useRef(null);kontenJetzt.current={darf:isAdmin||kontenLesen,schl:kontenSchl,laden:loadKonten};const kontenAnfordern=useCallback(()=>{kontenGesehen.current=true;const j=kontenJetzt.current;if(!j.darf||kontenAngefragt.current===j.schl)return;kontenAngefragt.current=j.schl;const c=kontenAusCache(j.schl);if(c)setKonten(c);else{setKonten(null);j.laden();}},[]);useEffect(()=>{if(!(isAdmin||kontenLesen))kontenGesehen.current=false;else if(kontenGesehen.current)kontenAnfordern();},[kontenSchl,isAdmin,kontenLesen,kontenAnfordern]);   /* 04.11.2026 · AUD-D01-G1-012 (2e moitié) : la liste se lit quand TEAM & ROLLEN arrive à l'écran (SichtAnker), plus au montage de Mein Konto — cache 60 s inchangé */   /* POSE-1207 (07.12.2026) : le rappel lit droit, clé et lecteur À JOUR (kontenJetzt, posé à chaque rendu) ; « déjà demandé » vaut pour UNE clé (drole|mode) — changement de profil sans remontage : la liste de la nouvelle clé se lit (bloc déjà vu : tout de suite ; bloc nouveau : à l'entrée en vue), plus de « Lädt … » sans fin ni liste d'un autre profil */
   const roleKonten=(konten||[]).filter(p=>p.role==="disposition");
@@ -17899,7 +17899,7 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
       // serveur, mais la cellule de statut de SA ligne resterait « ⏳ Eingel. »
       // jusqu'au prochain montage de l'écran. Ses trois voisins rechargent.
       await loadKonten();}
-    catch(e){toast&&toast(e.message,"warn");}setBusyK("");};
+    catch(e){if(e&&e.frist)await passwortUnsicher({frage,tt,email:acc.email,temp});else toast&&toast(e.message,"warn");}setBusyK("");};
   const openPw=()=>setPwOpen(true);
   // Multi-profils (Wortlaut 18.07) : un compte peut porter PLUSIEURS rôles.
   // On n'invite pas 2× le même e-mail (Auth refuse) → on édite ses droles ici.
@@ -18101,7 +18101,7 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
               {droleListe(p).map(d=><span key={d} className="wchip" title={tt(DROLE_LABEL[d]||d)}>{DROLE_IC[d]||"•"} {tt(DROLE_LABEL[d]||d)}</span>)}
               <button className="linkbtn" disabled={busyK===p.id} onClick={()=>openRollen(p)}>✎ {tt("Rollen")}</button>
             </div></td>
-            <td>{p.aktiv===false?tt("⛔ Deaktiviert"):p.confirmed?tt("✓ Aktiv"):tt("⏳ Eingeladen")}</td>
+            <td>{p.aktiv===false?tt("⛔ Deaktiviert"):p.statusUnbekannt?tt("Stand nicht gelesen"):p.confirmed?tt("✓ Aktiv"):tt("⏳ Eingeladen")}</td>
             <td style={{whiteSpace:"nowrap"}}>
               <button className="linkbtn" disabled={busyK===p.email} onClick={()=>resetPw(p)}>{FIX4()?tt("Reset"):"Reset"}</button>
               {!mine(p)&&<button className="linkbtn" disabled={busyK===p.id} onClick={()=>toggleActive(p)} style={{marginLeft:10}}>{p.aktiv===false?tt("Aktivieren"):tt("Deaktivieren")}</button>}
@@ -18122,7 +18122,7 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
           fait — sinon l'app promettrait de nouveau l'inverse de ce qu'elle
           fait, dans l'autre sens. */}
       <div className="hint" style={{marginTop:8}}>{tt("Die Rolle wird sofort gespeichert. Wer die App gerade offen hat, sieht die Änderung beim nächsten Wechsel des Bildschirms.")}</div>
-    </Sec>}{kontenLesen&&<Sec n="🔐" t="TEAM & ROLLEN" sub="Zugänge der Disposition — nur lesend."><SichtAnker onSicht={kontenAnfordern}/><div className="hint orange" role="status" data-testid="konto-zugaenge-nur-lesen">🔒 {tt("Nur lesen: Zugänge einladen, ändern, zurücksetzen oder löschen dürfen Administrator und Geschäftsführung.")}</div>{konten===null?<div className="hint" style={{marginTop:10}}>{tt("Lädt …")}</div>:<div className="table-scroll" style={{marginTop:12}}><table className="tbl"><thead><tr><th>E-Mail</th><th>{tt("Rolle")}</th><th>{tt("Status")}</th></tr></thead><tbody>{roleKonten.length?roleKonten.map(p=>(<tr key={p.id}><td>{p.email}</td><td><div style={{display:"flex",flexWrap:"wrap",gap:4}}>{droleListe(p).map(d=><span key={d} className="wchip" title={tt(DROLE_LABEL[d]||d)}>{DROLE_IC[d]||"•"} {tt(DROLE_LABEL[d]||d)}</span>)}</div></td><td>{p.aktiv===false?tt("⛔ Deaktiviert"):p.confirmed?tt("✓ Aktiv"):tt("⏳ Eingeladen")}</td></tr>)):<tr><td colSpan={3} className="hint">{kontenFehler||tt("Noch keine Rollen-Zugänge.")}</td></tr>}</tbody></table></div>}</Sec>}   {/* r33 E3 : QM liest die Zugänge (ansicht.diagnose) — eigene Sektion, ohne einen Schreibknopf */}
+    </Sec>}{kontenLesen&&<Sec n="🔐" t="TEAM & ROLLEN" sub="Zugänge der Disposition — nur lesend."><SichtAnker onSicht={kontenAnfordern}/><div className="hint orange" role="status" data-testid="konto-zugaenge-nur-lesen">🔒 {tt("Nur lesen: Zugänge einladen, ändern, zurücksetzen oder löschen dürfen Administrator und Geschäftsführung.")}</div>{konten===null?<div className="hint" style={{marginTop:10}}>{tt("Lädt …")}</div>:<div className="table-scroll" style={{marginTop:12}}><table className="tbl"><thead><tr><th>E-Mail</th><th>{tt("Rolle")}</th><th>{tt("Status")}</th></tr></thead><tbody>{roleKonten.length?roleKonten.map(p=>(<tr key={p.id}><td>{p.email}</td><td><div style={{display:"flex",flexWrap:"wrap",gap:4}}>{droleListe(p).map(d=><span key={d} className="wchip" title={tt(DROLE_LABEL[d]||d)}>{DROLE_IC[d]||"•"} {tt(DROLE_LABEL[d]||d)}</span>)}</div></td><td>{p.aktiv===false?tt("⛔ Deaktiviert"):p.statusUnbekannt?tt("Stand nicht gelesen"):p.confirmed?tt("✓ Aktiv"):tt("⏳ Eingeladen")}</td></tr>)):<tr><td colSpan={3} className="hint">{kontenFehler||tt("Noch keine Rollen-Zugänge.")}</td></tr>}</tbody></table></div>}</Sec>}   {/* r33 E3 : QM liest die Zugänge (ansicht.diagnose) — eigene Sektion, ohne einen Schreibknopf */}
 
     {pwOpen&&<PasswordModal onClose={()=>setPwOpen(false)} toast={toast} demo={demoOn}/>}
   </div>);
@@ -19889,7 +19889,7 @@ function MA({data:weltRoh,name,maId,wi,setWi,updateWeek,antraege,setAntraege,hin
               return true;
             }catch(err){toast(...((err&&err.gehalteneMeldung)||[tt(err.message),"err"]));return false;}   /* n°97 : le toast jugé à l appel (l.19886) ; toute autre erreur : toast(tt(err.message),"err") comme avant */
           }}
-          onOpen={(n)=>{const z=n&&n.ziel;if(!z)return;setTab(maZielTab(z));{const ts=maTeamStart(z);if(ts)setTeamZiel(ts);}fzZielMerken(z);maAnkerSpringen(maZielAnker(z));/* n°159 : clé AUS *//* 18.11 HF-GLOCKE-ZIEL : la cloche d'un groupe / d'Alle ouvre CE fil dans Team */   /* E5 : jamais un onglet inexistant (maZiel.js) */
+          onOpen={(n)=>{const z=n&&n.ziel;if(!z)return;setTab(maZielTab(z));{const ts=maTeamStart(z,n);if(ts)setTeamZiel(ts);}fzZielMerken(z);maAnkerSpringen(maZielAnker(z));glockeNeuLesen(n,{abfragen:queryClient});/* n°159 : clé AUS *//* 18.11 HF-GLOCKE-ZIEL : la cloche d'un groupe / d'Alle ouvre CE fil dans Team */   /* E5 : jamais un onglet inexistant (maZiel.js) */
             // n°205 : une notification pouvait viser un `bereich` (un panneau)
             // mais JAMAIS un `modal` — or la moitie des demandes du
             // Mitarbeiter sont des modals. « Oeffnen » tombait donc dans le
@@ -19912,7 +19912,7 @@ function MA({data:weltRoh,name,maId,wi,setWi,updateWeek,antraege,setAntraege,hin
         ne visait rien. L'ancre vient de l'ID de l'onglet, jamais de son
         libellé, qui change avec la langue. */}
     {(()=>{const maPastille=(id,klasse)=>(<>
-          {id==="chat"&&<MaCab.TeamPastille data={data} name={name} me={me} dispo={dispoUnread}/>}{id==="plan"&&<MaCab.PlanPastille data={data} name={name} me={me} freigegeben={(w)=>schichtFreigegeben({tag:w.tag,monday:w.monday,name,waState})} ausser={(e)=>{const w=data.weeks.find(x=>x.tag===e.weekTag);return !!(w&&abs&&isAbsent(abs,name,dayDate(w.monday,e.tag)));}}/>}{id==="tank"&&<MaCab.TankPastille me={me}/>}
+          {id==="chat"&&<MaCab.TeamPastille data={data} name={name} me={me} dispo={dispoUnread} nurLesen={nurLesen}/>}{id==="plan"&&<MaCab.PlanPastille data={data} name={name} me={me} freigegeben={(w)=>schichtFreigegeben({tag:w.tag,monday:w.monday,name,waState})} ausser={(e)=>{const w=data.weeks.find(x=>x.tag===e.weekTag);return !!(w&&abs&&isAbsent(abs,name,dayDate(w.monday,e.tag)));}}/>}{id==="tank"&&<MaCab.TankPastille me={me}/>}
           {id==="material"&&maMatOffen>0&&<i className={klasse||"tab-badge"}>{maMatOffen}</i>}</>);
       return MA_NAV_NEU?<MaNav tab={tab} setTab={setTab} name={name} rolle={istSakraRolle(data,name,me&&me.id)?tt("Sakra"):""} pastille={MaHeuteTor.palettePastille(maPastille)}/>:<nav className="tabbar" data-anker="ma-tabbar">{[["heute",tt("Heute"),<Ic key="haus" d={<><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M10 20v-5h4v5"/></>}/>],["plan",tt("Plan"),I.plan],["stunden",tt("Stunden"),I.clock],["chat",tt("Team"),I.chat],["tank",tt("Tank"),I.fuel],["material",tt("Material"),I.box]].map(([id,l,ic])=>(
         <button key={id} className={tab===id?"on":""} data-anker={"ma-tab-"+id} onClick={()=>setTab(id)}>{ic}<span>{l}</span>{maPastille(id)}</button>))}
@@ -19959,7 +19959,7 @@ function MA({data:weltRoh,name,maId,wi,setWi,updateWeek,antraege,setAntraege,hin
           La Vorschau de ses pièces n'est pas calculée côté Mitarbeiter : null,
           et la carte dit « nicht gemessen ». */}
       {tab==="heute"&&!maDokId&&<MaZwilling daten={data} me={me} name={name} nurLesen={!!(nurLesen||viewAs)}/>}{/* Z1 R7 (13.12) : la bande et le tiroir du MA, zwilling:raccord_7_1213 */}{tab==="heute"&&!maDokId&&<MaHeuteTor /* 08.11 MA-DESIGN (jeton A) : Heute sur la palette, repli ma.heute=alt */ lageEl={<div data-anker="lage-ma.tor"><LageMitarbeiter dimensionen={DIMENSIONEN} name={name} onPlan={()=>setTab("plan")} zurUnterschrift={maMappe?maMappe.zurUnterschrift:null} lnFehlt={maLnOffen}
-        heuteQuellen={{data,me,nurLesen,toast,verf,psaq,anwesen,mappe:maMappe,onDokument:setMaDokId,materialBewegungen:maMat.bewegungen,msgs,teamUngelesen:dispoUnread,istSakra:(sakraAushangMaIdAn()?istSakraRolle(data,name,me&&me.id):istSakra(data,name)),onTab:setTab,onChat:()=>setTab("chat"),/* 07.11 LAUF 4 MA (maquette v22) : les portes de Heute */onSchicht:(s)=>{if(!s)return;setTab("plan");const i=data.weeks.findIndex(w=>w.tag===s.weekTag);if(i>=0)setWi(i);if(s.block!=null&&s.tag!=null)setSchichtZiel({block:s.block,tag:s.tag,abschnitt:s.abschnitt||null,t:Date.now()});},onTeamGruppe:(gid)=>{setTeamZiel(gid?{gruppe:gid}:null);setTab("chat");},onBrett:()=>{setTeamZiel({brett:true});setTab("chat");},/* ba-01 V-18/V-19 : la section PSA, le groupe d Unterweisung, le Brett */onProfil:(sek)=>{setTab("profil");setTimeout(()=>{const el=document.querySelector(`[data-anker="${sek}"]`);if(el&&el.scrollIntoView)el.scrollIntoView({behavior:"smooth",block:"start"});},120);}}} lage={lageMitarbeiter({data,person:maPerson,jetzt:new Date(),welt:maWelt,vorschau:maVorschau,auftraege:smartAuftraegeLesen(smartSpeicher()),zaehlt:(e)=>{const w=e&&e.monday?{tag:e.weekTag,monday:e.monday}:null;return !!w&&schichtFreigegeben({tag:w.tag,monday:w.monday,name,waState})&&!(abs&&isAbsent(abs,name,e.date||dayDate(e.monday,e.tag)));}})}
+        heuteQuellen={{data,me,nurLesen,toast,verf,psaq,anwesen,mappe:maMappe,onDokument:setMaDokId,materialBewegungen:maMat.bewegungen,msgs,teamUngelesen:dispoUnread,istSakra:(sakraAushangMaIdAn()?istSakraRolle(data,name,me&&me.id):istSakra(data,name)),onTab:setTab,onChat:()=>setTab("chat"),/* 07.11 LAUF 4 MA (maquette v22) : les portes de Heute */onSchicht:(s)=>{if(!s)return;setTab("plan");const i=data.weeks.findIndex(w=>w.tag===s.weekTag);if(i>=0)setWi(i);if(s.block!=null&&s.tag!=null)setSchichtZiel({block:s.block,tag:s.tag,abschnitt:s.abschnitt||null,t:Date.now()});},onTeamFaden:(z)=>{setTeamZiel(z);setTab("chat");},onTeamGruppe:(gid)=>{setTeamZiel(gid?{gruppe:gid}:null);setTab("chat");},onBrett:()=>{setTeamZiel({brett:true});setTab("chat");},/* ba-01 V-18/V-19 : la section PSA, le groupe d Unterweisung, le Brett */onProfil:(sek)=>{setTab("profil");setTimeout(()=>{const el=document.querySelector(`[data-anker="${sek}"]`);if(el&&el.scrollIntoView)el.scrollIntoView({behavior:"smooth",block:"start"});},120);}}} lage={lageMitarbeiter({data,person:maPerson,jetzt:new Date(),welt:maWelt,vorschau:maVorschau,auftraege:smartAuftraegeLesen(smartSpeicher()),zaehlt:(e)=>{const w=e&&e.monday?{tag:e.weekTag,monday:e.monday}:null;return !!w&&schichtFreigegeben({tag:w.tag,monday:w.monday,name,waState})&&!(abs&&isAbsent(abs,name,e.date||dayDate(e.monday,e.tag)));}})}
         onDimension={(id)=>{setTab(id==="vorschau"?"profil":"heute");if(typeof window!=="undefined"&&window.scrollTo)window.scrollTo({top:0,behavior:"instant"});}}/></div>}
        sakraEl={<SakraMappe name={name}
         jetztText={dateLabel(isoDay(new Date()))}
@@ -21609,9 +21609,9 @@ export function MaProfil({me,data,lohn,setStammdaten,toast,qualis,setQualis,verf
     let vivant=true;eigeneUnterweisungen(meId).then(r=>{if(vivant)setMeineUw(r);});return()=>{vivant=false;};},[meId]);
   // Même place, même raison que les deux lignes au-dessus : un crochet ne se
   // pose jamais après un retour anticipé (react-hooks/rules-of-hooks).
-  const[vomServer,setVomServer]=useState(null);
+  const[vomServer,setVomServer]=useState(null);const[lohnGefragt,setLohnGefragt]=useState(false);
   useEffect(()=>{if(!meId)return undefined;
-    let lebt=true;meineLohnabrechnungen().then(r=>{if(lebt)setVomServer(r);}).catch(()=>{});
+    let lebt=true;meineLohnabrechnungen().then(r=>{if(lebt){setVomServer(r);setLohnGefragt(true);}}).catch(()=>{if(lebt)setLohnGefragt(true);});
     return()=>{lebt=false;};},[meId]);
   if(!me){kontoOhneAkteMelden("ma-antraege",meId);return<Empty>{tt("Profil nicht gefunden.")}</Empty>;}   /* T44 42 C10 : un compte sans fiche se dit à la Diagnose, derrière `auth:konto_ohne_akte_hinweis` — AUS : rien, le texte nu d'aujourd'hui */
   const meineQ=qualisVon(qualis,me.id);   // B3 : null = pas lu
@@ -21680,7 +21680,7 @@ export function MaProfil({me,data,lohn,setStammdaten,toast,qualis,setQualis,verf
       {meine.length?meine.map(l=>(<div key={l.id} className="drow">
         <span className="b w150">{monthLabel(l.monat)}</span><span className="grow fns">{l.fname}</span>
         <button className="linkbtn" onClick={()=>maAnsehen(l.fileId,"Lohn_"+l.monat+".pdf")}>👁 {tt("ansehen")}</button><button className="linkbtn" onClick={()=>down(l)}>{tt("Herunterladen")}</button></div>))
-        :<Empty>{tt("Noch keine Lohnabrechnungen abgelegt — die Disposition stellt sie hier bereit.")}</Empty>}</Sec>
+        :<Empty>{abrechnungenUngelesen({gefragt:lohnGefragt,vomServer,anzahl:meine.length})?tt(ABRECHNUNGEN_UNGELESEN_TEXT):tt("Noch keine Lohnabrechnungen abgelegt — die Disposition stellt sie hier bereit.")}</Empty>}</Sec>
     <Sec anker="mitarbeiter-meine-daten" n="☰" t="MEINE DATEN" sub="Startpunkt/Adresse und Telefon kannst du selbst pflegen — die Änderung landet sofort in den Stammdaten der Disposition (auch Basis der Kraftstoff-Berechnung).">
       <div className="prof-row"><span>{tt("Name")}</span><b>{me.name}</b></div>{/* 03.11 (Inhaber) : SAP-Nr./Share-ID gehören der SCHICHT (Karte im Plan), nicht dem Konto — hier nicht mehr */}{/* 25.10 (Proprietaire) : SAP-Nr. et Share-ID LUES DU WOCHENPLAN (plus des Stammdaten), lecture seule — « — » quand le plan ne les porte pas, jamais inventes */}
       {/* U1.5 — MEINE ANGABEN : SES FAITS, JAMAIS SON RANG (D3).

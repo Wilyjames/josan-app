@@ -108,7 +108,7 @@ export default function GlobalSearch({ data, antraege = [], rechnreg = null, fin
         {query.length >= MIN_ZEICHEN && !results.length && onFragen &&
           <button type="button" className="team-pill suche-zeile suche-josan" data-anker="schale-suche-josan" onClick={fragen}>
             <span className="suche-ic" aria-hidden="true"><JosanMarke /></span>
-            <span className="suche-josan-text">{tt("Josan fragen")} : <b>{q.trim()}</b></span>
+            <span className="suche-josan-text">{tt("Josan fragen")}: <b>{q.trim()}</b></span>
             <span className="suche-pfeil" aria-hidden="true">→</span></button>}
         {query.length < MIN_ZEICHEN &&
           <div className="hint suche-hinweis" data-anker="schale-suche-hinweis" style={{ marginTop: 10 }}>{tt("Mindestens 2 Zeichen eingeben — ↑/↓ wählen, Enter öffnen.")}</div>}

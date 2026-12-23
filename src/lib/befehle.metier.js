@@ -259,8 +259,8 @@ export const nachtragEinreichen = befehlDefinieren("nachtragEinreichen", {
     { was: "erloes",
       betrag: status === "genehmigt" || status === "abgerechnet" ? (status === "genehmigt" && mengenGenehmigt && typeof mengenGenehmigt === "object" && Array.isArray(nachtrag.positionen) && nachtrag.positionen.length ? Math.round(nachtrag.positionen.reduce((s, p) => s + (Number(p && p.preis) || 0) * (Number(String(mengenGenehmigt[String((p && p.nr) ?? "").trim()] ?? 0).replace(",", ".")) || 0), 0) * 100) / 100 : (+nachtrag.betrag || 0)) : 0,   // T51 W3 : Σ preis × Menge genehmigt quand des Mengen sont données
       text: status === "genehmigt" || status === "abgerechnet"
-        ? "Der Betrag zählt jetzt als Erlös"
-        : "Solange der Kunde nicht zugestimmt hat, ist das eine Forderung — kein Erlös" },
+        ? (+nachtrag.betrag > 0 || (nachtrag.positionen || []).length ? "Der Betrag zählt jetzt als Erlös" : "Ohne Betrag — zum Erlös kommt nichts dazu")   // P1 23.12 : 0 € accordé ne se dit pas « Erlös »
+        : status === "abgelehnt" ? "Abgelehnt — der Betrag zählt nicht zum Erlös" : status === "storniert" ? "Storniert — keine Forderung mehr" : "Solange der Kunde nicht zugestimmt hat, ist das eine Forderung — kein Erlös" },
   ],
   verlauf: OHNE("écrit par le repository, avec l'ancien et le nouveau statut"),
   meldungen: OHNE("le repository sonne : eingereicht → la GF ; décidé → le Projektmanager"),

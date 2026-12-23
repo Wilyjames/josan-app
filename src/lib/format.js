@@ -213,7 +213,7 @@ export const euroOderStrich=(v)=>(v==null||v==="")?"—":euro(v);
 export const prozent=(n)=>{
   if(n==null||isNaN(+n))return "—";
   const r=Math.round(Number(n)*10)/10;
-  return `${(Number.isInteger(r)?String(r):r.toFixed(1).replace(".",","))} %`;
+  return `${(Number.isInteger(r)?String(r):r.toFixed(1).replace(".",",")).replace(/\B(?=(\d{3})+(?!\d))/g,(m,_g,i,t)=>{const k=t.indexOf(",");return k<0||i<k?".":"";})} %`;   // A6 (23.12.) : « -1.689.508 % », Tausenderpunkt wie bei euro()
 };
 // ============================================================
 //  04.09.2026, ronde « formatage » — LES HEURES ÉCHAPPAIENT ENCORE AU

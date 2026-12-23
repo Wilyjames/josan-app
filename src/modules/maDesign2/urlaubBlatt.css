@@ -35,3 +35,5 @@
   .maapp .modal-bg.mx-q-ub-bg{align-items:center;padding:var(--sp-4)}
   .maapp .modal.mx-q-ub{border-radius:calc(var(--r-l) + var(--sp-1) * 1.5)}
 }
+/* au-dessus du téléphone les mots touchaient le bord du bouton */
+.maapp.maapp .mx-q-ub-bg .m-actions>button{padding-inline:var(--sp-4)}

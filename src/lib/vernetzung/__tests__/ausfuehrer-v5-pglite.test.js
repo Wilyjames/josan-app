@@ -17,7 +17,7 @@ const MIG = "supabase/migrations/20261217120400_vernetzung_auftraege.sql";
 const INV = "supabase/rollback/20261217120400_vernetzung_auftraege_inverse.sql";
 // RACCORD C1 (19.12) : migrations qui ajoutent des portes zwilling_auftrag_* sur la table et vernetzung_auftrag_schritt de
 // 120400 — défaites avant son inverse, reposées après (ajout de liste, assertions inchangées). Ordre : la plus récente d'abord.
-const NACHFOLGER = ["20261223420000_vernetzung_auftrag_reservieren", "20261218581000_vernetzung_rueckgaengig_reservieren"];
+const NACHFOLGER = ["20261223462000_vernetzung_wer_hat_ja_gesagt", "20261223205000_zwilling_auftrag_einmal", "20261218581000_vernetzung_rueckgaengig_reservieren"];   // la dernière posée d'abord (Z5 1223 : réserver avant d'exécuter)
 const lies = (f) => fs.readFileSync(path.join(process.cwd(), f), "utf8");
 const J = (x) => JSON.stringify(x);
 let db;
@@ -97,6 +97,30 @@ describe("VERNETZUNG V5 · migration 20261217120400", () => {
     expect(await als("service", "select public.vernetzung_tick() r")).toBe(0);
     const l = await als("chefin", "select public.zwilling_auftraege_lesen(array['einspruch','fehler']) r");
     expect(l.map((x) => x.status).sort()).toEqual(["einspruch", "fehler"]);
+  });
+
+  it("③b 20261223462000 : un ordre dit qui a dit Ja (niveau 3 seulement), sans identifiant de compte", async () => {
+    await q("update public.profiles set name = 'Chefin Banc' where id = $1", [KONTEN.chefin.sub]);
+    const drei = await anlegen("k-wer", 3);
+    expect(drei).toMatchObject({ entschieden_name: null, entschieden_ich: false });   // pas encore de Ja
+    expect(await geste("ja", drei.id)).toMatchObject({ status: "faellig", entschieden_name: "Chefin Banc", entschieden_ich: true });
+    const sicht = async (k, id) => (await als(k, "select public.zwilling_auftraege_lesen(null) r")).find((x) => x.id === id);
+    expect(await sicht("chefin", drei.id)).toMatchObject({ entschieden_name: "Chefin Banc", entschieden_ich: true });
+    const fremd = await sicht("master", drei.id);
+    expect(fremd).toMatchObject({ entschieden_name: "Chefin Banc", entschieden_ich: false });   // un autre compte : le nom, pas « ich »
+    expect(J(fremd)).not.toContain(KONTEN.chefin.sub);
+    await q("update public.profiles set name = '  ', email = 'anna.beispiel@example.invalid' where id = $1", [KONTEN.chefin.sub]);
+    expect(await sicht("master", drei.id)).toMatchObject({ entschieden_name: "Anna Beispiel", entschieden_ich: false });   // compte sans nom : tiré de l'adresse, jamais l'adresse
+    await q("update public.profiles set name = 'Chefin Banc' where id = $1", [KONTEN.chefin.sub]);
+    const vier = await anlegen("k-wer-vier", 4);
+    await q("update public.zwilling_auftraege set einspruch_bis = now() - interval '1 minute' where id = $1", [vier.id]);
+    expect(await als("service", "select public.vernetzung_tick() r")).toBe(1);
+    expect(await sicht("chefin", vier.id)).toMatchObject({ status: "faellig", entschieden_name: null, entschieden_ich: false });   // le délai n'est pas une personne
+    for (const r of ["anon", "authenticated"]) expect((await q("select has_function_privilege($1, 'public.vernetzung_auftrag_zeile(public.zwilling_auftraege)', 'execute') h", [r]))[0].h).toBe(false);
+    await db.exec(lies("supabase/rollback/20261223462000_vernetzung_wer_hat_ja_gesagt_inverse.sql"));
+    expect(await sicht("chefin", drei.id)).not.toHaveProperty("entschieden_name");
+    await db.exec(lies("supabase/migrations/20261223462000_vernetzung_wer_hat_ja_gesagt.sql"));
+    await geste("erledigt", drei.id, [true]); await geste("erledigt", vier.id, [true]);
   });
 
   it("④ droits, pg_cron sous garde, gardes t12, inverse", async () => {

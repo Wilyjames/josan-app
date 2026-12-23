@@ -32,7 +32,7 @@ function zeitAnzeige(wert) {
   return `${m[1]}:${m[2]} ${tt("Uhr")}`;
 }
 
-export default function ZeitFeld({ value, onChange, className, style, disabled, fehler, ...rest }) {
+export default function ZeitFeld({ value, onChange, className, style, disabled, fehler, leerText = "", ...rest }) {
   // Appelants non contrôlés (`defaultValue`) : on garde la dernière valeur VUE.
   const [gesehen, setGesehen] = useState(value != null ? value : (rest.defaultValue || ""));
   const [war, setWar] = useState(value != null); if (value != null && !war) setWar(true); const gezeigt = value != null ? String(value) : war ? "" : gesehen;   // mod-components 3 : un champ qui a été contrôlé le reste — `value` redevenu null/undefined (formulaire vidé, autre fiche) vide le champ au lieu de laisser la date d'avant
@@ -41,7 +41,7 @@ export default function ZeitFeld({ value, onChange, className, style, disabled, 
   const klassen = ["zeit-feld", className, gezeigt ? "" : "leer", disabled ? "aus" : "", falsch ? "fehler" : ""]
     .filter(Boolean).join(" ");
 
-  const anzeige = zeitAnzeige(gezeigt);
+  const anzeige = !gezeigt && leerText ? leerText : zeitAnzeige(gezeigt);
   return (
     <span className={klassen} style={style} title={anzeige || undefined}>
       <input

@@ -61,3 +61,17 @@ export function adminMitFrist(p, ms = EINLADUNG_FRIST_MS, text = EINLADUNG_FRIST
   const frist = new Promise((_, nein) => { t = setTimeout(() => { const e = new Error(text); e.frist = true; nein(e); }, ms); });
   return Promise.race([Promise.resolve(p), frist]).finally(() => clearTimeout(t));
 }
+
+/** A3-PERSONAL (23.12.2026) : la phrase de l'attente trop longue dit le geste fait, pas toujours « Einladung ». */
+export const KONTO_FRIST_TEXT = "Keine Antwort vom Konten-Server in 30 s — ob die Änderung angekommen ist, ist nicht bekannt. Bitte die Kontenliste neu laden und den Stand prüfen.";
+export const kontoFristText = (aktion) => (["invite", "reinvite"].includes(aktion) ? EINLADUNG_FRIST_TEXT : aktion === "list" ? "Keine Antwort vom Konten-Server in 30 s — die Kontenliste ist nicht gelesen." : KONTO_FRIST_TEXT);
+
+/** A3-PERSONAL (23.12.2026) : le serveur rend `statusUnbekannt` quand il n'a pas pu lire qui s'est déjà connecté. L'écran
+ *  l'ignorait : chacun passait pour « eingeladen », et l'envoi groupé visait des personnes déjà actives. */
+export const kontenMitStand = (d) => ((d && d.profiles) || []).map((p) => (d.statusUnbekannt && p ? { ...p, statusUnbekannt: true } : p));
+
+/** A3-PERSONAL (23.12.2026) : remise à zéro sans réponse du serveur. Le nouveau mot de passe vaut peut-être déjà, et
+ *  personne ne l'avait vu : la personne restait dehors. Il se montre, avec ce qu'on ne sait pas. */
+export const passwortUnsicher = ({ frage, tt, email, temp }) => frage({ titel: tt("Passwort vielleicht schon geändert"), gefahr: true, text: email,
+  geheimnis: { label: "Neues Passwort — jetzt notieren oder kopieren", wert: temp },
+  details: tt("Der Server hat nicht geantwortet. Wenn das alte Passwort nicht mehr gilt, gilt dieses. Sonst bitte noch einmal zurücksetzen.") });
