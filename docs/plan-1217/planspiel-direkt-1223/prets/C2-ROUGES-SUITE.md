@@ -1,7 +1,7 @@
 # C2-ROUGES-SUITE (ligne 4) : RÉUNION h96
 
-EN COURS · `reprise/c2-h96-direkt-1223` @ 9118a2685a9 · build vert, aucun hôte réel dedans · rien posé
-État 04:40 : deuxième tournée réunie, le direct marche dans l'app montée ; la suite entière tourne en UTC sur 73d3fc3091e (le même code).
+EN COURS · `reprise/c2-h96-direkt-1223` @ 7821c7ecc42 · build vert, aucun hôte réel dedans · rien posé
+État 04:42 : deuxième tournée réunie, le direct marche dans l'app montée ; la suite entière tourne en UTC sur 73d3fc3091e (même code ; depuis, documentation et bancs seulement).
 
 **COORD2, à savoir avant la pose**
 1. **Une seule clé** : `planspiel:fassung_1223`, celle de h95 (hôte de C2-VITESSE). Si elle est déjà allumée en production, la page en direct s'ouvre dès que h96 est en ligne, sans autre geste. `planspiel:fassung_direkt_1223` n'existe plus.
@@ -48,7 +48,7 @@ h94 + socle, h95, tous les lots PRÊT du bus de 04:20, l'hôte de C2-VITESSE @ 8
 
 ## Rouges nés de la réunion, corrigés
 10 rouges entre lots (montants, pièce « profil » manquante passée sous silence, clés du compte d'heures encore nommées par `bau`, etc.). D5 : 47 écritures hors dissection, 0 maintenant.
-Encore rouges, documentation seulement : `d1-dissection` ×2 et `d2-banc` ×3 (lignes citées qui ont bougé). d2-banc est déjà rouge en production ; je les reprends pendant la suite.
+D1 et D2 relus et réancrés : `tests/ablaeufe-1216` vert en entier (81), alors que d2-banc est rouge en production.
 
 ## Suite entière de h94 seule (@ b9a53bf7539, 40 parts, UTC puis Berlin)
 28 parts sur 40 jouées en UTC, puis remplacée par la suite de h96. Les 37 fichiers rouges ont été rejoués sur h96 : 507 verts, 16 rouges, corrigés depuis, sauf ceux nommés plus haut.

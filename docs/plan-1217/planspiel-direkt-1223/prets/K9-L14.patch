@@ -1,0 +1,73 @@
+diff --git a/docs/plan-1217/planspiel-direkt-1223/seite/abnahme/test-18-zwei-probleme.mjs b/docs/plan-1217/planspiel-direkt-1223/seite/abnahme/test-18-zwei-probleme.mjs
+new file mode 100644
+index 00000000000..85151b0f9f3
+--- /dev/null
++++ b/docs/plan-1217/planspiel-direkt-1223/seite/abnahme/test-18-zwei-probleme.mjs
+@@ -0,0 +1,12 @@
++// Abnahme 18 · Mehrere Probleme auf einer Schicht (L14): was zurückkommt, wenn nur eins gelöst ist. Kein Browser: die Regel aus rechner.js, gegen Zahlen,
++// die der Kern der App (simkern/lage.js) am 23.12. für dieselben Fälle gerechnet hat (3 Plätze zu 7,5 Std.; ein Problem wirklich aus der Welt genommen).
++// Aufruf: node abnahme/test-18-zwei-probleme.mjs
++import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url'; import assert from 'node:assert/strict';
++const t = fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'rechner.js'), 'utf8'), i = t.indexOf("const LEUTE = new Set("), j = t.indexOf('function schlank('); assert(i > 0 && j > i, 'Regel nicht gefunden');
++const bau = new Function('L', 'Z', t.slice(i, j) + 'return einzelnGeloest'), L = x => (Array.isArray(x) ? x : []);
++const frag = (teilbar, off, ...g) => bau(L, { welt: { engagements: [{ engagementId: 'a', teilbar, posten: [{ anzahl: 1 }, { anzahl: 2 }] }] } })({ schichtId: 'a', minuten: 1350, minutenOffen: off, gruende: g });
++const P = { code: 'PERSON_FEHLT', text: '1 × Helfer fällt aus' }, N = { code: 'POSTEN_OFFEN', text: '1 × SiPo nicht besetzt' }, F = { code: 'FAHRZEUG_WEG', text: 'Fahrzeug fällt aus' }, zahl = r => r && [...r.je.map(x => x[1]), r.alle];
++assert.deepEqual(zahl(frag(false, 1350, P, F)), [0, 0, 1350]); assert.deepEqual(zahl(frag(false, 1350, P, N)), [0, 0, 1350]);   // ein Team ist unteilbar
++assert.deepEqual(zahl(frag(true, 1350, P, F)), [0, 900, 1350]); assert.deepEqual(zahl(frag(true, 900, P, N)), [450, 450, 900]);   // teilbar: ohne Fahrzeug fährt niemand, ohne eine Person fehlt nur ihr Platz
++assert.equal(frag(false, 1350, P), null); assert.equal(frag(false, 900, P, F), null); assert.equal(frag(false, 0), null);   // ein Problem, oder die Regel trifft die Zahl des Kerns nicht: nichts behaupten
++console.log('test-18: 7 von 7 erfüllt');
+diff --git a/docs/plan-1217/planspiel-direkt-1223/seite/rechner.js b/docs/plan-1217/planspiel-direkt-1223/seite/rechner.js
+index 17592fbf390..3a6d7695ee9 100644
+--- a/docs/plan-1217/planspiel-direkt-1223/seite/rechner.js
++++ b/docs/plan-1217/planspiel-direkt-1223/seite/rechner.js
+@@ -90,9 +90,18 @@ var RECHNER = (() => {
+     const alle = [...je.values()], aus = alle.filter(k => k.stand === 'ausgeschlossen'), gr = new Map(); for (const k of aus) for (const g of k.gruende) gr.set(g.text, (gr.get(g.text) || 0) + 1);
+     return { o: oi(id), g: alle.length, m: alle.length - aus.length, a: aus.length, w: [...gr].sort((x, y) => y[1] - x[1]).slice(0, 6), frei: alle.filter(k => k.stand === 'moeglich').sort((x, y) => x.gruende.length - y.gruende.length).slice(0, 8).map(k => mi(k.personId)).filter(i => i >= 0) };
+   }
++  /* Mehrere Probleme auf einer Schicht: Was kommt zurück, wenn nur eins gelöst ist? Dieselbe Regel wie im Kern (simkern/lage.js): Ein Team ist unteilbar, eine
++     teilbare Schicht verliert ohne Leute nur die leeren Plätze. Trifft die Regel die Zahl des Kerns nicht genau, wird nichts behauptet (null). */
++  const LEUTE = new Set(['NACHWEIS_FEHLT', 'PERSON_FEHLT', 'POSTEN_OFFEN']);
++  function einzelnGeloest(s) {
++    const g = L(s.gruende); if (g.length < 2 || !s.minutenOffen) return null;
++    const e = L(Z.welt.engagements).find(x => x.engagementId === s.schichtId), n = e ? L(e.posten).reduce((m, p) => m + (Number(p.anzahl) || 0), 0) : 0, dauer = n ? s.minuten / n : 0;
++    const rest = l => !l.length ? 0 : e && e.teilbar === true && l.every(x => LEUTE.has(x.code)) ? l.reduce((m, x) => m + (parseInt(x.text, 10) || 1), 0) * dauer : s.minuten;
++    return rest(g) !== s.minutenOffen ? null : { je: g.map((x, i) => [x.text, s.minutenOffen - rest(g.filter((_, k) => k !== i))]), alle: s.minutenOffen };
++  }
+   function schlank(r, an, mit = {}) {
+     if (!r || !r.gelesen) return { gelesen: false, grund: (r && r.grund) || 'Nicht gelesen.' };
+-    const { spaet, gen } = spaetVon(r, an), zeile = s => ({ id: s.schichtId, o: oi(s.schichtId), b: bi(s.baustelle), bn: s.baustelle, von: s.segment.von, bis: s.segment.bis, min: s.minuten, off: s.minutenOffen, z: s.zustand, gr: L(s.gruende).map(g => g.text) });
++    const { spaet, gen } = spaetVon(r, an), zeile = s => ({ id: s.schichtId, o: oi(s.schichtId), b: bi(s.baustelle), bn: s.baustelle, von: s.segment.von, bis: s.segment.bis, min: s.minuten, off: s.minutenOffen, z: s.zustand, gr: L(s.gruende).map(g => g.text), nur: einzelnGeloest(s) });
+     const aus = { gelesen: true, lage: { v: lageS(r.lage.vorher, spaet), d: lageS(r.lage.danach, spaet) }, kette: ketteS(r.kette), bed: bedS(r.bedingungen), profile: L(r.profile).map(p => ({ key: p.key, label: p.label, rolle: p.rolle, grund: p.grund, min: p.minuten })),
+       schichten: r.schichten.map(s => ({ id: s.schichtId, o: oi(s.schichtId), b: bi(s.baustelle), bn: s.baustelle, wann: s.wann, von: s.segment.von, bis: s.segment.bis, min: s.minuten, off: s.minutenOffen, v: s.vorher, d: s.danach, glied: s.glied, gr: L(s.gruende).map(g => g.text), p: L(s.personen).map(mi), weg: L(s.verloren).map(mi) })),
+       opt: r.optionen.map(o => optS(o, spaet, r)), ohne: r.ohneOption, suche: { voll: !!r.suche.vollstaendig, knoten: r.suche.knoten }, ng: L(r.nichtGelesen), summe: r.summe.minuten, er: L(r.ereignisse).map(e => ({ art: e.art, titel: e.titel, satz: e.satz, wirkt: !!e.wirkt })), abg: L(r.abgelehnt).map(a => a.grund) };
+diff --git a/docs/plan-1217/planspiel-direkt-1223/seite/teile/c1-haus.js b/docs/plan-1217/planspiel-direkt-1223/seite/teile/c1-haus.js
+index 1678b576012..9c0b7596157 100644
+--- a/docs/plan-1217/planspiel-direkt-1223/seite/teile/c1-haus.js
++++ b/docs/plan-1217/planspiel-direkt-1223/seite/teile/c1-haus.js
+@@ -24,12 +24,26 @@ function innen(dach) {
+ }
+ const DI = { schlaf: 'bed', wagen: 'car', bus: 'bus', bett: 'bed', mensch: 'user', helm: 'site', blatt: 'doc', beleg: 'receipt', rechnung: 'money', brief: 'mail', foto: 'camera', mappe: 'book', ausweis: 'shield', paket: 'stock', funk: 'radio', weste: 'shield', leiter: 'tool', horn: 'bell', werkzeug: 'tool', schluessel: 'key', plan: 'flag', signal: 'warn', schild: 'shield', schicht: 'clock', uhr: 'clock', hand: 'hand', bau: 'site' };
+ const INHN = ['Abläufe', 'Signale', 'Handgriffe', 'Fenster', 'Teile des Zwillings'], FRAGN = ['Was ist geplant?', 'Was ist getan?', 'Was beweist es?', 'Was fehlt?', 'Was ist zu tun?'], ABN = new Map((AB ? AB.k : []).map((q, i) => [q[0], i])), SIN = new Map((SI ? SI.l : []).map((q, i) => [q[0], i]));
++/* Mehrere Probleme auf einer Schicht: was zurückkommt, wenn nur eins gelöst ist. Die Zahlen kommen aus der Rechnung der Woche (rechner.js), hier wird nur die Schicht gefunden. */
++const WOCHZU = new WeakMap(), TAGVON = m => new Date(m * 60000).toLocaleDateString('de-DE', { timeZone: 'Europe/Berlin', day: '2-digit', month: '2-digit', year: 'numeric' });
++function schichtDerWoche(o, d) {
++  const w = o.a === 'schicht' ? R.woche() : null; if (!w || !w.gelesen || !w.woche) return null;
++  let m = WOCHZU.get(w); if (!m) { m = new Map(); w.woche.forEach(s => { const k = s.b + '|' + TAGVON(s.von); m.set(k, m.has(k) ? null : s); if (s.o >= 0) m.set(s.o, s); }); WOCHZU.set(w, m); }   /* zwei Schichten am selben Tag: nicht raten */
++  const b = o.l.filter(x => typeof x === 'string' && x.startsWith('bs.')), t = /\d\d\.\d\d\.\d{4}/.exec(o.u + ' ' + o.n); return m.get(d) || (b.length === 1 && t && m.get(b[0].slice(3) + '|' + t[0])) || null;
++}
++function nurEinsT(o, d) {
++  const s = schichtDerWoche(o, d), q = s && s.bis > ZUSATZ.kern.jetzt ? s.nur : null; if (!q) return '';
++  const best = Math.max(...q.je.map(x => x[1])), zwei = q.je.length === 2;
++  return `<h4>${['', '', 'Zwei', 'Drei', 'Vier'][q.je.length] || q.je.length} Probleme auf dieser Schicht</h4>` + q.je.map(([t, n]) => `<div class="frz"><small>Nur das gelöst: ${t}</small><span style="color:${n ? C.mint : C.rot}">${n ? stdM(n) + ' kommen zurück' : 'Keine Stunde kommt zurück'}</span></div>`).join('')
++    + `<div class="frz"><small>${zwei ? 'Beides' : 'Alles'} gelöst</small><span style="color:${C.mint}">${stdM(q.alle)} kommen zurück</span></div><p>${best ? 'Eine Lösung allein bringt höchstens ' + stdM(best) + ' zurück.' : 'Eine Lösung allein reicht nicht: Das Team kann erst los, wenn ' + (zwei ? 'beides' : 'alles') + ' gelöst ist.'}</p>`;
++}
+ /* eine echte Sache mit allem, was die App über sie weiß */
+ function karteDing(d, wo) {
+   const o = OBJ[d], z = TC[o.z], lk = [...new Set(o.l)].slice(0, 10), n = x => typeof x === 'number' ? [OBJ[x].n, DI[OBJ[x].a] || 'doc', TC[OBJ[x].z], `data-ziel="${x}"`] : x.startsWith('bs.') ? [BS[+x.slice(3)].n, 'site', '#ffb547', `data-do="haus:${x}"`] : [MA[+x.slice(3)].n, 'user', TC[MA[+x.slice(3)].z], `data-do="haus:${x}"`];
+   let h = `<div class="split">${chip(TW[o.z], z)}<button class="mini" data-do="dingZu" aria-label="Schließen">${ico('close')}</button></div><div class="dkopf">${Haus.stueck(o.a, o.z, o.a === 'schicht' ? SCHILD(o) : o.n, o.a === 'schicht' ? 104 : 74)}<span><strong>${o.n}</strong><small>${o.u}</small></span></div>${o.g ? `<p>${o.g}</p>` : ''}`;
+   const kv = [['Dran', o.v], ['Frist', o.f.replace(/^Frist: /, '')], ['Stunden', o.s == null ? '' : std(o.s)], ['Liegt in', wo]].filter(q => q[1]); h += `<div class="kv">${kv.map(([a, b]) => `<span><small>${a}</small><b>${b}</b></span>`).join('')}</div>`;
+   if (o.b.length) h += `<h4>Bedingungen</h4><div class="bedl">${o.b.map(q => `<span style="--t:${TC[q[1]]}"><i></i>${q[0]}${q[2] && q[1] !== 'ok' && q[1] !== 's' ? ` <small>${q[2]}</small>` : ''}</span>`).join('')}</div>`;
++  h += nurEinsT(o, d);
+   if (o.w.length) h += `<h4>${o.ab != null || o.a === 'uhr' ? 'Schritte' : 'Weg der Stunde'}</h4><div class="wegz">${o.w.map((q, i) => `<span style="--t:${TC[q[2]]}"><i>${i + 1}</i><b>${q[0]}</b><small>${q[1]}</small></span>`).join('')}</div>`;
+   if (o.q) h += o.q.map((q, i) => q ? `<div class="frz"><small>${FRAGN[i]}</small><span>${q}</span></div>` : '').join('');
+   if (o.ab != null) { const f = AB.k[o.ab][3], a = AB.f.filter(q => q[1] === o.ab).slice(0, 6); if (f.length) h += `<h4>Löst danach aus</h4><div class="dinge ohne">${f.slice(0, 8).map(i => `<button data-ziel="${ABO[i]}" style="--t:${C.blau}">${ico('route')}${AB.k[i][0]}</button>`).join('')}</div>`; if (a.length) h += `<h4>Wird ausgelöst von</h4><div class="dinge ohne">${a.map(q => `<button data-ziel="${ABO[q[0]]}" style="--t:${C.blau}">${ico('route')}${AB.k[q[0]][0]}</button>`).join('')}</div>`; }
