@@ -100,7 +100,7 @@ export function einreichenImpakt({ antrag, week = null, unterkuenfte = null, ers
   return {
     typ: "tausch", gelesen: true, nimmt, kollege: nimmt ? clean(a.zielName) || "Kollege" : "",
     schichten: [{ datum: schicht.datum, tag: deTag(schicht.datum), baustelle: schicht.baustelle || "—", uhrzeit: schicht.uhrzeit, stunden, funktion: dk ? dk.funktion : "" }],
-    stunden, stundenSatz: stunden == null ? "Stunden nicht im Plan" : `${String(stunden).replace(".", ",")} Std. laut Plan (ohne Pause)`,
+    stunden, stundenSatz: stunden == null ? "Stunden nicht im Plan" : `${String(stunden).replace(".", ",")} Std. laut Plan (mit Pause)`,
     deckung: { ...(dk || {}), ...deckungSatz(dk, { nimmt }) },
     ersatz: ersatz || { grund: "Ersatz nicht ermittelt." },
     folgen: f.folgen,

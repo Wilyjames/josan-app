@@ -126,7 +126,10 @@ describe("fix:sget_ehrlich_1219", () => {
       const jetzt = fs.readFileSync(path.join(WURZEL, rel), "utf8"), vorher = execFileSync("git", ["show", `${PROD}:${rel}`], { cwd: WURZEL, encoding: "utf8" });
       expect(jetzt.split("\n").length, rel).toBe(vorher.split("\n").length);
       expect(/\(\?<[!=]/.test(jetzt), rel).toBe(false);
-      for (const z of jetzt.split("\n").filter((l, i) => l !== vorher.split("\n")[i])) expect(z, rel).toMatch(/sgetGefallen|sgetEhrlich|ungelesen|archivGefallen|zuordnungQ\.isSuccess|r\.kommt \? "noch nicht begonnen"/);   // complément nommé A4 23.12 : la semaine à venir
+      // 23.12.2026 (C2-BAUSTELLE-GANZ) : ErloesSchirm montre le netto de la facture et la date TT.MM.JJJJ — quatre lignes nommées.
+      const eigene = rel === DATEIEN.erloes ? ['import { ausgangNummern, rechnungBetragText } from "../rechnung.js";', '${anzeigeTag(s.datum)}`}</td>', '`Nr. ${r.nr} · ${rechnungBetragText(r)}${r.baustelle', 'const rechnreg = useRechnregEineQuelle(regRoh);'] : [];   // + dieselbe Zahlung auf jedem Schirm
+      for (const e of eigene) expect(jetzt, e).toContain(e);
+      for (const z of jetzt.split("\n").filter((l, i) => l !== vorher.split("\n")[i] && !eigene.some((e) => l.includes(e)))) expect(z, rel).toMatch(/sgetGefallen|sgetEhrlich|ungelesen|archivGefallen|zuordnungQ\.isSuccess|r\.kommt \? "noch nicht begonnen"/);
     }
     const fiche = fs.readFileSync(path.join(WURZEL, "docs/schalter/fix-sget-ehrlich-1219.md"), "utf8");
     expect(fiche.split("\n").slice(0, 8).join("\n")).toContain(`\`read_from["${K}"] = "an"\``);

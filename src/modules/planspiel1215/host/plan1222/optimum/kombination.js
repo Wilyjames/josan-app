@@ -324,6 +324,11 @@ export function besteKombination(welt = {}, stoerung = {}, opt = {}) {
   const mobilWeg = einheiten.filter((u) => u.muss && (u.gesperrt || u.offen.length !== u.plaetze - u.fest.length));
   if (mobilWeg.length) return besteKombination(welt, stoerung, { ...opt, beweglich: beweglich.map((e) => e.engagementId).filter((id) => !mobilWeg.some((u) => u.id === id)) });
 
+  // ---- les préférences du bureau (concept 7.3, décision du Chef 20.12) : `welt.vorlieben` = [{ art: "fahrzeug"|"buero", ressourceId, baustelle? }].
+  // Elles ne départagent QUE deux choix que tout le reste laisse à égalité, là où l'identifiant décidait. Sans elles : l'ordre d'hier, à l'identique.
+  const vorlieben = liste(welt.vorlieben);
+  const lieb = (art, id, e) => (vorlieben.some((p) => p && p.art === art && p.ressourceId === id && (!txt(p.baustelle) || gleich(p.baustelle, e.baustelle))) ? 0 : 1);
+
   // ---- ⑧ les véhicules -----------------------------------------------------------------------------
   const fzGelesen = !!(nach.fahrzeug && Array.isArray(nach.fahrzeug.fahrzeuge));
   const belegtVor = liste(welt.fahrzeug && welt.fahrzeug.belegt), belegtNach = liste(nach.fahrzeug && nach.fahrzeug.belegt);
@@ -347,7 +352,7 @@ export function besteKombination(welt = {}, stoerung = {}, opt = {}) {
       });
     }
     const rang = { bleibt: 0, uebergabe: 1, neu: 2 };
-    const gut = l.filter((x) => x.ok).sort((a, b) => (a.sicher === b.sicher ? 0 : a.sicher ? -1 : 1) || rang[a.art] - rang[b.art] || (Number(a.f.eigenschaften && a.f.eigenschaften.sitze) || 99) - (Number(b.f.eigenschaften && b.f.eigenschaften.sitze) || 99) || cmp(a.f.id, b.f.id));
+    const gut = l.filter((x) => x.ok).sort((a, b) => (a.sicher === b.sicher ? 0 : a.sicher ? -1 : 1) || rang[a.art] - rang[b.art] || (Number(a.f.eigenschaften && a.f.eigenschaften.sitze) || 99) - (Number(b.f.eigenschaften && b.f.eigenschaften.sitze) || 99) || lieb("fahrzeug", a.f.id, u.e) - lieb("fahrzeug", b.f.id, u.e) || cmp(a.f.id, b.f.id));
     const r = { fahrer, gut, alle: l };
     fzGemerkt.set(k, r);
     return r;
@@ -418,19 +423,19 @@ export function besteKombination(welt = {}, stoerung = {}, opt = {}) {
   const offeneEinheiten = einheiten.filter((u) => !u.gesperrt);
   const m = offeneEinheiten.reduce((n, u) => n + u.offen.length, 0);
   const eigenesFz = new Set(belegtNach.map((z) => z && z.personId).filter(Boolean));
-  const kosten = (c) => { const v = [...NULL_V]; v[V.VERLOREN] = c.spaet; v[V.UMPLAN] = c.umplan; v[V.BEDINGT] = c.sicher ? 0 : 1; v[V.BETT_FREI] = c.bett === "braucht" ? 1 : 0; v[V.WEG_UNGELESEN] = c.wegUngelesen ? 1 : 0; v[V.WEG] = c.weg; return v; };
+  const kosten = (c, e) => { const v = [...NULL_V]; v[V.VERLOREN] = c.spaet; v[V.UMPLAN] = c.umplan; v[V.BEDINGT] = c.sicher ? 0 : 1; v[V.BETT_FREI] = c.bett === "braucht" ? 1 : 0; v[V.WEG_UNGELESEN] = c.wegUngelesen ? 1 : 0; v[V.WEG] = c.weg; v[V.VORLIEBE] = vorlieben.length ? lieb("buero", c.id, e) : 0; return v; };
   for (const u of offeneEinheiten) {
     u.posten = u.offen.map((slot, i) => {
       const andere = u.partner.has(i) ? new Set(u.listen[u.partner.get(i)].map((c) => c.id)) : null;
       const gegen = [...u.partner].find(([, a]) => a === i);
       const zweitIds = gegen ? new Set(u.listen[gegen[0]].map((c) => c.id)) : null;
       const klassen = new Map();
-      for (const c of [...u.listen[i]].sort((a, b) => vergleich(kosten(a), kosten(b)) || cmp(a.id, b.id))) {
+      for (const c of [...u.listen[i]].sort((a, b) => vergleich(kosten(a, u.e), kosten(b, u.e)) || cmp(a.id, b.id))) {
         // chaque autre place n'occupe qu'une personne : au-delà de m − 1 + anzahl candidats équivalents, aucun ne peut plus servir
         const k = [u.fzBedarf ? schein(c.id, u.segment) : "", u.fzBedarf && eigenesFz.has(c.id), c.bett, c.sicher, c.spaet, c.umplan, andere && andere.has(c.id), zweitIds && zweitIds.has(c.id)].join("|");
         const l = klassen.get(k) || []; if (l.length < m - 1 + anzahl) l.push(c); klassen.set(k, l);
       }
-      const rein = [...klassen.values()].flat().sort((a, b) => vergleich(kosten(a), kosten(b)) || cmp(a.id, b.id)).map((c, rang) => ({ ...c, rang, auchPartner: !!(andere && andere.has(c.id)) }));
+      const rein = [...klassen.values()].flat().sort((a, b) => vergleich(kosten(a, u.e), kosten(b, u.e)) || cmp(a.id, b.id)).map((c, rang) => ({ ...c, rang, ...(vorlieben.length ? { vorliebe: lieb("buero", c.id, u.e) } : {}), auchPartner: !!(andere && andere.has(c.id)) }));
       return { key: slot.platz, funktion: slot.funktion, slot, kandidaten: rein, ...(u.partner.has(i) ? { partner: u.partner.get(i) } : {}) };
     });
     // le partenaire d'abord, puis la Doppelfunktion
@@ -708,6 +713,7 @@ const neueNah = (e, belegt, ruhe) => belegt.some((b) => stoeren(b.seg, e.segment
 /** Le premier critère qui sépare deux coûts, dit en mots. */
 function unterschied(a, b) {
   for (let i = 0; i < a.length; i += 1) if (a[i] !== b[i]) {
+    if (i === V.VORLIEBE) return { key: "vorliebe", text: `sonst gleich gut, vom Büro ${a[i] < b[i] ? "bevorzugt" : "weniger bevorzugt"}` };
     const k = KRITERIEN[i], zeit = ["geschuetztVerloren", "verloren", "bedingt"].includes(k.key), n = Math.abs(a[i] - b[i]);
     return { key: k.key, text: `${a[i] < b[i] ? "weniger" : "mehr"} ${k.text} (${zeit ? std(n) : k.key === "wegMinuten" ? `${n} Min.` : n})` };
   }

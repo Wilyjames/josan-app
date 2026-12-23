@@ -85,7 +85,7 @@
       },
       "ecrans_weitere": [
         {
-          "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1159",
+          "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1166",
           "komponente": "UnterkunftEntscheidung (alsUnterkunftAnlegen)",
           "knopf_de": "🏠 Als Unterkunft anlegen"
         },
@@ -293,7 +293,7 @@
       },
       "ecrans_weitere": [
         {
-          "datei": "src/modules/unterkunft/ukBedarf.js:282",
+          "datei": "src/modules/unterkunft/ukBedarf.js:283",
           "komponente": "UnterkunftBedarf (sammelZuweisen, bouton l.126)",
           "knopf_de": "Zuweisen"
         },
@@ -1003,7 +1003,7 @@
       },
       "ecrans_weitere": [
         {
-          "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1228",
+          "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1235",
           "komponente": "UnterkunftEntscheidung (zuordnungAnlegen)",
           "knopf_de": "Zuordnung anlegen"
         },
@@ -2194,7 +2194,7 @@
         }
       ],
       "ecran": {
-        "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1239",
+        "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1246",
         "komponente": "UnterkunftEntscheidung",
         "knopf_de": "Kandidat eintragen"
       },
@@ -2248,7 +2248,7 @@
         }
       ],
       "ecran": {
-        "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1249",
+        "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1256",
         "komponente": "UnterkunftEntscheidung",
         "knopf_de": "Kandidat entfernen"
       },
@@ -2294,7 +2294,7 @@
         }
       ],
       "ecran": {
-        "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1184",
+        "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1191",
         "komponente": "UnterkunftEntscheidung (festhalten)",
         "knopf_de": "Entscheidung festhalten"
       },
@@ -2361,7 +2361,7 @@
         }
       ],
       "ecran": {
-        "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1259",
+        "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1266",
         "komponente": "UnterkunftEntscheidung (schritt)",
         "knopf_de": "Nächster Schritt: … / Schritt zurück: …"
       },
@@ -2402,7 +2402,7 @@
         }
       ],
       "ecran": {
-        "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1271",
+        "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1278",
         "komponente": "UnterkunftEntscheidung",
         "knopf_de": "Rückblick speichern"
       },
@@ -2441,7 +2441,7 @@
         }
       ],
       "ecran": {
-        "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1283",
+        "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1290",
         "komponente": "UnterkunftEntscheidung",
         "knopf_de": "Zurücknehmen"
       },
@@ -2868,7 +2868,7 @@
       },
       "ecrans_weitere": [
         {
-          "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1061",
+          "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1068",
           "komponente": "UnterkunftEntscheidung (bestaetigen)",
           "knopf_de": "Von JOSAN bestätigen"
         }

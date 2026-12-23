@@ -42,9 +42,9 @@ export function Aufklapp({ titel, anker, n = 0, start = false, children }) {
 }
 
 /** Une ligne de la file : le jour, sa Baustelle, son fichier ; ouverte, la carte entière (tous les gestes d'hier). */
-function TagZeile({ e, karte, start = false, zusatz = null }) {
+function TagZeile({ e, karte, start = false, zusatz = null, baustelle = false }) {
   const [auf, setAuf] = useState(!!start);
-  const was = [tagText(e), e.kunde, e.anr].filter(Boolean).join(" · ");
+  const was = [tagText(e), baustelle ? e.title : "", !baustelle || e.kunde !== e.title ? e.kunde : "", e.anr].filter(Boolean).join(" · ");
   return (
     <details className="ln-struktur-zeile" data-anker="ln.struktur.zeile" data-key={e.key} open={auf} onToggle={(ev) => setAuf(!!(ev.currentTarget && ev.currentTarget.open))}>
       <summary>
@@ -186,12 +186,12 @@ export default function LnStrukturSicht({
       <LnSec n="💶" t={`RE setzen · ${wocheTag}`} anker="ln.struktur.re"
         sub="Tage mit Leistungsnachweis, aber ohne Rechnungsfreigabe.">
         {reTage.length
-          ? reTage.map((e) => <TagZeile key={e.key} e={e} karte={karte} start={e.key === fokusKey} />)
+          ? reTage.map((e) => <TagZeile key={e.key} baustelle e={e} karte={karte} start={e.key === fokusKey} />)
           : <div className="okrow">✓ <span>{tt("Alle Tage mit LN haben ihre RE.")}</span></div>}
       </LnSec>
       {reErledigt.length > 0 &&
         <ErledigtHuelle n={reErledigt.length} anker="ln.struktur.erledigt-re">
-          {reErledigt.map((e) => <TagZeile key={e.key} e={e} karte={karte} start={e.key === fokusKey} zusatz={tt("RE gesetzt")} />)}
+          {reErledigt.map((e) => <TagZeile key={e.key} baustelle e={e} karte={karte} start={e.key === fokusKey} zusatz={tt("RE gesetzt")} />)}
         </ErledigtHuelle>}
     </>);
   }

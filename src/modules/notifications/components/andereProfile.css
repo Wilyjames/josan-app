@@ -1,0 +1,23 @@
+/* C2-EINSTELLEN K1 (glocke:alle_profile_1223) — la classe .nc-ap n'existe que clé AN. Jetons de la maison ; dans le panneau neuf, les siens. */
+.nc-ap { --ap-fl: var(--flaeche-tief); --ap-karte: var(--flaeche); --ap-rand: var(--linie); --ap-tx: var(--tinte); --ap-leise: var(--tx-muted);
+  padding: .625rem .75rem; border-bottom: 1px solid var(--ap-rand); background: var(--ap-fl); color: var(--ap-tx); max-height: min(36dvh, 22rem); overflow-y: auto; overscroll-behavior: contain; }
+.nbell-panel[data-gl2] .nc-ap { --ap-fl: var(--gl2-flaeche); --ap-karte: var(--gl2-karte); --ap-rand: var(--gl2-rand); --ap-tx: var(--gl2-tx); --ap-leise: var(--gl2-tx-leise); }
+.nc-ap h3 { margin: 0 0 .375rem; font-size: var(--fs-xs, .8125rem); font-weight: 600; color: var(--ap-leise); }
+.nc-ap ul { list-style: none; margin: 0; padding: 0; }
+.nc-ap-g + .nc-ap-g { margin-top: .5rem; }
+.nc-ap-z { display: flex; align-items: center; gap: .5rem; }
+.nc-ap-auf { flex: 1 1 auto; min-width: 0; min-height: 2.75rem; display: flex; flex-wrap: wrap; align-items: center; column-gap: .5rem; border: 0; padding: 0; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.nc-ap-n { font-weight: 700; font-size: var(--fs-sm, .875rem); }
+.nc-ap-k { color: var(--ap-leise); font-size: var(--fs-xs, .8125rem); }
+.nc-ap .nc-akt { flex: 0 0 auto; }
+.nc-ap .nc-ap-l { margin-top: .25rem; display: grid; gap: .375rem; }
+.nc-ap-m { width: 100%; display: grid; gap: .125rem; padding: .5rem .625rem; border: 1px solid var(--ap-rand); border-radius: .5rem; background: var(--ap-karte); color: inherit; font: inherit; text-align: left; cursor: pointer; overflow-wrap: anywhere; }
+.nc-ap-m b { font-weight: 600; font-size: var(--fs-sm, .875rem); }
+.nc-ap-m span, .nc-ap-m i { font-size: var(--fs-xs, .8125rem); font-style: normal; color: var(--ap-leise); }
+.nc-ap-m.p-kritisch b { color: var(--st-gefahr); }
+.nc-ap button:focus-visible { outline: .125rem solid var(--fokus); outline-offset: .125rem; }
+.nc-ap-p { display: inline-flex; transition: transform .15s ease; }
+.nc-ap-p.auf { transform: rotate(90deg); }
+@media (prefers-reduced-motion: reduce) { .nc-ap-p { transition: none; } }
+/* ancien panneau (glocke:panel_v2 éteinte) : sa liste a une hauteur fixe ; les deux ensemble restent dans l'écran */
+.nbell-panel:not([data-gl2]):has(.nc-ap) .nc-body { max-height: 28dvh; }

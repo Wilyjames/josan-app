@@ -24,7 +24,7 @@
 //  Bank : src/__tests__/t44-i2/i2-lesefehler-kanal-benannt.test.js
 // ============================================================
 import { schalterAn } from "./schalterKarte.js";   // lecteur pur posé par backendFlag : aucun cycle queryClient ↔ backendFlag
-import { quelleFehltMelden, quelleWiederDa, quelleFehltListe } from "./kvEigen.js"; import { leseFehlerVoruebergehend, netzGeradeZurueck, GNADE_SCHALTER, GNADE_MS } from "./leseFehler.js";
+import { quelleFehltMelden, quelleWiederDa, quelleFehltListe } from "./kvEigen.js"; import { leseFehlerVoruebergehend, netzGeradeZurueck, GNADE_SCHALTER, GNADE_MS, leseFehlerNetzMitmachen, leseFehlerNetzRundePlanen } from "./leseFehler.js";
 
 export const LESEFEHLER_KANAL = "fehler:lesefehler_kanal";
 export const BAND_PRAEFIX = "lesefehler:";
@@ -69,9 +69,13 @@ export function kanalAnschliessen(client) {
   const gnade = new Map();      // queryHash → Uhr (null : die Neulesung läuft)
   const gnadeAn = () => { try { return schalterAn(GNADE_SCHALTER) === true && typeof client.refetchQueries === "function"; } catch { return false; } };
   const gnadeWeg = (hash) => { const u = gnade.get(hash); if (u != null) clearTimeout(u); gnade.delete(hash); };
-  const insBand = (n, hash) => { const s = gefallen.get(n) || new Set(); s.add(hash); gefallen.set(n, s); try { quelleFehltMelden(BAND_PRAEFIX + n); } catch { /* Band fehlt */ } };
+  const insBand = (n, hash) => { const s = gefallen.get(n) || new Set(); s.add(hash); gefallen.set(n, s); try { quelleFehltMelden(BAND_PRAEFIX + n); } catch { /* Band fehlt */ } leseFehlerNetzRundePlanen(); };
   const cache = client && typeof client.getQueryCache === "function" ? client.getQueryCache() : null;
   if (!cache || typeof cache.subscribe !== "function") return () => {};   // un client de banc (mock) sans cache : rien à écouter
+  const abNetz = typeof client.refetchQueries !== "function" ? () => {} : leseFehlerNetzMitmachen({   // 23.12 : Netz zurück → die gefallenen Abfragen dieses Bandes neu lesen
+    offen: () => gefallen.size > 0,
+    lesen: () => { const h = new Set([...gefallen.values()].flatMap((s) => [...s])); return client.refetchQueries({ predicate: (q) => h.has(q.queryHash) }); },
+  });
   const ab = cache.subscribe((ev) => {
     const q = ev && ev.query; if (!q) return;
     if (ev.type === "removed") { gnadeWeg(q.queryHash); const n = lesefehlerName({ queryKey: q.queryKey, meta: q.meta }); if (n) loesen(n, q.queryHash); return; }
@@ -90,7 +94,7 @@ export function kanalAnschliessen(client) {
     }
     insBand(n, q.queryHash);
   });
-  return () => { for (const h of [...gnade.keys()]) gnadeWeg(h); ab(); };
+  return () => { for (const h of [...gnade.keys()]) gnadeWeg(h); abNetz(); ab(); };
 }
 
 /** Für die Bänke : was der Kanal ins Band gab, wieder heraus. */

@@ -128,14 +128,15 @@ describe("② les trois textes sans donnée", () => {
 
 const WURZEL = path.resolve(__dirname, "../../..");
 const HOSTS = { "src/modules/planspiel1215/host/pupitre/PilotPult.jsx": 2, "src/modules/v2/ansicht/lage/fuenfFragen1220.js": 2, "src/modules/planspiel1215/host/ficheVertrag1221.js": 3 };
+const DAZU = /konzept_auftrag_daten_1222|C2 22\.12|losStand|losAn|losKarte|LosKarte|let lebt|lebt = false|prioritaetLese|PRIORITAET\b/;   // lot « Konzept-Daten » (22.12.), posé après : ses lignes se reconnaissent
 describe("③ hôtes : lignes changées en place", () => {
   it.each(Object.entries(HOSTS))("%s : %i lignes", (p, n) => {
     let alt;
     try { alt = execFileSync("git", ["show", `36289ec2303:${p}`], { cwd: WURZEL, maxBuffer: 1 << 26 }).toString("utf8").split("\n"); } catch { return; }
     const neu = hostLesen(p).split("\n");
-    expect(neu.length).toBe(alt.length);
-    const anders = neu.map((l, i) => (l === alt[i] ? null : i)).filter((i) => i != null);
-    expect(anders.length).toBe(n);
-    for (const i of anders) expect(neu[i]).toMatch(/keine_quelle_1221|ohneQuelle|standWort/);
+    const eigen = neu.filter((l) => !alt.includes(l) && !DAZU.test(l));
+    expect(eigen.length).toBeLessThanOrEqual(n);
+    for (const l of eigen) expect(l).toMatch(/keine_quelle_1221|ohneQuelle|standWort/);
+    expect(neu.some((l) => /keine_quelle_1221|ohneQuelle/.test(l))).toBe(true);
   });
 });

@@ -53,8 +53,12 @@ export const AUTOMATIK_KOMPLEMENTE = Object.freeze({
       "ion,data]);"
     ],
     [
-      "automatik=useAutomatikDarf();const vwSchale=useVerwaltung();useEffect(()=>{if(!automatik||!vwSchale.standardTypenSicherstellen||!pflegeErlaubt(drole))return;vwSchale.standardTypenSicherstellen().catch(()=>{});},[drole,automatik",
-      "vwSchale=useVerwaltung();useEffect(()=>{if(!vwSchale.standardTypenSicherstellen||!pflegeErlaubt(drole))return;vwSchale.standardTypenSicherstellen().catch(()=>{});},[drole"
+      "automatik=useAutomatikDarf();const vwSchale=useVerwaltung();",   // 23.12 (h97b) : en deux paires, un autre lot a posé son hook entre les deux
+      "vwSchale=useVerwaltung();"
+    ],
+    [
+      "useEffect(()=>{if(!automatik||!vwSchale.standardTypenSicherstellen||!pflegeErlaubt(drole))return;vwSchale.standardTypenSicherstellen().catch(()=>{});},[drole,automatik",
+      "useEffect(()=>{if(!vwSchale.standardTypenSicherstellen||!pflegeErlaubt(drole))return;vwSchale.standardTypenSicherstellen().catch(()=>{});},[drole"
     ],
     [
       "automatik||!bilanzSichtbar||!Array.isArray(bilanzW.wochen)||!Array.isArray(bilanzFile))return;   // 23.12 · C4-ABNAHME-3 : réglages pas lus = pas de photo ; elle part dès que la carte arrive",
@@ -373,9 +377,17 @@ export const AUTOMATIK_KOMPLEMENTE = Object.freeze({
   ]
 });
 
+/** A5 (23.12, clé glocke:erledigt_sieben_1223) : une sentinelle de plus derrière la même porte ; au plus une fois. */
+const ERLEDIGT = "<ErledigtWaechter weeks={data.weeks} msgs={msgs} antraege={props.antraege}/></AutomatikTor>";
+export function vorErledigt(pfad, quelle) {
+  if (!/legacy\/App\.jsx$/.test(pfad)) return quelle;
+  const n = quelle.split(ERLEDIGT).length - 1; if (n > 1) throw new Error(`NON PROUVÉ : ${pfad} : ErledigtWaechter trouvé ${n} fois`);
+  return quelle.replace(ERLEDIGT, "</AutomatikTor>");
+}
 /** Le fichier sans la porte des automates ; hors de la liste, ou texte d'hier : inchangé ; incomplet ou doublé : lève. */
 export function vorAutomatik(pfad, quelle) {
   const l = AUTOMATIK_KOMPLEMENTE[pfad]; if (!l) return quelle;
+  quelle = vorErledigt(pfad, quelle);
   const n = l.map(([neu]) => quelle.split(neu).length - 1);
   if (n.every((x) => x === 0)) return quelle;
   let s = quelle;

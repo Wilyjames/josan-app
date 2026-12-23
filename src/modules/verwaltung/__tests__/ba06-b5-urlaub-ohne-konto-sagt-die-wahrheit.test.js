@@ -11,9 +11,10 @@
 //  « gezählt — Urlaubskonto neu angelegt, Anspruch fehlt » et non « vom
 //  Konto abgezogen ».
 // ============================================================
-import { describe, it, expect, beforeEach } from "vitest";
+import { describe, it, expect, beforeEach, afterAll, vi } from "vitest";
 import { MEM, setDemo } from "../../../lib/storage.js";
 import { verwaltungRepository, VERWALTUNG_KEY } from "../repository.js";
+vi.useFakeTimers({ toFake: ["Date"], now: new Date("2026-12-10T10:00:00+01:00") }); afterAll(() => vi.useRealTimers());   // C2-JAHRESWECHSEL 23.12 : les dates de ce banc sont de 2026 — l'horloge aussi, sinon il devient rouge au 01.01.2027
 
 beforeEach(() => { for (const k of Object.keys(MEM)) delete MEM[k]; setDemo(true); });
 

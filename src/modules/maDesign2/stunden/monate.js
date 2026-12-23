@@ -38,6 +38,9 @@ export function wochenRaster(jetzt) {
   return f;
 }
 
+/** La semaine (son lundi) est-elle celle d'aujourd'hui ? Par la date : « KW 1 » existe chaque année. */
+export const wocheLaeuft = (f, montag) => { const d = montag ? new Date(montag) : null; return !!d && !!(wocheFuer(f, d) || {}).cur; };
+
 /** La semaine du graphique où tombe `date` ; null hors des huit semaines ou sans date. */
 export function wocheFuer(f, date) {
   const t = date instanceof Date ? date.getTime() : NaN;

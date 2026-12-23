@@ -2,8 +2,9 @@ import { describe, it, expect, vi, afterEach } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import { schalterLeserSetzen } from "../../../../lib/schalterKarte.js";
 import { beiDirRechnen, standSetzen, standLeeren } from "../../../zwillingMa/beiDir1222.js";
-vi.mock("../../../zwillingMa/quellen.js", () => ({ maAusStamm: () => null, useZwillingQuellen: () => ({ schichten: { ok: true, daten: { faellige: [], bestaetigt: 1 } }, ln: { ok: false, grund: "42501" },
+vi.mock("../../../zwillingMa/quellen.js", () => ({ NETZ_NICHT_LESBAR: "Abläufe: nie lesbar", maAusStamm: () => null, useZwillingQuellen: () => ({ schichten: { ok: true, daten: { faellige: [], bestaetigt: 1 } }, ln: { ok: false, grund: "42501" },
   antraege: { ok: true, daten: { alt: [{ id: "u", typ: "urlaub", status: "beantragt", von: "2030-02-01", erstellt: "2030-01-02" }], sonstige: [] } } }) }));
+const { default: MaSeiteTor } = await import("../MaSeiteTor.jsx"), { mehrBekannt } = await import("../../kern/info.js"), { InfoAntworten } = await import("../../../gemeinsam/info/InfoZeile.jsx");
 const { MeinStand } = await import("../../../zwillingMa/ZwillingMaAnsicht.jsx"), { default: MaSeite } = await import("../MaSeite.jsx"), { schichtenVon } = await import("../MaSeiteTor.jsx");
 const KARTE = { "ma:zwilling_einfach_1213": "an", "ma:mein_zwilling_sichtbar_1214": "an" }, NEU = { ...KARTE, "zwilling:nach_planspiel_1223": "an" };
 const mit = (k) => { schalterLeserSetzen(() => k); return renderToStaticMarkup(<MeinStand daten={{ weeks: [], stammdaten: { mitarbeiter: [] } }} meId="ma-1" name="Erika Beispiel" />); };
@@ -29,6 +30,17 @@ describe("Mein digitaler Zwilling, Mitarbeiter (Z1)", () => {
     standSetzen("ma-1", Z(1)); const h = mit(NEU); expect(h).toContain("Was das Büro für dich macht"); expect(h).toContain("Urlaub"); expect(h).not.toMatch(/42501|nicht lesbar|Lohn/);
     expect(bild({ luecke: true })).toContain("Nichts in Arbeit, soweit gelesen."); expect(bild({ laedt: true })).toContain("Wird gelesen"); expect(bild({ schichten: null })).toContain("Dein Plan ist noch nicht gelesen.");
     expect(bild({ stand: { ...Z(0), nichtGelesen: ["Material"] } })).toContain("Nichts offen, soweit gelesen."); expect(bild({ stand: Z(0) })).toContain("Gerade liegt nichts bei dir."); expect(bild({ stand: null })).not.toMatch(/liegt nichts|Nichts offen/);
+  });
+  it("« Mehr dazu » nur mit dem, was man weiß; nichts mehr zu sagen: kein Knopf, die Frist bleibt in der Zeile", () => {
+    const leer = bild({ stand: beiDirRechnen({ aufgaben: [{ id: "fg", g: 0, verb: "Fahrgemeinschaft: Ich komme?", sub: "Musterstadt", due: "überfällig" }] }) }); expect(leer).not.toMatch(/Mehr dazu|nicht eingetragen/); expect(leer).toContain("überfällig");
+    const mit1 = bild({ stand: beiDirRechnen({ aufgaben: [{ id: "ln", g: 0, verb: "Leistungsnachweis offen", sub: "Musterstadt", due: "überfällig", seit: "2030-01-02" }] }) }); expect(mit1).toContain("Mehr dazu");
+    const nur = mehrBekannt({ id: "ln", was: "x", wann: "überfällig", seit: "2030-01-02", geste: "Öffnen" }), h = renderToStaticMarkup(<InfoAntworten nur={nur} punkt={{}} />);
+    expect(h).toContain("seit 02.01.2030, überfällig"); expect(h).not.toMatch(/nicht eingetragen/); expect(nur).toHaveLength(1);
+  });
+  it("die Abläufe liest ein Mitarbeiter-Konto nie: das ist keine Lücke; eine andere Quelle ohne Antwort schon", () => {
+    const kette = (grund) => ({ bereiche: [{ bereich: "netz", titel: "Abläufe", lesbar: false, grund, faeden: [] }, { bereich: "antraege", titel: "Anträge", lesbar: true, faeden: [] }], brueche: [], zusammenfassung: { nichtLesbar: ["netz"] } });
+    standSetzen("ma-1", Z(1)); const tor = (g) => renderToStaticMarkup(<MaSeiteTor kette={kette(g)} daten={{ weeks: [] }} meId="ma-1" name="Erika Beispiel" />);
+    expect(tor("Abläufe: nie lesbar")).toContain("Gerade ist nichts in Arbeit."); expect(tor("42501")).toContain("Nichts in Arbeit, soweit gelesen.");
   });
   it("ohne gelesenen Plan keine leere Schichtliste", () => { expect(schichtenVon({}, "Erika Beispiel", "ma-1")).toBeNull(); expect(schichtenVon({ weeks: [] }, "Erika Beispiel", "ma-1")).toEqual([]); });
   it("nach 20 s ohne Antwort: « nicht gelesen » und die bisherige Ansicht, nie ein ewiges Lesen", () => {

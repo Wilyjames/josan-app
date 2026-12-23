@@ -3,14 +3,14 @@
 import { expect } from "vitest";
 import { quelleName } from "../_w1.js";
 import { MOEBEL, vertragFehler } from "../../_vertrag.js";
-const PFLICHT = ["art", "bedingungen", "frist", "fuenf", "gesten", "grund", "id", "innen", "links", "name", "stufe", "stunden", "tuer", "verantwortlich", "zustand"], DAZU = ["bild", "hand", "kurz", "titel", "unter", "weg"];
+const PFLICHT = ["art", "bedingungen", "frist", "fuenf", "gesten", "grund", "id", "innen", "links", "name", "stufe", "stunden", "tuer", "verantwortlich", "zustand"], DAZU = ["auskunft", "bild", "hand", "kurz", "titel", "unter", "weg"];
 export const HEUTE = "2026-12-16", MO = "2026-12-14", VORHER = "2026-12-07";
 export const BUERO_SICHTEN = ["plan", "ln", "berichte", "projekte", "unbest", "durchfuehrung", "material", "unterkunft", "fahrgemeinschaft", "fzliste", "antr", "fuel", "msgs", "bestaetigungen", "wa"];
 const leer7 = (f) => Array.from({ length: 7 }, (_, d) => f(d));
 /** p(["m1", "150 SA", { extra }]) : une ligne du Kasten, la même personne chaque jour de `tage`. */
 const zeile = (maId, name, funktion, tage, extra = {}) => ({ perDay: leer7((d) => (tage.includes(d) ? { gemeldet: name, maId, funktion, abgerechnet: "", abMaId: "", auto: "", ...extra } : { gemeldet: "", maId: "", funktion: "" })) });
 const kasten = (titel, tage, { uhr = "07:00-15:30", pers = [], je = () => ({}), ...rest } = {}) => ({
-  titles: leer7((d) => (tage.includes(d) ? titel : "")), days: leer7((d) => ({ uhrzeit: tage.includes(d) ? uhr : "", status: "", ln: "", anr: "", pnr: "", tp: "Geheimer Treffpunkt 7", ...(tage.includes(d) ? je(d) : {}) })), pers, ...rest });
+  titles: leer7((d) => (tage.includes(d) ? titel : "")), days: leer7((d) => ({ uhrzeit: tage.includes(d) ? uhr : "", status: "", ln: "", anr: "", pnr: "", tp: "Treffpunkt Tor 7", ap: "Frau Kontakt · 0170 7770000 · kontakt@example.org", ...(tage.includes(d) ? je(d) : {}) })), pers, ...rest });
 
 export const MITARBEITER = [{ id: "m1", name: "Anna Muster" }, { id: "m2", name: "Bert Beispiel" }, { id: "m3", name: "Cem Celik" }, { id: "m4", name: "Dora Demo" }, { id: "m5", name: "Emil Erfunden" }];
 export const WEEKS = [
@@ -99,7 +99,7 @@ export function vertragPruefen(M) {
     for (const i of M.inhalte) expect(ids, i.id).toContain(i.stufe);
     for (const o of M.objekte) { if (o.zustand !== "blockiert") expect(o.tuer, o.id).toBeNull(); else { expect(o.tuer, o.id).toMatchObject({ grund: o.grund, wer: o.verantwortlich }); expect(o.tuer.name, o.id).toMatch(/^(Tür|Ausgang) zu ./); expect([...ids, null]).toContain(o.tuer.nach); } }
   }
-  const sicht = [M.frage, M.antwort, M.leer, M.titel, ...M.achse.stufen.flatMap((s) => [s.name, s.leer, s.raum && s.raum.wort]), ...M.nichtGelesen, ...M.achse.stufen.map((s) => s.text), ...M.objekte.flatMap((o) => [o.name, o.titel, o.unter, o.kurz, o.innen && o.innen.titel, ...(o.weg || []).map((w) => w.text), o.grund, o.verantwortlich, ...o.bedingungen.map((b) => b.name), ...Object.values(o.fuenf), ...o.gesten.map((g) => g.name)])].filter(Boolean).join("\n");
+  const sicht = [M.frage, M.antwort, M.leer, M.titel, ...M.achse.stufen.flatMap((s) => [s.name, s.leer, s.raum && s.raum.wort]), ...M.nichtGelesen, ...M.achse.stufen.map((s) => s.text), ...M.objekte.flatMap((o) => [...(o.auskunft || []).map((x) => x.text), o.name, o.titel, o.unter, o.kurz, o.innen && o.innen.titel, ...(o.weg || []).map((w) => w.text), o.grund, o.verantwortlich, ...o.bedingungen.map((b) => b.name), ...Object.values(o.fuenf), ...o.gesten.map((g) => g.name)])].filter(Boolean).join("\n");
   expect(sicht).not.toMatch(/undefined|NaN|\bnull\b|\[object|\d{4}-\d{2}-\d{2}/);
   expect(sicht, "un mot de code à l'écran").not.toMatch(/bestaetigt|geaendert|hochgeladen|akzeptiert|abgeleitet|durchgefuehrt|lnStaende|weeks|tbStand|_/);
   expect(sicht, "un piège est sorti").not.toMatch(/Grippe|krank|Pension|geheim|777|Vorschuss|example\.org|Urlaub/i);

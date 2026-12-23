@@ -43,6 +43,17 @@ export function wocheSelbstMelden(p, { an = wocheSelbstAn, jetzt } = {}) {
   } catch { return false; }
 }
 
+/** Étape 4 (Übung C2, 23.12) : wer hat welche Schicht zugesagt, pour les semaines que la V2 lit (les nôtres ou celles du plan
+ *  ouvert). Même contenu → rien déposé (aucun recalcul). Illisible → rien. */
+function zusagenMelden(m) {
+  const s = appStand();
+  if (!s || !Array.isArray(s.weeks) || !m || typeof m.v2BestaetigteLaden !== "function") return null;
+  return Promise.resolve(m.v2BestaetigteLaden({ weeks: s.weeks })).then((b) => {
+    const alt = appStand() && appStand().bestaetigungen;
+    if (b && typeof b === "object" && JSON.stringify(b) !== JSON.stringify(alt ?? null)) appStandTeilMelden({ bestaetigungen: b }, { an: () => true });
+  }, () => null);
+}
+
 let zuletzt = -Infinity;
 let laeuft = null;
 const darfPlan = () => { try { const L = aktuellerLeser(); return !!(L && L.darf && L.darf.plan); } catch { return false; } };
@@ -68,7 +79,7 @@ export function wocheSelbstAnstossen({ an = wocheSelbstAn, darf = darfPlan, jetz
         const ok = p ? wocheSelbstMelden(p, { an }) : false;
         // étape 2 : le Vertretungsplan, par le chemin de l'écran de l'app (v2VertretungLaden) ; refus/échec → rien, « nicht gelesen »
         const v = appStand() && appStand().weeks === MEINE && m && typeof m.v2VertretungLaden === "function" ? Promise.resolve(m.v2VertretungLaden()).catch(() => null) : null;
-        return Promise.resolve(v).then((plan) => { if (plan && typeof plan === "object" && an()) appStandTeilMelden({ vertretungsplan: plan }, { an: () => true }); return ok; });
+        return Promise.resolve(v).then((plan) => { if (plan && typeof plan === "object" && an()) appStandTeilMelden({ vertretungsplan: plan }, { an: () => true }); return an() ? zusagenMelden(m) : null; }).then(() => ok);
       }, () => false)
       .catch(() => false)
       .finally(() => { laeuft = null; });

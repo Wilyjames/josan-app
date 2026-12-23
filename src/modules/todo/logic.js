@@ -402,7 +402,7 @@ export function autoTodos(anomalien = {}, now = new Date()) {
       vorschlagKey: vorschlagKeyFuer("auto:re:", ref, x, i),
       besitzerRolle: "lnb",
       titel: `Rechnung fehlt: ${x.baustelle || "Baustelle"}`,
-      beschreibung: "System-Radar: Baustelle dieser Woche ohne zugeordnete Rechnung.",
+      beschreibung: "System-Radar: Baustelle mit angenommenem Leistungsnachweis ohne zugeordnete Rechnung.",
       prioritaet: "wichtig", quelle: "auto_vorschlag",
       refTabelle: "rechnungen", refId: null,
       // n154 : ancre sur le DERNIER jour actif du chantier cette semaine.

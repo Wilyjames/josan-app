@@ -59,7 +59,7 @@ function WochePruefenLauf({ week, weeks, sd, verf, antraege, qualis }) {
     week, weeks, sd, verf, antraege,
     dokumente: {
       maDokumente: vw.laedt ? null : vw.maDokumente, dokumentTypen: vw.laedt ? null : vw.dokumentTypen,
-      schulungen: vw.laedt ? null : vw.schulungen, qualis: Array.isArray(qualis) ? qualis : null,
+      schulungen: vw.laedt ? null : vw.schulungen, qualis: Array.isArray(qualis) ? qualis : null, maFunktionen: vw.laedt ? null : vw.maFunktionen,
     },
     jetzt: new Date().toISOString(),
   }), [week, weeks, sd, verf, antraege, qualis, vw]);
