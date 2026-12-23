@@ -380,7 +380,8 @@ export function vorAutomatik(pfad, quelle) {
   if (n.every((x) => x === 0)) return quelle;
   let s = quelle;
   for (const [neu, alt] of l) {
-    if (neu.startsWith("<ErledigtWaechter ") && !s.includes(neu)) continue;
+    // deux ajouts d'autres lots, plus jeunes que la porte : absents d'une révision d'avant, ils ne retirent rien (la tête, elle, les porte : vérifié par les hôtes)
+    if ((neu.startsWith("<ErledigtWaechter ") || neu.startsWith("font-size:9px;color:#76828F}@media print{")) && !s.includes(neu)) continue;
     if (s.split(neu).length !== 2) throw new Error(`NON PROUVÉ : ${pfad} : complément de la porte des automates trouvé ${s.split(neu).length - 1} fois : ${neu.slice(0, 80)}`);
     s = s.replace(neu, () => alt);
   }
