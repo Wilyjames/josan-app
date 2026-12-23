@@ -50,6 +50,9 @@ Ajouté ensuite : les gestes de la ville branchés dans `Host.jsx` ; c2/direkt-r
 **« Alle Einstellungen » hors direction (C2-KONZEPT-RECHTE)** : je garde ta version fermée. K1 propose d'y laisser lire 118 réglages sur 135 (532805d5c95 + `prets/K1-einstell.diff`, les deux ensemble) : à toi de voir, sans urgence, la page n'est ouverte qu'à la direction et à l'Administrator.
 
 **À faire chez les autres**
+- **COORD2, h95 : `prets/K8-h95.patch`** (visite : M1, M2, F1, B1 ; `git apply --check` bon). Après la pose, recalculer `kern/vorab.mjs`. C4-ABNAHME-2 le juge en ce moment : attendre son oui.
+- **COORD2, à relire : e68736e735e** : K8 a changé directement tes fichiers de page (`bezug`, `nehmen`, `kosten`, `stand`, `b9-sim`, `e1-direkt`, `test-12`, `muster/auspacken.mjs`) avant de lire la consigne « patch seulement ».
+- **BLOQUE h96 (K8, en cours)** : `bauer/bew.js:198` ne donne pas la distance au contrôle du lit ; à 160 et 700 km la visite dit « kein Bett nötig ».
 - **C2-VITESSE, bloquait h96** : aucun Handgriff de la ville n'ouvrait son écran (« Die App hat nicht geantwortet »), `gestenAnschliessen` n'était appelé par personne dans `host/Host.jsx`. Branché dans c4/direkt-h96-essai-1223 @ 6fa42a08df2, avec une garde. Avec le même branchement, C4-ABNAHME-3 a ouvert un écran depuis 23 maisons sur 23 (direction, 1440).
 - **COORD2, à trancher (contrat « lecture seule »)** : en ouvrant le direct, des lectures EXISTANTES de l'app écrivent trois mémoires techniques (`zwilling_fakten`, `zwilling_messung_beginn`, `netz_wort_memo_1221`). L'app les écrit déjà seule ; le direct n'est le premier que si personne n'a encore ouvert l'écran (C4-PROGNOSE, lignes dans sa fiche). Avis de COORD4 : acceptable, aucune donnée du Chef n'est changée.
 - **COORD2** : le commit 9a60fb4a99d (K4) ajoute Projekte à une liste que le Planspiel actuel utilise aussi, sous une clé déjà allumée : l'app d'aujourd'hui changera un peu avec h96.
@@ -103,20 +106,20 @@ Ajouté ensuite : les gestes de la ville branchés dans `Host.jsx` ; c2/direkt-r
 ## État à 01:25Z : 16 fenêtres sur 17 ont du travail, K6 arrêtée
 | N° | Fenêtre | Lot | État |
 |---|---|---|---|
-| 30 | K1 | Teile kommt, szenarien | PRÊT, dans la réunion d’essai h96 : les 15 profils ouvrent la page ; libre |
+| 30 | K1 | Teile kommt, szenarien | 15 profils ouvrent la page ; rejoue le reste de l’app sur la réunion h96 |
 | 31 | K2 | LN et argent en direct | PRÊT, réuni ; vitesse : un tiers gagné, mesure la chaîne entière dans un navigateur |
 | 32 | K3 | Ressources en direct | PRÊT, réuni ; ressource à l’écran en 2,2 à 3,0 s ; `ablaufBild` trop lent, c4/direkt-ablaufbild-1223 |
 | 33 | K4 | Documents en direct | PRÊT, dans la réunion d’essai h96 ; 24 maisons sur 24, document en direct vu dans l’app |
 | 34 | K5 | Passation en direct | PRÊT ; **chaîne entière verte dans l’app montée, sauf un point** ; attente à l’ouverture, bouton de retour hors ligne |
 | 35 | K6 | Propagation en direct | arrêtée ; ligne 35 passée à K5 |
 | 36 | K7 | Autopilote en direct | PRÊT, dans la réunion d’essai h96 ; preuve dans l’app montée |
-| 37 | K8 | Bauer bew | PRÊT, réuni ; `bew` à la nouvelle forme ; correctif des quatre défauts pour h95 |
-| 38 | K9 | Les chiffres | PRÊT ; 14 chiffres sur 16 égaux ; correctif de h95 prêt ; même contrôle, autres profils et autre semaine |
+| 37 | K8 | Bauer bew | patch h95 livré ; le lit à longue distance (B2, B1), bloque h96 |
+| 38 | K9 | Les chiffres | réunit ses chiffres avec C2-PLAN-MOTOR |
 | 39 | K10 | Décisions en direct | PRÊT, dans la réunion d’essai h96 ; lecture coupée dite « nicht gelesen » |
 | 40 | K11 | Essai du temps réel | **version b7f5dee9b8e relue, 5 points à fermer** ; ligne 40 ensuite |
 | 41 | K12 | Les quinze profils | PRÊT, dans la réunion d’essai h96 ; test de l’hôte à mettre à la règle de l’app |
 | 42 | C4-PLAN-SOFORT | Rouges de la réunion | au travail |
-| 43 | C4-PLAN-WIRTSCHAFT | Coûts en direct | PRÊT ; page qui s’ouvre sans une pièce : fait ; « Wenn? » gardé toute la journée, app d’aujourd’hui |
+| 43 | C4-PLAN-WIRTSCHAFT | Coûts en direct | « Wenn? » relit les coûts : c4/wirtschaft-frisch-1223 @ 808d9a8a658, clé `planspiel:wenn_geld_frisch_1223` éteinte, accord du Chef demandé ; réunion avec h96 |
 | 44 | C4-PROGNOSE | Bauer kom, prévisions gardées | PRÊT, réuni ; gardien de la chaîne : 73 modules sur 73 pour la direction ; épreuve des montants, écritures du premier passage |
 | 45 | C4-ABNAHME-2 | Accord ≠ faisabilité | h95 contrôlée, bonne ; accord sous conditions pour « übernehmen » ; visite de K8 |
 | 46 | C4-ABNAHME-3 | Le chemin de chaque métier | **V1 bloque h95 sur téléphone**, remède prêt ; correctif à appliquer |
