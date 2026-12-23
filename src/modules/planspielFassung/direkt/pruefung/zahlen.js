@@ -45,14 +45,16 @@ export function schichtenAus(einsaetze, { zaehlt = (e) => !!(e.wirk && e.wirk.za
 }
 
 /** Ce que dit l'app. `lage` = lageVon(…) (minutes) ; `geld` = geldAus(…), recompté dans le registre des Rechnungen et les Lose des projets. Ce qui manque reste null. */
-export function zahlenApp({ einsaetze = null, zaehlt = undefined, bestaetigt = null, durch = null, belegt = null, lage = null, vergangenOffen = null, geld = null } = {}) {
+export function zahlenApp({ einsaetze = null, zaehlt = undefined, bestaetigt = null, durch = null, belegt = null, lage = null, vergangenOffen = null, geld = null, postenOffen = new Set() } = {}) {
   const z = {}, s = einsaetze ? schichtenAus(einsaetze, { zaehlt, bestaetigt: bestaetigt || (() => null), durch: durch || (() => null), belegt }) : null
   if (s) {
     const leute = s.flatMap((x) => x.leute)
     z['woche.stunden'] = std(leute.reduce((n, l) => n + l.minuten, 0)); z['woche.schichten'] = s.length; z['woche.teiler'] = s.length
     z['bestaetigt.stunden'] = bestaetigt ? std(leute.reduce((n, l) => n + (l.bestaetigt === false ? 0 : l.minuten), 0)) : null
     z['baustellen.aktiv'] = new Set(s.map((x) => gleichName(x.baustelle))).size
-    z['bahnhof.1'] = s.filter((x) => x.auftrag).length; z['bahnhof.2'] = s.length
+    z['bahnhof.1'] = s.filter((x) => x.auftrag).length; 
+    // « Geplant » : une Schicht à qui il manque un Posten ne l'est pas encore ; Posten pas lus (null) → pas de nombre
+    z['bahnhof.2'] = postenOffen ? s.filter((x) => !postenOffen.has(x.id)).length : null
     z['bahnhof.3'] = bestaetigt ? s.filter((x) => x.zugesagt).length : null
     z['bahnhof.4'] = durch ? s.filter((x) => x.gearbeitet).length : null
     z['bahnhof.5'] = belegt ? s.filter((x) => x.belegt).length : null
