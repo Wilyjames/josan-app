@@ -129,6 +129,7 @@ describe("⑤ l'inverse", () => {
     await W.exec("create or replace function public.zwilling_fakten_melden(p_quelle text, p_herkunft text[], p_fakten jsonb) returns jsonb language sql as $$ select '{}'::jsonb $$");
     await expect(W.exec(INV)).rejects.toMatchObject({ code: "55000" });
     await W.exec("rollback");
+    await W.exec(lies("supabase/rollback/20261223623000_zwilling_fakten_melden_auf_einmal_1223_inverse.sql"));   // SRV2-SCHNELL (23.12) posée par-dessus : son inverse d'abord
     await W.exec(INV);
     expect((await H.q("select count(*)::int n from public.zwilling_fakten"))[0].n).toBe(vorher);
     expect((await H.q("select count(*)::int n from information_schema.columns where table_name = 'zwilling_fakten' and column_name = 'ende'"))[0].n).toBe(0);
