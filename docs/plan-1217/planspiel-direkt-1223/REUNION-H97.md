@@ -88,7 +88,7 @@ EN COURS · `reprise/c2-h97-tete-1223` @ **b41130646824e445050501dbd2086fd695791
 - Remplacés : ligne 4 → **e6786feab43** (PRÊT, deux lectures muettes de plus) ; ligne 1 → **b70c3732464** (PRÊT).
 - **Nouvel audit du Chef (revue 05, 23.12., 10:40)** : cinq fourches corrigent la page chez moi (coûts et trajet, crises, prévisions, autopilote, ville et direct). Une seule branche touche l'app : `c2/nach-update-planspiel-1223` (rester dans le Planspiel après une mise à jour automatique). Tout cela part avec la version suivante, sans attendre H97 si H97 n'est pas verte.
 - Migration de h96e : 20261223600000 seulement. Clés à allumer après la pose : `planspiel:fassung_geste_1223`, `planspiel:fassung_einstellen_1223`, `planspiel:fassung_stopp_1223`.
-- **CSS-BUERO, lots 13 et 14 : `c4/app-css-buero-1223` @ 34dded1ba53 (PRÊT, contient les lots 1 à 12, sur h96l)** : pages qui ne sautent plus, haut du Wochenplan, et les menus du bureau. Aucune clé, aucune migration.
+- **CSS-BUERO, lots 13 à 15, ensemble : `c4/app-css-buero-1223` @ 680fbca72f0 (PRÊT, contient les lots 1 à 12, sur h96l)** : pages qui ne sautent plus, haut du Wochenplan, et les menus du bureau. Aucune clé, aucune migration.
 - *(remplacé par la ligne du dessus)* CSS-BUERO, lot 12 : `c4/app-css-buero-1223` @ 44a20b88474 (PRÊT, contient les lots 1 à 11, sur h96i) : garde-fou, rond « J », cartes près des boutons. Du code aussi (`josanPlatz.js`, `JosanKnopf.jsx`). Aucune clé, aucune migration.
 - *(remplacé par la ligne du dessus)* CSS-BUERO, lots 1 à 11 : `c4/app-css-buero-1223` @ fc4713ef7f3 (PRÊT, remplace 9103a12b2cd), à réunir après CSS-SOCLE. Des feuilles seulement, aucune clé, aucune migration. `prets/CSS-BUERO.md`.
 
@@ -213,3 +213,6 @@ EN COURS · `reprise/c2-h97-tete-1223` @ **85c0725c714** : app entière 6e4abeff
 
 ## 16:50, C2-PROFILE13
 - **`c2/h96l-1223` @ 2e42b325217 (PRÊT, clé éteinte)**, base h97a 029389d24a4 : tout lire pour les 13 profils, et la ville s'ouvre toujours. Migrations 20261223149100, puis 20261223659100 (après 621000) ; clé `planspiel:alles_lesen_1223` en dernier. Page du bus 75f6d7d0434 ou plus récente. `prets/C2-PROFILE13.md`.
+
+## 17:08, C2-BAUSTELLE-GANZ
+- **`c2/baustelle-ganz-1223` @ 4958fb74b81 (PRÊT À RELIRE)**, base c0a636e28fb, contient les lots d'avant. L'argent d'une Rechnung, le même partout (payée, en partie, deux Baustellen, Gutschrift, Storno après paiement) ; une preuve renouvelée et contrôlée ferme son cas partout ; l'Unterlagenkasten vient sous les yeux ; une Schicht compte une fois ; dossier non lu = « nicht gemessen ». **Une migration à poser : 20261223146000_zwilling_stiller_zeuge_1223** (inverse jointe, `zwilling_fakten_melden` non touchée) ; l'app marche sans elle, un cas réglé reste alors en tête tant que l'autre compte n'est pas revenu. Aucune clé. UTC vert hors rouges de la base ; Berlin tourne. Conflit de plus avec la tête du compte 4 : `lib/vorschauAblauf.js` ③ (garder leur boucle, y passer `gedeckt`). `prets/C2-BAUSTELLE-GANZ.md`.
