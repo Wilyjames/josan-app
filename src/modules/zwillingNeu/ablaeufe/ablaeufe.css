@@ -52,6 +52,7 @@ button.abn-kasten{cursor:pointer}
 .abn-zwei{display:flex;flex-direction:column;gap:.875rem;min-width:0}
 @container zn (min-width:42rem){.abn-wahl{align-self:flex-start;min-width:26rem}.abn .zn-liste{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
 @container zn (min-width:66rem){.abn .zn-liste{grid-template-columns:repeat(3,minmax(0,1fr))}.abn-zwei{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);align-items:start}}
+.abn-hand{margin-top:.25rem;padding:.75rem 0 0;border-top:1px solid var(--zn-linie);background:transparent}
 .abn-kasten>summary{min-height:1.75rem;font-weight:650;cursor:pointer}
 /* « Neuer Ablauf » : le formulaire d'abord, les modèles dessous */
 .abn-neu>*{display:flex;flex-direction:column}
