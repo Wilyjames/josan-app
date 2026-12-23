@@ -52,7 +52,7 @@ import { JosanMarke, JosanSatz } from "./JosanBand.jsx";
 // compte de la Lage dit d'où il vient. Rien n'est recalculé : herkunftVon LIT
 // ce que lageFuer a laissé (zahl, grund, règles lues et muettes).
 import Herkunft from "./Herkunft.jsx"; import LageZiele from "./LageZiele.jsx"; import { warumErstesAn, erstesDerDimension, DIM_FILE } from "../warumErstes.js"; import { zustandStand } from "../../zwillingZustand/zustand.js";   // N4 13.12 · ligne 208   // Hotfix 02.11. : die Ziele der Abteilung auf dem Empfang
-import { zwillingEinsAn } from "../../planspielFassung/josan/schalter.js"; import { herkunftVon } from "../../../lib/smart/herkunft.js";   // 03.11. : die Einladung zu den Benachrichtigungen
+import { zwillingEinsAn } from "../../planspielFassung/josan/schalter.js"; import { reiterFuer } from "../../../lib/entscheidungen.js"; import { leerSatz, zahlOderStrich } from "../../../lib/planUngelesen.js"; import { absageText } from "../absageHeute.js"; import { herkunftVon } from "../../../lib/smart/herkunft.js";   // 03.11. : die Einladung zu den Benachrichtigungen
 import { verteilungAn } from "../../zwillingRegler/stand.js";   // Z1 (13.12)
 import StundenKette from "../../zwillingRegler/components/StundenKette.jsx"; import { stundenKetteAn } from "../../zwillingRegler/stundenKette.js"; import { berlinTag } from "../../../lib/dates.js";   // Z1 étape 3 (13.12)
 import ProfilRegelkreis from "../../zwillingRegler/etape4/ProfilRegelkreis.jsx"; import { regelkreisAn, regelkreisRuhig } from "../../zwillingRegler/etape4/profilRegelkreis.js";   // Z1 étape 4 (13.12) ; correctif 13.12 : « ruhig » seulement si la boucle est vraie
@@ -189,7 +189,7 @@ export function RelaisKarte({ r }) {
   );
 }
 
-const ZAHL_FMT = (n) => (typeof n === "number" ? n.toLocaleString("de-DE") : "");
+const reiterZu = (view, regel) => { const r = view === "ln" && zwillingEinsAn() ? reiterFuer(regel) : null; return r ? { unteransicht: r } : {}; };   /* S5 1223 (A2) : « LN fehlt » öffnet den Reiter « Fehlend » ; AUS : wie gestern */ const ZAHL_FMT = (n) => (typeof n === "number" ? n.toLocaleString("de-DE") : "");
 
 /** Eine Zahl mit ihrem Wort, als Stat : Wert oben, Wort darunter. */
 function Stat({ zahl, wort, anker }) {
@@ -215,7 +215,7 @@ function Heute({ h, onPlan, onGehZu, onTag = onPlan }) {
       {!h.plan ? (
         heutePlanUngelesen(h) ? <PlanNichtGelesen /> : <p className="sx-leer" data-anker="start.heute.ohne-plan">{tt("Für diese Woche ist noch kein Plan angelegt.")}</p>
       ) : !h.schichten && !h.baustellen.length ? (
-        <p className="sx-leer" data-anker="start.heute.leer">{tt("Heute ist niemand eingeplant.")}</p>
+        <p className="sx-leer" data-anker="start.heute.leer">{tt(leerSatz("Heute ist niemand eingeplant."))}</p>
       ) : (<>
         <div className="sx-stats" data-anker="start.heute.zahlen">
           <Stat zahl={h.leute} wort={h.leute === 1 ? "Person" : "Leute"} anker="start.heute.leute" />
@@ -230,7 +230,7 @@ function Heute({ h, onPlan, onGehZu, onTag = onPlan }) {
               <span className="sx-zeit">{b.von ? <>{b.von}<span className="sx-zeit-bis">{b.bis ? `–${b.bis}` : ""}</span></> : b.ohneUhrzeit ? <span className="sx-ohne-uhrzeit">{tt("ohne Uhrzeit")}</span> : "—"}</span>
               <span className="sx-ort"><b>{b.name}</b>{b.kunde ? <span className="sx-ort-k">{b.kunde}</span> : null}{b.nacht ? <span className="sx-ort-k" data-anker="start.heute.nacht">{tt("Nachtschicht seit gestern")}</span> : null}</span>
               <span className="sx-wer"><StartIcon name="leute" groesse={16} /><span>{b.leute}</span></span>
-              {b.fehlt ? <span className="sx-pille sx-pille-gelb" data-anker="start.heute.fehlt" title={tt("Abwesend gemeldet, noch kein Ersatz im Plan")}><i aria-hidden="true" />{b.fehlt} {tt(b.fehlt === 1 ? "Person fehlt" : "Personen fehlen")}{b.unbestaetigt ? <span data-anker="start.heute.unbestaetigt"> · {b.unbestaetigt} {tt("unbestätigt")}</span> : null}</span> : b.unbestaetigt
+              {b.absagen ? <span className="sx-pille sx-pille-gelb" data-anker="start.heute.absage" title={tt("Als Nachricht gemeldet, im Wochenplan steht die Person noch")}><i aria-hidden="true" />{tt(absageText(b.absagen))}{b.fehlt ? ` · ${b.fehlt} ${tt(b.fehlt === 1 ? "Person fehlt" : "Personen fehlen")}` : ""}{b.unbestaetigt ? ` · ${b.unbestaetigt} ${tt("unbestätigt")}` : ""}</span> : b.fehlt ? <span className="sx-pille sx-pille-gelb" data-anker="start.heute.fehlt" title={tt("Abwesend gemeldet, noch kein Ersatz im Plan")}><i aria-hidden="true" />{b.fehlt} {tt(b.fehlt === 1 ? "Person fehlt" : "Personen fehlen")}{b.unbestaetigt ? <span data-anker="start.heute.unbestaetigt"> · {b.unbestaetigt} {tt("unbestätigt")}</span> : null}</span> : b.unbestaetigt
                 ? <span className="sx-pille sx-pille-gelb" data-anker="start.heute.unbestaetigt"><i aria-hidden="true" />{b.unbestaetigt} {tt("unbestätigt")}</span>
                 : <span className="sx-pille sx-pille-ok"><StartIcon name="haken" groesse={14} />{tt("bestätigt")}</span>}
             </>);
@@ -279,7 +279,7 @@ function Erledigen({ zeilen, onGehZu, ruhig = null }) {
           </>);
           return (
             <li key={z.id} className={"sx-tun-li" + (z.fertig ? " sx-tun-fertig" : "")} data-anker="start.erledigen.zeile" data-id={z.id}>
-              {onGehZu ? <button type="button" className="sx-tun-zeile" onClick={() => onGehZu({ view: z.view, anker: null })}>{inhalt}</button>
+              {onGehZu ? <button type="button" className="sx-tun-zeile" onClick={() => onGehZu({ view: z.view, anker: null, ...reiterZu(z.view, "ln_fehlt") })}>{inhalt}</button>
                 : <div className="sx-tun-zeile">{inhalt}</div>}
             </li>);
         })}
@@ -293,7 +293,7 @@ function MorgenAbend({ ma, onGehZu, warnungen = [] }) {
   const m = ma ? ma.morgen : { gelesen: true, zuerst: null };
   const z = m.zuerst;
   const a = z ? z.aufgabe : null;
-  const geh = onGehZu && a && a.aktion && a.aktion.view ? () => onGehZu({ view: a.aktion.view, anker: a.aktion.anker || null }) : null;
+  const geh = onGehZu && a && a.aktion && a.aktion.view ? () => onGehZu({ view: a.aktion.view, anker: a.aktion.anker || null, ...reiterZu(a.aktion.view, a.regel) }) : null;
   const namen = a ? [a.baustelle, a.tag ? anzeigeTag(a.tag) : "", a.person].map((x) => (x == null ? "" : String(x).trim())).filter(Boolean).join(" · ") : "";
   const inhalt = a ? (<>
     <span className={"sx-tun-ic sx-ton-" + (SCHWERE_TON[a.schwere] || "info")}><i className="sx-dot" aria-hidden="true" /></span>
@@ -309,8 +309,8 @@ function MorgenAbend({ ma, onGehZu, warnungen = [] }) {
       <div className="sx-karte-kopf">
         <h3 className="sx-h" id="sx-zuerst-t"><StartIcon name="sonne" />{tt(MORGEN_ABEND_TEXT.ZUERST)}</h3>
       </div>
-      {!m.gelesen && !warnungen.length ? <p className="sx-leer" data-anker="lage.heute-zuerst.nicht-gelesen">{tt(MORGEN_ABEND_TEXT.NICHT_GELESEN)}</p>
-        : !a && !warnungen.length ? <p className="sx-leer sx-leer-gut" data-anker="lage.heute-zuerst.nichts"><StartIcon name="kreishaken" />{tt(MORGEN_ABEND_TEXT.NICHTS)}</p>
+      {!m.gelesen && !warnungen.length ? <p className="sx-leer" data-anker="lage.heute-zuerst.nicht-gelesen">{tt(m.laedt ? MORGEN_ABEND_TEXT.LAEDT : MORGEN_ABEND_TEXT.NICHT_GELESEN)}</p>
+        : !a && !warnungen.length ? <p className="sx-leer sx-leer-gut" data-anker="lage.heute-zuerst.nichts"><StartIcon name="kreishaken" />{tt(leerSatz(MORGEN_ABEND_TEXT.NICHTS))}</p>
           : <ul className="sx-tun">{a ? <li className="sx-tun-li" data-anker="lage.heute-zuerst.zeile" data-regel={a.regel}>
             {geh ? <button type="button" className="sx-tun-zeile" data-anker="lage.heute-zuerst.oeffnen" onClick={geh}>{inhalt}</button>
               : <div className="sx-tun-zeile">{inhalt}</div>}
@@ -323,7 +323,7 @@ function MorgenAbend({ ma, onGehZu, warnungen = [] }) {
           <ul className="sx-zeilen">
             {ma.abend.saetze.map((s) => (
               <li key={s.id} className="sx-zeile-li" data-anker="lage.abend.satz" data-id={s.id}>
-                <span>{tt(s.text)}</span>{typeof s.zahl === "number" ? <> <b>{s.zahl}</b></> : null}
+                <span>{tt(leerSatz(s.text))}</span>{typeof s.zahl === "number" ? <> <b>{zahlOderStrich(s.zahl)}</b></> : null}
               </li>))}
           </ul>
         </div>) : null}
@@ -395,7 +395,7 @@ export default function Lage({
   // Die Aufgaben des Kompass, nach Regel gebündelt : « 3 × Einweisung fehlt ».
   const gruppen = startKacheln(k, 5);
   const offen = k && k.gelesen ? k.aufgaben.length : null;
-  const geh = onGehZu ? (a) => onGehZu({ view: a.aktion.view, anker: a.aktion.anker || null }) : null;
+  const geh = onGehZu ? (a) => onGehZu({ view: a.aktion.view, anker: a.aktion.anker || null, ...reiterZu(a.aktion.view, a.regel) }) : null;
   const zeilen = Array.isArray(erledigen) ? erledigenEhrlich(erledigen) : [];
   const kw = startKw(zeit);
   const planTuer = onGehZu ? () => onGehZu({ view: "plan", anker: null }) : null, tagTuer = planTuer && zwillingEinsAn() && lageSichtErlaubt(drole, "cockpit") ? () => onGehZu({ view: "cockpit", anker: null }) : planTuer;   // « Tagesplan » ouvre le jour (Tagesübersicht) ; fermé à ce profil : la semaine
@@ -446,9 +446,9 @@ export default function Lage({
       <section className="start-aufgaben sx-karte sx-aufgaben" data-anker="start.aufgaben" aria-labelledby="sx-auf-t">
         <div className="sx-karte-kopf">
           <h3 className="sx-h start-aufgaben-kopf" id="sx-auf-t"><StartIcon name="liste" />{tt("Deine Aufgaben")}</h3>
-          {offen !== null ? <span className="sx-zaehler" data-anker="start.aufgaben.zahl">{offen}</span> : null}
+          {offen !== null ? <span className="sx-zaehler" data-anker="start.aufgaben.zahl">{zahlOderStrich(offen)}</span> : null}
         </div>
-        {offen === null ? <p className="sx-leer" data-anker="lage.nicht-gelesen">{tt("Die Warteschlange wurde nicht gelesen.")}</p>
+        {offen === null ? <p className="sx-leer" data-anker="lage.nicht-gelesen">{tt(k && k.laedt ? MORGEN_ABEND_TEXT.LAEDT : "Die Warteschlange wurde nicht gelesen.")}</p>
           : gruppen.length ? (
             <ul className="sx-tun sx-gruppen" data-anker="start.kacheln" aria-label={tt("Nach Art")}>
               {gruppen.map((g) => {
@@ -472,7 +472,7 @@ export default function Lage({
                   </li>);
               })}
             </ul>
-          ) : <p className="sx-leer sx-leer-gut"><StartIcon name="kreishaken" />{tt("Keine offenen Aufgaben.")}</p>}
+          ) : <p className="sx-leer sx-leer-gut"><StartIcon name="kreishaken" />{tt(leerSatz("Keine offenen Aufgaben."))}</p>}
         {entwuerfe && entwuerfe.length ? <EntwuerfeWartend liste={entwuerfe} onGehZu={lageSichtErlaubt(drole, "assistent") ? onGehZu : null} /> : null}
         {/* AUD-D19-G1-014 (04.11.2026) : une règle dont la source s'est tue ne
             disparaît pas de l'accueil — elle se NOMME « nicht gemessen », hors
@@ -491,7 +491,7 @@ export default function Lage({
             {offen !== null ? <span className="sm-chip">{offen}</span> : null}
           </summary>
           <div data-anker="lage.kompass">
-            <Kompass kompass={l.kompass} titel="Kompass" onGehZu={onGehZu ? (v, anker) => onGehZu({ view: v, anker: anker || null }) : null}
+            <Kompass kompass={l.kompass} titel="Kompass" onGehZu={onGehZu ? (v, a, anker) => onGehZu({ view: v, anker: (zwillingEinsAn() ? anker : a) || null, ...reiterZu(v, a && a.regel) }) : null}
               onVertagen={onVertagen} />
           </div>
         </details>

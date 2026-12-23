@@ -1,6 +1,6 @@
 {
  "quelle": "scripts/planspiel-rundgang-1221/referenzen-gen.mjs",
- "datum": "21.12.2026",
+ "datum": "23.12.2026",
  "sektionen": {
   "20.1": {
    "gesamt": 7,
@@ -40,10 +40,14 @@
   "20.6": {
    "gesamt": 31,
    "status": {
-    "vorhanden": 29,
-    "Auszug teilweise": 2
+    "vorhanden": 28,
+    "Auszug teilweise": 3
    },
    "abweichend": [
+    {
+     "id": "N05",
+     "status": "Auszug teilweise"
+    },
     {
      "id": "N08",
      "status": "Auszug teilweise"

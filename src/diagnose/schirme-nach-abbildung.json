@@ -3863,7 +3863,7 @@
   },
   {
    "id": "qm-uebersicht",
-   "titel": "QM-Übersicht — les six espaces du concept, ranges depuis la file unique",
+   "titel": "QM-Übersicht — die sechs Räume des Konzepts, geordnet aus der einen Aufgabenliste",
    "geboren": "2026-10-01",
    "klausel": "286 et 287 (le profil et ses limites), 311 (le telephone), 320 (l assistant)",
    "phase": "QM3",
@@ -3910,7 +3910,7 @@
    "rezepte": [
     {
      "id": "qm-ue-r1",
-     "titel": "Un monde non lu n est pas un monde vide",
+     "titel": "Eine nicht gelesene Welt ist keine leere Welt",
      "gesten": [
       "Ouvrir qm.schirm au premier chargement et relever chaque ancre peinte depuis le premier rendu."
      ],
@@ -3921,18 +3921,18 @@
     },
     {
      "id": "qm-ue-r2",
-     "titel": "Les six espaces du §8, dans l ordre du concept",
+     "titel": "Die sechs Räume aus §8, in der Reihenfolge des Konzepts",
      "gesten": [
-      "Ouvrir qm.schirm avec le profil Qualitatsmanagement, la file lue."
+      "qm.schirm mit dem Profil Qualitätsmanagement öffnen, die Liste ist gelesen."
      ],
      "lesen": [
-      "Six qm.raum, dans l ordre : einsatzbereitschaft, kontrollen, abweichungen, qualifikationen, audits, datenqualitaet.",
-      "Aucune phrase de qm.raum ne porte de chiffre : les comptes vivent dans qm.raum.offen et qm.raum.stumm."
+      "Sechs qm.raum, in dieser Reihenfolge: einsatzbereitschaft, kontrollen, abweichungen, qualifikationen, audits, datenqualitaet.",
+      "Kein Satz in qm.raum nennt eine Zahl: die Zahlen stehen in qm.raum.offen und qm.raum.stumm."
      ]
     },
     {
      "id": "qm-ue-r3",
-     "titel": "Un zero et un inconnu ne se disent pas avec la meme phrase",
+     "titel": "Null und unbekannt stehen nicht im selben Satz",
      "gesten": [
       "Rendre muette une source d un espace (ne pas lire kontrolleOffen), la file lue par ailleurs."
      ],
@@ -3945,7 +3945,7 @@
     },
     {
      "id": "qm-ue-r4",
-     "titel": "Un espace hors de portee du profil se nomme, il ne se tait pas",
+     "titel": "Ein Raum außerhalb des Profils wird genannt, nicht verschwiegen",
      "gesten": [
       "Ouvrir qm.schirm sous chacun des trois profils qui portent l ecran (Qualitatsmanagement, Geschaftsfuhrung, Administrator)."
      ],
@@ -3955,7 +3955,7 @@
     },
     {
      "id": "qm-ue-r5",
-     "titel": "Ce que la file lui montre hors de ses six espaces, et les regles qu aucun espace ne range",
+     "titel": "Was die Liste außerhalb der sechs Räume zeigt, und die Regeln ohne Raum",
      "gesten": [
       "Ouvrir qm.schirm avec une file qui porte un fait hors des six espaces."
      ],
@@ -3966,7 +3966,7 @@
     },
     {
      "id": "qm-ue-r6",
-     "titel": "Un fait ouvert mene a l ecran ou il se traite",
+     "titel": "Eine offene Sache führt zum Bildschirm, auf dem man sie bearbeitet",
      "gesten": [
       "Cliquer qm.fakt.oeffnen sur un fait d un espace."
      ],

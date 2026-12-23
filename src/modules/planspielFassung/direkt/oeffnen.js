@@ -16,14 +16,21 @@ export const REST = 'oeffnen:rest'
 export const WIEDER = 'wieder'
 /** Ce que la page exige pour s'ouvrir (host/protokoll.js#startFehlt), et ce qui rend la ville juste sans la retarder. */
 export const PFLICHT = Object.freeze(['D1', 'D2', 'Z_kern']), DAZU = Object.freeze(['AS', 'SAKRA', 'LEIT', 'BSALT'])
+/** La question d'un métier est sur son premier écran : sa réponse vient avec la ville, pas après les 70 Teile (Quality Manager : une lecture courte et 5 ms de calcul). */
+export const DAZU_PROFIL = Object.freeze({ qm: Object.freeze(['QM']) })
 
 /** Les Teile du premier temps, besoins compris ; [] si l'un des trois blocs n'a pas de livreur. */
-export function ersteTeile(teile, wie = true) {
+export function ersteTeile(teile, wie = true, profil = null) {
   const von = new Map(teile.flatMap((t) => t.liefert.map((w) => [w, t]))), da = new Set()
   const geh = (w) => { const t = von.get(w); if (!t || da.has(t)) return; da.add(t); for (const b of t.braucht || []) geh(b) }
   const pflicht = wie === WIEDER ? ['D1'] : PFLICHT; if (!pflicht.every((w) => von.has(w))) return []
-  for (const w of [...pflicht, ...DAZU]) geh(w)
+  for (const w of [...pflicht, ...DAZU, ...((wie !== WIEDER && DAZU_PROFIL[profil]) || [])]) geh(w)
   return teile.filter((t) => da.has(t))
+}
+/** La ville n'attend pas une réponse de métier lente : ses besoins à elle seule partent à côté (lauf.js#danach) ; une seconde après tout le reste, ils passent au second temps. */
+export function ohneWarten(erste, teile, wie = true) {
+  const stadt = ersteTeile(teile, wie)
+  return erste.map((t) => { if (stadt.includes(t) || t.danach) return t; let p = null; return { ...t, danach: (K, o) => (p = t.rechne(K, o || {})), rechne: (K, o) => p || t.rechne(K, o) } })
 }
 /** Ce que la page doit nommer après le premier temps : [{ was, grund }], chaque mot une fois. `erste` : ce qui a déjà tourné. */
 export function nochOffen(teile, erste, wie = true) {

@@ -17,6 +17,12 @@ import { zuerst as ZUERST, danach as DANACH, hoeren as HOEREN } from "./laden.js
 import { gemerkt, merken } from "./gemerkt.js";
 import "./ablaeufe.css";
 
+import { darfLohnKette } from "../../../lib/lohnRecht1223.js";
+import { lohnKetteAn } from "./lohnSchalter.js";
+import { useLohnMonat } from "./lohnSicht.js";
+import { ansichtenVon } from "../../../lib/roles.js";
+
+const LohnZeile = faul(() => import("./LohnMonat.jsx").then((m) => ({ default: m.LohnZeile }))), LohnDetail = faul(() => import("./LohnMonat.jsx").then((m) => ({ default: m.LohnDetail })));
 const KetteJa = faul(() => import("./KetteJa.jsx"));
 const SEITE = 20, VORN = 5;
 const uhrzeit = (ms) => new Date(ms).toLocaleTimeString("de-DE", { timeZone: "Europe/Berlin", hour: "2-digit", minute: "2-digit" });
@@ -184,6 +190,8 @@ export default function Ablaeufe({ heute: heuteVorgabe = null, profil = null, ic
   useEffect(() => { if (quellen || !frisch || !frisch.gelesen || (q && q.alt)) return undefined; const t = setTimeout(() => merken({ sicht: frisch, ich, profil, heute }), 300); return () => clearTimeout(t); }, [quellen, frisch, q, ich, profil, heute]);
   // après un oui, la chaîne avance ou se termine : les étapes suivent, la carte du oui reste avec son résultat et son « Rückgängig » jusqu'à ce qu'on la ferme
   const [ja, setJa] = useState(null), e = (offen && s ? s.eintraege.find((x) => x.id === offen) || null : null) || (ja && ja.nein ? beendet(ja) : ja);
+  // le mois de paie (zwilling:lohn_kette_1223) : une ligne à part, pour qui a l'écran Lohn dans son menu ; il passe après la liste
+  const lohnAn = !einzeln && !quellen && lohnKetteAn() && darfLohnKette(profil), lohn = useLohnMonat(profil, { an: lohnAn, bereit: !!(s && s.gelesen) }), lohnAuf = lohnAn && offen === "lohn" && !!lohn.kette;
   const nachOben = () => zumAnfang(wurzel.current);
   const oeffnen = (id) => { setJa(null); setOffen(id); setMeldung(null); nachOben(); };
   const tun = async (fn, ok) => {
@@ -213,17 +221,18 @@ export default function Ablaeufe({ heute: heuteVorgabe = null, profil = null, ic
   const wechsel = (a) => { setJa(null); setAnsicht(a); setOffen(null); setEiner(null); };
   return (
     <div ref={wurzel} className="abn-rahmen"><Zn className="zn abn" aria-label={tt("Abläufe")} data-anker="abn">
-      {!e && !einer && !einzeln ? <nav className="abn-wahl" aria-label={tt("Ansicht")}>
+      {!e && !einer && !einzeln && !lohnAuf ? <nav className="abn-wahl" aria-label={tt("Ansicht")}>
         {[["laufend", s && s.gelesen ? `${tt("Laufend")} (${s.zahl})` : tt("Laufend")], ["katalog", tt("Katalog")], ...(weiteres ? [["mehr", tt("Vorschläge")]] : []), ...(neuer ? [["neu", "+ " + tt("Neu")]] : [])].map(([k, t]) => <button key={k} type="button" aria-label={k === "neu" ? tt("Neuer Ablauf") : undefined} aria-pressed={ansicht === k} data-ansicht={k} onClick={() => wechsel(k)}>{t}</button>)}
       </nav> : null}
       {meldung ? <p className="abn-meldung" data-fehler={meldung.fehler ? "" : undefined} role={meldung.fehler ? "alert" : "status"}>{meldung.text}</p> : null}
-      {ansicht === "katalog" ? <Katalog je={je} onOeffnen={(id) => { setAnsicht("laufend"); setEiner(null); oeffnen(id); }} einer={einer} setEiner={(id) => { setEiner(id); nachOben(); }} /> : ansicht === "mehr" || ansicht === "neu" ? null : e
+      {ansicht === "katalog" ? <Katalog je={je} onOeffnen={(id) => { setAnsicht("laufend"); setEiner(null); oeffnen(id); }} einer={einer} setEiner={(id) => { setEiner(id); nachOben(); }} /> : ansicht === "mehr" || ansicht === "neu" ? null : lohnAuf ? <LohnDetail z={lohn} zurueck="Laufend" onZurueck={() => oeffnen(null)} oeffneSchirm={oeffneSchirm} darfSehen={(v) => (ansichtenVon(profil) || []).includes(v)} /> : e
         ? <Detail key={e.id} e={e} ja={ja ? <KetteJa kette={ja.hand} nein={ja.nein} porten={handPorten} onFertig={() => { holen(); }} onZu={() => setJa(null)} /> : null} mein={meinSchritt(q, e.id, e.nr, ich)} onErledigt={(m, weiter) => tun((g) => g.weitergeben({ aufgabeId: m.aufgabeId, ich, heute, mitWeitergabe: weiter }), (r) => (weiter && r.weitergegeben ? "Erledigt und weitergegeben." : "Als erledigt gemeldet."))} laeuft={laeuft || alt} darf={darf} zurueck={einzeln ? "Zurück" : "Alle laufenden Abläufe"} onZurueck={() => { setJa(null); return einzeln && onSchliessen ? onSchliessen() : setOffen(null); }} onKatalog={(id) => { setAnsicht("katalog"); setEiner(id); nachOben(); }}
           onGeste={geste} onAbbrechen={(x, grund) => x.kette ? (alt ? undefined : (setMeldung(null), setOffen(x.id), setJa({ ...x, nein: grund }), nachOben())) : tun((g) => g.abbrechen({ ketteId: x.id, grund, ich }), "Ablauf abgebrochen.")} />
         : einzeln ? <><Knopf art="text" data-geste="abn-zurueck" onClick={() => (onSchliessen ? onSchliessen() : undefined)}>‹ {tt("Zurück")}</Knopf><p className="abn-kasten" role="status">{tt(!s ? "Wird gelesen …" : s.gelesen ? "Dieser Ablauf läuft nicht mehr." : "Dieser Ablauf ist nicht gelesen.")}</p></>
         : <>
           {!s ? <p className="abn-kasten" role="status">{tt("Wird gelesen …")}</p> : null}
           {s && !s.gelesen ? hinweis : null}
+          {lohnAn && s && s.gelesen && (lohn.kette || lohn.laedt || lohn.fehler) ? <ul className="abn-liste" data-anker="abn.lohn-monat"><LohnZeile z={lohn} onOeffnen={() => oeffnen("lohn")} /></ul> : null}
           {s && s.gelesen && s.zahl ? <div className="abn-reihe" role="group" aria-label={tt("Auswahl")}>{FILTER.map(([k, t, n]) => <Knopf key={k} aria-pressed={filter === k} data-filter={k} onClick={() => { setFilter(k); setAlle(false); }}>{tt(t)} ({n})</Knopf>)}</div> : null}
           {s && s.gelesen && !liste.length ? <p className="abn-kasten">{tt(!s.zahl ? "Gerade läuft kein Ablauf." : filter === "mir" ? "Bei dir liegt gerade kein Schritt." : "Nichts hängt. Alle Abläufe laufen.")}</p> : null}
           {GRUPPEN.map(([k, titel]) => { const l = sicht.filter((x) => x.k === k), n = zeilen.filter((x) => x.k === k).reduce((a, z) => a + (z.e ? 1 : z.liste.length), 0), P = { laeuft, alt, onOeffnen: oeffnen, onGeste: geste }; return l.length ? <ZnAbschnitt key={k} titel={`${tt(titel)} (${n})`} data-gruppe={k}><ul className="abn-liste">{l.map((z) => (z.e ? <Zeile key={z.e.id} e={z.e} erste={z === erste} {...P} /> : <Buendel key={z.key} b={z} {...P} />))}</ul></ZnAbschnitt> : null; })}

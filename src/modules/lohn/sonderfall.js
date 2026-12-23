@@ -25,6 +25,7 @@ import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
 import { torWache } from "../../lib/torwache.js";
 import { logEreignis, verlaufAkteur } from "../../lib/verlauf.js";
 import { clean } from "../../lib/format.js";
+import { berlinDatum } from "../../lib/dates.js";
 import { abschlussRepository } from "../abschluss/repository.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import { MINDEST_PFLICHT_AB } from "../../lib/lohn.js";
@@ -101,7 +102,7 @@ const _roh = {
         await notificationsRepository.sende({ an: "ma:" + maId, typ: "lohn_sonderfall",
           prioritaet: "info", id: `lohn-sonderfall:${key}`,
           titel: tt("Sonderfall Lohn"),
-          text: `${tag}: ${tt("Tag ohne 8-Stunden-Aufstockung (Sonderfall)")} — ${eintrag.grund}`,
+          text: `${berlinDatum(tag)}: ${tt("Tag ohne 8-Stunden-Aufstockung (Sonderfall)")} — ${eintrag.grund}`,
           ziel: { tab: "stunden" } });
       } catch { /* la cloche ne défait pas une écriture déjà vraie */ }
     }

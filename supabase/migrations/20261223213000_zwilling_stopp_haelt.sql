@@ -14,8 +14,7 @@
 do $z5$
 declare r record;
 begin
-  for r in select * from (values ('public.vernetzung_tick()', 'd28697f8b2d4f6a0126416314c3072db', 'da646351e488adc5c8a27eb13200143c'), ('public.zwilling_auftrag_nein(uuid,text)', '624fbd6266ac051f5fca9b65b6e49079', 'cd6d57c64fd6d0d5295f8837d923a47e'),
-                                 ('public.zwilling_bereich_stopp_aufheben(text,text)', 'a354cd3d22546fcd151f71f948f45b52', '6dac4ff5f8a92ccf53495c3fdd9c9df3')) x(f, alt, neu) loop
+  for r in select * from (values ('public.vernetzung_tick()', 'd28697f8b2d4f6a0126416314c3072db', 'da646351e488adc5c8a27eb13200143c'), ('public.zwilling_auftrag_nein(uuid,text)', '624fbd6266ac051f5fca9b65b6e49079', 'cd6d57c64fd6d0d5295f8837d923a47e')) x(f, alt, neu) loop
     if (select md5(p.prosrc) from pg_proc p where p.oid = to_regprocedure(r.f)) is distinct from r.alt and (select md5(p.prosrc) from pg_proc p where p.oid = to_regprocedure(r.f)) is distinct from r.neu then
       raise exception '20261223213000 : % porte un corps inconnu — rien n''est écrit', r.f using errcode = '55000';
     end if;
@@ -93,34 +92,23 @@ begin
 end;
 $z5fn$;
 
-CREATE OR REPLACE FUNCTION public.zwilling_bereich_stopp_aufheben(p_domaene text, p_grund text DEFAULT NULL::text)
- RETURNS jsonb
- LANGUAGE plpgsql
- SECURITY DEFINER
- SET search_path TO ''
-AS $z5fn$
+-- ④ deux lignes de plus dans le corps d'AUJOURD'HUI (24.12.2026) : 20261223661000 y a ajouté la garde du Leitwerk ; elle reste. Sur le corps d'hier, le résultat est le même au caractère.
+do $z5$
 declare
-  ich uuid;
-  d text := btrim(coalesce(p_domaene, ''));
-  g text := nullif(btrim(coalesce(p_grund, '')), '');
-  v_n int;
-begin
-  if not public.zwilling_bereich_stopp_an() then raise exception 'Stopp je Bereich ist aus' using errcode = '55000'; end if;
-  ich := public.zwilling_regler_garde();
-  if public.zwilling_regler_leitung(ich) is distinct from 'chefin' then
-    raise exception 'Nur die Geschäftsführung startet einen Bereich wieder' using errcode = '42501';
-  end if;
-  if d in ('lohn', 'paie') then raise exception 'Lohn bleibt beim Menschen' using errcode = '0A000'; end if;
-  if d not in ('verw', 'plan', 'terrain', 'res', 'komm', 'netz', 'geld', 'ln', 'projekte', 'notation') then raise exception 'Unbekannter Bereich' using errcode = '22023'; end if;
-  if g is not null and char_length(g) > 300 then raise exception 'Grund zu lang (höchstens 300 Zeichen)' using errcode = '22023'; end if;
-  if public.zwilling_schirm_an() then perform public.zwilling_stopp_halten(); end if;   -- Z5 1223 : l'heure du Stopp est notée avant qu'il disparaisse
+  v_def text := pg_get_functiondef('public.zwilling_bereich_stopp_aufheben(text,text)'::regprocedure);
+  v_von text := $r$  delete from public.zwilling_bereich_stopp s where s.domaene = d;
+  get diagnostics v_n = row_count;
+$r$;
+  v_nach text := $r$  if public.zwilling_schirm_an() then perform public.zwilling_stopp_halten(); end if;   -- Z5 1223 : l'heure du Stopp est notée avant qu'il disparaisse
   delete from public.zwilling_bereich_stopp s where s.domaene = d;
   get diagnostics v_n = row_count;
   if public.zwilling_schirm_an() then perform public.zwilling_stopp_halten(); end if;   -- Z5 1223 : chaque ordre reprend avec le délai qui lui restait
-  if v_n > 0 then
-    insert into public.zwilling_regler_verlauf (art, ziel, vorher, nachher, grund, von, von_profil)
-    values ('autonomie', 'stopp:' || d, jsonb_build_object('gestoppt', true), jsonb_build_object('gestoppt', false), g, ich, 'chefin');
+$r$;
+begin
+  if position('zwilling_stopp_halten' in v_def) > 0 then return; end if;   -- déjà ainsi
+  if (length(v_def) - length(replace(v_def, v_von, ''))) / length(v_von) <> 1 then
+    raise exception '20261223213000 : public.zwilling_bereich_stopp_aufheben(text,text) porte un corps inconnu — rien n''est écrit' using errcode = '55000';
   end if;
-  return jsonb_build_object('bereich', d, 'gestoppt', false, 'neu', v_n > 0);
-end;
-$z5fn$;
+  execute replace(v_def, v_von, v_nach);
+end
+$z5$;

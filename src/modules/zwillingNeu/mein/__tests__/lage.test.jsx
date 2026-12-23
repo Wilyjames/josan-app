@@ -24,8 +24,8 @@ describe("die Lage in einem Satz", () => {
     const h = bild(); expect([...h.matchAll(/data-stufe="(\w+)"[^>]*><b>(\d+)/g)].map((m) => `${m[1]} ${m[2]}`)).toEqual(["jetzt 1", "heute 2", "woche 2", "spaeter 2"]); expect(h).toContain("(7)"); expect(h.indexOf("zn.dringlichkeit")).toBeGreaterThan(h.indexOf("zn.jetzt")); expect(h.match(/data-art="haupt"/g).length).toBe(1);
     expect(bild({ laedt: ["Aufgaben"] })).not.toContain("zn-stufe"); expect(bild({ vorlaeufig: true })).not.toContain("brauchen dich");
   });
-  it("Lohn : eine Zahl, kein Name, kein Betrag ; ohne Angabe steht nichts da", () => { expect(bild({}, { lohn: { was: "Dezember 2029: 3 schwere Punkte verhindern den Abschluss", unter: "x", geste: "Punkte ansehen", ziel: { pfad: "/lohnauto" }, punkte: 3 } })).toContain('data-lohn="3"'); expect(bild()).not.toContain("zn.lohn");
-    const h = bild({}, { lohn: { was: "x", unter: "y", eigen: true } }); expect(h.indexOf("zn.lohn")).toBeLessThan(h.indexOf("zn.jetzt")); expect(lageVon([K[6]], H, { sonst: true }).satz).toContain("Sonst ist dir nichts zugeteilt."); });
+  it("Lohn : eine Zahl, kein Name, kein Betrag ; ohne Angabe steht nichts da", () => { expect(bild({}, { lohnStand: { was: "Dezember 2029: 3 schwere Punkte verhindern den Abschluss", unter: "x", geste: "Punkte ansehen", ziel: { pfad: "/lohnauto" }, punkte: 3 } })).toContain('data-lohn="3"'); expect(bild()).not.toContain("zn.lohn");
+    const h = bild({}, { lohnStand: { was: "x", unter: "y", eigen: true } }); expect(h.indexOf("zn.lohn")).toBeLessThan(h.indexOf("zn.jetzt")); expect(lageVon([K[6]], H, { sonst: true }).satz).toContain("Sonst ist dir nichts zugeteilt."); });
 });
 describe("das Band « Zwilling · Lohn »", () => {
   const band = (view, lohn) => bandStand({ profil: "lohn", view, welt: {}, ansichten: ["lohn", "lohnauto"], faelle: [], lohn });

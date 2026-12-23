@@ -18,6 +18,10 @@ export function ohneKetteCss(html) {
   }
   return s;
 }
+/** LAGE KLAR : la liste fermée de fixtures/lage-klar-1223-paare.json, chaque paire trouvée EXACTEMENT une fois, sinon rouge. */
+export function ohneLageKlar(html, paare) {
+  return paare.reduce((s, [neu, alt], i) => { if (s.split(neu).length !== 2) throw new Error(`NON PROUVÉ : LAGE KLAR, paire ${i + 1} trouvée ${s.split(neu).length - 1} fois`); return s.replace(neu, () => alt); }, html);
+}
 
 // f991cd1fe5b (23.12.2026, sans clé) : trois longueurs de repli de BilanzSchluss.jsx écrites en rem au lieu de px (1rem = 16px, .75rem = 12px, .5rem = 8px) : même dessin.
 // LISTE FERMÉE [aujourd'hui, avant], chacune trouvée au plus une fois.
