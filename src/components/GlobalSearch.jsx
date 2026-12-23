@@ -61,7 +61,7 @@ export default function GlobalSearch({ data, antraege = [], rechnreg = null, fin
   const akten = aktenQ.data === undefined ? null : aktenQ.data;
   const dokumente = dokQ.data === undefined ? null : dokQ.data;
   const fund = useMemo(
-    () => { const quellen = { sd, weeks, material, antraege, rechnreg, fin, allow, akten, dokumente, schirme, entscheidungen, papierkorbLesbar, drole, mitarbeiterId, uebersetze: tt }, treffer = sucheAlles(q, quellen); return (!treffer.length && q.trim().length >= MIN_ZEICHEN && tippfehlerAn() && sucheNah(q, quellen)) || { treffer }; },   // A6 23.12, clé suche:tippfehler_1223 (AUS : la recherche d'avant)
+    () => { const suche = (q) => sucheAlles(q, { sd, weeks, material, antraege, rechnreg, fin, allow, akten, dokumente, schirme, entscheidungen, papierkorbLesbar, drole, mitarbeiterId, uebersetze: tt }), treffer = suche(q); return (!treffer.length && q.trim().length >= MIN_ZEICHEN && tippfehlerAn() && sucheNah(q, { sd, weeks, material, schirme, uebersetze: tt }, suche)) || { treffer }; },   // A6 23.12, clé suche:tippfehler_1223 (AUS : la recherche d'avant)
     [q, sd, weeks, antraege, rechnreg, fin, allow, material, akten, dokumente, schirme, entscheidungen, papierkorbLesbar, drole, mitarbeiterId],
   ); const results = fund.treffer;
 

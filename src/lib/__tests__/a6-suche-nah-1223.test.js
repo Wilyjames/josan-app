@@ -1,7 +1,8 @@
 // A6 · 23.12.2026 — la loupe et la faute de frappe (clé suche:tippfehler_1223). Données inventées.
 import { describe, it, expect } from "vitest";
 import { sucheAlles } from "../globalSuche.js";
-import { sucheNah, abstand, tippfehlerAn } from "../sucheNah.js";
+import { sucheNah as nah, abstand, tippfehlerAn } from "../sucheNah.js";
+const sucheNah = (q, w) => nah(q, w, (wort) => sucheAlles(wort, w));
 
 const Q = { allow: ["plan"], sd: { mitarbeiter: [{ id: "m1", name: "Anna Mustermann", funktion: "SAS", tel: "0100 200300" }, { id: "m2", name: "Bertil Beispiel" }] },
   weeks: [{ tag: "KW 01", blocks: [{ titles: ["Musterstadt Gleis"], addr: "Weg 1", days: [{ anr: "A-12345" }] }] }], material: { inventar: [], bewegungen: [] } };

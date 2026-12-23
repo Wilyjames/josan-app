@@ -12,7 +12,7 @@
 //  Fiche : docs/schalter/suche-tippfehler-1223.md.
 // ============================================================
 import { schalterAn } from "../data/backendFlag.js";
-import { sucheAlles, baustellenIndex } from "./globalSuche.js";
+import { baustellenIndex } from "./globalSuche.js";
 
 export const TIPPFEHLER_SCHALTER = "suche:tippfehler_1223";
 export const tippfehlerAn = () => { try { return schalterAn(TIPPFEHLER_SCHALTER); } catch { return false; } };
@@ -49,8 +49,9 @@ function woerter(quellen) {
   return m;
 }
 
-/** → { wort, treffer } ou null. À appeler quand `sucheAlles(q)` est vide. */
-export function sucheNah(q, quellen = {}) {
+/** → { wort, treffer } ou null. À appeler quand la loupe n'a rien trouvé. `suche(wort)` = la recherche de l'appelant, avec ses
+ *  sources et ses droits : ce module n'ouvre aucun second chemin vers les données (P040-02). */
+export function sucheNah(q, quellen = {}, suche = () => []) {
   const teile = String(q || "").trim().split(/\s+/).filter(Boolean);
   if (!teile.length || teile.length > 4) return null;
   const vorrat = woerter(quellen || {});
@@ -75,7 +76,7 @@ export function sucheNah(q, quellen = {}) {
     // deux mots justes dans l'autre ordre (« Mustermann Anna ») : on essaie aussi l'ordre inverse
     for (const f of k.length > 1 ? [k, [...k].reverse()] : [k]) {
       if (!geaendert && f === k) continue;
-      const wort = f.join(" "), treffer = sucheAlles(wort, quellen);
+      const wort = f.join(" "), treffer = suche(wort);
       if (treffer.length) return { wort, treffer };
     }
   }
