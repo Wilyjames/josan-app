@@ -96,8 +96,9 @@ function offenesZiel(e, profil, vertretung, satz = true) {
  *  et la feuille nomme qui le fait. Une panne va aussi à l'Einsatzleitung et à la Fahrgemeinschaft pour LEUR part : leur bouton ouvre l'écran où elles agissent. Aucun droit n'est élargi. */
 const FUHRPARK_SCHIRM = /^(?:fuhrpark|fz[a-z]+)$/;
 function fuhrparkBei(e, profil, satz = true) {
-  const rechte = schreibRechteAktuell(); if (!e.ziel || !FUHRPARK_SCHIRM.test(s(e.ziel.view)) || !istProfil(profil) || !ansichtenVon(profil).includes(e.ziel.view) || darfFuhrparkSchreiben(profil, rechte)) return null;
+  const rechte = schreibRechteAktuell(); if (!e.ziel || !(e.regel === "panne" || FUHRPARK_SCHIRM.test(s(e.ziel.view))) || !istProfil(profil) || darfFuhrparkSchreiben(profil, rechte)) return null;
   const eigen = e.regel !== "panne" ? null : profil === "fahrgemeinschaft" ? ["fahrgemeinschaft", "Fahrt prüfen", "Du prüfst, wer jetzt mit wem fährt."] : darfSchreiben("plan", profil, rechte) && ansichtenVon(profil).includes("plan") ? ["plan", "Schicht prüfen", "Du prüfst, ob das Team trotzdem zur Baustelle kommt."] : null;
+  if (!eigen && !ansichtenVon(profil).includes(e.ziel.view)) return null;   // pas même à voir : offenesZiel le dit
   if (!eigen) return { geste: "Ansehen", ...(satz ? { warumDu: "Das macht der Fuhrpark. Du kannst es nur ansehen." } : {}) };
   return { ziel: { view: eigen[0], anker: null, reiter: null, pfad: `/${eigen[0]}` }, geste: eigen[1], ...(satz ? { warumDu: `Um das Fahrzeug kümmert sich der Fuhrpark. ${eigen[2]}` } : {}) };
 }
