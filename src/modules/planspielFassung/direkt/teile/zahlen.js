@@ -9,12 +9,13 @@ export const teil = {
   tabellen: ['plan_wochen', 'schichten', 'schicht_zeilen', 'schicht_bestaetigungen', 'app_state', 'kv_zeilen', 'projekte'],
   async rechne(K) {
     const [W, IX, EI, WL, EF, LO] = await Promise.all([import('../../../../lib/woche.js'), import('../../../planspiel1215/host/plan1222/simkern/index.js'),
-      import('../../../planspiel1215/host/plan1222/simkern/eingang.js'), import('../../../planspiel1215/host/innenFinanzenLesen1220.js'), import('../../../../lib/einFenster1222.js'), import('../../../../lib/lohn.js')])
-    const L0 = K.Q && K.Q.leitstand, woche = L0 && (L0.weeks || []).find((w) => EF.montagDer(w) === K.montag)
+      import('../../../planspiel1215/host/plan1222/simkern/eingang.js'), import('../../../planspiel1215/host/innenFinanzenLesen1220.js'), import('../../../../lib/einFenster1222.js'), import('../../../../lib/lohn.js')]), { betraegeSicht } = await import('../../../planspiel1215/host/wirtschaftGeld1222.js')
+    const L0 = K.Q && K.Q.leitstand, wochen = (L0 && L0.weeks) || [], woche = wochen.find((w) => EF.montagDer(w) === K.montag)
     // seul le statut de la Schicht dit si elle est à faire ; un constat encore ouvert ne l'efface pas
     const nicht = [], zaehlt = (e) => LO.statusWirkung(e.status).zaehlt === true
     let einsaetze = null, durch = null, bestaetigt = null, belegt = null
-    if (!woche) nicht.push('Wochenplan')
+    // plan lu, mais aucune feuille pour cette semaine : un vrai 0 ; aucune semaine du tout : pas lu
+    if (!woche) { if (wochen.length) { einsaetze = []; durch = bestaetigt = () => null; belegt = () => null } else nicht.push('Wochenplan') }
     else {
       einsaetze = W.weekEinsaetze(woche)
       if (W.bestaetigungsTorLesen()) bestaetigt = (e) => W.bestaetigungsStand({ ...e, monday: woche.monday }); else nicht.push('Zusagen')
@@ -24,12 +25,13 @@ export const teil = {
     const jetzt = Math.floor(K.jetzt / 60000), r = IX.rechnen(EI.eingangAusApp({ jetzt: K.jetzt }), [], { umfang: 'alle', anzahl: 1 })
     if (!r.gelesen) nicht.push('Lage')
     const vergangenOffen = r.gelesen ? r.woche.filter((s) => s.segment.bis <= jetzt).reduce((n, s) => n + s.minutenOffen, 0) : null
-    let rechnungen
-    try { const g = await WL.JE_FINANZEN_1220.rechnreg(); rechnungen = (g && g.rows) || null } catch { rechnungen = null }
-    const geld = geldAus({ rechnungen, projekte: L0 && L0.projekte })
-    if (geld.erloese == null) nicht.push('Rechnungen')
-    if (geld.vertraege == null) nicht.push('Projekte')
-    return { ZAHLEN: { gelesen: K.jetzt, nichtGelesen: nicht, rechnungen: geld.rechnungen, werte: zahlenApp({ einsaetze, zaehlt, bestaetigt, durch, belegt, lage: r.gelesen ? r.lage.vorher : null, vergangenOffen, geld }),
+    // le droit de voir les montants est celui de l'app ; sans lui, rien n'est même lu ici
+    const darf = betraegeSicht(K.profil).darf === true; let rechnungen = null
+    if (darf) try { const g = await WL.JE_FINANZEN_1220.rechnreg(); rechnungen = (g && g.rows) || null } catch { rechnungen = null }
+    const geld = darf ? geldAus({ rechnungen, projekte: L0 && L0.projekte }) : { rechnungen: null, erloese: null, vertraege: null }
+    if (darf && geld.erloese == null) nicht.push('Rechnungen')
+    if (darf && geld.vertraege == null) nicht.push('Projekte')
+    return { ZAHLEN: { gelesen: K.jetzt, nichtGelesen: nicht, gesperrt: darf ? [] : ['geld.vertraege', 'geld.erloese'], rechnungen: geld.rechnungen, werte: zahlenApp({ einsaetze, zaehlt, bestaetigt, durch, belegt, lage: r.gelesen ? r.lage.vorher : null, vergangenOffen, geld }),
       plan: r.gelesen && einsaetze ? lageGegenPlan(schichtenAus(einsaetze, { zaehlt }), r.woche) : null } }
   },
 }
