@@ -32,6 +32,7 @@ import { entscheidungRang, zielFuer, ENTSCHEIDUNG_ANKER, reiterFuer, regelVon } 
 import { aufschubFuer } from "../../../lib/kompass.js";
 import { ansichtenVon, darfFuhrparkSchreiben, darfSchreiben, DROLE_LABEL, istProfil, profileMitAnsicht, schreibRechteAktuell } from "../../../lib/roles.js";
 import { isoWeek, isoJahr } from "../../../lib/dates.js";
+import { allesFehlt, istNachweis, nachweisFall, nachweisZeile } from "./nachweisZeile.js";
 import { schichtKetteAusSchluessel } from "../../zwillingZustand/objektSchluessel1213.js";
 import { kurzHash } from "../../zwillingZustand/kurzHash.js";
 import { GESCHUETZT } from "../../zwillingZustand/zustand.js";
@@ -41,7 +42,6 @@ import { istLohn, lohnVon, offeneVon, wieViel } from "../../planspielFassung/dir
 import { istLeitung } from "../../planspiel1215/host/plan1222/profile/istLeitung.js";
 import { ablaufWort, EIGENER_TEXT, LEERE_URSACHE, SORTE, SORTE_BEI, VORWARNUNG, kurzText, lvSatz, ohneTag, wortVon, wortZu } from "./worte.js";
 import { kurzSatz } from "../entscheidung/worte.js";
-import { darfMedizin, geheim, MARKE, NACHWEIS_REGELN } from "./nachweisName.js";
 import { mitarbeiterListe } from "./listeMitarbeiter.js";
 import { berlinInstant, berlinJetzt, bisText, deTag, isoTag, tagePlus, tagWort, vorbei, wannText } from "./zeit.js";
 
@@ -131,27 +131,23 @@ function schrittVon(f, profil, dran, nenne) {
   const id = s(f.id).toLowerCase(), v = L(dran && dran.vorgaenge).find((x) => x && s(x.id) && id.startsWith(`netz:${s(x.id).toLowerCase()}#`)) || null, bei = v ? s(v.dran) || null : null, mein = bei === profil;
   return { dran: bei ? (mein ? profil : bei) : null, wo: v && v.rolle === "lohn" ? null : nenne, warumDu: !bei ? "Wer dran ist: nicht gelesen." : warumDu(profil, { fuer: mein ? v.fuer : null, traeger: bei }), folge: !bei ? "Der Ablauf geht nicht weiter." : mein ? wortVon("kette_schritt_wartet").folge : `Der Ablauf wartet auf ${nameVon(bei)}.`, meins: bei ? mein : null };
 }
-/** Le nom du Nachweis peut être un type de visite médicale (./nachweisName.js) : sans le droit, les noms douteux ne sortent pas et la carte garde « ein Pflicht-Nachweis ». */
-const dokumentVon = (f, sache, profil) => { const n = NACHWEIS_REGELN.includes(sache) ? s(L(f.objekte)[0]) : ""; return !n || n === s(f.person) || (geheim(n) && !darfMedizin(profil)) ? "" : n === MARKE ? "Medizinischer Nachweis" : n; };
-/** « Nachweis fehlt: X », « Abgelaufen: X » : le mot suit l'état que la source rapporte. */
-const nachweisKurz = (sache, stand, dok) => `${/abgelaufen/i.test(stand) ? "Abgelaufen" : /unbekannt/i.test(stand) ? "Gültigkeit unklar" : sache === "pflicht_vor_einsatz" || /fehlt/i.test(stand) ? "Nachweis fehlt" : "Läuft ab"}: ${dok}`;
 function ausFakt(f, profil, vertretung, heute, jetzt, dran) {
   // un préavis parle avec les mots de la chose dont l'échéance approche ; il garde sa règle, son numéro et son compte
   const vor = f.regel === VORWARNUNG && f.quelle && f.quelle.regel ? f.quelle.regel : null, sache = vor || f.regel;
   const w = wortZu(f, sache), r = regelVon(sache), schutz = SCHUTZ.has(sache) || istLohn(sache), n = wieViel(f), netz = f.regel === "kette_schritt_wartet", impakt = f.impakt || (r && r.impakt) || EREIGNIS_IMPAKT[sache] || null, fahrt = !ohneAbfahrt(impakt);
   const tag = isoTag(f.beginn) || isoTag(f.tag), frist = isoTag(f.frist), rang = rangVon({ ...f, impakt }, heute, jetzt) + (f.regel === "ausfall" ? 1 : 0);   // à poids égal, une Schicht vide passe devant une signature
   const traeger = r && r.besitzer ? r.besitzer : null, fuer = traeger && traeger !== profil && vertretung && vertretung[traeger] === profil ? traeger : null;
-  const titelRoh = vor ? s(f.text).replace(/^Frist (heute|morgen): /, "") : s(f.text), titel = kurzText(titelRoh), lv = sache === "lv_waechter" && !schutz ? lvSatz(titelRoh) : null, was = lv ? lv.was : !schutz && EIGENER_TEXT.has(sache) && titel ? titel : n > 1 && w.was ? `${w.thema}: ${n}` : ablaufWort(sache, isoTag(f.frist), heute) || w.was || titel;
+  const titelRoh = vor ? s(f.text).replace(/^Frist (heute|morgen): /, "") : s(f.text), titel = kurzText(titelRoh), nw = istNachweis(sache) ? nachweisZeile(f, sache, profil, { heute, frist: isoTag(f.frist), n }) : null, lv = sache === "lv_waechter" && !schutz ? lvSatz(titelRoh) : null, was = lv ? lv.was : nw && nw.was ? nw.was : !schutz && EIGENER_TEXT.has(sache) && titel ? titel : n > 1 && w.was ? `${w.thema}: ${n}` : ablaufWort(sache, isoTag(f.frist), heute) || w.was || titel;
   const schritt = netz ? schrittVon(f, profil, dran, ohneSchritt(f.ursache) || null) : null;
   return {
     id: s(f.id), art: netz ? "ablauf" : f.regel === "aufgabe_ueberfaellig" || f.regel === "aufgabe_blockiert" ? "aufgabe" : "meldung",
-    was, wo: schutz ? null : (lv && lv.wo) || s(f.baustelle) || s(f.person) || L(NACHWEIS_REGELN.includes(sache) ? [dokumentVon(f, sache, profil)] : f.objekte).slice(0, 2).map(s).filter(Boolean).join(", ") || null, wann: wannText(f.beginn, f.tag),
-    warumDu: warumDu(profil, { fuer, traeger }), folge: w.folge, bis: frist ? bisText(frist, heute) : fahrt && tag && tag >= heute ? bisText(f.beginn || f.tag, heute) : null,
+    was, wo: schutz ? null : (lv && lv.wo) || s(f.baustelle) || s(f.person) || L(nw ? nw.objekte : f.objekte).slice(0, 2).map(s).filter(Boolean).join(", ") || null, wann: wannText(f.beginn, f.tag),
+    warumDu: warumDu(profil, { fuer, traeger }), folge: (nw && nw.folge) || w.folge, bis: frist ? bisText(frist, heute) : fahrt && tag && tag >= heute ? bisText(f.beginn || f.tag, heute) : null,
     dringend: f.schwere === "rot" || (!!frist && frist < heute) || (fahrt && !!tag && tag >= heute && tag <= tagePlus(heute, 1)), ziel: zielVon(vor ? { ...f, regel: vor } : f, profil), quelle: "Lage",
     geste: (lv && lv.geste) || w.geste, regel: f.regel, schwere: f.schwere || "info", anzahl: n, rang, ids: [s(f.id)], person: schutz ? null : s(f.person) || null, tag: tag || frist || null, warum: schutz ? null : (LEERE_URSACHE.test(s(f.ursache)) ? null : s(f.ursache)) || (r && r.ursache) || null, fall: null, such: suchVon(sache, vor ? f.quelle.id : f.id), vor: vor ? f.quelle.id : null, meins: EIGENER_TEXT.has(f.regel) || !traeger || traeger === profil || !!fuer,
     dran: fuer || !traeger ? profil : traeger, seit: frist && frist < heute ? frist : null, seitUm: s(f.beleg && f.beleg.zeit) || null,   // pour les sept réponses (./info.js)
     spaeter: [{ id: s(f.id), stand: f.stand ?? null, anzahl: f.anzahl ?? null, schwere: f.schwere ?? null }],
-    ...(n < 2 && dokumentVon(f, sache, profil) ? { kurz: nachweisKurz(sache, s(f.stand), dokumentVon(f, sache, profil)), dokument: dokumentVon(f, sache, profil) } : {}),   // 65 lignes « Vor dem Einsatz fehlt ein Pflicht-Nachweis » : le nom du Nachweis les distingue
+    ...(nw ? nw.mehr : {}),   // 65 lignes « Vor dem Einsatz fehlt ein Pflicht-Nachweis » : la personne et le nom du Nachweis les distinguent
     ...(schritt || {}),
   };
 }
@@ -174,7 +170,7 @@ function ausFall(x, profil, q, heute, jetzt) {
     dringend: x.zustand === "blockiert" || (!ohneAbfahrt(impakt) && !!tag && tag <= tagePlus(heute, 1)), ziel: antrag && !hier ? zielVon({ regel: "abwesenheit_offen", ziel: null }, profil) : geste ? geste.z : zielVon({ regel, ziel: null }, profil), quelle: "Planspiel",
     geste: geste ? s(geste.g.name) : w.geste, regel: regel || s(x.sorteId) || s(x.sorte), schwere, anzahl: 1, rang, ids: [s(x.id)], person: lohn ? null : s(x.person) || null, tag, warum: lohn ? null : s(x.was) || s(x.ursache) || null,
     fall: lohn ? null : { stunden: x.stunden ?? null, stundenText: x.stundenText || null, optionen: L(x.optionen).length, weitere: x.weitere || null, leute }, such: antrag ? [`antrag:${antrag}`] : [], dran: q || !x.zustaendig ? profil : x.zustaendig, meins: true, spaeter: [{ id: s(x.id), stand: x.zustand ?? null, anzahl: null, schwere }],
-    lage: lohn ? null : lageAus(x.lage),
+    lage: lohn ? null : lageAus(x.lage), ...(lohn ? {} : nachweisFall(x, regel)),
   };
 }
 
@@ -214,7 +210,7 @@ function fremdesZusammen(liste) {
   }
   for (const z of g.values()) {
     const orte = [...new Set(z.orte)]; delete z.orte; if (!z.mehr) continue; delete z.mehr;
-    z.was = `${wortZu(z).thema || z.was}: ${sachen(z)}`; z.wann = null; z.person = null; delete z.kurz; if (orte.length > 1) z.wo = `${orte[0]} und ${orte.length - 1} ${z.regel === "bestand_niedrig" ? (orte.length === 2 ? "weiterer" : "weitere") + " Artikel" : orte.length === 2 ? "weitere Stelle" : "weitere Stellen"}`;
+    z.was = `${wortZu(z).thema || z.was}: ${sachen(z)}`; z.wann = null; z.person = null; delete z.kurz; delete z.wer; if (orte.length > 1) z.wo = `${orte[0]} und ${orte.length - 1} ${z.regel === "bestand_niedrig" ? (orte.length === 2 ? "weiterer" : "weitere") + " Artikel" : orte.length === 2 ? "weitere Stelle" : "weitere Stellen"}`;
   }
   return aus;
 }
@@ -229,7 +225,7 @@ function pflichtenZusammen(liste) {
   }
   for (const z of g.values()) {
     if (z.teile.length < 2) { delete z.teile; continue; }
-    const fehlt = z.teile.every((t) => /^Nachweis fehlt/.test(t.kurz)); z.was = `${fehlt ? "Fehlende Nachweise vor dem Einsatz" : "Nachweise vor dem Einsatz zu klären"}: ${z.teile.length}`; z.kurz = `${fehlt ? "Fehlende Nachweise" : "Nachweise zu klären"}: ${z.teile.length}`; z.person = null; delete z.dokument;
+    delete z.wer; const fehlt = allesFehlt(z.teile); z.was = `${fehlt ? "Fehlende Nachweise vor dem Einsatz" : "Nachweise vor dem Einsatz zu klären"}: ${z.teile.length}`; z.kurz = `${fehlt ? "Fehlende Nachweise" : "Nachweise zu klären"}: ${z.teile.length}`; z.person = null; delete z.dokument;
     z.teile.sort((a, b) => s(a.person).localeCompare(s(b.person), "de") || a.dokument.localeCompare(b.dokument, "de"));
   }
   return aus;
@@ -266,9 +262,14 @@ export function wasLiegtBei({ profil, personId = null, teile = {}, jetzt }) {
 
   // les cas du Planspiel qui sont chez ce profil : chacun prend la place du fait qu'il raconte, jamais une deuxième ligne
   const weg = new Set(), faelle = [];
-  for (const x of F ? L(F.faelle) : []) {
-    if (!x || !x.id || x.zustand === "geschlossen") continue;
-    const q = D ? dranFuerFall(x, D) : null; if ((q && q.profil ? q.profil : x.zustaendig) !== p) continue;
+  for (const y of F ? L(F.faelle) : []) {
+    let x = y; if (!x || !x.id || x.zustand === "geschlossen") continue;
+    let q = D ? dranFuerFall(x, D) : null;
+    if ((q && q.profil ? q.profil : x.zustaendig) !== p) {
+      // une panne qui touche une Schicht : le Fuhrpark la porte, l'Einsatzleitung (ou qui la remplace) la voit aussi, avec son propre bouton
+      const r = Object.keys(x.auchBei || {}).find((k) => k === p || (vertretung && vertretung[k] === p)); if (!r) continue;
+      x = { ...x, gesten: x.auchBei[r] }; q = { profil: p, fuer: r === p ? null : r };
+    }
     const e = ausFall(x, p, q, heute, zeit), [regel, ganz] = SORTE[x.sorte] || [null, false];
     if (istLohn(regel) || x.zustaendig === "lohn") continue;   // le nombre de la paie est dans `zahlen.lohn`, jamais une ligne
     const leer = ausfaelleVon(x);

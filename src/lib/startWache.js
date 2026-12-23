@@ -24,6 +24,8 @@
 //  jamais de rechargement décidé ici.
 // ============================================================
 
+import { geraetHaeltText } from "./geraetHaelt1223.js";
+
 /** La garde : ce que l'écran de démarrage a le droit de durer après le montage. */
 export const START_WACHE_MS = 8000;
 
@@ -61,6 +63,8 @@ export function hilfeZeigen(doc, { onAbmelden = null, takt = 1000 } = {}) {
   k.textContent = "Abmelden";
   k.setAttribute("style", "padding:11px 22px;min-height:44px;border:1px solid rgba(212,188,133,.5);border-radius:12px;background:linear-gradient(135deg,#D4BC85,#B99A56);color:#12253D;font-weight:800;cursor:pointer;font-family:inherit");
   if (typeof onAbmelden === "function") k.addEventListener("click", onAbmelden);
+  const haelt = geraetHaeltText();   // A1 23.12 : une saisie gardée se dit ici aussi, le serveur est peut-être en panne
+  if (haelt) { const h = doc.createElement("div"); h.setAttribute("data-anker", "start.wache.gehalten"); h.setAttribute("style", "margin-bottom:12px;font-weight:500"); h.textContent = haelt; box.appendChild(h); }
   box.appendChild(t); box.appendChild(k);
   doc.body.appendChild(box);
   // 11.11.2026 : au téléphone (390×667, 360×560) le bandeau, fixé en bas, recouvrait le bouton « Neu laden » de

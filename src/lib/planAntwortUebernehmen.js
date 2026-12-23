@@ -19,7 +19,7 @@
 //  voies (base = ce qui est parti, la mienne = ce qui attend, le serveur = la
 //  réponse) —, replanifiée dans la file, et c'est elle qui va à l'écran.
 // ============================================================
-import { planZusammenfuehren } from "./planMerge.js";
+import { planZusammenfuehren } from "./planMerge.js"; import { konfliktNachziehen, konfliktVerankern } from "./planKonfliktOffen1223.js";
 
 /** Ce que la réponse d'une écriture devient. `file` est la Schreibfile.
  *  Rend `{ woche, ersetzt, konflikte }` : la semaine à mettre à l'écran à la place de
@@ -29,7 +29,7 @@ export function antwortUmbasieren(tag, gesendet, serverWoche, file) {
   if (!serverWoche || !offen || offen === gesendet) return { woche: serverWoche, ersetzt: gesendet, konflikte: [] };
   const f = planZusammenfuehren(gesendet, offen, serverWoche);
   file.plane(tag, f.ergebnis);
-  merken(tag, f.konflikte || []);
+  merken(tag, f.konflikte || [], f.ergebnis);
   // K3-Prüfer (#36 6526145987) : un même champ changé des deux côtés, la
   // fusion garde le serveur (`werteFusion`) — le conflit REMONTE à l'écran
   // (W2 ②), jamais tranché en silence.
@@ -44,10 +44,10 @@ export function antwortUmbasieren(tag, gesendet, serverWoche, file) {
 //  (`umbasierteKonflikteVerwerfen`) ; le dépôt (`planung.js`) et l'écran les
 //  lisent par `umbasierteKonflikte`.
 const _umbasiert = new Map();   // tag → Map(pfad → conflit)
-function merken(tag, liste) {
+function merken(tag, liste, woche = null) {
   if (!liste.length) return;
   const m = _umbasiert.get(tag) || new Map();
-  for (const k of liste) if (k && k.pfad != null) m.set(k.pfad, k);
+  for (const k of liste) if (k && k.pfad != null) { konfliktVerankern(k, woche); m.set(k.pfad, k); }
   _umbasiert.set(tag, m);
 }
 /** K11 23.12.2026 (fix:plan_funkloch_1223) : les conflits d'une écriture qui a attendu le réseau restent ouverts, eux aussi, jusqu'au choix. */
@@ -108,6 +108,16 @@ export function wocheNachgezogen(d, tag, gesendet, serverWoche, file) {
   if (i < 0 || !gesendet || !serverWoche) return d;
   const f = planZusammenfuehren(gesendet, d.weeks[i], serverWoche);
   if (file && file.offenerWert && file.offenerWert(tag)) file.plane(tag, f.ergebnis);
-  merken(tag, f.konflikte || []);
+  merken(tag, f.konflikte || [], f.ergebnis);
   const weeks = d.weeks.slice(); weeks[i] = f.ergebnis; return { ...d, weeks };
 }
+
+/** 23.12.2026 (A1) : une écriture a réussi. Les conflits encore ouverts suivent leur place (planKonfliktOffen1223.js) ; rend ceux dont la place n'existe plus. */
+export function konflikteNachziehen(tag, woche, eigene = []) {
+  const m = _umbasiert.get(tag), verloren = []; if (!m || !m.size) return verloren;
+  const neu = new Map();
+  for (const k of m.values()) { const was = konfliktNachziehen(k, woche, eigene); if (was === "offen") neu.set(k.pfad, k); else if (was === "verloren") verloren.push(k); }
+  _umbasiert.set(tag, neu); return verloren;
+}
+/** Ce que l'écran demande pour la semaine montrée : l'écriture d'une AUTRE semaine ne ferme pas sa question. `stand` = { tag, liste } de la dernière réponse. */
+export function konflikteDerWoche(stand, tag) { return umbasierteKonflikte(tag, stand && stand.tag === tag ? stand.liste : []); }

@@ -32,7 +32,7 @@
 // ============================================================
 import { useMemo, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import { erstNachAntwort } from "../../ln/erstNachAntwort.js";
 import { clean } from "../../../lib/format.js"; import BearbeitetGerade from "../../dispoteam/components/BearbeitetGerade.jsx";   // 11.11 · Lot E
 // Les champs libres gardent le texte tapé : le magasin RENVOIE sa valeur, et
 // sans cette garde l'écho différé du temps réel ramènerait une version
@@ -115,8 +115,7 @@ export default function KundenStammdaten({
   const speichern = (naechste) => {
     const r = kundeSetzen(liste, naechste);
     if (melde(r)) return;
-    setStammdaten && setStammdaten({ ...(stammdaten || {}), kundenStammdaten: r.liste });
-    toast && toast(`✓ ${clean(naechste.name)} · ${tt("Kundenstammdaten gespeichert")}`);
+    if (setStammdaten) erstNachAntwort(setStammdaten({ ...(stammdaten || {}), kundenStammdaten: r.liste }), toast, `✓ ${clean(naechste.name)} · ${tt("Kundenstammdaten gespeichert")}`, "app:stammdaten");   // A1 23.12 : après la réponse du serveur
   };
 
   const anlegen = () => {

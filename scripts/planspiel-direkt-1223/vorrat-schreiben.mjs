@@ -8,6 +8,7 @@ for (const d of process.argv.slice(2)) for (const [m, url, leib, accept] of JSON
   // Geld je Baustelle hängt an einem Recht: das fragt der Motor selbst, NACH den Rechten, nie vorab
   if (/rpc\/lohn/.test(url)) continue;
   if (/rpc\/verlauf_seite/.test(url)) continue;   // der Verlauf fragt nach Zeitstücken, die sich mit der Uhr bewegen (direkt/verlaufSpeicher.js)
+  if (/rpc\/zwilling_(regler_ziel|frist_wirkung|hebel_rejeu)$/.test(url)) continue;   // die Wirkung der Einstellungen: erst, wenn jemand sie öffnet (direkt/nachfrage.js)
   const f = m === "GET" ? zeilenFrage("https://x" + url) : null; if (f) { if (f.spalten.includes("value")) for (const k of f.keys) if (!GELD.test(k)) dazu(Z, muster(k, heute)); continue; }
   if (/rpc\/kv_tabellen_lesen(_versioniert)?$/.test(url)) { for (const k of JSON.parse(leib).p_keys) if (!GELD.test(k)) dazu(KV, muster(k, heute)); continue; }
   const u = muster(decodeURIComponent(url), heute), b0 = muster(leib, heute), b = b0 && b0.replace(/"p_profil":"[a-z_]+"/g, '"p_profil":"‹P›"'); if (u === null || b === null || /[0-9a-f]{8}-[0-9a-f]{4}-/.test(u + b) || /_schreiben|_melden|_anlegen/.test(u)) continue;

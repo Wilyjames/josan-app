@@ -29,7 +29,7 @@ afterEach(() => { schalterLeserSetzen(null); _readFromFuerBank(null); W.gefallen
 const P = () => { const r = (n, v, ms) => () => warte(`porte ${n}`, v, ms); return { historieLesen: r("historie", { zeilen: W.daten.historie.zeilen }), historieSpanne: r("historie", { zeilen: W.daten.historie.zeilen }), fristenWirksam: r("fristen", { fristen: [] }, 300), ersatzOffen: r("ersatz", [], 300), vorausblickFakten: r("vorausblick", { regeln: [] }, 300), vorwarnungMelden: () => {} }; };
 const lauf = async (mit, profil = "chefin") => {
   schalterLeserSetzen(() => K); _readFromFuerBank(K); LOG.length = 0; const t0 = Date.now(), frueh = [];
-  const r = await leitstandLesen(HEUTE, { porten: P(), profil, messungLeser: () => warte("messung", { ok: 1 }, 200), ...(mit ? { zuerst: (d) => frueh.push({ d, ms: Date.now() - t0, log: [...LOG] }) } : {}) });
+  const r = await leitstandLesen(HEUTE, { porten: P(), profil, messungLeser: () => warte("messung", { ok: 1 }, 200), ...(mit ? { kette: (d) => frueh.push({ d, ms: Date.now() - t0, log: [...LOG] }) } : {}) });
   return { r, frueh, ms: Date.now() - t0, log: [...LOG] };
 };
 const html = (d) => renderToStaticMarkup(<LeitstandPremiumAnsicht teil="oben" daten={d} faelle={W0.faelle} heute={HEUTE} jetzt={JETZT} />), still = (r) => JSON.parse(JSON.stringify({ ...r, stand: "Z" }));
@@ -41,7 +41,7 @@ describe("die Kette zuerst", () => {
     const a = html(frueh[0].d), b = html(r); expect(b).toMatch(/Kette der Stunde/); expect(b).toMatch(/\d/); expect(a).toBe(b);
     const wochen = log.filter((x) => x.startsWith("woche ")); expect(new Set(wochen).size).toBe(wochen.length); expect(log.filter((x) => x === "plan:index")).toHaveLength(1);   // jede Woche, der Index: einmal
   }, 60000);
-  it("die ganze Lesung bleibt dieselbe wie ohne „zuerst“, für jedes Profil ; ohne Leitung kommt nichts früher", async () => {
+  it("die ganze Lesung bleibt dieselbe wie ohne „kette“, für jedes Profil ; ohne Leitung kommt nichts früher", async () => {
     for (const p of ["chefin", "master", "einsatzleiter"]) { const ohne = await lauf(false, p), mit = await lauf(true, p); expect(still(mit.r)).toEqual(still(ohne.r)); expect(mit.r.weeks.length).toBeGreaterThan(8); expect(mit.frueh).toHaveLength(p === "einsatzleiter" ? 0 : 1); }
   }, 60000);
   it("fehlt eine ihrer Quellen, zeigt sie nichts Vorläufiges: Leistungsnachweise, Freigaben, Soll", async () => {

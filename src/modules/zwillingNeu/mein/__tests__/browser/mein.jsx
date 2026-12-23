@@ -32,6 +32,12 @@ const schirm = async () => { R.push(["schirm"]); if (v !== "server") return { fe
 let ST = v === "nicht" ? null : STAND; const HOERER = new Set(); window.SIGNAL = () => { ST = { ...ST, gelesenAm: new Date(Date.parse(ST.gelesenAm) + 1000).toISOString() }; HOERER.forEach((f) => f()); };
 const TEILE = v === "nicht" ? {} : v === "leer" ? { DRAN: LEER, FAELLE: { faelle: [], nichtGelesen: [] } } : { DRAN: BEISPIEL_TEILE.DRAN, FAELLE: BEISPIEL_TEILE.FAELLE };
 const LISTE = listeAusApp("einsatzleiter", { jetzt: BEISPIEL_JETZT, stand: ST, speicher: { getItem: () => null }, dazu: { ...TEILE, ...(v === "nicht" ? {} : { BERECHNET: { gelesen: BEISPIEL_JETZT, frisch: true, rechnet: false } }) } });
+// v=viel : 26 Karten, wie bei einer Leitung (Chef, 23.12., 22:31 : die Liste rollt in ihrer Tafel)
+if (v === "viel" && LISTE && LISTE.vorn) {
+  const M = [["Schicht hat keine Besetzung", "Musterstadt Nord", "Besetzen", "rot"], ["Abgelaufen: Prüfungsschein Bahnerder", "Erika Beispiel", "Hinterlegen", "rot"], ["15 Aufgaben sind überfällig", "Beispielheim", "Status setzen", "rot"], ["Abwesenheit ohne Antwort", "Max Muster", "Entscheiden", "gelb"], ["Fehlende Rechnungen: 7", "Musterstadt Süd und 3 weitere Stellen", "Öffnen", "gelb"], ["TÜV: 3", "MU-ST 2604 und 2 weitere Stellen", "Öffnen", "rot"], ["1 Planänderung in KW 2 ist nicht geprüft", "Musterstadt Nord", "Ansehen", "gelb"], ["Material nicht bereit", "Beispielheim, Los 4", "Öffnen", "ruhig"]];
+  const e0 = LISTE.vorn[0], viele = Array.from({ length: 26 }, (_, i) => { const [was, wo, geste, ton] = M[i % M.length]; return { ...e0, id: `viel-${i}`, ids: [], was, kurz: null, wo, geste, wann: `Do ${String(3 + (i % 25)).padStart(2, "0")}.01.`, tag: null, schwere: ton === "rot" ? "rot" : ton === "gelb" ? "orange" : "blau", ton, meins: i < 4 || i > 14, entscheidet: i === 9 ? "Verwaltung" : null }; });
+  Object.assign(LISTE, { eintraege: viele, karten: viele, vorn: viele.slice(0, 5), andere: viele.slice(5, 8).map((x) => ({ ...x, id: `eilig-${x.id}` })), laedt: [], nichtGelesen: [], vorlaeufig: false });
+}
 const porten = { useListe: () => LISTE, jetzt: () => BEISPIEL_JETZT, gestenLaden: async () => {}, auftraege, schirm, spiegeln: async () => { R.push(["spiegeln"]); }, stand: () => ST, abonnieren: (f) => { HOERER.add(f); return () => HOERER.delete(f); }, standLesen: async () => null, oeffnen: (p) => { R.push(["oeffnen", p]); return ""; } };
 // eslint-disable-next-line react-refresh/only-export-components
 const Alt = () => { R.push(["alt"]); return <p>Der Schirm von gestern</p>; };

@@ -41,7 +41,7 @@ export const WORTE = Object.freeze({
   bestand_niedrig: w("Lager fast leer", "Ein Artikel ist fast aufgebraucht", "Beim nächsten Einsatz fehlt er.", "Bestand öffnen"),
   ma_nicht_planbar: w("Mitarbeiter nicht planbar", "Einer Person fehlt ein gültiger Nachweis", "Die Sperre dafür ist eingeschaltet: Die Person kann nicht eingeplant werden.", "Nachweise öffnen"),
   pflicht_vor_einsatz: w("Pflichten vor dem Einsatz", "Vor dem Einsatz fehlt ein Pflicht-Nachweis", "Der Nachweis ist am Einsatztag nicht gültig. Gesperrt ist die Person nur, wenn die Sperre dafür eingeschaltet ist.", "Nachweis öffnen"),
-  nachweis_laeuft_ab: w("Ablaufende Nachweise", "Ein Nachweis läuft vor einer geplanten Schicht ab", "Ab dann ist er ungültig. Gesperrt ist die Person nur, wenn die Sperre dafür eingeschaltet ist.", "Nachweis öffnen"),
+  nachweis_laeuft_ab: w("Fehlende oder ablaufende Nachweise", "Ein Nachweis läuft vor einer geplanten Schicht ab", "Ab dann ist er ungültig. Gesperrt ist die Person nur, wenn die Sperre dafür eingeschaltet ist.", "Nachweis öffnen"),
   kontrolle_offen: w("Offene Kontrollen", "Eine Kontrolle ist nicht fertig", "Der Nachweis gilt noch nicht als geprüft.", "Kontrolle öffnen"),
   dokument_auffaelligkeit: w("Dokumente mit Unklarheiten", "In den Dokumenten ist etwas unklar", "Vielleicht wird eine alte Fassung benutzt.", "Dokumente öffnen"),
   bericht_kritisch: w("Kritische Berichte", "Ein kritischer Bericht ist nicht bearbeitet", "Eine mögliche Gefahr bleibt offen.", "Bericht lesen"),
@@ -117,7 +117,7 @@ export const SORTE = Object.freeze({
 /** Une sorte du Planspiel qui n'est pas lue ne manque qu'à qui la porte : le Fuhrpark n'attend pas les Tankanfragen. Sans ligne ici : dite à tous. */
 const el = ["einsatzleiter"], fp = ["fuhrpark"], vw = ["verwaltung"], lnb = ["lnb"], kr = ["kraftstoff"];
 export const SORTE_BEI = Object.freeze({
-  "Niemand eingeteilt": el, "Stelle unbesetzt": el, "Zusage fehlt": el, "Zusage abgelehnt": el, "Absage gemeldet": el, "Schicht nicht beendet": el, Planänderung: el, "Kein passendes Fahrzeug": fp, "Fahrzeug benötigt": fp, "TÜV abgelaufen": fp, "Panne oder Schaden": fp,
+  "Niemand eingeteilt": el, "Stelle unbesetzt": el, "Zusage fehlt": el, "Zusage abgelehnt": el, "Absage gemeldet": el, "Schicht nicht beendet": el, Planänderung: el, "Kein passendes Fahrzeug": fp, "Fahrzeug benötigt": fp, "TÜV abgelaufen": fp, "Panne oder Schaden": [...fp, ...el],
   "Pflicht vor dem Einsatz": vw, "Nachweis abgelaufen": vw, "Antrag offen": vw, "Dokument-Auffälligkeit": [...vw, "qm"], "Leistungsnachweis fehlt": lnb, "Leistungsnachweis zu prüfen": lnb, "Rechnung fehlt": [...lnb, ...vw], "Tankbeleg fehlt": kr, "Tankanfrage offen": kr,
   Unterkunft: ["unterkunft"], "Material nicht bereit": ["material"], "Stunden ohne LV-Position": ["projektmanager"], "Aufgabe überfällig": ["teamleiter"], "Rolle ohne Recht": ["master"], Lohn: ["lohn"],
 });
