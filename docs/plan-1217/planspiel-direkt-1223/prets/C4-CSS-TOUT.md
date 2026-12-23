@@ -51,3 +51,15 @@ Reste : Datencenter (à 1440, la colonne « Von » est en partie sous les action
 Saut mesuré à 390 (app ouverte, on change d'écran), avant → après : Audit-Mappe 0,75 → 0 ; Kosten-Zuordnung 0,52 → 0 ; Wirtschaft 0,57 → 0 ; Kostenmodell 0,57 → 0 ; Projekte 0,58 → 0,02 ; Rentabilität 0,55 → 0,01 ; Lohn (automatisch) 0,48 → 0,01 ; Verlauf 0,44 → 0. Au bureau, Lohn (automatisch) garde 0,32 et Wirtschaft 0,17.
 Reste : Kosten & Erlöse 0,77 (la carte Zwilling arrive 1,5 s après et pousse le contenu ; `FinanzenWirtschaft` dans `zwillingRegler/verhalten`, fenêtre du Zwilling) ; Meine Aufgaben 0 à 0,6 selon le passage ; System-Health 0,28 ; les écrans à semaine 0,11 à 0,14 (la barre du haut grandit : pas touchée).
 Tests : 749 verts, 3 rouges déjà présents sur app-gesamt.
+
+## Lot 4 : fenêtres et longs noms (360 à 1440)
+
+`c4/css-tout-1223` @ f8cf8cd816a (dedans : app-gesamt h99 @ 493e00334e5). Aucune clé, aucune migration.
+Fenêtres ouvertes avec de longs textes : 1284 vues mesurées (390 et 1440, clair et sombre). 96 écrans regardés à 390 en sombre : lisibles.
+
+Corrigé : Mitarbeiter, « Mein Zwilling » sur une colonne quand la place manque, boutons à 44 ; Mitarbeiter, « Zeiten » : un long nom reste dans sa carte ; Aufgaben : les filtres tiennent au téléphone ; réglage de la répartition (Zwilling) : la croix de fermeture à 44.
+
+**Navigation** : `menueZentralen.js` est identique à h98. app-gesamt @ 493e00334e5 garde deux lignes du menu refusé par le Chef (`side-grp … display:contents!important`, venues de a391ff653fc) ; ce lot les retire. À ne pas remettre en fusionnant.
+À savoir : h99 contient aussi la « place du milieu par profil » (`mobbarMitte1223.js`, C2-ROLLEN16), clé `nav:mitte_je_profil_1223` éteinte. L'allumer changerait la barre du bas : c'est au Chef de le dire.
+
+Tests : 8232 verts, 8 rouges avant la fusion de h99, les 8 rouges aussi sans ce lot. Après la fusion : 859 verts, 2 rouges déjà connus (`css-start-schirme`, `r355`) ; la suite entière n'a pas été refaite après la fusion. Banc de navigation vert. Aucun vrai téléphone.

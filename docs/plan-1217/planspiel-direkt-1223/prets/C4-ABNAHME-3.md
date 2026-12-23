@@ -742,3 +742,19 @@ Joué dans la base du banc, avec l'app de production 3e990376b56 (clés H96), qu
 - Le document ordinaire reste nommé.
 - **DÉFAUT M1, dans l'app de production, pas dans le filtre** : `/lage`, carte « Fristen, die eine Kette brauchen » : Teamleiter et Einsatzleitung lisent « Bahnarzt-Untersuchung · Frist 23.12.2026 · 13 Schichten betroffen », une ligne par personne, sans le nom de la personne sur la ligne. Le nom vient de la liste des types (`mitNachweisErinnerungen`, `lib/ketten/erneuerung.js`). Prochaine version : à l'essai.
 - Non fait : préavis des documents dans la cloche (les gardiens n'en ont créé aucun au banc : les documents n'étaient que dans state:verwaltung) ; lu dans le code seulement : le texte pour l'Einsatzleitung dit « Ein Nachweis », le nom va à `dispo:verwaltung` et à la personne elle-même.
+
+### Carte « Fristen, die eine Kette brauchen » (23:30 UTC) : deux défauts, aussi dans ebee4f56005 avec les clés de production
+`/lage`, 360, clés H96, filtre 672000 posé. Avec les trois clés du Zwilling (22a016a88b2) la nouvelle Lage n'a pas montré le nom.
+- **M1** : Teamleiter et Einsatzleitung lisent le nom de l'examen (« Bahnarzt-Untersuchung · Frist · 13 Schichten betroffen »), douze lignes. Ouverte, la carte dit la Baustelle et propose « Kette vorbereiten ». La personne n'est pas nommée à l'écran.
+- **M2, plus grave** : ces lignes sont FAUSSES. J'ai donné à tout le monde un document médical valable jusqu'au 01.12.2027 : la Verwaltung voit 0 ligne, Teamleiter et Einsatzleitung en voient toujours 12, « Frist 23.12.2026 ». Le serveur leur retire les documents médicaux, l'app les compte alors comme manquants (`personenDeckungsLage` → `mitNachweisErinnerungen`). Le bouton prépare une chaîne pour un document qui ne manque pas.
+- Il faut : sans le droit, un type médical n'est pas jugé (« nicht gelesen »), donc aucune ligne.
+
+### Cloche, Verlauf, Tagesbericht, toutes les pages (23:30 UTC), app de production + filtre
+- **Cloche : BON.** Gardiens du serveur lancés avec 24 documents à J-1, J, J+7, J+30 : le nom va à la Verwaltung et à la personne elle-même. L'Einsatzleitung lit « Ein Nachweis », « Ein Voraussetzungs-Dokument ». Cloche ouverte chez six profils : jamais le nom chez un profil sans droit.
+- **Mein Tagesbericht et toutes les pages du menu à 1440** (QM 21, Teamleiter 19, Einsatzleitung 16, LN-Beauftragte 12) : le nom n'est nulle part, sauf la carte M1.
+- **Verlauf du Leitwerk** : QM et Teamleiter, rien. Einsatzleitung et LN-Beauftragte n'ont pas ce bouton, ou mon outil ne l'a pas trouvé.
+- Mitarbeiter : lit son propre document, c'est voulu.
+
+### Menu entier et Leitwerk, ebee4f56005, deux clés : BON
+- Quinze profils, 1440 et 360 : mots, ordre et destinations comme en production. Seuls écarts : Controlling, QM, Fuhrpark (Administrator), déjà expliqués : l'entrée suit sa pastille, la production fait pareil.
+- Leitwerk, Direction et Einsatzleitung, 1440 et 360 : s'ouvre, sans différence vue à 360 avec la production.

@@ -111,6 +111,8 @@ Lot 14 : remplir et enregistrer (`prets/A6-LOT14-SPEICHERN.md`) ; 4 trouvés, 4 
 
 Lot 15 : téléphone, Material, Unterkunft et QM (`prets/A6-LOT15-TELEFON.md`) ; 8 trouvés, 8 corrigés, 1 transmis.
 
+Vitesse mesurée, rien à corriger chez moi (`prets/A6-TEMPO.md`).
+
 Total : 89 trouvés, 89 réglés, dont 1 par A5.
 
 LN d'octobre qui mélangent deux Baustellen : script de séparation et retour écrits et essayés, remis à COORD2, pas joués (`prets/A6-LN-AKTE-TRENNEN.md`).
@@ -127,11 +129,13 @@ LN d'octobre qui mélangent deux Baustellen : script de séparation et retour é
 
 - **Fenêtres S** : la Lage du QM dit « Nichtkonformität », l'écran du QM dit « Abweichung ».
 
+- **A5** : `fichenMitNamen` relit toute la liste du personnel à chaque appel (`prets/A6-TEMPO.md`).
+
 ## Pas vérifié
 Team & Rollen avec de vrais comptes : pas de compte réel chez nous.
 
 ## Pas encore regardé
-Vitesse ; un vrai téléphone. Kaution, Schlüssel, fichiers joints, Ausgabe de matériel.
+Un vrai téléphone, un vrai réseau. Kaution, Schlüssel, fichiers joints, Ausgabe de matériel.
 
 
 ## Prüfassistent (ordre COORD4 de 12:05Z) · sha 81b290ef3f8

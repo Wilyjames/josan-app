@@ -95,3 +95,17 @@ Reste : LN-Management, Lage, « 0 % der offenen Punkte » avec le plan coupé ; 
   - Aufgaben, tout coupé : « WOCHENZIELE (–) ».
   - Plan, Stammdaten coupées : « Die Mitarbeiter sind gerade nicht geladen. »
 - Pas essayé : 360 et 768 pour ces états coupés, sombre, production.
+
+## Lignes de Nachweis, Kraftstoff, Stammdaten non lues (23.12., 23:05)
+`c4/h98-nachweis-zeile-1223` @ e92796dc0ca, réuni par COORD4 dans `c4/h98-konto-1223` @ 45c372157e5.
+- Une ligne dit le document et la personne : « Fehlt: … », dessous le jour, la personne, le lieu. « Warum » dit la même chose. Garde du nom : `kern/nachweisName.js` (Z0).
+- Kraftstoff, Adressen : plan non lu ≠ « Noch keine Baustellen ».
+- Stammdaten seules coupées : Lage de la Geschäftsführung et Plansperre disent « nicht gelesen », plus de 0. Rejoué dans l'app, 1440 : 0 faux zéro sur ces deux écrans.
+- Une personne à qui manquent 4 documents fait 4 lignes : choix ouvert.
+
+## Entscheidungen du Lohn, 1re partie (23.12., 23:20)
+`c4/h98-lohn-entscheidungen-1223` @ 09717c595e8. **Pas encore monté** : attend `src/modules/lohn/kette1223/` de Z4.
+- `entscheidung/lohn/ausKette.js` : la chaîne de Z4 → décisions. `lohn/faelle.js` : détail (points de la clôture, Prüfassistent par cause, Vorschuss plus haut que le Lohn, contrat ou taux changé en cours de mois, Export à refaire). `lohn/LohnEntscheidungen.jsx` : l'écran.
+- Chaque décision : ce qui s'est passé, la proposition, l'effet, un bouton qui ouvre l'écran. Rien n'est écrit, aucun calcul de paie en plus.
+- Droits : l'écran Lohn-Monat d'aujourd'hui (`ansichtenVon` contient `lohnmonat`, sans les profils du seul Suivi). Sinon rien, pas même un nombre.
+- Banc : 15 tests. Pas essayé : l'app, le téléphone, le sombre.
