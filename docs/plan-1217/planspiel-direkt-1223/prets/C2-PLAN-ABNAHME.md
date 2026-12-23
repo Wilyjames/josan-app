@@ -1,4 +1,4 @@
-PRÊT · ligne 29 · **c2/direkt-lesung-je-konto-1223 @ 35022e21a61 (sur h96b 95cbba9b7a7) : la dernière lecture gardée reste à son compte, migration 20261223120000 à poser** · page : c2/direkt-abnahme-seite-1223 @ 0d32d8fd157 · épreuves : c2/direkt-abnahme-1223 @ 7e8b7bb96e1 · le direct tient en 8 à 11 s au lieu de 5 : toujours rouge
+PRÊT · ligne 29 · **c2/direkt-lesung-je-konto-1223 @ 35022e21a61 (sur h96b 95cbba9b7a7) : la dernière lecture gardée reste à son compte, migration 20261223120000 à poser** · page : c2/direkt-abnahme-seite-1223 @ 0d32d8fd157 · épreuves : c2/direkt-abnahme-1223 @ f05a764710f · le direct tient en 8 à 11 s au lieu de 5 : toujours rouge
 
 ## h96b EN PRODUCTION @ 95cbba9b7a7 (23.12., 07:10 à 07:45)
 **1 · Texte coupé** : aucun texte tronqué par sa boîte à 1440, 820 et 390 (quatre vues, cas, 22 maisons à chaque taille). La mesure ne voit pas ce qu'un autre élément couvre : l'étiquette de version sur les boutons, à 1440, est vue à l'œil et corrigée sur la branche de page.
@@ -62,6 +62,16 @@ Moteur seul : 26,1 s, 77 Teile, 241 requêtes.
 - Pas de gain mesurable sur 95a507a0713 pour Zusage et Absage (9 à 13 s alors, 8 à 14 s maintenant) : l'écart entre deux passages reste plus grand que la différence.
 - Quatre autres mondes (R1) rejoués : 11/11 chacun, passage complet en 21 à 27 s.
 - D7, D8 et D9 sont toujours là.
+
+## Réserve R4 · la maison Unterkunft (h96b 95cbba9b7a7, `haus.mjs`)
+Les six pièces s'ouvrent à 1440 et à 390, avec le même contenu.
+
+| Pièce | Base inventée (`state:unterkunft`) | Écran |
+|---|---|---|
+| 1 Bedarf klären | 6 personnes au plan sans lit | 6, noms justes |
+| 2 Bett zuweisen | 2 lits libres | 2, les bons lits (**D12**) |
+| 3 Bewohnt + 4 Aufenthalt bestätigen | 7 lits occupés | 6 lits + 1 lit, les bons ; mais la pièce 3 affiche « 9 » (**D11**) |
+| 5 Problem klären, 6 Auszug | 0 | leer |
 
 ## Réserve R4 · la maison Kraftstoff, pièce par pièce, comparée à la base inventée (h96 @ 57437778d44)
 | Pièce | Base (`state:fuelreq`) | Écran |
@@ -155,6 +165,9 @@ Réunion d'ESSAI, locale, jamais poussée : h96 @ f0f9ce72ec4 + hôte c2/direkt-
 - D9 · « Dran: Materialwirtschaft » pour un cas du Fuhrpark est juste (le Fuhrpark est absent, Material le remplace), mais « (für Fuhrpark) » ne s'affiche pas alors que `seite/uebergabe.js` sait l'écrire. Pistes non vérifiées : `dran` envoyé avant que les cas soient lus, ou au cadre qui va être échangé → hôte (C2-VITESSE).
 
 - D10 · Kraftstoff, pièce 2 : « Hier liegt das freigegebene Geld bis zur Fahrt. 1 Fahrzeug », sans dire lequel ni pourquoi, alors qu'aucune demande n'y attend. Le compte « 1 » se lit comme de l'argent en attente → contenu des maisons (`bau`, C2-PLAN-BILD).
+
+- **D11 · Unterkunft, pièce 3 : « Wer heute Nacht untergebracht ist. 9 »**, alors que 6 lits y sont occupés (7 personnes dans la maison, et l'en-tête dit bien 7). Les 3 logements entiers sont comptés avec les lits. Même famille que D10 : un compte de pièce mélange deux sortes de choses → `bau` (C2-PLAN-BILD).
+- D12 · Unterkunft, pièce 2 : « Der Bedarf steht fest, das Bett fehlt » au-dessus de deux lits LIBRES. La phrase dit le contraire de ce qui est montré → `bau` (C2-PLAN-BILD).
 
 ## Défauts fermés
 - D1 · onglets de pièces couverts par l'ombre : corrigé par C2-PLAN-DESIGN, vérifié ici.
