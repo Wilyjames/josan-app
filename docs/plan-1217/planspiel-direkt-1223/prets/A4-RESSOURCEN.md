@@ -49,3 +49,20 @@
 
 **À trancher :** allumer `ressourcen:info_1223` après le BON ? Je le propose. Et, pour le Chef : une personne sans Führerschein enregistré peut-elle recevoir une voiture (rappel fort), ou le refus d'aujourd'hui reste-t-il ?
 - Lot 7, trois séries : au commit 4fafc77065b, Fahrgemeinschaft et zwillingRegler, 2 291 verts. Au 7ee69981341, Material et Planspiel, 7 291 verts, 6 rouges : 4 rouges aussi sur la base, 2 venaient de moi, corrigés. Au 5aabdaf907b, Fuhrpark, Fahrgemeinschaft et les gardes, 2 700 verts, 3 rouges : 1 connu sur la base, 2 venaient de moi, corrigés. Les tests corrigés ont été rejoués seuls, verts ; les séries entières n'ont pas été relancées au commit daf0bf16a5c.
+
+## Lots 11 et 12, 23.12. au soir : `c4/app-a4-ressourcen-1223` @ be1b215a053
+
+- Détail : inventaire, « Lots 11 et 12 ». Pas de clé neuve.
+- **Une migration, pas posée : 20261223530000**, retour dans `supabase/rollback`. Sans elle, une cloche pour un profil sans compte va seulement à l'Administrator.
+- Tests : Fuhrpark, Fahrgemeinschaft, Kraftstoff, Material et Unterkunft, 7 219 verts, 1 rouge à moi, corrigé. Zwilling, gardes, Planspiel et app du Mitarbeiter, 12 359 verts, 24 rouges : 23 sont rouges aussi sans mes lots, 1 à moi, corrigé. Les deux corrigés ont été rejoués seuls, les séries entières non.
+- Pas joué : la suite entière du dépôt, la vraie base. Les propositions de voiture (Fahrzeugbedarf, Zwilling) : par test seulement.
+- **À faire par le compte 2** : une ligne dans la page du Planspiel (« für Fuhrpark »), texte exact dans l'inventaire, point 6.
+- Reste chez moi : la bande rouge du Kraftstoff répète la ligne du dessous (fichier gelé `KraftstoffLeitstand.jsx`).
+- Bilan du soir : 7 points examinés, 5 corrigés, 1 à moitié (Planspiel, attend la page), 1 déjà bon.
+
+## Lot 13, 23.12. au soir : `c4/app-a4-ressourcen-1223` @ 22656d40838
+
+- L'ordre de 19:40 sur Fuhrpark, Material et Kraftstoff, clé `ressourcen:platz_1223` (éteinte, fiche avec retour, sans migration). Mesures et images : inventaire, « Lot 13 ».
+- Réuni avec `c4/app-gesamt-next-1223` @ 6a34d38bd87.
+- Tests : 19 617 verts, 25 rouges au commit 47b2af6e4a8. 22 sont rouges aussi sur la base, 3 à moi, corrigés ; Kraftstoff entier et les fichiers touchés rejoués, 2 474 verts. Pas joué : la suite entière du dépôt.
+- À trancher : toucher `App.jsx` pour replier les Baustellen du Material.

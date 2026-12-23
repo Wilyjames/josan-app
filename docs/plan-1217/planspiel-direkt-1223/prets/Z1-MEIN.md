@@ -1,5 +1,39 @@
 # Z1-MEIN · Mein digitaler Zwilling
 
+**PRÊT · Ordre du Chef, 19:40 : la page n'est plus encombrée** · `c4/h98-mein-platz-1223` @ 3664f1d02923d7adde70deef420eeda621aa616d · 23.12 · base `c4/h98-konto-1223` @ 07bb8ea76f3, avec la « Zeile » de Z0 (5f5a57012df). Aucune migration, aucune clé nouvelle ; `zwilling:nach_planspiel_1223` éteinte : comme hier.
+
+- La liste est la page, une ligne par chose. Toucher la ligne ouvre la feuille avec l'ancienne carte entière.
+- Dessous, une ligne fermée par partie, son nombre à droite : heute getan, als Nächstes, Vorschläge, Nach Thema, Entscheidungen, Alle Funktionen, « Mehr zu dieser Seite » (heure, Vertretung, ce qui n'est pas lu). « 2 Teile nicht gelesen » se voit sans ouvrir.
+- « Ist das schon passiert? » : une ligne aussi, les deux boutons dedans.
+
+| 360 × 780, app montée, données inventées | Hauteur avant → après | Choses visibles sans défiler | Mots de la page au premier écran |
+|---|---|---|---|
+| Geschäftsführung | 3368 → 1095 | 2 → 9 | 79 → 130 |
+| Einsatzleitung | 1835 → 695 | 2 → 5 (toutes) | 79 → 88 |
+| Qualitätsmanagement | 1983 → 779 | 2 → 5 (toutes) | 90 → 105 |
+| Fuhrpark | 1863 → 695 | 2 → 5 (toutes) | 81 → 109 |
+
+Les mots au premier écran augmentent parce que plus de choses y tiennent. Par chose visible, la Geschäftsführung passe d'environ 40 mots à 14.
+- Même liste, même ordre. 18 boutons cliqués avant et après (Geschäftsführung, Fuhrpark, Einsatzleitung) : 18 fois le même endroit. Aucune phrase de l'ancienne carte ne manque dans la feuille. Console propre. 344 essais du module verts ; suite entière pas jouée ; sombre pas regardé.
+- Image : `compte4/captures/zwilling-1223/Z1-mein-platz-vorher-nachher.jpg` (avant, après, feuille, Einsatzleitung).
+- À Z0 : boutons longs (« Material-Position der Woche bearbeiten », ligne de 59 px), jour coupé par « … » sur quelques lignes.
+- **Page du Mitarbeiter (`MaSeite.jsx`), pas à moi dans cet ordre** : elle donne déjà cinq lignes à `ZnListe`, puis la liste entière, que `ZnListe` recoupe à cinq. « Alle ansehen » semble donc ne rien ajouter (lu dans le code, pas joué).
+- **Réunion à venir** : la version premium (`c4/z1-entscheidet-1223` @ 1fc809d9af8, dans app-gesamt) a une autre mise en page du même fichier. Conflit certain ; je le résous.
+
+**PRÊT POUR LA RÉUNION · Qui décide (reste de C2-ROLLEN16)** · `c4/z1-entscheidet-1223` @ 1fc809d9af85b18231bb631edd9cb81996bb31f7 · 23.12 · contient `c4/app-gesamt-1223`, `c4/h98-mein-1223` et la version premium (eb0af02c74c). Aucune migration, aucune clé nouvelle.
+
+- « Mein digitaler Zwilling » lit `darf_entscheiden` et `entscheidet` (migration 20261223662000). Qui ne décide pas lit « Das entscheidet: … », sans bouton, et l'ordre passe chez « Noch offen bei anderen im Büro ».
+- Groupe mêlé : « Alle verwerfen » ouvre d'abord la liste, dit « Davon entscheidest du 3 Vorschläge. Die anderen bleiben, wie sie sind. » et n'envoie que ceux-là.
+- Champs absents (`zwilling:ja_nur_zustaendige_1223` éteinte, ou migration pas posée) : comme hier.
+- Joué dans l'app montée, 360 px, réunie avec `c2/rattrapage-1223`, données inventées : Statistik (clé éteinte, puis allumée), Fuhrpark, son remplaçant Material, Geschäftsführung. Trois ordres rejetés, les deux des autres intacts en base. Console propre. Image : `compte4/captures/zwilling-1223/Z1-wer-entscheidet.jpg` (hier, clé allumée, question).
+- **Trou au serveur, à fermer par COORD2 avant d'allumer la clé** : `zwilling_auftrag_unklar_klaeren` (20261223211000) ne passe pas par la garde de 662000. Prouvé au banc : clé allumée, la Statistik fait repartir un ordre du Fuhrpark. Migration écrite, pas posée : `prets/20261223662100_zwilling_unklar_nur_zustaendige_1223.sql` (après 211000 et 662000), retour à côté, à passer avant le retour de 662000. Banc `prets/Z1-UNKLAR-BANK.mjs` tout vert : clé éteinte, 64 réponses comme hier ; allumée, 64 jugements justes ; retour mot pour mot.
+- **« Rückgängig » n'était pas gardé non plus** (prouvé au banc : la Statistik annule un ordre du Fuhrpark, clé allumée). `prets/20261223662200_zwilling_rueckgaengig_nur_zustaendige_1223.sql`, après 662000, pas posée ; retour à côté, avant le retour de 662000. Même règle que Ja et Nein ; en plus, qui a décidé l'ordre lui-même peut l'annuler, et le dossier le sien. La ligne porte `darf_rueckgaengig` et `entscheidet`. Banc `prets/Z1-RUECK-BANK.mjs` vert : 192 réponses comme hier clé éteinte, 192 jugements justes allumée. Mon écran le lit (dernier commit de la branche).
+- Tous les gestes sur un ordre, relus dans la base du banc : Ja, Nein, Einspruch (Stopp d'un ordre), « Vorschlag übernehmen », « Noch einmal » et « Verwerfen » d'un échec passent par la garde de 662000. Arrêter un Bereich a sa propre garde (Geschäftsführung, Administrator). Reporter un ordre : aucune fonction n'existe.
+- Reste ouvert, exprès : réserver, exécuter et marquer « erledigt » un ordre déjà décidé, et le passage automatique du niveau 3 au niveau 4 (`zwilling_auftraege_heben`), se font par n'importe quel poste du bureau. Les garder arrêterait le battement automatique.
+- `ZwillingAuftraege.jsx`, `AntwortEmpfang.jsx`, `V2Ausfuehrung.jsx` (COORD2) ne lisent pas encore `darf_rueckgaengig` : le bouton y reste, et le serveur refuse avant toute écriture, tant que `fix:vernetzung_rueckgaengig_1218` est allumée. Si elle est éteinte, l'app défait d'abord et demande après.
+
+**PRÊT · Trois corrections h98** · `c4/h98-mein-1223` @ 1d76f9f07eba : « Eilig bei anderen » avant « Das siehst du mit », aucun code de fonction dans les phrases, le bouton « Alle ansehen » compte les cartes. Réunion avec la version premium, conflit résolu : `c4/z1-info-1223` @ eb0af02c74c.
+
 **PRÊT POUR LA RÉUNION · Droits du Planspiel** · `c4/z1-rechte-1223` @ 3500d32d183 · 23.12 · clé `planspiel:rechte_1223` seulement (éteinte : comme hier), aucune migration nouvelle.
 
 COORD2 porte déjà les gestes, le catalogue et l'envoi des droits à la page (`c2/rattrapage-1223`). Je lui ai laissé ces fichiers. Ici : Steuerpult, moteur du Netz, Stopp, onglet « Einstellen », Regelkreis, « Was wäre wenn », lectures ouvertes au bureau.

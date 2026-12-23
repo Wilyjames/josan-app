@@ -102,3 +102,37 @@ Aucune clé, aucune migration, rien posé.
 **Correction** : dans les lots 4 à 6, l'essai hors ligne « Team » ouvrait le Plan (l'adresse est `/ma/chat`). Refait sur le vrai Team pour la branche 1 et pour la tête : 0 manquant.
 **Z4** : `c4/app-start-tete-1223` @ 9d3ea72cef7, `perf:ma_heute_sofort_1223` allumée au banc seulement : 0 manquant sur les 8 onglets ; sans réseau, la coque laisse l'app après 1 s.
 **Pas joué** : vrai téléphone ; suite entière.
+
+## Points 6 à 9 de l'essai h98 (23.12.2026, 20:15)
+
+`c4/app-ma-punkte-1223` @ 5cc9ffc76b7, posé sur `c4/app-gesamt-next-1223` @ c19350329b8. Aucune clé, aucune migration, aucun droit de plus.
+
+| Point | Avant | Après (banc, 390, tête réunie) |
+|---|---|---|
+| 6 | « Bis: » pour une date passée | « Überfällig seit: » pour toutes les dates passées, Einsatzleitung et Geschäftsführung |
+| 7 | deux retours depuis le Wochenplan, la carte n'est plus à l'écran | un seul « Zurück », la carte touchée est à l'écran (Schicht et Antrag) |
+| 8 | la panne ouvre un écran « Nur-Lese-Zugriff » | « Schicht prüfen » ouvre le Plan ; qui peut écrire dans le Fuhrpark garde « Fahrzeug öffnen » |
+| 9 | « RE-Haken » | « Rechnung für den Tag abhaken (RE) » |
+
+**Tests** : 375 verts sur la page et le téléphone ; dans la série plus large (1 463), 2 rouges, déjà rouges sans ce lot (`lot5-bas-du-fichier`, `kern-seite`).
+**Attention** : `c4/app-gesamt-next-1223` @ c19350329b8 seul ne s'ouvre pas (page Einsatzleitung : « Dieser Bereich konnte nicht geladen werden ») : un accent grave dans `src/styles/refonte/menues.js`. Ma branche contient la réparation `c4/fix-menues-start-1223` @ e636338ff75.
+**Reste** : les pages construites `public/planspiel-fassung/*.js` disent encore « RE-Haken » jusqu'à leur prochaine construction. Pas joué : vrai téléphone, suite entière.
+
+`c4/fix-schale-1223` @ 5283fd8afe8 : BON de MA-RECETTE. `c4/fix-reserve-app-1223` est en production (h97f, 18:32).
+
+## Ordre du Chef de 19:40 sur les écrans du Mitarbeiter (23.12.2026, 20:40)
+
+`c4/ma-platz-ecrans-1223` @ 4cc6d44037a, réuni avec `c4/app-gesamt-next-1223` @ a16ea1150f7. Clé neuve `ma:platz_1223`, **éteinte**, Empfehlung: an, fiche `docs/schalter/ma-platz-1223.md`. Aucune migration, aucun droit changé. Images avant et après : `compte4/captures/ma-platz-1223/vorher-nachher-360.png`.
+
+| Écran (360 × 780) | Hauteur avant → après | Ce qui change |
+|---|---|---|
+| Heute | 3 093 → 2 995 | en haut l'alerte et « Als Nächstes » ; la carte « Dein Stand » entière en bas ; « Keine Änderung für dich » sur une ligne |
+| Plan | 1 857 → 1 562 | un jour passé où plus rien n'attend est court ; aujourd'hui se voit sans défiler |
+| Stunden | 4 338 → 2 832 | heures faites d'abord, sept lignes puis « Alle zeigen » ; « Geplant » et l'explication fermés ; graphique après |
+| Tank | 1 826 → 1 744 | bouton « Neue Anfrage » et « Meine Anfragen » d'abord ; mode d'emploi fermé en bas |
+| Material | 1 142 → 1 041 | « Noch bei mir » se voit sans défiler ; mode d'emploi fermé en bas |
+| Team | 2 167, inchangé | la Schicht, « Schnell melden » et les Chats sont déjà en haut, les Abteilungen en bas |
+
+**Sans clé** : « Einsatzleitung prüft deine Zeit · seit heute » à 1 px du bord dans la carte du Plan → passe à la ligne, 14 px (texte posé à la main dans la page pour la mesure).
+**Gardé** : l'ordre « Alles zur Schicht », « Diese Woche » (propriétaire, 11.11.) ; tous les maillons visibles (14.12.) ; menu et barre du bas.
+**Tests** : 4 124, dont 4 101 verts et 12 rouges, déjà rouges sans ce lot (les 12 rejoués sur la base), série faite avant la dernière réunion ; après elle : 618 verts, 1 rouge connu, et les cinq écrans s'ouvrent. Pas joué : les tests de navigateur du dépôt, un vrai téléphone, la suite entière.

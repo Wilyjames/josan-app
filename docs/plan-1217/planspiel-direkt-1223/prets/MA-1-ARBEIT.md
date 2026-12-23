@@ -43,3 +43,50 @@ PRÊT À RELIRE · lot 1 · `c4/ma-arbeit-1223` @ 7b837fe67ec66b5b511b50dc814960
 
 **Pas joué :** la suite entière, un vrai téléphone, la vraie base, la réunion avec les autres branches du Mitarbeiter (CSS-TELEFON, MA-TELEFON, A2 touchent des écrans voisins).
 **Retour :** revenir au commit d'avant.
+
+## Mein digitaler Zwilling, Mitarbeiter (demande COORD4, 18:17Z)
+
+- `c4/h98-ma-punkte-1223` @ f2761bfd111855aa6f0b0d0336747836e908dde3, posé sur `c4/h98-konto-1223` @ 8ddc9af5d72. Aucune clé, App.jsx non touché.
+- « Jetzt erledigen » de la Fahrgemeinschaft arrive sur sa carte (avant : 2223 px plus bas) et y reste ; Verfügbarkeit et Nachweise aussi. Vu à 320 et 1440 px ; Fahrgemeinschaft aussi à 360.
+- « Mehr dazu » : seulement le connu, sinon pas de bouton. « Was das Büro für dich macht » : « Gerade ist nichts in Arbeit. » quand tout ce qu'il peut lire est lu. Vu à 360.
+- **Pas vu à l'écran :** une ligne « überfällig » avec un début connu (banc seulement).
+- **À prendre aussi dans h98 :** les deux derniers commits de `c4/fix-feierabend-netz-1223` (1b338e75485), sinon audit-schirm-rendu garde 2 rouges.
+
+## Bande « Unterwegs »
+
+- `c4/ma-unterwegs-wort-1223` @ f94a818cffb1142c049c0c0cedb811296418ad4b, un commit de plus sur la branche ci-dessus. Lecture tombée avec du réseau : plus de « Kein Netz ». Vu avant et après à 360 px, 113 bancs verts.
+
+## Une ligne par chose (ordre du Chef, 23.12., 19:40), page du Mitarbeiter
+
+- `c4/h98-ma-platz-1223` @ 936f54ffa1b79b56e53b370422dd03f560f58ddf, avec la Zeile de Z0 (5f5a57012df) et le retour à l'onglet (fc6e877d2fd).
+- Image à 360 × 780, avant, après, feuille d'une ligne : `bilder/MA-1-PLATZ-360.jpg`.
+
+| 360 × 780, compte Bruno | avant | après |
+|---|---|---|
+| hauteur de la page | 1022 px | 570 px |
+| choses à faire vues sans défiler | 3 | 4 (toutes) |
+| hauteur d'une chose | 119 à 160 px | 52 px |
+| mots sur le premier écran | 75 | 69, prochaines Schichten comprises |
+
+- Rien ne se perd : le détail d'une ligne est dans sa feuille ; « Was das Büro für dich macht », « Nicht gelesen » et « Alles, was über dich läuft » sont fermés tout en bas.
+- Vu : 320, 360, 390, 768, 1440 sans débordement ; à 360, la feuille s'ouvre, se ferme au Retour et à Échap, son bouton et celui de la ligne mènent à la Fahrgemeinschaft.
+- **Pas vu :** plus de cinq choses à la fois et la ligne « Nicht gelesen » (bancs seulement), un vrai téléphone.
+- Même tête : « Ist-Zeit eintragen · 18.12. » ouvre la Schicht de ce jour, saisie ouverte (vu à 360). Reste : le même geste dans l'ancienne vue « Alles, was über dich läuft » ouvre la semaine du jour.
+
+## Série large sur la réunion 15ca5eec40d
+
+- 16 parties sur 16, comparées à la base 58e6160136e. Un rouge venait de moi (style en ligne dans Plan.jsx) : corrigé par `c4/ma-plan-px-1223` @ 729fa9a278ca6ce2d01c78d9a0bacfcb4d5edff6, à poser sur `c4/app-gesamt-next-1223`.
+- r355 ⑧ ne peut pas tourner ici ; register-spalten ⑦ et namen-releve-1219 : rouges dans la série, verts rejoués seuls. Tous les autres rouges sont dans la base.
+
+## Deux restes de MA-RECETTE (réunion 15ca5eec40d jugée BON)
+
+- `c4/ma-plan-px-1223` @ 1f61ff82422edda3c77fad0e4981759a5c5136bd : « Leistungsnachweise offen » ouvre la Schicht sur son Leistungsnachweis (avant : tout en haut ; vu à 360) ; « Einsatzleitung prüft deine Zeit · seit heute » passe à la ligne au lieu de toucher le bord (vu à 320, 360, 1440).
+
+## Zwilling, trois restes de plus (COORD4, 20:29)
+
+- `c4/h98-ma-reste-1223` @ 624f0cf1932f9c19f166a637bbae4d31534563c0, un commit sur `c4/h98-konto-1223` @ 2d56e6c4e01.
+- Ouvert depuis Plan, un geste, puis Retour : on revient au Plan, même semaine, même hauteur. Vu à 360 (Fahrgemeinschaft et Leistungsnachweis).
+- **Défaut trouvé en route, dans 2d56e6c4e01 :** après avoir ouvert puis fermé la petite feuille d'une ligne, le bouton de la ligne ouvrait le Plan puis revenait aussitôt à Heute. Corrigé, revu.
+- « Mehr dazu » du Leistungsnachweis dit la date du plus ancien (vu : 14.12. pour six ouverts, la ligne nommant le 23.12.).
+- Une Schicht demandée une fois ne se rouvre plus à chaque retour sur le Plan.
+- **Pas vu :** Stunden et Team après un geste, un vrai téléphone.

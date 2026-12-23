@@ -107,7 +107,11 @@ Lot 11 (détail : `prets/A6-LOT11-JEDER-KNOPF.md`) : Material, Unterkunft, QM bo
 
 Lot 12 : tête du LN avec toutes ses Baustellen, clé éteinte (`prets/A6-LOT12-LN-KOPF.md`). Lot 13 : page Wirtschaft (`prets/A6-LOT13-WIRTSCHAFT.md`).
 
-Total : 77 trouvés, 77 réglés, dont 1 par A5.
+Lot 14 : remplir et enregistrer (`prets/A6-LOT14-SPEICHERN.md`) ; 4 trouvés, 4 corrigés, 2 transmis.
+
+Total : 81 trouvés, 81 réglés, dont 1 par A5.
+
+LN d'octobre qui mélangent deux Baustellen : script de séparation et retour écrits et essayés, remis à COORD2, pas joués (`prets/A6-LN-AKTE-TRENNEN.md`).
 
 ## Pour d'autres fenêtres
 - **MA-TELEFON** : la recherche du Mitarbeiter ne trouve ni « Lohn », ni « Urlaub », ni « Einstellungen » ; une Baustelle y donne une longue liste de Schichten répétées.
@@ -116,8 +120,14 @@ Total : 77 trouvés, 77 réglés, dont 1 par A5.
 
 - **P7-LOHN** : `n91-euro-in-den-texten` est rouge sur la tête : `src/modules/lohn/bueroNachweisPdf.js:46` compose « € » à la main.
 
+- **Wochenplan** : une saisie de la semaine tombée sur une panne 5xx se perd au rechargement, même avec `fix:plan_funkloch_1223`.
+- **Disposition** : App.jsx 14400 et 14603 disent « gesendet » avant la réponse du serveur.
+
+## Pas vérifié
+Team & Rollen avec de vrais comptes : pas de compte réel chez nous.
+
 ## Pas encore regardé
-Team & Rollen avec de vrais comptes (le banc n'a pas ce service) ; vitesse ; un vrai téléphone. Material, Unterkunft et QM : les fenêtres qui s'ouvrent (remplir, enregistrer) et le téléphone.
+Vitesse ; téléphone pour Material, Unterkunft et QM ; un vrai téléphone. Kaution, Schlüssel, fichiers joints, Ausgabe de matériel.
 
 
 ## Prüfassistent (ordre COORD4 de 12:05Z) · sha 81b290ef3f8

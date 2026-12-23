@@ -295,3 +295,61 @@ Images : `a4/tel-fahrer-vorher-390.jpg`, `a4/tel-fahrer-nachher-390.jpg`, `a4/te
 - « Auto ↔ Mitarbeiter » et les propositions de voiture libre ne montrent pas encore « noch nicht zurück ».
 
 Images : `a4/austritt-glocke-390.jpg`, `a4/austritt-rueckgabe-390.jpg`.
+
+## Lots 11 et 12 (23.12., 126a09275b0 et a364c14583d)
+
+**1. Une voiture pas encore rendue ne se dit plus libre.** « noch nicht zurück: Linus Tannreich » dans la Fahrzeugliste et « Auto ↔ Mitarbeiter », vu à 1440 et 390. Dans le Fahrzeugbedarf et chez le Zwilling, elle passe en dernier avec cette raison : prouvé par test, pas à l'écran.
+
+**2. « Ist zurück, ohne Protokoll ».** Une personne partie ne signe plus. Le Fuhrpark peut dire que la voiture et la clé sont là, après une question. La mention et la cloche tombent, qui l'a dit et quand reste écrit. Même droit que le Protokoll. Joué au banc à 390.
+
+**3. Une voiture au nom de quelqu'un sans période de Zuordnung.** Son départ laisse maintenant une trace sur la fiche. La mention s'affiche et la cloche tombe comme pour les autres. Prouvé par test.
+
+**4. Cloche quand personne n'a le profil Fuhrpark.**
+- Titulaire absent : la Vertretung recevait déjà sa copie. Rien à changer.
+- Aucun compte : la Vertretung était sautée, l'Administrator seul recevait. Corrigé dans `zwilling_glocke_ziele`, une condition, migration **20261223530000 avec son retour, pas posée** (COORD2).
+- Prouvé au banc : sans compte, Material la reçoit ; sans Vertretung, l'Administrator ; le retour rend le corps d'hier, même empreinte.
+- La règle vaut pour toutes les cloches rattachées au catalogue, pas seulement celle-ci.
+
+**5. Material : un manque se dit une fois** (clé `ressourcen:info_1223`). « Fehlt 8 Stück · Testdorf BÜ · ab 25.12. » reste dans la Materialprüfung. La carte du dessus ne le répète plus, elle dit où regarder et garde le nombre.
+
+**6. « Material » ou « Fuhrpark » responsable, dans le Planspiel.**
+- Cause : ce jour-là le Fuhrpark est absent au banc, Material le remplace. La direction, Material et Fuhrpark ont le droit de voir cette absence, les autres non.
+- Le bon mot est « Fuhrpark ». Pour qui voit l'absence : « Materialwirtschaft (für Fuhrpark) ». La page l'écrit déjà ainsi quand une passation arrive en direct, mais pas à l'ouverture.
+- Fait côté app : le cas porte maintenant `fuer`. Aucun droit ne change.
+- **Reste, page du compte 2** : dans `fallBau`, remplacer `wer: PN[f.wer] || 'Der Zwilling'` par `wer: (PN[f.wer] || 'Der Zwilling') + (f.fuer && PN[f.fuer] ? ' (für ' + PN[f.fuer] + ')' : '')`. Avant cela, rien ne change à l'écran.
+
+**7. « Verbrauch speichern » bloqué** : déjà gris, curseur interdit, chez Einsatzleiter et Kraftstoff. Rien à corriger.
+
+Images : `a4/austritt-zuordnung-390.jpg`, `a4/austritt-ist-zurueck-390.jpg`.
+
+## Lot 13 : l'ordre de 19:40 au bureau, sur téléphone (23.12., 22656d40838)
+
+Clé neuve `ressourcen:platz_1223`, éteinte. Jusqu'à 40rem de large seulement ; au bureau rien ne change. Base : `c4/app-gesamt-next-1223` @ 6a34d38bd87.
+
+**Mesuré à 360 × 780, clé éteinte puis allumée, mêmes données inventées :**
+
+| Écran | Hauteur avant | après | Mots, premier écran avant | après | Ce qu'on voit sans défiler |
+|---|---|---|---|---|---|
+| Fahrzeugliste | 5 398 px | 2 302 | 108 | 128 | 0 voiture, puis 5 |
+| Auto ↔ Mitarbeiter | 21 341 px | 4 213 | 132 | 126 | le Bedarf, puis aussi le début de la semaine |
+| Übergabe-Protokolle | 5 579 px | 2 631 | 133 | 130 | 1 voiture, puis 5 et le début d'une 6e |
+| TÜV & Wartung | 3 528 px | 1 973 | 139 | 122 | les 2 TÜV pressés, sans l'explication devant |
+| Material | 5 031 px | 4 613 | 107 | 129 | l'alerte « Materialprüfung » apparaît |
+| Kraftstoff | 4 182 px | 2 755 | 117 | 115 | pareil ; les demandes viennent plus bas, une ligne chacune |
+
+Sur la Fahrzeugliste, il y a plus de mots qu'avant, mais ce sont des voitures au lieu de réglages.
+
+- Une voiture, une demande de Kraftstoff = une ligne ; la toucher ouvre la carte entière, avec les mêmes boutons.
+- Réglages, Führerscheine, « Alle TÜV-Termine », Postfach du Material, Rückgaben : une ligne fermée. Explications : « So funktioniert es », en bas de leur bloc.
+- Fahrzeugbedarf commence sur « nur offene » ; la case remet tout.
+- Rien n'est retiré. Menu et barre du bas inchangés. La recherche ouvre la ligne qu'elle vise : joué. Une demande ouverte montre « Annehmen » et « Ablehnen » : vu, pas cliqué.
+- Tourner le téléphone ne ferme rien et ne perd aucune saisie.
+
+**Kraftstoff, la répétition** (clé `ressourcen:info_1223`) : la bande rouge garde le nombre et le lien. Les noms, le montant et le jour sont dans la ligne du Zwilling. Trois bancs surveillaient ce texte ; ils portent un complément nommé. Aucun ne protégeait un calcul ou un droit.
+
+**Reste :**
+- Material : les Baustellen de la semaine (350 à 510 px chacune) et la barre du haut sont dans `src/legacy/App.jsx`, fichier gelé. C'est presque toute la hauteur qui reste.
+- Kraftstoff : la Hochrechnung du mois est encore avant les demandes.
+- Les autres onglets du Fuhrpark (ADAC, Versicherung, Kfz-Kosten, Ereignisse, Fahrten), Unterkunft et Fahrgemeinschaft : pas faits.
+
+Images : `a4/platz-vorher-oben-nachher-unten-360.jpg`, `a4/platz-offen-360.jpg`, `a4/platz-kraftstoff-suche-360.jpg`.
