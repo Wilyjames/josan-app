@@ -52,7 +52,7 @@ describe("Dokumente", () => {
   it("périmé sans Schicht : une seule ligne pour tous, jamais compté deux fois ; rien à faire = une phrase", () => {
     const bald = [{ status: "abgelaufen", mitarbeiterId: "id-Alba", typId: "sipo", maName: "Alba", typName: "Probe-Schein", ablaufAm: "2026-12-18" }, { status: "abgelaufen", mitarbeiterId: "id-C", typId: "eh", maName: "Cleo", typName: "Erste Hilfe", ablaufAm: "2026-12-03" }, { status: "laeuft_ab", mitarbeiterId: "id-D", typId: "eh", ablaufAm: "2027-01-03" }];
     const l = nachweisLage({ zeilen: [zeile()], schichten: [sch("Alba", H)], bald, heute: H }); ganz(l); expect(l.faelle).toHaveLength(2); expect(l.faelle[1].liste).toEqual(["Cleo · Erste Hilfe · abgelaufen 03.12."]);
-    expect(nachweisLage({ schichten: [sch("Alba", H)], heute: H })).toEqual({ satz: "Bei der einen eingeplanten Person der nächsten sechs Wochen sind die Nachweise in Ordnung.", faelle: [] });
+    expect(nachweisLage({ schichten: [sch("Alba", H)], heute: H })).toEqual({ satz: "Die eine eingeplante Person der nächsten sechs Wochen ist nicht wegen eines Nachweises gesperrt.", faelle: [] });
     expect(nachweisLage({ heute: H }).satz).toBe("In den nächsten sechs Wochen ist niemand eingeplant.");
   });
 });

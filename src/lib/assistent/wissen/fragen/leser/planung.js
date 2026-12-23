@@ -46,7 +46,7 @@ export const PLANUNG = {
     leser(x) {
       const z = zeitraum(x.f), leer = ohneWoche(x, z); if (leer) return leer;
       const drin = new Set(schichtenIn(x, z).map((e) => namensSchluessel(e.name)));
-      const weg = new Set(x.q.antraege.filter((a) => lebt(a) && ["urlaub", "krank"].includes(a.typ) && txt(a.status) === "genehmigt" && beruehrt(a.von, a.bis, z)).map((a) => namensSchluessel(a.name)));
+      const weg = new Set(x.q.antraege.filter((a) => lebt(a) && (a.typ === "urlaub" ? txt(a.status) === "genehmigt" : ["krank", "abwesend"].includes(a.typ) && ["genehmigt", "eingereicht", "in_pruefung"].includes(txt(a.status))) && beruehrt(a.von, a.bis, z)).map((a) => namensSchluessel(a.name)));
       const frei = aktive(x).filter((m) => !istBuero(m) && !drin.has(namensSchluessel(m.name)) && !weg.has(namensSchluessel(m.name))).map((m) => txt(m.name)).sort((a, b) => a.localeCompare(b));
       return satz(frei.length ? `${z.wort}: ${zahlWort(frei.length, "Person hat", "Personen haben")} keine Schicht und keine Abwesenheit.` : `${z.wort}: Niemand ist die ganze Zeit frei.`, frei.map((n) => ({ text: n, ziel: PLAN })), { ziel: PLAN, max: 20 });
     },

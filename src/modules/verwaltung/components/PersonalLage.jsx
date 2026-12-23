@@ -16,7 +16,7 @@ import { schreibWacheFehler } from "./schreibWache.js";
 import { planEinsaetze } from "../../zwillingRegler/verhalten/PersonalZwilling.jsx";
 import { nachweisZeilen, stammBefund } from "../../zwillingRegler/verhalten/personalZwilling.js";
 import { urlaubAnspruchStandardFest } from "../urlaubSaisieFest.js";
-import { urlaubAnspruchAnzeige, laeuftAbListe } from "../logic.js";
+import { urlaubAnspruchAnzeige, laeuftAbListe, nichtPlanbar } from "../logic.js"; import { nachweisSperrt } from "../nachweisSperrt1223.js";
 import { personalLageAn, nachweisLage, urlaubLage, abwesenheitLage, stammLage } from "../personalLage.js";
 import { verwaltungRepository } from "../repository.js";
 import { krankOhneAU } from "../../abwesenheit/logic.js";
@@ -80,7 +80,7 @@ function Nachweise({ vw, mitarbeiter, weeks, einstellungen, vorsorge, ...rest })
   const lage = useMemo(() => {
     const heute = heuteIso(), schichten = planEinsaetze(weeks || []);
     const zeilen = nachweisZeilen({ art: vorsorge ? "medizinisch" : "dokumente", mitarbeiter, maDokumente: vw.maDokumente || [], dokumentTypen: vw.dokumentTypen || [], maFunktionen: vw.maFunktionen || {}, einstellungen, schichten, heute });
-    return nachweisLage({ zeilen, schichten, heute, uhrzeit: uhrBerlin(), vorsorge, bald: vorsorge ? [] : laeuftAbListe(vw.maDokumente || [], vw.dokumentTypen || [], mitarbeiter, new Date()).filter((d) => d.kategorie !== "medizinisch" && d.kategorie) });
+    return nachweisLage({ zeilen, schichten, heute, uhrzeit: uhrBerlin(), vorsorge, sperrt: vorsorge ? undefined : nachweisSperrt(nichtPlanbar(mitarbeiter, vw.maDokumente || [], vw.dokumentTypen || [], vw.maFunktionen || {}, new Date(), einstellungen)), bald: vorsorge ? [] : laeuftAbListe(vw.maDokumente || [], vw.dokumentTypen || [], mitarbeiter, new Date()).filter((d) => d.kategorie !== "medizinisch" && d.kategorie) });
   }, [vw.maDokumente, vw.dokumentTypen, vw.maFunktionen, mitarbeiter, weeks, einstellungen, vorsorge]);
   return <LageZuerst lage={lage} anker="personal.lage" knopf={geste({ vw, ...rest })} />;
 }
