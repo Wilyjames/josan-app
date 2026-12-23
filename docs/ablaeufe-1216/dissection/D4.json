@@ -8043,7 +8043,7 @@
    "ecran": "aucun écran : écouteur posé au démarrage (src/main.jsx:190)",
    "declencheur": "événement:sSet(state:fuelreq) dans ce navigateur (domaenen.js:35, nachfuehren true)",
    "profil": "kraftstoff",
-   "droit": "src/modules/datencenter/domaenen.js:40 (autorité kraftstoff) ; porte torWache(\"dateien\") src/modules/datencenter/registerRepository.js:551 ; src/lib/roles.js:1339 (dateien.standard contient kraftstoff) ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:417",
+   "droit": "src/modules/datencenter/domaenen.js:40 (autorité kraftstoff) ; porte torWache(\"dateien\") src/modules/datencenter/registerRepository.js:554 ; src/lib/roles.js:1339 (dateien.standard contient kraftstoff) ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:417",
    "doutes": "Tourne dans le navigateur de QUI a écrit state:fuelreq (Mitarbeiter compris : torWache se tait devant « mitarbeiter », torwache.js:77) ; si le serveur refuse la clé pour ce profil, l'inscription échoue en silence (rapport en mémoire seulement). von=null au démarrage : Verlauf sans acteur.",
    "lot": "datencenter"
   },
@@ -8097,7 +8097,7 @@
    "ecran": "suite de la Nachführung, sans écran ; la même recherche à la main : src/modules/datencenter/components/DatencenterSituationen.jsx:98",
    "declencheur": "geste:datencenter.registerNachfuehren (dokumente.neu > 0)",
    "profil": "kraftstoff",
-   "droit": "porte torWache(\"dateien\") src/modules/datencenter/registerRepository.js:556 ; src/lib/roles.js:1339 ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:418",
+   "droit": "porte torWache(\"dateien\") src/modules/datencenter/registerRepository.js:559 ; src/lib/roles.js:1339 ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:418",
    "doutes": "weeksLesen rend [] (src/main.jsx:190) : sans plan, les indices Kasten/Einsatz manquent, seules les propositions par personne restent possibles.",
    "lot": "datencenter"
   },
@@ -8149,7 +8149,7 @@
    "ecran": "DatencenterView › Zu klären › Zuordnungen zu bestätigen (src/modules/datencenter/components/DatencenterSituationen.jsx:134)",
    "declencheur": "clic",
    "profil": "verwaltung",
-   "droit": "src/lib/roles.js:1339 (dateien.standard : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) ; garde d'écran darfDateien src/modules/datencenter/components/DatencenterView.jsx:97 ; porte torWache(\"dateien\") src/modules/datencenter/registerRepository.js:556 ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:411 (clés du Datencenter → dateien) ; state:dokumentregister_zeiger supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:418",
+   "droit": "src/lib/roles.js:1339 (dateien.standard : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) ; garde d'écran darfDateien src/modules/datencenter/components/DatencenterView.jsx:97 ; porte torWache(\"dateien\") src/modules/datencenter/registerRepository.js:559 ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:411 (clés du Datencenter → dateien) ; state:dokumentregister_zeiger supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:418",
    "lot": "datencenter"
   },
   {
@@ -8199,7 +8199,7 @@
    "ecran": "DatencenterView › Zu klären (src/modules/datencenter/components/DatencenterSituationen.jsx:157)",
    "declencheur": "clic",
    "profil": "verwaltung",
-   "droit": "src/lib/roles.js:1339 (dateien.standard : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) ; garde d'écran darfDateien src/modules/datencenter/components/DatencenterView.jsx:97 ; porte torWache(\"dateien\") src/modules/datencenter/registerRepository.js:556 ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:411 (clés du Datencenter → dateien) ; state:dokumentregister_zeiger supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:418",
+   "droit": "src/lib/roles.js:1339 (dateien.standard : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) ; garde d'écran darfDateien src/modules/datencenter/components/DatencenterView.jsx:97 ; porte torWache(\"dateien\") src/modules/datencenter/registerRepository.js:559 ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:411 (clés du Datencenter → dateien) ; state:dokumentregister_zeiger supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:418",
    "lot": "datencenter"
   },
   {
@@ -8247,7 +8247,7 @@
    "ecran": "DatencenterView › Zu klären (src/modules/datencenter/components/DatencenterSituationen.jsx:159)",
    "declencheur": "clic",
    "profil": "verwaltung",
-   "droit": "src/lib/roles.js:1339 (dateien.standard : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) ; garde d'écran darfDateien src/modules/datencenter/components/DatencenterView.jsx:97 ; porte torWache(\"dateien\") src/modules/datencenter/registerRepository.js:556 ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:411 (clés du Datencenter → dateien) ; state:dokumentregister_zeiger supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:418",
+   "droit": "src/lib/roles.js:1339 (dateien.standard : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) ; garde d'écran darfDateien src/modules/datencenter/components/DatencenterView.jsx:97 ; porte torWache(\"dateien\") src/modules/datencenter/registerRepository.js:559 ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:411 (clés du Datencenter → dateien) ; state:dokumentregister_zeiger supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:418",
    "lot": "datencenter"
   },
   {
@@ -8298,7 +8298,7 @@
    "ecran": "Zu klären › Ziel zuordnen › Plan (src/modules/datencenter/components/DatencenterZuordnen.jsx:32) ; fiche (DokumentFiche.jsx:60)",
    "declencheur": "clic",
    "profil": "verwaltung",
-   "droit": "src/lib/roles.js:1339 (dateien.standard : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) ; garde d'écran darfDateien src/modules/datencenter/components/DatencenterView.jsx:97 ; porte torWache(\"dateien\") src/modules/datencenter/registerRepository.js:556 ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:411 (clés du Datencenter → dateien) ; state:dokumentregister_zeiger supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:418",
+   "droit": "src/lib/roles.js:1339 (dateien.standard : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) ; garde d'écran darfDateien src/modules/datencenter/components/DatencenterView.jsx:97 ; porte torWache(\"dateien\") src/modules/datencenter/registerRepository.js:559 ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:411 (clés du Datencenter → dateien) ; state:dokumentregister_zeiger supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:418",
    "doutes": "Trois clics : Ziel+Bedeutung, Plan ansehen, puis « Ja, diesen Schritt » (planSchritt.js:52). Un mois clos est seulement signalé (zielWahl.js:54).",
    "lot": "datencenter"
   },
@@ -8356,7 +8356,7 @@
    "ecran": "Zu klären › Auffälligkeiten › Plan ansehen (src/modules/datencenter/components/DatencenterAuffaelligkeiten.jsx:96)",
    "declencheur": "clic",
    "profil": "verwaltung",
-   "droit": "src/lib/roles.js:1339 (dateien.standard : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) ; garde d'écran darfDateien src/modules/datencenter/components/DatencenterView.jsx:97 ; porte torWache(\"dateien\") src/modules/datencenter/registerRepository.js:556 ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:411 (clés du Datencenter → dateien) ; state:dokumentregister_zeiger supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:418",
+   "droit": "src/lib/roles.js:1339 (dateien.standard : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) ; garde d'écran darfDateien src/modules/datencenter/components/DatencenterView.jsx:97 ; porte torWache(\"dateien\") src/modules/datencenter/registerRepository.js:559 ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:411 (clés du Datencenter → dateien) ; state:dokumentregister_zeiger supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:418",
    "lot": "datencenter"
   },
   {
@@ -8413,7 +8413,7 @@
    "ecran": "Aperçu › fiche › Geschlossene Zuordnungen (src/modules/datencenter/components/DokumentFiche.jsx:82)",
    "declencheur": "clic",
    "profil": "verwaltung",
-   "droit": "src/lib/roles.js:1339 (dateien.standard : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) ; garde d'écran darfDateien src/modules/datencenter/components/DatencenterView.jsx:97 ; porte torWache(\"dateien\") src/modules/datencenter/registerRepository.js:556 ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:411 (clés du Datencenter → dateien) ; state:dokumentregister_zeiger supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:418",
+   "droit": "src/lib/roles.js:1339 (dateien.standard : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) ; garde d'écran darfDateien src/modules/datencenter/components/DatencenterView.jsx:97 ; porte torWache(\"dateien\") src/modules/datencenter/registerRepository.js:559 ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:411 (clés du Datencenter → dateien) ; state:dokumentregister_zeiger supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:418",
    "lot": "datencenter"
   },
   {
@@ -24927,7 +24927,7 @@
      "quoi": "la paie n'entre jamais au registre par la Nachführung"
     },
     {
-     "ou": "src/modules/datencenter/registerRepository.js:551",
+     "ou": "src/modules/datencenter/registerRepository.js:554",
      "plafond": "droit dateien",
      "quoi": "torWache sur les fiches"
     }
@@ -50337,13 +50337,13 @@
    "lot": "datencenter"
   },
   {
-   "ou": "src/modules/datencenter/registerRepository.js:551",
+   "ou": "src/modules/datencenter/registerRepository.js:554",
    "plafond": "droit dateien",
    "quoi": "torWache sur state:dokumentregister",
    "lot": "datencenter"
   },
   {
-   "ou": "src/modules/datencenter/registerRepository.js:556",
+   "ou": "src/modules/datencenter/registerRepository.js:559",
    "plafond": "droit dateien",
    "quoi": "torWache sur state:dokumentregister_zeiger",
    "lot": "datencenter"
