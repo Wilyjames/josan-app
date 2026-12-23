@@ -9,16 +9,17 @@ import { rhythmusWorte, WOCHENTAGE } from "../../../lib/assistent/heute.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import ZeitFeld from "../../../components/ZeitFeld.jsx";
 import { geraeteSpeicher } from "../../smart/speicher.js";
-import { dauerKonto, dauerUmziehen, DAUER_EREIGNIS } from "../handelnKonto.js";
+import { dauerKonto, dauerUmziehen, wannWorte, DAUER_EREIGNIS } from "../handelnKonto.js";
 
 const QK = ["josan", "dauer-konto"];
 const datum = (iso) => { const d = new Date(String(iso || "")); return isNaN(d) ? "" : d.toLocaleString(activeLocale(), { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" }); };
 const AUSGANG = { ausgefuehrt: "ausgeführt", gescheitert: "nicht ausgeführt" };
 
-export function DauerKontoAnsicht({ lage, fehler = false, meldung = null, busy = false, onVorbereiten = null, onNein = null, onStand = null, onNeu = null }) {
+export function DauerKontoAnsicht({ lage, fehler = false, meldung = null, busy = false, onVorbereiten = null, onNein = null, onStand = null, onNeu = null, onWacheWeg = null }) {
   const [satz, setSatz] = useState(""); const [tag, setTag] = useState("4"); const [uhrzeit, setUhrzeit] = useState("15:00");
   const v = lage ? lage.vorbereitungen : [];
   const warten = v.filter((x) => x.stand === "wartet_auf_ja");
+  const wachen = (lage && lage.wachen) || [];
   const letzte = v.filter((x) => x.stand === "ja").slice(0, 3);
   const laufend = lage ? lage.auftraege.filter((a) => a.stand !== DAUER_STAND.BEENDET) : [];
   const anlegen = async () => {
@@ -60,6 +61,18 @@ export function DauerKontoAnsicht({ lage, fehler = false, meldung = null, busy =
               </li>);
           })}
         </ul>) : lage ? <p className="ja-stumm" data-anker="assistent.dauer.konto-keiner">{tt("Noch kein Dauerauftrag.")}</p> : null}
+      {wachen.length ? (
+        <>
+          <h4 className="jah-h">{tt("Darauf achtet Josan für dich")}</h4>
+          <ul className="jah-liste" data-anker="assistent.wachen">
+            {wachen.map((w) => (
+              <li key={w.id} className="jah-zeile" data-art={w.art}>
+                <span className="jah-satz">{w.satz}</span>
+                <span className="jah-rh">{w.art === "zeit" ? wannWorte(w.faelligAm) : `${tt("Leistungsnachweis")} · ${w.baustelle || tt("jede Baustelle")}${w.kw ? ` · KW ${w.kw}` : ""}`}</span>
+                <span className="jah-gesten"><button type="button" className="ja-btn" data-anker="assistent.wache-weg" disabled={busy} onClick={() => onWacheWeg(w)}>{tt("Nicht mehr nötig")}</button></span>
+              </li>))}
+          </ul>
+        </>) : null}
       {letzte.length ? (
         <ul className="jah-liste" data-anker="assistent.dauer.konto-letzte">
           {letzte.map((x) => (
@@ -106,5 +119,5 @@ export default function DauerKonto({ person = null, onVorbereiten = null, busy =
     try { const refus = await f(...a); setMeldung(refus || null); return refus; } finally { setLaeuft(false); qc.invalidateQueries({ queryKey: QK }); }
   };
   return <DauerKontoAnsicht lage={q.data || null} fehler={q.isError} meldung={meldung} busy={busy || laeuft}
-    onVorbereiten={onVorbereiten} onNein={geste((v) => k.nehmen(v, false))} onStand={geste((a, s) => k.stand(a, s))} onNeu={geste((n) => k.anlegen(n))} />;
+    onVorbereiten={onVorbereiten} onNein={geste((v) => k.nehmen(v, false))} onStand={geste((a, s) => k.stand(a, s))} onNeu={geste((n) => k.anlegen(n))} onWacheWeg={geste((w) => k.wacheWeg(w.id))} />;
 }

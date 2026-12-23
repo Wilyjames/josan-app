@@ -93,11 +93,14 @@ it("la préparation : deux appareils disent oui en même temps, UN message part,
 it("un brouillon passe d'un appareil à l'autre et ne part qu'une fois ; le retour propose la seconde nouvelle", async () => {
   const a = await geraet("eva"); await frage(a, "Schick Max Muster eine Nachricht: Treffpunkt ist Tor Nord");
   await a.waitForSelector(A("assistent.befehl.ja")); await a.waitForTimeout(1200);
+  expect(await a.innerText(A("assistent.befehl.entwurf"))).toMatch(/Max Muster[\s\S]*Treffpunkt ist Tor Nord/);   // le nom et le texte AVANT le oui
   const b = await geraet("eva", { breite: 360, hoehe: 780 }); await reiter(b, "Aufträge");
   await b.waitForSelector(A("assistent.auftrag.annehmen")); await ohneDebord(b); await bild(b, "s2-auftraege-360");
   await b.click(A("assistent.auftrag.annehmen")); await b.waitForSelector(A("assistent.befehl.ja"));
   expect(gesendet).toHaveLength(0);
+  await b.locator(A("assistent.befehl")).scrollIntoViewIfNeeded(); await bild(b, "s2-nachricht-text-360");
   await b.click(A("assistent.befehl.ja")); await b.waitForSelector(A("assistent.befehl.zurueck"));
+  expect(gesendet[0]).toMatchObject({ an: "ma:m1", text: "Treffpunkt ist Tor Nord", titel: "Nachricht von Eva Einsatz" });
   await a.click(A("assistent.befehl.ja")); await a.waitForTimeout(800);
   expect(gesendet).toHaveLength(1);
   expect(await a.innerText(A("assistent.befehl"))).toContain("schon beantwortet");
@@ -132,6 +135,18 @@ it("le relais : la question arrive avec ses faits, une seule réponse gagne, ell
   expect(await eva.innerText(A("lage.relais.antwort"))).toBe("Hauptstraße 1"); await bild(eva, "s2-relais-antwort-1440");
   expect(await glocken(db, "eva", "assistent_relais")).toHaveLength(1);
   for (const p of [vera, viktor, eva]) await p.context().close();
+}, 180000);
+
+it("« Erinnere mich … » : noté sur le compte après le oui, visible sur l'autre appareil, la cloche sonne sans l'app", async () => {
+  const a = await geraet("vera", { breite: 360, hoehe: 780 }); await frage(a, "Erinnere mich in 3 Tagen um 8 an den TÜV");
+  await a.waitForSelector(A("assistent.befehl.ja")); expect((await rpcAls(db, "vera")("josan_dauer_lage")).wachen).toEqual([]);
+  await ohneDebord(a); await bild(a, "s2-erinnere-mich-360");
+  await a.click(A("assistent.befehl.ja")); await a.waitForSelector(A("assistent.befehl.zurueck"));
+  const b = await geraet("vera", { param: "&dark=1" }); await reiter(b, "Heute"); await b.waitForSelector(A("assistent.wachen"));
+  expect(await b.innerText(A("assistent.wachen"))).toContain("Denk an den TÜV"); await b.locator(A("assistent.wachen")).scrollIntoViewIfNeeded(); await bild(b, "s2-heute-wachen-1440-dunkel");
+  await a.context().close(); await b.context().close();
+  await db.query("select public.josan_wachen_pruefen(now() + interval '4 days')");
+  expect((await glocken(db, "vera", "assistent_wache")).map((g) => g.text)).toEqual(["Denk an den TÜV"]);
 }, 180000);
 
 it("clé AUS : aucun appel neuf, aucune carte neuve, la phrase « Jeden Freitag … » comme hier", async () => {

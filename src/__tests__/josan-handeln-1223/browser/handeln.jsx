@@ -26,6 +26,6 @@ const tueren = {
 const KONTEXT = { drole: q.get("rolle"), schreibRechte: {}, person: { name: q.get("name"), maId: "" }, kontoId: q.get("sub") };
 export function Relais() { const r = useRelaisLage(); return <section className="card"><h3>Wartet auf dich</h3><RelaisVoll r={r} onGehZu={(z) => { window.__geoeffnet = z; }} /></section>; }
 createRoot(document.getElementById("root")).render(
-  <QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}><div className="shell"><main className="content main">
+  <QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}><div className="shell"><aside /><main className="content main">
     {q.get("schirm") === "relais" ? <Relais /> : <AssistentFrage welt={WELT} kontext={KONTEXT} sprache="de" gross tueren={tueren} />}
   </main></div></QueryClientProvider>);

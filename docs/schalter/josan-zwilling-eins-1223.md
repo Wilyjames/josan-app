@@ -17,3 +17,14 @@ Module : `src/modules/planspielFassung/josan/schalter.js`.
 ## Ce que la clé ne change pas
 
 La paie (ni lue, ni montrée), les droits, les freins de l'autopilote. Une lecture qui manque se dit « nicht gelesen », jamais 0.
+
+## Handeln (S2-HANDELN, 23.12.2026) : Josan prépare, la personne dit oui
+
+Migrations à poser AVANT la clé, dans l'ordre : `20261223300000`, `301000`, `302000`, `303000` (retour : l'inverse, de 303000 à 300000).
+
+- « Jeden Freitag um 15 Uhr: … » : un ordre permanent du compte ; préparé au serveur, avec une cloche, un seul oui sur tous les appareils.
+- Un ordre se prend au serveur avant de partir : jamais deux fois. Le serveur se tait : rien ne part.
+- Une nouvelle porte son propre texte ; les noms et le texte se lisent avant le oui. « Erinnere alle, die noch nicht bestätigt haben » trouve les personnes.
+- « Tausche A und B am … » : les deux lignes ou aucune, avec le retour.
+- « Erinnere mich … », « Sag mir, wenn der LN … da ist » : le serveur veille toutes les 5 minutes et sonne une fois.
+- Une question à un autre profil : une seule réponse gagne ; elle revient dans la Lage de qui demandait.
