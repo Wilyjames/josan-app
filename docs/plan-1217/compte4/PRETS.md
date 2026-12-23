@@ -114,5 +114,7 @@ NE PAS POSER, autre branche, attend le Chef :
 - `fix:feld_cursor_1223` : un curseur posé sans frappe n'efface plus ce qu'un collègue vient d'écrire. Le champ corrigé (`GeduldigesFeld`) sert aussi dans des écrans Lohn : seul l'affichage du champ change, aucun calcul ni fichier de paie touché.
 Épreuves et limites : planspiel-direkt-1223/prets/K11.md.
 
-## K11 · PRÊT · c4/fix-start-wiederholt-1223 @ ebe960cbcf7, une clé `start_wiederholt_1223` (éteinte, Empfehlung : an), aucune migration
-Déjà réuni par COORD2 dans h96d (3ad4ba9ac80, avec 602808c75f8) ; ebe960cbcf7 n'ajoute que la fiche. Écran « Keine Verbindung zum Server » à l'ouverture : l'app redemande seule. Épreuves, limites et un défaut voisin : planspiel-direkt-1223/prets/K11.md.
+## K11 · PAS ENCORE PRÊT (tests de Berlin en cours) · c4/fix-start-wiederholt-1223 @ 14443fe59c6, REMPLACE 602808c75f8 (dans h96d), ebe960cbcf7 et 351f588fdeb
+Clés `start_wiederholt_1223` et `fix:plan_funkloch_1223`, à allumer ENSEMBLE, avec cette tête. Aucune migration.
+## K11 · PAS ENCORE PRÊT (tests en cours) · c4/fix-sitzung-haengt-1223 @ f76675894c2, sur 3ad4ba9ac80, clé `fix:sitzung_haengt_1223` (éteinte), aucune migration
+Le renouvellement de session suspendu est coupé et renvoyé, un seul à la fois, tous onglets compris. Fiche : docs/schalter/fix-sitzung-haengt-1223.md. Se réunit avec la première sans conflit.

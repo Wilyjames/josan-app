@@ -1,0 +1,5 @@
+import { createRequire } from 'node:module'; const { chromium } = createRequire('/home/user/josan-app/')('playwright');
+const px = process.env.HTTPS_PROXY || process.env.https_proxy; const b = await chromium.launch(px ? { proxy: { server: px } } : {}), c = await b.newContext({ viewport: { width: 1440, height: 900 }, ignoreHTTPSErrors: true }), p = await c.newPage(); const weg = [], err = [];
+p.on('framenavigated', f => { if (f === p.mainFrame()) weg.push(new URL(f.url()).pathname + new URL(f.url()).search); }); p.on('pageerror', e => err.push(String(e.message).slice(0, 120)));
+await p.goto('https://josan-cockpit.de/planspiel-fassung/', { waitUntil: 'domcontentloaded', timeout: 60000 }); await p.waitForTimeout(9000);
+console.log('Weg:', weg.join(' → ')); console.log('Seitenfehler:', err.length, err.slice(0, 2)); console.log('Anmeldung sichtbar:', await p.evaluate(() => !!document.querySelector('input[type=password]')), '· Stadt sichtbar:', await p.evaluate(() => !!document.getElementById('stadt'))); await b.close();

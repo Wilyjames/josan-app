@@ -51,3 +51,27 @@ Base : c8df5beecde, puis 3ad4ba9ac80 ; socle Z0 5671be67b37 ; S3 c59d7ea2cd2 ; S
 ## Lot 6 · socle 6b de Z0 (e96d44d20c4) · 50386153a2d
 - La Lage partage le calcul des autres écrans : jamais deux à la fois. Ce qui arrive encore se dit « Wird geladen … ».
 - Tests : 1 991 verts (smart, zwillingNeu, planspielFassung/direkt, rendu des écrans, carte du direct) ; vrais clics chez la direction, 10 sur 10. La grande série entière n'a pas été rejouée.
+
+## Lot 7 · la lecture unique de Z5 · e3b84333fc6 (contient 79e65420632)
+- `smart/lageErste.js` : `schirmLesen("lage")` part une fois par compte, **dès que le code de l'app est chargé**, et non quand la Lage se dessine. La file, les listes du compte et les derniers cas calculés viennent de cette seule réponse.
+- Sans la migration 20261223212000, clé éteinte, refus ou part vide : les lectures d'avant. Les cas gardés sont montrés avec leur heure, jamais après 24 heures. Deux clés nécessaires : `josan:zwilling_eins_1223` et `zwilling:nach_planspiel_1223`.
+- **Mesuré dans l'app montée** (`scripts/smart-lage-1223/start.mjs` ; 360, processeur ×4, 60 ms ajoutées à chaque demande, monde inventé, appareil déjà utilisé, rechargement sur `/lage`, avant et après en alternance) : temps jusqu'à la première chose de la liste.
+
+| | Avant (50386153a2d) | Après | Essais |
+|---|---|---|---|
+| Einsatzleitung | 5,4 s (4,6 à 6,1) | **3,1 s** (3,0 à 3,8) | 8 et 8 |
+| Direction | 4,3 s (4,1 à 6,1) | **3,1 s** (2,9 à 3,7) | 8 et 8 |
+| Einsatzleitung, migration absente | | 5,1 s (4,5 à 5,8), comme avant | 4 |
+
+- La liste est maintenant dans la première image de l'écran. **Les 2 secondes ne sont pas tenues à processeur ×4** : les 3 secondes qui restent sont le démarrage de la coque (code et premier dessin), pas la Lage.
+- Le nombre total de demandes ne baisse presque pas (59 ou 60, contre 60) : une lecture en remplace deux. Le reste vient des anciens moteurs de l'app.
+- Branchée seulement au dessin de la Lage, comme d'abord essayé, cette lecture ne faisait rien gagner.
+- `lage-neu.css` : tailles de texte de l'échelle `--fs-*` (11 écarts corrigés).
+- Tests : 294 fichiers voisins joués, 3 548 essais verts. Trois fichiers rouges, aucun ne vient de ce geste : 1) `q9-textes-garde-1213`, il reste 13 tailles dans `zwillingNeu/kern/stil.css` (Z0) ; 2) `ueberwachung-r8`, un numéro de ligne cité a bougé dans l'écran des ordres ; 3) `heute-buero-1219-chromium`, navigateur du banc absent ici. 1) et 2) étaient déjà rouges sur 50386153a2d. Vrais clics chez la direction : 10 sur 10. La grande série entière n'a pas été rejouée.
+
+### Une même Schicht sur deux lignes : l'exemple exact (Z0)
+Einsatzleitung, après avoir ouvert Plan, Monat et Cockpit. Schicht : semaine `21.12-27.12.26`, bloc 1, jour 3 (24.12.2026, Beispielhausen Bf).
+- événement du serveur : `ereignis:ausfall:schicht:3895565cde04a9d0`, `objekt_ref` `3895565cde04a9d0`, aucun lieu, « Eine Schicht hat keine Besetzung » ;
+- cas calculé : `abwesend-beispielhausenbf`, sorte « Stelle unbesetzt », `objekte: ["schicht:1-3"]`, `fristIso: 2026-12-24T07:00`.
+- La preuve : `kurzHash("schicht:21.12-27.12.26|1|3")` = `3895565cde04a9d0` (`schichtKette`, `zwillingZustand/objektSchluessel1213.js`).
+- **Pas un doublon** : le 25.12.2026, l'événement `379554c9e504b4d5` est le bloc 1 (Beispielhausen Bf), le cas `posten-testdorfbue` est le bloc 3 (Testdorf BÜ).

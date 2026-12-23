@@ -40,7 +40,7 @@ const STOPPAPP = (() => {
   /* Der Block unter „Rechte“ */
   function block() {
     if (!da()) return ''; if (!fragt && Date.now() - um > FRISCH) setTimeout(lesen, 0);
-    const darf = !!Z && Z.darf && S.profil === 'gf' && fehlt === null, kopf = '<h3>Echter Stopp je Bereich</h3><p>Ein Stopp hält alles im Bereich an: Der Zwilling startet und erledigt dort nichts mehr. Die Einstellungen bleiben gespeichert. „Wieder starten“ gibt genau den Stand von vorher zurück.</p>';
+    const darf = !!Z && Z.darf && S.profil === 'gf' && fehlt === null, kopf = '<h3>Echter Stopp je Bereich</h3><p>Nach einem Stopp startet und erledigt der Zwilling in diesem Bereich nichts mehr. Die Einstellungen bleiben gespeichert. Alte Abläufe mit eigener Stufe laufen weiter. „Wieder starten“ gibt genau den Stand von vorher zurück.</p>';
     const neu = `<div class="paar">${kn('stoppLesen', fragt ? 'Wird gelesen …' : 'Stand neu lesen', 'undo', 'neben', fragt ? 'disabled' : '')}</div>`;
     if (!Z) return teil(kopf + (fragt || fehlt === null ? '<p class="hinw" role="status">Der Stand wird gelesen …</p>' : `<p class="hinw" role="status">${ico('warn')}<span>Nicht gelesen. ${rein(fehlt)}</span></p>${neu}`), 'eng');
     return teil(kopf + (fehlt === null ? '' : `<p class="hinw" role="status">${ico('warn')}<span>Gerade nicht gelesen. ${rein(fehlt)} Unten steht der Stand von ${zeit(Z.um)}.</span></p>`)
