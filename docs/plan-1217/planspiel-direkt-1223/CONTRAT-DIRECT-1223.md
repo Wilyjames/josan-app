@@ -110,6 +110,7 @@ COORD4 : relance chaque fenêtre avec sa ligne, vérifie son modèle (Opus 5.6, 
 | `ursache` | clé de regroupement : même clé = même cause (`person:…`, `fahrzeug:…`, `nachweis:…`, `besetzung:…`) | texte sans espace, jamais affiché |
 | `seitUm`, `bisUm` | pour trier. `bisUm` est à l'heure de Berlin, sans zone (`2026-01-31T06:00`) ou un jour seul ; `seitUm` est un instant ou un jour | texte ou `null` |
 | `zahl` | `{ schichten, personen, std }`, `null` = non compté, jamais un faux 0 | nombres |
+| `vorort` | la Schicht en cours ou la prochaine : `{ treffpunkt, kontakt }`. `null` : pas une affaire de Schicht, ou plan non lu. `kontakt` est `null` pour un profil qui n'y a pas droit ; jamais un numéro | textes ou `null` |
 | `fehlt` | les réponses que l'app n'a pas : `[{ frage: 'seit'|'bis'|'warum'|'tun', was, geste, ziel }]`. Le texte le dit déjà (« Grund nicht eingetragen ») | liste |
 
 - Classer : `dringend`, puis `zahl.std` décroissant, puis `bisUm`. Regrouper : `ursache`.
