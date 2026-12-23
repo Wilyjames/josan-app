@@ -1,0 +1,40 @@
+diff --git a/docs/plan-1217/planspiel-direkt-1223/seite/teile/b2-werte.js b/docs/plan-1217/planspiel-direkt-1223/seite/teile/b2-werte.js
+index 08cb937a17c..d595637ad87 100644
+--- a/docs/plan-1217/planspiel-direkt-1223/seite/teile/b2-werte.js
++++ b/docs/plan-1217/planspiel-direkt-1223/seite/teile/b2-werte.js
+@@ -9,13 +9,15 @@ function ohneFall(p) {
+   return ma.length ? { n: ma.length, k: 'wartet', h, t: ma.length === 1 ? '1 Maßnahme wartet auf ein Ja' : ma.length + ' Maßnahmen warten auf ein Ja', x: KLAR.kurzJahr(KLAR.fkt(ma[0][2] || ma[0][1] || '')), kurz: zahl(ma.length, 'Maßnahme', 'Maßnahmen') } : null;
+ }
+ function profilWerte(p) { const l = faelleVon(p), of = l.length || UNGELESEN.has('faelle') || p === 'lo' ? null : ohneFall(p), rot = l.filter(f => f.z === 'x').length, z = RE.pr.l[p].z.filter(q => !/^(Offen in der Liste|Aktionen im Katalog)$/.test(q[0])).slice(0, p === 'lo' ? 3 : 2).map(([n, v, r, x]) => [PWORT[n] || n, v, r ? C.rot : C.ink, r ? r + ' rot' : p === 'mi' && x && /ohne/.test(x) ? x : '']); return p === 'lo' ? z : [['Deine Fälle', UNGELESEN.has('faelle') ? NGW : l.length, UNGELESEN.has('faelle') ? C.gelb : rot ? C.rot : l.length ? C.ink : of ? (of.k === 'steht' ? C.rot : C.gelb) : C.mint, UNGELESEN.has('faelle') ? '' : rot ? rot + ' dringend' : l.length ? 'offen' : of ? of.kurz : 'alles ruhig', 'faelle'], ...z]; }
+-/* „In Gefahr“ zählt der Wochenplan UND die Fälle. Fehlen die Fälle, ist die Zahl nur ein Teil: beim Öffnen „wird gelesen“, nach einem Ausfall „mindestens“.
++/* Der Zeitraum steht neben der Zahl: ab jetzt, bis zum letzten Tag der Woche. Josan sagt dieselbe Zahl mit demselben Zeitraum (src/modules/planspielFassung/josan/gefahr.js).
++   „In Gefahr“ zählt der Wochenplan UND die Fälle. Fehlen die Fälle, ist die Zahl nur ein Teil: beim Öffnen „wird gelesen“, nach einem Ausfall „mindestens“.
+    Ist nichts in Gefahr, aber jemand hat noch nicht zugesagt, steht das da (gelb) und nicht „nichts“. */
+ function gefahrWert(g, h, ohne) {
+   const n = zahl(g.length, 'Schicht', 'Schichten');
+-  if (ohne && (BALD || !g.length)) return ['In Gefahr', NGW, C.gelb, '', 'gefahr'];
+-  if (g.length) return ['In Gefahr', (ohne ? 'mind. ' : '') + komma(h) + ' Std.', C.rot, n, 'gefahr'];
+-  const z = KLAR.wartet(); return z.length ? ['Zusage fehlt', KLAR.hs(KLAR.summe(z)) || zahl(z.length, 'Schicht', 'Schichten'), C.gelb, zahl(z.length, 'Schicht', 'Schichten'), 'gefahr'] : ['In Gefahr', 'nichts', C.mint, '', 'gefahr'];
++  const ab = 'In Gefahr ab jetzt';
++  if (ohne && (BALD || !g.length)) return [ab, NGW, C.gelb, '', 'gefahr'];
++  if (g.length) return [ab, (ohne ? 'mind. ' : '') + komma(h) + ' Std.', C.rot, n, 'gefahr'];
++  const z = KLAR.wartet(); return z.length ? ['Zusage fehlt', KLAR.hs(KLAR.summe(z)) || zahl(z.length, 'Schicht', 'Schichten'), C.gelb, zahl(z.length, 'Schicht', 'Schichten'), 'gefahr'] : [ab, 'nichts', C.mint, '', 'gefahr'];
+ }
+ function werte() {
+   let m; const lv = S.live ? S.live.i : S.modus === 1 ? S.vf : -1;
+diff --git a/docs/plan-1217/planspiel-direkt-1223/seite/teile/b5-jetzt.js b/docs/plan-1217/planspiel-direkt-1223/seite/teile/b5-jetzt.js
+index 0b9eed72278..a045c403cfb 100644
+--- a/docs/plan-1217/planspiel-direkt-1223/seite/teile/b5-jetzt.js
++++ b/docs/plan-1217/planspiel-direkt-1223/seite/teile/b5-jetzt.js
+@@ -71,9 +71,9 @@ ACT.gefahr = (n, v) => {
+   const ohne = UNGELESEN.has('faelle'), tagT = v ? KLAR.tagName(v).replace(/^./, c => c.toUpperCase()) + (/^(heute|morgen)$/.test(KLAR.tagName(v)) ? ', ' + KLAR.tagKurz(v) : '') : '', zuK = (k = '') => `<div class="paar" style="margin-top:14px">${kn('zu', 'Schließen', 'check', 'neben')}${k}</div>`;
+   if (ohne && BALD) return fenster(tagT || 'In Gefahr', `<p>Die Fälle werden gerade gelesen. In wenigen Sekunden steht hier, welche Schichten in Gefahr sind.</p><div class="baldz" role="status"><i></i><i></i><i></i></div>` + zuK());
+   const alle = KLAR.gefahr(), l = v ? alle.filter(q => q.tag === v) : alle, wart = KLAR.wartet().filter(q => !v || q.tag === v), leer = v && KLAR.woche().find(q => q.tag === v), z = KLAR.summe(l), weg = RE.sh.b.map(b => (b.j || [])[4]).find(x => x > 0);
+-  const kopf = l.length ? (v ? `${leer ? leer.n : l.length} Schichten im Plan, ${l.length} davon in Gefahr (${KLAR.hs(z)}).` : 'Diese Schichten fallen aus, wenn niemand handelt. Was schon vorbei ist, zählt hier nicht mit. Gezählt sind die Stunden des ganzen Teams: Fehlt einer, kann das Team nicht arbeiten.')
++  const kopf = l.length ? (v ? `${leer ? leer.n : l.length} Schichten im Plan, ${l.length} davon in Gefahr (${KLAR.hs(z)}).` : `Von jetzt bis ${KLAR.tagName(l.map(q => q.tag).concat(KERN.plusTage(ZUSATZ.kern.heute, (7 - new Date(ZUSATZ.kern.heute + 'T12:00:00Z').getUTCDay()) % 7)).sort().pop())}. ` + 'Diese Schichten fallen aus, wenn niemand handelt. Was schon vorbei ist, zählt hier nicht mit. Gezählt sind die Stunden des ganzen Teams: Fehlt einer, kann das Team nicht arbeiten.')
+     : leer ? `${zahl(leer.n, 'Schicht', 'Schichten')} im Plan. Keine davon ist ${leer.vorbei ? 'noch offen: Der Tag ist vorbei.' : 'in Gefahr.'}` : ohne ? '' : 'Keine Schicht dieser Woche ist in Gefahr.';
+-  fenster(tagT || (l.length ? 'In Gefahr: ' + zahl(l.length, 'Schicht', 'Schichten') + ', ' + KLAR.hs(z) : ohne ? 'In Gefahr' : wart.length ? 'Zusage fehlt: ' + zahl(wart.length, 'Schicht', 'Schichten') : 'Nichts in Gefahr'),
++  fenster(tagT || (l.length ? 'In Gefahr ab jetzt: ' + zahl(l.length, 'Schicht', 'Schichten') + ', ' + KLAR.hs(z) : ohne ? 'In Gefahr' : wart.length ? 'Zusage fehlt: ' + zahl(wart.length, 'Schicht', 'Schichten') : 'Nichts in Gefahr'),
+     (ohne ? '<p>Die Fälle sind nicht gelesen. Diese Liste kommt nur aus dem Wochenplan: Es können mehr Schichten in Gefahr sein.</p>' : '') + (kopf ? `<p>${kopf}</p>` : '') + gefTage(l, q => gefZeile(q, C.rot, q.gr))
+     + (wart.length ? `<h3>${l.length ? 'Dazu: ' : ''}Zusage fehlt noch</h3><p>${wart.length === 1 ? 'Diese Schicht ist besetzt, aber noch nicht zugesagt.' : 'Diese Schichten sind besetzt, aber noch nicht zugesagt.'}</p>` + gefTage(wart, q => gefZeile(q, C.gelb, 'wartet auf die Zusage')) : '')
+     + zuK(v ? kn('gefahr', 'Ganze Woche', 'cal') : l.length ? kn('besterPlan', 'Ein Plan für alle', 'sim') : '')

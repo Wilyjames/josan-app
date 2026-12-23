@@ -92,6 +92,7 @@ uebergabe.js
 entschieden.js
 ueberblick.js
 liegt.js
+zuerst.js
 antwort-jetzt.js
 direkt-kern.js
 neuer-stand.js
@@ -99,5 +100,6 @@ teile/e1-direkt.js
 weg.js
 haus-takt.js
 motoren-vorn.js
+empfang.js
 blatt.js
 ende.js
