@@ -260,5 +260,5 @@ describe("concept 10.5 · ④ gardes", () => {
         expect(git("diff", "--name-only", baum, c, "--", ...EPINGLES).trim(), `NON PROUVÉ : la fusion ${c} écrit des lignes dans MaHeute.jsx / App.jsx qui ne viennent pas de ses parents`).toBe("");
       }
     }
-  }, 240000);   // 22.12 : 125 commits dans la fenêtre depuis la réunion de h94 (3 à 6 appels git chacun, 19 s seul) ; le délai, pas la mesure
+  }, 600000);   // 23.12 : 232 s à côté de la suite entière depuis la réunion h97b (mesuré, tous les commits nommés)   // 22.12 : 125 commits dans la fenêtre depuis la réunion de h94 (3 à 6 appels git chacun, 19 s seul) ; le délai, pas la mesure
 });
