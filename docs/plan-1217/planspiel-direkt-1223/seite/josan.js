@@ -65,5 +65,5 @@ const JOSAN = (() => {
     ACT.josanFrage = (n, v) => schicken(v === 'eigen' ? ($('josanText') || {}).value : LISTE[n]);
     document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'josanText' && !e.isComposing) { e.preventDefault(); schicken(e.target.value); } });
   });
-  return { fragen, schicken, ziel, alle: [...new Set([...Object.values(B).flat(), ...ALLG])] };
+  return { fragen, schicken, ziel, app: inApp, alle: [...new Set([...Object.values(B).flat(), ...ALLG])] };
 })();
