@@ -52,7 +52,8 @@ describe("belegeHausLesen", () => {
     expect(m.nichtFrei).toEqual(["Foto im Bautagebuch"]); expect(m.nichtGelesen).toEqual([]); expect(m.ohneZahl.map((x) => x.name)).not.toContain("Foto im Bautagebuch");
     expect(m.zahlen).toEqual(ganz.zahlen); expect(ganz.nichtFrei).toEqual([]);
     belegeVergessen(); rufe = 0; await lies("berichte", { leser: l }); await lies("berichte", { leser: l }); expect(rufe).toBe(1); belegeVergessen();
-    const e = await belegeFuerEinsatz({ heute: "2026-12-22", rechte: ANSICHT_IDS, leser: leser(WELT, { fuelreq: async () => { throw Object.assign(new Error("x"), { code: "42501" }); } }) }); expect(e.keinRecht).toContain("Tankbeleg"); expect(e.nichtGelesen).not.toContain("Tankbeleg");
+    const e = await belegeFuerEinsatz({ heute: "2026-12-22", rechte: ANSICHT_IDS, leser: leser(WELT, { ln: async () => { throw Object.assign(new Error("x"), { code: "42501" }); } }) });
+    const ln = BELEG_WEGE.find((w) => w.id === "ln-mitarbeiter").name; expect(e.keinRecht).toContain(ln); expect(e.nichtGelesen).not.toContain(ln);   // un Tankbeleg n'a pas d'étape « angenommen » : il n'est pas dans cette liste
     expect([new Error("Netz"), new TypeError("Failed to fetch"), null].map(istVerboten)).toEqual([false, false, false]); expect(istVerboten(new Error("Keine Berechtigung — das Verbandbuch lesen nur Verwaltung und Lohn"))).toBe(true);
   });
   it("chaque chemin gardé a sa lecture ou sa raison ; magasins vides : 0 pièce sans erreur ; écrans réels ; rien de la paie", async () => {

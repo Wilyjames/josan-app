@@ -6,7 +6,7 @@ import { falscheWelt, ZELLE } from "./_falsch.js";
 const ORT = { ...ZELLE, tag: 2 };   // mercredi 23.12.2026
 const SCHICHT = { id: "s", art: "plan.besetzen", werte: { ...ORT, name: "Berta Muster", maId: "m2", statt: "Anton Beispiel" } };
 const BETT = { id: "b", art: "unterkunft.belegen", werte: { unterkunftId: "u1", maId: "m2", name: "Berta Muster", von: "2026-12-23", bis: "2026-12-23" } };
-const AUFGABE = { id: "t", art: "aufgabe.zuweisen", werte: { besitzerRolle: "fuhrpark", titel: "Fahrzeug klären" } };
+const AUFGABE = { id: "t", art: "aufgabe.zuweisen", werte: { besitzerRolle: "fuhrpark", titel: "Fahrzeug klären", deadline: "2026-12-24" } };
 const SENDEN = { id: "p", art: "plan.senden", werte: { weekTag: "KW52" } };
 const los = async (aktionen) => { const w = falscheWelt(), plan = await handPlan(aktionen, { porten: w.p }); return { w, erg: await handAusfuehren(plan, { ja: true, porten: w.p }) }; };
 const stand = (e) => Object.fromEntries(e.schritte.map((s) => [s.aktion.id, s.stand]));
