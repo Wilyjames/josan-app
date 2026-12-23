@@ -2830,7 +2830,7 @@ export default function LohnBereich({ data, ist = {}, setStammdaten, mutiereStam
           appelle la MÊME fonction — deux calculs pour un même chiffre
           finissent toujours par ne plus dire pareil. */}
       {seg === "abzuege" && <LohnabzuegeTab bearbeiter={abzugBearbeiter(wer)} toast={toast} suche={suche}
-        einsaetze={einsaetze} sd={sd} konfig={kfg} ist={ist} statusMap={statusMap} drole={drole} befund={befund} kategorienJeMaFuer={kategorienJeMaFuer} sonderfaelle={sonderfaelle} grundlagenLaden={abzVwQ.isLoading || abzAntraegeQ.isLoading} />}
+        einsaetze={einsaetze} sd={sd} konfig={kfg} ist={ist} statusMap={statusMap} drole={drole} befund={befund} kategorienJeMaFuer={kategorienJeMaFuer} grundlagenLaden={abzVwQ.isLoading || abzAntraegeQ.isLoading} sonderfaelle={sonderfaelle} />}
       {seg === "postfach" && !nurSuivi && lohnPostfachAn(readFromKarte()) && <LohnPostfach onSeg={(s, m) => { if (m) setLohnMonat(m); setSeg(s); }} />}{seg === "klaerung" && <KlaerungTab einsaetze={einsaetze} sd={sd} toast={toast} suche={suche} drole={drole} />}
       {/* BEFUND LNS-005 : le régime VMA passe par une PORTE gardée — l'onglet
           lui donne donc le profil de la session, comme les boutons d'export. */}
