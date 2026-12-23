@@ -13,7 +13,7 @@ import { kanalZustand } from '../../../lib/kanalstatus.js'
 
 /** Une rafale : relue après RUHE_MS de calme, au plus tard FENSTER_MS après son début. NETZ_MS : l'heure, et tout si le canal est coupé.
  *  VOLL_MS : tout, même sans sonnette (l'autopilote de la page se suspend quand une lecture a plus de 60 minutes). */
-export const RUHE_MS = 400, FENSTER_MS = 2000, NETZ_MS = 60000, STUMM_MS = 300000, VOLL_MS = 1800000, ZWILLING_MS = 30000, KANAL_MS = 5000
+export const RUHE_MS = 150, FENSTER_MS = 2000, NETZ_MS = 60000, STUMM_MS = 300000, VOLL_MS = 1800000, ZWILLING_MS = 30000, KANAL_MS = 5000
 /** Le canal de l'app (src/supabase.js) ; ANLAUF_MS : le temps qu'on lui laisse pour s'ouvrir avant de dire « unterbrochen ». */
 export const KANAL = 'app_state_rt', ANLAUF_MS = 10000
 /** Les tables dont une écriture part en signal sur « zwilling » (migrations 20261213730500, 20261216100000). */
