@@ -82,7 +82,7 @@ export const MOBIL_FEIN_CSS = `
 @media screen and (max-width:620px){
  .shell .main>.mainbar .mainbar-tools>.tut-anstoss,.shell .main>.mainbar .mainbar-tools>[data-anker="schale-abmelden"]{display:none}
  .shell .main>.mainbar>.mainbar-t{/* défensif, voir ⑨ */hyphens:manual;-webkit-hyphens:manual;overflow-wrap:normal;word-break:normal}
- .shell .main>.mainbar .nbell-badge,.shell .main>.mainbar .mainbar-tools .tut-anstoss-stand:not(.tut-anstoss-fortsetzen){top:2px;right:2px;min-width:16px;height:16px;padding:0 4px;font-size:10px;line-height:16px;max-width:calc(100% - 4px);box-sizing:border-box}
+ .shell .main>.mainbar .nbell-badge,.shell .main>.mainbar .mainbar-tools .tut-anstoss-stand:not(.tut-anstoss-fortsetzen){top:2px;right:2px;min-width:16px;height:16px;padding:0 4px;font-size:var(--fs-sm);line-height:16px;max-width:calc(100% - 4px);box-sizing:border-box}
  html:has(.shell .main>.mainbar){scroll-padding-top:calc(68px + var(--sp-2))}
  html:has(.shell .main>.mainbar>.wp){scroll-padding-top:calc(124px + var(--sp-2))}
  .mz-schlange .mz-liste{max-height:none;overflow-y:visible;padding-right:0;scrollbar-gutter:auto}
@@ -93,13 +93,13 @@ export const MOBIL_FEIN_CSS = `
  .uke-beduerfnisse>.chk{margin-block:0}
 }
 @media screen and (max-width:620px){
- .maapp .mahead .nbell-badge{top:2px;right:2px;min-width:16px;height:16px;padding:0 4px;font-size:10px;line-height:16px;max-width:calc(100% - 4px);box-sizing:border-box}
+ .maapp .mahead .nbell-badge{top:2px;right:2px;min-width:16px;height:16px;padding:0 4px;font-size:var(--fs-sm);line-height:16px;max-width:calc(100% - 4px);box-sizing:border-box}
  html:has(.maapp .mahead){scroll-padding-top:calc(64px + env(safe-area-inset-top,0px) + var(--sp-2))}
 }
 @media screen and (max-width:430px){
  .maapp .mahead .ma-gruss{display:none}
  .maapp .mahead .ma-name{white-space:normal;text-overflow:clip;overflow:hidden;overflow-wrap:break-word;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2}
  .maapp .tabbar button>span{letter-spacing:0}
- .shell .main>.mainbar>.wp .jw .jw-wert{font-size:var(--fs-xl);letter-spacing:-.01em}
+ .shell .main>.mainbar>.wp .jw .jw-wert{font-size:min(var(--fs-xl),4.4vw);letter-spacing:-.01em}
 }
 ` + BUERO_ECRANS_CSS;

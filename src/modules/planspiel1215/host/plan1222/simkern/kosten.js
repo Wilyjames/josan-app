@@ -30,7 +30,7 @@ export function kostenVon(posten, { grenze = null, luecken = [] } = {}) {
   });
   const offen = [...P.filter((p) => p.betragCt == null).map((p) => `Preis für „${p.text}“ fehlt`), ...luecken], summeCt = P.reduce((n, p) => n + (p.betragCt || 0), 0);
   const vollstaendig = !offen.length, g = centAus(grenze), ueberGrenzeCt = g == null ? null : Math.max(0, summeCt - g), da = P.some((p) => p.betragCt != null);
-  const satz = !P.length && vollstaendig ? "Dieser Weg hat keine Mehrkosten, die hier gerechnet werden."
+  const satz = !P.length && vollstaendig ? "Dieser Vorschlag hat keine Mehrkosten, die hier gerechnet werden."
     : [da ? `${vollstaendig ? "" : "Mindestens "}${euro(summeCt)}.` : "Kein Preis angegeben.", ueberGrenzeCt ? `${euro(ueberGrenzeCt)} über deiner Grenze.` : "", vollstaendig ? "" : `Noch offen: ${offen.join("; ")}.`].filter(Boolean).join(" ");
   return { schreibt: false, posten: P, summeCt, vollstaendig, offen, ueberGrenzeCt, satz: satzRein(satz) };
 }

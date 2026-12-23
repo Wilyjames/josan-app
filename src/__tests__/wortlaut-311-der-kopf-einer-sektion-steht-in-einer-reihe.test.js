@@ -28,6 +28,10 @@
 //     CAUSE : `margin:0 8px 8px auto` est posé sur CHAQUE bouton. Une marge
 //     automatique absorbe l'espace libre ; quand plusieurs en portent une, cet
 //     espace se PARTAGE. Un seul `auto`, sur le premier, pousse le groupe.
+//     REVU LE 23.12.2026 (CSS-SOCLE), mesuré à 360 px : même seul, il ne pousse
+//     que la PREMIÈRE rangée ; « Kategorien ordnen » à x=140 et « Papierkorb »
+//     à x=22 dessous, un escalier. C'est la rangée (`justify-content:flex-end`)
+//     qui pousse désormais, et plus aucun bouton ne porte d'`auto`.
 //
 //  CE QUE CE BANC PROUVE, HORS LIGNE : la règle gagnante, pour chaque
 //  propriété et à chaque largeur. Il prouve la RÈGLE, jamais le pixel ; la
@@ -103,14 +107,15 @@ describe("Wortlaut 311 ① · le pictogramme ne reste plus seul sur sa ligne", (
   });
 });
 
-describe("Wortlaut 311 ② · un seul `auto` pousse le groupe, au lieu de le disperser", () => {
+describe("Wortlaut 311 ② · la rangée pousse le groupe, au lieu de le disperser", () => {
   const FAMILLES = [["btn-ghost", "sm"], ["btn-ghost"], ["btn"], ["btn-prim"], ["btn-dark"]];
 
-  it("le PREMIER bouton d'en-tête porte la marge automatique", () => {
+  it("la RANGÉE pousse à droite, et le premier bouton ne porte plus la marge automatique : elle faisait l'escalier", () => {
     for (const breite of TELEPHONES) {
+      expect(wert(gagnant([TETE], breite), "justify-content"), `à ${breite} px`).toBe("flex-end");
       for (const cl of FAMILLES) {
         const m = gagnant([TETE, btn(cl, true)], breite);
-        expect(wert(m, "margin-left"), `.${cl.join(".")} à ${breite} px`).toBe("auto");
+        expect(wert(m, "margin-left"), `.${cl.join(".")} à ${breite} px`).toBe("0");
       }
     }
   });
