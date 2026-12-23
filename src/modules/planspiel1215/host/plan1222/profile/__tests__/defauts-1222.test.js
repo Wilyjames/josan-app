@@ -32,7 +32,11 @@ describe("eine leere Liste ist kein Beweis (AU-5.15)", () => {
     const s = mitZukunft(Array.from({ length: 10 }, () => ({ besetzt: true, stufen: { 1: "ja", 2: "ja", 3: "offen" } }))); s.schichten = s.schichten.filter((x) => String(x.id).startsWith("z"));
     for (const sch of [null, ruhig()]) { const z = ziele(s, sch).find((x) => x.id === "plan_bestaetigt"); expect(z.stand).toBe("still"); expect(z.standText).toBe("10 Schichten nicht bestätigt, Frist läuft"); }
   });
-  it("ein leerer Posten: Abweichung", () => { const z = ziele(probeStand(), ruhig()).find((x) => x.id === "unbesetzt"); expect(z).toMatchObject({ stand: "abweichung", standText: "1 Schicht nicht besetzt" }); });
+  it("ein leerer Posten: Abweichung", () => { const z = ziele(probeStand(), ruhig()).find((x) => x.id === "unbesetzt"); expect(z).toMatchObject({ stand: "abweichung", standText: "1 Schicht nicht besetzt oder ausgefallen" }); });
+  it("zwei Personen derselben Schicht sind eine Schicht; die gezählte Zeile spricht für sie", async () => {
+    const { jeSchicht } = await import("../kreise.js"), z = (id, gezaehlt) => ({ id, gezaehlt, stufen: { 3: null } });
+    expect(jeSchicht([z("w_4_2_0", false), z("w_4_2_1", true), z("w_4_3_0", false)]).map((s) => [s.id, s.gezaehlt])).toEqual([["w_4_2_1", true], ["w_4_3_0", false]]);
+  });
 });
 
 describe("was ein Bildschirm auch sieht, ist nicht durch Schweigen erreicht (23.12.)", () => {

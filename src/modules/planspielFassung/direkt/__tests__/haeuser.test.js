@@ -35,6 +35,10 @@ describe('planspielFassung · direkt · haeuser', () => {
     expect(D1.bahn).toHaveLength(7); for (const r of D1.bahn) expect(r.flat()).toHaveLength(2); expect(Object.keys(D1.bruecke)).toHaveLength(8); expect(D1.bruecke.person_regel.x).toBe(1)
     expect(KENN['schicht:0-2']).toEqual(KENN['schicht:2026-03-02:0-2'])
   })
+  it('eine stornierte Schicht steht an keinem Bahnhof', () => {
+    const w = welt(); w.BAU['profil/einsatzleiter'].m.objekte.push({ ...schicht(7, 'Bau 0', []), weg: [{ zustand: 'entfaellt' }] })
+    for (const r of haeuserForm(w).D1.bahn) expect(r.flat()).toHaveLength(2)
+  })
   it('stellt, wer heute arbeitet, auf seine Baustelle, auch wer nur im Wochenplan steht; an einem anderen Tag niemanden', () => {
     const { D1 } = haeuserForm(welt()); expect(D1.ma.map((m) => [m.n, m.h, m.b])).toEqual([['Ada Muster', 1, 0], ['Ben Beispiel', 0, undefined], ['Cleo Fremd', 1, 1]])
     expect(D1.ma[2]).toMatchObject({ np: 1, sch: 1 }); expect(D1.bs[1].p).toContain(2); expect(haeuserForm({ ...welt(), heute: '2026-03-05' }).D1.ma.some((m) => m.h)).toBe(false)

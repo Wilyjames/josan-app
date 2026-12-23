@@ -1,5 +1,6 @@
 // Script d'origine : ausfuhr/f/stunde.js. Le chemin de l'heure pour la page : sept gares, huit conditions, les semaines autour.
 // Un seul calcul des heures dans la ville : la semaine en cours EST l'état commun (STUNDE) ; les autres semaines passent par le même standBauen.
+import { schichtenAus } from '../pruefung/zahlen.js'
 import { kwVon } from '../kontext.js'
 const VOR = 4, NACH = 2   // semaines montrées avant et après celle de K.montag
 const r1 = (x) => (x == null ? null : Math.round(x * 10) / 10)
@@ -50,6 +51,8 @@ export function wocheZeile(montag, s, lnGeld = null) {
 const ohnePlan = (montag, text) => ({ kw: kwText(montag), montag: de(montag), sonntag: de(plus(montag, 6)), geplant: false, fenster: null, text })
 
 import { NICHT_SICHTBAR } from '../rechte.js'
+/** Les heures des personnes confirmées, toute la semaine. */
+export const stundenBestaetigt = (einsaetze, opt) => schichtenAus(einsaetze, opt).flatMap((s) => s.leute).reduce((n, l) => n + (l.bestaetigt === false ? 0 : l.minuten), 0) / 60
 
 export const teil = {
   name: 'stunde', braucht: ['Q', 'STUNDE', 'CONF2', 'WA', 'BAU', 'FILES'], gern: ['PROFIL15', 'MOTTEIL2', 'LNGELD', 'LEIT'], liefert: ['STUNDEOUT'],
@@ -123,10 +126,13 @@ export const teil = {
         faelle: s.faelle ?? null, stundenBetroffen: !q.nichtGelesen && inStd ? r1(q.ist) : null, nichtGelesen: q.nichtGelesen || null, woche: je,
         wocheText: Object.entries(je).filter(([, n]) => n).map(([a, n]) => `${n} ${WORT[a]}`).join(', '), betroffen, texte: haeufig(texte) }
     })
+    // les heures confirmées de toute la semaine, personne par personne, comme le Wochenplan de l'app (une Schicht à moitié confirmée compte pour ses confirmés) ; pas lues → null
+    const [WO, LO] = await Promise.all([import('../../../../lib/woche.js'), import('../../../../lib/schichtKern.js')]), plan = ((Q.leitstand || {}).weeks || []).find((w) => EF.montagDer(w) === K.montag)
+    const bestaetigt = plan && WO.bestaetigungsTorLesen() ? stundenBestaetigt(WO.weekEinsaetze(plan), { zaehlt: (e) => LO.statusWirkung(e.status).zaehlt === true, bestaetigt: (e) => WO.bestaetigungsStand({ ...e, monday: plan.monday }) }) : null
     return { STUNDEOUT: { stand: jetzt.toISOString(), gerechnetFuer: jetzt.toISOString(), heute: K.heute, kw: 'KW ' + K.kw,
       legende: { soll: 'was bis jetzt fertig sein sollte, aus bekannten Fristen', ist: 'was die App wirklich gelesen hat', unterwegs: 'noch nicht abgeschlossen, aber noch nicht verloren', fenster: andere ? fenster : 'Montag bis jetzt, nur Schichten, deren Zeit vorbei ist' },
       engpass: engpassVon(S), summe: ohneBlatt ? { stunden: 0, verloren: 0, unterwegs: 0 } : { stunden: S.summe.stunden, verloren: S.summe.verlust, unterwegs: S.summe.offen },
-      woche52: { schichten: el.length, stunden: summeStd(el), einsaetze: S.schichten.length },   // le nom vient de la page (rest.mjs) ; c'est la semaine de K.montag
+      woche52: { schichten: el.filter((o) => ((o.weg || [])[0] || {}).zustand !== 'entfaellt').length, stunden: summeStd(el), einsaetze: S.schichten.length, bestaetigt: r1(bestaetigt) },   // le nom vient de la page (rest.mjs) ; c'est la semaine de K.montag
       wochen, bahnhoefe, bedingungen, nichtGelesen: (S.nichtGelesen || []).map((x) => x.text).filter((t) => !(ohneBlatt && /^„/.test(t)) && !(/^„Nachgewiesen“/.test(t) && bahnhoefe[4].jetzt.istQuelle === 'Leistungsnachweise')) } }
   },
 }

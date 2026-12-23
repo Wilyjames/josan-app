@@ -44,6 +44,9 @@ export function funktionenSatz(l) {
   return l.every((x) => x.heute === 'Heute kein Arbeitstag') ? `Heute ist kein Arbeitstag. ${zwei}` : `${l.filter((x) => x.heute === 'Träger ist da').length} von ${l.length} Funktionen haben heute einen Träger. ${zwei}`
 }
 
+/** Die Stunde misst „Montag bis jetzt“, die Karte die ganze Woche: Der Name sagt es, sonst stehen zwei Zahlen unter einem Wort. */
+export const gliedName = (label, fenster, montag) => (fenster && fenster.montag === montag && fenster.vorschau !== true ? `${label} bis jetzt` : label)
+
 export const teil = {
   name: 'profil', braucht: ['I', 'Q', 'IQ', 'BAU', 'FILES', 'PM', 'PROFILKONTEN', 'STUNDE'], gern: ['MOTM', 'NAMEN'], liefert: ['PROFIL15', 'PROFILE'],
   tabellen: ['unterkunft_entscheidungen'],
@@ -78,7 +81,7 @@ export const teil = {
       return { gesamt: l.length, stand: 'gelesen', jeArt: Object.values(je).sort((a, b) => b.zahl - a.zahl), top, regel: 'Reihung der App (Abfahrt, Wirkung, Verzug, Schwere); hier je Art höchstens 2', lohn: lohn.length ? { zahl: lohn.length, text: 'Lohn bleibt geschlossen: nur die Anzahl.' } : null }
     }
     const mess = (h) => {
-      if (h.art === 'glied') { const q = STUNDE.glieder[h.nr - 1].messung || {}, leer = q.nichtGelesen || q.ist == null; return { name: h.label, id: 'g' + h.nr, wert: q.nichtGelesen ? null : q.ist, text: leer ? NG : D.stdText(q.ist), soll: q.soll == null ? null : D.stdText(q.soll), abweichung: q.abstandStunden > 0 ? D.stdText(q.abstandStunden) + ' fehlen' : null, warum: q.nichtGelesen || null, quelle: q.istQuelle || null } }
+      if (h.art === 'glied') { const q = STUNDE.glieder[h.nr - 1].messung || {}, leer = q.nichtGelesen || q.ist == null; return { name: gliedName(h.label, STUNDE.fenster, K.montag), id: 'g' + h.nr, wert: q.nichtGelesen ? null : q.ist, text: leer ? NG : D.stdText(q.ist), soll: q.soll == null ? null : D.stdText(q.soll), abweichung: q.abstandStunden > 0 ? D.stdText(q.abstandStunden) + ' fehlen' : null, warum: q.nichtGelesen || null, quelle: q.istQuelle || null } }
       const b0 = STUNDE.bedingungen.find((x) => x.key === h.key) || {}, q = b0.messung || {}, leer = q.nichtGelesen || q.ist == null, ei = q.einheit && q.einheit !== 'h' ? q.einheit : null
       return { name: h.label, id: 'bed.' + h.key, wert: leer ? null : q.ist, text: leer ? NG : ei ? `${D.zahlText(q.ist)} ${q.ist === 1 && ei === 'Fälle' ? 'Fall' : ei}` : D.stdText(q.ist), soll: null, abweichung: null, warum: q.nichtGelesen || null, quelle: q.istQuelle || null, faelle: b0.faelle ?? null }
     }

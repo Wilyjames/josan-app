@@ -44,13 +44,15 @@ export const ZUSTAND_WORT = f({ gruen: "im Ziel", teils: "nicht ganz gemessen", 
 
 /** Un objectif contre les écrans : un constat visible l'annule ; le seul silence de la file ne le prouve pas (« noch nicht geprüft »). */
 const AUCH = f({ schicht_problem: ["ausfall"] });   // « 0 unbesetzte Schichten » : l'événement du serveur « Schicht ohne Besetzung » compte aussi
+/** Une ligne par personne → une par Schicht (l'id finit par la place de la personne). La plus grave parle pour la Schicht. */
+export const jeSchicht = (l) => [...l.reduce((m, s) => { const k = String(s.id).replace(/_\d+$/, ""), alt = m.get(k); if (!alt || (!(alt.gezaehlt || alt.stufen[3] === "nein") && (s.gezaehlt || (s.stufen && s.stufen[3] === "nein")))) m.set(k, s); return m; }, new Map()).values()];
 function zielPruefen(z, regeln, { schirm, stand, faelle }) {
   const auch = liste(faelle).filter((x) => !x.nichtGemessen && regeln.some((r) => (AUCH[r] || []).includes(x.regel))).reduce((s, x) => s + (x.anzahl > 0 ? x.anzahl : 1), 0);
   if (auch && z.stand !== "abweichung") return { ...z, stand: "abweichung", anzahl: auch, standText: `${zahlText(auch)} ${auch === 1 ? "Fall" : "Fälle"}`, grund: null };
   if (z.stand === "nicht_messbar" || !regeln.length) return z;
   // l'objectif parle de Schichten : celles du plan décident, une file vide ou pas encore lue ne vaut jamais « erreicht »
-  if (z.stand === "erreicht" || z.stand === "still") { const [r, l] = regeln.map((x) => [x, offeneSchichten(x, stand, schirm && schirm.schichten)]).find((x) => x[1].length) || [null, []];
-    if (l.length) { const wort = r === "schicht_problem" ? "nicht besetzt" : "nicht bestätigt", text = `${zahlText(l.length)} ${l.length === 1 ? "Schicht" : "Schichten"} ${wort}`;
+  if (z.stand === "erreicht" || z.stand === "still") { const [r, l] = regeln.map((x) => [x, jeSchicht(offeneSchichten(x, stand, schirm && schirm.schichten))]).find((x) => x[1].length) || [null, []];
+    if (l.length) { const wort = r === "schicht_problem" ? "nicht besetzt oder ausgefallen" : "nicht bestätigt", text = `${zahlText(l.length)} ${l.length === 1 ? "Schicht" : "Schichten"} ${wort}`;
       return l.some((s) => s.gezaehlt || s.stufen[3] === "nein" || r === "schicht_problem") ? { ...z, stand: "abweichung", anzahl: l.length, standText: text, grund: null } : { ...z, stand: "still", standText: `${text}, Frist läuft` }; } }
   if (!schirm) return z.stand === "erreicht" && regeln.some((r) => SCHIRM_REGEL[r]) ? { ...z, stand: "still", standText: STAND_WORT.still } : z;
   const n = regeln.reduce((s, r) => s + schirm.jeRegel(r).filter((b) => b.schwere === "rot" || !b.frist).length, 0);
