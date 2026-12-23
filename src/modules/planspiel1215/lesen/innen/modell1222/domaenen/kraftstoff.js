@@ -81,13 +81,20 @@ function belegAuffaellig(b, { alle, a, schicht, auto, gezahlt, wer }) {
 /** Au plus tant de dossiers clos nommés un à un dans leur groupe. */
 const FRUEHER_MAX = 80;
 const MOTIV = Object.freeze({ materialabholung: "Materialabholung", werkstatt: "Werkstatt", buero: "Fahrt für das Büro", sonstiges: "Sonstiges" });   // kraftstoff/verbrauchSchaetzung.js#FAHRT_MOTIVE
-/** Le trajet : la raison d'une Sonderfahrt, chaque détour avec ses kilomètres et sa raison (jamais son adresse). */
+/** Le trajet : la raison d'une Sonderfahrt choisie dans la liste, chaque détour avec ses kilomètres. Un Grund écrit à la main reste fermé à tous : la carte dit seulement s'il est inscrit. */
 function fahrtZeilen(a) {
-  const text = freiText(a.besonderheitGrund), wort = MOTIV[txt(a.motiv)];
+  const wort = MOTIV[txt(a.motiv)], da = (v) => (txt(v) ? "Grund eingetragen" : "Grund nicht eingetragen");
+  const km = zahl(a.kmEinfach);
   return [
-    a.besonderheit && bed("sonderfahrt", `Sonderfahrt, Grund: ${[wort, text].filter(Boolean).join(", ") || "nicht eingetragen"}`, null),
-    ...liste(a.umwege).filter(istObj).map((u, i) => bed(`umweg${i || ""}`, `${zahl(u.km) == null ? "Umweg, Kilometer nicht eingetragen" : `${kmDe(zahl(u.km))} km Umweg`}, Grund: ${freiText(u.grund) || "nicht eingetragen"}`, null)),
+    bed("strecke", km > 0 ? `Strecke: ${kmDe(km)} km einfach${a.hinRueck === false ? ", nur eine Richtung" : a.hinRueck === true ? ", hin und zurück" : ""}` : "Strecke nicht eingetragen", null),
+    a.besonderheit && bed("sonderfahrt", `Sonderfahrt, ${wort ? `Grund: ${wort}` : da(a.besonderheitGrund)}`, null),
+    ...liste(a.umwege).filter(istObj).map((u, i) => bed(`umweg${i || ""}`, `${zahl(u.km) == null ? "Umweg, Kilometer nicht eingetragen" : `${kmDe(zahl(u.km))} km Umweg`}, ${da(u.grund)}`, null)),
   ];
+}
+/** Qui a libéré l'argent, et quand ; un e-mail n'est pas un nom. */
+function entschieden(a) {
+  const wer = freiText(a.bearbeiter, 60), am = datumDe(a.bearbeitetAm), name = wer && !/Kontakt ausgelassen/.test(wer) ? wer : null;
+  return name || am ? `Freigegeben${am ? ` am ${am}` : ""}${name ? ` von ${name}` : ", Name nicht eingetragen"}` : "Wer freigegeben hat, ist nicht eingetragen";
 }
 const sicher = (t, k) => (lesbar(t, k) ? t[k] : null);
 /** Le Beleg reçu : station et jour, ce qui y est écrit ticket par ticket, le compteur. Ce que l'OCR n'a pas lu sûrement n'est pas donné comme un fait. */
@@ -203,6 +210,8 @@ export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, p
         frei && b && !["fehlt", "abgelehnt"].includes(bst) && bed("zugeordnet", schicht ? `Beleg zugeordnet: Fahrt am ${datumDe(schicht)}` : "Beleg zugeordnet: diese Anfrage", "ok"),
         frei && bst !== "fehlt" && bed("geprueft", bst === "geprueft" ? "Beleg geprüft" : "Beleg nicht geprüft", bst === "geprueft"),
         stufe === "pruefung" && bed("passt", auffaellig.length ? auffaellig.length > 1 ? `${auffaellig.length} Auffälligkeiten zu klären` : "Auffälligkeit zu klären" : "Keine Auffälligkeit gefunden", !auffaellig.length),
+        auto && bed("wagen", `Fahrzeug: ${[txt(auto.kennzeichen) || "ohne Kennzeichen", txt(auto.name)].filter(Boolean).join(", ")}`, null),
+        frei && bed("entscheider", entschieden(a), null),
         ...dazu,
       ],
       geplant: [schicht ? `Fahrt am ${datumDe(schicht)}` : "Fahrt ohne Datum", zahl(a.kmBerechnet) != null && `${zahlDe(zahl(a.kmBerechnet))} km`, euro(a.betragVorschlag) && `Vorschlag ${euro(a.betragVorschlag)}`].filter(Boolean).join(", ") + ".",

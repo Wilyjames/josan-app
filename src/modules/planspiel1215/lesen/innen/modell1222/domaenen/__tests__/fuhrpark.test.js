@@ -104,4 +104,22 @@ describe("Fuhrpark — l'état réel de chaque véhicule", () => {
     const r = m({ versicherungen: [{ id: "v", fahrzeugId: "1", bis: "2027-06-30", versicherungsnummer: "GEHEIM", beitrag: 987 }] }, {}, { rechte: ["fzliste"] });
     expect(JSON.stringify(r)).not.toMatch(/GEHEIM|987/); expect(finde(r, "fahrzeug:1").bedingungen.find((x) => x.id === "police").name).toMatch(/nicht freigegeben/);
   });
+  describe("les écrans que la carte taisait (C2-ANSCHLUSS-MITTEL)", () => {
+    const ALLE = { rechte: [...O.rechte, "fzadac", "fzkosten", "fzpostfach", "fzfahrten"] }, text = (r, id = "1") => finde(r, `fahrzeug:${id}`).bedingungen.map((x) => x.name);
+    const fahrten = { tank: true, wagen: [{ id: "1", fahrten: [{ tag: "2026-11-30", wer: "Anna Muster", ort: "Feld A", km: 10, tank: true }, { tag: "2026-12-20", wer: "Anna Muster", ort: "Feld B", km: 1210.5, tank: true }, { tag: "2026-12-23", wer: "Anna Muster", ort: "Feld C", km: null, tank: false }] }] };
+    const X = { fahrzeuge: [f("1", { mitarbeiterId: "m1", adac: true, adacBis: "2026-12-31", adacNummer: "GEHEIM" }), f("2")], kfzKosten: [{ fahrzeugId: "1", art: "reparatur", betrag: 200, datum: "2026-12-01", bezeichnung: "GEHEIM" }, { fahrzeugId: "1", art: "kfz_steuer", betrag: 100.5, datum: "2026-02-01" }, { fahrzeugId: "1", art: "leasing", betrag: 987, datum: "2025-02-01" }],
+      ereignisse: [{ id: "e1", fahrzeugId: "1", typ: "unfall", datum: "2026-10-03", beschreibung: "GEHEIM" }, { id: "e2", fahrzeugId: "1", typ: "bussgeld", datum: "2026-11-03", beschreibung: "GEHEIM" }], dokumente: [{ id: "d1", fahrzeugId: "1", art: "tuev", titel: "GEHEIM", ts: "2026-08-01T08:00:00Z" }] };
+    it("trajets, ADAC, coûts, événements, papiers : nombre, jour, personne", () => {
+      const r = m(X, { fahrten }, ALLE), t = text(r);
+      expect(t).toEqual(expect.arrayContaining(["2 Fahrten im Dezember 2026, 1.210,5 km bei 1 davon", "Letzte Fahrt: 20.12.2026, Anna Muster nach Feld B", "Nächste Fahrt: 23.12.2026, Anna Muster nach Feld C", "ADAC-Schutz bis 31.12.2026", "1 Ereignis, zuletzt Unfall am 03.10.2026", "1 Dokument im Fahrzeugpostfach, zuletzt TÜV-Bericht am 01.08.2026"]));
+      expect(t.find((x) => x.startsWith("Kosten 2026"))).toMatch(/^Kosten 2026: 300,50\s€ in 2 Einträgen, zuletzt Reparatur am 01\.12\.2026$/);
+      expect(JSON.stringify(finde(r, "fahrzeug:1").bedingungen)).not.toMatch(/GEHEIM|Bußgeld/);
+    });
+    it("rien d'écrit, pas lu et pas le droit ne se confondent pas", () => {
+      expect(text(m(X, { fahrten }, ALLE), "2")).toEqual(expect.arrayContaining(["Im Dezember 2026 keine Fahrt eingetragen", "Noch nicht eingetragen: ADAC-Schutz, Kosten 2026, Ereignisse, Dokumente im Fahrzeugpostfach"]));
+      expect(text(m({ ...X, dokumente: undefined }, {}, ALLE), "2")).toEqual(expect.arrayContaining(["Fahrten nicht gelesen", "Nicht gelesen: Dokumente im Fahrzeugpostfach"]));
+      expect(text(m(X, { fahrten: { ...fahrten, tank: false } }, ALLE))).toContain("2 Fahrten im Dezember 2026, Kilometer nicht gelesen");
+      const zu = text(m(X, { fahrten: { zu: true } })); expect(zu).toEqual(expect.arrayContaining(["Fahrten: für dein Profil nicht freigegeben", "ADAC-Schutz, Kosten 2026, Dokumente im Fahrzeugpostfach: für dein Profil nicht freigegeben"])); expect(zu.join()).not.toMatch(/300,50|ADAC-Schutz bis/);
+    });
+  });
 });

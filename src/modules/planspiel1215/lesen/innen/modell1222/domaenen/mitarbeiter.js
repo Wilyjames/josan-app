@@ -1,6 +1,7 @@
 // C2-PS-INNEN-W1 · 22.12.2026 — DOMAINE « Mitarbeiter » (contrat CONTRAT-INNEN-1222). Pur, voir _w1.js.
 // Sans `ma` : toute l'équipe, rangée par ce qui empêche de travailler. Avec `ma` (ou `ziel`) : la semaine d'UNE personne, jour par jour.
 // Jamais le motif d'une absence, jamais un Antrag de paie, jamais une note ni un classement de personnes ; le lieu d'un lit ne sort pas.
+import { wegWort } from "./_weg1223.js";
 import { kontext, schichtenLesen, schichtObjekt, personenAus, personUrteil, nichtGelesenVon, istGelesen, modellBauen, verweigertModell, geste, gesteSatz, nurEchte, zahlWort, datum, isoTag, istObj, txt, inKw, NG, RANG, personRaum, schichtRaum, heutiges, vorgangObjekt } from "./_w1.js";
 import { RAEUME, haltepunkt } from "./_raeume.js";
 import { lesenInnenMitarbeiter } from "../../mitarbeiter.js";
@@ -43,13 +44,11 @@ function rueckDazu(K, x, u) {
   const B = !z ? [`Antworten per WhatsApp und Telefon: ${NG}`] : z.zu ? [`Antworten per WhatsApp und Telefon: ${ZU}`] : !l || !l.length ? [] : [...l.slice(0, RUECK_MAX).map(satz), ...(l.length > RUECK_MAX ? [`${l.length - RUECK_MAX} ältere Antworten stehen hier nicht einzeln`] : [])];
   return B.length ? { ...u, bedingungen: [...u.bedingungen, ...B.map((name, i) => ({ id: `rueck${i}`, name, zustand: "ohne" }))] } : u;
 }
-const WEG_ART = { anfrage: "aus der Tankanfrage", matrix: "in der App gemessen", karte: "auf der Karte gemessen", geschaetzt: "nur geschätzt, noch nicht gemessen" };
-const WEG_FEHLT = { start: "Adresse der Person nicht eingetragen", ziel: "Adresse der Baustelle nicht eingetragen", messung: "Entfernung noch nicht berechnet" };
 /** Les kilomètres vers chaque Baustelle de la semaine, avec leur origine ; inconnus : ce qui manque. Pas demandés (undefined) : rien n'est ajouté. */
 function wegeDazu(K, x, u) {
   if (!x.maId || !x.einsaetze.length || (K.q.wege === undefined && !istObj(K.q.quellenAm))) return u;
   const z = istGelesen(K.q, "wege") ? K.q.wege.find((y) => istObj(y) && txt(y.ma) === x.maId) || null : null, orte = [...new Map(x.einsaetze.map(([s]) => [txt(s.baustelle).toLowerCase(), txt(s.baustelle)])).entries()].filter(([k]) => k);
-  const satz = ([k, ort]) => { const w = z.wege.find((y) => txt(y.ort).toLowerCase() === k); return `Fahrt nach ${ort}: ${w && w.km != null ? `${h1(w.km)} km einfach, ${WEG_ART[w.art]}` : (w && WEG_FEHLT[w.fehlt]) || WEG_FEHLT.messung}`; };
+  const satz = ([, ort]) => `Fahrt nach ${ort}: ${wegWort(z.wege, ort)}`;
   const B = !z ? [`Entfernung zur Baustelle: ${NG}`] : z.zu ? [`Entfernung zur Baustelle: ${ZU}`] : Array.isArray(z.wege) ? orte.map(satz) : [];
   return B.length ? { ...u, bedingungen: [...u.bedingungen, ...B.map((name, i) => ({ id: `weg${i}`, name, zustand: "ohne" }))] } : u;
 }
