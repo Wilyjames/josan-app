@@ -70,7 +70,7 @@ export const teil = {
     const durch = Q.leitstand && Q.leitstand.wahr && Q.leitstand.wahr.durch
     if (durch) (await import('../../../../lib/woche.js')).setDurchfuehrung(durch)
     K.quellenSpur = `${tor.spur || '-'}|${kurzSpur(durch || null)}`
-    const IQ = I.innenQuellen(Q, { stammdatenMitarbeiter: ST.mitarbeiter || null, baustellenNamen: ST.carnet || null })
+    const IQ = I.innenQuellen(Q, { stammdatenMitarbeiter: ST.mitarbeiter || null, baustellenNamen: ST.carnet || null, an: direktAn })
     // ce qui manque, ou ne tient que par sa dernière valeur : dit avec son motif et, s'il y en a une, l'heure de cette valeur
     const gut = ['gelesen', 'leer'], stand = w.quellenHaltenAn() ? new Map(w.quellenStand().map((s) => [s.quelle, s])) : new Map()
     const QSTAND = Object.keys(w.leser).map((n) => {

@@ -6,7 +6,7 @@
 //  L'égalité avec innenLesen, lieu par lieu, est tenue par __tests__/einzel.test.js : si la chaîne de l'hôte change, ce test rougit.
 //  Seulement les domaines dont le bâtiment vient de W1 (Baustelle, Mitarbeiter). Lecture seule.
 // ============================================================
-import { schalterAn } from '../../../lib/schalterKarte.js'
+import { direktAn } from './schalterDirekt.js'
 import { ansichtenVon } from '../../../lib/roles.js'
 import { innenModellAn } from '../../../lib/planspielInnenModell1222.js'
 import * as I from '../../planspiel1215/host/innen.js'
@@ -41,7 +41,7 @@ export function atemNeu(ms = 12) {
  * `uhr` (HH:MM, Berlin) et `jetzt` (() => ISO) : l'heure de la lecture du passage ; sans elles, celle de la machine, comme l'hôte.
  * @param {string} domaene 'baustelle' | 'mitarbeiter'
  */
-export async function innenViele(domaene, { profil = null, heute = null, q = null, quellen = null, an = schalterAn, merk = null, uhr, jetzt } = {}) {
+export async function innenViele(domaene, { profil = null, heute = null, q = null, quellen = null, an = direktAn, merk = null, uhr, jetzt } = {}) {
   if (!VIELE_DOMAENEN.includes(domaene)) throw new Error('innenViele: ' + domaene)
   if (!I.innenDomaeneAn(domaene, an)) return { lies: async () => ({ art: 'aus', domaene }) }
   const am = jetzt ? { jetzt } : {}, mod = await I.INNEN_MODULE[domaene](), f = mod[Object.keys(mod).find((k) => /^lesenInnen/.test(k))]

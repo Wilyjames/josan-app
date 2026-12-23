@@ -1,4 +1,4 @@
-import { bandFolgen } from '../band.js'
+import { bandFolgen, bandUnten } from '../band.js'
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import fs from 'node:fs'
 import vm from 'node:vm'
@@ -147,6 +147,10 @@ describe('bühne', () => {
     const W = welt({ letzte: { ...L, d3: 'kaputt' }, k: 'ad' }); await W.B.los(); W.von('bereit'); expect(W.art('stand')).toEqual([]); W.B.stop()
     let jetzt = 'admin'; const X = welt({ letzte: L, k: 'ad', wer: 'admin', werJetzt: () => jetzt }); const g = X.B.los(); jetzt = 'konto-2'; await g; X.von('bereit'); expect(X.art('stand')).toEqual([]); X.B.stop()
   })
+  it('Regler: für das Profil geschlossen ist etwas anderes als nicht gelesen', async () => {
+    const zu = welt({ k: 'el' }); await zu.B.los(); zu.von('bereit'); zu.pass(voll().set('Z_einst', null), 5); expect(zu.art('stand')[0].nichtGelesen).toEqual([{ was: 'Regler', grund: 'für dein Profil nicht sichtbar' }]); zu.B.stop()
+    const weg = welt({ k: 'gf' }), w = voll(); w.delete('Z_einst'); await weg.B.los(); weg.von('bereit'); weg.pass(w, 5); expect(weg.art('stand')[0].nichtGelesen).toEqual([{ was: 'Regler' }]); weg.B.stop()
+  })
   it('jedes Paket sagt der Seite, wer davor sitzt', async () => {
     for (const k of ['gf', 'ad', 'kr', 'el']) { const W = welt({ k }); await W.B.los(); W.von('bereit'); W.pass(voll(), 5); expect(JSON.parse(W.art('stand')[0].d3).profil.ich).toMatchObject({ k, geld: k === 'gf' || k === 'ad', tank: k !== 'el' }); W.B.stop() }
   })
@@ -215,6 +219,10 @@ describe('Leiste der App über dem Rahmen', () => {
     let z = '9800', da = true; const stil = new Map(), el = { eigen: 1, dataset: {}, style: { setProperty: (k, v) => stil.set(k, v), removeProperty: (k) => stil.delete(k) } }, l = { getBoundingClientRect: () => ({ top: 0, bottom: 80, height: 80 }) }; let tick = null; const aus = vi.fn()
     const w = { document: { documentElement: {}, querySelectorAll: () => (da ? [l] : []) }, getComputedStyle: (x) => (x === l ? { zIndex: z, display: 'flex' } : x === el ? { zIndex: '9000' } : { fontSize: '16px' }), setInterval: (f) => { tick = f; return 7 }, clearInterval: aus }
     const ab = bandFolgen(el, w); expect(stil.get('--pfh-oben')).toBe('5rem'); expect(el.dataset.band).toBe('1'); z = '1'; tick(); expect(stil.size).toBe(0); expect(el.dataset.band).toBeUndefined(); z = '9800'; tick(); expect(stil.size).toBe(1); da = false; tick(); expect(stil.size).toBe(0); ab(); expect(aus).toHaveBeenCalledWith(7)
+  })
+  it('zwei Leisten untereinander: die Seite beginnt unter der letzten ; eine Leiste weiter unten in der App zählt nicht', () => {
+    const el = {}, lage = (...x) => { const l = x.map(([top, bottom]) => ({ getBoundingClientRect: () => ({ top, bottom, height: bottom - top }) })); return { document: { querySelectorAll: () => l }, getComputedStyle: (e) => (e === el ? { zIndex: '9000' } : { zIndex: '9800', display: 'flex' }) } }
+    expect(bandUnten(el, lage([0, 56], [56, 112]))).toBe(112); expect(bandUnten(el, lage([56, 112.4], [0, 56]))).toBe(112.4); expect(bandUnten(el, lage([0, 56], [0, 80]))).toBe(80); expect(bandUnten(el, lage([0, 56], [400, 456]))).toBe(56); expect(bandUnten(el, lage([400, 456]))).toBe(0); expect(bandUnten(el, lage())).toBe(0)
   })
 })
 
