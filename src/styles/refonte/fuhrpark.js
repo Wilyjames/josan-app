@@ -86,6 +86,7 @@ ${k(".btn-prim")}{background:var(--akzent);background-image:none;border:1px soli
 ${k(".btn-prim:hover:not(:disabled)")}{background:color-mix(in srgb,var(--akzent) 88%,var(--tinte));transform:none;box-shadow:none}
 ${k(".kf-item .btn-ghost.sm,.kf-item .btn-prim,.kf-item+.kf-lt-akt .btn-ghost,.kf-item+.kf-lt-akt .btn-prim")}{border-radius:8px;font-size:12px}
 ${k(".linkbtn:not(.del)")}{color:var(--rf-fp-gold-tx)}
+${k(".kf-hinweis .linkbtn:not(.del)")}{color:var(--tinte)}
 
 /* == onglets (.seg sur papier) == */
 ${k(".seg2")}{background:var(--rf-fp-papier);border:1px solid var(--linie);border-radius:10px;padding:3px;gap:2px;box-shadow:none}

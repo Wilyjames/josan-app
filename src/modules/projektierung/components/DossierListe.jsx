@@ -146,7 +146,7 @@ export default function DossierListe({ zeilen, aktivId, onOeffnen, onLoeschen, o
             {FILTER.map(([k, wort]) => <button key={k} className={zustand === k ? "on" : ""} data-anker={`projektierung-liste-filter-${k}`} onClick={() => setZustand(k)}>{tt(wort)} ({sicht.anzahl[k]})</button>)}
           </div>
           {!sicht.zeilen.length && <div className="hint" data-anker="projektierung-liste-kein-treffer">{tt("Keine Projektierung passt zu Suche und Filter.")}</div>}
-          {sicht.zeilen.length > 0 && <div className="table-scroll"><table className="tbl"><thead><tr>
+          {sicht.zeilen.length > 0 && <div className="table-scroll"><table className="tbl tbl-karten"><thead><tr>
             <th>{tt("Sicherungsplan Nr.")}</th><th>{tt("Betriebsstelle / Strecke")}</th><th>{tt("Gültigkeit")}</th><th>{tt("Zustand")}</th><th className="r">{tt("Version")}</th>
             <th>{tt("Planer")}</th><th>{tt("Planprüfer")}</th><th>{tt("Geändert")}</th><th className="no-print" /></tr></thead>
             <tbody>{sicht.zeilen.map((z) => { const offen = aktivId === z.id; return (
@@ -158,12 +158,12 @@ export default function DossierListe({ zeilen, aktivId, onOeffnen, onLoeschen, o
                   {(bezuege.get(z.id) || OHNE_BEZUG).von.map((b) => (
                     <div key={`von-${b.id}`} className="fns" data-anker={`projektierung-liste-zugehoerig-${z.id}`}>{tt("zugehörig")}{" "}
                       {onOeffnen ? <button className="linkbtn" data-anker={`projektierung-liste-zugehoerig-oeffnen-${z.id}`} onClick={() => onOeffnen({ id: b.id })}>{b.nummer}</button> : <span className="tnum">{b.nummer}</span>}</div>))}</td>
-                <td>{z.betriebsstelle || z.strecke || "—"}{z.betriebsstelle && z.strecke && <div className="fns">{z.strecke}</div>}</td>
-                <td><span className="tnum">{zeitraum(z)}</span><div><span className={z.gueltig.chip}>{tt(z.gueltig.wort)}</span></div></td>
-                <td><span className={ZUSTAND_CHIP[z.zustand] || "kf-chip grau"}>{tt(ZUSTAND_WORT[z.zustand] || "Entwurf")}</span></td>
-                <td className="r tnum">{z.version}</td>
-                <td>{z.planer ? z.planer.name : "—"}</td><td>{z.pruefer ? z.pruefer.name : "—"}</td>
-                <td className="tnum">{z.geaendert ? berlinZeit(z.geaendert) : "—"}</td>
+                <td data-lbl={tt("Betriebsstelle / Strecke")}>{z.betriebsstelle || z.strecke || "—"}{z.betriebsstelle && z.strecke && <div className="fns">{z.strecke}</div>}</td>
+                <td data-lbl={tt("Gültigkeit")}><span className="tnum">{zeitraum(z)}</span><div><span className={z.gueltig.chip}>{tt(z.gueltig.wort)}</span></div></td>
+                <td data-lbl={tt("Zustand")}><span className={ZUSTAND_CHIP[z.zustand] || "kf-chip grau"}>{tt(ZUSTAND_WORT[z.zustand] || "Entwurf")}</span></td>
+                <td className="r tnum" data-lbl={tt("Version")}>{z.version}</td>
+                <td data-lbl={tt("Planer")}>{z.planer ? z.planer.name : "—"}</td><td data-lbl={tt("Planprüfer")}>{z.pruefer ? z.pruefer.name : "—"}</td>
+                <td className="tnum" data-lbl={tt("Geändert")}>{z.geaendert ? berlinZeit(z.geaendert) : "—"}</td>
                 <td className="no-print">
                   {offen ? <span className="kf-chip blau">{tt("geöffnet")}</span>
                     : <button className="linkbtn" data-anker="projektierung-oeffnen" onClick={() => onOeffnen && onOeffnen(z)}>{tt("Öffnen")}</button>}
