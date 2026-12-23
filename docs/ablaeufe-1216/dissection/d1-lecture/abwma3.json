@@ -7,7 +7,7 @@
     [
      1,
      200,
-     "En-tête T36 (corps sorti d'App.jsx), imports (Bestätigung, LN, durchfuehrung, notifications, abschluss, Zeiterfassung importée d'App.jsx), composant MaPlan (onglet « Plan » du profil mitarbeiter ; garde nurLesen → gesperrt/sperrHinweis avec MA_ANSICHT_SPERRWORT). upLn (l.87-101) : dépôt LN = lnFotosAlsPdf/nurPdfPruefen/prepFile + saveFile (l.96, fichier) puis setLnState sous rueckmeldung 'state:ln' (l.99, une meta par jour du Leistungszeitraum) et lnPlanVerbinden (l.100, cloche ln_eingereicht sous zwilling:uploads_verbunden_1214). saveIst (l.153-197) : mois clos (abschlussRepository.istGeschlossen, course 800 ms) → frage avec motif obligatoire, cloche notificationsRepository.sende an dispo:lohn typ lohn_klaerung (l.171) + logEreignis ist_korrektur_nach_abschluss (l.175) ; sinon setIst 'state:ist' (l.183) + logEreignis ist_gemeldet (l.185) + cloche dispo:einsatzleiter ist_abweichung hors tolérance (l.191). Bug : si ersterGesperrterMonat rejette (l.95), l'exception sort du onChange sans toast et lnForm reste ouvert. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
+     "En-tête T36 (corps sorti d'App.jsx), imports (Bestätigung, LN, durchfuehrung, notifications, abschluss, Zeiterfassung importée d'App.jsx), composant MaPlan (onglet « Plan » du profil mitarbeiter ; garde nurLesen → gesperrt/sperrHinweis avec MA_ANSICHT_SPERRWORT). upLn (l.87-101) : dépôt LN = lnFotosAlsPdf/nurPdfPruefen/prepFile + saveFile (l.96, fichier) puis setLnState sous rueckmeldung 'state:ln' (l.99, une meta par jour du Leistungszeitraum) et lnPlanVerbinden (l.100, cloche ln_eingereicht sous zwilling:uploads_verbunden_1214). saveIst (l.153-197) : mois clos (abschlussRepository.istGeschlossen, course 800 ms) → frage avec motif obligatoire, cloche notificationsRepository.sende an dispo:lohn typ lohn_klaerung (l.171) + logEreignis ist_korrektur_nach_abschluss (l.175) ; sinon setIst 'state:ist' (l.183) + logEreignis ist_gemeldet (l.185) + cloche dispo:einsatzleiter ist_abweichung hors tolérance (l.191). Bug : si ersterGesperrterMonat rejette (l.95), l'exception sort du onChange sans toast et lnForm reste ouvert. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ],
     [
      201,
@@ -27,7 +27,7 @@
     [
      540,
      639,
-     "Bloc « Team melden (Sakra) » visible au seul Sakra de la Schicht du jour : boutons « anwesend / abwesend » par collègue → mutiereAnwesen(k2.id,{st,von:'sakra',grund conservé}, {heute, melderTeam}) (l.574, state:anwesen avec garde sakraFehler) puis durchfuehrungRepository.sakraMeldung (l.586, ligne Verlauf). Bloc LN : darfLn (pas de Sakra ou c'est moi), statut du LN (geprüft/abgelehnt/digital/hochgeladen/fehlt), mot du mois clos ; début du bouton « entfernen » (calcul des clés de même fileId encore non jugées). Défaut : sakraMeldung est écrit même si mutiereAnwesen a échoué (le catch muet ne coupe pas la suite) → Verlauf d'une Meldung non enregistrée."
+     "Bloc « Team melden (Sakra) » visible au seul Sakra de la Schicht du jour : boutons « anwesend / abwesend » par collègue → mutiereAnwesen(k2.id,{st,von:'sakra',grund conservé}, {heute, melderTeam}) (l.574, state:anwesen avec garde sakraFehler) puis durchfuehrungRepository.sakraMeldung (l.586, ligne Verlauf). Bloc LN : darfLn (pas de Sakra ou c'est moi), statut du LN (geprüft/abgelehnt/digital/hochgeladen/fehlt), mot du mois clos ; début du bouton « entfernen » (calcul des clés de même fileId encore non jugées). Défaut : sakraMeldung est écrit même si mutiereAnwesen a échoué (le catch muet ne coupe pas la suite) → Verlauf d'une Meldung non enregistrée. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ],
     [
      640,
@@ -47,12 +47,12 @@
    ]
   },
   "src/modules/ma/PsaAusgabeUnterschreiben.jsx": {
-   "lignes": 63,
+   "lignes": 71,
    "tranches": [
     [
      1,
-     63,
-     "Composant « PSA erhalten — bitte unterschreiben » sous psa:ausgabe_signatur_1130 (psaAusgabeAn) : lit les remises (ausgabenLesen), filtre les miennes non signées par maId (meineOffenenAusgaben), bouton « Erhalt bestätigen und unterschreiben » → ausgabeUnterschreiben(id) (l.32, RPC psa_ausgabe_unterschreiben, serveur pose heure et compte), puis mise à jour locale unterschrieben_am. Profil mitarbeiter (sa propre fiche). Aucune cloche vers Verwaltung après signature ; sans person.maId la liste est vide. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 01c82af2eae) ; le contenu du changement n'est pas relu ici."
+     71,
+     "Composant « PSA erhalten — bitte unterschreiben » sous psa:ausgabe_signatur_1130 (psaAusgabeAn) : lit les remises (ausgabenLesen), filtre les miennes non signées par maId (meineOffenenAusgaben), bouton « Erhalt bestätigen und unterschreiben » → ausgabeUnterschreiben(id) (l.32, RPC psa_ausgabe_unterschreiben, serveur pose heure et compte), puis mise à jour locale unterschrieben_am. Profil mitarbeiter (sa propre fiche). Aucune cloche vers Verwaltung après signature ; sans person.maId la liste est vide. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 01c82af2eae) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

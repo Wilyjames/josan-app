@@ -23,7 +23,7 @@ export const GRUND = Object.freeze({
 const txt = (v) => (v == null ? "" : String(v)).trim();
 
 /** FNV-1a 64 bits → 16 caractères hexadécimaux. */
-const HASH = new Map();   // 23.12.2026 : même texte, même empreinte ; les identifiants d'une semaine reviennent à chaque calcul
+const CODE = new TextEncoder(); const HASH = new Map();   // 23.12.2026 : même texte, même empreinte ; les identifiants d'une semaine reviennent à chaque calcul
 export function fnv64(text) {
   const s = String(text); if (s.length > 256) return fnvRechnen(s);   // un long texte (des données entières) n'est jamais gardé : la mémoire grossirait sans fin
   let h = HASH.get(s);
@@ -31,10 +31,10 @@ export function fnv64(text) {
   return h;
 }
 function fnvRechnen(text) {
-  let h = 0xcbf29ce484222325n;
-  const p = 0x100000001b3n, maske = 0xffffffffffffffffn;
-  for (const c of new TextEncoder().encode(String(text))) { h ^= BigInt(c); h = (h * p) & maske; }
-  return h.toString(16).padStart(16, "0");
+  // 23.12.2026 : deux moitiés de 32 bits au lieu de BigInt, même résultat, trois fois plus vite. Le nombre premier vaut 2^40 + 0x1b3 : fois 0x1b3 (exact en double), plus « lo » décalé de 8 dans « hi ».
+  let hi = 0xcbf29ce4, lo = 0x84222325;
+  for (const c of CODE.encode(String(text))) { lo = (lo ^ c) >>> 0; const m = lo * 0x1b3; hi = (hi * 0x1b3 + Math.floor(m / 4294967296) + ((lo << 8) >>> 0)) >>> 0; lo = m >>> 0; }
+  return hi.toString(16).padStart(8, "0") + lo.toString(16).padStart(8, "0");
 }
 
 /** L'identifiant stable d'un verdict : même engagement, même segment, même domaine → même id. */

@@ -20,7 +20,7 @@ import { ZpKette, ZpStatus, ZpErst, ZpAktion } from "../premium/Teile.jsx";
 import { anteil, signiert, NF } from "../premium/zahlen.js";
 import { ReglerHuelle } from "./ZielePremium.jsx";
 import { gliederZiele, gliedTrend, querWirkung, gesamtZiel } from "./modellVoll.js";
-import { q1SollOptionen } from "../q1Konzept/rechnen.js"; import { eineQuelleAn, letzteWocheAnteile } from "../quelle/zahlenQuelle1216.js";   // FIX-CHIFFRES 16.12 G7 · Q1 batch ① (zwilling:q1_konzept_1213) ; AUS : {}
+import { q1SollOptionen } from "../q1Konzept/rechnen.js"; import { eineQuelleAn, letzteWocheAnteile } from "../quelle/zahlenQuelle1216.js"; import { nurAnsehen } from "../../../lib/planspielRecht1223.js";   // FIX-CHIFFRES 16.12 G7 · Q1 batch ① (zwilling:q1_konzept_1213) ; AUS : {}
 
 // Q6 l.209 : la même mesure que dans chaque maillon (q6/wirkung.js), dite en une phrase
 const wirktSatz = (w) => (wirkungDatumAn() ? wirkungSatzDatiert(w) : `${tt(w.gemessen ? "wirkt auf (gemessen)" : "wirkt auf (angenommen)")} ${w.wirkt.map((x) => tt(GLIEDER[x.nr - 1] ? GLIEDER[x.nr - 1].label : String(x.nr))).join(" → ")}`);
@@ -117,7 +117,7 @@ function GesamtKarte({ z, darf, porten, neu }) {
           <span className="zpl-leise">%</span>
           <button type="button" className="zpl-knopf" data-haupt="" data-geste="gesamt-soll" disabled={laeuft || !gueltig} title={laeuft ? tt("Wird gespeichert …") : !gueltig ? tt("Bitte einen Wert zwischen 1 und 100 eingeben.") : ""} onClick={setzen}>{tt("Gesamt-Soll setzen")}</button>
         </div>
-      ) : <p className="zpl-leise">{tt("Nur die Leitung setzt das Gesamt-Soll.")}</p>}
+      ) : <p className="zpl-leise">{tt(nurAnsehen("Nur die Leitung setzt das Gesamt-Soll."))}</p>}
       {meldung ? <p className="zpl-leise" role={meldung.fehler ? "alert" : "status"} {...(meldung.fehler ? { "data-ton": "fehler" } : {})}>{meldung.text}</p> : null}
     </section>
   );

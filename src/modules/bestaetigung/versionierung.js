@@ -169,7 +169,7 @@ export function relanceStufe({ stundenBisStart = null, bestaetigt = false,
     aktion: ersatzKandidaten.length ? `verfügbar: ${ersatzKandidaten.slice(0, 3).join(", ")}`
       : "kein Ersatz bekannt — Einsatzleiter entscheiden lassen" };
   if (h <= R.elAlarmAb) return { stufe: "el_alarm", wort: RELANCE_WORT.el_alarm,
-    text: `noch ${Math.round(h)} h — Einsatzleiter muss es wissen`, aktion: null };
+    text: `noch ${Math.round(h)} h — Einsatzleiter muss es wissen, sonst fehlt die Person im Team`, aktion: null };
   if (h <= R.prioritaerAb) return { stufe: "prioritaer", wort: RELANCE_WORT.prioritaer,
     text: `noch ${Math.round(h)} h bis zum Start`, aktion: null };
   if (h <= R.einfachAb) return { stufe: "einfach", wort: RELANCE_WORT.einfach,

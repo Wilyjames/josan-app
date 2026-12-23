@@ -26,13 +26,15 @@ describe("ville-fristen · la fenêtre au jour du serveur avant d'écrire le pla
   });
   it("une saisie commencée pendant la relecture : refus aussi", async () => { const x = welt({ tippt: [false, true] }); await expect(planFrisch("plan.ersatz", w, x.p)).rejects.toThrow("gespeichert"); expect(x.f.rufe).toBe(0); });
   it("la fenêtre ne répond pas : refus, rien n'est écrit", async () => { const x = welt({ stumm: true }); await expect(planFrisch("plan.ersatz", w, x.p)).rejects.toThrow("nicht der letzte Stand"); });
-  it("dans la main : la fenêtre est remise au jour avant l'Ersatz ; clé AUS : comme avant", async () => {
+  it("dans la main : la fenêtre est remise au jour avant l'Ersatz, que la clé ville_fristen soit AN ou AUS (décision du 23.12)", async () => {
     const lauf = async (accord) => {
       const x = falscheWelt(), alt = { ...x.fenster.week, blocks: [{ alt: 1 }] }; x.fenster.weeks = [alt];
       x.fenster.updateWeek = (t, f) => { x.ruf.push(["updateWeek", t]); const n = { ...x.fenster.weeks[0] }; f(n); x.fenster.weeks = [n]; };
       const plan = await handPlan([A.ersatz], { porten: x.p, accord }), e = await handAusfuehren(plan, { ja: true, porten: x.p, accord }); expect(e.stand).toBe("ganz"); return x.namen();
     };
-    const an = await lauf(true), aus = await lauf(false);
-    expect(an.indexOf("updateWeek")).toBeLessThan(an.indexOf("schrittAusfuehren")); expect(aus.indexOf("updateWeek")).toBeGreaterThan(aus.indexOf("schrittAusfuehren"));
+    for (const accord of [true, false]) {
+      const r = await lauf(accord); expect(r.indexOf("updateWeek"), String(accord)).toBeGreaterThanOrEqual(0);
+      expect(r.indexOf("updateWeek"), String(accord)).toBeLessThan(r.indexOf("schrittAusfuehren"));
+    }
   });
 });

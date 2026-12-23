@@ -30,7 +30,7 @@
 //                          `mitarbeiterId` et son Verbrauch deja resolu ;
 //   . l argent           : `istGenehmigt` et `betragDerAnfrage`.
 // ============================================================
-import { weekEinsaetze } from "../../lib/woche.js";
+import { weekEinsaetzeGemerkt as weekEinsaetze } from "../../lib/weekEinsaetzeCache.js";   // 23.12 : la semaine lue une fois, pas une fois par demande
 import { dayDate, berlinTag } from "../../lib/dates.js";
 import { clean, gleicherName, euro } from "../../lib/format.js"; import { VERBRAUCH_SCHWELLE_STANDARD } from "./schwelle.js";
 import { planungsDistanz, MATRIX_ART, DISTANZ_GRUND } from "../einsatzsteuerung/logic.js";
@@ -255,10 +255,13 @@ export function fahrzeugGeplant(anfrage, weeks = []) {
 }
 
 /** Les sept jours ISO d une semaine du plan, ou [] si la semaine n a pas de lundi. */
+const WOCHENTAGE_MERK = new Map();   // 23.12 (C2) : 405 demandes × les semaines du plan relisaient les mêmes sept jours ; une liste neuve à chaque appel, comme avant
 export function wochenTage(week) {
+  const mo = week && week.monday, k = typeof mo === "string" && /^\d{4}-\d{2}-\d{2}/.test(mo) ? mo : null;
+  if (k && WOCHENTAGE_MERK.has(k)) return [...WOCHENTAGE_MERK.get(k)];
   const out = [];
   for (let t = 0; t < 7; t++) { const d = dayDate(week && week.monday, t); if (d) out.push(berlinTag(d)); }
-  return out.length === 7 ? out : [];
+  const r = out.length === 7 ? out : []; if (k) { if (WOCHENTAGE_MERK.size >= 500) WOCHENTAGE_MERK.clear(); WOCHENTAGE_MERK.set(k, r); } return [...r];
 }
 
 // ------------------------------------------------------------

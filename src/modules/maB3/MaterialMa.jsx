@@ -6,7 +6,7 @@
 import { heldSatz } from "../material/heldSatz.js"; import { useMemo, useState } from "react";
 import { tt } from "../../i18n.js";
 import { useBuero } from "./useBuero.js"; import { kopfDatum, kopfKuerzel, kopfGlocke } from "./kopfWerte.js";
-import { useMaterial } from "../material/hooks.js"; import VerlustMaMelden from "../material/components/VerlustMaMelden.jsx"; import { STRICH } from "../ma-design/nichtGeladenStand.js"; import { uebergabeWarten } from "../material/uebergabeWarten.js"; import { useWartende } from "../../lib/wartelisteHook.js"; import UebergabeWartet from "../material/components/UebergabeWartet.jsx";   // MA-TELEFON 23.12 · MA-3 : nicht geladen ≠ 0
+import { useMaterial } from "../material/hooks.js"; import VerlustMaMelden from "../material/components/VerlustMaMelden.jsx"; import { STRICH } from "../ma-design/nichtGeladenStand.js"; import { uebergabeWarten } from "../material/uebergabeWarten.js"; import { useWartende } from "../../lib/wartelisteHook.js"; import UebergabeWartet from "../material/components/UebergabeWartet.jsx";   // MA-3 23.12 : nicht geladen ≠ 0 ; MA-TELEFON 23.12
 import { kartenPuces } from "../material/maKartenPuces.js";
 import { artOeffnenId } from "./materialZiel.js";
 import { meinMaterialOhneUnterwegs, meinVerlauf, matArtikelCode, matEinheitCode, matKategorieLabel, matQrKennung, uebergabeNochUnterwegs, uebergabeUnterwegsMenge, transferQuelle } from "../material/logic.js";

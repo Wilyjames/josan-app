@@ -37,13 +37,13 @@ const GUT = new Set(["ok", "info"]);
  * @returns { tag, bereit, titel, glieder: [{ id, wort, wert, stand, hinweis? }] }
  *          stand ∈ ok | info | offen | warn | gefahr | ungemessen
  */
-export function maKette({ schicht, fahrt, fahrzeug, fuehrerschein, unterkunft, material, dokumente = {}, heute = "" } = {}) {
+export function maKette({ schicht, fahrt, fahrzeug, fuehrerschein, unterkunft, material, dokumente = {}, heute = "", heuteFertig = false } = {}) {
   const glieder = [];
   const tag = schicht ? tagKurz(schicht.datum) : "";
 
   // ① Schicht
   if (schicht === undefined) glieder.push({ id: "schicht", wort: "Schicht", wert: NICHT_BEKANNT, stand: "ungemessen" });
-  else if (schicht === null) glieder.push({ id: "schicht", wort: "Schicht", wert: "Keine Schicht geplant", stand: "info" });
+  else if (schicht === null) glieder.push({ id: "schicht", wort: "Schicht", wert: heuteFertig ? "Keine weitere Schicht geplant" : "Keine Schicht geplant", stand: "info" });
   else glieder.push({ id: "schicht", wort: "Schicht", wert: [tag, schicht.von, schicht.ort].filter(Boolean).join(" · "), stand: "ok" });
 
   if (schicht) {

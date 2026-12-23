@@ -87,7 +87,7 @@ import { useFuhrpark } from "../../fuhrpark/hooks.js";
 // 04.09.2026, ronde ABC — les trois lectures qui n'avaient pas d'écran :
 // Sentinelle (les constats, dont le centime de la paie), Datei-Integrität
 // (l'invariant du R21) et la Warteschlange (ce qui n'est pas parti).
-import SystemLupe from "./SystemLupe.jsx";
+import SystemLupe from "./SystemLupe.jsx"; import SystemLage from "./SystemLage.jsx";
 // 11.09.2026 — ORDRE DE PROPRIETAIRE : les deux registres du cahier V10 (§16,
 // blocs BF et BE) doivent EXISTER et se LIRE À L'ÉCRAN, par le Master. Ils
 // sont produits au banc et déposés dans src/diagnose/*.json ; ces deux
@@ -242,7 +242,7 @@ function AutoPruefung({ befunde, toast, kontenGrund = null, nurLesen = false }) 
         <div className="hint">{tt("Technische Befunde lassen sich gefahrlos reparieren. Fachliche NIE automatisch — dahinter steht immer eine Entscheidung, die jemand verantworten muss.")}</div>
         <div className="kf-liste dg-liste">
           {befunde.befunde.map((b) => (
-            <div key={b.pruefung}
+            <div key={b.pruefung} data-pruefung={b.pruefung}
               className={"kf-item " + (b.schwere === "fehler" ? "rot"
                 : b.schwere === "warnung" ? "orange" : "gruen")}>
               <div className="kf-item-h">
@@ -464,7 +464,7 @@ export default function DiagnoseView(props) {
     const dokAblauf = dokListe.filter((d) => d.status !== "abgelaufen").length;
     const dokAbgelaufen = dokListe.filter((d) => d.status === "abgelaufen").length;
     const lnListe = week ? lnManagementListe(week, lnState || {}) : [];
-    const lnOffen = arbeitsliste(lnListe).filter((e) => e.needsLn).length;
+    const lnOffen = arbeitsliste(lnListe).filter((e) => e.lnStand === "fehlt").length;
     const antraegeOffen = (antraege || []).filter((a) => a.status === "eingereicht").length;
     return anomalienKarten({
       belegeFehlen, dokAblauf, dokAbgelaufen, lnOffen,
@@ -1100,7 +1100,7 @@ export default function DiagnoseView(props) {
   return (
     <fieldset className="diagnose" disabled={fix ? false : !!props.nurLesen} style={{ border: 0, padding: 0, margin: 0, minWidth: 0 }}>   {/* W4 · 27.10.2026 : QM lit System-Health (Inhaber « alle Menüs »), chaque geste grisé */}
       {/* Konzept Optimierung 08.08 §13.2 — les douze auto-contrôles. */}
-      <DiagnoseZwillingPanel pruefung={autoPruefung} fehler={fehler} sync={sync} serverSpeicher={serverSpeicher} /><AutoPruefung befunde={autoPruefung} bump={bump} toast={toast} kontenGrund={kontenGrund} nurLesen={nl} /><DivergenzAufheben marken={divergenzRoh} supabase={supabase} frage={frage} toast={toast} wer={adminName()} nurLesen={!!props.nurLesen} nachher={() => setBump((b) => b + 1)} />{/* M1.ba-08 (Audit K4 30 #6) : le geste que « Ein Mensch hebt sie mit einem Grund auf » promettait */}
+      <SystemLage befunde={autoPruefung} /><DiagnoseZwillingPanel pruefung={autoPruefung} fehler={fehler} sync={sync} serverSpeicher={serverSpeicher} /><AutoPruefung befunde={autoPruefung} bump={bump} toast={toast} kontenGrund={kontenGrund} nurLesen={nl} /><DivergenzAufheben marken={divergenzRoh} supabase={supabase} frage={frage} toast={toast} wer={adminName()} nurLesen={!!props.nurLesen} nachher={() => setBump((b) => b + 1)} />{/* M1.ba-08 (Audit K4 30 #6) : le geste que « Ein Mensch hebt sie mit einem Grund auf » promettait */}
       {/* Bloc 6 (Wortlaut 41/42) : les interrupteurs du master. */}
       <section className="sec" data-anker="dg.master-schalter">
         <div className="sec-h"><span className="sec-n">{secIkone("🎛")}</span>

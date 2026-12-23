@@ -10,7 +10,7 @@ import { tt } from "../../../i18n.js";
 import { KETTEN } from "../../../lib/vernetzung/ketten.gen.js";
 import { ablaufStufenLaden } from "../../../lib/vernetzung/leser.js"; import "../../../lib/vernetzung/leserRpc.js";   // C21 : l'appel serveur par défaut
 import { ketteKopf, ketteStufe } from "./ketteHilfe.js";
-import { ketteEinzelnAn, ketteHatProjekte, ketteSetzenGeschuetzt, KETTE_EINZELN_TEXT } from "./ketteEinzeln.js";   // fix:regler_ketten_einzeln_1220
+import { ketteEinzelnAn, ketteHatProjekte, ketteSetzenGeschuetzt, KETTE_EINZELN_TEXT } from "./ketteEinzeln.js"; import { nurAnsehen } from "../../../lib/planspielRecht1223.js"; import NurAnsehen from "../NurAnsehen.jsx";   // fix:regler_ketten_einzeln_1220
 
 const FEHLER = {
   "42501": "Nur die Geschäftsführung stellt eine Kette ein.",
@@ -19,7 +19,7 @@ const FEHLER = {
   "einzeln": KETTE_EINZELN_TEXT,   // fix:regler_ketten_einzeln_1220 (clé AN seulement : sans la clé, ce code ne vient jamais)
   "55000": "Ketten-Regler ist aus.",
 };
-const STUFEN = [0, 1, 2, 3, 4, 5];
+const STUFEN = [0, 1, 2, 3, 4, 5]; const fehlerWort = (c) => (c === "42501" ? nurAnsehen(FEHLER[c]) : FEHLER[c]);
 
 async function rpc(name, args) {
   try {
@@ -42,11 +42,11 @@ export default function KettenRegler({ porten = null, ketten = KETTEN, einzelnGa
   const [meldung, setMeldung] = useState(null);
   useEffect(() => { let weg = false; P.lesen().then((r) => { if (!weg) setD(r); }); return () => { weg = true; }; }, []);   // eslint-disable-line react-hooks/exhaustive-deps
   if (!d) return <p className="zrg-leer" role="status">{tt("Wird geladen …")}</p>;
-  if (d.fehler) return <p className="zrg-meldung" data-ton="fehler" role="alert">{tt(FEHLER[d.code] || "Nicht geladen — bitte erneut versuchen.")}</p>;
+  if (d.fehler) return <p className="zrg-meldung" data-ton="fehler" role="alert">{tt(fehlerWort(d.code) || "Nicht geladen — bitte erneut versuchen.")}</p>;
   const stufen = d.stufen || {};
   const grundOk = grund.trim().length >= 3 && grund.trim().length <= 300;
   const nachher = async (r, text) => {
-    if (r && r.fehler) { setMeldung({ fehler: true, text: FEHLER[r.code] || "Nicht gespeichert — bitte erneut versuchen." }); return; }
+    if (r && r.fehler) { setMeldung({ fehler: true, text: fehlerWort(r.code) || "Nicht gespeichert — bitte erneut versuchen." }); return; }
     setMeldung({ fehler: false, text });
     setGrund("");
     setD(await P.lesen());
@@ -58,7 +58,7 @@ export default function KettenRegler({ porten = null, ketten = KETTEN, einzelnGa
     <section aria-label={tt("Ketten")} data-vernetzung="ketten">
       <h3>{tt("Ketten")}</h3>
       <p className="zrg-hinweis">{tt("Eine Kette sind Abläufe, die aufeinander folgen. Die Stufe der Kette gilt für jeden Ablauf darin, außer er hat eine eigene Stufe. Lohn bleibt beim Menschen.")}</p>
-      {d.darf ? <input className="zrg-eingabe" type="text" value={grund} onChange={(e) => setGrund(e.target.value)} maxLength={300} placeholder={tt("Grund (Pflicht)")} aria-label={tt("Grund")} /> : null}
+      {d.darf ? <input className="zrg-eingabe" type="text" value={grund} onChange={(e) => setGrund(e.target.value)} maxLength={300} placeholder={tt("Grund (Pflicht)")} aria-label={tt("Grund")} /> : <NurAnsehen klasse="zrg-hinweis" />}
       {meldung ? <p className="zrg-meldung" data-ton={meldung.fehler ? "fehler" : "ok"} role="status">{tt(meldung.text)}</p> : null}
       <ul className="zrg-liste">
         {liste.map(([id, glieder]) => {

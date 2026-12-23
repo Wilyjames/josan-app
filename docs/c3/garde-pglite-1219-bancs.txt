@@ -1,4 +1,4 @@
-# bancs qui chargent @electric-sql/pglite (noms seulement) — direct : 574, via une aide : 1168, via un processus ou un import calculé : 36
+# bancs qui chargent @electric-sql/pglite (noms seulement) — direct : 574, via une aide : 1172, via un processus ou un import calculé : 36
 # LIMITE : détection statique ; un chemin calculé à l'exécution (concaténation, boucle, lecture, argument) n'est pas vu — filet : la garde n°46 (refus résolution + lecture)
 ## direct
 src/__tests__/a-mig-1111/schicht-nach-versand-streng-pglite.test.js
@@ -827,6 +827,7 @@ src/__tests__/hotfix5-ma-einfach-1213/ma-kette-lesen-pglite.test.js
 src/__tests__/josan-handeln-1223/dauer-pglite.test.js
 src/__tests__/josan-handeln-1223/handeln-browser.test.js
 src/__tests__/josan-handeln-1223/lauf-pglite.test.js
+src/__tests__/josan-handeln-1223/ohne-konto-pglite.test.js
 src/__tests__/josan-handeln-1223/relais-pglite.test.js
 src/__tests__/josan-handeln-1223/stufe-zuweisen-pglite.test.js
 src/__tests__/josan-handeln-1223/wachen-fakten-pglite.test.js
@@ -1231,10 +1232,12 @@ src/__tests__/srv2-schnell-1223/rollen-einmal-pglite.test.js
 src/__tests__/srv2-schnell-1223/schutz-faecher-pglite.test.js
 src/__tests__/srv2-schnell-1223/verlauf-hp-plan-pglite.test.js
 src/__tests__/srv2-schnell2-1223/cockpit-ohne-403.test.js
+src/__tests__/srv2-schnell2-1223/kenntnis-genommen.test.js
 src/__tests__/srv2-schnell2-1223/oeffnung-buendel.test.js
 src/__tests__/srv2-schnell2-1223/verlauf-gezielt.test.js
 src/__tests__/srv3-grund-1223/dok-ablauf-schnell-pglite.test.js
 src/__tests__/srv3-grund-1223/sicherung-kv-pglite.test.js
+src/__tests__/start-lesen-1223/start-lesen-1223-pglite.test.js
 src/__tests__/start-rpc-1218/start-rpc-pglite.test.js
 src/__tests__/t04-1112/t04-ma-nachtraeglich-pglite.test.js
 src/__tests__/t08/fuhrpark-protokoll-datum-pglite.test.js
@@ -1546,6 +1549,7 @@ src/modules/projekte/__tests__/offenbach-tracker-1204-pglite.test.js
 src/modules/projekte/__tests__/projektdoku-1214-pglite.test.js
 src/modules/projekte/__tests__/r34-checkliste-abzeichnen-vor-ort-pglite.test.js
 src/modules/projekte/__tests__/r35-akte-anlegen-server-pglite.test.js
+src/modules/projekte/lnVersand/__tests__/ln-mail-einzeln-1223-pglite.test.js
 src/modules/projekte/lnVersand/__tests__/ln-offenbach-signal-1208-pglite.test.js
 src/modules/projekte/lnVersand/__tests__/ln-versand-vorschau-voll-1212-pglite.test.js
 src/modules/projekte/lnVersand/__tests__/of2-ln-mail-adressen-revoke.test.js

@@ -15,7 +15,7 @@ import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import LinienIcon from "../../gemeinsam/LinienIcon.jsx";
 import { steuerungRepository, GLOCKE_TEXT, EREIGNIS_TEXT } from "../netzVorschlaege.js";
 import { lesbarerName, EIN_ABLAUF } from "../netzCockpit.js";
-import { kanalRepository } from "../zwillingSignalKanal.js";
+import { kanalRepository } from "../zwillingSignalKanal.js"; import { tiefZu } from "../../../lib/planspielRecht1223.js"; import NurAnsehen from "../../zwillingRegler/NurAnsehen.jsx";
 import { kanalSignale, kanalZeile, kanalAenderung, kanalVergleich, kanalZeilen, kanalFehler, kanalVersionZeilen, kanalWorte,
   KANAL_TEXT as T, KANAL_WORT, KANAL_ALLE } from "../signalKanal.js";
 
@@ -45,7 +45,7 @@ export default function SignalKanalKarte({ verlaufRepo = steuerungRepository, re
   const [offen, setOffen] = useState(() => !!start || startOffen === true);   // cockpit5 (14.12) : `startOffen` (défaut : fermé)
   const [verlauf, setVerlauf] = useState(() => (start ? start.verlauf : undefined));   // undefined : pas lu ; null : nicht gelesen
   const [antwort, setAntwort] = useState(() => (start ? start.kanaele : undefined));
-  const [gesperrt, setGesperrt] = useState(null);
+  const [gesperrt, setGesperrt] = useState(null), nurSehen = tiefZu();
   const [form, setForm] = useState({ signal: KANAL_ALLE, kanal: "", ruhe: "", von: "", bis: "", ds: "", we: "" });
   const [sim, setSim] = useState(null);   // { schluessel, a, r }
   const [grund, setGrund] = useState("");
@@ -189,7 +189,7 @@ export default function SignalKanalKarte({ verlaufRepo = steuerungRepository, re
                 onChange={(e) => setGrund(e.target.value)} data-kanal-grund="" /></label>
             {!grundOk ? <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }}>{tt(T.grund_fehlt)}</p> : null}
             <div style={S.knoepfe}>
-              {gesperrt ? null : <button type="button" className="tb-knopf-prim" style={S.gross} data-kanal-geste="uebernehmen" disabled={!simAktuell || !grundOk || laeuft} title={!simAktuell ? tt("Erst simulieren — das Ergebnis muss zur aktuellen Einstellung passen") : !grundOk ? tt("Bitte einen Grund angeben") : undefined} onClick={uebernehmen}>{tt("Übernehmen")}</button>}
+              {gesperrt || nurSehen ? <NurAnsehen klasse="tb-hinweis" /> : <button type="button" className="tb-knopf-prim" style={S.gross} data-kanal-geste="uebernehmen" disabled={!simAktuell || !grundOk || laeuft} title={!simAktuell ? tt("Erst simulieren — das Ergebnis muss zur aktuellen Einstellung passen") : !grundOk ? tt("Bitte einen Grund angeben") : undefined} onClick={uebernehmen}>{tt("Übernehmen")}</button>}
               <button type="button" className="tb-knopf" style={S.gross} data-kanal-geste="verwerfen" disabled={laeuft} onClick={verwerfen}>{tt("Verwerfen")}</button>
             </div>
           </div>
@@ -201,7 +201,7 @@ export default function SignalKanalKarte({ verlaufRepo = steuerungRepository, re
               {vZeilen.slice(0, 10).map((v) => (
                 <li key={v.version} style={S.versionZeile} data-kanal-version={v.version}>
                   <span style={{ ...S.text, flex: "1 1 220px", minWidth: 0 }}><span style={S.stark}>{v.version}</span> · {tt(v.art)} · {v.text}{v.grund ? ` — ${v.grund}` : ""}</span>
-                  {v.kannZurueck && !gesperrt ? <button type="button" className="tb-knopf" style={{ ...S.gross, flex: "0 1 auto" }} data-kanal-geste="zuruecksetzen"
+                  {v.kannZurueck && !gesperrt && !nurSehen ? <button type="button" className="tb-knopf" style={{ ...S.gross, flex: "0 1 auto" }} data-kanal-geste="zuruecksetzen"
                     disabled={laeuft} onClick={() => zuruecksetzen(v.version)}>{tt("Zurücksetzen")}</button> : null}
                 </li>
               ))}

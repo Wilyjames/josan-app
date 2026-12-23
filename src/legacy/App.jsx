@@ -4,9 +4,9 @@
 //  Couleurs+CSS -> ./styles.js   ·   Traductions -> ./i18n.js
 // ============================================================
 import { klartextBreit } from "../lib/klartextBreit.js"; import { tagGeplant, markeSetzen, markenVon, tagNurMitPersonen, tagMitPersonenSichtbarAn } from "../lib/tagMarken.js"; import { doppelklick } from "../lib/doppelklick.js";   // K4-PLUS : ein « + … » je Absicht, nicht je Klick
-import { toastHinzu } from "../lib/toastOhneDoppel.js"; import { schichtLuecken, lueckeKurz } from "../lib/schichtVollstaendig.js"; import { persistTeile } from "../lib/planTeilSchreiben.js"; import { adresseNachUmbenennen } from "../lib/adresseUmbenennen.js"; import { indexDifferenz, indexMischen } from "../lib/indexDifferenz.js"; import { NUR_LESEN_PLAN } from "../lib/kastenTexte.js";   // W1-h 05-H1, 06-H1
+import { toastHinzu } from "../lib/toastOhneDoppel.js"; import { schichtLuecken, lueckeKurz } from "../lib/schichtVollstaendig.js"; import { warnGruende, warnTitel, warnWort, lueckenWort, confTitel } from "../modules/einsatzsteuerung/karteGruende1223.js"; import { persistTeile } from "../lib/planTeilSchreiben.js"; import { adresseNachUmbenennen } from "../lib/adresseUmbenennen.js"; import { indexDifferenz, indexMischen } from "../lib/indexDifferenz.js"; import { NUR_LESEN_PLAN } from "../lib/kastenTexte.js";   // W1-h 05-H1, 06-H1
 import { tagDuplizieren, tagUebertragen, zeileInWoche, kastenFortsetzen, zielBelegt, zielAnsicht, zielTage, DUP_MODUS } from "../lib/tagDuplizieren.js"; import { reiterEmoji } from "../lib/ohneEmoji1222.js";
-import { aenderungUebertragen, uebertragbares, zielStand, uebZielTage, UEB_MODUS, uebPostenFuer } from "../lib/aenderungUebertragen.js"; import { planRtLesungAnwendbar } from "../lib/planRtLesung.js";   /* M10-P (06.12, mission 21 pts 1-2, oui de principe M3 06:00Z ; clés planung:rt_lesefehler_behalten_1206 et planung:uebertragen_material_index_1206, AUS = hier) */ import WirkungAuswahl from "../modules/zwillingRegler/vorSpeichern/WirkungAuswahl.jsx"; import { frischDann } from "../modules/zwillingRegler/vorSpeichern/wirkungAuswahl1222.js";
+import { aenderungUebertragen, uebertragbares, zielStand, uebZielTage, UEB_MODUS, uebPostenFuer } from "../lib/aenderungUebertragen.js"; import { planRtLesungAnwendbar } from "../lib/planRtLesung.js"; import { wochenVorleser } from "../lib/wochenNachlesen1223.js";   /* M10-P (06.12, mission 21 pts 1-2, oui de principe M3 06:00Z ; clés planung:rt_lesefehler_behalten_1206 et planung:uebertragen_material_index_1206, AUS = hier) */ import WirkungAuswahl from "../modules/zwillingRegler/vorSpeichern/WirkungAuswahl.jsx"; import { frischDann } from "../modules/zwillingRegler/vorSpeichern/wirkungAuswahl1222.js";
 import { zeilenBilden, spurenAnlegen, ausDerZeile, SPUREN, SPUR_CODES, ueberMitternacht } from "../lib/schichtSpuren.js"; import { tagesDeckung, rundUmDieUhrAn, zuLinieFrei } from "../lib/hotfixRundUmDieUhr1215.js"; import RundDeckung1215 from "../modules/wochenplan/RundDeckung1215.jsx";   /* hotfix:rund_um_die_uhr_1215 : AUS, tagesDeckung d aujourd hui (schichtSpuren.js) à l octet */ import { abgelehntZeile, refusGlockeMsgsAn } from "../modules/ma/abgelehntZeile.js";   /* n°234 (M8 nuit 21.11) : ma:refus_glocke_msgs_1121 (AUS) — le refus par la cloche (MA › onEntscheidung) écrit au fil la même ligne que la carte (MaPlan) */
 // Wortlaut 455, lot E : l'ordre des lignes, l'identité d'une semaine à l'autre, Ctrl+D.
 import { zeilenOrdnen, zeileVerschieben, istTagDuplizierenTaste, reihenfolgeFuerKopie, vorwocheVon, zeilenIdsVergeben } from "../lib/wochenplanZeilen.js"; import { useMaChatGlocke } from "../modules/maTeamB1/maChatGlocke.js";
@@ -32,7 +32,7 @@ import { LOGO } from "../lib/logo.js"; import LinienLogo from "../components/Lin
 // 03.09 (renvoi de la vague 2) : un NOM de chantier n est pas une adresse. Seul
 // point de passage autorise vers le carnet — il rend "" au lieu de deviner.
 import { baustellenAdresse, adressSchluessel } from "../lib/baustellen-adresse.js";
-import { LANG, tt, ttSatz, ttFor, activeLocale } from "../i18n.js"; import { fehlerKlartext } from "../lib/fehlerKlartext.js"; import { LeerOderFehler, LeseFehlerHinweis } from "../components/LeseFehler.jsx"; import { leseFehlerRelesenSetzen } from "../lib/leseFehler.js"; import PlanUngelesenBand from "../components/PlanUngelesenBand.jsx"; import { heuteZeigenSetzen, keineWocheText, planWochenFehlen, wocheNichtGelesen, WOCHE_NICHT_GELADEN_TEXT } from "../lib/planUngelesen.js"; import { fehlerzustandAn } from "../modules/gemeinsam/FehlerZustand.jsx";   // 30.10 G7/G6
+import { LANG, tt, ttSatz, ttFor, activeLocale } from "../i18n.js"; import { fehlerKlartext } from "../lib/fehlerKlartext.js"; import { LeerOderFehler, LeseFehlerHinweis } from "../components/LeseFehler.jsx"; import { leseFehlerRelesenSetzen } from "../lib/leseFehler.js"; import PlanUngelesenBand from "../components/PlanUngelesenBand.jsx"; import { heuteZeigenSetzen, keineWocheText, planWochenFehlen, wocheNichtGelesen, WOCHE_NICHT_GELADEN_TEXT, leerSatz, zahlOderStrich, oderLuecke } from "../lib/planUngelesen.js"; import { fehlerzustandAn } from "../modules/gemeinsam/FehlerZustand.jsx";   // 30.10 G7/G6
 import { supabase } from "../supabase.js"; import { rechnungSchonErfasst, rechnungDoppeltText } from "../lib/rechnungDoppelt.js";
 import { eigeneUnterweisungen } from "../lib/eigene-unterweisungen.js";
 import { DAYS, DAYS_S, isoWeek, isoJahr, dateLabel, isoDay, weekTagFor, montagVonWeekTag, weekLabel, dayDate, revDate, today0, tageBis, monthKey, monthLabel, heuteIso, zukunftAnker, zukunftsWochen, monatsLeiste, berlinDatum, berlinTag, berlinTageDiff, berlinZeit, anzeigeTag, quartalLabel } from "../lib/dates.js"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */ function tranche1Fix(){try{return schalterAn("app:fix_tranche1_1208");}catch{return false;}}   /* M3 08.12 (lecture complète, App.jsx l.1-5650) : read_from["app:fix_tranche1_1208"] = "an" allume ; AUS = l app d hier. Fiche docs/schalter/app-fix-tranche1-1208.md */
@@ -77,7 +77,7 @@ import { planBildBlob } from "../lib/planBild.js";
 // à travers les modules. Le volet ne lit rien lui-même ; cet écran lui donne le
 // monde qu'il a MESURÉ, et une source non lue reste absente plutôt que vide.
 import { verbundenFuer } from "../lib/smart/verbunden.js" ; import * as ZwVh from "../modules/zwillingRegler/f5bAppHosts.js";   /* Z1 F5b (13.12) : les comportements du ch. 6 sur les écrans d'App.jsx, clé zwilling:modul_verhalten_1213 (AUS : rien rendu, rien lu) */
-import VerbundenPanel from "../modules/smart/components/VerbundenPanel.jsx" ; import VerbundenEins from "../modules/smart/components/VerbundenEins.jsx"; import { verbundenHostSetzen } from "../modules/smart/verbundenHost.js"; import { zwillingEinsAn } from "../modules/planspielFassung/josan/schalter.js"; import WarumZahl from "../modules/smart/components/WarumZahl.jsx"; import { herkunftUnterkunftFaelle } from "../lib/smart/herkunftZahlen.js"; import { auditProbeMenue, auditProbeNav, auditProbeTitel } from "../modules/smart/auditProbeMenue.js"; const AuditProbeSchirm=faul(()=>import("../modules/smart/components/AuditProbeSchirm.jsx")); import ZwillingModulBand from "../modules/zwillingRegler/etape5/ZwillingModulBand.jsx";   /* Z1 étape 5 (13.12) : la bande Zwilling sur chaque écran, clé zwilling:modul_band_1213 (AUS : rien rendu) */
+import VerbundenPanel from "../modules/smart/components/VerbundenPanel.jsx" ; import VerbundenEins from "../modules/smart/components/VerbundenEins.jsx"; import { verbundenHostSetzen } from "../modules/smart/verbundenHost.js"; import { zwillingEinsAn } from "../modules/planspielFassung/josan/schalter.js"; import WarumZahl from "../modules/smart/components/WarumZahl.jsx"; import { herkunftUnterkunftFaelle } from "../lib/smart/herkunftZahlen.js"; import { auditProbeMenue, auditProbeNav, auditProbeTitel } from "../modules/smart/auditProbeMenue.js"; const AuditProbeSchirm=faul(()=>import("../modules/smart/components/AuditProbeSchirm.jsx")); import ZwillingModulBand from "../modules/zwillingRegler/etape5/ZwillingModulBand.jsx"; import { useVorausNachholen } from "../modules/zwillingRegler/q2/vorausNachholen1223.js"; import { prognoseArt } from "../modules/zwillingRegler/q2/bandPrognose.js";   /* Z1 étape 5 (13.12) : la bande Zwilling sur chaque écran, clé zwilling:modul_band_1213 (AUS : rien rendu) */
 import { urlaubsAnspruchStandard, vertragsAnspruch } from "../lib/vertrag.js"; import { urlaubAnspruchAusFiche, urlaubSaisieFestAn, urlaubAnspruchStandardFest, URLAUB_NICHT_ERFASST } from "../modules/verwaltung/urlaubSaisieFest.js"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */
 // S24 (KONF2) : `sperrGruendeText` — la phrase du motif vient de la règle.
 import { DOKUMENT_REGELN, dokumentRegel, dokumentRegelLabel, schulungsSperren, urlaubAnspruchAnzeige, urlaubRestAnzeige, urlaubKontoAnzeige, uebertragGueltig, belegteTageAusFakten, urlaubGenommenEffektiv, sperrGruendeText } from "../modules/verwaltung/logic.js"; import { mailGleich, mailAndererTraeger, kontoDerAdresse, einladungAnAlteAdresse } from "../modules/verwaltung/einladung.js"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */ import { darfZugaengeLesen } from "../modules/verwaltung/zugaengeLesen.js"; import { urlaubMaKonto } from "../modules/verwaltung/urlaubMaAnzeige.js";   /* T41 VW-18 */
@@ -290,7 +290,7 @@ import { siehtLohnJePerson, loehneOhneRecht, schreibRechteAktuell, stammGruppeDa
 import { wochenLohnSchaetzung } from "../lib/lohnWocheSchaetzung.js"; import { altEditorFeiertagDazu } from "../modules/lohn/feiertagAltEditor.js"; import { mitLnMarkeNachLoeschen } from "../modules/lohn/lnVersionenMarke.js"; import { uezEditorEntschaerfen, uezAktivGesperrt, UEZ_EDITOR_SPERRE_TEXT } from "../modules/lohn/uezEditorSperre.js"; import { statusWirkung, ZUSCHLAG_DEF, ZUSCHLAG_TYP, lohnVoll, setPausenregel, setAusfallBezahltZuschlaege, normSd, isSakraFn, isSakraEinsatz, netMinutes, maByName, rateFor, satzHerkunft, kategorienLohn, geldLinie, einsatzAnzeigeTotal, lohnartFuerRegel, mitFestenLohnarten, naechsteFreieLohnart, lohnartKollisionen, gueltigAbVon, regelGiltAm, MINDEST_PFLICHT_AB } from "../lib/lohn.js"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */ import { darfZuschlaegeBearbeiten, ZS_NUR_LESEN, ZS_FS } from "../modules/lohn/zuschlagSaetze.js"; import { ZuschlagEinheitWahl, UezSchwelle, UezHinweis } from "../modules/lohn/components/ZuschlagRegelZusatz.jsx"; import { sonderfallZelle, sonderfallMaId, mindestGruppen, mindestJeTagSumme } from "../modules/lohn/lohnGruppeSonderfall.js";   /* M3.w13c · lohn:gruppe_maid_1122 : puce Sonderfall par fiche (AUS = la clé du nom) */
 // n°168 — « ce qu'un retrait emporte, et ce qu'il laisse » : la règle vit
 // dans son module, lisible par un test sans DOM.
-import { mitarbeiterEntfernen } from "../lib/stammdaten.js"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */
+import { mitarbeiterEntfernen } from "../lib/stammdaten.js"; import AustrittPlanBand from "../modules/stammdaten/AustrittPlanBand.jsx"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */
 import { mitarbeiterAlphabetisch } from "../lib/stammdaten.js"; import { baustellenPersonal } from "../lib/einsatzbereich.js"; import EinsatzbereichFeld from "../modules/lohn/components/EinsatzbereichFeld.jsx"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */ const BueroPersonal=faul(()=>import("../modules/lohn/components/BueroPersonal.jsx"));   // EXT-15 : Büro-Personal fehlt in den Baustellen-Auswahlen ; Umstellen auf der Fiche ; der Schirm auch in den Stammdaten (Verwaltung)
 // 03.09.2026, agents — R22 · A10, second volet du n°168 : `verwaisteLohnsaetze`
 // (lib/stammdaten.js:80) savait déjà NOMMER les salaires sans porteur, et son
@@ -917,9 +917,9 @@ const kvFarbe=(f)=>(typeof CSS!=="undefined"&&CSS&&CSS.supports&&!CSS.supports("
     onClick:onOpen,onKeyDown:(ev)=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();onOpen();}}}
     :{className:"kpi"};
   return(<div {...auf}><div className="ka" style={{background:c||C.ink}}/>
-  <div className="kpi-row"><div className={"kv"+(String(v??"").length>10?" long":"")} style={c?{color:kvFarbe(c===C.prim?C.primDeep:c)}:undefined}>{v}</div>{ic&&<span className="kic" style={{color:c?kvFarbe(c===C.prim?C.primDeep:c):kvFarbe(C.slate)}}>{ic}</span>}</div>
+  <div className="kpi-row"><div className={"kv"+(String(v??"").length>10?" long":"")} style={c?{color:kvFarbe(c===C.prim?C.primDeep:c)}:undefined}>{zahlOderStrich(v)}</div>{ic&&<span className="kic" style={{color:c?kvFarbe(c===C.prim?C.primDeep:c):kvFarbe(C.slate)}}>{ic}</span>}</div>
   <div className="kl">{tt(l)}</div></div>);}
-function Empty({children,quelle:q=null,schalterQuelle=null,onErneut=null}){const inhalt=typeof children==="string"?tt(children):children;const quelle=q||(schalterQuelle&&fehlerzustandAn()?schalterQuelle:null);return quelle?<LeerOderFehler quelle={quelle} onErneut={onErneut}>{inhalt}</LeerOderFehler>:<div className="empty">{inhalt}</div>;}   // G6 (30.10) : `quelle` = la clef lue ; tombée, le vide se dit « nicht geladen »   // T28 (12.11) : `schalterQuelle`, lue SEULEMENT sous read_from["ui:fehlerzustand"]="an" (AUS : comme avant)
+function Empty({children,quelle:q=null,schalterQuelle=null,onErneut=null}){const inhalt=typeof children==="string"?tt(children):children;const quelle=q||(schalterQuelle&&fehlerzustandAn()?schalterQuelle:null);return quelle?<LeerOderFehler quelle={quelle} onErneut={onErneut}>{inhalt}</LeerOderFehler>:<div className="empty">{leerSatz(inhalt)}</div>;}   // G6 (30.10) : `quelle` = la clef lue ; tombée, le vide se dit « nicht geladen »   // T28 (12.11) : `schalterQuelle`, lue SEULEMENT sous read_from["ui:fehlerzustand"]="an" (AUS : comme avant)
 // n°105 : un état vide n'est jamais un cul-de-sac — il mène à la Planung,
 // où la semaine se crée DIRECTEMENT dans l'app.
 function KeineWoche({go}){if(planWochenFehlen([]))return <PlanUngelesenBand/>;return(<Empty>
@@ -1686,14 +1686,14 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
       // (`hatOffene`) depuis qu'elle sait se vider (src/lib/schreibfile.js).
       const inTipparbeit=(tag)=>!!(saveT.current&&saveT.current.hatOffene&&saveT.current.hatOffene(tag))||!!(saveT.current&&saveT.current.schreibtGerade&&saveT.current.schreibtGerade(tag))   // HOTFIX 13.11 plan : l'écriture EN VOL aussi (RPC, aucune marque avant la réponse)
         ||kuerzlichGeschrieben("plan:week:"+tag);
-      const wochenTags=tout||(keys.has("plan:index")&&!indexStand.current)?[]:[...keys].filter(k=>k.startsWith("plan:week:")).map(k=>k.slice("plan:week:".length));
+      const wochenTags=tout||(keys.has("plan:index")&&!indexStand.current)?[]:[...keys].filter(k=>k.startsWith("plan:week:")).map(k=>k.slice("plan:week:".length));const vorleser=wochenVorleser(wochenTags,{lesen:l=>wochenLesen(l,{basis:false,werfen:true}),tippt:inTipparbeit});   // K11 23.12 : beaucoup de semaines = par vagues (clé perf:wochen_nachlesen_1223)
       for(const tag of wochenTags){
         if(!inTipparbeit(tag)){
           // n°283, balayage de famille — MÊME FORME, MÊME FICHIER : la garde
           // de frappe était elle aussi jugée AVANT l'aller-retour. C'est le
           // bug du 06.08 (« la saisie s'efface seule ») gardé à l'entrée
           // seulement : une semaine lue avant la frappe revenait après elle.
-          const losAm=Date.now();
+          const losAm=await vorleser(tag);
           // 09.10.2026 : lue SANS déplacer la base W2 ; elle ne devient la base
           // que si l'écran l'applique (sinon la saisie suivante défaisait le
           // serveur, KW 42 du 09.10).
@@ -4489,7 +4489,7 @@ function Dispo(props){const [stammStart,setStammStart]=useState({suche:"",n:0});
   // qui n'a pas répondu se NOMME dans `ungelesen`, elle ne fait pas de phrase.
   const wochenBaustellen=useMemo(()=>aktiveBaustellenNamen(week?[week]:[]),[week]);
   const wochenKaesten=useMemo(()=>baustellenDerWoche(week),[week]);const erfahrungLage=useErfahrungLageQuellen({baustellen:wochenKaesten});   /* F10a (rev-erfahrung H1) : la Lage reçoit les chantiers AVEC leur client — des noms seuls laissaient toute leçon « Kunde » en « unklar » */
-  const automatik=useAutomatikDarf();const vwSchale=useVerwaltung();useEffect(()=>{if(!automatik||!vwSchale.standardTypenSicherstellen||!pflegeErlaubt(drole))return;vwSchale.standardTypenSicherstellen().catch(()=>{});},[drole,automatik]);   // eslint-disable-line react-hooks/exhaustive-deps -- audit 10.11 Écrans m2 : le catalogue des types (semis + Hausfunktionen nachziehen, idempotent) se pose au démarrage et plus seulement à l'ouverture d'un écran Personal — sinon la pastille « Personal » comptait la Pflicht-Deckung sur un catalogue incomplet (3, puis 29 à l'ouverture). Même porte, mêmes profils (pflegeErlaubt).
+  const automatik=useAutomatikDarf();const vwSchale=useVerwaltung();useVorausNachholen({weeks:data&&data.weeks,sd:data&&data.stammdaten,verf:props.verf,antraege:props.antraege,qualis:props.qualis,vw:vwSchale},view!=="lage"&&!!prognoseArt(view)&&allow.includes("lage")&&zwillingVorausblickAn());useEffect(()=>{if(!automatik||!vwSchale.standardTypenSicherstellen||!pflegeErlaubt(drole))return;vwSchale.standardTypenSicherstellen().catch(()=>{});},[drole,automatik]);   // eslint-disable-line react-hooks/exhaustive-deps -- audit 10.11 Écrans m2 : le catalogue des types (semis + Hausfunktionen nachziehen, idempotent) se pose au démarrage et plus seulement à l'ouverture d'un écran Personal — sinon la pastille « Personal » comptait la Pflicht-Deckung sur un catalogue incomplet (3, puis 29 à l'ouverture). Même porte, mêmes profils (pflegeErlaubt).
   const fzSchaleQ=useQuery({queryKey:["fuhrpark","uebersicht"],queryFn:()=>fuhrparkRepository.uebersicht()});const radarMenue=useSpaeter(()=>radarQuellenFuerSchale({drole,verwaltung:vwSchale,stammdaten:data.stammdaten,weeks:data.weeks,qualis:props.qualis,jetzt:new Date()}),[drole,vwSchale.laedt,vwSchale.maDokumente,vwSchale.dokumentTypen,vwSchale.maFunktionen,data.stammdaten,data.weeks,props.qualis],{wer:drole});const pflichtMenue=useSpaeter(()=>brauchtQuelle(drole,["pflichtVorEinsatz"])?pflichtVorEinsatzFuerSchale({verwaltung:vwSchale,stammdaten:data.stammdaten,weeks:data.weeks,jetzt:new Date()}):undefined,[drole,vwSchale,data.stammdaten,data.weeks],{wer:drole});   // 04.11.2026 · AUD-D19-G1-014 : la Lage du propriétaire (Verwaltung) lit la source que le Cockpit GF lisait seul
   const ukFehltMenue=useMemo(()=>unterkunftFehltListe({week,einsaetze:week?weekEinsaetze(week):null,
       unterkuenfte:ukMenueQ.isSuccess?ukMenueQ.data:null,
@@ -6341,7 +6341,7 @@ function Cockpit({data,antraege,antraegeSicht,msgs,goto,qualis,drole,waState,fin
   return(<div className="dispo-cockpit" data-anker="cockpit">
     <div className="cock-head">
       <div><div className="cock-date">{now.toLocaleDateString(activeLocale(),{weekday:"long",day:"2-digit",month:"long",year:"numeric"})}</div>
-        <div className="cock-sub">{week?weekLabel(week):tt("Keine Woche für heute angelegt")}</div></div>
+        <div className="cock-sub">{week?weekLabel(week):tt(leerSatz("Keine Woche für heute angelegt"))}</div></div>
       {/* 05.09 (design premium) : l'étiquette de l'anneau était le SEUL texte
           visible de cet en-tête qui ne passait pas par tt() — « bestätigt »
           restait allemand dans les cinq langues. Le mot est déjà au dictionnaire. */}
@@ -6374,7 +6374,7 @@ function Cockpit({data,antraege,antraegeSicht,msgs,goto,qualis,drole,waState,fin
             return<span className="wchip green">{tt(l)}</span>;})()}
           {e.auto&&<span className="hm-auto" title={tt("Fahrzeug")}>🚗</span>}{e.kritisch&&<span className="wchip red">{tt("kritisch")}</span>}{e.nurPersonen&&<span className="wchip red">{tt("ohne Uhrzeit")}</span>}</span></span>
         </div>)):<Empty><span className="empty-ic" aria-hidden="true">☀</span>
-          {week?tt("Heute keine Einsätze."):tt("Für heute ist keine Woche angelegt.")}</Empty>}
+          {tt(leerSatz(week?"Heute keine Einsätze.":"Für heute ist keine Woche angelegt."))}</Empty>}
       </Sec>
       <Sec n="⚠" t="WARNUNGEN & KONFLIKTE">
         {uw.length?uw.map((w,i)=><div key={i} className="warnrow klickbar" style={{borderLeftColor:w.c}}
@@ -6544,7 +6544,7 @@ function WochenboardGrid({week,conf,bestVon,ngVon=null,search,filters,maxH,quali
         maId:effektiveZelle(pd).maId,   // n155 : l identifiant voyage avec le nom
         farbe:bestVon?bestVon(bi,d,pi):null,ng:ngVon?ngVon(bi,d,pi):null, /* LAUF 4 · D1 : nicht gesendet */ /* T7 23.10 (Proprietaire : « ça doit être bien visuel ») : le jeton 🏠 du jour, règle unique du parent (ukVon) */ sperre:sperreVon&&effektiveZelle(pd).name?sperreVon(pd,dayDate(week.monday,d)):null,uk:ukVon&&effektiveZelle(pd).name?ukVon(effektiveZelle(pd).name,dayDate(week.monday,d),b.addr,clean(b.titles&&b.titles[d])):null}));
     const names=team.map(t=>t.nm).filter(Boolean);const dd=dayDate(week.monday,d);
-    const warn=team.some(t=>t.nm&&((qualis?expiredCerts(qualis,t.nm,dd,t.maId).length:0)||arbzgHinweise(arbzg,t.nm,d).length));
+    const warn=warnGruende(team,dd,d,{qualis,arbzg});
     // Wortlaut 374/375 : ce qui manque à la Schicht, NOMMÉ (lib/schichtVollstaendig.js).
     const luecken=schichtLuecken(b,d);
     const kv0=markenVon(D).kopiertVon;
@@ -6697,7 +6697,7 @@ function WochenboardGrid({week,conf,bestVon,ngVon=null,search,filters,maxH,quali
                     cette carte-là qui affiche encore « AUSFALL · UNBEZAHLT ». */}
                 {/* 15.11 : marque « corrigé » retirée (ordre du propriétaire) */}
                 {c.luecken.length>0&&<span className="wm-marke" data-anker="wochenplan.luecken"
-                  aria-label={tt("Unvollständig")+": "+c.luecken.map(l=>lueckeKurz(l,tt)).join(", ")}>{c.luecken.length}<small>{tt("fehlt")}</small></span>}
+                  aria-label={tt("Unvollständig")+": "+c.luecken.map(l=>lueckeKurz(l,tt)).join(", ")}>{lueckenWort(c.luecken,tt).zahl}<small>{lueckenWort(c.luecken,tt).wort}</small></span>}
                 {/* Wortlaut 374 : « dupliquer completement toutes ls infos du
                     baustellekasten pour le jour suivant ». */}
                 {onDuplizieren&&<button type="button" className="wm-dup" data-anker="wochenplan.duplizieren"
@@ -6730,8 +6730,8 @@ function WochenboardGrid({week,conf,bestVon,ngVon=null,search,filters,maxH,quali
               <div className="wm-foot" data-anker="wochenplan.fuss">
                 <span className="wm-ticks"><span className={"wm-tick"+(c.ln?" on":"")}>LN</span><span className={"wm-tick"+(c.re?" on":"")}>RE</span><span className={"wm-tick"+(c.lo?" on":"")}>LO</span></span>
                 {/* Wortlaut 418 : l'alerte descend au pied, l'heure garde sa ligne. */}
-                {c.warn&&<span className="wm-warn" title={tt("Hinweis: Zertifikat / Arbeitszeit prüfen")}>⚠</span>}
-                <span className={"wm-conf"+(c.names&&c.confd===c.names?" done":"")} title={tt("bestätigt")}>{c.names&&c.confd===c.names?"✓ ":""}{c.confd}/{c.names}</span>
+                {c.warn.length>0&&<span className="wm-warn" title={warnTitel(c.warn,tt)}>⚠<small>{" "}{tt(warnWort(c.warn))}</small></span>}
+                <span className={"wm-conf"+(c.names&&c.confd===c.names?" done":"")} title={confTitel(c.team,tt)}>{c.names&&c.confd===c.names?"✓ ":""}{c.confd}/{c.names}</span>
               </div>
             </div>);
   // Wortlaut 402 : le sommaire des lignes et les deux sauts, sans long défilement.
@@ -6942,7 +6942,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
   // SMART §2.4 — le volet « Verbunden » d'une Schicht lit la Bestätigung
   // (conf2) et les Ist-Zeiten (zeitbefunde) ; `null` = pas lus, et le volet
   // l'écrit « nicht gelesen », jamais « rien ».
-  conf2=null,zeitbefunde=null,
+  conf2=null,zeitbefunde=null,setWi,
   // Wortlaut 474 : la bande « Josan denkt mit » que la coque descend dans la
   // rangee des depliants au telephone (null au bureau : elle reste en tete).
   josanBand=null,josanBandZahl=null,account=null}){
@@ -11160,7 +11160,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
     </div>
     </>),
     hinweis:(<>
-    <ZeitumstellungHinweis montag={week.monday}/>{/* SIM5 ABW-X18-DST-01 (Proprietaire, 21.10) : la semaine qui porte la bascule enonce sa regle — heures ECOULEES, pour le repos et la paie. La piece vit dans la coque, ce fichier ne gagne aucune ligne. */}
+    <ZeitumstellungHinweis montag={week.monday}/>{!nurLesen&&<AustrittPlanBand sd={data&&data.stammdaten} weeks={data&&data.weeks} updateWeek={updateWeek} toast={toast} onErsatz={(s)=>{const i=data.weeks.findIndex(w=>w&&w.tag===s.weekTag);if(i<0)return;setWi(i);setErsatzKette({bi:s.block,pi:s.pi,d:s.tag});}}/>}{/* SIM5 ABW-X18-DST-01 (Proprietaire, 21.10) : la semaine qui porte la bascule enonce sa regle — heures ECOULEES, pour le repos et la paie. La piece vit dans la coque, ce fichier ne gagne aucune ligne. */}
     {nurLesen&&<div className="hint no-print" data-anker="statistiker-socle-lecture" style={{margin:"0 0 10px"}}>🔒 {kannAuto
       ?tt("Nur Lesen — der Wochenplan wird von der Einsatzplanung gepflegt. Deine Spalte: „mit Auto“ 🚗 (im Kasten-Detail änderbar).")
       :tt("Nur Lesen — der Wochenplan wird von der Einsatzplanung gepflegt. Änderungen nimmst du in deinem eigenen Bereich vor.")}</div>}</>),
@@ -12724,7 +12724,7 @@ function QuartalView({data,openWeek,anlegen,zurQuartalsbilanz=null}){   // GF-06
   const qn=q.trim().replace(/\s+/g," ").toLowerCase();const rows=grid.rows.filter(r=>String(r.name||"").replace(/\s+/g," ").toLowerCase().includes(qn));
   return(<div className="dispo-quartal" data-anker="quartal">
     <div className="plan-toolbar"><FilterSuche label={tt("Mitarbeiter suchen")} platzhalter={tt("Mitarbeiter suchen …")} wert={q} setzen={setQ}/>
-      <div className="conf-pill">{tt("Übersicht ·")} {rows.length} {tt("MA ·")} {grid.weeks.length} {tt("Wochen")}</div>{zurQuartalsbilanz&&<button className="btn-ghost sm" data-anker="quartal.zur-quartalsbilanz" onClick={zurQuartalsbilanz}>📊 {tt("Quartalsbilanz")}</button>}
+      <div className="conf-pill">{tt("Übersicht ·")} {zahlOderStrich(rows.length)} {tt("MA ·")} {zahlOderStrich(grid.weeks.length)} {tt("Wochen")}</div>{zurQuartalsbilanz&&<button className="btn-ghost sm" data-anker="quartal.zur-quartalsbilanz" onClick={zurQuartalsbilanz}>📊 {tt("Quartalsbilanz")}</button>}
       {grid.archivAnzahl>0&&<button className={"btn-ghost sm"+(mitArchiv?" on":"")} onClick={()=>{archivAbrufen();setMitArchiv(v=>!v);}}
         title={tt("Wochen älter als 8 Wochen — automatisch archiviert, vollständig konsultierbar, nichts geht verloren")}>
         🗄 {tt("Archiv")} ({grid.archivAnzahl})</button>}</div>
@@ -16115,7 +16115,7 @@ function printEinsatzplan(week,sagen,wochen=null){
     +".logi{font-size:10.5px;color:#5A6572;margin-bottom:5px}"
     +".tm{width:100%;border-collapse:collapse}.tm th{font-size:8.5px;text-transform:uppercase;letter-spacing:.4px;color:#76828F;text-align:left;padding:2px 7px;border-bottom:1px solid #B99A56}.tm th.c,.tm td.c{text-align:center;width:34px}"
     +".tm td{padding:3px 7px;font-size:11px;border-bottom:1px solid #F1F3F7}.tm td:first-child{font-weight:800;color:#8F7434}"
-    +".foot{margin-top:16px;padding-top:10px;border-top:1px solid #E3E7ED;font-size:9px;color:#76828F}@media print{html{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{padding:0}@page{margin:13mm}}"
+    +".foot{margin-top:16px;padding-top:10px;border-top:1px solid #E3E7ED;font-size:9px;color:#76828F}@media print{html{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{padding:0}@page{margin:13mm}.k{display:table;width:100%;break-inside:auto;overflow:visible}.kd,.kh{break-inside:avoid}.kh{display:table-header-group}.kh .kn{display:inline-block;padding:.6em .95em}.tm tr{break-inside:avoid}}"
     +"</style></head><body>"
     +"<div class=head><div class=bl><img class=logo src=\""+LOGO+"\"><div class=brand>JOSAN<small>BAHNBETRIEB</small></div></div><div class=doc><h1>Einsatzplan · KW "+kw+"</h1><div>"+dstr+"</div></div></div>"
     +cards
@@ -19959,7 +19959,7 @@ function MA({data:weltRoh,name,maId,wi,setWi,updateWeek,antraege,setAntraege,hin
           La Vorschau de ses pièces n'est pas calculée côté Mitarbeiter : null,
           et la carte dit « nicht gemessen ». */}
       {tab==="heute"&&!maDokId&&<MaZwilling daten={data} me={me} name={name} nurLesen={!!(nurLesen||viewAs)}/>}{/* Z1 R7 (13.12) : la bande et le tiroir du MA, zwilling:raccord_7_1213 */}{tab==="heute"&&!maDokId&&<MaHeuteTor /* 08.11 MA-DESIGN (jeton A) : Heute sur la palette, repli ma.heute=alt */ lageEl={<div data-anker="lage-ma.tor"><LageMitarbeiter dimensionen={DIMENSIONEN} name={name} onPlan={()=>setTab("plan")} zurUnterschrift={maMappe?maMappe.zurUnterschrift:null} lnFehlt={maLnOffen}
-        heuteQuellen={{data,me,nurLesen,toast,verf,psaq,anwesen,mutiereAnwesen,mappe:maMappe,onDokument:setMaDokId,materialBewegungen:maMat.bewegungen,msgs,teamUngelesen:dispoUnread,istSakra:(sakraAushangMaIdAn()?istSakraRolle(data,name,me&&me.id):istSakra(data,name)),onTab:setTab,onChat:()=>setTab("chat"),/* 07.11 LAUF 4 MA (maquette v22) : les portes de Heute */onSchicht:(s)=>{if(!s)return;setTab("plan");const i=data.weeks.findIndex(w=>w.tag===s.weekTag);if(i>=0)setWi(i);if(s.block!=null&&s.tag!=null)setSchichtZiel({block:s.block,tag:s.tag,abschnitt:s.abschnitt||null,t:Date.now()});},onTeamFaden:(z)=>{setTeamZiel(z);setTab("chat");},onTeamGruppe:(gid)=>{setTeamZiel(gid?{gruppe:gid}:null);setTab("chat");},onBrett:()=>{setTeamZiel({brett:true});setTab("chat");},/* ba-01 V-18/V-19 : la section PSA, le groupe d Unterweisung, le Brett */onProfil:(sek)=>{setTab("profil");setTimeout(()=>{const el=document.querySelector(`[data-anker="${sek}"]`);if(el&&el.scrollIntoView)el.scrollIntoView({behavior:"smooth",block:"start"});},120);}}} lage={lageMitarbeiter({data,person:maPerson,jetzt:new Date(),welt:maWelt,vorschau:maVorschau,auftraege:smartAuftraegeLesen(smartSpeicher()),zaehlt:(e)=>{const w=e&&e.monday?{tag:e.weekTag,monday:e.monday}:null;return !!w&&schichtFreigegeben({tag:w.tag,monday:w.monday,name,waState})&&!(abs&&isAbsent(abs,name,e.date||dayDate(e.monday,e.tag)));}})}
+        heuteQuellen={{data,me,nurLesen,toast,verf,psaq,anwesen,mutiereAnwesen,mappe:maMappe,onDokument:setMaDokId,ist,materialBewegungen:maMat.bewegungen,msgs,teamUngelesen:dispoUnread,istSakra:(sakraAushangMaIdAn()?istSakraRolle(data,name,me&&me.id):istSakra(data,name)),onTab:setTab,onChat:()=>setTab("chat"),/* 07.11 LAUF 4 MA (maquette v22) : les portes de Heute */onSchicht:(s)=>{if(!s)return;setTab("plan");const i=data.weeks.findIndex(w=>w.tag===s.weekTag);if(i>=0)setWi(i);if(s.block!=null&&s.tag!=null)setSchichtZiel({block:s.block,tag:s.tag,abschnitt:s.abschnitt||null,t:Date.now()});},onTeamFaden:(z)=>{setTeamZiel(z);setTab("chat");},onTeamGruppe:(gid)=>{setTeamZiel(gid?{gruppe:gid}:null);setTab("chat");},onBrett:()=>{setTeamZiel({brett:true});setTab("chat");},/* ba-01 V-18/V-19 : la section PSA, le groupe d Unterweisung, le Brett */onProfil:(sek)=>{setTab("profil");setTimeout(()=>{const el=document.querySelector(`[data-anker="${sek}"]`);if(el&&el.scrollIntoView)el.scrollIntoView({behavior:"smooth",block:"start"});},120);}}} lage={lageMitarbeiter({data,person:maPerson,jetzt:new Date(),welt:maWelt,vorschau:maVorschau,auftraege:smartAuftraegeLesen(smartSpeicher()),zaehlt:(e)=>{const w=e&&e.monday?{tag:e.weekTag,monday:e.monday}:null;return !!w&&schichtFreigegeben({tag:w.tag,monday:w.monday,name,waState})&&!(abs&&isAbsent(abs,name,e.date||dayDate(e.monday,e.tag)));}})}
         onDimension={(id)=>{setTab(id==="vorschau"?"profil":"heute");if(typeof window!=="undefined"&&window.scrollTo)window.scrollTo({top:0,behavior:"instant"});}}/></div>}
        sakraEl={<SakraMappe name={name}
         jetztText={dateLabel(isoDay(new Date()))}
@@ -21876,7 +21876,7 @@ function FirstLogin({me,sd,setStammdaten,toast}){
     const zusage=patch({notfallName:clean(nfName),notfallTel:normTel(nfTel),geburtstag:gb||""}); if(FIX4())return rueckmeldung(zusage,"app:stammdaten").then(r=>{if(r.ok)toast(r.wartet?tt(WARTET_TEXT):tt("Willkommen an Bord! Profil eingerichtet ✓"));},e=>{console.warn("[first-login]",e);toast(tt("Profil nicht gespeichert — bitte erneut versuchen."),"err");});   // app:fix_tranche4_1208 (n°12) : le verdict, comme MaProfil
     toast(tt("Willkommen an Bord! Profil eingerichtet ✓"));};
   const vor=(me.name||"").split(" ")[0];
-  return(<div className="modal-bg fl-bg"><div className="fl-card">
+  return(<div className="modal-bg fl-bg"><style>{".wtoast{display:none}"}</style><div className="fl-card">
     <div className="fl-hero">
       <div className="fl-deco d1"/><div className="fl-deco d2"/>
       <LogoChip h={34}/>
@@ -21900,7 +21900,7 @@ function FirstLogin({me,sd,setStammdaten,toast}){
       <div className="fl-nav">
         {step>0?<button className="btn-ghost" onClick={()=>setStep(step-1)}>‹ {tt("Zurück")}</button>:<span/>}
         {step<1?<button className="fl-cta" onClick={()=>setStep(step+1)}>{tt("Weiter")} ›</button>
-               :<button data-anker="mitarbeiter-erstlogin" className="fl-cta" onClick={save}>🚀 {tt("Los geht's!")}</button>}
+               :<button data-anker="mitarbeiter-erstlogin" className="fl-cta" onClick={()=>{const roh=String(nfTel||"").trim(),nt=normTel(nfTel);if(roh&&(nt.length<6||nt.length>15))return toast(tt("Telefonnummer ungültig — bitte nur Ziffern, z. B. 0171 1234567"),"warn");/* Z5 23.12 : un numéro illisible se dit et reste dans le champ ; il partait vide, sous « Profil eingerichtet ✓ » */save();}}>🚀 {tt("Los geht's!")}</button>}
       </div>
       <button className="fl-skip" onClick={()=>patch({})}>{tt("Später einrichten — direkt zur App")}</button>
     </div>

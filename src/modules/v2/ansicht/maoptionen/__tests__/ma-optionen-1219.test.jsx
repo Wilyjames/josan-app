@@ -8,12 +8,13 @@
 //    hôte V2TerrainMa.jsx sans ligne ajoutée (2 lignes complétées), MaHeute.jsx et App.jsx : aucun commit du lot ne les touche (base calculée).
 // ============================================================
 import { VERBUNDEN_COMMITS_APP } from "../../../../../__tests__/smart-verbunden-1223/_komplementeVerbunden.js";
+import { COMMITS_APP_1223, FUSIONEN_APP_1223 } from "../../../../../__tests__/c2-parcours-1222/_commitsApp1223.js";
 import { TEXTE_APP, TEXTE_COMMITS_APP } from "../../../../../__tests__/texte-1223/_komplemente.js";
 import { PLANEN_KOMPLEMENTE_APP, PLANEN_COMMITS_APP } from "../../../../planenSmart/__tests__/_komplemente.js";
 import { MA1_HEUTE_PAARE } from "../../../../ma-design/__tests__/_ma1-1223-zeilen.js";
 import fs from "node:fs";
 import path from "node:path";
-import { execFileSync } from "node:child_process";
+import { execFileSync } from "node:child_process"; import { createHash } from "node:crypto";
 import { describe, it, expect, afterEach, vi } from "vitest";
 import { createElement as h, Fragment } from "react";
 import { renderToStaticMarkup as r } from "react-dom/server";
@@ -150,6 +151,10 @@ describe("concept 10.5 · ④ gardes", () => {
     //    (git merge-tree --write-tree) : conflit sur ces fichiers, écart, ou plus de 2 parents → NON PROUVÉ.
     // LIMITE écrite : le lot est déjà posé dans l'essai : ce qui s'y est passé AVANT M n'est couvert que par ③ et ⑤.
     const git = (...a) => execFileSync("git", a, { cwd: WURZEL, maxBuffer: 64 * 1024 * 1024 }).toString("utf8");
+    // 23.12 : le parent d'un commit est l'enfant d'un autre. Le texte ramené à la base n'est calculé qu'une fois par révision, gardé par son sha256 ;
+    // un texte que l'aide refuse lève à chaque demande, comme avant.
+    const einmal = (f) => { const da = new Map(); return (rev) => { if (!da.has(rev)) { try { da.set(rev, { h: createHash("sha256").update(f(rev)).digest("hex") }); } catch (e) { da.set(rev, { e }); } }
+      const x = da.get(rev); if (x.e) throw x.e; return x.h; }; };
     const LOT_DIR = "src/modules/v2/ansicht/maoptionen";
     if (git("rev-parse", "--is-shallow-repository").trim() !== "false") throw new Error("NON PROUVÉ : clone superficiel (histoire incomplète)");
     expect(git("diff", "--name-only", "HEAD", "--", ...EPINGLES, p).trim(), "MaHeute.jsx / App.jsx / hôte non commités : lignes inattribuables (NON PROUVÉ)").toBe("");
@@ -187,16 +192,16 @@ describe("concept 10.5 · ④ gardes", () => {
     const ohneZwischen = (q) => ZWISCHEN.reduce((s, [neu, alt]) => { const x = s.split(neu); if (x.length > 2) throw new Error(`écriture provisoire trouvée ${x.length - 1} fois : ${neu.slice(0, 60)}`); return x.join(alt); }, q);
     // Une révision d'avant ne porte pas toutes les listes de PARCOURS_KOMPLEMENTE : celles de la Lage (440648f453c en a la première écriture), de la
     // Zwilling-Steuerung et de S6-PLANEN (23.12, clés éteintes) ne sont exigées que si elle les porte. Exactes, elles aussi.
-    const ohneBekannt = (rev) => { const A = "src/legacy/App.jsx", t = ohneP7Vorhandene(A, ohneZwischen(git("show", `${rev}:${A}`))).replace(HAND_ERST, () => HAND_APP.auf);   // P7-LOHN 23.12 : sa liste fermée, à part
+    const ohneBekannt = einmal((rev) => { const A = "src/legacy/App.jsx", t = ohneP7Vorhandene(A, ohneZwischen(git("show", `${rev}:${A}`))).replace(HAND_ERST, () => HAND_APP.auf);   // P7-LOHN 23.12 : sa liste fermée, à part
       const p = PARCOURS_KOMPLEMENTE[A]; if (!t.includes(p[0][0])) return ohneReiterEmoji(t, A);
       const lage = t.includes(LAGE_APP[0][0]) ? LAGE_APP : t.includes(LAGE_APP_LOT2[0][0]) ? LAGE_APP_LOT2 : [];
       const liste = [...p.filter((x) => !LAGE_APP.some((y) => y[0] === x[0]) && !STEUERUNG_APP.includes(x) && ![...PLANEN_KOMPLEMENTE_APP, ...TEXTE_APP].some((y) => y[0] === x[0])), ...lage,
         ...(t.includes(STEUERUNG_APP[0][0]) ? STEUERUNG_APP : []), ...(PLANEN_KOMPLEMENTE_APP.every(([neu]) => t.includes(neu)) ? PLANEN_KOMPLEMENTE_APP : []), ...(TEXTE_APP.every(([neu]) => t.includes(neu)) ? TEXTE_APP : [])];
-      return ohneReiterEmoji(vorParcours(A, t, { p7: false, liste }), A); };
+      return ohneReiterEmoji(vorParcours(A, t, { p7: false, liste }), A); });
     // 22.12 (K8, planspiel:ville_terrain_1222, AUS : DeinStandKette ne lit pas `offen`) : LE complément de MaHeute.jsx, mot pour mot ; un autre mot → l'écart reste.
     const MA_OFFEN = [[" offen={{ liste, gelesen }} /> : null;", " /> : null;"],
       [" ; `offen` (planspiel:ville_terrain_1222) : la même liste que « Noch offen », lue seulement clé AN", ""]];
-    const maOhne = (rev) => [...MA1_HEUTE_PAARE /* MA-1 23.12, mot pour mot */, ...MA_OFFEN].reduce((t, [neu, alt]) => { const x = t.split(neu); return x.length === 2 ? x.join(alt) : t; }, git("show", `${rev}:src/modules/ma-design/MaHeute.jsx`));
+    const maOhne = einmal((rev) => [...MA1_HEUTE_PAARE /* MA-1 23.12, mot pour mot */, ...MA_OFFEN].reduce((t, [neu, alt]) => { const x = t.split(neu); return x.length === 2 ? x.join(alt) : t; }, git("show", `${rev}:src/modules/ma-design/MaHeute.jsx`)));
     // 23.12 (gardes Z2) : ALLER-RETOUR. Un lot a touché App.jsx, puis l'a rendu tel quel : App.jsx et MaHeute.jsx sont, après le second commit, ceux d'avant
     // le premier, à l'octet (prouvé ici, à chaque passage). Paires nommées une par une ; un reste d'un seul caractère → NON PROUVÉ, comme avant.
     const HIN_UND_ZURUECK = [
@@ -214,10 +219,11 @@ describe("concept 10.5 · ④ gardes", () => {
       // les compléments de la liste fermée (c2-reiter-emoji-1222/_komplemente.js ; sinon l'aide lève) et qui laisse MaHeute.jsx intact.
       const nurReiter = (x) => { try { const A = "src/legacy/App.jsx"; return maOhne(c) === maOhne(x[0])
         && ohneBekannt(c) === ohneBekannt(x[0]); } catch { return false; } };
-      if (eltern.length === 1 && nurReiter(eltern)) continue;
       if (eltern.length === 1 && PLANEN_COMMITS_APP.includes(c) && maOhne(c) === maOhne(eltern[0])) continue;   // S6-PLANEN 23.12 : commits nommés un par un, MaHeute.jsx intact ; l'état final d'App.jsx est prouvé à l'octet par la liste fermée
       if (eltern.length === 1 && TEXTE_COMMITS_APP.includes(c) && maOhne(c) === maOhne(eltern[0])) continue;   // S2 · Texte 23.12 : même règle
       if (eltern.length === 1 && VERBUNDEN_COMMITS_APP.includes(c) && maOhne(c) === maOhne(eltern[0])) continue;   // S4-VERBUNDEN 23.12 : même règle
+      if (eltern.length === 1 && COMMITS_APP_1223.includes(c) && maOhne(c) === maOhne(eltern[0])) continue;   // réunion du 23.12 : même règle
+      if (eltern.length === 1 && nurReiter(eltern)) continue;   // après les listes nommées : la mesure la plus longue
       if (eltern.length === 1 && HIN_UND_ZURUECK.some((x) => x.includes(c))) continue;
       if (eltern.length === 1) throw new Error(`NON PROUVÉ : le commit ${c} (hors fusion, hors lot) touche MaHeute.jsx / App.jsx : ligne inattribuable`);
       if (eltern.length > 2) throw new Error(`NON PROUVÉ : la fusion ${c} a ${eltern.length} parents (pas de cas attendu)`);
@@ -240,6 +246,7 @@ describe("concept 10.5 · ④ gardes", () => {
         // un conflit résolu à la main n'est attribuable que si App.jsx, sans les compléments connus, est le MÊME texte que chez les DEUX parents
         const nurBekannte = () => { try { return konfl.every((z) => z.trim() === "src/legacy/App.jsx") && eltern.every((e) => ohneBekannt(e) === ohneBekannt(c)); } catch { return false; } };
         if (konfl.length && nurBekannte()) continue;
+        if (konfl.length && FUSIONEN_APP_1223.includes(c) && konfl.every((z) => z.trim() === "src/legacy/App.jsx") && eltern.every((e) => maOhne(e) === maOhne(c))) continue;   // nommée, MaHeute.jsx intact
         if (konfl.length) throw new Error(`NON PROUVÉ : la fusion ${c} est en CONFLIT sur ${konfl.join(", ")} : résolution à la main, inattribuable`);
         expect(/^[0-9a-f]{40,64}$/.test(baum), `arbre de fusion automatique de ${c} (${konflikt ? "conflit ailleurs" : "sans conflit"})`).toBe(true);
         expect(git("diff", "--name-only", baum, c, "--", ...EPINGLES).trim(), `NON PROUVÉ : la fusion ${c} écrit des lignes dans MaHeute.jsx / App.jsx qui ne viennent pas de ses parents`).toBe("");

@@ -2519,9 +2519,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#qmFreigabeRepository.freigabeErteilen (src/modules/projekte/qmFreigabe.js:143)",
+   "herkunft": "src/diagnose/gate-sweep.json#qmFreigabeRepository.freigabeErteilen (src/modules/projekte/qmFreigabe.js:145)",
    "tor": "qmFreigabeRepository.freigabeErteilen",
-   "torOrt": "src/modules/projekte/qmFreigabe.js:143",
+   "torOrt": "src/modules/projekte/qmFreigabe.js:145",
    "eingabe": {
     "vorlage": "JOS-QM-FB-IBK-001",
     "version": "2.0",
@@ -2587,7 +2587,7 @@
      "porte": "qmFreigabeRepository.freigabeErteilen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/projekte/qmFreigabe.js:211",
+     "zeile": "src/modules/projekte/qmFreigabe.js:213",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -2595,7 +2595,7 @@
      "porte": "qmFreigabeRepository.freigabeErteilen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/projekte/qmFreigabe.js:152",
+     "zeile": "src/modules/projekte/qmFreigabe.js:154",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -2605,7 +2605,7 @@
      "porte": "qmFreigabeRepository.freigabeErteilen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/projekte/qmFreigabe.js:154",
+     "zeile": "src/modules/projekte/qmFreigabe.js:156",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "la libération de la même version rejouée n'écrit rien : la porte relit la libération posée et rend « unveraendert » avec elle (ni seconde ligne, ni seconde cloche)",
@@ -2615,7 +2615,7 @@
      "porte": "qmFreigabeRepository.freigabeErteilen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/projekte/qmFreigabe.js:155",
+     "zeile": "src/modules/projekte/qmFreigabe.js:157",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "qm_freigabe_erteilt",
@@ -2625,7 +2625,7 @@
      "porte": "qmFreigabeRepository.freigabeErteilen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/projekte/qmFreigabe.js:162",
+     "zeile": "src/modules/projekte/qmFreigabe.js:164",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -2676,9 +2676,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#qmFreigabeRepository.freigabeErteilen (src/modules/projekte/qmFreigabe.js:143)",
+   "herkunft": "src/diagnose/gate-sweep.json#qmFreigabeRepository.freigabeErteilen (src/modules/projekte/qmFreigabe.js:145)",
    "tor": "qmFreigabeRepository.freigabeErteilen",
-   "torOrt": "src/modules/projekte/qmFreigabe.js:143",
+   "torOrt": "src/modules/projekte/qmFreigabe.js:145",
    "eingabe": {
     "vorlage": "JOS-QM-FB-IBK-001",
     "version": "2.0",
@@ -2713,7 +2713,7 @@
      "porte": "qmFreigabeRepository.freigabeErteilen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/projekte/qmFreigabe.js:211",
+     "zeile": "src/modules/projekte/qmFreigabe.js:213",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „QM-Freigabe der Vorlagen“ nicht schreiben",
@@ -2760,9 +2760,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#qmFreigabeRepository.freigabeErteilen (src/modules/projekte/qmFreigabe.js:143)",
+   "herkunft": "src/diagnose/gate-sweep.json#qmFreigabeRepository.freigabeErteilen (src/modules/projekte/qmFreigabe.js:145)",
    "tor": "qmFreigabeRepository.freigabeErteilen",
-   "torOrt": "src/modules/projekte/qmFreigabe.js:143",
+   "torOrt": "src/modules/projekte/qmFreigabe.js:145",
    "eingabe": {
     "vorlage": "JOS-QM-FB-IBK-001",
     "version": "2.0",
@@ -2809,7 +2809,7 @@
      "porte": "qmFreigabeRepository.freigabeErteilen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/projekte/qmFreigabe.js:154",
+     "zeile": "src/modules/projekte/qmFreigabe.js:156",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
@@ -4460,9 +4460,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#qmFreigabeRepository.freigabeErteilen (src/modules/projekte/qmFreigabe.js:143)",
+   "herkunft": "src/diagnose/gate-sweep.json#qmFreigabeRepository.freigabeErteilen (src/modules/projekte/qmFreigabe.js:145)",
    "tor": "qmFreigabeRepository.freigabeErteilen",
-   "torOrt": "src/modules/projekte/qmFreigabe.js:143",
+   "torOrt": "src/modules/projekte/qmFreigabe.js:145",
    "eingabe": {
     "vorlage": "JOS-QM-FB-IBK-001",
     "version": "2.0",
@@ -4497,7 +4497,7 @@
      "porte": "qmFreigabeRepository.freigabeErteilen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/projekte/qmFreigabe.js:211",
+     "zeile": "src/modules/projekte/qmFreigabe.js:213",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „QM-Freigabe der Vorlagen“ nicht schreiben",
@@ -4542,9 +4542,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#qmFreigabeRepository.freigabeZurueckziehen (src/modules/projekte/qmFreigabe.js:174)",
+   "herkunft": "src/diagnose/gate-sweep.json#qmFreigabeRepository.freigabeZurueckziehen (src/modules/projekte/qmFreigabe.js:176)",
    "tor": "qmFreigabeRepository.freigabeZurueckziehen",
-   "torOrt": "src/modules/projekte/qmFreigabe.js:174",
+   "torOrt": "src/modules/projekte/qmFreigabe.js:176",
    "eingabe": {
     "vorlage": "JOS-QM-FB-IBK-001",
     "grund": "LAUF 4, essai : neue Fassung des Bogens in Vorbereitung",
@@ -4579,7 +4579,7 @@
      "porte": "qmFreigabeRepository.freigabeZurueckziehen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/projekte/qmFreigabe.js:211",
+     "zeile": "src/modules/projekte/qmFreigabe.js:213",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „QM-Freigabe der Vorlagen“ nicht schreiben",
@@ -5254,9 +5254,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#qmFreigabeRepository.freigabeErteilen (src/modules/projekte/qmFreigabe.js:143)",
+   "herkunft": "src/diagnose/gate-sweep.json#qmFreigabeRepository.freigabeErteilen (src/modules/projekte/qmFreigabe.js:145)",
    "tor": "qmFreigabeRepository.freigabeErteilen",
-   "torOrt": "src/modules/projekte/qmFreigabe.js:143",
+   "torOrt": "src/modules/projekte/qmFreigabe.js:145",
    "eingabe": {
     "vorlage": "JOS-QM-FB-IBK-001",
     "version": "2.0",
@@ -5401,9 +5401,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#qmFreigabeRepository.freigabeZurueckziehen (src/modules/projekte/qmFreigabe.js:174)",
+   "herkunft": "src/diagnose/gate-sweep.json#qmFreigabeRepository.freigabeZurueckziehen (src/modules/projekte/qmFreigabe.js:176)",
    "tor": "qmFreigabeRepository.freigabeZurueckziehen",
-   "torOrt": "src/modules/projekte/qmFreigabe.js:174",
+   "torOrt": "src/modules/projekte/qmFreigabe.js:176",
    "eingabe": {
     "vorlage": "JOS-QM-FB-IBK-001",
     "grund": "LAUF 4, essai : neue Fassung des Bogens in Vorbereitung",
@@ -5627,9 +5627,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#qmFreigabeRepository.freigabeZurueckziehen (src/modules/projekte/qmFreigabe.js:174)",
+   "herkunft": "src/diagnose/gate-sweep.json#qmFreigabeRepository.freigabeZurueckziehen (src/modules/projekte/qmFreigabe.js:176)",
    "tor": "qmFreigabeRepository.freigabeZurueckziehen",
-   "torOrt": "src/modules/projekte/qmFreigabe.js:174",
+   "torOrt": "src/modules/projekte/qmFreigabe.js:176",
    "eingabe": {
     "vorlage": "JOS-QM-FB-IBK-001",
     "grund": "",
@@ -5646,7 +5646,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht: warum wird die QM-Freigabe zurückgezogen?",
-    "quelle": "src/modules/projekte/qmFreigabe.js:175"
+    "quelle": "src/modules/projekte/qmFreigabe.js:177"
    },
    "lesen": [
     {
@@ -5664,11 +5664,11 @@
      "porte": "qmFreigabeRepository.freigabeZurueckziehen",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/projekte/qmFreigabe.js:175",
+     "zeile": "src/modules/projekte/qmFreigabe.js:177",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht: warum wird die QM-Freigabe zurückgezogen?",
-     "quelle": "src/modules/projekte/qmFreigabe.js:175"
+     "quelle": "src/modules/projekte/qmFreigabe.js:177"
     }
    ],
    "deckt": [
@@ -5699,9 +5699,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#qmFreigabeRepository.freigabeZurueckziehen (src/modules/projekte/qmFreigabe.js:174)",
+   "herkunft": "src/diagnose/gate-sweep.json#qmFreigabeRepository.freigabeZurueckziehen (src/modules/projekte/qmFreigabe.js:176)",
    "tor": "qmFreigabeRepository.freigabeZurueckziehen",
-   "torOrt": "src/modules/projekte/qmFreigabe.js:174",
+   "torOrt": "src/modules/projekte/qmFreigabe.js:176",
    "eingabe": {
     "vorlage": "JOS-QM-FB-IBK-001",
     "grund": "LAUF 4, essai : neue Fassung des Bogens in Vorbereitung",
@@ -5767,7 +5767,7 @@
      "porte": "qmFreigabeRepository.freigabeZurueckziehen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/projekte/qmFreigabe.js:211",
+     "zeile": "src/modules/projekte/qmFreigabe.js:213",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -5775,7 +5775,7 @@
      "porte": "qmFreigabeRepository.freigabeZurueckziehen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/projekte/qmFreigabe.js:186",
+     "zeile": "src/modules/projekte/qmFreigabe.js:188",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -5795,7 +5795,7 @@
      "porte": "qmFreigabeRepository.freigabeZurueckziehen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/projekte/qmFreigabe.js:190",
+     "zeile": "src/modules/projekte/qmFreigabe.js:192",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "qm_freigabe_zurueckgezogen",
@@ -5805,7 +5805,7 @@
      "porte": "qmFreigabeRepository.freigabeZurueckziehen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/projekte/qmFreigabe.js:198",
+     "zeile": "src/modules/projekte/qmFreigabe.js:200",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -5875,9 +5875,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#qmFreigabeRepository.freigabeZurueckziehen (src/modules/projekte/qmFreigabe.js:174)",
+   "herkunft": "src/diagnose/gate-sweep.json#qmFreigabeRepository.freigabeZurueckziehen (src/modules/projekte/qmFreigabe.js:176)",
    "tor": "qmFreigabeRepository.freigabeZurueckziehen",
-   "torOrt": "src/modules/projekte/qmFreigabe.js:174",
+   "torOrt": "src/modules/projekte/qmFreigabe.js:176",
    "eingabe": {
     "vorlage": "JOS-QM-FB-IBK-001",
     "grund": "LAUF 4, essai : neue Fassung des Bogens in Vorbereitung",
@@ -5912,7 +5912,7 @@
      "porte": "qmFreigabeRepository.freigabeZurueckziehen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/projekte/qmFreigabe.js:211",
+     "zeile": "src/modules/projekte/qmFreigabe.js:213",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „QM-Freigabe der Vorlagen“ nicht schreiben",
@@ -5959,9 +5959,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#qmFreigabeRepository.freigabeZurueckziehen (src/modules/projekte/qmFreigabe.js:174)",
+   "herkunft": "src/diagnose/gate-sweep.json#qmFreigabeRepository.freigabeZurueckziehen (src/modules/projekte/qmFreigabe.js:176)",
    "tor": "qmFreigabeRepository.freigabeZurueckziehen",
-   "torOrt": "src/modules/projekte/qmFreigabe.js:174",
+   "torOrt": "src/modules/projekte/qmFreigabe.js:176",
    "eingabe": {
     "vorlage": "JOS-QM-FB-IBK-001",
     "grund": "second onglet, même retrait",
@@ -6008,7 +6008,7 @@
      "porte": "qmFreigabeRepository.freigabeZurueckziehen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/projekte/qmFreigabe.js:189",
+     "zeile": "src/modules/projekte/qmFreigabe.js:191",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {

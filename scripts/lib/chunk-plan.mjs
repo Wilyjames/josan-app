@@ -113,8 +113,19 @@ export const FAUL_KLEIN = [
   "/src/modules/ketten/components/ErsatzSimulation.jsx", "/src/modules/material/components/MaterialVerbrauchsart.jsx",
   "/src/modules/audit/components/MaNkErklaerungen.jsx", "/src/modules/einsatzsteuerung/components/WochePruefen.jsx",
   "/src/modules/assistent/components/AssistentFrageSpaet.jsx", "/src/modules/kennzahlenSchirm/KennzahlenSchirm.jsx",
-  "/src/modules/phasec/PlanVeraltetLeiste.jsx", "/src/modules/einsatzsteuerung/components/SaatPanel.jsx", "/src/modules/einsatzsteuerung/components/ImportVorschau.jsx",
-  "/src/modules/v2/ansicht/stammqualitaet/V2StammQualitaet.jsx", "/src/modules/v2/ansicht/stammqualitaet/V2NichtZugeordnet1222.jsx", "/src/modules/v2/anschluss/BestandGemeinsam.jsx"];   // Z4 (23.12) : trois écrans du bureau de plus (17) — la borne de 400 fichiers était de nouveau atteinte quand la carte « Heute » de la coque a pris le sien
+  "/src/modules/phasec/PlanVeraltetLeiste.jsx", "/src/modules/einsatzsteuerung/components/SaatPanel.jsx", "/src/modules/einsatzsteuerung/components/ImportVorschau.jsx"];
+/** 23.12.2026 — neuf petits écrans de l'ancienne ville (moins de 1,5 Ko chacun), ouverts seulement depuis elle, en un fichier : la réserve hors ligne a une limite de 400 fichiers
+ *  (public/sw.js) et la version réunie en faisait 401. Ils ne tirent que des morceaux de la ville, déjà ouverte à ce moment. */
+export const VILLE_KLEIN = [
+  "/src/modules/planspiel1215/host/plan1222/ville-chiffres/Fuss.jsx",
+  "/src/modules/planspiel1215/host/plan1222/ville-terrain/Pied.jsx",
+  "/src/modules/planspiel1215/host/plan1222/hand/HandFiche.jsx",
+  "/src/modules/planspiel1215/host/plan1222/hand/kettePorten.js",
+  "/src/modules/planspiel1215/host/plan1222/hand/reglerPorten.js",
+  "/src/modules/planspiel1215/host/plan1222/motor/MotorOrt.jsx",
+  "/src/modules/planspiel1215/host/plan1222/rechte/JournalOrt.jsx",
+  "/src/modules/planspiel1215/host/plan1222/rechte/RechteOrt.jsx",
+  "/src/modules/planspiel1215/host/einstellen/einfach1222/OrtHier.jsx"];
 /** Z4 (23.12.2026) : le module des composants du bureau (scripts/lib/ma-leicht.mjs, TEILE), il n'existe que sous l'interrupteur de build. */
 export const BUERO_TEILE = "/src/legacy/bueroTeile.gebaut.js";
 /** Même interrupteur : chargés à la demande par le démarrage, mais fondus jusqu'ici dans `geteilt` (≈ 430 Ko gz) — le moteur des Abläufe (laufTakt1221 : au plus tôt
@@ -236,6 +247,7 @@ export function chunkPlan({ startDazu = START_DAZU, huelleDazu = HUELLE_DAZU, ma
     { name: "geteilt-ma-spaet", test: (id) => plan.maSpaetGeteilt.has(id), priority: 11.5 },
     ...(leichtAn ? [{ name: "geteilt-frage", test: (id) => plan.frage.has(id), priority: 11.3 }, { name: "geteilt-lauf", test: (id) => plan.lauf.has(id), priority: 11.2 }, { name: "geteilt-buero", test: (id) => plan.buero.has(id), priority: 11.1 }] : []),   // Z4 (23.12, perf:ma_leicht_1223), AN seulement
     ...(mzAn ? [{ name: "geteilt-mz", test: (id) => plan.mzGeteilt.has(id), priority: 11 }] : []),   // VITESSE 4 · V2-MZ (AN seulement) : AVANT geteilt-spaet, même raison d'ordre que geteilt-ma
+    { name: "faul-ville", test: (id) => VILLE_KLEIN.some((k) => norm(id).endsWith(k)), priority: 10.5 },
     { name: "geteilt-spaet", test: (id) => SRC.test(norm(id)) && !NM.test(id), priority: 10, minShareCount: 2 },   { name: "demodata", test: (id) => /\/src\/lib\/demo\/[^/]+\.demodata\.js$/.test(norm(id)), priority: 5 },   // CHUNK-PLAN 39 (M2.chef-serveur-2, jeton M4 …rgkb) : les semis de démo en UN fichier (14 → 1), APRÈS geteilt-spaet : il ne prend que les restes
     { name: "faul-klein", test: (id) => FAUL_KLEIN.some((k) => norm(id).endsWith(k)), priority: 4 },   // Q11 (13.12) : 14 petits morceaux à la demande en un fichier (14 → 1), APRÈS demodata : il ne prend que les restes
     ...(exportAn ? [{ name: "vendor-export", test: (id) => VENDOR_EXPORT_MIT.some((k) => norm(id).endsWith(k)), priority: 3 }] : []),   // C3 (17.12) : AN, les modules à la demande des seules bibliothèques d'export, EN DERNIER (ils ne prennent que les restes) : leur morceau propre disparaît

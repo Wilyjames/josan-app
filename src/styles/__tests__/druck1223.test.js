@@ -17,4 +17,8 @@ describe("S1 · das Papier", () => {
     expect(druckStilEinsetzen(doc)).toBe(true); expect(druckStilEinsetzen(doc)).toBe(false); expect(kopf.map((e) => e.id)).toEqual([DRUCK_STIL_ID]); expect(druckStilEinsetzen(null)).toBe(false);
     expect(fs.readFileSync("src/components/sichtbarDruck.js", "utf8")).toMatch(/addEventListener\("beforeprint", \(\) => \{\s*druckStilEinsetzen\(\);/);
   });
+  it("Plan als PDF: die Baustelle steht auf jeder Seite wieder oben, kein Tag wird zerschnitten", () => {
+    const app = fs.readFileSync("src/legacy/App.jsx", "utf8"), i = app.indexOf("function printEinsatzplan("), f = app.slice(i, app.indexOf("\n}\n", i)), druck = f.slice(f.indexOf("@media print{"));
+    expect(druck).toContain(".k{display:table;width:100%;break-inside:auto"); expect(druck).toContain(".kd,.kh{break-inside:avoid}.kh{display:table-header-group}");
+  });
 });

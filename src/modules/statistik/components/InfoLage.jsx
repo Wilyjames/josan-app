@@ -12,7 +12,10 @@ const GRUPPE = { geld: "Das kostet Geld", unsicher: "Das macht die Zahlen unsich
 
 const Zeile = ({ onClick, children }) => (onClick ? <button type="button" onClick={onClick}>{children}</button> : <div>{children}</div>);
 
-export default function InfoLage({ lage, drole, goto, oeffnen = null, titel = "WAS JETZT ZÄHLT", nackt = false, children = null }) {
+/** Ohne Lesart keine Karte ; der Schirm zeigt dann seine bisherigen Kacheln. */
+export default function InfoLage(p) { return p.lage ? <Lage {...p} /> : null; }
+
+function Lage({ lage, drole, goto, oeffnen = null, titel = "WAS JETZT ZÄHLT", nackt = false, children = null }) {
   const [offen, setOffen] = useState(null), [alle, setAlle] = useState(false);
   const sicht = new Set(ansichtenVon(drole)), zeigen = alle ? lage.faelle : lage.faelle.slice(0, ZUERST), rest = lage.faelle.length - zeigen.length;
   const tun = (t) => (t.view ? goto(t.view, t.ziel) : oeffnen(t.baustelle));

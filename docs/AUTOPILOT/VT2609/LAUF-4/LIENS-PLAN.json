@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-12-23T14:39:05.064Z",
+ "erzeugtAm": "2026-12-23T17:12:27.617Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -28,19 +28,19 @@
   ]
  },
  "summe": {
-  "liens": 8555,
+  "liens": 8557,
   "joursEcrits": 28,
   "joursAttendus": 21,
   "gestes": 8135,
-  "gestesPorteurs": 6104,
-  "liensOuverts": 8555,
-  "liensFermes": 1008,
+  "gestesPorteurs": 6103,
+  "liensOuverts": 8557,
+  "liensFermes": 1006,
   "liensSansGeste": 0,
   "portesSansGeste": 0,
   "portesEcriture": 622,
   "chaines": 17,
   "portesCiteesInconnues": 54,
-  "lectures": 14211,
+  "lectures": 14210,
   "ancresIntrouvables": 212
  },
  "parJour": {
@@ -3966,6 +3966,8 @@
       "lien:lohnRepository.freigeben>kv:state:notifv2",
       "lien:lohnRepository.freigeben>lokal:josan.glocke.rueckzug",
       "lien:lohnRepository.freigeben>lokal:josan.glocke.warteschlange",
+      "lien:lohnRepository.freigeben>lokal:v2:boot_auto_neu_laden",
+      "lien:lohnRepository.freigeben>lokal:v2:schalter_gemerkt",
       "lien:lohnRepository.freigeben>lokal:verlauf:offen",
       "lien:lohnRepository.freigeben>tabelle:app_state",
       "lien:lohnRepository.freigeben>tabelle:event_log",
@@ -7116,6 +7118,8 @@
       "lien:lohnRepository.freigeben>kv:state:notifv2",
       "lien:lohnRepository.freigeben>lokal:josan.glocke.rueckzug",
       "lien:lohnRepository.freigeben>lokal:josan.glocke.warteschlange",
+      "lien:lohnRepository.freigeben>lokal:v2:boot_auto_neu_laden",
+      "lien:lohnRepository.freigeben>lokal:v2:schalter_gemerkt",
       "lien:lohnRepository.freigeben>lokal:verlauf:offen",
       "lien:lohnRepository.freigeben>tabelle:app_state",
       "lien:lohnRepository.freigeben>tabelle:event_log",
@@ -11238,6 +11242,8 @@
       "lien:lohnRepository.freigeben>kv:state:notifv2",
       "lien:lohnRepository.freigeben>lokal:josan.glocke.rueckzug",
       "lien:lohnRepository.freigeben>lokal:josan.glocke.warteschlange",
+      "lien:lohnRepository.freigeben>lokal:v2:boot_auto_neu_laden",
+      "lien:lohnRepository.freigeben>lokal:v2:schalter_gemerkt",
       "lien:lohnRepository.freigeben>lokal:verlauf:offen",
       "lien:lohnRepository.freigeben>tabelle:app_state",
       "lien:lohnRepository.freigeben>tabelle:event_log",
@@ -18059,6 +18065,8 @@
       "lien:lohnRepository.freigeben>kv:state:notifv2",
       "lien:lohnRepository.freigeben>lokal:josan.glocke.rueckzug",
       "lien:lohnRepository.freigeben>lokal:josan.glocke.warteschlange",
+      "lien:lohnRepository.freigeben>lokal:v2:boot_auto_neu_laden",
+      "lien:lohnRepository.freigeben>lokal:v2:schalter_gemerkt",
       "lien:lohnRepository.freigeben>lokal:verlauf:offen",
       "lien:lohnRepository.freigeben>tabelle:app_state",
       "lien:lohnRepository.freigeben>tabelle:event_log",
@@ -21902,6 +21910,8 @@
     "lohnRepository.freigeben>kv:state:notifv2",
     "lohnRepository.freigeben>lokal:josan.glocke.rueckzug",
     "lohnRepository.freigeben>lokal:josan.glocke.warteschlange",
+    "lohnRepository.freigeben>lokal:v2:boot_auto_neu_laden",
+    "lohnRepository.freigeben>lokal:v2:schalter_gemerkt",
     "lohnRepository.freigeben>lokal:verlauf:offen",
     "lohnRepository.freigeben>tabelle:app_state",
     "lohnRepository.freigeben>tabelle:event_log",
@@ -49075,6 +49085,8 @@
       "lien:lohnRepository.freigeben>kv:state:notifv2",
       "lien:lohnRepository.freigeben>lokal:josan.glocke.rueckzug",
       "lien:lohnRepository.freigeben>lokal:josan.glocke.warteschlange",
+      "lien:lohnRepository.freigeben>lokal:v2:boot_auto_neu_laden",
+      "lien:lohnRepository.freigeben>lokal:v2:schalter_gemerkt",
       "lien:lohnRepository.freigeben>lokal:verlauf:offen",
       "lien:lohnRepository.freigeben>tabelle:app_state",
       "lien:lohnRepository.freigeben>tabelle:event_log",
@@ -53243,6 +53255,8 @@
     "lohnRepository.freigeben>kv:state:notifv2",
     "lohnRepository.freigeben>lokal:josan.glocke.rueckzug",
     "lohnRepository.freigeben>lokal:josan.glocke.warteschlange",
+    "lohnRepository.freigeben>lokal:v2:boot_auto_neu_laden",
+    "lohnRepository.freigeben>lokal:v2:schalter_gemerkt",
     "lohnRepository.freigeben>lokal:verlauf:offen",
     "lohnRepository.freigeben>tabelle:app_state",
     "lohnRepository.freigeben>tabelle:event_log",
@@ -94814,14 +94828,6 @@
      "relit": [
       "lien:funktionenRepository.funktionenBestaetigen>kv:app:stammdaten",
       "lien:funktionenRepository.funktionenZuruecknehmen>kv:app:stammdaten",
-      "lien:lohnKlaerungRepository.anlegen>kv:state:lohnklaerung",
-      "lien:lohnKlaerungRepository.antworten>kv:state:lohnklaerung",
-      "lien:lohnKlaerungRepository.fallVerwerfen>kv:state:lohnklaerung",
-      "lien:lohnKlaerungRepository.fragen>kv:state:lohnklaerung",
-      "lien:lohnKlaerungRepository.freigabeZuruecknehmen>kv:state:lohnklaerung",
-      "lien:lohnKlaerungRepository.freigeben>kv:state:lohnklaerung",
-      "lien:lohnKlaerungRepository.geklaert>kv:state:lohnklaerung",
-      "lien:lohnKlaerungRepository.verwerfenZuruecknehmen>kv:state:lohnklaerung",
       "lien:lohnRepository.freigabeZuruecknehmen>kv:state:lohnfreigabe",
       "lien:lohnRepository.freigeben>kv:state:lohnfreigabe",
       "lien:lohnSammelRepository.sammelFreigeben>kv:state:lohnfreigabe",
@@ -95729,15 +95735,6 @@
       "lien:projektierungRepository.regelwerkZuruecksetzen>kv:state:projektierung_regelwerk",
       "lien:projektierungRepository.speichern>kv:projektierung:dossier:*",
       "lien:projektierungRepository.speichern>kv:state:projektierung_index"
-     ]
-    },
-    {
-     "id": "2026-12-02|master|lesung|qmFreigabeRepository.liste#kontrolle",
-     "tor": "qmFreigabeRepository.liste",
-     "akteur": "master",
-     "relit": [
-      "lien:qmFreigabeRepository.freigabeErteilen>kv:state:qm_freigaben",
-      "lien:qmFreigabeRepository.freigabeZurueckziehen>kv:state:qm_freigaben"
      ]
     },
     {
@@ -100008,9 +100005,7 @@
     "projektierungRepository.speichern>kv:projektierung:dossier:*",
     "projektierungRepository.speichern>kv:state:projektierung_index",
     "qmFreigabeRepository.freigabeErteilen>kv:state:notifv2",
-    "qmFreigabeRepository.freigabeErteilen>kv:state:qm_freigaben",
     "qmFreigabeRepository.freigabeZurueckziehen>kv:state:notifv2",
-    "qmFreigabeRepository.freigabeZurueckziehen>kv:state:qm_freigaben",
     "rechnungRepository.ablehnen>kv:state:rechnungzuordnung",
     "rechnungRepository.aufheben>kv:state:rechnungzuordnung",
     "rechnungRepository.bestaetigen>kv:state:notifv2",
@@ -104437,6 +104432,8 @@
       "lien:lohnRepository.freigeben>kv:state:notifv2",
       "lien:lohnRepository.freigeben>lokal:josan.glocke.rueckzug",
       "lien:lohnRepository.freigeben>lokal:josan.glocke.warteschlange",
+      "lien:lohnRepository.freigeben>lokal:v2:boot_auto_neu_laden",
+      "lien:lohnRepository.freigeben>lokal:v2:schalter_gemerkt",
       "lien:lohnRepository.freigeben>lokal:verlauf:offen",
       "lien:lohnRepository.freigeben>tabelle:app_state",
       "lien:lohnRepository.freigeben>tabelle:event_log",
@@ -105367,6 +105364,8 @@
       "lien:lohnRepository.freigeben>kv:state:notifv2",
       "lien:lohnRepository.freigeben>lokal:josan.glocke.rueckzug",
       "lien:lohnRepository.freigeben>lokal:josan.glocke.warteschlange",
+      "lien:lohnRepository.freigeben>lokal:v2:boot_auto_neu_laden",
+      "lien:lohnRepository.freigeben>lokal:v2:schalter_gemerkt",
       "lien:lohnRepository.freigeben>lokal:verlauf:offen",
       "lien:lohnRepository.freigeben>tabelle:app_state",
       "lien:lohnRepository.freigeben>tabelle:event_log",
@@ -109436,6 +109435,8 @@
       "lien:lohnRepository.freigeben>kv:state:notifv2",
       "lien:lohnRepository.freigeben>lokal:josan.glocke.rueckzug",
       "lien:lohnRepository.freigeben>lokal:josan.glocke.warteschlange",
+      "lien:lohnRepository.freigeben>lokal:v2:boot_auto_neu_laden",
+      "lien:lohnRepository.freigeben>lokal:v2:schalter_gemerkt",
       "lien:lohnRepository.freigeben>lokal:verlauf:offen",
       "lien:lohnRepository.freigeben>tabelle:app_state",
       "lien:lohnRepository.freigeben>tabelle:event_log",
@@ -109458,6 +109459,8 @@
       "lien:lohnRepository.freigeben>kv:state:notifv2",
       "lien:lohnRepository.freigeben>lokal:josan.glocke.rueckzug",
       "lien:lohnRepository.freigeben>lokal:josan.glocke.warteschlange",
+      "lien:lohnRepository.freigeben>lokal:v2:boot_auto_neu_laden",
+      "lien:lohnRepository.freigeben>lokal:v2:schalter_gemerkt",
       "lien:lohnRepository.freigeben>lokal:verlauf:offen",
       "lien:lohnRepository.freigeben>tabelle:app_state",
       "lien:lohnRepository.freigeben>tabelle:event_log",
@@ -109480,6 +109483,8 @@
       "lien:lohnRepository.freigeben>kv:state:notifv2",
       "lien:lohnRepository.freigeben>lokal:josan.glocke.rueckzug",
       "lien:lohnRepository.freigeben>lokal:josan.glocke.warteschlange",
+      "lien:lohnRepository.freigeben>lokal:v2:boot_auto_neu_laden",
+      "lien:lohnRepository.freigeben>lokal:v2:schalter_gemerkt",
       "lien:lohnRepository.freigeben>lokal:verlauf:offen",
       "lien:lohnRepository.freigeben>tabelle:app_state",
       "lien:lohnRepository.freigeben>tabelle:event_log",
@@ -113325,6 +113330,8 @@
     "lohnRepository.freigeben>kv:state:notifv2",
     "lohnRepository.freigeben>lokal:josan.glocke.rueckzug",
     "lohnRepository.freigeben>lokal:josan.glocke.warteschlange",
+    "lohnRepository.freigeben>lokal:v2:boot_auto_neu_laden",
+    "lohnRepository.freigeben>lokal:v2:schalter_gemerkt",
     "lohnRepository.freigeben>lokal:verlauf:offen",
     "lohnRepository.freigeben>tabelle:app_state",
     "lohnRepository.freigeben>tabelle:event_log",
@@ -125896,6 +125903,8 @@
       "lien:lohnRepository.freigeben>kv:state:notifv2",
       "lien:lohnRepository.freigeben>lokal:josan.glocke.rueckzug",
       "lien:lohnRepository.freigeben>lokal:josan.glocke.warteschlange",
+      "lien:lohnRepository.freigeben>lokal:v2:boot_auto_neu_laden",
+      "lien:lohnRepository.freigeben>lokal:v2:schalter_gemerkt",
       "lien:lohnRepository.freigeben>lokal:verlauf:offen",
       "lien:lohnRepository.freigeben>tabelle:app_state",
       "lien:lohnRepository.freigeben>tabelle:event_log",
@@ -125918,6 +125927,8 @@
       "lien:lohnRepository.freigeben>kv:state:notifv2",
       "lien:lohnRepository.freigeben>lokal:josan.glocke.rueckzug",
       "lien:lohnRepository.freigeben>lokal:josan.glocke.warteschlange",
+      "lien:lohnRepository.freigeben>lokal:v2:boot_auto_neu_laden",
+      "lien:lohnRepository.freigeben>lokal:v2:schalter_gemerkt",
       "lien:lohnRepository.freigeben>lokal:verlauf:offen",
       "lien:lohnRepository.freigeben>tabelle:app_state",
       "lien:lohnRepository.freigeben>tabelle:event_log",
@@ -129705,6 +129716,8 @@
     "lohnRepository.freigeben>kv:state:notifv2",
     "lohnRepository.freigeben>lokal:josan.glocke.rueckzug",
     "lohnRepository.freigeben>lokal:josan.glocke.warteschlange",
+    "lohnRepository.freigeben>lokal:v2:boot_auto_neu_laden",
+    "lohnRepository.freigeben>lokal:v2:schalter_gemerkt",
     "lohnRepository.freigeben>lokal:verlauf:offen",
     "lohnRepository.freigeben>tabelle:app_state",
     "lohnRepository.freigeben>tabelle:event_log",
@@ -139349,6 +139362,8 @@
       "lien:lohnRepository.freigeben>kv:state:notifv2",
       "lien:lohnRepository.freigeben>lokal:josan.glocke.rueckzug",
       "lien:lohnRepository.freigeben>lokal:josan.glocke.warteschlange",
+      "lien:lohnRepository.freigeben>lokal:v2:boot_auto_neu_laden",
+      "lien:lohnRepository.freigeben>lokal:v2:schalter_gemerkt",
       "lien:lohnRepository.freigeben>lokal:verlauf:offen",
       "lien:lohnRepository.freigeben>tabelle:app_state",
       "lien:lohnRepository.freigeben>tabelle:event_log",
@@ -141360,6 +141375,8 @@
     "lohnRepository.freigeben>kv:state:notifv2",
     "lohnRepository.freigeben>lokal:josan.glocke.rueckzug",
     "lohnRepository.freigeben>lokal:josan.glocke.warteschlange",
+    "lohnRepository.freigeben>lokal:v2:boot_auto_neu_laden",
+    "lohnRepository.freigeben>lokal:v2:schalter_gemerkt",
     "lohnRepository.freigeben>lokal:verlauf:offen",
     "lohnRepository.freigeben>tabelle:app_state",
     "lohnRepository.freigeben>tabelle:event_log",
@@ -145718,6 +145735,8 @@
       "lien:lohnRepository.freigeben>kv:state:notifv2",
       "lien:lohnRepository.freigeben>lokal:josan.glocke.rueckzug",
       "lien:lohnRepository.freigeben>lokal:josan.glocke.warteschlange",
+      "lien:lohnRepository.freigeben>lokal:v2:boot_auto_neu_laden",
+      "lien:lohnRepository.freigeben>lokal:v2:schalter_gemerkt",
       "lien:lohnRepository.freigeben>lokal:verlauf:offen",
       "lien:lohnRepository.freigeben>tabelle:app_state",
       "lien:lohnRepository.freigeben>tabelle:event_log",
@@ -146313,6 +146332,8 @@
     "lohnRepository.freigeben>kv:state:notifv2",
     "lohnRepository.freigeben>lokal:josan.glocke.rueckzug",
     "lohnRepository.freigeben>lokal:josan.glocke.warteschlange",
+    "lohnRepository.freigeben>lokal:v2:boot_auto_neu_laden",
+    "lohnRepository.freigeben>lokal:v2:schalter_gemerkt",
     "lohnRepository.freigeben>lokal:verlauf:offen",
     "lohnRepository.freigeben>tabelle:app_state",
     "lohnRepository.freigeben>tabelle:event_log",
@@ -163530,6 +163551,8 @@
       "lien:lohnRepository.freigeben>kv:state:notifv2",
       "lien:lohnRepository.freigeben>lokal:josan.glocke.rueckzug",
       "lien:lohnRepository.freigeben>lokal:josan.glocke.warteschlange",
+      "lien:lohnRepository.freigeben>lokal:v2:boot_auto_neu_laden",
+      "lien:lohnRepository.freigeben>lokal:v2:schalter_gemerkt",
       "lien:lohnRepository.freigeben>lokal:verlauf:offen",
       "lien:lohnRepository.freigeben>tabelle:app_state",
       "lien:lohnRepository.freigeben>tabelle:event_log",
@@ -163917,6 +163940,8 @@
     "lohnRepository.freigeben>kv:state:notifv2",
     "lohnRepository.freigeben>lokal:josan.glocke.rueckzug",
     "lohnRepository.freigeben>lokal:josan.glocke.warteschlange",
+    "lohnRepository.freigeben>lokal:v2:boot_auto_neu_laden",
+    "lohnRepository.freigeben>lokal:v2:schalter_gemerkt",
     "lohnRepository.freigeben>lokal:verlauf:offen",
     "lohnRepository.freigeben>tabelle:app_state",
     "lohnRepository.freigeben>tabelle:event_log",
@@ -167797,6 +167822,8 @@
       "lien:lohnRepository.freigeben>kv:state:notifv2",
       "lien:lohnRepository.freigeben>lokal:josan.glocke.rueckzug",
       "lien:lohnRepository.freigeben>lokal:josan.glocke.warteschlange",
+      "lien:lohnRepository.freigeben>lokal:v2:boot_auto_neu_laden",
+      "lien:lohnRepository.freigeben>lokal:v2:schalter_gemerkt",
       "lien:lohnRepository.freigeben>lokal:verlauf:offen",
       "lien:lohnRepository.freigeben>tabelle:app_state",
       "lien:lohnRepository.freigeben>tabelle:event_log",
@@ -167834,6 +167861,8 @@
     "lohnRepository.freigeben>kv:state:notifv2",
     "lohnRepository.freigeben>lokal:josan.glocke.rueckzug",
     "lohnRepository.freigeben>lokal:josan.glocke.warteschlange",
+    "lohnRepository.freigeben>lokal:v2:boot_auto_neu_laden",
+    "lohnRepository.freigeben>lokal:v2:schalter_gemerkt",
     "lohnRepository.freigeben>lokal:verlauf:offen",
     "lohnRepository.freigeben>tabelle:app_state",
     "lohnRepository.freigeben>tabelle:event_log",
@@ -176050,7 +176079,7 @@
    },
    "resoluParSonEcrivainSigne": "LohnBereich.setAbsenzRegel",
    "definiEn": [
-    "src/modules/lohn/components/LohnBereich.jsx:2070"
+    "src/modules/lohn/components/LohnBereich.jsx:2071"
    ],
    "motif": "le nom cité est un nom d'acte signé par la coordination, qu'aucun symbole du code ne porte : il est résolu par l'écrivain que le registre signé lui donne (LohnBereich.setAbsenzRegel), et les liens nommés sont ceux de ce que cet écrivain touche"
   },
@@ -176083,7 +176112,7 @@
    },
    "resoluParSonEcrivainSigne": "LohnBereich.pauseSchreiben",
    "definiEn": [
-    "src/modules/lohn/components/LohnBereich.jsx:2000"
+    "src/modules/lohn/components/LohnBereich.jsx:2001"
    ],
    "parCeQuElleAppelle": [
     "PAUSE_DEF",
@@ -176121,7 +176150,7 @@
    },
    "resoluParSonEcrivainSigne": "LohnBereich.setRegel",
    "definiEn": [
-    "src/modules/lohn/components/LohnBereich.jsx:1985"
+    "src/modules/lohn/components/LohnBereich.jsx:1986"
    ],
    "parCeQuElleAppelle": [
     "lohnartFuerRegel",
@@ -187193,14 +187222,16 @@
     "schreiber": "App.mutiereStammdaten"
    },
    "definiEn": [
-    "src/lib/stammdaten.js:225"
+    "src/lib/stammdaten.js:231"
    ],
    "parCeQuElleAppelle": [
     "REV_PUFFER.set",
+    "austrittAbwesenheitAn",
     "austritte",
     "deDatumInstant",
     "isoDay",
-    "revDate"
+    "revDate",
+    "schalterAn"
    ],
    "motif": "le nom cité est résolu dans le code, mais ce qu'il touche n'ouvre aucun lien entre modules"
   },

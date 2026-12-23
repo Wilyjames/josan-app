@@ -20,7 +20,7 @@
 // ============================================================
 import { quelleFehltMelden, quelleWiederDa } from "./kvEigen.js";
 import { weltFehlerFrageSetzen } from "./weltGuete1222.js";   // C2-PLAN-QUELLEN 1222 : une valeur posée sur une lecture tombée est reconnue (feuille, aucun cercle)
-import { lesungGefallenMerken } from "./lesungGefallen.js";   // LENTEUR T2 (M-1bis) : le signal collant
+import { spaeterInGruppen } from "./wochenNachlesen1223.js"; import { lesungGefallenMerken } from "./lesungGefallen.js";   // LENTEUR T2 (M-1bis) : le signal collant
 
 const FEHLER = new Map();          // key → { key, am, status, roh }
 const HOERER = new Set();
@@ -223,8 +223,10 @@ export async function leseFehlerErneut(keys, danach) {
   const muster = keys == null ? null : (Array.isArray(keys) ? keys : [keys]).filter((k) => typeof k === "string" && k).map(grund);
   const passt = (fk) => !muster || muster.some((g) => (g.endsWith("*") ? fk.startsWith(g.slice(0, -1)) : fk === g));
   const ziel = leseFehlerListe().map((f) => f.key).filter(passt);
-  if (leser) await Promise.all(ziel.map((k) => Promise.resolve().then(() => leser(k, null)).catch(() => null)));
+  const spaeter = spaeterInGruppen(ziel, !!relesen), einzeln = (l) => (leser ? Promise.all(l.map((k) => Promise.resolve().then(() => leser(k, null)).catch(() => null))) : null);   // K11 23.12 (perf:wochen_nachlesen_1223, AUS : tout d'abord, comme avant)
+  await einzeln(ziel.filter((k) => !spaeter.has(k)));
   if (relesen && ziel.length) { try { await relesen(ziel); } catch { /* der Stand bleibt sichtbar */ } }
+  if (spaeter.size) await einzeln([...spaeter].filter((k) => FEHLER.has(k)));
   if (typeof danach === "function") { try { await danach(ziel); } catch { /* der Schirm entscheidet */ } }
   return leseFehlerListe().some((f) => passt(f.key));
 }

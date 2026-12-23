@@ -3340,7 +3340,7 @@
      "cible": "updateWeek (case {block,tag,pi} via planErsatz.ersatzZelleUebernehmen)"
     }
    ],
-   "ecran": "PlanEdit › Ersatzkette-Fenster (src/legacy/App.jsx:12218 ; src/modules/ketten/components/ErsatzKetteHost.jsx:216)",
+   "ecran": "PlanEdit › Ersatzkette-Fenster (src/legacy/App.jsx:12218 ; src/modules/ketten/components/ErsatzKetteHost.jsx:214)",
    "bouton": null,
    "declencheur": "geste:ketten.ersatzBestaetigen",
    "suivants": [],
@@ -11401,7 +11401,7 @@
     "koordination.aufgabeEskalationMelden"
    ],
    "profil": "teamleiter",
-   "droit": "src/lib/roles.js:1567 (koordination) + src/modules/koordination/logic.js:2300 (darfAufgabeZuweisen, qm exclu) + src/modules/koordination/repository.js:270 (garde GF-03)",
+   "droit": "src/lib/roles.js:1567 (koordination) + src/modules/koordination/logic.js:2301 (darfAufgabeZuweisen, qm exclu) + src/modules/koordination/repository.js:270 (garde GF-03)",
    "peutAussi": [
     "master",
     "chefin",
@@ -11681,7 +11681,7 @@
     "koordination.aufgabePruefungAufheben"
    ],
    "profil": "teamleiter",
-   "droit": "src/lib/roles.js:1567 (koordination) + src/modules/koordination/logic.js:2168 (darfAufgabePruefen : poseur ou chefin/master)",
+   "droit": "src/lib/roles.js:1567 (koordination) + src/modules/koordination/logic.js:2169 (darfAufgabePruefen : poseur ou chefin/master)",
    "peutAussi": [
     "master",
     "chefin"
@@ -11734,7 +11734,7 @@
     "koordination.aufgabeStatusSetzen"
    ],
    "profil": "teamleiter",
-   "droit": "src/lib/roles.js:1567 (koordination) + src/modules/koordination/logic.js:2168 (darfAufgabePruefen)",
+   "droit": "src/lib/roles.js:1567 (koordination) + src/modules/koordination/logic.js:2169 (darfAufgabePruefen)",
    "peutAussi": [
     "master",
     "chefin"
@@ -11782,7 +11782,7 @@
     "koordination.aufgabeStatusSetzen"
    ],
    "profil": "teamleiter",
-   "droit": "src/lib/roles.js:1567 (koordination) + src/modules/koordination/logic.js:2048 (darfPruefungAufheben : sonder.pruefung_aufheben teamleiter/master, koordination_ueber)",
+   "droit": "src/lib/roles.js:1567 (koordination) + src/modules/koordination/logic.js:2049 (darfPruefungAufheben : sonder.pruefung_aufheben teamleiter/master, koordination_ueber)",
    "peutAussi": [
     "master",
     "chefin"
@@ -11886,7 +11886,7 @@
     "koordination.aufgabeErinnerungZurueckziehen"
    ],
    "profil": "teamleiter",
-   "droit": "src/lib/roles.js:1567 (koordination) + src/modules/koordination/logic.js:2168 (darfAufgabePruefen, seulement si Schalter koordination:loeschen_nur_poseur src/modules/koordination/hooks.js:105)",
+   "droit": "src/lib/roles.js:1567 (koordination) + src/modules/koordination/logic.js:2169 (darfAufgabePruefen, seulement si Schalter koordination:loeschen_nur_poseur src/modules/koordination/hooks.js:105)",
    "peutAussi": [
     "master",
     "chefin",
@@ -11946,7 +11946,7 @@
     "koordination.organisationAkzeptieren"
    ],
    "profil": "fuhrpark",
-   "droit": "src/lib/roles.js:1567 (koordination) + src/modules/koordination/logic.js:2151 (darfAufgabeMelden, si rolle nommée)",
+   "droit": "src/lib/roles.js:1567 (koordination) + src/modules/koordination/logic.js:2152 (darfAufgabeMelden, si rolle nommée)",
    "peutAussi": [
     "master",
     "chefin",
@@ -12055,7 +12055,7 @@
     "koordination.organisationVorschlagen"
    ],
    "profil": "teamleiter",
-   "droit": "src/lib/roles.js:1567 (koordination) + src/modules/koordination/logic.js:1977 (darfOrganisationZuruecknehmen : zugewiesenVon ou chefin/master)",
+   "droit": "src/lib/roles.js:1567 (koordination) + src/modules/koordination/logic.js:1978 (darfOrganisationZuruecknehmen : zugewiesenVon ou chefin/master)",
    "peutAussi": [
     "master",
     "chefin"
@@ -12504,7 +12504,7 @@
     "koordination.aufgabeStatusSetzen"
    ],
    "profil": "teamleiter",
-   "droit": "src/lib/roles.js:1567 (koordination) + src/modules/koordination/logic.js:2300 (darfAufgabeZuweisen)",
+   "droit": "src/lib/roles.js:1567 (koordination) + src/modules/koordination/logic.js:2301 (darfAufgabeZuweisen)",
    "peutAussi": [
     "master",
     "chefin"
@@ -12980,7 +12980,7 @@
     "koordination.aufgabeStatusSetzen"
    ],
    "profil": "chefin",
-   "droit": "src/lib/roles.js:1567 (koordination) + src/modules/koordination/logic.js:2300 (darfAufgabeZuweisen)",
+   "droit": "src/lib/roles.js:1567 (koordination) + src/modules/koordination/logic.js:2301 (darfAufgabeZuweisen)",
    "peutAussi": [
     "master"
    ],
@@ -13957,6 +13957,7 @@
    "id": "bestaetigung.planungsfallErledigen",
    "titre_de": "Planungs-Fall als entschieden markieren",
    "appels": [
+    "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:520",
     "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:886",
     "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:903",
     "src/modules/bestaetigung/repository.js:963"
@@ -14848,7 +14849,7 @@
      "cible": "state:anwesen (écrit par l'hôte MaPlan, hors part)"
     }
    ],
-   "ecran": "MaPlan (MA-App) src/modules/ma/MaPlan.jsx:586 et src/modules/maDesign2/plan/planGesten.js:131 — hors part",
+   "ecran": "MaPlan (MA-App) src/modules/ma/MaPlan.jsx:586 et src/modules/maDesign2/plan/planGesten.js:135 — hors part",
    "bouton": "⭐ Team melden (Sakra)",
    "declencheur": "clic",
    "suivants": [
@@ -16488,6 +16489,7 @@
    "id": "ma-profil.fotoAendern",
    "titre_de": "Profilfoto ändern",
    "appels": [
+    "src/modules/ma-profil/profilWarten.js:12",
     "src/modules/ma-profil/ProfilMaquette.jsx:332",
     "src/modules/ma-profil/ProfilMaquette.jsx:335"
    ],
@@ -16513,6 +16515,7 @@
    "id": "ma-profil.fotoEntfernen",
    "titre_de": "Profilfoto entfernen",
    "appels": [
+    "src/modules/ma-profil/profilWarten.js:12",
     "src/modules/ma-profil/ProfilMaquette.jsx:342"
    ],
    "ecrit": [
@@ -17648,8 +17651,8 @@
    "id": "maDesign2.sakraTeamMelden",
    "titre_de": "Sakra: Anwesenheit des Teams melden",
    "appels": [
-    "src/modules/maDesign2/plan/planGesten.js:128",
-    "src/modules/maDesign2/plan/planGesten.js:131",
+    "src/modules/maDesign2/plan/planGesten.js:132",
+    "src/modules/maDesign2/plan/planGesten.js:135",
     "src/modules/maDesign2/plan/Plan.jsx:705"
    ],
    "ecrit": [
@@ -17684,9 +17687,9 @@
    "id": "maDesign2.lnEntfernen",
    "titre_de": "Leistungsnachweis entfernen",
    "appels": [
-    "src/modules/maDesign2/plan/planGesten.js:152",
-    "src/modules/maDesign2/plan/planGesten.js:154",
-    "src/modules/maDesign2/plan/planGesten.js:157",
+    "src/modules/maDesign2/plan/planGesten.js:156",
+    "src/modules/maDesign2/plan/planGesten.js:158",
+    "src/modules/maDesign2/plan/planGesten.js:161",
     "src/modules/maDesign2/plan/Plan.jsx:736"
    ],
    "ecrit": [
@@ -17711,7 +17714,7 @@
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/modules/maDesign2/plan/planGesten.js:155",
+     "ou": "src/modules/maDesign2/plan/planGesten.js:159",
      "quoi": "ln_entfernt (seulement mois clos)",
      "devrait": false
     },
@@ -17851,7 +17854,7 @@
    "id": "maDesign2.fgIchKomme",
    "titre_de": "Fahrgemeinschaft: Ich komme (Plan)",
    "appels": [
-    "src/modules/maDesign2/plan/planGesten.js:163",
+    "src/modules/maDesign2/plan/planGesten.js:167",
     "src/modules/maDesign2/plan/Plan.jsx:524"
    ],
    "ecrit": [
@@ -17882,7 +17885,7 @@
    "id": "maDesign2.fgMitfahrtAbsagen",
    "titre_de": "Fahrgemeinschaft: Kann nicht mitfahren (Plan)",
    "appels": [
-    "src/modules/maDesign2/plan/planGesten.js:171",
+    "src/modules/maDesign2/plan/planGesten.js:175",
     "src/modules/maDesign2/plan/Plan.jsx:525"
    ],
    "ecrit": [
@@ -17915,7 +17918,7 @@
    "id": "maDesign2.fgProblemMelden",
    "titre_de": "Fahrgemeinschaft: Problem melden (Plan)",
    "appels": [
-    "src/modules/maDesign2/plan/planGesten.js:178",
+    "src/modules/maDesign2/plan/planGesten.js:182",
     "src/modules/maDesign2/plan/Plan.jsx:528"
    ],
    "ecrit": [
@@ -18713,7 +18716,7 @@
    "declencheur": "geste:koordination.aufgabeLoeschen",
    "suivants": [],
    "profil": "teamleiter",
-   "droit": "src/lib/roles.js:1567 (koordination) + src/modules/koordination/logic.js:2168 (darfAufgabePruefen, facultatif si rolle nommée)",
+   "droit": "src/lib/roles.js:1567 (koordination) + src/modules/koordination/logic.js:2169 (darfAufgabePruefen, facultatif si rolle nommée)",
    "peutAussi": [],
    "signaux": [],
    "doutes": "trouvé à la relecture intégrale (lot koordination3) — écriture absente de la première dissection",
@@ -24158,6 +24161,7 @@
   {
    "id": "ma-profil.nichtStoeren",
    "appels": [
+    "src/modules/ma-profil/profilWarten.js:14",
     "src/modules/ma-profil/ProfilMaquette.jsx:375"
    ],
    "raison": "Präferenz « Nicht stören » (RPC nicht_stoeren_setzen) — Zustellungseinstellung, kein Geschäftsvorgang",
@@ -26922,7 +26926,7 @@
   },
   {
    "lot": "koordination2",
-   "text": "src/modules/koordination/logic.js:2160 — darfAufgabeMelden rend true pour TOUT rôle quand la tâche n a pas de besitzerRolle (besitzerId seul) : n importe quel profil peut déclarer erledigt une tâche confiée à une personne."
+   "text": "src/modules/koordination/logic.js:2161 — darfAufgabeMelden rend true pour TOUT rôle quand la tâche n a pas de besitzerRolle (besitzerId seul) : n importe quel profil peut déclarer erledigt une tâche confiée à une personne."
   },
   {
    "lot": "koordination2",

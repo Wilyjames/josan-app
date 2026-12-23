@@ -13,7 +13,7 @@ import { tt } from "../../../i18n.js";
 import { istFehler } from "../repository.js";
 import { steuerungRepository } from "../netzVorschlaege.js";
 import { entwurfAuswerten, ergebnisKurz, ergebnisZeilen } from "../netzSteuerung.js";
-import { simulierenZerlegt, altCacheNeu } from "../../../lib/zwilling/reglerSimulationSchnell.js";
+import { simulierenZerlegt, altCacheNeu } from "../../../lib/zwilling/reglerSimulationSchnell.js"; import { tiefZu } from "../../../lib/planspielRecht1223.js"; import NurAnsehen from "../../zwillingRegler/NurAnsehen.jsx";
 import { stufe3Repository, stufe3Fehler, vorschlagSicht, vorschlagLesbar, vorschlagEntwurf, gleicheListe, grundGueltig, weitere,
   STUFE3_TEXT as T, VORSCHLAG_GRUND_MAX } from "../stufe3Vorschlag.js";
 
@@ -45,7 +45,7 @@ export default function Stufe3VorschlagKarte({ modelle = [], repo = stufe3Reposi
   const [rechnet, setRechnet] = useState(false);
   const [grund, setGrund] = useState("");
   const [sim, setSim] = useState(null);             // { stand, id, zeilen }
-  const [meldung, setMeldung] = useState(null);     // { fehler, text }
+  const nurSehen = tiefZu(), [meldung, setMeldung] = useState(null);     // { fehler, text }
   const [frage, setFrage] = useState(false);
   const steuer = useRef({ ctrl: null, cache: null, lebt: true });
   useEffect(() => {
@@ -186,8 +186,8 @@ export default function Stufe3VorschlagKarte({ modelle = [], repo = stufe3Reposi
                 ? <button type="button" className="pa2-btn" data-stufe3-geste="abbrechen" onClick={abbrechen}>{tt(T.abbrechen)}</button>
                 : <button type="button" className="pa2-btn" disabled={laeuft || !grundOk} title={!grundOk ? tt(T.grund_fehlt) : undefined}
                     data-stufe3-geste="simulieren" onClick={simulierenKlick}>{tt(T.simulieren)}</button>}
-              <button type="button" className="pa2-btn pa2-btn-stark" disabled={laeuft || !simAktuell || !grundOk}
-                title={!simAktuell ? tt(T.erst_simulieren) : !grundOk ? tt(T.grund_fehlt) : undefined} data-stufe3-geste="uebernehmen" onClick={uebernehmen}>{tt(T.uebernehmen)}</button>
+              {nurSehen ? <NurAnsehen klasse="pa2-hinweis" /> : <button type="button" className="pa2-btn pa2-btn-stark" disabled={laeuft || !simAktuell || !grundOk}
+                title={!simAktuell ? tt(T.erst_simulieren) : !grundOk ? tt(T.grund_fehlt) : undefined} data-stufe3-geste="uebernehmen" onClick={uebernehmen}>{tt(T.uebernehmen)}</button>}
             </div>
           ) : null}
           {rechnet ? <p className="pa2-hinweis" role="status" data-stufe3-rechnet="">{tt(T.rechnet)}</p> : null}
@@ -199,7 +199,7 @@ export default function Stufe3VorschlagKarte({ modelle = [], repo = stufe3Reposi
               </ul>
             </div>
           ) : null}
-          {sicht.zurueck ? (
+          {sicht.zurueck && !nurSehen ? (
             <div style={S.reihe}>
               {!frage
                 ? <button type="button" className="pa2-btn" disabled={laeuft || !grundOk} title={!grundOk ? tt(T.grund_fehlt) : undefined}

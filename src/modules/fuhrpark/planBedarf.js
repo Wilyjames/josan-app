@@ -20,7 +20,7 @@
 //  places pour son groupe. Sinon il est OUVERT, avec ses motifs.
 // ============================================================
 import { clean, gleicherName } from "../../lib/format.js";
-import { allEinsaetzeGemerkt as allEinsaetze } from "../../lib/woche.js";
+import { allEinsaetzeGemerkt as allEinsaetze } from "../../lib/woche.js";   // 23.12 : la semaine inchangée ne se redéplie plus (le calcul partait à chaque changement de semaine)
 import { dayDate, isoDay, isoWeek, revDate } from "../../lib/dates.js";
 import { fahrzeugFuerMitarbeiterAm, mitarbeiterFuerFahrzeugAm, fahrzeugNutzungssperre, fuehrerscheinSperreFuerZeitraum, tuevInfo, fuehrerscheinStatus, fahrtenJeFahrzeug } from "./logic.js";
 import { fahrzeugEmpfehlung } from "./effizienz.js";

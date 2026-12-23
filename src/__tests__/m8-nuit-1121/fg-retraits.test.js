@@ -7,7 +7,7 @@
 //         une autre FG du même jour attend encore un conducteur pour le même départ.
 //  Témoins AUS (absente, "", "aus", "ein", true, "AN") : rien ne tombe, aucun champ écrit. Morsure : BANC_MORSURE=1.
 // ============================================================
-import { describe, it, expect, beforeEach, afterEach } from "vitest";
+import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";   vi.useFakeTimers({ toFake: ["Date"], now: new Date("2026-11-25T09:00:00+01:00") });   // Z5 23.12 : le jour du départ ; un trajet d'un jour passé ne se réécrit plus
 import { MEM, setDemo, setGlobalDemo, sSet, sGet } from "../../lib/storage.js";
 import { fahrgemeinschaftenRepository as R, FAHRGN_KEY, _fgGlockenRuhe } from "../../modules/fahrgemeinschaft/repository.js";
 import { notificationsRepository, _kvBackend, _resetDemo } from "../../modules/notifications/repository.js";
