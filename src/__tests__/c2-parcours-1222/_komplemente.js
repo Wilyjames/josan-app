@@ -207,6 +207,9 @@ export const ROLLEN16_APP = Object.freeze([
 // A1-WOCHENPLAN (23.12, c4/app-a1-wochenplan-1223) : corrections SANS clé du Wochenplan, prouvées par einsatzsteuerung/__tests__/a1-wochenplan-1223.test.jsx.
 // À part : un commit d'avant n'en porte qu'une partie. Une paire absente ne retire rien ; trouvée deux fois, elle lève ; un mot hors de la liste reste un écart.
 export const A1_APP = Object.freeze([
+  Object.freeze(["if(add.length){erstNachAntwort(setMsgs(p=>msgsErinnerungErneuern(p||msgs||[],add)),toast,ft3()?`${tt(\"Nachricht gesendet\")}: ${sakName||add.length+\" \"+tt(\"Teammitglieder\")}`:`Nachricht an ${sakName||add.length+\" Teammitglieder\"} gesendet`);}", "if(add.length){setMsgs(p=>msgsErinnerungErneuern(p||msgs||[],add));toast(ft3()?`${tt(\"Nachricht gesendet\")}: ${sakName||add.length+\" \"+tt(\"Teammitglieder\")}`:`Nachricht an ${sakName||add.length+\" Teammitglieder\"} gesendet`);}"]),
+  Object.freeze(["    const lauf=setMsgs(p=>msgsErinnerungErneuern(p||msgs||[],add));if(ft3()&&!add.length)toast(tt(\"Kein Mitarbeiter gefunden\"),\"warn\");else erstNachAntwort(lauf,toast,ft3()?`${add.length} ${tt(\"Erinnerung(en) gesendet\")}`:`${add.length} Erinnerung(en) gesendet`);};", "    setMsgs(p=>msgsErinnerungErneuern(p||msgs||[],add));if(ft3()&&!add.length)toast(tt(\"Kein Mitarbeiter gefunden\"),\"warn\");else toast(ft3()?`${add.length} ${tt(\"Erinnerung(en) gesendet\")}`:`${add.length} Erinnerung(en) gesendet`);};"]),
+  Object.freeze([" import { erstNachAntwort } from \"../modules/ln/erstNachAntwort.js\";", ""]),
   Object.freeze(["warnGruende, warnTitel, warnWort, lueckenWort, confTitel } from \"../modules/einsatzsteuerung/karteGruende1223.js\"; import { ", ""]),
   Object.freeze(["import { useVorausNachholen } from \"../modules/zwillingRegler/q2/vorausNachholen1223.js\"; import { prognoseArt } from \"../modules/zwillingRegler/q2/bandPrognose.js\"; ", ""]),
   Object.freeze(["nachGsmrAbgleich, kastenForm as form } from \"../modules/rueckgaengig/gsmrGleich.js\"; import { useBogenEscape } from \"../modules/einsatzsteuerung/bogenEscape1223.js\"; import { ", ""]),
@@ -320,6 +323,9 @@ const Z5_AUS_ERST = Object.freeze([
 ]);
 // A5-MITTEILUNGEN (23.12, c4/app-a5-mitteilungen-1223) : SANS clé, le message privé écrit depuis une Baustelle s'ouvre dans son fil ; prouvé par les bancs a5-mitteilungen.
 export const A5_APP = Object.freeze([
+  // C4 KLARE SÄTZE (23.12) : le Verlauf écrit la Baustelle d'une ligne de personne supprimée, et la fonction de qui quitte une Schicht
+  ["grund:zeileGrund,baustelle:((week.blocks[bi]||{}).titles||[]).find(Boolean)||null}", "grund:zeileGrund}"],
+  ["{funktion:(((((b||{}).pers||[])[pi]||{}).perDay||[])[d]||{}).funktion||null,wirkung:", "{wirkung:"],
   Object.freeze(["maTeamStart(z,n)", "maTeamStart(z)"]),
   Object.freeze(["dispo={dispoUnread} nurLesen={nurLesen}/>", "dispo={dispoUnread}/>"]),
   Object.freeze(["onTeamFaden:(z)=>{setTeamZiel(z);setTab(\"chat\");},", ""]),

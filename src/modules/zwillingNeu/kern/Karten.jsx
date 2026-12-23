@@ -4,8 +4,9 @@ import { tt } from "../../../i18n.js";
 import { useEffect, useId, useRef, useState } from "react";
 import { InfoAntworten } from "../../gemeinsam/info/InfoZeile.jsx";
 import { blattAuf } from "./blattWeg.js";
-import { mehrBekannt, punktVon } from "./info.js";
+import { mehrBekannt, mehrDa, punktVon } from "./info.js";
 import { tonVon } from "./ton.js";
+import { bisKopf } from "./zeit.js";
 import { sucheVon, zeigen } from "./zeigen.js";
 import { kurzGeste, kurzTag, kurzTitel, ortVon } from "./zeile.js";
 import "./stil.css";
@@ -26,7 +27,7 @@ export const ZnKnopf = ({ haupt = false, children, onClick, ...p }) => <button t
 export function ZnGrosseKarte({ eintrag: e, tun, tunTeil = null }) {
   // le titre d'un cas du Planspiel dit déjà le lieu et le nombre : ils ne s'écrivent pas deux fois
   const [mehr, setMehr] = useState(false), id = useId();   // « Mehr dazu » : wen, seit wann, warum, wer dran ist, woher
-  const nur = e.nurBekannt ? mehrBekannt(e) : null;   // le Mitarbeiter : que du connu ; rien de plus, pas de bouton
+  const nur = e.nurBekannt ? mehrBekannt(e) : mehrDa(e);   // que du connu ; rien de plus, pas de bouton
   const ort = [ortVon(e), e.wann].filter(Boolean).join(" · ");
   return (
     <div className="zn-karte" data-ton={tonVon(e)}>
@@ -35,13 +36,13 @@ export function ZnGrosseKarte({ eintrag: e, tun, tunTeil = null }) {
         {e.kurz && !e.teile ? <p className="zn-ort">{tt(e.kurz)}</p> : null}
         {ort ? <p className="zn-ort">{ort}</p> : null}
         {e.folge ? <p className="zn-satz"><b>{tt("Sonst:")}</b> {tt(e.folge)}</p> : null}
-        {e.bis ? <p className="zn-satz"><b>{tt(e.seit && e.seit === e.tag ? "Überfällig seit:" : "Bis:")}</b> {e.bis}</p> : null}
+        {e.bis ? <p className="zn-satz"><b>{tt(bisKopf(e))}</b> {e.bis}</p> : null}
         <p className="zn-satz">{tt(e.warumDu)}</p>
-        {nur && !nur.length ? null : <button type="button" className="zn-mehrdazu" aria-expanded={mehr} aria-controls={mehr ? id : undefined} aria-label={`${tt(mehr ? "Weniger zeigen" : "Mehr dazu")}: ${tt(e.was)}`} onClick={() => setMehr((x) => !x)}>{tt(mehr ? "Weniger zeigen" : "Mehr dazu")}</button>}
+        {!nur.length ? null : <button type="button" className="zn-mehrdazu" aria-expanded={mehr} aria-controls={mehr ? id : undefined} aria-label={`${tt(mehr ? "Weniger zeigen" : "Mehr dazu")}: ${tt(e.was)}`} onClick={() => setMehr((x) => !x)}>{tt(mehr ? "Weniger zeigen" : "Mehr dazu")}</button>}
       </div>
       {e.teile ? <ul className="zn-teile" aria-label={tt("Wen es trifft")}>{e.teile.map((x) => <li key={x.id}><span><strong>{x.dokument}</strong>{x.person ? <small>{x.person}</small> : null}</span>{tunTeil ? <ZnKnopf aria-label={[tt(x.geste), x.dokument, x.person].filter(Boolean).join(": ")} onClick={() => tunTeil(x)}>{kurzGeste(tt(x.geste))}</ZnKnopf> : null}</li>)}</ul> : null}
       {e.entscheidet ? <ZnEntscheidet wer={e.entscheidet} /> : <ZnKnopf haupt onClick={tun}>{tt(e.geste)}</ZnKnopf>}
-      {mehr && !(nur && !nur.length) ? <InfoAntworten id={id} nur={nur} punkt={punktVon(e)} ohne={["folge"]} /> : null}
+      {mehr && nur.length ? <InfoAntworten id={id} nur={nur} punkt={punktVon(e)} ohne={["folge"]} /> : null}
     </div>
   );
 }

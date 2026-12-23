@@ -8,7 +8,7 @@ export const kurzGeste = (g) => { const w = s(g), m = ALLEIN.exec(w) || (w.lengt
 export function kurzTag(e) {
   const ohneJahr = (x) => s(x).split(",")[0].replace(/(\d\d\.\d\d\.)\d{4}/g, "$1");
   if (s(e.wann)) return ohneJahr(e.wann);
-  return s(e.bis) ? `${e.seit && e.seit === e.tag ? "seit" : "bis"} ${ohneJahr(e.bis)}` : "";
+  return s(e.bis) ? `${e.vorbei || (e.seit && e.seit === e.tag) ? "seit" : "bis"} ${ohneJahr(e.bis)}` : "";
 }
 /** Les titres trop longs pour une ligne de téléphone, en court. La feuille garde la phrase entière. */
 const KURZ = Object.freeze({
