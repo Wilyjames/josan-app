@@ -567,9 +567,10 @@ describe("n°301 · KETTE — la feuille et les écrans, aux deux bouts", () => 
       expect((e.match(/onCancel=/g) || []).length, `${d} : Échap ferme les deux`).toBe(2);
     }
     //  23.12.2026 (h96e) · la troisième oreille, le vrai Stopp d'un Bereich (planspiel:fassung_stopp_1223) : même cadre plein écran, même <dialog> dans le corps.
-    //  Une seule feuille : ses refus repartent à la page. Fermable par la croix, « Schließen » ou « Abbrechen », et Échap, sauf pendant l'écriture.
+    //  K7 (23.12) : deux feuilles dans ce fichier, « Stopp » et « Wieder selbst machen lassen » (WeiterBlatt) ; l'une OU l'autre, jamais les deux : chaque trait est là deux fois.
+    //  Ses refus repartent à la page. Fermable par la croix, « Schließen » ou « Abbrechen », et Échap, sauf pendant l'écriture.
     const stopp = readFileSync(join(RACINE, "modules", "planspielFassung", "stopp", "StoppEmpfang.jsx"), "utf8");
-    for (const [re, quoi] of [[/createPortal\(/g, "un seul appel"], [/createPortal\(\s*<dialog ref=\{ref\} className="pfs-dialog"/g, "le portail est un <dialog>"], [/<\/dialog>, document\.body\)/g, "il vise le corps"], [/d\.showModal\(\)/g, "ouvert en modal"], [/onCancel=/g, "Échap ferme"], [/<Blatt titel=[^>]*? unter="Aus dem Leitwerk" onZu=\{zu\}/g, "la feuille a sa croix"], [/<Knopf onClick=\{zu\}>Schließen<\/Knopf>/g, "et son bouton"]]) expect((stopp.match(re) || []).length, `StoppEmpfang.jsx : ${quoi}`).toBe(1);
+    for (const [re, quoi] of [[/createPortal\(/g, "un appel par feuille"], [/createPortal\(\s*<dialog ref=\{ref\} className="pfs-dialog"/g, "le portail est un <dialog>"], [/<\/dialog>, document\.body\)/g, "il vise le corps"], [/d\.showModal\(\)/g, "ouvert en modal"], [/onCancel=/g, "Échap ferme"], [/<Blatt titel=[^>]*? unter="Aus dem Leitwerk" onZu=\{zu\}/g, "la feuille a sa croix"], [/<Knopf onClick=\{zu\}>Schließen<\/Knopf>/g, "et son bouton"]]) expect((stopp.match(re) || []).length, `StoppEmpfang.jsx : ${quoi}`).toBe(2);
     //  23.12.2026 (C2-ANTWORTEN) · la quatrième oreille, les réponses aux propositions du Zwilling (planspiel:fassung_antwort_1223) : même cadre plein écran,
     //  même <dialog> dans le corps, une seule feuille, fermable par la croix, « Schließen » ou « Abbrechen », et Échap, sauf pendant l'écriture.
     const antw = readFileSync(join(RACINE, "modules", "planspielFassung", "antwort", "AntwortEmpfang.jsx"), "utf8");
