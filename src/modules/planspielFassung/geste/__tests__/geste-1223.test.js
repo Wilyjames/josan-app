@@ -4,6 +4,8 @@ import { wahlLesen, ablageNehmen, vonDerSeite, ort, antwort, ABLAGE } from "../v
 import { uebersetzen, gleicheFunktion } from "../uebersetzen.js";
 import { fassungGesteAn, FASSUNG_GESTE_SCHALTER } from "../schalter.js";
 import { handFensterMelden, handFenster } from "../../../planspiel1215/host/plan1222/hand/fenster.js";
+import { handPlan, handAusfuehren, handZurueck } from "../../../planspiel1215/host/plan1222/hand/index.js";
+import { frage, frageHostSetzen, _frageZuruecksetzen } from "../../../../lib/frage.js";
 import { falscheWelt } from "../../../planspiel1215/host/plan1222/hand/__tests__/_falsch.js";
 
 const M = (mehr = {}) => ({ kanal: "josan-planspiel", v: 1, art: "uebernehmen", ruf: "r1", titel: "Weg A", grund: "Erster Weg", schichten: [], ...mehr });
@@ -94,5 +96,21 @@ describe("Vom Weg zum Schritt", () => {
     const x = welt([{ titel: titel(1), z: { 1: [["Berta Muster", "150"]] } }]), r = await uebersetzen(lies(M({ offen: [{ profil: "unterkunft", text: "Bett klären" }, { profil: "unterkunft", text: "Schlüssel" }] })), x.p);
     expect(r.aktionen).toHaveLength(1); expect(r.aktionen[0].werte).toMatchObject({ besitzerRolle: "unterkunft", titel: "Weg A: 2 Punkte klären" });
     x.p.fenster = () => null; expect((await uebersetzen(lies(M({ schichten: [S()] })), x.p)).nichtGelesen).toBeTruthy();
+  });
+});
+
+describe("Was die App unterwegs fragt, und was zurückgeht", () => {
+  it("die Feuille leiht sich die Frage der App und gibt sie zurück", async () => {
+    _frageZuruecksetzen(); const wer = [], app = frageHostSetzen((e) => { wer.push("app"); e.aufloesen(true); }), blatt = frageHostSetzen((e) => { wer.push("blatt"); e.aufloesen(true); });
+    await frage({}); blatt(); await frage({}); expect(wer).toEqual(["blatt", "app"]);
+    const b2 = frageHostSetzen((e) => { wer.push("b2"); e.aufloesen(true); }); app(); await frage({}); b2(); expect(wer.at(-1)).toBe("b2");
+    let still = true; frage({}).then(() => { still = false; }); await Promise.resolve(); expect(still).toBe(true); _frageZuruecksetzen();   // plus personne : la question attend, jamais un hôte parti
+  });
+  it("eine Aufgabe trägt das Profil, das sie gibt ; bleibt sie liegen, geht der Plan trotzdem zurück", async () => {
+    const x = falscheWelt(), akt = [{ id: "a", art: "plan.ersatz", werte: { weekTag: "KW52", block: 0, tag: 1, pi: 0, abwesender: "Anton Beispiel", ersatz: "Berta Muster", ersatzMaId: "m2" } }, { id: "b", art: "aufgabe.zuweisen", werte: { besitzerRolle: "fuhrpark", titel: "Reifen", deadline: "2027-01-08" } }];
+    const erg = await handAusfuehren(await handPlan(akt, { porten: x.p }), { ja: true, porten: x.p }); expect(erg.stand).toBe("ganz");
+    expect(x.ruf.find((r) => r[0] === "todoSpeichern")[1]).toMatchObject({ gesetztVon: "chefin", zugewiesenVon: "Dora Leitung" });
+    x.welt.kaputt.todoLoeschen = "Nur wer die Aufgabe gegeben hat, kann sie löschen"; const z = await handZurueck(erg, { porten: x.p });
+    expect(z.stand).toBe("teilweise"); expect(x.welt.zelle.abwesender).toBe("Anton Beispiel"); expect(z.schritte[1].grund).toContain("Rückgängig ging nicht");
   });
 });

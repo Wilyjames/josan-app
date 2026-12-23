@@ -12,6 +12,7 @@ import { ALTBAU_CSS } from "../../planspiel1215/host/plan1222/design/altbau.css.
 import { handStilSetzen } from "../../planspiel1215/host/plan1222/hand/stil.js";
 import HandUebernehmen from "../../planspiel1215/host/plan1222/hand/HandUebernehmen.jsx";
 import { echtePorten } from "../../planspiel1215/host/plan1222/hand/porten.js";
+import FrageHost from "../../../components/FrageHost.jsx";
 import { wahlLesen, ablageNehmen, vonDerSeite, antwort, KANAL, AN_MARKE } from "./vertrag.js";
 import { uebersetzen } from "./uebersetzen.js";
 
@@ -22,6 +23,10 @@ const CSS = `${PLAN_DESIGN_CSS.slice(0, PLAN_DESIGN_CSS.length - ALTBAU_CSS.leng
 .pfg-dialog::backdrop{background:rgb(4 12 20 / .72)}
 .pfg-dialog>.psd-wurzel{display:flex;flex:1 1 auto;min-width:0;max-height:inherit;background:transparent}
 .pfg-dialog .psd-blatt{flex:1 1 auto}
+.pfg-dialog [data-eingebettet]>:is(.psd-blatt-kopf,.psd-blatt-inhalt,.psd-blatt-fuss){padding-inline:0}
+.pfg-dialog [data-eingebettet]>.psd-blatt-kopf{padding-top:0}
+.pfg-dialog [data-eingebettet] .psd-blatt-titel{font-size:1.0625rem}
+.pfg-dialog [data-eingebettet]>.psd-blatt-fuss{position:sticky;bottom:0;z-index:1}
 .pfg-selbst{list-style:none;margin:0;padding:0}
 `;
 const zahl = (n) => (n === 1 ? "1 Schritt" : `${n} Schritte`);
@@ -45,7 +50,9 @@ export function GesteBlatt({ wahl, onStand, onZu, porten: gegeben = null }) {
   useEffect(() => { if (!wartet) return undefined; const t = setTimeout(() => { setDa(null); setNr((n) => n + 1); }, 1000); return () => clearTimeout(t); }, [wartet, nr]);
   const neu = () => { setDa(null); setNr((n) => n + 1); };
   // pendant l'exécution, Escape ne ferme pas : le résultat et son « Rückgängig » seraient perdus
-  const abbrechen = (e) => { e.preventDefault(); if (!ref.current || !ref.current.querySelector('[data-hand="liste"][aria-busy="true"]')) onZu(); };
+  const laeuft = () => !!ref.current && !!ref.current.querySelector('.frage-bg,[data-hand]:not([data-hand="liest"])[aria-busy="true"]');
+  const abbrechen = (e) => { e.preventDefault(); if (!laeuft()) onZu(); };
+  const zuGeste = () => { if (!laeuft()) onZu(); };
   // un pas laissé à la main : la page n'entend jamais « tout est fait »
   const fertig = (erg) => { const st = ["ganz", "teilweise", "nichts", "zurueck"].includes(erg.stand) ? erg.stand : "teilweise", n = da ? da.selbst.length : 0;
     onStand(st === "ganz" && n ? "teilweise" : st, st === "ganz" && n ? `Die App hat ihre Schritte gemacht. ${zahl(n)} ${n === 1 ? "bleibt" : "bleiben"} von Hand.` : erg.satz || ""); };
@@ -54,18 +61,20 @@ export function GesteBlatt({ wahl, onStand, onZu, porten: gegeben = null }) {
     <dialog ref={ref} className="pfg-dialog" aria-label={wahl.titel} onCancel={abbrechen} data-geste="">
       <style>{CSS}</style>
       <div className="psd-wurzel" data-nacht="">
-        <Blatt titel={wahl.titel} unter="Aus dem Planspiel" onZu={onZu} fuss={da && !da.aktionen.length ? zuKnopf : null}>
+        <Blatt titel={wahl.titel} unter="Aus dem Planspiel" onZu={zuGeste} fuss={da && !da.aktionen.length ? zuKnopf : null}>
           {wahl.grund ? <Teil titel="Warum"><p className="hd-neben">{wahl.grund}</p></Teil> : null}
           {!da || wartet ? <Laden>Der Stand der App wird gelesen …</Laden>
             : da.nichtGelesen ? <Fehler titel={da.nichtGelesen}><Gesten><Knopf onClick={neu}>Neu lesen</Knopf></Gesten></Fehler>
               : <>
-                {da.aktionen.length ? <HandUebernehmen key={nr} aktionen={da.aktionen} titel="Das macht die App nach deinem Ja" onFertig={fertig} onZu={onZu} porten={porten} eingebettet />
+                {da.aktionen.length ? <HandUebernehmen key={nr} aktionen={da.aktionen} titel="Das macht die App nach deinem Ja" onFertig={fertig} onZu={zuGeste} porten={porten} eingebettet />
                   : <p className="hd-satz" role="status">{da.selbst.length ? "Hier kann die App nichts von allein machen." : "Alles ist schon so eingetragen. Es gibt nichts zu tun."}</p>}
                 {da.selbst.length ? <Selbst liste={da.selbst} porten={porten} /> : null}
                 {da.planOffen ? <p className="hd-neben">Der Plan dieser Woche wird noch nicht gesendet: Erst müssen die Schritte von Hand fertig sein.</p> : null}
               </>}
         </Blatt>
       </div>
+      {/* la question de l'app (« Plan senden ? ») : posée ICI, sinon elle resterait derrière la feuille */}
+      <FrageHost />
     </dialog>, document.body);
 }
 

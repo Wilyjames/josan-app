@@ -129,7 +129,7 @@ export const aufgabe = { art: ART.aufgabe, titel: "Aufgabe zuweisen", bereich: "
   betroffen: (w, l, p) => [p.profilName(w.besitzerRolle)],
   zurueck: { moeglich: true, satz: "Rückgängig möglich: die Aufgabe wird gelöscht." },
   async tun(w, l, p) {
-    const r = await (await p.koordination()).todoSpeichern({ clientRequestId: p.ruf, besitzerRolle: w.besitzerRolle, titel: txt(w.titel), beschreibung: txt(w.beschreibung), prioritaet: w.prioritaet || "info", deadline: w.deadline ? new Date(w.deadline).toISOString() : null, quelle: "zugewiesen", zugewiesenVon: p.wer().name });
+    const r = await (await p.koordination()).todoSpeichern({ clientRequestId: p.ruf, besitzerRolle: w.besitzerRolle, titel: txt(w.titel), beschreibung: txt(w.beschreibung), prioritaet: w.prioritaet || "info", deadline: w.deadline ? new Date(w.deadline).toISOString() : null, quelle: "zugewiesen", zugewiesenVon: p.wer().name, gesetztVon: p.wer().drole });   // le PROFIL qui donne : lui seul peut la relire et la reprendre (aufgabePoseur)
     return { merk: r && r.id ? { id: r.id } : null, schluessel: ["state:koordination"] };
   },
   async rueck(w, m, p) { await (await p.koordination()).todoLoeschen(m.id, RUECK_GRUND, { rolle: p.wer().drole }); },
