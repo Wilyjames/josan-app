@@ -18,6 +18,8 @@ const NAMEN = {
   belegung: 'Belegung ohne Bett|Belegungen ohne Bett', ueberbelegt: 'überbelegtes Haus|überbelegte Häuser', zweibetten: 'Person mit zwei Betten|Personen mit zwei Betten', ohnebett: 'Person ohne Bett|Personen ohne Bett', ohnehaus: 'Person ohne Bett|Personen ohne Bett', zuordnung: 'Zuordnung|Zuordnungen', vertrag: 'Vertrag|Verträge',
   dokument: 'Dokument|Dokumente', abweichung: 'Abweichung|Abweichungen', mitteilung: 'Nachricht|Nachrichten', bestaetigung: 'offene Bestätigung|offene Bestätigungen', rechnung: 'Rechnung|Rechnungen', ergebnis: 'Baustelle|Baustellen', kosten: 'Kostenposten|Kostenposten',
   signal: 'Signal|Signale', stoerungen: 'Störung|Störungen', voraus: 'Warnung|Warnungen', ablauf: 'Ablauf|Abläufe', foto: 'Foto|Fotos', mietvertrag: 'Mietvertrag|Mietverträge',
+  aufgabe: 'Aufgabe|Aufgaben', ziel: 'Ziel|Ziele', dossier: 'Dossier|Dossiers', planungsfall: 'Planungsfall|Planungsfälle', sicherungsplan: 'Sicherungsplan|Sicherungspläne', bilanz: 'Wochenbilanz|Wochenbilanzen', dringend: 'dringende Nachricht|dringende Nachrichten', gruppe: 'Gruppennachricht|Gruppennachrichten',
+  erfassen: 'Hinweis, was noch fehlt|Hinweise, was noch fehlt', josan: 'Vorbereitung von Josan|Vorbereitungen von Josan', note: 'Note|Noten', stellungnahme: 'Stellungnahme|Stellungnahmen', lnanfrage: 'LN-Anfrage|LN-Anfragen', 'kosten-gruppe': 'Kostenposten|Kostenposten',
 }
 const wort = (o, h) => NAMEN[h + '|' + vorsilbe(o)] || NAMEN[vorsilbe(o)] || 'Eintrag|Einträge'
 const reihe = (l) => (l.length < 2 ? l.join('') : `${l.slice(0, -1).join(', ')} und ${l.at(-1)}`)
