@@ -18,10 +18,6 @@ import { fnCode, preisVon } from "../projekte/logic.js";
 import { lnVorhanden } from "../ln/logic.js";
 import { isRegStorno, istGutschrift } from "../../lib/geld.js";
 import { anrsDerZeile } from "../../lib/bugs947/wochenGeld.js";
-import { schalterAn } from "../../data/backendFlag.js";
-
-export const BAUSTELLE_KARTE_SCHALTER = "baustelle:karte_1223";
-export const baustelleKarteAn = () => { try { return schalterAn(BAUSTELLE_KARTE_SCHALTER) === true; } catch { return false; } };
 
 const TEAM = new Set([LUECKE.PERSONAL.code, LUECKE.NAME_ZUR_FUNKTION.code, LUECKE.SOLL.code]);
 const DISPO = "Disposition", PROJEKT = "Projektmanagement", PROJEKTIERUNG = "Projektierung", LN = "LN-Management";
