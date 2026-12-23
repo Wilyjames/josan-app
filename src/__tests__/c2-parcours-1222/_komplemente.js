@@ -272,6 +272,8 @@ export const A6_APP = Object.freeze([
   Object.freeze(["ssName=\"r\">{o.ohne>0&&!(o.lohn>0)?tt(\"nicht berechenbar — Lohn fehlt\"):<>{euro(s)} → {euro(s*(1+(+F.margeZiel||0)/100))}{o.ohne>0&&<small className=\"muted\" style={{display:\"block\"}}>{tt(\"Lohn fehlt für\")} {stunden(o.ohne)}</small>}</>}</td></tr>)", "ssName=\"r\">{euro(s)} → {euro(s*(1+(+F.margeZiel||0)/100))}</td></tr>)"]),
   Object.freeze(["de\")}</th><th className=\"r\">{tt(\"Eingegangen\")}</th><th className=\"r\">{tt(\"Ant", "de\")}</th><th className=\"r\">{tt(\"Einnahmen\")}</th><th className=\"r\">{tt(\"Ant"]),
   Object.freeze(["onatlich\"):anzeigeTag(a.datum)}</span>", "onatlich\"):a.datum}</span>"]),
+  Object.freeze(["selM:selW}.csv`,\"\\uFEFF\"+csvDeutsch(out),\"text/csv\")", "selM:selW}.csv`,\"\\uFEFF\"+out,\"text/csv\")"]),
+  Object.freeze(["const csv=()=>{const esc=(x)=>'\"'+String(x??\"\").replace(/^(?=[=+@])/,\"'\").replace(", "const csv=()=>{const esc=(x)=>'\"'+String(x??\"\").replace("]),
 ]);
 /** La PREMIÈRE écriture de deux mots (lot 1), réécrite au lot 3 : seulement dans les commits d'avant. */
 const A6_ERST = Object.freeze([
