@@ -14,6 +14,7 @@ import { schichtZeit } from "./schichtZeit1223.js";
 import { txt, liste, istObj, isoTag, namenRegel, baustellenIndex } from "../_innen.js";
 import { kwGrenzen, kwVon } from "../kw.js";
 import { lnStand } from "./lnStand.js";
+import { fahrtRegel } from "./fahrtRegel1223.js";
 import { adresseBauen, linkAdresse } from "../../../../../lib/navigation/adresse.js";
 
 export const NG = "nicht gelesen";
@@ -60,7 +61,8 @@ export function einsatzModell(q0 = {}, { profil = null, uhr = null, heute: h0 = 
   const darf = (v) => Array.isArray(rechte) && rechte.includes(v);
   const arr = (k) => (Array.isArray(q[k]) ? q[k].filter(istObj) : null);
   const W = arr("weeks"), woche = W ? W.find((w) => { const m = isoTag(w.monday); return !!m && m >= g.von && m <= g.bis; }) || null : null;
-  const FZ = arr("fahrzeuge"), ZU = arr("zuordnungen"), FG = arr("fahrgemeinschaften"), VS = arr("vorschlaege"), UN = arr("unterkuenfte"), SP = arr("sperren"), TA = arr("tankanfragen"), MAT = arr("material");
+  const FZ = arr("fahrzeuge"), ZU = arr("zuordnungen"), FG = arr("fahrgemeinschaften"), VS = arr("vorschlaege"), UN = arr("unterkuenfte"), SP = arr("sperren"), TA = arr("tankanfragen"), MAT = arr("material"), NW = arr("nachweise"), nwOffen = q.nachweise === null;
+  const nwVon = new Map(liste(NW).map((x) => [`${isoTag(x.montag)}|${x.bi}|${isoTag(x.datum)}|${txt(x.ma)}`, x.st])), fahrtVon = fahrtRegel(q), HAND_OFFEN = q.fahrten === null;
   const LN = istObj(q.lnState) ? q.lnState : null;
   const N = namenRegel(profil, { selbst, mitarbeiter: q.mitarbeiter });
   const bauId = baustellenIndex(q.baustellen);
@@ -143,7 +145,7 @@ export function einsatzModell(q0 = {}, { profil = null, uhr = null, heute: h0 = 
       const von = m ? `${m[1].padStart(2, "0")}:${m[2]}` : null, bis = m && m[3] ? `${m[3].padStart(2, "0")}:${m[4]}` : null;
       const netto = istObj(q.nettoJeSchicht) && q.nettoJeSchicht[`${bi}-${d}`] > 0 ? r1(q.nettoJeSchicht[`${bi}-${d}`] / 60) : null;
       const leute = [], zeit = schichtZeit({ datum, von, bis, heute, uhr });
-      for (const e of E) { const p = person(wer(e.maId, e.name), e.name); if (!leute.some((x) => x.id === p.id)) leute.push({ id: p.id, maId: p.maId, bestaetigt: e.bestaetigt, durch: e.durch, frei: typeof e.frei === "boolean" ? e.frei : null, abwesend: !!p.maId && abwesend.has(`${p.maId}|${datum}`), funktion: txt(e.funktion) || null }); }
+      for (const e of E) { const p = person(wer(e.maId, e.name), e.name); if (!leute.some((x) => x.id === p.id)) leute.push({ id: p.id, maId: p.maId, bestaetigt: e.bestaetigt, durch: e.durch, frei: typeof e.frei === "boolean" ? e.frei : null, abwesend: !!p.maId && abwesend.has(`${p.maId}|${datum}`), gilt: p.maId ? nwVon.get(`${montag}|${bi}|${datum}|${p.maId}`) || null : null, funktion: txt(e.funktion) || null }); }
       const soll = istObj(q.soll) && Number(q.soll[`${bi}-${d}`]) > 0 ? Number(q.soll[`${bi}-${d}`]) : null;
       const fl = istObj(q.fehlen) && Array.isArray(q.fehlen[`${bi}-${d}`]) ? q.fehlen[`${bi}-${d}`] : null, fehlt = fl ? fl.reduce((a, x) => a + x.fehlt, 0) : Math.max(0, (soll || 0) - leute.length), fehltWas = fl && fl.length ? fl.map((x) => `${x.fehlt} × ${x.funktion}`).join(", ") : null;
       const s = { id, art: "schicht", titel: name, kasten: bi, tag: d, datum, baustelle: voie.id, spur, von, bis, nacht: spur ? spur === "Nacht" : !!(von && (von >= "18:00" || von < "04:00")),
@@ -154,6 +156,7 @@ export function einsatzModell(q0 = {}, { profil = null, uhr = null, heute: h0 = 
       const ein = istObj(day.z) && istObj(day.z.einweisung) ? day.z.einweisung : null;
       s.einweisung = ein && (ein.pflicht === true || txt(ein.status)) ? txt(ein.status) || "fehlt" : null;
       s.material = MAT ? MAT.filter((x) => isoTag(x.datum) === datum && Number(x.kasten) === bi) : null;
+      s.matStand = istObj(q.materialStand) ? liste(q.materialStand[`${bi}-${d}`]) : [];   // le Stand écrit au Wochenplan (_w1.js#materialDerSchicht)
       s.identitaet = (istObj(q.identitaet) && q.identitaet[`${bi}-${d}`]) || null;   // concept 5.4 : une copie dit son origine, deux projets possibles se disent
       s.tank = TA ? TA.filter((x) => isoTag(x.datum) === datum && leute.some((l) => l.maId && l.maId === txt(x.ma))) : null;
       for (const l of leute) {
@@ -201,6 +204,10 @@ export function einsatzModell(q0 = {}, { profil = null, uhr = null, heute: h0 = 
     }
     const weg = s.leute.filter((l) => l.abwesend);
     if (weg.length && !s.vergangen) befund(s, "abwesend", "blockiert", weg.length === 1 ? `${nameVon(weg[0].id)} ist abwesend` : `${weg.length} Personen sind abwesend`, "Eingeteilt, aber für diesen Tag als abwesend eingetragen.", "einsatzleiter", s.datum, s.von, std(s, weg.length), [kasten("Ersatz einteilen")]);
+    const zu = s.leute.filter((l) => l.gilt === "ungueltig" && !l.abwesend);
+    if (zu.length && !s.vergangen) befund(s, "gilt", "blockiert", zu.length === 1 ? `Nachweis von ${nameVon(zu[0].id)} gilt nicht` : `Nachweise von ${zu.length} Personen gelten nicht`, "An diesem Tag lässt die App die Person nicht einplanen: ein nötiger Nachweis ist abgelaufen, ungeprüft oder fehlt.", "verwaltung", s.datum, s.von, std(s, zu.length), [kasten("Ersatz einteilen"), geste("Nachweis erneuern", "dokumente", schirm("dokumente"), "verwaltung")]);
+    const matOffen = s.matStand.filter((m) => m.offen);
+    if (matOffen.length && !s.vergangen) befund(s, "material", "offen", `Material nicht bereit: ${matOffen.map((m) => m.name).join(", ")}`, `Im Wochenplan steht: ${matOffen.map((m) => `${m.name} (${m.status})`).join(", ")}.`, "material", s.datum, s.von, null, [geste("Material klären", "material", schirm("material"), "material")]);
     if (/problem/i.test(s.status)) befund(s, "problem", "blockiert", "Problem gemeldet", "Die Schicht steht im Wochenplan auf „Problem“.", "einsatzleiter", s.datum, s.von, std(s, n), [kasten("Problem im Plan klären")]);
     const unb = s.leute.filter((l) => l.bestaetigt === false && !l.abwesend);
     if (unb.length && !s.vergangen) befund(s, "unbestaetigt", "offen", `${zahlWort(unb.length, "Zusage fehlt", "Zusagen fehlen")}`, `Noch keine Antwort von ${unb.map((l) => nameVon(l.id)).join(", ")}.`, "einsatzleiter", s.datum, s.von, std(s, unb.length), [geste("Bestätigung nachfassen", "unbest", schirm("unbest"), "einsatzleiter")]);
@@ -283,15 +290,17 @@ export function einsatzModell(q0 = {}, { profil = null, uhr = null, heute: h0 = 
     const F = s.fahrzeuge.map((x) => fahrzeuge.get(x.slice(9)));
     const sperre = F.find((f) => (f.befunde || []).some((b) => b.schwere === "blockiert"));
     const imBett = s.leute.filter((l) => l.maId && bettAm.has(`${l.maId}|${s.datum}`)).length;
+    const nichtDa = s.leute.filter((l) => l.maId && !l.abwesend), ohneF = nichtDa.filter((l) => !fahrtVon(l.maId, s.datum)), autoF = nichtDa.filter((l) => fahrtVon(l.maId, s.datum) === "auto").length, zuN = s.leute.filter((l) => l.gilt === "ungueltig" && !l.abwesend).length, unklarN = s.leute.some((l) => l.gilt === "unklar"), matZu = s.matStand.filter((m) => m.offen);
     const lager = liste(s.material).filter((x) => txt(x.artikel)).length, matN = liste(s.material).length;
     const tankOffen = liste(s.tank).filter((x) => /offen|eingereicht|angefragt|neu/i.test(txt(x.status))).length;
     const x = [
-      ["person", "Person einsatzbereit", "verwaltung", ...(!n ? niemand : !SP ? ["ng", NG] : weg ? ["fehlt", `${weg} von ${n} abwesend`] : ["ja", "niemand abwesend"])],
+      ["person", "Person einsatzbereit", "verwaltung", ...(!n ? niemand : !SP ? ["ng", NG] : weg || (zuN && !s.vergangen) ? ["fehlt", [weg && `${weg} von ${n} abwesend`, zuN && !s.vergangen && `bei ${zuN} von ${n} gilt ein Nachweis nicht`].filter(Boolean).join(", ")] : (nwOffen || unklarN) && !s.vergangen ? ["ng", `niemand abwesend, Nachweise der Personen ${NG}`] : ["ja", NW && !s.vergangen ? "niemand abwesend, Nachweise gültig" : "niemand abwesend"])],
       ["einweisung", "Eingewiesen", "qm", ...(!s.einweisung ? ["kein", "keine Einweisung vorgeschrieben"] : [EINGEWIESEN.has(s.einweisung) ? "ja" : "offen", EINWEISUNG_TEXT[s.einweisung] || "vorgeschrieben, Stand fehlt"])],
       ["fahrzeug", "Fahrzeug und Fahrer", "fuhrpark", ...(!FZ || !ZU ? ["ng", NG] : !n ? niemand : sperre ? ["fehlt", `${sperre.titel}: ${sperre.tuevVorbei ? "TÜV abgelaufen" : "steht nicht bereit"}`] : F.length ? ["ja", F.map((f) => f.titel).join(", ")] : ["kein", "kein Fahrzeug zugeordnet"])],
-      ["fahrt", "Fahrt", "fahrgemeinschaft", ...(!FG ? ["ng", NG] : !n ? niemand : s.fahrt.some((f) => f.offen) ? ["offen", "Vorschlag nicht entschieden"] : s.fahrt.length ? ["ja", `Fahrgemeinschaft mit ${zahlWort(Math.max(...s.fahrt.map((f) => f.personen)), "Person", "Personen")}`] : ["kein", "keine Fahrgemeinschaft eingetragen"])],
+      ["fahrt", "Fahrt", "fahrgemeinschaft", ...(!FG ? ["ng", NG] : !n ? niemand : s.fahrt.some((f) => f.offen) ? ["offen", `Vorschlag nicht entschieden${ohneF.length ? `, ${ohneF.length} von ${nichtDa.length} ohne eingetragene Fahrt` : ""}`] : !nichtDa.length ? ["kein", "keine Fahrt eingetragen"] : !ohneF.length ? ["ja", [nichtDa.length - autoF && `${zahlWort(nichtDa.length - autoF, "Person", "Personen")} mit eingetragener Fahrt`, autoF && `${zahlWort(autoF, "Person", "Personen")} mit Auto`].filter(Boolean).join(", ")]
+        : HAND_OFFEN ? ["ng", `${NG}: von Hand eingetragene Fahrten`] : ["kein", ohneF.length === nichtDa.length ? "keine Fahrt eingetragen" : `${ohneF.length} von ${nichtDa.length} ohne eingetragene Fahrt`])],
       ["unterkunft", "Unterkunft", "unterkunft", ...(!UN ? ["ng", NG] : !n ? niemand : imBett === n ? ["ja", `${zahlWort(imBett, "Bett", "Betten")} belegt`] : imBett ? ["kein", `${imBett} von ${n} mit Bett`] : ["kein", "keine Unterkunft eingetragen"])],
-      ["material", "Material", "material", ...(s.material == null ? ["ng", NG] : !matN ? ["kein", "kein Material eingetragen"] : lager === matN ? ["ja", `${zahlWort(matN, "Artikel", "Artikel")} aus dem Lager`] : ["offen", `${matN - lager} von ${matN} ohne Lagerartikel`])],
+      ["material", "Material", "material", ...(matZu.length && !s.vergangen ? ["offen", `${matZu.map((m) => `${m.name} (${m.status})`).join(", ")}`] : s.material == null ? ["ng", NG] : !matN ? ["kein", "kein Material eingetragen"] : lager === matN ? ["ja", `${zahlWort(matN, "Artikel", "Artikel")} aus dem Lager`] : ["offen", `${matN - lager} von ${matN} ohne Lagerartikel`])],
       ["kraftstoff", "Kraftstoff", "kraftstoff", ...(s.tank == null ? ["ng", NG] : tankOffen ? ["offen", zahlWort(tankOffen, "Tankanfrage offen", "Tankanfragen offen")] : liste(s.tank).length ? ["ja", "Tankanfrage beantwortet"] : ["kein", "keine Tankanfrage"])],
       ["system", "System", "master", ...(typeof q.diagnose !== "number" ? ["ng", `${NG}: das sehen nur Geschäftsführung und Administrator`] : q.diagnose ? ["offen", zahlWort(q.diagnose, "wiederholter Fehler in 14 Tagen", "wiederholte Fehler in 14 Tagen")] : ["ja", "keine wiederholten Fehler in 14 Tagen"])],
     ];
@@ -333,7 +342,7 @@ export function einsatzModell(q0 = {}, { profil = null, uhr = null, heute: h0 = 
     gelesen: !!W, woche: !!woche, baustellen: [...voies.values()], schichten,
     personen: [...personen.values()], fahrzeuge: FZ ? [...fahrzeuge.values()] : null, haeuser: UN ? [...haeuser.values()] : null,
     befunde, kette, ohneDauer, zahl: { schichten: zaehlt.length, blockiert: zaehlt.filter((s) => s.zustand === "blockiert").length, bereit: zaehlt.filter((s) => s.zustand === "bereit").length },
-    nichtGelesen: [[W, "Wochenplan"], [Array.isArray(q.mitarbeiter), "Mitarbeiter"], [SP, "Abwesenheiten"], [q.bestaetigungGelesen, "Zusagen"], [q.durchfuehrungGelesen, "Durchführung"], [LN, "Leistungsnachweise"], [FZ && ZU, "Fahrzeuge"], [FG, "Fahrgemeinschaften"], [UN, "Unterkünfte"], [TA, "Tankanfragen"], [MAT, "Material"], [!schichten.some((s) => s.vergangen && s.leute.some((l) => l.frei === null)), "Freigabe der Zeiten"], [istObj(q.abruf), "Abrufe beim Auftrag"]].filter(([v]) => !v).map(([, t]) => t),
+    nichtGelesen: [[W, "Wochenplan"], [Array.isArray(q.mitarbeiter), "Mitarbeiter"], [SP, "Abwesenheiten"], [!nwOffen, "Nachweise der Mitarbeiter"], [q.bestaetigungGelesen, "Zusagen"], [q.durchfuehrungGelesen, "Durchführung"], [LN, "Leistungsnachweise"], [FZ && ZU, "Fahrzeuge"], [FG, "Fahrgemeinschaften"], [UN, "Unterkünfte"], [TA, "Tankanfragen"], [MAT, "Material"], [!schichten.some((s) => s.vergangen && s.leute.some((l) => l.frei === null)), "Freigabe der Zeiten"], [istObj(q.abruf), "Abrufe beim Auftrag"]].filter(([v]) => !v).map(([, t]) => t),
     planPfad: planPfad(null), planGeste: geste("Wochenplan öffnen", "plan", planPfad(null), "einsatzleiter"),
   };
   // les gestes des objets sans problème : ce que leur état permet encore
@@ -407,13 +416,14 @@ export function ficheVon(M, id) {
     const ja = ss.filter((s) => eig(s).durch === "ja").length, alt = ss.filter((s) => s.vergangen);
     getan = !alt.length ? ["noch keine Schicht vorbei"] : alt.some((s) => eig(s).durch === NG) ? [`Durchführung: ${NG}`] : [`${ja} von ${zahlWort(alt.length, "vergangenen Schicht", "vergangenen Schichten")} durchgeführt`];
     beweis = !alt.length ? ["noch keiner nötig"] : alt.map((s) => `${tag(s.tag).kurz}: Leistungsnachweis ${s.ln === NG ? NG : s.ln ? LN_TEXT[s.ln] || s.ln : "fehlt"}`);
+    const zu = ss.filter((s) => !s.vergangen && !weg.includes(s) && s.leute.some((l) => l.id === o.id && l.gilt === "ungueltig"));
     if (o.abwesend.length) geplant.push(`Abwesend: ${[...o.abwesend].sort().map((i) => `${tag(i).kurz} ${tag(i).datumText}`).join(", ")}`);
-    fehlt = [...weg.map((s) => `Ersatz am ${tag(s.tag).datumText}: ${s.titel}`), ...unb.map((s) => `Zusage für ${tag(s.tag).datumText}: ${s.titel}`)];
-    zustand = weg.length ? "blockiert" : unb.length ? "offen" : "bereit"; zustandText = weg.length ? "eingeteilt, aber abwesend" : unb.length ? "Zusage fehlt" : ss.length ? "eingeteilt" : o.abwesend.length ? "abwesend" : "frei";
+    fehlt = [...weg.map((s) => `Ersatz am ${tag(s.tag).datumText}: ${s.titel}`), ...(zu.length ? [`Gültiger Nachweis für ${zu.map((s) => tag(s.tag).datumText).join(", ")}`] : []), ...unb.map((s) => `Zusage für ${tag(s.tag).datumText}: ${s.titel}`)];
+    zustand = weg.length || zu.length ? "blockiert" : unb.length ? "offen" : "bereit"; zustandText = weg.length ? "eingeteilt, aber abwesend" : zu.length ? "Nachweis gilt nicht" : unb.length ? "Zusage fehlt" : ss.length ? "eingeteilt" : o.abwesend.length ? "abwesend" : "frei";
     links = [...o.schichten, o.fahrzeug, o.haus].filter(Boolean).map(L);
     innen = o.maId ? { ziel: `mitarbeiter:${o.maId}`, titel: "Mitarbeiter von innen ansehen" } : null;
-    const eigene = M.befunde.filter((b) => (b.art === "abwesend" && weg.some((s) => s.id === b.objekt)) || (b.art === "unbestaetigt" && unb.some((s) => s.id === b.objekt)));
-    return fertig(eigene.map((b) => ({ ...b, stunden: S.get(b.objekt).netto ?? NG, titel: b.art === "abwesend" ? `Ersatz am ${tag(S.get(b.objekt).tag).datumText}` : `Zusage für ${tag(S.get(b.objekt).tag).datumText}`, ursache: b.art === "abwesend" ? b.ursache : "Noch keine Antwort auf den Plan.", gesten: [] })), o.gesten);
+    const eigene = M.befunde.filter((b) => (b.art === "gilt" && zu.some((s) => s.id === b.objekt)) || (b.art === "abwesend" && weg.some((s) => s.id === b.objekt)) || (b.art === "unbestaetigt" && unb.some((s) => s.id === b.objekt)));
+    return fertig(eigene.map((b) => ({ ...b, stunden: S.get(b.objekt).netto ?? NG, titel: b.art === "gilt" ? `Nachweis gilt nicht am ${tag(S.get(b.objekt).tag).datumText}` : b.art === "abwesend" ? `Ersatz am ${tag(S.get(b.objekt).tag).datumText}` : `Zusage für ${tag(S.get(b.objekt).tag).datumText}`, ursache: b.art === "abwesend" || b.art === "gilt" ? b.ursache : "Noch keine Antwort auf den Plan.", gesten: [] })), o.gesten);
   } else if (o.art === "fahrzeug") {
     unter = o.typ || "Fahrzeug";
     geplant = o.schichten.length ? o.schichten.map((x) => S.get(x)).map((s) => `${kurz(s)}: ${s.titel}`) : ["für keine Schicht dieser Woche vorgesehen"];

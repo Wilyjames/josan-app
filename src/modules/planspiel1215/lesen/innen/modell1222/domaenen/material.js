@@ -118,6 +118,14 @@ function seitWann(ausgaben, m) {
 /** « A-t-on répondu à cette remise ? » (logic.js#uebergabeUnbeantwortet). */
 const unbeantwortet = (b) => b.typ === "ausgabe" && b.uebergabeArt === "depot" && !b.empfangBestaetigt && !b.annahme && !b.storniert && !b.fehlgeschlagen;
 
+/** Ce que le profil n'a pas le droit de lire se dit dans la pièce vide et en haut : « Hier wartet nichts » serait faux (C4-ABNAHME-3, M4b). */
+function verdeckt(M, { lager, psa }) {
+  if (lager && psa) return M;
+  const zu = lager ? PSA : "Lager", da = lager ? "Im Lager" : "Bei PSA und Kleidung", NUR = ["beschaffen", "lager"], leer = !M.objekte.some((o) => o.zustand === "blockiert" || o.zustand === "offen");
+  return { ...M, antwort: lager ? M.antwort : leer ? `${zu}: für dein Profil nicht sichtbar. ${da} ist nichts offen` : `${M.antwort}. ${zu}: für dein Profil nicht sichtbar`,
+    achse: { ...M.achse, stufen: M.achse.stufen.map((s) => (s.leer && NUR.includes(s.id) && !/nicht gelesen/.test(s.leer) ? { ...s, leer: `${zu}: für dein Profil nicht sichtbar. ${da}: ${s.id === "lager" ? "nichts bereit" : "nichts nachzubestellen"}.` } : s)) } };
+}
+
 export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, profil = null, selbst = null, alt = null } = {}) {
   if (!darfDomaene(rechte, ANSICHTEN)) return ohneRecht(DOMAENE, FRAGE);
   const L = leser(gelesen), tag = tagAus(heute), g = woche(kw, heute);
@@ -338,5 +346,5 @@ export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, p
   }
   if (ohneStunden) L.fehlt("Ende der Schichten (Stunden)");
   const heutig = alt || lesenInnenMaterial(L.q, { profil, heute, kw, rechte, selbst });
-  return gebaeude({ domaene: DOMAENE, frage: FRAGE, kw: g ? g.kw : null, objekte: mitBestand(ordnen(objekte), heutig, { raeume: RAEUME, gleich: GLEICH }), nichtGelesen: L.nichtGelesen }, { plan: PLAN, alt: heutig, nur: lager ? null : ["beschaffen", "lager"] });
+  return verdeckt(gebaeude({ domaene: DOMAENE, frage: FRAGE, kw: g ? g.kw : null, objekte: mitBestand(ordnen(objekte), heutig, { raeume: RAEUME, gleich: GLEICH }), nichtGelesen: L.nichtGelesen }, { plan: PLAN, alt: heutig, nur: lager ? null : ["beschaffen", "lager"] }), { lager, psa });
 }

@@ -38,18 +38,19 @@ export function atemNeu(ms = 12) {
 /**
  * Lit les sources de `domaene` une fois. → { lies(ziel, { kw }) } : le même résultat que innenLesen({ domaene, ziel }, …).
  * `merk` : la mémoire du passage (host/leseMerk1223.js), partagée avec « bau » ; sans elle, tout est relu.
+ * `uhr` (HH:MM, Berlin) et `jetzt` (() => ISO) : l'heure de la lecture du passage ; sans elles, celle de la machine, comme l'hôte.
  * @param {string} domaene 'baustelle' | 'mitarbeiter'
  */
-export async function innenViele(domaene, { profil = null, heute = null, q = null, quellen = null, an = schalterAn, merk = null } = {}) {
+export async function innenViele(domaene, { profil = null, heute = null, q = null, quellen = null, an = schalterAn, merk = null, uhr, jetzt } = {}) {
   if (!VIELE_DOMAENEN.includes(domaene)) throw new Error('innenViele: ' + domaene)
   if (!I.innenDomaeneAn(domaene, an)) return { lies: async () => ({ art: 'aus', domaene }) }
-  const mod = await I.INNEN_MODULE[domaene](), f = mod[Object.keys(mod).find((k) => /^lesenInnen/.test(k))]
+  const am = jetzt ? { jetzt } : {}, mod = await I.INNEN_MODULE[domaene](), f = mod[Object.keys(mod).find((k) => /^lesenInnen/.test(k))]
   const rechte = ansichtenVon(profil) || [], basis = quellen || I.innenQuellen(q || {}, { an })
   const qq = innenSignaleQuellen(domaene, await innenHalten(domaene, async () => innenBauMaterial1220(domaene,
-    await innenListenBaustelle(domaene, await innenListenQuellen(domaene, await innenQuellenJe(domaene, basis, { mod, rechte, an, profil }), { rechte, an }), { rechte, an }), { an }),
+    await innenListenBaustelle(domaene, await innenListenQuellen(domaene, await innenQuellenJe(domaene, basis, { mod, rechte, an, profil, ...am }), { rechte, an, ...am }), { rechte, an, ...am }), { an }),
   { basis, rechte, profil, heute, an }), { an, codes: mod.SIGNALE })
   const mitModell = innenModellAn(an)
-  const [w1, gelesen] = mitModell ? await Promise.all([W1_MODELLE[domaene](), innenW1Quellen(domaene, qq, { rechte, profil, an, ...(merk ? { lesen: merk.w1 } : {}) }).then((b) => planStandQuellen(domaene, b, { rechte, an, ...(merk ? { lesen: merk.plan } : {}) }))]) : [null, null]
+  const [w1, gelesen] = mitModell ? await Promise.all([W1_MODELLE[domaene](), innenW1Quellen(domaene, qq, { rechte, profil, an, ...am, ...(merk ? { lesen: merk.w1 } : {}) }).then((b) => planStandQuellen(domaene, b, { rechte, an, ...(merk ? { lesen: merk.plan } : {}) }))]) : [null, null]
   const namen = namenNachRecht(profil, { an }) ?? PLANSPIEL_PROFILE.includes(profil)
   async function lies(ziel, { kw = null } = {}) {
     const e = { art: 'innen', domaene, leser: null, anker: null, filter: null, ziel, hinweis: null }
@@ -57,12 +58,12 @@ export async function innenViele(domaene, { profil = null, heute = null, q = nul
     let modell = innenSignaleSektion(domaene, innenStempel(f(qq, opt), qq), qq, { an, ma: opt.ma })
     modell = innenGrundDazu(domaene, await innenReal1220(domaene, ziel, modell, qq, { an, rechte, profil, heute, kw }), qq, { an })
     if (w1 && modell && modell.verweigert !== true) {
-      try { const M = w1.modell({ gelesen, alt: modell, heute, kw, rechte, profil, selbst: null, ziel }); if (!M.verweigert) modell = { ...modell, modell1222: M } } catch { /* l'intérieur d'hier, comme l'hôte */ }
+      try { const M = w1.modell({ gelesen, alt: modell, heute, ...(uhr === undefined ? {} : { uhr }), kw, rechte, profil, selbst: null, ziel }); if (!M.verweigert) modell = { ...modell, modell1222: M } } catch { /* l'intérieur d'hier, comme l'hôte */ }
     }
     modell = tagesberichteDazu(domaene, belegeDazu(domaene, modell, qq, { an, ziel }), qq, { an, rechte })
     if (!modell || typeof modell !== 'object') return { art: 'fehler', domaene }
     if (modell.verweigert !== true && mitModell) {
-      try { modell = await modell1222Fertig(e, modell, basis, { profil, heute, kw, rechte, an, selbst: null, offen: (d) => I.innenDomaeneAn(d, an), stadt: q }) } catch { /* idem */ }
+      try { modell = await modell1222Fertig(e, modell, basis, { profil, heute, kw, rechte, an, selbst: null, ...am, offen: (d) => I.innenDomaeneAn(d, an), stadt: q }) } catch { /* idem */ }
     }
     return { art: modell.verweigert === true ? 'verweigert' : 'innen', domaene, anker: null, filter: null, ziel, hinweis: null, modell: hinweiseImHaus(modell) }
   }
