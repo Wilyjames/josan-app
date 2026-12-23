@@ -13,6 +13,7 @@ import { berlinTeile, plusTage } from "../../../../v2/kern/zeit.js";
 import { funktionText } from "../../../../v2/ansicht/szenarienEcht/modell.js";
 import { euro } from "../../../../../lib/format.js";
 import { FIKTIV, dauerVon, nameVon, tagText } from "../../wennEinsModell1222.js";
+import { BUCHSTABEN } from "../../wennEinsOptionen1222.js";
 
 export const OHNE_ARBEIT = "Arbeitskosten sind nicht enthalten.";
 /** Ce qu'on peut supposer soi-même quand l'app n'a pas le prix : [clé, mot, unité]. Rien n'est enregistré. */
@@ -121,7 +122,8 @@ export function empfehlen(optionen, kosten) {
   if (!voll.length) return { optionen: L, grund: "Beim Preis nicht verglichen: bei jeder gleich guten Möglichkeit fehlt ein Betrag." };
   const beste = voll.reduce((m, o) => { const d = ct(k(o).summe) - ct(k(m).summe); return d < 0 || (d === 0 && (o.k.geaendert < m.k.geaendert || (o.k.geaendert === m.k.geaendert && o === alt))) ? o : m; }, voll[0]);
   const offen = T.length - voll.length, gleich = voll.length > 1 && voll.every((o) => ct(k(o).summe) === ct(k(beste).summe));
-  const grund = [voll.length < 2 ? "Bei gleichen Stunden empfohlen, weil nur hier alle Mehrkosten bekannt sind." : gleich ? "Gleiche Stunden, gleiche Mehrkosten." : "Bei gleichen Stunden empfohlen, weil die Mehrkosten am niedrigsten sind.",
+  const wer = `${BUCHSTABEN[L.indexOf(beste)] || ""}${beste.wer ? ` (${beste.wer})` : ""}`.trim() || beste.name;   // la phrase reste vraie sous l'option touchée
+  const grund = [voll.length < 2 ? `Bei gleichen Stunden ist ${wer} empfohlen, weil nur dort alle Mehrkosten bekannt sind.` : gleich ? "Gleiche Stunden, gleiche Mehrkosten." : `Bei gleichen Stunden ist ${wer} empfohlen, weil dort die Mehrkosten am niedrigsten sind.`,
     offen ? `${offen === 1 ? "Eine Möglichkeit ist" : `${offen} Möglichkeiten sind`} beim Preis nicht verglichen: dort fehlt ein Betrag.` : ""].filter(Boolean).join(" ");
   return { optionen: L.map((o) => ({ ...o, empfohlen: o === beste })), grund };
 }

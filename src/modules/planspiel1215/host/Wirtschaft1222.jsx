@@ -143,7 +143,7 @@ function Gesamt({ g }) {
     <Zahl wort="Kosten" n={g.kosten} grund={g.kostenUnvollstaendig ? "nicht vollständig" : NG} klein={g.kostenUnvollstaendig ? `bei ${mehrzahl(g.kostenUnvollstaendig, "Baustelle", "Baustellen")} fehlen Kosten, bekannt: ${euro(g.kostenBekannt)}` : null} />
     <Zahl wort="Erlös" n={g.erloes} klein={g.erloes != null ? BASIS[g.basis] : null} />
     <Zahl wort="Ergebnis" n={g.ergebnis} grund="nicht berechenbar" />
-    <div className="pwi-zahl"><span>Defizit</span><b>{g.defizit} bestätigt</b><small>{g.vermutet} vermutet, {g.unbekannt} unbekannt</small></div>
+    <div className="pwi-zahl"><span>Baustellen im Defizit</span><b>{g.defizit} bestätigt</b>{g.defizit ? <small data-wirt-defizit>{g.defizitNamen.slice(0, 5).join(", ")}{g.defizit > 5 ? ` und ${g.defizit - 5} weitere` : ""}</small> : null}<small>{g.vermutet} vermutet, {g.unbekannt} unbekannt</small></div>
   </div>;
 }
 

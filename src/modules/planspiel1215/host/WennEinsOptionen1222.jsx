@@ -10,8 +10,17 @@ import { stadtMarkenEins } from "./wennEins1222.js";
 import { stundenText } from "../../v2/kern/zeit.js";
 import { wirtschaftAn } from "./wirtschaft1222.js";   // WIRTSCHAFT P1 (compte 4, planspiel:wirtschaft_1222) : les Mehrkosten de chaque possibilité ; AUS ou sans droit aux montants : rien n'est chargé ni lu
 import { betraegeSicht } from "./wirtschaftGeld1222.js";
+import { geldFrischAn } from "./wennGeldFrisch1223.js";   // planspiel:wenn_geld_frisch_1223 (AUS : la lecture du jour, comme hier)
 const geldDarf = (b) => wirtschaftAn() && !!b && betraegeSicht(b.profil).darf;
 const geldLaden = (b) => Promise.all([import("./plan1222/wirtschaft/geld.js"), import("./plan1222/wirtschaft/Mehrkosten.jsx")]).then(async ([G, K]) => ({ M: { ...G, ...K }, q: await G.geldLesen({ heute: b.heute }) }));
+
+/** Clé AN : le bilan est relu à l'ouverture et après un changement utile. Rend l'arrêt. */
+function geldFolgen(b, merk, { hat, zeige }) {
+  let weg = null, lebt = true;
+  Promise.all([import("./plan1222/wirtschaft/geld.js"), import("./plan1222/wirtschaft/Mehrkosten.jsx"), import("./plan1222/wirtschaft/frisch.js")])
+    .then(([G, K, F]) => { if (!lebt) return; const neu = merk.geldNeu === true; merk.geldNeu = false; weg = F.geldVerfolgen({ heute: b.heute, neu, hat, zeige: (q, nochmal) => zeige(q ? { M: { ...G, ...K }, q } : { fehler: true }, nochmal) }); }, () => { if (lebt) zeige({ fehler: true }, hat); });
+  return () => { lebt = false; if (weg) weg(); };
+}
 
 const ZEIT_MS = 15000, ZEILEN_MAX = 8;
 const CSS = `
@@ -95,12 +104,18 @@ export function WennEinsOptionen({ b, ereignisse, r, namen, rechnen, merk = {}, 
   }, [lauf]);   // eslint-disable-line react-hooks/exhaustive-deps
   const weitersuchen = () => { stopp.current = false; setStoppt(false); setX(null); setLauf(lauf + 1); };
   const [geld, setGeld] = useState(geld0 || (merk.geld && merk.geld.b === b ? merk.geld.g : null)), [annahme, setAnnahme0] = useState(merk.annahme || {}), setAnnahme = (a) => { merk.annahme = a; setAnnahme0(a); };
-  useEffect(() => { if (geld || !geldDarf(b)) return undefined; let lebt = true; geldLaden(b).then((g) => { merk.geld = { b, g }; if (lebt) setGeld(g); }, () => { if (lebt) setGeld({ fehler: true }); }); return () => { lebt = false; }; }, []);   // eslint-disable-line react-hooks/exhaustive-deps
+  const gezeigt = useRef(null);   // l'option à l'écran : une relecture des prix ne la remplace jamais en silence, seul « empfohlen » se déplace
+  useEffect(() => {
+    if (geld0 || !geldFrischAn() || !geldDarf(b)) return undefined;
+    return geldFolgen(b, merk, { hat: !!(geld && geld.M), zeige: (g, nochmal) => { if (nochmal && gezeigt.current) { const id = gezeigt.current; setWahl0((w) => { if (w) return w; merk.optionWahl = id; return id; }); } merk.geld = { b, g }; setGeld(g); } });
+  }, []);   // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (geld || geldFrischAn() || !geldDarf(b)) return undefined; let lebt = true; geldLaden(b).then((g) => { merk.geld = { b, g }; if (lebt) setGeld(g); }, () => { if (lebt) setGeld({ fehler: true }); }); return () => { lebt = false; }; }, []);   // eslint-disable-line react-hooks/exhaustive-deps
   const W = useMemo(() => (x && geld && geld.M ? geld.M.bewerten(b, x.optionen, geld.q, annahme) : null), [x, geld, annahme]);   // eslint-disable-line react-hooks/exhaustive-deps
   const L = x ? (W ? W.optionen : x.optionen).map((o, i) => ({ ...o, buchstabe: O.BUCHSTABEN[i] })) : [];
   const o = L.find((y) => y.id === wahl) || L.find((y) => y.empfohlen) || L[0] || null, R = o ? o.r : r;
   const verloren = O.neuUnmoeglich(r).length > 0, zeilen = alle ? R.zeilen : R.zeilen.slice(0, ZEILEN_MAX);
   const oid = o ? o.id : "";
+  useEffect(() => { gezeigt.current = oid || null; }, [oid]);
   //  Sans clic, l'option montrée (la recommandée) est retenue de la même façon : elle ne change pas de personne en silence.
   useEffect(() => { if (o && x && !weg) merk.wahlInhalt = O.gezeigtMerken(merk.wahlInhalt, o, ereignisse, b.von); }, [o, x, weg]);   // eslint-disable-line react-hooks/exhaustive-deps
   const danach = useMemo(() => stadtMarkenEins(R, projekte()), [R]);   // eslint-disable-line react-hooks/exhaustive-deps
