@@ -969,7 +969,7 @@ const _planungRepositoryRoh = {
       f.ergebnis = kopieAus(kopie && ausServer ? meins : server, f.ergebnis);
       try { geschrieben = await wocheSchreiben(tag, f.ergebnis, server); }   // R34 · R1′ : le droit contre la MÊME semaine que la fusion
       catch (e) { basisZurueck(tag, basis); throw e; }
-      _konflikte.set(tag, umbasierteKonflikte(tag, f.konflikte));   // K07.1 : les conflits du rebasage restent ouverts
+      konfliktHalten(tag, f.konflikte, geschrieben || f.ergebnis, f.uebernommen); _konflikte.set(tag, umbasierteKonflikte(tag, f.konflikte));   // K07.1 : les conflits du rebasage restent ouverts
       // LA TRACE, seulement quand il s'est VRAIMENT passé quelque chose entre
       // deux personnes : une semaine enregistrée sans que le serveur ait bougé
       // ne raconte rien (le journal se remplirait toutes les 400 ms de frappe).
@@ -1009,7 +1009,7 @@ const _planungRepositoryRoh = {
     // Un conflit qu'on ne connaît pas ne se tranche pas à l'aveugle — et le
     // second clic sur le même bouton retrouve exactement ce refus-là.
     if (wo < 0) return { gesetzt: false, grund: "unbekannter Pfad" };
-    const k = offen[wo]; umbasierterKonfliktErledigt(tag, pfad);
+    const k = offen[wo]; if (wahl !== "meins") { umbasierterKonfliktErledigt(tag, pfad); konfliktHalten(tag); }
     const bleibt = offen.filter((x) => x && x.pfad !== pfad);
     if (wahl !== "meins") {
       _konflikte.set(tag, bleibt);
@@ -1024,7 +1024,7 @@ const _planungRepositoryRoh = {
     // Le Kasten a disparu entre-temps : RIEN n'est posé, et on le dit. Une
     // valeur écrite au hasard d'un chemin mort serait pire que le conflit.
     if (!ang.gesetzt) return { gesetzt: false, grund: "Pfad gibt es nicht mehr" };
-    const r = await this.writeWeekZusammengefuehrt(tag, ang.woche);
+    const r = await this.writeWeekZusammengefuehrt(tag, ang.woche); umbasierterKonfliktErledigt(tag, pfad); konfliktHalten(tag);   /* A1 23.12 : répondu seulement une fois écrit */
     // Les conflits que la nouvelle fusion a trouvés s'ajoutent à ceux qui
     // restaient : la porte imbriquée n'a mesuré que le chemin qu'on vient de
     // trancher, elle ne sait rien des autres.
@@ -1393,7 +1393,7 @@ export async function rejeuInDieTabellen(key, json) {
   return true;
 }
 aufRejeu(rejeuInDieTabellen);
-import { konflikteOffenHalten, umbasierteKonflikte, umbasierterKonfliktErledigt } from "../../lib/planAntwortUebernehmen.js";   // K07.1 — import en bas : les lignes du haut sont citées par numéro
+import { konflikteNachziehen, konflikteOffenHalten, umbasierteKonflikte, umbasierterKonfliktErledigt } from "../../lib/planAntwortUebernehmen.js";   // K07.1 — import en bas : les lignes du haut sont citées par numéro
 
 // ============================================================
 //  30.10.2026 · K1-OFFLINE — Audit GESAMT Nr. 12 (G35, G36).
@@ -1505,13 +1505,13 @@ function rejeuOffenMerken(tag, json, e) {
 }
 function rejeuOffenErledigt(tag) {
   const o = rejeuOffenAktuell();
-  const weg = rejeuMeine().filter((x) => x.tag === tag).map((x) => x.fach);   // jamais l'entrée d'un autre compte
+  const weg = rejeuMeine().filter((x) => x.tag === tag && (x.e.grund !== KONFLIKT_OHNE_WAHL || (arguments[1] && x.e.seite !== KONFLIKT_SEITE))).map((x) => x.fach);   // jamais l'entrée d'un autre compte
   if (!weg.length) return;
   const n = { ...o }; for (const f of weg) delete n[f]; rejeuOffenSchreiben(n);
 }
 /** Les semaines rejouées que les tables n'ont PAS prises, du compte connecté : `{ tag, grund, text, erneut, am }`. */
 export function planRejeuOffen() {
-  return rejeuMeine().map(({ tag, e }) => ({ tag, grund: e.grund, text: e.text, erneut: e.erneut !== false, am: e.am || null }));
+  return rejeuJeWoche(rejeuMeine().filter(({ e }) => e.seite !== KONFLIKT_SEITE).map(({ tag, e }) => ({ tag, grund: e.grund, text: e.text, erneut: e.erneut !== false, am: e.am || null })));
 }
 export function aufPlanRejeuOffen(f) { if (typeof f !== "function") return () => {}; _rejeuOffenHoerer.add(f); return () => { _rejeuOffenHoerer.delete(f); }; }
 /** « Erneut versuchen » : chaque semaine retenue repart par le même chemin.
@@ -1535,7 +1535,7 @@ export async function planRejeuErneut({ nurNetz = false } = {}) {
 }
 /** « Verstanden » : la personne a lu le motif ; l'entrée quitte la liste
  *  (la semaine reste dans la copie KV, rien n'est effacé ailleurs). */
-export function planRejeuVerstanden(tag) { rejeuOffenErledigt(tag); }
+export function planRejeuVerstanden(tag) { rejeuOffenErledigt(tag, true); }
 if (typeof window !== "undefined" && typeof window.addEventListener === "function") {
   window.addEventListener("online", () => { planRejeuErneut({ nurNetz: true }).catch((e) => console.warn("[planung] rejeu erneut", e)); });
 }
@@ -2283,7 +2283,7 @@ import { wochenplanGleichzeitigAn } from "../../lib/wochenplanGleichzeitig.js"; 
 const _r7Rejeu = new Set();
 aufRejeu((key) => { const k = String(key || ""); if (k.startsWith("plan:week:") && wochenplanGleichzeitigAn()) _r7Rejeu.add(k.slice("plan:week:".length)); });
 planGeschriebenAbonnieren((tag) => { if (!_r7Rejeu.delete(tag)) return; setTimeout(() => { zustandNeuLesen(["plan:week:" + tag]).catch(() => {}); }, 1800); });
-import { funklochAblegen, funklochAlleNachholen, funklochBleibtText, funklochNachholen, funklochStreitText, gehalteneBasis, planFunklochAn, planFunklochAnschliessen } from "../../lib/planFunkloch.js"; import { vormerkungErledigt } from "../../lib/storage.js";
+import { funklochAblegen, funklochAlleNachholen, funklochBleibtText, funklochNachholen, funklochStreitText, gehalteneBasis, konfliktOhneWahlText, planFunklochAn, planFunklochAnschliessen } from "../../lib/planFunkloch.js"; import { vormerkungErledigt } from "../../lib/storage.js";
 // K11 23.12.2026 · fix:plan_funkloch_1223 (src/lib/planFunkloch.js) : ce que la règle emprunte au dépôt.
 const FUNKLOCH_NEIN = new Set(["nicht_planbar", "recht", "monat_geschlossen", "spalten_recht", "kv_aermer", "woche_ohne_montag"]);
 /** `wurf` ne garde que la phrase du serveur (ni code ni statut) : le droit et le mois clos se reconnaissent donc aussi au texte. */
@@ -2300,7 +2300,7 @@ function dieselbeSaisie(e, pMeins) {
 }
 /** Au bandeau (OfflineLeiste, « Verstanden »). Deux saisies de la même semaine : les deux phrases restent. */
 function funklochMelden(tag, art, pMeins, text) {
-  const da = rejeuMeine().find((x) => x.tag === tag && String(x.e.grund).startsWith("funkloch_") && x.e.grund !== "funkloch_wartet");
+  const da = rejeuMeine().find((x) => x.tag === tag && String(x.e.grund).startsWith("funkloch_") && x.e.grund !== "funkloch_wartet" && x.e.grund !== KONFLIKT_OHNE_WAHL);
   rejeuOffenMerken(tag, JSON.stringify(pMeins), { code: da && art === "wartet" ? da.e.grund : "funkloch_" + art, message: !da ? text : da.e.text.includes(text) ? da.e.text : `${da.e.text} ${text}` });
 }
 planFunklochAnschliessen({
@@ -2335,4 +2335,26 @@ function wochenStandMerken(liste, gefallen) { for (const t of liste) { if (gefal
     try { const w = await _puReadWeek.call(this, tag, ...rest); wocheGelesen(tag); return w; }
     catch (e) { wocheUngelesenMelden(tag); throw e; }
   };
+}
+
+/** A1 23.12 : le serveur a dit non et le redirait (droit, colonne, mois clos, Plansperre). Une panne ou une collision : false. */
+const ENDGUELTIG_NEIN = new Set(["nicht_planbar", "recht", "monat_geschlossen", "spalten_recht"]);
+export function planAbgelehnt(e) { return ENDGUELTIG_NEIN.has(funklochGrund(e).grund); }
+
+/** A1 23.12 : un conflit sans réponse reste ouvert (panneau « Meine behalten ») ; il est aussi noté sur l'appareil. La page qui montre le panneau
+ *  ne le dit pas deux fois ; une page rouverte, elle, n'a plus le panneau : son bandeau nomme la case et les deux valeurs. */
+import { KONFLIKT_OHNE_WAHL, KONFLIKT_SEITE } from "../../lib/planKonfliktOffen1223.js";
+function konfliktHalten(tag, neue = [], woche = null, eigene = []) {
+  const verloren = woche ? konflikteNachziehen(tag, woche, eigene) : []; if (neue.length) konflikteOffenHalten(tag, neue, woche);
+  const offen = umbasierteKonflikte(tag, []), konto = kontoAktuell(), fach = rejeuFach(tag, konto) + "|konflikt|" + KONFLIKT_SEITE, n = { ...rejeuOffenAktuell() }, da = !!n[fach];
+  const eintrag = (liste, seite) => ({ tag, konto: konto || null, json: "{}", grund: KONFLIKT_OHNE_WAHL, text: konfliktOhneWahlText(woche || planBasis(tag), liste), erneut: false, am: new Date().toISOString(), seite });
+  if (offen.length) n[fach] = eintrag(offen, KONFLIKT_SEITE); else delete n[fach];
+  if (verloren.length) n[`${fach}|${Date.now()}`] = eintrag(verloren, null);
+  if (offen.length || verloren.length || da) rejeuOffenSchreiben(n);
+}
+/** Une ligne par semaine au bandeau : les conflits sans choix s'ajoutent à ce qui y est déjà dit. */
+function rejeuJeWoche(liste) {
+  const raus = liste.filter((x) => x.grund !== KONFLIKT_OHNE_WAHL);
+  for (const k of liste.filter((x) => x.grund === KONFLIKT_OHNE_WAHL)) { const da = raus.find((x) => x.tag === k.tag); if (!da) raus.push({ ...k }); else if (!da.text.includes(k.text)) da.text = `${da.text} ${k.text}`; }
+  return raus;
 }
