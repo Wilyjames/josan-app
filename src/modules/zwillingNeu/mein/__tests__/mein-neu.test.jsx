@@ -120,4 +120,11 @@ describe("Mein digitaler Zwilling, neu (Z1)", () => {
     const css = fs.readFileSync(new URL("../mein.css", import.meta.url), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
     expect((css.match(/[\d.]+px/g) || []).filter((x) => x !== "1px")).toEqual([]); expect(css).not.toMatch(/#[0-9a-f]{3,8}\b/i);
   });
+  it("ordre que ce profil ne décide pas : la phrase du serveur à la place des boutons ; clé éteinte : comme hier", () => {
+    const E = "Das entscheidet: Fuhrpark, Einsatzleitung, Geschäftsführung.", g = (p) => bild({ vorschlaege: { mindestens: false, gruppen: [{ id: "g", geste: "g", thema: "Thema", status: "vorschlag", sammel: "nein", meins: true, anzahl: 2, ids: ["1", "2"], bis: null, auftraege: null, ...p }] } });
+    expect(g({ darf: false, meins: false, entscheidet: E })).toContain(E); expect(g({ darf: false, meins: false, entscheidet: E })).not.toContain("Alle verwerfen"); expect(g({ darf: false, meins: false, entscheidet: E })).toContain("Ansehen");
+    expect(g({ darf: true })).toBe(g({})); expect(g({})).toContain("Alle verwerfen"); expect(g({ darf: "teils" })).toContain("Alle verwerfen");
+    const u = (a) => bild({ onKlaeren: nichts, unklar: unklareVon({ anzahl: 1, zeilen: [{ id: "u", geste: "x", status: "fehler", entwurf: {}, ...a }] }) });
+    expect(u({ darf_entscheiden: false, entscheidet: E })).toContain(E); expect(u({ darf_entscheiden: false, entscheidet: E })).not.toContain("Noch einmal ausführen"); expect(u({ darf_entscheiden: true, entscheidet: E })).toBe(u({}));
+  });
 });

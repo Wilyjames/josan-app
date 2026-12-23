@@ -1205,7 +1205,7 @@
    "notiz": null,
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingZustand/zustand.js:156"
+    "src/modules/zwillingZustand/zustand.js:158"
    ]
   },
   {
@@ -3241,7 +3241,7 @@
    "ecran": "Planspiel › Stadt › Autopilot",
    "ausloeser": "clic",
    "profil": "chefin",
-   "recht": "src/modules/planspiel1215/host/plan1222/ville-autopilot/lesen.js:52",
+   "recht": "src/modules/planspiel1215/host/plan1222/ville-autopilot/lesen.js:54",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -3250,8 +3250,8 @@
    "aktiv": true,
    "wo": [
     "src/modules/planspiel1215/host/plan1222/ville-autopilot/VilleAutopilot.jsx:58",
-    "src/modules/planspiel1215/host/plan1222/ville-autopilot/lesen.js:42",
-    "src/modules/planspiel1215/host/plan1222/ville-autopilot/lesen.js:52"
+    "src/modules/planspiel1215/host/plan1222/ville-autopilot/lesen.js:44",
+    "src/modules/planspiel1215/host/plan1222/ville-autopilot/lesen.js:54"
    ]
   }
  ],

@@ -192,7 +192,7 @@
     [
      1,
      24,
-     "Neuf, lu en entier le 23.12 : compte les Schichten à confirmer des autres semaines (refusées, absences et semaines non libérées exclues) ; lecture pure."
+     "Neuf, lu en entier le 23.12 : compte les Schichten à confirmer des autres semaines (refusées, absences et semaines non libérées exclues) ; lecture pure. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -207,22 +207,22 @@
    ]
   },
   "src/modules/abwesenheit/components/ErsatzSuchenLinks.jsx": {
-   "lignes": 20,
+   "lignes": 37,
    "tranches": [
     [
      1,
-     20,
-     "Neuf, lu en entier le 23.12 : sous une absence, un lien par Schicht encore tenue (sept au plus, puis « + n weitere ») vers le Wochenplan ; navigation seule, aucune écriture."
+     37,
+     "Neuf, lu en entier le 23.12 : sous une absence, un lien par Schicht encore tenue (sept au plus, puis « + n weitere ») vers le Wochenplan ; navigation seule, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
   "src/modules/abwesenheit/ersatzSchichten.js": {
-   "lignes": 13,
+   "lignes": 32,
    "tranches": [
     [
      1,
-     13,
-     "Neuf, lu en entier le 23.12 : les Schichten d'une personne absente encore au plan, d'aujourd'hui à la fin de l'absence, triées ; pur."
+     32,
+     "Neuf, lu en entier le 23.12 : les Schichten d'une personne absente encore au plan, d'aujourd'hui à la fin de l'absence, triées ; pur. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -297,12 +297,12 @@
    ]
   },
   "src/modules/ma-design/FeierabendHeute.jsx": {
-   "lignes": 24,
+   "lignes": 32,
    "tranches": [
     [
      1,
-     24,
-     "Neuf, lu en entier le 23.12 : le bouton « Feierabend » sur Heute : seulement « Vor Ort » déjà dit, Schicht commencée, semaine lue, jamais en lecture seule ; le clic passe par praesenz (planGesten.js), la même porte que le Plan, un seul envoi à la fois ; déjà dit : l'heure, sans bouton. · Lignes réancrées le 23.12 (diff depuis 367ea6fcb8e) ; le contenu du changement n'est pas relu ici."
+     32,
+     "Neuf, lu en entier le 23.12 : le bouton « Feierabend » sur Heute : seulement « Vor Ort » déjà dit, Schicht commencée, semaine lue, jamais en lecture seule ; le clic passe par praesenz (planGesten.js), la même porte que le Plan, un seul envoi à la fois ; déjà dit : l'heure, sans bouton. · Lignes réancrées le 23.12 (diff depuis 367ea6fcb8e) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -322,7 +322,7 @@
     [
      1,
      97,
-     "Neuf, lu en entier le 23.12 : une phrase sous chaque demande du Mitarbeiter : depuis quand, chez qui, ce qui vaut sans réponse ; un champ absent se dit ou se tait, aucun montant calculé ; pur. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
+     "Neuf, lu en entier le 23.12 : une phrase sous chaque demande du Mitarbeiter : depuis quand, chez qui, ce qui vaut sans réponse ; un champ absent se dit ou se tait, aucun montant calculé ; pur. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -337,12 +337,12 @@
    ]
   },
   "src/modules/maHeute/useAnwesen.js": {
-   "lignes": 22,
+   "lignes": 20,
    "tranches": [
     [
      1,
-     22,
-     "Neuf, lu en entier le 23.12 : relit une fois state:anwesen à l'ouverture de Team et du Check-in ; lecture tombée : la copie du même compte reste ; aucune écriture au magasin."
+     20,
+     "Neuf, lu en entier le 23.12 : relit une fois state:anwesen à l'ouverture de Team et du Check-in ; lecture tombée : la copie du même compte reste ; aucune écriture au magasin. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -447,12 +447,12 @@
    ]
   },
   "src/modules/einsatzsteuerung/karteGruende1223.js": {
-   "lignes": 48,
+   "lignes": 51,
    "tranches": [
     [
      1,
-     48,
-     "Neuf, lu en entier le 23.12 : les raisons d'un signe de la carte : qui, quoi, ce qui manque ; pur."
+     51,
+     "Neuf, lu en entier le 23.12 : les raisons d'un signe de la carte : qui, quoi, ce qui manque ; pur. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

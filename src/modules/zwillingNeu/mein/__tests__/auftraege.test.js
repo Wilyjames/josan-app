@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from "vitest";
-import { auftraegeGruppieren, fuerAlle, gestopptAus, getanAusServer, getanHeute, dokumentWorte, gruppenAusServer, LESE_GRENZE, mitStopp } from "../auftraege.js";
+import { auftraegeGruppieren, unklareVon, fuerAlle, gestopptAus, getanAusServer, getanHeute, dokumentWorte, gruppenAusServer, LESE_GRENZE, mitStopp } from "../auftraege.js";
 const f = () => {}, G = { rueck: { text: "Aufgabe anlegen", ausfuehren: f, rueckgaengig: f }, fest: { text: "Unterlage anfordern", ausfuehren: f } }, von = (id) => G[id] || null;
 const A = (id, geste, status, mehr = {}) => ({ id, geste, status, ...mehr });
 
@@ -63,5 +63,20 @@ describe("Aufträge des Zwillings, nach Thema (Z1)", () => {
     const z = (id, profile, status = "ausgefuehrt") => A(id, "rueck", status, { ausgefuehrt_am: "2026-12-23T07:10:00Z", profile });
     const r = getanAusServer({ anzahl: 60, rueckgaengig: 1, zeilen: [z("a", ["fuhrpark"]), z("b", null), z("c", ["fuhrpark"], "rueckgaengig")] }, "2026-12-23", von, { profil: "fuhrpark" });
     expect([r.zeilen.map((x) => x.id), r.andere.map((x) => x.id), r.mehr]).toEqual([["a"], ["b"], 58]); expect(getanAusServer(null, "2026-12-23", von)).toBeNull();
+  });
+  it("qui décide (zwilling:ja_nur_zustaendige_1223) : lu du serveur, jamais jugé ici ; champs absents = hier", () => {
+    const E = "Das entscheidet: Fuhrpark, Einsatzleitung, Geschäftsführung.", ja = { darf_entscheiden: true, entscheidet: E }, nein = { darf_entscheiden: false, entscheidet: E }, ab = (...n) => n.map((x) => ({ ablauf: x, anzahl: 1, profile: ["qm"] }));
+    const g = (muster, anzahl, ablaeufe) => gruppenAusServer({ gruppen: [{ geste: "rueck", status: "vorschlag", anzahl, ids: [], ablaeufe, muster }] }, von, { profil: "qm" }).gruppen[0];
+    expect(g([{}, {}], 2, ab("a"))).toMatchObject({ meins: true }); expect("darf" in g([{}, {}], 2, ab("a"))).toBe(false); expect("darf" in g(undefined, 2, ab("a"))).toBe(false);
+    expect(g([nein, nein, nein], 40, ab("a"))).toMatchObject({ darf: false, entscheidet: E, meins: false }); expect(g([ja, ja, ja], 40, ab("a"))).toMatchObject({ darf: true, meins: true });
+    expect(g([nein, nein, nein], 40, ab("a", "b"))).toMatchObject({ darf: "teils", meins: true });   // les 37 autres ne sont pas vus : pas de jugement pour eux
+    expect(g([ja, nein], 2, ab("a", "b")).darf).toBe("teils");
+    expect(auftraegeGruppieren([A("1", "rueck", "vorschlag", nein), A("2", "rueck", "vorschlag", { ...nein, entscheidet: "Das entscheidet: Material." })], von).gruppen[0]).toMatchObject({ darf: false, meins: false, entscheidet: "Dein Profil entscheidet das nicht." });
+    const u = unklareVon({ anzahl: 2, zeilen: [A("1", "rueck", "fehler", nein), A("2", "rueck", "fehler")] }, von).zeilen; expect(u.map((x) => x.entscheidet)).toEqual([E, undefined]);
+  });
+  it("Rückgängig (migration 662200) : refusé par le serveur, pas de bouton mais qui décide ; champ absent = hier", () => {
+    const z = (mehr) => getanHeute([A("1", "rueck", "ausgefuehrt", { ausgefuehrt_am: "2026-12-23T09:00:00Z", ...mehr })], "2026-12-23", von)[0];
+    expect(z({ darf_rueckgaengig: false, entscheidet: "Das entscheidet: Fuhrpark." })).toMatchObject({ rueck: false, entscheidet: "Das entscheidet: Fuhrpark." });
+    expect(z({ darf_rueckgaengig: true }).rueck).toBe(true); expect(z({}).rueck).toBe(true); expect("entscheidet" in z({})).toBe(false);
   });
 });

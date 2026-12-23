@@ -120,6 +120,18 @@ export function eilRaum({ matrix, ketten, eilige, wort = (p) => p }) {
   return { stufen: [{ ...kopf, text: kopf.text + (ng ? ` Bei ${zahl(ng, 'Profil', 'Profilen')} ist die Abwesenheit nicht gelesen.` : '') + mehrSatz(objekte.length - ZEILEN), leer: 'Keine kritische Aufgabe liegt bei einer abwesenden Person.' }], objekte: objekte.slice(0, ZEILEN) }
 }
 
+/* Zwilling: was der Server nach zwei Fehlern hintereinander angehalten hat (zwilling:aussetzen_1222, AU-6.9). Der Raum ist nur da, wenn etwas ausgesetzt ist ; wieder einstellen kann es die Geschäftsführung in der App.
+   Der Satz „Vom Server angehalten“ ist auch das Zeichen für die Seite (seite/autopilot.js, WIEDER): daran erkennt sie die Karte. */
+export function ausgesetztRaum(ausgesetzt) {
+  const l = L(ausgesetzt); if (!l.length) return { stufen: [], objekte: [] }
+  const kopf = raum('ausgesetzt', 'Ausgesetzt', 'tafel', 'Zweimal hintereinander nicht gelungen: Der Zwilling schlägt es nur noch vor und macht es nicht mehr selbst.', '')
+  return { stufen: [{ ...kopf, text: kopf.text + mehrSatz(l.length - ZEILEN) }], objekte: l.slice(0, ZEILEN).map((a) => {
+    const seit = a.geaendertAm == null ? 'Zeitpunkt nicht gelesen' : `seit ${zeitText(Math.floor(a.geaendertAm / 60000))}`, vorher = a.vorher == null ? 'Stufe davor nicht gelesen' : `Stufe ${a.vorher}`
+    return { id: 'ausgesetzt:' + a.id, art: 'ablauf', name: a.titel, stufe: 'ausgesetzt', zustand: 'offen', unter: `${seit} · schlägt nur noch vor`, kurz: 'ausgesetzt', grund: 'Zweimal hintereinander nicht gelungen', verantwortlich: 'Geschäftsführung', frist: null, stunden: null, bedingungen: [], weg: null, links: [], gesten: [{ name: 'Zwilling-Steuerung öffnen' }],
+      fuenf: { geplant: a.vorher == null ? vorher : `${vorher}, bevor er ausgesetzt wurde`, getan: 'Zwei Versuche hintereinander, beide nicht gelungen', beweise: `Vom Server angehalten, ${seit}`, fehlt: 'Der Grund des Fehlers', geste: 'Fehler klären, den Schritt bis dahin selbst machen, dann die Stufe wieder einstellen' } }
+  }) }
+}
+
 /** Die Räume an das Haus der App hängen: die eigenen bleiben, wie sie sind, und behalten ihre Nummer. */
 export const mitPlus = (m, p) => (m && m.achse && p && p.stufen.length ? { ...m, achse: { ...m.achse, stufen: [...m.achse.stufen, ...p.stufen] }, objekte: [...L(m.objekte), ...p.objekte] } : m)
 export const zusammen = (...l) => ({ stufen: l.flatMap((x) => x.stufen), objekte: l.flatMap((x) => x.objekte) })

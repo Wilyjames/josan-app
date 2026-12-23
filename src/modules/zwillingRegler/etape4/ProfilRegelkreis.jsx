@@ -5,7 +5,7 @@
 //  estimé), et trois actions au plus, triées par heures débloquées. « Alles erledigt » seulement si c'est vrai.
 //  Enveloppe tb-modul[data-design] : les jetons du design, clair et sombre.
 // ============================================================
-import { tt } from "../../../i18n.js";
+import { werEntscheidet } from "../../../lib/nurSehen.js"; import { tt } from "../../../i18n.js";
 import { DROLE_LABEL } from "../../../lib/roles.js"; import { lageSichtErlaubt } from "../../smart/lageTuer.js";   // C2-ROLLEN16 (23.12)
 import { premiumUeberallAn } from "../premium/schalter.js"; import RegelkreisPremium from "../premium/RegelkreisPremium.jsx";   // Z1 D1 (13.12)
 import { profilRegelkreis, gliedText } from "./profilRegelkreis.js"; import RegelkreisFrische from "../conceptReste/RegelkreisFrische.jsx"; import { conceptResteAn } from "../conceptReste/schalter.js"; import { std } from "../premium/zahlen.js";   // Z1 C16 (13.12) : zwilling:concept_reste_1213 — AUS : rien
@@ -107,7 +107,7 @@ export default function ProfilRegelkreis({ drole = "", kompass = null, lesen = n
                     <button type="button" className="zpr-aktion" data-geste="regelkreis-aktion" data-regel={a.regel} onClick={geh(a)} disabled={!geh(a)} title={!geh(a) ? tt("Für diesen Schritt gibt es kein Ziel-Fenster in deinem Menü.") : undefined}>
                       <span className="zpr-nr">{i + 1}</span>
                       <b>{tt(a.text)}{a.anzahl > 1 ? ` (${a.anzahl})` : ""}</b>
-                      {a.stunden != null ? <span className="zpr-frei">{a.geschaetzt ? "≈ " : ""}{h(a.stunden)} {tt("frei")}</span> : <span className="zpr-frei" data-art="faelle">{a.anzahl} {tt(a.anzahl === 1 ? "Fall" : "Fälle")}</span>}
+                      {a.stunden != null ? <span className="zpr-frei">{a.geschaetzt ? "≈ " : ""}{h(a.stunden)} {tt("frei")}</span> : <span className="zpr-frei" data-art="faelle">{a.anzahl} {tt(a.anzahl === 1 ? "Fall" : "Fälle")}{werEntscheidet(a, tt) || null}</span>}
                     </button>
                   </li>
                 ))}

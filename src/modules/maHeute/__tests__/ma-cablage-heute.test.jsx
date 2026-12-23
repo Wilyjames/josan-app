@@ -152,7 +152,7 @@ describe("Heute · écrans", () => {
   it("⑧ l'hôte passe les portes de Heute, sans changer le compte des lignes", () => {
     const app = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
     // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
-    expect(app).toContain("heuteQuellen={{data,me,nurLesen,toast,verf,psaq,anwesen,mutiereAnwesen,mappe:maMappe,onDokument:setMaDokId,");
+    expect(app).toContain("heuteQuellen={{antraege,data,me,nurLesen,toast,verf,psaq,anwesen,mutiereAnwesen,mappe:maMappe,onDokument:setMaDokId,");
     expect(app).toContain('<LageMitarbeiter dimensionen={DIMENSIONEN} name={name} onPlan={()=>setTab("plan")}');
   });
 });

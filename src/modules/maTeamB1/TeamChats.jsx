@@ -17,6 +17,7 @@ import TeamVollbildKnopf from "./TeamVollbild.jsx";   // MA-13 : « ⤢ Vollbild
 import { verzeichnisZeilen, sucheTrifft } from "./chatsZeilen.js";
 import { heldFuss } from "./heldImmer.js";
 import { P, IKONE, HAKEN } from "./teamIkonen.js";
+import { PRAESENZ_FEHLT } from "../maHeute/praesenzUngelesen.js";
 import { fadenFarben } from "./fadenFarbe.js";   // MA-13 (Proprietaire : « multicolore j'ai dit ») : deux teintes par fil, stables
 
 // teintes d'avatar : jetons --mx-team-* posés par la coque (A1) ; gruppe et brett restent sur les jetons MA
@@ -133,10 +134,11 @@ export default function TeamChats({ zeilen = [], mitteilungen = [], zahlen = {},
               <h2>{held.titel}</h2>
               <span className="mx-site">{held.ort}</span>
             </button>
+            {held.unklar && !nurLesen && !held.keinEinsatz ? <p className="mx-site" data-anker="team.praesenz-fehlt" role="status">{PRAESENZ_FEHLT}</p> : null}
             <div className="mx-acts">
               {!nurLesen && !held.keinEinsatz && <button type="button" className={held.da ? "mx-btn here" : "mx-btn gold"} data-a="w-checkin" onClick={onCheckin} disabled={held.da || held.busy || !!held.frueh}
                 title={held.da ? "Du bist für heute schon vor Ort gemeldet." : held.frueh ? held.frueh.text : held.busy ? "Die Meldung wird gerade gesendet …" : ""}>
-                <I d={P.haus} />{held.da ? "Vor Ort gemeldet" : held.frueh ? `Beginn ${held.frueh.beginn}` : "Ich bin da"}
+                <I d={P.haus} />{held.da ? "Vor Ort gemeldet" : held.frueh ? `Beginn ${held.frueh.beginn}` : held.unklar ? "Erneut laden" : "Ich bin da"}
               </button>}
               {held.keinEinsatz ? <button type="button" className="mx-btn glass" data-a="w-open" data-v="dispo" onClick={() => onOeffne({ art: "dispo" })}>{"Chat Disposition"}</button>
                 : <button type="button" className="mx-btn glass" data-a="w-open" data-v={held.konvId} onClick={() => onOeffne({ art: "bau", konvId: held.konvId })}><I d={P.chat} />{"Chat"}</button>}

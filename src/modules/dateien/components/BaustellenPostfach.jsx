@@ -10,7 +10,7 @@
 //  material, notation, anschläge). Accessible depuis le Baustellenkasten (modal)
 //  et comme vue autonome avec sélecteur de chantier pour les profils habilités.
 // ============================================================
-import { useEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import "../postfachBreite.css";   /* HOTFIX 17.11 : toute la largeur, pas de boîte de 560 px (retour au style prévu) */
+import { oderLuecke, QUELLE } from "../../../lib/planUngelesen.js"; import { useEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import "../postfachBreite.css";   /* HOTFIX 17.11 : toute la largeur, pas de boîte de 560 px (retour au style prévu) */
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import FilterSuche from "../../suche/FilterSuche.jsx";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import DokumentWaehler from "../../datencenter/components/DokumentWaehler.jsx";
@@ -1138,7 +1138,7 @@ export default function BaustellenPostfach(props) {
       text: `${kasten.title || "—"} · ${tt("Rechnung")} ${nrn}${summe > 0 ? " · " + eurG(summe) : ""}`
         + (manuellSumme > 0 ? `\n${tt("manuell erfasst")}: ${eurG(manuellSumme)} (${tt("unverändert")})` : ""),
       gefahr: true,
-      details: tt("Die Rechnung bleibt im Rechnungsausgang bestehen — nur ihre Zuordnung zu dieser Baustelle verschwindet, zusammen mit den RE-Haken aller Einsatztage. Dieser Schritt ist unwiderruflich: die Zuordnung muss von Hand neu gesetzt werden."),
+      details: tt("Die Rechnung bleibt im Rechnungsausgang bestehen — nur ihre Zuordnung zu dieser Baustelle verschwindet, zusammen mit dem Häkchen „RE“ (Rechnung) an allen Einsatztagen. Dieser Schritt ist unwiderruflich: die Zuordnung muss von Hand neu gesetzt werden."),
       okLabel: tt("Ja, Zuordnung entfernen"),
       eingabe: { label: tt("Grund"), pflicht: true },
     });
@@ -1240,7 +1240,7 @@ export default function BaustellenPostfach(props) {
     : null;
 
   if (!baustellen.length)
-    return <div className="empty">{refusZeile}{tt("Keine Baustelle vorhanden.")}</div>;
+    return <div className="empty">{refusZeile}{tt(oderLuecke("Keine Baustelle vorhanden.", QUELLE.plan))}</div>;
 
   const zeitraum = kasten
     ? (kasten.von && kasten.bis

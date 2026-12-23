@@ -12,7 +12,7 @@
 //  haken LN/RE du plan). Le LNView v1 reste accessible via l'onglet « Klassisch »
 //  (passé en prop `klassisch`) — rien n'est cassé.
 // ============================================================
-import LnIkon from "./LnIkon.jsx";   // M13 format LN 04.12, ordre propriétaire (cahier DESIGN-PROJEKTE-LN-1204 règles 8/9), décision M3 : lesbarAufHell n'est plus importé — la puce « Quelle » prend ses couleurs des jetons (lnModul.js, .wchip.ln-quelle)
+import LnIkon from "./LnIkon.jsx"; import { keineWocheText } from "../../../lib/planUngelesen.js";   // M13 format LN 04.12, ordre propriétaire (cahier DESIGN-PROJEKTE-LN-1204 règles 8/9), décision M3 : lesbarAufHell n'est plus importé — la puce « Quelle » prend ses couleurs des jetons (lnModul.js, .wchip.ln-quelle)
 import { useEffect, useMemo, useRef, useState } from "react"; import SucheKopf from "../../suche/SucheKopf.jsx"; import { zuSchirm } from "../../suche/ziel.js"; import { lnSuchQuellen } from "../sucheQuellen.js";   /* SUCHE-MODULE L2 */
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import LinienIcon from "../../gemeinsam/LinienIcon.jsx";
 import { useQuery } from "@tanstack/react-query"; import ZeitbefundZumLn from "./ZeitbefundZumLn.jsx";   // V2 §4.2 [T10] concept:v2_parcours_1222 (AUS : null)
@@ -333,7 +333,7 @@ export default function LnManagementView(props) {
   const suchQuellen = useMemo(() => lnSuchQuellen({ mgmt, statusLabel: (st) => tt((LN_STATUS_META[st] || LN_STATUS_META.angefordert).label), oeffnen: (zielSeg, k) => zuSchirm("ln", k, { extra: { seg: zielSeg }, aktuelleView: "ln" }) }), [mgmt]);   // SUCHE-MODULE L2 : boxen + Tage de la semaine ouverte
   const wTage = week ? wochenTage(week) : [];
   const lnBandAn = enteteVueAn("ln"); useModulBandMelden("ln", lnBandAn ? { bereiche: strukturAn ? LN_ZONEN : ordreAn ? LN_ORDRE_GRUPPEN : LN_BEREICHE, aktiv: strukturAn ? zoneVonSeg(seg) : ordreAn ? gruppeVon(seg) : bereichVon(seg), onWahl: setSeg, da: (s) => (s !== "dossier" || !!dossier) && (s !== "klassisch" || !!klassisch), ...(strukturAn && strukturZahlenBand ? { zahlen: strukturZahlenBand } : {}) } : null);   // n°1058-c · ui:entete_alle_1123 : sous AN, les Bereiche passent dans la bande du Ressort (modèle Personal) ; AUS : rien n'est annoncé
-  if (!week) return <div className="empty">{tt("Keine Woche vorhanden.")}</div>;
+  if (!week) return <div className="empty">{tt(keineWocheText())}</div>;
 
   // ============================================================
   //  17.09.2026 — LE FIL DE DÉCISION QUI QUITTAIT L'ÉCRAN.

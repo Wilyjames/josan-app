@@ -94,7 +94,7 @@ function Ansicht({ b: bRoh, anker }) {
       <div className="zvh-kopf">
         <div className="zvh-kopf-t">
           <span className="zvh-ueber">{tt(b.ueber)}</span>
-          <h3 className="zvh-titel">{tt(b.titel)}</h3>
+          <h3 className="zvh-titel">{tt(/\d/.test(b.titel || "") ? b.titel : leerSatz(b.titel))}</h3>
           {b.sub ? <p className="zvh-sub">{tt(b.sub)}</p> : null}
         </div>
         <Aktion a={b.aktion} />

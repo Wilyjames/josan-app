@@ -40,7 +40,7 @@ import { empfaengerLesen, profilEmpfangLesen } from "./ablaufKette.js";
 import { ketteAktuell, dossierModellLesen } from "./ablaufKette.js";   // lot DP (08.12) : clé netz:dossier_profil_aktuell_1208 (AUS : jamais atteints)
 import { dossierProfilAn, ketteMitModell } from "./dossierProfil.js";   // lot DP
 import { profilEmpfangAn, rollenVon } from "./profilEmpfang.js";
-import { ablaufSichtAn, anlassText, meldeRolle } from "./ablaufSicht.js";   // M3-AS (07.12) : clé tagesbericht:ablauf_sicht_1207 (AUS : rien ne change)
+import { ablaufSichtAn, anlassText, meldeRolle } from "./ablaufSicht.js"; import { anlassBrauchtNamen, anlassKlar, anlassNamenLesen } from "./anlassName.js"; import { zwillingNeuAn } from "../zwillingNeu/kern/schalter.js";   // M3-AS (07.12) : clé tagesbericht:ablauf_sicht_1207 (AUS : rien ne change)
 import { berlinTagPlus } from "../../lib/dates.js"; import { altWegAn, istAltAblauf } from "../../lib/altWeg1217.js";
 import { schliessenKatalogAn, katalogDarfSchliessen } from "../zwillingRegler/schliessen.js";   // Z1 (13.12) : clé zwilling:schliessen_katalog_1213 (AUS : jamais appelé)
 import { leseFehlerFuer } from "../../lib/leseFehler.js"; import { fehlerKlartext } from "../../lib/fehlerKlartext.js";   // N1 (13.12)
@@ -285,7 +285,7 @@ export const ablaufGesten = Object.freeze({
       const alleTodos = await todosLesen(todos);
       if (leseFehlerFuer(LISTE_QUELLEN)) return { fehler: GELESEN_NICHT };   // M3 audit-fix 08.12 (9) : une lecture tombée n'est pas « aucune étape »
       const mein = meineFolgeAufgaben(alleTodos, kontoId, rollen);
-      const raus = [];
+      const raus = [], neu = ablaufSichtAn() && zwillingNeuAn(); let namen = null;
       const dm = dossierProfilAn() && mein.length ? await dossierModellLesen(null) : null;   // lot DP : une lecture pour tous mes dossiers (clé AUS : null)
       for (const aufgabe of mein) {
         const kette = ketteMitModell(await ketten.holen(aufgabe.refId), dm);   // lot DP (clé AUS : le dossier tel quel ; hier : await ketten.holen(aufgabe.refId))
@@ -293,7 +293,8 @@ export const ablaufGesten = Object.freeze({
         const nr = folgeNrVonAufgabe(aufgabe);
         const schritt = folgeSchritt(kette, nr);
         if (!schritt) continue;
-        const sicht = ablaufSichtAn() ? { anlass: anlassText(kette) } : null;   // M3-AS : l'Anlass de la chaîne (AUS : null → l'entrée d'hier)
+        if (neu && !namen && anlassBrauchtNamen([kette])) namen = await anlassNamenLesen([kette]) || new Map();   // M5 (Z4 23.12, clé zwilling:nach_planspiel_1223) : une lecture au plus, seulement si un événement attend son nom
+        const sicht = ablaufSichtAn() ? { anlass: (neu ? anlassKlar(kette.kontext && kette.kontext.anlass, namen) : null) || anlassText(kette) } : null;   // M3-AS : l'Anlass de la chaîne (AUS : null → l'entrée d'hier)
         const k = teilNrVonAufgabe(aufgabe);   // M3-P2 lot 2 : la tâche d'une partie (clé AUS : null → l'entrée d'hier)
         if (k != null) {
           const tt = schrittTeile(schritt);

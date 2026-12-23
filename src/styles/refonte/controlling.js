@@ -243,4 +243,8 @@ ${KARTEN}${ERLOES}${TABELLEN}${KPI}${KNOEPFE}${FORM}${MONAT}${FINANZEN}${WIRTSCH
 @media(min-width:768px){.stk .sec-b>.st-period~details{margin-block:var(--sp-2)}
 .stk .sec-h>.sec-act:has(>.st-sortl){padding-left:14px}
 .co-finanzen .kpi>.kl{hyphens:auto;overflow-wrap:break-word}}
+/* 23.12 : les zéros du tableau restent discrets mais lisibles (3,17 avant) */
+.tb-modul.tb-modul[data-design] .tb-cp .tb-spiegel>table td[data-null]{color:color-mix(in oklab,var(--tbd-muted) 94%,var(--tbd-card))}
+/* 23.12 : « Kraftstoff … noch nicht berechnet » au téléphone : la phrase puis son bouton (flex:1 en ligne dans App.jsx) */
+@media(max-width:620px){.co-finanzen .hint:has(>.btn-ghost)>span:first-child{min-width:100%}.co-finanzen .hint:has(>.btn-ghost){flex-wrap:wrap}}
 `;

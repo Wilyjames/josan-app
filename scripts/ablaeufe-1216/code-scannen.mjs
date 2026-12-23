@@ -146,6 +146,9 @@ const PRIMITIVE = /^src\/(lib\/storage\.js|supabase\.js)$/;
  *  C2 22.12 : src/modules/v2/ansicht/pilot/losStand1222.jsx — même nature : la direction pose le Stand d'un Los L0–L7 de la V2
  *  (concept 17.4, table v2_los_stand, clé planspiel:konzept_auftrag_daten_1222 livrée AUS). Une porte du pilote, pas un pas métier. */
 const KEIN_ABLAUF = /^src\/modules\/v2\/(anschluss\/SignalMarken\.jsx|pilot\/passage1220\.js|ansicht\/pilot\/losStand1222\.jsx)$/;
+/** 23.12.2026 : le RENVOI d'un geste déjà fait. wartendeStatusSenden envoie, au retour du réseau, le statut que la personne a donné elle-même
+ *  (statusMelden, qui reste au catalogue) ; aucun clic ne la lance. Nommée fonction par fonction : tout autre geste du fichier reste scanné. */
+const NACHSENDEN = new Set(["src/modules/antraege/checkinStatus.js#wartendeStatusSenden"]);
 /** Écrans réservés à l'Administrator par DISPO_ALLOW (« diagnose » exclusif master) ou montés seulement dans son menu. */
 const NUR_MASTER = /^src\/modules\/(diagnose|rechte|zwillingRegler\/verhalten)\/|^src\/legacy\/App\.jsx:18487$/;
 /** Écrans de session (connexion, démarrage) : chaque compte, pour lui-même. */
@@ -201,7 +204,7 @@ export function scannen() {
       if (r) schreibt = lesenRpc.get(r[1]) === "schreiben";
       if (!schreibt) return;
       const f = innerste(fn, i);
-      if (!f) return;
+      if (!f || NACHSENDEN.has(`${d}#${f.name}`)) return;
       const k = `${d}#${f.name}@${f.von + 1}`;
       if (!gesten.has(k)) gesten.set(k, { datei: d, name: f.name, zeile: f.von + 1, von: f.von, bis: f.bis, objekt: f.objekt, schreibt: [] });
       gesten.get(k).schreibt.push(i + 1);

@@ -58,7 +58,7 @@ export function fuhrparkLage({ data, mitarbeiter = [], fp = {}, heute = "" } = {
   const schaden = offeneSchaeden(fp.ereignisse);
   // un Schaden ouvert : le véhicule entre dans la règle comme « werkstatt » (indisponible, proposé à personne)
   const fahrzeuge = (fp.fahrzeuge || []).map((f) => (f && schaden.has(f.id) && f.status !== "stillgelegt" ? { ...f, status: "werkstatt", _schaden: schaden.get(f.id) } : f));
-  const bedarf = fahrzeugBedarf({ data, montage: montageAb(heute), mitarbeiter, fahrzeuge, zuordnungen: fp.zuordnungen || [], fuehrerscheine: fp.fuehrerscheine || {}, vorschlagMax: 4 });
+  const bedarf = fahrzeugBedarf({ data, montage: montageAb(heute), mitarbeiter, fahrzeuge, zuordnungen: fp.zuordnungen || [], protokolle: fp.protokolle || [], fuehrerscheine: fp.fuehrerscheine || {}, vorschlagMax: 4 });
   const out = []; Object.defineProperty(out, "fahrtage", { value: new Set(bedarf.flatMap((b) => (b.tage || []).filter((t) => t.datum >= heute).map((t) => `${b.name}|${t.datum}`))).size });   // ressourcen:info_1223 : « 9 von 24 Fahrtagen »
   for (const b of bedarf) {
     const tage = (b.tage || []).filter((t) => t.datum >= heute);
@@ -76,7 +76,7 @@ export function fuhrparkLage({ data, mitarbeiter = [], fp = {}, heute = "" } = {
     if (!motive.size) continue;
     const rest = { ...b, tage, von: tage[0].datum, plaetzeNoetig: Math.max(1, ...tage.map((t) => t.plaetzeNoetig || 1)) };
     const fzTag = tage.map((t) => t.fahrzeugId && fahrzeuge.find((x) => x && x.id === t.fahrzeugId)).find(Boolean) || null;
-    if (rest.von !== b.von && ["kein_fahrzeug", "fahrzeug_gesperrt", "schaden", "tuev", "plaetze"].some((m) => motive.has(m))) rest.vorschlaege = fahrzeugVorschlaege({ bedarf: rest, fahrzeuge, zuordnungen: fp.zuordnungen || [], max: 4 });
+    if (rest.von !== b.von && ["kein_fahrzeug", "fahrzeug_gesperrt", "schaden", "tuev", "plaetze"].some((m) => motive.has(m))) rest.vorschlaege = fahrzeugVorschlaege({ bedarf: rest, fahrzeuge, zuordnungen: fp.zuordnungen || [], protokolle: fp.protokolle || [], max: 4 });
     out.push({ ...rest, betroffen: tage.filter((_, i) => jeTag[i].size), tageJe: Object.fromEntries([...motive].map((m) => [m, tage.filter((_, i) => jeTag[i].has(m))])), fsText: motive.has("fuehrerschein") ? fuehrerscheinStatus((fp.fuehrerscheine || {})[b.maId] || null, new Date(`${tage[tage.length - 1].datum}T12:00:00Z`)).label : "", versBis: fzTag ? versicherungBis(fp.versicherungen, fzTag.id) : "", tuevBis: fzTag ? String(fzTag.tuevBis || "").slice(0, 10) : "", motive: [...motive].sort((x, y) => RANG.indexOf(x) - RANG.indexOf(y)), schaden: sch });
   }
   // un même véhicule n'est jamais proposé deux fois le même jour : chaque besoin prend le premier véhicule encore libre

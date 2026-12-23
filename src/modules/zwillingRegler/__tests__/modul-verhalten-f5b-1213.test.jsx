@@ -313,7 +313,7 @@ describe("⑦ Material : Mindestbestand prévu (débit × plan), retours à la B
   it("AUS : rien ; montés sur une ligne existante (Material : la tête du module ; Material-QR : seulement l'écran autonome)", () => {
     expect(r(h(MaterialZwillingPanel, { mat: { inventar: [] }, weeks: [] }))).toBe("");
     expect(r(h(MaterialZwillingPanel, { an: true, mat: { inventar: [], bewegungen: [] }, weeks: [], heute: "2026-12-13" }))).toContain("Kein Artikel erreicht");
-    aufBestehenderZeile("src/modules/material/components/MaterialModulKopf.jsx", '<MaterialZwillingPanel mat={mat} weeks={weeks} zuSeg={setSeg} />');
+    aufBestehenderZeile("src/modules/material/components/MaterialModulKopf.jsx", '<MaterialZwillingPanel mat={mat} weeks={weeks} zuSeg={setSeg} seg={seg} />');
     aufBestehenderZeile("src/modules/material/components/MaterialVerfolgung.jsx", "{!eingebettet && <MaterialZwillingPanel mat={mat} weeks={weeks} nurRueckgaben />}");
     for (const v of ["material", "matverfolgung"]) { expect(satzStand(v, { an: false })).toBe("geplant"); expect(satzStand(v, { an: true })).toBe("fait"); }
   });

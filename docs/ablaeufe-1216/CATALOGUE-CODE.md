@@ -17,7 +17,7 @@
 
 | | nombre |
 |---|---|
-| fichiers lus | 6202 |
+| fichiers lus | 6232 |
 | fonctions qui écrivent | 752 |
 | gestes (atteints par un écran) = Schritte | 454 |
 | tâches du système (aucun écran) | 298 |
@@ -76,12 +76,12 @@
 
 | Ablauf | Schritt | geste (fichier:ligne) | écran | profil | peut aussi | droit |
 |---|---|---|---|---|---|---|
-| Kv | 1. Antrag Stellen | `src/modules/antraege/repository.js:302` | `src/modules/antraege/components/MaSonstigeAntraege.jsx:252` | mitarbeiter | — | antraege (module, `src/lib/roles.js:1540`) |
-| Kv | 2. Tausch Kollege Antwort | `src/modules/antraege/repository.js:463` | `src/modules/antraege/components/MaSonstigeAntraege.jsx:422` | mitarbeiter | — | antraege (module, `src/lib/roles.js:1540`) |
+| Kv | 1. Antrag Stellen | `src/modules/antraege/repository.js:302` | `src/modules/antraege/components/MaSonstigeAntraege.jsx:253` | mitarbeiter | — | antraege (module, `src/lib/roles.js:1540`) |
+| Kv | 2. Tausch Kollege Antwort | `src/modules/antraege/repository.js:463` | `src/modules/antraege/components/MaSonstigeAntraege.jsx:423` | mitarbeiter | — | antraege (module, `src/lib/roles.js:1540`) |
 | Kv | 3. Antrag Bearbeiten | `src/modules/antraege/repository.js:505` | `src/modules/antraege/components/SonstigeAntraegeBereich.jsx:85` | verwaltung | teamleiter, einsatzleiter, lohn | antraege (module, `src/lib/roles.js:1540`) |
 | Kv | 4. Tausch Umsetzen | `src/modules/antraege/repository.js:679` | `src/modules/antraege/components/SonstigeAntraegeBereich.jsx:95` | verwaltung | teamleiter, einsatzleiter, lohn | antraege (module, `src/lib/roles.js:1540`) |
 | Kv | 5. Genehmigung Zuruecknehmen | `src/modules/antraege/repository.js:971` | `src/modules/antraege/components/SonstigeAntraegeBereich.jsx:123` | verwaltung | teamleiter, einsatzleiter, lohn | antraege (module, `src/lib/roles.js:1540`) |
-| Kv | 6. Tausch Zurueckziehen | `src/modules/antraege/repository.js:1058` | `src/modules/antraege/components/MaSonstigeAntraege.jsx:452` | mitarbeiter | — | antraege (module, `src/lib/roles.js:1540`) |
+| Kv | 6. Tausch Zurueckziehen | `src/modules/antraege/repository.js:1058` | `src/modules/antraege/components/MaSonstigeAntraege.jsx:453` | mitarbeiter | — | antraege (module, `src/lib/roles.js:1540`) |
 | Kv | 7. Abzug Stornieren | `src/modules/antraege/repository.js:1155` | `src/legacy/App.jsx:9693` | verwaltung | teamleiter, einsatzleiter, lohn | antraege (module, `src/lib/roles.js:1540`) |
 | Kv | 8. Antrag Loeschen | `src/modules/antraege/repository.js:1248` | `src/legacy/App.jsx:9693` | verwaltung | teamleiter, einsatzleiter, lohn | antraege (module, `src/lib/roles.js:1540`) |
 | Kv | 9. Antrag Wiederherstellen | `src/modules/antraege/repository.js:1306` | `src/modules/antraege/components/SonstigeAntraegeBereich.jsx:330` | verwaltung | teamleiter, einsatzleiter, lohn | antraege (module, `src/lib/roles.js:1540`) |
@@ -533,9 +533,9 @@
 
 | Ablauf | Schritt | geste (fichier:ligne) | écran | profil | peut aussi | droit |
 |---|---|---|---|---|---|---|
-|  befunde | 1. Befund Anlegen | `src/modules/statistik/befunde.js:127` | `src/modules/statistik/components/Wirtschaft.jsx:344` | statistiker | — | kosten (module, `src/lib/roles.js:1374`) |
-|  befunde | 2. Befund Abschliessen | `src/modules/statistik/befunde.js:217` | `src/modules/statistik/components/Wirtschaft.jsx:734` | statistiker | — | kosten (module, `src/lib/roles.js:1374`) |
-|  befunde | 3. Aufgabe Verknuepfen | `src/modules/statistik/befunde.js:284` | `src/modules/statistik/components/Wirtschaft.jsx:707` | statistiker | — | kosten (module, `src/lib/roles.js:1374`) |
+|  befunde | 1. Befund Anlegen | `src/modules/statistik/befunde.js:127` | `src/modules/statistik/components/Wirtschaft.jsx:349` | statistiker | — | kosten (module, `src/lib/roles.js:1374`) |
+|  befunde | 2. Befund Abschliessen | `src/modules/statistik/befunde.js:217` | `src/modules/statistik/components/Wirtschaft.jsx:741` | statistiker | — | kosten (module, `src/lib/roles.js:1374`) |
+|  befunde | 3. Aufgabe Verknuepfen | `src/modules/statistik/befunde.js:284` | `src/modules/statistik/components/Wirtschaft.jsx:714` | statistiker | — | kosten (module, `src/lib/roles.js:1374`) |
 |  entscheidungen | 1. Vorschlagen | `src/modules/statistik/entscheidungen.js:75` | `src/modules/statistik/components/WirtschaftCockpit.jsx:561` | statistiker | — | kosten (module, `src/lib/roles.js:1374`) |
 |  entscheidungen | 2. Korrigieren | `src/modules/statistik/entscheidungen.js:191` | `src/modules/statistik/components/WirtschaftCockpit.jsx:644` | statistiker | — | kosten (module, `src/lib/roles.js:1374`) |
 |  entscheidungen | 3. Wirkung Erfassen | `src/modules/statistik/entscheidungen.js:276` | `src/modules/statistik/components/WirtschaftCockpit.jsx:970` | statistiker | — | kosten (module, `src/lib/roles.js:1374`) |

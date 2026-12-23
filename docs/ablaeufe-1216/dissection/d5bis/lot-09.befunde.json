@@ -622,7 +622,7 @@
         "beleg": "src/modules/zwillingZustand/assistenten.js:409"
       },
       "erkennung": {
-        "heute": "useSinnMelden/useAssistentMelden beim Rendern der Schirme src/modules/zwillingZustand/assistenten.js:409; zustandBeobachten im Browser src/modules/zwillingZustand/zustand.js:135",
+        "heute": "useSinnMelden/useAssistentMelden beim Rendern der Schirme src/modules/zwillingZustand/assistenten.js:409; zustandBeobachten im Browser src/modules/zwillingZustand/zustand.js:137",
         "fehlt_de": "Serverseitige Messung ohne geöffnete App (Cron), heute nur wenn ein Schirm offen ist."
       },
       "signal": {
@@ -1078,10 +1078,10 @@
     },
     {
       "id": "zustand.kompassMelden",
-      "beleg": "src/modules/zwillingZustand/zustand.js:156",
+      "beleg": "src/modules/zwillingZustand/zustand.js:158",
       "schreibt": "RPC zwilling_fakten_melden (p_quelle kompass)",
       "profil": "angemeldetes Dispositions-Profil",
-      "rechtZeile": "src/modules/zwillingZustand/zustand.js:151"
+      "rechtZeile": "src/modules/zwillingZustand/zustand.js:153"
     },
     {
       "id": "zustand.ereignisMelden",

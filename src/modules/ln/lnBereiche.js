@@ -72,5 +72,6 @@ export function lnZielReiter(lnZiel, da = {}) {
   const u = lnZiel && lnZiel.unteransicht;
   // A2-TERRAIN 23.12 : une Baustelle nommée sans onglet — ce qui attend une décision sous « Zu prüfen », sinon sa carte sous « Fehlend »
   if (lnZiel && !lnZiel.key && !u && lnZiel.bi != null) return da.zuPruefen && da.zuPruefen(lnZiel.bi) ? "offen" : "zeitraum";
+  if (u === "rechnung") return u;   // MA-2 23.12 : « Rechnung öffnen » de la Lage ; cet onglet est toujours là
   return ZIEL_REITER.includes(u) && da[u] ? u : "offen";
 }

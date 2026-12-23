@@ -3,6 +3,7 @@
 // la garde vérifie que MaHeute.jsx est intact ; l'état FINAL d'App.jsx, lui, est prouvé à l'octet contre la production h90 et h88 par les listes fermées
 // (titel-normal-ma-1222, reiter-ohne-emoji-1222, komplemente-1222). Un commit absent d'ici reste rouge.
 export const COMMITS_APP_1223 = Object.freeze([
+  "305a18bc77a4e0945c2baa2e325104108949d6d9",   // Lage : la situation en une phrase (S5) ; dans App.jsx, un seul mot de plus : `plan` donné à la Lage si le profil a le Wochenplan
   "bd817ae85e23369d8a1934401224ddde411be273",   // Un Mitarbeiter qui part : la liste de ses Schichten, « Ersatz suchen » pour chacune (suite de fd09ca11cf9)
   "050db3546bf226409cd39ff188da4df3d6460bb1",   // h97b + h98 : rouges corrigés (bancs réunis, message en clair, taille de police, style de page)
   "95821f623feade7595f788a6b0fea860bfc8b5b5",   // Material : « Senden » sans texte le dit au lieu de rester muet

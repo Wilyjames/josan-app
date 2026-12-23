@@ -8,15 +8,13 @@
 //   ④ AN, Lage : le goulot choisi par le Soll se dit « liegt am weitesten unter seinem Soll: − 107,2 Std. » (pas « verliert
 //      die meisten Stunden: − 40 », faux : Bestätigt perd 67,2) ; les tuiles gardent la décimale (« 107,2 Stunden ») ;
 //   ⑤ le module ne lève jamais et ne lit que sa clé.
-//  LAGE KLAR (d898b1f2907, 23.12, défaut signalé par le Chef, sans clé) : l'empreinte de `lage_seite` seule est relevée à nouveau. Les deux rendus comparés balise par
-//  balise : la raison à la place de « nicht gemessen », la liste du téléphone, « Nichts zu öffnen » ôté sous un chiffre sans porte, leurs règles CSS ; rien d'autre.
 //  Horloge figée (15.12.2026, 10:00 Berlin), UTC et Europe/Berlin. DONNÉES INVENTÉES. Aucun appel à Lexoffice (supabase
 //  simulé), aucune donnée de paie.
 // ============================================================
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
-import { ohneKetteCss } from "./_cssKette1223.js";
+import { ohneKetteCss, ohneLageKlar } from "./_cssKette1223.js";
 import { describe, it, expect, vi, beforeAll, afterAll } from "vitest";
 
 vi.mock("../../supabase.js", () => ({ supabase: { from: () => ({ select: () => ({ order: () => ({ limit: async () => ({ data: [], error: null }) }) }) }), rpc: async () => ({ data: null, error: null }) } }));
@@ -25,6 +23,7 @@ const SCHALTER = "hotfix:zahlen_1215";
 const K13 = "hotfix:pruefen_statt_verlust_1215";
 const AUS = [undefined, "aus", "AN", "true", "", "ein"];
 const BASIS = JSON.parse(fs.readFileSync(path.join(process.cwd(), "src/__tests__/zahlen-1215/fixtures/hotfix-zahlen-1215-aus.json"), "utf8"));
+const LAGE_KLAR = JSON.parse(fs.readFileSync(path.join(process.cwd(), "src/__tests__/zahlen-1215/fixtures/lage-klar-1223-paare.json"), "utf8"));
 let M, S, GRUND;
 
 async function karte(extra) {
@@ -57,7 +56,7 @@ describe("hotfix:zahlen_1215 ① AUS = la base 2de138471b (reprise/k8c-1215, san
   for (const w of AUS) {
     it(`clé ${JSON.stringify(w)} → chaque scène = son md5 de la base`, async () => {
       await karte(w === undefined ? {} : { [SCHALTER]: w });
-      const a = await S.alle(); a.lage_seite = ohneKetteCss(a.lage_seite);   // la règle CSS du 23.12, nommée
+      const a = await S.alle(); a.lage_seite = ohneLageKlar(ohneKetteCss(a.lage_seite), LAGE_KLAR.paare);   // la règle CSS et LAGE KLAR du 23.12, nommées
       for (const [n, v] of Object.entries(a)) expect({ md5: S.md5(v), laenge: v.length }, `${n} ${String(w)}`).toEqual(BASIS.szenen[n]);
     }, 120000);
   }

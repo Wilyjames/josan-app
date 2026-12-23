@@ -3,6 +3,7 @@
 // reprennent MaterialMaBereich.jsx (mêmes fonctions de logic.js / rueckgabeTuer.js, mêmes gardes).
 // Feuilles mtUeb / mtFoto / mtArt / mtScan : pas encore convertibles (option de l'outil commun en attente) —
 // en attendant, elles ouvrent l'écran existant MaterialMaBereich (Übergabe, Foto, Rückgabe, QR-Scan).
+import { maPlatzAn } from "../../lib/maPlatz1223.js"; import PlatzZu from "../ma-design/PlatzZu.jsx";
 import { heldSatz } from "../material/heldSatz.js"; import { useMemo, useState } from "react";
 import { tt } from "../../i18n.js";
 import { useBuero } from "./useBuero.js"; import { kopfDatum, kopfKuerzel, kopfGlocke } from "./kopfWerte.js";
@@ -35,7 +36,7 @@ const springe = (id) => { const el = typeof document !== "undefined" ? document.
 
 export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen = false, updateWeek, onTeam, mitKopf = false, onGlocke, onProfil, glockeZahl = 0 }) {
   const mat = useMaterial(); const zahl = (n) => ((mat.gelesen === false || fehlt) && !n ? STRICH : n);
-  const buero = useBuero();
+  const buero = useBuero(), platz = !buero && maPlatzAn();   // ma:platz_1223
   const [blatt, setBlatt] = useState(null);   // "bs" | "pr" | { art: "voll" | "teil" | "ab", id } (FIX-TANK : les trois issues d'une Übergabe en un clic)
   const [fotoGesehen, setFotoGesehen] = useState({});   // Übergabe-Id → true : n°310 ⑨ — « Foto zuerst öffnen », bevor die drei Issues freigegeben sind
   const [alt, setAlt] = useState(null); const [scan, setScan] = useState(false); const altZu = useRueckTaste(!!alt, () => setAlt(null)); const scanZu = useRueckTaste(scan && !nurLesen, () => setScan(false));   // PR-ma-f-03 : le Retour ferme aussi le scanner   // { id } : l'écran existant ; scan : le scanner au premier tap (P004-06) ; retour du navigateur = « ‹ Material » (P004-08)
@@ -93,13 +94,12 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
             {"Mein Material"}
           </div>
           <h2>
-            {"Alles im Blick."}
-            <br />
+            {platz ? null : <>{"Alles im Blick."}<br /></>}
             {heldSatz({ gelesen: mat.gelesen, bei: mein.length, unterwegs: uebergaben.length, pruefung: pruefung.length })}
           </h2>
-          <p className="mx-hp">
+          {platz ? null : <p className="mx-hp">
             {"Scanne den QR-Code beim Mitnehmen und beim Zurückbringen. So weißt du jederzeit, was noch bei dir ist."}
-          </p>
+          </p>}
           {!nurLesen && <button className="mx-btn gold mx-mt-scan" data-anker="ma-material-scan" data-a="mtScan" onClick={() => setScan(true)}>
             <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M4 7.5h3l1.5-2.5h7L17 7.5h3a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 20 19.5H4A1.5 1.5 0 0 1 2.5 18V9A1.5 1.5 0 0 1 4 7.5z" />
@@ -272,7 +272,7 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
                   : (mat.fehler || fehlt) && <><small>{"Es kann also noch etwas bei dir sein."}</small><button className="mx-btn line" data-anker="ma-material-erneut" onClick={() => { quelleNeuLaden(MATERIAL_KEY); mat.refresh && mat.refresh(); }}>{"Erneut laden"}</button></>}
               </span>
             </div>
-          ) : (
+          ) : platz ? null : (
           <p className="mx-lead">
             {"Diese Positionen wurden dir zugeordnet. Wähle eine Karte, wenn du Material ins Lager zurückbringst."}
           </p>
@@ -406,6 +406,7 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
             {ueb}
             {bei}
             {verl}
+            {platz ? <PlatzZu titel="So geht es" anker="ma-material-so-gehts" text="Scanne den QR-Code beim Mitnehmen und beim Zurückbringen. So weißt du jederzeit, was noch bei dir ist. Unter „Noch bei mir“ stehen die Positionen, die dir zugeordnet sind. Wähle eine Karte, wenn du Material ins Lager zurückbringst." /> : null}
           </>
         )}
       </div>

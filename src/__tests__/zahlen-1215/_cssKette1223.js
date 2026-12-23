@@ -18,3 +18,7 @@ export function ohneKetteCss(html) {
   }
   return s;
 }
+/** LAGE KLAR : la liste fermée de fixtures/lage-klar-1223-paare.json, chaque paire trouvée EXACTEMENT une fois, sinon rouge. */
+export function ohneLageKlar(html, paare) {
+  return paare.reduce((s, [neu, alt], i) => { if (s.split(neu).length !== 2) throw new Error(`NON PROUVÉ : LAGE KLAR, paire ${i + 1} trouvée ${s.split(neu).length - 1} fois`); return s.replace(neu, () => alt); }, html);
+}

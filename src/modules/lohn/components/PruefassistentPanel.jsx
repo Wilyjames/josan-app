@@ -9,7 +9,7 @@
 //  de Schichten et de retenues. Traduire ici évite de tordre l'un ou
 //  l'autre.
 // ============================================================
-import { nichtAllesGeladen, zahlOderStrich, leerSatz } from "../../../lib/planUngelesen.js"; import { useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { nichtAllesGeladen, oderLuecke, zahlOderStrich, leerSatz, QUELLE } from "../../../lib/planUngelesen.js"; import { useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { tt } from "../../../i18n.js";
 import { euroTausend as euro, clean, gleicherName } from "../../../lib/format.js";   // 04.11.2026 · AUD-D16-G5-004 : l'euro des écrans Lohn porte son point de milliers
 import { heuteIso, monthLabel } from "../../../lib/dates.js";
@@ -127,7 +127,7 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
     const vergangen = vergangeneMonate({ vormonate, statusMap, sd, heute, offenIm });
     return { zeilen, punkte, kopf, res, monat, sd, heute, offen, pruefung, gedaechtnis, vergangen, orte: gedaechtnisOrte([{ monat, zeilen, res, offen }, ...vergangen]) };
   }, [smart, vormonate, statusMap, sd, heute, offenIm, offen, pruefung, gedaechtnis, zeilen, punkte, kopf, res, monat]);
-  const nichtVoll = !luecke && nichtAllesGeladen() && blocker.gesamt === 0;   /* MA-3 23.12 : aus nicht gelesenen Daten folgt kein « abschlussbereit » */ const bereit = blocker.gesamt === 0;
+  const nichtVoll = !luecke && nichtAllesGeladen(QUELLE.lohn) && blocker.gesamt === 0;   /* MA-3 23.12 : aus nicht gelesenen Daten folgt kein « abschlussbereit » */ const bereit = blocker.gesamt === 0;
 
   return (
     // 05.09.2026 — `lohn-pruef` n'est qu'un ANCRAGE de territoire (`sec` reste
@@ -151,7 +151,7 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
           <span className="pa-marke"><JosanMarke /><b>{tt("Assistent")}</b></span>
           {kopf.geschlossen ? <span className="pa-satz" data-anker="lohn-pruef-beifahrer-geschlossen">{tt("Monat geschlossen")}{kopf.geschlossen.am ? ` ${tt("am")} ${kopf.geschlossen.am}` : ""}{kopf.geschlossen.von ? ` ${tt("von")} ${kopf.geschlossen.von}` : ""}{kopf.geschlossen.erzwungen ? ` (${tt("erzwungen")})` : ""}.{kopf.punkte.length > 0 && <>{" "}{tt("Beim Abschluss offen (nur zur Info):")}{kopf.punkte.map((p) => (<span key={p.typ} className="pa-punkt"><span className="kf-chip grau">{p.anzahl}</span> {tt(p.satz)}</span>))}</>}{luecke && <span role="alert" data-testid="lohn-pruef-luecke">{" "}{tt(luecke.text)}</span>}</span>
             : luecke ? <span className="pa-satz" role="alert" data-testid="lohn-pruef-luecke">{tt(luecke.text)}</span> : kopf.abschliessbar && !offenPunkte.length
-            ? <span className="pa-satz" data-anker="lohn-pruef-beifahrer-frei">{tt(leerSatz("Keine Auffälligkeiten — der Monat kann abgeschlossen werden."))}</span>
+            ? <span className="pa-satz" data-anker="lohn-pruef-beifahrer-frei">{tt(leerSatz("Keine Auffälligkeiten — der Monat kann abgeschlossen werden.", QUELLE.lohn))}</span>
             : <span className="pa-satz" data-anker="lohn-pruef-beifahrer-offen">
               {tt("Der Monat ist ohne diese Punkte nicht abschließbar — nur erzwungen („Trotzdem schließen“):")}{/* 04.11.2026 · AUD-D16-G5-002 : le bouton s'appelle « Trotzdem schließen » — le texte le dit */}
               {offenPunkte.map((p) => (
@@ -161,19 +161,19 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
             </span>}
         </div>
         {smart ? <><PruefVorschau monat={monat} heute={heute} punkte={punkte} pruefung={pruefung} offen={offen} abschluss={abschluss} /><PruefFrage welt={welt} onZiel={onZiel} darf={darf} /></> : null}
-        <div className="hint">{tt("Nur die Auffälligkeiten — was stimmt, steht hier nicht. Nichts wird automatisch geändert: jede Zeile nennt den Mitarbeiter und was zu prüfen ist.")}</div>
+        {sperre && sperre.art === "frage" && <div className="hint orange" role="alert" data-testid="lohn-pruef-frueher">⚠ {tt(sperre.text)}</div>}<div className="hint">{tt("Nur die Auffälligkeiten — was stimmt, steht hier nicht. Nichts wird automatisch geändert: jede Zeile nennt den Mitarbeiter und was zu prüfen ist.")}</div>
 
         {/* La simulation AVANT clôture : la masse, ce qui reste ouvert, et
             l'écart au mois précédent. Trois chiffres, pas un tableau. */}
         <div className="kf-zahlen" style={{ marginTop: 10 }}>
-          <div className="kf-zahl"><b className="tnum">{zahlOderStrich(euroDe(sim.brutto))}</b>
+          <div className="kf-zahl"><b className="tnum">{zahlOderStrich(euroDe(sim.brutto), QUELLE.lohn)}</b>
             <span>{tt("Brutto gesamt")}</span></div>
-          <div className="kf-zahl" data-anker="lohn-pa-stunden"><b className="tnum">{zahlOderStrich(zahlDe(sim.stunden) + " h")}</b>
+          <div className="kf-zahl" data-anker="lohn-pa-stunden"><b className="tnum">{zahlOderStrich(zahlDe(sim.stunden) + " h", QUELLE.lohn)}</b>
             <span>{tt("Stunden")}</span>{sim.abwesenheitStunden > 0 && <small className="tnum">+ {zahlDe(sim.abwesenheitStunden)} h {tt("bezahlte Abwesenheit")}</small>}</div>
           {/* S08 — la tuile reste a l'ecran meme a 0 : c'est le passage de 1 a
               0 qui se mesure, et un chiffre qui s'efface ne se lit pas. */}
           <div className="kf-zahl"><b className={"tnum " + (blocker.ohneSatz > 0 ? "red" : "")}>
-            {zahlOderStrich(blocker.ohneSatz)}</b>
+            {zahlOderStrich(blocker.ohneSatz, QUELLE.lohn)}</b>
             <span>{tt("Null-Euro-Schicht")}</span></div>
           {/* n°72 — Proprietaire : « on doit voir le montant général ET le montant
               avec les Abzüge ». Les deux retenues se coupent au même endroit
@@ -187,7 +187,7 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
             <div className="kf-zahl"><b className="tnum red">−{euroDe(sim.kraftstoff)}</b>
               <span>{tt("Kraftstoff-Abzüge offen")}</span></div>}
           {sim.abzuege > 0 &&
-            <div className="kf-zahl"><b className="tnum">{zahlOderStrich(euroDe(sim.auszahlung))}</b>
+            <div className="kf-zahl"><b className="tnum">{euroDe(sim.auszahlung)}</b>
               <span>{tt("voraussichtliche Auszahlung")}</span></div>}
           {/* HOTFIX 11.11 ① : mois en cours → pas de chiffre (11 jours contre un mois complet) ; couleur neutre, l'écart ne juge pas */}
           {vergleich && (vergleich.laeuft
@@ -238,7 +238,7 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
 
         {luecke && !punkte.length ? null : !anomalien.length && !nullEuro.length
           ? <div className="okrow" style={{ marginTop: 10 }}>{nichtVoll ? "" : "✓"}
-            <span>{tt(leerSatz(offenPunkte.length ? "Keine Auffälligkeiten im Lohn." : "Keine Auffälligkeiten — der Monat kann abgeschlossen werden."))}</span></div>
+            <span>{tt(leerSatz(offenPunkte.length ? "Keine Auffälligkeiten im Lohn." : "Keine Auffälligkeiten — der Monat kann abgeschlossen werden.", QUELLE.lohn))}</span></div>
           : nach !== "person" ? null : <div className="kf-liste" style={{ marginTop: 10 }}>
             {/* S08 — le taux manquant EN PREMIER : c'est le seul point qui
                 rende un euro FAUX, pas seulement douteux. Il mene la ou il se
@@ -345,7 +345,7 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
                     <div className="fns">{tt(w.satz)} · {w.monate.map(monthLabel).join(", ")}</div>
                   </div>))}
               </div>
-              : <div className="fns">{tt(luecke ? "Gerade ist nicht alles geladen. Hier kann etwas fehlen." : "Nichts wiederholt sich in den gelesenen Monaten.")}</div>}
+              : <div className="fns">{tt(oderLuecke("Nichts wiederholt sich in den gelesenen Monaten.", QUELLE.lohn))}</div>}
           {smart && welt ? <PruefOrte orte={welt.orte} /> : null}
           {gedaechtnis.gemessen
             ? <div className="fns">{tt("Vorschüsse und Kraftstoff-Abzüge der Vormonate werden hier nicht nachgelesen.")}</div>

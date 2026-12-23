@@ -56,7 +56,7 @@
    12
   ],
   "fichiers": 620,
-  "lignes": 94150
+  "lignes": 94167
  },
  "gestes": [
   {
@@ -1246,7 +1246,7 @@
    "notiz": null,
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingZustand/zustand.js:156"
+    "src/modules/zwillingZustand/zustand.js:158"
    ]
   },
   {
@@ -3282,7 +3282,7 @@
    "ecran": "Planspiel › Stadt › Autopilot",
    "ausloeser": "clic",
    "profil": "chefin",
-   "recht": "src/modules/planspiel1215/host/plan1222/ville-autopilot/lesen.js:52",
+   "recht": "src/modules/planspiel1215/host/plan1222/ville-autopilot/lesen.js:54",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -3291,8 +3291,8 @@
    "aktiv": true,
    "wo": [
     "src/modules/planspiel1215/host/plan1222/ville-autopilot/VilleAutopilot.jsx:58",
-    "src/modules/planspiel1215/host/plan1222/ville-autopilot/lesen.js:42",
-    "src/modules/planspiel1215/host/plan1222/ville-autopilot/lesen.js:52"
+    "src/modules/planspiel1215/host/plan1222/ville-autopilot/lesen.js:44",
+    "src/modules/planspiel1215/host/plan1222/ville-autopilot/lesen.js:54"
    ]
   },
   {
@@ -5189,7 +5189,7 @@
    "ausloeser": "lecture",
    "profil": "jedes",
    "profil_text": "angemeldetes Dispositions-Profil",
-   "recht": "src/modules/zwillingZustand/zustand.js:151",
+   "recht": "src/modules/zwillingZustand/zustand.js:153",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -5197,7 +5197,7 @@
    "notiz": "D5bis, Lot 9",
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingZustand/zustand.js:156"
+    "src/modules/zwillingZustand/zustand.js:158"
    ]
   },
   {
@@ -20414,7 +20414,7 @@
     "beleg": "src/modules/zwillingZustand/assistenten.js:409"
    },
    "erkennung": {
-    "heute": "useSinnMelden/useAssistentMelden beim Rendern der Schirme src/modules/zwillingZustand/assistenten.js:409; zustandBeobachten im Browser src/modules/zwillingZustand/zustand.js:135",
+    "heute": "useSinnMelden/useAssistentMelden beim Rendern der Schirme src/modules/zwillingZustand/assistenten.js:409; zustandBeobachten im Browser src/modules/zwillingZustand/zustand.js:137",
     "fehlt_de": "Serverseitige Messung ohne geöffnete App (Cron), heute nur wenn ein Schirm offen ist."
    },
    "signal": {
@@ -24092,7 +24092,7 @@
    "text_de": "Ein Assistent oder der Kompass misst eine Abweichung (Unterkunft fehlt, Leerstand, Material unter Minimum, Statistik-Maßnahme fällig, Notation offen, Besetzung weicht ab, Planung Sakra/Funktion offen, Kraftstoff unplausibel, Fahrgemeinschaft).",
    "beleg": "src/modules/zwillingZustand/assistenten.js:409",
    "erkennung": {
-    "heute": "useSinnMelden/useAssistentMelden beim Rendern der Schirme src/modules/zwillingZustand/assistenten.js:409; zustandBeobachten im Browser src/modules/zwillingZustand/zustand.js:135",
+    "heute": "useSinnMelden/useAssistentMelden beim Rendern der Schirme src/modules/zwillingZustand/assistenten.js:409; zustandBeobachten im Browser src/modules/zwillingZustand/zustand.js:137",
     "fehlt_de": "Serverseitige Messung ohne geöffnete App (Cron), heute nur wenn ein Schirm offen ist."
    },
    "signal": {

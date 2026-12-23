@@ -19,6 +19,8 @@ Unterkunft und Fahrgemeinschaft sagt, war zu arm. Dieselbe Ursache stand in mehr
 - Kraftstoff: fehlende Tankbelege mit Summe und ältestem Tag; Anfragen ohne berechneten Weg mit Grund. „Neu von
   Mitarbeitern“ beginnt zugeklappt, wenn dort nur Anfragen stehen, die der Reiter darunter schon zeigt.
 - Unterkunft: der Preis leerer Nächte, geschätzt aus Monatsmiete, Plätzen und 30 Nächten. Ohne Miete kein Betrag.
+- Material, „Woche“: was dem Plan fehlt, steht einmal, in der Materialprüfung vor dem Einsatz, mit Baustelle und nächstem Tag. Die Karte darüber
+  wiederholt es nicht und sagt, wo es steht.
 
 ## Rückweg / Retour: AUS (Standard)
 „aus“ oder nicht gesetzt: die Karten wie bisher.

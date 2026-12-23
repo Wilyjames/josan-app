@@ -29,7 +29,7 @@
 //  Ce fichier ne lit ni le magasin ni l'horloge : l'appelant lui passe ses
 //  lecteurs (`logic.js#materialEngpass`). Une seule assemblée, un seul calcul.
 // ============================================================
-import { clean } from "../../lib/format.js";
+import { clean } from "../../lib/format.js"; import { schalterAn } from "../../lib/schalterKarte.js"; import { berlinDatum, berlinTag } from "../../lib/dates.js";
 import { istAtws, boxenZahl } from "../../lib/atws.js";
 import { artikelZuName, materialBasis, materialSchluessel, einheitFamilie, einheitWort, artikelEinheit } from "./materialName.js";
 
@@ -72,7 +72,7 @@ export function lagerPositionen(zeilen, inventar = [], {
     g.quellen.add(quelle);
     g.zeilen += 1;
     if (v.regel === "taeglich") g.taeglich = true;
-    if (v.dateIso && (!g.dateIso || v.dateIso < g.dateIso)) g.dateIso = v.dateIso;
+    if (v.dateIso && (!g.dateIso || v.dateIso < g.dateIso)) g.dateIso = v.dateIso; if (v.dateIso && berlinTag(v.dateIso) >= berlinTag(now) && (!g.abTag || berlinTag(v.dateIso) < g.abTag)) g.abTag = berlinTag(v.dateIso);   // A4 23.12 : le prochain jour à servir, pas le premier du plan
     if (!g.einheitText && clean(einheit)) g.einheitText = clean(einheit);
     const tag = v.dateIso || `${v.wi || 0}|${v.dtag != null ? v.dtag : "?"}`;
     if (!g.jeTag.has(tag)) g.jeTag.set(tag, new Map());
@@ -122,7 +122,7 @@ export function lagerPositionen(zeilen, inventar = [], {
       einheitKonflikt: [...fremd.values()].some((w) => w.some((x) => x > 0)),
       regel: g.taeglich ? "taeglich" : "vorhaltung",
       ausAtwsBoxen: g.quellen.has("atws-box"),
-      dateIso: g.dateIso, zeilen: g.zeilen,
+      dateIso: g.dateIso, zeilen: g.zeilen, ...(g.abTag ? { abTag: g.abTag } : {}),
     });
   }
   return out;
@@ -165,7 +165,7 @@ export function engpassZeilen(verteilt) {
       imBestand: p.imBestand, imLager: p.imLager, reserviert: p.reserviert, schonDort: p.schonDort,
       fehlt: p.fehlt, artikelId: p.artikelId, dateIso: p.dateIso || "",
       einheit: p.einheit, einheitKonflikt: p.einheitKonflikt, fremd: p.fremd,
-      planNamen: p.planNamen, kandidaten: p.kandidaten, regel: p.regel,
+      planNamen: p.planNamen, kandidaten: p.kandidaten, regel: p.regel, ...(p.abTag ? { abTag: p.abTag } : {}),
     }))
     .sort((a, b) => (a.imBestand - b.imBestand) || b.fehlt - a.fehlt);
 }
@@ -209,7 +209,7 @@ export const mengeMitEinheit = (menge, einheit) => `${String(menge).replace(".",
 export function engpassKurz(e, tt = (s) => s) {
   if (!e.imBestand) return tt("nicht im Lagerbestand angelegt");
   if (e.einheitKonflikt && !(e.fehlt > 0)) return tt("Einheit passt nicht");
-  return `${tt("fehlt")} ${mengeMitEinheit(e.fehlt, e.einheit)}`;
+  return `${tt("fehlt")} ${mengeMitEinheit(e.fehlt, e.einheit)}${woUndWann(e, tt)}`;
 }
 
 /** La phrase du dépli : le besoin, le Lager, le manque, et le désaccord
@@ -224,4 +224,10 @@ export function engpassDetail(e, tt = (s) => s) {
   if (fremd) teile.push(`${tt("Einheit passt nicht")}: ${fremd} ${tt("im Plan")}, ${tt("Lager führt")} ${e.einheit}`);
   if ((e.kandidaten || []).length > 1) teile.push(`${tt("Welcher Artikel?")} ${e.kandidaten.join(" / ")}`);
   return teile.join(" · ");
+}
+
+/** ressourcen:info_1223 (AUS : rien) — la ligne courte dit aussi où cela manque et quel jour on en a besoin. */
+function woUndWann(e, tt) {
+  if (schalterAn("ressourcen:info_1223") !== true) return "";
+  return [clean(e.baustelle), e.abTag ? `${tt("ab")} ${berlinDatum(e.abTag).slice(0, 6)}` : ""].filter(Boolean).map((t) => ` · ${t}`).join("");
 }

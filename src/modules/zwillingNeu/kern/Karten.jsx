@@ -5,15 +5,19 @@ import { useId, useState } from "react";
 import { InfoAntworten } from "../../gemeinsam/info/InfoZeile.jsx";
 import { mehrBekannt, punktVon } from "./info.js";
 import { tonVon } from "./ton.js";
+import { bisKopf } from "./zeit.js";
 import { sucheVon, zeigen } from "./zeigen.js";
+import { faltenOeffnenFuer } from "../../../lib/hotfixEntlasten1215.js";
 import "./stil.css";
 
-// une adresse avec un Kasten ou un ancrage : l'app s'y pose elle-même
-export const hin = (oeffnen, x, mote) => { const r = oeffnen(x.ziel, x), selbst = !!(x.ziel && (x.ziel.anker || /\/kasten-/.test(x.ziel.pfad || ""))); zeigen(selbst ? [] : mote, { anker: selbst }); return r; };
+// une adresse avec un Kasten : l'app s'y pose elle-même ; avec un ancrage : la ligne se cherche à cet endroit. Un ancrage que l'écran ne porte pas (il y en a) : les mots de la carte. « Fall öffnen » pose le dossier sur la Lage : rien à chercher derrière. `such` : la carte connaît l'objet, c'est lui qui vient sous les yeux.
+export const hin = (oeffnen, x, mote) => { const von = globalThis.location ? globalThis.location.pathname : null, r = oeffnen(x.ziel, x), such = x.such || [], selbst = !such.length && !!x.ziel && /\/kasten-/.test(x.ziel.pfad || ""); zeigen(selbst || (x.ziel && x.ziel.view === "lage") ? [] : mote, { anker: selbst, ort: (x.ziel && x.ziel.anker) || null, falten: faltenOeffnenFuer, von, such }); return r; };
 export const Zn = ({ children, ...p }) => <section className="zn" {...p}>{children}</section>;
 export const ZnTitel = ({ children }) => <h2 className="zn-titel">{children}</h2>;
 export const ZnAbschnitt = ({ titel, neben = null, children, ...p }) => <div className="zn-abschnitt" {...p}><h3>{titel}{neben ? <small>{neben}</small> : null}</h3>{children}</div>;
 export const ZnStand = ({ ton = "ruhig", children }) => <span className="zn-stand" data-ton={ton}>{children}</span>;
+/** Le bouton qui ouvre l'endroit d'une chose et la met sous les yeux : le même pour une carte, un sujet et « Was als Nächstes kommt ». */
+export const ZnHin = ({ ding, oeffnen, ...p }) => <ZnKnopf onClick={() => hin(oeffnen, ding, sucheVon(ding))} {...p}>{tt(ding.geste)}</ZnKnopf>;
 export const ZnKnopf = ({ haupt = false, children, onClick, ...p }) => <button type="button" className="zn-knopf" data-art={haupt ? "haupt" : undefined} onClick={onClick} {...p}>{children}</button>;
 
 /** Une chose à faire. `erste` : son bouton est le bouton principal de l'écran. */
@@ -28,7 +32,7 @@ export function ZnEintrag({ eintrag: e, erste = false, oeffnen }) {
         <strong>{tt(e.was)}</strong>
         {ort ? <p className="zn-ort">{ort}</p> : null}
         {e.folge ? <p className="zn-satz"><b>{tt("Sonst:")}</b> {tt(e.folge)}</p> : null}
-        {e.bis ? <p className="zn-satz"><b>{tt(e.seit && e.seit === e.tag ? "Überfällig seit:" : "Bis:")}</b> {e.bis}</p> : null}
+        {e.bis ? <p className="zn-satz"><b>{tt(bisKopf(e))}</b> {e.bis}</p> : null}
         <p className="zn-satz">{tt(e.warumDu)}</p>
         {nur && !nur.length ? null : <button type="button" className="zn-mehrdazu" aria-expanded={mehr} aria-controls={mehr ? id : undefined} aria-label={`${tt(mehr ? "Weniger zeigen" : "Mehr dazu")}: ${tt(e.was)}`} onClick={() => setMehr((x) => !x)}>{tt(mehr ? "Weniger zeigen" : "Mehr dazu")}</button>}
       </div>

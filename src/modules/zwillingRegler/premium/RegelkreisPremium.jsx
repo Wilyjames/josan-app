@@ -35,9 +35,9 @@ export default function RegelkreisPremium({ r, drole, geh }) {
         {kette ? <ZpKette glieder={kette} label={tt("Kette der Stunde — dein Glied")} legende={`${tt("Dein Glied")}: ${tt(gliedText(r))}`} />
           : <ZpChips label={tt("Dein Platz im Regelkreis")}><ZpChip ton="akzent" data-anker="zwilling.regelkreis.glied">{tt(gliedText(r))}</ZpChip></ZpChips>}
         {erst ? (
-          <ZpErst titel={`${tt(erst.text)}${erst.anzahl > 1 ? ` (${erst.anzahl})` : ""}`} anker="zwilling.regelkreis.zuerst"
-            grund={erst.stunden != null ? `${erst.geschaetzt ? "≈ " : ""}${zpStunden(erst.stunden)} ${STD} ${tt("werden frei")}${chiffresLageAn() ? tt(ZIEL_FENSTER) : ""}` : `${erst.anzahl} ${tt(erst.anzahl === 1 ? "Fall" : "Fälle")}`}
-            knopf={erst.aktion && erst.aktion.view && !geh(erst) ? <span className="zp-zeile-meta" data-wer="">{werErledigt(erst.regel)}</span> : <ZpAktion data-geste="regelkreis-aktion" data-regel={erst.regel} onClick={geh(erst)} disabled={!geh(erst)} title={!geh(erst) ? tt("Für diesen Schritt gibt es kein Ziel-Fenster in deinem Menü.") : undefined}>{tt("Jetzt öffnen")}</ZpAktion>} />
+          <ZpErst ueber={erst.nurSehen ? "Zur Kenntnis" : undefined} titel={`${tt(erst.text)}${erst.anzahl > 1 ? ` (${erst.anzahl})` : ""}`} anker="zwilling.regelkreis.zuerst"
+            grund={erst.stunden != null ? `${erst.geschaetzt ? "≈ " : ""}${zpStunden(erst.stunden)} ${STD} ${tt("werden frei")}${chiffresLageAn() ? tt(ZIEL_FENSTER) : ""}` : `${erst.anzahl} ${tt(erst.anzahl === 1 ? "Fall" : "Fälle")}${werEntscheidet(erst, tt)}`}
+            knopf={erst.aktion && erst.aktion.view && !geh(erst) ? <span className="zp-zeile-meta" data-wer="">{werErledigt(erst.regel)}</span> : <ZpAktion data-geste="regelkreis-aktion" data-regel={erst.regel} onClick={geh(erst)} disabled={!geh(erst)} title={!geh(erst) ? tt("Für diesen Schritt gibt es kein Ziel-Fenster in deinem Menü.") : undefined}>{tt(erst.nurSehen ? "Ansehen" : "Jetzt öffnen")}</ZpAktion>} />
         ) : r.alleWahr ? <ZpLeer titel={tt("Alles erledigt — dein Glied hält.")} anker="zwilling.regelkreis.ruhe" />
           : <ZpLeer neutral titel={tt(r.gelesen ? "Keine Aktion offen." : "Deine Liste wird gelesen …")} text={r.gelesen ? tt("Einige Ziele sind noch nicht gemessen.") : ""} />}
         <div className="zp-raster">
@@ -54,7 +54,7 @@ export default function RegelkreisPremium({ r, drole, geh }) {
               <ZpListe als="ol" label={tt("Danach")}>
                 {weiter.map((a, i) => (
                   <ZpZeile key={a.id} rang={i + 2} titel={`${tt(a.text)}${a.anzahl > 1 ? ` (${a.anzahl})` : ""}`}
-                    meta={a.stunden != null ? `${a.geschaetzt ? "≈ " : ""}${zpStunden(a.stunden)} ${STD} ${tt("frei")}${chiffresLageAn() ? tt(ZIEL_FENSTER) : ""}` : `${a.anzahl} ${tt(a.anzahl === 1 ? "Fall" : "Fälle")}`}
+                    meta={a.stunden != null ? `${a.geschaetzt ? "≈ " : ""}${zpStunden(a.stunden)} ${STD} ${tt("frei")}${chiffresLageAn() ? tt(ZIEL_FENSTER) : ""}` : `${a.anzahl} ${tt(a.anzahl === 1 ? "Fall" : "Fälle")}${werEntscheidet(a, tt)}`}
                     rechts={a.aktion && a.aktion.view && !geh(a) ? <span className="zp-zeile-meta" data-wer="">{werErledigt(a.regel)}</span> : <ZpAktion art="leise" data-geste="regelkreis-aktion" data-regel={a.regel} onClick={geh(a)} disabled={!geh(a)}>{tt("Öffnen")}</ZpAktion>} />
                 ))}
               </ZpListe>
@@ -66,4 +66,4 @@ export default function RegelkreisPremium({ r, drole, geh }) {
     </Zp>
   );
 }
-import { chiffresLageAn, ZIEL_FENSTER } from "../../../lib/hotfixChiffresLage1215.js";   // REPRISE 15.12 hotfix:chiffres_lage_1215 (L10) — la base des heures libérées
+import { werEntscheidet } from "../../../lib/nurSehen.js"; import { chiffresLageAn, ZIEL_FENSTER } from "../../../lib/hotfixChiffresLage1215.js";   // REPRISE 15.12 hotfix:chiffres_lage_1215 (L10) — la base des heures libérées

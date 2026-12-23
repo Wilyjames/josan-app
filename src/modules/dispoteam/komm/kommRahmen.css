@@ -1124,7 +1124,8 @@ html[data-komm-voll] #komm-maquette.teamapp,html[data-komm-voll] #komm-maquette.
 
 /* ---- §32 · KOMM-12 passe tablettes (A, 09.11 : 412 / 712 / 768 / 1194, clair et sombre) ----
    ① un aperçu ou un nom trop long finit par « … », il n'est plus tranché au milieu d'une lettre */
-#komm-maquette.teamapp .row :is(.pv,.nm){text-overflow:ellipsis}
+#komm-maquette.teamapp .row .pv{text-overflow:ellipsis}
+#komm-maquette.teamapp .row .nm{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;white-space:normal;overflow:hidden;overflow-wrap:break-word}
 /* ② le rond « J » de Josan (fixe, en bas à droite) couvrait l'envoi de 600 à 760 px (712 portrait) : la saisie lui laisse son couloir,
       celle de Team (#form) comme celle d'un fil Postfach / Baustelle ; au téléphone il vit dans la barre du bas (pas de couloir) */
 @media (min-width:600px){
@@ -1360,6 +1361,9 @@ html[data-komm-voll] #komm-maquette.teamapp,html[data-komm-voll] #komm-maquette.
 #komm-maquette#komm-maquette#komm-maquette.teamapp #clist .row:is(.on,.sel,[aria-current="true"]){background-image:none;box-shadow:inset 0 0 0 100vmax var(--km-gewaehlt)}
 #komm-maquette#komm-maquette#komm-maquette.teamapp #clist .row .av{width:49px;height:49px;flex:0 0 49px;font-size:17px;box-shadow:none}
 #komm-maquette#komm-maquette#komm-maquette.teamapp #clist .row .body{min-height:72px;gap:3px}
+/* un nom sur deux lignes : la rangée grandit, le texte ne touche plus le filet (23.12.) */
+#komm-maquette#komm-maquette#komm-maquette.teamapp #clist .row{height:auto}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #clist .row .body{padding-block:8px}
 #komm-maquette#komm-maquette#komm-maquette.teamapp #clist .row .nm{font-size:16px;font-weight:400;color:var(--wa-tx)}
 #komm-maquette#komm-maquette#komm-maquette.teamapp #clist .row.unread .nm{font-weight:500}
 #komm-maquette#komm-maquette#komm-maquette.teamapp #clist .row .pv{font-size:14px;color:var(--km-pv,var(--wa-meta))}
@@ -1809,7 +1813,7 @@ html[data-komm-voll] #komm-maquette#komm-maquette#komm-maquette.teamapp #right .
 /* Anfragen (faute 9yqi a / 8j8c C) : la 2ᵉ ligne est en flex ; l'ellipse vit sur le texte (span .km-anf-txt), plus rognée net. */
 #komm-maquette.teamapp .km-anf-row .pv>.km-anf-txt{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 /* Chats à 360 (faute 9yqi b) : l'aperçu d'anniversaire sortait de l'écran (82→383 px) sans « … ». */
-#komm-maquette#komm-maquette#komm-maquette.teamapp #clist .row .pv .km-geb-pv{display:block;min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #clist .row .pv .km-geb-pv{min-width:0;max-width:100%;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;white-space:normal;overflow:hidden;overflow-wrap:break-word}
 /* Fil ouvert à ≤ 430 px (faute 8j8c D) : le titre ne gardait que 142 px (112 à 360) ; la pastille de non-lus du chevron, déjà sur
    l'onglet Chats, sort de l'en-tête du fil et le chevron redevient un rond de 40 px. */
 @media (max-width:430px){

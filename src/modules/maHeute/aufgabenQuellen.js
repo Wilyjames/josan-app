@@ -4,6 +4,7 @@
 //  « Heute frei » (HeuteFreiQuellen : le compte des Fristen du jour), plus
 //  la lecture des cartes Für dich. Hooks seuls (pas de composant).
 // ============================================================
+import { praesenzUngelesen } from "./praesenzUngelesen.js";
 import { useEffect, useMemo, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { tt } from "../../i18n.js";
@@ -130,12 +131,12 @@ export function useHeuteAufgaben({ basis = [], basisErledigt = 0, basisGelesen =
         // « 8 Punkte · 150 SA » : les pièces de PSA que la fonction demande (psaFuer, comme le volet PSA de la Schicht).
         const punkte = psaFuer(sd, s.funktion, s.zweitfunktion).length;
         schicht.push({ id: "psa-" + s.id, g: vorBeginn(s) ? 0 : 1, ic: "psa", ton: "gelb", verb: "PSA & Kleidung bestätigen",
-          sub: [punkte ? `${punkte} ${tt("Punkte")}` : s.baustelle, s.funktion].filter(Boolean).join(" · "), due: vorBeginn(s) ? "vor Beginn" : "offen", tuer: onSchicht ? () => onSchicht({ ...s, abschnitt: "psa" }) : null });   // V-19 (ba-01) : la section PSA, pas le haut de la feuille
+          sub: [punkte ? `${punkte} ${tt("Punkte")}` : s.baustelle, s.funktion, tt("sonst fehlt dein Nachweis für diese Schicht")].filter(Boolean).join(" · "), due: vorBeginn(s) ? (s.von ? `vor ${s.von}` : "vor Beginn") : "offen", tuer: onSchicht ? () => onSchicht({ ...s, abschnitt: "psa" }) : null });   // V-19 (ba-01) : la section PSA, pas le haut de la feuille
       }
       if (s.binSakra && s.team.length) {
         const gemeldet = s.team.filter((t) => anwesen && anwesen[t.id]).length;
         if (gemeldet < s.team.length) schicht.push({ id: "praesenz-" + s.id, g: 0, ic: "team", ton: "gelb", verb: "Präsenz deines Teams melden",
-          sub: `${tt("Zeiterfassung — mein Team")} · ${gemeldet} ${tt("von")} ${s.team.length}`, due: "Schichtbeginn", tuer: onSchicht ? () => onSchicht(s) : null });
+          sub: `${tt("Zeiterfassung — mein Team")} · ${praesenzUngelesen(anwesen) ? tt("nicht geladen") : `${gemeldet} ${tt("von")} ${s.team.length}`}`, due: "Schichtbeginn", tuer: onSchicht ? () => onSchicht(s) : null });
         else done++;
       }
     }
