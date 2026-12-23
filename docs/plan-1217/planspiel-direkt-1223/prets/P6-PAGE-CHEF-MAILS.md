@@ -3,11 +3,10 @@
 Ces mails sont l'**invitation** et le **mot de passe oublié**. Fais les pas dans l'ordre, et passe au suivant seulement quand « Vérifier » est bon. Personne d'autre que toi ne tape un mot de passe.
 Les noms de menus viennent de l'aide de Strato et de Supabase : un mot peut différer un peu à l'écran.
 
-## Pas 0. Sans Strato : les invitations par Microsoft (2 minutes)
-1. Dans l'app : **Projekte & Nachträge › LN-Versand (E-Mail) › Absender**, choix « Standard (alle Projekte) ».
-2. Ligne **« Absender für Einladungen »** : choisis une adresse. Seules celles dont la Testmail a réussi sont proposées.
-- **Vérifier :** le message « Gespeichert. » apparaît et l'adresse reste choisie. Les invitations et « Erneut senden » partent alors par Microsoft.
-- **Reste à faire :** « Passwort vergessen? » passe toujours par Strato. Il faut donc aussi les pas 1 à 7.
+## Pas 0. Les invitations par Microsoft : déjà fait
+Relu en production le 23.12. : l'adresse d'envoi est choisie et sa Testmail a réussi. Les invitations et « Erneut senden » passent donc par Microsoft, sans Strato. Tu n'as rien à faire ici.
+- **Pour revoir ce réglage :** dans l'app, **Projekte & Nachträge › LN-Versand (E-Mail) › Absender**, choix « Standard (alle Projekte) », ligne **« Absender für Einladungen »**.
+- **Ce qui dépend encore de Strato :** « Passwort vergessen? ». C'est le but des pas 1 à 7.
 
 ## Pas 1. Strato : la facture
 1. Espace client Strato, choisis le paquet qui porte **josyan.net**. Le 01.10. il était encore verrouillé après ton paiement.
@@ -67,7 +66,7 @@ Puis **Authentication › Rate Limits** : le nombre de mails par heure. Supabase
   - pas d'erreur du tout : le mail est parti, regarde le Spam et attends la fin des 24 heures du pas 3.
 
 ## En attendant : personne ne reste dehors
-**Stammdaten › Mitarbeiter ›** ligne de la personne **› Reset** donne un mot de passe tout de suite, sans mail. Tu le lui dis toi-même. Il faut que son compte existe déjà ; pour une personne jamais invitée, c'est le pas 0.
+**Stammdaten › Mitarbeiter ›** ligne de la personne **› Reset** donne un mot de passe tout de suite, sans mail. Tu le lui dis toi-même. Il faut que son compte existe déjà ; une personne jamais invitée s'invite normalement, par Microsoft.
 
 ## Plus tard (pas urgent)
 Envoyer depuis le domaine de l'app au lieu de l'ancien domaine : à faire seulement quand le pas 7 est bon.

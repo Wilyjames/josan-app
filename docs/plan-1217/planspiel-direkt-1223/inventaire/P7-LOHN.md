@@ -24,19 +24,31 @@ Les bancs s'appellent `src/modules/lohn/__tests__/p7-*-1223*.test.js`.
 ## Derrière une clé neuve éteinte (montant, ou heures du fichier DATEV)
 | Défaut | Même mois, avant → après | Clé | Banc | État |
 |---|---|---|---|---|
-| Fiche d'un sortant retirée : Urlaub, Krank et Feiertag du dernier mois perdus | 2 296 € → 2 936 € (= avec la fiche) | `lohn:austritt_abwesenheit_1223` | `p7-austritt-abwesenheit` 6/6 | FAIT, à relire |
-| Fiche retirée après la fin du mois : la retenue AZK du mois disparaît, puis l'AZK est encore versé | décembre 3 548 € → 2 924 € ; janvier 624 € → 752 € | la même | la même | FAIT, à relire |
-| Contrat changé le 28.12 : tout décembre jugé comme Minijob | 602,88 € → 2 864 € | `lohn:vertrag_ab_datum_1223` | `p7-vertrag-ab-datum` 8/8 | FAIT, à relire |
-| Krank à cheval sur les quatre premières semaines : heures non payées dans le DATEV | 24 h → 8 h, 128 € inchangés | `lohn:datev_stunden_bezahlt_1223` | `p7-krank-wartezeit` 4/4 | FAIT, à relire |
-| Corriger un ancien mois du Büro efface le salaire déjà prévu pour plus tard | décembre 2 200 € → 3 000 € | `lohn:buero_kondition_monat_1223` | `p7-buero-kondition-monat` 6/6 | FAIT, à relire |
-| Vorschuss reporté parce que son mois est déjà validé : plafond calculé sur l'ancien mois | janvier : 450 € retirés → 100 €, reste 350 € dû | `lohn:vorschuss_grenze_monat_1223` | `p7-vorschuss-grenze` 3/3 | FAIT, à relire |
-| Nachweis Büro : pas le montant payé (la paie ne bouge pas) | document 160 € → 960 € ; Fixgehalt 960 € → 3 000 € | `lohn:nachweis_buero_euro_1223` | `p7-nachweis-buero-euro` 7/7 | FAIT, à relire |
-| Nachweis Büro : la chaîne AZK comptait un jour d'absence à 8 h au lieu du Soll par jour (heures, jamais payées) | 20 jours d'Urlaub à 6 h : décembre s'ouvre à 46 h → 6 h | `lohn:buero_kondition_monat_1223` | `p7-buero-kondition-monat` 11/11 | FAIT, à relire |
-| « Kondition entfernen » enlevait aussi le Fixgehalt des mois d'avant encore ouverts | novembre : rien → 2 000 € ; décembre sans Fixgehalt dans les deux cas | la même | le même, et un vrai clic | FAIT, à relire |
-| PDF du Mitarbeiter-Verlauf : le Soll Büro courant valait pour tous les mois | Soll 120 h partout → 80 h en novembre, 120 h en décembre | la même | le même | FAIT, à relire |
-| Büro : on change de mois, le formulaire garde la condition de l'ancien mois | sans objet → novembre montre 2 000 | la même | vrai clic, pas de banc à lui | FAIT, à relire |
+| Fiche d'un sortant retirée : Urlaub, Krank et Feiertag du dernier mois perdus | 2 296 € → 2 936 € (= avec la fiche) | `lohn:austritt_abwesenheit_1223` | `p7-austritt-abwesenheit` 6/6 | FAIT, relu |
+| Fiche retirée après la fin du mois : la retenue AZK du mois disparaît, puis l'AZK est encore versé | décembre 3 548 € → 2 924 € ; janvier 624 € → 752 € | la même | la même | FAIT, relu |
+| Contrat changé le 28.12 : tout décembre jugé comme Minijob | 602,88 € → 2 864 € | `lohn:vertrag_ab_datum_1223` | `p7-vertrag-ab-datum` 8/8 | FAIT, relu |
+| Krank à cheval sur les quatre premières semaines : heures non payées dans le DATEV | 24 h → 8 h, 128 € inchangés | `lohn:datev_stunden_bezahlt_1223` | `p7-krank-wartezeit` 4/4 | FAIT, relu |
+| Corriger un ancien mois du Büro efface le salaire déjà prévu pour plus tard | décembre 2 200 € → 3 000 € | `lohn:buero_kondition_monat_1223` | `p7-buero-kondition-monat` 6/6 | FAIT, relu |
+| Vorschuss reporté parce que son mois est déjà validé : plafond calculé sur l'ancien mois | janvier : 450 € retirés → 100 €, reste 350 € dû | `lohn:vorschuss_grenze_monat_1223` | `p7-vorschuss-grenze` 3/3 | FAIT, relu |
+| Nachweis Büro : pas le montant payé (la paie ne bouge pas) | document 160 € → 960 € ; Fixgehalt 960 € → 3 000 € | `lohn:nachweis_buero_euro_1223` | `p7-nachweis-buero-euro` 7/7 | FAIT, relu |
+| Nachweis Büro : la chaîne AZK comptait un jour d'absence à 8 h au lieu du Soll par jour (heures, jamais payées) | 20 jours d'Urlaub à 6 h : décembre s'ouvre à 46 h → 6 h | `lohn:buero_kondition_monat_1223` | `p7-buero-kondition-monat` 11/11 | FAIT, relu |
+| « Kondition entfernen » enlevait aussi le Fixgehalt des mois d'avant encore ouverts | novembre : rien → 2 000 € ; décembre sans Fixgehalt dans les deux cas | la même | le même, et un vrai clic | FAIT, relu |
+| PDF du Mitarbeiter-Verlauf : le Soll Büro courant valait pour tous les mois | Soll 120 h partout → 80 h en novembre, 120 h en décembre | la même | le même | FAIT, relu |
+| Büro : on change de mois, le formulaire garde la condition de l'ancien mois | sans objet → novembre montre 2 000 | la même | vrai clic, pas de banc à lui | FAIT, relu |
+| Trouvé par RECETTE, déjà en production : un Urlaub ou un Krank accordé au-delà de la sortie est payé (chantier, fiche gardée) | sortie le 10.12, absence jusqu'au 18.12 : 1 280 € → 512 € | `lohn:nach_austritt_unbezahlt_1223` | `p7-nach-austritt` 5/5 | FAIT, relu |
+| Trouvé par RECETTE dans ma clé : un Krank des quatre premières semaines d'un sorti était payé | 1 024 € → 384 € (= avec la fiche) | `lohn:austritt_abwesenheit_1223` | `p7-austritt-abwesenheit` ④ | FAIT, relu |
+| Trouvé dans ma clé : « Entfernen » archive les Anträge de la personne, son Urlaub et son Krank restaient donc perdus dans la vraie app, même clé allumée | 2 304 € → 2 816 € (= avec la fiche) | la même | le même, ⑤ | FAIT, relu |
+| Trouvé par RECETTE dans ma clé (R7) : poser, retirer, reposer, retirer, et les mois du premier retrait redevenaient payés | mars et avril : 1 000 € → rien ; 37 suites fausses sur 5 000 → 0 | `lohn:buero_kondition_monat_1223` | `p7-buero-kondition-monat` 13/13 | FAIT, relu |
+| Trouvé par RECETTE dans ma clé : la ligne Grundlohn du Nachweis Büro devenait négative (total juste) | 83 mois sur 1 500 → 0 ; la paie ne bouge pas | `lohn:nachweis_buero_euro_1223` | `p7-nachweis-buero-euro` 8/8 | FAIT, relu |
+| Trouvé dans ma clé par une garde : un début de contrat refusé (date illisible, mois clos) ne disait rien, `toast` n'existait pas dans cet écran | rien à l'écran → « Vertrag nicht geändert », avec la raison ; le contrat ne bougeait pas | `lohn:vertrag_ab_datum_1223` | vrai clic ⑧, garde `kein-freies-identifiant` | FAIT, relu |
+| Trouvé par une garde : la carte Echtzeit, le manifeste des clés et l'index des fiches ne connaissaient pas mes sept clés | refaits par leurs générateurs, aucun montant | aucune | `w2-datenschicht` | FAIT, lot 18 |
+
+Sans clé, demandé par COORD4 : à la sortie d'une personne krank ce jour-là, l'app affiche un Hinweis (EFZG § 8). Bancs `p7-krank-am-austritt` 3/3, et vrais clics ⑨ (« Mitarbeiter entfernen? ») et ⑩ (Büro, « Austreten »).
 
 ## Vérifié, rien à corriger
+- Clés neuves éteintes, base c8df5beecde contre 0f0be5e8904, épreuve au hasard de RECETTE sur 400 mois : 2 000 lignes de paie, DATEV et Büro compris, 0 centime d'écart.
+- Même comparaison sur 40 années entières (480 mois) : 0 différence.
+- Les deux clés de sortie allumées : fiche retirée ou fiche gardée avec la sortie, 0 écart sur les mêmes 400 mois.
 - Vertragswochenstunden sans garde de mois clos : ce réglage nourrit le Stundenkonto et le contingent, pas le Brutto.
 
 ## Vrais clics, app montée, mêmes gestes avant (c8df5beecde) et après (a0e663b9ebc)
@@ -62,3 +74,4 @@ Retiré de la liste : le tableau des Konditionen à 1440 px. Il défile dans son
 ## Questions pour le Chef
 1. Un contrat qui change exprès au milieu d'un mois : combien d'heures doit-on ce mois-là ? Proposition : partager selon les jours de travail de chaque contrat.
 2. Un Vorschuss repris puis accordé de nouveau garde son ancienne échéance. Proposition : une nouvelle échéance.
+3. Une personne licenciée à cause de sa maladie garde parfois le Krank payé après la sortie (EFZG § 8). L'app ne connaît pas la raison d'une sortie. Proposition : l'app s'arrête à la sortie, et ce cas rare se paie à la main.

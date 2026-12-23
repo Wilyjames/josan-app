@@ -1,4 +1,4 @@
-EN COURS · ligne 29, recette du direct · c2/direkt-abnahme-1223 @ a94d2b11cd8 · **h96d EN PRODUCTION (3ad4ba9ac80) : fuite de la dernière lecture fermée (6/6) ; changement → ville en 4,7 à 5,7 s, quatre mesures sur huit sous 5 s** · ouverts : D3 (de peu), D6, D9 à D12
+EN COURS · ligne 29, recette du direct · c2/direkt-abnahme-1223 @ a94d2b11cd8 · **h96d EN PRODUCTION (3ad4ba9ac80) : fuite de la dernière lecture fermée (6/6) ; changement → ville en 4,7 à 5,7 s, quatre mesures sur huit sous 5 s** · ouverts : D3 (de peu), D6, D9 à D13
 
 ## h96d EN PRODUCTION @ 3ad4ba9ac80, clés de CLES-PROD-1223-H96.tsv (23.12., 09:21 à 09:55)
 | Quoi | 1440 (14/16, puis 15/16) | 390 (14/16, puis 15/16) |
@@ -78,6 +78,12 @@ Moteur seul : 26,1 s, 77 Teile, 241 requêtes.
 - Pas de gain mesurable sur 95a507a0713 pour Zusage et Absage (9 à 13 s alors, 8 à 14 s maintenant) : l'écart entre deux passages reste plus grand que la différence.
 - Quatre autres mondes (R1) rejoués : 11/11 chacun, passage complet en 21 à 27 s.
 - D7, D8 et D9 sont toujours là.
+
+## Réserve R4 · la maison Materialwirtschaft (h96d 3ad4ba9ac80, `haus.mjs`)
+Les sept pièces s'ouvrent à 1440 et à 390, avec le même contenu. Justes face à la base (`state:material`) : 2 besoins que le stock ne couvre pas, 2 articles sous le minimum, 1 retour à contrôler, aucune perte. Écarts : **D15** et **D16**.
+
+## Réserve R4 · la maison Fuhrpark (h96d 3ad4ba9ac80, `haus.mjs`)
+Les six pièces s'ouvrent à 1440 et à 390, avec le même contenu. Les 8 véhicules de la base (`state:fuhrpark`) y sont, chacun une seule fois et dans la bonne pièce : 1 prêt sans conducteur, 4 avec conducteur, 2 à contrôler (TÜV passé le 17.12.2026, TÜV jusqu'au 30.12.2026), 1 en réparation. L'en-tête est juste : 2 points bloqués, 6 choses ouvertes. Écart : les comptes de deux pièces (**D13**).
 
 ## Réserve R4 · la maison Unterkunft (h96b 95cbba9b7a7, `haus.mjs`)
 Les six pièces s'ouvrent à 1440 et à 390, avec le même contenu.
@@ -184,6 +190,10 @@ Réunion d'ESSAI, locale, jamais poussée : h96 @ f0f9ce72ec4 + hôte c2/direkt-
 
 - **D11 · Unterkunft, pièce 3 : « Wer heute Nacht untergebracht ist. 9 »**, alors que 6 lits y sont occupés (7 personnes dans la maison, et l'en-tête dit bien 7). Les 3 logements entiers sont comptés avec les lits. Même famille que D10 : un compte de pièce mélange deux sortes de choses → `bau` (C2-PLAN-BILD).
 - D12 · Unterkunft, pièce 2 : « Der Bedarf steht fest, das Bett fehlt » au-dessus de deux lits LIBRES. La phrase dit le contraire de ce qui est montré → `bau` (C2-PLAN-BILD).
+- D13 · Fuhrpark, même famille que D10 et D11 : la pièce 4 affiche « 8 » en rouge pour 2 véhicules et 6 permis tous valables aujourd'hui ; la pièce 5 affiche « 2 » pour un seul véhicule en panne (le véhicule, puis sa panne). Proposition pour les trois maisons : ne compter que ce qui attend un geste → `bau` (C2-PLAN-BILD).
+- D14, à décider · Fuhrpark, pièce 4 : un permis de la base inventée expire dans 12 jours, la pièce le montre comme les autres, sans le dire. Pour un véhicule, elle annonce le TÜV qui approche (« TÜV bis 30.12.2026 »). Ne pas montrer la date d'un permis est voulu (`modell1222/domaenen/fuhrpark.js`) ; dire « läuft bald ab » sans date resterait possible → C2-PLAN-BILD.
+- **D15 · Materialwirtschaft, pièce 3 : « Hier liegt, was ausgegeben werden kann. 26 weitere Artikel im Lager »**, alors que 3 articles seulement ont du stock. Les 23 autres viennent du catalogue de base (`MATERIAL_STAMMDATEN`, stock 0, sans minimum) : ils comptent comme « ruhig » (`modell1222/domaenen/material.js`) → n'y mettre que les articles avec du stock libre → C2-PLAN-BILD.
+- D16 · Materialwirtschaft, pièce 5 : « Hier steht, was auf den Baustellen ist », 1 affiché, 3 sorties en cours dans la base. La pièce ne montre que ce qui est dehors depuis plus de 7 jours : dire cette règle dans la phrase, ou montrer les trois → C2-PLAN-BILD.
 
 ## Défauts fermés
 - D1 · onglets de pièces couverts par l'ombre : corrigé par C2-PLAN-DESIGN, vérifié ici.

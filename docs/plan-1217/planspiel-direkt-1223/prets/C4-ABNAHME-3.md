@@ -1,17 +1,23 @@
-EN COURS · c4/direkt-abnahme3-1223 · **h96c (c8df5beecde) : rien contre la pose jusqu'ici** · **fausses cloches : 8b711216d6e (COORD2) comme base, plus la relance de K5** · mesure « avant » du Zwilling faite en images, temps en cours
+EN COURS · c4/direkt-abnahme3-1223 · **fausses cloches : 45d9150008e BON, peut être posé** · h96c (c8df5beecde) : rien contre jusqu'ici · réception de l'ordre 1 (1132842ae39) en cours
 
-# Fausses cloches : deux corrections jugées (schreibt-in-der-panne.mjs, app montée, clés H96, base inventée)
+# VERDICT : c4/fix-karte-eins-1223 @ 45d9150008e, BON (23.12.2026, 11:30)
 
-| Cas | 8b711216d6e (COORD2) | 1461f6e7c38 (K5) |
+App montée, clés H96, base inventée, deux mondes neufs par essai. Scripts : schreibt-in-der-panne, klick-holt-karte, quittung-in-der-panne.
+
+| Cas | Joué chez | Résultat |
 |---|---|---|
-| app_config coupée | Direction, Projektmanager, Verwaltung, Mitarbeiter : 0 cloche, 0 document | Direction, Mitarbeiter : pareil |
-| pareil, sur cinq écrans de modules | Direction, Material : pareil | Material : pareil |
-| serveur muet 20 s, puis « Erneut versuchen » | Direction : 0 ; ensuite 11 appels, la carte n'est pas redemandée | Direction : 0 ; ensuite 106 appels, l'app travaille |
-| app_config revient après 25 s, sans recharger | Direction : 0 ; les automates restent muets | Direction : ils repartent ; 64 ordres du Zwilling |
+| app_config coupée | les 16 profils | 0 fausse cloche, 0 document, 0 écriture de trop, pendant et après |
+| pareil, plus cinq écrans de modules | Direction, Material | pareil |
+| elle revient seule après 25 s | Direction, Verwaltung, Mitarbeiter | relue dans la seconde qui suit, sans recharger ; rien de faux |
+| retour du réseau | Direction, Einsatzleitung | relue en moins de 0,1 s |
+| serveur muet, clic « Erneut versuchen » | Direction | relue 91 et 133 ms après le clic |
+| serveur qui tombe après le profil | Direction | 0 fausse cloche, 0 document |
+| carte lente (6 s) | Direction | 0 fausse cloche, 0 document |
+| Quittung pendant la panne | Direction | gardée sur l'appareil, puis UNE ligne, même contenu que sans panne ; pareil si la page est rechargée en pleine panne |
 
-- Les 64 ordres ne sont pas un défaut : une ouverture normale de 7 minutes, sans panne, en crée aussi 64, à la 291e seconde (passage voulu toutes les 5 minutes).
-- À ajouter à COORD2 : redemander la carte après 15 à 30 s, et au clic. Lu dans le code, pas vu à l'écran : MaterialVerfolgung.jsx n'attend pas la carte.
-- Non fini : les autres profils sur 8b711216d6e.
+- Au retour partent 52 à 64 ordres du Zwilling, et deux fois une demande de LN de la bande : les automates voulus, avec la carte lue. Une ouverture normale de 7 minutes crée aussi 64 ordres.
+- Non essayé : la vraie base, un vrai téléphone, un geste autre que la Quittung pendant la panne, deux appareils. QR-Verfolgung : rien n'est parti, mais le banc n'a peut-être pas le cas qui déclenche.
+- Les versions seules (8b711216d6e de COORD2, 1461f6e7c38 de K5) sont remplacées.
 
 # Écrans du Zwilling, mesure « avant » (zwilling-mass.mjs, h96c, clés H96, base inventée)
 

@@ -23,3 +23,9 @@ Change pour l'utilisateur : le Planprüfer ne signe plus sa ligne depuis le comp
 Joués : banc neuf `app-1223-bezug` 16 rouges sur 17 sur l'ancien code, 17 verts après ; module entier sans PGlite 1989 verts ; 64 bancs voisins 1591 verts, 2 fichiers rouges : `regex-ohne-lookbehind` (cherchait le motif du numéro à son ancienne place, adapté, rejoué 16 verts) et `tagesbericht/app-kopplung` (délai dépassé dans la grande série, 22 verts rejoué seul) ; lint propre.
 Reste à décider : Handschalter à un seul sens, le personnel reste à 2 et l'écart se dit ; Bahnübergangsposten sans fonction propre au Wochenplan ; jours fériés non jugés pour « werktags » ; samedi compté Werktag.
 Non joués après les lots 4 et 5 : images de l'app montée.
+
+## Lot 6 · 01cbbaa8fd8 et b84813d972c · P12, P15, M2 à M6, N1 à N3
+Joués : bancs neufs `app-1223-rest` et suite de `app-1223-dossier-schirm`, 15 rouges sur 27 sur l'ancien code, tous verts après ; M5 rouge sur la version d'avant le lot 4 ; zone courte 1 rouge puis vert ; module entier sans PGlite 2007 verts avant la dernière ligne (zone courte), puis 178 verts sur les bancs de la feuille et les bancs neufs ; voisins, gardes et PGlite 1607 verts, 1 rouge par délai dépassé (`tagesbericht/app-kopplung`), vert rejoué ensuite ; lint du module propre.
+Attente changée : `modul-verhalten-f5b-1213` (l'endroit du panneau du Zwilling).
+Images avant et après, app montée et PDF, données inventées : `bilder-P2-PROJEKTIERUNG/`. Tous les écrans du module parcourus à 1440 ou à 390 sur l'app rebâtie, sans erreur d'écran ; les images datent d'avant la correction de la zone courte.
+Non joués : la suite entière de l'app hors du module et de ses voisins ; un vrai Sicherungsplan ; un vrai téléphone.
