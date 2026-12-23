@@ -431,3 +431,19 @@ Quand une seule source tombe (503) et que la « Welt des Rechenkerns » n'est pa
 - Cause, lue dans le code : dans `public/planspiel-fassung/direkt-8f5cde7f.js`, lignes 572 et 574, `fund('ort.zeit', …)` et `fund('ort.umsetzung', …)` sont appelés sans leur dernier paramètre `weg` ; c'est lui qui écrit « Wird gelesen. » dans une pièce vide (ligne 566). Correction à faire et à rejouer par le propriétaire de la page ; je n'ai rien changé.
 - Rejouer : `scripts/planspiel-direkt-wege-1223/panne-bleibt.mjs`.
 - Les 191 coupures continuent ; aucun faux « Alles in Ordnung. » jusqu'ici, mais le monde du banc n'en montre aucun même sans panne : ce n'est pas une preuve d'absence.
+
+## Ordre 1, sha unique eec79b33092 (c4/app-gesamt-1223) : BON sur les points demandés
+
+Clé `zwilling:nach_planspiel_1223` allumée, 360 × 780, base inventée. Aucun rouge bloquant.
+
+| Point | Résultat |
+|---|---|
+| « Fehlend » (LN-Management) | bon : Musterstadt Gbf sous les yeux |
+| « Korrektur nachfassen » | bon : KW 51, Probeheim Strecke sous les yeux |
+| Boutons LN-Management et Administrator | 15 bons sur 15 ; la carte « Offene Leistungsnachweise der Woche » ne s'est pas montrée |
+| Wege du TÜV | deux, plus de double |
+| Entscheidungen, processeur ×4 | utile à 1,5 / 1,8 / 1,6 s ; blocage 124 / 225 / 232 ms ; 101 appels |
+| Cas ouvert à froid | saute encore de demain au TÜV en retard ; COORD4 : ne bloque pas (Z3) |
+
+Petit point : à 360, dans le LN, « Vorschlag » est coupé « Vorschl / ag: ».
+Non rejoué sur ce sha : clé éteinte, 768 et 1440 ; les 13 autres profils et la liste sont en cours.
