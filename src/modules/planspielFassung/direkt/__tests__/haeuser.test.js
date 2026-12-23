@@ -21,6 +21,10 @@ function welt(nBs = 3) {
 }
 
 describe('planspielFassung · direkt · haeuser', () => {
+  it('kein Recht auf eine Quelle eines offenen Hauses: ein Satz im Haus, nicht « nicht gelesen »', () => {
+    const w = welt(); w.BAU.verwaltung.m.nichtGelesen = ['Dokumente der Mitarbeiter', 'Schulungen']; w.BAU.verwaltung.m.hinweise = ['Hinweis.']
+    const { D1 } = haeuserForm({ ...w, verdeckt: (t) => /^Dokumente/.test(t) }); expect(D1.h.verwaltung.ng).toEqual(['Schulungen']); expect(D1.h.verwaltung.x).toEqual(['Dokumente der Mitarbeiter: für dein Profil nicht sichtbar.', 'Hinweis.'])
+  })
   it('hat die Form von muster/d1, und jede Verbindung zeigt auf etwas, das es gibt', () => {
     const { D1, KENN } = haeuserForm(welt())
     expect(Object.keys(D1)).toEqual(['bauStand', 'o', 'n', 'h', 'def', 'bs', 'ma', 'fz', 'achseBs', 'achseMa', 'bahn', 'bruecke']); expect(Object.keys(D1.h)).toEqual(Object.keys(HAUS_LISTE))
