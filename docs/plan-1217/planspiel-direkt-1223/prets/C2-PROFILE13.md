@@ -130,8 +130,35 @@ Contient aussi « la ville s'ouvre toujours » (115c24d5239), qui demande la pag
 - `state:durchfuehrung`, `state:conf`, `state:conf2` refusées une à une (Fuhrpark, Lohn) : la ville s'ouvre, 6/6.
 - Tests UTC : 8 775 verts, 2 rouges, les mêmes sur la base nue. Planspiel en heure de Berlin : 1 235 verts.
 
-**Pas vérifié** : 390 avec la clé allumée ; la vraie base ; la durée de `planbar_medizinisch` en production (une question par personne et par jour, 23 jours).
+**À 390** (sur 2e42b325217) : 66/66, ouverture 3,9 à 4,6 s.
+
+**Pas vérifié** : la vraie base ; la durée de `planbar_medizinisch` en production (une question par personne et par jour, 23 jours).
 
 **Ouverture au banc** (ms, plusieurs bancs en parallèle) : statistiker 5905, teamleiter 5791, einsatzleiter 4800, unterkunft 5301, fahrgemeinschaft 4965, projektmanager 6428, kraftstoff 7468, verwaltung 9350, material 9225, lnb 6662, qm 6224, fuhrpark 7494, lohn 9459. La cible de 6 s n'est pas tenue partout.
 
 **Reste** : la somme des salaires par Baustelle, avec « Personalkosten nicht einzeln gezeigt ». D'ici là, les coûts sont dits incomplets.
+
+# FINI · `c2/h96l-1223` @ 5aeb4a3c425 (contient h97c 3fa9753750d ; 5aeb4a3c425 n'est pas dans 552264c3b9c déjà pris pour h98)
+
+## Ajouté après l'étape 2
+| Sha | Quoi | Mesuré |
+|---|---|---|
+| 3abdcd14ff9 | Les 16 « ganze Ereignisse » (`szenen`) : personne ne les attend, gardées par version du plan | Cas ordinaire : pas de gain net. Worker muet : tout le reste en 11 s au lieu de 52 s |
+| ac9e7391cdc | `vergangen` : une ligne du journal n'est convertie que pour sa semaine | 20 000 lignes, essai isolé : 10,6 s avec l'ancien calcul, 0,2 s |
+| 552264c3b9c | 149100 accepte les deux gardes de `v2_erinnerungen_zurueckgezogen` | Banc serveur 843/843 |
+| 5aeb4a3c425 | `einzel` : le plan n'est plus relu pour chaque Baustelle | 96 Baustellen, 106 personnes : 1,40 s, puis 0,26 à 0,34 s, avant la première image |
+
+Essais sur 5aeb4a3c425, `planspielFassung` et `planspiel1215`, UTC et Berlin : 6 108 verts, 1 rouge (« le geste écrit vraiment », déjà rouge sur la base nue). Aucune nouvelle clé.
+
+## « Dringend » : 5 au lieu de 4
+Ce n'est pas une différence de droits. Le cas « Für 6 Baustellen-Wochen fehlt die Rechnung » naît dans la base pendant l'épreuve, et la direction y est lue en premier. Relue en dernier, la direction a 15 cas, comme les autres. `kopfzahlen-live.mjs --gleich 1` doit relire la direction à la fin et comparer à cette lecture. Je n'ai pas lancé ce banc moi-même : vu avec `alles-lesen-app.mjs --profile lohn,einsatzleiter,chefin`.
+
+## Reste ouvert
+- **Responsable d'un cas** : quand le Fuhrpark est absent, la direction, Material et Fuhrpark lisent « Material » (sa Vertretung) ; les dix autres lisent « Fuhrpark ». Le serveur leur cache l'absence (`dran.js`). À ouvrir avec les jours d'absence.
+- **Personalkosten** : les 13 profils ne voient aucune somme, donc « moins de trois personnes : caché » est tenu. Pas fait : montrer la somme à partir de trois personnes, et le texte « Personalkosten: nicht einzeln gezeigt » (la page dit « Kosten unvollständig »). Il faut une porte serveur : la photo `state:lohnkosten` ne compte pas les personnes.
+- **Décidé ouvert, pas fait** : heures du contrat, jours de congé et d'absence, points de la Notation (sans commentaires).
+- **Liste de C2-ANSCHLUSS-MITTEL** : ses lecteurs sont refusés dans le navigateur, avant toute demande ; `liestAlles` doit y arriver.
+- **Vitesse** : pas mesurée en préproduction ni en production sur ce sha. Au banc, première image 3,6 à 5,6 s : le but de 5 s n'est pas tenu à chaque essai.
+- **Longs calculs que personne n'a pris** (relevé de C2-PLAN-BILD) : `profilstand`, `kosten`, `entschieden`, `faelle_b`, `sakra`.
+- **Pas commencé** : les deux lots du compte 4 (`c4/direkt-profile-pannen-1223`, `c4/fix-ville-verlassen-1222`) et l'exercice AU 11.6.
+- **Petits défauts de l'écran** : « 0 Personen sagen oft ab » sous zéro ligne ; « Vom Ziel her rechnet … » sans fin ; à 390, « 15:57 » et « 21 nicht gelesen » se touchent.
