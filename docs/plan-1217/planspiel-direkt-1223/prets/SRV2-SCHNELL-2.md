@@ -1,0 +1,101 @@
+# SRV2-SCHNELL, deuxième partie
+
+**En une phrase : trois migrations et trois clés éteintes sont prêtes. La Lage passe d'environ 60 à 36 lectures par ouverture, le journal ne ralentit plus quand il grossit, et la photo de sauvegarde ne recopie plus les fichiers. Rien n'est posé, rien n'est effacé.**
+
+## À prendre
+| Quoi | Branche et sha | Base |
+|---|---|---|
+| Serveur (631000, 632000, 633000) et photo de sauvegarde | `c4/app-srv-schnell2-1223` @ `98163d149cd` | `reprise/c2-h96g-1223` @ 309f79cdf0e |
+| Lecture groupée dans l'app | `c4/app-srv-schnell2-lage-1223` @ `a7ae4766035` | `c4/smart-josan-lage-1223` @ 3d948de04b6 (S5) |
+
+**Avant de prendre la branche de la Lage :** elle a besoin de celle de S5 et change deux lignes de `AuthGate.jsx`, terrain de COORD2. Elle contient aussi 632000 (même fichier).
+
+## Les lots
+| Migration ou clé | Ce qui change | Ordre de pose |
+|---|---|---|
+| 20261223631000 + clé `fix:403_cockpit_1223` | `netz_cockpit_teil` répond « pas le droit » par une réponse vide au lieu d'un 403 (QM, LN-Manager). Même droit | App, migration, puis clé |
+| 20261223632000 + clé `josan:oeffnung_buendel_1223` | Une seule lecture groupée à l'ouverture. Si elle manque ou échoue, l'app lit comme aujourd'hui | Migration, app, puis clé. Agit seulement avec `josan:zwilling_eins_1223` et `zwilling:nach_planspiel_1223`. Jamais pour un compte Mitarbeiter |
+| 20261223633000, sans clé | `verlauf_gezielt` lit le journal une fois au lieu de dix | Migration seule. Si `verlauf_seite` change un jour, l'ancien chemin reprend tout seul ; il faudra alors refaire cette migration pour garder la vitesse |
+| Clé `sicherung:ohne_dateien_1223`, sans migration | La photo de toute la maison ne recopie plus le contenu des fichiers | App, puis clé. De préférence après la sauvegarde de nuit de SRV3 (650000) |
+
+Retour : chaque migration a son inverse dans `supabase/rollback/` ; pour une clé, l'éteindre.
+
+## 1. La Lage
+**App montée** (téléphone, processeur ralenti 4 fois, 60 ms de réseau, médiane de 3, même texte à l'écran) :
+| Profil | Lectures | Première ligne (ms) |
+|---|---|---|
+| Chefin | 63 → 38 | 3 102 → 2 886 |
+| Einsatzleiter | 60 → 36 | 3 433 → 3 048 |
+| QM | 56 → 33 | 3 079 → 2 881 |
+| LN (`lnb`) | 53 → 31 | 3 567 → 3 381 |
+
+La liste entière ne gagne presque rien : Einsatzleiter 4 658 → 4 588, QM 3 542 → 3 581. Le reste du temps est dans l'app, pas dans les lectures.
+
+**Serveur seul**, 23 lectures contre une (60 ms de réseau) :
+| Essai | Médiane (ms) |
+|---|---|
+| 40 personnes ouvrent chacune une fois en 10 s | 633 → 209 |
+| 40 personnes en 3 s | 677 → 208 |
+| 8 personnes | 647 → 209 |
+| 8 personnes qui rouvrent sans arrêt | 706 → 306 |
+| 40 personnes qui rouvrent sans arrêt | 1 451 → 1 524 : **aucun gain** |
+
+Égalité : 345 réponses, 15 profils, 0 différente, dont 33 refus identiques. L'ordre de `plan_wochen` n'est pas fixé aujourd'hui ; je compare donc sans l'ordre.
+
+**Reste :** environ 9 lectures viennent d'une double relecture des droits (`role_permissions`, `rechte_katalog`), 8 à 10 s après l'ouverture. Elle existe aussi clé éteinte. Pas corrigée.
+
+## 2. Les refus 403
+- `netz_cockpit_teil` : corrigé par 631000.
+- `tagesbericht_vertretungsplan` : je ne le reproduis plus, pour aucun des 15 profils. SRV1 l'a corrigé (15930535216). Un banc le garde.
+
+## 3. Les plus lents et les tables qui grossissent
+Appels enregistrés de l'app, rejoués sur la base avec les dix migrations et 632000, une personne :
+| Appel | ms |
+|---|---|
+| `tagesbericht_mein_zwilling_lesen` | 184 |
+| `netz_automatik_heute` | 115 |
+| `dokumente_koepfe_stand_seit` (8 Mo rendus) | 108 |
+| `zwilling_autonomie_lesen` | 98 |
+| `zwilling_ablauf_kontrolle` | 57 |
+
+Aucun ne dépasse 300 ms. Je ne propose pas de les changer maintenant.
+
+**Avec 200 000 lignes de journal et 90 000 avis inventés** (128 et 69 Mo) :
+| Appel | Petit journal | Gros journal | Après 633000 |
+|---|---|---|---|
+| `verlauf_gezielt`, selon le profil | 8 | 318 à 766 | 39 à 100 |
+| `verlauf_seite_brut` | 8 | 110 | pareil |
+| `verlauf_seite` | 9 | 76 | pareil |
+| `bestaetigung_erinnerungen_woche` | 4 | 42 | pareil |
+
+Les avis ne ralentissent aucun appel mesuré.
+
+**Journal (`event_log`) :** rangé par mois, et `s2_aufbewahrung_purgen` retire déjà chaque mois ce qui a plus de 6 mois. Rien à ajouter.
+**Avis (`notifications`) :** la même tâche retire ceux de plus de 6 mois. Une autre tâche retire les avis lus de plus de 90 jours, mais sa clé `notifications:purge_gelesen_1216` n'est pas dans la liste des clés de production que j'ai. **Elle efface des données : au Chef de décider.** Comme les avis ne ralentissent rien, ce n'est pas pressé.
+
+## 4. `app_state` : 202 Mo
+Lecture en nombres pour COORD2 : `SRV2-SCHNELL-magasin.sql` (tailles et nombres par famille, aucune valeur).
+
+**Trouvé dans le code ; les nombres de production doivent encore le confirmer :**
+1. `backup:vor_monat_oeffnen:latest`, `backup:admin_reset:latest` et `backup:werksreset:latest` gardent chacune une photo de toute la maison dans une seule valeur, contenu de tous les fichiers `file:` compris. Chaque fichier y est donc écrit une fois de plus par photo.
+2. Une photo plus lourde n'est jamais remplacée par une plus légère : elle ne peut que grossir.
+3. Les `file:` eux-mêmes augmentent : 69 le 13.11., 165 le 30.11. ; taille permise passée de 2,5 à 4 Mo le 17.11.
+4. Des blobs `state:` existent aussi ligne par ligne dans les tables `kv_zeilen`.
+
+**Correction de la cause (1 et 2) :** clé `sicherung:ohne_dateien_1223`. La photo garde les données, compte les fichiers et dit qu'ils n'y sont pas ; le poids se compare sur les données seules. Conséquence à savoir : une telle photo ne ramène pas un fichier effacé. C'est pourquoi la sauvegarde de nuit de SRV3 devrait être posée avant.
+**Rien n'est effacé par nous :** les vieilles photos restent jusqu'à la prochaine photo du même nom, qui la remplace, comme aujourd'hui.
+**Pas encore proposé :** le point 4 et les `backup:okt-umschluesseln:*`. J'attends les nombres.
+
+## Tests
+Les rouges restants ont été rejoués sur la base : ils y sont aussi.
+| Lot | Joué | Résultat |
+|---|---|---|
+| Bancs neufs | 631000 : 7 ; 632000 : 4 ; 633000 : 4 ; photo : 5 | verts |
+| 631000 et 632000, voisins | 412 fichiers, 6 851 tests | rouges restants : pareil sur la base |
+| 633000, voisins | 138 fichiers, 1 597 tests | 4 rouges et 1 fichier qui ne se charge pas : pareil sur la base |
+| Photo, voisins | 138 fichiers, 1 567 tests | 7 rouges : 2 venaient de moi, corrigés ; 5 pareils sur la base |
+| Lage, voisins | 123 fichiers, 1 308 tests | 9 rouges : 1 venait de moi, corrigé ; les autres pareils sur la base |
+
+- **Bancs existants changés :** `b6bis-wa-leser-garde` (une entrée ajoutée), `_patchStand.js` (sha d'`AuthGate.jsx`), `oeffnungsFenster.test.js` de S5 (11 essais ajoutés).
+- **App d'aujourd'hui avec les migrations :** 633000 garde la même signature et la même réponse au caractère près ; personne n'appelle 632000 tant que la clé est éteinte ; pour 631000, le code de l'app et la clé passent en premier. L'app montée n'a été jouée qu'avec 632000.
+- **Pas joués :** la suite entière, la préproduction, Berlin pour les bancs neufs. La production n'a pas été mesurée.

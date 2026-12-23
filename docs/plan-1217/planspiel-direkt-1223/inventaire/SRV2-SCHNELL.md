@@ -1,6 +1,6 @@
 # SRV2-SCHNELL : tableau des lenteurs
 
-Branche `c4/app-srv-schnell-1223`. Mesures sur PostgreSQL 17.6 local, monde inventé. « FAIT » = corrigé et égal au banc, à poser par COORD2.
+Branches `c4/app-srv-schnell-1223` (1 à 17, en production) et `c4/app-srv-schnell2-1223` (18 à 26). Mesures sur PostgreSQL 17.6 local, monde inventé. « FAIT » = corrigé et égal au banc, à poser par COORD2.
 
 | # | Lenteur | Correction | Preuve (ms) | État |
 |---|---|---|---|---|
@@ -21,5 +21,14 @@ Branche `c4/app-srv-schnell-1223`. Mesures sur PostgreSQL 17.6 local, monde inve
 | 15 | `tagesbericht_netz_ereignisse_plan` : 15 000 appels de petites fonctions | Essayé (138 → 80), abandonné : il retirait le `search_path` vide que des bancs exigent | 138 | MANQUE |
 | 16 | `planspiel_fassung_platz` relit les rôles à chaque ligne des droits (trouvé par Z5-SERVER) | 629000 | 330 → 2,5 | FAIT |
 | 17 | `zwilling_regler_lesen` décode la liste des tâches 53 fois | 630000 | 216 → 43 | FAIT |
+| 18 | La Lage lit le serveur 53 à 63 fois par ouverture (téléphone) | 632000 + clé `josan:oeffnung_buendel_1223` | 31 à 38 lectures ; première ligne 190 à 390 ms plus tôt | FAIT ; attend la branche de S5 |
+| 19 | 403 de `netz_cockpit_teil` (QM, LN-Manager) | 631000 + clé `fix:403_cockpit_1223` | banc, 15 profils | FAIT |
+| 20 | 403 de `tagesbericht_vertretungsplan` | Déjà corrigé par SRV1 | plus reproduit, 15 profils | FAIT (SRV1) |
+| 21 | `verlauf_gezielt` ralentit quand le journal grossit | 633000 | 200 000 lignes : 318 à 766 → 39 à 100 | FAIT |
+| 22 | La photo de sauvegarde recopie tous les fichiers dans `app_state` | Clé `sicherung:ohne_dateien_1223` | banc ; taille réelle à confirmer par COORD2 | FAIT |
+| 23 | Les droits sont relus deux fois, 8 à 10 s après l'ouverture (environ 9 lectures) | | | MANQUE |
+| 24 | 40 personnes qui rouvrent sans arrêt : la lecture groupée n'aide pas | | 1 451 → 1 524 | MANQUE |
+| 25 | `app_state` : blobs `state:` aussi dans `kv_zeilen`, et `backup:okt-umschluesseln:*` | Attend les nombres de COORD2 | | MANQUE |
+| 26 | Purge des avis lus de plus de 90 jours, clé `notifications:purge_gelesen_1216` | Efface des données : décision du Chef | les avis ne ralentissent aucun appel mesuré | DÉCISION |
 
 **Vérifié, pas un défaut :** au banc, un Mitarbeiter recevait `state:dokumente` en entier. Cela vient du monde inventé, où les portes (`app_state_c15_schalter`) sont ouvertes. Portes fermées : aucun document. La lecture pour COORD2 demande maintenant l'état des portes en production.
