@@ -19,10 +19,7 @@ import ZwillingBefund from "./ZwillingBefund.jsx"; import { libellDazu } from ".
 export const KRAFTSTOFF_PROFIL = "kraftstoff";
 
 function LeitstandInnen({ anfragen, transaktionen, fahrzeuge, weeks, mitarbeiter, preisEurL, zuLexoffice, lexofficeZahl = null }) {
-  const vw = useVerbrauchsWochen({ weeks: weeks || [], mitarbeiter: mitarbeiter || [], preisEurL, anfragen: anfragen || [], enabled: true });
-  // A4 (23.12) : l'écran ouvre avec un repli vide — tant que le Leitstand n'est pas lu, ou si la lecture est tombée, le panneau ne conclut rien.
-  const stand = useQueryClient().getQueryState(["kraftstoff", "leitstand"]);
-  const gelesen = !(stand && stand.data === undefined) && !(leseFehlerFuer(FUELREQ_KEY) && !(anfragen || []).length);
+  const vw = useVerbrauchsWochen({ weeks: weeks || [], mitarbeiter: mitarbeiter || [], preisEurL, anfragen: anfragen || [], enabled: true }); const stand = useQueryClient().getQueryState(["kraftstoff", "leitstand"]), gelesen = !(stand && stand.data === undefined) && !(leseFehlerFuer(FUELREQ_KEY) && !(anfragen || []).length);   // A4 (23.12) : l'écran ouvre avec un repli vide — pas encore lu, ou lecture tombée : le panneau ne conclut rien
   const daten = useMemo(() => {
     if (!vw.wochen) return null;
     let fahrzeugVerbrauch;
