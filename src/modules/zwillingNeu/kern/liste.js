@@ -137,6 +137,8 @@ function ausFakt(f, profil, vertretung, heute, jetzt, dran) {
   const w = wortZu(f, sache), r = regelVon(sache), schutz = SCHUTZ.has(sache) || istLohn(sache), n = wieViel(f), netz = f.regel === "kette_schritt_wartet", impakt = f.impakt || (r && r.impakt) || EREIGNIS_IMPAKT[sache] || null, fahrt = !ohneAbfahrt(impakt);
   const tag = isoTag(f.beginn) || isoTag(f.tag), frist = isoTag(f.frist), rang = rangVon({ ...f, impakt }, heute, jetzt) + (f.regel === "ausfall" ? 1 : 0);   // à poids égal, une Schicht vide passe devant une signature
   const traeger = r && r.besitzer ? r.besitzer : null, fuer = traeger && traeger !== profil && vertretung && vertretung[traeger] === profil ? traeger : null;
+  // un Nachweis qui ne couvre pas une Schicht à venir : la Verwaltung le renouvelle, l'Einsatzleitung (ou qui la remplace) sécurise les Schichten. C'était l'étape 2 de l'ancien Ablauf « nachweis_ablauf », caché ; lue ici dans le fait lui-même
+  const el = "einsatzleiter", sichern = sache === "nachweis_laeuft_ab" && !!tag && tag >= heute && traeger !== profil && !fuer && (profil === el || !!(vertretung && vertretung[el] === profil));
   const titelRoh = vor ? s(f.text).replace(/^Frist (heute|morgen): /, "") : s(f.text), titel = kurzText(titelRoh), nw = istNachweis(sache) ? nachweisZeile(f, sache, profil, { heute, frist: isoTag(f.frist), n }) : null, lv = sache === "lv_waechter" && !schutz ? lvSatz(titelRoh) : null, was = lv ? lv.was : nw && nw.was ? nw.was : !schutz && EIGENER_TEXT.has(sache) && titel ? titel : n > 1 && w.was ? `${w.thema}: ${n}` : ablaufWort(sache, isoTag(f.frist), heute) || w.was || titel;
   const schritt = netz ? schrittVon(f, profil, dran, ohneSchritt(f.ursache) || null) : null;
   return {
@@ -149,6 +151,7 @@ function ausFakt(f, profil, vertretung, heute, jetzt, dran) {
     spaeter: [{ id: s(f.id), stand: f.stand ?? null, anzahl: f.anzahl ?? null, schwere: f.schwere ?? null }],
     ...(nw ? nw.mehr : {}),   // 65 lignes « Vor dem Einsatz fehlt ein Pflicht-Nachweis » : la personne et le nom du Nachweis les distinguent
     ...(schritt || {}),
+    ...(sichern ? { was: "Betroffene Schichten bis zur Erneuerung absichern", warumDu: warumDu(profil, { fuer: profil === el ? null : el, traeger: el }), geste: "Schicht prüfen", meins: true, dran: profil === el ? profil : el } : {}),
   };
 }
 

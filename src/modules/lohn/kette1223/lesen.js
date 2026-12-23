@@ -5,9 +5,10 @@ import { sGet } from "../../../lib/storage.js";
 import { leseFehlerFuer } from "../../../lib/leseFehler.js";
 import { siehtLohnJePerson } from "../../../lib/roles.js";
 import { berlinTag } from "../../../lib/dates.js";
+import { planUngeleseneKw, planZeitraumUngelesen } from "../../../lib/planUngelesen.js";
 import { schalterAn } from "../../../lib/schalterKarte.js";
 import { darfLohnKette } from "../../../lib/lohnRecht1223.js";
-import { monatDran, vorigerMonat } from "./kette.js";
+import { monatDran, naechsterMonat, vorigerMonat } from "./kette.js";
 
 export { darfLohnKette };
 
@@ -29,7 +30,7 @@ async function planUndStamm(welt) {
  * LIRE LE MOIS.
  * @param o { monat (absent : le mois dont il s'agit), profil, heute, welt: { weeks, stammdaten } si l'app les tient déjà }
  * @returns { darf: false } | { darf: true, jePerson, monat, sd, res, zeilen, anomalien, blocker, pruefung, offen, klaerungen, antraege, vorschussBeantragt,
- *   vorschuesseOffen, kraftstoffOffen, fuhrparkOffen, azk, freigaben, abschluss, abweichung, exporte, abrechnungen, konditionen, vormonatBrutto }
+ *   vorschuesseOffen, kraftstoffOffen, fuhrparkOffen, azk, planFehlt, planFrueher (les semaines du plan pas lues, "" = aucune), freigaben, abschluss, abweichung, exporte, abrechnungen, konditionen, vormonatBrutto }
  */
 export async function lohnKetteLesen({ monat = null, profil = null, heute = berlinTag(new Date()), welt = null, jetztMs = Date.now() } = {}) {
   if (!darfLohnKette(profil)) return { darf: false };
@@ -52,8 +53,12 @@ export async function lohnKetteLesen({ monat = null, profil = null, heute = berl
     klaerungen: klaerRoh && !leseFehlerFuer(klaer.LOHN_KLAERUNG_KEY) ? klaer.offeneFaelleImMonat(klaer.nummeriert(klaerRoh), m) : null,
     vorschussBeantragt: sonst && sonst.filter((a) => a && a.typ === "vorschuss" && !a.deletedAt && a.status === "beantragt"), vorschuesseOffen: sonst && sonst.filter((a) => a && a.typ === "vorschuss" && a.status === "genehmigt"),
     kraftstoffOffen: kraft && kraft.filter((l) => l.status === "vorgeschlagen"), fuhrparkOffen: fuhr && (fuhr.offen || []).filter((x) => !x.monat || x.monat <= m),
-    sperren: null, res: null, zeilen: null, anomalien: null, blocker: null, pruefung: null, offen: null, azk: null, abweichung: null, vormonatBrutto: null };
-  if (leseFehlerFuer(RECHNEN) || !verwaltung) return D;   // une source du calcul manque : aucun montant à moitié
+    sperren: null, res: null, zeilen: null, anomalien: null, blocker: null, planFehlt: "", planFrueher: "", pruefung: null, offen: null, azk: null, abweichung: null, vormonatBrutto: null };
+  // une semaine du plan pas lue (planUngelesen.js, la même question que l'écran Lohn) : dans le mois, il serait trop petit → rien n'est calculé ; avant, l'AZK et l'Ausgleich peuvent être faux → rien n'est « prêt »
+  const ab = new Date(`${m}-01T12:00:00`), bis = new Date(+new Date(`${naechsterMonat(m)}-01T12:00:00`) - 864e5), davor = new Date(+ab - 864e5), anfang = new Date(2000, 0, 1, 12);
+  D.planFehlt = planZeitraumUngelesen(weeks, ab, bis) ? planUngeleseneKw(weeks, ab, bis) || "eine Woche des Plans" : "";
+  D.planFrueher = planZeitraumUngelesen(weeks, anfang, davor) ? planUngeleseneKw(weeks, anfang, davor) || "eine frühere Woche des Plans" : "";
+  if (D.planFehlt || leseFehlerFuer(RECHNEN) || !verwaltung) return D;   // une source du calcul manque : aucun montant à moitié
   await atem();
   const konfig = quelle.lohnMonatKonfig(konfigRoh || {}, heute, jetztMs);
   const inRuhe = (gen) => inSchritten(gen, { ms: 12 });
