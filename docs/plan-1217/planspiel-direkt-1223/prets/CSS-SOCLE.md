@@ -1,6 +1,6 @@
 # CSS-SOCLE · mesure commune, feuilles communes, ouverture
 
-## PRÊT, lots 1 à 4 : `c4/app-css-socle-1223` @ 4834da3e35a (base `reprise/c2-h96-tete-1223` @ 3ad4ba9ac80)
+## PRÊT, lots 1 à 5 : `c4/app-css-socle-1223` @ 1798456ce18 (base `reprise/c2-h96-tete-1223` @ 3ad4ba9ac80)
 Aucune migration, aucune clé nouvelle, aucune donnée. Rapport : `inventaire/CSS.md`.
 
 **Lot 1, visible (sans clé : défauts certains)**
@@ -20,6 +20,13 @@ Image : `inventaire/css-1223/kraftstoff-360-avant-apres-lot3.jpg`. Tests : 32 fi
 4. Boutons d'en-tête : plus d'escalier, chaque rangée finit au même bord droit. 38 en-têtes de 60 écrans comparés : aucune hauteur ne change.
 Image : `inventaire/css-1223/entetes-360-avant-apres-lot4.jpg` (avant, puis après, trois fois).
 Mesure : 16 écrans à 360, 390, 768, 1440 : texte coupé 109 → 104, aucun nouveau. Tests : 73 fichiers voisins, tous verts à la fin ; le test « Wortlaut 311 » gardait l'ancienne marge, il garde maintenant la nouvelle règle. La suite entière n'est pas jouée.
+
+**Lot 5, visible (sans clé), points de CSS-TELEFON**
+1. Benachrichtigungen : la croix reste sur la ligne du titre, à toutes les largeurs (à 360 elle finissait seule en bas). Image : `inventaire/css-1223/benachrichtigungen-croix-lot5.jpg` (360 avant, après ; 1440 avant, après).
+2. Wirtschaft, « Wer trägt die Lücke » : les lignes déjà comptées ailleurs ne sont plus pâlies ; bord en tirets, contraste 5,26 en clair et 6,99 en sombre (mesuré sur une ligne d'exemple, le banc n'en a pas).
+3. « Leistungsnachweise » tient dans la barre du haut à 360 (13 au lieu de 14 sous 380 de large).
+4. Repris de CSS-TELEFON (4b58fb45439) : le libellé Kommentar à 320. Le lot 3 l'avait mis au rouge ; à prendre avec, c'est déjà dans la branche.
+Tests : 251 fichiers verts, dont les tests navigateur qui lisent ces feuilles ; les cinq premières parts avant la correction 3, la dernière et ceux de l'en-tête après. 45 fichiers voisins sont exclus par la configuration du dépôt (scripts/*-ausschluss-1219.json), donc pas joués, dont ceux de la cloche. Pas joués : la suite entière, un vrai téléphone, Safari.
 
 **Lot 2, invisible tant que l'interrupteur de build reste éteint**
 La feuille critique (`VITE_PERF_CSS_KRITISCH_1221`) avait encore un trou : les premières pages. La liste est complétée.
@@ -44,8 +51,8 @@ La feuille critique (`VITE_PERF_CSS_KRITISCH_1221`) avait encore un trou : les p
 - **Règles mortes** : 905 candidates, 13 Ko sur 353. La preuve écran par écran manque, donc rien ne part. Le gain est du côté de la feuille critique : environ 1 s à froid au téléphone, mesuré par C2-VITESSE, pas par moi.
 
 ## Chez d'autres
-- Bouton « J » au téléphone : il couvre du texte, et la moitié de « Fragen » dans l'Assistent. Cause et correction dans `inventaire/CSS.md`, chez CSS-TELEFON.
+- Bouton « J » au téléphone : FAIT chez CSS-TELEFON, dans la barre du bas.
 - « Projektierung » (textes de 10,5 à 11,5) a sa propre feuille : CSS-TELEFON.
 
-## Question au Chef
-Les plus petits textes de l'app Mitarbeiter (11 et 11,5) suivent l'image de design. Les porter à 12, oui ou non ?
+## Textes de l'app Mitarbeiter
+Réglé par l'ordre : jamais sous 12. CSS-TELEFON le fait, la case trop étroite à 390 lui est signalée.
