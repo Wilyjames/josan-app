@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { faelleWelt, faelleLauf } from './_faelleWelt.js'
 import { teil, kastenPfad } from '../teile/faelle_a.js'
+import { berlinMinuten } from '../../../v2/kern/zeit.js'
 import { tageText, sonntagVon } from '../faelle/regeln.js'
 const je = (l) => Object.fromEntries(l.map((f) => [f.sorteId, f]))
 describe('faelle_a', () => {
@@ -15,6 +16,23 @@ describe('faelle_a', () => {
     expect(f.tuev).toMatchObject({ titel: 'XX-AB 1: der TÜV ist abgelaufen', person: 'Vera Wagen', objekte: ['fahrzeug:f1', 'schicht:4-4'], baustelle: 'Wagenau', stunden: 1.5 }); expect(f.tuev.was).toMatch(/an einem Tag vergeben/)
   })
   it('kein Befund, kein Fall: eine Abwesenheit ist keine Absage', async () => { expect((await faelleLauf(faelleWelt('2026-12-23', { leer: true }))).FAELLE_A).toEqual([]) })
+  // K8, 23.12. : absence confirmée, Schicht dans une heure → un Fall de plus ; les autres Fälle ne bougent pas. Une personne absente reste dans les zuteilungen, seule sa `sperren` le dit.
+  const sperren = (w, ...l) => { w.werte.WO.welt.personal.ressourcen = l.map(([id, ...t]) => ({ id, eigenschaften: { sperren: t.map((d) => ({ von: berlinMinuten(w.tag(d), '00:00'), bis: berlinMinuten(w.tag(d + 1), '00:00') })) } })); return w }
+  it('eine Person, die abwesend im Plan steht, ergibt einen eigenen Fall; die anderen bleiben gleich', async () => {
+    const vor = (await faelleLauf(faelleWelt('2026-12-23'))).FAELLE_A, w = sperren(faelleWelt('2026-12-23'), ['p4', 4]), nach = (await faelleLauf(w)).FAELLE_A, D = (n) => w.tag(n).split('-').reverse().join('.')
+    expect(nach.map((x) => x.id)).toEqual(['niemand-groesserort', 'abwesend-wagenau', 'posten-testdorf', 'abgesagt-neinheim', 'zusage-fehlt', 'tuev-xxab1']); expect(nach.filter((x) => x.sorteId !== 'abwesend')).toEqual(vor)
+    expect(je(nach).abwesend).toMatchObject({ sorte: 'Stelle unbesetzt', titel: `Wagenau: eine 100 SI fällt am ${D(4)} aus`, was: 'Verlangt ist eine 100 SI, die eingeteilte Person ist abwesend.', ursache: 'Die eingeteilte Person ist an diesem Tag als abwesend eingetragen.', objekt: 'schicht:4-4', person: null, zustand: 'blockiert', zustaendig: 'einsatzleiter', rechnung: { ids: [`${w.wk}|4|4`], kand: `${w.wk}|4|4` } })
+    expect(JSON.stringify(je(nach).abwesend)).not.toMatch(/krank|urlaub/i)
+  })
+  it('Abwesenheit: die Schicht der nächsten 24 Stunden zuerst; vorbei, anderer Tag oder abgelehnt ergibt keinen', async () => {
+    const lauf = async (heute, uhr, ...l) => { const w = sperren(faelleWelt(heute), ...l); w.jetzt = berlinMinuten(heute, uhr) * 60000; return je((await faelleLauf(w)).FAELLE_A).abwesend || null }
+    expect(await lauf('2026-12-25', '05:00', ['p4', 4], ['p1', 4], ['p2', 4])).toMatchObject({ baustelle: 'Testdorf', titel: 'Testdorf: zwei Stellen fallen heute aus' })   // gleich früh: mehr Stunden zuerst
+    expect(await lauf('2026-12-25', '23:40', ['p4', 4])).toBeNull(); expect(await lauf('2026-12-23', '08:00', ['p4', 3])).toBeNull(); expect(await lauf('2026-12-23', '08:00', ['p3', 3, 5])).toBeNull()
+  })
+  it('Absage: die Schicht der nächsten 24 Stunden geht vor der schwereren von später, und die andere wird genannt', async () => {
+    const lauf = async (heute, uhr) => { const w = faelleWelt(heute), p = w.werte.BAU.mitarbeiter.m.objekte, tag = w.tag(4).split('-').reverse().join('.'); p.push({ ...p[1], id: 'mitarbeiter:p4', name: 'Eva Eilig', stunden: 4, links: [`schicht:${w.montag}:4-4`], bedingungen: [{ id: 'bestaetigt', name: `Bestätigt: abgelehnt am ${tag}`, zustand: 'blockiert' }] }); w.werte.BAU.mitarbeiter.m.objekte = p.map((x) => (x.id === 'mitarbeiter:p3' ? { ...x, bedingungen: [{ ...x.bedingungen[0], name: x.bedingungen[0].name.replace(/am .*?, /, 'am ') }] } : x)); w.jetzt = berlinMinuten(heute, uhr) * 60000; return je((await faelleLauf(w)).FAELLE_A).abgesagt }
+    expect(await lauf('2026-12-23', '08:00')).toMatchObject({ person: 'Nora Nein', weitere: '1 weitere Person hat abgelehnt' }); expect(await lauf('2026-12-24', '23:00')).toMatchObject({ person: 'Eva Eilig', weitere: '1 weitere Person hat abgelehnt' })
+  })
   it('ein nicht gelesenes Haus nimmt nur seine Sorten mit, und sagt es', async () => {
     const w = faelleWelt('2026-12-23'); w.werte.BAU.fuhrpark = { m: null }; const r = await faelleLauf(w)
     expect(r.FAELLE_A.map((x) => x.sorteId)).toEqual(['niemand', 'posten', 'abgesagt', 'zusage']); expect(r.nichtGelesen).toEqual([{ sorte: 'TÜV abgelaufen', grund: 'Fuhrpark: nicht gelesen' }])
