@@ -166,7 +166,12 @@ describe("concept 10.5 · ④ gardes", () => {
     // et du Lesejournal (ohneReiterEmoji), ceux des Wege (vorParcours), et la PREMIÈRE écriture de l'appel « Übernehmen » (93bdd43fbc9,
     // complétée par 432967d09ab : `wocheFertig` en plus). Un seul mot hors de ces listes → l'écart reste, ou l'aide lève : NON PROUVÉ.
     const HAND_ERST = HAND_APP.auf.replace("wocheFertig:props.wocheFertig,", "");
-    const ohneBekannt = (rev) => { const A = "src/legacy/App.jsx", t = automatikHeute(git("show", `${rev}:${A}`)).replace(HAND_ERST, () => HAND_APP.auf);
+    // 23.12 (feuilles du bureau) : deux retouches de style, faites puis rendues à l'identique (049bdae7342 ; ae1f0fa9d84 puis e8082671003). Mot pour mot,
+    // une seule fois, sinon l'écart reste.
+    const HIN_UND_ZURUECK = [['<div key={vi} className="fns" style={{opacity:.85}}>→ {tt(v.text)}</div>))}', '<div key={vi} className="fns">→ {tt(v.text)}</div>))}'],
+      [':<span style={{color:"var(--tx-muted)"}}> {tt("· noch keine Rechnung zu den A-Nummern dieser Woche")}</span>}', ':<span style={{color:"#8894A2"}}> {tt("· noch keine Rechnung zu den A-Nummern dieser Woche")}</span>}']];
+    const ohneBlass = (t) => HIN_UND_ZURUECK.reduce((x, [da, weg]) => (x.split(da).length === 2 ? x.replace(da, () => weg) : x), t);
+    const ohneBekannt = (rev) => { const A = "src/legacy/App.jsx", t = automatikHeute(ohneBlass(git("show", `${rev}:${A}`))).replace(HAND_ERST, () => HAND_APP.auf);
       return ohneReiterEmoji(t.includes(PARCOURS_KOMPLEMENTE[A].find((p) => !A3_KOMPLEMENTE.includes(p))[0]) ? vorParcours(A, mitA3(t)) : t, A); };   // 23.12 : mitA3 = les compléments A3-PERSONAL pas encore arrivés à ce commit
     // 22.12 (K8, planspiel:ville_terrain_1222, AUS : DeinStandKette ne lit pas `offen`) : LE complément de MaHeute.jsx, mot pour mot ; un autre mot → l'écart reste.
     const MA_OFFEN = [[" offen={{ liste, gelesen }} /> : null;", " /> : null;"],
