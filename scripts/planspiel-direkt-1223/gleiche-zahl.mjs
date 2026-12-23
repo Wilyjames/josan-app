@@ -13,6 +13,7 @@ const saat = async (db) => {
 const bank = await bankNode({ drole: ROLLE, an: [...AN, ...mehr], saat }), D = '/src/modules/planspielFassung/direkt/', { KONTEN } = await import('../r33/boot-bank/welt.mjs'), k = KONTEN.find((x) => x.drole === ROLLE)
 ;(await bank.lade('/src/lib/verlauf.js')).setVerlaufAkteur({ id: k.id, name: 'Leitung (Übung)', rolle: 'disposition', drole: ROLLE, droles: [ROLLE] })
 if (UHR) { const D0 = Date, v = new D0(UHR + ':00+01:00').getTime() - D0.now(); globalThis.Date = class extends D0 { constructor(...a) { if (a.length) super(...a); else super(D0.now() + v) } static now() { return D0.now() + v } } }
+;(await bank.lade('/src/modules/verwaltung/medizinUrteil.js')).medizinProfilSetzen(ROLLE)   // comme l'app (rechteLive.js) : sans lui, les dossiers fermés à ce profil passeraient
 const { kontextNeu } = await bank.lade(D + 'kontext.js'), { laufen, alleTeile } = await bank.lade(D + 'lauf.js'), { gleicheZahlen } = await bank.lade(D + 'pruefung/gleicheZahl.js'), P = await bank.lade(D + 'pruefung/zahlen.js')
 const { teile } = await alleTeile(), K = kontextNeu({ sb: bank.sb, profil: ROLLE }), r = await laufen(K, teile), W = (n) => (K.werte.has(n) ? K.werte.get(n) : undefined)
 console.log(`Profil ${ROLLE} · KW ${K.kw} · Stand ${K.heute} ${K.uhr} · ${r.bericht.filter((x) => x.zustand === 'fertig').length} von ${r.bericht.length} Teilen fertig`); for (const x of r.bericht) if (x.zustand !== 'fertig') console.log('  ', x.zustand, x.name, '·', String(x.grund || '').slice(0, 150))
