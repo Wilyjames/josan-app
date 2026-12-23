@@ -47,6 +47,8 @@ einstell.js
 nehmen.js
 krise.js
 was-waere.js
+signal-wirkung.js
+spielen.js
 projekt-vor.js
 proben.js
 geld-ende.js
