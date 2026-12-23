@@ -17,6 +17,8 @@ import { leitstandRechnen } from "./modell.js";
 
 const LIEST = "wird geladen";
 const KACHELN = ["Fehlende Stunden diese Woche", "Hier hängt es gerade", "Was die Arbeit blockiert", "Sonderfälle mit Handlungsbedarf"];   // les quatre tuiles de kachelWorte, leur place gardée
+// Les pastilles ne s'ouvrent pas encore : la place du bouton (premium/stil.js, .zp-glied>button) et les deux lignes de la légende sont gardées, rien ne saute.
+const CSS = `.zkk[data-zuerst] .zp-glied{padding-top:.375rem;padding-bottom:.5rem}.zkk[data-zuerst] .zp-glied::before{top:1.3125rem}.zkk[data-zuerst] .zp-glied:not([data-stand=ungemessen]) .zp-glied-wert{font-size:var(--fs-md);font-weight:800;color:var(--tinte)}.zkk[data-zuerst] .zp-kette-legende{min-height:2.7em}@container zp (max-width:35rem){.zkk[data-zuerst] .zp-glied::before{top:1.1875rem}}`;
 /** Les sept pastilles : les trois lues, les quatre en route. null : rien de sûr à montrer d'avance (période vide, plan tombé). PUR. */
 export function kettenAnfang({ weeks, projekte, stand }, heute, zeitraum = "woche") {
   const r = leitstandRechnen({ weeks, projekte, stand, lnState: null, istState: null, wahr: null, soll: null, historie: null, fristen: null, quellen: {} }, [], heute, zeitraum);
@@ -31,7 +33,7 @@ export function KetteZuerst({ da, heute, zeitraumStart = "woche", sonst = null }
   if (!k) return sonst;
   return (<>
     <section className="zpl-karte zkk" aria-label={tt("Die sieben Glieder")} aria-busy="true" data-anker="zwilling.leitstand.kette" data-kopf="" data-zuerst="">
-      <style>{KETTE_KOPF_CSS}</style>
+      <style>{KETTE_KOPF_CSS + CSS}</style>
       <Teil auge="Kette der Stunde" titel={tt("Jede beauftragte Stunde bis in die Bilanz")} />
       <GanzeWoche ganz={k.ganz} fmt={(h) => std(h)} />
       <Zp anker="zwilling.leitstand.kette.frise">
