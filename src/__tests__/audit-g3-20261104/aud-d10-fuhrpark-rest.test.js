@@ -65,7 +65,7 @@ describe("AUD-D10-309 · le protocole reprend le conducteur affecté", () => {
   it("pré-rempli depuis la Zuordnung en cours, et un nom inconnu est signalé", () => {
     const s = lies("components/FahrzeugProtokollSheet.jsx");
     expect(s).toMatch(/laufendePeriodeDesFahrers\(fp\.zuordnungen, fahrzeug, heuteIso\(\)\)/);
-    expect(s).toContain('useState(maVorgabe?.name || zugeordnet?.name || "")');
+    expect(s).toContain('useState(maVorgabe?.name || zugeordnet?.name || (austritt && austritt.mitarbeiterName) || "")');   // A4 23.12 : le nom de qui est parti sans rendre la voiture
     expect(s).toContain("Nicht in der Mitarbeiterliste");
   });
 });
