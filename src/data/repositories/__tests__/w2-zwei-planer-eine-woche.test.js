@@ -484,3 +484,14 @@ describe("A1 — un refus ArbZG ou Kontingent est un refus : la valeur revient, 
     });
   }
 });
+
+describe("A1 — le renvoi après un rechargement (`ausServer`) juge la colonne contre la semaine relue, pas avant", () => {
+  it("Material : sa colonne part ; une autre colonne reste refusée ; un profil sans aucune colonne, dès l'entrée", async () => {
+    w.saeen(KEY, SAAT); const M = await sitzung("material"); await M.repo.readWeek(TAG);
+    const nach = (f) => ({ ausServer: (s) => { const x = JSON.parse(JSON.stringify(s)); f(x); return x; } });
+    const r = await M.repo.writeWeekZusammengefuehrt(TAG, null, nach((x) => x.blocks[0].mat.push({ name: "Prüfkoffer", menge: "1", tag: 1 })));
+    expect(r.gespeichert).toBe(true); expect(JSON.stringify(w.lies(KEY).blocks[0].m)).toContain("Prüfkoffer");
+    await expect(M.repo.writeWeekZusammengefuehrt(TAG, null, nach((x) => { x.blocks[0].days[1].uhrzeit = "06:00"; }))).rejects.toThrow(/Keine Berechtigung/); expect(w.lies(KEY).blocks[0].d[1][0] || null).toBe(null);
+    const Q = await sitzung("mitarbeiter"); await expect(Q.repo.writeWeekZusammengefuehrt(TAG, null, nach(() => {}))).rejects.toThrow(/Keine Berechtigung/);
+  });
+});

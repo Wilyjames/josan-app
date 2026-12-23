@@ -24,6 +24,7 @@ vi.mock("../../../modules/lohn/fuhrparkAbzug.js", () => ({ fuhrparkAbzugReposito
 vi.mock("../../../modules/kraftstoff/repository.js", () => ({ kraftstoffRepository: porte("kr", ["lohnabzugBestaetigen", "lohnabzugAblehnen", "lohnabzugStornieren"]) }));
 vi.mock("../../../modules/antraege/repository.js", () => ({ sonstigeAntraegeRepository: porte("an", ["vorschussAbziehen", "abzugStornieren"]) }));
 vi.mock("../../../modules/abschluss/repository.js", () => ({ abschlussRepository: porte("ab", ["oeffnen"]) }));
+vi.mock("../wirkung/paieMonat1223.js", async (echt) => ({ ...(await echt()), monatFuerFreigabe: async (monat) => ({ lohnRes: { monat }, stammdaten: { mitarbeiter: [] } }) }));   // Z4 (23.12.) : le mois calculé accompagne la Freigabe
 import { gesteVon, gesteDeckel, gestenAlle, _bancGestenLeeren } from "../gesten.js";
 import { registrieren, LOHN_GESTEN } from "../wirkung/paie.js";
 import { LOHN_REPRISE, LOHN_GRUENDE } from "../wirkung/paieReprise.js";
@@ -84,7 +85,7 @@ describe("LOT 54 · ② plafonds", () => {
       if (d === 3) expect(g.deckelGrund, g.id).toBe(LOHN_GRUENDE.GELD);
       if (g.ausfuehren && g.deckelGrund === LOHN_GRUENDE.GELD) expect(d, g.id).toBe(3);
     }
-    expect(n).toEqual({ 1: 56, 2: 86, 3: 34, 4: 1 });
+    expect(n).toEqual({ 1: 56, 2: 85, 3: 35, 4: 1 });
     expect(gesteDeckel(gesteVon("lo.DL.lohn.freigabe.freigeben") || LOHN_GESTEN.find((g) => g.id === "lo.DL.lohn.freigabe.freigeben"))).toBe(3);
   });
 });
@@ -111,6 +112,7 @@ describe("LOT 54 · ③ les portes existantes", () => {
       await g.rueckgaengig(e, {}, erg); expect(letzter()[0], id).toBe(zurueck);
       expect(gesteDeckel(g), id).toBe(3);   // Rückgängig présent, mais l'argent reste « nach Ja »
     }
+    expect(R.rufe.find((r) => r[0] === "lohn.freigeben")[1]).toMatchObject({ monat: "2026-11", lohnRes: { monat: "2026-11" }, stammdaten: { mitarbeiter: [] } });   // sans le mois, la Sperre « ohne Stundensatz » se tait
     const azk = R.rufe.find((r) => r[0] === "azk.zuruecknehmen");
     expect(azk[1]).toMatchObject({ id: "k1" });
     expect(R.rufe.find((r) => r[0] === "azk.korrigieren")[1]).toMatchObject({ stunden: 2.5, akteur: "Zwilling" });

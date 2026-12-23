@@ -11,7 +11,7 @@
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { createElement as h } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { chromium } from "playwright";
+import { chromium } from "playwright"; import { existsSync } from "node:fs";
 import { ReglerHuelle } from "../reglerPremium/ZielePremium.jsx";
 import { Titulare } from "../conceptReste/ReglerReste.jsx";
 
@@ -30,7 +30,8 @@ const seite = () => {
 };
 
 let browser;
-beforeAll(async () => { browser = await chromium.launch(); }, 60000);
+const PFAD = [process.env.CHROME_PATH, "/opt/pw-browsers/chromium"].find((p) => p && existsSync(p));   // 23.12 : le Chromium de la machine d'abord
+beforeAll(async () => { browser = await chromium.launch(PFAD ? { executablePath: PFAD } : {}); }, 60000);
 afterAll(async () => { if (browser) await browser.close(); });
 
 async function messen(breite) {

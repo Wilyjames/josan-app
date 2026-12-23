@@ -537,7 +537,7 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
     //  poisons, et il doit donc être NOMMÉ. Le jour où un écran qui peignait
     //  devient blanc, il tombe dans cette liste et ce banc rougit : c'est la
     //  seule façon qu'a un rendu hors ligne de voir un écran s'éteindre.
-    const VIDE_PAR_DESSEIN = [
+    const VIDE_PAR_DESSEIN = [ "einsatzsteuerung/BaustelleKarte", /* A1 (23.12, baustelle:karte_1223, AUS) : sans Baustelle gelesen, `return null` ; peinte nourrie dans einsatzsteuerung/__tests__/baustelle-karte-1223 */
 
   "statistik/InfoLage",   // A6 23.12. : ohne Lesart keine Karte, die bisherigen Kacheln bleiben
       "fuhrpark/FsEintragen1223",   // A4 (23.12) : sans personne, sans profil ou sans le droit « Führerscheine pflegen » → null
