@@ -183,6 +183,7 @@ function altesNeinNeuGefragt(week, e, E) {
   const kopie = kopieVon(D, k);
   if (kopie) {
     if (kopie.am > E.ts) return true;
+    if (/^Abwesenheit \(/.test(E.grund || "")) return false;   // 23.12.2026 : krank ou en congé (abwesenheitAbgleichen) — une retouche du Kasten ne redemande rien à cette personne
     return !inhaltGleich(kopie.i, personInhalt(b, e.tag, k));
   }
   if (hatKopieInWoche(week, k)) return false;

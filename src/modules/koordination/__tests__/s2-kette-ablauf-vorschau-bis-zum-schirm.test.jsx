@@ -318,7 +318,7 @@ describe("⑤ la section de Verwaltung est conditionnée, traduite, et sans bout
     // personnel : il appelle donc la lecture pure plutôt que d'attendre une
     // prop que personne n'a posée.
     expect(GF_COCKPIT).toContain("ablaufVorschau({");
-    expect(GF_COCKPIT).toContain("nachweisLaeuftAb: Array.isArray(qualis) ? vorschauQuelle(vorschau) : undefined");
+    expect(GF_COCKPIT).toContain("nachweisLaeuftAb: Array.isArray(qualis) && dossierGelesen(vw) ? vorschauQuelle(vorschau) : undefined");
     // `null` par défaut : tant que l'hôte ne passe pas les titres, la source
     // reste ABSENTE et la file écrit « nicht gemessen ». Un `[]` par défaut
     // ferait dire « aucune pièce n'arrive à échéance » à qui n'a rien lu.
