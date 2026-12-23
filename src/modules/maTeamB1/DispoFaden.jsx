@@ -111,7 +111,7 @@ export default function DispoFaden({ me, name, msgs = [], setMsgs = null, toast 
                   <button type="button" className="mx-mini" data-a="w-dispo-ed-zu" aria-label={tt("Abbrechen")} onClick={() => setEd(null)}>{"✕"}</button>
                 </span>
               ) : <span className="mx-txt"><NachrichtText text={m.text} tt={tt} />{m.edit && <i>{` (${tt("bearbeitet")})`}</i>}</span>}
-              <span className="mx-tm2"><WartetAufNetz schluessel="state:msgs" id={m.id} klasse="" />{tt(TOPICS[msgTopic(m)])} · {new Date(m.ts).toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" })}</span>
+              <span className="mx-tm2">{m.from === "ma" && <WartetAufNetz schluessel="state:msgs" id={m.id} klasse="" />}{tt(TOPICS[msgTopic(m)])} · {new Date(m.ts).toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" })}</span>
               {!nurLesen && setMsgs && !(ed && ed.id === m.id) && msgZitat(m, name) && <button type="button" className="mx-mini mx-antw" data-zeigen={gewaehlt === m.id ? "ja" : undefined} data-a="w-dispo-antw" data-v={m.id}
                 onClick={(e) => { e.stopPropagation(); antworten(m); }} data-anker="ma-team-b1.dispo-antworten">{"↩ "}{tt("Antworten")}</button>}
               {!nurLesen && darfAendern(m, jetzt) && !(ed && ed.id === m.id) && (
