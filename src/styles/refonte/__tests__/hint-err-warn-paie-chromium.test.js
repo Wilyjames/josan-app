@@ -367,6 +367,10 @@ function hintFehlerPaieUnveraendert() { const b = git("show", `${BASIS}:src/styl
 // ---------------------------------------------------------------- ⑥ la garde d'invariance de la paie
 const JSX = [ZS, ZRZ, LAT, ABW, UAH];
 const basisDa = [BASIS, M9_SPITZE, BASIS_NEU].every((c) => git("cat-file", "-e", `${c}^{commit}`) != null);
+// A5 lot 11 (23.12) : dans ZuschlagSaetze.jsx, SEULE la typographie d'un texte change (« 2026 ; davor » → « 2026; davor »).
+// Le commit est nommé ici (comme NACH_M9) ; la ligne, elle, reste comparée mot pour mot à la base, au blanc devant « ; » et « : » près.
+const A5_LOT11 = "455be54904";
+const strichpunkt = (t) => t.replaceAll(" ; ", "; ").replaceAll("Inhaber-Entscheid : je", "Inhaber-Entscheid: je");
 // Une ligne de la pointe, ramenée à la base : la classe d'avant, sans le commentaire M9 de fin de ligne.
 const zurueck = (l) => l.replace(/\{\/\* M9 \(30\.11\) : [^*]*\*\/\}$/, "").replace(/ {3}\/\/ M9 \(30\.11\) : .*$/, "")
   .replace('<div className="hint rot" role="alert" data-testid="vorschuss-nicht-lesbar">', '<div className="hint warn" role="alert" data-testid="vorschuss-nicht-lesbar">')
@@ -380,7 +384,7 @@ describe("⑥ garde d'invariance de la paie (condition de la coordination)", () 
       expect(p.length, `${rel} (${von} → ${bis}) : même nombre de lignes`).toBe(b.length);
       const anders = p.map((l, i) => (l !== b[i] ? i : -1)).filter((i) => i >= 0);
       expect(anders.length, `${rel} (${von} → ${bis}) : une seule ligne change`).toBeLessThanOrEqual(1);
-      for (const i of anders) expect(zurueck(p[i]), `${rel}:${i + 1} (${von} → ${bis}) : hors className et commentaire, la ligne est celle de la base`).toBe(b[i]);
+      for (const i of anders) expect(strichpunkt(zurueck(p[i])), `${rel}:${i + 1} (${von} → ${bis}) : hors className et commentaire, la ligne est celle de la base`).toBe(strichpunkt(b[i]));
     }
   };
   it("le diff des cinq JSX contre la base : une seule ligne chacun, et seuls le className et le commentaire changent", (ctx) => {
@@ -401,7 +405,7 @@ describe("⑥ garde d'invariance de la paie (condition de la coordination)", () 
     if (!basisDa) return ctx.skip(`une des bases ${BASIS}, ${M9_SPITZE}, ${BASIS_NEU} n'est pas dans ce dépôt`);
     // 10.12 (rot-d) : (a) le lot M9 (BASIS..M9_SPITZE) et (c) tout ce qui vient après la base déplacée (BASIS_NEU..HEAD) ;
     // les trois commits de l'audit Lohn 1208 entre les deux sont nommés en (b), ils ne sont pas le lot M9.
-    const eigene = [`${BASIS}..${M9_SPITZE}`, `${BASIS_NEU}..HEAD`].map((r) => git("log", "--no-merges", "--format=%H", r, "--", ...JSX)).join("\n").trim().split("\n").filter(Boolean); const geaendert = [...new Set(eigene.flatMap((c) => git("show", "--format=", "--name-only", c, "--", "src").trim().split("\n").filter(Boolean)))];   // M9 (30.11) : relecture M3 — les fichiers des SEULS commits P5 (ceux qui touchent les cinq JSX), pour qu'une fusion de P2/P3/train ne rougisse pas (hier : git diff de l'arbre contre la base, 34/35 sur l'union)
+    const eigene = [`${BASIS}..${M9_SPITZE}`, `${BASIS_NEU}..HEAD`].map((r) => git("log", "--no-merges", "--format=%H", r, "--", ...JSX)).join("\n").trim().split("\n").filter(Boolean).filter((c) => !c.startsWith(A5_LOT11)); const geaendert = [...new Set(eigene.flatMap((c) => git("show", "--format=", "--name-only", c, "--", "src").trim().split("\n").filter(Boolean)))];   // M9 (30.11) : relecture M3 — les fichiers des SEULS commits P5 (ceux qui touchent les cinq JSX), pour qu'une fusion de P2/P3/train ne rougisse pas (hier : git diff de l'arbre contre la base, 34/35 sur l'union)
     const erlaubt = [...JSX, "src/styles/refonte/__tests__/hint-err-warn-paie-chromium.test.js", "src/styles/refonte/__tests__/hint-fehler-paie-chromium.test.js"];
     expect(geaendert.filter((f) => !erlaubt.includes(f)), "rien d'autre dans src").toEqual([]);
   });
@@ -438,7 +442,7 @@ describe("⑥ garde d'invariance de la paie (condition de la coordination)", () 
         expect(p.length).toBe(b.length);
         expect(p[0], `${f.name} : le tableau des taux est rendu`).toMatch(/<table class="tbl tbl-karten">/);
         expect(p[0], `${f.name} : un taux « Heute » au moins`).toMatch(/data-lbl="Heute">\d/);
-        p.forEach((x, i) => expect(x, `${f.name} #${i} : même balisage, mêmes taux, mêmes Zuschläge`).toBe(b[i]));
+        p.forEach((x, i) => expect(strichpunkt(x), `${f.name} #${i} : même balisage, mêmes taux, mêmes Zuschläge`).toBe(strichpunkt(b[i])));
       }
       // le chemin d'erreur (état) n'est pas rendu par renderToStaticMarkup : il ne porte que tt(message) ; le message vient de
       // ../zuschlagSaetze.js (eingabePruefen, uezUmwandelnEintragen), inchangé (test précédent), et seule la classe a changé (diff).

@@ -23,7 +23,7 @@ export function tagWort(tag, heute) {
   const [j, m, d] = tag.split("-"), w = TAGE[new Date(`${tag}T12:00:00Z`).getUTCDay()];
   return `${w}, ${d}.${m}.${j === heute.slice(0, 4) ? "" : j}`;
 }
-const zeitpunkt = (iso, heute) => { const d = new Date(iso); return isNaN(d) ? "" : `${tagWort(berlinTag(d), heute)}, ${uhr(d)} Uhr`; };
+export const zeitpunkt = (iso, heute) => { const d = new Date(iso); return isNaN(d) ? "" : `${tagWort(berlinTag(d), heute)}, ${uhr(d)} Uhr`; };
 
 /** Le plan d'une semaine, lu une fois pour toutes les cloches du même affichage (deux secondes, puis relu). */
 const MERK = new WeakMap();
