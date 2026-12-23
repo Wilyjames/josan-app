@@ -48,10 +48,8 @@ describe("Z1 f · Krankmeldung : la tuile dit les vrais destinataires", () => {
   it("KRANK_ZIEL_FEST = ANTRAG_ZIELE.krank d'App.jsx (sinon la liste dériverait)", () => {
     expect(APP).toContain('const ANTRAG_ZIELE={krank:[' + KRANK_ZIEL_FEST.map((d) => '"dispo:' + d + '"').join(",") + "],");
   });
-  // MA-TELEFON (23.12.2026, a825d49a23c) : la tuile dit « Geht sofort ans Büro », la feuille qu'elle ouvre nomme chaque destinataire.
-  it("la tuile dit « ans Büro » ; la tête de la feuille et sa phrase lisent krankEmpfaengerText (plus le seul fil « Verwaltung & Lohnbuchhaltung »)", () => {
-    expect(MA.match(/<b>Krank&shy;meldung<\/b>\s*<small>Geht sofort ans Büro<\/small>/g)).toHaveLength(1);
-    expect(MA.match(/<small>\{"an " \+ krankEmpfaengerText\(\)\}<\/small>/g)).toHaveLength(1);
+  it("la tuile, sa ligne et la feuille lisent krankEmpfaengerText (plus le seul fil « Verwaltung & Lohnbuchhaltung »)", () => {
+    expect(MA.match(/<small>\{"an " \+ krankEmpfaengerText\(\)\}<\/small>/g).length).toBe(2);
     expect(MA).toContain('"Geht sofort an " + krankEmpfaengerText() + ". Die Einsatzleitung bestätigt sie und plant deine Schichten um."');
     expect(MA).not.toContain('einreichenAbteilungLabel("krank")');
   });
