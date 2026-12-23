@@ -7,6 +7,7 @@ import { ABSAGE_IM_PLAN, absagePruefer } from "../absageImPlan1223.js";
 import { SCHICHT_SCHUTZ_SCHALTER, bestaetigteVerlierer, schutzMengeTor, schutzTor, schutzZusatz } from "../bestaetigteSchichtSchutz.js";
 import { DOCH_KOPF } from "../../../modules/maHeute/tagesStand.js";
 import KannNichtMarke from "../../../modules/bestaetigung/components/KannNichtMarke1223.jsx";
+import NichtGesendetMarke from "../../../modules/einsatzsteuerung/components/NichtGesendetMarke.jsx";
 
 const TAG = "21.12-27.12.26", A = { name: "Probe Eins", maId: "p1" }, B = { name: "Probe Zwei", maId: "p2" };
 const WEEK = { tag: TAG, monday: "2026-12-21", blocks: [{ titles: ["", "", "", "Probe Gbf"], days: [{}, {}, {}, { uhrzeit: "07:00-15:00" }],
@@ -55,4 +56,12 @@ it("la marque : l'heure, jamais le motif ; sans Absage, rien", () => {
   const h = renderToStaticMarkup(createElement(KannNichtMarke, { absage: absage(A) }));
   expect(h).toContain("kann nicht 06:24"); expect(h).not.toContain("secret");
   expect(renderToStaticMarkup(createElement(KannNichtMarke, {}))).toBe("");
+});
+
+it("la carte de la semaine : la case dit qui, sans qu'on la nomme ; une icône, l'heure au survol, jamais le motif ; clé éteinte, rien", () => {
+  expect([pr([absage(A)]).gibt, pr([absage(A)]).zelle(0, 3, 0)]).toEqual([false, null]);
+  an(ABSAGE_IM_PLAN); const p = pr([absage(A)]);
+  expect(p.gibt).toBe(true); expect(p.zelle(0, 3, 0)).toBeTruthy(); expect(p.zelle(0, 3, 1)).toBe(null); expect(p.zelle(0, 2, 0)).toBe(null); expect(p.zelle(7, 3, 0)).toBe(null);
+  const h = renderToStaticMarkup(createElement(NichtGesendetMarke, { grund: p.zelle(0, 3, 0) }));
+  expect(h).toContain("✋"); expect(h).toContain("kann nicht 06:24"); expect(h).not.toContain("secret");
 });
