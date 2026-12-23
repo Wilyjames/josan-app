@@ -96,6 +96,8 @@ ${BAND} .zentrale-glied.an::after{content:"";position:absolute;left:12px;right:1
 .frage-box>.m-actions>button{flex:0 1 auto}
 .modal-bg>.modal label.lbl>.datum-feld{display:flex;width:100%;margin-top:4px}
 .side .side-foot.side-foot :is(.lang-sel,.side-out).lang-sel,.side .side-foot.side-foot .side-out.side-out{border-radius:12px}
+/* « Erlauben », « Fragen » hors de la page de Josan : en sombre le bouton principal était blanc, partout ailleurs il est doré */
+[data-theme=dark] .ja .ja-btn-stark:not(:disabled),[data-theme=dark] .ja-zustimmung .ja-btn-stark{border-color:var(--nacht-gold);background:var(--nacht-gold);color:var(--rf-nacht)}
 /* ── 10 · ce qui ferme la page (bande du Zwilling, pilotage, Josan) attend qu'elle soit posée, puis paraît : avant, il se montrait en haut et se faisait pousser ── */
 .shell .content>:is([data-anker="zwilling.modul-band"],[data-anker="josan-band-ende"],[data-anker^="t45-"]){animation:me-spaet .2s ease-out .7s backwards}
 }
