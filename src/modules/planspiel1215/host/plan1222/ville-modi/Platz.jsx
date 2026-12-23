@@ -5,7 +5,7 @@
 // ============================================================
 import { NICHT_GELESEN, anzahlText } from "./modell.js";
 
-const Wahl = ({ haupt, onClick, children, ...r }) => <button type="button" onClick={onClick} className={`vm-wahl${haupt ? " haupt" : ""}`} {...r}>{children}</button>;
+const Wahl = ({ haupt, children, onClick, ...r }) => <button type="button" onClick={onClick} className={`vm-wahl${haupt ? " haupt" : ""}`} {...r}>{children}</button>;
 
 function Aktion({ a, offen, t }) {
   return <div className={offen ? "vm-fall" : undefined} data-vm-aktion={a.key}>

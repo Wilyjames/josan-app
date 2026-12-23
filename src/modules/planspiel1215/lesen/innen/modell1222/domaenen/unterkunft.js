@@ -49,6 +49,7 @@ const G = {
   zurueck: ["unterkunft.belegungWiederOeffnen", "Eingetragenen Auszug zurücknehmen", "unterkunft"],
   entfernen: ["unterkunft.aufenthaltEntfernen", "Künftigen Aufenthalt entfernen", "unterkunft"],
   aktuell: ["unterkunft.nachfassBestaetigen", "Noch aktuell bestätigen", "unterkunft"],
+  zuordnen: ["unterkunft.unterkunftZuordnung.anlegen", "Haus zuordnen", "unterkunft"],
   zuordnungAendern: ["unterkunft.unterkunftZuordnung.aendern", "Zuordnung anpassen", "unterkunft"],
   zuordnungBeenden: ["unterkunft.unterkunftZuordnung.beenden", "Zuordnung beenden", "unterkunft"],
   uebernehmen: ["unterkunft.problemUebernehmen", "Problem übernehmen", "unterkunft"],
@@ -111,6 +112,16 @@ export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, p
     const gesten = !tag ? [] : [nachfass && G.aktuell, kuenftig ? G.entfernen : !bis ? G.auszug : G.zurueck, G.periode];
     return { von, bis, kuenftig, laeuft, faellig, nachfass, gesten: gesten.filter(Boolean) };
   };
+  /**
+   * Les gestes d'un LIT, d'après la période de chaque séjour et ce qui l'entoure (audit AU-2.4 : jamais deux gestes contradictoires).
+   *  · un départ inscrit ne se retire pas quand quelqu'un prend le lit après, quand la maison ferme, ni quand le lit est déjà en double ;
+   *  · « heute ausziehen » ne vaut que pour un séjour en cours sans fin ; « entfernen » que pour un séjour pas commencé ;
+   *  · deux séjours dans le lit : chaque geste dit de qui il parle.
+   */
+  const bettGesten = (auf, { konflikt = false, u, danach }) => auf.flatMap(({ b, a }) => {
+    const fest = konflikt || (a.bis && (danach(b) || hausZu(u, plusTage(a.bis, 1))));
+    return a.gesten.filter((x) => !(x === G.zurueck && fest) && !(x === G.aktuell && konflikt)).map((x) => (auf.length > 1 ? [x[0], `${wer(b)}: ${x[1]}`, x[2]] : x));
+  });
 
   for (const [uid, u] of haus) {
     const name = txt(u.name) || "Unterkunft ohne Namen";
@@ -130,7 +141,11 @@ export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, p
       });
       const doppelt = naechte.filter((n) => n.zustand === "doppelt"), belegt = naechte.filter((n) => n.zustand === "belegt" || n.zustand === "doppelt");
       const frei = naechte.filter((n) => n.zustand === "frei"), zu = naechte.filter((n) => n.zustand === "zu");
-      const auf = hier.map((b) => ({ b, a: aufenthalt(b) }));
+      const auf = hier.map((b) => ({ b, a: aufenthalt(b) })), imBett = alle.filter((b) => gleich(b.bett, bett));
+      const danach = (b) => imBett.some((x) => x !== b && tagAus(x.von) && tagAus(b.bis) && tagAus(x.von) > tagAus(b.bis));
+      // toutes les nuits du lit, pas seulement celles de la semaine affichée : déplacer une date peut le doubler plus tard
+      const spaeter = !tag ? null : imBett.flatMap((x, i) => imBett.slice(i + 1).map((y) => ({ x, y, ab: [tagAus(x.von), tagAus(y.von)].sort()[1] })))
+        .filter(({ x, y, ab }) => ab && ab > g.bis && !(txt(x.maId) && txt(x.maId) === txt(y.maId)) && deckt(x, ab) && deckt(y, ab)).sort((p, q) => p.ab.localeCompare(q.ab))[0] || null;
       const nachfass = auf.find((x) => x.a.nachfass), dannZu = belegt.find((n) => hausZu(u, n.tag));
       const ungewiss = !belegt.length && ohneBett.length > 0 && frei.length > 0;
       const namen = [...new Set(hier.map(wer))];
@@ -138,20 +153,25 @@ export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, p
       if (doppelt.length) {
         zustand = "blockiert"; raum = "zuweisen"; stufe = doppelt[0].tag; frist = doppelt[0].tag;
         grund = `${mehr(doppelt.length, "Nacht", "Nächte")} doppelt belegt ab ${datumDe(doppelt[0].tag)}: ${reihe(doppelt[0].namen)}.`;
-        gesten = geste(G.periode, ...auf.flatMap((x) => x.a.gesten));
+        gesten = geste(...bettGesten([...auf].sort((x, y) => (y.a.von || "").localeCompare(x.a.von || "")), { konflikt: true, u, danach }));
       } else if (dannZu) {
         zustand = "blockiert"; raum = "auszug"; stufe = dannZu.tag; frist = dannZu.tag;
         grund = `Das Haus ist ab ${datumDe(dannZu.tag)} nicht mehr nutzbar, aber ${reihe(namen)} schläft noch hier.`;
-        gesten = geste(G.periode, ...auf.flatMap((x) => x.a.gesten));
+        gesten = geste(...bettGesten(auf, { konflikt: true, u, danach }));
+      } else if (spaeter) {
+        zustand = "offen"; raum = "zuweisen"; stufe = belegt.length ? belegt[0].tag : tage[0]; frist = spaeter.ab;
+        grund = `Ab ${datumDe(spaeter.ab)} doppelt belegt: ${reihe([wer(spaeter.x), wer(spaeter.y)])}.`;
+        gesten = geste(...bettGesten([spaeter.y, spaeter.x].map((b) => ({ b, a: aufenthalt(b) })), { konflikt: true, u, danach }));
       } else if (nachfass) {
         zustand = "offen"; raum = "bestaetigen"; stufe = tage.includes(tag) ? tag : belegt[0].tag; frist = nachfass.a.faellig;
         grund = `Ob ${wer(nachfass.b)} noch hier wohnt, ist seit ${datumDe(nachfass.a.faellig)} zu bestätigen.`;
-        gesten = geste(...nachfass.a.gesten);
+        gesten = geste(...bettGesten(auf, { u, danach }).sort((x, y) => (y[0] === G.aktuell[0]) - (x[0] === G.aktuell[0])));
       } else if (belegt.length) {
         const ende = auf.map((x) => x.a.bis).filter((t) => t && t < g.bis).sort().pop() || null;
         zustand = "ok"; raum = "bewohnt"; stufe = belegt[0].tag; frist = auf.map((x) => x.a.bis).filter(Boolean).sort()[0] || null;
-        grund = ende && frei.length ? `Belegt durch ${reihe(namen)}; ${mehr(frei.length, "Nacht ist", "Nächte sind")} diese Woche frei.` : `Belegt durch ${reihe(namen)}.`;
-        gesten = geste(...auf.flatMap((x) => x.a.gesten), frei.length ? G.belegen : null);
+        const kommt = frei.filter((n) => !tag || n.tag >= tag);
+        grund = `${auf.map(({ b }) => `${wer(b)}: ${zeitraum(b)}`).join("; ")}.${ende && frei.length ? ` ${mehr(frei.length, "Nacht ist", "Nächte sind")} diese Woche frei.` : ""}`;
+        gesten = geste(...bettGesten(auf, { u, danach }), kommt.length ? [G.belegen[0], "Freie Nächte vergeben", G.belegen[2]] : null);
       } else if (ungewiss) {
         zustand = "ohne"; raum = "zuweisen"; stufe = frei[0].tag;
         grund = `Ob dieses Bett frei ist, steht nicht fest: Im Haus ${ohneBett.length === 1 ? "schläft eine Person" : `schlafen ${ohneBett.length} Personen`} ohne eingetragenes Bett.`;
@@ -163,7 +183,8 @@ export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, p
       } else {
         zustand = "ohne"; raum = "auszug"; stufe = zu.length ? zu[0].tag : null; grund = "Das Haus ist diese Woche nicht nutzbar."; gesten = [];
       }
-      const einmalig = [...new Map(gesten.map((x) => [x.id, x])).values()];
+      const einmalig = [...new Map(gesten.map((x) => [`${x.id}|${x.name}`, x])).values()];
+      const letzte = auf.length && auf.every((x) => x.a.bis) ? auf.map((x) => x.a.bis).sort().pop() : null;
       const personenH = [...new Set(hier.map((b) => txt(b.maId)).filter(Boolean))].map((m) => stundenAn(m, belegt.map((n) => n.tag)));
       objekte.push({ ...objekt({
         id: `bett:${uid}:${bett}`, art: "bett", name: `${name} · ${bett}`, stufe: raum, zustand, grund, verantwortlich: "Unterkunft", frist,
@@ -172,6 +193,8 @@ export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, p
         bedingungen: [
           bed("haus", hausZu(u, stufe || g.von) ? "Haus nicht nutzbar" : "Haus nutzbar", !hausZu(u, stufe || g.von) || (belegt.length ? "blockiert" : "ohne")),
           bed("einfach", doppelt.length ? "Bett doppelt belegt" : "Bett nur einmal belegt", doppelt.length ? "blockiert" : belegt.length ? "ok" : "ohne"),
+          spaeter && bed("spaeter", `Ab ${datumDe(spaeter.ab)} doppelt belegt`, "blockiert"),
+          belegt.length && bed("frei_ab", letzte ? `Frei ab ${datumDe(plusTage(letzte, 1))}` : "Kein Auszug eingetragen", letzte ? "ok" : null),
           belegt.length && bed("aktuell", nachfass ? "Aufenthalt zu bestätigen" : "Aufenthalt aktuell", tag ? !nachfass : null),
         ],
         geplant: belegt.length ? `${belegt.length} von 7 Nächten belegt.` : "Diese Woche ist niemand eingetragen.",
@@ -206,7 +229,7 @@ export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, p
         bedingungen: [bed("bett", hatBett ? "Bett eingetragen" : "Bett nicht eingetragen", hatBett), bed("aktuell", a.nachfass ? "Aufenthalt zu bestätigen" : "Aufenthalt aktuell", tag ? !a.nachfass : null)],
         geplant: `${zeitraum(b)}.`, getan: `Aufenthalt eingetragen, ${mehr(n.length, "Nacht", "Nächte")} in dieser Woche.`,
         beweise: tagAus(b.nachgefasstAm) ? `Bestätigt am ${datumDe(b.nachgefasstAm)}.` : "Eintrag der Belegung, noch nie bestätigt.",
-        fehlt: hatBett ? "Nichts." : "Das Bett.", gesten: geste(!hatBett ? G.periode : null, ...a.gesten.filter((x) => hatBett || x !== G.periode)),
+        fehlt: hatBett ? "Nichts." : "Das Bett.", gesten: P.team ? geste(!hatBett ? G.periode : null, ...a.gesten.filter((x) => hatBett || x !== G.periode)) : [],
       }), tag: n[0], naechte: tage.map((t) => ({ tag: t, zustand: n.includes(t) ? "belegt" : "frei", namen: [] })) });
     }
 
@@ -247,6 +270,25 @@ export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, p
 
   // 4 · le besoin d'une Baustelle : les lits réservés, et ceux qui y travaillent sans lit
   const gemeldetOhne = new Set();
+  const ohneBett = (id, bs, hausId, naechte) => {
+    const arbeiter = [...new Set(S.filter((s) => txt(s.baustelle) === id && s.abwesend !== true && naechte.includes(tagAus(s.datum))).map((s) => txt(s.ma)).filter(Boolean))];
+    for (const ma of arbeiter) {
+      if (gemeldetOhne.has(ma) || !P.sicht(ma)) continue;
+      const eigene = S.filter((s) => txt(s.ma) === ma && txt(s.baustelle) === id && s.abwesend !== true && naechte.includes(tagAus(s.datum))).map((s) => tagAus(s.datum));
+      const ohne = [...new Set(eigene)].filter((t) => !U.some((x) => wach(x).some((b) => txt(b.maId) === ma && deckt(b, t))) && !(tag && t < tag)).sort();
+      if (!ohne.length) continue;
+      gemeldetOhne.add(ma);
+      const nm = P.name(ma) || "Eine Person";
+      objekte.push(objekt({
+        id: `ohnebett:${ma}`, art: "person", name: `${nm} · kein Bett eingetragen`, stufe: "bedarf", zustand: "offen",
+        grund: `Arbeitet auf ${bs}, für die ein Haus gebucht ist, hat aber für ${mehr(ohne.length, "Nacht", "Nächte")} kein Bett. Ob ein Bett nötig ist, hängt vom Wohnort ab.`,
+        verantwortlich: "Unterkunft", frist: ohne[0], stunden: stundenAn(ma, ohne), links: [`mitarbeiter:${ma}`, `baustelle:${id}`, `haus:${hausId}`],
+        bedingungen: [bed("schicht", "Schicht eingeplant", "ok"), bed("bett", "Kein Bett eingetragen", false)],
+        geplant: `${mehr(new Set(eigene).size, "Schicht", "Schichten")} auf ${bs}.`, getan: "Kein Aufenthalt für diese Nächte.", beweise: "Der Wochenplan.",
+        fehlt: "Ein Bett oder die Klärung, dass keines gebraucht wird.", gesten: geste(G.belegen),
+      }));
+    }
+  };
   if (g && P.team) for (const z of liste(Z)) {
     if (!txt(z.id) || z.beendet || !tagAus(z.von)) continue;
     const naechte = tage.filter((t) => deckt(z, t));
@@ -266,22 +308,24 @@ export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, p
       fehlt: luecke ? `${mehr(geplant - luecke.n, "Belegung", "Belegungen")}.` : !geplant ? "Die Zahl der Betten." : "Nichts.",
       gesten: geste(luecke ? G.belegen : null, G.zuordnungAendern, G.zuordnungBeenden),
     }));
-    if (!id || !S || !U) continue;
-    const arbeiter = [...new Set(S.filter((s) => txt(s.baustelle) === id && s.abwesend !== true && naechte.includes(tagAus(s.datum))).map((s) => txt(s.ma)).filter(Boolean))];
-    for (const ma of arbeiter) {
-      if (gemeldetOhne.has(ma) || !P.sicht(ma)) continue;
-      const eigene = S.filter((s) => txt(s.ma) === ma && txt(s.baustelle) === id && s.abwesend !== true && naechte.includes(tagAus(s.datum))).map((s) => tagAus(s.datum));
-      const ohne = [...new Set(eigene)].filter((t) => !U.some((x) => wach(x).some((b) => txt(b.maId) === ma && deckt(b, t)))).sort();
-      if (!ohne.length) continue;
-      gemeldetOhne.add(ma);
-      const nm = P.name(ma) || "Eine Person";
+    if (id && S && U) ohneBett(id, bs, txt(z.unterkunftId), naechte);
+  }
+  // une maison porte aussi sa Baustelle elle-même (le champ de la fiche), sans Zuordnung écrite
+  if (S && U && bauId) for (const u of U.filter((x) => istObj(x) && !x.geloescht && !/beendet|gekündigt|inaktiv/i.test(txt(x.status)) && txt(x.baustelle))) { const id = bauId(u.baustelle); if (id) ohneBett(id, txt(u.baustelle), txt(u.id), tage); }
+  // et les Baustellen sans aucune maison : qui y travaille sans lit. L'app ne sait pas s'il en faut un : on le dit, sans l'affirmer
+  if (P.team && S && U) {
+    const je = new Map();
+    for (const s of S) { const t = tagAus(s.datum), ma = txt(s.ma), id = txt(s.baustelle);
+      if (!ma || !id || s.abwesend === true || !tage.includes(t) || (tag && t < tag) || gemeldetOhne.has(ma) || U.some((x) => wach(x).some((b) => txt(b.maId) === ma && deckt(b, t)))) continue;
+      const e = je.get(id) || { name: txt(s.baustelleName) || "Baustelle", leute: new Map() }; e.leute.set(ma, [...(e.leute.get(ma) || []), t]); je.set(id, e); }
+    for (const [id, e] of je) {
+      const leute = [...e.leute], naechte = leute.reduce((n, [, l]) => n + new Set(l).size, 0), alleT = [...new Set(leute.flatMap(([, l]) => l))].sort();
       objekte.push(objekt({
-        id: `ohnebett:${ma}`, art: "person", name: `${nm} · kein Bett eingetragen`, stufe: "bedarf", zustand: "offen",
-        grund: `Arbeitet auf ${bs}, für die ein Haus gebucht ist, hat aber für ${mehr(ohne.length, "Nacht", "Nächte")} kein Bett. Ob ein Bett nötig ist, hängt vom Wohnort ab.`,
-        verantwortlich: "Unterkunft", frist: ohne[0], stunden: stundenAn(ma, ohne), links: [`mitarbeiter:${ma}`, `baustelle:${id}`, `haus:${txt(z.unterkunftId)}`],
-        bedingungen: [bed("schicht", "Schicht eingeplant", "ok"), bed("bett", "Kein Bett eingetragen", false)],
-        geplant: `${mehr(new Set(eigene).size, "Schicht", "Schichten")} auf ${bs}.`, getan: "Kein Aufenthalt für diese Nächte.", beweise: "Der Wochenplan.",
-        fehlt: "Ein Bett oder die Klärung, dass keines gebraucht wird.", gesten: geste(G.belegen),
+        id: `ohnehaus:${id}`, art: "baustelle", name: `${e.name}: ${mehr(leute.length, "Person", "Personen")} ohne Unterkunft`, stufe: "bedarf", zustand: "ohne",
+        grund: "Ob sie eine Unterkunft brauchen, ist nicht eingetragen. Es hängt vom Wohnort ab.", verantwortlich: "Unterkunft", frist: alleT[0], stunden: leute.reduce((n, [ma, l]) => { const h = stundenAn(ma, l); return n == null || h == null ? null : n + h; }, 0),
+        links: [`baustelle:${id}`, ...leute.map(([ma]) => P.link(ma))], bedingungen: leute.map(([ma, l]) => bed(`ma-${ma}`, `${P.name(ma) || "Eine Person"}: kein Bett für ${mehr(new Set(l).size, "Nacht", "Nächte")}`, null)),
+        geplant: `${mehr(naechte, "Nacht", "Nächte")} nach einer Schicht auf ${e.name}.`, getan: "Kein Haus und kein Aufenthalt für diese Nächte.", beweise: "Der Wochenplan und die eingetragenen Aufenthalte.",
+        fehlt: "Die Klärung, wer ein Bett braucht.", gesten: geste(G.zuordnen),
       }));
     }
   }

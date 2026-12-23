@@ -77,6 +77,7 @@ export const LESER = {
   "scripts/k4/duplikat-suche.mjs": "recherche en lecture seule (VERBOTEN refuse toute écriture)",
   "scripts/kollision/messung.mjs": "mesure des collisions : classe les préfixes de clés (select)",
   "scripts/lib/historisch.mjs": "le texte du refus des outils fermés",
+  "scripts/planspiel-fiche-1222/fiche-app.mjs": "banc d’écran sur une base inventée : le mot n’est qu’un motif qui trie les requêtes observées de l’app (le journal des lectures) ; aucune écriture du journal",
   "scripts/r33/boot-bank/bank.mjs": "banc de démarrage : filtre les requêtes observées par nom de clé",
   "scripts/r3541/duplizieren-betroffen.mjs": "recherche en lecture des entrées kasten_dupliziert (select)",
   "scripts/r355/boot-zeit.mjs": "commentaire (mot « Eventlog »)",

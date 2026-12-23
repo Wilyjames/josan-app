@@ -1,0 +1,58 @@
+import { describe, it, expect } from "vitest";
+import { teil, DOMAENEN, PROFILE } from "../teile/bau.js";
+import { INNEN_SCHALTER } from "../../../planspiel1215/host/innen.js";
+import { SAKRA_DOMAENE } from "../../../planspiel1215/host/innenW1Modell1222.js";
+import { PROFIL_INNEN } from "../../../planspiel1215/lesen/innen/profil/index.js";
+import { buendel, jeMerken } from "../hilfe/innenLauf.js";
+import { kontextNeu } from "../kontext.js";
+import { betroffen } from "../lauf.js";
+
+const warte = (ms) => new Promise((r) => setTimeout(r, ms));
+const mitK = (innenLesen) => { const K = kontextNeu({ jetzt: Date.UTC(2026, 11, 30, 9), profil: "chefin" }); K.werte.set("I", { innenLesen }); K.werte.set("Q", {}); K.werte.set("IQ", { weeks: [] }); return K; };
+const modell = (n) => ({ art: "innen", modell: { titel: n, stand: { kw: "2026-W53" }, objekte: [1, 2], nichtGelesen: [], ablaeufe: [], signale: [], links: [], modell1222: { titel: n, objekte: [] } } });
+
+describe("planspielFassung · direkt · bau", () => {
+  it("kennt jeden Ort der App: kein Bereich und kein Profil fehlt", () => {
+    expect([...DOMAENEN].sort()).toEqual([...Object.keys(INNEN_SCHALTER).filter((d) => d !== "ablauf" && d !== "profil"), SAKRA_DOMAENE].sort());
+    expect([...PROFILE].sort()).toEqual(Object.keys(PROFIL_INNEN).sort());
+  });
+  it("liest mit dem Tag und dem Profil der Lesung, höchstens 8 zugleich, und behält die Reihenfolge der Seite", async () => {
+    let jetzt = 0, hoechst = 0; const tage = new Set(), wer = new Set();
+    const { BAU } = await teil.rechne(mitK(async (ref, o) => { jetzt++; hoechst = Math.max(hoechst, jetzt); tage.add(o.heute); wer.add(o.profil); await warte(ref.ziel ? 1 : 4); jetzt--; return modell(ref.ziel || ref.domaene); }));
+    expect(Object.keys(BAU)).toEqual([...DOMAENEN, ...PROFILE.map((p) => "profil/" + p)]);
+    expect(hoechst).toBe(8); expect([...tage]).toEqual(["2026-12-30"]); expect([...wer]).toEqual(["chefin"]);
+    expect(BAU.fuhrpark.alt).toEqual({ titel: "fuhrpark", stand: { kw: "2026-W53" }, n: 2, ng: [], ablaeufe: [], signale: [], links: [] }); expect(BAU["profil/qm"].m.titel).toBe("qm");
+  });
+  it("ein Ort, der nicht lesbar ist, sagt es; die anderen bleiben", async () => {
+    const { BAU } = await teil.rechne(mitK(async (ref) => { if (ref.domaene === "fuhrpark") throw new Error("state:fuhrpark: nicht gelesen"); return ref.domaene === "sakra" ? null : modell(ref.domaene); }));
+    expect(BAU.fuhrpark).toEqual({ fehler: "state:fuhrpark: nicht gelesen" }); expect(BAU.sakra).toMatchObject({ m: null, alt: null }); expect(BAU.material.m).toBeTruthy();
+  });
+  it("ist gar nichts lesbar, ist der ganze Teil ein Fehler und keine leere Stadt", async () => {
+    await expect(teil.rechne(mitK(async () => { throw new Error("kein Netz"); }))).rejects.toThrow(/kein Ort gelesen: kein Netz/);
+    await expect(teil.rechne(mitK(async () => ({ art: "fehler" })))).rejects.toThrow(/kein Ort gelesen/);
+  });
+  it("die Tabellen, die eine Lesung selbst beschreibt, stehen nicht in der Liste (sonst liefe das Direkte im Kreis)", () => {
+    for (const t of ["zwilling_messung_beginn", "netz_wort_memo_1221", "medizinisch_zugriffe", "app_state_signal", "app_state"]) expect(teil.tabellen).not.toContain(t);
+    expect(new Set(teil.tabellen).size).toBe(teil.tabellen.length);
+  });
+});
+
+describe("planspielFassung · direkt · bau, was ihn neu rechnen lässt", () => {
+  it("eine Schicht, ein Antrag oder eine Woche ja; ein Schlüssel, den kein Ort liest, nein", () => {
+    const f = (t) => betroffen([{ ...teil, braucht: [] }], [t]).has("bau");
+    for (const t of ["schichten", "app_state#state:antraege", "app_state#plan:week:21.12-27.12.26", "app_state"]) expect(f(t)).toBe(true);
+    for (const t of ["app_state#app:ui", "geo_cache"]) expect(f(t)).toBe(false);
+  });
+});
+
+describe("planspielFassung · direkt · innenLauf", () => {
+  it("buendel: Ergebnisse in der Reihenfolge der Liste, auch wenn die Antworten anders kommen; leere Liste geht", async () => {
+    expect(await buendel([5, 1, 3], 2, async (x) => { await warte(x); return x * 2; })).toEqual([10, 2, 6]); expect(await buendel([], 4, async () => 1)).toEqual([]);
+  });
+  it("jeMerken: gleiche Frage auf gleicher Grundlage einmal; anderes Recht, andere Ansicht oder andere Grundlage neu", async () => {
+    let n = 0; const je = jeMerken(async (d, b) => { n++; return { ...b, [d]: n }; }, { modellAn: (an) => an === "an" }), b = { weeks: [] };
+    const o = { mod: { ANSICHTEN: ["fuel"] }, rechte: ["fuel"], profil: "chefin", an: "an" };
+    const [x, y] = await Promise.all([je("fuhrpark", b, o), je("fuhrpark", b, o)]); expect(x).toBe(y); expect(n).toBe(1);
+    await je("fuhrpark", b, { ...o, rechte: [] }); await je("fuhrpark", b, { ...o, an: "aus" }); await je("fuhrpark", { weeks: [] }, o); await je("material", b, o); expect(n).toBe(5);
+  });
+});

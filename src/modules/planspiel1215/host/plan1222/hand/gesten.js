@@ -54,6 +54,8 @@ const belegbar = (o) => [person("name", "maId", "Wer"), tagFeld("von", "Ab"), ta
 
 const NACH_TYP = {
   ablauf: (o) => (o.nr && (o.status === "wartet" || o.status === "offen") ? [G(ART.weitergeben, o.status === "wartet" ? "Weitergeben" : "Erledigt, weitergeben", { ketteId: o.id, nr: o.nr })] : []),
+  kette: (o) => (o.schritt ? [G(ART.ketteSchritt, o.status === "fehlgeschlagen" ? "Schritt wiederholen" : "Ja geben", { ketteId: o.id, schritt: o.schritt })] : [])
+    .concat(o.begonnen ? [G(ART.ketteAbbrechen, "Kette abbrechen", { ketteId: o.id }, [grund()])] : []),
   schicht(o) {
     const wer = o.person || o.name, l = [];
     if (hatZelle(o) && !wer) l.push(G(ART.besetzen, "Person einplanen", zelle(o), [person("name", "maId", "Wer arbeitet", { laden: ersatzLeute })]));
@@ -108,5 +110,5 @@ export function handFuer(objekt) {
   const o = objekt || {}, roh = txt(o.typ || o.art).toLowerCase(), typ = roh in GLEICH ? GLEICH[roh] : roh;
   if (!typ || (!o.id && typ !== "schicht")) return [];
   const l = NACH_TYP[typ] ? NACH_TYP[typ](o) : [];
-  return ["ablauf", "schicht", "person", "baustelle", "fahrzeug", "unterkunft", "projekt", "nachtrag", "signal", "pruefung"].includes(typ) ? [...l, aufgabeFuer(o)] : l;
+  return ["ablauf", "kette", "schicht", "person", "baustelle", "fahrzeug", "unterkunft", "projekt", "nachtrag", "signal", "pruefung"].includes(typ) ? [...l, aufgabeFuer(o)] : l;
 }

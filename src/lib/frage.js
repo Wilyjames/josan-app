@@ -24,13 +24,15 @@
 // ============================================================
 
 let abonnent = null;      // l'hôte monté, ou null (tests, rendu serveur)
+let darunter = [];        // 23.12.2026 : les hôtes d'avant. Une feuille au premier plan (<dialog>) prête sa place, puis la rend.
 const warteschlange = []; // questions posées avant que l'hôte n'existe
 
 /** L'hôte s'annonce au montage et se retire au démontage. */
 export function frageHostSetzen(fn) {
+  if (fn && abonnent && abonnent !== fn) darunter.push(abonnent);
   abonnent = fn;
   if (abonnent) while (warteschlange.length) abonnent(warteschlange.shift());
-  return () => { if (abonnent === fn) abonnent = null; };
+  return () => { darunter = darunter.filter((x) => x !== fn); if (abonnent === fn) abonnent = darunter.pop() || null; };
 }
 
 /** Question ouverte : true si l'utilisateur confirme, false sinon.
@@ -95,7 +97,7 @@ export function wortStimmt(verlangt, eingabe) {
 
 /** Pour les tests : vider la file et l'abonné. */
 export function _frageZuruecksetzen() {
-  abonnent = null;
+  abonnent = null; darunter = [];
   warteschlange.length = 0;
 }
 

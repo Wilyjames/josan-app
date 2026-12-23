@@ -13,7 +13,7 @@
 //   · NACHLAUF_MIN = 60 : retour + contrôle + transfert, même valeur que resilienz/modell.js (R08).
 //  Textes allemands, jamais « h », jamais un faux 0. Aucun nom : des identifiants. PUR : importe seulement le kern.
 // ============================================================
-import { istSegment, ueberlappt, stundenText } from "../kern/zeit.js"; import { fnv64 } from "../kern/verdikt.js"; import { ZUSTAENDE } from "../kern/vertrag.js";   // chemins directs (statische Hülle d'App.jsx, comme kernBruecke.js)
+import { istSegment, ueberlappt, stundenText } from "../kern/zeit.js"; import { fnv64 } from "../kern/verdikt.js"; import { ZUSTAENDE } from "../kern/vertrag.js";   // direkt, nicht über das Barrel : App.jsx erreicht diese Datei beim Start (perf/ma-weg-direkt)
 
 const [BEREIT, ZU_BESTAETIGEN, NICHT_MOEGLICH] = ZUSTAENDE;
 const txt = (v) => (v == null ? "" : String(v)).trim();

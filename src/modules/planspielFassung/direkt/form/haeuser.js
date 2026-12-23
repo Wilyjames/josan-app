@@ -1,0 +1,120 @@
+// D1, die Häuser der Stadt: Dinge, Namen, 24 Häuser, jede Baustelle, jede Person, Bahnhöfe, Brücken, Plätze (Werkstatt: bauer/bauen.mjs). Rein.
+// Ein Haus ohne Lesung bleibt stehen und sagt es: seine Räume heißen „Nicht gelesen.“, nie „hier wartet nichts“.
+import { s, zc } from './worte.js'
+import { ding, linkId } from './ding.js'
+import { HAUS_LISTE } from './hausListe.js'
+import { baustellenSetzen, personenSetzen } from './plaetze.js'
+const L = (x) => (Array.isArray(x) ? x : [])
+const NICHT = 'Nicht gelesen.', ZU = 'Für dein Profil nicht sichtbar.'
+const PROFIL = { einsatzleitung: 'profil/einsatzleiter', projektmanager: 'profil/projektmanager', statistiker: 'profil/statistiker', chefin: 'profil/chefin', administrator: 'profil/master', teamleiter: 'profil/teamleiter' }
+const MOEBEL = { tafel: 'tafel', telefon: 'telefon', regal: 'regal', hof: 'schluessel', gleis: 'gleis', buero: 'buero', akten: 'akten', bank: 'bank', schalter: 'schalter', parkplatz: 'parkplatz', schreibtisch: 'buero', pult: 'pult', tresor: 'tresor', postfach: 'postfach', besprechung: 'runde', runde: 'runde', fach: 'postfach', betten: 'bett' }
+const FENSTER = { Fzliste: 'Fahrzeuge', Fzzuord: 'Fahrzeug zuordnen', Fzprotokoll: 'Übergabe-Protokoll', Fzpostfach: 'Fuhrpark-Postfach', Fzfuehrerschein: 'Führerscheine', Fzadac: 'ADAC', Fzwartung: 'Wartung', Fzereignis: 'Panne und Schaden', Fzfahrten: 'Fahrten', Fzversicherung: 'Kfz-Versicherung', Fzkosten: 'Fahrzeugkosten', Matverfolgung: 'Material-Verfolgung', Wa: 'Nachrichten senden', Unbest: 'Offene Bestätigungen', Durchfuehrung: 'Durchführung', Qmcockpit: 'QM-Cockpit', Gfcockpit: 'GF-Cockpit', Berichte: 'Berichte', Cockpit: 'Cockpit', Koord: 'Koordination', Todosall: 'Alle Aufgaben', Ziele: 'Ziele', Ueberwachung: 'Überwachung', Speicher: 'Speicher', Verlauf: 'Verlauf', Urlaubverw: 'Urlaubsverwaltung', Bestaetigungen: 'Bestätigungen', Kosten: 'Kosten', Psakleidung: 'PSA und Kleidung', Medizinisch: 'Medizinische Nachweise', Notation: 'Notation', Auditmappe: 'Audit-Mappe', Lohnauto: 'Lohn (bleibt außen)', Lohn: 'Lohn (bleibt außen)', Lohnmonat: 'Lohn (bleibt außen)', Loehne: 'Lohn (bleibt außen)' }
+const BEDINGUNGEN = ['person', 'einweisung', 'fahrzeug', 'fahrt', 'unterkunft', 'material', 'kraftstoff', 'system']
+const RZ = { blockiert: 0, offen: 1, ok: 2, ohne: 3 }, rang = (o) => (RZ[o.zustand] ?? 2) + (o.frist ? 0 : 0.5)
+const txt = (a) => (a == null ? '' : typeof a === 'string' ? s(a) : s(a.text || a.satz || a.kurz || ''))
+const eindeutig = (l) => [...new Set(l)]
+
+/**
+ * @param {object} e  BAU, EINZEL, STAMM (Pflicht) ; SAKRA, BSALT (oder null = nicht gelesen) ; heute = JJJJ-MM-TT
+ * @returns {{ D1: object, KENN: object, DINGE: object[][] }}  KENN: Kennung der App → [[Haus, Raum, Ding], …] ; DINGE[i]: die Objekte der App hinter dem Ding i, je Haus (für die Handgriffe: gesten/form.js)
+ */
+export function haeuserForm({ BAU, EINZEL, STAMM, SAKRA = null, BSALT = null, heute }) {
+  const modell = (h) => { const m = h === 'sakra' ? SAKRA && SAKRA.sakra : h === 'unterkunft' ? SAKRA && SAKRA.unterkunft : (BAU[PROFIL[h] || h] || {}).m; return m && m.achse ? m : null }
+  // refus ≠ panne (C2-KONZEPT-RECHTE) : l'app n'ouvre pas ce bâtiment à ce profil. Il reste debout, fermé, et le dit ; il n'est jamais « nicht gelesen ».
+  const zu = (h) => { const b = BAU[PROFIL[h] || h] || BAU[h]; return !modell(h) && !!b && b.art === 'verweigert' }
+  // Les gares viennent des Schichten de la semaine. L'Einsatzleitung fermée à ce profil, le Wochenplan, qu'il ouvre dans l'app, porte les mêmes, avec
+  // le même chemin ; il ne porte pas les huit conditions : les ponts sont alors fermés, pas vides.
+  const nurPlan = zu('einsatzleitung'), leit = nurPlan ? modell('wochenplan') : modell('einsatzleitung')
+  if (!leit && !(nurPlan && zu('wochenplan'))) throw new Error((nurPlan ? 'Wochenplan' : 'Einsatzleitung') + ': nicht gelesen')   // ohne die Schichten der Woche gibt es keine Bahnhöfe und keine Brücken
+  const tagText = heute.split('-').reverse().join('.'), amTag = (...t) => t.join(' ').includes(tagText)
+
+  /* Baustellen und Personen: eindeutige Namen */
+  const BS = [...new Map(STAMM.baustellen.map((b) => [b.id, b])).values()], MA = STAMM.mitarbeiter, bsNr = new Map(BS.map((b, i) => [b.id, i])), maNr = new Map(MA.map((m, i) => [m.id, i]))
+  const bsNam = new Map(BS.map((b, i) => [s(b.name).toLowerCase(), 'bs.' + i]))
+  const lk = (id) => { const [a] = id.split(':', 1), z = id.slice(a.length + 1); return a === 'baustelle' && bsNr.has(z) ? 'bs.' + bsNr.get(z) : a === 'mitarbeiter' && maNr.has(z) ? 'ma.' + maNr.get(z) : id }
+
+  /* Dinge: jedes nur einmal */
+  const O = [], OM = new Map(), NUM = new Map(), KENN = {}, DINGE = []
+  const merke = (id, h, r, i) => { if (!id) return; const l = KENN[id] = KENN[id] || []; if (!l.some((x) => x[0] === h)) l.push([h, r, i]); const k = /^schicht:\d{4}-\d\d-\d\d:(\d+-\d+)$/.exec(id); if (k) merke('schicht:' + k[1], h, r, i) }
+  const nimm = (o, h) => {
+    const d = ding(o, h, lk)
+    if (o.art === 'schicht') { const z = bsNam.get(d.n.toLowerCase()); if (z) { d.l = d.l.filter((x) => !/^baustelle:/.test(x)); if (!d.l.includes(z)) d.l.unshift(z) } }
+    const k = JSON.stringify(d); let i = OM.get(k); if (i == null) { i = O.length; O.push(d); OM.set(k, i); DINGE.push([]) }
+    if (!DINGE[i].some((x) => x.o === o)) DINGE[i].push({ o, h })
+    if (o.id && !NUM.has(o.id)) NUM.set(o.id, i)
+    return i
+  }
+  const N = [], NM = new Map(), nam = (t) => { t = s(t); let i = NM.get(t); if (i == null) { i = N.length; N.push(t); NM.set(t, i) } return i }
+  const zimmer = (m, h, nurObj) => {
+    const ob = L(m && m.objekte), inh = L(m && m.inhalte)
+    return L(m && m.achse && m.achse.stufen).map((q, ri) => {
+      const d = ob.filter((o) => o.stufe === q.id).sort((a, b) => rang(a) - rang(b)).map((o) => { const i = nimm(o, h); if (!nurObj) merke(o.id, h, ri, i); return i })
+      const w = (a) => eindeutig(inh.filter((x) => x.stufe === q.id && x.art === a).map((x) => nam(x.name)))
+      return { n: s(q.name), t: s(q.text), l: s(q.leer), d, i: nurObj ? null : [w('ablauf'), w('signal'), w('geste'), w('schirm'), w('haus')] }
+    })
+  }
+  const dinge = (m, h) => zimmer(m, h, true).map((r) => r.d)
+
+  /* Die Häuser */
+  const H = {}, def = {}, ng = []
+  for (const h of Object.keys(HAUS_LISTE)) {
+    const a = HAUS_LISTE[h], m = modell(h), st = m ? L(m.achse.stufen) : []
+    if (!m && zu(h)) { H[h] = { r: a.r.map(([n]) => ({ n, t: '', l: ZU, d: [], i: null })), q: '', a: ZU, kw: '', x: [], ng: [], fehlt: 1, zu: 1 }; def[h] = { ...a }; continue }
+    if (!m) { ng.push([h, `${a.n}: nicht gelesen`]); H[h] = { r: a.r.map(([n]) => ({ n, t: '', l: NICHT, d: [], i: null })), q: '', a: NICHT, kw: '', x: [], ng: [`${a.n}: nicht gelesen`], fehlt: 1 }; def[h] = { ...a }; continue }
+    H[h] = { r: zimmer(m, h), q: s(m.frage), a: txt(m.antwort), kw: s(m.kw), x: L(m.hinweise).map(s).slice(0, 6), ng: L(m.nichtGelesen).map((x) => txt(x) || s(x && x.name)).filter(Boolean) }
+    def[h] = { ...a, r: st.length === a.r.length ? a.r : st.map((q) => [s((q.raum && q.raum.name) || q.name), MOEBEL[(q.raum && q.raum.moebel) || q.moebel] || 'buero']) }
+  }
+
+  /* je Baustelle ein Haus: diese Woche, sonst die letzte Woche mit Schichten */
+  const bs = BS.map((b) => {
+    const eins = EINZEL.bs[b.id] || {}, jetzt = L(eins.objekte).length > 0, alt = BSALT && BSALT[b.id], m = !jetzt && alt && alt.achse ? alt : eins, ob = L(m.objekte), sch = ob.filter((o) => o.art === 'schicht'), zs = new Set(ob.map((o) => o.zustand))
+    return {
+      n: s(b.name), kw: s(jetzt ? m.kw : m.kwAlt), j: jetzt && sch.length ? 1 : 0, sch: sch.length, std: Math.round(sch.reduce((a, o) => a + (o.stunden || 0), 0) * 10) / 10,
+      z: zs.has('blockiert') ? 'x' : zs.has('offen') ? 'w' : zs.has('ok') ? 'ok' : 's',
+      p: eindeutig(ob.flatMap((o) => L(o.links).map(linkId)).filter((x) => x && x.startsWith('mitarbeiter:')).map((x) => maNr.get(x.slice(12))).filter((x) => x != null)),
+      r: dinge(m, 'baustelle'), a: eins.achse ? txt(m.antwort) : NICHT,
+    }
+  })
+  const achse = (o) => { const m = Object.values(o).find((x) => x && x.achse); return L(m && m.achse.stufen).map((q) => [s(q.name), s(q.text), s(q.leer)]) }
+  const achseBs = achse(EINZEL.bs)
+
+  /* je Person ein Haus */
+  const leute = L((modell('mitarbeiter') || {}).objekte), vonId = new Map(); for (const o of leute) if (!vonId.has(o.id)) vonId.set(o.id, o)
+  const ma = MA.map((p) => { const m = EINZEL.ma[p.id] || {}, v = vonId.get('mitarbeiter:' + p.id); return { n: s(p.name), st: v ? v.stufe : '', z: v ? zc(v.zustand) : 's', k: v ? s(v.kurz) : '', g: v ? s(v.grund) : '', r: dinge(m, 'mitarbeiter'), a: m.achse ? txt(m.antwort) : NICHT, sch: L(m.objekte).filter((o) => o.art === 'schicht').length } })
+  const achseMa = achse(EINZEL.ma)
+  /* Wer im Wochenplan steht, aber nicht in der Stammdatei, bekommt trotzdem sein Haus */
+  const platzVon = new Map()
+  for (const o of leute.filter((x) => /^person:name:/.test(x.id))) {
+    const nr = ma.length, i = nimm(o, 'mitarbeiter'), r = Array.from({ length: achseMa.length || 9 }, () => []), sch = L(o.links).map(linkId).filter((x) => /^schicht:/.test(x)).map((x) => NUM.get(x)).filter((x) => x != null)
+    r[3] = eindeutig([i, ...sch]); for (const x of sch) if (!O[x].l.includes('ma.' + nr)) O[x].l.push('ma.' + nr)
+    ma.push({ n: s(o.name || o.titel), st: 'bestaetigung', z: zc(o.zustand), k: s(o.kurz), g: s(o.grund), r, a: 'Steht im Wochenplan, aber nicht in der Stammdatei. ' + s(o.grund), sch: sch.length, np: 1, h: 0 })
+    const b = L(o.links).map(linkId).map((x) => (/^baustelle:/.test(x) ? lk(x) : null)).find((x) => x && x.startsWith('bs.')) || (sch.length && O[sch[0]].l.find((x) => /^bs\./.test(x)))
+    if (b) { const n = +b.slice(3); if (!bs[n].p.includes(nr)) bs[n].p.push(nr); if (sch.some((x) => amTag(O[x].u))) platzVon.set(nr, n) }
+  }
+  /* wer heute arbeitet, steht auf seiner Baustelle */
+  MA.forEach((p, i) => {
+    ma[i].h = 0; const o = L((EINZEL.ma[p.id] || {}).objekte).find((x) => x.art === 'schicht' && amTag(x.unter, (x.fuenf || {}).geplant, x.name, x.titel)); if (!o) return
+    const l = L(o.links).map(linkId).map(lk).find((x) => x && x.startsWith('bs.')); if (l) { ma[i].h = 1; ma[i].b = +l.slice(3) }
+  })
+  for (const [nr, n] of platzVon) { ma[nr].h = 1; ma[nr].b = n }
+
+  /* Verbindungen auflösen: Kennung → Ding */
+  for (const d of O) d.l = d.l.map((x) => (/^(bs|ma)\.\d+$/.test(x) ? x : NUM.get(x))).filter((x) => x != null)
+
+  /* Texte des Entwurfs */
+  def.baustelle = { ...def.baustelle, n: 'Baustellen, diese Woche', q: 'Welche Baustelle kann diese Woche nicht wie geplant arbeiten?', o: 'bs' }
+  def.einsatzleitung = { ...def.einsatzleitung, q: 'Steht die Woche?' }
+  if (!H.fahrgemeinschaft.fehlt && H.fahrgemeinschaft.r.length) { const n = H.fahrgemeinschaft.r[0].d.length; if (n || !H.fahrgemeinschaft.ng.length) H.fahrgemeinschaft.a = n === 1 ? '1 Schicht hat noch keine Fahrt.' : `${n} Schichten haben noch keine Fahrt.` }
+
+  /* Sieben Bahnhöfe und acht Brücken: jede Schicht der Woche an ihrem Platz */
+  const EL = L(leit && leit.objekte).filter((o) => o.art === 'schicht'), ix = new Map(EL.map((o) => [o.id, nimm(o, nurPlan ? 'wochenplan' : 'einsatzleitung')]))
+  const bahn = Array.from({ length: 7 }, (_, i) => { const r = [[], [], []]; for (const o of EL) { const w = L(o.weg), z = (w[i] || {}).zustand, vor = i === 0 || (w[i - 1] || {}).zustand === 'ja'; r[z === 'ja' ? 2 : z === 'nein' || z === 'ng' || vor ? 1 : 0].push(ix.get(o.id)) } return r })
+  const bruecke = {}
+  for (const id of BEDINGUNGEN) { if (nurPlan) { bruecke[id === 'person' ? 'person_regel' : id] = { r: [[], [], []], x: 0, zu: 1 }; continue } const r = [[], [], []]; let x = 0; for (const o of EL) { const z = (L(o.bedingungen).find((y) => y.id === id) || {}).zustand; r[z === 'ok' ? 2 : z === 'offen' || z === 'blockiert' ? 1 : 0].push(ix.get(o.id)); if (z === 'blockiert') x++ } bruecke[id === 'person' ? 'person_regel' : id] = { r, x } }
+
+  baustellenSetzen(bs); personenSetzen(ma, bs)
+  const fz = H.fuhrpark.r.flatMap((r, ri) => r.d.map((i) => [i, ri])).filter(([i]) => /wagen|bus/.test(O[i].a)).map(([i, r], k) => ({ i, r, k }))
+  for (let i = 0; i < N.length; i++) N[i] = N[i].replace(/^Bildschirm (\w+)$/, (_, x) => FENSTER[x] || x)
+  const inh = L((modell('zwilling') || {}).inhalte), bauStand = [inh.filter((x) => x.stand === 'gebaut' && ['ablauf', 'signal', 'geste', 'schirm', 'haus'].includes(x.art)).length, inh.filter((x) => x.stand === 'noch nicht gebaut').map((x) => s(x.name))]
+  return { D1: { bauStand, o: O, n: N, h: H, def, bs, ma, fz, achseBs, achseMa, bahn, bruecke, ...(ng.length ? { ng } : {}) }, KENN, DINGE }
+}

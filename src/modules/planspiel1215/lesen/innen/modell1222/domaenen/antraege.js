@@ -1,7 +1,7 @@
 // C2-PS-INNEN-W3 · 22.12.2026 — ANTRÄGE : « Wer wartet auf eine Antwort? » (CONTRAT-INNEN-1222). PUR.
 // Placement : le chemin d'une demande, de la question à l'inscription au plan. Un Tausch montre ses quatre conditions une à une ;
 // une absence reste « Abwesenheit » (jamais son motif) ; une demande de paie n'existe pas ici (ni montrée, ni comptée).
-import { txt, liste, istObj, isoTag, deDatum, tageBis, fristWort, kontext, objekt, bedingung, modellBauen, schichtenVon, stundenSumme, stundenZwischen } from "./_w3.js";
+import { txt, liste, istObj, isoTag, deDatum, tageBis, fristWort, kontext, objekt, bedingung, modellBauen, schichtenVon, stundenSumme, arbeitsStunden } from "./_w3.js";
 import { belegObjekte } from "./_belege.js";
 
 const PAIE = /vorschuss|gehalt|lohn|abschlag|abzug|zahlung|auszahl|verdienst|pr[äa]mie|zulage|spesen/i;
@@ -77,13 +77,13 @@ function antragObjekt(k, a) {
           : st === "genehmigt" ? "Genehmigt, aber der Plan zeigt noch die alte Einteilung"
             : [STATUS_WORT[st], seit != null && seit > 0 ? `wartet seit ${seit === 1 ? "1 Tag" : `${seit} Tagen`}` : seit === 0 ? "heute gestellt" : null],
     verantwortlich: fertig ? null : st === "kollege" ? kollege || "Der Kollege" : st === "rueckfrage" ? wer || "Antragsteller" : "Einsatzleitung",
-    frist: fertig ? null : tag, stunden: typeof p.stunden === "number" ? p.stunden : stundenZwischen(p.von, p.bis),
+    frist: fertig ? null : tag, stunden: typeof p.stunden === "number" ? p.stunden : arbeitsStunden(p.von, p.bis),
     links: [k.sieht(a.mitarbeiterId) && txt(a.mitarbeiterId) && `mitarbeiter:${txt(a.mitarbeiterId)}`,
       tausch && k.sieht(a.zielMitarbeiterId) && txt(a.zielMitarbeiterId) && `mitarbeiter:${txt(a.zielMitarbeiterId)}`, baustelle && k.bau(baustelle)],
     bedingungen: bed,
     fuenf: {
       geplant: tausch ? [tag && `Schicht am ${deDatum(tag)}`, baustelle, wer && kollege && `${wer} gibt ab, ${kollege} übernimmt`] : [typWort(a.typ), wer],
-      getan: [deDatum(a.createdAt) && `Gestellt am ${deDatum(a.createdAt)}`, st !== "beantragt" && st !== "eingereicht" && STATUS_WORT[st]],
+      getan: [deDatum(a.createdAt) && `Gestellt am ${deDatum(a.createdAt)}`, st !== "beantragt" && st !== "eingereicht" && deDatum(a.umgesetztAm) ? `Im Plan eingetragen am ${deDatum(a.umgesetztAm)}` : STATUS_WORT[st]],
       beweise: [...(tausch ? bed.filter((b) => b.zustand === "ok").map((b) => b.name) : []), a.anhang === true && "Dokument angehängt"],
       fehlt: fertig ? "Nichts" : st === "genehmigt" ? "Eintrag im Plan" : offeneBed.length ? offeneBed : st === "rueckfrage" ? "Antwort auf die Rückfrage" : "Entscheidung der Einsatzleitung",
     },
@@ -121,5 +121,5 @@ export function modell(ein = {}) {
     ...liste(W).filter((a) => txt(a.id) && k.sieht(a.mitarbeiterId)).map((a) => abwesenheitObjekt(k, a)),
     ...belegObjekte(k, { neu: "gestellt", pruefung: "pruefung", fertig: "erledigt" }),
   ].filter(Boolean);
-  return modellBauen(k, { frage: "Wer wartet auf eine Antwort?", stufen: STUFEN, ausgang: AUSGANG, orte: INHALT_ORT, objekte });
+  return modellBauen(k, { frage: "Wer wartet auf eine Antwort?", stufen: STUFEN, leer: "antraege", ausgang: AUSGANG, orte: INHALT_ORT, objekte });
 }

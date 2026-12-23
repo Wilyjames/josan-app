@@ -122,7 +122,8 @@ Chaque morceau s'inscrit par `plan1222/register.js`. Une lecture absente se dit 
 - `simkern/` (C2-SIM-KERN) : le moteur unique de simulation, PUR, sans écran. Il calcule sur une copie de la semaine déjà chargée ; il ne lit
   rien de plus et n'écrit rien. L'appelle : « Wenn? » (`rechnen`), la Geschäftsführung (`kriseRechnen`), l'entreprise entière (`firmaRechnen`).
 - `hand/` (C2-UEBERNEHMEN) : « Übernehmen », la seule main qui écrit. Elle appelle les gestes existants de l'app (droits, règles et
-  Verlauf de la personne connectée), après une liste et un Ja. AUS : `handFensterMelden` ne garde rien, aucun module n'est chargé.
+  Verlauf de la personne connectée), après une liste et un Ja. Dans la fiche d'un Vorgang : « Weitergeben » (Schritt qui attend : Geschäftsführung
+  seulement), « Ja geben », « Schritt wiederholen » et « Kette abbrechen » (Ketten du Kompass). Après un geste, la ville relit aussitôt. AUS : `handFensterMelden` ne garde rien, aucun module n'est chargé.
 
 
 ## Empfehlung

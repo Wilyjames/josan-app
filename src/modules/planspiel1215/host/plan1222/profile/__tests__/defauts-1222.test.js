@@ -34,3 +34,10 @@ describe("eine leere Liste ist kein Beweis (AU-5.15)", () => {
   });
   it("ein leerer Posten: Abweichung", () => { const z = ziele(probeStand(), ruhig()).find((x) => x.id === "unbesetzt"); expect(z).toMatchObject({ stand: "abweichung", standText: "1 Schicht nicht besetzt" }); });
 });
+
+describe("was ein Bildschirm auch sieht, ist nicht durch Schweigen erreicht (23.12.)", () => {
+  it("Unterkunft, Fahrt, Akte, Führerschein, Rückgabe: ohne gelesenen Bildschirm nie belegt", async () => {
+    const { SCHIRM_REGEL, schirmStand } = await import("../schirme.js"), s = schirmStand({ je: null }, "2026-12-22");
+    for (const r of ["unterkunft_fehlt", "fahrt_nach_planaenderung", "ma_nicht_planbar", "fuehrerschein_laeuft_ab", "material_rueckgabe_ueberfaellig"]) { expect(SCHIRM_REGEL[r]).toBeTruthy(); expect(s.belegt(r, probeStand())).toBe(false); }
+  });
+});
