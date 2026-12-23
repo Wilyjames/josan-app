@@ -29,8 +29,10 @@ export function haeuserForm({ BAU, EINZEL, STAMM, SAKRA = null, BSALT = null, LE
   // refus ≠ panne (C2-KONZEPT-RECHTE) : l'app n'ouvre pas ce bâtiment à ce profil. Il reste debout, fermé, et le dit ; il n'est jamais « nicht gelesen ».
   const zu = (h) => { const b = BAU[PROFIL[h] || h] || BAU[h]; return !modell(h) && !!b && b.art === 'verweigert' }
   // Les gares et les ponts sont à tous : l'Einsatzleitung fermée à ce profil, LEIT porte les Schichten de la semaine lues avec SES droits (teile/wochenkette.js).
-  const nurPlan = zu('einsatzleitung'), leit = nurPlan ? (LEIT && LEIT.schichten ? { objekte: LEIT.schichten } : null) : modell('einsatzleitung')
-  if (!leit) throw new Error((nurPlan ? 'Wochenplan' : 'Einsatzleitung') + ': nicht gelesen')   // ohne die Schichten der Woche gibt es keine Bahnhöfe und keine Brücken
+  const nurPlan = zu('einsatzleitung'), leitDa = nurPlan ? (LEIT && LEIT.schichten ? { objekte: LEIT.schichten } : null) : modell('einsatzleitung')
+  // Ohne die Schichten der Woche stehen die Häuser trotzdem (C2-PROFILE13, COORD2 23.12. : „die Stadt öffnet immer“). Bahnhöfe, Brücken und Baustellen sagen dann
+  // „Nicht gelesen.“ (ohnePlan), nie „keine Schicht“; der Host legt so eine Lesung nie ab und nie über eine gute (host/buehne.js).
+  const ohnePlan = !leitDa, leit = leitDa || { objekte: [] }
   const tagText = heute.split('-').reverse().join('.'), amTag = (...t) => t.join(' ').includes(tagText)
 
   /* Baustellen und Personen: eindeutige Namen */
@@ -79,7 +81,7 @@ export function haeuserForm({ BAU, EINZEL, STAMM, SAKRA = null, BSALT = null, LE
       n: s(b.name), kw: s(jetzt ? m.kw : m.kwAlt), j: jetzt && sch.length ? 1 : 0, sch: sch.length, std: Math.round(sch.reduce((a, o) => a + (o.stunden || 0), 0) * 10) / 10,
       z: zs.has('blockiert') ? 'x' : zs.has('offen') ? 'w' : zs.has('ok') ? 'ok' : 's',
       p: eindeutig(ob.flatMap((o) => L(o.links).map(linkId)).filter((x) => x && x.startsWith('mitarbeiter:')).map((x) => maNr.get(x.slice(12))).filter((x) => x != null)),
-      r: dinge(m, 'baustelle'), a: eins.achse ? txt(m.antwort) : NICHT,
+      r: dinge(m, 'baustelle'), a: eins.achse && !ohnePlan ? txt(m.antwort) : NICHT,
     }
   })
   const achse = (o) => { const m = Object.values(o).find((x) => x && x.achse); return L(m && m.achse.stufen).map((q) => [s(q.name), s(q.text), s(q.leer)]) }
@@ -111,7 +113,8 @@ export function haeuserForm({ BAU, EINZEL, STAMM, SAKRA = null, BSALT = null, LE
   /* Texte des Entwurfs */
   def.baustelle = { ...def.baustelle, n: 'Baustellen, diese Woche', q: 'Welche Baustelle kann diese Woche nicht wie geplant arbeiten?', o: 'bs' }
   def.einsatzleitung = { ...def.einsatzleitung, q: 'Steht die Woche?' }
-  if (!H.fahrgemeinschaft.fehlt && H.fahrgemeinschaft.r.length) { const n = H.fahrgemeinschaft.r[0].d.length; if (n || !H.fahrgemeinschaft.ng.length) H.fahrgemeinschaft.a = n === 1 ? '1 Schicht hat noch keine Fahrt.' : `${n} Schichten haben noch keine Fahrt.` }
+  if (ohnePlan) { ng.push(['einsatzleitung', 'Wochenplan: nicht gelesen']); if (!H.fahrgemeinschaft.fehlt) H.fahrgemeinschaft.a = NICHT }
+  else if (!H.fahrgemeinschaft.fehlt && H.fahrgemeinschaft.r.length) { const n = H.fahrgemeinschaft.r[0].d.length; if (n || !H.fahrgemeinschaft.ng.length) H.fahrgemeinschaft.a = n === 1 ? '1 Schicht hat noch keine Fahrt.' : `${n} Schichten haben noch keine Fahrt.` }
 
   /* Sieben Bahnhöfe und acht Brücken: jede Schicht der Woche an ihrem Platz; eine abgesagte fährt nicht */
   const EL = L(leit.objekte).filter((o) => o.art === 'schicht' && (L(o.weg)[0] || {}).zustand !== 'entfaellt'), ix = new Map(EL.map((o) => [o.id, nimm(o, 'einsatzleitung')]))
@@ -125,5 +128,5 @@ export function haeuserForm({ BAU, EINZEL, STAMM, SAKRA = null, BSALT = null, LE
   const fz = H.fuhrpark.r.flatMap((r, ri) => r.d.map((i) => [i, ri])).filter(([i]) => /wagen|bus/.test(O[i].a)).map(([i, r], k) => ({ i, r, k }))
   for (let i = 0; i < N.length; i++) N[i] = N[i].replace(/^Bildschirm (\w+)$/, (_, x) => FENSTER[x] || x)
   const inh = L((modell('zwilling') || {}).inhalte), bauStand = [inh.filter((x) => x.stand === 'gebaut' && ['ablauf', 'signal', 'geste', 'schirm', 'haus'].includes(x.art)).length, inh.filter((x) => x.stand === 'noch nicht gebaut').map((x) => s(x.name))]
-  return { D1: { bauStand, o: O, n: N, h: H, def, bs, ma, fz, achseBs, achseMa, bahn, bruecke, ...(ng.length ? { ng } : {}) }, KENN, DINGE }
+  return { D1: { bauStand, o: O, n: N, h: H, def, bs, ma, fz, achseBs, achseMa, bahn, bruecke, ...(ohnePlan ? { ohnePlan: 1 } : {}), ...(ng.length ? { ng } : {}) }, KENN, DINGE }
 }
