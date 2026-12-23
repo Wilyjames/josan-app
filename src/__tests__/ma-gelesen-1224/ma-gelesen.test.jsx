@@ -8,6 +8,8 @@ import { maKette, NICHT_BEKANNT } from "../../modules/maHeute/maKette.js";
 import { useMaKetteDaten } from "../../modules/maHeute/components/DeinStand.jsx";
 import { lageMitarbeiter } from "../../lib/smart/lageMitarbeiter.js";
 import { sakraMappe } from "../../lib/sakra-mappe.js";
+import { vorschauFuerPerson } from "../../lib/smart/vorschauMitarbeiter.js";
+import { UNGELESENE_LISTE } from "../../modules/verwaltung/leseFehlerUrteil.js";
 import MaSeite from "../../modules/zwillingNeu/mein/MaSeite.jsx";
 
 const NAME = "Anna Muster", ZEIT = new Date(2026, 11, 22, 8, 0), tage = (f) => Array.from({ length: 7 }, (_, d) => f(d));
@@ -30,6 +32,10 @@ describe("S7 · la conséquence d'un Nachweis attend les documents du bureau", (
     const g = wert(vorschau("maDokument", [])); expect(g.wert).toContain("sonst fällt deine Schicht am Mi 30.12. weg"); expect(g.stand).toBe("gefahr");
   });
   it("tout lu, sans Sperre : la Schicht reste", () => { expect(wert(vorschau("qualifikation", [])).wert).toContain("deine Schicht bleibt geplant"); });
+  it("le chemin de l'app : useVerwaltung() pas encore lu rend sa liste marquée, la Vorschau dit la source manquante", () => {
+    const v = (maDokumente) => vorschauFuerPerson({ maDokumente, dokumentTypen: [], weeks: DATA.weeks, sd: DATA.stammdaten, person: { name: NAME }, jetzt: ZEIT, qualis: [] }).stand.fehlendeQuellen;
+    expect(v(UNGELESENE_LISTE)).toContain("maDokumente"); expect(v([])).not.toContain("maDokumente");
+  });
   it("une Sperre déjà connue se dit, même si une autre source manque", () => { expect(wert(vorschau("maDokument", ["qualis"])).wert).toContain("sonst fällt"); });
 });
 

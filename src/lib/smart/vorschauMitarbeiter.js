@@ -19,7 +19,7 @@
 //  que l'écran puisse dire laquelle, au lieu de montrer une liste vide.
 // ============================================================
 import { clean } from "../format.js";
-import { ablaufVorschau } from "../vorschauAblauf.js";
+import { ablaufVorschau } from "../vorschauAblauf.js"; import { UNGELESENE_LISTE } from "../../modules/verwaltung/leseFehlerUrteil.js";
 
 const txt = (v) => clean(v == null ? "" : String(v));
 const nk = (v) => txt(v).toLowerCase();
@@ -63,7 +63,7 @@ export function vorschauFuerPerson({
   if (!name && !maId) return null;
 
   const v = ablaufVorschau({
-    weeks, sd, maDokumente, dokumentTypen, qualis, dokumente, pflichten, jetzt, horizontTage, maFunktionen,
+    weeks, sd, maDokumente: maDokumente === UNGELESENE_LISTE ? null : maDokumente /* 24.12 : useVerwaltung() rend cette liste tant que rien n'est lu ; « pas lu » n'est pas « lu et vide » */, dokumentTypen, qualis, dokumente, pflichten, jetzt, horizontTage, maFunktionen,
   });
   if (!v || !Array.isArray(v.dossiers)) return null;
 
