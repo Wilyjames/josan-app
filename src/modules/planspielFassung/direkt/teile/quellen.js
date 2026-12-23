@@ -30,6 +30,9 @@ export const teil = {
     const [{ quellenLesen }, I, w] = await Promise.all([import('../../../planspiel1215/host/quellen.js'), import('../../../planspiel1215/host/innen.js'), leserOhneSchreiben(K)])
     // la porte de confirmation d'abord en place : sans elle « bestätigt » se calcule faux ; elle tombe, le reste se lit quand même
     const [Q, tor] = await Promise.all([quellenLesen({ profil: K.profil, heute: K.heute, leser: w.leser }), torLaden(K).then(() => null, (e) => e)])
+    // « Durchgeführt » se compte dans toute l'app par un état que seul l'écran de la Durchführung pose : sans lui, une maison dirait 0 au lieu de 3 (K9)
+    const durch = Q.leitstand && Q.leitstand.wahr && Q.leitstand.wahr.durch
+    if (durch) (await import('../../../../lib/woche.js')).setDurchfuehrung(durch)
     const ST = await I.innenStammdatenLesen()
     const IQ = I.innenQuellen(Q, { stammdatenMitarbeiter: ST.mitarbeiter || null, baustellenNamen: ST.carnet || null })
     // ce qui manque, ou ne tient que par sa dernière valeur : dit avec son motif et, s'il y en a une, l'heure de cette valeur
@@ -39,6 +42,7 @@ export const teil = {
       if (Q[n] != null) return null
       const m = w.warumNull(n, K.profil); return { quelle: n, name: w.QUELLE_NAME[n] || 'Weitere Daten', zustand: m ? m.zustand : 'nicht_gelesen', grund: m ? m.grund : 'fehler', gelesenAm: null }
     }).filter(Boolean)
+    if (!durch && !QSTAND.some((x) => x.quelle === 'leitstand')) QSTAND.push({ quelle: 'durchfuehrung', name: 'Durchführung', zustand: 'nicht_gelesen', grund: 'fehler', gelesenAm: null })
     if (tor) QSTAND.push({ quelle: 'bestaetigung', name: 'Bestätigungen der Schichten', zustand: 'nicht_gelesen', grund: 'fehler', gelesenAm: null })
     return { Q, ST, I, IQ, QSTAND }
   },
