@@ -16,6 +16,7 @@
 //     connaissance (on ne constate rien à sa place, S-072).
 // ============================================================
 import { berlinWandMs } from "../antraege/logic.js";
+import { schalterAn } from "../../data/backendFlag.js";
 
 export const NOCH_NICHT_BEGONNEN = "Die Schicht hat noch nicht begonnen — die Situation lässt sich erst ab Schichtbeginn bestätigen.";
 const PRAESENT = new Set(["vorort", "anwesend", "feierabend", "unterwegs"]);
@@ -68,4 +69,15 @@ export const MASSE_ABWESEND_SCHALTER = "durchfuehrung:masse_ohne_abwesende_1223"
 /** Avec ou sans la clé, la boîte NOMME qui est absent d'après un Antrag accordé. */
 export function abwesendeNamen(eintraege, abwesend, wort, tagText) {
   return nochOhneLohn((eintraege || []).map((e) => ({ ...e, unbestaetigt: !!abwesend(e) })), wort, tagText);
+}
+
+/** Clé (AUS) : clôturer une Kontrolle ne demande qu'UNE fois ; la boîte unique dit aussi
+ *  qui n'est pas contrôlé. Fiche : docs/schalter/durchfuehrung-abschluss-eine-frage-1223.md */
+export const ABSCHLUSS_EINE_FRAGE_SCHALTER = "durchfuehrung:abschluss_eine_frage_1223";
+export function abschlussEineFrageAn() { try { return schalterAn(ABSCHLUSS_EINE_FRAGE_SCHALTER) === true; } catch { return false; } }
+
+/** Ce que la boîte nomme : les non contrôlés, puis les présents malgré une absence accordée. */
+export function pruefungText(pr, tt) {
+  return [pr.ungeprueft.length ? `${tt("noch nicht geprüft")}: ${pr.ungeprueft.join(", ")}` : "",
+    ...pr.widerspruch.map((w) => `${w.name}: ${tt("vor Ort")} — ${tt("genehmigt")} ${w.typ}`)].filter(Boolean).join("\n");
 }
