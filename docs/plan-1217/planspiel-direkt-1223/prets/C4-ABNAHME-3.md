@@ -790,3 +790,6 @@ Le cas M2 n'apparaît pas dans ce tableau : dans ce monde, les documents médica
 Le nom est bien masqué (« Pflichtuntersuchung » chez Teamleiter et Einsatzleitung). Mais l'app reconnaît « bahnarzt » et « psycholog » **par le nom** pour ne pas les exiger de Helfer, Bahnerder, SAS (`pflichtAusnahme.js`, ordre du propriétaire du 10.11.2026). Même monde, sans puis avec la migration : 24 → 30 faits médicaux, 12 → 15 personnes, chez les deux profils. Trois personnes exemptées reçoivent une alerte à tort.
 Ordre sûr : d'abord la correction de Z0 (sans le droit, un type médical n'est pas jugé), ensuite cette migration, puis je rejoue les deux ensemble.
 Non fait : l'enregistrement d'une Schulung par un profil sans le droit.
+
+### M3, Z3, c4/h98-lohn-entscheidungen-1223 @ a445c2afeb8 (01:00) : BON à l'écran
+Stammdaten seules coupées, 1440, Verwaltung et Direction, `/dokumente` : « Name nicht gelesen » 12 fois sur chaque écran, plus aucun « nicht mehr vorhanden » ni « pa-ma-… ». Aucun faux zéro sur `/lage`, `/stamm`, `/schulungen`. La cloche du bureau : corrigée d'après Z3, pas rejouée par moi.
