@@ -99,7 +99,8 @@ const SPIEL = (() => {
     if (a === 'haengt') return `${zahl(z.leute, 'Person', 'Personen')} mit ${std(m)} hängen, bis ${BED[q.b] || 'die Ursache geklärt ist'}. Klärt es niemand vor Beginn, fallen diese Stunden aus.`;
     if (a === 'weg') return `${std(z.wegM)} Auftrag fallen weg.${teamVon(s.id).length ? ` Dadurch frei: ${teamVon(s.id).slice(0, 4).map(NM).join(', ')}${z.leute > 4 ? ` und ${z.leute - 4} weitere` : ''}.` : ''}`;
     if (a === 'ln') return `Die Schicht findet statt. Aber für ${std(z.ohneRe)} gibt es keine Rechnung, bis der Leistungsnachweis stimmt.`;
-    if (!z.sch) return `${rein(dinge(q, a))}: Keine Schicht dieser Woche ändert sich dadurch.`;
+    if (!z.sch) { const mehr = z.rest - r0.rest, f = ARTW[a].w === 'f';   /* Die Person oder das Fahrzeug war im besten Plan der Ersatz für andere: Dann sagt der Satz auch das, sonst widerspricht ihm die Tabelle */
+      return `${rein(dinge(q, a))}: Keine Schicht dieser Woche ändert sich dadurch.${mehr > 0 ? ` Aber der beste Plan setzt ${f ? 'dieses Fahrzeug' : 'diese Person'} als Ersatz ein. Ohne ${f ? 'das Fahrzeug' : 'sie'} bleiben ${std(mehr)} mehr offen.` : ''}`; }
     return `${zahl(z.sch, 'Schicht verliert', 'Schichten verlieren')} ${std(m)} an ${zahl(z.tage, 'Tag', 'Tagen')}. ${gut >= m ? 'Der beste Plan kann das ganz auffangen, wenn alle zusagen.' : gut > 0 ? `Der beste Plan fängt ${std(gut)} auf, ${std(m - gut)} bleiben offen.` : 'Der beste Plan findet dafür keinen Ersatz.'}`;
   }
   const zell = m => stdM(m).replace(/ Std\.$/, '');
