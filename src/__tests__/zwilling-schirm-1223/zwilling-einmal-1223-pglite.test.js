@@ -5,7 +5,7 @@ import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { weltBauen, KONTEN, LESETUER_STAGING } from "../../../scripts/r33/boot-bank/welt.mjs";
 import { wocheBauen } from "../../../scripts/planspiel-abnahme-1222/woche.mjs";
 const J = JSON.stringify, NEU = "zwilling:nach_planspiel_1223", BUERO = KONTEN.filter((k) => !["mitarbeiter", "sakra"].includes(k.drole)).map((k) => k.drole);
-const lies = (d, f) => fs.readFileSync(`supabase/${d}/${f}.sql`, "utf8"), E = "20261223205000_zwilling_auftrag_einmal", S = "20261223206000_zwilling_stopp_netz", D1 = "D1.dispoteam.erinnerung";
+const lies = (d, f) => fs.readFileSync(`supabase/${d}/${f}.sql`, "utf8"), E = "20261223205000_zwilling_auftrag_einmal", S = "20261223206000_zwilling_stopp_netz", U = "20261223211000_zwilling_auftrag_unklar", D1 = "D1.dispoteam.erinnerung";
 let db, grund;
 const q = async (s, p) => (await db.query(s, p)).rows;
 const karte = (o) => q("update public.app_config set value = $1::jsonb where key = 'read_from'", [J({ ...grund, ...o })]);
@@ -53,6 +53,15 @@ describe("ein fälliger Auftrag, eine Sitzung", () => {
     for (const x of [id, ja]) expect(await res("chefin", x)).toEqual({ reserviert: false, grund: "stopp" }); expect((await res("chefin", anders)).reserviert).toBe(true); expect((await zeile(id)).status).toBe("faellig");
     await ruf("chefin", "zwilling_bereich_stopp_aufheben('komm')"); expect((await res("chefin", id)).reserviert).toBe(true);
   });
+  it("unklar : une personne dit « erledigt » ou « noch einmal », une seule fois ; mêmes droits que le Ja", async () => {
+    const unklar = async () => { const id = await auftrag(); await res("chefin", id); await q("update public.zwilling_auftraege set reserviert_bis = now() - interval '1 second' where id = $1", [id]); const b = await res("chefin", id); expect(b.wiederholt).toBe(true); await ab("chefin", id, b.marke, false, `'{"fehler":"unklar"}'`); return id; }, K = (p, id, w) => ruf(p, `zwilling_auftrag_unklar_klaeren('${id}', '${w}')`);
+    const x = await unklar(), y = await unklar(), echt = await auftrag(), m = await res("chefin", echt); await ab("chefin", echt, m.marke, false, `'{"fehler":"ausfuehren"}'`); await q("insert into public.zwilling_auftraege (schluessel, geste, ablauf, stufe, status, ergebnis) values ('z5u-lohn', 'probe', 'DL.lohn.freigabe', 3, 'fehler', '{\"fehler\":\"unklar\"}')");
+    const l = await ruf("einsatzleiter", "zwilling_auftrag_unklar_lesen()"); expect(l.anzahl).toBe(2); expect(l.zeilen.map((z) => z.id).sort()).toEqual([x, y].sort());
+    expect(await K("einsatzleiter", x, "erledigt")).toMatchObject({ status: "ausgefuehrt", ergebnis: { geklaert: "erledigt" } }); expect((await K("chefin", x, "noch_einmal")).code).toBe("22023"); expect((await zeile(x)).entschieden_von).toBe(KONTEN.find((k) => k.drole === "einsatzleiter").id);
+    expect(await K("chefin", y, "noch_einmal")).toMatchObject({ status: "faellig", ausgefuehrt_am: null }); const n = await res("lnb", y); expect(n).toMatchObject({ reserviert: true, wiederholt: false }); expect((await ab("lnb", y, n.marke)).status).toBe("ausgefuehrt");
+    for (const w of ["erledigt", "noch_einmal"]) expect((await K("chefin", echt, w)).code).toBe("22023"); const z = await unklar(); expect((await K("chefin", z, "egal")).code).toBe("22023"); expect((await ruf("chefin", "zwilling_auftrag_unklar_lesen()")).anzahl).toBe(1);
+    for (const p of [...BUERO, "mitarbeiter", null]) { const w = await auftrag({ status: "wartet_ja" }), a = await ruf(p, `zwilling_auftrag_ja('${w}')`), i = await unklar(), b = await K(p, i, "erledigt"); expect(b.code, String(p)).toBe(a.code); expect((await ruf(p, "zwilling_auftrag_unklar_lesen()")).code, String(p)).toBe(a.code); }
+  });
   it("le vieux chemin (app d'hier) conclut encore un ordre réservé", async () => { const id = await auftrag(); await res("chefin", id); expect((await ruf("chefin", `zwilling_auftrag_erledigt('${id}', true)`)).status).toBe("ausgefuehrt"); });
 });
 
@@ -82,9 +91,9 @@ describe("Stopp hält auch das alte Netz an", () => {
 
 it("le retour rend l'état d'avant au caractère ; la pose se rejoue", async () => {
   const md5 = async () => (await q("select md5(prosrc) m from pg_proc where proname = 'netz_motor_stufe' and pronamespace = 'public'::regnamespace"))[0].m, sp = async () => (await q("select string_agg(column_name, ',' order by ordinal_position) s from information_schema.columns where table_schema = 'public' and table_name = 'zwilling_auftraege'"))[0].s, n = async () => (await q("select count(*)::int n from public.zwilling_auftraege"))[0].n, vor = await n();
-  const f = await q("select proname, prosecdef, proconfig::text c, has_function_privilege('anon', oid, 'execute') anon from pg_proc where proname in ('zwilling_auftrag_einmal_reservieren','zwilling_auftrag_einmal_abschliessen','zwilling_netz_stopp')"); expect(f).toHaveLength(3); for (const x of f) expect([x.prosecdef, x.c, x.anon], x.proname).toEqual([true, '{"search_path=\\"\\""}', false]);
-  await db.exec(lies("rollback", S + "_inverse")); await db.exec(lies("rollback", E + "_inverse")); expect(await md5()).toBe("dc55136eb5b835ed233c55adcd90cdaa"); expect(await sp()).not.toMatch(/reserviert/); expect(await n()).toBe(vor);
+  const f = await q("select proname, prosecdef, proconfig::text c, has_function_privilege('anon', oid, 'execute') anon from pg_proc where proname in ('zwilling_auftrag_einmal_reservieren','zwilling_auftrag_einmal_abschliessen','zwilling_netz_stopp','zwilling_auftrag_unklar_lesen','zwilling_auftrag_unklar_klaeren')"); expect(f).toHaveLength(5); for (const x of f) expect([x.prosecdef, x.c, x.anon], x.proname).toEqual([true, '{"search_path=\\"\\""}', false]);
+  await db.exec(lies("rollback", U + "_inverse")); await db.exec(lies("rollback", S + "_inverse")); await db.exec(lies("rollback", E + "_inverse")); expect(await md5()).toBe("dc55136eb5b835ed233c55adcd90cdaa"); expect(await sp()).not.toMatch(/reserviert/); expect(await n()).toBe(vor);
   // la réservation de P3 (420000) posée à côté : les deux se respectent, et mon retour lui laisse ses deux colonnes
   await db.exec(lies("migrations", E)); await db.exec("create function public.zwilling_auftrag_reservieren(p_id uuid) returns int language sql as 'select 1'"); await db.exec(lies("rollback", E + "_inverse")); expect(await sp()).toMatch(/reserviert_von,reserviert_bis|reserviert_bis,reserviert_von/); expect(await sp()).not.toMatch(/marke|mal/); await db.exec("drop function public.zwilling_auftrag_reservieren(uuid)");
-  for (const m of [E, S, E, S]) await db.exec(lies("migrations", m)); expect(await md5()).not.toBe("dc55136eb5b835ed233c55adcd90cdaa"); expect((await res("chefin", await auftrag())).reserviert).toBe(true);
+  for (const m of [E, S, U, E, S, U]) await db.exec(lies("migrations", m)); expect(await md5()).not.toBe("dc55136eb5b835ed233c55adcd90cdaa"); expect((await res("chefin", await auftrag())).reserviert).toBe(true);
 });

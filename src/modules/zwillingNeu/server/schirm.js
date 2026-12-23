@@ -2,10 +2,11 @@
 //  ZWILLING NACH PLANSPIEL 1223 · Z5-SERVER — la porte des quatre écrans : UNE lecture par écran (migrations 20261223200000 à 204000).
 //   schirmLesen("mein") · ("steuerung", { p_teile }) · ("entscheidungen", { p_id, p_vor, p_anzahl }) · ("ablaeufe", { p_id })
 //   → { teile, nichtGelesen: [{ teil, weil }], ich, tag, gelesenAm } ; toute la lecture tombée : { fehler: true, code, weil }.
+//   ("lage") : fakten, konto, direkt ; ce que la nouvelle Lage attend pour s'afficher (20261223212000)
 //  Une partie qui manque vaut null, avec son motif : « kein_recht », « aus », « fehler ». Jamais un faux 0. Rien n'est écrit.
 //  Après l'affichage de « mein » : spiegelnDanach(), sans l'attendre ; ce que le miroir change sonne sur le canal « zwilling ».
 // ============================================================
-const SCHIRME = Object.freeze({ mein: "zwilling_schirm_mein_lesen", steuerung: "zwilling_schirm_steuerung_lesen", entscheidungen: "zwilling_schirm_entscheidungen_lesen", ablaeufe: "zwilling_schirm_ablaeufe_lesen" });
+const SCHIRME = Object.freeze({ mein: "zwilling_schirm_mein_lesen", steuerung: "zwilling_schirm_steuerung_lesen", entscheidungen: "zwilling_schirm_entscheidungen_lesen", ablaeufe: "zwilling_schirm_ablaeufe_lesen", lage: "zwilling_schirm_lage_lesen" });
 /** Le deuxième niveau de la Steuerung, à demander par son nom : schirmLesen("steuerung", { p_teile: ["ziele"] }). */
 export const STEUERUNG_SPAETER = Object.freeze(["ziele", "kette", "netz_heute", "schutz", "eskalation"]);
 export const WEIL_TEXT = Object.freeze({ kein_recht: "für dein Profil nicht sichtbar", aus: "in der App ausgeschaltet", fehler: "nicht gelesen" });
