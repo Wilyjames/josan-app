@@ -20,3 +20,5 @@
 
 /* Protokoll: Uhrzeit mit Sekunden, Punkt in der Farbe des Eintrags, Text daneben */
 .log.prot{grid-template-columns:62px 12px minmax(0,1fr);align-items:start;gap:8px}.log.prot time{font-variant-numeric:tabular-nums}.log.prot .pkt{color:var(--t);margin-top:6px}
+/* Kette der drei Schläge: Das Urteil rechts darf umbrechen, sonst schiebt es am Telefon die ganze Seite auf */
+[data-kette]>.split{flex-wrap:wrap;row-gap:4px}[data-kette]>.split>strong{min-width:0;white-space:normal;overflow-wrap:anywhere;text-align:right}

@@ -354,10 +354,12 @@ const BEZUG = (() => {
   /* die Ausgänge im Vergleich: dieselbe Rechnung mit anderen Annahmen, ohne sie zu setzen */
   const FAELLE = () => { const s = strecken(ers), z = V2(), l = [[{ antwort: 'ja', fahrt: APP.fahrt }, 'Variante 1 · ' + S1W, 'so steht es in der App']];
     s.forEach(q => l.push([{ antwort: 'ja', fahrt: 'auto', km: q.k }, (q.k === z.km ? 'Variante 2 · ' : '') + 'mit dem Auto, ' + kmT(q.km), q.her]));
+    /* Kommt mit keiner gemeldeten Strecke jemand rechtzeitig an, steht hier, was dafür nötig wäre: höchstens die Zeit von der Zusage bis zum Beginn der Schicht */
+    const noch = Zt.von - nah(zuMin(Zt.antwortA)); if (s.length && noch > 0 && !s.some(q => rechne(Object.assign({}, APP, { antwort: 'ja', fahrt: 'auto', km: q.k })).ausgang === 'gelungen')) l.push([{ antwort: 'ja', fahrt: 'auto', km: s[0].k, min: noch }, `mit dem Auto, höchstens ${noch} Min. Fahrt`, 'So gelingt es: Ankunft genau zum Schichtbeginn. Keine der gemeldeten Strecken ist so kurz']);
     if (s.length) l.push([{ antwort: 'ja', fahrt: 'fuss', km: s[0].k }, 'zu Fuß, ' + kmT(s[0].km), s[0].her]);
     if (ersB >= 0) { const sb = strecken(ersB); if (sb.length) l.push([{ antwort: 'b', fahrt: 'auto', km: sb[0].k }, 'Weg B, mit dem Auto, ' + kmT(sb[0].km), 'Weg A sagt ab; ' + sb[0].her]); l.push([{ antwort: 'b', fahrt: 'ohne' }, 'Weg B, ohne bestätigte Fahrt', 'Weg A sagt ab']); }
     return l.map(([h, n, her]) => { const hh = Object.assign({}, APP, h); return { h: hh, n, her, L: rechne(hh) }; }); };
-  const gleichH = h => h.antwort === HY.antwort && h.fahrt === HY.fahrt && (h.fahrt === 'ohne' || h.fahrt === 'app' || (h.km === HY.km && HY.min == null));
+  const gleichH = h => h.antwort === HY.antwort && h.fahrt === HY.fahrt && (h.fahrt === 'ohne' || h.fahrt === 'app' || (h.km === HY.km && (HY.min == null ? null : HY.min) === (h.min == null ? null : h.min)));
 
   /* ---------- Zeitleiste: 0 bis 60 Sekunden, Schritt 0,05, fünf Marken mit der Uhr des Montags ---------- */
   function leiste() {

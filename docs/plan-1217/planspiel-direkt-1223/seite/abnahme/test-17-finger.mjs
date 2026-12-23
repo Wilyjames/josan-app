@@ -7,9 +7,9 @@ const GROESSEN = NUR === '390' ? [[390, 844], [844, 390]] : [[820, 1180], [1024,
 const pruefe = (n, ok, m = '') => { erg.push([n, !!ok, m]); if (!ok) console.log('NICHT ERFÜLLT: ' + n + (m ? ' (' + m + ')' : '')); };
 const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium' });
 for (const [w, h] of GROESSEN) {
-  const c = await b.newContext({ viewport: { width: w, height: h }, hasTouch: true, isMobile: true, deviceScaleFactor: 1 }), p = await c.newPage(), err = []; p.on('pageerror', e => err.push(String(e).slice(0, 140)));
-  await oeffne(p, f); await p.waitForFunction(alsFn('window.FERTIG===1'), null, { timeout: 90000 }); await p.waitForTimeout(500);
-  ver = await p.evaluate(() => window.VERSION || ''); const cdp = await c.newCDPSession(p);
+  const c = await b.newContext({ viewport: { width: w, height: h }, hasTouch: true, isMobile: true, deviceScaleFactor: 1 }), p0 = await c.newPage(), err = []; p0.on('pageerror', e => err.push(String(e).slice(0, 140)));
+  const p = await oeffne(p0, f); await p.waitForFunction(alsFn('window.FERTIG===1'), null, { timeout: 90000 }); await p.waitForTimeout(500);
+  ver = await p.evaluate(() => window.VERSION || ''); const cdp = await c.newCDPSession(p0);
   /* Alle Knöpfe der Tafel: von oben nach unten mit dem Finger schieben und bei jedem Halt merken, welche frei liegen (die Mitte des Knopfs trifft ihn). Am Ende darf keiner fehlen. */
   const lage = () => p.evaluate(() => { const s = document.getElementById('seite'), r = s.getBoundingClientRect(), l = [...s.querySelectorAll('button')].filter(q => q.getClientRects().length && getComputedStyle(q).visibility !== 'hidden'); window.FREI = window.FREI || new Set();
     for (const q of l) { const u = q.getBoundingClientRect(), x = u.left + u.width / 2, y = u.top + u.height / 2; if (y <= 0 || y >= innerHeight || x <= 0 || x >= innerWidth) continue; const e = document.elementFromPoint(x, y); if (e && (e === q || q.contains(e))) window.FREI.add(q); }

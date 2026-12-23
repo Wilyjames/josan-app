@@ -11,6 +11,8 @@ const NUR = +(process.env.PS_NUR || 0); export const GROESSEN = [[1440, 900], [3
 //   PS_DIREKT=<ordner-oeffentlich> PS_APP_DATEN=<daten.json> PS_BILDER=<ordner> node abnahme/test-0X.mjs
 const DIREKT = process.env.PS_DIREKT || '', APP_URL = DIREKT ? '' : process.env.PS_APP_URL || '', APP_DATEN = APP_URL || DIREKT ? fs.readFileSync(process.env.PS_APP_DATEN, 'utf8') : '';
 export const direktDa = !!DIREKT;
+/** In der App heißt die „Kopie“ des Entwurfs „Lesung“ (direkt-bauen.py, WORTE). Diese Proben vergleichen mit den Sätzen des Hefts: Hier kommen die Worte der Seite zurück in die der Kopie. */
+export const wieKopie = t => (direktDa ? String(t == null ? '' : t).replace(/Der letzte Stand bleibt erhalten/g, 'Die Kopie bleibt erhalten').replace(/mit demselben Stand/g, 'auf derselben Kopie').replace(/\bLesung\b/g, 'Kopie') : t);
 const auspacken = t => { const s = String(t).trim(); return JSON.parse(s[0] === '{' ? s : zlib.inflateRawSync(Buffer.from(s, 'base64')).toString('utf8')); };
 const IM_RAHMEN = new Set(['evaluate', 'evaluateHandle', 'waitForFunction', 'waitForSelector', '$', '$$', '$eval', '$$eval', 'locator', 'click', 'dblclick', 'tap', 'fill', 'hover', 'focus', 'press', 'type', 'check', 'textContent', 'innerText', 'innerHTML', 'isVisible', 'dispatchEvent', 'getAttribute']);
 let SERVER = null;
@@ -84,4 +86,18 @@ export async function probeUhr(T) {
   /* der Autopilot: erster Durchgang wie in der Kopie, danach alle 15 Minuten ; ab 60 Minuten gelten die Daten als veraltet */
   const plan = naechster => { const p1 = abs(naechster), um2 = n => p1 + 15 * (n - 1), alt = n => um2(n) - t0; let nv = 1; while (alt(nv) < 60) nv++; return { um: um2, alt, nv, frische: a => (a <= 5 ? 'frisch' : a < 60 ? 'alternd' : 'veraltet') }; };
   return { datum, um, t0, tag, zeit, min, abs, rx, plan };
+}
+/** Rechnet einen Fall der Bezugsminute mit dem vollen Rechenkern der Seite nach: Weg A oder B, Antwort um „um“, Fahrt von N Minuten. Rein lesend, nichts daran ändert die Seite.
+    → { wer, ankunft, spaet, gerettet, verloren, gedeckt } oder { fehlt }. „wer“: Der Kern schlägt für diesen Fall dieselbe Person vor (Weg A als ersten Weg, Weg B unter seinen drei Wegen). */
+export async function bezugKern(T, weg, um, N) {
+  return T.js(([weg, um, N]) => {
+    const D = ZUSATZ.bew, K = ZUSATZ.kern, id = Object.keys(K.eo).find(k => K.eo[k] === D.schicht.obj[0]), e = K.welt.engagements.find(x => x.engagementId === id); if (!e) return { fehlt: 'Die Schicht liegt nicht in der gelesenen Woche' };
+    const P = m => 'p' + String(K.p.indexOf(m)).padStart(3, '0'), t = String(D.schicht.tag), TAG = /^\d\d\./.test(t) ? t.split('.').reverse().join('-') : t, A = P(D.kandidaten[0].ma), wer = weg === 'B' ? (D.kandidaten[1] ? P(D.kandidaten[1].ma) : null) : A;
+    RECHNER.los({ kern: K, bs: BS.map(b => b.n), ma: MA.map(m => m.n) });
+    const q = KERN.rechnen({ heute: K.heute, jetzt: KERN.berlinMinuten(TAG, um), gruppen: null, huellen: K.huellen, ln: null, katalog: null, stand: { weeks: [{ tag: 'x' }], ...(weg === 'B' ? { fremdPlus: [A] } : {}) }, wege: (p, en) => (en.engagementId === id ? { minuten: N, km: null, quelle: 'Probe' } : null) },
+      [{ art: 'ausfall', personId: P(D.aus), von: TAG, bis: TAG }], { anzahl: 3 });
+    if (!q.gelesen || !q.optionen.length) return { fehlt: q.grund || 'kein Weg' };
+    const o = q.optionen.find(x => x.schritte[0].personId === wer) || q.optionen[0], w = o._o.wahl.find(x => x.engagementId === id), b = w && w.besetzung.find(x => x.neu); if (!w || !b) return { fehlt: 'Die Schicht steht nicht im Weg' };
+    return { wer: o.schritte[0].personId === wer, minuten: N, ankunft: b.fahrt.ankunft == null ? null : KERN.berlinTeile(b.fahrt.ankunft).uhr, spaet: w.beginn - e.segment.von, gerettet: o.minutenGerettet, verloren: D.zeit.minuten - o.minutenGerettet, gedeckt: o.lage.minutenGedeckt };
+  }, [weg, um, N]);
 }
