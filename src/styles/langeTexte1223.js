@@ -55,6 +55,10 @@ export const LANGE_TEXTE_1223_CSS = `
 .shell .content .mat-verf .table-scroll+.btn-ghost{margin-top:var(--sp-3)}
 .shell .content div:has(>.table-scroll)>.table-scroll+.no-print:has(>.kf-lt-akt){margin-top:var(--sp-3)}
 .shell .uk-karte>.uk-kopf+.warnrow{margin-top:var(--sp-2)}
+/* ④ rien ne saute : tant qu'un bloc de l'écran montre son squelette, les bandes du bas gardent leur place sans se montrer ;
+   elles étaient peintes sous le squelette, puis poussées hors de l'écran par le contenu */
+.shell .content:has(>:is(.skel-karte,.koo-skel,.vlf-skel),>.kf-lt.stk>.sec:only-child>.sec-b>.skel-karte,>.kf-lt.stk>.sec>.sec-b[aria-busy="true"],>.rf-qm-projekte [aria-busy="true"])>:is([data-anker="zwilling.modul-band"],[data-anker="t45-5.gf-abteilung-steuerung"],.jd-band-ende){visibility:hidden}
+.shell [data-anker="auditmappe.schirm"]:has(>[data-anker="auditmappe.laedt"])~*{visibility:hidden}
 /* ③ tablette : une colonne au lieu de deux trop étroites, 44 px pour le doigt */
 @media (max-width:1024px){
  .shell .content .rf-komm-wa .wax-tagz{gap:var(--sp-2)}
