@@ -7,6 +7,7 @@ import { probeBereich, probeAblauf, probeStopp } from "../../planspiel1215/host/
 import { STOPP_BEREICHE, AUFTRAEGE_HALTEN } from "../../planspiel1215/host/pupitre/stopp.js";
 import { BEREICH_NAME, REIHENFOLGE, TUT, satzVon } from "./namen.js";
 import { selbstVon } from "./beginn.js";
+import { DROLE_LABEL } from "../../../lib/roles.js";
 import { ablaufName } from "../../planspielFassung/direkt/ablaufNamen.js";
 import { tagVon, datum } from "./zeit.js";
 
@@ -43,7 +44,7 @@ export function bereiche({ pult, stopp, woche, netzMotor } = {}) {
     const satz = gestoppt ? "Angehalten: er beginnt hier nichts Neues" : aus ? "Er meldet hier nur: das Ausführen ist für diesen Bereich ausgeschaltet"
       : ungelesen || (stufe == null && BEREICH_VON[id]) ? "nicht gelesen" : `${tutSatz(selbst, g.ablaeufe.length)}${id === "netz" && netzMotor ? ". Tages-Abläufe startet das Netz selbst" : ""}`;
     return { id, name: BEREICH_NAME[id], stufe, zustand, satz, seit: gestoppt ? stopp.seit[id] : null, selbst, nicht, ungelesen, eigene, ablaeufe: g.ablaeufe.length,
-      faelle: faelle ? summe(faelle) : null, einstellbar: !!BEREICH_VON[id] && stufe != null, stoppbar: STOPP_BEREICHE.includes(id) && !!(stopp && stopp.gelesen) };
+      faelle: faelle ? summe(faelle) : null, wartend: faelle ? summe(faelle.filter((f) => f.status === "wartet_ja")) : null, einstellbar: !!BEREICH_VON[id] && stufe != null, stoppbar: STOPP_BEREICHE.includes(id) && !!(stopp && stopp.gelesen) };
   }).filter(Boolean);
 }
 
@@ -130,7 +131,7 @@ export function heuteSicht(heute, pult) {
     getan: z("ausgefuehrt"), zurueck: z("rueckgaengig"), fehler: z("fehler"), wartet: heute.wartet_ja == null ? null : Number(heute.wartet_ja) || 0,
     liste: L(heute.liste).filter((a) => ["ausgefuehrt", "rueckgaengig", "fehler"].includes(a.status)).map((a) => {
       const ab = ablaufVon(pult, a.ablauf), s = ab && L(ab.schritte).find((x) => x.id === a.schritt);
-      return { id: a.id, um: a.rueckgaengig_am || a.ausgefuehrt_am, was: (s && s.text && ablaufName(s.text, ab.id)) || (ab && nameVon(ab)) || "Schritt ohne Namen", objekt: objektVon(a), bereich: ab ? BEREICH_NAME[ab.domaene] : "", status: a.status, stufe: a.stufe, auftrag: a };
+      return { id: a.id, um: a.rueckgaengig_am || a.ausgefuehrt_am, was: (s && s.text && ablaufName(s.text, ab.id)) || (ab && nameVon(ab)) || "Schritt ohne Namen", objekt: objektVon(a), bereich: ab ? BEREICH_NAME[ab.domaene] : "", status: a.status, stufe: a.stufe, ja: typeof a.entschieden_name === "string" ? a.entschieden_name.trim() : "", auftrag: a };
     }),
   };
 }
@@ -142,7 +143,7 @@ export function verlaufSicht(verlauf, pult) {
   const gesehen = new Set();
   return [...verlauf].sort((a, b) => String(b.am).localeCompare(String(a.am))).map((v) => {
     const [art, ...r] = String(v.ziel || "").split(":"), id = r.join(":"), neu = !gesehen.has(v.ziel); gesehen.add(v.ziel);
-    const vor = v.vorher || {}, nach = v.nachher || {}, basis = { am: v.am, grund: v.grund || "", ziel: v.ziel };
+    const vor = v.vorher || {}, nach = v.nachher || {}, basis = { am: v.am, grund: v.grund || "", ziel: v.ziel, wer: DROLE_LABEL[v.von_profil] || "" };
     if (art === "stopp") return { ...basis, name: BEREICH_NAME[id] || id, von: vor.gestoppt ? "Angehalten" : "In Betrieb", nach: nach.gestoppt ? "Angehalten" : "In Betrieb", zurueck: neu ? { art: nach.gestoppt ? "start" : "stopp", bereich: id } : null };
     const wort = (n) => (n == null ? "wie überall" : satzVon(n)), a = art === "ablauf" ? ablaufVon(pult, id) : null, dom = VON_BEREICH[id];
     const name = art === "bereich" ? (id === "global" ? "Alle Bereiche" : BEREICH_NAME[dom] || BEREICH_NAME[id] || (id === "zentral" ? "Zentrale" : id)) : a ? nameVon(a) : null;

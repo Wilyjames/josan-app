@@ -35,6 +35,7 @@ export const gruppeVon = (f, l) => (KOSTET.has(txt(f && f.sorte)) && l.length ? 
 export function klar(f, l, { min, heute }) {
   const s = l[0], n = l.length, B = txt(f.baustelle), alt = fkt(f.titel), T = s ? am(s.tag, heute) : "", summe = l.every((x) => x.std != null) ? l.reduce((a, x) => a + x.std, 0) : null, std = summe ? `${zahl(summe)} Std.` : "", laeuft = s && s.von <= min;
   if (txt(f.sorte) === "Unterkunft" && B) return { titel: `${B}: Bett fehlt`, was: txt(f.was).replace("In der App ist kein Haus zugewiesen.", "Gebucht ist noch keins.") };
+  if (txt(f.sorte) === "Nachweis abgelaufen" && txt(f.person) && /^Abgelaufen: /.test(alt)) { const rest = L(f.personen).length - 1; return { titel: `${txt(f.person)}: ${alt.slice(12)} abgelaufen${rest > 0 ? `, dazu ${rest} ${rest === 1 ? "Person" : "Personen"}` : ""}`, was: "" }; }
   if (!s || !B) return { titel: "", was: "" };
   switch (txt(f.sorte)) {
     case "Niemand eingeteilt": return { titel: n > 1 ? (s.tag === heute ? `${B}: ab heute niemand eingeteilt` : `${B}: ${n} Schichten ohne Person`) : `${B}: ${T} niemand eingeteilt`,
@@ -101,4 +102,23 @@ const KURZ = [[/^niemand abwesend, Nachweise der Personen nicht gelesen$/, "niem
 /** L'état des moyens de la Schicht (Fall.bedingungen), en mots : [{ name, text, zu }] ; zu = quelque chose y manque. Une condition absente du Fall n'est pas inventée. */
 export function mittelVon(f) {
   return MITTEL.flatMap(([name, r]) => { const b = L(f && f.bedingungen).find((x) => x && r.test(txt(x.titel)) && txt(x.text)); if (!b) return []; const k = KURZ.find(([q]) => q.test(txt(b.text))); return [{ name, text: k ? k[1] : fkt(b.text), zu: b.zustand === "fehlt" || b.zustand === "blockiert" || b.zustand === "offen" }]; });
+}
+
+/** D'où vient le cas : la maison que le calcul lit pour cette sorte (direkt/teile/faelle_a.js, faelle_b.js). Une sorte absente ne dit rien. */
+const WOHER = { "Niemand eingeteilt": "aus dem Wochenplan", "Stelle unbesetzt": "aus dem Wochenplan und den Abwesenheiten", "Kein passendes Fahrzeug": "aus dem Wochenplan und dem Fuhrpark", "Pflicht vor dem Einsatz": "aus den Nachweisen", "Zusage fehlt": "aus den Bestätigungen", "Zusage abgelehnt": "aus den Bestätigungen",
+  "Absage gemeldet": "aus einer Nachricht", "TÜV abgelaufen": "aus dem Fuhrpark (TÜV-Datum) und dem Wochenplan", "Nachweis abgelaufen": "aus den Nachweisen und dem Wochenplan", "Antrag offen": "aus den Anträgen und dem Wochenplan", Unterkunft: "aus der Unterkunft und dem Wochenplan", "Material nicht bereit": "aus dem Material-Bestand und dem Wochenplan", "Fahrzeug benötigt": "aus dem Wochenplan", "Panne oder Schaden": "aus dem laufenden Ablauf" };
+const tageSeit = (a, heute) => Math.round((Date.parse(`${heute}T12:00:00Z`) - Date.parse(`${a}T12:00:00Z`)) / 864e5);
+/** Seit wann : seulement une date ou un nombre de jours que le Fall écrit lui-même. */
+function seitVon(f, heute) {
+  const s = txt(f.sorte); if (!heute || !/^(TÜV|Nachweis) abgelaufen$/.test(s)) return "";
+  const m = /seit (\d\d)\.(\d\d)\.(\d{4})/.exec(txt(f.ursache)), n = m ? tageSeit(`${m[3]}-${m[2]}-${m[1]}`, heute) : Number((/seit (\d+) Tag/.exec(`${txt(f.seitText)} ${txt(f.was)}`) || [])[1] || 0);
+  return n > 0 ? `abgelaufen seit ${n} ${n === 1 ? "Tag" : "Tagen"}` : "";
+}
+/** Les réponses d'INFO-STANDARD que la carte montre sans un clic : { kurz, seit, warum, wen, woher }. `l` : les Schichten à venir du Fall. Une réponse que l'app n'a pas se dit. */
+export function antwortenVon(f, l, heute) {
+  const m = /^(\d+) Schichten, zuerst: /.exec(txt(f.stundenText)), n = Math.max(l.length, m ? Number(m[1]) : 0), leute = [...new Set([...L(f.personen).map((p) => txt(p && p.name)), txt(f.person)].filter(Boolean))];
+  const keine = /^Keine Einsatzstunden|Schicht selbst bleibt möglich/.test(txt(f.stundenText));
+  const schichten = n ? `${n} ${n === 1 ? "Schicht" : "Schichten"}${l.length ? `, ${n > l.length ? `ab ${tagName(l[0].tag, heute)}` : tageWort(l, heute)}` : ""}` : keine ? "keine Schicht fällt aus" : "";
+  const wer = leute.length > 3 ? `${leute.slice(0, 3).join(", ")} und ${leute.length - 3} weitere` : und(leute);
+  return { kurz: f.stunden ? `${zahl(f.stunden)} Std. in Gefahr` : keine ? "keine Schicht in Gefahr" : "", seit: seitVon(f, heute), warum: satz(f.ursache) || "nicht eingetragen", wen: [schichten, wer].filter(Boolean).join(" · ") || "nicht gelesen", woher: WOHER[txt(f.sorte)] || "" };
 }

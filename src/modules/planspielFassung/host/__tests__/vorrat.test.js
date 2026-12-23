@@ -1,0 +1,63 @@
+// C2-PLAN-BILD · 23.12.2026 — die Lesungen eines Durchgangs, zusammengelegt: weniger Anfragen, dieselben Antworten, dieselben Fehler.
+import { describe, it, expect, vi } from 'vitest'
+import { vorratNeu, zeilenFrage, ALT_MS } from '../../direkt/arbeiter/vorrat.js'
+import { einsetzen, muster } from '../../direkt/arbeiter/vorratDatum.js'
+import { RUFE } from '../../direkt/arbeiter/vorrat.gen.js'
+import { istLesen } from '../../direkt/arbeiter/klient.js'
+
+const B = 'https://x.supabase.co/rest/v1/', DB = () => ({ 'state:a': { value: '{"a":1}', version: 3 }, 'state:b': { value: '"b"', version: 5 }, 'state:leer': { value: null, version: 1 }, 'plan:week:21.12-27.12.26': { value: '{}', version: 9 } })
+/** Ein kleiner Server: app_state und die Tür, wie PostgREST sie beantwortet. */
+function server(db = DB()) {
+  const rufe = [], W = { rufe, db, weg: null, verz: 1 }
+  W.hole = vi.fn(async (u, o = {}) => {
+    const url = new URL(u), m = o.method || 'GET'; rufe.push(`${m} ${decodeURIComponent(url.pathname + url.search)} ${o.body || ''}`); await new Promise((r) => setTimeout(r, W.verz)); if (o.signal && o.signal.aborted) throw o.signal.reason
+    if (W.weg && W.weg.test(decodeURIComponent(u) + (o.body || ''))) return new Response('{"message":"Störung"}', { status: 503 }); const j = (x, s = 200) => new Response(JSON.stringify(x), { status: s, headers: { 'content-type': 'application/json' } })
+    if (url.pathname.endsWith('/app_state')) {
+      const q = Object.fromEntries(url.searchParams), k = q.key.startsWith('eq.') ? [q.key.slice(3)] : q.key.slice(4, -1).split(',').map((x) => x.replace(/^"|"$/g, ''))
+      return j(k.filter((x) => db[x] && (!q.version || db[x].version !== +q.version.slice(4)) && (!q.value || db[x].value !== null)).sort().map((x) => Object.fromEntries(q.select.split(',').map((s) => [s, s === 'key' ? x : db[x][s] ?? null]))))
+    }
+    const t = /rpc\/kv_tabellen_lesen(_versioniert)?$/.exec(url.pathname); if (t) { const b = JSON.parse(o.body); return j(b.p_keys.filter((k) => k !== 'state:unbekannt').map((k, i) => { const z = db[k]; return z && t[1] && b.p_versionen && b.p_versionen[i] === z.version ? { key: k, value: null, version: z.version, da: true, quelle: 'unveraendert', abweichung: null } : { key: k, value: z ? z.value : null, version: z ? z.version : null, da: !!z, quelle: z ? 'tabellen' : 'verweigert', abweichung: null } })) }
+    return j({ was: url.pathname, leib: o.body || null })
+  }); return W
+}
+const nach = (l) => [...l].sort((a, b) => String(a.key || a.version).localeCompare(String(b.key || b.version)))
+const lies = async (f, u, o) => { const r = await f(B + u, o); return [r.status, r.ok ? nach([].concat(await r.json())) : await r.text()] }, post = (b) => ({ method: 'POST', body: JSON.stringify(b) })
+const FRAGEN = [['app_state?select=value%2Cversion%2Cupdated_at&key=eq.state%3Aa'], ['app_state?select=value,version,updated_at&key=eq.state:a&version=neq.3'], ['app_state?select=value,version,updated_at&key=eq.state:b&version=neq.4'], ['app_state?select=version,updated_at&key=eq.state:leer&value=not.is.null'], ['app_state?select=version,updated_at&key=eq.state:a&value=not.is.null'], ['app_state?select=value,version,updated_at&key=eq.state:fehlt'],
+  ['app_state?select=key,value,version,updated_at&key=in.(state:a,state:b,"plan:week:21.12-27.12.26",state:fehlt)'], ['rpc/kv_tabellen_lesen', post({ p_keys: ['state:a', 'state:unbekannt', 'state:fehlt'] })], ['rpc/kv_tabellen_lesen_versioniert', post({ p_keys: ['state:a', 'state:b'], p_versionen: [3, null] })], ['rpc/kv_tabellen_lesen_versioniert', post({ p_keys: ['state:a', 'state:b'], p_versionen: [1, 5] })], ['rpc/zwilling_soll_lesen', post({})], ['rpc/zwilling_soll_lesen', post({})], ['app_config?select=key']]
+
+describe('die Lesungen eines Durchgangs', () => {
+  it('dieselben Antworten wie ohne, in jeder Reihenfolge ; und viel weniger Anfragen', async () => {
+    const roh = server(), soll = await Promise.all(FRAGEN.map(([u, o]) => lies(roh.hole, u, o)))
+    for (let n = 0; n < 12; n++) {
+      const W = server(), V = vorratNeu({ hole: W.hole }), i = FRAGEN.map((_x, k) => k).sort((a, b) => ((a * 7 + n * 5) % 13) - ((b * 7 + n * 5) % 13)); V.beginn(); const ist = []
+      if (n % 2) for (const k of i) ist[k] = await lies(V.fetch, ...FRAGEN[k]); else await Promise.all(i.map(async (k) => { ist[k] = await lies(V.fetch, ...FRAGEN[k]) }))
+      expect(ist).toEqual(soll); if (!(n % 2)) expect(W.rufe.length, W.rufe.join("\n")).toBeLessThanOrEqual(7); expect(W.rufe.filter((r) => /zwilling_soll/.test(r))).toHaveLength(1)
+    }
+  })
+  it('fällt das Paket, fragt jeder selbst und bekommt SEINEN Fehler ; der nächste Versuch fragt wieder', async () => {
+    const W = server(), V = vorratNeu({ hole: W.hole }); V.beginn(); W.weg = /state:b/; const [a, b, k] = await Promise.all([lies(V.fetch, ...FRAGEN[0]), lies(V.fetch, 'app_state?select=value,version&key=eq.state:b'), lies(V.fetch, 'rpc/kv_tabellen_lesen', post({ p_keys: ['state:b'] }))])
+    expect(a[0]).toBe(200); expect(b).toEqual([503, '{"message":"Störung"}']); expect(k[0]).toBe(503); W.weg = null; expect((await lies(V.fetch, 'app_state?select=value,version&key=eq.state:b'))[1]).toEqual([{ value: '"b"', version: 5 }]); expect((await lies(V.fetch, 'rpc/kv_tabellen_lesen', post({ p_keys: ['state:b'] })))[0]).toBe(200)
+    W.weg = /soll_lesen/; expect((await lies(V.fetch, ...FRAGEN[10]))[0]).toBe(503); W.weg = null; expect((await lies(V.fetch, ...FRAGEN[10]))[0]).toBe(200)
+  })
+  it('der nächste Durchgang liest neu ; dazwischen und mit dem Ausschalter geht jede Frage selbst', async () => {
+    const W = server(), V = vorratNeu({ hole: W.hole }); V.beginn(); await lies(V.fetch, ...FRAGEN[0]); W.db['state:a'] = { value: '2', version: 4 }; expect((await lies(V.fetch, ...FRAGEN[0]))[1][0].version).toBe(3); V.beginn(); expect((await lies(V.fetch, ...FRAGEN[0]))[1][0].version).toBe(4)
+    V.ende(); const n = W.rufe.length; await lies(V.fetch, ...FRAGEN[0]); await lies(V.fetch, ...FRAGEN[0]); expect(W.rufe.length).toBe(n + 2); expect(W.rufe.at(-1)).toContain('select=value,version,updated_at&key=eq.state:a')
+    const X = server(), A = vorratNeu({ hole: X.hole, an: () => false }); A.beginn(); await A.vorholen({ rufe: [['GET', '/a', '', '']], heute: '2026-12-23', schicken: vi.fn() }); await lies(A.fetch, ...FRAGEN[0]); await lies(A.fetch, ...FRAGEN[0]); expect(X.rufe).toHaveLength(2)
+    let t = 0; const Y = server(), L = vorratNeu({ hole: Y.hole, jetzt: () => t }); L.beginn(); await lies(L.fetch, ...FRAGEN[10]); t = ALT_MS + 1; await lies(L.fetch, ...FRAGEN[10]); expect(Y.rufe).toHaveLength(2)
+  })
+  it('wer abbricht, stört die anderen nicht', async () => {
+    const W = server(), V = vorratNeu({ hole: W.hole }), S = new AbortController(); V.beginn(); W.verz = 20; const a = lies(V.fetch, FRAGEN[10][0], { ...FRAGEN[10][1], signal: S.signal }), b = lies(V.fetch, ...FRAGEN[10]); S.abort(new Error('zu lang')); await expect(a).rejects.toThrow('zu lang'); expect((await b)[0]).toBe(200); expect(W.rufe).toHaveLength(1)
+  })
+  it('vorab geholt: der erste Durchgang findet alles vor ; was nicht gebraucht wird, schadet nicht', async () => {
+    const W = server(), V = vorratNeu({ hole: W.hole }); await V.vorholen({ rufe: [['GET', '/rest/v1/app_state?select=key,value,version,updated_at&key=in.(state:a,plan:week:‹W+0›)', '', ''], ['POST', '/rest/v1/rpc/zwilling_soll_lesen', '{}', '']], heute: '2026-12-23', profil: 'chefin', schicken: (p, o) => V.fetch('https://x.supabase.co' + p, o) })
+    const n = W.rufe.length; expect(n).toBe(2); V.beginn(); expect((await lies(V.fetch, ...FRAGEN[0]))[1]).toHaveLength(1); expect((await lies(V.fetch, FRAGEN[10][0], { method: 'POST', body: '{}', headers: { 'Content-Type': 'application/json' } }))[0]).toBe(200); expect((await lies(V.fetch, 'app_state?select=value&key=eq.plan:week:21.12-27.12.26'))[1]).toEqual([{ value: '{}' }]); expect(W.rufe).toHaveLength(n); V.beginn(); await lies(V.fetch, ...FRAGEN[0]); expect(W.rufe).toHaveLength(n + 1)
+  })
+  it('andere Fragen an app_state werden nicht angefasst', () => { for (const u of ['app_state?select=key&limit=1', 'app_state?select=key,value&key=like.plan:*', 'app_state?select=version&key=eq.a&version=eq.3', 'app_state?select=key,value&updated_at=gt.x', 'app_state?select=count&key=eq.a', 'app_config?select=value&key=eq.a']) expect(zeilenFrage(B + u), u).toBe(null) })
+})
+describe('die Liste', () => {
+  it('Daten hin und zurück, über den Jahreswechsel', () => {
+    const t = '{"von":"2026-12-21","bis":"2026-12-27","t":"2026-12-17","w":"28.12-03.01.27","m":"2026-07"}', m = muster(t, '2026-12-23'); expect(m).toBe('{"von":"‹Mo+0›","bis":"‹So+0›","t":"‹T-6›","w":"‹W+1›","m":"‹M-5›"}'); expect(einsetzen(m, '2026-12-23')).toBe(t)
+    expect(einsetzen(m, '2027-01-02')).toBe('{"von":"2026-12-28","bis":"2027-01-03","t":"2026-12-27","w":"04.01-10.01.27","m":"2026-08"}'); expect(muster('2026-12-09T12:01:00Z', '2026-12-23')).toBe(null); expect(einsetzen('‹P›', '2026-12-23', 'master')).toBe('master')
+  })
+  it('nur Lesen, keine Kennung, kein festes Datum', () => { expect(RUFE.length).toBeGreaterThan(60); for (const [m, p, b] of RUFE) { expect(istLesen('https://x.supabase.co' + p, m, b), p).toBe(true); if (!/rpc\/planspiel_lese_sicht_1223$/.test(p)) expect(p + b, 'Geld fragt der Motor erst nach den Rechten').not.toMatch(/lohn|gehalt/i); expect(p + b).not.toMatch(/[0-9a-f]{8}-[0-9a-f]{4}|\d{4}-\d\d-\d\d|\d\d\.\d\d\.\d\d|@/) } })
+})

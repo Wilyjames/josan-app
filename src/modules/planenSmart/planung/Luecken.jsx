@@ -22,14 +22,14 @@ export function UnklarGruppen({ faelle = [], onAdressen = null }) {
   );
 }
 
-export function IstLuecken({ einsaetze = [], ist = null, maIdVon, nurLesen = false, jetztMs: jetztFest = null, stellen = undefined }) {
+export function IstLuecken({ einsaetze = [], ist = null, maIdVon, nurLesen = false, jetztMs: jetztFest = null, montag = null, befund = null, stellen = undefined }) {
   const [montiert] = useState(() => Date.now()), jetztMs = jetztFest ?? montiert;
-  const l = istLuecken({ einsaetze, ist, maIdVon, jetztMs });
+  const l = istLuecken({ einsaetze, ist, maIdVon, jetztMs, montag, befund });
   if (!l.gelesen) return <p className="ps-satz ps-offen" data-anker="planung.ist-luecken">{tt("Die Ist-Zeiten sind noch nicht gelesen.")}</p>;
   return (
     <div className="ps-luecken" data-anker="planung.ist-luecken">
       <p className="ps-satz ps-klar">
-        {l.fehlt ? `${l.fehlt} ${l.fehlt === 1 ? tt("beendete Schicht hat") : tt("beendete Schichten haben")} ${tt("keine Ist-Zeiten.")}` : tt("Zu jeder beendeten Schicht sind die Ist-Zeiten da.")}
+        {l.fehlt ? `${l.fehlt} ${l.fehlt === 1 ? tt("beendete Schicht hat") : tt("beendete Schichten haben")} ${tt("keine Ist-Zeiten.")}` : l.ohneUhr ? "" : tt("Zu jeder beendeten Schicht sind die Ist-Zeiten da.")}
         {l.kommt ? ` ${l.kommt} ${l.kommt === 1 ? tt("Schicht ist") : tt("Schichten sind")} ${tt("noch nicht zu Ende.")}` : ""}
         {l.ohneUhr ? ` ${l.ohneUhr} ${tt("ohne lesbare Uhrzeit im Plan.")}` : ""}
       </p>

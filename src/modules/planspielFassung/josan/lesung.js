@@ -33,7 +33,7 @@ const PORTEN = {
   },
   async lesen(profil) {
     const [L, C, I, O, N, S] = await Promise.all([import('../direkt/lauf.js'), import('../direkt/kontext.js'), import('../direkt/ich.js'), import('../direkt/ohneBetraege.js'), import('../direkt/nichtGelesen.js'), import('../../../supabase.js')])
-    const ich = I.ichVon(profil), { teile } = await L.alleTeile(), meine = teileFuer(teile), K = C.kontextNeu({ sb: S.supabase, profil }), r = await L.laufen(K, meine, { gleichzeitig: 4 })
+    const ich = I.ichVon(profil), { teile } = await L.alleTeile(), meine = teileFuer(teile), K = C.kontextNeu({ sb: S.supabase, profil }), r = await L.laufen(K, meine, { gleichzeitig: 12 /* mesuré le 23.12 (monde inventé, trois passages) : 7,6 s à 4, 7,5 à 8, 6,8 à 12 ; autant de demandes */ })
     return bloeckeAus(K.werte, { gelesen: K.jetzt, nichtGelesen: N.nichtGelesenListe(r.bericht, meine, new Map()), ich, filter: O.fuerProfil })
   },
 }

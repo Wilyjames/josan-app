@@ -20,7 +20,7 @@ function Weg({ w, erst, onNehmen, gesagt = "" }) {
     <section className="zne-weg" data-weg={w.nr} data-erst={erst ? "" : undefined}>
       <header className="zne-weg-kopf"><h4>{w.titel}</h4><b data-nicht={w.gerettet == null ? "" : undefined} data-huerde={w.huerde ? "" : undefined}>{gerettet(w)}</b></header>
       <dl className="zne-werte">
-        <Wert name="Person" wert={w.personen.map((p) => (p.funktion ? `${p.name} (${fkt(p.funktion)})` : p.name)).join(", ")} klein={w.offen.length ? `${tt("noch zu klären")}: ${w.offen.map(fkt).join(", ")}` : ""} />
+        <Wert name="Person" wert={w.personen.map((p) => `${p.name}${p.funktion ? ` (${fkt(p.funktion)})` : ""}${p.wann ? `, ${p.wann}` : ""}`).join("; ")} klein={w.offen.length ? `${tt("noch zu klären")}: ${w.offen.map(fkt).join(", ")}` : ""} />
         <Wert name="Fahrzeug" wert={w.fahrzeug} /><Wert name="Fahrt" wert={w.fahrt} /><Wert name="Bett" wert={w.bett} /><Wert name="Mehrkosten" wert={w.kosten} klein={w.kostenDazu} ruhig />
       </dl>
       {typeof onNehmen === "string" ? (onNehmen === gesagt ? null : <p className="zne-nicht">{tt(onNehmen)}</p>) : onNehmen ? <Knopf art={erst ? "prim" : "sek"} data-geste="zne-nehmen" onClick={onNehmen}>{tt("Diesen Weg nehmen")}</Knopf> : null}
@@ -29,15 +29,15 @@ function Weg({ w, erst, onNehmen, gesagt = "" }) {
   );
 }
 
-export function Fall({ e, auf, onAuf, onNehmen, onZiel }) {
+export function Fall({ e, auf, onAuf, onNehmen, onZiel, um = "" }) {
   const erst = e.wege[0], id = `zne-${e.id}`, nimm = erst ? onNehmen(e, erst) : null, hand = typeof nimm === "string" ? nimm : "";   // pourquoi la personne agit elle-même : dit AVANT les Wege, avec le bouton qui ouvre l'endroit
   const knoepfe = e.ziele.map((z, i) => <Knopf key={z.ziel + z.name} art={i ? "sek" : "prim"} data-geste="zne-oeffnen" onClick={() => onZiel(z, e)}>{tt(z.name || "Öffnen")}</Knopf>);
   return (
     <li className="zne-fall" data-fall={e.id} data-dringend={e.dringend ? "" : undefined}>
       <button type="button" className="zne-zeile" aria-expanded={auf} aria-controls={id} onClick={onAuf}>
-        <span className="zne-oben"><span className="zne-bis">{tt(e.bisWort)}</span></span>
+        <span className="zne-oben"><span className="zne-bis">{tt(e.bisWort)}</span>{e.antworten.seit ? <span>{tt(e.antworten.seit)}</span> : null}</span>
         <span className="zne-titel">{e.titel}</span>
-        <span className="zne-kurz">{[`${tt("Entscheidet")}: ${tt(e.profilName)}`, auf ? "" : e.wege.length ? `${e.wege.length} ${tt(e.wege.length === 1 ? "Weg" : "Wege")}` : tt(e.sucht ? "Vorschlag wird gesucht" : "kein Weg möglich")].filter(Boolean).join(" · ")}</span>
+        <span className="zne-kurz">{[tt(e.antworten.kurz), `${tt("Entscheidet")}: ${tt(e.profilName)}`, auf ? "" : e.wege.length ? `${e.wege.length}\u00a0${tt(e.wege.length === 1 ? "Weg" : "Wege")}` : tt(e.sucht ? "Vorschlag wird gesucht" : "kein Weg möglich")].filter(Boolean).join(" · ")}</span>
         <span className="zne-pfeil" aria-hidden="true" />
       </button>
       {auf ? (
@@ -45,18 +45,22 @@ export function Fall({ e, auf, onAuf, onNehmen, onZiel }) {
           <p className="zne-satz">{e.was}</p>
           {erst ? <p className="zne-vorschlag" data-anker="zne.vorschlag"><small>{tt(e.vorschlag)}</small><b>{erst.titel}</b><span data-nicht={erst.gerettet == null ? "" : undefined} data-huerde={erst.huerde ? "" : undefined}>{gerettet(erst)}</span>{erst.bedingung ? <em data-anker="zne.bedingung">{tt(erst.bedingung)}</em> : null}</p> : e.sucht ? <p className="zne-satz" role="status" data-anker="zne.sucht">{tt("Ein Vorschlag wird gesucht …")}</p> : <div className="zne-nicht" data-anker="zne.kein-weg"><b>{tt(e.ohneWeg.text)}</b>
             {e.ohneWeg.gruende.length ? <ul>{e.ohneWeg.gruende.map((t) => <li key={t}>{t}</li>)}</ul> : <p>{tt("Warum")}: {tt(NICHT)}</p>}
-            <p>{tt("Das hilft jetzt")}: {e.ziele.length ? tt("selbst weitermachen, oder klären mit") : tt("klären mit")} {tt(e.profilKurz)}.</p></div>}
+            <p>{tt("Das hilft jetzt")}: {e.meine ? tt(e.ziele.length ? "selbst weitermachen" : "selbst klären") : `${tt(e.ziele.length ? "selbst weitermachen, oder klären mit" : "klären mit")} ${tt(e.profilKurz)}`}.</p></div>}
           {hand ? <p className="zne-satz" data-anker="zne.von-hand">{tt(hand)}</p> : null}
           {erst && !nimm ? <p className="zne-satz" data-anker="zne.nur-lesen">{tt("Das entscheidet")} {tt(e.profilKurz)}. {tt("Du kannst die Wege hier ansehen.")}</p> : null}
           {typeof nimm === "function" ? <Knopf art="prim" data-geste="zne-nehmen" onClick={nimm}>{tt("Diesen Weg nehmen")}</Knopf> : null}
           {hand || !erst ? knoepfe.slice(0, 1) : null}
+          <dl className="zne-werte zne-fragen" data-anker="zne.fragen">
+            {e.antworten.warum !== e.was ? <Wert name="Warum" wert={tt(e.antworten.warum)} /> : null}
+            <Wert name="Betrifft" wert={tt(e.antworten.wen)} />
+            {e.folge ? <Wert name="Sonst" wert={e.verlust ? `${e.folge.text.replace(/\.$/, "")} · ${e.verlust}` : e.folge.text} /> : null}
+            {e.antworten.woher ? <Wert name="Woher" wert={`${tt(e.antworten.woher)}${um ? `, ${um}` : ""}`} /> : null}
+          </dl>
           <div className="zne-klappen">
           {erst ? <details className="zne-mehr" data-anker="zne.wege"><summary>{e.wege.length} {tt(e.wege.length === 1 ? "Weg ansehen" : "Wege ansehen")}</summary>{e.wege.map((w) => <Weg key={w.nr} w={w} erst={w === erst} onNehmen={w === erst ? null : onNehmen(e, w)} gesagt={hand} />)}</details> : null}
-          {e.folge || e.mittel.length || e.warum || e.folgen.length > 1 || (erst && e.raus.length) || ((hand || !erst) && knoepfe.length > 1) ? (
+          {e.mittel.length || e.folgen.length > 1 || (erst && e.raus.length) || ((hand || !erst) && knoepfe.length > 1) ? (
             <details className="zne-mehr" data-anker="zne.mehr"><summary>{tt("Mehr dazu")}</summary>
-              {e.folge ? <p className="zne-satz"><b>{tt("Wenn nichts passiert")}:</b> {e.folge.text}{e.verlust ? ` · ${e.verlust}` : ""}</p> : null}
               {e.mittel.length ? <dl className="zne-werte" data-anker="zne.mittel">{e.mittel.map((m) => <Wert key={m.name} name={m.name} wert={m.text} zu={m.zu} />)}</dl> : null}
-              {e.warum ? <p className="zne-satz">{e.warum}</p> : null}
               {e.folgen.length > 1 ? <ul>{e.folgen.map((x, i) => <li key={i}>{x.text}{x.stunden ? ` · ${std(x.stunden)}` : ""}</li>)}</ul> : null}
               {erst && e.raus.length ? <p className="zne-satz">{tt("Geht nicht mehr")}: {e.raus.map((r) => `${r.titel} (${r.grund})`).join(" ")}</p> : null}
               {hand || !erst ? knoepfe.slice(1) : null}
@@ -69,6 +73,8 @@ export function Fall({ e, auf, onAuf, onNehmen, onZiel }) {
 }
 
 export const HOECHSTENS = 5;
+/** La situation en une phrase : « 9 offen · 1 überfällig · 4 bis morgen ». */
+const lageWort = (l) => { const u = l.filter((e) => e.vorbei).length, d = l.filter((e) => e.dringend && !e.vorbei).length; return [`${l.length} ${tt("offen")}`, u && `${u} ${tt("überfällig")}`, d && `${d} ${tt("in den nächsten 24 Stunden")}`].filter(Boolean).join(" · "); };
 /**
  * @param stand     entscheidungen(…) ; undefined = on lit encore ; null = nicht gelesen
  * @param gemacht   entschieden(…) ; undefined / null pareil
@@ -76,18 +82,20 @@ export const HOECHSTENS = 5;
  * @param nehmen    (entscheidung, weg) => fonction du bouton, null si ce n'est pas à cette personne, ou la phrase qui dit pourquoi l'app ne peut pas
  * @param um        l'heure de la lecture, dite seulement si elle n'est pas de maintenant
  */
-export default function Entscheidungen({ stand, gemacht, dossiers = undefined, nehmen = () => null, onZiel = () => {}, um = "", startFall = null }) {
+export default function Entscheidungen({ stand, gemacht, luecken = [], dossiers = undefined, nehmen = () => null, onZiel = () => {}, um = "", standUm = "", startFall = null }) {
   useInsertionEffect(() => { stilSetzen(); }, []);
-  const [auf, setAuf] = useState(startFall || undefined), [alle, setAlle] = useState(false), [mehr, setMehr] = useState(false), [erstes, setErstes] = useState(null);
-  const offen = L(stand && stand.offen), offenId = auf !== undefined ? auf : offen.some((e) => e.id === erstes) ? erstes : (offen[0] || {}).id, sicht = alle ? offen : offen.slice(0, HOECHSTENS), nicht = L(stand && stand.nichtGelesen);
-  if (!erstes && offenId) setErstes(offenId);   // le cas que la personne lit reste ouvert quand d'autres arrivent
+  const [auf, setAuf] = useState(startFall || undefined), [alle, setAlle] = useState(false), [mehr, setMehr] = useState(false), [erstes, setErstes] = useState(null), [liest, setLiest] = useState(false);
+  const offen = L(stand && stand.offen), offenId = auf !== undefined ? auf : liest && offen.some((e) => e.id === erstes) ? erstes : (offen[0] || {}).id, sicht = alle ? offen : offen.slice(0, HOECHSTENS), nicht = L(stand && stand.nichtGelesen);
+  // toujours le premier de la liste ; dès que la personne touche l'écran, le cas qu'elle lit reste ouvert quand d'autres arrivent
+  if (!liest && offenId && offenId !== erstes) setErstes(offenId);
+  const beruehrt = liest ? undefined : () => setLiest(true);
   return (
-    <div className="zne" data-anker="entscheidungen-neu">
+    <div className="zne" data-anker="entscheidungen-neu" onPointerDown={beruehrt} onWheel={beruehrt} onKeyDown={beruehrt}>
       <section className="zne-teil" data-anker="zne.offen">
-        <header className="zne-kopf"><h2>{tt("Entscheidungen")}</h2><span>{um ? `${tt("Stand")} ${um}` : stand && stand.vorlaeufig ? tt("weitere werden gelesen …") : stand && offen.length ? `${offen.length} ${tt("offen")}` : ""}</span></header>
+        <header className="zne-kopf"><h2>{tt("Entscheidungen")}</h2><span>{um ? `${tt("Stand")} ${um}` : stand && stand.vorlaeufig ? tt("weitere werden gelesen …") : stand && offen.length ? lageWort(offen) : ""}</span></header>
         {stand === undefined ? <p className="zne-ruhe" role="status">{tt("Wird gelesen …")}</p>
           : stand === null ? <p className="zne-nicht" role="status">{tt("nicht gelesen")}: {tt("offene Entscheidungen")}</p>
-            : offen.length ? <ol className="zne-liste">{sicht.map((e) => <Fall key={e.id} e={e} auf={e.id === offenId} onAuf={() => setAuf(e.id === offenId ? null : e.id)} onNehmen={nehmen} onZiel={onZiel} />)}</ol>
+            : offen.length ? <ol className="zne-liste">{sicht.map((e) => <Fall key={e.id} e={e} auf={e.id === offenId} onAuf={() => setAuf(e.id === offenId ? null : e.id)} onNehmen={nehmen} onZiel={onZiel} um={standUm} />)}</ol>
               : <p className="zne-ruhe">{tt(stand.vorlaeufig ? "Wird gelesen …" : nicht.length ? "Nichts zu entscheiden, soweit gelesen." : "Gerade ist nichts zu entscheiden.")}</p>}
         {offen.length > sicht.length ? <Knopf art="text" data-geste="zne-alle" onClick={() => setAlle(true)}>{tt("Alle ansehen")} ({offen.length})</Knopf> : null}
         {nicht.length ? <p className="zne-nicht" role="status" data-anker="zne.nicht-gelesen">{tt("nicht gelesen")}: {nicht.join(", ")}</p> : null}
@@ -108,7 +116,8 @@ export default function Entscheidungen({ stand, gemacht, dossiers = undefined, n
                 <small>{[g.wo, g.stand, g.noch].filter(Boolean).join(" · ")}</small>{g.grund ? <small>{tt("Warum")}: {g.grund}</small> : null}
                 {g.zurueck ? null : <small data-ausgang="">{tt("Was daraus wurde")}: {g.ausgang}</small>}
               </li>))}</ul>
-              : <p className="zne-ruhe">{tt("In den letzten 14 Tagen wurde nichts entschieden.")}</p>}
+              : <p className="zne-ruhe">{tt(luecken.length ? "Nichts entschieden, soweit gelesen." : "In den letzten 14 Tagen wurde nichts entschieden.")}</p>}
+        {gemacht && luecken.length ? <div className="zne-nicht" role="status" data-anker="zne.luecken">{luecken.map((x) => <p key={x}>{tt(x)}</p>)}</div> : null}
         {gemacht && gemacht.length > HOECHSTENS && !mehr ? <Knopf art="text" data-geste="zne-mehr" onClick={() => setMehr(true)}>{tt("Alle ansehen")} ({gemacht.length})</Knopf> : null}
       </section>
     </div>

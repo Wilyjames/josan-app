@@ -16,17 +16,12 @@ import { ichVon } from "../../planspielFassung/direkt/ich.js";
 import { berechnetGeteilt } from "../kern/faelle.js";
 import { schirmLesen } from "../server/schirm.js";
 import { schnellNeu } from "./schnell.js";
+import { ausgangLaden, kostenLaden, lade, NACH } from "./laden.js";
+import { gruppeNeu } from "./arbeiter.js";
 
-const lade = (l) => Promise.all(l).then((m) => m.map((x) => x.teil));
-/** Ce qui a été décidé ; puis la même chose avec l'issue (STUNDE vient de `graph`, qui demande `quellen` et `appstand`). */
+/** Ce qui a été décidé : petit, donc ici. Le reste (laden.js) va au Worker. */
 export const entschiedenLaden = () => lade([import("../../planspielFassung/direkt/teile/entschieden.js")]);
-export const ausgangLaden = () => lade([import("../../planspielFassung/direkt/teile/quellen.js"), import("../../planspielFassung/direkt/teile/appstand.js"), import("../../planspielFassung/direkt/teile/graph.js"), import("../../planspielFassung/direkt/teile/entschieden.js")]);
-/** Les entrées des Mehrkosten : le Teil « kosten » du Planspiel et le seuil où une nuit est à prévoir (Unterkunft, Regeln). */
-export async function kostenLaden() {
-  const [{ teil }, { magasin }, UR, FZ] = await Promise.all([import("../../planspielFassung/direkt/teile/kosten.js"), import("../../planspielFassung/direkt/schluessel.js"), import("../../unterkunft/repository.js"), import("../../fahrgemeinschaft/fahrzeit.js")]);
-  return [teil, { name: "bettregel", braucht: [], liefert: ["BETTREGEL"], tabellen: magasin(["state:unterkunft_entscheidung_regeln"]), rechne: async () => { const r = await UR.unterkunftEntscheidungRegelnRepository.lesen(); return { BETTREGEL: { km: Number(r.kandidatAbKm), min: Number(r.kandidatAbMinuten), fahrMinuten: FZ.fahrMinuten } }; } }];
-}
-
+export { ausgangLaden, kostenLaden };
 /** « Entschieden » et Mehrkosten de CETTE session, pour rouvrir l'écran tout de suite. Au compte et au profil ; quelqu'un d'autre l'efface. Jamais sur le disque. */
 let SITZUNG = null;
 export const sitzungVergessen = () => { SITZUNG = null; };
@@ -54,11 +49,12 @@ export function quelleNeu({ profil, zeige, porten = {}, dauer = {} }) {
   // le compte a changé dans un autre onglet : rien de lu avant ne se montre ni ne se garde
   const setz = (x) => { if (!lebt || p.konto() !== konto) return; B = { ...B, ...x }; if (wer) SITZUNG = { wer, bild: { ENTSCHIEDEN: B.ENTSCHIEDEN || undefined, KOSTEN: B.KOSTEN || (geld ? undefined : false) } }; zeige(B); };
   /** Un petit moteur de plus, pour des Teile à nous. `gib(werte, stand)` à la fin de chaque passage. */
-  const motor = async (laden, gib, extra = {}) => {
-    const teile = await laden(); if (!lebt) return null;
-    const D = dauerlaufNeu({ gleichzeitig: 1, ruheMs: 2000, ruheMaxMs: 10000, ...extra, ...dauer, teile, kontext: (alt) => p.kontext(profil, alt), fertig: (s) => gib((s.K && s.K.werte) || new Map(), s) });
+  const motor = async (laden, gib, gruppe = null) => {
+    // Mehrkosten et issue relisent tout le plan : dans le Worker de la liste, une fois qu'elle est là ; il ne tourne pas : dans la page
+    const A = gruppe && R && R.nebenan ? R.nebenan() : null, G = A ? await gruppeNeu(A, gruppe, gib) : null, teile = G ? [G] : await laden(); if (!lebt) { if (G) G.halt(); return null; }
+    const D = G || dauerlaufNeu({ ...NACH[gruppe || "entschieden"], ...dauer, teile, kontext: (alt) => p.kontext(profil, alt), fertig: (s) => gib((s.K && s.K.werte) || new Map(), s) });
     const M = { D, H: null, halt() { zu.delete(M); D.halt(); if (M.H) M.H.stop(); } }; zu.add(M);
-    M.H = await p.horcher({ tabellen: [...new Set(teile.flatMap((t) => t.tabellen))].filter((t) => t !== "uhr"), wecken: (s) => (s.has(ALLES) ? D.start() : D.geaendert([...s])) }); if (!lebt) { M.halt(); return null; }
+    M.H = await p.horcher({ tabellen: [...new Set(teile.flatMap((t) => t.tabellen))].filter((t) => t !== "uhr"), wecken: (s) => (s.has(ALLES) ? Promise.resolve(D.start()).catch(melde) : D.geaendert([...s])) }); if (!lebt) { M.halt(); return null; }
     await D.start(); return M;
   };
   const gesperrt = (s, n) => (s.nichtGelesen || []).some((x) => x.zustand === "gesperrt" && x.liefert.includes(n));   // le droit retiré emporte aussi l'ancienne valeur
@@ -81,8 +77,8 @@ export function quelleNeu({ profil, zeige, porten = {}, dauer = {} }) {
     // « Entschieden » est petit : il vient pendant que les cas se calculent ; le reste attend la fin de ce calcul
     try { E = await motor(p.entschieden, gibEntschieden); } catch (e) { melde(e); setz({ ENTSCHIEDEN: B.ENTSCHIEDEN || null }); }
     await faelle; if (!lebt) return;
-    if (geld) try { await motor(p.kosten, gibKosten, { ruheMs: 5000, ruheMaxMs: 20000 }); } catch (e) { melde(e); setz({ KOSTEN: B.KOSTEN || null }); }
-    if (lebt && B.ENTSCHIEDEN && (B.ENTSCHIEDEN.wahlen || []).length) try { const M = await motor(p.ausgang, (w, s) => { if (w.get("ENTSCHIEDEN")) gibEntschieden(w, s); }); if (M) { if (E) E.halt(); E = M; } } catch (e) { melde(e); }
+    if (geld) try { await motor(p.kosten, gibKosten, "kosten"); } catch (e) { melde(e); setz({ KOSTEN: B.KOSTEN || null }); }
+    if (lebt && B.ENTSCHIEDEN && (B.ENTSCHIEDEN.wahlen || []).length) try { const M = await motor(p.ausgang, (w, s) => { if (w.get("ENTSCHIEDEN")) gibEntschieden(w, s); }, "ausgang"); if (M) { if (E) E.halt(); E = M; } } catch (e) { melde(e); }
   })();
   if (SITZUNG) zeige(B);
   return { fertig: los, neu: () => (E ? E.D.start() : los), stop() { lebt = false; if (S) S.stop(); if (R) R.halt(); for (const M of [...zu]) M.halt(); } };

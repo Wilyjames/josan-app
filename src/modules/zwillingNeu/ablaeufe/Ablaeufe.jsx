@@ -28,27 +28,28 @@ function zumAnfang(el) {
   if (oben < luft) f.scrollTop = Math.max(0, f.scrollTop + oben - luft);
 }
 /** Un Ablauf arrêté à l'instant : il n'est plus dans la liste, sa feuille reste ouverte avec son résultat ; il ne « hängt » plus et n'attend plus de Ja. */
-const beendet = (e) => ({ ...e, zustand: "orange", zustandText: "Abgebrochen", haengt: [], endet: null, ohneJa: false, wartetJa: false, geste: null, schritte: e.schritte.map((s) => (s.stand === "jetzt" ? { ...s, stand: "storniert" } : s)) });
+const beendet = (e) => ({ ...e, zustand: "orange", zustandText: "Abgebrochen", haengt: [], endet: null, antworten: null, ohneJa: false, wartetJa: false, geste: null, schritte: e.schritte.map((s) => (s.stand === "jetzt" ? { ...s, stand: "storniert" } : s)) });
 const TON = { rot: "rot", orange: "gelb", gruen: "gut" };
 const Knopf = ({ art = null, children, ...r }) => <ZnKnopf data-art={art === "prim" ? "haupt" : art || undefined} {...r}>{children}</ZnKnopf>;
 const Kopf = ({ e }) => <div className="abn-oben"><ZnStand ton={TON[e.zustand]}>{tt(e.zustandText)}</ZnStand><span>{tt("Schritt")} {e.schritt} {tt("von")} {e.von}</span></div>;
 /** Plein : fait. À moitié : on y travaille. Contour seul : donné à personne encore. Pâle : plus tard. */
 const Weg = ({ e }) => <span className="abn-weg" role="img" aria-label={`${e.fertig} ${tt("von")} ${e.von} ${tt("Schritten fertig")}`}>{e.schritte.map((s) => <i key={s.nr} data-s={s.stand === "jetzt" && (e.wartet || e.wartetJa) ? "wartet" : s.stand} />)}</span>;
 
+/** INFO-STANDARD : warum, bis wann, was sonst passiert ; `woher` seulement au détail (petit). Rien de lu : dit, jamais vide. */
+const Fragen = ({ liste }) => <dl className="abn-fragen" data-anker="abn.fragen">{liste.filter((x) => x[1]).map(([k, t]) => <div key={k}><dt>{tt(k)}</dt><dd>{tt(t)}</dd></div>)}</dl>;
+
 /** Bei dir ou bloqué : la raison et le bouton qui débloque. Le reste de la carte ouvre le détail. */
 function Karte({ e, erste, laeuft, alt, onOeffnen, onGeste }) {
+  const gut = e.zustand === "gruen" && !e.ohneJa, a = e.antworten || { warum: e.haengt[0] || null }, frist = /\((Frist [^)]+)\)/.exec(a.bis || ""), kurz = gut && !e.beiMir;
+  const bei = `${e.wer}${e.seit ? `, ${tt("seit")} ${e.seit.text.replace(/ \([^)]*\)$/, "")}` : ""}`;
   return (
     <li className="zn-karte" data-ton={TON[e.zustand]} data-karte={e.id}>
       <div>
-        <Kopf e={e} />
+        {kurz ? <div className="abn-oben"><span>{e.anlass}</span><span>{tt("Schritt")} {e.schritt} {tt("von")} {e.von}</span></div> : <Kopf e={e} />}
         <button type="button" className="abn-auf" data-ablauf={e.id} data-zustand={e.zustand} onClick={() => onOeffnen(e.id)}>{e.name}</button>
-        {e.anlass ? <p className="zn-ort">{e.anlass}</p> : null}
+        {e.anlass && !kurz ? <p className="zn-ort">{e.anlass}</p> : null}
         <Weg e={e} />
-        <p className="abn-satz"><b>{tt("Jetzt")}:</b> {e.jetzt}</p>
-        <p className="abn-satz"><b>{tt("Bei")}:</b> {e.wer}{e.seit ? `, ${tt("seit")} ${e.seit.text}` : ""}</p>
-        {e.haengt.length ? <p className="abn-satz"><b>{tt("Es hängt")}:</b> {e.haengt[0]}</p> : e.ohneJa ? <p className="abn-satz"><b>{tt("Es fehlt")}:</b> {tt("das Ja für diesen Schritt.")}</p> : null}
-        {e.fristText && !(e.haengt[0] || "").includes(e.fristText) ? <p className="abn-satz"><b>{tt("Bis")}:</b> {e.fristText}</p> : null}
-        {e.folge && (e.zustand !== "gruen" || e.beiMir) ? <p className="abn-satz"><b>{tt("Sonst")}:</b> {e.folge}</p> : null}
+        <Fragen liste={[["Jetzt", e.jetzt], ["Bei", gut && a.bis ? `${bei} · ${tt(frist ? frist[1] : a.bis)}` : bei], ...(gut ? [] : [["Warum", a.warum], ["Bis", a.bis], ["Sonst", a.sonst]])]} />
       </div>
       {e.geste ? <GesteKnopf e={e} haupt={erste} laeuft={laeuft || (alt && ["weitergeben", "ja"].includes(e.geste.art))} onGeste={onGeste} /> : null}
     </li>
@@ -103,11 +104,9 @@ function Detail({ e, ja, mein, zurueck, onErledigt, laeuft, darf, onZurueck, onG
           <h3>{tt("Jetzt")}: {e.jetzt}</h3>
           <p className="abn-satz"><b>{tt("Bei")}:</b> {e.wer}{e.niemand ? `, ${tt("heute niemand da")}` : ""}</p>
           <p className="abn-satz"><b>{tt("Seit")}:</b> {e.seit ? e.seit.text : tt("nicht eingetragen")}</p>
-          {e.frist ? <p className="abn-satz"><b>{tt("Frist")}:</b> {e.frist}</p> : null}
-          {e.haengt.length ? <div className="abn-satz"><b>{tt("Es hängt")}:</b> {e.haengt.join(" ")}</div> : e.ohneJa ? <p className="abn-satz"><b>{tt("Es fehlt")}:</b> {tt("das Ja für diesen Schritt.")}</p> : null}
+          {e.antworten ? null : e.frist ? <p className="abn-satz"><b>{tt("Frist")}:</b> {e.frist}</p> : null}
+          {e.antworten ? <Fragen liste={[["Warum", e.haengt.filter((h) => !h.startsWith(e.antworten.bis)).join(" ") || e.antworten.warum], ["Bis", e.antworten.bis], ["Sonst", e.antworten.sonst], ["Woher", e.antworten.woher]]} /> : e.haengt.length ? <div className="abn-satz"><b>{tt("Es hängt")}:</b> {e.haengt.join(" ")}</div> : e.ohneJa ? <p className="abn-satz"><b>{tt("Es fehlt")}:</b> {tt("das Ja für diesen Schritt.")}</p> : null}
           {e.endet ? <p className="abn-satz"><b>{tt("Fertig, wenn")}:</b> {e.endet}</p> : null}
-          {e.folge && e.zustandText !== "Abgebrochen" ? <p className="abn-satz"><b>{tt("Sonst")}:</b> {e.folge}</p> : null}
-          {e.woher ? <p className="abn-klein" data-anker="abn.woher">{tt("Woher")}: {e.woher}</p> : null}
           {ja ? null : e.geste && e.geste.art !== "detail" && (darf || ["schirm", "ja"].includes(e.geste.art)) ? <GesteKnopf e={e} haupt={!mein} laeuft={laeuft} onGeste={onGeste} /> : null}
           {mein && mein.weiter ? <Knopf art="prim" data-geste="abn-erledigt-weiter" disabled={laeuft} onClick={() => onErledigt(mein, true)}>{tt(mein.weiter)}</Knopf> : null}
           {mein ? <Knopf art={mein.weiter ? null : "prim"} data-geste="abn-erledigt" disabled={laeuft} onClick={() => onErledigt(mein, false)}>{tt("Erledigt melden")}</Knopf> : null}

@@ -22,6 +22,7 @@ import { zustandNeuLesen } from "../../zwillingZustand/laden.js";
 import { berlinJetzt, deTag } from "../kern/zeit.js";
 import { faul } from "../../../components/FaulerBildschirm.jsx";
 import { entscheidungDazu } from "../../v2/ansicht/entscheidung/EntscheidungAnlegen.jsx";
+import { hatRecht } from "../../../lib/rechte.js";
 import { auftraegeGruppieren, dokumentWorte, fuerAlle, getanAusServer, getanHeute, gestopptAus, gruppenAusServer, inhaltVon, LESE_GRENZE, mitStopp, OFFEN, PARTENT, unklareVon, zahl } from "./auftraege.js";
 import MeinZwillingNeu, { MeinZwillingKarte } from "./MeinZwillingNeu.jsx";
 
@@ -34,13 +35,15 @@ async function rpc(name, args) {
 }
 const PORTEN = {
   unklarLesen: () => rpc("zwilling_auftrag_unklar_lesen", {}), unklarKlaeren: (id, wie) => rpc("zwilling_auftrag_unklar_klaeren", { p_id: id, p_wie: wie }),
-  ablauf: (id, zu) => <AblaufEinzeln id={id} onSchliessen={zu} />, entscheidung: () => entscheidungDazu(),
+  ablauf: (id, zu) => <AblaufEinzeln id={id} onSchliessen={zu} />, entscheidung: (profil) => entscheidungDazu(undefined, (recht) => hatRecht(recht, profil)),   // ohne Profil antwortet hatRecht immer nein : der Bildschirm blieb allen verborgen
+ 
   dossier: { an: () => fassungGesteAn(), hat: (e, profil) => dossierLaden().then((m) => m.istEntscheidung(e.id, profil)), zeigen: (id, profil, zu) => <DossierEinzeln id={id} profil={profil} onSchliessen={zu} /> },
   // gesteOeffnen refuse cette adresse (« schon da » : il est écrit pour le Planspiel) ; même geste que son repli
   seite: () => { window.history.pushState(window.history.state, "", "/mein_zwilling"); window.dispatchEvent(new PopStateEvent("popstate", { state: null })); },
   useListe, stand: zustandStand, abonnieren: zustandAbonnieren, standLesen: () => zustandNeuLesen({ an: () => true }),
   schirm: () => schirmLesen("mein"), spiegeln: () => spiegelnDanach(),
   zustaendig: () => import("./zustaendig.gen.json").then((m) => m.default),
+  aufgaben: async () => (await (await import("../../koordination/repository.js")).koordinationRepository.uebersicht()).todos,
   dokumente: async () => (await import("../../../lib/dokument/ablage.js")).dokumentAblage.liste(),
   auftraege: AUFTRAG_PORTEN, gestenLaden: wirkungLaden, oeffnen: (pfad, unteransicht = null) => gesteOeffnen({ pfad, unteransicht }, window), jetzt: () => Date.now(),
 };
@@ -72,6 +75,13 @@ async function mitDokument(l, porten) {
   let d; try { d = await porten.dokumente(); } catch { d = null; }
   return Array.isArray(d) ? l.map((a) => ({ ...a, worauf: dokumentWorte(d.find((x) => x && a.entwurf && x.id === a.entwurf.id)) })) : l;
 }
+/** De même une Aufgabe : son titre, sinon la personne dirait Ja sans savoir à quoi. */
+async function mitAufgabe(l, porten) {
+  const stumm = (a) => /\.aufgabe\w+$/.test(a.geste) && a.entwurf && a.entwurf.id && !a.worauf && !inhaltVon(a.entwurf);
+  if (!porten.aufgaben || !l.some(stumm)) return l;
+  let t; try { t = await porten.aufgaben(); } catch { t = null; }
+  return Array.isArray(t) ? l.map((a) => { const x = stumm(a) && t.find((y) => y && y.id === a.entwurf.id); return x && x.titel ? { ...a, worauf: String(x.titel) } : a; }) : l;
+}
 /** Un ordre « unklar » a sa carte en haut : il ne compte pas une deuxième fois parmi les « nicht gelungen ». */
 function ohneUnklare({ auftraege: t, unklar: u }) {
   if (!t || !u) return t;
@@ -100,7 +110,7 @@ function useAuftraege(profil, porten, gelesenAm) {
   // la réponse s'écrit à côté du bouton touché (`wo`, Reihe.jsx) ; ce qui n'est pas une erreur (NEUTRAL) a un ton neutre
   const tun = async (f, gut, wo) => {
     setLaeuft(true);
-    try { const r = await f(); setMeldung(r && r.lief ? { wo, text: r.text || gut } : { wo, fehler: !(r && NEUTRAL.has(r.grund)), text: r && ANDERSWO[r.grund] ? ANDERSWO[r.grund] : r && r.grund === "kein_recht" ? "Keine Berechtigung für diesen Schritt." : r && r.grund === "fehler" ? "Nicht gelungen. Bitte selbst erledigen; der Zwilling versucht es nicht noch einmal." : (r && r.text) || "Nicht ausgeführt. Bitte noch einmal versuchen." }); await lesen(); } finally { setLaeuft(false); }
+    try { const r = await f(); setMeldung(r && r.lief ? { wo, text: r.text || gut } : { wo, fehler: !(r && NEUTRAL.has(r.grund)), text: r && ANDERSWO[r.grund] ? ANDERSWO[r.grund] : r && r.grund === "kein_recht" ? "Keine Berechtigung für diesen Schritt." : r && r.grund === "fehler" && !r.text ? "Nicht gelungen. Bitte selbst erledigen; der Zwilling versucht es nicht noch einmal." : (r && r.text) || "Nicht ausgeführt. Bitte noch einmal versuchen." }); await lesen(); } finally { setLaeuft(false); }
   };
   const unklar = useMemo(() => (auf && auf.unklar !== undefined ? unklareVon(auf.unklar, gesteVon) : undefined), [auf]);
   const onKlaeren = (a, wie, wo) => tun(async () => {
@@ -110,7 +120,7 @@ function useAuftraege(profil, porten, gelesenAm) {
     const x = await auftragAusfuehren(r, { mensch: true }, porten.auftraege); return x.lief ? { lief: true, text: "Ausgeführt." } : x.grund === "stopp" ? { lief: false, grund: "stopp", text: "Wieder freigegeben. Der Bereich ist gestoppt: Ausgeführt wird erst nach „Wieder starten“." } : { lief: false, text: "Wieder freigegeben, aber noch nicht ausgeführt." };
   }, "", wo);
   const einer = (art, a) => (art === "ja" ? jaSagen(a, {}, porten.auftraege) : neinSagen(a, "", porten.auftraege));
-  const gruppeLaden = async (g) => { try { const l = await porten.auftraege.lesen({ p_status: [g.status] }); return Array.isArray(l) ? await mitDokument(l.filter((a) => a.geste === g.geste), porten) : null; } catch { return null; } };
+  const gruppeLaden = async (g) => { try { const l = await porten.auftraege.lesen({ p_status: [g.status] }); return Array.isArray(l) ? await mitAufgabe(await mitDokument(l.filter((a) => a.geste === g.geste), porten), porten) : null; } catch { return null; } };
   const onAlle = (g, l, weiter, wo) => tun(async () => {
     const r = await fuerAlle(l, (a) => einer(g.sammel === "ja" ? "ja" : "nein", a), { gleichzeitig: g.sammel === "ja" ? 1 : 4, weiter });
     const n = (x) => (g.status === "vorschlag" ? zahl(x, "Vorschlag", "Vorschläge") : zahl(x, "Auftrag", "Aufträge"));
@@ -137,7 +147,7 @@ export function MeinZwillingLive({ profil, Alt, props = {}, porten = PORTEN }) {
   }, [stand, standFehlt, roh]);
   const alt = gelesenAm && porten.jetzt() - Date.parse(gelesenAm) > ALT_MS ? berlinJetzt(Date.parse(gelesenAm)) : null;
   const dossier = useMemo(() => (porten.dossier && porten.dossier.an() ? { hat: (e) => porten.dossier.hat(e, profil), zeigen: (id, zu) => porten.dossier.zeigen(id, profil, zu) } : null), [porten, profil]);
-  const zeigen = porten.entscheidung ? porten.entscheidung() : null;   // droit vérifié là-bas ; null : rien
+  const zeigen = porten.entscheidung ? porten.entscheidung(profil) : null;   // droit vérifié là-bas ; null : rien
   return <MeinZwillingNeu {...A} liste={liste} ablauf={porten.ablauf || null} dossier={dossier} entscheidungen={zeigen ? { offen: A.offeneEntscheidungen, zeigen: () => zeigen } : null} von={alt ? `${deTag(alt.tag)}, ${alt.uhr}` : null} weiteres={Alt ? () => <Alt {...props} /> : null} />;
 }
 /** Dans la Lage : la Lage montre déjà ce qui attend. La carte ne dit que ce que le Zwilling a fait, combien d'ordres attendent, et ouvre la page. */

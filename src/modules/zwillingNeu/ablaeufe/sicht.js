@@ -25,13 +25,6 @@ export function seitWann(schritte, i, heute) {
   return { tag, text: tag === heute ? "heute" : n ? `${n} ${n === 1 ? "Werktag" : "Werktagen"} (${de(tag)})` : de(tag) };
 }
 
-/** Ce qui arrive si personne ne fait l'étape de maintenant : les étapes qui attendent derrière elle, lues dans le même dossier. Rien d'inventé : ni heures ni euros. */
-export function folgeVon(schritte, i, danach = [], lohn = false) {
-  const rest = schritte.slice(i + 1).filter((s) => s.stand === "offen"), n = rest.length;
-  if (lohn) return n ? `${n} ${n === 1 ? "weiterer Schritt wartet" : "weitere Schritte warten"}.` : "Der Ablauf bleibt offen.";
-  if (n) return `„${rest[0].titel}“ (${rest[0].wer}) kann nicht beginnen${n === 1 ? "." : n === 2 ? ", 1 weiterer Schritt wartet auch." : `, ${n - 1} weitere Schritte warten auch.`}`;
-  return danach.length ? `Der letzte Schritt fehlt, erst danach startet „${danach[0].name}“.` : "Der letzte Schritt fehlt, der Ablauf bleibt offen.";
-}
 /** D'où l'app le sait. */
 function woherVon(p, i) {
   const s = p.schritte[i] || {}, vor = p.schritte[i - 1];
@@ -78,6 +71,21 @@ function ordnen(liste, heute) {
   return liste.map((e, i) => [e, i]).sort(([a, i], [b, j]) => g(a) - g(b) || vor(eilig(a), eilig(b)) || vor(seit(a), seit(b)) || i - j).map(([e]) => e);
 }
 
+/** INFO-STANDARD : ce que la carte répond de plus, seulement d'après l'Ablauf lu. `warum` : la cause, pas le retard ; `bis` : la Frist ; `sonst` : ce qui attend derrière ;
+ *  une étape de la paie se compte, son titre ne se dit pas ici. */
+const istLohn = (s) => s.funktion === "personal_lohn" || L(s.profile).includes("lohn");
+export function antwortenVon(p, i, ohneJa) {
+  const nach = p.schritte.slice(i + 1).filter((s) => !["erledigt", "storniert"].includes(s.stand)), n = nach[0], w = n ? wer(n) : null, wo = n && !istLohn(n) ? `: ${ablaufName(n.titel)}${w ? ` (${w})` : ""}` : "";
+  const grund = p.motive.find((m) => m.text !== p.frist.text);
+  const gibt = p.schritt.stand === "wartet" && i > 0 && !p.lohn && grund ? /^Schritt \S+ ist fertig\. (.+) muss an /.exec(grund.text) : null, vor = p.schritte[i - 1];
+  return {
+    warum: gibt ? `${istLohn(vor) ? "Der Schritt davor" : `„${ablaufName(vor.titel)}“`} ist ${vor.erledigt ? `seit ${de(vor.erledigt)} ` : ""}fertig, aber nicht weitergegeben. Dran: ${gibt[1]}.` : p.schritt.stand === "blockiert" && p.blockGrund && !p.lohn ? satz(`Blockiert: ${p.blockGrund}`) : grund ? satz(grund.text) : ohneJa ? "Das Ja für diesen Schritt fehlt." : null,
+    bis: p.frist.tag || p.frist.text !== "Ohne Frist" ? p.frist.text : "keine Frist eingetragen",
+    sonst: !n ? "Der Ablauf bleibt offen, es ist der letzte Schritt." : nach.length === 1 ? `1 Schritt wartet${wo}.` : `${nach.length} Schritte warten${wo ? `, zuerst${wo}` : ""}.`,
+    woher: woherVon(p, i),
+  };
+}
+
 function eintrag(p, kontext, heute, drole, hand) {
   const i = p.schritt.position - 1, schritte = p.schritte.map((s, k) => ({ nr: s.nr, titel: ablaufName(s.titel), wer: wer(s),
     stand: s.stand === "erledigt" ? "fertig" : k === i ? "jetzt" : s.stand === "storniert" ? "storniert" : "offen", fertigAm: s.stand === "erledigt" ? de(s.erledigt) : null, frist: de(s.frist) }));
@@ -92,20 +100,18 @@ function eintrag(p, kontext, heute, drole, hand) {
     wartet: p.schritt.stand === "wartet", stand: p.schritt.stand, kette: !!p.kettenCode, hand: p.kettenCode && !p.lohn ? { id: p.id, schritt: (p.schritte[i] || {}).code || "", recht: hand ? hand(p.kettenCode, p.schritte[i], p.schritt.stand) : false, nein: !!(hand && hand.nein && begonnen) } : null, ohneJa, wartetJa: ohneJa || (!!p.kettenCode && p.schritt.stand === "zu_genehmigen"), lohn: !!p.lohn, funktion: p.schritt.funktion, profile: p.schritt.profile, fertig: schritte.filter((s) => s.stand === "fertig").length, schritte, danach: katalog ? katalog.folgt.map((x) => katalogLesbar(katalogHeute()).je.get(x)).filter((a) => a && !a.lohn).map((a) => ({ id: a.id, name: a.name })) : [],
   };
   e.katalogId = p.heute && p.heute.id ? p.heute.id : null; e.fristTag = p.frist.tag || null;
-  e.fristText = p.frist.tag || p.frist.text !== "Ohne Frist" ? p.frist.text : null;   // la carte la montre si la cause ne la dit pas déjà
-  e.folge = folgeVon(schritte, i, e.danach, e.lohn); e.woher = woherVon(p, i); e.dahinter = schritte.slice(i + 1).filter((s) => s.stand === "offen").length;
-  // fini mais pas relayé : la cause nomme le travail, pas des numéros ni deux fois la même équipe
-  const gibt = e.wartet && i > 0 && !e.lohn ? /^Schritt \S+ ist fertig\. (.+) muss an /.exec(p.motive[0] ? p.motive[0].text : "") : null;
-  if (gibt) e.haengt = [`„${schritte[i - 1].titel}“ ist ${p.schritte[i - 1].erledigt ? `seit ${de(p.schritte[i - 1].erledigt)} ` : ""}fertig, aber nicht weitergegeben. Dran: ${gibt[1]}.`, ...e.haengt.slice(1)];
+  e.dahinter = schritte.slice(i + 1).filter((s) => s.stand === "offen").length;
   // la raison écrite par la personne qui a bloqué : le texte de la tâche, déjà ouvert à la Leitung dans « Alle Aufgaben » ; jamais pour une étape de la paie
   if (p.blockGrund && e.stand === "blockiert" && !e.lohn) e.haengt = [satz(`Blockiert: ${p.blockGrund}`), ...e.haengt.slice(1)];
-  return { ...e, geste: e.beiMir || e.zustand !== "gruen" || (ohneJa && e.hand && e.hand.recht) ? gesteFuer(e, drole, !!hand) : null };
+  const antworten = antwortenVon(p, i, ohneJa);
+  if (e.wartet && antworten.warum) e.haengt = [antworten.warum, ...e.haengt.slice(1)];   // le détail dit la même cause que la carte
+  return { ...e, antworten, geste: e.beiMir || e.zustand !== "gruen" || (ohneJa && e.hand && e.hand.recht) ? gesteFuer(e, drole, !!hand) : null };
 }
 
 /** @param hand (kettenCode, schritt, stand) → ce profil peut-il donner son oui à ce pas ? (handRecht.js) ; null : pas de oui d'ici.
  *  → { gelesen, zahl, eintraege, haengt, laeuft, beiMir, nichtGelesen } ; `gelesen` faux : aucun nombre (null), jamais 0. */
 export function ablaeufeSicht(quellen, { heute, profil = null, darf = false, hand = null } = {}) {
-  const A = ablaeufeLesen(quellen || {}, null, { heute, profil, freitext: darf });
+  const A = ablaeufeLesen(quellen || {}, null, { heute, profil, freitext: darf, jaHaengt: true });
   const kontext = new Map(L(quellen && quellen.dossiers && quellen.dossiers.ketten).map((e) => [String(e.kette.id), anlassText(e.kette)]));
   for (const k of L(quellen && quellen.kettenDossiers)) kontext.set(String(k.id), String((k.kontext && k.kontext.baustelle) || ""));
   // seulement ce que CETTE lecture devait rendre ; la Besetzung, lue après, manque sans rien fausser et se dit au détail

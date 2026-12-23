@@ -142,8 +142,10 @@ const PRIMITIVE = /^src\/(lib\/storage\.js|supabase\.js)$/;
  *  C2-ROUGES-URGENT (21.12, note C2-KONZEPT) : src/modules/v2/pilot/passage1220.js — la validation du PASSAGE du pilote V2
  *  (« Freigabe je Rolle », clé concept:v2_pilot_passage_1220 livrée AUS) : chaque rôle pose SA case de passage vers V2
  *  (profil fixé par le point, PUNKT_PROFIL, garanti par RLS). C'est une porte du pilote, pas un pas d'Ablauf métier :
- *  scannée, elle donnait un Ablauf « Passage1220 » de profil null. */
-const KEIN_ABLAUF = /^src\/modules\/v2\/(anschluss\/SignalMarken\.jsx|pilot\/passage1220\.js)$/;
+ *  scannée, elle donnait un Ablauf « Passage1220 » de profil null.
+ *  C2 22.12 : src/modules/v2/ansicht/pilot/losStand1222.jsx — même nature : la direction pose le Stand d'un Los L0–L7 de la V2
+ *  (concept 17.4, table v2_los_stand, clé planspiel:konzept_auftrag_daten_1222 livrée AUS). Une porte du pilote, pas un pas métier. */
+const KEIN_ABLAUF = /^src\/modules\/v2\/(anschluss\/SignalMarken\.jsx|pilot\/passage1220\.js|ansicht\/pilot\/losStand1222\.jsx)$/;
 /** Écrans réservés à l'Administrator par DISPO_ALLOW (« diagnose » exclusif master) ou montés seulement dans son menu. */
 const NUR_MASTER = /^src\/modules\/(diagnose|rechte|zwillingRegler\/verhalten)\/|^src\/legacy\/App\.jsx:18487$/;
 /** Écrans de session (connexion, démarrage) : chaque compte, pour lui-même. */

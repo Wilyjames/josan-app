@@ -13,14 +13,17 @@ import { medizinProfilSetzen } from "../../verwaltung/medizinUrteil.js";
 import { dauerlaufNeu } from "../../planspielFassung/direkt/dauerlauf.js";
 import { kontextNeu } from "../../planspielFassung/direkt/kontext.js";
 import { leihen } from "../../planspielFassung/host/leihe.js";
+import { istLeitung } from "../../planspiel1215/host/plan1222/profile/quellen1222.js";
 import { teileLaden } from "./faelle.js";
-import { oeffnungsFenster, vorherHolen, VORHER_WORKER } from "./oeffnungsFenster.js";
+import { oeffnungsFenster, vorherHolen, VORHER_LEITUNG, VORHER_WORKER } from "./oeffnungsFenster.js";
+import { wocheFertig } from "../entscheidung/woche.js";
 import { HAEUSER, TAKT } from "./umfang.js";
 
 /** Une copie peut partir ? Un Proxy ou une fonction ne traverse pas : alors ce que JSON en garde. */
 const klar = (x) => { try { return structuredClone(x); } catch { return JSON.parse(JSON.stringify(x)); } };
 
-export async function motorStarten({ profil, karte, akteur, geliehen, senden }) {
+/** Ce que tout calcul de l'app demande dans le Worker : clés, personne, prêt, droits, sonnettes. */
+function einrichten({ profil, karte, akteur, geliehen, senden }) {
   const leihe = (l) => leihen(l, { client: queryClient, speicher: localStorage }), schicken = (x) => { try { senden(x); } catch { senden(klar(x)); } };
   // le profil de la session, comme la racine de l'app (useRechteStand) : sans lui, ce que le serveur a retiré du dossier passerait pour « en ordre »
   karteSetzen(karte); setVerlaufAkteur(akteur); medizinProfilSetzen(profil); leihe(geliehen);
@@ -29,22 +32,33 @@ export async function motorStarten({ profil, karte, akteur, geliehen, senden }) 
   // le Worker a son propre client, qui n'écrit jamais dans le magasin : la lecture unique de l'ouverture (S5) s'ouvre ici aussi, 20 s, et oublie à chaque sonnette
   oeffnungsFenster(supabase, { schreibtNie: true });
   const rechte = () => rechteLaden(supabase).catch((e) => console.warn("[zwilling-neu] Worker: Rechte nicht gelesen", e)); let rechteDa = rechte();
-  const { teile } = await teileLaden(); let gezeigt = false;
+  return {
+    schicken, da: () => rechteDa, kontext: (alt) => { frischEreignis(null); return kontextNeu({ sb: supabase, profil, alt }); }, karte: karteSetzen, leihe,
+    /** Des tables ont changé : les mémoires de lecture et les droits d'abord. */
+    async gehoert(tabellen) {
+      for (const n of tabellen) if (n.startsWith("app_state#")) for (const f of [...hoerer]) { try { f({ key: n.slice(10) }); } catch (e) { console.error(e); } }
+      if (tabellen.includes("role_permissions")) rechteDa = rechte(); await rechteDa;
+    },
+  };
+}
+
+export async function motorStarten({ profil, karte, akteur, geliehen, senden }) {
+  const E = einrichten({ profil, karte, akteur, geliehen, senden }), { schicken } = E;
+  const { teile } = await teileLaden(); let gezeigt = false, neben = null;
   const D = dauerlaufNeu({
-    teile, ...TAKT, kontext: (alt) => { frischEreignis(null); if (!alt) vorherHolen(window.storage, VORHER_WORKER); return Object.assign(kontextNeu({ sb: supabase, profil, alt }), { erst: HAEUSER }); },
-    stueck: (x) => { if (!gezeigt && x.werte && x.werte.AS) schicken({ art: "stueck", stand: x.werte.AS.appStand(), gelesen: x.gelesen }); },
+    teile, ...TAKT, kontext: (alt) => { if (!alt) vorherHolen(window.storage, istLeitung(profil) ? VORHER_LEITUNG : VORHER_WORKER); return Object.assign(E.kontext(alt), { erst: HAEUSER }); },
+    stueck: async (x) => { if (gezeigt || !x.werte || !x.werte.AS) return; const stand = x.werte.AS.appStand(), woche = await wocheFertig(stand, x.gelesen); if (!gezeigt) schicken({ art: "stueck", stand, woche, gelesen: x.gelesen }); },
     fertig: (r) => { const w = r.K ? r.K.werte : new Map(), F = w.get("FAELLE") || null, d = w.get("DRAN") || null; gezeigt = gezeigt || !!(F && d); schicken({ art: "fertig", FAELLE: F, DRAN: d, jetzt: r.K ? r.K.jetzt : null, nichtGelesen: r.nichtGelesen || [] }); },
   });
   senden({ art: "tabellen", t: [...new Set(teile.flatMap((t) => t.tabellen))] });
   return {
     async nachricht(d) {
-      if (d.art === "karte") return karteSetzen(d.karte);
-      if (d.art === "geliehen") return leihe(d.geliehen);
-      if (d.art === "los") { gezeigt = gezeigt || !!d.schon; await rechteDa; return D.start(); }
-      if (d.art === "geaendert") {
-        for (const n of d.tabellen) if (n.startsWith("app_state#")) for (const f of [...hoerer]) { try { f({ key: n.slice(10) }); } catch (e) { console.error(e); } }
-        if (d.tabellen.includes("role_permissions")) rechteDa = rechte(); await rechteDa; return D.geaendert(d.tabellen);
-      }
+      if (d.art === "karte") return E.karte(d.karte);
+      if (d.art === "geliehen") return E.leihe(d.geliehen);
+      if (d.art === "los") { gezeigt = gezeigt || !!d.schon; await E.da(); return D.start(); }
+      if (d.art === "geaendert") { await E.gehoert(d.tabellen); return D.geaendert(d.tabellen); }
+      // les calculs que l'écran Entscheidungen demande après la liste : même Worker, même mémoire, mêmes droits
+      if (d.gruppe) return (await (neben ||= import("../entscheidung/rechner.js").then((m) => m.gruppenNeu({ E, senden })))).nachricht(d);
       return undefined;
     },
   };
