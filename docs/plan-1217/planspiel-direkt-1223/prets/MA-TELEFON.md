@@ -2,7 +2,7 @@
 
 **PRÊT, lot 1 : `ae38097d9ff`** (branche `c4/app-ma-1223`, base h96 `3ad4ba9ac80`). Il remplace 5c601213adc, b115844bd9d, f37676075ce et 80fd2c74d67 : ne poser aucun de ceux-là.
 **PRÊT, lot 2 : `35d546617b4`** (même branche, contient le lot 1).
-Le lot 3 suit, tests en cours : ne pas le prendre avant son sha ici.
+**PRÊT, lot 3 : `0f9794ffafb`** (même branche, contient les lots 1 et 2). C'est le seul sha à prendre.
 
 **Migration à poser avec l'app** : `20261223560000_ma_status_nachmelden_1223.sql` (retour : `_inverse.sql`). Elle ajoute une fonction qui reçoit « vor Ort / Feierabend » faits sans réseau, avec l'heure du geste, et une colonne. Sans elle, rien ne se perd : ces gestes attendent dans le téléphone.
 
@@ -17,6 +17,11 @@ Le lot 3 suit, tests en cours : ne pas le prendre avant son sha ici.
 - Fil Disposition : un message tapé pendant que le précédent part encore n'est plus effacé. Sans clé.
 - Antrag déjà décidé par un autre poste : la liste se relit seule. Sans clé.
 - Tests : 430, 131 puis 416 fichiers ; le dernier passage, sur 35d546617b4, 3 085 verts et 1 dépassement de temps (`tutorial-moteur-monde-chapitres`, vert avec plus de temps). Pas joué : la suite entière, l'installation sur un vrai iPhone et un vrai Android.
+
+**Lot 3**, aucune migration :
+- Deux postes changent la même chose : le second lit que c'est déjà fait, et son écran se relit seul en 3 à 4 s. Avant, il restait ancien et demandait de « neu laden », sans bouton. Clé `fix:ueberholt_neu_lesen_1223` éteinte, Empfehlung: an.
+- Joué à deux postes : Wochenplan, Antrag, Leistungsnachweis, Fahrzeug. Aucune saisie perdue, aucune décision écrasée.
+- Tests : 827 fichiers demandés, 756 joués, sur 79637f60b28 : 9 764 verts, 1 rouge (`k713-1215` : `modell.js` a 54 lignes au lieu de 53, déjà ainsi sur la base). Le dernier commit change seulement une phrase ; rejoués ensuite : son test (4 verts) et l'écran.
 
 **Ce qui change sans réseau** (lot 1)
 - Une saisie n'est plus refusée au retour, même sur un écran jamais ouvert avant. Trois étaient perdues : photo du LN, « Schaden melden », message à « Alle Mitarbeiter ».
