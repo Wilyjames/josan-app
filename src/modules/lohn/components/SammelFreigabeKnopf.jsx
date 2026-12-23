@@ -24,7 +24,7 @@ export default function SammelFreigabeKnopf({ monat, zeilen = [], sd = null, loh
   // `gesperrt(A)` : la même lecture que le jeton 🔒 de la ligne (Dokumente,
   // Klärung, taux manquant) ; `monatZu` : le mois clos ne propose aucune Freigabe.
   // La porte (`sammelPruefen`) reste le juge au clic ; ceci n'est que le compte honnête.
-  gesperrt = null, monatZu = false }) {
+  gesperrt = null, monatZu = false, vorher = null }) {
   const [laeuft, setLaeuft] = useState(false);
   if (!darf || monatZu) return null;
   const kandidaten = (zeilen || []).filter((A) => !(gesperrt && gesperrt(A)))
@@ -34,7 +34,7 @@ export default function SammelFreigabeKnopf({ monat, zeilen = [], sd = null, loh
   if (kandidaten.length < 2) return null;
   const los = async () => {
     setLaeuft(true);
-    try {
+    try { if (vorher && !(await vorher())) return;   // A5 (23.12) : le plan du mois n'est pas lu, ou une semaine d'avant manque
       const plan = await lohnSammelRepository.sammelPruefen({ monat, kandidaten, stammdaten: sd, lohnRes });
       if (plan.monatZu) { toast && toast(plan.monatZu, "err"); return; }
       if (!plan.frei.length) {
