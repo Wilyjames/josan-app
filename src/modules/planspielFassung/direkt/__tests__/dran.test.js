@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { dranBauen, dranFuerFall, hand, uebergaben, vertretungHeute } from '../dran.js'
+import { dranSeite } from '../dranSeite.js'
 import { teil } from '../teile/dran.js'
 import { teilFehler } from '../lauf.js'
 const T = (id, rolle, status, mehr = {}) => ({ id, besitzerRolle: rolle, status, titel: 'Tun ' + id, createdAt: '2026-03-02T07:00:00Z', ...mehr })
@@ -42,6 +43,11 @@ describe('planspielFassung · direkt · wer ist dran (K5)', () => {
     const m = { matrix: ['fuhrpark', 'material', 'qm'].map((p) => ({ profil: p, abwesend: null, vertretung: 'chefin' })) }, mz = { vertretung: { ich_vertrete: [{ profil: 'fuhrpark', durch: 'material' }], mich_vertreten: [{ profil: 'material', durch: 'fuhrpark', heute: false }] } }
     const d = bau({ regler: m, meinZwilling: mz, profil: 'material', aufgaben: [T('a', 'fuhrpark', 'offen'), T('b', 'material', 'offen'), T('c', 'qm', 'offen')] })
     expect(d.vorgaenge.map((x) => [x.dran, x.offen])).toEqual([['material', null], ['material', null], ['qm', 'Abwesenheit für dieses Profil nicht sichtbar']]); expect(d.verdeckt).toEqual(['qm']); expect(dranFuerFall({ zustaendig: 'qm' }, d).offen).toMatch(/nicht sichtbar/)
+  })
+  it('für die Seite: jeder Fall mit seinem Profil, jede Übergabe mit ihrem Fall; nicht gelesen heißt null', () => {
+    const vor = bau({ ketten: [ablauf(['offen'])] }), d = bau({ ketten: [ablauf(['erledigt', 'offen'])], gelesen: '2026-03-04T08:00:00.000Z' }), s = dranSeite({ faelle: [{ id: 'f1', zustaendig: 'fuhrpark', ablauf: { vorgang: 'k1' } }, { id: 'f2', zustaendig: 'qm' }], dran: { ...d, hand: uebergaben(vor, d) } })
+    expect(s.f).toEqual({ f1: { profil: 'material', fuer: null, gemessen: true }, f2: { profil: 'qm', fuer: null, gemessen: false } }); expect(s.h).toEqual([{ id: 'k1', art: 'weiter', von: 'fuhrpark', nach: 'material', titel: 'Schritt 2', fall: 'f1' }]); expect(s.um).toBe('2026-03-04T08:00:00.000Z')
+    expect(dranSeite({ faelle: [], dran: bau({ regler: null }) })).toBe(null); expect(dranSeite({})).toBe(null)
   })
   it('hat die Form eines Teils', () => { expect(teilFehler(teil)).toEqual([]) })
 })

@@ -48,7 +48,7 @@ try {
   /** Un geste ailleurs, puis la cloche du temps réel : combien de temps jusqu'à la nouvelle main chez celle qui regarde ? */
   const geste = async (n, tun, tabellen, soll) => {
     const vor = DRAN, neu = new Promise((r) => { warte = r; }), r = await tun(), t0 = Date.now(); chef.tu(() => d.geaendert(tabellen)); const s = await Promise.race([neu, new Promise((x) => setTimeout(() => x(null), 20000))]); warte = null;
-    if (!s) return ok(n, false, "pas de nouvelle lecture"); const ms = Date.now() - t0; DRAN = s.K.werte.get("DRAN") || null; const u = uebergaben(vor, DRAN); ok(n, soll(u, DRAN, r) && ms < 5000, `${ms} ms · ${u.map((x) => `${x.art} ${x.von || "—"}→${x.nach || "—"}`).join(", ") || "aucune remise"}${r && (r.refus || r.fehler) ? " · geste : " + JSON.stringify(r).slice(0, 200) : ""}`); return s;
+    if (!s) return ok(n, false, "pas de nouvelle lecture"); const ms = Date.now() - t0; DRAN = s.K.werte.get("DRAN") || null; const u = uebergaben(vor, DRAN); ok(n, soll(u, DRAN, r) && ms < 5000 && (!DRAN || !vor || JSON.stringify(DRAN.hand) === JSON.stringify(u)), `${ms} ms · ${u.map((x) => `${x.art} ${x.von || "—"}→${x.nach || "—"}`).join(", ") || "aucune remise"}${r && (r.refus || r.fehler) ? " · geste : " + JSON.stringify(r).slice(0, 200) : ""}`); return s;
   };
   const KO = ["app_state#state:koordination", "app_state#state:ketten"];
   // 1. le porteur d'une étape la finit et la passe, par le geste de l'app
