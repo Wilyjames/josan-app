@@ -1,0 +1,107 @@
+/* F-ZEIT · Audit vom 23.12. · Motoren 6, 7, 8, 9: Register der Vorhersagen, Verlauf in der Kopie, Kosten gegen Ist, Gedächtnis auf Dauer, Alter der Kopie */
+
+/* ---- die drei Arten eines Eintrags: ein Wort, eine Farbe, eine Linie ---- */
+.zart{display:inline-block;font-style:normal;font-size:10.500px;font-weight:650;letter-spacing:.01em;border-radius:5px;padding:1px 6px;margin-right:5px;line-height:1.5;white-space:nowrap;vertical-align:1px}
+.zart.a-fest{color:var(--gelb);border:1px solid color-mix(in srgb,var(--gelb) 55%,transparent);background:color-mix(in srgb,var(--gelb) 13%,transparent)}
+.zart.a-rueck{color:var(--blau);border:1px solid color-mix(in srgb,var(--blau) 55%,transparent);background:color-mix(in srgb,var(--blau) 12%,transparent)}
+.zart.a-heute{color:var(--gelb);border:1px dotted var(--gelb);background:transparent}
+
+/* ---- Kopf: Vergleiche je Frist ---- */
+.zkopfK .kz small span{display:block;color:#7f97aa;font-size:10.500px;margin-top:1px}
+
+/* ---- Wahl der Frist mit der Zahl der Vergleiche ---- */
+.fragen.zrf button{gap:2px;padding:8px 4px;font-size:12.500px}
+.fragen.zrf button small{font-size:10.500px;font-weight:500;color:#8fa5b6}
+.fragen.zrf .an small{color:inherit;opacity:.85}
+
+/* ---- eine Zeile des Registers: links die Zahl der Vergleiche, rechts was verglichen wurde ---- */
+.zregl{display:grid;gap:7px;margin-top:10px}
+.zreg{display:grid;grid-template-columns:64px minmax(0,1fr);gap:11px;align-items:start;border:1px solid #2a4255;border-left:3px solid var(--blau);border-radius:9px;padding:9px 11px 9px 9px;background:#0b1a2a}
+.zreg.a-fest{border-left-color:var(--gelb)}
+.zreg.a-kost{border-left-color:var(--lila)}
+.zreg.null{border-left-style:dashed;background:#0a1622}
+.zreg-n{text-align:center;padding-top:1px}
+.zreg-n b{display:block;font-size:21px;font-weight:640;line-height:1.1;color:#eef7ff}
+.zreg.null .zreg-n b{color:#8fa5b6}
+.zreg-n small{display:block;font-size:10.500px;color:#8fa5b6;margin-top:2px}
+.zreg-t>b{display:block;font-size:13px;font-weight:600;line-height:1.35}
+.zreg-t>span{display:block;margin-top:3px;font-size:12.500px;line-height:1.45;color:#c9d8e4}
+.zreg-t>span b{color:#eef7ff;font-weight:620}
+.zreg-t>small{display:block;margin-top:4px;font-size:11px;line-height:1.4;color:#7f97aa}
+
+/* ---- was die Regel heute ansagt ---- */
+.zheutel{display:grid;gap:6px;margin:8px 0 6px}
+.zheute{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;align-items:baseline;border:1px dotted color-mix(in srgb,var(--gelb) 60%,transparent);border-radius:9px;padding:7px 10px;background:#0b1a2a;min-width:0}
+.zheute span{font-size:12.500px;color:#dbe8f2}
+.zheute b{font-size:14.500px;font-weight:640;white-space:nowrap}
+.zheute small{grid-column:1/-1;font-size:11px;line-height:1.35;color:#7f97aa;margin-top:2px}
+.zregB>.mini{margin-top:4px;padding-left:0;text-align:left}
+
+/* ---- Verlauf in der Kopie ---- */
+.zmassl{display:grid;gap:6px;margin-top:9px}
+.zmass{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:baseline;border:1px solid #223749;border-radius:9px;padding:8px 11px;background:#0b1a2a}
+.zmass>b{font-size:13px;font-weight:600}
+.zmass .zm-z{font-size:11.500px;color:#dbe8f2;white-space:nowrap;text-align:right}
+.zmass .zm-n{grid-column:1/-1;font-size:12px;color:var(--blau)}
+.zmass>small{grid-column:1/-1;font-size:11.500px;line-height:1.42;color:#8fa5b6}
+
+/* ---- Register im Fenster ---- */
+.zregtab td{vertical-align:top;white-space:nowrap}
+.zregtab td small{color:#7f97aa;font-size:10.500px}
+.zregtab tr[data-stand="offen"] td,.zregtab tr[data-stand="luecke"] td{color:#a9bdcc}
+.zregtab tr[data-art="heute"] td:first-child{border-left:2px dotted var(--gelb)}
+.zregtab tr[data-art="fest"] td:first-child{border-left:2px solid var(--gelb)}
+.zregtab tr[data-art="rueck"] td:first-child{border-left:2px solid var(--blau)}
+
+/* ---- Liste für die Entwicklung ---- */
+.log.zmuss{grid-template-columns:18px 14px 1fr}
+.log.zmuss time{color:var(--blau)}
+
+/* ---- Telefon ---- */
+@media(max-width:700px){
+  .zreg{grid-template-columns:52px minmax(0,1fr);gap:9px;padding:8px 9px 8px 7px}
+  .zreg-n b{font-size:19px}
+}
+
+/* ---- Gedächtnis auf Dauer ---- */
+.breit .tab.ged-dt{min-width:0}
+.ged-dt td,.ged-dt th{padding:6px 4px;font-size:12px;border-bottom:1px solid #223749}
+.ged-dt th{font-weight:580;color:var(--soft);line-height:1.25;vertical-align:bottom}
+.ged-dt tfoot td{font-weight:640;color:#eef7ff;border-top:1px solid #3a556b;border-bottom:0}
+.ged-dt tr.ged-lauf td{color:#8fa5b6}
+.ged-dt td small{font-size:10.500px;color:#7f97aa}
+.ged-bed{display:inline-block}
+.ged-bed small{color:#9fb6c7}
+.breit .tab.zregtab{min-width:640px}
+.zregtab td,.zregtab th{padding:7px 6px;font-size:12px}
+
+/* ---- Autopilot: Alter der Kopie, Wiederaufnahme, Spur der Freigabe, Bindung ---- */
+.ap-weiter{margin-top:10px;border:1px solid color-mix(in srgb,var(--rot) 45%,#2a4255);border-radius:10px;padding:9px 11px;background:#0b1a2a}
+.ap-weiter>b{display:block;font-size:12.500px;font-weight:620;margin-bottom:2px}
+.ap-bed{display:grid;grid-template-columns:20px minmax(0,1fr);gap:8px;align-items:start;padding-top:7px}
+.ap-bed i{color:var(--t);display:grid;place-items:center;margin-top:1px}
+.ap-bed i .ico{width:15px;height:15px}
+.ap-bed b{display:block;font-size:12.500px;font-weight:600;color:var(--t)}
+.ap-bed small{display:block;font-size:11.500px;line-height:1.4;color:#a9bdcc;margin-top:1px}
+.ap-spur{margin-top:10px;border:1px solid color-mix(in srgb,var(--mint) 40%,#2a4255);border-radius:10px;padding:8px 11px;background:#0b1a2a}
+.ap-spur b{display:block;font-size:11.500px;font-weight:600;color:var(--mint)}
+.ap-spur span{display:block;font-size:13px;font-weight:600;margin-top:1px}
+.ap-spur small{display:block;font-size:11.500px;line-height:1.4;color:#a9bdcc;margin-top:2px}
+.hinw.ap-mensch{margin-top:10px}
+.ap-mensch2{border-left:3px solid var(--soft);padding-left:9px}
+.kleinp.ap-bind{display:flex;gap:6px;align-items:flex-start;color:#c9d8e4}
+.kleinp.ap-bind .ico{width:13px;height:13px;flex:none;margin-top:2px;color:var(--soft)}
+
+/* ---- Wissen von damals: Probe der Regel (kein Vergleich) ---- */
+.zart.a-probe{background:transparent;border:1px dashed color-mix(in srgb,var(--soft) 70%,transparent);color:#b9c9d6}
+.zprobeT{display:block;margin-top:6px;padding:6px 8px;border-left:2px dashed color-mix(in srgb,var(--soft) 70%,transparent);background:#0a1826;border-radius:0 8px 8px 0;font-size:11.500px;line-height:1.45;color:#a9bdcc}
+.zprobeT b{color:#d7e3ec;font-weight:600}
+.zregtab tr[data-art="probe"] td{color:#a9bdcc}
+.zregtab .zbel{color:#93a9ba}
+.zregtab tr[data-art="rueck"] .zbel{color:var(--mint)}
+/* Register: die letzte Spalte (Grundlage) darf umbrechen, damit sie auf einem breiten Bildschirm ganz zu sehen ist */
+.zregtab td:last-child,.zregtab th:last-child{white-space:normal;text-align:left;min-width:170px;max-width:250px;padding-left:12px}
+.zregtab td:last-child small{display:block;line-height:1.35;margin-top:2px}
+.breit .tab.zregtab{min-width:780px}
+/* das Fenster des Registers ist breiter als die anderen, damit die Tabelle auf einem breiten Bildschirm ohne Schieben zu lesen ist (sonst: schieben) */
+#fenster:has(.zregtab){max-width:min(1060px,94vw);width:min(1060px,94vw)}

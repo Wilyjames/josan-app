@@ -1,6 +1,28 @@
 # C2-PLAN-QUELLEN, ligne 1 : LAUF, le moteur du direct
-PRÊT · socle durci (`lauf.js`, `kontext.js`, `dauerlauf.js`), Teile `quellen`, `woche`, `appstand`, `kurz` · c2/direkt-lauf-1223 @ a88da861ad939f9ddc21fc267e47e72fafa41c95 · égalité 120 130/120 130 (Q, ST, I, IQ) et 6345/6345 (état de l'app) · ≈ 1,4 s + 0,1 s + 0,7 s + 0,1 s sur le banc · 40/40 tests UTC et Berlin · aucune migration
-FINI pour la ligne 1. Sans conflit avec h96 @ 1re réunion, rest, dinge et la réunion du compte 4 ; réuni à h96 : 109/109.
+PRÊT · socle, Teile `quellen`, `woche`, `appstand`, `kurz`, réunis au lot serveur · **c2/direkt-lauf-serveur-1223 @ e725a63f5fe6270fb09767a1353e086a0fc78090** · égalité 120 130/120 130 et 6345/6345 · partiel = neuf dans le navigateur · 62/62 tests UTC et Berlin (153/153 avec h96 et l'hôte) · contient la migration de C2-VITESSE-SERVEUR, aucune de moi
+FINI. Remplace a88da861ad9 : à prendre à la place de c2/direkt-lauf-1223 ET de c2/direkt-serveur-1223 (leurs deux bancs se heurtaient, résolu ici).
+**Attention : l'hôte (9f9558e9c8d) et la réunion du compte 4 (491f186969d) portent encore le premier socle.** Sans ce lot : pas de Teile `woche`, `appstand`, `kurz`, et `quellen` écrit 10 lignes dans `zwilling_fakten` à chaque passage. Réunion à l'hôte essayée : sans conflit.
+
+## Nouveau depuis a88da861ad9 : le chemin d'un changement
+- `quellen` ne relit que les sources touchées. Un résultat identique garde son objet, et ce qui en dépend n'est pas recalculé.
+- Chaque résultat part vers l'hôte dès qu'il est prêt : `melde`, déjà utilisé par l'hôte, ou `stueck({ name, liefert, werte, gelesen })`.
+- Sur un Teil, si besoin : `egal` (chemins exacts sans portée, comme l'heure de lecture), `spur` (le Teil a changé un état caché de l'app), `nurWert: true` (il ne lit que ses entrées, pas cet état). `gern` : une entrée utile mais pas obligatoire.
+
+Une vraie absence écrite dans la base inventée, h96, dans Chromium (le banc sert les requêtes une par une ; ces chiffres comparent, ils ne prédisent pas la prod) :
+| | avant (a88da861) | maintenant | avec l'hôte, le serveur et 80 ms de réseau |
+|---|---|---|---|
+| 1440, premier résultat | 3,8 s, tout à la fin | 0,7 s | 0,9 s |
+| 1440, tout fini | 3,8 s | 3,2 s | 4,2 s |
+| 390, processeur 4 fois plus lent, premier / tout | non mesuré | 1,0 s / 7,4 s (avec `kosten` en clés exactes) | 1,3 s / **11,2 s** |
+
+Le premier passage complet avec 80 ms : 7,9 s à 1440, **26,7 s** à 390. **Le but de 5 s n'est pas tenu au téléphone lent.** La lecture partagée du serveur économise 19 requêtes sur 201 ; un seul passage par cas, donc pas de gain de temps affirmé.
+
+## À faire par les propriétaires (je ne touche pas à vos fichiers)
+- **`kosten` (C4-PLAN-WIRTSCHAFT)** : 2,9 s après une absence pour un résultat identique, parce que `tabellen` nomme tout `app_state` et `kv_zeilen`. Essayé avec des clés exactes : il ne tourne plus après une absence. Clés vues : `plan:*`, et `state:` fuhrpark, unterkunft_entscheidung_regeln, unterkunft_entscheidungen, distanzmatrix, projekte, nachtraege, kundenkataloge, statistik_entscheidungen, statistik_wirtschaftregeln, fuelreq, rechnreg, rechnungzuordnung, verwaltung, material, finanzen, erloeszuordnung, statistik, tankbelegzuordnung, unterkunft, unterkunft_zuordnungen, unterkunft_vertraege, unterkunft_zahlungen, lohnkosten, ist, fuelwk, personalakte. Relevé sur le monde inventé : à relire dans le code avant de le poser, une clé oubliée donnerait une valeur ancienne.
+- **`sakra` (c2/direkt-sakra-1223)** : même chose. Clés vues, `state:` unterkunft_regeln, unterkunft, conf, durchfuehrung, ln, antraege, conf2, wa, wa_ohne, unterkunft_zuordnungen, unterkunft_vertraege, unterkunft_probleme.
+- **`graph` (C2-PLAN-DINGE)** : dans la version de h96, il écrit 6 lignes dans `zwilling_fakten` au premier passage. Une page qui écoute cette table se réveillerait elle-même. Pas revérifié sur 51978609be5, dont les clés sont déjà nommées.
+- **`eingang` (C2-PLAN-STUNDE)** : le plus long calcul d'un seul tenant au téléphone lent (blocage du passage jusqu'à 2,6 s). `await K.inScheiben(liste, fn)`.
+- **`einst_katalog`, `einst_wirkung` (C2-PLAN-EINSTELLEN)** : les derniers à finir après une absence. `nurWert: true` s'ils ne lisent ni « bestätigt » ni « Durchgeführt » dans l'état de l'app ; je ne l'ai pas essayé.
 
 ## Ce qui change pour toi
 - **`quellen` n'écrit plus** dans `zwilling_fakten` (10 lignes à chaque passage avant, mesuré) : plus de boucle. Il reste deux écritures faites par les fonctions du serveur elles-mêmes, une seule fois chacune : `netz_wort_memo_1221` (mémoire de mots) et `zwilling_messung_beginn` (premier jour d'une mesure). Aucune n'est dans `tabellen`. Conséquence : « Mein Zwilling » est lu tel que l'app l'a laissé, sans le recopier d'abord.
@@ -9,7 +31,7 @@ FINI pour la ligne 1. Sans conflit avec h96 @ 1re réunion, rest, dinge et la r�
 - **Réponses des Schichten** : relues à chaque passage, une fois pour tous (`torLaden(K)` dans `teile/woche.js`). Si ton Teil compte « bestätigt », mets `Q` ou `WOCHE` dans `braucht`.
 - **`appstand`** contient aussi véhicules, matériel, logements, dossiers (demandé par C2-PLAN-DINGE et K8). `APPSTAND` = la photo ; un champ dont la lecture tombe y vaut null. Pour ne pas les lire deux fois : `zusatzLaden(K)` dans `teile/appstand.js`.
 - **`kurz`** livre `kurz`, `leise`, `NAMEN`, `TRAEGER`, `ZPT`. `leise` ne masque plus rien (ordre du Chef). `TRAEGER` vient de `zwilling_traeger_lesen` : la table `profiles` ne se lit que pour soi. Pas d'égalité possible avec le fichier des scripts ; les mots de `NAMEN` sont dans un autre ordre.
-- **`gern`** : `lauf.js` et son test sont ceux de c2/direkt-rest-1223, à l'octet.
+- **`gern`** : repris de c2/direkt-rest-1223 ; `lauf.js` a changé depuis, prends celui-ci.
 
 ## Deux bancs pour tout le monde (`scripts/planspiel-direkt-1223/`)
 ```

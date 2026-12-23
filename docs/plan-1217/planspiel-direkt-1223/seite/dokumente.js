@@ -1,6 +1,6 @@
 /* ---------- Dokumente in der Stadt: was sie halten, was gerade frei geworden ist ----------
    Daten: ZUSATZ.dok (Bauer `dok`, app: src/modules/planspielFassung/direkt/bauer/dok.js). Fehlt der Block, bleibt die Seite, wie sie ist.
-     d[i].w = [[Satz, Ding oder null]] · neu = [{ z Uhrzeit, h Haus, o Ding, t Satz, c Farbe, f frei, w wartet }] · ng = nicht gelesen
+     d[i].w = [[Satz, Ding oder null]] · neu = [{ z Uhrzeit, h Haus, o Ding, t Satz, c Farbe, f frei, w wartet }] · ng = nicht gelesen · ns = für dieses Profil nicht sichtbar
    DOK.setzen(Z): neue Lesung übernehmen. Zeichnet nichts neu, verschiebt nichts; meldet höchstens einmal, was angekommen ist. */
 const DOK = (() => {
   let Z = (typeof ZUSATZ !== 'undefined' && ZUSATZ && ZUSATZ.dok) || null, gesagt = new Set(((Z || {}).neu || []).map(n => n.z + n.t));
@@ -11,8 +11,8 @@ const DOK = (() => {
   const karte = d => { if (!Z) return ''; const n = (Z.neu || []).find(q => q.o === d), w = ((Z.d || {})[d] || {}).w; return (n && n.f.length ? reihe('Frei geworden, gesehen um ' + E(n.z) + ' Uhr', n.f, C.mint, 'check') : '') + reihe('Wartet auf dieses Dokument', w, C.gelb, 'clock'); };
   /* das Fenster: heute angekommen */
   function zeig() {
-    const l = (Z && Z.neu) || [], ng = (Z && Z.ng) || [];
-    fenster('Dokumente: neu angekommen', `${!Z ? '<p>Die Dokumente sind nicht gelesen.</p>' : l.length ? l.map(n => `<div class="log oz" style="--t:${TC[n.c] || C.soft}"><i class="pkt" style="color:${TC[n.c] || C.soft}"></i><span><b>${E(n.t)}</b><br><small>Gesehen um ${E(n.z)} Uhr${HAUS[n.h] ? ' · ' + HAUS[n.h].n : ''}</small></span></div>${n.o != null && OBJ[n.o] ? `<div class="dinge ohne"><button data-ziel="${n.o}" style="--t:${C.blau}">${ico('doc')}Dokument ansehen</button></div>` : ''}${reihe('Frei geworden', n.f, C.mint, 'check')}${reihe('Wartet noch', n.w, C.gelb, 'clock')}`).join('') : '<p>Seit dem Öffnen ist kein Dokument angekommen.</p>'}${ng.length ? `<p class="kleinp">Nicht gelesen: ${E(ng.join(', '))}.</p>` : ''}<div class="paar" style="margin-top:14px">${kn('zu', 'Schließen', 'check')}</div>`);
+    const l = (Z && Z.neu) || [], ng = (Z && Z.ng) || [], ns = (Z && Z.ns) || [];
+    fenster('Dokumente: neu angekommen', `${!Z ? '<p>Die Dokumente sind nicht gelesen.</p>' : l.length ? l.map(n => `<div class="log oz" style="--t:${TC[n.c] || C.soft}"><i class="pkt" style="color:${TC[n.c] || C.soft}"></i><span><b>${E(n.t)}</b><br><small>Gesehen um ${E(n.z)} Uhr${HAUS[n.h] ? ' · ' + HAUS[n.h].n : ''}</small></span></div>${n.o != null && OBJ[n.o] ? `<div class="dinge ohne"><button data-ziel="${n.o}" style="--t:${C.blau}">${ico('doc')}Dokument ansehen</button></div>` : ''}${reihe('Frei geworden', n.f, C.mint, 'check')}${reihe('Wartet noch', n.w, C.gelb, 'clock')}`).join('') : `<p>${ns.length || ng.length ? 'In dem, was du siehst, ist seit dem Öffnen kein Dokument angekommen.' : 'Seit dem Öffnen ist kein Dokument angekommen.'}</p>`}${ng.length ? `<p class="kleinp">Nicht gelesen: ${E(ng.join(', '))}.</p>` : ''}${ns.length ? `<p class="kleinp">Für dein Profil nicht sichtbar: ${E(ns.join(', '))}.</p>` : ''}<div class="paar" style="margin-top:14px">${kn('zu', 'Schließen', 'check')}</div>`);
   }
   function setzen(neu) { Z = neu || null; if (typeof ZUSATZ !== 'undefined' && ZUSATZ) ZUSATZ.dok = Z; const l = ((Z || {}).neu || []).filter(n => !gesagt.has(n.z + n.t)); l.forEach(n => gesagt.add(n.z + n.t)); if (l.length) toast(E(l.length === 1 ? l[0].t : l.length + ' Dokumente sind neu angekommen.'), ['dokumente', 'Ansehen']); return l.length; }
   return { karte, zeig, setzen, da: () => !!Z };
