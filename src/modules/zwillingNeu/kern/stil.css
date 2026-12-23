@@ -34,3 +34,6 @@ html[data-theme=dark] .zn{--zn-grund:#07121d;--zn-flaeche:#0c1a28;--zn-kasten:#1
 .zn-hinweis{margin:0;padding:.625rem .75rem;border:1px dashed var(--zn-linie);border-radius:.625rem;font-size:var(--fs-sm);line-height:1.45;color:var(--zn-leise);overflow-wrap:anywhere}
 @container zn (max-width:34rem){.zn-karte{grid-template-columns:minmax(0,1fr);gap:.5rem}.zn-karte>.zn-knopf{width:100%}.zn-gruppe{grid-template-columns:auto minmax(0,1fr);gap:.375rem .75rem}.zn-gruppe>.zn-knopf{grid-column:1/-1}}
 @media(max-width:40rem){.zn{padding:.625rem;border-radius:.75rem}}
+.zn-mehrdazu{align-self:flex-start;min-height:2.75rem;margin:-.25rem 0 -.5rem;padding:0;border:0;background:none;color:var(--zn-blau);font:inherit;font-size:var(--fs-sm);font-weight:600;cursor:pointer}
+.zn-mehrdazu:focus-visible{outline:.125rem solid var(--zn-blau);outline-offset:.125rem}
+.zn-karte>.iz-antworten{grid-column:1/-1;padding-top:.625rem;border-top:1px solid var(--zn-linie)}

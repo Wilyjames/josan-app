@@ -97,6 +97,9 @@ export function lvSatz(titel) {
   const mehr = /über dem LV|erschöpft|überschritten/.test(m[2]), fast = /fast verbraucht/.test(m[2]); if (!mehr && !fast) return null;
   return { wo: m[1].replace(/\s+·\s+/g, ", "), was: mehr ? "Mehr geleistet als bestellt" : "Fast alles ist abgerufen", geste: mehr ? "Nachtrag beantragen" : "Nachtrag prüfen" };
 }
+/** Une échéance dépassée n'est plus « bientôt » ni « fällig » : « ist abgelaufen », comme l'écran Entscheidungen. Avant : « läuft bald ab ». */
+const ABLAUF = Object.freeze({ fahrzeug_tuev_laeuft_ab: "Der TÜV eines Fahrzeugs" });
+export const ablaufWort = (regel, frist, heute) => (ABLAUF[regel] && frist ? `${ABLAUF[regel]} ${frist < heute ? "ist abgelaufen" : "läuft bald ab"}` : null);
 export const wortVon = (regel) => (Object.prototype.hasOwnProperty.call(WORTE, regel) ? WORTE[regel] : LEER);
 /** Une règle, deux mesures (lib/entscheidungen.js, `quellen`) : le compte de la semaine (« …:gesamt ») d'abord, puis, une fois le Postfach-Radar lu, les Schichten confirmées sans LN, par Baustelle. 16 puis 4 : ce ne sont pas les mêmes choses, les mots le disent. */
 const RADAR = Object.freeze({ ln_fehlt: w("Bestätigte Schichten ohne Leistungsnachweis", "Für eine bestätigte Schicht fehlt der Leistungsnachweis", WORTE.ln_fehlt.folge, WORTE.ln_fehlt.geste) });
