@@ -92,3 +92,7 @@ La semaine d'une facture : la Baustelle du plan qui porte son numéro (plusieurs
 Correction de la partie 5 : la facture UE-1 existe bien dans le registre du monde inventé ; elle n'était inscrite sur aucune Baustelle. Pour cet essai, son numéro a été inscrit dans une semaine passée du banc.
 
 Limites : « 6 Aufgaben-Träger … » est une seule ligne, elle mène au premier des six. Un compte sans rôle connue : l'écran s'ouvre comme avant. « Noch kein Fahrzeug » reste orange et vient après la PSA. « Rechte öffnen » depuis Mein Zwilling : pas essayé (la carte n'y était pas).
+
+### Suite (24.12.)
+- 2872ad19eb2, même branche `c4/ma2-reste-1223` : quelqu'un sans voiture, ou dont la Mitfahrt est annulée, voit « Noch kein Fahrzeug » avant la PSA, et la ligne reste orange. Aucune clé, aucune migration.
+- Rouges, part 6/6 : `c4/rouges-6-1223` @ 999dee351f1, une ligne par rouge dans ROUGES-C4-1223.md.

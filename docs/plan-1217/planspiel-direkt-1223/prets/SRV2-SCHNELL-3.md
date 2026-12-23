@@ -15,7 +15,7 @@ Mesures sur PostgreSQL 17.6 local, monde inventé, ouverture du Leitwerk relevé
 
 `kv_zeilen_lesen` n'est pas dans le relevé : le banc du Leitwerk lit ces clés par `app_state`. Dernière mesure : 19 ms pour 20 clés, 119 ms pour les documents (premier lot).
 
-**Donc, dans l'ordre :** 1. le lot de K7 (journal de 14 jours, `c4/leitwerk-schnell-1223`) ; 2. les deux migrations ci-dessous.
+**Donc, dans l'ordre :** 1. le lot de K7 (journal de 14 jours, `c4/leitwerk-schnell-1223`) ; 2. la migration du journal (section 5) ; 3. les deux migrations ci-dessous.
 
 ## 2. À poser : branche `c4/srv2-leitwerk-1223` (partie de h98, 5160b8b537e)
 
@@ -50,8 +50,47 @@ Mesures sur PostgreSQL 17.6 local, monde inventé, ouverture du Leitwerk relevé
 3. Le script a besoin du droit `session_replication_role` sur Supabase. Son essai à blanc le vérifie sans rien écrire.
 4. La place est réutilisée par la base ; le disque ne rétrécit pas tout de suite.
 
-## 4. Pas fait
+## 4. `planbar_medizinisch` : le délai dépassé pour Einsatzleitung et Lohn
+
+Branche `c4/srv2-planbar-medizin-1223` (partie de bf239b6ab6f), migration `20261223639000`, avec inverse.
+
+- Serveur : une réponse par ensemble, et non une par question. 2 000 questions : 3 à 5 s → 0,1 s, mêmes réponses.
+- App (`medizinUrteil.js`) : paquets de 500, l'un après l'autre, chaque question une seule fois.
+- Banc `planbar-medizin` 3/3. Voisins : 12 fichiers sur 36 joués, 221 verts, aucun rouge nouveau.
+
+## 5. Le journal : `verlauf_seite_brut`
+
+Branche `c4/srv2-verlauf-brut-1223` (partie de h98, 7047c8bfa60), migration `20261223663000`, avec inverse. Aucun droit changé, sans clé.
+
+**Cause :** chaque page joignait tout le journal pour un seul champ. En plus, quatre fonctions par ligne étaient préparées à neuf à chaque appel.
+
+| Journal entier, 32 000 lignes inventées, chaque page demandée deux fois | Avant | Après |
+|---|---|---|
+| Chefin, 65 pages | 11,4 s | 2,4 s |
+| QM, 65 pages | 9,4 s | 2,6 s |
+| Lohn, 52 pages | 10,0 s | 4,9 s |
+| Einsatzleitung, 26 pages | 5,1 s | 2,3 s |
+
+- Mêmes réponses au caractère près : 16 profils × 9 questions sur PostgreSQL 17, puis le banc `verlauf-seite-brut` 5/5 (masques allumés et éteints).
+- Voisins : 69 fichiers, 451 verts, 13 sautés. 4 fichiers rouges, déjà rouges sur 5160b8b537e, sans cette migration.
+- `verlauf_seite` ne change pas : 633000 garde son chemin rapide.
+- Se pose avant ou après 520400 : même résultat, essayé dans les deux ordres.
+- Au plus 500 lignes par page, comme avant.
+
+### Ce que les profils voient dans le journal : à décider par le Chef
+
+Rien n'est changé par cette migration.
+
+| | Aujourd'hui | Après, si le Chef dit oui |
+|---|---|---|
+| **Taux de paie communs** (Zuschläge, VMA, Lohn-Einstellungen) | Teamleitung et QM reçoivent l'ancien et le nouveau taux, sans avoir le droit de lire les Lohnsätze | La ligne reste (quoi, qui, quand) ; les taux deviennent « — ». Migration prête : `20261223520400` |
+| **Fiche d'une personne** (`mitarbeiter_geaendert`) sur un champ de paie | L'écran cache la valeur, mais le serveur l'envoie quand même à l'Einsatzleitung | Le serveur envoie « — » à qui n'a pas le droit de lire les Lohnsätze. Pas encore écrit |
+
+Pour la deuxième ligne : dans l'app d'aujourd'hui, je n'ai trouvé aucun endroit qui écrit un champ de paie sous ce nom. Les champs trouvés sont le nom, l'anniversaire, l'entrée, l'adresse de départ, le téléphone, les congés et le contingent d'heures. D'anciennes lignes peuvent exister en production ; je ne l'ai pas vérifié.
+
+Le motif d'une ligne (texte libre) reste lisible, et les vieilles archives du journal ne sont pas filtrées.
+
+## 6. Pas fait
 
 - Aucune mesure en production, ni staging, ni suite complète.
-- `verlauf_seite_brut` : les droits sont chez A3b. Je lui ai donné une forme un peu plus rapide (71 → 60 ms ; Einsatzleitung 190 → 157 ms), réponses pas encore comparées.
 - La réunion des petites lectures du Leitwerk est chez K7 (`planspiel_buendel_lesen_1223`).

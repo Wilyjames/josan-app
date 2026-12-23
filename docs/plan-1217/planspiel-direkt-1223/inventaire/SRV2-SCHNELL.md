@@ -38,5 +38,7 @@ Branches `c4/app-srv-schnell-1223` (1 à 17, en production) et `c4/app-srv-schne
 | 32 | `netz_zwilling_verlauf` rejuge 3 200 protections à chaque demande (suite de 7 et 12) | 636000 | 990 → 380 ; `netz_eskalation_lesen` 133 → 58 | FAIT ; tests voisins en cours |
 | 33 | `netz_dossier_profil_lesen` rejuge « étape Lohn » pour chaque dossier (suite de 14) | 638000 | 530 → environ 300 | FAIT ; tests voisins en cours |
 | 34 | `app_state` : les fichiers (suite de 25) | 637000 + clé `dateien:zeiger_1223` + script, avec retour | banc 6/6 | ÉCRIT ; d'abord compter, puis `dateien_file` = `storage` |
+| 35 | `planbar_medizinisch` dépasse le délai (Einsatzleitung, Lohn) | 639000 + paquets de 500 dans l'app | 2 000 questions : 3 à 5 s → 0,1 s | FAIT |
+| 36 | `verlauf_seite_brut` relit tout le journal à chaque page | 663000 | une page de la Chefin : environ 87 → 18 ms | FAIT ; droits du journal : au Chef (fiche `prets/SRV2-SCHNELL-3.md`, section 5) |
 
 **Vérifié, pas un défaut :** au banc, un Mitarbeiter recevait `state:dokumente` en entier. Cela vient du monde inventé, où les portes (`app_state_c15_schalter`) sont ouvertes. Portes fermées : aucun document. La lecture pour COORD2 demande maintenant l'état des portes en production.
