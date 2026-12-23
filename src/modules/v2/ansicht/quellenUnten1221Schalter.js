@@ -19,10 +19,16 @@ export function letzteSektion(seite) {
   for (const n of seite.children) if (n.classList && n.classList.contains("v2e") && !n.hasAttribute(ORT_ATTR)) letzte = n;
   return letzte;
 }
-/** Le compte des puces de sources : { gelesen, nicht }. */
+/** 23.12. : ces états sont ceux d'une source LUE qu'il faut regarder ; les compter « nicht gelesen » était faux. */
+const GELESEN_ABER = { widerspruch: "Widerspruch", veraltet: "veraltet", teilweise: "nur teilweise gelesen" };
+/** Le compte des puces de sources : { gelesen, nicht } ; + `pruefen` : [« Wochenplan (Widerspruch) »…] s'il y en a. */
 export function zaehlen(wurzel) {
   const z = { gelesen: 0, nicht: 0 };
   if (!wurzel) return z;
   for (const c of wurzel.querySelectorAll(".v2e-chip[data-gelesen]")) { if (c.getAttribute("data-gelesen") === "ja") z.gelesen++; else z.nicht++; } if (vertretungErlaubtAn()) for (const c of wurzel.querySelectorAll(".v2e-chip[data-gelesen]")) if (c.getAttribute("data-gelesen") !== "ja" && c.getAttribute("data-zustand") === NICHT_ERLAUBT) { z.nicht--; z.erlaubtNicht = (z.erlaubtNicht || 0) + 1; }   // fix:v2_vertretung_nicht_erlaubt_1221 AN : une puce « nicht erlaubt » n'est pas « nicht gelesen » ; AUS : le compte d'avant
+  for (const c of wurzel.querySelectorAll(".v2e-chip[data-gelesen]")) {
+    const wort = c.getAttribute("data-gelesen") === "ja" ? null : GELESEN_ABER[c.getAttribute("data-zustand")];
+    if (wort) { z.nicht--; z.gelesen++; (z.pruefen = z.pruefen || []).push([c.getAttribute("data-quelle") || "Quelle", wort]); }
+  }
   return z;
 }
