@@ -70,6 +70,10 @@ describe("planspiel:innen_modell_1222 — les lectures de Unterkunft, Fahrgemein
     const r = await scheineLesen({ ports: ports(S) }); expect([r.m1.gueltigBis, r.m9.nummer]).toEqual(["2028-05-01", "Z"]);
     expect(await scheineLesen({ ports: ports(S, "state:verwaltung") })).toBe(null); expect(await scheineLesen({ ports: ports(S, "state:fuhrpark") })).toBe(null);
   });
+  it("le Ziel d'une Fahrt sort seulement s'il est le nom d'une Baustelle du Wochenplan ; une adresse, ou un plan pas lu : rien", async () => {
+    const lesen = async () => ["bs  süd", "GEHEIM Weg 1", ""].map((zielOrt, i) => ({ id: `f${i}`, datum: "2026-12-23", baustelle: "BS Nord", zielOrt, fahrerId: "m1", mitfahrer: [] })), f = jeModellW2Bauen({ lesen }).fahrgemeinschaft.fahrten, x = (weeks) => f({ rechte: ["fahrgemeinschaft"], basis: { weeks } }).then((l) => l.map((y) => y.zielOrt));
+    expect(await x([{ monday: "2026-12-21", blocks: [{ titles: ["BS Nord", "BS Süd"], days: [] }] }])).toEqual(["bs  süd", undefined, undefined]); expect(await x(null)).toEqual([undefined, undefined, undefined]);
+  });
   it("aucune écriture, aucun rpc, aucune paie dans le fichier", () => {
     const code = fs.readFileSync(path.resolve(process.cwd(), "src/modules/planspiel1215/host/innenModellW2Lesen1222.js"), "utf8").replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, "");
     expect(code).not.toMatch(/sSet|\.rpc\(|lohn|setInterval|repository/i);

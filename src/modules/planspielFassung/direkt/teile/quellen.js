@@ -55,7 +55,7 @@ export async function leserOhneSchreiben(K) {
 }
 
 export const teil = {
-  name: 'quellen', eilig: true, braucht: [], liefert: ['Q', 'ST', 'I', 'IQ', 'QSTAND'],
+  name: 'quellen', eilig: true, sagtSelbst: 'rpc', braucht: [], liefert: ['Q', 'ST', 'I', 'IQ', 'QSTAND'],
   tabellen: [...new Set([...FUER_ALLE, ...Object.values(HAENGT_AN).flat(), ...TOR, ...STAMM])],
   // l'heure de la lecture n'est pas un changement ; la porte de confirmation et la Durchführung, posées dans l'app, en sont un
   egal: ['Q.leitstand.stand', 'Q.leitstand.messung.seit', 'Q.leitstand.soll.gelesen_am', 'Q.meinZwilling.schlange.gelesen_am', 'Q.soll.gelesen_am', 'Q.verteilung.gelesenAm'],

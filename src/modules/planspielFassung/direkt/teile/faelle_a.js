@@ -3,7 +3,8 @@
 // Les scripts nommaient un chantier, une plaque, des jours ; ici une règle les trouve (faelle/regeln.js), et prend par sorte le cas qui a le plus
 // d'heures en danger, puis le plus proche. Le reste est compté dans « weitere ». Une sorte absente ne donne aucun cas : rien d'inventé.
 // `rechnung` = ce que le Bauer du Rechenkern doit rejouer : ids (Schichten), ev (événements), kand (Schicht des candidats), wenn (supposition).
-import { offeneSchichten, abwesendeSchichten, eiligZuerst, jeBaustelle, kennung, tageText, zahlwort, gross, zahl, de, plusTage, wochentag, zusagenOffen, absagen, tuevAbgelaufen, sonntagVon } from '../faelle/regeln.js'
+import { kernMerk } from '../kern/merk.js'
+import { offeneSchichten, abwesendeSchichten, gemeldeteAbsagen, eiligZuerst, jeBaustelle, kennung, tageText, zahlwort, gross, zahl, de, plusTage, wochentag, zusagenOffen, absagen, tuevAbgelaufen, sonntagVon } from '../faelle/regeln.js'
 import { berlin, kwVon } from '../kontext.js'
 const JE_SORTE = 1, summe = (l, f) => Math.round(l.reduce((n, x) => n + (f(x) || 0), 0) * 10) / 10
 const bed = (o) => ((o && o.bedingungen) || []).map((b) => ({ titel: b.titel, text: b.text, zustand: b.zustand })), punkt = (o, art) => ((o && o.punkte) || []).find((p) => String(p.id || '').endsWith('|' + art)) || null
@@ -11,7 +12,7 @@ const bed = (o) => ((o && o.bedingungen) || []).map((b) => ({ titel: b.titel, te
 /** Le chemin de l'app vers le Kasten d'une Schicht : /plan/kw52-2026/kasten-17 (l'année est celle de la semaine ISO). */
 export function kastenPfad(tag, eid) { const d = new Date(tag + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + 4 - (d.getUTCDay() || 7)); return `/plan/kw${kwVon(tag)}-${d.getUTCFullYear()}/kasten-${String(eid).split('|')[1]}` }
 
-export function faelleA({ FW, WO, SP, FUNKNAME, BAU, VORSCHLAG, HEUTEROT, LAGE, ZT, VERLAUF, heute, jetzt }) {
+export function faelleA({ FW, WO, SP, FUNKNAME, BAU, VORSCHLAG, HEUTEROT, LAGE, ZT, VERLAUF, ABSAGEMSG = null, heute, jetzt }) {
   const { WK, elObj, bauId, ablaufKat, kandidaten, vl, ge, std, kombi, wannSg: wann } = FW, min = jetzt / 60000, eng = new Map(WO.welt.engagements.map((e) => [e.engagementId, e]))
   const offen = offeneSchichten(WO.welt, WK, heute, ZT.tagVon), aus = [], sig = (SP.signalVon('team_posten_ohne_loesung') || {}).name || null
   const dauer = (id) => std(eng.get(id).segment.bis - eng.get(id).segment.von), beginn = (x) => { const b = ZT.berlinTeile(x.von); return { text: `${de(b.tag)}, ${b.uhr} Uhr`, iso: `${b.tag}T${b.uhr}` } }
@@ -43,6 +44,20 @@ export function faelleA({ FW, WO, SP, FUNKNAME, BAU, VORSCHLAG, HEUTEROT, LAGE, 
         folgen: [{ ort: 'wochenplan', was: `Im Wochenplan ${eine ? 'steht eine Person, die abwesend ist' : 'stehen Personen, die abwesend sind'}.`, stunden: st, zustand: 'blockiert' }, { ort: 'einsatzleitung', was: `${name}, ${wann(eng.get(id).segment)}: Team nicht vollständig`, stunden: st, zustand: 'offen', objekt: oid }, { ort: 'berichte', was: `Ohne Ersatz fehlen ${zahl(st)} Std. im Leistungsnachweis.`, stunden: st, zustand: 'betroffen' }],
         ersatz: kandidaten(id), optionen: k.optionen, ohneOption: k.kein, gesten: [{ name: 'Schicht besetzen', ziel: '/?ort=' + encodeURIComponent(kastenPfad(x.tag, id)) }], ereignisse: e.slice(-9), rechnung: { ids: [id], kand: id } })
     })
+  })
+  // 3a · « Kann nicht » est arrivé, le plan dit encore « bestätigt » : le cas attend. Il ne dit ni que la personne est absente, ni pourquoi (K8, 23.12.).
+  fall('Absage gemeldet', () => {
+    if (!ABSAGEMSG || !ABSAGEMSG.meldungen) throw new Error(`Nachrichten: ${(ABSAGEMSG && ABSAGEMSG.grund) || 'nicht gelesen'}`)
+    if (ABSAGEMSG.ohneTag) nichtGelesen.push({ sorte: 'Absage gemeldet', grund: `${ABSAGEMSG.ohneTag === 1 ? 'Eine Absage-Nachricht' : ABSAGEMSG.ohneTag + ' Absage-Nachrichten'} ohne lesbaren Tag` })
+    const leute = (BAU.mitarbeiter && BAU.mitarbeiter.m && BAU.mitarbeiter.m.objekte) || [], nein = (p, tag) => leute.some((o) => o.id === 'mitarbeiter:' + p && (o.bedingungen || []).some((q) => q.id === 'bestaetigt' && /abgelehnt am/.test(q.name) && q.name.includes(de(tag))))
+    const l = gemeldeteAbsagen(WO.welt, WK, min, ZT.tagVon, ABSAGEMSG.meldungen, nein), x = l[0]; if (!x) return
+    const id = x.id, oid = bauId(id), o = elObj(oid), da = WO.welt.personal.zuteilungen.filter((z) => z.engagementId === id).length, st = o && o.stunden != null && da ? Math.round((o.stunden / da) * 10) / 10 : dauer(id), b = beginn(x), name = x.baustelle, wo = x.tag === heute ? 'heute' : 'am ' + de(x.tag), wenn = `Gerechnet für den Fall, dass die Person ${wo} nicht kommt.`
+    const ev = [{ art: 'ausfall', personId: x.p, von: x.tag, bis: x.tag }], r = FW.kernR(ev), abl = FW.ablaufMod('abwesenheit_ersatz', 1, 'vor Schichtbeginn'), am = x.ts && berlin(Date.parse(x.ts))
+    aus.push({ id: 'absage-gemeldet-' + kennung(name), sorteId: 'absage_gemeldet', sorte: 'Absage gemeldet', titel: `${name}: Absage gemeldet, noch nicht im Plan`, was: `Für die Schicht ${wo} hat eine eingeteilte Person „Kann nicht“ gemeldet. Im Wochenplan steht sie weiter.`,
+      ursache: 'Die Meldung kam als Nachricht an die Einsatzleitung. Der Plan ändert sich erst, wenn die Einsatzleitung handelt.', ort: 'einsatzleitung', objekt: oid, objekte: [oid], personObjekt: 'mitarbeiter:' + x.p, baustelle: name, person: FW.maName(x.p) || null, personId: x.p, stunden: st, stundenText: `${zahl(st)} Std. dieser Person`,
+      frist: b.text, fristIso: b.iso, zustaendig: 'einsatzleiter', seit: x.ts, zustand: 'offen', signal: 'Absage gemeldet, noch nicht im Plan', weitere: l.length > 1 ? `${l.length - 1} weitere ${l.length === 2 ? 'Absage ist' : 'Absagen sind'} gemeldet` : null,
+      ablauf: abl && { ...abl, name: 'Absage: Ersatz und Folgen' }, bedingungen: bed(o), folgen: FW.folgenVon(r, FW.startF('wochenplan', 'Der Plan ist noch der alte. Die Einsatzleitung entscheidet.', null, 'wartet')), wennKeineAntwort: wenn, ersatz: kandidaten(id), optionen: FW.optVon(r), ohneOption: FW.ohneO(r),
+      gesten: [{ name: 'Schicht öffnen', ziel: '/?ort=' + encodeURIComponent(kastenPfad(x.tag, id)) }], ereignisse: [...vl((q) => q.objekt === oid).slice(-8), ...(am ? [{ t: x.ts, text: 'Absage gemeldet, als Nachricht', wer: null }] : [])].sort((p, q) => String(p.t).localeCompare(String(q.t))), rechnung: { ev, kand: id, wenn } })
   })
   // 2 · une place n'est pas occupée (une Schicht par chantier : la plus proche)
   const gp = jeBaustelle(offen.posten)
@@ -120,9 +135,9 @@ function ausDrei({ aus, fall, FW, WO, BAU, VORSCHLAG, HEUTEROT, LAGE, ZT, heute,
 }
 
 export const teil = {
-  name: 'faelle_a', braucht: ['FW', 'BAU', 'WO', 'SP', 'FUNKNAME', 'VERLAUF', 'VORSCHLAG', 'HEUTEROT'], liefert: ['FAELLE_A'], tabellen: [],   // tout vient des Teile nommés dans `braucht`
+  name: 'faelle_a', braucht: ['FW', 'BAU', 'WO', 'SP', 'FUNKNAME', 'VERLAUF', 'VORSCHLAG', 'HEUTEROT'], gern: ['ABSAGEMSG'], liefert: ['FAELLE_A'], tabellen: [],   // tout vient des Teile nommés dans `braucht`
   async rechne(K) {
-    const [ZT, LAGE] = await Promise.all([import('../../../v2/kern/zeit.js'), import('../../../planspiel1215/host/plan1222/simkern/lage.js')])
-    return { FAELLE_A: faelleA({ FW: K.FW, BAU: K.BAU, WO: K.WO, SP: K.SP, FUNKNAME: K.FUNKNAME, VERLAUF: K.VERLAUF, VORSCHLAG: K.VORSCHLAG, HEUTEROT: K.HEUTEROT, LAGE, ZT, heute: K.heute, jetzt: K.jetzt }) }
+    const [merk, ZT, LAGE] = await Promise.all([kernMerk(K), import('../../../v2/kern/zeit.js'), import('../../../planspiel1215/host/plan1222/simkern/lage.js')])
+    return { FAELLE_A: faelleA({ FW: { ...K.FW, kernR: (e, o) => K.FW.kernR(e, { ...o, merk }) }, BAU: K.BAU, WO: K.WO, SP: K.SP, FUNKNAME: K.FUNKNAME, VERLAUF: K.VERLAUF, VORSCHLAG: K.VORSCHLAG, HEUTEROT: K.HEUTEROT, ABSAGEMSG: K.werte.get('ABSAGEMSG') || null, LAGE, ZT, heute: K.heute, jetzt: K.jetzt }) }
   },
 }

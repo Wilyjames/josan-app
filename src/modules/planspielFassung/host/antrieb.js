@@ -10,6 +10,7 @@
 import { dauerlaufNeu } from '../direkt/dauerlauf.js'
 import { autopilotLesungNeu, AUTOPILOT_BRAUCHT } from '../direkt/autopilotLesung.js'
 import { spaeter } from '../direkt/ressourcen.js'
+import { nochOffen } from '../direkt/oeffnen.js'
 import { sagen } from './sagen.js'
 import { ALLES } from './horchen.js'
 
@@ -22,17 +23,19 @@ import { ALLES } from './horchen.js'
  * @param o.gibWege   (wege) => void
  * @param o.leseFehler { liste, auf }                         (lib/leseFehler.js)
  * @param o.arbeitet   (bool) => void
+ * @param o.inZweiZeiten () => bool                          rien à l'écran : ouvrir la ville d'abord, le reste ensuite (direkt/oeffnen.js)
  * @param o.fortschritt (fertig, von) => void                 pendant le premier passage
  */
 /** Tant de clés différentes tombées dans un passage : le serveur ne répond plus. */
 export const WEG_AB = 5
-export function antriebNeu({ teile, kontext, gib, gibAusfall = () => {}, gibDran = () => {}, gibWege = () => {}, leseFehler = { liste: () => [] }, arbeitet = () => {}, fortschritt = () => {}, ...dauer }) {
-  let lebt = true, D = null, holt = null, T = [], jetzt = null, stand = null, gesagt = '', lesung = null, langsam = false, namen = new Set(), kopie = new Set()
+export function antriebNeu({ teile, kontext, gib, gibAusfall = () => {}, gibDran = () => {}, gibWege = () => {}, leseFehler = { liste: () => [] }, arbeitet = () => {}, fortschritt = () => {}, inZweiZeiten = () => false, ...dauer }) {
+  let lebt = true, D = null, holt = null, T = [], jetzt = null, stand = null, gesagt = '', gefallen = [], lesung = null, langsam = false, namen = new Set(), kopie = new Set(), offen = []
   const gut = new Map(), zustand = new Map(), wann = new Map()   // gut : nom → dernière bonne valeur ; zustand : Teil → dernier état ; wann : Teil → dernière vraie lecture
   const ruf = (f, x) => { try { f(x) } catch (e) { console.error(e) } }
   // la durée de chaque Teil, dans les mesures du navigateur (Performance › « psf: ») : aucune donnée, seulement un nom et des ms
   const messen = (e) => { if (e.ms > 0) try { const n = performance.now(); performance.measure('psf:' + e.name, { start: Math.max(0, n - e.ms), end: n, detail: { stau: e.stau || 0 } }) } catch { /* ancien navigateur */ } }
-  const weg = () => kopie.has('*') || kopie.size >= WEG_AB, nennen = () => sagen([...zustand.values()], T, wann, gut.get('RECHTE') || null, gut.get('QSTAND') || [])
+  const weg = () => kopie.has('*') || kopie.size >= WEG_AB, nennen = () => { const ng = sagen([...zustand.values()], T, wann, gut.get('RECHTE') || null, gut.get('QSTAND') || [], gefallen); return [...ng, ...offen.filter((x) => !ng.some((y) => y.was === x.was))] }
+  // offen : entre les deux temps d'une ouverture, ce que la page n'a pas encore. Nommé jusqu'à la fin du second, aussi quand une lecture tombe entre-temps
   const melde = (e, t) => {
     messen(e)
     if (!lebt || e.zustand === 'abgebrochen' || (e.zustand === 'behalten' && zustand.has(e.name))) return
@@ -46,6 +49,10 @@ export function antriebNeu({ teile, kontext, gib, gibAusfall = () => {}, gibDran
   }
   const fertig = (s) => {
     if (!lebt) return
+    gefallen = s.gefallen || []
+    // premier temps d'une ouverture : la ville s'ouvre, le reste est nommé « wird gelesen ». Ce n'est ni un état à garder, ni une lecture pour l'autopilote (lesung: null, la page attend la vraie).
+    if (s.erst) { offen = nochOffen(T, s.erst); return ruf(gib, { erst: true, gelesen: s.gelesen, werte: gut, nichtGelesen: nennen(), weg: weg(), lesung: null }) }
+    if (!s.gescheitert) offen = []
     const ng = nennen(); if (s.gescheitert) ng.unshift({ was: 'Neue Daten' })
     const L = lesung ? lesung(s.K || null) : null
     for (const w of (L && L.fehlt) || []) if (!Object.values(AUTOPILOT_BRAUCHT).includes(w) && !ng.some((x) => x.was === w || String(x.grund || '').includes(w))) ng.push({ was: w, grund: 'keine Antwort vom Server' })
@@ -59,7 +66,7 @@ export function antriebNeu({ teile, kontext, gib, gibAusfall = () => {}, gibDran
   const da = () => (holt = holt || (async () => {
     const a = await teile(); T = a.teile; for (const f of a.fehler || []) console.error('[planspiel-fassung] ' + f)
     lesung = autopilotLesungNeu(T, leseFehler); langsam = T.some((t) => t.tabellen.some((x) => x.startsWith('spaeter:')))
-    if (lebt) D = dauerlaufNeu({ ruheMs: 0, ...dauer, teile: T, melde, fertig, kontext: async (alt) => { kopie = new Set(); arbeitet(true); jetzt = await kontext(alt); return jetzt } })
+    if (lebt) D = dauerlaufNeu({ ruheMs: 0, ...dauer, inZweiZeiten, teile: T, melde, fertig, kontext: async (alt) => { kopie = new Set(); arbeitet(true); jetzt = await kontext(alt); return jetzt } })
   })().catch((e) => { holt = null; throw e }))
   return {
     /** Tout relire (défaut), ou seulement ce que ces tables touchent. */

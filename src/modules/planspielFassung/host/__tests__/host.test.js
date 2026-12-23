@@ -99,6 +99,13 @@ describe('antrieb', () => {
     expect(letzte().nichtGelesen.map((x) => x.stand)).toEqual([new Date(am).toISOString(), new Date(am).toISOString()]); expect(letzte().werte.get('D1')).toEqual({ t: am })
     kaputt = false; const n = gib.mock.calls.length; vi.advanceTimersByTime(WIEDER_MS[0]); await ruhe(); await ruhe(); await ruhe(); expect(gib.mock.calls.length).toBeGreaterThan(n); expect(letzte().nichtGelesen).toEqual([]); expect(letzte().werte.get('D1').t).toBeGreaterThan(am); a.stop(); await ruhe(); expect(vi.getTimerCount()).toBe(0)
   })
+  it('fällt zwischen den beiden Schritten der ersten Öffnung etwas aus, bleibt der Rest „wird gelesen“, bis er da ist: nie eine falsche 0', async () => {
+    const gibAusfall = vi.fn(), weg = async () => { throw Object.assign(new Error('Failed to fetch: nur die Kopie des Geräts'), { kopie: ['state:a'] }) }
+    const { a, gib, letzte } = bau([T('eins', [], ['D1', 'D2', 'Z_kern'], ['ta']), T('zahlen', [], ['ZAHLEN'], ['tb'], weg), T('faelle_a', ['D1'], ['FAELLE'], ['ta'])], { gibAusfall, inZweiZeiten: () => true })
+    await a.wecken(); expect(gib.mock.calls[0][0]).toMatchObject({ erst: true, lesung: null }); expect(gib.mock.calls[0][0].nichtGelesen).toContainEqual({ was: 'Fälle', grund: 'wird gelesen' })
+    const ng = gibAusfall.mock.calls[0][0].nichtGelesen; expect(ng).toContainEqual({ was: 'Fälle', grund: 'wird gelesen' }); expect(ng.filter((x) => x.was === 'Zahlen der Stadt')).toMatchObject([{ grund: 'keine Antwort vom Server' }])
+    expect(letzte().erst).toBeUndefined(); expect(JSON.stringify(letzte().nichtGelesen)).not.toMatch(/wird gelesen/); a.stop()
+  })
   it('der Server fällt MITTEN im Durchgang aus: sofort gesagt, nicht erst am Ende ; ein einzelner Schlüssel heißt nicht „Server weg“', async () => {
     let keys = ['state:a'], tor = null; const gibAusfall = vi.fn(), kaputt = (k) => { throw Object.assign(new Error('Failed to fetch: nur die Kopie des Geräts'), { kopie: k }) }
     const { a, letzte, wach } = bau([T('zahlen', [], ['ZAHLEN'], ['ta'], async () => (tor ? kaputt(keys) : { ZAHLEN: 1 })), T('d1', ['ZAHLEN'], ['D1'], [], async () => ({ D1: 1 })), T('langsam', [], ['L'], ['ta'], async () => { if (tor) await tor; return { L: 1 } })], { gibAusfall })
@@ -130,6 +137,11 @@ describe('bühne', () => {
     W.G.arbeitet(true); W.G.gibAusfall({ nichtGelesen: [{ was: 'Kosten' }], weg: false }); expect(W.art('stand').at(-1)).toMatchObject({ gelesen: '1970-01-01T00:00:50.000Z', nichtGelesen: [{ was: 'Kosten' }] }); expect(W.art('puls').at(-1).verbunden).toBe(true)
     W.G.gibAusfall({ nichtGelesen: [{ was: 'Kosten' }, { was: 'Fälle' }], weg: true }); expect(W.post.at(-1)).toMatchObject({ art: 'puls', verbunden: false }); vi.advanceTimersByTime(PULS_MS); expect(W.art('puls').at(-1).verbunden).toBe(false)
     W.pass(voll(2), 60000); expect(W.post.at(-1)).toMatchObject({ art: 'puls', verbunden: true }); W.B.stop()
+  })
+  it('erste Öffnung in zwei Schritten: die Stadt steht, aber nur die ganze Lesung wird aufbewahrt', async () => {
+    const W = welt(); await W.B.los(); expect(W.G.inZweiZeiten()).toBe(true); W.von('bereit'); const erst = { gelesen: 5, werte: new Map([['D1', {}], ['D2', { wird: 1 }], ['Z_kern', {}]]), nichtGelesen: [{ was: 'Fälle', grund: 'wird gelesen' }], lesung: null, erst: true }; W.G.gib(erst)
+    expect(W.art('stand')).toHaveLength(1); expect(W.art('stand')[0].nichtGelesen[0]).toEqual({ was: 'Fälle', grund: 'wird gelesen' }); expect(W.ablegen).not.toHaveBeenCalled(); expect(W.G.inZweiZeiten()).toBe(false)
+    W.G.gib({ ...erst, gelesen: 4 }); expect(W.art('stand')).toHaveLength(1); W.pass(voll(), 5); expect(W.art('stand')).toHaveLength(2); expect(W.ablegen).toHaveBeenCalledTimes(1); expect(JSON.stringify(W.art('stand')[1].nichtGelesen)).not.toMatch(/wird gelesen/); W.B.stop()
   })
   const TANK = 'Fahrt am 24.12.2026, 40 km, Vorschlag 12,50 €.', mitTank = () => voll().set('D1', { o: [{ t: '1.250,50 € offen' }, { q: [TANK] }] })
   it('ohne Recht auf Beträge: kein Betrag verlässt den Host, und die Lesung der Geschäftsführung wird nicht einmal geholt', async () => {

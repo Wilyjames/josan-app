@@ -4,7 +4,8 @@ import { ausfallAb, hausVon, isoAusDe, klein, L, mz, slug } from './hilfe.js'
 import { werktageZwischen } from '../../../planspiel1215/host/plan1222/ablaeufe/zeit.js'
 
 // 7 · le besoin le plus urgent qui nomme une personne connue ; un besoin dont les jours sont passés n'est plus un cas
-const tageVon = (f) => String(f.id).match(/\d{4}-\d{2}-\d{2}/g) || []
+// L'identité de l'app : « fz-bedarf:<lundi>:<personne>:<du>_<au> » (fuhrpark/planBedarf.js) ; les jours sont la dernière paire, jamais le lundi
+const tageVon = (f) => { const p = /(\d{4}-\d{2}-\d{2})_(\d{4}-\d{2}-\d{2})/.exec(String(f.id)); return p ? [p[1], p[2]] : (String(f.id).match(/\d{4}-\d{2}-\d{2}/g) || []).slice(-1) }
 export function fahrzeugBedarf({ K, FW, H }) {
   const f = H.nachFrist(FW.fakten('fahrzeug_bedarf')).find((x) => H.personAus(x) && (tageVon(x)[1] || tageVon(x)[0] || K.heute) >= K.heute); if (!f) return null
   const p = H.personAus(f), t = tageVon(f), von = t[0] || H.faktTag(f), bis = t[1] || von, { startF: start, de, iso, bauId, maName } = FW
@@ -46,12 +47,15 @@ export function pflicht({ K, FW, H }) {
     gesten: [{ name: 'Neuen Nachweis hinterlegen', ziel: '/?ort=%2Fdokumente' }, { name: 'Ersatz einteilen', ziel: H.planZiel(offen) }], ereignisse: H.gemeldet(f), rechnung: { ev, kand: offen, wenn: 'Gerechnet für den Fall, dass die Person ohne diesen Nachweis nicht arbeiten darf.' } }
 }
 
-// 10 · le document expiré qui touche le plus d'heures de la semaine
+// 10 · le document expiré qui touche le plus d'heures, à partir d'aujourd'hui. Un document échu reste un cas même quand l'app ne l'exige pas pour ces
+// Schichten : il est alors « offen », comme dans la maison Verwaltung, et sa raison le dit.
 export function nachweis({ K, FW, H }) {
-  const { bauId, maName, maMap } = FW, dok = hausVon(K, 'verwaltung'), l = dok.filter((o) => o.zustand === 'blockiert').sort((a, b) => (b.stunden || 0) - (a.stunden || 0) || String(a.id).localeCompare(String(b.id))), o = l[0]; if (!o) return null
-  const p = H.link(o, 'mitarbeiter'), da = p != null && maMap.has(p), s = da ? H.imPlan(p) : [], ev = da ? ausfallAb(H, p) : null, r = da ? FW.kernR(ev) : { gelesen: false, grund: 'Person nicht gelesen', optionen: [] }, ne = H.nachFrist(FW.fakten('nachweis_laeuft_ab')).find((x) => da && H.personAus(x) === p) || null, opt = FW.optVon(r), zahl = (st) => dok.filter((x) => x.stufe === st).length, wenn = 'Gerechnet für den Fall, dass die Person ohne gültigen Nachweis nicht arbeiten darf.'
-  return { id: 'nachweis-abgelaufen', sorte: 'Nachweis abgelaufen', titel: `Abgelaufen: ${o.name.split(' – ')[0]}`, was: `${String(o.grund || '').replace(/\.$/, '')}.`, ursache: 'Der Nachweis ist nicht erneuert worden.', ort: 'verwaltung', objekt: o.id, objekte: [o.id, ...s.map(bauId).filter(Boolean)], baustelle: H.baustelle(o), person: da ? maName(p) : null, personId: da ? p : null, stunden: o.stunden ?? null, frist: o.frist || null, fristIso: isoAusDe(o.frist), zustaendig: 'verwaltung', seit: ne ? FW.iso(ne.erste_am) : null, seitText: o.grund, zustand: 'blockiert', signal: 'Nachweis läuft ab',
-    weitere: `${zahl('abgelaufen')} abgelaufen, ${zahl('bald')} laufen bald ab; ${l.filter((x) => x.stunden).length} davon treffen Schichten dieser Woche`, personen: l.map((x) => ({ nachweis: x.name, grund: x.grund, stunden: x.stunden, objekt: x.id })), ablauf: FW.ablaufMod('nachweis_ablauf', 1, 'überfällig'), bedingungen: H.ds(o), folgen: FW.folgenVon(r, FW.startF('verwaltung', 'Der Nachweis gilt nicht mehr.', null, 'blockiert')), optionen: opt, optionenHinweis: wenn, ohneOption: opt.length ? null : FW.ohneO(r), gesten: FW.ge(o), ereignisse: ne ? H.gemeldet(ne).slice(0, 1) : [], ...(da ? { rechnung: { ev, wenn } } : {}) }
+  const { bauId, maName, maMap } = FW, dok = hausVon(K, 'verwaltung'), wer = (o) => { const p = H.link(o, 'mitarbeiter'); return p != null && maMap.has(p) ? p : null }
+  const l = dok.filter((o) => o.zustand === 'blockiert' || o.stufe === 'abgelaufen').map((o) => { const p = wer(o), s = p ? H.imPlan(p, K.heute) : []; return { o, p, s, std: o.stunden ?? (H.std(s) || null), rot: o.zustand === 'blockiert' } }).sort((a, b) => b.rot - a.rot || (b.std || 0) - (a.std || 0) || String(a.o.id).localeCompare(String(b.o.id)))
+  if (!l.length) return null
+  const { o, p, s, std, rot } = l[0], zustand = rot ? 'blockiert' : 'offen', ung = /ungültig/i.test(String(o.grund || '')), ev = p ? ausfallAb(H, p) : null, r = p ? FW.kernR(ev) : { gelesen: false, grund: 'Person nicht gelesen', optionen: [] }, ne = H.nachFrist(FW.fakten('nachweis_laeuft_ab')).find((x) => p && H.personAus(x) === p) || null, opt = FW.optVon(r), zahl = (st) => dok.filter((x) => x.stufe === st).length, wenn = 'Gerechnet für den Fall, dass die Person ohne gültigen Nachweis nicht arbeiten darf.'
+  return { id: 'nachweis-abgelaufen', sorte: 'Nachweis abgelaufen', titel: `${ung ? 'Ungültig' : 'Abgelaufen'}: ${o.name.split(' – ')[0]}`, was: `${String(o.grund || '').replace(/\.$/, '')}.`, ursache: 'Der Nachweis ist nicht erneuert worden.', ort: 'verwaltung', objekt: o.id, objekte: [o.id, ...s.map(bauId).filter(Boolean)], baustelle: H.baustelle(o) || (H.schicht(s[0]) || {}).baustelle || null, person: p ? maName(p) : null, personId: p, stunden: std, frist: o.frist || null, fristIso: isoAusDe(o.frist), zustaendig: 'verwaltung', seit: ne ? FW.iso(ne.erste_am) : null, seitText: o.grund, zustand, signal: 'Nachweis läuft ab',
+    weitere: `${zahl('abgelaufen')} abgelaufen, ${zahl('bald')} laufen bald ab; ${mz(l.filter((x) => x.std).length, 'davon trifft', 'davon treffen')} Schichten dieser Woche`, personen: l.map((x) => ({ nachweis: x.o.name, grund: x.o.grund, stunden: x.std, objekt: x.o.id })), ablauf: FW.ablaufMod('nachweis_ablauf', 1, 'überfällig'), bedingungen: H.ds(o), folgen: FW.folgenVon(r, FW.startF('verwaltung', 'Der Nachweis gilt nicht mehr.', null, zustand)), optionen: opt, optionenHinweis: wenn, ohneOption: opt.length ? null : FW.ohneO(r), gesten: FW.ge(o), ereignisse: ne ? H.gemeldet(ne).slice(0, 1) : [], ...(p ? { rechnung: { ev, wenn } } : {}) }
 }
 
 // 11 · le besoin ouvert dont la date vient en premier (un matériel de la semaine sans sortie du stock)

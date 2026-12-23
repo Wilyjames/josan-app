@@ -116,10 +116,10 @@ export const W1_LESEN = Object.freeze({
     return lnDigitalFlach(b.weeks, dok, { index: A.abgeleiteteLnIndex, zustand: A.abgeleiteterLn });
   },
   /** Heures Ist / Soll de l'écran Projekte, sans montant ; seulement avec le droit « projekte ». Une lecture tombée → [] : chaque projet dit « nicht gelesen ». */
-  projektStunden: async (b, rechte) => {
+  projektStunden: async (b, rechte, _profil, projekte = null) => {   // `projekte` : la même lecture, déjà faite dans ce passage (leseMerk1223.js)
     if (!rechte.includes("projekte")) return null;
     const [{ W3_LESER }, V, D] = await Promise.all([import("./innenW3Lesen1222.js"), import("./projektVertrag1223.js"), import("../../../lib/dates.js")]);
-    return V.projektStundenFlach(await W3_LESER.projekte(null), D.berlinTag(new Date())) || [];
+    return V.projektStundenFlach(await (projekte || W3_LESER.projekte)(null), D.berlinTag(new Date())) || [];
   },
   fotos: stuecke("fotos"), rechnungsdateien: stuecke("rechnungsdateien"), unterschriftsdokumente: stuecke("unterschriftsdokumente"),
   sperren: async (b) => sperrenNurLesen(() => import("../../../lib/storage.js").then((m) => m.sGetStand(SPERREN_KEY, null)), { weeks: b.weeks, mitarbeiter: b.mitarbeiter }),

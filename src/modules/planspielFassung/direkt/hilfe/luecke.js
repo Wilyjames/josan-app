@@ -3,22 +3,17 @@
 //  · les autres viennent d'être lues et le restent ; une clé que la table (orte.js) ne connaît pas touche toutes les maisons ;
 //  · une valeur d'un autre jour ou d'un autre profil n'est pas reprise : « heute » et les droits y seraient faux ;
 //  · les Signale ne retiennent pas une maison : elle est lue sans eux (innenLauf.js#mitMeldungen), et le Teil « glocke » le dit (`ohne: ['Signale']`).
+import { wortFuer as quelleWort } from '../gefallen.js'
 import { trifft } from '../lauf.js'
 import { berlin } from '../kontext.js'
 import { HAENGT_AN, GLOCKE } from './orte.js'
 
+/** Die Wörter, die gefallen.js nicht hat. */
 const WORT = {
-  'app:stammdaten': 'Stammdaten', 'state:anschlaege': 'Aushänge', 'state:antraege': 'Abwesenheiten', 'state:anwesen': 'Anwesenheit', 'state:auditmappen': 'Audit-Mappen', 'state:baustellenfotos': 'Baustellenfotos', 'state:buero': 'Büro', 'state:buerokonfig': 'Büro',
-  'state:conf': 'Bestätigungen', 'state:conf2': 'Bestätigungen', 'state:wa': 'Gesendete Nachrichten', 'state:wa_ohne': 'Gesendete Nachrichten', 'state:dateien_status': 'Stand der Dateien', 'state:datencenter': 'Datencenter', 'state:dispomsgs': 'Nachrichten im Büro',
-  'state:dokumentationen': 'Dokumentationen', 'state:dokumente': 'Dokumente zur Unterschrift', 'state:durchfuehrung': 'Durchführung', 'state:erloeszuordnung': 'Zuordnung der Erlöse', 'state:fahrgemeinschaft': 'Fahrgemeinschaften', 'state:fahrgemeinschaften': 'Fahrgemeinschaften',
-  'state:fahrgemeinschaft_probleme': 'Probleme bei Fahrten', 'state:fahrgemeinschaft_vorschlaege': 'Vorschläge für Fahrten', 'state:finanzen': 'Finanzen', 'state:fuelreq': 'Tankanfragen', 'state:fuelwk': 'Tankwochen', 'state:fuhrpark': 'Fahrzeuge', 'state:ist': 'Ist-Zeiten',
-  'state:hinweise': 'Signale', 'state:notifstatus': 'Signale', 'state:notifv2': 'Signale', 'state:kundenkataloge': 'Kataloge der Kunden', 'state:ln': 'Leistungsnachweise', 'state:lohnkosten': 'Kosten je Baustelle', 'state:material': 'Material', 'state:msgs': 'Nachrichten',
-  'state:nachtraege': 'Nachträge', 'state:nachweis': 'Nachweise', 'state:qualis': 'Nachweise der Mitarbeiter', 'state:nichtkonformitaeten': 'Abweichungen', 'state:personalakte': 'Personalakte', 'state:projekte': 'Projekte', 'state:rechnreg': 'Rechnungen', 'state:rechnungzuordnung': 'Zuordnung der Rechnungen',
-  'state:sonstige_antraege': 'Weitere Anträge', 'state:statistik': 'Statistik', 'state:statistik_befunde': 'Befunde der Statistik', 'state:statistik_entscheidungen': 'Entscheidungen der Statistik', 'state:statistik_wirtschaftregeln': 'Regeln der Statistik', 'state:tankbelegzuordnung': 'Zuordnung der Tankbelege',
-  'state:unterkunft': 'Häuser und Betten', 'state:unterkunft_probleme': 'Probleme bei Unterkünften', 'state:unterkunft_vertraege': 'Verträge der Unterkünfte', 'state:unterkunft_zahlungen': 'Zahlungen der Unterkünfte', 'state:unterkunft_zuordnungen': 'Belegung der Betten', 'state:verwaltung': 'Verwaltung', 'state:zeitbefunde': 'Befunde der Zeiten',
+  'state:anschlaege': 'Aushänge', 'state:auditmappen': 'Audit-Mappen', 'state:buero': 'Büro', 'state:buerokonfig': 'Büro', 'state:wa': 'Gesendete Nachrichten', 'state:dateien_status': 'Stand der Dateien', 'state:dispomsgs': 'Nachrichten im Büro', 'state:dokumentationen': 'Dokumentationen', 'state:nachweis': 'Nachweise', 'state:personalakte': 'Personalakte', 'state:zeitbefunde': 'Befunde der Zeiten',
 }
-/** Une clé → son mot pour l'écran ; jamais le code. */
-export const wortFuer = (k) => (/^plan:/.test(k) ? 'Wochenplan' : WORT[k] || 'weitere Angaben')
+/** Une clé → son mot pour l'écran, le même que dans la liste de la page (gefallen.js) ; jamais le code. */
+export const wortFuer = (k) => (istGlocke(k) ? 'Signale' : quelleWort('app_state#' + k) || WORT[k] || 'weitere Angaben')
 export const worteFuer = (keys) => [...new Set(keys.map(wortFuer))]
 
 const alsTabelle = (k) => 'app_state#' + k, nennt = (liste, k) => liste.some((x) => trifft(x, alsTabelle(k)) || trifft(alsTabelle(k), x))

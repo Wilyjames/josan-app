@@ -20,6 +20,8 @@ export function weltLesen(stand, montage) {
   return { gelesen: true, welt: fahrerSetzen(stand && stand.welt ? stand.welt : WELT.welt, stand), von, bis, mehrdeutig: new Set(liste(WELT.mehrdeutig)), idVon: (id) => String(id), fremd: [...liste(WELT.fremd), ...liste(stand && stand.fremdPlus)],
     inFenster: (s) => tag(s) >= von && tag(s) <= bis, namen: WELT.namen, nichtGelesen: liste(WELT.nichtGelesen) }
 }
+// la page change son monde (weltSetzen) sans changer l'état : elle ne garde rien d'un calcul à l'autre
+export const merkNeu = () => null, weltGemerkt = (stand, montage) => weltLesen(stand, montage)
 function schein(id, bis) { const s = WELT && WELT.schein ? WELT.schein[id] : null; if (s == null) return 'unbekannt'; if (typeof s === 'string') return s; let r = s[0][1]; for (const [ab, x] of s) if (bis >= ab) r = x; return r }
 export function fahrerSetzen(welt) {
   if (!welt || !liste(welt.engagements).some((e) => e.fahrzeug)) return welt

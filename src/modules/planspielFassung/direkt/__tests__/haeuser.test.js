@@ -70,6 +70,21 @@ describe('planspielFassung · direkt · haeuser', () => {
     expect(zahl([D1.bruecke.person_regel.r])).toEqual(zahl([voll.bruecke.person_regel.r])); expect(D1.bruecke.person_regel.x).toBe(voll.bruecke.person_regel.x); expect(D1.bruecke.system).toEqual({ r: [[], [], []], x: 0, zu: 1 })
   })
   it('Einsatzleitung zu und Wochenplan nicht gelesen: ein Fehler, keine leeren Bahnhöfe', () => { const W = welt(); W.BAU['profil/einsatzleiter'] = { art: 'verweigert', m: null }; expect(() => haeuserForm(W)).toThrow('Wochenplan: nicht gelesen') })
+  it('eine Brücke ohne ihre Quelle sagt es: nicht gelesen ist nicht „nichts eingetragen“, und ohne Recht ist sie zu', () => {
+    const IDS = ['person', 'einweisung', 'fahrzeug', 'fahrt', 'unterkunft', 'material', 'kraftstoff', 'system'], bruecken = (f) => { const w = welt(); w.BAU['profil/einsatzleiter'].m.objekte.forEach((o, i) => { o.bedingungen = IDS.map((id) => ({ id, ...f(id, i) })) }); return haeuserForm(w).D1.bruecke }
+    const voll = (text, zustand = 'ohne') => ({ zustand, text, name: 'X: ' + text }), kurz = (b) => [b.r.map((x) => x.length), b.ng, b.zu]
+    for (const b of Object.values(bruecken(() => voll('nicht gelesen')))) expect(kurz(b)).toEqual([[2, 0, 0], 2, undefined])   // alle acht, nicht nur System
+    for (const b of Object.values(bruecken(() => voll('nichts eingetragen')))) expect(kurz(b)).toEqual([[2, 0, 0], undefined, undefined])   // gelesen und leer: wie bisher
+    expect(kurz(bruecken((_, i) => (i ? voll('gelesen', 'ok') : voll('nicht gelesen: von Hand eingetragene Fahrten'))).fahrt)).toEqual([[1, 0, 1], 1, undefined])
+    expect(kurz(bruecken(() => voll('nicht gelesen: das sehen nur Geschäftsführung und Administrator')).system)).toEqual([[2, 0, 0], undefined, 1])
+    expect(kurz(bruecken(() => voll('1 wiederholter Fehler in 14 Tagen', 'offen')).system)).toEqual([[0, 2, 0], undefined, undefined])
+  })
+  it('System aus der Einsatzleitung der App: Fehlerliste nicht gelesen → ng ; gelesen, 0 Fehler → frei', async () => {
+    const { einsatzModell } = await import('../../../planspiel1215/lesen/innen/modell1222/einsatzWoche.js'), { einsatzleitungModell } = await import('../../../planspiel1215/lesen/innen/modell1222/einsatzleitung.js')
+    const tage = (f) => Array.from({ length: 7 }, (_, d) => f(d)), week = { monday: '2026-03-02', blocks: [{ titles: tage((d) => (d < 2 ? 'Bau 0' : '')), days: tage((d) => ({ uhrzeit: d < 2 ? '07:00-15:00' : '', status: '' })), pers: [] }] }
+    const system = (diagnose, profil = 'chefin') => { const w = welt(); w.BAU['profil/einsatzleiter'].m = { ...w.BAU['profil/einsatzleiter'].m, ...einsatzleitungModell(einsatzModell({ weeks: [week], mitarbeiter: [], baustellen: [], einsaetze: [], diagnose }, { profil, heute: HEUTE, rechte: ['plan'] })) }; const b = haeuserForm(w).D1.bruecke.system; return [b.r.map((x) => x.length), b.ng, b.zu] }
+    expect([system(null), system(0), system(null, 'einsatzleiter')]).toEqual([[[2, 0, 0], 2, undefined], [[0, 0, 2], undefined, undefined], [[2, 0, 0], undefined, 1]])
+  })
   it('eine abgesagte Schicht steht an keinem Bahnhof und auf keiner Brücke; ihr Haus behält sie', () => {
     const w = welt(); w.BAU['profil/einsatzleiter'].m.objekte.push({ ...schicht(7, 'Bau 0', []), weg: Array.from({ length: 7 }, () => ({ zustand: 'entfaellt' })) }); const { D1 } = haeuserForm(w)
     for (const r of [...D1.bahn, ...Object.values(D1.bruecke).map((b) => b.r)]) expect(r.flat()).toHaveLength(2); expect(D1.h.einsatzleitung.r[0].d).toHaveLength(3)

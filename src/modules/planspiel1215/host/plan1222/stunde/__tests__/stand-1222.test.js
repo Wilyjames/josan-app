@@ -237,6 +237,9 @@ describe("le goulot expliqué, l'origine, les garde-fous", () => {
       return JSON.stringify([s, Z.zieleDesProfils({ profil: "fuhrpark", daten: d, faelle, heute: HEUTE, jetzt: JETZT, ...o })]); };
     const faelle = [FAELLE, null, [], FAELLE.slice(0, 1)], zeiten = [null, "vorwoche", "naechste"];
     for (const z of zeiten) for (const f of faelle) expect(bau(f, z, { gemerkt })).toBe(bau(f, z, {}));
+    // ce qui est gardé n'est jamais modifié : gelé, le même calcul passe et rend la même chose
+    const eis = (x) => { if (x && typeof x === "object" && !Object.isFrozen(x)) { Object.freeze(x); for (const v of x instanceof Map ? x.values() : Object.values(x)) eis(v); } }; for (const [k, v] of merk) if (/^(leit|bed|uhr)\|/.test(k)) eis(v); expect([...merk.keys()].filter((k) => /^(leit|bed|uhr)\|/.test(k)).length).toBeGreaterThan(3);
+    for (const z of zeiten) for (const f of faelle) expect(bau(f, z, { gemerkt })).toBe(bau(f, z, {}));
     const n = rechnet; for (const z of zeiten) bau(FAELLE, z, { gemerkt }); expect(rechnet).toBe(n);
     expect(bau(FAELLE, null, {})).not.toBe(bau(null, null, {}));   // la file change bien l'état : la comparaison n'est pas vide
   });

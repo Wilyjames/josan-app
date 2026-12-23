@@ -5,7 +5,7 @@ import fs from "node:fs"; import path from "node:path";
 const arg = (n, d) => { const i = process.argv.indexOf("--" + n); return i < 0 ? d : process.argv[i + 1]; }; process.env.TZ = "Europe/Berlin";
 const { bankStarten } = await import("../planspiel-abnahme-1222/bank.mjs"), bank = await bankStarten({ karte: arg("karte"), an: ["planspiel:fassung_1223", "planspiel:plan_konzept_1222", "planspiel:innen_modell_1222"], dist: arg("dist") }); bank.db.parsers[1082] = (x) => x;
 // [clé, une maison touchée, son mot, une maison qui ne lit pas cette clé]
-const FAELLE = [["state:fuelreq", "fuhrpark", "Tankanfragen", "material"], ["state:material", "material", "Material", "kraftstoff"]];
+const FAELLE = [["state:fuelreq", "fuhrpark", "Kraftstoff-Anfragen", "material"], ["state:material", "material", "Material", "kraftstoff"]];
 let rot = 0; const ok = (n, w, d = "") => { console.log(`${w ? "OK  " : "ROT "} ${n}${d ? ` · ${d}` : ""}`); if (!w) rot++; return w; }, warte = (ms) => new Promise((r) => setTimeout(r, ms));
 const bis = async (f, max) => { const t = Date.now(); while (Date.now() - t < max) { const x = await f().catch(() => null); if (x) return x; await warte(100); } return null; };
 try {
@@ -23,8 +23,8 @@ try {
     for (const [key, h, wort, anders] of FAELLE) {
       await s.ruhig(20000); await warte(4000); const vor = await haus(h), g0 = (await post()).at(-1).gelesen; await warte(61000);   // une minute : l'heure de la maison et celle de la ville doivent se distinguer
       let zu = 0; s.stoerung = (pf, m, alles) => { const t = alles.includes(key); if (t) zu++; return t; }; s.klingel(key);
-      const st = await bis(async () => (await post()).filter((x) => x.gelesen > g0 && x.ng.some((q) => (q.grund || "").includes(wort))).at(-1), 60000);
-      ok(`${key} : la page nomme ce qui manque, et la ville a été relue`, !!st, st ? `${zu} refus · ${st.ng.filter((q) => (q.grund || "").includes(wort)).map((q) => `${q.was} (${q.grund}, ${q.stand})`).join(" · ")}` : `${zu} refus · ${JSON.stringify((await post()).at(-1)).slice(0, 400)}`);
+      const st = await bis(async () => (await post()).filter((x) => x.gelesen > g0 && x.ng.some((q) => q.was === wort)).at(-1), 60000);
+      ok(`${key} : la page nomme ce qui manque, et la ville a été relue`, !!st, st ? `${zu} refus · ${st.ng.filter((q) => q.was === wort).map((q) => `${q.was} (${q.grund}, ${q.stand})`).join(" · ")}` : `${zu} refus · ${JSON.stringify((await post()).at(-1)).slice(0, 400)}`);
       const nun = await bis(async () => { const x = await haus(h); return x && /Stand von \d\d:\d\d Uhr/.test(x.a) && x; }, 40000); await warte(600); await bild(`${key.slice(6)}-1-${h}`);
       ok(`${h} : dit en tête ce qui manque et l'heure`, !!nun && nun.a.startsWith(`${wort}: nicht gelesen, Stand von `) && nun.sicht.includes(nun.a.slice(0, 40)), (nun || (await haus(h)) || {}).a); ok(`${h} : garde son contenu`, !!nun && nun.d === vor.d, `${vor.d} → ${nun && nun.d}`);
       const x = await haus(anders); await warte(600); await bild(`${key.slice(6)}-2-${anders}`); ok(`${anders} : relu, ne dit rien`, !!x && !/Stand von/.test(x.a) && !x.ng.includes(wort), x && x.a);

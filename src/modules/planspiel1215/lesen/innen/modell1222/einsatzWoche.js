@@ -62,7 +62,7 @@ export function einsatzModell(q0 = {}, { profil = null, uhr = null, heute: h0 = 
   const arr = (k) => (Array.isArray(q[k]) ? q[k].filter(istObj) : null);
   const W = arr("weeks"), woche = W ? W.find((w) => { const m = isoTag(w.monday); return !!m && m >= g.von && m <= g.bis; }) || null : null;
   const FZ = arr("fahrzeuge"), ZU = arr("zuordnungen"), FG = arr("fahrgemeinschaften"), VS = arr("vorschlaege"), UN = arr("unterkuenfte"), SP = arr("sperren"), TA = arr("tankanfragen"), MAT = arr("material"), NW = arr("nachweise"), nwOffen = q.nachweise === null;
-  const nwVon = new Map(liste(NW).map((x) => [`${isoTag(x.montag)}|${x.bi}|${isoTag(x.datum)}|${txt(x.ma)}`, x.st])), fahrtVon = fahrtRegel(q), HAND_OFFEN = q.fahrten === null;
+  const nwVon = new Map(liste(NW).map((x) => [`${isoTag(x.montag)}|${x.bi}|${isoTag(x.datum)}|${txt(x.ma)}`, x.st])), HAND_OFFEN = q.fahrten === null;
   const LN = istObj(q.lnState) ? q.lnState : null;
   const N = namenRegel(profil, { selbst, mitarbeiter: q.mitarbeiter });
   const bauId = baustellenIndex(q.baustellen);
@@ -251,6 +251,7 @@ export function einsatzModell(q0 = {}, { profil = null, uhr = null, heute: h0 = 
   befunde.sort((a, b) => RANG[a.schwere] - RANG[b.schwere] || String(a.frist || "9").localeCompare(String(b.frist || "9")) || String(a.uhr || "").localeCompare(String(b.uhr || "")) || a.id.localeCompare(b.id));
 
   // ---------- maillons et conditions de chaque Schicht ----------
+  const fahrtVon = fahrtRegel({ ...q, plan: schichten.filter((s) => !s.storniert).flatMap((s) => s.leute.filter((l) => l.maId).map((l) => ({ ma: l.maId, datum: s.datum, baustelle: s.titel }))) });   // tout le plan de la semaine : un trajet peut servir plusieurs Baustellen
   for (const s of schichten) {
     s.zustand = s.storniert ? "storniert" : s.befunde.some((f) => f.schwere === "blockiert") ? "blockiert" : s.befunde.length ? "offen" : !s.leute.length ? "offen" : s.vergangen && s.ln === NG ? "ng" : "bereit";   // AU-4.2a : Nachweise nicht gelesen → weder « erledigt » noch grün
     s.zustandText = s.storniert ? (/ausfall/i.test(s.status) ? "Ausfall" : "storniert") : s.zustand === "blockiert" || s.zustand === "offen" ? (s.befunde.find((f) => f.schwere === "blockiert") || s.befunde[0]).titel : s.zustand === "ng" ? `Leistungsnachweis: ${NG}` : s.vergangen ? "erledigt" : "bereit";
@@ -285,20 +286,22 @@ export function einsatzModell(q0 = {}, { profil = null, uhr = null, heute: h0 = 
   }
   function bedingungenVon(s) {
     const n = s.leute.length, weg = s.leute.filter((l) => l.abwesend).length;
-    const c = (key, titel, wer, zustand, text) => ({ key, titel, profil: PROFIL[wer], zustand, text });
+    const c = (key, titel, wer, zustand, text, ohne = null) => ({ key, titel, profil: PROFIL[wer], zustand, text, ...(ohne != null && { ohne }) });   // `ohne` : combien de personnes n'ont rien, dit à part du texte
     const niemand = ["offen", "niemand eingeteilt"];
     const F = s.fahrzeuge.map((x) => fahrzeuge.get(x.slice(9)));
     const sperre = F.find((f) => (f.befunde || []).some((b) => b.schwere === "blockiert"));
     const imBett = s.leute.filter((l) => l.maId && bettAm.has(`${l.maId}|${s.datum}`)).length;
-    const nichtDa = s.leute.filter((l) => l.maId && !l.abwesend), fahrt = (l) => fahrtVon(l.maId, s.datum, { vorbei: s.vergangen, baustelle: s.titel }), ohneF = nichtDa.filter((l) => !fahrt(l)), autoF = nichtDa.filter((l) => fahrt(l) === "auto").length, zuN = s.leute.filter((l) => l.gilt === "ungueltig" && !l.abwesend).length, unklarN = s.leute.some((l) => l.gilt === "unklar"), matZu = s.matStand.filter((m) => m.offen);
+    const nichtDa = s.leute.filter((l) => l.maId && !l.abwesend), fahrt = (l) => fahrtVon(l.maId, s.datum, { vorbei: s.vergangen, baustelle: s.titel }), ohneF = nichtDa.filter((l) => !fahrt(l)), autoF = nichtDa.filter((l) => fahrt(l) === "auto").length, pruefN = nichtDa.filter((l) => fahrt(l) === "pruefen").length, zuN = s.leute.filter((l) => l.gilt === "ungueltig" && !l.abwesend).length, unklarN = s.leute.some((l) => l.gilt === "unklar"), matZu = s.matStand.filter((m) => m.offen);
     const lager = liste(s.material).filter((x) => txt(x.artikel)).length, matN = liste(s.material).length;
     const tankOffen = liste(s.tank).filter((x) => /offen|eingereicht|angefragt|neu/i.test(txt(x.status))).length;
+    const ohneText = ohneF.length ? `${ohneF.length} von ${nichtDa.length} ohne eingetragene Fahrt` : "", pruefText = pruefN ? `${zahlWort(pruefN, "Person", "Personen")}: Fahrt da, Baustelle prüfen` : "";
     const x = [
       ["person", "Person einsatzbereit", "verwaltung", ...(!n ? niemand : !SP ? ["ng", NG] : weg || (zuN && !s.vergangen) ? ["fehlt", [weg && `${weg} von ${n} abwesend`, zuN && !s.vergangen && `bei ${zuN} von ${n} gilt ein Nachweis nicht`].filter(Boolean).join(", ")] : (nwOffen || unklarN) && !s.vergangen ? ["ng", `niemand abwesend, Nachweise der Personen ${NG}`] : ["ja", NW && !s.vergangen ? "niemand abwesend, Nachweise gültig" : "niemand abwesend"])],
       ["einweisung", "Eingewiesen", "qm", ...(!s.einweisung ? ["kein", "keine Einweisung vorgeschrieben"] : [EINGEWIESEN.has(s.einweisung) ? "ja" : "offen", EINWEISUNG_TEXT[s.einweisung] || "vorgeschrieben, Stand fehlt"])],
       ["fahrzeug", "Fahrzeug und Fahrer", "fuhrpark", ...(!FZ || !ZU ? ["ng", NG] : !n ? niemand : sperre ? ["fehlt", `${sperre.titel}: ${sperre.tuevVorbei ? "TÜV abgelaufen" : "steht nicht bereit"}`] : F.length ? ["ja", F.map((f) => f.titel).join(", ")] : ["kein", "kein Fahrzeug zugeordnet"])],
-      ["fahrt", "Fahrt", "fahrgemeinschaft", ...(!FG ? ["ng", NG] : !n ? niemand : s.fahrt.some((f) => f.offen) ? ["offen", `Vorschlag nicht entschieden${ohneF.length ? `, ${ohneF.length} von ${nichtDa.length} ohne eingetragene Fahrt` : ""}`] : !nichtDa.length ? ["kein", "keine Fahrt eingetragen"] : !ohneF.length ? ["ja", [nichtDa.length - autoF && `${zahlWort(nichtDa.length - autoF, "Person", "Personen")} mit eingetragener Fahrt`, autoF && `${zahlWort(autoF, "Person", "Personen")} mit Auto`].filter(Boolean).join(", ")]
-        : HAND_OFFEN ? ["ng", `${NG}: von Hand eingetragene Fahrten`] : ["kein", ohneF.length === nichtDa.length ? "keine Fahrt eingetragen" : `${ohneF.length} von ${nichtDa.length} ohne eingetragene Fahrt`])],
+      ["fahrt", "Fahrt", "fahrgemeinschaft", ...(!FG ? ["ng", NG] : !n ? niemand : s.fahrt.some((f) => f.offen) ? ["offen", ["Vorschlag nicht entschieden", ohneText, pruefText].filter(Boolean).join(", ")] : !nichtDa.length ? ["kein", "keine Fahrt eingetragen"]
+        : HAND_OFFEN && ohneF.length + pruefN ? ["ng", `${NG}: von Hand eingetragene Fahrten`] : pruefN ? ["offen", [ohneText, pruefText].filter(Boolean).join(", ")] : ohneF.length ? ["kein", ohneF.length === nichtDa.length ? "keine Fahrt eingetragen" : ohneText]
+          : ["ja", [nichtDa.length - autoF && `${zahlWort(nichtDa.length - autoF, "Person", "Personen")} mit eingetragener Fahrt`, autoF && `${zahlWort(autoF, "Person", "Personen")} mit Auto`].filter(Boolean).join(", ")]), FG && n && !HAND_OFFEN ? ohneF.length : null],
       ["unterkunft", "Unterkunft", "unterkunft", ...(!UN ? ["ng", NG] : !n ? niemand : imBett === n ? ["ja", `${zahlWort(imBett, "Bett", "Betten")} belegt`] : imBett ? ["kein", `${imBett} von ${n} mit Bett`] : ["kein", "keine Unterkunft eingetragen"])],
       ["material", "Material", "material", ...(matZu.length && !s.vergangen ? ["offen", `${matZu.map((m) => `${m.name} (${m.status})`).join(", ")}`] : s.material == null ? ["ng", NG] : !matN ? ["kein", "kein Material eingetragen"] : lager === matN ? ["ja", `${zahlWort(matN, "Artikel", "Artikel")} aus dem Lager`] : ["offen", `${matN - lager} von ${matN} ohne Lagerartikel`])],
       ["kraftstoff", "Kraftstoff", "kraftstoff", ...(s.tank == null ? ["ng", NG] : tankOffen ? ["offen", zahlWort(tankOffen, "Tankanfrage offen", "Tankanfragen offen")] : liste(s.tank).length ? ["ja", "Tankanfrage beantwortet"] : ["kein", "keine Tankanfrage"])],

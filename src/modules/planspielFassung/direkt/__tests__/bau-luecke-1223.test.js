@@ -30,8 +30,8 @@ describe('ein Schlüssel fällt: nur die Häuser, die ihn lesen', () => {
   it('Tankanfragen weg: Fuhrpark behält seinen Stand mit SEINER Uhr und nennt, was fehlt; Material ist frisch', async () => {
     const A = K0(0); expect((await einer(A)).luecke).toBeUndefined(); aus.add('state:fuelreq'); stand = 2
     const B = K0(20, A), e = await einer(B), { BAU } = B
-    expect(e).toMatchObject({ zustand: 'fertig', kopie: ['state:fuelreq'], luecke: { worte: ['Tankanfragen'], seit: J } })
-    expect(BAU.fuhrpark).toMatchObject({ m: { stand: 1 }, fehlt: ['Tankanfragen'], seit: J }); expect(BAU.material).toMatchObject({ m: { stand: 2 } }); expect(BAU.material.fehlt).toBeUndefined()
+    expect(e).toMatchObject({ zustand: 'fertig', kopie: ['state:fuelreq'], luecke: { worte: ['Kraftstoff-Anfragen'], seit: J } })
+    expect(BAU.fuhrpark).toMatchObject({ m: { stand: 1 }, fehlt: ['Kraftstoff-Anfragen'], seit: J }); expect(BAU.material).toMatchObject({ m: { stand: 2 } }); expect(BAU.material.fehlt).toBeUndefined()
     // zwei Durchgänge später immer noch weg: die Uhr bleibt die der letzten echten Lesung
     const C = K0(40, B); await einer(C); expect(C.BAU.kraftstoff).toMatchObject({ seit: J, m: { stand: 1 } })
     // wieder da: alles frisch, keine Lücke
@@ -39,7 +39,7 @@ describe('ein Schlüssel fällt: nur die Häuser, die ihn lesen', () => {
   })
   it('beim ersten Öffnen: „nicht gelesen“ mit dem Namen, nie der Inhalt der Kopie', async () => {
     aus.add('state:fuelreq'); const A = K0(0); expect((await einer(A)).zustand).toBe('fertig')
-    expect(A.BAU.kraftstoff).toMatchObject({ m: null, art: 'fehler', fehler: 'Tankanfragen: nicht gelesen' }); expect(A.BAU.qm.m.stand).toBe(1)
+    expect(A.BAU.kraftstoff).toMatchObject({ m: null, art: 'fehler', fehler: 'Kraftstoff-Anfragen: nicht gelesen' }); expect(A.BAU.qm.m.stand).toBe(1)
   })
   it('ein anderer Tag gilt nicht mehr: „heute“ wäre falsch', async () => {
     const A = K0(0); await einer(A); aus.add('state:fuelreq'); const B = K0(24 * 60, A); await einer(B); expect(B.BAU.fuhrpark.m).toBe(null)
@@ -67,14 +67,14 @@ describe('der Rest der Kette', () => {
   })
   it('Dauerlauf: ein Haus mit Lücke wird von selbst nachgelesen, sobald der Schlüssel wieder da ist, und nur die Betroffenen', async () => {
     const st = []; let min = 0; const d = dauerlaufNeu({ teile: [quelle, teil], kontext: async (alt) => K0(min++, alt), fertig: (s) => { st.push(s) }, wiederMs: [30, 30, 30], ruheMs: 0, atmen: null, fenster: false })
-    await d.start(); aus.add('state:fuelwk'); d.geaendert(['app_state#state:fuelwk']); await warte(60); expect(lochIn(d.stand().K.BAU)).toEqual(['Tankwochen'])
-    d.geaendert(['app_state#state:dispomsgs']); await warte(60); expect(lochIn(d.stand().K.BAU)).toEqual(['Tankwochen'])   // ein anderer Durchgang vergisst die Lücke nicht
+    await d.start(); aus.add('state:fuelwk'); d.geaendert(['app_state#state:fuelwk']); await warte(60); expect(lochIn(d.stand().K.BAU)).toEqual(['Kraftstoff'])
+    d.geaendert(['app_state#state:dispomsgs']); await warte(60); expect(lochIn(d.stand().K.BAU)).toEqual(['Kraftstoff'])   // ein anderer Durchgang vergisst die Lücke nicht
     aus.clear(); stand = 3; gelesen = []; await warte(120); expect(lochIn(d.stand().K.BAU)).toEqual([]); expect(d.stand().K.BAU.finanzen.m.stand).toBe(3); expect(gelesen).not.toContain('material')
     const n = st.length; await warte(80); expect(st.length).toBe(n); d.halt()
   })
   it('die Seite nennt, was fehlt, mit der Uhr; ohne Lücke nichts', () => {
-    const e = { name: 'bau', zustand: 'fertig', kopie: ['state:fuelreq'], luecke: { worte: ['Tankanfragen'], seit: J } }
-    expect(sagen([e], [teil], new Map([['bau', J + M]]))).toEqual([{ was: 'Zahlen der Häuser', grund: 'es fehlt: Tankanfragen', stand: new Date(J).toISOString() }]); expect(sagen([{ name: 'bau', zustand: 'fertig' }], [teil], new Map())).toEqual([])
+    const e = { name: 'bau', zustand: 'fertig', kopie: ['state:fuelreq'], luecke: { worte: ['Kraftstoff-Anfragen'], seit: J } }
+    expect(sagen([e], [teil], new Map([['bau', J + M]]))).toEqual([{ was: 'Kraftstoff-Anfragen', grund: 'keine Antwort vom Server', stand: new Date(J).toISOString() }]); expect(sagen([{ name: 'bau', zustand: 'fertig' }], [teil], new Map())).toEqual([])
   })
   it('der Autopilot entscheidet nichts auf einem Haus von vorhin', () => {
     const t = [{ name: 'bau', braucht: [], liefert: ['BAU'], tabellen: [] }, { name: 'f', braucht: ['BAU'], liefert: ['FAELLE'], tabellen: [] }], K = K0(0); for (const [n, w] of [['BAU', { fuhrpark: { m: {}, fehlt: ['Tankanfragen'], seit: J } }], ['FAELLE', []]]) { K.werte.set(n, w); K.zeiten.set(n, J) }

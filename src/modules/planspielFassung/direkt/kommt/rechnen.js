@@ -6,7 +6,7 @@ const NICHT = 'Der Wochenplan ist nicht gelesen.'
 /** Où est une Schicht dans la ville : elle-même, son Leistungsnachweis, sa Fahrt. → [maison, pièce, chose] | null ; `haeuser` : les maisons voulues d'abord. */
 export function platzVon(KENN, o, haeuser = []) {
   if (!o || !o.bd) return null
-  const l = [...((o.dieseWoche && KENN[`schicht:${o.bd}`]) || []), ...(KENN[`schicht:${o.montag}:${o.bd}`] || []), ...(KENN[`ln:${o.montag}:${o.bd}`] || []), ...(KENN[`ohnefahrt:${o.tag}:${o.baustelle}`] || [])]
+  const l = [...((o.dieseWoche && KENN[`schicht:${o.bd}`]) || []), ...(KENN[`schicht:${o.montag}:${o.bd}`] || []), ...(KENN[`ln:${o.montag}:${o.bd}`] || []), ...(KENN[`ohnefahrt:${o.tag}:${o.baustelle}`] || []), ...(KENN[`fahrtpruefen:${o.tag}:${o.baustelle}`] || [])]
   for (const h of [...haeuser, 'einsatzleitung']) { const q = l.find((x) => x[0] === h); if (q) return q }
   return l[0] || null
 }
