@@ -12,6 +12,7 @@ import { alleTeile } from '../direkt/lauf.js'
 import { kontextNeu } from '../direkt/kontext.js'
 import { ichVon } from '../direkt/ich.js'
 import { josanAnschliessen } from '../josan/anschluss.js'
+import { gestenAnschliessen } from '../direkt/gesten/anschluss.js'
 import { zwillingEchtzeit } from '../../zwillingZustand/echtzeit.js'
 import { antriebNeu } from './antrieb.js'
 import { horchen } from './horchen.js'
@@ -55,9 +56,10 @@ export default function FassungHost({ profil, onZu, porten = PORTEN }) {
     const X = B.current = buehneNeu({ antrieb: (o) => porten.antrieb(o, profil), horcher: porten.horcher, letzteHolen: porten.letzteHolen, wer: porten.wer(), ich: ichVon(profil), mensch: porten.mensch(profil), ursprung: window.location.origin, zeige: setB, schliessen: () => zu.current && zu.current() })
     if (ref.current) X.rahmenSetzen(ref.current)
     const josanAb = josanAnschliessen({ rahmen: () => ref.current && ref.current.contentWindow })
+    const gestenAb = gestenAnschliessen({ rahmen: () => ref.current && ref.current.contentWindow })   // ein Handgriff der Stadt öffnet seinen Bildschirm
     window.addEventListener('message', X.nachricht); X.los()
     const h = document.documentElement, alt = h.style.overflow; h.style.overflow = 'hidden'
-    return () => { window.removeEventListener('message', X.nachricht); josanAb(); X.stop(); h.style.overflow = alt }
+    return () => { window.removeEventListener('message', X.nachricht); josanAb(); gestenAb(); X.stop(); h.style.overflow = alt }
   }, [profil, porten])
   const rahmen = (el) => { ref.current = el; if (el && B.current) B.current.rahmenSetzen(el) }   // la page parle avant la fin de son chargement
   const zurueck = <button type="button" data-geste="planspiel-fassung-zu" onClick={() => onZu && onZu()}>{tt('Zurück zur App')}</button>
