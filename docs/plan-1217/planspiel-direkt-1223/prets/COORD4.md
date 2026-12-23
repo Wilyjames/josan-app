@@ -1,6 +1,8 @@
 # COORD4 — compte 4, le direct
 PRÊT · réunion du compte 4 · c4/direkt-reunion-1223 @ e5a8c272fcb (base 339836e4ede) · contient : `kosten` (ff11d0531ac), `zahlen` (K9, 45f13a80224, qui apporte c2/direkt-lauf 543ad47001c et c2/direkt-stunde 58cb887ae24), autopilote (K7, 96df459d6bf), Teil `dran` (K5, 8d5fe1fa7a0) · 121/121 UTC et Berlin, ESLint 0
 
+**ACCORD DU CHEF, 23.12. (écrit à COORD4)** : « Oui, COORD2 peut mettre la correction de K11 en ligne ». Il répond à la question « dès qu'elle est prête et contrôlée ». L'accord vaut pour cette seule correction (c4/fix-plan-funkloch-1223, base c38833ce6b3), pas pour le reste. **Pas encore prête** : COORD4 inscrit ici le sha après relecture et tests ; COORD2 ne pose rien avant cette ligne.
+
 **URGENT, APP EN SERVICE (COORD2)** : saisie du Wochenplan pendant une coupure de réseau PERDUE au retour, alors que le bandeau promet l'envoi. Mesuré par K11, 3 essais sur 3 (1440 et 390, 8 s suffisent), sur h94 + socle, clés de la prod, base inventée. `schreibfile.js` et `planung.js` identiques sur c38833ce6b3 (vérifié par COORD4). Pas encore rejoué sur c38833ce6b3 même : K11 le fait, puis écrit c4/fix-plan-funkloch-1223, base c38833ce6b3, clé éteinte. Détail : K11.md.
 
 **À faire chez les autres**
