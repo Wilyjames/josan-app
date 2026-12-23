@@ -10,7 +10,7 @@
 //   . une rafale ne fait qu'une relecture (`ruheMs` de calme, au plus tard après `ruheMaxMs`) ;
 //   . ce qui a échoué est relu de lui-même (10 s, 30 s, 1 min, puis toutes les 5 min) ; un refus de droit n'est pas relu en boucle ;
 //   . une lecture tombée sur la copie de l'appareil (frisch.js) est relue dès que l'app relit de nouveau ces clés, sans attendre le délai ;
-//   . `gelesen` n'est jamais plus frais que ce que la page montre : maisons (D1) ou reste (D2) non relus → l'heure de leur dernière vraie lecture ;
+//   . `gelesen` n'est jamais plus frais que ce que la page montre : maisons (D1) ou reste (D2) non relus → l'heure dite au dernier passage où ils l'étaient ;
 //   . à minuit (heure de Berlin) tout est relu : le jour, la semaine et les délais changent ;
 //   . un Teil qui dépend de l'heure le dit : tabellen: ['uhr'] ; l'hôte appelle alors geaendert(['uhr']) quand il veut les rafraîchir.
 // ============================================================
@@ -22,8 +22,12 @@ export const WIEDER_MS = Object.freeze([10000, 30000, 60000, 300000]), GLEICH_MS
 
 export function dauerlaufNeu({ teile, kontext, fertig = null, stueck = null, melde = null, ruheMs = 400, ruheMaxMs = 2000, gleichzeitig = 3, maxMs, wiederMs = WIEDER_MS, atmen, zeuge = zeugeNeu, auf = aufLeseFehler, wieder: daWieder = wiederDa } = {}) {
   let K = null, bericht = null, reihe = new Map(), laeuft = null, ganz = false, tab = new Set(), neuLesen = false, ruhe = null, seit = 0, wieder = null, fehlschlaege = 0, steuer = null, aus = false, paesse = 0, ganzNachholen = false, nurTeil = false, kopie = []
-  /** L'heure que la page peut dire. null : ce qui la porte n'a jamais été lu. */
-  const stundeVon = (r) => { const alt = ['D1', 'D2'].filter((w) => !K.werte.has(w) && teile.some((t) => t.liefert.includes(w))).map((w) => K.letzte.get(w)?.gelesen ?? null); return !alt.length ? r.gelesen : alt.includes(null) ? null : Math.min(...alt) }
+  /**
+   * L'heure que la page peut dire. D1 ou D2 non relus : la ville reste celle du dernier passage où les deux étaient là, avec l'heure dite alors
+   * (pas celle de leur calcul : un D1 inchangé depuis dix minutes a été confirmé à chaque passage). null : jamais lus.
+   */
+  let gesagt = null
+  const stundeVon = (r) => { if (['D1', 'D2'].every((w) => K.werte.has(w) || !teile.some((t) => t.liefert.includes(w)))) gesagt = r.gelesen; return gesagt }
   const standVon = (r, teilweise) => ({
     K, bericht: r.bericht, fehler: r.fehler, ms: r.ms, gelesen: stundeVon(r), teilweise,
     // à dire sur la page : « nicht gelesen » avec sa raison, et l'heure de la dernière valeur s'il y en a une
