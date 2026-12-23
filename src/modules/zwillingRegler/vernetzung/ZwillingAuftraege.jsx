@@ -5,7 +5,7 @@
 //  ordres « faellig » (délai d'Einspruch passé, ou Ja donné) s'exécutent (faelligeAusfuehren) ; puis la liste est lue. Gestes : Vorschlag → Verwerfen ; nach Ja → Ja, ausführen / Nein ; Einspruchsfrist → Einspruch ;
 //  ausgeführt → Rückgängig (si le geste le permet). Heures affichées en heure de Berlin. Textes allemands, aucun nom.
 // ============================================================
-import { useEffect, useState } from "react";
+import { useEffect, useState } from "react"; import { useAutomatikDarf } from "../../../lib/automatikTor.js";
 import { tt } from "../../../i18n.js";
 import { ZpKarte, ZpKopf, ZpListe, ZpZeile, ZpAktion, ZpLeer, ZpFehler, ZpMeldung } from "../premium/Teile.jsx";
 import { gesteVon, gesteGrenzeText } from "../../../lib/vernetzung/gesten.js";
@@ -21,7 +21,7 @@ export default function ZwillingAuftraege({ porten = AUFTRAG_PORTEN }) {
   const [meldung, setMeldung] = useState(null);
   const [laeuft, setLaeuft] = useState(false);
   const lesen = async () => { const l = await porten.lesen({ p_status: OFFEN }); setListe(Array.isArray(l) ? l : { fehler: true }); };
-  useEffect(() => { let weg = false; (async () => { await wirkungLaden(); await vernetzungLauf(porten); await faelligeAusfuehren({}, porten); const l = await porten.lesen({ p_status: OFFEN }); if (!weg) setListe(Array.isArray(l) ? l : { fehler: true }); })(); return () => { weg = true; }; }, []);   // eslint-disable-line react-hooks/exhaustive-deps
+  const automatik = useAutomatikDarf(); useEffect(() => { let weg = false; (async () => { if (automatik) { await wirkungLaden(); await vernetzungLauf(porten); await faelligeAusfuehren({}, porten); } const l = await porten.lesen({ p_status: OFFEN }); if (!weg) setListe(Array.isArray(l) ? l : { fehler: true }); })(); return () => { weg = true; }; }, [automatik]);   // eslint-disable-line react-hooks/exhaustive-deps
   const tun = async (f, gut) => {
     setLaeuft(true);
     try { const r = await f(); setMeldung(r && r.lief ? { ton: "ok", text: gut } : { ton: "fehler", text: "Nicht ausgeführt — bitte erneut versuchen." }); await lesen(); } finally { setLaeuft(false); }

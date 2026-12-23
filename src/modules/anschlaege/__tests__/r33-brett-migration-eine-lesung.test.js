@@ -25,7 +25,7 @@ function speicher() {
   };
 }
 
-const { setDemo } = await import("../../../lib/storage.js");
+const { setDemo } = await import("../../../lib/storage.js"); const { _readFromFuerBank } = await import("../../../data/backendFlag.js");
 const { setVerlaufAkteur } = await import("../../../lib/verlauf.js");
 const { anschlaegeRepository, ANSCHLAEGE_KEY } = await import("../repository.js");
 
@@ -33,7 +33,7 @@ beforeEach(() => {
   tisch = new Map(); zaehler = { get: [], viele: [], set: [] };
   alterWindow = globalThis.window;
   globalThis.window = { storage: speicher(), addEventListener() {}, removeEventListener() {}, dispatchEvent() { return true; } };
-  setDemo(false);
+  setDemo(false); _readFromFuerBank({});   // 23.12 · C4-ABNAHME-3 : la carte est LUE (vide) — jamais lue, aucun automate n'écrit (c4-abnahme3-1223)
   setVerlaufAkteur({ name: "Test master", drole: "master" });
 });
 afterEach(() => { if (alterWindow === undefined) delete globalThis.window; else globalThis.window = alterWindow; });

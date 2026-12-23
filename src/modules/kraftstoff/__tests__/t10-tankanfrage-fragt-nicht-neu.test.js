@@ -95,6 +95,7 @@ function wertVon(token, u) {
     case "abs": return u.abs;
     case "verf": return u.verf;
     case "nurLesen": return u.nurLesen;
+    case "automatik": return true;   // 23.12 · C4-ABNAHME-3 : la carte des réglages est lue
     default: throw new Error(`T10 : dépendance inconnue dans l'effet A2 — ${token}`);
   }
 }

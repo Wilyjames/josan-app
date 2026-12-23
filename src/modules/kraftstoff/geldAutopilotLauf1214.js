@@ -8,7 +8,7 @@
 //  Clés AUS, ou niveau du domaine geld < 4 (lecteur unique d'AUTO), ou lecteur absent : rien n'est appelé — l'app d'aujourd'hui.
 //  La Zuordnung Tankbeleg ne passe plus par l'écran : elle est libérée à la Prüfung, dans belegAutoZuordnen (DOK, C).
 // ============================================================
-import { useEffect, useRef } from "react";
+import { useEffect, useRef } from "react"; import { useAutomatikDarf } from "../../lib/automatikTor.js";
 import { geldAutopilotDarf } from "./geldAutopilot1214.js";
 
 export const GELD_AUTOPILOT_ARTEN = ["zuordnung_tankbeleg", "woche_archiviert"];
@@ -68,16 +68,16 @@ export function geldAutopilotTakt(zustand, { art, bereit, kandidaten, ausfuehren
  *  L'écran appelle ce hook avec ses Vorschläge du moment. `bereit` = l'écran a le droit et ses données sont lues.
  */
 export function useGeldAutopilot({ art, kandidaten, ausfuehren, bereit, an = allein, rpc = standardRpc, fertig = null }) {
-  const zustand = useRef(null);
+  const automatik = useAutomatikDarf(); const zustand = useRef(null);
   const letzte = useRef({ kandidaten, ausfuehren, fertig, an, rpc });
   useEffect(() => { letzte.current = { kandidaten, ausfuehren, fertig, an, rpc }; });
   const schluessel = (kandidaten || []).map((k) => (k && k.ref) || "").filter(Boolean).join("|");
   useEffect(() => {
     if (!zustand.current) zustand.current = { versucht: new Set(), laeuft: false };
     const L = letzte.current;
-    geldAutopilotTakt(zustand.current, { art, bereit, kandidaten: L.kandidaten, an: L.an, rpc: L.rpc,
+    geldAutopilotTakt(zustand.current, { art, bereit: bereit && automatik, kandidaten: L.kandidaten, an: L.an, rpc: L.rpc,
       ausfuehren: (k) => letzte.current.ausfuehren(k), fertig: (n) => letzte.current.fertig && letzte.current.fertig(n) });
-  }, [bereit, schluessel, art]);
+  }, [bereit, schluessel, art, automatik]);
 }
 
 /**

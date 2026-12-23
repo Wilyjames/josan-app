@@ -46,7 +46,7 @@
 //  aucune couleur en dur, aucun `!important`, une colonne sous 430 px, cibles
 //  de 44 px, mode sombre complet. Chaque texte d'écran passe par `tt()`.
 // ============================================================
-import { useEffect, useMemo, useRef, useState } from "react"; import { nachfuehrenAufKommandoAn } from "../../../lib/dokument/nachfuehrenAufKommando.js";
+import { useEffect, useMemo, useRef, useState } from "react"; import { useAutomatikDarf } from "../../../lib/automatikTor.js"; import { nachfuehrenAufKommandoAn } from "../../../lib/dokument/nachfuehrenAufKommando.js";
 // 08.10.2026 · Wortlaut 452 : la préparation suit le plan, en temps réel.
 import {
   nachfuehrEntscheid, planStaendeDesKastens, vorbereitungInhalt,
@@ -143,8 +143,8 @@ export default function KontrolleVorbereiten({
   const markeFreigeben = (zeichen) => {
     if (nachgefuehrt.current === zeichen) nachgefuehrt.current = "";
   };
-  useEffect(() => {
-    if (nachfuehrenAufKommandoAn()) return; if (!darfVorbereiten || !onVorbereiten || !freigabeGelesen || !entwurf || vorbereitung.refus) return;   // 17.11 · dokument:nachfuehren_auf_kommando : AN, plus de suivi seul — le bouton de la personne
+  const automatik = useAutomatikDarf(); useEffect(() => {
+    if (!automatik || nachfuehrenAufKommandoAn()) return; if (!darfVorbereiten || !onVorbereiten || !freigabeGelesen || !entwurf || vorbereitung.refus) return;   // 17.11 · dokument:nachfuehren_auf_kommando : AN, plus de suivi seul — le bouton de la personne
     if (!aktuellesDokument || !schonDa.some((d) => d && d.id === aktuellesDokument.id)) return;
     const u = nachfuehrEntscheid({
       letzte: aktuellesDokument, entwurf: erfassungUebernehmen(entwurf, aktuellesDokument) /* R34 : la saisie suit, sans version de plus */, planStaende: planStaendeDesKastens(week, bi), ohneFelder: ["vorbereitet_von"],
@@ -193,7 +193,7 @@ export default function KontrolleVorbereiten({
     // Seuls le plan et la version rangée déclenchent ; les fils de l'hôte
     // changent d'identité à chaque rendu.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [entwurf, aktuellesDokument, schonDa, darfVorbereiten, freigabeGelesen]);
+  }, [entwurf, aktuellesDokument, schonDa, darfVorbereiten, freigabeGelesen, automatik]);
 
   // Choisir « une Schicht » ramène à UN jour : le formulaire n'a qu'un
   // `Datum:`, et laisser trois jours cochés sous ce mot serait un mensonge de
