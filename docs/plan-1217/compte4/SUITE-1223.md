@@ -84,7 +84,7 @@ Un Nachweis échu ou absent n'écarte quelqu'un que si la Sperre est activée. S
 |---|---|
 | Une journée entière d'un Einsatzleiter dans l'app montée, de 06:00 à 18:00 : tout ce qui bloque, qui ment ou qui demande deux fois | A2, fait à 1440 : fecf5e820fd |
 | Une semaine de Lohn, du Nachweis à la clôture (lecture et affichage seulement) : messages, états, impressions | A5 (13:55), fait : 455be54904d |
-| Une Baustelle entière, de la Projektanfrage à la Rechnung : chaque passage d'un écran à l'autre, rien à taper deux fois | C2-BAUSTELLE-GANZ (compte 2, 13:17) |
+| Une Baustelle entière, de la Projektanfrage à la Rechnung : chaque passage d'un écran à l'autre, rien à taper deux fois | C2-BAUSTELLE-GANZ (compte 2, 13:17), fait : 4958fb74b81 |
 | Un nouveau Mitarbeiter, de l'invitation à sa première Schicht finie, au téléphone | Z5 (compte 4), fait : 0d54ec56111 |
 | Lectures lentes et tombées : chaque écran avec le serveur coupé, « nicht gelesen » jamais montré comme 0 | MA-3 (compte 4) : app du Mitarbeiter et points communs du bureau faits (6f2d6daaf43) ; reste par module dans prets/MA-3-SACHEN.md, lot 4 |
 | Droits : 16 profils × tous les écrans, aucun bouton vers une porte fermée, aucun 403 en console | C2-ROLLEN16 (compte 2, 13:17) |
@@ -93,6 +93,6 @@ Un Nachweis échu ou absent n'écarte quelqu'un que si la Sperre est activée. S
 | Deux personnes modifient la même chose en même temps : plan, Antrag, LN, Fahrzeug | MA-TELEFON (compte 4), 13:08 UTC, fait : inventaire MA-TELEFON lignes 45 à 47, lot 3 |
 | Impressions et PDF : chaque document à l'impression A4, longues listes, pages coupées | S1 (compte 4), 13:12 UTC |
 | Changement d'année : KW 53, 31.12. et 01.01., Schicht de nuit, Urlaub reporté, clôture de décembre | C2-JAHRESWECHSEL (compte 2, 13:17) |
-| L'argent d'une Rechnung, écran par écran : payée en partie, sur plusieurs Baustellen, Gutschrift, Storno après paiement ; le même montant partout | C2-BAUSTELLE-GANZ (compte 2, 23.12., 16:22) |
+| L'argent d'une Rechnung, écran par écran : payée en partie, sur plusieurs Baustellen, Gutschrift, Storno après paiement ; le même montant partout | C2-BAUSTELLE-GANZ (compte 2, 23.12., 16:22), fait : dd30eb55a69 |
 | La même journée au téléphone (390) : Einsatzleiter, puis QM ; et les gestes pas joués au bureau (envoyer le plan, répondre, clôturer) | A2 (compte 4), fait : 5143e71116b |
 | Un Mitarbeiter qui part, de la date de sortie au dernier jour, dans l'app montée : Schichten après la sortie, véhicule, logement, Material, Fahrgemeinschaft, compte fermé (sans la paie, faite par P7) | Z5 (compte 4), fait : fd09ca11cf9 |
