@@ -12,7 +12,7 @@
 .zchip.k-aus{--zc:var(--gelb);background:var(--p2)}
 .zchip.k-probe{--zc:var(--lila)}
 .zring{stroke-dasharray:3.3 3;stroke-width:2.4}
-.zprobe{font-style:normal;font-size:12.5px;font-weight:650;color:var(--lila);border:1px solid var(--haar);background:color-mix(in srgb,var(--lila) 12%,transparent);border-radius:var(--r1);padding:2px 6px;letter-spacing:.2px;white-space:nowrap}
+.zprobe{font-style:normal;font-size:12.5px;font-weight:650;color:var(--lila);border:1px solid var(--haar);background:var(--p2);border-radius:var(--r1);padding:2px 6px;letter-spacing:.2px;white-space:nowrap}
 .neben.zprobeK{border-color:var(--haar);color:var(--txt);background:var(--p2)}
 .neben.zprobeK .ico{color:var(--lila)}
 .ngl{color:var(--txt3);font-weight:500}
@@ -50,7 +50,7 @@
 #zband.da .zbk{background:var(--mint);color:#06231d}
 @media(min-width:951px){#flaeche{grid-template-rows:auto minmax(0,1fr)}#zband{grid-column:1;grid-row:1}#stadt{grid-column:1;grid-row:2}#seite{grid-column:2;grid-row:1/3}}
 
-@media(max-width:740px){#zband .zb3 small{font-size:10.500px}#zband .zb3 .zchip>span{display:none}#zband .zchip{font-size:10.500px}#zband .zbk{font-size:12px}#zband.aus .zb1 b,#zband.da .zb1 b{font-size:12px}}
+@media(max-width:740px){#zband .zb3 small{font-size:10.500px}#zband .zb3 .zchip>span{display:none}#zband .zchip{font-size:10.500px}#zband .zbk{font-size:12.5px}#zband.aus .zb1 b,#zband.da .zb1 b{font-size:12.5px}}
 
 /* Reiter über den Zahlen oben links: Welche Zeit zeigen sie? */
 #werte{top:20px}
@@ -72,8 +72,8 @@
 #zeit.zvor .marken button{display:block}
 #zeit.zvor .marken button.li:before{left:0}
 #zeit.zvor .marken button.re:before{left:auto;right:0}
-@media(max-width:740px){#zeit.zvor .schiene{margin-right:18px}#zeit.zvor .marken button,#zeit.zvor .marken button.li,#zeit.zvor .marken button.re{font-size:10px;transform:translateX(-50%);padding:4px 1px}#zeit.zvor .marken button.li:before,#zeit.zvor .marken button.re:before{left:50%;right:auto}}
-@media(max-width:380px){#zeit.zvor .marken button,#zeit.zvor .marken button.li,#zeit.zvor .marken button.re{font-size:9px;padding:4px 0;letter-spacing:-.1px}}
+@media(max-width:740px){#zeit.zvor .schiene{margin-right:18px}#zeit.zvor .marken button,#zeit.zvor .marken button.li,#zeit.zvor .marken button.re{font-size:11px;transform:translateX(-50%);padding:4px 1px}#zeit.zvor .marken button.li:before,#zeit.zvor .marken button.re:before{left:50%;right:auto}}
+@media(max-width:380px){#zeit.zvor .marken button,#zeit.zvor .marken button.li,#zeit.zvor .marken button.re{font-size:11px;padding:4px 0;letter-spacing:-.1px}}
 @media(max-width:345px){#zeit.zvor .marken button:not(.an):not(.li):not(.re){color:transparent;pointer-events:none}#zeit.zvor .marken:has(button:nth-child(2).an) button.li,#zeit.zvor .marken:has(button:nth-child(4).an) button.re{color:transparent}}
 
 /* Karte in der Vorschau: Die Spur ist gepunktet und steht, die Uhr steht bei 46 % des Weges */
@@ -88,7 +88,7 @@
 .hinw span{min-width:0}
 .teil>.hinw{margin-top:10px}
 .teil>.zchip+h2{margin-top:11px}
-.znach{border:1px solid var(--haar);background:color-mix(in srgb,var(--mint) 8%,transparent);border-radius:var(--r1);padding:9px 11px;margin:9px 0 4px}
+.znach{border:1px solid var(--haar);background:var(--p2);border-radius:var(--r1);padding:9px 11px;margin:9px 0 4px}
 .znach b{display:flex;gap:6px;align-items:center;color:var(--txt);font-size:12.5px}
 .znach b .ico{width:15px;height:15px;color:var(--mint)}
 .znach p{font-size:12.5px;margin-top:4px}
@@ -119,7 +119,7 @@
 .zbhf small.zf i{font-style:normal;color:var(--txt3);white-space:nowrap}
 .zbhf strong{font-size:14px;white-space:nowrap;font-weight:640;margin-top:2px}
 .zbhf.ohne{border-style:dashed;background:none}
-.zan{display:flex;gap:8px;align-items:flex-start;margin-top:9px;border:1px solid var(--haar);background:color-mix(in srgb,var(--lila) 8%,transparent);border-radius:var(--r1);padding:8px 10px;font-size:12.5px;line-height:1.42;color:var(--txt)}
+.zan{display:flex;gap:8px;align-items:flex-start;margin-top:9px;border:1px solid var(--haar);background:var(--p2);border-radius:var(--r1);padding:8px 10px;font-size:12.5px;line-height:1.42;color:var(--txt)}
 .zan.plan{border:1px solid var(--haar);background:none;color:var(--txt)}
 .zplanE{font-style:normal;font-size:12.5px;font-weight:650;color:var(--txt);border:1px solid var(--haar);border-radius:var(--r1);padding:2px 6px;letter-spacing:.2px;white-space:nowrap}
 .zwart{margin-top:9px}
@@ -150,7 +150,7 @@
 .ztab td,.ztab th{padding:7px 5px}
 .ztab th{font-size:12.5px}
 .ztab td:not(:first-child),.ztab th:not(:first-child){text-align:right;white-space:nowrap}
-.ztab .zneu{color:var(--txt);background:color-mix(in srgb,var(--gelb) 15%,transparent)}
+.ztab .zneu{color:var(--txt);background:var(--p2)}
 .zrueck{margin-top:10px}
 .zrueck td:first-child{white-space:nowrap}
 .zrueck td:nth-child(3),.zrueck th{white-space:normal!important}
