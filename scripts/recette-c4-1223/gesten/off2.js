@@ -1,0 +1,8 @@
+const SEITEN = ["/projekte", "/urlaubverw", "/unterkunft", "/fzwartung", "/schulungen", "/abwesenheiten", "/lohn", "/antr"]; const s = S.off, p = s.page; await p.context().setOffline(false);
+const geh = (g) => p.evaluate((g) => { history.pushState({}, "", g); dispatchEvent(new PopStateEvent("popstate", { state: {} })); }, g); const lies = () => p.evaluate(() => (document.querySelector("main") || document.body).innerText.split("\n").map((x) => x.trim()).filter(Boolean));
+const on = {}; for (const g of SEITEN) { await geh(g); await p.waitForTimeout(2500); on[g] = new Set(await lies()); }   // die Code-Teile liegen jetzt im Speicher
+await p.evaluate(() => { for (const k of Object.keys(window)) if (/queryclient/i.test(k)) window[k].clear?.(); });
+// neue Sitzung: Startseite online, dann aus
+const n = await neu("off3", "chefin", 1440), q = n.page; const c = q.context(); await q.waitForTimeout(3000); 
+const geh2 = (g) => q.evaluate((g) => { history.pushState({}, "", g); dispatchEvent(new PopStateEvent("popstate", { state: {} })); }, g); await q.route(/\/(rest|functions|realtime|storage|auth)\//, (r) => r.abort("internetdisconnected")); await q.evaluate(() => { Object.defineProperty(navigator, "onLine", { get: () => false, configurable: true }); dispatchEvent(new Event("offline")); });
+for (const g of SEITEN) { await geh2(g); await q.waitForTimeout(3500); const t = (await q.evaluate(() => (document.querySelector("main") || document.body).innerText.split("\n").map((x) => x.trim()).filter(Boolean))); log(g, "online", on[g].size, "aus", t.length, "| nur ohne Netz:", t.filter((x) => !on[g].has(x) && /noch kein|^kein|^0$|\b0 |ruhig|nichts|nicht gelesen|Verbindung|geladen|lädt|alles/i.test(x)).slice(0, 9).join(" ; ").slice(0, 420)); }
