@@ -4632,7 +4632,7 @@ function Dispo(props){const [stammStart,setStammStart]=useState({suche:"",n:0});
     if(!z.vollstaendig||fileUnvollstaendig.includes(id))
       return tt("Teilweise gemessen — mindestens eine Quelle dieses Moduls hat nicht geantwortet.");
     return z.zahl>0?tt("Wartet auf eine Entscheidung"):"";};
-  const label=NAVG.flatMap(g=>g[1]).find(n=>n[0]===view)?.[1]||projektierungTitel(view)||auditProbeTitel(view);const pjKopfTitel=useModulBandWahl("projekte",(mb)=>pjBereichKopf(view,mb));   // M11 int15 #2 (accord M3) : vue « projekte » sous AN seulement ; ailleurs null
+  const label=NAVG.flatMap(g=>g[1]).find(n=>n[0]===view)?.[1]||projektierungTitel(view);const pjKopfTitel=useModulBandWahl("projekte",(mb)=>pjBereichKopf(view,mb))||auditProbeTitel(view);   // M11 int15 #2 (accord M3) : vue « projekte » sous AN seulement ; ailleurs null
   // ============================================================
 //  go — CHANGER DE VUE, ET DIRE POURQUOI QUAND ON NE PEUT PAS.
 //
