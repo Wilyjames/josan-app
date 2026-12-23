@@ -9,7 +9,7 @@ vi.mock("../hooks.js", () => ({ useDurchfuehrung: () => DF.wert }));
 vi.mock("../components/PraesenzKontrolle.jsx", () => ({ default: () => null }));
 import DurchfuehrungBoard from "../components/DurchfuehrungBoard.jsx";
 import QmUebersicht from "../../audit/components/QmUebersicht.jsx";
-import { bilanz, DURCH_KEY } from "../logic.js";
+import { bilanz, DURCH_KEY } from "../logic.js"; import { nochOhneLohn, abwesendeNamen, MASSE_ABWESEND_SCHALTER } from "../bestaetigenPruefung.js";
 import { leseFehlerMelden, leseFehlerFrei } from "../../../lib/leseFehler.js";
 import { zeilenAus, zaehler, gruppieren } from "../../zeitbefund/zeiterfassung.js";
 import { zeitbefundAbgleich } from "../../zwillingRegler/verhalten/planIstAbgleich.js";
@@ -22,7 +22,7 @@ const WOCHE = { tag: "14.12-20.12.26", monday: "2026-12-14", blocks: [
 const zeile = (block, pi, name, status, x = {}) => ({ id: `w_${block}_0_${pi}`, block, tag: 0, pi, name, status, schichtKey: `b${block}:t0:p${pi}`,
   von: "07:00", bis: "15:00", uhrzeit: "07:00-15:00", baustelle: `Baustelle ${block} (erfunden)`, datum: new Date(2026, 11, 14), grundId: "", notiz: "", ...x });
 const stelle = (liste, x = {}) => { DF.wert = { laedt: false, state: { da: 1 }, liste, bilanz: bilanz(liste), badge: 0, busy: false, abgesagt: [], ...x }; };
-const schirm = () => renderToStaticMarkup(h(QueryClientProvider, { client: new QueryClient() }, h(DurchfuehrungBoard, { week: WOCHE, data: { stammdaten: {} }, drole: "einsatzleiter" })));
+const schirm = (antraege) => renderToStaticMarkup(h(QueryClientProvider, { client: (() => { const c = new QueryClient(); if (antraege) c.setQueryData(["antraege", "durchfuehrung"], antraege); return c; })() }, h(DurchfuehrungBoard, { week: WOCHE, data: { stammdaten: {} }, drole: "einsatzleiter" })));
 
 describe("Durchführungs-Board", () => {
   beforeEach(() => leseFehlerFrei(DURCH_KEY));
@@ -41,6 +41,28 @@ describe("Durchführungs-Board", () => {
   it("ganze Prozent", () => {
     stelle([zeile(0, 0, "Alba Testmann", "durchgefuehrt"), zeile(0, 1, "Bruno Probe", "offen"), zeile(1, 0, "Cleo Muster", "durchgefuehrt"), zeile(2, 0, "Dario Probe", "nicht_durchgefuehrt", { grundId: "ersetzt" })]);
     expect(schirm()).toMatch(/ABSCHLUSS — \d+ %/);
+  });
+  it("jede Zahl trägt ihre Einheit : Schichten oben, Einsätze je Person unten", () => {
+    stelle([zeile(0, 0, "Alba Testmann", "durchgefuehrt"), zeile(0, 1, "Bruno Probe", "durchgefuehrt"), zeile(1, 0, "Cleo Muster", "offen")]);
+    const t = schirm();
+    expect(t).toContain("1 Schicht nicht abschließbar"); expect(t).toContain("Einsätze dieser Woche, je Person gezählt");
+  });
+  it("das Ja für alle nennt, wer ohne Lohn bleibt", () => {
+    const tag = () => " Di 22.12. ";
+    expect(nochOhneLohn([{ name: "Alba Testmann" }], "W", tag)).toBe("");
+    expect(nochOhneLohn([{ name: "Alba Testmann" }, { name: "Bruno Probe", unbestaetigt: true }], "W", tag)).toBe(" — W: Bruno Probe (Di 22.12.)");
+  });
+  it("wer laut genehmigtem Antrag fehlt, steht da ; das Sammel-Ja lässt ihn erst mit dem Schalter offen", async () => {
+    const krank = [{ id: "a1", typ: "krank", status: "genehmigt", name: "Alba Testmann", von: "2026-12-14", bis: "2026-12-15" }];
+    stelle([zeile(0, 0, "Alba Testmann", "offen"), zeile(1, 0, "Cleo Muster", "offen")]);
+    expect(schirm()).not.toContain("df-abwesend");
+    expect(schirm(krank).split("df-abwesend").length).toBe(2);
+    expect(schirm(krank)).toContain("als durchgeführt bestätigen (2)");
+    const { _readFromFuerBank } = await import("../../../data/backendFlag.js");
+    _readFromFuerBank({ [MASSE_ABWESEND_SCHALTER]: "an" });
+    expect(schirm(krank)).toContain("als durchgeführt bestätigen (1)"); expect(schirm(krank)).toContain("df-abwesend");
+    _readFromFuerBank({});
+    expect(abwesendeNamen([{ name: "Alba Testmann" }, { name: "Cleo Muster" }], (e) => e.name === "Alba Testmann", "W", () => "Mo")).toBe(" — W: Alba Testmann (Mo)");
   });
   it("noch am Lesen : keine Zahl, kein Sammelknopf", () => {
     stelle([zeile(0, 0, "Alba Testmann", "offen")], { laedt: true, state: {} });
