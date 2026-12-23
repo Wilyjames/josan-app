@@ -1,3 +1,47 @@
+# C4-ABNAHME-2 · commande 2 (Smart + Josan-Assistent) sur l'app réunie eec79b33092
+
+**VERDICT.** Clés Josan/Zwilling éteintes : rien ne bloque côté Josan (écrans non comparés, voir « Non fait »). Clés `josan:zwilling_eins_1223` et `zwilling:nach_planspiel_1223` allumées : **PAS BON sur eec79b33092**, deux points rouges. Les deux sont réparés dans mon essai local, il manque leur fusion.
+
+`c4/app-gesamt-1223` @ **eec79b33092**, production h96m @ 4fab08e5d84, 23.12. entre 16:25 et 16:50, bank monté, données inventées.
+**Essai local, jamais poussé** : gesamt @ 8c676cc8c4b + Z0 @ 7eff5570717 + S1 @ 71a883d66b4 (+ S2, déjà dedans). Il montre ce que donnera la fusion ; il ne vaut pas réception. La réception se fait sur le sha poussé.
+
+## Les deux points rouges
+| Point | eec79b33092 | Essai local |
+|---|---|---|
+| Nombres qui changent (75 s, sans rien ouvrir) | ROUGE : Einsatzleiter 28 ⇄ 23, « von dir » 7 ⇄ 2 ; Lohn « keine » ⇄ « 1 » | **stable** : Einsatzleiter 28 (7, 12 dringend) ; Lohn 11, « Keine von dir » |
+| 325 BÜP, Joris absent | ROUGE : Josan Ida et Sverre, Planungsassistent Kira, Lasse, Mila, Oda | **mêmes quatre noms, même ordre, même raison**, 1440 vu par moi ; ni « zulässig » ni « gerettet » dans cette réponse |
+
+**Pour la fusion** : Z0 et S2 sont compatibles, mais S1 @ 71a883d66b4 entre en **conflit avec S2 dans `src/modules/planspielFassung/josan/antwort.js`, fonction `wenn`, deux endroits**. Dans mon essai : garder le bloc `plan` de S2 et `LISTE_UNGELESEN`, prendre `vorher`/`rest` de S1 à la place de `vorbei`/`bleibt`.
+`c4/app-gesamt-1223` @ 897d6e0751c contient déjà S2 et « Malade », pas encore Z0 7eff5570717 ni S1 71a883d66b4.
+
+## Vu et bon sur eec79b33092
+- Clés éteintes contre h96m : 43 réponses sur 44 identiques. La 44e (« Entscheidungen Geschäftsführung ») donne 101 puis 99 dans la longue série ; reposée seule, deux fois de chaque côté (côté neuf : essai local), son début est le même (3 offene Punkte ; seul le début comparé).
+- 44 questions, clés allumées : 40 bonnes (deux relues à la main : mon outil les lisait mal), 4 écarts Josan / ville.
+- Gestes : 10 phrases jouées. Trois Tausch, deux Fahrzeuge (dont une en Werkstatt, avertie avant le oui), Ist-Zeiten et Aufgabe : écrits puis annulés. « Fülle » ouvre l'aperçu du plan.
+- Sombre, 360 et 1440, sept écrans : aucun débordement, aucun texte sur dégradé non mesuré. Restent les initiales blanches sur or (CSS-BUERO) ; « JOSAN » blanc sur blanc est signalé par l'outil, non confirmé sur l'image de la réponse à 360.
+- Prüfassistent : 24 Schichten, aucun montant d'une personne. Mitarbeiter, 06:30 : 11 réponses sur 11, rien écrit.
+
+## Le reste, liste courte (ne bloque pas)
+| Point | Pour |
+|---|---|
+| QM lit « wartet nichts auf die Geschäftsführung » alors que la Geschäftsführung en a 3 ; encore là dans l'essai | S2 |
+| « Was brennt heute? » écrit encore « Nachweis fehlt: für 200 **zulässig** … kein Nachweis erfasst » ; règle COORD4 : jamais « zulässig » | S2 / COORD2 (Wege de la ville) |
+| Lohn : la Lage dit « Eine Abweichung ist noch nicht bewertet », Josan « keine Abweichung offen » (il ajoute « nur, die dich betreffen ») ; encore là dans l'essai | S1 |
+| Stunden in Gefahr : l'essai dit 157,5 Std., « ab jetzt bis Sonntag », la somme est juste. La maison Wochenplan de la ville dit 112,5 (elle ne compte pas les cas) ; tuile de la ville non vue | S1 |
+| Geschäftsführung lit « ABWESEND » au lieu du motif ; prudent, mais pas la règle dite | S1 / COORD4 |
+| abwesend 3/2, unbestätigt 4/1, Mindestbestand 3/2 : Josan et la ville comptent autrement, sans le dire | S1 / COORD2 |
+| Ist-Zeiten : « ohne Konto, nicht erreicht » (8 sur 9) n'est dit qu'après le oui | S2 |
+| Tausch : pendant le contrôle, la carte affiche « SO NICHT MÖGLICH » quelques secondes, puis « WARTET AUF DEIN JA » | S2 |
+| « Was blockiert uns? » n'est pas compris, Josan propose deux autres questions | S1 |
+
+Réparé dans l'essai : une personne malade n'est plus « frei » (11, vu chez Fuhrpark, QM, Lohn, Geschäftsführung).
+
+## Non fait
+- Écrans, clés éteintes, contre h96m : non comparés (toute l'app a changé, la comparaison mot à mot ne dirait rien de Josan).
+- Ouvrir un cas dans la ville depuis Josan ; S5 lot 10 ; 325 BÜP à 768 et en sombre ; gestes sur l'essai local ; les sept autres profils de bureau (MA-2).
+
+---
+
 # C4-ABNAHME-2 · les nombres qui changent (Z0, socle 17), tête 025ef9ef281
 
 **VERDICT : beaucoup mieux, pas encore BON.** Joué sur 47983da278f (branche de Z0), puis sur la tête réunie `c4/zwilling-smart-tete-1223` @ **025ef9ef281**. Outils : `c4/smart-josan-abnahme-1223` @ d0083966ce1 (`zahl-stabil.mjs` : après chaque écran ouvert ; `zahl-frueh.mjs` : la même question dès la première seconde, pendant 75 s).

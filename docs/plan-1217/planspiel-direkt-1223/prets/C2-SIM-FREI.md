@@ -85,3 +85,18 @@ Les mêmes nombres sur le bus sans mes changements ; test-04 est passé au vert.
 - **« Probe » et « Der beste Plan »** : la salle « Probe » du Zwilling montrait une vieille photo (86,9 Std., personnes seulement). Elle lit maintenant les plans vivants : mêmes heures, mêmes véhicules. Les essais joués par l'app comptent seulement les personnes, et l'écran le dit en une phrase. `eine-antwort.js`, test-43 6/6.
 - **R.2** : « Einstellen », carte « Empfohlen » : valeur déjà choisie, raison, un seul bouton. `empfohlen.js`, test-44 8/8.
 - Tests en 1440, 390 et 360 pour 40, 43, 44 ; recette en 1440 et 390 ; voisins 25, 28, 35, 36, 38 et pruefen-direkt 78/78 en 390. Pas essayé dans la vraie app.
+
+## Abläufe : qui retient, les dix chaînes, ce qui déclenche quoi ; Nachtrag ; ce qui ne va pas ensemble (23.12., soir)
+
+- **« Wer hält Abläufe auf? »** (5.4, 5.7) : par Profil, le retard en heures (la App donne des Werktage, 8 heures par jour, dit à l'écran), étape sautée, étape sans porteur, Schichten du même Fahrzeug ou de la même Baustelle. Rien de nommé : « Keine Schicht genannt », jamais 0.
+- **« Die zehn Ketten »** (5.6) et **« Was löst was aus? »** (2B.5) : les 10 chaînes et les 118 liens, copiés du catalogue de l'app be16d63c59c (`netz.js`) dans `seite/ketten-daten.js`. À refaire si le catalogue change. Un lien refusé par la direction n'est pas connu ici, la page le dit.
+- **« Nachtrag nötig? »** (4.2) sur la fiche d'un projet : ja, à vérifier, non, ou pas jugeable, avec la raison. Position par position du LV : pas dans les données de la page.
+- **« Was passt nicht zusammen? »** (7.5) : deux Schichten en même temps, moins de 11 Std. de repos, plus de 6 jours de suite, plus de 10 Std. après 45 Min. de pause, un Fahrzeug à deux endroits. Exemplaire d'essai : 15 trouvées (10 et 5). Une exception accordée dans l'app n'est pas connue ici, la page le dit.
+- Où : recherche, légende, et sur la carte d'un Ablauf ou d'un projet.
+- **Défaut de ma livraison c2d59c0a2f1, corrigé** : la carte « Empfohlen » empêchait « trois réglages au plus » chez Einsatzleitung et Geschäftsführung (test-42-einst-vorn rouge). Elle a maintenant sa propre forme.
+- `ketten.js`, `ketten-daten.js`, `auffaellig.js`, `stil-zz8-ketten.css`. test-47-ketten 32/32 et test-44 8/8 en 1440, 390, 360 ; recette verte en 1440 et 390 : 81 oui, 31 en partie, 18 à juger dans l'app. Pas essayé dans la vraie app.
+
+## 5.5 : les Fristen, forme de l'app (23.12., soir)
+
+- `liegt.js` montre aussi les cas ouverts, ceux signalés après leur Frist et ceux qui ont seulement cessé d'être signalés ; une valeur vide dit « noch nicht gemessen ». Essayé avec la forme de aee057f70b2 et des nombres inventés : test-36-liegt 14/14 en 1440, 390, 360. Pas vu avec les données de l'app.
+- Recette : 83 oui, 26 en partie, 3 remplacées par un ordre plus récent (V.3, 2A.5, 4.3), 18 à juger dans l'app. 2C.3 et I.9 sont le travail de C2-SPERRE.

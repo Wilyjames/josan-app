@@ -102,7 +102,7 @@ EN COURS · `reprise/c2-h97-tete-1223` @ **597fdd950ecf54ba24dc41612c8a88738b6b8
 - Joué : planspielFassung, planspiel1215/host, zwillingRegler, lauf4 et voisins : 8 588 verts, 1 banc corrigé et 2 délais de 20 s sous charge, verts rejoués seuls. Preuve à deux navigateurs verte à b3abed3fa74 : ouverture 8,0 s, un changement visible en 7,7 s.
 - Suite entière UTC lancée sur 1d9463795f9 (il n'y manque que la correction du contrôle des clés et son banc) ; chaque rouge corrigé au fil de l'eau, puis Berlin sur la tête finale.
 - Dehors : K5 45d9150008e (« PRÊT À JUGER », pas de verdict), K11 14443fe59c6 (« pas encore prêt »), lignes 6 à 13 (COORD4 n'a pas dit PRÊT).
-- **A2-TERRAIN, lots 1 à 21 : `c4/app-a2-terrain-1223` @ f742f391c8e (PRÊT)**, base `c4/app-entiere-tete-1223` @ 667948fcc1e. Durchführung, Zeiterfassung, QM, Audit, Checkliste, Übergabe, Bautagebuch, Arbeitsunfall, onglet du LN-Management, la Baustelle visée sous les yeux. Contient la ligne commune de Z0 (c447d2c7da9). 6 clés neuves éteintes : `durchfuehrung:lage_zuerst_1223`, `zeiterfassung:lage_zuerst_1223`, `arbeitsunfall:baustelle_heute_1223`, `lage:baustelle_oeffnet_karte_1223`, `durchfuehrung:masse_ohne_abwesende_1223`, `durchfuehrung:abschluss_eine_frage_1223`. Aucune migration. `prets/A2-TERRAIN.md`.
+- **A2-TERRAIN, lots 1 à 25 : `c4/app-a2-terrain-1223` @ ab137c952c9 (PRÊT)**, base `c4/app-entiere-tete-1223` @ 667948fcc1e. Durchführung, Zeiterfassung, QM, Audit, Checkliste, Übergabe, Bautagebuch, Arbeitsunfall, onglet du LN-Management, la Baustelle visée sous les yeux. Contient la ligne commune de Z0 (c447d2c7da9). 9 clés neuves éteintes : `durchfuehrung:lage_zuerst_1223`, `zeiterfassung:lage_zuerst_1223`, `arbeitsunfall:baustelle_heute_1223`, `lage:baustelle_oeffnet_karte_1223`, `durchfuehrung:masse_ohne_abwesende_1223`, `durchfuehrung:abschluss_eine_frage_1223`, `qm:lage_zuerst_1223`, `arbeitsunfall:lage_zuerst_1223`, `tagesbericht:lage_zuerst_1223`. Aucune migration. `prets/A2-TERRAIN.md`.
 - **MA-1 Meine Arbeit, lot 1 : `c4/ma-arbeit-1223` @ 7b837fe67ec (PRÊT À RELIRE, RECETTE pas passée)**, base 630a1ddafe2. Heute, Plan, Team du Mitarbeiter : 13 défauts. Aucune clé, aucune migration. `prets/MA-1-ARBEIT.md`.
 - **MA-3 Meine Sachen, lot 1 : `c4/ma-sachen-1223` @ 05e0694e241 (PRÊT À RELIRE, RECETTE pas passée)**, base 630a1ddafe2. Profil, Anträge, Tank, Suche, Tutorial, cloche du Tausch : 17 défauts. Aucune clé, aucune migration. `prets/MA-3-SACHEN.md`.
 
@@ -169,10 +169,8 @@ EN COURS · `reprise/c2-h97-tete-1223` @ **861c6f03573a8916efbdd8f2d40e9e8a7b593
 ## 15:45, C2-EINSTELLEN
 - **`c2/einstellen-1223` @ 00d02704234 (PRÊT, remplace d4b5192abc6)**, base c0a636e28fb. En plus : W9, W8, page « Einstellungen: was fehlt ». Migrations 20261223150300 (après l'app), 150400, 150500, à ajouter à la liste NACH. Deux clés neuves, éteintes : `standardwerte:rechnen_1223`, `einstellungen:was_fehlt_1223`. Diff pour la page : `prets/C2-EINSTELLEN-w8-seite.diff`. Détail : `prets/C2-EINSTELLEN.md`.
 
-<<<<<<< HEAD
 ## 16:35, C2-NICHT-GELESEN
 - **`c2/leere-raeume-1223` @ 50a043c9ade (PRÊT)**, base h96k 58eb38969ba. Contient `c2/worte-1223` 7b086cf97af (bien à cette fenêtre : titres des 705 Abläufe), `c2/info-1223` a2be14ff851, `c2/adressen-1223` 380eadbcaf5, `c2/worte-app-1223` 522467f3d40 et `c4/h96e-tete-1223` e971cd3e9a1 : cette seule branche suffit. Aucune migration. Trois clés neuves, éteintes : `stammdaten:adress_vorschlag_1223`, `fix:klartext_1223`, `fix:controlling_jahreslohn_1223`. Page du bus à rebâtir (`stau.js`, `raum-lage.js`, `teile/c1-haus.js`). `prets/C2-NICHT-GELESEN.md`.
-=======
 ## 15:55, C2-EINSTELLEN
 - **`c2/einstellen-1223` @ e07480bd478 (PRÊT, remplace 00d02704234)** : en plus, G13, 168 titres d'Abläufe en allemand simple. Aucune clé, aucune migration. Diff pour la page : `prets/C2-EINSTELLEN-g13-seite.diff`.
 - **MA-2, lot 3 : `c4/ma-nachweise-1223b` @ 4f59cabeaca (PRÊT À RELIRE)**, remplace ae3b92be617. INFO-STANDARD pour Zeiten, LN, Nachweise, PSA, Bautagebuch ; Verlust sans réseau ne dit plus « gemeldet ». 45 FAIT, 3 MANQUE. Aucune clé, aucune migration. Conflit attendu avec A2-TERRAIN dans `BautagebuchEintrag.jsx`.
@@ -201,12 +199,14 @@ EN COURS · `reprise/c2-h97-tete-1223` @ **85c0725c714** : app entière 6e4abeff
 ## 16:10, C2-EINSTELLEN
 - **`c2/einstellen-1223` @ d7770c644bc (PRÊT, remplace e07480bd478)** : en plus, « Entscheidung anlegen » et deux cloches du Fuhrpark, refusées à tous jusqu'ici. Aucune clé, aucune migration. À la pose, ces cloches peuvent arriver en lot : lire `prets/C2-EINSTELLEN.md`, G14.
 
+## 17:00, C2-JAHRESWECHSEL, l'exercice complet (audit 11.6)
+- **`c2/jahreswechsel-1223` @ 547fee037e4 (PRÊT, remplace 3529a75a22f et 3ddc8056a87)**, réunie sans conflit avec h97c @ 4ca87019ea1. **Mes dates du changement d'année ne sont ni en ligne (h97a) ni dans h97c : à poser avant le 01.01.** Migration `20261223144000` à appliquer (inverse écrite). Aucune clé. Page à reconstruire depuis ce bus (`seite/direkt-bauen.py` : la ville écrit une KW fausse en 2027). 970 verts sur 970 en UTC et à Berlin (95 fichiers voisins, pas la suite entière). Tableau, images et 7 points à donner : `prets/C2-UEBUNG.md`.
+
 ## 16:13, C2-BAUSTELLE-GANZ
 - **`c2/baustelle-ganz-1223` @ 48733aa554e (PRÊT À RELIRE)**, base c0a636e28fb, contient les lots d'avant. **Urgent : Rentabilität** — une Rechnung ouverte comptait en brutto, une Rechnung payée comptait deux fois. Aussi : LV prérempli depuis la Rechnung, cloches de Projekt, archivage, Nachtrag. Aucune clé, aucune migration. Bancs Projekte, LN, Statistik, argent verts en UTC ; les 1068 fichiers qui touchent App.jsx tournent encore. Deux conflits connus avec la tête du compte 4 : ligne `heuteQuellen` d'App.jsx, et `TrackerLoseVergleich` (garder leur `useState` en tête et notre `onErfassen`). `prets/C2-BAUSTELLE-GANZ.md`.
 
 ## 16:25, C2-EINSTELLEN
 - **`c2/einstellen-1223` @ 017300070ee (PRÊT, remplace d7770c644bc)** : en plus, C1 (migrations 20261223150600 puis 150700, à ajouter à NACH), la page « was fehlt » complétée, les cloches du Fuhrpark groupées. Aucune clé neuve. Détail : `prets/C2-EINSTELLEN.md`.
->>>>>>> origin/reprise/plan-1217
 
 ## 16:40, C2-ROLLEN16
 - **`c2/rollen16-1223` @ 64ea734c027e065c497835d503b5fa925ef7f963** (remplace f556a5bd645 et 294bfbffac7), base h97a. Migrations 20261223160000, 160100, 160200, dans cet ordre. Clé `planspiel:rechte_1223` : allumée par COORD2 à la pose. Droits du Planspiel, écran `/planspiel_freigabe`, gardes du serveur. `prets/C2-ROLLEN16.md`.
