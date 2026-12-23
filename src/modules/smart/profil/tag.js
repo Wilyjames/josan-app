@@ -98,7 +98,7 @@ export function profilTag(profil, k, { jetzt = new Date(), erlaubt = null, liste
   const zeilen = alle.map((z, i) => [z, i]).sort((a, b) => rang(a[0]) - rang(b[0]) || a[1] - b[1]).map(([z]) => z);
   // Seulement SON travail : la file montre aussi à chacun ce qu'un autre métier tient (« Zuständig ist … ») ; cela reste dans la liste.
   const seine = new Set([...fiche.morgen, ...fiche.abend].flatMap((z) => z.regeln || []));
-  const eigen = (e) => { const r = regelVon(e.regel); return seine.has(e.regel) || (r && r.besitzer ? r.besitzer === profil : !!txt(e.wo)); };   // sans métier et sans lieu : rien à dire en premier
+  const eigen = (e) => { const r = regelVon(e.regel); return seine.has(e.regel) || (typeof e.meins === "boolean" ? e.meins : (r && r.besitzer ? r.besitzer === profil : !!txt(e.wo))); };   // `meins` : le mot de Z0 (socle 7), même pour un préavis ;   // sans métier et sans lieu : rien à dire en premier
   const gemeinsam = L(liste && liste.eintraege).filter((e) => e && eigen(e));
   // La première chose de la liste commune : si une ligne de la fiche raconte déjà ce sujet, cette ligne passe devant et
   // porte sa conséquence et son endroit exact ; sinon la chose a sa propre ligne. Jamais deux fois.
