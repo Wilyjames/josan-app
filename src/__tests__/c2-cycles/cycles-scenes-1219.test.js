@@ -40,10 +40,8 @@ const schluessel = (szene, t) => `${szene} · ${t.aufruf} → ${t.ziel}`;
 
 // ② cycles connus (membres triés) → propriétaire ; portes attendues (triées). Tout écart = rouge.
 const ZYKLEN_BEKANNT = {
-  "src/data/backendFlag.js|src/lib/frische.js|src/lib/storage.js": "compte 1 (data)",
-  // 23.12 (Z4, perf:ma_vorlesen_1223, AUS) : le même anneau, trois modules de plus : backendFlag → vorLesenKarte → vorLesen → leseFenster → frische. Rien ne s'y
-  // appelle au chargement (« laden » vide, vérifié juste dessous) ; ① reste vert pour les scènes. L'ancien anneau, à lui seul, reste connu.
-  "src/data/backendFlag.js|src/data/vorLesenKarte1223.js|src/lib/frische.js|src/lib/storage.js|src/lib/vorLesen1223.js|src/modules/planspielFassung/direkt/leseFenster.js": "compte 4 (Z4, lecture d'avance du Mitarbeiter)",
+  // 23.12 (h98, d868b998900) : la lecture groupée du départ entre dans l'anneau data ↔ storage ; aucun appel au chargement (« laden » vide, vérifié ci-dessous).
+  "src/data/backendFlag.js|src/data/vorLesenKarte1223.js|src/lib/frische.js|src/lib/storage.js|src/lib/vorLesen1223.js|src/modules/planspielFassung/direkt/leseFenster.js": "compte 1 (data), compte 2 (lecture groupée)",
   // 22.12 (C2-GARDES-RETRAIT-4, q11) : la paie ouverte, le graphe suit lohn/logic, lohn/nachweis, abschluss et ln/management :
   // les trois anciens cycles einsatzsteuerung, abwesenheit/antraege/verwaltung et kraftstoff ne forment plus qu'UN SCC de 12.
   // Rien de nouveau dans le code : ces arêtes existaient, la garde les cachait. Aucun appel au chargement (« laden » vide) ;
@@ -113,7 +111,7 @@ describe("C2-GARDE-CYCLES · ② graphe statique : cycles, portes, appels au cha
 
 // Nombre de portes relevé le 19.12 sur pose n c66236039a (+ cette garde) : identique sur reprise/c2-sens-essai-n-1219 @16a26fc6fb.
 const PORTES = {
-  "src/data/backendFlag.js|src/data/vorLesenKarte1223.js|src/lib/frische.js|src/lib/storage.js|src/lib/vorLesen1223.js|src/modules/planspielFassung/direkt/leseFenster.js": 4,   // 4e porte : leseFenster.js, importé aussi par la page du Leitwerk (direkt)
+  "src/data/backendFlag.js|src/data/vorLesenKarte1223.js|src/lib/frische.js|src/lib/storage.js|src/lib/vorLesen1223.js|src/modules/planspielFassung/direkt/leseFenster.js": 4,   // 23.12 (h98) : la lecture groupée du départ
   "src/lib/planungsAssistent.js|src/modules/einsatzsteuerung/logic.js": 2,
   "src/modules/abwesenheit/logic.js|src/modules/antraege/logic.js|src/modules/verwaltung/logic.js": 3,
   "src/modules/kraftstoff/logic.js|src/modules/kraftstoff/plausibilitaet.js": 2,
@@ -123,6 +121,7 @@ const PORTES = {
   "src/lib/vernetzung/*": 3,
   "src/modules/abwesenheit/components/GespraechTermin2Dialog.jsx|src/modules/abwesenheit/components/GespraechTerminDialog.jsx|src/modules/abwesenheit/gespraechTermin.js|src/modules/abwesenheit/gespraechTerminFrage.js": 1,
   "src/modules/dispoteam/logic.js|src/modules/dispoteam/modern.js": 2,
+  // 23.12 (h98) : l'anneau du tagesbericht est rompu ; s'il revient, la garde est rouge
   "src/modules/v2/anschluss/juges/abdeckung.js|src/modules/v2/anschluss/juges/richter.js": 1,
   "src/modules/zwillingZustand/*": 3,
 };
