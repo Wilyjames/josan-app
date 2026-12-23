@@ -33,7 +33,7 @@ import { darfSchreiben, DROLE_LABEL, istProfil } from "../../lib/roles.js";
 // il se lit AVEC la surcharge de la maison (voir `vorschussAbziehen`).
 import { darfLohn, lohnSchreibRollen, rechtEntzogenText } from "../lohn/rechte.js";
 import { abschlussRepository } from "../abschluss/repository.js";
-import { stornoGleicherMonat } from "./schalter.js"; import { vorschussZielMonat, vorschussSperrstandPruefen, loeschSperre } from "./lohnAuditFix1208.js";   // E1 (M1.ba-09) · M3 08.12 audit Lohn (n°16, 22, 27)
+import { stornoGleicherMonat, neueFaelligkeitNoetig } from "./schalter.js"; import { vorschussZielMonat, vorschussSperrstandPruefen, loeschSperre } from "./lohnAuditFix1208.js";   // E1 (M1.ba-09) · M3 08.12 audit Lohn (n°16, 22, 27)
 // §7 — les quatre interdits du Vorschuss, et le chemin autorisé des statuts.
 import { vorschussAbzugFehler, antragUebergangFehler, vorschussRest,
   tauschKollegeFehler, tauschUmsetzbarFehler, abzugKappung,
@@ -589,7 +589,7 @@ const kv = {
     // l'échéance déplace la barrière elle-même, et le Mitarbeiter est coupé un
     // mois plus tôt ou plus tard que la date que la notification lui a
     // annoncée. Une échéance déjà fixée est un fait : elle ne se rejoue pas.
-    if (a.typ === "vorschuss" && status === "genehmigt" && !neu.abzugFaellig) {
+    if (a.typ === "vorschuss" && status === "genehmigt" && (!neu.abzugFaellig || neueFaelligkeitNoetig(a))) {   // lohn:vorschuss_neue_faelligkeit_1223 : repris puis accordé de nouveau = une nouvelle échéance
       neu.entschiedenAm = jetztIso;
       neu.abzugFaellig = abzugFaelligkeit(jetztIso);
     }
