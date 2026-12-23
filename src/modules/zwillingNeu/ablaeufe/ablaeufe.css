@@ -63,3 +63,11 @@ button.abn-kasten{cursor:pointer}
 .shell .content:has(.abn-rahmen) .zentrale.zentrale .zentrale-glieder{padding:0;border:0}}
 /* la question « Weitergeben » passe au-dessus de la surface qui ouvre la carte : ses boutons reçoivent le doigt */
 .abn [data-anker="abn.weitergeben"] { position: relative; z-index: 2; }
+/* la situation en une phrase ; une cause, plusieurs Abläufe : une ligne pleine largeur */
+.zn.abn .abn-lage{color:var(--zn-tinte);font-weight:680}
+.abn .abn-link{display:inline;min-height:0;padding:0;border:0;background:transparent;color:var(--zn-mint);font:inherit;text-align:start;text-decoration:underline;text-underline-offset:.1875rem;cursor:pointer}
+.abn-buendel{display:flex;flex-direction:column;gap:.5rem;min-width:0;grid-column:1/-1}
+.abn-buendel>.abn-kasten{border-inline-start:.25rem solid var(--zn-linie)}
+.abn-buendel[data-ton=rot]>.abn-kasten{border-inline-start-color:var(--zn-rot)}
+.abn-buendel[data-ton=gelb]>.abn-kasten{border-inline-start-color:var(--zn-gelb,var(--zn-rot))}
+.abn-buendel>.zn-knopf{align-self:flex-start}

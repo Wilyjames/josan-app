@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import Ablaeufe from "../Ablaeufe.jsx";
 import { DISPO_ALLOW } from "../../../../lib/roles.js";
 import { gesteFuer, SCHIRM_NAME } from "../gesten.js";
-import { ablaeufeSicht, gruppeVon, katalogSuchen, katalogSicht, meinSchritt } from "../sicht.js";
+import { ablaeufeSicht, buendeln, folgeVon, lageSatz, laufendJe, ursacheVon, gruppeVon, katalogSuchen, katalogSicht, meinSchritt } from "../sicht.js";
 import { hoeren, vomServer, _serverWiederFragen } from "../laden.js";
 import { handRecht } from "../handRecht.js";
 import { gemerkt, merken } from "../gemerkt.js";
@@ -28,11 +28,11 @@ describe("Abläufe nach dem Planspiel", () => {
     const e = ablaeufeSicht(Q, O).eintraege.find((x) => x.id === "v3");
     expect(e).toMatchObject({ jetzt: "Unterschrift einholen", schritt: 2, von: 3, wartet: true, anlass: "Musterprojekt West", zustandText: "Hängt" });
     expect(e.seit.text).toBe("4 Werktagen (16.12.2026)");
-    expect(e.haengt[0]).toMatch(/^Schritt 1 ist fertig\./);
+    expect(e.haengt[0]).toBe("„LN beim Kunden anfordern“ ist seit 16.12.2026 fertig, aber nicht weitergegeben. Dran: Tanken und LN oder die Geschäftsführung.");   // INFO-STANDARD § 1 : le travail et qui est dran, plus « Schritt 1 »
     expect(e.schritte.every((x) => x.wer)).toBe(true);
   });
-  it("l'ordre : ce qui est à moi, ce qui est bloqué (le plus ancien d'abord), ce qui tourne", () => {
-    const l = ablaeufeSicht(Q, O).eintraege, g = l.map(gruppeVon), h = l.filter((e) => gruppeVon(e) === "haengt").map((e) => (e.seit && e.seit.tag) || "9999");
+  it("l'ordre : ce qui est à moi, ce qui est bloqué (Frist passée ou d'aujourd'hui, puis le plus ancien), ce qui tourne", () => {
+    const l = ablaeufeSicht(Q, O).eintraege, g = l.map(gruppeVon), h = l.filter((e) => gruppeVon(e) === "haengt").map((e) => (e.fristTag && e.fristTag <= PROBE_HEUTE ? `0${e.fristTag}` : `1${(e.seit && e.seit.tag) || "9999"}`));
     expect(g).toEqual([...g].sort((a, b) => ["mir", "haengt", "laeuft"].indexOf(a) - ["mir", "haengt", "laeuft"].indexOf(b)));
     expect(new Set(g).size).toBe(3); expect(h).toEqual([...h].sort());
   });
@@ -130,5 +130,35 @@ describe("Abläufe nach dem Planspiel", () => {
     expect(e(begonnen, null).hand).toMatchObject({ recht: false, nein: false }); expect(e(frisch, null).geste).toBe(null);
     const h = renderToStaticMarkup(<Ablaeufe quellen={K(frisch)} heute={PROBE_HEUTE} einzeln="neu" hand={handRecht("chefin", an)} profil="chefin" darf />);
     expect(h).toContain("wartet auf das Ja"); expect(h).not.toContain("jetzt in Arbeit"); expect(h).not.toContain("abn-abbrechen");
+  });
+  it("INFO-STANDARD : une carte qui presse répond aux sept questions ; ce qui manque se dit", () => {
+    const s = ablaeufeSicht(Q, { ...O, profil: "chefin", darf: true });
+    for (const e of s.eintraege.filter((x) => x.zustand !== "gruen")) {
+      expect([e.id, !!e.jetzt, !!e.wer, !!e.haengt[0], !!e.folge, !!(e.geste && e.geste.text), !!e.woher]).toEqual([e.id, true, true, true, true, true, true]);
+      for (const t of [e.folge, e.woher, ...e.haengt]) expect(t).not.toMatch(/undefined|null|NaN|\d{4}-\d{2}/);
+    }
+    const e = (id) => s.eintraege.find((x) => x.id === id);
+    expect(e("v3").folge).toBe("„LN prüfen“ (LN und Ausgangsrechnung) kann nicht beginnen.");
+    expect(e("k1").folge).toBe("„Die betroffenen Personen informieren“ (Einsatzleitung) kann nicht beginnen, 3 weitere Schritte warten auch.");
+    expect(e("v3").woher).toBe("Schritt 1 wurde am 16.12.2026 als erledigt gemeldet."); expect(e("v4").woher).toBe("Aus der Aufgabe zu diesem Schritt, gegeben am 17.12.2026.");
+    expect(folgeVon([{ stand: "jetzt" }], 0)).toBe("Der letzte Schritt fehlt, der Ablauf bleibt offen."); expect(folgeVon([{ stand: "jetzt" }, { stand: "offen", titel: "Betrag", wer: "Lohn" }], 0, [], true)).toBe("1 weiterer Schritt wartet.");
+    const h = renderToStaticMarkup(<Ablaeufe quellen={Q} heute={PROBE_HEUTE} profil="chefin" darf />);
+    expect(h).toContain("Sonst"); expect(h).toContain("Noch 3 Werktage (Frist 28.12.2026)");
+    expect(renderToStaticMarkup(<Ablaeufe quellen={Q} heute={PROBE_HEUTE} einzeln="k2" />)).toContain("Baustelle oder Person nicht eingetragen");
+  });
+  it("INFO-STANDARD : une cause = une ligne, à partir de trois ; le nombre est celui de la liste ; rien ne se perd", () => {
+    const e = (id, o) => ({ id, name: id, wer: "Material", zustand: "rot", stand: "offen", seit: null, ...o }), n = (id, wer = "Material") => e(id, { niemand: true, wer });
+    const l = [n("a"), e("x", { stand: "blockiert" }), n("b"), n("c"), n("d", "QM"), n("f", "QM")], z = buendeln(l);
+    expect(z.map((x) => (x.e ? x.e.id : `${x.text} ${x.liste.length}`))).toEqual(["heute niemand da bei Material 3", "x", "d", "f"]);
+    expect(z.flatMap((x) => (x.e ? [x.e] : x.liste)).length).toBe(l.length); expect(ursacheVon(e("x", { stand: "blockiert" }))).toBe(null);
+    const D = probeDossiers(), v5 = D.ketten.find((x) => x.kette.id === "v5"); for (const id of ["w1", "w2", "w3"]) D.ketten.push({ ...v5, kette: { ...v5.kette, id } });
+    const q = { ...Q, dossiers: D }, s = ablaeufeSicht(q, O), h = renderToStaticMarkup(<Ablaeufe quellen={q} heute={PROBE_HEUTE} />);
+    expect(s.zahl).toBe(ablaeufeSicht(Q, O).zahl + 3); expect(h).toContain("4 Abläufe: heute niemand da bei Material und Logistik"); expect(h).not.toContain('data-karte="w1"'); expect(h).toContain("4 weitere Schritte warten dahinter.");
+  });
+  it("INFO-STANDARD : la phrase du haut et le catalogue comptent la même liste ; pas lu : aucun nombre", () => {
+    const s = ablaeufeSicht(Q, O), L = lageSatz(s), je = laufendJe(s);
+    expect(L.kopf).toMatch(new RegExp(`^${s.haengt} von ${s.zahl} Abläufen hängen`)); expect(L.alt.text).toBe("Am längsten wartet „Leistungsnachweis anfordern“, Musterprojekt West: seit 4 Werktagen (16.12.2026) bei Tanken und LN.");
+    expect([...je.values()].reduce((a, z) => a + z.zahl, 0)).toBe(s.eintraege.filter((e) => e.katalogId).length); for (const z of je.values()) expect(z.zahl).toBe(z.liste.length);
+    expect(lageSatz({ gelesen: false })).toBe(null); expect(laufendJe({ gelesen: false })).toBe(null); expect(lageSatz({ gelesen: true, zahl: 0, eintraege: [] })).toBe(null);
   });
 });
