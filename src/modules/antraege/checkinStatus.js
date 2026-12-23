@@ -13,7 +13,7 @@
 //     de la notation (5), sinon « verspätet +n′ ». Le chiffre n'est pas copié.
 //  Une clef NEUVE : ni state:anwesen ni zeitbefund — rien ne va à la paie.
 // ============================================================
-import { DEMO } from "../../lib/storage.js"; import { darfSchreiben, schreibRechteAktuell } from "../../lib/roles.js"; import { verlaufAkteur } from "../../lib/verlauf.js";   // P015-F5 · F-080-8
+import { dauerWort } from "./logic.js"; import { DEMO } from "../../lib/storage.js"; import { darfSchreiben, schreibRechteAktuell } from "../../lib/roles.js"; import { verlaufAkteur } from "../../lib/verlauf.js";   // P015-F5 · F-080-8
 import { NOTATION_REGELN_STANDARD } from "../notation/logic.js";
 import { statusParken, statusNachsenden, statusWartende, netzFehlt } from "./statusWarteschlange.js";   // MA-TELEFON 23.12 : sans réseau, le geste attend avec son heure
 
@@ -28,7 +28,7 @@ export function checkinStatusStufe(minuten, toleranz = NOTATION_REGELN_STANDARD.
   const m = Number(minuten);
   if (!Number.isFinite(m) || m <= 0) return { stufe: "puenktlich", label: "pünktlich" };
   if (m <= toleranz) return { stufe: "knapp", label: "knapp" };
-  return { stufe: "verspaetet", label: `verspätet +${Math.round(m)}′` };
+  return { stufe: "verspaetet", label: `verspätet · ${dauerWort(m)}` };
 }
 
 /** Le statut courant d'une ligne serveur (le dernier geste fait). */

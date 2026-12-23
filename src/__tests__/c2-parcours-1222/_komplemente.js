@@ -381,8 +381,10 @@ const MA3_SUITE = Object.freeze({
     Object.freeze(["zahlOderStrich(rows.length)} {tt(\"MA ·\")} {zahlOderStrich(grid.weeks.length)", "rows.length} {tt(\"MA ·\")} {grid.weeks.length"]),
   ]),
   "src/modules/ma-profil/ProfilMaquette.jsx": Object.freeze([
+    Object.freeze(["PanneSofort from \"./PanneSofort.jsx\"; import ", ""]),
     Object.freeze(["l : <span className=\"mx-mst p\" data-wert=\"ohne-datei\"", "l : <span className=\"mx-mst p\" data-wert=\"ohne-datei\" style={{ whiteSpace: \"normal\", display: \"inline-block\" }}"]),
     Object.freeze(["> : <span className=\"mx-mst p\" data-wert=\"ohne-datei\"", "> : <span className=\"mx-mst p\" data-wert=\"ohne-datei\" style={{ whiteSpace: \"normal\", display: \"inline-block\" }}"]),
+    Object.freeze(["nurLesen && <PanneSofort bereit={!fp.laedt && !fp.fehler} fahrzeug={meins} los={panneMelden} />}{!", ""]),
   ]),
 });
 /** Z5 · le nouveau Mitarbeiter (23.12.) : paires exactes [aujourd'hui, avant] ; au plus une fois. */
