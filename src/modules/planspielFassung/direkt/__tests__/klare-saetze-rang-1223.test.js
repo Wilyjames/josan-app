@@ -27,6 +27,11 @@ describe('Nur der Rang der Baustelle', () => {
   it('danach am ENDE der Woche hinzugefügt: der Rang der anderen bleibt, der Name auch', () => {
     for (const z of [Z('plan', 'kasten_angelegt', { woche: W, block: 2 }), Z('plan', 'kasten_dupliziert', { woche: W, quelleBlock: 0, zielBlock: 2, ansEnde: true }), Z('plan', 'tag_dupliziert', { woche: W, block: 2, nach: [0], neu: true })]) expect(lies([alt(), z])[0].text).toContain('Musterstadt Gbf')
   })
+  it('derselbe Platz ein zweites Mal vergeben: was davor dort stand, hieß vielleicht anders (ABNAHME-2)', () => {
+    const wochen = [{ tag: W, blocks: [T('Altdorf Gbf'), T('Seeheim'), T('Neudorf')] }, welt.wochen[1]], P = (block) => Z('plan', 'schichten_angelegt', { woche: W, block, tag: 2 })
+    const l = lies([Z('plan', 'tag_dupliziert', { woche: W, block: 2, nach: [0], neu: true }, { ref: W, nachher: 'Musterstadt Gbf' }), P(2), P(1), Z('plan', 'tag_duplizieren_zurueck', { block: 2 }, { ref: W }), Z('plan', 'kasten_angelegt', { woche: W, block: 2 }, { ref: W }), P(2)], { wochen })
+    expect(l.slice(0, 4).map((e) => e.text).join(' | ')).not.toContain('Neudorf'); expect(l.find((e) => e.text.includes('Seeheim'))).toBeTruthy(); expect(l.at(-1).text).toContain('Neudorf'); expect(l.filter((e) => e.text.includes(OHNE)).length).toBeGreaterThanOrEqual(2)
+  })
   it('davor hinzugefügt, eine andere Woche oder nur eine Personenzeile verschoben: der Name bleibt', () => {
     expect(lies([Z('plan', 'kasten_dupliziert', { woche: W, quelleBlock: 0, zielBlock: 1 }), alt()])[1].text).toContain('Musterstadt Gbf')
     expect(lies([alt(), Z('plan', 'kasten_dupliziert', { woche: V, quelleBlock: 0, zielBlock: 1 })])[0].text).toContain('Musterstadt Gbf')
