@@ -3,6 +3,8 @@ import { describe, expect, it } from 'vitest'
 import { haeuserForm } from '../form/haeuser.js'
 import { baustellenSetzen, personenSetzen } from '../form/plaetze.js'
 import { HAUS_LISTE } from '../form/hausListe.js'
+import { verdeckteWorte } from '../keinRecht.js'
+import { ansichtenVon } from '../../../../lib/roles.js'
 import { teil } from '../bauer/haeuser.js'
 import { kontextNeu } from '../kontext.js'
 
@@ -60,4 +62,23 @@ describe('planspielFassung · direkt · haeuser', () => {
     expect(zahl([D1.bruecke.person_regel.r])).toEqual(zahl([voll.bruecke.person_regel.r])); expect(D1.bruecke.person_regel.x).toBe(voll.bruecke.person_regel.x); expect(D1.bruecke.system).toEqual({ r: [[], [], []], x: 0, zu: 1 })
   })
   it('Einsatzleitung zu und Wochenplan nicht gelesen: ein Fehler, keine leeren Bahnhöfe', () => { const W = welt(); W.BAU['profil/einsatzleiter'] = { art: 'verweigert', m: null }; expect(() => haeuserForm(W)).toThrow('Wochenplan: nicht gelesen') })
+  it('eine abgesagte Schicht steht an keinem Bahnhof und auf keiner Brücke; ihr Haus behält sie', () => {
+    const w = welt(); w.BAU['profil/einsatzleiter'].m.objekte.push({ ...schicht(7, 'Bau 0', []), weg: Array.from({ length: 7 }, () => ({ zustand: 'entfaellt' })) }); const { D1 } = haeuserForm(w)
+    for (const r of [...D1.bahn, ...Object.values(D1.bruecke).map((b) => b.r)]) expect(r.flat()).toHaveLength(2); expect(D1.h.einsatzleitung.r[0].d).toHaveLength(3)
+  })
+  it('was blockiert ist und in keinem Raum liegt, wird genannt', () => {
+    const w = welt(); w.BAU.qm.m.objekte = [{ id: 'mitarbeiter:m1', art: 'person', name: 'Ben Beispiel', stufe: null, zustand: 'blockiert', grund: 'Fehlt morgen' }, { id: 'mitarbeiter:m0', art: 'person', name: 'Ada Muster', stufe: null, zustand: 'ok' }]
+    const { D1 } = haeuserForm(w); expect(D1.h.qm.x).toEqual(['Blockiert, aber in keinem Raum: Ben Beispiel (Fehlt morgen).']); expect(D1.h.fuhrpark.x).toEqual([])
+  })
+  it('ohne Recht heißt „für dein Profil nicht sichtbar“, eine gefallene Lesung bleibt „nicht gelesen“', () => {
+    const w = welt(); w.BAU.verwaltung.m = { ...w.BAU.verwaltung.m, antwort: null, nichtGelesen: ['Dokumente der Mitarbeiter', 'Eintritt und Austritt'], hinweise: ['Signale: nicht gelesen.'], achse: { stufen: stufen(HAUS_LISTE.verwaltung.r.length).map((q, i) => ({ ...q, leer: i ? 'Dokumente der Mitarbeiter, Eintritt und Austritt: nicht gelesen.' : 'Eintritt und Austritt: nicht gelesen.' })) } }
+    const V = haeuserForm({ ...w, verdeckt: (h) => new Set(h === 'verwaltung' ? ['Dokumente der Mitarbeiter'] : []) }).D1.h.verwaltung, zu = 'Dokumente der Mitarbeiter: für dein Profil nicht sichtbar.'
+    expect(V.ng).toEqual(['Eintritt und Austritt']); expect(V.x).toEqual([zu, 'Signale: nicht gelesen.']); expect(V.a).toBe(zu); expect(V.r[0].l).toBe('Eintritt und Austritt: nicht gelesen.'); expect(V.r[1].l).toBe('Eintritt und Austritt: nicht gelesen. ' + zu)
+    expect(haeuserForm(w).D1.h.verwaltung.ng).toEqual(['Dokumente der Mitarbeiter', 'Eintritt und Austritt'])
+  })
+  it('die verdeckten Wörter folgen den Rechten der App: die Leitung sieht alles, und ein Wort gilt nur in seinem Haus', () => {
+    const l = verdeckteWorte('chefin'), e = verdeckteWorte('einsatzleiter'); for (const h of Object.keys(HAUS_LISTE)) expect([...l(h)], h).toEqual([])
+    expect([...e('verwaltung')]).toEqual(expect.arrayContaining(['Dokumente der Mitarbeiter', 'Nachweise der Mitarbeiter'])); expect(e('verwaltung').has('Eintritt und Austritt')).toBe(ansichtenVon('einsatzleiter').every((v) => v !== 'stamm' && v !== 'dokumente'))
+    expect(e('zwilling').has('Verlauf des Motors')).toBe(true); expect(e('fuhrpark').size).toBe(0)
+  })
 })

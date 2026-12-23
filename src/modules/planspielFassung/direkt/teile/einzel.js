@@ -16,14 +16,15 @@ export function zuerst(liste, schichten, montag, feld) {
 export const teil = {
   name: 'einzel', braucht: ['Q', 'IQ'], liefert: ['EINZEL', 'STAMM'],
   // relevé sur le banc, requête par requête : les clés du magasin (« state:… », la sonnette du serveur les nomme), puis les tables où elles vivent
-  tabellen: [...KEYS.map((k) => 'app_state#state:' + k), 'plan_wochen', 'schichten', 'schicht_zeilen', 'schicht_bestaetigungen', 'wochen_bestaetigungen', 'wochenplan_versand',
+  // 'uhr' : une Schicht est passée quand elle est finie, même si aucune table n'a changé
+  tabellen: ['uhr', ...KEYS.map((k) => 'app_state#state:' + k), 'plan_wochen', 'schichten', 'schicht_zeilen', 'schicht_bestaetigungen', 'wochen_bestaetigungen', 'wochenplan_versand',
     ...['bestaetigung', 'durchfuehrung', 'antraege', 'fahrgemeinschaft', 'unterkunft', 'rechnung', 'dateien', 'kraftstoff', 'fuhrpark'].map((k) => k + '_kv_eintraege'), 'ln_kv_nachweise', 'chat_kv_nachrichten',
     'fahrzeuge', 'ausgangsdokumente', 'tagesbericht_tage', 'tagesbericht_eintraege', 'tagesbericht_zuordnungen'],
   async rechne(K) {
     const { Q, IQ } = K
     if (!Array.isArray(IQ.baustellen)) throw new Error('Baustellen: nicht gelesen')
     if (!Array.isArray(IQ.mitarbeiter)) throw new Error('Mitarbeiter: nicht gelesen')
-    const o = { profil: K.profil, heute: K.heute, q: Q, quellen: IQ, merk: await merkVon(K) }
+    const o = { profil: K.profil, heute: K.heute, q: Q, quellen: IQ, merk: await merkVon(K), uhr: K.uhr, jetzt: () => new Date(K.jetzt).toISOString() }
     const [bs, ma] = await Promise.all([innenViele('baustelle', o), innenViele('mitarbeiter', o)])
     const leer = (l) => Object.fromEntries(l.map((x) => [x.id, null])), aus = { bs: leer(IQ.baustellen), ma: leer(IQ.mitarbeiter) }, atmen = atemNeu()
     const eins = async (v, ziel, id) => {
