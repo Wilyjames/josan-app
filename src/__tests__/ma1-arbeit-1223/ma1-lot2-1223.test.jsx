@@ -5,6 +5,7 @@ import { readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 const CI = vi.hoisted(() => ({ liste: [] }));
 vi.mock("../../modules/antraege/hooks.js", async (orig) => ({ ...(await orig()), useSonstigeAntraege: () => ({ checkins: CI.liste }) }));
+const { vorOrtZuFrueh } = await import("../../modules/maHeute/vorOrtAb.js");
 const { letzteMitfahrerAntwort, mitfahrerZurueckId } = await import("../../modules/notifications/mitfahrerZurueck.js");
 const { jeStueckEinmal } = await import("../../lib/smart/lageMitarbeiter.js");
 const { absageOffen, dochGemeldet, DOCH_KOPF } = await import("../../modules/maHeute/tagesStand.js");
@@ -73,5 +74,17 @@ describe("« Feierabend » sur Heute", () => {
   it("dit une fois : plus de bouton, l'heure reste après la fin", () => {
     const anwesen = { [schicht.id]: { st: "feierabend", ts: "2026-12-23T14:05:00.000Z", name: "Anna Probe" } };
     expect(h({ anwesen }, ci)).toBe(""); expect(h({ anwesen, phase: "nach" }, ci)).toMatch(/heute\.feierabend\.ok.*Feierabend \d\d:05/);
+  });
+});
+
+describe("« Vor Ort » à partir de 3 heures avant le début", () => {
+  const start = "2026-12-23T21:00:00.000Z";   // 22:00 à Berlin
+  it("plus tôt : l'heure de début ; à 19:00, pendant la nuit et sans heure lisible : offert", () => {
+    expect(vorOrtZuFrueh(start, new Date("2026-12-23T17:59:59Z"))).toEqual({ beginn: "22:00", ab: "19:00", text: "Beginn 22:00 · „Vor Ort“ ab 19:00" });
+    for (const j of ["2026-12-23T18:00:00Z", "2026-12-23T21:30:00Z", "2026-12-24T03:00:00Z"]) expect(vorOrtZuFrueh(start, new Date(j))).toBeNull();
+    for (const s of [null, "", "x"]) expect(vorOrtZuFrueh(s, new Date("2026-12-23T08:00:00Z"))).toBeNull();
+  });
+  it("les quatre endroits passent par la même règle", () => {
+    for (const p of ["ma-design/MaHeute.jsx", "maTeamB1/useTeamMaChats.js", "antraege/components/MaSonstigeAntraege.jsx", "maDesign2/plan/Plan.jsx"]) expect(lies("../../modules/" + p)).toMatch(/[^{] vorOrtZuFrueh\(/);
   });
 });

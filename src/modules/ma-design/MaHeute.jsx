@@ -32,7 +32,7 @@ import { useHeuteAufgaben } from "../maHeute/aufgabenQuellen.js"; import { zeitB
 import { useMaBaustellen, useSchichtUnread } from "../chat/hooks.js";
 import { useSonstigeAntraege } from "../antraege/hooks.js";
 import { puenktlichkeitInfo, checkinTagFehler } from "../antraege/logic.js";
-import { checkinAusfuehren } from "../maHeute/checkin.js"; import { tagesStand, anwesenZeile, anwesenMerken } from "../maHeute/tagesStand.js"; import FeierabendHeute from "./FeierabendHeute.jsx";   // MA-1 23.12
+import { checkinAusfuehren } from "../maHeute/checkin.js"; import { tagesStand, anwesenZeile, anwesenMerken } from "../maHeute/tagesStand.js"; import FeierabendHeute from "./FeierabendHeute.jsx"; import { vorOrtZuFrueh } from "../maHeute/vorOrtAb.js";   // MA-1 23.12
 import { anschlaegeRepository, ANSCHLAEGE_QK, LESUNGEN_QK } from "../anschlaege/repository.js";
 import { aushaengeZuBestaetigen, alleAnschlaege } from "../anschlaege/logic.js";
 import { autorAnzeige } from "../anschlaege/autorAnzeige.js";
@@ -98,7 +98,7 @@ function CheckinKnopf({ me, schicht, nurLesen, toast, phase, jetzt = null, anwes
   // 11.11.2026 · zéro rouge : une Schicht d'HIER finie (vortag) garde le bouton grisé avec son motif — le refus se lit, il ne disparaît pas.
   if (nurLesen || (phase === "nach" && !schicht.vortag)) return null;
   const tagFehler = checkinTagFehler(schicht.dd, jetzt instanceof Date && !isNaN(jetzt) ? jetzt : new Date(), { von: schicht.von, bis: schicht.bis });   // X3 (corr-antraege 7a7de5daf2) : la nuit d'hier pointe jusqu'à sa fin
-  return <button type="button" className="mx-btn gold" data-anker="heute.checkin" disabled={!!tagFehler || sa.laedt}
+  const frueh = tagFehler ? null : vorOrtZuFrueh(schicht.startIso, jetzt instanceof Date && !isNaN(jetzt) ? jetzt : new Date()); return frueh ? <span className="mx-btn here" data-anker="heute.checkin.frueh" role="status">{tt(frueh.text)}</span> : <button type="button" className="mx-btn gold" data-anker="heute.checkin" disabled={!!tagFehler || sa.laedt}
     title={tagFehler ? tt(tagFehler) : (sa.laedt ? tt("Wird geladen") : undefined)}
     onClick={() => checkinAusfuehren({ sa, me, schicht, nurLesen, tagFehler, toast })}>📍 {tt("Ich bin vor Ort")}</button>;
 }

@@ -1,6 +1,7 @@
 // ============================================================
 //  22.12.2026 · DÉFAUT EN SERVICE (trouvé par K8) — après 13:00 (plus de six heures après un début à 07:00), « Mein digitaler
 //  Zwilling » montre la Schicht de DEMAIN avec le Material d'AUJOURD'HUI. Cause : la Mappe ne porte que les Schichten du jour ;
+//  (MA-1, 23.12 : la Schicht du jour reste montrée jusqu’à sa vraie fin, 15:00, plus seulement six heures.)
 //  sans id commun, mappeSchichtVon retombait sur « même Baustelle », même un autre jour. Règle : le repli reste le même jour.
 // ============================================================
 import { describe, it, expect } from "vitest";
@@ -26,17 +27,17 @@ function lies(zeit, daten = DATA) {
 }
 
 describe("le Material est celui de la Schicht montrée", () => {
-  it("avant 13:00 : la Schicht d'aujourd'hui, avec la Mappe d'aujourd'hui", () => {
-    expect(lies(new Date(2026, 11, 22, 12, 30))).toMatchObject({ datum: "2026-12-22", material: ["Leuchte heute"] });
+  it("avant la fin : la Schicht d’aujourd’hui, avec la Mappe d'aujourd'hui", () => {
+    expect(lies(new Date(2026, 11, 22, 13, 30))).toMatchObject({ datum: "2026-12-22", material: ["Leuchte heute"] });
   });
-  it("après 13:00 : la Schicht de demain, avec le Material de demain, jamais celui d'aujourd'hui", () => {
-    const r = lies(new Date(2026, 11, 22, 13, 30));
+  it("après la fin (15:00) : la Schicht de demain, avec le Material de demain, jamais celui d'aujourd'hui", () => {
+    const r = lies(new Date(2026, 11, 22, 15, 30));
     expect(r.q.mappe.schichten.length, "témoin : la Mappe du jour est bien là").toBe(1);
     expect(r).toMatchObject({ datum: "2026-12-23", material: ["Gitter morgen"] });
   });
   it("demain sans Material au plan : rien, pas la liste du jour", () => {
     const ohne = { ...DATA, weeks: [{ ...WOCHE, blocks: [{ ...WOCHE.blocks[0], mat: [WOCHE.blocks[0].mat[0]] }] }] };
-    expect(lies(new Date(2026, 11, 22, 13, 30), ohne)).toMatchObject({ datum: "2026-12-23", material: [] });
+    expect(lies(new Date(2026, 11, 22, 15, 30), ohne)).toMatchObject({ datum: "2026-12-23", material: [] });
   });
 });
 describe("mappeSchichtVon", () => {
