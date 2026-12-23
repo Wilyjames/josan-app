@@ -23,7 +23,7 @@ export const darfAbgelegte = (profil) => LEITUNG.includes(profil)
 export const WORTE = Object.freeze({
   plan_wochen: 'Wochenplan', schichten: 'Schichten', schicht_zeilen: 'Schichten', schicht_bestaetigungen: 'Bestätigungen', ist_zeiten: 'Ist-Zeiten', zeitbefunde: 'Zeitbefunde',
   event_log: 'Verlauf', kraftstoff_wochen: 'Kraftstoff', dispo_profile: 'Büro-Profile', papierkorb: 'Papierkorb', antraege_kv_eintraege: 'Anträge', unterkunft_entscheidungen: 'Entscheidungen zur Unterkunft',
-  'app:stammdaten': 'Stammdaten', 'state:antraege': 'Anträge', 'state:sonstige_antraege': 'Sonstige Anträge', 'state:fuhrpark': 'Fuhrpark', 'state:fuelreq': 'Kraftstoff-Anfragen', 'state:fuelwk': 'Kraftstoff',
+  'app:stammdaten': 'Stammdaten', 'state:antraege': 'Anträge', 'state:msgs': 'Nachrichten', 'state:sonstige_antraege': 'Sonstige Anträge', 'state:fuhrpark': 'Fuhrpark', 'state:fuelreq': 'Kraftstoff-Anfragen', 'state:fuelwk': 'Kraftstoff',
   'state:verwaltung': 'Verwaltung', 'state:unterkunft_probleme': 'Probleme der Unterkunft', 'state:unterkunft': 'Unterkunft', 'state:dispoprofiles': 'Büro-Profile', 'state:finanzen': 'Finanzen', 'state:rechnreg': 'Rechnungen',
   'state:ist': 'Ist-Zeiten', 'state:ln': 'Leistungsnachweise', 'state:material': 'Material', 'state:projekte': 'Projekte', 'state:dokumente': 'Dokumente', 'state:eventlog': 'Verlauf', 'state:eventlog_stand': 'Verlauf',
   // fonctions serveur (refusées par un 42501 : voir refusHoeren)
