@@ -30,7 +30,8 @@ describe("S1-FRAGEN · Wirtschaft", () => {
     expect(frag("Warum ist die Marge von A-9001 so schlecht?").antwort.rueckfrage).toBe(true);
   });
   it("wi-f3: zwei genannte Monate, sonst dieser gegen den letzten", () => {
-    const e = frag("Vergleiche November mit Oktober beim Kraftstoff."); expect(e.antwort.kopf).toBe("November 2026 kostet 680,00 € mehr als Oktober 2026: 1.200,00 € gegen 520,00 €."); expect(text(e)).toContain("500,00 € mehr");
+    const e = frag("Vergleiche November mit Oktober beim Kraftstoff."); expect(e.antwort.kopf).toBe("November 2026 kostet 500,00 € mehr als Oktober 2026: 900,00 € gegen 400,00 €."); expect(e.antwort.zeilen.length).toBe(1);
+    expect(frag("Vergleiche die Kosten von November mit Oktober.").antwort.kopf).toBe("November 2026 kostet 680,00 € mehr als Oktober 2026: 1.200,00 € gegen 520,00 €.");
     expect(frag("Vergleiche zwei Monate bei einer Kostenart.").antwort.grenze).toContain("Dezember 2026 ist noch nicht vorbei.");
   });
   it("wi-f4: was keiner Baustelle zugeordnet ist, auch im genannten Monat", () => {

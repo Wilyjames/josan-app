@@ -19,13 +19,13 @@ export function fragenFaden({ vorrat = fragenVorrat(), an = fragenAn } = {}) {
     welt: (w) => (an() ? { ...(w || {}), fragen: vorrat.welt, fragenVorher: vorher } : w),
     wartet: (e) => an() && (!fragenTuer() || !!(e && e.laedt && e.laedt.length)),
     /** Après chaque réponse : retient la question, lit ce qui manque, puis `nochmal()` la repose à la même place. */
-    nach(e, { id, kontext, nochmal }) {
+    nach(e, { id, kontext, nochmal, welt = null }) {
       if (!an() || !e) return null;
       if (!fragenTuer()) return fragenTuerLaden().then(() => nochmal(), () => null);   // posée avant l'arrivée du morceau : reposée dès qu'il est là
       vorher = e.frageStand || null;
       if (!e.laedt || !e.laedt.length) { runden.delete(id); return null; }
       const n = (runden.get(id) || 0) + 1; if (n > RUNDEN) return null; runden.set(id, n);
-      const ctx = { drole: kontext && kontext.drole, kontoId: kontext && kontext.kontoId, person: (kontext && kontext.person) || null, kontext };
+      const ctx = { drole: kontext && kontext.drole, kontoId: kontext && kontext.kontoId, person: (kontext && kontext.person) || null, kontext, weeks: (welt && ((welt.data && welt.data.weeks) || welt.maWochen)) || null };
       return vorrat.holen(e.laedt, ctx, e.frageGelesen).then(() => nochmal());
     },
   };

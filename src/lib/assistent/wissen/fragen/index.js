@@ -27,9 +27,9 @@ const SAETZE = ALLE_FRAGEN.map((e) => [e.id, e.satz]);
 export function quellenSchluessel(name, f) {
   const z = f && f.zeit;
   if (!z) return name;
-  if (name === "verlauf") return `${name}|${z.genannt === "tag" ? z.tag : z.genannt === "woche" ? z.woche.montag : "gestern"}`;
-  if (["kosten", "baustellenKosten", "lohnStand"].includes(name)) return `${name}|${z.genannt === "monat" ? [z.monat, ...(z.monate || [])].join("+") : ""}`;
-  if (name === "bauChat") return `${name}|${txt(f.baustelle)}`;
+  const seit = z.genannt === "tag" ? z.tag : z.genannt === "woche" ? z.woche.montag : "gestern";
+  if (name === "verlauf") return `${name}|${seit}`;
+  if (name === "bauChat") return `${name}|${txt(f.baustelle)}|${seit}`;
   return name;
 }
 

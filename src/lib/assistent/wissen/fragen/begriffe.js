@@ -186,7 +186,7 @@ export const BEGRIFFE = Object.freeze({
   unterschreiben: "unterschreib unterschrift signer signature =sign imza imzala podpis semn",
   bedeutet: "bedeutet =heisst was_ist_ein was_ist_eine qu'est-ce_qu qu_est_ce_qu signifie veut_dire =mean =means what_is_a ne_demek =nedir co_to_jest oznacza ce_inseamna inseamna ce_este_o anlama anlam",
   fachbegriff: "fachbegriff =sicherung =begriff =terme =term terim =pojecie =termin =termenul",
-  wiemache: "wie_mache wie_kann_ich wie_geht_das wie_melde comment_faire comment_je how_do_i how_can_i nasil_yap nasil_ jak_zrobic jak_moge jak_zglosic cum_fac cum_pot",
+  wiemache: "wie_mache wie_kann_ich wie_geht_das wie_melde comment_faire comment_je how_do_i how_can_i nasil_yap nasil_ jak_zrobic jak_moge jak_zglosic cum_fac cum_pot wie_bestatige wie_beantrage wie_trage wie_unterschreibe wie_lade wie_sehe wie_finde",
 });
 
 /** Une ligne par façon de poser la question. `!idée` interdit la ligne. */
@@ -293,11 +293,11 @@ export const MUSTER = Object.freeze({
   // Kommunikation
   "kom-f1": ["chat passiert", "chat gestern", "chat geaendert", "chat baustelle"],
   "kom-f2": ["frage unbeantwortet", "wer chat unbeantwortet", "chat unbeantwortet", "wer unbeantwortet"],
-  "kom-f3": ["wer gelesen geaendert", "wer gelesen nicht"],
+  "kom-f3": ["wer gelesen geaendert", "wer gelesen nicht", "person gelesen geaendert"],
   // Dokumente
   "dok-f1": ["dokument fehlt !planbar !entwurf", "dokument braucht baustelle", "dokument braucht"],
   "dok-f2": ["wo dokument", "wo vertrag", "wo dokument liegt"],
-  "dok-f3": ["geaendert gestern vonwem !plan !gelesen", "wer geaendert !plan !gelesen !fahrt !antrag !meine"],
+  "dok-f3": ["geaendert gestern vonwem !plan !gelesen", "wer geaendert !plan !gelesen !fahrt !antrag !meine", "geaendert wasist !gestern !plan !gelesen !fahrt !meine"],
   "dok-f4": ["beweist"],
   "dok-f5": ["dokumentation"],
   // System

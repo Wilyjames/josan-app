@@ -11,6 +11,7 @@ const mitMa = (id, w) => (id.startsWith("ma-") ? { ...w, maWochen: w.data.weeks 
 const fragen = ALLE_FRAGEN.filter((e) => LESER[e.id] && !LESER[e.id].familie);   // plan-f1 à f3 : einbau.test.js
 
 describe("S1-FRAGEN · alle Fragen", () => {
+  it("jede Frage des Katalogs hat ihren Leser", () => expect(ALLE_FRAGEN.filter((e) => !LESER[e.id]).map((e) => e.id)).toEqual([]));
   it("jede Quelle eines Lesers gibt es beim Host, keine doppelt", () => {
     const namen = Object.values(GRUPPEN).flatMap((g) => Object.keys(g)); expect(new Set(namen).size).toBe(namen.length);
     for (const [id, L] of Object.entries(LESER)) for (const n of [...(L.braucht || []), ...(L.gern || [])]) expect(HOST.includes(n) || !!FRAGEN_QUELLEN[n], `${id}: ${n}`).toBe(true);

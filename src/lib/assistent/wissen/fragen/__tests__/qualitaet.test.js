@@ -14,7 +14,7 @@ describe("S1-FRAGEN · Qualität", () => {
     expect(frag("Welche Abweichungen sind im November offen?", W()).antwort.kopf).toBe("November 2026: 1 Abweichung ist offen.");
   });
   it("qm-f1 bis qm-f4: ohne Register « nicht gelesen »", () => {
-    for (const t of ["Welche Abweichungen sind offen?", "Welche Maßnahmen sind überfällig?", "Welche Abweichungen gibt es auf einer Baustelle?", "Wessen Wirksamkeit ist noch zu prüfen?"]) { const e = frag(t); expect(e.antwort.gemessen, t).toBe(false); expect(e.antwort.kopf).toContain("nicht gelesen"); }
+    for (const t of ["Welche Abweichungen sind offen?", "Welche Maßnahmen sind überfällig?", "Welche Abweichungen gibt es auf einer Baustelle?", "Wessen Wirksamkeit ist noch zu prüfen?"]) { const e = frag(t, { ...welt(), abweichungen: undefined }); expect(e.antwort.gemessen, t).toBe(false); expect(e.antwort.kopf).toContain("nicht gelesen"); }
   });
   it("qm-f2: überfällige Maßnahmen mit Frist und Person", () => {
     expect(text(frag("Welche Maßnahmen sind überfällig?", W()))).toContain("Absperrung fehlt: Gleis Beispiel, Frist war 12.12.2026, verantwortlich Beispiel Ben");
@@ -31,7 +31,7 @@ describe("S1-FRAGEN · Qualität", () => {
   });
   it("qm-f6: was sich wiederholt, mit Lehre", () => {
     const e = frag("Was wiederholt sich auf vergleichbaren Baustellen?", W()); expect(text(e)).toContain("Abweichung « Absperrung fehlt »: 2 Mal (Gleis Beispiel, Bahnhof Muster)"); expect(text(e)).toContain("Lehre: Leistungsnachweis am selben Tag abgeben");
-    expect(frag("Was wiederholt sich auf vergleichbaren Baustellen?").antwort.grenze).toContain("Nicht gelesen: Abweichungen.");
+    expect(frag("Was wiederholt sich auf vergleichbaren Baustellen?", { ...welt(), abweichungen: undefined }).antwort.grenze).toContain("Nicht gelesen: Abweichungen.");
   });
   it("qm-f7: der erklärte Stand R1 bis R17, kein Urteil", () => {
     const e = frag("Wie steht die DB-Erklärung (R1 bis R17)?"); expect(e.antwort.kopf).toBe("Von 17 Punkten der DB-Erklärung sind 3 vorhanden, 11 teilweise und 3 noch nicht vorhanden."); expect(text(e)).toContain("R13: in der Matrix keinem Punkt zugeordnet"); expect(e.antwort.grenze).toContain("prüft ein Mensch");

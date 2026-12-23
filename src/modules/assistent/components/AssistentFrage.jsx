@@ -500,7 +500,7 @@ export default function AssistentFrage({
     const zeitQ = (jetzt || new Date()).toISOString();   // JA3 (12.11) : la provenance d'une réponse du Faktenraum (pas d'une citation du manuel), interrupteur josan.woher
     const eintrag = { id: `a${zaehler.current}`, text: kiSatz ? kiSatz.frage : q, e, f: fH || mitWoher(e, f, { welt: w0, kontext, zeit: zeitQ }), zeit: zeitQ, ...(kiSatz ? { kiSatz: kiSatz.satz } : {}) };
     if (!ersetzt) setErgebnis(null);   // revue 11.11 : idem (« Die Anfrage ist gesendet » disparaissait au retour de l IA)
-    setFaden((alt) => (ersetzt ? alt.map((x) => (x.id === ersetzt ? eintrag : x)) : gross ? [...alt, eintrag] : [eintrag])); fragen.nach(e, { id: eintrag.id, kontext, nochmal: () => stellen(q, { ersetzt: eintrag.id, ohneKi: true }) });   // S1-FRAGEN : ce qui manque se lit, puis la réponse prend la place de l'attente (AUS : rien)
+    setFaden((alt) => (ersetzt ? alt.map((x) => (x.id === ersetzt ? eintrag : x)) : gross ? [...alt, eintrag] : [eintrag])); fragen.nach(e, { id: eintrag.id, kontext, welt: w0, nochmal: () => stellen(q, { ersetzt: eintrag.id, ohneKi: true }) });   // S1-FRAGEN : ce qui manque se lit, puis la réponse prend la place de l'attente (AUS : rien)
     //  Audit 11.11 : la réponse en retard de l'IA (`ersetzt`) remplace son attente et ne touche à rien d'autre —
     //  ni au champ où la personne tape déjà la suite, ni à l'onglet qu'elle a ouvert, ni à la lecture en cours.
     if (!ersetzt) { setText(""); setReiter("gespraech"); vorlesenStoppen(); setSpricht(null); }

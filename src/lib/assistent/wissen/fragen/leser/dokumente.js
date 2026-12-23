@@ -1,1 +1,111 @@
-export const DOKUMENTE = {};
+// JOSAN · Fragen des Katalogs : DOKUMENTE (dok-f1 … dok-f5). Les calculs sont ceux du Datencenter, de l'Audit-Mappe et de la Dokumentation.
+// Ni paie ni santé : les catégories « Lohnabrechnungen » et « Krank- & Urlaubsnachweise » et les pièces médicales ne sortent pas de la source (fragen-quellen/dokumente.js).
+import { filtereDokumente, katMeta } from "../../../../../modules/datencenter/logic.js";
+import { ZIEL_ART_LABEL, ZEIGER_ROLLE_LABEL, zielNamen, zielWort } from "../../../../../modules/datencenter/blicke.js";
+import { baustellenAusWochen, wochenBefunde } from "../../../../../modules/audit/mappeQuellen.js";
+import { ketteFuer, MAILLON_STAND } from "../../../../audit/auditMappe.js";
+import { zeigerBeweisend, zeigerOffen } from "../../../../dokument/register.js";
+import { ABTEILUNGEN, abteilungenFuer } from "../../../../../modules/dokumentation/logic.js";
+import { satz, zahlWort, datum, txt, liste, tagVon, einmal, zeitraum, inZeit, istOrt, rueckfrage, nichtGelesen, wochenIn, plusTage } from "../werkzeug.js";
+import { verlaufZeile } from "./planung.js";
+import { abteilungIn } from "./koordination.js";
+import { gleicherName } from "../../../../format.js";
+
+const DC = { view: "datencenter" };
+const glatt = (s) => txt(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ß/g, "ss").replace(/ı/g, "i").replace(/ł/g, "l");
+/** Les mots de la question elle-même : ils ne nomment aucun document (six langues). */
+const LEER = new Set(("wo liegt liegen ist sind finde finden ich mir zeig zeige bitte das der die den dem des ein eine einen einem einer von vom fur mit und oder was beweist beweisen beweis belegt nachweist bestimmtes bestimmte bestimmten dokument dokumente dokumenten unterlage unterlagen datei dateien papier abgelegt gespeichert welches welche im in am an auf zu zum zur bei "
+  + "ou est sont se trouve trouver le la les un une des du de document documents fichier prouve que quoi pour moi "
+  + "where is the find a an file does prove what of for me my "
+  + "nerede belge belgesi bir bu ne neyi kanitlar dosya hangi "
+  + "gdzie jest lezy dokument dokumenty co dowodzi udowadnia plik ten ta to "
+  + "unde este se afla documentul documente ce dovedeste fisier un o").split(" "));
+const suchWoerter = (x) => { const w = glatt(x.f.text).split(/[^a-z0-9.-]+/).map((y) => y.replace(/^[.-]+|[.-]+$/g, "")).filter((y) => y.length > 2 && !LEER.has(y)); return w.length ? einmal(w) : [x.f.person, x.f.fahrzeug, x.f.baustelle, x.f.haus].filter(Boolean); };
+/** Les pièces qui portent tous les mots trouvables ; un mot que rien ne porte se dit. */
+function suchen(x) {
+  const worte = suchWoerter(x), docs = liste(x.q.dokArchiv.docs).map((d) => ({ ...d, name: txt(d.name) })), sucht = docs.map((d) => ({ id: d.id, name: glatt(d.name), bezug: glatt(d.bezug), wer: glatt(d.wer), kategorie: d.kategorie, d }));
+  const treffen = (l, w) => filtereDokumente(l, { suche: glatt(w) }), gut = worte.filter((w) => treffen(sucht, w).length), fremd = worte.filter((w) => !gut.includes(w));
+  let l = gut.length ? sucht : []; for (const w of gut) l = treffen(l, w);
+  return { worte, fremd, l: l.map((y) => y.d).sort((a, b) => txt(b.datum).localeCompare(txt(a.datum))) };
+}
+const tot = (x) => (x.q.dokArchiv.fehlt ? `${zahlWort(x.q.dokArchiv.fehlt, "Ablage war", "Ablagen waren")} gerade nicht lesbar.` : "");
+const OHNE = "Lohn- und Gesundheitsdokumente suche ich hier nicht.";
+/** Un hinweis de la chaîne, dates en allemand ; plus de cinq jours nommés : le compte suffit. */
+const isoDeutsch = (s) => ((txt(s).match(/\d{4}-\d{2}-\d{2}/g) || []).length > 5 ? txt(s).split(":")[0] : txt(s)).replace(/\d{4}-\d{2}-\d{2}/g, (m) => datum(m)).replace(/\s*—\s*/g, ", ");
+
+/** Les mots d'une Abteilung de la Dokumentation que le chat ne connaît pas. */
+const MEHR = { statistik: "statisti", projekte: "projekt|projet|project", qualitaet: "qualitat|qm\\b|qualite|quality|kalite|jakosc", koordination: "koordinat|teamleit|coordinat", bestaetigung: "bestatigung|confirmation", durchfuehrung: "durchfuhrung|execution", unternehmen: "unternehmen|firma|company|entreprise" };
+function dokuAbteilung(text) {
+  const t = glatt(text); if (!t) return null;
+  const id = Object.keys(MEHR).find((k) => new RegExp(`\\b(${MEHR[k]})`).test(t)) || (abteilungIn(text) || {}).id;
+  return ABTEILUNGEN.find((a) => a.id === id) || null;
+}
+
+export const DOKUMENTE = {
+  "dok-f1": {
+    titel: "Fehlende Dokumente", quelle: "Audit-Mappe (Nachweise je Baustelle)", braucht: ["dokMappe", "plan"], auch: ["auditmappe"],
+    leser(x) {
+      const Q = x.q.dokMappe, ziel = { view: "auditmappe" }, alle = liste(baustellenAusWochen(Q.weeks));
+      const kette = (b) => ketteFuer(b, wochenBefunde({ ...Q, aNummer: b.aNummer, stichtag: x.heute, jetzt: x.jetzt }));
+      const fehlend = (k) => k.glieder.filter((g) => g.stand === MAILLON_STAND.FEHLT), offen = (k) => k.glieder.filter((g) => g.stand === MAILLON_STAND.UNGEMESSEN).map((g) => g.wort);
+      if (x.f.baustelle) {
+        const l = alle.filter((b) => istOrt(x, b.name)).map(kette); if (!l.length) return satz(`${x.f.baustelle} steht in keiner lesbaren Woche.`, [], { ziel });
+        const f = l.flatMap((k) => fehlend(k).map((g) => ({ ...g, nr: k.aNummer }))), un = einmal(l.flatMap(offen));
+        const grenze = un.length ? `Nicht gemessen: ${un.join(", ")}.` : undefined;
+        if (!f.length) return satz(`${x.f.baustelle}: Kein gemessener Nachweis fehlt.`, [], { ziel, grenze });
+        return satz(`${x.f.baustelle}: ${zahlWort(f.length, "Nachweis fehlt oder ist unvollständig", "Nachweise fehlen oder sind unvollständig")}.`, f.map((g) => ({ text: `${g.wort}${l.length > 1 ? ` (${g.nr})` : ""}${g.hinweis ? `: ${isoDeutsch(g.hinweis)}` : ""}`, ziel })), { ziel, grenze });
+      }
+      const z = zeitraum(x.f), da = new Set(wochenIn(x, z).flatMap((w) => liste(baustellenAusWochen([w]))).filter((b) => b.von <= z.bis && b.bis >= z.von).map((b) => b.aNummer + "|" + b.name));
+      const l = alle.filter((b) => da.has(b.aNummer + "|" + b.name)).map((b) => ({ b, f: fehlend(kette(b)) })).filter((y) => y.f.length).sort((a, b) => b.f.length - a.f.length || txt(a.b.name).localeCompare(txt(b.b.name)));
+      const grenze = "Nenne eine Baustelle, dann sage ich auch, was nicht gemessen ist.";
+      if (!da.size) return satz(`${z.wort}: Keine Baustelle im Plan.`, [], { ziel });
+      return satz(l.length ? `${z.wort}: Bei ${zahlWort(l.length, "Baustelle", "Baustellen")} fehlen Nachweise.` : `${z.wort}: Bei keiner Baustelle fehlt ein gemessener Nachweis.`, l.map(({ b, f }) => ({ text: `${txt(b.name) || b.aNummer}: ${f.map((g) => g.wort).join(", ")}`, ziel })), { ziel, grenze });
+    },
+  },
+  "dok-f2": {
+    titel: "Dokument finden", quelle: "Datencenter", braucht: ["dokArchiv"],
+    leser(x) {
+      const { worte, fremd, l } = suchen(x), grenze = [fremd.length && l.length ? `Dazu passt kein Dokument: ${fremd.join(", ")}.` : "", tot(x), OHNE].filter(Boolean).join(" ");
+      if (!worte.length) return rueckfrage("Welches Dokument suchst du? Nenne den Namen, eine Person, ein Fahrzeug oder eine Baustelle.");
+      if (!l.length) return satz(`Zu « ${worte.join(" ")} » finde ich kein Dokument.`, [], { ziel: DC, grenze });
+      const kat = (d) => katMeta(d.kategorie).label, zeile = (d) => ({ text: `${d.name}: ${kat(d)}${d.bezug ? `, ${d.bezug}` : ""}${datum(d.datum) ? `, vom ${datum(d.datum)}` : ""}`, ziel: DC });
+      return satz(l.length === 1 ? `${l[0].name} liegt im Datencenter unter « ${kat(l[0])} ».` : `${l.length} Dokumente passen, sie liegen im Datencenter unter ${einmal(l.map(kat)).map((k) => `« ${k} »`).join(", ")}.`, l.map(zeile), { ziel: DC, grenze });
+    },
+  },
+  "dok-f3": {
+    titel: "Änderungen", quelle: "Verlauf", braucht: ["verlauf"],
+    leser(x) {
+      const ziel = { view: "verlauf" }, g = x.f.zeit.genannt, z = g ? zeitraum(x.f) : { von: plusTage(x.heute, -1), bis: plusTage(x.heute, -1), wort: datum(plusTage(x.heute, -1)) };
+      const l = liste(x.q.verlauf).filter((e) => inZeit(tagVon(e.ts), z) && (!x.f.person || gleicherName(txt(e.akteur), x.f.person))).sort((a, b) => txt(b.ts).localeCompare(txt(a.ts))), wer = einmal(l.map((e) => e.akteur));
+      if (!l.length) return satz(`${z.wort}: Im Verlauf steht keine Änderung${x.f.person ? ` von ${x.f.person}` : ""}.`, [], { ziel });
+      return satz(`${z.wort}: ${zahlWort(l.length, "Änderung", "Änderungen")}${wer.length ? ` von ${wer.length <= 3 ? wer.join(", ") : `${wer.length} Personen`}` : ""}.`, l.map((e) => ({ text: verlaufZeile(e), ziel })), { ziel, grenze: "Änderungen am Lohn nenne ich hier nicht." });
+    },
+  },
+  "dok-f4": {
+    titel: "Was ein Dokument beweist", quelle: "Datencenter (bestätigte Zuordnungen im Dokumentregister)", braucht: ["dokArchiv", "dokRegister"],
+    leser(x) {
+      const { worte, fremd, l } = suchen(x), grenze = [tot(x), OHNE].filter(Boolean).join(" ");
+      if (!worte.length) return rueckfrage("Welches Dokument meinst du? Nenne den Namen, eine Person oder eine Baustelle.");
+      if (!l.length) return satz(`Zu « ${worte.join(" ")} » finde ich kein Dokument.`, [], { ziel: DC, grenze });
+      if (l.length > 1) return rueckfrage(`Das passt auf ${l.length} Dokumente. Welches meinst du?`, einmal(l.map((d) => d.name)));
+      const d = l[0], { fichen, zeiger } = x.q.dokRegister, fiche = liste(fichen).find((y) => liste(y.quelleIds).includes(txt(d.id))) || null, name = zielNamen({ personen: x.leute, weeks: x.weeks });
+      const Z = fiche ? liste(zeiger).filter((y) => y.wurzel === fiche.wurzel && zeigerOffen(y)) : [], fest = Z.filter(zeigerBeweisend), vor = Z.length - fest.length;
+      const wort = (y) => `${ZEIGER_ROLLE_LABEL[y.rolle] || "gehört zu"}: ${ZIEL_ART_LABEL[y.ziel.art] || "Eintrag"} ${zielWort(y.ziel, name)}${y.zeitraum && datum(y.zeitraum.von) ? `, ${datum(y.zeitraum.von)}${datum(y.zeitraum.bis) ? ` bis ${datum(y.zeitraum.bis)}` : ""}` : ""}`;
+      const dazu = [vor ? `${zahlWort(vor, "Zuordnung ist", "Zuordnungen sind")} nur vorgeschlagen und ${vor === 1 ? "beweist" : "beweisen"} noch nichts.` : "", fremd.length ? `Dazu passt kein Dokument: ${fremd.join(", ")}.` : "", grenze].filter(Boolean).join(" ");
+      if (!fest.length) return satz(`Für ${d.name} ist keine bestätigte Zuordnung eingetragen, also kein Beweis.`, d.bezug ? [{ text: `Abgelegt unter « ${katMeta(d.kategorie).label} », ${d.bezug}`, ziel: DC }] : [], { ziel: DC, grenze: dazu });
+      const beweis = fest.filter((y) => ["weistNach", "decktSchichten"].includes(y.rolle));
+      return satz(beweis.length ? `${d.name} ${wort(beweis[0]).replace(": ", " ")}${beweis.length > 1 ? ` und ${beweis.length - 1} mehr` : ""}.` : `${d.name} ist zugeordnet, weist aber selbst nichts nach.`, fest.map((y) => ({ text: wort(y), ziel: DC })), { ziel: DC, grenze: dazu });
+    },
+  },
+  "dok-f5": {
+    titel: "Dokumentation einer Abteilung", quelle: "Dokumentation (abgelegte Bücher der Abteilungen)", braucht: ["dokBuecher"],
+    leser(x) {
+      const ziel = { view: "dokumentation" }, darf = abteilungenFuer(x.drole), a = dokuAbteilung(x.f.text), B = liste(x.q.dokBuecher).filter((e) => darf.some((y) => y.id === e.abteilungId));
+      const zeile = (e) => ({ text: `${txt(e.nummer)}: ${txt(e.titel) || txt(e.zeitraum) || "Buch"}${e.version > 1 ? `, Fassung ${e.version}` : ""}${datum(tagVon(e.erstelltAm)) ? `, abgelegt am ${datum(tagVon(e.erstelltAm))}` : ""}`, ziel });
+      if (a && !darf.some((y) => y.id === a.id)) return nichtGelesen(this.titel, `Die Dokumentation von ${a.label} gehört nicht zu deinem Bereich.`, ziel);
+      if (a) { const l = B.filter((e) => e.abteilungId === a.id); return satz(l.length ? `${a.label} hat ${zahlWort(l.length, "abgelegtes Buch", "abgelegte Bücher")}, das neueste vom ${datum(tagVon(l[0].erstelltAm))}.` : `${a.label} hat noch keine abgelegte Dokumentation.`, l.map(zeile), { ziel }); }
+      const je = darf.map((y) => ({ y, l: B.filter((e) => e.abteilungId === y.id) })), mit = je.filter((y) => y.l.length), ohne = je.filter((y) => !y.l.length).map((y) => y.y.label);
+      return satz(`${mit.length} von ${zahlWort(je.length, "Abteilung", "Abteilungen")} ${mit.length === 1 ? "hat" : "haben"} eine abgelegte Dokumentation.`, mit.map(({ y, l }) => ({ text: `${y.label}: ${zahlWort(l.length, "Buch", "Bücher")}, das neueste vom ${datum(tagVon(l[0].erstelltAm))}`, ziel })), { ziel, ...(ohne.length ? { grenze: `Noch nichts abgelegt: ${ohne.join(", ")}.` } : {}) });
+    },
+  },
+};

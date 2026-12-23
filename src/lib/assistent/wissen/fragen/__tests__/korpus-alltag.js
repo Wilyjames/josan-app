@@ -240,4 +240,7 @@ export const ALLTAG = Object.freeze([
   ["fg-f1", "Fahrgemeinschaften am Donnerstag"],
   ["fg-f4", "Wie viel spart eine Fahrgemeinschaft?"],
   ["wi-f3", "Vergleiche November mit Oktober beim Material"],
+  ["kom-f3", "Hat Max Muster die Planänderung gelesen?"],
+  ["dok-f3", "Was wurde am 13.12.2026 geändert?"],
+  ["ma-f10", "Wie bestätige ich meine Schicht?"],
 ]);

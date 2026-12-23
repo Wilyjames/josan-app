@@ -164,6 +164,7 @@ export function zeitLesen(text, jetzt) {
 // ------------------------------------------------------------ la phrase entière
 const SUITE = /^(und|et|and|ve|si|i|a|was ist mit|et pour|what about|peki|co z|dar)\b/;
 const ORT_VOR = new Set(["auf", "in", "bei", "fur", "von", "nach", "sur", "a", "pour", "at", "on", "for", "na", "w", "dla", "pe", "la", "pentru", "icin", "baustelle", "chantier", "site"]);
+const RUECKBLICK = /^(ma-f5|lohn-|wi-|fuel-f4|fz-f5|pers-f7)/;
 /** idée dite → la catégorie de coûts de la Statistik (kostenKategorien.js). */
 const KOSTENART = [["tank", "kraftstoff"], ["haus", "unterkunft"], ["psa", "psa_kleidung"], ["schulung", "ausbildung"], ["material", "material"], ["fahrzeug", "kfz"]];
 const satzNorm = (t) => teile(t).join(" ");
@@ -178,7 +179,7 @@ export function erkennen(text, { woerter = {}, jetzt = null, ma = false, vorher 
   const wort = katalogTreffer(text, saetze, ma);
   if (!wort && istAuftrag(text)) return null;
   const zeit = zeitLesen(text, jetzt);
-  const f = { zeit, person: null, baustelle: null, kunde: null, fahrzeug: null, artikel: null, haus: null, auftrag: null, offen: null, verstanden: [] };
+  const f = { zeit, person: null, baustelle: null, kunde: null, fahrzeug: null, artikel: null, haus: null, auftrag: null, offen: null, verstanden: [], text: String(text) };
   const nr = /\ba[- ]?(\d{3,6})\b/i.exec(String(text)); if (nr) { f.auftrag = `A-${nr[1]}`; f.verstanden.push({ feld: "auftrag", wert: f.auftrag, text: nr[0] }); }
   let rest = [...alleWorte]; const weg = new Set(); let idee;
   if (wort) idee = { id: wort };
@@ -209,6 +210,10 @@ export function erkennen(text, { woerter = {}, jetzt = null, ma = false, vorher 
     }
   }
   if (!idee) return null;
+  // Un mois sans année, pour ce qui est passé (heures, coûts) : « im März », en décembre, c'est mars de cette année.
+  if (RUECKBLICK.test(idee.id) && !f.suite && zeit.genannt === "monat" && zeit.monat > zeit.heute.slice(0, 7) && !/\b20\d{2}\b/.test(String(text)) && zeit.monate.length) {
+    const zurueck = (m) => (m > zeit.heute.slice(0, 7) ? `${+m.slice(0, 4) - 1}${m.slice(4)}` : m); zeit.monat = zurueck(zeit.monat); zeit.monate = zeit.monate.map(zurueck);
+  }
   if (idee.id === "wi-f3" || idee.id === "wi-f5") {   // « beim Kraftstoff » : la Kostenart dite est une case
     const da = ideen(alleWorte), art = KOSTENART.find(([k]) => da.has(k));
     f.kostenart = art ? art[1] : (f.suite && vorher.kostenart) || null; if (art) f.verstanden.push({ feld: "kostenart", wert: art[1], text: alleWorte.find((w) => ideen([w]).has(art[0])) || art[1] });
