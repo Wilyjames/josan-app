@@ -85,7 +85,7 @@ export function impaktSatz(i) {
   if (!i) return "";
   const teile = [];
   if (i.schichten) teile.push(zahl(i.schichten, "Schicht", "Schichten"));
-  if (i.stunden != null) teile.push(`${String(i.stunden).replace(".", ",")} ${tt("Std. laut Plan")}`);
+  if (i.stunden != null) teile.push(`${String(i.stunden).replace(".", ",")} ${tt("Std. laut Plan mit Pause")}`);
   else if (i.schichten) teile.push(tt("Stunden nicht im Plan"));
   const profile = new Set(i.optionen.flatMap((o) => o.betroffen.map((b) => b.profil)));
   if (profile.size) teile.push(zahl(profile.size, "Profil betroffen", "Profile betroffen"));
@@ -155,7 +155,7 @@ function Karte({ i, lektionen }) {
             </ul>
           </div>
         ) : null}
-        <p className="ziv-fuss">{tt("Nur eine Vorschau — gespeichert wird erst mit dem Knopf oben. Stunden laut Plan, ohne Pause.")}</p>
+        <p className="ziv-fuss">{tt("Nur eine Vorschau — gespeichert wird erst mit dem Knopf oben. Stunden laut Plan, Pause mitgezählt.")}</p>
       </div>
     </details>
   );
