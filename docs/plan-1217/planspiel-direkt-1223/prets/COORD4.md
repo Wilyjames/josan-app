@@ -41,7 +41,10 @@ Aussi : Aufgabe sans date, et « hat noch nicht zugesagt » à écrire. **C2-UEB
 - **Attention à la pose : sans la nouvelle forme de `bew`, la visite disparaît de la page sans un mot.** Le Bauer la livre maintenant (K8, f50c3b08ba9, dans la réunion). Il lui faut aussi c2/direkt-kern-1223, sinon les conditions de la semaine et le trajet ou le lit des candidats restent vides. Vérifier que les données de h95 la portent.
 - Verdict attendu : chemin de chaque métier (C4-ABNAHME-3) ; montants par profil : réglé pour h95 (K12).
 
+**POUR C2-ROUGES-SUITE : h96 et le compte 4 déjà réunis, à l'essai : c4/direkt-h96-essai-1223 @ af860a56b22** = h96 77d1bd000a4 + réunion 4606079435b + K12 db6d1cc2ae3 (montants par profil) + K10 6f25bd4e4ae (lecture coupée dite « nicht gelesen »). Deux conflits réglés en gardant les deux côtés (`kette-waechter.mjs`, `innenModellEinsatz1222.js`). `planspielFassung` : 710 verts, 2 rouges, UTC et Berlin, tous deux dans `host.test.js` : le test prend l'Administrator comme profil sans montants, alors que l'app les lui donne (`betraegeSicht`). K12 met ce test à la règle de l'app sans l'affaiblir. ESLint : 3 erreurs dans `laden.js`, venues de h96. Prendre aussi c2/direkt-rechte-1223 récent (limite de 60 clés, sinon « Rechte geprüft: false »).
+
 **À faire chez les autres**
+- **C2-PLAN-QUELLEN** : après une panne, un Teil rendu incomplet mais « fertig » (`signale`, `folgen`) n'est pas relu tout seul (K10 ; K7 s'en occupe sur c4/direkt-frisch-1223).
 - **C2-PLAN-BILD** : `rechte.test.js` est toujours rouge dans la réunion, `bau` déclare `lohn_konfig` ; la décision de COORD2 (paie hors du direct) l'interdit (K5).
 - **C2-ROUGES-SUITE, à la réunion de h96** : c4/direkt-k9-korrektur-1223 @ e3f428024aa, un commit par propriétaire (PROFILE, MOTOR, STUNDE, INTERIEURS-3, W1) : 14 chiffres sur 16 égaux au lieu de 9, tests 1598/1598 annoncés par K9. Conflit avec c2/direkt-rechte dans `form/haeuser.js` : garder sa ligne `const EL` et la ligne `const bahn` de K9.
 - **C2-VITESSE** : trois lignes dans `host/antrieb.js` (K3.md) : une ressource changée arrive sur la carte en 2,2 à 3,0 s au lieu de 11 à 13. `ablaufBild` prend 15 à 17 s au premier passage : à regarder en premier.
@@ -100,9 +103,9 @@ Aussi : Aufgabe sans date, et « hat noch nicht zugesagt » à écrire. **C2-UEB
 | 36 | K7 | Autopilote en direct | **panne qui passe pour fraîche**, moteur et hôte, c4/direkt-frisch-1223 |
 | 37 | K8 | Bauer bew | PRÊT, réuni ; `bew` à la nouvelle forme ; correctif des quatre défauts pour h95 |
 | 38 | K9 | Les chiffres | PRÊT ; 14 chiffres sur 16 égaux ; correctif de h95 prêt ; même contrôle, autres profils et autre semaine |
-| 39 | K10 | Décisions en direct | PRÊT, réuni ; Réserve R1 (verlauf, signale, stunde, dran) |
+| 39 | K10 | Décisions en direct | PRÊT, dans la réunion d’essai h96 ; lecture coupée dite « nicht gelesen » |
 | 40 | K11 | Essai du temps réel | **saisie perdue : la correction tient dans l’app montée, derniers essais** ; ligne 40 ensuite |
-| 41 | K12 | Les quinze profils | PRÊT, réuni ; **montants après le filtre, 13 profils**, et droits de h95 |
+| 41 | K12 | Les quinze profils | PRÊT, dans la réunion d’essai h96 ; test de l’hôte à mettre à la règle de l’app |
 | 42 | C4-PLAN-SOFORT | Rouges de la réunion | au travail |
 | 43 | C4-PLAN-WIRTSCHAFT | Coûts en direct | PRÊT ; page qui s’ouvre sans une pièce : fait ; « Wenn? » gardé toute la journée, app d’aujourd’hui |
 | 44 | C4-PROGNOSE | Bauer kom, prévisions gardées | PRÊT, réuni ; gardien de la chaîne : 73 modules sur 73 pour la direction ; épreuve des montants, écritures du premier passage |
