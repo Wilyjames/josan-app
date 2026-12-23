@@ -38,3 +38,9 @@ Branche `c2/einstellen-1223`, base `reprise/c2-h96h-1223` @ c0a636e28fb. Je n'ai
 - Navigateur : page « was fehlt » 36 contrôles verts (1440 et 390, clair et sombre). La confirmation « Standard übernehmen » de la règle du lit n'est pas jouée, et le bloc n'est pas vu dans l'app montée.
 - Rouge déjà sur la base : `kern-seite` (`css:v2_ueberschriften_1222` manque dans `kern/schalter.js`). Laissé à la fenêtre du Planspiel.
 - Pas fait : suite entière sur la tête, vraie base.
+
+## G13 : mots et titres
+- App @ e07480bd478 : 168 titres d'Abläufe nés d'un nom de code (« Ohne ersatz melden » devient « Fehlenden Ersatz melden »). Affichage seul : ni id, ni catalogue changés, aucune clé. Liste : `heute/titel1223.js` ; un banc vérifie qu'elle colle au catalogue.
+- Page : `prets/C2-EINSTELLEN-g13-seite.diff`. Les mêmes titres (`seite/titel-klar.js`, avant `umlaute.js`), « Bezugsminute » devient « Probetag », « Regelkreis » devient « Ziel und Maßnahmen ». Deux épreuves (`test-06`, `test-12-bezug`) suivent le nouveau mot.
+- Vérifié : le diff s'applique, la syntaxe est bonne, la liste joue seule en 14 ms. Pas joué dans la page : les données pour la construire ne sont pas ici.
+- « Rechenkern », « Ausgangsplan », « Datenstrom » n'étaient déjà plus à l'écran. « Durchgang » et « Fassung » restent : ce sont des mots allemands courants.

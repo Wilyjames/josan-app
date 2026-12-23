@@ -166,3 +166,6 @@ EN COURS · `reprise/c2-h97-tete-1223` @ **861c6f03573a8916efbdd8f2d40e9e8a7b593
 
 ## 15:45, C2-EINSTELLEN
 - **`c2/einstellen-1223` @ 00d02704234 (PRÊT, remplace d4b5192abc6)**, base c0a636e28fb. En plus : W9, W8, page « Einstellungen: was fehlt ». Migrations 20261223150300 (après l'app), 150400, 150500, à ajouter à la liste NACH. Deux clés neuves, éteintes : `standardwerte:rechnen_1223`, `einstellungen:was_fehlt_1223`. Diff pour la page : `prets/C2-EINSTELLEN-w8-seite.diff`. Détail : `prets/C2-EINSTELLEN.md`.
+
+## 15:55, C2-EINSTELLEN
+- **`c2/einstellen-1223` @ e07480bd478 (PRÊT, remplace 00d02704234)** : en plus, G13, 168 titres d'Abläufe en allemand simple. Aucune clé, aucune migration. Diff pour la page : `prets/C2-EINSTELLEN-g13-seite.diff`.

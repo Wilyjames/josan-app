@@ -15,6 +15,7 @@ const UMLAUT = (() => {
   const text = t => (!blick.test(t) ? t : genau(t)), genau = t => (t.length < 4 || (!t.includes(' ') && !/^\p{Lu}[\p{L}\d/-]+$/u.test(t)) ? t : GANZ.get(t) || (/^\p{Lu}[\p{L}\d ]* glocke$/u.test(t) ? 'Glocke: ' + wort(t.slice(0, -7)) : '') || (/ae|oe|ue|ss|UE|Ue/.test(t) ? wort(t) : t));
   /* am Platz, ohne neue Objekte: die Rangfolge der Listen und alle Kennungen bleiben */
   const alles = o => { if (Array.isArray(o)) { for (let i = 0; i < o.length; i++) { const v = o[i]; if (typeof v === 'string') o[i] = text(v); else if (v && typeof v === 'object') alles(v); } } else for (const k in o) { const v = o[k]; if (typeof v === 'string') o[k] = text(v); else if (v && typeof v === 'object') alles(v); } };
-  [DATEN, REST, ZUSATZ].forEach(alles);
   return { text, alles };
 })();
+/* Stück für Stück: dazwischen bekommt der Bildschirm Luft (atme, bauen.py) */
+for (const T of [DATEN, REST, ZUSATZ]) for (const k in T) { const v = T[k]; if (typeof v === 'string') T[k] = UMLAUT.text(v); else if (Array.isArray(v) && v.length > 400) { for (let i = 0; i < v.length; i += 400) { const s = v.slice(i, i + 400); UMLAUT.alles(s); for (let j = 0; j < s.length; j++) v[i + j] = s[j]; await atme(); } } else if (v && typeof v === 'object') UMLAUT.alles(v); await atme(); }
