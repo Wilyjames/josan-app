@@ -151,7 +151,7 @@ export function schreibFile({ schreiben, verzoegerung = 400, aufFehler = null, v
     /** Poser une valeur : elle partira après le repos, ou au premier souffle. */
     plane(schluessel, wert) {
       const k = String(schluessel);
-      wartend.set(k, wert); halten(k); if (belegen) funklochAblegen(k, wert);   /* K11 23.12 : pendant l'attente, la plus neuve aussi est sur l'appareil (page tuée sans dernier souffle) */
+      wartend.set(k, wert); halten(k); funklochAblegen(k, wert);   /* K11 23.12 : pendant l'attente, la plus neuve aussi est sur l'appareil (page tuée sans dernier souffle) */
       stoppen(k);
       minuteure.set(k, setTimeout(() => { jetztSchreiben(k); }, verzoegerung));
     },
