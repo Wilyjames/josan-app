@@ -30,5 +30,23 @@ export function namenVon({ BAU, ST, montag }) {
 /** Les objets d'une maison ; une maison non lue rend une liste vide (et `gelesen` le dit). */
 export const gelesen = (BAU, d) => !!(BAU && BAU[d] && BAU[d].m)
 export const objekte = (BAU, d) => (gelesen(BAU, d) ? liste(BAU[d].m.objekte) : [])
+/** L'état d'une semaine du Wochenplan : 'da', 'fehlt' (l'index est lu, elle n'y est pas) ou 'ng' (nicht gelesen : tombée, annoncée sans être là, ou index non lu). */
+export function wochenStand({ montag, wochen, gefallen, index }) {
+  const tag = wocheTag(montag)
+  if (!Array.isArray(wochen)) return 'ng'
+  if (wochen.some((w) => w && w.tag === tag)) return 'da'
+  return liste(gefallen).includes(montag) || !Array.isArray(index) || index.includes(tag) ? 'ng' : 'fehlt'
+}
+/** Toutes les Schichten d'une semaine, lues par la règle du Rechenkern dans les semaines du Leitstand (sa propre fenêtre s'arrête après le lundi suivant). null = nicht gelesen. */
+export function schichtenDerWoche(K, montag, { Q, EIN }) {
+  return K.einmal('motoren:woche:' + montag, async () => {
+    const wochen = Q && Q.leitstand && Q.leitstand.weeks
+    if (!Array.isArray(wochen) || !wochen.some((w) => w && w.tag === wocheTag(montag))) return null
+    const { weltLesen } = await import('../../../planspiel1215/host/plan1222/simkern/lesen.js'), w = weltLesen({ ...((EIN && EIN.stand) || {}), weeks: wochen }, [montag])
+    return w.gelesen ? w.welt.engagements.filter((e) => String(e.engagementId).startsWith(wocheTag(montag) + '|')) : null
+  })
+}
+/** Une copie sans aucun montant : chaque champ « kosten » devient null (profil sans droit aux Beträge). */
+export const ohneKosten = (x) => (Array.isArray(x) ? x.map(ohneKosten) : x && typeof x === 'object' ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, /^kosten/i.test(k) ? null : ohneKosten(v)])) : x)
 /** La tête d'un moteur : son nom, son état et sa phrase, tels que le modèle des neuf moteurs de l'app les dit. */
 export const kopfVon = ({ MOTORENZ, WERTE }) => { const Z = Object.fromEntries(MOTORENZ.zeilen.map((z) => [z.id, z])); return (id, ergebnis) => ({ id, name: Z[id].name, macht: Z[id].macht, zustand: Z[id].zustand, wort: Z[id].wort, satz: Z[id].gerade, um: WERTE.um, ergebnis }) }
