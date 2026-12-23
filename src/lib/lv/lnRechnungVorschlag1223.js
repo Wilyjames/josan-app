@@ -27,6 +27,12 @@ export function rechnungFuerAbruf(abruf, { dokumente = [], zuordnung = {}, proje
   return nummern.size === 1 ? [...nummern][0] : null;
 }
 
+/** L'id du projet qui porte ce Los, ou « » (aucun, ou plusieurs : on ne devine pas). */
+export function projektZumLos(projekte, losId) {
+  const p = (Array.isArray(projekte) ? projekte : []).filter((x) => x && txt(losId) && (Array.isArray(x.lose) ? x.lose : []).some((l) => l && txt(l.id) === txt(losId)));
+  return p.length === 1 ? txt(p[0].id) : "";
+}
+
 /** L'updater pour la porte du Los : ne touche que CETTE LN-Nr., et seulement si elle n'a toujours pas de facture. */
 export const rechnungUebernehmen = (ln, nr) => (los) => ({ ...los,
   abrufe: (Array.isArray(los && los.abrufe) ? los.abrufe : []).map((a) => (a && txt(a.ln) === txt(ln) && !txt(a.rechnungNr) ? { ...a, rechnungNr: txt(nr) } : a)) });

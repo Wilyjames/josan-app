@@ -8,7 +8,7 @@ Code: `src/lib/lv/lnRechnungVorschlag1223.js` (rein), `src/modules/projekte/comp
 Wie gestern: nur das Eingabefeld.
 
 ## AN
-Neben einem LN ohne Rechnung steht « Rechnung <Nr.> übernehmen », wenn für die Kästen dieses LN genau EINE Rechnung bestätigt ist.
+Im Los (Tabelle « Erfassung ») und im Nachtrag-Modell: neben einem LN ohne Rechnung steht « Rechnung <Nr.> übernehmen », wenn für die Kästen dieses LN genau EINE Rechnung bestätigt ist.
 Ein Klick schreibt sie über die bestehende Tür des Loses. Ohne Klick ändert sich nichts. Mehrere oder keine Rechnung: kein Vorschlag, das Feld bleibt.
 
 ## Kontrolle (Staging)
