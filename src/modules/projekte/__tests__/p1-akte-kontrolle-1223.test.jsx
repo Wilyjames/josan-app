@@ -39,6 +39,14 @@ describe("Checkliste", () => {
   });
 });
 
+it("la clé partagée : un `null` rangé par un autre écran pendant une panne n'est pas « lu et vide »", async () => {
+  const F = await import("../../../lib/leseFehler.js"); const { aktenGelesen, aktenGefallen } = await import("../aktenAbfrage.js");
+  expect(aktenGelesen({ data: null })).toBe(true);
+  F.leseFehlerMelden("state:akten", new TypeError("Failed to fetch"));
+  expect([aktenGelesen({ data: null }), aktenGefallen({ data: null }), aktenGelesen({ data: { eintraege: [] } })]).toEqual([false, true, true]);
+  F.leseFehlerFrei("state:akten"); expect(aktenGelesen({ data: null })).toBe(true); expect(aktenGefallen({ data: undefined })).toBe(false);
+});
+
 describe("Akte", () => {
   it("registre tombé : numéro « nicht gelesen », jamais « Nichts offen »", () => {
     Q.antworten.delete(AKTEN); Q.gefallen.add(AKTEN); const h = akte();

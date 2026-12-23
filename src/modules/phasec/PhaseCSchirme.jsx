@@ -48,7 +48,7 @@ import { checklisteAbgleich, checklisteAnrWahl, checklisteEntwurf, gruppenKaeste
 // la recalculer ici ferait dater deux documents différemment le même chantier.
 import { KONTROLLE_VORLAGE_ID, KONTROLLE_INTERNE_VERSION, kontrolleBesuchZeitraum, KONTROLLE_JE_BESUCH_SCHALTER } from "../../lib/kontrolle.js"; import { schalterAn } from "../../data/backendFlag.js";   // P84 (T41) : QCM D8 derrière un Schalter (Standard AUS)
 // Wortlaut 270 ④ — la QM-Freigabe du modèle : son magasin et sa porte.
-import { aktenAbfrage, dokumenteOderFehler, AKTEN_LESEFEHLER, AKTEN_LAEDT } from "../projekte/aktenAbfrage.js"; import { qmFreigabeRepository, QM_FREIGABEN_QK, freigabeVon } from "../projekte/qmFreigabe.js"; import { gesperrteGeste } from "./freigabeSperre.js";   // n°241
+import { aktenAbfrage, aktenGelesen, aktenGefallen, dokumenteOderFehler, AKTEN_LESEFEHLER, AKTEN_LAEDT } from "../projekte/aktenAbfrage.js"; import { qmFreigabeRepository, QM_FREIGABEN_QK, freigabeVon } from "../projekte/qmFreigabe.js"; import { gesperrteGeste } from "./freigabeSperre.js";   // n°241
 import { lnwPerioden } from "../../lib/lnw.js";
 // Wortlaut 248 — la sortie d'un document : le gabarit par son modèle, le
 // message et les destinataires (pur), et la porte de l'appareil.
@@ -140,9 +140,10 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
   // comme un fait (n°450).
   const aktenQ = useQuery({ ...aktenAbfrage(), enabled: !!schirm });
   const diensteQ = useQuery({ queryKey: ["akten", "zaehler"], queryFn: () => sGet(DOKUMENTATIONEN_KEY, null), enabled: !!schirm });
+  const aktenDa = aktenGelesen(aktenQ), aktenTot = aktenGefallen(aktenQ);
   const aktenRegister = useMemo(
-    () => (aktenQ.data === undefined ? null : aktenRegisterAus(aktenQ.data, diensteQ.data)),
-    [aktenQ.data, diensteQ.data]);
+    () => (!aktenDa ? null : aktenRegisterAus(aktenQ.data, diensteQ.data)),
+    [aktenDa, aktenQ.data, diensteQ.data]);
 
   // 30.09.2026 · Wortlaut 270 ④ — LA QM-FREIGABE DU MODÈLE DE KONTROLLE, lue
   // à son magasin. `kontrolleVorbereiten` la recevait toujours `null` : aucune
@@ -512,7 +513,7 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
       ? (checklisteAbgleich(aktenRegister, checklistenGruppe, projekte).akte || null) : null;
     const sag = (text, art) => { if (toast) toast(text, art); };
     if (!a || !a.nummer) {
-      sag(tt(aktenRegister ? OK_OHNE_AKTE : aktenQ.isError ? AKTEN_LESEFEHLER : AKTEN_LAEDT), "warn");
+      sag(tt(aktenRegister ? OK_OHNE_AKTE : aktenTot ? AKTEN_LESEFEHLER : AKTEN_LAEDT), "warn");
       return;
     }
     // L'Akte et la clé sont celles DU CLIC (fermeture de ce rendu) : une coche en file les garde.
@@ -961,7 +962,7 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
         {checklistenGruppe && (
           <Checkliste
             weeks={weeks} gruppe={checklistenGruppe}
-            aktenRegister={aktenRegister} aktenGefallen={aktenRegister === null && !!aktenQ.isError} projekte={projekte}
+            aktenRegister={aktenRegister} aktenGefallen={aktenTot} projekte={projekte}
             /* `darfSchreiben` ne montre un geste que si on le lui PASSE (lignes
                « darfSchreiben && onAkteAnlegen », « darfSchreiben &&
                onEntwurfSpeichern ») : chaque geste est donc passé sous SON droit,
@@ -1050,7 +1051,7 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
         unterschriftPruefen={kontrollUnterschrift.unterschriftPruefen}
         onUnterschreiben={kontrollUnterschrift.onUnterschreiben}
         /* Wortlaut 270 ④ : la QM-Freigabe, lue et donnée ici. */
-        freigabe={kontrollFreigabe} freigabeGelesen={freigabeGelesen} freigabeGefallen={qmQ.data === undefined && !!qmQ.isError} akteGelesen={aktenRegister !== null} akteGefallen={aktenRegister === null && !!aktenQ.isError}
+        freigabe={kontrollFreigabe} freigabeGelesen={freigabeGelesen} freigabeGefallen={qmQ.data === undefined && !!qmQ.isError} akteGelesen={aktenRegister !== null} akteGefallen={aktenTot}
         darfFreigeben={kannFreigeben} freigabeRollen={schreibRollen("qm_freigabe", schreibRechte)}
         onFreigeben={kannFreigeben ? freigebenGeste : undefined}
         onFreigabeZurueckziehen={kannFreigeben ? freigabeZurueckziehenGeste : undefined}

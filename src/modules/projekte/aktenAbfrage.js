@@ -16,7 +16,8 @@ export async function gelesenOderFehler(schluessel) {
   return wert;
 }
 
-/** La requête du registre des Akten, la même pour les trois écrans qui partagent la clé. */
+/** La requête du registre des Akten (Akte, Checkliste, Kontrolle). LnManagementView partage la clé et y garde `null` aussi sur une panne :
+ *  `aktenGefallen` le reconnaît au Lesefehler du magasin. */
 export const aktenAbfrage = () => ({ queryKey: ["akten", "raw"], queryFn: () => gelesenOderFehler(AKTEN_KEY) });
 
 /** La liste des documents ; vide ET tombée = une erreur, plus « Dieses Dokument gibt es nicht mehr ». */
@@ -25,3 +26,8 @@ export async function dokumenteOderFehler() {
   if (!liste.length && leseFehlerFuer(DOKUMENTE_KEY)) throw new Error("Konnte nicht gelesen werden.");
   return liste;
 }
+
+/** `q` = le résultat de la requête : lecture tombée, sans aucun registre connu ? */
+export const aktenGefallen = (q) => q.data == null && (!!q.isError || !!leseFehlerFuer(AKTEN_KEY));
+/** Lu (même vide) ? Sinon l'écran ne dit rien d'une Akte absente. */
+export const aktenGelesen = (q) => q.data !== undefined && !aktenGefallen(q);

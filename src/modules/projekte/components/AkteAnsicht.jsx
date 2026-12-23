@@ -42,7 +42,7 @@ import { dateLabel, revDate, isoDay } from "../../../lib/dates.js";
 // qui exporte à la fois un composant et une fonction perd le rechargement à
 // chaud (le lint de la maison le refuse).
 import { gruppeAusBaustelleKey } from "../../phasec/gruppe.js";
-import { projekteRepository } from "../repository.js"; import { aktenAbfrage, AKTEN_LESEFEHLER } from "../aktenAbfrage.js";
+import { projekteRepository } from "../repository.js"; import { aktenAbfrage, aktenGelesen, aktenGefallen, AKTEN_LESEFEHLER } from "../aktenAbfrage.js";
 import { baustelleAusKey } from "../../dateien/logic.js";
 import {
   aktenRegisterAus, AKTE_UNBEKANNT,
@@ -191,9 +191,10 @@ export default function AkteAnsicht({
   const dokQ = useQuery(dokumenteListeAbfrage());   // K3-SCHALTER-D2 : têtes sous tables (listenLeser.js)
   const zaehlerQ = useQuery({ queryKey: ["akten", "zaehler"], queryFn: () => sGet(DOKUMENTATIONEN_KEY, null) });
 
+  const aktenDa = aktenGelesen(aktenQ), aktenFehlt = aktenGefallen(aktenQ);
   const register = useMemo(
-    () => (aktenQ.data === undefined ? null : aktenRegisterAus(aktenQ.data, zaehlerQ.data)),
-    [aktenQ.data, zaehlerQ.data]);
+    () => (!aktenDa ? null : aktenRegisterAus(aktenQ.data, zaehlerQ.data)),
+    [aktenDa, aktenQ.data, zaehlerQ.data]);
 
   // LES PROJETS, LUS À LEUR SOURCE. Premier jet : `data.projekte` — un champ
   // QUI N'EXISTE PAS. `checklisteAbgleich` ne teste ses projets que sous
@@ -268,7 +269,7 @@ export default function AkteAnsicht({
   // brouillon posé avant que le dossier n'ait son numéro porte la clé du
   // Kasten, un document du dossier porte le numéro d'AKTE. Les deux se
   // lisent ici, dédupliqués sur l'id — jamais comptés deux fois.
-  const nummer = abgleich && abgleich.akte ? abgleich.akte.nummer : ""; const aktenFehlt = register === null && !!aktenQ.isError, dokFehlt = dokQ.data === undefined && !!dokQ.isError;
+  const nummer = abgleich && abgleich.akte ? abgleich.akte.nummer : ""; const dokFehlt = dokQ.data === undefined && !!dokQ.isError;
   const kastenKeys = useMemo(
     () => new Set(((bund && bund.kaesten) || []).map((k) => k.key).filter(Boolean)),
     [bund]);
@@ -319,7 +320,8 @@ export default function AkteAnsicht({
     // Les documents manquent ⇒ on ne conclut rien (null = la liste se tait
     // et dit qu'elle charge), exactement comme `kontrollen` et `checklisten`
     // quinze lignes plus haut.
-    return dokumente === null || register === null ? null : out;   // P1 23.12 : « Nichts offen » se disait aussi sur un registre des Akten jamais lu
+    if (register === null) return null;   // P1 23.12 : « Nichts offen » se disait aussi sur un registre des Akten jamais lu
+    return dokumente === null ? null : out;
   }, [abgleich, dokumente, register]);
 
   const oeffne = (schirm, extra = {}) => {
