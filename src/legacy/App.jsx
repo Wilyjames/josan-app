@@ -13556,7 +13556,7 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data,ist,setIst
                 return(<div className="ln-panel" style={{marginTop:6}} data-anker="einsatzleiter-antr-krank-decider" data-id={a.id} data-anzahl={imp.anzahl}>
                   <div className="fns"><b>⚠ {tt("Auswirkungen")}:</b> {imp.betroffen.map(b=>tt(b.text)).join(" · ")}</div>
                   {imp.vorschlaege.map((v,vi)=>(
-                    <div key={vi} className="fns" style={{opacity:.85}}>→ {tt(v.text)}</div>))}
+                    <div key={vi} className="fns">→ {tt(v.text)}</div>))}
                 </div>);})()}
               {/* 05.09.2026 · S37 — une pièce jointe n'est pas toujours une AU.
                   Le « sonstiger Antrag » porte la photo du pantalon déchiré :
