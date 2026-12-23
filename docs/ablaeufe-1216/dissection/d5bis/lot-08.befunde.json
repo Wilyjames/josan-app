@@ -795,10 +795,10 @@
    "ereignis": {
     "art": "db_schreiben",
     "text_de": "Absage 'kann nicht mitfahren' oder Person nicht mehr eingeplant in bestätigter Gruppe (14 Tage)",
-    "beleg": "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js:35"
+    "beleg": "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js:53"
    },
    "erkennung": {
-    "heute": "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js:25 (beim Rendern Fahrgemeinschaft)",
+    "heute": "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js:43 (beim Rendern Fahrgemeinschaft)",
     "fehlt_de": "Kein Trigger bei Planänderung; die übrigen Mitfahrer werden nur genannt, nicht informiert."
    },
    "signal": {
@@ -813,7 +813,7 @@
      "schutz": null,
      "geste": "fahrgemeinschaft.befund",
      "titel_de": "Gruppe neu, zu informierende Mitfahrer, bester km-Vorschlag",
-     "beleg": "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js:55",
+     "beleg": "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js:73",
      "schreibt": "nichts",
      "profil": "Fahrgemeinschaft-Schirm (Host)",
      "rechtZeile": "src/modules/zwillingRegler/verhalten/FahrgemeinschaftZwilling.jsx:12",
@@ -825,8 +825,8 @@
       "5": "Regler ohne Wirkung: kein Lernen codiert"
      },
      "ausfuehrung": {
-      "1": "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js:55",
-      "2": "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js:65",
+      "1": "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js:73",
+      "2": "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js:83",
       "3": null,
       "4": null,
       "5": null
@@ -858,10 +858,10 @@
    "ereignis": {
     "art": "app_eingabe",
     "text_de": "Antrag Tausch oder Vorschuss wartet auf Entscheidung",
-    "beleg": "src/modules/zwillingRegler/verhalten/appZwilling.js:172"
+    "beleg": "src/modules/zwillingRegler/verhalten/appZwilling.js:173"
    },
    "erkennung": {
-    "heute": "src/modules/zwillingRegler/verhalten/appZwilling.js:170 (antrBefund im Schirm antr)",
+    "heute": "src/modules/zwillingRegler/verhalten/appZwilling.js:171 (antrBefund im Schirm antr)",
     "fehlt_de": null
    },
    "signal": {
@@ -876,10 +876,10 @@
      "schutz": "S.vorschuss.keinBetrag",
      "geste": "antraege.antrBefund",
      "titel_de": "Qualifikation, Einweisung, Wirkung des Tauschs; Vorschuss nur Weg zum Profil",
-     "beleg": "src/modules/zwillingRegler/verhalten/appZwilling.js:170",
+     "beleg": "src/modules/zwillingRegler/verhalten/appZwilling.js:171",
      "schreibt": "nichts",
      "profil": "Profil des Antragsschirms (antraegeFuer)",
-     "rechtZeile": "src/modules/zwillingRegler/verhalten/appZwilling.js:227",
+     "rechtZeile": "src/modules/zwillingRegler/verhalten/appZwilling.js:228",
      "stufen": {
       "1": "Hindernisse vor der Entscheidung anzeigen; Vorschuss nur entscheidendes Profil, nie Betrag",
       "2": "Regler ohne Wirkung: kein Vorschlag mit Geste; identisch zu Stufe 1",
@@ -888,7 +888,7 @@
       "5": "Regler ohne Wirkung: kein Lernen codiert"
      },
      "ausfuehrung": {
-      "1": "src/modules/zwillingRegler/verhalten/appZwilling.js:170",
+      "1": "src/modules/zwillingRegler/verhalten/appZwilling.js:171",
       "2": null,
       "3": null,
       "4": null,
@@ -897,7 +897,7 @@
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/zwillingRegler/verhalten/appZwilling.js:227"
+      "beleg": "src/modules/zwillingRegler/verhalten/appZwilling.js:228"
      }
     }
    ],
@@ -1294,19 +1294,19 @@
    "id": "fahrgemeinschaft_ausfall",
    "urteil": "ersetzt",
    "durch": "D5.fahrgemeinschaft.neuZusammensetzen",
-   "beleg": "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js:25"
+   "beleg": "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js:43"
   },
   {
    "id": "schicht_tausch",
    "urteil": "veraltet",
    "durch": "D5.antraege.tauschPruefen",
-   "beleg": "src/modules/zwillingRegler/verhalten/appZwilling.js:170"
+   "beleg": "src/modules/zwillingRegler/verhalten/appZwilling.js:171"
   },
   {
    "id": "vorschuss",
    "urteil": "veraltet",
    "durch": "D5.antraege.tauschPruefen",
-   "beleg": "src/modules/zwillingRegler/verhalten/appZwilling.js:226"
+   "beleg": "src/modules/zwillingRegler/verhalten/appZwilling.js:227"
   }
  ],
  "schreibgesten": [
@@ -1452,10 +1452,10 @@
   },
   {
    "id": "glocke.katalogUmleiten",
-   "beleg": "src/modules/zwillingRegler/ueberall.js:169",
+   "beleg": "src/modules/zwillingRegler/ueberall.js:214",
    "schreibt": "notifications mit umgeleiteten Adressen (konto:/dispo:)",
    "profil": "Absender der Glocke",
-   "rechtZeile": "src/modules/zwillingRegler/ueberall.js:150"
+   "rechtZeile": "src/modules/zwillingRegler/ueberall.js:194"
   }
  ],
  "zweifel": [

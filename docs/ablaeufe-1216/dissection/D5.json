@@ -56,7 +56,7 @@
    12
   ],
   "fichiers": 620,
-  "lignes": 93849
+  "lignes": 93977
  },
  "gestes": [
   {
@@ -3103,7 +3103,7 @@
    "ecran": "projekte/lnVersand/lnVersandDaten.js + cron ln-mail",
    "ausloeser": "appel de l'app ou du serveur",
    "profil": "lnb",
-   "recht": "supabase/functions/ln-mail/index.ts:157",
+   "recht": "supabase/functions/ln-mail/index.ts:158",
    "peutAussi": [
     "master",
     "chefin"
@@ -3282,7 +3282,7 @@
    "ecran": "Planspiel › Stadt › Autopilot",
    "ausloeser": "clic",
    "profil": "chefin",
-   "recht": "src/modules/planspiel1215/host/plan1222/ville-autopilot/lesen.js:37",
+   "recht": "src/modules/planspiel1215/host/plan1222/ville-autopilot/lesen.js:52",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -3290,8 +3290,8 @@
    "notiz": null,
    "aktiv": true,
    "wo": [
-    "src/modules/planspiel1215/host/plan1222/ville-autopilot/VilleAutopilot.jsx:57",
-    "src/modules/planspiel1215/host/plan1222/ville-autopilot/lesen.js:37"
+    "src/modules/planspiel1215/host/plan1222/ville-autopilot/VilleAutopilot.jsx:58",
+    "src/modules/planspiel1215/host/plan1222/ville-autopilot/lesen.js:52"
    ]
   },
   {
@@ -5150,7 +5150,7 @@
    "ausloeser": "lecture",
    "profil": "jedes",
    "profil_text": "Absender der Glocke",
-   "recht": "src/modules/zwillingRegler/ueberall.js:150",
+   "recht": "src/modules/zwillingRegler/ueberall.js:194",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -5158,7 +5158,7 @@
    "notiz": "D5bis, Lot 8",
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingRegler/ueberall.js:169"
+    "src/modules/zwillingRegler/ueberall.js:214"
    ]
   },
   {
@@ -5408,7 +5408,7 @@
    "ausloeser": "lecture",
    "profil": "system",
    "profil_text": "sonder.ln_mail_senden oder system",
-   "recht": "supabase/functions/ln-mail/index.ts:504",
+   "recht": "supabase/functions/ln-mail/index.ts:508",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -5416,7 +5416,7 @@
    "notiz": "D5bis, Lot 10",
    "aktiv": true,
    "wo": [
-    "supabase/functions/ln-mail/index.ts:176"
+    "supabase/functions/ln-mail/index.ts:177"
    ]
   },
   {
@@ -5426,7 +5426,7 @@
    "ecran": null,
    "ausloeser": "lecture",
    "profil": "system",
-   "recht": "supabase/functions/ln-mail/index.ts:491",
+   "recht": "supabase/functions/ln-mail/index.ts:495",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -5434,7 +5434,7 @@
    "notiz": "D5bis, Lot 10",
    "aktiv": true,
    "wo": [
-    "supabase/functions/ln-mail/index.ts:157"
+    "supabase/functions/ln-mail/index.ts:158"
    ]
   },
   {
@@ -5445,7 +5445,7 @@
    "ausloeser": "lecture",
    "profil": "jedes",
    "profil_text": "sonder.ln_mail_senden",
-   "recht": "supabase/functions/ln-mail/index.ts:504",
+   "recht": "supabase/functions/ln-mail/index.ts:508",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -5453,7 +5453,7 @@
    "notiz": "D5bis, Lot 10",
    "aktiv": true,
    "wo": [
-    "supabase/functions/ln-mail/index.ts:530"
+    "supabase/functions/ln-mail/index.ts:534"
    ]
   },
   {
@@ -5464,7 +5464,7 @@
    "ausloeser": "lecture",
    "profil": "system",
    "profil_text": "system / sonder.ln_mail_senden",
-   "recht": "supabase/functions/ln-mail/index.ts:504",
+   "recht": "supabase/functions/ln-mail/index.ts:508",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -5472,7 +5472,7 @@
    "notiz": "D5bis, Lot 10",
    "aktiv": true,
    "wo": [
-    "supabase/functions/ln-mail/index.ts:440"
+    "supabase/functions/ln-mail/index.ts:444"
    ]
   },
   {
@@ -6392,7 +6392,7 @@
    "ausloeser": "lecture",
    "profil": "jedes",
    "profil_text": "Profil des Antragsschirms (antraegeFuer)",
-   "recht": "src/modules/zwillingRegler/verhalten/appZwilling.js:227",
+   "recht": "src/modules/zwillingRegler/verhalten/appZwilling.js:228",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -6400,7 +6400,7 @@
    "notiz": "D5bis, D5.antraege.tauschPruefen",
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingRegler/verhalten/appZwilling.js:170"
+    "src/modules/zwillingRegler/verhalten/appZwilling.js:171"
    ]
   },
   {
@@ -6604,7 +6604,7 @@
    "notiz": "D5bis, D5.fahrgemeinschaft.neuZusammensetzen",
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js:55"
+    "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js:73"
    ]
   },
   {
@@ -7784,7 +7784,7 @@
    "ecran": null,
    "ausloeser": "lecture",
    "profil": "system",
-   "recht": "supabase/functions/ln-mail/index.ts:491",
+   "recht": "supabase/functions/ln-mail/index.ts:495",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -7792,7 +7792,7 @@
    "notiz": "D5bis, D5.ln.lnMailVersand",
    "aktiv": true,
    "wo": [
-    "supabase/functions/ln-mail/index.ts:331"
+    "supabase/functions/ln-mail/index.ts:335"
    ]
   },
   {
@@ -7802,7 +7802,7 @@
    "ecran": null,
    "ausloeser": "lecture",
    "profil": "system",
-   "recht": "supabase/functions/ln-mail/index.ts:491",
+   "recht": "supabase/functions/ln-mail/index.ts:495",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -7810,7 +7810,7 @@
    "notiz": "D5bis, D5.ln.lnMailVersand",
    "aktiv": true,
    "wo": [
-    "supabase/functions/ln-mail/index.ts:385"
+    "supabase/functions/ln-mail/index.ts:389"
    ]
   },
   {
@@ -9078,10 +9078,10 @@
    "ereignis": {
     "art": "app_eingabe",
     "text_de": "Antrag Tausch oder Vorschuss wartet auf Entscheidung",
-    "beleg": "src/modules/zwillingRegler/verhalten/appZwilling.js:172"
+    "beleg": "src/modules/zwillingRegler/verhalten/appZwilling.js:173"
    },
    "erkennung": {
-    "heute": "src/modules/zwillingRegler/verhalten/appZwilling.js:170 (antrBefund im Schirm antr)",
+    "heute": "src/modules/zwillingRegler/verhalten/appZwilling.js:171 (antrBefund im Schirm antr)",
     "fehlt_de": null
    },
    "signal": {
@@ -9100,10 +9100,10 @@
      "ecran": null,
      "nr": 1,
      "titel_de": "Qualifikation, Einweisung, Wirkung des Tauschs; Vorschuss nur Weg zum Profil",
-     "beleg": "src/modules/zwillingRegler/verhalten/appZwilling.js:170",
+     "beleg": "src/modules/zwillingRegler/verhalten/appZwilling.js:171",
      "schreibt": "nichts",
      "auch": [],
-     "rechtZeile": "src/modules/zwillingRegler/verhalten/appZwilling.js:227",
+     "rechtZeile": "src/modules/zwillingRegler/verhalten/appZwilling.js:228",
      "stufen": {
       "1": "Hindernisse vor der Entscheidung anzeigen; Vorschuss nur entscheidendes Profil, nie Betrag",
       "2": "Regler ohne Wirkung: kein Vorschlag mit Geste; identisch zu Stufe 1",
@@ -9112,7 +9112,7 @@
       "5": "Regler ohne Wirkung: kein Lernen codiert"
      },
      "ausfuehrung": {
-      "1": "src/modules/zwillingRegler/verhalten/appZwilling.js:170",
+      "1": "src/modules/zwillingRegler/verhalten/appZwilling.js:171",
       "2": null,
       "3": null,
       "4": null,
@@ -9121,7 +9121,7 @@
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/zwillingRegler/verhalten/appZwilling.js:227"
+      "beleg": "src/modules/zwillingRegler/verhalten/appZwilling.js:228"
      },
      "schutz": "S.vorschuss.keinBetrag"
     }
@@ -10825,10 +10825,10 @@
    "ereignis": {
     "art": "db_schreiben",
     "text_de": "Absage 'kann nicht mitfahren' oder Person nicht mehr eingeplant in bestätigter Gruppe (14 Tage)",
-    "beleg": "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js:35"
+    "beleg": "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js:53"
    },
    "erkennung": {
-    "heute": "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js:25 (beim Rendern Fahrgemeinschaft)",
+    "heute": "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js:43 (beim Rendern Fahrgemeinschaft)",
     "fehlt_de": "Kein Trigger bei Planänderung; die übrigen Mitfahrer werden nur genannt, nicht informiert."
    },
    "signal": {
@@ -10847,7 +10847,7 @@
      "ecran": null,
      "nr": 1,
      "titel_de": "Gruppe neu, zu informierende Mitfahrer, bester km-Vorschlag",
-     "beleg": "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js:55",
+     "beleg": "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js:73",
      "schreibt": "nichts",
      "auch": [],
      "rechtZeile": "src/modules/zwillingRegler/verhalten/FahrgemeinschaftZwilling.jsx:12",
@@ -10859,8 +10859,8 @@
       "5": "Regler ohne Wirkung: kein Lernen codiert"
      },
      "ausfuehrung": {
-      "1": "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js:55",
-      "2": "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js:65",
+      "1": "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js:73",
+      "2": "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js:83",
       "3": null,
       "4": null,
       "5": null
@@ -15545,19 +15545,19 @@
    "ereignis": {
     "art": "frist_cron",
     "text_de": "Termin des Versandplans (wöchentlich/täglich) eines Büro-Projekts ist erreicht; Tic über pg_cron ln-mail (aktion faellig)",
-    "beleg": "supabase/functions/ln-mail/index.ts:514"
+    "beleg": "supabase/functions/ln-mail/index.ts:518"
    },
    "erkennung": {
-    "heute": "faellig() supabase/functions/ln-mail/index.ts:284 (Cron ln-mail, Dienstschlüssel supabase/functions/ln-mail/index.ts:491)",
+    "heute": "faellig() supabase/functions/ln-mail/index.ts:284 (Cron ln-mail, Dienstschlüssel supabase/functions/ln-mail/index.ts:495)",
     "fehlt_de": null
    },
    "signal": {
     "name": "aktion faellig",
-    "beleg": "supabase/functions/ln-mail/index.ts:514"
+    "beleg": "supabase/functions/ln-mail/index.ts:518"
    },
    "endSignal": {
     "name": "ln_mail_versand.status gesendet / ln_mail_eingang",
-    "beleg": "supabase/functions/ln-mail/index.ts:186"
+    "beleg": "supabase/functions/ln-mail/index.ts:187"
    },
    "schritte": [
     {
@@ -15566,12 +15566,12 @@
      "ecran": null,
      "nr": 1,
      "titel_de": "Offene freigegebene LN der Periode senden (Termin oder Nachtrag)",
-     "beleg": "supabase/functions/ln-mail/index.ts:341",
+     "beleg": "supabase/functions/ln-mail/index.ts:345",
      "schreibt": "RPC ln_mail_versand_beginnen, ln_mail_versand_ergebnis, ln_mail_verlauf_eintragen; Microsoft Graph sendMail",
      "auch": [
       "sonder.ln_mail_senden (aktion senden/erneut)"
      ],
-     "rechtZeile": "supabase/functions/ln-mail/index.ts:504",
+     "rechtZeile": "supabase/functions/ln-mail/index.ts:508",
      "stufen": {
       "1": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 1 wird nie ausgeführt",
       "2": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 2 wird nie ausgeführt",
@@ -15583,13 +15583,13 @@
       "1": null,
       "2": null,
       "3": null,
-      "4": "supabase/functions/ln-mail/index.ts:342",
+      "4": "supabase/functions/ln-mail/index.ts:346",
       "5": null
      },
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "supabase/functions/ln-mail/index.ts:511"
+      "beleg": "supabase/functions/ln-mail/index.ts:515"
      },
      "schutz": "ln_goldregel_freigabe"
     },
@@ -15599,10 +15599,10 @@
      "ecran": null,
      "nr": 2,
      "titel_de": "Verpasster Termin älter als eine Periode: nur Glocke « LN-Versand nachholen? »",
-     "beleg": "supabase/functions/ln-mail/index.ts:331",
+     "beleg": "supabase/functions/ln-mail/index.ts:335",
      "schreibt": "RPC ln_mail_glocke (art nachholen), ln_mail_termin_markieren verpasst",
      "auch": [],
-     "rechtZeile": "supabase/functions/ln-mail/index.ts:491",
+     "rechtZeile": "supabase/functions/ln-mail/index.ts:495",
      "stufen": {
       "1": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 1 wird nie ausgeführt",
       "2": "Schlägt das Nachholen vor (Glocke), sendet nicht selbst; Mensch löst « Jetzt senden » aus",
@@ -15612,7 +15612,7 @@
      },
      "ausfuehrung": {
       "1": null,
-      "2": "supabase/functions/ln-mail/index.ts:332",
+      "2": "supabase/functions/ln-mail/index.ts:336",
       "3": null,
       "4": null,
       "5": null
@@ -15630,10 +15630,10 @@
      "ecran": null,
      "nr": 3,
      "titel_de": "Erinnerung « Unterschrift Bauüberwacher fehlt » nach N Werktagen",
-     "beleg": "supabase/functions/ln-mail/index.ts:385",
+     "beleg": "supabase/functions/ln-mail/index.ts:389",
      "schreibt": "RPC ln_mail_glocke (art erinnerung)",
      "auch": [],
-     "rechtZeile": "supabase/functions/ln-mail/index.ts:491",
+     "rechtZeile": "supabase/functions/ln-mail/index.ts:495",
      "stufen": {
       "1": "Informiert das LN-Management per Glocke; kein automatischer Erneut-Versand",
       "2": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 2 wird nie ausgeführt",
@@ -15642,7 +15642,7 @@
       "5": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 5 wird nie ausgeführt"
      },
      "ausfuehrung": {
-      "1": "supabase/functions/ln-mail/index.ts:386",
+      "1": "supabase/functions/ln-mail/index.ts:390",
       "2": null,
       "3": null,
       "4": null,
@@ -15651,7 +15651,7 @@
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "supabase/functions/ln-mail/kern.js:242"
+      "beleg": "supabase/functions/ln-mail/kern.js:245"
      },
      "schutz": null
     },
@@ -15661,12 +15661,12 @@
      "ecran": null,
      "nr": 4,
      "titel_de": "Rückläufe (PDF) aus den Absender-Postfächern lesen und Zuordnung vorschlagen",
-     "beleg": "supabase/functions/ln-mail/index.ts:396",
+     "beleg": "supabase/functions/ln-mail/index.ts:400",
      "schreibt": "RPC ln_mail_eingang_ablegen, ln_mail_eingang_seit",
      "auch": [
       "sonder.ln_mail_senden (aktion eingang)"
      ],
-     "rechtZeile": "supabase/functions/ln-mail/index.ts:504",
+     "rechtZeile": "supabase/functions/ln-mail/index.ts:508",
      "stufen": {
       "1": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 1 wird nie ausgeführt",
       "2": "Legt ab und schlägt die LN-Zuordnung vor; Übernahme bleibt menschlich",
@@ -15676,7 +15676,7 @@
      },
      "ausfuehrung": {
       "1": null,
-      "2": "supabase/functions/ln-mail/index.ts:440",
+      "2": "supabase/functions/ln-mail/index.ts:444",
       "3": null,
       "4": null,
       "5": null
@@ -15684,7 +15684,7 @@
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "supabase/functions/ln-mail/index.ts:511"
+      "beleg": "supabase/functions/ln-mail/index.ts:515"
      },
      "schutz": null
     },
@@ -15821,7 +15821,7 @@
    ],
    "weiter_beleg": [
     {
-     "schreibt": "supabase/functions/ln-mail/index.ts:440",
+     "schreibt": "supabase/functions/ln-mail/index.ts:444",
      "liest": "supabase/migrations/20261208003400_ln_offenbach_signal.sql:150",
      "signal": "RPC ln_mail_eingang_ablegen → INSERT ln_mail_eingang → Trigger trg_ln_mail_eingang_signal_ins"
     }
@@ -19538,7 +19538,7 @@
    },
    "signal": {
     "name": "vorausblick.ablauf.treffer",
-    "beleg": "src/modules/zwillingRegler/q2/bandPrognose.js:84"
+    "beleg": "src/modules/zwillingRegler/q2/bandPrognose.js:85"
    },
    "endSignal": {
     "name": "keins",
@@ -19566,7 +19566,7 @@
       "5": "Regler ohne Wirkung: kein Lernen"
      },
      "ausfuehrung": {
-      "1": "src/modules/zwillingRegler/q2/bandPrognose.js:88",
+      "1": "src/modules/zwillingRegler/q2/bandPrognose.js:89",
       "2": null,
       "3": null,
       "4": null,
@@ -22496,7 +22496,7 @@
    "titel": "localStorage planspiel:ville_modi_besuch_1222 (ville-modi/stadt.jsx)",
    "grund": "Abdruck « seit deinem letzten Besuch » dieses Geräts, ohne fachliche Wirkung",
    "wo": [
-    "src/modules/planspiel1215/host/plan1222/ville-modi/stadt.jsx:28"
+    "src/modules/planspiel1215/host/plan1222/ville-modi/stadt.jsx:31"
    ]
   },
   {
@@ -22633,9 +22633,9 @@
    "ablauf": "D5.antraege.tauschPruefen",
    "art": "app_eingabe",
    "text_de": "Antrag Tausch oder Vorschuss wartet auf Entscheidung",
-   "beleg": "src/modules/zwillingRegler/verhalten/appZwilling.js:172",
+   "beleg": "src/modules/zwillingRegler/verhalten/appZwilling.js:173",
    "erkennung": {
-    "heute": "src/modules/zwillingRegler/verhalten/appZwilling.js:170 (antrBefund im Schirm antr)",
+    "heute": "src/modules/zwillingRegler/verhalten/appZwilling.js:171 (antrBefund im Schirm antr)",
     "fehlt_de": null
    },
    "signal": {
@@ -22871,9 +22871,9 @@
    "ablauf": "D5.fahrgemeinschaft.neuZusammensetzen",
    "art": "db_schreiben",
    "text_de": "Absage 'kann nicht mitfahren' oder Person nicht mehr eingeplant in bestätigter Gruppe (14 Tage)",
-   "beleg": "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js:35",
+   "beleg": "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js:53",
    "erkennung": {
-    "heute": "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js:25 (beim Rendern Fahrgemeinschaft)",
+    "heute": "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js:43 (beim Rendern Fahrgemeinschaft)",
     "fehlt_de": "Kein Trigger bei Planänderung; die übrigen Mitfahrer werden nur genannt, nicht informiert."
    },
    "signal": {
@@ -23389,14 +23389,14 @@
    "ablauf": "D5.ln.lnMailVersand",
    "art": "frist_cron",
    "text_de": "Termin des Versandplans (wöchentlich/täglich) eines Büro-Projekts ist erreicht; Tic über pg_cron ln-mail (aktion faellig)",
-   "beleg": "supabase/functions/ln-mail/index.ts:514",
+   "beleg": "supabase/functions/ln-mail/index.ts:518",
    "erkennung": {
-    "heute": "faellig() supabase/functions/ln-mail/index.ts:284 (Cron ln-mail, Dienstschlüssel supabase/functions/ln-mail/index.ts:491)",
+    "heute": "faellig() supabase/functions/ln-mail/index.ts:284 (Cron ln-mail, Dienstschlüssel supabase/functions/ln-mail/index.ts:495)",
     "fehlt_de": null
    },
    "signal": {
     "name": "aktion faellig",
-    "beleg": "supabase/functions/ln-mail/index.ts:514"
+    "beleg": "supabase/functions/ln-mail/index.ts:518"
    }
   },
   {
@@ -23956,7 +23956,7 @@
    },
    "signal": {
     "name": "vorausblick.ablauf.treffer",
-    "beleg": "src/modules/zwillingRegler/q2/bandPrognose.js:84"
+    "beleg": "src/modules/zwillingRegler/q2/bandPrognose.js:85"
    }
   },
   {
@@ -25167,7 +25167,7 @@
    "id": "Zwilling-Stufe in Server-Läufen",
    "art": "nie_gelesen",
    "regler": "STUFEN 1–5 (Regler / autopilot_stufen_lesen / zwilling_autonomie_setzen)",
-   "beleg": "supabase/functions/ln-mail/index.ts:511",
+   "beleg": "supabase/functions/ln-mail/index.ts:515",
    "anschluss_de": "Keine Edge Function und kein Cron dieses Lots liest eine Autonomiestufe; Verhalten ist fest verdrahtet (nur read_from-Schalter AN/AUS). Je Lauf die Stufe des Ablaufs lesen (z. B. ln-mail: 2 = nur Vorschau-Glocke, 4 = senden).",
    "lot": 10
   },
@@ -27135,10 +27135,10 @@
    "id": "fahrgemeinschaft_ausfall",
    "urteil": "ersetzt",
    "durch": "D5.fahrgemeinschaft.neuZusammensetzen",
-   "beleg": "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js:25",
+   "beleg": "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js:43",
    "lot": 8,
    "belege": [
-    "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js:25"
+    "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js:43"
    ],
    "urteile_der_lots": [
     "Lot 8: ersetzt → D5.fahrgemeinschaft.neuZusammensetzen"
@@ -27299,7 +27299,7 @@
     "src/lib/zwilling/katalog.js:97",
     "src/modules/planspiel1215/lesen/geschichten.js:101",
     "src/modules/planspiel1215/lesen/signale.js:79",
-    "src/modules/zwillingRegler/q2/bandPrognose.js:81",
+    "src/modules/zwillingRegler/q2/bandPrognose.js:82",
     "src/modules/zwillingRegler/q2rest/ereignisStart.js:38",
     "src/modules/zwillingZustand/n3Emittenten1213.js:54",
     "supabase/migrations/20260718400000_p5_dokumente_kosten_notation_todos.sql:584",
@@ -27398,7 +27398,7 @@
    "belege": [
     "src/modules/autopilotPlanung/tauschAuto.js:54",
     "src/modules/ketten/components/ErsatzKetteHost.jsx:258",
-    "src/modules/zwillingRegler/verhalten/appZwilling.js:170"
+    "src/modules/zwillingRegler/verhalten/appZwilling.js:171"
    ],
    "urteile_der_lots": [
     "Lot 2: ersetzt → D5.autopilotPlanung.tauschImPlanEintragen",
@@ -27464,10 +27464,10 @@
    "id": "vorschuss",
    "urteil": "veraltet",
    "durch": "D5.antraege.tauschPruefen",
-   "beleg": "src/modules/zwillingRegler/verhalten/appZwilling.js:226",
+   "beleg": "src/modules/zwillingRegler/verhalten/appZwilling.js:227",
    "lot": 8,
    "belege": [
-    "src/modules/zwillingRegler/verhalten/appZwilling.js:226"
+    "src/modules/zwillingRegler/verhalten/appZwilling.js:227"
    ],
    "hinweis_de": "veraltet nur im D5-Perimeter: der Vorschuss liegt im Lohn-Bereich — Lohn — D-LOHN muss bestätigen, bevor das Modell gelöscht wird.",
    "urteile_der_lots": [

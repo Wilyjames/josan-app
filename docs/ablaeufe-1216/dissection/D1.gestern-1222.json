@@ -3259,13 +3259,13 @@
    "signaux": [
     {
      "type": "notification",
-     "ou": "src/modules/bestaetigung/repository.js:1077",
+     "ou": "src/modules/bestaetigung/repository.js:1078",
      "quoi": "Einsatzleitung benachrichtigt (Zuweisung → « noch unsicher »)",
      "devrait": false
     },
     {
      "type": "verlauf",
-     "ou": "src/modules/bestaetigung/repository.js:1059",
+     "ou": "src/modules/bestaetigung/repository.js:1060",
      "quoi": "abwesenheit_abgeglichen (System)",
      "devrait": false
     }
@@ -4150,7 +4150,7 @@
     "app.lnGeprueft"
    ],
    "profil": "lnb",
-   "droit": "src/lib/roles.js:1159 (ln) ; torWache(\"ln\") src/modules/ln/managementRepository.js:1294",
+   "droit": "src/lib/roles.js:1159 (ln) ; torWache(\"ln\") src/modules/ln/managementRepository.js:1296",
    "peutAussi": [
     "master",
     "chefin"
@@ -4158,13 +4158,13 @@
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/modules/ln/managementRepository.js:401",
+     "ou": "src/modules/ln/managementRepository.js:403",
      "quoi": "ln_akzeptanz_zurueckgenommen",
      "devrait": false
     },
     {
      "type": "notification",
-     "ou": "src/modules/ln/managementRepository.js:408",
+     "ou": "src/modules/ln/managementRepository.js:410",
      "quoi": "ln_akzeptanz_zurueck → ma:<id>",
      "devrait": false
     }
@@ -4498,7 +4498,7 @@
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/modules/ln/managementRepository.js:1213",
+     "ou": "src/modules/ln/managementRepository.js:1215",
      "quoi": "tankbeleg_zugeordnet",
      "devrait": false
     }
@@ -4538,7 +4538,7 @@
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/modules/ln/managementRepository.js:1265",
+     "ou": "src/modules/ln/managementRepository.js:1267",
      "quoi": "tankbeleg_aufgehoben + grund",
      "devrait": false
     }
@@ -4963,13 +4963,13 @@
    "signaux": [
     {
      "type": "cloche",
-     "ou": "src/modules/ln/rechnungRepository.js:66",
+     "ou": "src/modules/ln/rechnungRepository.js:70",
      "quoi": "« Rechnung einer Baustelle zugeordnet » an dispo:chefin, dispo:projektmanager",
      "devrait": false
     },
     {
      "type": "verlauf",
-     "ou": "src/modules/ln/rechnungRepository.js:224",
+     "ou": "src/modules/ln/rechnungRepository.js:228",
      "quoi": "logEreignis rechnung_zuordnung (bestaetigen) / aufgehoben",
      "devrait": false
     }
@@ -5008,7 +5008,7 @@
    "signaux": [
     {
      "type": "cloche",
-     "ou": "src/modules/ln/rechnungRepository.js:66",
+     "ou": "src/modules/ln/rechnungRepository.js:70",
      "quoi": "Rechnung zugeordnet an chefin/projektmanager, une par Kasten",
      "devrait": false
     }
@@ -7641,7 +7641,7 @@
    "bouton": "Für diese Woche freigeben",
    "declencheur": "clic",
    "profil": "einsatzleiter",
-   "droit": "src/lib/rechteKatalog.js:240 (sonder.vertrag_kontingent_freigabe : master, chefin, einsatzleiter) ; garde KontingentPanel.jsx:56 hatRecht ; serveur supabase/migrations/20261119142000_hf_vertrag_kontingent_freigabe_recht.sql:39 et 20261120094200_hf_vertrag_kontingent_durchgehend.sql",
+   "droit": "src/lib/rechteKatalog.js:241 (sonder.vertrag_kontingent_freigabe : master, chefin, einsatzleiter) ; garde KontingentPanel.jsx:56 hatRecht ; serveur supabase/migrations/20261119142000_hf_vertrag_kontingent_freigabe_recht.sql:39 et 20261120094200_hf_vertrag_kontingent_durchgehend.sql",
    "teil": "einsatz"
   },
   {
@@ -7668,7 +7668,7 @@
    "bouton": "Freigabe zurücknehmen",
    "declencheur": "clic",
    "profil": "einsatzleiter",
-   "droit": "src/lib/rechteKatalog.js:240 (sonder.vertrag_kontingent_freigabe) ; serveur supabase/migrations/20261120094200_hf_vertrag_kontingent_durchgehend.sql",
+   "droit": "src/lib/rechteKatalog.js:241 (sonder.vertrag_kontingent_freigabe) ; serveur supabase/migrations/20261120094200_hf_vertrag_kontingent_durchgehend.sql",
    "teil": "einsatz"
   },
   {
@@ -13994,10 +13994,10 @@
    "id": "bestaetigung.abwesenheitAbgleichen",
    "titre_de": "Abwesenheit mit bestätigter Zuweisung abgleichen (automatisch)",
    "appels": [
-    "src/modules/bestaetigung/repository.js:1054",
-    "src/modules/bestaetigung/repository.js:1056",
-    "src/modules/bestaetigung/repository.js:1064",
-    "src/modules/bestaetigung/repository.js:1072"
+    "src/modules/bestaetigung/repository.js:1055",
+    "src/modules/bestaetigung/repository.js:1057",
+    "src/modules/bestaetigung/repository.js:1065",
+    "src/modules/bestaetigung/repository.js:1073"
    ],
    "ecrit": [
     {
@@ -14025,7 +14025,7 @@
     "bestaetigung.schichtBeantworten"
    ],
    "profil": "einsatzleiter",
-   "droit": "src/modules/bestaetigung/repository.js:1096 (torWache bestaetigung) → src/lib/roles.js:1101 ; supabase/migrations/20260717000002_tables_kern.sql (planungs_faelle)",
+   "droit": "src/modules/bestaetigung/repository.js:1097 (torWache bestaetigung) → src/lib/roles.js:1101 ; supabase/migrations/20260717000002_tables_kern.sql (planungs_faelle)",
    "peutAussi": [
     "master",
     "chefin"
@@ -14033,13 +14033,13 @@
    "signaux": [
     {
      "type": "notification",
-     "ou": "src/modules/bestaetigung/repository.js:1076",
+     "ou": "src/modules/bestaetigung/repository.js:1077",
      "quoi": "abwesenheitNotif an dispo:einsatzleiter (absenz.js:111) + abwesenheitMaNotif an ma:<id> « Deine Zusage ist aufgehoben » (absenz.js:125)",
      "devrait": false
     },
     {
      "type": "verlauf",
-     "ou": "src/modules/bestaetigung/repository.js:1058",
+     "ou": "src/modules/bestaetigung/repository.js:1059",
      "quoi": "abwesenheit_abgeglichen (akteur System)",
      "devrait": false
     }
@@ -17322,7 +17322,7 @@
    "appels": [
     "src/modules/maB3/MaterialBlattUebergabe.jsx:57",
     "src/modules/maB3/MaterialBlattUebergabe.jsx:58",
-    "src/modules/maB3/MaterialMa.jsx:417"
+    "src/modules/maB3/MaterialMa.jsx:420"
    ],
    "ecrit": [
     {
@@ -21989,7 +21989,7 @@
      "geste": "bestaetigung.abwesenheitAbgleichen",
      "profil": "einsatzleiter",
      "ecran": "Wochenplan (automatisch)",
-     "frist": "nach dem Ladefenster (nachLadefenster, src/modules/bestaetigung/repository.js:989) ; nie in einem geschlossenen Monat (repository.js:997)"
+     "frist": "nach dem Ladefenster (nachLadefenster, src/modules/bestaetigung/repository.js:990) ; nie in einem geschlossenen Monat (repository.js:997)"
     },
     {
      "geste": "bestaetigung.planungsfallErledigen",
@@ -22142,7 +22142,7 @@
      "geste": "durchfuehrung.situationBestaetigen",
      "profil": "einsatzleiter",
      "ecran": "PraesenzKontrolle",
-     "frist": "nicht vor Schichtbeginn (src/modules/durchfuehrung/bestaetigenPruefung.js:45 ; src/modules/durchfuehrung/kontrolle.js:184)"
+     "frist": "nicht vor Schichtbeginn (src/modules/durchfuehrung/bestaetigenPruefung.js:46 ; src/modules/durchfuehrung/kontrolle.js:184)"
     },
     {
      "geste": "durchfuehrung.kontrolleAbschliessen",
@@ -23866,7 +23866,7 @@
   {
    "id": "bestaetigung.uhrzeitMarkeQuittieren",
    "appels": [
-    "src/modules/bestaetigung/logic.js:494",
+    "src/modules/bestaetigung/logic.js:497",
     "src/modules/bestaetigung/components/SchichtBestaetigung.jsx:55"
    ],
    "raison": "« Verstanden » sur la marque « Uhrzeit geändert » : mémoire « déjà vu » par appareil (localStorage), préférence d'affichage",
@@ -23893,10 +23893,10 @@
   {
    "id": "bestaetigung.demoSeed",
    "appels": [
-    "src/modules/bestaetigung/repository.js:1146",
-    "src/modules/bestaetigung/repository.js:1165",
+    "src/modules/bestaetigung/repository.js:1147",
     "src/modules/bestaetigung/repository.js:1166",
-    "src/modules/bestaetigung/repository.js:1167"
+    "src/modules/bestaetigung/repository.js:1167",
+    "src/modules/bestaetigung/repository.js:1168"
    ],
    "raison": "semis démo (seedeDemoBestaetigung) : conf2, warueck, planungsfaelle, erinner",
    "teil": "bestdurch"
@@ -24595,8 +24595,8 @@
    "appels": [
     "src/modules/koordination/components/GfCockpit.jsx:218",
     "src/modules/koordination/components/TeamleiterBereich.jsx:1588",
-    "src/modules/koordination/sichten.js:259",
-    "src/modules/koordination/sichten.js:338",
+    "src/modules/koordination/sichten.js:262",
+    "src/modules/koordination/sichten.js:341",
     "src/modules/koordination/gfKontrolle.js:81",
     "src/modules/koordination/logic.js:326",
     "src/modules/koordination/logic.js:785"
@@ -25649,7 +25649,7 @@
   },
   {
    "ecran": "BestaetigungsStand (Stand der ganzen Woche, lecture)",
-   "ou": "src/modules/bestaetigung/components/BestaetigungsStand.jsx:92",
+   "ou": "src/modules/bestaetigung/components/BestaetigungsStand.jsx:95",
    "profils_vue": [
     "master",
     "chefin",

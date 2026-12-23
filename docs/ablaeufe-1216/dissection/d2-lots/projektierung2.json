@@ -257,7 +257,7 @@
     [
      1,
      268,
-     "Outils purs de mise en page PDF : druckText (WinAnsi, lettres de base, « ? »), FARBEN, umbruch (coupure mesurée), zeichner (éléments rect/linie/text avec débordements notés), kopfzeile ENTWURF, fussElemente, seitenBauer (titres qui suivent leur tableau, paires, tableaux répétant l'en-tête) ; début de la table W du Wortlaut imprimé. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Outils purs de mise en page PDF : druckText (WinAnsi, lettres de base, « ? »), FARBEN, umbruch (coupure mesurée), zeichner (éléments rect/linie/text avec débordements notés), kopfzeile ENTWURF, fussElemente, seitenBauer (titres qui suivent leur tableau, paires, tableaux répétant l'en-tête) ; début de la table W du Wortlaut imprimé. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
     ],
     [
      269,
@@ -277,7 +277,7 @@
     [
      884,
      1074,
-     "regelSeiten (valeur, bornes, herkunft Standard/Haus/Plan/Dossier), unterschriftSeiten (noms et dates, cases vides), schriftenLaden et elementeZeichnen (seul traceur pdf-lib : rect, ligne, chemin, cercle, texte avec halo, symbole, page d'origine tournée), bedarfListen/bedarfSeiten (personnel par rôle, matériel par famille, « Angabe fehlt » jamais deviné), personalCsv. Aucune écriture ni signal."
+     "regelSeiten (valeur, bornes, herkunft Standard/Haus/Plan/Dossier), unterschriftSeiten (noms et dates, cases vides), schriftenLaden et elementeZeichnen (seul traceur pdf-lib : rect, ligne, chemin, cercle, texte avec halo, symbole, page d'origine tournée), bedarfListen/bedarfSeiten (personnel par rôle, matériel par famille, « Angabe fehlt » jamais deviné), personalCsv. Aucune écriture ni signal. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

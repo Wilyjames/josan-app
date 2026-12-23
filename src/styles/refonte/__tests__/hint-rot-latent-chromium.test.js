@@ -158,7 +158,7 @@ const RACINES = [
   { name: ".aufg ~ .kf-lt", regel: "koordination.js:182", jeton: "aufg", montages: ["src/modules/todo/components/AufgabePanel.jsx:506"],
     starts: ["file:src/modules/todo/components/TodoEcke.jsx"], funde: [], zahlFeld: [] },   // le .kf-lt qui suit .aufg : TodoEcke, App.jsx:6126
   { name: ".rf-komm (sans .rf-komm-abw)", regel: "kommunikation.js:87", jeton: "rf-komm",
-    montages: [`${APP}:13065`, `${APP}:13501`, `${APP}:18213`, "src/modules/antraege/components/SonstigeAntraegeBereich.jsx:496", "src/modules/bestaetigung/components/BestaetigungsStand.jsx:78",
+    montages: [`${APP}:13065`, `${APP}:13501`, `${APP}:18213`, "src/modules/antraege/components/SonstigeAntraegeBereich.jsx:496", "src/modules/bestaetigung/components/BestaetigungsStand.jsx:81",
       "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:578", "src/modules/chat/components/DispoChatFaeden.jsx:132", "src/modules/chat/components/DispoPosteingang.jsx:131",   // M9 (01.12) : même montage .rf-komm, descendu de 5 lignes par c3353d3b2d (F3 C03, Planungs-Fälle dans le board) (hier : UnbestaetigtBoard.jsx:573)
       "src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx:323", "src/modules/mitteilungen/MsgsView.jsx:116", "src/modules/mitteilungen/components/MitteilungenZentrale.jsx:185"],
     starts: ["app:WhatsAppExport", "app:Antraege", "app:ShowroomView", "file:src/modules/antraege/components/SonstigeAntraegeBereich.jsx", "file:src/modules/bestaetigung/components/BestaetigungsStand.jsx",

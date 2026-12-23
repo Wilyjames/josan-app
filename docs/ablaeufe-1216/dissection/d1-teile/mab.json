@@ -259,7 +259,7 @@
     {
       "id": "maB3.materialUebergabeAnnehmen",
       "titre_de": "Material-Übergabe: alles annehmen",
-      "appels": ["src/modules/maB3/MaterialBlattUebergabe.jsx:57", "src/modules/maB3/MaterialBlattUebergabe.jsx:58", "src/modules/maB3/MaterialMa.jsx:417"],
+      "appels": ["src/modules/maB3/MaterialBlattUebergabe.jsx:57", "src/modules/maB3/MaterialBlattUebergabe.jsx:58", "src/modules/maB3/MaterialMa.jsx:420"],
       "ecrit": [{"art": "datei", "cible": "saveFile (Foto/Dokument, optionnel)"}, {"art": "repository", "cible": "materialRepository.uebergabeBestaetigen annahme=voll (state:material)"}],
       "ecran": "Material · Feuille Übergabe (MaterialBlattUebergabe art voll) — src/modules/maB3/MaterialBlattUebergabe.jsx:32",
       "bouton": "Ja, alles erhalten",

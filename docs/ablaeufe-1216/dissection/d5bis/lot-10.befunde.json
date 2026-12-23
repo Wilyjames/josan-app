@@ -112,28 +112,28 @@
       "ereignis": {
         "art": "frist_cron",
         "text_de": "Termin des Versandplans (wöchentlich/täglich) eines Büro-Projekts ist erreicht; Tic über pg_cron ln-mail (aktion faellig)",
-        "beleg": "supabase/functions/ln-mail/index.ts:514"
+        "beleg": "supabase/functions/ln-mail/index.ts:518"
       },
       "erkennung": {
-        "heute": "faellig() supabase/functions/ln-mail/index.ts:284 (Cron ln-mail, Dienstschlüssel supabase/functions/ln-mail/index.ts:491)",
+        "heute": "faellig() supabase/functions/ln-mail/index.ts:284 (Cron ln-mail, Dienstschlüssel supabase/functions/ln-mail/index.ts:495)",
         "fehlt_de": null
       },
       "signal": {
         "name": "aktion faellig",
-        "beleg": "supabase/functions/ln-mail/index.ts:514"
+        "beleg": "supabase/functions/ln-mail/index.ts:518"
       },
       "schritte": [
         {
           "nr": 1,
           "geste": "ln.mailVersenden",
           "titel_de": "Offene freigegebene LN der Periode senden (Termin oder Nachtrag)",
-          "beleg": "supabase/functions/ln-mail/index.ts:341",
+          "beleg": "supabase/functions/ln-mail/index.ts:345",
           "schreibt": "RPC ln_mail_versand_beginnen, ln_mail_versand_ergebnis, ln_mail_verlauf_eintragen; Microsoft Graph sendMail",
           "profil": "system",
           "auch": [
             "sonder.ln_mail_senden (aktion senden/erneut)"
           ],
-          "rechtZeile": "supabase/functions/ln-mail/index.ts:504",
+          "rechtZeile": "supabase/functions/ln-mail/index.ts:508",
           "schirm": null,
           "stufen": {
             "1": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 1 wird nie ausgeführt",
@@ -146,13 +146,13 @@
             "1": null,
             "2": null,
             "3": null,
-            "4": "supabase/functions/ln-mail/index.ts:342",
+            "4": "supabase/functions/ln-mail/index.ts:346",
             "5": null
           },
           "regler": {
             "wo": "keiner",
             "ebene": "keine",
-            "beleg": "supabase/functions/ln-mail/index.ts:511"
+            "beleg": "supabase/functions/ln-mail/index.ts:515"
           },
           "schutz": "ln_goldregel_freigabe"
         },
@@ -160,11 +160,11 @@
           "nr": 2,
           "geste": "ln.versandNachholenGlocke",
           "titel_de": "Verpasster Termin älter als eine Periode: nur Glocke « LN-Versand nachholen? »",
-          "beleg": "supabase/functions/ln-mail/index.ts:331",
+          "beleg": "supabase/functions/ln-mail/index.ts:335",
           "schreibt": "RPC ln_mail_glocke (art nachholen), ln_mail_termin_markieren verpasst",
           "profil": "system",
           "auch": [],
-          "rechtZeile": "supabase/functions/ln-mail/index.ts:491",
+          "rechtZeile": "supabase/functions/ln-mail/index.ts:495",
           "schirm": null,
           "stufen": {
             "1": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 1 wird nie ausgeführt",
@@ -175,7 +175,7 @@
           },
           "ausfuehrung": {
             "1": null,
-            "2": "supabase/functions/ln-mail/index.ts:332",
+            "2": "supabase/functions/ln-mail/index.ts:336",
             "3": null,
             "4": null,
             "5": null
@@ -191,11 +191,11 @@
           "nr": 3,
           "geste": "ln.unterschriftErinnern",
           "titel_de": "Erinnerung « Unterschrift Bauüberwacher fehlt » nach N Werktagen",
-          "beleg": "supabase/functions/ln-mail/index.ts:385",
+          "beleg": "supabase/functions/ln-mail/index.ts:389",
           "schreibt": "RPC ln_mail_glocke (art erinnerung)",
           "profil": "system",
           "auch": [],
-          "rechtZeile": "supabase/functions/ln-mail/index.ts:491",
+          "rechtZeile": "supabase/functions/ln-mail/index.ts:495",
           "schirm": null,
           "stufen": {
             "1": "Informiert das LN-Management per Glocke; kein automatischer Erneut-Versand",
@@ -205,7 +205,7 @@
             "5": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 5 wird nie ausgeführt"
           },
           "ausfuehrung": {
-            "1": "supabase/functions/ln-mail/index.ts:386",
+            "1": "supabase/functions/ln-mail/index.ts:390",
             "2": null,
             "3": null,
             "4": null,
@@ -214,7 +214,7 @@
           "regler": {
             "wo": "keiner",
             "ebene": "keine",
-            "beleg": "supabase/functions/ln-mail/kern.js:242"
+            "beleg": "supabase/functions/ln-mail/kern.js:245"
           },
           "schutz": null
         },
@@ -222,13 +222,13 @@
           "nr": 4,
           "geste": "ln.eingangAblegen",
           "titel_de": "Rückläufe (PDF) aus den Absender-Postfächern lesen und Zuordnung vorschlagen",
-          "beleg": "supabase/functions/ln-mail/index.ts:396",
+          "beleg": "supabase/functions/ln-mail/index.ts:400",
           "schreibt": "RPC ln_mail_eingang_ablegen, ln_mail_eingang_seit",
           "profil": "system",
           "auch": [
             "sonder.ln_mail_senden (aktion eingang)"
           ],
-          "rechtZeile": "supabase/functions/ln-mail/index.ts:504",
+          "rechtZeile": "supabase/functions/ln-mail/index.ts:508",
           "schirm": null,
           "stufen": {
             "1": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 1 wird nie ausgeführt",
@@ -239,7 +239,7 @@
           },
           "ausfuehrung": {
             "1": null,
-            "2": "supabase/functions/ln-mail/index.ts:440",
+            "2": "supabase/functions/ln-mail/index.ts:444",
             "3": null,
             "4": null,
             "5": null
@@ -247,14 +247,14 @@
           "regler": {
             "wo": "keiner",
             "ebene": "keine",
-            "beleg": "supabase/functions/ln-mail/index.ts:511"
+            "beleg": "supabase/functions/ln-mail/index.ts:515"
           },
           "schutz": null
         }
       ],
       "endSignal": {
         "name": "ln_mail_versand.status gesendet / ln_mail_eingang",
-        "beleg": "supabase/functions/ln-mail/index.ts:186"
+        "beleg": "supabase/functions/ln-mail/index.ts:187"
       },
       "weiter": [],
       "weiter_soll": [
@@ -1084,7 +1084,7 @@
       "id": "Zwilling-Stufe in Server-Läufen",
       "art": "nie_gelesen",
       "regler": "STUFEN 1–5 (Regler / autopilot_stufen_lesen / zwilling_autonomie_setzen)",
-      "beleg": "supabase/functions/ln-mail/index.ts:511",
+      "beleg": "supabase/functions/ln-mail/index.ts:515",
       "anschluss_de": "Keine Edge Function und kein Cron dieses Lots liest eine Autonomiestufe; Verhalten ist fest verdrahtet (nur read_from-Schalter AN/AUS). Je Lauf die Stufe des Ablaufs lesen (z. B. ln-mail: 2 = nur Vorschau-Glocke, 4 = senden)."
     }
   ],
@@ -1215,31 +1215,31 @@
     },
     {
       "id": "ln.mailVersenden",
-      "beleg": "supabase/functions/ln-mail/index.ts:176",
+      "beleg": "supabase/functions/ln-mail/index.ts:177",
       "schreibt": "RPC ln_mail_versand_beginnen / _ergebnis",
       "profil": "sonder.ln_mail_senden oder system",
-      "rechtZeile": "supabase/functions/ln-mail/index.ts:504"
+      "rechtZeile": "supabase/functions/ln-mail/index.ts:508"
     },
     {
       "id": "ln.glocke",
-      "beleg": "supabase/functions/ln-mail/index.ts:157",
+      "beleg": "supabase/functions/ln-mail/index.ts:158",
       "schreibt": "RPC ln_mail_glocke",
       "profil": "system",
-      "rechtZeile": "supabase/functions/ln-mail/index.ts:491"
+      "rechtZeile": "supabase/functions/ln-mail/index.ts:495"
     },
     {
       "id": "ln.testmailErgebnis",
-      "beleg": "supabase/functions/ln-mail/index.ts:530",
+      "beleg": "supabase/functions/ln-mail/index.ts:534",
       "schreibt": "RPC ln_mail_testmail_ergebnis",
       "profil": "sonder.ln_mail_senden",
-      "rechtZeile": "supabase/functions/ln-mail/index.ts:504"
+      "rechtZeile": "supabase/functions/ln-mail/index.ts:508"
     },
     {
       "id": "ln.eingangAblegen",
-      "beleg": "supabase/functions/ln-mail/index.ts:440",
+      "beleg": "supabase/functions/ln-mail/index.ts:444",
       "schreibt": "RPC ln_mail_eingang_ablegen",
       "profil": "system / sonder.ln_mail_senden",
-      "rechtZeile": "supabase/functions/ln-mail/index.ts:504"
+      "rechtZeile": "supabase/functions/ln-mail/index.ts:508"
     },
     {
       "id": "netz.vorschlaegeSchreiben",
