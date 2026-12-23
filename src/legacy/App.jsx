@@ -6525,7 +6525,7 @@ function WochenboardGrid({week,conf,bestVon,ngVon=null,search,filters,maxH,quali
   const hasFilter=!!(query||F.status||F.kunde||F.ma||F.funktion||F.auto||F.projekt);
   const matchCard=(b,d)=>{const D=b.days[d];const tp=b.pers.map(p=>p.perDay[d]);
     if(query){const hay=[b.titles[d],b.titles.find(Boolean),D.kunde,D.anr,D.tp,D.ap,b.rechnr,
-      ...tp.flatMap(pd=>[pd.gemeldet,pd.abgerechnet,pd.funktion,pd.zweitfunktion]),...(b.mat||[]).map(m=>m.name)].map(x=>clean(x)).join(" ").toLowerCase();
+      ...tp.flatMap(pd=>[pd.gemeldet,pd.abgerechnet,pd.funktion,pd.zweitfunktion]),...(b.mat||[]).filter(m=>m&&(+(m.tag??0))===d).map(m=>m.name)].map(x=>clean(x)).join(" ").toLowerCase();   // A1 23.12 : le matériel du JOUR, comme la carte le montre
       if(!hay.includes(query))return false;}
     if(F.status&&clean(D.status)!==F.status)return false;
     if(F.kunde&&clean(D.kunde)!==F.kunde)return false;if(F.projekt&&!F.projekt.passt(b,d))return false;
@@ -6885,7 +6885,7 @@ function WochenboardGrid({week,conf,bestVon,ngVon=null,search,filters,maxH,quali
               <span className="wm-slot-ic">＋</span><span className="wm-slot-t">{tt("Baustelle")}</span></button></div>))}
         </div>
       </section>}
-      {filterAn&&!zeilen.length&&<div className="wm-free wm-free-zeile">—</div>}
+      {filterAn&&!zeilen.length&&<div className="wm-free wm-free-zeile" role="status">{nurLuecken&&!hasFilter?tt("Keine unvollständige Schicht in dieser Woche."):tt("Keine Schicht dieser Woche passt zu Suche und Filter.")}</div>}
     </div></div>
   </div>);
 }
@@ -8416,7 +8416,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
     // vaut maintenant pour toutes. Le prédicat est celui du procès verbal
     // ci-dessus, au caractère près : ce qui est compté est exactement ce qui
     // est retiré (n°326 — la boîte ne ment ni en trop, ni en moins).
-    const leeren=z=>{Object.assign(z.days[d],{uhrzeit:"",kunde:"",anr:"",ln:"",lo:"",re:"",status:"",kritisch:"",tp:"",ap:""});delete z.days[d].marken;z.titles[d]="";z.pers.forEach(p=>Object.assign(p.perDay[d],leereZelle()));z.mat=(z.mat||[]).filter(x=>!(x&&Number(x.tag)===d));};   // T29 (12.11) : le vidage porte un NOM — il sert deux fois, à l'écran et sur la photo d'« après » ; `mut` est différé (setData), cette photo ne peut pas se relire
+    const leeren=z=>{Object.assign(z.days[d],{uhrzeit:"",kunde:"",anr:"",ln:"",lo:"",re:"",status:"",kritisch:"",tp:"",ap:"",pnr:"",shareId:"",sap:""});delete z.days[d].marken;z.titles[d]="";z.pers.forEach(p=>Object.assign(p.perDay[d],leereZelle()));z.mat=(z.mat||[]).filter(x=>!(x&&Number(x.tag)===d));};   // T29 (12.11) : le vidage porte un NOM — il sert deux fois, à l'écran et sur la photo d'« après » ; `mut` est différé (setData), cette photo ne peut pas se relire
       const vorher=JSON.parse(JSON.stringify(b));const nachher=JSON.parse(JSON.stringify(b));leeren(nachher);
     mut(w=>{const z=w.blocks[bi];if(!z)return;leeren(z);});setOpenBi(null);return{wi,bi,vorher,nachher};};
   const delSchicht=(bi,d)=>{const b=week.blocks[bi];if(!b)return;
@@ -8831,7 +8831,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
           if(id&&!seen.has(id)){seen.add(id);melde(schichtAenderungNotif(id,baustelle,{wi,weekTag:week.tag,block:bi,tag:d}));}});
         if(seen.size)aendNotifiziert.current.add(key);}}
     mut(w=>{const b=w.blocks[bi];const D=b.days[d];
-    if(tagGeplant(D)){Object.assign(D,{uhrzeit:"",kunde:"",anr:"",ln:"",lo:"",re:"",status:"",kritisch:"",tp:"",ap:""});delete D.marken;b.titles[d]="";
+    if(tagGeplant(D)){Object.assign(D,{uhrzeit:"",kunde:"",anr:"",ln:"",lo:"",re:"",status:"",kritisch:"",tp:"",ap:"",pnr:"",shareId:"",sap:""});delete D.marken;b.titles[d]="";
       // 02.09.2026 — les 245 : le matériel du jour désactivé part avec lui
       // (même geste que `delSchichtAusfuehren`, même prédicat).
       b.mat=(b.mat||[]).filter(x=>!(x&&Number(x.tag)===d));if(auditFix1208An())(b.pers||[]).forEach(p=>{if(p&&p.perDay&&p.perDay[d])Object.assign(p.perDay[d],leereZelle());});}   /* AUDIT PLANUNG 08.12 (#5, clé planung:audit_fix_1208) : « werden von diesem Tag entfernt » et la cloche « Aus Schicht entfernt » sont vrais — les cases du jour se vident comme dans delSchichtAusfuehren */
@@ -10053,7 +10053,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
               (« Kein Material nötig », « Ohne Fahrzeug »). */}
           {(()=>{const lk=schichtLuecken(b,d);const mk=markenVon(D);
             return(<div className={"k2-luecken"+(lk.length?" rot":"")} data-anker="kasten.luecken">
-              {lk.length>0&&<b className="k2-luecken-t">⛔ {tt("UNVOLLSTÄNDIG")} · {lk.length} {tt("fehlen")}: {lk.map(l=>lueckeKurz(l,tt)).join(", ")}</b>}
+              {lk.length>0&&<b className="k2-luecken-t">⛔ {tt("UNVOLLSTÄNDIG")} · {lk.length} {lk.length===1?tt("fehlt"):tt("fehlen")}: {lk.map(l=>lueckeKurz(l,tt)).join(", ")}</b>}
               <span className="k2-marken">
                 <label className="k2-marke"><input type="checkbox" checked={!!mk.ohneMaterial} disabled={nurLesen}
                   onChange={e=>setMarke(bi,d,"ohneMaterial",e.target.checked)}/> {tt("Kein Material nötig")}</label>
@@ -11204,8 +11204,8 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
       // jour à son mois » il peut tomber dans DEUX mois. Son `title` le dit,
       // ou dit que la semaine est encore comptée à l'ancienne règle.
       const fuTitel=fu?wochenMonatsTitel(fuelwk[week.tag]):"";
-      const saldo=rech-lohnS-fu;
-      return(<DispoFalte k="kosten" telefon={telefon} titel={tt("Kosten")} zahl={euro(lohnS)}><div className="geld-banner no-print">🕒 {fmtH(EV.reduce((s,x)=>s+x.net,0))} {tt("h geplant · Lohn ≈")} <b>{euro(lohnS)}</b>{fu?<> {tt("· Kraftstoff")} <b title={fuTitel||undefined}>{euro(fu)}</b></>:null}
+      const saldo=rech-lohnS-fu;const ohneSatz=new Set(EV.filter(x=>x.net>0&&statusWirkung(x.status).lohn&&!(rateFor(data.stammdaten,personDerZelle(data.stammdaten,{gemeldet:x.name,maId:x.maId}).ma?.id,x.funktion,dayDate(week.monday,x.tag))>0)).map(x=>namensSchluessel(x.name))).size;   /* A1 23.12 : une personne sans Stundensatz compte 0 € dans l estimation ; le montant ne change pas, le bandeau le DIT */
+      return(<DispoFalte k="kosten" telefon={telefon} titel={tt("Kosten")} zahl={euro(lohnS)}><div className="geld-banner no-print">🕒 {fmtH(EV.reduce((s,x)=>s+x.net,0))} {tt("h geplant · Lohn ≈")} <b>{euro(lohnS)}</b>{ohneSatz?<span data-anker="wochenplan.lohn-ohne-satz" style={{color:"var(--st-warn)"}}> {tt("· nicht vollständig: Stundensatz fehlt bei")} {ohneSatz} {ohneSatz===1?tt("Person"):tt("Personen")}</span>:null}{fu?<> {tt("· Kraftstoff")} <b title={fuTitel||undefined}>{euro(fu)}</b></>:null}
         {rech?<> {tt("· Rechnungen (A-Nr. der Woche)")} <b>{euro(rech)}</b> {tt("· Saldo")} <b style={{color:saldo>=0?"var(--st-ok)":"var(--st-gefahr)"}}>{euro(saldo)}</b></>
           :<span style={{color:"#8894A2"}}> {tt("· noch keine Rechnung zu den A-Nummern dieser Woche")}</span>}
       </div></DispoFalte>);})()}
@@ -11240,7 +11240,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
         <b>{tt("Planungsqualität")}</b>
         {bannerVeraltet&&<em className="fns" style={{fontStyle:"normal",color:kvFarbe(C.slate)}}>{tt("Aktualisiert beim Schließen")}</em>}
         {zeilen.map(z=>(
-          <button key={z.code} className="linkbtn" title={`${tt(z.fix)} — ${z.schichten.map(x=>`${x.baustelle} ${tt(DAYS[x.tag])}`).join(", ")}`}
+          <button key={z.ebene+"|"+z.code+"|"+z.text} className="linkbtn" title={`${tt(z.fix)} — ${z.schichten.map(x=>`${x.baustelle} ${tt(DAYS[x.tag])}`).join(", ")}`}
             onClick={()=>{const s=z.schichten[0];if(!s)return;openKasten(s.bi);
               // REVUE E1 : ouvrir le bloc sans le JOUR faisait atterrir le
               // planificateur sur le lundi quand le probleme etait mercredi,
@@ -11936,7 +11936,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
         <div className="fsearch-bar"><span className="fsearch-ic"><LinienIcon name="suche" size={18}/></span>
           <SuchFeldSpaet value={search} onChange={setSearch} placeholder={telefon?tt("Baustelle, Name, A-Nr. …"):tt("Suchen — Baustelle · A-Nr. · Mitarbeiter · Material · Treffpunkt · Funktion …")} aria-label={tt("Suchen — Baustelle · A-Nr. · Mitarbeiter · Material · Treffpunkt · Funktion …")}/>
           <button className={"fsearch-fbtn"+(filterOpen||nf?" on":"")} onClick={()=>setFilterOpen(!filterOpen)}><LinienIcon name="einstellungen" size={16}/> {tt("Filter")}{nf?` · ${nf}`:""}</button>
-          {(search||nf)&&<button className="fsearch-x" onClick={clearAll} title={tt("Zurücksetzen")}>{tt("×")}</button>}</div>
+          {(search||nf>0)&&<button className="fsearch-x" onClick={clearAll} title={tt("Zurücksetzen")}>{tt("×")}</button>}</div>
         {filterOpen&&<div className="fsearch-facets">
           <JosanWahl value={filters.status} onChange={e=>setFilters({...filters,status:e.target.value})}><option value="">{tt("Status: alle")}</option>{STATUS.filter(Boolean).map(s=><option key={s} value={s}>{tt(s)}</option>)}</JosanWahl>
           <JosanWahl value={filters.kunde} onChange={e=>setFilters({...filters,kunde:e.target.value})}><option value="">{tt("Kunde: alle")}</option>{kunden.map(k=><option key={k} value={k}>{k}</option>)}</JosanWahl><ProjektFacette week={week} filters={filters} setFilters={setFilters} drole={drole} tt={tt}/>
