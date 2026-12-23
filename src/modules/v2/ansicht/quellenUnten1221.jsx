@@ -65,7 +65,16 @@ export function QuellenUnten({ band }) {
     if (mo) mo.observe(wurzel, { childList: true, subtree: true, attributes: true, attributeFilter: ["data-gelesen"] });
     return () => { if (mo) mo.disconnect(); };
   }, [wurzel]);
-  const zeile = z.nicht > 0 ? <p className="v2e-leise" data-v2-quellen-nicht="">{z.nicht} {tt("Quellen nicht gelesen")}</p> : null;
+  // 23.12. : la ligne dit quoi faire. Le bouton ouvre le pli en bas de page (les sources nommées, « Neu lesen »).
+  const zeigen = () => {
+    const d = wurzel && wurzel.querySelector("details[data-v2-quellen-falte]");
+    if (!d) return;
+    d.setAttribute("open", "");
+    const ziel = d.querySelector("[data-v2-neu-lesen]") || d.querySelector("summary");
+    if (d.scrollIntoView) d.scrollIntoView({ block: "center" });
+    if (ziel) ziel.focus({ preventScroll: true });
+  };
+  const zeile = z.nicht > 0 ? <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "0.5rem" }}><p className="v2e-leise" data-v2-quellen-nicht="">{z.nicht} {tt(z.nicht === 1 ? "Quelle nicht gelesen" : "Quellen nicht gelesen")}</p><button type="button" className="v2e-knopf" data-v2-quellen-zeigen="" onClick={zeigen}>{tt("Quellen zeigen")}</button></div> : null;
   const falte = (
     <details className="v2e-karte" data-v2-quellen-falte="">
       <summary style={{ cursor: "pointer", fontWeight: 600 }}>{tt("Quellen")}: {z.gelesen} {tt("gelesen")} · {z.nicht} {tt("nicht gelesen")}{z.erlaubtNicht ? ` · ${z.erlaubtNicht} ${tt("nicht erlaubt")}` : ""}</summary>

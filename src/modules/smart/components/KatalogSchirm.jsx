@@ -36,7 +36,7 @@ import { tt } from "../../../i18n.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { SMART_DOMAENEN, ART, STAND, MA_PROFIL, katalogFuer } from "../../../lib/smart/katalog.js";
 import LinienIcon from "../../gemeinsam/LinienIcon.jsx";
-import { katalogLesbar } from "../../../lib/smart/katalogZiel1214.js";   // Z1 14.12
+import { katalogLesbar, OHNE_LESER } from "../../../lib/smart/katalogZiel1214.js";   // Z1 14.12
 
 /** Le nom lisible d'un profil. Le Mitarbeiter n'est pas dans `DROLE_LABEL`
  *  (il n'est pas un profil de bureau) : il a son mot à lui. */
@@ -76,6 +76,38 @@ export default function KatalogSchirm({ profil, onFrage, onOeffnen = null }) {
   const zahlErlaubt = erlaubt.length;
   const zahlLesbar = erlaubt.filter((e) => katalogLesbar(e)).length;   // Z1 14.12 josan:katalog_ziel_1214 : AUS, la règle d'hier (stand) ; AN, + le lecteur d'aiguillage
 
+  /** Josan ne la lit pas encore, et aucun écran ne la montre à sa place. */
+  const spaeter = (e) => !katalogLesbar(e) && !(e.zeigt && e.zeigt.anker);
+  const zeile = (e) => {
+    const klickbar = e.darf && typeof onFrage === "function";
+    const klassen = ["kat-zeile", e.darf ? "" : "kat-gesperrt",
+      !katalogLesbar(e) ? "kat-geplant" : ""].filter(Boolean).join(" ");
+    const marke = e.art === ART.AUFTRAG ? tt("Auftrag") : tt("Frage");
+    return (
+      <li className={klassen} key={e.id} data-anker={`katalog-satz-${e.id}`}>
+        <span className={`kat-marke kat-marke-${e.art}`}>{marke}</span>
+        {klickbar
+          ? <button type="button" className="kat-satz kat-klick" onClick={() => onFrage(e.satz)}>{tt(e.satz)}</button>
+          : <span className="kat-satz">{tt(e.satz)}</span>}
+        {/* Wortlaut 455, lot C : une phrase qu'un écran répond l'ouvre. */}
+        {e.darf && e.zeigt && e.zeigt.anker && typeof onOeffnen === "function" ? (
+          <button type="button" className="jd-g kat-oeffnen" data-anker="katalog-oeffnen"
+            onClick={() => onOeffnen({ view: e.ansicht, anker: e.zeigt.anker })}>{tt("Öffnen")}</button>
+        ) : null}
+        {spaeter(e) && (
+          <span className="kat-hinweis" title={tt("Der Satz steht im Katalog, Josan kann ihn noch nicht lesen.")}>
+            {tt(OHNE_LESER[e.id] || "noch nicht lesbar")}
+          </span>
+        )}
+        {!e.darf && (
+          <span className="kat-traeger">
+            {tt("Das kann:")} {(e.profile || []).map(profilWort).join(", ") || tt("niemand")}
+          </span>
+        )}
+      </li>
+    );
+  };
+
   return (
     <section className="kat-wrap" data-anker="katalog">
       <header className="kat-kopf">
@@ -112,37 +144,15 @@ export default function KatalogSchirm({ profil, onFrage, onOeffnen = null }) {
       {gruppen.map((g) => (
         <details className="kat-gruppe" key={g.id} data-anker={`katalog-domaene-${g.id}`} open={suche.trim() !== ""}>
           <summary><h3 className="kat-gruppe-titel">{tt(g.titel)}</h3><span className="kat-gruppe-n">{g.saetze.length}</span><LinienIcon name="chevron" size={16} /></summary>
-          <ul className="kat-liste">
-            {g.saetze.map((e) => {
-              const klickbar = e.darf && typeof onFrage === "function";
-              const klassen = ["kat-zeile", e.darf ? "" : "kat-gesperrt",
-                !katalogLesbar(e) ? "kat-geplant" : ""].filter(Boolean).join(" ");
-              const marke = e.art === ART.AUFTRAG ? tt("Auftrag") : tt("Frage");
-              return (
-                <li className={klassen} key={e.id} data-anker={`katalog-satz-${e.id}`}>
-                  <span className={`kat-marke kat-marke-${e.art}`}>{marke}</span>
-                  {klickbar
-                    ? <button type="button" className="kat-satz kat-klick" onClick={() => onFrage(e.satz)}>{tt(e.satz)}</button>
-                    : <span className="kat-satz">{tt(e.satz)}</span>}
-                  {/* Wortlaut 455, lot C : une phrase qu'un écran répond l'ouvre. */}
-                  {e.darf && e.zeigt && e.zeigt.anker && typeof onOeffnen === "function" ? (
-                    <button type="button" className="jd-g kat-oeffnen" data-anker="katalog-oeffnen"
-                      onClick={() => onOeffnen({ view: e.ansicht, anker: e.zeigt.anker })}>{tt("Öffnen")}</button>
-                  ) : null}
-                  {!katalogLesbar(e) && !(e.zeigt && e.zeigt.anker) && (
-                    <span className="kat-hinweis" title={tt("Der Satz steht im Katalog, Josan kann ihn noch nicht lesen.")}>
-                      {tt("noch nicht lesbar")}
-                    </span>
-                  )}
-                  {!e.darf && (
-                    <span className="kat-traeger">
-                      {tt("Das kann:")} {(e.profile || []).map(profilWort).join(", ") || tt("niemand")}
-                    </span>
-                  )}
-                </li>
-              );
-            })}
-          </ul>
+          <ul className="kat-liste">{g.saetze.filter((e) => !spaeter(e)).map(zeile)}</ul>
+          {/* 23.12. : ce que Josan ne sait pas encore lire reste nommé, mais replié : plus une ligne « noch nicht lesbar »
+              par phrase dans la liste où l'on cherche quoi demander. Une recherche ouvre le pli. */}
+          {g.saetze.some(spaeter) ? (
+            <details data-anker={`katalog-spaeter-${g.id}`} open={suche.trim() !== ""}>
+              <summary className="kat-sub">{g.saetze.filter(spaeter).length} {tt("noch nicht lesbar")}</summary>
+              <ul className="kat-liste">{g.saetze.filter(spaeter).map(zeile)}</ul>
+            </details>
+          ) : null}
         </details>
       ))}
     </section>

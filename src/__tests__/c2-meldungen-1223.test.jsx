@@ -1,0 +1,32 @@
+// 23.12.2026 : une ligne qui reste à l'écran dit quoi faire, ou n'est pas là. Données inventées.
+import { describe, it, expect } from "vitest";
+import fs from "node:fs";
+import { createElement as h } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import KatalogSchirm from "../modules/smart/components/KatalogSchirm.jsx";
+import BandPremium from "../modules/zwillingRegler/premium/BandPremium.jsx";
+
+describe("messages qui restaient sans geste", () => {
+  it("catalogue : aucune phrase « noch nicht lesbar » hors du pli, et aucune phrase perdue", () => {
+    const html = renderToStaticMarkup(h(KatalogSchirm, { profil: "chefin", onFrage: () => {} }));
+    const ohnePli = html.replace(/<details data-anker="katalog-spaeter-[^]*?<\/details>/g, "");
+    expect(html).toContain("katalog-spaeter-");
+    expect(ohnePli).not.toContain("noch nicht lesbar");
+    expect(ohnePli).not.toContain("kat-hinweis");
+    const ids = [...html.matchAll(/data-anker="katalog-satz-([^"]+)"/g)].map((m) => m[1]);
+    expect(new Set(ids).size).toBe(ids.length);
+    expect(ids.length).toBeGreaterThan(100);
+  });
+  it("bande du module : sans heures, pas de tuile ; un vrai 0 et un vrai nombre restent", () => {
+    const s = { anzahl: 2, stunden: null, ungemessen: 0, schwere: "gelb", modul: "Quartal", satz: "Test", faelle: [] };
+    const r = (x) => renderToStaticMarkup(h(BandPremium, { s: { ...s, ...x }, view: "quartal", drole: "verwaltung" }));
+    expect(r({})).not.toContain("Stunden im Spiel");
+    expect(r({ stunden: 0 })).toContain("Stunden im Spiel");
+    expect(r({ stunden: 7.5 })).toContain("7,5");
+  });
+  it("sources de la V2 : la petite ligne porte un bouton qui ouvre le pli", () => {
+    const q = fs.readFileSync("src/modules/v2/ansicht/quellenUnten1221.jsx", "utf8");
+    expect(q).toMatch(/data-v2-quellen-zeigen="" onClick=\{zeigen\}/);
+    expect(q).toContain('d.setAttribute("open", "")');
+  });
+});
