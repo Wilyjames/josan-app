@@ -1,3 +1,13 @@
+PRÊT, attend l'accord du Chef · « Wenn? » ne garde plus son bilan toute la journée · c4/wirtschaft-frisch-1223 @ 808d9a8a658 (partie de c4/wirtschaft-fix1-1222) · clé `planspiel:wenn_geld_frisch_1223` AUS
+
+## « Wenn? » relit ses coûts (l'app d'aujourd'hui, ordre de COORD4 du 23.12.)
+Avec la clé : relu à l'ouverture de « Wenn? » ; puis, écran ouvert, quand une donnée utilisée change (ici ou sur un autre poste), après 2 s de calme et au plus toutes les 30 s ; jamais à cause d'un clic. Seule la partie touchée est relue. Aucun canal neuf. Onglet caché : au retour. Temps réel coupé : toutes les 5 minutes.
+Si un prix change pendant qu'on regarde, « empfohlen » se déplace mais la personne affichée reste : « Übernehmen » ne change pas de personne en silence.
+Clé AUS : la lecture d'hier, vérifié dans le vrai écran.
+Tests : 186 verts (UTC et Berlin) sur « Wenn? » et la Wirtschaft, dont l'écran dans Chromium ; suite du Planspiel 1550 verts. Un fichier rouge, `ecrans-172-1217.test.jsx` : il importe deux fois `ohneReiterEmoji`, déjà ainsi dans la base, pas touché.
+Limites : les tables Kraftstoff et les sommes calculées par le serveur ne sonnent pas, elles sont relues à l'ouverture suivante. Pas essayé dans l'app entière montée, seulement l'écran seul.
+**Pour la réunion** : sur reprise/c2-h96-direkt-1223, ce commit passe seul, sauf deux fichiers générés à refaire (`node scripts/zwilling-fichen-index.mjs`, `node scripts/messung-schalter-manifest.mjs`). Mais c4/wirtschaft-fix1-1222 n'y est pas, et il y a deux conflits : `Mehrkosten.jsx` et `domaenen/finanzen.js` (C2-PS-INNEN-W3).
+
 PRÊT · une pièce absente ne ferme plus la page · hôte : c4/direkt-start-1223 @ 30594120e5e (partie de ca65e56a12f, à prendre par C2-VITESSE) · page : bbd69afa47f sur ce bus
 
 ## Une pièce manque (ordre de COORD4, 23.12. 01:55Z)
