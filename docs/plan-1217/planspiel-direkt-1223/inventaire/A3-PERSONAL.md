@@ -56,11 +56,13 @@ Mesures : app montée sur le banc `planspiel-abnahme-1222` (monde inventé, clé
 | 48 | Après une année d'entrée incomplète, le petit nombre de jours était recopié | Test clé AUS | On repart du droit entier de la fiche | Test vert | FAIT, clé AUS |
 | 49 | Un report négatif tapé était refusé, alors que la règle du 30.11 le permet | Test clé AUS | Accepté, compté, dit à l'écran | Test vert | FAIT, clé AUS |
 | 50 | Congé au prorata : 24 jours, entrée le 15.03, donnait 18, sous le minimum légal | Rouge avant | Jamais sous le minimum légal (§§ 3 à 5 BUrlG) : 23 | Test vert, 17 cas et tous les jours de l'année ; relecture A6 demandée | FAIT, clé AUS |
+| 51 | Une maladie de décembre déclarée en janvier ne corrigeait pas le report | Test clé AUS : report 20 au lieu de 22 | Calculé à la lecture, dit à l'écran sans la raison ; un report négatif tapé reçoit juste les jours rendus | Test vert, 6 cas ; 3 025 tests voisins verts | FAIT, clé AUS |
 
 ## Pour d'autres fenêtres
 
 | Pour | Défaut (lu dans le code) |
 |---|---|
+| Projekte | Un cercle d'imports neuf entre `alarmZentrale.js` et `nachtragModell.js` : `cycles-scenes-1219` est rouge sur la tête fa6f4e231a9 (2 tests) |
 | MA-TELEFON | Accidents non lus affichés comme « aucun accident » ; le lien perdu ne se dit pas (MaC2Antrag, KrankUnfallFeld) |
 | MA-TELEFON | « 📎 AU » affiché pour n'importe quelle pièce jointe (App.jsx, vers 21550) |
 | MA-TELEFON | Le Mitarbeiter ne peut pas répondre à une Rückfrage sur un Tausch ou un Vorschuss |
@@ -68,7 +70,9 @@ Mesures : app montée sur le banc `planspiel-abnahme-1222` (monde inventé, clé
 
 ## Reste à voir
 
-Les profils un par un sur tous les écrans, les largeurs, la vitesse, les boutons que le serveur refuse à la GF.
+Les profils un par un sur tous les écrans, les largeurs, la vitesse.
+
+**Boutons refusés à la GF : lu, rien trouvé.** L'écran et le serveur demandent le même droit. Les droits qui lui manquent (`personal.write`, `urlaub.write`, `dokumente.write`, `schulungen.write`) ne gardent que des tables miroir que l'app n'écrit pas en production. Reste à le voir au banc.
 
 ## Questions tranchées le 23.12 (DECISIONS-1223.md)
 

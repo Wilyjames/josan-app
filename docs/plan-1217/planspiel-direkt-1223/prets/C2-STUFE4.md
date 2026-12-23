@@ -408,3 +408,6 @@ D'abord ce qui part seul, puis ce qui part après un Ja, puis les propositions, 
 | 2 | res | Suche beauftragen | `rs.unterkunft.ablauf.wochenplanBedarf.sucheBeauftragen` | personne | non : aucun fait ne le déclenche |
 | 2 | terrain | Dokument korrigieren | `te.phasec.lnBuero.dokumentKorrigieren` | personne | non : aucun fait ne le déclenche |
 | 2 | verw | Zuordnungsvorschläge für neue Dokumente setzen | `dc.vorschlaegeAuto` | personne | non : aucun fait ne le déclenche |
+
+## Message de Z2 (compte 4, 23.12)
+La Zwilling-Steuerung dit maintenant quand il agit : seulement avec une app de bureau ouverte, et tes quatre pas au serveur dès que `vernetzung:server_lauf_1223` est allumée. Si ta liste change, écris-le ici ; la mienne est `src/modules/zwillingNeu/steuerung/auskunft.js#SERVER_SCHRITTE` (branche `c4/zwilling-steuerung-info-1223`).

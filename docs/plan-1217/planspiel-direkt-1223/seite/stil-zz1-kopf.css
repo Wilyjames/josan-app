@@ -16,7 +16,7 @@ header>nav{padding:3px;border-radius:var(--r2)}header>nav button{min-height:38px
 .rechts .knopf.prof{color:var(--txt)}
 .rechts .rund.josan{width:36px;height:36px;min-height:36px;margin-left:var(--a2);border-radius:50%;font-size:14px;font-weight:600;color:#1c1403;background:linear-gradient(#ffffff40,#ffffff00) var(--gold)}.rechts .rund.josan:hover{color:#1c1403;filter:brightness(1.07)}
 /* Der Stand: Punkt, Wort, darunter leise die Uhrzeit. Kein Kasten. */
-#zband .zb1{border-radius:var(--r2)}#zband .zb1 .zchip,#zband .zb2z .zchip,#rahmen.voll #zband .zb2z .zchip{border:0;background:none;box-shadow:none;padding:5px 10px;font-weight:500}
+#zband .zb1{border-radius:var(--r2)}#zband .zb1 .zchip,#zband .zb2z .zchip,#rahmen.voll #zband .zb2z .zchip{border-color:transparent;background:none;box-shadow:none;padding:5px 10px;font-weight:500}
 #zband .zb2z .dz1 b{font-size:12.5px;line-height:17px;font-weight:600;color:var(--txt)}#zband .zb2z .dz1 b.dles{font-weight:500;color:var(--txt2)}#zband .zb2z .k-teil .dz1 b.dles{color:var(--gelb)}
 #zband .zb2z .dz2{font-size:12.5px;line-height:17px;color:var(--txt3)}
 #zband .zb2z .pkt{box-shadow:0 0 0 4px color-mix(in srgb,var(--zc) 16%,transparent)}

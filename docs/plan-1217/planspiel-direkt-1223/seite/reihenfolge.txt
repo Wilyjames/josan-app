@@ -1,6 +1,7 @@
 # Reihenfolge der Skripte im Entwurf. Eine Zeile = eine Datei ; fehlt die Datei, wird sie übersprungen.
 # Zeilen mit ! : reiner Rechen-Kern (ohne Bildschirm), läuft auch im Hintergrund (Worker).
 !kern/kern.js
+!wenn-welt.js
 !rechner.js
 ungelesen.js
 figuren.js
@@ -40,6 +41,8 @@ betrieb.js
 einstell.js
 nehmen.js
 krise.js
+was-waere.js
+projekt-vor.js
 in-app.js
 einst-app.js
 stopp-app.js
@@ -53,6 +56,7 @@ teile/c1-haus.js
 teile/c2-malen.js
 teile/c3-bild.js
 teile/c4-fenster.js
+menues.js
 bald.js
 teile/c5-tour.js
 teile/c7-zahlen.js

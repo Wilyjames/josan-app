@@ -7,7 +7,7 @@ const INAPP = (() => {
   let L = null, uhr = 0;   /* L = die letzte Frage an die App: { ruf, fp, stand, satz } */
   const imRahmen = () => { try { return window.parent !== window && window.parent.location.origin === location.origin; } catch (e) { return false; } };
   const rein = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
-  const geht = () => { try { return /^https?:$/.test(location.protocol) && sessionStorage.getItem(MARKE) === '1'; } catch (e) { return false; } };
+  const geht = () => { try { return !AN.wenn.length /* ein Plan auf einer erfundenen Woche geht nie in die App */ && /^https?:$/.test(location.protocol) && sessionStorage.getItem(MARKE) === '1'; } catch (e) { return false; } };
   /* Was der gewählte Weg sagt, Schicht für Schicht. g = schon in der Probe übernommen: abgesagte Schichten bleiben weg. */
   function botschaft(o, kurz, fall, rolle, weg = [], g = null) {
     const K = ZUSATZ.kern, x = o.x, w = x.wahl.filter(s => !weg.includes(s.id)), iso = d => /^\d{4}-\d\d-\d\d$/.test(d || ''), sonntag = (() => { const d = new Date(K.heute + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + (7 - d.getUTCDay()) % 7); return d.toISOString().slice(0, 10); })();
