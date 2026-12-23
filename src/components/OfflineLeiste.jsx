@@ -11,7 +11,7 @@
 //  Il ne s'affiche QUE s'il y a quelque chose à dire. Un bandeau permanent
 //  finit par ne plus être lu.
 // ============================================================
-import { klartextBreit } from "../lib/klartextBreit.js"; import { useEffect, useRef, useState } from "react"; import { abgelehntGrundAn, abgelehntUrsache } from "../lib/abgelehntGrund.js";
+import { klartextBreit } from "../lib/klartextBreit.js"; import { offHoeheFolgen } from "../lib/offLeisteHoehe.js"; import { useEffect, useRef, useState } from "react"; import { abgelehntGrundAn, abgelehntUrsache } from "../lib/abgelehntGrund.js";
 import { tt } from "../i18n.js";
 import { rejeuRecul } from "../lib/rejeuRecul.js";   // LENTEUR 06.11 : le rejeu automatique recule quand le serveur ne répond plus
 import { C } from "../styles.js";
@@ -47,7 +47,7 @@ const haltOnlineAn = () => { try { return schalterAn(HALT_ONLINE_SCHALTER); } ca
 export default function OfflineLeiste({ nurLesen = false } = {}) {
   const [online, setOnline] = useState(
     typeof navigator === "undefined" || navigator.onLine !== false);
-  const [offen, setOffen] = useState(0);
+  const [offen, setOffen] = useState(0); useEffect(() => { offHoeheFolgen(); }); useEffect(() => () => { setTimeout(offHoeheFolgen, 0); }, []);   // MA-TELEFON 23.12 : la hauteur du bandeau, pour que l'en-tête et « Zurück » restent visibles dessous
   // T-10 : la file est-elle restée en mémoire (quota plein) ? Relu à chaque nouveau compte, jamais au rendu.
   const [nurSpeicher, setNurSpeicher] = useState(false);
   useEffect(() => { try { setNurSpeicher(offen > 0 && ausstehendeSchreibungen().some((x) => x && x.nurImSpeicher)); } catch { setNurSpeicher(false); } }, [offen]);

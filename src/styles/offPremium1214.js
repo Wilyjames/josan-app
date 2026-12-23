@@ -23,6 +23,10 @@ export const OFF_PREMIUM_CSS = `
 .off-leiste.off-premium .off-btn.off-verwerfen{border-color:rgba(239,230,206,.35);background:transparent;color:var(--nacht-dunst,#B9C2D0)}
 @media (max-width:37.5em){.off-leiste.off-premium{font-size:var(--fs-xs);padding:calc(.5rem + env(safe-area-inset-top)) .8rem .5rem}}
 @media print{.off-leiste.off-premium{display:none}}
+html[data-off] .maapp .mx-top{top:var(--off-h)}
+@media (max-width:63.9375em){html[data-off] .maapp .mx-team.mx-team-sakra,html[data-off] .maapp .mx-team.mx-team-gruppe{top:var(--off-h);height:auto;padding-top:0}}
+html[data-off] .maapp .ma-c2-hote.ma-c2-fix{top:var(--off-h)}
+html[data-off] .maapp .ma-c2-hote .mx-sheet{max-height:min(90%,calc(100% - var(--off-h)))}
 `;
 
 //  Posée dans <head> une fois, au premier rendu du bandeau la clé allumée (modèle smart/zieleStil.js) :

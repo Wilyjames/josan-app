@@ -3649,3 +3649,12 @@ async function teilOhneStandSenden(key,e){
   }
   return false;
 }
+/** MA-TELEFON 23.12.2026 — CETTE ligne (id) d'une liste attend-elle encore d'être envoyée ? Neuve ou changée par rapport à la lecture de
+ *  départ. La liste disait « Eingereicht » pour une demande encore sur le téléphone. */
+export function zeileWartet(rohKey,id){
+  if(DEMO||id==null)return false;const key=echteKey(rohKey);const e=ausstandLesen()[key];if(!e||typeof e.json!=="string")return false;
+  const finde=(w)=>Array.isArray(w)?w.find((x)=>x&&String(kennung(x))===String(id)):undefined;
+  const m=finde(lies(e.json));if(!m)return false;
+  const b=basisLesen()[key];const alt=typeof b==="string"?finde(lies(b)):undefined;
+  return !alt||!gleichwertig(alt,m);
+}

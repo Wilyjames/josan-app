@@ -418,7 +418,7 @@ const SUPABASE_SPEICHER = {
       if (error) versionSpalteDa = false;
     }
 
-    if (eigenSchluessel(key) && leseGefallen.has(key)) throw Object.assign(await kollisionsFehler(key), { leseGefallen: true }); if (versionSpalteDa !== false && (!eigenSchluessel(key) || blindRefus(key))) { const ohne = await ohneErwartungSchreiben(supabase, key, value, jetzt, kollisionsFehler, erwartung, eigenSchluessel(key)); if (ohne) return ohne; }   // H2 · supabase.js:1104 (06.11.2026) : l'attente donnée voyage jusqu'au CAS, une lecture tombée n'écrit jamais par-dessus (fin du fichier) · 03.11.2026 · PERF-0311 Zusatz ① (audit collisions Prod) : plus d'upsert « dernier qui écrit gagne » quand la version est inconnue — insert si absente, sinon CAS sur la version RELUE (fin du fichier). Clé « à part » : l'upsert d'avant (son 403 mène à la part, K08.3b) ; base sans colonne version : idem
+    if (eigenSchluessel(key) && leseGefallen.has(key)) { await netzOderWeiter(key); throw Object.assign(await kollisionsFehler(key), { leseGefallen: true }); } if (versionSpalteDa !== false && (!eigenSchluessel(key) || blindRefus(key))) { const ohne = await ohneErwartungSchreiben(supabase, key, value, jetzt, kollisionsFehler, erwartung, eigenSchluessel(key)); if (ohne) return ohne; }   // H2 · supabase.js:1104 (06.11.2026) : l'attente donnée voyage jusqu'au CAS, une lecture tombée n'écrit jamais par-dessus (fin du fichier) · 03.11.2026 · PERF-0311 Zusatz ① (audit collisions Prod) : plus d'upsert « dernier qui écrit gagne » quand la version est inconnue — insert si absente, sinon CAS sur la version RELUE (fin du fichier). Clé « à part » : l'upsert d'avant (son 403 mène à la part, K08.3b) ; base sans colonne version : idem
     const { error, status } = await supabase
       .from("app_state").upsert({ key, value, updated_at: jetzt });
     if (error) throw mitStatus(error, status); return { version: null };
@@ -1234,3 +1234,16 @@ fehlerZaehlerSenderSetzen(async (eintraege) => {
   if (error) throw mitStatus(error, status);
   return data;
 });
+// ============================================================
+//  MA-TELEFON · 23.12.2026 — SANS RÉSEAU, PERSONNE N'A ÉTÉ « PLUS RAPIDE ».
+//  Vu sur l'app montée (Mitarbeiter, réseau coupé, message à la Disposition) : « Ein anderes Gerät war schneller —
+//  deine Änderung wurde NICHT gespeichert », en rouge, alors que le message était gardé et repartirait. Une clé lue en part
+//  dont la dernière lecture est tombée rendait une COLLISION sans rien demander au serveur. On redemande d'abord : si c'est
+//  encore le réseau qui manque, c'est une panne de réseau (la saisie attend, storage.js), pas une collision.
+//  Le serveur répond : comme avant. Banc : src/lib/__tests__/ma-telefon-netz-ist-keine-kollision-1223-pglite.test.js
+// ============================================================
+async function netzOderWeiter(key) {
+  const ohne = typeof navigator !== "undefined" && navigator.onLine === false;
+  if (ohne) throw new TypeError("Failed to fetch");
+  try { await SUPABASE_SPEICHER.get(key); } catch (e) { if (/failed to fetch|networkerror|load failed|fetch failed|network request failed/i.test(String((e && e.message) || e)) && !(e && Number(e.status) >= 400)) throw e; }
+}
