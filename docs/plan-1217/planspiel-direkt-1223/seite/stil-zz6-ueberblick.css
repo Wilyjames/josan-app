@@ -42,3 +42,6 @@
 #tafelR button:active,#werte button:active{filter:brightness(1.35)}
 /* Auch innerhalb der langen Fall-Liste: Stufe für Stufe */
 .uebers:not(.ganz) .uebs~.uebs{content-visibility:auto;contain-intrinsic-size:auto 600px}
+/* Telefon: der dringendste Fall mit Namen, ohne zu rollen */
+.uebeins{display:none}
+@media(max-width:740px){.uebeins{display:flex;align-items:center;gap:var(--a2);width:100%;min-height:44px;margin-top:var(--a2);padding:0;border:0;background:none;text-align:left}.uebeins span{flex:1;min-width:0}.uebeins b,.uebeins small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.uebeins b{font-weight:600;color:var(--txt)}.uebeins small{color:var(--txt2)}.uebeins+.uebbar{margin-top:var(--a2)}.uebkopf:has(.uebeins)>.chip{display:none}}

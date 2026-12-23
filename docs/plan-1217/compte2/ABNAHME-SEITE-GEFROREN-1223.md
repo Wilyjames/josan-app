@@ -43,3 +43,21 @@ Images : `seite-gefroren-1223/gf-1906-vorher-nachher.jpg` et `einsatzleitung-390
 
 ## Pas vu
 Teamleiter, Verwaltung et les autres profils ; tous les boutons sur cette page ; Zusage et Absage en direct sur cette page.
+
+---
+# Suite, 17:17 : h97c 3fa9753750d (page 594780e)
+**BON sur les trois points.** Vus dans l'app, données inventées.
+
+| Point | Vu |
+|---|---|
+| Faux zéro | « unbekannt · Entfernung fehlt für 4 Fahrten » (Geschäftsführung), « für 2 Fahrten » (Einsatzleitung, Fuhrpark, Lohn) |
+| Autopilot | cadenas, « Für dich nicht freigegeben » (Einsatzleitung, Fuhrpark, Lohn) ; « 15 warten » (Geschäftsführung) |
+| Fuhrpark | titre « Fehlt oder darf nicht fahren: 2 », TÜV en premier ; le bouton ouvre ce cas, « 1 von 3 » |
+
+Images : `baender-h97c-3fa9753.jpg` (quatre profils, de haut en bas : Geschäftsführung, Einsatzleitung, Fuhrpark, Lohn), `fuhrpark-1440-h97c-3fa9753.jpg`.
+Places de la Geschäftsführung : 135 sur 135, rien de perdu contre la production.
+Sur la tête d'avant (4ca87019ea1) : Légende, Tour (ouverte seulement), recherche, Vollbild, neuf moteurs, Regelkreis, Simulation et fenêtre « Übernehmen » marchent (Geschäftsführung 1440, Einsatzleitung 390).
+
+## Deux nombres ou phrases qui trompent, déjà en production
+1. **« TÜV abgelaufen » : « Bester Vorschlag: Ida Fantasius springt ein ».** Une personne ne remplace pas une voiture. `seite/klar.js` (fonction `vorschlag`, ligne `const ti`) n'écrit que les personnes dès qu'il y en a une, et laisse tomber `o.f`, les voitures. À confirmer : que le plan de ce cas contient bien une voiture.
+2. **« Der beste Plan » se contredit dans le même écran :** « Bis zu 112,5 Std. von 112,5 Std. lassen sich retten », puis « 67 Std. 30 Min. möglich » et « Rest: 45 Std. in 2 Schichten ohne Vorschlag ».
