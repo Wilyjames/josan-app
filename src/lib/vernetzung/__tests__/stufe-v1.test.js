@@ -40,6 +40,9 @@ const V2_LESER = ["src/lib/autopilot/autopilot.js", "src/lib/zwilling/katalog.js
   // + 23.12 (h96, le direct) : la page lit les niveaux réglés par la porte de lecture (leserRpc.js) et trois tables générées ; ged.js ne fait que nommer un fichier ; aucun
   //   ordre, aucun exécuteur — gardé ci-dessous
   "src/modules/planspielFassung/direkt/bauer/ged.js", "src/modules/planspielFassung/direkt/teile/ablaufBild.js",
+  // + 23.12 (C2-ANTWORTEN, clé planspiel:fassung_antwort_1223 AUS : non chargé) : l'oreille des réponses agit par l'exécuteur UNIQUE (jaSagen,
+  //   neinSagen, rueckgaengigMachen), après le Ja d'une personne dans la feuille ; vertrag.js ne prend que le texte d'une limite — gardé ci-dessous
+  "src/modules/planspielFassung/antwort/AntwortEmpfang.jsx", "src/modules/planspielFassung/antwort/vertrag.js",
   "src/modules/planspiel1215/lesen/zentrale.js"].sort();   // + V6.verw.2 : l'inscription lit le niveau réglé (lauf.js, import dynamique sous la clé)   // + V5 : la carte des ordres   // + V3 : la carte des clés, l'écran des plafonds
 
 describe("VERNETZUNG V1 · stufeFuer : un ordre, une réponse", () => {
@@ -105,6 +108,13 @@ describe("VERNETZUNG V1 · fichier pur et clé AUS", () => {
     expect(aus(bild)).toEqual(["autoMax.gen.json", "ereignisse.gen.js", "leserRpc.js", "luecken.gen.js"]);
     expect([...bild.matchAll(/leserAufruf\('(\w+)'/g)].map((m) => m[1])).toEqual(["zwilling_ablauf_stufen_lesen"]);
     for (const t of [ged, bild]) expect(t).not.toMatch(/stufeHandeln|auftragAusfuehren|neinSagen|AUFTRAG_PORTEN|\.(insert|update|upsert|delete)\(/);
+  });
+  it("l'oreille des réponses : l'exécuteur commun seulement, par des portes données, aucune écriture à elle", () => {
+    const A = "src/modules/planspielFassung/antwort/", liest = (f) => fs.readFileSync(path.join(RACINE, A + f), "utf8");
+    const e = liest("AntwortEmpfang.jsx"), v = liest("vertrag.js"), t = liest("tun.js");
+    expect(e).toContain('import { AUFTRAG_PORTEN, jaSagen, neinSagen, rueckgaengigMachen } from "../../../lib/vernetzung/ausfuehren.js";');
+    expect([...v.matchAll(/lib\/vernetzung\/([\w./]+)/g)].map((m) => m[1])).toEqual(["gesten.js"]);
+    for (const q of [e, v, t]) expect(q).not.toMatch(/stufeHandeln|auftragAusfuehren|faelligeAusfuehren|\.(insert|update|upsert|delete)\(|\bsSet\(/);
   });
   it("domaenen.gen.js est à jour (généré par script)", () => {
     expect(() => execFileSync("node", ["scripts/vernetzung/domaenen-bauen.mjs", "--check"], { cwd: RACINE, encoding: "utf8" })).not.toThrow();
