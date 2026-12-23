@@ -21,7 +21,7 @@ export function fahrzeugBedarf({ K, FW, H }) {
 
 // 8 · l'Ablauf « Schaden » ouvert depuis le plus longtemps
 export function schaden({ K, FW, H }) {
-  const l = L(K.ABL.punkte).filter((x) => x.ablauf === 'fahrzeug_schaden').sort((a, b) => String(a.seit || '9').localeCompare(String(b.seit || '9')) || String(a.id).localeCompare(String(b.id))), p = l[0]; if (!p) return null
+  const l = L(K.ABL.punkte).filter((x) => x.ablauf === 'fahrzeug_schaden').sort((a, b) => String(a.seit || '9').localeCompare(String(b.seit || '9')) || String(a.id).localeCompare(String(b.id))), p = l[0]; if (!p) return panne({ K, FW, H })
   const { startF: start, de, obj } = FW, k = L(K.Q.dossiers && K.Q.dossiers.ketten).find((x) => x.kette.id === p.id) || null, kette = k ? k.kette : {}, anlass = String((kette.kontext || {}).anlass || '')
   const pr = L(FW.FP && (FW.FP.protokolle || FW.FP.uebergaben)).find((x) => String(x.id) === anlass.split(':').pop()) || null, o = pr ? obj('fuhrpark', 'fahrzeug:' + pr.fahrzeugId) : null, a = FW.ablaufLaeuft(p)
   const name = pr ? pr.kennzeichen || (o && o.name) || 'Ein Fahrzeug' : anlass || p.name, seit = kette.eroeffnetAm || p.seit || null, tage = seit ? werktageZwischen(String(p.seit || seit).slice(0, 10), K.heute) : null
@@ -34,6 +34,24 @@ export function schaden({ K, FW, H }) {
     ohneOption: { text: 'Kein Vorschlag', gruende: [s.length ? `Es fehlt die Meldung „erledigt“ für Schritt ${schritt.position}.` : `Kein Einsatz dieser Woche hängt an dem Fahrzeug. Es fehlt nur die Meldung „erledigt“ für Schritt ${schritt.position}.`] },
     gesten: [{ name: 'Vom Netz gestarteten Schritt als erledigt melden', ziel: '/?ort=%2Flage' }, ...FW.ge(o).filter((g) => !/erledigt/.test(g.name))].slice(0, 4),
     ereignisse: [...(pr ? [{ t: pr.ts, text: 'Rückgabeprotokoll mit Mangel unterschrieben', wer: null }] : []), ...(kette.eroeffnetAm ? [{ t: kette.eroeffnetAm, text: 'Ablauf gestartet: ' + p.name, wer: kette.eroeffnetVon || null }] : []), ...auf] }
+}
+
+// 8 bis · une panne ouverte du Fuhrpark, quand aucun Ablauf ne la porte (MA-TELEFON : les anciens Abläufe sont cachés depuis « hotfix:alt_weg_1217 », et la panne
+// disparaissait avec eux). La même mesure que le serveur (v2_ereignisse_r10_ticken) : type « panne », ni « erledigt » au cycle ni au Status. D'abord celle dont
+// une Schicht à venir a besoin, puis la plus récente. Elle reste au Fuhrpark ; touche-t-elle une Schicht, l'Einsatzleitung la voit aussi (même porteur que le fait du serveur).
+const PANNE_WORT = { schaden: 'Schaden gemeldet', unfall: 'Unfall gemeldet' }
+export function panne({ K, FW, H }) {
+  const dinge = hausVon(K, 'fuhrpark'); if (!FW.FP) throw new Error('Ereignisse im Fuhrpark: nicht gelesen')
+  const { de, startF: start, bauId } = FW, zu = (e) => e.geloescht || [e.panneStatus, e.status].some((x) => klein(x) === 'erledigt')
+  const l = L(FW.FP.ereignisse).filter((e) => e && e.id && e.fahrzeugId && e.typ === 'panne' && !zu(e)).map((e) => ({ e, s: H.mitFahrzeug(String(e.fahrzeugId)), seit: String(e.createdAt || e.datum || '') }))
+    .sort((a, b) => !!b.s.length - !!a.s.length || b.seit.localeCompare(a.seit) || String(a.e.id).localeCompare(String(b.e.id))); if (!l.length) return null
+  const { e, s, seit } = l[0], fz = 'fahrzeug:' + e.fahrzeugId, o = dinge.find((x) => x.id === fz) || null, pa = dinge.find((x) => x.id === 'panne:' + e.id) || null
+  const name = o ? o.name : 'Ein Fahrzeug', wort = PANNE_WORT[e.schadenArt] || 'Panne gemeldet', erste = s[0] ? H.schicht(s[0]) : null, tag = s[0] ? H.tagVon(s[0]) : null, am = String(e.datum || seit).slice(0, 10), nr = l.filter((x) => String(x.e.fahrzeugId) !== String(e.fahrzeugId)).length
+  return { id: `panne-${slug(e.id)}`, sorte: 'Panne oder Schaden', titel: `${name}: ${wort}`, was: [am ? `Gemeldet am ${de(am)}.` : null, pa ? pa.grund : null].filter(Boolean).join(' ') || null, ursache: `${wort} im Fuhrpark, noch nicht erledigt.`, ort: 'fuhrpark', objekt: fz, objekte: [fz, pa && pa.id, ...s.map(bauId)].filter(Boolean),
+    baustelle: erste ? erste.baustelle : null, person: null, stunden: s.length ? H.stdTeam(s) : null, stundenText: s.length ? `${mz(s.length, 'Schicht', 'Schichten')} dieser Woche mit diesem Fahrzeug` : 'Diese Woche braucht keine Schicht dieses Fahrzeug.', frist: tag ? de(tag) : null, fristIso: tag, zustaendig: 'fuhrpark', seit: seit || null, zustand: 'offen', signal: 'Panne gemeldet', quelle: 'Fuhrpark, Ereignisse',
+    weitere: nr ? mz(nr, 'weiteres Fahrzeug mit offener Panne', 'weitere Fahrzeuge mit offener Panne') : null, ablauf: null, folgen: [start('fuhrpark', 'Das Fahrzeug ist gemeldet, die Reparatur ist nicht erledigt.', null, 'offen'), ...(s.length ? [start('einsatzleitung', `${mz(s.length, 'Schicht rechnet', 'Schichten rechnen')} noch mit dem Fahrzeug.`, H.stdTeam(s), 'wartet')] : [])], optionen: [],
+    ohneOption: { text: 'Kein Vorschlag', gruende: [s.length ? 'Der Fuhrpark entscheidet, ob das Fahrzeug fährt oder ein anderes kommt.' : 'Kein Einsatz dieser Woche hängt an dem Fahrzeug.'] }, gesten: FW.ge(pa && L(pa.gesten).length ? pa : o).slice(0, 4),
+    ...(s.length ? { auchBei: { einsatzleiter: [{ name: 'Schicht prüfen', ziel: H.planZiel(s[0]) }] } } : {}), ereignisse: seit ? [{ t: seit, text: wort, wer: null }] : [] }
 }
 
 // 9 · parmi les obligations mesurées au dernier passage : la personne avec le plus d'heures dans la semaine
