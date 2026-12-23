@@ -1,0 +1,28 @@
+// ============================================================
+//  MA-TELEFON 23.12.2026 — UN GESTE GARDÉ SUR LE TÉLÉPHONE PART MÊME SI SON ÉCRAN N'EST PAS ROUVERT.
+//  Vu au banc : PSA signée sans réseau, app rouverte sur le Plan, réseau revenu — la signature restait, car sa liste d'attente
+//  vit dans le morceau de l'écran « Profil », pas encore chargé. Ici : au départ et au retour du réseau, si l'appareil garde une
+//  ligne d'une de ces listes, son module se charge ; il rejoue lui-même (lib/warteliste.js, arbeitsunfall/repository.js).
+//  Rien ne se charge quand rien n'attend.
+// ============================================================
+export const LISTEN = [
+  ["josan:psa:unterschrift:warten:", () => import("../modules/verwaltung/psaWarten.js")],
+  ["josan:material:uebergabe:warten:", () => import("../modules/material/uebergabeWarten.js")],
+  ["josan:fuhrpark:schaden:warten:", () => import("../modules/fuhrpark/schadenWarten.js")],
+  ["josan:chat:kanal:warten:", () => import("../modules/chat/kanalWarten.js")],
+  ["josan:chat:reaktion:warten:", () => import("../modules/chat/reaktionWarten.js")],
+  ["josan:profil:warten:", () => import("../modules/ma-profil/profilWarten.js")],
+  ["josan:arbeitsunfall:warten:", () => import("../modules/arbeitsunfall/repository.js")],
+];
+/** Charge le module de chaque liste qui a une ligne sur l'appareil. Rend les préfixes réveillés. */
+export async function wartelistenWecken({ lager = localStorage, listen = LISTEN } = {}) {
+  const da = Array.from({ length: lager.length }, (_, i) => String(lager.key(i)));
+  const wach = listen.filter(([vor]) => da.some((k) => k.startsWith(vor)));
+  await Promise.all(wach.map(([, laden]) => laden()));
+  return wach.map(([vor]) => vor);
+}
+/** main.jsx : une fois, au départ. `verzug` laisse le premier écran passer devant. */
+export function wartelistenAnbinden({ verzug = 3000 } = {}) {
+  const los = () => setTimeout(() => { if (navigator.onLine !== false) wartelistenWecken().catch((e) => console.warn("[warteliste] wecken", e)); }, verzug);
+  window.addEventListener("online", los); los();
+}
