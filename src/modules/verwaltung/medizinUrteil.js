@@ -312,3 +312,10 @@ export function maPlanbarVerdeckt(maDokumente, dokumentTypen, funktionen, now, e
   const gesperrteFunktionen = alleFunktionen ? [] : [...new Set(gruende.flatMap((g) => g.funktionen || []))];
   return { planbar: gruende.length === 0, gruende, gesperrteFunktionen, alleFunktionen, ...(lokal.hinweise ? { hinweise: lokal.hinweise } : {}) };   // HOTFIX PLANSPERRE 11.11.2026 : les Hinweise des types jugés ici (jamais un serverTyp)
 }
+
+// M2 (C4-ABNAHME-3, 23.12.2026) — CE QUE CE PROFIL NE LIT PAS, IL NE LE JUGE PAS. Le serveur lui retire les pièces médicales mais lui laisse
+// les types : tout calcul « exigé − présent » disait « fehlt » pour chacun, et le publiait pour tous les profils.
+/** Les types que le poste peut juger avec les pièces reçues. Avec le droit (ou hors session Dispo) : la liste même. */
+export const beurteilbareTypen = (typen) => (Array.isArray(typen) && medizinVerdeckt() ? typen.filter((t) => !serverTyp(t)) : typen);
+/** `liste` : ce que rend `nichtPlanbar`. Une seule personne sans réponse (en route, refusée, tombée) : le nombre n'est pas mesuré → `undefined`, jamais « alle ». */
+export const nurBeantwortet = (liste) => (Array.isArray(liste) && liste.some((x) => x && (x.gruende || []).some((g) => g && g.nichtMoeglich)) ? undefined : liste);
