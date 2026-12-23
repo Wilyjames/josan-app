@@ -30,7 +30,7 @@ async function rpc(name, args) {
 export const fehltNoch = (e) => !!e && (e.code === "PGRST202" || e.code === "42883");
 export const AUTOPILOT_LESER = Object.freeze({ faelle: () => faellePorten(rpc).faelle(TAGE), regler: () => reglerPorten().lesen(), seite: () => selbstPorten().lesen(),
   // clé zwilling:aussetzen_1222 éteinte : rien n'est demandé (la fonction n'est peut-être pas posée) ; ce qui fut suspendu se lit encore dans le journal du Regler
-  seit: () => schalterAn("zwilling:aussetzen_1222") !== true ? Promise.resolve({ fehlt: true }) : rpc("zwilling_autonomie_seit_lesen").catch((e) => { if (fehltNoch(e)) return { fehlt: true }; throw e; }) });
+  seit: () => schalterAn("zwilling:aussetzen_1222") !== true ? Promise.resolve({ fehlt: true }) : rpc("zwilling_autonomie_seit_lesen").then((x) => x, (e) => { if (fehltNoch(e)) return { fehlt: true }; throw e; }) });
 const sicher = (f) => Promise.resolve().then(f).then((r) => (r == null || r.fehler ? null : r), () => null);
 
 export async function autopilotLesen({ profil = "", schon = null, leser = AUTOPILOT_LESER, leitung = rechtOderListe1219("sonder.vollzugriff", profil, PLANSPIEL_LEITUNG) } = {}) {

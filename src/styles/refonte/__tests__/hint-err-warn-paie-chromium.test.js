@@ -372,6 +372,10 @@ const basisDa = [BASIS, M9_SPITZE, BASIS_NEU].every((c) => git("cat-file", "-e",
 // Le commit est nommé ici (comme NACH_M9) ; la ligne, elle, reste comparée mot pour mot à la base, au blanc devant « ; » et « : » près.
 // Il n'est accepté que si ses lignes sont, mot pour mot, celles de lohn/__tests__/fixtures/a5-lot11-1223.diff.txt ; a5-lot11-paie-unveraendert-1223 prouve qu'aucun montant ne bouge.
 const A5_LOT11 = lot11Zeilen(git) ? LOT11 : "aucun";
+// 23.12, soir (version d'après h99) : quatre commits changent des mots d'AbwesenheitenView.jsx (« nicht gelesen » au lieu d'un faux 0, le Resturlaub avec son
+// année) ; ils sont NOMMÉS. La liste de l'écran se compare depuis leur réunion. Un ⑥ de plus prouve qu'aucun d'eux n'écrit un fichier de calcul de la paie.
+const SICHT_1223 = ["22b513686c1", "eb1ef0a47ab", "782ae638f47", "976d306c5db"], ABW_BASIS = "4bcf4f4c853";
+const benannt = (c) => c.startsWith(A5_LOT11) || SICHT_1223.some((s) => c.startsWith(s));
 const strichpunkt = (t) => t.replaceAll(" ; ", "; ").replaceAll("Inhaber-Entscheid : je", "Inhaber-Entscheid: je");
 // Une ligne de la pointe, ramenée à la base : la classe d'avant, sans le commentaire M9 de fin de ligne.
 const zurueck = (l) => l.replace(/\{\/\* M9 \(30\.11\) : [^*]*\*\/\}$/, "").replace(/ {3}\/\/ M9 \(30\.11\) : .*$/, "")
@@ -382,7 +386,7 @@ const zurueck = (l) => l.replace(/\{\/\* M9 \(30\.11\) : [^*]*\*\/\}$/, "").repl
 describe("⑥ garde d'invariance de la paie (condition de la coordination)", () => {
   const nurKlasse = (von, bis, lesen) => {   // la règle : une ligne au plus par fichier, et hors className/commentaire, celle de `von`
     for (const rel of JSX) {
-      const b = git("show", `${von}:${rel}`).split("\n"); const p = lesen(rel).split("\n");
+      const b = git("show", `${rel === ABW && bis === "pointe" ? ABW_BASIS : von}:${rel}`).split("\n"); const p = lesen(rel).split("\n");
       expect(p.length, `${rel} (${von} → ${bis}) : même nombre de lignes`).toBe(b.length);
       const anders = p.map((l, i) => (l !== b[i] ? i : -1)).filter((i) => i >= 0);
       expect(anders.length, `${rel} (${von} → ${bis}) : une seule ligne change`).toBeLessThanOrEqual(1);
@@ -403,11 +407,18 @@ describe("⑥ garde d'invariance de la paie (condition de la coordination)", () 
     expect(m9).toContain('data-testid="vorschuss-nicht-lesbar"');
     expect(lies(LAT).split("\n")[472], "LohnabzuegeTab.jsx:473 : la ligne M9 intacte").toBe(m9);
   });
+  it("les quatre commits nommés du 23.12 : dans la paie, des écrans et des bancs seulement, aucun calcul", (ctx) => {
+    if (!basisDa || git("cat-file", "-e", `${ABW_BASIS}^{commit}`) == null) return ctx.skip("les commits nommés ne sont pas dans ce dépôt");
+    for (const c of SICHT_1223) {
+      const paie = git("show", "--format=", "--name-only", c, "--", "src", "supabase").trim().split("\n").filter((d) => /lohn|zuschlag|gehalt/i.test(d));
+      expect(paie.filter((d) => !/\/components\/[^/]+\.jsx$|\/__tests__\//.test(d)), c).toEqual([]);
+    }
+  });
   it("les fichiers de calcul et de logique de la paie ne changent pas contre la base", (ctx) => {
     if (!basisDa) return ctx.skip(`une des bases ${BASIS}, ${M9_SPITZE}, ${BASIS_NEU} n'est pas dans ce dépôt`);
     // 10.12 (rot-d) : (a) le lot M9 (BASIS..M9_SPITZE) et (c) tout ce qui vient après la base déplacée (BASIS_NEU..HEAD) ;
     // les trois commits de l'audit Lohn 1208 entre les deux sont nommés en (b), ils ne sont pas le lot M9.
-    const eigene = [`${BASIS}..${M9_SPITZE}`, `${BASIS_NEU}..HEAD`].map((r) => git("log", "--no-merges", "--format=%H", r, "--", ...JSX)).join("\n").trim().split("\n").filter(Boolean).filter((c) => !c.startsWith(A5_LOT11)); const geaendert = [...new Set(eigene.flatMap((c) => git("show", "--format=", "--name-only", c, "--", "src").trim().split("\n").filter(Boolean)))];   // M9 (30.11) : relecture M3 — les fichiers des SEULS commits P5 (ceux qui touchent les cinq JSX), pour qu'une fusion de P2/P3/train ne rougisse pas (hier : git diff de l'arbre contre la base, 34/35 sur l'union)
+    const eigene = [`${BASIS}..${M9_SPITZE}`, `${BASIS_NEU}..HEAD`].map((r) => git("log", "--no-merges", "--format=%H", r, "--", ...JSX)).join("\n").trim().split("\n").filter(Boolean).filter((c) => !benannt(c)); const geaendert = [...new Set(eigene.flatMap((c) => git("show", "--format=", "--name-only", c, "--", "src").trim().split("\n").filter(Boolean)))];   // M9 (30.11) : relecture M3 — les fichiers des SEULS commits P5 (ceux qui touchent les cinq JSX), pour qu'une fusion de P2/P3/train ne rougisse pas (hier : git diff de l'arbre contre la base, 34/35 sur l'union)
     const erlaubt = [...JSX, "src/styles/refonte/__tests__/hint-err-warn-paie-chromium.test.js", "src/styles/refonte/__tests__/hint-fehler-paie-chromium.test.js"];
     expect(geaendert.filter((f) => !erlaubt.includes(f)), "rien d'autre dans src").toEqual([]);
   });
