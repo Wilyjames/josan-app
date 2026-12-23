@@ -8,12 +8,13 @@ import { NACHWEIS_SPERRE_SCHALTER } from "../nachweisSperre1213.js";
 
 const WEEK = { tag: "21.12-27.12.26", monday: "2026-12-21", blocks: [] };
 const LEUTE = { anna: ["Anna Muster", "ma-a", 0], bernd: ["Bernd Beispiel", "ma-b", 1] };
-const eins = (plan) => Object.entries(plan).flatMap(([k, tage]) => tage.map((t) => ({ id: `${k}-${t}`, name: LEUTE[k][0], maId: LEUTE[k][1], block: 0, tag: t, pi: LEUTE[k][2], baustelle: "B1", weekTag: WEEK.tag })));
+const eins = (plan) => Object.entries(plan).flatMap(([k, tage]) => tage.map((t) => ({ id: `${k}-${t}`, name: LEUTE[k][0], maId: LEUTE[k][1], block: 0, tag: t, pi: LEUTE[k][2], baustelle: "B1", funktion: "100 SI", weekTag: WEEK.tag })));
 const STAMM = { mitarbeiter: Object.values(LEUTE).map(([name, id]) => ({ id, name })) };
 
 /** Un envoi : qui reçoit un message, qui est marqué, ce que l'écran a dit. */
 async function senden({ plan, ablauf, nurNeue = false, waState = {}, begruendung = null, drole = "einsatzleiter" }) {
-  await sSet("state:qualis", ablauf ? [{ maId: "ma-b", name: "SiPo", ablauf }] : []);
+  await sSet("state:verwaltung", { dokumentTypen: [{ id: "t", name: "SiPo", kategorie: "schein", voraussetzungFuerFunktionen: ["100"] }],   // 23.12 : la Sperre pour 100 SI est activée
+    maDokumente: ablauf ? [{ id: "d", mitarbeiterId: "ma-b", typId: "t", ablaufAm: ablauf, pruefung: { status: "geprueft" } }] : [] });
   setVerlaufAkteur({ name: "Test", rolle: "x", drole });
   let msgs = [], wa = waState; const gesagt = [];
   await planAnAlleSenden({ week: WEEK, wi: 0, hinweise: {}, stammdaten: STAMM, wochen: [], eins: eins(plan), nurNeue, waState,

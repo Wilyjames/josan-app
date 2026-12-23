@@ -135,6 +135,7 @@ function welt() {
 /** Une Checkliste rangée par la vraie porte : `akte` absente = une case
  *  obligatoire ouverte, donc un document qui ne peut pas partir. */
 async function checklisteRangen({ akte = "AKTE-2099-0001" } = {}) {
+  (await import("../../../data/backendFlag.js"))._readFromFuerBank({});   // 23.12 : app_config est lue (sinon la cloche attend sur l'appareil, bancs a5-notify et glocke-*-ohne-karte)
   const { dokumentAblage } = await import("../../../lib/dokument/ablage.js");
   const { gruppeAusBaustelleKey } = await import("../gruppe.js");
   const C = await import("../../../lib/checkliste.js");

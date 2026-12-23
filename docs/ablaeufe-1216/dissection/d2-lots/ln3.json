@@ -42,7 +42,7 @@
    ]
   },
   "src/modules/ln/postfach.js": {
-   "lignes": 1488,
+   "lignes": 1505,
    "tranches": [
     [
      1,
@@ -52,22 +52,32 @@
     [
      300,
      599,
-     "AKTION_TABELLE (six situations, besitzer lnb ou null pour Unterschrift anfordern) ; kontrolleVon/neuPruefen départagent acceptation et correction par date puis rang au journal (même milliseconde) ; bueroStandVon (OF-1) ; dossierAusDokument construit le dossier (anrAbweichung, freigabeStand, rueckmeldung Wortlaut 526, ausgabe hors système Wortlaut 451) ; début de dossierAusKlassisch (période depuis rec.zeitraum ou clé du plan). Pur, aucun signal émis."
+     "AKTION_TABELLE (six situations, besitzer lnb ou null pour Unterschrift anfordern) ; kontrolleVon/neuPruefen départagent acceptation et correction par date puis rang au journal (même milliseconde) ; bueroStandVon (OF-1) ; dossierAusDokument construit le dossier (anrAbweichung, freigabeStand, rueckmeldung Wortlaut 526, ausgabe hors système Wortlaut 451) ; début de dossierAusKlassisch (période depuis rec.zeitraum ou clé du plan). Pur, aucun signal émis. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
      600,
-     899,
-     "Fin de dossierAusKlassisch (modèle toujours inconnu, kontrolle klassisch_geprueft/abgelehnt/unbekannt) ; lageTeile (phrase de situation codée) et naechsteAktion : sous ln:postfach_tafel l'acceptation de la Tafel suffit, sous ln:papier_pruefen un retour papier est « geprüft » ; postfachLesen assemble documents + state:ln classique + Kästen, enrichit (dossiersAnreichern, clé ln:postfach_design_1212) et dit « nicht gemessen » par source ; zaehlen ne somme jamais les indicateurs recoupés ; axes tag/woche/monat/jahr. Aucune écriture : c'est le DÉTECTEUR (aktion.code) que le jumeau peut lire."
+     608,
+     "AKTION_TABELLE (six situations, besitzer lnb ou null pour Unterschrift anfordern) ; kontrolleVon/neuPruefen départagent acceptation et correction par date puis rang au journal (même milliseconde) ; bueroStandVon (OF-1) ; dossierAusDokument construit le dossier (anrAbweichung, freigabeStand, rueckmeldung Wortlaut 526, ausgabe hors système Wortlaut 451) ; début de dossierAusKlassisch (période depuis rec.zeitraum ou clé du plan). Pur, aucun signal émis. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     900,
-     1199,
+     609,
+     908,
+     "Fin de dossierAusKlassisch (modèle toujours inconnu, kontrolle klassisch_geprueft/abgelehnt/unbekannt) ; lageTeile (phrase de situation codée) et naechsteAktion : sous ln:postfach_tafel l'acceptation de la Tafel suffit, sous ln:papier_pruefen un retour papier est « geprüft » ; postfachLesen assemble documents + state:ln classique + Kästen, enrichit (dossiersAnreichern, clé ln:postfach_design_1212) et dit « nicht gemessen » par source ; zaehlen ne somme jamais les indicateurs recoupés ; axes tag/woche/monat/jahr. Aucune écriture : c'est le DÉTECTEUR (aktion.code) que le jumeau peut lire. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+    ],
+    [
+     909,
+     916,
+     "Fin de dossierAusKlassisch (modèle toujours inconnu, kontrolle klassisch_geprueft/abgelehnt/unbekannt) ; lageTeile (phrase de situation codée) et naechsteAktion : sous ln:postfach_tafel l'acceptation de la Tafel suffit, sous ln:papier_pruefen un retour papier est « geprüft » ; postfachLesen assemble documents + state:ln classique + Kästen, enrichit (dossiersAnreichern, clé ln:postfach_design_1212) et dit « nicht gemessen » par source ; zaehlen ne somme jamais les indicateurs recoupés ; axes tag/woche/monat/jahr. Aucune écriture : c'est le DÉTECTEUR (aktion.code) que le jumeau peut lire. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+    ],
+    [
+     917,
+     1216,
      "nachZeitraum : décision 30, la pièce dans chaque groupe traversé via lib/dokument/leser.gruppieren, clé KW traduite pour kwSchliessen, mentions de continuation ; filtres K3 (Mitarbeiter-Eingang, maStatus, maSchluessel par id M3 GROS-3) ; filtern ; début du radar : attentenAusPlan (Schicht storniert exemptée, planifiée = zu_bestaetigen, confirmée = ln_fehlt, bestaetigtDurch befund|manager). Pur."
     ],
     [
-     1200,
-     1488,
-     "deckung : couverture par sids, Zeiger probants du registre ou chantier+jour ; un refus ne couvre pas (S159-8) ; chevauchements signalés ; quote « nicht gemessen » sans einheitRegeln. kwSchliessbar : « la clôture n'est jamais automatique … un humain décide » (l.1368-1370) — règle automatisable : moeglich=true. postfachQuellen rend les listes de la file unique de décision (lnScanOhneZuordnung, lnUnterschriftFehlt, lnRuecklaufZuPruefen, lnLeistungOhneNachweis…) sans échéance (frist null, §15) ; offenVorAnnahme/annahmeGrund. Aucune écriture, aucun niveau lu."
+     1217,
+     1505,
+     "deckung : couverture par sids, Zeiger probants du registre ou chantier+jour ; un refus ne couvre pas (S159-8) ; chevauchements signalés ; quote « nicht gemessen » sans einheitRegeln. kwSchliessbar : « la clôture n'est jamais automatique … un humain décide » (l.1368-1370) — règle automatisable : moeglich=true. postfachQuellen rend les listes de la file unique de décision (lnScanOhneZuordnung, lnUnterschriftFehlt, lnRuecklaufZuPruefen, lnLeistungOhneNachweis…) sans échéance (frist null, §15) ; offenVorAnnahme/annahmeGrund. Aucune écriture, aucun niveau lu. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -137,12 +147,12 @@
     [
      1,
      280,
-     "File du Postfach (§8) branchée sur la file unique lib/entscheidungen.js : six règles LN (scan ohne Zuordnung, Freigabe ohne Empfänger, Unterschrift fehlt, Rücklauf zu prüfen, Zuordnung abweichend, ln_fehlt) avec responsable = profil (besitzer), « Keine Frist bekannt » et « Keine Person benannt », priorité calculée par les faits (abschluss_verhindert = hoch) ou posée à la main (prioritaeten du magasin). zuordnungVorschlaege (§9) rend concordances/contradictions (A-Nr., Kunde, Plantage, LN-Nummer) : « Ein Vorschlag ist keine Zuordnung — bestätigen muss ein Mensch » (l.190) — règle automatisable (candidat unique sans contradiction). Début de pruefHinweise. Pur."
+     "File du Postfach (§8) branchée sur la file unique lib/entscheidungen.js : six règles LN (scan ohne Zuordnung, Freigabe ohne Empfänger, Unterschrift fehlt, Rücklauf zu prüfen, Zuordnung abweichend, ln_fehlt) avec responsable = profil (besitzer), « Keine Frist bekannt » et « Keine Person benannt », priorité calculée par les faits (abschluss_verhindert = hoch) ou posée à la main (prioritaeten du magasin). zuordnungVorschlaege (§9) rend concordances/contradictions (A-Nr., Kunde, Plantage, LN-Nummer) : « Ein Vorschlag ist keine Zuordnung — bestätigen muss ein Mensch » (l.190) — règle automatisable (candidat unique sans contradiction). Début de pruefHinweise. Pur. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     280,
+     281,
      529,
-     "pruefHinweise (pflicht, unterschrift, papier zu sichten, fassung ersetzt, zeitraum abweichend) ; anfrageEntwurf prépare la matière d'une demande « rien ne part sans le geste du responsable » (l.312-313) ; postfachRechte lit roles.js (ansichtenVon, darfSchreiben('dateien'), et sous LN-ORDRE W6 aussi darfSchreiben('ln') pour annehmen/korrektur/archiv) ; archivVorschlag propose l'archivage après clôture « sans effacement automatique » ; uebergangsTabelle (§12) passerelle classique → document (eindeutig/vorgeschlagen/mehrdeutig/ohne Gegenstück). Pur, aucune écriture ni niveau d'autonomie lu."
+     "pruefHinweise (pflicht, unterschrift, papier zu sichten, fassung ersetzt, zeitraum abweichend) ; anfrageEntwurf prépare la matière d'une demande « rien ne part sans le geste du responsable » (l.312-313) ; postfachRechte lit roles.js (ansichtenVon, darfSchreiben('dateien'), et sous LN-ORDRE W6 aussi darfSchreiben('ln') pour annehmen/korrektur/archiv) ; archivVorschlag propose l'archivage après clôture « sans effacement automatique » ; uebergangsTabelle (§12) passerelle classique → document (eindeutig/vorgeschlagen/mehrdeutig/ohne Gegenstück). Pur, aucune écriture ni niveau d'autonomie lu. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -287,12 +297,12 @@
    ]
   },
   "src/modules/ln/sakraLnSuivi.js": {
-   "lignes": 117,
+   "lignes": 119,
    "tranches": [
     [
      1,
-     117,
-     "HF21 (17.11) suivi v2 des LN du Mitarbeiter, interrupteur ui:ma_ln_suivi_v2 (AUS) : suiviTag/suiviWann/suiviZeitraum (format « Di 06.10. »), suiviTeile range zuTun (refusés puis angefordert), inPruefung, erledigt, nichtMoeglich ; SUIVI_STIL (CSS par jetons). Pur, aucune écriture."
+     119,
+     "HF21 (17.11) suivi v2 des LN du Mitarbeiter, interrupteur ui:ma_ln_suivi_v2 (AUS) : suiviTag/suiviWann/suiviZeitraum (format « Di 06.10. »), suiviTeile range zuTun (refusés puis angefordert), inPruefung, erledigt, nichtMoeglich ; SUIVI_STIL (CSS par jetons). Pur, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -327,12 +337,12 @@
    ]
   },
   "src/modules/ln/zurUnterschrift.js": {
-   "lignes": 85,
+   "lignes": 86,
    "tranches": [
     [
      1,
-     85,
-     "AUDIT E6 ③ (05.11) : à la libération « Bereit zur Unterschrift » (dokumentAblage.freigeben), zurUnterschriftMelden envoie un lot de cloches wichtig « Leistungsnachweis zur Unterschrift » aux destinataires ma:<id> de la Fassung (sendeAlle l.72), id déterministe ; rien si refus/unverändert ; best-effort. Les rappels J+2/J+4 et le retrait (signé, refusé, archivé) sont faits par le SERVEUR (migration 20261105040200, tâche quotidienne ma-fristen-glocken). Appelé par LnPostfach.jsx:676 et PhaseCSchirme.jsx:743."
+     86,
+     "AUDIT E6 ③ (05.11) : à la libération « Bereit zur Unterschrift » (dokumentAblage.freigeben), zurUnterschriftMelden envoie un lot de cloches wichtig « Leistungsnachweis zur Unterschrift » aux destinataires ma:<id> de la Fassung (sendeAlle l.72), id déterministe ; rien si refus/unverändert ; best-effort. Les rappels J+2/J+4 et le retrait (signé, refusé, archivé) sont faits par le SERVEUR (migration 20261105040200, tâche quotidienne ma-fristen-glocken). Appelé par LnPostfach.jsx:676 et PhaseCSchirme.jsx:743. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -625,7 +635,7 @@
      "cible": "dispo:lnb ln-eingereicht:<key> (src/modules/ln/repository.js:401)"
     }
    ],
-   "ecran": "SakraLnBereich src/modules/ln/components/SakraLnBereich.jsx:37 (useSakraLn)",
+   "ecran": "SakraLnBereich src/modules/ln/components/SakraLnBereich.jsx:40 (useSakraLn)",
    "bouton": "« Hochladen » (PDF/Foto)",
    "declencheur": "clic",
    "profil": "mitarbeiter",
@@ -696,7 +706,7 @@
      "cible": "state:ln rec retiré via lnRepository.entfernen (lot ln3), cloche ln-eingereicht retirée (repository.js:353)"
     }
    ],
-   "ecran": "SakraLnBereich src/modules/ln/components/SakraLnBereich.jsx:37",
+   "ecran": "SakraLnBereich src/modules/ln/components/SakraLnBereich.jsx:40",
    "bouton": "« Entfernen » + Grund",
    "declencheur": "clic",
    "profil": "mitarbeiter",
@@ -1069,7 +1079,7 @@
    "ereignis": {
     "art": "db",
     "was": "dossier du Postfach dont une zone de signature reste ouverte (naechsteAktion = unterschrift_anfordern, postfach.js:738-740 ; règle ln_unterschrift_fehlt)",
-    "erkannt": "src/modules/ln/postfach.js:1447 (postfachQuellen.lnUnterschriftFehlt) et src/modules/zwillingRegler/verhalten/bandHandeln.js:119 (bandHandelnPruefen)",
+    "erkannt": "src/modules/ln/postfach.js:1464 (postfachQuellen.lnUnterschriftFehlt) et src/modules/zwillingRegler/verhalten/bandHandeln.js:119 (bandHandelnPruefen)",
     "brancher": "détacher l'action de bande du bandKontext (écran LnPostfach ouvert, bandHandlungLn.js:9-10) : un Wächter serveur ou planifié qui envoie la demande sans écran"
    },
    "signal_aus": "cloche ln_unterschrift_angefordert (src/modules/ln/unterschriftAnfordern.js:41)",
@@ -1078,7 +1088,7 @@
     "regel": {
      "akteur": "autopilot",
      "liest": [
-      "src/modules/ln/postfach.js:738-740 (zone ouverte, pas de retour papier)",
+      "src/modules/ln/postfach.js:751-740 (zone ouverte, pas de retour papier)",
       "src/modules/ln/postfachFile.js:317 (anfrageEntwurf : le manque précis)",
       "src/modules/zwillingRegler/verhalten/bandHandlungLn.js:54-56 (garde : cloche déjà envoyée → rien)"
      ],
@@ -1091,7 +1101,7 @@
    "stufen": {
     "1": {
      "tut": "La règle ln_unterschrift_fehlt s'affiche dans la file et la bande ; lnb envoie à la main",
-     "pfad": "src/modules/ln/postfach.js:1447"
+     "pfad": "src/modules/ln/postfach.js:1464"
     },
     "2": {
      "tut": "La bande propose « Zuerst » qui ouvre l'ancre du fait (aucune écriture)",
@@ -1122,7 +1132,7 @@
    ],
    "autres_lieux": [
     "src/modules/ln/components/LnPostfach.jsx:676 (après dokumentAblage.freigeben)",
-    "src/modules/phasec/PhaseCSchirme.jsx:743"
+    "src/modules/phasec/PhaseCSchirme.jsx:744"
    ],
    "ecrit": [
     {
@@ -1167,7 +1177,7 @@
    "stufen": {
     "1": {
      "tut": "Cloche aux destinataires dès la libération ; rappels serveur",
-     "pfad": "src/modules/ln/zurUnterschrift.js:79"
+     "pfad": "src/modules/ln/zurUnterschrift.js:80"
     },
     "ref": "keiner",
     "regler": "aucun : la cloche suit toujours la libération ; la libération elle-même reste un clic"
@@ -1973,12 +1983,12 @@
    "ereignis": {
     "art": "signal",
     "was": "Fassung libérée (dokumentAblage.freigeben) ; puis zone de signature restée ouverte (règle ln_unterschrift_fehlt)",
-    "erkannt": "src/modules/ln/zurUnterschrift.js:74 ; src/modules/ln/postfach.js:1447",
+    "erkannt": "src/modules/ln/zurUnterschrift.js:74 ; src/modules/ln/postfach.js:1464",
     "brancher": ""
    },
    "endSignal": {
     "was": "cloches ln_unterschrift_angefordert chez les destinataires ; rappels J+2/J+4 et retrait à la signature par le serveur (ma-fristen-glocken)",
-    "beleg": "src/modules/ln/zurUnterschrift.js:79",
+    "beleg": "src/modules/ln/zurUnterschrift.js:80",
     "soll": "un signal au LN-Management quand la Fassung revient signée (aujourd'hui seulement la règle ln_ruecklauf_zu_pruefen dans la file, postfach.js:1448)"
    },
    "stufe_kette": {

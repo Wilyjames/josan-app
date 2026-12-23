@@ -117,12 +117,12 @@
     [
      1,
      50,
-     "Carte « Deine Erklärung ist gefragt » du Mitarbeiter : lit le registre (NK_QK), erklaerungenFuer(person {name, maId}) ; erreur de lecture → « nicht gelesen » (S093-4) au lieu du silence."
+     "Carte « Deine Erklärung ist gefragt » du Mitarbeiter : lit le registre (NK_QK), erklaerungenFuer(person {name, maId}) ; erreur de lecture → « nicht gelesen » (S093-4) au lieu du silence. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
      51,
      92,
-     "senden l.52-63 : ÉCRITURE nichtkonformitaetenRepository.erklaerungAbgeben (l.55) → state:nichtkonformitaeten (lib/audit/nichtkonformitaeten.js:981, garde domaine nichtkonformitaet_melden l.1136 + darfErklaerungAbgeben sur la personne de session) ; refus affiché ; invalidation NK_QK ; bouton « Erklärung senden » fermé si texte vide ou nurLesen."
+     "senden l.52-63 : ÉCRITURE nichtkonformitaetenRepository.erklaerungAbgeben (l.55) → state:nichtkonformitaeten (lib/audit/nichtkonformitaeten.js:981, garde domaine nichtkonformitaet_melden l.1136 + darfErklaerungAbgeben sur la personne de session) ; refus affiché ; invalidation NK_QK ; bouton « Erklärung senden » fermé si texte vide ou nurLesen. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -132,22 +132,22 @@
     [
      1,
      135,
-     "En-tête, tables de mots (statut, Fehlt, Schwere, Art), filtres (offen, Wirksamkeit offen, nicht wirksam, geschlossen, alle) et composant Geste : bouton désactivé si darfSchreiben(bereich, drole, schreibRechte) faux, avec le motif en infobulle (l.115-133)."
+     "En-tête, tables de mots (statut, Fehlt, Schwere, Art), filtres (offen, Wirksamkeit offen, nicht wirksam, geschlossen, alle) et composant Geste : bouton désactivé si darfSchreiben(bereich, drole, schreibRechte) faux, avec le motif en infobulle (l.115-133). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     135,
+     136,
      320,
      "NkRegister : lit le registre (NK_QK), filtre par nkSichtbarFuer ; `porte` (l.189-215) est le SEUL appelant de toutes les écritures : REGISTER[nom](args) l.198 → state:nichtkonformitaeten, clientRequestId pour massnahmeHinzufuegen/erklaerungAnfordern, cache mis à jour puis invalidation NK_QK et audit/mappe-quellen, toast nkGesteWort. Bouton « Abweichung erfassen » sous NK_BEREICH.melden (l.250-255). L.198 n'est PAS dans le grep (appel indexé REGISTER[nom])."
     ],
     [
-     320,
+     321,
      545,
      "Dossier : affichage (Herkunft, Ergänzungen, Schwere, Wesentlich, Sofortmaßnahme, Wirksamkeit, Fehlt) et gestes par état : Erledigt melden / Zurückziehen (massnahme), Frage zurückziehen, Bewerten, Ursachen, Erklärung anfordern (bearbeiten), Sofortmaßnahme, Maßnahme hinzufügen (massnahme), Wirksamkeit prüfen seulement quand toutes les mesures sont déclarées faites (S093-7), Dossier schließen / Wieder öffnen (abschluss)."
     ],
     [
      546,
      839,
-     "Panneaux GestenPanel : chaque panneau appelle onPorte avec son nom de porte — bewerten l.601, sofortmassnahme l.630, ursacheFesthalten l.643, massnahmeHinzufuegen l.666 (verantwortlichId sous projekte:fix_gros3_1208, sinon nkVerantwortlichArg), erklaerungAnfordern l.710 (par maId, S094-1), erklaerungZurueckziehen l.733, korrekturMelden l.745, massnahmeZurueckziehen l.761, wirksamkeitPruefen l.774, schliessen l.804 (Ausnahme motivée si étapes R13 manquantes), wiedereroeffnen l.829."
+     "Panneaux GestenPanel : chaque panneau appelle onPorte avec son nom de porte — bewerten l.601, sofortmassnahme l.630, ursacheFesthalten l.643, massnahmeHinzufuegen l.666 (verantwortlichId sous projekte:fix_gros3_1208, sinon nkVerantwortlichArg), erklaerungAnfordern l.710 (par maId, S094-1), erklaerungZurueckziehen l.733, korrekturMelden l.745, massnahmeZurueckziehen l.761, wirksamkeitPruefen l.774, schliessen l.804 (Ausnahme motivée si étapes R13 manquantes), wiedereroeffnen l.829. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
      840,
@@ -162,12 +162,12 @@
     [
      1,
      114,
-     "Porte du Mitarbeiter (Heute, App.jsx:19991) : lit le registre (NK_QK), nkSichtbarFuer(drole mitarbeiter, person=name) → ses propres signalements ; proposition du chantier du jour via baustelleDesTages (maId d'abord, jour de Berlin) ; clé ma:nur_ansicht_ohne_tuer pour retirer le bouton en Nur-Ansicht ; photo via onFoto ou abweichungFotoAblegen sous zwilling:uploads_verbunden_1214."
+     "Porte du Mitarbeiter (Heute, App.jsx:19991) : lit le registre (NK_QK), nkSichtbarFuer(drole mitarbeiter, person=name) → ses propres signalements ; proposition du chantier du jour via baustelleDesTages (maId d'abord, jour de Berlin) ; clé ma:nur_ansicht_ohne_tuer pour retirer le bouton en Nur-Ansicht ; photo via onFoto ou abweichungFotoAblegen sous zwilling:uploads_verbunden_1214. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
      115,
      163,
-     "senden : ÉCRITURE storage de la photo (fotoAblage l.124, échec toléré) puis REGISTER.erfassen l.127 (herkunft meldung, ziel baustelle, date du fait dans le texte, drole mitarbeiter) → state:nichtkonformitaeten ; 2e Meldung du même fait = Ergänzung (R3.3) ; invalidation NK_QK ; erreur dite (S093-3). L.127 absente du grep (alias REGISTER)."
+     "senden : ÉCRITURE storage de la photo (fotoAblage l.124, échec toléré) puis REGISTER.erfassen l.127 (herkunft meldung, ziel baustelle, date du fait dans le texte, drole mitarbeiter) → state:nichtkonformitaeten ; 2e Meldung du même fait = Ergänzung (R3.3) ; invalidation NK_QK ; erreur dite (S093-3). L.127 absente du grep (alias REGISTER). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
      164,
@@ -177,27 +177,27 @@
    ]
   },
   "src/modules/audit/components/QmUebersicht.jsx": {
-   "lignes": 527,
+   "lignes": 519,
    "tranches": [
     [
      1,
      100,
-     "QM-Übersicht (vue qmcockpit, App.jsx:5709) : imports qmLage, recherche SucheKopf, antwortLage, darfSchreiben('nachfassen'), nachfassenRepository ; Fakt = ligne d'un fait de la file de décision avec bouton « Öffnen » (onGehZu, navigation seule)."
+     "QM-Übersicht (vue qmcockpit, App.jsx:5709) : imports qmLage, recherche SucheKopf, antwortLage, darfSchreiben('nachfassen'), nachfassenRepository ; Fakt = ligne d'un fait de la file de décision avec bouton « Öffnen » (onGehZu, navigation seule). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
      101,
-     220,
-     "NachfassTankanfragen : lit regardJe('tankanfrage') (state:nachfassen), filtre les Tankanfragen ouvertes attendant « haus » par antwortLage, tri par Werkstunden ; relancer l.139-161 : ÉCRITURE nachfassenRepository.nachfassen l.143 (state:nachfassen) puis nachfassGlockeLaeuten l.147 (cloches qm_nachfass) ; bouton « Nachfassen » rendu seulement si darfSchreiben('nachfassen') (l.121, l.197)."
+     218,
+     "NachfassTankanfragen : lit regardJe('tankanfrage') (state:nachfassen), filtre les Tankanfragen ouvertes attendant « haus » par antwortLage, tri par Werkstunden ; relancer l.139-161 : ÉCRITURE nachfassenRepository.nachfassen l.143 (state:nachfassen) puis nachfassGlockeLaeuten l.147 (cloches qm_nachfass) ; bouton « Nachfassen » rendu seulement si darfSchreiben('nachfassen') (l.121, l.197). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     221,
-     322,
-     "NachfassUrlaub : même patron sur les Urlaubsanträge non décidés (abwesenheitUnentschieden, art antrag) ; ÉCRITURE nachfassenRepository.nachfassen l.270 + nachfassGlockeLaeuten l.272 ; bouton gardé par darfSchreiben l.253/305."
+     219,
+     320,
+     "NachfassUrlaub : même patron sur les Urlaubsanträge non décidés (abwesenheitUnentschieden, art antrag) ; ÉCRITURE nachfassenRepository.nachfassen l.270 + nachfassGlockeLaeuten l.272 ; bouton gardé par darfSchreiben l.253/305. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     323,
-     527,
-     "QmUebersicht : qmLage(welt, profil) range les faits en 3 phases et 6 espaces, montre les sources muettes, les faits hors espace et les règles non rangées ; carte AuditKennzahlenKarte sous audit:parcours_gefuehrt ; QmRisikoPanel (clé zwilling:modul_verhalten_1213). Aucune écriture hors des deux Nachfass."
+     321,
+     519,
+     "QmUebersicht : qmLage(welt, profil) range les faits en 3 phases et 6 espaces, montre les sources muettes, les faits hors espace et les règles non rangées ; carte AuditKennzahlenKarte sous audit:parcours_gefuehrt ; QmRisikoPanel (clé zwilling:modul_verhalten_1213). Aucune écriture hors des deux Nachfass. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -252,22 +252,22 @@
    ]
   },
   "src/modules/audit/parcours.js": {
-   "lignes": 397,
+   "lignes": 401,
    "tranches": [
     [
      1,
      146,
-     "Interrupteur audit:parcours_gefuehrt (valeur « ein », readFromKarte) ; six pas du parcours ; MAILLON_PHASE et MAILLON_DB_QUELLEN (exigences DB par source) ; titelVorschlag, baustellenAusProjekten, parcoursBaustellen, baustellenDerPeriode via umfangWaehlen. Pur."
+     "Interrupteur audit:parcours_gefuehrt (valeur « ein », readFromKarte) ; six pas du parcours ; MAILLON_PHASE et MAILLON_DB_QUELLEN (exigences DB par source) ; titelVorschlag, baustellenAusProjekten, parcoursBaustellen, baustellenDerPeriode via umfangWaehlen. Pur. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
      147,
      243,
-     "kettenFuerMappe (chaîne de preuve par chantier, comme l'écran classique), nachweiseNachPhase, lueckenJeAnforderung, lueckeRef/korrekturFuer ; korrekturZuweisen l.223 : ÉCRITURES register.erfassen l.228 (herkunft audit, ref Mappe:A-Nr:maillon ; schon_erfasst repris) puis register.massnahmeHinzufuegen l.239 (clientRequestId) → state:nichtkonformitaeten. Ni l.228 ni l.239 dans le grep (register injecté)."
+     "kettenFuerMappe (chaîne de preuve par chantier, comme l'écran classique), nachweiseNachPhase, lueckenJeAnforderung, lueckeRef/korrekturFuer ; korrekturZuweisen l.223 : ÉCRITURES register.erfassen l.228 (herkunft audit, ref Mappe:A-Nr:maillon ; schon_erfasst repris) puis register.massnahmeHinzufuegen l.239 (clientRequestId) → state:nichtkonformitaeten. Ni l.228 ni l.239 dans le grep (register injecté). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
      244,
-     397,
-     "KORREKTUR_WORT/korrekturStand lus sur nkStatus, lebendeMassnahme, wirksamkeitsNachweis (texte + Beleg ou Nachkontrolle datée non future), kennzahlenQuellen/mappeNkIds/parcoursKennzahlen (auditKennzahlen), qmZeitraum 90 jours, kennzahlZeile. Pur, aucune écriture."
+     401,
+     "KORREKTUR_WORT/korrekturStand lus sur nkStatus, lebendeMassnahme, wirksamkeitsNachweis (texte + Beleg ou Nachkontrolle datée non future), kennzahlenQuellen/mappeNkIds/parcoursKennzahlen (auditKennzahlen), qmZeitraum 90 jours, kennzahlZeile. Pur, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -302,32 +302,32 @@
    ]
   },
   "src/modules/audit/components/AuditParcours.jsx": {
-   "lignes": 719,
+   "lignes": 723,
    "tranches": [
     [
      1,
-     186,
-     "Parcours guidé : lit Mappen, Projekte, Quellen, registre NK ; droits darf (audit_mappe), darfNkZuweisen (melden+massnahme), darfNkMelden (massnahme), darfNkPruefen (bearbeiten) l.118-121 ; tun() invalide Mappe et NK_QK."
+     190,
+     "Parcours guidé : lit Mappen, Projekte, Quellen, registre NK ; droits darf (audit_mappe), darfNkZuweisen (melden+massnahme), darfNkMelden (massnahme), darfNkPruefen (bearbeiten) l.118-121 ; tun() invalide Mappe et NK_QK. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     187,
-     236,
+     191,
+     240,
      "ÉCRITURES : umfangWeiter → MAGASIN.anlegen l.190 ou MAGASIN.rahmenSetzen l.195 ; umfangFestlegen → MAGASIN.umfangSetzen l.203 (clientRequestId) ; zuweisen → korrekturZuweisen l.218 (erfassen + massnahmeHinzufuegen) ; erledigtMelden → REGISTER.korrekturMelden l.227 ; wirksamkeitFesthalten → REGISTER.wirksamkeitPruefen l.233 après wirksamkeitsNachweis. Aucune dans le grep."
     ],
     [
-     237,
-     420,
+     241,
+     424,
      "Rendu des pas 1 (Art, Von, Bis, Kunde, exigences DB, titre proposé, bouton « Audit anlegen und weiter » l.368) et 2 (chantiers cochés, « Umfang festlegen und Nachweise übernehmen » l.410) ; « Ausführliche Ansicht » rend l'écran classique."
     ],
     [
-     421,
-     541,
-     "Pas 3 (preuves par phase, ÉCRITURE MAGASIN.befundSetzen l.457 pour un maillon non mesuré) et pas 4 (lacunes par chantier ou par exigence DB)."
+     425,
+     545,
+     "Pas 3 (preuves par phase, ÉCRITURE MAGASIN.befundSetzen l.457 pour un maillon non mesuré) et pas 4 (lacunes par chantier ou par exigence DB). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     542,
-     719,
-     "Pas 5 : par lacune, « Korrektur zuweisen » l.593-596 (Maßnahme, Verantwortlich, Frist), « Als erledigt melden » l.602, « Wirksamkeit festhalten » l.640 (Beleg/Nachkontrolle) ; pas 6 Prüfmappe (Kennzahlen, preuves, corrections). La phrase l.702 dit que Umfang et Lücken ne partent pas au Datencenter, alors que l'écran classique les remet (mappePaket)."
+     546,
+     723,
+     "Pas 5 : par lacune, « Korrektur zuweisen » l.593-596 (Maßnahme, Verantwortlich, Frist), « Als erledigt melden » l.602, « Wirksamkeit festhalten » l.640 (Beleg/Nachkontrolle) ; pas 6 Prüfmappe (Kennzahlen, preuves, corrections). La phrase l.702 dit que Umfang et Lücken ne partent pas au Datencenter, alors que l'écran classique les remet (mappePaket). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -337,7 +337,7 @@
     [
      1,
      82,
-     "Pur : mappePaketZiele (Kästen du Wochenplan des chantiers de la Mappe dans la période, sans storniert), mappePaketBefunde (chaque maillon en point de contrôle, nicht gemessen = non évalué), mappePaketZeitraum."
+     "Pur : mappePaketZiele (Kästen du Wochenplan des chantiers de la Mappe dans la période, sans storniert), mappePaketBefunde (chaque maillon en point de contrôle, nicht gemessen = non évalué), mappePaketZeitraum. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
      83,
@@ -402,12 +402,12 @@
    ]
   },
   "src/modules/smart/lageTuer.js": {
-   "lignes": 11,
+   "lignes": 21,
    "tranches": [
     [
      1,
-     11,
-     "lageSichtErlaubt : une porte de la Lage ne s'offre que vers une vue du menu vivant du profil (ansichtenVon). Pur, garde d'affichage."
+     21,
+     "lageSichtErlaubt : une porte de la Lage ne s'offre que vers une vue du menu vivant du profil (ansichtenVon). Pur, garde d'affichage. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -952,7 +952,7 @@
     [
      171,
      249,
-     "Rendu du héros : HeuteHeld ou HeuteFreiQuellen ou carte « Nächste Schicht », HeuteAufgabenQuellen, FuerDichPlatz, MeinZwillingPlatz, HeuteWoche (onSchicht), AllesZurSchicht, NeuInTeam ; repli sans q : semaine de 7 jours. Les gestes passent par les props de l'hôte."
+     "Rendu du héros : HeuteHeld ou HeuteFreiQuellen ou carte « Nächste Schicht », HeuteAufgabenQuellen, FuerDichPlatz, MeinZwillingPlatz, HeuteWoche (onSchicht), AllesZurSchicht, NeuInTeam ; repli sans q : semaine de 7 jours. Les gestes passent par les props de l'hôte. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
      250,
@@ -982,7 +982,7 @@
     [
      204,
      290,
-     "Heute (plan du jour : Leute, Baustellen, Schichten, unbestätigt) avec porte Tagesplan ; Erledigen : une ligne par porte avec compte, « Alles erledigt » seulement si tout est lu (zwilling:katalog_verteilung_1213), ungelesen dit."
+     "Heute (plan du jour : Leute, Baustellen, Schichten, unbestätigt) avec porte Tagesplan ; Erledigen : une ligne par porte avec compte, « Alles erledigt » seulement si tout est lu (zwilling:katalog_verteilung_1213), ungelesen dit. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
      291,
@@ -992,7 +992,7 @@
     [
      358,
      445,
-     "Lage : charge radar et relais (lecture), calcule ouvert/ruhig, en-tête du jour, Leitstand ou StundenKette pour chefin/master, Regelkreis, Mein Zwilling, MorgenAbend, Heute + Erledigen ; tout est rendu et renvoi."
+     "Lage : charge radar et relais (lecture), calcule ouvert/ruhig, en-tête du jour, Leitstand ou StundenKette pour chefin/master, Regelkreis, Mein Zwilling, MorgenAbend, Heute + Erledigen ; tout est rendu et renvoi. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
      446,
@@ -1002,7 +1002,7 @@
     [
      513,
      600,
-     "« Mehr » : horizons avec JosanSatz (onDossier), piles de dossiers offen/aufgeschoben/erledigt via onDossiers, sept dimensions, bilan, Aufträge an Josan (annehmen/verwerfen chez l'hôte) ; radarOeffnenErlaubt (smart:radar_oeffnen_recht) ; c3oxUtc ; imports en bas."
+     "« Mehr » : horizons avec JosanSatz (onDossier), piles de dossiers offen/aufgeschoben/erledigt via onDossiers, sept dimensions, bilan, Aufträge an Josan (annehmen/verwerfen chez l'hôte) ; radarOeffnenErlaubt (smart:radar_oeffnen_recht) ; c3oxUtc ; imports en bas. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   }
@@ -1603,8 +1603,8 @@
    "appels": [
     "src/modules/audit/components/QmUebersicht.jsx:143",
     "src/modules/audit/components/QmUebersicht.jsx:147",
+    "src/modules/audit/components/QmUebersicht.jsx:268",
     "src/modules/audit/components/QmUebersicht.jsx:270",
-    "src/modules/audit/components/QmUebersicht.jsx:272",
     "src/modules/audit/nachfassenRepository.js:119",
     "src/modules/audit/nachfassenRepository.js:159",
     "src/modules/audit/nachfassenRepository.js:166"
@@ -1651,8 +1651,8 @@
    "appels": [
     "src/modules/audit/components/AuditMappe.jsx:296",
     "src/modules/audit/components/AuditMappe.jsx:354",
-    "src/modules/audit/components/AuditParcours.jsx:190",
-    "src/modules/audit/components/AuditParcours.jsx:368",
+    "src/modules/audit/components/AuditParcours.jsx:194",
+    "src/modules/audit/components/AuditParcours.jsx:372",
     "src/data/repositories/auditMappe.js:193"
    ],
    "ecrit": [
@@ -1688,7 +1688,7 @@
    "id": "audit.mappeRahmenSetzen",
    "titre_de": "Audit-Rahmen festlegen (Art, DB-Anforderungen)",
    "appels": [
-    "src/modules/audit/components/AuditParcours.jsx:195",
+    "src/modules/audit/components/AuditParcours.jsx:199",
     "src/data/repositories/auditMappe.js:463"
    ],
    "ecrit": [
@@ -1725,8 +1725,8 @@
    "appels": [
     "src/modules/audit/components/AuditMappe.jsx:299",
     "src/modules/audit/components/AuditMappe.jsx:429",
-    "src/modules/audit/components/AuditParcours.jsx:203",
-    "src/modules/audit/components/AuditParcours.jsx:410",
+    "src/modules/audit/components/AuditParcours.jsx:207",
+    "src/modules/audit/components/AuditParcours.jsx:414",
     "src/data/repositories/auditMappe.js:205"
    ],
    "ecrit": [
@@ -1764,7 +1764,7 @@
    "titre_de": "Glied der Nachweiskette von Hand setzen",
    "appels": [
     "src/modules/audit/components/AuditMappe.jsx:473",
-    "src/modules/audit/components/AuditParcours.jsx:457",
+    "src/modules/audit/components/AuditParcours.jsx:461",
     "src/data/repositories/auditMappe.js:284"
    ],
    "ecrit": [
@@ -1905,8 +1905,8 @@
    "id": "audit.parcoursKorrekturZuweisen",
    "titre_de": "Korrektur für eine Audit-Lücke zuweisen",
    "appels": [
-    "src/modules/audit/components/AuditParcours.jsx:596",
-    "src/modules/audit/components/AuditParcours.jsx:218",
+    "src/modules/audit/components/AuditParcours.jsx:600",
+    "src/modules/audit/components/AuditParcours.jsx:222",
     "src/modules/audit/parcours.js:228",
     "src/modules/audit/parcours.js:239"
    ],
@@ -1948,8 +1948,8 @@
    "id": "audit.parcoursKorrekturErledigt",
    "titre_de": "Audit-Korrektur als erledigt melden",
    "appels": [
-    "src/modules/audit/components/AuditParcours.jsx:602",
-    "src/modules/audit/components/AuditParcours.jsx:227",
+    "src/modules/audit/components/AuditParcours.jsx:606",
+    "src/modules/audit/components/AuditParcours.jsx:231",
     "src/lib/audit/nichtkonformitaeten.js:799"
    ],
    "ecrit": [
@@ -1984,8 +1984,8 @@
    "id": "audit.parcoursWirksamkeit",
    "titre_de": "Wirksamkeit einer Audit-Korrektur festhalten",
    "appels": [
-    "src/modules/audit/components/AuditParcours.jsx:640",
-    "src/modules/audit/components/AuditParcours.jsx:233",
+    "src/modules/audit/components/AuditParcours.jsx:644",
+    "src/modules/audit/components/AuditParcours.jsx:237",
     "src/lib/audit/nichtkonformitaeten.js:849"
    ],
    "ecrit": [
@@ -2097,7 +2097,7 @@
      "cible": "smart_relais_stellen → table smart_relais (insert)"
     }
    ],
-   "ecran": "AssistentFrage › Relais (src/modules/assistent/components/AssistentFrage.jsx:638) ; PlanungsPanel (src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:296)",
+   "ecran": "AssistentFrage › Relais (src/modules/assistent/components/AssistentFrage.jsx:638) ; PlanungsPanel (src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:300)",
    "bouton": null,
    "declencheur": "événement:relais envoyé (notification partie)",
    "suivants": [
@@ -2143,7 +2143,7 @@
    "id": "smart.radarAblegen",
    "titre_de": "Audit-Probe einer Baustelle für den Radar ablegen",
    "appels": [
-    "src/modules/projekte/components/AkteAnsicht.jsx:262",
+    "src/modules/projekte/components/AkteAnsicht.jsx:263",
     "src/modules/smart/radarRepository.js:54",
     "src/modules/smart/radarRepository.js:36"
    ],
@@ -2153,7 +2153,7 @@
      "cible": "audit_probe_ablegen → dernière probe par chantier"
     }
    ],
-   "ecran": "AkteAnsicht › Audit-Probe (src/modules/projekte/components/AkteAnsicht.jsx:262)",
+   "ecran": "AkteAnsicht › Audit-Probe (src/modules/projekte/components/AkteAnsicht.jsx:263)",
    "bouton": null,
    "declencheur": "événement:probe calculée dans l'Akte",
    "suivants": [],
@@ -3427,7 +3427,7 @@
      },
      "ausfuehrung": {
       "1": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
-      "2": "src/modules/audit/components/AuditParcours.jsx:156 (sélection par défaut proposée, sans niveau)",
+      "2": "src/modules/audit/components/AuditParcours.jsx:160 (sélection par défaut proposée, sans niveau)",
       "3": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
       "4": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
       "5": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code"
@@ -4121,10 +4121,10 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "ouverture de l'Akte d'un chantier (probe calculée)",
-    "ou": "src/modules/projekte/components/AkteAnsicht.jsx:262"
+    "ou": "src/modules/projekte/components/AkteAnsicht.jsx:263"
    },
    "erkennung": {
-    "heute": "src/modules/projekte/components/AkteAnsicht.jsx:262 (dépôt à l'affichage)",
+    "heute": "src/modules/projekte/components/AkteAnsicht.jsx:263 (dépôt à l'affichage)",
     "brancher": "calcul nocturne des probes de tous les chantiers actifs (aujourd'hui seulement les Akten ouvertes)"
    },
    "signal_aus": [
@@ -4164,7 +4164,7 @@
      "profil": "qm",
      "ecran": "AkteAnsicht › Audit-Probe",
      "auto": "automatisch",
-     "auto_beleg": "src/modules/projekte/components/AkteAnsicht.jsx:262",
+     "auto_beleg": "src/modules/projekte/components/AkteAnsicht.jsx:263",
      "stufen": {
       "1": "déposer la probe à l'affichage (fait)",
       "2": "signaler la lacune au QM",
@@ -4173,7 +4173,7 @@
       "5": "apprendre les lacunes récurrentes"
      },
      "ausfuehrung": {
-      "1": "src/modules/projekte/components/AkteAnsicht.jsx:262 (automatique, sans niveau)",
+      "1": "src/modules/projekte/components/AkteAnsicht.jsx:263 (automatique, sans niveau)",
       "2": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
       "3": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
       "4": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
@@ -4345,7 +4345,7 @@
  "doutes": [],
  "bugs": [
   {
-   "ort": "src/modules/audit/components/AuditParcours.jsx:702",
+   "ort": "src/modules/audit/components/AuditParcours.jsx:706",
    "quoi": "La Prüfmappe du parcours affirme que Umfang et Lücken ne sont pas remis au Datencenter, alors que l'écran classique (AuditMappe.jsx:279, mappePaket.js) les remet depuis P80/G21 : le parcours n'offre pas ce bouton et dit une chose fausse."
   },
   {
@@ -4391,27 +4391,27 @@
    "raison": "MAGASIN.gleisSetzen (alias)"
   },
   {
-   "ort": "src/modules/audit/components/AuditParcours.jsx:190",
+   "ort": "src/modules/audit/components/AuditParcours.jsx:194",
    "raison": "MAGASIN.anlegen (alias)"
   },
   {
-   "ort": "src/modules/audit/components/AuditParcours.jsx:195",
+   "ort": "src/modules/audit/components/AuditParcours.jsx:199",
    "raison": "MAGASIN.rahmenSetzen (alias)"
   },
   {
-   "ort": "src/modules/audit/components/AuditParcours.jsx:203",
+   "ort": "src/modules/audit/components/AuditParcours.jsx:207",
    "raison": "MAGASIN.umfangSetzen (alias)"
   },
   {
-   "ort": "src/modules/audit/components/AuditParcours.jsx:227",
+   "ort": "src/modules/audit/components/AuditParcours.jsx:231",
    "raison": "REGISTER.korrekturMelden (alias nichtkonformitaetenRepository as REGISTER)"
   },
   {
-   "ort": "src/modules/audit/components/AuditParcours.jsx:233",
+   "ort": "src/modules/audit/components/AuditParcours.jsx:237",
    "raison": "REGISTER.wirksamkeitPruefen (alias)"
   },
   {
-   "ort": "src/modules/audit/components/AuditParcours.jsx:457",
+   "ort": "src/modules/audit/components/AuditParcours.jsx:461",
    "raison": "MAGASIN.befundSetzen (alias)"
   },
   {

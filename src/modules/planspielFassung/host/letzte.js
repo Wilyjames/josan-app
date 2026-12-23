@@ -1,5 +1,5 @@
 // PLANSPIEL-FASSUNG · HÔTE — la dernière lecture, gardée dans la base (direkt/ablage.js, table planspiel_fassung, C2-VITESSE-SERVEUR) : la prochaine
-//  ouverture montre la ville tout de suite, avec l'heure de cette lecture. Seulement pour qui voit les montants : elle les contient.
+//  ouverture montre la ville tout de suite, avec l'heure de cette lecture. Chaque compte du bureau a la sienne : ce que SA page a reçu, donc sans les montants que son profil ne voit pas.
 import { letzteLesung, ablageNeu } from '../direkt/ablage.js'
 import { BLOECKE } from './protokoll.js'
 import { KEIN_RECHT } from '../direkt/nichtGelesen.js'

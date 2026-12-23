@@ -15,7 +15,7 @@ import { describe, it, expect, afterEach, vi } from "vitest";
 import { createElement as h, Fragment } from "react";
 import { renderToStaticMarkup as r } from "react-dom/server";
 import { schalterLeserSetzen } from "../../../../../lib/schalterKarte.js";
-import { V2_MA_OPTIONEN, maOptionenAn } from "../schalter.js";
+import { V2_MA_OPTIONEN, maOptionenAn } from "../schalter.js"; import { automatikHeute } from "../../../../../__tests__/c4-abnahme3-1223/_komplemente.js";
 import { maOptionen, maOptionenDazu, MaOptionenKarte, ANTRAG_TAB, MAO_CSS } from "../MaOptionen.jsx";
 import { V2_ECRAN_TERRAIN } from "../../terrain/schalter.js";
 import { v2TerrainHeld, V2TerrainMa } from "../../terrain/V2TerrainMa.jsx";

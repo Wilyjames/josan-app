@@ -137,7 +137,10 @@ describe("③ clé AUS = l'octet de la prod 437ee538df", () => {
       // C4 23.12 : planspiel:prognose_datiert_1223 (AUS : mitVergleich rend mitIst tel quel)
       .replace('PrognoseBasenKarte from "../../q2rest/PrognoseBasen.jsx";', (x) => x + ' import { datiertAn } from "../../q2rest/prognoseDatiert.js"; import PrognoseDatiertKarte from "../../q2rest/PrognoseDatiertKarte.jsx";')
       .replace(/ {2}const mitVergleich = (.*)\n/, (_x, l) => `  const mitIst = ${l}\n  const mitVergleich = (karte) => (datiertAn() ? <>{mitIst(karte)}<PrognoseDatiertKarte /></> : mitIst(karte));   // C4 23.12 : planspiel:prognose_datiert_1223 — AUS : la ligne d'au-dessus, seule\n`)
-      .replace(b, "<>{karte}<PrognoseIstKarte v={vg} />{prognoseBasenAn() ? <PrognoseBasenKarte v={vg} /> : null}</>");
+      .replace(b, "<>{karte}<PrognoseIstKarte v={vg} />{prognoseBasenAn() ? <PrognoseBasenKarte v={vg} /> : null}</>")
+      // C2-VITESSE 23.12 : le même calcul une seule fois par passage (r repris au lieu d'un second vorausblickRechnen), la semaine lue en mémoire (même liste)
+      .replace("{ const r = vorausblickRechnen(q(), f); if (lebt)", "const r = vorausblickRechnen(q(), f); { if (lebt)").replace("d: vorausblickRechnen(qv, f), ", "d: r, ")
+      .replace("{ weekEinsaetze }]", "{ weekEinsaetzeGemerkt }]").replace('import("../../../../lib/woche.js")]);', 'import("../../../../lib/weekEinsaetzeCache.js")]);').replace("weekEinsaetze(w).length", "weekEinsaetzeGemerkt(w).length");
     const mitR8 = R8.reduce((x, [alt, neu]) => { expect(x.split(alt)).toHaveLength(2); return x.replace(alt, () => neu); }, erwartet);
     expect(aktuell(VORAUS)).toBe(mitR8);
   });

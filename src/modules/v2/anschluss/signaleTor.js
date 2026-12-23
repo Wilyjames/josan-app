@@ -5,7 +5,7 @@
 //  d'hier, à l'octet) et un état réel déposé (concept:v2_echte_daten_1217, relais du Wochenplan) : sans lui, [].
 //  Canal « still » seulement : rien n'est poussé, aucun son, aucune écriture. Ne lève jamais.
 // ============================================================
-import { appStand } from "./appStand.js"; import { unterkunftStornoAn, stornoZeilenFuer } from "../propagation/unterkunftStorno1220.js"; import { stornoRestLesen } from "./unterkunftStornoTor1220.js";   // 12.1 l. 893 (concept:v2_unterkunft_storno_1220) : AUS = rien lu, rien ajouté
+import { signalStand } from "./laufRuhig1223.js";   /* perf:app_tempo_1223 : AUS = appStand */ import { unterkunftStornoAn, stornoZeilenFuer } from "../propagation/unterkunftStorno1220.js"; import { stornoRestLesen } from "./unterkunftStornoTor1220.js";   // 12.1 l. 893 (concept:v2_unterkunft_storno_1220) : AUS = rien lu, rien ajouté
 import { v2SignaleAn, v2SignalZustaendeAn, v2SignaleBuendelnAn } from "./schalter.js";
 import { markenStand } from "./marken.js";   // R4 : les quatre marques (clé AUS : aucune, signaux « neu » comme avant)
 import { v2Signale, meineV2Signale } from "./signale.js";
@@ -27,7 +27,7 @@ let FAKTEN_TOR = null;
 export function v2FaktenTorSetzen(f) { FAKTEN_TOR = typeof f === "function" ? f : null; }
 export function v2FaktenLesen() { try { const r = FAKTEN_TOR ? FAKTEN_TOR() : null; return Array.isArray(r) ? r : null; } catch { return null; } }
 
-export function v2MeineSignale(profil, { an = v2SignaleAn, stand = appStand, jetzt = () => Math.floor(Date.now() / 60000), leser = null, zustaende = v2SignalZustaendeAn, marken = markenStand, glocke = v2Glocke, l1 = l1An, fakten = v2FaktenLesen, kreislauf = v2SignalKreislaufAn, buendeln = v2SignaleBuendelnAn, akte = v2DossierSichtenAn } = {}) {   // L1 : `fakten` = la porte posée par signale1216/anbindung.js (non posée : non lus)
+export function v2MeineSignale(profil, { an = v2SignaleAn, stand = signalStand, jetzt = () => Math.floor(Date.now() / 60000), leser = null, zustaende = v2SignalZustaendeAn, marken = markenStand, glocke = v2Glocke, l1 = l1An, fakten = v2FaktenLesen, kreislauf = v2SignalKreislaufAn, buendeln = v2SignaleBuendelnAn, akte = v2DossierSichtenAn } = {}) {   // L1 : `fakten` = la porte posée par signale1216/anbindung.js (non posée : non lus)
   try {
     if (!an()) return [];
     const s = stand();
