@@ -249,10 +249,11 @@ ${k(".seg2>button.on")}{background:var(--flaeche);color:var(--tinte);box-shadow:
  ${k(".kpi .kv")}{font-size:26px}
  ${k(".kf-item")}{padding:12px 10px 12px 12px}
  ${k(".btn-ghost,.btn-ghost.sm,.btn-prim,.btn-dark,.bst-ok,.bst-nein")}{min-height:44px}
- .sec.rf-komm-best>.sec-h>.sec-act{flex-wrap:wrap}
+ .sec.rf-komm-best>.sec-h>.sec-act{display:flex;flex-wrap:wrap;justify-content:flex-start}
  .rf-komm-df .sec-act>.btn-ghost.sm{min-height:40px}
  .rf-komm-show .chip-pick{min-height:40px}
  .sec.rf-komm-best>.sec-h>.sec-act>button,.rf-komm-wa .wax-dbtns .btn-wa{min-height:44px}
+ .shell .sec.rf-komm-best>.sec-h>.sec-act>button{margin:0}
  .seg.rf-komm-volet>button,${k(".seg2>button")}{min-height:44px}
  .rf-komm-msgs .mz-schlange{border-radius:16px}
  .rf-komm-msgs .mz-filter-chip{min-height:44px}
