@@ -103,7 +103,7 @@ export function regelnVerschieben(gruppe) {
 
 /** C2-TEMPO 1223 : le pont ne change le dessin qu'entre 431 et 440 px. Hors de cette bande, on ne lit pas les 27 000 règles (≈ 100 ms au
  *  téléphone, puis tout le style à refaire) ; la bande atteinte (rotation, fenêtre), `lauf` passe avant l'image. Sans matchMedia : tout de suite. */
-const BAND = `(min-width:431px) and (max-width:${PRO_MAX_BREITE}px)`;
+const BAND = `(min-width:${PRO_MAX_BREITE - 9}px) and (max-width:${PRO_MAX_BREITE}px)`;
 function imBand(win, lauf) {
   let mq = null; try { mq = win && typeof win.matchMedia === "function" ? win.matchMedia(BAND) : null; } catch { mq = null; }
   if (!mq || mq.matches || typeof mq.addEventListener !== "function") return true;
