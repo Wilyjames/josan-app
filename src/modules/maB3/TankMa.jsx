@@ -108,7 +108,7 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
                 {laedt ? "…" : fehlt ? STRICH : n}
               </b>
               <small>
-                {n === 1 ? "Beleg offen" : "Belege offen"}
+                {fehlt || laedt ? "Belege offen" : belegOffenWort(u.fehlt)}
               </small>
               <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="m9 18 6-6-6-6" />
@@ -389,4 +389,4 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
   );
 }
 import { hatTeile } from "../kraftstoff/mehrereBelege.js";   // M9 (01.12) kraftstoff-mehrere-belege (hier : la somme des Teilbelege et leur nombre ; sans Teile, l'écran d'aujourd'hui)
-import { tankSatz } from "../ma-design/infoSatz.js"; import TankPlanVorschlag from "./TankPlanVorschlag.jsx"; import { naechsteFahrtVorschlag } from "../kraftstoff/naechsteFahrt.js"; import { maEinfachAn } from "../maHeute/components/DeinStand.jsx"; import { heuteIso } from "../../lib/dates.js";   // J2 13.12 (Z1) : « Nach deinem Plan »
+import { tankSatz, belegOffenWort } from "../ma-design/infoSatz.js"; import TankPlanVorschlag from "./TankPlanVorschlag.jsx"; import { naechsteFahrtVorschlag } from "../kraftstoff/naechsteFahrt.js"; import { maEinfachAn } from "../maHeute/components/DeinStand.jsx"; import { heuteIso } from "../../lib/dates.js";   // J2 13.12 (Z1) : « Nach deinem Plan »

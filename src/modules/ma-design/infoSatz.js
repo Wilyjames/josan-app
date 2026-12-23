@@ -22,15 +22,15 @@ export const seitWort = (n) => (n == null || n < 0 ? "" : n === 0 ? "heute" : n 
 export function abwesenheitSatz(a, jetzt = new Date()) {
   if (!a) return null;
   const n = tageSeit(a.erstellt || a.ts, jetzt), am = tag(a.entschieden);
-  if (a.status === "rueckfrage") return { text: "Die Disposition hat eine Frage. Erst nach deiner Antwort geht es weiter.", fragen: false };
+  if (a.status === "rueckfrage") return { text: "Es gibt eine Frage an dich. Erst nach deiner Antwort geht es weiter.", fragen: false };
   if (abwesenheitUnentschieden(a.status)) {
     const bis = a.von ? -tageSeit(a.von, jetzt) : null;   // Tage bis zum Beginn
-    const seit = n != null ? `Seit ${seitWort(n)} bei der Disposition.` : "Liegt bei der Disposition.";
+    const seit = n != null ? `Seit ${seitWort(n)} beim Büro.` : "Liegt beim Büro.";
     if (a.typ === "urlaub") {
       const eilt = bis != null && bis >= 0 && bis <= 7;
       return { text: satz(seit, eilt ? `Beginn ${bis === 0 ? "heute" : bis === 1 ? "morgen" : `in ${bis} Tagen`}.` : "", "Ohne Zusage gilt dein Plan."), fragen: eilt || n >= 3 };
     }
-    if (a.typ === "krank") return { text: satz(n != null ? `Gemeldet ${n <= 1 ? seitWort(n) : `vor ${seitWort(n)}`}.` : "Gemeldet.", "Von der Disposition noch nicht bestätigt."), fragen: n >= 1 };
+    if (a.typ === "krank") return { text: satz(n != null ? `Gemeldet ${n <= 1 ? seitWort(n) : `vor ${seitWort(n)}`}.` : "Gemeldet.", "Vom Büro noch nicht bestätigt."), fragen: n >= 1 };
     return { text: satz(seit, "Noch keine Antwort."), fragen: n >= 3 };
   }
   if (a.status === "genehmigt") return am ? { text: `Zugesagt am ${am}.`, fragen: false } : null;
@@ -45,7 +45,7 @@ export function sonstigeSatz(a, { kollege = "", jetzt = new Date() } = {}) {
   const notiz = String(a.bearbeitungNotiz || "").trim(), am = tag(a.entschiedenAm);
   switch (a.status) {
     case "kollege": return satz(`${seit ? seit + "wartet" : "Wartet"} die Anfrage auf ${kollege || "deinen Kollegen"}.`, "Bis dahin bleibt deine Schicht bei dir.");
-    case "beantragt": case "pruefung": return satz(`${seit ? seit + "wartet" : "Wartet"} die Anfrage auf eine Entscheidung.`, t ? "Bis dahin bleibt deine Schicht bei dir." : "");
+    case "beantragt": case "pruefung": return satz(`${seit ? seit + "wartet" : "Wartet"} die Anfrage auf ${t ? "die Einsatzleitung" : "die Geschäftsführung oder die Lohnbuchhaltung"}.`, t ? "Bis dahin bleibt deine Schicht bei dir." : "");
     case "rueckfrage": return satz("Es gibt eine Frage an dich.", notiz ? `„${notiz}“` : "Die Frage ist nicht eingetragen.");
     case "genehmigt": return t ? satz(am ? `Zugesagt am ${am}.` : "Zugesagt.", "Steht noch nicht im Plan. Bis dahin bleibt deine Schicht bei dir.")
       : satz(am ? `Zugesagt am ${am}.` : "Zugesagt.", a.abzugFaellig ? `Wird am ${tag(a.abzugFaellig)} vom Lohn abgezogen.` : "");
@@ -73,6 +73,17 @@ export function tankSatz(a, jetzt = new Date()) {
   if (a.status === "abgeschlossen") return "Erledigt.";
   return "";
 }
+
+/** Kachel « Beleg offen » : seit wann der älteste fehlt. `fehlt` : [{ anfrage }] (tankUebersicht). */
+export function belegOffenWort(fehlt, jetzt = new Date()) {
+  const t = (fehlt || []).map((x) => belegFehltSeitTagen(x.anfrage, jetzt)).filter((x) => x != null), m = t.length ? Math.max(...t) : 0, wort = (fehlt || []).length === 1 ? "Beleg offen" : "Belege offen";
+  return m > 0 ? `${wort}, ${(fehlt || []).length === 1 ? "seit" : "ältester seit"} ${m === 1 ? "1 Tag" : `${m} Tagen`}` : wort;
+}
+
+/** Warum der Betrag aus dem Plan noch nicht dasteht (Wörter : SCHAETZ_WORT, verbrauchSchaetzung.js), und was man trotzdem tun kann. */
+const OHNE_BETRAG = { "nicht berechnet": "die Strecke ist noch nicht bekannt", "Adresse fehlt": "eine Adresse fehlt: deine im Profil oder die der Baustelle",
+  "kein Verbrauch bekannt": "der Verbrauch des Autos ist nicht eingetragen", "Kraftstoffpreis fehlt": "der Kraftstoffpreis ist nicht eingetragen" };
+export const ohneBetragSatz = (grund) => (grund ? `${OHNE_BETRAG[grund] || grund}. Du kannst trotzdem anfragen.` : "Du kannst trotzdem anfragen.");
 
 /** Womit man in welche Abteilung schreibt (Chat) : statt neunmal « Direkt an die Abteilung ». Ids : CHAT_ABTEILUNGEN. */
 const WOFUER = { einsatzleitung: "Fragen zur laufenden Schicht", lohn: "Abrechnung, Stunden, Vorschuss", kraftstoff: "Tanken, Geld, Tankbelege",
