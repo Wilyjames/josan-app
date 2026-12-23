@@ -332,7 +332,8 @@ describe("OF-1 · ⑤ le Postfach : complétude finale = ln_management + auftrag
 
   it("les deux états : « versendet · wartet auf Unterschrift Bauüberwacher » puis « vollständig » (signature dans l'app, ou retour confirmé)", () => {
     const signiert = { ...lnw([sig(BUERO_ZONE_ID, "P-Buero Muster")]).dok, variante: LNW_VARIANTE_INFRAGO_BUERO };
-    const d1 = postfachLesen({ dokumente: [signiert] }).dossiers[0];
+    // P4-LN-AUTO (23.12.2026) : signé par le bureau n'est pas « versendet » ; le mot attend l'envoi réel (détail : ln-buero-postfach-stand-1223).
+    const d1 = postfachLesen({ dokumente: [{ ...signiert, zustand: "gesendet" }] }).dossiers[0];
     expect(d1.bueroStand).toEqual({ code: "buero_wartet_bauueberwacher", text: "versendet · wartet auf Unterschrift Bauüberwacher" });
     expect(d1.lageTeile.map((t) => t.text)).toContain("versendet · wartet auf Unterschrift Bauüberwacher");
     const beide = { ...signiert, unterschriften: [...signiert.unterschriften, sig("auftraggeber", "P-Bauer Max")] };

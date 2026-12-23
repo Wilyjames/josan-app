@@ -78,10 +78,17 @@ describe("P4 · du plan à la facture", () => {
     const kasten = dok.baustelle || dok.baustellen[0];
     expect(kasten).toBe("15.06-21.06.26|0");
 
+    const { postfachLesen } = await import("../../modules/ln/postfach.js");
+    const lage = async () => { const d = postfachLesen({ dokumente: await A.liste(), varianteFuer: () => "infrago_buero" }).dossiers[0]; return [d.bueroStand && d.bueroStand.code, d.aktion.text]; };
+    expect((await lage())[0]).toBeNull();
     const s = await A.unterschreiben(dok.id, G, { zone: "ln_management", bild: STRICH, person: { name: WER, drole: "lnb" }, einsaetze: [], kundenName: "" });
     expect(s.refus).toBeUndefined();
+    // signé par le bureau n'est pas « versendet » : la Lage nomme la Freigabe qui manque
+    expect(await lage()).toEqual(["buero_freigabe_fehlt", expect.stringContaining("Prüfen und freigeben")]);
     expect((await A.freigeben(dok.id, { von: WER, einsaetze: [], empfaenger: [] })).refus).toBeUndefined();
     const frei = await lies();
+    expect((await lage())[0]).toBe("buero_freigegeben");
+    expect((await lage())[1]).not.toContain("freigeben");
     if (process.env.P4_DOK) (await import("node:fs")).writeFileSync(process.env.P4_DOK, JSON.stringify([frei]));
 
     const { abrufVorschlaegeFuerProjekt, abrufAusVorschlag, abrufHinzufuegen } = await import("../../lib/lv/lnAbrufTabelle.js");
