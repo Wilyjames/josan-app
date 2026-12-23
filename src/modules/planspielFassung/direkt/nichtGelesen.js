@@ -28,6 +28,8 @@ export const SAGT = Object.freeze({
   D1: ['Häuser und Dinge der Stadt', 'ganze Stadt'], D2: ['Fälle, Profile, Signale und Abläufe', 'ganze Stadt'],
   Z_kern: ['Welt des Rechenkerns', 'Proben'], Z_vorab: ['Ausgangslage der Probe', 'Proben'], Z_kom: ['Vergleich von Plan und Ergebnis', 'Zwilling'], Z_ged: ['frühere Entscheidungen', 'Gedächtnis'], Z_betr: ['Betriebswerte', 'Zwilling'], Z_bew: ['Führung an der nächsten Schicht', 'Bezugsfall'], Z_einst: ['Regler', 'Einstellungen'], Z_profil: ['Startfall des Profils', 'Profile'], Z_zeit: ['Zeitachse', 'Zeit'],
 })
+/** Les états d'un Teil sans valeur (« gesperrt » : refus du serveur, socle durci de C2-PLAN-QUELLEN). */
+const OFFEN = new Set(['fehler', 'gesperrt', 'ausgelassen'])
 const datum = (ms) => { const { tag, uhr } = berlin(ms), [j, m, t] = tag.split('-'); return `${t}.${m}.${j} ${uhr}` }
 
 /** Après chaque passage : l'heure de la dernière vraie lecture par Teil (« behalten » garde la sienne). */
@@ -42,10 +44,10 @@ export function nichtGelesenListe(bericht, teile, zuletzt = new Map()) {
   const wurzeln = (name, weg = new Set()) => {
     if (weg.has(name)) return []
     weg.add(name); const e = z.get(name); if (!e || e.zustand !== 'ausgelassen') return [name]
-    return [...new Set(((teil.get(name) || {}).braucht || []).flatMap((b) => { const v = von.get(b); if (!v) return [b]; const y = z.get(v); return y && (y.zustand === 'fehler' || y.zustand === 'ausgelassen') ? wurzeln(v, weg) : [] }))]
+    return [...new Set(((teil.get(name) || {}).braucht || []).flatMap((b) => { const v = von.get(b); if (!v) return [b]; const y = z.get(v); return y && OFFEN.has(y.zustand) ? wurzeln(v, weg) : [] }))]
   }
-  const grundVon = (n) => { const e = z.get(n); return e ? nichtLesbar(e.grund) : NICHT_GELESEN }
-  return bericht.filter((e) => e.zustand === 'fehler' || e.zustand === 'ausgelassen').flatMap((e) => {
+  const grundVon = (n) => { const e = z.get(n); return !e ? NICHT_GELESEN : e.zustand === 'gesperrt' ? KEIN_RECHT : nichtLesbar(e.grund) }
+  return bericht.filter((e) => OFFEN.has(e.zustand)).flatMap((e) => {
     const weil = e.zustand === 'ausgelassen' ? wurzeln(e.name) : [], sagt = ((teil.get(e.name) || {}).liefert || []).map((w) => SAGT[w]).filter(Boolean)
     if (!sagt.length && e.zustand === 'ausgelassen') return []
     const was = sagt.length ? [...new Set(sagt.map((x) => x[0]))].join(', ') : e.name, wo = [...new Set(sagt.map((x) => x[1]))].join(', ')

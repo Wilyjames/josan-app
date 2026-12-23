@@ -11,6 +11,7 @@
 //     par le Leitstand pour la Geschäftsführung et l'Administrator. Les mêmes lectures que la Kette der Stunde (stundenKetteLaden.js#wahrLesen).
 //  Une lecture tombée ou refusée : la source manque, le modèle dit « nicht gelesen ». Rien n'est écrit, aucune minuterie.
 // ============================================================
+import { leseFehlerFuer } from "../../../lib/leseFehler.js"; import { INNEN_QUELLEN } from "./plan1222/innen/grund.js";
 import { einsatzModell, NG } from "../lesen/innen/modell1222/einsatzWoche.js";
 import { innenSperren1220 } from "./innenSperrenLesen1220.js";
 import { innenQuellenJe } from "./innenQuellenJe.js";
@@ -77,10 +78,17 @@ async function durchfuehrungLesen(q, rechte) {
   return Array.isArray(v) ? v : null;
 }
 
+/** Une clé du magasin tombée rend une liste VIDE ou la copie de l'appareil (sGet ne jette pas) : la source est alors absente, donc « nicht gelesen »,
+ *  jamais « kein Fahrzeug zugeordnet » ni « keine Fahrgemeinschaft eingetragen ». */
+export function ohneGefallene(domaene, r, fehler = leseFehlerFuer) {
+  const weg = Object.entries(INNEN_QUELLEN[domaene] || {}).filter(([n, q]) => { try { return n in r && q.key.length > 0 && !!fehler(q.key); } catch { return false; } }).map(([n]) => n);
+  return weg.length ? Object.fromEntries(Object.entries(r).filter(([n]) => !weg.includes(n))) : r;
+}
+
 /** Toutes les lectures, puis le modèle. `jeLaden`, `sperrenLaden`, `regeln` : les portes des bancs. null = rien de lisible (la vue d'hier). */
-export async function einsatzModellLesen(basis, { profil = null, heute = null, kw = null, rechte = null, an, jeLaden = innenQuellenJe, sperrenLaden = innenSperren1220, regeln = REGELN, freigabe = freigabeLesen, durchLesen = durchfuehrungLesen, uhr = uhrVon(heute) } = {}) {
+export async function einsatzModellLesen(basis, { profil = null, heute = null, kw = null, rechte = null, an, jeLaden = innenQuellenJe, sperrenLaden = innenSperren1220, regeln = REGELN, freigabe = freigabeLesen, durchLesen = durchfuehrungLesen, uhr = uhrVon(heute), fehler = leseFehlerFuer } = {}) {
   const q = istObj(basis) ? basis : {};
-  const je = async (domaene, ansichten) => { try { const r = await jeLaden(domaene, q, { mod: { ANSICHTEN: ansichten }, rechte, an, profil }); return istObj(r) ? r : {}; } catch { return {}; } };
+  const je = async (domaene, ansichten) => { try { const r = await jeLaden(domaene, q, { mod: { ANSICHTEN: ansichten }, rechte, an, profil }); return istObj(r) ? ohneGefallene(domaene, r, fehler) : {}; } catch { return {}; } };
   const [sp, fu, fg, un, kr, P, FR, durch] = await Promise.all([
     Promise.resolve().then(() => sperrenLaden("wochenplan", q, { an, rechte })).catch(() => q),
     je("fuhrpark", ["fzliste", "fzzuord"]), je("fahrgemeinschaft", ["fahrgemeinschaft"]), je("unterkunft", ["unterkunft"]), je("kraftstoff", ["fuel"]),

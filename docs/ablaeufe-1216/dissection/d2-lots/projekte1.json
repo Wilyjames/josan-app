@@ -112,12 +112,12 @@
    ]
   },
   "src/modules/projekte/components/EinsatzProjektChip.jsx": {
-   "lignes": 29,
+   "lignes": 39,
    "tranches": [
     [
      1,
-     29,
-     "Pastille Projekt·Los du Kasten du Wochenplan (clé projekte:nachtrag_tracker + droit de vue projekte) : navigation seule vers projekte/Nachträge (zuSchirm) ; sous projekte:nachtrag_terrain_1208 monte aussi MehrleistungMelden. Aucune écriture."
+     39,
+     "Pastille Projekt·Los du Kasten du Wochenplan (clé projekte:nachtrag_tracker + droit de vue projekte) : navigation seule vers projekte/Nachträge (zuSchirm) ; sous projekte:nachtrag_terrain_1208 monte aussi MehrleistungMelden. Aucune écriture. · Relu 23.12 (diff depuis 4709fdffb8d) : concept:v2_identitaet_1222 : AN, une Schicht copiée montre son origine (HerkunftKopie) et un projet ambigu ses candidats (ProjektUnklar) ; la pastille d'hier est devenue la fonction Pastille ; AUS : rien d'autre. Lecture seule."
     ]
    ]
   },
@@ -317,12 +317,12 @@
    ]
   },
   "src/modules/projekte/components/ProjektFacette.jsx": {
-   "lignes": 25,
+   "lignes": 28,
    "tranches": [
     [
      1,
-     25,
-     "Facette « Projekt/Los » du Wochenplan (clé projekte:nachtrag_tracker, vue projekte) : pose filters.projekt (état d'écran via setFilters), aucune écriture persistante."
+     28,
+     "Facette « Projekt/Los » du Wochenplan (clé projekte:nachtrag_tracker, vue projekte) : pose filters.projekt (état d'écran via setFilters), aucune écriture persistante. · Relu 23.12 (diff depuis 4709fdffb8d) : identitaetAn : sous le choix du projet, la ligne « nicht zugeordnet » (NichtZugeordnet) ; AUS, le choix seul. Lecture seule."
     ]
    ]
   },
@@ -768,6 +768,96 @@
      1,
      123,
      "Lecture d'une Mengenermittlung xlsx (une feuille = un Los ; méta Vergabe/Maßnahme/Projekt-Nr./Zeitraum/Bestell-Nr. ; colonnes « LN n » → Abrufe ausImport sans Rechnungs-Nr.) ; les contacts ne sont pas lus ; loseZusammenfuehren garde les saisies d'écran (Rechnungs-Nr., Bezahlt am, Menge NT manuelle sous tracker). Pur ; l'écriture est lvImportieren (LvLosePanel:249)."
+    ]
+   ]
+  },
+  "src/modules/projekte/components/HerkunftKopie.jsx": {
+   "lignes": 15,
+   "tranches": [
+    [
+     1,
+     15,
+     "Neu, lu 23.12 : concept:v2_identitaet_1222 : « Kopie von … » (date et Baustelle d'origine), ou « Original nicht gelesen », ou « nicht in den gelesenen Wochen ». Lecture seule."
+    ]
+   ]
+  },
+  "src/modules/projekte/components/NichtZugeordnet.jsx": {
+   "lignes": 11,
+   "tranches": [
+    [
+     1,
+     11,
+     "Neu, lu 23.12 : concept:v2_identitaet_1222 : nombre de Schichten et d'heures de la semaine sans projet certain, et combien sans Uhrzeit ; rien à zéro. Lecture seule."
+    ]
+   ]
+  },
+  "src/modules/projekte/components/ProjektUnklar.jsx": {
+   "lignes": 21,
+   "tranches": [
+    [
+     1,
+     21,
+     "Neu, lu 23.12 : concept:v2_identitaet_1222 : projet ambigu, les candidats (bouton vers la fiche du projet, zuSchirm), ce qui manque, qui tranche (Projektmanager). Navigation seulement, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/projekte/identitaet1222.js": {
+   "lignes": 76,
+   "tranches": [
+    [
+     1,
+     76,
+     "Neu, lu 23.12 : PUR : projektUnklar et projektFuer (deux projets réclament la Schicht : aucun, sauf si sa Projekt-Nr. désigne un seul Los ; AUS : le premier, comme hier), nichtZugeordnet (Schichten et heures ambiguës), herkunftVon (origine d'une copie par sidIndex : gefunden, nicht_gelesen, nicht_gefunden). Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/mzGeteilt1218.js": {
+   "lignes": 36,
+   "tranches": [
+    [
+     1,
+     10,
+     "En-tête VITESSE 4 · V2-MZ, clé perf:mz_schnell_1218 : la lecture tagesbericht_mein_zwilling_lesen partait 2-3 fois (MeinZwilling.jsx, v2/ansicht/mz/host.jsx, planspiel1215/host/quellen.js) ; AN = appel en vol partagé, copie par appelant, rien gardé après la réponse, personne connectée dans la clé ; AUS = appel d'hier. Nachgelesen 19.12."
+    ],
+    [
+     11,
+     20,
+     "Imports schalterAn (lib/schalterKarte.js) et verlaufAkteur (lib/akteurKarte.js) ; MZ_SCHNELL_SCHALTER exporté ; mzSchnellAn try/catch → false (AUS à l'octet) ; Map imFlug personne→promesse ; kopie = structuredClone si objet (sinon la valeur) ; wer = JSON de verlaufAkteur ou « ? ». Aucune écriture serveur, aucune paie."
+    ],
+    [
+     21,
+     36,
+     "mzGeteilt(rufen, an) : AUS → rufen() tel quel ; AN → une promesse par personne, retirée de imFlug dès réponse ou erreur (weg compare la référence), chaque appelant reçoit p.then(kopie) ; _mzGeteiltLeeren pour les bancs. L'erreur se propage à tous les appelants en vol (pas de cache d'échec)."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/v2BueroRelais.js": {
+   "lignes": 20,
+   "tranches": [
+    [
+     1,
+     9,
+     "En-tête RELAIS V2 (A52 (b), AUDIT-11 n°25) hôte hors V2 : Vertretungsplan et Fristen-Woche déjà lus par l'app sont déposés tels quels dans anschluss/appStand.js appStandTeilMelden ; clé concept:v2_buero_listen_1219, AUS/absente/illisible → rien chargé ni déposé ; une réponse { fehler } jamais déposée ; même référence rendue. Import schalterAn. Nachgelesen 19.12."
+    ],
+    [
+     10,
+     20,
+     "SCHALTER = concept:v2_buero_listen_1219 (égal à V2_BUERO_LISTEN, banc) ; an() try/catch → false ; v2BueroRelais(feld)(antwort) : si AN et objet sans fehler, import dynamique de ../v2/anschluss/appStand.js puis appStandTeilMelden({[feld]: antwort}), échec avalé ; rend toujours antwort. Lecture seule, aucune paie."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/zieleQuelle.js": {
+   "lignes": 17,
+   "tranches": [
+    [
+     1,
+     7,
+     "En-tête RACCORD 19.12 · porte des Ziele de « Heute zuerst » (E-1/E-2, concept:v2_audit_10_4_1219) : Tagesbericht ne nomme pas le module des Ziele (Brandmauer ⑨ de ziele-pglite) ; le module qui a le droit de lire les Ziele pose la porte à son chargement ; sans porte → null → « nicht gelesen », jamais un chiffre inventé ; module pur, aucun import."
+    ],
+    [
+     8,
+     17,
+     "let QUELLE = null ; zieleQuellePorteSetzen(fn) pose la source si c'est une fonction, sinon la retire ; zieleQuelleLesen(drole) : porte posée → Promise de QUELLE(drole), sinon Promise.resolve(null) ; zieleQuelleGesetzt() pour les bancs. Aucune écriture, aucune lecture réseau ici."
     ]
    ]
   }

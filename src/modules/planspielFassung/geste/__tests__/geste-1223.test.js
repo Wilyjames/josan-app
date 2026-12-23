@@ -28,7 +28,7 @@ describe("Vertrag", () => {
     expect(ort("21.12-27.12.26|6|4")).toEqual({ weekTag: "21.12-27.12.26", block: 6, tag: 4 }); expect(ort("x|1|7")).toBe(null);
     for (const m of [null, {}, M({ v: 2, schichten: [S()] }), M({ ruf: "" }), M(), M({ schichten: [{ id: "kaputt" }] }), M({ schichten: [S({ personen: [{ name: 5 }] })] }), M({ schichten: Array(61).fill(S()) })]) expect(wahlLesen(m).ok).toBe(false);
     const w = lies(M({ boese: 1, schichten: [S({ extra: { a: 1 }, personen: [{ name: " Berta  Muster ", funktion: "150", lohn: 9 }] })], offen: [{ profil: "lohn", text: "x" }, { profil: "fuhrpark", text: "Reifen" }] }));
-    expect(w.schichten[0].personen).toEqual([{ name: "Berta Muster", id: "", funktion: "150" }]); expect(w.offen).toEqual([{ profil: "fuhrpark", text: "Reifen" }]); expect(JSON.stringify(w)).not.toMatch(/boese|extra|lohn/);
+    expect(w.schichten[0].personen).toEqual([{ name: "Berta Muster", id: "", funktion: "150" }]); expect(w.offen).toEqual([{ profil: "fuhrpark", text: "Reifen", z: "w", hand: true, name: "", titel: "", ids: null, sperrt: false }]); expect(JSON.stringify(w)).not.toMatch(/boese|extra|lohn/);
   });
   it("die Ablage gilt einmal, und nur kurz", () => {
     const m = new Map(), sp = { getItem: (k) => m.get(k) ?? null, removeItem: (k) => m.delete(k) }, leg = (am) => m.set(ABLAGE, JSON.stringify({ am, geste: M({ schichten: [S()] }) }));
@@ -76,7 +76,7 @@ describe("Vom Weg zum Schritt", () => {
   it("bleibt ein Schritt offen, geht der Plan nicht hinaus", async () => {
     const x = welt([{ titel: titel(1), z: { 1: [["Anton Beispiel", "150"]] } }]);
     const r = await uebersetzen(lies(M({ schichten: [S({ personen: [{ name: "Berta Muster", funktion: "150" }, { name: "Carl Probe", funktion: "100" }] })] })), x.p);
-    expect(arten(r)).toEqual(["plan.ersatz"]); expect(r.planOffen).toBe(true); expect(r.selbst).toHaveLength(1);
+    expect(arten(r)).toEqual(["plan.ersatz"]); expect(r.haelt).toEqual(["Carl Probe ist noch nicht eingeplant"]); expect(r.selbst).toHaveLength(1);
   });
   it("wer am selben Tag woanders steht, kommt erst nach seinem Weggang ; ohne Weggang von Hand", async () => {
     const bl = [{ titel: titel(1), z: { 1: [["Anton Beispiel", "150"]] } }, { titel: titel(1, "Brücke"), z: { 1: [["Berta Muster", "150"]] } }], x = welt(bl);
@@ -92,10 +92,45 @@ describe("Vom Weg zum Schritt", () => {
     const r = await los({ name: "Bus B XX-1", fahrer: "Berta Muster" }); expect(r.aktionen[0]).toMatchObject({ art: "fahrzeug.zuordnen", werte: { fahrzeugId: "f1", mitarbeiterId: "m2" }, basis: { maId: "m1" } }); expect(r.aktionen[0].werte).not.toHaveProperty("grund");
     expect((await los({ name: "B-XX 1", fahrer: "Anton Beispiel" })).aktionen).toEqual([]); expect((await los({ name: "Z-9", fahrer: "Berta Muster" })).selbst[0].grund).toContain("nicht im Fuhrpark"); expect((await los({ name: "B-XX 1" })).selbst[0].grund).toContain("keinen Fahrer");
   });
+  it("offene Punkte: jeder wird genannt ; fehlendes Bett oder unmöglicher Weg hält den Plan, « noch zu bestätigen » nicht", async () => {
+    const x = welt([{ titel: titel(1), z: { 1: [["Anton Beispiel", "150"]] } }]), O = (z, mehr) => ({ profil: "unterkunft", name: "Unterkunft", z, titel: "Bett fehlt: 6 Nächte (Berta Muster)", text: "Kein Bett vergeben.", ids: ["KW52|0|1"], ...mehr });
+    const los = (...offen) => uebersetzen(lies(M({ schichten: [S()], offen })), x.p);
+    const f = await los(O("f")); expect(arten(f)).toEqual(["plan.ersatz", "aufgabe.zuweisen"]); expect(f.haelt).toEqual(["Bett fehlt: 6 Nächte (Berta Muster)"]); expect(f.aktionen[1].werte.beschreibung).toContain("Bett fehlt: 6 Nächte");
+    expect(f.punkte.map((q) => q.titel)).toEqual(["Berta Muster hat noch nicht zugesagt", "Bett fehlt: 6 Nächte (Berta Muster)"]);
+    const w = await los(O("w", { profil: "fahrgemeinschaft", name: "Weg", titel: "Fahrzeit nicht gelesen (Berta Muster)" })); expect(arten(w)).toEqual(["plan.ersatz", "plan.senden"]); expect(w.haelt).toEqual([]); expect(w.punkte).toHaveLength(2);   // dit, mais personne n'est chargé
+    const u = await los(O("x", { profil: "fahrgemeinschaft", name: "Weg", titel: "Schicht nicht zu erreichen" })); expect(arten(u)).toEqual(["plan.ersatz"]); expect(u.haelt).toHaveLength(1);
+    expect((await los(O("f", { profil: "material", titel: "Material fehlt" }))).haelt).toEqual([]);   // le matériel ne retient pas l'envoi
+    expect((await los(O("f", { ids: ["KW51|0|1"] }))).haelt).toEqual([]);   // une autre semaine
+    expect((await los({ profil: "unterkunft", text: "Bett klären" })).haelt).toEqual(["Bett klären"]);
+    expect(wahlLesen(M({ schichten: [S()], offen: Array(301).fill(O("w")) })).ok).toBe(false);
+  });
+  it("ein Fahrzeug, das der Fuhrpark ablehnt, hält den Plan ; die Werkstatt wird nur gesagt", async () => {
+    const x = welt([{ titel: titel(1), z: { 1: [["Anton Beispiel", "150"]] } }]), los = async () => uebersetzen(lies(M({ schichten: [S({ fahrzeug: { name: "B-XX 1", fahrer: "Berta Muster" } })] })), x.p);
+    expect(arten(await los())).toEqual(["plan.ersatz", "fahrzeug.zuordnen", "plan.senden"]);
+    const darf = x.p.darf; x.p.darf = (b, d) => b !== "fuhrpark" && darf(b, d); const o = await los(); expect(arten(o)).toEqual(["plan.ersatz", "fahrzeug.zuordnen"]); expect(o.haelt[0]).toContain("kann nicht übergeben werden"); x.p.darf = darf;   // sans le droit « Fuhrpark », le véhicule ne part pas : le plan non plus
+    x.welt.fz[0].tuevBis = "2026-01-01"; const r = await los(); expect(arten(r)).toEqual(["plan.ersatz", "fahrzeug.zuordnen"]); expect(r.haelt[0]).toContain("kann nicht übergeben werden");
+    x.welt.fz[0].tuevBis = ""; x.welt.fz[0].status = "werkstatt"; const y = await los(); expect(arten(y)).toContain("plan.senden");
+    const plan = await handPlan(y.aktionen, { porten: x.p }); expect(plan.schritte.find((q) => q.art === "fahrzeug.zuordnen")).toMatchObject({ stand: "bereit", satz: expect.stringContaining("Achtung: Fahrzeug in der Werkstatt") });
+  });
   it("der Rest wird eine Aufgabe je Profil ; ohne Fenster: nicht gelesen", async () => {
     const x = welt([{ titel: titel(1), z: { 1: [["Berta Muster", "150"]] } }]), r = await uebersetzen(lies(M({ offen: [{ profil: "unterkunft", text: "Bett klären" }, { profil: "unterkunft", text: "Schlüssel" }] })), x.p);
     expect(r.aktionen).toHaveLength(1); expect(r.aktionen[0].werte).toMatchObject({ besitzerRolle: "unterkunft", titel: "Weg A: 2 Punkte klären" });
     x.p.fenster = () => null; expect((await uebersetzen(lies(M({ schichten: [S()] })), x.p)).nichtGelesen).toBeTruthy();
+  });
+});
+
+describe("Vor und nach dem Ja", () => {
+  it("wer diese Schicht schon abgelehnt hat, wird im Satz genannt", async () => {
+    const x = falscheWelt(), alt = x.p.einplanen; x.p.einplanen = async () => ({ ...(await alt()), hatAbgelehnt: async (w, o, name) => (name === "Berta Muster" ? { am: "2026-12-21", grund: "Termin." } : null) });
+    const akt = [{ id: "a", art: "plan.ersatz", werte: { weekTag: "KW52", block: 0, tag: 1, pi: 0, abwesender: "Anton Beispiel", ersatz: "Berta Muster", ersatzMaId: "m2" } }], plan = await handPlan(akt, { porten: x.p });
+    expect(plan.schritte[0].stand).toBe("bereit"); expect(plan.schritte[0].satz).toContain("Berta Muster hat diese Schicht schon abgelehnt (21.12.2026). Grund: Termin.");
+  });
+  it("zweites Senden: zählt, was der Server hat, nicht den alten Bildschirm ; wer wirklich fehlt, bleibt genannt", async () => {
+    const x = falscheWelt(), server = { ...x.fenster.week, frisch: true }, namen = ["Anton Beispiel", "Berta Muster"]; let weg = false; x.p.woche = async () => server;
+    const p0 = await x.p.senden(); let da = []; x.p.senden = async () => ({ ...p0, lage: ({ week }) => ({ zuSenden: weg && week.frisch ? da : namen, einsaetze: [] }), senden: async () => { weg = true; return true; }, melden() {} });
+    const los = async () => { weg = false; return (await handAusfuehren(await handPlan([{ id: "a", art: "plan.senden", werte: { weekTag: "KW52" } }], { porten: x.p }), { ja: true, porten: x.p })).schritte[0]; };
+    expect(await los()).toMatchObject({ stand: "erledigt", grund: "Gesendet an 2 von 2." });
+    da = ["Berta Muster"]; expect((await los()).grund).toBe("Gesendet an 1 von 2. Nicht gesendet an: Berta Muster.");
   });
 });
 

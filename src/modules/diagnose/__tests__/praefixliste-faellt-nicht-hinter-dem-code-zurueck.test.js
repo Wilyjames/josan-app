@@ -293,6 +293,11 @@ const DYNAMISCHE_STELLEN = [
   //  valeur : identifiants, limites et empreintes (merkenAus) — lu, sain.
   "modules/planspiel1215/host/plan1222/ville-fristen/bestand.js  k",
   "modules/planspiel1215/host/planspiel.gen.js  BLICK_SPEICHER",
+  // 23.12.2026 (h96) : AN_MARKE et ABLAGE sont des constantes de geste/vertrag.js et regeln/vertrag.js (« josan-planspiel-geste », « …-geste-an »,
+  //  « josan-planspiel-einstellen-an »), préfixes admis ; valeurs : « 1 », ou les identifiants d'un choix, pris une fois — lu, sain.
+  "modules/planspielFassung/geste/GesteEmpfang.jsx  AN_MARKE",
+  "modules/planspielFassung/geste/vertrag.js  ABLAGE",
+  "modules/planspielFassung/regeln/EinstellenEmpfang.jsx  AN_MARKE",
   "modules/projektierung/faTelefon.js  k",
   // 12.11.2026 (SMART CH3, union smart-f1) : le magasin de l'Auftragsbuch par compte. `getItem/setItem(key)`
   //  transmettent la clé de leur appelant (auftraege.js / aufschub.js : « josan:assistent:auftraege »,

@@ -4,6 +4,7 @@
 // se réveille elle-même sans fin. Ici, sans ces deux gestes :
 //  · leitstandLesen sans le préavis (zwilling_vorwarnung_melden) : `vorwarnungMelden: null`, comme le fait déjà Josan (assistent/wissen) ;
 //  · « Mein Zwilling » par sa lecture pure (zwilling_mein_zwilling_profil_lesen), sans le miroir d'avant (…_spiegeln) : la file telle que l'app l'a laissée.
+import { LEITUNG } from '../rechte.js'
 import { trifft } from '../lauf.js'
 import { torLaden, kurzSpur } from './woche.js'
 const kv = (...k) => k.map((x) => 'app_state#' + (/^(app|plan):/.test(x) ? x : 'state:' + x))
@@ -79,6 +80,8 @@ export const teil = {
     }).filter(Boolean)
     if (!durch && !QSTAND.some((x) => x.quelle === 'leitstand')) QSTAND.push({ quelle: 'durchfuehrung', name: 'Durchführung', zustand: 'nicht_gelesen', grund: 'fehler', gelesenAm: null })
     if (tor.e) QSTAND.push({ quelle: 'bestaetigung', name: 'Bestätigungen der Schichten', zustand: 'nicht_gelesen', grund: 'fehler', gelesenAm: null })
+    // la somme de la paie déposée par Baustelle est à la direction seule (AFFECTATION-1223, COORD2) : aux autres profils, les lecteurs des maisons ne la demandent pas
+    if (!LEITUNG.includes(K.profil) && IQ && typeof IQ === 'object') IQ.ohneLohnSumme = true
     return { Q, ST, I, IQ, QSTAND }
   },
 }
