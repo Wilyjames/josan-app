@@ -34,6 +34,7 @@ nehmen.js
 in-app.js
 nachweis.js
 legende-mehr.js
+josan.js
 teile/c1-haus.js
 teile/c2-malen.js
 teile/c3-bild.js
