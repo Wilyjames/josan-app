@@ -1,4 +1,4 @@
-# bancs qui chargent @electric-sql/pglite (noms seulement) — direct : 576, via une aide : 1203, via un processus ou un import calculé : 36
+# bancs qui chargent @electric-sql/pglite (noms seulement) — direct : 576, via une aide : 1204, via un processus ou un import calculé : 36
 # LIMITE : détection statique ; un chemin calculé à l'exécution (concaténation, boucle, lecture, argument) n'est pas vu — filet : la garde n°46 (refus résolution + lecture)
 ## direct
 src/__tests__/a-mig-1111/schicht-nach-versand-streng-pglite.test.js
@@ -1563,6 +1563,7 @@ src/modules/planspiel1215/gesten/__tests__/gesten-soll-a2-1217-pglite.test.js
 src/modules/planspiel1215/host/plan1222/regler/__tests__/frist-wirkung-1222-pglite.test.js
 src/modules/planspiel1215/host/plan1222/regler/__tests__/serveur-1222-pglite.test.js
 src/modules/planspiel1215/host/plan1222/ville-autopilot/__tests__/aussetzen-pglite.test.js
+src/modules/planspielFassung/direkt/__tests__/buendel-pglite.test.js
 src/modules/planspielFassung/direkt/__tests__/erinnerungen-zurueck-pglite.test.js
 src/modules/planspielFassung/direkt/__tests__/ged-zahlen-pglite.test.js
 src/modules/planspielFassung/direkt/__tests__/kom-pglite.test.js
