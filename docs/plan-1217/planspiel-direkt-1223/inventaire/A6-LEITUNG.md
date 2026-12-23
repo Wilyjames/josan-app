@@ -109,7 +109,9 @@ Lot 12 : tête du LN avec toutes ses Baustellen, clé éteinte (`prets/A6-LOT12-
 
 Lot 14 : remplir et enregistrer (`prets/A6-LOT14-SPEICHERN.md`) ; 4 trouvés, 4 corrigés, 2 transmis.
 
-Total : 81 trouvés, 81 réglés, dont 1 par A5.
+Lot 15 : téléphone, Material, Unterkunft et QM (`prets/A6-LOT15-TELEFON.md`) ; 8 trouvés, 8 corrigés, 1 transmis.
+
+Total : 89 trouvés, 89 réglés, dont 1 par A5.
 
 LN d'octobre qui mélangent deux Baustellen : script de séparation et retour écrits et essayés, remis à COORD2, pas joués (`prets/A6-LN-AKTE-TRENNEN.md`).
 
@@ -123,11 +125,13 @@ LN d'octobre qui mélangent deux Baustellen : script de séparation et retour é
 - **Wochenplan** : une saisie de la semaine tombée sur une panne 5xx se perd au rechargement, même avec `fix:plan_funkloch_1223`.
 - **Disposition** : App.jsx 14400 et 14603 disent « gesendet » avant la réponse du serveur.
 
+- **Fenêtres S** : la Lage du QM dit « Nichtkonformität », l'écran du QM dit « Abweichung ».
+
 ## Pas vérifié
 Team & Rollen avec de vrais comptes : pas de compte réel chez nous.
 
 ## Pas encore regardé
-Vitesse ; téléphone pour Material, Unterkunft et QM ; un vrai téléphone. Kaution, Schlüssel, fichiers joints, Ausgabe de matériel.
+Vitesse ; un vrai téléphone. Kaution, Schlüssel, fichiers joints, Ausgabe de matériel.
 
 
 ## Prüfassistent (ordre COORD4 de 12:05Z) · sha 81b290ef3f8
