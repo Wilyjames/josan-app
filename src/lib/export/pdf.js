@@ -8,7 +8,7 @@
 //  (kein Gewicht im Haupt-Bundle — Anforderung „200 Mitarbeiter,
 //  Cache/Speicher"). Reine I/O-Schicht; der Aufbau ist in dokument.js.
 // ============================================================
-import { FARBEN, FIRMA, LOGO_GOLD, rgb } from "./brand.js"; import { winAnsiSchuetzen } from "./winansi.js";
+import { FARBEN, FIRMA, LOGO_GOLD, rgb } from "./brand.js"; import { winAnsiSchuetzen } from "./winansi.js"; import { tt } from "../../i18n.js";
 
 const M = 40;               // Seitenrand
 const BAND_H = 58;          // Höhe Kopfband
@@ -385,7 +385,7 @@ export async function baueDokument(dok) {
       autoTable(doc, {
         startY: y,
         head: [block.kopf],
-        body: block.zeilen.length ? block.zeilen.map((z) => z.map(betragGanz)) : [block.kopf.map(() => "—")],
+        body: block.zeilen.length ? block.zeilen.map((z) => z.map(betragGanz)) : [[{ content: tt("Keine Einträge"), colSpan: block.kopf.length, styles: { halign: "left" } }]],   // A6 23.12 : « — » partout ne disait pas si la liste est vide ou illisible
         foot: block.summe ? [block.summe.map(betragGanz)] : undefined,
         margin: { left: M, right: M, top: marginTopCont, bottom: FUSS_RES + 6 },
         tableWidth: contentW,

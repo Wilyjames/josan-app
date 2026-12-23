@@ -46,6 +46,18 @@ describe("Premium-Tabelle: der Betrag bleibt auf einer Zeile", () => {
   });
 });
 
+describe("Leere Liste", () => {
+  it("sagt es in Worten", async () => {
+    const s = await seiten(neuesDokument({ titel: "Liste", bloecke: [tabelleBlock({ kopf: ["A", "B", "C"], zeilen: [] })] }));
+    const t = s[0].items.map((i) => i.s); expect(t).toContain("Keine Einträge"); expect(t).not.toContain("—");
+  });
+  it("Verbandbuch: das Datum ist deutsch", async () => {
+    const { verbandbuchPdf } = await import("../../../modules/arbeitsunfall/verbandbuchPdf.js");
+    const d = await verbandbuchPdf([], { jetzt: new Date("2026-12-23T10:00:00Z"), erzeuge: async () => {} });
+    expect(d.meta[0]).toEqual(["Stand", "23.12.2026"]);
+  });
+});
+
 describe("Lohn: die Meldung sagt, was in der Datei steht", () => {
   const w = (n, d) => ({ gefiltert: true, rows: Array(n).fill({}), ohneFreigabe: Array(d).fill("X") });
   it("leer, teilweise, ganz", () => {
