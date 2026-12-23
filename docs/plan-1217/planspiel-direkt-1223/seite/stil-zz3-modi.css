@@ -52,7 +52,7 @@
 #tafelR.modi .gross small{font-size:14px;line-height:21px;letter-spacing:0;margin-top:var(--a1);color:var(--txt2)}
 
 /* 4 · Balken: Name, Spur, Zahl. Die Farbe liegt in der Spur, die Zahl bleibt lesbar */
-#tafelR.modi .balken{display:grid;grid-template-columns:minmax(0,1fr) 84px 74px;gap:var(--a3);align-items:center;padding:0;min-height:36px;font-size:14px;line-height:19px;color:var(--txt2);border-radius:0}
+#tafelR.modi .balken{display:grid;grid-template-columns:minmax(0,1fr) 72px 88px;gap:var(--a3);align-items:center;padding:0;min-height:36px;font-size:14px;line-height:19px;color:var(--txt2);border-radius:0}
 #tafelR.modi .balken i{height:4px;border-radius:2px;background:#ffffff14}
 #tafelR.modi .balken i:before{border-radius:2px}
 #tafelR.modi .balken span:last-child{color:var(--txt);font-weight:600;font-size:14px}
@@ -213,6 +213,7 @@
 #tafelR.modi details.ap-a>summary>*{grid-column:1}#tafelR.modi details.ap-a>summary>.ico{grid-column:2;grid-row:1;width:14px;height:14px;margin-top:3px;color:var(--txt3);transition:transform var(--ruhig)}
 #tafelR.modi details.ap-a[open]>summary>.ico{transform:rotate(90deg)}
 #tafelR.modi details.ap-a>summary b{font-size:14px;line-height:20px;font-weight:500;color:var(--txt)}
+#tafelR.modi details.ap-a>summary small{font-size:12.5px;line-height:18px;color:var(--txt2)}
 #tafelR.modi details.ap-a>summary .chip{color:var(--txt3)}
 #tafelR.modi details.ap-a[open]{background:var(--p3);box-shadow:inset 2px 0 var(--t)}
 #tafelR.modi details.ap-a>div{padding:0 var(--rand) var(--a5)}

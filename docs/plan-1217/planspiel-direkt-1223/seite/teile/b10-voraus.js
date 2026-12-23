@@ -4,7 +4,7 @@
    und „Vorhersage gegen Ist“ (Motor 6). Eine festgehaltene Vorhersage wird nie geändert ; was nie nachgerechnet werden konnte, heißt so, nie 0. */
 function pVoraus() {
   const K = RE.m.kommt.k, t = S.vk ? 1 : 0, GER = DATUM + ', ' + RE.m.kommt.um + ' Uhr';
-  const reiter = `<div class="bahn" role="tablist">${[['Überblick', !t && !S.vm], ['Einzeln', !t && !!S.vm], ['Trifft sie zu?', !!t], ['Kosten', false]].map(([n, an], i) => `<button role="tab" aria-selected="${an}" class="${an ? 'an' : ''}" data-do="vsicht:${i}">${n}</button>`).join('')}</div>`;
+  const reiter = `<div class="bahn vkt" role="tablist">${[['Überblick', !t && !S.vm], ['Einzeln', !t && !!S.vm], ['Trifft sie zu?', !!t], ['Kosten', false]].map(([n, an], i) => `<button role="tab" aria-selected="${an}" class="${an ? 'an' : ''}" data-do="vsicht:${i}">${n}</button>`).join('')}</div>`;
   return t ? vIst(K, reiter) : vKommt(K, reiter, GER);
 }
 /* ---------- VORAUSK: je Zeitraum die Risiken in klaren Sätzen ----------
