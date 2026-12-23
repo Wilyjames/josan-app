@@ -4,6 +4,7 @@
 //  Les gardes restent entières : elles comparent le fichier SANS ces ajouts. Aucune ligne ajoutée (sauf ZwillingModulBand.jsx : son enveloppe, 7 lignes, retirée mot pour mot).
 //  Les autres lots du 22.12 posés sur les mêmes fichiers figés sont nommés ici aussi ; dans App.jsx, « Übernehmen » et le Lesejournal ont leur liste dans ohneReiterEmoji (à composer).
 // ============================================================
+import { ohneA6 } from "../a6-leitung-1223/_komplementeA6.js";
 export const PARCOURS_KOMPLEMENTE = Object.freeze({
   "src/legacy/App.jsx": Object.freeze([
     [" import WirkungAuswahl from \"../modules/zwillingRegler/vorSpeichern/WirkungAuswahl.jsx\"; import { frischDann } from \"../modules/zwillingRegler/vorSpeichern/wirkungAuswahl1222.js\";", ""],
@@ -88,7 +89,7 @@ export const MA_APP = Object.freeze([
 ]);
 /** Le fichier sans les ajouts de ce lot. Un fichier hors de la liste est rendu tel quel. */
 export function vorParcours(pfad, quelle, { p7 = true } = {}) {
-  let s = quelle;
+  let s = ohneA6(pfad, quelle);   // A6-LEITUNG (23.12) : ses corrections d'App.jsx, par sa propre liste fermée
   for (const [neu, alt] of [...(PARCOURS_KOMPLEMENTE[pfad] || []), ...((p7 && P7_KOMPLEMENTE[pfad]) || [])]) {
     const n = s.split(neu).length - 1;
     if (n !== 1) throw new Error(`NON PROUVÉ : ${pfad} : complément trouvé ${n} fois : ${neu.slice(0, 80)}`);

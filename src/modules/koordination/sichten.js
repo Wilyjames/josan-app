@@ -208,9 +208,9 @@ export function radarSicht(profil, welt) {
 //  elles quitteront cette table.
 // ------------------------------------------------------------
 export const DIGEST_AUSSERHALB = Object.freeze([
-  { schluessel: "dokAb", ic: "📄", text: "Dokument(e) laufen ab oder sind abgelaufen", ziel: "dokumente" },
-  { schluessel: "baustellenMinus", ic: "📉", text: "Baustelle(n) im Minus", ziel: "finanzen" },
-  { schluessel: "baustellenOhneErloes", ic: "🧾", text: "Baustelle(n) ohne erfassten Erlös (Rechnung fehlt)", ziel: "finanzen" },
+  { schluessel: "dokAb", ic: "📄", text: "Dokumente laufen ab oder sind abgelaufen", eins: "Dokument läuft ab oder ist abgelaufen", ziel: "dokumente" },
+  { schluessel: "baustellenMinus", ic: "📉", text: "Baustellen im Minus", eins: "Baustelle im Minus", ziel: "finanzen" },
+  { schluessel: "baustellenOhneErloes", ic: "🧾", text: "Baustellen ohne erfassten Erlös (Rechnung fehlt)", eins: "Baustelle ohne erfassten Erlös (Rechnung fehlt)", ziel: "finanzen" },
   { schluessel: "matUeberfaellig", ic: "📦", text: "Material überfällig (Rückgabe einfordern)", ziel: "matverfolgung" },
 ]);
 
@@ -229,7 +229,7 @@ export function digestSicht(profil, welt, ausserhalb = null) {
     // Une ligne hors file ne s'affiche que si son compte a été MESURÉ et qu'il
     // porte quelque chose. `undefined` ne devient pas zéro.
     if (typeof n !== "number" || !Number.isFinite(n) || n <= 0) continue;
-    extra.push({ ...z, n });
+    extra.push({ ...z, text: n === 1 && z.eins ? z.eins : z.text, n });
   }
   if (!fileGelesen(welt)) {
     return { gelesen: false, fakten: [], stumm: [], zuerst: null, ausserhalb: extra };
