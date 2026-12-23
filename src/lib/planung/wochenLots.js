@@ -340,7 +340,7 @@ const effektiv = (z) => clean(z && z.abgerechnet) || clean(z && z.gemeldet);
  *  @returns `{ gemessen, personen:[{ name, von:{bi,d,baustelle}, vorschlaege:[posten…] }] }`
  *           ou `{ gemessen:false, grund }`.
  */
-export function freiGeworden({ week = null, ctxFuer = null, gewichte = null, max = 3 } = {}) {
+export function freiGeworden({ week = null, ctxFuer = null, gewichte = null, max = 3, jeNachRegler = false } = {}) {
   if (!week || !Array.isArray(week.blocks)) return { gemessen: false, grund: "plan_ungelesen" };
   if (typeof ctxFuer !== "function") return { gemessen: false, grund: "kontext_ungelesen" };
   // S077-6 (BUGS-947) — SANS LUNDI, LE CONTEXTE ETAIT INTERROGE SUR UNE DATE
@@ -394,7 +394,7 @@ export function freiGeworden({ week = null, ctxFuer = null, gewichte = null, max
         // ------------------------------------------------------------
         const hinten = new Set((((bf.nachgereiht && bf.nachgereiht.namen) || []))
           .map((n) => clean(n).toLowerCase()).filter(Boolean));
-        const ok = (bf.kandidaten || []).some((n) => clean(n).toLowerCase() === key) && !hinten.has(key);
+        const ok = (bf.kandidaten || []).some((n) => clean(n).toLowerCase() === key) && (jeNachRegler || !hinten.has(key));   // jeNachRegler (clé AN) : la règle du Chef, proposé sauf gesperrt par l'app
         if (ok) vorschlaege.push(p);
         if (vorschlaege.length >= max) break;
       }
