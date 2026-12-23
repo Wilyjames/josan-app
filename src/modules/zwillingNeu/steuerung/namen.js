@@ -19,5 +19,5 @@ export const FOLGE = Object.freeze({
   1: "Er meldet es. Ein Mensch handelt.",
   2: "Er bereitet einen Vorschlag vor. Ein Mensch entscheidet.",
   3: "Er bereitet alles vor und wartet auf dein Ja.",
-  4: "Er handelt allein. Du kannst widersprechen und es zurücknehmen.",
+  4: "Er kündigt es an und handelt 24 Stunden später allein, wenn niemand widerspricht.",
 });
