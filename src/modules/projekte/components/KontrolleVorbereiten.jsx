@@ -58,7 +58,7 @@ import { clean } from "../../../lib/format.js";
 // liste — deux listes auraient divergé au premier correctif.
 import { berlinDatum, DAYS_S } from "../../../lib/dates.js";
 import DokumentAnsicht from "../../dateien/components/DokumentAnsicht.jsx"; import { gabaritFuerDokument } from "../../../lib/dokument/gabarite.js"; import KontrolleErfassung from "./KontrolleErfassung.jsx"; import { erfassungUebernehmen } from "../../../lib/kontrolleErfassung.js";
-import { frage } from "../../../lib/frage.js";
+import { frage } from "../../../lib/frage.js"; import { AKTEN_LESEFEHLER, AKTEN_LAEDT } from "../aktenAbfrage.js";
 import { DROLE_LABEL } from "../../../lib/roles.js"; import { anzeigeTag } from "../../../lib/dates.js";   // n°211
 import {
   kontrolleVorbereiten, kontrollierbareTage, schonVorbereitet, versionsKonflikt,
@@ -91,10 +91,11 @@ export default function KontrolleVorbereiten({
   // lecture n'a pas eu lieu), juge le droit (`darfFreigeben`, domaine
   // « qm_freigabe ») et tient les deux portes ; `freigabeRollen` dit qui peut
   // la donner, tel que la matrice le règle aujourd'hui.
-  freigabeGelesen = true, darfFreigeben = false, freigabeRollen = null,
+  freigabeGelesen: qmGelesen = true, freigabeGefallen = false, akteGelesen = true, akteGefallen = false, darfFreigeben = false, freigabeRollen = null,
   onFreigeben, onFreigabeZurueckziehen,
   onRueckgabe, onZustand, onNeueVersion, onVersion, onSchliessen, toast, onErfassungSpeichern, onFoto, darfErfassen = darfSchreiben, // R34 : la saisie « In der App ausfüllen » (dateien || qm_freigabe)
 }) {
+  const freigabeGelesen = qmGelesen && akteGelesen;   // P1 23.12 : sans le registre des Akten, le bogen partait (et se suivait) sans son Aktennummer
   const [umfang, setUmfang] = useState(UMFANG_SCHICHT);
   const [gewaehlt, setGewaehlt] = useState(
     Number.isInteger(Number(startTag)) && startTag != null ? [Number(startTag)] : []);
@@ -358,7 +359,7 @@ export default function KontrolleVorbereiten({
             <span className={"kvb-wert" + (konflikt.freigegeben ? "" : " offen")} data-testid="kvb-freigabe-stand">
               {/* Wortlaut 270 ④ : le jour ET la main. Pas encore lue n'est pas
                   « offen » (n°450). */}
-              {!freigabeGelesen ? tt("Wird gelesen …")
+              {!qmGelesen ? tt("Wird gelesen …") : freigabeGefallen ? tt("konnte nicht gelesen werden")
                 : konflikt.freigegeben
                   ? [konflikt.freigabe && konflikt.freigabe.am
                     ? berlinDatum(konflikt.freigabe.am) : tt("freigegeben"), freigabeWer].filter(Boolean).join(" · ")
@@ -367,13 +368,14 @@ export default function KontrolleVorbereiten({
           </div>
         </div>
         <p className="kvb-hinweis">
-          {konflikt.freigegeben
+          {freigabeGefallen ? tt("Ob die Vorlage freigegeben ist, konnte nicht gelesen werden. Bis dahin geht nichts offiziell hinaus.")
+            : konflikt.freigegeben
             ? tt("Die Vorlage ist freigegeben. Der Entwurf kann offiziell hinausgehen.")
             : tt("Der Entwurf wird vorbereitet, gedruckt und heruntergeladen — offiziell versendet wird er erst nach Freigabe durch das QM. Die Version wird dabei nicht verändert.")}
         </p>
         {/* ---- Wortlaut 270 ④ : la libération, par ceux que la matrice
                 nomme ; les autres lisent qui peut la donner ---- */}
-        {freigabeGelesen && darfFreigeben && (onFreigeben || onFreigabeZurueckziehen) &&
+        {qmGelesen && !freigabeGefallen && darfFreigeben && (onFreigeben || onFreigabeZurueckziehen) &&
           <div className="kvb-freigabe" data-anker="kontrolle.freigabe">
             {/* 01.10.2026, correction de Proprietaire relayee par la fenetre integratrice :
                 « l'or revient a la liberation, le fond pale au choix d'etendue ».
@@ -397,7 +399,7 @@ export default function KontrolleVorbereiten({
           </div>}
         {/* Lot H3 (kontrolle-vorbereiten-r9, arbitrage de la coordination) : « qui peut libérer »
             ne dépend pas de l'état ; un profil sans droit le lit aussi sur un modèle déjà libéré. */}
-        {freigabeGelesen && !darfFreigeben && Array.isArray(freigabeRollen) && freigabeRollen.length > 0 &&
+        {qmGelesen && !darfFreigeben && Array.isArray(freigabeRollen) && freigabeRollen.length > 0 &&
           <p className="kvb-leer" data-testid="kvb-freigabe-wer">
             {tt("Freigeben können")}: {freigabeRollen.map((r) => tt(DROLE_LABEL[r] || r)).join(", ")}
           </p>}
@@ -496,6 +498,7 @@ export default function KontrolleVorbereiten({
 
       {/* ---- les gestes. Un geste impossible n'est pas grisé : il n'est pas là ---- */}
       <div className="kvb-akt" data-anker="kontrolle.aktionen">
+        {akteGefallen && <p className="kvb-warn" role="alert" data-testid="kvb-akte-gefallen">{tt(AKTEN_LESEFEHLER)}</p>}
         {darfVorbereiten &&
           <button className="btn-prim" type="button" disabled={laeuft || !!vorbereitung.refus || !freigabeGelesen}
             /* 29.09.2026 · C5 — CE BOUTON REFUSAIT SANS DIRE POURQUOI. Le
@@ -508,7 +511,7 @@ export default function KontrolleVorbereiten({
             title={vorbereitung.refus
               ? tt(vorbereitung.refus.text)
               : laeuft ? tt("Wird gerade vorbereitet …")
-                : !freigabeGelesen ? tt("Die QM-Freigabe wird gelesen …") : ""}
+                : !qmGelesen ? tt("Die QM-Freigabe wird gelesen …") : akteGefallen ? tt(AKTEN_LESEFEHLER) : !akteGelesen ? tt(AKTEN_LAEDT) : ""}
             data-anker="kontrolle.vorbereiten" data-testid="kvb-vorbereiten" onClick={vorbereiten}>
             📋 {tt("Kontrollbogen vorbereiten")}
           </button>}

@@ -1,0 +1,27 @@
+// P1 (23.12.2026) — UNE LECTURE TOMBÉE N'EST PAS « RIEN ». `sGet` rend le repli `null` aussi quand la lecture tombe :
+//  l'Akte et la Checkliste disaient alors « Diese Baustelle hat noch keine Akte » et offraient d'en créer une seconde.
+//  Ici : sans aucune valeur (ni serveur, ni dernier état connu), la requête ÉCHOUE — l'écran peut le dire.
+import { sGetStand } from "../../lib/storage.js";
+import { AKTEN_KEY } from "../../lib/akte.js";
+import { leseFehlerFuer } from "../../lib/leseFehler.js";
+import { dokumentAblage, DOKUMENTE_KEY } from "../../lib/dokument/ablage.js";
+
+export const AKTEN_LESEFEHLER = "Die Akten konnten nicht gelesen werden.";
+export const AKTEN_LAEDT = "Die Akten werden noch gelesen.";
+
+/** La valeur du magasin ; `null` = lue et absente ; lève quand la lecture est tombée sans dernier état connu. */
+export async function gelesenOderFehler(schluessel) {
+  const { wert, gefallen } = await sGetStand(schluessel, null);
+  if (wert == null && gefallen) throw new Error("Konnte nicht gelesen werden.");
+  return wert;
+}
+
+/** La requête du registre des Akten, la même pour les trois écrans qui partagent la clé. */
+export const aktenAbfrage = () => ({ queryKey: ["akten", "raw"], queryFn: () => gelesenOderFehler(AKTEN_KEY) });
+
+/** La liste des documents ; vide ET tombée = une erreur, plus « Dieses Dokument gibt es nicht mehr ». */
+export async function dokumenteOderFehler() {
+  const liste = await dokumentAblage.liste();
+  if (!liste.length && leseFehlerFuer(DOKUMENTE_KEY)) throw new Error("Konnte nicht gelesen werden.");
+  return liste;
+}

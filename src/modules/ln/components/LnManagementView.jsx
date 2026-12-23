@@ -77,7 +77,7 @@ import { darfSchreiben, darfBetriebsregeln } from "../../../lib/roles.js";
 // 30.09.2026 · P5 (clause 237) — le registre des dossiers descend jusqu'à
 // l'onglet LNW : deux magasins, une seule couture (`aktenRegisterAus`).
 import { sGet } from "../../../lib/storage.js";
-import { AKTEN_KEY, aktenRegisterAus } from "../../../lib/akte.js";
+import { aktenRegisterAus } from "../../../lib/akte.js"; import { aktenAbfrage } from "../../projekte/aktenAbfrage.js";
 import { DOKUMENTATIONEN_KEY } from "../../dokumentation/archiv.js"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx"; import { LN_KEY } from "../repository.js";   // T28 (12.11) : la panne n'est pas « rien »
 import { projekteRepository } from "../../projekte/repository.js"; import KpiKachel from "../../../components/KpiKachel.jsx"; import LnPlanLuecken from "./LnPlanLuecken.jsx";   // K3-LN-MITTEL (Audit 12-4, 12-7)
 // 516 : la carte du Kasten ouvre le Leistungsnachweis dérivé par la porte
@@ -271,7 +271,7 @@ export default function LnManagementView(props) {
   // pas qu'il n'y a pas de dossier.
   const lnDossiers = useLnDossiers(data && data.weeks);
   const zurueck = lnDossiers.lesung ? zurueckgemeldetOffen(lnDossiers.lesung.dossiers) : null;
-  const aktenQ = useQuery({ queryKey: ["akten", "raw"], queryFn: () => sGet(AKTEN_KEY, null) });
+  const aktenQ = useQuery(aktenAbfrage());
   const diensteQ = useQuery({ queryKey: ["akten", "zaehler"], queryFn: () => sGet(DOKUMENTATIONEN_KEY, null) });
   const projekteQ = useQuery({ queryKey: ["projekte"], queryFn: () => projekteRepository.liste() });
   const [schreibTxt, setSchreibTxt] = useState("");

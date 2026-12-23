@@ -42,10 +42,10 @@ import { dateLabel, revDate, isoDay } from "../../../lib/dates.js";
 // qui exporte à la fois un composant et une fonction perd le rechargement à
 // chaud (le lint de la maison le refuse).
 import { gruppeAusBaustelleKey } from "../../phasec/gruppe.js";
-import { projekteRepository } from "../repository.js";
+import { projekteRepository } from "../repository.js"; import { aktenAbfrage, AKTEN_LESEFEHLER } from "../aktenAbfrage.js";
 import { baustelleAusKey } from "../../dateien/logic.js";
 import {
-  aktenRegisterAus, AKTEN_KEY, AKTE_UNBEKANNT,
+  aktenRegisterAus, AKTE_UNBEKANNT,
 } from "../../../lib/akte.js";
 import { postfachDerGruppe, checklisteAbgleich, ABGLEICH, CHECKLISTE_VORLAGE } from "../../../lib/checkliste.js";
 import { KONTROLLE_VORLAGE_ID } from "../../../lib/kontrolle.js";
@@ -140,12 +140,12 @@ function Wert({ wert }) {
  *  vise (clause 232). Il est OBLIGATOIRE ici — une section sans ancre
  *  serait une zone que personne ne peut nommer, et le banc
  *  `p2.phasec-anker` le dirait. */
-function Liste({ anker, titel, eintraege, leerText, children }) {
+function Liste({ anker, titel, eintraege, leerText, gefallen = false, children }) {
   return (
     <section className="akt-sek" data-anker={anker}>
       <h4 className="akt-h4">{titel}</h4>
       {eintraege === null
-        ? <div className="akt-hinweis">{tt("Wird geladen — noch nichts gelesen.")}</div>
+        ? <div className={"akt-hinweis" + (gefallen ? " akt-warn" : "")}>{gefallen ? tt("Konnte nicht gelesen werden.") : tt("Wird geladen — noch nichts gelesen.")}</div>
         : eintraege.length === 0
           ? <div className="akt-hinweis">{leerText}</div>
           : children}
@@ -187,7 +187,7 @@ export default function AkteAnsicht({
 
   // Le registre des dossiers. `state:akten` ne porte que les ENTRÉES ; le
   // compteur vit ailleurs, et `aktenRegisterAus` les recoud.
-  const aktenQ = useQuery({ queryKey: ["akten", "raw"], queryFn: () => sGet(AKTEN_KEY, null) });
+  const aktenQ = useQuery(aktenAbfrage());
   const dokQ = useQuery(dokumenteListeAbfrage());   // K3-SCHALTER-D2 : têtes sous tables (listenLeser.js)
   const zaehlerQ = useQuery({ queryKey: ["akten", "zaehler"], queryFn: () => sGet(DOKUMENTATIONEN_KEY, null) });
 
@@ -268,7 +268,7 @@ export default function AkteAnsicht({
   // brouillon posé avant que le dossier n'ait son numéro porte la clé du
   // Kasten, un document du dossier porte le numéro d'AKTE. Les deux se
   // lisent ici, dédupliqués sur l'id — jamais comptés deux fois.
-  const nummer = abgleich && abgleich.akte ? abgleich.akte.nummer : "";
+  const nummer = abgleich && abgleich.akte ? abgleich.akte.nummer : ""; const aktenFehlt = register === null && !!aktenQ.isError, dokFehlt = dokQ.data === undefined && !!dokQ.isError;
   const kastenKeys = useMemo(
     () => new Set(((bund && bund.kaesten) || []).map((k) => k.key).filter(Boolean)),
     [bund]);
@@ -319,8 +319,8 @@ export default function AkteAnsicht({
     // Les documents manquent ⇒ on ne conclut rien (null = la liste se tait
     // et dit qu'elle charge), exactement comme `kontrollen` et `checklisten`
     // quinze lignes plus haut.
-    return dokumente === null ? null : out;
-  }, [abgleich, dokumente]);
+    return dokumente === null || register === null ? null : out;   // P1 23.12 : « Nichts offen » se disait aussi sur un registre des Akten jamais lu
+  }, [abgleich, dokumente, register]);
 
   const oeffne = (schirm, extra = {}) => {
     setFehler("");
@@ -567,7 +567,7 @@ export default function AkteAnsicht({
           {/* 01.10.2026 · Wortlaut 311 : l'inconnu du titre porte le mot de
               l'inconnu (ambre, italique), pas la chasse fixe d'un numéro : « Akte
               zu  ergänzen » se lisait comme un numéro de dossier. */}
-          <h3>{tt("Akte")} <span className={"akt-nr" + (nummer ? "" : " akt-offen")}>{nummer || tt(OFFEN)}</span></h3>
+          <h3>{tt("Akte")} <span className={"akt-nr" + (nummer ? "" : " akt-offen")}>{nummer || tt(aktenFehlt ? "nicht gelesen" : OFFEN)}</span></h3>
           <div className="akt-kopf-sub">{clean(kasten.title)}{kasten.kunde ? ` · ${clean(kasten.kunde)}` : ""}</div>
         </div>
         {onSchliessen && (
@@ -582,7 +582,7 @@ export default function AkteAnsicht({
       <section className="akt-sek" data-anker="akte.identitaet">
         <h4 className="akt-h4">{tt("Nummer, Zeitraum und Wochen")}</h4>
         <dl className="akt-gitter">
-          <div className="akt-paar"><dt>{tt("Aktennummer")}</dt><dd><Wert wert={nummer} /></dd></div>
+          <div className="akt-paar"><dt>{tt("Aktennummer")}</dt><dd>{aktenFehlt ? <span className="akt-offen">{tt("nicht gelesen")}</span> : <Wert wert={nummer} />}</dd></div>
           <div className="akt-paar"><dt>{tt("Auftraggeber")}</dt><dd><Wert wert={kasten.kunde} /></dd></div>
           <div className="akt-paar">
             <dt>{tt("Zeitraum")}</dt>
@@ -634,7 +634,7 @@ export default function AkteAnsicht({
       <Liste
         anker="akte.dokumente"
         titel={tt("Dokumente und Versionen")}
-        eintraege={dokumente}
+        eintraege={dokumente} gefallen={dokFehlt}
         leerText={tt("Noch kein Dokument in dieser Akte.")}
       > <div className="aufg-filter" role="group" aria-label={tt("Dokumente ordnen")} data-ordnung="akte-dokumente" style={{ display: "flex", flexWrap: "wrap", gap: "var(--sp-2)", alignItems: "center", margin: "0 0 var(--sp-2)" }}> {AKTE_ORDNUNG.map((o) => <button key={o.id} type="button" data-anker="akte.dokumente-ordnen" data-wert={o.id} className={"chip-pick" + (dokOrdnung === o.id ? " on" : "")} aria-pressed={dokOrdnung === o.id} onClick={() => setDokOrdnung(o.id)}>{tt(o.label)}</button>)} </div> {(akteDokumenteOrdnen(dokumente, dokOrdnung) || []).map((g) => (<div key={g.schluessel} data-ordnung="akte-gruppe" data-gruppe={g.schluessel}> {g.label ? <div className="lnp-g-kopf" style={{ justifyContent: "space-between", margin: "var(--sp-2) 0 var(--sp-1)" }}><h5>{tt(g.label)}</h5><span className="lnp-zahl"><b>{g.anzahl}</b>{g.anzahl === 1 ? tt("Dokument") : tt("Dokumente")}</span></div> : null}
         <ul className="akt-dok">
@@ -660,7 +660,7 @@ export default function AkteAnsicht({
       <Liste
         anker="akte.kontrollen"
         titel={tt("Kontrollen")}
-        eintraege={kontrollen}
+        eintraege={kontrollen} gefallen={dokFehlt}
         leerText={tt("Noch keine Baustellenkontrolle vorbereitet.")}
       >
         <ul className="akt-liste">
@@ -721,7 +721,7 @@ export default function AkteAnsicht({
       <Liste
         anker="akte.entscheidungen"
         titel={tt("Offene Entscheidungen")}
-        eintraege={entscheidungen}
+        eintraege={entscheidungen} gefallen={dokFehlt || aktenFehlt}
         leerText={tt("Nichts offen — nichts, was jemand entscheiden müsste.")}
       >
         <ul className="akt-liste">
@@ -948,6 +948,7 @@ export default function AkteAnsicht({
       {dokQ.isError && (
         <div className="akt-fehler" role="alert">{tt("Die Dokumente konnten nicht gelesen werden.")}</div>
       )}
+      {aktenFehlt && <div className="akt-fehler" role="alert" data-anker="akte.akten-fehler">{tt(AKTEN_LESEFEHLER)}</div>}
     </section>
   );
 }

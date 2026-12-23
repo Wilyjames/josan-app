@@ -81,7 +81,7 @@ import {
 } from "../../../lib/checkliste.js";
 import { zeitraumWaehlen, zeitraumTage, zeitraumKennung } from "../../../lib/dokument/zeitraumKette.js";
 import DatumFeld from "../../../components/DatumFeld.jsx";
-import { OK_OHNE_AKTE } from "../punktFolge.js";
+import { OK_OHNE_AKTE } from "../punktFolge.js"; import { AKTEN_LESEFEHLER, AKTEN_LAEDT } from "../aktenAbfrage.js";
 // La borne du téléphone est celle de la maison (430 px, charte 4B point 3) et
 // elle n'a qu'un seul fabricant — celui que `SchichtDetail` emploie déjà. Une
 // seconde définition divergerait au premier réglage.
@@ -274,7 +274,7 @@ function OkKasten({ nr, schluessel, ok = null }) {
   if (!ok.akteDa) {
     return (
       <span className="ckl-box" role="img" aria-disabled="true"
-        aria-label={tt("Nicht geprüft") + " · " + nr + " — " + tt(OK_OHNE_AKTE)} title={tt(OK_OHNE_AKTE)} />
+        aria-label={tt("Nicht geprüft") + " · " + nr + " — " + tt(ok.ohneAkteWort || OK_OHNE_AKTE)} title={tt(ok.ohneAkteWort || OK_OHNE_AKTE)} />
     );
   }
   return (
@@ -349,7 +349,7 @@ function Kontrolltabelle({ titel, zeilen, wertLabel, mitSollIst = false, leer = 
 }
 
 export default function Checkliste({
-  weeks = [], gruppe = null, aktenRegister = null, projekte = null,
+  weeks = [], gruppe = null, aktenRegister = null, aktenGefallen = false, projekte = null,
   quellen = null, dokumente = null, darfSchreiben = false, pruefungen = null, material = null,
   ketten = null, darfZeitraum = false, onZeitraum,
   onAkteAnlegen, onAkteWaehlen, onEntwurfSpeichern, onDokumentOeffnen, onSchliessen, onPunktGeprueft,
@@ -398,7 +398,9 @@ export default function Checkliste({
   // une seconde définition divergerait au premier réglage, et c'est une seule
   // autorité qui décide ici qui peut cocher.
   const akteDa = !!(abgleich.akte && abgleich.akte.nummer);   // R35 C2 : sans Akte, aucune coche ne s'enregistre
-  const okSpalte = { pruefungen, darfSchreiben, onPunktGeprueft, geste, akteDa };
+  const registerDa = aktenRegister != null;   // P1 23.12 : un registre pas lu (ou tombé) n'est pas « keine Akte »
+  const ohneAkteWort = registerDa ? OK_OHNE_AKTE : aktenGefallen ? AKTEN_LESEFEHLER : AKTEN_LAEDT;
+  const okSpalte = { pruefungen, darfSchreiben, onPunktGeprueft, geste, akteDa, ohneAkteWort };
 
   return (
     <section className="ckl" aria-label={tt("Baustellen-Checkliste")} data-anker="checkliste.schirm">
@@ -426,8 +428,8 @@ export default function Checkliste({
       {/* ---------------- UN SEUL DOSSIER, ET SON RAPPROCHEMENT ---------------- */}
       <div className="ckl-sek" data-anker="checkliste.abgleich">
         <div className="ckl-zeile">
-          <span className={"wchip " + (ABGLEICH_CHIP[abgleich.stand] || "slate")}>
-            {tt(ABGLEICH_TEXT[abgleich.stand] || abgleich.stand)}
+          <span className={"wchip " + (registerDa ? ABGLEICH_CHIP[abgleich.stand] || "slate" : aktenGefallen ? "red" : "slate")}>
+            {tt(registerDa ? ABGLEICH_TEXT[abgleich.stand] || abgleich.stand : aktenGefallen ? AKTEN_LESEFEHLER : AKTEN_LAEDT)}
           </span>
           {abgleich.akte && <span className="ckl-akte">{abgleich.akte.nummer}</span>}
           {/* R35 : la Projekt-Nr de la Baustelle (Akte, puis plan) ; un vrai projet passe devant. */}
@@ -460,7 +462,7 @@ export default function Checkliste({
             <div className="ckl-nummern">{abgleich.nummern.join(" · ")}</div>
           </div>
         )}
-        {abgleich.stand === ABGLEICH.OHNE_AKTE && darfSchreiben && onAkteAnlegen && (
+        {registerDa && abgleich.stand === ABGLEICH.OHNE_AKTE && darfSchreiben && onAkteAnlegen && (
           <button className="ckl-akt-btn" type="button" data-anker="checkliste.akte-anlegen"
             title={tt("Akte anlegen und Entwurf erzeugen")}
             onClick={() => geste(() => onAkteAnlegen(gruppe))}>
@@ -469,7 +471,7 @@ export default function Checkliste({
         )}
         {!akteDa && darfSchreiben && onPunktGeprueft && (
           <div className="ckl-hinweis ckl-warn" role="note" data-anker="checkliste.ok-ohne-akte">
-            {tt(OK_OHNE_AKTE)}
+            {tt(ohneAkteWort)}
           </div>
         )}
 
