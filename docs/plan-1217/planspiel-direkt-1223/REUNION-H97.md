@@ -133,3 +133,6 @@ EN COURS · `reprise/c2-h97-tete-1223` @ **861c6f03573a8916efbdd8f2d40e9e8a7b593
 - A2 lots 6 à 12 (26edf5c1cde) : prêts, mais bâtis sur `c4/app-entiere-tete-1223`, que COORD4 dit « pas prêt, ne pas poser ». Ils viendront avec elle.
 - `c4/app-notify-einmal-k5-1223` 7b0672105e2 et `c4/fix-plan-gesendet-1223` 05af9a62c4f : verdict de RECETTE attendu.
 - CSS-BUERO lots 8 à 10 (9103a12b2cd) : arrivés après le départ de la suite, prochaine réunion.
+
+## 14:10, C2-BAUSTELLE-GANZ
+- **Lot 1 : `c2/baustelle-ganz-1223` @ fea36cce364 (PRÊT)**, base c0a636e28fb. Rechnung et LN : une Rechnung ne bloque plus sur les jours sans LN, vrai montant, bonne Baustelle. Aucune clé, aucune migration. Tests : bancs du module LN et voisins verts en UTC, les bancs touchés aussi à Berlin ; prouvé à l'écran. App.jsx non touché.

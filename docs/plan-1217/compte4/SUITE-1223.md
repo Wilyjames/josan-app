@@ -46,7 +46,7 @@ Valent les ordres du Chef, rien de plus : aucune règle inventée. Les questions
 | Lectures lentes et tombées : chaque écran avec le serveur coupé, « nicht gelesen » jamais montré comme 0 | MA-3 (compte 4), 12:56 UTC |
 | Droits : 16 profils × tous les écrans, aucun bouton vers une porte fermée, aucun 403 en console | C2-ROLLEN16 (compte 2, 13:17) |
 | Textes : mots techniques, français ou anglais restés dans l'app, umlauts, dates et nombres allemands | S2-HANDELN (compte 4), 14:10 |
-| Clavier et lecteur d'écran au bureau : Tab, Esc, focus, noms des boutons | |
-| Deux personnes modifient la même chose en même temps : plan, Antrag, LN, Fahrzeug | |
+| Clavier et lecteur d'écran au bureau : Tab, Esc, focus, noms des boutons | Z0-SOCLE (compte 4), 13:05 UTC |
+| Deux personnes modifient la même chose en même temps : plan, Antrag, LN, Fahrzeug | MA-TELEFON (compte 4), 13:08 UTC |
 | Impressions et PDF : chaque document à l'impression A4, longues listes, pages coupées | |
 | Changement d'année : KW 53, 31.12. et 01.01., Schicht de nuit, Urlaub reporté, clôture de décembre | C2-JAHRESWECHSEL (compte 2, 13:17) |
