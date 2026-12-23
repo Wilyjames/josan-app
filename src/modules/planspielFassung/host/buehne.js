@@ -11,6 +11,7 @@ import { stueckeFuellen } from './stuecke.js'
 import { WIEDER, WIRD } from '../direkt/oeffnen.js'
 import { aufAltePlaetze } from './plaetze.js'
 import { entpacken } from './letzte.js'
+import { textVon } from './texte.js'
 import { fuerProfil, siehtBetraege } from '../direkt/ohneBetraege.js'
 import { ichVonSeite } from '../direkt/ich.js'
 import { dranSeite } from '../direkt/dranSeite.js'
@@ -80,11 +81,11 @@ export function buehneNeu({ antrieb, horcher, letzte: ablage = null, ursprung, w
       if (p.gelesen == null || startFehlt(p.werte).length) { console.warn(`[planspiel-fassung] die Stadt braucht noch: ${startFehlt(p.werte).join(', ')} · ${(p.nichtGelesen || []).map((x) => x.was + (x.grund ? ` (${x.grund})` : '')).join(' · ')}`); if (jetzt) senden(jetzt = { ...jetzt, nichtGelesen: p.nichtGelesen }); return }
       // le moteur attendait (halten.js) et redit ce que cette session a déjà rangé : rien à refaire
       if (!p.erst && SITZUNG && SITZUNG.von === p && SITZUNG.wer === werIch()) { recht = SITZUNG.wer; dran = SITZUNG.dran || dran; jetzt = SITZUNG.stand; misch = null; return senden(jetzt) }
-      const b = fuerProfil(bloeckeVon(p.werte), ich.k), { geld, tank } = b.d3.profil.ich; if (!p.werte.has('Z_profil')) delete b.d3.profil   // le filtre pose toujours `profil` : pas lu, il doit rester absent, donc nommé
+      const b = fuerProfil(bloeckeVon(p.werte, !!p.werte.roh && siehtBetraege(ich.k)), ich.k), { geld, tank } = b.d3.profil.ich; if (!p.werte.has('Z_profil')) delete b.d3.profil   // le filtre pose toujours `profil` : pas lu, il doit rester absent, donc nommé
       const w = werIch(), { d3, ng, rang } = stueckeFuellen({ d1: b.d1, d3: b.d3, ng: p.nichtGelesen, alt: w === recht ? jetzt || letzte : null }); recht = w   // ein anderes Recht seit der letzten Lesung: kein altes Stück
       const ent = p.werte.get('ENTSCHIEDEN')
       b.d3 = { ...d3, ...(ent ? { entschieden: fuerProfil({ d1: null, d2: null, d3: { entschieden: ent } }, ich.k).d3.entschieden } : {}), profil: { ...d3.profil, ich: { ...ich, geld, tank } } }   // le profil connecté vient d'ici, jamais d'une lecture : sans lui la page ouvrirait toutes les vues (seite/wer.js)
-      jetzt = { quelle: 'direkt', gelesen: p.gelesen, nichtGelesen: ng, lesung: p.lesung, rang, ...(p.erst ? { erst: true } : {}) }; misch = null; for (const k of BLOECKE) jetzt[k] = JSON.stringify(b[k])
+      jetzt = { quelle: 'direkt', gelesen: p.gelesen, nichtGelesen: ng, lesung: p.lesung, rang, ...(p.erst ? { erst: true } : {}) }; misch = null; for (const k of BLOECKE) jetzt[k] = textVon(b[k])
       if (w && !p.erst) SITZUNG = { wer: w, stand: jetzt, von: p, dran }
       if (bild.phase === 'fehler' && bild.grund === 'daten') setz({ phase: da ? 'seite' : 'laden', grund: null })
       senden(jetzt); if (ablage && !p.erst && siehtBetraege(ich.k)) ablage.ablegen(jetzt).catch(() => {})

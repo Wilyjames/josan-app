@@ -15,6 +15,7 @@ import { antriebNeu } from '../../host/antrieb.js'
 import { queryClient } from '../../../../data/queryClient.js'
 import { leihen, rechteGeliehen } from '../../host/leihe.js'
 import { BRAUCHT } from '../../host/protokoll.js'
+import { packe } from '../../host/texte.js'
 import { lebtNeu } from '../../host/lebt.js'
 import { ALLES } from '../../host/horchen.js'
 import { fensterNurLesend } from '../leseFenster.js'
@@ -36,8 +37,8 @@ export async function motorStarten({ profil, karte, akteur, geliehen, rechte: sc
   // les droits des profils : prêtés par l'app au départ, sinon lus ici ; relus à chaque réveil complet et quand ils changent. Pas lus : les Teile le disent, comme à l'écran
   const rechte = () => rechteLaden(supabase).catch((e) => console.warn('[planspiel-fassung] Worker: Rechte nicht gelesen', e)); let rechteDa = rechteGeliehen(schonGelesen) ? null : rechte()
   const schicken = (x) => { try { senden(x) } catch { senden(klar(x)) } }, ruf = (name) => (x) => schicken({ art: 'ruf', name, x })
-  let gerufen = 0; const da = new Map()   // nom → la dernière valeur envoyée : une valeur inchangée ne traverse pas deux fois
-  const gib = (p) => { const neu = []; for (const [n, w] of p.werte) if (BRAUCHT(n) && (!da.has(n) || da.get(n) !== w)) { da.set(n, w); neu.push([n, w]) } schicken({ art: 'gib', neu, p: { ...p, werte: null } }) }
+  let gerufen = 0; const da = new Map()   // nom → la dernière valeur envoyée et son texte : une valeur inchangée ne traverse pas deux fois
+  const gib = (p) => { const neu = []; for (const [n, w] of p.werte) if (BRAUCHT(n)) { const v = da.get(n); if (v && v.w === w) continue; const x = packe(n, w); da.set(n, { w, t: x.t }); if (!v || v.t !== x.t) neu.push(x) } schicken({ art: 'gib', neu, p: { ...p, werte: null } }) }
   const A = antriebNeu({
     teile: alleTeile, leseFehler: { liste: leseFehlerListe, auf: aufLeseFehler }, lebt: lebtNeu(supabase), inZweiZeiten: () => fragen('inZweiZeiten'),
     // ce que l'app garde 15 s est effacé chez elle par la sonnette ; ici, avant chaque passage

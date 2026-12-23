@@ -8,6 +8,7 @@
 //  Un Worker qui ne démarre pas (vieux navigateur, fichier absent, erreur) : le même moteur sur le fil de l'écran, et la console le dit.
 // ============================================================
 import { ohneErneuern } from '../direkt/arbeiter/zugang.js'
+import { Werte, auspacke } from './texte.js'
 
 /** Au plus ce temps pour dire « bereit » (chargement compris) ; ensuite, le fil de l'écran. */
 export const ANLAUF_MS = 25000
@@ -26,7 +27,7 @@ const fabrik = () => new Worker(new URL('../direkt/arbeiter/motor.worker.js', im
  */
 export function antriebImArbeiter(o, { profil, sitzung, aufSitzung = () => () => {}, karte = () => ({}), akteur = () => null, leihe = () => null, rechte = () => null, huelle = null, hier, neu = fabrik, planen = (f, ms) => setTimeout(f, ms), abbrechen = (t) => clearTimeout(t) }) {
   let lebt = true, W = null, E = null, frist = null, bereit = false, ab = null, karteText = '', stand = null, tab = null
-  const werte = new Map(), wach = []   // wach : les réveils d'avant « bereit », rejoués si le moteur doit tourner ici
+  const werte = new Werte(), wach = []   // wach : les réveils d'avant « bereit », rejoués si le moteur doit tourner ici
   const schick = (x) => { if (W) W.postMessage(x) }, karteNeu = () => { const k = karte() || {}, t = JSON.stringify(k); if (t === karteText) return null; karteText = t; return k }
   const geliehen = () => { try { return leihe() } catch (e) { console.error(e); return null } }
   const weg = () => { if (frist !== null) abbrechen(frist); frist = null; if (ab) ab(); ab = null; if (W) { W.onmessage = W.onerror = W.onmessageerror = null; W.terminate(); W = null } }
@@ -38,7 +39,7 @@ export function antriebImArbeiter(o, { profil, sitzung, aufSitzung = () => () =>
   const antworten = { inZweiZeiten: async () => (o.inZweiZeiten ? o.inZweiZeiten() : false), sitzung: async () => ohneErneuern(await sitzung()) }
   const hoeren = (e) => {
     const d = e.data || {}; if (!lebt || !W) return
-    if (d.art === 'gib') { for (const [n, w] of d.neu) werte.set(n, w); const p = { ...d.p, werte }; if (!p.erst) stand = p; return ruf('gib', p) }
+    if (d.art === 'gib') { for (const x of d.neu) werte.set(x.n, auspacke(x)); const p = { ...d.p, werte }; if (!p.erst) stand = p; return ruf('gib', p) }
     if (d.art === 'ruf') return ruf(d.name, d.x)
     if (d.art === 'fortschritt') { try { o.fortschritt && o.fortschritt(d.n, d.von) } catch (f) { console.error(f) } return }
     if (d.art === 'mess') { try { performance.measure(d.name, { start: Math.max(0, d.start - performance.timeOrigin), end: Math.max(0, d.ende - performance.timeOrigin) }) } catch { /* ancien navigateur */ } return }
