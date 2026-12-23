@@ -7,7 +7,7 @@
 //     NotificationBell, Avatar, Abmelden) : aucun geste perdu, aucun second chemin ;
 //   · repli : localStorage « ma.kopf » = « alt » → l'en-tête d'avant, inchangé.
 // ============================================================
-import { Children, isValidElement, useEffect, useState } from "react";
+import { Children, isValidElement, useEffect, useRef, useState } from "react";
 import { Ic, Sheet } from "./MaHeute.jsx"; import AppInstallieren from "../pwa/AppInstallieren.jsx";
 import { nichtStoerenLesen } from "../notifications/nichtStoeren.js";
 import { tt } from "../../i18n.js";
@@ -20,7 +20,7 @@ import { glockePalette, nichtStoerenPaletteLeser, paletteWeltMarkieren } from ".
 import { kopfMenuSetzen } from "./kopfMenu.js";
 import { teamPastilleAn } from "../maHeute/teamRest.js"; import TeamRestZaehler from "../maHeute/components/TeamRestZaehler.jsx";   // nuit 1121 : le reste de Team, sous interrupteur
 import { useGlockeSaatBereit } from "./paletteSaat.js";
-import { herkunftMerken, herkunftVergessen, herkunftZurueck } from "./standHerkunft.js"; import DeineLageKarte from "./DeineLage.jsx";
+import { herkunftMerken, herkunftDurch, herkunftGeste, herkunftVergessen, herkunftZurueck } from "./standHerkunft.js"; import DeineLageKarte from "./DeineLage.jsx";
 import { deineLageQuelle } from "./deineLageQuelle.js";
 import { zwillingNeuAn } from "../zwillingNeu/kern/schalter.js"; import { MeinStandZeile, MeinStandInhalt } from "../zwillingMa/Einstieg.jsx"; import { maErweitertAn, maZwillingSichtbarAn, MZ_TITEL, MZ_OEFFNEN } from "../zwillingMa/schalter.js";   // M3 08.12 : jumeau étendu MA (zwilling:ma_erweitert_1208 ; AUS : null, rien chargé)
 
@@ -117,7 +117,7 @@ export default function MaKopfTor({ altEl = null, name = "", daten = null, meId 
   }, [alt, nurLesen, werId]); // eslint-disable-line react-hooks/exhaustive-deps
   // Au bureau, le panneau (« MA-13 · Profil ») ouvre ce menu : l'en-tête n'y montre plus l'avatar (dk-*.png).
   useEffect(() => (alt ? undefined : kopfMenuSetzen(() => setMenu(true))), [alt]);
-  useEffect(() => { paletteWeltMarkieren(); }, []);  useEffect(() => { if (alt || nurLesen || !maErweitertAn() || !maZwillingSichtbarAn()) return undefined; const auf = () => setStandBlatt(true); window.addEventListener(MZ_OEFFNEN, auf); return () => window.removeEventListener(MZ_OEFFNEN, auf); }, [alt, nurLesen]);   // DOK 14.12 : « Alles ansehen » de Heute (ma:mein_zwilling_sichtbar_1214)
+  useEffect(() => { paletteWeltMarkieren(); }, []);  const tabRef = useRef(tab); useEffect(() => { const r = () => herkunftDurch(tabRef.current); window.addEventListener("popstate", r); return () => window.removeEventListener("popstate", r); }, []); useEffect(() => { tabRef.current = tab; }, [tab]);   /* une seule écoute, posée avant celle de la coque : elle voit encore l'écran quitté */  useEffect(() => { if (alt || nurLesen || !maErweitertAn() || !maZwillingSichtbarAn()) return undefined; const auf = () => setStandBlatt(true); window.addEventListener(MZ_OEFFNEN, auf); return () => window.removeEventListener(MZ_OEFFNEN, auf); }, [alt, nurLesen]);   // DOK 14.12 : « Alles ansehen » de Heute (ma:mein_zwilling_sichtbar_1214)
   if (alt) return altEl;
   const rechts = rechtsVon(altEl);
   const glocke = rechts.filter((k) => istHaupt(k) && k.props["data-anker"] !== "ma-avatar");
@@ -156,6 +156,6 @@ export default function MaKopfTor({ altEl = null, name = "", daten = null, meId 
       <DeineLageKarte {...lageBlatt} offen />
     </Sheet> : null}
     {standBlatt && !nurLesen ? <Sheet titel={tt(maZwillingSichtbarAn() ? MZ_TITEL : "Mein Stand")} onZu={() => { setStandBlatt(false); herkunftZurueck(); }}>
-      <MeinStandInhalt daten={daten} meId={meId} name={name} onZu={() => { herkunftVergessen(); setStandBlatt(false); }} />
+      <MeinStandInhalt daten={daten} meId={meId} name={name} onZu={() => { herkunftGeste(); setStandBlatt(false); }} />
     </Sheet> : null}</>);
 }
