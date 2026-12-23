@@ -329,6 +329,68 @@
   }
   html[data-tel-premium] body:not(:has(.maapp)) .push-einladung :is(.push-einladung-ja, .push-einladung-spaeter) { min-height: var(--tp-ziel); }
 
+  /* ---- 6b · UN MENU EST UNE FEUILLE (ordre du Chef, 23.12.) -------------------------------------
+     Le menu (tiroir de gauche), la Glocke (bulle du haut) et la liste d'un champ prennent la même forme : ils viennent
+     du bas, sous le pouce, 88 % de haut au plus, même arrondi, même poignée, même voile. Rien n'est ôté. */
+  html[data-tel-premium] body:not(:has(.maapp)) .side.no-print.no-print {
+    inset: auto 0 0 0;
+    width: 100%;
+    max-width: none;
+    height: 88dvh;
+    padding-top: var(--tp-s5);
+    border-radius: var(--tp-r-gross) var(--tp-r-gross) 0 0;
+    transform: translateY(106%);
+  }
+  html[data-tel-premium] body:not(:has(.maapp)) .side.no-print.open { box-shadow: none; }
+  /* le train en petit : le menu gagne la place */
+  html[data-tel-premium] body:not(:has(.maapp)) .side .side-brand.side-brand { min-height: var(--tp-ziel); align-items: center; padding-block: 0; margin-block: 0; }
+  html[data-tel-premium] body:not(:has(.maapp)) .side .side-brand img,
+  html[data-tel-premium] body:not(:has(.maapp)) .side .side-brand svg { width: 4.5rem; height: auto; }
+  html[data-tel-premium] body:not(:has(.maapp)) .side .side-grp-items :is(a, button) { min-height: 3rem; }
+  html[data-tel-premium] .nbell-panel.nbell-panel.nbell-panel[data-gl2] {
+    inset: auto 0 0 0;
+    width: 100%;
+    max-width: none;
+    max-height: 88dvh;
+    padding: var(--tp-s4) 0 env(safe-area-inset-bottom, 0rem);
+    border-width: 1px 0 0;
+    border-radius: var(--tp-r-gross) var(--tp-r-gross) 0 0;
+    box-shadow: 0 0 0 100vmax var(--tp-schleier);
+  }
+  html[data-tel-premium] .jw-blatt.jw-blatt:not(.jw-schwebt) {
+    max-height: 70dvh;
+    padding: var(--tp-s5) var(--tp-s2) calc(var(--tp-s3) + env(safe-area-inset-bottom, 0rem));
+    border: 0;
+    border-radius: var(--tp-r-gross) var(--tp-r-gross) 0 0;
+    background: var(--tp-flaeche);
+    box-shadow: 0 0 0 100vmax var(--tp-schleier);
+  }
+  html[data-tel-premium] .jw-blatt:not(.jw-schwebt) .jw-zeile {
+    min-height: 3rem;
+    padding: var(--tp-s2) var(--tp-s3);
+    border-radius: 0;
+    border-bottom: 1px solid var(--tp-linie-leise);
+    color: var(--tp-tinte);
+    font-size: var(--tp-fs-text);
+  }
+  html[data-tel-premium] .jw-blatt:not(.jw-schwebt) .jw-zeile:last-child { border-bottom: 0; }
+  html[data-tel-premium] .jw-blatt:not(.jw-schwebt) .jw-zeile.jw-an { background: var(--tp-gold-weich); font-weight: var(--tp-fw-titel); }
+  html[data-tel-premium] .jw-blatt:not(.jw-schwebt) .jw-zeile-t { white-space: normal; overflow-wrap: break-word; }
+  html[data-tel-premium] .jw-blatt:not(.jw-schwebt) .jw-haken { color: var(--tp-gold-text); }
+  html[data-tel-premium] body:not(:has(.maapp)) .side.no-print::before,
+  html[data-tel-premium] .nbell-panel[data-gl2]::before,
+  html[data-tel-premium] .jw-blatt:not(.jw-schwebt)::before {
+    content: "";
+    position: absolute;
+    top: var(--tp-s2);
+    left: 50%;
+    width: 2.5rem;
+    height: var(--tp-s1);
+    margin-left: -1.25rem;
+    border-radius: var(--tp-r-pille);
+    background: var(--tp-linie-stark);
+  }
+
   /* ---- 7 · MITTEILUNGEN, TODO, PFLICHTEN ---------------------------------------------------- */
   html[data-tel-premium] body:not(:has(.maapp)) .mz-zeile {
     grid-template-columns: 2.5rem minmax(0, 1fr) auto;
