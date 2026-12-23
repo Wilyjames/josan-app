@@ -51,17 +51,17 @@ export default function ZwillingAuftraege({ porten = AUFTRAG_PORTEN, nur = "" })
           {(vorschlagJaAn() ? liste.slice(0, zeige) : liste).map((a) => {
             const g = gesteVon(a.geste), mehr = zusatzGeste(a);
             const werte = Object.entries(a.entwurf || {}).filter(([k, v]) => v !== "" && !(nur && OHNE_NUTZEN.test(k))).map(([k, v]) => `${nur ? tt(WORT[k] || k) : k}: ${nur && k === "status" ? tt(WORT[v] || v) : v}`).join(" · ");
-            const meta = [tt(AUFTRAG_STATUS_TEXT[a.status] || a.status), a.status === "einspruch_frist" && a.einspruch_bis ? `${tt("Einspruch bis")} ${uhrzeitBerlin(a.einspruch_bis)}` : "", werte, g ? tt(gesteGrenzeText(g)) : tt("Geste unbekannt")].filter(Boolean).join(" — ");
+            const meta = [tt(a.status === "wartet_ja" && a.darf_entscheiden === false ? "Wartet auf ein Ja (Stufe 3)" : AUFTRAG_STATUS_TEXT[a.status] || a.status), a.status === "einspruch_frist" && a.einspruch_bis ? `${tt("Einspruch bis")} ${uhrzeitBerlin(a.einspruch_bis)}` : "", werte, g ? tt(gesteGrenzeText(g)) : tt("Geste unbekannt"), a.darf_entscheiden === false ? a.entscheidet : ""].filter(Boolean).join(" — ");
             return (
               <ZpZeile key={a.id} titel={g ? tt(g.text) : a.geste} meta={meta} data-auftrag={a.id} data-status={a.status}
                 rechts={(
                   <>
-                    {a.status === "wartet_ja" ? <ZpAktion disabled={laeuft} onClick={() => tun(() => jaSagen(a, {}, porten), "Ausgeführt.")}>{tt("Ja, ausführen")}</ZpAktion> : null}
-                    {mehr === "vorschlag_ja" ? <ZpAktion disabled={laeuft} onClick={() => tun(() => vorschlagAnnehmen(a, {}, porten), "Ausgeführt.")}>{tt("Ja, ausführen")}</ZpAktion> : null}
+                    {a.status === "wartet_ja" && a.darf_entscheiden !== false ? <ZpAktion disabled={laeuft} onClick={() => tun(() => jaSagen(a, {}, porten), "Ausgeführt.")}>{tt("Ja, ausführen")}</ZpAktion> : null}
+                    {mehr === "vorschlag_ja" && a.darf_entscheiden !== false ? <ZpAktion disabled={laeuft} onClick={() => tun(() => vorschlagAnnehmen(a, {}, porten), "Ausgeführt.")}>{tt("Ja, ausführen")}</ZpAktion> : null}
                     {mehr === "stammdaten" ? <a className="zp-aktion" data-art="sek" href={linkAdresse("/stamm")}>{tt("Stammdaten öffnen")}</a> : null}
-                    {mehr === "fehler" ? <ZpAktion disabled={laeuft} onClick={() => tun(() => fehlerKlaeren(a, "noch_einmal", {}, porten), "Ausgeführt.")}>{tt("Noch einmal")}</ZpAktion> : null}
-                    {mehr === "fehler" ? <ZpAktion art="sek" disabled={laeuft} onClick={() => tun(() => fehlerKlaeren(a, "verwerfen", {}, porten), "Verworfen.")}>{tt("Verwerfen")}</ZpAktion> : null}
-                    {["vorschlag", "wartet_ja", "einspruch_frist"].includes(a.status) ? <ZpAktion art="sek" disabled={laeuft} onClick={() => tun(() => neinSagen(a, "", porten), a.status === "einspruch_frist" ? "Einspruch eingelegt." : "Verworfen.")}>{tt(a.status === "einspruch_frist" ? "Einspruch" : a.status === "vorschlag" ? "Verwerfen" : "Nein")}</ZpAktion> : null}
+                    {mehr === "fehler" && a.darf_entscheiden !== false ? <ZpAktion disabled={laeuft} onClick={() => tun(() => fehlerKlaeren(a, "noch_einmal", {}, porten), "Ausgeführt.")}>{tt("Noch einmal")}</ZpAktion> : null}
+                    {mehr === "fehler" && a.darf_entscheiden !== false ? <ZpAktion art="sek" disabled={laeuft} onClick={() => tun(() => fehlerKlaeren(a, "verwerfen", {}, porten), "Verworfen.")}>{tt("Verwerfen")}</ZpAktion> : null}
+                    {["vorschlag", "wartet_ja", "einspruch_frist"].includes(a.status) && a.darf_entscheiden !== false ? <ZpAktion art="sek" disabled={laeuft} onClick={() => tun(() => neinSagen(a, "", porten), a.status === "einspruch_frist" ? "Einspruch eingelegt." : "Verworfen.")}>{tt(a.status === "einspruch_frist" ? "Einspruch" : a.status === "vorschlag" ? "Verwerfen" : "Nein")}</ZpAktion> : null}
                     {a.status === "ausgefuehrt" && g && g.rueckgaengig ? <ZpAktion art="sek" disabled={laeuft} onClick={() => tun(() => rueckgaengigMachen(a, {}, porten), "Rückgängig gemacht.")}>{tt("Rückgängig")}</ZpAktion> : null}
                   </>
                 )} />
