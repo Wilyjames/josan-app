@@ -4,13 +4,15 @@ import { definitionVon, darfBereichFuer } from "../../../lib/ketten/repository.j
 import { darfKetteSteuern } from "../../ketten/steuerung.js";
 import { handAn } from "../../planspiel1215/host/plan1222/hand/fenster.js";
 const PLAN = "plan_ersetzen";   // ce pas change le Wochenplan : il se fait là où la semaine est chargée
-/** → (kettenCode, schritt, stand) => bool, ou null si la main de l'app est éteinte. */
+/** → (kettenCode, schritt, stand) => bool, avec `.nein` (peut-il arrêter une chaîne ?), ou null si la main de l'app est éteinte. */
 export function handRecht(drole, { an = handAn } = {}) {
   if (!an() || !drole) return null;
   const darf = darfBereichFuer(drole);
-  return (kette, schritt, stand) => {
+  const recht = (kette, schritt, stand) => {
     if (!schritt || !schritt.code || schritt.code === PLAN) return false;
     const def = definitionVon(kette, {}), d = def && def.schritte.find((s) => s.code === schritt.code);
     return !!d && !/lohn/i.test(`${d.bereich} ${d.traeger}`) && darf(d.bereich) === true && (stand !== "fehlgeschlagen" || darfKetteSteuern(drole) === true);
   };
+  recht.nein = darfKetteSteuern(drole) === true;   // arrêter toute la chaîne : le droit « Handlungsketten », le même que sur « Lage »
+  return recht;
 }
