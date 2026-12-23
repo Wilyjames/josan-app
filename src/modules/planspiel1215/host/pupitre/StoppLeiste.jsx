@@ -10,7 +10,7 @@ import { useEffect, useState } from "react";
 import { tt } from "../../../../i18n.js";
 import { pultPorten } from "../../../zwillingRegler/vernetzung/pultPorten.js";
 import { stilSetzen } from "./PultRegler.jsx";
-import { PULT_FEHLER } from "./regeln.js"; import { nurAnsehen, planspielRechteAn, tiefDarf } from "../../../../lib/planspielRecht1223.js";
+import { PULT_FEHLER } from "./regeln.js"; import { nurAnsehen, planspielRechteAn, tiefDarf } from "../../../../lib/planspielRechtPult1223.js";
 import { STOPP_BEREICHE, stoppAus, stoppGrund, seitText, stoppWas, NETZ_MOTOR_SCHALTER, AUFTRAEGE_HALTEN } from "./stopp.js"; import { schalterAn } from "../../../../lib/schalterKarte.js"; import { zwillingNeuAn } from "../../../zwillingNeu/kern/schalter.js";   /* Z2 (23.12) : zwilling:nach_planspiel_1223 AN → les phrases du Stopp disent ce qui continue (AUS : à l'octet) */ import { probeAn, probeStopp, PROBE_TEXT } from "./probe.js"; import { ProbeBlick } from "./Probe.jsx";   /* P-A : planspiel:pupitre_probe_1218 (AUS : à l'octet) */
 
 export const STOPP_CSS = `.ps-pult .pp-stopp-raster{display:grid;grid-template-columns:repeat(auto-fill,minmax(14rem,1fr));gap:.5rem;margin-top:.5rem}
