@@ -111,6 +111,8 @@ export function kanalAbsichtlichSchliessen(name) {
 }
 
 /** Remise à zéro — pour les bancs et la sortie d'usine, jamais pour l'app. */
+const verbundenHorcher = new Set();   // 23.12 · Z5 (startLesen1223.js) : prévenus quand un canal se branche ; sans abonné, rien ne change
+export function aufKanalVerbunden(fn) { verbundenHorcher.add(fn); return () => verbundenHorcher.delete(fn); }
 export function kanalRegisterLeeren() { zustand.clear(); gesagt.clear(); }
 
 /** Le rapporteur par défaut : la console, et rien d'autre.
@@ -176,6 +178,7 @@ export function kanalStatusLeser(name, melder) {
     zustand.set(name, neu);
 
     if (st === VIVANT) {
+      for (const fn of verbundenHorcher) { try { fn(name); } catch { /* un abonné n'interrompt jamais le canal */ } }
       // Un premier abonnement n'est pas un événement : il n'est arrivé rien.
       // Un RETOUR après un refus en est un — c'est la fin d'un trou, et le
       // trou, lui, a été dit.

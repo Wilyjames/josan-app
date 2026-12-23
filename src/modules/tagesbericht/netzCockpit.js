@@ -18,19 +18,8 @@ const txt = (v) => (v == null ? "" : String(v).trim());
 const liste = (x) => (Array.isArray(x) ? x : []);
 const istObj = (x) => !!x && typeof x === "object" && !Array.isArray(x);
 
-// M9 (02.12) r2 (L6, M3) : SEULS des motifs techniques ANCRÉS — une forme d'uuid entière, un jeton « pt_ » + 12 hex, un préfixe
-// « starten:… », « :S31 » collé ; ni les « _ », ni « S12 » seul, ni un mot du métier ne sont touchés (r1 : « _ » → espace,
-// \bS\d{2,}\b, pt_[0-9a-z]+)
-const UUID = /\b[0-9a-f]{8}-?[0-9a-f]{4}-?[0-9a-f]{4}-?[0-9a-f]{4}-?[0-9a-f]{12}\b/gi;
-const JETON = /\bpt_[0-9a-f]{12}\b/gi;
-// r3 (M3) : « starten: » & co. seulement EN TÊTE du texte et suivi d'un motif technique (S31, uuid, pt_…) ; jamais dans la prose
-const TECHNIK = /^\s*(?:starten|melden|beenden|funktion_folge):(?=S\d+|[0-9a-f]{8}-?[0-9a-f]{4}-?[0-9a-f]{4}|pt_[0-9a-f]{12})[^\s,;)]*/i;
-const SIGNAL = /:S\d+\b/g;
-/** M9 (02.12) : tout identifiant technique retiré d'un texte montré au Cockpit (défense en profondeur). */
-export function ohneTechnik(s) {
-  return txt(s).replace(TECHNIK, "").replace(UUID, "").replace(JETON, "").replace(SIGNAL, "").replace(/\bdarf_3\b/gi, "")
-    .replace(/\s{2,}/g, " ").replace(/\s+([,.;:)])/g, "$1").replace(/[\s(:·,–-]+$/, "").trim();
-}
+// « ohneTechnik » vit dans ./ohneTechnik.js (Z4, 23.12.2026 : sans import, pour le démarrage du téléphone) ; même nom ici.
+import { ohneTechnik } from "./ohneTechnik.js"; export { ohneTechnik };
 
 /** Hotfix 14.12 (clé hotfix:texte_1214) : « Was ist das hier? » quand le stand du Netz n'est pas lisible — aucun mode affirmé. */
 export const WAS_TEXT_UNBEKANNT = "Hier siehst du alle Abläufe im Betrieb – zum Beispiel Urlaubsantrag, Krankmeldung, Tankbeleg. Was das Netz tun möchte, steht unter „Wartet auf dich“.";

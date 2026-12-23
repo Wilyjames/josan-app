@@ -12,7 +12,7 @@
 //  Aucune donnée de paie, aucun nom de personne ajouté (l'Anlass est déjà au dossier).
 // ============================================================
 import { schalterAn } from "../../lib/schalterKarte.js";
-import { ohneTechnik } from "./netzCockpit.js";   // M3 08.12 (relecture) : le même nettoyage que le Cockpit
+import { ohneTechnik } from "./ohneTechnik.js";   // M3 08.12 (relecture) : le même nettoyage que le Cockpit
 
 export const SICHT_SCHALTER = "tagesbericht:ablauf_sicht_1207";
 
