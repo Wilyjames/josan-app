@@ -11,12 +11,26 @@ import { useEffect, useState } from "react";
 import { appTempoAn } from "../../../lib/appTempo1223.js";
 import { laufBereit, echtLesenVorabSchritte } from "./echt.js";
 import { laufImHintergrund, laufWorkerAn } from "./laufHintergrund.js";
+import { appStand } from "./appStand.js";
+import { tagVon } from "../kern/zeit.js";
 
 export const RUHE_MS = 400;
 export const laufRuhigAn = () => appTempoAn() && laufWorkerAn();
 
 /** Prépare le résultat de `stand` hors du rendu. → Promise (ne lève jamais : un état illisible, `lauf` le dira « nicht gelesen »). */
 export const laufVorrechnen = (stand, { heute = "" } = {}) => echtLesenVorabSchritte(stand, { heute }).then(() => laufImHintergrund(stand, { heute })).then(() => true, () => false);
+
+let zuhoerer = 0, letzter = null;   // letzter : { stand, heute }, le dernier état compté que les signaux ont lu
+/** Un écran redessine ses signaux quand le calcul est prêt (tagesbericht/ruhigeSignale1223.jsx) ; rend l'arrêt. */
+export function signalStandHoeren() { zuhoerer += 1; return () => { zuhoerer -= 1; if (!zuhoerer) letzter = null; }; }
+/** L'état pour « Meine Signale ». Personne n'écoute, ou AUS : l'état du relais. Sinon l'état compté ; pas encore : le dernier compté du
+ *  même jour, sinon null (aucun plan lu, comme avant l'arrivée du relais). */
+export function signalStand() {
+  const stand = appStand(); if (!stand || !zuhoerer || !laufRuhigAn()) return stand;
+  const heute = tagVon(Math.floor(Date.now() / 60000));
+  if (laufBereit(stand, { heute })) letzter = { stand, heute };
+  return letzter && letzter.heute === heute ? letzter.stand : null;
+}
 
 /** L'état à montrer : `stand` si son calcul est prêt, sinon le dernier prêt du même jour, sinon null. */
 export function useLaufRuhig(stand, heute) {

@@ -9,7 +9,7 @@ import { _laufWorkerFabrik, LAUF_WORKER_1218 } from "../../modules/v2/anschluss/
 import { gesamtPruefen } from "../../modules/v2/szenario/gesamt.js";
 import { useVerdikteRuhig } from "../../modules/v2/anschluss/verdikteRuhig1223.js"; import { useV2Verdikte } from "../../modules/v2/anschluss/EchtAnsicht.jsx"; import { useSpaeter } from "../../hooks/useSpaeter1223.js";
 import { appStand, appStandMelden, _appStandLeeren } from "../../modules/v2/anschluss/appStand.js"; import { heuteIso } from "../../modules/v2/anschluss/QuellenBand.jsx";
-import { useLaufRuhig, laufRuhigAn, laufVorrechnen } from "../../modules/v2/anschluss/laufRuhig1223.js";
+import { useLaufRuhig, laufRuhigAn, laufVorrechnen, signalStand, signalStandHoeren } from "../../modules/v2/anschluss/laufRuhig1223.js";
 import { APP_TEMPO_SCHALTER } from "../../lib/appTempo1223.js"; import { perfStartLeserSetzen } from "../../lib/imLeerlauf.js";
 
 const HEUTE = "2026-12-15", welt = () => grosseWelt({ kaesten: 12, personen: 36, seed: 1218, doppelt: 0.05 });
@@ -67,6 +67,17 @@ describe("les écrans de la Lage passent par lui", () => {
       _laufLeeren(); setzen({ ...echt, ...AN }); renderToStaticMarkup(<Nur />); expect(a.stand).toBe(null); expect(a.verdikte).toEqual([]);
       await laufVorrechnen(appStand(), { heute: heuteIso() }); renderToStaticMarkup(<K />); expect(a.stand).toBe(appStand()); expect(a.verdikte).toEqual(b);
     } finally { _appStandLeeren(); }
+  });
+  it("Meine Signale : sans auditeur ou AUS l'état du relais ; AN : jamais compté pendant le rendu, le dernier compté reste", async () => {
+    const echt = { "concept:v2_echte_daten_1217": "an" }, heute = heuteIso(); let stopp = null;
+    try {
+      setzen({ ...echt, ...AN }); appStandMelden(welt(), { an: () => true }); const eins = appStand(); expect(signalStand()).toBe(eins);
+      stopp = signalStandHoeren(); expect(signalStand()).toBe(null); setzen(echt); expect(signalStand()).toBe(eins); setzen({ ...echt, ...AN });
+      await laufVorrechnen(eins, { heute }); expect(signalStand()).toBe(eins);
+      appStandMelden({ ...eins, antraege: [] }, { an: () => true }); const zwei = appStand(); expect(zwei).not.toBe(eins); expect(signalStand()).toBe(eins);
+      await laufVorrechnen(zwei, { heute }); expect(signalStand()).toBe(zwei); expect(_laufZaehler()).toBe(2);
+      stopp(); stopp = null; expect(signalStand()).toBe(zwei);
+    } finally { if (stopp) stopp(); _appStandLeeren(); }
   });
   it("useSpaeter : AUS la valeur, AN rien au premier rendu", () => {
     let r; const K = () => { r = useSpaeter("wert"); return null; };
