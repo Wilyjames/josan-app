@@ -66,7 +66,7 @@ const R = (() => {
     /* für die Vorschau: die Kette der sieben Bahnhöfe mit den Annahmen */
     kette: () => { const w = hole({ art: 'woche' }); return w && w.gelesen ? { kette: w.kette, lage: w.lage, bed: w.bed, annahmen: AN.zahl() } : null; },
     fortschritt: f => fort.get(RECHNER.schluessel(f, AN.s())) || null,
-    get laeuft() { return wartet.size; }, get imHintergrund() { return !!W; },
+    get datenStand() { return stand; }, get laeuft() { return wartet.size; }, get imHintergrund() { return !!W; },
   };
 })();
 AN.hoerer.push(() => { if (!window.FERTIG) return; S.opt = 0; S.wert = 0; S.zi = 0; S.zh = null; S.zk = 0; S.schock = 0; fallGleich(); const r = rat(); if (r > 0) S.opt = r; malen({ alles: true }); });

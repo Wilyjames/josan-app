@@ -19,13 +19,17 @@ const KARTE = { x: 1300, y: 712, b: 2184, h: 1104 };
 /* Die freie Fläche ist die Karte ohne das, was darüber liegt: oben Kopf und Zahlen, unten die Zeitleiste, im Vollbild rechts (am Telefon unten) die Tafel.
    mx, my = die Mitte der freien Fläche ; ob = Höhe des schwebenden Kopfes im Vollbild ; rechts, blatt = Platz der Tafel. */
 const KOPFZ = document.querySelector('header');
+/* Das Umland reicht nach links und rechts je 2600 Einheiten von der Mitte der Karte. Kleiner als so, dass es den Bildschirm füllt, wird die Karte nie: sonst stünden dunkle Streifen am Rand (Telefon quer). */
+const UMLAND_X = 2600, randlos = (mx, breit) => Math.max(mx, breit - mx) / UMLAND_X;
 const lageMass = () => {
   const w = $('szene').clientWidth, h = $('szene').clientHeight, kl = w < 620, v = !!S.voll, flach = v && h < 520, p = v && VOLL.offen() ? $('seite') : null, rechts = p && p.offsetWidth < w * .8 ? p.offsetWidth + 24 : 0, blatt = p && !rechts ? p.offsetHeight : 0;
   const ob = v ? KOPFZ.offsetHeight : 0, oben = ob + (kl ? (v ? 112 : 46) : flach ? 24 : v ? 42 : 36), unten = blatt ? blatt + 14 : kl ? 82 : flach ? 76 : 102, f = w - rechts;
-  return { w: f, h, kl, ob, rechts, blatt, mx: f / 2, my: oben + Math.max(60, h - oben - unten) / 2, k: Math.max(.08, Math.min((f - (kl ? 16 : 124)) / KARTE.b, Math.max(120, h - oben - unten) / KARTE.h)) };
+  return { w: f, h, kl, ob, rechts, blatt, mx: f / 2, my: oben + Math.max(60, h - oben - unten) / 2, k: Math.max(.08, randlos(f / 2, w), Math.min((f - (kl ? 16 : 124)) / KARTE.b, Math.max(120, h - oben - unten) / KARTE.h)) };
 };
 /* Wie weit man die Karte ziehen kann: bis zum Rand der Stadt und ein Stück ins Umland */
-const lageGrenze = ({ mx, my }) => [Math.max(0, 1300 * S.scale - mx) + 60, Math.max(0, 860 * S.scale - my) + 60];
+const lageGrenze = ({ mx, my, w, rechts }) => [Math.max(0, Math.min(Math.max(0, 1300 * S.scale - mx) + 60, UMLAND_X * (S.scale - randlos(mx, w + rechts)))), Math.max(0, 860 * S.scale - my) + 60];
+/* Wie weit man herausgehen kann: 0,9-fach, aber nie so weit, dass der Rand der Stadt ins Bild kommt */
+const zoomKlein = () => { const M = lageMass(); return Math.max(.9, randlos(M.mx, M.w + M.rechts) / M.k); };
 function lage() {
   const M = lageMass(), { w, h, kl, k } = M; if (!w || !h) return; S.scale = k * S.zoom;
   const [mx, my] = lageGrenze(M); S.px = Math.max(-mx, Math.min(mx, S.px)); S.py = Math.max(-my, Math.min(my, S.py));
@@ -101,7 +105,7 @@ function schilder(w, h, kl, M = lageMass()) {
     const o = O[k], X0 = S.ox + o.x * S.scale, Y0 = S.oy + o.y * S.scale; if (X0 < -40 || X0 > w + 40 || Y0 < -80 || Y0 > h + 80) continue; if (n > (kl ? 60 : 130)) break;
     const st = /^g\d$/.test(k), bed = k.startsWith('bed.'), mod = o.art === 'modul', ma = o.art === 'person', bau = o.art === 'baustelle', hot = k === fokus || k === zi, nr = st ? +k[1] : 0; if (!S.eb.alle && !hot && !st && RANG.indexOf(k) > 14) continue; if (st && !S.eb.kette) continue; if (k === 'bs' && (weit > .82 || zi.startsWith('bs.') || fokus.startsWith('bs.'))) continue;
     let c = hot ? (k === fokus ? Z.c : C.gelb) : o.f, zus = ''; const dran = k === org; if (dran && !hot) c = MODI[S.modus][2];
-    if (st) { const d = durch(nr - 1), a = d / GES, ng = S.live || S.modus === 1 ? 0 : ungelesen(nr - 1); /* nicht gelesen ist kein 0 */ zus = ng && !d ? (ng < GES ? ng + ' ' : '') + 'nicht gelesen' : d + '/' + GES; c = a > .94 ? C.mint : a > 0 ? C.gelb : '#8fa9bb'; if (nr === z.n && z.a === '!') c = C.rot; }
+    if (st) { const d = durch(nr - 1), a = d / GES, ng = nr === 3 && (S.live || S.modus === 1) ? 0 : ungelesen(nr - 1); /* nicht gelesen ist kein 0 */ zus = ng && !d ? (ng < GES ? ng + ' ' : '') + 'nicht gelesen' : d + '/' + GES; c = a > .94 ? C.mint : a > 0 ? C.gelb : '#8fa9bb'; if (nr === z.n && z.a === '!') c = C.rot; }
     if (bed) { const v = Z.b[k.slice(4)], r = DATEN.bruecke[k.slice(4)].r; c = v ? TC[v] : r[1].length ? C.gelb : r[2].length ? C.mint : C.soft; if (r[1].length) zus = r[1].length + ''; }
     if (bau) { c = hot ? c : BS[+k.slice(3)].j ? TC[BS[+k.slice(3)].z] : C.soft; } if (k === 'bs') zus = AKTIV.length + '/' + BS.length;
     if (!st && !bed && !mod && !ma && !bau && zahlHaus[k] && k !== 'zw.tuerme' && k !== 'bs') zus = zahlHaus[k] + '';

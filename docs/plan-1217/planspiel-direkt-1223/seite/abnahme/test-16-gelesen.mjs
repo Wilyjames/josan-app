@@ -18,7 +18,8 @@ await probe('test-16', process.argv[2], async (T) => {
   T.pruefe('B · … und wo gelesen ist, steht die Zahl', b.every(q => q.ng || /^\d+\/\d+$/.test(q.t)));
   await T.bild('bahnhoefe'); await T.tu('zu', 200);
   const l = await T.js(() => [...document.querySelectorAll('#schilder .s')].map(e => e.textContent.trim()).filter(t => /Durchgeführt|Nachgewiesen|Freigegeben/.test(t)));
-  if (l.length) T.pruefe('B · Karte: Dasselbe Wort am Schild', l.every(t => !/(^|\D)0\/\d+/.test(t)), l.join(' · '));
+  /* eine gelesene 0 darf dastehen (die App zeigt dieselbe) ; nur ein Bahnhof, von dem nichts gelesen ist, darf keine 0 zeigen */
+  if (l.length) T.pruefe('B · Karte: Dasselbe Wort am Schild', l.every(t => { const q = b.find(x => t.includes(x.n)); return !(q && q.ng && !q.fertig) || !/(^|\D)0\/\d+/.test(t); }), l.join(' · '));
   // --- C · Jeder leere Raum nennt seinen Grund, jedes Gebäude sagt, was es nicht gelesen hat
   const c = await T.js(() => { const o = [], u = []; let leer = 0; for (const h in DATEN.def) { const H = HAUS[h]; H.r.forEach(r => { if (r[3].length) return; leer++; if (!r[7]) o.push(h + ' › ' + r[0]); }); if (H.r.some(r => r[9])) u.push(h); if (/^Alles in Ordnung/.test(H.a) && (H.hw || []).some(t => /nicht gelesen/.test(t))) o.push(h + ' sagt „Alles in Ordnung“'); } return { o, u, leer }; });
   T.pruefe('C · Jeder leere Raum sagt, warum er leer ist, und kein Gebäude sagt „Alles in Ordnung“, wenn etwas nicht gelesen ist', !c.o.length, c.leer + ' leere Räume' + (c.o.length ? ' ; ohne Grund: ' + c.o.slice(0, 6).join(', ') : ''));
