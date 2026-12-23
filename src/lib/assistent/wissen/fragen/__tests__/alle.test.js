@@ -20,7 +20,7 @@ describe("S1-FRAGEN · alle Fragen", () => {
     it(`${e.id}: ${e.satz}`, () => {
       const L = LESER[e.id], k = ich(e.id); expect(L.titel && L.quelle, e.id).toBeTruthy(); expect(darfFrage(e.id, k), e.id).toBe(true);
       const da = fragenStellen(e.satz, k, mitMa(e.id, welt())); expect(da && da.parameter.katalog, e.id).toBe(e.id);
-      expect(da.antwort.kopf.length, da.antwort.kopf).toBeGreaterThan(8); expect(da.antwort.quelle).toContain(L.quelle); expect(JSON.stringify(da.antwort)).not.toMatch(/undefined|NaN|\[object|GEHEIM/);
+      expect(String(da.antwort.grenze), e.id).not.toContain("gerade nicht verfügbar"); expect(da.antwort.kopf.length, da.antwort.kopf).toBeGreaterThan(8); expect(da.antwort.quelle).toContain(L.quelle); expect(JSON.stringify(da.antwort)).not.toMatch(/undefined|NaN|\[object|GEHEIM/);
       const lesen = (L.braucht || []).filter((n) => !HOST.includes(n) && n !== "antraege");
       if (lesen.length) {
         const leer = fragenStellen(e.satz, k, mitMa(e.id, welt({ ohne: lesen }))); expect(leer.antwort.gemessen).toBe(false); expect(leer.laedt.map((x) => x.name)).toEqual(expect.arrayContaining(lesen));

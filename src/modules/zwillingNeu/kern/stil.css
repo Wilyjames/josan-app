@@ -1,10 +1,10 @@
 /* ZWILLING NEU · LE STYLE COMMUN (Z0, 23.12.2026) — les couleurs, titres, cartes et états du nouveau Planspiel (planspiel-direkt-1223/seite/stil.css), en clair et en sombre.
    Chaque écran a UN fichier CSS à lui et n'y prend que les jetons --zn-* et ces pièces. Pas de px sauf 1px. Tout vit sous .zn : rien ne sort. */
 .zn{--zn-grund:#f1f6fa;--zn-flaeche:#ffffff;--zn-kasten:#e8f0f6;--zn-karte:linear-gradient(120deg,#ffffff,#f3f8fb);--zn-linie:#c9d7e2;--zn-tinte:#0c1f2f;--zn-leise:#4b6376;
---zn-mint:#0a6d57;--zn-rot:#af311c;--zn-gelb:#845600;--zn-blau:#1c5fad;--zn-lila:#6a45b5;--zn-gold:#7a5b0e;--zn-knopf:#0b7a62;--zn-knopf-tinte:#ffffff;--zn-schatten:0 .25rem 1rem rgb(12 31 47/.08);
+--zn-mint:#0a6d57;--zn-rot:#af311c;--zn-gelb:#845600;--zn-blau:#1c5fad;--zn-lila:#6a45b5;--zn-gold:#7a5b0e;--zn-sonne:#e6b04a;--zn-glut:#b9472c;--zn-knopf:#0b7a62;--zn-knopf-tinte:#ffffff;--zn-schatten:0 .25rem 1rem rgb(12 31 47/.08);
 display:flex;flex-direction:column;gap:.875rem;min-width:0;box-sizing:border-box;padding:.875rem;border-radius:1rem;background:var(--zn-grund);color:var(--zn-tinte);font-size:var(--fs-md);line-height:1.45;font-variant-numeric:tabular-nums;container-type:inline-size;container-name:zn}
 html[data-theme=dark] .zn{--zn-grund:#07121d;--zn-flaeche:#0c1a28;--zn-kasten:#132639;--zn-karte:linear-gradient(120deg,#142c40,#112333);--zn-linie:#2e465a;--zn-tinte:#f3f8fc;--zn-leise:#a0b6c8;
---zn-mint:#61ebc5;--zn-rot:#ff8974;--zn-gelb:#ffcf80;--zn-blau:#83baff;--zn-lila:#c7a6ff;--zn-gold:#f1ca7e;--zn-knopf:#61ebc5;--zn-knopf-tinte:#06231d;--zn-schatten:none}
+--zn-mint:#61ebc5;--zn-rot:#ff8974;--zn-gelb:#ffcf80;--zn-blau:#83baff;--zn-lila:#c7a6ff;--zn-gold:#f1ca7e;--zn-sonne:#ffd98a;--zn-glut:#ff8a5e;--zn-knopf:#61ebc5;--zn-knopf-tinte:#06231d;--zn-schatten:none}
 .zn *,.zn *::before,.zn *::after{box-sizing:border-box}
 .zn-titel{margin:0;font-size:var(--fs-2xl);line-height:1.25;font-weight:680;letter-spacing:-.01em;color:var(--zn-tinte);overflow-wrap:anywhere}
 .zn-abschnitt{display:flex;flex-direction:column;gap:.625rem;min-width:0}
@@ -31,6 +31,9 @@ html[data-theme=dark] .zn{--zn-grund:#07121d;--zn-flaeche:#0c1a28;--zn-kasten:#1
 .zn-gruppe>b{min-width:2ch;font-size:var(--fs-2xl);font-weight:700;text-align:right}
 .zn-gruppe>span{font-size:var(--fs-md);font-weight:560;overflow-wrap:break-word;hyphens:auto}
 .zn-gruppe small{display:block;font-size:var(--fs-xs);font-weight:450;color:var(--zn-leise)}
+.zn-faelle{grid-column:1/-1;margin:0;padding:0;list-style:none;min-width:0;border-top:1px solid var(--zn-linie)}.zn-faelle>li+li{border-top:1px solid var(--zn-linie)}
+.zn-faelle button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.625rem;align-items:center;width:100%;min-height:2.75rem;padding:.5rem 0;border:0;background:none;color:var(--zn-tinte);font:inherit;text-align:left;cursor:pointer}
+.zn-faelle b{display:block;font-size:var(--fs-md);font-weight:600;overflow-wrap:anywhere}.zn-faelle i{font-style:normal;color:var(--zn-leise)}
 .zn-hinweis{margin:0;padding:.625rem .75rem;border:1px dashed var(--zn-linie);border-radius:.625rem;font-size:var(--fs-sm);line-height:1.45;color:var(--zn-leise);overflow-wrap:anywhere}
 @container zn (max-width:34rem){.zn-karte{grid-template-columns:minmax(0,1fr);gap:.5rem}.zn-karte>.zn-knopf{width:100%}.zn-gruppe{grid-template-columns:auto minmax(0,1fr);gap:.375rem .75rem}.zn-gruppe>.zn-knopf{grid-column:1/-1}}
 @media(max-width:40rem){.zn{padding:.625rem;border-radius:.75rem}}

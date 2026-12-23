@@ -1,10 +1,10 @@
-// INFO-STANDARD · Projekte (K11, 23.12.2026) : lage1223.js à l'écran, clé projekte:info_standard_1223. Elle remplace la carte « Zwilling · Projekte » : un fait, un endroit.
+// INFO-STANDARD · Projekte (K11, 23.12.2026) : lage1223.js à l'écran, clé projekte:info_standard_1223. Tout en bas de la page, fermée ; la carte « Zwilling · Projekte » reste comme sans la clé.
 import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { lnAbrufVorschlagAn } from "../../../lib/lv/lnAbrufTabelle.js";
 import { ABRUF_DOK_QK, dokumenteLesen } from "../abrufDokumente.js";
 import { berlinTag } from "../../../lib/dates.js";
-import ReicheTafel from "../../gemeinsam/ReicheTafel.jsx";
+import ReicheTafel from "../../gemeinsam/ReicheTafel.jsx"; import GanzUnten from "../../gemeinsam/GanzUnten.jsx";
 import { projekteLage } from "../lage1223.js";
 import PlanNichtGelesen from "../../gemeinsam/PlanNichtGelesen.jsx";
 import { planWochenFehlen } from "../../../lib/planUngelesen.js";
@@ -33,7 +33,7 @@ export default function ProjekteLage({ projekte, nachtraege, weeks, kataloge, un
   usePlanUngelesen(); const planFehlt = planWochenFehlen(weeks || []);
   const hinweis = [planLaedt ? "Der Wochenplan wird noch geladen, die Stunden können noch steigen." : "", tot ? "Leistungsnachweise nicht neu gelesen: Ob Abrufe fehlen, ist gerade nicht sicher." : ""].filter(Boolean).join(" ");
   // ohne den Plan ist « Alle Projekte bleiben bei den bestellten Stunden » nicht gemessen : kein Satz, keine Punkte, der Hinweis
-  if (planFehlt) return <PlanNichtGelesen weeks={weeks || []} />;
+  if (planFehlt) return <GanzUnten anker="projekte.lage" titel="Lage der Projekte" satz="Der Wochenplan ist nicht ganz gelesen."><PlanNichtGelesen weeks={weeks || []} /></GanzUnten>;
   const punkte = l.punkte.map((p) => ({ ...p, los: p.ziel === "register" ? register : () => { wache(); oeffnen(p.projekt); hin(p.ziel); } }));
   return <ReicheTafel titel="Lage der Projekte" satz={l.satz} punkte={punkte} hinweis={hinweis} leer={l.punkte.length ? "" : "Hier ist gerade nichts zu tun."} anker="projekte.lage" />;
 }

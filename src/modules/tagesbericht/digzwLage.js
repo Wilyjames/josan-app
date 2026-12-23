@@ -37,7 +37,7 @@ export function uebersichtLage(d, gesten = {}) {
   const ung = d.ungedeckt || null;
   const ueb = g && chiffres1216An() && Number.isInteger(g.heuteOffen) ? Math.max(0, (offen || 0) - g.heuteOffen) : (offen || 0); const ton = ung && ung.heute > 0 ? "rot" : (fehlen > 0 || ueb > 0) ? "orange" : (n || g) ? "ok" : "grau";   /* FIX-CHIFFRES 16.12 G2 : la couleur sur les jours clos, comme le Kalender ; AUS : ueb = offen */
   const titel = ung && ung.heute > 0 ? `${ung.heute} ${wort(ung.heute, "Funktion ist", "Funktionen sind")} heute ungedeckt`
-    : !n ? "Heute ist noch kein Bericht fällig"
+    : !n ? (d.fehlerHeute ? "Berichte von heute: nicht gelesen" : "Heute ist noch kein Bericht fällig")
     : fehlen > 0 ? `${ab} von ${n} Berichten von heute sind da`
     : `Alle ${n} Berichte von heute sind da`;
   const statusText = ton === "rot" ? "Handeln: Vertretung fehlt" : ton === "orange" ? (offen ? uebersichtOffenText(g, offen, `${offen} ${wort(offen, "Tag", "Tage")} offen im Zeitraum`) : `${fehlen} heute noch offen`)   /* REPRISE 15.12 hotfix:rest_1215 (R26/R53) : les jours déjà dus séparés d'aujourd'hui (AUS : le texte d'hier) */

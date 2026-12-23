@@ -229,6 +229,7 @@ describe("NUIT 21.11 · Fuhrpark — reprise par QR : le conducteur précédent 
     // 23.12.2026 (A5) : 20261223540000 complète la même fonction (cloche du fil privé d'une Baustelle). Ces cas
     // éprouvent CETTE migration-ci : on revient d'abord à son corps par le retour livré avec la suivante.
     beforeAll(async () => {
+      expect(await spiele(fs.readFileSync(path.join(MIG, "..", "rollback", "20261223673100_z5_glocke_datum_deutsch_1223_inverse.sql"), "utf8"))).toBe("ok");   // Z5 23.12 : zuletzt gesetzt, zuerst zurück
       expect(await spiele(fs.readFileSync(path.join(MIG, "..", "rollback", "20261223540000_a5_glocke_privat_baustelle_1223_inverse.sql"), "utf8"))).toBe("ok");
     }, 120000);
 

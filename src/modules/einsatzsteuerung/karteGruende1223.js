@@ -14,19 +14,22 @@ export function warnGruende(team, dd, d, { qualis = null, arbzg = null } = {}) {
   const aus = [];
   for (const t of team || []) {
     if (!t || !t.nm) continue;
-    for (const s of qualis ? expiredCerts(qualis, t.nm, dd, t.maId) : []) aus.push({ art: "nachweis", name: t.nm, text: `${s} abgelaufen`, gesperrt: !!t.sperre });
+    for (const s of qualis ? expiredCerts(qualis, t.nm, dd, t.maId) : []) aus.push({ art: "nachweis", name: t.nm, text: `${s} abgelaufen`, sperre: t.sperre ? String(t.sperre) : "" });
     for (const h of arbzgHinweise(arbzg, t.nm, d)) aus.push({ art: "zeit", name: t.nm, text: zeitWort(h) });
   }
   return aus;
 }
 /** Le mot à côté du signe. */
 export const warnWort = (g) => [...new Set((g || []).map((x) => (x.art === "zeit" ? "Arbeitszeit" : "Nachweis")))].join(" + ");
+/** Le papier du rappel est-il CELUI que la porte ferme ? Alors ⛔ le dit déjà : pas « kein Sperrgrund » à côté (A3, vu à l'écran le 23.12.). */
+const selbstGesperrt = (x) => x.art === "nachweis" && !!x.sperre && x.sperre.includes(`${x.text.replace(/ abgelaufen$/, "")} (`);
 /** Au toucher : qui et quoi, et ce que ça change. */
 export function warnTitel(g, tt = id) {
-  const arten = new Set((g || []).map((x) => x.art));
-  return [(g || []).map((x) => `${x.name}: ${tt(x.text)}`).join(" · "),
-    // « darf nicht » seulement quand la porte de l'app bloque vraiment la personne (le ⛔ à côté de son nom)
-    arten.has("nachweis") ? tt(g.some((x) => x.gesperrt) ? "Mit ⛔ darf die Person diese Schicht nicht machen" : "Die Schicht ist nicht gesperrt; der Nachweis muss erneuert werden") : "",
+  const offen = (g || []).filter((x) => !selbstGesperrt(x)), arten = new Set(offen.map((x) => x.art));
+  return [offen.map((x) => `${x.name}: ${tt(x.text)}`).join(" · "),
+    // Ces papiers (state:qualis) ne portent aucune Sperre : un rappel. Ce qui ferme (⛔) dit son propre papier — pas celui-ci (vu : « SiPo » accusé, c'était l'Aufsicht-Schein).
+    arten.has("nachweis") ? tt("Erinnerung: erneuern, kein Sperrgrund") : "",
+    ...new Map((g || []).filter((x) => x.sperre).map((x) => [x.name, `${x.sperre.startsWith("⛔") ? "" : "⛔ "}${x.sperre.includes(x.name) ? "" : `${x.name}: `}${x.sperre}`])).values(),
     arten.has("zeit") ? tt("Die Arbeitszeitregel ist nicht eingehalten") : ""].filter(Boolean).join(" — ");
 }
 

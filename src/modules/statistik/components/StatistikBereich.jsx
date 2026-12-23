@@ -11,9 +11,9 @@
 //    · defizit     — Defizit-Analyse : mesures + chiffres (Wortlaut §20)
 // ============================================================
 import { useWurzelMarke, stFormKette } from "../../gemeinsam/wurzelMarke.js";
-import { useMemo, useState, useEffect, useRef } from "react"; import { useAutomatikDarf } from "../../../lib/automatikTor.js"; import SucheKopf from "../../suche/SucheKopf.jsx"; import { zuSchirm } from "../../suche/ziel.js"; import { controllingSuchQuellen } from "../sucheQuellen.js";   /* SUCHE-MODULE L4 */ import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { useMemo, useState, useEffect, useRef } from "react"; import { zahlOderStrich } from "../../../lib/planUngelesen.js"; import { useAutomatikDarf } from "../../../lib/automatikTor.js"; import SucheKopf from "../../suche/SucheKopf.jsx"; import { zuSchirm } from "../../suche/ziel.js"; import { controllingSuchQuellen } from "../sucheQuellen.js";   /* SUCHE-MODULE L4 */ import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { KAT_LABEL, datevOhneKontoText, datevOhneKontoSatz } from "../kostenKategorien.js"; import { fahrzeugHerkunftText } from "../../fuhrpark/kostenAnteil.js";   // R3.4 S4 : le nom de la catégorie dans la Herkunft ; EXT-01 : le véhicule et ses jours
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { controllingInfoAn } from "../wirtschaftLage.js"; import { vorschlagSatz } from "../zahlenLage.js"; import GeldZwillingPanel from "../../zwillingRegler/verhalten/GeldZwilling.jsx";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { controllingInfoAn } from "../wirtschaftLage.js"; import { vorschlagSatz } from "../zahlenLage.js"; import { InfoSatz } from "./InfoLage.jsx"; import GeldZwillingPanel from "../../zwillingRegler/verhalten/GeldZwilling.jsx";
 import { useQuery } from "@tanstack/react-query"; import { useRechnregEineQuelle } from "../../ln/useRechnregEineQuelle1213.js"; import GeldRuhig from "./GeldRuhig1223.jsx";   // Z1 N3 (13.12)
 import { queryClient } from "../../../data/queryClient.js"; import { mieteNichtGemessen, materialAusCache, MIETE_NICHT_GEMESSEN_TITEL, MIETE_NICHT_GEMESSEN_TEXT } from "../mieteNichtGemessen.js";   // audit 05.12 D4 (M11) : affichage seulement
 import { fehlerKlartext } from "../../../lib/fehlerKlartext.js";   /* N2 13.12 : le motif du serveur en allemand, jamais brut (« upstream timeout ») */ import ZentraleKopf from "../../gemeinsam/ZentraleKopf.jsx"; import { tt, activeLocale } from "../../../i18n.js"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx";   // M3 audit-fix 08.12 (16)
@@ -595,10 +595,10 @@ export function ZuordnungTab({ st, data, toast, drole, schreibRechte = null }) {
     <div className="kf-lt stk">
       <section data-anker="statistiker-remontees" className="sec">
         <div className="sec-h"><span className="sec-n">{secIkone("📥")}</span>
-          <span className="sec-t">{tt("KOSTEN-ZUORDNUNG — VORSCHLÄGE")} ({offen.length})</span></div>
+          <span className="sec-t">{tt("KOSTEN-ZUORDNUNG — VORSCHLÄGE")} ({zahlOderStrich(offen.length)})</span></div>
         <div className="sec-b">
           <div className="hint">{tt("Alle Kosten mit Bezug zu einer Baustelle steigen mit einem Zuordnungs-Vorschlag hier auf. Vorschlag annehmen, oder ablehnen und manuell zuordnen.")}</div>
-          {controllingInfoAn() && liste.length > 0 && <p className="wl-satz">{vorschlagSatz(offen, liste.length)}</p>}{offen.length > 0 && darfKosten && <div className="st-massen">
+          {controllingInfoAn() && liste.length > 0 && <InfoSatz anker="statistik.vorschlag-satz" titel="Kosten-Zuordnung" satz={vorschlagSatz(offen, liste.length)} />}{offen.length > 0 && darfKosten && <div className="st-massen">
             <button className="btn ok" disabled={busy} onClick={alleAnnehmen}>
               ⚡ {busy ? tt("…") : tt("Alle Vorschläge annehmen")} ({offen.length})
             </button>
@@ -639,7 +639,7 @@ export function ZuordnungTab({ st, data, toast, drole, schreibRechte = null }) {
 
       <section className="sec">
         <div className="sec-h"><span className="sec-n">{secIkone("✅")}</span>
-          <span className="sec-t">{tt("BEREITS ZUGEORDNET")} ({erledigt.length})</span></div>
+          <span className="sec-t">{tt("BEREITS ZUGEORDNET")} ({zahlOderStrich(erledigt.length)})</span></div>
         <div className="sec-b">
           {rueckbar.length > 0 && darf &&
             <button data-anker="statistiker-alle-zuruecksetzen" className="btn ghost" style={{ marginBottom: 8 }} disabled={busy} onClick={alleZuruecksetzen}>

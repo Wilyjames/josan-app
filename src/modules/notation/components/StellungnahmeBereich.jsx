@@ -10,7 +10,7 @@
 //      (0–100 : bestätigt-Quote + Pünktlichkeit) + Gesamt-Zuverlässigkeit.
 //      Sichtbar nur für Disposition/Leitung — NIE für den Mitarbeiter (§3.4).
 // ============================================================
-import { leerSatz } from "../../../lib/planUngelesen.js"; import { useCallback, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { leerSatz, QUELLE } from "../../../lib/planUngelesen.js"; import { useCallback, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { useSinnMelden, notationKonstate } from "../../zwillingZustand/assistenten.js";   // Z1 fix 4 (zeilenneutral)
 import { tt } from "../../../i18n.js"; import Hinweis from "../../../components/Hinweis.jsx"; /* MOBIL-B (30.11.2026) · P2-5 : le `title` au tap et au focus */ import { schalterAn } from "../../../data/backendFlag.js";   // P85 (T41)
 import { frage } from "../../../lib/frage.js";
@@ -902,7 +902,7 @@ export default function StellungnahmeBereich({ toast, akteur = "einsatzleiter", 
           {!noten.length &&
             <LeerOderFehlerSchalter quelle={NOTATION_KEY}><div className="empty">
               <span className="empty-ic" aria-hidden="true">★</span>
-              {tt(leerSatz("Noch keine Bewertungen."))}
+              {tt(leerSatz("Noch keine Bewertungen.", QUELLE.notation))}
             </div></LeerOderFehlerSchalter>}
           <div className="kf-liste ganz st-liste">
             {noten.map(({ m, n, quote, gesamt, beantwortet, objektivLive }) => {
@@ -967,7 +967,7 @@ export default function StellungnahmeBereich({ toast, akteur = "einsatzleiter", 
                   déjà traduites. La phrase d'explication est proposée à la
                   session dans `i18n_manquant`. */}
               <div className="kf-item-h">
-                <b className="kf-item-t">☆ {tt(leerSatz("Noch keine Bewertungen."))} ({ohneNote.length})</b>
+                <b className="kf-item-t">☆ {tt(leerSatz("Noch keine Bewertungen.", QUELLE.notation))} ({ohneNote.length})</b>
               </div>
               <div className="kf-lt-akt no-print st-akt">
                 <JosanWahl className="inp no-print w-text" value={ersterMa}

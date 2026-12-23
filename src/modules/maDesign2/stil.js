@@ -71,6 +71,8 @@ html[data-theme="dark"] .maapp .mx-q-blatt .mx-sh-f .mx-btn.pri{background:var(-
 /* « Auftraggeber A · A-2291 » : repli plutôt que coupe (320) ; le numéro reste entier. */
 .maapp .mx-sc-k.mx-q-kunde{flex-wrap:wrap;white-space:normal;row-gap:var(--sp-1)}
 .maapp .mx-sc-k.mx-q-kunde .mx-q-anr,.maapp .mx-sc-k.mx-q-kunde .mx-fnc{white-space:nowrap}
+.maapp .mx-sc-f>.mx-pc{max-width:100%;min-width:0;white-space:normal}
+.maapp .mx-nub.mx-q-andere-wo{flex-direction:column;align-items:flex-start;gap:0}
 .maapp .mx-pl-empty .mx-btn.mx-q-verf{min-height:${ZIEL};margin-top:var(--sp-2);align-self:center}
 /* M20 (A, inventaire MA) : cible 44 px dans Plan et Stunden, par le jeton --mx-ziel de la coque (1b) et la même zone
    invisible centrée (::after) : pied du Plan « Wecker laden / Push aufs Handy / Notfall » (42 au bureau), liens du

@@ -8,13 +8,15 @@ import { mehrBekannt, mehrDa, punktVon } from "./info.js";
 import { tonVon } from "./ton.js";
 import { bisKopf } from "./zeit.js";
 import { sucheVon, zeigen } from "./zeigen.js";
+import { genauer } from "./zielOrt.js";
+import { faltenOeffnenFuer } from "../../../lib/hotfixEntlasten1215.js";
 import { kurzGeste, kurzTag, kurzTitel, ortVon } from "./zeile.js";
 import LinienIcon from "../../gemeinsam/LinienIcon.jsx";
 import { bildVon } from "./bild.js";
 import "./stil.css";
 
-// une adresse avec un Kasten ou un ancrage : l'app s'y pose elle-même ; `such` : la carte connaît l'objet, c'est lui qui vient sous les yeux
-const hin = (oeffnen, x, mote) => { const von = globalThis.location ? globalThis.location.pathname : null, r = oeffnen(x.ziel, x), such = x.such || [], anker = (x.ziel && x.ziel.anker) || null, selbst = !such.length && /\/kasten-/.test((x.ziel && x.ziel.pfad) || ""); zeigen(selbst ? [] : mote, { anker: selbst, von, such, sonst: anker ? [anker] : [] }); return r; };
+// une adresse avec un Kasten : l'app s'y pose elle-même ; avec un ancrage : la ligne se cherche à cet endroit. Un ancrage que l'écran ne porte pas (il y en a) : les mots de la carte. « Fall öffnen » pose le dossier sur la Lage : rien à chercher derrière. `such` : la carte connaît l'objet, c'est lui qui vient sous les yeux.
+export const hin = (oeffnen, ding, mote) => { const x = genauer(ding), von = globalThis.location ? globalThis.location.pathname : null, r = oeffnen(x.ziel, x), such = x.such || [], selbst = !such.length && !!x.ziel && /\/kasten-/.test(x.ziel.pfad || ""); zeigen(selbst || (x.ziel && x.ziel.view === "lage") ? [] : mote, { anker: selbst, ort: (x.ziel && x.ziel.anker) || null, falten: faltenOeffnenFuer, von, such }); return r; };
 export const Zn = ({ children, ...p }) => <section className="zn" {...p}>{children}</section>;
 export const ZnTitel = ({ children }) => <h2 className="zn-titel">{children}</h2>;
 export const ZnAbschnitt = ({ titel, neben = null, children, ...p }) => <div className="zn-abschnitt" {...p}><h3>{titel}{neben ? <small>{neben}</small> : null}</h3>{children}</div>;
@@ -84,8 +86,17 @@ export function ZnListe({ eintraege, oeffnen, vorn = 5, gesamt = null, onAlle = 
     {n > sicht.length && (onAlle || eintraege.length > sicht.length) ? <ZnKnopf data-geste="zn-alle-zeilen" onClick={onAlle || (() => setAlle(true))}>{tt("Alle zeigen")} ({n})</ZnKnopf> : null}
   </>;
 }
-export const ZnGruppe = ({ gruppe: g, oeffnen }) => <li className="zn-gruppe" data-thema={g.regel}><b>{g.anzahl}</b><span>{tt(g.thema)}<small>{tt(g.einheit)}</small></span>{g.entscheidet ? <ZnEntscheidet wer={g.entscheidet} /> : <ZnKnopf onClick={() => hin(oeffnen, g, [])}>{tt(g.geste)}</ZnKnopf>}</li>;
-export const ZnGruppen = ({ gruppen, oeffnen }) => <ul className="zn-liste">{gruppen.map((g) => <ZnGruppe key={g.regel} gruppe={g} oeffnen={oeffnen} />)}</ul>;
+/** Un sujet. Son écran fermé à ce profil, il n'y a pas de liste à ouvrir : « Fall öffnen » ne montrait que le dernier cas. Plusieurs cas : ils se déplient ici, chacun avec sa ligne. */
+export function ZnGruppe({ gruppe: g, oeffnen, eintraege = [] }) {
+  const [auf, setAuf] = useState(false), id = useId(), ids = new Set(g.ids || []), faelle = g.ziel && g.ziel.view === "lage" ? eintraege.filter((e) => (e.ids || []).some((x) => ids.has(x))) : [], liste = faelle.length > 1;
+  return (
+    <li className="zn-gruppe" data-thema={g.regel}><b>{g.anzahl ?? "–"}</b><span>{tt(g.thema)}<small>{tt(g.einheit)}</small></span>
+      {liste ? <ZnKnopf aria-expanded={auf} aria-controls={auf ? id : undefined} onClick={() => setAuf((x) => !x)}>{tt(auf ? "Weniger zeigen" : "Alle zeigen")}</ZnKnopf> : g.entscheidet ? <ZnEntscheidet wer={g.entscheidet} /> : <ZnKnopf onClick={() => hin(oeffnen, g, [])}>{tt(g.geste)}</ZnKnopf>}
+      {liste && auf ? <ul className="zn-faelle" id={id}>{faelle.map((e) => <li key={e.id}><button type="button" data-eintrag={e.id} onClick={() => hin(oeffnen, e, sucheVon(e))}><span><b>{e.wo || e.person || tt(e.was)}</b><small>{[e.wo && e.person !== e.wo ? e.person : null, e.wann, e.bis ? `${tt("bis")} ${e.bis}` : null, tt(e.geste)].filter(Boolean).join(" · ")}</small></span><i aria-hidden="true">›</i></button></li>)}</ul> : null}
+    </li>
+  );
+}
+export const ZnGruppen = ({ gruppen, oeffnen, eintraege }) => <ul className="zn-liste">{gruppen.map((g) => <ZnGruppe key={g.regel} gruppe={g} oeffnen={oeffnen} eintraege={eintraege} />)}</ul>;
 /** La direction : ce qui presse chez un autre et que personne n'a pris. Rien : rien ne s'écrit. */
 export const ZnAndere = ({ andere, oeffnen }) => (andere && andere.length ? <ZnAbschnitt titel={tt("Eilig bei anderen")} data-andere={andere.length}><ul className="zn-liste">{andere.slice(0, 5).map((e) => <ZnEintrag key={e.id} eintrag={e} oeffnen={oeffnen} />)}</ul>{andere.length > 5 ? <p className="zn-satz">{andere.length - 5} {tt("weitere")}</p> : null}</ZnAbschnitt> : null);
 /** Ce qui est arrivé pendant que l'écran est ouvert, sans déplacer les cartes déjà montrées (liste.neue, liste.neueZeigen). */

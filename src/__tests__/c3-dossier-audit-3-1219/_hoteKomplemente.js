@@ -70,6 +70,16 @@ export const HOTE = Object.freeze({
       ["import { isoDay, heuteIso, jahrStelle } from", "import { isoDay, heuteIso } from"],
       ["year: jahrStelle(), ...(fixGros2An()", 'year: "2-digit", ...(fixGros2An()'],
       ["year: jahrStelle(), hour:", 'year: "2-digit", hour:'],
+      // MA-3 (23.12) : « Dossiers 0 » n'est pas dit d'une source non lue
+      [' import { zahlOderStrich } from "../../../lib/planUngelesen.js";', ""],
+      ["{zahlOderStrich(zahl)}", "{zahl}"],
+      ['<span className="sec-t">{tt("DATENCENTER")} ({zahlOderStrich(dz.meine.length)})', '<span className="sec-t">{tt("DATENCENTER")} ({dz.meine.length})'],
+      ['zahl={zahlOderStrich(dossiers.gruppen.length)}', 'zahl={dossiers.gruppen.length}'],
+      [' : zahlOderStrich(dz.bilanz.neu)}', ' : dz.bilanz.neu}'],
+      [' : zahlOderStrich(dz.bilanz.in_bearbeitung)}', ' : dz.bilanz.in_bearbeitung}'],
+      [' : zahlOderStrich(dz.bilanz.bearbeitet)}', ' : dz.bilanz.bearbeitet}'],
+      [' : zahlOderStrich(dz.bilanz.archiviert)}', ' : dz.bilanz.archiviert}'],
+      ['{tt("Alle")} ({zahlOderStrich(dz.meine.length)})', '{tt("Alle")} ({dz.meine.length})'],
     ].map((p) => Object.freeze(p))),
   }),
   KommTeam: Object.freeze({

@@ -41,7 +41,7 @@ describe("Mein digitaler Zwilling, neu (Z1)", () => {
     expect(h).toContain("für dich"); expect(h).not.toContain("im ganzen Büro"); expect(h).toContain("Für dich heute noch nichts."); expect(h).toContain("Heute für andere im Büro erledigt: 1 Schritt"); expect(h).toContain("3 weitere Schritte von heute"); expect(h).toContain("für dein Profil nicht sichtbar");
   });
   it("rechnet noch: kein « nichts liegt bei dir »; Vertretung und « Eilig bei anderen » werden gezeigt", () => {
-    const l = { ...LISTE, eintraege: [], vorn: [], nichtGelesen: ["Aufgaben"], laedt: ["Aufgaben"], hinweis: "Heute vertritt dich Büro.", andere: LISTE.vorn.slice(0, 1) }, h = bild({ liste: l });
+    const l = { ...LISTE, eintraege: [], karten: [], vorn: [], nichtGelesen: ["Aufgaben"], laedt: ["Aufgaben"], hinweis: "Heute vertritt dich Büro.", andere: LISTE.vorn.slice(0, 1) }, h = bild({ liste: l });
     expect(h).toContain("Weitere Fälle werden noch gelesen"); expect(h).toContain("Wird geladen …"); expect(h).not.toContain("Nicht gelesen"); expect(h).not.toContain("Gerade liegt nichts bei dir."); expect(h).toContain("Heute vertritt dich Büro."); expect(h).toContain("Eilig bei anderen");
   });
   it("was nur mitgesehen wird, steht unter eigenem Titel, nach dem Eigenen", () => {
@@ -54,7 +54,7 @@ describe("Mein digitaler Zwilling, neu (Z1)", () => {
   });
   it("oben steht dieselbe Zahl wie in der Lage; « Alle zeigen » kommt erst nach achtzig Karten und nennt ihre Zahl", () => {
     const l = { ...LISTE, karten: [...LISTE.vorn, { ...LISTE.vorn[0], id: "mehr" }], eintraege: [...LISTE.vorn, ...LISTE.vorn, ...LISTE.vorn], laedt: [] }, h = bild({ liste: l });
-    expect(h).toContain(`<b>${l.eintraege.length}</b> offen`); expect(h).toContain('data-eintrag="mehr"'); expect(h).not.toContain("Alle zeigen");
+    expect(h).toContain(`<b>${l.eintraege.length}</b> offen`); expect(h).toContain('data-eintrag="mehr"'); expect(h).not.toContain('data-geste="zn-alle"');   // « Alle zeigen » d'un sujet déplie ses cas : un autre bouton
     const viele = Array.from({ length: 95 }, (_, i) => ({ ...LISTE.vorn[0], id: `k${i}` })), v = bild({ liste: { ...LISTE, karten: viele, eintraege: viele, vorn: viele.slice(0, 5), andere: [], laedt: [] } });
     expect(zahl(v, /data-eintrag="k/g)).toBe(80); expect(v).toContain("Alle zeigen (95)");
   });
@@ -92,11 +92,11 @@ describe("Mein digitaler Zwilling, neu (Z1)", () => {
   });
   it("Neues wird gezählt, nicht dazwischengeschoben; erster Lauf: « werden geladen », nicht « 0 von 7 »; « Alle zeigen » zeigt die Karten", () => {
     const h = bild({ liste: { ...LISTE, neue: 3, neueZeigen: nichts } }); expect(h).toContain('data-geste="zn-neue"'); expect(h).toContain("3 neue anzeigen"); expect(h.indexOf("zn-neue")).toBeGreaterThan(h.lastIndexOf("data-eintrag=")); expect(bild()).not.toContain("zn-neue");
-    const v = bild({ liste: { ...LISTE, vorn: [], vorlaeufig: true, neue: 2 } }); expect(v).toContain("Deine Fälle werden geladen"); expect(v).not.toMatch(/0 von|Alle zeigen|zn-neue|Gerade liegt nichts/);
+    const v = bild({ liste: { ...LISTE, vorn: [], vorlaeufig: true, neue: 2 } }); expect(zahl(v, /data-eintrag=/g)).toBe(LISTE.karten.length); expect(v).toContain("wird gelesen …"); expect(v).not.toMatch(/0 von|Alle zeigen|Gerade liegt nichts|<b>\d+<\/b> offen/);   // Prod, 23.12., 23:31: 14 Sekunden ohne eine Zeile ; was gelesen ist, steht sofort da, nur die Zahl wartet
     const F = { ...LISTE.eintraege[0], id: "fremd", ids: ["fremd"], meins: false }, w = bild({ liste: { ...LISTE, eintraege: [F], karten: [F], vorn: [F], vorlaeufig: true } });   // K11: der Platz des Eigenen steht oben, « nichts zugeteilt » wäre noch nicht wahr
     expect(w).toContain("Deine Fälle werden geladen"); expect(w).toContain("Das siehst du mit, zuständig sind andere"); expect(w).not.toContain("Dir selbst ist nichts zugeteilt"); expect(w.indexOf("Deine Fälle werden geladen")).toBeLessThan(w.indexOf("Das siehst du mit"));
-    expect(bild({ liste: { ...LISTE, vorn: [], vorlaeufig: false, laedt: [] } })).toMatch(/Deine Fälle werden geladen/);   // nie « 0 von 2 », auch ohne das Zeichen
-    const viele = { ...LISTE, karten: [...LISTE.vorn, { ...LISTE.vorn[0], id: "mehr" }] }, t = bild({ liste: { ...viele, laedt: ["Aufgaben"] } }); expect(t).toContain("Alle zeigen"); expect(t).not.toMatch(/\d+ von \d+|Alle zeigen: /);   // kein Gesamt, solange etwas unterwegs ist
+    expect(bild({ liste: { ...LISTE, karten: [], vorn: [], vorlaeufig: false, laedt: [] } })).toMatch(/Deine Fälle werden geladen/);   // nie « 0 von 2 », auch ohne das Zeichen
+    const viele = { ...LISTE, karten: [...LISTE.vorn, { ...LISTE.vorn[0], id: "mehr" }] }, t = bild({ liste: { ...viele, laedt: ["Aufgaben"] } }); expect(t).toContain('data-eintrag="mehr"'); expect(t).not.toMatch(/\d+ von \d+|Alle zeigen|<b>\d+<\/b> offen/);   // kein Gesamt, solange etwas unterwegs ist
     expect(bild({ liste: { ...LISTE, eintraege: [], karten: [], vorn: [], vorlaeufig: false, nichtGelesen: [], laedt: [] } })).toContain("Gerade liegt nichts bei dir.");
     const k = [...LISTE.vorn, { ...LISTE.vorn[0], id: "mehr" }]; expect(bild({ liste: { ...LISTE, karten: k } })).toContain('data-eintrag="mehr"');
   });
@@ -124,6 +124,13 @@ describe("Mein digitaler Zwilling, neu (Z1)", () => {
   it("Stil: keine px außer 1px, keine Farbe im Klartext", () => {
     const css = fs.readFileSync(new URL("../mein.css", import.meta.url), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
     expect((css.match(/[\d.]+px/g) || []).filter((x) => x !== "1px")).toEqual([]); expect(css).not.toMatch(/#[0-9a-f]{3,8}\b/i);
+  });
+  it("ordre que ce profil ne décide pas : la phrase du serveur à la place des boutons ; clé éteinte : comme hier", () => {
+    const E = "Das entscheidet: Fuhrpark, Einsatzleitung, Geschäftsführung.", g = (p) => bild({ vorschlaege: { mindestens: false, gruppen: [{ id: "g", geste: "g", thema: "Thema", status: "vorschlag", sammel: "nein", meins: true, anzahl: 2, ids: ["1", "2"], bis: null, auftraege: null, ...p }] } });
+    expect(g({ darf: false, meins: false, entscheidet: E })).toContain(E); expect(g({ darf: false, meins: false, entscheidet: E })).not.toContain("Alle verwerfen"); expect(g({ darf: false, meins: false, entscheidet: E })).toContain("Ansehen");
+    expect(g({ darf: true })).toBe(g({})); expect(g({})).toContain("Alle verwerfen"); expect(g({ darf: "teils" })).toContain("Alle verwerfen");
+    const u = (a) => bild({ onKlaeren: nichts, unklar: unklareVon({ anzahl: 1, zeilen: [{ id: "u", geste: "x", status: "fehler", entwurf: {}, ...a }] }) });
+    expect(u({ darf_entscheiden: false, entscheidet: E })).toContain(E); expect(u({ darf_entscheiden: false, entscheidet: E })).not.toContain("Noch einmal ausführen"); expect(u({ darf_entscheiden: true, entscheidet: E })).toBe(u({}));
   });
   it("ordre du Chef, 19:40 : la liste d'abord, une ligne par chose ; tout le reste fermé dessous, avec son nombre ; « nicht gelesen » se voit sans ouvrir", () => {
     const h = bild({ liste: { ...LISTE, nichtGelesen: ["Fuhrpark"], laedt: [] }, unklar: null, getan: null, weiteres: () => null }), vor = h.slice(0, h.indexOf("zn-fach"));

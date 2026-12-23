@@ -27,7 +27,7 @@ import { adressePruefen, adresseBlockiert, adresseAusText, adresseAusPunkt } fro
 import { AdressVorschlag } from "../../einsatzsteuerung/components/AdressenErfassen.jsx";
 import { schaetzeRoute } from "../km.js";
 import { adressPruefer, zielUebernehmen } from "../adressPruefung.js";   // HOTFIX TANK 07.12 : adresse de la Baustelle
-import { useKraftstoff, useFahrzeuge, useMeineSchichten, VERBRAUCH_REGELN_QK } from "../hooks.js";
+import { useKraftstoff, useFahrzeuge, useMeineSchichten, VERBRAUCH_REGELN_QK } from "../hooks.js"; import { leerSatz } from "../../../lib/planUngelesen.js";
 // ORDRE DE PROPRIETAIRE (24.10) — la Weg-Toleranz du Vorschlag : une RÈGLE lue au
 // repository (même clé de cache que le Leitstand, aucune seconde autorité),
 // appliquée par le fabricant unique (logic.js#betragVorschlag), jamais en dur.
@@ -756,7 +756,7 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
               {schichtenLaedt && <div className="hint">{tt("Schichten werden geladen …")}</div>}
               {!schichtenLaedt && !schichten.length &&
                 <div className="hint">
-                  {tt("Keine anstehende Schicht gefunden — wähle Besonderheit und beschreibe die Fahrt.")}
+                  {tt(leerSatz("Keine anstehende Schicht gefunden — wähle Besonderheit und beschreibe die Fahrt."))}
                   {/* Une liste vide sans explication laisse croire à une panne :
                       on dit POURQUOI (règle métier) au lieu de rien. */}
                   <div className="fns" style={{ marginTop: 4 }}>

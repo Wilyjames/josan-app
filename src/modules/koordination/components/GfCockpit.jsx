@@ -10,7 +10,7 @@
 //                  Mitarbeiter-Dashboard, Aufgabe zuweisen)
 //    · berichte  — Berichte, die die Abteilungen hochmelden
 // ============================================================
-import { oderLuecke } from "../../../lib/planUngelesen.js"; import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react"; import WarumZahl from "../../smart/components/WarumZahl.jsx"; import { herkunftGewinn } from "../../../lib/smart/herkunftZahlen.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { stammZielFuer } from "../stammZiel.js"; /* VT2609 #26 (M1.ba-02) : la ligne vise la personne — posé sur une ligne existante, des bancs citent GfCockpit.jsx par numéro de ligne */ import { useEffektPlan, kompassNachEffekt } from "../../zwillingRegler/conceptReste/listen.js"; /* Z1 C16 (13.12) : tri par effet sous zwilling:concept_reste_1213 — AUS : la liste d'hier */
+import HauptZahl from "./HauptZahl.jsx"; import { oderLuecke, zahlOderStrich } from "../../../lib/planUngelesen.js"; import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react"; import WarumZahl from "../../smart/components/WarumZahl.jsx"; import { herkunftGewinn } from "../../../lib/smart/herkunftZahlen.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { stammZielFuer } from "../stammZiel.js"; /* VT2609 #26 (M1.ba-02) : la ligne vise la personne — posé sur une ligne existante, des bancs citent GfCockpit.jsx par numéro de ligne */ import { useEffektPlan, kompassNachEffekt } from "../../zwillingRegler/conceptReste/listen.js"; /* Z1 C16 (13.12) : tri par effet sous zwilling:concept_reste_1213 — AUS : la liste d'hier */
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import GfKette from "../../zwillingRegler/verhalten/GfKette.jsx"; import RessourcenKarte from "../../autopilotRessourcen/RessourcenKarte.jsx"; /* AUTO-RES (14.12) : la carte des Ressourcen chez la GF, je_bereich d'AUTO (zwilling:autopilot_1214 + autopilot:res_1214 ; AUS : rien) */   /* Z1 HF3 annexe 5 (13.12) : la chaîne et ses exceptions (zwilling:modul_verhalten_1213 + Leitstand) — AUS : rien */
 import { scrollMerken, scrollSetzen, scrollWiederherstellen } from "../../../lib/scrollRueckkehr.js";
 import { useQuery } from "@tanstack/react-query"; import { lvCockpitLesen, lvCockpitStand, LV_COCKPIT_QK } from "../../projekte/lvCockpit.js";   // lv-lose L3
@@ -37,7 +37,7 @@ import { kompassFuerProfil } from "../../../lib/kompass.js";
 // 29.09.2026 · D4 — LE MORGEN-DIGEST DEVIENT UNE VUE DE LA FILE UNIQUE.
 import EntscheidungsSicht from "./EntscheidungsSicht.jsx";
 // 30.09.2026 · D5 — la file unique sous son propre nom (vue « entscheidungen »).
-import Entscheidungsfeld from "./Entscheidungsfeld.jsx"; import { EntscheidungenNeu, entscheidungenNeuAn } from "../../zwillingNeu/entscheidung/tor.jsx"; import GfAufgabenblick from "./GfAufgabenblick.jsx"; import GfKontrolle from "./GfKontrolle.jsx"; import { gfProfilV2An, gfReiterAktiv } from "../gfKontrolle.js"; import GfReiter from "./GfReiter.jsx"; import { entscheidungenFuer } from "../../../lib/entscheidungen.js";   // gf38 L3-L4 (13.11) : vues gfaufgaben/gfkontrolle, montées seulement si read_from["gf:profil_v2"]="an"
+import Entscheidungsfeld from "./Entscheidungsfeld.jsx"; import { EntscheidungenNeu, entscheidungenNeuAn } from "../../zwillingNeu/entscheidung/tor.jsx"; import GfAufgabenblick from "./GfAufgabenblick.jsx"; import GfKontrolle from "./GfKontrolle.jsx"; import { gfProfilV2An, gfReiterAktiv } from "../gfKontrolle.js"; import GfReiter from "./GfReiter.jsx"; import { useWiederkehrMelden } from "../wiederkehrMelden1223.js"; import { entscheidungenFuer } from "../../../lib/entscheidungen.js";   // gf38 L3-L4 (13.11) : vues gfaufgaben/gfkontrolle, montées seulement si read_from["gf:profil_v2"]="an"
 import {
   weltFuerKoordination, digestSicht, ankerFuerRegel, kachelRegel, D4_ANKER,
 } from "../sichten.js";
@@ -56,7 +56,7 @@ import { materialKachel, offeneRueckgaben } from "../../material/logic.js";
 import { ablaufVorschau, vorschauQuelle } from "../../../lib/vorschauAblauf.js"; import { dossierGelesen } from "../../verwaltung/dossierGelesen.js";
 // K2 et K3 (01.10.2026) : la file de decision recoit ENFIN un producteur pour
 // `pflicht_vor_einsatz`, et la veille des incoherences du Datencenter.
-import { pflichtVorEinsatzFuerSchale, mitNachweisErinnerungen } from "../../datencenter/deckungLage.js";   // AUD-D19-G1-014 : le même bâtisseur que la coque
+import { pflichtVorEinsatzFuerSchale, mitNachweisErinnerungen } from "../../datencenter/deckungLage.js"; import { medizinStand, nurBeantwortet } from "../../verwaltung/medizinUrteil.js";   // AUD-D19-G1-014 : le même bâtisseur que la coque
 import { useDokumentAuffaelligkeiten } from "../../datencenter/veilleQuelle.js";
 // 03.09.2026 (17 h) · K-1677 — LE DOMICILE UNIQUE DU MOT DU RÉGIME CARBURANT.
 // `statistik/logic.js` est du calcul pur : ni écran, ni PDF, ni Excel, ni DATEV
@@ -180,7 +180,7 @@ import { useRechnregEineQuelle } from "../../ln/useRechnregEineQuelle1213.js"; /
   const ub = useUnbestaetigt(week, { waState });
   const dokVeille = useDokumentAuffaelligkeiten((data && data.weeks) || []); const st = useStatistik(); const lohnZaehlt = useLohnPforte(data); const fkQ = useFirmenQuellen(); const lkQ = useQuery({ queryKey: LOHNKOSTEN_QK, queryFn: () => lohnkostenRepository.liste() }); const ezQ = useQuery({ queryKey: ERLOES_SCHICHT_QK, queryFn: () => erloesSchichtRepository.list() }); const lvQ = useQuery({ queryKey: LV_COCKPIT_QK, queryFn: lvCockpitLesen }); const gfGefallen = useQuelleGefallen(GF_GELD_QUELLEN); const schnell = gfCockpitSchnellAn(); const jahrSchluessel = [data, fin, fuelwk, rechnreg, ist, befund, lohnZaehlt, ezQ.data, ...stTeile(st), fkQ.data, lkQ.data, periode, ankerTag(anker)]; const jahrRechnen = () => jahrPlatz(jahrSchluessel, () => firmenErgebnis({ data, fin, fuelwk, rechnreg, ist, st, quellen: fkQ.data, lohnAgregate: lkQ.data, periode: "jahr", anker: new Date(), befund, lohnZaehlt, schichtRechnung: schichtRechnungKarte(ezQ.data), ...(anker ? { periode, anker } : {}) })); const jahrBereit = !!(schnell && data && data.weeks && data.weeks.length) && !(ohneJahr || st.laedt || fkQ.isLoading || lkQ.isLoading || ezQ.isLoading); const jahrDa = useInSchritten(jahrBereit, jahrPlatz, jahrSchluessel, () => firmenErgebnisSchritte({ data, fin, fuelwk, rechnreg, ist, st, quellen: fkQ.data, lohnAgregate: lkQ.data, periode: "jahr", anker: new Date(), befund, lohnZaehlt, schichtRechnung: schichtRechnungKarte(ezQ.data), ...(anker ? { periode, anker } : {}) })); const jahrVorab = useMemo(() => { if (!schnell || !(data && data.weeks && data.weeks.length)) return null; if (ohneJahr || st.laedt || fkQ.isLoading || lkQ.isLoading || ezQ.isLoading || !jahrDa) return { warten: true }; try { return { jahr: jahrRechnen() }; } catch (e) { return { fehler: e }; } }, [schnell, data, fin, fuelwk, rechnreg, ist, periode, anker, befund, lohnZaehlt, st.alleKosten, st.zuordnungen, st.einstellungen, st.echterKraftstoff, fkQ.data, lkQ.data, ezQ.data, st.laedt, fkQ.isLoading, lkQ.isLoading, ezQ.isLoading, ohneJahr, jahrDa]);   /* fix:gf_cockpit_schnell_1220 (LENTEUR ACCUEIL 20.12) : l'année (firmenErgebnis) écrite une fois, calculée AN dans son propre useMemo ; AUS : jahrVorab = null */   // GF-01 : la même carte que useFirmenErgebnisse   // 26.10.2026 : les entrées de la Statistik « Jahr »   // T28 (13.11) : gfGefallen, AUS → false
 
-  return useMemo(() => {
+  const medT = medizinStand(); return useMemo(() => { void medT;   // M2 23.12.2026 : la réponse du serveur médical refait le calcul
     let erloese = 0, lohn = 0, kraftstoff = 0, stundenJeName = new Map(), baustellen = new Map();
     // 03.09.2026 · K-1677 — le mot qui qualifie la somme voyage avec elle.
     let fuelModus = {};
@@ -334,7 +334,7 @@ import { useRechnregEineQuelle } from "../../ln/useRechnregEineQuelle1213.js"; /
       bestaetigungOffen: (week && !ub.laedt) ? ub.badge : undefined,
       belegeFehlen,
       kraftstoffOffen,
-      maNichtPlanbar: !dossierGelesen(vw) ? undefined : npl.map((x) => ({ title: x.name, person: x.name, id: x.id })),   // 066-F3 : la liste NOMMÉE (la file en tire les noms) ; le Digest garde le compte
+      maNichtPlanbar: !dossierGelesen(vw) || !nurBeantwortet(npl) ? undefined : npl.map((x) => ({ title: x.name, person: x.name, id: x.id })),   // 066-F3 : la liste NOMMÉE (la file en tire les noms) ; le Digest garde le compte
       lnFehlt: lnFehltNamen,
       lnAbgelehnt2x: eskalierteLn(lnState || {}, LN_ESKALATION_SCHWELLE),
       problemSchichten: week ? problemSchichten(week) : undefined,
@@ -348,7 +348,7 @@ import { useRechnregEineQuelle } from "../../ln/useRechnregEineQuelle1213.js"; /
     });
 
     return {
-      kennzahlen, kacheln, kachelDaten, stundenJeName, fuelModus, welt, geldFehler: geldFehler || gfGefallen, lohnFehlt: !!(jahr && jahr.lohnFehlt),
+      kennzahlen, kacheln, kachelDaten, stundenJeName, fuelModus, welt, geldFehler: geldFehler || gfGefallen, lohnFehlt: !!(jahr && jahr.lohnFehlt), ohneSatz: +(jahr && jahr.ohneSatz) || 0,
       digest: {
         unbestaetigt: ub.badge || 0, belegeFehlen, dokAb: dokAb.length,
         // n°334 : un seul nom pour ce fait, dans les DEUX cockpits — c'est
@@ -358,7 +358,7 @@ import { useRechnregEineQuelle } from "../../ln/useRechnregEineQuelle1213.js"; /
       },
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [data, fin, fuelwk, rechnreg, ist, periode, anker, befund, lohnZaehlt, st.alleKosten, st.zuordnungen, st.einstellungen, st.echterKraftstoff, fkQ.data, lkQ.data, ezQ.data, lvQ.data, week, lnState, waState, mitarbeiter, dokVeille, fp.kfzKosten, fp.fahrzeuge,
+  }, [data, fin, fuelwk, rechnreg, ist, periode, anker, befund, lohnZaehlt, st.alleKosten, st.zuordnungen, st.einstellungen, st.echterKraftstoff, fkQ.data, lkQ.data, ezQ.data, lvQ.data, week, lnState, medT, waState, mitarbeiter, dokVeille, fp.kfzKosten, fp.fahrzeuge,
       vw.kostenPositionen, vw.maDokumente, vw.dokumentTypen, vw.maFunktionen, lt.anfragen, ub.badge, ub.laedt, mat.inventar, mat.bewegungen, mat.rueckgaben,
       qualis, gfGefallen, jahrVorab]);
 }
@@ -485,7 +485,7 @@ export function ZahlenCockpit({ zahlen, mitarbeiter, noten, ko, akteur, benutzer
   //  prend maintenant le premier de la file — départ proche, impact sécurité
   //  ou financier, retard. Le nombre n'est pas l'urgence.
   // ============================================================
-  const digest = digestSicht(akteur, welt, dg);
+  const digest = digestSicht(akteur, welt, dg); useWiederkehrMelden(ko, digest);   /* anciens lots (23.12) : koordination:wiederkehr_melden_1223 (AUS : aucun appel) */
   // ============================================================
   //  01.10.2026 · S4 (Wortlaut 274, §9) — LE KOMPASS DE LA GESCHÄFTSFÜHRUNG.
   //
@@ -518,7 +518,7 @@ export function ZahlenCockpit({ zahlen, mitarbeiter, noten, ko, akteur, benutzer
           <span className="grow" />{onPeriode && periode && (() => { const p = periode.periode; const titel = (a) => periodenTitel(periodenKey(a, p), p); const zurueck = periodeSchritt(periode.anker, p, -1), vor = periodeSchritt(periode.anker, p, 1); return (<span className="seg gf-periode" data-anker="koordination.gf.periode">{GF_COCKPIT_PERIODEN.map((x) => <button key={x} type="button" className={p === x ? "on" : ""} aria-pressed={p === x} onClick={() => onPeriode({ periode: x, anker: periode.anker })}>{tt(periodeLabel(x))}</button>)}<button type="button" title={titel(zurueck)} aria-label={titel(zurueck)} onClick={() => onPeriode({ periode: p, anker: zurueck })}>‹</button><b className="tnum">{titel(periode.anker)}</b><button type="button" title={titel(vor)} aria-label={titel(vor)} onClick={() => onPeriode({ periode: p, anker: vor })}>›</button></span>); })()}
           {/* Une marge calculee sur des zeros non mesures est un chiffre faux :
               la pastille se tait au lieu d'annoncer 0 %. */}
-          {!ohneLohn && !geldStumm && k.marge != null && <span className={"kf-chip " + (k.gewinn >= 0 ? "gruen" : "rot")}>{tt("Marge")} {prozent(k.marge)}</span>}{!ohneLohn && !geldStumm && k.zuKassieren != null && <span className="kf-chip" data-anker="gf.zu-kassieren">{tt("Noch zu kassieren")} {geld(k.zuKassieren)}</span>}{!ohneLohn && !geldStumm && k.lohnkostenFehlen && <span className="kf-chip" title={k.lohnkostenFehlen.baustellen.join(", ")}>{k.lohnkostenFehlen.anzahl} {tt("Baustelle(n)")}: {tt("Lohnkosten fehlen")} — {tt("nicht in Gewinn und Marge")}</span>}
+          {!ohneLohn && !geldStumm && k.marge != null && <span className={"kf-chip " + (k.gewinn >= 0 ? "gruen" : "rot")}>{tt("Marge")} {prozent(k.marge)}</span>}{!ohneLohn && !geldStumm && k.zuKassieren != null && <span className="kf-chip" data-anker="gf.zu-kassieren">{tt("Noch zu kassieren")} {geld(k.zuKassieren)}</span>}{!ohneLohn && !geldStumm && k.lohnkostenFehlen && <span className="kf-chip" title={k.lohnkostenFehlen.baustellen.join(", ")}>{k.lohnkostenFehlen.anzahl} {tt("Baustelle(n)")}: {tt("Lohnkosten fehlen")} — {tt("nicht in Gewinn und Marge")}</span>}{!ohneLohn && !geldStumm && zahlen.ohneSatz > 0 && <span className="kf-chip orange" data-anker="koordination.gf.ohne-lohnsatz" title={tt("Ihre Stunden zählen mit 0 €: Kosten zu niedrig, Gewinn und Marge zu hoch.")}>{zahlen.ohneSatz} {tt("Mitarbeiter ohne Lohnsatz")}</span>}
           {(geldStumm || ohneLohn) && <span className="kf-chip" data-anker="koordination.gf.geld-nicht-gemessen">{tt("nicht gemessen")}</span>}
         </div>
         <div className="sec-b">
@@ -550,7 +550,7 @@ export function ZahlenCockpit({ zahlen, mitarbeiter, noten, ko, akteur, benutzer
       {/* Digest matinal (bonus) */}
       <section className="sec" data-anker={D4_ANKER.digest}>
         <div className="sec-h"><span className="sec-n">{secIkone("🌅")}</span>
-          <span className="sec-t">{tt("MORGEN-DIGEST")} ({digest.fakten.length + digest.ausserhalb.length})</span></div>
+          <span className="sec-t">{tt("MORGEN-DIGEST")} ({zahlOderStrich(digest.fakten.length + digest.ausserhalb.length)})</span></div>
         <div className="sec-b">
           {(() => {
             const jetzt = new Date();
@@ -650,7 +650,7 @@ export function ZahlenCockpit({ zahlen, mitarbeiter, noten, ko, akteur, benutzer
                 <div className="kf-item-h">
                   <b className="kf-item-t">{c.ic} {tt(c.titel)}</b>
                 </div>
-                <div className="gf-kachel-haupt">{(kachelNichtGemessenAn() && kachelLuecke(c, geldStumm)) || <>{c.haupt}</>}</div>
+                <div className="gf-kachel-haupt">{(kachelNichtGemessenAn() && kachelLuecke(c, geldStumm)) || <HauptZahl>{c.haupt}</HauptZahl>}</div>
                 {/* 05.09.2026 — l'alarme prend son rouge à la palette (C.red,
                     classe `gf-metrik.alarm`) : `var(--rot,#b3261e)` n'a jamais
                     existé comme jeton, le repli sortait un rouge étranger. */}
@@ -677,7 +677,7 @@ export function ZahlenCockpit({ zahlen, mitarbeiter, noten, ko, akteur, benutzer
                       <span key={i} className={"gf-metrik" + (m.alarm ? " alarm" : "")}
                         data-regel={regel || undefined}
                         data-entscheidung={ids || undefined}>
-                        {m.alarm ? "⚠ " : "• "}{tt(m.label)}: <b>{m.wert === NICHT_GEMESSEN_KACHEL ? tt(m.wert) : typeof m.wert === "number" ? m.wert.toLocaleString("de-DE") : m.wert}</b></span>
+                        {m.alarm ? "⚠ " : "• "}{tt(m.label)}: <b>{m.wert === NICHT_GEMESSEN_KACHEL ? tt(m.wert) : typeof m.wert === "number" ? zahlOderStrich(m.wert.toLocaleString("de-DE")) : zahlOderStrich(m.wert)}</b></span>
                     );
                   })}
                 </div>
@@ -690,13 +690,13 @@ export function ZahlenCockpit({ zahlen, mitarbeiter, noten, ko, akteur, benutzer
       {/* Dashboard par Mitarbeiter */}
       <section className="sec" data-anker="gf.ma-dashboard">
         <div className="sec-h"><span className="sec-n">{secIkone("👥")}</span>
-          <span className="sec-t">{tt("MITARBEITER-DASHBOARD")} ({dash.length})</span></div>
+          <span className="sec-t">{tt("MITARBEITER-DASHBOARD")} ({zahlOderStrich(dash.length)})</span></div>
         <div className="sec-b">
           <div className="hint">{tt("Netto-Arbeitsstunden je Mitarbeiter (aus dem Einsatzplan) und Leistungsnote — nur für die Direktion sichtbar, nie für den Mitarbeiter.")}</div>
           {!dash.length &&
             <div className="empty">
               <span className="empty-ic" aria-hidden="true">👥</span>
-              {tt("Noch keine Einsatzdaten.")}
+              {tt(oderLuecke("Noch keine Einsatzdaten."))}
             </div>}
           {/* 05.09.2026 — SOUS 620 px, LE TABLEAU DEVIENT DES CARTES NOMMÉES
               (langue de design premium, §9.2) : quatre colonnes sur 360 px
@@ -722,7 +722,7 @@ export function ZahlenCockpit({ zahlen, mitarbeiter, noten, ko, akteur, benutzer
                       {...klickbar(() => oeffne(...stammZielFuer(m)))}>
                       <td className="b" data-lbl={tt("Mitarbeiter")}>{m.name}</td>
                       <td className="fns" data-lbl={tt("Funktion")}>{m.funktion || "—"}</td>
-                      <td className="r mono" data-lbl={tt("Netto-Stunden")}>{String(m.stunden).replace(".", ",")} h</td>
+                      <td className="r mono" data-lbl={tt("Netto-Stunden")}>{zahlOderStrich(String(m.stunden).replace(".", ",") + " h")}</td>
                       <td className="r" data-lbl={tt("Note")}>{m.note != null ? <span className={"kf-chip " + (m.note >= 4 ? "gruen" : m.note >= 2.5 ? "orange" : "rot")}>{String(m.note).replace(".", ",")}</span> : "—"}</td>
                     </tr>
                   ))}

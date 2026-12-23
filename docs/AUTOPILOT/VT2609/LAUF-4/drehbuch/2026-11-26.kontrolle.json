@@ -119,7 +119,7 @@
     "anker": [
      "mitarbeiter-vorschuss"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:337 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.antragStellen : ansicht « ma », chemin « Mitarbeiter-App › Anträge › 💶 Vorschuss beantragen (et 🔄 Schicht-Tausch beantragen) »"
+    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:338 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.antragStellen : ansicht « ma », chemin « Mitarbeiter-App › Anträge › 💶 Vorschuss beantragen (et 🔄 Schicht-Tausch beantragen) »"
    }
   },
   {
@@ -2122,7 +2122,7 @@
     "anker": [
      "mitarbeiter-vorschuss"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:337 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.antragStellen : ansicht « ma », chemin « Mitarbeiter-App › Anträge › 💶 Vorschuss beantragen (et 🔄 Schicht-Tausch beantragen) »"
+    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:338 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.antragStellen : ansicht « ma », chemin « Mitarbeiter-App › Anträge › 💶 Vorschuss beantragen (et 🔄 Schicht-Tausch beantragen) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-vorschuss",
@@ -2293,7 +2293,7 @@
     "anker": [
      "mitarbeiter-vorschuss"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:337 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.antragStellen : ansicht « ma », chemin « Mitarbeiter-App › Anträge › 💶 Vorschuss beantragen (et 🔄 Schicht-Tausch beantragen) »"
+    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:338 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.antragStellen : ansicht « ma », chemin « Mitarbeiter-App › Anträge › 💶 Vorschuss beantragen (et 🔄 Schicht-Tausch beantragen) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-vorschuss",
@@ -2381,7 +2381,7 @@
     "anker": [
      "mitarbeiter-vorschuss"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:337 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.antragStellen : ansicht « ma », chemin « Mitarbeiter-App › Anträge › 💶 Vorschuss beantragen (et 🔄 Schicht-Tausch beantragen) »"
+    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:338 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.antragStellen : ansicht « ma », chemin « Mitarbeiter-App › Anträge › 💶 Vorschuss beantragen (et 🔄 Schicht-Tausch beantragen) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-vorschuss",
@@ -2490,7 +2490,7 @@
     "anker": [
      "mitarbeiter-vorschuss"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:337 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.antragStellen : ansicht « ma », chemin « Mitarbeiter-App › Anträge › 💶 Vorschuss beantragen (et 🔄 Schicht-Tausch beantragen) »"
+    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:338 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.antragStellen : ansicht « ma », chemin « Mitarbeiter-App › Anträge › 💶 Vorschuss beantragen (et 🔄 Schicht-Tausch beantragen) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-vorschuss",
@@ -18856,9 +18856,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.bestaetigen (src/modules/ln/rechnungRepository.js:191)",
+   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.bestaetigen (src/modules/ln/rechnungRepository.js:195)",
    "tor": "rechnungRepository.bestaetigen",
-   "torOrt": "src/modules/ln/rechnungRepository.js:191",
+   "torOrt": "src/modules/ln/rechnungRepository.js:195",
    "eingabe": {
     "key": "23.11-29.11.26|0",
     "nr": "RE-VT2609-9001",
@@ -18929,7 +18929,7 @@
      "porte": "rechnungRepository.bestaetigen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/ln/rechnungRepository.js:425",
+     "zeile": "src/modules/ln/rechnungRepository.js:429",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -18937,7 +18937,7 @@
      "porte": "rechnungRepository.bestaetigen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/ln/rechnungRepository.js:209",
+     "zeile": "src/modules/ln/rechnungRepository.js:213",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -18947,7 +18947,7 @@
      "porte": "rechnungRepository.bestaetigen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/ln/rechnungRepository.js:222",
+     "zeile": "src/modules/ln/rechnungRepository.js:226",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "la même facture sur le même Kasten pour le même montant ne se réécrit pas : la porte rend la Zuordnung existante, sans seconde ligne de Verlauf ni seconde cloche ; un autre numéro ou montant remplace l'entrée de la clé",
@@ -18957,7 +18957,7 @@
      "porte": "rechnungRepository.bestaetigen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/ln/rechnungRepository.js:224",
+     "zeile": "src/modules/ln/rechnungRepository.js:228",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "rechnung_zugeordnet",
@@ -18967,7 +18967,7 @@
      "porte": "rechnungRepository.bestaetigen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/ln/rechnungRepository.js:66",
+     "zeile": "src/modules/ln/rechnungRepository.js:70",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -19006,7 +19006,7 @@
     "anker": [
      "lnb-rechnung-abgleich"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/RechnungAbgleich.jsx:196 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.bestaetigen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Bestätigen & RE setzen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/RechnungAbgleich.jsx:229 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.bestaetigen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Bestätigen & RE setzen »"
    },
    "funktion": [
     "BE|lnb|lnb-rechnung-abgleich",
@@ -19022,9 +19022,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.bestaetigen (src/modules/ln/rechnungRepository.js:191)",
+   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.bestaetigen (src/modules/ln/rechnungRepository.js:195)",
    "tor": "rechnungRepository.bestaetigen",
-   "torOrt": "src/modules/ln/rechnungRepository.js:191",
+   "torOrt": "src/modules/ln/rechnungRepository.js:195",
    "eingabe": {
     "key": "23.11-29.11.26|0",
     "nr": "RE-VT2609-9001",
@@ -19064,7 +19064,7 @@
      "porte": "rechnungRepository.bestaetigen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/ln/rechnungRepository.js:425",
+     "zeile": "src/modules/ln/rechnungRepository.js:429",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Leistungsnachweise“ nicht schreiben",
@@ -19089,7 +19089,7 @@
     "anker": [
      "lnb-rechnung-abgleich"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/RechnungAbgleich.jsx:196 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.bestaetigen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Bestätigen & RE setzen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/RechnungAbgleich.jsx:229 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.bestaetigen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Bestätigen & RE setzen »"
    },
    "funktion": [
     "BE|lnb|lnb-rechnung-abgleich",
@@ -19115,9 +19115,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.bestaetigen (src/modules/ln/rechnungRepository.js:191)",
+   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.bestaetigen (src/modules/ln/rechnungRepository.js:195)",
    "tor": "rechnungRepository.bestaetigen",
-   "torOrt": "src/modules/ln/rechnungRepository.js:191",
+   "torOrt": "src/modules/ln/rechnungRepository.js:195",
    "eingabe": {
     "key": "23.11-29.11.26|2",
     "nr": "RE-VT2609-9002",
@@ -19138,7 +19138,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:rechnungzuordnung",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/ln/rechnungRepository.js:223"
+      "clefQuelle": "src/modules/ln/rechnungRepository.js:227"
      },
      {
       "was": "état final",
@@ -19168,14 +19168,14 @@
      "porte": "rechnungRepository.bestaetigen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/ln/rechnungRepository.js:223",
+     "zeile": "src/modules/ln/rechnungRepository.js:227",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:rechnungzuordnung",
-      "clefQuelle": "src/modules/ln/rechnungRepository.js:223"
+      "clefQuelle": "src/modules/ln/rechnungRepository.js:227"
      },
      "endzustand": "le sidecar rechnungzuordnung porte les deux Zuordnungen (B01 avec RE-VT2609-9001 et B02 avec RE-VT2609-9002) : la seconde écriture, rejouée sur l'état frais, relit la carte avant d'ajouter sa clé"
     }
@@ -19196,7 +19196,7 @@
     "anker": [
      "lnb-rechnung-abgleich"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/RechnungAbgleich.jsx:196 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.bestaetigen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Bestätigen & RE setzen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/RechnungAbgleich.jsx:229 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.bestaetigen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Bestätigen & RE setzen »"
    },
    "funktion": [
     "BE|lnb|lnb-rechnung-abgleich",
@@ -19215,9 +19215,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.zeitraumZuordnen (src/modules/ln/rechnungRepository.js:242)",
+   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.zeitraumZuordnen (src/modules/ln/rechnungRepository.js:246)",
    "tor": "rechnungRepository.zeitraumZuordnen",
-   "torOrt": "src/modules/ln/rechnungRepository.js:242",
+   "torOrt": "src/modules/ln/rechnungRepository.js:246",
    "eingabe": {
     "keys": [
      "23.11-29.11.26|0",
@@ -19294,7 +19294,7 @@
      "porte": "rechnungRepository.zeitraumZuordnen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/ln/rechnungRepository.js:425",
+     "zeile": "src/modules/ln/rechnungRepository.js:429",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -19302,7 +19302,7 @@
      "porte": "rechnungRepository.zeitraumZuordnen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/ln/rechnungRepository.js:262",
+     "zeile": "src/modules/ln/rechnungRepository.js:266",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -19312,7 +19312,7 @@
      "porte": "rechnungRepository.zeitraumZuordnen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/ln/rechnungRepository.js:272",
+     "zeile": "src/modules/ln/rechnungRepository.js:276",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "le lot déjà posé à l'identique (toutes les clés bestaetigt avec le même numéro) ne se réécrit pas : aucune seconde ligne de Verlauf ni seconde cloche",
@@ -19322,7 +19322,7 @@
      "porte": "rechnungRepository.zeitraumZuordnen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/ln/rechnungRepository.js:283",
+     "zeile": "src/modules/ln/rechnungRepository.js:287",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "rechnung_zeitraum_zugeordnet",
@@ -19332,7 +19332,7 @@
      "porte": "rechnungRepository.zeitraumZuordnen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/ln/rechnungRepository.js:66",
+     "zeile": "src/modules/ln/rechnungRepository.js:70",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -19386,9 +19386,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.zeitraumZuordnen (src/modules/ln/rechnungRepository.js:242)",
+   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.zeitraumZuordnen (src/modules/ln/rechnungRepository.js:246)",
    "tor": "rechnungRepository.zeitraumZuordnen",
-   "torOrt": "src/modules/ln/rechnungRepository.js:242",
+   "torOrt": "src/modules/ln/rechnungRepository.js:246",
    "eingabe": {
     "keys": [
      "23.11-29.11.26|0",
@@ -19434,7 +19434,7 @@
      "porte": "rechnungRepository.zeitraumZuordnen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/ln/rechnungRepository.js:425",
+     "zeile": "src/modules/ln/rechnungRepository.js:429",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -19484,9 +19484,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.zeitraumZuordnen (src/modules/ln/rechnungRepository.js:242)",
+   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.zeitraumZuordnen (src/modules/ln/rechnungRepository.js:246)",
    "tor": "rechnungRepository.zeitraumZuordnen",
-   "torOrt": "src/modules/ln/rechnungRepository.js:242",
+   "torOrt": "src/modules/ln/rechnungRepository.js:246",
    "eingabe": {
     "keys": [
      "23.11-29.11.26|2",
@@ -19513,7 +19513,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:rechnungzuordnung",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/ln/rechnungRepository.js:282"
+      "clefQuelle": "src/modules/ln/rechnungRepository.js:286"
      },
      {
       "was": "état final",
@@ -19543,14 +19543,14 @@
      "porte": "rechnungRepository.zeitraumZuordnen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/ln/rechnungRepository.js:282",
+     "zeile": "src/modules/ln/rechnungRepository.js:286",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:rechnungzuordnung",
-      "clefQuelle": "src/modules/ln/rechnungRepository.js:282"
+      "clefQuelle": "src/modules/ln/rechnungRepository.js:286"
      },
      "endzustand": "le sidecar rechnungzuordnung porte les deux lots (B01 avec RE-VT2609-9001, B02 avec RE-VT2609-9002) : la seconde écriture, rejouée sur l'état frais, relit la carte avant d'ajouter ses clés"
     }
@@ -24380,7 +24380,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:lohnsonderfall",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/lohn/sonderfall.js:83"
+      "clefQuelle": "src/modules/lohn/sonderfall.js:84"
      },
      {
       "was": "état final",
@@ -24417,7 +24417,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:lohnsonderfall",
-      "clefQuelle": "src/modules/lohn/sonderfall.js:83"
+      "clefQuelle": "src/modules/lohn/sonderfall.js:84"
      },
      "endzustand": "les deux clés (26.11 et 28.11) sont là : la porte relit la carte fraîche (karteLesen) avant d'écrire { ...karte, [key]: eintrag }, rien de perdu"
     }
@@ -31109,7 +31109,7 @@
     "anker": [
      "projektierung-regelwerk-speichern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/projektierung/components/RegelwerkEditor.jsx:166 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche projektierungRepository.regelwerkSpeichern : ansicht « projektierung », chemin « aucun écran adressable tant que la clef projektierung:modul est AUS (son défaut, src/modules/projektierung/schalter.js:39) : la vue « projektierung » n'entre au menu que clef allumée (src/modules/projektierung/schalter.js:184) et l'inventaire de l'app ne la porte pas ; la porte est jouée au banc. Clef allumée, dans l'app : Projektierung › Alle Funktionen › Haus › Rechenregeln des Hauses › Rechenregeln speichern (src/modules/projektierung/components/ProjektierungBereich.jsx:709) »"
+    "quelle": "ancre relevée dans le code : src/modules/projektierung/components/RegelwerkEditor.jsx:173 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche projektierungRepository.regelwerkSpeichern : ansicht « projektierung », chemin « aucun écran adressable tant que la clef projektierung:modul est AUS (son défaut, src/modules/projektierung/schalter.js:39) : la vue « projektierung » n'entre au menu que clef allumée (src/modules/projektierung/schalter.js:184) et l'inventaire de l'app ne la porte pas ; la porte est jouée au banc. Clef allumée, dans l'app : Projektierung › Alle Funktionen › Haus › Rechenregeln des Hauses › Rechenregeln speichern (src/modules/projektierung/components/ProjektierungBereich.jsx:709) »"
    }
   },
   {
@@ -31253,7 +31253,7 @@
     "anker": [
      "projektierung-regelwerk-speichern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/projektierung/components/RegelwerkEditor.jsx:166 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche projektierungRepository.regelwerkSpeichern : ansicht « projektierung », chemin « aucun écran adressable tant que la clef projektierung:modul est AUS (son défaut, src/modules/projektierung/schalter.js:39) : la vue « projektierung » n'entre au menu que clef allumée (src/modules/projektierung/schalter.js:184) et l'inventaire de l'app ne la porte pas ; la porte est jouée au banc. Clef allumée, dans l'app : Projektierung › Alle Funktionen › Haus › Rechenregeln des Hauses › Rechenregeln speichern (src/modules/projektierung/components/ProjektierungBereich.jsx:709) »"
+    "quelle": "ancre relevée dans le code : src/modules/projektierung/components/RegelwerkEditor.jsx:173 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche projektierungRepository.regelwerkSpeichern : ansicht « projektierung », chemin « aucun écran adressable tant que la clef projektierung:modul est AUS (son défaut, src/modules/projektierung/schalter.js:39) : la vue « projektierung » n'entre au menu que clef allumée (src/modules/projektierung/schalter.js:184) et l'inventaire de l'app ne la porte pas ; la porte est jouée au banc. Clef allumée, dans l'app : Projektierung › Alle Funktionen › Haus › Rechenregeln des Hauses › Rechenregeln speichern (src/modules/projektierung/components/ProjektierungBereich.jsx:709) »"
    },
    "nach": [
     "2026-11-26|einsatzleiter|ohne-grund|projektierungRepository.regelwerkSpeichern#kontrolle"
@@ -31337,7 +31337,7 @@
     "anker": [
      "projektierung-regelwerk-speichern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/projektierung/components/RegelwerkEditor.jsx:166 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche projektierungRepository.regelwerkSpeichern : ansicht « projektierung », chemin « aucun écran adressable tant que la clef projektierung:modul est AUS (son défaut, src/modules/projektierung/schalter.js:39) : la vue « projektierung » n'entre au menu que clef allumée (src/modules/projektierung/schalter.js:184) et l'inventaire de l'app ne la porte pas ; la porte est jouée au banc. Clef allumée, dans l'app : Projektierung › Alle Funktionen › Haus › Rechenregeln des Hauses › Rechenregeln speichern (src/modules/projektierung/components/ProjektierungBereich.jsx:709) »"
+    "quelle": "ancre relevée dans le code : src/modules/projektierung/components/RegelwerkEditor.jsx:173 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche projektierungRepository.regelwerkSpeichern : ansicht « projektierung », chemin « aucun écran adressable tant que la clef projektierung:modul est AUS (son défaut, src/modules/projektierung/schalter.js:39) : la vue « projektierung » n'entre au menu que clef allumée (src/modules/projektierung/schalter.js:184) et l'inventaire de l'app ne la porte pas ; la porte est jouée au banc. Clef allumée, dans l'app : Projektierung › Alle Funktionen › Haus › Rechenregeln des Hauses › Rechenregeln speichern (src/modules/projektierung/components/ProjektierungBereich.jsx:709) »"
    },
    "nach": [
     "2026-11-26|einsatzleiter|passage|projektierungRepository.regelwerkSpeichern#kontrolle"
@@ -31445,7 +31445,7 @@
     "anker": [
      "projektierung-regelwerk-speichern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/projektierung/components/RegelwerkEditor.jsx:166 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche projektierungRepository.regelwerkSpeichern : ansicht « projektierung », chemin « aucun écran adressable tant que la clef projektierung:modul est AUS (son défaut, src/modules/projektierung/schalter.js:39) : la vue « projektierung » n'entre au menu que clef allumée (src/modules/projektierung/schalter.js:184) et l'inventaire de l'app ne la porte pas ; la porte est jouée au banc. Clef allumée, dans l'app : Projektierung › Alle Funktionen › Haus › Rechenregeln des Hauses › Rechenregeln speichern (src/modules/projektierung/components/ProjektierungBereich.jsx:709) »"
+    "quelle": "ancre relevée dans le code : src/modules/projektierung/components/RegelwerkEditor.jsx:173 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche projektierungRepository.regelwerkSpeichern : ansicht « projektierung », chemin « aucun écran adressable tant que la clef projektierung:modul est AUS (son défaut, src/modules/projektierung/schalter.js:39) : la vue « projektierung » n'entre au menu que clef allumée (src/modules/projektierung/schalter.js:184) et l'inventaire de l'app ne la porte pas ; la porte est jouée au banc. Clef allumée, dans l'app : Projektierung › Alle Funktionen › Haus › Rechenregeln des Hauses › Rechenregeln speichern (src/modules/projektierung/components/ProjektierungBereich.jsx:709) »"
    },
    "nach": [
     "2026-11-26|einsatzleiter|passage|projektierungRepository.regelwerkSpeichern#kontrolle"
@@ -34116,7 +34116,7 @@
      "porte": "verwaltungRepository.dokumentAblaufMelden",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:2656",
+     "zeile": "src/modules/verwaltung/repository.js:2662",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "l'idempotence se lit chez le destinataire : l'identifiant de la cloche est déterministe (document + échéance + palier), la porte le relit dans la cloche de dispo:verwaltung et dans celle de chaque porteur avant d'émettre ; rejouée, elle ne sonne pas une seconde fois et ne rajeunit pas la cloche",
@@ -48031,20 +48031,14 @@
      "schirm": "verlauf",
      "anker": "verlauf-zeile",
      "wert": "fahrzeug_zuordnungen_beendet"
-    },
-    {
-     "profil": "verwaltung",
-     "schirm": "glocke",
-     "anker": "glocke",
-     "zustand": "absent"
     }
    ],
    "kontrollen": [
     "GOOD ACTOR",
     "DOUBLE CLICK",
     "AUDIT",
-    "IDEMPOTENCE",
     "NOTIFICATION",
+    "IDEMPOTENCE",
     "RÜCKWEG"
    ],
    "pruefungen": [
@@ -48070,11 +48064,19 @@
      "porte": "fuhrparkRepository.mitarbeiterEntfernt",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1068",
+     "zeile": "src/modules/fuhrpark/repository.js:1061",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "fahrzeug_zuordnungen_beendet",
      "quelle": "src/modules/fuhrpark/repository.js:1015"
+    },
+    {
+     "porte": "fuhrparkRepository.mitarbeiterEntfernt",
+     "kontrolle": "NOTIFICATION",
+     "stand": "gruen",
+     "zeile": "src/modules/fuhrpark/repository.js:1074",
+     "erwartung": "le Gate Sweep dit NOTIFICATION gruen, mais FAKTEN n'a pas de `glocke` pour cette porte : à compléter (voir bericht.glockeManquante)",
+     "ergebnis": "ok"
     },
     {
      "porte": "fuhrparkRepository.mitarbeiterEntfernt",
@@ -48084,15 +48086,6 @@
      "bedeutung": "Das Tor schreibt den Schlüssel als Ganzes (Regel, Satz, Woche, ganze Karte): eine Wiederholung ersetzt, sie häuft nichts an",
      "ergebnis": "ok",
      "erwartung": "I0 : lancer la cascade deux fois pour m15, compter : une seule fermeture de période et une seule paire de lignes de Verlauf ; la seconde rend { perioden: 0, fahrzeuge: 0 }"
-    },
-    {
-     "porte": "fuhrparkRepository.mitarbeiterEntfernt",
-     "kontrolle": "NOTIFICATION",
-     "stand": "ohne",
-     "grund": "N0",
-     "bedeutung": "Das Tor entscheidet nichts: kein Empfänger ist geschuldet — gemessen in DIESEM Modul; eine Kaskade aus einem anderen Modul ist von hier aus nicht sichtbar",
-     "ergebnis": "ok",
-     "erwartung": "N0 : lancer la cascade pour m15 ; relire les cloches de fuhrpark, gf, kraftstoff, einsatzleiter et de m15 : le Fuhrpark n'envoie aucun avis de cette cascade"
     },
     {
      "porte": "fuhrparkRepository.mitarbeiterEntfernt",
@@ -48108,8 +48101,8 @@
     "kontrolle:fuhrparkRepository.mitarbeiterEntfernt|GOOD ACTOR",
     "kontrolle:fuhrparkRepository.mitarbeiterEntfernt|DOUBLE CLICK",
     "kontrolle:fuhrparkRepository.mitarbeiterEntfernt|AUDIT",
-    "kontrolle:fuhrparkRepository.mitarbeiterEntfernt|IDEMPOTENCE",
     "kontrolle:fuhrparkRepository.mitarbeiterEntfernt|NOTIFICATION",
+    "kontrolle:fuhrparkRepository.mitarbeiterEntfernt|IDEMPOTENCE",
     "kontrolle:fuhrparkRepository.mitarbeiterEntfernt|RÜCKWEG",
     "tor:fuhrparkRepository.mitarbeiterEntfernt"
    ],
@@ -51273,9 +51266,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.ablehnen (src/modules/ln/rechnungRepository.js:301)",
+   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.ablehnen (src/modules/ln/rechnungRepository.js:305)",
    "tor": "rechnungRepository.ablehnen",
-   "torOrt": "src/modules/ln/rechnungRepository.js:301",
+   "torOrt": "src/modules/ln/rechnungRepository.js:305",
    "eingabe": {
     "key": "23.11-29.11.26|2",
     "nr": "RE-VT2609-9002",
@@ -51295,7 +51288,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/ln/rechnungRepository.js:306"
+    "quelle": "src/modules/ln/rechnungRepository.js:310"
    },
    "lesen": [
     {
@@ -51313,11 +51306,11 @@
      "porte": "rechnungRepository.ablehnen",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/ln/rechnungRepository.js:306",
+     "zeile": "src/modules/ln/rechnungRepository.js:310",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/ln/rechnungRepository.js:306"
+     "quelle": "src/modules/ln/rechnungRepository.js:310"
     }
    ],
    "deckt": [
@@ -51336,7 +51329,7 @@
     "anker": [
      "lnb-rechnung-abgleich"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/RechnungAbgleich.jsx:196 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.ablehnen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Vorschlag ablehnen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/RechnungAbgleich.jsx:229 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.ablehnen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Vorschlag ablehnen »"
    },
    "funktion": [
     "BE|lnb|lnb-rechnung-abgleich"
@@ -51351,9 +51344,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.ablehnen (src/modules/ln/rechnungRepository.js:301)",
+   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.ablehnen (src/modules/ln/rechnungRepository.js:305)",
    "tor": "rechnungRepository.ablehnen",
-   "torOrt": "src/modules/ln/rechnungRepository.js:301",
+   "torOrt": "src/modules/ln/rechnungRepository.js:305",
    "eingabe": {
     "key": "23.11-29.11.26|2",
     "nr": "RE-VT2609-9002",
@@ -51416,7 +51409,7 @@
      "porte": "rechnungRepository.ablehnen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/ln/rechnungRepository.js:425",
+     "zeile": "src/modules/ln/rechnungRepository.js:429",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -51424,7 +51417,7 @@
      "porte": "rechnungRepository.ablehnen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/ln/rechnungRepository.js:318",
+     "zeile": "src/modules/ln/rechnungRepository.js:322",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -51434,7 +51427,7 @@
      "porte": "rechnungRepository.ablehnen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/ln/rechnungRepository.js:330",
+     "zeile": "src/modules/ln/rechnungRepository.js:334",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "un Vorschlag déjà refusé ne se refuse pas deux fois : la porte rend la trace existante (abgelehnt_am d'origine), sans seconde ligne de Verlauf",
@@ -51444,7 +51437,7 @@
      "porte": "rechnungRepository.ablehnen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/ln/rechnungRepository.js:332",
+     "zeile": "src/modules/ln/rechnungRepository.js:336",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "rechnung_vorschlag_abgelehnt",
@@ -51500,7 +51493,7 @@
     "anker": [
      "lnb-rechnung-abgleich"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/RechnungAbgleich.jsx:196 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.ablehnen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Vorschlag ablehnen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/RechnungAbgleich.jsx:229 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.ablehnen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Vorschlag ablehnen »"
    },
    "funktion": [
     "BE|lnb|lnb-rechnung-abgleich"
@@ -51523,9 +51516,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.ablehnen (src/modules/ln/rechnungRepository.js:301)",
+   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.ablehnen (src/modules/ln/rechnungRepository.js:305)",
    "tor": "rechnungRepository.ablehnen",
-   "torOrt": "src/modules/ln/rechnungRepository.js:301",
+   "torOrt": "src/modules/ln/rechnungRepository.js:305",
    "eingabe": {
     "key": "23.11-29.11.26|2",
     "nr": "RE-VT2609-9002",
@@ -51563,7 +51556,7 @@
      "porte": "rechnungRepository.ablehnen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/ln/rechnungRepository.js:425",
+     "zeile": "src/modules/ln/rechnungRepository.js:429",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Leistungsnachweise“ nicht schreiben",
@@ -51588,7 +51581,7 @@
     "anker": [
      "lnb-rechnung-abgleich"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/RechnungAbgleich.jsx:196 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.ablehnen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Vorschlag ablehnen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/RechnungAbgleich.jsx:229 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.ablehnen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Vorschlag ablehnen »"
    },
    "funktion": [
     "BE|lnb|lnb-rechnung-abgleich"
@@ -51613,9 +51606,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.ablehnen (src/modules/ln/rechnungRepository.js:301)",
+   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.ablehnen (src/modules/ln/rechnungRepository.js:305)",
    "tor": "rechnungRepository.ablehnen",
-   "torOrt": "src/modules/ln/rechnungRepository.js:301",
+   "torOrt": "src/modules/ln/rechnungRepository.js:305",
    "eingabe": {
     "key": "23.11-29.11.26|3",
     "nr": "RE-VT2609-9003",
@@ -51634,7 +51627,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:rechnungzuordnung",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/ln/rechnungRepository.js:331"
+      "clefQuelle": "src/modules/ln/rechnungRepository.js:335"
      },
      {
       "was": "état final",
@@ -51664,14 +51657,14 @@
      "porte": "rechnungRepository.ablehnen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/ln/rechnungRepository.js:331",
+     "zeile": "src/modules/ln/rechnungRepository.js:335",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:rechnungzuordnung",
-      "clefQuelle": "src/modules/ln/rechnungRepository.js:331"
+      "clefQuelle": "src/modules/ln/rechnungRepository.js:335"
      },
      "endzustand": "le sidecar rechnungzuordnung porte les deux refus (B02 et B03) : la seconde écriture, rejouée sur l'état frais, relit la carte avant d'ajouter sa clé"
     }
@@ -51692,7 +51685,7 @@
     "anker": [
      "lnb-rechnung-abgleich"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/RechnungAbgleich.jsx:196 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.ablehnen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Vorschlag ablehnen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/RechnungAbgleich.jsx:229 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.ablehnen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Vorschlag ablehnen »"
    },
    "funktion": [
     "BE|lnb|lnb-rechnung-abgleich"
@@ -51710,9 +51703,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.aufheben (src/modules/ln/rechnungRepository.js:366)",
+   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.aufheben (src/modules/ln/rechnungRepository.js:370)",
    "tor": "rechnungRepository.aufheben",
-   "torOrt": "src/modules/ln/rechnungRepository.js:366",
+   "torOrt": "src/modules/ln/rechnungRepository.js:370",
    "eingabe": {
     "key": "23.11-29.11.26|0",
     "akteur": "LN-Management",
@@ -51730,7 +51723,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/ln/rechnungRepository.js:372"
+    "quelle": "src/modules/ln/rechnungRepository.js:376"
    },
    "lesen": [
     {
@@ -51748,11 +51741,11 @@
      "porte": "rechnungRepository.aufheben",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/ln/rechnungRepository.js:372",
+     "zeile": "src/modules/ln/rechnungRepository.js:376",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/ln/rechnungRepository.js:372"
+     "quelle": "src/modules/ln/rechnungRepository.js:376"
     }
    ],
    "deckt": [
@@ -51786,9 +51779,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.aufheben (src/modules/ln/rechnungRepository.js:366)",
+   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.aufheben (src/modules/ln/rechnungRepository.js:370)",
    "tor": "rechnungRepository.aufheben",
-   "torOrt": "src/modules/ln/rechnungRepository.js:366",
+   "torOrt": "src/modules/ln/rechnungRepository.js:370",
    "eingabe": {
     "key": "23.11-29.11.26|0",
     "akteur": "LN-Management",
@@ -51849,7 +51842,7 @@
      "porte": "rechnungRepository.aufheben",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/ln/rechnungRepository.js:425",
+     "zeile": "src/modules/ln/rechnungRepository.js:429",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -51857,7 +51850,7 @@
      "porte": "rechnungRepository.aufheben",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/ln/rechnungRepository.js:375",
+     "zeile": "src/modules/ln/rechnungRepository.js:379",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -51867,7 +51860,7 @@
      "porte": "rechnungRepository.aufheben",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/ln/rechnungRepository.js:148",
+     "zeile": "src/modules/ln/rechnungRepository.js:152",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rien à détacher deux fois : la clé déjà retirée rend l'état tel quel, sans seconde ligne de Verlauf",
@@ -51877,7 +51870,7 @@
      "porte": "rechnungRepository.aufheben",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/ln/rechnungRepository.js:384",
+     "zeile": "src/modules/ln/rechnungRepository.js:388",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "rechnung_zuordnung_aufgehoben",
@@ -51946,9 +51939,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.aufheben (src/modules/ln/rechnungRepository.js:366)",
+   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.aufheben (src/modules/ln/rechnungRepository.js:370)",
    "tor": "rechnungRepository.aufheben",
-   "torOrt": "src/modules/ln/rechnungRepository.js:366",
+   "torOrt": "src/modules/ln/rechnungRepository.js:370",
    "eingabe": {
     "key": "23.11-29.11.26|0",
     "akteur": "Qualitätsmanagement",
@@ -51984,7 +51977,7 @@
      "porte": "rechnungRepository.aufheben",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/ln/rechnungRepository.js:425",
+     "zeile": "src/modules/ln/rechnungRepository.js:429",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -52034,9 +52027,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.aufheben (src/modules/ln/rechnungRepository.js:366)",
+   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.aufheben (src/modules/ln/rechnungRepository.js:370)",
    "tor": "rechnungRepository.aufheben",
-   "torOrt": "src/modules/ln/rechnungRepository.js:366",
+   "torOrt": "src/modules/ln/rechnungRepository.js:370",
    "eingabe": {
     "key": "23.11-29.11.26|2",
     "akteur": "Geschäftsführung",
@@ -52053,7 +52046,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:rechnungzuordnung",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/ln/rechnungRepository.js:383"
+      "clefQuelle": "src/modules/ln/rechnungRepository.js:387"
      },
      {
       "was": "état final",
@@ -52083,14 +52076,14 @@
      "porte": "rechnungRepository.aufheben",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/ln/rechnungRepository.js:383",
+     "zeile": "src/modules/ln/rechnungRepository.js:387",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:rechnungzuordnung",
-      "clefQuelle": "src/modules/ln/rechnungRepository.js:383"
+      "clefQuelle": "src/modules/ln/rechnungRepository.js:387"
      },
      "endzustand": "le sidecar rechnungzuordnung a perdu les deux clés (B01 et B02) : la seconde écriture, rejouée sur l'état frais, relit la carte avant de retirer sa clé"
     }
@@ -52129,9 +52122,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.zuruecksetzen (src/modules/ln/rechnungRepository.js:398)",
+   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.zuruecksetzen (src/modules/ln/rechnungRepository.js:402)",
    "tor": "rechnungRepository.zuruecksetzen",
-   "torOrt": "src/modules/ln/rechnungRepository.js:398",
+   "torOrt": "src/modules/ln/rechnungRepository.js:402",
    "eingabe": {
     "key": "23.11-29.11.26|0",
     "vorher": "{la Zuordnung d'avant, relue par rechnungRepository.list() avant le geste}",
@@ -52151,7 +52144,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/ln/rechnungRepository.js:405"
+    "quelle": "src/modules/ln/rechnungRepository.js:409"
    },
    "lesen": [
     {
@@ -52169,11 +52162,11 @@
      "porte": "rechnungRepository.zuruecksetzen",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/ln/rechnungRepository.js:405",
+     "zeile": "src/modules/ln/rechnungRepository.js:409",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/ln/rechnungRepository.js:405"
+     "quelle": "src/modules/ln/rechnungRepository.js:409"
     }
    ],
    "deckt": [
@@ -52207,9 +52200,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.zuruecksetzen (src/modules/ln/rechnungRepository.js:398)",
+   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.zuruecksetzen (src/modules/ln/rechnungRepository.js:402)",
    "tor": "rechnungRepository.zuruecksetzen",
-   "torOrt": "src/modules/ln/rechnungRepository.js:398",
+   "torOrt": "src/modules/ln/rechnungRepository.js:402",
    "eingabe": {
     "key": "23.11-29.11.26|0",
     "vorher": "{la Zuordnung d'avant, relue par rechnungRepository.list() avant le geste}",
@@ -52272,7 +52265,7 @@
      "porte": "rechnungRepository.zuruecksetzen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/ln/rechnungRepository.js:425",
+     "zeile": "src/modules/ln/rechnungRepository.js:429",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -52280,7 +52273,7 @@
      "porte": "rechnungRepository.zuruecksetzen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/ln/rechnungRepository.js:410",
+     "zeile": "src/modules/ln/rechnungRepository.js:414",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -52290,7 +52283,7 @@
      "porte": "rechnungRepository.zuruecksetzen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/ln/rechnungRepository.js:410",
+     "zeile": "src/modules/ln/rechnungRepository.js:414",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouer avec le même `vorher` rend le même état : la porte ÉCRIT la valeur reçue au lieu d'en dériver une neuve, c'est tout l'objet de P40, là où l'ancien retour (ré-bestaetigen) fabriquait un ts et un auteur neufs à chaque passage",
@@ -52300,7 +52293,7 @@
      "porte": "rechnungRepository.zuruecksetzen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/ln/rechnungRepository.js:412",
+     "zeile": "src/modules/ln/rechnungRepository.js:416",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "rechnung_zuordnung_zurueckgesetzt",
@@ -52370,9 +52363,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.zuruecksetzen (src/modules/ln/rechnungRepository.js:398)",
+   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.zuruecksetzen (src/modules/ln/rechnungRepository.js:402)",
    "tor": "rechnungRepository.zuruecksetzen",
-   "torOrt": "src/modules/ln/rechnungRepository.js:398",
+   "torOrt": "src/modules/ln/rechnungRepository.js:402",
    "eingabe": {
     "key": "23.11-29.11.26|0",
     "vorher": "{la Zuordnung d'avant, relue par rechnungRepository.list() avant le geste}",
@@ -52410,7 +52403,7 @@
      "porte": "rechnungRepository.zuruecksetzen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/ln/rechnungRepository.js:425",
+     "zeile": "src/modules/ln/rechnungRepository.js:429",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Leistungsnachweise“ nicht schreiben",
@@ -52460,9 +52453,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.zuruecksetzen (src/modules/ln/rechnungRepository.js:398)",
+   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.zuruecksetzen (src/modules/ln/rechnungRepository.js:402)",
    "tor": "rechnungRepository.zuruecksetzen",
-   "torOrt": "src/modules/ln/rechnungRepository.js:398",
+   "torOrt": "src/modules/ln/rechnungRepository.js:402",
    "eingabe": {
     "key": "23.11-29.11.26|2",
     "akteur": "Geschäftsführung",
@@ -52480,7 +52473,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:rechnungzuordnung",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/ln/rechnungRepository.js:416"
+      "clefQuelle": "src/modules/ln/rechnungRepository.js:420"
      },
      {
       "was": "état final",
@@ -52510,14 +52503,14 @@
      "porte": "rechnungRepository.zuruecksetzen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/ln/rechnungRepository.js:411",
+     "zeile": "src/modules/ln/rechnungRepository.js:415",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:rechnungzuordnung",
-      "clefQuelle": "src/modules/ln/rechnungRepository.js:416"
+      "clefQuelle": "src/modules/ln/rechnungRepository.js:420"
      },
      "endzustand": "les deux clés (B01 et B02) portent leur état d'avant : la seconde écriture, sérialisée, relit la carte fraîche (l.398) avant de reposer sa clé, aucune des deux ne perd l'autre"
     }
@@ -56273,7 +56266,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:lohnsonderfall",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/lohn/sonderfall.js:127"
+      "clefQuelle": "src/modules/lohn/sonderfall.js:128"
      },
      {
       "was": "état final",
@@ -56310,7 +56303,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:lohnsonderfall",
-      "clefQuelle": "src/modules/lohn/sonderfall.js:127"
+      "clefQuelle": "src/modules/lohn/sonderfall.js:128"
      },
      "endzustand": "la clé est retirée une seule fois, avec le motif du premier onglet au Verlauf ; la seconde écriture, rejouée sur la carte fraîche après la collision, ne trouve plus la clé et rend null"
     }
@@ -61682,7 +61675,7 @@
     "anker": [
      "projektierung-regelwerk-alles-standard"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/projektierung/components/RegelwerkEditor.jsx:168 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche projektierungRepository.regelwerkZuruecksetzen : ansicht « projektierung », chemin « aucun écran adressable tant que la clef projektierung:modul est AUS (son défaut, src/modules/projektierung/schalter.js:39) : la vue « projektierung » n'entre au menu que clef allumée (src/modules/projektierung/schalter.js:184) et l'inventaire de l'app ne la porte pas ; la porte est jouée au banc. Clef allumée, dans l'app : Projektierung › Alle Funktionen › Haus › Rechenregeln des Hauses › bouton du retour au standard (src/modules/projektierung/components/ProjektierungBereich.jsx:714) »"
+    "quelle": "ancre relevée dans le code : src/modules/projektierung/components/RegelwerkEditor.jsx:175 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche projektierungRepository.regelwerkZuruecksetzen : ansicht « projektierung », chemin « aucun écran adressable tant que la clef projektierung:modul est AUS (son défaut, src/modules/projektierung/schalter.js:39) : la vue « projektierung » n'entre au menu que clef allumée (src/modules/projektierung/schalter.js:184) et l'inventaire de l'app ne la porte pas ; la porte est jouée au banc. Clef allumée, dans l'app : Projektierung › Alle Funktionen › Haus › Rechenregeln des Hauses › bouton du retour au standard (src/modules/projektierung/components/ProjektierungBereich.jsx:714) »"
    }
   },
   {
@@ -61844,7 +61837,7 @@
     "anker": [
      "projektierung-regelwerk-alles-standard"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/projektierung/components/RegelwerkEditor.jsx:168 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche projektierungRepository.regelwerkZuruecksetzen : ansicht « projektierung », chemin « aucun écran adressable tant que la clef projektierung:modul est AUS (son défaut, src/modules/projektierung/schalter.js:39) : la vue « projektierung » n'entre au menu que clef allumée (src/modules/projektierung/schalter.js:184) et l'inventaire de l'app ne la porte pas ; la porte est jouée au banc. Clef allumée, dans l'app : Projektierung › Alle Funktionen › Haus › Rechenregeln des Hauses › bouton du retour au standard (src/modules/projektierung/components/ProjektierungBereich.jsx:714) »"
+    "quelle": "ancre relevée dans le code : src/modules/projektierung/components/RegelwerkEditor.jsx:175 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche projektierungRepository.regelwerkZuruecksetzen : ansicht « projektierung », chemin « aucun écran adressable tant que la clef projektierung:modul est AUS (son défaut, src/modules/projektierung/schalter.js:39) : la vue « projektierung » n'entre au menu que clef allumée (src/modules/projektierung/schalter.js:184) et l'inventaire de l'app ne la porte pas ; la porte est jouée au banc. Clef allumée, dans l'app : Projektierung › Alle Funktionen › Haus › Rechenregeln des Hauses › bouton du retour au standard (src/modules/projektierung/components/ProjektierungBereich.jsx:714) »"
    },
    "nach": [
     "2026-11-26|einsatzleiter|passage|projektierungRepository.regelwerkSpeichern#kontrolle",
@@ -61931,7 +61924,7 @@
     "anker": [
      "projektierung-regelwerk-alles-standard"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/projektierung/components/RegelwerkEditor.jsx:168 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche projektierungRepository.regelwerkZuruecksetzen : ansicht « projektierung », chemin « aucun écran adressable tant que la clef projektierung:modul est AUS (son défaut, src/modules/projektierung/schalter.js:39) : la vue « projektierung » n'entre au menu que clef allumée (src/modules/projektierung/schalter.js:184) et l'inventaire de l'app ne la porte pas ; la porte est jouée au banc. Clef allumée, dans l'app : Projektierung › Alle Funktionen › Haus › Rechenregeln des Hauses › bouton du retour au standard (src/modules/projektierung/components/ProjektierungBereich.jsx:714) »"
+    "quelle": "ancre relevée dans le code : src/modules/projektierung/components/RegelwerkEditor.jsx:175 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche projektierungRepository.regelwerkZuruecksetzen : ansicht « projektierung », chemin « aucun écran adressable tant que la clef projektierung:modul est AUS (son défaut, src/modules/projektierung/schalter.js:39) : la vue « projektierung » n'entre au menu que clef allumée (src/modules/projektierung/schalter.js:184) et l'inventaire de l'app ne la porte pas ; la porte est jouée au banc. Clef allumée, dans l'app : Projektierung › Alle Funktionen › Haus › Rechenregeln des Hauses › bouton du retour au standard (src/modules/projektierung/components/ProjektierungBereich.jsx:714) »"
    },
    "nach": [
     "2026-11-26|einsatzleiter|passage|projektierungRepository.regelwerkZuruecksetzen#kontrolle"
@@ -62031,7 +62024,7 @@
     "anker": [
      "projektierung-regelwerk-alles-standard"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/projektierung/components/RegelwerkEditor.jsx:168 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche projektierungRepository.regelwerkZuruecksetzen : ansicht « projektierung », chemin « aucun écran adressable tant que la clef projektierung:modul est AUS (son défaut, src/modules/projektierung/schalter.js:39) : la vue « projektierung » n'entre au menu que clef allumée (src/modules/projektierung/schalter.js:184) et l'inventaire de l'app ne la porte pas ; la porte est jouée au banc. Clef allumée, dans l'app : Projektierung › Alle Funktionen › Haus › Rechenregeln des Hauses › bouton du retour au standard (src/modules/projektierung/components/ProjektierungBereich.jsx:714) »"
+    "quelle": "ancre relevée dans le code : src/modules/projektierung/components/RegelwerkEditor.jsx:175 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche projektierungRepository.regelwerkZuruecksetzen : ansicht « projektierung », chemin « aucun écran adressable tant que la clef projektierung:modul est AUS (son défaut, src/modules/projektierung/schalter.js:39) : la vue « projektierung » n'entre au menu que clef allumée (src/modules/projektierung/schalter.js:184) et l'inventaire de l'app ne la porte pas ; la porte est jouée au banc. Clef allumée, dans l'app : Projektierung › Alle Funktionen › Haus › Rechenregeln des Hauses › bouton du retour au standard (src/modules/projektierung/components/ProjektierungBereich.jsx:714) »"
    },
    "nach": [
     "2026-11-26|einsatzleiter|passage|projektierungRepository.regelwerkZuruecksetzen#kontrolle"
@@ -66862,9 +66855,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.vorschlagWiederherstellen (src/modules/ln/rechnungRepository.js:346)",
+   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.vorschlagWiederherstellen (src/modules/ln/rechnungRepository.js:350)",
    "tor": "rechnungRepository.vorschlagWiederherstellen",
-   "torOrt": "src/modules/ln/rechnungRepository.js:346",
+   "torOrt": "src/modules/ln/rechnungRepository.js:350",
    "eingabe": {
     "key": "23.11-29.11.26|2",
     "akteur": "LN-Management",
@@ -66925,7 +66918,7 @@
      "porte": "rechnungRepository.vorschlagWiederherstellen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/ln/rechnungRepository.js:425",
+     "zeile": "src/modules/ln/rechnungRepository.js:429",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -66933,7 +66926,7 @@
      "porte": "rechnungRepository.vorschlagWiederherstellen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/ln/rechnungRepository.js:349",
+     "zeile": "src/modules/ln/rechnungRepository.js:353",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -66943,7 +66936,7 @@
      "porte": "rechnungRepository.vorschlagWiederherstellen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/ln/rechnungRepository.js:148",
+     "zeile": "src/modules/ln/rechnungRepository.js:152",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rien à rétablir deux fois : la clé déjà retirée rend l'état tel quel, sans seconde ligne de Verlauf",
@@ -66953,7 +66946,7 @@
      "porte": "rechnungRepository.vorschlagWiederherstellen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/ln/rechnungRepository.js:359",
+     "zeile": "src/modules/ln/rechnungRepository.js:363",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "rechnung_vorschlag_wiederhergestellt",
@@ -67009,7 +67002,7 @@
     "anker": [
      "lnb-rechnung-abgleich"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/RechnungAbgleich.jsx:196 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.vorschlagWiederherstellen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Vorschlag wiederherstellen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/RechnungAbgleich.jsx:229 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.vorschlagWiederherstellen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Vorschlag wiederherstellen »"
    },
    "funktion": [
     "BE|lnb|lnb-rechnung-abgleich"
@@ -67032,9 +67025,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.vorschlagWiederherstellen (src/modules/ln/rechnungRepository.js:346)",
+   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.vorschlagWiederherstellen (src/modules/ln/rechnungRepository.js:350)",
    "tor": "rechnungRepository.vorschlagWiederherstellen",
-   "torOrt": "src/modules/ln/rechnungRepository.js:346",
+   "torOrt": "src/modules/ln/rechnungRepository.js:350",
    "eingabe": {
     "key": "23.11-29.11.26|2",
     "akteur": "Qualitätsmanagement",
@@ -67069,7 +67062,7 @@
      "porte": "rechnungRepository.vorschlagWiederherstellen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/ln/rechnungRepository.js:425",
+     "zeile": "src/modules/ln/rechnungRepository.js:429",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Leistungsnachweise“ nicht schreiben",
@@ -67094,7 +67087,7 @@
     "anker": [
      "lnb-rechnung-abgleich"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/RechnungAbgleich.jsx:196 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.vorschlagWiederherstellen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Vorschlag wiederherstellen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/RechnungAbgleich.jsx:229 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.vorschlagWiederherstellen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Vorschlag wiederherstellen »"
    },
    "funktion": [
     "BE|lnb|lnb-rechnung-abgleich"
@@ -67119,9 +67112,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.vorschlagWiederherstellen (src/modules/ln/rechnungRepository.js:346)",
+   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.vorschlagWiederherstellen (src/modules/ln/rechnungRepository.js:350)",
    "tor": "rechnungRepository.vorschlagWiederherstellen",
-   "torOrt": "src/modules/ln/rechnungRepository.js:346",
+   "torOrt": "src/modules/ln/rechnungRepository.js:350",
    "eingabe": {
     "key": "23.11-29.11.26|3",
     "akteur": "Geschäftsführung",
@@ -67137,7 +67130,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:rechnungzuordnung",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/ln/rechnungRepository.js:358"
+      "clefQuelle": "src/modules/ln/rechnungRepository.js:362"
      },
      {
       "was": "état final",
@@ -67167,14 +67160,14 @@
      "porte": "rechnungRepository.vorschlagWiederherstellen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/ln/rechnungRepository.js:358",
+     "zeile": "src/modules/ln/rechnungRepository.js:362",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:rechnungzuordnung",
-      "clefQuelle": "src/modules/ln/rechnungRepository.js:358"
+      "clefQuelle": "src/modules/ln/rechnungRepository.js:362"
      },
      "endzustand": "le sidecar rechnungzuordnung a perdu les deux traces abgelehnt (B02 et B03) : la seconde écriture, rejouée sur l'état frais, relit la carte avant de retirer sa clé"
     }
@@ -67195,7 +67188,7 @@
     "anker": [
      "lnb-rechnung-abgleich"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/RechnungAbgleich.jsx:196 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.vorschlagWiederherstellen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Vorschlag wiederherstellen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/RechnungAbgleich.jsx:229 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.vorschlagWiederherstellen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Vorschlag wiederherstellen »"
    },
    "funktion": [
     "BE|lnb|lnb-rechnung-abgleich"
@@ -76295,9 +76288,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.zeitraumZuordnen (src/modules/ln/rechnungRepository.js:242)",
+   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.zeitraumZuordnen (src/modules/ln/rechnungRepository.js:246)",
    "tor": "rechnungRepository.aufheben",
-   "torOrt": "src/modules/ln/rechnungRepository.js:242",
+   "torOrt": "src/modules/ln/rechnungRepository.js:246",
    "eingabe": {
     "key": "23.11-29.11.26|0",
     "akteur": "LN-Management",

@@ -1,7 +1,7 @@
 /* HOTFIX 16.11 (M4, capture du propriétaire) : au téléphone, une ligne « Geleistet » avec un statut long
    (« zählt erst nach Prüfung ») écrasait le nom de la Baustelle à une lettre par ligne. Le statut passe
    SOUS le nom (colonne 2, ligne 2), le nom tient sur une ligne avec « … ». Seules les lignes-boutons (pas .st) ; la règle nowrap vaut à toutes largeurs. */
-.maapp.maapp .mx-srow:not(.st) .mx-tx b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.maapp.maapp .mx-srow:not(.st) .mx-tx b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;white-space:normal;overflow:hidden;overflow-wrap:break-word}
 @media (max-width:599px){
   .maapp.maapp .mx-srow:not(.st){display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:var(--sp-3);row-gap:var(--sp-1)}
   .maapp.maapp .mx-srow:not(.st) .mx-sdt{grid-column:1;grid-row:1 / span 2;align-self:center}
@@ -18,4 +18,3 @@
 /* « Uhrzeit wählen » entier dans le champ étroit de la Zeiterfassung */
 .maapp.maapp .ze-zeit>.zeit-feld.leer .zeit-anzeige{white-space:normal;line-height:1.2;overflow:visible}
 /* CSS-TELEFON 23.12 (scène pleine) : une longue Baustelle prend deux lignes au téléphone au lieu de « Musterstadt Gb… » ; la grille du 16.11 empêche l'écrasement */
-@media (max-width:599px){.maapp.maapp .mx-srow:not(.st) .mx-tx b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;white-space:normal;overflow-wrap:break-word}}

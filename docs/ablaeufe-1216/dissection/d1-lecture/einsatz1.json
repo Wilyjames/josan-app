@@ -97,22 +97,22 @@
     [
      1,
      171,
-     "En-tête du panneau « Planungs-Assistent » (W4) : il n'écrit rien lui-même, les gestes sortent vers l'appelant. Imports (tapSperre anti-double-tap, useSinnMelden/planungHerkunft du Zwilling, planungsErklaerung, planungsVorschlaege, sperrText, interrupteurs r36/q3), constantes TAGE, ART_TON/ART_WORT (Offene Funktion, Sakra, Stammteam, Person, Hinweis), AUSNAHME_WORT (motifs de la Bedarfsprognose), HINDERNIS_WORT (« Monat abgeschlossen », « Nur lesen », « Keine freie Zeile »), basisText (« 7 von 9 Wochen » ou « nicht bekannt »), GrundZeile (une raison de rang), début de la signature du composant (props du jour, candidats, pruefe, nurLesen…). Aucune écriture dans la tranche. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "En-tête du panneau « Planungs-Assistent » (W4) : il n'écrit rien lui-même, les gestes sortent vers l'appelant. Imports (tapSperre anti-double-tap, useSinnMelden/planungHerkunft du Zwilling, planungsErklaerung, planungsVorschlaege, sperrText, interrupteurs r36/q3), constantes TAGE, ART_TON/ART_WORT (Offene Funktion, Sakra, Stammteam, Person, Hinweis), AUSNAHME_WORT (motifs de la Bedarfsprognose), HINDERNIS_WORT (« Monat abgeschlossen », « Nur lesen », « Keine freie Zeile »), basisText (« 7 von 9 Wochen » ou « nicht bekannt »), GrundZeile (une raison de rang), début de la signature du composant (props du jour, candidats, pruefe, nurLesen…). Aucune écriture dans la tranche. · Nachgelesen 23.12 (Diff seit 630a1ddafe2): clé josan:zwilling_eins_1223 : AN, l'hôte donne `machbar` et useTagUrteile juge les candidats (véhicule, trajet, lit) ; qui ne peut pas venir sort de la liste et sa raison se lit dessous (KommtNicht) ; AUS, machbar = null, la liste d'hier. Aucune écriture nouvelle, onEinplanen reste le seul geste. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 9b2b70eddf5) ; le contenu du changement n'est pas relu ici."
     ],
     [
      172,
      336,
-     "Fin des props (kopfExtra, barem, bedarf) et corps : ligne 195 useSinnMelden(planungHerkunft…) qui, sous la clé zwilling:alle_sinne_1213, publie les constats du Planungsassistent vers le Zwilling (assistentAbgleichen → rpc zwilling_fakten_melden, écriture serveur NON citée dans D1). États offen/sektion, fenêtre de 10 bloqués, tapSperre ; uebernehmen() est gardé par nurLesen et darfTippen, mais ablehnen() (l.222) ne vérifie ni nurLesen ni double tap. Filtre par fonction (boutons « Alle » + chips), onglets Vorschläge/Kandidaten/Warum/Bedarf/Wirkung, début des cartes de propositions. Profil : celui qui planifie (plan, einsatzleiter/teamleiter) — aucune garde lue ici, nurLesen vient de l'appelant. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Fin des props (kopfExtra, barem, bedarf) et corps : ligne 195 useSinnMelden(planungHerkunft…) qui, sous la clé zwilling:alle_sinne_1213, publie les constats du Planungsassistent vers le Zwilling (assistentAbgleichen → rpc zwilling_fakten_melden, écriture serveur NON citée dans D1). États offen/sektion, fenêtre de 10 bloqués, tapSperre ; uebernehmen() est gardé par nurLesen et darfTippen, mais ablehnen() (l.222) ne vérifie ni nurLesen ni double tap. Filtre par fonction (boutons « Alle » + chips), onglets Vorschläge/Kandidaten/Warum/Bedarf/Wirkung, début des cartes de propositions. Profil : celui qui planifie (plan, einsatzleiter/teamleiter) — aucune garde lue ici, nurLesen vient de l'appelant. · Nachgelesen 23.12 (Diff seit 630a1ddafe2): clé josan:zwilling_eins_1223 : AN, l'hôte donne `machbar` et useTagUrteile juge les candidats (véhicule, trajet, lit) ; qui ne peut pas venir sort de la liste et sa raison se lit dessous (KommtNicht) ; AUS, machbar = null, la liste d'hier. Aucune écriture nouvelle, onEinplanen reste le seul geste."
     ],
     [
      337,
      499,
-     "Cartes de propositions : pastille d'art, titre, noms, base « Grundlage » et « Vertrauen % », motif de refus ; boutons « ✓ Übernehmen » (désactivé si nurLesen/inapplicable, l.366 → uebernehmen l.221) et « Nicht vorschlagen » (l.370 → ablehnen l.222, visible et actif même en lecture seule). Section Kandidaten : bloqués ⛔ (10 montrés, reste compté, « ohne genannten Grund »), état vide motivé, chaque candidat avec « ⓘ Warum » (déplie kandidatErklaerung) et « ＋ einplanen » (l.468, onEinplanen via darfTippen, désactivé par le verdict pruefe). Les gestes sont cités D1 aux l.221/222/468. Défaut : key={n} des candidats = le nom seul (les homonymes partagent une clé React, défaut corrigé pour les bloqués mais pas ici). · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Cartes de propositions : pastille d'art, titre, noms, base « Grundlage » et « Vertrauen % », motif de refus ; boutons « ✓ Übernehmen » (désactivé si nurLesen/inapplicable, l.366 → uebernehmen l.221) et « Nicht vorschlagen » (l.370 → ablehnen l.222, visible et actif même en lecture seule). Section Kandidaten : bloqués ⛔ (10 montrés, reste compté, « ohne genannten Grund »), état vide motivé, chaque candidat avec « ⓘ Warum » (déplie kandidatErklaerung) et « ＋ einplanen » (l.468, onEinplanen via darfTippen, désactivé par le verdict pruefe). Les gestes sont cités D1 aux l.221/222/468. Défaut : key={n} des candidats = le nom seul (les homonymes partagent une clé React, défaut corrigé pour les bloqués mais pas ici). · Nachgelesen 23.12 (Diff seit 630a1ddafe2): clé josan:zwilling_eins_1223 : AN, l'hôte donne `machbar` et useTagUrteile juge les candidats (véhicule, trajet, lit) ; qui ne peut pas venir sort de la liste et sa raison se lit dessous (KommtNicht) ; AUS, machbar = null, la liste d'hier. Aucune écriture nouvelle, onEinplanen reste le seul geste."
     ],
     [
      500,
      657,
-     "Section « Warum » (barème : part % ou « nicht begrenzt », poids par unité, emplacement BaremEditor), onglet « Wirkung » sous r36An (WirkungsRang qui reçoit onEinplanen/pruefe/nurLesen, et LehrenNebenan), section « Bedarf » : états rechnet/« Nicht gelesen »/« Kein Bedarf für diesen Zeitraum gefunden », tableau KW/Funktion/Bestätigter Bedarf/Mobilisierbare Kapazität/Defizit avec le détail dépliable des exclus et incertains (AUSNAHME_WORT) et la formation. Aucune écriture, aucun signal ; lecture seule de valeurs déjà calculées. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Section « Warum » (barème : part % ou « nicht begrenzt », poids par unité, emplacement BaremEditor), onglet « Wirkung » sous r36An (WirkungsRang qui reçoit onEinplanen/pruefe/nurLesen, et LehrenNebenan), section « Bedarf » : états rechnet/« Nicht gelesen »/« Kein Bedarf für diesen Zeitraum gefunden », tableau KW/Funktion/Bestätigter Bedarf/Mobilisierbare Kapazität/Defizit avec le détail dépliable des exclus et incertains (AUSNAHME_WORT) et la formation. Aucune écriture, aucun signal ; lecture seule de valeurs déjà calculées. · Nachgelesen 23.12 (Diff seit 630a1ddafe2): clé josan:zwilling_eins_1223 : AN, l'hôte donne `machbar` et useTagUrteile juge les candidats (véhicule, trajet, lit) ; qui ne peut pas venir sort de la liste et sa raison se lit dessous (KommtNicht) ; AUS, machbar = null, la liste d'hier. Aucune écriture nouvelle, onEinplanen reste le seul geste. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -182,12 +182,12 @@
     [
      1,
      117,
-     "Runner de remplissage de la matrice des distances (U4.4) : en-tête (holen sépare route=gemessen et luftlinie=geschätzt, cadence Nominatim 1,1 s). GeoLauf calcule geoFortschritt, monte DistanzKorrektur seulement si drole fourni et darfSchreiben('plan', drole, schreibRechte) (l.58). Si rien à calculer : bandeau « Entfernungs-Matrix · nichts zu berechnen », « keine Baustellen-Adresse hinterlegt », compteur « N / M mit Startadresse » avec les noms manquants en infobulle, bouton « Adressen erfassen » (onErfassen) ; sinon seule la correction reste. Aucune écriture dans cette tranche. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "Runner de remplissage de la matrice des distances (U4.4) : en-tête (holen sépare route=gemessen et luftlinie=geschätzt, cadence Nominatim 1,1 s). GeoLauf calcule geoFortschritt, monte DistanzKorrektur seulement si drole fourni et darfSchreiben('plan', drole, schreibRechte) (l.58). Si rien à calculer : bandeau « Entfernungs-Matrix · nichts zu berechnen », « keine Baustellen-Adresse hinterlegt », compteur « N / M mit Startadresse » avec les noms manquants en infobulle, bouton « Adressen erfassen » (onErfassen) ; sinon seule la correction reste. Aucune écriture dans cette tranche. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ],
     [
      118,
      259,
-     "starten() (bouton « Matrix füllen » l.248, « Stopp » l.250) : boucle geoTakt/holenMitQuelle qui recalcule la file à chaque tour, compte geschrieben/geschätzt/nichtGefunden/aufgegeben, ÉCRIT par paquets de 20 puis en fin et en catch via schreiben() → distanzRepository.setzenViele(paare, 'geo') l.213 (citée D1), toasts bilan/« Stopp »/« Geo-Lauf abgebrochen ». Le bandeau affiche fertig/gesamt, temps restant, « ohne Startadresse », « geschätzt », « unbekannt ». DÉFAUT : « Matrix füllen » n'a AUCUNE garde de droit (seule la correction manuelle est gardée par darfSchreiben('plan')), alors que l'écriture touche le Kraftstoff et les Fahrtkosten ; l'acteur de la trace est le littéral 'geo', pas l'utilisateur. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "starten() (bouton « Matrix füllen » l.248, « Stopp » l.250) : boucle geoTakt/holenMitQuelle qui recalcule la file à chaque tour, compte geschrieben/geschätzt/nichtGefunden/aufgegeben, ÉCRIT par paquets de 20 puis en fin et en catch via schreiben() → distanzRepository.setzenViele(paare, 'geo') l.213 (citée D1), toasts bilan/« Stopp »/« Geo-Lauf abgebrochen ». Le bandeau affiche fertig/gesamt, temps restant, « ohne Startadresse », « geschätzt », « unbekannt ». DÉFAUT : « Matrix füllen » n'a AUCUNE garde de droit (seule la correction manuelle est gardée par darfSchreiben('plan')), alors que l'écriture touche le Kraftstoff et les Fahrtkosten ; l'acteur de la trace est le littéral 'geo', pas l'utilisateur. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -257,7 +257,7 @@
     [
      361,
      540,
-     "Par ligne de matériel : statusSetzen l.361 (planStatusSetzen par article ou materialStatusSetzen par indice) déclenché par « Status setzen », les puces de statut (MATERIAL_STATI, HAUS_STATI et déjà employés, multi-statut), « ohne Status », « Eigener Status » + « Hinzufügen » ; retrait « ✕ » l.469 (materialEntfernen, seulement pour une ligne saisie ici). Affiche la colonne du gabarit, « nicht bestimmbar », « von der Einsatzleitung gesetzt ». Section « Team des Tages » : explication, état vide, en-têtes Mitarbeiter/Sakra/Buchstabe/Personalnummer, calcul schreibPlatz (p.index obligatoire) et lettre buchstabeFuer. Écritures citées D1 (l.361/469). Défaut mineur : les lignes du tableau matériel gardent key={i} (l.365) alors que le correctif S124-4 a fait des clés stables pour le sélecteur. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "Par ligne de matériel : statusSetzen l.361 (planStatusSetzen par article ou materialStatusSetzen par indice) déclenché par « Status setzen », les puces de statut (MATERIAL_STATI, HAUS_STATI et déjà employés, multi-statut), « ohne Status », « Eigener Status » + « Hinzufügen » ; retrait « ✕ » l.469 (materialEntfernen, seulement pour une ligne saisie ici). Affiche la colonne du gabarit, « nicht bestimmbar », « von der Einsatzleitung gesetzt ». Section « Team des Tages » : explication, état vide, en-têtes Mitarbeiter/Sakra/Buchstabe/Personalnummer, calcul schreibPlatz (p.index obligatoire) et lettre buchstabeFuer. Écritures citées D1 (l.361/469). Défaut mineur : les lignes du tableau matériel gardent key={i} (l.365) alors que le correctif S124-4 a fait des clés stables pour le sélecteur. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ],
     [
      541,
@@ -282,12 +282,12 @@
    ]
   },
   "src/modules/einsatzsteuerung/components/NichtGesendetMarke.jsx": {
-   "lignes": 28,
+   "lignes": 30,
    "tranches": [
     [
      1,
-     28,
-     "Marque « nicht gesendet » (LAUF 4, ma-erreichbarkeit) commune à la grille de semaine et à la table du Kasten : icône seule (HF8, Kasten de taille uniforme) avec mots en aria-label/title — 📵 « nicht zustellbar (ohne Akte) » pour une cellule sans fiche, 📨 « nicht gesendet » (ajouté après le dernier « Plan senden ») ou « Änderung nicht gesendet » (Schicht/équipe modifiée après l'envoi). Aucune écriture, aucun profil, aucun signal ; pas de défaut vu."
+     30,
+     "Marque « nicht gesendet » (LAUF 4, ma-erreichbarkeit) commune à la grille de semaine et à la table du Kasten : icône seule (HF8, Kasten de taille uniforme) avec mots en aria-label/title — 📵 « nicht zustellbar (ohne Akte) » pour une cellule sans fiche, 📨 « nicht gesendet » (ajouté après le dernier « Plan senden ») ou « Änderung nicht gesendet » (Schicht/équipe modifiée après l'envoi). Aucune écriture, aucun profil, aucun signal ; pas de défaut vu. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -344,7 +344,7 @@
  },
  "manques": [
   {
-   "ort": "src/modules/einsatzsteuerung/components/AssistentPanel.jsx:197",
+   "ort": "src/modules/einsatzsteuerung/components/AssistentPanel.jsx:196",
    "ecrit": "rpc:zwilling_fakten_melden (via useSinnMelden → assistentAbgleichen → assistentMelden, src/modules/zwillingZustand/laden.js:56)",
    "ecran": "Einsatztabelle › Planungs-Assistent (panneau ouvert sur un jour)",
    "bouton": null,

@@ -10,7 +10,7 @@
 //  Le calcul : heuteZuTun.js, sur `tafel()` et l'Abgleich der Besetzung.
 //  Monté seulement quand la clé `projektierung:heute_zu_tun` est allumée.
 // ============================================================
-import { oderLuecke } from "../../../lib/planUngelesen.js"; import { useMemo, useState } from "react";
+import { oderLuecke, QUELLE } from "../../../lib/planUngelesen.js"; import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { berlinTag } from "../../../lib/dates.js";
 import { tafel } from "../wochenplanBindung.js";
@@ -64,19 +64,19 @@ export default function HeuteZuTun({ data, eintraege, ohneDossiers = false, nich
   const kann = (z) => (z.ziel.typ === ZU_TUN_ZIEL.PLAN ? Boolean(oeffneZiel) : z.ziel.typ === ZU_TUN_ZIEL.DOSSIER ? Boolean(onOeffnen) : Boolean(onLesen));
 
   // INFO-STANDARD (K11, 23.12.2026, projekte:info_standard_1223) : les mêmes tâches, chacune avec ses réponses et sa liste.
-  if (info && !nichtGelesen) {
+  const lageUnten = !info || nichtGelesen ? null : (() => {
     const l = projektierungLage({ tafel: t, zeilen: liste.zeilen, bereit: liste.bereit });
     return <ReicheTafel titel="Lage der Projektierung" satz={l.satz} punkte={l.punkte.map((p) => ({ ...p, los: kann(p.zeile) ? () => gehe(p.zeile) : null, liste: p.liste && oeffneZiel && p.liste.ziele.every(Boolean) ? { ...p.liste, gehe: (i) => oeffneZiel(p.liste.ziele[i]) } : p.liste }))} hinweis={liste.bereit || !t ? "" : "Die Besetzung wird noch mit den Sicherungsplänen verglichen."} leer={liste.bereit ? "Hier ist gerade nichts zu tun." : ""} anker="projektierung.lage" />;
-  }
+  })();   // tout en bas de la page, fermée ; « Heute zu tun » reste comme sans la clé
 
-  return (
+  return (<>{lageUnten}
     <section className="sec pj-zutun" data-anker="projektierung-zu-tun" data-zahl={liste.zahl} data-bereit={liste.bereit ? "ja" : "nein"}>
       <div className="sec-h"><span className="sec-t">{tt("HEUTE ZU TUN")}</span></div>
       <div className="sec-b">
         {nichtGelesen ? <p className="pj-zutun-leer" role="alert" data-anker="projektierung-zu-tun-nicht-gelesen">{tt("Die Liste der Projektierungen konnte nicht gelesen werden. Was zu tun ist, lässt sich gerade nicht sagen.")}</p>
           : liste.zahl === 0
           ? <p className="pj-zutun-leer" data-anker="projektierung-zu-tun-leer">{liste.bereit
-            ? tt(oderLuecke("Nichts zu tun: Jede kommende Schicht mit Sicherungsplan ist projektiert, geprüft und nach Plan besetzt."))
+            ? tt(oderLuecke("Nichts zu tun: Jede kommende Schicht mit Sicherungsplan ist projektiert, geprüft und nach Plan besetzt.", QUELLE.projektierung))
             : tt("Wochenplan und Besetzung werden geprüft …")}</p>
           : <>
             <p className="pj-zutun-kopf" data-anker="projektierung-zu-tun-kopf"><b className="tnum">{liste.zahl}</b>{" "}{tt(liste.zahl === 1 ? "Aufgabe" : "Aufgaben")}{" · "}{tt("die nächste Schicht zuerst")}{!liste.bereit ? ` · ${tt("die Besetzung wird noch geprüft")}` : ""}</p>
@@ -98,6 +98,6 @@ export default function HeuteZuTun({ data, eintraege, ohneDossiers = false, nich
               {alle ? tt("Weniger zeigen") : `${tt("Alle")} ${liste.zahl} ${tt("zeigen")}`}</button>}
           </>}
       </div>
-    </section>
+    </section></>
   );
 }

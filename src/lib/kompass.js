@@ -48,7 +48,7 @@ import {
 } from "./entscheidungen.js";
 import { zielMitAnker, fileGelesen } from "../modules/koordination/sichten.js";
 import { DROLE_LABEL } from "./roles.js";
-import { gleicherName } from "./format.js";
+import { gleicherName } from "./format.js"; import { nurSehen, nurSehenRang } from "./nurSehen.js";   // A2 n° 63
 
 const text = (v) => String(v == null ? "" : v).trim();
 const norm = (v) => text(v).toLowerCase();
@@ -361,6 +361,7 @@ function aufgabeVon(e, profil, aufschub) {
     nichtGemessen: e.nichtGemessen === true,
     // Le report et les refus, quand ils ont été lus. `null` = pas lu.
     aufschub,
+    ...(nurSehen(profil, regel) ? { nurSehen: true } : null),   // A2 n° 63 : ce profil le voit, un autre le tranche
   };
 }
 
@@ -404,7 +405,7 @@ export function kompassFuerProfil(profil, welt, opt = {}) {
     if (a.aufschub && a.aufschub.vertagt) { vertagt.push(a); continue; }
     aufgaben.push(a);
   }
-  const ordnen = (x, y) => (schwerpunktRang(profil, x.regel) - schwerpunktRang(profil, y.regel))
+  const ordnen = (x, y) => (nurSehenRang(x) - nurSehenRang(y)) || (schwerpunktRang(profil, x.regel) - schwerpunktRang(profil, y.regel))
     || ((y.rang || 0) - (x.rang || 0))
     || text(x.id).localeCompare(text(y.id));
   aufgaben.sort(ordnen);

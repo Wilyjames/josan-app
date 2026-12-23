@@ -241,10 +241,10 @@
    "ereignis": {
     "art": "db_schreiben",
     "text_de": "Zustände in Konten, Stammdaten, Ablauf-Vorlagen, Netz-Schritten, Anträgen, LN, Kraftstoff-Lohnabzügen und Glocken.",
-    "beleg": "src/modules/zwillingMa/kette.js:404"
+    "beleg": "src/modules/zwillingMa/kette.js:407"
    },
    "erkennung": {
-    "heute": "src/modules/zwillingMa/kette.js:585 (bruecheFinden nur beim Öffnen der Fiche in Bürosicht)",
+    "heute": "src/modules/zwillingMa/kette.js:588 (bruecheFinden nur beim Öffnen der Fiche in Bürosicht)",
     "fehlt_de": "Keine Server-Erkennung: Brüche (Konto fehlt, Schritt ohne Empfänger, offener Antrag in abgeschlossenem Monat) müssten per Cron als Fakt an Verwaltung/Leitung gemeldet werden."
    },
    "signal": {
@@ -256,12 +256,12 @@
      "nr": 1,
      "geste": "zwillingMa.bruecheZeigen",
      "titel_de": "Brüche rot/orange in der Fiche anzeigen, Gesten als Link zum zuständigen Schirm",
-     "beleg": "src/modules/zwillingMa/ZwillingMaAnsicht.jsx:120",
+     "beleg": "src/modules/zwillingMa/ZwillingMaAnsicht.jsx:118",
      "schreibt": "nichts (nur Anzeige)",
      "profil": "buero",
      "auch": [],
      "rechtZeile": "src/modules/zwillingMa/ZwillingMaAnsicht.jsx:6",
-     "schirm": "src/modules/zwillingMa/ZwillingMaAnsicht.jsx:120",
+     "schirm": "src/modules/zwillingMa/ZwillingMaAnsicht.jsx:118",
      "stufen": {
       "1": "Informieren: nur wer die Fiche öffnet, sieht den Bruch; Frist 14 Tage fest im Code.",
       "2": "Regler ohne Wirkung: kein Code liest eine Stufe für diesen Schritt, es gibt keinen Vorschlag.",
@@ -270,7 +270,7 @@
       "5": "Regler ohne Wirkung: kein Code lernt aus diesem Schritt."
      },
      "ausfuehrung": {
-      "1": "src/modules/zwillingMa/kette.js:585",
+      "1": "src/modules/zwillingMa/kette.js:588",
       "2": null,
       "3": null,
       "4": null,
@@ -279,7 +279,7 @@
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/zwillingMa/kette.js:509"
+      "beleg": "src/modules/zwillingMa/kette.js:512"
      },
      "schutz": null
     }
@@ -369,7 +369,7 @@
    "id": "D5.schutz.lohnSchrittNieSelbst",
    "art": "lohn_nach_ja",
    "deckel": 3,
-   "beleg": "src/modules/planspiel1215/lesen/signale.js:264",
+   "beleg": "src/modules/planspiel1215/lesen/signale.js:257",
    "text_de": "Ereignisstart in einen Lohn-Schritt (nicht_anwendbar grund lohn) wird als 'grau, startet nie von selbst, nur mit Ja' ausgewiesen (signale.js:276).",
    "als_regler_de": "Höchststufe je Lohn-Schritt, Standard 3."
   },
@@ -400,7 +400,7 @@
  ],
  "lohn_einstiege": [
   {
-   "beleg": "src/modules/zwillingMa/quellen.js:15",
+   "beleg": "src/modules/zwillingMa/quellen.js:16",
    "text_de": "Import weekEinsaetze aus lib/woche.js (Schichten, Ist fehlt).",
    "marke": "Lohn — D-LOHN"
   },
@@ -420,12 +420,12 @@
    "marke": "Lohn — D-LOHN"
   },
   {
-   "beleg": "src/modules/zwillingMa/quellen.js:202",
+   "beleg": "src/modules/zwillingMa/quellen.js:218",
    "text_de": "Kraftstoff-Lohnabzüge des MA werden gelesen und als Faden 'Lohnabzug Kraftstoff' angezeigt (kette.js:273).",
    "marke": "Lohn — D-LOHN"
   },
   {
-   "beleg": "src/modules/zwillingMa/quellen.js:144",
+   "beleg": "src/modules/zwillingMa/quellen.js:145",
    "text_de": "abschlussRepository.istGeschlossen(Monat) für die letzten 3 Monate (Monatsabschluss).",
    "marke": "Lohn — D-LOHN"
   }

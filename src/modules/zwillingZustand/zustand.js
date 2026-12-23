@@ -9,7 +9,7 @@
 //
 //  AUS (clé absente ou ≠ "an") : zustandAn() faux → rien n'est lu, rien n'est publié, la file d'hier à l'octet.
 // ============================================================
-import { schalterAn } from "../../data/backendFlag.js"; import { faktenFuer } from "./abweichungTitel.js";
+import { schalterAn } from "../../data/backendFlag.js"; import { pflegt } from "../../lib/regelPflege.js"; import { faktenFuer } from "./abweichungTitel.js";
 import { spaeterAn, spaeterOffen } from "../../lib/start1223/schlange.js"; import { REGEL_ANKER } from "../zwillingRegler/anker.js"; import { conceptResteAn } from "../zwillingRegler/conceptReste/schalter.js"; import { objektFuerFakt } from "../zwillingRegler/conceptReste/objekte.js";   // Z1 C-reste (13.12) R7 — AUS : rien
 
 export const ZUSTAND_SCHALTER = "zwilling:ein_zustand_1213";
@@ -24,7 +24,7 @@ let STAND = null;   // { fakten: [...], ich: [profils], gelesenAm }
 let VERSION = 0;
 const HOERER = new Set();
 export function zustandSetzen(neu) {
-  STAND = neu && Array.isArray(neu.fakten) ? Object.freeze({ fakten: neu.fakten, ich: Array.isArray(neu.ich) ? neu.ich : [], gelesenAm: neu.gelesenAm || null }) : null;
+  STAND = neu && Array.isArray(neu.fakten) ? Object.freeze({ fakten: neu.fakten, ich: Array.isArray(neu.ich) ? neu.ich : [], gelesenAm: neu.gelesenAm || null, vertreten: Array.isArray(neu.vertreten) ? neu.vertreten : [] }) : null;
   VERSION += 1; if (GEMELDET && !wartend) { MELDUNG = "ruhig"; GEMELDET = false; }   // P1 23.12 : relu après notre publication
   HOERER.forEach((f) => { try { f(); } catch { /* rien */ } });
 }
@@ -69,7 +69,7 @@ export function zustandMischen(profil, liste, erreichbar, stand = STAND) {
   for (const f of faktenFuer(profil, mitNamen(profil, stand.fakten))) {   // S5 23.12 : le titre d'une Abweichung suit la règle de son registre
     if (!f || !f.id) continue;
     const lokal = f.quelle === "kompass" ? String(f.id).replace(/^kompass:/, "") : null;
-    if (da.has(f.id) || (lokal && da.has(lokal))) continue;
+    if (da.has(f.id) || (lokal && da.has(lokal)) || !pflegt(f, profil, stand.vertreten)) continue;
     if (f.quelle === "kompass" && !erreichbar.has("lage") && !(f.daten && erreichbar.has(f.daten.ziel))) continue;
     plus.push(faktAlsEintrag(lokal ? { ...f, id: lokal } : f, erreichbar));
   }
@@ -90,7 +90,7 @@ export function zustandNurServer(profil, erreichbar, stand = STAND) {
     if (!f || !f.id) continue;
     const lokal = f.quelle === "kompass" ? String(f.id).replace(/^kompass:/, "") : null;
     const id = String(lokal || f.id).toLowerCase();
-    if (gesehen.has(id)) continue;
+    if (gesehen.has(id) || !pflegt(f, profil, stand.vertreten)) continue;   // MA-2 23.12 : fremde Rechnungen nicht bei Kraftstoff, Material … (lib/regelPflege.js)
     if (f.quelle === "kompass" && !erreichbar.has("lage") && !(f.daten && erreichbar.has(f.daten.ziel))) continue;
     gesehen.add(id);
     raus.push(faktAlsEintrag(lokal ? { ...f, id: lokal } : f, erreichbar));

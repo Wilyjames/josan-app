@@ -200,8 +200,7 @@ describe("SIM5 · Schulung — les acquis de ma mesure ne bougent pas", () => {
     expect(n("../repository.js"), "verwaltung/repository.js").toBe(4122);
     expect(n("../logic.js"), "verwaltung/logic.js").toBe(1473);
     expect(n("../components/VerwaltungBereich.jsx"), "VerwaltungBereich.jsx").toBe(3114);
-    // A5 (23.12.2026, 9563903711d) : +8 lignes, toutes dans `chatNotifBasis` (CHAT_KANAL_PLATZ et la fin de l'id d'un message privé trop long,
-    // au-delà de l.1729, donc après chaque citation) — le serveur coupait l'id à 160 signes et la cloche tombait. Rien d'autre.
+    // A5 (23.12.2026, ae4fe4fc165) : la coupe à 160 signes de `chatNotifBasis` tient sur sa ligne d'hier ; 2082 comme avant.
     expect(n("../../notifications/ereignisse.js"), "notifications/ereignisse.js").toBe(2082);
   });
 

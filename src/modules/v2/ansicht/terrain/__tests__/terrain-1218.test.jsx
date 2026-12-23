@@ -243,7 +243,7 @@ describe("④ clé AN : le rendu", () => {
 
 describe("⑤ gardes", () => {
   const T = "src/modules/v2/ansicht/terrain";
-  const dateien = fs.readdirSync(path.join(WURZEL, T)).filter((f) => /\.(jsx?|mjs)$/.test(f)).map((f) => `${T}/${f}`);
+  const dateien = fs.readdirSync(path.join(WURZEL, T)).filter((f) => /^[^.].*\.(jsx?|mjs)$/.test(f)).map((f) => `${T}/${f}`);
   it("hôtes : une ligne existante complétée, aucune ligne ajoutée", () => {
     for (const p of ["src/modules/ma-design/MaHeute.jsx", "src/modules/v2/ansicht/V2LageKopf.jsx", "src/modules/v2/ansicht/planHost.jsx"]) expect(WC(lies(p)), p).toBe(WC(basis(p)));
     expect(ohneErgaenzungen(lies("src/modules/zwillingRegler/leitstand/Leitstand.jsx")), "Leitstand.jsx à l'octet (banc V2-RACCORD)").toBe(basis("src/modules/zwillingRegler/leitstand/Leitstand.jsx"));

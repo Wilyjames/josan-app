@@ -8,6 +8,7 @@
 //  « Wieder starten » le rend. Lohn et Geld : aucun geste ici, leurs niveaux restent.
 // ============================================================
 import { obj, arr, MIN, zeitDe, uhrDe, dauerDe } from "../motor/_form.js";
+import { stufeZurueck } from "./aufstieg.js";
 import { UEBERFAELLIG_MIN } from "../motor/lauf.js";
 import { SELBST_BEREICHE } from "../../../../zwillingRegler/selbst/selbst.js";
 
@@ -39,8 +40,8 @@ export function wacheModell({ S, lauf, seite, bereich = null, jetzt, gelesenAm =
     karten.push({ id: `fehler:${k}`, art: "fehler", titel: `${s.name}: ${folge.length}-mal hintereinander nicht gelungen`, was: `${s.was}${s.schritt ? `, ${s.schritt}` : ""}. Zuletzt ${s.zeit == null ? "zu unbekannter Zeit" : `am ${zeitDe(s.zeit)}`}: ${s.grund.replace(/\.$/, "")}.`, folge: "Nichts davon zählt als erledigt. Ohne Änderung kann es wieder passieren.", tun: "Mach diesen Schritt in „Mein Zwilling“ selbst weiter.", bereich: b });
   }
   for (const x of ausgesetzt) karten.push({ id: `aus:${x.id}`, art: "ausgesetzt", titel: `${x.titel}: ausgesetzt`, was: `Zweimal hintereinander nicht gelungen. Seit ${x.geaendertAm == null ? "unbekannter Zeit" : zeitDe(x.geaendertAm)} schlägt er nur noch vor und macht es nicht mehr selbst.`,
-    folge: x.vorher == null ? "Vorher: Stufe nicht gelesen." : `Vorher: Stufe ${x.vorher}${x.eigen == null ? ", wie der Bereich" : ""}.`, tun: "Klärt den Fehler und macht den Schritt bis dahin selbst.", bereich: null,
-    weiter: { id: x.id, titel: x.titel, von: x.stufe, nach: x.eigen == null ? null : Math.min(4, x.eigen), darf: darfStufe } });
+    folge: x.vorher == null ? "Vorher: Stufe nicht gelesen." : `Vorher: Stufe ${x.vorher}${x.eigen == null && !x.eigenUnklar ? ", wie der Bereich" : ""}.`, tun: "Klärt den Fehler und macht den Schritt bis dahin selbst.", bereich: null,
+    weiter: stufeZurueck(x) === undefined ? null : { id: x.id, titel: x.titel, von: x.stufe, nach: stufeZurueck(x), darf: darfStufe } });
   // un Bereich arrêté : dit, avec la reprise
   const bereiche = bereich ? [bereich] : Object.keys(SELBST_BEREICHE);
   const gestoppt = bereiche.filter((b) => { const x = bereichStand(seite, b); return x && x.gestoppt; }).map((b) => ({ bereich: b, name: SELBST_BEREICHE[b] }));

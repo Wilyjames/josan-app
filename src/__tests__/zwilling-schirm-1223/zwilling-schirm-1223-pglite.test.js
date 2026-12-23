@@ -128,6 +128,7 @@ describe("zwilling:nach_planspiel_1223 · les lectures d'écran", () => {
   }, 120000);
 
   it("⑥c la Lage : la file = zwilling_fakten_lesen, profil par profil, sans rien marquer ; les listes du compte et le dernier calcul", async () => {
+    await db.exec("drop function if exists public.josan_konto_lesen()");   // 360000 est maintenant dans l'arbre : ce banc juge les deux temps, avant elle (« aus ») puis avec elle (plus bas)
     await karte({ [NEU]: "an" }); const klingel = async () => (await q("select count(*)::int n from public.zwilling_fakt_klingel"))[0].n; await ruf("chefin", "zwilling_fakten_lesen()", true); let n = 0, neu = 0;   // les faits du Netz recopiés d'abord
     for (const p of BUERO) { const v = await klingel(), r = await ruf(p, "zwilling_schirm_lage_lesen()", true); expect(await klingel(), p).toBe(v); const { netz_gelesen, ...a } = await ruf(p, "zwilling_fakten_lesen()"), o = (x) => [...x].sort((u, w) => (u.id < w.id ? -1 : 1)); expect(netz_gelesen).toBe(true); expect(o(r.teile.fakten.fakten), p).toEqual(o(a.fakten)); expect([r.teile.fakten.ich, r.teile.fakten.vertreten]).toEqual([a.ich, a.vertreten]); n += a.fakten.length; neu += a.fakten.filter((f) => f.neu).length; expect(r.teile.direkt).toEqual({ inhalt: null, gelesen: null }); const k = await ruf(p, "josan_konto_lesen()"); if (k.code) { expect(r.teile.konto, p).toBeNull(); expect(weil(r, "konto"), p).toBeTruthy(); } else expect(r.teile.konto, p).toEqual(k); }
     expect(n).toBeGreaterThan(100); expect(neu).toBeGreaterThan(0); expect(neu).toBeLessThan(n);

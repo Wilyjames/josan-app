@@ -16,7 +16,7 @@ import { clean, euro, prozent, zahlAusDe } from "../../lib/format.js"; import { 
 // c'est précisément la médiane qui décide ici si un chantier est « au-dessus
 // des autres » — deux médianes, deux verdicts.
 import { isoWeek, isoDay, tagStart, monatZahl } from "../../lib/dates.js"; import { schalterAn as wirtSchalterAn } from "../../lib/schalterKarte.js";   // ST-02 (train 41) : statistik.entscheidung_frist_pflicht
-import { median, inPeriode, positionenDerPeriode, expandRecurring, kostenHorizont } from "./logic.js";
+import { KAT_LABEL } from "./kostenKategorien.js"; import { median, inPeriode, positionenDerPeriode, expandRecurring, kostenHorizont } from "./logic.js";
 import { VERLAUF_EHRLICH_SCHALTER, WIRTSCHAFT_MINDEST_TAGE, wirtschaftVerlaufText } from "../../lib/zwilling/verlaufEhrlichText.js";   // Z1 V394 (13.12) : clé zwilling:verlauf_ehrlich_1213, lue par le lecteur de la carte (AUS : la ligne d'hier)
 
 const R2 = (x) => Math.round((+x || 0) * 100) / 100;
@@ -66,7 +66,7 @@ export function doppelVerdacht(positionen = []) {
     const ids = [...new Set(liste.map((p) => p.id))];
     if (ids.length > 1)
       out.push({ typ: "gleiche_identitaet", quelle: ident, positionen: ids,
-        text: `${liste[0].kategorie} · ${euro(liste[0].betrag)}${clean(liste[0].baustelle) ? ` · ${clean(liste[0].baustelle)}` : ""} · ${monatZahl(liste[0].datum)}: ${ids.length === 2 ? "zwei" : ids.length} Positionen aus derselben Quelle, für denselben Monat und dieselbe Baustelle — sicher doppelt.` });
+        text: `${KAT_LABEL[liste[0].kategorie] || liste[0].kategorie} · ${euro(liste[0].betrag)}${clean(liste[0].baustelle) ? ` · ${clean(liste[0].baustelle)}` : ""} · ${monatZahl(liste[0].datum)}: ${ids.length === 2 ? "zwei" : ids.length} Positionen aus derselben Quelle, für denselben Monat und dieselbe Baustelle — sicher doppelt.` });
   }
   const jeQuelle = new Map();
   for (const p of positionen || []) {
@@ -81,7 +81,7 @@ export function doppelVerdacht(positionen = []) {
     if (liste.length > 1 && arten.size > 1)
       out.push({ typ: "gleiche_quelle", quelle: q,
         positionen: liste.map((p) => p.id),
-        text: `Gleiche Quelle in ${arten.size} Kategorien (${[...arten].join(", ")}) — doppelt?` });
+        text: `Gleiche Quelle in ${arten.size} Kategorien (${[...arten].map((a) => KAT_LABEL[a] || a).join(", ")}) — doppelt?` });
   }
   // même mois + même Baustelle NOMMÉE + même montant, sources différentes —
   // même à travers DEUX catégories (§E : « Tankbeleg dans Kraftstoff ET dans

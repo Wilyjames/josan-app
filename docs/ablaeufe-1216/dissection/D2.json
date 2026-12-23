@@ -26,7 +26,7 @@
   "n_gestes": 242,
   "n_ablaeufe": 111,
   "n_techniques": 49,
-  "n_lectures": 152,
+  "n_lectures": 151,
   "decompte_profils": {
    "projektmanager": 37,
    "mitarbeiter": 31,
@@ -938,18 +938,18 @@
   {
    "id": "dokumentation.erstellen",
    "titre_de": "Dokumentation der Abteilung erstellen und herunterladen (PDF / mit Belegen)",
-   "fichier_ligne": "src/modules/dokumentation/repository.js:1290",
+   "fichier_ligne": "src/modules/dokumentation/repository.js:1296",
    "appels": [
     "src/modules/dokumentation/components/DokumentationBereich.jsx:152",
     "src/modules/dokumentation/components/DokumentationBereich.jsx:156",
-    "src/modules/dokumentation/repository.js:1227",
-    "src/modules/dokumentation/repository.js:1229"
+    "src/modules/dokumentation/repository.js:1233",
+    "src/modules/dokumentation/repository.js:1235"
    ],
    "autres_lieux": [
-    "src/modules/dokumentation/repository.js:1190 (saveFile doku-<uid> : la pièce PDF)",
+    "src/modules/dokumentation/repository.js:1196 (saveFile doku-<uid> : la pièce PDF)",
     "src/modules/dokumentation/archivNummer.js:31 (nummerZiehen : numéro serveur)",
-    "src/modules/dokumentation/repository.js:1328 (Verlauf dokumentation_erstellt)",
-    "src/modules/dokumentation/repository.js:1516 (Verlauf dokumentation_mit_belegen)"
+    "src/modules/dokumentation/repository.js:1334 (Verlauf dokumentation_erstellt)",
+    "src/modules/dokumentation/repository.js:1522 (Verlauf dokumentation_mit_belegen)"
    ],
    "ecrit": [
     {
@@ -972,7 +972,7 @@
     "dokumentation.senden"
    ],
    "profil": "verwaltung",
-   "droit": "src/lib/roles.js:1504 (dokumentation : 15 profils) ; src/modules/dokumentation/logic.js:295-305 (abteilungenFuer : sa propre Abteilung, toutes pour sonder.doku_alle_abteilungen supabase/migrations/20261028030000_w4_rechte_einheit.sql:230) ; porte src/modules/dokumentation/repository.js:1616 torWache ; serveur supabase/migrations/20260912220000_projekte_statistik_doku_tabellen.sql:1131",
+   "droit": "src/lib/roles.js:1504 (dokumentation : 15 profils) ; src/modules/dokumentation/logic.js:295-305 (abteilungenFuer : sa propre Abteilung, toutes pour sonder.doku_alle_abteilungen supabase/migrations/20261028030000_w4_rechte_einheit.sql:230) ; porte src/modules/dokumentation/repository.js:1622 torWache ; serveur supabase/migrations/20260912220000_projekte_statistik_doku_tabellen.sql:1131",
    "peutAussi": [
     "master",
     "chefin",
@@ -992,7 +992,7 @@
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/modules/dokumentation/repository.js:1328",
+     "ou": "src/modules/dokumentation/repository.js:1334",
      "quoi": "dokumentation_erstellt (unveraendert si même empreinte) + dokumentation_archiviert (l.1231)",
      "devrait": false
     },
@@ -1016,13 +1016,13 @@
     "erkannt": null,
     "brancher": "un cron de fin de semaine qui assemble (zusammenstellen) le livre de chaque Abteilung et le dépose en brouillon « vorläufig » ; le mois est déjà couvert par le Monatsabschluss (monatArchivieren)"
    },
-   "signal_aus": "KV state:dokumentationen + Verlauf dokumentation_erstellt/dokumentation_archiviert (src/modules/dokumentation/repository.js:1235, 1324)",
+   "signal_aus": "KV state:dokumentationen + Verlauf dokumentation_erstellt/dokumentation_archiviert (src/modules/dokumentation/repository.js:1241, 1324)",
    "auto": {
     "klasse": "automatisierbar",
     "regel": {
      "akteur": "cron",
      "liest": [
-      "src/modules/dokumentation/repository.js:1000 (zusammenstellen)",
+      "src/modules/dokumentation/repository.js:1006 (zusammenstellen)",
       "src/modules/dokumentation/archiv.js:45 (empreinte : rien de neuf = aucune version)"
      ],
      "schwelle": "fin de semaine ISO : produire et archiver « vorläufig » le livre de chaque Abteilung dont l'empreinte a changé ; la règle « voir avant d'envoyer » (logic.js:915) reste pour l'envoi humain",
@@ -1060,12 +1060,12 @@
   {
    "id": "dokumentation.fuerAuftraggeber",
    "titre_de": "Bautagebuch für den Auftraggeber (PDF) erstellen",
-   "fichier_ligne": "src/modules/dokumentation/repository.js:1314",
+   "fichier_ligne": "src/modules/dokumentation/repository.js:1320",
    "appels": [
     "src/modules/dokumentation/components/DokumentationBereich.jsx:183"
    ],
    "autres_lieux": [
-    "src/modules/dokumentation/repository.js:1314 (archivieren variante kunde → state:dokumentationen, l.1223-1225)"
+    "src/modules/dokumentation/repository.js:1320 (archivieren variante kunde → state:dokumentationen, l.1223-1225)"
    ],
    "ecrit": [
     {
@@ -1115,7 +1115,7 @@
      "akteur": "cron",
      "liest": [
       "src/modules/bautagebuch/logic.js:122 (fuerAuftraggeber, seuls les éléments libérés)",
-      "src/modules/dokumentation/repository.js:1096-1095 (variante kunde)"
+      "src/modules/dokumentation/repository.js:1102-1095 (variante kunde)"
      ],
      "schwelle": "fin de semaine avec au moins un élément libéré",
      "sichtbar": "pièce « für den Auftraggeber » à l'archive, toast/cloche à l'Einsatzleitung",
@@ -1152,16 +1152,16 @@
   {
    "id": "dokumentation.senden",
    "titre_de": "Dokumentation an Geschäftsführung, Teamleiter oder Administrator senden",
-   "fichier_ligne": "src/modules/dokumentation/repository.js:1444",
+   "fichier_ligne": "src/modules/dokumentation/repository.js:1450",
    "appels": [
     "src/modules/dokumentation/components/DokumentationBereich.jsx:199",
     "src/modules/dokumentation/components/DokumentationBereich.jsx:207",
-    "src/modules/dokumentation/repository.js:1444"
+    "src/modules/dokumentation/repository.js:1450"
    ],
    "autres_lieux": [
-    "src/modules/dokumentation/repository.js:1438 (saveFile de la pièce envoyée)",
-    "src/modules/dokumentation/repository.js:1408 (archivieren vorläufig)",
-    "src/modules/dokumentation/repository.js:1457 (Verlauf dokumentation_gesendet)"
+    "src/modules/dokumentation/repository.js:1444 (saveFile de la pièce envoyée)",
+    "src/modules/dokumentation/repository.js:1414 (archivieren vorläufig)",
+    "src/modules/dokumentation/repository.js:1463 (Verlauf dokumentation_gesendet)"
    ],
    "ecrit": [
     {
@@ -1182,7 +1182,7 @@
    "declencheur": "clic",
    "suivants": [],
    "profil": "verwaltung",
-   "droit": "src/modules/dokumentation/repository.js:1366 dokuFehler (src/lib/roles.js:1504 + logic.js:295) ; dokuGeldSperre :1366 ; torWache :1612",
+   "droit": "src/modules/dokumentation/repository.js:1372 dokuFehler (src/lib/roles.js:1504 + logic.js:295) ; dokuGeldSperre :1366 ; torWache :1612",
    "peutAussi": [
     "master",
     "chefin",
@@ -1202,13 +1202,13 @@
    "signaux": [
     {
      "type": "cloche",
-     "ou": "src/modules/dokumentation/repository.js:1444",
+     "ou": "src/modules/dokumentation/repository.js:1450",
      "quoi": "« Dokumentation <Abteilung> — <Zeitraum> » au destinataire choisi (info), la pièce s'ouvre au Datencenter",
      "devrait": false
     },
     {
      "type": "verlauf",
-     "ou": "src/modules/dokumentation/repository.js:1457",
+     "ou": "src/modules/dokumentation/repository.js:1463",
      "quoi": "dokumentation_gesendet",
      "devrait": false
     }
@@ -1220,14 +1220,14 @@
     "erkannt": null,
     "brancher": "envoi périodique de la pièce archivée (mois clos : monatArchivieren) au destinataire réglé par Abteilung"
    },
-   "signal_aus": "cloche typ dokumentation (src/modules/dokumentation/repository.js:1444) + Verlauf dokumentation_gesendet (:1453)",
+   "signal_aus": "cloche typ dokumentation (src/modules/dokumentation/repository.js:1450) + Verlauf dokumentation_gesendet (:1453)",
    "auto": {
     "klasse": "automatisierbar",
     "regel": {
      "akteur": "cron",
      "liest": [
-      "src/modules/dokumentation/repository.js:1253 (monatArchivieren : livres endgültig du mois)",
-      "src/modules/dokumentation/repository.js:1125 (fuerEmpfaenger : fassung sans montants pour le Teamleiter)"
+      "src/modules/dokumentation/repository.js:1259 (monatArchivieren : livres endgültig du mois)",
+      "src/modules/dokumentation/repository.js:1131 (fuerEmpfaenger : fassung sans montants pour le Teamleiter)"
      ],
      "schwelle": "après le Monatsabschluss : envoyer le livre endgültig de chaque Abteilung à la Geschäftsführung (et la fassung ohne Beträge au Teamleiter) ; dokuGeldSperre respectée",
      "sichtbar": "cloche dokumentation chez le destinataire, Verlauf dokumentation_gesendet akteur « Zwilling »",
@@ -1264,14 +1264,14 @@
   {
    "id": "dokumentation.schwellenSpeichern",
    "titre_de": "Schwellen der Auffälligkeiten speichern",
-   "fichier_ligne": "src/modules/dokumentation/repository.js:982",
+   "fichier_ligne": "src/modules/dokumentation/repository.js:988",
    "appels": [
     "src/modules/dokumentation/components/DokumentationBereich.jsx:242",
-    "src/modules/dokumentation/repository.js:976",
-    "src/modules/dokumentation/repository.js:982"
+    "src/modules/dokumentation/repository.js:982",
+    "src/modules/dokumentation/repository.js:988"
    ],
    "autres_lieux": [
-    "src/modules/dokumentation/repository.js:985 (Verlauf dokumentation_regeln_geaendert)"
+    "src/modules/dokumentation/repository.js:991 (Verlauf dokumentation_regeln_geaendert)"
    ],
    "ecrit": [
     {
@@ -1286,14 +1286,14 @@
     "dokumentation.erstellen"
    ],
    "profil": "chefin",
-   "droit": "src/modules/dokumentation/repository.js:966 hatRecht('sonder.doku_schwellen') → supabase/migrations/20261029130000_r33_doku_schwellen_recht.sql:20-26 (administrator, geschaeftsfuehrung)",
+   "droit": "src/modules/dokumentation/repository.js:972 hatRecht('sonder.doku_schwellen') → supabase/migrations/20261029130000_r33_doku_schwellen_recht.sql:20-26 (administrator, geschaeftsfuehrung)",
    "peutAussi": [
     "master"
    ],
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/modules/dokumentation/repository.js:985",
+     "ou": "src/modules/dokumentation/repository.js:991",
      "quoi": "dokumentation_regeln_geaendert (vorher/nachher)",
      "devrait": false
     }
@@ -1305,7 +1305,7 @@
     "erkannt": null,
     "brancher": "réglage humain par nature ; rendre les seuils actifs en les faisant lire par un Wächter (voir trous)"
    },
-   "signal_aus": "Verlauf dokumentation_regeln_geaendert (src/modules/dokumentation/repository.js:985)",
+   "signal_aus": "Verlauf dokumentation_regeln_geaendert (src/modules/dokumentation/repository.js:991)",
    "auto": {
     "klasse": "automatisierbar",
     "regel": {
@@ -1323,7 +1323,7 @@
    "stufen": {
     "1": {
      "tut": "Réglage humain, Verlauf",
-     "pfad": "src/modules/dokumentation/repository.js:985"
+     "pfad": "src/modules/dokumentation/repository.js:991"
     },
     "2": {
      "tut": "Proposer un seuil mesuré",
@@ -1401,12 +1401,12 @@
   {
    "id": "dokumentation.monatArchivieren",
    "titre_de": "Monatsbücher aller Abteilungen beim Monatsabschluss endgültig archivieren",
-   "fichier_ligne": "src/modules/dokumentation/repository.js:1253",
+   "fichier_ligne": "src/modules/dokumentation/repository.js:1259",
    "appels": [],
    "autres_lieux": [
-    "src/modules/dokumentation/repository.js:1260 (archivieren endgültig → sSeriell/sSet l.1223-1225)",
-    "src/modules/dokumentation/repository.js:1266 (fassung ohneBetraege)",
-    "src/modules/dokumentation/repository.js:1280 (Verlauf dokumentation_monat_archiviert)",
+    "src/modules/dokumentation/repository.js:1266 (archivieren endgültig → sSeriell/sSet l.1223-1225)",
+    "src/modules/dokumentation/repository.js:1272 (fassung ohneBetraege)",
+    "src/modules/dokumentation/repository.js:1286 (Verlauf dokumentation_monat_archiviert)",
     "src/modules/abschluss/repository.js:290 (appel au Monatsabschluss)"
    ],
    "ecrit": [
@@ -1432,13 +1432,13 @@
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/modules/dokumentation/repository.js:1280",
+     "ou": "src/modules/dokumentation/repository.js:1286",
      "quoi": "dokumentation_monat_archiviert (archiviert, neu, unveraendert, fehler)",
      "devrait": false
     },
     {
      "type": "cloche",
-     "ou": "src/modules/dokumentation/repository.js:1268",
+     "ou": "src/modules/dokumentation/repository.js:1274",
      "quoi": "une Abteilung en échec n'est dite qu'au Verlauf ; personne n'est sonné",
      "devrait": true
     }
@@ -1450,15 +1450,15 @@
     "erkannt": "src/modules/abschluss/repository.js:290",
     "brancher": ""
    },
-   "signal_aus": "Verlauf dokumentation_monat_archiviert (src/modules/dokumentation/repository.js:1280)",
+   "signal_aus": "Verlauf dokumentation_monat_archiviert (src/modules/dokumentation/repository.js:1286)",
    "auto": {
     "klasse": "automatisch",
-    "beleg": "src/modules/abschluss/repository.js:290 → src/modules/dokumentation/repository.js:1253-1278"
+    "beleg": "src/modules/abschluss/repository.js:290 → src/modules/dokumentation/repository.js:1259-1278"
    },
    "stufen": {
     "1": {
      "tut": "Archive seul les livres du mois",
-     "pfad": "src/modules/dokumentation/repository.js:1260"
+     "pfad": "src/modules/dokumentation/repository.js:1266"
     },
     "ref": "keiner",
     "regler": "aucun niveau lu : suit toujours le Monatsabschluss"
@@ -6379,7 +6379,7 @@
    "ereignis": {
     "art": "db",
     "was": "dossier du Postfach dont une zone de signature reste ouverte (naechsteAktion = unterschrift_anfordern, postfach.js:738-740 ; règle ln_unterschrift_fehlt)",
-    "erkannt": "src/modules/ln/postfach.js:1464 (postfachQuellen.lnUnterschriftFehlt) et src/modules/zwillingRegler/verhalten/bandHandeln.js:119 (bandHandelnPruefen)",
+    "erkannt": "src/modules/ln/postfach.js:1447 (postfachQuellen.lnUnterschriftFehlt) et src/modules/zwillingRegler/verhalten/bandHandeln.js:119 (bandHandelnPruefen)",
     "brancher": "détacher l'action de bande du bandKontext (écran LnPostfach ouvert, bandHandlungLn.js:9-10) : un Wächter serveur ou planifié qui envoie la demande sans écran"
    },
    "signal_aus": "cloche ln_unterschrift_angefordert (src/modules/ln/unterschriftAnfordern.js:41)",
@@ -6388,7 +6388,7 @@
     "regel": {
      "akteur": "autopilot",
      "liest": [
-      "src/modules/ln/postfach.js:751-740 (zone ouverte, pas de retour papier)",
+      "src/modules/ln/postfach.js:738-740 (zone ouverte, pas de retour papier)",
       "src/modules/ln/postfachFile.js:317 (anfrageEntwurf : le manque précis)",
       "src/modules/zwillingRegler/verhalten/bandHandlungLn.js:54-56 (garde : cloche déjà envoyée → rien)"
      ],
@@ -6401,7 +6401,7 @@
    "stufen": {
     "1": {
      "tut": "La règle ln_unterschrift_fehlt s'affiche dans la file et la bande ; lnb envoie à la main",
-     "pfad": "src/modules/ln/postfach.js:1464"
+     "pfad": "src/modules/ln/postfach.js:1447"
     },
     "2": {
      "tut": "La bande propose « Zuerst » qui ouvre l'ancre du fait (aucune écriture)",
@@ -6478,7 +6478,7 @@
    "stufen": {
     "1": {
      "tut": "Cloche aux destinataires dès la libération ; rappels serveur",
-     "pfad": "src/modules/ln/zurUnterschrift.js:80"
+     "pfad": "src/modules/ln/zurUnterschrift.js:79"
     },
     "ref": "keiner",
     "regler": "aucun : la cloche suit toujours la libération ; la libération elle-même reste un clic"
@@ -6515,7 +6515,7 @@
     "notation.ereignisEntscheiden"
    ],
    "profil": "mitarbeiter",
-   "droit": "src/modules/notation/repository.js:1178 ohneWache (cascade) ; serveur supabase/migrations/20261107132500_notation_ma_vorschlag_server_barem.sql:195 trg_14n_notation_ma_vorschlag (le MA ne dépose qu'une proposition pour SON check-in, delta recalculé au barème serveur :109)",
+   "droit": "src/modules/notation/repository.js:1177 ohneWache (cascade) ; serveur supabase/migrations/20261107132500_notation_ma_vorschlag_server_barem.sql:195 trg_14n_notation_ma_vorschlag (le MA ne dépose qu'une proposition pour SON check-in, delta recalculé au barème serveur :109)",
    "peutAussi": [
     "einsatzleiter",
     "master",
@@ -6580,7 +6580,7 @@
    "appels": [
     "src/modules/notation/hooks.js:60",
     "src/modules/notation/repository.js:600",
-    "src/modules/notation/repository.js:609"
+    "src/modules/notation/repository.js:608"
    ],
    "autres_lieux": [
     "src/modules/notation/components/StellungnahmeBereich.jsx:727 (handler)",
@@ -6603,7 +6603,7 @@
     "notation.bewertungLoeschen"
    ],
    "profil": "einsatzleiter",
-   "droit": "src/lib/roles.js:1571-1572 (notation : master, chefin, einsatzleiter ; Teamleiter lecture seule depuis le 24.10) ; porte src/modules/notation/repository.js:1177 torWache(\"notation\") + maSperre src/modules/notation/repository.js:1121 ; écran src/modules/notation/components/StellungnahmeBereich.jsx:624 darfSchreiben ; serveur supabase/migrations/20261027110000_w4_schreibmatrix_luecken.sql:67 (state:notation = schreiben.notation ∪ durchfuehrung ∪ plan) ; motif : src/modules/notation/logic.js:76 vorschlagEntscheidungFehler",
+   "droit": "src/lib/roles.js:1571-1572 (notation : master, chefin, einsatzleiter ; Teamleiter lecture seule depuis le 24.10) ; porte src/modules/notation/repository.js:1176 torWache(\"notation\") + maSperre src/modules/notation/repository.js:1120 ; écran src/modules/notation/components/StellungnahmeBereich.jsx:624 darfSchreiben ; serveur supabase/migrations/20261027110000_w4_schreibmatrix_luecken.sql:67 (state:notation = schreiben.notation ∪ durchfuehrung ∪ plan) ; motif : src/modules/notation/logic.js:76 vorschlagEntscheidungFehler",
    "peutAussi": [
     "master",
     "chefin"
@@ -6629,7 +6629,7 @@
     "erkannt": "src/modules/zwillingZustand/assistenten.js:306 (notationKonstate, sous zwilling:alle_sinne_1213) — seulement quand l'écran Notation est ouvert (src/modules/notation/components/StellungnahmeBereich.jsx:658)",
     "brancher": "un veilleur hors écran (sinnAbgleichen assistenten.js:418) sur state:notation.notenVorschlaege"
    },
-   "signal_aus": "Verlauf notenvorschlag_entschieden (src/modules/notation/repository.js:602) + retrait de la cloche (src/modules/notation/repository.js:609) ; aucune cloche au Mitarbeiter (Wortlaut 32)",
+   "signal_aus": "Verlauf notenvorschlag_entschieden (src/modules/notation/repository.js:602) + retrait de la cloche (src/modules/notation/repository.js:608) ; aucune cloche au Mitarbeiter (Wortlaut 32)",
    "auto": {
     "klasse": "automatisierbar",
     "regel": {
@@ -6695,7 +6695,7 @@
     "notation.ereignisEntscheiden"
    ],
    "profil": "einsatzleiter",
-   "droit": "src/lib/roles.js:1571-1572 (notation : master, chefin, einsatzleiter ; Teamleiter lecture seule depuis le 24.10) ; porte src/modules/notation/repository.js:1177 torWache(\"notation\") + maSperre src/modules/notation/repository.js:1121 ; écran src/modules/notation/components/StellungnahmeBereich.jsx:624 darfSchreiben ; serveur supabase/migrations/20261027110000_w4_schreibmatrix_luecken.sql:67 (state:notation = schreiben.notation ∪ durchfuehrung ∪ plan) ; bouton seulement si darf (NotationFakten.jsx:65)",
+   "droit": "src/lib/roles.js:1571-1572 (notation : master, chefin, einsatzleiter ; Teamleiter lecture seule depuis le 24.10) ; porte src/modules/notation/repository.js:1176 torWache(\"notation\") + maSperre src/modules/notation/repository.js:1120 ; écran src/modules/notation/components/StellungnahmeBereich.jsx:624 darfSchreiben ; serveur supabase/migrations/20261027110000_w4_schreibmatrix_luecken.sql:67 (state:notation = schreiben.notation ∪ durchfuehrung ∪ plan) ; bouton seulement si darf (NotationFakten.jsx:65)",
    "peutAussi": [
     "master",
     "chefin"
@@ -6791,7 +6791,7 @@
     "notation.puenktlichkeitVorschlagen"
    ],
    "profil": "einsatzleiter",
-   "droit": "src/modules/antraege/repository.js:1663 darfSchreiben(\"durchfuehrung\") → src/lib/roles.js:1106 (master, chefin, einsatzleiter, teamleiter, lohn) ; src/modules/notation/repository.js:1178 ohneWache",
+   "droit": "src/modules/antraege/repository.js:1663 darfSchreiben(\"durchfuehrung\") → src/lib/roles.js:1106 (master, chefin, einsatzleiter, teamleiter, lohn) ; src/modules/notation/repository.js:1177 ohneWache",
    "peutAussi": [
     "master",
     "chefin",
@@ -6853,10 +6853,10 @@
   {
    "id": "notation.stellungnahmeErfassen",
    "titre_de": "Stellungnahme erfassen (anfordern) / ändern",
-   "fichier_ligne": "src/modules/notation/repository.js:615",
+   "fichier_ligne": "src/modules/notation/repository.js:614",
    "appels": [
     "src/modules/notation/hooks.js:61",
-    "src/modules/notation/repository.js:663",
+    "src/modules/notation/repository.js:662",
     "src/modules/notation/repository.js:122",
     "src/modules/notation/repository.js:142"
    ],
@@ -6882,7 +6882,7 @@
     "notation.schuldEntscheiden"
    ],
    "profil": "einsatzleiter",
-   "droit": "src/lib/roles.js:1571-1572 (notation : master, chefin, einsatzleiter ; Teamleiter lecture seule depuis le 24.10) ; porte src/modules/notation/repository.js:1177 torWache(\"notation\") + maSperre src/modules/notation/repository.js:1121 ; écran src/modules/notation/components/StellungnahmeBereich.jsx:624 darfSchreiben ; serveur supabase/migrations/20261027110000_w4_schreibmatrix_luecken.sql:67 (state:notation = schreiben.notation ∪ durchfuehrung ∪ plan)",
+   "droit": "src/lib/roles.js:1571-1572 (notation : master, chefin, einsatzleiter ; Teamleiter lecture seule depuis le 24.10) ; porte src/modules/notation/repository.js:1176 torWache(\"notation\") + maSperre src/modules/notation/repository.js:1120 ; écran src/modules/notation/components/StellungnahmeBereich.jsx:624 darfSchreiben ; serveur supabase/migrations/20261027110000_w4_schreibmatrix_luecken.sql:67 (state:notation = schreiben.notation ∪ durchfuehrung ∪ plan)",
    "peutAussi": [
     "master",
     "chefin"
@@ -6896,7 +6896,7 @@
     },
     {
      "type": "verlauf",
-     "ou": "src/modules/notation/repository.js:702",
+     "ou": "src/modules/notation/repository.js:701",
      "quoi": "stellungnahme_erstellt / stellungnahme_geaendert",
      "devrait": false
     }
@@ -6908,7 +6908,7 @@
     "erkannt": null,
     "brancher": "proposer une Stellungnahme depuis un constat négatif de la Durchführung (src/modules/durchfuehrung/repository.js:428) ou une Abweichung QM, au profil einsatzleiter"
    },
-   "signal_aus": "cloche stellungnahme_offen à ma:<id> (src/modules/notation/repository.js:122) + Verlauf (src/modules/notation/repository.js:702) + constat a4591e374e (src/modules/zwillingZustand/assistenten.js:307)",
+   "signal_aus": "cloche stellungnahme_offen à ma:<id> (src/modules/notation/repository.js:122) + Verlauf (src/modules/notation/repository.js:701) + constat a4591e374e (src/modules/zwillingZustand/assistenten.js:307)",
    "auto": {
     "klasse": "automatisierbar",
     "regel": {
@@ -6952,12 +6952,12 @@
   {
    "id": "notation.stellungnahmeAntworten",
    "titre_de": "Stellungnahme beantworten (Mitarbeiter-App)",
-   "fichier_ligne": "src/modules/notation/repository.js:763",
+   "fichier_ligne": "src/modules/notation/repository.js:762",
    "appels": [
     "src/modules/notation/hooks.js:105",
-    "src/modules/notation/repository.js:787",
-    "src/modules/notation/repository.js:804",
-    "src/modules/notation/repository.js:809"
+    "src/modules/notation/repository.js:786",
+    "src/modules/notation/repository.js:803",
+    "src/modules/notation/repository.js:808"
    ],
    "autres_lieux": [
     "src/modules/notation/components/MaStellungnahme.jsx:95-101 (antworten)",
@@ -6980,18 +6980,18 @@
     "notation.schuldEntscheiden"
    ],
    "profil": "mitarbeiter",
-   "droit": "src/modules/notation/antwortIdentitaet.js:23 (ne répond que pour lui-même) via src/modules/notation/repository.js:1153 ; nommé dans l'affaire src/modules/notation/repository.js:768 ; torWache muette devant « mitarbeiter » (src/lib/torwache.js:77)",
+   "droit": "src/modules/notation/antwortIdentitaet.js:23 (ne répond que pour lui-même) via src/modules/notation/repository.js:1152 ; nommé dans l'affaire src/modules/notation/repository.js:767 ; torWache muette devant « mitarbeiter » (src/lib/torwache.js:77)",
    "peutAussi": [],
    "signaux": [
     {
      "type": "cloche",
-     "ou": "src/modules/notation/repository.js:809",
+     "ou": "src/modules/notation/repository.js:808",
      "quoi": "« Stellungnahme beantwortet » à dispo:<erstelltVon> (info, ziel view notation)",
      "devrait": false
     },
     {
      "type": "verlauf",
-     "ou": "src/modules/notation/repository.js:794",
+     "ou": "src/modules/notation/repository.js:793",
      "quoi": "stellungnahme_beantwortet (sans le texte)",
      "devrait": false
     }
@@ -7003,13 +7003,13 @@
     "erkannt": "src/modules/notation/repository.js:122",
     "brancher": ""
    },
-   "signal_aus": "cloche stellungnahme_beantwortet (src/modules/notation/repository.js:809) + Verlauf (src/modules/notation/repository.js:794) + retrait de la bitte (src/modules/notation/repository.js:804)",
+   "signal_aus": "cloche stellungnahme_beantwortet (src/modules/notation/repository.js:808) + Verlauf (src/modules/notation/repository.js:793) + retrait de la bitte (src/modules/notation/repository.js:803)",
    "auto": {
     "klasse": "automatisierbar",
     "regel": {
      "akteur": "Regler",
      "liest": [
-      "src/modules/notation/repository.js:850-873 (meineStellungnahmen)"
+      "src/modules/notation/repository.js:849-873 (meineStellungnahmen)"
      ],
      "schwelle": "réponse humaine obligatoire (déposition personnelle) — seul le RAPPEL s'automatise : bitte encore ouverte après 3 jours → nouvelle cloche de rappel",
      "sichtbar": "cloche de rappel au Mitarbeiter, compteur « offen » de la carte",
@@ -7020,7 +7020,7 @@
    "stufen": {
     "1": {
      "tut": "La carte réclame la réponse ; la réponse remonte par cloche",
-     "pfad": "src/modules/notation/repository.js:809"
+     "pfad": "src/modules/notation/repository.js:808"
     },
     "2": {
      "tut": "Rappel proposé",
@@ -7046,14 +7046,14 @@
   {
    "id": "notation.antwortErfassenFuerMa",
    "titre_de": "Antwort des Mitarbeiters erfassen (durch die Disposition)",
-   "fichier_ligne": "src/modules/notation/repository.js:763",
+   "fichier_ligne": "src/modules/notation/repository.js:762",
    "appels": [
     "src/modules/notation/hooks.js:63"
    ],
    "autres_lieux": [
     "src/modules/notation/components/StellungnahmeBereich.jsx:708 (antworten)",
     "src/modules/notation/components/StellungnahmeBereich.jsx:418-427 (bouton)",
-    "src/modules/notation/repository.js:787"
+    "src/modules/notation/repository.js:786"
    ],
    "ecrit": [
     {
@@ -7072,7 +7072,7 @@
     "notation.schuldEntscheiden"
    ],
    "profil": "einsatzleiter",
-   "droit": "src/lib/roles.js:1571-1572 (notation : master, chefin, einsatzleiter ; Teamleiter lecture seule depuis le 24.10) ; porte src/modules/notation/repository.js:1177 torWache(\"notation\") + maSperre src/modules/notation/repository.js:1121 ; écran src/modules/notation/components/StellungnahmeBereich.jsx:624 darfSchreiben ; serveur supabase/migrations/20261027110000_w4_schreibmatrix_luecken.sql:67 (state:notation = schreiben.notation ∪ durchfuehrung ∪ plan)",
+   "droit": "src/lib/roles.js:1571-1572 (notation : master, chefin, einsatzleiter ; Teamleiter lecture seule depuis le 24.10) ; porte src/modules/notation/repository.js:1176 torWache(\"notation\") + maSperre src/modules/notation/repository.js:1120 ; écran src/modules/notation/components/StellungnahmeBereich.jsx:624 darfSchreiben ; serveur supabase/migrations/20261027110000_w4_schreibmatrix_luecken.sql:67 (state:notation = schreiben.notation ∪ durchfuehrung ∪ plan)",
    "peutAussi": [
     "master",
     "chefin"
@@ -7080,13 +7080,13 @@
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/modules/notation/repository.js:794",
+     "ou": "src/modules/notation/repository.js:793",
      "quoi": "stellungnahme_beantwortet (akteur = drole de l'écran)",
      "devrait": false
     },
     {
      "type": "cloche",
-     "ou": "src/modules/notation/repository.js:809",
+     "ou": "src/modules/notation/repository.js:808",
      "quoi": "die Disposition benachrichtigt sich selbst « beantwortet »",
      "devrait": false
     }
@@ -7098,13 +7098,13 @@
     "erkannt": null,
     "brancher": "rien à détecter : saisie de document"
    },
-   "signal_aus": "Verlauf stellungnahme_beantwortet (src/modules/notation/repository.js:794)",
+   "signal_aus": "Verlauf stellungnahme_beantwortet (src/modules/notation/repository.js:793)",
    "auto": {
     "klasse": "automatisierbar",
     "regel": {
      "akteur": "Regler",
      "liest": [
-      "src/modules/notation/repository.js:763-786"
+      "src/modules/notation/repository.js:762-786"
      ],
      "schwelle": "saisie humaine du texte reçu ; automatisable seulement si la réponse arrive par le formulaire Gespräch (rattacher l'Antrag à l'affaire)",
      "sichtbar": "réponse dans SchuldZeile",
@@ -7115,7 +7115,7 @@
    "stufen": {
     "1": {
      "tut": "Saisie à la main par la Disposition",
-     "pfad": "src/modules/notation/repository.js:787"
+     "pfad": "src/modules/notation/repository.js:786"
     },
     "2": {
      "tut": "Rien de prévu : ce niveau n'a aucun effet sur ce geste",
@@ -7141,13 +7141,13 @@
   {
    "id": "notation.schuldEntscheiden",
    "titre_de": "Schuldfrage entscheiden / Entscheidung zurücknehmen",
-   "fichier_ligne": "src/modules/notation/repository.js:910",
+   "fichier_ligne": "src/modules/notation/repository.js:909",
    "appels": [
     "src/modules/notation/hooks.js:65",
-    "src/modules/notation/repository.js:950",
-    "src/modules/notation/repository.js:986",
-    "src/modules/notation/repository.js:990",
-    "src/modules/notation/repository.js:1008"
+    "src/modules/notation/repository.js:949",
+    "src/modules/notation/repository.js:985",
+    "src/modules/notation/repository.js:989",
+    "src/modules/notation/repository.js:1007"
    ],
    "autres_lieux": [
     "src/modules/notation/components/StellungnahmeBereich.jsx:697 (entscheiden)",
@@ -7172,7 +7172,7 @@
     "notation.bewertungLoeschen"
    ],
    "profil": "einsatzleiter",
-   "droit": "src/lib/roles.js:1571-1572 (notation : master, chefin, einsatzleiter ; Teamleiter lecture seule depuis le 24.10) ; porte src/modules/notation/repository.js:1177 torWache(\"notation\") + maSperre src/modules/notation/repository.js:1121 ; écran src/modules/notation/components/StellungnahmeBereich.jsx:624 darfSchreiben ; serveur supabase/migrations/20261027110000_w4_schreibmatrix_luecken.sql:67 (state:notation = schreiben.notation ∪ durchfuehrung ∪ plan) ; motif src/modules/notation/logic.js:385",
+   "droit": "src/lib/roles.js:1571-1572 (notation : master, chefin, einsatzleiter ; Teamleiter lecture seule depuis le 24.10) ; porte src/modules/notation/repository.js:1176 torWache(\"notation\") + maSperre src/modules/notation/repository.js:1120 ; écran src/modules/notation/components/StellungnahmeBereich.jsx:624 darfSchreiben ; serveur supabase/migrations/20261027110000_w4_schreibmatrix_luecken.sql:67 (state:notation = schreiben.notation ∪ durchfuehrung ∪ plan) ; motif src/modules/notation/logic.js:385",
    "peutAussi": [
     "master",
     "chefin"
@@ -7180,13 +7180,13 @@
    "signaux": [
     {
      "type": "cloche",
-     "ou": "src/modules/notation/repository.js:990",
+     "ou": "src/modules/notation/repository.js:989",
      "quoi": "« Stellungnahme abgeschlossen » an den Mitarbeiter (wichtig, wenn verschuldet), nie die Zahl",
      "devrait": false
     },
     {
      "type": "verlauf",
-     "ou": "src/modules/notation/repository.js:971",
+     "ou": "src/modules/notation/repository.js:970",
      "quoi": "schuldfrage_entschieden (vorher → nachher, grund, malus)",
      "devrait": false
     }
@@ -7198,14 +7198,14 @@
     "erkannt": "src/modules/zwillingZustand/assistenten.js:307 (écran ouvert seulement)",
     "brancher": "veilleur sur stellungnahmen dont unbeantwortetVon est vide et Schuldfrage offen"
    },
-   "signal_aus": "cloche stellungnahme_entschieden au Mitarbeiter (src/modules/notation/repository.js:990) + Verlauf (src/modules/notation/repository.js:971)",
+   "signal_aus": "cloche stellungnahme_entschieden au Mitarbeiter (src/modules/notation/repository.js:989) + Verlauf (src/modules/notation/repository.js:970)",
    "auto": {
     "klasse": "automatisierbar",
     "regel": {
      "akteur": "autopilot",
      "liest": [
       "src/modules/notation/logic.js:409-425 (schuldStand)",
-      "src/modules/notation/repository.js:763-786 (réponse et sa date)",
+      "src/modules/notation/repository.js:762-786 (réponse et sa date)",
       "src/modules/notation/logic.js:349 (verursacherEreignis, delta du barème)"
      ],
      "schwelle": "proposer « kein Verschulden » quand la réponse du Mitarbeiter est arrivée et que l'affaire n'a aucun autre constat ; ne JAMAIS poser « verschuldet » seul (motif humain obligatoire) — au niveau 4, « kein Verschulden » après 14 jours sans décision",
@@ -7243,10 +7243,10 @@
   {
    "id": "notation.stellungnahmeErledigen",
    "titre_de": "Stellungnahme als erledigt schließen",
-   "fichier_ligne": "src/modules/notation/repository.js:875",
+   "fichier_ligne": "src/modules/notation/repository.js:874",
    "appels": [
     "src/modules/notation/hooks.js:64",
-    "src/modules/notation/repository.js:886"
+    "src/modules/notation/repository.js:885"
    ],
    "autres_lieux": [
     "src/modules/notation/components/StellungnahmeBereich.jsx:693 (erledigen)",
@@ -7267,7 +7267,7 @@
    "declencheur": "clic",
    "suivants": [],
    "profil": "einsatzleiter",
-   "droit": "src/lib/roles.js:1571-1572 (notation : master, chefin, einsatzleiter ; Teamleiter lecture seule depuis le 24.10) ; porte src/modules/notation/repository.js:1177 torWache(\"notation\") + maSperre src/modules/notation/repository.js:1121 ; écran src/modules/notation/components/StellungnahmeBereich.jsx:624 darfSchreiben ; serveur supabase/migrations/20261027110000_w4_schreibmatrix_luecken.sql:67 (state:notation = schreiben.notation ∪ durchfuehrung ∪ plan)",
+   "droit": "src/lib/roles.js:1571-1572 (notation : master, chefin, einsatzleiter ; Teamleiter lecture seule depuis le 24.10) ; porte src/modules/notation/repository.js:1176 torWache(\"notation\") + maSperre src/modules/notation/repository.js:1120 ; écran src/modules/notation/components/StellungnahmeBereich.jsx:624 darfSchreiben ; serveur supabase/migrations/20261027110000_w4_schreibmatrix_luecken.sql:67 (state:notation = schreiben.notation ∪ durchfuehrung ∪ plan)",
    "peutAussi": [
     "master",
     "chefin"
@@ -7275,13 +7275,13 @@
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/modules/notation/repository.js:896",
+     "ou": "src/modules/notation/repository.js:895",
      "quoi": "stellungnahme_status_geaendert",
      "devrait": false
     },
     {
      "type": "cloche",
-     "ou": "src/modules/notation/repository.js:886",
+     "ou": "src/modules/notation/repository.js:885",
      "quoi": "keine Glocke an den Mitarbeiter: der ohne Entscheidung abgeschlossene Fall sagt ihm nichts (die Bitte wird nur zurückgenommen)",
      "devrait": true
     }
@@ -7293,7 +7293,7 @@
     "erkannt": null,
     "brancher": "clore seul quand toutes les Schuldfragen de l'affaire sont tranchées"
    },
-   "signal_aus": "Verlauf stellungnahme_status_geaendert (src/modules/notation/repository.js:896)",
+   "signal_aus": "Verlauf stellungnahme_status_geaendert (src/modules/notation/repository.js:895)",
    "auto": {
     "klasse": "automatisierbar",
     "regel": {
@@ -7310,7 +7310,7 @@
    "stufen": {
     "1": {
      "tut": "Clôture à la main",
-     "pfad": "src/modules/notation/repository.js:886"
+     "pfad": "src/modules/notation/repository.js:885"
     },
     "2": {
      "tut": "Proposer la clôture",
@@ -7336,11 +7336,11 @@
   {
    "id": "notation.stellungnahmeLoeschen",
    "titre_de": "Stellungnahme endgültig löschen (mit Grund)",
-   "fichier_ligne": "src/modules/notation/repository.js:1071",
+   "fichier_ligne": "src/modules/notation/repository.js:1070",
    "appels": [
     "src/modules/notation/hooks.js:69",
-    "src/modules/notation/repository.js:1092",
-    "src/modules/notation/repository.js:1100"
+    "src/modules/notation/repository.js:1091",
+    "src/modules/notation/repository.js:1099"
    ],
    "autres_lieux": [
     "src/modules/notation/components/StellungnahmeBereich.jsx:529 (stellungnahmeLoeschenMitFrage)",
@@ -7361,7 +7361,7 @@
    "declencheur": "clic",
    "suivants": [],
    "profil": "einsatzleiter",
-   "droit": "src/lib/roles.js:1571-1572 (notation : master, chefin, einsatzleiter ; Teamleiter lecture seule depuis le 24.10) ; porte src/modules/notation/repository.js:1177 torWache(\"notation\") + maSperre src/modules/notation/repository.js:1121 ; écran src/modules/notation/components/StellungnahmeBereich.jsx:624 darfSchreiben ; serveur supabase/migrations/20261027110000_w4_schreibmatrix_luecken.sql:67 (state:notation = schreiben.notation ∪ durchfuehrung ∪ plan) ; motif src/modules/notation/repository.js:1084 ; mois clos src/modules/notation/repository.js:1088",
+   "droit": "src/lib/roles.js:1571-1572 (notation : master, chefin, einsatzleiter ; Teamleiter lecture seule depuis le 24.10) ; porte src/modules/notation/repository.js:1176 torWache(\"notation\") + maSperre src/modules/notation/repository.js:1120 ; écran src/modules/notation/components/StellungnahmeBereich.jsx:624 darfSchreiben ; serveur supabase/migrations/20261027110000_w4_schreibmatrix_luecken.sql:67 (state:notation = schreiben.notation ∪ durchfuehrung ∪ plan) ; motif src/modules/notation/repository.js:1083 ; mois clos src/modules/notation/repository.js:1087",
    "peutAussi": [
     "master",
     "chefin"
@@ -7369,7 +7369,7 @@
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/modules/notation/repository.js:1104",
+     "ou": "src/modules/notation/repository.js:1103",
      "quoi": "stellungnahme_geloescht (grund, malusEntfernt)",
      "devrait": false
     }
@@ -7381,13 +7381,13 @@
     "erkannt": null,
     "brancher": "aucun : suppression irréversible, reste humaine"
    },
-   "signal_aus": "Verlauf stellungnahme_geloescht (src/modules/notation/repository.js:1104)",
+   "signal_aus": "Verlauf stellungnahme_geloescht (src/modules/notation/repository.js:1103)",
    "auto": {
     "klasse": "automatisierbar",
     "regel": {
      "akteur": "Regler",
      "liest": [
-      "src/modules/notation/repository.js:1075-1089"
+      "src/modules/notation/repository.js:1074-1089"
      ],
      "schwelle": "jamais seul : au mieux proposer la suppression d'un doublon (même Baustelle + Betreff + nommés le même jour)",
      "sichtbar": "proposition dans Mein Zwilling",
@@ -7398,7 +7398,7 @@
    "stufen": {
     "1": {
      "tut": "Suppression à la main avec motif",
-     "pfad": "src/modules/notation/repository.js:1092"
+     "pfad": "src/modules/notation/repository.js:1091"
     },
     "2": {
      "tut": "Signaler un doublon probable",
@@ -7446,7 +7446,7 @@
     "notation.regelnZuruecksetzen"
    ],
    "profil": "einsatzleiter",
-   "droit": "src/lib/roles.js:1571-1572 (notation : master, chefin, einsatzleiter ; Teamleiter lecture seule depuis le 24.10) ; porte src/modules/notation/repository.js:1177 torWache(\"notation\") + maSperre src/modules/notation/repository.js:1121 ; écran src/modules/notation/components/StellungnahmeBereich.jsx:624 darfSchreiben ; serveur supabase/migrations/20261027110000_w4_schreibmatrix_luecken.sql:67 (state:notation = schreiben.notation ∪ durchfuehrung ∪ plan)",
+   "droit": "src/lib/roles.js:1571-1572 (notation : master, chefin, einsatzleiter ; Teamleiter lecture seule depuis le 24.10) ; porte src/modules/notation/repository.js:1176 torWache(\"notation\") + maSperre src/modules/notation/repository.js:1120 ; écran src/modules/notation/components/StellungnahmeBereich.jsx:624 darfSchreiben ; serveur supabase/migrations/20261027110000_w4_schreibmatrix_luecken.sql:67 (state:notation = schreiben.notation ∪ durchfuehrung ∪ plan)",
    "peutAussi": [
     "master",
     "chefin"
@@ -7535,7 +7535,7 @@
    "declencheur": "clic",
    "suivants": [],
    "profil": "einsatzleiter",
-   "droit": "src/lib/roles.js:1571-1572 (notation : master, chefin, einsatzleiter ; Teamleiter lecture seule depuis le 24.10) ; porte src/modules/notation/repository.js:1177 torWache(\"notation\") + maSperre src/modules/notation/repository.js:1121 ; écran src/modules/notation/components/StellungnahmeBereich.jsx:624 darfSchreiben ; serveur supabase/migrations/20261027110000_w4_schreibmatrix_luecken.sql:67 (state:notation = schreiben.notation ∪ durchfuehrung ∪ plan) ; motif src/modules/notation/repository.js:248",
+   "droit": "src/lib/roles.js:1571-1572 (notation : master, chefin, einsatzleiter ; Teamleiter lecture seule depuis le 24.10) ; porte src/modules/notation/repository.js:1176 torWache(\"notation\") + maSperre src/modules/notation/repository.js:1120 ; écran src/modules/notation/components/StellungnahmeBereich.jsx:624 darfSchreiben ; serveur supabase/migrations/20261027110000_w4_schreibmatrix_luecken.sql:67 (state:notation = schreiben.notation ∪ durchfuehrung ∪ plan) ; motif src/modules/notation/repository.js:248",
    "peutAussi": [
     "master",
     "chefin"
@@ -7622,7 +7622,7 @@
     "notation.bewertungLoeschen"
    ],
    "profil": "einsatzleiter",
-   "droit": "src/lib/roles.js:1571-1572 (notation : master, chefin, einsatzleiter ; Teamleiter lecture seule depuis le 24.10) ; porte src/modules/notation/repository.js:1177 torWache(\"notation\") + maSperre src/modules/notation/repository.js:1121 ; écran src/modules/notation/components/StellungnahmeBereich.jsx:624 darfSchreiben ; serveur supabase/migrations/20261027110000_w4_schreibmatrix_luecken.sql:67 (state:notation = schreiben.notation ∪ durchfuehrung ∪ plan)",
+   "droit": "src/lib/roles.js:1571-1572 (notation : master, chefin, einsatzleiter ; Teamleiter lecture seule depuis le 24.10) ; porte src/modules/notation/repository.js:1176 torWache(\"notation\") + maSperre src/modules/notation/repository.js:1120 ; écran src/modules/notation/components/StellungnahmeBereich.jsx:624 darfSchreiben ; serveur supabase/migrations/20261027110000_w4_schreibmatrix_luecken.sql:67 (state:notation = schreiben.notation ∪ durchfuehrung ∪ plan)",
    "peutAussi": [
     "master",
     "chefin"
@@ -7685,10 +7685,10 @@
   {
    "id": "notation.bewertungLoeschen",
    "titre_de": "Notenpunkt zurücknehmen (mit Grund)",
-   "fichier_ligne": "src/modules/notation/repository.js:1041",
+   "fichier_ligne": "src/modules/notation/repository.js:1040",
    "appels": [
     "src/modules/notation/hooks.js:71",
-    "src/modules/notation/repository.js:1050"
+    "src/modules/notation/repository.js:1049"
    ],
    "autres_lieux": [
     "src/modules/notation/components/StellungnahmeBereich.jsx:738 (punktZuruecknehmen)",
@@ -7705,7 +7705,7 @@
    "declencheur": "clic",
    "suivants": [],
    "profil": "einsatzleiter",
-   "droit": "src/lib/roles.js:1571-1572 (notation : master, chefin, einsatzleiter ; Teamleiter lecture seule depuis le 24.10) ; porte src/modules/notation/repository.js:1177 torWache(\"notation\") + maSperre src/modules/notation/repository.js:1121 ; écran src/modules/notation/components/StellungnahmeBereich.jsx:624 darfSchreiben ; serveur supabase/migrations/20261027110000_w4_schreibmatrix_luecken.sql:67 (state:notation = schreiben.notation ∪ durchfuehrung ∪ plan) ; rôle src/modules/notation/logic.js:549 darfNoteKorrigieren (sonder.note_korrigieren, supabase/migrations/20261028030000_w4_rechte_einheit.sql:212) ; mois clos src/modules/notation/repository.js:1047",
+   "droit": "src/lib/roles.js:1571-1572 (notation : master, chefin, einsatzleiter ; Teamleiter lecture seule depuis le 24.10) ; porte src/modules/notation/repository.js:1176 torWache(\"notation\") + maSperre src/modules/notation/repository.js:1120 ; écran src/modules/notation/components/StellungnahmeBereich.jsx:624 darfSchreiben ; serveur supabase/migrations/20261027110000_w4_schreibmatrix_luecken.sql:67 (state:notation = schreiben.notation ∪ durchfuehrung ∪ plan) ; rôle src/modules/notation/logic.js:549 darfNoteKorrigieren (sonder.note_korrigieren, supabase/migrations/20261028030000_w4_rechte_einheit.sql:212) ; mois clos src/modules/notation/repository.js:1046",
    "peutAussi": [
     "master",
     "chefin",
@@ -7714,19 +7714,19 @@
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/modules/notation/repository.js:1057",
+     "ou": "src/modules/notation/repository.js:1056",
      "quoi": "bewertung_geloescht (grund, Summe vorher/nachher)",
      "devrait": false
     }
    ],
-   "doutes": "sonder.note_korrigieren donne le Teamleiter, mais torWache(\"notation\") (src/modules/notation/repository.js:1177) le refuse depuis le 24.10 : le bouton s'affiche pour lui (NotenPosten ne lit que darfNoteKorrigieren) et la porte refuse.",
+   "doutes": "sonder.note_korrigieren donne le Teamleiter, mais torWache(\"notation\") (src/modules/notation/repository.js:1176) le refuse depuis le 24.10 : le bouton s'affiche pour lui (NotenPosten ne lit que darfNoteKorrigieren) et la porte refuse.",
    "ereignis": {
     "art": "eingabe",
     "was": "clic ↺ Zurücknehmen",
     "erkannt": null,
     "brancher": "aucun : correction humaine"
    },
-   "signal_aus": "Verlauf bewertung_geloescht (src/modules/notation/repository.js:1057)",
+   "signal_aus": "Verlauf bewertung_geloescht (src/modules/notation/repository.js:1056)",
    "auto": {
     "klasse": "automatisierbar",
     "regel": {
@@ -7743,7 +7743,7 @@
    "stufen": {
     "1": {
      "tut": "Reprise à la main",
-     "pfad": "src/modules/notation/repository.js:1050"
+     "pfad": "src/modules/notation/repository.js:1049"
     },
     "2": {
      "tut": "Rien de prévu : ce niveau n'a aucun effet sur ce geste",
@@ -7790,7 +7790,7 @@
     "notation.bewertungZuruecknehmen"
    ],
    "profil": "einsatzleiter",
-   "droit": "src/lib/roles.js:1106 (durchfuehrung : master, chefin, einsatzleiter, teamleiter, lohn) ; src/modules/notation/repository.js:1178 ohneWache",
+   "droit": "src/lib/roles.js:1106 (durchfuehrung : master, chefin, einsatzleiter, teamleiter, lohn) ; src/modules/notation/repository.js:1177 ohneWache",
    "peutAussi": [
     "master",
     "chefin",
@@ -7871,7 +7871,7 @@
    "declencheur": "geste:durchfuehrung.setzen",
    "suivants": [],
    "profil": "einsatzleiter",
-   "droit": "src/lib/roles.js:1106 (durchfuehrung) ; src/modules/notation/repository.js:1178 ohneWache ; mois clos src/modules/notation/repository.js:346",
+   "droit": "src/lib/roles.js:1106 (durchfuehrung) ; src/modules/notation/repository.js:1177 ohneWache ; mois clos src/modules/notation/repository.js:346",
    "peutAussi": [
     "master",
     "chefin",
@@ -10306,6 +10306,9 @@
     "ref": "projekte",
     "regler": "selbststaendigkeit_bereich « projekte » (supabase/migrations/20261214120200_autopilot_autonomie.sql:62, départ 2) — granularité domaine ; NON LU par ce geste (git grep autopilot/zwilling_autonomie dans src/modules/projekte : 0 lecteur)"
    },
+   "autres_lieux": [
+    "src/modules/projekte/nachtragGruppeGeste1223.js:11 (clé K11 : un groupe de Schichten en un seul Nachtrag ; la question dit la somme, le motif part dans le document ; même porte nachtragErfassen)"
+   ],
    "lot": "projekte1"
   },
   {
@@ -10929,7 +10932,7 @@
     "src/modules/projekte/lnVersand/lnVersandDaten.js:78"
    ],
    "autres_lieux": [
-    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:181"
+    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:179"
    ],
    "ecrit": [
     {
@@ -10937,27 +10940,27 @@
      "cible": "ln_mail_absender (insert adresse)"
     }
    ],
-   "ecran": "LnVersandSchirm › Absender src/modules/projekte/lnVersand/LnVersandSchirm.jsx:147",
+   "ecran": "LnVersandSchirm › Absender src/modules/projekte/lnVersand/LnVersandSchirm.jsx:145",
    "bouton": "« Hinzufügen »",
    "declencheur": "clic",
    "suivants": [
     "projekte.lnVersandTestmail"
    ],
    "profil": "chefin",
-   "droit": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:85 (darfSchreiben = istAdmin, src/lib/roles.js:832) ; RLS supabase/migrations/20261203001200_ln_mail.sql:254-256 (sonder.vollzugriff + ln_mail_an)",
+   "droit": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:84 (darfSchreiben = istAdmin, src/lib/roles.js:832) ; RLS supabase/migrations/20261203001200_ln_mail.sql:254-256 (sonder.vollzugriff + ln_mail_an)",
    "peutAussi": [
     "master"
    ],
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:371",
+     "ou": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:374",
      "quoi": "ln_mail_einstellungen_verlauf (Änderungen der Einstellungen, trigger serveur)",
      "devrait": false
     },
     {
      "type": "toast",
-     "ou": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:116",
+     "ou": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:115",
      "quoi": "Absender hinzugefügt.",
      "devrait": false
     }
@@ -11018,8 +11021,8 @@
     "src/modules/projekte/lnVersand/lnVersandDaten.js:81"
    ],
    "autres_lieux": [
-    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:172",
-    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:173"
+    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:170",
+    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:171"
    ],
    "ecrit": [
     {
@@ -11027,19 +11030,19 @@
      "cible": "ln_mail_absender (abwesend, aktiv)"
     }
    ],
-   "ecran": "LnVersandSchirm › Absender src/modules/projekte/lnVersand/LnVersandSchirm.jsx:166",
+   "ecran": "LnVersandSchirm › Absender src/modules/projekte/lnVersand/LnVersandSchirm.jsx:164",
    "bouton": "case « abwesend » / « Deaktivieren »",
    "declencheur": "clic",
    "suivants": [],
    "profil": "chefin",
-   "droit": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:85 (darfSchreiben = istAdmin, src/lib/roles.js:832) ; RLS supabase/migrations/20261203001200_ln_mail.sql:254-256 (sonder.vollzugriff + ln_mail_an)",
+   "droit": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:84 (darfSchreiben = istAdmin, src/lib/roles.js:832) ; RLS supabase/migrations/20261203001200_ln_mail.sql:254-256 (sonder.vollzugriff + ln_mail_an)",
    "peutAussi": [
     "master"
    ],
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:371",
+     "ou": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:374",
      "quoi": "ln_mail_einstellungen_verlauf",
      "devrait": false
     }
@@ -11100,12 +11103,12 @@
     "src/modules/projekte/lnVersand/lnVersandDaten.js:92"
    ],
    "autres_lieux": [
-    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:185",
-    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:190",
-    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:197",
-    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:222",
-    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:262",
-    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:302"
+    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:183",
+    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:188",
+    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:195",
+    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:220",
+    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:260",
+    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:300"
    ],
    "ecrit": [
     {
@@ -11113,27 +11116,27 @@
      "cible": "ln_mail_einstellungen (zustaendig, vertretung, an/cc/bcc, betreff, text, plan, aktiv, einladung_absender)"
     }
    ],
-   "ecran": "LnVersandSchirm src/modules/projekte/lnVersand/LnVersandSchirm.jsx:137-138",
+   "ecran": "LnVersandSchirm src/modules/projekte/lnVersand/LnVersandSchirm.jsx:135-138",
    "bouton": "« Speichern » / listes Zuständig, Vertretung",
    "declencheur": "clic",
    "suivants": [
     "projekte.lnVersandSenden"
    ],
    "profil": "chefin",
-   "droit": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:85 (darfSchreiben = istAdmin, src/lib/roles.js:832) ; RLS supabase/migrations/20261203001200_ln_mail.sql:254-256 (sonder.vollzugriff + ln_mail_an)",
+   "droit": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:84 (darfSchreiben = istAdmin, src/lib/roles.js:832) ; RLS supabase/migrations/20261203001200_ln_mail.sql:254-256 (sonder.vollzugriff + ln_mail_an)",
    "peutAussi": [
     "master"
    ],
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:371",
+     "ou": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:374",
      "quoi": "ln_mail_einstellungen_verlauf",
      "devrait": false
     },
     {
      "type": "toast",
-     "ou": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:116",
+     "ou": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:115",
      "quoi": "Gespeichert / Zeitplan gespeichert",
      "devrait": false
     }
@@ -11142,7 +11145,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "nouveau projet Büro (ln_modus infrago_buero) sans réglage propre",
-    "erkannt": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:87",
+    "erkannt": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:86",
     "brancher": "le Standard « * » s'applique déjà (repli serveur sous ln:mail_regeln_1204)"
    },
    "signal_aus": "Verlauf des Einstellungen ; prochain Termin affiché",
@@ -11194,10 +11197,10 @@
     "src/modules/projekte/lnVersand/lnVersandDaten.js:107"
    ],
    "autres_lieux": [
-    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:318",
-    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:331",
+    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:316",
     "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:334",
-    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:345",
+    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:337",
+    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:348",
     "supabase/migrations/20261203001200_ln_mail.sql:774"
    ],
    "ecrit": [
@@ -11206,14 +11209,14 @@
      "cible": "ln-mail (senden/erneut) → ln_mail_versand, ln_mail_versand_ln ; Verlauf du LN sous ln:mail_verlauf_1204"
     }
    ],
-   "ecran": "LnVersandSchirm › Verlauf src/modules/projekte/lnVersand/LnVersandSchirm.jsx:307",
+   "ecran": "LnVersandSchirm › Verlauf src/modules/projekte/lnVersand/LnVersandSchirm.jsx:305",
    "bouton": "« Jetzt versenden (nur freigegebene) » / « Erneut senden » / « Jetzt versenden » (verpasst)",
    "declencheur": "cron:ln-mail (supabase/migrations/20261203001200_ln_mail.sql:774, toutes les 10 min) + clic",
    "suivants": [
     "projekte.lnVersandRuecklaufErledigen"
    ],
    "profil": "lnb",
-   "droit": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:86 (sonder.ln_mail_senden, src/lib/rechteKatalog.js:245 : lnb, chefin, master) ; edge ln-mail juge le droit",
+   "droit": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:85 (sonder.ln_mail_senden, src/lib/rechteKatalog.js:245 : lnb, chefin, master) ; edge ln-mail juge le droit",
    "peutAussi": [
     "chefin",
     "master"
@@ -11233,7 +11236,7 @@
     },
     {
      "type": "cloche",
-     "ou": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:344",
+     "ou": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:347",
      "quoi": "Termin verpasst : liste seulement, aucune cloche",
      "devrait": true
     }
@@ -11284,7 +11287,7 @@
     "src/modules/projekte/lnVersand/lnVersandDaten.js:107"
    ],
    "autres_lieux": [
-    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:155"
+    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:153"
    ],
    "ecrit": [
     {
@@ -11292,19 +11295,19 @@
      "cible": "ln-mail testmail → ln_mail_absender.testmail_status/_am/_fehler"
     }
    ],
-   "ecran": "LnVersandSchirm › Absender src/modules/projekte/lnVersand/LnVersandSchirm.jsx:171",
+   "ecran": "LnVersandSchirm › Absender src/modules/projekte/lnVersand/LnVersandSchirm.jsx:169",
    "bouton": "« Testmail senden »",
    "declencheur": "clic (après geste:projekte.lnVersandAbsenderAnlegen)",
    "suivants": [],
    "profil": "chefin",
-   "droit": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:85 (darfSchreiben = istAdmin, src/lib/roles.js:832) ; RLS supabase/migrations/20261203001200_ln_mail.sql:254-256 (sonder.vollzugriff + ln_mail_an)",
+   "droit": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:84 (darfSchreiben = istAdmin, src/lib/roles.js:832) ; RLS supabase/migrations/20261203001200_ln_mail.sql:254-256 (sonder.vollzugriff + ln_mail_an)",
    "peutAussi": [
     "master"
    ],
    "signaux": [
     {
      "type": "toast",
-     "ou": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:156",
+     "ou": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:154",
      "quoi": "Testmail gesendet / fehlgeschlagen",
      "devrait": false
     }
@@ -11313,7 +11316,7 @@
    "ereignis": {
     "art": "db",
     "was": "Absender neu (testmail_status ungeprueft)",
-    "erkannt": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:164",
+    "erkannt": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:162",
     "brancher": ""
    },
    "signal_aus": "chip « Testmail OK » / « Nicht freigegeben »",
@@ -11364,9 +11367,9 @@
     "src/modules/projekte/lnVersand/lnVersandDaten.js:119"
    ],
    "autres_lieux": [
-    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:323",
-    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:350",
-    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:323"
+    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:326",
+    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:353",
+    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:324"
    ],
    "ecrit": [
     {
@@ -11378,12 +11381,12 @@
      "cible": "state:dokumente (rueckgabe du PDF signé, lot dokument)"
     }
    ],
-   "ecran": "LnVersandSchirm › Verlauf › Rückläufe src/modules/projekte/lnVersand/LnVersandSchirm.jsx:377",
+   "ecran": "LnVersandSchirm › Verlauf › Rückläufe src/modules/projekte/lnVersand/LnVersandSchirm.jsx:380",
    "bouton": "« Unterschrift Bauüberwacher vorhanden ✓ » / « Verwerfen »",
    "declencheur": "clic",
    "suivants": [],
    "profil": "lnb",
-   "droit": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:86 (sonder.ln_mail_senden, src/lib/rechteKatalog.js:245 : lnb, chefin, master) ; edge ln-mail juge le droit ; supabase/migrations/20261203001200_ln_mail.sql:572 (hat_recht sonder.ln_mail_senden)",
+   "droit": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:85 (sonder.ln_mail_senden, src/lib/rechteKatalog.js:245 : lnb, chefin, master) ; edge ln-mail juge le droit ; supabase/migrations/20261203001200_ln_mail.sql:572 (hat_recht sonder.ln_mail_senden)",
    "peutAussi": [
     "chefin",
     "master"
@@ -11391,13 +11394,13 @@
    "signaux": [
     {
      "type": "toast",
-     "ou": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:324",
+     "ou": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:327",
      "quoi": "Rücklauf zum LN gelegt.",
      "devrait": false
     },
     {
      "type": "cloche",
-     "ou": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:349",
+     "ou": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:352",
      "quoi": "unterschriebene Rückgabe eingegangen: keine Glocke, die Liste wartet",
      "devrait": true
     }
@@ -11406,7 +11409,7 @@
    "ereignis": {
     "art": "db",
     "was": "e-mail de retour reçue (ln_mail_eingang status vorschlag avec dok_id, ou zuordnen)",
-    "erkannt": "src/modules/projekte/lnVersand/lnVersandDaten.js:68 (lecture) — eingang classé par l'edge",
+    "erkannt": "src/modules/projekte/lnVersand/lnVersandDaten.js:81 (lecture) — eingang classé par l'edge",
     "brancher": ""
    },
    "signal_aus": "badge LN « vollständig » ; PDF signé au document",
@@ -11427,7 +11430,7 @@
    "stufen": {
     "1": {
      "tut": "Liste Rückläufe sans cloche",
-     "pfad": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:348"
+     "pfad": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:351"
     },
     "2": {
      "tut": "Proposition prête dans Mein Zwilling (brouillon du geste)",
@@ -11457,7 +11460,7 @@
    "appels": [],
    "autres_lieux": [
     "src/modules/projekte/components/AkteAnsicht.jsx:263",
-    "src/modules/smart/radarRepository.js:58"
+    "src/modules/smart/radarRepository.js:54"
    ],
    "ecrit": [
     {
@@ -11470,7 +11473,7 @@
    "declencheur": "geste:clic Audit-Probe (effet sur probe)",
    "suivants": [],
    "profil": "qm",
-   "droit": "aucune garde client (AkteAnsicht ouvert depuis phasec à tous) ; droit serveur de audit_probe_ablegen non vérifié ici — radarAn() src/modules/smart/radarRepository.js:54",
+   "droit": "aucune garde client (AkteAnsicht ouvert depuis phasec à tous) ; droit serveur de audit_probe_ablegen non vérifié ici — radarAn() src/modules/smart/radarRepository.js:51",
    "peutAussi": [
     "master",
     "chefin"
@@ -11478,7 +11481,7 @@
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/modules/smart/radarRepository.js:58",
+     "ou": "src/modules/smart/radarRepository.js:54",
      "quoi": "weder Verlauf noch Glocke: die Probe speist die Lage",
      "devrait": false
     }
@@ -11540,7 +11543,7 @@
     "src/modules/projekte/kontrolleErfassungSpeichern.js:35",
     "src/modules/projekte/kontrolleErfassungSpeichern.js:44",
     "src/modules/projekte/kontrolleErfassungSpeichern.js:50",
-    "src/modules/phasec/PhaseCSchirme.jsx:1032"
+    "src/modules/phasec/PhaseCSchirme.jsx:1029"
    ],
    "ecrit": [
     {
@@ -11565,7 +11568,7 @@
    "declencheur": "clic",
    "suivants": [],
    "profil": "qm",
-   "droit": "src/modules/phasec/PhaseCSchirme.jsx:1032 (dateien || qm_freigabe) ; src/lib/roles.js:1608 (qm_freigabe : master, chefin, teamleiter, qm), src/lib/roles.js:1338 (dateien), NK : src/lib/roles.js:1661, 1681",
+   "droit": "src/modules/phasec/PhaseCSchirme.jsx:1029 (dateien || qm_freigabe) ; src/lib/roles.js:1608 (qm_freigabe : master, chefin, teamleiter, qm), src/lib/roles.js:1338 (dateien), NK : src/lib/roles.js:1661, 1681",
    "peutAussi": [
     "master",
     "chefin",
@@ -12551,7 +12554,7 @@
      "cible": "qm_freigabe (wichtig) → dispo:chefin, dispo:teamleiter, dispo:qm sauf l'auteur"
     }
    ],
-   "ecran": "PhaseCSchirme src/modules/phasec/PhaseCSchirme.jsx:1060",
+   "ecran": "PhaseCSchirme src/modules/phasec/PhaseCSchirme.jsx:1057",
    "bouton": "« Freigabe zurückziehen » (Grund obligatoire)",
    "declencheur": "clic",
    "suivants": [],
@@ -12621,6 +12624,87 @@
     },
     "ref": "keiner",
     "regler": "aucun"
+   },
+   "lot": "projekte2"
+  },
+  {
+   "id": "projekte.vertragsdatenSpeichern",
+   "titre_de": "Art des Auftrags und Vertragspriorität setzen",
+   "fichier_ligne": "src/modules/projekte/components/ProjektAuftrag.jsx:34",
+   "appels": [
+    "src/modules/projekte/vertragsdaten.js:97"
+   ],
+   "autres_lieux": [
+    "src/modules/projekte/vertragsdaten.js:91"
+   ],
+   "ecrit": [
+    {
+     "art": "tabelle",
+     "cible": "public.projekt_auftrag (upsert, une ligne par projet : auftragsart, vertragsprioritaet)"
+    }
+   ],
+   "ecran": "ProjektAuftrag src/modules/projekte/components/ProjektAuftrag.jsx:34 (détail du projet, ProjekteBereich.jsx:913) ; clé planspiel:konzept_auftrag_daten_1222, AUS : rien",
+   "bouton": "boutons « Art des Auftrags » et « Vertragspriorität »",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "projektmanager",
+   "droit": "src/lib/roles.js:1574 (projekte) ; écran src/modules/projekte/components/ProjekteBereich.jsx:913 (darfVertragsdaten) ; serveur projekte.write (supabase/migrations/20261223180000_konzept_auftrag_daten_1222.sql)",
+   "peutAussi": [
+    "master",
+    "chefin"
+   ],
+   "signaux": [
+    {
+     "type": "text",
+     "ou": "src/modules/projekte/components/ProjektAuftrag.jsx:35",
+     "quoi": "Gespeichert.",
+     "devrait": false
+    }
+   ],
+   "doutes": "",
+   "ereignis": {
+    "art": "eingabe",
+    "was": "contrat du client connu : commande ferme, cadre, demande ou hypothèse ; sa priorité",
+    "erkannt": "src/modules/projekte/components/ProjektAuftrag.jsx:34",
+    "brancher": ""
+   },
+   "signal_aus": "aucune cloche ; la Lage compte l'Art des Auftrags à sa prochaine lecture",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "autopilot",
+     "liest": [
+      "public.projekt_auftrag (projets sans valeur)"
+     ],
+     "schwelle": "un projet a des Einsätze et sa ligne est vide : rappeler la saisie, jamais inventer la valeur (une clause du contrat)",
+     "sichtbar": "rappel « nicht hinterlegt » au Projektmanager",
+     "zurueck": "valeur remise à « nicht hinterlegt » par le même bouton",
+     "brancher": "rappel seulement ; la valeur reste saisie par une personne"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "Aucun signal",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "2": {
+     "tut": "Proposition prête dans Mein Zwilling (brouillon du geste)",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "3": {
+     "tut": "Exécuter le geste après un Ja",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "4": {
+     "tut": "Exclu : une clause du contrat se saisit à la main",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "5": {
+     "tut": "Apprendre les seuils des corrections mesurées",
+     "pfad": "Regler ohne Wirkung (stand.js:100 « Noch nicht verfügbar »)"
+    },
+    "ref": "projekte",
+    "regler": "selbststaendigkeit_bereich « projekte » (supabase/migrations/20261214120200_autopilot_autonomie.sql:62, départ 2) — granularité domaine ; NON LU par ce geste (git grep autopilot/zwilling_autonomie dans src/modules/projekte : 0 lecteur)"
    },
    "lot": "projekte2"
   },
@@ -12801,87 +12885,6 @@
    "lot": "projekte2"
   },
   {
-   "id": "projekte.vertragsdatenSpeichern",
-   "titre_de": "Art des Auftrags und Vertragspriorität setzen",
-   "fichier_ligne": "src/modules/projekte/components/ProjektAuftrag.jsx:34",
-   "appels": [
-    "src/modules/projekte/vertragsdaten.js:97"
-   ],
-   "autres_lieux": [
-    "src/modules/projekte/vertragsdaten.js:91"
-   ],
-   "ecrit": [
-    {
-     "art": "tabelle",
-     "cible": "public.projekt_auftrag (upsert, une ligne par projet : auftragsart, vertragsprioritaet)"
-    }
-   ],
-   "ecran": "ProjektAuftrag src/modules/projekte/components/ProjektAuftrag.jsx:34 (détail du projet, ProjekteBereich.jsx:913) ; clé planspiel:konzept_auftrag_daten_1222, AUS : rien",
-   "bouton": "boutons « Art des Auftrags » et « Vertragspriorität »",
-   "declencheur": "clic",
-   "suivants": [],
-   "profil": "projektmanager",
-   "droit": "src/lib/roles.js:1574 (projekte) ; écran src/modules/projekte/components/ProjekteBereich.jsx:913 (darfVertragsdaten) ; serveur projekte.write (supabase/migrations/20261223180000_konzept_auftrag_daten_1222.sql)",
-   "peutAussi": [
-    "master",
-    "chefin"
-   ],
-   "signaux": [
-    {
-     "type": "text",
-     "ou": "src/modules/projekte/components/ProjektAuftrag.jsx:35",
-     "quoi": "Gespeichert.",
-     "devrait": false
-    }
-   ],
-   "doutes": "",
-   "ereignis": {
-    "art": "eingabe",
-    "was": "contrat du client connu : commande ferme, cadre, demande ou hypothèse ; sa priorité",
-    "erkannt": "src/modules/projekte/components/ProjektAuftrag.jsx:34",
-    "brancher": ""
-   },
-   "signal_aus": "aucune cloche ; la Lage compte l'Art des Auftrags à sa prochaine lecture",
-   "auto": {
-    "klasse": "automatisierbar",
-    "regel": {
-     "akteur": "autopilot",
-     "liest": [
-      "public.projekt_auftrag (projets sans valeur)"
-     ],
-     "schwelle": "un projet a des Einsätze et sa ligne est vide : rappeler la saisie, jamais inventer la valeur (une clause du contrat)",
-     "sichtbar": "rappel « nicht hinterlegt » au Projektmanager",
-     "zurueck": "valeur remise à « nicht hinterlegt » par le même bouton",
-     "brancher": "rappel seulement ; la valeur reste saisie par une personne"
-    }
-   },
-   "stufen": {
-    "1": {
-     "tut": "Aucun signal",
-     "pfad": "Regler ohne Wirkung (nicht gelesen)"
-    },
-    "2": {
-     "tut": "Proposition prête dans Mein Zwilling (brouillon du geste)",
-     "pfad": "Regler ohne Wirkung (nicht gelesen)"
-    },
-    "3": {
-     "tut": "Exécuter le geste après un Ja",
-     "pfad": "Regler ohne Wirkung (nicht gelesen)"
-    },
-    "4": {
-     "tut": "Exclu : une clause du contrat se saisit à la main",
-     "pfad": "Regler ohne Wirkung (nicht gelesen)"
-    },
-    "5": {
-     "tut": "Apprendre les seuils des corrections mesurées",
-     "pfad": "Regler ohne Wirkung (stand.js:100 « Noch nicht verfügbar »)"
-    },
-    "ref": "projekte",
-    "regler": "selbststaendigkeit_bereich « projekte » (supabase/migrations/20261214120200_autopilot_autonomie.sql:62, départ 2) — granularité domaine ; NON LU par ce geste (git grep autopilot/zwilling_autonomie dans src/modules/projekte : 0 lecteur)"
-   },
-   "lot": "projekte2"
-  },
-  {
    "id": "projektierung.schichtAusPlanAnlegen",
    "titre_de": "Schicht aus dem Sicherungsplan im Wochenplan anlegen (Kasten ohne Personal)",
    "fichier_ligne": "src/modules/projektierung/components/PlanungAusSipla.jsx:67",
@@ -13004,7 +13007,7 @@
      "cible": "logEreignis domaine plan, aktion schicht_geaendert, quelle projektierung, positionen"
     }
    ],
-   "ecran": "BesetzungAbgleich (src/modules/projektierung/components/BesetzungAbgleich.jsx:115) monté par ProjektierungBereich (src/modules/projektierung/components/ProjektierungBereich.jsx:802), onglet Abgleich",
+   "ecran": "BesetzungAbgleich (src/modules/projektierung/components/BesetzungAbgleich.jsx:115) monté par ProjektierungBereich (src/modules/projektierung/components/ProjektierungBereich.jsx:792), onglet Abgleich",
    "bouton": "« N offene Positionen im Wochenplan anlegen »",
    "declencheur": "clic",
    "suivants": [],
@@ -13102,7 +13105,7 @@
      "cible": "registerRepository.ablegen fiche ausgangsdokument + zeigerSetzenViele vers les Kästen du plan"
     }
    ],
-   "ecran": "DossierPdfKnopf (src/modules/projektierung/components/DossierPdfKnopf.jsx:40) et ErgebnisSeite (src/modules/projektierung/components/ErgebnisSeite.jsx:63) via onPdf = ProjektierungBereich.pdfAblegen (src/modules/projektierung/components/ProjektierungBereich.jsx:569-508)",
+   "ecran": "DossierPdfKnopf (src/modules/projektierung/components/DossierPdfKnopf.jsx:40) et ErgebnisSeite (src/modules/projektierung/components/ErgebnisSeite.jsx:63) via onPdf = ProjektierungBereich.pdfAblegen (src/modules/projektierung/components/ProjektierungBereich.jsx:559-508)",
    "declencheur": "clic",
    "profil": "einsatzleiter",
    "peutAussi": [
@@ -13148,7 +13151,7 @@
    ],
    "autres_lieux": [
     "src/modules/projektierung/components/ProjektierungBereich.jsx:326",
-    "src/modules/projektierung/components/ProjektierungBereich.jsx:491",
+    "src/modules/projektierung/components/ProjektierungBereich.jsx:483",
     "src/modules/projektierung/components/ProjektierungBereich.jsx:395"
    ],
    "ecrit": [
@@ -13157,7 +13160,7 @@
      "cible": "KV projektierung:dossier:<id> + Index (projektierungRepository.speichern)"
     }
    ],
-   "ecran": "ProjektierungBereich src/modules/projektierung/components/ProjektierungBereich.jsx:711 (Reiter Übersicht, Tabelle, Kontrolle, Prüfliste, Unterschriften, Lageplan)",
+   "ecran": "ProjektierungBereich src/modules/projektierung/components/ProjektierungBereich.jsx:701 (Reiter Übersicht, Tabelle, Kontrolle, Prüfliste, Unterschriften, Lageplan)",
    "bouton": "chaque saisie (Option, Korrektur, « Quittieren », « Zur Prüfung geben », « Prüfung abschließen », Unterschrift) — enregistrement à la suite (kette) sans bouton Speichern",
    "declencheur": "clic",
    "suivants": [
@@ -13215,7 +13218,7 @@
     },
     "2": {
      "tut": "Bedarf aus dem Sicherungsplan gegen die Vorplanung im Zwilling-Panel (Schlüssel zwilling:modul_verhalten_1213)",
-     "pfad": "Regler ohne Wirkung (nur Schirm) — src/modules/projektierung/components/ProjektierungBereich.jsx:711 ProjektierungZwillingPanel, liest keine Stufe"
+     "pfad": "Regler ohne Wirkung (nur Schirm) — src/modules/projektierung/components/ProjektierungBereich.jsx:701 ProjektierungZwillingPanel, liest keine Stufe"
     },
     "3": {
      "tut": "Schritt nach einem Ja ausführen",
@@ -13248,7 +13251,7 @@
      "cible": "KV projektierung:dossier:<id> entfernt + Index (projektierungRepository.loeschen)"
     }
    ],
-   "ecran": "DossierListe src/modules/projektierung/components/ProjektierungBereich.jsx:791 (Übersicht ohne offenes Dossier)",
+   "ecran": "DossierListe src/modules/projektierung/components/ProjektierungBereich.jsx:781 (Übersicht ohne offenes Dossier)",
    "bouton": "« Löschen » + Grund",
    "declencheur": "clic",
    "suivants": [],
@@ -13267,7 +13270,7 @@
     },
     {
      "type": "toast",
-     "ou": "src/modules/projektierung/components/ProjektierungBereich.jsx:797",
+     "ou": "src/modules/projektierung/components/ProjektierungBereich.jsx:787",
      "quoi": "Refus (Stand veraltet, Grund fehlt)",
      "devrait": false
     }
@@ -13337,7 +13340,7 @@
      "cible": "KV Regelwerk projektierung (projektierungRepository.regelwerkSpeichern / regelwerkZuruecksetzen, versionniert)"
     }
    ],
-   "ecran": "Reiter Hausregeln : RegelwerkEditor src/modules/projektierung/components/ProjektierungBereich.jsx:807, MaterialHausregeln src/modules/projektierung/components/ProjektierungBereich.jsx:820 (Schlüssel material_hausregeln), KiHilfeEinstellung src/modules/projektierung/components/ProjektierungBereich.jsx:828",
+   "ecran": "Reiter Hausregeln : RegelwerkEditor src/modules/projektierung/components/ProjektierungBereich.jsx:797, MaterialHausregeln src/modules/projektierung/components/ProjektierungBereich.jsx:810 (Schlüssel material_hausregeln), KiHilfeEinstellung src/modules/projektierung/components/ProjektierungBereich.jsx:818",
    "bouton": "« Speichern » (mit Grund) / « Zurücksetzen » / KI-Hilfe an-aus",
    "declencheur": "clic",
    "suivants": [],
@@ -13346,7 +13349,7 @@
     "master",
     "chefin"
    ],
-   "droit": "src/lib/roles.js:922 (DISPO_PLAN_SCHREIBT : master, chefin, einsatzleiter = standard de SCHREIB_BEREICHE.plan src/lib/roles.js:1096) ; porte src/modules/projektierung/repository.js:488 (torWache(\"plan\")) ; à l'écran darfAendern = Boolean(akteur) seulement (src/modules/projektierung/components/ProjektierungBereich.jsx:807)",
+   "droit": "src/lib/roles.js:922 (DISPO_PLAN_SCHREIBT : master, chefin, einsatzleiter = standard de SCHREIB_BEREICHE.plan src/lib/roles.js:1096) ; porte src/modules/projektierung/repository.js:488 (torWache(\"plan\")) ; à l'écran darfAendern = Boolean(akteur) seulement (src/modules/projektierung/components/ProjektierungBereich.jsx:797)",
    "signaux": [
     {
      "type": "verlauf",
@@ -13423,7 +13426,7 @@
      "cible": "state:weeks (updateWeek, wochenplanMutator)"
     }
    ],
-   "ecran": "WochenplanAbschnitt via src/modules/projektierung/components/ProjektierungBereich.jsx:666 (onWochenplan)",
+   "ecran": "WochenplanAbschnitt via src/modules/projektierung/components/ProjektierungBereich.jsx:656 (onWochenplan)",
    "bouton": "« In den Wochenplan übernehmen »",
    "declencheur": "clic",
    "suivants": [
@@ -13438,7 +13441,7 @@
    "signaux": [
     {
      "type": "toast",
-     "ou": "src/modules/projektierung/components/ProjektierungBereich.jsx:510",
+     "ou": "src/modules/projektierung/components/ProjektierungBereich.jsx:500",
      "quoi": "In den Wochenplan übernommen.",
      "devrait": false
     },
@@ -13520,11 +13523,11 @@
     "master",
     "chefin"
    ],
-   "droit": "src/lib/roles.js:922 (DISPO_PLAN_SCHREIBT, standard de SCHREIB_BEREICHE.plan src/lib/roles.js:1096) ; updateWeek de la coque (src/legacy/App.jsx:6018 passe props.updateWeek) ; écran darfMelden src/modules/projektierung/components/ProjektierungBereich.jsx:602",
+   "droit": "src/lib/roles.js:922 (DISPO_PLAN_SCHREIBT, standard de SCHREIB_BEREICHE.plan src/lib/roles.js:1096) ; updateWeek de la coque (src/legacy/App.jsx:6018 passe props.updateWeek) ; écran darfMelden src/modules/projektierung/components/ProjektierungBereich.jsx:592",
    "signaux": [
     {
      "type": "toast",
-     "ou": "src/modules/projektierung/components/ProjektierungBereich.jsx:592",
+     "ou": "src/modules/projektierung/components/ProjektierungBereich.jsx:579",
      "quoi": "Der Materialbedarf steht in den Schichten des Wochenplans.",
      "devrait": false
     },
@@ -13549,7 +13552,7 @@
      "akteur": "autopilot",
      "liest": [
       "src/modules/projektierung/kalkulation.js (Bedarf)",
-      "src/modules/projektierung/components/ProjektierungBereich.jsx:577 (lignes par semaine)"
+      "src/modules/projektierung/components/ProjektierungBereich.jsx:567 (lignes par semaine)"
      ],
      "schwelle": "dossier geprueft, Schichten du plan présentes, ligne de matériel pas encore dans blocks[].mat (même article)",
      "sichtbar": "lignes de matériel marquées dans la Schicht + cloche au profil material",
@@ -15951,7 +15954,7 @@
      "akteur": "autopilot",
      "liest": [
       "src/modules/tagesbericht/components/StammEditor.jsx:416 (inhaber d'une fonction à une date)",
-      "src/modules/tagesbericht/components/Signale.jsx:164 (Funktion unbesetzt)"
+      "src/modules/tagesbericht/components/Signale.jsx:168 (Funktion unbesetzt)"
      ],
      "schwelle": "fonction sans titulaire haupt à partir de demain et un Vertretung de rang 1 existe → préparer l'Übergabe (aperçu) ; jamais de création de fonction ni d'archivage seuls",
      "sichtbar": "aperçu « Was sich ändert » prêt + cloche Leitung",
@@ -17916,10 +17919,10 @@
   {
    "id": "tagesbericht.vorratAlsAufgabe",
    "titre_de": "Fakt aus dem Wochenvorrat als Aufgabe anlegen",
-   "fichier_ligne": "src/modules/tagesbericht/components/WochenVorrat.jsx:117",
+   "fichier_ligne": "src/modules/tagesbericht/components/WochenVorrat.jsx:121",
    "appels": [],
    "autres_lieux": [
-    "src/modules/tagesbericht/components/WochenVorrat.jsx:125",
+    "src/modules/tagesbericht/components/WochenVorrat.jsx:129",
     "src/modules/koordination/hooks.js:89",
     "src/modules/koordination/repository.js:250"
    ],
@@ -17932,7 +17935,7 @@
      "cible": "koordinationRepository.todoSpeichern → Todo (refTabelle entscheidungen, refId = id du fait)"
     }
    ],
-   "ecran": "Mein Tagesbericht › KW › Wochenvorrat src/modules/tagesbericht/components/WochenVorrat.jsx:164",
+   "ecran": "Mein Tagesbericht › KW › Wochenvorrat src/modules/tagesbericht/components/WochenVorrat.jsx:168",
    "bouton": "« Als Aufgabe »",
    "declencheur": "clic",
    "suivants": [],
@@ -17956,7 +17959,7 @@
    "signaux": [
     {
      "type": "texte",
-     "ou": "src/modules/tagesbericht/components/WochenVorrat.jsx:127",
+     "ou": "src/modules/tagesbericht/components/WochenVorrat.jsx:131",
      "quoi": "« Aufgabe angelegt. » ; la ligne dit ensuite « Aufgabe läuft »",
      "devrait": false
     }
@@ -17964,7 +17967,7 @@
    "ereignis": {
     "art": "db",
     "was": "un fait de la file des décisions concerne une fonction portée cette KW",
-    "erkannt": "src/modules/tagesbericht/components/WochenVorrat.jsx:103 (entscheidungenFuer à l'affichage seulement)"
+    "erkannt": "src/modules/tagesbericht/components/WochenVorrat.jsx:107 (entscheidungenFuer à l'affichage seulement)"
    },
    "signal_aus": "tâche dans la TodoEcke",
    "auto": {
@@ -20492,7 +20495,7 @@
    },
    "endSignal": {
     "was": "cloche info typ dokumentation au destinataire interne",
-    "beleg": "src/modules/dokumentation/repository.js:1444",
+    "beleg": "src/modules/dokumentation/repository.js:1450",
     "soll": "—"
    },
    "weiter_ausloesung": [],
@@ -20525,7 +20528,7 @@
    },
    "endSignal": {
     "was": "KV doku_regeln.schwellen écrit + spure",
-    "beleg": "src/modules/dokumentation/repository.js:982",
+    "beleg": "src/modules/dokumentation/repository.js:988",
     "soll": "—"
    },
    "weiter_ausloesung": [],
@@ -20558,7 +20561,7 @@
    },
    "endSignal": {
     "was": "Verlauf dokumentation_monat_archiviert (archiviert, neu, unveraendert, fehler)",
-    "beleg": "src/modules/dokumentation/repository.js:1280",
+    "beleg": "src/modules/dokumentation/repository.js:1286",
     "soll": "—"
    },
    "weiter_ausloesung": [],
@@ -21452,7 +21455,7 @@
    "ereignis": {
     "art": "db",
     "was": "Rechnungsausgang importé (state:rechnreg, nouvelles lignes neuNr — registerV5.js:234) qui crée un Vorschlag 1:1 ou un Kasten à LN accepté sans RE (rechnungFehltAlleWochen)",
-    "erkannt": "src/modules/ln/rechnungKreis1213.js:96 (Rechnung fehlt, toutes semaines) et src/modules/ln/rechnung.js:316 (Vorschlag) — calculés à l'affichage seulement",
+    "erkannt": "src/modules/ln/rechnungKreis1213.js:116 (Rechnung fehlt, toutes semaines) et src/modules/ln/rechnung.js:316 (Vorschlag) — calculés à l'affichage seulement",
     "brancher": "après l'import du registre (FinanzenView#upReg, App.jsx), calculer vorschlaegeAndereWochen + rechnungFehltAlleWochen et pousser une cloche à lnb"
    },
    "endSignal": {
@@ -21491,12 +21494,12 @@
    "ereignis": {
     "art": "signal",
     "was": "Fassung libérée (dokumentAblage.freigeben) ; puis zone de signature restée ouverte (règle ln_unterschrift_fehlt)",
-    "erkannt": "src/modules/ln/zurUnterschrift.js:74 ; src/modules/ln/postfach.js:1464",
+    "erkannt": "src/modules/ln/zurUnterschrift.js:74 ; src/modules/ln/postfach.js:1447",
     "brancher": ""
    },
    "endSignal": {
     "was": "cloches ln_unterschrift_angefordert chez les destinataires ; rappels J+2/J+4 et retrait à la signature par le serveur (ma-fristen-glocken)",
-    "beleg": "src/modules/ln/zurUnterschrift.js:80",
+    "beleg": "src/modules/ln/zurUnterschrift.js:79",
     "soll": "un signal au LN-Management quand la Fassung revient signée (aujourd'hui seulement la règle ln_ruecklauf_zu_pruefen dans la file, postfach.js:1448)"
    },
    "stufe_kette": {
@@ -21656,13 +21659,13 @@
    },
    "endSignal": {
     "was": "cloche stellungnahme_beantwortet à la Disposition, affaire erledigt si plus personne n'est attendu",
-    "beleg": "src/modules/notation/repository.js:809",
+    "beleg": "src/modules/notation/repository.js:808",
     "soll": ""
    },
    "weiter_ausloesung": [
     {
      "ablauf": "D2.notation.schuldfrage",
-     "wie": "automatisch src/modules/notation/repository.js:809 (cloche view notation)",
+     "wie": "automatisch src/modules/notation/repository.js:808 (cloche view notation)",
      "brancher": ""
     }
    ],
@@ -21709,12 +21712,12 @@
    "ereignis": {
     "art": "signal",
     "was": "cloche stellungnahme_beantwortet / file « Schuldfrage(n) zu entscheiden »",
-    "erkannt": "src/modules/notation/repository.js:809 ; src/modules/zwillingZustand/assistenten.js:307 (constat a4591e374e, écran ouvert)",
+    "erkannt": "src/modules/notation/repository.js:808 ; src/modules/zwillingZustand/assistenten.js:307 (constat a4591e374e, écran ouvert)",
     "brancher": "veilleur hors écran"
    },
    "endSignal": {
     "was": "cloche stellungnahme_entschieden au Mitarbeiter (issue, jamais le chiffre)",
-    "beleg": "src/modules/notation/repository.js:990",
+    "beleg": "src/modules/notation/repository.js:989",
     "soll": ""
    },
    "weiter_ausloesung": [],
@@ -22528,7 +22531,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "projet Büro nouveau ou adresse nouvelle",
-    "erkannt": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:87",
+    "erkannt": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:86",
     "brancher": ""
    },
    "schritte": [
@@ -23429,7 +23432,7 @@
    },
    "endSignal": {
     "was": "dossier geprueft puis document au registre",
-    "beleg": "src/modules/projektierung/components/ProjektierungBereich.jsx:572",
+    "beleg": "src/modules/projektierung/components/ProjektierungBereich.jsx:562",
     "soll": "cloche au planificateur et au chantier : « Dossier geprüft und abgelegt »"
    },
    "weiter_ausloesung": [
@@ -25552,7 +25555,7 @@
   {
    "id": "notation.tech.seedDemo",
    "appels": [
-    "src/modules/notation/repository.js:1235"
+    "src/modules/notation/repository.js:1234"
    ],
    "raison": "seedeDemoNotation : magasin de démonstration écrit en mode démo (appelé depuis src/legacy/App.jsx:587), sans valeur métier.",
    "lot": "notation1"
@@ -25793,23 +25796,23 @@
     "src/modules/dokumentation/repository.js:486",
     "src/modules/dokumentation/repository.js:604",
     "src/modules/dokumentation/repository.js:616",
-    "src/modules/dokumentation/repository.js:755",
-    "src/modules/dokumentation/repository.js:782",
-    "src/modules/dokumentation/repository.js:807",
-    "src/modules/dokumentation/repository.js:808",
+    "src/modules/dokumentation/repository.js:759",
+    "src/modules/dokumentation/repository.js:788",
     "src/modules/dokumentation/repository.js:813",
-    "src/modules/dokumentation/repository.js:1388"
+    "src/modules/dokumentation/repository.js:814",
+    "src/modules/dokumentation/repository.js:819",
+    "src/modules/dokumentation/repository.js:1394"
    ],
    "raison": "Lectures des collecteurs/lecteurs (projekte liste/nachtraege/kataloge, planung listWeeks/readWeek, verwaltung/antraege/statistik uebersicht, entscheidungen, wirtschaftRegeln) et meldungenVomTyp (idempotence de l'envoi).",
    "lot": "anschlaege1"
   },
   {
    "appels": [
-    "src/modules/dokumentation/repository.js:717",
-    "src/modules/dokumentation/repository.js:722",
-    "src/modules/dokumentation/repository.js:734",
-    "src/modules/dokumentation/repository.js:801",
-    "src/modules/dokumentation/repository.js:802"
+    "src/modules/dokumentation/repository.js:719",
+    "src/modules/dokumentation/repository.js:724",
+    "src/modules/dokumentation/repository.js:736",
+    "src/modules/dokumentation/repository.js:807",
+    "src/modules/dokumentation/repository.js:808"
    ],
    "raison": "paie — hors dissection : lectures de lohnMonateLesen (bueroRepository, sonderfallRepository, fuhrparkAbzugRepository.bestaetigte, kraftstoffRepository.lohnabzuege) et lohnkostenRepository.liste ; modules lohn non ouverts.",
    "lot": "anschlaege1"
@@ -25876,13 +25879,6 @@
     "src/modules/ln/abrechenbarGlocke.js:79"
    ],
    "raison": "rechnungRepository.list : lecture de la facturation avant de sonner « abrechenbar » (la cloche elle-même : ln.tech.abrechenbarGlocke)",
-   "lot": "ln1"
-  },
-  {
-   "appels": [
-    "src/modules/ln/useRechnregEineQuelle1213.js:38"
-   ],
-   "raison": "rechnregMitZahlungLesen : la Zuordnung relue pour la même règle sans React (Dossiers) ; illisible : le registre tel quel",
    "lot": "ln1"
   },
   {
@@ -26002,7 +25998,8 @@
   },
   {
    "appels": [
-    "src/modules/ln/useRechnregEineQuelle1213.js:31"
+    "src/modules/ln/useRechnregEineQuelle1213.js:31",
+    "src/modules/ln/useRechnregEineQuelle1213.js:38"
    ],
    "raison": "rechnungRepository.list() : lecture du sidecar de Zuordnung (paiements).",
    "lot": "ln3"
@@ -26011,7 +26008,7 @@
    "appels": [
     "src/modules/notation/hooks.js:22"
    ],
-   "raison": "notationRepository.uebersicht() : lecture de state:notation (nurLesen src/modules/notation/repository.js:1172).",
+   "raison": "notationRepository.uebersicht() : lecture de state:notation (nurLesen src/modules/notation/repository.js:1171).",
    "lot": "notation1"
   },
   {
@@ -26031,10 +26028,17 @@
   {
    "appels": [
     "src/modules/notation/repository.js:79",
-    "src/modules/notation/repository.js:1047"
+    "src/modules/notation/repository.js:1046"
    ],
    "raison": "abschlussRepository.istGeschlossen(mois) : lecture du verrou de mois clos.",
    "lot": "notation1"
+  },
+  {
+   "appels": [
+    "src/modules/projekte/lnVersand/lnVersandDaten.js:71"
+   ],
+   "raison": "RPC ln_mail_absender_heute_1223 : qui est absent aujourd'hui parmi les adresses d'envoi (lecture)",
+   "lot": "projekte1"
   },
   {
    "appels": [
@@ -26108,13 +26112,6 @@
     "src/modules/projekte/components/AbrufRechnungVorschlag.jsx:17"
    ],
    "raison": "rechnungRepository.list : lecture de la facturation pour proposer un numéro (clé projekte:abruf_rechnung_vorschlag_1223, AUS)",
-   "lot": "projekte1"
-  },
-  {
-   "appels": [
-    "src/modules/projekte/lnVersand/lnVersandDaten.js:71"
-   ],
-   "raison": "ln_mail_absender_heute_1223 : qui des expéditeurs est absent aujourd'hui (lecture) ; clé AUS ou échec : la liste d'hier",
    "lot": "projekte1"
   },
   {
@@ -27046,15 +27043,15 @@
   },
   {
    "lot": "notation1",
-   "text": "src/modules/notation/repository.js:1106 — Verlauf stellungnahme_geloescht lit alt.titel, champ qui n'existe pas (l'affaire porte betreff) : vorher/titel toujours vides ou le statut."
+   "text": "src/modules/notation/repository.js:1105 — Verlauf stellungnahme_geloescht lit alt.titel, champ qui n'existe pas (l'affaire porte betreff) : vorher/titel toujours vides ou le statut."
   },
   {
    "lot": "notation1",
-   "text": "src/modules/notation/components/StellungnahmeBereich.jsx:457 — NotenPosten rendu sur darfNoteKorrigieren seul (inclut teamleiter) alors que la porte torWache(\"notation\") (src/modules/notation/repository.js:1177) refuse le Teamleiter : bouton visible, geste refusé."
+   "text": "src/modules/notation/components/StellungnahmeBereich.jsx:457 — NotenPosten rendu sur darfNoteKorrigieren seul (inclut teamleiter) alors que la porte torWache(\"notation\") (src/modules/notation/repository.js:1176) refuse le Teamleiter : bouton visible, geste refusé."
   },
   {
    "lot": "notation1",
-   "text": "src/modules/notation/repository.js:810 — cloche « beantwortet » adressée à dispo:<drole de l'auteur> : saisie par la Disposition elle-même (antwortErfassenFuerMa), elle se notifie elle-même."
+   "text": "src/modules/notation/repository.js:809 — cloche « beantwortet » adressée à dispo:<drole de l'auteur> : saisie par la Disposition elle-même (antwortErfassenFuerMa), elle se notifie elle-même."
   },
   {
    "lot": "projekte1",
@@ -27465,7 +27462,7 @@
    "lot": "projektierung2"
   },
   {
-   "wo": "src/modules/projektierung/components/ProjektierungBereich.jsx:711",
+   "wo": "src/modules/projektierung/components/ProjektierungBereich.jsx:701",
    "fall": "nur Schirm",
    "betrifft": [
     "projektierung.dossierSpeichern"
@@ -27658,7 +27655,7 @@
   },
   {
    "was": "seuils écrits en série (sSeriell) pour ne pas écraser une écriture concurrente",
-   "beleg": "src/modules/dokumentation/repository.js:976",
+   "beleg": "src/modules/dokumentation/repository.js:982",
    "lot": "anschlaege1"
   },
   {
@@ -27818,7 +27815,7 @@
   },
   {
    "was": "Le compte Mitarbeiter n'écrit ni note, ni Schuldfrage, ni barème (maSperre)",
-   "beleg": "src/modules/notation/repository.js:1121-1125",
+   "beleg": "src/modules/notation/repository.js:1120-1125",
    "lot": "notation1"
   },
   {
@@ -28453,7 +28450,7 @@
   },
   {
    "lot": "projekte2",
-   "text": "Les propositions de niveau 2 sont déjà calculées sans être écrites : nachtragVorschlagAusLos (lvLose.js:220), ntVorschlag / ntBedarf (nachtragModell.js:240-242, tracker.js:169-174), ntAntrag (ntAntrag.js:60), nachtragAusMehrleistung (nachtragTerrain.js:102), sollKandidatenLv (sollLvGruppen1212.js:151), stundenOhneLvPosition (ohneLvPosition1213.js:19, seul branché aux Entscheidungen : src/lib/entscheidungen.js:1773)."
+   "text": "Les propositions de niveau 2 sont déjà calculées sans être écrites : nachtragVorschlagAusLos (lvLose.js:220), ntVorschlag / ntBedarf (nachtragModell.js:240-242, tracker.js:169-174), ntAntrag (ntAntrag.js:60), nachtragAusMehrleistung (nachtragTerrain.js:102), sollKandidatenLv (sollLvGruppen1212.js:151), stundenOhneLvPosition (ohneLvPosition1213.js:19, seul branché aux Entscheidungen : src/lib/entscheidungen.js:1777)."
   },
   {
    "lot": "projekte2",
@@ -28469,7 +28466,7 @@
   },
   {
    "lot": "projektierung2",
-   "text": "Aucun fichier de src/modules/projektierung ne lit le niveau « projekte » (git grep autonomie/autopilot : 0) ; seuls ProjektierungZwillingPanel (src/modules/projektierung/components/ProjektierungBereich.jsx:711, nur Schirm) et useSinnMelden('projektierung_besetzung') (src/modules/projektierung/components/SchichtProjektierung.jsx:222, clé zwilling:alle_sinne_1213) touchent le jumeau."
+   "text": "Aucun fichier de src/modules/projektierung ne lit le niveau « projekte » (git grep autonomie/autopilot : 0) ; seuls ProjektierungZwillingPanel (src/modules/projektierung/components/ProjektierungBereich.jsx:701, nur Schirm) et useSinnMelden('projektierung_besetzung') (src/modules/projektierung/components/SchichtProjektierung.jsx:222, clé zwilling:alle_sinne_1213) touchent le jumeau."
   },
   {
    "lot": "projektierung2",

@@ -61,12 +61,12 @@
 //    .fall.neubewertung, .fall.neubewertung.historie, .fall.neubewertung.ungeprueft
 // ============================================================
 import { fahrtMitStandard } from "../../standardwerte/katalog.js"; import { useStandardwerte } from "../../standardwerte/repository.js";   // C2-EINSTELLEN W8
-import { zahlOderStrich } from "../../../lib/planUngelesen.js"; import { klartextBreit } from "../../../lib/klartextBreit.js"; import { memo, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { zahlOderStrich, leerSatz, QUELLE } from "../../../lib/planUngelesen.js"; import { klartextBreit } from "../../../lib/klartextBreit.js"; import { memo, useLayoutEffect, useMemo, useRef, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { anreiseAbreise, dossierMitVorabend, angebotAnlegbar, unterkunftAusAngebot } from "../angebotZurUnterkunft.js"; import { unterkunftRepository } from "../repository.js"; import { frage } from "../../../lib/frage.js";   // M1.ba-01 12.11 · T42
 import { FALL_SEITE, FALL_GESTEN, fallGleich } from "../fallListe.js";   // perf 03.11 : la liste des cas
 import { useQuery } from "@tanstack/react-query";
 import { darfSchreiben } from "../../../lib/roles.js"; import { werSchreibt } from "../../../lib/werDarf.js";
-import { tt, ttSatz } from "../../../i18n.js";
+import { tt, ttSatz } from "../../../i18n.js"; import { Erklaerung, Kurz } from "../../gemeinsam/Platz1223.jsx";   /* ressourcen:platz_1223 */
 import GeduldigesFeld from "../../../components/GeduldigesFeld.jsx";
 // 01.10.2026 : aucun écran ne rend un champ de date natif nu (banc
 // agenten-datumfeld) — l'ouvrier lirait « tt.mm.jjjj » ; DatumFeld garde la
@@ -286,7 +286,7 @@ const UkeFall = memo(function UkeFall({ d, eintrag: eintragP, api, regeln, darfI
           const naechsterSchritt = eintrag && clean(eintrag.wahl) === "unterkunft"
             ? UNTERKUNFT_SCHRITTE[schrittIndex + 1] || null : null;
           return (
-            <article key={k} className="uke-fall card" data-anker="unterkunft-entscheidung.fall">
+            <Kurz key={k} was={`${d.mitarbeiterName || tt("unbekannt")} · ${d.baustelle || tt("unbekannt")}`} wert={tt(ORIENTIERUNG_TEXT[d.orientierung] || STAND_TEXT[d.stand] || d.stand)} ton={d.orientierung === "unterkunft_pruefen" ? (d.signalStark ? "rot" : "orange") : ""}><article className="uke-fall card" data-anker="unterkunft-entscheidung.fall">
               <header className="uke-fall-kopf">
                 <span className="uke-fall-wer">{d.mitarbeiterName || tt("unbekannt")}</span>
                 <span className="uke-fall-wo">{d.baustelle || tt("unbekannt")}</span>
@@ -677,7 +677,7 @@ const UkeFall = memo(function UkeFall({ d, eintrag: eintragP, api, regeln, darfI
                       ? { ankunft_pruefen: () => window.open(clean(ang.lien), "_blank", "noopener") } : null} />
                 </div>
               )}
-              {!eintrag && (
+              {!eintrag && darfIchSchreiben && (
                 <div className="uke-angebot">
                   {/* UNE DE NOS MAISONS, OU UNE OFFRE EXTERNE. Choisir une
                       maison remplit l'offre ET prépare la Zuordnung : c'est
@@ -982,7 +982,7 @@ const UkeFall = memo(function UkeFall({ d, eintrag: eintragP, api, regeln, darfI
                   {fehler[k]}
                 </div>
               )}
-            </article>
+            </article></Kurz>
           );
 }, fallGleich);
 
@@ -1319,9 +1319,9 @@ export default function UnterkunftEntscheidung({
     <div className="uke" data-anker="unterkunft-entscheidung">
       <div className="uke-kopf">
         <h3 className="uke-titel">{tt("Unterkunft-Entscheidung")}</h3>
-        <span className="hint">
+        <Erklaerung><span className="hint">
           {tt("Je Mitarbeiter und geplanter Einsatz: Bedarf, Wirtschaftlichkeit und Dringlichkeit mit Formel. Es wird nichts gebucht.")}
-        </span>
+        </span></Erklaerung>
       </div>
 
       {/* ============================================================
@@ -1341,7 +1341,7 @@ export default function UnterkunftEntscheidung({
           les noms. Un manque devient visible au lieu de passer pour un calme.
           ============================================================ */}
       {letzterLauf && (
-        <div className="uke-lauf hint" data-anker="unterkunft-entscheidung.pruefung-lauf">
+        <Kurz was={tt("Automatische Prüfung")} wert={berlinZeit(letzterLauf.am)} art="bereich" unten><div className="uke-lauf hint" data-anker="unterkunft-entscheidung.pruefung-lauf">
           <span>{`${tt("Automatische Prüfung")}: ${berlinZeit(letzterLauf.am)}`}</span>
           {/* 11.11.2026 · MOD-1111 — la ligne vit dans schirmRegeln.js#laufZeile : les sources se
               disent dans les mots de l'écran (« Unterkünfte », plus « unterkuenfte »), et une
@@ -1363,7 +1363,7 @@ export default function UnterkunftEntscheidung({
               « Unterkunft-Fälle », qui compte autre chose (des personnes sans
               lit) : une explication posée là aurait démenti son chiffre. */}
           <Herkunft herkunft={herkunftVon(HERKUNFT_ART.UNTERKUNFT_PRUEFUNG, { lauf: letzterLauf })} />
-        </div>
+        </div></Kurz>
       )}
       {/* LES PARAMÈTRES DE LA CLAUSE 224, ET LEUR MARQUE. Tant que JOSAN n'a
           rien confirmé, chaque chiffre porte « Vorschlag ». */}
@@ -1481,7 +1481,7 @@ export default function UnterkunftEntscheidung({
               aria-pressed={filter === o ? "true" : "false"}
               data-anker={"unterkunft-entscheidung.filter." + o.replace(/_/g, "-")}
               onClick={() => setFilter(o)}>
-              {tt(o === "alle" ? "Alle" : ORIENTIERUNG_TEXT[o])} · {zahlOderStrich(n)}
+              {tt(o === "alle" ? "Alle" : ORIENTIERUNG_TEXT[o])} · {zahlOderStrich(n, QUELLE.unterkunft)}
             </button>
           );
         })}
@@ -1528,7 +1528,7 @@ export default function UnterkunftEntscheidung({
 
       {!dossiers.length && (
         <LeerOderFehlerSchalter quelle={UNTERKUNFT_ENTSCHEIDUNG_KEY}><PlanNichtGelesen weeks={weeks} className="empty"><div className="empty" data-anker="unterkunft-entscheidung.leer">
-          {tt("Kein geplanter Einsatz, für den eine Unterkunft zu prüfen wäre.")}
+          {tt(leerSatz("Kein geplanter Einsatz, für den eine Unterkunft zu prüfen wäre.", QUELLE.unterkunft))}
         </div></PlanNichtGelesen></LeerOderFehlerSchalter>
       )}
 

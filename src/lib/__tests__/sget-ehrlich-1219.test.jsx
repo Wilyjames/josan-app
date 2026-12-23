@@ -40,7 +40,7 @@ const DATEIEN = {
 };
 const KOPIEN = [];
 async function prodVersion(rel) {   // la version prod, posée à côté (mêmes imports relatifs), retirée à la fin
-  const ziel = path.join(WURZEL, rel.replace(/\.jsx$/, ".prod-sget-1219.jsx"));
+  const ziel = path.join(WURZEL, rel.replace(/([^/]+)\.jsx$/, ".$1.prod-sget-1219.jsx"));
   fs.writeFileSync(ziel, execFileSync("git", ["show", `${PROD}:${rel}`], { cwd: WURZEL, encoding: "utf8" }));
   KOPIEN.push(ziel);
   return (await import(/* @vite-ignore */ ziel)).default;

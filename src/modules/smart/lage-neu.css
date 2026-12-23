@@ -1,9 +1,27 @@
 /* S5-LAGE · la feuille unique de la Lage neuve. Couleurs et cartes : zwillingNeu/kern/stil.css (jetons --zn-*). Pas de px sauf 1px. */
 .lgn{gap:1rem}
-/* le salut : une ligne ; un nom long se coupe, le jour jamais */
-.lgn-gruss{display:flex;align-items:baseline;justify-content:space-between;gap:.75rem;min-width:0}
-.lgn-gruss h2{flex:0 1 auto;min-width:0;margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:var(--fs-lg);line-height:1.35;font-weight:680;color:var(--zn-tinte)}
-.lgn-gruss p{flex:none;margin:0;font-size:var(--fs-md);color:var(--zn-leise);white-space:nowrap}
+/* LE SALUT (Chef, 23.12., 23:45 : « imposante … très accueillante ») : les mots en très grand ; derrière, la voie et le ciel de l'heure. Rien ne se coupe : un nom long passe à la ligne. */
+.lgn-gruss{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:center;gap:clamp(.5rem,.3rem + .7cqi,1rem);min-width:0;min-height:clamp(12rem,8rem + 9cqi,17.5rem);padding:clamp(.5rem,.25rem + 1cqi,1.25rem) 0 clamp(1rem,.5rem + 1.6cqi,2rem);overflow:hidden}
+.lgn-gruss h2{max-width:100%;margin:0;font-size:clamp(2.75rem,1.1rem + 5.6cqi,5.75rem);line-height:1;font-weight:800;letter-spacing:-.045em;color:var(--zn-tinte);overflow-wrap:anywhere;animation:lgn-gruss .7s cubic-bezier(.2,.8,.2,1) both}
+.lgn-gruss h2 span,.lgn-gruss-satz span{display:inline-block;max-width:100%}
+.lgn-gruss-satz{max-width:min(100%,58cqi);text-wrap:balance;margin:0;font-size:clamp(1.125rem,1rem + .7cqi,1.625rem);line-height:1.35;font-weight:500;color:var(--zn-tinte);animation:lgn-gruss .7s .08s cubic-bezier(.2,.8,.2,1) both}
+.lgn-gruss-tag{display:flex;flex-wrap:wrap;align-items:baseline;gap:.25rem .75rem;margin:0;font-size:clamp(1rem,.95rem + .3cqi,1.25rem);color:var(--zn-leise);animation:lgn-gruss .7s .14s cubic-bezier(.2,.8,.2,1) both}
+.lgn-gruss-tag b{font-weight:650;color:var(--zn-gold)}
+.lgn-himmel{position:absolute;z-index:-1;right:0;bottom:0;width:min(44rem,62cqi);height:100%;pointer-events:none}
+.lgn-h-schein,.lgn-h-rand{stop-color:var(--zn-sonne);stop-opacity:.36}.lgn-gruss[data-zeit=nacht] .lgn-h-schein{stop-opacity:.22}.lgn-h-rand{stop-opacity:0}
+.lgn-h-sonne1{stop-color:var(--zn-sonne)}.lgn-h-sonne2{stop-color:var(--zn-glut)}.lgn-gruss:is([data-zeit=nacht],[data-zeit=tag]) .lgn-h-sonne2{stop-color:var(--zn-sonne)}
+.lgn-h-linie{stop-color:var(--zn-gold);stop-opacity:.55}.lgn-h-glanz{stop-color:var(--zn-sonne)}.lgn-h-stahl{stop-color:var(--zn-tinte);stop-opacity:.8}.lgn-h-aus.lgn-h-aus{stop-opacity:0}
+.lgn-h-stern{fill:var(--zn-sonne)}
+.lgn-h-huegel{opacity:.45}.lgn-h-horizont{fill:none;stroke-width:1}
+.lgn-h-schwellen,.lgn-h-maste,.lgn-h-draht{fill:none;stroke:var(--zn-tinte);stroke-linecap:round}.lgn-h-schwellen{stroke:var(--zn-gold);opacity:.3}.lgn-h-maste{opacity:.6}.lgn-h-draht{stroke-width:.75;opacity:.35}
+.lgn-h-gestirn{animation:lgn-gestirn 1.6s cubic-bezier(.16,.84,.3,1) both}
+.lgn-gruss[data-zeit=abend] .lgn-h-gestirn{animation-name:lgn-abend}
+@keyframes lgn-gruss{from{opacity:0;transform:translateY(.75rem)}}
+@keyframes lgn-gestirn{from{transform:translateY(2.5rem)}}
+@keyframes lgn-abend{from{transform:translateY(-2.5rem)}}
+/* au téléphone : les mots prennent toute la largeur ; le jour à gauche, le ciel à droite, sur la même hauteur */
+@container zn (max-width:44rem){.lgn-gruss{display:grid;grid-template-columns:max-content minmax(0,1fr);align-content:start;min-height:0;padding:.25rem 0 0;column-gap:.5rem}.lgn-gruss h2,.lgn-gruss-satz{grid-column:1/-1}.lgn-gruss-satz{max-width:100%}.lgn-gruss-tag{grid-area:3/1;flex-direction:column;align-self:end;max-width:6.75rem;padding-bottom:.75rem;line-height:1.3}.lgn-himmel{position:static;grid-area:3/2;justify-self:end;width:100%;height:6.5rem}}
+@media (prefers-reduced-motion:reduce){.lgn-gruss :is(h2,p,.lgn-h-gestirn){animation:none}}
 .lgn-block{display:flex;flex-direction:column;gap:.5rem;min-width:0}
 /* une ligne, toujours la même hauteur : un nombre qui arrive ou la marque « wird geladen » ne déplace rien */
 .lgn-block-kopf{display:flex;align-items:center;gap:.625rem;width:100%;height:2.75rem;margin:0;padding:0 .75rem;border:1px solid var(--zn-linie);border-radius:.75rem;background:var(--zn-flaeche);color:var(--zn-tinte);font:inherit;font-size:var(--fs-md);line-height:1.3;text-align:start;cursor:pointer;scroll-margin-top:6rem}
@@ -53,5 +71,25 @@
 /* la bande : les boutons de la liste portent des mots plus longs ; ils passent à la ligne, jamais coupés */
 .jd-satz .jd-gesten.lgn-gesten{display:flex;flex-wrap:wrap;gap:.375rem;overflow:visible}
 .jd-satz .jd-gesten.lgn-gesten>.jd-g{flex:0 1 auto;max-width:100%;white-space:normal;text-align:center}
+/* la première vue (INFO-STANDARD) : la phrase, puis par urgence une ligne par cause */
+.lgn-satz{margin:0;font-size:var(--fs-lg);line-height:1.45;color:var(--zn-tinte)}
+.lgn-gruppe{display:flex;flex-direction:column;gap:.5rem;min-width:0}
+.lgn-gruppe>h4{margin:0;font-size:var(--fs-md);font-weight:650}
+.lgn-gruppe>h4>button,.lgn-gkopf{display:flex;align-items:center;gap:.5rem;width:100%;min-height:2.75rem;padding:0 .75rem;border:0;border-radius:.5625rem;background:var(--zn-kasten);color:var(--zn-tinte);font:inherit;text-align:left}
+.lgn-gruppe>h4>button{cursor:pointer}
+.lgn-gruppe>h4 b{font-weight:700}
+.lgn-gruppe>h4 small{margin-left:auto;font-size:var(--fs-sm);font-weight:600;color:var(--zn-blau)}
+.lgn-gruppe[data-gruppe=jetzt]>h4 b{color:var(--zn-rot)}.lgn-gruppe[data-gruppe=heute]>h4 b{color:var(--zn-gelb)}
+.lgn-ursachen{display:flex;flex-direction:column;gap:.5rem;margin:0;padding:0;list-style:none;min-width:0}
+.lgn-ursache{--t:var(--zn-blau);position:relative;display:flex;flex-direction:column;gap:.1875rem;min-width:0;padding:.625rem .75rem .375rem 1rem;border:1px solid var(--zn-linie);border-radius:.75rem;background:var(--zn-karte);overflow:hidden}
+.lgn-ursache::before{content:"";position:absolute;inset:0 auto 0 0;width:.25rem;background:var(--t)}
+.lgn-ursache[data-ton=rot]{--t:var(--zn-rot)}.lgn-ursache[data-ton=gelb]{--t:var(--zn-gelb)}.lgn-ursache[data-ton=gut]{--t:var(--zn-mint)}
+.lgn-ursache>strong{font-size:var(--fs-lg);line-height:1.3;font-weight:650;overflow-wrap:anywhere}
+.lgn-ursache>p{margin:0;font-size:var(--fs-md);line-height:1.4;overflow-wrap:anywhere}
+.lgn-ursache>p>b{font-weight:620;color:var(--t)}
+.lgn-ursache>.lgn-reihen{margin-top:.25rem}
+.lgn-tun{margin-top:.25rem;display:flex;flex-wrap:wrap;align-items:center;gap:.25rem .875rem}
+.lgn-tun>.zn-mehrdazu{align-self:center;margin:0}
+.lgn-ursache>.iz-antworten{padding:.625rem 0 .375rem;border-top:1px solid var(--zn-linie)}
 /* l'ancienne Lage dans la neuve : la place du bouton J est déjà réservée par la page */
 .zn.lgn .lage.sx.start-seite{padding-right:0;padding-bottom:0}

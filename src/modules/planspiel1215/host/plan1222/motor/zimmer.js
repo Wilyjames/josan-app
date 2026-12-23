@@ -8,6 +8,8 @@ import { linkAdresse } from "../../../../../lib/navigation/adresse.js";
 import { txt, mehrzahl } from "./_form.js";
 
 export const ZIMMER = Object.freeze(["stoerungen", "regler", "vorschlaege", "probe", "stimme", "zeit", "katalog", "kanal", "fenster", "umsetzung"]);
+/** Le moteur (Durchgang, ce qui l'a freiné) : c'est l'Administrator qui le règle (décision du Chef, 23.12.2026 : « Soll, Abläufe, moteurs : Administrator seul »). */
+const MOTOR_WER = "Administrator";
 const NUR_LEITUNG = "nur für Geschäftsführung und Administrator lesbar";
 const VERB = Object.freeze({ verbunden: "ok", teilweise: "offen", allein: "offen", ausserhalb: "ok" });
 
@@ -27,8 +29,8 @@ export function zwillingZimmer(m, { leitung = true } = {}) {
   raum("stoerungen", s.gelesen, luecke ? "keine gemeldet, aber nicht alles gelesen" : "keine Störung", "nicht gelesen"); if (!s.gelesen) leer.stoerungen = "nicht gelesen";
   for (const x of s.da || []) stoerung("stoerungen", x);
   raum("regler", l.letzter || l.nie, "noch kein Durchgang aufgezeichnet");
-  if (l.letzter) o("regler", "durchgang", { art: "ablauf", name: "Durchgang des Motors", zustand: l.letzter.ueberfaellig ? "blockiert" : "ok", grund: l.satz, kurz: `vor ${l.letzter.vor}` });
-  for (const x of l.gebremst || []) o("regler", x.id, { art: "ablauf", name: x.titel, zustand: x.art === "fehler" ? "blockiert" : "offen", grund: x.warum, kurz: x.wort });
+  if (l.letzter) o("regler", "durchgang", { art: "ablauf", name: "Durchgang des Motors", zustand: l.letzter.ueberfaellig ? "blockiert" : "ok", grund: l.satz, kurz: `vor ${l.letzter.vor}`, verantwortlich: l.letzter.ueberfaellig ? MOTOR_WER : null });
+  for (const x of l.gebremst || []) o("regler", x.id, { art: "ablauf", name: x.titel, zustand: x.art === "fehler" ? "blockiert" : "offen", grund: x.warum, kurz: x.wort, verantwortlich: MOTOR_WER });
   raum("vorschlaege", l.schlaegtVor, "kein Vorschlag offen");
   for (const x of l.schlaegtVor || []) o("vorschlaege", x.id, { art: "ablauf", name: x.titel, grund: `Braucht ${x.braucht}, seit ${x.zeitText}.`, kurz: `braucht ${x.braucht}`, gesten: [{ id: "mein_zwilling", name: "In „Mein Zwilling“ entscheiden", ziel: linkAdresse("/mein_zwilling") }] });
   raum("probe", a.proben, "keine Probe in 28 Tagen");

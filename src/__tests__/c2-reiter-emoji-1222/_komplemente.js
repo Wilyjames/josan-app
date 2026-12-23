@@ -8,7 +8,7 @@
 //  lève (« complément inconnu ») : la garde tombe. Rien n'est lu en base ; aucune paie.
 // ============================================================
 import { MA_TELEFON_APP } from "../ma-telefon-1223/_komplementeApp.js"; import { LESEJOURNAL_APP, ohneLesejournal } from "../c2-konzept-rechte-1222/_komplementeLesejournal.js";
-import { ohneVerbunden } from "../smart-verbunden-1223/_komplementeVerbunden.js";
+import { ohneLohnBand } from "../zwilling-lohn-1223/_komplemente.js"; import { ohneVerbunden } from "../smart-verbunden-1223/_komplementeVerbunden.js";
 const IMP = (rel) => ` import { reiterEmoji } from "${rel}/ohneEmoji1222.js";`;
 export const REITER_HOTE = Object.freeze({
   "src/legacy/App.jsx": Object.freeze({ imp: IMP("../lib"), reiter: Object.freeze(["📍 ", "📷 ", "📉 ", "⚖️ ", "📄 ", "🏗 ", "🏢 "]) }),
@@ -70,13 +70,13 @@ export function ohneHand(text, pfad) {
 //  Les trois ou aucun ; un mot changé reste dans le texte → la garde tombe.
 // ------------------------------------------------------------
 export const BAND_PLAN = Object.freeze([
-  ["import { planLinkAn } from \"../../planspiel1215/host/plan1222/profile/planZiel.js\"; import PlanLink from \"../../planspiel1215/host/plan1222/profile/PlanLink.jsx\"; import { MODUL_KARTE } from \"./modulKarte.js\"; import { qmInfoAn } from \"../../audit/qmInfo.js\";   // PLAN 22.12 (planspiel:plan_konzept_1222 ; AUS : la bande seule)\n", ""],
+  ["import { planLinkAn } from \"../../planspiel1215/host/plan1222/profile/planZiel.js\"; import PlanLink from \"../../planspiel1215/host/plan1222/profile/PlanLink.jsx\"; import { MODUL_KARTE } from \"./modulKarte.js\";   // PLAN 22.12 (planspiel:plan_konzept_1222 ; AUS : la bande seule)\n", ""],
   ["\nfunction Band({ view = ", "\nexport default function ZwillingModulBand({ view = "],
-  ["\n/** La bande, puis « Im Planspiel zeigen » (PLAN 22.12, T11) : chaque écran connaît son lieu dans la ville. Clé AUS : la bande d'hier. */\nexport default function ZwillingModulBand(p = {}) {\n  const link = !!MODUL_KARTE[p.view] && p.view !== \"mein_zwilling\" && (p.an === undefined ? modulBandAn() : !!p.an) && planLinkAn(p.drole);\n  const band = p.view === \"qmcockpit\" && qmInfoAn() ? null : <Band {...p} />;   // QM : l'écran répond lui-même (« Läuft alles so, wie es soll? ») ; pas de « ruhig » d'un autre calcul au-dessus\n  return link ? <>{band}<PlanLink view={p.view} /></> : band;\n}\n", ""],
+  ["\n/** La bande, puis « Im Planspiel zeigen » (PLAN 22.12, T11) : chaque écran connaît son lieu dans la ville. Clé AUS : la bande d'hier. */\nexport default function ZwillingModulBand(p = {}) {\n  const link = !!MODUL_KARTE[p.view] && p.view !== \"mein_zwilling\" && (p.an === undefined ? modulBandAn() : !!p.an) && planLinkAn(p.drole);\n  const band = <Band {...p} />;\n  return link ? <>{band}<PlanLink view={p.view} /></> : band;\n}\n", ""],
 ].map((p) => Object.freeze(p)));
 export function ohneBandPlan(text, pfad) {
-  const t = String(text);
-  if (!norm(pfad).endsWith("src/modules/zwillingRegler/etape5/ZwillingModulBand.jsx")) return t;
+  if (!norm(pfad).endsWith("src/modules/zwillingRegler/etape5/ZwillingModulBand.jsx")) return String(text);
+  const t = ohneLohnBand(String(text));   // Z1 (23.12, zwilling:nach_planspiel_1223, AUS)
   const n = BAND_PLAN.map(([neu]) => t.split(neu).length - 1);
   if (n.every((x) => x === 0)) return t;
   if (n.some((x) => x !== 1)) throw new Error(`${pfad} : complément inconnu de planspiel:plan_konzept_1222 (${n.join(", ")})`);
@@ -151,10 +151,22 @@ const ohneMenueZeile = (t, pfad) => {
   if (n.some((x) => x !== 1)) throw new Error(`${pfad} : complément inconnu de fix:vorwarnung_eine_zeile_1223 (${n.join(", ")})`);
   return MENUE_ZEILE_APP.reduce((x, [neu, alt]) => x.replace(neu, () => alt), t);
 };
+// M2 · 23.12.2026 (C4-ABNAHME-3) — DEUX compléments de App.jsx : le radar « nicht planbar » se recompte quand la réponse médicale du
+// serveur arrive (avant, il gardait « tout le monde »). Les deux, chacun UNE fois, ou aucun ; sinon lève.
+export const MEDIZIN_APP = Object.freeze([
+  [" import { medizinStand } from \"../modules/verwaltung/medizinUrteil.js\";", ""],
+  ["data.weeks,props.qualis,medizinStand()],{wer:drole});", "data.weeks,props.qualis],{wer:drole});"],
+].map((p) => Object.freeze(p)));
+const ohneMedizin = (t, pfad) => {
+  const n = MEDIZIN_APP.map(([neu]) => t.split(neu).length - 1);
+  if (n.every((x) => x === 0)) return t;
+  if (n.some((x) => x !== 1)) throw new Error(`${pfad} : complément inconnu de M2 (${n.join(", ")})`);
+  return MEDIZIN_APP.reduce((x, [neu, alt]) => x.replace(neu, () => alt), t);
+};
 const START_ERST = Object.freeze([["import { istOkInWoche } from \"../lib/start1223/istWoche.js\";", ""], START_APP[6]]);
 export function ohneStart(text, pfad) {
   if (!norm(pfad).endsWith("src/legacy/App.jsx")) return String(text);
-  const t = ohneMenueZeile(String(text), pfad);
+  const t = ohneMenueZeile(ohneMedizin(String(text), pfad), pfad);
   if (t.includes(START_ERST[0][0]) && !t.includes(START_APP[0][0])) {   // la première écriture (6dfcb148d2c) : deux compléments seulement
     if (START_ERST.some(([neu]) => t.split(neu).length !== 2)) throw new Error(`${pfad} : complément inconnu de perf:app_start_spaeter_1223 (première écriture)`);
     return START_ERST.reduce((x, [neu, alt]) => x.replace(neu, () => alt), t);
@@ -164,7 +176,7 @@ export function ohneStart(text, pfad) {
   if (n.some((x) => x !== 1)) throw new Error(`${pfad} : complément inconnu de perf:app_start_spaeter_1223 (${n.join(", ")})`);
   return START_APP.reduce((x, [neu, alt]) => x.replace(neu, () => alt), t);
 }
-const zeileOhneStart = (zeile, pfad) => (norm(pfad).endsWith("src/legacy/App.jsx") ? [...START_APP, ...MENUE_ZEILE_APP].reduce((x, [neu, alt]) => x.replace(neu, () => alt), String(zeile)) : zeile);
+const zeileOhneStart = (zeile, pfad) => (norm(pfad).endsWith("src/legacy/App.jsx") ? [...MEDIZIN_APP, ...START_APP, ...MENUE_ZEILE_APP].reduce((x, [neu, alt]) => x.replace(neu, () => alt), String(zeile)) : zeile);
 const RUF = /\{reiterEmoji\("([^"]*)"\)\}/g;
 /** L'hôte nommé par ce chemin (relatif ou absolu), ou null. */
 export function reiterHost(pfad) {

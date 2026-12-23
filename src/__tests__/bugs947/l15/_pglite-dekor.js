@@ -23,7 +23,7 @@ export const SEED = path.join(process.cwd(), "supabase", "seed.sql");
 // scripts/lib/migrations-bootstrap.mjs — la même que db-test, db-apply et
 // db-manifest. Une seule copie : deux bancs mesurent la même base.
 export { SUPABASE_DEKOR as DECOR, ohneSupabaseExtension, VORHER } from "../../../../scripts/lib/migrations-bootstrap.mjs";
-import { ohneSupabaseExtension, VORHER } from "../../../../scripts/lib/migrations-bootstrap.mjs";
+import { ohneSupabaseExtension, VORHER, nachher } from "../../../../scripts/lib/migrations-bootstrap.mjs";
 
 /** Les migrations, dans l'ordre, avec les deux que `VORHER` reordonne. */
 export function migrationsListe() {

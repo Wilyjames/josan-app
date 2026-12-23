@@ -4,8 +4,9 @@
 //  AN : cas INVENTÉS (aucun nom de personne, aucune paie) — demandes ouvertes, reçu manquant, reçu perdu, Papierkorb, véhicule au TÜV
 //  dépassé, véhicule sans Tankkarte connue, lecture ratée, profil sans l'écran Kraftstoff, autre profil (Einsatzleitung).
 //  À rejouer en TZ=UTC et TZ=Europe/Berlin.
+import { ohneSchritt } from "./_ohneSchritt7.js";
 import React from "react";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
@@ -18,7 +19,6 @@ import { lesenInnenKraftstoff as domaeneKraftstoff } from "../../lesen/innen/kra
 import { universModell } from "../../lesen/innen/ansicht/univers/universModell.js";
 import { UniversSeite } from "../../lesen/innen/ansicht/univers/UniversAnsicht.jsx";
 import { ALLE, PROJEKTE } from "../../lesen/innen/ansicht/univers/__tests__/_nurBildFaelle.js";
-vi.mock("../../lesen/ablaeufeV2_1216.gen.json", async (orig) => (await import("./_katalogHier1223.js")).katalogHier(await orig()));   // les gestes nés depuis la référence, nommés
 
 const REF = path.join(__dirname, "_innenReal1220Ref.json");
 const SCHREIBEN = process.env.INNEN_REAL_REF === "schreiben";
@@ -54,8 +54,8 @@ async function empreintes() {
   const out = {};
   for (const [ziel, titel] of PROFILE_FAELLE) {
     for (const [k, m] of Object.entries(KARTEN_AUS)) {
-      out[`${ziel}|${k}|bild`] = sha(await rendern(lesenProfil(ziel), titel, m, "bild"));
-      out[`${ziel}|${k}|liste`] = sha(await rendern(lesenProfil(ziel), titel, m, "liste"));
+      out[`${ziel}|${k}|bild`] = sha(ohneSchritt(await rendern(lesenProfil(ziel), titel, m, "bild")));
+      out[`${ziel}|${k}|liste`] = sha(ohneSchritt(await rendern(lesenProfil(ziel), titel, m, "liste")));
     }
   }
   return out;

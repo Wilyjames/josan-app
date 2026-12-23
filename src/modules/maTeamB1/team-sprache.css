@@ -11,7 +11,7 @@
 .maapp.maapp.maapp.maapp.maapp .mx-team-fil .mx-comp.mx-team-spricht{align-items:center}
 .maapp.maapp.maapp.maapp.maapp .mx-team-fil .mx-team-spricht>:is(.spr-leiste,.spr-block){flex:1 1 auto;min-width:0}
 .maapp.maapp.maapp.maapp.maapp .mx-team-fil .mx-team-spricht .spr-leiste{flex-wrap:nowrap;gap:var(--sp-2)}
-.maapp.maapp.maapp.maapp.maapp .mx-team-fil .mx-team-spricht .spr-knopf{flex:0 0 auto;width:calc(var(--sp-6) + var(--sp-2));height:calc(var(--sp-6) + var(--sp-2));min-width:0;padding:0;border:0;border-radius:50%;background:none;box-shadow:none;color:var(--tx-muted)}
+.maapp.maapp.maapp.maapp.maapp .mx-team-fil .mx-team-spricht .spr-knopf{flex:0 0 auto;width:var(--tap);height:var(--tap);min-width:0;padding:0;border:0;border-radius:50%;background:none;box-shadow:none;color:var(--tx-muted)}
 .maapp.maapp.maapp.maapp.maapp .mx-team-fil .mx-team-spricht .spr-senden{flex:0 0 auto;width:var(--sp-7);height:var(--sp-7);min-width:var(--sp-7);margin:0;padding:0;border:0;border-radius:50%;background:var(--mx-team-aktion-b);color:var(--mx-auf-nacht)}
 .maapp.maapp.maapp.maapp.maapp .mx-team-fil .mx-team-spricht .spr-pegel{flex:1 1 0;min-width:0}
 .maapp.maapp.maapp.maapp.maapp .mx-team-fil .mx-team-spricht .spr-vorhoeren{flex:1 1 0;min-width:0}

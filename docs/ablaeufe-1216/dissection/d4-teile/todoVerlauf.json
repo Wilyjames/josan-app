@@ -32,7 +32,7 @@
     [
      1,
      145,
-     "Écran AufgabePanel : liste + détail ; AufgabeDetail calcule rolle par urteilRolle(profil) et juge chaque commande par aufgabeStatusFehler (même juge que la porte) ; befehleFuer réduit une tâche close au seul « Wieder öffnen ». Aucune écriture dans cette tranche. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Écran AufgabePanel : liste + détail ; AufgabeDetail calcule rolle par urteilRolle(profil) et juge chaque commande par aufgabeStatusFehler (même juge que la porte) ; befehleFuer réduit une tâche close au seul « Wieder öffnen ». Aucune écriture dans cette tranche. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 9b2b70eddf5) ; le contenu du changement n'est pas relu ici."
     ],
     [
      146,
@@ -47,7 +47,7 @@
     [
      505,
      622,
-     "Rendu de l'en-tête, recherche, six filtres (bascule ou texte, titre « Dieser Filter bleibt auf diesem Gerät gespeichert »), todos===null rend « nicht gelesen », liste Zeile et détail monté par key. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Rendu de l'en-tête, recherche, six filtres (bascule ou texte, titre « Dieser Filter bleibt auf diesem Gerät gespeichert »), todos===null rend « nicht gelesen », liste Zeile et détail monté par key. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 9b2b70eddf5) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -217,7 +217,7 @@
     [
      346,
      530,
-     "autoTodos bâtit les brouillons (LN zuordnen, Tankbeleg fehlt, Dokument läuft ab, Rechnung fehlt, Kraftstoff-Anfrage unbearbeitet, Kosten-Anomalie → statistiker, Schichten nicht bestätigt) ; neueVorschlaege dédoublonne par clé/réf ; vorschlaegeFuer (sonder.vorschlaege_alle) ; selbstTodo normalise la tâche perso. Pure, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "autoTodos bâtit les brouillons (LN zuordnen, Tankbeleg fehlt, Dokument läuft ab, Rechnung fehlt, Kraftstoff-Anfrage unbearbeitet, Kosten-Anomalie → statistiker, Schichten nicht bestätigt) ; neueVorschlaege dédoublonne par clé/réf ; vorschlaegeFuer (sonder.vorschlaege_alle) ; selbstTodo normalise la tâche perso. Pure, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ],
     [
      531,
@@ -232,17 +232,17 @@
     [
      1,
      186,
-     "BerichtBox : useBerichtErsatz (tagesbericht:modul, lecture tagesberichtRepository à la demande) ; senden → ko.berichtSpeichern (l.121, state:koordination.berichte, clientRequestId) après berichtFehler ; « Meine Berichte » ; berichtAnlageEntfernen (l.173) archive une pièce. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "BerichtBox : useBerichtErsatz (tagesbericht:modul, lecture tagesberichtRepository à la demande) ; senden → ko.berichtSpeichern (l.121, state:koordination.berichte, clientRequestId) après berichtFehler ; « Meine Berichte » ; berichtAnlageEntfernen (l.173) archive une pièce. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 9b2b70eddf5) ; le contenu du changement n'est pas relu ici."
     ],
     [
      187,
      310,
-     "BerichtFormular : choix Tag/Woche, date ramenée au lundi, titre/texte/baustelle/sid ; pièce jointe prepFile+saveFile (l.212, file:<uid>) avant l'envoi ; bouton « Senden » l.303. Aucune autre écriture. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "BerichtFormular : choix Tag/Woche, date ramenée au lundi, titre/texte/baustelle/sid ; pièce jointe prepFile+saveFile (l.212, file:<uid>) avant l'envoi ; bouton « Senden » l.303. Aucune autre écriture. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ],
     [
      311,
      465,
-     "useVorschlaege : radar (Leitstand, Verwaltung, Unbestätigt, LN, Rechnung, Kosten) → autoTodos → vorratRuheVorschlaege → vorschlaegeFuer(drole) → neueVorschlaege ; Nachrichten : todoNachricht (l.403) vide le champ seulement si l'envoi passe ; aufgabeLoeschenMitFrage : boîte frage avec motif obligatoire avant loeschen (l.462). · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "useVorschlaege : radar (Leitstand, Verwaltung, Unbestätigt, LN, Rechnung, Kosten) → autoTodos → vorratRuheVorschlaege → vorschlaegeFuer(drole) → neueVorschlaege ; Nachrichten : todoNachricht (l.403) vide le champ seulement si l'envoi passe ; aufgabeLoeschenMitFrage : boîte frage avec motif obligatoire avant loeschen (l.462). · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ],
     [
      466,
@@ -252,12 +252,12 @@
     [
      678,
      815,
-     "SelbstFormular : pièce jointe saveFile file:todo-<ts> (l.727), « Hinzufügen » l.736 → save → todoSpeichern(selbstTodo, clientRequestId) l.806 ; uebernehmen → vorschlagUebernehmen l.813. Compteurs bereichZaehler/meinArbeitstag/offeneFristen recalculés à chaque rendu. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "SelbstFormular : pièce jointe saveFile file:todo-<ts> (l.727), « Hinzufügen » l.736 → save → todoSpeichern(selbstTodo, clientRequestId) l.806 ; uebernehmen → vorschlagUebernehmen l.813. Compteurs bereichZaehler/meinArbeitstag/offeneFristen recalculés à chaque rendu. · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici."
     ],
     [
      816,
      974,
-     "Rendu : trois Bereiche (Meine/Arbeitstag/Fristen), compteurs, Kalender, System-Vorschläge (bouton Übernehmen l.906, Frist geschätzt), MeineZiele en lecture, BerichtBox sous contextes, cinq zones aufgabenZonen avec AufgabeKarte. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Rendu : trois Bereiche (Meine/Arbeitstag/Fristen), compteurs, Kalender, System-Vorschläge (bouton Übernehmen l.906, Frist geschätzt), MeineZiele en lecture, BerichtBox sous contextes, cinq zones aufgabenZonen avec AufgabeKarte. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 9b2b70eddf5) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -282,17 +282,17 @@
    ]
   },
   "src/modules/verlauf/aktionen.js": {
-   "lignes": 1524,
+   "lignes": 1532,
    "tranches": [
     [
      1,
      119,
-     "Table AKTION_LABEL code → libellé allemand (K-1676), tenue par le balayage du dépôt ; codes Antrag, Assistent, aufgabe_organisation_*, backup, Excel-Import, Funktion/Kombination. Pure, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Table AKTION_LABEL code → libellé allemand (K-1676), tenue par le balayage du dépôt ; codes Antrag, Assistent, aufgabe_organisation_*, backup, Excel-Import, Funktion/Kombination. Pure, aucune écriture. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ],
     [
      120,
      419,
-     "Suite de la table : Bericht (archiviert, status, anlage, gelesen), aufgabe_* (angelegt, blockiert, erinnert, erinnerung_zurueckgenommen, status…), Ausgangsdokument/LN-Postfach, Dokumentregister, AZK, Baustelle (benannt/umbenannt…), Bestätigung, Dispo, Dokument, Nichtkonformität, Dossier. Pure. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Suite de la table : Bericht (archiviert, status, anlage, gelesen), aufgabe_* (angelegt, blockiert, erinnert, erinnerung_zurueckgenommen, status…), Ausgangsdokument/LN-Postfach, Dokumentregister, AZK, Baustelle (benannt/umbenannt…), Bestätigung, Dispo, Dokument, Nichtkonformität, Dossier. Pure. · Lignes réancrées le 23.12 (diff depuis 367ea6fcb8e) ; le contenu du changement n'est pas relu ici."
     ],
     [
      420,
@@ -302,27 +302,32 @@
     [
      520,
      819,
-     "Suite : Entscheidung (vertagt, abgelehnt, geschlossen…), eintrag_richtiggestellt, Fahrzeug, Kette, Kosten, LN, Lohn (libellés seulement), Notification, Plan, Rechnung, Schicht, Tankbeleg, Urlaub. Pure. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Suite : Entscheidung (vertagt, abgelehnt, geschlossen…), eintrag_richtiggestellt, Fahrzeug, Kette, Kosten, LN, Lohn (libellés seulement), Notification, Plan, Rechnung, Schicht, Tankbeleg, Urlaub. Pure. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
     ],
     [
      820,
      919,
-     "Suite : Entscheidung (vertagt, abgelehnt, geschlossen…), eintrag_richtiggestellt, Fahrzeug, Kette, Kosten, LN, Lohn (libellés seulement), Notification, Plan, Rechnung, Schicht, Tankbeleg, Urlaub. Pure. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Suite : Entscheidung (vertagt, abgelehnt, geschlossen…), eintrag_richtiggestellt, Fahrzeug, Kette, Kosten, LN, Lohn (libellés seulement), Notification, Plan, Rechnung, Schicht, Tankbeleg, Urlaub. Pure. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ],
     [
      920,
      1219,
-     "Suite : Vertrag, Vorschlag, Woche, Zahlung, Ziel (gemeldet/unzureichend), aufgabe_unzureichend, zugriff_verweigert, codes de retour (ronde 6/7), formes historiques à espace et leurs formes soulignées, verlauf_archiv_grenze_ueberschritten, Unterkunft-Entscheidung. Pure. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Suite : Vertrag, Vorschlag, Woche, Zahlung, Ziel (gemeldet/unzureichend), aufgabe_unzureichend, zugriff_verweigert, codes de retour (ronde 6/7), formes historiques à espace et leurs formes soulignées, verlauf_archiv_grenze_ueberschritten, Unterkunft-Entscheidung. Pure. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1220,
      1519,
-     "Fin de table (ronde ABC, Material, Zeitbefund, Wochenplan, zwilling_*), AKTION_HISTORISCH (codes morts lus), AKTION_PRAEFIX (familles dynamiques), aktionRepli et aktionLabel (table → préfixe le plus long → repli, ne lève jamais). Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Fin de table (ronde ABC, Material, Zeitbefund, Wochenplan, zwilling_*), AKTION_HISTORISCH (codes morts lus), AKTION_PRAEFIX (familles dynamiques), aktionRepli et aktionLabel (table → préfixe le plus long → repli, ne lève jamais). Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1520,
-     1524,
-     "Fin de table (ronde ABC, Material, Zeitbefund, Wochenplan, zwilling_*), AKTION_HISTORISCH (codes morts lus), AKTION_PRAEFIX (familles dynamiques), aktionRepli et aktionLabel (table → préfixe le plus long → repli, ne lève jamais). Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     1527,
+     "Fin de table (ronde ABC, Material, Zeitbefund, Wochenplan, zwilling_*), AKTION_HISTORISCH (codes morts lus), AKTION_PRAEFIX (familles dynamiques), aktionRepli et aktionLabel (table → préfixe le plus long → repli, ne lève jamais). Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
+    ],
+    [
+     1528,
+     1532,
+     "Fin de table (ronde ABC, Material, Zeitbefund, Wochenplan, zwilling_*), AKTION_HISTORISCH (codes morts lus), AKTION_PRAEFIX (familles dynamiques), aktionRepli et aktionLabel (table → préfixe le plus long → repli, ne lève jamais). Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -362,22 +367,22 @@
     [
      1,
      234,
-     "Imports et aides d'affichage : dLabel/dIc, aktionLabel, tagName, personText (ne tombe jamais), gedeckteSchichtenText, betroffenText, squelette. Doc de nurDomaenen (journal borné aux domaines, sans correction). Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Imports et aides d'affichage : dLabel/dIc, aktionLabel, tagName, personText (ne tombe jamais), gedeckteSchichtenText, betroffenText, squelette. Doc de nurDomaenen (journal borné aux domaines, sans correction). Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici."
     ],
     [
      235,
      343,
-     "État de l'écran, lecture bornée (verlaufListe/verlaufArchiv/archivStandNur/verlaufListeGezielt l.267), masque gehaltMaskieren ; correction : darfKorrigieren (!erlaubt, richtigstellenErlaubt sous clé) l.322, korrigieren → verlaufRepository.richtigstellen (l.328) avec garde ref anti double clic, relecture de la période."
+     "État de l'écran, lecture bornée (verlaufListe/verlaufArchiv/archivStandNur/verlaufListeGezielt l.267), masque gehaltMaskieren ; correction : darfKorrigieren (!erlaubt, richtigstellenErlaubt sous clé) l.322, korrigieren → verlaufRepository.richtigstellen (l.328) avec garde ref anti double clic, relecture de la période. · Lignes réancrées le 23.12 (diff depuis 9b2b70eddf5) ; le contenu du changement n'est pas relu ici."
     ],
     [
      344,
      409,
-     "Filtres (bereichsAuswahl, verlaufSuchen, bereichFiltern), tuile heute, groupes par jour ; csvExport : verlaufCsvText + downloadText (téléchargement local, aucune écriture de magasin). · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Filtres (bereichsAuswahl, verlaufSuchen, bereichFiltern), tuile heute, groupes par jour ; csvExport : verlaufCsvText + downloadText (téléchargement local, aucune écriture de magasin). · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici."
     ],
     [
      410,
      670,
-     "Rendu : VerlaufZwillingPanel (clé zwilling:modul_verhalten_1213), tuiles 500+, filtres Bereich/Wer/Zeitraum/KwWahl/MonatFeld/Suche, bouton Archiv, lignes (QUI, Bezug, avant→après, motif, betroffen, Konsequenzen, korrigiertDurch) ; champs « Was war falsch? » / « Was ist richtig? » et bouton « Korrektur eintragen » (l.639). · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Rendu : VerlaufZwillingPanel (clé zwilling:modul_verhalten_1213), tuiles 500+, filtres Bereich/Wer/Zeitraum/KwWahl/MonatFeld/Suche, bouton Archiv, lignes (QUI, Bezug, avant→après, motif, betroffen, Konsequenzen, korrigiertDurch) ; champs « Was war falsch? » / « Was ist richtig? » et bouton « Korrektur eintragen » (l.639). · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 9b2b70eddf5) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -457,7 +462,7 @@
     [
      1,
      82,
-     "istNurMail, werName (nom tiré d'une adresse seule), werMail (adresse en petit). Pure, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "istNurMail, werName (nom tiré d'une adresse seule), werMail (adresse en petit). Pure, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

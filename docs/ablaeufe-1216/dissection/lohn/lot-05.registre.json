@@ -6,12 +6,12 @@
     [
      1,
      56,
-     "Importe, Schalter lohn:pruef_vertrag_volumen (Z.10, AUS-Lesung über backendFlag), vorschussAbzuegeVon (Rückwärtslesung alter Vorschüsse ohne abzuege-Array), ABWESEND_KATEGORIEN krank/urlaub aus dem Funktionskatalog, LOHN_PRUEF_REGELN_STANDARD (Zuschlag 40 %, AZK 20 h, 14 h/Tag) – reine Logik, schreibt nichts. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Importe, Schalter lohn:pruef_vertrag_volumen (Z.10, AUS-Lesung über backendFlag), vorschussAbzuegeVon (Rückwärtslesung alter Vorschüsse ohne abzuege-Array), ABWESEND_KATEGORIEN krank/urlaub aus dem Funktionskatalog, LOHN_PRUEF_REGELN_STANDARD (Zuschlag 40 %, AZK 20 h, 14 h/Tag) – reine Logik, schreibt nichts. · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici."
     ],
     [
      57,
      186,
-     "lohnZeilenAus: reiner Adapter vom Lohnergebnis zur §8.2-Zeile; filtert Vorschüsse nach Name/maId und (unter lohn:pruef_vorschuss_faellig) nach Fälligkeit (Z.83), Kraftstoffabzüge null=ungelesen (Z.95-98), Schichten mit Berliner Tag, durchgefuehrt/bestaetigt, abwesendTage aus katTage (Z.151-155), vertragStunden unter Schalter (Z.159), vorschussOffen über vorschussRest (Z.167), vertragFehlt; schreibt nichts, kein Ereignis, Lesestufe 1. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "lohnZeilenAus: reiner Adapter vom Lohnergebnis zur §8.2-Zeile; filtert Vorschüsse nach Name/maId und (unter lohn:pruef_vorschuss_faellig) nach Fälligkeit (Z.83), Kraftstoffabzüge null=ungelesen (Z.95-98), Schichten mit Berliner Tag, durchgefuehrt/bestaetigt, abwesendTage aus katTage (Z.151-155), vertragStunden unter Schalter (Z.159), vorschussOffen über vorschussRest (Z.167), vertragFehlt; schreibt nichts, kein Ereignis, Lesestufe 1. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ],
     [
      187,
@@ -26,7 +26,7 @@
     [
      331,
      407,
-     "Regeln ④ abwesend mit Stunden, ⑤ Zuschlag ungewöhnlich, ⑥ AZK-Abweichung, ⑦ Vorschuss offen (hoch → blockiert Abschluss), ⑧ Kraftstoff-Abzug offen, Vertragsart fehlt, ⑨ Vertrag überschritten, ⑩ Zulage falsch, plus abgelehnt_mit_istzeit (Z.403); Sortierung nach Schwere. Reines Erkennen, kein Signal, keine Glocke. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Regeln ④ abwesend mit Stunden, ⑤ Zuschlag ungewöhnlich, ⑥ AZK-Abweichung, ⑦ Vorschuss offen (hoch → blockiert Abschluss), ⑧ Kraftstoff-Abzug offen, Vertragsart fehlt, ⑨ Vertrag überschritten, ⑩ Zulage falsch, plus abgelehnt_mit_istzeit (Z.403); Sortierung nach Schwere. Reines Erkennen, kein Signal, keine Glocke. · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici."
     ],
     [
      408,
@@ -66,7 +66,7 @@
     [
      1,
      44,
-     "LOHN_STANDARD [master,chefin,lohn]; lohnSchreibRollen liest SCHREIB_BEREICHE, sonst Überschreibung aus schreibRechte, sonst Hausliste (Z.30-38); darfLohn – Rechtsquelle aller Lohn-Schreibgesten (Profil lohn/chefin/master). · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "LOHN_STANDARD [master,chefin,lohn]; lohnSchreibRollen liest SCHREIB_BEREICHE, sonst Überschreibung aus schreibRechte, sonst Hausliste (Z.30-38); darfLohn – Rechtsquelle aller Lohn-Schreibgesten (Profil lohn/chefin/master). · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ],
     [
      45,
@@ -166,21 +166,21 @@
    ]
   },
   "src/modules/lohn/sonderfall.js": {
-   "lignes": 145,
+   "lignes": 146,
    "tranches": [
     [
      1,
-     64,
-     "Kopf Sonderfall des 8-h-Mindestbodens, Magazin state:lohnsonderfall, Fehlertexte, karteLesen setzt setLohnSonderfaelle im Lohnmotor, lokale Kopie von monatZu über abschlussRepository.istGeschlossen (Z.57-63)."
-    ],
-    [
      65,
-     110,
-     "setzen: Name+Tag Pflicht, Grund Pflicht, Monat-zu-Sperre, Schlüssel über lohnSonderfallNameSchreiben (Schalter lohn:gruppe_maid_1122), schreibt state:lohnsonderfall (Z.83), Verlauf lohn_sonderfall_gesetzt, Glocke ma:<id> nur wenn maId mitgegeben (Z.99) – App-Eingabe Profil lohn."
+     "Kopf Sonderfall des 8-h-Mindestbodens, Magazin state:lohnsonderfall, Fehlertexte, karteLesen setzt setLohnSonderfaelle im Lohnmotor, lokale Kopie von monatZu über abschlussRepository.istGeschlossen (Z.57-63). · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
     ],
     [
+     66,
      111,
-     145,
+     "setzen: Name+Tag Pflicht, Grund Pflicht, Monat-zu-Sperre, Schlüssel über lohnSonderfallNameSchreiben (Schalter lohn:gruppe_maid_1122), schreibt state:lohnsonderfall (Z.83), Verlauf lohn_sonderfall_gesetzt, Glocke ma:<id> nur wenn maId mitgegeben (Z.99) – App-Eingabe Profil lohn. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
+    ],
+    [
+     112,
+     146,
      "aufheben: Pflichtgrund, Monat zu, löscht Schlüssel (Z.126-127), Verlauf lohn_sonderfall_aufgehoben, aber KEINE Glocke an den Mitarbeiter (Asymmetrie zu setzen); sonderfallRepository mit torWache('lohn')."
     ]
    ]
@@ -421,7 +421,7 @@
     [
      1,
      2,
-     "Stundenkonto-Soll nach Vertrag: Schalter lohn:wochenstunden_vertrag_am (L18, AUS), wochenstundenEintraege aus sd.vertragsWochenstunden, vertragsWochenstunden (eigen → Vertragsart ×12/52 → Standard 40 h mit fehlt) – reine Lesung, Regler ist die Lohnbuchhaltungs-Einstellung je Mitarbeiter. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "Stundenkonto-Soll nach Vertrag: Schalter lohn:wochenstunden_vertrag_am (L18, AUS), wochenstundenEintraege aus sd.vertragsWochenstunden, vertragsWochenstunden (eigen → Vertragsart ×12/52 → Standard 40 h mit fehlt) – reine Lesung, Regler ist die Lohnbuchhaltungs-Einstellung je Mitarbeiter. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ],
     [
      3,
@@ -491,7 +491,7 @@
     [
      1,
      30,
-     "lohnPforte: dieselbe Zähl-Pforte wie die Paie (zaehltMit mit nurBestaetigt, bisTag entfernt) für buildGeld; useLohnPforte liefert null solange Konfig/Bestätigungen nicht gelesen sind – nie eine Null-Euro-Pforte, die in state:lohnkosten abgelegt werden könnte. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "lohnPforte: dieselbe Zähl-Pforte wie die Paie (zaehltMit mit nurBestaetigt, bisTag entfernt) für buildGeld; useLohnPforte liefert null solange Konfig/Bestätigungen nicht gelesen sind – nie eine Null-Euro-Pforte, die in state:lohnkosten abgelegt werden könnte. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ],
     [
      31,
@@ -511,46 +511,46 @@
    ]
   },
   "src/modules/statistik/lohnkosten.js": {
-   "lignes": 583,
+   "lignes": 586,
    "tranches": [
     [
      1,
-     93,
-     "Kopf Transport der Lohnkosten je Baustelle ohne Namen/Sätze; Schlüssel state:lohnkosten (fällt unter lohn.select), normLohnkosten verwirft alles außer Cent-Summen und _ts. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     95,
+     "Kopf Transport der Lohnkosten je Baustelle ohne Namen/Sätze; Schlüssel state:lohnkosten (fällt unter lohn.select), normLohnkosten verwirft alles außer Cent-Summen und _ts. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 9b2b70eddf5) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     94,
-     167,
-     "A17-Seaux #ohneBaustelle: (bezahlte Abwesenheit, Mindestlohn-Aufstockung) werden mittransportiert; seaueVon, istSeau, agregatVon (Baustelle → Cent, Seaux ohne Null), gleich (ohne _ts) – reine Funktionen."
+     96,
+     173,
+     "A17-Seaux #ohneBaustelle: (bezahlte Abwesenheit, Mindestlohn-Aufstockung) werden mittransportiert; seaueVon, istSeau, agregatVon (Baustelle → Cent, Seaux ohne Null), gleich (ohne _ts) – reine Funktionen. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 9b2b70eddf5) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     168,
-     206,
-     "hinterlegen: wartet nachLadefenster (erster Geste), schreibt state:lohnkosten nur bei Änderung mit ohneGeste (Z.185), Verlauf statistik/lohnkosten_hinterlegt ohne Beträge; lohnkostenRepository mit torWache('lohnkosten_ablage') still (Recht schreiben.lohnkosten_ablage: master/chefin/lohn) – Ereignis Bildschirm-Öffnung, kein Mensch-Geste."
+     174,
+     212,
+     "hinterlegen: wartet nachLadefenster (erster Geste), schreibt state:lohnkosten nur bei Änderung mit ohneGeste (Z.185), Verlauf statistik/lohnkosten_hinterlegt ohne Beträge; lohnkostenRepository mit torWache('lohnkosten_ablage') still (Recht schreiben.lohnkosten_ablage: master/chefin/lohn) – Ereignis Bildschirm-Öffnung, kein Mensch-Geste. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 9b2b70eddf5) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     207,
-     274,
+     213,
+     280,
      "lohnkostenAblegen: höchstens ein Versuch je Periode/Hash, Im-Flug-Dedupe, im Team-Modus Warten auf Rechte (20 s), abgelehnter Dépôt in sessionStorage gesperrt bis Stand-/Rechtewechsel; liefert {geschrieben, fehler} statt zu werfen – automatische Schreibung Stufe 4 hart verdrahtet."
     ],
     [
-     275,
-     364,
+     281,
+     370,
      "mitLohnkosten: setzt bei Lesern ohne Sätze die abgelegte Summe ein, rechnet Kosten/Gewinn/Marge/Defizit/erloesFehlt/Kleine-Gruppe neu, markiert fehlende Zeilen unter statistik:teil_ablage_ehrlich_1122, Seaux nur in die Firmensumme – reine Rechnung."
     ],
     [
-     365,
-     425,
-     "ST-12 Schalter statistik:lohnkosten_server (nur Team-Modus): serverMonate, serverZeilenAgregat, lohnkostenLaden ruft RPC lohnkosten_je_baustelle je Monat und ersetzt die Ablage; Serverfehler werden geworfen – Lesung. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     371,
+     431,
+     "ST-12 Schalter statistik:lohnkosten_server (nur Team-Modus): serverMonate, serverZeilenAgregat, lohnkostenLaden ruft RPC lohnkosten_je_baustelle je Monat und ersetzt die Ablage; Serverfehler werden geworfen – Lesung. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     426,
-     542,
+     432,
+     548,
      "T41/A4 Schalter abschluss:lohnkosten_beim_abschluss (AUS): lohnkostenBeimAbschluss legt bei Monatsabschluss Monat und Jahr über lohnkostenAblegen ab (Z.472-486), abschlussPerioden, kategorienSpanne, abschlussAgregat (kein Teil-Aggregat), abschlussRechnerFuer berechnet Rentabilität mit buildGeld und lohnPforte – Folgeablauf des Monatsabschlusses, Profil lohn."
     ],
     [
-     543,
-     583,
+     549,
+     586,
      "G15 Teil-Ablage ehrlich: Schalter statistik:teil_ablage_ehrlich_1122, lohnkostenFehlenAusSumme nimmt Zeilen ohne Lohnkosten aus Gewinn/Marge-Summen (idempotent) – reine Anzeige-Korrektur."
     ]
    ]

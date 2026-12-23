@@ -4685,7 +4685,7 @@
     "src/modules/material/components/MaterialMaBereich.jsx:377",
     "src/modules/material/components/MaterialMaBereich.jsx:413"
    ],
-   "zweifel": "Trois boutons : « Alles annehmen » (src/modules/material/components/MaterialMaBereich.jsx:342-349), « Teilannahme bestätigen » (src/modules/material/components/MaterialMaBereich.jsx:352-390), « Ablehnen » (src/modules/material/components/MaterialMaBereich.jsx:391-423). Autre écran MA : src/modules/maB3/MaterialMa.jsx:421 (MaterialBlattUebergabe). La RPC ne part qu'en mode équipe hors démo et si uebergabeTuerAn (src/modules/material/repository.js:1382).",
+   "zweifel": "Trois boutons : « Alles annehmen » (src/modules/material/components/MaterialMaBereich.jsx:342-349), « Teilannahme bestätigen » (src/modules/material/components/MaterialMaBereich.jsx:352-390), « Ablehnen » (src/modules/material/components/MaterialMaBereich.jsx:391-423). Autre écran MA : src/modules/maB3/MaterialMa.jsx:425 (MaterialBlattUebergabe). La RPC ne part qu'en mode équipe hors démo et si uebergabeTuerAn (src/modules/material/repository.js:1382).",
    "modul": "material",
    "definition_note": "src/modules/material/repository.js:2925 (corps src/modules/material/repository.js:1256)",
    "quelle": "materialRepository.uebergabeBestaetigen"
@@ -11714,7 +11714,7 @@
      "an": [
       "ma (Fahrer)"
      ],
-     "fundstelle": "src/modules/fahrgemeinschaft/handfahrtGlocken1121.js:44-47 (appel src/modules/fahrgemeinschaft/repository.js:149, clé fahrgemeinschaft:handfahrten_glocken_1121 AUS par défaut)"
+     "fundstelle": "src/modules/fahrgemeinschaft/handfahrtGlocken1121.js:45-47 (appel src/modules/fahrgemeinschaft/repository.js:149, clé fahrgemeinschaft:handfahrten_glocken_1121 AUS par défaut)"
     }
    ],
    "fundstellen": [
@@ -11767,7 +11767,7 @@
      "an": [
       "ma (équipage)"
      ],
-     "fundstelle": "src/modules/fahrgemeinschaft/handfahrtGlocken1121.js:49-58 (appel src/modules/fahrgemeinschaft/repository.js:226, clé AUS)"
+     "fundstelle": "src/modules/fahrgemeinschaft/handfahrtGlocken1121.js:50-58 (appel src/modules/fahrgemeinschaft/repository.js:226, clé AUS)"
     },
     {
      "art": "zurueckziehen",
@@ -11775,7 +11775,7 @@
      "an": [
       "dispo:fahrgemeinschaft"
      ],
-     "fundstelle": "src/modules/fahrgemeinschaft/handfahrtGlocken1121.js:37-42"
+     "fundstelle": "src/modules/fahrgemeinschaft/handfahrtGlocken1121.js:38-42"
     }
    ],
    "fundstellen": [
@@ -11834,7 +11834,7 @@
      "an": [
       "ma (équipage)"
      ],
-     "fundstelle": "src/modules/fahrgemeinschaft/handfahrtGlocken1121.js:60-64 (appel src/modules/fahrgemeinschaft/repository.js:275, clé AUS)"
+     "fundstelle": "src/modules/fahrgemeinschaft/handfahrtGlocken1121.js:61-64 (appel src/modules/fahrgemeinschaft/repository.js:275, clé AUS)"
     },
     {
      "art": "zurueckziehen",
@@ -11842,7 +11842,7 @@
      "an": [
       "dispo:fahrgemeinschaft"
      ],
-     "fundstelle": "src/modules/fahrgemeinschaft/handfahrtGlocken1121.js:63"
+     "fundstelle": "src/modules/fahrgemeinschaft/handfahrtGlocken1121.js:64"
     }
    ],
    "fundstellen": [
@@ -12002,7 +12002,7 @@
      "an": [
       "ma (équipage)"
      ],
-     "fundstelle": "src/modules/fahrgemeinschaft/handfahrtGlocken1121.js:66-70 (appel src/modules/fahrgemeinschaft/repository.js:379, clé AUS)"
+     "fundstelle": "src/modules/fahrgemeinschaft/handfahrtGlocken1121.js:67-70 (appel src/modules/fahrgemeinschaft/repository.js:379, clé AUS)"
     }
    ],
    "fundstellen": [
@@ -12069,12 +12069,12 @@
    ],
    "ecran": {
     "datei": "src/modules/durchfuehrung/repository.js:438",
-    "komponente": "durchfuehrungRepository.setzen → fahrerAusfall (src/modules/durchfuehrung/repository.js:99-104) → fahrerAusgefallen (src/modules/fahrgemeinschaft/repository.js:1508)",
+    "komponente": "durchfuehrungRepository.setzen → fahrerAusfall (src/modules/durchfuehrung/repository.js:99-104) → fahrerAusgefallen (src/modules/fahrgemeinschaft/repository.js:1507)",
     "knopf_de": null
    },
    "ausloeser": "geste:durchfuehrung.setzen",
    "folgende": [
-    "fahrgemeinschaft.fahrgemeinschaften.fahrerAusgefallen (src/modules/fahrgemeinschaft/repository.js:1509, même appel)",
+    "fahrgemeinschaft.fahrgemeinschaften.fahrerAusgefallen (src/modules/fahrgemeinschaft/repository.js:1508, même appel)",
     "fahrgemeinschaft.fahrgemeinschaft.aendern (la cloche demande « bitte neuen Fahrer setzen », handfahrtGlocken1121.js:77)"
    ],
    "profil": "einsatzleiter",
@@ -12096,7 +12096,7 @@
      "an": [
       "dispo:fahrgemeinschaft"
      ],
-     "fundstelle": "src/modules/fahrgemeinschaft/handfahrtGlocken1121.js:72-78 (appel src/modules/fahrgemeinschaft/repository.js:477, clé AUS)"
+     "fundstelle": "src/modules/fahrgemeinschaft/handfahrtGlocken1121.js:73-78 (appel src/modules/fahrgemeinschaft/repository.js:477, clé AUS)"
     }
    ],
    "fundstellen": [
@@ -12121,12 +12121,12 @@
    ],
    "ecran": {
     "datei": "src/modules/durchfuehrung/repository.js:499",
-    "komponente": "durchfuehrungRepository.setzen / alleDurchgefuehrt (l.617) → fahrerWiederDa (l.105-110) → fahrerZurueck (src/modules/fahrgemeinschaft/repository.js:1513)",
+    "komponente": "durchfuehrungRepository.setzen / alleDurchgefuehrt (l.617) → fahrerWiederDa (l.105-110) → fahrerZurueck (src/modules/fahrgemeinschaft/repository.js:1512)",
     "knopf_de": null
    },
    "ausloeser": "geste:durchfuehrung.setzen",
    "folgende": [
-    "fahrgemeinschaft.fahrgemeinschaften.fahrerZurueck (src/modules/fahrgemeinschaft/repository.js:1514)"
+    "fahrgemeinschaft.fahrgemeinschaften.fahrerZurueck (src/modules/fahrgemeinschaft/repository.js:1513)"
    ],
    "profil": "einsatzleiter",
    "recht": "torWache('fahrgemeinschaft') src/modules/fahrgemeinschaft/repository.js:519 + roles.js:1311 ; appelant roles.js:1106",
@@ -12147,7 +12147,7 @@
      "an": [
       "dispo:fahrgemeinschaft"
      ],
-     "fundstelle": "src/modules/fahrgemeinschaft/handfahrtGlocken1121.js:80-83 (appel src/modules/fahrgemeinschaft/repository.js:510)"
+     "fundstelle": "src/modules/fahrgemeinschaft/handfahrtGlocken1121.js:81-83 (appel src/modules/fahrgemeinschaft/repository.js:510)"
     }
    ],
    "fundstellen": [
@@ -12208,7 +12208,7 @@
       "dispo:fahrgemeinschaft",
       "dispo:einsatzleiter"
      ],
-     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:731-739 (FG_VORSCHLAG_EMPFAENGER src/modules/fahrgemeinschaft/repository.js:1570)"
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:731-739 (FG_VORSCHLAG_EMPFAENGER src/modules/fahrgemeinschaft/repository.js:1569)"
     },
     {
      "art": "glocke",
@@ -12242,7 +12242,7 @@
    ],
    "ecran": {
     "datei": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:176",
-    "komponente": "FgVorschlaege (cascade de bestaetigen src/modules/fahrgemeinschaft/repository.js:834 / ablehnen src/modules/fahrgemeinschaft/repository.js:858 / rejeuErledigt src/modules/fahrgemeinschaft/repository.js:1665)",
+    "komponente": "FgVorschlaege (cascade de bestaetigen src/modules/fahrgemeinschaft/repository.js:834 / ablehnen src/modules/fahrgemeinschaft/repository.js:858 / rejeuErledigt src/modules/fahrgemeinschaft/repository.js:1664)",
     "knopf_de": null
    },
    "ausloeser": "geste:fahrgemeinschaft.bestaetigen",
@@ -12269,7 +12269,7 @@
       "dispo:fahrgemeinschaft",
       "dispo:einsatzleiter"
      ],
-     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:754 (FG_VORSCHLAG_EMPFAENGER src/modules/fahrgemeinschaft/repository.js:1570)"
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:754 (FG_VORSCHLAG_EMPFAENGER src/modules/fahrgemeinschaft/repository.js:1569)"
     }
    ],
    "fundstellen": [
@@ -12315,7 +12315,7 @@
     "fahrgemeinschaft.bestaetigungAufheben (FgVorschlaege.jsx:495)"
    ],
    "profil": "fahrgemeinschaft",
-   "recht": "src/lib/befehle.metier.js:102 (rechte.fehler('fahrgemeinschaft', drole)) ; roles.js:1311 ; torWache('fahrgemeinschaft') src/modules/fahrgemeinschaft/repository.js:1494 (src/lib/torwache.js:61-86) ; registerRechtPruefen src/modules/fahrgemeinschaft/repository.js:108 (clé fahrgemeinschaft_register_recht) ; serveur : state:fahrgemeinschaften n'a pas de ligne dans la matrice (trou nommé supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:104), seule la règle MA supabase/migrations/20261027035900_w4_rls_schreiben_eigene_eintraege.sql:1110 la juge",
+   "recht": "src/lib/befehle.metier.js:102 (rechte.fehler('fahrgemeinschaft', drole)) ; roles.js:1311 ; torWache('fahrgemeinschaft') src/modules/fahrgemeinschaft/repository.js:1493 (src/lib/torwache.js:61-86) ; registerRechtPruefen src/modules/fahrgemeinschaft/repository.js:108 (clé fahrgemeinschaft_register_recht) ; serveur : state:fahrgemeinschaften n'a pas de ligne dans la matrice (trou nommé supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:104), seule la règle MA supabase/migrations/20261027035900_w4_rls_schreiben_eigene_eintraege.sql:1110 la juge",
    "peutAussi": [
     "master",
     "chefin",
@@ -12347,18 +12347,18 @@
       "dispo:einsatzleiter",
       "dispo:fuhrpark (si véhicule de la flotte)"
      ],
-     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:838 (meldeTeilnehmer src/modules/fahrgemeinschaft/repository.js:633-654, FG_BESTAETIGUNG_EMPFAENGER src/modules/fahrgemeinschaft/repository.js:1569)"
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:838 (meldeTeilnehmer src/modules/fahrgemeinschaft/repository.js:633-654, FG_BESTAETIGUNG_EMPFAENGER src/modules/fahrgemeinschaft/repository.js:1568)"
     }
    ],
    "fundstellen": [
     "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:176",
     "src/modules/fahrgemeinschaft/repository.js:828",
     "src/modules/fahrgemeinschaft/repository.js:829",
-    "src/modules/fahrgemeinschaft/repository.js:1665",
+    "src/modules/fahrgemeinschaft/repository.js:1664",
     "src/modules/fahrgemeinschaft/repository.js:597",
     "src/modules/fahrgemeinschaft/repository.js:607"
    ],
-   "zweifel": "Ce n'est PAS le Mitarbeiter qui « bestätigt » : c'est la Dispo (bouton dans FgVorschlaege, befehle.metier.js:102). Le MA confirme seulement sa venue (empfangBestaetigen). Rejeu : rejeuErledigt src/modules/fahrgemeinschaft/repository.js:1665 (entfernen + Verlauf « erneut_abgelehnt »).",
+   "zweifel": "Ce n'est PAS le Mitarbeiter qui « bestätigt » : c'est la Dispo (bouton dans FgVorschlaege, befehle.metier.js:102). Le MA confirme seulement sa venue (empfangBestaetigen). Rejeu : rejeuErledigt src/modules/fahrgemeinschaft/repository.js:1664 (entfernen + Verlauf « erneut_abgelehnt »).",
    "modul": "fahrgemeinschaft",
    "quelle": "fahrgemeinschaftenRepository.bestaetigen"
   },
@@ -12395,7 +12395,7 @@
     "fahrgemeinschaft.speichern (la cloche dit « neue Analyse möglich », src/modules/fahrgemeinschaft/repository.js:867)"
    ],
    "profil": "fahrgemeinschaft",
-   "recht": "src/lib/befehle.metier.js:363 ; roles.js:1311 ; torWache('fahrgemeinschaft') src/modules/fahrgemeinschaft/repository.js:1494 (src/lib/torwache.js:61-86) ; registerRechtPruefen src/modules/fahrgemeinschaft/repository.js:108 (clé fahrgemeinschaft_register_recht) ; serveur : state:fahrgemeinschaften n'a pas de ligne dans la matrice (trou nommé supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:104), seule la règle MA supabase/migrations/20261027035900_w4_rls_schreiben_eigene_eintraege.sql:1110 la juge",
+   "recht": "src/lib/befehle.metier.js:363 ; roles.js:1311 ; torWache('fahrgemeinschaft') src/modules/fahrgemeinschaft/repository.js:1493 (src/lib/torwache.js:61-86) ; registerRechtPruefen src/modules/fahrgemeinschaft/repository.js:108 (clé fahrgemeinschaft_register_recht) ; serveur : state:fahrgemeinschaften n'a pas de ligne dans la matrice (trou nommé supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:104), seule la règle MA supabase/migrations/20261027035900_w4_rls_schreiben_eigene_eintraege.sql:1110 la juge",
    "peutAussi": [
     "master",
     "chefin",
@@ -12416,14 +12416,14 @@
       "dispo:fahrgemeinschaft",
       "dispo:einsatzleiter"
      ],
-     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:863-868 (FG_ABLEHNUNG_EMPFAENGER src/modules/fahrgemeinschaft/repository.js:1576)"
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:863-868 (FG_ABLEHNUNG_EMPFAENGER src/modules/fahrgemeinschaft/repository.js:1575)"
     }
    ],
    "fundstellen": [
     "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:191",
     "src/modules/fahrgemeinschaft/repository.js:855",
     "src/modules/fahrgemeinschaft/repository.js:856",
-    "src/modules/fahrgemeinschaft/repository.js:1665",
+    "src/modules/fahrgemeinschaft/repository.js:1664",
     "src/modules/fahrgemeinschaft/repository.js:597"
    ],
    "zweifel": "L'AST ne voyait pas l'appel via befehle.metier depuis l'écran ; il est à FgVorschlaege.jsx:191. Même remarque que bestaetigen : geste de la Dispo, pas du MA.",
@@ -12449,7 +12449,7 @@
    "ausloeser": "klick",
    "folgende": [],
    "profil": "fahrgemeinschaft",
-   "recht": "roles.js:1311 ; torWache('fahrgemeinschaft') src/modules/fahrgemeinschaft/repository.js:1494 (src/lib/torwache.js:61-86) ; registerRechtPruefen src/modules/fahrgemeinschaft/repository.js:108 (clé fahrgemeinschaft_register_recht) ; serveur : state:fahrgemeinschaften n'a pas de ligne dans la matrice (trou nommé supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:104), seule la règle MA supabase/migrations/20261027035900_w4_rls_schreiben_eigene_eintraege.sql:1110 la juge",
+   "recht": "roles.js:1311 ; torWache('fahrgemeinschaft') src/modules/fahrgemeinschaft/repository.js:1493 (src/lib/torwache.js:61-86) ; registerRechtPruefen src/modules/fahrgemeinschaft/repository.js:108 (clé fahrgemeinschaft_register_recht) ; serveur : state:fahrgemeinschaften n'a pas de ligne dans la matrice (trou nommé supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:104), seule la règle MA supabase/migrations/20261027035900_w4_rls_schreiben_eigene_eintraege.sql:1110 la juge",
    "peutAussi": [
     "master",
     "chefin",
@@ -12506,7 +12506,7 @@
     "fahrgemeinschaft.fahrerWechseln (FgVorschlaege.jsx:515)"
    ],
    "profil": "fahrgemeinschaft",
-   "recht": "roles.js:1311 ; torWache('fahrgemeinschaft') src/modules/fahrgemeinschaft/repository.js:1494 (src/lib/torwache.js:61-86) ; registerRechtPruefen src/modules/fahrgemeinschaft/repository.js:108 (clé fahrgemeinschaft_register_recht) ; serveur : state:fahrgemeinschaften n'a pas de ligne dans la matrice (trou nommé supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:104), seule la règle MA supabase/migrations/20261027035900_w4_rls_schreiben_eigene_eintraege.sql:1110 la juge",
+   "recht": "roles.js:1311 ; torWache('fahrgemeinschaft') src/modules/fahrgemeinschaft/repository.js:1493 (src/lib/torwache.js:61-86) ; registerRechtPruefen src/modules/fahrgemeinschaft/repository.js:108 (clé fahrgemeinschaft_register_recht) ; serveur : state:fahrgemeinschaften n'a pas de ligne dans la matrice (trou nommé supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:104), seule la règle MA supabase/migrations/20261027035900_w4_rls_schreiben_eigene_eintraege.sql:1110 la juge",
    "peutAussi": [
     "master",
     "chefin",
@@ -12561,7 +12561,7 @@
     "fahrgemeinschaft.empfangBestaetigen (les participants sont prévenus « doch bestätigt », src/modules/fahrgemeinschaft/repository.js:982)"
    ],
    "profil": "fahrgemeinschaft",
-   "recht": "roles.js:1311 ; torWache('fahrgemeinschaft') src/modules/fahrgemeinschaft/repository.js:1494 (src/lib/torwache.js:61-86) ; registerRechtPruefen src/modules/fahrgemeinschaft/repository.js:108 (clé fahrgemeinschaft_register_recht) ; serveur : state:fahrgemeinschaften n'a pas de ligne dans la matrice (trou nommé supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:104), seule la règle MA supabase/migrations/20261027035900_w4_rls_schreiben_eigene_eintraege.sql:1110 la juge",
+   "recht": "roles.js:1311 ; torWache('fahrgemeinschaft') src/modules/fahrgemeinschaft/repository.js:1493 (src/lib/torwache.js:61-86) ; registerRechtPruefen src/modules/fahrgemeinschaft/repository.js:108 (clé fahrgemeinschaft_register_recht) ; serveur : state:fahrgemeinschaften n'a pas de ligne dans la matrice (trou nommé supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:104), seule la règle MA supabase/migrations/20261027035900_w4_rls_schreiben_eigene_eintraege.sql:1110 la juge",
    "peutAussi": [
     "master",
     "chefin",
@@ -12624,7 +12624,7 @@
    "ausloeser": "klick",
    "folgende": [],
    "profil": "fahrgemeinschaft",
-   "recht": "roles.js:1311 ; torWache('fahrgemeinschaft') src/modules/fahrgemeinschaft/repository.js:1494 (src/lib/torwache.js:61-86) ; registerRechtPruefen src/modules/fahrgemeinschaft/repository.js:108 (clé fahrgemeinschaft_register_recht) ; serveur : state:fahrgemeinschaften n'a pas de ligne dans la matrice (trou nommé supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:104), seule la règle MA supabase/migrations/20261027035900_w4_rls_schreiben_eigene_eintraege.sql:1110 la juge",
+   "recht": "roles.js:1311 ; torWache('fahrgemeinschaft') src/modules/fahrgemeinschaft/repository.js:1493 (src/lib/torwache.js:61-86) ; registerRechtPruefen src/modules/fahrgemeinschaft/repository.js:108 (clé fahrgemeinschaft_register_recht) ; serveur : state:fahrgemeinschaften n'a pas de ligne dans la matrice (trou nommé supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:104), seule la règle MA supabase/migrations/20261027035900_w4_rls_schreiben_eigene_eintraege.sql:1110 la juge",
    "peutAussi": [
     "master",
     "chefin",
@@ -12655,7 +12655,7 @@
      "an": [
       "ma (ancien Fahrer)"
      ],
-     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:1716-1717 (fahrerWechselNachlauf)"
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:1715-1717 (fahrerWechselNachlauf)"
     },
     {
      "art": "zurueckziehen",
@@ -12664,7 +12664,7 @@
       "dispo:fahrgemeinschaft",
       "ma"
      ],
-     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:1725 ; src/modules/fahrgemeinschaft/retraits1121.js:23-32"
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:1724 ; src/modules/fahrgemeinschaft/retraits1121.js:23-32"
     }
    ],
    "fundstellen": [
@@ -12697,7 +12697,7 @@
     "fahrgemeinschaft.fahrerWechseln (la cloche « Fahrer fehlt » demande un nouveau Fahrer, src/modules/fahrgemeinschaft/repository.js:1095)"
    ],
    "profil": "verwaltung",
-   "recht": "ohneWache src/modules/fahrgemeinschaft/repository.js:1495 ; droit de l'appelant roles.js:1746 ; serveur : state:fahrgemeinschaften hors matrice (supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:104)",
+   "recht": "ohneWache src/modules/fahrgemeinschaft/repository.js:1494 ; droit de l'appelant roles.js:1746 ; serveur : state:fahrgemeinschaften hors matrice (supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:104)",
    "peutAussi": [
     "master",
     "chefin"
@@ -12740,7 +12740,7 @@
    ],
    "ecran": {
     "datei": "src/modules/durchfuehrung/repository.js:438",
-    "komponente": "durchfuehrungRepository.setzen → fahrerAusfall → src/modules/fahrgemeinschaft/repository.js:1509",
+    "komponente": "durchfuehrungRepository.setzen → fahrerAusfall → src/modules/fahrgemeinschaft/repository.js:1508",
     "knopf_de": null
    },
    "ausloeser": "geste:durchfuehrung.setzen",
@@ -12748,7 +12748,7 @@
     "fahrgemeinschaft.fahrerWechseln (« bitte neuen Fahrer setzen », src/modules/fahrgemeinschaft/repository.js:1148)"
    ],
    "profil": "einsatzleiter",
-   "recht": "torWache('fahrgemeinschaft') src/modules/fahrgemeinschaft/repository.js:1494 (pas ohneWache) + roles.js:1311 ; appelant roles.js:1106",
+   "recht": "torWache('fahrgemeinschaft') src/modules/fahrgemeinschaft/repository.js:1493 (pas ohneWache) + roles.js:1311 ; appelant roles.js:1106",
    "peutAussi": [
     "master",
     "chefin"
@@ -12791,13 +12791,13 @@
    ],
    "ecran": {
     "datei": "src/modules/durchfuehrung/repository.js:499",
-    "komponente": "durchfuehrungRepository.setzen → fahrerWiederDa → src/modules/fahrgemeinschaft/repository.js:1514",
+    "komponente": "durchfuehrungRepository.setzen → fahrerWiederDa → src/modules/fahrgemeinschaft/repository.js:1513",
     "knopf_de": null
    },
    "ausloeser": "geste:durchfuehrung.setzen",
    "folgende": [],
    "profil": "einsatzleiter",
-   "recht": "torWache('fahrgemeinschaft') src/modules/fahrgemeinschaft/repository.js:1494 + roles.js:1311 ; appelant roles.js:1106",
+   "recht": "torWache('fahrgemeinschaft') src/modules/fahrgemeinschaft/repository.js:1493 + roles.js:1311 ; appelant roles.js:1106",
    "peutAussi": [
     "master",
     "chefin"
@@ -12848,7 +12848,7 @@
     "fahrgemeinschaft.geklaert (FgProbleme.jsx:36)"
    ],
    "profil": "fahrgemeinschaft",
-   "recht": "roles.js:1311 ; torWache('fahrgemeinschaft') src/modules/fahrgemeinschaft/repository.js:1494 (src/lib/torwache.js:61-86) ; registerRechtPruefen src/modules/fahrgemeinschaft/repository.js:108 (clé fahrgemeinschaft_register_recht) ; serveur : state:fahrgemeinschaften n'a pas de ligne dans la matrice (trou nommé supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:104), seule la règle MA supabase/migrations/20261027035900_w4_rls_schreiben_eigene_eintraege.sql:1110 la juge",
+   "recht": "roles.js:1311 ; torWache('fahrgemeinschaft') src/modules/fahrgemeinschaft/repository.js:1493 (src/lib/torwache.js:61-86) ; registerRechtPruefen src/modules/fahrgemeinschaft/repository.js:108 (clé fahrgemeinschaft_register_recht) ; serveur : state:fahrgemeinschaften n'a pas de ligne dans la matrice (trou nommé supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:104), seule la règle MA supabase/migrations/20261027035900_w4_rls_schreiben_eigene_eintraege.sql:1110 la juge",
    "peutAussi": [
     "master",
     "chefin",
@@ -12871,7 +12871,7 @@
       "dispo:einsatzleiter",
       "dispo:fuhrpark (si véhicule de la flotte)"
      ],
-     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:1210 (statusTeilnehmerMelden src/modules/fahrgemeinschaft/repository.js:1746-1752, seulement Beendet / Bestätigt)"
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:1210 (statusTeilnehmerMelden src/modules/fahrgemeinschaft/repository.js:1745-1752, seulement Beendet / Bestätigt)"
     }
    ],
    "fundstellen": [
@@ -12903,7 +12903,7 @@
     "fahrgemeinschaft.melden (zurücknehmen pose un cas « sonstiges » still, FgVorschlaege.jsx:485)"
    ],
    "profil": "fahrgemeinschaft",
-   "recht": "roles.js:1311 ; torWache('fahrgemeinschaft') src/modules/fahrgemeinschaft/repository.js:1494 (src/lib/torwache.js:61-86) ; registerRechtPruefen src/modules/fahrgemeinschaft/repository.js:108 (clé fahrgemeinschaft_register_recht) ; serveur : state:fahrgemeinschaften n'a pas de ligne dans la matrice (trou nommé supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:104), seule la règle MA supabase/migrations/20261027035900_w4_rls_schreiben_eigene_eintraege.sql:1110 la juge",
+   "recht": "roles.js:1311 ; torWache('fahrgemeinschaft') src/modules/fahrgemeinschaft/repository.js:1493 (src/lib/torwache.js:61-86) ; registerRechtPruefen src/modules/fahrgemeinschaft/repository.js:108 (clé fahrgemeinschaft_register_recht) ; serveur : state:fahrgemeinschaften n'a pas de ligne dans la matrice (trou nommé supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:104), seule la règle MA supabase/migrations/20261027035900_w4_rls_schreiben_eigene_eintraege.sql:1110 la juge",
    "peutAussi": [
     "master",
     "chefin",
@@ -13088,8 +13088,8 @@
    "fundstellen": [
     "src/modules/fahrgemeinschaft/repository.js:1367",
     "src/modules/fahrgemeinschaft/repository.js:1368",
+    "src/modules/fahrgemeinschaft/repository.js:1593",
     "src/modules/fahrgemeinschaft/repository.js:1594",
-    "src/modules/fahrgemeinschaft/repository.js:1595",
     "src/modules/fahrgemeinschaft/repository.js:597",
     "src/modules/fahrgemeinschaft/repository.js:607"
    ],
@@ -13109,7 +13109,7 @@
     {
      "art": "geste",
      "ziel": "fahrgemeinschaft.melden (sonstiges, still)",
-     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:1419"
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:1418"
     }
    ],
    "ecran": {
@@ -13119,11 +13119,11 @@
    },
    "ausloeser": "geste:plan.meldeStorno",
    "folgende": [
-    "fahrgemeinschaft.melden (src/modules/fahrgemeinschaft/repository.js:1419)",
-    "fahrgemeinschaft.fahrerWechseln / statusSetzen (la cloche « neu ordnen », src/modules/fahrgemeinschaft/repository.js:1424)"
+    "fahrgemeinschaft.melden (src/modules/fahrgemeinschaft/repository.js:1418)",
+    "fahrgemeinschaft.fahrerWechseln / statusSetzen (la cloche « neu ordnen », src/modules/fahrgemeinschaft/repository.js:1423)"
    ],
    "profil": "einsatzleiter",
-   "recht": "ohneWache src/modules/fahrgemeinschaft/repository.js:1495 ; geste appelant : plan, roles.js:922 (DISPO_PLAN_SCHREIBT = [master, chefin, einsatzleiter]) ; serveur : clé hors matrice (supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:104)",
+   "recht": "ohneWache src/modules/fahrgemeinschaft/repository.js:1494 ; geste appelant : plan, roles.js:922 (DISPO_PLAN_SCHREIBT = [master, chefin, einsatzleiter]) ; serveur : clé hors matrice (supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:104)",
    "peutAussi": [
     "master",
     "chefin"
@@ -13142,7 +13142,7 @@
       "dispo:fahrgemeinschaft",
       "dispo:einsatzleiter"
      ],
-     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:1421-1425 (FG_STORNO_EMPFAENGER src/modules/fahrgemeinschaft/repository.js:1577)"
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:1420-1425 (FG_STORNO_EMPFAENGER src/modules/fahrgemeinschaft/repository.js:1576)"
     },
     {
      "art": "glocke",
@@ -13150,14 +13150,14 @@
      "an": [
       "ma (restants)"
      ],
-     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:1761-1779 (stornoBesatzungMelden, appel src/modules/fahrgemeinschaft/repository.js:1418)"
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:1760-1779 (stornoBesatzungMelden, appel src/modules/fahrgemeinschaft/repository.js:1417)"
     }
    ],
    "fundstellen": [
     "src/modules/fahrgemeinschaft/repository.js:1405",
     "src/modules/fahrgemeinschaft/repository.js:1412",
+    "src/modules/fahrgemeinschaft/repository.js:1593",
     "src/modules/fahrgemeinschaft/repository.js:1594",
-    "src/modules/fahrgemeinschaft/repository.js:1595",
     "src/modules/fahrgemeinschaft/repository.js:597"
    ],
    "zweifel": "L'id de l'appelant « plan.meldeStorno » est le nom de la fonction de PlanEdit, pas un id du dossier plan.",
@@ -13167,17 +13167,17 @@
   {
    "id": "fahrgemeinschaft.aktualitaetPruefen",
    "titel_de": "Aktualität prüfen (FG gegen Plan und Fuhrpark)",
-   "definition": "src/modules/fahrgemeinschaft/repository.js:1435",
+   "definition": "src/modules/fahrgemeinschaft/repository.js:1434",
    "schreibt": [
     {
      "art": "kv",
      "ziel": "state:fahrgemeinschaften (status « Problem »)",
-     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:1454"
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:1453"
     },
     {
      "art": "geste",
      "ziel": "fahrgemeinschaft.melden (still)",
-     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:1457"
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:1456"
     }
    ],
    "ecran": {
@@ -13187,18 +13187,18 @@
    },
    "ausloeser": "ereignis:FgVorschlaege geöffnet / Tag, Plan oder Fuhrpark geändert (FgVorschlaege.jsx:70)",
    "folgende": [
-    "fahrgemeinschaft.melden (src/modules/fahrgemeinschaft/repository.js:1457)",
+    "fahrgemeinschaft.melden (src/modules/fahrgemeinschaft/repository.js:1456)",
     "fahrgemeinschaft.fahrerWechseln / statusSetzen (cloches « prüfen »)"
    ],
    "profil": "system",
-   "recht": "still src/modules/fahrgemeinschaft/repository.js:1493 (sauté sans trace sans le droit) ; lancé seulement si darfSchreiben('fahrgemeinschaft') src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:64 ; torWache src/modules/fahrgemeinschaft/repository.js:1494",
+   "recht": "still src/modules/fahrgemeinschaft/repository.js:1492 (sauté sans trace sans le droit) ; lancé seulement si darfSchreiben('fahrgemeinschaft') src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:64 ; torWache src/modules/fahrgemeinschaft/repository.js:1493",
    "peutAussi": [],
    "signale": [
     {
      "art": "verlauf",
      "typ": "logEreignis",
      "an": [],
-     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:1485"
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:1484"
     },
     {
      "art": "glocke",
@@ -13207,7 +13207,7 @@
       "dispo:fahrgemeinschaft",
       "dispo:einsatzleiter"
      ],
-     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:1463-1468 (FG_PROBLEM_EMPFAENGER src/modules/fahrgemeinschaft/repository.js:1564)"
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:1462-1468 (FG_PROBLEM_EMPFAENGER src/modules/fahrgemeinschaft/repository.js:1563)"
     },
     {
      "art": "glocke",
@@ -13215,7 +13215,7 @@
      "an": [
       "dispo:fuhrpark"
      ],
-     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:1469-1473"
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:1468-1473"
     },
     {
      "art": "glocke",
@@ -13223,14 +13223,14 @@
      "an": [
       "ma (Mitfahrer)"
      ],
-     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:1476-1482"
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:1475-1482"
     }
    ],
    "fundstellen": [
-    "src/modules/fahrgemeinschaft/repository.js:1454",
-    "src/modules/fahrgemeinschaft/repository.js:1485",
+    "src/modules/fahrgemeinschaft/repository.js:1453",
+    "src/modules/fahrgemeinschaft/repository.js:1484",
+    "src/modules/fahrgemeinschaft/repository.js:1593",
     "src/modules/fahrgemeinschaft/repository.js:1594",
-    "src/modules/fahrgemeinschaft/repository.js:1595",
     "src/modules/fahrgemeinschaft/repository.js:597"
    ],
    "zweifel": "Akteur écrit « System » (FgVorschlaege.jsx:67) mais tourne dans la session d'un profil Dispo qui a le droit : rangé en system (constat d'ouverture).",
@@ -13240,12 +13240,12 @@
   {
    "id": "fahrgemeinschaft.setzen",
    "titel_de": "Regeln ändern",
-   "definition": "src/modules/fahrgemeinschaft/repository.js:1524",
+   "definition": "src/modules/fahrgemeinschaft/repository.js:1523",
    "schreibt": [
     {
      "art": "kv",
      "ziel": "state:fahrgemeinschaft_regeln",
-     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:1539"
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:1538"
     }
    ],
    "ecran": {
@@ -13258,7 +13258,7 @@
     "fahrgemeinschaft.speichern (les règles nourrissent l'analyse, FgVorschlaege.jsx:133)"
    ],
    "profil": "fahrgemeinschaft",
-   "recht": "roles.js:1311 ; torWache src/modules/fahrgemeinschaft/repository.js:1548 ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:423",
+   "recht": "roles.js:1311 ; torWache src/modules/fahrgemeinschaft/repository.js:1547 ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:423",
    "peutAussi": [
     "master",
     "chefin",
@@ -13270,12 +13270,12 @@
      "art": "verlauf",
      "typ": "logEreignis",
      "an": [],
-     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:1540"
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:1539"
     }
    ],
    "fundstellen": [
-    "src/modules/fahrgemeinschaft/repository.js:1539",
-    "src/modules/fahrgemeinschaft/repository.js:1540"
+    "src/modules/fahrgemeinschaft/repository.js:1538",
+    "src/modules/fahrgemeinschaft/repository.js:1539"
    ],
    "modul": "fahrgemeinschaft",
    "quelle": "fgRegelnRepository.setzen"
@@ -13283,12 +13283,12 @@
   {
    "id": "fahrgemeinschaft.melden",
    "titel_de": "Problem melden (Dispo / Kaskaden)",
-   "definition": "src/modules/fahrgemeinschaft/repository.js:1585",
+   "definition": "src/modules/fahrgemeinschaft/repository.js:1584",
    "schreibt": [
     {
      "art": "kv",
      "ziel": "state:fahrgemeinschaft_probleme",
-     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:1594"
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:1593"
     }
    ],
    "ecran": {
@@ -13301,7 +13301,7 @@
     "fahrgemeinschaft.geklaert (✓ klären, FgProbleme.jsx:81)"
    ],
    "profil": "fahrgemeinschaft",
-   "recht": "roles.js:1311 ; torWache('fahrgemeinschaft') src/modules/fahrgemeinschaft/repository.js:1662 (src/lib/torwache.js:61-86) ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:422 (state:fahrgemeinschaft_probleme)",
+   "recht": "roles.js:1311 ; torWache('fahrgemeinschaft') src/modules/fahrgemeinschaft/repository.js:1661 (src/lib/torwache.js:61-86) ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:422 (state:fahrgemeinschaft_probleme)",
    "peutAussi": [
     "master",
     "chefin",
@@ -13313,7 +13313,7 @@
      "art": "verlauf",
      "typ": "logEreignis",
      "an": [],
-     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:1595"
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:1594"
     },
     {
      "art": "glocke",
@@ -13322,12 +13322,12 @@
       "dispo:fahrgemeinschaft",
       "dispo:einsatzleiter"
      ],
-     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:1600-1604 (sauf still ; FG_PROBLEM_EMPFAENGER src/modules/fahrgemeinschaft/repository.js:1564)"
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:1599-1604 (sauf still ; FG_PROBLEM_EMPFAENGER src/modules/fahrgemeinschaft/repository.js:1563)"
     }
    ],
    "fundstellen": [
+    "src/modules/fahrgemeinschaft/repository.js:1593",
     "src/modules/fahrgemeinschaft/repository.js:1594",
-    "src/modules/fahrgemeinschaft/repository.js:1595",
     "src/modules/fahrgemeinschaft/repository.js:597"
    ],
    "zweifel": "Une seule porte, trois usages : bouton Dispo (FgVorschlaege.jsx:611, :485), écrans MA (voir fahrgemeinschaft.problemMelden) et cascades still (mitfahrtAbsagen 1371, stornoKaskade 1419, aktualitaetPruefen 1457, analyse FgVorschlaege.jsx:153).",
@@ -13337,12 +13337,12 @@
   {
    "id": "fahrgemeinschaft.geklaert",
    "titel_de": "Problem klären",
-   "definition": "src/modules/fahrgemeinschaft/repository.js:1609",
+   "definition": "src/modules/fahrgemeinschaft/repository.js:1608",
    "schreibt": [
     {
      "art": "kv",
      "ziel": "state:fahrgemeinschaft_probleme (status geklaert)",
-     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:1619"
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:1618"
     }
    ],
    "ecran": {
@@ -13355,7 +13355,7 @@
     "fahrgemeinschaft.wiederOeffnen (↺ wieder öffnen, FgProbleme.jsx:108)"
    ],
    "profil": "fahrgemeinschaft",
-   "recht": "roles.js:1311 ; torWache('fahrgemeinschaft') src/modules/fahrgemeinschaft/repository.js:1662 (src/lib/torwache.js:61-86) ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:422 (state:fahrgemeinschaft_probleme) ; bouton sous darfIchSchreiben FgProbleme.jsx:80",
+   "recht": "roles.js:1311 ; torWache('fahrgemeinschaft') src/modules/fahrgemeinschaft/repository.js:1661 (src/lib/torwache.js:61-86) ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:422 (state:fahrgemeinschaft_probleme) ; bouton sous darfIchSchreiben FgProbleme.jsx:80",
    "peutAussi": [
     "master",
     "chefin",
@@ -13367,7 +13367,7 @@
      "art": "verlauf",
      "typ": "logEreignis",
      "an": [],
-     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:1620"
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:1619"
     },
     {
      "art": "zurueckziehen",
@@ -13376,12 +13376,12 @@
       "dispo:fahrgemeinschaft",
       "dispo:einsatzleiter"
      ],
-     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:1625"
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:1624"
     }
    ],
    "fundstellen": [
+    "src/modules/fahrgemeinschaft/repository.js:1618",
     "src/modules/fahrgemeinschaft/repository.js:1619",
-    "src/modules/fahrgemeinschaft/repository.js:1620",
     "src/modules/fahrgemeinschaft/repository.js:607"
    ],
    "modul": "fahrgemeinschaft",
@@ -13390,12 +13390,12 @@
   {
    "id": "fahrgemeinschaft.wiederOeffnen",
    "titel_de": "Problem wieder öffnen",
-   "definition": "src/modules/fahrgemeinschaft/repository.js:1638",
+   "definition": "src/modules/fahrgemeinschaft/repository.js:1637",
    "schreibt": [
     {
      "art": "kv",
      "ziel": "state:fahrgemeinschaft_probleme (status offen)",
-     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:1647"
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:1646"
     }
    ],
    "ecran": {
@@ -13408,7 +13408,7 @@
     "fahrgemeinschaft.geklaert"
    ],
    "profil": "fahrgemeinschaft",
-   "recht": "roles.js:1311 ; torWache('fahrgemeinschaft') src/modules/fahrgemeinschaft/repository.js:1662 (src/lib/torwache.js:61-86) ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:422 (state:fahrgemeinschaft_probleme)",
+   "recht": "roles.js:1311 ; torWache('fahrgemeinschaft') src/modules/fahrgemeinschaft/repository.js:1661 (src/lib/torwache.js:61-86) ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:422 (state:fahrgemeinschaft_probleme)",
    "peutAussi": [
     "master",
     "chefin",
@@ -13420,7 +13420,7 @@
      "art": "verlauf",
      "typ": "logEreignis",
      "an": [],
-     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:1648"
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:1647"
     },
     {
      "art": "glocke",
@@ -13429,12 +13429,12 @@
       "dispo:fahrgemeinschaft",
       "dispo:einsatzleiter"
      ],
-     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:1652-1656"
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:1651-1656"
     }
    ],
    "fundstellen": [
+    "src/modules/fahrgemeinschaft/repository.js:1646",
     "src/modules/fahrgemeinschaft/repository.js:1647",
-    "src/modules/fahrgemeinschaft/repository.js:1648",
     "src/modules/fahrgemeinschaft/repository.js:597"
    ],
    "modul": "fahrgemeinschaft",
@@ -13443,12 +13443,12 @@
   {
    "id": "fahrgemeinschaft.problemMelden",
    "titel_de": "Problem melden (Mitarbeiter)",
-   "definition": "src/modules/fahrgemeinschaft/repository.js:1585",
+   "definition": "src/modules/fahrgemeinschaft/repository.js:1584",
    "schreibt": [
     {
      "art": "kv",
      "ziel": "state:fahrgemeinschaft_probleme",
-     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:1594"
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:1593"
     }
    ],
    "ecran": {
@@ -13468,7 +13468,7 @@
      "art": "verlauf",
      "typ": "logEreignis",
      "an": [],
-     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:1595"
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:1594"
     },
     {
      "art": "glocke",
@@ -13477,12 +13477,12 @@
       "dispo:fahrgemeinschaft",
       "dispo:einsatzleiter"
      ],
-     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:1601-1604 (FG_PROBLEM_EMPFAENGER src/modules/fahrgemeinschaft/repository.js:1564)"
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:1600-1604 (FG_PROBLEM_EMPFAENGER src/modules/fahrgemeinschaft/repository.js:1563)"
     }
    ],
    "fundstellen": [
+    "src/modules/fahrgemeinschaft/repository.js:1593",
     "src/modules/fahrgemeinschaft/repository.js:1594",
-    "src/modules/fahrgemeinschaft/repository.js:1595",
     "src/modules/fahrgemeinschaft/repository.js:597"
    ],
    "zweifel": "Même porte que fahrgemeinschaft.melden, séparée ici parce que le profil change (écran du MA).",

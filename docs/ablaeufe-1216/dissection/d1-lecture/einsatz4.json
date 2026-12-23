@@ -37,17 +37,17 @@
     [
      1,
      160,
-     "W1 clause 241 : la cloche de Schicht va à la personne EFFECTIVE (abgerechnet prime sur gemeldet). Définit effektivePerson (effektiveZelle + personDerZelle, maId seulement si résolution univoque), selbePerson (par id sinon par nom), empfaengerWechsel (neu/entfallen/wegen — changer gemeldet sous un abgerechnet posé n'émet rien) et la constante AKTION_EMPFAENGER_GEAENDERT. Pur, aucune écriture, aucun droit. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "W1 clause 241 : la cloche de Schicht va à la personne EFFECTIVE (abgerechnet prime sur gemeldet). Définit effektivePerson (effektiveZelle + personDerZelle, maId seulement si résolution univoque), selbePerson (par id sinon par nom), empfaengerWechsel (neu/entfallen/wegen — changer gemeldet sous un abgerechnet posé n'émet rien) et la constante AKTION_EMPFAENGER_GEAENDERT. Pur, aucune écriture, aucun droit. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ],
     [
      161,
      304,
-     "ENTZUG_GRUND/entzugGrund (motif du retrait, avec priorité au austragGrund de bestaetigteSchichtSchutz sous clé planung:bestaetigte_schicht_schutz_1119), empfaengerSpur : ÉCRITURE Verlauf logEreignis domaene plan / aktion schicht_empfaenger_geaendert (l.231, best-effort .catch), puis bestaetigteDerSchicht (bestätigt/geändert + informiert optionnel du lot E5) et zwillingNeuBestaetigen (Map maId -> block/tag des cellules changées, seulement le porteur actuel). Profil : appelant planificateur (garde dans App.jsx), aucune garde ici. Note : le motif « gemeldet » est volontairement neutre (texte précis non traduit, routé L02). · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "ENTZUG_GRUND/entzugGrund (motif du retrait, avec priorité au austragGrund de bestaetigteSchichtSchutz sous clé planung:bestaetigte_schicht_schutz_1119), empfaengerSpur : ÉCRITURE Verlauf logEreignis domaene plan / aktion schicht_empfaenger_geaendert (l.231, best-effort .catch), puis bestaetigteDerSchicht (bestätigt/geändert + informiert optionnel du lot E5) et zwillingNeuBestaetigen (Map maId -> block/tag des cellules changées, seulement le porteur actuel). Profil : appelant planificateur (garde dans App.jsx), aucune garde ici. Note : le motif « gemeldet » est volontairement neutre (texte précis non traduit, routé L02). · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
   "src/modules/einsatzsteuerung/planSenden.js": {
-   "lignes": 1132,
+   "lignes": 1139,
    "tranches": [
     [
      1,
@@ -57,7 +57,7 @@
     [
      200,
      399,
-     "uebergangBestaetigt + cache statusAusTor (wochenStatus de bestaetigungsTorLesen), zelleSichtbar, zelleBestaetigbar (lecture seule si datée après l'envoi ; streng = schicht:nach_versand_streng), weltFuerMa (monde du Mitarbeiter : cases vidées si non envoyées, recopiées depuis la copie si changées, homonymes par maId écartés, ligne « ausKopie » reconstituée pour l'homme retiré, filtre kopieNurEigene sous P92, nurLesenIds), puis début de planSendenLage (alle/mitFiche/offen/veraltet ; sous mae:client personenKanon + ausser). Pur, aucune écriture ; profil lecteur Mitarbeiter (sitzungsMaId). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "uebergangBestaetigt + cache statusAusTor (wochenStatus de bestaetigungsTorLesen), zelleSichtbar, zelleBestaetigbar (lecture seule si datée après l'envoi ; streng = schicht:nach_versand_streng), weltFuerMa (monde du Mitarbeiter : cases vidées si non envoyées, recopiées depuis la copie si changées, homonymes par maId écartés, ligne « ausKopie » reconstituée pour l'homme retiré, filtre kopieNurEigene sous P92, nurLesenIds), puis début de planSendenLage (alle/mitFiche/offen/veraltet ; sous mae:client personenKanon + ausser). Pur, aucune écriture ; profil lecteur Mitarbeiter (sitzungsMaId). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 367ea6fcb8e) ; le contenu du changement n'est pas relu ici."
     ],
     [
      400,
@@ -72,12 +72,12 @@
     [
      780,
      957,
-     "waGesendet (geste wa.me individuel : ÉCRIT state:wa_ohne via setWaOhne l.787 puis state:wa via setWaState l.796, avec clés <tag>#<maId>), waSendeHinweis, zellSicht, ficheFuer, puis planAnAlleSenden : verrou LAUFEND par semaine, planNichtGespeichert (clé planung:senden_nur_gespeichert_1122), filtres absence/abgelehnt/nachweisSperre, boîte frage « Einsatzplan an alle Eingeplanten senden? » bouton « Senden », ÉCRITURES state:msgs (setMsgs + msgsOhneGleicheWiederholung l.896), state:wa (l.898 en AUS, l.917 sous mae:client après state:wa_ohne l.910), copie envoyée kopieSchreiben + entferntGlockenZurueckziehen (l.926), toasts, calcul des avis zuweisungAvise filtrés par aviseNurOffen, boucle melde injectable (l.948, bancs). Bugs : l.898 (chemin AUS) le refus de state:wa n'est pas lu, waOk reste vrai et l'écran dit « gesendet » ; l.882 le toast attribue l'exclusion à « Abwesenheit genehmigt oder Schicht abgelehnt » alors que nachweis.gesperrt exclut aussi. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "waGesendet (geste wa.me individuel : ÉCRIT state:wa_ohne via setWaOhne l.787 puis state:wa via setWaState l.796, avec clés <tag>#<maId>), waSendeHinweis, zellSicht, ficheFuer, puis planAnAlleSenden : verrou LAUFEND par semaine, planNichtGespeichert (clé planung:senden_nur_gespeichert_1122), filtres absence/abgelehnt/nachweisSperre, boîte frage « Einsatzplan an alle Eingeplanten senden? » bouton « Senden », ÉCRITURES state:msgs (setMsgs + msgsOhneGleicheWiederholung l.896), state:wa (l.898 en AUS, l.917 sous mae:client après state:wa_ohne l.910), copie envoyée kopieSchreiben + entferntGlockenZurueckziehen (l.926), toasts, calcul des avis zuweisungAvise filtrés par aviseNurOffen, boucle melde injectable (l.948, bancs). Bugs : l.898 (chemin AUS) le refus de state:wa n'est pas lu, waOk reste vrai et l'écran dit « gesendet » ; l.882 le toast attribue l'exclusion à « Abwesenheit genehmigt oder Schicht abgelehnt » alors que nachweis.gesperrt exclut aussi. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 9b2b70eddf5) ; le contenu du changement n'est pas relu ici."
     ],
     [
      958,
-     1132,
-     "Fin de planAnAlleSenden : SIGNAL cloches en lot notificationsRepository.sendeAlle (l.951, défaut meldeAlle l.848) puis alteAviseZurueckziehen (M10-B1, avis_eine_pro_woche_1204), toast des cloches perdues, finally libère LAUFEND. abwesenheitsLeser (lit state:antraege, state:verwaltung ou urlaubFreigabenLesen), abgelehntLeser (bestaetigungRepository.list, state:conf2), kopieInWocheSchreiben — ÉCRITURE planungRepository.writeWeekZusammengefuehrt(kopie:true, ausServer kopieStempeln) l.1001 —, LAUFEND, msgsOhneGleicheWiederholung (anti-doublon state:msgs), UNVOLLSTAENDIG/versandUnvollstaendig, letzterVersand/versandWort (HF10, l.1030 sur une seule ligne très longue), waMaIdKey/waMaIdEintraege/waMaIdGesendet/waMaIdWoche (clés <tag>#<maId> {am,s}), sitzungsMaId (drole mitarbeiter), waMaIdEinzeln, imports en fin de fichier (akteurKarte, nachweisSperre1213). Profil planificateur ; aucune garde de droit locale. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 24131e62ddf) ; le contenu du changement n'est pas relu ici."
+     1139,
+     "Fin de planAnAlleSenden : SIGNAL cloches en lot notificationsRepository.sendeAlle (l.951, défaut meldeAlle l.848) puis alteAviseZurueckziehen (M10-B1, avis_eine_pro_woche_1204), toast des cloches perdues, finally libère LAUFEND. abwesenheitsLeser (lit state:antraege, state:verwaltung ou urlaubFreigabenLesen), abgelehntLeser (bestaetigungRepository.list, state:conf2), kopieInWocheSchreiben — ÉCRITURE planungRepository.writeWeekZusammengefuehrt(kopie:true, ausServer kopieStempeln) l.1001 —, LAUFEND, msgsOhneGleicheWiederholung (anti-doublon state:msgs), UNVOLLSTAENDIG/versandUnvollstaendig, letzterVersand/versandWort (HF10, l.1030 sur une seule ligne très longue), waMaIdKey/waMaIdEintraege/waMaIdGesendet/waMaIdWoche (clés <tag>#<maId> {am,s}), sitzungsMaId (drole mitarbeiter), waMaIdEinzeln, imports en fin de fichier (akteurKarte, nachweisSperre1213). Profil planificateur ; aucune garde de droit locale. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a2e61840455bc3ba081e02516f5f8884e4334796) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 9b2b70eddf5) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -92,12 +92,12 @@
    ]
   },
   "src/modules/einsatzsteuerung/planStille.js": {
-   "lignes": 99,
+   "lignes": 101,
    "tranches": [
     [
      1,
-     99,
-     "Hotfix 24.10 : la planification est silencieuse. PLANUNG_IST_STILL, zuweisungStill (remplace melde dans six gestes d'écriture du plan, rend false sans rien envoyer), zuweisungAvise (un avis schichtZuweisungNotif par maId, premier jour/Kasten/ligne, ziel.schichten et texte « N Schichten, bitte bestätigen » si plusieurs), offeneEmpfaenger (noms sans clé state:wa). Aucune écriture ici : les avis sont envoyés par planAnAlleSenden. Incohérence : offeneEmpfaenger ne lit que les clés par nom, pas les clés <tag>#<maId> introduites par M9 B6bis."
+     101,
+     "Hotfix 24.10 : la planification est silencieuse. PLANUNG_IST_STILL, zuweisungStill (remplace melde dans six gestes d'écriture du plan, rend false sans rien envoyer), zuweisungAvise (un avis schichtZuweisungNotif par maId, premier jour/Kasten/ligne, ziel.schichten et texte « N Schichten, bitte bestätigen » si plusieurs), offeneEmpfaenger (noms sans clé state:wa). Aucune écriture ici : les avis sont envoyés par planAnAlleSenden. Incohérence : offeneEmpfaenger ne lit que les clés par nom, pas les clés <tag>#<maId> introduites par M9 B6bis. · Lignes réancrées le 23.12 (diff depuis 9b2b70eddf5) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -117,12 +117,12 @@
     [
      1,
      60,
-     "Bandeau « Wirkung dieser Änderung » (clé zwilling:plan_wirkung_1213) : imports React/react-query/planWirkung.js et la feuille CSS pwb- complète (position fixe en bas, variantes téléphone ≤600 px, pointer coarse, impression masquée). Aucune logique ni écriture dans cette tranche. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "Bandeau « Wirkung dieser Änderung » (clé zwilling:plan_wirkung_1213) : imports React/react-query/planWirkung.js et la feuille CSS pwb- complète (position fixe en bas, variantes téléphone ≤600 px, pointer coarse, impression masquée). Aucune logique ni écriture dans cette tranche. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ],
     [
      61,
      202,
-     "ART_TEXT (ArbZG >10h, <11h Ruhe, Nacht > 8h), Feld, useStand (useSyncExternalStore sur planWirkung), useProjekte (lecture projekteRepository.liste via react-query), PlanWirkungInhalt : calcule wirkungRechnen, titre/pastilles Stunden/ArbZG/Abdeckung/LV, Échap ferme, boutons « Rückgängig » (ÉCRITURE indirecte : planWirkungRueckgaengig(stand) l.134 rejoue l'ancienne valeur par le chemin d'écriture du Wochenplan, désactivé si la cellule a rechangé), « Einzelheiten »/« Weniger », « Schließen ». Band + export par défaut avec QueryClientProvider. Profil : celui qui vient de modifier le Wochenplan (aucune garde ici). · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "ART_TEXT (ArbZG >10h, <11h Ruhe, Nacht > 8h), Feld, useStand (useSyncExternalStore sur planWirkung), useProjekte (lecture projekteRepository.liste via react-query), PlanWirkungInhalt : calcule wirkungRechnen, titre/pastilles Stunden/ArbZG/Abdeckung/LV, Échap ferme, boutons « Rückgängig » (ÉCRITURE indirecte : planWirkungRueckgaengig(stand) l.134 rejoue l'ancienne valeur par le chemin d'écriture du Wochenplan, désactivé si la cellule a rechangé), « Einzelheiten »/« Weniger », « Schließen ». Band + export par défaut avec QueryClientProvider. Profil : celui qui vient de modifier le Wochenplan (aucune garde ici). · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -312,7 +312,7 @@
     [
      1,
      73,
-     "Hotfix 06.11 : la bulle Zwilling ({tag, kaesten, d, seit, zahl}) vit dans un magasin de module doublé du stockage navigateur (clé locale josan:zwillingBlase) pour survivre au démontage et au rechargement. ÉCRITURE locale (navigateur, non serveur) localStorage.setItem/removeItem l.37-38 via zwillingBlaseSetzen ; hook useZwillingBlase (forme useState, useSyncExternalStore), zwillingBlaseVergessen pour les bancs. Seul « Zwilling fertig » (App.jsx zwillingFertig) l'éteint ; aucune garde de droit ici. Effet : tant que la bulle est armée, les cloches de planification sont retenues. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Hotfix 06.11 : la bulle Zwilling ({tag, kaesten, d, seit, zahl}) vit dans un magasin de module doublé du stockage navigateur (clé locale josan:zwillingBlase) pour survivre au démontage et au rechargement. ÉCRITURE locale (navigateur, non serveur) localStorage.setItem/removeItem l.37-38 via zwillingBlaseSetzen ; hook useZwillingBlase (forme useState, useSyncExternalStore), zwillingBlaseVergessen pour les bancs. Seul « Zwilling fertig » (App.jsx zwillingFertig) l'éteint ; aucune garde de droit ici. Effet : tant que la bulle est armée, les cloches de planification sont retenues. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

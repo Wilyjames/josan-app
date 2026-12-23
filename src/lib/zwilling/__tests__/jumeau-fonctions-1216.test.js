@@ -6,13 +6,14 @@
 //     plusieurs profils les voit tous ; `jedes` et la paie ne vont à personne ; la GF garde « Profile zeigen ».
 //  ④ AN + concept:signale_v2_1216 : les signaux SIGNALE du profil ; sinon null (source d'hier).
 //  ⑤ correspondance : chaque ancien pas est repris, fondu, retiré (avec raison), Lohn, ou offen (dissection à venir).
-import { describe, it, expect, afterEach } from "vitest";
+import { describe, it, expect, afterEach, vi } from "vitest";
 import { readFileSync, existsSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { schalterLeserSetzen } from "../../schalterKarte.js";
 import { katalogFuer, katalogTabelle, signaleFuer, jumeauAn, JUMEAU_SCHALTER } from "../katalogTor.js";
 import { meineSchritteSicht, leitstandProfile, leitstandVerteilung, leitstandTitel, profilTabelle, MS2_SCHALTER } from "../../../modules/tagesbericht/meineSchritteV2.js";
 import { DROLE_LABEL } from "../../roles.js";
+vi.setConfig({ testTimeout: 60000 });   // 23.12 : le premier import des écrans dure 15 à 19 s seul (mesuré) ; à côté de la suite, 20 s ne suffisaient plus. Le délai, pas la mesure
 
 const V2 = JSON.parse(readFileSync(new URL("../../../modules/tagesbericht/profilVerteilungV2.json", import.meta.url), "utf8"));
 const NEU = JSON.parse(readFileSync(new URL("../../../modules/planspiel1215/lesen/ablaeufeV2_1216.gen.json", import.meta.url), "utf8"));

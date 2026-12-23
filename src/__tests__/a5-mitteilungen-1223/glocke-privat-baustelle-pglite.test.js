@@ -11,7 +11,8 @@ import { direktKonvId } from "../../modules/chat/logic.js";
 
 const NAME = "20261223540000_a5_glocke_privat_baustelle_1223";
 const HIN = fs.readFileSync(path.join(MIG, NAME + ".sql"), "utf8");
-const RETOUR = fs.readFileSync(path.join(MIG, "..", "rollback", NAME + "_inverse.sql"), "utf8");
+// Z5 23.12 : 20261223673100 (das Datum der Glocke) liegt über dieser Migration; zurück geht es in umgekehrter Reihenfolge.
+const RETOUR = fs.readFileSync(path.join(MIG, "..", "rollback", "20261223673100_z5_glocke_datum_deutsch_1223_inverse.sql"), "utf8") + "\n" + fs.readFileSync(path.join(MIG, "..", "rollback", NAME + "_inverse.sql"), "utf8");
 const P = {
   alba: { id: "00000000-0000-4000-8000-0000a5000001", ma: "a5-ma-1", uuid: "00000000-0000-4000-8000-0000a500f001", name: "Alba Probemann" },
   joerg: { id: "00000000-0000-4000-8000-0000a5000002", ma: "a5-ma-2", uuid: "00000000-0000-4000-8000-0000a500f002", name: "Jörg Müßig-Probe" },

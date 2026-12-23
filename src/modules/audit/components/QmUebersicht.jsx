@@ -30,7 +30,7 @@
 //  qu'ils appartiennent à l'un de ses six espaces, et les règles qu'aucun
 //  espace ne range. Un rangement qui cache son reste est un rangement qui ment.
 // ============================================================
-import { oderLuecke } from "../../../lib/planUngelesen.js"; import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useEffect, useMemo, useState, useSyncExternalStore } from "react"; import { zustandAbonnieren, zustandVersion } from "../../zwillingZustand/zustand.js"; import SucheKopf from "../../suche/SucheKopf.jsx"; import { zuSchirm } from "../../suche/ziel.js"; import { qmSuchQuellen, qmSchluessel } from "../sucheQuellen.js";   /* SUCHE-MODULE L6 */
+import { oderLuecke, zahlOderStrich } from "../../../lib/planUngelesen.js"; import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useEffect, useMemo, useState, useSyncExternalStore } from "react"; import { zustandAbonnieren, zustandVersion } from "../../zwillingZustand/zustand.js"; import SucheKopf from "../../suche/SucheKopf.jsx"; import { zuSchirm } from "../../suche/ziel.js"; import { qmSuchQuellen, qmSchluessel } from "../sucheQuellen.js";   /* SUCHE-MODULE L6 */
 import { tt } from "../../../i18n.js";
 import { regelVon } from "../../../lib/entscheidungen.js";
 import { qmLage } from "../qmLage.js"; import { qmInfoAn } from "../qmInfo.js"; import QmTafel from "./QmTafel.jsx"; import { QmRisikoPanel } from "../../zwillingRegler/verhalten/QmZwilling.jsx";   /* Z1 F5b (13.12) : clé zwilling:modul_verhalten_1213 (AUS : rien) */
@@ -187,9 +187,9 @@ function NachfassTankanfragen({ profil, anfragen = null }) {
                 data-anfrage={a.id}>
                 {/* LES NOMS VOYAGENT HORS DU TEXTE : un salarie ne se traduit pas. */}
                 <span className="qmu-f-n">{a.maName || a.name || a.maId}</span>
-                <span>{tt("wartet seit (Arbeitsstunden)")}</span>
+                <span>{tt("wartet seit")}</span>
                 <span className="qmu-z" data-anker="qm.nachfassen.alter">
-                  {lage.werkstunden == null ? "—" : Math.round(lage.werkstunden)}</span>
+                  {lage.werkstunden == null ? "—" : Math.round(lage.werkstunden)}</span><span>{tt("Arbeitsstunden")}</span>
                 {lage.ueberfaellig
                   ? <span className="qmu-z qmu-z-stumm" data-anker="qm.nachfassen.ueberfaellig">
                     {tt("Überfällig")}</span>
@@ -293,9 +293,9 @@ function NachfassUrlaub({ profil, antraege = null }) {
                 data-anfrage={a.id}>
                 <span className="qmu-f-n">{a.name || a.maName || a.maId}</span>
                 {a.von ? <span className="qmu-f-n">{anzeigeTag(a.von)}{a.bis && a.bis !== a.von ? ` → ${anzeigeTag(a.bis)}` : ""}</span> : null}
-                <span>{tt(antragZeit(a) == null ? "Antragsdatum für dein Profil nicht sichtbar" : "wartet seit (Arbeitsstunden)")}</span>
+                <span>{tt(antragZeit(a) == null ? "Antragsdatum für dein Profil nicht sichtbar" : "wartet seit")}</span>
                 {antragZeit(a) == null ? null : <span className="qmu-z" data-anker="qm.nachfassen-urlaub.alter">
-                  {lage.werkstunden == null ? "—" : Math.round(lage.werkstunden)}</span>}
+                  {lage.werkstunden == null ? "—" : Math.round(lage.werkstunden)}</span>}{antragZeit(a) == null ? null : <span>{tt("Arbeitsstunden")}</span>}
                 {lage.ueberfaellig
                   ? <span className="qmu-z qmu-z-stumm" data-anker="qm.nachfassen-urlaub.ueberfaellig">
                     {tt("Überfällig")}</span>
@@ -322,18 +322,9 @@ function NachfassUrlaub({ profil, antraege = null }) {
 /** A2-TERRAIN 1223 : gemessen, aber bei einem anderen Profil — das ist kein « nichts offen ». Nur die Zahl, keine Person. */
 const BeiAnderen = ({ n }) => (n ? <p className="qmu-leer" data-anker="qm.bei-anderen"><b>{n}</b> {tt(n === 1 ? "Fall liegt bei einem anderen Profil, nicht bei dir." : "Fälle liegen bei anderen Profilen, nicht bei dir.")}</p> : null);
 
-/** Sous la clé : la question et ses cas d'abord ; les phases et les espaces, qui comptent autrement les mêmes faits, sont dessous, fermés. */
-const falten = (zu, risiko, inhalt) => (zu ? <details className="qmu-rest" data-anker="qm.weitere"><summary className="qmu-rest-t">{tt("Nach Risiko, Phasen und Räumen")}</summary>{risiko}{inhalt}</details> : inhalt);
-/** Sous la clé : les demandes que d'autres décident, fermées, avec leur nombre (le même tri que les deux listes) ; pas encore lues : dit, jamais 0. */
-const wartend = (l, art, zeit, jetzt = new Date()) => (l || []).filter((a) => { const x = antwortLage({ art, status: a && a.status, ts: zeit(a) }, { jetzt }); return x.offen && x.wartetAuf === "haus"; }).length;
-function AntraegeZu({ anfragen, antraege, children }) {
-  const n = anfragen == null || antraege == null ? null : wartend(anfragen, "tankanfrage", (a) => a && a.createdAt) + wartend(antraege.filter((a) => a && a.typ === "urlaub" && abwesenheitUnentschieden(a.status)), "antrag", antragZeit);
-  return <details className="qmu-rest" data-anker="qm.antraege"><summary className="qmu-rest-t">{tt("Anträge, die andere entscheiden")}: {n === null ? tt("wird gelesen") : n ? `${n} ${tt("offen")}` : tt("keine")}</summary>{children}</details>;
-}
-
 export default function QmUebersicht({ welt = null, profil = "qm", onGehZu = null,
   anfragen = null, antraege = null, parcours = null }) {
-  const risiko = <QmRisikoPanel welt={welt} profil={profil} oeffnen={typeof onGehZu === "function" ? () => onGehZu("abweichungen") : null} />, neu = qmInfoAn(), kennzahlenAn = parcours === null ? auditParcoursAn() : !!parcours;const stand = useSyncExternalStore(zustandAbonnieren, zustandVersion, zustandVersion); const lage = useMemo(() => qmLage(welt, { profil, stand }), [welt, profil, stand]);   /* A2 1223 : la file du serveur arrive après l'écran ; sans abonnement il gardait la première lecture */   /* SUCHE-MODULE L6 */ const suchQuellen = useMemo(() => qmSuchQuellen({ lage, label: { text: tt, raum: tt }, oeffnen: (k) => zuSchirm("qmcockpit", k, { aktuelleView: "qmcockpit" }) }), [lage]);
+  const risiko = <QmRisikoPanel welt={welt} profil={profil} oeffnen={typeof onGehZu === "function" ? () => onGehZu("abweichungen") : null} />, kennzahlenAn = parcours === null ? auditParcoursAn() : !!parcours;const stand = useSyncExternalStore(zustandAbonnieren, zustandVersion, zustandVersion); const lage = useMemo(() => qmLage(welt, { profil, stand }), [welt, profil, stand]);   /* A2 1223 : la file du serveur arrive après l'écran ; sans abonnement il gardait la première lecture */   /* SUCHE-MODULE L6 */ const suchQuellen = useMemo(() => qmSuchQuellen({ lage, label: { text: tt, raum: tt }, oeffnen: (k) => zuSchirm("qmcockpit", k, { aktuelleView: "qmcockpit" }) }), [lage]);
 
   return (
     <div className="qmu" data-anker="qm.schirm"><SucheKopf modulId="qm" quellen={suchQuellen} views={["qmcockpit"]} view="qmcockpit" label={tt("QM-Übersicht durchsuchen")} platzhalter={tt("Fakt, Baustelle, Person oder Raum suchen")} kurz={tt("QM durchsuchen")} />
@@ -345,17 +336,17 @@ export default function QmUebersicht({ welt = null, profil = "qm", onGehZu = nul
             ⓘ
           </span>
         </h3>
-        {lage && !neu
+        {lage
           ? <div className="qmu-summe" data-anker="qm.summe">
-            <span className="qmu-z" data-anker="qm.summe.offen">{lage.offen}</span>
+            <span className="qmu-z" data-anker="qm.summe.offen">{zahlOderStrich(lage.offen)}</span>
             <span>{tt("offen")}</span>
             <span className="qmu-z qmu-z-stumm" data-anker="qm.summe.stumm">{lage.stumm}</span>
             <span>{tt("nicht gemessen")}</span>
           </div>
           : null}
-      </header>{neu ? <QmTafel welt={welt} profil={profil} /> : null}{neu ? null : risiko}{/* Z1 F5b (13.12) : Kontrollen nach Risiko (AUS : rien) */}
+      </header>{risiko}{/* Z1 F5b (13.12) : Kontrollen nach Risiko (AUS : rien) */}
 
-      {falten(neu, risiko, !lage
+      {!lage
         ? <div className="qmu-stumm" data-anker="qm.ungelesen">
           <span className="qmu-stumm-t">{tt("QM-Übersicht")}</span>
           <em className="qmu-stumm-w">{tt("nicht gemessen")}</em>
@@ -391,7 +382,7 @@ export default function QmUebersicht({ welt = null, profil = "qm", onGehZu = nul
                   <div className="qmu-phase-kopf">
                     <span className="qmu-phase-n" aria-hidden="true">{i + 1}</span>
                     <b className="qmu-phase-t">{tt(p.wort)}</b>
-                    <span className="qmu-z" data-anker="qm.phase.offen">{p.offen}</span>
+                    <span className="qmu-z" data-anker="qm.phase.offen">{zahlOderStrich(p.offen)}</span>
                   </div>
                   <p className="qmu-phase-s">{tt(p.satz)}</p>
                   {p.dringend
@@ -405,7 +396,7 @@ export default function QmUebersicht({ welt = null, profil = "qm", onGehZu = nul
                       {p.raeume.map((r) => (
                         <span key={r.code} className="qmu-phase-raum" data-raum={r.code}>
                           {tt(r.wort)}
-                          <span className="qmu-z qmu-z-ruhig">{r.offen}</span>
+                          <span className="qmu-z qmu-z-ruhig">{zahlOderStrich(r.offen)}</span>
                         </span>
                       ))}
                     </div>
@@ -432,7 +423,7 @@ export default function QmUebersicht({ welt = null, profil = "qm", onGehZu = nul
                 <li key={r.code} className="qmu-raum" data-anker="qm.raum" data-raum={r.code}>
                   <div className="qmu-raum-kopf">
                     <b className="qmu-raum-t">{tt(r.wort)}</b>
-                    <span className="qmu-z" data-anker="qm.raum.offen">{r.offen}</span>
+                    <span className="qmu-z" data-anker="qm.raum.offen">{zahlOderStrich(r.offen)}</span>
                     {/* 01.10.2026 · QM3 — LA PASTILLE POINTILLÉE EST CELLE DE
                         L'ESPACE. Elle portait la silence de la maison entière
                         (et donc zéro partout sauf dans un espace) ; elle porte
@@ -511,7 +502,7 @@ export default function QmUebersicht({ welt = null, profil = "qm", onGehZu = nul
               : null}
 
           </>
-        ))}
+        )}
 
       {/*  ⑤ LA FILE QU ON RELANCE — (9) et (12) du train 4.
            HORS DU CONDITIONNEL, et mon premier jet l avait mise dedans. Le
@@ -522,11 +513,11 @@ export default function QmUebersicht({ welt = null, profil = "qm", onGehZu = nul
            faute que cet ecran refuse ailleurs (« un zero et un inconnu ne se
            disent pas avec la meme phrase »). Mes deux clauses de RENDU l ont
            attrape : sans elles, un banc de texte serait reste vert. */}
-      {neu ? <AntraegeZu anfragen={anfragen} antraege={antraege}><NachfassTankanfragen profil={profil} anfragen={anfragen} /><NachfassUrlaub profil={profil} antraege={antraege} /></AntraegeZu> : null}
-      {!kennzahlenAn ? null : neu ? <details className="qmu-rest" data-anker="qm.kennzahlen-zu"><summary className="qmu-rest-t">{tt("Kennzahlen für das Audit")}</summary><AuditKennzahlenKarte /></details> : <AuditKennzahlenKarte />}
-      {neu ? null : <NachfassTankanfragen profil={profil} anfragen={anfragen} />}
+      {kennzahlenAn ? <AuditKennzahlenKarte /> : null}
+      <NachfassTankanfragen profil={profil} anfragen={anfragen} />
       {/* TRAIN 5 — les Urlaub non decides, meme patron, meme limite. */}
-      {neu ? null : <NachfassUrlaub profil={profil} antraege={antraege} />}
+      <NachfassUrlaub profil={profil} antraege={antraege} />
+      {qmInfoAn() ? <QmTafel welt={welt} profil={profil} /> : null}{/* ganz unten, zu (GanzUnten) */}
     </div>
   );
 }

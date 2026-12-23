@@ -22,7 +22,7 @@ import { klartextBreit } from "../../lib/klartextBreit.js";
 import SignaturPad from "../../components/SignaturPad.jsx";
 import ZahlFeld from "../../components/ZahlFeld.jsx";
 import { auditFix1208An } from "./auditFix1208.js";   // AUDIT 08.12 (C4, clé fuhrpark:audit_fix_1208)
-import { fuehrerscheinSperrGrund, fuehrerscheinSperreHinweis } from "./logic.js"; import FsEintragen1223 from "./components/FsEintragen1223.jsx";
+import { rueckholungOffen } from "./austrittRueckholung1223.js"; import { fuehrerscheinSperrGrund, fuehrerscheinSperreHinweis } from "./logic.js"; import FsEintragen1223 from "./components/FsEintragen1223.jsx";
 import { laufendePeriodeDesFahrers, fuehrerscheinStatus, fuehrerscheinSperre, letztesProtokoll, tuevSperrGrund, protokollFehler, protokollZuordnungMeldung } from "./logic.js";
 import { uebernahmeStatusSperre, rueckgabeFremdSperre, startArtFuer } from "./qrSperren.js";   // AUDIT 08.12 (G2, G3)
 import { protokollDatumAn, protokollZeitFehler, lokalNachIso, isoNachLokal, NACHTRAG_AB_MIN } from "./protokollZeit.js";
@@ -51,13 +51,13 @@ function Kreuz({ checked, onChange, children, name, anker }) {
 export default function JosanProtokollSheet({ fahrzeug, fp, mitarbeiter = [], wer, rolle = null, selbst = false, maVorgabe = null, toast, onClose, fsRolle = "" }) {
   josanStil();
   const letzte = letztesProtokoll(fp.protokolle, fahrzeug.id);
-  const [art, setArt] = useState(() => startArtFuer(letzte, fahrzeug, { maId: maVorgabe && maVorgabe.id, rolle }));   // AUDIT 08.12 (G3)
+  const austritt = maVorgabe ? null : rueckholungOffen(fp, fahrzeug.id), [art, setArt] = useState(() => (austritt ? "rueckgabe" : startArtFuer(letzte, fahrzeug, { maId: maVorgabe && maVorgabe.id, rolle })));   /* A4 23.12 : la personne est partie, la voiture revient */   // AUDIT 08.12 (G3)
   const zugeordnet = (() => {
     const z = laufendePeriodeDesFahrers(fp.zuordnungen, fahrzeug, heuteIso());
     const id = (z && z.mitarbeiterId) || fahrzeug.mitarbeiterId || null;
     return id ? (mitarbeiter || []).find((m) => m.id === id) || null : null;
   })();
-  const [maName, setMaName] = useState(maVorgabe?.name || zugeordnet?.name || "");
+  const [maName, setMaName] = useState(maVorgabe?.name || zugeordnet?.name || (austritt && austritt.mitarbeiterName) || "");
   const [km, setKm] = useState("");
   const [tank, setTank] = useState("");
   const [f, setF] = useState(() => ({
@@ -155,7 +155,7 @@ export default function JosanProtokollSheet({ fahrzeug, fp, mitarbeiter = [], we
             {zeitAn && nachtrag && zeile("Begründung für die nachträgliche Erfassung", <input className="inp" aria-label={tt("Begründung für die nachträgliche Erfassung")} value={zeitGrund} onChange={(e) => setZeitGrund(e.target.value)} />)}
             {zeile(ABSCHNITT_1.ort, <input className="inp" aria-label={tt(ABSCHNITT_1.ort)} value={f.uebergabeort} onChange={(e) => setze("uebergabeort", e.target.value)} />)}
             {uebernahme && zeile(ABSCHNITT_1.rueckgabe, <DatumZeitFeld aria-label={tt(ABSCHNITT_1.rueckgabe)} value={f.rueckgabeGeplant} onChange={(e) => setze("rueckgabeGeplant", e.target.value)} />)}
-            {zeile(uebernahme ? ABSCHNITT_1.empfaenger : ABSCHNITT_1.uebergeber, maVorgabe ? <b>{maVorgabe.name}</b> : <><input className="inp" aria-label={tt(uebernahme ? ABSCHNITT_1.empfaenger : ABSCHNITT_1.uebergeber)} list="jf-ma" value={maName} onChange={(e) => setMaName(e.target.value)} /><datalist id="jf-ma">{(mitarbeiter || []).map((m) => <option key={m.id} value={m.name} />)}</datalist>{clean(maName) && !ma && <span className="hint orange">{tt("Nicht in der Mitarbeiterliste — bitte einen Namen aus der Liste wählen.")}</span>}</>, "jf-ma")}
+            {zeile(uebernahme ? ABSCHNITT_1.empfaenger : ABSCHNITT_1.uebergeber, maVorgabe ? <b>{maVorgabe.name}</b> : <><input className="inp" aria-label={tt(uebernahme ? ABSCHNITT_1.empfaenger : ABSCHNITT_1.uebergeber)} list="jf-ma" value={maName} onChange={(e) => setMaName(e.target.value)} /><datalist id="jf-ma">{(mitarbeiter || []).map((m) => <option key={m.id} value={m.name} />)}</datalist>{clean(maName) && !ma && austritt && clean(maName) === clean(austritt.mitarbeiterName) ? <span className="hint" role="status" data-anker="fz-prot-ma-austritt">{tt("Nicht mehr Mitarbeiter. Die Rückgabe ist möglich.")}</span> : clean(maName) && !ma && <span className="hint orange">{tt("Nicht in der Mitarbeiterliste — bitte einen Namen aus der Liste wählen.")}</span>}</>, "jf-ma")}
             {zeile(uebernahme ? ABSCHNITT_1.uebergeber : "Empfangende Person", <input className="inp" aria-label={tt(uebernahme ? ABSCHNITT_1.uebergeber : "Empfangende Person")} value={f.uebergeber} placeholder={tt("Name")} onChange={(e) => setze("uebergeber", e.target.value)} />)}
           </section>
 

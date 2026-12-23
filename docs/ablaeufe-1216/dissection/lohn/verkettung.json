@@ -69,7 +69,7 @@
   {
    "behalten": "DL.lohn.pruefAnomalien",
    "fusionner_in": "DL.lohn.pruefassistentMelden",
-   "grund_de": "même useLohnPruefMelden (PruefassistentPanel.jsx:101)"
+   "grund_de": "même useLohnPruefMelden (PruefassistentPanel.jsx:104)"
   },
   {
    "behalten": "DL.lohn.monatAbschluss",
@@ -197,16 +197,16 @@
    "von": "DL.lohn.monatAbschluss",
    "nach": "DL.statistik.lohnkostenBeimAbschluss",
    "art": "code",
-   "schreibt": "src/modules/abschluss/components/MonatsAbschluss.jsx:206",
-   "liest": "src/modules/abschluss/components/MonatsAbschluss.jsx:208",
+   "schreibt": "src/modules/abschluss/components/MonatsAbschluss.jsx:209",
+   "liest": "src/modules/abschluss/components/MonatsAbschluss.jsx:211",
    "signal": "après la fermeture : lohnkostenBeimAbschluss"
   },
   {
    "von": "DL.lohn.monatAbschluss",
    "nach": "DL.lohn.ausgleichFolgemonat",
    "art": "code",
-   "schreibt": "src/modules/abschluss/components/MonatsAbschluss.jsx:206",
-   "liest": "src/modules/abschluss/components/MonatsAbschluss.jsx:207",
+   "schreibt": "src/modules/abschluss/components/MonatsAbschluss.jsx:209",
+   "liest": "src/modules/abschluss/components/MonatsAbschluss.jsx:210",
    "signal": "après la fermeture : lohnAusgleich du mois"
   },
   {

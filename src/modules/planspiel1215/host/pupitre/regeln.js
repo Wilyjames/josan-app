@@ -9,6 +9,7 @@
 //   · un Grund (3 à 300 signes) pour chaque réglage ; arrêt au premier refus du serveur ; Rückgängig remet les valeurs d'avant.
 // ============================================================
 import { reglerDeckel, STUFE_HART } from "../../lesen/pupitre.js";
+import { nurAnsehen, planspielRechteAn } from "../../../../lib/planspielRechtPult1223.js";
 
 // domaine du Steuerpult → Bereich de la Selbstständigkeit (le même que gestenBruecke.js AUTOPILOT_BEREICH, sans geld)
 export const BEREICH_VON = Object.freeze({ netz: "ablaeufe", plan: "planung", terrain: "terrain", ln: "leistung", res: "ressourcen", verw: "konformitaet", komm: "kommunikation" });
@@ -25,8 +26,10 @@ export const PULT_FEHLER = Object.freeze({
 });
 
 export const grundOk = (g) => { const t = String(g == null ? "" : g).trim(); return t.length >= GRUND_MIN && t.length <= GRUND_MAX; };
-/** Régler : la Geschäftsführung seule, et le serveur d'accord. */
-export const darfRegeln = (pult, profil) => profil === "chefin" && !!pult && pult.darf === true;
+/** Le texte d'un refus ; clé planspiel:rechte_1223 AN : la phrase commune pour un droit manquant. */
+export const pultFehler = (code) => (code === "42501" ? nurAnsehen(PULT_FEHLER[code]) : PULT_FEHLER[code]);
+/** Régler : la Geschäftsführung seule, et le serveur d'accord. Clé planspiel:rechte_1223 AN : le serveur seul (l'Administrator). */
+export const darfRegeln = (pult, profil) => (planspielRechteAn() || profil === "chefin") && !!pult && pult.darf === true;
 
 /** Les Stufen offertes pour un Ablauf : 0 … plafond ; [] pour la paie. */
 export function stufenWahl(a) {

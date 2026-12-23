@@ -9,6 +9,7 @@
 //  ÉCRITURE : deux gestes existants, au clic : « autonomie » (zwilling_autonomie_setzen) et « selbst » (zwilling_selbststaendigkeit_setzen :
 //  un Bereich à 1 = angehalten, null = wie für alle Bereiche).
 // ============================================================
+import { schalterAn } from "../../../../../lib/schalterKarte.js";
 import { reglerPorten } from "../../../../zwillingRegler/etape7/stand.js";
 import { faellePorten } from "../../../../v2/ansicht/selbst/porten.js";
 import { rechtOderListe1219 } from "../../../../../lib/rollenRecht1219.js";
@@ -28,7 +29,8 @@ async function rpc(name, args) {
 /** La fonction n'est pas (encore) posée sur ce serveur. */
 export const fehltNoch = (e) => !!e && (e.code === "PGRST202" || e.code === "42883");
 export const AUTOPILOT_LESER = Object.freeze({ faelle: () => faellePorten(rpc).faelle(TAGE), regler: () => reglerPorten().lesen(), seite: () => selbstPorten().lesen(),
-  seit: async () => { try { return await rpc("zwilling_autonomie_seit_lesen"); } catch (e) { if (fehltNoch(e)) return { fehlt: true }; throw e; } } });
+  // clé zwilling:aussetzen_1222 éteinte : rien n'est demandé (la fonction n'est peut-être pas posée) ; ce qui fut suspendu se lit encore dans le journal du Regler
+  seit: () => schalterAn("zwilling:aussetzen_1222") !== true ? Promise.resolve({ fehlt: true }) : rpc("zwilling_autonomie_seit_lesen").then((x) => x, (e) => { if (fehltNoch(e)) return { fehlt: true }; throw e; }) });
 const sicher = (f) => Promise.resolve().then(f).then((r) => (r == null || r.fehler ? null : r), () => null);
 
 export async function autopilotLesen({ profil = "", schon = null, leser = AUTOPILOT_LESER, leitung = rechtOderListe1219("sonder.vollzugriff", profil, PLANSPIEL_LEITUNG) } = {}) {

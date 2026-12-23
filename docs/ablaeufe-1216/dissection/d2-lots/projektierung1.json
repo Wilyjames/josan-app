@@ -72,7 +72,7 @@
     [
      1,
      300,
-     "Plan de pose d'un Warnsystem : profilDesBlatts (profil maison sinon liste), warngeberStandorte (pose aux limites, gestreckt si le compte maison étire le pas, chaîne courte avec restM), montagezeit seulement si haus.aufbau.montageMinuten, reihenfolge proposée ; blattAufstellplan numérote WG/Z/ES/AS par km, câble entre voisins, portée radio/repeater, contrôle des limites du profil avec liste ungeprueft ; aufstellplan agrège et ajoute aufbau_reihenfolge_vorschlag. Calcul pur, Hinweise en codes, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "Plan de pose d'un Warnsystem : profilDesBlatts (profil maison sinon liste), warngeberStandorte (pose aux limites, gestreckt si le compte maison étire le pas, chaîne courte avec restM), montagezeit seulement si haus.aufbau.montageMinuten, reihenfolge proposée ; blattAufstellplan numérote WG/Z/ES/AS par km, câble entre voisins, portée radio/repeater, contrôle des limites du profil avec liste ungeprueft ; aufstellplan agrège et ajoute aufbau_reihenfolge_vorschlag. Calcul pur, Hinweise en codes, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ],
     [
      301,
@@ -112,7 +112,7 @@
     [
      1,
      113,
-     "Sérialisation CSV d'un dossier (csvFeld de lib/export/datev.js, point-virgule, CRLF, virgule décimale) : tabelle31Csv, blaetterCsv, stuecklisteCsv, hinweiseCsv (avec quittiert von/zeit/bemerkung), schichtenCsv ; austauschDateien rend le JSON (anonyme ou non) + 5 CSV prêts à télécharger. Aucune écriture serveur. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Sérialisation CSV d'un dossier (csvFeld de lib/export/datev.js, point-virgule, CRLF, virgule décimale) : tabelle31Csv, blaetterCsv, stuecklisteCsv, hinweiseCsv (avec quittiert von/zeit/bemerkung), schichtenCsv ; austauschDateien rend le JSON (anonyme ou non) + 5 CSV prêts à télécharger. Aucune écriture serveur. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -407,7 +407,7 @@
     [
      1,
      131,
-     "Écran d'échange : export JSON (anonyme ou non) et CSV via downloadText/csvMitBom, ZIP par zipBauen + dateiSpeichern (téléchargements locaux) ; import : fichier lu, dossierImport avec idNeu et akteur, aperçu (numéro, herkunft au jour de Berlin c3oxUtc, quittungen gardées/rejetées), puis « Als neues Dossier übernehmen » appelle onImport = dossierUebernehmen de ProjektierungBereich.jsx:598 (écriture du dossier neuf, lot projektierung2). Aucune écriture directe ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Écran d'échange : export JSON (anonyme ou non) et CSV via downloadText/csvMitBom, ZIP par zipBauen + dateiSpeichern (téléchargements locaux) ; import : fichier lu, dossierImport avec idNeu et akteur, aperçu (numéro, herkunft au jour de Berlin c3oxUtc, quittungen gardées/rejetées), puis « Als neues Dossier übernehmen » appelle onImport = dossierUebernehmen de ProjektierungBereich.jsx:598 (écriture du dossier neuf, lot projektierung2). Aucune écriture directe ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -482,7 +482,7 @@
     [
      281,
      571,
-     "Composant Ablauf : chaque geste (übernehmen, entfernen, quittieren, Quittung zurück, zurückholen, neue Version avec Grund, Planprüfung bestätigen / zurück an den Planer avec Grund, « Zur Planprüfung geben » + pruefPersonSetzen si prueferPersonAn, sortie « Blatt als PDF » qui marque exportiert via alsExportiertMarkieren) rend le dossier au parent par onDossier — l'écriture est dossierSpeichern de ProjektierungBereich (lot projektierung2) ; lecture des comptes Prüfer pruefKandidatenLesen ; blattOeffnen fabrique le PDF (blattPdf, pdfZeigen) sans le déposer au registre ici ; fil du dossier (spur) affiché. Aucune cloche au passage zur_pruefung depuis cet écran. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Composant Ablauf : chaque geste (übernehmen, entfernen, quittieren, Quittung zurück, zurückholen, neue Version avec Grund, Planprüfung bestätigen / zurück an den Planer avec Grund, « Zur Planprüfung geben » + pruefPersonSetzen si prueferPersonAn, sortie « Blatt als PDF » qui marque exportiert via alsExportiertMarkieren) rend le dossier au parent par onDossier — l'écriture est dossierSpeichern de ProjektierungBereich (lot projektierung2) ; lecture des comptes Prüfer pruefKandidatenLesen ; blattOeffnen fabrique le PDF (blattPdf, pdfZeigen) sans le déposer au registre ici ; fil du dossier (spur) affiché. Aucune cloche au passage zur_pruefung depuis cet écran. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -582,7 +582,7 @@
     [
      1,
      103,
-     "« Heute zu tun » (Baustein 5, clé projektierung:heute_zu_tun) : lit le verdict de l'Abgleich posé en mémoire (useAbgleichErgebnis, abgleichStand.js) et la tafel du Wochenplan, heuteZuTun range les tâches la plus proche d'abord (aujourd'hui/morgen), un bouton par ligne vers le Kasten (oeffneZiel), le dossier (onOeffnen) ou la lecture du PDF (onLesen) ; affiche « Besetzung wird noch geprüft » tant que le verdict manque. Lecture et navigation seules, aucune cloche ni écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "« Heute zu tun » (Baustein 5, clé projektierung:heute_zu_tun) : lit le verdict de l'Abgleich posé en mémoire (useAbgleichErgebnis, abgleichStand.js) et la tafel du Wochenplan, heuteZuTun range les tâches la plus proche d'abord (aujourd'hui/morgen), un bouton par ligne vers le Kasten (oeffneZiel), le dossier (onOeffnen) ou la lecture du PDF (onLesen) ; affiche « Besetzung wird noch geprüft » tant que le verdict manque. Lecture et navigation seules, aucune cloche ni écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 01c82af2eae) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 9b2b70eddf5) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -885,7 +885,7 @@
      "cible": "logEreignis domaine plan, aktion schicht_geaendert, quelle projektierung, positionen"
     }
    ],
-   "ecran": "BesetzungAbgleich (src/modules/projektierung/components/BesetzungAbgleich.jsx:115) monté par ProjektierungBereich (src/modules/projektierung/components/ProjektierungBereich.jsx:802), onglet Abgleich",
+   "ecran": "BesetzungAbgleich (src/modules/projektierung/components/BesetzungAbgleich.jsx:115) monté par ProjektierungBereich (src/modules/projektierung/components/ProjektierungBereich.jsx:792), onglet Abgleich",
    "bouton": "« N offene Positionen im Wochenplan anlegen »",
    "declencheur": "clic",
    "suivants": [],
@@ -1148,7 +1148,7 @@
      "cible": "registerRepository.ablegen fiche ausgangsdokument + zeigerSetzenViele vers les Kästen du plan"
     }
    ],
-   "ecran": "DossierPdfKnopf (src/modules/projektierung/components/DossierPdfKnopf.jsx:40) et ErgebnisSeite (src/modules/projektierung/components/ErgebnisSeite.jsx:63) via onPdf = ProjektierungBereich.pdfAblegen (src/modules/projektierung/components/ProjektierungBereich.jsx:569-508)",
+   "ecran": "DossierPdfKnopf (src/modules/projektierung/components/DossierPdfKnopf.jsx:40) et ErgebnisSeite (src/modules/projektierung/components/ErgebnisSeite.jsx:63) via onPdf = ProjektierungBereich.pdfAblegen (src/modules/projektierung/components/ProjektierungBereich.jsx:559-508)",
    "declencheur": "clic",
    "profil": "einsatzleiter",
    "peutAussi": [

@@ -12,7 +12,7 @@
 //      → remonte à l'Überwachung du demandeur (Teamleiter/GF). Fil de
 //      messages bidirectionnel tout au long.
 // ============================================================
-import { oderLuecke, zahlOderStrich } from "../../../lib/planUngelesen.js"; import { createContext, useCallback, useContext, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { TodoIc } from "../todoIkon.jsx"; import BerichtKennzahlenBand, { BerichtKachelKontext } from "./BerichtKennzahlenBand.jsx"; import { berichtKennzahlenAn } from "../../koordination/kachelKennzahlen.js"; import { tagesberichtAn, TAGESBERICHT_ANSICHT } from "../../tagesbericht/schalter.js"; import { useQuery } from "@tanstack/react-query"; import { queryClient } from "../../../data/queryClient.js"; import TagesberichtVorschlag from "../../zwillingRegler/verhalten/TagesberichtZwilling.jsx";   // GF-20 K23.13b (koordination:bericht_kennzahlen) ; A-ersatz (fiche TB.2 FICHE 1) : la clé du module (déjà dans la coque) ; le dépôt et la règle du module se chargent À LA DEMANDE, seulement sous la clé
+import { oderLuecke, zahlOderStrich, QUELLE } from "../../../lib/planUngelesen.js"; import { createContext, useCallback, useContext, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { TodoIc } from "../todoIkon.jsx"; import BerichtKennzahlenBand, { BerichtKachelKontext } from "./BerichtKennzahlenBand.jsx"; import { berichtKennzahlenAn } from "../../koordination/kachelKennzahlen.js"; import { tagesberichtAn, TAGESBERICHT_ANSICHT } from "../../tagesbericht/schalter.js"; import { useQuery } from "@tanstack/react-query"; import { queryClient } from "../../../data/queryClient.js"; import TagesberichtVorschlag from "../../zwillingRegler/verhalten/TagesberichtZwilling.jsx";   // GF-20 K23.13b (koordination:bericht_kennzahlen) ; A-ersatz (fiche TB.2 FICHE 1) : la clé du module (déjà dans la coque) ; le dépôt et la règle du module se chargent À LA DEMANDE, seulement sous la clé
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { vorratRuheVorschlaege } from "../../tagesbericht/vorratRuhe.js";   // C4 (26.11, tagesbericht:vorrat_ruhe ; AUS : la même liste)
 import { tt } from "../../../i18n.js"; import { Suspense } from "react"; import { faul } from "../../../components/FaulerBildschirm.jsx"; import { todoAblaufZeigen } from "../../tagesbericht/ablaufSicht.js"; import { tagesberichtAblaufAn } from "../../tagesbericht/schalter.js";   // M3-AS (07.12) point 2 : cle tagesbericht:ablauf_sicht_1207 (AUS : rien de monte, rien de charge) ; sur une ligne existante (le banc tb-ersatz garde le nombre de lignes)
 // 03.09.2026 — la boîte de la maison entre dans le coin todo : voir
@@ -866,11 +866,11 @@ export default function TodoEcke({ drole, kontoId, toast, week, lnState, mitarbe
             </div>
           )}
           <div className="kf-lt-betraege" style={{ marginBottom: 10 }}>
-            <div className="kf-lt-b frei"><span className="lbl" style={{ margin: 0 }}>{tt("offen")}</span><b>{zahlOderStrich(zus.offen)}</b></div>
+            <div className="kf-lt-b frei"><span className="lbl" style={{ margin: 0 }}>{tt("offen")}</span><b>{zahlOderStrich(zus.offen, QUELLE.aufgaben)}</b></div>
             <div className="kf-lt-b"><span className="lbl" style={{ margin: 0 }}>{tt("überfällig")}</span>
-              <b style={{ color: zus.ueberfaellig ? "var(--st-gefahr)" : undefined }}>{zahlOderStrich(zus.ueberfaellig)}</b></div>
-            <div className="kf-lt-b"><span className="lbl" style={{ margin: 0 }}>{tt("kritisch")}</span><b>{zahlOderStrich(zus.kritisch)}</b></div>
-            <div className="kf-lt-b"><span className="lbl" style={{ margin: 0 }}>{tt("erledigt")}</span><b>{zahlOderStrich(zus.erledigt)}</b></div>
+              <b style={{ color: zus.ueberfaellig ? "var(--st-gefahr)" : undefined }}>{zahlOderStrich(zus.ueberfaellig, QUELLE.aufgaben)}</b></div>
+            <div className="kf-lt-b"><span className="lbl" style={{ margin: 0 }}>{tt("kritisch")}</span><b>{zahlOderStrich(zus.kritisch, QUELLE.aufgaben)}</b></div>
+            <div className="kf-lt-b"><span className="lbl" style={{ margin: 0 }}>{tt("erledigt")}</span><b>{zahlOderStrich(zus.erledigt, QUELLE.aufgaben)}</b></div>
           </div>
           {form && <SelbstFormular onSave={save} onClose={() => setForm(false)} toast={toast} />}
           {bereich === "meine" && ansicht === "kalender" &&
@@ -952,7 +952,7 @@ export default function TodoEcke({ drole, kontoId, toast, week, lnState, mitarbe
         const zone = (n, titel, items, hint) => (
           <section className="sec">
             <div className="sec-h"><span className="sec-n">{secIkone(n)}</span>
-              <span className="sec-t">{titel} ({zahlOderStrich(items.length)})</span>
+              <span className="sec-t">{titel} ({zahlOderStrich(items.length, QUELLE.aufgaben)})</span>
               {gefiltert && <><span className="grow" /><button className="btn-ghost sm no-print" onClick={() => setSelIso(null)}>✕ {tt("Filter")}</button></>}
             </div>
             <div className="sec-b">
@@ -963,9 +963,9 @@ export default function TodoEcke({ drole, kontoId, toast, week, lnState, mitarbe
         );
         if (gefiltert) return zone("•", tt("Aufgaben am") + " " + tagLbl(selIso), liste, tt("Keine Aufgabe an diesem Tag."));
         return (<>
-          {zone("☀️", tt("Heute zu erledigen (inkl. überfällig)"), heute, tt(oderLuecke("Heute ist nichts fällig.")))}
-          {zone("⏳", tt("Mit Frist — bis zum Erledigen"), mitFrist, tt(oderLuecke("Keine Aufgabe mit kommender Frist.")))}
-          {zone("•", tt("Ohne Frist / sonstige"), ohneFrist, tt(oderLuecke("Nichts Offenes ohne Frist.")))}
+          {zone("☀️", tt("Heute zu erledigen (inkl. überfällig)"), heute, tt(oderLuecke("Heute ist nichts fällig.", QUELLE.aufgaben)))}
+          {zone("⏳", tt("Mit Frist — bis zum Erledigen"), mitFrist, tt(oderLuecke("Keine Aufgabe mit kommender Frist.", QUELLE.aufgaben)))}
+          {zone("•", tt("Ohne Frist / sonstige"), ohneFrist, tt(oderLuecke("Nichts Offenes ohne Frist.", QUELLE.aufgaben)))}
           {erledigt.length > 0 && zone("✓", tt("Erledigt"), erledigt, "")}{abgebrochen.length > 0 && zone("✕", tt("Storniert / verworfen"), abgebrochen, "")}
         </>);
       })()}

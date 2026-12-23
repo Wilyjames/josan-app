@@ -37,7 +37,7 @@ export default function ProjektAuftrag({ projekt, darf = false, lesen = auftragL
     } finally { setLaeuft(false); }
   };
   const knopf = (aktiv, text, onClick, key, data) => (
-    <button key={key} type="button" className={aktiv ? "btn-dark sm" : "btn-ghost sm"} aria-pressed={aktiv} disabled={!darf || laeuft} onClick={onClick} {...data}>{aktiv ? "✓ " : ""}{tt(text)}</button>
+    <button key={key} type="button" className={aktiv ? "btn-dark sm" : "btn-ghost sm"} aria-pressed={aktiv} disabled={!darf || laeuft} title={!darf ? tt("Art und Priorität stellen Geschäftsführung, Administrator und Projektmanager ein.") : undefined} onClick={onClick} {...data}>{aktiv ? "✓ " : ""}{tt(text)}</button>
   );
   return (
     <section className="sec" data-projekt-auftrag="">

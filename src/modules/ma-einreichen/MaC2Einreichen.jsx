@@ -1,6 +1,6 @@
 // AUTO — scripts/maquette/extraire.mjs scripts/maquette/ecrans/ma-c2-einreichen.json (conversion brute)
 // Source : maquettes/team.html#ma, 8 vues, conteneur #wsheet.
-import DatumFeld from "../../components/DatumFeld.jsx"; import { useState } from "react"; import { useC2Escape, dateiName, dateiLeeren } from "./c2Tasten.js";
+import DatumFeld from "../../components/DatumFeld.jsx"; import { krankHeuteAn } from "../ma-design/krankHeute1223.jsx"; import { heuteIso } from "../../lib/dates.js"; import { useState } from "react"; import { useC2Escape, dateiName, dateiLeeren } from "./c2Tasten.js";
 import { tippe, NUR_ANSICHT_EINREICHEN } from "./ma-c2-verdrahtung.js"; import { einreichenAbteilungLabel } from "../chat/einreichenZiel.js"; import { antragEntscheiderWort } from "../antraege/logic.js"; import { krankEmpfaengerText } from "./krankEmpfaenger.js";   // J2 13.12 (Z1 f) : la Krankmeldung dit ses vrais destinataires · Proprietaire 09.11.2026 : le menu dit le routage (une seule table)
 
 export function C2Menu({ onAktion, nurLesen = false }) { useC2Escape(onAktion);
@@ -210,7 +210,7 @@ export function C2Krank({ onAktion, onSenden, fehler = "", fehlerFeld = [], onFe
                   Krank von
                   <i>*</i>
                 </span>
-                <DatumFeld id="wf-von" className="mx-c2-dat" defaultValue="" aria-invalid={fehlerFeld.includes("wf-von") ? "true" : undefined} />
+                <DatumFeld id="wf-von" className="mx-c2-dat" defaultValue={krankHeuteAn() ? heuteIso() : ""} aria-invalid={fehlerFeld.includes("wf-von") ? "true" : undefined} />
                 <small data-for="wf-von" />
               </label>
               <label className="mx-fld">

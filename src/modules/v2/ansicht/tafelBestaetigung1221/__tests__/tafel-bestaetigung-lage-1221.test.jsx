@@ -8,7 +8,7 @@
 //  ④ l'hôte : tafelDazu(el) sans 2e argument = comme hier ; V2Tafel rendu AUS = rendu sans `lage`.
 //  Données INVENTÉES, aucune I/O, aucun nom, aucun montant.
 // ============================================================
-import { describe, it, expect, afterEach } from "vitest";
+import { vorMa3Tafel } from "../../../../../__tests__/_ma3-nicht-gelesen-1223.js"; import { describe, it, expect, afterEach } from "vitest";
 import { createElement as h } from "react";
 import { renderToStaticMarkup as r } from "react-dom/server";
 import { schalterLeserSetzen } from "../../../../../lib/schalterKarte.js";
@@ -120,7 +120,7 @@ describe("④ le relais Lage → Tafel", () => {
     const fs = require("node:fs"), path = require("node:path"), { execFileSync } = require("node:child_process");
     const W = path.resolve(__dirname, "../../../../../..");
     for (const p of ["src/modules/v2/ansicht/tafel/V2Tafel.jsx", "src/modules/v2/ansicht/tafel/tafelWelt.js", "src/modules/v2/ansicht/lage/V2LageVoll.jsx"]) {
-      const neu = fs.readFileSync(path.join(W, p), "utf8").split("\n");
+      const neu = fs.readFileSync(path.join(W, p), "utf8").split("\n").map(vorMa3Tafel);
       const alt = execFileSync("git", ["show", `36289ec2303:${p}`], { cwd: W }).toString("utf8").split("\n");
       expect(neu.length, p).toBe(alt.length);
       // P7 (fix:v2_lage_horizont_1221) : DEUX lignes de V2LageVoll.jsx, nommées, changées en place ; toute autre ligne changée → rouge

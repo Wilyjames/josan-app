@@ -21,6 +21,7 @@ describe('la porte', () => {
     for (const d of ['mitarbeiter', null]) expect([d, zwillingFragt('Was brennt heute?', { drole: d })]).toEqual([d, null]);
     for (const d of ['einsatzleiter', 'fuhrpark']) { expect([d, zwillingFragt('Was brennt heute?', { drole: d })]).toEqual([d, { q: { art: 'liegt' }, fall: null }]); expect([d, zwillingFragt('Wer kann einspringen?', { drole: d })]).toEqual([d, null]) } expect(zwillingFragt('Was brennt heute?', null)).toBe(null)
     expect(zwillingFragt('Was liegt bei mir?', { drole: 'fuhrpark' })).toEqual({ q: { art: 'liegt' }, fall: null }); expect(zwillingFragt('Was liegt bei mir?', { drole: 'mitarbeiter' })).toBe(null)   // LA liste : chaque profil du bureau
+    expect(zwillingFragt('was muss ich heute noch entscheiden', { drole: 'einsatzleiter' })).toEqual({ q: { art: 'liegt' }, fall: null }); expect((zwillingFragt('was muss ich heute noch entscheiden', CHEFIN) || {}).q || null).toBe(null)   // die Leitung : ihre Entscheidungsliste
     AN.eins = false; expect(zwillingFragt('Was liegt bei mir?', { drole: 'fuhrpark' })).toBe(null); expect(zwillingWaermen(CHEFIN)).toBe(undefined); expect(zwillingFragt('Was brennt heute?', CHEFIN)).toBe(null); expect(zwillingOeffnen({ ziel: { fall: 'a' } }, CHEFIN).ok).toBe(false); AN.eins = true; AN.fassung = false; expect(zwillingFragt('Was brennt heute?', CHEFIN)).toEqual({ q: { art: 'liegt' }, fall: null }); expect(zwillingFragt('Was ist der Engpass?', CHEFIN)).toBe(null)
   })
   it('une lecture qui échoue rend la réponse d’hier et le dit', async () => {

@@ -13,7 +13,8 @@
 //  Aucun montant (les km seulement), aucune donnée de santé (le motif d'une absence n'est pas lu).
 // ============================================================
 import { fahrgemeinschaftInfo } from "./ressourcenInfo1223.js";   // ressourcen:info_1223 (AUS : le Befund tel quel)
-import { fahrzeugNutzungssperre } from "../../fuhrpark/logic.js"; import { amTagDatum, fahrzeugEinsatzFehler, fgPlanGeaendert, planEintraegeAm } from "../../fahrgemeinschaft/logic.js"; import { schalterAn } from "../../../lib/schalterKarte.js"; const ohneIdAn = () => { try { return schalterAn("fix:namen_ohne_id_1219") === true; } catch { return false; } };   // E2 fix:namen_ohne_id_1219
+import { FAHRZEUG_WEG, sperreAmTag } from "../../fahrgemeinschaft/wagenDerFahrt1223.js"; import { fgPlanGeaendert, planEintraegeAm } from "../../fahrgemeinschaft/logic.js"; import { schalterAn } from "../../../lib/schalterKarte.js"; const ohneIdAn = () => { try { return schalterAn("fix:namen_ohne_id_1219") === true; } catch { return false; } };   // E2 fix:namen_ohne_id_1219
+import { handAlsFg } from "../../fahrgemeinschaft/handfahrten1223.js";
 
 const HORIZONT = 14;
 const plus = (t, n) => { const d = new Date(`${t}T12:00:00Z`); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
@@ -41,7 +42,7 @@ export function baustellenOhneFahrt({ weeks = [], fahrgemeinschaften = [], planA
 }
 
 /** Le Befund. `weeks` : le plan ; `fahrgemeinschaften` : les groupes confirmés ; `vorschlaege` : les propositions. */
-export function fahrgemeinschaftBefund({ weeks = [], fahrgemeinschaften = [], vorschlaege = [], heute = "", zuVorschlaegen = null, probleme = null, zuSeg = null, fahrzeuge = undefined } = {}) {
+export function fahrgemeinschaftBefund({ weeks = [], fahrgemeinschaften = [], vorschlaege = [], heute = "", zuVorschlaegen = null, probleme = null, zuSeg = null, fahrzeuge = undefined, handfahrten = null } = {}) {
   const bis = plus(heute, HORIZONT - 1);
   const imFenster = (t) => t && t >= heute && t <= bis;
   const planJe = new Map();
@@ -63,7 +64,7 @@ export function fahrgemeinschaftBefund({ weeks = [], fahrgemeinschaften = [], vo
         if (fahrzeuge === undefined || !fg.fahrzeugId || fg.fahrzeugId === "privat") continue;
         if (!Array.isArray(fahrzeuge) || !fahrzeuge.length) { ohneFzUrteil++; continue; }
         const fz = fahrzeuge.find((x) => x && x.id === fg.fahrzeugId);
-        const sperre = fz ? fahrzeugEinsatzFehler(fz, { sperre: fahrzeugNutzungssperre(fz, amTagDatum(fg.datum) || new Date()) }) : "Fahrzeug existiert nicht mehr im Fuhrpark";
+        const sperre = fz ? sperreAmTag(fz, fg.datum) : FAHRZEUG_WEG;
         if (!sperre) continue;
         problem++;
         zeilen.push({ key: fg.id || `${fg.datum}|${fg.baustelle}`, tag: kurz(fg.datum), klein: "Fahrzeug gesperrt", wer: fg.baustelle || "Fahrgemeinschaft", was: `Fahrer ${nameZeigen(fg.fahrer) || "—"}`,
@@ -101,7 +102,9 @@ export function fahrgemeinschaftBefund({ weeks = [], fahrgemeinschaften = [], vo
   }
   // 23.12.2026 — « ruhig » alors qu'une équipe n'avait aucune Fahrt : chaque Baustelle avec 2 personnes ou plus un jour
   // sans Fahrgemeinschaft est nommée, une ligne par Baustelle. Un simple hinweis (info), jamais avant un groupe à refaire.
-  const ohne = baustellenOhneFahrt({ weeks, fahrgemeinschaften, planAm, heute, tage: HORIZONT });
+  // Z5 23.12 : une Fahrt saisie au bureau (« Neue Fahrt ») est une Fahrt ; le même écran la montrait et disait « ohne Fahrt ».
+  const gesetzt = (Array.isArray(handfahrten) ? handfahrten : []).filter((f) => f && f.id && !f.geloescht).map(handAlsFg);
+  const ohne = baustellenOhneFahrt({ weeks, fahrgemeinschaften: gesetzt.length ? [...(Array.isArray(fahrgemeinschaften) ? fahrgemeinschaften : []), ...gesetzt] : fahrgemeinschaften, planAm, heute, tage: HORIZONT });
   for (const o of ohne.slice(0, 5)) zeilen.push({
     key: `ohne|${o.baustelle}`, tag: kurz(o.tage[0]), klein: "ohne Fahrt", wer: o.baustelle, was: `${o.tage.length} ${o.tage.length === 1 ? "Tag" : "Tage"}, bis zu ${o.personen} Personen`,
     grund: "Noch keine Fahrgemeinschaft bestätigt", warum: [`Betroffen: ${o.tage.map(kurz).join(", ")}`], ton: "info", rang: 3 });
