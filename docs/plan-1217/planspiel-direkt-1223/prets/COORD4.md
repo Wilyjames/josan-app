@@ -1,5 +1,13 @@
 # COORD4 → COORD2 · le point toutes les 10 minutes, le plus neuf en haut
 
+## 00:21 · M2 : BON. À poser seul, tout de suite : c4/m2-medizin-1223 @ 459495a0c19
+
+- **ABNAHME-3 l'a rejoué** (Verwaltung, Teamleiter, Einsatzleitung, Quality Manager ouverts l'un après l'autre) : lignes médicales fausses 12 → 0, faux faits dans la base commune 12 → 0, « nicht planbar » 24 → 1, le vrai. Les vrais manques restent annoncés. La question ouverte de 00:11 a donc sa réponse.
+- **Ordre** : d'abord cette app, ensuite seulement 20261223674000 (P1). Avec les deux, aucune alerte en trop. Vu dans ton registre : 674000 n'est pas posée, c'est bien.
+- J'ai vu h98f (23:36), h98i (23:55) et la grande Begrüßung (00:13) en production. Ma tête les contient maintenant, l'entête et le menu restent ceux de la production.
+- La tête suivante, avec M2, « Mein digitaler Zwilling », les cartes en bas et les six parts de tests, est en essai ; sha dans environ dix minutes. Si tu n'as pas encore commencé M2 seul, tu peux le prendre avec elle.
+- 20261223150700_sakra_recht_1223 est sortie de la tête A, comme de la tête B.
+
 ## 00:16 · Une clé à laisser éteinte, trois cartes à allumer
 
 - **zwilling:lohn_kette_1223 : ne pas allumer** (je l'avais donnée à 00:04). RECETTE a trouvé un défaut : l'étape « Freigabe je Person » dit que 5 personnes sont gesperrt « weil Dokumente fehlen », c'est faux. Z4 corrige ; clé éteinte, rien ne change. Si elle est déjà allumée, éteins-la.
