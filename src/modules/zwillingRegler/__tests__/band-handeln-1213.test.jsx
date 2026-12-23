@@ -240,7 +240,7 @@ describe("⑥ l'état réel : seul l'écran ln gagne la capacité 9", () => {
   it("le clic « Zuerst » de la bande n'écrit rien : il ouvre l'ancre (go)", () => {
     const band = lies("src/modules/zwillingRegler/etape5/ZwillingModulBand.jsx");
     expect(band).toContain('data-geste="beste-aktion" onClick={() => gehe(s.beste)}');
-    expect(band).toContain("const gehe = (e) => { if (typeof go === \"function\") go(view, e && e.anker ? { anker: e.anker } : undefined); };");
+    expect(band).toContain("const gehe = (e) => { if (typeof go === \"function\") go((e && e.sicht) || view, e && e.anker ? { anker: e.anker } : undefined); };");
   });
   it("aucune ligne du catalogue d'une règle de la bande n'est rattachée à la seule main (kette / modell / dauerauftrag)", () => {
     // n°66 (C3 NP-1220) : une migration dont le NOM est de la paie n'est jamais lue (exclue par le nom AVANT la lecture, comptée : 79).

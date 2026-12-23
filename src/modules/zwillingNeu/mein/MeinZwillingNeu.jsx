@@ -13,6 +13,7 @@ import Unklar from "./Unklar.jsx";
 import { Antwort, hier, Hinweis, Laedt, mitAntwort, Reihe, wo } from "./Reihe.jsx";
 import { zahl } from "./auftraege.js";
 import { flaecheVon, hoeheSetzen, obenDanach } from "./rollen.js";
+import { lageVon, passtZu, SUCHE_AB } from "./lage.js";
 import "./mein.css";
 
 const L = (x) => (Array.isArray(x) ? x : []);
@@ -25,10 +26,10 @@ const mitUhr = (s) => (s && /\d\d:\d\d$/.test(s.text || "") ? { ...s, text: `${s
 const ablaufVon = (e) => { if (!e || e.art !== "ablauf") return null; if (e.regel === "ablauf") return e.id; const m = /^netz:(.+)#[^#]*$/.exec(L(e.ids)[0] || e.id); return m ? m[1] : null; };
 
 /** D'abord ce que cette personne porte ; ce qu'elle ne fait que voir vient dessous, sous son propre titre. */
-function Jetzt({ eintraege, oeffnen, meldung }) {
+function Jetzt({ eintraege, oeffnen, meldung, gesagt = false }) {
   const mein = eintraege.filter((e) => e.meins !== false), sicht = eintraege.filter((e) => e.meins === false), karten = (name, l, vorn) => mitAntwort(name, l, (e, i) => <ZnEintrag key={e.id} eintrag={e} erste={vorn && i === 0} oeffnen={(z, x) => oeffnen(z, x, wo(name, e.id, i))} />, meldung);
   return <>{mein.length ? <ol className="zn-liste">{karten("jetzt", mein, true)}</ol> : null}
-    {sicht.length ? <><p className="zn-zwischen">{tt(mein.length ? "Das siehst du mit, zuständig sind andere" : "Dir selbst ist nichts zugeteilt. Das siehst du mit, zuständig sind andere")}</p><ul className="zn-liste">{karten("sicht", sicht, !mein.length)}</ul></> : null}</>;
+    {sicht.length ? <><p className="zn-zwischen">{tt(mein.length || gesagt ? "Das siehst du mit, zuständig sind andere" : "Dir selbst ist nichts zugeteilt. Das siehst du mit, zuständig sind andere")}</p><ul className="zn-liste">{karten("sicht", sicht, !mein.length)}</ul></> : null}</>;
 }
 
 function Getan({ getan, laeuft, meldung, onRueck }) {
@@ -43,7 +44,27 @@ function Getan({ getan, laeuft, meldung, onRueck }) {
   </>;
 }
 
-export default function MeinZwillingNeu({ liste, von = null, vorschlaege, getan, weil = null, jeProfil = false, leitung = false, onZiel, onRueck, onEiner, onAlle, gruppeLaden, laeuft = false, meldung = null, ablauf = null, dossier = null, entscheidungen = null, unklar = undefined, onKlaeren = null, weiteres = null }) {
+/** La situation en une phrase, puis un nombre par urgence : le toucher ouvre exactement ces lignes. */
+function Situation({ lage, stufe, waehlen }) {
+  return <div className="zn-lage" data-anker="zn.lage">
+    <p className="zn-lage-satz">{tt(lage.satz)}</p>
+    {lage.stufen.length ? <div className="zn-stufen">{lage.stufen.map((x) => <button key={x.id} type="button" className="zn-stufe" data-stufe={x.id} aria-pressed={stufe === x.id} onClick={() => waehlen(stufe === x.id ? null : x.id)}><b>{x.eintraege.length}</b> <span>{tt(x.name)}</span></button>)}</div> : null}
+  </div>;
+}
+/** La liste entière : un titre et un compte par urgence ; longue, avec une recherche en haut. */
+function Alle({ lage, karten, stufe, oeffnen, meldung, zu }) {
+  const [frage, setFrage] = useState(""), da = lage.stufen.filter((x) => !stufe || x.id === stufe).map((x) => ({ ...x, eintraege: x.eintraege.filter((e) => passtZu(e, frage)) })).filter((x) => x.eintraege.length);
+  return <>
+    {karten.length > SUCHE_AB ? <label className="zn-suche"><span>{tt("In dieser Liste suchen")}</span><input type="search" value={frage} onChange={(e) => setFrage(e.target.value)} placeholder={tt("Baustelle, Name oder Datum")} /></label> : null}
+    {da.map((x, i) => <section key={x.id} className="zn-gruppe-zeit" data-zeit={x.id}><h4>{tt(x.name)} <small>{x.eintraege.length}</small></h4><ul className="zn-liste">{mitAntwort(`zeit-${x.id}`, x.eintraege, (e, n) => <ZnEintrag key={e.id} eintrag={e} erste={i === 0 && n === 0} oeffnen={(z, y) => oeffnen(z, y, wo(`zeit-${x.id}`, e.id, n))} />, meldung)}</ul></section>)}
+    {da.length ? null : <Hinweis role="status">{tt("Dazu ist hier nichts offen.")}</Hinweis>}
+    <ZnKnopf data-geste="zn-weniger" onClick={zu}>{tt("Nur das Wichtigste zeigen")}</ZnKnopf>
+  </>;
+}
+/** Le Lohn a son propre compte, à part : le mois contrôlé dans cette session, sinon « noch nicht geprüft ». Un nombre, jamais un nom ni un montant. */
+const Lohn = ({ lohn, hin }) => (lohn ? <ZnAbschnitt data-anker="zn.lohn" titel={tt("Lohn")}><ul className="zn-reihen"><Reihe data-lohn={lohn.punkte ?? "ungeprueft"} was={tt(lohn.was)} unter={tt(lohn.unter)} knopf={lohn.ziel ? <ZnKnopf onClick={() => hin(lohn.ziel)}>{tt(lohn.geste)}</ZnKnopf> : null} /></ul></ZnAbschnitt> : null);
+
+export default function MeinZwillingNeu({ liste, von = null, vorschlaege, getan, weil = null, jeProfil = false, leitung = false, onZiel, onRueck, onEiner, onAlle, gruppeLaden, laeuft = false, meldung = null, ablauf = null, dossier = null, entscheidungen = null, unklar = undefined, onKlaeren = null, weiteres = null, heute = null, lohn = null }) {
   const wurzel = useRef(null), zurueck = useRef(null), hin = (...a) => obenDanach(wurzel.current, () => onZiel(...a));   // un autre écran s'ouvre par le haut
   const [einzeln, setEinzeln] = useState(null), [entAuf, setEntAuf] = useState(false);
   // une étape d'un Ablauf s'ouvre ici même, dans son Ablauf ; tout le reste à son endroit dans l'app
@@ -56,27 +77,33 @@ export default function MeinZwillingNeu({ liste, von = null, vorschlaege, getan,
   };
   // le détail prend la place de l'écran, depuis le haut ; « Zurück » ramène à la carte d'où l'on vient
   useLayoutEffect(() => { if (zurueck.current === null) return; hoeheSetzen(flaecheVon(wurzel.current), einzeln ? 0 : zurueck.current); if (!einzeln) zurueck.current = null; }, [einzeln]);
-  const [alle, setAlle] = useState(false), [mehrOffen, setMehrOffen] = useState(false);
+  const [alle, setAlle] = useState(false), [stufe, setStufe] = useState(null), [mehrOffen, setMehrOffen] = useState(false);
   // `karten` : la même liste, ce qui est à un autre et se répète en une ligne ; `vorlaeufig` sans carte : le premier calcul court, rien n'est encore sûr
-  const eintraege = L(liste && liste.eintraege), karten = (liste && liste.karten) || eintraege, vorn = L(liste && liste.vorn), danach = L(liste && liste.danach), nicht = L(liste && liste.nichtGelesen), laedt = L(liste && liste.laedt), eilig = L(liste && liste.andere), zeig = alle ? karten : vorn, wartet = !!liste && !zeig.length && eintraege.length > 0, ganz = !wartet && !laedt.length && !(liste && liste.vorlaeufig),   // `ganz` : tout est arrivé ; avant, un total bougerait sous les yeux (7, puis 103) : pas de total
+  const eintraege = L(liste && liste.eintraege), karten = (liste && liste.karten) || eintraege, vorn = L(liste && liste.vorn), danach = L(liste && liste.danach), nicht = L(liste && liste.nichtGelesen), laedt = L(liste && liste.laedt), eilig = L(liste && liste.andere), zeig = alle && !heute ? karten : vorn, wartet = !!liste && !zeig.length && eintraege.length > 0, ganz = !wartet && !laedt.length && !(liste && liste.vorlaeufig),   // `ganz` : tout est arrivé ; avant, un total bougerait sous les yeux (7, puis 103) : pas de total
+    // la phrase et ses nombres seulement quand tout est arrivé ; `heute` : le jour de Berlin, donné par le branchement
+    lage = heute && ganz && liste && eintraege.length ? lageVon(karten, heute, { sonst: !!(lohn && lohn.eigen) }) : null, offen = alle && !!lage, waehlen = (x) => { setStufe(x); setAlle(!!x); },
     neben = tt(jeProfil && !leitung ? "für dich" : "im ganzen Büro");
+  const lohnTeil = <><Lohn lohn={lohn} hin={(z) => hin(z, null, wo("lohn", "lohn", 0))} />{hier(meldung, "lohn") ? <Antwort meldung={meldung} /> : null}</>;   // chez la Lohnbuchhaltung c'est son propre travail : en haut
   return (
     <div ref={wurzel} className="zn-wurzel">
     {einzeln ? <div data-anker={einzeln.art === "dossier" ? "zn.dossier" : "zn.ablauf"}>{(einzeln.art === "dossier" ? dossier.zeigen : ablauf)(einzeln.id, () => setEinzeln(null))}</div> : null}
     <Zn data-schirm="mein" data-anker="mein-zwilling-neu" hidden={!!einzeln}>
-      <ZnAbschnitt data-anker="zn.jetzt" titel={<ZnTitel>{tt("Was jetzt bei dir liegt")}</ZnTitel>} neben={ganz && karten.length > zeig.length ? `${zeig.length} ${tt("von")} ${karten.length} ${tt("Karten")}` : null}>
+      {lohn && lohn.eigen ? lohnTeil : null}
+      <ZnAbschnitt data-anker="zn.jetzt" titel={<ZnTitel>{tt("Was jetzt bei dir liegt")}</ZnTitel>} neben={ganz && !offen && karten.length > zeig.length ? `${zeig.length} ${tt("von")} ${karten.length} ${tt("Karten")}` : null}>
         {liste && liste.hinweis ? <Hinweis data-anker="zn.vertretung">{tt(liste.hinweis)}</Hinweis> : null}
         {unklar && (unklar.zeilen.length || hier(meldung, "unklar")) ? <Unklar unklar={unklar} meldung={meldung} laeuft={laeuft} onKlaeren={onKlaeren} onZiel={hin} /> : null}
         {!unklar && hier(meldung, "unklar") ? <Antwort meldung={meldung} /> : null}
         {unklar === null ? <ZnUngelesen nichtGelesen={["Unklare Aufträge"]} /> : null}
-        {!liste ? <Laedt /> : wartet ? <Hinweis role="status" data-anker="zn.wartet">{tt("Deine Fälle werden geladen …")}</Hinweis> : eintraege.length ? <Jetzt eintraege={zeig} oeffnen={oeffnen} meldung={meldung} />
+        {lage ? <Situation lage={lage} stufe={alle ? stufe : null} waehlen={waehlen} /> : null}
+        {offen ? <Alle lage={lage} karten={karten} stufe={lage.stufen.some((x) => x.id === stufe) ? stufe : null} oeffnen={oeffnen} meldung={meldung} zu={() => { setAlle(false); setStufe(null); }} /> : !liste ? <Laedt /> : wartet ? <Hinweis role="status" data-anker="zn.wartet">{tt("Deine Fälle werden geladen …")}</Hinweis> : eintraege.length ? <Jetzt eintraege={zeig} gesagt={!!lage} oeffnen={oeffnen} meldung={meldung} />
           : <Hinweis data-anker="zn.nichts">{tt(laedt.length > 0 ? "Bisher liegt nichts bei dir. Weitere Fälle werden noch gelesen …" : nicht.length ? "Nichts offen, soweit gelesen." : unklar && unklar.zeilen.length ? "Sonst liegt gerade nichts bei dir." : "Gerade liegt nichts bei dir.")}</Hinweis>}
-        {!alle && !wartet && liste ? <ZnNeue neue={liste.neue} zeigen={liste.neueZeigen} /> : null}
-        {!alle && !wartet && karten.length > vorn.length ? <ZnKnopf data-geste="zn-alle" onClick={() => setAlle(true)}>{tt("Alle ansehen")}{ganz ? `: ${zahl(eintraege.length, "Fall", "Fälle")}` : ""}</ZnKnopf> : null}
+        {!offen && !wartet && liste ? <ZnNeue neue={liste.neue} zeigen={liste.neueZeigen} /> : null}
+        {!offen && !wartet && karten.length > vorn.length ? <ZnKnopf data-geste="zn-alle" onClick={() => setAlle(true)}>{tt("Alle ansehen")}{ganz ? `: ${zahl(karten.length, "Karte", "Karten")}` : ""}</ZnKnopf> : null}
         {von ? <Hinweis data-anker="zn.alt">{tt("Letzte Lesung")}: {von} {tt("Uhr")}</Hinweis> : <ZnZeit stand={mitUhr(liste && liste.stand)} />}
         <ZnUngelesen nichtGelesen={nicht} laedt={laedt} />
         {L(liste && liste.gruppen).length > 1 ? <details className="zn-mehr" data-anker="zn.themen"><summary>{tt("Nach Thema")}</summary><ul className="zn-liste">{mitAntwort("themen", liste.gruppen, (g, i) => <ZnGruppe key={g.regel} gruppe={g} oeffnen={(z, x) => hin(z, x, wo("themen", g.regel, i))} />, meldung)}</ul></details> : null}
       </ZnAbschnitt>
+      {lohn && lohn.eigen ? null : lohnTeil}
       {eilig.length ? <ZnAbschnitt titel={tt("Eilig bei anderen")} data-andere={eilig.length}><ul className="zn-liste">{mitAntwort("eilig", eilig.slice(0, 5), (e, i) => <ZnEintrag key={e.id} eintrag={e} oeffnen={(z, x) => oeffnen(z, x, wo("eilig", e.id, i))} />, meldung)}</ul>{eilig.length > 5 ? <Hinweis>{zahl(eilig.length - 5, "weiterer Fall", "weitere Fälle")}</Hinweis> : null}</ZnAbschnitt> : null}
       <div className="zn-zwei">
         <ZnAbschnitt data-anker="zn.getan" titel={tt("Was der Zwilling heute getan hat")} neben={neben}>
