@@ -1,0 +1,12 @@
+/* ZWILLING NEU · Mein digitaler Zwilling (Z1) : seulement ce que le style commun (kern/stil.css) n'a pas. Pas de px sauf 1px. */
+.zn[data-schirm=mein]{gap:1.25rem}
+.zn-reihen{margin:0;padding:0;list-style:none;border:1px solid var(--zn-linie);border-radius:.75rem;background:var(--zn-flaeche);min-width:0}
+.zn-reihe{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.375rem .75rem;align-items:center;min-width:0;padding:.625rem .75rem}
+.zn-reihe+.zn-reihe{border-top:1px solid var(--zn-linie)}
+.zn-reihe strong{display:block;font-size:.875rem;font-weight:600;line-height:1.35;overflow-wrap:anywhere}
+.zn-reihe small{display:block;font-size:.8125rem;color:var(--zn-leise);overflow-wrap:anywhere}
+.zn-mehr{min-width:0}
+.zn-mehr>summary{display:flex;align-items:center;min-height:2.75rem;font-size:.875rem;font-weight:600;color:var(--zn-blau);cursor:pointer}
+.zn-mehr>div{display:flex;flex-direction:column;gap:.5rem;min-width:0;padding-top:.25rem}
+@container zn (min-width:64rem){.zn-zwei{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.25rem;align-items:start}}
+@container zn (max-width:63.99rem){.zn-zwei{display:contents}}

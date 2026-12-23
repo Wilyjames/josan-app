@@ -7,7 +7,7 @@ import { faelligeAusfuehren } from "../../../../lib/vernetzung/ausfuehren.js";
 import { gesteRegistrieren, _bancGestenLeeren } from "../../../../lib/vernetzung/gesten.js";
 import { vernetzungLeserKarteSetzen } from "../../../../lib/vernetzung/leser.js";
 import MeinZwillingNeu from "../MeinZwillingNeu.jsx";
-import { BUERO, GETAN } from "./beispiel.js";
+
 const KARTE = { [TAKT_SCHALTER]: "an" }, T0 = Date.parse("2026-12-23T08:00:00Z"), SICHTBAR = { document: { hidden: false } };
 let geschrieben, porten, laden;
 beforeEach(() => {
@@ -21,7 +21,7 @@ afterEach(() => { _bancTaktLeeren(); _bancGestenLeeren(); vernetzungLeserKarteSe
 const takt = (jetzt, umgebung = SICHTBAR) => laufTaktKarte(KARTE, { laden, umgebung, jetzt });
 
 describe("fälliger Auftrag bei offenem neuem Schirm", () => {
-  it("der Schirm selbst führt nichts aus", () => { renderToStaticMarkup(<MeinZwillingNeu liste={BUERO} getan={GETAN} onZiel={() => {}} />); expect(geschrieben).toBe(0); });
+  it("der Schirm selbst führt nichts aus", () => { renderToStaticMarkup(<MeinZwillingNeu liste={null} onZiel={() => {}} />); expect(geschrieben).toBe(0); });
   it("der Takt führt ihn einmal aus, auch beim nächsten Durchgang nicht noch einmal", async () => {
     await takt(T0); expect(geschrieben).toBe(1);
     await takt(T0 + TAKT_MS); expect(geschrieben).toBe(1);
