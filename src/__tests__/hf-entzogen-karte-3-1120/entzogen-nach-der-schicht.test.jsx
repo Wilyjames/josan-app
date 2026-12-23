@@ -153,7 +153,7 @@ describe("sous AUS : comme aujourd'hui", () => {
 //  23.11, l'horloge au Di 24.11 10:00 → `schichtVorbei` vrai. « Ist existe » = `k.ist[e.id]`
 //  (state:ist, la lecture qui existe déjà).
 const amFolgetag = () => { vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(new Date(2026, 10, 24, 10, 0)); return "2026-11-23"; };
-const pastille = (html) => (/<span class="mx-pc [gro]">(Ist-Zeit fehlt|Ist wird geprüft|✓ Ist bestätigt|Ist abgelehnt)<\/span>/.exec(html) || [])[1] || null;
+const pastille = (html) => (/<span class="mx-pc [gro]">(Ist-Zeit fehlt|Einsatzleitung prüft deine Zeit(?: · seit [^<]+)?|✓ Ist bestätigt|Ist abgelehnt)<\/span>/.exec(html) || [])[1] || null;
 
 describe("M3 (rv3q) · pastille Ist d'une ligne retirée, Schicht finie", () => {
   it("témoin AUS : la pastille « Ist-Zeit fehlt » est bien là (le cas est rejoué)", () => {
@@ -171,7 +171,7 @@ describe("M3 (rv3q) · pastille Ist d'une ligne retirée, Schicht finie", () => 
   it("AN, retirée avec Ist déjà saisi → pastille gardée telle quelle", () => {
     const heute = amFolgetag(); schichtSchutzSetzen(true);
     const id = rendu(ohneIhn(gesendet(AM_VOR)), AM_VOR, heute).eins[0].id;
-    for (const [st, wort] of [["offen", "Ist wird geprüft"], ["ok", "✓ Ist bestätigt"], ["abgelehnt", "Ist abgelehnt"]]) {
+    for (const [st, wort] of [["offen", "Einsatzleitung prüft deine Zeit"], ["ok", "✓ Ist bestätigt"], ["abgelehnt", "Ist abgelehnt"]]) {
       const { html } = rendu(ohneIhn(gesendet(AM_VOR)), AM_VOR, heute, { [id]: { von: "08:00", bis: "12:00", st } });
       expect(html).toContain('data-anker="ma-plan.entzogen-karte"');
       expect(pastille(html)).toBe(wort);

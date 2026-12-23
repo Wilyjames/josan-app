@@ -32,7 +32,7 @@ import { useHeuteAufgaben } from "../maHeute/aufgabenQuellen.js"; import { zeitB
 import { useMaBaustellen, useSchichtUnread } from "../chat/hooks.js";
 import { useSonstigeAntraege } from "../antraege/hooks.js";
 import { puenktlichkeitInfo, checkinTagFehler } from "../antraege/logic.js";
-import { checkinAusfuehren } from "../maHeute/checkin.js"; import { tagesStand, anwesenZeile, anwesenMerken } from "../maHeute/tagesStand.js"; import FeierabendHeute from "./FeierabendHeute.jsx"; import { vorOrtZuFrueh } from "../maHeute/vorOrtAb.js"; import { AntwortenFehlen, PlanFehlt } from "./PlanFehlt.jsx"; import { antwortenUngelesen } from "../../lib/antwortenUngelesen.js"; import { useLetzterPlan } from "./letzterPlan.js"; import { useFreiUngewiss } from "./nichtGeladenStand.js";   // MA-1 23.12
+import { checkinAusfuehren } from "../maHeute/checkin.js"; import { tagesStand, anwesenZeile, anwesenMerken } from "../maHeute/tagesStand.js"; import FeierabendHeute from "./FeierabendHeute.jsx"; import { vorOrtZuFrueh } from "../maHeute/vorOrtAb.js"; import { AntwortenFehlen, PlanFehlt } from "./PlanFehlt.jsx"; import { antwortenUngelesen } from "../../lib/antwortenUngelesen.js"; import { useLetzterPlan } from "./letzterPlan.js"; import { funktionSatz } from "../maDesign2/plan/infoZeilen.js"; import { useFreiUngewiss } from "./nichtGeladenStand.js";   // MA-1 23.12
 import { anschlaegeRepository, ANSCHLAEGE_QK, LESUNGEN_QK } from "../anschlaege/repository.js";
 import { aushaengeZuBestaetigen, alleAnschlaege } from "../anschlaege/logic.js";
 import { autorAnzeige } from "../anschlaege/autorAnzeige.js";
@@ -118,7 +118,7 @@ export function HeldSchicht({ schicht, jetzt, me, nurLesen = false, toast = null
       <div className="mx-meta">
         {tp && tp.text ? <span><Ic n="pin" />{tt("Treffpunkt")}: {treffpunktOhneWort(tp.text)}</span> : null}
         {schicht.team && schicht.team.length ? <span><Ic n="users" />{tt("mit")} {schicht.team.map((t) => t.name + (t.funktion ? ` (${t.funktion})` : "")).join(", ")}</span> : null}
-        {schicht.funktion || sakra || anr ? <span><Ic n="site" />{[schicht.funktion, sakra, anr ? `A-${String(anr).replace(/^A-?/, "")}` : ""].filter(Boolean).join(" · ")}</span> : null}
+        {schicht.funktion || sakra || anr ? <span><Ic n="site" />{[funktionSatz(schicht.funktion), schicht.binSakra && /Sakra/.test(funktionSatz(schicht.funktion)) ? "" : sakra, anr ? `${tt("Auftrag")} A-${String(anr).replace(/^A-?/, "")}` : ""].filter(Boolean).join(" · ")}</span> : null}
         {onFahrgemeinschaft && fgText ? <button type="button" className="mx-hm" data-anker="heute.fahrgemeinschaft" onClick={() => onFahrgemeinschaft(schicht)}>
           <Ic n="car" />{fgText} ›</button> : null}
       </div>

@@ -9,6 +9,7 @@
 //  Données inventées (seed de DEV).
 // ============================================================
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
+import { ohneInfo1223 } from "../_heute-info-1223.js";
 import { createHash } from "node:crypto";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -46,7 +47,7 @@ describe("① AUS : Heute d'aujourd'hui, au caractère près", () => {
   for (const m of ["vor", "laeuft", "nach", "frei"]) {
     it(`${m} : l'empreinte de prod`, () => {
       karte(PROD_1377);
-      expect(md5(heute(m))).toBe(HIER[m]);
+      expect(md5(ohneInfo1223(heute(m)))).toBe(HIER[m]);
     });
   }
   it("clé « aus » ou « ein » : rien ; la carte « keine Funktion » reste la carte d'hier", () => {
