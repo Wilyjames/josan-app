@@ -8,16 +8,17 @@ import { heuteIso, isoDay, revDate } from "../../../lib/dates.js";
 import { useAntraegeLage } from "../personalLageLesen.js";
 import { adresseBauen } from "../../../lib/navigation/adresse.js";
 import LageZuerst from "../../gemeinsam/LageZuerst.jsx";
+import { hinZu } from "../../gemeinsam/hinZu.js";
 import { zuSchirm } from "../../suche/ziel.js";
 import { antragSchluessel } from "../../antraege/sucheQuellen.js";
 import { kannBearbeiten } from "../../antraege/logic.js";
 import { ansichtenVon } from "../../../lib/roles.js";
 import { schreibWacheFehler } from "./schreibWache.js";
 import { planEinsaetze } from "../../zwillingRegler/verhalten/PersonalZwilling.jsx";
-import { nachweisZeilen, stammBefund } from "../../zwillingRegler/verhalten/personalZwilling.js";
+import { nachweisZeilen, stammBefund, unterweisungBefund } from "../../zwillingRegler/verhalten/personalZwilling.js";
 import { urlaubAnspruchStandardFest } from "../urlaubSaisieFest.js";
 import { urlaubAnspruchAnzeige, laeuftAbListe, nichtPlanbar } from "../logic.js"; import { nachweisSperrt } from "../nachweisSperrt1223.js";
-import { personalLageAn, nachweisLage, urlaubLage, abwesenheitLage, stammLage } from "../personalLage.js";
+import { personalLageAn, nachweisLage, urlaubLage, abwesenheitLage, stammLage, schulungLage, psaLage } from "../personalLage.js";
 import { verwaltungRepository } from "../repository.js";
 import { krankOhneAU } from "../../abwesenheit/logic.js";
 import { adressStatus, darfBaustellenAdresseBearbeiten } from "../../stammdaten/baustellenAdressen.js";
@@ -26,16 +27,6 @@ import { clean } from "../../../lib/format.js";
 
 const uhrBerlin = () => new Date().toLocaleTimeString("de-DE", { timeZone: "Europe/Berlin", hour: "2-digit", minute: "2-digit" });
 
-/** Se pose sur un bloc de l'écran, l'ouvre s'il est replié, et y met le focus. */
-function hinZu(wahl) {
-  const el = typeof document === "undefined" ? null : document.querySelector(wahl);
-  if (!el) return false;
-  for (let d = el.closest("details"); d; d = d.parentElement && d.parentElement.closest("details")) d.open = true;
-  el.scrollIntoView({ block: "start", behavior: "smooth" });
-  if (!el.hasAttribute("tabindex")) el.setAttribute("tabindex", "-1");
-  el.focus({ preventScroll: true });
-  return true;
-}
 /** Le Wochenplan, à la semaine de ce jour (`/plan/kw52-2026`) ; la coque juge le droit. */
 function zumPlan(datum) {
   const d = new Date(`${datum}T12:00:00`);
@@ -55,6 +46,8 @@ function wortFuer(t, { drole, freigabeDarf = false, auDarf = false, stammDarf = 
     case "konten": return schreibWacheFehler("urlaubkonto", "urlaubSpeichern") ? "Liste öffnen" : t.text;
     case "adressen": return darfBaustellenAdresseBearbeiten(drole) ? t.text : "Adressen ansehen";
     case "mitarbeiter": case "person": return stammDarf ? t.text : "Mitarbeiter ansehen";
+    case "schulung": return schreibWacheFehler("verwaltung", "schulungSpeichern") ? null : t.text;
+    case "bestellen": return schreibWacheFehler("verwaltung", "psaBestellungSpeichern") ? "Bestellungen ansehen" : t.text;
     case "akte": case "bald": return schreibWacheFehler("verwaltung", "dokumentSpeichern") ? (t.art === "akte" ? "Akte öffnen" : "Liste öffnen") : t.text;
     default: return t.text;
   }
@@ -71,6 +64,7 @@ function geste({ Anfordern, vw, toast, akteur, person, ...recht }) {
     const los = { akte: () => akte(t.maId), bald: () => hinZu("[data-anker=\"dokumente.bald\"]"),
       antrag: () => zuSchirm("antr", antragSchluessel({ id: t.id })), plan: () => zumPlan(t.datum), au: () => hinZu("[data-anker=\"einsatzleiter-antr-au-fehlt\"]"),
       freigabe: () => hinZu(`[data-anker="einsatzleiter-freigabe-decider"][data-id="${String(t.id).replace(/["\\]/g, "")}"]`) || hinZu("[data-anker=\"einsatzfreigaben\"]"), konten: () => hinZu("[data-anker=\"urlaub.konten\"]"),
+      schulung: () => hinZu("[data-anker=\"schulung.neu\"]") || hinZu("[data-anker=\"schulungen\"]"), bestellen: () => hinZu("[data-anker=\"psa.bestellungen\"]"),
       adressen: () => hinZu("#stamm-adressen"), mitarbeiter: () => hinZu("[data-anker=\"stammdaten.mitarbeiter-suche\"]"), person: () => hinZu("[data-anker=\"stammdaten.onboarding-checkliste\"]") || hinZu("[data-anker=\"stammdaten.mitarbeiter-suche\"]") }[t.art];
     return <button type="button" className={erster ? "bst-ok" : "btn-ghost sm"} data-anker="lage-tun" data-art={t.art} onClick={los}>{tt(wort)}</button>;
   };
@@ -96,11 +90,31 @@ function Urlaub({ vw, mitarbeiter, weeks, ...rest }) {
   return <LageZuerst lage={lage} anker="personal.lage" knopf={geste({ vw, ...rest })} />;
 }
 
+function Schulungen({ vw, mitarbeiter, weeks, ...rest }) {
+  const lage = useMemo(() => {
+    const heute = heuteIso(), schichten = planEinsaetze(weeks || []), schulungen = vw.schulungen || [];
+    return schulungLage({ schulungen, unterweisung: unterweisungBefund({ mitarbeiter, schulungen, schichten, heute }).zeilen, mitarbeiter, schichten, heute, uhrzeit: uhrBerlin() });
+  }, [vw.schulungen, mitarbeiter, weeks]);
+  return <LageZuerst lage={lage} anker="personal.lage" knopf={geste({ vw, ...rest })} />;
+}
+
+function Psa({ vw, mitarbeiter, weeks, einstellungen, ...rest }) {
+  const lage = useMemo(() => {
+    const heute = heuteIso(), schichten = planEinsaetze(weeks || []);
+    const typen = (vw.dokumentTypen || []).filter((t) => t && t.kategorie === "psa_quittung"), psa = new Set(typen.map((t) => t.id));   // nur die Quittungen : dasselbe Ergebnis, ohne jeden anderen Nachweis mitzurechnen
+    const zeilen = !typen.length ? [] : nachweisZeilen({ art: "psa", mitarbeiter, maDokumente: (vw.maDokumente || []).filter((d) => d && psa.has(d.typId)), dokumentTypen: typen, maFunktionen: vw.maFunktionen || {}, einstellungen, schichten, heute });
+    return psaLage({ zeilen, artikel: vw.psaArtikel || [], bestellungen: vw.psaBestellungen || [], schichten, heute, uhrzeit: uhrBerlin() });
+  }, [vw.maDokumente, vw.dokumentTypen, vw.maFunktionen, vw.psaArtikel, vw.psaBestellungen, mitarbeiter, weeks, einstellungen]);
+  return <LageZuerst lage={lage} anker="personal.lage" knopf={geste({ vw, ...rest })} />;
+}
+
 /** Personal : Dokumente, Medizinische Unterlagen (Vorsorge, qui lit la santé seulement) et Urlaub. */
 export default function PersonalLage({ view, vw, med = false, mitarbeiter = [], ...rest }) {
   if (!personalLageAn() || !vw || vw.laedt || vw.lesefehler || vw.leseOhneDaten === true) return null;
   if (view === "urlaubverw") return <Urlaub vw={vw} mitarbeiter={mitarbeiter} {...rest} />;
   if (view === "dokumente") return <Nachweise vw={vw} mitarbeiter={mitarbeiter} {...rest} />;
+  if (view === "schulungen") return <Schulungen vw={vw} mitarbeiter={mitarbeiter} {...rest} />;
+  if (view === "psakleidung") return <Psa vw={vw} mitarbeiter={mitarbeiter} {...rest} />;
   return view === "medizinisch" && med ? <Nachweise vw={vw} mitarbeiter={mitarbeiter} vorsorge {...rest} /> : null;
 }
 

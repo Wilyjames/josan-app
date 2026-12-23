@@ -31,7 +31,7 @@ const EMPREINTES = {
   fuhrpark: "bceb1acd8aca82c039f68d1373d42cd5", material: "9c6ce369806bcfa2eb97fe8740184f7d", leer: "e96c4a4abc251001c4952d0fe4a52303", ruhe: "dc40e6aefffae5e7d3861ff35080e7a9", vertretung: "4b9501f47382f96673fa41add59e3e73",
   eins: "48971d990b8c4cb3ed7cbd68b9b8b324", fehler: "30e19330aa5abc9fd0ebe83ae360552c", schritteFehlen: "90a2967b9d4ccf09f223f323f266659a", laden: "432c01ffb03da4ab834f65f9a46da3de",
 };
-const FEUILLE_PROD = { md5: "ddcbaf9c5075ec79129d96a1e83f1439", laenge: 424209 };
+const FEUILLE_PROD = { md5: "19957521c805cb772bc6d93e657d0c06", laenge: 425237 };   // Z4 23.12.2026 : onze sélecteurs disent leur case (« :where(td,th) », « div[class] ») au lieu de « n'importe quoi » — rendu identique (15 écrans, 3 largeurs, 0 écart), la page n'est plus restylée en entier
 const NOMS = Object.keys(EMPREINTES);
 
 describe("① AUS : l'écran de la prod à l'octet", () => {

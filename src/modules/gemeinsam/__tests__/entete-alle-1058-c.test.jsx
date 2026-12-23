@@ -4,7 +4,7 @@
 //        Lage ne rend plus son gros entête (header lage.kopf : date, KW, salut, phrase, « Aktualisiert ») ; il n'a aucun bouton.
 //  AUS : les trois fichiers, une fois les ajouts de n°1058-c retirés, sont ceux de la base de1b1cdadb, octet pour octet (md5).
 //  ROUGE sur de1b1cdadb (AN rend encore le gros entête ; aucune annonce), VERT avec le correctif. Données inventées.
-import { describe, it, expect, vi, afterEach } from "vitest";
+import { describe, it, expect, vi, afterEach, beforeAll } from "vitest";
 import { createElement as h } from "react";
 import { renderToStaticMarkup as r } from "react-dom/server";
 import { readFileSync } from "node:fs";
@@ -161,6 +161,9 @@ async function lageHtml(karte) {
 }
 
 describe("n°1058-c · Lage", () => {
+  // 23.12 (réunion c638ec8f1d7) : l'écran et ses 1383 fichiers se préparent une fois AVANT le chronomètre (production 630a1ddafe2 : 996). Le délai du test
+  // jugeait la machine (import à froid, 20,0 s seul sur la machine), jamais l'entête : mêmes mesures, même délai pour elles.
+  beforeAll(async () => { await import("../../smart/components/Lage.jsx"); await import("../../../lib/smart/lage.js"); }, 120000);
   it("AUS : le gros entête est là (lage.kopf)", async () => {
     expect(await lageHtml({})).toContain('data-anker="lage.kopf"');
   });

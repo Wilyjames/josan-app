@@ -49,7 +49,7 @@ export const SCHUTZ_TEXT = Object.freeze({
   meldungTitel: "Bestätigte Schicht geändert",
   meldung: "Deine bestätigte Schicht wurde dir abgenommen / geändert. Du bist dafür nicht mehr eingeplant.",
   zeileVor: "Schicht am",
-  zeileNach: "geändert – nicht mehr für dich eingeplant",
+  zeileNach: "geändert – nicht mehr für dich eingeplant", zeileWartet: "zurzeit zurückgehalten – du stehst weiter im Plan. Frag deine Disposition, zum Beispiel ob ein Nachweis abgelaufen ist.",
   // R9 (19.11) : le motif quand la case est VIDÉE (personne d'autre n'est inscrit).
   ausgetragen: "Du bist aus dieser Schicht ausgetragen worden.",
 });
@@ -330,7 +330,7 @@ export function entzogeneSchichten({ week, conf2, name, maId = null, heute = new
       gesehen.add(`${bi}:${d}`);
       const ort = schichtOrt({ week, bi, d, eintrag: e });
       if (nochSeine(week, bi, d, name, maId, clean(e.snap && e.snap.b))) continue;
-      out.push({ key: `${bi}:${d}`, ...ort });
+      out.push({ key: `${bi}:${d}`, ...ort, ...((week.nichtFreigegeben || []).includes(`${bi}:${d}`) ? { wartet: true } : null) });
     }
   }
   return out.sort((a, b) => a.tag - b.tag);
@@ -338,7 +338,7 @@ export function entzogeneSchichten({ week, conf2, name, maId = null, heute = new
 
 /** La ligne grise, en clair. */
 export function entzugZeile(x, tt = id) {
-  return `${tt(SCHUTZ_TEXT.zeileVor)} ${tt(x.tagWort)} ${x.datumKurz} ${tt(SCHUTZ_TEXT.zeileNach)}`.replace(/\s+/g, " ").trim();
+  return `${tt(SCHUTZ_TEXT.zeileVor)} ${tt(x.tagWort)} ${x.datumKurz}${x.wartet ? ":" : ""} ${tt(x.wartet ? SCHUTZ_TEXT.zeileWartet : SCHUTZ_TEXT.zeileNach)}`.replace(/\s+/g, " ").trim();
 }
 
 /** HF 20.11 — LA LIGNE « verlassen ». Il a confirmé, la Dispo l'a retiré de la case

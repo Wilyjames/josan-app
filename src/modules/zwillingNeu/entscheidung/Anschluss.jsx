@@ -22,6 +22,7 @@ import { dossiersAus, zusammen } from "./dossiers.js";
 import { rechnerNeu, VERDECKT } from "./kosten.js";
 import { stilSetzen } from "./stil.js";
 import { quelleNeu } from "./quelle.js";
+import { ohneMedizin } from "./privat.js";
 import { geldSicht, imMeinZwilling, uebergeben, zeitText, profilJetzt, zielOeffnen } from "./anschluss.js";
 
 const GesteBlatt = faul(() => import("../../planspielFassung/geste/GesteEmpfang.jsx").then((m) => ({ default: m.GesteBlatt })));
@@ -34,7 +35,7 @@ function useStand({ FAELLE, DRAN, KOSTEN, profil, jetzt }) {
     if (!profil || FAELLE === null) return null; if (!FAELLE) return undefined;
     const dran = new Map(DRAN !== undefined ? FAELLE.faelle.map((f) => [f.id, DRAN ? dranFuerFall(f, DRAN) : { offen: "Vertretung nicht gelesen" }]) : []);
     const kosten = KOSTEN === false ? VERDECKT : KOSTEN === undefined ? tt("wird gelesen …") : KOSTEN ? rechnerNeu(KOSTEN.welt, KOSTEN.regel) : null;
-    return entscheidungen({ FAELLE, jetzt, profil, dran, minuteVon: berlinMinuten, kosten });
+    return entscheidungen({ FAELLE: ohneMedizin(FAELLE, profil), jetzt, profil, dran, minuteVon: berlinMinuten, kosten });
   }, [FAELLE, DRAN, KOSTEN, jetzt, profil]);
 }
 /** Le bouton « Diesen Weg nehmen » et sa feuille : la même pour l'écran entier et pour un dossier seul. */

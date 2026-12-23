@@ -1021,7 +1021,7 @@
     {
       "id": "material.rueckgabenNachsenden",
       "titel_de": "Wartende Rückgaben nachsenden",
-      "definition": "src/modules/material/rueckgabeTuer.js:79 (ausstehendeSenden) + src/modules/material/rueckgabeTuer.js:250 (rueckgabenNachholenBeimOeffnen)",
+      "definition": "src/modules/material/rueckgabeTuer.js:79 (ausstehendeSenden) + src/modules/material/rueckgabeTuer.js:254 (rueckgabenNachholenBeimOeffnen)",
       "schreibt": [
         {
           "art": "rpc",

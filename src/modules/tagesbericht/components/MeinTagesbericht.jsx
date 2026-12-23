@@ -76,7 +76,7 @@ const vertretungAn = () => { try { return tagesberichtVertretungAn() === true; }
 import DialogTagRahmen from "./DialogTagRahmen.jsx";   // B · Dialog, seulement sous la clé tagesbericht:dialog
 import { tagesberichtDialogAn } from "../schalter.js";
 // E2 (25.11.2026) : le panneau « Meine Ziele », SEULEMENT sous la clé tagesbericht:ziele (AUS : l'écran d'hier).
-import { tagesberichtZieleAn } from "../schalter.js";
+import { tagesberichtZieleAn } from "../schalter.js"; import TagLage from "./TagLage.jsx"; import { tagLageAn } from "../tagLage.js";   // A2 23.12 (clé tagesbericht:lage_zuerst_1223, AUS : jamais monté)
 import MeineZiele from "./MeineZiele.jsx";
 import KwSeite from "./KwSeite.jsx";   // M8 design3, 2e passe (n° 4) : la colonne de droite de la KW
 // E4 (25.11.2026) : « Mein Zielgespräch », SEULEMENT sous la clé tagesbericht:zielgespraech (avec le module et les Ziele).
@@ -244,7 +244,7 @@ export default function MeinTagesbericht({ profil = null, nurLesen = false, name
   //  clic à l'entrée ; elle reste gardée pour le reste. Clé AUS : la vue gardée, comme hier.
   const [ansicht, setAnsichtRoh] = useState(() => (heuteDirekt(nurLesen, profil, startAnsicht) ? "tag" : ansichtLesen(speicherKey, startAnsicht)));
   const [datum, setDatum] = useState(() => (istTag(startDatum) ? startDatum : heute));
-  const [infoOffen, setInfoOffen] = useState(false);
+  const [infoOffen, setInfoOffen] = useState(false); const [lageSchritte, setLageSchritte] = useState(null);
   // Design n° 15 / 16 : les nœuds des cases de contexte, posés par React (ref) dans la charpente design ; AUS : jamais lus
   const [josanFach, setJosanFach] = useState(null);
   const [seitFach, setSeitFach] = useState(null);
@@ -281,10 +281,11 @@ export default function MeinTagesbericht({ profil = null, nurLesen = false, name
   // 14 jours avant la grille — le dernier rapport et le Soll des 14 derniers jours.
   const leseVon = berlinTagPlus(von, schnell && ansicht === "tag" ? -14 : -1);
   const { bericht, laedt, fehler, neuLaden } = berichtZustand(useBericht(profil, leseVon, bis));
-  const anzeige = nurZeitraum(bericht, von, bis);
+  const anzeige = nurZeitraum(bericht, von, bis); const lageDa = !nurLesen && !profil && ansicht === "tag" && tagLageAn(), lageRuf = lageDa ? { onGelesen: setLageSchritte } : {};
   const [j, m] = teile(datum);
 
   const tagOeffnen = (d) => { setDatum(d); setAnsicht("tag"); };
+  const lageKopf = lageDa && bericht && !fehler && !laedt ? <TagLage bericht={bericht} heute={heute} gelesen={{ von: leseVon, bis }} schritte={ablaufAn ? lageSchritte : null} onTag={tagOeffnen} /> : null;
   const titel = nameAnzeige ? String(nameAnzeige) : tt("Mein Tagesbericht");
   const unter = [funktionenText(bericht, heute), nurLesen ? tt("Nur lesen") : ""].filter(Boolean).join(" · ");
   const panelId = `${basisId}-panel`;
@@ -414,6 +415,10 @@ export default function MeinTagesbericht({ profil = null, nurLesen = false, name
     const oben = uebergabe ? nachPanel.slice(-1) : [];
     const unten = uebergabe ? nachPanel.slice(0, -1) : nachPanel;
     // NIT1 (L4) / NIT-C (L5/L6) : posés un par un ({oben[0]}, {unten[0]}{unten[1]}), jamais en tableau sans key
+    const navi = <PeriodenNavi ansicht={ansicht} datum={datum} istHeute={datum === heute}
+      onZurueck={() => setDatum((d) => verschieben(ansicht, d, -1))}
+      onVor={() => setDatum((d) => verschieben(ansicht, d, 1))}
+      onHeute={() => setDatum(heute)} />;   // A2 23.12 : nommée, la même place
     return (
       <div className="tb-modul" data-design="ja" data-band={bandDa ? "ja" : undefined} data-tagkopf={designFrueh && !fehler ? "ja" : undefined} {...schrift.attribute} {...breitAttr()}>
         {/* 2e passe (n° 8) : vue Tag, sa saisie, clé design — la date et ses flèches ‹ › vivent dans l'en-tête du jour
@@ -436,15 +441,12 @@ export default function MeinTagesbericht({ profil = null, nurLesen = false, name
             </button>
           ))}
         </div>}
-        <PeriodenNavi ansicht={ansicht} datum={datum} istHeute={datum === heute}
-          onZurueck={() => setDatum((d) => verschieben(ansicht, d, -1))}
-          onVor={() => setDatum((d) => verschieben(ansicht, d, 1))}
-          onHeute={() => setDatum(heute)} />
+        {lageDa ? <>{lageKopf}{navi}</> : navi}
         <div className="tb-zwei" data-tag={designFrueh ? "ja" : undefined} data-kw={ansicht === "kw" ? "ja" : undefined}>
           <div className="tb-zwei-oben" role="complementary" aria-label={tt("Kontext des Tages")}>
             {/* DESIGN3 (M3, audit n° 13) : en tête, seulement les brouillons (F1) et les Ablauf-Schritte ; « Wer liest meinen
                 Bericht? » descend EN BAS de la colonne (case [data-zwei=fuss], hors contrat §4 : un attribut, pas une classe) */}
-            {ablaufAn ? <>{entwuerfeBand}<MeineAblaufSchritte heute={heute} /></> : entwuerfeBand}
+            {ablaufAn ? <>{entwuerfeBand}<MeineAblaufSchritte heute={heute} {...lageRuf} /></> : entwuerfeBand}
             {kontext.vertretung}
             {/* DESIGN3 (audit n° 2) : l'Übergabe/Rückgabe vit dans la vue Tag seulement. Hors Tag elle reste MONTÉE mais
                 cachée (hidden) : une note en cours de saisie survit au passage par KW, Monat ou Jahr (R1 du k97p). */}
@@ -496,6 +498,7 @@ export default function MeinTagesbericht({ profil = null, nurLesen = false, name
       </div>
     );
   }
+  const fachUnten = ablaufAn ? <>{hinweisFach}<MeineAblaufSchritte heute={heute} {...lageRuf} /></> : hinweisFach;   // A2 23.12 : la même case, nommée
   return (
     <div className="tb-modul" data-nur-lesen={nurLesen ? "ja" : undefined} data-band={bandDa ? "ja" : undefined}>
       {bandDa ? null : (
@@ -509,7 +512,7 @@ export default function MeinTagesbericht({ profil = null, nurLesen = false, name
           Bericht? » avant A+2 — clé tagesbericht:datenschutz AUS et sans brouillon : le même fragment à la même place,
           aucun enfant de plus dans div.tb-modul, donc les mêmes useId (TagEditor compris) et les mêmes octets */}
       {/* G2 : « Meine Ablauf-Schritte » partage la MÊME case (clé AUS : la case d'hier, mêmes useId, mêmes octets) */}
-      {ablaufAn ? <>{hinweisFach}<MeineAblaufSchritte heute={heute} /></> : hinweisFach}
+      {lageDa ? <>{lageKopf}{fachUnten}</> : fachUnten}
       {bandDa ? null : <div className="tb-werkzeug" role="tablist" aria-label={tt("Ansicht wählen")} onKeyDown={reiterTaste}>
         {ANSICHTEN.map((a) => (
           <button key={a} type="button" role="tab" data-ansicht={a} id={`${basisId}-${a}`}

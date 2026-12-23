@@ -4,7 +4,7 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import fs from 'node:fs'
 import vm from 'node:vm'
 import zlib from 'node:zlib'
-import { letzteNeu, codeHolen, packen } from '../letzte.js'
+import { letzteNeu, codeHolen, packen, FORM } from '../letzte.js'
 import { vonSeite, bloeckeVon, startFehlt, START_BRAUCHT, STUECKE, SEITE } from '../protokoll.js'
 import { sagen } from '../sagen.js'
 import { horchen, tabellenAufteilen, ALLES, RUHE_MS, FENSTER_MS, NETZ_MS, STUMM_MS, VOLL_MS, ZWILLING_MS, KANAL_MS, ANLAUF_MS } from '../horchen.js'
@@ -87,7 +87,11 @@ describe('letzte Lesung', () => {
     await l().ablegen({ ...x, nichtGelesen: [zu, { was: 'Wochenplan' }] }); expect(sb.rpc).not.toHaveBeenCalled()
     await l().ablegen({ ...x, nichtGelesen: [zu] }); expect(sb.rpc).toHaveBeenCalledTimes(1); const y = await l().holen(); expect(y.nichtGelesen).toEqual([zu]); expect(y.d3).toBe(x.d3); expect(y.gelesen).toBe(11000)
   })
-  it('Code der Seite: nur aus echtem JSON (die App als Ersatzseite zählt nicht)', async () => { const r = (typ, j) => async () => ({ ok: true, headers: { get: () => typ }, json: async () => j }); expect(await codeHolen(r('application/json', { code: '0a1b2c3d' }))).toBe('0a1b2c3d'); expect(await codeHolen(r('text/html', {}))).toBe(null); expect(await codeHolen(r('application/json', { code: '<x>' }))).toBe(null) })
+  it('gefragt und abgelegt wird unter der FORM, nicht unter dem Code der Seite: eine Lesung alter Form kommt nie zurück ; der Name passt in die Tür der Datenbank', async () => {
+    const gefragt = [], sb = { from: () => ({ select: () => ({ like: (_s, m) => ({ in: async () => { gefragt.push(m); return { data: [], error: null } } }) }) }), rpc: vi.fn(async () => ({ data: { ok: true }, error: null })) }, code = () => codeHolen(async () => ({ ok: true, headers: { get: () => 'application/json' }, json: async () => ({ code: 'f4cacc33' }) }))
+    const l = letzteNeu(sb, { code, jetzt: () => 0 }); await l.holen(); await l.ablegen({ gelesen: 1, d1: '{}', d2: '{}', d3: '{}', nichtGelesen: [] }); expect(gefragt).toEqual([FORM + '.*']); expect(sb.rpc.mock.calls[0][1].p_fassung).toBe(FORM); expect(FORM).toMatch(/^[A-Za-z0-9-]{1,30}$/); expect(FORM).not.toBe('f4cacc33')
+  })
+  it('Code der Seite: nur aus echtem JSON (die App als Ersatzseite zählt nicht)', async () => { const r = (typ, j) => async () => ({ ok: true, headers: { get: () => typ }, json: async () => j }); expect(await codeHolen(r('application/json', { code: '0a1b2c3d' }))).toBe(FORM); expect(await codeHolen(r('text/html', {}))).toBe(null); expect(await codeHolen(r('application/json', { code: '<x>' }))).toBe(null) })
 })
 
 describe('antrieb', () => {

@@ -18,10 +18,13 @@ import { vorher, essaiDiff, diffFremd, ESSAI_REF } from "./_komplemente.js";
 const WURZEL = path.resolve(__dirname, "../../../../../..");
 const lies = (p) => fs.readFileSync(path.join(WURZEL, p), "utf8");
 // Le code d'avant de V2Selbst.jsx SANS sha figé (ordre COORD3 13:08Z) : liste FERMÉE des compléments de R8, [aujourd'hui, avant].
+// RECHTE-1223 (23.12, planspiel:rechte_1223 ; AUS : nurAnsehen rend le texte d'hier) : l'import et la phrase, mêmes lignes
+const RECHTE_SELBST = [[' import { nurAnsehen } from "../../../lib/planspielRecht1223.js";', ""], ['tt(nurAnsehen("Nur die Geschäftsführung kann einen Bereich stoppen."))', 'tt("Nur die Geschäftsführung kann einen Bereich stoppen.")']];
 const SELBST_KOMPLEMENTE = Object.freeze([
   ["export function V2Selbst(p = {}) { return ueberwachungDazu(vergleichDazu(V2SelbstKern(p), p, echtesRpc)); }   /* V2-TERRAIN R8 : concept:v2_ueberwachung_1218 AN → la surveillance dessous ; AUS : l'élément d'hier, même objet */ function V2SelbstKern({", "export function V2Selbst({"],
   [' import { ueberwachungDazu } from "./ueberwachung/V2Ueberwachung.jsx";', ""],
   [' import { vergleichDazu } from "./selbst/KatalogVergleich.jsx"; import { echtesRpc } from "./selbst/SelbstFaelle.jsx";', ""],   // 20.12 (C3, concept:v2_kataloge_vergleich_1220) : relais de la comparaison, même ligne, aucune ligne ajoutée
+  ...RECHTE_SELBST,
 ]);
 const amBasis = (p) => vorher(lies(p), SELBST_KOMPLEMENTE, p);
 const karte = (k) => schalterLeserSetzen(() => k);
@@ -87,7 +90,7 @@ describe("clé concept:v2_ueberwachung_1218 et hôte", () => {
     // 20.12 (C3, concept:v2_kataloge_vergleich_1220) : R8 est déjà dans le départ commun avec l'essai quand son « - » porte la ligne R8 ;
     // alors le diff ne contient QUE le relais de la comparaison (liste fermée MEINE : [aujourd'hui, la ligne R8 d'avant]). Sinon : toute la liste.
     const R8_ZEILE = SELBST_KOMPLEMENTE[0][0].replace(/vergleichDazu\(V2SelbstKern\(p\), p, echtesRpc\)\); \}/, "V2SelbstKern(p)); }");
-    const MEINE = [[SELBST_KOMPLEMENTE[0][0], R8_ZEILE], SELBST_KOMPLEMENTE[2]];
+    const MEINE = [[SELBST_KOMPLEMENTE[0][0], R8_ZEILE], SELBST_KOMPLEMENTE[2], ...RECHTE_SELBST];
     const liste = d.includes(`-${R8_ZEILE}`) ? MEINE : SELBST_KOMPLEMENTE;
     expect(diffFremd(d, liste)).toEqual([]);
     expect(diffFremd(`${d}\n+export const X = 1;`, liste)).toEqual(["+ export const X = 1;"]);

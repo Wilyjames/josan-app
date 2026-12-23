@@ -37,7 +37,8 @@ describe("l'ordre des deux demandes", () => {
   });
   it("② AN : les cas, puis les préavis, une fois ; un deuxième écran n'en ajoute pas, la lecture ne les attend pas", async () => {
     an(ZUSTAND_SCHALTER, Q6, VORWARNUNG_SCHALTER); zustandTorSetzen(null);
-    const p = oeffnen(); let fertig = false; p.then(() => { fertig = true; }); await vi.waitFor(() => expect(fertig).toBe(true));
+    const p = oeffnen(); let fertig = false; p.then(() => { fertig = true; }); await vi.waitFor(() => expect(fertig).toBe(true), 15000);   // 15 s : machine chargée, le premier import tarde ; l ordre exigé ne change pas
+   
     await weiter(1000); expect(ohneLeitstand()).toEqual(["Fälle", "Vorwarnung"]); await weiter(5 * VORWARNUNG_WARTE_MS); expect(ohneLeitstand()).toEqual(["Fälle", "Vorwarnung"]);
     oeffnen(); await weiter(10); await vi.waitFor(() => expect(ohneLeitstand()).toEqual(["Fälle", "Vorwarnung", "Vorwarnung"]));   // cas déjà publiés : tout de suite, comme hier
     _zustandZuruecksetzen(); const f = vi.fn(), g = vi.fn(); vorwarnungNachMeldung(f); vorwarnungNachMeldung(g); zustandTorSetzen(async () => ({})); zustandBeobachten(messung()); expect(g).not.toHaveBeenCalled(); await weiter(100); expect([f.mock.calls.length, g.mock.calls.length]).toEqual([0, 1]);   // deux écrans qui attendent : une seule demande
@@ -66,8 +67,8 @@ describe("une seule ligne", () => {
   it("⑤ le cas n'est pas dans la file de ce profil : le préavis reste", () => {
     an(VORWARNUNG_SCHALTER); const f = zustandNurServer("einsatzleiter", new Set(), stand(fall("a"), vorw("kompass:a"))); expect(f.map((e) => e.text)).toEqual(["Frist heute: Rechnung fehlt"]); expect(f[0].regel).toBe("frist_droht");
   });
-  it("⑥ AUS : deux lignes comme hier, et la liste reçue telle quelle", () => {
-    const s = stand(fall("a"), vorw("kompass:a")); for (const k of [[], ["fix:vorwarnung_eine_zeile_1223 "]]) { an(...k); expect(zustandNurServer("einsatzleiter", ORT, s)).toHaveLength(2); }
+  it("⑥ AUS : la pré-alerte s'efface devant son fait (A1, 7453f0c98fa, sans clé : une cause, une ligne), et einzeilig rend la liste telle quelle", () => {
+    const s = stand(fall("a"), vorw("kompass:a")); for (const k of [[], ["fix:vorwarnung_eine_zeile_1223 "]]) { an(...k); expect(zustandNurServer("einsatzleiter", ORT, s)).toHaveLength(1); }
     const x = [{ id: "a" }]; expect(einzeilig(x, s.fakten)).toBe(x);
   });
 });

@@ -70,6 +70,23 @@ export function schichtenIn(x, z, { alle = false } = {}) {
   return wochenIn(x, z).flatMap((w) => weekEinsaetze(w).filter((e) => e && txt(e.name) && (alle || geplanteSchicht(e)))
     .map((e) => ({ ...e, iso: isoDay(dayDate(w.monday, e.tag)), week: w }))).filter((e) => inZeit(e.iso, z));
 }
+/** « wartet seit 3 Tagen » (jours de Berlin) ; aujourd'hui : « seit heute » ; date illisible : rien. */
+export const wartetSeit = (x, instant) => { const t = tagVon(instant); if (!t || t > x.heute) return ""; const n = Math.round((Date.parse(x.heute) - Date.parse(t)) / 864e5); return n ? `wartet seit ${zahlWort(n, "Tag", "Tagen")}` : "wartet seit heute"; };
+/** La prochaine Schicht de cette personne à partir d'aujourd'hui, ou null. Elle dit pourquoi un manque presse. */
+export const naechsteSchicht = (x, name, maId) => { const l = (x.kommend ||= schichtenIn(x, { von: x.heute, bis: plusTage(x.heute, 28) }).sort((a, b) => a.iso.localeCompare(b.iso))); return l.find((e) => (txt(maId) && txt(e.maId) ? txt(e.maId) === txt(maId) : gleicherName(e.name, name))) || null; };
+/** La même période juste avant, seulement si TOUTES ses semaines sont chargées : sinon null, et rien n'est comparé. */
+export function zeitraumDavor(x, z) {
+  let d = null;
+  if (z.art === "woche") d = { von: plusTage(z.von, -7), bis: plusTage(z.bis, -7), wort: "in der Woche davor" };
+  if (z.art === "monat") { const [j, m] = z.von.split("-").map(Number), n = new Date(j, m - 1, 0, 12), k = `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, "0")}`; d = { von: `${k}-01`, bis: `${k}-${n.getDate()}`, wort: `im ${monatWort(k)}` }; }
+  if (!d) return null;
+  const da = new Set(wochenIn(x, d).map((w) => isoDay(dayDate(w.monday, 0)))); if (!da.size) return null;
+  for (const m of [...da].sort().slice(0, 1)) if (m > d.von) return null;
+  for (let t = [...da].sort()[0]; t <= d.bis; t = plusTage(t, 7)) if (!da.has(t)) return null;
+  return d;
+}
+/** « , 12 mehr als in der Woche davor » ; rien sans période d'avant. */
+export const bewegung = (d, jetzt, alt, wort = (n) => zahl(n)) => (!d ? "" : jetzt === alt ? `, gleich viel wie ${d.wort}` : `, ${wort(Math.abs(jetzt - alt))} ${jetzt > alt ? "mehr" : "weniger"} als ${d.wort}`);
 export const istOrt = (x, name) => !x.f.baustelle || txt(name).toLowerCase() === x.f.baustelle.toLowerCase();
 export const istPerson = (x, name, maId) => {
   if (!x.f.person) return true;
@@ -83,6 +100,8 @@ export const uhr = (e) => (e.von && e.bis ? `${e.von}–${e.bis}` : txt(e.uhrzei
 export const rueckfrage = (kopf, namen = []) => ({ gemessen: true, rueckfrage: true, kopf, zeilen: namen.slice(0, 8).map((n) => ({ text: n })) });
 /** La source répond « refusé » ou « éteint » : la réponse le dit, jamais zéro. */
 export const nichtGelesen = (titel, warum = "", ziel = null) => ({ gemessen: false, kopf: `${titel}: nicht gelesen.`, zeilen: [], grenze: warum || "Diese Angabe konnte gerade nicht gelesen werden. Das ist keine Null.", ...(ziel ? { ziel } : {}) });
+/** Ce profil ne voit pas (ou pas tout) : la réponse le dit et nomme qui le voit, jamais « nichts ». */
+export const siehtNicht = (was, grenze, ziel = null) => ({ gemessen: false, kopf: `${was} siehst du mit deinem Profil nicht vollständig.`, zeilen: [], grenze, ...(ziel ? { ziel } : {}) });
 
 /** Qui peut voir ce que ce profil ne voit pas : d'abord le métier du sujet, puis l'Einsatzleitung et la direction ; deux noms au plus, jamais « master ». Aucun droit n'est changé, il est seulement nommé. */
 const FACH = { plan: "einsatzleiter", pers: "verwaltung", ln: "lnb", lohn: "lohn", mat: "material", fz: "fuhrpark", fuel: "kraftstoff", unt: "unterkunft", fg: "fahrgemeinschaft", wi: "statistiker", pro: "projektmanager", qm: "qm" };

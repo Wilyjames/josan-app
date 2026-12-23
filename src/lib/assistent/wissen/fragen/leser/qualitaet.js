@@ -6,6 +6,7 @@ import { ketteFuer, MAILLON_STAND } from "../../../../audit/auditMappe.js";
 import { baustellenAusWochen, wochenBefunde } from "../../../../../modules/audit/mappeQuellen.js";
 import { DB_ANFORDERUNGEN, DB_STAND } from "../../../../audit/db-anforderungen.js";
 import { lektionenFuerLage } from "../../../../../modules/erfahrung/lageQuellen.js";
+import { entscheidungenFuer, regelkreisLesen } from "../../../../entscheidungen.js";
 import { satz, zahlWort, zeitraum, inZeit, istOrt, datum, txt, liste, einmal, plusTage, nichtGelesen, wochenJeBaustelle } from "../werkzeug.js";
 
 const ABW = { view: "abweichungen" }, QM = { view: "qmcockpit" }, MAPPE = { view: "auditmappe" };
@@ -21,11 +22,27 @@ function register(x) {
 }
 /** Dieses Profil sieht nur, was es selbst betrifft (nkSichtbarFuer) : dann heißt „keine“ nicht, dass es keine gibt. */
 const nurEigene = (x) => !nkSichtbarFuer([{ id: "fremd", status: "erfasst" }], { drole: x.drole, person: x.person, schreibRechte: (x.kontext && x.kontext.schreibRechte) || null }).length;
-const eigene = (x, a) => (a.gemessen && nurEigene(x) ? { ...a, kopf: `Für dich sichtbar: ${a.kopf}`, grenze: [a.grenze, "Du siehst nur Abweichungen, die dich betreffen. Das ganze Register führt das Qualitätsmanagement."].filter(Boolean).join(" ") } : a);
+/** Was die Lage dieses Profils zählt (dieselbe Regel, dieselbe Welt) : die Zahl im ganzen Haus, ohne Inhalt. null : nicht gemessen oder nicht erlaubt. */
+const HAUS = { "qm-f1": ["nk_bewertung_offen", "Abweichung ist", "Abweichungen sind", "noch nicht bewertet"], "qm-f2": ["nk_frist_ueberschritten", "Abweichung ist", "Abweichungen sind", "über der Frist"], "qm-f4": ["nk_wirksamkeit_offen", "Abweichung wartet", "Abweichungen warten", "auf die Prüfung der Wirksamkeit"] };
+function imHaus(x, id) {
+  if (!HAUS[id] || !x.welt.file) return null; const [regel, ein, viele, was] = HAUS[id];
+  // Das Gerät kennt nur, was dieses Profil sehen darf (nkLage.js) ; die Lage zeigt dazu, was ein anderer Platz an den Server gemeldet hat. Darum beide Wege, das Größere (jeder Fall einmal).
+  let hier = 0, lage = 0;
+  try { const r = regelkreisLesen(x.drole, [regel], x.welt.file)[regel]; if (r && r.gemessen) hier = r.faelle || 0; } catch { hier = 0; }
+  try { lage = entscheidungenFuer(x.drole, x.welt.file).filter((f) => f.regel === regel && !f.nichtGemessen).reduce((n, f) => n + (f.anzahl > 0 ? Math.trunc(f.anzahl) : 1), 0); } catch { lage = 0; }
+  const n = Math.max(hier, lage); return n > 0 ? `${zahlWort(n, ein, viele)} ${was}` : null;
+}
+function eigene(x, a, id) {
+  if (!a.gemessen || !nurEigene(x)) return a;
+  const eng = x.f.baustelle || x.f.auftrag || x.f.person || x.f.zeit.genannt, haus = eng ? null : imHaus(x, id), leer = !(a.zeilen || []).length;
+  return { ...a, kopf: haus && leer ? `Im ganzen Haus: ${haus}. Dich betrifft davon keine.` : `Für dich sichtbar: ${a.kopf}`, grenze: [a.grenze, haus && !leer ? `Im ganzen Haus: ${haus}.` : "", "Du siehst nur Abweichungen, die dich betreffen. Das ganze Register führt das Qualitätsmanagement."].filter(Boolean).join(" ") };
+}
 const passt = (x) => (k) => istOrt(x, k.ort) && (!x.f.auftrag || klein(k.ort).includes(klein(x.f.auftrag)));
 const ungelesen = (titel) => nichtGelesen(titel, "Das Register der Abweichungen konnte gerade nicht gelesen werden. Das ist keine Null.", ABW);
 const wo = (x) => (x.f.baustelle || x.f.auftrag ? ` auf ${x.f.baustelle || x.f.auftrag}` : "");
-const karte = (k, mitOrt = true) => ({ text: `${k.titel || "Ohne Titel"}: ${[mitOrt ? k.ort : "", NK_STATUS_WORT[k.stand] || k.stand, k.schwere ? `Schwere ${klein(NK_SCHWERE_WORT[k.schwere] || k.schwere)}` : "noch nicht bewertet", datum(k.erfasstAm) ? `erfasst am ${datum(k.erfasstAm)}` : ""].filter(Boolean).join(", ")}`, ziel: ABW });
+const karte = (k, mitOrt = true, dazu = "") => ({ text: `${k.titel || "Ohne Titel"}: ${[mitOrt ? k.ort : "", NK_STATUS_WORT[k.stand] || k.stand, k.schwere ? `Schwere ${klein(NK_SCHWERE_WORT[k.schwere] || k.schwere)}` : "noch nicht bewertet", datum(k.erfasstAm) ? `erfasst am ${datum(k.erfasstAm)}` : "", dazu].filter(Boolean).join(", ")}`, ziel: ABW });
+/** Warum sie noch offen ist : eine Maßnahme über der Frist, die Wirksamkeit, sonst die fehlende Ursache. */
+const stehtWarum = (x, a, k) => { const n = liste(x.welt.abweichungen).find((y) => txt(y.id) === k.id) || {}; return a.ueberfaellig.some((m) => m.id === k.id) ? "eine Maßnahme ist über der Frist" : a.wirksamkeitOffen.some((m) => m.id === k.id) ? "die Wirksamkeit ist noch nicht geprüft" : !n.ursache ? "die Ursache ist noch nicht eingetragen" : ""; };
 const nachSchwere = (a, b) => rang(a) - rang(b) || txt(a.erfasstAm).localeCompare(txt(b.erfasstAm));
 
 // ---------- Nachweise ----------
@@ -53,7 +70,7 @@ export const QUALITAET = {
       const z = x.f.zeit.genannt ? zeitraum(x.f) : null, l = a.offen.filter(passt(x)).filter((k) => !z || inZeit(k.erfasstAm, z)).sort(nachSchwere), hoch = l.filter((k) => k.schwere === "hoch").length;
       const wann = z ? `${z.wort}: ` : "";
       if (!l.length) return satz(`${wann}Es ist keine Abweichung offen${wo(x)}.`, [], { ziel: ABW });
-      return satz(`${wann}${zahlWort(l.length, "Abweichung ist", "Abweichungen sind")} offen${wo(x)}${hoch ? `, ${hoch} davon mit hoher Schwere` : ""}.`, l.map((k) => karte(k, !x.f.baustelle)), { ziel: ABW });
+      return satz(`${wann}${zahlWort(l.length, "Abweichung ist", "Abweichungen sind")} offen${wo(x)}${hoch ? `, ${hoch} davon mit hoher Schwere` : ""}.`, l.map((k) => karte(k, !x.f.baustelle, stehtWarum(x, a, k))), { ziel: ABW });
     },
   },
   "qm-f2": {
@@ -133,4 +150,4 @@ export const QUALITAET = {
     },
   },
 };
-for (const id of ["qm-f1", "qm-f2", "qm-f3", "qm-f4"]) { const L = QUALITAET[id], lesen = L.leser; L.leser = (x) => eigene(x, lesen.call(L, x)); }
+for (const id of ["qm-f1", "qm-f2", "qm-f3", "qm-f4"]) { const L = QUALITAET[id], lesen = L.leser; L.leser = (x) => eigene(x, lesen.call(L, x), id); }

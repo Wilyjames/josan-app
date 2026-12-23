@@ -73,7 +73,7 @@ describe("R3.5.1 · Kaskaden-Reprise — seit dem Hotfix 06.11.2026 startet KEIN
     expect(quelle, "kein Vormerken mehr").not.toMatch(/kaskadenVormerken\(/);
     expect(quelle, "kein Geste-Horcher mehr").not.toMatch(/kaskadenGeste\(/);
     expect(quelle, "kein globales pointerdown/keydown mehr").not.toMatch(/addEventListener\("(pointerdown|keydown)"/);
-    expect(quelle, "die Leiste liest die offenen Kaskaden").toMatch(/offeneKaskadenHinweise\(\)/);
+    expect(quelle, "die Leiste lässt nur die Fakten nachlesen (23.12.2026, lib/loeschReste.js)").toMatch(/loeschResteKlaeren\(\)/);
   });
 
   // 28.10.2026 — v10.ladewache-echter-geste ⑦ : l'écouteur global d'alors ne

@@ -49,5 +49,11 @@ describe("LN freigegeben sans Abruf", () => {
   it("une ligne : le nombre est la liste, le plus ancien d'abord ; déjà abgerufen ou non libéré n'y est pas", () => {
     const p = lage(); expect(p).toMatchObject({ zahl: "2 Nachweise", zeit: "der älteste seit 03.11.2026", ziel: "lv-abruf-vorschlaege-bereich" }); expect(p.liste.zeilen.map((z) => z[0])).toEqual(["LN-2", "LN-1"]);
   });
+  it("la suite dite est celle du calcul du LV : sans Abruf payé, le Rest ne bouge pas ; un LN sans heures le dit", () => {
+    const p = lage(); expect(p.folge).toBe("Ohne Abruf gehen ihre Mengen nie vom Rest ab, auch nicht nach bezahlter Rechnung."); expect(p.liste.zeilen[0][3]).toBe("ohne Stunden"); expect(p.fragen.find(([f]) => f === "Was tun, und wer?")[1]).toBe("Im Nachweis stehen keine Stunden: Mengen dort von Hand erfassen. Dran: Projektmanagement.");
+    const mit = (d) => ({ ...d, tabellen: { blatt1: [{ name: "Lili", tag: "Mo", datum: "02.11.2026", von: "07:00", bis: "15:00", taetigkeit: "C", svs: 8 }] } }), was = (x) => x.fragen.find(([f]) => f === "Was tun, und wer?")[1];
+    expect(was(lage({ dokumente: [mit(dok(1, "2026-11-05T08:00:00Z")), dok(2, "2026-11-03T08:00:00Z")] }))).toBe("Den Vorschlag im Los übernehmen. Bei 1 Nachweis stehen keine Stunden: Mengen dort von Hand erfassen. Dran: Projektmanagement.");
+    const eins = lage({ dokumente: [mit(dok(1, "2026-11-05T08:00:00Z"))] }); expect(was(eins)).toBe("Den Vorschlag im Los übernehmen. Dran: Projektmanagement."); expect(eins.folge).toMatch(/seine Mengen/);
+  });
   it("documents non lus, ou projet sans LV : pas de ligne", () => { expect(lage({ dokumente: null })).toBe(undefined); expect(lage({ projekte: [P] })).toBe(undefined); });
 });

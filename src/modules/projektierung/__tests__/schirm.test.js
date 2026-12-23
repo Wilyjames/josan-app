@@ -59,7 +59,7 @@ describe("② chaque alerte a sa phrase", () => {
 
   it("un code inconnu a une phrase de repli ; la cible s'affiche à côté", () => {
     expect(hinweisText("gibt_es_nicht")).toBe("Hinweis ohne Beschreibung");
-    expect(hinweisBezug({ code: "km_fehlt", gleis: "ngl1" })).toBe("ngl1");
+    expect(hinweisBezug({ code: "km_fehlt", gleis: "ngl1" })).toBe("Nachbargleis 1");
     expect(hinweisBezug({ code: "arbeitsort_ausserhalb", km: 13.2 })).toBe("km 13,2");
     expect(hinweisBezug({ code: "warngeber_laenge_fehlt" })).toBe("");
   });
