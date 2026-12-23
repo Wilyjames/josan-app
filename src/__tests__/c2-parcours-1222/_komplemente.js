@@ -78,6 +78,13 @@ const A1_APP = Object.freeze([
   Object.freeze(["f>0)", "f)"]),
 ]);
 // A1 ENDE
+// MA-TELEFON (23.12, c4/app-ma-1223) : corrections SANS clé des demandes du Mitarbeiter (« wartet auf Netz », période), prouvées par antraege/__tests__/ma-telefon-status-warten-1223
+// et abwesenheit/__tests__/ma-telefon-antraege-1223. Même règle que A1 : absente, rien ; deux fois, elle lève.
+const MA_APP = Object.freeze([
+  Object.freeze(["import WartetAufNetz from \"../components/WartetAufNetz.jsx\"; import { zeitraumZusatz } from \"../modules/abwesenheit/zeitraumZusatz.js\"; ", ""]),
+  Object.freeze(["{zeitraumZusatz(a)}{a.fileId?tt(\" · 📎 AU\"):\"\"}", "{a.von?` · ${berlinDatum(a.von)}→${berlinDatum(a.bis||a.von)}`:\"\"}{a.fileId?tt(\"· 📎 AU\"):\"\"}"]),
+  Object.freeze(["<WartetAufNetz schluessel=\"state:antraege\" id={a.id}><span className={\"st-chip \"+a.status} data-anker=\"ma-antrag-status\">{statusWort(a.status)}</span></WartetAufNetz>", "<span className={\"st-chip \"+a.status} data-anker=\"ma-antrag-status\">{statusWort(a.status)}</span>"]),
+]);
 /** Le fichier sans les ajouts de ce lot. Un fichier hors de la liste est rendu tel quel. */
 export function vorParcours(pfad, quelle, { p7 = true } = {}) {
   let s = quelle;
@@ -86,7 +93,7 @@ export function vorParcours(pfad, quelle, { p7 = true } = {}) {
     if (n !== 1) throw new Error(`NON PROUVÉ : ${pfad} : complément trouvé ${n} fois : ${neu.slice(0, 80)}`);
     s = s.replace(neu, () => alt);
   }
-  for (const [neu, alt] of pfad === "src/legacy/App.jsx" ? A1_APP : []) {
+  for (const [neu, alt] of pfad === "src/legacy/App.jsx" ? [...A1_APP, ...MA_APP] : []) {
     const n = s.split(neu).length - 1;
     if (n > 1) throw new Error(`NON PROUVÉ : ${pfad} : complément A1 trouvé ${n} fois : ${neu.slice(0, 80)}`);
     if (n === 1) s = s.replace(neu, () => alt);
