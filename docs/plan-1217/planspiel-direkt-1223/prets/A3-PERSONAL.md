@@ -10,3 +10,15 @@ PRÊT · lot 1 · `c4/app-a3-personal-1223` @ 0bd05a4f61e · base 630a1ddafe2 (h
 **Droits :** aucun élargi. Les mots secrets posés dans les motifs du banc n'apparaissent pas chez Unterkunft, avant comme après.
 **Gardes :** nombres de lignes inchangés. Trois tests d'avant adaptés aux phrases neuves.
 **Images :** `inventaire/a3/lot1-*.jpg`. **Retour :** revenir au commit d'avant, aucune donnée à défaire.
+
+---
+
+EN CONTRÔLE · lots 2 à 4 · `c4/app-a3-personal-1223` @ 0e2e1334ea1 · contient le lot 1 · **1 migration** · **1 clé neuve, AUS**
+
+**À poser vite : `20261223520000_antraege_motiv_restfelder_1223.sql`** (retour : `supabase/rollback/…_inverse.sql`). En production, le motif d'une Änderung, celui d'un refus et le texte d'une Krankmeldung refusée partent vers des profils qui n'ont pas le droit de les lire. Elle ne fait que cacher : aucune donnée changée, aucun droit élargi. Pas jouée avec l'app d'aujourd'hui, seulement avec la nouvelle.
+**Clé :** `abwesenheit:aenderung_glocke_1223`, AUS. Fiche dans `docs/schalter/`.
+
+**Tests :** migration sur PGlite, 5 verts sur 5 : la fuite avant, plus rien après, aucun champ caché perdu à l'écriture, retour à l'octet. Sur le banc avec la migration : le motif n'est dans aucune réponse réseau d'Einsatzleiter et QM. Tests neufs `a3-abwesenheit`, `a3-konten`, `a3-checkin-uhrzeit` : rouges sur la base, verts ici.
+**En cours :** les 2 770 fichiers de tests qui touchent ce domaine, Berlin, sur ff4e0dbf2f0 (lots 2 et 3). Une partie est tombée faute de mémoire, elle rejoue. Cette fiche passera à PRÊT quand ce sera lu.
+**Pas joué :** TZ=UTC, la vraie base, un vrai téléphone, la vitesse.
+**Images :** `inventaire/a3/lot2-*.jpg`.
