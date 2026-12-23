@@ -22,13 +22,15 @@
 //     une réponse d'avant ne sert personne après ;
 //   ④ la lecture groupée tombe → chaque clef repart seule (`einzeln`), avec
 //     ses propres gardes : aucune erreur n'est mise en commun.
+//   ⑤ `vorn()` (des Sets, ou null) : les clés de chacun partent dans LEUR groupe. Un groupe ne rend rien avant sa réponse la plus lente ; ce que le
+//     premier écran attend n'est donc plus retenu par trente clés que personne ne regarde encore. Une demande de plus par groupe, au même instant.
 //  Rien n'est gardé après la réponse : ce n'est pas un cache.
 //  Allumé par `lesenBuendeln(true)` (main.jsx) ; éteint par défaut, les bancs
 //  qui doublent `window.storage.get` voient le chemin d'avant.
 // ============================================================
 
 export function rohLeseBuendel({ einzeln, viele, max = 60, planen = (f) => setTimeout(f, 0),
-  geschriebenSeit = () => false, jetzt = () => Date.now() } = {}) {
+  geschriebenSeit = () => false, vorn = () => null, jetzt = () => Date.now() } = {}) {
   const imFlug = new Map();   // clef → { p, los }
   let warte = null;           // Map clef → { p, ok, nein } (pas encore partie)
   const einzelnLos = (k, w) => { Promise.resolve().then(() => einzeln(k)).then(w.ok, w.nein); };
@@ -38,8 +40,9 @@ export function rohLeseBuendel({ einzeln, viele, max = 60, planen = (f) => setTi
     const t = jetzt();
     const keys = [...los.keys()];
     for (const k of keys) { const e = imFlug.get(k); if (e && e.p === los.get(k).p) e.los = t; }
-    for (let i = 0; i < keys.length; i += max) {
-      const teil = keys.slice(i, i + max);
+    const v = vorn() || [], gruppen = [];
+    for (const g of [...v.map((s) => keys.filter((k) => s.has(k))), keys.filter((k) => !v.some((s) => s.has(k)))]) for (let i = 0; i < g.length; i += max) gruppen.push(g.slice(i, i + max));
+    for (const teil of gruppen) {
       if (teil.length === 1) { einzelnLos(teil[0], los.get(teil[0])); continue; }   // une seule clef : la lecture d'avant, mot pour mot
       Promise.resolve().then(() => viele(teil)).then(
         (r) => { for (const k of teil) los.get(k).ok((r && r[k]) || null); },
