@@ -20516,37 +20516,6 @@
     },
     {
      "nr": 2,
-     "titel": "Art des Auftrags und Vertragspriorität setzen",
-     "kennung": [
-      {
-       "funktion_id": null,
-       "titel": "Art des Auftrags und Vertragspriorität setzen"
-      }
-     ],
-     "profil": "projektmanager",
-     "auch": [
-      "master",
-      "chefin"
-     ],
-     "gesteId": "projekte.vertragsdatenSpeichern",
-     "geste": "src/modules/projekte/vertragsdaten.js:97",
-     "schirm": "src/modules/projekte/components/ProjektAuftrag.jsx:34",
-     "rechtZeile": "src/lib/roles.js:1574",
-     "ausloeser": {
-      "art": "klick"
-     },
-     "meldet": [
-      {
-       "art": "text",
-       "typ": "Gespeichert.",
-       "an": [],
-       "beleg": "src/modules/projekte/components/ProjektAuftrag.jsx:35"
-      }
-     ],
-     "quelle": "D2"
-    },
-    {
-     "nr": 3,
      "titel": "Passende Baustelle (A-Nr., Namen) dem Projekt zuordnen",
      "kennung": [
       {
@@ -20578,7 +20547,7 @@
      "quelle": "D2"
     },
     {
-     "nr": 4,
+     "nr": 3,
      "titel": "Preiskatalog je Kunde (€/h Verkauf) setzen",
      "kennung": [
       {
@@ -20616,7 +20585,7 @@
      "quelle": "D2"
     },
     {
-     "nr": 5,
+     "nr": 4,
      "titel": "Soll, Budget, Preise, Ist-Korrektur, Zeitraum, Material, Zuordnung des Projekts setzen",
      "kennung": [
       {
@@ -20648,7 +20617,7 @@
      "quelle": "D2"
     },
     {
-     "nr": 6,
+     "nr": 5,
      "titel": "Machbarkeit: Variante (Plan, A, B, C) speichern",
      "kennung": [
       {
@@ -20700,7 +20669,7 @@
      "quelle": "D2"
     },
     {
-     "nr": 7,
+     "nr": 6,
      "titel": "Machbarkeit-Variante verwerfen",
      "kennung": [
       {
@@ -20739,6 +20708,37 @@
        "typ": "cloche du teamleiter retirée",
        "an": [],
        "beleg": "src/modules/projekte/repository.js:610"
+      }
+     ],
+     "quelle": "D2"
+    },
+    {
+     "nr": 7,
+     "titel": "Art des Auftrags und Vertragspriorität setzen",
+     "kennung": [
+      {
+       "funktion_id": null,
+       "titel": "Art des Auftrags und Vertragspriorität setzen"
+      }
+     ],
+     "profil": "projektmanager",
+     "auch": [
+      "master",
+      "chefin"
+     ],
+     "gesteId": "projekte.vertragsdatenSpeichern",
+     "geste": "src/modules/projekte/vertragsdaten.js:97",
+     "schirm": "src/modules/projekte/components/ProjektAuftrag.jsx:34",
+     "rechtZeile": "src/lib/roles.js:1574",
+     "ausloeser": {
+      "art": "klick"
+     },
+     "meldet": [
+      {
+       "art": "text",
+       "typ": "Gespeichert.",
+       "an": [],
+       "beleg": "src/modules/projekte/components/ProjektAuftrag.jsx:35"
       }
      ],
      "quelle": "D2"

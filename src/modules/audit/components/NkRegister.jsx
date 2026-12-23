@@ -261,7 +261,7 @@ export default function NkRegister({
       {refus
         ? <div className="nk-refus" role="alert" data-anker="nk.refus" data-code={refus.code}>
           <b>{tt("Abgelehnt")}</b>
-          <span>{tt(refus.text)}</span>
+          <span>{tt(refus.text).replace(/Nichtkonformität/g, "Abweichung")}</span>{/* A6 23.12 : le mot de cet écran ; la règle garde le sien (preuves datées du Gate Sweep) */}
           {refus.grund ? <span className="nk-refus-g">{refus.grund}</span> : null}
         </div>
         : null}
@@ -381,7 +381,7 @@ function Dossier({ n, drole, schreibRechte, busy, panel, onPanel, onPorte, mitar
               : <span className="nk-offen" data-anker="nk.wirksamkeit">{tt("Nicht geprüft")}</span>}
           </dd>
         </div>
-      </dl>{n.ursache ? <NkUrsache n={n} /> : null}{/* AUDIT2-1113 A2-outils-02 */}
+      </dl>{n.bewertung && n.bewertung.begruendung ? <p className="nk-d-grund" data-anker="nk.begruendung">{tt("Begründung")}: {n.bewertung.begruendung}</p> : null /* A6 23.12 : saisie, enregistrée, et nulle part relue */}{n.ursache ? <NkUrsache n={n} /> : null}{/* AUDIT2-1113 A2-outils-02 */}
 
       {/* CE QUI MANQUE SE NOMME. Le bordereau du Nachweis-Paket lit la même
           liste : un dossier à moitié rempli ne se lit pas comme un dossier

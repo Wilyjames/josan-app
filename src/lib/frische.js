@@ -21,7 +21,7 @@
 //  Clés : « kv:kopf:<clé> » (la tête d'une clé app_state, storage.js sKopf),
 //  « rpc:<nom>:<corps>|<jeton> » (une porte de TEAM_LESER, src/supabase.js).
 // ============================================================
-import { schalterAn } from "../data/backendFlag.js";
+import { versetztFetch } from "./versetzt1223.js"; import { schalterAn } from "../data/backendFlag.js";
 import { LESE_RPCS, VOLATILE_LESER } from "./leseAufrufe.js";
 import { aufSchreiben } from "./storage.js";
 
@@ -157,7 +157,7 @@ function kopfVergessenFuer(t) {
  *  Toute requête d'écriture oublie la famille « rpc: », et la tête de toute clé qu'elle nomme, à
  *  son départ et à son retour (une lecture partie pendant l'écriture ne sert personne après elle).
  *  Éteint, rien de gardé : la requête part telle quelle. */
-export function frischeFetch(f) {
+export function frischeFetch(f0) { const f = versetztFetch(f0);   // K11 23.12 (perf:geraete_versetzt_1223, AUS : le même appel, dans le même tour) : ce que la mémoire sert ici n'attend jamais
   return (u, o) => {
     const t = anfrageTeile(u, o);
     if (!istLesend(t)) {
