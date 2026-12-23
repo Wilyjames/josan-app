@@ -36,6 +36,11 @@ describe("lohnKette", () => {
     expect(je(welt({ freigaben: {}, sperren: new Set(["m1", "m2"]) })).s.freigabe.personen.map((p) => p.text)).toEqual(["Dokumente fehlen", "Dokumente fehlen"]);
   });
   it("un Vorschuss demandé après la fin du mois est l'affaire du mois suivant", () => expect(je(welt({ vorschussBeantragt: [{ name: "Muster 1", betrag: 5, createdAt: "2026-12-03T08:00:00Z" }] })).s.vorschuss.stand).toBe("fertig"));
+  it("une semaine du plan pas lue : du mois, elle est nommée et rien n'est compté ; d'avant, personne n'est « prêt »", () => {
+    const { s, k } = je(welt({ res: null, pruefung: null, offen: null, zeilen: null, azk: null, blocker: null, planFehlt: "KW 45 (02.11-08.11.26)" }));
+    expect(s.stunden).toMatchObject({ stand: "nicht_gelesen", zahl: null, grund: ["Nicht gelesen: KW 45 (02.11-08.11.26)"] }); expect(s.freigabe.stand).toBe("nicht_gelesen"); expect(k.fertig).toBe(false);
+    const f = je(welt({ freigaben: {}, planFrueher: "KW 40" })).s.freigabe; expect(f.bereite).toEqual([]); expect(f.grund[1]).toContain("Nicht gelesen: KW 40");
+  });
   it("source non lue : « nicht gelesen », jamais fertig ni 0, et la suite attend", () => {
     const { k, s } = je(welt({ antraege: null, freigaben: {} }));
     expect(s.abwesenheit).toMatchObject({ stand: "nicht_gelesen", zahl: null }); expect(s.freigabe.stand).toBe("wartet"); expect(k.nichtGelesen).toEqual(["Urlaub und Krankheit"]); expect(k.fertig).toBe(false);
