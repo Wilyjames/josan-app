@@ -1,5 +1,22 @@
 # C2-PLAN-PROFILE (ligne 11)
 
+PRÊT · dernières corrections avant h96 · c2/direkt-profile-1223 @ f60e178c1ef4054a1a1306530d6fac8320a1ce12 (remplace 56bbc6ed1c3)
+
+Rejoué avec h96 @ f0f9ce72ec4 + K9 (`gleiche-zahl.mjs --fg`, 71 Teile sur 71), sans puis avec ce lot :
+1. **Schichten ohne Fahrt** : le Profil dit 3 (26 avant), comme la maison. L'Einsatzleitung dit 4 : pas à moi.
+2. **Nicht besetzt** : le Profil dit 1 Schicht (2 avant) : celle du vendredi à qui il manque un Posten ; l'annulée ne compte plus. La gare de la STUNDE dit 0 à cette heure : elle ne voit pas ce Posten → C2-PLAN-STUNDE.
+3. **Z_profil** = `{ liste, ich }`. Profil inconnu : erreur, testé. Le Mitarbeiter n'est pas dans `ich.js` : erreur aussi.
+4. **Noms des Abläufe** : `klarName` (heute/worte.js) sur les noms et les pas du catalogue et des 53 modèles. Plus aucun « sichtbar_ab » ni identifiant dans ABLAEUFE (cherché sur le banc). Les dossiers en cours ne passent pas par là.
+
+Tests : 95 verts en UTC et à Berlin (`planspielFassung`, quatre fichiers de `profile/`). Suite `planspiel1215`, Berlin : les 5 mêmes rouges qu'avant, aucun nouveau.
+Le lot réunit aussi c2/direkt-ablaeufe-1223 @ c03536e548e (qui enlève l'attente de 15 s d'`ablaufBild`, pas encore dans h96) et c4/direkt-k12-1223 @ db8f1567a07. Fusion avec h96 : aucun conflit.
+Z_profil joué sur de vrais cas du banc : 15 profils ont un premier cas ; Lohn et Sakra n'en ont pas, comme prévu.
+Pas prouvé : navigateur, données réelles.
+
+---
+
+# Première livraison (56bbc6ed1c3)
+
 PRÊT · Teile `funk`, `netzv`, `files`, `profilstand`, `profil`, Bauer `profil` · c2/direkt-profile-1223 @ 56bbc6ed1c3feff0a3a33da631f93ffbb13405fb · égalité 6/6 hors écarts voulus (FUNK, NETZV, SJE, SJEF, PSTAND : 0 écart ; PROFILE : 12 valeurs, toutes voulues) · funk 0,2 s, netzv 0,35 s, files 0,02 s, profilstand 2 s, profil 0,2 s (46 requêtes)
 
 - Base 339836e4ede. 22 tests verts dans `planspielFassung/direkt`, UTC et Berlin. Suite Planspiel, Berlin : 4 855 verts, 5 rouges, tous déjà rouges sans mon lot (3 sur h94, 2 sur la base nue : `wenn-eins-hand` et `inventar`). Joué avant le dernier commit, qui ne touche que `teile/profil.js` ; `direkt/` et l'égalité ont été refaits après.
@@ -29,4 +46,4 @@ Aucun conflit de fusion. Avec AS, NAMEN et MOTM pris aux scripts d'origine, mes 
 - `rechte.test.js` est rouge sur la réunion : `bau` nomme la table `lohn_konfig` (C2-PLAN-BILD).
 - Personne ne livre encore : AS, NAMEN, MOTM, WERTE, MOTORENZ, KENN, D1. `faelle_werkzeug` a besoin de la fonction serveur `planspiel_fassung_fakten`.
 
-FINI · ligne 11 et Réserve R2. Reste chez moi, sans attendre personne d'autre que FAELLE : rejouer Z_profil sur de vrais cas dès que `faelle` est livré.
+FINI · ligne 11 et Réserve R2.

@@ -1,6 +1,6 @@
 # C4-ABNAHME-2 · ligne 45 · Accord ≠ faisabilité, en direct
 
-**BON POUR H95 (ligne 45), avec 4 défauts à corriger, dont aucun ne se voit avec les données d'aujourd'hui.** Page du bus @ bc5016af4db (V2 · 23.12.2026 03:06 · d68aa606), 1440 et 390 · épreuves : c4/direkt-abnahme2-1223 @ 872c1181c93
+**BON POUR H95 (ligne 45), avec 4 défauts à corriger, dont aucun ne se voit avec les données d'aujourd'hui.** Page du bus @ 01a38c9b73a (V2 · 23.12.2026 03:15 · 7d16a461), 1440 et 390, même résultat que sur bc5016af4db (03:06) · épreuves : c4/direkt-abnahme2-1223 @ 872c1181c93
 
 EN COURS · suite : `bew` définitif de K8, « In der App übernehmen » (7 défauts, section 2), l'app montée en direct.
 
