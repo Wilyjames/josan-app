@@ -11,7 +11,7 @@
 //    · defizit     — Defizit-Analyse : mesures + chiffres (Wortlaut §20)
 // ============================================================
 import { useWurzelMarke, stFormKette } from "../../gemeinsam/wurzelMarke.js";
-import { useMemo, useState, useEffect, useRef } from "react"; import SucheKopf from "../../suche/SucheKopf.jsx"; import { zuSchirm } from "../../suche/ziel.js"; import { controllingSuchQuellen } from "../sucheQuellen.js";   /* SUCHE-MODULE L4 */ import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { useMemo, useState, useEffect, useRef } from "react"; import { useAutomatikDarf } from "../../../lib/automatikTor.js"; import SucheKopf from "../../suche/SucheKopf.jsx"; import { zuSchirm } from "../../suche/ziel.js"; import { controllingSuchQuellen } from "../sucheQuellen.js";   /* SUCHE-MODULE L4 */ import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { KAT_LABEL } from "../kostenKategorien.js"; import { fahrzeugHerkunftText } from "../../fuhrpark/kostenAnteil.js";   // R3.4 S4 : le nom de la catégorie dans la Herkunft ; EXT-01 : le véhicule et ses jours
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import GeldZwillingPanel from "../../zwillingRegler/verhalten/GeldZwilling.jsx";
 import { useQuery } from "@tanstack/react-query"; import { useRechnregEineQuelle } from "../../ln/useRechnregEineQuelle1213.js";   // Z1 N3 (13.12)
@@ -359,9 +359,9 @@ export function useRentabilitaet({ data, fin, fuelwk, rechnreg, ist, st, ksAnfra
   //  `hinterlegen` ne reecrit rien si le contenu n'a pas bouge : un ecran
   //  qu'on ouvre dix fois n'ecrit pas dix fois.
   const ankerKey = roh.res && roh.res.ankerKey;
-  const [ablageFehler, setAblageFehler] = useState(null); const [ablageStand, setAblageStand] = useState(null); const [ablageFuer, setAblageFuer] = useState(null);   // mod-statistik 16b : la période que ce résultat concerne   // B.r33 : le Lohn-Monat dit ce que son geste a donné
+  const automatik = useAutomatikDarf(); const [ablageFehler, setAblageFehler] = useState(null); const [ablageStand, setAblageStand] = useState(null); const [ablageFuer, setAblageFuer] = useState(null);   // mod-statistik 16b : la période que ce résultat concerne   // B.r33 : le Lohn-Monat dit ce que son geste a donné
   useEffect(() => {
-    if (!ablegen || roh.lohnDatenFehlen || !ankerKey || !roh.res || !(roh.res.zeilen || []).length || !fertig.lohnSeaue) return;
+    if (!automatik || !ablegen || roh.lohnDatenFehlen || !ankerKey || !roh.res || !(roh.res.zeilen || []).length || !fertig.lohnSeaue) return;
     // Audit 10.11.2026 (écrans M4) : le dépôt ne se TENTE que pour un profil qui a le droit `lohnkosten_ablage` (le même
     // jugement que la porte, `torWache(...).still`). Avant, TL, Statistiker, PM et QM lisaient à l'ouverture le refus
     // technique « Keine Berechtigung … Lohnkosten-Ablage » sur l'écran dont c'est le métier : ils LISENT l'agrégat.
@@ -375,7 +375,7 @@ export function useRentabilitaet({ data, fin, fuelwk, rechnreg, ist, st, ksAnfra
         if (r.geschrieben) queryClient.invalidateQueries({ queryKey: LOHNKOSTEN_QK });
       });
     return () => { vivant = false; };
-  }, [ablegen, ankerKey, roh.lohnDatenFehlen, roh.res, fertig.lohnSeaue]);
+  }, [ablegen, ankerKey, roh.lohnDatenFehlen, roh.res, fertig.lohnSeaue, automatik]);
 
   return useMemo(() => ({ ...fertig, res: lohnkostenFehlenAusSumme(margeRechnungAnwenden(fertig.res, fertig.geld, { an: margeRechnungAn(), imZeitraum: (t) => inPeriode(t, periode, anker), sortiere: (z) => margeSortierung(z, sortBy) })), ...ablageDerPeriode({ ablageFehler, ablageStand }, ablageFuer, ankerKey) }), [fertig, ablageFehler, ablageStand, ablageFuer, ankerKey, periode, anker, sortBy]);   // M2 hotfix marge : marge sur factures + reste à encaisser (AUS : le même `res`)
 }
