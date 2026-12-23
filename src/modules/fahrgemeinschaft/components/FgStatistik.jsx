@@ -14,7 +14,7 @@
 // ============================================================
 import { useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import { zahlOderStrich, QUELLE } from "../../../lib/planUngelesen.js";
 import { euro, prozent } from "../../../lib/format.js";
 import { fgRegelnRepository } from "../repository.js";
 import { fgStatistik, fgRegelnMitStandard, fgImZeitraum, FG_ZEITRAEUME } from "../logic.js"; import { darfSchreiben } from "../../../lib/roles.js"; import { FG_NUR_LESEN } from "../fgSchreibweg.js";   // 30.10.2026 · audit 07-B-03
@@ -104,23 +104,23 @@ export default function FgStatistik({ fahrgemeinschaften = [], vorschlaege = [],
       <div className="kpis" style={{ marginBottom: 14 }}>
         <div className="kpi fg-kpi"><div className="ka blau" />
           <div className="kl">{tt("Bestätigt")}</div>
-          <div className="kv">{st.bestaetigt}</div>
-          <div className="fns fg-kpi-sub">{st.vorgeschlagen} {tt("vorgeschlagen")}</div>
+          <div className="kv">{zahlOderStrich(st.bestaetigt, QUELLE.fahrgemeinschaft)}</div>
+          <div className="fns fg-kpi-sub">{zahlOderStrich(st.vorgeschlagen, QUELLE.fahrgemeinschaft)} {tt("vorgeschlagen")}</div>
         </div>
         <div className="kpi fg-kpi"><div className="ka gruen" />
           <div className="kl">{tt("Fahrzeuge vermieden")}</div>
-          <div className="kv">{st.fahrzeugeVermieden}</div>
+          <div className="kv">{zahlOderStrich(st.fahrzeugeVermieden, QUELLE.fahrgemeinschaft)}</div>
           <div className="fns fg-kpi-sub">
             {st.auslastung != null ? prozent(st.auslastung * 100) : "—"} · {tt("Auslastung der Plätze")}</div>
         </div>
         <div className="kpi fg-kpi"><div className="ka gold" />
           <div className="kl">{tt("Ersparnis geschätzt")}</div>
-          <div className={kv(geschaetzt)}>{geschaetzt}</div>
+          <div className={kv(geschaetzt)}>{zahlOderStrich(geschaetzt, QUELLE.fahrgemeinschaft)}</div>
           <div className="fns fg-kpi-sub">{unterzeile(st.geschaetzt, ohne.geschaetzt)}</div>
         </div>
         <div className="kpi fg-kpi"><div className="ka gruen" />
           <div className="kl">{tt("davon BESTÄTIGT real (durchgeführt)")}</div>
-          <div className={kv(real)}>{real}</div>
+          <div className={kv(real)}>{zahlOderStrich(real, QUELLE.fahrgemeinschaft)}</div>
           <div className="fns fg-kpi-sub">{unterzeile(st.bestaetigtReal, ohne.real)}</div>
         </div>
       </div>
@@ -131,8 +131,8 @@ export default function FgStatistik({ fahrgemeinschaften = [], vorschlaege = [],
         <div className="sec-b">
           <div className="uk-fakten">
             <span>🪑 {tt("Auslastung der Plätze")}: <b>{st.auslastung != null ? prozent(st.auslastung * 100) : "—"}</b></span>
-            <span>✗ {tt("abgelehnt")}: <b>{st.abgelehnt}</b></span>
-            <span>⚠ {tt("Problem")}: <b>{st.problem}</b></span>
+            <span>✗ {tt("abgelehnt")}: <b>{zahlOderStrich(st.abgelehnt, QUELLE.fahrgemeinschaft)}</b></span>
+            <span>⚠ {tt("Problem")}: <b>{zahlOderStrich(st.problem, QUELLE.fahrgemeinschaft)}</b></span>
             <span>⏹ {tt("beendet")}: <b>{st.beendet}</b></span>
           </div>
           {/* Une liste = une ligne par élément : le jeton d'état tient une

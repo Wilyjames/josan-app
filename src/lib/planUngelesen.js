@@ -101,6 +101,8 @@ export const QUELLE = Object.freeze({
   bestaetigung: [...BESETZUNG, ...Z("conf*")],
   nachrichten: [...aus("chat", "*"), ...Z("msgs", "dispomsgs", "showroom")],
   ketten: Z("ketten*"),
+  material: [...BESETZUNG, ...Z("material*")],
+  fahrgemeinschaft: [...BESETZUNG, ...Z("fahrgemeinschaft*")],
   warnungen: [...BESETZUNG, ...Z("qualis", "msgs", "verf")],
   aufgaben: Z("koordination"),
   abwesend: [...Z("antraege", "verf"), ...STAMM],

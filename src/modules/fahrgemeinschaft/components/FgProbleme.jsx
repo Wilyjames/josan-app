@@ -3,7 +3,7 @@
 //  indisponible, capacité, adresse incorrecte, refus, passager sans
 //  solution — chaque cas ouvert jusqu'à une DÉCISION humaine, tracée.
 // ============================================================
-import { useState } from "react"; import { tt } from "../../../i18n.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { useState } from "react"; import { tt } from "../../../i18n.js"; import { nichtAllesGeladen, QUELLE, LUECKE_TEXT } from "../../../lib/planUngelesen.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { fgProblemRepository } from "../repository.js"; import { tagDe } from "../fgTueren1111.js";   // rev 11.11 : la date lue en allemand
 // n°124 : la boîte de la maison remplace la fenêtre système —
 // invisible en WebView native, et validée d'un geste distrait.
@@ -83,8 +83,8 @@ export default function FgProbleme({ probleme = [], fahrgemeinschaften = [], toa
         })}
         {/* 05.09.2026, langue de design §7 : l'etat vide a une forme. */}
         {!offen.length && <div className="empty fg-empty">
-          <span className="empty-ic" aria-hidden="true">✓</span>
-          {tt("Kein offenes Problem.")}</div>}
+          {nichtAllesGeladen(QUELLE.fahrgemeinschaft) ? tt(LUECKE_TEXT) : <><span className="empty-ic" aria-hidden="true">✓</span>
+          {tt("Kein offenes Problem.")}</>}</div>}
         {geklaert.length > 0 && <>
           <div className="ln-panel-t" style={{ marginTop: 12 }}>{tt("Geklärt")} ({geklaert.length})</div>
           {/* ============================================================

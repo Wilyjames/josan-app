@@ -51,3 +51,13 @@ describe("Lage : nicht gelesen ist nicht null", () => {
     expect(k()).not.toContain('data-wert="0"'); expect(wocheLeer([]).satz).toContain("nicht geladen");
   });
 });
+describe("Fahrgemeinschaft : nicht gelesen ist nicht null", () => {
+  it("Statistik und Probleme", async () => {
+    const { default: St } = await import("../../fahrgemeinschaft/components/FgStatistik.jsx");
+    const bild = () => renderToStaticMarkup(<St fg={{ gemeinschaften: [], regeln: {} }} vorschlaege={[]} drole="chefin" toast={() => {}} />);
+    const vorher = bild(); expect(vorher).toContain('<div class="kv">0</div>');
+    aus("state:fahrgemeinschaft");
+    expect(bild()).not.toContain('<div class="kv">0</div>'); expect(bild()).toContain('<div class="kv">–</div>');
+    ein(); expect(bild()).toBe(vorher);
+  });
+});

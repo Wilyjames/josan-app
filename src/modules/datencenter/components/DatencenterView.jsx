@@ -12,7 +12,7 @@ import { stilEinsetzen as datencenterZieleStil } from "../datencenterZieleStil.j
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import FilterSuche from "../../suche/FilterSuche.jsx"; import { ueberlauf } from "../../gemeinsam/ueberlauf.js";   // 13.11 hotfix : à 390 la ligne « Mein Bereich · Ganzes Haus · Nur uner… » défilait sans le dire
 import { DROLE_LABEL, darfSchreiben, schreibRechteAktuell } from "../../../lib/roles.js";
 import { akteurPerson, verlaufAkteur } from "../../../lib/verlauf.js";
-import { C } from "../../../styles.js";
+import { C } from "../../../styles.js"; import { zahlOderStrich } from "../../../lib/planUngelesen.js";
 import { tt, activeLocale } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
 import { getFile, downloadDataUrl } from "../../../lib/files.js";
@@ -75,7 +75,7 @@ function BlickTab({ b, anker, blick, waehlen, zahl = null }) {
       className={"dc-blick-tab dc-tap" + (blick === b ? " an" : "")}
       data-anker={anker} onClick={() => waehlen(b)}>
       {tt(BLICK_LABEL[b])}
-      {zahl != null && <span className="dc-zahl">{zahl}</span>}
+      {zahl != null && <span className="dc-zahl">{zahlOderStrich(zahl)}</span>}
     </button>
   );
 }

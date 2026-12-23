@@ -16,3 +16,26 @@ export function vorMa3Ln(s) {
 }
 /** Une ligne de tafelWelt.js sans l'ajout. */
 export const vorMa3Tafel = (z) => MA3_TAFEL.reduce((t, x) => t.replace(x, () => ""), z);
+
+/** MA-3 lot 10 — la Lage en panne : paires [neu, alt] par fichier, mot pour mot ; un texte sans ces ajouts reste tel quel. */
+export const MA3_ZEILEN = {
+  "Lage.jsx": [
+    [" import { zahlOderStrich, zahlenUngewiss, nichtAllesGeladen, QUELLE, LUECKE_TEXT } from \"../../../lib/planUngelesen.js\";", ""],
+    ["nichtAllesGeladen(QUELLE.plan) ? \"Der Wochenplan ist gerade nicht geladen.\" : ", ""],
+    ["&& zahlenUngewiss() ? <p className=\"sx-leer\" data-anker=\"lage.heute-zuerst.luecke\">{tt(LUECKE_TEXT)}</p> : !a && !warnungen.length ", ""],
+    ["l\">{zahlOderStrich(offen)", "l\">{offen"],
+    ["zahlenUngewiss() ? <p className=\"sx-leer\" data-anker=\"start.aufgaben.luecke\">{tt(LUECKE_TEXT)}</p> : ", ""],
+    ["p\">{zahlOderStrich(offen)", "p\">{offen"],
+  ],
+  "KetteResteKarte.jsx": [
+    ["leerSatz, oderLuecke } from \"../../../lib/planUngelesen.js\"; import { ", ""],
+    ["eerSatz(lw(\"Noch kein Glied gegen ein Soll gemessen.\")", "w(\"Noch kein Glied gegen ein Soll gemessen.\""],
+    ["oderLuecke(lw(\"Kein Soll aus dem Vertrag gelesen — das erste Glied zählt mit dem Wochenplan.\")", "lw(\"Kein Soll aus dem Vertrag gelesen — das erste Glied zählt mit dem Wochenplan.\""],
+    ["leerSatz(\"Für diesen Zeitraum ist hier noch nichts erfasst.\")", "\"Für diesen Zeitraum ist hier noch nichts erfasst.\""],
+  ],
+  "DatencenterView.jsx": [
+    [" import { zahlOderStrich } from \"../../../lib/planUngelesen.js\";", ""],
+    ["OderStrich(zahl)", ""],
+  ],
+};
+export const vorMa3Zeilen = (pfad, s) => (MA3_ZEILEN[pfad.split("/").pop()] || []).reduce((t, [neu, alt]) => (t.split(neu).length === 2 ? t.replace(neu, () => alt) : t), s);
