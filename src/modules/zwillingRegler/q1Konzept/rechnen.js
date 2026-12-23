@@ -5,7 +5,7 @@
 import { q1KonzeptAn, systemFaelle, fristenSoll, bilanzSchluss, FRIST_HIER, vertragSoll, planLeser, TEAMLEITER_REGELN } from "./q1Konzept.js";
 import { projektSoll, bilanzStunden, aktiveProjekte, ketteVoll } from "../leitstand/kette.js";
 import { stundenVoll } from "../leitstand/ziele.js";
-import { fristWirkt } from "../leitstand/fristenWirken.js";
+import { projektStand } from "../leitstand/lagePlan1223.js"; import { fristWirkt } from "../leitstand/fristenWirken.js";
 import { trackerParameter } from "../../projekte/trackerEinstellungen.js"; import { einFenster, wochenEinFenster } from "../../../lib/einFenster1222.js";
 
 const zeitraum = (p) => { try { return trackerParameter(p) || {}; } catch { return {}; } };
@@ -66,7 +66,7 @@ export function q1Rechnen(daten, faelle = [], v = null, heute = "") {
     ...q1SollOptionen(daten, heute, einsaetze),
     organisation: organisationBedingung(faelle, einsaetze),
     engpass: v.kette && v.kette.engpass ? v.kette.engpass : null,
-    bilanz: bilanzSchluss(aktiveProjekte(daten && daten.projekte), heute, { projektSoll, bilanzStunden, zeitraum }),
+    bilanz: bilanzSchluss(aktiveProjekte(daten && daten.projekte), heute, { projektSoll, bilanzStunden, zeitraum, stand: (p) => projektStand(p, aktiveProjekte(daten && daten.projekte), daten && daten.weeks, heute) }),
   };
 }
 
