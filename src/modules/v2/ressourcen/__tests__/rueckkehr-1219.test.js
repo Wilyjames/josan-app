@@ -77,9 +77,9 @@ describe("concept 16.6 — clé concept:v2_ressource_rueckkehr_1219 AUS = app id
     const SRC = join(HIER, "../../../..");
     const alle = (d) => readdirSync(d, { withFileTypes: true }).flatMap((x) => (x.isDirectory()
       ? (x.name === "__tests__" || x.name === "node_modules" ? [] : alle(join(d, x.name))) : (/\.(js|jsx)$/.test(x.name) ? [join(d, x.name)] : [])));
-    // 23.12 (13227919b58) : modules/pwa/rueckkehr.js (revenir au même endroit après une mise à jour) porte le même nom par hasard, ce n'est pas ce moteur
-    const PLANSPIEL = /from\s+["'][^"']*pwa\/rueckkehr\.js["']/g;
-    const nutzer = alle(SRC).filter((f) => /ressourcen\/rueckkehr\.js$/.test(f) === false && /from\s+["'][^"']*\/rueckkehr\.js["']/.test(readFileSync(f, "utf8").replace(PLANSPIEL, "")));
+    // Le MOTEUR seulement, par son adresse : d'autres fichiers portent le même nom (modules/pwa/rueckkehr.js, zwillingNeu/mein/rueckkehr.js) et ne sont pas lui.
+    const MOTOR = join(HIER, "../rueckkehr.js");
+    const nutzer = alle(SRC).filter((f) => f !== MOTOR && [...readFileSync(f, "utf8").matchAll(/(?:from\s+|import\(\s*)["'](\.[^"']*\/rueckkehr\.js)["']/g)].some((m) => join(dirname(f), m[1]) === MOTOR));
     // TRAIN-PRET-7 (décision C3) : 858a418706 (concept:v2_rueckkehr_ecran_1220, AUS = octet, fiche concept-v2-rueckkehr-ecran-1220.md)
     // monte le moteur dans anschluss/rueckkehrEcht1220.js — seul appelant, registre exact.
     expect(nutzer.map((f) => relative(SRC, f)).sort()).toEqual(["modules/v2/anschluss/rueckkehrEcht1220.js"]);

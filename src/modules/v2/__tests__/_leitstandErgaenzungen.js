@@ -23,6 +23,7 @@ export const LEITSTAND_ERGAENZUNGEN = Object.freeze([
   { lot: "SELBST", zeile: 346, neu: 'import { BeiSicht } from "../../../lib/startSchlank.jsx";   /* VITESSE 3 (perf:start_schlank_1218 ; AUS : les enfants tels quels) */   ', alt: "" },
   { lot: "T4", zeile: 343, neu: " lage={lageErgebnis(daten, faelle, heute)}", alt: "" },   // T4 (QUELLEN, COORD) : la Lage V2 reçoit le RÉSULTAT de la semaine (leitstandPremium/lageErgebnis.js), plus de chaîne vers la paie
   { lot: "T4", zeile: 347, neu: ' import { lageErgebnis } from "../leitstandPremium/lageErgebnis.js";', alt: "" },
+  { lot: "KETTE-ZUERST", zeile: 339, neu: ", zuerst: teil === \"oben\" })", alt: " })" },   // 1d860963cfb (23.12.2026) : la Kette der Stunde lit ses sources d'abord
 ].map(Object.freeze));
 
 /** Leitstand.jsx sans les compléments permis (ligne par ligne ; un texte ailleurs que sur sa ligne n'est PAS retiré). */
