@@ -329,7 +329,7 @@ function useVorschlaege({ drole, week, lnState, mitarbeiter, todos }) {
         ablauf: d.ablaufAm || null,
         abgelaufen: d.status === "abgelaufen" }));
     const lnListe = week ? lnManagementListe(week, lnState || {}) : [];
-    const lnOffen = arbeitsliste(lnListe).filter((e) => e.needsLn)
+    const lnOffen = arbeitsliste(lnListe).filter((e) => e.needsLn && e.lnStand !== "kommt")   // S5 23.12 : pas d'Aufgabe pour une Schicht qui n'est pas finie
       // n154 : `dd` est le JOUR DE LA SCHICHT, deja calcule par
       // `lnManagementListe`. Il suffisait de le passer.
       .map((e) => ({ baustelle: e.title, key: e.key, id: e.key, datum: e.dd || null }));
