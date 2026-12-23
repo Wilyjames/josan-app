@@ -404,8 +404,8 @@ export const ENTSCHEIDUNG_REGELN = Object.freeze([
         ursache: "Die Person auf der Schicht hat die Ausrüstung nicht erhalten. Wem das Material gehört, ist in den Daten der Baustelle nicht hinterlegt: wer bereitstellen muss, ist damit offen.",
       },
       eigentum_ungemessen: {
-        text: "Material nicht erhalten — Eigentum der Maßnahme nicht gelesen",
-        ursache: "Die Person auf der Schicht hat die Ausrüstung nicht erhalten. Der Zusatz der Zelle wurde nicht gelesen, also ist nicht bekannt, ob Josan oder eine Fremdfirma bereitstellt.",
+        text: "Material nicht erhalten — wem es gehört, konnte nicht gelesen werden",
+        ursache: "Die Person auf der Schicht hat die Ausrüstung nicht erhalten. Die Angabe dazu konnte nicht gelesen werden, also ist nicht bekannt, ob Josan oder eine Fremdfirma bereitstellt.",
       },
     },
   },

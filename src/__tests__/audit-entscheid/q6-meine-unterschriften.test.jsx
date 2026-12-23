@@ -66,7 +66,7 @@ describe("Q6 · ② Datum, Status, neuere Fassung, PSA", () => {
     expect(z("d5a").neuere).toBe(true);
   });
   it("PSA : nur meine Bestätigung, mit Baustelle, nicht zu öffnen ; neueste zuerst", () => {
-    expect(z("psa:KW45-2026_0_1_0")).toMatchObject({ titel: "PSA-Bestätigung", status: "bestätigt", datumText: "03.11.2026", oeffnen: false, zusatz: "Mannheim Rbf · KW45-2026" });
+    expect(z("psa:KW45-2026_0_1_0")).toMatchObject({ titel: "PSA-Bestätigung", status: "bestätigt", datumText: "03.11.2026", oeffnen: false, zusatz: "Mannheim Rbf · Schicht am 03.11.2026" });
     expect(z("psa:KW45-2026_0_1_1")).toBeUndefined();
     expect(r.liste[0].id).toBe("psa:KW45-2026_0_1_0");
   });
