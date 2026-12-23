@@ -182,6 +182,40 @@ Même branche @ 48f0c874c89, même clé `ressourcen:info_1223`, éteinte.
 
 Vu à l'écran à 1440 et 390 : les deux premiers, avec un protocole inventé posé dans la base du banc. La carte Werkstatt : par test seulement.
 
-**Führerschein absent : rien changé, question au Chef.** COORD2 (14:46) écrit « pas saisi = rappel fort, ne bloque pas ». Le code porte l'ordre inverse du Chef : « pas de Zuordnung sans permis valable », 07.08., confirmé le 26.08. Aucun autre papier du conducteur trouvé qui bloque dans Fuhrpark ou Fahrgemeinschaft.
+**Führerschein absent : tranché, voir lot 7. Ce qui suit est l'ancienne question.** COORD2 (14:46) écrit « pas saisi = rappel fort, ne bloque pas ». Le code porte l'ordre inverse du Chef : « pas de Zuordnung sans permis valable », 07.08., confirmé le 26.08. Aucun autre papier du conducteur trouvé qui bloque dans Fuhrpark ou Fahrgemeinschaft.
 
 **Reste :** la raison du besoin de lit est dite en mots courts (« Adresse fehlt »), pas en phrase ; les sous-pages chez Teamleiter, Einsatzleiter et Geschäftsführung.
+
+## Lot 7 · stock libre, Führerschein, voiture bloquée
+Même branche @ daf0bf16a5c. **Sans clé** : ce sont des erreurs, et l'ordre de COORD4 pour le Führerschein.
+
+**1 · Mindestbestand : le stock libre (« frei »), plus le total.** Libre = au dépôt, sans ce qui est sorti ni ce qui est défekt.
+
+| Endroit | Avant | Maintenant |
+|---|---|---|
+| Tableau, Nachbestell-Radar, Zwilling, cloche (écran et serveur), Bestellvorschlag, livre du Material, Assistent | libre | inchangé, déjà juste |
+| Material-Postfach | total | libre : « 4 Stück von mindestens 6 (8 draußen) » |
+| Chiffre de l'onglet « Lager & Bestand » | libre ; total si les mouvements manquaient | libre ; « nicht gelesen » si les mouvements manquent. Aucun écran n'est dans ce cas aujourd'hui |
+| Planspiel, intérieur du dépôt et liste des constats | total | libre |
+| Planspiel, `modell1222/domaenen/material.js` | total | **pas touché** : C2 l'a corrigé dans `c2/stufe4-1223`, pas encore dans la suite @ bbc89628a69 |
+
+`repository.js:146`, cité par C2, était juste : ses quatre appels lui donnent déjà le libre. La PSA garde son total : une remise le diminue.
+Monde inventé : 5 articles avec un Mindestbestand ; **3 sont dessous au lieu de 2, donc 1 article change**. Banc `a4-mindest-frei-1223` : 3 rouges sur 4 avec l'ancien code, 4 verts maintenant.
+
+**2 · Führerschein pas enregistré : le refus reste.**
+
+| Avant | Maintenant |
+|---|---|
+| « Lücke in der Akte — im Fuhrpark unter „Führerscheine“ eintragen, dann erneut zuordnen. » | « In der Akte ist keiner eingetragen. Fuhrpark oder Geschäftsführung können ihn im Fuhrpark unter „Führerscheine“ eintragen, danach geht es weiter. » |
+| Fahrgemeinschaft : « … hinterlegen (Wortlaut 170). » | la même phrase, sans le numéro interne |
+| message qui disparaît, aucun bouton | la phrase reste sous le choix du conducteur, avec « Führerschein eintragen: Name » : numéro, Klasse, date, Speichern |
+
+Le bouton n'apparaît qu'avec le droit « Führerscheine pflegen ». Essayé à l'écran dans « Auto ↔ Mitarbeiter » : enregistré, le refus disparaît, rien ne déborde à 390. Dans le protocole de remise : par test seulement. Dans la Fahrgemeinschaft : la phrase, pas le bouton (fichier épinglé).
+
+**3 · Fahrgemeinschaft : « Alle … passen » alors que la voiture du jour n'a plus de TÜV.** Le Zwilling ne regardait que le plan. Il dit maintenant « Fahrzeug gesperrt » et la raison. Si le Fuhrpark n'est pas lu, il dit que le TÜV n'est pas vérifié. Vu chez Einsatzleiter et Geschäftsführung : 3 trajets, le premier aujourd'hui.
+
+**Sous-pages chez trois profils** (Fahrgemeinschaft, Unterkunft, Material, Kraftstoff et le menu) : aucun « undefined », aucune page vide.
+- Teamleiter : l'entrée « Controlling » s'ouvre, mais le serveur lui refuse `lohnkosten_je_baustelle` (403). Domaine Finanzen, pas touché.
+- Geschäftsführung : quatre lectures en échec sur mon banc (`admin-accounts`, `ln-mail`, `papierkorb`, `josan_rueckmeldung_lesen`). Pas cherché si c'est le banc ou l'app.
+
+**Reste :** les fonctions à 3 clics (Fuhrpark 31, Kraftstoff 22), la raison du besoin de lit, les profils Verwaltung, Lohn, QM et Projektmanager.
