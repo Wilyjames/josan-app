@@ -264,3 +264,6 @@ EN COURS · `reprise/c2-h97-tete-1223` @ **85c0725c714** : app entière 6e4abeff
 
 ## 18:20, C2-ROLLEN16 : FINI
 - **`c2/rollen16-1223` @ d0febab2c8d48bb1f01d6275267bc617983d500f (PRÊT)**, remplace 48027e975cd et f188ef9811e, contient h97b @ 8eef81d18b0. Barre du bas par profil (clé `nav:mitte_je_profil_1223`, éteinte) ; un droit changé relu après 0,3 s (sans clé). Aucune migration de plus. `prets/C2-ROLLEN16.md`.
+
+## 18:27, CSS-TELEFON
+- **`c4/css-telefon-1223b` @ a391ff653fc (PRÊT À RELIRE)**, remplace c333367eba8, contient app-gesamt @ c638ec8f1d7. Menu du téléphone, version B : tout écran du menu à deux touches, 15 profils. Aucune clé, aucune migration. `inventaire/TEL-ZWEI-TIPPS.md`.
