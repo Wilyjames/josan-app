@@ -6,6 +6,7 @@ import { standardLaden, standardJetzt, standardSpeichern, standardRpcErsetzen } 
 import { lagerInventar, inventarRadar } from "../../material/logic.js";
 import { kostenAusMaterial } from "../../statistik/sammler.js";
 import { budgetStand, budgetHinweis } from "../../projekte/logic.js";
+import { fuerKern, tarifAus } from "../../planspielFassung/direkt/kosten/kostenWelt.js";
 
 let rufe, werte;
 const an = () => schalterLeserSetzen(() => ({ [STANDARD_SCHALTER]: "an" })), aus = () => schalterLeserSetzen(() => ({}));
@@ -68,4 +69,12 @@ describe("dans les écrans", () => {
     expect(budgetStand({ ...p, preise: {} }, { verbraucht: 0, gesamtStunden: 10, ohnePreisStunden: 10 }).stufe).toBe("ohne_preis");
     aus(); expect(budgetStand(p, ist)).toMatchObject({ verbraucht: 400, stufe: "ok" }); expect(budgetStand(p, ist)).not.toHaveProperty("standard");
   });
+});
+
+describe("le paquet du Planspiel", () => {
+  const w = { sicht: true, km: [], kmMatrix: [], tarif: {}, vertrag: [], huellen: {}, nacht: [], vergleich: {}, fehlt: [] }, wer = { person: () => null, ort: () => null };
+  it("nuit et véhicule standard voyagent à part ; sans eux, la forme d'hier", () => {
+    expect(fuerKern({ ...w, standard: { nacht: 35, fahrzeug: 85 } }, wer).standard).toEqual({ nacht: 35, fahrzeug: 85 }); expect(fuerKern(w, wer)).not.toHaveProperty("standard");
+  });
+  it("un Tankgeld incomplet devient 0,30 € par kilomètre, rien ne manque plus", () => { expect(tarifAus(fahrtMitStandard({ fahrtRegel: "tankgeld", verbrauchL100: 8 }, standardSatz()))).toMatchObject({ regel: "km_satz", kmSatz: 0.3, fehlt: [] }); });
 });
