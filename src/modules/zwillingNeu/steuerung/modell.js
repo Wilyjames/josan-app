@@ -42,7 +42,7 @@ export function bereiche({ pult, stopp, woche, netzMotor } = {}) {
     const faelle = faelleVon(woche, g);
     const zustand = gestoppt ? "gestoppt" : aus ? "aus" : stufe == null ? "einzeln" : "laeuft";
     const satz = gestoppt ? "Angehalten: er beginnt hier nichts Neues" : aus ? "Er meldet hier nur: das Ausführen ist für diesen Bereich ausgeschaltet"
-      : ungelesen || (stufe == null && BEREICH_VON[id]) ? "nicht gelesen" : `${tutSatz(selbst, g.ablaeufe.length)}${id === "netz" && netzMotor ? ". Tages-Abläufe startet das Netz selbst" : ""}`;
+      : ungelesen || (stufe == null && BEREICH_VON[id]) ? "nicht gelesen" : `${tutSatz(selbst, g.ablaeufe.length)}${id === "netz" && netzMotor ? ". Tages-Abläufe beginnen von selbst" : ""}`;
     return { id, name: BEREICH_NAME[id], stufe, zustand, satz, seit: gestoppt ? stopp.seit[id] : null, selbst, nicht, ungelesen, eigene, ablaeufe: g.ablaeufe.length,
       faelle: faelle ? summe(faelle) : null, wartend: faelle ? summe(faelle.filter((f) => f.status === "wartet_ja")) : null, einstellbar: !!BEREICH_VON[id] && stufe != null, stoppbar: STOPP_BEREICHE.includes(id) && !!(stopp && stopp.gelesen) };
   }).filter(Boolean);
