@@ -106,6 +106,11 @@ const DATEIEN = ["src/modules/chat/hooks.js", "src/modules/chat/components/MaCha
   "src/modules/maTeamB1/TeamFil.jsx", "src/modules/maTeamB1/DispoFaden.jsx", "src/modules/antraege/components/SonstigeAntraegeBereich.jsx"];
 // MA-TELEFON 23.12 : « wartet auf Netz » dans la bulle (WartetAufNetz) et la clé du fil qu'elle lit (kvKey) — ces lignes seules
 const MA_TELEFON = /WartetAufNetz|kvKey/;
+// MA-TELEFON 23.12 (795fbb0921e) : le message tapé pendant l'envoi n'est plus effacé — ces deux lignes, mot pour mot
+const MA_TELEFON_SENDEN = [
+  "    if (!n || !setMsgs) return; if (sendet.current) return toast(tt(\"Die vorige Nachricht geht noch raus. Dein Text bleibt stehen, bitte gleich noch einmal senden.\"), \"warn\");",
+  "      setTxt((jetzt) => brouillonNachSenden(n.text, jetzt)); setZitat((z) => (z === zitat ? null : z));   // MA-TELEFON 23.12 : ce qui a été tapé pendant l'envoi reste, il était effacé sans être parti"
+];
 describe("④ AUS à l'octet · forme des fichiers touchés (lot 2)", () => {
   it("même nombre de lignes qu'à b1eebe51f3 ; chaque ligne changée porte la clé", () => {
     try { execFileSync("git", ["cat-file", "-e", BASIS], { cwd: WURZEL, stdio: "ignore" }); } catch { return; }
@@ -115,7 +120,7 @@ describe("④ AUS à l'octet · forme des fichiers touchés (lot 2)", () => {
       expect(neu.length, d).toBe(alt.length);
       const anders = neu.filter((z, i) => z !== alt[i] && !MA_TELEFON.test(z));
       expect(anders.length, d).toBeGreaterThan(0);
-      for (const z of anders) expect(/dossierAudit|dossier_audit|gefallen|Gefallen/.test(z) || SRV1_TEAM_ZEILEN.includes(z) || MA3_FADEN_ZEILEN.includes(z), `${d} : ${z.slice(0, 120)}`).toBe(true);
+      for (const z of anders) expect(/dossierAudit|dossier_audit|gefallen|Gefallen/.test(z) || SRV1_TEAM_ZEILEN.includes(z) || MA3_FADEN_ZEILEN.includes(z) || MA_TELEFON_SENDEN.includes(z), `${d} : ${z.slice(0, 120)}`).toBe(true);
     }
   });
 });
