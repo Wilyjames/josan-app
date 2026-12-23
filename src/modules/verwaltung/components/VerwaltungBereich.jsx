@@ -17,7 +17,7 @@ import { frage } from "../../../lib/frage.js"; import BearbeitetGerade from "../
 import { dateLabel, berlinZeit, isoDay, heuteIso } from "../../../lib/dates.js"; import { FS_TYP_ID } from "../../../lib/befaehigungen.js"; import { FuehrerscheinFelder, EingereichteNachweise } from "../BefaehigungFelder.jsx";
 import { clean, euro, prozent } from "../../../lib/format.js"; import { urlaubZahlZelle } from "../urlaubZahlZelle.js";   // M9 (01.12) : hint-rot-latent ④, repli des trois cellules ZahlFeld de l'onglet Urlaub sous ui:fuenf_maengel_1201 (hier : la seule ligne d'import de format.js)
 import { prepFile, saveFile } from "../../../lib/files.js"; /* 23.10.2026 · Wortlaut : « visible etreouvrable..lorsquon clik dessus » — le geste d ouverture est celui de la maison, une fois */ import { useDateiAnsicht } from "../../../components/dateiAnsicht.js"; import DateiVorschau from "../../../components/DateiVorschau.jsx";
-import { sGet, ausstehendeSchreibungen } from "../../../lib/storage.js"; import { useIstFuerUrlaub } from "../../abwesenheit/useIstFuerUrlaub.js"; import { anspruchZumSpeichern, anspruchHinweis } from "../urlaubAnspruch.js"; import { urlaubSaisieFestAn, URLAUB_NICHT_ERFASST } from "../urlaubSaisieFest.js"; import { feiertageFuerKonto } from "../../abwesenheit/wirkung.js"; import { urlaubUnterMinimum, UNTER_MINIMUM_CHIP } from "../urlaubMinimum.js";   /* T45 : le Hinweis « sous le minimum legal », cle AUS — il DIT, il ne change rien */
+import { sGetStand, ausstehendeSchreibungen } from "../../../lib/storage.js"; import { useIstFuerUrlaub } from "../../abwesenheit/useIstFuerUrlaub.js"; import { anspruchZumSpeichern, anspruchHinweis } from "../urlaubAnspruch.js"; import { urlaubSaisieFestAn, URLAUB_NICHT_ERFASST } from "../urlaubSaisieFest.js"; import { feiertageFuerKonto } from "../../abwesenheit/wirkung.js"; import { urlaubUnterMinimum, UNTER_MINIMUM_CHIP } from "../urlaubMinimum.js";   /* T45 : le Hinweis « sous le minimum legal », cle AUS — il DIT, il ne change rien */
 import { useFuhrpark } from "../../fuhrpark/hooks.js"; import { kostenArchivAn, archivierteKostenZiele } from "../kostenArchiv.js"; import { istBaustelleArchiviert } from "../../../lib/baustellenArchiv.js";   // T09
 import { useVerwaltung } from "../hooks.js"; import PersonalLeseFehler from "./PersonalLeseFehler.jsx"; import { medizinischZugriffMeldung } from "../meldungen.js"; import { werWort } from "../../datencenter/hausWorte.js"; import SchulungOrtFeld from "./SchulungOrtFeld.jsx"; import { avisWeg, AVIS_WEG_TEXT } from "../schulungAvis.js"; import { schulungKonfliktSatz, schulungKonfliktMelden } from "../schulungPose.js";
 // 04.09.2026, ronde 7 — le bouton de retour (motif obligatoire) et la liste
@@ -61,11 +61,11 @@ import {
   voraussetzungsFunktionen, sperrChipText, funktionsLage,
   schulungenAngereichert, schulungenKosten, kommendeSchulungen, ALLGEMEIN,
   urlaubAnspruchAnzeige, urlaubRestAnzeige, uebertragVerfaelltAm, uebertragGueltig, uebertragWirksam,
-  belegteTageAusFakten, urlaubGenommenEffektiv, urlaubKontoAnzeige, gebuchteUrlaubstage,
+  belegteTageAusFakten, urlaubGenommenEffektiv, urlaubKontoAnzeige,
   kostenSumme, kostenNachKategorie, kostenLabel, istMedizinisch, verpflegungFehler,
   psaStatusInfo, psaUnterMindest, psaBestellungenSumme,
   // S22 (05.09.2026) — les paliers d'alerte d'un type se SAISISSENT enfin.
-  warnungTageParsen, warnungTageText,
+  warnungTageParsen, warnungTageText, dokumentStatus, tageBis, gebuchteTageImJahr,
 } from "../logic.js"; import { medizinStand, medizinVerdeckt } from "../medizinUrteil.js"; import { papierkorbZusatz } from "../papierkorbSpur.js"; import { psaZweiteLieferungAn } from "../psaZweiteLieferung.js";   /* VW-02 : AV-19 et AV-20, AUS par defaut */ import PsaAusgabeErfassen from "./PsaAusgabeErfassen.jsx";   /* M9 C41 (30.11) : remise PSA à signer, psa:ausgabe_signatur_1130 (AUS = rien) */
 import ZahlFeld from "../../../components/ZahlFeld.jsx"; import Hinweis from "../../../components/Hinweis.jsx"; import { useNachweisEreignisse } from "../../zwillingZustand/n3Emittenten1213.js"; /* Z1 N3 A5 (n3:q2_reste_1213) : sur une ligne existante, l'écran garde son nombre de lignes */   /* MOBIL-B (30.11.2026) · P2-5 */ import VerbundenKnopf from "../../smart/components/VerbundenKnopf.jsx"; /* PLAN SMART 12.11 · CH5 : « Verbunden » sur le document (AUS smart.verbunden_alle) */ import PersonalSuche from "./PersonalSuche.jsx"; /* SUCHE-MODULE L1 (09.11.2026) */ /* AUD-D10-301 (04.11.2026) : un champ numérique avalait la virgule (« 7,5 » → 75) */ import { luAn, LU_SCHALTER } from "../../abwesenheit/luSchalter.js"; import { urlaubOpJeton } from "../urlaubOp.js"; import { urlaubMinNull, urlaubNichtNegativAn } from "../urlaubNichtNegativ.js";   /* P1 P38/P43 (couloir LU) ; M9 (01.12) : + urlaubMinNull (hier : sans) ; M9 (01.12) R2 : + urlaubNichtNegativAn (hier : sans) */ // n°75 : un type est PFLICHT ou non — plus de lien aux fonctions.
 // 11.09.2026 : … OU il nomme les fonctions qu'il conditionne. Ce predicat-ci
@@ -152,7 +152,7 @@ function StatusChip({ status, tage }) {
   const st = statusInfo(status);
   return (
     <span className={"kf-chip " + st.farbe}>
-      {tt(st.label)}{status === "laeuft_ab" && tage != null ? ` · ${tage} ${tt(tage === 1 ? "Tag" : "Tage")}` : ""}
+      {status === "laeuft_ab" && tage === 0 ? tt("läuft heute ab") : tt(st.label)}{status === "laeuft_ab" && tage != null && tage !== 0 ? ` · ${tage} ${tt(tage === 1 ? "Tag" : "Tage")}` : ""}
       {status === "abgelaufen" && tage != null ? ` · ${Math.abs(tage)} ${tt(Math.abs(tage) === 1 ? "Tag überfällig" : "Tage überfällig")}` : ""}
     </span>
   );
@@ -362,7 +362,7 @@ function DokumenteTab({ vw, mitarbeiter, toast, einstellungen, akteur, rolle = "
 
         <section className="sec">
           <div className="sec-h"><span className="sec-n">{secIkone("⏳")}</span>
-            <span className="sec-t">{tt("LÄUFT DEMNÄCHST AB")} ({baldAb.length})</span></div>
+            <span className="sec-t">{tt(baldAb.some((d) => d.status === "abgelaufen") ? "ABGELAUFEN ODER BALD ABLAUFEND" : "LÄUFT DEMNÄCHST AB")} ({baldAb.length})</span></div>
           <div className="sec-b">
             {!baldAb.length && <div className="empty vw-leer"><span className="empty-ic">⏳</span>{tt("Kein Dokument in der Warnfenster-Zone (J-30/J-7).")}</div>}
             <div className="kf-liste">
@@ -577,7 +577,7 @@ function MaDokUebersicht({ vw, mitarbeiter, gesperrt, maId, setMaId, einstellung
     // « ✗ abgelaufen ». L'écran alarmait sur un problème résolu.
     // On choisit donc comme `maPlanbar` : un exemplaire ENCORE VALABLE
     // l'emporte, et parmi eux celui qui expire le plus tard.
-    const rang = (d) => (d.status === "abgelaufen" ? 0 : 1);
+    const rang = (d) => (d.status === "abgelaufen" ? 0 : dokumentPruefung(d) === "geprueft" ? 2 : 1);   // A3 23.12 : wie maPlanbar — gültig UND kontrolliert zuerst
     for (const d of docs) {
       const alt = jeTyp.get(d.typId);
       if (!alt) { jeTyp.set(d.typId, d); continue; }
@@ -590,8 +590,8 @@ function MaDokUebersicht({ vw, mitarbeiter, gesperrt, maId, setMaId, einstellung
 
   const zelle = (d) => {
     if (!d) return <span className="fns" title={tt("fehlt")}>—</span>;
-    const st = statusInfo(d.status);
-    const sym = d.status === "abgelaufen" ? "✗" : d.status === "laeuft_ab" ? "⚠" : "✓";
+    const pruef = dokumentPruefung(d); const offen = pruef !== "geprueft" && d.status !== "abgelaufen"; const st = offen ? { farbe: pruef === "ungueltig" ? "rot" : "orange", label: PRUEF_LABEL[pruef] } : statusInfo(d.status);
+    const sym = d.status === "abgelaufen" || pruef === "ungueltig" ? "✗" : offen ? "?" : d.status === "laeuft_ab" ? "⚠" : "✓";
     return (
       <span className={"kf-chip " + st.farbe}
         title={`${tt(st.label)}${d.ablaufAm ? " · " + tt("bis") + " " + tag(d.ablaufAm) : ""}`}>
@@ -1752,8 +1752,8 @@ export function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRuec
   const [bueroTage, setBueroTage] = useState([]); const [sdU, setSdU] = useState(null); const [faktenDa, setFaktenDa] = useState(false); const [faktenFehler, setFaktenFehler] = useState(false);   /* P1 P37 (AN) · 18-H1 : aucun report n'est ÉCRIT avant que les trois faits (Anträge, Bürotage, Stammdaten) soient lus ; une lecture échouée se dit */   // 27.10.2026 (R3.2) : les fériés de la maison
   useEffect(() => {
     let ok = true; const fehlt = (k, v) => { if (ok) setUrlaubQuelleFehlt((f) => ({ ...f, [k]: v })); }; let gelesen = 0; const da = () => { if (ok && ++gelesen === 3) { setFaktenDa(true); setFaktenFehler(false); } }; const nichtDa = () => { if (ok) { setFaktenDa(false); setFaktenFehler(true); } };   // P1 P37 : les faits lus (état lu clé AN seulement)
-    sGet("state:antraege", []).then((l) => { if (ok) setAntraege(Array.isArray(l) ? l : []); fehlt("a", false); da(); }).catch(() => { fehlt("a", true); nichtDa(); });
-    sGet("state:buero", []).then((l) => { if (ok) setBueroTage(Array.isArray(l) ? l : []); fehlt("b", false); da(); }).catch(() => { fehlt("b", true); nichtDa(); }); sGet("app:stammdaten", null).then((v) => { if (ok) setSdU(v); da(); }).catch(() => nichtDa());
+    sGetStand("state:antraege", []).then(({ wert: l, gefallen }) => { if (gefallen) throw new Error("nicht gelesen"); if (ok) setAntraege(Array.isArray(l) ? l : []); fehlt("a", false); da(); }).catch(() => { fehlt("a", true); nichtDa(); });
+    sGetStand("state:buero", []).then(({ wert: l, gefallen }) => { if (gefallen) throw new Error("nicht gelesen"); if (ok) setBueroTage(Array.isArray(l) ? l : []); fehlt("b", false); da(); }).catch(() => { fehlt("b", true); nichtDa(); }); sGetStand("app:stammdaten", null).then(({ wert: v, gefallen }) => { if (gefallen) throw new Error("nicht gelesen"); if (ok) setSdU(v); da(); }).catch(() => nichtDa());
     return () => { ok = false; };
   }, [vw.urlaubKonto, urlaubTakt]);
   // n°235 — pour CHAQUE Mitarbeiter : qu'est devenu chacun de ses jours ?
@@ -1983,7 +1983,7 @@ export function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRuec
                   {!wartet && gen.verdraengt > 0 && <span className="kf-chip" style={{ marginLeft: 6 }}
                     title={gen.tage.map((t) => t.tag + " → " + t.statt).join(" · ")}>
                     {tt("gebucht")} {gen.gebucht} · −{gen.verdraengt} {tt("verdrängt")}</span>}</span>
-                <span>{tt("Übertrag")}: <b>{wartet && luAn(LU_SCHALTER.JAHRESWECHSEL) ? "…" : (k.uebertrag ?? "—")}</b></span>
+                <span>{tt("Übertrag")}: <b>{wartet && luAn(LU_SCHALTER.JAHRESWECHSEL) ? "…" : k.uebertrag == null ? "—" : uebertragWirksam(k, now, belegt)}</b>{!wartet && +k.uebertrag > uebertragWirksam(k, now, belegt) && <> ({tt("verfallen")}: {+k.uebertrag - uebertragWirksam(k, now, belegt)})</>}</span>
                 {/* n°215 : même règle qu'au tableau — un solde sans droit
                     connu se dit « — », il ne s'invente pas en négatif. */}
                 <span>{tt("Rest")}: <b>{wartet ? "…" : urlaubQuelleOffen ? "—" : (() => { const r = urlaubRestAnzeige(k, now, std, belegt);
@@ -2028,7 +2028,7 @@ export function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRuec
                   {/* La DOCUMENTATION de la décision : quand — le qui/pourquoi
                        complet vit au Verlauf (antrag_genehmigt/abgelehnt). */}
                   {a.entschieden &&
-                    <div className="kf-item-g">{a.status === "genehmigt" ? "✅" : a.status === "abgelehnt" ? "❌" : "ℹ"} {tt("entschieden am")} {berlinZeit(a.entschieden)} — {tt("Details im Verlauf (antrag_" + a.status + ")")}</div>}
+                    <div className="kf-item-g">{a.status === "genehmigt" ? "✅" : a.status === "abgelehnt" ? "❌" : "ℹ"} {tt("entschieden am")} {berlinZeit(a.entschieden)} — {tt("Details stehen im Verlauf")}</div>}
                 </div>))}
             </>);
           })()}
@@ -2094,7 +2094,7 @@ export function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRuec
                           trois premiers alignait déjà juste ; le quatrième est
                           dans un `<td>` nu et c'est R1 qui l'aligne enfin. MOBIL-B (30.11.2026) · P2-7 : Anspruch, Genommen, Übertrag en `ZahlFeld` (la virgule d'un iPhone) ; `punktIstDezimal` et six décimales rendent EXACTEMENT la chaîne d'un champ numérique (« 12.5 », « 1.5 », "") : la valeur posée ne change pas (banc mobil-b/zahlfeld-urlaub). */}
                       <td className="r" data-lbl={tt("Anspruch")} style={urlaubZahlZelle()}><ZahlFeld className="inp cell w-menge" punktIstDezimal nachkomma={6} min={urlaubMinNull((entwurf.basis || {}).anspruch)} value={entwurf.anspruch} vorherExakt={urlaubNichtNegativAn() || undefined} placeholder={entwurf.std == null ? (urlaubSaisieFestAn() ? tt(URLAUB_NICHT_ERFASST) : "") : String(entwurf.std)} title={tt(entwurf.hinweis || "")} onChange={(e) => setEntwurf({ ...entwurf, anspruch: e.target.value })} /><div className="fns" data-testid="urlaub-anspruch-quelle">{tt(entwurf.hinweis || "")}</div></td>
-                      <td className="r" data-lbl={tt("Genommen")} style={urlaubZahlZelle()}><ZahlFeld className="inp cell w-menge" punktIstDezimal nachkomma={6} min={urlaubMinNull((entwurf.basis || {}).genommen)} value={entwurf.genommen} vorherExakt={urlaubNichtNegativAn() || undefined} onChange={(e) => setEntwurf({ ...entwurf, genommen: e.target.value })} />{luAn(LU_SCHALTER.KONTOJAHR_ANZEIGE) && (() => { const reg = gebuchteUrlaubstage(vw.urlaubKonto[m.id]).filter((t) => t.startsWith(String(entwurf.jahr))).length; return <span className={"hint" + (String(reg) !== String(entwurf.genommen) ? " orange" : "")} title={tt("Aus genehmigten Urlaubsanträgen gebuchte Tage dieses Kontojahres")}> {tt("laut Register")}: {reg}</span>; })()}</td>{/* Audit 18-M5 (P1 P38, sous urlaub:kontojahr_anzeige) : la saisie libre reste (soldes de reprise), mais l'écart au registre se voit. */}
+                      <td className="r" data-lbl={tt("Genommen")} style={urlaubZahlZelle()}><ZahlFeld className="inp cell w-menge" punktIstDezimal nachkomma={6} min={urlaubMinNull((entwurf.basis || {}).genommen)} value={entwurf.genommen} vorherExakt={urlaubNichtNegativAn() || undefined} onChange={(e) => setEntwurf({ ...entwurf, genommen: e.target.value })} />{luAn(LU_SCHALTER.KONTOJAHR_ANZEIGE) && (() => { const reg = gebuchteTageImJahr(vw.urlaubKonto[m.id], entwurf.jahr); return <span className={"hint" + (String(reg) !== String(entwurf.genommen) ? " orange" : "")} title={tt("Aus genehmigten Urlaubsanträgen gebuchte Tage dieses Kontojahres")}> {tt("laut Register")}: {reg}</span>; })()}</td>{/* Audit 18-M5 (P1 P38, sous urlaub:kontojahr_anzeige) : la saisie libre reste (soldes de reprise), mais l'écart au registre se voit. */}
                       <td className="r" data-lbl={tt("Übertrag")} style={urlaubZahlZelle()}><ZahlFeld className="inp cell w-menge" punktIstDezimal nachkomma={6} value={entwurf.uebertrag} onChange={(e) => setEntwurf({ ...entwurf, uebertrag: e.target.value })} /></td>
                       <td className="r" data-lbl={tt("Rest")}>—</td>
                       {luAn(LU_SCHALTER.KONTOJAHR_ANZEIGE) ? <td data-lbl={tt("Kontojahr")}><input className="inp cell w-menge" type="number" aria-label={tt("Kontojahr")} title={tt("Kontojahr")} value={entwurf.jahr} onChange={(e) => setEntwurf({ ...entwurf, jahr: e.target.value })} />{/^\d{4}$/.test(String(entwurf.jahr)) && <span className="hint"> {tt("Übertrag verfällt")} {uebertragVerfaelltAm(entwurf.jahr).split("-").reverse().join(".")}</span>}{luAn(LU_SCHALTER.JAHRESWECHSEL) && <> <DatumFeld className="inp cell" data-testid="verwaltung-urlaub-hinweis" aria-label={tt("Hinweis auf den Verfall gegeben am")} title={tt("Hinweis auf den Verfall gegeben am")} value={entwurf.uebertragHinweisAm || ""} onChange={(e) => setEntwurf({ ...entwurf, uebertragHinweisAm: e.target.value })} /></>}</td> : <td data-lbl={tt("Übertrag verfällt")}><input className="inp cell w-menge" type="number" value={entwurf.jahr} onChange={(e) => setEntwurf({ ...entwurf, jahr: e.target.value })} />{luAn(LU_SCHALTER.JAHRESWECHSEL) && <> <DatumFeld className="inp cell" data-testid="verwaltung-urlaub-hinweis" aria-label={tt("Hinweis auf den Verfall gegeben am")} title={tt("Hinweis auf den Verfall gegeben am")} value={entwurf.uebertragHinweisAm || ""} onChange={(e) => setEntwurf({ ...entwurf, uebertragHinweisAm: e.target.value })} /></>}</td>}{/* Audit 18-K1 (P1 P38, sous urlaub:kontojahr_anzeige ; AUS = la cellule d'aujourd'hui) : ce champ est l'ANNÉE du compte, il le dit ; la date de déchéance suit à côté. */}
@@ -2367,7 +2367,7 @@ export function KostenTab({ vw, mitarbeiter, toast, baustellen = [], einstellung
             </div>
             <div className="kf-lt-akt">
               {!wacheFehler && <button className="btn-prim fp-einst-btn" onClick={speichern}>{tt("Speichern")}</button>}
-              <button className="btn-ghost sm" onClick={() => setForm(null)}>{tt("Abbrechen")}</button>
+              <button className="btn-ghost sm" onClick={() => { rufRef.current = null; setForm(null); }}>{tt("Abbrechen")}</button>
             </div><input ref={belegRef} type="file" accept="image/*,application/pdf" style={{ display: "none" }} onChange={onBeleg} />
           </div>
         )}
@@ -2393,7 +2393,7 @@ export function KostenTab({ vw, mitarbeiter, toast, baustellen = [], einstellung
                       la colonne du montant garde son gras. */}
                   <td data-lbl={tt("Bezeichnung")}>{p.bezeichnung || "—"}</td>
                   {/* n°218 : le rameau MA suit la même règle que le rameau Baustelle. */}
-                  <td className="kos-zuord" data-such-key={"kosten:" + p.id} data-lbl={tt("Zuordnung")}>{p.fahrzeugId ? "🚗 " + fahrzeugName(p.fahrzeugId) : p.baustelle ? <span className={!baustellen.includes(p.baustelle)?"neg":""}>🏗 {p.baustelle}{!baustellen.includes(p.baustelle)?" · "+tt("nicht mehr vorhanden"):""}</span> : p.mitarbeiterId ? "👤 " + (((mitarbeiter.find((m) => m.id === p.mitarbeiterId) || {}).name) || p.mitarbeiterId + " · " + tt("nicht mehr vorhanden")) : tt("global")}</td>
+                  <td className="kos-zuord" data-such-key={"kosten:" + p.id} data-lbl={tt("Zuordnung")}>{p.fahrzeugId ? "🚗 " + fahrzeugName(p.fahrzeugId) : p.baustelle ? <span className={!baustellen.includes(p.baustelle)&&!istBaustelleArchiviert(einstellungen, p.baustelle)?"neg":""}>🏗 {p.baustelle}{!baustellen.includes(p.baustelle)?" · "+tt(istBaustelleArchiviert(einstellungen, p.baustelle)?"archiviert":"nicht mehr vorhanden"):""}</span> : p.mitarbeiterId ? "👤 " + (((mitarbeiter.find((m) => m.id === p.mitarbeiterId) || {}).name) || p.mitarbeiterId + " · " + tt("nicht mehr vorhanden")) : tt("global")}</td>
                   <td className="fns" data-lbl={tt("Verteilung")}>{tt(verteilungLabel(p.verteilungsregel))}</td>
                   <td className="kos-datum" data-lbl={tt("Datum")}>{tag(p.datum)}</td>
                   <td className="r b tnum" data-lbl={tt("Betrag")}>{euro(p.betrag)}</td>
@@ -2488,7 +2488,7 @@ export function MedizinischTab({ vw, mitarbeiter, toast, akteur }) {
     const typById = new Map(vw.dokumentTypen.map((t) => [t.id, t]));
     return vw.maDokumente
       .filter((d) => !d.deletedAt && istMedizinisch((typById.get(d.typId) || {}).kategorie))
-      .map((d) => ({ ...d, typName: (typById.get(d.typId) || {}).name || "?",
+      .map((d) => ({ ...d, typName: (typById.get(d.typId) || {}).name || "?", status: dokumentStatus(d.ablaufAm, (typById.get(d.typId) || {}).warnungTage),
         maName: medById.get(d.mitarbeiterId) || d.mitarbeiterId,
         maFehlt: !!d.mitarbeiterId && !medById.has(d.mitarbeiterId) }));
   }, [vw.maDokumente, vw.dokumentTypen, medById]);
@@ -2599,7 +2599,7 @@ export function MedizinischTab({ vw, mitarbeiter, toast, akteur }) {
                   title={!form.mitarbeiterId ? tt("Zuerst den Mitarbeiter wählen")
                     : (!form.typId ? tt("Zuerst den Dokumenttyp wählen") : "")}
                   onClick={speichern}>{tt("Speichern")}</button>}
-                <button className="btn-ghost sm" disabled={busy} onClick={() => setForm(null)}>{tt("Abbrechen")}</button>
+                <button className="btn-ghost sm" disabled={busy} onClick={() => { medRufRef.current = null; setForm(null); }}>{tt("Abbrechen")}</button>
               </div>
               <input ref={fileRef} type="file" accept="image/*,application/pdf" style={{ display: "none" }} onChange={onFile} />
             </div>
@@ -2626,7 +2626,7 @@ export function MedizinischTab({ vw, mitarbeiter, toast, akteur }) {
                   <div className="kf-item-h">
                     <b className="kf-item-t">🔒 {d.typName}</b>
                     <span className="kf-chip grau">👤 {d.maName}{d.maFehlt ? " · " + tt("nicht mehr vorhanden") : ""}</span>
-                    {d.ablaufAm && <span className="kf-chip blau">⏳ {tag(d.ablaufAm)}</span>}
+                    {d.ablaufAm && <span className="kf-chip blau">⏳ {tt("bis")} {tag(d.ablaufAm)}</span>}{d.ablaufAm && d.status !== "gueltig" && <StatusChip status={d.status} tage={tageBis(d.ablaufAm)} />}
                     <span className="grow" />
                     <button className="btn-ghost sm no-print" data-anker="verwaltung-medizinisch-oeffnen" data-id={d.id} onClick={() => oeffnen(d)}>🔓 {tt("Öffnen (protokolliert)")}</button>
                     {/* n°74 : « meme dans medezinische unterlagen tout doit
@@ -2809,7 +2809,7 @@ export function PsaKleidungTab({ vw, toast, akteur, rolle = "", darfRueckweg = f
               </div>
               <div className="kf-lt-akt" style={{ marginTop: 8 }}>
                 {!wacheFehler && <button className="btn-prim fp-einst-btn" onClick={artSpeichern}>{tt("Speichern")}</button>}
-                <button className="btn-ghost sm" onClick={() => setArtForm(null)}>{tt("Abbrechen")}</button>
+                <button className="btn-ghost sm" onClick={() => { psaRufRef.current = null; setArtForm(null); }}>{tt("Abbrechen")}</button>
               </div>
             </div>
           )}
@@ -2890,7 +2890,7 @@ export function PsaKleidungTab({ vw, toast, akteur, rolle = "", darfRueckweg = f
               </div>
               <div className="kf-lt-akt" style={{ marginTop: 8 }}>
                 {!wacheBestellung && <button className="btn-prim fp-einst-btn" onClick={bestSpeichern}>{tt("Speichern")}</button>}
-                <button className="btn-ghost sm" onClick={() => setBestForm(null)}>{tt("Abbrechen")}</button>
+                <button className="btn-ghost sm" onClick={() => { bestRufRef.current = null; setBestForm(null); }}>{tt("Abbrechen")}</button>
               </div>
             </div>
           )}

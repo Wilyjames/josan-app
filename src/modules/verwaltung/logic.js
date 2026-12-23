@@ -1198,7 +1198,7 @@ export function gebuchteUrlaubstage(konto) {
   for (const e of Object.values((konto && konto.gebuchteAntraege) || {}))
     for (const t of wirksameUrlaubstage(e)) vus.add(t);
   return [...vus].sort();
-}
+} /** A3 23.12.2026 : die gebuchten Tage eines Kontojahres ; eine halbe Buchung zählt 0,5, wie `genommen`. */ export function gebuchteTageImJahr(konto, jahr) { const halbe = halbeUrlaubstage(konto, wirksameUrlaubstage); return gebuchteUrlaubstage(konto).filter((t) => t.startsWith(String(jahr))).reduce((n, t) => n + (halbe.has(t) ? 0.5 : 1), 0); }
 
 /** n°235 — les jours d'Urlaub qu'un fait postérieur a DÉCLASSÉS.
  *  `belegtDurch` : { jour ISO → catégorie qui l'a pris } — construit par
