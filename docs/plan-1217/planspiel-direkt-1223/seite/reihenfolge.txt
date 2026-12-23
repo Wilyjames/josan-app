@@ -2,7 +2,7 @@
 # Zeilen mit ! : reiner Rechen-Kern (ohne Bildschirm), läuft auch im Hintergrund (Worker).
 !kern/kern.js
 !rechner.js
-ohne-lesung.js
+ungelesen.js
 figuren.js
 haus.js
 wege.js
@@ -46,6 +46,8 @@ teile/c4-fenster.js
 teile/c5-tour.js
 bezug.js
 dokumente.js
+vergangen.js
+faktdaten.js
 teile/c6-legende.js
 teile/d1-fenster.js
 teile/d2-befehl.js
@@ -53,6 +55,7 @@ teile/d3-act.js
 wer.js
 teile/d4-eingabe.js
 uebergabe.js
+entschieden.js
 direkt-kern.js
 teile/e1-direkt.js
 ende.js
