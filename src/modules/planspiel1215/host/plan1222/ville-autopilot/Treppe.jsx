@@ -1,10 +1,11 @@
 // PLANSPIEL 1222 · K7 — l'escalier dessiné : cinq marches ; toucher une marche montre ses actions et leur historique. Lecture seule.
+// Sans la clé des dessins (`bild` faux) : les mêmes cinq niveaux en boutons plats, dans la rangée des quatre nombres.
 import { useId, useState } from "react";
 import { tt } from "../../../../../i18n.js";
 import { mehrzahl } from "../motor/_form.js";
 import { SEITE, sucheAktionen } from "./treppe.js";
 
-export function Treppe({ m, karten = [] }) {
+export function Treppe({ m, karten = [], bild = false }) {
   const [offen, setOffen] = useState(null), [text, setText] = useState(""), [bis, setBis] = useState(SEITE), feld = useId();
   const kopf = <h4>{tt("Welche Stufe hat welche Aktion?")}</h4>;
   if (!m.gelesen) return <section className="va-treppe" aria-label={tt("Die Stufen")}>{kopf}<p className="va-leise">{tt("Nicht gelesen. Die Stufen liest nur die Leitung.")}</p></section>;
@@ -12,7 +13,7 @@ export function Treppe({ m, karten = [] }) {
   const auf = (n) => { setOffen(offen === n ? null : n); setText(""); setBis(SEITE); };
   return <section className="va-treppe" aria-label={tt("Die Stufen")}>
     {kopf}<p className="va-leise">{tt("Je höher die Stufe, desto mehr macht er selbst. Tippe auf eine Stufe und sieh ihre Aktionen mit Verlauf.")}</p>
-    <div className="vt-stufen">{m.stufen.map((x) => <button key={x.n} type="button" data-stufe={x.n} aria-expanded={offen === x.n} onClick={() => auf(x.n)}>
+    <div className={bild ? "vt-stufen" : "vz-reihe"}>{m.stufen.map((x) => <button key={x.n} type="button" data-stufe={x.n} aria-expanded={offen === x.n} onClick={() => auf(x.n)}>
       <b>{`${tt("Stufe")} ${x.n}`}</b><span>{tt(x.wort)}</span><strong>{mehrzahl(x.zahl, "Aktion", "Aktionen")}</strong>{x.zahl ? <span>{`${x.gemessen} mit Verlauf`}</span> : null}
       {x.hoch ? <em>{`${x.hoch} höher möglich`}</em> : null}{x.runter ? <em data-runter="">{`${x.runter} tiefer ratsam`}</em> : null}</button>)}</div>
     {s ? <div className="vt-liste" data-offen={s.n}>

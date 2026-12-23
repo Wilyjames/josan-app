@@ -225,6 +225,7 @@ const DYNAMISCHE_STELLEN = [
   // 16.10.2026 (BUGS-947) : le magasin hors ligne du LN (platteLesen/
   //  platteLoeschen) lit et retire par la clef de son appelant — lu, sain.
   "lib/unterwegs-mappe.js  key",
+  "lib/warteliste.js  vor + uid",   // MA-TELEFON 23.12.2026 : `vor` est l’un des deux préfixes nommés au sammler (Schaden, Kanal), `uid` la session
   // 01.10.2026 · L6 — regardé à la main : `platteLesen`, `platteSchreiben` et
   // `platteLoeschen` ne reçoivent que les trois clés UNTERWEGS_* de
   // lib/geraete-schluessel.js, toutes sous le préfixe admis « unterwegs: ».
@@ -295,12 +296,13 @@ const DYNAMISCHE_STELLEN = [
   "modules/planspiel1215/host/planspiel.gen.js  BLICK_SPEICHER",
   // 23.12.2026 (h96) : AN_MARKE et ABLAGE sont des constantes de geste/vertrag.js et regeln/vertrag.js (« josan-planspiel-geste », « …-geste-an »,
   //  « josan-planspiel-einstellen-an »), préfixes admis ; valeurs : « 1 », ou les identifiants d'un choix, pris une fois — lu, sain.
-  "modules/planspielFassung/geste/GesteEmpfang.jsx  AN_MARKE",
   "modules/planspielFassung/geste/vertrag.js  ABLAGE",
   // 23.12.2026 (h96f) : `leihen` ne tourne que dans le Worker du Planspiel, dont le « localStorage » est une doublure en mémoire (arbeiter/huelle.js) ; ses `k`
   //  viennent de la liste nommée SPEICHER du même fichier, prêtées par l'hôte. Rien n'est écrit sur l'appareil — lu, sain.
   "modules/planspielFassung/host/leihe.js  k",
-  "modules/planspielFassung/regeln/EinstellenEmpfang.jsx  AN_MARKE",
+  // 23.12.2026 (ligne 15) : MARKE est la constante « josan-planspiel-josan-an » de josanStadt/vertrag.js, préfixe admis, valeur « 1 », retirée en quittant — lu, sain.
+  "modules/planspielFassung/josanStadt/anschluss.js  MARKE",
+  "modules/planspielFassung/rechte/planspielRechte.js  marke",
   "modules/projektierung/faTelefon.js  k",
   // 23.12.2026 (h96h) : `k` est une des deux marques nommées juste au-dessus (DATEI_MARKEN), lues seulement, dans le sessionStorage de cet onglet — lu, sain.
   "modules/pwa/rueckkehr.js  k",
@@ -337,6 +339,8 @@ const DYNAMISCHE_STELLEN = [
   // 13.12.2026 (Z1 fusion, Q6 l.166) : q6/weitere.js `setzen(k, v)` / `nehmen(k)` ne reçoivent que PROJEKT_KEY
   //  « zwilling:projekt_vorlage » et NETZ_KEY « zwilling:netz_reiter » (sessionStorage, lus une fois puis ôtés) — lu, sain.
   "modules/zwillingRegler/q6/weitere.js  k",
+  // 23.12 (K11, fix:sitzung_haengt_1223) : LECTURE seule de la session qu'auth-js garde déjà (sb-<projet>-auth-token) ; aucun magasin nouveau.
+  "supabase.js  a.storageKey",
 ];
 
 describe("Le contrôle des clés suit le code, pas une photo", () => {

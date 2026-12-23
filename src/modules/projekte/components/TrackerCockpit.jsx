@@ -22,7 +22,7 @@ function Kachel({ label, wert, unter, testid, status }) {
   );
 }
 
-export default function TrackerCockpit({ projekt = {}, stand, onLos = null, bloecke = [] }) {
+export default function TrackerCockpit({ projekt = {}, stand, onLos = null, bloecke = [], onErfassen = null }) {
   if (!stand) return <div className="hint" data-testid="tracker-cockpit-leer">{tt("Noch keine Tracker-Daten (kein LV importiert).")}</div>;
   const c = stand.cockpit;
   const ag = clean(projekt.vertrag && projekt.vertrag.auftraggeber) || tt("Auftraggeber");
@@ -31,7 +31,7 @@ export default function TrackerCockpit({ projekt = {}, stand, onLos = null, bloe
     <div data-testid="tracker-cockpit">
       <div className="trk-kacheln">
         <Kachel testid="trk-budget" label="Budget netto gesamt" wert={euro(c.budget)} />
-        <Kachel testid="trk-bezahlt" label={`${tt("Bezahlt von")} ${ag}`} wert={euro(c.bezahltNetto)} unter={`${c.lnBezahlt} ${tt("bezahlte LN")}`} />
+        <Kachel testid="trk-bezahlt" label={ag === "Auftraggeber" ? tt("Bezahlt vom Auftraggeber") : `${tt("Bezahlt von")} ${ag}`} wert={euro(c.bezahltNetto)} unter={`${c.lnBezahlt} ${tt("bezahlte LN")}`} />
         <Kachel testid="trk-rest" label="Rest-Budget" wert={euro(c.restNetto)} unter={`${tt("nach offenen RE")}: ${fixedDe(c.restNachOffenenRE)} €`} />
         <Kachel testid="trk-rest-anteil" label="% Rest-Budget" wert={pct1(c.restAnteil)} status={c.status || "–"} />
         <Kachel testid="trk-re-offen" label="Rechnungen offen" wert={euro(c.reOffenNetto)} unter={`${c.reOffenAnzahl} ${tt("Rechnung(en) gestellt, nicht bezahlt")}`} />
@@ -53,7 +53,7 @@ export default function TrackerCockpit({ projekt = {}, stand, onLos = null, bloe
         })}
       </div>
       <TrackerKurve monate={stand.monate} lose={stand.lose} projektLose={lose} />
-      <TrackerLoseVergleich projekt={projekt} stand={stand} bloecke={bloecke} />
+      <TrackerLoseVergleich projekt={projekt} stand={stand} bloecke={bloecke} onErfassen={onErfassen} />
     </div>
   );
 }

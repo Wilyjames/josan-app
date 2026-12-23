@@ -170,9 +170,12 @@ export function datevPnrUebernehmen(sd, zeilen, opt = {}) {
 export function uebernahmeAusfuehren({ sd, zeilen, gesperrt = null, drole, setStammdaten, journal = null }) {
   const r = datevPnrUebernehmen(sd, zeilen, { gesperrt, drole });
   if (r.geschrieben.length && typeof setStammdaten === "function") {
-    setStammdaten(r.sd);
-    if (typeof journal === "function")
-      for (const g of r.geschrieben) journal("datev_personalnr_geaendert", { mitarbeiter: g.name }, g.vorher, g.nachher);
+    const zusage = setStammdaten(r.sd);
+    const spuren = () => { if (typeof journal === "function")
+      for (const g of r.geschrieben) journal("datev_personalnr_geaendert", { mitarbeiter: g.name }, g.vorher, g.nachher); };
+    // 23.12 : la trace et « n übernommen » attendent l'écriture (`false` = refusée) ; sans promesse (banc) : comme avant.
+    if (zusage && typeof zusage.then === "function") return { ...r, fertig: zusage.then((ok) => { if (ok === false) return false; spuren(); return true; }, () => false) };
+    spuren();
   }
   return r;
 }

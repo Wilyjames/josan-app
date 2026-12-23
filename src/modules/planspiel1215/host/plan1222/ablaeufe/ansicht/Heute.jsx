@@ -22,7 +22,7 @@ export default function Heute({ m, k, wahlVon }) {
       <h3>{a.name}</h3>
       {a.lohn ? <p>Lohn bleibt beim Menschen. Der Zwilling zeigt hier nur den Namen.</p> : <>
         <Bahnen schritte={a.schritte} hier={(s) => l.filter((p) => p.heute.nr === s.nr)} k={k} />
-        <ol className="pab-kurz">{a.schritte.map((s) => <li key={s.nr}><b>{s.nr}. {s.titel}</b><span>{s.funktionName}{s.schirm ? `, ${s.schirm}` : ""}</span></li>)}</ol></>}
+        <ol className="pab-kurz">{a.schritte.map((s) => <li key={s.nr}><b>{s.nr}. {s.titel}</b><span>{s.machtText ? `Das macht: ${s.machtText}` : s.funktionName}{s.schirm ? `, ${s.schirm}` : ""}</span></li>)}</ol></>}
       {ohne.length ? <p className="pab-ohne">Auch unterwegs, Schritt nicht zuordenbar: {ohne.map((p) => <button key={p.id} type="button" className="pab-verweis" onClick={() => k.waehlen(`vorgang.${p.id}`)}>{p.name}</button>)}</p> : null}
       <div className="pab-verbindungen">
         <div><h4>Kommt von</h4>{a.kommtVon.length ? <ul>{a.kommtVon.map(verweis)}</ul> : <p>Startet für sich</p>}</div>

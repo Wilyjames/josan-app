@@ -60,7 +60,7 @@ const FAELLE = [
   ["konditionen-teamleiter", { drole: "teamleiter", tabZiel: { tab: "konditionen", t: 5 } }],
 ];
 // Empreinte mesurée sur la base b27562e58a (mêmes fichiers de banc, fichiers d'écran d'origine), TZ UTC et Europe/Berlin.
-const ECRAN_MD5_AUS = "ad4a853bd3fc277189bd5947e0f9563c";
+const ECRAN_MD5_AUS = "51d7c794182be385a23e76d1b07423a7";   // A5 23.12 : hier ad4a853b… ; seuls changent « PRÜFASSISTENT · 2026-09 » → « September 2026 » et les blancs français des aides (« ; » « : »)
 
 describe("AUS · l'écran rendu est celui d'avant, octet pour octet", () => {
   it("md5 des six rendus = la base", () => {

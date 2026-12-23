@@ -35,6 +35,7 @@ const LEISE = new Set([ZU_TUN_ART.OHNE_SIPLA, ZU_TUN_ART.ABLAUF]);
  * @param {object} p.data            `data.weeks`
  * @param {Array}  p.eintraege       l'index des dossiers
  * @param {boolean} [p.ohneDossiers] aucun dossier enregistré : il n'y a pas d'Abgleich à attendre
+ * @param {boolean} [p.nichtGelesen] la liste des dossiers n'a pas pu être lue : dit, jamais pris pour « aucun dossier »
  * @param {string} [p.heute]
  * @param {Function} [p.onOeffnen]   ouvre un dossier (id)
  * @param {Function} [p.onLesen]     ouvre la lecture d'un PDF
@@ -42,7 +43,7 @@ const LEISE = new Set([ZU_TUN_ART.OHNE_SIPLA, ZU_TUN_ART.ABLAUF]);
  */
 const KEIN_ABGLEICH = abgleichGesamt([]);
 
-export default function HeuteZuTun({ data, eintraege, ohneDossiers = false, heute = null, onOeffnen, onLesen, oeffneZiel }) {
+export default function HeuteZuTun({ data, eintraege, ohneDossiers = false, nichtGelesen = false, heute = null, onOeffnen, onLesen, oeffneZiel }) {
   // Le verdict que l'écran « Abgleich » de la même page a rendu (abgleichStand.js) ; null = il se calcule encore.
   const gemeldet = useAbgleichErgebnis();
   const abgleich = ohneDossiers ? KEIN_ABGLEICH : gemeldet;
@@ -63,7 +64,8 @@ export default function HeuteZuTun({ data, eintraege, ohneDossiers = false, heut
     <section className="sec pj-zutun" data-anker="projektierung-zu-tun" data-zahl={liste.zahl} data-bereit={liste.bereit ? "ja" : "nein"}>
       <div className="sec-h"><span className="sec-t">{tt("HEUTE ZU TUN")}</span></div>
       <div className="sec-b">
-        {liste.zahl === 0
+        {nichtGelesen ? <p className="pj-zutun-leer" role="alert" data-anker="projektierung-zu-tun-nicht-gelesen">{tt("Die Liste der Projektierungen konnte nicht gelesen werden. Was zu tun ist, lässt sich gerade nicht sagen.")}</p>
+          : liste.zahl === 0
           ? <p className="pj-zutun-leer" data-anker="projektierung-zu-tun-leer">{liste.bereit
             ? tt("Nichts zu tun: Jede kommende Schicht mit Sicherungsplan ist projektiert, geprüft und nach Plan besetzt.")
             : tt("Wochenplan und Besetzung werden geprüft …")}</p>

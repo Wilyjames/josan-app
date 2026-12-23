@@ -21,7 +21,7 @@ import { tt } from "../../../i18n.js";
 import ErsatzVorbereiten from "./ErsatzVorbereiten.jsx";
 import { KetteAbbrechen, FehlgeschlageneSchritte } from "./KetteSteuerung.jsx";
 import { abbrechenGeste, wiederholenGeste } from "../steuerung.js";
-import { spaeteLesungVerworfenAn } from "../spaeteLesung.js";
+import { spaeteLesungVerworfenAn } from "../spaeteLesung.js"; import { ersatzRuheAn, kandidatenMitRuhe } from "../ersatzRuhe1223.js";
 import { kettenRepository, ketteId } from "../../../lib/ketten/repository.js";
 import { KETTE_ABWESENHEIT, kandidatenLage } from "../../../lib/ketten/abwesenheit.js";
 import { sidVon } from "../../../lib/ketten/planErsatz.js"; import ErsatzAbgelehnt from "./ErsatzAbgelehnt.jsx"; import { ersatzAbgelehntWeiter } from "../../../lib/ketten/ersatzAbgelehnt.js";   // L1 v2 · 30.11 (C03) : ketten:ersatz_abgelehnt_1130 (AUS)
@@ -94,7 +94,9 @@ export default function ErsatzKetteHost({
   const kontextSchluessel = JSON.stringify(sid ? { ...kontextVomAufrufer, sid } : (kontextVomAufrufer || {}));
   const kontext = useMemo(() => JSON.parse(kontextSchluessel), [kontextSchluessel]);
   // La fin de chantier n a pas de candidat : elle n en cherche aucun.
-  const kandidaten = useMemo(() => (ende ? null : kandidatenLage(befund, { verfuegbarGelesen, meldung })), [ende, befund, verfuegbarGelesen, meldung]);
+  const kandidaten = useMemo(() => { const lage = ende ? null : kandidatenLage(befund, { verfuegbarGelesen, meldung });
+    return lage && ersatzRuheAn() ? kandidatenMitRuhe(lage, { woche, wochen: zwilling && zwilling.weeks, kontext }) : lage;   // A1 23.12 : clé ketten:ersatz_ruhe_1223 (AUS : la liste d'hier)
+  }, [ende, befund, verfuegbarGelesen, meldung, woche, zwilling, kontext]);
 
   const sag = useCallback((r) => {
     const t = refusText(r);
@@ -250,7 +252,7 @@ export default function ErsatzKetteHost({
       {!ende && zwilling && kette && !beendet && kette.kontext && kette.kontext.ersatz
         && (((kette.schritte || []).find((s) => s && s.code === "plan_ersetzen") || {}).stand !== "erledigt")
         && zwillingWocheAn() ? <ErsatzSimulation kontext={kette.kontext} woche={woche} zwilling={zwilling} /> : null}{!ende && id ? <ErsatzAbgelehnt kette={kette} dossier={dossier} kandidaten={kandidaten} laeuft={laeuft} onWeiter={mitVerrou(async (n) => nachGeste(await ersatzAbgelehntWeiter({ ketteId: id, naechster: n.name, naechsterMaId: n.maId || await ersatzKennung(n.name, maIdVon), woche, von, drole })))} /> : null}
-      <ErsatzVorbereiten titel={titel}
+      <ErsatzVorbereiten titel={titel} laeuft={laeuft}
         kontext={kette ? kette.kontext : kontext} vorschau={vorschau} kandidaten={kandidaten}
         kette={kette} dossier={dossier}
         onErsatzWaehlen={ende || beendet ? null : mitVerrou(async (name) => nachGeste(await kettenRepository.vorbereiten({

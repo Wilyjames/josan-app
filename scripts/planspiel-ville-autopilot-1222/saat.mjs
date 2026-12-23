@@ -2,8 +2,8 @@
 // Options : --karte <CLES….tsv> [--dist <build>] [--aus <captures>] [--fehler]
 import { bankStarten } from "../planspiel-abnahme-1222/bank.mjs";
 export const arg = (n, d) => { const i = process.argv.indexOf("--" + n); return i > 0 ? process.argv[i + 1] : d; };
-export const KEY = "planspiel:ville_autopilot_1222", AUS = arg("aus", null), dist = arg("dist", undefined);
-export const bank = await bankStarten({ karte: arg("karte"), dist, ohne: [KEY] }), { db } = bank;
+export const BILD = "planspiel:ville_autopilot_bild_1222", KEY = "planspiel:ville_autopilot_1222", AUS = arg("aus", null), dist = arg("dist", undefined);
+export const bank = await bankStarten({ karte: arg("karte"), dist, ohne: [KEY, BILD, "planspiel:fassung_1223"] }), { db } = bank;
 export const q = async (s, p) => (await db.query(s, p)).rows; export let rot = 0; export const rotPlus = () => { rot += 1; };
 export const soll = (name, ok, ist) => { if (!ok) rot += 1; console.log(`${ok ? "OK " : "ROT"} ${name}${ok && ist === undefined ? "" : ` — ${typeof ist === "string" ? ist : JSON.stringify(ist)}`}`); };
 
@@ -32,12 +32,12 @@ export const stufe = async () => (await q("select stufe from public.zwilling_aut
 
 export async function oeffnen(s, id) { if (s.page.viewportSize().width > 414) await s.page.evaluate((x) => { const el = document.querySelector(`.ps1215 [data-o="${CSS.escape(x)}"]`); if (el) el.scrollIntoView({ block: "center" }); }, id); return s.klick(id); }
 export async function hinein(s, id) {   // clic dans la ville ; le lieu peut être replié dans un quartier : alors par la même porte que le clic (PL.waehle / PL_SEITE.innen)
-  let r = null;
+  let r = null; const daneben = [];
   // la ville se redessine quand ses données arrivent : le clic peut tomber sur la maison voisine. On regarde QUEL lieu s'est ouvert, on ressort, on recommence (dit dans le résultat)
   for (let i = 1; i <= 4; i += 1) {
     r = await oeffnen(s, id); if (r !== true) break;
     if (!(await s.page.waitForSelector(".pli", { timeout: 8000 }).then(() => true, () => false))) break;
-    const auf = await s.page.evaluate(() => { const x = window.PL_APP && window.PL_APP._innenSchicht; return x ? x.props.start : null; }); if (auf === id) return i === 1 ? "clic" : `clic (essai ${i})`;
+    const auf = await s.page.evaluate(() => { const x = window.PL_APP && window.PL_APP._innenSchicht; return x ? x.props.start : null; }); if (auf === id) return i === 1 ? "clic" : `clic (essai ${i}, d'abord ouvert : ${daneben.join(", ")})`; daneben.push(auf);
     await s.page.locator(".pli button").first().click(); await s.page.waitForTimeout(400);
   }
   if (!(await s.page.$(".pli"))) { const wie = await s.page.evaluate((x) => { const S = window.PL_SEITE, P = window.PL; if (S && typeof S.innen === "function") { S.innen(x); return "PL_SEITE.innen"; } if (P && typeof P.waehle === "function") { P.waehle(x); return "PL.waehle"; } return "aucune porte"; }, id); await s.page.waitForTimeout(600); return `${r} → ${wie}`; }

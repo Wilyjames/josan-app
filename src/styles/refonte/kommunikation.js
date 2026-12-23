@@ -237,7 +237,7 @@ ${k(".seg2>button.on")}{background:var(--flaeche);color:var(--tinte);box-shadow:
  .rf-komm-antr .antrag-btns>button{white-space:nowrap}
  .rf-komm-antr .antrag-btns:has(>.zp-impakt){flex:0 0 min(100%,360px)}
  .rf-komm-antr .antrag-btns>.zp-impakt{flex:1 1 100%;margin:0;min-width:0}
- .rf-komm-antr .antrag-btns:has(>.zae){flex:0 0 min(100%,360px)}
+ .rf-komm-antr .antrag-btns:has(>.zae){flex:0 0 min(100%,22.5rem)}
  .rf-komm-antr.antrag-dispo-split>.msuche{grid-column:1/-1;margin-bottom:0}/* seule dans une demi-colonne, elle laissait un grand vide */
 }
 /* die zweite Karte (« Deckung: Ersatz nach Wirkung », .zae) teilte dieselbe Zeile : auch sie steht unter den Knöpfen, in jeder Breite */
@@ -313,4 +313,10 @@ ${k(".seg2>button.on")}{background:var(--flaeche);color:var(--tinte);box-shadow:
 .shell [data-anker="einsatzleiter-antr-au-fehlt"] .kf-item{display:block;font-size:var(--fs-md);line-height:1.6}
 /* 23.12 · CSS-BUERO lot 5. La carte du Zwilling décollée de la carte du dessus. */
 @media(min-width:641px){.content>.rf-komm.rf-komm-wa{margin-bottom:var(--sp-4)}}
+/* 23.12 · CSS-BUERO (ordre du Chef, scène pleine). Vorschau OUVERTE : dans 360 de large elle descendait sur deux écrans, à gauche tout restait vide,
+   et la liste (60 % de l'écran, elle défile en elle-même) la coupait. Ouverte, elle prend la moitié de la ligne et la liste la montre en entier.
+   Le conseil sous « Auswirkungen » était à 3,96 (opacité dans la balise) : encre pleine. */
+.shell .sec-b:has(.zp-impakt[open]),.shell .feed-scroll:has(.ub-erf){max-height:none}
+.rf-komm-antr .antrag-row .ln-panel>.fns{color:var(--tx-body)}
+@media (min-width:1021px){.rf-komm-antr .antrag-btns:has(>:is(.zp-impakt[open],.zae)){flex-basis:min(56%,44rem)}}
 `;

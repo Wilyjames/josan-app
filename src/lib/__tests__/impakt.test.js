@@ -96,7 +96,7 @@ describe("§2.4 — le Mitarbeiter retiré d'une Schicht, l'exemple littéral", 
     const bereiche = r.folgen.map((f) => f.bereich);
     expect(bereiche).toEqual(["bestaetigung", "fahrgemeinschaft", "unterkunft",
       "material", "kraftstoff", "lohn", "ln"]);
-    expect(r.titel).toContain("Bashar");
+    expect(r.titel).toBe("Bashar aus Speyer Bf am 12.08.2026 entfernt");   // A1 23.12 : la date se lit en allemand, pas « 2026-08-12 »
     expect(r.folgen.find((f) => f.bereich === "fahrgemeinschaft").text).toContain("ohne Fahrer");
   });
   it("un état vide ne montre que ce qui est TOUJOURS vrai : les heures", () => {

@@ -34,6 +34,8 @@ import { istEntwurf } from "../ausgabeStatus.js";
 import { lageplanAnlage } from "../blattLageplan.js";
 import HinweiseKlaeren from "./HinweiseKlaeren.jsx";
 import { Zeichen } from "./Zeichen.jsx";
+import { GUELTIG, gueltigkeit } from "./DossierListe.jsx";
+import { berlinTag } from "../../../lib/dates.js";
 
 const zahl = (x) => String(x).replace(".", ",");
 const anzahlText = (r) => (r.anzahl == null ? tt("offen") : `${r.mindestens ? `${tt("mindestens")} ` : ""}${r.anzahl}${r.offen ? " + ?" : ""}`);
@@ -47,6 +49,7 @@ export function ErgebnisSeite({ dossier, plan, modell, eintrag, kennzahlen, beda
   if (!dossier || !plan) return null;
   const m = modell || dossier.modell;
   const blaetter = plan.blaetter || [];
+  const gilt = gueltigkeit({ gueltigVon: m.kopf.inKraft, gueltigBis: m.kopf.ausserKraft }, berlinTag(new Date()));
 
   async function dossierLaden() {
     if (laeuft) return;
@@ -102,7 +105,7 @@ export function ErgebnisSeite({ dossier, plan, modell, eintrag, kennzahlen, beda
       </div>
       <dl className="pj-zf-zahlen">
         <div><dt>{tt("Zustand")}</dt><dd data-anker="projektierung-stand" data-stand={status}>{tt(standWort(status))}<span className="pj-zf-neben">{tt("Version")} {dossier.version}</span></dd></div>
-        {m.kopf.inKraft && m.kopf.ausserKraft && <div><dt>{tt("Gültig")}</dt><dd className="tnum">{m.kopf.inKraft.datum} {m.kopf.inKraft.uhrzeit} – {m.kopf.ausserKraft.datum} {m.kopf.ausserKraft.uhrzeit}</dd></div>}
+        {m.kopf.inKraft && m.kopf.ausserKraft && <div><dt>{tt("Gültig")}</dt><dd className="tnum">{m.kopf.inKraft.datum} {m.kopf.inKraft.uhrzeit} – {m.kopf.ausserKraft.datum} {m.kopf.ausserKraft.uhrzeit}{gilt !== GUELTIG.UNBEKANNT && <>{" "}<span className={gilt.chip} data-anker="projektierung-gueltigkeit" data-gilt={gilt.art}>{tt(gilt.wort)}</span></>}</dd></div>}
         {kennzahlen && <div><dt>{tt("Längste Annäherungsstrecke")}</dt><dd className="tnum">{kennzahlen.asMax == null ? "–" : `${kennzahlen.asMax} m`}</dd></div>}
         {kennzahlen && <div><dt>{tt("Warngeber")}</dt><dd className="tnum">{kennzahlen.warngeber || "–"}</dd></div>}
         {soll && <div className="breit"><dt>{tt("Ort, Gleis, Kilometer")}</dt><dd>{(kmDreistelligAn() ? kmDreistellig(soll.ort.adresse) : soll.ort.adresse) || "–"}</dd></div>}

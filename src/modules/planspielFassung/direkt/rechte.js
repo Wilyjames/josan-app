@@ -16,8 +16,8 @@ export const SICHT_RPC = 'planspiel_lese_sicht_1223'
 export const LEITUNG = Object.freeze(['chefin', 'master'])
 export const BUERO = Object.freeze(['teamleiter', 'einsatzleiter', 'unterkunft', 'fahrgemeinschaft', 'statistiker', 'projektmanager', 'lohn', 'kraftstoff', 'fuhrpark', 'verwaltung', 'material', 'lnb', 'qm'])
 export const darfOeffnen = (profil, { alle = false } = {}) => LEITUNG.includes(profil) || (alle === true && BUERO.includes(profil))
-/** La dernière lecture gardée est celle de la direction : elle contient tout. Aucun autre profil ne la reçoit ; il attend son propre passage. */
-export const darfAbgelegte = (profil) => LEITUNG.includes(profil)
+/** La dernière lecture gardée : chaque compte du bureau a la sienne, sans les montants que son profil ne voit pas ; la base ne rend jamais celle d'un autre (20261223149000). */
+export const darfAbgelegte = (profil) => LEITUNG.includes(profil) || BUERO.includes(profil)
 
 /** Le nom qu'un humain donne à une source. */
 export const WORTE = Object.freeze({
@@ -25,11 +25,11 @@ export const WORTE = Object.freeze({
   event_log: 'Verlauf', kraftstoff_wochen: 'Kraftstoff', dispo_profile: 'Büro-Profile', papierkorb: 'Papierkorb', antraege_kv_eintraege: 'Anträge', unterkunft_entscheidungen: 'Entscheidungen zur Unterkunft',
   'app:stammdaten': 'Stammdaten', 'state:antraege': 'Anträge', 'state:msgs': 'Nachrichten', 'state:sonstige_antraege': 'Sonstige Anträge', 'state:fuhrpark': 'Fuhrpark', 'state:fuelreq': 'Kraftstoff-Anfragen', 'state:fuelwk': 'Kraftstoff',
   'state:verwaltung': 'Verwaltung', 'state:unterkunft_probleme': 'Probleme der Unterkunft', 'state:unterkunft': 'Unterkunft', 'state:dispoprofiles': 'Büro-Profile', 'state:finanzen': 'Finanzen', 'state:rechnreg': 'Rechnungen',
-  'state:ist': 'Ist-Zeiten', 'state:ln': 'Leistungsnachweise', 'state:material': 'Material', 'state:projekte': 'Projekte', 'state:dokumente': 'Dokumente', 'state:eventlog': 'Verlauf', 'state:eventlog_stand': 'Verlauf',
+  'state:ist': 'Ist-Zeiten', 'state:ln': 'Leistungsnachweise', 'state:material': 'Material', 'state:projekte': 'Projekte', 'state:dokumente': 'Dokumente', 'state:projektierung_index': 'Sicherungspläne', 'state:koordination': 'Ziele und Aufgaben', 'state:notation': 'Notation', 'state:elkontrolle': 'Prüfung der Einsatzleitung', 'state:planungsfaelle': 'Planungsfälle', 'state:dossiers': 'Dossiers', 'state:akten': 'Aktennummern', 'state:eventlog': 'Verlauf', 'state:eventlog_stand': 'Verlauf',
   // fonctions serveur (refusées par un 42501 : voir refusHoeren)
   netz_eskalation_lesen: 'Eskalation', netz_profil_verteilung_lesen: 'Verteilung auf die Profile', netz_zwilling_verlauf: 'Verlauf des Zwillings', netz_motor_lesen: 'Netz-Motor', netz_leitung_lesen: 'Netz-Leitung',
   netz_automatik_heute: 'Automatik', netz_messung: 'Messung', netz_steuerung_versionen: 'Netz-Steuerung', zwilling_dossier_lesen: 'Dossier des Zwillings', zwilling_ueberwachung_stand: 'Überwachung', v2_selbst_faelle: 'Fälle je Bereich',
-  planspiel_fassung_fakten: 'Fakten des Zwillings', planspiel_motoren_lesen_1223: 'Motoren', planspiel_signale_zahlen: 'Zahlen der Signale', tagesbericht_vertretungsplan: 'Vertretungen', zwilling_frist_wirkung: 'Wirkung der Fristen',
+  planspiel_fassung_fakten: 'Fakten des Zwillings', ma_status_lesen: 'Meldungen vor Ort', planspiel_tagesberichte_kurz_1223: 'Texte der Tagesberichte', planspiel_motoren_lesen_1223: 'Motoren', planspiel_signale_zahlen: 'Zahlen der Signale', tagesbericht_vertretungsplan: 'Vertretungen', zwilling_frist_wirkung: 'Wirkung der Fristen',
   ln_mail_einstellungen: 'Mail-Einstellungen der Leistungsnachweise', profiles: 'Konten',
 })
 /** Les clés que les lectures du Planspiel demandent et que la base ne donne pas à tous. Un Teil qui en lit d'autres les nomme : `schluessel: ['state:…']`. */

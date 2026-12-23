@@ -40,8 +40,8 @@ describe("du Wochenplan au chemin", () => {
 });
 describe("du téléphone au bureau : la même Schicht, et la suite de celle d'avant", () => {
   const eins = () => einsaetzeAus([WOCHE], k), feld = (w, n) => Object.fromEntries(w.felder)[n], wegB = (m, jetzt = JETZT) => wegMitarbeiter({ person: B, q: Q({ bst: { conf: {}, conf2: {} }, ...m }), k, jetzt });
-  it("à 13:06 (commencée à 07:00) les deux montrent celle de demain ; à 12:00 encore celle d'aujourd'hui, comme le téléphone", () => {
-    expect(halt(wegB({}, new Date(2026, 11, 22, 13, 6)), "schicht").wert).toContain("Mi 23.12."); expect(halt(wegB({}, new Date(2026, 11, 22, 12, 0)), "schicht").wert).toContain("Di 22.12.");
+  it("à 13:06 (07:00 à 15:00) les deux montrent encore celle d'aujourd'hui, celle de demain après sa vraie fin (MA-1 23.12)", () => {
+    expect(halt(wegB({}, new Date(2026, 11, 22, 15, 1)), "schicht").wert).toContain("Mi 23.12."); expect(halt(wegB({}, new Date(2026, 11, 22, 13, 6)), "schicht").wert).toContain("Di 22.12.");
     expect(feld(wegB({ anwesen: {} }, new Date(2026, 11, 22, 13, 6)), "Schicht jetzt")).toBe("Di 22.12. · Musterstadt Gbf · läuft · Ankunft nicht gelesen · Anwesenheit noch nicht gemeldet");
   });
   it("Anwesenheit puis Nachweis : manque, au bureau, accepté, refusé, pas lu ; jamais un faux « fertig »", () => {
@@ -60,9 +60,18 @@ describe("du téléphone au bureau : la même Schicht, et la suite de celle d'av
     expect(f({ checkins: [], anwesen: { [di.id]: { st: "vorort", ts: "2026-12-22T05:52:00.000Z" } } })).toBe("Di 22.12. · Musterstadt Gbf · läuft · vor Ort seit 06:52 · Anwesenheit gemeldet");
     expect(f({ anwesen: {}, checkins: [{ zuweisungRef: "KW52:0:1:m2", am: "2026-12-22T05:52:00.000Z" }] })).toBe("Di 22.12. · Musterstadt Gbf · läuft · vor Ort seit 06:52");
   });
+  it("MA-1 23.12 : noté absent par le Sakra : le dire, jamais « Anwesenheit gemeldet » ni « noch nicht »", () => {
+    const di = eins().find((x) => x.maId === "m2" && x.datum === "2026-12-22"), f = (st, t, w) => feld(wegB({ checkins: [], anwesen: { [di.id]: { st, ts: "2026-12-22T09:05:00.000Z", von: "sakra" } } }, t), w), um9 = new Date(2026, 11, 22, 9, 0);
+    expect(f("abwesend", um9, "Schicht jetzt")).toBe("Di 22.12. · Musterstadt Gbf · läuft · vom Sakra als abwesend gemeldet");
+    expect(f("abwesend", undefined, "Letzte Schicht")).toMatch(/· vom Sakra als abwesend gemeldet · Nachweis/); expect(f("anwesend", um9, "Schicht jetzt")).toMatch(/Anwesenheit gemeldet$/);
+  });
   it("quelqu'un de l'équipe n'est pas gemeldet aujourd'hui : la même première action au bureau qu'au téléphone ; tous gemeldet ou pas lu : rien d'inventé", () => {
     const b = eins().find((x) => x.maId === "m2" && x.datum === "2026-12-22"), f = (anwesen) => wegSakra({ person: A, q: Q({ ln: { "KW52|0|0": { st: "geprueft" }, "KW52|0|1": { st: "geprueft" } }, anwesen }), k, jetzt: JETZT });
     expect(f({})).toMatchObject({ bereit: false, naechste: { verb: "Präsenz deines Teams melden", sub: "Heute · 0 von 1", halt: "vorort" } }); expect(f({ [b.id]: { st: "vorort" } }).naechste).toBeNull(); expect(f(undefined).naechste).toBeNull();
+  });
+  it("refusé avec une note du bureau : le Sakra lit quoi corriger ; accepté ensuite, la note disparaît", () => {
+    const f = (rec) => wegSakra({ person: A, q: Q({ ln: { "KW52|0|0": { st: "geprueft" }, "KW52|0|1": rec } }), k, jetzt: JETZT });
+    const w = f({ st: "abgelehnt", motiv: "Unleserlich", note: "Unterschrift fehlt" }); expect(feld(w, "Notiz vom Büro")).toBe("Unterschrift fehlt"); expect(w.naechste.verb).toBe("Leistungsnachweis neu hochladen"); expect(feld(f({ st: "geprueft", note: "Unterschrift fehlt" }), "Notiz vom Büro")).toBeUndefined();
   });
   it("le Sakra garde sous les yeux le Nachweis qu'il a envoyé", () => {
     const w = wegSakra({ person: A, q: Q({ ln: { "KW52|0|0": { st: "hochgeladen" }, "KW52|0|1": { st: "hochgeladen" } } }), k, jetzt: JETZT }); expect(feld(w, "Letzter Nachweis")).toBe("Di 22.12. · Musterstadt Gbf · im Büro, wird geprüft"); expect(feld(wegSakra({ person: A, q: Q(), k, jetzt: JETZT }), "Letzter Nachweis")).toBeUndefined();

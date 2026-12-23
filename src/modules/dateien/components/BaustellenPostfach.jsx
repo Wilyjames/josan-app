@@ -15,7 +15,7 @@ import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import FilterSuche from "
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import DokumentWaehler from "../../datencenter/components/DokumentWaehler.jsx";
 import { tt, activeLocale } from "../../../i18n.js";
-import { frage } from "../../../lib/frage.js"; import { lnPapierMehrfachGilt, lnPapierMehrfachAblegen, lnPapierMehrfachText, lnPapierStandardZeitraum } from "../../../lib/lnPapierMehrfach.js"; import { zielBefund as zielBefundP3 } from "../logic.js";   // HOTFIX LN-PAPIER phase 3 (13.11, AN) : plusieurs LN papier par Baustelle, chacun avec sa période
+import { frage } from "../../../lib/frage.js"; import { POSTFACH_ZIEL, postfachZielNehmen } from "../postfachZiel.js"; import { postfachGesehen } from "../../notifications/erledigtSieben1223.js"; import { lnPapierMehrfachGilt, lnPapierMehrfachAblegen, lnPapierMehrfachText, lnPapierStandardZeitraum } from "../../../lib/lnPapierMehrfach.js"; import { zielBefund as zielBefundP3 } from "../logic.js";   // HOTFIX LN-PAPIER phase 3 (13.11, AN) : plusieurs LN papier par Baustelle, chacun avec sa période
 import { akteurPerson, verlaufAkteur } from "../../../lib/verlauf.js";
 import { DAYS_S, dateLabel, dayDate, isoDay, heuteIso } from "../../../lib/dates.js"; import { LnPostfachPanel } from "../../zwillingRegler/verhalten/LnZwilling.jsx";   /* Z1 F5b (13.12) : LN erwartet, Zeitpunkt zum Nachfassen, clé zwilling:modul_verhalten_1213 (AUS : rien) */
 import { clean, uid, euro } from "../../../lib/format.js"; import { betragFormat, postfachBetraegeSichtbar } from "../postfachGeld.js"; import { fixGros2An } from "../../../lib/fixGros2.js"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx";   // M3 fix-gros2 (08.12)   // décision Proprietaire 10.11 (écrans M6) : les montants aux profils argent seulement
@@ -624,7 +624,7 @@ function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWee
                 <option value="">{tt("Rechnungs-Nr. aus Ausgangstabelle wählen…")}</option>
                 {nummern.map((r) => (
                   <option key={r.nr} value={r.nr}>
-                    {`Nr. ${r.nr}`}{r.eingNetto != null ? ` · ${eurG(r.eingNetto)}` : ""}{r.kunde ? ` · ${r.kunde}` : ""}
+                    {`Nr. ${r.nr}`}{+r.eingNetto > 0 ? ` · ${eurG(r.eingNetto)}` : r.netto != null ? ` · ${eurG(r.netto)}` : ""}{r.kunde ? ` · ${r.kunde}` : ""}
                   </option>
                 ))}
               </JosanWahl>
@@ -746,7 +746,9 @@ export default function BaustellenPostfach(props) {
     return baustellen.filter((b) => [b.title, b.kunde, b.addr, (b.anrs || []).join(" "), b.von ? dateLabel(b.von) : ""]
       .filter(Boolean).join(" ").toLowerCase().includes(q));
   }, [baustellen, suche]);
-  const [sel, setSel] = useState(() => props.baustelleKey || postfachStartKey(baustellen));   // REV-DATEIEN 8 (parcours 083 F7) : la semaine en cours, pas la plus ancienne
+  const [sel, setSel] = useState(() => props.baustelleKey || postfachStartKey(baustellen));   // REV-DATEIEN 8 (parcours 083 F7) : la semaine en cours, pas la plus ancienne ; A5 (23.12) : le clic d'une cloche ouvre SA Baustelle (postfachZiel.js)
+  useEffect(() => { if (props.baustelleKey) return undefined; const nehmen = () => { const k = postfachZielNehmen(baustellen); if (k) { setSuche(""); setSel(k); } }; nehmen(); window.addEventListener(POSTFACH_ZIEL, nehmen); return () => window.removeEventListener(POSTFACH_ZIEL, nehmen); }, [baustellen, props.baustelleKey]);
+  useEffect(() => postfachGesehen(sel, drole), [sel, drole]);   // A5 (23.12, clé glocke:erledigt_sieben_1223) : la Baustelle est ouverte, ses cloches « Foto hinzugefügt » sont réglées
   const [vorschau, setVorschau] = useState(null); const fondGeste = useRef(false);   // ABW-FUHRPARK-02 : les DEUX bouts du geste (l.1592)
   // Recherche active : si la sélection n'est plus dans les résultats, sauter au 1ᵉʳ match.
   useEffect(() => {
@@ -1488,7 +1490,7 @@ export default function BaustellenPostfach(props) {
                         onClick={() => dl(fid, tt("Tankbeleg"))}>
                         📎 {alle.length > 1 ? `${i + 1}/${alle.length}` : tt("öffnen")}
                       </button>))}
-                  {canTank && kannSchreiben && <button className="linkbtn" style={{ color: "var(--st-gefahr)" }} data-anker="kraftstoff-postfach-entfernen" title={tt("Tankbeleg entfernen")} onClick={() => delTankbeleg(b)}>🗑</button>}
+                  {canTank && kannSchreiben && <button aria-label={tt("Tankbeleg entfernen")} className="linkbtn" style={{ color: "var(--st-gefahr)" }} data-anker="kraftstoff-postfach-entfernen" title={tt("Tankbeleg entfernen")} onClick={() => delTankbeleg(b)}>🗑</button>}
                 </div>))
             : <div className="fns">{tt("Keine Tankbelege diesem Kasten zugeordnet.")}</div>}
         </Sec>

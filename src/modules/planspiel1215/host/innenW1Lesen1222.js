@@ -97,7 +97,7 @@ const stuecke = (name) => async (b, rechte, profil, laden = null) => {
   if (!rechte.includes("datencenter")) return null;
   if (!einmal.has(b)) einmal.set(b, (async () => (laden || (await import("./innenW3Belege1222.js")).belegeLaden)(Object.values(STUECK), { profil, weeks: b.weeks }))());
   const r = await einmal.get(b);
-  return !r || r.fehlt.includes(STUECK[name]) ? null : r.zeilen.filter((z) => z.kategorie === STUECK[name] && z.montag).map((z) => ({ id: z.id, montag: z.montag, bi: z.bi, titel: name === "fotos" ? null : z.titel, am: z.am, datei: z.datei || z.freigegeben, stand: z.stand, urteil: z.urteil, wartet: z.wartet || null }));
+  return !r || r.fehlt.includes(STUECK[name]) ? null : r.zeilen.filter((z) => z.kategorie === STUECK[name] && z.montag).map((z) => ({ id: z.id, montag: z.montag, bi: z.bi, titel: name === "fotos" ? null : z.titel, am: z.am, datei: z.datei || z.freigegeben, ...(z.dateiname ? { dateiname: z.dateiname } : {}), stand: z.stand, urteil: z.urteil, wartet: z.wartet || null }));
 };
 
 /** Les lectures, par source : (basis, rechte) → la valeur ou null. Injectables (les bancs ne touchent jamais la base). */

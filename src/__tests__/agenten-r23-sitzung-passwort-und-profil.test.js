@@ -338,7 +338,7 @@ describe("R23 · A5 — le bord d'un profil inconnu à l'entrée de l'app", () =
     // négatif dans les DEUX fichiers.
     expect(LIB).toMatch(/const start = liste\.includes\(kontoDrole\) \? kontoDrole : \(liste\[0\] \|\| keinProfil\);/);
     expect(LIB).toMatch(/return \{ ziel: "dispo", drole: start \};/);
-    expect(APP).toMatch(/const ein=profilEinstieg\(\{droleList,akte:eigeneFiche,gemerkt:rem,kontoDrole:account\.drole,keinProfil:KEIN_PROFIL\}\);/);
+    expect(APP).toMatch(/const ein=profilEinstieg\(\{droleList:droleListEigen,akte:eigeneFiche,gemerkt:rem,kontoDrole:account\.drole,keinProfil:KEIN_PROFIL\}\);/);   // K3 (23.12.2026) : les profils du COMPTE (droleListe), sans le remplacement du jour
     expect(APP).toMatch(/setSession\(\{role:"dispo",drole:ein\.drole\}\)/);
     expect(APP).not.toMatch(/droleList\[0\]\|\|"master"/);
     expect(LIB).not.toMatch(/\|\| "master"/);

@@ -136,7 +136,7 @@ describe("§F · « ✕ Ablehnen & benachrichtigen » — la question avant le r
 
   it("⑤ PAS de mot d'irréversibilité — le Sakra corrige et redépose", () => {
     expect(b()).not.toMatch(IRREVERSIBLE);
-    expect(b()).toContain('tt("Der Sakra wird benachrichtigt und kann den Nachweis korrigiert neu hochladen.")');
+    expect(b()).toContain('tt("Wer den Nachweis geschickt hat, wird benachrichtigt und kann ihn korrigiert neu hochladen.")');
   });
 });
 

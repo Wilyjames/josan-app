@@ -22,7 +22,7 @@ import { Strasse } from "./Strasse.jsx";
 import { Treppe } from "./Treppe.jsx";
 import { treppeModell } from "./treppe.js";
 import { strasseModell } from "./strasse.js";
-import { autopilotOrt } from "./schalter.js";
+import { autopilotOrt, villeAutopilotBildAn } from "./schalter.js";
 import { AUTOPILOT_CSS } from "./stil.js";
 
 function Durchgang({ l, onNeu }) {
@@ -35,7 +35,7 @@ function Durchgang({ l, onNeu }) {
   </div>;
 }
 
-export function VilleAutopilot({ ort: start, app = null, profil = "", onZiel = null, speicher = MOTOR_SPEICHER, laden = autopilotLesen, setzen = stufeSetzen, stoppen = bereichSetzen, uhr = Date.now }) {
+export function VilleAutopilot({ ort: start, app = null, profil = "", onZiel = null, speicher = MOTOR_SPEICHER, laden = autopilotLesen, setzen = stufeSetzen, stoppen = bereichSetzen, uhr = Date.now, bild: mitBild = null }) {
   // la rue : dans « Alle Autopiloten », un clic entre dans la maison d'un autopilote, « Alle Autopiloten » en ressort (rien n'est relu)
   const [haus, setHaus] = useState(null), kopf = useRef(null), ort = useMemo(() => (haus && autopilotOrt(haus)) || start, [haus, start]);
   const gehe = (id) => { setHaus(id); setTag(null); setMeldung(null); requestAnimationFrame(() => { const k = kopf.current; if (k) { k.focus({ preventScroll: true }); k.scrollIntoView({ block: "start" }); } }); };
@@ -48,15 +48,16 @@ export function VilleAutopilot({ ort: start, app = null, profil = "", onZiel = n
   const am = motor ? speicher.gelesenAm() : null, gelesen = useMemo(() => ({ am }), [am]), [alt, setAlt] = useState(false);
   useEffect(() => { setAlt(istAlt(gelesen.am, uhr())); if (gelesen.am == null) return undefined; const t = setTimeout(() => setAlt(true), Math.max(0, gelesen.am + ALT_MS - uhr())); const wach = () => setAlt(istAlt(gelesen.am, uhr())); document.addEventListener("visibilitychange", wach); return () => { clearTimeout(t); document.removeEventListener("visibilitychange", wach); }; }, [gelesen, uhr]);
   const m = useMemo(() => { const q = motor && speicher.quellen(); return q ? autopilotModell({ ...q, ...(dazu || {}) }, { jetzt: Math.max(motor.jetzt, alt ? uhr() : 0), ort, tag, gelesenAm: gelesen.am }) : null; }, [motor, speicher, dazu, ort, tag, alt, uhr, gelesen]);
-  const strasse = useMemo(() => { const q = motor && !start.bereich && !haus && speicher.quellen(); return q ? strasseModell({ ...q, ...(dazu || {}) }, { jetzt: motor.jetzt }) : null; }, [motor, speicher, dazu, start, haus]);
-  const treppe = useMemo(() => { const q = motor && speicher.quellen(); return q ? treppeModell(q.autonomie, { bereich: ort.bereich }) : null; }, [motor, speicher, ort]);
+  const [bild] = useState(() => (mitBild == null ? villeAutopilotBildAn() : mitBild === true));   // les deux dessins : clé à part
+  const strasse = useMemo(() => { const q = bild && motor && !start.bereich && !haus && speicher.quellen(); return q ? strasseModell({ ...q, ...(dazu || {}) }, { jetzt: motor.jetzt }) : null; }, [bild, motor, speicher, dazu, start, haus]);
+  const treppe = useMemo(() => { const q = motor && speicher.quellen(); return q ? treppeModell(q.autonomie, { bereich: ort.bereich, q: { ...q, ...(dazu || {}) }, jetzt: motor.jetzt }) : null; }, [motor, speicher, ort, dazu]);
   const innen = useMemo(() => (m ? { modell1222: m.haus } : null), [m]);
   const neu = () => { speicher.neu(); setMal((n) => n + 1); };
-  const stelle = async ({ id, titel, von, nach, grund, zurueck = false }) => {
+  const stelle = async ({ id, titel, von, nach, eigen = true, grund, zurueck = false }) => {   // eigen false : avant, l'action suivait son Bereich ; « Rückgängig » le rend
     if (laeuft) return; setLaeuft(true); setMeldung(null);
     let r; try { r = await setzen({ id, stufe: nach, grund }, { profil, darf: m.aufstieg.darf }); } catch { r = { ok: false, text: "Nicht gespeichert. Bitte erneut versuchen." }; }
     if (!lebt.current) return; setLaeuft(false);
-    if (r.ok) { setMeldung({ text: `${titel}: Stufe ${von} → ${nach} gespeichert.`, zurueck: zurueck ? null : { id, titel, von: nach, nach: von } }); neu(); } else setMeldung({ fehler: true, text: `${titel}: ${r.text}` });
+    if (r.ok) { setMeldung({ text: nach === null ? `${titel}: folgt wieder dem Bereich${r.stufe == null ? "" : `, Stufe ${r.stufe}`}.` : `${titel}: Stufe ${von} → ${nach} gespeichert.`, zurueck: zurueck ? null : { id, titel, von: nach, nach: eigen ? von : null } }); neu(); } else setMeldung({ fehler: true, text: `${titel}: ${r.text}` });
   };
   const halte = async (bereich, stufe) => {
     if (laeuft || !m.wache.darf) return; setLaeuft(true); setMeldung(null); const name = SELBST_BEREICHE[bereich], vorher = (bereichStand(dazu && dazu.seite, bereich) || {}).eigene ?? null;
@@ -67,7 +68,7 @@ export function VilleAutopilot({ ort: start, app = null, profil = "", onZiel = n
   const ficheZusatz = (F) => {
     const x = F.aufstieg; if (!x || (x.art !== "hoch" && x.art !== "runter")) return null;
     if (!m.aufstieg.darf) return <p className="el-wer">{tt("Die Stufe stellt nur die Geschäftsführung ein.")}</p>;
-    return <button type="button" className="el-geste" data-geste="autopilot-stufe" disabled={laeuft || m.wache.alt} title={m.wache.alt ? tt("Diese Zahlen sind alt. Erst „Neu lesen“ antippen.") : undefined} onClick={() => stelle({ id: x.id, titel: x.titel, von: x.stufe, nach: x.ziel, grund: `Verlauf: ${verlaufText(x.verlauf)}` })}>{`${tt("Übernehmen")}: ${tt("Stufe")} ${x.ziel}`}</button>;
+    return <button type="button" className="el-geste" data-geste="autopilot-stufe" disabled={laeuft || m.wache.alt} title={m.wache.alt ? tt("Diese Zahlen sind alt. Erst „Neu lesen“ antippen.") : undefined} onClick={() => stelle({ id: x.id, titel: x.titel, von: x.stufe, nach: x.ziel, eigen: x.gesetzt, grund: `Verlauf: ${verlaufText(x.verlauf)}` })}>{`${tt("Übernehmen")}: ${tt("Stufe")} ${x.ziel}`}</button>;
   };
   return (
     <section className="va" aria-label={ort.titel} data-ort={ort.ort} data-anker="planspiel.ville-autopilot-1222">
@@ -78,13 +79,13 @@ export function VilleAutopilot({ ort: start, app = null, profil = "", onZiel = n
         <Durchgang l={m.lauf} onNeu={neu} />
         <div aria-live="polite">{meldung ? <p className="va-meldung" data-fehler={meldung.fehler ? "" : undefined}><span>{meldung.text}</span>
           {meldung.zurueck ? <button type="button" className="va-knopf" data-geste="autopilot-zurueck" disabled={laeuft} onClick={() => stelle({ ...meldung.zurueck, grund: "Rückgängig", zurueck: true })}>{tt("Rückgängig")}</button> : null}{meldung.halt ? <button type="button" className="va-knopf" data-geste="autopilot-halt-zurueck" disabled={laeuft} onClick={() => halte(meldung.halt.bereich, meldung.halt.stufe)}>{tt("Rückgängig")}</button> : null}</p> : null}</div>
-        <Wache m={m.wache} laeuft={laeuft} onNeu={neu} onStopp={(b) => halte(b, 1)} onStart={(x) => halte(x.bereich, null)} />
+        <Wache m={m.wache} laeuft={laeuft} onNeu={neu} onStopp={(b) => halte(b, 1)} onStart={(x) => halte(x.bereich, null)} onWeiter={(x) => stelle({ ...x, grund: "Fehler geklärt", zurueck: true })} />
         <Zahlen key={`z:${ort.ort}`} m={m.zahlen} />
         <Gerade key={`g:${ort.ort}`} m={m.gerade} />
         {strasse ? <Strasse m={strasse} onHaus={gehe} /> : null}
         <TageBild key={ort.ort} tage={m.tage} teil={m.teil} tag={tag} onTag={setTag} />
         <Ansicht1222 key={`a:${ort.ort}`} innen={innen} leiste={false} ficheZusatz={ficheZusatz} onZiel={onZiel} thema="dunkel" />
-        {treppe ? <Treppe key={`t:${ort.ort}`} m={treppe} karten={stufenKarten(treppe, m.S, speicher.quellen() || {})} /> : null}
+        {treppe ? <Treppe key={`t:${ort.ort}`} bild={bild} m={treppe} karten={stufenKarten(treppe, m.S, speicher.quellen() || {})} /> : null}
       </>}
     </section>
   );

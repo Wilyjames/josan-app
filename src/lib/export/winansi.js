@@ -38,7 +38,7 @@ const ERSATZ = Object.freeze({
 //  qu'une cellule ne se vide pas en silence.
 // ------------------------------------------------------------
 const UNSICHTBAR = /^(?:[\u200B-\u200D]|\u2060|\uFEFF|[\uFE00-\uFE0F]|\u20E3|[\u{1F3FB}-\u{1F3FF}]|[\u{E0020}-\u{E007F}])$/u;
-const PIKTOGRAMM = /^(?:\p{Extended_Pictographic}|[\u{1F1E6}-\u{1F1FF}])$/u;
+const PIKTOGRAMM = /^(?:\p{Extended_Pictographic}|[▲△▴▼▽▾▸▹►◂◃]|[\u{1F1E6}-\u{1F1FF}])$/u;
 // Le cas courant (allemand, ASCII, cp1252) en UN test, sans tableau par texte.
 const ALLES_KODIERBAR = /^[\t\n\r\x20-\x7E\xA0-\xFF€‚ƒ„…†‡ˆ‰Š‹ŒŽ‘’“”•–—˜™š›œžŸ]*$/;
 

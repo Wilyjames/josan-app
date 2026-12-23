@@ -8,7 +8,7 @@
 import { useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { tt } from "../../../i18n.js";
 import { euro } from "../../../lib/format.js";
-import { weekEinsaetze } from "../../../lib/woche.js";
+import { weekEinsaetzeGemerkt as weekEinsaetze } from "../../../lib/weekEinsaetzeCache.js";
 import { dayDate, berlinTag, DAYS_S, dateLabel, revDate } from "../../../lib/dates.js";
 import { mitAutoRecap, istGenehmigt, periodenKey, periodenLabel } from "../logic.js";
 // 04.09.2026 — RÈGLE (2) DE PROPRIETAIRE · audit C-5. La forme UNIQUE d'une tuile
@@ -170,7 +170,7 @@ export default function MitAutoRecap({ weeks, anfragen, startIso, onBeleg = null
       <div className="kf-recap-sum">
         <span>🚗 <b>{summe.einsaetze}</b> {tt(summe.einsaetze === 1 ? "Einsatz mit Auto" : "Einsätze mit Auto")}</span>
         <span>✓ <b>{summe.mitAnfrage}</b> {tt("mit freigegebener Anfrage")} · <b>{euro(summe.freigegeben)}</b></span>
-        {summe.belegFehlt > 0 && <span className="rot">🧾 <b>{summe.belegFehlt}</b> {tt("Beleg(e) fehlen")}</span>}
+        {summe.belegFehlt > 0 && <span className="rot">🧾 <b>{summe.belegFehlt}</b> {tt(summe.belegFehlt === 1 ? "Beleg fehlt" : "Belege fehlen")}</span>}
       </div>
 
       {zeilen.length ? (

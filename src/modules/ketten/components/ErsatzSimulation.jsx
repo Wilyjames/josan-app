@@ -25,7 +25,7 @@ export function ErsatzSimulationErgebnis({ sim }) {
   return (
     <div className={"kf-item " + (sim.anzahl ? "orange" : "gruen")} data-anker="kette.simulation" data-konflikte={sim.anzahl}>
       <div className="kf-item-h">
-        <b className="kf-item-t">{tt(WOCHE_PRUEFEN_TEXT.SIMULIERT)}: <span data-anker="kette.simulation.zahl">{sim.anzahl}</span> {tt(WOCHE_PRUEFEN_TEXT.KONFLIKTE)}</b>
+        <b className="kf-item-t">{tt(WOCHE_PRUEFEN_TEXT.SIMULIERT)}: <span data-anker="kette.simulation.zahl">{sim.anzahl}</span> {tt(sim.anzahl === 1 ? "Konflikt" : WOCHE_PRUEFEN_TEXT.KONFLIKTE)}</b>
       </div>
       {sim.anzahl
         ? <div className="kf-item-g">{sim.konflikte.map((x) => tt(GRUND_WORT[x.grund] || x.grund)).join(" · ")}</div>
@@ -44,7 +44,7 @@ export default function ErsatzSimulation({ kontext, woche, zwilling }) {
     weeks: z.weeks, sd: z.sd, verf: z.verf, antraege: z.antraege,
     dokumente: {
       maDokumente: vw.laedt ? null : vw.maDokumente, dokumentTypen: vw.laedt ? null : vw.dokumentTypen,
-      schulungen: vw.laedt ? null : vw.schulungen, qualis: Array.isArray(z.qualis) ? z.qualis : null,
+      schulungen: vw.laedt ? null : vw.schulungen, qualis: Array.isArray(z.qualis) ? z.qualis : null, maFunktionen: vw.laedt ? null : vw.maFunktionen,
     },
     kontext: simulationsKontext(kontext, woche),
   }), [kontext, woche, z.weeks, z.sd, z.verf, z.antraege, z.qualis, vw]);

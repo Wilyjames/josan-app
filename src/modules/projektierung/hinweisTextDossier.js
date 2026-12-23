@@ -17,6 +17,9 @@
 
 /** Les alertes de `uebernahmeHinweise` (dossier.js), et les raisons des éléments non repris. */
 export const DOSSIER_TEXT = Object.freeze({
+  uebernahme_formular_geaendert: "Von Hand ergänzte Angaben des Sicherungsplans wurden durch die neue Lesung ersetzt. Bitte vergleichen und bei Bedarf erneut eintragen.",
+  uebernahme_formular_gleis_geaendert: "Von Hand ergänzte Angaben zu diesem Gleis wurden durch die neue Lesung ersetzt. Bitte vergleichen und bei Bedarf erneut eintragen.",
+  uebernahme_formular_gleis_fehlt: "Ein von Hand erfasstes Gleis steht im neu gelesenen Sicherungsplan nicht. Bitte prüfen.",
   uebernahme_korrektur_gleis_fehlt: "Eine Eingabe der bisherigen Projektierung wurde nicht übernommen, das Gleis steht im neu gelesenen Sicherungsplan nicht mehr.",
   uebernahme_korrektur_gleis_geaendert: "Eine Eingabe der bisherigen Projektierung wurde nicht übernommen, das Gleis ist im neu gelesenen Sicherungsplan anders beschrieben.",
   uebernahme_angabe_gleis_fehlt: "Eine Angabe der bisherigen Projektierung wurde nicht übernommen, das Gleis steht im neu gelesenen Sicherungsplan nicht mehr.",

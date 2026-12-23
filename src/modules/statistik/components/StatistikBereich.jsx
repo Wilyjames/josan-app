@@ -12,13 +12,13 @@
 // ============================================================
 import { useWurzelMarke, stFormKette } from "../../gemeinsam/wurzelMarke.js";
 import { useMemo, useState, useEffect, useRef } from "react"; import { useAutomatikDarf } from "../../../lib/automatikTor.js"; import SucheKopf from "../../suche/SucheKopf.jsx"; import { zuSchirm } from "../../suche/ziel.js"; import { controllingSuchQuellen } from "../sucheQuellen.js";   /* SUCHE-MODULE L4 */ import { secIkone } from "../../gemeinsam/SecIkone.jsx";
-import { KAT_LABEL } from "../kostenKategorien.js"; import { fahrzeugHerkunftText } from "../../fuhrpark/kostenAnteil.js";   // R3.4 S4 : le nom de la catégorie dans la Herkunft ; EXT-01 : le véhicule et ses jours
+import { KAT_LABEL, datevOhneKontoText } from "../kostenKategorien.js"; import { fahrzeugHerkunftText } from "../../fuhrpark/kostenAnteil.js";   // R3.4 S4 : le nom de la catégorie dans la Herkunft ; EXT-01 : le véhicule et ses jours
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import GeldZwillingPanel from "../../zwillingRegler/verhalten/GeldZwilling.jsx";
 import { useQuery } from "@tanstack/react-query"; import { useRechnregEineQuelle } from "../../ln/useRechnregEineQuelle1213.js";   // Z1 N3 (13.12)
 import { queryClient } from "../../../data/queryClient.js"; import { mieteNichtGemessen, materialAusCache, MIETE_NICHT_GEMESSEN_TITEL, MIETE_NICHT_GEMESSEN_TEXT } from "../mieteNichtGemessen.js";   // audit 05.12 D4 (M11) : affichage seulement
 import { fehlerKlartext } from "../../../lib/fehlerKlartext.js";   /* N2 13.12 : le motif du serveur en allemand, jamais brut (« upstream timeout ») */ import ZentraleKopf from "../../gemeinsam/ZentraleKopf.jsx"; import { tt, activeLocale } from "../../../i18n.js"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx";   // M3 audit-fix 08.12 (16)
 import { frage } from "../../../lib/frage.js";
-import { buildGeld } from "../../../lib/geld.js"; import { useLohnPforte } from "../lohnPforte.js";   // LAUF 4 · R2
+import { buildGeld } from "../../../lib/geld.js"; import { geldPlatz } from "../geldGeteilt1223.js"; import { useLohnPforte } from "../lohnPforte.js";   // LAUF 4 · R2
 // n°108 : les Nachträge GENEHMIGT remontent chez le Statistiker — le pont.
 import { projekteRepository, PROJEKTE_QK } from "../../projekte/repository.js";
 import { clean, euro, prozent, zahlAusDe } from "../../../lib/format.js";
@@ -52,7 +52,7 @@ import {
   wirkungFuer, wirkungMeta, kostenmodell,
   // n°88 : le CSV se fabrique dans le moteur, testable, et se télécharge par
   // le même chemin que le DATEV (BOM UTF-8).
-  rentabilitaetCsv, seauExportZeilen, rentabilitaetExportSicht,   // GF-10
+  rentabilitaetCsv, seauExportZeilen, sonstigeMitSeauen, rentabilitaetExportSicht,   // GF-10
   kostenQuelleLabel,
   // 03.09.2026 · K-1677 (vague de rejeu) — le mot du régime a UN domicile :
   // le moteur. Cet écran ne le recopie plus, il le lit (et le re-exporte
@@ -265,7 +265,7 @@ const SEAU_WORT = {
 // Assemble toutes les données de rentabilité (buildGeld + Kosten + carburant).
 export function useRentabilitaet({ data, fin, fuelwk, rechnreg, ist, st, ksAnfragen, periode, anker, sortBy, befund = null, ablegen = true }) {   // B.r33 (08.11.2026, R3.3) : exporté pour le Lohn-Monat (LohnkostenAblage.jsx) ; `ablegen` faux = pas de dépôt avant le geste — la Statistik garde son défaut (vrai)
   const lohnZaehlt = useLohnPforte(data);   // LAUF 4 · R2 : la porte de la paie (nur bestätigt)
-  const rechnregEin = useRechnregEineQuelle(rechnreg); const ezQ = useQuery({ queryKey: ERLOES_SCHICHT_QK, queryFn: () => erloesSchichtRepository.list() }); const geld = useMemo(() => buildGeld(data, fin, { fuelwk, rechnreg: rechnregEin, ist, befund, lohnZaehlt, schichtRechnung: schichtRechnungKarte(ezQ.data) }), [data, fin, fuelwk, rechnregEin, ist, befund, lohnZaehlt, ezQ.data]);   /* Z1 N3 HAUT 4 : fix:rechnung_bezahlt_eine_quelle_1213 (AUS : rechnregEin === rechnreg) */ const roh = useMemo(() => {   // QCM A1 (K1-ERLOES) : la Nr. posée sur la Schicht · LAUF 4 · R2 : l'Ist par le Zeitbefund, comme la paie
+  const rechnregEin = useRechnregEineQuelle(rechnreg); const ezQ = useQuery({ queryKey: ERLOES_SCHICHT_QK, queryFn: () => erloesSchichtRepository.list() }); const geld = useMemo(() => geldPlatz([data, fin, fuelwk, rechnregEin, ist, befund, lohnZaehlt, ezQ.data], () => buildGeld(data, fin, { fuelwk, rechnreg: rechnregEin, ist, befund, lohnZaehlt, schichtRechnung: schichtRechnungKarte(ezQ.data), planGemerkt: true })), [data, fin, fuelwk, rechnregEin, ist, befund, lohnZaehlt, ezQ.data]);   /* Z1 N3 HAUT 4 : fix:rechnung_bezahlt_eine_quelle_1213 (AUS : rechnregEin === rechnreg) */ const roh = useMemo(() => {   // QCM A1 (K1-ERLOES) : la Nr. posée sur la Schicht · LAUF 4 · R2 : l'Ist par le Zeitbefund, comme la paie
     // c-stat 01 (11.11.2026) : `buildGeld` a SON `useMemo` (ligne du dessus) — il ne lit ni la période, ni le tri, ni les Kosten ; un clic de tri ou « Monat → Jahr » ne le rejoue plus (mesuré, 19 008 Einsätze : 3,4 s contre 25–90 ms pour la rentabilité d'une période).
     // 26.10.2026 — LES BESONDERE FAHRTEN NE SE COMPTENT PLUS DEUX FOIS. `kostenAusKraftstoff` (sammler.js) range déjà toute
     // Anfrage genehmigt, Besondere Fahrt comprise, en position pauschale — avec son Vorschuss et sa correction par Beleg.
@@ -418,8 +418,8 @@ export function ZuordnungTab({ st, data, toast, drole, schreibRechte = null }) {
     kostenPositionen: unterkunftBelegungenAufloesen(st.alleKosten, allEinsaetze(data)), decisions: st.zuordnungen,   // R34 S3 : la même position que la Rentabilität
     einstellungen: st.einstellungen, baustellen,
   }), [st.alleKosten, st.zuordnungen, st.einstellungen, baustellen, data]);
-  const offen = liste.filter((x) => x.status === "vorschlag");
-  const erledigt = liste.filter((x) => x.status !== "vorschlag"); const rueckbar = zuruecksetzbar(erledigt);   // mod-statistik 20
+  const offen = liste.filter((x) => x.status === "vorschlag" && !x.nichtUmlegen);   // A6 (23.12.) : Gemeinkosten legt das Kostenmodell nie um ; dieselbe Zahl wie der Zwilling daneben
+  const erledigt = liste.filter((x) => x.status !== "vorschlag" || x.nichtUmlegen); const rueckbar = zuruecksetzbar(erledigt);   // mod-statistik 20
 
   const [busy, setBusy] = useState(false);
   /* 04.09.2026, ronde ABC — LA SÉLECTION PARTIELLE (liste B, bloc « Argent »).
@@ -669,7 +669,7 @@ function ZuordnungItem({ kp, namen, onEntscheide, erledigt, darf = true, gewaehl
   // son motif. Meme famille que la Materialausgabe du lot 523.
   const [bs, setBs] = useState(kp.zielBaustelle || "");
   const bsGueltig = !!bs && namen.includes(bs);
-  const chip = zuordnungStatusInfo(kp.status);
+  const gemein = kp.status === "vorschlag" && !!kp.nichtUmlegen; const chip = zuordnungStatusInfo(gemein ? "gemeinkosten" : kp.status);
   // n°414 : la source se lit sur le coût (Fuhrpark, Kraftstoff, Material…),
   // jamais un booléen qui ne connaît que deux Abteilungen.
   const quelleLabel = tt(kostenQuelleLabel(kp));
@@ -706,12 +706,12 @@ function ZuordnungItem({ kp, namen, onEntscheide, erledigt, darf = true, gewaehl
       )}
       {!manuell && darf && (
         <div className="st-actions">
-          {kp.status !== "bestaetigt" &&
+          {kp.status !== "bestaetigt" && !gemein &&
             <button data-anker="statistiker-vorschlag-entscheiden" className="btn ok" onClick={() => onEntscheide(kp, "bestaetigt")}>{tt("Vorschlag annehmen")}</button>}
           <button className="btn" onClick={() => setManuell(true)}>{tt("Manuell zuordnen")}</button>
-          {kp.status !== "abgelehnt" &&
+          {kp.status !== "abgelehnt" && !gemein &&
             <button className="btn warn" onClick={() => onEntscheide(kp, "abgelehnt")}>{tt("Ablehnen → pauschal")}</button>}
-          {erledigt &&
+          {erledigt && !gemein &&
             <button className="btn ghost" onClick={() => onEntscheide(kp, "vorschlag")}>{tt("Zurücksetzen")}</button>}
         </div>
       )}
@@ -1025,7 +1025,7 @@ export function RentabilitaetTab({ ctx, goto }) { const sortlMarke = useWurzelMa
     { label: tt("Kosten"), wert: exU(summeRow.kosten) },
     { label: tt("Gewinn"), wert: exU(summeRow.gewinn), farbe: summeRow.gewinn == null && sicht.lohnUnbekannt ? FARBEN.amber : summeRow.gewinn < 0 ? FARBEN.red : FARBEN.green,
       sub: (summeRow.marge == null ? "" : `${tt("Marge")} ${prozent(summeRow.marge)}`) + (summeRow.zuKassieren != null ? ` · ${tt("Noch zu kassieren")} ${exEuro(summeRow.zuKassieren)}` : "") },
-    { label: tt("Baustellen im Minus"), wert: String(summeRow.defizitaer || 0),
+    { label: tt("Baustellen im Minus"), wert: String(summeRow.defizitaer || 0), sub: summeRow.erloesFehlt ? `${summeRow.erloesFehlt} ${tt("ohne Erlös, nicht bewertbar")}` : "",   // A6 23.12 : « 3 im Minus » au-dessus de 6 lignes négatives — les lignes sans Erlös ne sont pas jugées, le document le dit
       farbe: summeRow.defizitaer ? FARBEN.red : FARBEN.green },
   ];
   const pauschalHinweis = res.pauschal.gesamt > 0
@@ -1136,7 +1136,7 @@ export function RentabilitaetTab({ ctx, goto }) { const sortlMarke = useWurzelMa
               prozent(r.marge)]),
             summe: [tt("Summe"), "", exEuro(summeRow.erloes), exU(summeRow.lohn),
               exEuro(summeRow.kraftstoff), exEuro(summeRow.material),
-              exEuro(summeRow.unterkunft || 0), exEuro(summeRow.sonstige), exEuro(summeRow.pauschalUmlage),
+              exEuro(summeRow.unterkunft || 0), exEuro(sonstigeMitSeauen(summeRow)), exEuro(summeRow.pauschalUmlage),
               exU(summeRow.kosten), exU(summeRow.gewinn),
               prozent(summeRow.marge)],
           }),
@@ -1165,7 +1165,7 @@ export function RentabilitaetTab({ ctx, goto }) { const sortlMarke = useWurzelMa
           zeilen: res.zeilen.map((r) => [r.baustelle, r.kunde || "", r.erloes, r.lohn, r.kraftstoff,
             r.material, r.unterkunft || 0, r.sonstige, r.pauschalUmlage, r.kosten, r.gewinn, r.marge ?? null]),
           summe: [tt("Summe"), "", summeRow.erloes, summeRow.lohn, summeRow.kraftstoff,
-            summeRow.material, summeRow.unterkunft || 0, summeRow.sonstige, summeRow.pauschalUmlage,
+            summeRow.material, summeRow.unterkunft || 0, sonstigeMitSeauen(summeRow), summeRow.pauschalUmlage,
             summeRow.kosten, summeRow.gewinn, summeRow.marge ?? null],
         }],
       });
@@ -1229,8 +1229,8 @@ export function RentabilitaetTab({ ctx, goto }) { const sortlMarke = useWurzelMa
       const lebendeNr = registerNummern((ctx.rechnreg && ctx.rechnreg.rows) || []);
       const saetze = extfSaetze({ regRows, manuelle, usedNr: lebendeNr, ausgaben, positionen }); const g = periodeGrenzen();   // EXT-06b · X1 : EXTF 700 complet, en-tête et comptes depuis les réglages
       if (!saetze.length) { ctx.toast && ctx.toast(tt("Keine Buchungen im Zeitraum.")); return; } const p = buchungsstapelExtf(saetze, ctx.st.einstellungen && ctx.st.einstellungen.datev, { von: g.von, bis: g.bis, bezeichnung: "Josan " + res.ankerKey });
-      if (!p.ok) { ctx.toast && ctx.toast(tt("DATEV-Export gesperrt") + ": " + [...p.kopfFehlt, ...p.fehler].join(" · ") + " — " + tt("bitte die DATEV-Einstellungen ergänzen."), "err"); return; } csvDownload(p.text, `DATEV_Buchungen_${res.ankerKey}.csv`);
-      const oh = p.ohneKonto.map((o) => `${o.kategorie} (${o.anzahl})`).join(", "); ctx.toast && ctx.toast("✓ " + tt("DATEV-Buchungen exportiert") + " (" + p.zeilen.length + ")" + (oh ? " — " + tt("ohne Konto, nicht im Stapel") + ": " + oh : ""), oh ? "warn" : undefined);
+      if (!p.ok) { ctx.toast && ctx.toast(tt("DATEV-Export gesperrt") + ": " + [...p.kopfFehlt, ...p.fehler].join(" · ") + " — " + tt("bitte die DATEV-Einstellungen ergänzen."), "err"); return; } const oh = datevOhneKontoText(p.ohneKonto, tt);
+      if (!p.zeilen.length) { ctx.toast && ctx.toast(tt("Keine DATEV-Datei: Für diese Buchungen ist kein Konto hinterlegt") + ": " + oh, "err"); return; } csvDownload(p.text, `DATEV_Buchungen_${res.ankerKey}.csv`); ctx.toast && ctx.toast("✓ " + tt("DATEV-Buchungen exportiert") + " (" + p.zeilen.length + ")" + (oh ? " — " + tt("ohne Konto, nicht im Stapel") + ": " + oh : ""), oh ? "warn" : undefined);
     } catch { ctx.toast && ctx.toast(tt("Export fehlgeschlagen"), "err"); }
   };
 
@@ -1406,7 +1406,7 @@ export function RentabilitaetTab({ ctx, goto }) { const sortlMarke = useWurzelMa
                       sont plus les siennes. */}
                   <td className="r tnum" data-lbl={tt("Material")}>{eur(res.summe.material)}</td>
                   <td className="r tnum" data-lbl={tt("Unterkunft")}>{eur(res.summe.unterkunft || 0)}</td>
-                  <td className="r tnum" data-lbl={tt("Sonstige")}>{eur(res.summe.sonstige)}</td>
+                  <td className="r tnum" data-lbl={tt("Sonstige")}>{eur(sonstigeMitSeauen(res.summe))}</td>
                   <td className="r tnum muted" data-lbl={tt("Pauschal-Umlage")}>{eur(res.summe.pauschalUmlage)}</td>
                   <td className="r tnum" data-lbl={tt("Kosten")}><b>{eur(res.summe.kosten)}{lohnUnbekannt ? " *" : ""}</b></td>
                   <td data-lbl={tt("Gewinn")} className={"r tnum " + (res.summe.gewinn < 0 ? "st-rot" : "st-gruen")}>

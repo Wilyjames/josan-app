@@ -26,6 +26,7 @@
 import { kmZahl } from "./regeln.js";
 import { GLEIS_STATUS, gleisStatus, kmText } from "./schema.js";
 import { istEntwurf } from "./ausgabeStatus.js";
+import { warngeberStandorte } from "./aufstellplan.js";
 
 /** Textes des Hinweise (clé = code), à étaler par l'intégrateur. */
 export const STRECKENBAND_TEXT = Object.freeze({
@@ -44,7 +45,7 @@ const STATUS_WORT = Object.freeze({
   gewarnt: "befahren, Warnung", gesperrt: "gesperrt", feste_absperrung: "befahren, Feste Absperrung",
   absperrposten: "befahren, Absperrposten", unklar: "nicht festgelegt",
 });
-const KUERZEL = Object.freeze({ handschalter: "HFE", technisch: "TD", posten: "Sipo" });
+const KUERZEL = Object.freeze({ handschalter: "HFE", technisch: "TD", posten: "Sipo", offen: "Einschaltung offen" });
 const POSTEN_WORT = Object.freeze({ zwischenposten: "Zwischenposten", innenposten: "Sipo", ueberwachungsposten: "Überwachungsposten", aussenposten: "Außenposten" });
 
 const istZahl = (x) => typeof x === "number" && Number.isFinite(x);
@@ -151,7 +152,7 @@ function schraffur(x, y, w, h, schritt, kreuz, mehr) {
 /**
  * @param {object} modell     plan lu corrigé (siplaModell + corrections)
  * @param {object} plan       résultat de planen()
- * @param {object} optionen   { planKmAbsteigend, zentraleKm, status, breite, seiten, messen } — aucune saisie propre
+ * @param {object} optionen   { planKmAbsteigend, zentraleKm, kettenBeginnKm, status, breite, seiten, messen } — aucune saisie propre
  * @returns {{breite:number, hoehe:number, seiten:number, fensterBreite:number, bandX:number, elemente:Array,
  *   skala:object, massstabText:string, hinweise:Array<{code:string}>} | {fehler:string, elemente:[], hinweise:Array}}
  */
@@ -180,6 +181,10 @@ export function streckenband(modell, plan, optionen = {}) {
   for (const s of sperr) for (const x of s.signale || []) if (istZahl(x.km)) alleKm.push(x.km);
   for (const f of fas) alleKm.push(f.kmVon, f.kmBis);
   for (const p of postenplaene) for (const x of p.posten) if (istZahl(x.km)) alleKm.push(x.km);
+  for (const b of blaetter) for (const p of b.fahrwegPunkte || []) if (istZahl(p.beginnKm)) alleKm.push(p.beginnKm);
+  // La Zentrale peut être hors du chantier : le dessin s'étend jusqu'à elle.
+  const zentraleVon = (b) => (istZahl(b.zentraleKm) ? b.zentraleKm : kmZahl(opt.zentraleKm));
+  for (const b of blaetter) if (b.blattArt === "warnsystem" && zentraleVon(b) != null) alleKm.push(zentraleVon(b));
   const kmMin = Math.min(...alleKm);
   const kmMax = Math.max(...alleKm);
 
@@ -309,7 +314,7 @@ export function streckenband(modell, plan, optionen = {}) {
     const y = asY0 + i * 18;
     const ziel = gleisVon((b.schutzgleise || [])[0]);
     const posten = b.blattArt === "postenplan";
-    const kuerzel = posten ? KUERZEL.posten : KUERZEL[b.einschaltArt] || KUERZEL.handschalter;
+    const kuerzel = posten ? KUERZEL.posten : KUERZEL[b.einschaltArt] || KUERZEL.offen;
     // Le Warnbereich : trait double sous les voies, rappelé par deux traits de rappel.
     const wa = X(L.km); const we = X(R.km);
     linie(wa, y - 1.5, we, y - 1.5, { breite: 1, rolle: "warnbereich", haupt: true, kmVon: Math.min(L.km, R.km), kmBis: Math.max(L.km, R.km) });
@@ -328,32 +333,39 @@ export function streckenband(modell, plan, optionen = {}) {
       linie(xb, (ziel ? ziel.y : gY0), xb, achseY, { breite: 0.4, strich: "strich", farbe: "dunkelgrau", rolle: "hilfslinie" });
       const gy = ziel ? ziel.y : gY0;
       if (posten) kreis(xb, gy, 5, { rolle: "einschaltpunkt", haupt: true, km: s.beginnKm, art: "posten" });
-      else dreieck(xb, gy, { rolle: "einschaltpunkt", haupt: true, km: s.beginnKm, art: b.einschaltArt || "handschalter", fill: b.einschaltArt === "technisch" ? "weiss" : "schwarz" });
+      else dreieck(xb, gy, { rolle: "einschaltpunkt", haupt: true, km: s.beginnKm, art: b.einschaltArt || "offen", fill: b.einschaltArt === "handschalter" ? "schwarz" : "weiss" });
       etikett(ziel ? `g_${ziel.key}` : "stelle", xb, `${kuerzel} km ${kmText(s.beginnKm)}`, { rolle: "einschaltpunkt", km: s.beginnKm, yBasis: gy - 10 });
       etikett("achse", xb, `km ${kmText(s.beginnKm)}`, { rolle: "marke", km: s.beginnKm, fett: true });
-      benutzt.add(posten ? "einschalt_posten" : b.einschaltArt === "technisch" ? "einschalt_td" : "einschalt_hfe");
+      benutzt.add(posten ? "einschalt_posten" : b.einschaltArt === "technisch" ? "einschalt_td" : b.einschaltArt === "handschalter" ? "einschalt_hfe" : "einschalt_offen");
+    }
+    // Les itinéraires par aiguilles : chacun son point d'enclenchement, comme sur la feuille.
+    for (const p of b.fahrwegPunkte || []) {
+      if (!istZahl(p.beginnKm)) continue;
+      const gy = ziel ? ziel.y : gY0;
+      dreieck(X(p.beginnKm), gy, { rolle: "einschaltpunkt", haupt: true, km: p.beginnKm, art: b.einschaltArt || "offen", fahrweg: p.fahrweg, fill: b.einschaltArt === "handschalter" ? "schwarz" : "weiss" });
+      etikett(ziel ? `g_${ziel.key}` : "stelle", X(p.beginnKm), `${kuerzel} ${p.vonNach || p.name || ""} km ${kmText(p.beginnKm)}`.replace(/\s+/g, " "), { rolle: "einschaltpunkt", km: p.beginnKm, yBasis: gy - 10 });
     }
     benutzt.add("annaeherung");
   });
 
   // ── Warngeber et Zentrale (proposition : le plan ne donne pas leurs km) ──
-  const stelle = (plan && plan.arbeitsstelle) || {};
+  const gezeigteZentralen = new Set();
   warnBlaetter.forEach((b, i) => {
     const n = b.warngeber.gesamt;
-    const abstandKm = (b.warngeber.abstandM || 0) / 1000;
     if (!istZahl(n) || n < 1 || !istZahl(b.kmKlein) || !istZahl(b.kmGross)) return;
     const y = wgY0 + Math.min(i, 2) * 12;
-    const kette = (n - 1) * abstandKm;
-    // Chantier mobile : la chaîne est montrée à sa première position, au petit km.
-    const mitte = b.wanderndeBaustelle && istZahl(stelle.laengeM) ? Math.min(b.kmKlein + Math.max(kette, stelle.laengeM / 1000) / 2, (b.kmKlein + b.kmGross) / 2) : (b.kmKlein + b.kmGross) / 2;
-    const kms = [];
-    for (let k = 0; k < n; k += 1) kms.push(Math.round(Math.min(b.kmGross, Math.max(b.kmKlein, mitte + (k - (n - 1) / 2) * abstandKm)) * 1000) / 1000);
+    // Les mêmes places que l'Aufstellplan (chantier mobile : la chaîne à sa première position, au petit km).
+    const orte = warngeberStandorte(b.kmKlein, b.kmGross, n, b.warngeber.abstandM, kmZahl(opt.kettenBeginnKm));
+    if (orte.fehler) return;
+    const kms = orte.standorteKm;
+    const mitte = (kms[0] + kms[n - 1]) / 2;
     for (const km of kms) raute(X(km), y, { rolle: "warngeber", haupt: true, km, vorschlag: true });
-    etikett("wg", X(mitte), `${n} Warngeber, alle ${b.warngeber.abstandM} m · km ${kmText(kms[0])} – ${kmText(kms[n - 1])}${b.wanderndeBaustelle ? " (wandert mit)" : ""}`, { rolle: "warngeber", yBasis: wgY0 + Math.max(1, wgReihen) * 12 - 2, richtung: 1 });
+    etikett("wg", X(mitte), `${n} Warngeber, alle ${String(orte.schrittM).replace(".", ",")} m · km ${kmText(kms[0])} – ${kmText(kms[n - 1])}${b.wanderndeBaustelle ? " (wandert mit)" : ""}`, { rolle: "warngeber", yBasis: wgY0 + Math.max(1, wgReihen) * 12 - 2, richtung: 1 });
     melden("streckenband_warngeber_lage_vorschlag");
-    const fest = kmZahl(opt.zentraleKm);
+    const fest = zentraleVon(b);
     const zKm = fest != null ? fest : Math.round(mitte * 1000) / 1000;
-    if (i === 0 || fest == null) {
+    if (!gezeigteZentralen.has(zKm)) {
+      gezeigteZentralen.add(zKm);
       zentraleForm(X(zKm), zentraleY, { rolle: "zentrale", haupt: true, km: zKm, vorschlag: fest == null });
       etikett("zentrale", X(zKm), `Zentrale km ${kmText(zKm)}${fest == null ? " (Vorschlag)" : ""}`, { rolle: "zentrale", km: zKm, yBasis: zentraleY - 8 });
       if (fest == null) melden("streckenband_zentrale_lage_vorschlag");
@@ -448,6 +460,7 @@ export function streckenband(modell, plan, optionen = {}) {
     ["arbeitsstelle", "Arbeitsstelle (schraffiert)", (x, y) => { rect(x - 10, y - 4, 20, 8, { fill: "rosa", farbe: "rot", fest: true }); for (const h of schraffur(x - 10, y - 4, 20, 8, 5, false, { farbe: "rot", fest: true })) push(h); }],
     ["warnbereich", "Warnbereich (Doppellinie)", (x, y) => { linie(x - 10, y - 1.5, x + 10, y - 1.5, { breite: 1, fest: true }); linie(x - 10, y + 1.5, x + 10, y + 1.5, { breite: 1, fest: true }); }],
     ["annaeherung", "Annäherungsstrecke mit Länge", (x, y) => { linie(x - 10, y, x + 10, y, { breite: 1, farbe: "blau", strich: "strich", fest: true }); linie(x - 10, y - 4, x - 10, y + 4, { farbe: "blau", fest: true }); linie(x + 10, y - 4, x + 10, y + 4, { farbe: "blau", fest: true }); }],
+    ["einschalt_offen", "Einschaltpunkt, Einschaltung noch nicht festgelegt", (x, y) => dreieck(x, y + 2, { fest: true, fill: "weiss" })],
     ["einschalt_hfe", "Einschaltpunkt HFE (Handschalter)", (x, y) => dreieck(x, y + 2, { fest: true })],
     ["einschalt_td", "Einschaltpunkt TD (technische Detektion)", (x, y) => dreieck(x, y + 2, { fill: "weiss", fest: true })],
     ["einschalt_posten", "Außenposten am Beginn der Annäherungsstrecke", (x, y) => kreis(x, y, 5, { fest: true })],

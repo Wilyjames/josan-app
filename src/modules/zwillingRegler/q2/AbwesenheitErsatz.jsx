@@ -12,7 +12,7 @@ import { MAX_SCHICHTEN } from "./abwesenheitErsatz.js";
 
 const kurz = (iso) => (/^\d{4}-\d{2}-\d{2}/.test(String(iso || "")) ? `${String(iso).slice(8, 10)}.${String(iso).slice(5, 7)}.` : "");
 const CSS = `
-.zae{display:flex;flex-direction:column;gap:8px;margin:10px 0 0;padding:12px 14px;border:1px solid var(--linie-weich);border-radius:12px;background:var(--grund);min-width:0}
+.zae{grid-column:1/-1;display:flex;flex-direction:column;gap:8px;margin:10px 0 0;padding:12px 14px;border:1px solid var(--linie-weich);border-radius:12px;background:var(--grund);min-width:0}
 .zae h4{margin:0;font-size:var(--fs-md);font-weight:650;color:var(--tinte)}
 .zae>p{margin:0;font-size:var(--fs-sm);line-height:1.45;color:var(--tx-muted)}
 .zae-schicht{display:flex;flex-direction:column;gap:4px;padding:8px 0 0;border-top:1px solid var(--linie-weich);min-width:0}

@@ -33,7 +33,10 @@ it("② Zeitraum Mo–Mi deckt nur Mo–Mi, und der Hook setzt nur diese", () =>
   expect(baustellenImZeitraum(w1, 0, 2)[0].gedeckteTage).toEqual([0, 1, 2]);
   const hook = readFileSync(new URL("../hooks.js", import.meta.url), "utf8");
   const f = hook.slice(hook.indexOf("const rechnungZeitraumZuordnen"), hook.indexOf("const rechnungAnrZuordnen"));
-  expect(f).toMatch(/\(o\.gedeckteTage \|\| \[\]\)\.forEach/);
+  // 23.12.2026 : die gedeckten Tage, davon nur die mit LN (reTageJeZiel liest o.gedeckteTage)
+  expect(f).toMatch(/reTageJeZiel\(week, ziele\)/);
+  expect(f).toMatch(/\.mit\.forEach/);
+  expect(readFileSync(new URL("../rechnungInsPlan.js", import.meta.url), "utf8")).toMatch(/reTageTeilen\(b, z\.gedeckteTage/);
   expect(f).not.toMatch(/\(o\.tage \|\| \[\]\)\.forEach/);
 });
 

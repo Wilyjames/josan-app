@@ -282,12 +282,12 @@ export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, p
     if (txt(f.status) === "stillgelegt") continue;
     const o = objekte.find((x) => x.id === `fahrzeug:${fid}`), ma = txt(f.mitarbeiterId) || txt((liste(Z).filter((z) => txt(z.fahrzeugId) === fid && tagAus(z.von) && tagAus(z.von) <= tag && (!tagAus(z.bis) || tag <= tagAus(z.bis))).sort((a, b) => tagAus(b.von).localeCompare(tagAus(a.von)))[0] || {}).mitarbeiterId);
     if (!o || !ma) continue;
-    const s = schein(FS[ma], tag), id = `schein:${ma}`, wer = P.name(ma) || "einer Person", schon = objekte.find((x) => x.id === id);
+    const s = schein(FS[ma], tag), ende = s === true ? tagAus(FS[ma].gueltigBis) : null, bald = !!ende && tageBis(tag, ende) <= TUEV_BALD_TAGE, id = `schein:${ma}`, wer = P.name(ma) || "einer Person", schon = objekte.find((x) => x.id === id);
     if (schon) { schon.links = [...new Set([...schon.links, o.id])]; continue; }
     objekte.push(objekt({
-      id, art: "dokument", name: `Führerschein von ${wer}`, stufe: "pruefen", zustand: s === true ? "ok" : "offen", grund: s === true ? "Eingetragen und gültig." : s === false ? "Kein Führerschein eingetragen." : "Der Führerschein ist abgelaufen.",
-      verantwortlich: "Fuhrpark", links: [P.link(ma), o.id], bedingungen: [bed("erhalten", s === false ? "Nicht eingetragen" : "Eingetragen", s === false ? "blockiert" : "ok"), bed("zugeordnet", `Zugeordnet: ${wer}`, s === false ? null : "ok"), bed("gueltig", s === true ? "Gültig" : s === false ? "Gültigkeit" : "Abgelaufen", s === true ? "ok" : s === false ? null : "blockiert")],
-      geplant: "Wer ein Fahrzeug fährt, braucht einen gültigen Führerschein.", getan: s === false ? "Noch nichts." : "Im Fuhrpark eingetragen.", beweise: s === false ? "Kein Eintrag." : "Der Eintrag im Fuhrpark.", fehlt: s === true ? "Nichts." : s === false ? "Der Eintrag des Führerscheins." : "Der neue Führerschein.", gesten: geste(G.schein),
+      id, art: "dokument", name: `Führerschein von ${wer}`, stufe: "pruefen", zustand: s === true && !bald ? "ok" : "offen", grund: bald ? "Der Führerschein läuft bald ab." : s === true ? "Eingetragen und gültig." : s === false ? "Kein Führerschein eingetragen." : "Der Führerschein ist abgelaufen.",
+      verantwortlich: "Fuhrpark", links: [P.link(ma), o.id], bedingungen: [bed("erhalten", s === false ? "Nicht eingetragen" : "Eingetragen", s === false ? "blockiert" : "ok"), bed("zugeordnet", `Zugeordnet: ${wer}`, s === false ? null : "ok"), bed("gueltig", bald ? "Läuft bald ab" : s === true ? "Gültig" : s === false ? "Gültigkeit" : "Abgelaufen", bald ? false : s === true ? "ok" : s === false ? null : "blockiert")],
+      geplant: "Wer ein Fahrzeug fährt, braucht einen gültigen Führerschein.", getan: s === false ? "Noch nichts." : "Im Fuhrpark eingetragen.", beweise: s === false ? "Kein Eintrag." : "Der Eintrag im Fuhrpark.", fehlt: bald ? "Der verlängerte Führerschein." : s === true ? "Nichts." : s === false ? "Der Eintrag des Führerscheins." : "Der neue Führerschein.", gesten: geste(G.schein),
     }));
   }
 

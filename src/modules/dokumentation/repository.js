@@ -743,7 +743,7 @@ async function lohnMonateLesen(spanne, weeks, sd) {
 
 LESER.lohn = async (spanne) => {
   const [{ LOHN_FREIGABE_KEY }, { LOHN_KLAERUNG_KEY }, { ABSCHLUSS_KEY }] = await Promise.all([import("../lohn/repository.js"), import("../lohn/klaerung.js"), import("../abschluss/repository.js")]);
-  const weeks = await wochenLesen(spanne, { rueckstandTage: 7 });
+  const weeks = await wochenLesen(null);   // P7-LOHN 23.12 : TOUTES les semaines, comme l'écran — la chaîne AZK (Vormonat ausgezahlt, solde) part du premier mois ; coupée à la période, le livre disait un autre Brutto
   const sd = await stammdatenNorm();
   const L = await lohnMonateLesen(spanne, weeks, sd);
   const [freigaben, klaerung, abschluss, bueroAbschluss] = await Promise.all([sGet(LOHN_FREIGABE_KEY, {}), sGet(LOHN_KLAERUNG_KEY, []), sGet(ABSCHLUSS_KEY, {}), sGet("state:bueroabschluss", {})]);
@@ -781,7 +781,7 @@ LESER.statistik = async (spanne, { jetzt = new Date(), ohnePaie = false, lohnSum
   const [fin, ist, fuelwk, rechnreg, stat, u, fp, material, fuelreq, unterkunft, ukZu, ukVer, ukZahl, tbZu] = await Promise.all([
     sGet("state:finanzen", null), sGet("state:ist", {}), sGet("state:fuelwk", {}), sGet("state:rechnreg", { rows: [] }), statistikRepository.uebersicht(), verwaltungRepository.uebersicht(),
     sGet("state:fuhrpark", {}), sGet("state:material", {}), sGet("state:fuelreq", {}), sGet("state:unterkunft", {}), sGet("state:unterkunft_zuordnungen", {}), sGet("state:unterkunft_vertraege", {}), sGet("state:unterkunft_zahlungen", {}), sGet("state:tankbelegzuordnung", {})]);
-  const { schichtRechnungKarte, ERLOES_SCHICHT_KEY } = await import("../ln/erloesSchicht.js"); const { lohnQuellenLesen } = await import("../statistik/lohnPforte.js"); const lq = ohnePaie ? { befund: null, lohnZaehlt: () => false } : await lohnQuellenLesen(sGet, { weeks, stammdaten: sd }); const geld = buildGeld({ weeks, stammdaten: sd }, normFin(fin), { fuelwk: fuelwk || {}, rechnreg, ist: ist || {}, befund: lq.befund, lohnZaehlt: lq.lohnZaehlt, schichtRechnung: schichtRechnungKarte(await sGet(ERLOES_SCHICHT_KEY, {})) });   /* LAUF 4 · R2 : l'Ist par le Zeitbefund + la porte de la paie, comme l'écran */   // QCM A1 (K1-ERLOES) : la Nr. posée sur la Schicht
+  const { schichtRechnungKarte, ERLOES_SCHICHT_KEY } = await import("../ln/erloesSchicht.js"); const { rechnregMitZahlungLesen } = await import("../ln/useRechnregEineQuelle1213.js"); const { lohnQuellenLesen } = await import("../statistik/lohnPforte.js"); const lq = ohnePaie ? { befund: null, lohnZaehlt: () => false } : await lohnQuellenLesen(sGet, { weeks, stammdaten: sd }); const geld = buildGeld({ weeks, stammdaten: sd }, normFin(fin), { fuelwk: fuelwk || {}, rechnreg: await rechnregMitZahlungLesen(rechnreg), ist: ist || {}, befund: lq.befund, lohnZaehlt: lq.lohnZaehlt, schichtRechnung: schichtRechnungKarte(await sGet(ERLOES_SCHICHT_KEY, {})) });   /* LAUF 4 · R2 : l'Ist par le Zeitbefund + la porte de la paie, comme l'écran */   // QCM A1 (K1-ERLOES) : la Nr. posée sur la Schicht
   const kostenPositionen = [
     ...abgeleiteteKosten({ material: material || {}, fuelreq: fuelreq || {}, verwaltung: u || {}, fuhrpark: fp || {}, unterkunft: unterkunft || {}, bisMonat: [spanne.bis.slice(0, 7), isoDay(jetzt).slice(0, 7)].sort()[0],
       // BUGS-947 / L13 (R1-20, et le cas « payee sans contrat » de R1-16) :

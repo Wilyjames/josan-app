@@ -6,7 +6,8 @@
 //   ② Dokumentation : Hinweise / LN / Bautagebuch non lus → l'avis, « Dokumentation erzeugen » fermé ; contre-épreuve.
 //   ③ clé AUS (absente, « aus », « AN », « true », vide) : HTML = celui de 42dc6dfa54 (git show), non lu et lu ;
 //      AN et tout lu : HTML = 42dc6dfa54.
-//   ④ chaque fichier : même nombre de lignes que 42dc6dfa54, chaque ligne changée porte la clé ou sa valeur.
+//   ④ chaque fichier : même nombre de lignes que 42dc6dfa54, chaque ligne changée porte la clé ou sa valeur
+//     (P1-PROJEKTE, 23.12.2026 : ou l'un des mots de sa correction nommée dans P1 — zones de signature, lecture tombée, date du Betreff).
 //  Données inventées. Aucun fichier de paie ouvert ni importé.
 // ============================================================
 import fs from "node:fs";
@@ -22,7 +23,7 @@ import { MEM, setDemo } from "../../../lib/storage.js";
 import { projekteKeinFalschesGruenAn, PROJEKTE_KEIN_FALSCHES_GRUEN_SCHALTER } from "../../../lib/projekteKeinFalschesGruen1219.js";
 import { PROJEKT_DOKU_QK } from "../projektDokuRepository.js";
 import { PROJEKT_DOKU_SCHALTER } from "../projektDoku1214.js";
-import LvLosePanel from "../components/LvLosePanel.jsx";
+import LvLosePanel from "../components/LvLosePanel.jsx"; import { C2_LV_ERFASSEN } from "./_c2LvErfassen1223.js";
 import ProjektDokumentation from "../components/ProjektDokumentation.jsx";
 import { basisOrdner } from "../../../__tests__/_basisDatei.js";   // C2-ROUGES-URGENT (21.12) : les copies d'avant hors de src/ (course ENOENT des parcours de src/)
 
@@ -31,6 +32,7 @@ const PROD = "42dc6dfa54";
 const KLAR = "fix:projekte_kein_falsches_gruen_1219";
 const LV = "src/modules/projekte/components/LvLosePanel.jsx";
 const DOKU = "src/modules/projekte/components/ProjektDokumentation.jsx";
+const P1 = /zoneDazu|zoneOhneFunktion|!dq\.isLoading && !dq\.isError|betreffAnzeige/;   // DOKU seulement
 const B = basisOrdner(WURZEL);
 const tmp = (d) => path.join(path.dirname(d), "." + path.basename(d, ".jsx") + "-prod-1219.tmp.jsx");
 const ausProd = (d) => execFileSync("git", ["show", `${PROD}:${d}`], { cwd: WURZEL, maxBuffer: 1 << 26 }).toString("utf8");
@@ -125,6 +127,6 @@ describe("④ ligne à ligne contre 42dc6dfa54", () => {
     expect(n.length).toBe(a.length);
     const anders = n.map((l, i) => [i + 1, l, a[i]]).filter(([, l, x]) => l !== x);
     expect(anders.length).toBeGreaterThan(0);
-    for (const [k, l] of anders) expect(/projekteKeinFalschesGruen|lvUngelesen|quellenUngelesen/.test(l), `${d}:${k}`).toBe(true);
+    for (const [k, l] of anders) expect(/projekteKeinFalschesGruen|lvUngelesen|quellenUngelesen/.test(l) || (d === DOKU && P1.test(l)) || C2_LV_ERFASSEN.includes(l), `${d}:${k}`).toBe(true);
   });
 });

@@ -32,6 +32,9 @@ export { regeln1204, lnsOhneNummer, lnsOhneSignatur, baustelleAusLns, variablenF
 // M3 (12.12) : les pièces jointes d'un envoi, une seule fonction pour l'envoi et la Vorschau (clé ln:versand_vorschau_voll_1212 côté réponse)
 import { anhangName, anhangListe, vorschauAufteilen, versandReihenfolge, NICHT_GRUENDE, VORSCHAU_VOLL_SCHALTER } from "../../../src/modules/projekte/lnVersand/lnVersandAnhaenge.js";
 export { anhangName, anhangListe, vorschauAufteilen, versandReihenfolge, NICHT_GRUENDE, VORSCHAU_VOLL_SCHALTER };
+// C2-EINSTELLEN W10 (23.12) : responsable absent → LN-Management (clé serveur ln:mail_ersatz_lnb_1223, AUS = le choix d'hier)
+import { heuteSetzen, absenderMitErsatz } from "../../../src/modules/projekte/lnVersand/lnMailErsatz.js";
+export { heuteSetzen, absenderMitErsatz };
 const txt = (v) => (v == null ? "" : String(v).trim());
 
 // ---------------------------------------------------------------- règle d'or + idempotence
@@ -49,28 +52,9 @@ export function inhaltSchluessel(projektKey, periodeSchluessel, lns) {
   return `${txt(projektKey)}|${txt(periodeSchluessel)}|${teile.join(",")}`;
 }
 
-// ---------------------------------------------------------------- Absender
-/** absender : [{ adresse, testmail_ok, abwesend, aktiv }] ; einst : { zustaendig, vertretung } ;
- *  ich : adresse de la personne connectée (envoi manuel) ou null (cron).
- *  → { ok: true, adresse, grund } ou { ok: false, grund: "kein_absender" }. */
-export function absenderWaehlen(absender, einst, ich = null) {
-  const liste = (Array.isArray(absender) ? absender : []).filter((a) => a && a.aktiv !== false && emailGueltig(a.adresse));
-  const finde = (x) => liste.find((a) => a.adresse.toLowerCase() === txt(x).toLowerCase());
-  const bereit = (a) => a && a.testmail_ok === true && a.abwesend !== true;
-  if (ich) { const a = finde(ich); if (bereit(a)) return { ok: true, adresse: a.adresse.toLowerCase(), grund: "ich" }; }
-  const z = finde(einst && einst.zustaendig);
-  if (bereit(z)) return { ok: true, adresse: z.adresse.toLowerCase(), grund: "zustaendig" };
-  const v = finde(einst && einst.vertretung);
-  if (bereit(v)) return { ok: true, adresse: v.adresse.toLowerCase(), grund: "vertretung" };
-  return { ok: false, grund: "kein_absender" };
-}
-/** Les destinataires : réglage du projet s'il a au moins un To, sinon le défaut global. */
-export function empfaengerWaehlen(projekt, global) {
-  const lies = (o) => ({ an: adressenLesen(o && o.an).liste, cc: adressenLesen(o && o.cc).liste, bcc: adressenLesen(o && o.bcc).liste });
-  const p = lies(projekt);
-  return p.an.length ? { ...p, quelle: "projekt" } : { ...lies(global), quelle: "global" };
-}
-
+// ---------------------------------------------------------------- Absender, Empfänger, Lage (P5 23.12 : src/…/lnMailLage.js, lus aussi par l'écran)
+import { absenderWaehlen, empfaengerWaehlen, projektLage, laufErgebnis, gleicheListe, darfAlleine, jaGilt, lnMarke, wegSatz, eindeutigeNamen } from "../../../src/modules/projekte/lnVersand/lnMailLage.js";
+export { absenderWaehlen, empfaengerWaehlen, projektLage, laufErgebnis, gleicheListe, darfAlleine, jaGilt, lnMarke, wegSatz, eindeutigeNamen };
 
 /** Les parties d'un envoi : pièces dans l'ordre, ≤ TEIL_MAX_B64 de base64 par partie. Une pièce seule trop grande → null. */
 export function anhangTeile(anhaenge, max = TEIL_MAX_B64) {
@@ -197,7 +181,7 @@ export function pdfAnhaengeAuswahl(anhaenge, { max = EINGANG_MAX_BYTES, anzahl =
     if (behalten.length >= anzahl) { abgelehnt.zu_viele += 1; continue; }
     behalten.push(a);
   }
-  return { behalten, abgelehnt };
+  return { behalten: eindeutigeNamen(behalten), abgelehnt };   // P5 23.12 : deux « scan.pdf » dans un message = deux retours
 }
 export function pdfAnhaengeFiltern(anhaenge, max = EINGANG_MAX_BYTES) { return pdfAnhaengeAuswahl(anhaenge, { max }).behalten; }
 
@@ -298,7 +282,7 @@ export function versandVorbereiten({ projekt, global, absender, lns, periode, ic
   }
   const einst = (projekt && projekt.einstellungen) || {};
   const g = r1204.mailRegeln ? global || {} : {};   // M10-C5 D-C3-1 (clé ln:mail_regeln_1204, M40-CB) : un projet sans zuständige / Vertretung propre prend celles de « Standard (alle Projekte) » ; AUS = hier
-  const ab = absenderWaehlen(absender, { zustaendig: einst.zustaendig || g.zustaendig, vertretung: einst.vertretung || g.vertretung }, ich);
+  const ab = absenderMitErsatz(absenderWaehlen, absender, { zustaendig: einst.zustaendig || g.zustaendig, vertretung: einst.vertretung || g.vertretung }, ich);
   if (!ab.ok) return { ok: false, grund: ab.grund, abgelehnt };
   const emp = empfaengerWaehlen(einst.empfaenger, global && global.empfaenger);
   if (!emp.an.length) return { ok: false, grund: "keine_empfaenger", abgelehnt };

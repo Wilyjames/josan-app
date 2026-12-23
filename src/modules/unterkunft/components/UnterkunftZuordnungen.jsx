@@ -47,7 +47,11 @@ export default function UnterkunftZuordnungen({ unterkuenfte = [], zuordnungen =
     eintraege: planEintraege[b] || [],
     baustellenAdr: baustellenAdresse(baustellenAdr, b),   // n°175 — jamais le nom
     zuordnungen, unterkuenfte, regeln,
-  })).filter((r) => r.geplant > 0 || r.gedeckt > 0), [baustellen, planEintraege, baustellenAdr, zuordnungen, unterkuenfte, regeln]);
+  })).map((r) => {   // A4 23.12 : les personnes déjà logées ici comptent « gedeckt » et ne sont plus « Adressen prüfen »
+    if (!r.mitBett.length) return r;
+    const gedeckt = Math.max(r.gedeckt, r.mitBett.length), ohne = (l) => l.filter((p) => !r.mitBett.includes(p));
+    return { ...r, gedeckt, pruefen: ohne(r.pruefen), fehlt: Math.max(0, r.mitBedarf.length - Math.max(r.gedeckt, r.mitBedarf.length - ohne(r.mitBedarf).length)) };
+  }).filter((r) => r.geplant > 0 || r.gedeckt > 0), [baustellen, planEintraege, baustellenAdr, zuordnungen, unterkuenfte, regeln]);
 
   /** 25.10.2026 · GATE SWEEP ⓿ — LA CLEF DE L'ACTE, FRAPPÉE PAR L'ÉCRAN.
    *  La garde du groupe ① vit dans la porte (`repository.js:1428` pour le bail,
@@ -170,7 +174,7 @@ export default function UnterkunftZuordnungen({ unterkuenfte = [], zuordnungen =
                     <td className="r tnum" data-label={tt("geplant")}>{r.geplant}</td>
                     <td className="r tnum" data-label={tt("Bedarf wahrscheinlich")} title={r.mitBedarf.map((p) => p.name).join(", ")}>{r.mitBedarf.length}</td>
                     <td className="r tnum" data-label={tt("prüfen")} title={r.pruefen.map((p) => p.name).join(", ")}>{r.pruefen.length}</td>
-                    <td className="r tnum" data-label={tt("gedeckt")}>{r.gedeckt}</td>
+                    <td className="r tnum" data-label={tt("gedeckt")} title={r.mitBett.map((p) => p.name).join(", ")}>{r.gedeckt}</td>
                     <td className="r tnum" data-label={tt("frei gesamt")}>{r.freieKapazitaet}</td>
                     {/* n°104 : le manque avait sa pastille depuis toujours ;
                         l'EXCÉDENT n'en avait aucune. Un chantier raccourci
@@ -265,12 +269,12 @@ export default function UnterkunftZuordnungen({ unterkuenfte = [], zuordnungen =
                               va comme son frère.
                             ============================================================ */}
                         <td className="r" data-label={tt("geplant")}>{darfIchSchreiben
-                          ? <input className="inp cell r w-menge" type="number" min="0" key={`g:${z.geplant}:${neuZeichnen}`}
+                          ? <input aria-label={tt("geplant")} className="inp cell r w-menge" type="number" min="0" key={`g:${z.geplant}:${neuZeichnen}`}
                             defaultValue={z.geplant}
                             onBlur={(e) => +e.target.value !== +z.geplant && zahlSetzen(z, "geplant", e.target.value)} />
                           : <span className="tnum">{z.geplant}</span>}</td>
                         <td className="r" data-label={tt("tatsächlich")}>{darfIchSchreiben
-                          ? <input className="inp cell r w-menge" type="number" min="0" key={`t:${z.tatsaechlich}:${neuZeichnen}`}
+                          ? <input aria-label={tt("tatsächlich")} className="inp cell r w-menge" type="number" min="0" key={`t:${z.tatsaechlich}:${neuZeichnen}`}
                             defaultValue={z.tatsaechlich}
                             onBlur={(e) => +e.target.value !== +z.tatsaechlich && zahlSetzen(z, "tatsaechlich", e.target.value)} />
                           : <span className="tnum">{z.tatsaechlich}</span>}</td>

@@ -36,7 +36,7 @@ describe("fz_bedarf — qui sonne", () => {
   });
   it("le veilleur passe par cette porte, avec hatRecht, AVANT de calculer (ni envoi ni retrait sans elle)", () => {
     const w = readFileSync(new URL("../../modules/fuhrpark/bedarfGlocke.js", import.meta.url), "utf8");
-    expect(w).toMatch(/const an = bedarfGlockeAn\(\) && bedarfGlockeSender\(\(r\) => hatRecht\(r\)\);/);
+    expect(w).toMatch(/const an = bedarfGlockeAn\(\) && bedarfGlockeSender\(\(r\) => hatRecht\(r, \(verlaufAkteur\(\) \|\| \{\}\)\.drole \|\| ""\)\);/);   // G14 (23.12.2026) : avec le profil ouvert ; sans profil, hatRecht refuse à tous
     expect(w).toContain('import { hatRecht } from "../../lib/rechte.js";');
     expect(readFileSync(new URL("../../../docs/schalter/fuhrpark-bedarf-glocke-nur-voll.md", import.meta.url), "utf8")).toContain("fuhrpark:bedarf_glocke_nur_voll");
   });

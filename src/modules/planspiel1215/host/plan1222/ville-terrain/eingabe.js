@@ -39,15 +39,17 @@ const daAm = (p, antraege, tag, k) => { try { return k.abwesendAm({ id: p.maId |
 export const teamVon = (eins, e) => (e ? (eins || []).filter((x) => x.weekTag === e.weekTag && x.block === e.block && x.tag === e.tag) : []);
 /** Sa prochaine Schicht, jours d'absence retirés : la règle du téléphone (lib/woche.js#nextShifts, puis « dès aujourd'hui »), pour que le
  *  bureau et le téléphone montrent la même. `tag` : seulement celle de ce jour (« Mi 23.12. »). */
-export const naechsteSchicht = ({ eins, person, q, k, jetzt, tag = "" }) => { const heute = k.isoDay(jetzt), ab = jetzt.getTime() - 6 * 36e5;
-  return (eins || []).find((x) => istDiese(x, person) && x.startMs >= ab && x.datum >= heute && (!tag || tagKurz(x.datum) === tag) && daAm(person, q.antraege, x.datum, k)) || null; };
+export const naechsteSchicht = ({ eins, person, q, k, jetzt, tag = "" }) => { const t = jetzt.getTime();   // MA-1 (23.12) : jusqu'à sa vraie fin, pas 6 h après son début
+  return (eins || []).find((x) => istDiese(x, person) && x.endeMs > t && (!tag || tagKurz(x.datum) === tag) && daAm(person, q.antraege, x.datum, k)) || null; };
 /** Du téléphone au bureau : où en est la Schicht d'avant (Anwesenheit, puis Leistungsnachweis). [] : aucune. Des mots, jamais une raison ni un montant. */
 const LN_WORT = { angefordert: "Nachweis fehlt noch", abgelehnt: "Nachweis abgelehnt", eingereicht: "Nachweis im Büro, wird geprüft", akzeptiert: "Nachweis angenommen", abgeleitet: "Nachweis angenommen", unterschrieben: "Nachweis unterschrieben" };
 const istGemeldet = (q, x) => { if (!q.anwesen || typeof q.anwesen !== "object") return undefined; const a = q.anwesen[x.id]; return !!(a && txt(typeof a === "object" ? a.st : a)); };
 /** « Ich bin vor Ort » de cette personne pour cette Schicht (Anträge › Check-in, antraege/logic.js#checkinRef). undefined : pas lu. */
 const ankunft = (q, x, person) => (!Array.isArray(q.checkins) ? undefined : q.checkins.find((c) => c && txt(c.zuweisungRef) === `${x.weekTag}:${x.block}:${x.tag}:${txt(person.maId) || txt(x.maId)}`) || null);
+/** MA-1 (23.12) : le Sakra l'a noté absent — le dire, au lieu de « Anwesenheit gemeldet ». */
+export const ABWESEND_GEMELDET = "vom Sakra als abwesend gemeldet";
 /** MA-1 (23.12) : « Vor Ort » / « Feierabend » dit au Plan (state:anwesen), la même lecture que l'en-tête de Heute. "" : rien de tel. */
-const amTagStand = (q, x) => { const a = q.anwesen && typeof q.anwesen === "object" ? q.anwesen[x.id] : null; if (!a || typeof a !== "object" || !a.ts) return "";
+const amTagStand = (q, x) => { const a = q.anwesen && typeof q.anwesen === "object" ? q.anwesen[x.id] : null; if (!a || typeof a !== "object") return ""; if (a.st === "abwesend") return ABWESEND_GEMELDET; if (!a.ts) return "";
   return a.st === "vorort" ? `vor Ort seit ${uhrBerlin(a.ts)}` : a.st === "feierabend" ? `Feierabend ${uhrBerlin(a.ts)}` : ""; };
 const uhrBerlin = (iso) => { const d = new Date(iso); return isNaN(d) ? "" : d.toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Berlin" }); };
 export function letzteSchicht({ eins, person, q, k, jetzt }) {
@@ -55,15 +57,15 @@ export function letzteSchicht({ eins, person, q, k, jetzt }) {
   const t = jetzt.getTime(), heute = k.isoDay(jetzt), x = eins.filter((e) => istDiese(e, person) && (e.startMs <= t || (e.datum === heute && !!ankunft(q, e, person))) && daAm(person, q.antraege, e.datum, k)).pop(); if (!x) return [];
   const da = istGemeldet(q, x), vorbei = x.endeMs <= t, laeuft = !vorbei && x.startMs <= t, l = vorbei ? lnStatus(q.ln, x, k, jetzt) : null, an = ankunft(q, x, person), stand = amTagStand(q, x), amTag = x.datum === heute;
   return [[vorbei ? "Letzte Schicht" : laeuft ? "Schicht jetzt" : "Schicht heute", [tagKurz(x.datum), ortVon(x), laeuft ? "läuft" : "",
-    stand && (amTag || laeuft) ? stand : an ? `vor Ort seit ${uhrBerlin(an.am)}` : !amTag ? "" : an === undefined ? "Ankunft nicht gelesen" : "noch nicht vor Ort gemeldet",
-    (!laeuft && !vorbei) || (!vorbei && an && !da) ? "" : da === undefined ? "Anwesenheit nicht gelesen" : da ? "Anwesenheit gemeldet" : "Anwesenheit noch nicht gemeldet",
+    stand && (amTag || laeuft || stand === ABWESEND_GEMELDET) ? stand : an ? `vor Ort seit ${uhrBerlin(an.am)}` : !amTag ? "" : an === undefined ? "Ankunft nicht gelesen" : "noch nicht vor Ort gemeldet",
+    (!laeuft && !vorbei) || (!vorbei && an && !da) || stand === ABWESEND_GEMELDET ? "" : da === undefined ? "Anwesenheit nicht gelesen" : da ? "Anwesenheit gemeldet" : "Anwesenheit noch nicht gemeldet",
     !vorbei || l === null ? "" : l === undefined ? "Nachweis nicht gelesen" : LN_WORT[l.status] || "Nachweis nicht gelesen"].filter(Boolean).join(" · ")]];
 }
 /** Ses pièces qui expirent avant une de ses Schichten, 30 jours (la Vorschau du Mitarbeiter, comme sur son téléphone) ; une source manque et rien trouvé → undefined. */
 export function ablaufVon({ person, q, k, jetzt }) {
   const p = q.papiere; if (!p || !Array.isArray(q.weeks)) return undefined;
   const v = k.vorschauFuerPerson({ ...p, weeks: q.weeks, sd: q.sd || null, person, jetzt, horizontTage: 30 }); if (!v) return undefined;
-  const liste = v.dossiers.filter((d) => d.stueck && txt(d.stueck.gueltigBis)).map((d) => ({ name: d.stueck.name, bis: d.stueck.gueltigBis, schichtTage: (d.schichten || []).map((x) => x && x.datum).filter(Boolean) }));
+  const liste = v.dossiers.filter((d) => d.stueck && txt(d.stueck.gueltigBis)).map((d) => ({ name: d.stueck.name, bis: d.stueck.gueltigBis, schichtTage: (d.schichten || []).map((x) => x && x.datum).filter(Boolean), sperrt: d.stueck.quelle === "maDokument" }));
   return liste.length || !((v.stand && v.stand.fehlendeQuellen) || []).length ? liste : undefined;
 }
 /** Pourquoi quelque chose n'est pas lu : l'écran que ce profil n'a pas. */
@@ -116,7 +118,7 @@ export function lnStatus(ln, e, k, jetzt) {
   const rec = k.lnRecMitInhalt(ln[key]) || (deckt && deckt.rec) || null;
   if (!rec && k.lnGrund(e, { datum: dd, jetzt })) return null;
   const status = k.mapStatus(rec, !!e.ln);
-  return { status, motiv: status === "abgelehnt" ? txt(rec && rec.motiv) : "" };
+  return { status, motiv: status === "abgelehnt" ? txt(rec && rec.motiv) : "", ...(status === "abgelehnt" && txt(rec && rec.note) ? { note: txt(rec.note) } : {}) };
 }
 const OFFEN = new Set(["angefordert", "abgelehnt"]);
 /** Les Schichten dont cette personne porte le Nachweis (Sakra ou BÜP désigné). */

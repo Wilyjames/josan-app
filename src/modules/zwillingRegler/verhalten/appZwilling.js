@@ -14,10 +14,10 @@
 //               les heures sont celles de la Schicht au plan (une Schicht ne compte qu'une fois).
 //   · finanzen et cockpit réutilisent wirtschaftBefund (geldZwilling.js) et kettenBefund (leitungZwilling.js).
 // ============================================================
-import { tauschImpakt } from "../etape5/impakt.js";
+import { tauschImpakt } from "../etape5/impakt.js"; import { nichtLesbar } from "../../../lib/nichtLesbar1223.js";
 import { funktionsSchluessel } from "../../../lib/funktionen.js";
 import { zusatzZusammenfassen, weekEinsaetze } from "../../../lib/woche.js";
-import { gleicherName } from "../../../lib/format.js";
+import { gleicherName } from "../../../lib/format.js"; import { anzeigeTag } from "../../../lib/dates.js";
 import { berlinTag, berlinUhr, antragWartetAufEntscheidung, antragEntscheider, kannBearbeiten } from "../../antraege/logic.js";
 import { DROLE_LABEL } from "../../../lib/roles.js"; import { hfAbdeckungAn } from "../../../lib/hotfixAbdeckung1214.js"; import { abdeckungBefund1214 } from "./abdeckungBefund1214.js";
 
@@ -36,6 +36,7 @@ export const QUELLE_WORT = Object.freeze({ weeks: "Plan", maDokumente: "Nachweis
 
 /** `abdeckung` = abdeckung4Wochen(bedarfsprognose(...)) ; `oeffnen(w)` ouvre la semaine dans le plan (facultatif). */
 export function abdeckungBefund({ abdeckung = null, oeffnen = null } = {}) { if (hfAbdeckungAn()) return abdeckungBefund1214({ abdeckung, oeffnen }, { QUELLE_WORT, ORDNUNG });   // hotfix:abdeckung_1214
+  const ohneZahl = nichtLesbar(abdeckung); if (ohneZahl) { const t = `Abdeckung der nächsten Wochen: ${ohneZahl.kurz}`; return { titel: t, ruhig: true, ruhigText: t, ruhigSub: ohneZahl.satz, zahlen: [], zeilen: [] }; }   // R8/R13 (23.12.2026)
   if (!abdeckung || abdeckung.stand === "nicht_gemessen" || !Array.isArray(abdeckung.wochen)) {
     return { titel: "Abdeckung der nächsten Wochen: nicht gemessen", ruhig: true, ruhigText: "Abdeckung der nächsten Wochen: nicht gemessen", ruhigSub: "Der Plan der kommenden Wochen ist nicht gelesen — nichts wird angenommen.", zahlen: [], zeilen: [] };
   }
@@ -197,7 +198,7 @@ export function antrBefund({ antraege = [], weeks = [], mitarbeiter = [], funkti
         try { u = pruefe(ziel.id, funktion, s.datum); } catch { u = null; }
         if (!u) warum.push("Nachweise: nicht gemessen.");
         else if (u.planbar === false) {
-          const g = (u.gruende || []).map((x) => `${x.typName || "Nachweis"} ${x.fehlt ? "fehlt" : x.ablaufAm ? `abgelaufen ${kurz(x.ablaufAm)}` : "nicht geprüft"}`);
+          const g = (u.gruende || []).map((x) => `${x.typName || "Nachweis"} ${x.fehlt ? "fehlt" : x.ablaufAm ? `abgelaufen ${anzeigeTag(String(x.ablaufAm).slice(0, 10))}` : "nicht geprüft"}`);
           setze("rot", `Nachweis am ${kurz(s.datum)}: ${g[0] || "gesperrt"}`); warum.push(`Nachweise am Tag der Schicht: ${g.join(", ") || "gesperrt"}.`);
         } else warum.push("Nachweise am Tag der Schicht: gültig.");
       } else warum.push("Nachweise: nicht gemessen.");
@@ -308,13 +309,13 @@ export function verhindertBefund({ bilanz = null, einsaetze = [], recht = true }
   const verschwunden = bilanz.verschwunden && bilanz.verschwunden.gelesen ? bilanz.verschwunden.liste.length : null;
   const RANG = { ok: 0, orange: 1, info: 2 };
   zeilen.sort((x, y) => (RANG[x.ton] - RANG[y.ton]) || (y._h - x._h));
-  const zr = `${kurz(bilanz.zeitraum.von)}–${kurz(bilanz.zeitraum.bis)}`;
+  const zr = bilanz.zeitraum.von === bilanz.zeitraum.bis ? kurz(bilanz.zeitraum.bis) : `${kurz(bilanz.zeitraum.von)}–${kurz(bilanz.zeitraum.bis)}`;
   return {
     titel: verhindert ? `${fmtH(stunden)} Stunden verhindert — ${plural(verhindert, "Fall", "Fälle")} vor der Schicht gelöst` : "Diese Woche noch nichts vor seiner Schicht gelöst",
     sub: `${zr}: Verhindert heißt: ein Fall der Warteschlange stand auf der Momentaufnahme, wurde mit einer Geste im Verlauf geschlossen, und zwar vor Beginn seiner Schicht. Die Stunden sind die der Schicht im Plan.${verschwunden ? ` ${plural(verschwunden, "Fall ist", "Fälle sind")} ohne Geste verschwunden — Ursache nicht gemessen, nicht gezählt.` : ""}`,
     ruhig: !zeilen.length,
     ruhigText: "Diese Woche wurde noch nichts vor seiner Schicht gelöst",
-    ruhigSub: `Woche ${zr}.${verschwunden ? ` ${plural(verschwunden, "Fall", "Fälle")} ohne Geste verschwunden — Ursache nicht gemessen.` : ""}`,
+    ruhigSub: `Momentaufnahme: ${zr}${verschwunden ? ` ${plural(verschwunden, "Fall", "Fälle")} ohne Geste verschwunden — Ursache nicht gemessen.` : ""}`,
     zahlen: [
       { n: `${fmtH(stunden)} Std.`, text: "verhindert", ton: stunden ? "ok" : "info" },
       { n: verhindert, text: "vor Beginn", ton: verhindert ? "ok" : "info" },

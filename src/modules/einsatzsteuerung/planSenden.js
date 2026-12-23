@@ -354,7 +354,7 @@ export function weltFuerMa(data, name, waState, heute, maId = sitzungsMaId()) { 
  *  (l'horloge des Bestätigungen, 07.10) — l'envoi in-app ET le lien wa.me
  *  la posent tous deux, une seule autorité.
  */
-export function planSendenLage({ week, waState, stammdaten, eins = null, heute = null, statusMap = null, ausser = null, entfernt = null }) {   // CONF2-3 : `entfernt` = les cloches « Aus Schicht entfernt » (entferntGlockenLesen), lues sous EIN seulement
+export function planSendenLage({ week, waState, stammdaten, eins = null, heute = null, statusMap = null, ausser = null, entfernt = null, zurueck = null }) {   // CONF2-3 : `entfernt` = les cloches « Aus Schicht entfernt » (entferntGlockenLesen), lues sous EIN seulement
   //  D5 (train 39) — sous l'interrupteur mae:client : le lot ma-erreichbarkeit (tours 2–8 : `ausser`,
   //  une personne par maId, « reçu » par nom de cellule, orphelines). AUS : le calcul du 38, à l'identique.
   const maeAn = maeClientAn();
@@ -401,7 +401,7 @@ export function planSendenLage({ week, waState, stammdaten, eins = null, heute =
     const k = namensSchluessel(x);
     const kopieRegime = hatKopieInWoche(week, k);
     return ((week && week.blocks) || []).some((b, bi) => b && Array.isArray(b.days) && b.days.some((D, d) => {
-      const jetzt = personInhalt(b, d, k);
+      const jetzt = personInhalt(b, d, k); if (zurueck && D && zurueck.has(`${k}|${D.sid}`)) return false;   // A1 23.12 : retenue à cet envoi, elle n'en fait pas un destinataire
       if (kopieRegime) {
         const kopie = kopieVon(D, k);
         if (!jetzt) return !!kopie;   //  case quittée depuis l'envoi
@@ -449,7 +449,7 @@ export function nichtGesendeteSchichten({ week, waState, stammdaten, ausser = nu
     const b = (week.blocks || [])[e.block];
     const D = b && Array.isArray(b.days) ? b.days[e.tag] : null;
     const neuRegel = planAmAn(); const am = neuRegel ? (D ? planAm(D.stand) : null) : D && D.stand && D.stand.am;   // HF5 : sous plan:nicht_gesendet_plan_am, le tampon d'un MA ne compte pas (planAm, comme la Lage)
-    const kk = neuRegel && gesendet ? namensSchluessel(e.name) : ""; const kopieRegime = !!kk && hatKopieInWoche(week, kk); const jetzt = kopieRegime ? personInhalt(b, e.tag, kk) : null; const kopie = kopieRegime ? kopieVon(D, kk) : null; const grund = !gesendet ? "neu" : kopieRegime ? (jetzt && (!kopie || !inhaltGleich(kopie.i, jetzt)) ? "geaendert" : null) : (am && (neuRegel ? amVergleich(am, gesendet) > 0 : am > gesendet)) ? "geaendert" : null;   // HF6 (17.11) : dès que la personne a une copie envoyée, la marque se juge comme le bouton (planSendenLage, veraltet) — sur SA copie, plus sur le tampon du jour, que la ligne d'un collègue ou le matériel font bouger : « Plan senden » ne renvoyait pas à ces personnes et leur marque restait. Banc : src/__tests__/hf6/hf6-nicht-gesendet-nach-plan-senden.test.js
+    const kk = neuRegel && gesendet ? namensSchluessel(e.name) : ""; const kopieRegime = !!kk && hatKopieInWoche(week, kk); const jetzt = kopieRegime ? personInhalt(b, e.tag, kk) : null; const kopie = kopieRegime ? kopieVon(D, kk) : null; const grund = !gesendet ? "neu" : kopieRegime ? (jetzt && (!kopie || !inhaltGleich(kopie.i, jetzt)) ? "geaendert" : null) : (am && (neuRegel ? amVergleich(am, gesendet) > 0 : am > gesendet)) ? (uebergangBestaetigt({ week, bi: e.block, d: e.tag, pi: null, k: namensSchluessel(e.name), status: null }) ? null : "geaendert") : null;   /* A1 23.12 : sans copie envoyée, la marque suit la règle de la Lage — une confirmation encore valable ne se marque pas « nicht gesendet » */   // HF6 (17.11) : dès que la personne a une copie envoyée, la marque se juge comme le bouton (planSendenLage, veraltet) — sur SA copie, plus sur le tampon du jour, que la ligne d'un collègue ou le matériel font bouger : « Plan senden » ne renvoyait pas à ces personnes et leur marque restait. Banc : src/__tests__/hf6/hf6-nicht-gesendet-nach-plan-senden.test.js
     if (grund) out.set(`${week.tag}_${e.block}_${e.tag}_${e.pi}`, grund);
   });
   return out;
@@ -872,16 +872,24 @@ export async function planAnAlleSenden({ week, wi, hinweise, stammdaten, wochen,
   const maeAn = maeClientAn();   //  D5 (39) : le lot sous mae:client ; AUS = l'envoi du 38
   const abwesend = await abwesenheitsLeser({ antraege, freigaben, monday: week && week.monday, ...(maeAn ? { freigabenStand, freigabenLesen } : {}) });
   const abgelehnt = await abgelehntLeser({ week, statusMap }); const entfernt = await entferntGlockenLesen();   // CONF2-3 : AUS → null, rien n'est lu
-  const nachweis = await nachweisSperre({ week, eins: eins || planSendenEinsaetze(week), abTag: heuteIso(), stammdaten, bestaetigen, toast, akteur: akteurDerSitzung });   // Z1 N3 (13.12, business:nachweis_abgelaufen_sperre_1213, AUS : rien lu, personne bloqué) : une Schicht après l'échéance d'un Nachweis ne part pas sans motif de la GF (nachweisSperre1213.js)
+  //  A1 23.12.2026 — LA QUESTION NE PORTE QUE SUR CE QUI PART. Elle jugeait toute la semaine : pour envoyer à deux
+  //  personnes, la GF devait justifier neuf Schichten d'autres personnes, déjà envoyées. Les destinataires se
+  //  calculent donc d'abord, par la même Lage que l'envoi ; les jours passés tombent dans nachweisSperre (`abTag`).
+  const ohneAusser = (eins || planSendenEinsaetze(week)).filter((e) => !abwesend(maeAn ? zellSicht(e) : e) && !abgelehnt(e));
+  const vorab = maeAn ? personenKanon(ohneAusser, stammdaten) : { eins: ohneAusser, namenVon: (n) => [n] };
+  const empfaengerVorab = new Set((nurNeue ? planSendenLage({ week, waState, stammdaten, eins: vorab.eins, entfernt }).zuSenden : planEmpfaenger(vorab.eins))
+    .flatMap((n) => [n, ...vorab.namenVon(n)]).map(namensSchluessel));
+  const nachweis = await nachweisSperre({ week, eins: ohneAusser.filter((e) => e && empfaengerVorab.has(namensSchluessel(e.name))), abTag: heuteIso(), stammdaten, bestaetigen, toast, akteur: akteurDerSitzung });   // Z1 N3 (13.12, business:nachweis_abgelaufen_sperre_1213, AUS : rien lu, personne bloqué) : une Schicht après l'échéance d'un Nachweis ne part pas sans motif de la GF (nachweisSperre1213.js)
+  const zurueck = zurueckGehalten(week, nachweis);
   const { eins: einsaetze, namenVon } = maeAn ? personenKanon(   //  Tour 3 (R2) : un message par personne (maId)
     (eins || planSendenEinsaetze(week)).filter((e) => !abwesend(zellSicht(e)) && !abgelehnt(e) && !nachweis.gesperrt(e)), stammdaten)
     : { eins: (eins || planSendenEinsaetze(week)).filter((e) => !abwesend(e) && !abgelehnt(e) && !nachweis.gesperrt(e)), namenVon: (n) => [n] };
   const names = nurNeue
-    ? planSendenLage({ week, waState, stammdaten, eins: einsaetze, entfernt }).zuSenden
+    ? planSendenLage({ week, waState, stammdaten, eins: einsaetze, entfernt, zurueck }).zuSenden
     : planEmpfaenger(einsaetze);
   if (!names.length) { const roh = eins || planSendenEinsaetze(week); const stumm = nurNeue ? planSendenLage({ week, waState, stammdaten, eins: roh, entfernt }).zuSenden : planEmpfaenger(roh); if (!stumm.length && maeAn) toast(tt("Niemand angesprochen"), "warn"); else if (stumm.length) toast(`${tt("Kein Plan gesendet")}: ${ohnePlanGrund(stumm, nachweis)}`, "info"); return false; }   //  11.11 (audit F2) : le bouton comptait ces hommes et restait muet   //  D5 (39) · tour 4 (P3), sous mae:client : jamais un clic muet
-  if (!await bestaetigen({ titel: tt("Einsatzplan an alle Eingeplanten senden?"), gefahr: false,
-    text: `${names.length} ${tt("eingeplante Mitarbeiter erhalten eine App-Mitteilung.")}`,
+  if (!await bestaetigen({ titel: nurNeue ? tt("Nicht gesendete Schichten senden?") : tt("Einsatzplan an alle Eingeplanten senden?"), gefahr: false,
+    text: `${names.length} ${names.length === 1 ? tt("eingeplante Person erhält eine App-Mitteilung.") : tt("eingeplante Mitarbeiter erhalten eine App-Mitteilung.")}`,
     details: names.join(", "), okLabel: tt("Senden") })) return false;
   const now = new Date().toISOString(); const add = []; const ohneStamm = [];
   const ficheName = new Map();   //  Tour 2 (M3) : nom de cellule → nom de fiche, quand ils divergent
@@ -923,7 +931,7 @@ export async function planAnAlleSenden({ week, wi, hinweise, stammdaten, wochen,
   }
   //  La copie suit l'heure d'envoi : un échec ne défait pas l'envoi (la Mitteilung
   //  est partie) ; il se DIT, et l'homme reste « veraltet » jusqu'au prochain envoi.
-  try { await kopieSchreiben(week.tag, add.map((a) => a.name), now); entferntGlockenZurueckziehen({ week, entfernt, empfaenger: add }); }   // CONF2-3 : l'envoi réussi retire la cloche « NICHT mehr eingeplant » de la case où il est de nouveau (tâche de fond)
+  try { await kopieSchreiben(week.tag, add.map((a) => a.name), now, zurueck); entferntGlockenZurueckziehen({ week, entfernt, empfaenger: add }); }   // CONF2-3 : l'envoi réussi retire la cloche « NICHT mehr eingeplant » de la case où il est de nouveau (tâche de fond)
   catch (e) { console.warn("[plan] kopie", e); toast(`${tt("Plan gesendet, aber die Sendekopie wurde nicht gespeichert")}: ${(e && e.message) || e}`, "err"); }
   //  Le toast dit l'envoi dès que les Mitteilungen sont ÉCRITES (W1-f, 30.10) :
   //  les cloches suivent, et leur attente réseau ne retient plus l'écran.
@@ -996,10 +1004,10 @@ export async function abgelehntLeser({ week, statusMap = undefined, lesen = null
 /** 07.11.2026 · hotfix Plan senden : la copie s'écrit DANS la file de la
  *  semaine, sur la semaine relue du serveur (`ausServer`) — jamais sur
  *  l'écran, qui peut être en retard. */
-export async function kopieInWocheSchreiben(tag, namen, am) {
+export async function kopieInWocheSchreiben(tag, namen, am, ohne = null) {
   const { planungRepository } = await import("../../data/repositories/planung.js");
   const r = await planungRepository.writeWeekZusammengefuehrt(tag, null,
-    { kopie: true, ausServer: (server) => (server ? kopieStempeln(server, namen, am) : null) });
+    { kopie: true, ausServer: (server) => (server ? kopieStempeln(server, namen, am, ohne) : null) });
   //  Pas de semaine relue (semaine absente du magasin) : rien à copier.
   return r;
 }
@@ -1110,4 +1118,10 @@ export function ohnePlanGrund(namen, nachweis) {
   const zu = new Set(((nachweis && !nachweis.grund && nachweis.treffer) || []).map((t) => namensSchluessel(t.name)));
   const mit = namen.filter((n) => zu.has(namensSchluessel(n))), ohne = namen.filter((n) => !zu.has(namensSchluessel(n)));
   return [mit.length ? `${mit.join(", ")} — ${tt("Nachweis abgelaufen")}` : "", ohne.length ? `${ohne.join(", ")} — ${tt("Abwesenheit genehmigt oder Schicht abgelehnt")}` : ""].filter(Boolean).join(" · ");
+}
+/** A1 (23.12.2026) : les Schichten que cet envoi RETIENT (Nachweis échu, sans motif de la direction), « clé de la personne|sid ».
+ *  Sans elles, la copie envoyée se posait aussi sur la Schicht retenue : comptée « gesendet », visible au téléphone. null = rien de retenu. */
+export function zurueckGehalten(week, nachweis) {
+  if (!nachweis || nachweis.grund || !(nachweis.treffer || []).length) return null;
+  return new Set(nachweis.treffer.map(({ e }) => `${namensSchluessel(e.name)}|${(((week.blocks || [])[e.block] || {}).days || [])[e.tag]?.sid}`));
 }

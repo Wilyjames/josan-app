@@ -41,7 +41,7 @@ import { DEMO_KEY, AUFTRAG_KEY } from "./lib/tutorial/welt.js";
 // 03.09.2026, R23 — la regle des motifs de refus a quitte ce composant pour
 // `lib/sessionMeldungen.js` : elle etait injouable ici (aucun DOM montable).
 import { anmeldeFehlerText } from "./lib/sessionMeldungen.js"; import { neuesPasswortFehlerText, neuesPasswortPruefen } from "./modules/rechte/neuesPasswort.js";   // M1.ba-08 11.11 : Audit K4 31 #6/#14
-import { zuruecksetzenFehlerText } from "./modules/rechte/zuruecksetzen.js";   // M1.ba-08 11.11 : « Passwort vergessen? »
+import { zuruecksetzenFehlerText, ZURUECKSETZEN_ANGEFORDERT } from "./modules/rechte/zuruecksetzen.js";   // M1.ba-08 11.11 : « Passwort vergessen? »
 // 14.10.2026 — LA MÉMOIRE DES REFUS DE DROIT SUIT LE COMPTE (voir plus bas,
 // « L'APPAREIL PARTAGÉ »). Module sans aucun import, comme ses sœurs : cet
 // écran l'emporte pour rien au démarrage.
@@ -740,7 +740,7 @@ export default function AuthGate() {
     antwortDa = true;
     clearTimeout(anmeldeUhr.current); anmeldeUhr.current = null;
     setBusy(false);
-    if (anmeldeFehler) setErr(anmeldeFehlerText({ status: anmeldeFehler.status, name: anmeldeFehler.name, code: anmeldeFehler.code, message: anmeldeFehler.message }));
+    if (anmeldeFehler) setErr(anmeldeFehlerText({ status: anmeldeFehler.status, name: anmeldeFehler.name, code: anmeldeFehler.code, message: anmeldeFehler.message })); else setPw("");   // Z5 23.12 : le mot de passe ne reste pas derrière la porte — après 25 min sans geste (ou « Abmelden »), un seul appui rouvrait la session
   };
   // ============================================================
   //  03.09.2026 — R23 REJOUÉ PAR LA PORTE : « un "Abmelden" qui échoue
@@ -961,7 +961,7 @@ export default function AuthGate() {
     const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), { redirectTo: window.location.origin });
     setBusy(false);
     if (error) setErr(zuruecksetzenFehlerText(error));   // M1.ba-08 11.11 : aucun mot de passe saisi — jamais « E-Mail oder Passwort falsch »
-    else setInfo(tt("Falls ein Konto existiert, wurde eine E-Mail zum Zurücksetzen gesendet."));
+    else setInfo(tt(ZURUECKSETZEN_ANGEFORDERT));
   };
   const setNewPassword = async (e) => {
     e.preventDefault();

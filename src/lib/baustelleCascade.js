@@ -1296,7 +1296,7 @@ export async function baustelleSidecarsLoeschen(plan, optionen = {}, sperre = nu
       throw e;
     }
   }
-  let journalGefuehrt = !trocken;
+  if (an("tabellen") && !wiederaufnahme) await kaskadeTabellenProbe(plan); let journalGefuehrt = !trocken;   // 23.12 : le serveur dit OUI avant le premier chat déplacé, avant le premier fichier effacé
   if (!wiederaufnahme && !trocken) { kaskadeLaeuftHier(kaskade, true); sperre.id = kaskade; }   // R3.4 : la reprise ne rejoue pas le geste en cours
   // HOTFIX 06.11.2026 (point 2) — L'INTENTION GARDE L'EMPREINTE DE SON PLAN
   //  (`planAbdruck`, un champ AJOUTÉ) : la reprise explicite refuse un plan
@@ -2023,7 +2023,7 @@ export async function baustelleSidecarsLoeschen(plan, optionen = {}, sperre = nu
   //  serrure. `ohneLohnTeil` ferme cette porte pour de bon, quel que
   //  soit ce que l'appelant a lu.
   // ============================================================
-  await schreibe("app:stammdaten", ohneLohnTeil({ ...(stammdaten || {}), baustellenAdr }));
+  if (planNamen(plan).length || plan.alles) await schreibe("app:stammdaten", ohneLohnTeil({ ...(stammdaten || {}), baustellenAdr }));   // 23.12 : une LIGNE seule ne touche à aucune adresse — la réécrire quand même faisait refuser tout le lot à l'Einsatzleitung (403)
 
   // Stellungnahmen sont des dossiers de chantier. Leurs evenements de note
   // associes sont retires avec le dossier afin d'eviter une reference fantome.
@@ -2238,7 +2238,7 @@ export async function baustelleSidecarsLoeschen(plan, optionen = {}, sperre = nu
         const zu = data && typeof data === "object" && Array.isArray(data.gesperrt) ? data.gesperrt.map(clean).filter(Boolean) : [];
         if (zu.length) throw new Error(`Lohnmonat abgeschlossen (${zu.join(", ")}): «${nom}» (Probelauf des Servers)`);
       }
-      const { data: laufId, error: laufFehler } = await supabase.rpc("baustellen_loeschlauf_oeffnen", {
+      const { data: laufId, error: laufFehler } = !noms.length ? { data: "nur Zeile", error: null } : await supabase.rpc("baustellen_loeschlauf_oeffnen", {   // 23.12 : une LIGNE seule (sans nom) n'efface rien dans les tables — demander le passage la faisait refuser à l'Einsatzleitung, après les chats et les fichiers
         p_wer: wer || "Kaskade", p_grund: grund || null, p_kaskade_key: kaskade, p_drole: drole || null,
       });
       if (laufFehler || !laufId) throw laufFehler || new Error("kein Loeschlauf");
@@ -2292,7 +2292,7 @@ export async function baustelleSidecarsLoeschen(plan, optionen = {}, sperre = nu
         // constructeur Supabase ne JETTE pas pour un refus : il rend
         // `{ error }`, que ce `try` ne pouvait pas voir. Le passage de
         // suppression restait donc ouvert sans que rien ne le dise.
-        const { error: se } = (await supabase.rpc("baustellen_loeschlauf_schliessen", {
+        const { error: se } = !noms.length ? {} : (await supabase.rpc("baustellen_loeschlauf_schliessen", {
           p_lauf_id: laufId, p_kaesten: noms.length, p_vollstaendig: true, p_unvollstaendig: [],
         })) || {};
         if (se) console.warn("[cascade] loeschlauf_schliessen", se);
@@ -3187,3 +3187,27 @@ import { readFromKarte } from "../data/backendFlag.js";   // L-REFUS-6 · W4 : i
 // `drole` déclaré, sinon verlaufAkteur().drole — kaskadeRolle, l.130), comme les autres portes. Avant :
 // hatRecht(name) sans profil = profil AKTUELL de lib/rechte.js, que rien ne pose → refus pour TOUS sous EIN.
 // Aucun profil connu : pas de droit (l'adresse reste, comme sans le droit). Sous AUS : inchangé, mot pour mot.
+
+// ============================================================
+//  23.12 — LE SERVEUR DIT OUI AVANT QUE QUOI QUE CE SOIT BOUGE. `chat`, `dateien` et `dateiindex` passent avant
+//  la branche `tabellen` : quand le serveur refusait là (droit, deux Baustellen du même nom, réseau coupé), la
+//  Baustelle restait, mais ses pièces étaient effacées et les chats décalés. La passe à blanc de la branche
+//  `tabellen` (`p_trocken: true`, elle n'écrit rien) part donc aussi ICI, avant l'intention. L'ordre des branches
+//  ne change pas ; si le réseau tombe ENTRE les deux, l'arrêt « 1 bis » garde la main, comme avant.
+// ============================================================
+async function kaskadeTabellenProbe(plan) {
+  if (DEMO || istGlobalDemo()) return;
+  const { supabase } = await import("../supabase.js").catch(() => ({}));
+  if (!supabase) return;
+  for (const nom of new Set([...(plan.baustellen || []), plan.baustelle].map(clean).filter(Boolean))) {
+    let error = null, data = null;
+    try { ({ data = null, error = null } = (await supabase.rpc("baustelle_tabellen_loeschen", { p_baustelle: nom, p_lauf_id: null, p_trocken: true })) || {}); }
+    catch (e) { error = e || new Error("Netzabbruch"); }
+    const zu = data && Array.isArray(data.gesperrt) ? data.gesperrt.map(clean).filter(Boolean) : [];
+    if (!error && !zu.length) continue;
+    const ursache = zu.length ? `Lohnmonat abgeschlossen (${zu.join(", ")})` : clean(error.message) || "unbekannt";
+    const e = new Error(`${KASKADE_TABELLEN_ABGEBROCHEN} (${ursache}: «${nom}»). Es wurde nichts gelöscht.`);
+    e.verweigert = true; e.ursache = error;
+    throw e;
+  }
+}

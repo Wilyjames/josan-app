@@ -88,8 +88,8 @@ describe("④ die übrigen Kacheln der App mit eindeutigem Ziel", () => {
   const APP = lies("legacy/App.jsx");
   it("Cockpit : die Wochenkacheln öffnen den Wochenplan", () => {
     for (const l of ["Einsätze heute", "Schichten Woche", "Netto-h Woche", "Unbestätigt", "Kritisch"]) {
-      // LOT C 11.11 (P061-3) : les deux tuiles de semaine disent leur base — « … (zählend) », libellé composé.
-      const i = ["Schichten Woche", "Netto-h Woche"].includes(l) ? APP.indexOf("<Kpi l={`${tt(\"" + l + "\")} (${tt(\"zählend\")})`} v={") : APP.indexOf(`<Kpi l="${l}" v={`);
+      // LOT C 11.11 (P061-3) : les deux tuiles de semaine disent leur base ; 23.12 (A1) : « … bestätigt · … geplant ».
+      const i = ["Schichten Woche", "Netto-h Woche"].includes(l) ? APP.indexOf("<Kpi l={`${tt(\"" + l + "\")} ${tt(\"bestätigt\")} · ") : APP.indexOf(`<Kpi l="${l}" v={`);
       expect(i, l).toBeGreaterThan(0);
       expect(APP.slice(i, APP.indexOf("/>", i)), l).toMatch(/onOpen=\{week\?\(\)=>goto\("plan",twi\):undefined\}/);
     }

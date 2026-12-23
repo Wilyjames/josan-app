@@ -169,7 +169,7 @@ export default function MaAnschlaege({ me, istSakra = false, toast, quittiert = 
                         ne défait pas plus la signature d'un autre qu'on ne la
                         pose. */}
                     {quittiert && (
-                      <button className="linkbtn" title={tt("Lesebestätigung zurücknehmen")}
+                      <button aria-label={tt("Lesebestätigung zurücknehmen")} className="linkbtn" title={tt("Lesebestätigung zurücknehmen")}
                         onClick={() => zurueckziehen(a)}>↩</button>
                     )}
                   </>

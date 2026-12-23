@@ -28,6 +28,10 @@ describe("Material — l'endroit où il est, l'endroit où il manque", () => {
     const fehlt = finde(m({ bewegungen: [bw("b", "a1", "ausgabe", 8, { baustelle: "BS Süd" })] }, { bedarf: [b("a1", 5)] }), "bedarf:bs1|a1");
     expect(fehlt).toMatchObject({ stufe: "bedarf", zustand: "blockiert" }); expect(fehlt.grund).toBe("Es fehlen 3 Stück: 5 gebraucht, 0 auf der Baustelle, 2 frei im Lager. Auf BS Süd sind 8 Stück mehr, als der Wochenplan dort braucht.");
   });
+  it("Mindestbestand : c'est le disponible qui compte, comme dans le module Material, pas tout ce que la maison possède", () => {
+    expect(finde(m({ bewegungen: [bw("b", "a1", "ausgabe", 8)] }), "artikel:a1")).toMatchObject({ stufe: "beschaffen", zustand: "offen", grund: "Nur 2 Stück frei im Lager, mindestens 3 sollen es sein." });
+    expect(m({ bewegungen: [bw("b", "a1", "ausgabe", 7)] }).objekte.some((o) => o.id === "artikel:a1" && (o.stufe === "beschaffen" || o.zustand === "offen"))).toBe(false);
+  });
   it("deux Baustellen ne se partagent pas deux fois le même Lager : la première date est servie", () => {
     const r = m({}, { bedarf: [b("a1", 7, { baustelle: "bs2", datum: "2026-12-24" }), b("a1", 6)] });
     expect(finde(r, "bedarf:bs1|a1").stufe).toBe("lager"); expect(finde(r, "bedarf:bs2|a1").grund).toMatch(/^Es fehlen 3 Stück/);
@@ -50,7 +54,8 @@ describe("Material — l'endroit où il est, l'endroit où il manque", () => {
     // L'hôte ne donne que le JOUR : le septième jour même, l'app bascule à l'heure de la sortie, le modèle le lendemain (jamais trop tôt).
     for (const ts of ["2026-12-01T08:00:00Z", "2026-12-14T08:00:00Z", "2026-12-15T13:00:00Z", "2026-12-16T08:00:00Z"]) {
       const bews = [bw("b", "a1", "ausgabe", 2, { ts, empfangBestaetigt: true })], o = finde(m({ bewegungen: bews }), "draussen:a1:bs nord");
-      expect(!!o, ts).toBe(offeneRueckgaben(inv, bews, [], JETZT)[0].zuLangeDraussen);
+      // 23.12 (D16) : tout ce qui est dehors se voit ; seul ce qui dépasse la frontière du radar attend un geste
+      expect(o, ts).toBeTruthy(); expect(o.zustand === "offen", ts).toBe(offeneRueckgaben(inv, bews, [], JETZT)[0].zuLangeDraussen);
     }
     expect(finde(m({ bewegungen: [bw("b", "a1", "ausgabe", 2, { ts: "2026-12-01T08:00:00Z" })] }), "draussen:a1:bs nord").gesten.map((g) => g.name)).toEqual(["Rückgabe buchen", "Auf andere Baustelle umbuchen", "Verlust oder Schaden buchen"]);
   });

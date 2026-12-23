@@ -50,7 +50,7 @@ try {
   if (nur.includes('freigabe')) for (let i = 0; i < mal; i++) await B.tu(() => AW.erfassen({ neu: ferien(20 + i), schreibe: direkt }))
   const s = await bank.sitzung({ drole: 'chefin', breite, planspiel: false }), p = s.page
   await s.ctx.addInitScript(() => {
-    if (/direkt(\.html)?$/.test(location.pathname)) { window.__st = []; addEventListener('message', (e) => { const d = e.data; if (d && d.von === 'josan-app' && d.art === 'stand') window.__st.push({ t: Date.now(), gelesen: d.gelesen, welle: d.welle || null, ng: d.nichtGelesen, d1: d.d1, d2: d.d2, d3: d.d3 }) }) }
+    { /* chaque cadre : à ce moment son adresse est encore « blank », et seule la page reçoit ces messages */ window.__st = []; addEventListener('message', (e) => { const d = e.data; if (d && d.von === 'josan-app' && d.art === 'stand') window.__st.push({ t: Date.now(), gelesen: d.gelesen, welle: d.welle || null, ng: d.nichtGelesen, d1: d.d1, d2: d.d2, d3: d.d3 }) }) }
     if (window === window.top) { window.__lt = []; try { new PerformanceObserver((l) => { for (const e of l.getEntries()) window.__lt.push([Math.round(e.startTime), Math.round(e.duration)]) }).observe({ entryTypes: ['longtask'] }) } catch { /* ohne */ }
       window.__gz = []; addEventListener('message', (e) => { const d = e.data; if (d && d.von === 'josan-planspiel') window.__gz.push({ t: Date.now(), art: d.art, gelesen: d.gelesen, ms: d.ms, grund: d.grund }) }) }
   })

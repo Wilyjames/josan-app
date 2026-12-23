@@ -20,12 +20,11 @@ import { klaerungRepository } from "../../../modules/ln/klaerung.js";
 import { lnManagementRepository } from "../../../modules/ln/managementRepository.js";
 import { rechnungRepository } from "../../../modules/ln/rechnungRepository.js";
 import { projekteRepository } from "../../../modules/projekte/repository.js";
+import { grundVon, wer } from "../wer.js";
 
 const txt = (v) => (v == null ? "" : String(v).trim());
 const liste = (v) => txt(v).split(",").map((x) => x.trim()).filter(Boolean);
 const zahl = (v) => { const n = Number(String(v == null ? "" : v).replace(",", ".")); return Number.isFinite(n) ? n : null; };
-const WER = "Zwilling";
-const GRUND = "Vorschlag des Zwillings";
 const RUECK = "Rückgängig (Zwilling)";
 const UNWIDERRUF = "Ohne Rückweg in der Porte: nur nach Ja";
 
@@ -45,63 +44,63 @@ const paar = (entwurf, ausfuehren, rueckgaengig) => ({ entwurf, ausfuehren, ruec
 const rolle = (c) => txt(c.rolle || c.drole) || null;
 
 const RECHNUNG_AUFHEBEN = drei((c) => ({ key: txt(c.key), baustelle: txt(c.baustelle), nr: txt(c.nr) }),
-  async (e) => { await rechnungRepository.aufheben({ key: e.key, akteur: WER, baustelle: e.baustelle, grund: GRUND, nr: e.nr }); return { key: e.key }; });
+  async (e, ctx) => { await rechnungRepository.aufheben({ key: e.key, akteur: wer(ctx), baustelle: e.baustelle, grund: grundVon(ctx), nr: e.nr }); return { key: e.key }; });
 
 export const LN_REPRISE = Object.freeze({
   // ---------- Klärung ----------
   "ln.ln.klaerung.klaerungFragen": drei((c) => ({ ref: txt(c.ref), baustelle: txt(c.baustelle), frage: txt(c.frage) }),
-    async (e) => { if (!e.frage) throw new Error("Frage fehlt"); const r = await klaerungRepository.fragen({ ref: e.ref, baustelle: e.baustelle, frage: e.frage }, WER); return { id: txt(r && r.id) }; }),
+    async (e, ctx) => { if (!e.frage) throw new Error("Frage fehlt"); const r = await klaerungRepository.fragen({ ref: e.ref, baustelle: e.baustelle, frage: e.frage }, wer(ctx)); return { id: txt(r && r.id) }; }),
   "ln.ln.klaerung.klaerungAbschliessen": drei((c) => ({ id: txt(c.id), entscheidung: txt(c.entscheidung) }),
-    async (e) => { await klaerungRepository.abschliessen(e.id, e.entscheidung, WER); return { id: e.id }; }),
+    async (e, ctx) => { await klaerungRepository.abschliessen(e.id, e.entscheidung, wer(ctx)); return { id: e.id }; }),
   // ---------- Postfach der Woche ----------
   "ln.ln.postfachWoche.postfachErwartungBestaetigen": paar((c) => ({ sid: txt(c.sid), datum: txt(c.datum) || null, baustelleKey: txt(c.baustelleKey) || null }),
-    async (e) => { await lnPostfachRepository.erwartungBestaetigen({ sid: e.sid, datum: e.datum, baustelleKey: e.baustelleKey, von: WER, grund: GRUND }); return { sid: e.sid }; },
-    async (e) => { await lnPostfachRepository.erwartungZuruecknehmen({ sid: e.sid, von: WER, grund: RUECK }); }),
+    async (e, ctx) => { await lnPostfachRepository.erwartungBestaetigen({ sid: e.sid, datum: e.datum, baustelleKey: e.baustelleKey, von: wer(ctx), grund: grundVon(ctx) }); return { sid: e.sid }; },
+    async (e, ctx) => { await lnPostfachRepository.erwartungZuruecknehmen({ sid: e.sid, von: wer(ctx), grund: RUECK }); }),
   "ln.ln.postfachWoche.postfachErwartungZuruecknehmen": drei((c) => ({ sid: txt(c.sid) }),
-    async (e) => { await lnPostfachRepository.erwartungZuruecknehmen({ sid: e.sid, von: WER, grund: GRUND }); return { sid: e.sid }; }),
+    async (e, ctx) => { await lnPostfachRepository.erwartungZuruecknehmen({ sid: e.sid, von: wer(ctx), grund: grundVon(ctx) }); return { sid: e.sid }; }),
   "ln.ln.postfachWoche.postfachAusnahmeSetzen": paar((c) => ({ sid: txt(c.sid) }),
-    async (e) => { await lnPostfachRepository.ausnahmeSetzen({ sid: e.sid, von: WER, grund: GRUND }); return { sid: e.sid }; },
-    async (e) => { await lnPostfachRepository.ausnahmeZuruecknehmen({ sid: e.sid, von: WER, grund: RUECK }); }),
+    async (e, ctx) => { await lnPostfachRepository.ausnahmeSetzen({ sid: e.sid, von: wer(ctx), grund: grundVon(ctx) }); return { sid: e.sid }; },
+    async (e, ctx) => { await lnPostfachRepository.ausnahmeZuruecknehmen({ sid: e.sid, von: wer(ctx), grund: RUECK }); }),
   "ln.ln.postfachWoche.postfachAusnahmeZuruecknehmen": paar((c) => ({ sid: txt(c.sid) }),
-    async (e) => { await lnPostfachRepository.ausnahmeZuruecknehmen({ sid: e.sid, von: WER, grund: GRUND }); return { sid: e.sid }; },
-    async (e) => { await lnPostfachRepository.ausnahmeSetzen({ sid: e.sid, von: WER, grund: RUECK }); }),
+    async (e, ctx) => { await lnPostfachRepository.ausnahmeZuruecknehmen({ sid: e.sid, von: wer(ctx), grund: grundVon(ctx) }); return { sid: e.sid }; },
+    async (e, ctx) => { await lnPostfachRepository.ausnahmeSetzen({ sid: e.sid, von: wer(ctx), grund: RUECK }); }),
   "ln.ln.postfachWoche.postfachPrioritaetSetzen": drei((c) => ({ aufgabeId: txt(c.aufgabeId), stufe: txt(c.stufe) }),
-    async (e) => { await lnPostfachRepository.prioritaetSetzen({ aufgabeId: e.aufgabeId, stufe: e.stufe, von: WER, grund: GRUND }); return { aufgabeId: e.aufgabeId }; }),
+    async (e, ctx) => { await lnPostfachRepository.prioritaetSetzen({ aufgabeId: e.aufgabeId, stufe: e.stufe, von: wer(ctx), grund: grundVon(ctx) }); return { aufgabeId: e.aufgabeId }; }),
   "ln.ln.postfachWoche.postfachKwSchliessen": paar((c) => ({ kw: txt(c.kw) }),
-    async (e) => { await lnPostfachRepository.kwSchliessen({ kw: e.kw, von: WER, grund: GRUND }); return { kw: e.kw }; },
-    async (e) => { await lnPostfachRepository.kwOeffnen({ kw: e.kw, von: WER, grund: RUECK }); }),
+    async (e, ctx) => { await lnPostfachRepository.kwSchliessen({ kw: e.kw, von: wer(ctx), grund: grundVon(ctx) }); return { kw: e.kw }; },
+    async (e, ctx) => { await lnPostfachRepository.kwOeffnen({ kw: e.kw, von: wer(ctx), grund: RUECK }); }),
   "ln.ln.postfachWoche.postfachKwOeffnen": drei((c) => ({ kw: txt(c.kw) }),
-    async (e) => { await lnPostfachRepository.kwOeffnen({ kw: e.kw, von: WER, grund: GRUND }); return { kw: e.kw }; }),
+    async (e, ctx) => { await lnPostfachRepository.kwOeffnen({ kw: e.kw, von: wer(ctx), grund: grundVon(ctx) }); return { kw: e.kw }; }),
   // ---------- Anfordern, Mahnen, Unterschrift ----------
   "ln.ln.anfordern.lnAnfordern": drei((c) => ({ key: txt(c.key), tag: txt(c.tag), bi: txt(c.bi), titel: txt(c.titel), anr: txt(c.anr), von: txt(c.von), bis: txt(c.bis), empfaenger: txt(c.empfaenger) }),
-    async (e) => { await lnAnfrageRepository.anfordern({ key: e.key, tag: e.tag, bi: Number(e.bi), titel: e.titel, anr: e.anr, von: e.von, bis: e.bis, empfaenger: liste(e.empfaenger), wer: WER }); return { key: e.key }; }),
+    async (e, ctx) => { await lnAnfrageRepository.anfordern({ key: e.key, tag: e.tag, bi: Number(e.bi), titel: e.titel, anr: e.anr, von: e.von, bis: e.bis, empfaenger: liste(e.empfaenger), wer: wer(ctx) }); return { key: e.key }; }),
   "ln.ln.anfordern.anfrageErledigen": drei((c) => ({ key: txt(c.key) }), async (e) => { await lnAnfrageRepository.erledigen({ key: e.key, grund: "erledigt" }); return { key: e.key }; }),
   "ln.ln.mahnen.sakraAnschreiben": nur(G.OBJEKT, 2),
   "ln.ln.unterschrift.zurUnterschriftMelden": nur(G.VORLAGE),
   "ln.ln.unterschrift.unterschriftAnfordern": nur(G.OBJEKT, 2),
   // ---------- Dossier-Phase ----------
   "ln.ln.dossierPhase.phaseSetzen": paar((c) => ({ key: txt(c.key), phase: txt(c.phase), rolle: rolle(c) }),
-    async (e) => { await lnDossierRepository.phaseSetzen({ key: e.key, phase: e.phase, akteur: WER, rolle: e.rolle }); return { key: e.key }; },
-    async (e) => { await lnDossierRepository.phaseZuruecknehmen({ key: e.key, akteur: WER, rolle: e.rolle, grund: RUECK }); }),
+    async (e, ctx) => { await lnDossierRepository.phaseSetzen({ key: e.key, phase: e.phase, akteur: wer(ctx), rolle: e.rolle }); return { key: e.key }; },
+    async (e, ctx) => { await lnDossierRepository.phaseZuruecknehmen({ key: e.key, akteur: wer(ctx), rolle: e.rolle, grund: RUECK }); }),
   "ln.ln.dossierPhase.phaseZuruecknehmen": drei((c) => ({ key: txt(c.key), rolle: rolle(c) }),
-    async (e) => { await lnDossierRepository.phaseZuruecknehmen({ key: e.key, akteur: WER, rolle: e.rolle, grund: GRUND }); return { key: e.key }; }),
+    async (e, ctx) => { await lnDossierRepository.phaseZuruecknehmen({ key: e.key, akteur: wer(ctx), rolle: e.rolle, grund: grundVon(ctx) }); return { key: e.key }; }),
   // ---------- Erlös, Zahlung, Nachtrag ----------
   "ln.ln.erloes.erloesZuordnen": nur(G.OBJEKT, 2),
   "ln.ln.erloes.erloesEntfernen": drei((c) => ({ keys: txt(c.keys), baustelle: txt(c.baustelle), nr: txt(c.nr) }),
-    async (e) => { const keys = liste(e.keys); if (!keys.length) throw new Error("Keine Schichten"); await erloesSchichtRepository.entfernen({ keys, akteur: WER, baustelle: e.baustelle, grund: GRUND, nr: e.nr }); return { n: keys.length }; }),
+    async (e, ctx) => { const keys = liste(e.keys); if (!keys.length) throw new Error("Keine Schichten"); await erloesSchichtRepository.entfernen({ keys, akteur: wer(ctx), baustelle: e.baustelle, grund: grundVon(ctx), nr: e.nr }); return { n: keys.length }; }),
   "ln.ln.zahlungseingang.zahlungseingangSetzen": nur(G.KONTO),
   "ln.ln.nachtragAbrechnen.nachtragAbrechnen": drei((c) => ({ id: txt(c.id), rechnungNr: txt(c.rechnungNr) }),
-    async (e) => { if (!e.rechnungNr) throw new Error("Rechnungsnummer fehlt"); await projekteRepository.nachtragAbrechnen(e.id, e.rechnungNr, WER); return { id: e.id }; }),
+    async (e, ctx) => { if (!e.rechnungNr) throw new Error("Rechnungsnummer fehlt"); await projekteRepository.nachtragAbrechnen(e.id, e.rechnungNr, wer(ctx)); return { id: e.id }; }),
   // ---------- Prüfung (le rec de la vue) ----------
   "ln.ln.pruefung.lnDrehen": nur(G.SEHEN, 2),
   ...Object.fromEntries(["lnAkzeptieren", "dateiLoeschen", "dateiWiederherstellen", "lnAkzeptanzZuruecknehmen", "lnEntkoppeln"].map((k) => [`ln.ln.pruefung.${k}`, nur(G.OBJEKT, 2)])),
   // ---------- Zeitraum (Box) ----------
   "ln.ln.zeitraum.boxAkzeptieren": paar((c) => ({ tag: txt(c.tag), bi: txt(c.bi), von: txt(c.von), bis: txt(c.bis), vonD: txt(c.vonD), bisD: txt(c.bisD), tage: txt(c.tage), baustelle: txt(c.baustelle), lnId: txt(c.lnId) }),
-    async (e) => { await lnManagementRepository.boxAkzeptieren({ tag: e.tag, bi: Number(e.bi), von: e.von, bis: e.bis, vonD: zahl(e.vonD), bisD: zahl(e.bisD), tage: zahl(e.tage), baustelle: e.baustelle, akteur: WER, lnId: e.lnId }); return { tag: e.tag, bi: e.bi }; },
-    async (e) => { await lnManagementRepository.boxZuordnungAufheben({ tag: e.tag, bi: Number(e.bi), grund: RUECK, akteur: WER }); }),
+    async (e, ctx) => { await lnManagementRepository.boxAkzeptieren({ tag: e.tag, bi: Number(e.bi), von: e.von, bis: e.bis, vonD: zahl(e.vonD), bisD: zahl(e.bisD), tage: zahl(e.tage), baustelle: e.baustelle, akteur: wer(ctx), lnId: e.lnId }); return { tag: e.tag, bi: e.bi }; },
+    async (e, ctx) => { await lnManagementRepository.boxZuordnungAufheben({ tag: e.tag, bi: Number(e.bi), grund: RUECK, akteur: wer(ctx) }); }),
   "ln.ln.zeitraum.boxNeuZuordnen": nur(G.OBJEKT, 2),
   "ln.ln.zeitraum.boxZuordnungAufheben": drei((c) => ({ tag: txt(c.tag), bi: txt(c.bi), rolle: rolle(c) }),
-    async (e) => { await lnManagementRepository.boxZuordnungAufheben({ tag: e.tag, bi: Number(e.bi), grund: GRUND, akteur: WER, rolle: e.rolle }); return { tag: e.tag, bi: e.bi }; }),
+    async (e, ctx) => { await lnManagementRepository.boxZuordnungAufheben({ tag: e.tag, bi: Number(e.bi), grund: grundVon(ctx), akteur: wer(ctx), rolle: e.rolle }); return { tag: e.tag, bi: e.bi }; }),
   // ---------- Selbst hochladen ----------
   "ln.ln.selbstHochladen.lnArtWaehlen": nur(G.OBJEKT, 2),
   "ln.ln.selbstHochladen.lnSelbstHochladen": nur(G.DATEI),
@@ -109,11 +108,11 @@ export const LN_REPRISE = Object.freeze({
   // ---------- Rechnung ----------
   "ln.ln.rechnung.reSetzen": nur(G.OBJEKT, 2),
   "ln.ln.rechnung.rechnungZeitraumZuordnen": drei((c) => ({ keys: txt(c.keys), nr: txt(c.nr), betrag: txt(c.betrag), von: txt(c.von), bis: txt(c.bis), baustellen: txt(c.baustellen), anr: txt(c.anr) || null }),
-    async (e) => { const keys = liste(e.keys); if (!keys.length || !e.nr) throw new Error("Schichten und Rechnungsnummer"); await rechnungRepository.zeitraumZuordnen({ keys, nr: e.nr, betrag: zahl(e.betrag), von: e.von, bis: e.bis, akteur: WER, baustellen: liste(e.baustellen), anr: e.anr }); return { nr: e.nr }; }),
+    async (e, ctx) => { const keys = liste(e.keys); if (!keys.length || !e.nr) throw new Error("Schichten und Rechnungsnummer"); await rechnungRepository.zeitraumZuordnen({ keys, nr: e.nr, betrag: zahl(e.betrag), von: e.von, bis: e.bis, akteur: wer(ctx), baustellen: liste(e.baustellen), anr: e.anr }); return { nr: e.nr }; }),
   "ln.ln.rechnung.rechnungAufheben": RECHNUNG_AUFHEBEN,
   "ln.ln.rechnungBestaetigen.rechnungBestaetigenMitPlan": paar((c) => ({ key: txt(c.key), nr: txt(c.nr), betrag: txt(c.betrag), baustelle: txt(c.baustelle), zrVon: txt(c.zrVon) || null, zrBis: txt(c.zrBis) || null }),
-    async (e) => { if (!e.nr) throw new Error("Rechnungsnummer fehlt"); await rechnungRepository.bestaetigen({ key: e.key, nr: e.nr, betrag: zahl(e.betrag), akteur: WER, baustelle: e.baustelle, zrVon: e.zrVon, zrBis: e.zrBis }); return { key: e.key }; },
-    async (e) => { await rechnungRepository.aufheben({ key: e.key, akteur: WER, baustelle: e.baustelle, grund: RUECK, nr: e.nr }); }),
+    async (e, ctx) => { if (!e.nr) throw new Error("Rechnungsnummer fehlt"); await rechnungRepository.bestaetigen({ key: e.key, nr: e.nr, betrag: zahl(e.betrag), akteur: wer(ctx), baustelle: e.baustelle, zrVon: e.zrVon, zrBis: e.zrBis }); return { key: e.key }; },
+    async (e, ctx) => { await rechnungRepository.aufheben({ key: e.key, akteur: wer(ctx), baustelle: e.baustelle, grund: RUECK, nr: e.nr }); }),
   "ln.ln.rechnungBestaetigen.rechnungZuordnungZuruecksetzen": nur(G.SELBST),
   "ln.ln.rechnungBestaetigen.rechnungAufheben": RECHNUNG_AUFHEBEN,
   // ---------- Kanal ----------

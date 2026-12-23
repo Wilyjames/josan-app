@@ -40,7 +40,7 @@ const zahl = (x) => (x == null || x === "" || !Number.isFinite(+x) ? null : +x);
 const summe = (...xs) => xs.reduce((s, x) => s + (zahl(x) || 0), 0);
 
 /** Une tuile neuve : `werte` absent → nicht gemessen, Ampel "". */
-function neueKachel(rolle, titel, werte, felder) {
+function neueKachel(rolle, titel, werte, felder, offenWort = "offen") {
   const gemessen = !!werte && felder.some(([k]) => zahl(werte[k]) != null);
   const metriken = felder.map(([k, label]) => {
     const w = gemessen ? zahl(werte[k]) : null;
@@ -49,7 +49,7 @@ function neueKachel(rolle, titel, werte, felder) {
   const alarme = gemessen ? summe(...felder.map(([k]) => werte[k])) : 0;
   return {
     rolle, ic: abteilungIc(rolle), titel,
-    haupt: gemessen ? (alarme > 0 ? `${alarme} offen` : "im Plan") : NICHT_GEMESSEN,
+    haupt: gemessen ? (alarme > 0 ? `${alarme} ${offenWort}` : "im Plan") : NICHT_GEMESSEN,
     metriken,
     farbe: gemessen ? (alarme > 0 ? "rot" : "gruen") : "",
   };
@@ -63,7 +63,7 @@ export function zusatzKacheln(d = {}) {
     neueKachel("unterkunft", "Unterkunft & Fahrten", d.unterkunft,
       [["ohneUnterkunft", "ohne Unterkunft"], ["ohneFahrt", "ohne Fahrgemeinschaft"]]),
     neueKachel("teamleiter", "Koordination", d.koordination,
-      [["aufgabenUeberfaellig", "Aufgaben überfällig"], ["aufgabenBlockiert", "Aufgaben blockiert"]]),
+      [["aufgabenUeberfaellig", "Überfällig in allen Abteilungen"], ["aufgabenBlockiert", "Blockiert in allen Abteilungen"]], "zu klären"),   // A6 (23.12.) : « 2 offen » stand neben « 12 offen » ; gezählt sind überfällige und blockierte Aufgaben ALLER Abteilungen
   ];
 }
 

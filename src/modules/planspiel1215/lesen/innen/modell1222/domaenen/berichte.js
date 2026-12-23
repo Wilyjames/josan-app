@@ -49,7 +49,7 @@ function alteKiste(K, l) {
   const wer = nurPruefen ? "LN-Management" : lnVerantwortlich(l.find((s) => s.ln.st !== "eingereicht") || s0);
   const zu = (id, name, bereich) => geste(K, id, name, { view: "ln", montag: s0.montag, bereich });
   const gesten = nurEchte([je("fehlt").length ? zu("ln_anfordern", "Leistungsnachweis anfordern", "ln_anforderung") : null, ab ? zu("ln_nachfassen", "Korrektur nachfassen", "ln_anforderung") : null, je("eingereicht").length ? zu("ln_pruefen", "Leistungsnachweis prüfen", "ln") : null, je("abgeleitet").length ? zu("ln_unterschrift", "Unterschrift einholen", "ln_anforderung") : null]);
-  const text = zahlen.map(([st, n]) => `${zahlWort(n, "Tag", "Tage")} ${LN_TEXT[st]}`).join(", ");
+  const text = zahlen.map(([st, n]) => `${zahlWort(n, "Tag", "Tage")} ${st === "fehlt" && n > 1 ? "fehlen" : LN_TEXT[st]}`).join(", ");
   const sorten = gruppeSorten(K.q, l.map((s) => (s.je == null || !s.personen.length ? null : s.je)));
   return { ...(sorten ? { sorten } : {}), id: `ln-woche:${s0.montag}:${s0.bi}:${s0.bauId || s0.baustelle}`, art: "beleg", name: s0.baustelle, titel: `Leistungsnachweise ${s0.baustelle}, ${kw}`, kurz: `Nachweise ${kw} · ${zahlWort(l.length, "Tag", "Tage")}`, stufe: "frueher", zustand: ab ? "blockiert" : "offen", grund: `${text}.`, verantwortlich: wer, frist: null, stunden,
     links: nurEchte([s0.bauId && `baustelle:${s0.bauId}`]), bedingungen: l.map((s) => ({ id: s.id, name: `${datum(s.datum)}: ${LN_TEXT[s.ln.st]}${dateiSatz(K, s) ? `. ${dateiSatz(K, s)}` : ""}`, zustand: s.ln.st === "abgelehnt" ? "blockiert" : "offen" })), gesten,
@@ -101,7 +101,7 @@ export function modell(opt = {}) {
   const gut = woche.filter((s) => STUFE[s.ln.st] === "fertig").length, blind = woche.filter((s) => !s.ln.st).length, fehlend = summe(woche.filter((s) => s.ln.st && STUFE[s.ln.st] !== "fertig").map((s) => (s.je == null ? null : rund(s.je * s.personen.length))));
   const saetze = [];
   if (S && woche.length) saetze.push(blind === woche.length ? `Leistungsnachweise: ${NG}` : `${gut} von ${woche.length} Schichten dieser Woche belegt${fehlend ? `, ${std(fehlend)} noch ohne gültigen Nachweis` : ""}`);
-  if (alt) saetze.push(`${zahlWort(alt, "Tag", "Tage")} aus früheren Wochen offen`);
+  if (alt) saetze.push(`Aus früheren Wochen fehlt für ${zahlWort(alt, "Tag", "Tage")} noch ein gültiger Nachweis`);
   if (tb.length) saetze.push(`Tagesberichte: ${tb.filter((o) => o.zustand === "ok").length} von ${tb.length} Personen vollständig`);
   return modellBauen({ frage: FRAGE, ...bau, kw: K.g ? K.g.kw : null, objekte, nichtGelesen, antwort: saetze.length ? `${saetze.join(". ")}.` : null,
     leer: objekte.length ? null : lnRecht && !S ? `Wochenplan: ${NG}.` : tbRecht && !lnRecht && !K.q.tbStand ? `Tagesberichte: ${NG}.` : `In der ${K.kwText} ist noch kein Nachweis fällig.` });

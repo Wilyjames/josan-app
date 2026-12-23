@@ -58,7 +58,7 @@ export function stuecklisteCsv(plan) {
     pos("Repeater", s.repeater);
     if (s.ausschaltstellen) pos("Ausschaltstellen", s.ausschaltstellen.anzahl);
     for (const e of s.einschaltstellen || []) pos(`Einschaltstelle ${e.seite || ""}`.trim(), 1, [e.art, e.gleis, e.km != null ? `km ${km(e.km)}` : null,
-      e.entfernungZurZentraleM != null ? `${zahl(e.entfernungZurZentraleM)} m zur Zentrale` : null].filter(Boolean).join(", "));
+      e.entfernungZurZentraleM != null ? `${e.entfernungHoechstens ? "höchstens " : ""}${zahl(e.entfernungZurZentraleM)} m zur Zentrale` : null].filter(Boolean).join(", "));
   });
   return csvText(KOPF_STUECK, zeilen);
 }

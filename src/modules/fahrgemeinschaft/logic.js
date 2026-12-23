@@ -1489,7 +1489,7 @@ export function fgStatistik(fahrgemeinschaften = [], vorschlaege = [], regeln = 
     bestaetigt: 0, abgelehnt: 0,
     beendet: 0, problem: 0, fahrzeugeVermieden: 0,
     geschaetzt: { km: 0, liter: 0, betrag: 0 }, bestaetigtReal: { km: 0, liter: 0, betrag: 0 },
-    auslastung: null, ablehnGruende: {}, jeBaustelle: {} };
+    auslastung: null, ablehnGruende: {}, jeBaustelle: {} }; const ohne = { geschaetzt: 0, real: 0 };   // A4 (23.12) : trajets dont la distance n'est pas connue — « 0 km » n'est pas une mesure
   let sitze = 0, besetzt = 0;
   for (const fg of fahrgemeinschaften || []) {
     if (fg.status === "Bestätigt") {
@@ -1505,11 +1505,11 @@ export function fgStatistik(fahrgemeinschaften = [], vorschlaege = [], regeln = 
           st.bestaetigtReal.betrag = R2_(st.bestaetigtReal.betrag + (fg.betrag || 0));
         }
       }
-      sitze += +fg.plaetze || 0;
+      if (fg.kmErsparnis == null) { ohne.geschaetzt++; if (fg.durchgefuehrt) ohne.real++; } sitze += +fg.plaetze || 0;
       besetzt += (fg.mitfahrer || []).length;
       const b = clean(fg.baustelle);
       st.jeBaustelle[b] = st.jeBaustelle[b] || { bestaetigt: 0, kmErsparnis: 0 };
-      st.jeBaustelle[b].bestaetigt++;
+      st.jeBaustelle[b].bestaetigt++; if (fg.kmErsparnis == null) st.jeBaustelle[b].ohneStrecke = (st.jeBaustelle[b].ohneStrecke || 0) + 1;
       st.jeBaustelle[b].kmErsparnis = R2_(st.jeBaustelle[b].kmErsparnis + (fg.kmErsparnis || 0));
     }
     if (fg.status === "Abgelehnt") {
@@ -1520,7 +1520,7 @@ export function fgStatistik(fahrgemeinschaften = [], vorschlaege = [], regeln = 
     if (fg.status === "Beendet") { st.beendet++; if (fg.durchgefuehrt) beendetErsparnisZaehlen(st, fg, R2_); } // 27.10.2026 · audit FG n°7
     if (fg.status === "Problem") st.problem++;
   }
-  st.auslastung = sitze > 0 ? Math.round(besetzt / sitze * 100) / 100 : null;
+  st.auslastung = sitze > 0 ? Math.round(besetzt / sitze * 100) / 100 : null; if (ohne.geschaetzt) st.ohneStrecke = ohne;
   // ============================================================
   //  04.11.2026 · AUD-D13-003 — LES LITRES DE L'ÉCRAN SUIVENT LA RÈGLE DE
   //  L'ÉCRAN. `liter`/`betrag` sont figés à la création de chaque trajet avec
@@ -1650,11 +1650,17 @@ export function planEintraegeAm(weeks, datumIso) {
 
 /** 04.11.2026 · AUD-D13-001 — « durchgeführt » se constate le jour même ou
  *  après (Europe/Berlin), jamais avant : une Fahrt future n'a pas eu lieu.
- *  `heute` : le jour de Berlin (AAAA-MM-JJ). Rend le motif, ou null. */
-export function fgDurchfuehrungFehler(fg, heute) {
+ *  `heute` : le jour de Berlin (AAAA-MM-JJ). Rend le motif, ou null.
+ *  23.12.2026 · tranché (DECISIONS-1223) : l'heure compte aussi. Le jour même, seulement après le départ prévu ;
+ *  `uhr` : l'heure de Berlin (« HH:MM »). Sans départ noté, ou sans `uhr` : le jour seul, comme avant. */
+export const berlinUhr = (d = new Date()) => { const t = berlinTeile(d); return t ? `${String(t.stunde).padStart(2, "0")}:${String(t.minute).padStart(2, "0")}` : null; };
+export function fgDurchfuehrungFehler(fg, heute, uhr = null) {
   const d = String((fg && fg.datum) || "").slice(0, 10);
   if (/^\d{4}-\d{2}-\d{2}$/.test(d) && /^\d{4}-\d{2}-\d{2}$/.test(String(heute || "")) && d > heute)
     return "Eine Fahrt in der Zukunft kann nicht als durchgeführt markiert werden.";
+  const ab = /^\d{1,2}:\d{2}/.test(String((fg && fg.abfahrtZeit) || "")) ? String(fg.abfahrtZeit).slice(0, 5).padStart(5, "0") : "";
+  if (ab && uhr && d === heute && uhr < ab)
+    return `Abfahrt ist heute um ${ab} Uhr — erst danach lässt sich die Fahrt als durchgeführt markieren.`;
   return null;
 }
 
@@ -1672,7 +1678,7 @@ export function fgAlsFahrten(fahrgemeinschaften = [], datumIso = null) {
     .map((fg) => ({
       id: "fg:" + fg.id, ausFahrgemeinschaft: true, fgId: fg.id, fgStatus: fg.status,
       datum: fg.datum, baustelle: clean(fg.baustelle), zielOrt: clean(fg.baustelle),
-      abfahrtZeit: clean(fg.abfahrtZeit || fg.abfahrtEmpfohlen || fg.uhrzeit || ""), abfahrtOrt: clean(fg.treffpunkt || ""), abfahrtTageVorher: +fg.abfahrtTageVorher > 0 ? +fg.abfahrtTageVorher : 0,   // BA-05 · G-02 : l'heure CONFIRMÉE d'abord, et son jour
+      abfahrtZeit: clean(fg.abfahrtZeit || fg.abfahrtEmpfohlen || ""), abfahrtOrt: clean(fg.treffpunkt || ""), abfahrtTageVorher: +fg.abfahrtTageVorher > 0 ? +fg.abfahrtTageVorher : 0,   // BA-05 · G-02 : l'heure CONFIRMÉE d'abord, et son jour
       fahrerId: (fg.fahrer && fg.fahrer.maId) || "", fahrerName: (fg.fahrer && clean(fg.fahrer.name)) || "",
       fahrzeugId: fg.fahrzeugId || "", privatAuto: fg.fahrzeugArt === "privat" || fg.fahrzeugId === "privat",
       plaetze: fg.plaetze != null ? +fg.plaetze || 0 : null,

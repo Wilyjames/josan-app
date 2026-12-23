@@ -80,10 +80,11 @@ function schulung(k, s) {
   if (n == null || n > 30) return null;
   const S = schichtenVon(k, s.mitarbeiterId), im = S ? S.filter((x) => x.datum > ab && x.datum >= k.tag) : null, c = im ? im.length : 0;
   return objekt({
-    id: `schulung:${txt(s.id)}`, art: "dokument", name: ["Schulung", wer].filter(Boolean).join(" – "), stufe: "vorher", zustand: n < 0 && c ? "blockiert" : "offen",
+    id: `schulung:${txt(s.id)}`, art: "dokument", name: ["Schulung", wer].filter(Boolean).join(" – "), stufe: "vorher", zustand: "offen",   // 23.12. : une Schulung échue ne ferme aucune Schicht dans l'app ; un rappel
+   
     grund: [n === 0 ? "Läuft heute ab" : n < 0 ? `Abgelaufen, ${fristWort(k.tag, ab)}` : `Läuft ${fristWort(k.tag, ab)} ab`, c > 0 && `${c === 1 ? "1 Schicht" : `${c} Schichten`} betroffen`], verantwortlich: "Verwaltung", frist: ab,
     stunden: c ? stundenSumme(im.map((x) => x.stunden)) : null, links: [txt(s.mitarbeiterId) && `mitarbeiter:${txt(s.mitarbeiterId)}`],
-    bedingungen: [bedingung("gueltig", "Schulung gültig", n >= 0 ? true : "blockiert"), bedingung("woche", "Gültig für alle Schichten der Woche", im ? (c ? "blockiert" : true) : null)],
+    bedingungen: [bedingung("gueltig", "Schulung gültig", n >= 0), bedingung("woche", "Gültig für alle Schichten der Woche", im ? !c : null)],
     fuenf: { geplant: `Wiederholung bis ${deDatum(ab)}`, getan: deDatum(s.datum) ? `Geschult am ${deDatum(s.datum)}` : null, beweise: "Eintrag in den Schulungen", fehlt: "Neue Schulung" },
     gesten: [k.geste("schulung", "Schulung eintragen", "schulungen", { bereich: "verwaltung" })],
   });

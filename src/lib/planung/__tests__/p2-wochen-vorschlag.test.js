@@ -73,11 +73,11 @@ describe("P2 · chaîne — le brouillon de la semaine", () => {
     const namen = r.zeilen.filter((z) => z.vorschlag).map((z) => z.vorschlag);
     expect(new Set(namen).size).toBe(namen.length);
   });
-  it("Ion, dont le Sakra-Schein est échu, n'est jamais proposé pour la SA ; il est nommé avec sa cause", () => {
-    for (const z of r.zeilen) expect(z.vorschlag).not.toBe("Ion Muster");
+  // 23.12.2026, ordre du Chef : un papier échu sans Sperre n'écarte plus. Qui n'a ni titre ni fonction n'est pas proposé non plus.
+  it("Ion, dont le Sakra-Schein est échu : aucune Sperre activée, il n'est plus écarté pour un Nachweis", () => {
     const passe = r.zeilen.flatMap((z) => z.uebergangen).filter((u) => u.name === "Ion Muster");
-    expect(passe.length).toBeGreaterThan(0);
-    expect(passe.every((u) => u.grund === UEBERGANGEN.NACHWEIS)).toBe(true);
+    expect(passe.filter((u) => u.grund === UEBERGANGEN.NACHWEIS)).toEqual([]);
+    expect(r.zeilen.some((z) => z.vorschlag === "Ion Muster" || z.alternativen.some((a) => a.name === "Ion Muster"))).toBe(true);
   });
   it("Gerda, en congé approuvé ce jour-là, est écartée par la PORTE : ni proposée ni candidate", () => {
     for (const z of r.zeilen) {

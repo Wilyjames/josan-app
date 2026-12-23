@@ -45,7 +45,7 @@ export async function umbenennenAmServer(mitarbeiterId, alt, neu) {
   const { data, error } = antwort || {};
   if (error) {
     if (istTransportFehler(error)) return null;
-    throw new Error("Umbenennung nicht übernommen: " + (error.message || error));
+    throw new Error("Umbenennung nicht übernommen: Planung und Einträge tragen weiter den alten Namen. Bitte den alten Namen wieder eintragen und später erneut ändern. (" + (error.message || error) + ")");   // A3 23.12 : la fiche porte déjà le nouveau nom, le reste non ; l'écran le dit
   }
   return data || { nichts: false, geteilt: false, zahlen: {} };
 }

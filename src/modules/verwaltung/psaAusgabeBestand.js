@@ -26,7 +26,7 @@
 //  Fiche : docs/schalter/psa-ausgabe-storno-bestand-1201.md
 // ============================================================
 import { schalterAn } from "../../data/backendFlag.js";
-import { clean } from "../../lib/format.js";
+import { clean, zahlAusDe } from "../../lib/format.js";
 
 export const PSA_STORNO_SCHALTER = "psa:ausgabe_storno_bestand_1201";
 export function psaStornoAn() { try { return schalterAn(PSA_STORNO_SCHALTER) === true; } catch { return false; } }
@@ -61,7 +61,7 @@ export function ausgabeBestandBuchung(psaArtikel, { ausgabeId, artikelId, menge,
   const basis = { artikelId: artId, bestandVor: vor, mindest: a.mindest ?? null };
   if (richtung === "ab") {
     if (b) return { psaArtikel: liste, ergebnis: { ...basis, stand: "schon", abgebucht: b.abgebucht, fehlt: rund((+b.menge || 0) - (+b.abgebucht || 0)), bestand: vor } };
-    const m = Number(String(menge ?? "").replace(",", "."));
+    const m = zahlAusDe(menge) ?? NaN;
     if (!(Number.isFinite(m) && m > 0)) throw new Error("Menge muss größer als 0 sein");
     const abgebucht = rund(Math.min(Math.max(vor, 0), m));
     const bestand = rund(vor - abgebucht);

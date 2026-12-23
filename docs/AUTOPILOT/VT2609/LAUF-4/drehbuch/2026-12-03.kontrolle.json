@@ -8969,9 +8969,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.schichtenAbgleichen (src/modules/antraege/repository.js:1803)",
+   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.schichtenAbgleichen (src/modules/antraege/repository.js:1805)",
    "tor": "sonstigeAntraegeRepository.schichtenAbgleichen",
-   "torOrt": "src/modules/antraege/repository.js:1803",
+   "torOrt": "src/modules/antraege/repository.js:1805",
    "eingabe": {
     "akteur": "Einsatzleitung",
     "basis": {
@@ -9033,9 +9033,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.vorschussAbziehen (src/modules/antraege/repository.js:1791)",
+   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.vorschussAbziehen (src/modules/antraege/repository.js:1793)",
    "tor": "sonstigeAntraegeRepository.vorschussAbziehen",
-   "torOrt": "src/modules/antraege/repository.js:1791",
+   "torOrt": "src/modules/antraege/repository.js:1793",
    "eingabe": {
     "id": "vt2609-av-m01-vorschuss",
     "abgezogenVon": "Lohnbuchhaltung",
@@ -9067,7 +9067,7 @@
      "porte": "sonstigeAntraegeRepository.vorschussAbziehen",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/antraege/repository.js:847",
+     "zeile": "src/modules/antraege/repository.js:849",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {lohnMonat} ist abgeschlossen — zuerst den Monat wieder öffnen",
@@ -9105,9 +9105,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#rueckRepository.validieren (src/modules/bestaetigung/repository.js:834)",
+   "herkunft": "src/diagnose/gate-sweep.json#rueckRepository.validieren (src/modules/bestaetigung/repository.js:839)",
    "tor": "rueckRepository.validieren",
-   "torOrt": "src/modules/bestaetigung/repository.js:834",
+   "torOrt": "src/modules/bestaetigung/repository.js:839",
    "eingabe": {
     "id": "wr-vt2609-k4-erfassen-5",
     "week": {
@@ -9137,7 +9137,7 @@
      "porte": "rueckRepository.validieren",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:861",
+     "zeile": "src/modules/bestaetigung/repository.js:866",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat abgeschlossen: keine Änderung mehr möglich.",
@@ -9764,7 +9764,7 @@
     "anker": [
      "mitarbeiter-fahrgemeinschaft"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:844 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.empfangBestaetigen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ✓ Ich komme »"
+    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:845 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.empfangBestaetigen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ✓ Ich komme »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-fahrgemeinschaft"
@@ -14487,9 +14487,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#nachtragTerrainRepository.mehrleistungBestaetigen (src/modules/projekte/nachtragTerrainRepository.js:115)",
+   "herkunft": "src/diagnose/gate-sweep.json#nachtragTerrainRepository.mehrleistungBestaetigen (src/modules/projekte/nachtragTerrainRepository.js:134)",
    "tor": "nachtragTerrainRepository.mehrleistungBestaetigen",
-   "torOrt": "src/modules/projekte/nachtragTerrainRepository.js:115",
+   "torOrt": "src/modules/projekte/nachtragTerrainRepository.js:134",
    "eingabe": {
     "id": "<id du Nachtrag N-002 du projet VT2609-B03 LAUF 4 Nachträge, rendu par le second onglet de projekteRepository.nachtragErfassen>",
     "akteur": "Einsatzleitung",
@@ -14516,7 +14516,7 @@
      "porte": "nachtragTerrainRepository.mehrleistungBestaetigen",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/projekte/nachtragTerrainRepository.js:116",
+     "zeile": "src/modules/projekte/nachtragTerrainRepository.js:135",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "ok"
     }
@@ -14625,9 +14625,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#nachtragTerrainRepository.nachtragNachweisErgaenzen (src/modules/projekte/nachtragTerrainRepository.js:90)",
+   "herkunft": "src/diagnose/gate-sweep.json#nachtragTerrainRepository.nachtragNachweisErgaenzen (src/modules/projekte/nachtragTerrainRepository.js:109)",
    "tor": "nachtragTerrainRepository.nachtragNachweisErgaenzen",
-   "torOrt": "src/modules/projekte/nachtragTerrainRepository.js:90",
+   "torOrt": "src/modules/projekte/nachtragTerrainRepository.js:109",
    "eingabe": {
     "id": "<id du Nachtrag N-001 du projet VT2609-B03 LAUF 4 Nachträge, rendu par projekteRepository.nachtragErfassen>",
     "dateien": [
@@ -14662,7 +14662,7 @@
      "porte": "nachtragTerrainRepository.nachtragNachweisErgaenzen",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/projekte/nachtragTerrainRepository.js:91",
+     "zeile": "src/modules/projekte/nachtragTerrainRepository.js:110",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "ok"
     }
@@ -17530,9 +17530,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.abzugStornieren (src/modules/antraege/repository.js:1779)",
+   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.abzugStornieren (src/modules/antraege/repository.js:1781)",
    "tor": "sonstigeAntraegeRepository.abzugStornieren",
-   "torOrt": "src/modules/antraege/repository.js:1779",
+   "torOrt": "src/modules/antraege/repository.js:1781",
    "eingabe": {
     "id": "vt2609-av-m01-vorschuss",
     "abzugIndex": 0,
@@ -17562,7 +17562,7 @@
      "porte": "sonstigeAntraegeRepository.abzugStornieren",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/antraege/repository.js:1187",
+     "zeile": "src/modules/antraege/repository.js:1189",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {monat} ist abgeschlossen — zuerst den Monat wieder öffnen",
@@ -17600,9 +17600,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.checkinKorrigieren (src/modules/antraege/repository.js:1784)",
+   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.checkinKorrigieren (src/modules/antraege/repository.js:1786)",
    "tor": "sonstigeAntraegeRepository.checkinKorrigieren",
-   "torOrt": "src/modules/antraege/repository.js:1784",
+   "torOrt": "src/modules/antraege/repository.js:1786",
    "eingabe": {
     "checkinId": "{checkinId de M01, rendu par checkinBuchen}",
     "amNeu": "2026-11-26T11:50:00.000Z",
@@ -17632,7 +17632,7 @@
      "porte": "sonstigeAntraegeRepository.checkinKorrigieren",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/antraege/repository.js:1689",
+     "zeile": "src/modules/antraege/repository.js:1691",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {monat} ist abgeschlossen — zuerst den Monat wieder öffnen",
@@ -17667,9 +17667,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#rueckRepository.zuruecknehmen (src/modules/bestaetigung/repository.js:798)",
+   "herkunft": "src/diagnose/gate-sweep.json#rueckRepository.zuruecknehmen (src/modules/bestaetigung/repository.js:803)",
    "tor": "rueckRepository.zuruecknehmen",
-   "torOrt": "src/modules/bestaetigung/repository.js:798",
+   "torOrt": "src/modules/bestaetigung/repository.js:803",
    "eingabe": {
     "id": "wr-vt2609-k4-erfassen-1",
     "week": {
@@ -17700,7 +17700,7 @@
      "porte": "rueckRepository.zuruecknehmen",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:810",
+     "zeile": "src/modules/bestaetigung/repository.js:815",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat abgeschlossen: keine Änderung mehr möglich.",
@@ -17947,7 +17947,7 @@
     "anker": [
      "mitarbeiter-fahrgemeinschaft"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:844 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.empfangZurueckziehen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ↩ Doch nicht mitfahren »"
+    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:845 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.empfangZurueckziehen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ↩ Doch nicht mitfahren »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-fahrgemeinschaft"
@@ -18149,7 +18149,7 @@
     "anker": [
      "mitarbeiter-fahrgemeinschaft"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:844 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.mitfahrtAbsagen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ✗ Kann nicht mitfahren »"
+    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:845 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.mitfahrtAbsagen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ✗ Kann nicht mitfahren »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-fahrgemeinschaft"
@@ -24051,9 +24051,61 @@
    ]
   },
   {
-   "id": "2026-12-03|statistiker|monat-zu|statistikRepository.eigeneKostenWiederherstellen#kontrolle",
+   "id": "2026-12-03|projektmanager|monat-zu|nachtragTerrainRepository.mehrleistungWiederOeffnen#kontrolle",
    "tag": "2026-12-03",
    "uhr": "2026-12-03T23:15",
+   "akteur": {
+    "profil": "projektmanager",
+    "konto": "p-rolle-projektmanager"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#nachtragTerrainRepository.mehrleistungWiederOeffnen (src/modules/projekte/nachtragTerrainRepository.js:90)",
+   "tor": "nachtragTerrainRepository.mehrleistungWiederOeffnen",
+   "torOrt": "src/modules/projekte/nachtragTerrainRepository.js:90",
+   "eingabe": {
+    "id": "<id de la Mehrleistung de VT2609-B03 Karlsruhe du 28.11, rendue par l'essai de mois clos de nachtragTerrainRepository.mehrleistungMelden>",
+    "nachtragId": "<id du Nachtrag N-001 du projet VT2609-B03 LAUF 4 Nachträge, rendu par projekteRepository.nachtragErfassen>",
+    "akteur": "Projektmanagement"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "zaehlt": "aucun verrou de mois : pruefen (l.91, corps l.34-38) ne juge que l'interrupteur et le droit ; la porte n'écrit que le statut et le lien (l.97-98), ni date de prestation ni montant",
+    "quelle": "src/modules/projekte/nachtragTerrainRepository.js:91"
+   },
+   "lesen": [],
+   "kontrollen": [
+    "CLOSED MONTH"
+   ],
+   "pruefungen": [
+    {
+     "porte": "nachtragTerrainRepository.mehrleistungWiederOeffnen",
+     "kontrolle": "CLOSED MONTH",
+     "stand": "gruen",
+     "zeile": "src/modules/projekte/nachtragTerrainRepository.js:91",
+     "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
+     "ergebnis": "ok"
+    }
+   ],
+   "deckt": [
+    "kontrolle:nachtragTerrainRepository.mehrleistungWiederOeffnen|CLOSED MONTH",
+    "tor:nachtragTerrainRepository.mehrleistungWiederOeffnen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": false,
+    "motif": "aucun écran propre : suite de « Rückgängig » sur un ordre exécuté du Zwilling (Aufträge des Zwillings), qui passe par mehrleistungZurueck"
+   },
+   "text": "Projektmanagement écrit nachtragTerrainRepository.mehrleistungWiederOeffnen daté de novembre après la clôture : le mois clos est écarté, pas refusé",
+   "nach": [
+    "2026-11-26|projektmanager|passage|projekteRepository.nachtragErfassen#kontrolle"
+   ]
+  },
+  {
+   "id": "2026-12-03|statistiker|monat-zu|statistikRepository.eigeneKostenWiederherstellen#kontrolle",
+   "tag": "2026-12-03",
+   "uhr": "2026-12-03T23:16",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -24121,7 +24173,7 @@
   {
    "id": "2026-12-03|verwaltung|monat-zu|verwaltungRepository.dokumentEndgueltigLoeschen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T23:16",
+   "uhr": "2026-12-03T23:17",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -24192,7 +24244,7 @@
   {
    "id": "2026-12-03|verwaltung|monat-zu|verwaltungRepository.dokumentWiederherstellen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T23:17",
+   "uhr": "2026-12-03T23:18",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -24263,7 +24315,7 @@
   {
    "id": "2026-12-03|verwaltung|monat-zu|verwaltungRepository.kostenWiederherstellen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T23:18",
+   "uhr": "2026-12-03T23:19",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -24331,7 +24383,7 @@
   {
    "id": "2026-12-03|verwaltung|monat-zu|verwaltungRepository.psaBestellungWiederherstellen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T23:19",
+   "uhr": "2026-12-03T23:20",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -24399,7 +24451,7 @@
   {
    "id": "2026-12-03|verwaltung|monat-zu|verwaltungRepository.schulungWiederherstellen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T23:20",
+   "uhr": "2026-12-03T23:21",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -24467,7 +24519,7 @@
   {
    "id": "2026-12-03|material|monat-zu|materialRepository.annahmeKorrigieren#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T23:21",
+   "uhr": "2026-12-03T23:22",
    "akteur": {
     "profil": "material",
     "konto": "p-rolle-material"
@@ -24537,7 +24589,7 @@
   {
    "id": "2026-12-03|master|ohne-grund|abschlussRepository.oeffnen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T23:22",
+   "uhr": "2026-12-03T23:23",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -24607,7 +24659,7 @@
   {
    "id": "2026-12-03|master|passage|abschlussRepository.oeffnen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T23:23",
+   "uhr": "2026-12-03T23:24",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -24785,7 +24837,7 @@
   {
    "id": "2026-12-03|qm|falscher-akteur|abschlussRepository.oeffnen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T23:24",
+   "uhr": "2026-12-03T23:25",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -24876,7 +24928,7 @@
   {
    "id": "2026-12-03|gf|veraltet|abschlussRepository.oeffnen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T23:25",
+   "uhr": "2026-12-03T23:26",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -24977,7 +25029,7 @@
   {
    "id": "2026-12-03|qm|passage|nichtkonformitaetenRepository.erklaerungZurueckziehen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T23:26",
+   "uhr": "2026-12-03T23:27",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -25158,7 +25210,7 @@
   {
    "id": "2026-12-03|lohn|ohne-grund|lohnRepository.konditionenZuruecknehmen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T23:27",
+   "uhr": "2026-12-03T23:28",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -25231,7 +25283,7 @@
   {
    "id": "2026-12-03|lohn|passage|lohnRepository.konditionenZuruecknehmen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T23:28",
+   "uhr": "2026-12-03T23:29",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -25398,7 +25450,7 @@
   {
    "id": "2026-12-03|qm|falscher-akteur|lohnRepository.konditionenZuruecknehmen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T23:29",
+   "uhr": "2026-12-03T23:30",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -25483,7 +25535,7 @@
   {
    "id": "2026-12-03|gf|veraltet|lohnRepository.konditionenZuruecknehmen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T23:30",
+   "uhr": "2026-12-03T23:31",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -25579,7 +25631,7 @@
   {
    "id": "2026-12-03|qm|ohne-r2|nichtkonformitaetenRepository.ursacheFesthalten#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T23:31",
+   "uhr": "2026-12-03T23:32",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -25666,7 +25718,7 @@
   {
    "id": "2026-12-03|lohn|ohne-r2|lohnRepository.konditionenSetzen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T23:32",
+   "uhr": "2026-12-03T23:33",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -25756,7 +25808,7 @@
   {
    "id": "2026-12-03|lohn|ohne-r2|zeitbefundRepository.abrechnungSetzen#kontrolle",
    "tag": "2026-12-03",
-   "uhr": "2026-12-03T23:33",
+   "uhr": "2026-12-03T23:34",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
