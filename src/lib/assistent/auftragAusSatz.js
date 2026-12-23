@@ -18,6 +18,7 @@
 //  RIEN NE PART D'ICI. L'écran montre l'aperçu ; le oui de la personne
 //  appelle le livre des ordres, qui appelle les portes de l'hôte.
 // ============================================================
+import { fragenAn } from "./wissen/fragen/schalter.js";
 import { lesen } from "./grammatik.js";
 import { zuAuftrag, TUER } from "./auftragKatalog.js";
 import { katalogAuftrag } from "./auftragKatalog1219.js";   // c3/z1-josan-1219 (josan:auftraege_katalog_1219)
@@ -45,6 +46,9 @@ export function tuerNamen(tueren) {
   return Object.keys(t).filter((k) => typeof t[k] === "function" && Object.values(TUER).includes(k));
 }
 
+/** « Wen muss ich erinnern? », « Was wurde schon verschickt? » : une question ne prépare jamais un envoi (S1-FRAGEN, clé josan:zwilling_eins_1223). */
+const NUR_FRAGE = /^(wer|wen|wem|wessen|was|welche[rsnm]?|wie|wo|wohin|woher|wann|warum|wieso)\s.*\?\s*$/i;
+
 /**
  *  @param text      la phrase de la personne
  *  @param opt.erkannt  vrai si le Faktenraum l'a reconnue comme question
@@ -56,7 +60,7 @@ export function tuerNamen(tueren) {
 export function auftragAusSatz(text, { erkannt = false, tueren = null, woerter = null, jetzt = null, zusatz = null } = {}) {   // G3 : `zusatz` (ex. ["antrag"]) passé à lesen et zuAuftrag ; absent = comme avant
   if (erkannt) return null;
   const t = String(text || "").trim();
-  if (!t) return null;
+  if (!t || (NUR_FRAGE.test(t) && fragenAn())) return null;
   const lesart = lesen(t, { woerter: woerter || undefined, jetzt: jetzt ? new Date(jetzt) : undefined, ...(zusatz ? { zusatz } : {}) });
   const kat = katalogAuftrag(t, lesart, { tueren: tuerNamen(tueren), zusatz });   // c3/z1-josan-1219 : AUS → null, chemin d'hier
   if (kat) return { auftrag: kat.auftrag, fehlt: kat.fehlt, titel: kat.titel, lesart: kat.lesart };

@@ -20,7 +20,7 @@ const karte = (e) => ({ name: e.was, pastille: e.dringend ? 'dringend' : '', zei
 const nochOffen = (l) => L(l.laedt).length > 0 || L(l.nichtGelesen).some((x) => KERN.includes(x))   // une source entière manque ou arrive, ou ce poste a mesuré plus que la file n'en montre : un nombre provisoire se dit provisoire
 const gestenVon = (l, vorn, n, wege = new Set()) => [...(n ? [{ id: 'zwilling_liste', art: 'navigation', ziel: { view: 'lage' }, text: 'Zur Lage' }] : []), ...vorn.filter((e) => e.ziel && e.ziel.view && e.ziel.view !== 'lage' && !wege.has(e.ziel.pfad + e.geste) && wege.add(e.ziel.pfad + e.geste)).slice(0, 3).map((e) => ({ id: 'zwilling_liste', art: 'navigation', ziel: { view: e.ziel.view, ...(e.ziel.anker ? { anker: e.ziel.anker } : {}), ...(e.ziel.reiter ? { reiter: e.ziel.reiter } : {}) }, text: e.geste || 'Öffnen' }))]
 /** Une question sur une sorte (thema.js) : la même liste, seulement ses entrées. */
-export const themaVon = (id) => (l) => themaForm(id, l, { offen: nochOffen, karte, gesten: (x) => gestenVon(x, x.vorn, x.vorn.length), wort: (r) => (wortVon(r) || {}).thema })
+export const themaVon = (id, tag = null, profil = null) => (l) => themaForm(id, l, { tag, profil, offen: nochOffen, karte, gesten: (x) => gestenVon(x, x.vorn, x.vorn.length), wort: (r) => (wortVon(r) || {}).thema })
 
 /** La liste du socle → la forme de l'assistant. `zahlen.offen` null : pas lu, et dit. */
 export function liegtForm(l) {

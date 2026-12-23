@@ -35,8 +35,48 @@ const WENDUNGEN = [
   [new RegExp(`^was (?:steht|liegt|ist)( ${ZEIT})(?: noch)?(?: so)? an$`, "i"), "Wer arbeitet$1"],
   [new RegExp(`^was ist( ${ZEIT}) los$`, "i"), "Wer arbeitet$1"],
 ];
-/** La phrase parlée → la phrase écrite. `woerter` : { baustellen, personen } de la maison (woerterDerWelt), ou null. */
-export function schriftlich(text, woerter = null) {
+/** Les questions du bureau (S1-FRAGEN, 23.12.) : chaque ligne était répondue à côté. Troisième case : seulement pour ces profils, le même mot n'y a qu'un sens. */
+const WANN = "((?: (?:heute|morgen|übermorgen|gestern|diese woche|nächste woche|letzte woche|diesen monat|nächsten monat|am \\S+))?)", NOCH = "(?: (?:noch|gerade|jetzt|schon|immer))*";
+const B = (quelle, neu, nur = null) => [new RegExp(`^${quelle}$`, "i"), neu, nur];
+const BUERO = [
+  // Lohn
+  B(`welche (?:ist-?)?(?:zeiten|stunden)(?: sind)?${WANN}${NOCH} (?:nicht|un)[- ]?(?:geprüft|entschieden|freigegeben)`, "Welche Ist-Zeiten fehlen noch$1"),
+  B(`(?:bei wem|wo) (?:weicht|weichen) (?:die )?(?:zeit|zeiten|stunden|ist-zeit|ist-zeiten)${WANN} vom plan ab`, "Welche Ist-Zeit weicht vom Plan ab$1"),
+  B("(?:bei wem|wo) (?:stimmt|stimmen|passt|passen) die (?:zeit|zeiten|stunden)(?: noch)? nicht", "Welche Ist-Zeit weicht vom Plan ab"),
+  B("wie viele (?:leute|mann|kollegen) (?:haben wir|sind wir|gibt es)(?: insgesamt| bei uns)?", "Wie viele Mitarbeiter haben wir"),
+  B("(?:was|wie viel) (?:verdient|bekommt|kriegt) (.+?)(?: im monat| pro stunde| die stunde)?", "Wie hoch ist der Lohn von $1", ["lohn", "verwaltung", "chefin", "master", "teamleiter", "einsatzleiter"]),
+  // Fuhrpark
+  B(`wer darf${WANN}(?: ein auto| autos)? fahren`, "Wer hat einen gültigen Führerschein"),
+  B(`(?:welche |stehen |gibt es )?(?:reparatur|reparaturen)(?: stehen| sind| gibt es)?${WANN}${NOCH}(?: an| offen| fällig)?`, "Welche Fahrzeug-Ereignisse sind offen"),
+  B(`welche[s]? (?:auto|autos|fahrzeug|fahrzeuge|wagen) (?:wird|werden|ist|sind)${WANN}${NOCH} nicht (?:benutzt|gebraucht|genutzt|im einsatz|vergeben)`, "Welche Fahrzeuge sind frei$1"),
+  // Unterkunft
+  B(`wer (?:zieht|ziehen|reist|reisen)${WANN}${NOCH} (?:aus|ab)`, "Welcher Auszug steht an$1"),
+  B(`wer (?:zieht|ziehen|reist|reisen)${WANN}${NOCH} (?:ein|an)`, "Welcher Einzug steht an$1"),
+  B(`wer kommt${WANN}${NOCH} an`, "Welcher Einzug steht an$1", ["unterkunft"]),
+  B("welche verträge (?:laufen|enden)(?: bald| demnächst)?(?: aus| ab)?", "Welche Unterkunft endet bald", ["unterkunft"]),
+  B("(?:bis )?wann (?:müssen|muss) (?:wir|man|ich) (?:aus|in) (?:der |dem |die |das )?(.+?) (?:raus|ausziehen|räumen)(?: sein)?", "Wann endet die Unterkunft $1"),
+  B("(?:sind|haben) wir (?:irgendwo |ein haus )?überbelegt", "Welches Haus ist überbelegt"),
+  B(`(?:haben|hat) (?:alle|jeder)(?: leute)? (?:in|auf|bei) (.+?) (?:ein bett|ein zimmer|einen schlafplatz)`, "Wo schlafen die Leute in $1"),
+  B(`was kostet (?:die |das |der )?((?:pension|hotel|haus|wohnung|ferienwohnung|unterkunft) .+)`, "Was kostet die Unterkunft $1"),
+  // Verwaltung
+  B(`(?:bei wem|wem) (?:fehlt|fehlen)${NOCH} (?:ein |der |die )?(?:nachweis|nachweise|schein|scheine|pflicht-nachweis)`, "Wer ist nicht planbar"),
+  B(`wer (?:braucht|muss)${NOCH} (?:eine |zur )?(?:neue )?(?:untersuchung|vorsorge)`, "Welche Untersuchung läuft ab"),
+  B(`ist (?:der|die|das) (?:ausweis|nachweis|schein|sipo-schein|zertifikat)(?: von)? (.+?)${NOCH} gültig`, "Welche Nachweise von $1 laufen ab"),
+  B(`welche (?:schulung|schulungen) (?:stehen|steht|sind|kommen|gibt es)${WANN}${NOCH}(?: an| geplant| offen)?`, "Welche Schulung endet wann"),
+  B("welche (?:dokumente|scheine|unterlagen) (?:muss|soll) ich(?: noch)? prüfen", "Welche Dokumente sind noch nicht geprüft"),
+  B("welche post (?:ist|liegt|gibt es)(?: noch| gerade)*(?: offen| da| neu)?", "Welcher Posteingang ist offen"),
+  // LN-Management
+  B("(?:welche|was) muss ich(?: heute| noch)* prüfen", "Welche Leistungsnachweise muss ich prüfen", ["lnb"]),
+  B(`(?:was|welche ln|welche leistungsnachweise) (?:ist|sind)${WANN} (?:reingekommen|hereingekommen|eingegangen|angekommen|gekommen|neu)`, "Welche Leistungsnachweise sind eingegangen$1", ["lnb"]),
+  B("(?:wen|wem) (?:muss|soll) ich(?: heute| noch)* (?:erinnern|anmahnen|nachfragen)", "Welche Leistungsnachweise fehlen", ["lnb"]),
+  B(`auf (?:welche|wessen) (?:unterschrift|unterschriften) (?:warten|wartet)(?: wir| man)?${NOCH}`, "Welche Unterschrift vom Kunden fehlt"),
+  B(`(?:von wem|bei wem|wem) (?:fehlt|fehlen)${WANN}${NOCH} (?:der|die|ein|noch)? ?(?:ln|leistungsnachweise?)${WANN}`, "Welche Leistungsnachweise fehlen$1$2"),
+  B("welche (?:ln|leistungsnachweise) (?:kann|können|darf|dürfen) (?:ich|wir) (?:an den |zum |dem )?kunden? (?:schicken|senden|geben)", "Was fehlt den Entwürfen der Leistungsnachweise"),
+  B(`(?:welcher kunde|wer) wartet${NOCH} auf (?:den|einen|seinen|die) (?:ln|leistungsnachweise?)`, "Was fehlt den Entwürfen der Leistungsnachweise"),
+  B("(?:welche|gibt es) (?:ln|leistungsnachweise)(?: sind| fehlen)?(?: schon)? (?:älter als|seit mehr als|über) (?:eine|einer|1) woche(?: offen)?", "Welche alten Leistungsnachweise fehlen"),
+];
+/** La phrase parlée → la phrase écrite. `woerter` : { baustellen, personen } de la maison (woerterDerWelt), ou null ; `drole` : le profil du bureau (null : un Mitarbeiter, ses phrases restent). */
+export function schriftlich(text, woerter = null, drole = null) {
   const roh = String(text == null ? "" : text), f = ` ${flach(roh).replace(/[^a-z0-9]+/g, " ").trim()} `;
   if (!DEUTSCH.test(f) || FREMD.test(f)) return roh;
   const orte = (woerter && woerter.baustellen) || [], leute = (woerter && woerter.personen) || [];
@@ -49,6 +89,6 @@ export function schriftlich(text, woerter = null) {
   });
   satz = satz.replace(/\bwie viel (?=(?:stunden|leute|schichten|personen|autos|fahrzeuge|rechnungen|baustellen|mitarbeiter|kollegen)\b)/i, "wie viele ");
   const ende = /[?!.\s]*$/.exec(satz)[0], kern = satz.slice(0, satz.length - ende.length);
-  for (const [re, neu] of WENDUNGEN) if (re.test(kern)) return `${kern.replace(re, neu).replace(/\s+/g, " ").trim()}?`;
+  for (const [re, neu, nur] of drole ? [...WENDUNGEN, ...BUERO] : WENDUNGEN) if ((!nur || nur.includes(drole)) && re.test(kern)) return `${kern.replace(re, neu).replace(/\s+/g, " ").trim()}?`;
   return satz;
 }
