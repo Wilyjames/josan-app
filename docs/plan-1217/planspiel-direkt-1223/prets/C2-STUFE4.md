@@ -1,6 +1,6 @@
 # C2-STUFE4 · les étapes de niveau 2 à 4, sans fenêtre ouverte (23.12.2026)
 
-Fenêtre C2-STUFE4, compte 2. Branche `c2/stufe4-1223`, base c0a636e28fb, tête `b82802c321b`. Rien n'est posé ni allumé par moi.
+Fenêtre C2-STUFE4, compte 2. Branche `c2/stufe4-1223`, base c0a636e28fb, lots 1 à 3 à `c70f78f9879`. Rien n'est posé ni allumé par moi.
 
 ## Lots prêts
 
@@ -8,9 +8,10 @@ Fenêtre C2-STUFE4, compte 2. Branche `c2/stufe4-1223`, base c0a636e28fb, tête 
 |---|---|---|---|---|
 | 1. Absence accordée contre Schicht bestätigt : le serveur fait l'Abgleich, comme l'app | 20261223147000 | `abwesenheit:abgleich_server_1223` | allumer | PGlite 6/6, UTC et Berlin |
 | 2. Quatre gestes de niveau 4 de la Verwaltung, du fait à l'écriture | 20261223147100 | `vernetzung:server_lauf_1223` | allumer | PGlite 8/8, UTC et Berlin |
+| 3. Le premier passage regroupe : une cloche par personne et par jour dès deux conflits ; un seul garde la cloche de l'app | 20261223147200, après 147000 | la même qu'au lot 1 | allumer dès que 147200 est posée | PGlite 7/7, UTC et Berlin |
 
 **Pas essayé** : pg_cron (PGlite ne l'a pas), la vraie base, le bouton « Rückgängig » cliqué dans l'app sur un ordre exécuté par le serveur (seule la forme du résultat est vérifiée).
-**À savoir pour le lot 1** : au premier passage, toutes les Schichten à venir déjà en conflit tombent d'un coup, et chacune sonne chez la personne.
+**À savoir pour le lot 1** : au premier passage, toutes les Schichten à venir déjà en conflit tombent d'un coup. Sans 147200, chacune sonne chez la personne ; avec elle, une seule cloche par jour.
 
 ## Décisions prises
 
