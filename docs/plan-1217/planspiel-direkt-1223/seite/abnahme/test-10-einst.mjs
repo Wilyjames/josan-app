@@ -119,7 +119,7 @@ const gut = await probe('test-10', process.argv[2], async (T) => {
   T.pruefe('Stufen des Netzes und die Uhr stehen mit Datum da', Sc.includes('Wie viel er selbst darf') && Sc.includes('letzter Durchgang') && Sc.includes('Zuletzt geändert') && Sc.includes('Geld läuft nicht von allein'));
   await T.zeig('#tafelR'); await T.bild('schalter-und-uhr');
   // E · Rechte
-  /* Ordnung vom 23.12., 14:53: Einstellen hängt am Recht, nicht mehr am Profil (test-35-rechte prüft alle Stufen). Hier: ohne das Recht */
+  /* Ordnung vom 23.12., 14:53: Einstellen hängt am Recht, nicht mehr am Profil (test-38-rechte prüft alle Stufen). Hier: ohne das Recht */
   await T.tu('profil:el'); await T.js(() => RECHTP.setze({ lesen: true, simulieren: true })); await T.tu('einstAlle:0', 500);
   const Re = await T.js(() => { const n = Object.keys(EINST.P.w).length; act('eStdAus'); return { t: document.getElementById('tafelR').innerText, w: Object.keys(EINST.P.w).length, n, std: EINST.st.mitStd, knopf: !!document.querySelector('[data-do="eStdAus"],[data-do="eStdAlle"]') }; });
   T.pruefe('Ohne das Recht sind die Werte zu lesen, gestellt wird nichts', Re.t.includes('Nur ansehen. Freigeben kann der Administrator.') && !Re.knopf && Re.w === 0 && Re.std === true);
