@@ -3651,11 +3651,13 @@ async function teilOhneStandSenden(key,e){
 }
 /** MA-TELEFON 23.12.2026 — CETTE ligne (id) d'une liste attend-elle encore d'être envoyée ? Neuve ou changée par rapport à la lecture de
  *  départ. La liste disait « Eingereicht » pour une demande encore sur le téléphone. */
+const wartetGelesen=new Map();   // un fil de 300 bulles demande 300 fois la même valeur : elle ne se lit qu'une fois
+const liesGemerkt=(t)=>{if(wartetGelesen.has(t))return wartetGelesen.get(t);const w=lies(t);if(wartetGelesen.size>3)wartetGelesen.clear();wartetGelesen.set(t,w);return w;};
 export function zeileWartet(rohKey,id,liste=null){
   if(DEMO||id==null)return false;const key=echteKey(rohKey);const e=ausstandLesen()[key];if(!e||typeof e.json!=="string")return false;
   const finde=(w)=>{const l=liste?w&&w[liste]:w;return Array.isArray(l)?l.find((x)=>x&&String(kennung(x))===String(id)):!liste&&l&&typeof l==="object"?l[id]:undefined;};   // state:ln est une carte { clé: rec }
-  const m=finde(lies(e.json));if(!m)return false;
-  const b=basisLesen()[key];const alt=typeof b==="string"?finde(lies(b)):undefined;
+  const m=finde(liesGemerkt(e.json));if(!m)return false;
+  const b=basisLesen()[key];const alt=typeof b==="string"?finde(liesGemerkt(b)):undefined;
   return !alt||!gleichwertig(alt,m);
 }
 /** MA-TELEFON 23.12.2026 — les lignes NEUVES d'une sous-liste (« anfragen » de state:fuelreq) encore dans la file : leurs `feld`, joints par

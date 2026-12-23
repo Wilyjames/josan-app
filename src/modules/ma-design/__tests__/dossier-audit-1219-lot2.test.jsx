@@ -103,6 +103,8 @@ const WURZEL = path.resolve(__dirname, "../../../..");
 const BASIS = "b1eebe51f3";
 const DATEIEN = ["src/modules/chat/hooks.js", "src/modules/chat/components/MaChatSchichten.jsx",
   "src/modules/maTeamB1/TeamFil.jsx", "src/modules/maTeamB1/DispoFaden.jsx", "src/modules/antraege/components/SonstigeAntraegeBereich.jsx"];
+// MA-TELEFON 23.12 : « wartet auf Netz » dans la bulle (WartetAufNetz) et la clé du fil qu'elle lit (kvKey) — ces lignes seules
+const MA_TELEFON = /WartetAufNetz|kvKey/;
 describe("④ AUS à l'octet · forme des fichiers touchés (lot 2)", () => {
   it("même nombre de lignes qu'à b1eebe51f3 ; chaque ligne changée porte la clé", () => {
     try { execFileSync("git", ["cat-file", "-e", BASIS], { cwd: WURZEL, stdio: "ignore" }); } catch { return; }
@@ -110,7 +112,7 @@ describe("④ AUS à l'octet · forme des fichiers touchés (lot 2)", () => {
       const alt = execFileSync("git", ["show", `${BASIS}:${d}`], { cwd: WURZEL, encoding: "utf8", maxBuffer: 64 << 20 }).split("\n");
       const neu = fs.readFileSync(path.join(WURZEL, d), "utf8").split("\n");
       expect(neu.length, d).toBe(alt.length);
-      const anders = neu.filter((z, i) => z !== alt[i]);
+      const anders = neu.filter((z, i) => z !== alt[i] && !MA_TELEFON.test(z));
       expect(anders.length, d).toBeGreaterThan(0);
       for (const z of anders) expect(/dossierAudit|dossier_audit|gefallen|Gefallen/.test(z), `${d} : ${z.slice(0, 120)}`).toBe(true);
     }
