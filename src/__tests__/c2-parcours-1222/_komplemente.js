@@ -135,6 +135,12 @@ export const SPERRE_APP = Object.freeze([
 
 /** C2-ROLLEN16 (23.12) : l'alerte « Nachweis » mène à un écran du menu — une ligne d'App.jsx, retirée mot pour mot. */
 export const ROLLEN16_APP = Object.freeze([
+  // nav:mitte_je_profil_1223 (AUS : la barre et le menu d'hier) : la place du milieu au téléphone
+  Object.freeze([" import { mitteFuer, verdraengt } from \"../lib/mobbarMitte1223.js\";", ""]),
+  Object.freeze([" const mitte=mitteFuer(drole);   // nav:mitte_je_profil_1223", ""]),
+  Object.freeze(["{aktuell:view,mitte,\n", "{aktuell:view,\n"]),
+  Object.freeze([",mitte]); const menueVorn=useMemo(()=>{if(!mobbarSchmal||!mitte)return[];const o={aktuell:\"lage\",anzahl:2};return verdraengt(mobbarAnsichten(NAVS,nutzung,o),mobbarAnsichten(NAVS,nutzung,{...o,mitte}));},[NAVS,nutzung,mobbarSchmal,mitte]);   // nav:mitte_je_profil_1223", "]);"]),
+  Object.freeze(["{menueVorn.map(([id,lbl,ic])=><button key={\"vorn-\"+id} type=\"button\" className=\"tut-tor no-print\" style={{order:0}} data-anker={\"menue-vorn-\"+id} onClick={()=>{if(go(id))setMenuOpen(false);}}>{ic}<span>{tt(ohneKlammer(lbl).name)}</span></button>)}", ""]),
   Object.freeze(["import{useProjektierungSchalter}from\"../modules/projektierung/schalter.js\";const PlanspielFreigabe=faul(()=>import(\"../modules/planspielFassung/freigabe/PlanspielFreigabe.jsx\"));import FreigabeTuer from \"../modules/planspielFassung/freigabe/FreigabeTuer.jsx\";import{menueMitFreigabe as projektierungMenue,navMitFreigabe as projektierungNav}from\"../modules/planspielFassung/freigabe/schalter.js\";", "import{useProjektierungSchalter,projektierungMenue,projektierungNav}from\"../modules/projektierung/schalter.js\";"]),   // écran /planspiel_freigabe (planspiel:rechte_1223)
   Object.freeze(["{view===\"planspiel_freigabe\"&&<PlanspielFreigabe tt={tt}/>}{view===\"stamm\"&&<FreigabeTuer drole={drole} onZiel={oeffneZiel} tt={tt}/>}", ""]),
   Object.freeze(["qq.ausDokument&&ansichtenVon(drole).includes(\"dokumente\")?\"dokumente\":\"stamm\"", "qq.ausDokument?\"dokumente\":\"stamm\""]),
