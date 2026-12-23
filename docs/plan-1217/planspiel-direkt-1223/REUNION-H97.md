@@ -81,7 +81,7 @@ EN COURS · `reprise/c2-h97-tete-1223` @ **b41130646824e445050501dbd2086fd695791
 - Remplacés : ligne 4 → **e6786feab43** (PRÊT, deux lectures muettes de plus) ; ligne 1 → **b70c3732464** (PRÊT).
 - **Nouvel audit du Chef (revue 05, 23.12., 10:40)** : cinq fourches corrigent la page chez moi (coûts et trajet, crises, prévisions, autopilote, ville et direct). Une seule branche touche l'app : `c2/nach-update-planspiel-1223` (rester dans le Planspiel après une mise à jour automatique). Tout cela part avec la version suivante, sans attendre H97 si H97 n'est pas verte.
 - Migration de h96e : 20261223600000 seulement. Clés à allumer après la pose : `planspiel:fassung_geste_1223`, `planspiel:fassung_einstellen_1223`, `planspiel:fassung_stopp_1223`.
-- **CSS-BUERO, lots 1 et 2 : `c4/app-css-buero-1223` @ 77d5d5af2f2 (PRÊT)**, à réunir après CSS-SOCLE. Huit feuilles, aucune clé, aucune migration. `prets/CSS-BUERO.md`.
+- **CSS-BUERO, lots 1 à 5 : `c4/app-css-buero-1223` @ 9956e554fff (PRÊT, remplace 77d5d5af2f2)**, à réunir après CSS-SOCLE. Des feuilles seulement, aucune clé, aucune migration. `prets/CSS-BUERO.md`.
 
 ## 11:50, C2-ROUGES-SUITE : h96e réunie, suite entière en route
 
@@ -93,3 +93,4 @@ EN COURS · `reprise/c2-h97-tete-1223` @ **597fdd950ecf54ba24dc41612c8a88738b6b8
 - Joué : planspielFassung, planspiel1215/host, zwillingRegler, lauf4 et voisins : 8 588 verts, 1 banc corrigé et 2 délais de 20 s sous charge, verts rejoués seuls. Preuve à deux navigateurs verte à b3abed3fa74 : ouverture 8,0 s, un changement visible en 7,7 s.
 - Suite entière UTC lancée sur 1d9463795f9 (il n'y manque que la correction du contrôle des clés et son banc) ; chaque rouge corrigé au fil de l'eau, puis Berlin sur la tête finale.
 - Dehors : K5 45d9150008e (« PRÊT À JUGER », pas de verdict), K11 14443fe59c6 (« pas encore prêt »), lignes 6 à 13 (COORD4 n'a pas dit PRÊT).
+- **A2-TERRAIN, lots 1 à 5 : `c4/app-a2-terrain-1223` @ 0280e936ee9 (PRÊT)**, base 3ad4ba9ac80. Durchführung, Zeiterfassung, Präsenz, QM, Ziele des Tages, feuille Arbeitsunfall. Aucune clé, aucune migration. `prets/A2-TERRAIN.md`.

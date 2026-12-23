@@ -1,3 +1,89 @@
+# C4-ABNAHME-2 · réception de l'ordre 2 : l'« après » de la première réunion
+
+**VERDICT : PAS ENCORE BON.** Tête jugée : `c4/zwilling-smart-tete-1223` @ **1132842ae39**. Clés éteintes : rien n'a changé. Clés allumées : la Lage est bien meilleure, mais quatre défauts empêchent d'allumer (rouges 1 à 4).
+App montée, monde inventé, migrations 20261223200000 à 20261223361000 posées dans ce monde, clés `josan:zwilling_eins_1223` et `zwilling:nach_planspiel_1223` allumées au banc seulement. Outils et chiffres : `c4/smart-josan-abnahme-1223` @ 03ff9c6e7f6.
+
+## Avant / après
+| Quoi | Avant | Après |
+|---|---|---|
+| 44 questions (Geschäftsführung) | 17 bonnes | **22 bonnes**, 1 moins bonne |
+| « Was brennt heute? » | pris pour un ordre | répond (7 cas bloqués, 14 ouverts), chez Geschäftsführung et Administrator ; **encore un ordre chez les 13 autres profils du bureau** |
+| « Was passiert, wenn … ausfällt? » | répond, sans chemin vers la ville | répond, avec bouton vers la ville |
+| Clés éteintes, contre la base 3ad4ba9ac80 | | 44 réponses sur 44 identiques ; écrans de 4 profils au mot près (seule une durée d'attente a avancé d'une heure) |
+| Lage : lectures le matin | 156 / 135 (Administrator, Geschäftsführung), 74 à 94 ailleurs | **62 / 60**, 49 à 59 ailleurs |
+| Lage : lectures le soir | 138 / 131, 76 à 90 ailleurs | 134 / 128, **92 à 109 ailleurs : plus qu'avant** |
+| Lage : hauteur au téléphone | 11 à 44 écrans | 3 à 6 écrans |
+| Lage utile, processeur ×4 | 7 à 14,7 s | 3,7 à 5,8 s ; but 2 s non tenu |
+| `josan_gedaechtnis_lesen`, `smart_konto_lesen` | 3 et 2 fois | au plus une fois chacune |
+
+## Rouges, à corriger avant d'allumer
+1. **S2 · Un échange refusé par le Planungsassistent est exécuté par Josan.** « Tausche Bruno Probst-Probe und Cleo Musterfeld am 24.12.2026 » : le Planungsassistent dit « kann dort nicht hin … Der Tausch geht so nicht ». Josan dit « nicht beurteilbar — der Wochenplan oder die Stammdaten wurden nicht gelesen », offre quand même « Ja, ausführen » et l'écrit au plan. Attendu : pas jugé = pas de Ja, et le même juge que S6.
+2. **S2 · Une voiture en Werkstatt est attribuée sans un mot.** « Weise Joris Fernbach das Fahrzeug XX-UE 104 zu, am 24.12.2026 » : panne du jour, état Werkstatt ; ni avertissement ni refus, puis « durchgeführt ». La serrure du Fuhrpark (`fahrzeugNutzungssperre`) ne regarde que le TÜV. Attendu : le dire avant le Ja.
+3. **S2 et S6 · Les phrases que Josan passe au Planungsassistent y reçoivent « Das habe ich nicht verstanden ».** 4 sur 4 : Fülle, Kopiere, Such einen Ersatz. La même phrase « Such einen Ersatz … » tapée ensuite dans le même champ marche : elle semble jugée avant que la semaine soit prête.
+4. **S7 et S6 · Deux réponses contraires sur la même personne.** Joris Fernbach absent : Josan et la ville proposent Ida Fantasius et Sverre Morgental pour 325 BÜP (« zulässig, noch nicht geprüft ») ; le Planungsassistent dit « Niemand mit gültigem Nachweis für diese Funktion ist frei », et Josan lui-même le dit aussi à « Wer kann am 23.12. die 325 BÜP übernehmen? ».
+
+## Autres défauts, avec leur fenêtre
+| Fenêtre | Défaut |
+|---|---|
+| S7 | « Mit dem besten Ersatz bleiben in der ganzen Woche **225 Std.** offen » : 90 heures sont déjà passées ; la ville dit 135 en danger. |
+| S7 | « Wer ist **heute** abwesend? » répond « 2 Personen sind **diese Woche** abwesend ». Dans le monde : 3 acceptés et 1 demandé aujourd'hui. |
+| S7 | « Wer braucht ein Bett? » : « keine Entscheidung zu einem Bett offen » ; la ville nomme 6 personnes. |
+| S7 | Mémoire des décisions : le mot de code « geschaeftsfuehrung » s'affiche. |
+| S7 / COORD2 | La tête n'a pas le patch de page de S7 : le doigt ouvre la ville, **pas** le cas. Rejoué avec la page de h96e (630a1ddafe2) : l'Ausfall et la maison s'ouvrent. Un cas (« Was brennt heute? ») se perd à la **première** ouverture : « Dieser Fall steht nicht mehr in der Liste » (faux), puis le premier cas de la liste. Ouvertures suivantes : 3 sur 3 bonnes. |
+| Z0 / S7 | « Welche Entscheidungen warten auf die Geschäftsführung? » : 3 avant, **101** après ; la ville dit 3. |
+| Z0 / S5 | « Fehlende Leistungsnachweise: **16** » dans la Lage ; Josan et l'écran LN disent 4. |
+| Z0 / S5 | Le nombre « offen » de la Geschäftsführung bouge selon ce qui a été ouvert : 2, 3, 9 vus sur la Lage, 99 sur le bouton J de l'écran Assistent. |
+| S5 | Le soir, la Lage lit deux fois plus que le matin (`kv_tabellen_lesen_versioniert` 7 à 16 fois). |
+| S5 | Blocs de plus de 200 ms : encore 13 profils de bureau sur 15 (jusqu'à 613 ms). `zwilling_fakten_melden` 5 à 6 fois par ouverture. |
+| S5 | À 360, le bouton J couvre « Schicht besetzen » (Lage) et « Fragen » (Assistent). |
+| S2 | Krankmeldung : compte une Schicht **storniert** dans « Schichten in dieser Zeit ». |
+| S2 | Urlaub : un congé déjà « genehmigt » est montré comme « Offen, Nächster von … » (`antragOffen` au lieu de `antragWartetAufEntscheidung`). |
+| S2 | Ist-Zeiten et Tankbelege : que la personne n'a pas de compte se lit seulement **après** le Ja. |
+| S6 | Jour ignoré : « Ersatz … am 24.12.2026 » et « Was wäre, wenn … am Donnerstag » rendent aussi les 22., 23. et 25.12. |
+| S6 | « Fülle die KW 52 » alors que la KW 52 est à l'écran : « Zeig bitte zuerst diese Woche an ». « Fülle die offenen Posten » sans jour : pas compris. |
+| S3 | Mitarbeiter, « Wo ist mein Treffpunkt? » : toujours refusé. |
+
+## Les gestes de Josan (Selbstständigkeit sur Stufe 3 dans le monde inventé)
+Rien n'a été écrit avant un Ja. Un nom inconnu arrête l'ordre.
+| Geste | Ja | Retour |
+|---|---|---|
+| Leistungsnachweise, Aufgabe zuweisen, Abteilung fragen, Werkstatt-Termin | exécuté | joué, bon |
+| Rückgabe, Protokoll | exécuté | joué : seconde nouvelle proposée, avec son propre Ja |
+| Aufgabe verschieben, Fahrzeug, Tausch, Bestätigung erinnern, Dokument, Wache, Dauerauftrag, « Erinnere mich » | exécuté | proposé, **pas joué** |
+| Abweichung | exécuté | aucun, et la carte le dit avant |
+| Tankanfrage, Urlaub, Krankmeldung | ouvre l'écran, comme prévu | – |
+| Ist-Zeiten, Tankbelege | refusé par le serveur : ces personnes n'ont pas de compte dans le monde inventé | non fait |
+| Aufgabe ablehnen, Besatzung, Material nicht erhalten | non fait : rien à refuser, pas de Fahrt, pas de Meldung dans ce monde | non fait |
+Les ordres exécutés se retrouvent dans « Was haben wir entschieden, und was wurde daraus? ». Avec la Stufe d'origine du monde, « Aufgabe zuweisen » prépare et ouvre l'écran, sans envoyer.
+
+## Ce qui attend S1 (107 questions), pas compté comme défaut
+Personen heute (nombre), Baustellen, Mitarbeiter, Nächte ; nächste Woche abwesend, unvollständige Schichten, Stunden in Gefahr, Ruhezeit, Änderungen, Resturlaub, abgelehnte LN, Scans, Protokolle, überfällige Maßnahmen, « Was ist heute meins? », « Was hat Josan verhindert? », freie Fahrzeuge, Führerschein (date future dite « abgelaufen »). À rejouer à son arrivée.
+
+## Par profil, avant → après (360 × 780)
+| Profil | Lesungen Morgen | Lesungen Abend | nützlich s | nützlich ×4 s | längster Block ms | Block ×4 | Schirme hoch |
+|---|---|---|---|---|---|---|---|
+| master | 156 → 62 | 138 → 134 | 3,2 → 2,2 | 12,0 → 4,7 | 688 → 483 | 3067 → 1866 | 43 → 5 |
+| chefin | 135 → 60 | 131 → 128 | 3,6 → 1,9 | 14,7 → 5,0 | 775 → 613 | 4790 → 1972 | 44 → 6 |
+| teamleiter | 81 → 53 | 81 → 102 | 2,8 → 2,0 | 10,0 → 4,2 | 475 → 398 | 3072 → 1793 | 15 → 4 |
+| einsatzleiter | 94 → 59 | 90 → 109 | 2,7 → 2,1 | 10,2 → 5,8 | 332 → 328 | 2571 → 1558 | 18 → 4 |
+| statistiker | 74 → 50 | 76 → 94 | 2,4 → 2,1 | 9,6 → 4,1 | 504 → 334 | 2833 → 1301 | 12 → 4 |
+| kraftstoff | 81 → 50 | 80 → 96 | 2,9 → 1,9 | 7,0 → 3,9 | 395 → 230 | 2382 → 708 | 12 → 4 |
+| fuhrpark | 83 → 54 | 84 → 101 | 3,2 → 1,9 | 8,3 → 3,7 | 448 → 239 | 2856 → 687 | 14 → 4 |
+| verwaltung | 79 → 55 | 79 → 106 | 3,1 → 2,0 | 8,7 → 3,8 | 454 → 284 | 1801 → 1207 | 14 → 4 |
+| lohn | 77 → 49 | 77 → 97 | 2,7 → 1,8 | 9,8 → 3,9 | 380 → 177 | 2161 → 704 | 12 → 4 |
+| material | 78 → 53 | 79 → 92 | 2,8 → 1,8 | 7,6 → 3,7 | 400 → 171 | 2137 → 759 | 13 → 4 |
+| lnb | 75 → 52 | 79 → 93 | 2,6 → 1,8 | 10,1 → 4,1 | 457 → 330 | 3382 → 2032 | 13 → 3 |
+| projektmanager | 82 → 55 | 83 → 104 | 2,7 → 2,1 | 9,5 → 3,9 | 377 → 353 | 2562 → 1305 | 13 → 4 |
+| unterkunft | 80 → 54 | 80 → 102 | 2,6 → 1,9 | 8,7 → 3,9 | 385 → 210 | 2136 → 1020 | 13 → 4 |
+| fahrgemeinschaft | 78 → 51 | 89 → 101 | 2,5 → 1,8 | 10,2 → 4,3 | 446 → 207 | 2161 → 736 | 11 → 4 |
+| qm | 83 → 53 | 79 → 108 | 2,7 → 1,9 | 8,8 → 4,6 | 528 → 425 | 3477 → 1848 | 13 → 4 |
+| mitarbeiter | 26 → 27 | 25 → 27 | 1,5 → 1,6 | 3,7 → 3,2 | 165 → 253 | 777 → 765 | 2 → 2 |
+
+## Non fait
+Vrai téléphone, vraie adresse, vraies données, réseau lent, mode sombre. À 768 et 1440, seulement la Lage de deux profils : rien ne déborde. Les 44 questions avec clés allumées : Geschäftsführung seule. Prüfassistent : pas joué. Les phrases en cinq autres langues : une seule essayée, en français (« Demande les pointages manquants »), pas comprise. La ligne 45 n'est pas encore rejouée sur la page changée depuis h96c.
+
+---
+
 # C4-ABNAHME-2 · réception de l'ordre 2 (Smart et Josan-Assistent) : l'épreuve et la mesure « avant »
 
 Base mesurée : **c8df5beecde** (h96c), app montée, monde inventé, carte CLES-PROD-1223-H96. Aucune vraie donnée. Épreuve : branche `c4/smart-josan-abnahme-1223` @ **bf1eec775df**, dossier `scripts/smart-josan-1223/`.

@@ -14,12 +14,27 @@ Mesure : `scripts/css-messung-1223/messen.mjs` (app montée, monde inventé). Pr
 | Durchführung | Präsenz-Kontrolle illisible à 768, colonnes décalées | corrigé |
 | Lage | bandeau trop court, place du J comptée deux fois | corrigé ; « Schön, dass du da bist. » un peu pâle (4,14) |
 | Koordination, Aufgaben | cartes collées, repère de lieu décroché | corrigé ; un titre très long s'arrête à deux lignes (texte entier au survol) |
+| Tagesübersicht | icônes décentrées, « ablehnen » à la ligne | corrigé |
+| Kosten-Zuordnung, Kostenmodell | valeurs coupées, libellés décalés | corrigé |
+| Wirtschaft | « Frist » sans cadre, pastilles de travers, texte pâle | corrigé |
+| Rentabilität | « Kunde » sur le bord de la carte | corrigé ; le tableau large glisse dans son cadre |
+| Audit-Mappe | tableau hors de l'écran à 1024 | corrigé |
+| Verlauf, Dokumentation, Mein Konto | champs de hauteurs différentes | corrigé |
+| Datencenter | gestes coupés à 1440, dates sans cadre | corrigé ; sous 1440 le tableau glisse, les gestes restent |
+| Abwesenheiten | « Krankmeldung ohne AU » mot par mot | corrigé |
+| Dokumente | étiquettes qui se touchent | corrigé |
+| Übergabe-Protokolle, Auto ↔ Mitarbeiter, Fahrten | gris fixe en sombre, case et date décalées | corrigé |
+| Zahlen-Cockpit, Überwachung, Notation, Kosten | année, flèches et boutons collés ou décalés | corrigé |
+| Abweichungen, Fahrgemeinschaft, Unterkunft, WhatsApp, Speicher, QM, Leistungsnachweise, Material-Überblick, Wochen-Übersicht | carte du Zwilling collée | corrigé |
+| Entscheidungen, Assistent, Wochenbilanz, Baustellen-Postfach, Lohn (4), Monat, Kraftstoff, Material, Ziele, Schulungen, PSA, Urlaub, Medizin, Berichte, Bestätigungen, System-Health, ADAC, TÜV, Versicherung, Führerscheine, Kfz-Kosten, Fahrzeugpostfach, Ereignisse, Team | rien de cassé vu en clair à 1440 | regardé |
 
 ## Chez d'autres
 - **A1** : « noch keine Rechnung zu den A-Nummern dieser Woche » a un gris écrit en dur (`#8894A2`, `App.jsx` vers 11210), contraste 2,89. `App.jsx` est gardé par comparaison, je n'y touche pas.
 - **A1** : à l'ordinateur, le tableau du Wochenplan commence environ 2000 plus bas que le haut de la page.
+- **CSS-SOCLE** : à l'ordinateur, un champ de texte fait 38 de haut, une liste de choix 44 : les libellés d'une rangée se décalent. Corrigé écran par écran ; une règle commune serait plus propre. De même, un libellé `.lbl` colle à son champ.
+- **Z0** : `.zvh-tag` (`verhalten/stil.js` ligne 23) : « Fahrzeug und Fahrer » sort de sa colonne (132 pour 120).
+- **P7-LOHN** : Stundenlöhne : un grand vide avant la carte du Zwilling (vu, pas cherché).
 - **CSS-SOCLE** : la page saute encore au chargement à 768 : Aufgaben 0,95, Koordination 0,78, Durchführung 0,23.
 
 ## Reste à faire
-Tous les autres écrans du bureau, les autres profils, les fenêtres ouvertes, le sombre à toutes les largeurs. Prochains, d'après la mesure commune : Auditmappe, Cockpit, Entscheidungen, Fahrzeug-Protokoll, Mein Konto, Showroom, Quartal, Statistik, Verlauf.
-`ui:responsive_gesamt` reste éteinte : pas étudiée ici.
+Les fenêtres ouvertes, le sombre et 1906 pour les écrans pas encore vus, les mêmes écrans chez les autres profils, un regard sur 768 et 1024 là où seule la mesure est passée. `ui:responsive_gesamt` reste éteinte : pas étudiée ici.
