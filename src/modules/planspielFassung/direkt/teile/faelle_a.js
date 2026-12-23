@@ -3,7 +3,8 @@
 // Les scripts nommaient un chantier, une plaque, des jours ; ici une règle les trouve (faelle/regeln.js), et prend par sorte le cas qui a le plus
 // d'heures en danger, puis le plus proche. Le reste est compté dans « weitere ». Une sorte absente ne donne aucun cas : rien d'inventé.
 // `rechnung` = ce que le Bauer du Rechenkern doit rejouer : ids (Schichten), ev (événements), kand (Schicht des candidats), wenn (supposition).
-import { offeneSchichten, jeBaustelle, kennung, tageText, zahlwort, gross, zahl, de, plusTage, wochentag, zusagenOffen, absagen, tuevAbgelaufen, sonntagVon } from '../faelle/regeln.js'
+import { kernMerk } from '../kern/merk.js'
+import { offeneSchichten, abwesendeSchichten, eiligZuerst, jeBaustelle, kennung, tageText, zahlwort, gross, zahl, de, plusTage, wochentag, zusagenOffen, absagen, tuevAbgelaufen, sonntagVon } from '../faelle/regeln.js'
 import { berlin, kwVon } from '../kontext.js'
 const JE_SORTE = 1, summe = (l, f) => Math.round(l.reduce((n, x) => n + (f(x) || 0), 0) * 10) / 10
 const bed = (o) => ((o && o.bedingungen) || []).map((b) => ({ titel: b.titel, text: b.text, zustand: b.zustand })), punkt = (o, art) => ((o && o.punkte) || []).find((p) => String(p.id || '').endsWith('|' + art)) || null
@@ -29,6 +30,21 @@ export function faelleA({ FW, WO, SP, FUNKNAME, BAU, VORSCHLAG, HEUTEROT, LAGE, 
       folgen: [{ ort: 'wochenplan', was: g.length === 1 ? 'Im Wochenplan steht für diesen Tag keine Person.' : 'Im Wochenplan steht für diese Tage keine Person.', stunden: st, zustand: 'blockiert' }, ...ids.map((id, j) => ({ ort: 'einsatzleitung', was: `${name}, ${wann(eng.get(id).segment)}: findet so nicht statt`, stunden: je[j], zustand: eng.get(id).segment.von <= min ? 'verloren' : 'offen', objekt: objekte[j] })), { ort: 'berichte', was: 'Ohne Schicht kein Leistungsnachweis.', stunden: st, zustand: 'betroffen' }, { ort: 'projektmanager', was: 'Prüft Auftrag, Menge und Termin.', stunden: st, zustand: 'betroffen' }, { ort: 'finanzen', was: 'Ohne Nachweis keine Rechnung für diese Stunden.', stunden: st, zustand: 'betroffen' }],
       ersatz: kandidaten(naechste(g).id), optionen: k.optionen, ohneOption: k.kein, gesten: ge(o), ereignisse: e.slice(-8), rechnung: { ids, kand: naechste(g).id } })
   }))
+  // 2a · une personne eingeteilt est abwesend : un cas à part, il ne prend la place d'aucun autre. Un refus déjà montré plus bas (3) n'est pas dit deux fois.
+  fall('Stelle unbesetzt', () => {
+    const nein = new Set(); try { const h = absagen(BAU.mitarbeiter.m.objekte, WK, eng, ZT.tagVon, min).find((x) => FW.maMap.has(String(x.o.id).replace(/^mitarbeiter:/, ''))); if (h) h.ids.forEach((i) => nein.add(i)) } catch { /* la maison Mitarbeiter n'est pas lue : le cas 3 le dit */ }
+    const ga = jeBaustelle(abwesendeSchichten(WO.welt, WK, min, ZT.tagVon).filter((x) => !nein.has(x.id))).sort(eiligZuerst(min, (g) => g.map((x) => x.von)))
+    ga.slice(0, JE_SORTE).forEach((g, i) => {
+      const x = naechste(g), id = x.id, oid = bauId(id), o = elObj(oid), n = x.fehlt.reduce((s, f) => s + f.soll - f.ist, 0), je = o && o.stunden != null ? Math.round((o.stunden / x.da) * 10) / 10 : dauer(id), st = Math.round(je * n * 10) / 10, k = kombi([id]), e = vl((q) => q.objekt === oid), b = beginn(x), name = x.baustelle, f1 = x.fehlt[0], fn = FUNKNAME(f1.funktion), wo = x.tag === heute ? 'heute' : 'am ' + de(x.tag), eine = n === 1
+      aus.push({ id: 'abwesend-' + kennung(name), sorteId: 'abwesend', sorte: 'Stelle unbesetzt', titel: x.fehlt.length === 1 ? `${name}: ${eine ? 'eine' : zahlwort(n)} ${fn} ${eine ? 'fällt' : 'fallen'} ${wo} aus` : `${name}: ${zahlwort(n)} Stellen fallen ${wo} aus`,
+        was: x.fehlt.length === 1 ? `Verlangt ${f1.soll === 1 ? 'ist eine' : 'sind ' + zahlwort(f1.soll)} ${fn}, ${eine ? (f1.soll === 1 ? 'die eingeteilte Person ist' : 'eine eingeteilte Person ist') : zahlwort(n) + ' eingeteilte Personen sind'} abwesend.` : `Abwesend: ${x.fehlt.map((f) => `${f.soll - f.ist} × ${FUNKNAME(f.funktion)}`).join(', ')}.`,
+        ursache: eine ? 'Die eingeteilte Person ist an diesem Tag als abwesend eingetragen.' : 'Die eingeteilten Personen sind an diesem Tag als abwesend eingetragen.', ort: 'einsatzleitung', objekt: oid, objekte: [oid], baustelle: name, person: null,
+        stunden: st, stundenText: `${zahl(st)} Std. ${eine ? 'dieser Stelle' : 'dieser Stellen'}`, frist: b.text, fristIso: b.iso, zustaendig: 'einsatzleiter', seit: e.length ? e[e.length - 1].t : null, zustand: 'blockiert', signal: sig, weitere: weitere(ga, i),
+        ablauf: ablaufKat('d1_app_ersatz_kette', 1, 'sofort'), bedingungen: bed(o),
+        folgen: [{ ort: 'wochenplan', was: `Im Wochenplan ${eine ? 'steht eine Person, die abwesend ist' : 'stehen Personen, die abwesend sind'}.`, stunden: st, zustand: 'blockiert' }, { ort: 'einsatzleitung', was: `${name}, ${wann(eng.get(id).segment)}: Team nicht vollständig`, stunden: st, zustand: 'offen', objekt: oid }, { ort: 'berichte', was: `Ohne Ersatz fehlen ${zahl(st)} Std. im Leistungsnachweis.`, stunden: st, zustand: 'betroffen' }],
+        ersatz: kandidaten(id), optionen: k.optionen, ohneOption: k.kein, gesten: [{ name: 'Schicht besetzen', ziel: '/?ort=' + encodeURIComponent(kastenPfad(x.tag, id)) }], ereignisse: e.slice(-9), rechnung: { ids: [id], kand: id } })
+    })
+  })
   // 2 · une place n'est pas occupée (une Schicht par chantier : la plus proche)
   const gp = jeBaustelle(offen.posten)
   fall('Stelle unbesetzt', () => gp.slice(0, JE_SORTE).forEach((g, i) => {
@@ -55,13 +71,13 @@ function ausDrei({ aus, fall, FW, WO, BAU, VORSCHLAG, HEUTEROT, LAGE, ZT, heute,
   const haus = (d, name) => { const o = BAU[d] && BAU[d].m && BAU[d].m.objekte; if (!o) throw new Error(`${name}: nicht gelesen`); return o }, L = () => haus('mitarbeiter', 'Mitarbeiter'), stObj = (id) => { const o = elObj(bauId(id)); return o && o.stunden != null ? o.stunden : null }
   // 3 · Zusage abgelehnt
   fall('Zusage abgelehnt', () => {
-  const ab = absagen(L(), WK, eng, ZT.tagVon, min).filter((x) => pid(x.o.id))[0]
+  const alleAb = absagen(L(), WK, eng, ZT.tagVon, min).filter((x) => pid(x.o.id)), ab = alleAb[0]
   if (ab) {
     const { o, ids, tage } = ab, p = pid(o.id), name = [...new Set(ids.map((i) => eng.get(i).baustelle))].join(' und '), n = ids.length
     const ev = ab.laeufe.map(([von, bis]) => ({ art: 'ausfall', personId: p, von, bis })), r = kernR(ev), e = vl((x) => (x.personId === p && ['bestaetigung', 'plan'].includes(String(x.art).split('.')[0])) || (x.wer === o.name && /bestaetigung/.test(x.art))), wort = tage.map(de)
     const abl = ablaufMod('abwesenheit_ersatz', 2, 'vor Schichtbeginn')
     aus.push({ id: 'abgesagt-' + kennung(name), sorteId: 'abgesagt', sorte: 'Zusage abgelehnt', titel: `${name}: ${nurWort(n, 'eine Schicht', 'Schichten')} abgelehnt`, was: `${n === 1 ? 'Eine Schicht' : gross(zahlwort(n)) + ' Schichten'} am ${wort.length > 1 ? wort.slice(0, -1).join(', ') + ' und ' + wort[wort.length - 1] : wort[0]} ${n === 1 ? 'ist' : 'sind'} abgelehnt. Ein Ersatz fehlt.`, ursache: 'Die eingeteilte Person hat in der App abgelehnt.',
-      ort: 'einsatzleitung', objekt: bauId(ids[0]), objekte: ids.map(bauId), personObjekt: o.id, baustelle: name, person: o.name, personId: p, stunden: std((r.summe || {}).minuten) || ab.stunden, frist: de(tage[0]), fristIso: tage[0], zustaendig: 'einsatzleiter', seit: (e.find((x) => /abgelehnt/.test(x.text)) || {}).t || null, zustand: 'blockiert', signal: 'Schicht abgelehnt, ohne Ersatz',
+      ort: 'einsatzleitung', objekt: bauId(ids[0]), objekte: ids.map(bauId), personObjekt: o.id, baustelle: name, person: o.name, personId: p, stunden: std((r.summe || {}).minuten) || ab.stunden, frist: de(tage[0]), fristIso: tage[0], zustaendig: 'einsatzleiter', seit: (e.find((x) => /abgelehnt/.test(x.text)) || {}).t || null, zustand: 'blockiert', signal: 'Schicht abgelehnt, ohne Ersatz', ...(alleAb.length > 1 ? { weitere: alleAb.length === 2 ? '1 weitere Person hat abgelehnt' : `${alleAb.length - 1} weitere Personen haben abgelehnt` } : {}),
       ablauf: abl && { ...abl, name: 'Absage: Ersatz und Folgen' }, folgen: folgenVon(r, start('mitarbeiter', `Die Person sagt für ${tage.length === 1 ? 'einen Tag' : zahlwort(tage.length) + ' Tage'} ab.`, null, 'abgelehnt')), ersatz: kandidaten(ids[0]), optionen: optVon(r), ohneOption: ohneO(r), gesten: ge(o), ereignisse: e.slice(-8), rechnung: { ev, kand: ids[0] } })
   }
   })
@@ -107,7 +123,7 @@ function ausDrei({ aus, fall, FW, WO, BAU, VORSCHLAG, HEUTEROT, LAGE, ZT, heute,
 export const teil = {
   name: 'faelle_a', braucht: ['FW', 'BAU', 'WO', 'SP', 'FUNKNAME', 'VERLAUF', 'VORSCHLAG', 'HEUTEROT'], liefert: ['FAELLE_A'], tabellen: [],   // tout vient des Teile nommés dans `braucht`
   async rechne(K) {
-    const [ZT, LAGE] = await Promise.all([import('../../../v2/kern/zeit.js'), import('../../../planspiel1215/host/plan1222/simkern/lage.js')])
-    return { FAELLE_A: faelleA({ FW: K.FW, BAU: K.BAU, WO: K.WO, SP: K.SP, FUNKNAME: K.FUNKNAME, VERLAUF: K.VERLAUF, VORSCHLAG: K.VORSCHLAG, HEUTEROT: K.HEUTEROT, LAGE, ZT, heute: K.heute, jetzt: K.jetzt }) }
+    const [merk, ZT, LAGE] = await Promise.all([kernMerk(K), import('../../../v2/kern/zeit.js'), import('../../../planspiel1215/host/plan1222/simkern/lage.js')])
+    return { FAELLE_A: faelleA({ FW: { ...K.FW, kernR: (e, o) => K.FW.kernR(e, { ...o, merk }) }, BAU: K.BAU, WO: K.WO, SP: K.SP, FUNKNAME: K.FUNKNAME, VERLAUF: K.VERLAUF, VORSCHLAG: K.VORSCHLAG, HEUTEROT: K.HEUTEROT, LAGE, ZT, heute: K.heute, jetzt: K.jetzt }) }
   },
 }

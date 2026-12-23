@@ -57,10 +57,11 @@ export function gewichtAnzeige(gewichte, profil) {
  * @param faelle   la file (Kompass)
  * @param heute    AAAA-MM-JJ (Berlin)
  * @param zeitraum "woche" | "vorwoche" | "naechste" | "w:N"
+ * @param opt      { gemerkt } : voir leitstandRechnen (leitstandPremium/modell.js)
  * @returns { zeitraum, kw, fenster, text, basis, luecke, glieder[7], engpass, gewichte, soll, modell } | null (plan pas lu)
  */
-export function wocheQuelle(daten, faelle = [], heute, zeitraum = "woche") {
-  const r = leitstandRechnen(daten, faelle, heute, zeitraum);
+export function wocheQuelle(daten, faelle = [], heute, zeitraum = "woche", opt = {}) {
+  const r = leitstandRechnen(daten, faelle, heute, zeitraum, opt);
   if (!r) return null;
   const k = r.kette;
   const basis = k.glieder[0] && k.glieder[0].gemessen ? num(k.glieder[0].wirksam) : null;

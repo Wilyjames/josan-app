@@ -88,12 +88,13 @@ const mitFrist = (p, ms, steuer) => { let uhr; return Promise.race([p, new Promi
  * le touchent et `alt` = ses propres résultats d'avant (null tous les deux si tout est à lire) : il peut alors ne relire que ce qui a changé.
  * `reihe` : Map nom → ms du passage d'avant ; à besoins égaux, les courts passent devant : la page reçoit quelque chose plus tôt.
  * `luecken` d'une ligne : les sources tombées d'un Teil livré quand même ; `gefallen` du passage : ce qui est tombé et qu'aucune ligne ne nomme.
+ * `vorher` : les sources tombées au premier temps d'une ouverture (oeffnen.js) ; elles restent nommées tant qu'elles n'ont pas répondu.
  * `zeuge` : qui dit qu'une lecture est tombée sur la copie de l'appareil (frisch.js) ; null = ne pas demander.
  * Un Teil `eilig: true` (un geste d'un collègue à montrer tout de suite) passe avant les courts : sinon, plus long qu'eux, il attend toute la file.
  * Rend le compte rendu : par Teil { name, zustand, ms, stau, grund }, zustand = 'fertig' | 'fehler' | 'gesperrt' (pas le droit) |
  * 'ausgelassen' (il lui manque un résultat) | 'behalten' | 'abgebrochen'.
  */
-export async function laufen(K, teile, { nur = null, tabellen = null, reihe = null, melde = null, atmen = durchatmen, maxMs = TEIL_MAX_MS, gleichzeitig = 1, abbruch = null, zeuge = zeugeNeu } = {}) {
+export async function laufen(K, teile, { nur = null, tabellen = null, reihe = null, melde = null, atmen = durchatmen, maxMs = TEIL_MAX_MS, gleichzeitig = 1, abbruch = null, zeuge = zeugeNeu, vorher = [] } = {}) {
   const { folge, fehler, von } = ordnen(teile), bericht = [], t0 = Date.now(), offen = [...folge], laeuft = new Map(), fertig = new Set(), neuWert = new Set(), neuSpur = new Set(), tab = tabellen ? [...tabellen] : null
   const ohr = gefallenHoeren(K.sb), luecken = K.luecken || new Map(), verdacht = new Set(), nurAllein = (t) => !!t.allein || verdacht.has(t.name), gesagt = new Set(), offenVon = (t) => L(t.liefert).some((w) => luecken.has(w))
   const setz = (t, e) => { const z = { name: t.name, ...e }; bericht.push(z); if (melde) try { melde(z, t, K) } catch { /* l'écran ne casse pas la lecture */ } }
@@ -153,7 +154,7 @@ export async function laufen(K, teile, { nur = null, tabellen = null, reihe = nu
       if (atmen) await atmen()   // laisse le navigateur dessiner entre deux Teile
     }
   } finally { clearInterval(puls); ohr.ende(); if (Z) Z.halt() }
-  return { bericht, fehler, gefallen: [...ohr.seit(0), ...ohr.fehlend()].filter((n) => !gesagt.has(n) && !bericht.some((e) => (e.kopie || []).some((k) => k === '*' || 'app_state#' + k === n))), ms: Date.now() - t0, gelesen: K.jetzt, abgebrochen: zu() }
+  return { bericht, fehler, gefallen: [...new Set([...L(vorher).filter((n) => !ohr.da(n)), ...ohr.seit(0), ...ohr.fehlend()])].filter((n) => !gesagt.has(n) && !bericht.some((e) => (e.kopie || []).some((k) => k === '*' || 'app_state#' + k === n))), ms: Date.now() - t0, gelesen: K.jetzt, abgebrochen: zu() }
 }
 
 /** Tous les Teile et Bauer du dossier, sans registre partagé. */

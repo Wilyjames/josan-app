@@ -56,7 +56,8 @@ export function gefallenHoeren(sb) {
   const rest = sb && sb.rest, echt = rest && rest.fetch, stand = new Map()
   const seit = (m) => [...stand].filter(([, s]) => s.am > m && s.gut === false).map(([n]) => n)
   const fehlend = () => [...stand].filter(([, s]) => s.gut === null).map(([x]) => x)
-  if (typeof echt !== 'function') return { marke, seit, fehlend, ende() {} }
+  const da = (x) => !!(stand.get(x) || {}).gut   // sa dernière réponse est bonne
+  if (typeof echt !== 'function') return { marke, seit, fehlend, da, ende() {} }
   const neu = (u, o) => {
     const q = quellenDer(u, o), p = echt(u, o); if (!q.length || !p || typeof p.then !== 'function') return p
     const merke = (gut) => { n++; for (const x of q) stand.set(x, { gut, am: n }) }
@@ -70,5 +71,5 @@ export function gefallenHoeren(sb) {
     }, (x) => { merke(false); throw x })
   }
   rest.fetch = neu
-  return { marke, seit, fehlend, ende() { if (rest.fetch === neu) rest.fetch = echt } }
+  return { marke, seit, fehlend, da, ende() { if (rest.fetch === neu) rest.fetch = echt } }
 }

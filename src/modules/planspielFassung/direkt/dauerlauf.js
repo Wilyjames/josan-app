@@ -18,6 +18,7 @@
 import { betroffen, laufen } from './lauf.js'
 import { mitLeseFenster } from './leseFenster.js'
 import { vorn } from './vorn.js'
+import { ersteTeile, berichtEins, REST } from './oeffnen.js'
 import { zeugeNeu, wiederDa } from './frisch.js'
 import { aufLeseFehler } from '../../../lib/leseFehler.js'
 
@@ -26,7 +27,7 @@ export const WIEDER_MS = Object.freeze([10000, 30000, 60000, 300000]), GLEICH_MS
 /** À relire : tombé, ou livré avec une source tombée (gefallen.js). */
 const schadhaft = (e) => e.zustand === 'fehler' || !!(e.luecken && e.luecken.length)
 
-export function dauerlaufNeu({ teile: alle, kontext, fertig = null, stueck = null, melde = null, ruheMs = 400, ruheMaxMs = 2000, gleichzeitig = 3, maxMs, wiederMs = WIEDER_MS, atmen, fenster = true, zeuge = zeugeNeu, auf = aufLeseFehler, wieder: daWieder = wiederDa } = {}) {
+export function dauerlaufNeu({ teile: alle, kontext, fertig = null, stueck = null, melde = null, ruheMs = 400, ruheMaxMs = 2000, gleichzeitig = 3, maxMs, wiederMs = WIEDER_MS, atmen, fenster = true, zeuge = zeugeNeu, auf = aufLeseFehler, wieder: daWieder = wiederDa, inZweiZeiten = () => false } = {}) {
   const teile = vorn(alle), lesend = (sb, fn) => (fenster ? mitLeseFenster(sb, fn) : fn())
   let K = null, bericht = null, reihe = new Map(), laeuft = null, ganz = false, tab = new Set(), neuLesen = false, ruhe = null, seit = 0, wieder = null, fehlschlaege = 0, steuer = null, aus = false, paesse = 0, ganzNachholen = false, nurTeil = false, kopie = []
   /**
@@ -57,7 +58,14 @@ export function dauerlaufNeu({ teile: alle, kontext, fertig = null, stueck = nul
         const alles = g || !K || neu.heute !== K.heute || neu.profil !== K.profil, nur = alles ? null : betroffen(teile, t), tabellen = alles ? null : [...t]
         // rien de touché et rien à rattraper : pas de passage pour rien
         if (nur && !nur.size && bericht && !bericht.some(schadhaft)) continue
-        paesse++; nurTeil = !!nur; const r = await lesend(neu.sb, () => laufen(neu, teile, { tabellen, reihe, melde: ansagen, maxMs, gleichzeitig, zeuge, abbruch: steuer.signal, ...(atmen ? { atmen } : {}) }))
+        paesse++; nurTeil = !!nur; const o = { reihe, melde: ansagen, maxMs, gleichzeitig, zeuge, abbruch: steuer.signal, ...(atmen ? { atmen } : {}) }
+        const r = await lesend(neu.sb, async () => {
+          const erste = !K && fertig && inZweiZeiten() ? ersteTeile(teile) : []; if (!erste.length) return laufen(neu, teile, { ...o, tabellen })
+          neu.erst = true; const a = await laufen(neu, erste, o); neu.erst = false; if (aus || a.abgebrochen) return a
+          // la ville peut s'ouvrir ; ce premier état n'est ni un compte rendu ni une « dernière lecture » : le passage continue
+          if (['D1', 'D2', 'Z_kern'].every((w) => neu.werte.has(w))) try { await fertig({ K: neu, bericht: a.bericht, fehler: a.fehler, gefallen: a.gefallen, ms: a.ms, gelesen: a.gelesen, teilweise: true, nichtGelesen: [], erst: erste }) } catch { /* l'écran ne casse pas la lecture */ }
+          const b = await laufen(neu, teile, { ...o, tabellen: [REST], vorher: a.gefallen }); return { ...b, ms: a.ms + b.ms, bericht: berichtEins(a.bericht, b.bericht) }
+        })
         if (aus || r.abgebrochen) break
         K = neu; bericht = r.bericht; for (const e of bericht) if (e.zustand === 'fertig') reihe.set(e.name, e.ms)
         kopie = [...new Set(bericht.flatMap((e) => e.kopie || []))]

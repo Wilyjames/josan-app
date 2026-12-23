@@ -13,6 +13,7 @@ export const teil = {
     /* Ohne K1 stehen die Horizonte und Szenarien der Häuser da: Das wird gesagt */
     for (const [n, wo] of [['KOMMTBAU', 'motor kommt'], ['SZENBAU', 'motor halt']]) if (da(n) == null) (D2.ng ||= []).push([wo, 'von jetzt an nicht neu gerechnet'])
     if (da('DRAN') == null) (D2.ng ||= []).push(['wer ist dran', 'nicht gelesen: es steht das zuständige Profil da'])
+    if (K.erst) D2.wird = 1   // erster Schritt einer Öffnung (oeffnen.js): die Seite sagt „wird gelesen“ statt „nicht gelesen“
     return { D2: d2Fuer(D2, K.profil) }   // Beträge nur mit dem Recht der App darauf (ich.js)
   },
 }

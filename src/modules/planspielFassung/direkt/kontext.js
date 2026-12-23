@@ -47,6 +47,8 @@ export function kontextNeu({ sb = null, jetzt = Date.now(), profil = 'chefin', a
     letzte,
     /** Par Teil : l'empreinte de ce qu'il pose dans l'app sans le livrer (voir `spur`, lauf.js). */
     spuren,
+    /** Le premier temps d'une ouverture (oeffnen.js) : un Teil lent ne livre que ce qui ouvre la ville. */
+    erst: false,
     /** Par nom livré : les sources tombées pendant son calcul (gefallen.js). Il sera relu. */
     luecken,
     atmen: durchatmen, inScheiben,

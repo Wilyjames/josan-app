@@ -55,6 +55,15 @@ describe('eine verschluckte Lesung', () => {
     w.status = 400; w.text = '{"message":"Die Funktion ist ausgeschaltet"}'; b = await w.lauf(a.K, T0 + 1000); expect(b.r.gefallen).toEqual([])
     w.status = 500; w.text = 'kaputt'; w.teile[0].sagtSelbst = true; b = await w.lauf(a.K, T0 + 1000); expect(b.z.kosten).toMatchObject({ zustand: 'fertig' }); expect(b.z.kosten.luecken).toBeUndefined()
   })
+  it('eine Öffnung in zwei Schritten: was im ersten fiel, bleibt genannt, bis es wieder antwortet', async () => {
+    const lauf = async (wiederGelesen) => {
+      let n = 0; const da = [], sb = { rest: { fetch: async () => new Response('[]', { status: n++ ? 200 : 500 }) } }, liest = (K) => K.sb.rest.fetch(U + 'app_state?key=eq.state%3Aconf', {})
+      const teil = (name, liefert, rechne = async () => ({})) => ({ name, braucht: [], liefert: [liefert], tabellen: [], rechne: async (K) => ({ [liefert]: 1, ...(await rechne(K)) }) })
+      const teile = [teil('d1', 'D1', async (K) => { await liest(K) }), teil('d2', 'D2'), teil('kern', 'Z_kern'), teil('spaet', 'SPAET', async (K) => { if (wiederGelesen) await liest(K) })]
+      const d = dauerlaufNeu({ teile, wiederMs: [], atmen: null, fenster: false, zeuge: null, inZweiZeiten: () => true, kontext: async (alt) => kontextNeu({ alt, sb, jetzt: T0 }), fertig: (s) => { da.push([!!s.erst, s.gefallen]) } }); await d.start(); d.halt(); return da
+    }
+    expect(await lauf(false)).toEqual([[true, ['app_state#state:conf']], [false, ['app_state#state:conf']]]); expect(await lauf(true)).toEqual([[true, ['app_state#state:conf']], [false, []]])
+  })
   it('der Client ist nach dem Durchgang der alte ; ein geglückter zweiter Versuch löscht den ersten', async () => {
     let n = 0; const echt = async () => new Response('[]', { status: n++ ? 200 : 503 }), sb = { rest: { fetch: echt } }, h = gefallenHoeren(sb); await sb.rest.fetch(U + 'schichten?select=*', {}); expect(h.seit(0)).toEqual(['schichten']); await sb.rest.fetch(U + 'schichten?select=*', {}); expect(h.seit(0)).toEqual([]); h.ende(); expect(sb.rest.fetch).toBe(echt)
     const tot = { rest: { fetch: async () => { throw new TypeError('Failed to fetch') } } }, g = gefallenHoeren(tot); await expect(tot.rest.fetch(U + 'schichten', {})).rejects.toThrow('Failed'); expect(g.seit(0)).toEqual(['schichten'])
