@@ -21,7 +21,7 @@ import { tt } from "../../i18n.js";
 import { IC } from "./icons.jsx";
 import { zeileBild } from "./zeileBild.js";
 import { initialen, offeneUebergaben } from "./kopfLogik.js";
-import { treffpunktTeile, treffpunktRoute } from "../../lib/treffpunkt.js";
+import { treffpunktTeile, treffpunktRoute, treffpunktOhneWort } from "../../lib/treffpunkt.js";
 import { ZU_ART, zusatzDerSchicht } from "../../lib/sakra-mappe.js";
 import { startKw } from "../../lib/smart/startseite.js";
 import { heuteSchichten, heuteHauptSchicht, schichtPhase, wocheMoSo, alleszurSchichtZeilen, aufgabenGruppieren,
@@ -32,7 +32,7 @@ import { useHeuteAufgaben } from "../maHeute/aufgabenQuellen.js"; import { zeitB
 import { useMaBaustellen, useSchichtUnread } from "../chat/hooks.js";
 import { useSonstigeAntraege } from "../antraege/hooks.js";
 import { puenktlichkeitInfo, checkinTagFehler } from "../antraege/logic.js";
-import { checkinAusfuehren } from "../maHeute/checkin.js";
+import { checkinAusfuehren } from "../maHeute/checkin.js"; import { tagesStand, anwesenZeile, anwesenMerken } from "../maHeute/tagesStand.js";   // MA-1 23.12
 import { anschlaegeRepository, ANSCHLAEGE_QK, LESUNGEN_QK } from "../anschlaege/repository.js";
 import { aushaengeZuBestaetigen, alleAnschlaege } from "../anschlaege/logic.js";
 import { autorAnzeige } from "../anschlaege/autorAnzeige.js";
@@ -87,13 +87,13 @@ export function Ring({ erledigt = 0, gesamt = 0, prozent = 0 }) {
 }
 
 // ---------- Le héros ----------
-function CheckinKnopf({ me, schicht, nurLesen, toast, phase, jetzt = null }) {
+function CheckinKnopf({ me, schicht, nurLesen, toast, phase, jetzt = null, anwesen = null }) {
   const sa = useSonstigeAntraege();
   const ci = (sa.checkins || []).find((c) => c.zuweisungRef === schicht.ref) || null;
   if (ci) {
     const p = puenktlichkeitInfo(ci.stufe);
     return <span className="mx-btn here" data-anker="heute.checkin.ok" role="status"><Ic n="check" />{tt("Vor Ort seit")} {uhr(ci.am)} · {tt(p.label)}</span>;
-  }
+  } const st = tagesStand({ anw: anwesenZeile(anwesen, { id: schicht.id, name: (me && me.name) || "", maId: (me && me.id) || "" }) }); if (st && st.st !== "unterwegs") return <span className="mx-btn here" data-anker="heute.checkin.plan" role="status"><Ic n="check" />{tt(st.st === "feierabend" ? "Feierabend" : "Vor Ort seit")} {uhr(st.ts)}</span>;   /* MA-1 (23.12) : « Vor Ort » ou « Feierabend » dit au Plan vaut ici aussi — Heute ne redemande pas « Ich bin vor Ort ». */
   // viewAs (A 16:11Z) : en lecture seule, le geste est ABSENT, pas grisé (même règle que Team et Profil).
   // 11.11.2026 · zéro rouge : une Schicht d'HIER finie (vortag) garde le bouton grisé avec son motif — le refus se lit, il ne disparaît pas.
   if (nurLesen || (phase === "nach" && !schicht.vortag)) return null;
@@ -103,7 +103,7 @@ function CheckinKnopf({ me, schicht, nurLesen, toast, phase, jetzt = null }) {
     onClick={() => checkinAusfuehren({ sa, me, schicht, nurLesen, tagFehler, toast })}>📍 {tt("Ich bin vor Ort")}</button>;
 }
 
-export function HeldSchicht({ schicht, jetzt, me, nurLesen = false, toast = null, zuUnterschrift = null, zuWartet = 0, onUnterschrift = null, onFahrgemeinschaft = null, onChat = null, fgText = "", anr = "" }) {
+export function HeldSchicht({ schicht, jetzt, me, nurLesen = false, toast = null, zuUnterschrift = null, zuWartet = 0, onUnterschrift = null, onFahrgemeinschaft = null, onChat = null, fgText = "", anr = "", anwesen = null }) {
   const ph = schichtPhase(schicht, jetzt);
   const kick = ph.phase === "vor" ? (ph.minuten != null && ph.minuten <= 180 ? `${tt("Beginn in")} ${dauer(ph.minuten)}` : tt("Heute im Einsatz"))
     : ph.phase === "laeuft" ? `${tt("Läuft")} · ${tt("noch")} ${dauer(ph.minuten || 0)}` : tt("Schicht beendet");
@@ -116,7 +116,7 @@ export function HeldSchicht({ schicht, jetzt, me, nurLesen = false, toast = null
       <h2>{schicht.von || "—"}{schicht.bis ? ` – ${schicht.bis}` : ""}</h2>
       <div className="mx-site">{schicht.baustelle || tt("Baustelle offen")}</div>
       <div className="mx-meta">
-        {tp && tp.text ? <span><Ic n="pin" />{tt("Treffpunkt")}: {tp.text}</span> : null}
+        {tp && tp.text ? <span><Ic n="pin" />{tt("Treffpunkt")}: {treffpunktOhneWort(tp.text)}</span> : null}
         {schicht.team && schicht.team.length ? <span><Ic n="users" />{tt("mit")} {schicht.team.map((t) => t.name + (t.funktion ? ` (${t.funktion})` : "")).join(", ")}</span> : null}
         {schicht.funktion || sakra || anr ? <span><Ic n="site" />{[schicht.funktion, sakra, anr ? `A-${String(anr).replace(/^A-?/, "")}` : ""].filter(Boolean).join(" · ")}</span> : null}
         {onFahrgemeinschaft && fgText ? <button type="button" className="mx-hm" data-anker="heute.fahrgemeinschaft" onClick={() => onFahrgemeinschaft(schicht)}>
@@ -127,7 +127,7 @@ export function HeldSchicht({ schicht, jetzt, me, nurLesen = false, toast = null
         {ph.phase === "nach" && typeof zuUnterschrift === "number" ? (zuUnterschrift > 0
           ? (onUnterschrift ? <button type="button" className="mx-btn gold" data-anker="heute.zur-unterschrift" onClick={onUnterschrift}><Ic n="pen" />{tt("Zur Unterschrift")} · {zuUnterschrift}</button> : null)
 : zuWartet > 0 ? null   /* AUDIT2-1113 A2-ma-18 : sa signature reste due (zone « wartet ») — pas de coche verte */           : <span className="mx-btn here" data-anker="heute.zur-unterschrift"><Ic n="check" />{tt("Alles unterschrieben")}</span>) : null}
-        {ph.phase !== "nach" || schicht.vortag ? <CheckinKnopf me={me} schicht={schicht} nurLesen={nurLesen} toast={toast} phase={ph.phase} jetzt={jetzt} /> : null}
+        {ph.phase !== "nach" || schicht.vortag ? <CheckinKnopf me={me} schicht={schicht} nurLesen={nurLesen} toast={toast} phase={ph.phase} jetzt={jetzt} anwesen={anwesen} /> : null}
         {route && ph.phase !== "nach" ? <a className="mx-btn glass" data-anker="heute.route" href={route} target="_blank" rel="noreferrer"><Ic n="route" />{tt("Route")}</a> : null}
         {/* Téléphone, vor : check-in + Route, puis le Chat seul sur la ligne suivante (heute-vor.png) ;
             läuft : « Vor Ort seit » prend toute la rangée, Route + Chat la suivante — le saut est caché (.here~.mx-brk,
@@ -442,7 +442,7 @@ export default function MaHeute({ q, name = "", jetzt = null, basis = [], basisG
   const zeit = jetzt instanceof Date && !isNaN(jetzt) ? jetzt : new Date();
   const breit = useBreit();
   const meId = (q && q.me && q.me.id) || "";
-  const daten = q ? q.data : null;
+  const daten = q ? q.data : null; useEffect(() => { anwesenMerken(meId, q && q.anwesen); }, [meId, q]);
   const minute = Math.floor(zeit.getTime() / 60000);
   /* AUDIT2-1113 A2-ma-15 : un jour d'absence ACCORDÉE (Urlaub, Krank — buildAbsences, la même table que le Plan « abwesend »), */ /* Heute ne montre pas la Schicht (ni « Ich bin vor Ort », ni PSA « vor Beginn »). Liste illisible : rien n'est retiré. */ const [antraegeH, setAntraegeH] = useState(null); useEffect(() => { let ok = true; heuteAntraegeLesen().then((l) => { if (ok) setAntraegeH(Array.isArray(l) ? l : null); }, () => {}); return () => { ok = false; }; }, [daten]); const absH = useMemo(() => (antraegeH ? buildAbsences(antraegeH) : null), [antraegeH]); const gerechnet = useMemo(() => (daten ? heuteSchichten(daten, name, meId, new Date(minute * 60000)).filter((s) => !(absH && s.dd && isAbsent(absH, name, s.dd))) : []), [daten, name, meId, minute, absH]);
   const heute = V.heute || gerechnet;
@@ -488,7 +488,7 @@ const zuWartetN = zurUnterschrift && zurUnterschrift.gemessen ? zurUnterschrift.
   const jetztZeile = null;
   const stand = maEinfachAn() && !nurLesen ? <DeinStandKette q={q} name={name} zeit={zeit} lage={lage} zurUnterschrift={zurUnterschrift} aushaenge={aushaengeListe} fgListe={fgQ.isSuccess ? fgQ.data || [] : undefined} jetzt={jetztZeile} nurLesen={nurLesen} offen={{ liste, gelesen }} /> : null;   // HF5 bis (13.12) : sa chaîne (concept ch. 6) + la seule prochaine action ; `offen` (planspiel:ville_terrain_1222) : la même liste que « Noch offen », lue seulement clé AN
   const heldKern = s0
-    ? <HeldSchicht schicht={s0} jetzt={zeit} me={q.me} nurLesen={nurLesen} toast={q.toast} zuUnterschrift={zurUnterschrift && zurUnterschrift.gemessen ? zuListe.length : null} zuWartet={zuWartetN}
+    ? <HeldSchicht schicht={s0} jetzt={zeit} me={q.me} nurLesen={nurLesen} toast={q.toast} anwesen={q.anwesen} zuUnterschrift={zurUnterschrift && zurUnterschrift.gemessen && zurUnterschrift.liste.length ? zuListe.length : null /* MA-1 : aucun document → on ne dit pas « Alles unterschrieben » */} zuWartet={zuWartetN}
       onUnterschrift={zuZeigen} onFahrgemeinschaft={q.onSchicht} onChat={q.onChat ? () => q.onChat(s0) : null} fgText={fgText} anr={ms && ms.einsatz ? ms.einsatz.anr : ""} />
     : <HeldFrei jetzt={zeit} naechste={naechste} onPlan={onPlan}
       fristHeute={fristHeuteZahl({ aufgaben: liste, fuerDich: null, gelesen, jetzt: zeit })} />;
