@@ -35,6 +35,12 @@ describe('planspielFassung · direkt · rest (D2)', () => {
     const K = kontextNeu({ jetzt: basis.jetzt }), g = { name: 'g', braucht: [], liefert: ['D1', 'KENN', 'IQ', 'VERLAUF'], tabellen: [], rechne: async () => ({ D1, KENN, IQ: { mitarbeiter }, VERLAUF: V }) }
     const { bericht, fehler } = await laufen(K, [teil, g]); expect(fehler).toEqual([]); expect(bericht.map((b) => b.zustand)).toEqual(['fertig', 'fertig']); expect(K.D2.zs).toEqual([0, 1]); expect(K.D2.ng.length).toBeGreaterThan(5)
   })
+  it('die ganzen Ereignisse sind noch unterwegs: eine Zeile sagt es, die Öffnung gilt als nicht zu Ende ; danach ist beides weg', async () => {
+    const halt = { satz: '', geprueft: 1, punkte: [], baustellen: [], szenarien: [], nichtGelesen: [] }, W = { D1, KENN, IQ: { mitarbeiter }, MOTOREN: { quelle: 'q', motoren: [{ id: 'halt', name: 'Hält', macht: 'x', wort: 'w', satz: 's', um: '9', ergebnis: halt }] } }
+    const K = kontextNeu({ jetzt: basis.jetzt }); for (const [n, w] of Object.entries(W)) { K.werte.set(n, w); K.zeiten.set(n, K.jetzt) } K.spaet.add('SZERG')
+    const a = (await teil.rechne(K)).D2; expect(a.wird).toBe(1); expect(a.m.halt.h.s).toHaveLength(1); expect(a.m.halt.h.s[0][1][0][1]).toContain('gerade durchgespielt'); expect(a.ng).toContainEqual(['motor halt', 'wird gerade gerechnet'])
+    K.spaet.clear(); K.werte.set('SZENBAU', { sUhr: 540, s: [['S', []]] }); const b = (await teil.rechne(K)).D2; expect(b.wird).toBe(undefined); expect(b.m.halt.h.s).toEqual([['S', []]]); expect(b.ng.some(([n]) => n === 'motor halt')).toBe(false)
+  })
   it('wer ist dran: die Hand des laufenden Vorgangs, sonst die Vertretung, ohne DRAN das zuständige Profil', () => {
     const FAELLE = [{ id: 'a', titel: 'A', ort: 'fuhrpark', zustaendig: 'fuhrpark', ablauf: { vorgang: 'k1' } }, { id: 'b', titel: 'B', ort: 'qm', zustaendig: 'qm' }], DRAN = { vorgaenge: [{ id: 'k1', dran: 'material' }], vertretung: null, verdeckt: [] }
     expect(restForm({ ...basis, FAELLE }).f.map((q) => q.wer)).toEqual(['fp', 'qm']); const f = restForm({ ...basis, FAELLE, DRAN }).f; expect(f.map((q) => q.wer)).toEqual(['ma', 'qm']); expect(f[0].p).toEqual(expect.arrayContaining(['gf', 'ma', 'fp']))
