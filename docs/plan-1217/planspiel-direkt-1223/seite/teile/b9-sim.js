@@ -55,7 +55,7 @@ const simLage = (f, fn, wer) => ({ niemand: 'Niemand ist eingeteilt', posten: fn
 /* Alles Weitere, zum Aufklappen: Was offen ist, bleibt offen (S.dt) */
 const klapp = (k, t, wert, h) => `<details class="simd" data-dt="${k}" ${String(S.dt || '').split(',').includes(k) ? 'open' : ''}><summary><b>${t}</b><span>${wert}</span>${ico('next')}</summary><div>${h}</div></details>`;
 document.addEventListener('toggle', e => { const d = e.target; if (!d.dataset || !d.dataset.dt) return; const l = new Set(String(S.dt || '').split(',').filter(Boolean)); if (d.open) l.add(d.dataset.dt); else l.delete(d.dataset.dt); S.dt = [...l].join(','); }, true);
-const mehrR = (cl = '') => (cl ? '<div class="teil fuell leer0"></div>' : ''); /* alle neun Rechnungen stehen im Band oben (motoren-vorn.js) */
+const mehrR = (cl = '') => TAEGLICH.karte() + (cl ? '<div class="teil fuell leer0"></div>' : ''); /* alle neun Rechnungen stehen im Band oben (motoren-vorn.js) */
 const simKopf = (t, x) => teil(`<div class="simk">${chip('Probe · nichts wird geändert', C.lila)}<time>${heuteKw()}</time></div><h2>${t}</h2><p>${x}</p><div class="bahn">${[['Dieser Fall', 0, 'Wer oder was hilft genau hier?'], ['Was wäre wenn?', 6, 'Selbst wählen: Baustelle weg oder neu, Person, Fahrzeug, Frist.']].map(([n, i, x]) => `<button class="${S.sim === i ? 'an' : ''}"${S.sim === i ? ' aria-current="true"' : ''} data-do="sim:${i}" title="${x}">${n}</button>`).join('')}</div>`);
 /* Karte eines Vorschlags: wer oder was, wo es frei ist, wie weit, was fehlt */
 const kmKurz = v => (v < 10 ? komma(Math.round(v * 10) / 10) : Math.round(v).toLocaleString('de-DE')) + ' km';

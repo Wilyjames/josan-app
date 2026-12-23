@@ -1,0 +1,12 @@
+/* Josans Antwort im Fenster (josan-antwort.js). Frage klein oben, Antwort groß, Karten ohne Rahmen, Quelle als letzte Zeile. */
+#fenster .jofr{margin:0 0 var(--a2);font-size:13px;line-height:19px;color:var(--txt2)}
+#fenster [data-jo="da"] .sprich span{font-size:16px;line-height:24px;font-weight:600}
+#fenster [data-jo="da"]>p:not([class]){margin:var(--a2) 0 0;font-size:14px;line-height:21px;color:var(--txt)}
+#fenster .joka{margin-top:var(--a3);padding:12px 14px;border-radius:var(--r2);background:var(--p2)}
+#fenster .joka .split{align-items:start;gap:10px}#fenster .joka b{font-size:14px;line-height:20px;font-weight:600;min-width:0;overflow-wrap:anywhere}
+#fenster .joka .pill{flex:none;font-size:13px;line-height:20px;font-weight:600;color:var(--gelb,#ffcf80);white-space:nowrap}
+#fenster .joka p{margin:4px 0 0;font-size:13.5px;line-height:20px;color:var(--txt2);overflow-wrap:anywhere}
+#fenster .jokn{margin-top:var(--a3)}#fenster .jokn button{min-height:44px}
+#fenster .joq{margin:var(--a3) 0 0}
+#fenster .joka details{margin-top:4px}#fenster .joka summary{display:flex;align-items:center;min-height:44px;cursor:pointer;font-size:13px;color:var(--txt2);list-style:none}#fenster .joka summary:after{content:"";width:6px;height:6px;margin-left:8px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}#fenster .joka details[open] summary:after{transform:rotate(225deg)}
+#fenster .jol{margin-top:var(--a2)}#fenster .jol p{margin:0;padding:9px 0;font-size:14px;line-height:20px;box-shadow:0 1px 0 var(--haar)}#fenster .jol b{font-weight:500;color:var(--txt)}#fenster .jol small{display:block;font-size:12.5px;line-height:18px;color:var(--txt2)}

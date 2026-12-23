@@ -1,0 +1,158 @@
+Funktion oder Tabelle	Argumente (erfundene Welt)	Profile	statistiker	verwaltung	lohn	material	lnb	projektmanager	unterkunft	fahrgemeinschaft	qm	kraftstoff	fuhrpark	teamleiter	einsatzleiter
+app_config:eq.read_from		13	1	1	1	1	1	1	1	1	1	1	1	1	1
+app_config:in.(read_from,kv_spiegel,kollision_spur,schreib_quittung)		13	1	1	1	1	1	1	1	1	1	1	1	1	1
+app_state:eq.state:dokumente		13	2	2	2	2	2	2	2	2	2	2	2	2	2
+app_state:eq.state:verwaltung		13	1	1	1	1	1	1	1	1	1	1	1	1	1
+app_state:in.(app:demoglobal,plan:index)		13	1	1	1	1	1	1	1	1	1	1	1	1	1
+app_state:in.(plan:week:13.07-19.07.26,plan:week:20.07-26.07.26,plan:week:27.07-02.08.26,plan:week:03.08-09.08.26,plan:week:10.08-16.08.26,plan:week:17.08-23.08		13	1	1	1	1	1	1	1	1	1	1	1	1	1
+app_state:in.(state:conf,state:conf2,state:lohn,state:finanzen,state:lohnabschluss,state:abschluss,state:brett,state:brettack,state:anwesen,state:showroom,state		13	1	1	1	1	1	1	1	1	1	1	1	1	1
+app_state:in.(state:lohnkonfig,state:lohnkonditionen,app:ui,app:stammdaten,state:lohnsaetze)		13	1	1	1	1	1	1	1	1	1	1	1	1	1
+app_state:in.(state:unterkunft,state:unterkunft_zuordnungen,state:unterkunft_vertraege,state:unterkunft_probleme,state:fahrgemeinschaft,state:fahrgemeinschaft_v		13	1	1	1	1	1	1	1	1	1	1	1	1	1
+app_state_eigen_viele_lesen	app:stammdaten	13	1	1	1	1	1	1	1	1	1	1	1	1	1
+app_state_eigen_viele_lesen	state:zeitbefunde	13	1	1	1	1	1	1	1	1	1	1	1	1	1
+autopilot_stufen_lesen	{}	13	2	2	2	2	2	2	2	2	2	2	2	2	2
+dokumente_koepfe_stand_seit	{}	13	1	1	1	1	1	1	1	1	1	1	1	1	1
+kv_tabellen_lesen	chat:konv:a_einsatzleitung_enno-sandmark,chat:konv:a_einsatzleitung_linus-tannreich,chat:konv:a_einsatzleitung_arvid-brachfeld,chat:konv:a_einsatzleitung_sverre-morgental,chat:konv:a_einsatzleitung_joris-fernbach,chat:konv:a_einsatzleitung_alba-testmann,chat:konv:a_einsatzleitung_bruno-probst-probe,chat:konv:a_einsatzleitung_cleo-musterfeld,chat:konv:a_einsatzleitung_dario-beispiel,chat:konv:a_ein	13	1	1	1	1	1	1	1	1	1	1	1	1	1
+kv_tabellen_lesen	state:antraege,state:hinweise,state:wa,state:msgs,state:fuelwk,state:qualis,state:rechnreg,state:ln,state:ist,state:verf,state:psaq,state:dispoprofiles,state:dispomsgs	13	1	1	1	1	1	1	1	1	1	1	1	1	1
+kv_tabellen_lesen	state:verf,state:antraege,state:sonstige_antraege,state:qualis,state:msgs,state:ln,state:wa,state:hinweise,state:notifstatus,state:rechnungzuordnung,state:koordination,state:ketten,state:conf2,state:ist,state:fuelreq	13	1	1	1	1	1	1	1	1	1	1	1	1	1
+ln_mail_einstellungen		13	1	1	1	1	1	1	1	1	1	1	1	1	1
+meine_vertretung_rechte	{}	13	1	1	1	1	1	1	1	1	2	1	1	1	1
+netz_dossier_profil_lesen	{"p_kette_id":null}	13	1	1	1	1	1	1	1	1	1	1	1	1	1
+netz_signal_regler_waechter_tage	{}	13	1	1	1	1	1	1	1	1	1	1	1	1	1
+plan_wochen		13	1	1	1	1	1	1	1	1	1	1	1	1	1
+plan_wochen_lesen	13.07-19.07.26,20.07-26.07.26,27.07-02.08.26,03.08-09.08.26,10.08-16.08.26,17.08-23.08.26,24.08-30.08.26,31.08-06.09.26,07.09-13.09.26,14.09-20.09.26,21.09-27.09.26,28.09-04.10.26,05.10-11.10.26,12.10-18.10.26,19.10-25.10.26,26.10-01.11.26,02.11-08.11.26,09.11-15.11.26,16.11-22.11.26,23.11-29.11.26,30.11-06.12.26,07.12-13.12.26,14.12-20.12.26,21.12-27.12.26,28.12-03.01.27,04.01-10.01.27	13	1	1	1	1	1	1	1	1	1	1	1	1	1
+planspiel_fassung_fakten_meine_1223	{}	13	1	1	1	1	1	1	1	1	1	1	1	1	1
+profiles		13	1	1	1	1	1	1	1	1	1	1	1	1	1
+rechte_katalog		13	2	2	2	2	2	2	2	2	2	2	2	2	2
+role_permissions		13	4	4	4	4	4	4	4	4	4	4	4	4	4
+tagesbericht_draehte_lesen	{}	13	1	1	1	1	1	1	1	1	1	1	1	1	1
+tagesbericht_vorrat_ruhe	{}	13	1	1	1	1	1	1	1	1	1	1	1	1	1
+team_buendel_lesen	{"p_aufrufe":[{"f":"dispo_gruppe_seit_lesen","a":{"p_seit":null}},{"f":"team_anforderungen_lesen","a":{"p_mit_zurueckgez	13	1	1	1	1	1	1	1	1	1	1	1	1	1
+unterkunft_entscheidungen		13	1	1	1	1	1	1	1	1	1	1	1	1	1
+unterkunft_kandidaten		13	1	1	1	1	1	1	1	1	1	1	1	1	1
+verlauf_seite_brut	{"p_domaene":null,"p_von":null,"p_bis":null,"p_ref":null,"p_vor_am":null,"p_vor_id":null,"p_limit":500}	13	1	1	1	1	1	1	1	1	1	1	1	1	1
+zwilling_ablauf_stufen_lesen	{}	13	1	1	1	1	1	1	1	1	1	1	1	1	1
+zwilling_ersatz_offene	{}	13	1	1	1	1	1	1	1	1	1	1	1	1	1
+zwilling_fakten_lesen	{}	13	3	2	2	2	2	3	3	3	2	3	3	3	3
+zwilling_fakten_melden		13	4	4	2	2	2	4	5	3	2	3	3	3	6
+zwilling_fristen_wirksam	{}	13	1	1	1	1	1	1	1	1	1	1	1	1	1
+zwilling_katalog_lesen	{}	13	1	1	1	1	1	1	1	1	1	1	1	1	1
+zwilling_katalog_stand	{}	13	1	1	1	1	1	1	1	1	1	1	1	1	1
+zwilling_kette_woche_spanne	{"p_wochen":26}	13	1	1	1	1	1	1	1	1	1	1	1	1	1
+zwilling_mein_zwilling_profil_lesen	{}	13	1	1	1	1	1	1	1	1	1	1	1	1	1
+zwilling_regler_lesen	{}	13	1	1	1	1	1	1	1	1	1	1	1	1	1
+zwilling_schirm_lage_lesen	{}	13	1	1	1	1	1	1	1	1	1	1	1	1	1
+zwilling_schutz_regler_lesen	{}	13	1	1	1	1	1	1	1	1	1	1	1	1	1
+zwilling_selbststaendigkeit_lesen	{}	13	1	1	1	1	1	1	1	1	1	1	1	1	1
+zwilling_soll_lesen	{}	13	1	1	1	1	1	1	1	1	1	1	1	1	1
+zwilling_vorausblick_fakten	{"p_wochen":8}	13	1	1	1	1	1	1	1	1	1	1	1	1	1
+app_state_eigen_lesen	state:verwaltung	12	1		1	1	1	1	1	1	1	1	1	1	1
+kv_tabellen_lesen	chat:konv:a_material_hanno-scheinbar,chat:konv:a_material_ida-fantasius,chat:konv:a_material_jaro-erfunden,chat:konv:a_material_kira-vorlage,chat:konv:a_material_lasse-attrappe,chat:konv:a_material_mila-modellmann,chat:konv:a_material_nico-versuch,chat:konv:a_material_oda-skizze,chat:konv:a_material_piet-entwurf,chat:konv:a_material_quinn-schablone,chat:konv:a_material_romy-kulisse,chat:konv:a_mat	12	1	1		1	1	1	1	1	1	1	1	1	1
+kv_tabellen_lesen_versioniert	chat:konv:a_unterkunft_enno-sandmark,chat:konv:a_unterkunft_linus-tannreich,chat:konv:a_unterkunft_arvid-brachfeld,chat:konv:a_unterkunft_sverre-morgental,chat:konv:a_unterkunft_joris-fernbach,chat:konv:a_unterkunft_alba-testmann,chat:konv:a_unterkunft_bruno-probst-probe,chat:konv:a_unterkunft_cleo-musterfeld,chat:konv:a_unterkunft_dario-beispiel,chat:konv:a_unterkunft_elif-ubungsberg,chat:konv:a_	11	1			1	1	1	1	1	1	1	1	1	1
+planbar_medizinisch	{"p_fragen":[{"maId":"enno-sandmark","datum":"2026-11-02"},{"maId":"pa-ma-01","datum":"2026-11-02"},{"maId":"pa-ma-02","	11			1	1	1	1	1	1	1	1	1	1	1
+dokumente_offene_pflicht_zaehlen	{}	10	1	1	1	1		1	1	1		1	1		1
+app_state:in.(state:brett,state:brettack,state:anschlaege,state:anschlag_lesungen)		6		1		1		1	1					1	1
+zwilling_messung_stunden_setzen	{"p_mess":[{"id":"kompass:rechnung_fehlt:21.12-27.12.26|2","h":22.5,"schichten":3},{"id":"kompass:rechnung_fehlt:21.12-2	6	1	1	1		1	1	1						
+app_state:in.(state:notation,state:nichtkonformitaeten,state:lnklaerung,state:planungsfaelle,state:unterkunft,state:distanzmatrix,state:fahrgemeinschaften,state		5			1	1				1		1	1		
+app_state_eigen_viele_lesen	state:unterkunft_probleme,state:fuhrpark,state:material	4	1				1	1						1	
+app_state_eigen_viele_lesen	state:unterkunft_probleme,state:material	4								1	1	1	1		
+audit_probe_lage	{}	4					1	1			1			1	
+zwilling_messung_stunden_setzen	{"p_mess":[{"id":"kompass:fahrzeug_bedarf:fz-bedarf:2026-12-21:linus-tannreich:2026-12-21_2026-12-25","h":22.5,"schichte	4				1				1		1	1		
+app_state:in.(state:unterkunft,state:unterkunft_zuordnungen,state:unterkunft_entscheidung_regeln,state:fahrgemeinschaften,state:fahrgemeinschaft_vorschlaege,sta		3		1					1						1
+app_state_eigen_viele_lesen	state:notation,state:lnklaerung,state:material,state:chatindex,state:fuelreq	3								1	1		1		
+app_state_eigen_viele_lesen	state:notation,state:lnklaerung,state:material,state:fuhrpark,state:chatindex,state:fuelreq	3					1	1						1	
+planbar_medizinisch	{"p_fragen":[{"maId":"pa-ma-01","datum":"2026-12-23"},{"maId":"arvid-brachfeld","datum":"2026-12-23"},{"maId":"pa-ma-02"	3									1			1	1
+app_state:eq.state:lohneinstellungen		2		1					1						
+app_state:eq.state:nichtkonformitaeten		2		1							1				
+app_state:in.(state:notation,state:nichtkonformitaeten,state:lnklaerung,state:planungsfaelle,state:ln_postfach,state:unterkunft,state:distanzmatrix,state:fahrge		2					1							1	
+app_state:in.(state:projekte,state:nachtraege,state:notation,state:nichtkonformitaeten,state:lnklaerung,state:planungsfaelle,state:unterkunft,state:distanzmatri		2	1					1							
+kv_tabellen_lesen	chat:konv:a_ln_enno-sandmark,chat:konv:a_ln_linus-tannreich,chat:konv:a_ln_arvid-brachfeld,chat:konv:a_ln_sverre-morgental,chat:konv:a_ln_joris-fernbach,chat:konv:a_ln_alba-testmann,chat:konv:a_ln_bruno-probst-probe,chat:konv:a_ln_cleo-musterfeld,chat:konv:a_ln_dario-beispiel,chat:konv:a_ln_elif-ubungsberg,chat:konv:a_ln_falk-demowski,chat:konv:a_ln_gesa-platzhalter,chat:konv:a_ln_hanno-scheinbar,	2		1	1										
+kv_tabellen_lesen	state:projekte,state:rechnreg,state:rechnungzuordnung	2	1					1							
+kv_tabellen_lesen_versioniert	chat:konv:a_fahrgemeinschaft_hanno-scheinbar,chat:konv:a_fahrgemeinschaft_ida-fantasius,chat:konv:a_fahrgemeinschaft_jaro-erfunden,chat:konv:a_fahrgemeinschaft_kira-vorlage,chat:konv:a_fahrgemeinschaft_lasse-attrappe,chat:konv:a_fahrgemeinschaft_mila-modellmann,chat:konv:a_fahrgemeinschaft_nico-versuch,chat:konv:a_fahrgemeinschaft_oda-skizze,chat:konv:a_fahrgemeinschaft_piet-entwurf,chat:konv:a_fa	2		1	1										
+kv_tabellen_lesen_versioniert	state:sonstige_antraege,state:warueck,state:erinner,state:dokumentregister,state:dokumentregister_zeiger,state:dossiers,state:koordination,state:notifstatus,state:ln,state:antraege,state:qualis,state:rechnungzuordnung,state:dokumentationen	2			1	1									
+kv_tabellen_lesen_versioniert	state:sonstige_antraege,state:warueck,state:erinner,state:dokumentregister,state:dokumentregister_zeiger,state:dossiers,state:msgs,state:koordination,state:notifstatus,state:ln,state:antraege,state:qualis,state:rechnungzuordnung,state:dokumentationen	2								1					1
+zwilling_glocke_ziele	{"p_ids":["0f9497ef8b"]}	2	1					1							
+zwilling_glocke_ziele	{"p_ids":["af8e64731c","7ecaf92df4"]}	2				1									1
+zwilling_messung_stunden_setzen	{"p_mess":[{"id":"kompass:nachweis_laeuft_ab:pa-ma-06|madokument|pa-md-si-10","h":7.5,"schichten":1},{"id":"kompass:nach	2									1			1	
+app_state:eq.state:auditmappen		1									1				
+app_state:in.(foto:d:p-rolle-einsatzleiter@bank.test)		1													1
+app_state:in.(foto:d:p-rolle-fahrgemeinschaft@bank.test)		1								1					
+app_state:in.(foto:d:p-rolle-fuhrpark@bank.test)		1											1		
+app_state:in.(foto:d:p-rolle-kraftstoff@bank.test)		1										1			
+app_state:in.(foto:d:p-rolle-lnb@bank.test)		1					1								
+app_state:in.(foto:d:p-rolle-lohn@bank.test)		1			1										
+app_state:in.(foto:d:p-rolle-material@bank.test)		1				1									
+app_state:in.(foto:d:p-rolle-projektmanager@bank.test)		1						1							
+app_state:in.(foto:d:p-rolle-qm@bank.test)		1									1				
+app_state:in.(foto:d:p-rolle-statistiker@bank.test)		1	1												
+app_state:in.(foto:d:p-rolle-teamleiter@bank.test)		1												1	
+app_state:in.(foto:d:p-rolle-unterkunft@bank.test)		1							1						
+app_state:in.(foto:d:p-rolle-verwaltung@bank.test)		1		1											
+app_state:in.(state:ketten,state:projekte,plan:index,state:lohneinstellungen)		1													1
+app_state:in.(state:notation,state:lnklaerung,state:planungsfaelle,state:ln_postfach,state:unterkunft,state:distanzmatrix,state:fahrgemeinschaften,state:woerter		1									1				
+app_state_eigen_viele_lesen	state:notation,state:lnklaerung,state:chatindex	1			1										
+app_state_eigen_viele_lesen	state:notation,state:lnklaerung,state:fuelreq,state:chatindex	1													1
+app_state_eigen_viele_lesen	state:notation,state:lnklaerung,state:fuhrpark,state:chatindex,state:fuelreq	1				1									
+app_state_eigen_viele_lesen	state:notation,state:lnklaerung,state:material,state:chatindex	1										1			
+app_state_eigen_viele_lesen	state:notation,state:lnklaerung,state:material,state:fuelreq,state:chatindex	1		1											
+app_state_eigen_viele_lesen	state:notation,state:lnklaerung,state:material,state:fuhrpark,state:chatindex,state:fuelreq,state:anschlaege,state:tankbelegzuordnung	1	1												
+app_state_eigen_viele_lesen	state:notation,state:lnklaerung,state:material,state:fuhrpark,state:fuelreq,state:chatindex	1							1						
+app_state_eigen_viele_lesen	state:unterkunft_probleme	1			1										
+app_state_eigen_viele_lesen	state:unterkunft_probleme,state:fuhrpark	1				1									
+kv_tabellen_lesen	chat:konv:a_kraftstoff_hanno-scheinbar,chat:konv:a_kraftstoff_ida-fantasius,chat:konv:a_kraftstoff_jaro-erfunden,chat:konv:a_kraftstoff_kira-vorlage,chat:konv:a_kraftstoff_lasse-attrappe,chat:konv:a_kraftstoff_mila-modellmann,chat:konv:a_kraftstoff_nico-versuch,chat:konv:a_kraftstoff_oda-skizze,chat:konv:a_kraftstoff_piet-entwurf,chat:konv:a_kraftstoff_quinn-schablone,chat:konv:a_kraftstoff_romy-k	1			1										
+kv_tabellen_lesen	state:unterkunft_entscheidungen	1													1
+kv_tabellen_lesen_versioniert	state:antraege,state:sonstige_antraege,state:warueck,state:erinner,state:dokumentregister,state:dokumentregister_zeiger,state:dossiers,state:koordination,state:notifstatus,state:ln,state:qualis,state:rechnungzuordnung,state:dokumentationen	1										1			
+kv_tabellen_lesen_versioniert	state:antraege,state:sonstige_antraege,state:warueck,state:erinner,state:dokumentregister,state:dokumentregister_zeiger,state:dossiers,state:msgs,state:koordination,state:notifstatus,state:ln,state:qualis,state:rechnungzuordnung,state:dokumentationen	1											1		
+kv_tabellen_lesen_versioniert	state:antraege,state:sonstige_antraege,state:warueck,state:erinner,state:dokumentregister,state:dokumentregister_zeiger,state:dossiers,state:rechnreg,state:rechnungzuordnung,state:ln,state:ist,state:koordination,state:notifstatus,state:qualis,state:dokumentationen	1					1								
+kv_tabellen_lesen_versioniert	state:antraege,state:sonstige_antraege,state:warueck,state:erinner,state:dokumentregister,state:dokumentregister_zeiger,state:dossiers,state:rechnreg,state:rechnungzuordnung,state:ln,state:msgs,state:ist,state:koordination,state:notifstatus,state:qualis,state:dokumentationen	1												1	
+kv_tabellen_lesen_versioniert	state:rechnreg,state:rechnungzuordnung,state:sonstige_antraege,state:warueck,state:erinner,state:dokumentregister,state:dokumentregister_zeiger,state:dossiers,state:koordination,state:notifstatus,state:ln,state:antraege,state:qualis,state:dokumentationen	1	1												
+kv_tabellen_lesen_versioniert	state:rechnreg,state:rechnungzuordnung,state:sonstige_antraege,state:warueck,state:erinner,state:dokumentregister,state:dokumentregister_zeiger,state:dossiers,state:msgs,state:koordination,state:notifstatus,state:ln,state:antraege,state:qualis,state:dokumentationen	1						1							
+kv_tabellen_lesen_versioniert	state:sonstige_antraege,state:warueck,state:erinner,state:dokumentregister,state:dokumentregister_zeiger,state:dossiers,state:msgs,state:koordination,state:notifstatus,state:ln,state:antraege,state:qualis,state:rechnungzuordnung,state:dokumentationen,state:personalakte,state:unterkunft_entscheidungen	1		1											
+kv_tabellen_lesen_versioniert	state:sonstige_antraege,state:warueck,state:erinner,state:dokumentregister,state:dokumentregister_zeiger,state:dossiers,state:msgs,state:koordination,state:notifstatus,state:ln,state:antraege,state:qualis,state:rechnungzuordnung,state:dokumentationen,state:unterkunft_entscheidungen	1							1						
+kv_tabellen_lesen_versioniert	state:sonstige_antraege,state:warueck,state:erinner,state:dokumentregister,state:dokumentregister_zeiger,state:dossiers,state:rechnreg,state:rechnungzuordnung,state:ln,state:msgs,state:ist,state:koordination,state:notifstatus,state:antraege,state:qualis,state:dokumentationen,state:personalakte	1									1				
+n3_ereignis_starts_lesen	{}	1													1
+tagesbericht_stand	{"p_von":"2026-11-23","p_bis":"2026-12-27"}	1									1				
+tagesbericht_team	{"p_von":"2026-11-23","p_bis":"2026-12-27"}	1									1				
+verbandbuch_lesen	{}	1		1											
+verlauf_nutzung	{"p_rolle":"einsatzleiter","p_von":"2026-12-09T16:30:00.000Z","p_ohne_ids":null}	1													1
+verlauf_nutzung	{"p_rolle":"fahrgemeinschaft","p_von":"2026-12-09T16:30:00.000Z","p_ohne_ids":null}	1								1					
+verlauf_nutzung	{"p_rolle":"fuhrpark","p_von":"2026-12-09T16:30:00.000Z","p_ohne_ids":null}	1											1		
+verlauf_nutzung	{"p_rolle":"kraftstoff","p_von":"2026-12-09T16:30:00.000Z","p_ohne_ids":null}	1										1			
+verlauf_nutzung	{"p_rolle":"lnb","p_von":"2026-12-09T16:30:00.000Z","p_ohne_ids":null}	1					1								
+verlauf_nutzung	{"p_rolle":"lohn","p_von":"2026-12-09T16:30:00.000Z","p_ohne_ids":null}	1			1										
+verlauf_nutzung	{"p_rolle":"material","p_von":"2026-12-09T16:30:00.000Z","p_ohne_ids":null}	1				1									
+verlauf_nutzung	{"p_rolle":"projektmanager","p_von":"2026-12-09T16:30:00.000Z","p_ohne_ids":null}	1						1							
+verlauf_nutzung	{"p_rolle":"qm","p_von":"2026-12-09T16:30:00.000Z","p_ohne_ids":null}	1									1				
+verlauf_nutzung	{"p_rolle":"statistiker","p_von":"2026-12-09T16:30:00.000Z","p_ohne_ids":null}	1	1												
+verlauf_nutzung	{"p_rolle":"teamleiter","p_von":"2026-12-09T16:30:00.000Z","p_ohne_ids":null}	1												1	
+verlauf_nutzung	{"p_rolle":"unterkunft","p_von":"2026-12-09T16:30:00.000Z","p_ohne_ids":null}	1							1						
+verlauf_nutzung	{"p_rolle":"verwaltung","p_von":"2026-12-09T16:30:00.000Z","p_ohne_ids":null}	1		1											
+zwilling_glocke_ziele	{"p_ids":["1003c24b2b"]}	1											1		
+zwilling_glocke_ziele	{"p_ids":["55a51f0eb8"]}	1											1		
+zwilling_messung_lesen	{"p_profil":"einsatzleiter"}	1													1
+zwilling_messung_lesen	{"p_profil":"fahrgemeinschaft"}	1								1					
+zwilling_messung_lesen	{"p_profil":"fuhrpark"}	1											1		
+zwilling_messung_lesen	{"p_profil":"kraftstoff"}	1										1			
+zwilling_messung_lesen	{"p_profil":"lnb"}	1					1								
+zwilling_messung_lesen	{"p_profil":"lohn"}	1			1										
+zwilling_messung_lesen	{"p_profil":"material"}	1				1									
+zwilling_messung_lesen	{"p_profil":"projektmanager"}	1						1							
+zwilling_messung_lesen	{"p_profil":"qm"}	1									1				
+zwilling_messung_lesen	{"p_profil":"statistiker"}	1	1												
+zwilling_messung_lesen	{"p_profil":"teamleiter"}	1												1	
+zwilling_messung_lesen	{"p_profil":"unterkunft"}	1							1						
+zwilling_messung_lesen	{"p_profil":"verwaltung"}	1		1											
+zwilling_messung_stunden_setzen	{"p_mess":[{"id":"kompass:nachweis_laeuft_ab:pa-ma-06|qualifikation|pa-q1","h":7.5,"schichten":1},{"id":"kompass:nachwei	1													1
+zwilling_neu_berechnet_ablegen	{"p_gelesen":"2026-12-23T14:46:43.748Z","p_inhalt":{"FAELLE":{"stand":"2026-12-23T14:46:43.748Z","heute":"2026-12-23","k	1	1												
+zwilling_neu_berechnet_ablegen	{"p_gelesen":"2026-12-23T14:47:03.699Z","p_inhalt":{"FAELLE":{"stand":"2026-12-23T14:47:03.699Z","heute":"2026-12-23","k	1		1											
+zwilling_neu_berechnet_ablegen	{"p_gelesen":"2026-12-23T14:47:22.578Z","p_inhalt":{"FAELLE":{"stand":"2026-12-23T14:47:22.578Z","heute":"2026-12-23","k	1			1										
+zwilling_neu_berechnet_ablegen	{"p_gelesen":"2026-12-23T14:47:42.067Z","p_inhalt":{"FAELLE":{"stand":"2026-12-23T14:47:42.067Z","heute":"2026-12-23","k	1				1									
+zwilling_neu_berechnet_ablegen	{"p_gelesen":"2026-12-23T14:48:00.565Z","p_inhalt":{"FAELLE":{"stand":"2026-12-23T14:48:00.565Z","heute":"2026-12-23","k	1					1								
+zwilling_neu_berechnet_ablegen	{"p_gelesen":"2026-12-23T14:48:19.846Z","p_inhalt":{"FAELLE":{"stand":"2026-12-23T14:48:19.846Z","heute":"2026-12-23","k	1						1							
+zwilling_neu_berechnet_ablegen	{"p_gelesen":"2026-12-23T14:48:38.695Z","p_inhalt":{"FAELLE":{"stand":"2026-12-23T14:48:38.695Z","heute":"2026-12-23","k	1							1						
+zwilling_neu_berechnet_ablegen	{"p_gelesen":"2026-12-23T14:48:57.844Z","p_inhalt":{"FAELLE":{"stand":"2026-12-23T14:48:57.844Z","heute":"2026-12-23","k	1								1					
+zwilling_neu_berechnet_ablegen	{"p_gelesen":"2026-12-23T14:49:17.364Z","p_inhalt":{"FAELLE":{"stand":"2026-12-23T14:49:17.364Z","heute":"2026-12-23","k	1									1				
+zwilling_neu_berechnet_ablegen	{"p_gelesen":"2026-12-23T14:49:36.363Z","p_inhalt":{"FAELLE":{"stand":"2026-12-23T14:49:36.363Z","heute":"2026-12-23","k	1										1			
+zwilling_neu_berechnet_ablegen	{"p_gelesen":"2026-12-23T14:49:55.659Z","p_inhalt":{"FAELLE":{"stand":"2026-12-23T14:49:55.659Z","heute":"2026-12-23","k	1											1		
+zwilling_neu_berechnet_ablegen	{"p_gelesen":"2026-12-23T14:50:16.017Z","p_inhalt":{"FAELLE":{"stand":"2026-12-23T14:50:16.017Z","heute":"2026-12-23","k	1												1	
+zwilling_neu_berechnet_ablegen	{"p_gelesen":"2026-12-23T14:50:36.033Z","p_inhalt":{"FAELLE":{"stand":"2026-12-23T14:50:36.033Z","heute":"2026-12-23","k	1													1

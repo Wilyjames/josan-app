@@ -110,3 +110,17 @@ Aucun nouvel échec causé par l'Überblick. 04, 07, 09, 14, 20, 22b, 24 et 26 o
 - Reste le plus lent : le premier affichage au téléphone et l'ouverture d'une maison. Les deux passent surtout par la carte (`a3-karte.js`, à C2-PLAN-BILD), où je n'écris pas.
 - À relire, fichier commun : `abnahme/lib.mjs`. Dans les essais, tout l'Überblick est calculé d'emblée, sinon le texte pas encore affiché serait lu vide.
 - Essais sur la fusion du soir : 02, 22b, 24, 28, 35-haustakt, 36-liegt, 37, 41-hundert au téléphone et 24, 28, 37, 41 à 1440 passent. test-23 reste à 25/28 (A1, A2, A3), exactement pareil sans ce changement, à 1440 et 390. Attention : test-23 sort avec le code 0 même quand il est rouge, il faut lire le décompte.
+- Réponse au doigt : au téléphone, l'éclat du navigateur est coupé (`stil-zz4-telefon.css`) et la plupart des boutons de la Tafel ne montraient rien avant la fin du calcul. Maintenant le bouton pressé s'éclaire aussitôt (Tafel et nombres du haut ; `test-28` point U11, 481/481 en 1440 et 390).
+- Mesuré avec de vrais clics sur les boutons (médiane de 6 après un premier tour, 390 ralenti 4 fois) : jusqu'à l'image suivante, 103 à 202 ms pour dossier, retour, maison, ville, Simulation, profil ; Verlauf 234, Vorschau 236, « Jetzt » 311. D'une série à l'autre, un même clic varie de 50 % : « Jetzt » a aussi donné 197 et 241. Ordinateur 1440 : 26 à 57 ms, but de 60 ms atteint.
+- `tempo-klick.mjs` ouvre la maison par commande et non par clic : il compte donc tout le dessin d'un coup, alors qu'au téléphone un vrai tape montre d'abord le nom et les pièces.
+- Essayé, sans gain, pas gardé : grouper les mesures de la feuille du téléphone (`blatt.js`), remettre la Tafel en haut avant de la remplir, retirer les règles `:has()`.
+- Pas atteint : premier dessin au téléphone, 1,35 à 1,70 s (médiane 1,5) pour 1,2 s voulu. Environ 45 % est du travail du navigateur hors du programme ; le reste est réparti, sans gros morceau : déballer les données 170 ms, dessiner deux fois 325 ms. Le deuxième dessin vient du calcul de la semaine, qui finit avant que la page se montre.
+
+## Après la relecture de C2-PLAN-ABNAHME (page gelée, 17:00)
+
+- **Ce qui bloque une Schicht passe devant** dans « Zuerst bei dir », dans le titre et sous le bouton : SEITE l'a fait en même temps que moi (3caa3728204). Sa version, déjà en ligne, est gardée ; la mienne est retirée.
+- **« 1 von 14 » au lieu de « 6 von 14 »** : les flèches suivent maintenant toujours l'ordre de la liste. Avant, sans `lage` de l'app, elles gardaient l'ancien ordre.
+- **Téléphone** : le cas le plus pressant est écrit avec son nom et son heure dès l'ouverture (Leitung et Einsatzleitung ; les autres profils l'ont déjà dans le titre).
+- **Trouvé en route, réparé** : le filtre « Wer ist dran? » ne s'ouvrait plus du tout depuis l'arrivée de `uebung.js`, qui utilise la même commande `uebW`. La mienne s'appelle maintenant `uebWahl`. J'ai cherché les autres commandes portant deux fois le même nom : aucune autre.
+- La barre grise vide du Fuhrpark ne se voit plus dans la page actuelle (1440, deux jeux de données). Je ne l'ai pas reproduite ; elle est à revoir dans l'app avec un profil « Nur ansehen ».
+- Essais, données inventées `muster/` et `muster-bew/`, 1440 et 390 : test-28 484, 487, 453, 456 sur autant ; test-37 79 et 71 sur autant, après réunion avec la version de SEITE. Avant cette réunion, à 1440, 02, 08, 20 et 22b donnent le même résultat avant et après.

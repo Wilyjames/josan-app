@@ -1,3 +1,16 @@
+# C4-ABNAHME-2 · deuxième essai local (23.12., 17:10–17:17)
+
+Essai local, jamais poussé : gesamt @ 195f59fcfc4 + Z0 @ 29e9e8e05e4 + S1 @ fd8f613109a. **Les deux fusions passent maintenant sans conflit** (celui de `antwort.js` décrit plus bas est réglé par S1). La réception attend toujours le sha poussé qui les contient.
+
+| Point, clés allumées | Résultat |
+|---|---|
+| Nombres (75 s) | **vert** : Einsatzleiter 28 (7 von dir, 12 dringend), Lohn 11, sans bouger |
+| Joris absent, 325 BÜP | **vert** : Josan nomme Kira, Lasse, Mila, Oda, « kein Nachweis erfasst … bitte bestätigen » ; le Planungsassistent n'a pas été rejoué sur cet essai |
+| Stunden in Gefahr | **vert** : 157,5 Std. jusqu'au dimanche, le lundi dit à part (1 Schicht, 22,5 Std.) ; 112,5 a disparu de la réponse sur Joris |
+| Lohn, « Welche Abweichungen sind offen? » | **pas vu réparé** : toujours « Für dich sichtbar: Es ist keine Abweichung offen. », alors que sa Lage dit « Eine Abweichung ist noch nicht bewertet ». La phrase « Im ganzen Haus: … » est dans le code ; elle a besoin de `welt.file`, que le test fournit lui-même. Cause dans l'app montée non établie |
+
+---
+
 # C4-ABNAHME-2 · commande 2 (Smart + Josan-Assistent) sur l'app réunie eec79b33092
 
 **VERDICT.** Clés Josan/Zwilling éteintes : rien ne bloque côté Josan (écrans non comparés, voir « Non fait »). Clés `josan:zwilling_eins_1223` et `zwilling:nach_planspiel_1223` allumées : **PAS BON sur eec79b33092**, deux points rouges. Les deux sont réparés dans mon essai local, il manque leur fusion.
