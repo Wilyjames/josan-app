@@ -242,7 +242,7 @@ export const ECHTZEIT_KARTE = {
   "state:psaq": [["bestaetigung"],["planungsfaelle"],["unbestaetigt"]],
   "state:qm_freigaben": [["qm-freigaben"]],
   "state:qualis": [["abschluss"],["dateien"],["datencenter"],["einsatzsteuerung"],["erloeszuordnung"],["fahrgemeinschaft"],["fuhrpark"],["lohn"],["lohnkosten"],["nachweis"],["planungsfaelle"],["qualis"],["sonstige_antraege"],["statistik"],["verwaltung"]],
-  "state:rechnreg": [["abschluss"],["fin"],["ln"],["n3"],["projekte"],["q2"],["zb-ln-1214"]],
+  "state:rechnreg": [["abschluss"],["alle-profil"],["fin"],["kraftstoff"],["ln"],["n3"],["projekte"],["q2"],["team-gruppen-meine"],["zb-ln-1214"]],
   "state:rechnungzuordnung": [["alle-profil"],["dateien"],["datencenter"],["kraftstoff"],["ln"],["projekte"],["team-gruppen-meine"]],
   "state:sakrakanal": [["alle-profil"],["kraftstoff"],["ln"],["team-gruppen-meine"]],
   "state:sentinelle": [["bestaetigung"],["kraftstoff"],["lohnkosten"],["planungsfaelle"],["unbestaetigt"]],
