@@ -76,5 +76,5 @@ export const statusRepository = Object.freeze({
     const n = statusNormal({ emoji, text });
     return rpc("ma_chat_status_setzen", { p_emoji: n.emoji, p_text: n.text, p_bis: n.emoji || n.text ? bis : null });
   },
-  lesen: (konvId) => vorabRuf("ma_chat_status_lesen", REGEL.MA_KONTO, () => rpc("ma_chat_status_lesen", { p_schluessel: statusSchluessel(konvId) })),
+  lesen: (konvId) => vorabRuf("ma_chat_status_lesen", REGEL.MA_KONTO, () => rpc("ma_chat_status_lesen", { p_schluessel: statusSchluessel(konvId) }), { gegenstand: String(konvId) }),
 });

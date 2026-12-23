@@ -94,13 +94,15 @@ describe("portée des règles de page (Chromium, menu réel)", () => {
 // standard à z 41 (styles.js l.~17980) ; chaque écran de SCHIRM, à 390 et 620, en tel-premium ET sans : elementFromPoint au centre du J
 // = le J (ou un enfant), jamais .mobbar. Contre-épreuve : FEIN_CSS sans le z-index du correctif → ROUGE en tel-premium.
 const T3 = fs.readFileSync(path.resolve(__dirname, "../../../telPremium/t3-zentrale.css"), "utf8");
+// 23.12.2026 : T3 pose lui-même le J DANS la barre (z 41) sur tous les écrans ; la contre-épreuve rejoue la feuille T3 d'avant.
+const T3_VORHER = T3.replace(/html\[data-tel-premium\] body:not\(:has\(\.maapp\)\):has\(\.mobbar\) \.jd-knopf\.jd-knopf \{[^}]*\}/, "");
 const LEISTE = ".mobbar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;height:3.75rem;background:#fff}.jd-knopf{position:fixed;right:1rem;bottom:.5rem;z-index:41}";
 const KORREKTUR = ";z-index:41}";
 const OHNE_KORREKTUR = FEIN_CSS.split(KORREKTUR).join("}");
-async function jOben(name, breite, premium, css) {
+async function jOben(name, breite, premium, css, t3 = T3) {
   await page.setViewportSize({ width: breite, height: 844 });
   const [view, inhalt] = SCHIRM[name];
-  const html = `<style>${LEISTE}${T3}${css}</style><div class="shell">${menu(view)}<div class="main"><main class="content">${inhalt}</main></div><span class="jt-tor" style="display:contents"><button class="jd-knopf"><b>J</b><i class="jd-zahl">99+</i></button></span></div>`;
+  const html = `<style>${LEISTE}${t3}${css}</style><div class="shell">${menu(view)}<div class="main"><main class="content">${inhalt}</main></div><span class="jt-tor" style="display:contents"><button class="jd-knopf"><b>J</b><i class="jd-zahl">99+</i></button></span></div>`;
   const r = await page.evaluate(([html, premium]) => {
     if (premium) document.documentElement.setAttribute("data-tel-premium", ""); else document.documentElement.removeAttribute("data-tel-premium");
     document.body.innerHTML = html;
@@ -122,7 +124,7 @@ describe("HOTFIX J : le J n'est jamais couvert par la barre du bas (téléphone)
   }
   for (const name of ["lageV2", "mzV2"]) for (const breite of [390, 620]) {
     it(`contre-épreuve : ${name} · ${breite} · tel-premium, SANS le correctif → J couvert par .mobbar`, async () => {
-      const r = await jOben(name, breite, true, OHNE_KORREKTUR); expect(r.leiste).toBe(true); expect(r.oben).toBe(false);
+      expect(T3_VORHER).not.toBe(T3); const r = await jOben(name, breite, true, OHNE_KORREKTUR, T3_VORHER); expect(r.leiste).toBe(true); expect(r.oben).toBe(false);
     });
   }
 });

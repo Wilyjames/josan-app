@@ -31,7 +31,7 @@ export const ZVH_CSS = `
 .zvh-pille[data-ton=orange]{background:var(--st-warn-fl);color:var(--st-warn)}
 .zvh-pille[data-ton=ok]{background:var(--st-ok-fl);color:var(--st-ok)}
 .zvh-warum{display:inline-block;min-width:0;max-width:100%;vertical-align:middle}
-.zvh-warum>summary{display:inline-flex;align-items:center;gap:6px;cursor:pointer;list-style:none;border-radius:999px}
+.zvh-warum>summary{position:relative;display:inline-flex;align-items:center;gap:6px;cursor:pointer;list-style:none;border-radius:999px}.zvh-warum>summary::after{content:"";position:absolute;inset:min(0px,calc((100% - var(--tap,2.75rem)) / 2)) -.4rem}
 .zvh-warum>summary::-webkit-details-marker{display:none}
 .zvh-warum-t{font-size:var(--fs-sm);font-weight:600;color:var(--tx-muted);text-decoration:underline;text-underline-offset:2px}
 .zvh-warum[open] .zvh-warum-t{display:none}
@@ -44,6 +44,6 @@ export const ZVH_CSS = `
 .zvh-k:hover:not(:disabled):not([data-haupt]){border-color:var(--akzent)}
 .zvh-k:disabled{opacity:.5;cursor:not-allowed}
 .zvh-mehr{align-self:flex-start;min-height:36px;font-size:var(--fs-md)}
-@media(max-width:640px){.zvh{padding:14px;gap:12px}.zvh-titel{font-size:var(--fs-lg)}.zvh-z{grid-template-columns:minmax(0,1fr)}.zvh-tag{grid-row:auto;flex-direction:row;gap:8px}.zvh-grund{grid-column:1}.zvh-kopf>.zvh-k{width:100%}.zvh-zahl b{font-size:var(--fs-3xl)}.zvh-zahlen{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px}.zvh-zahl{padding:8px 10px}.zvh-zahl span{font-size:var(--fs-sm);overflow-wrap:anywhere}.zvh-zahlen:has(>li:nth-child(4)){grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.zvh{padding:14px;gap:12px}.zvh-titel{font-size:var(--fs-lg)}.zvh-z{grid-template-columns:minmax(0,1fr)}.zvh-tag{grid-row:auto;flex-direction:row;gap:8px}.zvh-grund{grid-column:1}.zvh-kopf>.zvh-k{width:100%}.zvh-zahl b{font-size:var(--fs-3xl)}.zvh-zahlen{display:flex;flex-wrap:wrap;gap:8px}.zvh-zahlen>li{flex:1 1 5.5rem;min-width:min-content}.zvh-zahl b{white-space:nowrap}.zvh-zahl{padding:8px 10px}.zvh-zahl span{font-size:var(--fs-sm);overflow-wrap:break-word}.zvh-zahlen:has(>li:nth-child(4))>li{flex-basis:calc(50% - .25rem)}}
 @media(pointer:coarse){.zvh-k{min-height:46px}.zvh-warum>summary{min-height:34px}}
 `;

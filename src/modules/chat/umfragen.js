@@ -86,7 +86,7 @@ async function rpc(name, args) {
 }
 
 export const umfragenRepository = Object.freeze({
-  lesen: (konvId) => vorabRuf("ma_chat_umfragen_lesen", REGEL.MA_KONTO, () => rpc("ma_chat_umfragen_lesen", { p_schluessel: umfrageSchluessel(konvId) })),
+  lesen: (konvId) => vorabRuf("ma_chat_umfragen_lesen", REGEL.MA_KONTO, () => rpc("ma_chat_umfragen_lesen", { p_schluessel: umfrageSchluessel(konvId) }), { gegenstand: String(konvId) }),
   anlegen: (konvId, id, u) => { const n = umfrageNormal(u); return rpc("ma_chat_umfrage_anlegen", { p_schluessel: umfrageSchluessel(konvId), p_id: id, p_frage: n.frage, p_optionen: n.optionen, p_mehrfach: n.mehrfach }); },
   abstimmen: (id, optionen) => rpc("ma_chat_umfrage_abstimmen", { p_id: id, p_optionen: optionen }),
   schliessen: (id) => rpc("ma_chat_umfrage_schliessen", { p_id: id }),

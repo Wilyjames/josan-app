@@ -16,7 +16,7 @@
   --tp-hover:color-mix(in srgb,var(--tinte) 4%,transparent);
   --tp-sel:color-mix(in srgb,var(--wa-knopf,var(--akzent)) 10%,transparent);
   --tp-badge-bg:color-mix(in srgb,var(--wa-knopf,var(--akzent)) 15%,var(--flaeche));
-  --tp-badge-fg:var(--wa-knopf,var(--akzent));
+  --tp-badge-fg:color-mix(in srgb,var(--wa-knopf,var(--akzent)) 60%,var(--tinte)); /* heure et compteur non lus : 2,6:1 avec le vert pur */
   --tp-r:10px;
   --tp-av:36px;
   --tp-fs-titel:15px;
