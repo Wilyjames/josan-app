@@ -1171,7 +1171,7 @@ const kv = {
     try {
       const { fuhrparkRepository } = await import("../fuhrpark/repository.js");
       if (fuhrparkRepository && fuhrparkRepository.mitarbeiterEntfernt) {
-        const r = await fuhrparkRepository.mitarbeiterEntfernt(mitarbeiterId, akteur);
+        const r = await fuhrparkRepository.mitarbeiterEntfernt(mitarbeiterId, akteur, mitarbeiterName);
         fahrzeuge = (r && (r.fahrzeuge || r.zuordnungen || (Array.isArray(r) ? r.length : 0))) || 0;
       } await austrittZweig(kaskade, "fuhrpark", fahrzeuge);
     } catch (err) { console.warn("[verwaltung] Fuhrpark des entfernten Mitarbeiters", err); await austrittZweigFehlt(kaskade, "fuhrpark", err); }

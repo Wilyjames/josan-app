@@ -51,7 +51,7 @@ it("lot 20 : une sorte à plusieurs sens ne parle que si le titre de la vraie cl
   expect(s("krank_im_urlaub", "Krank", an, "Mara Muster: 2 Tage (01.12. – 02.12.). Ohne AU zählen sie weiter als Urlaub").tun).toBe("AU anfordern"); expect(s("krank_im_urlaub", "Krank", an, "AU liegt vor — die Tage gehen zurück.").tun).toBeUndefined();
 });
 it("lot 20 : chaque mot attendu dans un titre (`je`) est vraiment écrit par la fabrique de cette sorte", () => {
-  const worte = { fuhrpark_lohnabzug: ["Lohnabzug prüfen", "vorgeschlagen`"], kraftstoff_lohnabzug: ["Lohnabzug prüfen", 'vorgeschlagen"'], fz_panne: ['"Panne gemeldet"'], lohn_klaerung: ["Ist-Zeit nach Monatsabschluss", "Lohn-Klärung: ", "Entscheidung zurückgenommen"], statistik_entscheidung: ["`Entscheidung nötig"],
+  const worte = { fuhrpark_lohnabzug: ["Lohnabzug prüfen", "vorgeschlagen`"], kraftstoff_lohnabzug: ["Lohnabzug prüfen", 'vorgeschlagen"'], fz_panne: ['"Panne gemeldet"'], fz_protokoll: ["`Fahrzeug und Schlüssel zurückholen"], lohn_klaerung: ["Ist-Zeit nach Monatsabschluss", "Lohn-Klärung: ", "Entscheidung zurückgenommen"], statistik_entscheidung: ["`Entscheidung nötig"],
     nichtkonformitaet: ['"Deine Erklärung ist gefragt"', '"Wirksamkeit prüfen"', '"Maßnahme nicht wirksam"'], krank_im_urlaub: ['"Ohne AU '] };
   expect(Object.keys(worte).sort()).toEqual(Object.keys(SORTEN).filter((k) => SORTEN[k].je).sort());
   for (const [typ, ww] of Object.entries(worte)) { expect(ww.length, typ).toBe(SORTEN[typ].je.length); const texte = QUELLEN.map((f) => readFileSync("src/" + f, "utf8")).filter((x) => x.includes(`"${typ}"`)).join("\n"); for (const w of ww) expect(texte, `${typ} · ${w}`).toContain(w); }
