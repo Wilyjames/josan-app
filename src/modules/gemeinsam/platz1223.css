@@ -6,7 +6,7 @@
 .pz[open]>summary::after{transform:translateY(.1rem) rotate(-135deg)}
 .pz>summary:focus-visible{outline:.15rem solid var(--fokus);outline-offset:.1rem}
 .pz>summary>b{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:var(--fs-sm);font-weight:650;color:var(--tinte)}
-.pz>summary>span{flex:0 1 auto;min-width:0;max-width:56%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:var(--fs-sm);color:var(--tx-body)}
+.pz>summary>span{flex:0 0 auto;min-width:0;max-width:56%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:var(--fs-sm);color:var(--tx-body)}
 .pz[data-ton]{border-left:.25rem solid var(--st-gefahr)}
 .pz[data-ton=orange]{border-left-color:var(--st-warn)}
 .pz[data-ton=rot]>summary>span{color:var(--st-gefahr);font-weight:650}
@@ -19,3 +19,8 @@
 :has(>.pz[data-unten])>*{min-width:0}
 :has(>.pz[data-unten])>.pz[data-unten]{order:9}
 @media print{.pz>summary{display:none}}
+/* une ligne qui est elle-même le bouton (Fahrzeugpostfach) */
+.pz-knopf{display:flex;align-items:center;gap:var(--sp-2);width:100%;min-height:var(--tap,2.75rem);padding:0 var(--sp-3);font:inherit;text-align:left;cursor:pointer}
+.pz-knopf>b{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:var(--fs-sm);font-weight:650;color:var(--tinte)}
+.pz-knopf>span{flex:none;font-size:var(--fs-sm);color:var(--tx-body)}
+.pz-knopf:focus-visible{outline:.15rem solid var(--fokus);outline-offset:.1rem}

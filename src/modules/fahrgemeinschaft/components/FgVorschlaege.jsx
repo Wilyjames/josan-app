@@ -8,7 +8,7 @@
 // ============================================================
 import { useEffect, useMemo, useRef, useState } from "react"; import { useAutomatikDarf } from "../../../lib/automatikTor.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import { Erklaerung, Kurz } from "../../gemeinsam/Platz1223.jsx";   /* ressourcen:platz_1223 */
 import { fahrgemeinschaftBestaetigen, fahrgemeinschaftAblehnen } from "../../../lib/befehle.metier.js";
 import { euro, gleicherName } from "../../../lib/format.js";
 import { geocode, hav, geoCacheVorladen } from "../../../lib/geo.js";
@@ -253,18 +253,18 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
             {laeuft ? "…" : "🔄 " + tt("Analyse aktualisieren")}</button>}
         </div>
         <div className="sec-b">
-          {!planGeladen && <div className="hint" data-testid="fg.plan-nicht-geladen">⚠ {tt(FG_PLAN_NICHT_GELADEN)}</div>}<div className="hint">{tt("Die Analyse gruppiert nach Startpunkt (aktive Unterkunft vor Wohnadresse), Abfahrtszeit und RICHTUNG (Umweg-Rechnung). Sie schlägt vor und erklärt warum — bestätigt oder abgelehnt wird von Hand, mit Grund.")}</div>
+          {!planGeladen && <div className="hint" data-testid="fg.plan-nicht-geladen">⚠ {tt(FG_PLAN_NICHT_GELADEN)}</div>}<Erklaerung><div className="hint">{tt("Die Analyse gruppiert nach Startpunkt (aktive Unterkunft vor Wohnadresse), Abfahrtszeit und RICHTUNG (Umweg-Rechnung). Sie schlägt vor und erklärt warum — bestätigt oder abgelehnt wird von Hand, mit Grund.")}</div></Erklaerung>
 
           {/* BUGS-947 S132-1 : FgSzenarien garde son resultat dans un
               useState et etait monte SANS clef. Les scenarios du chantier A
               restaient donc a l ecran apres un changement de chantier ou de
               jour — lus comme ceux du chantier B. La clef remonte le
               composant, donc remet son etat a zero. */}
-          <FgSzenarien key={(gewaehlt || "") + "|" + (datum || "")}
-            eingabeBauen={szenarienEingabe} regeln={regeln} gewaehlt={gewaehlt} />
+          <Kurz was={tt("Szenarien vergleichen")} art="bereich" unten><FgSzenarien key={(gewaehlt || "") + "|" + (datum || "")}
+            eingabeBauen={szenarienEingabe} regeln={regeln} gewaehlt={gewaehlt} /></Kurz>
 
           {tagesVorschlaege.map((v) => (
-            <div key={v.id} className="uk-karte" data-anker="fg.vorschlag">
+            <Kurz key={v.id} {...fgZeile(v, v.uhrzeit, v.simulation ? tt("Simulation") : "", v.simulation || v.hinweis ? "orange" : "")}><div className="uk-karte" data-anker="fg.vorschlag">
               <div className="uk-kopf">
                 <b className="uk-name">🚗 {v.baustelle}</b>
                 <span className={"wchip " + (v.score && v.score.summe >= 60 ? "green" : v.score && v.score.summe >= 35 ? "blue" : "amber")}
@@ -373,7 +373,7 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
                     <button className="btn-ghost sm" data-anker="fg.vorschlag-ablehnen" onClick={() => ablehnen(v)}>✗ {tt("Ablehnen (mit Grund)")}</button>
                   </>}
               </div>
-            </div>))}
+            </div></Kurz>))}
           {/* 05.09.2026, langue de design §7 : l'etat vide a une forme. */}
           {!tagesVorschlaege.length &&
             <LeerOderFehlerSchalter quelle={FAHRG_VORSCHLAG_KEY}><div className="empty fg-empty">
@@ -428,7 +428,7 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
                 ? fgNichtDabei(f, { eintraege: tagEintraege, fahrgemeinschaften }) : [];
               const anBord = 1 + (f.mitfahrer || []).length; const planNeu = weeks.length ? fgPlanGeaendert(f, { eintraege: tagEintraege }) : []; // EXT-02 (PR #11) : lecture seule, plan chargé seulement
               return (
-              <div key={f.id} className="uk-karte">
+              <Kurz key={f.id} {...fgZeile(f, f.abfahrtZeit || f.uhrzeit, f.status === "Problem" || f.status === "Änderung erforderlich" ? tt(f.status) : nichtDabei.length ? `${nichtDabei.length} ${tt("nicht dabei")}` : planNeu.length ? tt("Plan geändert") : f.durchgefuehrt ? tt("durchgeführt") : tt(f.status), f.status === "Problem" ? "rot" : nichtDabei.length || planNeu.length || f.status === "Änderung erforderlich" ? "orange" : "")}><div className="uk-karte">
                 <div className="uk-kopf">
                   <b className="uk-name">🚗 {f.baustelle}</b>
                   <span className={"wchip " + (STATUS_FARBE[f.status] || "slate")}>{tt(f.status)}</span>
@@ -647,9 +647,9 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
                             + tt("Rückgängig: ↺ wieder aktivieren — die Regeln 9/10 werden dann neu geprüft.") })}>
                       ⏹ {tt("beenden")}</button>}
                 </div>
-              </div>);})}
+              </div></Kurz>);})}
           </div>
         </section>}
     </>
   );
-}
+} /* ressourcen:platz_1223 : la ligne fermée d'une Fahrgemeinschaft. */ function fgZeile(f, zeit, stand, ton) { return { was: `${zeit ? `${zeit} · ` : ""}${f.baustelle} · ${(f.fahrer && f.fahrer.name) || tt("ohne Fahrer")}`, wert: stand || `${1 + (f.mitfahrer || []).length} ${tt("Personen")}`, ton }; }

@@ -10,6 +10,11 @@ In der Fahrzeugliste war im ersten Bild kein einziges Fahrzeug zu sehen; „Auto
 - Fahrzeugbedarf: beginnt mit „nur offene“; ein Tipp auf das Kästchen zeigt alle.
 - Kraftstoff-Anfragen: eine Anfrage ist eine Zeile; entschieden wird wie bisher in der offenen Karte.
 - Material-Postfach, „Alle TÜV-Termine“, „Führerscheine“, „Verbrauch einstellen“: je eine Zeile, zugeklappt.
+- Fahrzeugpostfach: ein Fahrzeug ist eine Zeile, die sein Postfach direkt öffnet. ADAC, Ereignisse, Fahrten je Fahrzeug: je eine Zeile.
+- Unterkunft: „Eingeplant, noch ohne Unterkunft“ eine Zeile je Baustelle mit allen Personen; je Entscheidung eine Zeile mit ihrem Stand;
+  die automatische Prüfung steht unten.
+- Fahrgemeinschaft: ein Vorschlag, eine entschiedene Fahrt ist eine Zeile; „Szenarien vergleichen“ steht zugeklappt unten.
+- „Direkt zu“ öffnet die zugeklappte Zeile, in der sein Ziel steht.
 - Erklärungen: zugeklappt unter „So funktioniert es“, am Ende ihres Blocks.
 - Nichts fällt weg. Menü und Leiste unten bleiben. Eine Suche, die auf ein Fahrzeug führt, öffnet seine Zeile.
 
@@ -21,4 +26,4 @@ In der Fahrzeugliste war im ersten Bild kein einziges Fahrzeug zu sehen; „Auto
 - `src/modules/gemeinsam/Platz1223.jsx`, `platz1223.js`, `platz1223.css`. Die Breite wird beim Öffnen gelesen: Drehen verliert keine Eingabe.
 
 ## Bank
-`src/modules/gemeinsam/__tests__/a4-platz-1223.test.jsx`.
+`src/modules/gemeinsam/__tests__/a4-platz-1223.test.jsx`, `a4-platz-zwei-1223.test.jsx`, `direkt/__tests__/direktZu.test.js`.
