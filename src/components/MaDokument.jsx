@@ -487,7 +487,7 @@ export default function MaDokument({
               {` · ${tt("erfasst am")} ${zeitText(g.gesteAm) || tt("nicht bekannt")}`}
             </li>))}
         </ul>}
-      <DokumentAnsicht
+      <DokumentAnsicht einfach
         dokument={dokument} kette={kette} gabarit={gabarit}
         /* Un Mitarbeiter ne réécrit pas un document : ni champ, ni version, ni
            état. Ces trois-là ne sont pas « oubliés », ils sont refusés. */
