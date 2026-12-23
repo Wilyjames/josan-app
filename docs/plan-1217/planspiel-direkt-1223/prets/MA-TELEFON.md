@@ -1,6 +1,6 @@
 # MA-TELEFON
 
-**LOT 1 PRÊT, à poser par COORD2** · branche `c4/app-ma-1223` @ **5c601213adc** · base `reprise/c2-h96-tete-1223` 3ad4ba9ac80 · se fusionne sans conflit avec `reprise/c2-h97-tete-1223` b4113064682 (essai à blanc) · aucune clé neuve.
+**PAS PRÊT, nouveau sha attendu.** Ne pas poser 5c601213adc : des tests existants étaient rouges. Corrigé depuis sur `c4/app-ma-1223` ; le nouveau sha viendra ici quand les séries de tests en cours seront vertes et R11 corrigé. La suite de cette fiche décrit l'ancien état.
 
 **Migration à poser avec l'app** : `20261223560000_ma_status_nachmelden_1223.sql` (retour : `_inverse.sql`). Elle ajoute une fonction qui reçoit « vor Ort / Feierabend » faits sans réseau, avec l'heure du geste, et une colonne. Sans elle, rien ne se perd : ces gestes restent dans le téléphone et attendent.
 

@@ -1,0 +1,24 @@
+diff --git a/src/legacy/App.jsx b/src/legacy/App.jsx
+index cbe07a330da..4619c4c1890 100644
+--- a/src/legacy/App.jsx
++++ b/src/legacy/App.jsx
+@@ -22,7 +22,7 @@ import { menueAnsichtNorm, menueZuSchalten, istGruppeZu, menueZaehler, zaehlerAn
+ // La file unique (F5, D1) : un chiffre par module, une seule source.
+ import { zaehlerFuerMenue, zaehlerUnvollstaendig } from "../lib/entscheidungen.js"; import { wmOhneGriff } from "../modules/einsatzsteuerung/wmGriffSchalter.js"; import { bandMitVorwarnen } from "../modules/assistent/bandVorwarnen.js"; import { kastenFlussStattSprung } from "../modules/einsatzsteuerung/kastenFluss1121.js";   /* n°70 (planung:kasten_fluss_1121, AUS) */   // P37 (train 44) : la poignee du Wochenplan, derriere sa cle ; SM-04 (train 44) : la bande de l ecran vise porte aussi les Vorwarnungen (josan.vorwarnen, AUS)
+ // Clause 407 (N1, N3) : la file du profil, pour retrouver un dossier par son empreinte et pour la loupe.
+-import { entscheidungenFuer, entscheidungen as entscheidungenAlle } from "../lib/entscheidungen.js";
++import { entscheidungenFuer, entscheidungen as entscheidungenAlle } from "../lib/entscheidungen.js";import { zustandVersionMenue } from "../modules/zwillingZustand/zustand.js";
+ // La SEULE fabrique du monde que les écrans passent à la file (D4) : une source
+ // absente y reste absente, et la file la rend « nicht gemessen ».
+ import { weltFuerKoordination } from "../modules/koordination/sichten.js"; import { handFensterMelden } from "../modules/planspiel1215/host/plan1222/hand/fenster.js";   /* PLAN 22.12 (planspiel:plan_konzept_1222 ; AUS : ne garde rien) : « Übernehmen » appelle les gestes de l'app */ import { gfMenuGruppe } from "../modules/koordination/gfKontrolle.js"; import GfAbteilungLeiste from "../modules/koordination/components/GfAbteilungLeiste.jsx"; import { gfSteuerungUntenAn } from "../modules/koordination/gfSteuerungUnten.js"; import { stammdatenStartSucheAn, stammStartSuche } from "../modules/koordination/stammZiel.js";   /* T45.5 (19.11) : outils de pilotage par Abteilung pour la GF, clé gf:abteilung_steuerung_1119 (AUS : rend null) */import { toastRueckgaengigAn, RUECKGAENGIG_MS } from "../modules/rueckgaengig/angebot.js"; import { meldeWieder } from "../modules/rueckgaengig/wiederMelden.js"; import { rueckgaengigGesperrt } from "../modules/rueckgaengig/monatGarde.js";   // T29 12.11 : interrupteur read_from["ui:toast_rueckgaengig"], AUS par défaut (import posé sur une ligne existante — App.jsx est cité par numéro de ligne)
+@@ -4575,8 +4575,8 @@ function Dispo(props){const [stammStart,setStammStart]=useState({suche:"",n:0});
+   });const menueWelt=useMemo(()=>menueWeltBau(),[week,ub.laedt,ub.badge,lnOffen,props.lohnAbrechnungUngesehen,props.lohnIstAbweichung,antraege,
+     anfragenMenue,ukFehltMenue,fgMenueQ.isSuccess,fgMenueQ.data,data.stammdaten,lnMenue,nkMenue,matMenue,pflichtMenue,fzVorschau,matVorschau,lohnVorschau,
+     dokVeilleSchale,radarMenue,koSchale.gelesen,koSchale.entscheidungen,qmMenue,minuteTick,c2Menue]);
+-  menueTaktFrage.current=()=>{const sig=(w)=>JSON.stringify([zaehlerFuerMenue(drole,w),zaehlerUnvollstaendig(drole,w),entscheidungenFuer(drole,w).map(x=>x&&x.id)]);return sig(menueWelt)!==sig(menueWeltBau(new Date().toISOString()));};  const fileZaehler=useMemo(()=>{const f=zaehlerFuerMenue(drole,menueWelt,{abStichtag:true});if(dokBadgeQ.data===undefined&&!("postfach" in f))f.postfach=null;return f;},[drole,menueWelt,dokBadgeQ.data]);
+-  const fileUnvollstaendig=useMemo(()=>zaehlerUnvollstaendig(drole,menueWelt),[drole,menueWelt]);
++  menueTaktFrage.current=()=>{const sig=(w)=>JSON.stringify([zaehlerFuerMenue(drole,w),zaehlerUnvollstaendig(drole,w),entscheidungenFuer(drole,w).map(x=>x&&x.id)]);return sig(menueWelt)!==sig(menueWeltBau(new Date().toISOString()));};  const fileZaehler=useMemo(()=>{const f=zaehlerFuerMenue(drole,menueWelt,{abStichtag:true});if(dokBadgeQ.data===undefined&&!("postfach" in f))f.postfach=null;return f;},[drole,menueWelt,dokBadgeQ.data,zustandVersionMenue()]);
++  const fileUnvollstaendig=useMemo(()=>zaehlerUnvollstaendig(drole,menueWelt),[drole,menueWelt,zustandVersionMenue()]);
+   // ============================================================
+   // 08.10.2026 · Wortlaut 455, lot C — CE QUE LA LAGE ET LE TIROIR LISENT EN PLUS.
+   // Chaque lecture ne part que sur l'écran qui la montre (`enabled`) et charge

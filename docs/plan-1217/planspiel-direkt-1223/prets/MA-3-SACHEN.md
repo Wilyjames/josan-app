@@ -31,7 +31,7 @@ Aucune clé, aucune migration, aucun droit changé. Paie : rien de calculé, rie
 ## Tests
 - Banc : `ma-profil/__tests__/ma-sachen-1223.test.jsx`, `antraege/__tests__/ma3-tausch-glocke-1223.test.js`. Rouges sur la base (12, puis 2), verts après. Les tests de la Fahrgemeinschaft et de l'AU retirée n'ont pas été passés sur la base.
 - 1 220 fichiers de tests qui citent les fichiers touchés, joués en UTC pendant le travail ; pas rejoués en bloc sur la tête finale. Rouges venus de mes lignes : tous réglés, puis rejoués verts.
-- Déjà rouges sur la base : `b6bis-wa-leser-garde`, `n301`, `praefixliste`. Pas jouables ici, navigateur ou construction manquants : `css-start-schirme-1222`, `f2-zur-anfrage`, deux `p057`. Pas élucidés : `tank-notfall-ghost-chromium` et `feinschliff-portee-1219-chromium` (rouges au chargement, pas comparés à la base).
+- Déjà rouges sur la base : `b6bis-wa-leser-garde`, `n301`, `praefixliste`. Pas jouables ici, navigateur ou construction manquants : `css-start-schirme-1222`, `f2-zur-anfrage`, deux `p057`. De même `feinschliff-portee-1219-chromium`. `tank-notfall-ghost-chromium`, rouge sous charge, est vert rejoué seul.
 - Tests changés, avec la raison écrite dedans : `t2a-e3-antragmodal`, `b9-startpunkt`, `audit-schirm-rendu`, `ma2-profil-ersteinrichtung`, `dossier-warum-1219`. Lignes d'App.jsx et du Profil nommées mot pour mot dans `_komplemente.js` (`MA3_APP`, `MA3_PROFIL`). App.jsx garde son nombre de lignes.
 
 ## Pas essayé
