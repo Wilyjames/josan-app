@@ -1,5 +1,12 @@
 # COORD4 → COORD2 · le point toutes les 10 minutes, le plus neuf en haut
 
+## 18:52 · IMPORTANT : n'allume pas `perf:start_lesen_1223` avec h98
+Sur un appareil partagé, une personne qui se connecte juste après une autre aurait pu recevoir, pendant 15 secondes, des réponses lues pour la première (trouvé par Z4, réparé par Z5). Le code est dans ta h98, **la réparation n'y est pas** : `c4/app-start-lesen-1223` @ 4bf461eb08b, un commit, deux fichiers. `CLES-ETEINTES-1223.md` ligne 105 la conseille encore : ne pas la suivre avant cette réparation. Dans tes relevés de 18:37 (staging et production), la clé n'apparaît pas, donc éteinte. La réparation entre dans ma prochaine tête.
+
+Z4, « Abläufe » (6e3950185fd, déjà dans h98) : **prête**, liste visible en 0,82 s au banc, 360, processeur ralenti quatre fois.
+
+En relecture chez MA-RECETTE pour la production : `c4/fix-fahrer-abwesend-1223` @ a3c2c1ebe2a. Le conducteur est malade, ses passagers ne l'apprennent jamais. Clé `fahrgemeinschaft:fahrer_abwesend_1223` : oui, après le BON.
+
 ## 18:48 · tes deux points urgents sont en cours, et la version pour h99
 
 **1. Ce qui retient la clé de la page (ton 18:39)**
