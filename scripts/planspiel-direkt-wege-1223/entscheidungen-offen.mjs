@@ -1,0 +1,11 @@
+// C4-ABNAHME-3 · 23.12.2026 — Entscheidungen : quel cas s'ouvre tout seul, est-ce que cela change après, et que dit chaque Weg du premier cas ?   node …/entscheidungen-offen.mjs <dist> <image.jpg> ; AN=<clés> ; WER=chefin
+import { appStarten } from "./in-der-app.mjs";
+const bank = await appStarten(process.argv[2], process.env.KARTE); await bank.kartePosen(["planspiel:fassung_1223", "planspiel:fassung_direkt_1223", "planspiel:innen_modell_1222", ...(process.env.AN || "zwilling:nach_planspiel_1223").split(",")]);
+const s = await bank.sitzung({ drole: process.env.WER || "chefin", breite: 360, hoehe: 780, planspiel: false }), p = s.page; await s.ruhig(15000); await p.waitForTimeout(6000);
+const hin = (o) => p.evaluate((x) => { history.pushState({ josanOrt: x }, "", x); dispatchEvent(new PopStateEvent("popstate", { state: { josanOrt: x } })); }, o);
+const text = () => p.evaluate(() => (document.querySelector("main") || document.body).innerText.replace(/\s+/g, " "));
+const offen = (t) => { const v = t.indexOf("Vorschlag "); if (v < 0) return "kein Vorschlag offen"; const k = t.slice(0, v), e = k.lastIndexOf("Entscheidet:"); return k.slice(Math.max(0, e - 70), e).trim() + " → " + t.slice(v, v + 110); };
+for (const mal of ["froid", "warm"]) { await hin("/entscheidungen"); const t0 = Date.now(); let alt = ""; while (Date.now() - t0 < 25000) { const o = offen(await text()); if (o !== alt) { console.log(mal, String(Date.now() - t0).padStart(6), "ms", o); alt = o; } await p.waitForTimeout(200); } if (mal === "froid") { await hin("/lage"); await p.waitForTimeout(6000); } }
+const z = p.locator("main button", { hasText: "der TÜV ist abgelaufen" }).first(); if (!(await text()).includes("Vorschlag XX-UE 107")) { await z.click({ timeout: 8000 }).catch((e) => console.log("Fall antippen", e.message.slice(0, 120))); await p.waitForTimeout(3000); }
+await p.getByText(/Wege ansehen/).first().click({ timeout: 8000 }).catch((e) => console.log("Wege antippen", e.message.slice(0, 120))); await p.waitForTimeout(4000); await p.screenshot({ path: process.argv[3], type: "jpeg", quality: 60 });
+console.log("WEGE", await p.evaluate(() => ([...document.querySelectorAll("[role=dialog]")].pop() || document.querySelector("main")).innerText.replace(/\s+/g, " ").slice(0, 3500))); await bank.zu(); process.exit(0);
