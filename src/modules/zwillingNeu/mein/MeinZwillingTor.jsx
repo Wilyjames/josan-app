@@ -26,6 +26,8 @@ import { hatRecht } from "../../../lib/rechte.js";
 import { auftraegeGruppieren, dokumentWorte, fuerAlle, getanAusServer, getanHeute, gestopptAus, gruppenAusServer, inhaltVon, LESE_GRENZE, mitStopp, OFFEN, PARTENT, unklareVon, zahl, NICHT_DU } from "./auftraege.js";
 import { lohnSatz, monatWort, useLohnStand } from "../../zwillingZustand/lohnStand1223.js";
 import { ansichtenVon } from "../../../lib/roles.js";
+import { lohnBeiDir } from "../ablaeufe/lohnSchalter.js";
+import { useLohnMonat } from "../ablaeufe/lohnSicht.js";
 import { qmInfoAn } from "../../audit/qmInfo.js";
 import MeinZwillingNeu, { MeinZwillingKarte } from "./MeinZwillingNeu.jsx";
 
@@ -33,6 +35,8 @@ const QmTafel = faul(() => import("../../audit/components/QmTafel.jsx"));   // A
 
 // le détail d'un Ablauf (Z4) apporte le catalogue : seulement au clic
 const AblaufEinzeln = faul(() => import("../ablaeufe/AblaeufeHost.jsx").then((m) => ({ default: m.AblaufEinzelnHost })));
+// le mois de paie (Z4, zwilling:lohn_kette_1223) : seulement chez qui il est au travail
+const LohnKarte = faul(() => import("../ablaeufe/LohnMonat.jsx").then((m) => ({ default: m.LohnKarte }))), LohnBlatt = faul(() => import("../ablaeufe/LohnMonat.jsx").then((m) => ({ default: m.LohnBlatt })));
 // le dossier d'une décision (Z3) : seulement au clic, et seulement si l'app sait inscrire le choix
 const dossierLaden = () => import("./DossierEinzeln.jsx"), DossierEinzeln = faul(dossierLaden);
 async function rpc(name, args) {
@@ -94,6 +98,10 @@ async function mitAufgabe(l, porten) {
   let t; try { t = await porten.aufgaben(); } catch { t = null; }
   return Array.isArray(t) ? l.map((a) => { const x = stumm(a) && t.find((y) => y && y.id === a.entwurf.id); return x && x.titel ? { ...a, worauf: String(x.titel) } : a; }) : l;
 }
+/** Un ordre de la paie ne nomme personne : le geste dit qui et combien (`worauf`, gesten.js), lu ici, par qui a l'écran Lohn. Pas lu : la ligne reste. */
+async function mitWorauf(l) {
+  return Promise.all(l.map(async (a) => { const g = gesteVon(a.geste); if (!g || !g.worauf) return a; try { const t = await g.worauf(a.entwurf || {}); return t ? { ...a, worauf: t } : a; } catch { return a; } }));
+}
 /** Un ordre « unklar » a sa carte en haut : il ne compte pas une deuxième fois parmi les « nicht gelungen ». */
 function ohneUnklare({ auftraege: t, unklar: u }) {
   if (!t || !u) return t;
@@ -132,7 +140,7 @@ function useAuftraege(profil, porten, gelesenAm) {
     const x = await auftragAusfuehren(r, { mensch: true }, porten.auftraege); return x.lief ? { lief: true, text: "Ausgeführt." } : x.grund === "stopp" ? { lief: false, grund: "stopp", text: "Wieder freigegeben. Der Bereich ist gestoppt: Ausgeführt wird erst nach „Wieder starten“." } : { lief: false, text: "Wieder freigegeben, aber noch nicht ausgeführt." };
   }, "", wo);
   const einer = (art, a) => (art === "ja" ? jaSagen(a, {}, porten.auftraege) : neinSagen(a, "", porten.auftraege));
-  const gruppeLaden = async (g) => { try { const l = await porten.auftraege.lesen({ p_status: [g.status] }); return Array.isArray(l) ? await mitAufgabe(await mitDokument(l.filter((a) => a.geste === g.geste), porten), porten) : null; } catch { return null; } };
+  const gruppeLaden = async (g) => { try { const l = await porten.auftraege.lesen({ p_status: [g.status] }); return Array.isArray(l) ? await mitWorauf(await mitAufgabe(await mitDokument(l.filter((a) => a.geste === g.geste), porten), porten)) : null; } catch { return null; } };
   const onAlle = (g, l, weiter, wo) => tun(async () => {
     const r = await fuerAlle(l, (a) => einer(g.sammel === "ja" ? "ja" : "nein", a), { gleichzeitig: g.sammel === "ja" ? 1 : 4, weiter });
     const n = (x) => (g.status === "vorschlag" ? zahl(x, "Vorschlag", "Vorschläge") : zahl(x, "Auftrag", "Aufträge"));
@@ -160,7 +168,8 @@ export function MeinZwillingLive({ profil, Alt, props = {}, porten = PORTEN }) {
   const alt = gelesenAm && porten.jetzt() - Date.parse(gelesenAm) > ALT_MS ? berlinJetzt(Date.parse(gelesenAm)) : null;
   const dossier = useMemo(() => (porten.dossier && porten.dossier.an() ? { hat: (e) => porten.dossier.hat(e, profil), zeigen: (id, zu) => porten.dossier.zeigen(id, profil, zu) } : null), [porten, profil]);
   const zeigen = porten.entscheidung ? porten.entscheidung(profil) : null;   // droit vérifié là-bas ; null : rien
-  return <MeinZwillingNeu {...A} vorne={profil === "qm" && qmInfoAn() ? <QmTafel /> : null} liste={liste} heute={berlinJetzt(porten.jetzt()).tag} lohn={lohnZeile(profil, lohnS)} ablauf={porten.ablauf || null} dossier={dossier} entscheidungen={zeigen ? { zeigen: () => zeigen } : null} von={alt ? `${deTag(alt.tag)}, ${alt.uhr}` : null} weiteres={Alt ? () => <Alt {...props} /> : null} />;
+  const lohnAn = lohnBeiDir(profil), lohnZ = useLohnMonat(profil, { an: lohnAn, bereit: !!liste }), lohnMonat = lohnAn ? { z: lohnZ, profil, Karte: LohnKarte, Blatt: LohnBlatt } : null;   // sous sa clé, le mois entier remplace la ligne « Lohn » : jamais deux fois le Lohn
+  return <MeinZwillingNeu {...A} vorne={profil === "qm" && qmInfoAn() ? <QmTafel /> : null} liste={liste} heute={berlinJetzt(porten.jetzt()).tag} lohn={lohnMonat ? null : lohnZeile(profil, lohnS)} lohnMonat={lohnMonat} ablauf={porten.ablauf || null} dossier={dossier} entscheidungen={zeigen ? { zeigen: () => zeigen } : null} von={alt ? `${deTag(alt.tag)}, ${alt.uhr}` : null} weiteres={Alt ? () => <Alt {...props} /> : null} />;
 }
 /** Dans la Lage : la Lage montre déjà ce qui attend. La carte ne dit que ce que le Zwilling a fait, combien d'ordres attendent, et ouvre la page. */
 export function MeinZwillingKarteLive({ profil, porten = PORTEN }) {
