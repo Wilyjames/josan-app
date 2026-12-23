@@ -1,0 +1,171 @@
+/* ---- C2-PREMIUM-TELEFON: das Planspiel in der Hand ----
+   Hoch (bis 950 breit): Die Seite rollt nicht mehr. Oben die Stadt, unten eine Tafel mit drei Höhen (blatt.js), darunter die vier Ansichten am Daumen.
+   Quer (bis 520 hoch): links die Stadt, rechts die Tafel. Maße und Farben kommen aus stil-zz0-grund.css. */
+#griff{display:none}
+@media(max-width:950px){
+#rahmen{--k:52px;--nav:calc(56px + env(safe-area-inset-bottom,0px));--rand:16px}
+:root{--rand:16px}
+html,body{overscroll-behavior:none}
+#rahmen:not(.voll){position:fixed;inset:0;display:block;height:auto;min-height:0;padding:0;overflow:hidden;background:var(--p0)}
+#rahmen,#rahmen button{-webkit-tap-highlight-color:transparent}
+#rahmen button{-webkit-user-select:none;user-select:none}
+
+/* Kopf: zurück, Stand, Tour, Legende, Profil. Eine Zeile. */
+#rahmen header{position:absolute;inset:0 0 auto;height:var(--k);display:flex;align-items:center;gap:var(--a1);padding:0 6px 0 var(--a3);background:var(--p1);border-bottom:1px solid var(--haar);z-index:12;-webkit-backdrop-filter:none;backdrop-filter:none}
+#rahmen.voll{--kopf:var(--ob)}#rahmen.voll header{background:var(--p0);border:0}#rahmen.voll .marke,#rahmen.voll .rechts>:not(.vaus){display:none}#rahmen .rechts .vaus{display:inline-flex;color:var(--gold)}#rahmen .rechts .vaus span{display:none}
+#rahmen .marke{flex:none;margin:0}#rahmen .marke .mlogo,#rahmen .marke .reiter{display:none}
+#rahmen .marke b{display:inline;font-size:14px;letter-spacing:1.4px}
+#rahmen #zurApp{min-height:44px;display:inline-flex;align-items:center;gap:var(--a2)}
+#rahmen .rechts{margin-left:auto;gap:0;flex:none}
+#rahmen .rechts .knopf,#rahmen .rechts .rund{min-width:44px;height:44px;min-height:44px;padding:0;border:0;background:none;box-shadow:none;color:var(--txt2)}
+#rahmen .rechts .knopf:before{content:none}
+#rahmen .rechts .ico{width:21px;height:21px}
+#rahmen .rechts .tour{padding:0 10px;font-size:14px;gap:6px;color:var(--mint)}#rahmen .rechts .tour .ico{width:17px;height:17px}#rahmen .rechts .tour .lang{display:none}#rahmen .rechts .tour .kurz{display:inline}
+#rahmen .rechts .prof{color:var(--gold)}#rahmen .rechts .prof .lang{display:none}
+
+/* Die neun Motoren: eine Zeile zum Schieben, Name und Zahl. Der Punkt sagt, wer ruft ; das Ergebnis steht im Hinweis und in der Ansicht. */
+#rahmen,#rahmen.voll.voll{--mvh:44px;--ob:calc(var(--k) + var(--mvh))}
+#rahmen>#motoren,#rahmen.voll>#motoren{position:absolute;top:var(--k);left:0;right:0;height:var(--mvh);display:flex;overflow:auto hidden;overscroll-behavior-x:contain;scrollbar-width:none;z-index:12;padding:0 6px;background:var(--p1);border:0;border-bottom:1px solid var(--haar)}
+#rahmen>#motoren button,#rahmen.voll>#motoren button{flex:0 0 auto;display:flex;align-items:center;gap:6px;min-height:43px;padding:0 10px;scroll-margin-left:6px}
+#rahmen>#motoren button:before{content:none}
+#rahmen>#motoren .mvn b{font-weight:500;color:var(--txt2)}#rahmen>#motoren [aria-current] .mvn b{color:var(--txt)}
+#rahmen>#motoren .mvz{align-self:center}
+#rahmen>#motoren :is(.mvt,.mvs){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+/* Der Stand: ein Punkt, ein Wort, die Uhrzeit. Antippen zeigt alles andere. */
+#rahmen #zband,#rahmen #zband.direkt:not(.aus):not(.da),#rahmen.voll #zband:not(.aus):not(.da){position:static;display:flex;flex:0 1 auto;min-width:0;min-height:0;margin:0 0 0 var(--a1);padding:0;border:0;background:none}
+#rahmen #zband .zb1,#rahmen.voll #zband:not(.aus):not(.da) .zb1{min-height:44px;padding:0 6px;background:none;border:0}
+#rahmen #zband .zb1 .zchip,#rahmen #zband.direkt:not(.aus):not(.da) .zb1 .zchip,#rahmen.voll #zband:not(.aus):not(.da) .zb1 .zchip,#rahmen.voll #zband.direkt:not(.aus):not(.da) .zb1 .zchip,#rahmen.voll #zband.direkt:not(.aus):not(.da) .zb2z .zchip{display:grid;grid-template-columns:8px auto;grid-template-rows:auto auto;gap:0 7px;align-items:center;justify-items:start;padding:0;border:0;background:none;box-shadow:none;max-width:none}
+#rahmen #zband .zb1 .zchip:not(:has(.pkt)):before{content:"";width:8px;height:8px;border-radius:50%;background:var(--zc);grid-column:1;grid-row:1}
+#rahmen #zband .zb1 .zchip>.ico{display:none}
+#rahmen #zband .zb1 .pkt{grid-column:1;grid-row:1;width:8px;height:8px;margin:0}
+#rahmen #zband .zb1 .zchip>b,#rahmen #zband.direkt .zb2z .dz1 b:first-child{grid-column:2;grid-row:1;font-size:12.5px;line-height:16px;font-weight:600;letter-spacing:0;color:var(--zc)}
+#rahmen #zband.direkt:not(.aus):not(.da) .zb2z .zchip .dz1,#rahmen.voll #zband.direkt:not(.aus):not(.da) .zb1 .zchip .dz1{display:contents}
+#rahmen #zband .zb2z .dz1 .dles{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#rahmen #zband.direkt .zb1 .zchip>span:not(.dz1),#rahmen.voll #zband.direkt:not(.aus):not(.da) .zb1 .zchip>span:not(.dz1){display:block;grid-column:2;grid-row:2;font-size:12px;line-height:15px;letter-spacing:0;color:var(--txt3);white-space:nowrap}#rahmen #zband .zb1 .zchip>span:before,#rahmen #zband .zb1 .zchip>.dz2>span:before{content:none!important}
+#rahmen #zband.direkt .zb2z .dz2 .dfe{display:none}
+#rahmen #zband .zb2z .k-teil .dz2{color:var(--gelb)}
+/* Vorhersage: gestrichelt, auch hier */
+#rahmen #zband.direkt:not(.aus):not(.da) .zb1 .zchip.k-vor{border:0 dashed}#rahmen #zband .zb1 .zchip.k-vor:not(:has(.pkt)):before{width:9px;height:9px;border:1.5px dashed var(--zc);background:none}
+/* „Änderungen ansehen“ und „Neue Daten sind da“: unter den Zahlen, nie auf der Tafel */
+#rahmen #zband .dwas,#rahmen #zband .dda{position:fixed;left:var(--a3);right:auto;bottom:auto;top:calc(var(--ob) + 60px);min-height:44px;max-width:calc(100vw - 24px);padding:0 var(--a3);border:1px solid var(--haar);border-radius:var(--r2);background:var(--p2);box-shadow:var(--hebe1);font-size:12.5px;color:var(--txt)}
+#rahmen #zband .dda{padding-right:var(--a1);z-index:30}#rahmen #zband .dda .zbk{min-height:36px}
+}
+
+/* ---------- hoch: Stadt, Tafel, Ansichten ---------- */
+@media(max-width:950px) and (min-height:521px){
+#rahmen header>nav#modi{position:fixed;left:0;right:0;bottom:0;height:var(--nav);width:auto;max-width:none;margin:0;padding:0 var(--a2) env(safe-area-inset-bottom,0px);justify-self:stretch;display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:0;border-top:1px solid var(--haar);border-radius:0;background:var(--p1);box-shadow:none;z-index:13}
+#rahmen #modi button{flex-direction:column;gap:3px;height:56px;min-height:0;padding:3px 0 0;border:0;border-radius:0;background:none;box-shadow:none;font-size:12.5px;line-height:16px;font-weight:500;letter-spacing:0;color:var(--txt3);position:relative}
+#rahmen #modi button .ico{display:block;width:22px;height:22px}
+#rahmen #modi button.an{color:var(--mode);font-weight:600}
+#rahmen #modi button.an:after{content:"";position:absolute;top:-1px;left:50%;width:32px;height:2px;margin-left:-16px;border-radius:0 0 2px 2px;background:var(--mode)}
+#rahmen #modi button:active{color:var(--txt)}
+
+#rahmen:not(.voll) #flaeche{position:absolute;inset:calc(var(--k) + var(--mvh)) 0 var(--nav);display:block}
+#rahmen:not(.voll) #stadt,#rahmen:not(.voll):not(.drin) #stadt{position:absolute;inset:0;height:auto;min-height:0}
+#welt>#umland{display:none}
+
+/* Zahlen: eine ruhige Zeile unter dem Kopf */
+#rahmen:not(.voll) #flaeche{--ob:0px}
+#rahmen #werte,#rahmen.voll #werte{top:var(--ob,0px);left:0;right:0;height:52px;max-width:none;display:flex;flex-wrap:wrap;overflow:hidden;padding:0 var(--a2);border:0;border-radius:0;background:linear-gradient(var(--p0),#06101ad9 62%,#06101a00);box-shadow:none}
+#rahmen #werte .wert{flex:0 1 auto;height:52px;padding:8px var(--a2) 0;border:0;box-shadow:none;white-space:nowrap}
+#rahmen #werte .wert small{font-size:12px;line-height:15px;margin:0;color:var(--txt3)}
+#rahmen #werte .wert b{font-size:17px;line-height:21px;font-weight:600;letter-spacing:-.2px}
+#rahmen #werte .wert em{font-size:12px;margin-left:5px;color:var(--txt3)}
+/* Werkzeuge: in der dunklen Ecke über der Stadt, ohne Kasten */
+#rahmen #werkzeug,#rahmen.voll #werkzeug{top:calc(var(--ob,0px) + 52px);right:var(--a1);left:auto;display:flex;padding:0;gap:0;border:0;background:none;box-shadow:none}
+#rahmen #werkzeug i,#rahmen #werkzeug .zoomk{display:none}
+#rahmen #werkzeug button,#rahmen:not(.voll) #werkzeug .wt,#rahmen.voll #werkzeug .wt{width:44px;height:44px;padding:0;border-radius:var(--r2);color:var(--txt2)}
+#rahmen #werkzeug button .ico{width:20px;height:20px}#rahmen #werkzeug .wt span{display:none}
+#rahmen #folgK,#rahmen.voll #folgK{top:calc(var(--ob,0px) + 56px);left:var(--a3);right:auto;bottom:auto;max-width:none;min-height:36px;height:36px;padding:0 var(--a3);white-space:nowrap;font-size:12.5px;border-radius:var(--r2)}
+
+/* Zeit: eine Zeile über der Tafel. --bl = so hoch steht die Tafel (blatt.js) */
+#rahmen #zeit,#rahmen.voll.tafel:not(.drin) #zeit{left:var(--a2);right:var(--a2);bottom:calc(var(--bl,0px) + 8px);height:56px;padding:0 var(--a2);gap:var(--a2);border:1px solid var(--haar);border-radius:var(--r2);background:var(--p1);box-shadow:var(--hebe1),var(--licht)}
+#rahmen #los{width:40px;height:40px}#rahmen #los:after{content:"";position:absolute;inset:-4px}#rahmen #los{position:relative}
+#rahmen .uhr{min-width:56px}#rahmen .uhr small{font-size:12px;line-height:15px;letter-spacing:0;font-weight:500}#rahmen .uhr b{font-size:17px;line-height:20px;font-weight:600}
+#rahmen .schiene{margin:0 6px 0 10px}#rahmen .gleis{margin:14px 0 8px}#rahmen #jetztM:after,#rahmen #jetztM:before{font-size:12px}#rahmen .marken{z-index:2;pointer-events:none}#rahmen .marken button{font-size:12px;min-height:0;pointer-events:auto}#rahmen .zvor .marken .li.an{visibility:hidden}#rahmen #zug{height:40px;top:-18px}
+#rahmen .tempo{min-width:44px;height:44px;border:0;background:none;color:var(--txt2);font-size:14px}
+#rahmen #meldung,#rahmen.voll.tafel #meldung{display:flex;bottom:calc(var(--bl,0px) + 72px);max-width:calc(100% - 24px);padding:7px var(--a3);border:0;border-radius:var(--r2);background:#0b1724e6;box-shadow:none;font-size:12.5px;line-height:17px;font-weight:500}
+#rahmen.drin #zeit,#rahmen.drin #meldung,#rahmen.drin #folgK{visibility:hidden!important}   /* nicht „display“: Die Marken der Zeitleiste brauchen ihre Breite, wenn du das Haus verlässt */
+
+/* Die Tafel */
+#rahmen #seite,#rahmen.voll.tafel #seite{position:absolute;left:0;right:0;top:auto;bottom:0;width:auto;height:var(--bl,46%);padding:0;border:0;border-radius:var(--r3) var(--r3) 0 0;background:var(--p1);box-shadow:0 -1px 0 var(--haar),0 -16px 40px #0007;z-index:10;overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:none;touch-action:pan-x;animation:none;transition:height .22s cubic-bezier(.2,.8,.2,1)}
+#rahmen.voll.tafel #seite{bottom:var(--nav)}
+#rahmen #seite::-webkit-scrollbar{display:none}
+#rahmen[data-blatt=gross] #seite,#rahmen.voll.tafel[data-blatt=gross] #seite{touch-action:pan-x pan-y}
+#rahmen #seite.zieht{transition:none}
+#rahmen #griff{display:flex;align-items:center;justify-content:center;position:sticky;top:0;z-index:9;width:100%;height:24px;padding:0;border-radius:0;background:var(--p1);touch-action:none;cursor:grab}
+#griff:before{content:"";width:36px;height:4px;border-radius:2px;background:#ffffff38;transition:background .18s}
+#griff:active:before{background:#ffffff80}
+#griff:after{content:"";position:absolute;inset:0 0 -20px;pointer-events:none}
+#griff span{display:none}
+/* eine Zeile: nur der Titel, und der Knopf bleibt */
+#rahmen[data-blatt=zeile] #griff{height:52px;flex-direction:column;justify-content:flex-start;padding:10px var(--a4) 0;gap:7px}
+#rahmen[data-blatt=zeile] #griff span{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px;line-height:22px;font-weight:600;color:var(--txt)}
+#rahmen[data-blatt=zeile] #seite{overflow:hidden}
+#rahmen[data-blatt=zeile] #tafelR>*:not(.tun),#rahmen[data-blatt=zeile] #tafelR .tun>*:not(.haupt){visibility:hidden}
+#rahmen #tafelR{min-height:calc(100% - 24px)}
+#rahmen #tafelR>.teil:first-child{padding-top:var(--a1)}
+/* Das Haus: die Zeichnung in der freien Fläche, der Titel steht in der Tafel */
+#rahmen #innen,#rahmen.voll.tafel #innen{inset:0;bottom:0;padding:0 0 calc(var(--bl,0px))}
+#rahmen.voll #innen,#rahmen.voll.tafel #innen{padding-top:var(--ob)}
+#rahmen #innenKopf{padding:var(--a1) var(--rand) 0}
+#rahmen #innenKopf .split:first-child{min-height:44px}
+#rahmen:not([data-blatt=gross]) #tafelR>.teil:first-child>.mini[data-do=raus]:first-child{display:none}
+}
+
+/* ---------- Tafel, hoch und quer ---------- */
+@media(max-width:950px){
+/* Der eine volle Knopf: immer da, auf eigenem Grund, der Text endet darüber */
+#rahmen #tafelR .tun{display:contents}
+#rahmen #tafelR .tun>*{position:static;width:auto;min-height:48px;margin:var(--a2) var(--rand) 0;box-shadow:none;order:3}
+#rahmen #tafelR .tun>p{min-height:0;margin:var(--a3) var(--rand) 0}
+#rahmen #tafelR .tun>.haupt,#rahmen.voll #tafelR .tun>.haupt{position:sticky;bottom:10px;z-index:7;order:99;flex:none;min-height:48px;margin:14px var(--rand) 10px;border-radius:var(--r2);box-shadow:-20px -10px 0 var(--p1),20px -10px 0 var(--p1),-20px 10px 0 var(--p1),20px 10px 0 var(--p1),0 -26px 14px -4px var(--p1)}
+#rahmen #tafelR .tun>:last-child:not(:first-child){margin-bottom:0}
+#rahmen #tafelR .tun>.haupt:disabled{opacity:1;color:var(--txt3);background:var(--p3)}   /* gesperrt, aber nicht durchsichtig: Er steht über dem Text */
+
+#rahmen #tafelR .teil{padding:var(--a4) var(--rand)}
+#rahmen #tourBar{height:52px;padding:0 var(--a1) 0 var(--a3);gap:0}#rahmen #tourBar button{min-width:44px;height:44px;font-size:14px}
+#seite>#fassung{position:static;padding:var(--a4) var(--rand) var(--a3);border:0;background:none;font-size:12px;line-height:16px;color:var(--txt3);text-align:left;white-space:normal}
+#rahmen #innenKopf h2,#rahmen #innenKopf .antw{display:none}
+#rahmen #innenKopf .split:nth-child(2){position:absolute;right:var(--a2);margin-top:0;z-index:3}
+#rahmen #innenKopf .knopf{width:44px;height:44px;padding:0;border:0;background:none;font-size:0;gap:0;color:var(--txt2)}#rahmen #innenKopf .knopf .ico{width:20px;height:20px}
+#rahmen .haustabs{display:flex;box-shadow:none;width:auto;max-width:none;border:0;border-radius:0;background:none;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 44px 0 calc(var(--rand)*-1);padding:0 var(--rand)}
+#rahmen .haustabs button{flex:none;min-height:44px;padding:0 var(--a3);border:0;border-radius:0;background:none;font-size:14px;color:var(--txt3)}#rahmen .haustabs .an{color:var(--txt);box-shadow:inset 0 -2px 0 var(--mode)}
+/* Die Daten unter „7 Tage“ passen nicht in eine Zeile: Sie stehen im Hinweis und in der Tafel */
+#zeit#zeit.zvor .marken button small{display:none}
+}
+
+/* ---------- Menüs und Fenster: das Blatt selbst steht in stil-zz2-menues.css ---------- */
+@media(max-width:950px){
+#fenster#fenster{max-width:640px;margin-inline:auto;overscroll-behavior:contain;scrollbar-width:none}
+#rahmen>#ebenen#ebenen{z-index:40;max-width:640px;margin-inline:auto;overscroll-behavior:contain}
+/* Der dunkle Grund fängt den Tipp daneben: Er schließt nur, er öffnet nichts dahinter */
+#rahmen:has(>#ebenen:not([hidden])):after{content:"";position:fixed;inset:0;z-index:39;background:#040b13b8}
+/* Die kurze Meldung liegt über dem Kopf: So verdeckt sie weder die Stadt noch die erste Zeile der großen Tafel */
+#rahmen>#toast,#rahmen.voll>#toast{position:fixed;top:4px;bottom:auto;left:50%;z-index:45;min-height:44px;padding:6px var(--a3);max-width:calc(100vw - 16px)}#rahmen>#toast button{min-height:44px}
+}
+
+/* ---------- quer: Stadt links, Tafel rechts ---------- */
+@media(max-width:950px) and (max-height:520px){
+#rahmen{--k:44px;--quer:min(44vw,380px)}
+#rahmen .s.ich:before{content:none}   /* der goldene Rand und die Krone sagen es, das Wort säße in der kleinen Stadt auf anderen Schildern */
+#rahmen:not(.voll) #flaeche{position:absolute;inset:var(--k) 0 0;display:block}
+#rahmen:not(.voll) #stadt,#rahmen:not(.voll):not(.drin) #stadt{position:absolute;inset:var(--mvh) var(--quer) 0 0;height:auto}
+#rahmen:not(.voll)>#motoren{right:var(--quer);border-right:1px solid var(--haar)}
+#rahmen:not(.voll) #seite{position:absolute;inset:0 0 0 auto;width:var(--quer);border:0;border-left:1px solid var(--haar);background:var(--p1);overflow:hidden auto;overscroll-behavior:contain}
+#rahmen:not(.voll) #werte{top:0;left:0;right:176px;height:48px;max-width:none;display:flex;flex-wrap:wrap;overflow:hidden;padding:0 var(--a1);border:0;background:none;box-shadow:none}
+#rahmen:not(.voll) #stadt:before{content:"";position:absolute;inset:0 0 auto;height:64px;z-index:2;background:linear-gradient(var(--p0),#06101ae6 60%,#06101a00);pointer-events:none}
+#rahmen:not(.voll) #werte .wert{height:48px;padding:7px var(--a2) 0;border:0;box-shadow:none;white-space:nowrap}
+#rahmen:not(.voll) #werte .wert small{font-size:12px;line-height:14px;margin:0;color:var(--txt3)}#rahmen:not(.voll) #werte .wert b{font-size:17px;line-height:20px;font-weight:600}
+#rahmen:not(.voll) #werkzeug{top:0;right:0;padding:0;gap:0;border:0;background:none;box-shadow:none}#rahmen:not(.voll) #werkzeug .zoomk,#rahmen:not(.voll) #werkzeug i{display:none}#rahmen:not(.voll) #werkzeug button,#rahmen:not(.voll) #werkzeug .wt{width:44px;height:44px;padding:0}
+#rahmen:not(.voll) #zeit{left:var(--a2);right:var(--a2);bottom:8px;height:52px;padding:0 var(--a2);gap:var(--a2);border:1px solid var(--haar);background:var(--p1)}#rahmen:not(.voll) #los{width:40px;height:40px}#rahmen:not(.voll) .uhr b{font-size:17px}#rahmen:not(.voll) .tempo{min-width:44px;height:44px;border:0;background:none}#rahmen:not(.voll) .zurueck{display:none}#rahmen:not(.voll) .marken button{font-size:12px}
+#rahmen:not(.voll) #innenKopf{padding:0 var(--a3)}
+#rahmen:not(.voll) #tafelR>.teil:first-child>.mini[data-do=raus]:first-child{display:none}
+#rahmen:not(.voll) header>nav{margin:0 auto;height:44px;padding:0;border:0;background:none;display:flex}
+#rahmen:not(.voll) header>nav button{height:44px;padding:0 9px;border:0;border-radius:0;background:none;box-shadow:none;font-size:14px;color:var(--txt3)}#rahmen:not(.voll) header>nav button .ico{display:none}#rahmen:not(.voll) header>nav button.an{color:var(--mode);box-shadow:inset 0 -2px 0 var(--mode)}
+}
+@media(max-width:389px) and (min-height:521px){#rahmen .rechts .tour{padding:0}#rahmen .rechts .tour .kurz{display:none}}
+@media(max-width:950px){.blaett .bl,#rahmen #tafelR .blaett .bl{height:44px;min-height:44px;margin:0;border:0;background:none;font-size:14px;color:var(--txt2)}}
+@media(prefers-reduced-motion:reduce){#rahmen #seite,#fenster[open],#rahmen>#ebenen{transition:none;animation:none}}
+.ruhig #seite{transition:none!important}

@@ -6,7 +6,7 @@ Règle : le DERNIER sha poussé de chaque branche dont la fiche dit PRÊT. Un lo
 
 | # | Lot | Branche | Sha lu à 10:05 | Migrations | Fonctions Edge | Clés |
 |---|---|---|---|---|---|---|
-| 1 | C2-REGISTRE, oublis retrouvés | c2/rattrapage-1223 | **90ea0aed1ac** (remplace b70c3732464 et f60d3fe8bc0) | 20261223180000, 20261223181000 | konfig, kartenlink, notify, push-dispatch (code prêt depuis novembre) | `fix:v2_graph_uk_id_1219`, `ma:profil_ohne_akte_1223`, `css:v2_ueberschriften_1222` ; déjà dans la version : `perf:planspiel_karte_ruhe_1222`, `fix:lesung_vollstaendig_1222`, `fix:planspiel_klingel_1222` |
+| 1 | C2-REGISTRE, oublis retrouvés | c2/rattrapage-1223 | **5a922e8bacb** (remplace b70c3732464 et f60d3fe8bc0) | 20261223180000, 20261223181000 | konfig, kartenlink, notify, push-dispatch (code prêt depuis novembre) | `fix:v2_graph_uk_id_1219`, `ma:profil_ohne_akte_1223`, `css:v2_ueberschriften_1222` ; déjà dans la version : `perf:planspiel_karte_ruhe_1222`, `fix:lesung_vollstaendig_1222`, `fix:planspiel_klingel_1222` |
 | 2 | SRV1-FEHLER, refus du serveur, Tagesbericht perdu | c4/app-srv-fehler-1223 | c0b0532272a | 20261223600000 | – | – | <!-- PRIS PAR COORD2 DANS h96e (des saisies se perdent aujourd'hui) : ne pas refaire, il arrive avec h96e -->
 | 3 | Automates muets sans carte des clés (C4-ABNAHME-3 : base COORD2 + relance de K5) | c2/fix-app-config-ungelesen-1223, **puis** l'union de K5 (`c4/fix-karte-eins-1223`, attendre son sha : au retour du serveur la carte se relit tout de suite, pas après 5 min) | 0c42e57d161 | aucune | – | aucune, exprès |
 | 4 | Lectures tombées | c2/direkt-gefallen-1223 | fc5d9900d3c | aucune | – | – |
@@ -110,7 +110,7 @@ EN COURS · `reprise/c2-h97-tete-1223` @ **597fdd950ecf54ba24dc41612c8a88738b6b8
 - Pas joué : la suite entière, l'écran sur cette branche (vu sur la branche d'A1).
 - C4 : la même correction est dans `c4/app-a1-wochenplan-1223` ; en cas de conflit, prendre le côté d'A1.
 - **MA-3, lot 2 : `c4/ma-sachen-1223` @ e64743534d0 (PRÊT À RÉUNIR dans c4/ma-tete-1223)**. Trois mots techniques retirés. 18 gardes rouges sur la tête 6e64e5631b2 elle-même, à régler par MA-1.
-- **MA-TELEFON, lot 1 : `c4/app-ma-1223` @ ae38097d9ff, lot 2 @ 35d546617b4 (PRÊT)**, base 3ad4ba9ac80. Téléphone sans réseau : 41 défauts notés, dont trois saisies perdues, R11 et le bouton 112. Deux clés éteintes, Empfehlung: an (`ma:netz_stumm_1223`, `netz:wieder_lesen_1223`). Une migration, 20261223560000, avec son retour. Détails : `prets/MA-TELEFON.md`.
+- **MA-TELEFON, lots 1 à 3 : `c4/app-ma-1223` @ 0f9794ffafb (PRÊT)**, base 3ad4ba9ac80. Téléphone sans réseau : 41 défauts notés, dont trois saisies perdues, R11 et le bouton 112. Quatre clés éteintes, Empfehlung: an (`ma:netz_stumm_1223`, `netz:wieder_lesen_1223`, `app:installieren_menue_1223`, `fix:ueberholt_neu_lesen_1223`). Une migration, 20261223560000, avec son retour. Détails : `prets/MA-TELEFON.md`.
 
 ## 14:00, C2-JAHRESWECHSEL
 - **Lot 1 : `c2/jahreswechsel-1223` @ 424db36173b (PRÊT)**, base de1a6de72ff. Ordre KW 53 / KW 1, « 02.01. » sans année lu en 2027, Josan. Aucune clé, aucune migration. 339 fichiers voisins verts en UTC et à Berlin, sauf `k713-1215`, déjà rouge sur la base. App.jsx touché : recalculer l'empreinte de `_patchStand.js` après fusion. `prets/C2-JAHRESWECHSEL.md`.
@@ -145,3 +145,4 @@ EN COURS · `reprise/c2-h97-tete-1223` @ **861c6f03573a8916efbdd8f2d40e9e8a7b593
 
 ## 14:45, MA-CSS (CSS-TELEFON)
 - **`c4/css-telefon-1223b` @ c648b94e750 (PRÊT À RELIRE)**, base `c4/ma-tete-1223b` 5d6a295fe04. Forme de l'app du Mitarbeiter, 320 à 1440. Aucune clé, aucune migration. 68 FAIT, 49 MANQUE, donc pas fini. `prets/MA-CSS.md`.
+- **MA-2, lot 2 : `c4/ma-nachweise-1223b` @ ae3b92be617 (PRÊT À RELIRE)**, base c4/ma-tete-1223b @ 5d6a295fe04. Une signature faite sans réseau part enfin de tous les écrans. 36 FAIT, 5 MANQUE. Aucune clé, aucune migration.

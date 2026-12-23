@@ -378,7 +378,7 @@ const BEZUG = (() => {
     const B = S.bezug; if (!B) return; const Q = stand(B.t), X = Q.X;
     $('werte').innerHTML = [['Gedeckt', stdK(Q.gedeckt), C.mint, 'diese Woche'], [Q.zn, Q.zv, C[Q.zc], Q.ze], ['Probe', Q.uhr + ' Uhr', C.lila, WT + ' ' + D.schicht.tag.slice(0, 6)]].map(([n, v, c, e]) => `<button class="wert" data-do="bezugAlles" title="Antippen zeigt die ganze Probe und woher sie kommt"><small>${n}</small><b style="color:${c}">${v}</b>${e ? `<em>${e}</em>` : ''}</button>`).join('');
     /* am Telefon ist wenig Platz: erst geht die Uhr (sie steht auch über der Zeitleiste), dann gehen die kleinen Zusätze. „Gedeckt“ und die zweite Zahl bleiben zusammen stehen. */
-    { const Wd = $('werte'), Zd = $('werkzeug'), eng = () => Wd.offsetLeft + Wd.offsetWidth > Zd.offsetLeft - 4;
+    { const Wd = $('werte'), Zd = $('werkzeug'), eng = () => werteEng(Wd, Zd);
       if (Wd.children.length > 2 && eng()) Wd.lastElementChild.remove();
       for (const b of Wd.children) { if (!eng()) break; const e = b.querySelector('em'); if (e) e.remove(); }
       while (Wd.children.length > 1 && eng()) Wd.lastElementChild.remove(); }

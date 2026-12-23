@@ -330,4 +330,14 @@ annonce	c4/app-a4-ressourcen-1223	À POSER	Compte 4 : d6ae7584831, lots 1 à 4, 
 annonce	c4/ma-sachen-1223	À POSER	Compte 4 : 05e0694e241 n'est pas un ancêtre de la tête en production (17775954119) ; prêt à relire, recette pas passée.	C2-REGISTRE	23.12.
 annonce	c4/ma-sachen-1223b	À POSER	Compte 4 : lot 3, c22c1eefdeb, prêt à relire ; recette pas passée.	C2-REGISTRE	23.12.
 annonce	c4/z1-tete-1223	À POSER	Compte 4 : entre par c4/zwilling-smart-tete-1223 quand COORD4 la dit BON.	C2-REGISTRE	23.12.
-annonce	c2/rattrapage-1223	À POSER	Lot Art des Auftrags complet : 90ea0aed1ac, posé sur h97 (efd25d6cf75), 9 fichiers d'écart.	C2-REGISTRE	23.12.
+annonce	c2/rattrapage-1223	À POSER	Lot Art des Auftrags complet : 5a922e8bacb, posé sur h97 (efd25d6cf75), 9 fichiers d'écart.	C2-REGISTRE	23.12.
+lot	c2/fix-ln-frisch-1222	À POSER	Oublié pour de vrai : un LN déposé pendant que le bureau décide était effacé sans message. Repris dans c2/rattrapage-1223 @ ecf51e64dd4, clé fix:ln_frisch_nach_urteil_1222 éteinte, fiche « an ».	C2-REGISTRE	23.12.
+lot	c2/plan-einstellen-p3-1222	REMPLACÉ	Einstellen de l'ancienne ville (plan_konzept_1222, éteinte exprès), remplacé par la nouvelle page. Une correction d'app en est sortie : lits libres vérifiés sur tout le séjour, c2/rattrapage-1223 @ 5a922e8bacb (clé fix:naechte_voll_1222 déjà allumée). La Frist par client : voir fiche fix-frist-kunde-1222.	C2-REGISTRE	23.12.
+lot	c2/regler-audit-1222	REMPLACÉ	Einstellen de l'ancienne ville (plan_konzept_1222, éteinte exprès), remplacé par la nouvelle page. Une correction d'app en est sortie : lits libres vérifiés sur tout le séjour, c2/rattrapage-1223 @ 5a922e8bacb (clé fix:naechte_voll_1222 déjà allumée).	C2-REGISTRE	23.12.
+fiche	fix-frist-kunde-1222	À REPRENDRE	Audit AU-9.6 : une Frist pour tout un client. Serveur et calcul écrits (c2/plan-einstellen-p3-1222 @ 0ae95acc12a), mais le geste n'existe que dans l'ancienne ville : à porter dans la nouvelle page par C2-EINSTELLEN.	C2-REGISTRE	23.12.
+migration	20261222181000_frist_kunde_1222.sql	À REPRENDRE	Audit AU-9.6 : une Frist pour tout un client. Serveur et calcul écrits (c2/plan-einstellen-p3-1222 @ 0ae95acc12a), mais le geste n'existe que dans l'ancienne ville : à porter dans la nouvelle page par C2-EINSTELLEN.	C2-REGISTRE	23.12.
+migration	20261222181100_plan_regler_faelle_1222.sql	REMPLACÉ	Essai sur quatre semaines du Einstellen de l'ancienne ville ; la nouvelle page a son propre essai.	C2-REGISTRE	23.12.
+lot	c4/wirtschaft-p3-1222	REMPLACÉ	Même raison que c4/wirtschaft-p2-1222 : l'argent dessiné dans l'ancienne ville.	C2-REGISTRE	23.12.
+lot	c2/konzept-optimum-1222	REMPLACÉ	« Frag den Plan » de l'ancienne ville ; la nouvelle page a « Vom Ziel her » et « Der beste Plan ».	C2-REGISTRE	23.12.
+annonce	c4/ma-nachweise-1223	À POSER	Compte 4 : f1b026c1c7a, prêt à relire, recette pas passée.	C2-REGISTRE	23.12.
+annonce	c4/ma-tete-1223	REMPLACÉ	Par c4/ma-tete-1223b @ 17775954119, en production avec h96i.	C2-REGISTRE	23.12.
