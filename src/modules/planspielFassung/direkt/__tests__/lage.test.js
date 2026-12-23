@@ -2,6 +2,7 @@
 import { describe, it, expect } from 'vitest'
 import { lageWelt } from './_lageWelt.js'
 import { lageBauer, nurName, rein, WER, GRUND_VERDECKT } from '../faelle/lage.js'
+import { ohneAdresse } from '../ohneAdresse.js'
 import { LAGE } from '../teile/faelle.js'
 import { restForm, ROLLE } from '../form/rest.js'
 import { d2Fuer } from '../form/ohneRecht.js'
@@ -80,7 +81,12 @@ describe('planspielFassung · direkt · Ordnung und Zahlen der Fälle', () => {
   })
   it('Fahrzeug oder Fahrer: es wird gesagt, welches von beiden, und nur wenn es gelesen ist', async () => {
     const { fahrzeugGrund } = await import('../teile/faelle_a.js'), LAGE = await import('../../../planspiel1215/host/plan1222/simkern/lage.js'), segment = { von: 10, bis: 20 }, F = (belegt, x = {}) => ({ fahrzeug: { belegt, fahrzeuge: [{ id: 'f', eigenschaften: x }] } }), z = [{ ressourceId: 'f', personId: 'p', segment }], team = new Set(['p']), g = (welt, e = { segment }) => fahrzeugGrund({ welt, e, team, LAGE })
-    expect(g(F([]))).toMatch(/kein Fahrzeug zugeordnet/); expect(g(F(z, { status: 'werkstatt' }))).toMatch(/kann nicht fahren/); expect(g(F(z), { segment, fahrzeug: { fahrer: [{ personId: 'p', fuehrerschein: 'ungueltig' }] } })).toMatch(/niemand einen gültigen Führerschein/); expect(g(F(z), { segment, fahrzeug: { fahrer: [{ personId: 'p', fuehrerschein: 'unbekannt' }] } })).toBeNull(); expect(g({ fahrzeug: {} })).toBeNull()
+    expect(g(F([]))).toMatch(/kein Fahrzeug zugeordnet/); expect(g(F(z, { status: 'werkstatt' }))).toBe('Das Fahrzeug des Teams steht in der Werkstatt.'); expect(g(F(z, { sperre: 'TÜV abgelaufen — …' }))).toBe('Das Fahrzeug des Teams hat keinen gültigen TÜV.'); expect(g(F([...z, { ressourceId: 'f', rolle: 'ausfall', segment }]))).toBe('Das Fahrzeug des Teams fällt in dieser Zeit aus.'); expect(g(F(z), { segment, fahrzeug: { fahrer: [{ personId: 'p', fuehrerschein: 'ungueltig' }] } })).toMatch(/niemand einen gültigen Führerschein/); expect(g(F(z), { segment, fahrzeug: { fahrer: [{ personId: 'p', fuehrerschein: 'unbekannt' }] } })).toBeNull(); expect(g({ fahrzeug: {} })).toBeNull()
+  })
+  it('die Adresse eines Kontos wird nie gezeigt, in keinem Feld eines Falls', async () => {
+    const k = await lageWelt('2026-12-23', { vor: (w) => { for (const e of w.werte.VERLAUF.ereignisse) e.wer = 'max.probe@erfunden.example' } }); for (const f of k.K.werte.get('FAELLE_B').faelle) if (f.sorte === 'Aufgabe überfällig') f.blockGrund = 'erinnert am 20.12.2026 durch max.probe@erfunden.example.'
+    const r = await k.rechne(); expect(JSON.stringify(r)).not.toMatch(/@/); expect(je(r)['Aufgabe überfällig'].warum).toBe('Blockiert gemeldet: erinnert am 20.12.2026 durch das Büro.')
+    expect([ohneAdresse('von a.b@c.de, 10:00'), ohneAdresse('a@b.co'), ohneAdresse('3 @ Tor'), ohneAdresse(null)]).toEqual(['vom Büro, 10:00', 'das Büro', '3 @ Tor', null])
   })
   it('gerettet wird nur, was zum Fall gehört: schon vorher leere Schichten zählen nicht mit', () => {
     const b = lageBauer({ jetzt: Date.UTC(2026, 11, 23, 7), heute: '2026-12-23', sonntag: '2026-12-27' }); expect(b({ sorte: 'Zusage abgelehnt', titel: 'T', personId: 'x', ersatz: { geprueft: 1, moeglich: 1, personen: [{ person: 'Max', personId: 'm', stand: 'vorgeschlagen', gruende: [] }] }, optionen: [{ gerettet: 80, vorherOffen: 29, schritte: [{ personId: 'm' }] }] }).tun).toMatch(/rettet 51 Std\.$/)

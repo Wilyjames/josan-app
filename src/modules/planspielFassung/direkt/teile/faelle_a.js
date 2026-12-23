@@ -80,11 +80,24 @@ export function faelleA({ FW, WO, SP, FUNKNAME, BAU, VORSCHLAG, HEUTEROT, LAGE, 
   return { faelle: aus, nichtGelesen }
 }
 
+/** Pourquoi CE véhicule ne roule pas, avec les mêmes faits que simkern/lage.js#fahrzeugAus. */
+function wagenAus(F, id, sg) {
+  const f = F.fahrzeuge.find((x) => x.id === id), g = (f && f.eigenschaften) || {}
+  if (!f) return 'steht nicht mehr im Fuhrpark'
+  if (g.status === 'werkstatt') return 'steht in der Werkstatt'
+  if (g.status === 'stillgelegt') return 'ist stillgelegt'
+  if (g.sperre) return /TÜV/.test(String(g.sperre)) ? 'hat keinen gültigen TÜV' : 'ist für Fahrten gesperrt'
+  return F.belegt.some((b) => b.rolle === 'ausfall' && b.ressourceId === id && b.segment.von < sg.bis && sg.von < b.segment.bis) ? 'fällt in dieser Zeit aus' : 'ist nicht nutzbar'
+}
+
 /** Le véhicule ou le conducteur ? Dit seulement quand le monde du calcul le montre ; sinon null, et la phrase du calcul reste. */
 export function fahrzeugGrund({ welt, e, team, LAGE }) {
   const F = welt && welt.fahrzeug; if (!F || !Array.isArray(F.belegt) || !Array.isArray(F.fahrzeuge) || !team.size) return null
   const w = LAGE.wagenVon(welt, e, team); if (!w.length) return 'Dem Team ist für diese Zeit kein Fahrzeug zugeordnet.'
-  if (LAGE.fahrzeugAus && w.every((id) => LAGE.fahrzeugAus(F, id, e.segment))) return w.length === 1 ? 'Das Fahrzeug des Teams darf oder kann nicht fahren.' : 'Die Fahrzeuge des Teams dürfen oder können nicht fahren.'
+  if (LAGE.fahrzeugAus && w.every((id) => LAGE.fahrzeugAus(F, id, e.segment))) {
+    const g = [...new Set(w.map((id) => wagenAus(F, id, e.segment)))], eins = w.length === 1
+    return eins ? `Das Fahrzeug des Teams ${g[0]}.` : g.length === 1 ? `Kein Fahrzeug des Teams kann fahren. Jedes davon ${g[0]}.` : `Kein Fahrzeug des Teams kann fahren: Eines ${g.join(', eines ')}.`
+  }
   const f = (e.fahrzeug && e.fahrzeug.fahrer) || []; return f.length && f.every((x) => x.fuehrerschein === 'ungueltig') ? 'Ein Fahrzeug ist da. Im Team hat niemand einen gültigen Führerschein.' : null
 }
 
