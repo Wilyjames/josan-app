@@ -9,7 +9,7 @@ import { PLAN_KONZEPT_SCHALTER } from "./_vertrag.js";
 import { villeFristenAn } from "../ville-fristen/schalter.js";   // VILLE-FRISTEN 22.12 : la main sert aussi la ville d'aujourd'hui (planspiel:ville_fristen_1222 ; AUS : la porte d'avant)
 import { fassungGesteAn } from "../../../../planspielFassung/geste/schalter.js";
 import { fassungEinstellenAn } from "../../../../planspielFassung/regeln/schalter.js";
-import { fassungStoppAn } from "../../../../planspielFassung/stopp/schalter.js";
+import { fassungStoppAn } from "../../../../planspielFassung/stopp/schalter.js"; import { fassungProjektAn } from "../../../../planspielFassung/projekt/schalter.js";
 
 export function handAn(an = schalterAn) { try { return an(PLAN_KONZEPT_SCHALTER) === true || villeFristenAn(an); } catch { return false; } }
 
@@ -17,12 +17,13 @@ let FENSTER = null;
 const Empfang = faul(() => import("../../../../planspielFassung/geste/GesteEmpfang.jsx"), { still: true });
 const Regeln = faul(() => import("../../../../planspielFassung/regeln/EinstellenEmpfang.jsx"), { still: true });   // L1 : les réglages de la page (planspiel:fassung_einstellen_1223)
 const Stopp = faul(() => import("../../../../planspielFassung/stopp/StoppEmpfang.jsx"), { still: true });   // L3 : le vrai Stopp par Bereich (planspiel:fassung_stopp_1223)
+const Projekt = faul(() => import("../../../../planspielFassung/projekt/ProjektEmpfang.jsx"), { still: true });   // L6 : « Als Projekt vorbereiten » (planspiel:fassung_projekt_1223)
 /** Rend null (utilisable tel quel dans du JSX). PLANSPIEL-FASSUNG 23.12 (planspiel:fassung_geste_1223) : rend l'oreille de la page « In der App
  *  übernehmen », qui a besoin de cette fenêtre-ci ; les deux clés AUS : null, rien n'est chargé. */
 export function handFensterMelden(f, an = schalterAn) {
   const geste = fassungGesteAn(an);
   FENSTER = (handAn(an) || geste) && f && typeof f === "object" ? f : null;
-  const teile = [geste && FENSTER && Empfang, fassungEinstellenAn(an) && f && Regeln, fassungStoppAn(an) && f && Stopp].filter(Boolean);
+  const teile = [geste && FENSTER && Empfang, fassungEinstellenAn(an) && f && Regeln, fassungStoppAn(an) && f && Stopp, fassungProjektAn(an) && f && Projekt].filter(Boolean);
   return teile.length ? createElement(Suspense, { fallback: null }, ...teile.map((T, i) => createElement(T, { key: i }))) : null;
 }
 export const handFenster = () => FENSTER;
