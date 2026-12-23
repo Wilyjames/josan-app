@@ -79,13 +79,26 @@
 | 52 | Nachtrags-Antrag, PDF | la marque « ▶ » des positions demandées disparaissait | signe inconnu de la police | « » » et sa légende | FAIT |
 | 53 | Nachtrags-Antrag, PDF | case de signature trop basse pour signer | ligne vide ordinaire | hauteur de signature | FAIT |
 
+## Lot 7 : décisions de COORD4 et INFO-STANDARD (détail : `prets/A6-INFO-CONTROLLING.md`)
+| Nr | Écran | Défaut | Correction | État |
+|---|---|---|---|---|
+| 54 | Kosten-Inventar, 1024 | colonnes « Ergebnis » et « Betrag » hors du cadre, choix sur trois lignes dans un bouton figé | tout tient de 390 à 1440 | FAIT |
+| 55 | DATEV Buchungsstapel | dépenses sans compte dites seulement après ; aucun endroit pour donner un compte à un mot de la maison | phrase avant et après, liste, « Konto wählen » ; aucun compte inventé | FAIT |
+| 56 | Lohn-Grundlage, papier | en portrait, colonnes de nombres coupées | paysage | FAIT |
+| 57 | Lohn-Grundlage, CSV et DATEV | personnes non libérées pas dites | question avant, colonne « Freigegeben » dans la CSV | FAIT |
+| 58 | Rentabilität, alarme | Schichten planifiées comptées « geleistet » | « geleistet oder geplant » | FAIT |
+| 59 | Loupe | lecture tombée = « Nichts gefunden. » | la panne et le chargement sont dits | FAIT |
+| 60 | Loupe | liste coupée à 50 sans un mot | dit | FAIT |
+
+INFO-STANDARD : Rentabilität, Monat, Eingegangen, Kosten-Zuordnung et loupe, deux clés éteintes. Pas fait : la page Wirtschaft.
+
 ## MANQUE, trouvés et pas encore corrigés
 | Écran | Défaut |
 |---|---|
-| Kosten-Zuordnung, 1024 | libellés de choix coupés (« Pauschal auf alle Baustellen (nach Einsatztagen) ») : CSS-SOCLE, `.jw-wert` doit pouvoir passer à la ligne |
-| DATEV Buchungsstapel | une dépense saisie avec les mots de Finanzen (« PSA/Kleidung », « Verpflegung »…) n'a jamais de compte, même réglé : la correspondance est à décider avec le Steuerberater |
-| Lohn-Grundlage, « Drucken » | en portrait, la feuille coupe toutes les colonnes de chiffres (tableau 1 087 px pour 644) ; en paysage tout y est : CSS-SOCLE, `@media print` |
-| Lohn-Grundlage, CSV et DATEV | sort aussi les personnes non libérées, sans le dire (le DATEV du Lohn-Monat, lui, le dit) : P7-LOHN |
+| Rentabilität | deux montants par Baustelle : le Zwilling jusqu'à aujourd'hui, le tableau avec les Schichten planifiées |
+| Lohn-Grundlage, papier | la file « Lohn-Freigabe » s'imprime derrière le tableau |
+
+Total : 62 trouvés, 60 corrigés, 2 restants.
 
 ## Pour d'autres fenêtres
 - **MA-TELEFON** : la recherche du Mitarbeiter ne trouve ni « Lohn », ni « Urlaub », ni « Einstellungen » ; une Baustelle y donne une longue liste de Schichten répétées.
