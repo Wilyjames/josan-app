@@ -4,7 +4,7 @@
 import fs from "node:fs"; import path from "node:path"; import { spawn } from "node:child_process"; import { pathToFileURL } from "node:url";
 const arg = (n, d) => { const i = process.argv.indexOf("--" + n); if (i < 0) return d; const w = process.argv[i + 1]; return w === undefined || w.startsWith("--") ? "ja" : w; };
 const liste = (s) => String(s || "").split(",").map((x) => x.trim()).filter(Boolean);
-const ARBRE = path.resolve(arg("arbre")), DIST = path.resolve(arg("dist")), KARTE = path.resolve(arg("karte")), AUS = path.resolve(arg("aus")), TEIL = arg("teil"), N = Number(arg("teile", 3));
+const ARBRE = path.resolve(arg("arbre")), DIST = path.resolve(arg("dist")), KARTE = path.resolve(arg("karte")), AUS = path.resolve(arg("aus")), TEIL = arg("teil"), N = Number(arg("teile", 2));
 const modul = (p) => import(pathToFileURL(path.join(ARBRE, p)).href);
 if (!TEIL) {
   fs.mkdirSync(path.join(AUS, "bilder"), { recursive: true });
@@ -26,7 +26,7 @@ const strom = fs.createWriteStream(path.join(AUS, `teil-${TEIL}.jsonl`)); const 
 for (const { p, b, s: seiten } of pakete.filter((_, i) => i % N === Number(TEIL))) {
   let s; try { s = await bank.sitzung({ drole: p, breite: b, planspiel: false, ruhig: 300 }); } catch (e) { strom.write(JSON.stringify({ p, b, seite: "ANMELDUNG", fehler: String(e).slice(0, 200) }) + "\n"); continue; }
   for (const seite of seiten) { const n0 = s.http4.length, k0 = s.konsole.length, w0 = s.schreiben.length, name = seite || "start"; let fehler;
-    try { if (seite) await s.geh("/" + seite); let alt = "", gleich = 0; for (const bis = Date.now() + 5000; Date.now() < bis && gleich < 3;) { const j = await s.page.evaluate(() => document.body.innerText.length + "|" + document.getElementsByTagName("*").length); gleich = j === alt ? gleich + 1 : 0; alt = j; await s.page.waitForTimeout(150); } } catch (e) { fehler = String(e.message).slice(0, 160); }
+    try { if (seite) await s.geh("/" + seite); let alt = "", gleich = 0; for (const bis = Date.now() + 15000; Date.now() < bis && gleich < 4;) { const j = await s.page.evaluate(() => { const t = document.body.innerText; return t.length + "|" + document.getElementsByTagName("*").length + (/wird (gerade )?(geladen|berechnet|gelesen)|werden geladen|nicht gelesen|Laden …/i.test(t) ? "|offen" + t.length : ""); }); gleich = j === alt ? gleich + (j.includes("offen") ? 0.4 : 1) : 0; alt = j; await s.page.waitForTimeout(250); } await s.ruhig(4000, 300); } catch (e) { fehler = String(e.message).slice(0, 160); }
     const m = await s.page.evaluate(() => ({ ort: location.pathname, text: document.body.innerText, hoehe: document.documentElement.scrollHeight, breit: document.documentElement.scrollWidth })).catch(() => ({}));
     await s.bild(path.join(AUS, "bilder", `${p}-${name.replace(/\W/g, "_")}-${b}.jpg`)).catch(() => {});
     strom.write(JSON.stringify({ p, b, seite: name, fehler, ...m, http4: s.http4.slice(n0), konsole: s.konsole.slice(k0), schreiben: s.schreiben.slice(w0).map((x) => x.methode + " " + x.pfad) }) + "\n"); }
