@@ -4,6 +4,7 @@
 //   ② ce que les écrans reçoivent = ce que les fonctions d'aujourd'hui rendent (regler, ziele, kette, heute, stufen, stopp, zahlen, messungen), profil par profil ;
 //   ③ les refus d'aujourd'hui restent, dits par leur nom, jamais un 0 ; ④ les ordres : le vrai nombre, tous les ids, sans la paie ; l'effet d'un niveau ; ⑤ les pages des décisions ;
 //   ⑥ les chaînes : en cours seulement, avec leurs tâches, sous la RLS d'aujourd'hui ; ⑦ rien n'est écrit ; ⑧ le retour rend tout au caractère, puis la pose se rejoue ;
+//   ⑩ l'id, la paie et les métiers des 705 Abläufe du catalogue ;
 //   ⑨ les deux corps possibles de la fonction d'hier : celui de la production (étapes 1 à 40) et celui du fichier (1 à 8). Le reste du banc tourne dans l'état de la production.
 //  DONNÉES INVENTÉES. Lancer en UTC et en Europe/Berlin.
 // ============================================================
@@ -12,6 +13,7 @@ import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { weltBauen, KONTEN, LESETUER_STAGING } from "../../../scripts/r33/boot-bank/welt.mjs";
 import { wocheBauen } from "../../../scripts/planspiel-abnahme-1222/woche.mjs";
 import { grossMachen } from "../../../scripts/zwilling-neu-1223/gross.mjs";
+import { katalog, serverId, sql as traegerSql, traeger } from "../../../scripts/zwilling-neu-1223/traeger-sql.mjs";
 
 const NEU = "zwilling:nach_planspiel_1223", J = JSON.stringify;
 const DATEIEN = ["20261223200000_zwilling_schirm_socle", "20261223201000_zwilling_schirm_mein", "20261223202000_zwilling_schirm_steuerung", "20261223203000_zwilling_schirm_entscheidungen", "20261223204000_zwilling_schirm_ablaeufe", "20261223207000_zwilling_schirm_fuer_dich", "20261223208000_zwilling_schirm_pult", "20261223209000_zwilling_schirm_echtzeit", "20261223210000_zwilling_schirm_ablaeufe_mehr", "20261223212000_zwilling_schirm_lage"];
@@ -78,7 +80,7 @@ describe("zwilling:nach_planspiel_1223 · les lectures d'écran", () => {
   }, 600000);
 
   it("④ les ordres : le vrai nombre et tous les ids, sans la paie ; l'effet d'un niveau tient ses comptes", async () => {
-    await db.exec("insert into public.zwilling_auftraege (schluessel, geste, ablauf, stufe, status) values ('z5-lohn', 'aufgabe.anlegen', 'd9_lohn_erfunden', 2, 'vorschlag'), ('z5-heute', 'aufgabe.anlegen', 'd1_app_woche_anlegen', 4, 'ausgefuehrt'); update public.zwilling_auftraege set ausgefuehrt_am = now() where schluessel = 'z5-heute'");
+    await db.exec("insert into public.zwilling_auftraege (schluessel, geste, ablauf, stufe, status) values ('z5-lohn', 'aufgabe.anlegen', 'd9_lohn_erfunden', 2, 'vorschlag'), ('z5-heute', 'aufgabe.anlegen', 'D1.app.wocheAnlegen', 4, 'ausgefuehrt'); update public.zwilling_auftraege set ausgefuehrt_am = now() where schluessel = 'z5-heute'");
     const A = (await ruf("chefin", "zwilling_schirm_mein_lesen()")).teile, offen = +(await q("select count(*) n from public.zwilling_auftraege where status in ('vorschlag','wartet_ja','einspruch_frist','faellig','fehler')"))[0].n;
     expect(A.auftraege.offen).toBe(offen - 1); expect(offen).toBeGreaterThan(300); expect(new Set(A.auftraege.gruppen.flatMap((g) => g.ids)).size).toBe(offen - 1);
     expect(A.auftraege.gruppen.length).toBeLessThan(10); for (const g of A.auftraege.gruppen) { expect(g.muster.length).toBe(Math.min(3, g.anzahl)); expect(g.ablaeufe.reduce((n, x) => n + x.anzahl, 0)).toBe(g.anzahl); }
@@ -109,7 +111,8 @@ describe("zwilling:nach_planspiel_1223 · les lectures d'écran", () => {
     expect(l.gesamt).toBe(K.length); expect(l.offen).toBe(auf.length); expect(l.ketten).toEqual(auf); expect(l.fertig_heute.ketten.every((k) => !auf.includes(k))).toBe(true); expect(l.todos).toEqual(T.filter((t) => auf.some((k) => String(t.id).startsWith(`kette:${k.id}:`))));
     expect(r.teile.netz).toBeNull(); expect(weil(r, "netz")).toBe("kein_recht"); expect(Array.isArray((await ruf("chefin", "zwilling_schirm_ablaeufe_lesen()")).teile.netz)).toBe(true);
     const e = await ruf("chefin", `zwilling_schirm_ablaeufe_lesen('${auf[0].id}')`); expect(e.teile.laufend.ketten).toEqual([auf[0]]);
-    const a = await ruf("chefin", "zwilling_schirm_ablaeufe_lesen('d1_app_woche_anlegen')"); expect(a.teile.auftraege).toHaveLength(50); expect(a.teile.auftraege.every((x) => x.ablauf === "d1_app_woche_anlegen")).toBe(true);
+    const a = await ruf("chefin", "zwilling_schirm_ablaeufe_lesen('d1_app_woche_anlegen')"); expect(a.teile.auftraege).toHaveLength(50); expect(a.teile.auftraege.every((x) => x.ablauf === "D1.app.wocheAnlegen")).toBe(true);   // l'écran nomme le modèle, l'ordre l'id du code
+    const je = r.teile.auftraege || (await ruf("chefin", "zwilling_schirm_ablaeufe_lesen()")).teile.auftraege; expect(je.d1_app_woche_anlegen.offen).toBeGreaterThan(50); expect(Object.keys(je).every((k) => /^[a-z0-9_]{1,40}$/.test(k))).toBe(true);
   }, 120000);
 
   it("⑥b finies aujourd'hui, modèle vivant, qui manque aujourd'hui : = les fonctions et la règle d'aujourd'hui", async () => {
@@ -145,6 +148,22 @@ describe("zwilling:nach_planspiel_1223 · les lectures d'écran", () => {
     // le corps en vigueur avant ce lot, tel que COORD2 l'a lu en production (20261208034200, filtre d'étape 1–40)
     expect(await md5()).toBe("e6110b87e2e6c72e91826650ec095def");
     for (const f of DATEIEN) await db.exec(lies("migrations", f)); for (const f of DATEIEN) await db.exec(lies("migrations", f)); expect((await ruf("chefin", "zwilling_schirm_mein_lesen()")).form).toBe(1);
+  }, 120000);
+
+  it("⑩ les 705 Abläufe du catalogue : l'id, la paie et les métiers dits par la même règle que le code ; chaque ordre d'aujourd'hui arrive chez les siens, aucun de paie", async () => {
+    const K = katalog(), M = traeger(K); expect(K.length).toBeGreaterThan(700); expect(fs.readFileSync(`supabase/migrations/${DATEIEN[0]}.sql`, "utf8")).toContain(traegerSql());   // « traeger-sql.mjs » rejoué
+    const l = await q("select a, public.zwilling_schirm_ablauf_id(a) id, public.zwilling_schirm_lohn(a) lohn, t.profile p from unnest($1::text[]) a left join public.zwilling_schirm_traeger($1::text[]) t on t.ablauf = a", [K.map((a) => a.id)]); expect(l).toHaveLength(K.length);
+    const im = new Set((await q("select distinct ablauf_id a from public.jumeau_katalog_1216")).map((x) => x.a));
+    for (const a of K) { const x = l.find((y) => y.a === a.id); expect(x.id, a.id).toBe(serverId(a.id)); expect(x.lohn, a.id).toBe(!!a.paie); if (a.paie) expect(x.p, a.id).toBeNull(); else if (M[a.id]) expect(x.p, a.id).toEqual(M[a.id]); }
+    expect(K.filter((a) => im.has(serverId(a.id))).length).toBeGreaterThan(450);   // la conversion trouve bien le catalogue du serveur
+    expect((await q("select profile p from public.zwilling_schirm_traeger(array['d4_phasec_ln_buero'])"))[0].p).toEqual(M["D4.phasec.lnBuero"]);   // la forme du serveur trouve les mêmes
+    await db.exec("begin"); let fuer = 0;
+    try {
+      await db.exec("delete from public.zwilling_auftraege"); await q("insert into public.zwilling_auftraege (schluessel, geste, ablauf, stufe, status, ausgefuehrt_am) select 'z5k-' || a, 'aufgabe.anlegen', a, 4, 'ausgefuehrt', now() from unnest($1::text[]) a", [K.map((a) => a.id)]);
+      for (const p of BUERO) { const k = KONTEN.find((x) => x.drole === p); await q("select set_config('request.jwt.claims', $1, true)", [J({ sub: k.id, role: "authenticated" })]); const meine = (await q("select public.zwilling_konto_profile($1) p", [k.id]))[0].p;
+        const g = (await q("select public.zwilling_schirm_getan_heute() r"))[0].r, soll = Object.values(M).filter((x) => x.some((y) => meine.includes(y))).length; expect(g.anzahl, p).toBe(K.filter((a) => !a.paie).length); expect(g.fuer_dich, p).toBe(soll); fuer += soll ? 1 : 0; }
+    } finally { await db.exec("rollback"); }
+    expect(fuer).toBeGreaterThan(8);
   }, 120000);
 
   it("⑨ une chaîne de douze étapes, les deux corps possibles (production 1–40, fichier 1–8) : clé AN = clé AUS, l'étape 10 comprise ; pose, bascule et retour au caractère", async () => {

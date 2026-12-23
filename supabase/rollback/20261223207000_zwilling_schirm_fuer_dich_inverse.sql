@@ -9,9 +9,10 @@ begin
   perform public.zwilling_regler_garde();
   return (
     with h as materialized (select a, row_number() over (order by a.ausgefuehrt_am desc, a.id) nr from public.zwilling_auftraege a
-                             where a.ausgefuehrt_am >= v_von and a.status in ('ausgefuehrt', 'rueckgaengig', 'rueckgaengig_laeuft') and not public.zwilling_schirm_lohn(a.ablauf))
+                             where a.ausgefuehrt_am >= v_von and a.status in ('ausgefuehrt', 'rueckgaengig', 'rueckgaengig_laeuft') and not public.zwilling_schirm_lohn(a.ablauf)),
+         t as materialized (select t.ablauf, t.profile from public.zwilling_schirm_traeger(array(select distinct (h.a).ablauf from h)) t)
     select jsonb_build_object('anzahl', count(*) filter (where (h.a).status = 'ausgefuehrt'), 'rueckgaengig', count(*) filter (where (h.a).status <> 'ausgefuehrt'),
-      'zeilen', coalesce(jsonb_agg(public.vernetzung_auftrag_zeile(h.a) || jsonb_build_object('profile', (select jsonb_agg(distinct k.profil) from public.jumeau_katalog_1216 k where k.ablauf_id = (h.a).ablauf and k.profil <> 'jedes'))
+      'zeilen', coalesce(jsonb_agg(public.vernetzung_auftrag_zeile(h.a) || jsonb_build_object('profile', (select t.profile from t where t.ablauf = (h.a).ablauf))
         order by h.nr) filter (where h.nr <= 50), '[]'::jsonb)) from h);
 end;
 $$;
