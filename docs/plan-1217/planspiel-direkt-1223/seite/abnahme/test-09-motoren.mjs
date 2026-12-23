@@ -14,6 +14,7 @@ const sauber = async (T) => { await T.js(() => { try { act('zu'); } catch (e) { 
 const lies2 = (T) => T.js(() => {
   const e = R.einzeln(), w = R.woche(); if (!e || !e.l || !w || !w.gelesen) return null;
   const und = l => (l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' und ' + l[l.length - 1]), minT = m => Math.round(m).toLocaleString('de-DE') + ' Min.';
+  document.querySelectorAll('#tafelR details').forEach(d => { d.open = true; }); /* die Rechnung im Einzelnen steht jetzt zum Aufklappen */
   const t = document.getElementById('tafelR').innerText, plan = w.opt[0] ? w.opt[0].wahl : [], je = new Map(), wag = new Map();
   plan.forEach(s => { s.bes.forEach(q => { const k = je.get(q.p) || []; k.push(s); je.set(q.p, k); }); if (s.fz && s.fz.art !== 'bleibt' && s.fz.f >= 0) { const k = wag.get(s.fz.f) || []; k.push(s); wag.set(s.fz.f, k); } });
   let zugleich = 0; for (const m of [je, wag]) for (const k of m.values()) for (let a = 0; a < k.length; a++) for (let c = a + 1; c < k.length; c++) if (k[a].von < k[c].bis && k[c].von < k[a].bis) zugleich++;
@@ -36,8 +37,9 @@ const stimmt2 = (X) => { if (!X) return ['nicht gelesen']; const t = X.t, f = []
 /* ---------- Motor 4 · der beste Plan ---------- */
 const lies4 = (T) => T.js(() => {
   const w = R.woche(), e = R.einzeln(), l = KOMB(); if (!w || !w.gelesen || !e || !e.l) return null;
+  document.querySelectorAll('#tafelR details').forEach(d => { d.open = true; });
   const minT = m => Math.round(m).toLocaleString('de-DE') + ' Min.', t = document.getElementById('tafelR').innerText, nv = e.naiv || null, aus = [...Object.keys(AN.ab), ...Object.keys(AN.aus)].map(Number);
-  return { n: l.length, kn: w.suche.knoten.toLocaleString('de-DE'), voll: !!w.suche.voll, erst: l[0] ? Math.round(l[0].std * 60) : null, stds: l.map(x => Math.round(x.std * 60)), zus: e.zusammen, nach: e.nach.summe, naivS: nv ? nv.summe : null, naivW: nv ? nv.weg : null,
+  return { n: l.length, kn: w.suche.knoten.toLocaleString('de-DE'), voll: !!w.suche.voll, erst: l[0] ? l[0].x.ger : null, stds: l.map(x => x.x.ger), /* wie der Kern vergleicht: ohne Anfahrt, nur was der Wochenplan als offen führt */ zus: e.zusammen, nach: e.nach.summe, naivS: nv ? nv.summe : null, naivW: nv ? nv.weg : null,
     s: { zus: stdM(e.zusammen), zusMin: minT(e.zusammen), nach: stdM(e.nach.summe), nachMehr: stdM(e.zusammen - e.nach.summe), nachMehrMin: minT(e.zusammen - e.nach.summe), naiv: nv ? stdM(nv.summe) : '', weg: nv ? stdM(nv.weg) : '', mehr: nv ? stdM(e.zusammen - nv.summe) : '', mehrMin: nv ? minT(e.zusammen - nv.summe) : '' },
     verl: nv ? nv.l.filter(x => x.weg).map(x => x.bn + ' verliert ' + stdM(x.weg)) : [], empf: (t.match(/Empfohlen/g) || []).length, ohneAusgefallene: l[0] ? l[0].x.wahl.every(s => s.bes.every(q => !aus.includes(q.p))) : null, an: AN.zahl(), t };
 });
@@ -52,17 +54,21 @@ const lies5 = (T) => T.js(() => {
   const h = R.halt(), x = h.p[S.schock] || h.p[0], D = R.punkt(x.art, x.i); if (!D || !D.gelesen) return null;
   const o = D.opt[0] || null, d = D.lage.d, nach = o ? o.off : d.off, g = document.querySelector('#tafelR .genau'), t = g ? g.innerText : '', K = ZUSATZ.kern, jetzt = K.jetzt;
   const zut = K.welt.personal.zuteilungen, P = id => K.p[+String(id).slice(1)], bel = K.welt.fahrzeug.belegt, FI = id => K.f[+String(id).slice(1)], W = R.woche(), vor = W && W.gelesen ? W.lage.d.off : null;
+  /* Stunden und Minuten schreibt die Probe hier selbst: So vergleicht sie nicht die Seite mit sich selbst */
+  const dt = m => { const h = Math.floor(m / 60), r = m % 60; return (h || !r ? h.toLocaleString('de-DE') + ' Std.' : '') + (h && r ? ' ' : '') + (r ? r + ' Min.' : ''); }, kz = k => { const e = document.querySelector('#tafelR .genau [data-kz="' + k + '"]'); return e ? [+e.dataset.min, e.innerText.replace(/\s+/g, ' ')] : [null, '']; }, zahlDa = (k, m) => kz(k)[0] === m && kz(k)[1].includes(dt(m));
   const text = s => { const e = document.querySelector('#tafelR .genau ' + s); return e ? e.innerText : ''; }, at = text('[data-ausfall]'), eig = Math.max(0, x.betr - x.verl), karte = document.querySelector('#tafelR [data-do="schock:' + h.p.indexOf(x) + '"]');
-  const aus = { art: x.art, verl: x.verl, betr: x.betr, hat: !!o, nach, vor, s: { ged: stdM(d.ged), gef: stdM(d.gef), mit: stdM(d.gef - nach), nach: stdM(nach), betr: stdM(x.betr), verl: stdM(x.verl) },
-    stunden: t.includes('Ohne Handeln bleiben ' + stdM(d.ged) + ' von ' + stdM(d.gef) + ' gedeckt, mit dem besten Ersatz ' + stdM(d.gef - nach)) && t.includes(stdM(nach)),
-    ausfall: at.includes('Der Ausfall reißt ' + stdM(x.betr) + ' auf') && (o ? at.includes('Der beste Ersatz rettet davon ' + stdM(eig)) && (x.verl ? at.includes(stdM(x.verl) + ' gehen verloren') : at.includes('Nichts geht verloren')) : at.includes('Dafür gibt es keinen Ersatz')),
-    bilanz: vor != null && d.off - vor === x.betr && (!o || nach === vor + x.betr - o.ger), karte: !!karte && karte.innerText.includes(x.verl ? '−' + stdM(x.verl) : 'knapp') };
+  const aus = { art: x.art, verl: x.verl, betr: x.betr, hat: !!o, nach, vor, s: { ged: dt(d.ged), gef: dt(d.gef), mit: dt(d.gef - nach), nach: dt(nach), betr: dt(x.betr), verl: dt(x.verl) },
+    stunden: t.includes('Ohne Handeln bleiben ' + dt(d.ged) + ' von ' + dt(d.gef) + ' gedeckt (') && t.includes('mit dem besten Ersatz ' + dt(d.gef - nach) + ' (') && t.includes('Offen bleiben dann ' + dt(nach)),
+    /* zuerst steht da, was ohne Eingreifen offen ist (Audit 05, Seite 7) ; der Ersatz zählt erst mit der Zusage, darum ist nichts gesichert */
+    vier: [...document.querySelectorAll('#tafelR .genau [data-kz]')].map(e => e.dataset.kz).join() === 'offen,besetzbar,bleibt,sicher' && zahlDa('offen', x.betr) && zahlDa('besetzbar', eig) && zahlDa('bleibt', x.verl) && zahlDa('sicher', 0),
+    ausfall: at.includes('Der Ausfall reißt ' + dt(x.betr) + ' auf') && (o ? at.includes('Der beste Ersatz könnte davon ' + dt(eig) + ' besetzen, wenn er zusagt') && (x.verl ? at.includes(dt(x.verl) + ' gehen verloren') : at.includes('Dann geht nichts verloren')) : at.includes('Dafür findet der Rechenkern keinen Ersatz')),
+    bilanz: vor != null && d.off - vor === x.betr && (!o || nach === vor + x.betr - o.ger), karte: !!karte && karte.innerText.includes(dt(x.betr)) && karte.innerText.includes(x.verl ? dt(x.verl) + ' ohne Ersatz' : 'hängt an einer Zusage') };
   if (!o) return aus;
   /* der Ersatz: echt (es gibt ihn, er ist nicht der Ausgefallene, keine Annahme nimmt ihn weg) und frei (zur selben Zeit in keiner anderen Schicht ; das Fahrzeug niemandem zugeordnet) */
   const frei = o.wahl.every(s => s.bes.every(q => q.p >= 0 && !zut.some(z => P(z.ressourceId) === q.p && z.engagementId !== s.id && z.segment && z.segment.von < s.bis && s.von < z.segment.bis)));
   const wg = o.wahl.filter(s => s.fz && s.fz.art !== 'bleibt' && s.fz.f >= 0), fzFrei = wg.every(s => !bel.some(z => FI(z.ressourceId) === s.fz.f && z.segment && z.segment.von < s.bis && s.von < z.segment.bis));
   Object.assign(aus, { p: o.p.length, f: o.f.length, ger: o.ger, echtP: o.p.every(p => p >= 0 && !!MA[p] && !!MA[p].n && !(x.art === 'person' && p === x.i) && !AN.aus[p] && !AN.ab[p]), echtF: o.f.every(f => f >= 0 && !!FZN(f) && !(x.art === 'fahrzeug' && f === x.i) && !AN.fz[f]), frei, fzFrei,
-    nameDa: o.p.every(p => t.includes(NM(p))) && o.f.every(f => t.includes(FZN(f))), gerDa: t.includes(stdM(o.ger) + ' gerettet, davon ' + stdM(o.sic) + ' sicher') });
+    nameDa: o.p.every(p => t.includes(NM(p))) && o.f.every(f => t.includes(FZN(f))), gerDa: t.includes('könnte ' + dt(o.ger) + ' besetzen, gesichert ' + (o.sic ? 'sind ' + dt(o.sic) : 'ist noch nichts')) });
   /* letzte Abfahrt je Ersatzperson: Beginn der ersten kommenden Schicht minus Fahrzeit ; eine Schicht, die schon läuft, heißt „sofort“ */
   const je = new Map(); [...o.wahl].sort((a, b) => a.beginn - b.beginn).forEach(s => s.bes.forEach(q => { const e = je.get(q.p) || { p: q.p, lauf: null, erst: null }; if (s.beginn <= jetzt) e.lauf = e.lauf || s; else e.erst = e.erst || s; je.set(q.p, e); }));
   const ab = [...je.values()].map(e => { const z = text('[data-abfahrt="' + e.p + '"]'), fz = e.erst ? KOSTEN.fahrzeit(e.p, e.erst.b) : null, wann = e.erst && fz != null ? e.erst.beginn - fz : null;
@@ -73,8 +79,8 @@ const lies5 = (T) => T.js(() => {
     gueltigBis: o.p.length ? (frueh == null ? '' : uhrM(frueh)) : wk ? uhrM(wk.beginn) : '' });
   /* Rückfall: ein anderer echter Ersatz (nicht der erste, nicht der Ausgefallene), mit Stunden */
   const rp = D.rueck && D.rueck.opt ? D.rueck.opt : null, rf = D.rueckFz && D.rueckFz.opt ? D.rueckFz.opt : null, tp = text('[data-rueck="p"]'), tf = text('[data-rueck="f"]');
-  Object.assign(aus, { rueckP: o.p.length ? (D.rueck ? (rp ? rp.p.length > 0 && rp.p.every(p => !o.p.includes(p) && !(x.art === 'person' && p === x.i)) && tp.includes(stdM(rp.ger) + ' gerettet, ' + stdM(rp.off) + ' bleiben offen') && rp.p.every(p => tp.includes(NM(p))) : tp.includes('Dann gibt es keinen Ersatz mehr: ' + stdM(D.rueck.off) + ' bleiben offen')) : false) : null,
-    rueckF: o.f.length ? (D.rueckFz ? (rf ? rf.f.every(f => !o.f.includes(f) && !(x.art === 'fahrzeug' && f === x.i)) && tf.includes(stdM(rf.ger) + ' gerettet, ' + stdM(rf.off) + ' bleiben offen') && rf.f.every(f => tf.includes(FZN(f))) : tf.includes('Dann gibt es kein Ersatzfahrzeug mehr: ' + stdM(D.rueckFz.off) + ' bleiben offen')) : false) : null, rueckArt: (rp ? 'andere Person' : '') + (rf ? 'anderes Fahrzeug' : '') || 'kein weiterer Ersatz' });
+  Object.assign(aus, { rueckP: o.p.length ? (D.rueck ? (rp ? rp.p.length > 0 && rp.p.every(p => !o.p.includes(p) && !(x.art === 'person' && p === x.i)) && tp.includes('könnte ' + dt(rp.ger) + ' besetzen, ' + dt(rp.off) + ' bleiben offen') && rp.p.every(p => tp.includes(NM(p))) : tp.includes((D.rueck.voll === false ? 'Dann ist bisher kein Ersatz gefunden (die Suche war begrenzt): ' : 'Dann findet der Rechenkern keinen Ersatz mehr: ') + dt(D.rueck.off) + ' bleiben offen')) : false) : null,
+    rueckF: o.f.length ? (D.rueckFz ? (rf ? rf.f.every(f => !o.f.includes(f) && !(x.art === 'fahrzeug' && f === x.i)) && tf.includes('könnte ' + dt(rf.ger) + ' besetzen, ' + dt(rf.off) + ' bleiben offen') && rf.f.every(f => tf.includes(FZN(f))) : tf.includes((D.rueckFz.voll === false ? 'Dann ist bisher kein Ersatzfahrzeug gefunden (die Suche war begrenzt): ' : 'Dann findet der Rechenkern kein Ersatzfahrzeug mehr: ') + dt(D.rueckFz.off) + ' bleiben offen')) : false) : null, rueckArt: (rp ? 'andere Person' : '') + (rf ? 'anderes Fahrzeug' : '') || 'kein weiterer Ersatz' });
   return aus;
 });
 
@@ -104,9 +110,9 @@ const lies1 = (T) => T.js(() => {
     fehlt: z.fehlt.map(x => ({ code: x.code, n: x.n, gleich: x.gleich, o: x.o.length })), fehltText: z.fehlt.every(x => t.includes(x.text)), fehltFuer: z.fehlt.every(x => t.includes('für ' + zahl(x.o.length, 'Schicht', 'Schichten'))), nicht: z.nicht.length, fahrer: z.fahrer.slice(), err: z.erreichbar, satz: t.includes(z.satz),
     kPos: kAlle > 0, kHalb: Math.floor(kAlle / 2), kGanz: Math.ceil(kAlle) + 1, unvoll: !!(kv && kv.unvoll), s: { offen: stdM(z.min.offen), mitUns: stdM(z.min.mitUns), zusatz: stdM(z.min.mitZusatz || 0), H: komma(q.H) },
     basis: Z0 && Z0.gelesen ? { offen: Z0.min.offen, schritte: Z0.s.length, s: { offen: stdM(Z0.min.offen), mitUns: stdM(Z0.min.mitUns) } } : null,
-    D: D ? { haelt: D.haelt, wmin: D.wahl.min, wminT: stdM(D.wahl.min), zk: D.zielKosten != null, unter: D.kosten <= D.max + 1e-6, fehltOk: D.zielKosten == null || Math.abs(D.fehlt - Math.round((D.zielKosten - D.max) * 100) / 100) < 0.011,
-      tief: t.includes('Mit höchstens ' + KOSTEN.zahlE(D.max) + ' ist dein Ziel nicht zu erreichen') && t.includes('Unter der Grenze sind ' + stdM(D.wahl.min) + ' möglich statt ' + komma(q.H) + ' Std.') && (D.zielKosten == null || t.includes('Für das ganze Ziel fehlen ' + KOSTEN.zahlE(D.fehlt) + ': Das ist die kleinste Lockerung der Grenze')),
-      haeltT: t.includes('Die Grenze hält: Die günstigste Auswahl für dein Ziel kostet ' + KOSTEN.zahlE(D.kosten) + ' an bekannten Beträgen') } : null,
+    D: D ? { haelt: D.haelt, wmin: D.wahl.min, wminT: stdM(D.wahl.min), zk: D.zielKosten != null, unter: D.kosten <= D.max + 1e-6, urteil: D.urteil, regel: D.kosten > D.max + .005 ? 'ueber' : KOSTEN.von({ wahl: q.n }).offen ? 'offen' : 'haelt', ganz: D.wege.map(w => w.art + ':' + w.urteil).join(), fest: D.wege.some(w => w.art === 'fest'), fehltOk: D.zielKosten == null || Math.abs(D.fehlt - Math.round((D.zielKosten - D.max) * 100) / 100) < 0.011,
+      tief: t.includes('Vollständig berechnet passt dein Ziel nicht unter ' + KOSTEN.zahlE(D.max)) && t.includes('Unter der Grenze sind ' + stdM(D.wahl.min) + ' möglich statt ' + komma(q.H) + ' Std.') && (D.zielKosten == null ? t.includes('Was das ganze Ziel kostet, ist offen: Dafür fehlt noch ein Preis.') : t.includes('Für das ganze Ziel fehlen ' + KOSTEN.zahlE(D.fehlt) + ': Das ist die kleinste Lockerung der Grenze')),
+      haeltT: t.includes('Grenze eingehalten. ' + KOSTEN.zahlE(D.kosten) + ' von höchstens ' + KOSTEN.zahlE(D.max) + '. Alles hat einen Preis') } : null, wagenN: q.k.f.length,
     knopfAus: [...document.querySelectorAll('#tafelR [data-do^="anSetz:aus:"]')].map(b => +b.dataset.do.split(':')[2]), knopfFz: [...document.querySelectorAll('#tafelR [data-do^="anSetz:fz:"]')].map(b => +b.dataset.do.split(':')[2]), gesperrt: !!kn && kn.disabled === true, an: AN.zahl(), t };
 });
 
@@ -161,7 +167,7 @@ await probe('test-09', process.argv[2], async (T) => {
   // ===================== Motor 5 · Was hält es aus? =====================
   await teil('M5', async () => {
     await T.tu('profil:gf'); await T.tu('modus:2'); await T.tu('sim:4'); await rechne(T, 'art4:0');
-    const H5 = await T.js(() => { const h = R.halt(); if (!h || !h.gelesen) return null; const t = document.getElementById('tafelR').innerText, kosten = h.p.filter(x => x.einzel).length; return { n: h.n, voll: h.voll, kosten, knapp: h.p.filter(x => x.knapp).length, punkte: h.p.length, p: h.p.map((x, i) => ({ i, art: x.art, verl: x.verl, betr: x.betr })), kopf: t.includes(h.n + ' Ausfälle geprüft' + (h.voll ? ', alle' : ' (begrenzt)')) && (kosten ? new RegExp(kosten + ' koste(t|n) Stunden').test(t) : t.includes('Keiner kostet Stunden')) }; });
+    const H5 = await T.js(() => { const h = R.halt(); if (!h || !h.gelesen) return null; const t = document.getElementById('tafelR').innerText, kosten = h.p.filter(x => x.einzel).length; return { n: h.n, voll: h.voll, kosten, knapp: h.p.filter(x => x.knapp).length, punkte: h.p.length, p: h.p.map((x, i) => ({ i, art: x.art, verl: x.verl, betr: x.betr })), kopf: t.includes(h.n + ' Ausfälle geprüft' + (h.voll ? ', alle' : ' (begrenzt)')) && (b => !!b && +b.dataset.geprueft === h.n && +b.dataset.ohne === kosten && +b.dataset.zusage === h.p.length - kosten)(document.querySelector('#tafelR [data-bilanz4]')) && (kosten ? t.includes('Bei ' + kosten + ' findet der Rechenkern keinen vollen Ersatz') : t.includes('Für jeden gibt es einen Vorschlag')) }; });
     T.pruefe('M5 · Jeder einzelne Ausfall ist durchgerechnet: Anzahl, Grenze der Prüfung und was Stunden kostet', !!H5 && H5.kopf && H5.n >= H5.punkte, H5 ? H5.n + ' Ausfälle geprüft, ' + H5.kosten + ' kosten Stunden' : 'nicht gelesen');
     /* die Uhr: Was schon läuft, läuft zu Ende ; und nichts, was jetzt entschieden wird, beginnt vor jetzt */
     const U5 = await T.js(() => { const K = ZUSATZ.kern, j = K.jetzt, h = R.halt(), seg = new Map(K.welt.engagements.map(e => [e.engagementId, e.segment])), plaetze = new Map(K.welt.engagements.map(e => [K.eo[e.engagementId], e.posten.reduce((n, q) => n + (Number(q.anzahl) || 1), 0)])), lauf = new Set(Object.keys(K.eo).filter(id => { const s = seg.get(id); return s && s.von < j && s.bis > j; }).map(id => K.eo[id]));
@@ -172,11 +178,11 @@ await probe('test-09', process.argv[2], async (T) => {
     T.pruefe('M4 · Die Uhr gilt für jeden Schritt: Keiner beginnt vor der Zeit der Kopie, und keiner rettet mehr, als von seiner Schicht noch übrig ist', U5.schritte > 0 && U5.zuFrueh === 0 && U5.mehrAlsRest === 0, U5.schritte + ' Schritte in allen Fällen und im besten Plan');
     /* die Person, deren Ausfall am meisten kostet ; kostet keiner Stunden (jeder hat einen Ersatz), die, deren Ausfall am meisten aufreißt */
     const beste = art => { const l = H5.p.filter(x => x.art === art).sort((a, b) => b.verl - a.verl || b.betr - a.betr); return l.length ? l[0].i : -1; };
-    const ip = beste('person'), ifz = beste('fahrzeug'), Z = {};
+    const ip = beste('person'), ifz = beste('fahrzeug'), Z = {}; await T.js(() => { S.dt = 'k4rf,k4zt,k4log,k4std'; malen(); });   /* Rückfall, Gültigkeit, Prüfungen und Wochenstunden stehen in Fächern: für die Probe offen */
     for (const [was, i, bild] of [['Person', ip, 'm5-person-faellt-aus'], ['Fahrzeug', ifz, 'm5-fahrzeug-faellt-aus']]) {
       if (i < 0) { T.pruefe('M5 · ' + was + ' fällt aus: Ein solcher Punkt ist unter den geprüften Ausfällen', false); continue; }
       await rechne(T, 'schock:' + i); const P = await lies5(T); Z[was] = P;
-      T.pruefe('M5 · ' + was + ' fällt aus: gedeckte Stunden ohne Handeln und mit dem besten Ersatz, wie gerechnet', !!P && P.stunden && P.karte, P ? P.s.ged + ' von ' + P.s.gef + ' · mit Ersatz ' + P.s.mit : 'nicht gelesen');
+      T.pruefe('M5 · ' + was + ' fällt aus: gedeckte Stunden ohne Handeln und mit dem besten Ersatz, wie gerechnet ; zuerst, was ohne Eingreifen offen ist, gesichert 0', !!P && P.stunden && P.karte && P.vier, P ? P.s.ged + ' von ' + P.s.gef + ' · mit Ersatz ' + P.s.mit : 'nicht gelesen');
       T.pruefe('M5 · ' + was + ' fällt aus: was der Ausfall aufreißt, was der Ersatz davon rettet und was verloren geht (die Bilanz geht auf die Minute auf)', P.ausfall && P.bilanz, P.s.betr + ' aufgerissen · ' + P.s.verl + ' verloren · danach ' + P.s.nach + ' offen');
       T.pruefe('M5 · ' + was + ' fällt aus: Der Ersatz ist echt (es gibt ihn, er ist nicht der Ausgefallene) und frei (in den Plandaten nachgezählt)', P.hat && (was === 'Person' ? P.p > 0 && P.echtP && P.frei : P.f > 0 && P.echtF && P.fzFrei) && P.nameDa && P.gerDa, P.hat ? P.p + ' Person(en), ' + P.f + ' Fahrzeug(e)' : 'kein Ersatz');
       if (was === 'Person') T.pruefe('M5 · Person fällt aus: letzte Abfahrt je Ersatzperson = Beginn der ersten kommenden Schicht minus Fahrzeit ; was schon läuft, heißt „sofort“', P.ab.length > 0 && P.abOk && P.ab.some(a => a.spaeter), P.ab.length + ' Ersatzperson(en), davon ' + P.ab.filter(a => a.lauf).length + ' in einer laufenden Schicht');
@@ -251,7 +257,7 @@ await probe('test-09', process.argv[2], async (T) => {
     T.pruefe('M1 · Das Ziel „Die nächsten drei Nächte halten“ steht zur Wahl', zi >= 0); if (zi < 0) return;
     await rechne(T, 'ziel:' + zi); const M = await lies1(T), schrittK = (X) => X.kz[X.ki === 1 ? 'Schritt nötig' : 'Schritte nötig'] === String(X.ki);
     T.pruefe('M1 · Das gewählte Ziel steht da mit der Zahl seiner Schichten und seiner Frist', !!M && M.zid === 'naechte3' && M.t.includes(M.nS === 1 ? 'gehört 1 Schicht' : 'gehören ' + M.nS + ' Schichten') && !!M.frist && M.t.includes('Frist: bis ' + M.frist + ' Uhr'), M ? M.nS + ' Schichten · Frist ' + M.frist : 'nicht gelesen');
-    T.pruefe('M1 · Offene Stunden und die nötigen Schritte, wie gerechnet', M.offen > 0 && M.t.includes(M.s.offen + ' sind offen') && M.ki === M.schritte && schrittK(M) && /gewählten Schicht/.test(M.t), M.s.offen + ' offen · ' + M.ki + ' Schritte');
+    T.pruefe('M1 · Offene Stunden und die nötigen Schritte, wie gerechnet', M.offen > 0 && M.t.includes(M.s.offen + ' sind offen') && M.ki === M.schritte && schrittK(M) && (M.ki < M.schritte ? /gewählten Schicht/ : /Das ist alles, was mit eigenen Leuten und Fahrzeugen möglich ist/).test(M.t), M.s.offen + ' offen · ' + M.ki + ' Schritte');
     T.pruefe('M1 · Kein bestätigter Posten wird verschoben: Es steht da, und in den Plandaten ist es nachgezählt', M.t.includes('Bestätigte Besetzungen werden dabei nicht verschoben') && M.versch === 0 && M.versetzt === 0 && /Nachgerechnet: /.test(M.t) && M.t.includes(M.gesch + ' bestätigte Schichten bleiben, wie sie sind'), M.gesch + ' bestätigte Schichten bleiben · versetzt: ' + M.versetzt);
     await T.bild('m1-ziel-drei-naechte');
     // --- ein Fahrer fällt aus (der erste, dessen Ausfall das Ziel ändert: im Hauptfaden vorgerechnet)
@@ -268,13 +274,18 @@ await probe('test-09', process.argv[2], async (T) => {
     const deckel = async (v) => { await T.js((v) => { const x = document.querySelector('#tafelR [data-deckel]'); x.value = v == null ? '' : String(v); x.dispatchEvent(new Event('change', { bubbles: true })); }, v); await T.p.waitForTimeout(500); };
     T.pruefe('M1 · Für die Kostengrenze gibt es bekannte Mehrkosten zu diesem Ziel', A1.kPos);
     if (A1.kPos) {
-      await deckel(A1.kHalb); const T1 = await lies1(T);
-      T.pruefe('M1 · Kostengrenze zu tief: „nicht zu erreichen“, was unter der Grenze möglich ist, und die kleinste Lockerung der Grenze als Betrag', !!T1.D && !T1.D.haelt && T1.D.tief && T1.D.zk && T1.D.fehltOk && T1.D.unter && T1.D.wmin < T1.H * 60, T1.D ? T1.D.wminT + ' unter der Grenze statt ' + T1.s.H + ' Std.' : 'keine Grenze gelesen');
-      await zu(T, 'Mit höchstens'); await T.bild('m1-kostengrenze-zu-tief');
-      await deckel(A1.kGanz); const T2 = await lies1(T);
-      T.pruefe('M1 · Kostengrenze hoch genug: „Die Grenze hält“ mit den bekannten Kosten der günstigsten Auswahl', !!T2.D && T2.D.haelt && T2.D.haeltT && T2.D.unter && T2.D.wmin >= T2.H * 60 - 59, T2.D ? T2.D.wminT + ' für das Ziel von ' + T2.s.H + ' Std.' : 'keine Grenze gelesen');
-      T.pruefe('M1 · Die Grenze prüft nur bekannte Beträge: Was fehlt, ist gesagt', T2.unvoll ? /Die Grenze prüft nur bekannte Beträge\. Es fehlt: /.test(T2.t) : !/Die Grenze prüft nur bekannte Beträge/.test(T2.t), T2.unvoll ? 'unvollständig, und so steht es da' : 'alle Beträge bekannt');
-      await zu(T, 'Die Grenze hält'); await T.bild('m1-kostengrenze-haelt'); await deckel(null);
+      /* Zu tief oder hoch genug lässt sich nur sagen, wenn alles einen Preis hat (Audit Revue 05, Seite 2): Darum bekommen Fahrzeugwechsel und Bett zuerst einen Probewert. */
+      const preis = async (v) => { for (const k of ['wechsel', 'bett']) { await T.js(([k, v]) => { const x = document.querySelector('#tafelR [data-geld="' + k + '"]'); if (!x) return; x.value = v == null ? '' : String(v); x.dispatchEvent(new Event('change', { bubbles: true })); }, [k, v]); await T.p.waitForTimeout(500); } await T.rechnet(); };
+      await preis(1); const A2 = await lies1(T); await deckel(A2.kHalb); const T1 = await lies1(T);
+      T.pruefe('M1 · Kostengrenze zu tief: „nicht zu erreichen“, was unter der Grenze möglich ist, und die kleinste Lockerung der Grenze als Betrag', !A2.unvoll && !!T1.D && !T1.D.haelt && T1.D.tief && T1.D.zk && T1.D.fehltOk && T1.D.unter && T1.D.urteil === T1.D.regel && T1.D.wmin < T1.H * 60, T1.D ? T1.D.wminT + ' unter der Grenze statt ' + T1.s.H + ' Std.' : 'keine Grenze gelesen');
+      await zu(T, 'Was darf es kosten?'); await T.bild('m1-kostengrenze-zu-tief');
+      await deckel(A2.kGanz); const T2 = await lies1(T);
+      T.pruefe('M1 · Kostengrenze hoch genug und alles hat einen Preis: „Grenze eingehalten“ mit den Kosten der günstigsten Auswahl', !!T2.D && T2.D.haelt && T2.D.haeltT && T2.D.unter && T2.D.wmin >= T2.H * 60 - 59, T2.D ? T2.D.wminT + ' für das Ziel von ' + T2.s.H + ' Std.' : 'keine Grenze gelesen');
+      T.pruefe('M1 · „Eingehalten“ gibt es nur ohne offenen Posten', !T2.unvoll, 'alle Beträge bekannt');
+      await zu(T, 'Was darf es kosten?'); await T.bild('m1-kostengrenze-haelt');
+      /* dieselbe hohe Grenze, aber wieder ohne die Preise: Alles Bekannte passt darunter, und trotzdem heißt das ganze Ziel nicht „eingehalten“ */
+      await preis(null); await deckel(A2.kGanz); const T0 = await lies1(T); T.pruefe('M1 · Alles Bekannte passt unter die Grenze, aber ein Preis fehlt: Das ganze Ziel heißt „zu bestätigen“, nicht „eingehalten“', !!T0.D && T0.D.urteil === T0.D.regel && (A1.unvoll ? !T0.D.haelt && /offen:offen/.test(T0.D.ganz) : T0.D.haelt), T0.D ? T0.D.ganz : 'keine Grenze gelesen');
+      await deckel(null);
     }
     // --- Gegenprobe für Motor 2 und 4: dieselbe Annahme, dieselben Sätze, andere Zahlen
     if (A) { await rechne(T, 'sim:2'); const A2 = await lies2(T), f2 = stimmt2(A2);

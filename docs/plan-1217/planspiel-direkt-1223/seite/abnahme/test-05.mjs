@@ -17,7 +17,10 @@ await probe('test-05', process.argv[2], async (T) => {
   T.pruefe('„Erlös minus Mehrkosten“ steht nicht als sicherer Betrag da, solange etwas fehlt', A.sicher.every(s => !s) && /nicht sicher/.test(A.t) && /Darum steht unter dem Strich kein sicherer Betrag/.test(A.t));
   T.pruefe('Lohn ist in keinem Betrag enthalten und so benannt', /Der Lohn bleibt geschlossen/.test(A.t));
   await T.bild('gleiche-stunden-kosten-je-weg'); await zu(T, 'die Fahrten'); await T.bild('fahrten-bett-erloes'); await zu(T, 'Das Projekt dahinter'); await T.bild('projekt-vertrag-position');
-  T.pruefe('Das Projekt dahinter: Vertrag, Positionen, gearbeitete Stunden, Budget, Unbekanntes', /Positionen/.test(A.t) && /Gearbeitet/.test(A.t) && /Abstand zum Budget des Projekts/.test(A.t) && /Unbekannt im Projekt/.test(A.t));
+  T.pruefe('Das Projekt dahinter: Vertrag, Positionen, gearbeitete Stunden, Budget, Unbekanntes', /Positionen/.test(A.t) && /Gearbeitet/.test(A.t) && /Budget (eingehalten|zu bestätigen|überschritten)\./.test(A.t) && /Unbekannt im Projekt/.test(A.t));
+  /* dieselbe Regel wie bei der Grenze (Audit Revue 05, Seite 2): eingehalten nur, wenn alles einen Preis hat */
+  const BU = await T.js(() => { const e = document.querySelector('#tafelR [data-budget]'), o = opts()[S.opt] || opts()[0]; return e ? { u: e.dataset.budget, offen: KOSTEN.von(o.x).offen, t: e.innerText.replace(/\s+/g, ' ') } : null; });
+  T.pruefe('Das Budget des Projekts folgt derselben Regel: „eingehalten“ nur, wenn alles einen Preis hat, sonst steht da, was fehlt', !!BU && (BU.offen === 0 || BU.u !== 'haelt') && (BU.u !== 'offen' || /Es fehlt: \S/.test(BU.t)), BU ? BU.u + ', ' + BU.offen + ' Posten ohne Preis' : 'kein Budget gelesen');
   // --- B · Die Entscheidungskarte: Machbarkeit und Kosten auf einem Blatt
   await T.tu('ekarte', 500); const K = await T.text('#fenster');
   T.pruefe('Entscheidungskarte: Vorfall, Frist, „ohne Handeln“, alle Vorschläge', /gehen ohne Handeln verloren/.test(K) && /entscheiden bis/.test(K) && /Vorschl(ag|äge) gerechnet/.test(K));

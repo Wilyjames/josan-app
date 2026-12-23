@@ -22,6 +22,8 @@ Donc : ces points sont décidés, plus personne n'attend le Chef dessus. Les fen
 | LN dans l'ordre, même si un autre de la semaine manque | oui |
 | LN-Management « 3 fehlen · 13 kommen noch » | oui |
 | Unterkunft le même jour, avec choix de la date | oui |
+| Prorata du congé (entrée, sortie) | oui, mais la règle est d'abord corrigée : jamais sous le minimum légal (§ 5 BUrlG) ; clé éteinte jusque-là |
+| « Tutorial » et « Diese Seite erklären » | une seule entrée : « Diese Seite erklären » |
 | Coût du jour incomplet | « unvollständig », jamais montré comme un total |
 | Matériel dans le PDF et l'Excel de la semaine | oui |
 | Handschalter à un seul sens | reste à 2 personnes, l'écart est dit |
@@ -30,6 +32,11 @@ Donc : ces points sont décidés, plus personne n'attend le Chef dessus. Les fen
 | Automatisation des projets (`vernetzung:wirkung_projekte_1217`), avec P3 c4a45c68277 | oui |
 | `projekte:abruf_rechnung_vorschlag_1223`, `projekte:stammdaten_bearbeiten_1223`, `planung:zutun_vorbei_1223`, `ketten:ersatz_ruhe_1223`, `abwesenheit:aenderung_glocke_1223` | oui |
 | Proposer une personne | une seule règle partout, celle du Chef (18.12.) : proposée sauf si l'app, avec ses réglages, la dit gesperrt ; un Nachweis qui manque se dit |
+
+| Fuhrpark : l'attribution vaut dès aujourd'hui (`ressourcen:zuweisen_ab_heute_1223`) | oui |
+| Unterkunft : « Eingeplant, noch ohne Unterkunft » | oui |
+| Fahrgemeinschaft « durchgeführt » | seulement après l'heure de départ |
+| Verlauf : Geburtstag, Adresse, Telefon, E-Mail | la trace reste (quoi, qui, quand), sans la valeur ; rien d'effacé |
 
 ## Zwilling, Josan, Planspiel
 | Point | Décidé |

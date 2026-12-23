@@ -7,12 +7,12 @@
      gen : übernommene Wege ; jeder trägt die Frage und die Annahmen, mit denen er gerechnet wurde (so entsteht dieselbe Welt immer wieder gleich). */
 var RECHNER = (() => {
   let Z = null, E0 = null, MONTAG = '', SONNTAG = '', BIS = 0, TAG0 = 0;
-  const pIdx = {}, maId = {}, fIdx = {}, objFz = {}, BSI = new Map(), ROH = new Map();
+  const pIdx = {}, maId = {}, fIdx = {}, objFz = {}, BSI = new Map(), ROH = new Map(), ZROH = new Map();
   const P3 = i => 'p' + String(i).padStart(3, '0'), F2 = i => 'f' + String(i).padStart(2, '0'), L = x => (Array.isArray(x) ? x : []);
   const AN0 = { ab: [], aus: [], fz: [], gen: [] }, anN = an => ({ ab: L(an && an.ab), aus: L(an && an.aus), fz: L(an && an.fz), gen: L(an && an.gen) });
   const schluessel = (f, an) => JSON.stringify([f, anN(an)]);
   function los(d) {
-    Z = d.kern; ROH.clear(); BSI.clear(); for (const m of [pIdx, maId, fIdx, objFz]) for (const k of Object.keys(m)) delete m[k];   // neue Daten: nichts vom alten Stand bleibt
+    Z = d.kern; ROH.clear(); ZROH.clear(); BSI.clear(); for (const m of [pIdx, maId, fIdx, objFz]) for (const k of Object.keys(m)) delete m[k];   // neue Daten: nichts vom alten Stand bleibt
     Z.p.forEach((m, r) => { pIdx[P3(r)] = m; maId[m] = P3(r); }); Z.f.forEach((o, r) => { fIdx[F2(r)] = o; objFz[o] = F2(r); });
     d.bs.forEach((n, i) => { if (!BSI.has(String(n).trim().toLowerCase())) BSI.set(String(n).trim().toLowerCase(), i); });
     KERN.weltSetzen({ welt: Z.welt, fremd: Z.fremd, schein: Z.schein, mehrdeutig: Z.mehrdeutig, nichtGelesen: Z.nichtGelesen, namen: new Map(Z.p.map((m, r) => [P3(r), d.ma[m]])) });
@@ -56,10 +56,20 @@ var RECHNER = (() => {
       else if (sp.ids) r = KERN.rechnen(E, ev, { umfang: sp.ids, anzahl: 3 });
       else { const b = anN(an), leer = !b.ab.length && !b.aus.length && !b.fz.length && !b.gen.length; if (leer) r = KERN.rechnen(E, sp.ev, { anzahl: 3 }); else { const r0 = roh(f, AN0), ids = r0.gelesen ? r0._k.betroffen.map(x => x.engagementId) : []; r = KERN.rechnen(E, [...sp.ev, ...ev], { umfang: ids, anzahl: 3 }); } }
     } else if (f.art === 'woche') { const w = KERN.wocheHolen(E); r = w.gelesen ? KERN.rechnen(E, [.../* eine Absage am Montag danach zöge sonst die ganze nächste Woche mit herein */ KERN.schonAusgefallen(w.welt, w.jetzt).filter(x => x.von <= SONNTAG), ...ev], { umfang: 'alle', anzahl: 3 }) : { gelesen: false, grund: w.grund }; }
-    else if (f.art === 'bau') r = KERN.rechnen(E, ev, { umfang: f.ids, anzahl: 1 });
+    else if (f.art === 'bau') { r = KERN.rechnen(E, ev, { umfang: f.ids, anzahl: 1 }); if (f.zid != null && r.gelesen) zielWeg(r, f, an); }
     else if (f.art === 'punkt') r = KERN.rechnen(eingangPlus(an, f.ohne), [...ev, f.wie === 'fahrzeug' ? { art: 'panne', fahrzeugId: objFz[f.i], von: Z.heute, bis: SONNTAG } : { art: 'ausfall', personId: maId[f.i], von: Z.heute, bis: SONNTAG }], { anzahl: 2 });
     else r = { gelesen: false, grund: 'Unbekannte Frage.' };
     if (ROH.size > 60) ROH.delete(ROH.keys().next().value); ROH.set(k, r); return r;
+  }
+  /* Ein Ziel („Vom Ziel her“) wird genau so übernommen, wie es auf der Tafel steht: dieselben Schichten, dieselben Personen, dieselben Fahrzeuge. f = { art: 'bau', zid, ids }.
+     Der Kern rechnet dazu die Kette und die Bedingungen. Sucht er für dieselben Schichten andere Leute aus, gilt trotzdem die Auswahl des Ziels.
+     Fehlt nur ein Fahrzeug, führt der Wochenplan die Stunden als gedeckt: Der Kern zählt dann keine gerettete Stunde und nennt keinen Weg. Auch das ist hier ein Vorschlag, mit genau diesen Schichten. */
+  function zielWeg(r, f, an) {
+    const k = schluessel({ art: 'ziel', zid: f.zid }, an); if (!ZROH.has(k)) ziel({ art: 'ziel', zid: f.zid }, an); const z = ZROH.get(k), ids = new Set(f.ids); if (!z) return;
+    const wahl = L(z.wahl).filter(x => ids.has(x.engagementId) && x.zustand !== 'nicht_moeglich'), wie = l => l.filter(x => x.zustand !== 'nicht_moeglich').map(x => x.engagementId + '=' + x.besetzung.filter(q => q.neu).map(q => q.personId).sort().join('+') + '/' + (x.fahrzeug ? x.fahrzeug.fahrzeugId + ':' + x.fahrzeug.art : '')).sort().join(';'), o = r.optionen[0]; if (!wahl.length) return;
+    if (o && o._o && wie(o._o.wahl) === wie(wahl)) return;
+    const war = new Map(L(r.woche).map(s => [s.schichtId, s.minutenOffen])), zaehlt = x => Math.min(x.minutenEntsperrt, war.get(x.engagementId) || 0), ger = wahl.reduce((n, x) => n + zaehlt(x), 0), d = r.lage.danach;
+    r.optionen = [{ kette: r.kette, bedingungen: r.bedingungen, woche: r.woche, ...(o || {}), rang: 1, id: 'option-1', titel: '', satz: KERN.stundenText(wahl.reduce((n, x) => n + x.minutenEntsperrt, 0)) + ' mit diesen Schritten.', minutenGerettet: ger, minutenSicher: wahl.reduce((n, x) => n + (x.zustand === 'bereit' ? zaehlt(x) : 0), 0), minutenOffen: Math.max(0, d.minutenOffen - ger), lage: { ...d, minutenOffen: Math.max(0, d.minutenOffen - ger), minutenGedeckt: d.minutenGedeckt + Math.min(ger, d.minutenOffen) }, schritte: [], effekte: [], handarbeit: [], aktionen: [], warum: [], _o: { ...z, wahl } }];
   }
   const eingangPlus = (an, ohne) => { const E = eingang(an); return L(ohne).length ? { ...E, stand: { ...E.stand, fremdPlus: [...E.stand.fremdPlus, ...ohne.map(i => maId[i]).filter(Boolean)] } } : E; };
 
@@ -145,7 +155,7 @@ var RECHNER = (() => {
     const kollP = (i, x, bn) => (belP.get(i) || []).some(y => y.bn !== bn && x.von < y.bis + 660 && y.von < x.bis + 660), kollF = (i, x, bn) => (belF.get(i) || []).some(y => y.bn !== bn && x.von < y.bis && y.von < x.bis);
     for (const g of wege) { let ger = 0, weg = 0;
       for (const x of g.wahl) { const hatF = !!(x.fz && x.fz.art !== 'bleibt' && x.fz.f >= 0), pk = x.bes.map(q => q.p).find(i => kollP(i, x, g.bn)), fk = hatF && kollF(x.fz.f, x, g.bn) ? x.fz.f : -1;
-        if (pk != null || fk >= 0) { weg += x.min; stoss.push({ bn: g.bn, b: g.b, p: pk == null ? -1 : pk, f: fk, min: x.min, von: x.von }); continue; }
+        if (pk != null || fk >= 0) { weg += x.min; stoss.push({ id: x.id, bn: g.bn, b: g.b, p: pk == null ? -1 : pk, f: fk, min: x.min, von: x.von, bis: x.bis }); continue; }
         ger += x.min; for (const q of x.bes) belP.set(q.p, [...(belP.get(q.p) || []), { bn: g.bn, von: x.von, bis: x.bis }]); if (hatF) belF.set(x.fz.f, [...(belF.get(x.fz.f) || []), { bn: g.bn, von: x.von, bis: x.bis }]); }
       naivL.push({ b: g.b, bn: g.bn, ger, weg }); naivSumme += ger; naivWeg += weg; }
     /* Gegenprobe am gemeinsamen Plan: Steht dort jemand (oder ein Fahrzeug) an zwei Baustellen zugleich? Erwartet: 0. */
@@ -175,6 +185,8 @@ var RECHNER = (() => {
     const gut = l.filter(x => x.rest != null).sort((a, b) => a.rest - b.rest || a.rang - b.rang)[0];
     return { gelesen: true, frei, l, rat: gut ? gut.rang : (r.optionen[0] ? 1 : 0), voll: !!(w0.gelesen && w0.suche.vollstaendig), knoten: w0.gelesen ? w0.suche.knoten : 0 };
   }
+  /* die Auswahl eines Ziels, so wie der Kern sie gefunden hat: Beim Übernehmen gilt genau sie (zielWeg) */
+  const zielMerk = (a, b, an, r) => { if (ZROH.size > 40) ZROH.delete(ZROH.keys().next().value); for (const zid of new Set([a, b])) if (zid != null) ZROH.set(schluessel({ art: 'ziel', zid }, an), r.option || null); return r; };
   /* Motor 1: vom Ziel her. Wie zieleVon / umkehrenFuer der App, mit den Annahmen als Störung. */
   function ziel(f, an) {
     const w = KERN.wocheHolen(eingang(an)); if (!w.gelesen) return { gelesen: false, grund: w.grund };
@@ -184,38 +196,52 @@ var RECHNER = (() => {
     const offVon = ids => { const g = new Set(ids); return K.betroffen.reduce((n, b) => n + (g.has(b.engagementId) ? b.minuten : 0), 0); }, T3 = TAG0 + 3 * 1440, in3 = kommend.filter(e => e.segment.von < T3), nacht = e => { const h = +KERN.berlinTeile(e.segment.von).uhr.slice(0, 2); return h >= 20 || h < 4; }, n3 = in3.filter(nacht);
     const frist = [{ id: 'tage3', t: 'Die nächsten drei Tage halten', b: -1, ids: in3.map(e => e.engagementId), bis: T3 }, { id: 'naechte3', t: 'Die nächsten drei Nächte halten', b: -1, ids: n3.map(e => e.engagementId), bis: T3 + 360 }].filter(q => q.ids.length).map(q => ({ ...q, off: offVon(q.ids) }));
     const ziele = [{ id: 'woche', t: 'Die ganze Woche hält', b: -1, ids: kommend.map(e => e.engagementId), off: K.betroffen.reduce((n, b) => n + b.minuten, 0) }, ...frist, ...[...je].map(([n, l]) => ({ id: 'bau:' + n, t: '„' + (n || 'Baustelle ohne Namen') + '“ hält', b: bi(n), ids: kommend.filter(e => e.baustelle === n).map(e => e.engagementId), off: l.reduce((s, b) => s + b.minuten, 0) })).sort((a, b) => b.off - a.off)];
-    const z = ziele.find(q => q.id === f.zid) || ziele[0], r = KERN.wasMuessteSein(w.welt, st, { ...w.opt, funktionText: KERN.funktionName, ziel: z.ids }), bisVon = new Map(r.schritte.map(s => [s.engagementId, s]));
+    const z = ziele.find(q => q.id === f.zid) || ziele[0], r = zielMerk(f.zid, z.id, an, KERN.wasMuessteSein(w.welt, st, { ...w.opt, funktionText: KERN.funktionName, ziel: z.ids })), bisVon = new Map(r.schritte.map(s => [s.engagementId, s]));
     const o = r.option ? optS({ rang: 1, titel: '', satz: '', minutenGerettet: 0, minutenSicher: 0, minutenOffen: 0, lage: { minutenGefordert: 0, minutenGedeckt: 0, minutenOffen: 0, minutenZuBestaetigen: 0, schichten: 0, schichtenOffen: 0 }, schritte: [], _o: r.option }) : null, will = new Set(z.ids);
-    const s = (o ? o.wahl : []).filter(x => will.has(x.id) && bisVon.has(x.id)).map(x => ({ ...x, spaet: bisVon.get(x.id).bis, text: bisVon.get(x.id).text, sicher: bisVon.get(x.id).sicher })).sort((a, b) => a.spaet - b.spaet);
+    /* Material je Schicht, wie der Kern es liest: Es hängt nicht davon ab, wer einspringt. Nicht gelesen bleibt null. So sagt die Tafel des Ziels dasselbe wie das Fenster des Ja. */
+    const matDa = !!(w.welt.material && Array.isArray(w.welt.material.artikel)), lese = matDa && o ? KERN.schichtenLesen(w.welt) : new Map(), matVon = id => (!matDa ? null : ((lese.get(id) || {}).bed || {}).material || 'ohne');
+    const s = (o ? o.wahl : []).filter(x => will.has(x.id) && bisVon.has(x.id)).map(x => ({ ...x, mat: matVon(x.id), spaet: bisVon.get(x.id).bis, text: bisVon.get(x.id).text, sicher: bisVon.get(x.id).sicher })).sort((a, b) => a.spaet - b.spaet);
     const gesch = kommend.filter(e => e.geschuetzt).length;
+    /* Schicht für Schicht, woraus die offenen Stunden dieses Ziels bestehen: ohne vollständiges Team ('person'), oder mit Team, aber ohne nutzbares Fahrzeug ('fahrzeug'). warum = was der Kern sagt, wenn kein Schritt die Schicht rettet. */
+    const warum = new Map(L(K.offen).map(x => [x.engagementId, L(x.gruende).map(g => g.text)])), stunden = K.betroffen.filter(x => will.has(x.engagementId)).map(x => ({ id: x.engagementId, o: oi(x.engagementId), b: bi(x.baustelle), bn: x.baustelle, von: x.segment.von, bis: x.segment.bis, off: x.minuten, art: L(x.offen).length || !L(x.ursachen).some(u => u.code === 'FAHRZEUG_OFFEN') ? 'person' : 'fahrzeug', gr: L(x.ursachen).map(u => u.text), warum: warum.get(x.engagementId) || [] })).sort((a, c) => a.von - c.von || (a.bn < c.bn ? -1 : 1));
     /* kleinste Lockerung: Wie viele der fehlenden Dinge werden höchstens ZUR SELBEN ZEIT gebraucht? Liegen die Schichten nacheinander, genügt eines für alle (Personen: mit 11 Std. Ruhe). */
     const segVon = new Map(kommend.map(e => [e.engagementId, e.segment])), gleichVon = (ids, ruhe) => { const g = L(ids).map(id => segVon.get(id)).filter(Boolean); let mx = 0; for (const a of g) mx = Math.max(mx, g.filter(b => b.von <= a.von && a.von < b.bis + ruhe).length); return mx; };
     /* Probe auf „nichts wird verschoben“: Steht eine einspringende Person zur selben Zeit schon in einer anderen Schicht des Plans? Erwartet: 0. */
     const zutA = L(w.welt.personal.zuteilungen), versch = s.reduce((n, x) => n + x.bes.filter(q => q.p >= 0 && zutA.some(t => mi(t.ressourceId) === q.p && t.engagementId !== x.id && t.segment && t.segment.von < x.bis && x.von < t.segment.bis)).length, 0);
     /* die Fahrer, an denen dieses Ziel hängt: einem Fahrzeug zugeordnet UND in einer Schicht des Ziels eingeteilt */
     const lenker = new Set(L(w.welt.fahrzeug && w.welt.fahrzeug.belegt).filter(b => b.rolle === 'zuordnung').map(b => b.personId)), fahrer = [...new Set(L(w.welt.personal.zuteilungen).filter(q => will.has(q.engagementId) && lenker.has(q.ressourceId)).map(q => mi(q.ressourceId)))].filter(i => i >= 0).slice(0, 6);
-    return { gelesen: true, ziele: ziele.map(q => ({ id: q.id, t: q.t, b: q.b, off: q.off, n: q.ids.length, bis: q.bis || null })), zid: z.id, frist: z.bis || null, nSchichten: z.ids.length, fahrer, haelt: r.haelt, erreichbar: r.erreichbar, min: r.minuten, s, fehlt: r.fehlt.map(x => ({ code: x.code, fn: x.funktion ? KERN.funktionName(x.funktion) : '', n: x.anzahl, text: x.text, rolle: x.rolle, o: L(x.engagementIds).map(oi), gleich: x.code === 'FUEHRERSCHEIN' ? null : gleichVon(x.engagementIds, x.code === 'PERSON' ? 660 : 0) })), versch, nicht: r.nicht.map(x => ({ o: oi(x.engagementId), b: bi(x.baustelle), bn: x.baustelle, gr: L(x.gruende).map(g => g.text) })), satz: r.satz, ng: L(r.nichtGelesen), voll: !!r.suche.vollstaendig, gesch, jetzt: w.jetzt };
+    return { gelesen: true, ziele: ziele.map(q => ({ id: q.id, t: q.t, b: q.b, off: q.off, n: q.ids.length, bis: q.bis || null })), zid: z.id, frist: z.bis || null, nSchichten: z.ids.length, fahrer, haelt: r.haelt, erreichbar: r.erreichbar, min: r.minuten, s, stunden, fehlt: r.fehlt.map(x => ({ code: x.code, fn: x.funktion ? KERN.funktionName(x.funktion) : '', n: x.anzahl, text: x.text, rolle: x.rolle, o: L(x.engagementIds).map(oi), gleich: x.code === 'FUEHRERSCHEIN' ? null : gleichVon(x.engagementIds, x.code === 'PERSON' ? 660 : 0) })), versch, nicht: r.nicht.map(x => ({ o: oi(x.engagementId), b: bi(x.baustelle), bn: x.baustelle, gr: L(x.gruende).map(g => g.text) })), satz: r.satz, ng: L(r.nichtGelesen), voll: !!r.suche.vollstaendig, gesch, matDa, jetzt: w.jetzt };
   }
+  /* Die EINE Regel für jede Grenze und jedes Budget dieser Seite: Liegt schon das Bekannte darüber → 'ueber'. Hat ein Posten keinen Preis → 'offen' (zu bestätigen).
+     Erst wenn alles einen Preis hat und die Summe passt → 'haelt'. Ohne Grenze gibt es kein Urteil. */
+  const grenze = (max, bekannt, offen) => (max == null ? '' : bekannt > max + .005 ? 'ueber' : offen > 0 ? 'offen' : 'haelt');
+  /* Arbeitsminuten je Platz, wenn jemand erst um „an“ da ist: dieselbe Pausenregel wie im Kern der App (verlustBei). Wer später kommt, arbeitet nie länger. */
+  const ohnePause = d => (d >= 600 ? d - 60 : d > 540 ? d - 45 : d > 360 ? d - 30 : Math.max(0, d));
+  const arbeitAb = (von, bis, an) => { const d = bis - von, rest = Math.max(0, d - Math.max(0, an - von)); return Math.min(ohnePause(rest), ...[361, 541, 600].filter(x => x > rest && x <= d).map(ohnePause)); };
   /* Auswahl für ein Ziel in Minuten: die wenigsten Mittel (Personen + Fahrzeuge), dann die kleinste Überschreitung. Und umgekehrt. */
   function zielWahl(s, ziel, deckel) {
     const n = s.length, sum = s.reduce((a, x) => a + x.min, 0), mittel = l => { const p = new Set(), f = new Set(); for (const i of l) { s[i].bes.forEach(q => p.add(q.p)); if (s[i].fz && s[i].fz.art !== 'bleibt' && s[i].fz.f >= 0) f.add(s[i].fz.f); } return { p: [...p], f: [...f] }; };
     const fertig = (l, voll) => { const m = mittel(l), min = l.reduce((a, i) => a + s[i].min, 0); return { i: [...l].sort((a, b) => s[a].spaet - s[b].spaet), min, sicher: l.reduce((a, i) => a + (s[i].sicher ? s[i].min : 0), 0), p: m.p, f: m.f, ueber: Math.max(0, min - ziel), voll }; };
     const ord = s.map((_, i) => i).sort((a, b) => s[b].min - s[a].min), rest = []; let acc = 0; for (let k = n - 1; k >= 0; k--) { acc += s[ord[k]].min; rest[k] = acc; }
     const GRENZE = 150000;
-    /* Mit Obergrenze (deckel = { max: €, von: Liste von Schritt-Nummern → € der bekannten Mehrkosten ; Kosten wachsen mit jedem Schritt }):
-       hält die Grenze, gilt die billigste Auswahl, die das Ziel erreicht ; sonst die meisten Stunden unter der Grenze, und was für das Ziel fehlt. */
+    /* Mit Obergrenze: deckel = { max: €, von: Liste von Schritt-Nummern → € der bekannten Mehrkosten, mit .offen (Zahl der Posten ohne Preis) und .lauf (dasselbe Schritt für Schritt) }.
+       Eine Auswahl mit einem unbekannten Preis ist nicht billig, sie ist noch nicht berechnet. Darum getrennt:
+       fest  = alles hat einen Preis, das Ziel ist erreicht, die billigste ;
+       teil  = alles hat einen Preis, die Summe bleibt unter der Grenze, die meisten Stunden (nur wenn das ganze Ziel die Grenze sprengt) ;
+       offen = das Ziel ist erreicht, aber mindestens ein Posten hat keinen Preis (die wenigsten solchen Posten, dann der kleinste bekannte Betrag).
+       Vorn steht, was vollständig berechnet ist und passt ; offen kommt nur nach vorn, wenn es nichts Vollständiges unter der Grenze gibt. */
     const mitDeckel = erg => {
-      if (!deckel || deckel.max == null || !n) return erg; const max = deckel.max + 1e-9; let best = null, billig = null, knoten = 0;
-      (function such(k, l, min) {
-        if (knoten++ > GRENZE) return; const c = l.length ? deckel.von(l) : 0;
-        if (billig && c >= billig.c) return;
-        if (min >= ziel) { billig = { l: [...l], c, min }; return; }
-        if (c <= max && (!best || min > best.min || (min === best.min && c < best.c))) best = { l: [...l], c, min };
-        if (k >= n) return; if (min + rest[k] < ziel && (c > max || (best && min + rest[k] < best.min))) return;
-        l.push(ord[k]); such(k + 1, l, min + s[ord[k]].min); l.pop(); such(k + 1, l, min);
-      })(0, [], 0);
-      const voll = knoten <= GRENZE, haelt = !!billig && billig.c <= max;
-      return { ...erg, deckel: { max: deckel.max, haelt, wahl: fertig(haelt ? billig.l : best ? best.l : [], voll), kosten: haelt ? billig.c : best ? best.c : 0, zielKosten: billig ? billig.c : null, fehlt: billig && !haelt ? Math.round((billig.c - deckel.max) * 100) / 100 : 0, voll } };
+      if (!deckel || deckel.max == null || !n) return erg; const max = deckel.max, eps = .005, offenVon = deckel.von.offen || (() => 0), GR = 250000; let voll = true;
+      const lauf0 = () => { const l = []; return { rein: i => l.push(i), raus: () => l.pop(), eur: () => (l.length ? deckel.von(l) : 0), offen: () => (l.length ? offenVon(l) : 0) }; }, ohne = s.map((_, i) => offenVon([i])), ganz = ord.filter(i => !ohne[i]);
+      const suche = (ix, blatt, weiter) => { const la = (deckel.von.lauf || lauf0)(), R0 = [], O0 = []; let a = 0, o = 0, knoten = 0; for (let k = ix.length - 1; k >= 0; k--) { a += s[ix[k]].min; o += ohne[ix[k]]; R0[k] = a; O0[k] = o; } const l = [];
+        (function such(k, min) { if (knoten++ > GR) return; const c = la.eur(), q = la.offen(); if (blatt(l, min, c, q) || k >= ix.length || !weiter(min, R0[k], c, q, O0[k])) return; l.push(ix[k]); la.rein(ix[k]); such(k + 1, min + s[ix[k]].min); la.raus(ix[k]); l.pop(); such(k + 1, min); })(0, 0); if (knoten > GR) voll = false; };
+      let fest = null, teil = null, offen = null; const mehr = (c, min, b) => c > b.c + eps || (c > b.c - eps && min >= b.min);
+      suche(ganz, (l, min, c) => { if (fest && mehr(c, min, fest)) return true; if (min < ziel) return false; fest = { l: [...l], c, min }; return true; }, (min, r) => min + r >= ziel);
+      if (!fest || fest.c > max + eps) suche(ganz, (l, min, c) => { if (c > max + eps) return true; if (min > 0 && (!teil || min > teil.min || (min === teil.min && c < teil.c - eps))) teil = { l: [...l], c, min }; return false; }, (min, r, c) => !teil || min + r > teil.min || (min + r === teil.min && c < teil.c - eps));
+      if (ohne.some(Boolean)) suche(ord, (l, min, c, o) => { if (offen && (o > offen.o || (o === offen.o && mehr(c, min, offen)))) return true; if (min < ziel) return false; if (o) offen = { l: [...l], c, min, o }; return true; }, (min, r, c, o, oRest) => min + r >= ziel && (o > 0 || oRest > 0));
+      const weg = (art, x) => { const c = Math.round(deckel.von(x.l) * 100) / 100, o = offenVon(x.l); return { art, wahl: fertig(x.l, voll), kosten: c, offen: o, urteil: grenze(max, c, o), ziel: x.min >= ziel }; };
+      const W = [...(fest ? [weg('fest', fest)] : []), ...(teil ? [weg('teil', teil)] : []), ...(offen ? [weg('offen', offen)] : [])], rang = { haelt: 0, offen: 1, ueber: 2 }; W.sort((a, b) => rang[a.urteil] - rang[b.urteil] || a.offen - b.offen || b.wahl.min - a.wahl.min);
+      const v = W[0], zk = fest ? Math.round(deckel.von(fest.l) * 100) / 100 : null; return { ...erg, deckel: { max, wege: W, urteil: v.urteil, haelt: v.urteil === 'haelt' && v.ziel, wahl: v.wahl, kosten: v.kosten, zielKosten: zk, fehlt: zk != null && zk > max + eps ? Math.round((zk - max) * 100) / 100 : 0, voll } };
     };
     if (!n || sum <= ziel) return mitDeckel({ wenig: fertig(s.map((_, i) => i), true), knapp: null, erreicht: sum >= ziel && n > 0, max: sum });
     let bw = null, bk = null, knoten = 0; const besser = (a, b, erst) => !b || (erst === 'mittel' ? a.m < b.m || (a.m === b.m && (a.u < b.u || (a.u === b.u && a.l.length < b.l.length))) : a.u < b.u || (a.u === b.u && (a.m < b.m || (a.m === b.m && a.l.length < b.l.length))));
@@ -234,13 +260,13 @@ var RECHNER = (() => {
   /* Ein Punkt genau: Deckung, echter Ersatz, und der Rückfall, wenn auch der Ersatz absagt. */
   function punkt(f, an) {
     const r = roh({ art: 'punkt', wie: f.wie, i: f.i }, an), s = schlank(r, an); if (!s.gelesen) return s; const o = s.opt[0] || null;
-    if (o && o.p.length) { const r2 = roh({ art: 'punkt', wie: f.wie, i: f.i, ohne: o.p }, an), s2 = schlank(r2, an); s.rueck = s2.gelesen ? { opt: s2.opt[0] || null, ohne: s2.ohne, off: s2.lage.d.off } : null; } else s.rueck = null;
+    if (o && o.p.length) { const r2 = roh({ art: 'punkt', wie: f.wie, i: f.i, ohne: o.p }, an), s2 = schlank(r2, an); s.rueck = s2.gelesen ? { opt: s2.opt[0] || null, ohne: s2.ohne, off: s2.lage.d.off, voll: s2.suche.voll } : null; } else s.rueck = null;
     /* Fällt auch das Ersatzfahrzeug aus: dieselbe Frage noch einmal, das Ersatzfahrzeug als weitere Panne. */
-    if (o && o.f.length) { const an2 = { ...an, fz: [...new Set([...L(an.fz), ...o.f])] }, r3 = roh({ art: 'punkt', wie: f.wie, i: f.i }, an2), s3 = schlank(r3, an2); s.rueckFz = s3.gelesen ? { opt: s3.opt[0] || null, ohne: s3.ohne, off: s3.lage.d.off, f: o.f } : null; } else s.rueckFz = null;
+    if (o && o.f.length) { const an2 = { ...an, fz: [...new Set([...L(an.fz), ...o.f])] }, r3 = roh({ art: 'punkt', wie: f.wie, i: f.i }, an2), s3 = schlank(r3, an2); s.rueckFz = s3.gelesen ? { opt: s3.opt[0] || null, ohne: s3.ohne, off: s3.lage.d.off, f: o.f, voll: s3.suche.voll } : null; } else s.rueckFz = null;
     return s;
   }
   function frage(f, an, fort) {
-    switch (f.art) { case 'fall': return fall(f, an); case 'woche': return woche(f, an); case 'einzeln': return einzeln(f, an); case 'gegen': return gegen(f, an); case 'ziel': return ziel(f, an); case 'halt': return halt(f, an, fort); case 'punkt': return punkt(f, an); }
+    switch (f.art) { case 'fall': return fall(f, an); case 'woche': return woche(f, an); case 'einzeln': return einzeln(f, an); case 'gegen': return gegen(f, an); case 'ziel': return ziel(f, an); case 'halt': return halt(f, an, fort); case 'punkt': return punkt(f, an); case 'bau': return schlank(roh(f, an), an); }
     return { gelesen: false, grund: 'Unbekannte Frage.' };
   }
   /* Der Ausgangsstand (ohne Annahmen): was die Seite gleich zeigt, zuerst. Jede Antwort kann neue Fragen nennen (Ziele, Ausfälle). */
@@ -255,7 +281,7 @@ var RECHNER = (() => {
     if (L(b.welt && b.welt.engagements).some(e => [e.segment.von, e.segment.bis].some(t => t > a.jetzt && t <= b.jetzt))) return false;
     return JSON.stringify({ ...a, jetzt: 0 }) === JSON.stringify({ ...b, jetzt: 0 });
   }
-  return { los, frage, schluessel, zielWahl, AN0, vorabFolge, gleicheLage, faelle: () => Object.keys(Z.faelle),
+  return { los, frage, schluessel, zielWahl, grenze, arbeitAb, AN0, vorabFolge, gleicheLage, faelle: () => Object.keys(Z.faelle),
     /* Der Stand eines Fahrzeugs, wie ihn der Fuhrpark führt (nicht aus dem Zwischenspeicher): { status, sperre } ; null = nicht gelesen */
     fzStand: o => { const f = Z && L(Z.welt && Z.welt.fahrzeug && Z.welt.fahrzeug.fahrzeuge).find(q => q.id === objFz[o]), e = f && f.eigenschaften; return e ? { status: e.status || '', sperre: e.sperre || '' } : null; },
     stand: () => ({ heute: Z.heute, jetzt: Z.jetzt, montag: MONTAG, sonntag: SONNTAG, bis: BIS }) };

@@ -48,7 +48,7 @@ await probe('test-14', process.argv[2], async (T) => {
   /* ---------- M1 · Ein Ziel über dem Möglichen, und eine Kostengrenze ---------- */
   await T.tu('sim:1'); await T.rechnet();
   const SETZE = (h) => { const x = document.querySelector('#tafelR [data-zielh]'); if (!x) return false; x.value = h; x.dispatchEvent(new Event('input', { bubbles: true })); return true; };
-  const Z = () => { const q = zielSchritte(); if (!q) return null; const m = q.z.min, t = document.getElementById('tafelR').innerText; return { H: q.H, hmax: q.hmax, max: q.max, n: q.n.length, plan: q.z.s.length, offen: m.offen, mitUns: m.mitUns, zus: m.mitZusatz || 0, unerr: Math.max(0, m.offen - m.mitUns - (m.mitZusatz || 0)), nicht: q.z.nicht.length, fehlt: q.z.fehlt.length, satz: q.z.satz, hatSatz: t.includes(q.z.satz), t, kPos: KOSTEN.von({ wahl: q.n }).eur > 0, kEur: KOSTEN.von({ wahl: q.n }).eur, D: q.q.deckel || null }; };
+  const Z = () => { const q = zielSchritte(); if (!q) return null; const m = q.z.min, t = document.getElementById('tafelR').innerText; return { H: q.H, hmax: q.hmax, max: q.max, n: q.n.length, plan: q.z.s.length, offen: m.offen, mitUns: m.mitUns, zus: m.mitZusatz || 0, unerr: Math.max(0, m.offen - m.mitUns - (m.mitZusatz || 0)), nicht: q.z.nicht.length, fehlt: q.z.fehlt.length, satz: q.z.satz, ...(() => { const je = new Map(q.z.s.map(s => [s.id, s.min])), rest = q.z.stunden.reduce((n, x) => n + x.off - Math.min(x.off, je.get(x.id) || 0), 0), lauf = !!q.z.nicht.length && !q.z.fehlt.length && q.z.nicht.every(x => q.z.s.some(s => s.o === x.o)); /* läuft die Schicht schon, rettet ein Schritt ihren Rest: Dann ist nur die verstrichene Zeit verloren, nicht die ganze Schicht */ return { rest, lauf, hatSatz: lauf ? t.includes('Die übrigen ' + ANFAHRT.dauer(rest) + ' sind schon verstrichen') : t.includes(q.z.satz) }; })(), t, kPos: KOSTEN.von({ wahl: q.n }).eur > 0, kEur: KOSTEN.von({ wahl: q.n }).eur, D: q.q.deckel || null }; };
   // das Ziel, bei dem am meisten unerreichbar bleibt
   const ziele = await T.js(() => ZIELE().length); let best = -1, bestU = -1;
   for (let i = 0; i < ziele; i++) { await T.tu('ziel:' + i); await T.rechnet(); const z = await T.js(Z); if (z && z.unerr + z.zus > bestU) { bestU = z.unerr + z.zus; best = i; } }
@@ -56,29 +56,30 @@ await probe('test-14', process.argv[2], async (T) => {
   const stdT = m => (Math.round(m / 6) / 10).toLocaleString('de-DE');
   T.pruefe('M1 · Es gibt ein Ziel, das mit eigenen Leuten und Fahrzeugen nicht ganz erreichbar ist', !!A && bestU > 0, A ? 'Ziel Nr. ' + best + ': offen ' + stdT(A.offen) + ' Std., erreichbar ' + stdT(A.mitUns) + ' Std.' : '');
   if (A && bestU > 0) {
-    T.pruefe('M1 · Die Tafel verspricht es nicht: Sie nennt, wie viele Stunden unerreichbar bleiben, mit derselben Zahl wie gerechnet', A.hatSatz && (A.unerr ? A.satz.includes(stdT(A.unerr)) : true) && /Nicht ganz erreichbar|Allein nicht erreichbar|nicht erreichbar/.test(A.satz), stdT(A.unerr) + ' Std. bleiben offen');
+    T.pruefe('M1 · Die Tafel verspricht es nicht: Sie nennt, wie viele Stunden unerreichbar bleiben, mit derselben Zahl wie gerechnet', A.hatSatz && (A.lauf || !A.unerr || A.satz.includes(stdT(A.unerr))) && /Nicht ganz erreichbar|Allein nicht erreichbar|nicht erreichbar/.test(A.satz), A.lauf ? A.rest + ' Min. sind verstrichen, der Rest der laufenden Schicht ist zu retten' : stdT(A.unerr) + ' Std. bleiben offen');
     T.pruefe('M1 · Was nicht geht, steht einzeln da, mit dem Grund ; was fehlt, heißt „die kleinste Lockerung“', (A.nicht ? /Das geht nicht mehr/.test(A.t) : true) && (A.fehlt ? /Das fehlt: die kleinste Lockerung/.test(A.t) : true) && A.nicht + A.fehlt > 0, A.nicht + ' geht nicht, ' + A.fehlt + ' fehlt');
     // mehr verlangen, als möglich ist: Der Regler endet beim Möglichen
     await T.js(SETZE, A.hmax + 50); await T.rechnet(); const B = await T.js(Z);
-    T.pruefe('M1 · Mehr als das Mögliche lässt sich nicht einstellen: Der Regler endet bei dem, was erreichbar ist, und die Tafel sagt es', B.H === A.hmax && B.n === B.plan && /Das ist alles, was mit eigenen Leuten und Fahrzeugen möglich ist/.test(B.t), '+' + B.H + ' Std. von höchstens ' + A.hmax);
+    T.pruefe('M1 · Mehr als das Mögliche lässt sich nicht einstellen: Der Regler endet bei dem, was erreichbar ist, und die Tafel sagt es', Math.round(B.H * 60) === B.max && B.hmax === A.hmax && B.n === B.plan && /Das ist alles, was mit eigenen Leuten und Fahrzeugen möglich ist/.test(B.t), '+' + stdT(B.max) + ' Std., genau das Mögliche');
     await zu(T, 'So viele Stunden willst du retten'); await T.bild('m1-ziel-ueber-dem-moeglichen'); await zu(T, A.nicht ? 'Das geht nicht mehr' : 'Das fehlt: die kleinste Lockerung'); await T.bild('m1-was-nicht-geht');
     // die Kostengrenze: 0 € ist immer zu tief, sobald das Ziel bekannte Mehrkosten hat
     const deckel = async (v) => { await T.js((v) => { const x = document.querySelector('#tafelR [data-deckel]'); x.scrollIntoView({ block: 'center' }); x.value = v == null ? '' : String(v); x.dispatchEvent(new Event('change', { bubbles: true })); }, v); await T.p.waitForTimeout(600); await T.rechnet(); };
     T.pruefe('M1 · Das Ziel hat bekannte Mehrkosten: Eine Kostengrenze lässt sich prüfen', B.kPos);
     if (B.kPos) {
       await deckel(0); const C1 = await T.js(Z);
-      T.pruefe('M1 · Kostengrenze 0 €: „nicht zu erreichen“, mit den Stunden, die unter der Grenze möglich bleiben', !!C1.D && !C1.D.haelt && /ist dein Ziel nicht zu erreichen/.test(C1.t) && /Unter der Grenze sind/.test(C1.t) && C1.D.wahl.min < C1.H * 60, C1.D ? stdT(C1.D.wahl.min) + ' Std. unter der Grenze statt ' + C1.H + ' Std.' : 'keine Grenze gelesen');
-      T.pruefe('M1 · Die kleinste Lockerung der Grenze ist genannt, oder es steht da, dass sie nur bekannte Beträge prüft', C1.D && (C1.D.zielKosten != null ? /Das ist die kleinste Lockerung der Grenze/.test(C1.t) : true) && (/Die Grenze prüft nur bekannte Beträge/.test(C1.t) || C1.D.zielKosten != null));
+      T.pruefe('M1 · Kostengrenze 0 €: nie „eingehalten“ für das ganze Ziel ; die Tafel sagt, dass es vollständig berechnet nicht passt oder noch kein Preis da ist', !!C1.D && !C1.D.haelt && /Vollständig berechnet passt dein Ziel nicht unter 0,00 €|Keine Auswahl für dieses Ziel hat schon alle Preise/.test(C1.t) && !C1.D.wege.some(w => w.offen && w.urteil === 'haelt'), C1.D ? stdT(C1.D.wahl.min) + ' Std. unter der Grenze statt ' + C1.H + ' Std.' : 'keine Grenze gelesen');
+      T.pruefe('M1 · Die kleinste Lockerung der Grenze ist genannt, oder es steht da, dass dafür noch ein Preis fehlt', !!C1.D && (C1.D.zielKosten != null ? /Das ist die kleinste Lockerung der Grenze/.test(C1.t) : /Was das ganze Ziel kostet, ist offen: Dafür fehlt noch ein Preis/.test(C1.t)));
       await zu(T, 'Höchstens an Mehrkosten'); await T.bild('m1-kostengrenze-null');
-      await deckel(Math.ceil(B.kEur) + 1000); const C2 = await T.js(Z);
-      T.pruefe('M1 · Gegenprobe: Eine Grenze über den bekannten Kosten hält, und das ganze Ziel bleibt', !!C2.D && C2.D.haelt && /Die Grenze hält/.test(C2.t));
-      await deckel(null);
+      const preis = async (v) => { for (const k of ['wechsel', 'bett']) { await T.js(([k, v]) => { const x = document.querySelector('#tafelR [data-geld="' + k + '"]'); if (!x) return; x.value = v == null ? '' : String(v); x.dispatchEvent(new Event('change', { bubbles: true })); }, [k, v]); await T.p.waitForTimeout(500); await T.rechnet(); } };
+      await preis(1); await deckel(Math.ceil(B.kEur) + 1000); const C2 = await T.js(Z);
+      T.pruefe('M1 · Gegenprobe: Hat alles einen Preis und liegt die Grenze darüber, ist sie eingehalten, und das ganze Ziel bleibt', !!C2.D && C2.D.haelt && /Grenze eingehalten\./.test(C2.t));
+      await preis(null); await deckel(null);
     }
     T.pruefe('M1 · Nichts ragt über den Rand der Tafel', (await breit(T)) === 0);
   }
   /* ---------- M4 · Zwei Baustellen brauchen dieselbe Person zur selben Zeit ---------- */
   await T.tu('sim:2'); await T.rechnet(); await T.warte('!!(R.einzeln() && R.woche())', 180000); await T.p.waitForTimeout(400);
-  const E = await T.js(() => { const e = R.einzeln(), w = R.woche(), t = document.getElementById('tafelR').innerText; if (!e || !e.gelesen || !w || !w.gelesen) return null;
+  const E = await T.js(() => { document.querySelectorAll('#tafelR details').forEach(d => { d.open = true; }); const e = R.einzeln(), w = R.woche(), t = document.getElementById('tafelR').innerText; if (!e || !e.gelesen || !w || !w.gelesen) return null;
     const o = w.opt[0], je = new Map(); for (const s of (o ? o.wahl : [])) for (const q of s.bes) { if (q.p < 0) continue; const l = je.get(q.p) || []; l.push([s.von, s.bis, s.b]); je.set(q.p, l); }
     let kreuz = 0; for (const l of je.values()) for (let i = 0; i < l.length; i++) for (let j = i + 1; j < l.length; j++) if (l[i][0] < l[j][1] && l[j][0] < l[i][1]) kreuz++;
     const d = e.doppelt[0] || null, mehrBs = d ? d.bn.length : 0, imPlan = d ? (je.get(d.p) || []).length : 0, bsPlan = d ? new Set((je.get(d.p) || []).map(x => x[2])).size : 0;

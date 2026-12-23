@@ -1,6 +1,26 @@
 # Z1-MEIN · Mein digitaler Zwilling
 
-**PRÊT POUR LA RÉUNION · quatre yeux, bandeau, Stopp** · 23.12 · aucune clé.
+**PRÊT POUR LA RÉUNION · UN SEUL SHA** · `c4/z1-tete-1223` @ beada3bd6c9 · 23.12 · aucune clé.
+
+Partie de c4/zwilling-smart-tete-1223 @ dec4af9e6d6 (descend de 0c8c3f479e9, socle 11 dedans). Contient tout le lot ci-dessous (quatre yeux et R14, bandeau, Stopp) et P3 c4a45c68277. **Migration à poser par COORD2 :** 20261223462000.
+
+**Socle 11 dans mon écran**
+- Une carte montrée garde sa place ; le neuf se compte dessous, avec « neue anzeigen ».
+- Premier calcul sans carte sûre : « Deine Fälle werden geladen … », jamais « 0 von 7 ».
+- « Alle ansehen » montre `liste.karten` : ce qui est à un autre et se répète tient en une ligne. Le compteur dit « 5 von 8 Karten » ; le bouton garde le vrai nombre de Fälle.
+- Un autre écran s'ouvre en haut, aussi depuis la carte de la Lage. Le saut est immédiat : l'app défile en douceur, une remise à zéro simple partait en animation.
+
+**R14 (Ja, page fermée, reprise ailleurs) : fermé.** Un geste ordinaire repris par un autre poste porte le nom de la personne du Ja. Une validation à quatre yeux n'y est pas exécutée : elle attend la session de cette personne. Bancs ②, ③, ⑦ de `vier-augen-1223.test.js`.
+
+**App montée**, 360 x 780, 8 profils : rien ne déborde, premier bouton entre 353 et 511 px. Depuis le bas de page (771, 1175 et 1871 px), l'écran ouvert est à 0. « Zurück » d'un Ablauf ramène à la carte.
+
+**À VOIR AVEC Z0 : la première ouverture est plus lente.** Sans ralentir le processeur, première carte après 1,6 s (QM), 1,7 s (Einsatzleiter), 2,8 à 3,4 s (direction) ; au lot 7 : 0,15 à 0,27 s. Le socle 11 attend le premier calcul avant de montrer ce qui n'est pas sûrement à la personne. Deuxième ouverture : 0,04 s. Le but de 2 s n'est donc pas tenu chez la direction, et ce n'est pas mesuré à processeur x4.
+
+**Tests :** UTC 14363 verts, 2 échecs attendus, 3 rouges (`ablaeufe-v2-1216.test.js`, les mêmes que ci-dessous). Berlin 617 verts, 1 échec attendu. **Pas vu dans l'app :** le bouton « neue anzeigen » (aucun cas neuf n'est arrivé pendant l'essai ; prouvé par banc). Suite complète : pas jouée.
+
+---
+
+**CONTENU DANS LE SHA CI-DESSUS · quatre yeux, bandeau, Stopp** · 23.12 · aucune clé.
 
 | Branche | Sha | Contenu |
 |---|---|---|
