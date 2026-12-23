@@ -239,7 +239,9 @@ export const A2_APP = Object.freeze([
   // lot 13 : la Lage ne compte plus « bestätigt » une personne absente (banc a2-tag-1223/lage-heute-abwesend)
   Object.freeze(["onGehZu={(z)=>z.bi!=null?oeffneZiel(z):go(z.view,", "onGehZu={(z)=>go(z.view,"]),   // clé lage:baustelle_oeffnet_karte_1223, AUS : jamais de `bi`
   Object.freeze(["jetzt:new Date(),antraege:props.antraege}):null} erledigen", "jetzt:new Date()}):null} erledigen"]),
-  Object.freeze(["else if(z.view===\"ln\"&&z.unteransicht)setLnZiel({key:\"\",weekTag:z.weekTag||null,unteransicht:z.unteransicht,t:Date.now()});", ""]),
+  // lot 20 : une Baustelle nommée (adresse `/ln/kw51-2026/kasten-3`, cloche) mène à SA carte (banc a2-terrain-1223-ln-ziel)
+  Object.freeze(["else if(z.view===\"ln\"&&(z.unteransicht||z.bi!=null))setLnZiel({key:\"\",weekTag:z.weekTag||null,unteransicht:z.unteransicht||null,...(z.bi!=null?{bi:z.bi}:{}),t:Date.now()});", ""]),
+  Object.freeze(["else if(a.view===\"ln\"&&w&&w.blocks&&w.blocks[o.bi])setLnZiel({key:\"\",weekTag:w.tag,bi:o.bi,unteransicht:null,t:Date.now()});else nichtMehr();", "else nichtMehr();"]),
 ]);
 // A3-PERSONAL (23.12, c4/app-a3-personal-1223) : corrections SANS clé des comptes d'accès (état non lu, délai dépassé), d'une saisie refusée et du motif dans la
 // cloche d'une demande ; prouvées par a3-konten-1223, a3-abwesenheit-1223 et motiv-nur-berechtigt-1223. Même règle que A1 : absente, rien ; deux fois, elle lève.

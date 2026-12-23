@@ -188,7 +188,7 @@ export const ECHTZEIT_KARTE = {
   "state:dokumentregister": [["dokumentregister"],["nichtkonformitaeten"]],
   "state:dokumentregister_zeiger": [["dokumentregister"],["nichtkonformitaeten"]],
   "state:dossiers": [["smart"]],
-  "state:durchfuehrung": [["abschluss"],["bestaetigung"],["durchfuehrung"],["fahrgemeinschaft"],["fuhrpark"],["kraftstoff"],["ln"],["lohn"],["lohnkosten"],["planungsfaelle"],["projekte"],["unbestaetigt"],["verwaltung"],["zeitbefund"]],
+  "state:durchfuehrung": [["bestaetigung"],["durchfuehrung"],["fahrgemeinschaft"],["fuhrpark"],["kraftstoff"],["ln"],["lohn"],["lohnkosten"],["planungsfaelle"],["projekte"],["unbestaetigt"],["verwaltung"],["zeitbefund"]],
   "state:elkontrolle": [["bestaetigung"],["durchfuehrung"],["planungsfaelle"],["unbestaetigt"],["zeitbefund"]],
   "state:erinner": [["abschluss"],["bestaetigung"],["einsatzsteuerung"],["ketten"],["kraftstoff"],["lohn"],["nachweis"],["planungsfaelle"],["sonstige_antraege"],["unbestaetigt"],["verwaltung"]],
   "state:erloeszuordnung": [["alle-profil"],["erloeszuordnung"],["fin"],["kraftstoff"],["projekte"],["team-gruppen-meine"]],

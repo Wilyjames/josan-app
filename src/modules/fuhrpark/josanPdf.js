@@ -61,7 +61,7 @@ export async function josanPdfLaden(p, fahrzeug = null, bilder = {}) {
 
 /** Le document jsPDF, sans le télécharger (banc, capture). */
 export async function josanPdfBauen(p, fahrzeug = null, bilder = {}) {
-  const { jsPDF } = await import("jspdf"); const { winAnsiSchuetzen } = await import("../../lib/export/winansi.js");
+  const { jsPDF } = await import("jspdf");
   const doc = winAnsiSchuetzen(new jsPDF({ unit: "mm", format: "a4" }));   // A6 23.12 : « Łukasz » sortait « Aukasz » (R34, comme les autres moteurs)
   const S = josanSeite(p, fahrzeug);
   const R = 14, B = 210 - 2 * R, UNTEN = 285, HALB = (B - 6) / 2;
