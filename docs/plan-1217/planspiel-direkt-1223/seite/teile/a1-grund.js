@@ -1,0 +1,20 @@
+const $ = id => document.getElementById(id), C = { mint: '#61ebc5', rot: '#ff8974', gelb: '#ffcf80', blau: '#83baff', lila: '#c7a6ff', soft: '#a0b6c8', grau: '#a0b6c8', ink: '#eef7ff' };
+const TC = { ok: C.mint, w: C.gelb, x: C.rot, s: C.soft, b: C.blau, v: C.lila }, TW = { ok: 'in Ordnung', w: 'wartet', x: 'blockiert', s: 'ruht', b: 'Probe' };
+const MODI = [['Jetzt', 'live', C.mint], ['Verlauf', 'past', C.blau], ['Simulation', 'sim', C.lila], ['Vorschau', 'future', C.gelb]];
+/* ---------- Orte ---------- */
+const O = {}; for (const k in STADT) O[k] = Object.assign({ id: k }, STADT[k]); ['bs.A', 'bs.B', 'bs.C'].forEach(k => delete O[k]);
+BS.forEach((b, i) => { O['bs.' + i] = { id: 'bs.' + i, x: b.x, y: b.y, aa: b.j ? 17 : 8, hh: b.j ? 30 : 20, f: '#ffb547', art: 'baustelle', name: b.n, j: b.j }; });
+MA.forEach((m, i) => { O['ma.' + i] = { id: 'ma.' + i, x: m.x, y: m.y, aa: 5, hh: 17, f: TC[m.z] || C.soft, art: 'person', name: m.n }; });
+O.bs = { id: 'bs', x: 1300, y: 1092, aa: 90, hh: 44, f: '#ffb547', art: 'gruppe', name: 'Baustellen' };
+O['zw.tuerme'].name = 'Der Zwilling'; Object.entries({ material: 'Material da?', kraftstoff: 'Getankt?', unterkunft: 'Bett da?', fahrt: 'Fahrt da?', fahrzeug: 'Fahrzeug bereit?', person_regel: 'Person bereit?', einweisung: 'Eingewiesen?', system: 'System läuft?' }).forEach(([k, n]) => { if (O['bed.' + k]) O['bed.' + k].name = n; }); O['prof.mitarbeiter'].name = 'Mitarbeiter'; O.netz.name = '705 Abläufe'; O.kat.name = SI.n + ' Signale';
+const IC = { 'zw.tuerme': 'city', 'prof.chefin': 'crown', 'prof.projektmanager': 'flag', 'prof.einsatzleiter': 'route', 'prof.teamleiter': 'users', 'prof.lnb': 'doc', 'prof.statistiker': 'chart', 'prof.verwaltung': 'book', 'prof.qm': 'shield', 'prof.fuhrpark': 'car', 'prof.fahrgemeinschaft': 'bus', 'prof.unterkunft': 'bed', 'prof.material': 'stock', 'prof.kraftstoff': 'fuel', 'prof.master': 'gear', 'prof.mitarbeiter': 'user', 'prof.sakra': 'site', 'ort.kanal': 'tower', 'rk.stoerung': 'warn', 'prof.lohn': 'lock', 'org.sinne': 'eye', 'org.voraus': 'future', 'org.vorschlag': 'idea', 'org.sim': 'sim', 'org.haende': 'hand', 'org.stimme': 'chat', 'org.gedaechtnis': 'memo', netz: 'route', kat: 'bell', 'ort.fenster': 'layers', 'ort.zeit': 'clock', 'ort.umsetzung': 'tool', bs: 'site' };
+const oid = k => P[k] || k, ort = k => O[oid(k)] || O.bs, icV = id => IC[id] || (id.startsWith('bs') ? 'site' : id.startsWith('ma.') ? 'user' : id.startsWith('bed') ? 'gate' : id.startsWith('g') ? 'flag' : 'city');
+const HAUSVON = {}; for (const h in HAUS) if (!HAUS[h].modul) (HAUSVON[HAUS[h].o] = HAUSVON[HAUS[h].o] || []).push(h);
+HAUSVON['prof.chefin'] = ['chefin', 'finanzen']; HAUSVON['prof.statistiker'] = ['statistiker', 'finanzen'];
+const ORGRAUM = { 'org.sinne': 1, 'org.voraus': 3, 'org.vorschlag': 4, 'org.sim': 5, 'org.haende': 6, 'org.stimme': 7, 'org.gedaechtnis': 8, 'zw.tuerme': 2 }; Object.keys(ORGRAUM).forEach(o => { HAUSVON[o] = ['zwilling']; });
+const MODVON = o => Object.keys(HAUS).filter(h => HAUS[h].modul && HAUS[h].o === o);
+Object.values(O).forEach(o => { const l = MODVON(o.id); l.forEach((m, i) => { const w = (i / l.length) * 6.283 + .5, r = l.length > 6 && i % 2 ? 104 : 76; O[m] = { id: m, x: o.x + Math.cos(w) * r * 1.35, y: o.y + Math.sin(w) * r * .7 + 10, aa: 10, hh: 12, f: o.f, art: 'modul', name: HAUS[m].n }; IC[m] = HAUS[m].ic; }); });
+const FAR = h => HAUS[h].f || (O[HAUS[h].o] || {}).f || '#80d6fc';
+/* ---------- Zustand ---------- */
+const DAU = 6.4, FAHRT = 4.4, still = matchMedia('(prefers-reduced-motion: reduce)').matches, NF = FAKT.length, LIVEN = 60;
+const S = { modus: 0, fall: PROFIL[0][2], t: 0, spielt: !still, tempo: 1, haus: '', raum: 0, nah: 0, inh: -1, ding: '', profil: 'gf', sim: 0, opt: 0, hyp: {}, zi: 0, zh: null, zk: 0, zd: null, fv: -1, wert: 0, art4: 0, schock: 0, szen: 0, sz: 0, hor: 0, verl: 0, tag: TAGL.length - 1, vf: NF - 1, zoom: 1, px: 0, py: 0, eb: { namen: 1, alle: 1, wege: 1, kette: 1, bruecken: 1, leute: 1, module: 0 }, ruhig: still, voll: 0, einst: '', auto: 0, folgen: 0, karte: -1, seite: 0, szp: 0, fz: 0, ein: {}, tour: null, live: null, ph: 9, scale: 1, ox: 0, oy: 0 };

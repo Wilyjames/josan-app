@@ -37,3 +37,7 @@ Ignorer c2/fix-stunde-tor-1222 et c4/fix-stunde-tor-1222 : même défaut, déjà
 
 5. « staging + prod » : la version corrigée se pose en staging puis en production, dans cet ordre.
 6. « la mise en production doit se faire avec les données réelles » puis « je veux les données directes en prod » : en production, pas de copie d'hier. COORD2 fait construire la relecture automatique de la base de production (une commande, heure réelle de la lecture, renouvelable). Le vrai direct (données vivantes de l'app dans cette version) est la reprise dans l'app : COORD2 a demandé au Chef s'il relance les fenêtres des deux comptes pour ce branchement. Tant qu'il n'a pas répondu oui, l'ARRÊT reste en vigueur et personne ne relance rien.
+
+## Ordre du Chef du 23.12. vers 01:20 (Berlin)
+
+7. « oui relance toutes les fenêtres des deux comptes selon les nouvelles spécificités », « pas de Fable 5.2 » : **l'ARRÊT est levé.** Missions : `planspiel-direkt-1223/CONTRAT-DIRECT-1223.md`. « il doit avoir le Vollbild modus », « une meilleure répartition de l'image dans l'écran » : COORD2 s'en charge dans la page.

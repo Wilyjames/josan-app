@@ -1,0 +1,4 @@
+const Q2 = await L("/src/modules/planspiel1215/host/plan1222/profile/quellen1222.js"); const D = await L("/src/modules/planspiel1215/host/plan1222/profile/daten.js");
+const FUNK = await Q2.funktionenLesen({ profil: "chefin", heute: HEUTE }); globalThis.FUNK = FUNK; const fk = { vertretungsplan: FUNK.vertretungsplan, stamm: FUNK.stamm, namen: FUNK.namen };
+globalThis.PM = {}; const err = []; for (const p of D.PROFILE) { try { PM[p] = Q2.modellFuer({ app: APP, stand: STUNDE, profil: p }, null, fk); } catch (e) { err.push(p + ": " + e.message); } }
+const m = PM.einsatzleiter; return leise({ err, fk: Object.fromEntries(Object.entries(FUNK).map(([k, v]) => [k, kurz(v, 0, 1, 2)])), profile: D.PROFILE, terrain: D.TERRAIN, keys: Object.keys(m || {}), mein: kurz(m && m.mein, 0, 2, 3), schirm: kurz(m && m.schirm, 0, 1, 2) });

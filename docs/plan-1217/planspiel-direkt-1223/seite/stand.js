@@ -1,0 +1,76 @@
+/* ---------- Der eine geteilte Stand der Probe ----------
+   AN   : die Annahmen. Sie gelten in ALLEN Ansichten zugleich (Fall, Woche, bester Plan, Ziel, Halt, Kosten, Vorschau).
+   PROT : das Protokoll der Probe (was vorgeschlagen, gewählt, geprüft, angefragt, beantwortet, ausgeführt, zurückgenommen wurde, mit Grund).
+   R    : die Rechnung. Jede Ansicht fragt R ; R rechnet mit dem Rechenkern der App und den Annahmen, nie mit alten Zahlen.
+          R.x() gibt das Ergebnis oder null, solange gerechnet wird ; kommt das Ergebnis, wird neu gezeichnet. */
+/* Erweiterungspunkte, früh erklärt, damit jedes Modul sich beim Laden anmelden kann */
+const ACT = {}, TAFEL = [], SIGX = [], LEGX = [], MSATZ = {};   // MSATZ.<motor> = () => Satz von jetzt für das Fenster „Die neun Motoren“
+const AN = {
+  nr: 0,                       // Fassung der Annahmen: steigt bei jeder Änderung
+  stand: '22.12.2026, ' + UM,  // Stand der Kopie des Wochenplans
+  ab: {},                      // MA-Index → 1 : springt in dieser Woche nicht ein (sagt als Ersatz ab), bleibt in eigenen Schichten
+  aus: {},                     // MA-Index → 1 : fällt bis Sonntag aus
+  fz: {},                      // Fahrzeug (OBJ-Index) → 1 : fällt bis Sonntag aus
+  gewaehlt: {},                // Fall-Id → Index des gewählten Weges
+  genommen: [],                // übernommene Wege, in der Reihenfolge der Übernahme (nehmen.js) ; jeder trägt e = { f, an, rang, weg }
+  kmh: 60,                     // Annahme für die Fahrzeit: Die App kennt Kilometer, aber keine Fahrzeiten
+  ohnePreis: 0,                // Probe: der Kraftstoffpreis fehlt
+  geld: { bett: null, km: {} }, // Annahmen zum Geld: Bettpreis je Nacht (die App kennt keinen), eigene Entfernung „MA-Index|BS-Index“ → km einfach
+  hoerer: [],                  // f() : wird nach jeder Änderung gerufen
+  geaendert() { this.nr++; this.hoerer.forEach(f => f()); },
+  zahl() { return Object.keys(this.ab).length + Object.keys(this.aus).length + Object.keys(this.fz).length + this.genommen.length; },
+  /* Annahmen, die nur das Geld betreffen: Sie ändern keinen Plan, also rechnet der Rechenkern dafür nicht neu */
+  geldZahl() { return (this.geld.bett != null ? 1 : 0) + Object.keys(this.geld.km).length + (this.ohnePreis ? 1 : 0) + (this.kmh !== 60 ? 1 : 0); },
+  geldLeeren() { this.geld = { bett: null, km: {} }; this.ohnePreis = 0; this.kmh = 60; },
+  /* die Annahmen in der Form, die der Rechner versteht */
+  s() { const z = o => Object.keys(o).map(Number).sort((a, b) => a - b); return { ab: z(this.ab), aus: z(this.aus), fz: z(this.fz), gen: this.genommen.filter(g => g.e).map(g => g.e) }; },
+  text(art, i) { return art === 'fz' ? (OBJ[i] ? OBJ[i].n : 'Fahrzeug') + ' fällt aus' : (MA[i] ? MA[i].n : 'Person') + (art === 'ab' ? ' springt nicht ein' : ' fällt bis Sonntag aus'); },
+  /* eine Annahme setzen oder lösen ; fest = sie gehört zu einem übernommenen Weg und bleibt, bis er zurückgenommen ist */
+  setze(art, i, an, wer) { if (!!this[art][i] === !!an) return; if (!an && this.fest(art, i)) return toast('Diese Annahme gehört zu einem übernommenen Weg. Nimm zuerst den Weg zurück.'); if (an) this[art][i] = 1; else delete this[art][i]; PROT.neu({ art: 'annahme', titel: (an ? 'Annahme gesetzt: ' : 'Annahme gelöst: ') + this.text(art, i), wer: wer || 'du' }); this.geaendert(); },
+  fest(art, i) { return this.genommen.some(g => (g.e && (g.e.an[art] || []).includes(+i)) || (g.fest && g.fest[art] && g.fest[art].includes(+i))); },
+  leeren() { if (!this.zahl() && !this.geldZahl()) return; this.geldLeeren(); this.ab = {}; this.aus = {}; this.fz = {}; this.genommen = []; this.gewaehlt = {}; PROT.neu({ art: 'annahme', titel: 'Alle Annahmen gelöst. Es gilt wieder der Ausgangsplan.', wer: 'du' }); this.geaendert(); },
+};
+const PROT = {
+  l: [], hoerer: [],
+  /* e = { art, titel, grund?, fall?, opt?, alt?: [Titel der anderen Wege], personen?: [MA-Index], wer?: 'du' | 'autopilot', daten? } */
+  neu(e) { const d = new Date(); this.l.push(Object.assign({ nr: this.l.length + 1, fassung: AN.nr, um: [d.getHours(), d.getMinutes(), d.getSeconds()].map(x => String(x).padStart(2, '0')).join(':') }, e)); this.hoerer.forEach(f => f(e)); return e; },
+};
+const R = (() => {
+  const cache = new Map(), wartet = new Map(), fort = new Map(), hoerer = [], VOR = (typeof ZUSATZ !== 'undefined' && ZUSATZ.vorab) || {};
+  const DAT = { kern: ZUSATZ.kern, ma: MA.map(m => m.n), bs: BS.map(b => b.n) }; let W = null, raf = 0, vorn = 0;
+  RECHNER.los(DAT);
+  const zeige = () => { if (raf) return; raf = requestAnimationFrame(() => { raf = 0; hoerer.forEach(f => f()); }); };
+  const da = d => { if (d.bereit) return; if (d.fort) { fort.set(d.k, d.fort); return zeige(); } if (!wartet.has(d.k)) return; wartet.delete(d.k); fort.delete(d.k); if (!d.weg) cache.set(d.k, d.r); zeige(); };
+  const vornRechnen = k => { vorn++; setTimeout(() => { const q = wartet.get(k); vorn--; if (q) da({ k, r: (() => { try { return RECHNER.frage(q.f, q.an, (a, b) => fort.set(k, [a, b])); } catch (x) { return { gelesen: false, grund: 'Die Rechnung ist abgebrochen: ' + String((x && x.message) || x).slice(0, 160) }; } })() }); }, 30); };
+  const schicke = k => { const q = wartet.get(k); if (W) W.postMessage({ k, f: q.f, an: q.an, nr: AN.nr, halten: q.halten }); else vornRechnen(k); };
+  try { W = new Worker(URL.createObjectURL(new Blob([document.getElementById('kq').textContent], { type: 'text/javascript' }))); W.onmessage = e => da(e.data); W.onerror = e => { if (e && e.preventDefault) e.preventDefault(); W = null; [...wartet.keys()].forEach(vornRechnen); }; W.postMessage({ los: DAT }); } catch (x) { W = null; }
+  function hole(f, an, halten) { an = an || AN.s(); const k = RECHNER.schluessel(f, an); if (cache.has(k)) return cache.get(k); if (k in VOR) { cache.set(k, VOR[k]); return VOR[k]; } if (!wartet.has(k)) { wartet.set(k, { f, an, halten: halten ? 1 : 0 }); schicke(k); } return null; }
+  return {
+    hole, hoerer, AN0: RECHNER.AN0,
+    fall: id => hole({ art: 'fall', id }), woche: () => hole({ art: 'woche' }), einzeln: () => hole({ art: 'einzeln' }), gegen: id => hole({ art: 'gegen', id }), ziel: zid => hole({ art: 'ziel', zid: zid || 'woche' }), halt: () => hole({ art: 'halt' }), punkt: (wie, i) => hole({ art: 'punkt', wie, i }),
+    /* der Ausgangsplan, ohne Annahmen (zum Vergleichen) */
+    basis: f => hole(f, RECHNER.AN0, 1),
+    /* für die Vorschau: die Kette der sieben Bahnhöfe mit den Annahmen */
+    kette: () => { const w = hole({ art: 'woche' }); return w && w.gelesen ? { kette: w.kette, lage: w.lage, bed: w.bed, annahmen: AN.zahl() } : null; },
+    fortschritt: f => fort.get(RECHNER.schluessel(f, AN.s())) || null,
+    get laeuft() { return wartet.size; }, get imHintergrund() { return !!W; },
+  };
+})();
+AN.hoerer.push(() => { if (!window.FERTIG) return; S.opt = 0; S.wert = 0; S.zi = 0; S.zh = null; S.zk = 0; S.schock = 0; fallGleich(); const r = rat(); if (r > 0) S.opt = r; malen({ alles: true }); });
+R.hoerer.push(() => { if (!window.FERTIG) return; fallGleich(); malen({ alles: true }); });
+/* ---------- Das Band der Annahmen: steht in jeder Ansicht, sobald eine Annahme gilt ----------
+   art : 'neu' = diese Ansicht ist mit den Annahmen neu gerechnet · 'ausgang' = zeigt den Ausgangsplan · 'echt' = zeigt, was wirklich ist */
+const AN_TEXT = { neu: 'Diese Ansicht ist mit deinen Annahmen neu gerechnet.', ausgang: 'Diese Ansicht zeigt noch den Ausgangsplan, ohne deine Annahmen.', echt: 'Diese Ansicht zeigt den echten Stand. Deine Annahmen ändern ihn nicht.' };
+function anBand(art = 'neu', mehr = '') {
+  const n = AN.zahl() + AN.geldZahl(); if (!n) return '';
+  const l = [...['ab', 'aus', 'fz'].flatMap(a => Object.keys(AN[a]).map(i => `<button class="anx" data-do="anweg:${a}:${i}" title="Annahme lösen"${AN.fest(a, i) ? ' disabled' : ''}>${AN.text(a, +i)}${AN.fest(a, i) ? '' : ico('close')}</button>`)), ...AN.genommen.map((g, i) => `<button class="anx gen" data-do="nehmenZeig:${i}" title="Stand der Übernahme ansehen">${g.kurz} übernommen${ico('next')}</button>`),
+    ...[AN.geld.bett != null ? ['bett', 'Bettpreis ' + AN.geld.bett.toLocaleString('de-DE') + ' € je Nacht'] : null, Object.keys(AN.geld.km).length ? ['km', zahl(Object.keys(AN.geld.km).length, 'eigene Entfernung', 'eigene Entfernungen')] : null, AN.ohnePreis ? ['preis', 'Kraftstoffpreis fehlt'] : null, AN.kmh !== 60 ? ['kmh', 'Fahrzeit mit ' + AN.kmh + ' km/h'] : null].filter(Boolean).map(q => `<button class="anx geld" data-do="geldWeg:${q[0]}" title="Annahme zum Geld lösen">${q[1]}${ico('close')}</button>`)];
+  return `<div class="anband ${art}" role="status"><div class="split"><span class="row">${ico('sim')}<b>Probe mit ${zahl(n, 'Annahme', 'Annahmen')}</b></span><button class="mini" data-do="anleer">Zurücksetzen${ico('undo')}</button></div><div class="anl">${l.join('')}</div><p>${AN_TEXT[art]} Plan-Stand: ${AN.stand} Uhr · Fassung ${AN.nr} der Probe · ${(typeof PN !== 'undefined' && PN[S.profil]) || 'Profil'}.${R.laeuft ? ' <b>Es wird noch gerechnet …</b>' : ''}</p>${mehr}</div>`;
+}
+/* Solange gerechnet wird: nie eine alte Zahl zeigen */
+const warteT = (t = 'Wird neu gerechnet …', f) => { const p = f ? R.fortschritt(f) : null; return `<div class="warte" role="status"><i></i><span>${t}${p ? ` ${p[0]} von ${p[1]} geprüft.` : ''}<small>Der Rechenkern der App rechnet die Woche mit deinen Annahmen durch.</small></span></div>`; };
+ACT.anweg = (n, v, w) => AN.setze(v, +w, 0);
+ACT.geldWeg = (n, v) => { if (v === 'bett') AN.geld.bett = null; else if (v === 'km') AN.geld.km = {}; else if (v === 'preis') AN.ohnePreis = 0; else AN.kmh = 60; PROT.neu({ art: 'annahme', titel: 'Annahme zum Geld gelöst: ' + { bett: 'Bettpreis', km: 'eigene Entfernungen', preis: 'Kraftstoffpreis fehlt', kmh: 'Fahrzeit' }[v], wer: 'du' }); malen({ alles: true }); };
+ACT.anleer = () => { const n = AN.genommen.length, war = AN.zahl() + AN.geldZahl(); if (!war) return; if (typeof NEHMEN !== 'undefined') NEHMEN.alleZurueck(); if (n) PROT.neu({ art: 'zurueck', titel: (n === 1 ? 'Der übernommene Weg ist' : n + ' übernommene Wege sind') + ' zurückgenommen (Zurücksetzen).', wer: 'du' }); if (AN.zahl() || AN.geldZahl()) AN.leeren(); else { PROT.neu({ art: 'annahme', titel: 'Alle Annahmen gelöst. Es gilt wieder der Ausgangsplan.', wer: 'du' }); AN.geaendert(); } toast('Alle Annahmen gelöst. Es gilt wieder der Ausgangsplan.'); };
+ACT.protokoll = () => fenster('Protokoll der Probe', (PROT.l.length ? `<p>Alles, was in dieser Probe gewählt, geprüft, angefragt und zurückgenommen wurde. Nichts davon ist gespeichert oder verschickt.</p>` + PROT.l.slice().reverse().map(e => `<div class="log oz" style="--t:${{ annahme: C.lila, vorschlag: C.lila, pruefung: C.gelb, blockiert: C.rot, anfrage: C.gelb, antwort: C.mint, absage: C.rot, ausfuehrung: C.mint, zurueck: C.soft, autopilot: C.blau }[e.art] || C.soft}"><time>${e.um}</time><i class="pkt"></i><span>${e.titel}${e.grund ? `<br><small>Grund: ${e.grund}</small>` : ''}${e.alt && e.alt.length ? `<br><small>Andere Wege: ${e.alt.join(' · ')}</small>` : ''}<br><small>${e.wer === 'autopilot' ? 'Autopilot' : 'Du'} · Fassung ${e.fassung} der Annahmen</small></span></div>`).join('') : '<p>In dieser Probe ist noch nichts passiert.</p>') + `<div class="paar" style="margin-top:14px">${kn('zu', 'Schließen', 'check')}</div>`);
+document.addEventListener('change', e => { const x = e.target, a = x.dataset && x.dataset.an; if (!a) return; const [art, i] = a.split(':'); AN.setze(art, +i, x.checked ? 1 : 0); });

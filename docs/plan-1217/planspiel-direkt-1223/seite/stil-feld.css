@@ -1,0 +1,3 @@
+/* Ein Feld mit Einheit: Die Einheit bleibt neben dem Feld, auch in einer schmalen Spalte (sonst rutscht „km“ allein in die nächste Zeile). Der Text davor darf umbrechen. */
+label.feld{flex-wrap:nowrap}
+label.feld input,label.feld>span{flex:none}

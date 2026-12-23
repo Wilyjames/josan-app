@@ -1,0 +1,5 @@
+const P0 = "/src/modules/planspiel1215/host/plan1222/"; const EI = await L(P0 + "simkern/eingang.js"), SK = await L(P0 + "simkern/index.js"), OZ = await L(P0 + "optimum/zwillingModell.js");
+const KG = await L("/src/modules/planspiel1215/lesen/ablaeufeKatalog1217.gen.json"); globalThis.KATALOG = KG.default || KG;
+const E = EI.eingangAusApp({ katalog: KATALOG }); globalThis.EIN = E; globalThis.SK = SK; globalThis.OZ = OZ;
+const t0 = Date.now(); const v = OZ.vorschlagen(E); globalThis.VORSCHLAG = v; const t1 = Date.now(); const h = OZ.heuteLesen(E); globalThis.HEUTEROT = h; const t2 = Date.now(); const z = OZ.zieleVon(E); globalThis.ZIELE = z; const t3 = Date.now();
+return leise({ ms: [t1 - t0, t2 - t1, t3 - t2], v: { gelesen: v.gelesen, grund: v.grund, ueberblick: v.ueberblick, lage: v.lage, n: v.optionen.length, opt: kurz(v.optionen, 0, 4, 3), ohne: v.ohneOption, woche: (v.woche || []).length, bed: kurz(v.bedingungen, 0, 4, 8), ng: v.nichtGelesen, suche: v.suche, ereignisse: v.ereignisse }, h: kurz(h, 0, 4, 3), z: kurz(z, 0, 3, 12) });

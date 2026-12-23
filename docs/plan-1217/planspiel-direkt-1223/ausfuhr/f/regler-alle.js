@@ -1,0 +1,6 @@
+const G = await L("/src/modules/planspiel1215/host/plan1222/regler/index.js"); globalThis.HEUTE = "2026-12-22"; const t0 = Date.now();
+const q = await G.reglerLesen({ profil: "chefin", heute: HEUTE, quellen: Q }); globalThis.RQ = q; const kat = G.reglerKatalog({ quellen: q, profil: "chefin" }); globalThis.RKAT = kat;
+const out = kat.regler.map((r) => ({ id: r.id, art: r.art, gruppe: r.gruppe, name: r.name, satz: r.satz, form: r.form, heute: r.heute, empfohlen: r.empfohlen || null, grenzen: r.grenzen, darf: r.darf, grundNoetig: !!r.grundNoetig, zurueck: r.zurueck, wirktAuf: r.wirktAuf, orte: r.orte, rang: r.rang, fest: r.fest || null }));
+FS.writeFileSync(S + "/echt94/f/regler-alle.json", JSON.stringify({ am: new Date().toISOString(), heute: HEUTE, nichtGelesen: kat.nichtGelesen, regler: out }));
+const z = (f) => out.reduce((m, x) => { const k = f(x); m[k] = (m[k] || 0) + 1; return m; }, {});
+return { ms: Date.now() - t0, n: out.length, art: z((x) => x.art), gruppe: z((x) => x.gruppe), form: z((x) => x.form), herkunft: z((x) => (x.heute.herkunft ? x.heute.herkunft.key : "—" + (x.heute.nichtGelesen || "ohne"))), wertNull: out.filter((x) => x.heute.wert == null).length, darf: z((x) => x.darf.ja), fest: out.filter((x) => x.fest).length, seit: out.filter((x) => x.heute.seit).length, empf: out.filter((x) => x.empfohlen).length, nicht: kat.nichtGelesen };

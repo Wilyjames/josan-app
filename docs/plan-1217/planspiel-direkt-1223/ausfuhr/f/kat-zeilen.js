@@ -1,0 +1,3 @@
+const zl = RQ.katalog.zeilen.map((x) => ({ id: x.id, e: x.e, a: x.a, b: x.b, d: x.d, m: x.m, art: x.art, v: x.v, herkunft: x.herkunft, geaendert_am: x.geaendert_am || null }));
+FS.writeFileSync(S + "/final/echt/app/katalog-zeilen.json", JSON.stringify({ am: new Date().toISOString(), zeilen: zl })); const z = (f) => zl.reduce((m, x) => { const k = String(f(x)); m[k] = (m[k] || 0) + 1; return m; }, {});
+return { n: zl.length, art: z((x) => x.art), herkunft: z((x) => x.herkunft), geaendert: zl.filter((x) => x.geaendert_am).length, aN: Object.keys(z((x) => x.a)).length, bN: Object.keys(z((x) => x.b)).length, mN: Object.keys(z((x) => x.m)).length, eLen: Math.round(zl.reduce((s, x) => s + String(x.e).length, 0) / zl.length) };

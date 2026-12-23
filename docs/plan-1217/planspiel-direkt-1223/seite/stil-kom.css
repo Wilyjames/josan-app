@@ -1,0 +1,173 @@
+/* ---- F-KOM: Wiedergabe, bestätigter Stand, Vorhersage · Vorhersage gegen Ist ---- */
+/* Ein Zeichen je Zustand, überall gleich: Bestätigter Stand grün mit vollem Punkt · Wiedergabe blau mit Rücklauf-Zeichen · Vorhersage gelb, gepunktet, offener Ring */
+.zchip{--zc:var(--soft);display:inline-flex;align-items:center;gap:6px;border-radius:6px;font-size:11.500px;line-height:1.2;font-weight:560;padding:4px 8px;color:var(--zc);background:color-mix(in srgb,var(--zc) 10%,#0a1928);border:1px solid color-mix(in srgb,var(--zc) 44%,transparent);white-space:nowrap;min-width:0;max-width:100%}
+.zchip b{font-weight:680}
+.zchip>span{color:#dbe8f2;font-weight:500;overflow:hidden;text-overflow:ellipsis}
+.zchip>span:before{content:"·";margin-right:6px;color:var(--zc);opacity:.75}
+.zchip .ico{width:13px;height:13px;stroke-width:2.1}
+.zchip .pkt{width:7px;height:7px}
+.zchip.k-best{--zc:var(--mint)}
+.zchip.k-wdg{--zc:var(--blau)}
+.zchip.k-vor{--zc:var(--gelb);border-style:dashed}
+.zchip.k-aus{--zc:var(--gelb);background:color-mix(in srgb,var(--gelb) 17%,#191405)}
+.zchip.k-probe{--zc:var(--lila)}
+.zring{stroke-dasharray:3.3 3;stroke-width:2.4}
+.zprobe{font-style:normal;font-size:10.500px;font-weight:650;color:var(--lila);border:1px solid color-mix(in srgb,var(--lila) 46%,transparent);background:color-mix(in srgb,var(--lila) 12%,transparent);border-radius:5px;padding:2px 6px;letter-spacing:.2px;white-space:nowrap}
+.neben.zprobeK{border-color:color-mix(in srgb,var(--lila) 55%,#31485b);color:#e9defd;background:color-mix(in srgb,var(--lila) 7%,#132638)}
+.neben.zprobeK .ico{color:var(--lila)}
+.ngl{color:#8fa5b6;font-weight:500}
+.zv{color:var(--gelb);border-bottom:1.500px dotted var(--gelb);padding-bottom:1px}
+
+/* Kopf: der Knopf heißt Wiedergabe, in der Farbe des Vergangenen */
+.knopf.live{gap:7px;color:#cfe2ff;border-color:#35506e;background:#12263b}
+.knopf.live .ico{width:15px;height:15px}
+.knopf.live.an{background:var(--blau);color:#06182b;border-color:var(--blau)}
+
+/* Zustandszeile über der Karte */
+#zband{display:flex;align-items:center;gap:5px 14px;flex-wrap:wrap;min-height:30px;padding:3px 14px 3px 12px;background:#081421;border-bottom:1px solid var(--line);font-size:11.500px;line-height:1.3;color:#a9bfd0;min-width:0}
+#zband button{font-size:inherit;color:inherit;padding:3px 4px;border-radius:6px;gap:7px;font-weight:500;min-width:0}
+#zband button:hover{background:#12283b}
+#zband .zb1{display:inline-flex;align-items:center;gap:7px;min-width:0}
+#zband .zb1 b{color:#dbe8f2;font-weight:640;white-space:nowrap}
+#zband .zb1 span{white-space:nowrap}
+#zband .zb1 span:before{content:"·";margin-right:7px;color:#5f788c}
+.zoff{width:9px;height:9px;border-radius:50%;border:1.600px solid #8fa5b6;flex:none}
+#zband .zb3{margin-left:auto;gap:8px}
+#zband .zb3 small{font-size:11px;color:#8fa5b6;white-space:nowrap}
+#zband .zchip{padding:3px 8px}
+#zband.aus{background:#2a2008;border-bottom-color:#7b642f;color:#f1dfb4;padding-top:6px;padding-bottom:6px}
+#zband.aus .zb1 b{color:#ffd98f;font-size:12.500px}
+#zband.aus .zb1 .ico{color:var(--gelb);width:16px;height:16px}
+#zband .zb2{min-width:0;flex:1 1 260px}
+#zband .zb2 b{color:#fff;font-weight:640}
+#zband .zb2 i{font-style:normal;opacity:.55;margin:0 3px}
+#zband .zbk{margin-left:auto;background:var(--gelb);color:#231a05;font-weight:660;padding:7px 12px;border-radius:8px;font-size:12.500px;white-space:nowrap}
+#zband .zbk:hover{background:var(--gelb);filter:brightness(1.08)}
+#zband .zbk .ico{width:15px;height:15px}
+#zband.da{background:#0b2927;border-bottom-color:#2e8a75;color:#c9efe6;padding-top:6px;padding-bottom:6px}
+#zband.da .zb1 b{color:#d6fff4;font-size:12.500px}
+#zband.da .zb1 .ico{color:var(--mint);width:16px;height:16px}
+#zband.da .zbk{background:var(--mint);color:#06231d}
+@media(min-width:951px){#flaeche{grid-template-rows:auto minmax(0,1fr)}#zband{grid-column:1;grid-row:1}#stadt{grid-column:1;grid-row:2}#seite{grid-column:2;grid-row:1/3}}
+@media(min-width:741px) and (max-width:950px){#rahmen.voll #stadt{height:calc(100dvh - 90px)}}
+@media(max-width:740px){#zband{font-size:10.500px;padding:3px 8px 3px 6px;gap:2px 8px}#zband .zb3 small{font-size:10.500px}#zband .zb3 .zchip>span{display:none}#zband .zchip{font-size:10.500px}#zband .zbk{font-size:12px}#zband.aus .zb1 b,#zband.da .zb1 b{font-size:12px}#rahmen.voll #stadt{height:calc(100dvh - 136px)}}
+
+/* Reiter über den Zahlen oben links: Welche Zeit zeigen sie? */
+#werte{top:20px}
+#zst{position:absolute;z-index:3;left:26px;top:2px;padding:0;height:19px;border-radius:7px 7px 0 0}
+#zst .zchip{border-radius:7px 7px 0 0;border-bottom-color:transparent;padding:2px 8px;font-size:10.500px;height:19px;background:color-mix(in srgb,var(--zc) 12%,#0a1928)}
+#rahmen.getrennt #werte{border-color:#7b642f}
+#rahmen.getrennt #werte .wert b{opacity:.72}
+#rahmen.getrennt #welt{filter:saturate(.3) brightness(.84)}
+@media(max-width:740px){#werte{top:26px}#zst{left:16px;top:8px;max-width:calc(100% - 106px)}#zst .zchip{font-size:10px;padding:2px 6px;gap:5px}#zst .zchip>span:before{margin-right:5px}}
+
+/* Zeitleiste der Vorschau: gepunktet, links der bestätigte Stand */
+#zeit.zvor .gleis{background:radial-gradient(circle,#6f6038 1.500px,transparent 1.800px) 0 50%/9px 4px repeat-x}
+#zeit.zvor .gleis:before{background:radial-gradient(circle,var(--gelb) 1.900px,transparent 2.100px) 0 50%/9px 4px repeat-x;border-radius:0}
+#zeit.zvor #jetztM{background:var(--mint);height:14px;top:-5px;width:3px}
+#zeit.zvor #zug{z-index:2}
+#zeit.zvor #jetztM:after{content:attr(data-t);position:absolute;left:-1px;bottom:16px;font-size:9.500px;font-weight:640;font-style:normal;color:var(--mint);white-space:nowrap;letter-spacing:.2px}
+#zeit.zvor .uhr small{display:inline-block;border-bottom:1.500px dotted var(--gelb);padding-bottom:1px}
+#zeit.zvor .uhr b{display:block}
+#zeit.zvor .marken button{display:block}
+#zeit.zvor .marken button.li:before{left:0}
+#zeit.zvor .marken button.re:before{left:auto;right:0}
+@media(max-width:740px){#zeit.zvor .schiene{margin-right:18px}#zeit.zvor .marken button,#zeit.zvor .marken button.li,#zeit.zvor .marken button.re{font-size:10px;transform:translateX(-50%);padding:4px 1px}#zeit.zvor .marken button.li:before,#zeit.zvor .marken button.re:before{left:50%;right:auto}}
+@media(max-width:380px){#zeit.zvor .marken button,#zeit.zvor .marken button.li,#zeit.zvor .marken button.re{font-size:9px;padding:4px 0;letter-spacing:-.1px}}
+@media(max-width:345px){#zeit.zvor .marken button:not(.an):not(.li):not(.re){color:transparent;pointer-events:none}#zeit.zvor .marken:has(button:nth-child(2).an) button.li,#zeit.zvor .marken:has(button:nth-child(4).an) button.re{color:transparent}}
+
+/* Karte in der Vorschau: Die Spur ist gepunktet und steht, die Uhr steht bei 46 % des Weges */
+#rahmen.zvor #akteure{display:none}
+#rahmen.zvor #boden path[stroke-linejoin="round"][stroke="#ffcf80"],#rahmen.zvor #boden path[stroke-linejoin="round"][stroke="#ff8974"]{display:none}
+
+/* Tafel der Wiedergabe */
+.kz4.alt .kz{border-style:dashed;border-color:#6b5a35}
+.kz4.alt .kz b{opacity:.75}
+.hinw.zwarn{background:#2a2008;border-color:#7b642f;color:#f1dfb4}
+.hinw.zwarn .ico{color:var(--gelb)}
+.hinw span{min-width:0}
+.teil>.hinw{margin-top:10px}
+.teil>.zchip+h2{margin-top:11px}
+.znach{border:1px solid color-mix(in srgb,var(--mint) 42%,transparent);background:color-mix(in srgb,var(--mint) 8%,transparent);border-radius:9px;padding:9px 11px;margin:9px 0 4px}
+.znach b{display:flex;gap:6px;align-items:center;color:#d6fff4;font-size:13px}
+.znach b .ico{width:15px;height:15px;color:var(--mint)}
+.znach p{font-size:12.500px;margin-top:4px}
+.znh{font-style:normal;font-size:10.500px;color:var(--mint);border:1px solid color-mix(in srgb,var(--mint) 42%,transparent);border-radius:4px;padding:0 4px;margin-left:3px;white-space:nowrap}
+
+/* Tafel der Vorschau */
+.vkt{display:grid;grid-template-columns:1fr 1.300fr;gap:4px;margin-top:12px;padding:3px;border:1px solid var(--line);border-radius:10px;background:#07121d}
+.vkt button{padding:8px 6px;border-radius:7px;font-size:12.500px;font-weight:600;color:#b4c8d8;white-space:nowrap}
+.vkt .an{background:color-mix(in srgb,var(--gelb) 16%,#0c1826);color:var(--gelb)}
+.zkopf{display:flex;align-items:center;justify-content:space-between;gap:6px 8px;flex-wrap:wrap}
+.zkopf small{font-size:11.500px;color:#93acbf}
+.kz3{display:grid;grid-template-columns:repeat(auto-fit,minmax(86px,1fr));gap:6px;margin-top:10px}
+.kz3 .kz{padding:7px 9px;min-width:0}
+.kz3 .kz b{font-size:17px;color:#eef7ff}
+.kz3 .kz b.zv{color:var(--gelb);display:inline-block}
+.kz3 .kz small{font-size:11px;display:block;line-height:1.3}
+.zhor small,.zkw small{font-size:10px;color:#8fa5b6;font-weight:500}
+.fragen.zkw button{gap:3px;padding:8px 2px}
+.fragen.zwis{margin-top:6px}
+.fragen.zwis button,.fragen.zfr button{flex-direction:row;font-size:11.500px;padding:8px 4px}
+.zbl{margin-top:9px;display:grid;gap:5px}
+.zbhf{display:grid;grid-template-columns:23px minmax(0,1fr) auto;gap:9px;align-items:start;border:1px solid #2a4255;border-radius:9px;padding:8px 10px;background:#0b1a2a}
+.zbhf b{font-size:13px;font-weight:600}
+.zbhf small{display:block;margin-top:2px;line-height:1.4;font-size:11.500px;color:#9fb6c7}
+.zbhf small em{font-style:normal;color:var(--gelb)}
+.zbhf small em.hell{color:#eef7ff!important}
+.zbhf small.zf{display:grid;grid-template-columns:46px minmax(0,1fr);gap:6px;margin-top:3px}
+.zbhf small.zf i{font-style:normal;color:#7f97aa;white-space:nowrap}
+.zbhf strong{font-size:13.500px;white-space:nowrap;font-weight:640;margin-top:2px}
+.zbhf.ohne{border-style:dashed;background:none}
+.zan{display:flex;gap:8px;align-items:flex-start;margin-top:9px;border:1px solid color-mix(in srgb,var(--lila) 40%,transparent);background:color-mix(in srgb,var(--lila) 8%,transparent);border-radius:9px;padding:8px 10px;font-size:12.500px;line-height:1.42;color:#ddd0f7}
+.zan.plan{border:1px dashed #3a556b;background:none;color:#c9dbe8}
+.zplanE{font-style:normal;font-size:10.500px;font-weight:650;color:#c9dbe8;border:1px solid #4a667c;border-radius:5px;padding:2px 6px;letter-spacing:.2px;white-space:nowrap}
+.zwart{margin-top:9px}
+.zwart .warte{padding:11px 12px;font-size:13px}
+.zdl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px 12px;margin:9px 0 0;font-size:12.500px;line-height:1.42}
+.zdl dt{color:#8fa5b6;font-weight:600}
+.zdl dd{margin:0;color:#c9dbe8}
+.wahl.zvk{border-style:dashed;border-color:color-mix(in srgb,var(--gelb) 45%,#31475b)}
+/* +1 Std.: nachgerechnete Zeile (mit „Wege ansehen“) und Zeile laut Vorschau der App */
+.zvq{display:flex;align-items:baseline;gap:7px;margin-top:8px}
+.zvq .zprobe{flex:none}
+.zvm{font-size:11.500px;color:#93acbf;line-height:1.35;min-width:0}
+.zvm.ger{color:#9fd9c4}
+.zvm.app{color:#d5e3ee;border:1px dashed #5b7387;border-radius:5px;padding:2px 7px}
+.zvplan{margin:8px 0 0;font-size:12.5px;line-height:1.4;color:#c9dbe8}
+.zvplan b{color:#f1f6fa;font-weight:650}
+.zvplan[data-plan="rechnet"]{color:var(--lila)}
+.zvkn{display:flex;align-items:center;gap:2px 16px;flex-wrap:wrap;margin-top:7px;padding-top:3px;border-top:1px solid #1f3446}
+.zvkn .mini{display:inline-flex;align-items:center;gap:4px;padding:7px 2px;min-height:32px}
+.zvkn .mini .ico{width:13px;height:13px;flex:none}
+.zvkn .zvweg{color:#dccdfb;font-weight:620}
+.zvkn .zvweg .ico{color:var(--lila)}
+.zvh.zvw{color:var(--lila);font-size:12px;font-weight:600}
+.wahl .zvwt,.wahl .zvg{color:#ddd0f7}
+.wahl.zvk.zgen{border-style:solid;border-color:color-mix(in srgb,var(--lila) 42%,#31475b)}
+@media(max-width:740px){.zvkn .mini{min-height:40px}}
+.ztab{font-size:12.500px}
+.ztab td,.ztab th{padding:7px 5px}
+.ztab th{font-size:11.500px}
+.ztab td:not(:first-child),.ztab th:not(:first-child){text-align:right;white-space:nowrap}
+.ztab .zneu{color:#fff;background:color-mix(in srgb,var(--gelb) 15%,transparent)}
+.zrueck{margin-top:10px}
+.zrueck td:first-child{white-space:nowrap}
+.zrueck td:nth-child(3),.zrueck th{white-space:normal!important}
+.zrueck .ngl{display:inline-block;line-height:1.2}
+.breit .tab.zrueck{min-width:290px}
+.zurteil{margin-top:9px;font-size:13px;line-height:1.46;color:#dbe8f2;border-left:3px solid var(--gelb);padding-left:10px}
+.zfestk{border:1px solid #2a4255;border-radius:10px;padding:10px 11px;margin-top:9px;background:#0b1a2a}
+.zfestk>b{font-size:13px;display:block}
+.zfestk .zam{display:block;font-size:11.500px;color:#93acbf;margin-top:2px}
+.zfestk .mini{margin-top:6px;padding-left:0}
+.zfestk .log{padding-top:7px}
+.balken.zbalk{grid-template-columns:minmax(0,1fr) 64px 74px;padding:5px 0}
+.balken.zbalk span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.teil>.mini{padding-left:0}
+.znurk{display:none}
+@media(max-width:740px){.znurk{display:flex;gap:6px;align-items:center;color:#b4c8d8}.znurk .ico{width:13px;height:13px;flex:none}}
+.zerkl{display:grid;gap:9px;margin:12px 0}
+.zerkl>div{border:1px solid #2a4255;border-radius:10px;padding:10px 12px}
+#fenster .zerkl p{margin:6px 0 0}
+@media(max-width:360px){.fragen.zw5.zhor,.fragen.zw5.zkw{grid-template-columns:repeat(5,1fr)}.zhor small{display:none}}

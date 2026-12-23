@@ -1,0 +1,141 @@
+diff --git a/src/modules/planspiel1215/host/plan1222/optimum/kombination.js b/src/modules/planspiel1215/host/plan1222/optimum/kombination.js
+index ffc5d573f14..77fdd776c27 100644
+--- a/src/modules/planspiel1215/host/plan1222/optimum/kombination.js
++++ b/src/modules/planspiel1215/host/plan1222/optimum/kombination.js
+@@ -159,11 +159,14 @@ export function besteKombination(welt = {}, stoerung = {}, opt = {}) {
+     if (!f && !v && !s) continue;
+     for (const id of liste(g.engagementIds)) { gruppeWeg.set(id, g); ursache(id, f ? "FAHRER_WEG" : v ? "FAHRZEUG_WEG" : "FAHRER_OHNE_SCHEIN"); }
+   }
++  // la règle de la maison, à la minute : une Schicht déjà commencée finit normalement. Son véhicule ne la rouvre donc pas (l'équipe est sur place) ;
++  // un véhicule qui ne sert plus compte pour les Schichten qui n'ont pas commencé.
++  const rollt = (e) => jetzt != null && e.segment.von < jetzt;
+   for (const e of alle) {
+     const id = e.engagementId, vor = ids(planVor, id);
+     if (vor.some((x) => faelltAus(S.personen, x, e.segment))) ursache(id, "AUSFALL");
+     if (ohneFahrer.has(id)) ursache(id, "FAHRER_OHNE_SCHEIN");
+-    if (S.fahrzeuge.size && liste(welt.fahrzeug && welt.fahrzeug.belegt).some((z) => z && z.personId && vor.includes(z.personId) && istSegment(z.segment) && ueberlappt(z.segment, e.segment) && faelltAus(S.fahrzeuge, z.ressourceId, e.segment))) ursache(id, "FAHRZEUG_WEG");
++    if (!rollt(e) && S.fahrzeuge.size && liste(welt.fahrzeug && welt.fahrzeug.belegt).some((z) => z && z.personId && vor.includes(z.personId) && istSegment(z.segment) && ueberlappt(z.segment, e.segment) && faelltAus(S.fahrzeuge, z.ressourceId, e.segment))) ursache(id, "FAHRZEUG_WEG");
+     if (S.haeuser.size && e.bett && liste(e.bett.naechte).length && liste(welt.betten && welt.betten.unterkuenfte).some((u) => u && S.haeuser.has(txt(u.id))
+       && ((txt(u.baustelle) && gleich(u.baustelle, e.baustelle)) || liste(u.belegungen).some((b) => b && b.maId && vor.includes(b.maId))))) ursache(id, "BETT_WEG");
+   }
+@@ -172,7 +175,7 @@ export function besteKombination(welt = {}, stoerung = {}, opt = {}) {
+     const pruefen = opt.umfang === "alle" ? alle : gewuenscht.map((id) => eVon.get(id));
+     for (const [id, l] of personalUrteil(nach, pruefen.filter((e) => !ursachen.has(e.engagementId)))) if (l.some((x) => !x.personId)) ursache(id, "SCHON_OFFEN");
+     // le véhicule attribué ne sert plus (TÜV, atelier) ou personne de l'équipe ne peut conduire : la Schicht ne tient pas non plus
+-    if (nach.fahrzeug && Array.isArray(nach.fahrzeug.fahrzeuge)) for (const e of pruefen) if (e.fahrzeug && !ursachen.has(e.engagementId) && !fahrzeugHaelt(e)) ursache(e.engagementId, "FAHRZEUG_OFFEN");
++    if (nach.fahrzeug && Array.isArray(nach.fahrzeug.fahrzeuge)) for (const e of pruefen) if (e.fahrzeug && !rollt(e) && !ursachen.has(e.engagementId) && !fahrzeugHaelt(e)) ursache(e.engagementId, "FAHRZEUG_OFFEN");
+   }
+   const umfang = [...ursachen.keys()].map((id) => eVon.get(id)).sort((a, b) => a.segment.von - b.segment.von || cmp(a.engagementId, b.engagementId));
+   const vorbei = (e) => jetzt != null && e.segment.bis <= jetzt;
+@@ -594,7 +597,11 @@ function optionBauen(l, rang, K) {
+           unterkunft: { art: bArt, hausId: bArt === "frei" || bArt === "belegt" ? haus : null, naechte, text: bArt === "frei" && K.geraeumt.has(haus) ? BETT_GERAEUMT : BETT_TEXT_O[bArt] }, _c: c };
+       }),
+     ].sort((a, b) => cmp(a.platz, b.platz));
+-    const spaet = Math.max(0, ...neu.map(({ c }) => c.spaet || 0)), uhrSpaet = Math.max(0, ...neu.map(({ c }) => c.uhrSpaet || 0));
++    // l'horloge vaut pour toute la Schicht qui ne tourne pas : rien de ce que l'on décide maintenant ne commence avant maintenant
++    // (un véhicule seul, un coéquipier déjà sur place). Sans cela, une Schicht presque finie comptait comme sauvée en entier.
++    const stockt = u.e.teilbar === true ? neu.length > 0 : K.ungetan(u) > 0;
++    const jetztSpaet = jetzt == null || u.muss || !stockt ? 0 : Math.max(0, jetzt - u.segment.von);
++    const spaet = Math.max(jetztSpaet ? verlustBei(u.segment, jetztSpaet) : 0, ...neu.map(({ c }) => c.spaet || 0)), uhrSpaet = Math.max(jetztSpaet, ...neu.map(({ c }) => c.uhrSpaet || 0));
+     const proPlatz = u.e.teilbar === true ? netto(u.segment) * neu.length : K.ungetan(u) ? u.minuten : 0;
+     wahl.push({ engagementId: u.id, baustelle: u.e.baustelle || "", segment: { ...u.segment }, zustand: "bereit", geschuetzt: u.gesch, umgeplant: u.muss,
+       beginn: u.segment.von + uhrSpaet, minutenEntsperrt: u.muss ? 0 : Math.max(0, proPlatz - spaet * (u.e.teilbar === true ? neu.length : u.plaetze)), besetzung,
+diff --git a/src/modules/planspiel1215/host/plan1222/optimum/schwach.js b/src/modules/planspiel1215/host/plan1222/optimum/schwach.js
+index a9c7c6eff25..8331f811a2d 100644
+--- a/src/modules/planspiel1215/host/plan1222/optimum/schwach.js
++++ b/src/modules/planspiel1215/host/plan1222/optimum/schwach.js
+@@ -29,9 +29,15 @@ export function* schwachstellenLauf(welt = {}, opt = {}) {
+   const heute = E.length ? besteKombination(welt, {}, { ...P, umfang: E.map((e) => e.engagementId), anzahl: 1 }) : null;
+   const schonOffen = new Set(heute ? heute.betroffen.map((b) => b.engagementId) : []);
+   const team = new Set(zut.map((z) => z.ressourceId));
++  // la règle de la maison, à la minute : une Schicht qui tourne déjà finit normalement (les heures faites ne se perdent pas) ;
++  // la panne supposée maintenant vaut pour les Schichten qui n'ont pas commencé
++  const segVon = new Map(E.map((e) => [e.engagementId, e.segment]));
++  const abP = (id) => Math.min(bis - 1, Math.max(jetzt, ...zut.filter((z) => z.ressourceId === id && segVon.get(z.engagementId).von < jetzt).map((z) => segVon.get(z.engagementId).bis)));
++  const halterVon = (id) => new Set(liste(welt.fahrzeug && welt.fahrzeug.belegt).filter((z) => z && z.ressourceId === id && z.personId && istSegment(z.segment) && z.segment.von <= jetzt && z.segment.bis > jetzt).map((z) => z.personId));
++  const abF = (id) => { const h = halterVon(id); return Math.min(bis - 1, Math.max(jetzt, ...E.filter((e) => e.fahrzeug && e.segment.von < jetzt && zut.some((z) => z.engagementId === e.engagementId && h.has(z.ressourceId))).map((e) => e.segment.bis))); };
+   const proben = [
+-    ...[...team].sort(cmp).map((id) => ({ art: "person", id, stoerung: { ohnePersonen: [{ id, ...f }] } })),
+-    ...[...new Set(liste(welt.fahrzeug && welt.fahrzeug.belegt).filter((z) => z && z.personId && team.has(z.personId) && istSegment(z.segment) && ueberlappt(z.segment, f)).map((z) => z.ressourceId))].sort(cmp).map((id) => ({ art: "fahrzeug", id, stoerung: { ohneFahrzeuge: [{ id, ...f }] } })),
++    ...[...team].sort(cmp).map((id) => ({ art: "person", id, stoerung: { ohnePersonen: [{ id, von: abP(id), bis }] } })),
++    ...[...new Set(liste(welt.fahrzeug && welt.fahrzeug.belegt).filter((z) => z && z.personId && team.has(z.personId) && istSegment(z.segment) && ueberlappt(z.segment, f)).map((z) => z.ressourceId))].sort(cmp).map((id) => ({ art: "fahrzeug", id, stoerung: { ohneFahrzeuge: [{ id, von: abF(id), bis }] } })),
+     ...liste(welt.betten && welt.betten.unterkuenfte).filter((u) => u && liste(u.belegungen).some((b) => b && team.has(txt(b.maId)))).map((u) => u.id).sort(cmp).map((id) => ({ art: "haus", id, stoerung: { ohneHaeuser: [id] } })),
+   ];
+   const punkte = [], nichtGelesen = new Set(); let vollstaendig = proben.length <= max, fertig = 0;
+diff --git a/src/modules/planspiel1215/host/plan1222/simkern/ereignisse.js b/src/modules/planspiel1215/host/plan1222/simkern/ereignisse.js
+index fd9a7fbe1c6..80fba6d9d69 100644
+--- a/src/modules/planspiel1215/host/plan1222/simkern/ereignisse.js
++++ b/src/modules/planspiel1215/host/plan1222/simkern/ereignisse.js
+@@ -121,7 +121,7 @@ function neuerKasten(weeks, e) {
+  * @param alt     le monde d'avant (pour dire ce qui existait)
+  * → { welt, stoerung, weg: Set(engagementId), geaendert: Set, neu: Set, haengt: [{ ereignis, engagementIds, glied, bedingung }], auchOffene: bool, saetze: [{…}], abgelehnt }
+  */
+-export function anwenden(welt, alt, ereignisse, { sonntag, ln = null, stand = null }) {
++export function anwenden(welt, alt, ereignisse, { sonntag, ln = null, stand = null, jetzt = null }) {
+   let w = welt;
+   const stoerung = { ohnePersonen: [], ohneFahrzeuge: [], ohneHaeuser: [] };
+   const weg = new Set(), geaendert = new Set(), neu = new Set(), haengt = [], saetze = [], abgelehnt = [], fahrerPruefen = [];
+@@ -140,10 +140,12 @@ export function anwenden(welt, alt, ereignisse, { sonntag, ln = null, stand = nu
+       case EREIGNIS.krank: case EREIGNIS.unfall: case EREIGNIS.ausfall: {
+         const bis = e.bis || sonntag;
+         // la règle de la maison : le jour où la Schicht COMMENCE décide (une nuit commencée la veille est finie normalement)
+-        const mein = [...schichten(pid)].map((id) => e0.get(id)).filter((x) => x && ((tagVon(x.segment.von) >= e.von && tagVon(x.segment.von) <= bis) || x.engagementId === e.schichtId));
++        // et à la minute, quand l'horloge est donnée : une Schicht déjà commencée finit normalement, elle aussi (les heures faites ne se perdent pas)
++        const laeuft = (x) => jetzt != null && x.segment.von < jetzt;
++        const mein = [...schichten(pid)].map((id) => e0.get(id)).filter((x) => x && ((tagVon(x.segment.von) >= e.von && tagVon(x.segment.von) <= bis && !laeuft(x)) || x.engagementId === e.schichtId));
+         for (const x of mein) stoerung.ohnePersonen.push({ id: pid, von: x.segment.von, bis: x.segment.bis });
+         // hors de ses Schichten aussi : elle n'est candidate pour rien
+-        const frei = { von: Math.max(tagSegment(e.von).von, ...mein.map((x) => x.segment.bis), ...[...schichten(pid)].map((id) => e0.get(id)).filter((x) => x && tagVon(x.segment.von) < e.von).map((x) => x.segment.bis)), bis: tagSegment(bis).bis };
++        const frei = { von: Math.max(tagSegment(e.von).von, ...mein.map((x) => x.segment.bis), ...[...schichten(pid)].map((id) => e0.get(id)).filter((x) => x && (tagVon(x.segment.von) < e.von || (laeuft(x) && x.engagementId !== e.schichtId))).map((x) => x.segment.bis)), bis: tagSegment(bis).bis };
+         if (frei.von < frei.bis) stoerung.ohnePersonen.push({ id: pid, ...frei });
+         ‹ORT-e2a4›(e, e.art === EREIGNIS.unfall ? `Eine Person fällt nach einem Arbeitsunfall aus, ${spanne(e.von, bis)}${e.bis ? "" : " (Ende offen, gerechnet bis Sonntag)"}.`
+           : `${e.art === EREIGNIS.krank ? "Eine Person ist krank" : "Eine Person ist nicht einsetzbar"}, ${spanne(e.von, bis)}${e.bis ? "" : " (Ende offen, gerechnet bis Sonntag)"}.`, e.art === EREIGNIS.unfall || mein.length > 0, mein.length ? null : "Sie ist in dieser Zeit nicht eingeteilt.");
+@@ -168,7 +170,12 @@ export function anwenden(welt, alt, ereignisse, { sonntag, ln = null, stand = nu
+         if (!w.fahrzeug.fahrzeuge.some((f) => String(f.id) === id)) { nein(e, "Dieses Fahrzeug steht nicht im Fuhrpark."); break; }
+         const f = w.fahrzeug.fahrzeuge.find((x) => String(x.id) === id);
+         if (e.art === EREIGNIS.tuevAb) stoerung.ohneFahrzeuge.push({ id: f.id, von: tagSegment(e.ab).von, bis: 9e12 });
+-        else if (e.von) stoerung.ohneFahrzeuge.push({ id: f.id, von: tagSegment(e.von).von, bis: e.bis ? tagSegment(e.bis).bis : 9e12 });
++        else if (e.von) {
++          // la même règle pour le véhicule : la Schicht qui roule déjà avec lui finit normalement, la panne vaut pour les suivantes
++          const ab = tagSegment(e.von).von, halter = jetzt == null || ab >= jetzt ? [] : liste(w.fahrzeug.belegt).filter((z) => z && String(z.ressourceId) === id && z.personId != null && (!z.segment || (z.segment.von <= jetzt && z.segment.bis > jetzt))).map((z) => String(z.personId));
++          const rollt = halter.flatMap((p) => [...schichten(p)].map((x) => e0.get(x)).filter((x) => x && x.fahrzeug && x.segment.von < jetzt && x.segment.bis > jetzt).map((x) => x.segment.bis));
++          stoerung.ohneFahrzeuge.push({ id: f.id, von: Math.max(ab, ...rollt), bis: e.bis ? tagSegment(e.bis).bis : 9e12 });
++        }
+         else stoerung.ohneFahrzeuge.push(f.id);
+         const kz = txt(f.eigenschaften && f.eigenschaften.kennzeichen) || "Ein Fahrzeug";
+         ‹ORT-e2a4›(e, e.art === EREIGNIS.tuevAb ? `${kz}: der TÜV ist ab ${datum(e.ab)} abgelaufen, das Fahrzeug bleibt stehen.` : `${kz} fällt aus${e.von ? `, ${e.bis ? spanne(e.von, e.bis) : `ab ${datum(e.von)}`}` : ""}.`);
+diff --git a/src/modules/planspiel1215/host/plan1222/simkern/index.js b/src/modules/planspiel1215/host/plan1222/simkern/index.js
+index b5a0082af7b..3a42628acdd 100644
+--- a/src/modules/planspiel1215/host/plan1222/simkern/index.js
++++ b/src/modules/planspiel1215/host/plan1222/simkern/index.js
+@@ -46,7 +46,7 @@ export function rechnen(eingang, ereignisse = [], opt = {}) {
+   // ---- ① poser ---------------------------------------------------------------------------------------------
+   const stand1 = fakten(stand0, gut, { sonntag });
+   const gelesen1 = stand1 === stand0 ? alt : weltLesen(stand1, montage);
+-  const A = anwenden(gelesen1.welt, alt.welt, gut, { sonntag, ln: E.ln, stand: E.stand });
++  const A = anwenden(gelesen1.welt, alt.welt, gut, { sonntag, ln: E.ln, stand: E.stand, jetzt: Number.isInteger(E.jetzt) ? E.jetzt : null });
+   abgelehnt.push(...A.abgelehnt);
+ 
+   // ---- ② juger, avant et après, sans chercher ----------------------------------------------------------------
+@@ -67,7 +67,11 @@ export function rechnen(eingang, ereignisse = [], opt = {}) {
+   // quelqu'un d'autre, avec permis, la prenne ; lui-même reste disponible ailleurs.
+   const fahrerTausch = A.fahrerPruefen.filter((x) => { const s = S1.get(x.engagementId); return s && !vorbei(s) && s.zustand === "offen" && s.gruende.every((g) => g.code === "FAHRZEUG_FEHLT"); });
+   let stoerungK = fahrerTausch.length ? { ...A.stoerung, ohnePersonen: [...A.stoerung.ohnePersonen, ...fahrerTausch.map((x) => ({ id: x.personId, ...S1.get(x.engagementId).segment }))] } : A.stoerung;
+-  if (opt.umfang === "alle") {   // aussi les pannes que l'app connaît déjà : leur véhicule est cherché avec le reste
++  // aussi les pannes que l'app connaît déjà : leur véhicule est cherché avec le reste. De même quand l'événement rouvre tout le tableau
++  // (Baustelle finie, Schicht annulée, nouvelle personne) : c'est alors la même recherche que pour la semaine entière, véhicules compris,
++  // sinon deux écrans donnent deux plans pour la même semaine (l'un avec les véhicules qui ne servent plus, l'autre sans).
++  const ganz = opt.umfang === "alle" || A.auchOffene;
++  if (ganz) {
+     const kaputt = new Set([...S1.values()].filter((s) => s.gruende.some((g) => g.code === "FAHRZEUG_WEG")).flatMap((s) => wagenVon(weltDanach, s, new Set(s.personen))));
+     if (kaputt.size) stoerungK = { ...stoerungK, ohneFahrzeuge: [...stoerungK.ohneFahrzeuge, ...kaputt] };
+   }
+@@ -77,7 +81,7 @@ export function rechnen(eingang, ereignisse = [], opt = {}) {
+   if (vielleicht.length) stoerungK = { ...stoerungK, ohnePersonen: [...stoerungK.ohnePersonen, ...vielleicht.flatMap((z) => ohneEigene(z.ressourceId, { von: z.segment.von - RUHE_STANDARD, bis: z.segment.bis + RUHE_STANDARD }, alt.welt.personal.zuteilungen))] };
+   // qui n'est que dans le plan garde sa place ; il n'est proposé nulle part ailleurs
+   if (alt.fremd.length) stoerungK = { ...stoerungK, ohnePersonen: [...stoerungK.ohnePersonen, ...alt.fremd.flatMap((id) => ohneEigene(id, { von: 0, bis: 9e12 }, A.welt.personal.zuteilungen))] };
+-  const K = besteKombination(A.welt, stoerungK, { jetzt: Number.isInteger(E.jetzt) ? E.jetzt : null, anzahl: opt.anzahl || 3, umfang: opt.umfang === "alle" ? "alle" : neuOffen, beweglich: opt.beweglich || [],
++  const K = besteKombination(A.welt, stoerungK, { jetzt: Number.isInteger(E.jetzt) ? E.jetzt : null, anzahl: opt.anzahl || 3, umfang: ganz ? "alle" : neuOffen, beweglich: opt.beweglich || [],
+     wege: E.wege || null, gruppen: E.gruppen || [], huellen: E.huellen || null, fuehrerscheine: scheinVon(stand1, berlinMinuten(alt.bis, "23:59")), ...(opt.grenzeKnoten ? { grenzeKnoten: opt.grenzeKnoten } : {}) });
+   /** Les coupures que le juge ne voit pas seul. `gerettet` : les Schichten qu'une option a réglées. */
+   const zuschnitt = (S, { gerettet = new Set(), nachgearbeitet = false } = {}) => {

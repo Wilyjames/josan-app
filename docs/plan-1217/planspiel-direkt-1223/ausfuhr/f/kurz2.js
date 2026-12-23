@@ -1,0 +1,5 @@
+const tr = JSON.parse(FS.readFileSync(S + "/final/echt/roh/_traeger.json", "utf8")); const l = Array.isArray(tr) ? tr : Object.values(tr).find(Array.isArray); globalThis.TRAEGER = l;
+const mehr = [...new Set(l.flatMap((m) => [m.name, m.ma].flatMap((n) => String(n || "").split(/[ ,._@-]+/))).filter((x) => x.length > 3 && !/^(true|false|null|undefined|josan|mitarbeiter|bank|test|rolle)$/i.test(x)))];
+const act = (await DB.query("select distinct akteur_name n from event_log where akteur_name is not null")).rows.flatMap((x) => String(x.n).split(/[ ,]+/)).filter((x) => x.length > 2 && !/^(System|Zwilling|Import|Dispo|Excel)/i.test(x));
+globalThis.NAMEN = [...new Set([...NAMEN, ...mehr, ...act])].sort((a, b) => b.length - a.length); globalThis.leise = (o) => { let s = JSON.stringify(o); if (s === undefined) return null; for (const n of NAMEN) { s = s.split(n).join("•"); const k = n.toLowerCase(); if (k !== n && k.length > 3) s = s.split(k).join("•"); } return JSON.parse(s); };
+FS.writeFileSync(S + "/echt94/f/namen.json", JSON.stringify(NAMEN)); return NAMEN.length;

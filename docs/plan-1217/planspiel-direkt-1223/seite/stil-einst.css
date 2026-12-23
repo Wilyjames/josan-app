@@ -1,0 +1,45 @@
+/* Alle Einstellungen (einstell.js) */
+.etabs button[aria-selected="true"],.etabs button.an,.efil button.an{border-color:var(--mode);background:color-mix(in srgb,var(--mode) 14%,#0c1826);color:#f2f9ff}
+.etabs{margin-top:8px}.efil{margin-top:10px}
+.esu{margin-top:10px}.esu input{flex:1;min-width:140px;width:auto;text-align:left}
+.ebal{grid-template-columns:minmax(120px,38%) 1fr minmax(64px,auto)}
+.ebal span:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ez{border:1px solid #2b4054;border-left:4px solid var(--t,#31475b);border-radius:11px;margin-top:8px;background:#0b1a2a}
+.ez.auf{border-color:color-mix(in srgb,var(--t) 55%,#2b4054);background:#0d1e30}
+.ezk{display:grid;grid-template-columns:1fr auto;gap:3px 10px;width:100%;text-align:left;padding:10px 12px;align-items:start;min-height:44px}
+.ezk strong{font-size:13.5px;font-weight:620;color:#eaf4fb;line-height:1.3}
+.ezk .ew{grid-column:1/-1;font-size:12.5px;color:#b9cddb;line-height:1.35}
+.ezk .ew em{font-style:normal;font-weight:620}
+.emk{font-size:11px;font-weight:620;color:var(--t);border:1px solid color-mix(in srgb,var(--t) 40%,transparent);border-radius:999px;padding:2px 8px;white-space:nowrap;align-self:start}
+.ezd{padding:0 12px 12px;border-top:1px solid #22364a}
+.ezd p{font-size:13px;color:#cfe0ec;margin-top:9px;line-height:1.45}
+.edl{display:grid;grid-template-columns:minmax(104px,30%) 1fr;gap:6px 12px;margin:10px 0 0;font-size:13px;line-height:1.4}
+.edl dt{color:#9fb6c7}.edl dd{margin:0;color:#dbe9f3}
+.edreh{margin-top:10px;gap:10px}.edreh .neben{width:48px;flex:none}.edreh b{font-size:17px;text-align:center;flex:1}
+.etab{margin-top:10px;border:1px solid #2b4054;border-radius:11px;overflow:hidden;font-size:12.5px}
+.eth,.etr{display:grid;grid-template-columns:minmax(110px,1.6fr) repeat(4,1fr);gap:6px;padding:7px 10px;align-items:center}
+.eth{background:#10243a;font-weight:620;font-size:11.5px;line-height:1.25}
+.etr{border-top:1px solid #1f3346;color:#dbe9f3}
+.eth span:not(:first-child),.etr span:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}
+@media (max-width:700px){.edl{grid-template-columns:1fr}.edl dt{margin-top:4px}.eth,.etr{grid-template-columns:minmax(92px,1.4fr) repeat(4,1fr);padding:7px 8px;font-size:11.5px}.eth{font-size:10.5px}.ezk{grid-template-columns:1fr}.emk{justify-self:start}}
+.ez-probe{border-style:dashed;border-left-style:solid}
+.efam{display:block;width:100%;text-align:left;border-radius:8px;padding:0 4px;margin:0 -4px}
+.efam[aria-expanded="true"]{background:#10243a}
+.efam:focus-visible{outline:2px solid var(--mode);outline-offset:2px}
+.efd{border-top:0;border-left:2px solid #2b4054;margin:2px 0 8px 6px;padding:2px 0 6px 12px}
+
+.etab.e2 .eth,.etab.e2 .etr{grid-template-columns:1fr auto}
+.ez-b3{background:color-mix(in srgb,var(--t) 6%,#0b1a2a)}
+.vgl .haken{margin-top:8px}
+/* nichts wird abgeschnitten: Knöpfe umbrechen, ein einzelner Knopf nimmt die ganze Zeile */
+body .paar .neben,body .paar .haupt{white-space:normal;line-height:1.2;overflow:visible}
+.paar > :only-child{grid-column:1/-1}
+.balken.hoch.ebal{grid-template-columns:minmax(120px,38%) 1fr minmax(64px,auto)}
+.ezk strong,.ezk .ew,.etr span:first-child{overflow-wrap:anywhere}
+.eth,.etr{grid-template-columns:minmax(132px,2fr) repeat(4,1fr)}
+@media (max-width:700px){.eth,.etr{grid-template-columns:minmax(104px,1.6fr) repeat(4,1fr)}.balken.hoch.ebal{grid-template-columns:minmax(104px,40%) 1fr minmax(56px,auto)}}
+/* Zeilenkopf: Titel und Marke nebeneinander, solange beide Platz haben; eine lange Marke rutscht unter den Titel, der Titel wird nie gequetscht */
+.ezk{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:flex-start;justify-content:flex-start}
+.ezk strong{flex:1 1 200px;min-width:0;overflow-wrap:break-word}
+.ezk .emk{flex:0 0 auto;max-width:100%}
+.ezk .ew{flex:1 1 100%;min-width:0}

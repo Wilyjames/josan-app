@@ -1,0 +1,5 @@
+import { createRequire } from 'module'; import fs from 'fs';
+const { chromium } = createRequire(import.meta.url)('playwright'); const D = process.env.MAQ || '/WERKSTATT/final/';
+fs.writeFileSync(D + 'echt/huelle.html', `<!DOCTYPE html><meta charset=utf-8><body style="margin:0"><iframe sandbox="allow-scripts" style="border:0;width:820px;height:860px" src="../JOSAN-Planspiel-echt.html"></iframe>`);
+const br = await chromium.launch(), p = await br.newPage({ viewport: { width: 820, height: 860 } }), f = []; p.on('pageerror', e => f.push(String(e).slice(0, 300))); p.on('console', m => m.type() === 'error' && f.push('K ' + m.text().slice(0, 200))); await p.goto('file://' + D + 'echt/huelle.html'); await p.waitForTimeout(1500); const r = p.frames()[1]; console.log('im Rahmen:', await r.evaluate('window.FERTIG+" "+S.profil+" "+document.querySelectorAll("#schilder .s").length'), f);
+await r.evaluate('act("legende")'); await p.waitForTimeout(200); console.log('Fenster offen:', await r.evaluate('document.getElementById("fenster").open')); await p.screenshot({ path: D + 'shots/rahmen.png' }); await br.close();

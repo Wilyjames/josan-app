@@ -1,0 +1,14 @@
+const P0 = "/src/modules/planspiel1215/host/plan1222/"; const zeit = {}; let t0 = Date.now(); const mal = (k) => { zeit[k] = Date.now() - t0; t0 = Date.now(); };
+const ld = Q.leitstand || {}; const art = (v) => (v == null ? "null" : Array.isArray(v) ? "[" + v.length + "]" : typeof v === "object" ? Object.keys(v).slice(0, 6).join(",") : String(v).slice(0, 20));
+const E = await L("/src/modules/v2/anschluss/echt.js"); const D = await L(P0 + "dinge/laden.js"); const ST = await L(P0 + "stunde/anschluss.js"); const B = await L(P0 + "stunde/stand.js"); mal("import");
+globalThis.HEUTE = "2026-12-22"; globalThis.MONTAG = "2026-12-21";
+const SG = await L("/src/lib/storage.js"); const [conf2, wa] = await Promise.all(["state:conf2", "state:wa"].map((k) => SG.sGet(k, null).catch(() => null)));
+const W = await L("/src/lib/woche.js"); const tor = W.bestaetigungsTorLesen() != null;
+const f = ST.faelleDesProfils("chefin"); mal("faelle");
+const JETZT = new Date(); globalThis.JETZT = JETZT;
+const stand = B.standBauen({ daten: ld, faelle: f.faelle, faelleAm: f.am, regelStand: f.regelStand, bestaetigungen: tor, wirdGelesen: [], heute: HEUTE, jetzt: JETZT, zeitraum: null, conf2, wa }); mal("stunde");
+globalThis.STUNDE = stand; globalThis.CONF2 = conf2; globalThis.WA = wa;
+const lauf = (s, o) => Promise.resolve(E.lauf(s, o));
+const app = { _q: Q, _heute: HEUTE, _profil: "chefin" }; globalThis.APP = app;
+const g = await D.dingeLaden({ app, stand, profil: "chefin", montag: MONTAG }, { lauf }); mal("dinge"); globalThis.GRAPH = g;
+return { zeit, wochen: (ld.weeks || []).map((w) => w.tag || w.monday), standWochen: (AS.appStand().weeks || []).map((w) => w.tag), ld: Object.fromEntries(Object.entries(ld).map(([k, v]) => [k, art(v)])), faelle: f.faelle ? f.faelle.length : null, regelStand: f.regelStand, stand: Object.fromEntries(Object.entries(stand || {}).map(([k, v]) => [k, art(v)])), graph: g ? Object.fromEntries(Object.entries(g).map(([k, v]) => [k, v instanceof Map ? "Map" + v.size : art(v)])) : null };

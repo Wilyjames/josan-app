@@ -1,3 +1,5 @@
+**REPRISE le 23.12., 01:25 (Berlin), ordre du Chef.** Les missions sont dans `../planspiel-direkt-1223/CONTRAT-DIRECT-1223.md`. Ce tableau garde ce qui attend.
+
 # Stand de chaque fenêtre du compte 2 à l'ARRÊT (22.12.2026, 14:37 à 14:45, Berlin)
 Ordre du Chef : rien ne reprend avant la validation de la maquette. Pour reprendre : partir d'ici.
 

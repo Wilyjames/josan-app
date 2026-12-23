@@ -1,0 +1,10 @@
+const ORTP = { einsatzleiter: "einsatzleitung", projektmanager: "projektmanager", teamleiter: "teamleiter", lnb: "berichte", fuhrpark: "fuhrpark", verwaltung: "verwaltung", qm: "qm", kraftstoff: "kraftstoff", unterkunft: "unterkunft", fahrgemeinschaft: "fahrgemeinschaft", material: "material", statistiker: "statistiker", chefin: "chefin", master: "administrator", lohn: "lohn", mitarbeiter: "mitarbeiter", sakra: "sakra" };
+const std = (min) => (min == null ? null : Math.round(min / 6) / 10);
+// Der Titel wie in der Stadt (titelO in teile/a2-szene.js): verschiedene Fahrzeuge zählen, und in wie vielen Schichten sie wechseln.
+// Die App zählt hier die Schichten („10 Fahrzeuge wechseln“ für 2 Fahrzeuge in 10 Schichten): Das ist dieselbe Wahl, anders gezählt.
+const titelM = (o) => { const fzS = (o.schritte || []).filter((x) => x.fahrzeugId), F = new Set(fzS.map((x) => x.fahrzeugId)).size, nf = fzS.length; const neu = F ? (F === 1 ? "1 Fahrzeug wechselt" : F + " Fahrzeuge wechseln") + (nf > F ? " (in " + nf + " Schichten)" : "") : "";
+  return /\d+ Fahrzeuge? wechsel[nt]/.test(o.titel) && neu ? o.titel.replace(/\d+ Fahrzeuge? wechsel[nt]/, neu) : o.titel; };
+const neutral = (t) => String(t || "").replace(/meldet sich krank/g, "fällt aus").replace(/^krank$/, "Ausfall");
+const szen = Object.entries(SZNEU).map(([id, x]) => ({ id, titel: x.r.titel, gelesen: x.r.gelesen, grund: x.r.grund, gespielt: true, schritte: x.r.schritte.map((s) => { const e = s.ergebnis; return { t: neutral(s.t), satz: neutral(s.satz), verloren: e && e.summe ? std(e.summe.minuten) : null, offen: e && e.lage ? std(e.lage.danach.minutenOffen) : null, orte: e ? (e.profile || []).map((p) => ORTP[p.key]).filter(Boolean) : [], bester: e && e.optionen && e.optionen[0] ? { titel: titelM(e.optionen[0]), satz: e.optionen[0].satz } : null, ohne: e && e.ohneOption ? e.ohneOption.text : null }; }) }));
+FS.writeFileSync(S + '/final/echt/app/szenarien-neu.json', JSON.stringify({ jetzt: EINK.jetzt, heute: EINK.heute, szenarien: szen }));
+return { n: szen.length, zahlen: szen.map((q) => [q.id, q.schritte.map((y) => [y.verloren, y.offen])]) };

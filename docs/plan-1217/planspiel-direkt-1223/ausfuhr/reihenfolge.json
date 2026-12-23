@@ -1,0 +1,916 @@
+[
+ {
+  "skript": "s1.js",
+  "plan": "Plan",
+  "braucht": [],
+  "liefert": [
+   "I",
+   "IQ",
+   "Q",
+   "ST"
+  ],
+  "schreibt": []
+ },
+ {
+  "skript": "s2.js",
+  "plan": "Plan",
+  "braucht": [
+   "I",
+   "IQ",
+   "Q"
+  ],
+  "liefert": [
+   "BAU"
+  ],
+  "schreibt": [
+   "bau.json"
+  ]
+ },
+ {
+  "skript": "s0.js",
+  "plan": "Plan",
+  "braucht": [],
+  "liefert": [],
+  "schreibt": []
+ },
+ {
+  "skript": "s3.js",
+  "plan": "Plan",
+  "braucht": [
+   "I",
+   "IQ",
+   "Q"
+  ],
+  "liefert": [
+   "EINZEL"
+  ],
+  "schreibt": [
+   "einzel.json",
+   "stamm.json"
+  ]
+ },
+ {
+  "skript": "s4.js",
+  "plan": "–",
+  "braucht": [],
+  "liefert": [
+   "ABL",
+   "EXTRA"
+  ],
+  "schreibt": []
+ },
+ {
+  "skript": "f/g0.js",
+  "plan": "–",
+  "braucht": [],
+  "liefert": [
+   "AS"
+  ],
+  "schreibt": []
+ },
+ {
+  "skript": "f/g2.js",
+  "plan": "Plan",
+  "braucht": [
+   "AS",
+   "Q"
+  ],
+  "liefert": [
+   "APP",
+   "CONF2",
+   "GRAPH",
+   "HEUTE",
+   "JETZT",
+   "MONTAG",
+   "STUNDE",
+   "WA"
+  ],
+  "schreibt": []
+ },
+ {
+  "skript": "f/kurz.js",
+  "plan": "–",
+  "braucht": [
+   "ST"
+  ],
+  "liefert": [
+   "NAMEN",
+   "kurz",
+   "leise"
+  ],
+  "schreibt": []
+ },
+ {
+  "skript": "f/g3.js",
+  "plan": "Plan",
+  "braucht": [
+   "kurz",
+   "leise"
+  ],
+  "liefert": [
+   "EIN",
+   "HEUTEROT",
+   "KATALOG",
+   "OZ",
+   "SK",
+   "VORSCHLAG",
+   "ZIELE"
+  ],
+  "schreibt": []
+ },
+ {
+  "skript": "f/a5.js",
+  "plan": "Plan",
+  "braucht": [
+   "kurz",
+   "leise"
+  ],
+  "liefert": [
+   "ROH",
+   "VORG"
+  ],
+  "schreibt": []
+ },
+ {
+  "skript": "f/a6.js",
+  "plan": "Plan",
+  "braucht": [
+   "KATALOG",
+   "Q",
+   "kurz",
+   "leise"
+  ],
+  "liefert": [
+   "K7",
+   "KH",
+   "S117",
+   "SP"
+  ],
+  "schreibt": []
+ },
+ {
+  "skript": "f/a8.js",
+  "plan": "Plan",
+  "braucht": [
+   "EIN",
+   "OZ",
+   "kurz",
+   "leise"
+  ],
+  "liefert": [
+   "FUNKNAME",
+   "KO",
+   "WO"
+  ],
+  "schreibt": []
+ },
+ {
+  "skript": "f/a9.js",
+  "plan": "Plan",
+  "braucht": [
+   "ABL",
+   "SP",
+   "kurz",
+   "leise"
+  ],
+  "liefert": [
+   "K1216"
+  ],
+  "schreibt": []
+ },
+ {
+  "skript": "f/kurz2.js",
+  "plan": "–",
+  "braucht": [],
+  "liefert": [
+   "NAMEN",
+   "TRAEGER",
+   "leise"
+  ],
+  "schreibt": [
+   "namen.json"
+  ]
+ },
+ {
+  "skript": "f/b1.js",
+  "plan": "Plan",
+  "braucht": [
+   "GRAPH",
+   "kurz",
+   "leise"
+  ],
+  "liefert": [
+   "AB",
+   "GR"
+  ],
+  "schreibt": []
+ },
+ {
+  "skript": "f/verlauf.js",
+  "plan": "Plan",
+  "braucht": [
+   "IQ",
+   "Q",
+   "ST",
+   "iso",
+   "leise"
+  ],
+  "liefert": [
+   "VERLAUF"
+  ],
+  "schreibt": [
+   "verlauf.json"
+  ]
+ },
+ {
+  "skript": "f/f2.js",
+  "plan": "Plan",
+  "braucht": [
+   "FAELLE",
+   "FUNKNAME",
+   "KO",
+   "SP",
+   "WK",
+   "WO",
+   "ablaufKat",
+   "bauId",
+   "de",
+   "elObj",
+   "fall",
+   "fzName",
+   "kandi"
+  ],
+  "liefert": [
+   "ge",
+   "kombi",
+   "wannSg"
+  ],
+  "schreibt": []
+ },
+ {
+  "skript": "f/f4a.js",
+  "plan": "Plan",
+  "braucht": [
+   "ABL",
+   "AS",
+   "BAU",
+   "Q",
+   "fakten",
+   "kurz",
+   "leise"
+  ],
+  "liefert": [
+   "FP"
+  ],
+  "schreibt": []
+ },
+ {
+  "skript": "f/f4b.js",
+  "plan": "Plan",
+  "braucht": [
+   "BAU",
+   "fakten",
+   "leise",
+   "obj"
+  ],
+  "liefert": [
+   "iso"
+  ],
+  "schreibt": []
+ },
+ {
+  "skript": "f/f4.js",
+  "plan": "Plan",
+  "braucht": [
+   "ABL",
+   "BAU",
+   "EIN",
+   "FAELLE",
+   "FEHLER",
+   "FP",
+   "Q",
+   "SK",
+   "WK",
+   "WO",
+   "ablaufKat",
+   "ablaufLaeuft",
+   "ablaufM"
+  ],
+  "liefert": [
+   "kernR",
+   "ohneO",
+   "startF"
+  ],
+  "schreibt": []
+ },
+ {
+  "skript": "s5.js",
+  "plan": "Plan",
+  "braucht": [
+   "EINZEL",
+   "IQ"
+  ],
+  "liefert": [
+   "BSPLAN"
+  ],
+  "schreibt": []
+ },
+ {
+  "skript": "s6.js",
+  "plan": "Plan",
+  "braucht": [
+   "BSPLAN",
+   "I",
+   "IQ",
+   "Q"
+  ],
+  "liefert": [
+   "BSALT"
+  ],
+  "schreibt": [
+   "bs-alt.json"
+  ]
+ },
+ {
+  "skript": "f/f0.js",
+  "plan": "Plan",
+  "braucht": [
+   "ABL",
+   "FUNKNAME",
+   "K1216",
+   "KO",
+   "ST",
+   "VERLAUF",
+   "WO",
+   "iso",
+   "leise"
+  ],
+  "liefert": [
+   "BAU",
+   "FAELLE",
+   "FAKT",
+   "FEHLER",
+   "ORTP",
+   "WK",
+   "ablaufKat",
+   "ablaufLaeuft",
+   "ablauf"
+  ],
+  "schreibt": []
+ },
+ {
+  "skript": "f/f9.js",
+  "plan": "Plan",
+  "braucht": [
+   "FAELLE",
+   "FAKT",
+   "iso",
+   "kernR",
+   "leise",
+   "ohneO",
+   "optVon",
+   "startF"
+  ],
+  "liefert": [
+   "MELD",
+   "MELDTYP"
+  ],
+  "schreibt": []
+ },
+ {
+  "skript": "f/m1.js",
+  "plan": "–",
+  "braucht": [
+   "AS",
+   "HEUTE",
+   "kurz",
+   "leise"
+  ],
+  "liefert": [
+   "FRAG",
+   "KRISE",
+   "ZIEL"
+  ],
+  "schreibt": []
+ },
+ {
+  "skript": "f/m3.js",
+  "plan": "Plan",
+  "braucht": [
+   "EIN",
+   "HEUTE",
+   "MONTAG",
+   "OZ",
+   "kurz",
+   "leise"
+  ],
+  "liefert": [
+   "KRI",
+   "MACH",
+   "PR",
+   "SZ"
+  ],
+  "schreibt": []
+ },
+ {
+  "skript": "f/m4.js",
+  "plan": "Plan",
+  "braucht": [
+   "EIN",
+   "FAELLE",
+   "KRI",
+   "OZ",
+   "ZIELE",
+   "kurz",
+   "leise"
+  ],
+  "liefert": [
+   "KRISEECHT",
+   "SCHWACH",
+   "ZIELERG"
+  ],
+  "schreibt": []
+ },
+ {
+  "skript": "f/m6.js",
+  "plan": "–",
+  "braucht": [
+   "HEUTE",
+   "Q",
+   "kurz",
+   "leise"
+  ],
+  "liefert": [
+   "AA",
+   "AM",
+   "AT",
+   "AUTO",
+   "LERN",
+   "MOTL",
+   "MOTM",
+   "WIRT",
+   "WL",
+   "WM"
+  ],
+  "schreibt": []
+ },
+ {
+  "skript": "f/m8.js",
+  "plan": "–",
+  "braucht": [
+   "AUTO",
+   "MACH",
+   "MOTL",
+   "MOTM",
+   "ROH",
+   "WIRT",
+   "kurz",
+   "leise"
+  ],
+  "liefert": [
+   "MOTORENZ",
+   "WERTE"
+  ],
+  "schreibt": []
+ },
+ {
+  "skript": "f/motoren.js",
+  "plan": "Plan",
+  "braucht": [
+   "AB",
+   "ABL",
+   "BAU",
+   "FAELLE",
+   "FRAG",
+   "FUNKNAME",
+   "KRISE",
+   "KRISEECHT",
+   "MACH",
+   "MONTAG",
+   "MOTORENZ",
+   "O"
+  ],
+  "liefert": [
+   "MOTTEIL"
+  ],
+  "schreibt": []
+ },
+ {
+  "skript": "f/motoren2.js",
+  "plan": "Plan",
+  "braucht": [
+   "BAU",
+   "FAKT",
+   "HEUTE",
+   "HEUTEROT",
+   "LERN",
+   "MOTM",
+   "MOTORENZ",
+   "PR",
+   "SP",
+   "WERTE",
+   "WIRT",
+   "WO",
+   "bauId",
+   "d"
+  ],
+  "liefert": [
+   "MOTTEIL2"
+  ],
+  "schreibt": []
+ },
+ {
+  "skript": "s7.js",
+  "plan": "Plan",
+  "braucht": [
+   "I",
+   "IQ",
+   "Q"
+  ],
+  "liefert": [],
+  "schreibt": [
+   "sakra.json"
+  ]
+ },
+ {
+  "skript": "f/p1.js",
+  "plan": "Plan",
+  "braucht": [
+   "APP",
+   "HEUTE",
+   "STUNDE",
+   "kurz",
+   "leise"
+  ],
+  "liefert": [
+   "FUNK",
+   "PM"
+  ],
+  "schreibt": []
+ },
+ {
+  "skript": "f/p3.js",
+  "plan": "Plan",
+  "braucht": [
+   "kurz",
+   "leise"
+  ],
+  "liefert": [
+   "FILES"
+  ],
+  "schreibt": []
+ },
+ {
+  "skript": "f/p4.js",
+  "plan": "Plan",
+  "braucht": [
+   "CONF2",
+   "FILES",
+   "FUNK",
+   "GRAPH",
+   "HEUTE",
+   "I",
+   "IQ",
+   "JETZT",
+   "Q",
+   "WA",
+   "kurz",
+   "leise"
+  ],
+  "liefert": [
+   "APPS",
+   "PM",
+   "PSTAND",
+   "SJE",
+   "SJEF"
+  ],
+  "schreibt": []
+ },
+ {
+  "skript": "f/p12.js",
+  "plan": "–",
+  "braucht": [
+   "HEUTE"
+  ],
+  "liefert": [
+   "FUNK"
+  ],
+  "schreibt": []
+ },
+ {
+  "skript": "f/p15.js",
+  "plan": "–",
+  "braucht": [
+   "HEUTE",
+   "Q"
+  ],
+  "liefert": [
+   "NETZV"
+  ],
+  "schreibt": []
+ },
+ {
+  "skript": "f/p16.js",
+  "plan": "–",
+  "braucht": [
+   "HEUTE",
+   "NETZV",
+   "Q",
+   "kurz",
+   "leise"
+  ],
+  "liefert": [
+   "ABL",
+   "EXTRA"
+  ],
+  "schreibt": []
+ },
+ {
+  "skript": "f/profil.js",
+  "plan": "Plan",
+  "braucht": [
+   "BAU",
+   "FILES",
+   "FUNK",
+   "HEUTE",
+   "JETZT",
+   "MOTM",
+   "NAMEN",
+   "ORTP",
+   "PM",
+   "PSTAND",
+   "STUNDE",
+   "WK",
+   "WO",
+   "de",
+   "g"
+  ],
+  "liefert": [
+   "PROFIL15"
+  ],
+  "schreibt": [
+   "profile.json"
+  ]
+ },
+ {
+  "skript": "f/stunde.js",
+  "plan": "Plan",
+  "braucht": [
+   "BAU",
+   "CONF2",
+   "FILES",
+   "HEUTE",
+   "JETZT",
+   "MONTAG",
+   "MOTTEIL2",
+   "PROFIL15",
+   "Q",
+   "STUNDE",
+   "WA",
+   "de",
+   "le"
+  ],
+  "liefert": [
+   "STUNDEOUT"
+  ],
+  "schreibt": [
+   "stunde.json"
+  ]
+ },
+ {
+  "skript": "f/ablauf.js",
+  "plan": "–",
+  "braucht": [
+   "ABL",
+   "BAU",
+   "HEUTE",
+   "K1216",
+   "KH",
+   "ORTP",
+   "ablaufLaeuft",
+   "de",
+   "leise"
+  ],
+  "liefert": [
+   "KHN"
+  ],
+  "schreibt": [
+   "ablaeufe.json"
+  ]
+ },
+ {
+  "skript": "f/signal.js",
+  "plan": "Plan",
+  "braucht": [
+   "FILES",
+   "HEUTE",
+   "K1216",
+   "KH",
+   "KHN",
+   "MELDTYP",
+   "ORTP",
+   "S117",
+   "SP",
+   "leise"
+  ],
+  "liefert": [],
+  "schreibt": [
+   "signale.json"
+  ]
+ },
+ {
+  "skript": "f/e1.js",
+  "plan": "–",
+  "braucht": [
+   "HEUTE",
+   "Q",
+   "leise"
+  ],
+  "liefert": [
+   "RKAT",
+   "RQ"
+  ],
+  "schreibt": []
+ },
+ {
+  "skript": "f/e2.js",
+  "plan": "Plan",
+  "braucht": [
+   "RKAT"
+  ],
+  "liefert": [
+   "EAUS"
+  ],
+  "schreibt": []
+ },
+ {
+  "skript": "f/e3.js",
+  "plan": "Plan",
+  "braucht": [
+   "EAUS",
+   "RQ",
+   "STUNDE",
+   "leise"
+  ],
+  "liefert": [
+   "EWIRK"
+  ],
+  "schreibt": []
+ },
+ {
+  "skript": "f/einst.js",
+  "plan": "Plan",
+  "braucht": [
+   "EAUS",
+   "EWIRK",
+   "HEUTE",
+   "JETZT",
+   "RKAT",
+   "de",
+   "leise"
+  ],
+  "liefert": [],
+  "schreibt": [
+   "einstellen.json"
+  ]
+ },
+ {
+  "skript": "f/f8.js",
+  "plan": "Plan",
+  "braucht": [
+   "ABL",
+   "BAU",
+   "FAELLE",
+   "FEHLER",
+   "FILES",
+   "HEUTE",
+   "K1216",
+   "ablaufMod",
+   "de",
+   "leise"
+  ],
+  "liefert": [],
+  "schreibt": [
+   "faelle.json"
+  ]
+ },
+ {
+  "skript": "f/motoren3.js",
+  "plan": "Plan",
+  "braucht": [
+   "AUTO",
+   "HEUTE",
+   "LERN",
+   "MOTM",
+   "MOTORENZ",
+   "MOTTEIL",
+   "MOTTEIL2",
+   "PROFIL15",
+   "WERTE",
+   "de",
+   "leise"
+  ],
+  "liefert": [
+   "MOTSELBST"
+  ],
+  "schreibt": [
+   "motoren.json"
+  ]
+ },
+ {
+  "skript": "f/regler-alle.js",
+  "plan": "–",
+  "braucht": [
+   "Q"
+  ],
+  "liefert": [
+   "HEUTE",
+   "RKAT",
+   "RQ"
+  ],
+  "schreibt": [
+   "regler-alle.json"
+  ]
+ },
+ {
+  "skript": "f/regler-mehr.js",
+  "plan": "–",
+  "braucht": [
+   "RKAT",
+   "RQ",
+   "leise"
+  ],
+  "liefert": [],
+  "schreibt": [
+   "regler-mehr.json"
+  ]
+ },
+ {
+  "skript": "f/pult-alle.js",
+  "plan": "–",
+  "braucht": [
+   "RQ",
+   "leise"
+  ],
+  "liefert": [],
+  "schreibt": [
+   "pult-alle.json"
+  ]
+ },
+ {
+  "skript": "f/kat-zeilen.js",
+  "plan": "–",
+  "braucht": [
+   "RQ"
+  ],
+  "liefert": [],
+  "schreibt": [
+   "katalog-zeilen.json"
+  ]
+ },
+ {
+  "skript": "f/auf2.js",
+  "plan": "–",
+  "braucht": [],
+  "liefert": [],
+  "schreibt": [
+   "pult.json"
+  ]
+ },
+ {
+  "skript": "f/x2.js",
+  "plan": "Plan",
+  "braucht": [],
+  "liefert": [
+   "EINK",
+   "SZN",
+   "SZNEU"
+  ],
+  "schreibt": []
+ },
+ {
+  "skript": "f/x11.js",
+  "plan": "Plan",
+  "braucht": [
+   "EINK"
+  ],
+  "liefert": [
+   "HEUTEROT2"
+  ],
+  "schreibt": [
+   "kommt-1h-neu.json"
+  ]
+ },
+ {
+  "skript": "f/x4.js",
+  "plan": "Plan",
+  "braucht": [
+   "EINK",
+   "SZNEU"
+  ],
+  "liefert": [],
+  "schreibt": [
+   "szenarien-neu.json"
+  ]
+ }
+]

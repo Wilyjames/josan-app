@@ -1,3 +1,10 @@
+# REPRISE, ORDRE DU CHEF, 23.12. 01:25 (Berlin) — POUR COORD4 ET TOUTES LES FENÊTRES DU COMPTE 4
+
+> « oui relance toutes les fenêtres des deux comptes selon les nouvelles spécificités » · « pas de Fable 5.2 »
+
+L'ARRÊT du 22.12. est levé. **Tout est dans `docs/plan-1217/planspiel-direkt-1223/CONTRAT-DIRECT-1223.md`** : la cible (la maquette corrigée, en production, sur les données en direct), la façon de faire, et une ligne précise par fenêtre (n° 30 à 46 pour le compte 4).
+COORD4 : envoie à chaque fenêtre « REPRISE » avec sa ligne, vérifie que chacune tourne en Opus 5.6 (jamais Fable 5.2, agents compris), puis tiens `planspiel-direkt-1223/prets/COORD4.md`. Les anciennes consignes d'arrêt ci-dessous ne valent plus.
+
 # ARRÊT, ORDRE DU CHEF, 22.12. 14:45 (Berlin) — POUR COORD4 ET TOUTES LES FENÊTRES DU COMPTE 4
 
 > « Arrête toutes les fenêtres qui sont en train de travailler sur le Planspiel. Toutes les fenêtres qui ne travaillent pas sur la maquette du Planspiel doivent être arrêtées. »
