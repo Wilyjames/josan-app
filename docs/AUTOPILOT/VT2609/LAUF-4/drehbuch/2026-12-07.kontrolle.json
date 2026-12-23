@@ -159,7 +159,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "„Nicht wieder“ braucht einen Grund.",
-    "quelle": "src/modules/unterkunft/repository.js:2175"
+    "quelle": "src/modules/unterkunft/repository.js:2178"
    },
    "lesen": [
     {
@@ -181,7 +181,7 @@
      "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet — gemessen am Körper des Tores in DIESER Datei; eine Prüfung aus einer anderen Datei ist von hier aus nicht sichtbar",
      "ergebnis": "refus",
      "motif": "„Nicht wieder“ braucht einen Grund.",
-     "quelle": "src/modules/unterkunft/repository.js:2175",
+     "quelle": "src/modules/unterkunft/repository.js:2178",
      "erwartung": "le code G0 du Gate Sweep dit qu'aucun motif n'est dû ; la source exige pourtant un motif quand la réponse est « nicht wieder » : sans remarque, refus"
     }
    ],
@@ -8023,9 +8023,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.mitarbeiterEntfernt (src/modules/antraege/repository.js:1804)",
+   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.mitarbeiterEntfernt (src/modules/antraege/repository.js:1806)",
    "tor": "verwaltungRepository.mitarbeiterEntfernt",
-   "torOrt": "src/modules/antraege/repository.js:1804",
+   "torOrt": "src/modules/antraege/repository.js:1806",
    "eingabe": {
     "mitarbeiterId": "m15",
     "akteur": "Verwaltung",
@@ -8459,9 +8459,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.mitarbeiterEntfernt (src/modules/antraege/repository.js:1804)",
+   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.mitarbeiterEntfernt (src/modules/antraege/repository.js:1806)",
    "tor": "sonstigeAntraegeRepository.mitarbeiterEntfernt",
-   "torOrt": "src/modules/antraege/repository.js:1804",
+   "torOrt": "src/modules/antraege/repository.js:1806",
    "eingabe": {
     "maId": "m15",
     "akteur": "Verwaltung",
@@ -8834,9 +8834,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.mitarbeiterEntfernt (src/modules/antraege/repository.js:1804)",
+   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.mitarbeiterEntfernt (src/modules/antraege/repository.js:1806)",
    "tor": "verwaltungRepository.mitarbeiterEntfernt",
-   "torOrt": "src/modules/antraege/repository.js:1804",
+   "torOrt": "src/modules/antraege/repository.js:1806",
    "eingabe": {
     "mitarbeiterId": "m15",
     "akteur": "Einsatzleitung",

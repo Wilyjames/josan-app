@@ -45,8 +45,9 @@ const BASIS = "50274fbde6";   // la veille du lot M9 (30.11) — le rendu ⑥ et
 //   (b) la liste EXACTE des commits entre M9_SPITZE et BASIS_NEU sur les cinq JSX (NACH_M9 — un commit de plus rougit ici) ;
 //   (c) depuis BASIS_NEU = b5aedc6454 (le dernier d'entre eux) jusqu'à la pointe : la même règle qu'en (a).
 const M9_SPITZE = "9bba50fb6c";
-const BASIS_NEU = "b5aedc6454";
-const NACH_M9 = ["b5aedc6454", "c57f6c1e13", "0666081097"];   // git log --no-merges M9_SPITZE..BASIS_NEU -- <les cinq JSX>, du plus récent au plus ancien
+// 23.12 (A3-PERSONAL) : AbwesenheitenView.jsx passe le profil à la liste des changements (le motif seulement avec le droit) ; aucun fichier de paie dans ce commit.
+const BASIS_NEU = "b06737c9fb";
+const NACH_M9 = ["b06737c9fb", "b5aedc6454", "c57f6c1e13", "0666081097"];   // git log --no-merges M9_SPITZE..BASIS_NEU -- <les cinq JSX>, du plus récent au plus ancien
 const lies = (rel) => fs.readFileSync(path.join(process.cwd(), rel), "utf8");
 const zeile = (rel, n) => (lies(rel).split("\n")[n - 1] || "").trim();
 /** 10.12 (rot-d) : la SEULE ligne qui porte `marke` (1-basé) — les citations de LohnBereich.jsx s'ancrent sur une marque, plus sur un

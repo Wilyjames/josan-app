@@ -541,22 +541,22 @@
    ]
   },
   "src/modules/lohn/components/PruefassistentPanel.jsx": {
-   "lignes": 369,
+   "lignes": 380,
    "tranches": [
     [
      1,
-     116,
-     "Prüfassistent: lohnZeilenAus (Vorschüsse, Kraftstoff, statusMap), lohnAnomalien mit heute, lohnSimulation, vormonatVergleich, lohnBlocker (schwere + ohne Satz), pruefPunkte; useLohnPruefMelden(punkte, monat) (Z.101) meldet unter zwilling:lohn_pruefung_1213 nur Ursachen-Typ und Rollen als Sinn lohn_pruefung an die Zwillings-Warteschlange = einziges Zwillings-Signal dieses Lots (Stufe 1 Informieren). beifahrerKopf mit Abschluss-Stand, pruefGedaechtnis aus Vormonaten. Kein Schreiben."
+     125,
+     "Prüfassistent: lohnZeilenAus (Vorschüsse, Kraftstoff, statusMap), lohnAnomalien mit heute, lohnSimulation, vormonatVergleich, lohnBlocker (schwere + ohne Satz), pruefPunkte; useLohnPruefMelden(punkte, monat) (Z.101) meldet unter zwilling:lohn_pruefung_1213 nur Ursachen-Typ und Rollen als Sinn lohn_pruefung an die Zwillings-Warteschlange = einziges Zwillings-Signal dieses Lots (Stufe 1 Informieren). beifahrerKopf mit Abschluss-Stand, pruefGedaechtnis aus Vormonaten. Kein Schreiben. · Nachgelesen 23.12 (Diff seit 630a1ddafe2): S6-PLANEN, clé josan:zwilling_eins_1223 : AN, le panneau montre la Vorschau du mois, un champ de question, un geste par cause et la mémoire des chantiers ; ils lisent les lignes et les points que ce panneau a déjà. AUS, rien n'est rendu. Aucune formule, aucun montant ne change."
     ],
     [
-     117,
-     221,
-     "Kopf: geschlossen / abschlussbereit / n schwere Punkte; Satz des Assistenten (nicht abschließbar → nur erzwungen Trotzdem schließen); Kacheln Brutto, Stunden, Null-Euro-Schicht, Vorschüsse/Kraftstoff offen, Auszahlung, Vormonat, Ausfall; Hinweise Konstat offen/unbestätigt/zwei Richter; Gruppen nach Ursache mit Zuständig-Rollen und Sprung onZiel. Nur Anzeige, nichts wird automatisch geändert (Z.148)."
+     126,
+     231,
+     "Kopf: geschlossen / abschlussbereit / n schwere Punkte; Satz des Assistenten (nicht abschließbar → nur erzwungen Trotzdem schließen); Kacheln Brutto, Stunden, Null-Euro-Schicht, Vorschüsse/Kraftstoff offen, Auszahlung, Vormonat, Ausfall; Hinweise Konstat offen/unbestätigt/zwei Richter; Gruppen nach Ursache mit Zuständig-Rollen und Sprung onZiel. Nur Anzeige, nichts wird automatisch geändert (Z.148). · Nachgelesen 23.12 (Diff seit 630a1ddafe2): S6-PLANEN, clé josan:zwilling_eins_1223 : AN, le panneau montre la Vorschau du mois, un champ de question, un geste par cause et la mémoire des chantiers ; ils lisent les lignes et les points que ce panneau a déjà. AUS, rien n'est rendu. Aucune formule, aucun montant ne change."
     ],
     [
-     222,
-     369,
-     "Nach Person: Null-Euro-Schichten zuerst mit Sprung zu Stundenlöhne, Anomalien je Person mit Sprung, Erklärung des Betrags (Durchschnittssatz), Gedächtnis wiederholter Punkte (3 Monate), gemischte Monate Büro/Baustelle. Nur Lesen, kein Schreiben; Abschluss bleibt Klick des Lohns."
+     232,
+     380,
+     "Nach Person: Null-Euro-Schichten zuerst mit Sprung zu Stundenlöhne, Anomalien je Person mit Sprung, Erklärung des Betrags (Durchschnittssatz), Gedächtnis wiederholter Punkte (3 Monate), gemischte Monate Büro/Baustelle. Nur Lesen, kein Schreiben; Abschluss bleibt Klick des Lohns. · Nachgelesen 23.12 (Diff seit 630a1ddafe2): S6-PLANEN, clé josan:zwilling_eins_1223 : AN, le panneau montre la Vorschau du mois, un champ de question, un geste par cause et la mémoire des chantiers ; ils lisent les lignes et les points que ce panneau a déjà. AUS, rien n'est rendu. Aucune formule, aucun montant ne change."
     ]
    ]
   },

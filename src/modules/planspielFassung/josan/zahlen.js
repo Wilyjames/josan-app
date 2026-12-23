@@ -32,18 +32,13 @@ const bahn = (nr, listen, satz) => ({ haus: 'g' + nr, raum: ['Kommt an', 'Hier h
 const woche = (haus, nimm, satz) => ({ haus, lies: ({ D2 }) => { const v = D2 && D2.sh ? nimm(D2.sh) : null; return typeof v === 'number' && Number.isFinite(v) ? { zahl: v, satz: satz(v, D2.sh), dinge: [] } : nicht('nicht gelesen') } })
 /** Un cas de la liste qui porte déjà son nombre dans son titre ; sans ce cas, la pièce répond. */
 const fall = (sorte, sonst) => ({ ...sonst, lies: (b) => { const f = b.D2 && Array.isArray(b.D2.f) ? b.D2.f.find((x) => x.n === sorte) : null, m = f && /\d[\d.]*/.exec(f.ti || ''); return m ? { zahl: +m[0].replace(/\./g, ''), satz: f.ti.replace(/\.?$/, '.'), dinge: [], fall: f.id } : sonst.lies(b) } })
-/** « 2 fehlen » hier und « 3 offen » in der Lage sind dieselbe Lage : ein abgelehnter Nachweis fehlt nicht, er ist auch noch offen. Der Satz sagt beides. */
-const mitAbgelehnt = (r) => ({ ...r, lies: (b) => {
-  const f = r.lies(b), k = f.zahl == null ? null : raum('berichte', ['Korrektur'], () => '').lies(b); if (!k || !k.zahl) return f
-  return { ...f, satz: `${f.satz.replace(/\.$/, '')}${f.zahl ? `, dazu ${k.zahl.toLocaleString('de-DE')} abgelehnt: zusammen ${(f.zahl + k.zahl).toLocaleString('de-DE')} offen` : `, aber ${wort(k.zahl, 'ist', 'sind')} abgelehnt und noch offen`}.` }
-} })
 const gare = (nr) => (sh) => { const j = L((L(sh.b)[nr - 1] || {}).j); return j[5] ? null : j[1] }
 
 /** « Bestätigt » en tête de la ville : toute la semaine (seite/teile/b2-werte.js), pas la part déjà due du Bahnhof 3. Même mot, même nombre. */
 const bestaetigt = (sh) => (sh.wo && sh.wo.bestaetigt !== undefined ? sh.wo.bestaetigt : (L((L(sh.b)[2] || {}).wo).find((q) => q[0] === 'erledigt') || [])[2])
 
 /** id → { wann (regex sur la phrase aplatie), beispiel, haus (à ouvrir), lies } */
-//  Retirées le 23.12 (S1-FRAGEN, mesure ABNAHME-2) : absents, logés, lits, stock, à racheter, atelier, non confirmées. Une pièce de la ville montre où EN EST une chose, et chaque chose
+//  Retirées le 23.12 (S1-FRAGEN, mesure ABNAHME-2) : absents, logés, lits, stock, à racheter, atelier, non confirmées, et Leistungsnachweise manquants (la pièce : 2 finis ; la Lage : 16 ouverts de la semaine). Une pièce de la ville montre où EN EST une chose, et chaque chose
 //  n'est que dans une pièce : un absent encore planifié est chez « Einteilung ». Compter la pièce disait 2 absents pour 3, 9 logés pour 7, 2 articles pour 3. Les lecteurs de l'app
 //  (lib/assistent/wissen/fragen) y répondent avec le nombre de l'écran.
 export const FRAGEN = Object.freeze({
@@ -62,7 +57,6 @@ export const FRAGEN = Object.freeze({
   nicht_durchgefuehrt: { wann: /schichten.*nicht als durchgefuhrt bestatigt/, beispiel: 'Welche Schichten sind noch nicht als durchgeführt bestätigt?', ...bahn(4, [1, 0], (n) => `${wort(n, 'Schicht dieser Woche ist', 'Schichten dieser Woche sind')} noch nicht als durchgeführt festgestellt.`) },
   ohne_fahrt: { wann: /(schichten|personen).*(ohne|keine|noch keine) (eingetragene )?(fahrt|mitfahrt|platz)/, beispiel: 'Welche Schichten haben noch keine Fahrt?', ...raum('fahrgemeinschaft', ['Ohne Fahrt'], (n) => (n ? `${wort(n, 'kommende Schicht hat', 'kommende Schichten haben')} noch keine Fahrt.` : 'Jede kommende Schicht hat eine Fahrt.')) },
   ohne_sakra: { wann: /schichten.*(ohne|keinen|noch keinen) sakra|wo fehlt (ein |noch ein |der )?sakra/, beispiel: 'Welche Schichten haben noch keinen Sakra?', ...raum('sakra', ['Sakra bestimmen'], (n) => (n ? `${wort(n, 'kommende Schicht hat', 'kommende Schichten haben')} noch keinen Sakra.` : 'Jede kommende Schicht hat einen Sakra.')) },
-  ln_fehlen: { wann: /(leistungsnachweise|leistungsnachweis|ln) (fehlen|fehlt|stehen aus|sind offen|sind noch offen)( noch| diese woche)*$/, beispiel: 'Wie viele Leistungsnachweise fehlen?', ...mitAbgelehnt(raum('berichte', ['Nachweis einholen'], (n) => (n ? `${wort(n, 'Leistungsnachweis fehlt', 'Leistungsnachweise fehlen')} diese Woche für beendete Schichten.` : 'Diese Woche fehlt kein Leistungsnachweis.'))) },
   ln_rueckstand: { wann: /(leistungsnachweise|ln).*(ruckstand|fruheren wochen|alte)|ruckstand.*(leistungsnachweise|ln)/, beispiel: 'Wie groß ist der Rückstand bei den Leistungsnachweisen?', ...raum('berichte', ['Rückstand'], (n) => `Im Rückstand aus früheren Wochen: ${wort(n, 'Eintrag', 'Einträge')}.`) },
   projekte: { wann: /projekte laufen/, beispiel: 'Welche Projekte laufen gerade?', ...raum('projekte', ['Läuft diese Woche'], (n) => `${wort(n, 'Projekt läuft', 'Projekte laufen')} diese Woche.`) },
   scheine_abgelaufen: { wann: /(scheine|nachweise|dokumente|unterlagen|papiere).*(abgelaufen|ungultig)/, nicht: /leistungsnachweis|\blaufen\b/, beispiel: 'Welche Scheine sind abgelaufen?', ...raum('verwaltung', ['Abgelaufen'], (n) => (n ? `${wort(n, 'Unterlage ist', 'Unterlagen sind')} abgelaufen.` : 'Keine Unterlage ist abgelaufen.')) },

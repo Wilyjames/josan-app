@@ -38,7 +38,7 @@ import { GESCHUETZT } from "../../zwillingZustand/zustand.js";
 import { dranFuerFall } from "../../planspielFassung/direkt/dran.js";
 import { istLohn, lohnVon, offeneVon, wieViel } from "../../planspielFassung/direkt/profile/zaehlen.js";
 import { istLeitung } from "../../planspiel1215/host/plan1222/profile/quellen1222.js";
-import { EIGENER_TEXT, LEERE_URSACHE, SORTE, SORTE_BEI, VORWARNUNG, kurzText, lvSatz, ohneTag, wortVon } from "./worte.js";
+import { EIGENER_TEXT, LEERE_URSACHE, SORTE, SORTE_BEI, VORWARNUNG, kurzText, lvSatz, ohneTag, wortVon, wortZu } from "./worte.js";
 import { mitarbeiterListe } from "./listeMitarbeiter.js";
 import { berlinInstant, berlinJetzt, bisText, deTag, isoTag, tagePlus, tagWort, wannText } from "./zeit.js";
 
@@ -109,7 +109,7 @@ function schrittVon(f, profil, dran, nenne) {
 function ausFakt(f, profil, vertretung, heute, jetzt, dran) {
   // un préavis parle avec les mots de la chose dont l'échéance approche ; il garde sa règle, son numéro et son compte
   const vor = f.regel === VORWARNUNG && f.quelle && f.quelle.regel ? f.quelle.regel : null, sache = vor || f.regel;
-  const w = wortVon(sache), r = regelVon(sache), schutz = SCHUTZ.has(sache) || istLohn(sache), n = wieViel(f), netz = f.regel === "kette_schritt_wartet", impakt = f.impakt || (r && r.impakt) || EREIGNIS_IMPAKT[sache] || null, fahrt = !ohneAbfahrt(impakt);
+  const w = wortZu(f, sache), r = regelVon(sache), schutz = SCHUTZ.has(sache) || istLohn(sache), n = wieViel(f), netz = f.regel === "kette_schritt_wartet", impakt = f.impakt || (r && r.impakt) || EREIGNIS_IMPAKT[sache] || null, fahrt = !ohneAbfahrt(impakt);
   const tag = isoTag(f.beginn) || isoTag(f.tag), frist = isoTag(f.frist), rang = rangVon({ ...f, impakt }, heute, jetzt) + (f.regel === "ausfall" ? 1 : 0);   // à poids égal, une Schicht vide passe devant une signature
   const traeger = r && r.besitzer ? r.besitzer : null, fuer = traeger && traeger !== profil && vertretung && vertretung[traeger] === profil ? traeger : null;
   const titelRoh = vor ? s(f.text).replace(/^Frist (heute|morgen): /, "") : s(f.text), titel = kurzText(titelRoh), lv = sache === "lv_waechter" && !schutz ? lvSatz(titelRoh) : null, was = lv ? lv.was : !schutz && EIGENER_TEXT.has(sache) && titel ? titel : n > 1 && w.was ? `${w.thema}: ${n}` : w.was || titel;
@@ -175,7 +175,7 @@ function fremdesZusammen(liste) {
   }
   for (const z of g.values()) {
     const orte = [...new Set(z.orte)]; delete z.orte; if (!z.mehr) continue; delete z.mehr;
-    z.was = `${wortVon(z.regel).thema || z.was}: ${z.anzahl}`; z.wann = null; z.person = null; if (orte.length > 1) z.wo = `${orte[0]} und ${orte.length === 2 ? "1 weitere Stelle" : `${orte.length - 1} weitere Stellen`}`;
+    z.was = `${wortZu(z).thema || z.was}: ${z.anzahl}`; z.wann = null; z.person = null; if (orte.length > 1) z.wo = `${orte[0]} und ${orte.length === 2 ? "1 weitere Stelle" : `${orte.length - 1} weitere Stellen`}`;
   }
   return aus;
 }
@@ -222,7 +222,9 @@ export function wasLiegtBei({ profil, personId = null, teile = {}, jetzt }) {
     if (eigen) { vertagt.push({ ...e, spaeterBis: eigen }); continue; }
     if (!deckt.length && dort.length) continue;
     for (const f of deckt) { weg.add(f); e.ids.push(...f.ids); e.spaeter.push(...f.spaeter); }
-    if (deckt.length) { e.anzahl = deckt.reduce((n, f) => n + f.anzahl, 0); e.rang = Math.max(e.rang, ...deckt.map((f) => f.rang)); e.dringend = e.dringend || deckt.some((f) => f.dringend); }
+    if (deckt.length) { e.anzahl = deckt.reduce((n, f) => n + f.anzahl, 0);
+      // la Meldung compte des Zusagen (une par personne et Schicht), le cas des Schichten : les deux nombres sont justes, la carte dit les deux
+      if (regel === "schicht_unbestaetigt" && e.anzahl > 1 && !e.wo) e.wo = `${e.anzahl} Zusagen offen`; e.rang = Math.max(e.rang, ...deckt.map((f) => f.rang)); e.dringend = e.dringend || deckt.some((f) => f.dringend); }
     faelle.push(e);
   }
   // la direction : la Schicht vide est dans sa liste par l'événement, sans lieu ; le cas chez l'Einsatzleitung le connaît
@@ -288,7 +290,7 @@ export const einheitVon = (n) => (n === 1 ? "offener Punkt" : "offene Punkte");
 /** Par sujet : le même compte que le Planspiel (PROFILE.dran.jeArt), le plus grand d'abord. Le geste ouvre la liste entière de ce sujet. */
 function gruppenVon(offen, jede, profil) {
   const g = new Map();
-  offen.forEach((f, i) => { const w = wortVon(f.regel), k = f.regel, e = g.get(k) || { thema: w.thema, anzahl: 0, geste: w.geste, ziel: { ...zielVon({ regel: f.regel, ziel: f.ziel }, profil) }, regel: k, rot: 0, ids: [] }; e.anzahl += jede[i].anzahl; if (f.schwere === "rot") e.rot += 1; e.ids.push(s(f.id)); g.set(k, e); });
+  offen.forEach((f, i) => { const w = wortZu(f), k = f.regel, e = g.get(k) || { thema: w.thema, anzahl: 0, geste: w.geste, ziel: { ...zielVon({ regel: f.regel, ziel: f.ziel }, profil) }, regel: k, rot: 0, ids: [] }; e.anzahl += jede[i].anzahl; if (f.schwere === "rot") e.rot += 1; e.ids.push(s(f.id)); g.set(k, e); });
   for (const e of g.values()) e.einheit = einheitVon(e.anzahl);
   return [...g.values()].sort((a, b) => b.anzahl - a.anzahl || a.thema.localeCompare(b.thema));
 }

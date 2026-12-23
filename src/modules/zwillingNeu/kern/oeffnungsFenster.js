@@ -28,10 +28,10 @@ const wieObjekt = { lies: (d, keys) => new Map(keys.map((k) => [k, d && typeof d
 const inListe = (t) => [...t.matchAll(/"((?:[^"\\]|\\.)*)"|([^,]+)/g)].map((m) => (m[1] != null ? m[1].replace(/\\(.)/g, "$1") : m[2]));
 
 /** Welche Schlüssel eine Anfrage verlangt, oder null : dann geht sie unverändert hinaus. */
-export function zerlegen(u, o = {}, nurLesend = false) {
+export function zerlegen(u, o = {}, schreibtNie = false) {
   const url = String(u || ""), art = String(o.method || "GET").toUpperCase(), tuer = /\/rest\/v1\/(?:rpc\/)?([A-Za-z0-9_]+)(?:\?|$)/.exec(url); if (!tuer) return null;
   if (art === "GET" && tuer[1] === "app_state" && !url.includes("/rpc/")) {
-    const q = new URL(url, "http://x").searchParams, kopf = nurLesend && [...q.keys()].sort().join() === "key,select,value" && q.get("value") === "not.is.null" && q.get("select") === "version,updated_at" && q.get("key").startsWith("eq.");
+    const q = new URL(url, "http://x").searchParams, kopf = schreibtNie && [...q.keys()].sort().join() === "key,select,value" && q.get("value") === "not.is.null" && q.get("select") === "version,updated_at" && q.get("key").startsWith("eq.");
     // die Version allein : im Worker, der nichts schreibt, aus der bekannten Zeile ; in der Seite geht vor einer Schreibung immer der Server
     if (kopf) return { art: "app_state", keys: [q.get("key").slice(3)], frage: true, gut: (_, z) => z === null || (!!z && "version" in z && "updated_at" in z), baue: (ks, w) => ks.filter((x) => w.get(x) && w.get(x).value != null).map((x) => ({ version: w.get(x).version, updated_at: w.get(x).updated_at })) };
     const namen = [...q.keys()].filter((n) => n !== "version"), neq = /^neq\.(\d+)$/.exec(q.get("version") || ""); if (namen.length !== 2 || !q.has("select") || !q.has("key") || (q.has("version") && !neq)) return null;
@@ -63,7 +63,7 @@ const name = (wer, art, k) => `${wer}\t${art}\t${k}`, schluesselAus = (n) => n.s
 const antwortAus = (a) => new Response([204, 205, 304].includes(a.status) ? null : a.text, { status: a.status, statusText: a.statusText, headers: a.headers });
 
 /** Legt sich auf den Client der App. → { zu(), stand() } */
-export function schluesselFensterAuf(sb, { jetzt = Date.now, vorrat = null, nurLesend = false } = {}) {
+export function schluesselFensterAuf(sb, { jetzt = Date.now, vorrat = null, schreibtNie = false } = {}) {
   const rest = sb && sb.rest; if (!rest || typeof rest.fetch !== "function") return { zu() {}, leihgabe: () => null, nehmen() {}, stand: () => ({ netz: 0, geteilt: 0 }) };
   const echt = rest.fetch, merk = new Map(), z = { netz: 0, geteilt: 0 }, vergessen = () => merk.clear(); let zu = false;
   // Geliehen : [Name, gelesen um, Wert]. Was schon da und jünger ist, bleibt.
@@ -105,13 +105,14 @@ export function schluesselFensterAuf(sb, { jetzt = Date.now, vorrat = null, nurL
     let k = leseSchluessel(u, o); if (k == null && NUR_LESEN.includes(rpc) && typeof o.body === "string" && wer != null) k = `POST ${url} ${o.body} ${wer}`;
     if (k == null) {
       if (/^(GET|HEAD|OPTIONS)$/i.test(String((u && u.method) || o.method || "GET"))) return echt(u, o);
-      if (nurLesend) return echt(u, o);   // der Client des Workers kann nichts schreiben : was er nicht kennt, weist er selbst ab
+      if (schreibtNie) return echt(u, o);   // der Client des Workers kann nichts schreiben : was er nicht kennt, weist er selbst ab
       const weg = SCHREIBT_ANDERSWO.includes(rpc) ? () => { for (const n of [...merk.keys()]) if (n.startsWith("= ") && !bleibt.test(n)) merk.delete(n); } : vergessen;
       weg(); const p = echt(u, o); if (p && typeof p.then === "function") p.then(weg, weg); return p;
     }
-    const t = zerlegen(u, o, nurLesend); if (t && wer != null) return mitSignal(antworten(u, o, t, wer), o.signal);
+    const t = zerlegen(u, o, schreibtNie); if (t && wer != null) return mitSignal(antworten(u, o, t, wer), o.signal);
     // app_state ohne Wert oder mit Filter : die Frage nach der Version, immer an den Server
-    return /\/rest\/v1\/app_state(\?|$)/.test(url) ? echt(u, o) : mitSignal(wortgleich(u, o, `= ${k}`), o.signal);
+    // (`schreibtNie` : der Client des Workers schreibt nicht in den Speicher ; dort ist auch sie nur eine Lesung)
+    return !schreibtNie && /\/rest\/v1\/app_state(\?|$)/.test(url) ? echt(u, o) : mitSignal(wortgleich(u, o, `= ${k}`), o.signal);
   };
   let wer = null, abKonto = null;
   try { const { data } = sb.auth.onAuthStateChange((_e, s) => { const id = (s && s.user && s.user.id) || null; if (id !== wer) vergessen(); wer = id; }); abKonto = () => data.subscription.unsubscribe(); } catch { /* ein Client ohne Anmeldung (Bank) */ }
@@ -121,9 +122,9 @@ export function schluesselFensterAuf(sb, { jetzt = Date.now, vorrat = null, nurL
 
 /** Beim Öffnen ; nach 20 Sekunden ist alles wieder wie vorher. Zweimal rufen verlängert nichts. */
 let OFFEN = null;
-export function oeffnungsFenster(sb, { ms = OEFFNEN_MS, vorrat = null, nurLesend = false } = {}) {
+export function oeffnungsFenster(sb, { ms = OEFFNEN_MS, vorrat = null, schreibtNie = false } = {}) {
   if (OFFEN) { OFFEN.nehmen(vorrat); return OFFEN; }
-  const a = schluesselFensterAuf(sb, { vorrat, nurLesend }); let uhr = null;
+  const a = schluesselFensterAuf(sb, { vorrat, schreibtNie }); let uhr = null;
   OFFEN = { stand: a.stand, leihgabe: a.leihgabe, nehmen: a.nehmen, zu() { clearTimeout(uhr); a.zu(); OFFEN = null; } };
   uhr = setTimeout(OFFEN.zu, ms); return OFFEN;
 }
@@ -133,10 +134,15 @@ export const VORHER = Object.freeze([
   Object.freeze(["state:verf", "state:antraege", "state:sonstige_antraege", "state:qualis", "state:msgs", "state:ln", "state:wa", "state:hinweise", "state:notifstatus", "state:rechnungzuordnung"]),
   Object.freeze(["state:unterkunft", "state:unterkunft_zuordnungen", "state:unterkunft_vertraege", "state:unterkunft_probleme", "state:fahrgemeinschaft", "state:fahrgemeinschaft_vorschlaege", "state:durchfuehrung", "state:datencenter", "state:dateien_status", "state:baustellenfotos", "state:wa_ohne", "state:anwesen", "plan:index"]),
 ]);
+/** Im Worker fehlt auch, was die Seite beim Start schon gelesen hat. */
+export const VORHER_WORKER = Object.freeze([
+  Object.freeze([...VORHER[0], "state:koordination", "state:ketten", "state:conf2", "state:ist", "state:fuelreq"]),
+  Object.freeze([...VORHER[1], "state:fuhrpark", "state:material", "state:conf", "state:notifv2", "state:fahrgemeinschaften", "state:fahrgemeinschaft_probleme"]),
+]);
 /** Nur solange das Fenster offen ist ; sonst bliebe die Antwort liegen, und jeder läse doch selbst. Fällt es aus, liest jeder wie bisher. */
-export function vorherHolen(speicher) {
+export function vorherHolen(speicher, listen = VORHER) {
   if (!OFFEN || !speicher || typeof speicher.getViele !== "function") return false;
-  for (const l of VORHER) Promise.resolve().then(() => speicher.getViele([...l])).catch(() => {});
+  for (const l of listen) Promise.resolve().then(() => speicher.getViele([...l])).catch(() => {});
   return true;
 }
 /** Für den Worker : was diese Seite in den letzten 15 Sekunden gelesen hat, oder null. */

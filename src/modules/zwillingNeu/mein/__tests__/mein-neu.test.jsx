@@ -82,6 +82,8 @@ describe("Mein digitaler Zwilling, neu (Z1)", () => {
   it("Neues wird gezählt, nicht dazwischengeschoben; erster Lauf: « werden geladen », nicht « 0 von 7 »; « Alle ansehen » zeigt die Karten", () => {
     const h = bild({ liste: { ...LISTE, neue: 3, neueZeigen: nichts } }); expect(h).toContain('data-geste="zn-neue"'); expect(h).toContain("3 neue anzeigen"); expect(h.indexOf("zn-neue")).toBeGreaterThan(h.lastIndexOf("data-eintrag=")); expect(bild()).not.toContain("zn-neue");
     const v = bild({ liste: { ...LISTE, vorn: [], vorlaeufig: true, neue: 2 } }); expect(v).toContain("Deine Fälle werden geladen"); expect(v).not.toMatch(/0 von|Alle ansehen|zn-neue|Gerade liegt nichts/);
+    expect(bild({ liste: { ...LISTE, vorn: [], vorlaeufig: false, laedt: [] } })).toMatch(/Deine Fälle werden geladen/);   // nie « 0 von 2 », auch ohne das Zeichen
+    const viele = { ...LISTE, karten: [...LISTE.vorn, { ...LISTE.vorn[0], id: "mehr" }] }, t = bild({ liste: { ...viele, laedt: ["Aufgaben"] } }); expect(t).toContain("Alle ansehen"); expect(t).not.toMatch(/\d+ von \d+|Alle ansehen: /);   // kein Gesamt, solange etwas unterwegs ist
     expect(bild({ liste: { ...LISTE, eintraege: [], karten: [], vorn: [], vorlaeufig: false, nichtGelesen: [], laedt: [] } })).toContain("Gerade liegt nichts bei dir.");
     const k = [...LISTE.vorn, { ...LISTE.vorn[0], id: "mehr" }]; expect(bild({ liste: { ...LISTE, karten: k } })).toContain(`${LISTE.vorn.length} von ${k.length} Karten`);
   });

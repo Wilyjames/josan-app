@@ -11,6 +11,7 @@
 //   · D2 A : der Präsenz-Status schreibt state:anwesen (Durchführung) UND
 //     ma_checkin_status (statusMelden) — eine Geste, zwei Magasins.
 // ============================================================
+import { wartetInSchlange } from "../../../lib/ehrlicheRueckmeldung.js";
 import { tt } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
 import { uid } from "../../../lib/format.js";
@@ -29,6 +30,8 @@ import { schreibFehlerText } from "../../../lib/storage.js"; import { readFromKa
 import { fahrgemeinschaftenRepository, fgProblemRepository } from "../../fahrgemeinschaft/repository.js"; import { textTag } from "../../../lib/datumKlartext1121.js";   // n°211 (clé AUS)
 
 const jetzt = () => new Date().toISOString();
+/** MA-1 (23.12) : le jour d'une question se lit TT.MM.JJJJ, jamais « 2026-12-23 ». */
+const tagDeutsch = (iso) => String(iso || "").replace(/^(\d{4})-(\d{2})-(\d{2}).*$/, "$3.$2.$1");
 
 /** « ✋ Kann nicht — Einsatzleitung informieren » (PL-14). */
 export async function kannNicht({ e, dd, name, me, setMsgs, toast }, vorgabe = "") {
@@ -49,10 +52,13 @@ export async function kannNicht({ e, dd, name, me, setMsgs, toast }, vorgabe = "
     return kannNicht({ e, dd, name, me, setMsgs, toast }, a.text || "");
   }
   const ok = await maMeldungSenden(notificationsRepository, "absage", { msgId: m.id, text: m.text });
+  if (wartetInSchlange("state:msgs")) return toast(tt(ABSAGE_WARTET), "warn");   // MA-TELEFON 23.12 : « Absage gemeldet — plant um » alors que rien n'était parti
   ok ? toast(tt("Absage gemeldet — die Einsatzleitung plant um"))
     : toast(tt("Absage im Chat gespeichert — Benachrichtigung nicht gesendet"), "warn");
 }
 
+export const ABSAGE_WARTET = "Kein Netz — die Absage liegt auf deinem Telefon und geht von allein raus. Die Einsatzleitung weiß noch nichts: ruf bitte an.";
+export const STANDORT_WARTET = "Kein Netz — dein Standort ist NICHT angekommen. Er geht raus, sobald Netz da ist. Im Notfall 112 anrufen.";
 /** « 📍 Meinen Standort senden » (QM-04). */
 export function standortSenden({ name, me, setMsgs, toast }) {
   if (typeof navigator === "undefined" || !navigator.geolocation) return toast(tt("Kein GPS verfügbar"), "warn");
@@ -70,6 +76,7 @@ export function standortSenden({ name, me, setMsgs, toast }) {
       let urteil; try { urteil = await setMsgs((p) => [...(p || []), m]); } catch { urteil = false; }
       if (urteil === false) return toast(tt("Standort NICHT gespeichert — bitte erneut senden oder 112 anrufen"), "err");
       const ok = await maMeldungSenden(notificationsRepository, "notfall", { msgId: m.id, text: m.text });
+      if (wartetInSchlange("state:msgs")) return toast(tt(STANDORT_WARTET), "err");   // MA-TELEFON 23.12 : jamais « gesendet » quand personne ne l'a reçu
       ok ? toast(tt("Standort an die Einsatzleitung gesendet"))
         : toast(tt("Standort im Chat gespeichert — Benachrichtigung nicht gesendet"), "warn");
     } finally { frei(); }
@@ -97,7 +104,8 @@ async function praesenzSenden({ e, s, week, me, name, mutiereAnwesen, toast, sta
     r = await statusMelden({ ref: checkinRef(week, e, me && me.id), status: s,
       startIso: dd && (e.von || abZeit(e.uhrzeit)) ? schichtStartIso(dd, e.von || abZeit(e.uhrzeit)) : null, baustelle: e.baustelle || null });   // AUDIT2-1113 A2-ma-04 : « ab 09:00 » → 09:00 ; sans heure, rien n'est mesuré
   } catch (err) { r = { ok: false, fehler: err && err.message }; } if (erstServer && !(r && !r.ok && r.fehler === ERST_VOR_ORT)) schreibe();
-  if (r && !r.ok && r.fehler !== "Demo") toast(tt(r.fehler || "Status nicht gespeichert"), "warn"); }
+  // MA-1 (23.12) : « Vor Ort » est déjà à l'écran (le Sakra l'a posé), le serveur n'a pas le sien : dire le geste qui manque.
+  if (r && !r.ok && r.fehler !== "Demo") toast(tt(r.fehler === ERST_VOR_ORT && s === "feierabend" && anw && anw.st === "vorort" ? "„Vor Ort“ hat dein Team gemeldet. Tippe bitte einmal selbst auf „Vor Ort“, danach auf „Feierabend“." : r.fehler || "Status nicht gespeichert"), "warn"); }
 
 /** AUDIT A1 (30.11.2026) : la présence de CETTE personne sur sa case — sous zeitbefund:anwesen_folgt_person_1121, l'entrée qui nomme l'ancien occupant d'un poste réattribué est tue (même règle que le Zeitbefund, `anwesenGehoertZu`) ; l'écho local d'une Meldung Sakra (`von: "sakra"`, que la relecture du serveur remplace) reste lu. */ export function anwesenVon(anwesen, e) { const roh = anwesen && e ? anwesen[e.id] : undefined; if (roh && typeof roh === "object" && roh.von === "sakra") return roh; return anwesenGehoertZu(roh, e) ? roh : undefined; }   /** Sakra meldet sein Team (PR-04) — gleiche Schlüssel wie die Präsenz-Kontrolle. */
 export function sakraMelden({ e, k2, s, d, dd, week, name, anwesen, mutiereAnwesen, toast = null }) { /* AUDIT2-1113 A2-ma-10 : le refus de la Sakra-Meldung (Durchführung) se dit — state:anwesen le disait déjà (App) */ const nichtGespeichert = (err) => { if (err && err.message !== "Demo" && toast) toast(tt("Status nicht gespeichert"), "warn"); };
@@ -142,7 +150,7 @@ export async function fgKommen({ f, me, name, toast }) {
   catch (e) { toast && toast(tt(e.message), "err"); }
 }
 export async function fgAbsagen({ f, me, name, toast }) {
-  const a = await frage({ titel: tt("Nicht mitfahren?"), text: `${f.fg.baustelle || "—"} · ${f.fg.datum || ""}`,
+  const a = await frage({ titel: tt("Nicht mitfahren?"), text: `${f.fg.baustelle || "—"} · ${tagDeutsch(f.fg.datum)}`,
     details: tt("Die Fahrgemeinschaft geht danach auf „Problem“ — die Schicht selbst bleibt bestehen."),
     eingabe: { label: tt("Warum kannst du nicht mitfahren? (Pflicht — die Planung organisiert neu)"), pflicht: true, mehrzeilig: true }, okLabel: tt("Absagen") });
   if (!a || !a.ok || !String(a.text || "").trim()) return;
@@ -150,7 +158,7 @@ export async function fgAbsagen({ f, me, name, toast }) {
   catch (e) { toast && toast(tt(e.message), "err"); }
 }
 export async function fgProblem({ f, name, toast }) {
-  const a = await frage({ titel: tt("Problem melden"), gefahr: false, text: `${f.fg.baustelle || "—"} · ${f.fg.datum || ""}`,
+  const a = await frage({ titel: tt("Problem melden"), gefahr: false, text: `${f.fg.baustelle || "—"} · ${tagDeutsch(f.fg.datum)}`,
     eingabe: { label: tt("Was ist das Problem? (Verspätung, Treffpunkt, Fahrzeug …)"), pflicht: true, mehrzeilig: true }, okLabel: tt("Melden") });
   if (!a || !a.ok || !String(a.text || "").trim()) return;
   try { await fgProblemRepository.melden({ fgId: f.fg.id, typ: "sonstiges", text: `${name} (${f.fg.baustelle} ${textTag(f.fg.datum)}): ${a.text}` }, name); toast && toast("✓ " + tt("Gemeldet")); }

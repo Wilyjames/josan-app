@@ -4808,7 +4808,7 @@
    "ausloeser": "lecture",
    "profil": "jedes",
    "profil_text": "wie Auslöser",
-   "recht": "src/modules/zwillingRegler/verhalten/bandHandeln.js:160",
+   "recht": "src/modules/zwillingRegler/verhalten/bandHandeln.js:162",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -4865,7 +4865,7 @@
    "ausloeser": "lecture",
    "profil": "system",
    "profil_text": "system/Zwilling im Namen des Nutzers",
-   "recht": "src/modules/zwillingRegler/verhalten/bandHandeln.js:147",
+   "recht": "src/modules/zwillingRegler/verhalten/bandHandeln.js:149",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -4873,7 +4873,7 @@
    "notiz": "D5bis, Lot 8",
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingRegler/verhalten/bandHandeln.js:157"
+    "src/modules/zwillingRegler/verhalten/bandHandeln.js:159"
    ]
   },
   {
@@ -5280,7 +5280,7 @@
    "ausloeser": "lecture",
    "profil": "jedes",
    "profil_text": "Profil des Schirms",
-   "recht": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:46",
+   "recht": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:47",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -5288,7 +5288,7 @@
    "notiz": "D5bis, Lot 9",
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingRegler/verhalten/useBandHandeln.js:47"
+    "src/modules/zwillingRegler/verhalten/useBandHandeln.js:48"
    ]
   },
   {
@@ -9541,7 +9541,7 @@
    ],
    "weiter_beleg": [
     {
-     "schreibt": "src/modules/antraege/repository.js:752",
+     "schreibt": "src/modules/antraege/repository.js:754",
      "liest": "supabase/migrations/20261204200400_netz_schritt_ende.sql:234",
      "signal": "tauschUmsetzen (src/modules/autopilotPlanung/tauschAuto.js:54) → glocke:tausch_umgesetzt → B02 beendet schicht_tausch → F16 startet wochenplan_bestaetigung (src/lib/zwilling/drahtVorschlaege.js:208, :155)"
     }
@@ -9570,10 +9570,10 @@
    "ereignis": {
     "art": "signal",
     "text_de": "Ein Fakt der Warteschlange steht als beste Aktion in der Modul-Bande und hat eine Modul-Schreibung mit Rückweg.",
-    "beleg": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:52"
+    "beleg": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:53"
    },
    "erkennung": {
-    "heute": "useBandHandeln (useEffect beim Anzeigen der Bande) src/modules/zwillingRegler/verhalten/useBandHandeln.js:57",
+    "heute": "useBandHandeln (useEffect beim Anzeigen der Bande) src/modules/zwillingRegler/verhalten/useBandHandeln.js:58",
     "fehlt_de": "Ausführung ohne offenen Schirm (Server-Worker); heute handelt der Zwilling nur, wenn ein Mensch den Modul-Schirm öffnet."
    },
    "signal": {
@@ -9582,7 +9582,7 @@
    },
    "endSignal": {
     "name": "Verlauf band_handeln gehandelt",
-    "beleg": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:28"
+    "beleg": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:29"
    },
    "schritte": [
     {
@@ -9591,10 +9591,10 @@
      "ecran": "src/modules/zwillingRegler/etape5/ZwillingModulBand.jsx:null",
      "nr": 1,
      "titel_de": "Modul-Schreibung einmal ausführen, im Verlauf mit Rückgängig",
-     "beleg": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:47",
+     "beleg": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:48",
      "schreibt": "Modul-Schreibung der Handlung + Verlauf (logEreignis)",
      "auch": [],
-     "rechtZeile": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:47",
+     "rechtZeile": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:48",
      "stufen": {
       "1": "Regler ohne Wirkung: Nichts läuft selbst; Fakt nur angezeigt (Stufe < 3 → grund 'stufe').",
       "2": "Regler ohne Wirkung: Nichts läuft selbst; Aktion bleibt Knopf.",
@@ -9605,14 +9605,14 @@
      "ausfuehrung": {
       "1": null,
       "2": null,
-      "3": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:47",
-      "4": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:47",
+      "3": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:48",
+      "4": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:48",
       "5": null
      },
      "regler": {
       "wo": "Regler",
       "ebene": "ablauf",
-      "beleg": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:44"
+      "beleg": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:45"
      },
      "schutz": "band_verbotene_bereiche"
     }
@@ -9623,12 +9623,12 @@
    ],
    "weiter_beleg": [
     {
-     "schreibt": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:47",
+     "schreibt": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:48",
      "liest": "src/modules/zwillingRegler/verhalten/bandHandlungLn.js:94",
      "signal": "bandHandelnAusfuehren für Fakt regel ln_fehlt → Handlung lnAnfordern"
     },
     {
-     "schreibt": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:47",
+     "schreibt": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:48",
      "liest": "src/modules/zwillingRegler/verhalten/bandHandlungLn.js:23",
      "signal": "bandHandelnAusfuehren für Fakt regel ln_unterschrift_fehlt → Handlung unterschriftAnfordern"
     }
@@ -9644,7 +9644,7 @@
    ],
    "verkettung_stufe": {
     "art": "eigen",
-    "beleg": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:45"
+    "beleg": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:46"
    },
    "katalog_alt": []
   },
@@ -15472,7 +15472,7 @@
    },
    "endSignal": {
     "name": "zwilling_band_gehandelt (Verlauf)",
-    "beleg": "src/modules/zwillingRegler/verhalten/bandHandeln.js:157"
+    "beleg": "src/modules/zwillingRegler/verhalten/bandHandeln.js:159"
    },
    "schritte": [
     {
@@ -15496,9 +15496,9 @@
      "ausfuehrung": {
       "1": "src/modules/zwillingRegler/verhalten/bandHandeln.js:134",
       "2": null,
-      "3": "src/modules/zwillingRegler/verhalten/bandHandeln.js:154",
-      "4": "src/modules/zwillingRegler/verhalten/bandHandeln.js:154",
-      "5": "src/modules/zwillingRegler/verhalten/bandHandeln.js:154"
+      "3": "src/modules/zwillingRegler/verhalten/bandHandeln.js:156",
+      "4": "src/modules/zwillingRegler/verhalten/bandHandeln.js:156",
+      "5": "src/modules/zwillingRegler/verhalten/bandHandeln.js:156"
      },
      "regler": {
       "wo": "Regler",
@@ -15620,7 +15620,7 @@
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "supabase/functions/ln-mail/kern.js:257"
+      "beleg": "supabase/functions/ln-mail/kern.js:238"
      },
      "schutz": "ln_verpasst_nur_glocke"
     },
@@ -15651,7 +15651,7 @@
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "supabase/functions/ln-mail/kern.js:261"
+      "beleg": "supabase/functions/ln-mail/kern.js:242"
      },
      "schutz": null
     },
@@ -16053,7 +16053,7 @@
    },
    "endSignal": {
     "name": "zwilling_band_gehandelt (Verlauf)",
-    "beleg": "src/modules/zwillingRegler/verhalten/bandHandeln.js:157"
+    "beleg": "src/modules/zwillingRegler/verhalten/bandHandeln.js:159"
    },
    "schritte": [
     {
@@ -16077,9 +16077,9 @@
      "ausfuehrung": {
       "1": "src/modules/zwillingRegler/verhalten/bandHandeln.js:134",
       "2": null,
-      "3": "src/modules/zwillingRegler/verhalten/bandHandeln.js:154",
-      "4": "src/modules/zwillingRegler/verhalten/bandHandeln.js:154",
-      "5": "src/modules/zwillingRegler/verhalten/bandHandeln.js:154"
+      "3": "src/modules/zwillingRegler/verhalten/bandHandeln.js:156",
+      "4": "src/modules/zwillingRegler/verhalten/bandHandeln.js:156",
+      "5": "src/modules/zwillingRegler/verhalten/bandHandeln.js:156"
      },
      "regler": {
       "wo": "Regler",
@@ -22689,9 +22689,9 @@
    "ablauf": "D5.band.bandHandeln",
    "art": "signal",
    "text_de": "Ein Fakt der Warteschlange steht als beste Aktion in der Modul-Bande und hat eine Modul-Schreibung mit Rückweg.",
-   "beleg": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:52",
+   "beleg": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:53",
    "erkennung": {
-    "heute": "useBandHandeln (useEffect beim Anzeigen der Bande) src/modules/zwillingRegler/verhalten/useBandHandeln.js:57",
+    "heute": "useBandHandeln (useEffect beim Anzeigen der Bande) src/modules/zwillingRegler/verhalten/useBandHandeln.js:58",
     "fehlt_de": "Ausführung ohne offenen Schirm (Server-Worker); heute handelt der Zwilling nur, wenn ein Mensch den Modul-Schirm öffnet."
    },
    "signal": {
@@ -25119,7 +25119,7 @@
    "id": "row.lot09.bandStufe4",
    "art": "gelesen_ohne_wirkung",
    "regler": "Stufe 4 'Selbst in Grenzen' der Bande",
-   "beleg": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:45",
+   "beleg": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:46",
    "anschluss_de": "Band-Schwelle ist >= 3; Stufe 4 verhält sich wie 3. Grenze (z. B. Stunden, Betrag) für Stufe 4 einführen bzw. HAND_NOETIG_ALLEIN nutzen.",
    "lot": 9
   },
@@ -25127,7 +25127,7 @@
    "id": "row.lot09.bandStufe5",
    "art": "nie_gelesen",
    "regler": "Stufe 5 'Lernt selbst' der Bande",
-   "beleg": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:47",
+   "beleg": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:48",
    "anschluss_de": "Rückgängig-Quote und Verlauf als Lernsignal auswerten.",
    "lot": 9
   },
@@ -26172,7 +26172,7 @@
    "id": "band_verbotene_bereiche",
    "art": "garde_1",
    "deckel": 2,
-   "beleg": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:41",
+   "beleg": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:42",
    "text_de": "Band-Aktion läuft nie bei Lohn, Abwesenheit, Gesundheit, Unfall, Übung (Prüfung 'geschuetzt' vor jedem Netzaufruf).",
    "als_regler_de": "Bereichsregler mit Deckel 2 (Vorschlagen) für diese Bereiche, Standard wie heute.",
    "lot": 9
@@ -26181,7 +26181,7 @@
    "id": "band_uebung",
    "art": "garde_1",
    "deckel": 1,
-   "beleg": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:23",
+   "beleg": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:24",
    "text_de": "In Demo, Übung, Demo-Welt oder Harnisch läuft nichts selbst; im Zweifel blockiert.",
    "als_regler_de": "Globaler Regler 'Übungsmodus' mit Deckel 1 (Informieren).",
    "lot": 9
@@ -26226,7 +26226,7 @@
    "id": "ln_goldregel_freigabe",
    "art": "garde_freigabe",
    "deckel": 4,
-   "beleg": "supabase/functions/ln-mail/kern.js:125",
+   "beleg": "supabase/functions/ln-mail/kern.js:106",
    "text_de": "Nur freigegebene LN werden gesendet; ln_mail_freigabe_pruefen unmittelbar vor sendMail, sonst Abbruch.",
    "als_regler_de": "Fest als Grenze jeder Stufe belassen (nicht abschaltbar).",
    "lot": 10
@@ -26235,7 +26235,7 @@
    "id": "ln_verpasst_nur_glocke",
    "art": "garde_2",
    "deckel": 2,
-   "beleg": "supabase/functions/ln-mail/kern.js:257",
+   "beleg": "supabase/functions/ln-mail/kern.js:238",
    "text_de": "Termin länger als eine Periode verpasst: nichts geht selbst raus, nur Glocke « Versand nachholen? ».",
    "als_regler_de": "Regler « Verpasste Termine nachholen » Standard 2 (heute), 4 = selbst nachsenden.",
    "lot": 10

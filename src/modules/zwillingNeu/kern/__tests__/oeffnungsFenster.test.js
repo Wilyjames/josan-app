@@ -61,6 +61,10 @@ describe("nie etwas Altes", () => {
     const g = (q, h) => zerlegen(`${B}app_state?${q}`, { headers: h || H }); expect(g("select=version&key=eq.state:a")).toBe(null); expect(g(S4 + "eq.state:a&version=gt.3")).toBe(null); expect(g("select=key,value&key=like.state:*")).toBe(null);
     expect(g(S4 + "eq.state:a", { accept: "application/vnd.pgrst.object+json" })).toBe(null); expect(zerlegen(`${B}schichten?select=*`, {})).toBe(null); expect(zerlegen(`${B}rpc/kv_tabellen_lesen`, { method: "POST", body: '{"p_keys":["a"],"p_x":1}' })).toBe(null); expect(g(S4 + 'in.("a,1",b)').keys).toEqual(["a,1", "b"]);
   });
+  it("im Worker, der nie in den Speicher schreibt, zählt auch die Frage nach der Version nur einmal ; nach einer Sonnette wieder neu", async () => {
+    neu(); auf.zu(); const sb = { rest: { fetch: server } }; auf = schluesselFensterAuf(sb, { jetzt: () => uhr, schreibtNie: true }); const q = "select=version&key=eq.state:a";
+    const a = await app(sb.rest, q); expect(await app(sb.rest, q)).toEqual(a); expect(rufe.length).toBe(1); frischEreignis(null); await app(sb.rest, q); expect(rufe.length).toBe(2); uhr += FENSTER_MS + 1; await app(sb.rest, q); expect(rufe.length).toBe(3);
+  });
   it("die Version vor einer Schreibung wird jedes Mal gefragt", async () => { const r = neu(); await app(r, "select=version&key=eq.state:a"); await app(r, "select=version&key=eq.state:a"); expect(rufe.length).toBe(2); });
   it("« nur wenn sie nicht mehr Version N hat » : aus dem Bekannten ; unbekannt fragt es, und das leere Nein wird nicht zur Zeile", async () => {
     const r = neu(), f = (n) => app(r, `${S4}eq.state:a&version=neq.${n}`); await f(9); expect(rufe.length).toBe(1); await app(r, S4 + "in.(state:a,state:leer)"); expect(rufe.length).toBe(2);
@@ -72,7 +76,7 @@ describe("nie etwas Altes", () => {
   });
   it("die Leihgabe an den Worker : mit ihrer Uhrzeit, ohne Unfertiges ; dort gelten dieselben Regeln", async () => {
     const r = neu(); await app(r, S4 + "in.(state:a,state:leer)"); await rpc(r, "zwilling_fakten_lesen", {}); await rpc(r, "app_state_eigen_viele_lesen", { p_keys: ["state:b"] }); const l = auf.leihgabe(); expect(l.map((x) => x[1])).toEqual([0, 0, 0, 0]); auf.zu();
-    rufe.length = 0; const sb = { rest: { fetch: server } }; auf = schluesselFensterAuf(sb, { jetzt: () => uhr, vorrat: structuredClone(l), nurLesend: true }); const w = sb.rest;
+    rufe.length = 0; const sb = { rest: { fetch: server } }; auf = schluesselFensterAuf(sb, { jetzt: () => uhr, vorrat: structuredClone(l), schreibtNie: true }); const w = sb.rest;
     expect((await app(w, S4 + "in.(state:a)"))[0].value).toBe("A1"); expect(await app(w, S4 + "in.(state:leer)")).toEqual([]); expect(await rpc(w, "zwilling_fakten_lesen", {})).toEqual({ ok: true }); expect(await rpc(w, "app_state_eigen_lesen", { p_key: "state:b" })).toBe(null); expect(rufe).toEqual([]);
     const kopf = `${B}app_state?select=version,updated_at&key=eq.state:a&value=not.is.null`; expect(await (await w.fetch(kopf, { headers: H })).json()).toEqual([{ version: 1, updated_at: 1 }]); expect(zerlegen(kopf, {})).toBe(null); expect(rufe).toEqual([]);
     await rpc(w, "irgendwas_melden", {}); await app(w, S4 + "in.(state:a)"); expect(rufe.length).toBe(1); frischEreignis("state:a"); await app(w, S4 + "in.(state:a)"); expect(rufe.length).toBe(2); uhr = FENSTER_MS + 1; await rpc(w, "zwilling_fakten_lesen", {}); expect(rufe.length).toBe(3);

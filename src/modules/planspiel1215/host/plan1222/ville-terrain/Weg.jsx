@@ -2,7 +2,7 @@
 //  PLANSPIEL 1222 · ville-terrain (K8) — LE CHEMIN DESSINÉ : un morceau de la ville (même perspective, mêmes couleurs, de nuit). La route
 //  part de la personne et passe par ses lieux, dans l'ordre ; faite = verte, à venir = pointillée ; la personne se tient là où elle doit agir,
 //  devant une barrière quand quelque chose est ouvert. Pas de liste : le texte tient au lieu. Une phrase dit le chemin au lecteur d'écran.
-//  Sert à l'app Mitarbeiter et au Planspiel : aucune lecture, aucun geste à lui (`knopf` vient de l'hôte).
+//  Sert au Planspiel seulement : aucune lecture, aucun geste à lui (`knopf` vient de l'hôte). Chez le Mitarbeiter, le texte (ordre du Chef, 23.12.).
 // ============================================================
 import { STAND_WORT, wegText, zeilen } from "./wege.js";
 import { WEG_CSS, FARBE } from "./stil.js";

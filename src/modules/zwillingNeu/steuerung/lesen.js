@@ -8,6 +8,7 @@ import { DROLE_LABEL } from "../../../lib/roles.js";
 import { pupitreLesen } from "../../planspiel1215/lesen/pupitre.js";
 import { pupitreGen } from "../../planspiel1215/lesen/katalogD1Schalter1222.js";
 import { stoppAus, NETZ_MOTOR_SCHALTER } from "../../planspiel1215/host/pupitre/stopp.js";
+import { antrieb } from "./auskunft.js";
 import { tagVon, montagVon } from "./zeit.js";
 
 export const FUNKTION = "zwilling_schirm_steuerung_lesen", TEILE = Object.freeze(["stopp", "stufen", "pult"]), OHNE = Object.freeze(["PGRST202", "42883", "22023"]), GRENZE = 200;
@@ -30,7 +31,9 @@ export function ausServer(r, { karte = null, gen = null } = {}) {
   return { pult, darf: r.darf === true, stopp: stoppAus(r.stopp), stoppRoh: r.stopp || null, woche: obj(r.woche), heute: obj(r.heute), verlauf: Array.isArray(r.verlauf) ? r.verlauf : null, gelesenAm: r.gelesen_am || null, ...motoren(karte) };
 }
 /** Ce que d'autres clés disent : le moteur du Netz tourne-t-il à côté (un Stopp ne l'arrête pas) ; les Tankbelege partent-ils seuls. null = clés pas lues. */
-export const motoren = (karte) => ({ netzMotor: karte ? karte[NETZ_MOTOR_SCHALTER] === "an" : null, tankAllein: karte ? karte["autopilot:geld_1214"] === "an" : null });
+export const motoren = (karte) => ({ netzMotor: karte ? karte[NETZ_MOTOR_SCHALTER] === "an" : null, tankAllein: karte ? karte["autopilot:geld_1214"] === "an" : null, antrieb: antrieb(karte) });
+/** Quel métier porte quel Ablauf : la table de « Mein digitaler Zwilling », dans l'app (aucune lecture au serveur) ; pas chargée = null. */
+const zustaendigEcht = () => import("../mein/zustaendig.gen.json").then((m) => m.default, () => null);
 
 /** La liste d'aujourd'hui (200 au plus) → la semaine et le jour ; null si elle ne remonte pas jusqu'à lundi. */
 export function ausListe(liste, jetzt) {
@@ -47,12 +50,12 @@ export function ausListe(liste, jetzt) {
 }
 
 /** @returns {Promise<object|{ fehler: true, code: string }>} */
-export async function steuerungLesen({ rpc = rpcEcht, karte = readFromKarte, gen = pupitreGen, alt = altLesen, jetzt = () => new Date() } = {}) {
+export async function steuerungLesen({ rpc = rpcEcht, karte = readFromKarte, gen = pupitreGen, alt = altLesen, zustaendig = zustaendigEcht, jetzt = () => new Date() } = {}) {
   let k; try { k = karte(); } catch { k = null; }
-  const r = await rpc(FUNKTION, { p_teile: [...TEILE] });
-  if (obj(r) && r.form === 1 && r.teile) return { ...ausServer(flach(r), { karte: k, gen: gen() }), netzHaelt: true };   // la partie « pult » (20261223208000) vient après 20261223206000 : le moteur du Netz lit alors le Stopp
+  const [r, wer] = await Promise.all([rpc(FUNKTION, { p_teile: [...TEILE] }), zustaendig()]);
+  if (obj(r) && r.form === 1 && r.teile) return { ...ausServer(flach(r), { karte: k, gen: gen() }), zustaendig: wer, netzHaelt: true };   // la partie « pult » (20261223208000) vient après 20261223206000 : le moteur du Netz lit alors le Stopp
   if (!r || !OHNE.includes(r.code)) return { fehler: true, code: (r && r.code) || "" };
-  return alt({ rpc, karte: k, gen: gen(), jetzt: jetzt() });
+  return { ...(await alt({ rpc, karte: k, gen: gen(), jetzt: jetzt() })), zustaendig: wer };
 }
 
 /** Les portes d'aujourd'hui, en parallèle : les mêmes que le Steuerpult du Planspiel, plus le Verlauf des réglages. */

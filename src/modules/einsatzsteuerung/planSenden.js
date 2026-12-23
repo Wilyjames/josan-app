@@ -872,14 +872,14 @@ export async function planAnAlleSenden({ week, wi, hinweise, stammdaten, wochen,
   const maeAn = maeClientAn();   //  D5 (39) : le lot sous mae:client ; AUS = l'envoi du 38
   const abwesend = await abwesenheitsLeser({ antraege, freigaben, monday: week && week.monday, ...(maeAn ? { freigabenStand, freigabenLesen } : {}) });
   const abgelehnt = await abgelehntLeser({ week, statusMap }); const entfernt = await entferntGlockenLesen();   // CONF2-3 : AUS → null, rien n'est lu
-  const nachweis = await nachweisSperre({ week, eins: eins || planSendenEinsaetze(week), stammdaten, bestaetigen, toast, akteur: akteurDerSitzung });   // Z1 N3 (13.12, business:nachweis_abgelaufen_sperre_1213, AUS : rien lu, personne bloqué) : une Schicht après l'échéance d'un Nachweis ne part pas sans motif de la GF (nachweisSperre1213.js)
+  const nachweis = await nachweisSperre({ week, eins: eins || planSendenEinsaetze(week), abTag: heuteIso(), stammdaten, bestaetigen, toast, akteur: akteurDerSitzung });   // Z1 N3 (13.12, business:nachweis_abgelaufen_sperre_1213, AUS : rien lu, personne bloqué) : une Schicht après l'échéance d'un Nachweis ne part pas sans motif de la GF (nachweisSperre1213.js)
   const { eins: einsaetze, namenVon } = maeAn ? personenKanon(   //  Tour 3 (R2) : un message par personne (maId)
     (eins || planSendenEinsaetze(week)).filter((e) => !abwesend(zellSicht(e)) && !abgelehnt(e) && !nachweis.gesperrt(e)), stammdaten)
     : { eins: (eins || planSendenEinsaetze(week)).filter((e) => !abwesend(e) && !abgelehnt(e) && !nachweis.gesperrt(e)), namenVon: (n) => [n] };
   const names = nurNeue
     ? planSendenLage({ week, waState, stammdaten, eins: einsaetze, entfernt }).zuSenden
     : planEmpfaenger(einsaetze);
-  if (!names.length) { const roh = eins || planSendenEinsaetze(week); const stumm = nurNeue ? planSendenLage({ week, waState, stammdaten, eins: roh, entfernt }).zuSenden : planEmpfaenger(roh); if (!stumm.length && maeAn) toast(tt("Niemand angesprochen"), "warn"); else if (stumm.length) toast(`${tt("Kein Plan gesendet")}: ${stumm.join(", ")} — ${tt("Abwesenheit genehmigt oder Schicht abgelehnt")}`, "info"); return false; }   //  11.11 (audit F2) : le bouton comptait ces hommes et restait muet   //  D5 (39) · tour 4 (P3), sous mae:client : jamais un clic muet
+  if (!names.length) { const roh = eins || planSendenEinsaetze(week); const stumm = nurNeue ? planSendenLage({ week, waState, stammdaten, eins: roh, entfernt }).zuSenden : planEmpfaenger(roh); if (!stumm.length && maeAn) toast(tt("Niemand angesprochen"), "warn"); else if (stumm.length) toast(`${tt("Kein Plan gesendet")}: ${ohnePlanGrund(stumm, nachweis)}`, "info"); return false; }   //  11.11 (audit F2) : le bouton comptait ces hommes et restait muet   //  D5 (39) · tour 4 (P3), sous mae:client : jamais un clic muet
   if (!await bestaetigen({ titel: tt("Einsatzplan an alle Eingeplanten senden?"), gefahr: false,
     text: `${names.length} ${tt("eingeplante Mitarbeiter erhalten eine App-Mitteilung.")}`,
     details: names.join(", "), okLabel: tt("Senden") })) return false;
@@ -1104,3 +1104,10 @@ export function waMaIdEinzeln(week, eins, name, stammdaten, curKey, am) {
 }
 import { verlaufAkteur as akteurDerSitzung } from "../../lib/akteurKarte.js";   // M9 B6bis-2 (30.11) : l'acteur sans le journal (aucun import en retour)
 import { nachweisSperre } from "./nachweisSperre1213.js";   // Z1 N3 (13.12) : business:nachweis_abgelaufen_sperre_1213 — import en bas (aucune ligne décalée)
+
+/** R15 (23.12.2026) : pourquoi rien n'est parti, personne par personne. Un Nachweis échu se disait « Abwesenheit genehmigt oder Schicht abgelehnt ». */
+export function ohnePlanGrund(namen, nachweis) {
+  const zu = new Set(((nachweis && !nachweis.grund && nachweis.treffer) || []).map((t) => namensSchluessel(t.name)));
+  const mit = namen.filter((n) => zu.has(namensSchluessel(n))), ohne = namen.filter((n) => !zu.has(namensSchluessel(n)));
+  return [mit.length ? `${mit.join(", ")} — ${tt("Nachweis abgelaufen")}` : "", ohne.length ? `${ohne.join(", ")} — ${tt("Abwesenheit genehmigt oder Schicht abgelehnt")}` : ""].filter(Boolean).join(" · ");
+}
