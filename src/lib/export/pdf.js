@@ -376,6 +376,7 @@ export async function baueDokument(dok) {
         }
       }
     } else if (block.typ === "tabelle") {
+      if (y + (block.titel ? 24 : 0) + 64 > pageBottom && y > marginTopCont) { doc.addPage(); y = marginTopCont; }   // 23.12.2026 : un en-tête ne reste pas seul en bas, il lui faut la place d'une ligne
       if (block.titel) y = blockTitel(block.titel, y);
       const columnStyles = {};
       block.ausrichtung.forEach((a, i) => { columnStyles[i] = { halign: AUSR[a] || "left" }; });
@@ -386,6 +387,9 @@ export async function baueDokument(dok) {
         foot: block.summe ? [block.summe] : undefined,
         margin: { left: M, right: M, top: marginTopCont, bottom: FUSS_RES + 6 },
         tableWidth: contentW,
+        // 23.12.2026 : « Summe » au bas de CHAQUE page se lisait comme le total de la page ; elle ne vient qu'une fois, à la fin.
+        // Une ligne ne se coupe plus entre deux pages (plus haute qu'une page, elle continue, rien ne se perd).
+        showFoot: "lastPage", rowPageBreak: "avoid",
         styles: {
           font: "helvetica", fontSize: 8, cellPadding: { top: 4, right: 6, bottom: 4, left: 6 },
           textColor: rgb(FARBEN.ink), lineColor: rgb(FARBEN.line), lineWidth: 0.5, overflow: "linebreak",
