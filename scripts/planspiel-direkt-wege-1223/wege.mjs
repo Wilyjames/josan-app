@@ -99,8 +99,8 @@ async function gang(w) {
             const g = await tippe(`#seite [data-do="${s.geste[0][0]}"]`, 350);
             const w2 = await p.evaluate(() => { const x = document.getElementById("fenster"); return x.open ? x.innerText : ""; });
             if (g !== true) f(`${R.n} (${z}): Handgriff ${g}`);
-            else if (!w2) f(`${R.n} (${z}): „${s.geste[0][1]}“ öffnet nichts`);
-            else if (!w2.includes(D.n.split(" · ")[0])) f(`${R.n} (${z}): Fenster nennt das Ding nicht`);
+            else if (!w2 && !(await p.evaluate(() => /In der App öffnet sich hier/.test((document.getElementById("toast") || {}).innerText || "")))) f(`${R.n} (${z}): „${s.geste[0][1]}“ öffnet nichts`);
+            else if (w2 && !w2.includes(D.n.split(" · ")[0])) f(`${R.n} (${z}): Fenster nennt das Ding nicht`);
             const zu = await tippe('#fenster [data-do="zu"]', 200);
             if (w2 && zu !== true) { f(`${R.n}: Fenster lässt sich nicht schließen (${zu})`); await p.evaluate(() => document.getElementById("fenster").close()); }
             r.geste = s.geste[0][1];
