@@ -34,7 +34,7 @@ const OFFEN = new Set(['fehler', 'gesperrt', 'ausgelassen'])
 export const TEIL_WORT = Object.freeze({
   ablaeufe: 'Abläufe', ablaufKatalog: 'Katalog der Abläufe', autopilot: 'Autopilot', 'bau-dok': 'Dokumente', 'bau-zeitreise': 'frühere Wochen', dokumente: 'Dokumente', dran: 'Übergaben', einst_auswahl: 'Einstellungen der Häuser', einst_katalog: 'Einstellungen',
   einst_pult: 'Steuerpult der Abläufe', einst_wirkung: 'Wirkung der Einstellungen', entschieden: 'Entscheidungen der Personen', faden: 'Weg der Fälle', faelle_a: 'Fälle', faelle_b: 'Fälle', faelle_werkzeug: 'Fälle', faktdaten: 'Angaben zu den Fällen',
-  files: 'Aufgaben der Profile', funk: 'Funktionen der Profile', gesten: 'Handgriffe', kommt: 'was als Nächstes kommt', kommt_bau: 'was als Nächstes kommt', kosten: 'Kosten', kurz: 'Zuständigkeiten', lnGeld: 'Leistungsnachweise und Rechnungen', machbarkeit: 'Prüfung der Wege',
+  files: 'Aufgaben der Profile', funk: 'Funktionen der Profile', gesten: 'Handgriffe', glocke: 'Signale der Häuser', kommt: 'was als Nächstes kommt', kommt_bau: 'was als Nächstes kommt', kosten: 'Kosten', kurz: 'Zuständigkeiten', lnGeld: 'Leistungsnachweise und Rechnungen', machbarkeit: 'Prüfung der Wege',
   motoren: 'Motoren', motoren2: 'Motoren', motorenlesen: 'Motoren', motorstand: 'Motoren', motorwerte: 'Motoren', netzv: 'Verlauf des Zwillings', profilstand: 'Stand der Profile', pruefungen: 'Prüfungen', rechte: 'Rechte', ressourcen: 'Ressourcen',
   szenarien: 'Simulationen', szenarien_bau: 'Simulationen', szenen: 'Simulationen', vergangen: 'vergangene Wochen', wege: 'Wege zur Baustelle', wirtschaft: 'Kosten und Erlöse', woche: 'Woche', wochenkette: 'Stationen der Woche', wochenpruefung: 'Prüfung der Woche', zahlen: 'Zahlen der Stadt',
 })

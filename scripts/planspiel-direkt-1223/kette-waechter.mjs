@@ -5,7 +5,7 @@
 //  monde « geld » : chaque montant de la base est remplacé par un témoin (plus de 900 000, fin ,37) : tout grand nombre dans un résultat est un montant.
 //    Puis la vraie scène de l'hôte (host/buehne.js + host/antrieb.js) parle à une fausse page : chaque message qu'elle ENVOIE est fouillé. Un montant chez un profil
 //    sans le droit → sortie 1. Témoin positif : les mêmes blocs avant le filtre doivent en contenir (sinon l'épreuve ne prouverait rien → sortie 2) ; l'hôte n'envoie rien → sortie 3, et ce sont les blocs filtrés qui sont fouillés.
-//    Le droit est celui de direkt/ich.js (geld, tank) : avec `tank`, seuls « Vorschlag … € » et « Freigegeben: … € » d'une demande de plein sont permis.
+//    Le droit est celui de direkt/ich.js (geld, tank) : avec `tank`, seuls « Vorschlag … € » et « Freigegeben: … € » d'une demande de plein sont permis (et les mêmes montants, en nombres, dans zeit.tank.zeilen).
 //    K12 : pour un profil qui voit les montants, son paquet entier passe aussi par le filtre de chaque autre profil ; un montant y compte comme les autres.
 //    Limite : un montant converti (en milliers, en pour cent) n'est pas reconnu.
 //    PAKET=<dossier> : garde le paquet envoyé (d1, d2, d3 : données inventées), pour ouvrir la page avec.
@@ -40,7 +40,7 @@ for (const te of teile) for (const n of te.liefert) if (K.werte.has(n)) { const 
 let ende = 0;
 if (welt === "geld") { console.log("  Zeugen gesetzt:", zeugen);
   const [{ buehneNeu }, { antriebNeu }, { bloeckeVon, startFehlt }, { ichVon }, { kontextNeu }] = await Promise.all(["host/buehne.js", "host/antrieb.js", "host/protokoll.js", "direkt/ich.js", "direkt/kontext.js"].map((x) => B.lade("/src/modules/planspielFassung/" + x)));
-  const suche = (o, tank = false) => { const f = {}; gang(o, (w0, p) => { const w = tank && typeof w0 === "string" ? w0.replace(/(Vorschlag |Freigegeben: )[−-]?\d[\d.]*(,\d+)?\s?€/g, "$1") : w0, k = p.replace(/\/\d+(?=\/|$)/g, "/#"), ja = typeof w === "number" ? Math.abs(w) >= 9e5 && Math.abs(w) < 1e9 && !(Number.isInteger(w) && w > 295e5 && w < 306e5) : typeof w === "string" && /\d\s?(€|EUR\b|Euro\b)|(^|[^\d.])\d{1,3}(\.\d{3})+,\d\d(?!\d)|\d{6,}[.,]37/.test(w); if (ja) (f[k] ||= [0, w])[0]++; }); return f; };
+  const suche = (o, tank = false) => { const f = {}; gang(o, (w0, p) => { if (tank && typeof w0 === "number" && /\/zeit\/tank\/zeilen\//.test(p)) return; const w = tank && typeof w0 === "string" ? w0.replace(/(Vorschlag |Freigegeben: )[−-]?\d[\d.]*(,\d+)?\s?€/g, "$1") : w0, k = p.replace(/\/\d+(?=\/|$)/g, "/#"), ja = typeof w === "number" ? Math.abs(w) >= 9e5 && Math.abs(w) < 1e9 && !(Number.isInteger(w) && w > 295e5 && w < 306e5) : typeof w === "string" && /\d\s?(€|EUR\b|Euro\b)|(^|[^\d.])\d{1,3}(\.\d{3})+,\d\d(?!\d)|\d{6,}[.,]37/.test(w); if (ja) (f[k] ||= [0, w])[0]++; }); return f; };
   const ich = ichVon(profil), ursprung = "https://bank.staging.localhost", post = [], roh = []; let S = null, fertig, phase = null; const da = new Promise((r) => (fertig = r));
   const fenster = { PSBUEHNE: {}, postMessage: (d) => post.push(d) };
   S = buehneNeu({ antrieb: (o) => antriebNeu({ ...o, gib: (p) => { roh.push(bloeckeVon(p.werte)); const f = startFehlt(p.werte); if (f.length) console.log("  SEITE bekommt noch nichts, es fehlt:", f.join(", ")); o.gib(p); fertig(); }, teile: alleTeile, kontext: (alt) => kontextNeu({ sb: B.sb, profil, alt }) }), horcher: () => ({ zustand: () => null, stop() {} }), ursprung, ich, mensch: { name: "Bank", darf: false }, zeige: (b) => (phase = b) });

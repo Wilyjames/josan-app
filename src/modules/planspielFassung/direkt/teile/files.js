@@ -10,7 +10,9 @@ export const HINWEIS = 'Fälle, die auch die Lohnbuchhaltung betreffen und nicht
 
 export const teil = {
   name: 'files', braucht: [], liefert: ['FILES'],
-  tabellen: ['zwilling_fakten', 'zwilling_katalog', 'zwilling_vertretung', 'tagesbericht_fenster', 'app_config'],
+  // `state:antraege` : le serveur la lit (une absence au bureau change la Vertretung), l'app non : aucune copie de l'appareil n'est en jeu
+  tabellen: ['app_state#state:antraege', 'zwilling_fakten', 'zwilling_katalog', 'zwilling_vertretung', 'tagesbericht_fenster', 'app_config'],
+  kopieSelbst: ['state:antraege'],
   async rechne(K) {
     const [LA, ZU, AN, D, EN, RL, RS, SK, ST, Q2] = await Promise.all([import('../../../zwillingZustand/laden.js'), import('../../../zwillingZustand/zustand.js'), import('../../../planspiel1215/host/plan1222/stunde/anschluss.js'),
       import('../../../planspiel1215/host/plan1222/profile/daten.js'), import('../../../../lib/entscheidungen.js'), import('../../../../lib/roles.js'), import('../../../../lib/rechteSpeicher.js'), import('../../../../lib/schalterKarte.js'), import('../../../zwillingRegler/stand.js'), import('../../../planspiel1215/host/plan1222/profile/quellen1222.js')])

@@ -67,6 +67,7 @@ describe("planspielFassung · direkt · innenLauf", () => {
     expect(await mitMeldungen({ profil: "chefin" }, q, { modul: async () => { throw new Error("chunk"); } })).toBe(q); expect(await mitMeldungen({ profil: "chefin" }, da, glocke())).toBe(da); expect(await mitMeldungen({ profil: "chefin" }, null, glocke())).toBe(null);
   });
   it("wer die Meldungen liest, wird von ihnen geweckt", async () => {
-    for (const n of ["bau", "bs_alt", "einzel"]) expect((await import(`../teile/${n}.js`)).teil.tabellen, n).toContain("notifications");
+    for (const n of ["glocke", "bs_alt", "einzel"]) expect((await import(`../teile/${n}.js`)).teil.tabellen, n).toContain("notifications");
+    for (const t of ["notifications", "app_state#state:notifv2"]) expect(teil.tabellen).not.toContain(t);   // eine Meldung rechnet nur ihre Zähler neu (glocke)
   });
 });

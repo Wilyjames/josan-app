@@ -4,7 +4,7 @@ import { abdruck, wege } from '../wege.js'
 import { RESSOURCEN_TABELLEN } from '../ressourcen.js'
 export const SCHLUESSEL = Object.freeze([...RESSOURCEN_TABELLEN.map((t) => t.replace(/^app_state#/, '')), 'app:stammdaten', 'plan:*'])
 export const teil = {
-  name: 'wege', braucht: ['RESS'], liefert: ['WEGE'], tabellen: [],
+  name: 'wege', eilig: true, braucht: ['RESS'], liefert: ['WEGE'], tabellen: [],
   async rechne(K) {
     const { leseFehlerFuer } = await import('../../../../lib/leseFehler.js'), davor = K.werte.get('WEGE') || (K.letzte && (K.letzte.get('WEGE') || {}).wert) || null
     const jetzt = abdruck(K.RESS, { heute: K.heute, montag: K.montag }), fehlt = !jetzt.schichten || Object.values(jetzt.dinge).some((d) => !d) || !!leseFehlerFuer(SCHLUESSEL), um = new Date(K.jetzt).toISOString()
