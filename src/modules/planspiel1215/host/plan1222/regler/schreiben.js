@@ -22,13 +22,25 @@ import { pultPorten } from "../../../../zwillingRegler/vernetzung/pultPorten.js"
 import { globalSetzen, leererEntwurf } from "../../../../tagesbericht/netzSteuerung.js";
 import { werteVon } from "../../../../../lib/zwilling/reglerSimulation.js";
 import { PULT_FEHLER } from "../../pupitre/regeln.js";
+import { schalterAn } from "../../../../../data/backendFlag.js";
+
+/** C2-EINSTELLEN (23.12.2026) : « Rückgängig » d'une Stufe héritée la libère (20261223150800) au lieu de la réécrire comme Stufe propre. */
+export const STUFE_LOESEN = "fix:stufe_loesen_1223";
+const loesenAn = () => { try { return schalterAn(STUFE_LOESEN) === true; } catch { return false; } };
+async function stufeLoesen({ ziel, grund, kette = null }) {
+  const { supabase } = await import("../../../../../supabase.js");
+  const { data, error } = await supabase.rpc("zwilling_stufe_loesen", { p_ziel: ziel, p_grund: grund, p_kette: kette });
+  if (error) return { fehler: true, code: String(error.code || "") };
+  if (ziel.startsWith("ablauf:")) await pultPorten().fertig();
+  return data || { fehler: true, code: "" };
+}
 
 /** Les portes réelles ; les bancs en remplacent autant qu'ils veulent (`porten`). */
 export const PORTEN = Object.freeze({
   leser: REGLER_LESER, soll: null, selbst: null, regler: null, vertretungSetzen: null, netz: undefined,
   profilSetzen: async (a) => { const r = await sollZielePorten().profilSetzen(a); profilSollNeu(); return r; },
   bedingungSetzen: (a) => sollZielePorten().bedingungSetzen(a),
-  traegerSetzen, zeileSetzen,
+  traegerSetzen, zeileSetzen, stufeLoesen,
   schwelleSetzen: (a) => stufe5Porten().setzen(a),
   schwelleAus: (a) => reglerPorten().autonomieSetzen(a),
   ablauf: async (a) => { const P = pultPorten(), r = await P.ablauf(a); await P.fertig(); return r; },
@@ -140,7 +152,7 @@ export async function reglerUebernehmen(regler, wert, { quellen = {}, profil = n
   const neu = await nachlesen(regler, o), nr = reglerNach(reglerKatalog({ quellen: neu, profil }), regler.id);
   const vorher = regler.art === "frist" ? f.r.frist.zeile : ["soll", "profilziel"].includes(regler.art) && f.r.heute.herkunft.key !== "leitung" ? null : regler.art === "ablauf" && Number.isInteger(t.a.vorher) ? t.a.vorher : f.r.heute.wert;
   const beleg = { id: regler.id, art: regler.art, name: regler.name, vorher, nachher: w, vorherText: f.r.heute.text, nachherText: nr && !nr.heute.nichtGelesen ? nr.heute.text : null, am: jetzt().toISOString(), grund: g,
-    ...(regler.art === "schwelle" ? { stufeVorher: f.r.stufeVorher } : {}), moeglich: !(regler.id === "soll.gesamt" && vorher === null) };
+    ...(regler.art === "schwelle" ? { stufeVorher: f.r.stufeVorher } : {}), ...(["ablauf", "autonomie"].includes(regler.art) && f.r.heute.herkunft && f.r.heute.herkunft.key !== "leitung" ? { geerbt: true, ...(f.r.ausKette != null ? { ausKette: f.r.ausKette } : {}) } : {}), moeglich: !(regler.id === "soll.gesamt" && vorher === null) };
   return { ok: true, text: TEXT.gespeichert, beleg, quellen: neu };
 }
 
@@ -153,6 +165,11 @@ export async function reglerZurueck(beleg, { quellen = {}, profil = null, rechte
   if (!f.r.darf.ja) return nein(f.r.darf.warum, "42501");
   if (!gleich(f.r.heute.wert, beleg.nachher)) return { ...nein(TEXT.geaendert, "PT409"), quellen: f.q };
   const o = { profil, rechte: f.rechte, quellen: f.q, P, heute, stufeVorher: beleg.stufeVorher, grund: `Rückgängig: ${beleg.grund || beleg.name}`.slice(0, 300) };
+  if (beleg.geerbt && loesenAn()) {
+    let a; try { a = await P.stufeLoesen({ ziel: `${beleg.art === "ablauf" ? "ablauf" : "zeile"}:${teil(beleg.id, 1)}`, grund: o.grund, kette: beleg.ausKette ?? null }); } catch { a = { fehler: true }; }
+    if (!a || a.fehler) return nein(neinText(beleg.art, a), String((a && a.code) || ""));
+    return { ok: true, text: TEXT.zurueck, quellen: await nachlesen(beleg, o) };
+  }
   const t = await tun(beleg.art, f.r, beleg.vorher, o); if (t.nein) return t.nein;
   return { ok: true, text: TEXT.zurueck, quellen: await nachlesen(beleg, o) };
 }

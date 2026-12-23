@@ -21,7 +21,7 @@
 //  dit), un fait de procédure que l'hôte n'a pas lu reste « nicht geprüft ».
 // ============================================================
 import { ansichtenVon } from "../roles.js";
-import { dayDate, isoDay, berlinTag, kwGibtEs } from "../dates.js";   // T-07 : la KW existe-t-elle dans cette année — une règle, un fabricant
+import { dayDate, isoDay, berlinTag, kwGibtEs, jahrOhneAngabe } from "../dates.js";   // T-07 : la KW existe-t-elle dans cette année — une règle, un fabricant
 import { nkSichtbarFuer } from "../audit/nichtkonformitaeten.js";
 import { lnWarteschlange } from "../../modules/ln/dossier.js";
 import { wasFehlt } from "../../modules/zeitbefund/logic.js";
@@ -84,10 +84,17 @@ const MONATE = Object.freeze([
 ]);
 const MONAT_NAME = Object.freeze(MONATE.map((m) => m[0].charAt(0).toUpperCase() + m[0].slice(1)));
 
-const jahrVon = (welt) => {
+const jetztVon = (welt) => {
   const j = welt && welt.jetzt ? new Date(welt.jetzt) : new Date();
-  return Number.isNaN(j.getTime()) ? new Date().getFullYear() : j.getFullYear();
+  return Number.isNaN(j.getTime()) ? new Date() : j;
 };
+//  C2-JAHRESWECHSEL (23.12.2026) : sans Jahreszahl, c'est l'année la PLUS PROCHE de « jetzt ». Le 04.01.2027,
+//  « Dezember » est décembre 2026 (pas décembre 2027, vide) ; « KW 53 » est la KW 53/2026, et le 28.12.2026
+//  « KW 1 » est la KW 1/2027. À égale distance, l'année en cours.
+const montagDerKw = (nr, jahr) => { const v = new Date(jahr, 0, 4, 12); v.setDate(v.getDate() - ((v.getDay() + 6) % 7) + (nr - 1) * 7); return v; };
+const jahrDerKwOhneAngabe = (nr, jetzt) => { const j = jetzt.getFullYear();
+  return [j, j - 1, j + 1].filter((x) => kwGibtEs(nr, x)).map((x) => ({ x, d: Math.abs(montagDerKw(nr, x) - jetzt) }))
+    .reduce((a, b) => (a && a.d <= b.d ? a : b), null)?.x ?? null; };
 const zwei = (n) => String(n).padStart(2, "0");
 
 /** Un morceau de phrase → un côté de comparaison, ou `null`.
@@ -96,9 +103,10 @@ function seiteAus(roh, welt) {
   const n = norm(roh);
   if (!n) return null;
   const jm = /\b(20\d\d)\b/.exec(n);
-  const jahr = jm ? Number(jm[1]) : jahrVon(welt);
+  const genannt = jm ? Number(jm[1]) : null;
   for (let i = 0; i < MONATE.length; i++) {
     if (MONATE[i].some((w) => new RegExp(`\\b${w}\\b`).test(n))) {
+      const jahr = genannt ?? jahrOhneAngabe(15, i + 1, jetztVon(welt));
       const letzter = new Date(jahr, i + 1, 0).getDate();
       return { art: "monat", titel: `${MONAT_NAME[i]} ${jahr}`, von: `${jahr}-${zwei(i + 1)}-01`, bis: `${jahr}-${zwei(i + 1)}-${zwei(letzter)}` };
     }
@@ -106,6 +114,7 @@ function seiteAus(roh, welt) {
   const kw = /\b(?:kw|woche|semaine|week|sem)\s*\.?\s*(\d{1,2})\b/.exec(n);
   if (kw) {
     const nr = Number(kw[1]);
+    const jahr = genannt ?? jahrDerKwOhneAngabe(nr, jetztVon(welt));
     //  T-07 (audit transverse 11.11) — UNE KW QUE L'ANNÉE NE PORTE PAS N'EST
     //  PAS UNE KW. Seul l'intervalle 1..53 était contrôlé ; or 2025 n'a que 52
     //  semaines ISO, et « KW 53 2025 » glissait au lundi 29.12.2025, qui est la
@@ -114,8 +123,7 @@ function seiteAus(roh, welt) {
     //  `faktenraum` posait déjà la question (S034-5) ; cette porte-ci, non.
     //  Sans semaine qui existe, la page n'est pas trouvée : on ne compare pas.
     if (!kwGibtEs(nr, jahr)) return null;
-    const jan4 = new Date(jahr, 0, 4, 12);
-    const mo = new Date(jan4); mo.setDate(jan4.getDate() - ((jan4.getDay() + 6) % 7) + (nr - 1) * 7);
+    const mo = montagDerKw(nr, jahr);
     const so = new Date(mo); so.setDate(mo.getDate() + 6);
     return { art: "kw", titel: `KW ${nr}/${jahr}`, von: isoDay(mo), bis: isoDay(so) };
   }

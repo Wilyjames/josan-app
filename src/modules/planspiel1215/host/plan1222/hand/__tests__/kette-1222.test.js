@@ -20,12 +20,12 @@ const schritt = (x, code) => los(x, "kette.schritt", { ketteId: "k1", schritt: c
 describe("Kette: Ja geben", () => {
   it("ein Ja für genau diesen Schritt, dann wird er gemacht ; zurück zieht er ihn zurück", async () => {
     const x = welt(), { s, erg } = await schritt(x, "bestaetigung_anfordern");
-    expect(s).toMatchObject({ satz: "Kette « Aufnahme », Musterbaustelle: der Schritt « Schritt bestaetigung_anfordern » wird jetzt gemacht.", betroffen: ["Berta Muster"], zurueck: { moeglich: true } });
+    expect(s).toMatchObject({ satz: "Kette „Aufnahme“, Musterbaustelle: der Schritt „Schritt bestaetigung_anfordern“ wird jetzt gemacht.", betroffen: ["Berta Muster"], zurueck: { moeglich: true } });
     expect(erg.stand).toBe("ganz"); expect(x.namen()).toEqual(["freigeben", "schrittAusfuehren"]); expect(x.ruf[0][1].schritte).toEqual(["bestaetigung_anfordern"]);
     await handZurueck(erg, { porten: x.p }); expect(x.ruf.at(-1)).toMatchObject(["schrittZurueckziehen", { schritt: "bestaetigung_anfordern", grund: "Im Leitwerk zurückgenommen" }]);
   });
   it("eine zugewiesene Aufgabe nennt das Profil ; was verschickt ist, bleibt verschickt", async () => {
-    expect((await schritt(welt(), "unterkunft")).s).toMatchObject({ satz: "Kette « Aufnahme », Musterbaustelle: unterkunft bekommt die Aufgabe « Schritt unterkunft ».", betroffen: ["unterkunft"], zurueck: { satz: "Rückgängig möglich: die Aufgabe wird gelöscht." } });
+    expect((await schritt(welt(), "unterkunft")).s).toMatchObject({ satz: "Kette „Aufnahme“, Musterbaustelle: unterkunft bekommt die Aufgabe „Schritt unterkunft“.", betroffen: ["unterkunft"], zurueck: { satz: "Rückgängig möglich: die Aufgabe wird gelöscht." } });
     expect((await schritt(welt(), "bescheid")).s.zurueck.moeglich).toBe(false);
   });
   it("fehlgeschlagen → noch einmal, ohne zweites Ja ; wer Ketten nicht steuert, darf es nicht", async () => {
@@ -45,7 +45,7 @@ describe("Kette: Ja geben", () => {
 describe("Kette abbrechen", () => {
   it("mit Grund, nicht rückgängig ; ohne Recht oder noch nicht begonnen : nein", async () => {
     const w = { ketteId: "k1", grund: "Probe" }, x = welt(), { s, erg } = await los(x, "kette.abbrechen", w);
-    expect(s).toMatchObject({ satz: "Die Kette « Aufnahme », Musterbaustelle, wird abgebrochen. Es passiert nichts weiter.", zurueck: { moeglich: false } }); expect(erg.stand).toBe("ganz"); expect(x.ruf).toMatchObject([["abbrechen", { ketteId: "k1", grund: "Probe" }]]);
+    expect(s).toMatchObject({ satz: "Die Kette „Aufnahme“, Musterbaustelle, wird abgebrochen. Es passiert nichts weiter.", zurueck: { moeglich: false } }); expect(erg.stand).toBe("ganz"); expect(x.ruf).toMatchObject([["abbrechen", { ketteId: "k1", grund: "Probe" }]]);
     expect((await los(welt({ steuern: false }), "kette.abbrechen", w)).s.stand).toBe("ohne_recht"); expect((await los(welt({ begonnen: false }), "kette.abbrechen", w)).s.stand).toBe("gesperrt"); expect((await los(welt(), "kette.abbrechen", { ketteId: "k1" })).s.stand).toBe("angabe_fehlt");
   });
   it("die Fiche: der aktuelle Schritt, abbrechen erst nach dem Beginn, Lohn nie", () => {

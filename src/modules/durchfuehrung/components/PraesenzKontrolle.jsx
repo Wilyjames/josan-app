@@ -450,7 +450,7 @@ export default function PraesenzKontrolle({ week, drole, ist = {}, anwesen = {},
       // dernière colonne disparaît au lieu de laisser une case vide sous un
       // en-tête qui promet une action.
       const zukunft = !!dd && isoDay(dd) > heuteIso(); const gesteSpalte = darf && !zu && !!setAnwesen;   // P052-2 : « bestätigen » et « abschließen » ne s’offrent pas sur une Schicht à venir (zukunft, plus bas)
-      return (<div key={`${g.bi}|${g.tag}`} data-praesenz={`${g.bi}|${g.tag}`} className="pkx-card">
+      return (<div key={`${g.bi}|${g.tag}`} data-such-key={`pk:${g.bi}|${g.tag}`} data-praesenz={`${g.bi}|${g.tag}`} className="pkx-card">
         <div className="pkx-h">
           <b>{g.baustelle || "—"}</b>
           <span className="pkx-tag">{tt(DAYS_S[g.tag])} {dd ? dateLabel(dd) : ""}</span>

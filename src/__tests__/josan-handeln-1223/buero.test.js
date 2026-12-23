@@ -118,8 +118,8 @@ describe("Aufgaben, Abteilung, Fahrzeug", () => {
   });
   it("demander à une autre Abteilung : le relais entier du serveur, et son retour", async () => {
     const b = await karte("Frag die Lohnbuchhaltung: sind alle Zeiten der KW 51 da?", { kontext: EL }); expect(b.entwurf.zeilen).toEqual([["An", "Lohnbuchhaltung"], ["Frage", "Sind alle Zeiten der KW 51 da?"]]);
-    const lauf = await ja(b, EL); expect(lauf.ok).toBe(true); expect(rpcs[0]).toEqual(["josan_relais_stellen", expect.objectContaining({ p_an_profil: "lohn", p_frage: "Sind alle Zeiten der KW 51 da?", p_von_label: "Eva Einsatz" })]);
-    anfAntwort = () => ({ zurueckgezogen: 1 }); expect((await zurueck(lauf)).ok).toBe(true); expect(rpcs.at(-1)).toEqual(["josan_relais_zurueckziehen", { p_id: rpcs[0][1].p_id }]);
+    const lauf = await ja(b, EL); expect(lauf.ok).toBe(true); const gestellt = rpcs.find(([n]) => n === "josan_relais_stellen"); expect(gestellt).toEqual(["josan_relais_stellen", expect.objectContaining({ p_an_profil: "lohn", p_frage: "Sind alle Zeiten der KW 51 da?", p_von_label: "Eva Einsatz" })]);
+    anfAntwort = () => ({ zurueckgezogen: 1 }); expect((await zurueck(lauf)).ok).toBe(true); expect(rpcs.at(-1)).toEqual(["josan_relais_zurueckziehen", { p_id: gestellt[1].p_id }]);
     anfAntwort = () => { const e = new Error("x"); e.code = "P0002"; throw e; }; const n = await ja(b, EL); expect(n.ok).toBe(false); expect(n.bericht[0].refus.text).toContain("niemand ein aktives Konto");
     expect(abteilungIm("die Verwaltung und den Fuhrpark")).toBeNull(); expect(grund(await karte("Frag die Verwaltung, ob alles da ist", { kontext: { drole: "verwaltung", person: { name: "V" } } }))).toContain("dein eigenes Profil");
   });

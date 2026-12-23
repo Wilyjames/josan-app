@@ -4,6 +4,9 @@
 //  que le profil ne voit pas ne rend aucun libellé. Les différences depuis la simulation viennent de anschluss/seitSimulation.js.
 //  Rien n'est écrit ; l'adresse perd le paramètre une fois le cas ouvert.
 // ============================================================
+import { stadtFallVergessen } from "./fallZiel.js";
+import { modiNetzAn } from "./tor.js";
+
 const MODULE = () => Promise.all([import("../../../../v2/ansicht/warum/adresse.js"), import("../../../../v2/ansicht/warum/modell.js"), import("../../../../v2/anschluss/lageTor.js"), import("../../../../v2/anschluss/sicht.js"), import("../../../../v2/anschluss/appStand.js")]);
 export const NICHT_SICHTBAR = "Diesen Fall gibt es im Plan nicht mehr, oder er ist für dich nicht sichtbar.";
 const gleich = (v, d) => v.baustelle === d.baustelle && !!v.segment && v.segment.von === d.beginn;
@@ -24,13 +27,13 @@ export async function fallOeffnen(suche, dienste, heute, { module = MODULE } = {
   if (!l) return { auswahl: null, hinweis: { text: NICHT_SICHTBAR, zeilen: [] } };
   if (!stand) return null;
   const r = fallFinden(W.fallOeffnen(l, (L.v2LageFuerLeser(stand, { heute, leser: S.aktuellerLeser() }) || {}).verdikte || []), dienste);
-  A.fallAdresseVergessen(); return r;
+  stadtFallVergessen(); return { ...r, link: fallIn(suche) };
 }
 /** L'adresse d'un service (`?ort=` : la seule forme que la coque ouvre à froid, lib/navigation/adresse.js) de la ville, ou "" (aucun cas V2 visible pour lui). */
 export async function fallAdresse(d, heute, { module = MODULE, ort = window.location } = {}) {
   const [A, W, L, S, P] = await module(), stand = P.appStand(); if (!stand) return "";
   const v = ((L.v2LageFuerLeser(stand, { heute, leser: S.aktuellerLeser() }) || {}).verdikte || []).find((x) => gleich(x, d)), l = v ? W.fallLink(v) : "";
-  return l ? `${ort.origin}/?ort=${encodeURIComponent("/mein_zwilling")}&${A.FALL_PARAM}=${encodeURIComponent(l)}` : "";
+  return l ? `${ort.origin}/?ort=${encodeURIComponent("/mein_zwilling")}&${A.FALL_PARAM}=${encodeURIComponent(l)}${modiNetzAn() ? "&stadt=1" : ""}` : "";
 }
 
 const SIM = () => Promise.all([import("../../../../v2/anschluss/seitSimulation.js"), import("../../../../v2/anschluss/sicht.js"), import("../../../../v2/anschluss/appStand.js")]);

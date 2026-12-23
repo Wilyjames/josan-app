@@ -332,7 +332,7 @@
     [
      1,
      289,
-     "Cockpit des Abläufe, pur (clé netz:cockpit_1202) : textes (« Das Netz kümmert sich automatisch », « Lohn entscheidest immer du » l.45), trois niveaux affichés auto/fragt/lohn (STUFEN l.70), KNOPF_TEXT pause/weiter (l.99 : pause = toutes les Stufen « fragt vorher »), FRAGE (pause_grund l.112, weiter_an l.120). erfolgText (l.157) rend ce que le serveur a fait (ausgefuehrt, kein_empfaenger, hinfaellig, wartet) ; vorschlagKarte (l.196) et motorKarte (l.213 : erinnern/weitergeben/starten/schliessen, paie → stufe lohn l.226, Ja bloqué en testmodus) ; laufKarte, problemKarten (l.247 : étape « wartet », deadline dépassée, fermeture refusée) ; automatikZahl/automatikErledigt (netz_automatik_heute) ; AUTOPILOT_TEXT (l.289 : Lohn, Projekte, non classés et Einsprüche attendent ; einspruchFuss « nach h Std. selbst »). Lecture seule. · Lignes réancrées le 23.12 (diff depuis 367ea6fcb8e) ; le contenu du changement n'est pas relu ici."
+     "Cockpit des Abläufe, pur (clé netz:cockpit_1202) : textes (« Das Netz kümmert sich automatisch », « Lohn entscheidest immer du » l.45), trois niveaux affichés auto/fragt/lohn (STUFEN l.70), KNOPF_TEXT pause/weiter (l.99 : pause = toutes les Stufen « fragt vorher »), FRAGE (pause_grund l.112, weiter_an l.120). erfolgText (l.157) rend ce que le serveur a fait (ausgefuehrt, kein_empfaenger, hinfaellig, wartet) ; vorschlagKarte (l.196) et motorKarte (l.213 : erinnern/weitergeben/starten/schliessen, paie → stufe lohn l.226, Ja bloqué en testmodus) ; laufKarte, problemKarten (l.247 : étape « wartet », deadline dépassée, fermeture refusée) ; automatikZahl/automatikErledigt (netz_automatik_heute) ; AUTOPILOT_TEXT (l.289 : Lohn, Projekte, non classés et Einsprüche attendent ; einspruchFuss « nach h Std. selbst »). Lecture seule. · Lignes réancrées le 23.12 (diff depuis 367ea6fcb8e) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ],
     [
      290,
@@ -437,12 +437,12 @@
    ]
   },
   "src/modules/tagesbericht/pauseFragt.js": {
-   "lignes": 102,
+   "lignes": 103,
    "tranches": [
     [
      1,
-     102,
-     "T11 « vraie pause » (clé netz:pause_fragt_1204 + tagesbericht:netz) : ⏸ = netz_pause_fragt_setzen (plafond des niveaux à 1, le Netz RESTE en réel et propose), ▶ = netz_pause_fragt_fortsetzen (plafond d'avant, jamais plus) (l.3-7). pauseSicht (l.62 : pausiert/pausierbar/testbetrieb/fragt_schon), pauseAntwort (l.71). Dépôt : status (l.99 lecture), setzen (l.100), fortsetzen (l.101) ; serveur garde 42501/55000. Aucune cloche."
+     103,
+     "T11 « vraie pause » (clé netz:pause_fragt_1204 + tagesbericht:netz) : ⏸ = netz_pause_fragt_setzen (plafond des niveaux à 1, le Netz RESTE en réel et propose), ▶ = netz_pause_fragt_fortsetzen (plafond d'avant, jamais plus) (l.3-7). pauseSicht (l.62 : pausiert/pausierbar/testbetrieb/fragt_schon), pauseAntwort (l.71). Dépôt : status (l.99 lecture), setzen (l.100), fortsetzen (l.101) ; serveur garde 42501/55000. Aucune cloche. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -2440,9 +2440,9 @@
   {
    "id": "tagesbericht.netzPauseFragtSetzen",
    "titre_de": "Automatik pausieren – das Netz fragt vorher (Plafond 1, Echtbetrieb bleibt)",
-   "fichier_ligne": "src/modules/tagesbericht/pauseFragt.js:100",
+   "fichier_ligne": "src/modules/tagesbericht/pauseFragt.js:101",
    "appels": [
-    "src/modules/tagesbericht/pauseFragt.js:100"
+    "src/modules/tagesbericht/pauseFragt.js:101"
    ],
    "autres_lieux": [
     "src/modules/tagesbericht/components/NetzPauseFragtKarte.jsx:66"
@@ -2467,7 +2467,7 @@
    "signaux": [
     {
      "type": "meldung_karte",
-     "ou": "src/modules/tagesbericht/pauseFragt.js:77",
+     "ou": "src/modules/tagesbericht/pauseFragt.js:78",
      "quoi": "« Pausiert. Das Netz fragt dich jetzt vor jedem Schritt. »",
      "devrait": false
     }
@@ -2479,7 +2479,7 @@
     "erkannt": null,
     "brancher": "règle de sécurité : trop d'Einsprüche ou d'actions kein_empfaenger sur 24 h (netz_automatik_heute / netz_leitung_lesen) → pause proposée"
    },
-   "signal_aus": "état pausiert lu par netz_pause_fragt_status (src/modules/tagesbericht/pauseFragt.js:99) ; aucune cloche",
+   "signal_aus": "état pausiert lu par netz_pause_fragt_status (src/modules/tagesbericht/pauseFragt.js:100) ; aucune cloche",
    "auto": {
     "klasse": "automatisierbar",
     "regel": {
@@ -2522,9 +2522,9 @@
   {
    "id": "tagesbericht.netzPauseFragtFortsetzen",
    "titre_de": "Automatik nach der Pause fortsetzen (Plafond von vorher)",
-   "fichier_ligne": "src/modules/tagesbericht/pauseFragt.js:101",
+   "fichier_ligne": "src/modules/tagesbericht/pauseFragt.js:102",
    "appels": [
-    "src/modules/tagesbericht/pauseFragt.js:101"
+    "src/modules/tagesbericht/pauseFragt.js:102"
    ],
    "autres_lieux": [
     "src/modules/tagesbericht/components/NetzPauseFragtKarte.jsx:66"
@@ -2547,7 +2547,7 @@
    "signaux": [
     {
      "type": "meldung_karte",
-     "ou": "src/modules/tagesbericht/pauseFragt.js:80",
+     "ou": "src/modules/tagesbericht/pauseFragt.js:81",
      "quoi": "« Fortgesetzt. Alles ist wieder wie vor der Pause. »",
      "devrait": false
     }
@@ -2558,7 +2558,7 @@
     "erkannt": null,
     "brancher": "fin de pause automatique quand la cause (compteurs) est retombée 24 h"
    },
-   "signal_aus": "état non pausé (src/modules/tagesbericht/pauseFragt.js:99)",
+   "signal_aus": "état non pausé (src/modules/tagesbericht/pauseFragt.js:100)",
    "auto": {
     "klasse": "automatisierbar",
     "regel": {
@@ -3119,7 +3119,7 @@
   },
   {
    "appels": [
-    "src/modules/tagesbericht/pauseFragt.js:99"
+    "src/modules/tagesbericht/pauseFragt.js:100"
    ],
    "raison": "netz_pause_fragt_status : lecture de l'état de la pause"
   },
@@ -3131,7 +3131,7 @@
   },
   {
    "appels": [
-    "src/modules/tagesbericht/pauseFragt.js:99"
+    "src/modules/tagesbericht/pauseFragt.js:100"
    ],
    "raison": "netz_pause_fragt_status : lecture de l'état de la pause"
   },
@@ -3512,7 +3512,7 @@
    },
    "endSignal": {
     "was": "plafond des niveaux à 1 puis retour au plafond d'avant",
-    "beleg": "src/modules/tagesbericht/pauseFragt.js:99"
+    "beleg": "src/modules/tagesbericht/pauseFragt.js:100"
    },
    "weiter": [
     "D2.tagesbericht.ablaufFuehren"

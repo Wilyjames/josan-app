@@ -11,7 +11,7 @@
 import { vertretungSetzen, refusText } from "../../zwillingRegler/laden.js";
 import { vorschlagFuer, VERTRETUNG_VORSCHLAG } from "../../zwillingRegler/vertretungVorschlag.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
-import { darfRegeln, lokalNein } from "./rechte.js";
+import { darfRegeln, lokalNein, neinSatz } from "./rechte.js";
 
 export const ID = "vertretung";
 export const RECHT = "reglerRegeln";
@@ -52,7 +52,7 @@ export function probe(eingabe = {}, quellen = {}) {
 
 /** Ja : vertretungSetzen, avec les arguments de VertretungElement.wahl (« keine » → null). */
 export async function ja(eingabe = {}, { profil, rechte, setzen = null } = {}) {
-  if (!darf(profil, rechte)) return lokalNein("42501", "Nur die Geschäftsführung oder der Administrator kann das festlegen.");
+  if (!darf(profil, rechte)) return lokalNein("42501", neinSatz(rechte, "Nur die Geschäftsführung oder der Administrator kann das festlegen.", "einfach"));
   const nein = pruefen(eingabe);
   if (nein) return lokalNein("22023", nein);
   return (setzen || vertretungSetzen)({ profil: eingabe.profil, vertretung: ziel(eingabe.vertretung) });

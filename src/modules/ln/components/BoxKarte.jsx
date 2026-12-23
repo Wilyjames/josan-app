@@ -15,11 +15,13 @@ import { anrDerBoxen, boxenImZeitraum, boxenNachAnr, sakraZiele } from "../manag
 import { lesbar } from "../../../lib/farbeLesbar.js";
 import { lnEinreichungen } from "../lnTafelStand.js";
 import { lnVorbereitetNurAufWunsch } from "../../../lib/lnPapier.js";
-import { tt } from "../../../i18n.js"; import LnIkon from "./LnIkon.jsx"; import BoxDateienKnopf from "./BoxDateienKnopf.jsx"; import VerbundenKnopf from "../../smart/components/VerbundenKnopf.jsx"; import { zwillingEinsAn } from "../../planspielFassung/josan/schalter.js";   // M13 (04.12) format LN : les icônes du module à la place des emoji (règle 9)
+import { tt } from "../../../i18n.js"; import { werSchreibt } from "../../../lib/werDarf.js"; import { darfSchreiben } from "../../../lib/roles.js"; import LnIkon from "./LnIkon.jsx"; import BoxDateienKnopf from "./BoxDateienKnopf.jsx"; import VerbundenKnopf from "../../smart/components/VerbundenKnopf.jsx"; import { zwillingEinsAn } from "../../planspielFassung/josan/schalter.js";   // M13 (04.12) format LN : les icônes du module à la place des emoji (règle 9)
 
 /** la carte d'une Baustellenbox, Leistungszeitraum (BoxCard) ; `ctx` : l'état et les gestes de LnManagementView (mêmes noms qu'hier). */
 export function boxKarte(box, ctx) {
   const { CHIP, ContactActions, QuelleChip, aBis, aVon, alleSenden, alleStart, alleZiel, anrBis, anrImZeitraum, anrSenden, anrStart, anrVal, anrVon, anrZiel, ansicht, boxHatUpload, boxLaeuft, boxZielKey, boxZuGrund, boxZuordZiel, boxZuordnenSenden, boxZuordnenStart, boxen, darfEntscheidungZurueck, data, drole, lnState, lnUploadStart, mBis, mVon, mgmt, offeneAnfrage, setABis, setAVon, setAlleZiel, setAnrBis, setAnrImZeitraum, setAnrVal, setAnrVon, setAnrZiel, setBoxLaeuft, setBoxZielKey, setBoxZuordZiel, setDcBox, setMBis, setMVon, setZeitraumZiel, setZrZurueckGrund, setZrZurueckZiel, toast, wTage, zeigDateien, zeigLn, zeitraumManuellSenden, zeitraumManuellStart, zeitraumZiel, zrZurueckGrund, zrZurueckZiel, kompakt, dateiZuerst } = ctx; const dz = dateiZuerst ? dateiZuerst(box) : null, zuerst = !!(dz && (dz.zu || dz.offen.length));   // A2 23.12, lot 27
+    // C2-ROLLEN16 (23.12) : la porte de la réclamation juge `ln_anforderung` ; le QM lisait « Keine Berechtigung » après le clic.
+    const schreibRechte = (data && data.stammdaten && data.stammdaten.schreibrechte) || null, zeigAnfordern = !drole || darfSchreiben("ln_anforderung", drole, schreibRechte);
     const meta = LN_STATUS_META[box.lnStatus] || LN_STATUS_META.angefordert;
     const chip = CHIP[box.lnStatus] || "amber";
     const einTag = box.vonD === box.bisD;
@@ -55,7 +57,7 @@ export function boxKarte(box, ctx) {
           <span className={"wchip " + chip}>{tt(meta.label)}</span>
           <QuelleChip quelle={box.quelle} />
           <span className="grow" />
-          {box.needsLn && <span className="wchip red">{tt("ohne LN")}</span>}
+          {box.needsLn && (box.lnStatus === "eingereicht" ? <span className="wchip amber">{tt("LN noch nicht angenommen")}</span> : <span className="wchip red">{tt("ohne LN")}</span>)}
           {box.needsRe && <span className="wchip amber">{tt("ohne RE")}</span>}
           {box.bestaetigt && box.zuordnungTyp === "manuell" && <span className="wchip blue">{tt("manuell")}</span>}
         </div>
@@ -72,7 +74,7 @@ export function boxKarte(box, ctx) {
           <div className="ln-card-z ln-ap">
             <LnIkon name="person" />{tt("Ansprechpartner")}: <b>{box.ap.name || "—"}</b>
             <ContactActions name={box.ap.name} tel={box.ap.tel} mail={box.ap.mail} />
-            {box.needsLn && <span className="fns"> · {tt("Kontakt bei fehlendem LN")}</span>}
+            {box.needsLn && box.lnStatus !== "eingereicht" && <span className="fns"> · {tt("Kontakt bei fehlendem LN")}</span>}
           </div>}
 
         {/* Statut par jour du Zeitraum */}
@@ -124,8 +126,8 @@ export function boxKarte(box, ctx) {
                   le Sakra-Kanal ne suffit pas »). Un simple message se perd
                   dans un fil ; l'Anfrage, elle, se relance, se voit dans les
                   Anträge du Mitarbeiter, et se referme seule au dépôt. */}
-              <button className="btn-mini" data-anker="lnb-ln-anfordern" data-id={box.key} onClick={() => mgmt.lnAnfordern(box)}>
-                <LnIkon name="senden" />{offeneAnfrage(box) ? tt("Erneut erinnern") : tt("LN anfordern")}</button>
+              {zeigAnfordern ? <button className="btn-mini" data-anker="lnb-ln-anfordern" data-id={box.key} onClick={() => mgmt.lnAnfordern(box)}>
+                <LnIkon name="senden" />{offeneAnfrage(box) ? tt("Erneut erinnern") : tt("LN anfordern")}</button> : <span className="fns" data-anker="lnb-ln-anfordern-wer">{tt("LN anfordern")} · {werSchreibt("ln_anforderung", schreibRechte)}</span>}
               {zeigDateien && <button className="linkbtn" data-anker="lnb-ln-hochladen" data-id={box.key} onClick={() => lnUploadStart(box)}><LnIkon name="eingang" />{tt("LN selbst hochladen")}</button>}
             </div>
           </div>}
@@ -143,8 +145,8 @@ export function boxKarte(box, ctx) {
             </div>
             {boxZuGrund(box) && <div className="fns" data-anker="lnb-box-monat-zu" data-id={box.key} style={{ color: lesbar(C.amber) }}><LnIkon name="schloss" />{tt(boxZuGrund(box))}</div>}
             <div className="rowbtns no-print ln-struktur-weiter">
-              <button className="btn-mini" onClick={() => mgmt.lnAnfordern(box)}>
-                <LnIkon name="senden" />{offeneAnfrage(box) ? tt("Erneut erinnern") : tt("LN anfordern")}</button>
+              {zeigAnfordern && <button className="btn-mini" onClick={() => mgmt.lnAnfordern(box)}>
+                <LnIkon name="senden" />{offeneAnfrage(box) ? tt("Erneut erinnern") : tt("LN anfordern")}</button>}
               {zeigDateien && <button className="linkbtn" onClick={() => lnUploadStart(box)}><LnIkon name="eingang" />{tt("LN selbst hochladen")}</button>}
               <div className="ln-struktur-zuordnen" data-anker="ln.struktur.zuordnen">{/* M13 HOTFIX (04.12, « où est le zuordnung des LN ? ») : plus de repli — les gestes de Zuordnung sont visibles dans la carte */}
                 <span className="ln-struktur-zu-t">{tt("Zuordnen")}:</span>
@@ -152,8 +154,8 @@ export function boxKarte(box, ctx) {
                   {zeigDateien && <button className="btn-mini btn-dark" data-anker="lnb-box-manuell" data-id={box.key} onClick={() => zeitraumManuellStart(box)}><LnIkon name="kalender" />{tt("Manuell zuordnen")}</button>}
                   {zeigLn && <button className="btn-mini" data-anker="lnb-zeitraum-multi" data-id={box.key} onClick={() => alleStart(box)}><LnIkon name="kalender" />{tt("Zeitraum auf alle Baustellen")}</button>}
                   {zeigLn && <button className="btn-mini" onClick={() => anrStart(box)}><LnIkon name="schluessel" />{tt("Nach A-Nummer")}</button>}
-                  <button className="btn-mini" onClick={() => setDcBox(box)}>
-                    <LnIkon name="archiv" />{tt("Aus Datencenter zuordnen")}</button>
+                  {zeigDateien && <button className="btn-mini" onClick={() => setDcBox(box)}>
+                    <LnIkon name="archiv" />{tt("Aus Datencenter zuordnen")}</button>}
                 </div>
               </div>
               <details className="ln-struktur-info-zu" data-anker="ln.struktur.vorschlag-info">
@@ -180,10 +182,10 @@ export function boxKarte(box, ctx) {
               {zeigDateien && <button className="linkbtn" onClick={() => lnUploadStart(box)}><LnIkon name="eingang" />{tt("LN selbst hochladen")}</button>}
               {/* Wortlaut 24.07 (14) : depuis la BOX, trois voies —
                   réclamer · piocher dans le Datencenter · déposer soi-même. */}
-              <button className="btn-mini" onClick={() => mgmt.lnAnfordern(box)}>
-                <LnIkon name="senden" />{offeneAnfrage(box) ? tt("Erneut erinnern") : tt("LN anfordern")}</button>
-              <button className="btn-mini" onClick={() => setDcBox(box)}>
-                <LnIkon name="archiv" />{tt("Aus Datencenter zuordnen")}</button>
+              {zeigAnfordern && <button className="btn-mini" onClick={() => mgmt.lnAnfordern(box)}>
+                <LnIkon name="senden" />{offeneAnfrage(box) ? tt("Erneut erinnern") : tt("LN anfordern")}</button>}
+              {zeigDateien && <button className="btn-mini" onClick={() => setDcBox(box)}>
+                <LnIkon name="archiv" />{tt("Aus Datencenter zuordnen")}</button>}
             </div>
           </div>}
 

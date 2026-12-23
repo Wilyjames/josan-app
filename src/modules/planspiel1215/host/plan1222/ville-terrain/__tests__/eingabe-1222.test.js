@@ -69,6 +69,10 @@ describe("du téléphone au bureau : la même Schicht, et la suite de celle d'av
     const b = eins().find((x) => x.maId === "m2" && x.datum === "2026-12-22"), f = (anwesen) => wegSakra({ person: A, q: Q({ ln: { "KW52|0|0": { st: "geprueft" }, "KW52|0|1": { st: "geprueft" } }, anwesen }), k, jetzt: JETZT });
     expect(f({})).toMatchObject({ bereit: false, naechste: { verb: "Präsenz deines Teams melden", sub: "Heute · 0 von 1", halt: "vorort" } }); expect(f({ [b.id]: { st: "vorort" } }).naechste).toBeNull(); expect(f(undefined).naechste).toBeNull();
   });
+  it("refusé avec une note du bureau : le Sakra lit quoi corriger ; accepté ensuite, la note disparaît", () => {
+    const f = (rec) => wegSakra({ person: A, q: Q({ ln: { "KW52|0|0": { st: "geprueft" }, "KW52|0|1": rec } }), k, jetzt: JETZT });
+    const w = f({ st: "abgelehnt", motiv: "Unleserlich", note: "Unterschrift fehlt" }); expect(feld(w, "Notiz vom Büro")).toBe("Unterschrift fehlt"); expect(w.naechste.verb).toBe("Leistungsnachweis neu hochladen"); expect(feld(f({ st: "geprueft", note: "Unterschrift fehlt" }), "Notiz vom Büro")).toBeUndefined();
+  });
   it("le Sakra garde sous les yeux le Nachweis qu'il a envoyé", () => {
     const w = wegSakra({ person: A, q: Q({ ln: { "KW52|0|0": { st: "hochgeladen" }, "KW52|0|1": { st: "hochgeladen" } } }), k, jetzt: JETZT }); expect(feld(w, "Letzter Nachweis")).toBe("Di 22.12. · Musterstadt Gbf · im Büro, wird geprüft"); expect(feld(wegSakra({ person: A, q: Q(), k, jetzt: JETZT }), "Letzter Nachweis")).toBeUndefined();
   });

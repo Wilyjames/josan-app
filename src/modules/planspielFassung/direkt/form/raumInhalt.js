@@ -13,11 +13,13 @@ const NAMEN = {
   antrag: 'Antrag|Anträge', anfrage: 'Anfrage|Anfragen', papierkorb: 'Tankbeleg im Papierkorb|Tankbelege im Papierkorb', rueckzahlung: 'Rückzahlung|Rückzahlungen',
   'ohne-sakra': 'Schicht ohne Sakra|Schichten ohne Sakra', sakra: 'Schicht mit Sakra|Schichten mit Sakra', ln: 'Leistungsnachweis|Leistungsnachweise', 'berichte|ln-woche': 'Baustelle mit offenen Nachweisen|Baustellen mit offenen Nachweisen', tagesbericht: 'Person mit offenem Tagesbericht|Personen mit offenem Tagesbericht',
   ohnefahrt: 'Einsatz ohne Fahrt|Einsätze ohne Fahrt', vorschlag: 'Vorschlag|Vorschläge', problem: 'Problem|Probleme', fahrgemeinschaft: 'gemeinsame Fahrt|gemeinsame Fahrten', selbstfahrt: 'Selbstfahrt|Selbstfahrten', fahrtpruefen: 'Fahrt ohne klare Angabe|Fahrten ohne klare Angabe',
-  'unterkunft|bedarf': 'Person|Personen', 'material|bedarf': 'Artikel für eine Baustelle|Artikel für Baustellen', artikel: 'Artikel|Artikel', psa: 'PSA-Artikel|PSA-Artikel', draussen: 'Artikel auf einer Baustelle|Artikel auf Baustellen', miete: 'gemietetes Gerät|gemietete Geräte', uebergabe: 'Übergabe|Übergaben',
+  'unterkunft|bedarf': 'Person|Personen', 'qm|bedarf': 'offener Bedarf (Bett oder Material)|offene Bedarfe (Bett oder Material)', 'material|bedarf': 'Artikel für eine Baustelle|Artikel für Baustellen', artikel: 'Artikel|Artikel', psa: 'PSA-Artikel|PSA-Artikel', draussen: 'Artikel auf einer Baustelle|Artikel auf Baustellen', miete: 'gemietetes Gerät|gemietete Geräte', uebergabe: 'Übergabe|Übergaben',
   rueckgabe: 'Rückgabe|Rückgaben', nichterhalten: 'Meldung „nicht erhalten“|Meldungen „nicht erhalten“', verlust: 'gemeldeter Verlust|gemeldete Verluste', defekt: 'defekter Artikel|defekte Artikel', stueckdoppelt: 'doppelt gebuchtes Stück|doppelt gebuchte Stücke',
   belegung: 'Belegung ohne Bett|Belegungen ohne Bett', ueberbelegt: 'überbelegtes Haus|überbelegte Häuser', zweibetten: 'Person mit zwei Betten|Personen mit zwei Betten', ohnebett: 'Person ohne Bett|Personen ohne Bett', ohnehaus: 'Person ohne Bett|Personen ohne Bett', zuordnung: 'Zuordnung|Zuordnungen', vertrag: 'Vertrag|Verträge',
   dokument: 'Dokument|Dokumente', abweichung: 'Abweichung|Abweichungen', mitteilung: 'Nachricht|Nachrichten', bestaetigung: 'offene Bestätigung|offene Bestätigungen', rechnung: 'Rechnung|Rechnungen', ergebnis: 'Baustelle|Baustellen', kosten: 'Kostenposten|Kostenposten',
   signal: 'Signal|Signale', stoerungen: 'Störung|Störungen', voraus: 'Warnung|Warnungen', ablauf: 'Ablauf|Abläufe', foto: 'Foto|Fotos', mietvertrag: 'Mietvertrag|Mietverträge',
+  aufgabe: 'Aufgabe|Aufgaben', ziel: 'Ziel|Ziele', dossier: 'Dossier|Dossiers', planungsfall: 'Planungsfall|Planungsfälle', sicherungsplan: 'Sicherungsplan|Sicherungspläne', bilanz: 'Wochenbilanz|Wochenbilanzen', dringend: 'dringende Nachricht|dringende Nachrichten', gruppe: 'Gruppennachricht|Gruppennachrichten',
+  erfassen: 'Hinweis, was noch fehlt|Hinweise, was noch fehlt', josan: 'Vorbereitung von Josan|Vorbereitungen von Josan', note: 'Note|Noten', stellungnahme: 'Stellungnahme|Stellungnahmen', lnanfrage: 'LN-Anfrage|LN-Anfragen', 'kosten-gruppe': 'Kostenposten|Kostenposten',
 }
 const wort = (o, h) => NAMEN[h + '|' + vorsilbe(o)] || NAMEN[vorsilbe(o)] || 'Eintrag|Einträge'
 const reihe = (l) => (l.length < 2 ? l.join('') : `${l.slice(0, -1).join(', ')} und ${l.at(-1)}`)
@@ -67,14 +69,36 @@ export function raumInhalt(h, objekte) {
   }
 }
 
+/** Ein Tag, gleich ob TT.MM.JJJJ oder JJJJ-MM-TT ; ohne Tag ganz hinten. */
+const tagVon = (x) => { const d = /(\d{2})\.(\d{2})\.(\d{4})/.exec(s(x)), i = /^(\d{4})-(\d{2})-(\d{2})/.exec(s(x)); return d ? `${d[3]}-${d[2]}-${d[1]}` : i ? i[0] : '9999' }
+const deutsch = (x) => { const t = tagVon(x); return t === '9999' ? '' : t.split('-').reverse().join('.') }
+const punkt = (t) => t.replace(/[\s.]+$/, '') + '.'
+/** Der nächste Handgriff. « Ablehnen » allein ist kein Rat: Die andere Wahl steht dabei. */
+const schritt = (o) => { const [a = '', b] = L(o.gesten).map((g) => s(g && g.name)).filter(Boolean); return !/ablehnen$/i.test(a) ? a : b ? `${a} oder ${b}` : `${a} oder den Grund beheben` }
+/** Das Dringendste zuerst, mit Ursache, Zuständigem, Handgriff und Frist, soweit die App sie kennt (INFO-STANDARD: was, warum, wer, was tun, bis wann). */
+function zuerst(l, h) {
+  const o = [...l].sort((a, b) => (tagVon(a.frist) < tagVon(b.frist) ? -1 : tagVon(a.frist) > tagVon(b.frist) ? 1 : 0))[0]
+  if (!o || !s(o.name) || !s(o.grund)) return ''
+  const grund = s(o.grund), was = grund.startsWith(s(o.name)) ? grund : `${s(o.name)}: ${grund}`, gleich = l.filter((y) => s(y.grund) === grund), bis = deutsch(o.frist), tut = schritt(o)
+  return [`${l.length > 1 ? 'Zuerst ' : ''}${gleich.length > 1 ? `${was.replace(/[\s.]+$/, '')} (betrifft ${zaehlt(gleich, h)}).` : punkt(was)}`, s(o.verantwortlich) && `Dran: ${s(o.verantwortlich)}.`, tut && `Nächster Schritt: ${tut}.`, bis && `Frist: ${bis}.`].filter(Boolean).join(' ')
+}
+/** Was noch zu tun ist, nach dem nächsten Handgriff: « Führerschein eintragen (1 Führerschein) ». Die drei häufigsten, der Rest gezählt. */
+function zuTun(l, h) {
+  const je = new Map(); for (const o of l) { const t = schritt(o); je.set(t, [...(je.get(t) || []), o]) }
+  const mit = [...je].filter(([t]) => t).sort((a, b) => b[1].length - a[1].length), zeigen = mit.slice(0, 3), rest = [...mit.slice(3).flatMap(([, x]) => x), ...(je.get('') || [])]
+  return [zeigen.length && `Noch zu tun: ${reihe(zeigen.map(([t, x]) => `${t} (${zaehlt(x, h)})`))}.`, rest.length && `${zeigen.length ? 'Außerdem noch nicht erledigt' : 'Noch nicht erledigt'}: ${zaehlt(rest, h)}.`].filter(Boolean).join(' ')
+}
+
 /**
- * Die Antwort des Hauses in Dingen statt in « Stellen » und « Sachen ». Ersetzt wird nur die allgemeine oder fehlende Antwort ; eine, die ihre Dinge schon nennt, bleibt.
+ * Die Antwort des Hauses in Dingen statt in « Stellen » und « Sachen ». Ersetzt wird nur die allgemeine oder fehlende Antwort ; eine, die ihre Dinge schon nennt, bleibt
+ * und bekommt nur das Dringendste dazu, wenn etwas blockiert ist.
  * Der Zwilling ist ausgenommen : die Seite legt seinen Räumen noch Abläufe und Signale dazu und zählt sie selbst.
  * @param {string} antwort  die Antwort der App ; @param {object[]} zahl  was die Räume zählen, jedes einmal
  */
 export function antwortMitDingen(antwort, zahl, h) {
-  if (h === 'zwilling' ? true : antwort && !/^An \d+ Stellen? geht es nicht weiter|^\d+ Sachen? (ist|sind) noch offen/.test(antwort)) return antwort
+  if (h === 'zwilling') return antwort
   const da = new Set(), einmal = zahl.filter((o) => !da.has(o.id) && da.add(o.id))
   const x = einmal.filter((o) => o.zustand === 'blockiert'), w = einmal.filter((o) => o.zustand === 'offen')
-  return [x.length && `Geht nicht weiter: ${zaehlt(x, h)}.`, w.length && `Noch offen: ${zaehlt(w, h)}.`].filter(Boolean).join(' ') || antwort
+  if (antwort && !/^An \d+ Stellen? geht es nicht weiter|^\d+ Sachen? (ist|sind) noch offen/.test(antwort)) { const z = zuerst(x, h); return z ? `${punkt(antwort)} ${z}` : antwort }
+  return [x.length && `Geht nicht weiter: ${zaehlt(x, h)}.`, zuerst(x, h), zuTun(w, h)].filter(Boolean).join(' ') || antwort
 }

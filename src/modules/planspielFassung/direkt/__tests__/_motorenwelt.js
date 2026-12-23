@@ -15,6 +15,7 @@ export const geber = () => ({
   WO: { welt: { engagements: [eng('0|1', 'Nord', '2027-01-05T09:30:00Z', '2027-01-05T17:30:00Z', 2), eng('0|2', 'Nord', '2027-01-08T09:00:00Z', '2027-01-08T17:00:00Z', 1)] } },
   ABL: { punkte: [{ name: 'Ersatz', schritt: { position: 1, von: 3, titel: 'Suchen', profile: ['einsatzleiter'] }, frist: { tag: '2027-01-06', text: 'morgen' } }], links: [1] }, ROH: { dossiers: [1] },
   VORG: { vorgaenge: [{ id: 'v', titel: 'T', ort: 'x', minuten: 60, schichten: [{ id: W + '0|1' }], folge: 0, fristText: 'f', profile: [{ id: 'lnb', name: 'LN', rolle: 'handelt' }], pruefen: [], abschluss: [], ursachen: [{ titel: 'Ausfall' }, { titel: 'Ausfall' }] }] },
+  APPSTAND: { weeks: [], sd: { mitarbeiter: [{ id: 'p1' }] } }, FAKT: [],
   EIN: { stand: {} }, FAELLE: [{ id: 'f', titel: 'F', stunden: 1, folgen: [{ ort: 'a' }, { ort: 'b' }] }], PROFIL15: [{ id: 'chefin', personen: { traeger: [1], weitere: [1] } }],
   VORSCHLAG: { ueberblick: 'Ü', lage: { danach: lage }, woche: [{ schichtId: W + '0|1', baustelle: 'Nord', minuten: 480, minutenOffen: 60, segment: { von: m('2027-01-05T09:30:00Z') }, zustand: 'offen' }], bedingungen: [{ key: 'fahrt', label: 'Fahrt', profil: 'fahrgemeinschaft', danach: null, faelle: 0 }], nichtGelesen: [], suche: { vollstaendig: true }, optionen: [option] },
   ZIEL: { mandat: ['m'], varianten: [], satz: 's', hinweise: [], nichtGelesen: [] }, FRAG: { text: 't', geprueft: 1, zeilen: [] }, KRISE: { ausgang: {}, verstehen: [], goulot: 'g' }, KRISEECHT: krise,

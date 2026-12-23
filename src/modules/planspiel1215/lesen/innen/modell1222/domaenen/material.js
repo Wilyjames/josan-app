@@ -1,11 +1,13 @@
 // ============================================================
 //  C2-PS-INNEN-W2 · 22.12.2026 — INTÉRIEUR « MATERIAL » (clé planspiel:innen_modell_1222). Module PUR.
 //  LA QUESTION : le matériel est-il là où la semaine en a besoin ? LE CHEMIN : besoin → commande → Lager → remise →
-//  Baustelle → retour → hors service. Un article sans rien à dire ne prend pas de place : ils se comptent en un seul objet.
+//  Baustelle → retour → hors service. Chaque article du catalogue a sa carte : combien au Lager, combien sur quelle Baustelle.
 //  SOURCES (`gelesen`) : uebersicht = materialRepository.uebersicht() (inventar, bewegungen, rueckgaben, nichtErhalten, miete,
 //  verlustMeldungenMa/Entscheid), bedarf = le matériel écrit au Wochenplan (host : materialAusWeeks), verwaltung (PSA, si le droit y est),
 //  schichten, mitarbeiter, baustellen.
-//  JAMAIS LUS : prix, Kaution en euros, Vermieter, standort, notes et motifs libres, la remise de PSA à une personne.
+//  C2-ANSCHLUSS-MITTEL 23.12.2026 : chaque article dit aussi son dernier mouvement (jour, quantité, personne, Baustelle), son prix et ce que les semaines
+//  suivantes réservent ; une carte dit quelle Baustelle a son QR-Code d'Ausgabe. Le prix : seulement avec l'écran « Material », qui le montre.
+//  JAMAIS LUS : le jeton d'un QR-Code, Kaution en euros, Vermieter, standort, notes et motifs libres, la remise de PSA à une personne.
 //  Le compte du dehors et du Lager est celui de material/logic.js#artikelStand (le banc compare les deux).
 //  LES GESTES suivent l'état, comme MaterialVerfolgung.jsx et MaterialMiete.jsx.
 // ============================================================
@@ -14,7 +16,7 @@ import { stueck } from "./_belegeW2.js";
 import { verbrauchSoldiert, VERBRAUCH_SALDO_FELD } from "../../../../../material/verbrauchsart.js";
 import {
   txt, liste, istObj, tagAus, datumDe, plusTage, tageBis, zahl, zahlDe, mehr, reihe, woche, leser, personen,
-  stundenSumme, gestenMacher, bed, objekt, ordnen, darfDomaene, ohneRecht, baustellenIndex,
+  stundenSumme, gestenMacher, bed, objekt, ordnen, darfDomaene, ohneRecht, baustellenIndex, euro,
 } from "./_hilfeW2.js";
 import { mitBestand } from "./_bestandW2.js";
 import { gebaeude, raum } from "./_gebaeudeW2.js";
@@ -115,6 +117,14 @@ function seitWann(ausgaben, m) {
   }
   return seit;
 }
+const TAT = Object.freeze({ ausgabe: "ausgegeben", rueckgabe: "zurückgegeben", verlust: "als verloren gebucht", schaden: "als Schaden gebucht", verbrauch: "verbraucht", defekt_erledigt: "nach Defekt erledigt" });
+/** Le dernier mouvement d'un article, en une phrase ; null : aucun mouvement compté. `viel` écrit la quantité, `name` la personne. */
+function letzteBewegung(eigene, viel, name) {
+  const b = eigene.filter((x) => TAT[x.typ] && tagAus(x.ts || x.createdAt) && !x.storniert && !x.fehlgeschlagen).sort((x, y) => txt(y.ts || y.createdAt).localeCompare(txt(x.ts || x.createdAt)))[0];
+  if (!b) return null;
+  const n = menge(b.menge), wer = name(b), ort = txt(b.baustelle), hin = b.typ === "ausgabe";
+  return `Zuletzt am ${datumDe(b.ts || b.createdAt)}: ${n == null ? "Menge nicht eingetragen" : viel(n)} ${TAT[b.typ]}${wer ? ` ${hin ? "an" : "von"} ${wer}` : ""}${ort ? `, ${hin ? "für" : "von"} ${ort}` : ""}`;
+}
 /** « A-t-on répondu à cette remise ? » (logic.js#uebergabeUnbeantwortet). */
 const unbeantwortet = (b) => b.typ === "ausgabe" && b.uebergabeArt === "depot" && !b.empfangBestaetigt && !b.annahme && !b.storniert && !b.fehlgeschlagen;
 
@@ -148,7 +158,7 @@ export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, p
   const einheit = (id) => txt((artikel.get(txt(id)) || {}).einheit) || "Stück";
   const viel = (n, id) => `${zahlDe(n)} ${einheit(id)}`;
   const stand = new Map(BW ? [...artikel].map(([id, a]) => [id, standVon(a, BW)]) : []);
-  const objekte = [], genannt = new Set();
+  const objekte = [];
   let ohneStunden = false;
 
   // 1 · ce dont la semaine a besoin, chantier par chantier
@@ -188,7 +198,6 @@ export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, p
     const fehlt = offen == null ? null : rund(Math.max(0, offen - frei));
     const W0 = fehlt > 0 ? woher(e, nm) : null, umbuchen = W0 && W0.frei.length ? W0.frei[0] : null, danach = W0 && !umbuchen && W0.spaeter.length ? W0.spaeter[0] : null;
     if (offen > 0) lagerRest.set(e.artikel, rund(Math.max(0, frei - offen)));
-    if (e.artikel) genannt.add(e.artikel);
     const sch = S ? S.filter((x) => txt(x.baustelle) === e.bid && e.bid && e.je.has(tagAus(x.datum)) && txt(x.ma) && x.abwesend !== true) : null, h = sch && sch.length ? stundenSumme(sch) : null;
     if (sch && sch.length && h == null) ohneStunden = true;
     objekte.push(objekt({
@@ -206,15 +215,39 @@ export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, p
   }
 
   // 2 · les articles : ce qui passe sous le seuil, ce qui est cassé, ce qui est dehors trop longtemps
-  const ruhig = [];
+  let ohneMindest = 0;
+  // ce que les semaines suivantes réservent déjà : par article, la quantité du plus gros jour et la première date, Baustelle nommée
+  const spaeter = new Map();
+  if (P.team && g) for (const roh of liste(BD)) {
+    const aid = txt(roh.artikel) || (txt(roh.text) ? txt((artikelFuerName(roh.text, imLager) || {}).id) : ""), t = tagAus(roh.datum); if (!aid || !t || t <= g.bis) continue;
+    const e = spaeter.get(aid) || { je: new Map(), erst: null, unklar: false }, n = menge(roh.menge);
+    if (n == null) e.unklar = true; else e.je.set(t, (e.je.get(t) || 0) + n);
+    if (!e.erst || t < e.erst.t) e.erst = { t, bid: txt(roh.baustelle) };
+    spaeter.set(aid, e);
+  }
+  const preisDa = darfDomaene(rechte, ["material"]);
   if (P.team) for (const [id, a] of artikel) {
-    const s = stand.get(id), mindest = menge(a.mindest), bestand = menge(a.bestand), nm = nameVon(id);
-    const frei = s ? s.imLager : bestand;   // la règle de l'app (material/logic.js, unterMindest) : le disponible, pas tout ce que la maison possède
-    const knapp = frei != null && mindest != null && frei < mindest;
-    if (knapp) objekte.push(objekt({
-      id: `artikel:${id}`, art: "material", name: nm, stufe: "beschaffen", zustand: "offen", grund: `Verfügbar: ${viel(frei, id)}. Mindestens ${zahlDe(mindest)} sollen es sein.`, verantwortlich: "Material",
-      links: nachTag.filter((e) => e.artikel === id).map((e) => `bedarf:${e.k}`), bedingungen: [bed("mindest", "Unter dem Mindestbestand", false), s && bed("frei", s.imLager > 0 ? `${viel(s.imLager, id)} frei im Lager` : "Nichts frei im Lager", s.imLager > 0)],
-      geplant: `Mindestens ${viel(mindest, id)}.`, getan: s ? `${zahlDe(s.imLager)} im Lager, ${zahlDe(s.draussen)} ausgegeben${s.defekt ? `, ${zahlDe(s.defekt)} defekt` : ""}.` : null, beweise: "Der Bestand im Lager.", fehlt: `${viel(rund(mindest - frei), id)}.`, gesten: geste(G.bestand),
+    // C2-ANSCHLUSS-MITTEL 23.12.2026 : chaque article a SA carte. Le seuil se compare à ce qui est LIBRE au Lager, la règle de l'app
+    // (material/logic.js#lagerInventar : verfuegbar < mindest), pas au total possédé, dont une partie est dehors.
+    const s = stand.get(id), mindest = menge(a.mindest), bestand = menge(a.bestand), nm = nameVon(id), frei = s ? s.imLager : null, soll = mindest > 0;
+    const knapp = frei != null && soll && frei < mindest, orte = s ? [...s.je.values()].sort((x, y) => y.menge - x.menge || x.name.localeCompare(y.name)) : [];
+    if (!soll) ohneMindest += 1;
+    const lage = !s ? `${bestand == null ? "Bestand nicht eingetragen" : `Bestand ${viel(bestand, id)}`}, wie viel davon draußen ist, wurde nicht gelesen` : `${viel(frei, id)} im Lager, ${zahlDe(s.draussen)} auf Baustellen${s.defekt ? `, ${zahlDe(s.defekt)} defekt` : ""}`;
+    objekte.push(objekt({
+      id: `artikel:${id}`, art: "material", name: nm, stufe: knapp ? "beschaffen" : s && !frei && s.draussen ? "baustelle" : "lager", zustand: knapp ? "offen" : !s || bestand == null ? "ohne" : "ok",
+      grund: knapp ? `Nur ${viel(frei, id)} frei im Lager, mindestens ${zahlDe(mindest)} sollen es sein.` : `${lage}.`, verantwortlich: "Material",
+      links: [...nachTag.filter((e) => e.artikel === id).map((e) => `bedarf:${e.k}`), ...orte.map((o) => bauLink(o.name))],
+      bedingungen: [
+        bed("mindest", !soll ? "Mindestbestand nicht eingetragen" : frei == null ? `Mindestbestand ${viel(mindest, id)}, freier Bestand nicht gelesen` : knapp ? "Unter dem Mindestbestand" : `Mindestbestand ${viel(mindest, id)} ist frei im Lager`, !soll || frei == null ? null : !knapp),
+        ...((zl, sp) => [
+          bed("zuletzt", !BW ? "Letzte Bewegung nicht gelesen" : zl || "Noch keine Bewegung gebucht", null),
+          BD && bed("spaeter", !sp ? "Nach dieser Woche nichts eingeplant" : `Nach dieser Woche eingeplant: ${sp.je.size ? `bis zu ${viel(rund(Math.max(...sp.je.values())), id)} an einem Tag` : "Menge nicht eingetragen"}, zuerst am ${datumDe(sp.erst.t)}${bauName.get(sp.erst.bid) ? ` für ${bauName.get(sp.erst.bid)}` : ""}`, null),
+          bed("preis", !preisDa ? "Preis: für dein Profil nicht freigegeben" : zahl(a.preis) > 0 ? `Preis: ${euro(zahl(a.preis))} je ${einheit(id)}` : "Preis nicht eingetragen", null),
+        ])(BW && letzteBewegung(BW.filter((b) => txt(b.artikelId) === id), (n) => viel(n, id), (b) => P.name(b.empfaengerId, b.empfaenger)), spaeter.get(id)),
+        bed("lage", lage, null), ...orte.map((o, k) => bed(`ort${k}`, `${viel(o.menge, id)} ${o.name === "ohne Baustelle" ? "ausgegeben, ohne Baustelle" : `auf ${o.name}`}`, null)),
+      ],
+      geplant: soll ? `Mindestens ${viel(mindest, id)} frei im Lager.` : "Ein Mindestbestand ist nicht eingetragen.", getan: `${lage}.`, beweise: s ? "Der Bestand und die gebuchten Ausgaben." : "Der Bestand im Lager.",
+      fehlt: knapp ? `${viel(rund(mindest - frei), id)}.` : soll ? "Nichts." : "Der Mindestbestand.", gesten: geste(knapp || !soll ? G.bestand : null, frei > 0 ? G.ausgeben : null),
     }));
     if (s && s.defekt > 0) objekte.push(objekt({
       id: `defekt:${id}`, art: "material", name: `${nm} · defekt`, stufe: "ausfall", zustand: "offen", grund: `${viel(s.defekt, id)} defekt, nicht ausgebbar.`, verantwortlich: "Material", links: [`artikel:${id}`],
@@ -230,11 +263,7 @@ export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, p
         geplant: "Material kommt nach dem Einsatz zurück.", getan: seit ? `Ausgegeben am ${datumDe(seit)}.` : "Ausgegeben, ohne Datum.", beweise: "Die gebuchte Ausgabe.", fehlt: lang ? `${viel(rund(e.menge - pruef), id)} zurück im Lager.` : "Nichts.", gesten: geste(G.zurueck, G.transfer, G.verlust),
       }));
     }
-    if (!knapp && !genannt.has(id) && !(s && s.defekt > 0)) ruhig.push(a);
   }
-  if (P.team && ruhig.length) objekte.push({ ...objekt({ id: "artikel-ruhig", art: "material", name: `${mehr(ruhig.length, "weiterer Artikel", "weitere Artikel")} im Lager`, stufe: "lager", zustand: "ok", grund: "Kein Bestand unter dem Mindestbestand, nichts defekt.", verantwortlich: "Material",
-    geplant: "Diese Woche nicht im Wochenplan.", getan: "Bestand geführt.", beweise: "Der Bestand im Lager.", fehlt: "Nichts." }), enthaelt: ruhig.map((a) => `artikel:${txt(a.id)}`),
-    teile: ruhig.map((a) => ({ id: `artikel:${txt(a.id)}`, name: nameVon(a.id), grund: menge(a.bestand) == null ? "Bestand nicht eingetragen" : `Bestand ${viel(menge(a.bestand), a.id)}`, stand: null, links: [], frei: (stand.get(txt(a.id)) || {}).imLager ?? null })) });
 
   // 2b · une pièce à numéro d'inventaire sortie deux fois (concept 7.8) : elle n'existe qu'une fois, et manque deux fois au Lager
   if (P.team && BW) {
@@ -258,6 +287,17 @@ export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, p
         fehlt: "Die Klärung, wo das Stück ist, und die Stornierung der falschen Ausgabe.", gesten: geste(G.storno, G.zurueck),
       }));
     }
+  }
+
+  // 2c · le QR-Code d'Ausgabe de chaque Baustelle : qui l'a, depuis quand ; les Baustellen de la semaine avec du matériel et sans code. Aucun code encore : pas de carte.
+  const QR = Object.values(istObj(U && U.baustellenQr) ? U.baustellenQr : {}).filter((q) => istObj(q) && txt(q.token) && txt(q.baustelle));
+  if (P.team && QR.length) {
+    const hat = new Set(QR.map((q) => norm(q.baustelle))), ohne = [...new Set(nachTag.map((e) => bauName.get(e.bid)).filter((n) => n && !hat.has(norm(n))))].sort();
+    objekte.push(objekt({
+      id: "bestand:baustellenqr", art: "dokument", name: `QR-Code für die Ausgabe: ${mehr(QR.length, "Baustelle", "Baustellen")}`, stufe: "unterwegs", zustand: "ohne", grund: ohne.length ? `${mehr(ohne.length, "Baustelle", "Baustellen")} mit Material in dieser Woche ${ohne.length === 1 ? "hat" : "haben"} noch keinen QR-Code.` : "Jede Baustelle mit Material in dieser Woche hat ihren QR-Code.", verantwortlich: "Material",
+      links: QR.map((q) => bauLink(q.baustelle)), bedingungen: [...QR.sort((a, b) => txt(a.baustelle).localeCompare(txt(b.baustelle))).map((q, i) => bed(`qr${i}`, `${txt(q.baustelle)}: QR-Code${datumDe(q.erzeugtAm) ? ` erstellt am ${datumDe(q.erzeugtAm)}` : " vorhanden"}`, null)), ...ohne.map((n, i) => bed(`ohne${i}`, `${n}: noch kein QR-Code`, null))],
+      geplant: "Wer den Code auf der Baustelle scannt, bucht die Ausgabe selbst.", getan: `${mehr(QR.length, "Code", "Codes")} erstellt.`, beweise: "Der Eintrag im Modul Material.", fehlt: ohne.length ? `Der QR-Code für ${reihe(ohne)}.` : "Nichts.", gesten: [], ohneGeste: ohne.length ? "QR-Code im Modul Material erstellen." : undefined,
+    }));
   }
 
   // 3 · les remises : en attente d'une réponse, refusées ou à moitié prises
@@ -347,5 +387,7 @@ export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, p
   }
   if (ohneStunden) L.fehlt("Ende der Schichten (Stunden)");
   const heutig = alt || lesenInnenMaterial(L.q, { profil, heute, kw, rechte, selbst });
-  return verdeckt(gebaeude({ domaene: DOMAENE, frage: FRAGE, kw: g ? g.kw : null, objekte: mitBestand(ordnen(objekte), heutig, { raeume: RAEUME, gleich: GLEICH }), nichtGelesen: L.nichtGelesen }, { plan: PLAN, alt: heutig, nur: lager ? null : ["beschaffen", "lager"] }), { lager, psa });
+  // personne n'a écrit de seuil : « rien n'est sous le seuil » serait une réponse que l'app n'a pas
+  const ohneSeuil = (M) => (!INV || !artikel.size || ohneMindest < artikel.size ? M : { ...M, achse: { ...M.achse, stufen: M.achse.stufen.map((x) => (x.id === "beschaffen" && x.leer ? { ...x, leer: "Für keinen Artikel ist ein Mindestbestand eingetragen." } : x)) } });
+  return verdeckt(ohneSeuil(gebaeude({ domaene: DOMAENE, frage: FRAGE, kw: g ? g.kw : null, objekte: mitBestand(ordnen(objekte), heutig, { raeume: RAEUME, gleich: GLEICH }), nichtGelesen: L.nichtGelesen }, { plan: PLAN, alt: heutig, nur: lager ? null : ["beschaffen", "lager"] })), { lager, psa });
 }

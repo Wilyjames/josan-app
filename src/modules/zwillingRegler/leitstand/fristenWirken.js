@@ -146,7 +146,7 @@ export const FRISTEN_KATALOG = Object.freeze([
 //  Les sortes « relance », « veraltet » et l'avance d'alerte des documents reçoivent leur Frist connue ET leur lecteur ;
 //  la valeur codée d'hier reste le Standard. Clé AUS : le catalogue et chaque lecteur d'hier, à l'identique.
 // ------------------------------------------------------------
-import { q1KonzeptAn } from "../q1Konzept/q1Konzept.js";
+import { q1KonzeptAn } from "../q1Konzept/q1Konzept.js"; import { SIGNAL_FRISTEN, SIGNAL_FRISTEN_SCHALTER } from "../../signale1216/signalStandard.js";
 
 // ------------------------------------------------------------
 //  HF3 (décision Z1, 13.12) — les Fristen de F2B (celles que le SERVEUR lit aussi, migration 20261213700000 : relances du
@@ -191,13 +191,21 @@ export const LN_NACHWEIS_TAGE = 7;
 export const LN_FRISTEN = Object.freeze([
   { art: "relance", element: "ln_nachweis", einheit: "tage", hier: LN_NACHWEIS_TAGE, wo: "Lage: Leistungsnachweis fällig nach der Schicht (Nachweis im Zeitraum)" },
 ]);
+/** C2-STUFE4 (23.12.2026) — les délais standard des Störungen (signale1216/signalStandard.js), réglables ici sous leur clé (AUS : absents, le standard vaut). */
+export const signalFristenAn = () => { try { return schalterAn(SIGNAL_FRISTEN_SCHALTER) === true; } catch { return false; } };
+/** Les Fristen réglées, lues pour de vrai si elles manquent ou ont plus de 10 minutes ; null si elles ne se lisent pas (le standard vaut). */
+export async function fristenGelesen(jetzt = Date.now()) {
+  if (!fristenWirkenAn() || VERWEIGERT || maWelt()) return FRISTEN;
+  if (!FRISTEN || jetzt - GELESEN_AM >= FRISTEN_HALTEN_MS) { if (!LAEUFT) LAEUFT = lesen(); await LAEUFT; }
+  return FRISTEN;
+}
 export const lnFristAn = () => { try { return schalterAn(LN_NACHWEIS_SCHALTER) === true; } catch { return false; } };
 
 /** Le catalogue montré par le Regler : celui d'hier, plus les Fristen de F2B et de Q1, chacune sous sa clé (toutes
  *  éteintes : FRISTEN_KATALOG lui-même). */
 export const fristenKatalog = () => {
-  const f2b = f2bFristenAn(), q1 = q1KonzeptAn(), ln = lnFristAn();
-  return f2b || q1 || ln ? [...FRISTEN_KATALOG, ...(f2b ? F2B_FRISTEN : []), ...(q1 ? Q1_FRISTEN : []), ...(ln ? LN_FRISTEN : [])] : FRISTEN_KATALOG;
+  const f2b = f2bFristenAn(), q1 = q1KonzeptAn(), ln = lnFristAn(), sig = signalFristenAn();
+  return f2b || q1 || ln || sig ? [...FRISTEN_KATALOG, ...(f2b ? F2B_FRISTEN : []), ...(q1 ? Q1_FRISTEN : []), ...(ln ? LN_FRISTEN : []), ...(sig ? SIGNAL_FRISTEN : [])] : FRISTEN_KATALOG;
 };
 
 /** fristWirkt, seulement sous la clé Q1 (les lecteurs ajoutés par Q1) : AUS, la valeur d'hier telle quelle. */
