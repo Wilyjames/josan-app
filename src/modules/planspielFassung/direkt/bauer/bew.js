@@ -63,24 +63,41 @@ export function festeFahrten({ gemeinschaften, fahrten }, { tag, baustelle, begi
  * Le trajet de ceux qui viennent en remplacement, dans l'ordre : le départ confirmé de leur Fahrgemeinschaft ; sinon la règle de l'app (fahrzeit.js) sur les km lus, Tankanfragen puis matrice ;
  * sinon null : « nicht gelesen ». minuten : la route seule, pour l'arrivée ; vorlauf : avec la marge de l'app, pour le départ recommandé (la marge n'est pas de la route). À plusieurs, le plus long compte ; un seul trajet inconnu, et le tout l'est. → { minuten, vorlauf, km, art, text } ou null.
  */
-export function fahrtLesen(M, { personen, baustelle, aus, fest, km, kmMatrix }) {
-  const je = personen.map((p0) => {
+const fahrtenJe = (M, { personen, baustelle, aus, fest, km, kmMatrix }) => personen.map((p0) => {
     const p = txt(p0), f = L(fest).find((q) => q.leute.includes(p) && q.fahrer !== txt(aus))
     if (f) return { minuten: f.minuten, vorlauf: f.minuten, km: null, art: 'fahrgemeinschaft', text: `bestätigte Fahrgemeinschaft, Abfahrt ${f.uhr} Uhr` }
     for (const [liste, art] of [[km, 'anfrage'], [kmMatrix, 'matrix']]) { const z = L(liste).find((q) => txt(q[0]) === p && klein(q[1]) === klein(baustelle)); if (z && Number(z[2]) > 0) return { minuten: M.fahrMinuten(Number(z[2])), vorlauf: M.vorlaufMinuten(Number(z[2])), km: Number(z[2]), art, text: `geschätzt aus ${Number(z[2]).toLocaleString('de-DE')} km` } }
     return null
   })
+export function fahrtLesen(M, x) {
+  const je = fahrtenJe(M, x)
   return je.length && je.every(Boolean) ? je.reduce((a, b) => (b.minuten > a.minuten ? b : a)) : null
+}
+
+/**
+ * Le lit de ceux qui viennent en remplacement : la règle de l'Unterkunft (`kandidatPruefen`, km ou minutes, réglages de la direction) sur le trajet lu. Les « jours de suite » de cette règle décident s'il
+ * vaut la peine de louer ; ici la question est : après cette route, la personne dort-elle sur place ? Ils ne lèvent donc pas le besoin (même règle que la page). Attribué = prouvé par `bettenPruefen` pour la nuit de la Schicht.
+ * → { noetig: true | false | null (trajet non lu), vergeben, gruende } ; à plusieurs, le cas le plus grave.
+ */
+export function bettPruefen(M, { fahrten, personen, betten, id, baustelle, tag, regel }) {
+  const je = personen.map((personId, i) => {
+    const f = fahrten[i], k = M.kandidatPruefen({ entfernung: M.entfernungLesen({ routeKm: f && f.km, routeMinuten: f && f.minuten }), tageInFolge: Infinity, regeln: regel || null })
+    if (k.stand === 'pruefen') return { noetig: null, vergeben: false, gruende: k.gruende }
+    if (!k.kandidat) return { noetig: false, vergeben: false, gruende: k.gruende }
+    const v = betten ? M.bettenPruefen({ unterkuenfte: betten.unterkuenfte, quellen: betten.quellen || {}, bedarfe: [{ engagementId: id, baustelle, naechte: [tag], personen: [{ personId }] }] }).verdikte[0] : null
+    return { noetig: true, vergeben: !!v && v.zustand === 'bereit', gelesen: !!v && !v.gruende.some((g) => g.code === 'BETT_NICHT_GELESEN'), gruende: k.gruende }
+  }), rang = (b) => (b.noetig && !b.vergeben ? 3 : b.noetig == null ? 2 : b.noetig ? 1 : 0)
+  return je.length ? je.reduce((a, b) => (rang(b) > rang(a) ? b : a)) : { noetig: null, vergeben: false, gruende: ['Entfernung und Dauer unbekannt'] }
 }
 
 /**
  * Le départ, après l'accord : une Zusage n'est pas une Abfahrt. Le premier Weg est posé dans une copie de la semaine, puis jugé par `gesamtPruefen`.
  * Ouvert seulement si les personnes, le véhicule, le lit, le matériel et le trajet sont bons. Le trajet est jugé ici : le verdict de l'app ne le regarde pas.
- * wege : { ab (minute du départ), beginn, ende, baustelle, fest, km, kmMatrix, vorher: Set des personnes d'avant, luecken }.
- * → { offen, zustand, gruende: [[domaine, texte]], daneben: [[domaine, texte]], fahrt } ; `offen: false` a toujours au moins une raison ; `daneben` ne ferme rien.
+ * wege : { ab (minute du départ), beginn, ende, baustelle, tag, regel (Unterkunft), fest, km, kmMatrix, vorher: Set des personnes d'avant, luecken }.
+ * → { offen, zustand, gruende: [[domaine, texte]], daneben: [[domaine, texte]], fahrt, bett } ; `offen: false` a toujours au moins une raison ; `daneben` ne ferme rien.
  */
 export function abfahrtPruefen(M, { stand, r, ereignisse, id, montag, heute, aus, wege = {} }) {
-  const o = r.optionen[0], gruende = [], daneben = [], in_ = (l, d, t) => { if (!l.some((q) => q[0] === d && q[1] === t)) l.push([d, t]) }, zu = (d, t) => in_(gruende, d, t)
+  const o = r.optionen[0], gruende = [], daneben = [], betten = { gelesen: null }, in_ = (l, d, t) => { if (!l.some((q) => q[0] === d && q[1] === t)) l.push([d, t]) }, zu = (d, t) => in_(gruende, d, t)
   let zustand = null, neue = []
   if (!o) zu('Team', 'Kein Ersatz gefunden')
   else {
@@ -88,6 +105,7 @@ export function abfahrtPruefen(M, { stand, r, ereignisse, id, montag, heute, aus
     const v = W.gelesen ? M.gesamtPruefen(W.welt).jeEngagement.find((x) => x.engagementId === id) : null
     if (n.abgelehnt.length || !W.gelesen || L(W.welt.personal.zuteilungen).some((z) => z.engagementId === id && String(z.ressourceId) === String(aus))) zu('Team', 'Der Ersatz ist noch nicht im Wochenplan eingetragen')
     if (W.gelesen) neue = [...new Set(L(W.welt.personal.zuteilungen).filter((z) => z.engagementId === id && !(wege.vorher && wege.vorher.has(String(z.ressourceId)))).map((z) => String(z.ressourceId)))]
+    if (W.gelesen) betten.gelesen = W.welt.betten || null
     if (!v) zu('Prüfung', 'nicht gelesen')
     else {
       zustand = v.zustand
@@ -100,7 +118,10 @@ export function abfahrtPruefen(M, { stand, r, ereignisse, id, montag, heute, aus
   if (!fahrt) zu('Fahrt', 'Fahrzeit nicht gelesen')
   else if (wege.ab + fahrt.minuten >= wege.ende) zu('Fahrt', 'Die Fahrt dauert länger als die Schicht')
   else if (wege.ab + fahrt.minuten > wege.beginn) in_(daneben, 'Fahrt', `Ankunft voraussichtlich ${wege.ab + fahrt.minuten - wege.beginn} Minuten nach Schichtbeginn`)
-  return { offen: !gruende.length, zustand, gruende, daneben, fahrt }
+  const bett = bettPruefen(M, { fahrten: fahrtenJe(M, { ...wege, personen: neue, aus }), personen: neue, betten: betten.gelesen, id, baustelle: wege.baustelle, tag: wege.tag, regel: wege.regel })
+  if (neue.length && bett.noetig == null) zu('Bett', 'nicht geprüft: Entfernung nicht gelesen')
+  else if (neue.length && bett.noetig && !bett.vergeben && betten.gelesen) zu('Bett', `${bett.gelesen ? 'nötig und nicht vergeben' : 'nötig, Unterkünfte nicht gelesen'}: ${bett.gruende.join(', ')}`)
+  return { offen: !gruende.length, zustand, gruende, daneben, fahrt, bett }
 }
 
 const lage = (l, text) => ({ gefordert: l.minutenGefordert, gedeckt: l.minutenGedeckt, offen: l.minutenOffen, zuBestaetigen: l.minutenZuBestaetigen, schichten: l.schichten, schichtenOffen: l.schichtenOffen, text: text(l.stunden) })
@@ -128,7 +149,7 @@ export function schichtTatsachen(M, { stand, fall, ma, wo, text, uhr, hofBereit 
   const kandidaten = r.optionen.map((o) => {
     const erste = o.schritte.find((q) => q.personId != null); if (!erste) return null
     const w = o._o ? L(o._o.wahl).find((x) => x.engagementId === ID) : null, b = w ? L(w.besetzung).find((x) => x.neu) : null
-    return { ...person(erste.personId), fahrt: b && b.fahrt ? { art: b.fahrt.art, minuten: b.fahrt.minuten == null ? null : b.fahrt.minuten, text: text(b.fahrt.text) } : null, bett: b && b.unterkunft ? { art: b.unterkunft.art, text: text(b.unterkunft.text) } : null, zustand: w ? w.zustand : null }
+    return { ...person(erste.personId), fahrt: b && b.fahrt ? { art: b.fahrt.art, minuten: b.fahrt.minuten == null ? null : b.fahrt.minuten, text: text(b.fahrt.text) } : null, bett: b && b.unterkunft ? { art: b.unterkunft.art, text: b.unterkunft.art === 'nicht_noetig' ? 'in der App ist kein Bettbedarf eingetragen' : text(b.unterkunft.text) } : null, zustand: w ? w.zustand : null }
   }).filter(Boolean)
   const flotte = L(F.fahrzeuge).map((f) => { const E = f.eigenschaften || {}; return { obj: fzObj(f.id), status: E.status || null, sperre: !!E.sperre, sitze: E.sitze == null ? null : E.sitze, belegt: L2(F.belegt).filter((b) => b.ressourceId === f.id && quer(b.segment, SEG)).length } })
   const status = {}; for (const f of flotte) status[f.status || 'ohne'] = (status[f.status || 'ohne'] || 0) + 1
@@ -142,7 +163,7 @@ export function schichtTatsachen(M, { stand, fall, ma, wo, text, uhr, hofBereit 
 }
 
 /**
- * Le calcul, PUR. M : les outils de l'app { rechnen, weltLesen, berlinTeile, kandidatPruefen, standard, fakten, aktionenNachspielen, gesamtPruefen, berlinMinuten, fahrMinuten, vorlaufMinuten, fahrtRegel,
+ * Le calcul, PUR. M : les outils de l'app { rechnen, weltLesen, berlinTeile, kandidatPruefen, entfernungLesen, bettenPruefen, standard, fakten, aktionenNachspielen, gesamtPruefen, berlinMinuten, fahrMinuten, vorlaufMinuten, fahrtRegel,
  *   schichtenLesen, nettoMinuten, plaetzeVon, scheinVon, fahrerSetzen, optionAnwenden } ;
  * D : { stand (appStand), D1, KENN, mitarbeiter (IQ), regel (Unterkunft, brute ou null), jetzt (ms), fahrt: { km, kmMatrix, gemeinschaften, fahrten, luecken } }.
  */
@@ -196,10 +217,11 @@ export function bezugRechnen(M, D) {
   const lnBlatt = inHaus('berichte', (o) => o.a === 'blatt' && zuBs(o) && (String(o.u).includes(tagDe) || String(o.f).includes(tagDe)) && L(o.l).includes('ma.' + fall.aus))
   const FAHRT = /Fahrt am .*? km/, fahrten = OBJ.flatMap((o, i) => { const q = (o.a === 'brief' || o.a === 'beleg') && zuBs(o) ? L(o.q)[0] || '' : '', km = FAHRT.test(q) ? /, ([\d.,]+) km/.exec(q) : null; return km ? [{ obj: i, km: +km[1].replace('.', '').replace(',', '.') }] : [] })
   const regel = D.regel || null, tageInFolge = 1   // la personne qui remplace n'est proposée que pour ce jour
-  const bett = M.kandidatPruefen({ entfernung: null, tageInFolge, regeln: regel }), betten = welt.betten || {}, STD = M.standard
+  const betten = welt.betten || {}, STD = M.standard
   const jetztTeile = M.berlinTeile(minute), LOS = um + SCHRITTE[5][1], F = D.fahrt || {}
-  const ab = abfahrtPruefen(M, { stand: D.stand, r, ereignisse: fall.ereignisse, id: ID, montag: mo, heute: fall.tagUm, aus: fall.erste[0].ressourceId, wege: { ab: LOS, beginn: e.segment.von, ende, baustelle: e.baustelle, km: F.km, kmMatrix: F.kmMatrix, luecken: F.luecken, vorher: new Set(fall.alle.map((z) => String(z.ressourceId))),
+  const ab = abfahrtPruefen(M, { stand: D.stand, r, ereignisse: fall.ereignisse, id: ID, montag: mo, heute: fall.tagUm, aus: fall.erste[0].ressourceId, wege: { ab: LOS, beginn: e.segment.von, ende, baustelle: e.baustelle, tag, regel, km: F.km, kmMatrix: F.kmMatrix, luecken: F.luecken, vorher: new Set(fall.alle.map((z) => String(z.ressourceId))),
     fest: festeFahrten(F, { tag, baustelle: e.baustelle, beginn: e.segment.von, berlinMinuten: M.berlinMinuten }) } })
+  const { bett, ...abfahrt } = ab, mindest = Number((regel && regel.mindestTageInFolge) || STD.mindestTageInFolge)
   const an = ab.offen ? LOS + ab.fahrt.minuten : null   // la page calcule la suite ; la table des heures garde la Kontrolle fixe
   const tat = schichtTatsachen(M, { stand: D.stand, fall, ma, wo, text, uhr: hm, hofBereit: fzBereit >= 0 ? fzHaus[fzBereit].d : [] })
   return {
@@ -219,10 +241,10 @@ export function bezugRechnen(M, D) {
     optionen: r.optionen.map((o) => ({ rang: o.rang, titel: text(o.titel), satz: text(o.satz), gerettet: o.minutenGerettet, sicher: o.minutenSicher, ma: [...new Set(o.schritte.filter((q) => q.personId != null).map((q) => ma(q.personId)))], schritte: text(o.schritte.map((q) => q.text)), zuBestaetigen: text(o.schritte.flatMap((q) => q.zuBestaetigen || [])), handarbeit: text(o.handarbeit.map((h) => h.text)), warum: text(o.warum), effekte: text(o.effekte.map((x) => x.text)), aktionen: o.aktionen.length })),
     fahrzeug: fzO.length ? fzO[0].obj : null, fzBereit: fzBereit >= 0 ? fzHaus[fzBereit].d.length : null, fzGesamt: H.fz.length,
     funk: { lager: funkLager.map((q) => q.obj), lagerRaum: funkLager.length ? funkLager[0].raum : raumNr('material', /Lager/), baustelle: funkBau.map((q) => q.obj), bauRaum: funkBau.length ? funkBau[0].raum : null, imLager: artikel ? artikel.imLager : null, bestand: artikel ? artikel.bestand : null, reserviert },
-    bett: { stand: bett.stand, kandidat: bett.kandidat, gruende: text(bett.gruende), tageReichen: bett.tageReichen, tageInFolge, regel: regel ? { km: regel.kandidatAbKm, min: regel.kandidatAbMinuten, verkn: regel.kandidatVerknuepfung, tage: regel.mindestTageInFolge, bestaetigtAm: deTag(regel.bestaetigtAm) } : null, standard: { km: STD.kandidatAbKm, min: STD.kandidatAbMinuten, tage: STD.mindestTageInFolge }, unterkuenfte: Array.isArray(betten.unterkuenfte) ? betten.unterkuenfte.length : null, quelle: (betten.quellen || {})['Unterkünfte'] || 'nicht gelesen', fahrten },
+    bett: { stand: bett.noetig == null ? 'pruefen' : bett.noetig ? 'kandidat' : 'kein_kandidat', kandidat: bett.noetig === true, vergeben: bett.vergeben, gruende: text(bett.gruende), tageReichen: tageInFolge >= mindest, tageInFolge, regel: regel ? { km: regel.kandidatAbKm, min: regel.kandidatAbMinuten, verkn: regel.kandidatVerknuepfung, tage: regel.mindestTageInFolge, bestaetigtAm: deTag(regel.bestaetigtAm) } : null, standard: { km: STD.kandidatAbKm, min: STD.kandidatAbMinuten, tage: STD.mindestTageInFolge }, unterkuenfte: Array.isArray(betten.unterkuenfte) ? betten.unterkuenfte.length : null, quelle: (betten.quellen || {})['Unterkünfte'] || 'nicht gelesen', fahrten },
     ln: { blatt: lnBlatt.map((q) => q.obj), raum: lnBlatt.length ? lnBlatt[0].raum : raumNr('berichte', /Nachweis einholen/) },
     fahrtRegel: M.fahrtRegel,   // la règle de l'app { kmh, puffer } : la page n'en écrit pas une seconde
-    abfahrt: { ...ab, gruende: ab.gruende.map(([d, g]) => [d, text(g)]), daneben: ab.daneben.map(([d, g]) => [d, text(g)]), empfohlen: ab.fahrt ? hm(e.segment.von - ab.fahrt.vorlauf) : null },   // empfohlen : l'heure de départ que l'app aurait conseillée
+    abfahrt: { ...abfahrt, gruende: ab.gruende.map(([d, g]) => [d, text(g)]), daneben: ab.daneben.map(([d, g]) => [d, text(g)]), empfohlen: ab.fahrt ? hm(e.segment.von - ab.fahrt.vorlauf) : null },   // empfohlen : l'heure de départ que l'app aurait conseillée
     // l'arrivée est une estimation (départ + trajet), jamais prouvée : personne ne l'a confirmée
     ankunft: { belegt: false, stand: an != null ? 'geschätzt' : 'nicht gelesen', uhr: an != null ? hm(an) : null, spaetestens: hm(e.segment.von), nachBeginn: an != null ? Math.max(0, an - e.segment.von) : null, grund: ab.offen ? null : 'Die Abfahrt ist gesperrt.' },
     ...tat,
@@ -240,9 +262,9 @@ export const teil = {
   schluessel: ['state:unterkunft_entscheidung_regeln', 'state:fahrgemeinschaften', 'state:fahrgemeinschaft'],   // tout le reste vient d'AS, D1 et IQ
   kopieSelbst: ['state:fahrgemeinschaften', 'state:fahrgemeinschaft'],   // lies() le dit déjà : « nicht gelesen » dans les Lücken du trajet
   async rechne(K) {
-    const [{ rechnen }, { weltGemerkt, scheinVon, fahrerSetzen }, { berlinTeile, berlinMinuten }, { kandidatPruefen, ENTSCHEIDUNG_PARAMETER_STANDARD: standard }, { sGet, sGetStand }, { fakten }, { aktionenNachspielen }, { gesamtPruefen }, { FAHRT_REGEL: fahrtRegel, fahrMinuten, vorlaufMinuten }, { schichtenLesen, nettoMinuten, plaetzeVon }, { optionAnwenden }] = await Promise.all([import('../../../planspiel1215/host/plan1222/simkern/index.js'), import('../../../planspiel1215/host/plan1222/simkern/lesen.js'), import('../../../v2/kern/zeit.js'), import('../../../unterkunft/entscheidung.js'), import('../../../../lib/storage.js'),
+    const [{ rechnen }, { weltGemerkt, scheinVon, fahrerSetzen }, { berlinTeile, berlinMinuten }, { kandidatPruefen, entfernungLesen, ENTSCHEIDUNG_PARAMETER_STANDARD: standard }, { sGet, sGetStand }, { fakten }, { aktionenNachspielen }, { gesamtPruefen }, { FAHRT_REGEL: fahrtRegel, fahrMinuten, vorlaufMinuten }, { schichtenLesen, nettoMinuten, plaetzeVon }, { optionAnwenden }, { bettenPruefen }] = await Promise.all([import('../../../planspiel1215/host/plan1222/simkern/index.js'), import('../../../planspiel1215/host/plan1222/simkern/lesen.js'), import('../../../v2/kern/zeit.js'), import('../../../unterkunft/entscheidung.js'), import('../../../../lib/storage.js'),
       import('../../../planspiel1215/host/plan1222/simkern/ereignisse.js'), import('../../../planspiel1215/host/plan1222/simkern/nachspielen.js'), import('../../../v2/szenario/gesamt.js'), import('../../../fahrgemeinschaft/fahrzeit.js'),
-      import('../../../planspiel1215/host/plan1222/simkern/lage.js'), import('../../../planspiel1215/host/plan1222/optimum/weltStoerung.js')])
+      import('../../../planspiel1215/host/plan1222/simkern/lage.js'), import('../../../planspiel1215/host/plan1222/optimum/weltStoerung.js'), import('../../../v2/ressourcen/betten.js')])
     const stand = K.AS.appStand(); if (!stand || !Array.isArray(stand.weeks)) throw new Error('Der Wochenplan ist nicht gelesen.')
     // une clé tombée n'est pas « aucun trajet » : elle est dite à côté
     const lies = (k, feld) => sGetStand(k, null).then((x) => (x.gefallen ? null : L(x.wert && x.wert[feld])), () => null), KW = K.werte.has('KOSTENWELT') ? K.werte.get('KOSTENWELT') : null
@@ -251,7 +273,7 @@ export const teil = {
     const D = { stand, D1: K.D1, KENN: K.KENN, mitarbeiter: K.IQ.mitarbeiter, regel, jetzt: K.jetzt, fahrt }, von = [stand, K.D1, K.KENN, K.IQ, K.heute, JSON.stringify([regel, fahrt])]
     if (letzte && letzte.jetzt <= K.jetzt && K.jetzt <= letzte.bis && letzte.von.every((x, i) => x === von[i])) return { Z_bew: letzte.wert }
     await new Promise((r) => setTimeout(r, 0))   // le calcul du moteur est d'un seul bloc : l'écran respire avant
-    const merk = await kernMerk(K), wert = bezugRechnen({ rechnen: (e, x, o) => rechnen(e, x, { ...o, merk }), weltLesen: (s, m) => weltGemerkt(s, m, merk), berlinTeile, kandidatPruefen, standard, fakten, aktionenNachspielen, gesamtPruefen, berlinMinuten, fahrMinuten, vorlaufMinuten, fahrtRegel, schichtenLesen, nettoMinuten, plaetzeVon, scheinVon, fahrerSetzen, optionAnwenden }, D)
+    const merk = await kernMerk(K), wert = bezugRechnen({ rechnen: (e, x, o) => rechnen(e, x, { ...o, merk }), weltLesen: (s, m) => weltGemerkt(s, m, merk), berlinTeile, kandidatPruefen, entfernungLesen, bettenPruefen, standard, fakten, aktionenNachspielen, gesamtPruefen, berlinMinuten, fahrMinuten, vorlaufMinuten, fahrtRegel, schichtenLesen, nettoMinuten, plaetzeVon, scheinVon, fahrerSetzen, optionAnwenden }, D)
     letzte = { von, wert, jetzt: K.jetzt, bis: wert.quelle ? wert.quelle.jetzt * 60000 : Infinity }
     return { Z_bew: wert }
   },

@@ -24,6 +24,7 @@
 import { durchatmen } from './kontext.js'
 import { gleicherWert } from './vergleich.js'
 import { zeugeNeu, kopieFehler } from './frisch.js'
+import { sitzungVergessen } from './vergessen.js'
 const L = (x) => (Array.isArray(x) ? x : [])
 
 /** Erreurs de forme d'un Teil, en clair. Vide = bon. */
@@ -144,6 +145,7 @@ export async function laufen(K, teile, { nur = null, tabellen = null, reihe = nu
     if (zwischen) try { await zwischen({ bericht: [...bericht], spaeter: spaeter.map((t) => t.name), ms: Date.now() - t0, fehler, gelesen: K.jetzt, abgebrochen: false }) } catch { /* l'écran ne casse pas la lecture */ }
   }
   try {
+    if (K.sb) await sitzungVergessen(tab)   // ce que l'app garde pour la session ne passe pas pour une lecture de ce passage (vergessen.js)
     for (;;) {
       if (!offen.length && !laeuft.size) { if (zweite || zu() || !zuletzt.size) break; await zweiterGang() }
       if (zu()) { for (const t of offen.splice(0)) setz(t, { zustand: 'abgebrochen', ms: 0 }); break }

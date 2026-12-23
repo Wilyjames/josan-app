@@ -68,9 +68,9 @@ export function lesungFuerAutopilot(K, teile, { braucht = AUTOPILOT_BRAUCHT, gut
 export function autopilotLesungNeu(teile, { liste, auf = null, ...wahl }) {
   let gefallen = new Map(); const seither = new Map()
   if (auf) auf((l) => { for (const f of l || []) seither.set(String(f.key), Number(f.am) || 0) })   // die Meldung nennt auch alte, noch offene Fehler: Ihre Zeit entscheidet
-  return (K) => {
+  return (K, vorab = false) => {   // vorab: erster Teil eines Durchgangs, die gemerkten Fehler gelten auch für seinen Schluss
     if (!K) return lesungFuerAutopilot(K, teile, wahl)
-    const offen = (liste() || []).map((f) => String(f.key)), waehrend = [...seither].filter(([, am]) => am >= K.jetzt).map(([k]) => k); seither.clear()
+    const offen = (liste() || []).map((f) => String(f.key)), waehrend = [...seither].filter(([, am]) => am >= K.jetzt).map(([k]) => k); if (!vorab) seither.clear()
     const jetzt = [...new Set([...offen, ...waehrend].map(wort).filter(Boolean))], neu = new Map()
     for (const n of K.werte.keys()) { const w = K.zeiten.get(n) === K.jetzt ? jetzt : gefallen.get(n); if (w && w.length) neu.set(n, w) }
     gefallen = neu; return lesungFuerAutopilot(K, teile, { ...wahl, gefallen })
