@@ -1,6 +1,6 @@
 {
- "am": "2026-12-23T23:10:00.516Z",
- "paket": "index-D9ztZDaj.js",
+ "am": "2026-12-23T23:24:31.713Z",
+ "paket": "index-DCoadeaD.js",
  "migrationen": [
   "20260717000000",
   "20260717000001",
@@ -1825,7 +1825,9 @@
   "20261223662000",
   "20261223662100",
   "20261223662200",
-  "20261223672000"
+  "20261223663000",
+  "20261223672000",
+  "20261223673100"
  ],
  "schalter": {
   "abschluss:lohnkosten_beim_abschluss": "an",
@@ -4304,6 +4306,26 @@
  },
  "funktionen": [
   {
+   "name": "assistent-ki",
+   "version": 8,
+   "am": "2026-11-11T17:00:13.137Z"
+  },
+  {
+   "name": "netz-vorschlaege",
+   "version": 15,
+   "am": "2026-12-14T20:15:53.510Z"
+  },
+  {
+   "name": "push-dispatch",
+   "version": 14,
+   "am": "2026-12-23T12:35:25.408Z"
+  },
+  {
+   "name": "backfill",
+   "version": 19,
+   "am": "2026-11-11T23:07:05.862Z"
+  },
+  {
    "name": "ln-mail",
    "version": 7,
    "am": "2026-12-23T19:38:24.404Z"
@@ -4337,26 +4359,6 @@
    "name": "admin-accounts",
    "version": 24,
    "am": "2026-12-23T15:01:12.351Z"
-  },
-  {
-   "name": "assistent-ki",
-   "version": 8,
-   "am": "2026-11-11T17:00:13.137Z"
-  },
-  {
-   "name": "netz-vorschlaege",
-   "version": 15,
-   "am": "2026-12-14T20:15:53.510Z"
-  },
-  {
-   "name": "push-dispatch",
-   "version": 14,
-   "am": "2026-12-23T12:35:25.408Z"
-  },
-  {
-   "name": "backfill",
-   "version": 19,
-   "am": "2026-11-11T23:07:05.862Z"
   }
  ]
 }
