@@ -1,6 +1,6 @@
 # C2-PLAN-ABLAEUFE (ligne 8)
 
-PRÊT · `ablaeufe`, `ablaufKatalog`, `ablaufBild` · c2/direkt-ablaeufe-1223 @ 0822ef566a9 · égalité 19/19 · 158 ms (38 + 0 + 120, sans `quellen`)
+PRÊT · `ablaeufe`, `ablaufKatalog`, `ablaufBild` · c2/direkt-ablaeufe-1223 @ c47b383d6e2 · égalité 19/19 · 158 ms (38 + 0 + 120, sans `quellen`)
 
 - **Livrent** : ABL, EXTRA (`ablaeufe`, remplace s4.js) ; K7, KH, S117, SP, K1216 (`ablaufKatalog`, remplace f/a6.js et f/a9.js) ; ABLAEUFE, KHN (`ablaufBild`, forme de `ablaeufe.json`).
 - **f/p16.js** refait le calcul de s4.js : prendre ABL et EXTRA partout, il n'y a pas d'ABLNETZ ni d'EXTRANETZ.
@@ -20,4 +20,13 @@ PRÊT · `ablaeufe`, `ablaufKatalog`, `ablaufBild` · c2/direkt-ablaeufe-1223 @ 
 
 Preuve : `BANK_TMP=… node scripts/planspiel-direkt-1223/ablaeufe-gleich.mjs <CLES.tsv> <dossier planspiel-direkt-1223 du bus>`
 
-EN COURS · réserve R2 : un passage complet de tous les Teile prêts, et les trois plus lents.
+## R2 pris (réserve) : un passage complet des Teile prêts
+FINI · `scripts/planspiel-direkt-1223/voller-lauf.mjs` · même branche @ c47b383d6e2. Essai local, rien poussé : les 16 branches `direkt` prêtes ou en cours réunies, 21 Teile et Bauer, tests du dossier 145/145 en UTC. Aucune table écrite directement, aucun refus du serveur.
+
+- **Un passage** : 16,4 s le premier (modules à charger, Node), puis 4,4 s et 4,2 s. 12 Teile sur 21 ont tourné ; 9 attendent un résultat qui n'est livré par personne : AS (`graph`, `eingang`, `folgen`), D1 et KENN (`rest`), BAU, FILES, PROFIL15, MOTTEIL2 (`stunde`). Le total réel sera donc plus long.
+- **Les trois plus lents** (troisième passage) : `quellen` 1,83 s · `einst_katalog` 1,18 s · `kosten` 0,47 s. Banc PGlite dans le même processus : ces durées comptent aussi le travail de la base ; `stau` n'y dit rien du navigateur.
+- **AS d'abord** : il débloque `graph`, donc STUNDE, `einst_wirkung`, `einstellen`, `faden`.
+
+### Deux points à régler en réunissant les branches
+1. **`lauf.js`, conflit entre c2/direkt-lauf-1223 et c2/direkt-rest-1223** (le seul des 16). Garder `trifft` de l'une et `gern` de l'autre dans `betroffen`. Et dans `laufen`, `bereit` doit attendre aussi `gern` : `[...L(t.braucht), ...L(t.gern)].every(…)`. Sans cela, avec trois Teile à la fois, `rest` peut partir avant les Teile qu'il prend s'ils sont là, et les dire « nicht gelesen » à tort. Lu dans le code, pas joué.
+2. **`form/rest.js`, `ablaeufe(S)`** : si les dossiers ne sont pas lus, `S.laufend` est `null`, `S.laufend.map` échoue et toute la partie Abläufe disparaît, catalogue compris. Prendre `l: S.laufend ? S.laufend.map(…) : null` et reporter `S.nichtGelesen` dans `ng`. La page doit alors accepter `l: null`.
