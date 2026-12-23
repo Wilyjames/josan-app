@@ -69,7 +69,7 @@ describe("20261223147400", () => {
   });
   it("personne n'appelle ces fonctions depuis l'app ; l'inverse, puis la reprise", async () => {
     for (const f of ["signale_faelle_zu_1223(timestamptz)", "signal_einsatz_tag(jsonb)", "signal_schicht_vorbei_typen()"]) for (const r of ["anon", "authenticated"]) expect((await q(`select has_function_privilege('${r}', 'public.${f}', 'execute') x`))[0].x, f).toBe(false);
-    const def = async () => (await q("select prosrc s from pg_proc where proname = 'signale_v2_digest_zustellen'"))[0].s;
+    const def = async () => (await q("select prosrc s from pg_proc where proname = 'signale_v2_digest_zustellen'"))[0].s.replace('{"view":"todos"}', '{"view":"notifications"}');   // 150100 change ce lien après coup ; à rejouer après toute reprise de 147500
     const lade = (p) => W.exec(__anwenden(() => fs.readFileSync(p, "utf8")));
     const V = "20261223147500_signal_abgelaufen_1223", mit = await def(); await lade(`supabase/rollback/${V}_inverse.sql`); const neu = await def(); expect(neu).not.toBe(mit);   // 147500, posée après, part d'abord
     await W.exec("create or replace function cron.unschedule(job_name text) returns boolean language sql as $f$ with d as (delete from cron.job where jobname = job_name returning 1) select exists (select 1 from d) $f$");

@@ -155,7 +155,7 @@ const SPAETER = [
   "const absage = (absageZurueckAn() || erledigtSiebenAn()) && istAbsageN",
   "if (r.ok) { maNachrichtWeg([m]); problemGlockeWeg(m); }"
 ];
-const MEHR = {"src/modules/maTeamB1/TeamFil.jsx": 12, "src/modules/maTeamB1/DispoFaden.jsx": 2};   // lignes ajoutées par ces lots
+const MEHR = {};   // les lignes ajoutées par ces lots sont déjà ôtées par vorGewollt
 describe("④ AUS à l'octet · forme des fichiers touchés (lot 2)", () => {
   it("même nombre de lignes qu'à b1eebe51f3 ; chaque ligne changée porte la clé", () => {
     try { execFileSync("git", ["cat-file", "-e", BASIS], { cwd: WURZEL, stdio: "ignore" }); } catch { return; }
