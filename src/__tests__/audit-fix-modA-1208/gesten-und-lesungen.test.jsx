@@ -159,8 +159,14 @@ describe("A7 · Verbandbuch : « nicht nötig » n'est plus une impasse", () => 
     const baum = await rendern(<Verbandbuch toast={() => {}} />, R);
     const knopf = finden(baum, "data-anker", "verbandbuch.bg-doch-erstattet");
     expect(knopf, "aucun geste pour une AU prolongée après « nicht nötig »").toHaveLength(1);
+    // A3 lot 3 (a2752026ba9, 23.12) : sans date, le serveur écrivait « heute » ; maintenant rien ne part avant que la date soit choisie
     knopf[0].props.onClick(); await ruhe();
-    expect(rufe.filter((x) => x.name === "verbandbuch_bearbeiten").map((x) => x.args)).toEqual([{ p_id: ZEILE.id, p_bg: "erstattet", p_bg_am: null }]);
+    expect(rufe.filter((x) => x.name === "verbandbuch_bearbeiten")).toEqual([]);
+    const feld = finden(baum, "type", "date"); expect(feld, "le champ de date de la Unfallanzeige").toHaveLength(1);
+    feld[0].props.onChange({ target: { value: "2026-12-07" } }); await ruhe();
+    const danach = await rendern(<Verbandbuch toast={() => {}} />, R);
+    finden(danach, "data-anker", "verbandbuch.bg-doch-erstattet")[0].props.onClick(); await ruhe();
+    expect(rufe.filter((x) => x.name === "verbandbuch_bearbeiten").map((x) => x.args)).toEqual([{ p_id: ZEILE.id, p_bg: "erstattet", p_bg_am: "2026-12-07" }]);
     Ar._bancClientSetzen(null);
   });
 });

@@ -6,7 +6,7 @@ import { jsxElement, jsxAusfuehren } from "./_app.js";
 
 const glocke = (data) => jsxAusfuehren(jsxElement("NotificationBell", "who={glockeWer}"), {
   NotificationBell: "NotificationBell", glockeWer: "dispo:1", props: { toast: "TOAST" }, data,
-  oeffneZiel: (z) => z, sicheresZiel: (n, o) => ({ n, o }), drole: "verwaltung",
+  oeffneZiel: (z) => z, sicheresZiel: (n, o) => ({ n, o }), drole: "verwaltung", allow: "MENU",
 });
 
 describe("A.u-app2 · P087-F6 — la cloche reçoit les semaines du plan", () => {
@@ -19,7 +19,7 @@ describe("A.u-app2 · P087-F6 — la cloche reçoit les semaines du plan", () =>
     expect(el.props.who).toBe("dispo:1");
     expect(el.props.toast).toBe("TOAST");
     expect(el.props.stammdaten).toBe(sd);
-    expect(el.props.onOpen("N")).toEqual({ n: "N", o: { art: "dispo", drole: "verwaltung" } });
+    expect(el.props.onOpen("N")).toEqual({ n: "N", o: { art: "dispo", drole: "verwaltung", menu: "MENU" } });
     expect(Object.keys(el.props).sort()).toEqual(["onOpen", "stammdaten", "toast", "who", "wochen"]);
   });
   it("sans données : wochen est faux, la cloche ne casse pas", async () => {
