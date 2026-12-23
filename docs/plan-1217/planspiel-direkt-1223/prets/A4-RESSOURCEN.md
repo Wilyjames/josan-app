@@ -75,3 +75,10 @@
 - Tests au 6406c5e4a15 : 20 823 verts, 21 rouges, les mêmes 21 sur la base. Au 73c3185c213 (Fahrgemeinschaft, gemeinsam, v2, gardes) : 12 798 verts, 21 rouges : 18 aussi sur la base, 2 à moi, corrigés et rejoués, 1 sous charge (« Krise »), vert rejoué seul.
 - Pas joué : la suite entière du dépôt, la vraie base, « Ja, übernehmen » au banc.
 - Rouges de la base à donner à leurs auteurs : `verwaltung/UrlaubVoraus` et `koordination/HauptZahl` ne sont pas déclarés dans `audit-schirm-rendu`. Tant qu'ils y sont, ils cachent les oublis des autres.
+
+## Lot 15, 23.12. au soir : PRÊT, `c4/app-a4-ressourcen-1223` @ 79381961d62
+
+- Material en fiches, Kraftstoff : le coût après les demandes, « Ja, übernehmen » joué. Détail : inventaire, « Lot 15 ». Clé éteinte, pas de migration.
+- Contient le lot 14 et `c4/app-gesamt-next-1223` @ 084f3df40cb.
+- Tests : 17 882 verts, 38 rouges, les mêmes 38 sur la base. La base contient mon lot 13 ; les messages relus ne nomment aucun de mes fichiers. Pas joué : la suite entière du dépôt, la vraie base.
+- À décider : le bouton « Szenario … übernehmen » offert à des profils que le serveur refuse.

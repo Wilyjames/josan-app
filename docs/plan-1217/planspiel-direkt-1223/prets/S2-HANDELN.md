@@ -1,6 +1,6 @@
 # PRÊT · S2-HANDELN · lot 20, « Der Zwilling » : qui agit, Tankbeleg, une seule question (23.12.2026, soir)
 
-App : `c4/s2-zwilling-zustaendig-1223` @ `6bff6743cfc`, deux commits sur `c4/app-gesamt-1223` @ `493e00334e5`. Page : `c4/s2-tankbeleg-1223` @ `e8797640654`, un commit sur `c4/seite-1223` @ `f91dd7371ac` ; le même en patch : `prets/S2-HANDELN-tankbeleg-seite.diff`.
+App : `c4/s2-zwilling-zustaendig-1223` @ **`66a8687b21b`** (pas `6bff6743cfc` : là, le Ja du Wochenkontingent n'écrivait rien), trois commits sur `c4/app-gesamt-1223` @ `493e00334e5`. Page : `c4/s2-tankbeleg-1223` @ `e8797640654`, un commit sur `c4/seite-1223` @ `f91dd7371ac` ; le même en patch : `prets/S2-HANDELN-tankbeleg-seite.diff`.
 
 - **« Niemand zuständig »** : quand la ligne ne dit pas qui agit, le profil vient du catalogue. Rechnung fehlt → LN-Management ; Stunden ohne LV-Position → Projektmanager ; Schicht nicht bestätigt → Einsatzleitung ; Träger ohne Recht, Vertretung ohne Recht → Administrator ; Tankbeleg fehlt → Kraftstoff. Le passage du Zwilling en retard, freiné ou non parti → Administrator. Seul le nom affiché change, aucun droit. Sans clé.
 - **Le banc** `motor-zustaendig-1223` rougit si une règle du catalogue ou un événement n'a pas de profil.
@@ -14,7 +14,8 @@ App : `c4/s2-zwilling-zustaendig-1223` @ `6bff6743cfc`, deux commits sur `c4/app
 
 - **Preuve** : bancs neufs verts, dont la migration (clé éteinte, allumée, six cas où elle doit encore sonner, retour, rejeu) ; `motor`, `planspiel1215/lesen`, `planspielFassung`, `zwillingNeu`, `vernetzung`, `stammdaten` joués ; page : `test-57-tankbeleg` (neuve) 2 sur 2 à 390 et 1440 ; l'app se bâtit.
 - **Rouges d'avant ce lot, inchangés** : `pont-projekte` (22 au lieu de 21), `referenzen20.gen.json` pas à jour, `test-25-stellen` D1 à 390 (« blockiert » dans 7 Tafeln).
-- **Pas fait** : la suite entière du dépôt ; un essai à l'écran de la question unique ; la vraie base, donc le compte des 18 cas après la pose n'est pas vérifié.
+- **À l'écran, app montée, 360 et 1440** (`scripts/zwilling-neu-1223/kontingent-einmal.mjs`, base inventée relue après chaque geste) : 36 contrôles sur 36. Nein n'écrit rien et la question ne revient pas ; Ja écrit exactement les 24 personnes demandées, une ligne chacune au Verlauf ; Rückgängig rend tout. **Trouvé et réparé** : un ordre du Zwilling ne garde que du texte et des nombres ; la liste des personnes s'y perdait, donc le Ja échouait.
+- **Pas fait** : la suite entière du dépôt ; la vraie base, donc le compte des 18 cas après la pose n'est pas vérifié.
 
 ---
 

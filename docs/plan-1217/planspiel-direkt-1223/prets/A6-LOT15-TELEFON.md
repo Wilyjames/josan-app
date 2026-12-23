@@ -1,6 +1,6 @@
 # A6 · lot 15 · Material, Unterkunft, QM au téléphone (390 px)
 
-- Branche `c4/app-a6-leitung-1223`, sha `82de82bf7b79d48b9b918d3a05cdcfa39088289f`, sur `c4/app-gesamt-next-1223` @ 26f7418458f. Aucune clé, aucune migration.
+- Branche `c4/app-a6-leitung-1223`, sha `2a0ab3a4dece0767c9d9a03a61645225b8abac2a`, réunie avec `c4/app-gesamt-next-1223` de 22:50. Aucune clé, aucune migration.
 - **Méthode** : 14 vues et une vingtaine de formulaires ouverts dans l'app montée (monde inventé), largeur 390 px, mesurés (texte coupé, débordement, cible trop petite, colonne hors de l'écran) et regardés. Images avant (gauche) et après (droite) : `bilder-A6-LOT15`.
 
 ## Trouvé et corrigé (8)
@@ -29,3 +29,5 @@ Au téléphone, article neuf, article changé et ligne de la semaine : enregistr
 - La série entière n'a pas été jouée (arrêtée, trop longue), ni les bancs `lauf4/liens`, `c2-prod-r0` et `lohnmonat-feiertage` sur la base.
 
 **Pas vérifié** : un vrai téléphone ; Kaution, Schlüssel, fichiers joints, Ausgabe de matériel, Entscheidung festhalten ; la vitesse.
+
+Après la réunion : 3 872 essais rejoués, 5 rouges. 3 étaient déjà sur la base, 2 (`KraftstoffLeitstand.jsx`, onglets sans emoji) viennent d'un lot réuni entre-temps, pas de moi : une ligne à nommer par son auteur.

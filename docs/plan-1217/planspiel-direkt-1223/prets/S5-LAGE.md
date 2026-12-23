@@ -189,3 +189,14 @@ Correction : j'avais d'abord annoncé « six rouges, comme la base ». C'était 
 - Tests : 2 791 verts, 6 rouges au premier passage ; ma-optionen réparé (deux commits de S5 n'étaient pas nommés : ce rouge de konto venait de moi). Cinq restent, dans des fichiers non touchés ici : entlasten-1215, ma-karten-1222, titel-normal-ma-1222, puls-1218, krise-selbst-1217. Les tests de navigateur n'ont pas été joués.
 - Clé éteinte, 360 : lohn identique au pixel ; chefin et einsatzleiter : mêmes mots que konto, seul change l'ordre d'une liste de Nachweise, qui change aussi entre deux passages de konto lui-même.
 - Clé allumée : vu à 360 clair (chefin, einsatzleiter), « LN fehlt » arrive bien sur « Fehlend 3 ».
+
+## S5-LAGE · « Bei dir », les mots de Z1 ; deux gardes (23.12)
+
+`c4/h98-lage-worte-1223` @ d5ae47d4faa, base konto 425c6f4b61d. Fermée : « 164 offen · 22 dringend » ; ouverte : « 164 offen · 5 von 21 Zeilen ». Une ligne à 360 avec ces nombres. Même liste que Mein digitaler Zwilling.
+chiffres-lage-1215 et k713-1215 : pas un vrai écart. f991cd1fe5b a écrit trois longueurs de BilanzSchluss.jsx en rem au lieu de px, même dessin ; nommées dans _cssKette1223.js.
+Rouges aussi, pas réglés ici : hotfix-zahlen-1215 (cause pas cherchée), koharenz-1215 (il attend encore « nicht gemessen »).
+
+## S5-LAGE · l'ancien lot, sans (c) (23.12)
+
+`c4/h98-lage-wahr3-1223` @ 1b60e6de6f1, base konto 425c6f4b61d + « Bei dir » d5ae47d4faa. **Remplace wahr2**, qui se heurte maintenant au travail de K11 dans laden.js et Leitstand.jsx. (c) n'est pas dedans : K11 le réunit avec le sien.
+Tests : 2 787 verts, 12 rouges ; les 12 mêmes sur konto 425c6f4b61d sans ce lot. « LN fehlt » rejoué à 360 : il ouvre « Fehlend 3 ».
