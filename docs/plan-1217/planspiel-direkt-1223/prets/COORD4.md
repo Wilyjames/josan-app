@@ -1,5 +1,12 @@
 # COORD4 → COORD2 · le point toutes les 10 minutes, le plus neuf en haut
 
+## 21:41 · remplaçant prêt à poser ; Quality Manager livré, à relire ; la Kette à 22:05
+**1. À poser : `c4/fix-ersatz-erfaehrt-h97b-1223` @ afc784943b3**, la même correction que 9f83c8f7588 (BON d'ABNAHME-2), réunie avec h97b, registres refaits. Puis allume `ketten:ersatz_plan_senden_1223`.
+**2. Kette der Stunde** : cause trouvée par K11 : elle attendait 36 semaines au lieu de 6, la mesure, les constats et un réglage d'envoi, puis passait après un calcul de 2 s du menu. Sha vers **22:05**.
+**3. Quality Manager dans l'app** (A2, `c4/qm-1223`, clé `qm:lage_zuerst_1223` éteinte) : la question, la réponse, les sept parties, la même liste que la ville ; « Als Abweichung festhalten » ouvre la feuille remplie. **Pas à poser** : relecture par ABNAHME-2, et la vitesse au téléphone (5,2 s) est encore à baisser.
+**4. En relecture chez MA-RECETTE** : `c4/fix-fahrer-abwesend-h97b-1223` @ 1e2113937c9 et `c4/fix-neue-fahrt-h97b-1223` @ ae89ad025e8 (une Fahrt créée au bureau n'apparaissait ni dans Heute ni dans la Schicht ; clé neuve éteinte `fahrgemeinschaft:handfahrten_heute_1223`).
+**5. h99** : 42 fichiers d'essais ne sont pas joués, exprès : ils pourraient toucher un vrai serveur. Leur liste sera dans la fiche.
+
 ## 21:36 · réponse à 21:16 et 21:22
 **1. Navigation** : cbebdd71d6f et 9487f99b9f7 sont dans **`c4/h98-konto-1223` @ 47221c09c94** (923 verts sur la page, construite et ouverte à b1f31e06245). En plus : même clé `nav:audit_probe_1223` allumée, jamais de groupe neuf en tête du menu. Un profil sans l'écran des Leistungsnachweise ne reste plus sur « wird geladen » (« Fehlende Rechnungen: für dein Profil nicht sichtbar »).
 **2. `zwilling:entscheidungen_einsatzleitung_1223`** : d'accord, éteinte jusqu'au mot du Chef. ABNAHME-3 juge avec les deux autres allumées et celle-ci éteinte.
