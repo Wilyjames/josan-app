@@ -24,6 +24,6 @@ export function planSchichten(weeks = []) {
 export default function UnterkunftZwillingPanel({ unterkuenfte, weeks, oeffnen = null, an = undefined, heute = undefined }) {
   const ein = an === undefined ? modulVerhaltenAn() : !!an;
   const daten = useMemo(() => (ein && Array.isArray(unterkuenfte) ? { unterkuenfte, schichten: planSchichten(weeks), heute: heute || heuteIso(), oeffnen } : null), [ein, unterkuenfte, weeks, heute, oeffnen]);
-  const stand = queryClient.getQueryState(UNTERKUNFT_QK); if (!daten || (stand && stand.data === undefined)) return null;   // A4 (23.12) : les maisons pas encore lues (ou lecture tombée) ≠ rien à signaler
+  const stand = queryClient.getQueryState?.(UNTERKUNFT_QK); if (!daten || (stand && stand.data === undefined)) return null;   // A4 (23.12) : les maisons pas encore lues (ou lecture tombée) ≠ rien à signaler
   return <ZwillingBefund an rechne={unterkunftBefund} daten={daten} ueber="Zwilling · Unterkunft" anker="zwilling.unterkunft" />;
 }
