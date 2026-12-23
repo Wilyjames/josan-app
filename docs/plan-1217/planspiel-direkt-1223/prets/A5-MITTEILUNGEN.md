@@ -248,3 +248,11 @@ Fiche à part : `C4-KLARE-SAETZE.md`. App `c4/klare-saetze-h97b-1223` @ eea138c0
 
 ## Lot 26 · « Eskalation: Dokument läuft ab » dit qui et quel document
 `c4/eskalation-dokument-1223` (base h97b 3e990376b56). Migration `20261223540200` + retour, **pas posée**, sans clé. Le texte commence par « {Person} · {Nachweis} — bis TT.MM.JJJJ. ». Seulement pour qui a l'écran Nachweise et le droit sur cette pièce ; médical : seulement avec le droit médical. Les autres gardent le texte d'hier, au caractère près. Le téléphone montre « Dokument-Hinweis ». Banc PGlite de bout en bout : 8 verts. Limite : un Nachweis non médical se lit aussi par `glocke_meldungen` pour les autres comptes du bureau, comme la cloche « Dokument läuft ab » d'aujourd'hui.
+
+## Lot 23 sur la production h97b
+`c4/fix-lohn-plan-ungelesen-h97b-1223` @ 2928c45179b, base 3e990376b56. h97b porte déjà les deux premiers commits (réunis par MA-3) : il manquait **un seul commit**. Conflits : trois endroits de `LohnBereich.jsx`, un de `PruefassistentPanel.jsx` ; les deux côtés gardés. Aucun fichier de calcul touché, aucune clé, aucune migration.
+- App montée, monde inventé, plan lu en entier : septembre à décembre, puis novembre clos et décembre après : tout le texte de l'écran et le fichier CSV de chaque mois **identiques à l'octet** à h97b (57 114 octets). La photo du mois clos est la même ; seuls l'heure et le numéro de la trace changent. DATEV : même question des deux côtés, pas de fichier comparé.
+- KW 42 abîmée. h97b : novembre fermé (export, Freigabe, Abschluss). Avec la correction : octobre reste fermé et nomme KW 42 ; novembre pose la question ; « Abbrechen » : aucun fichier ; oui : le fichier, l'Abschluss passe, la trace est dans `event_log` (geste, semaine). 390 : rien ne déborde.
+- Tests : Lohn et Abschluss 4 106 verts ; 288 fichiers qui lisent ces écrans : 4 358 verts, 3 rouges, les mêmes sur h97b seule (`agenten-fix-a9-ronde8` K-1926, `hint-err-warn-paie-chromium` ⑥ deux fois).
+
+Klare Sätze : tête `c4/klare-saetze-h97b-1223` @ 0a140bc6686 (une Baustelle posée à la fin de la semaine ne change pas le rang : le nom reste).
