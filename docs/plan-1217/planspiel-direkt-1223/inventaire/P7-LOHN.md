@@ -35,8 +35,14 @@ Les bancs s'appellent `src/modules/lohn/__tests__/p7-*-1223*.test.js`.
 | « Kondition entfernen » enlevait aussi le Fixgehalt des mois d'avant encore ouverts | novembre : rien → 2 000 € ; décembre sans Fixgehalt dans les deux cas | la même | le même, et un vrai clic | FAIT, à relire |
 | PDF du Mitarbeiter-Verlauf : le Soll Büro courant valait pour tous les mois | Soll 120 h partout → 80 h en novembre, 120 h en décembre | la même | le même | FAIT, à relire |
 | Büro : on change de mois, le formulaire garde la condition de l'ancien mois | sans objet → novembre montre 2 000 | la même | vrai clic, pas de banc à lui | FAIT, à relire |
+| Trouvé par RECETTE, déjà en production : un Urlaub ou un Krank accordé au-delà de la sortie est payé (chantier, fiche gardée) | sortie le 10.12, absence jusqu'au 18.12 : 1 280 € → 512 € | `lohn:nach_austritt_unbezahlt_1223` | `p7-nach-austritt` 5/5 | FAIT, à relire |
+| Trouvé par RECETTE dans ma clé : un Krank des quatre premières semaines d'un sorti était payé | 1 024 € → 384 € (= avec la fiche) | `lohn:austritt_abwesenheit_1223` | `p7-austritt-abwesenheit` ④ | FAIT, à relire |
+| Trouvé dans ma clé : « Entfernen » archive les Anträge de la personne, son Urlaub et son Krank restaient donc perdus dans la vraie app, même clé allumée | 2 304 € → 2 816 € (= avec la fiche) | la même | le même, ⑤ | FAIT, à relire |
+| Trouvé par RECETTE dans ma clé (R7) : poser, retirer, reposer, retirer, et les mois du premier retrait redevenaient payés | mars et avril : 1 000 € → rien ; 37 suites fausses sur 5 000 → 0 | `lohn:buero_kondition_monat_1223` | `p7-buero-kondition-monat` 13/13 | FAIT, à relire |
 
 ## Vérifié, rien à corriger
+- Clés neuves éteintes, base c8df5beecde contre 0f0be5e8904, épreuve au hasard de RECETTE sur 400 mois : 2 000 lignes de paie, DATEV et Büro compris, 0 centime d'écart.
+- Les deux clés de sortie allumées : fiche retirée ou fiche gardée avec la sortie, 0 écart sur les mêmes 400 mois.
 - Vertragswochenstunden sans garde de mois clos : ce réglage nourrit le Stundenkonto et le contingent, pas le Brutto.
 
 ## Vrais clics, app montée, mêmes gestes avant (c8df5beecde) et après (a0e663b9ebc)
@@ -62,3 +68,4 @@ Retiré de la liste : le tableau des Konditionen à 1440 px. Il défile dans son
 ## Questions pour le Chef
 1. Un contrat qui change exprès au milieu d'un mois : combien d'heures doit-on ce mois-là ? Proposition : partager selon les jours de travail de chaque contrat.
 2. Un Vorschuss repris puis accordé de nouveau garde son ancienne échéance. Proposition : une nouvelle échéance.
+3. Une personne licenciée à cause de sa maladie garde parfois le Krank payé après la sortie (EFZG § 8). L'app ne connaît pas la raison d'une sortie. Proposition : l'app s'arrête à la sortie, et ce cas rare se paie à la main.
