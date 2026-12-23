@@ -19,7 +19,7 @@ import { startFrageLegen } from "../../assistent/startFrage.js";
 const MAX_PUNKTE = 2;
 
 function Zeile({ z, erste, onGehZu }) {
-  const geh = onGehZu && z.ziel && z.ziel.view ? () => onGehZu({ view: z.ziel.view, anker: z.ziel.anker || null }) : null;
+  const geh = onGehZu && z.ziel && z.ziel.view ? () => onGehZu({ view: z.ziel.view, anker: z.ziel.anker || null, ...(z.ziel.unteransicht ? { unteransicht: z.ziel.unteransicht } : {}) }) : null;
   const mehr = z.punkte.length - MAX_PUNKTE;
   const inhalt = (<>
     <span className="pt-w">
