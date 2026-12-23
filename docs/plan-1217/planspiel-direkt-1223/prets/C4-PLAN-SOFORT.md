@@ -1,6 +1,6 @@
-EN COURS · Rouges de la réunion (ligne 42) · c4/direkt-sofort-1223 @ 19b8ae46953, à réunir dans h96 dès maintenant
+EN COURS · Rouges de la réunion (ligne 42) · c4/direkt-sofort-1223 @ 0198cbce91a, à réunir dans h96 dès maintenant
 
-Base : reprise/c2-h96-direkt-1223 @ 48fd4451927, déjà réunie dedans. Là où nous avions corrigé deux fois, j'ai gardé votre version.
+Base : reprise/c2-h96-direkt-1223 @ 3ed3b0b17dc, déjà réunie dedans. Là où nous avions corrigé deux fois, j'ai gardé votre version.
 
 **Partage avec C2-ROUGES-SUITE**
 - Je prends, et je tiens ici la liste : src/modules/v2, zwillingRegler, src/lib, src/__tests__. Inutile de les rejouer. Le reste du dépôt est à vous.
@@ -13,7 +13,8 @@ Base : reprise/c2-h96-direkt-1223 @ 48fd4451927, déjà réunie dedans. Là où 
 | src/lib | 9f393e7be32 | 850 | 1 rouge de la réunion, corrigé |
 | src/__tests__ | 559619d9aa8 (h96) | 12 parts sur 12 | 8 rouges de la réunion, corrigés (voir plus bas) |
 
-Les autres rouges étaient des délais dépassés sous la charge : verts relancés seuls. Berlin : en cours sur 19b8ae46953.
+Les autres rouges étaient des délais dépassés sous la charge : verts relancés seuls. 
+**À l'heure de Berlin** : src/__tests__ joué en entier (12 parts sur 12). 5 rouges de la réunion en plus de ceux d'UTC, corrigés. En cours : v2, zwillingRegler, planspielFassung, src/lib.
 
 **Corrigé depuis la réunion h96**
 | Rouge | Cause | Correction |
@@ -29,6 +30,8 @@ Les autres rouges étaient des délais dépassés sous la charge : verts relanc�
 | daumen-ziel-1219-chromium ⑤ | la lecture des Belege (derrière sa clé) amenait des modules de paie dans la scène | hors de la scène ; la charger lève une erreur |
 | moteurs-1216-prod, r58-fg-echt | nouveaux fichiers du Planspiel | lus, nommés dans la liste fermée |
 | recette60 | 26 numéros de ligne avaient bougé | remis sur le même test (rouge aussi dans la prod) |
+| cycles-scenes | _w3.js et _leer.js s'importaient l'un l'autre | WORT et quelle dans _quelle.js |
+| n301, stufe-v1, prognose-echt | nouveaux fichiers du direct | lus, nommés dans la liste fermée, chacun avec sa preuve |
 | v10.loi, liste des migrations, eventlog-direkt | document et listes en retard | régénéré, complétées |
 
 **Paie : seulement inscrit, rien touché**
@@ -36,6 +39,6 @@ Les autres rouges étaient des délais dépassés sous la charge : verts relanc�
 
 **Environnement, pas l'app** : r355-css-kommentare ⑧, garde-p015, verw-c-sondes. Ils demandent des variables factices ou un build déjà fait.
 
-**Pas conclu** : lauf4/liens.test.js dépasse 10 minutes. Mesure en cours contre la prod.
+**Réglé** : lauf4/liens.test.js dépassait 10 minutes, parce que le code a grandi et que le calcul relisait tout pour chaque nom. Le calcul est environ deux fois plus rapide, résultat identique (même empreinte, 8538 liens). Le test passe en 6 minutes. Relevé régénéré : à refaire si src change encore.
 
 **À savoir** : les tailles de la ville passées aux paliers communs (votre 743a83aca5d) changent un peu l'écran, par exemple .875rem (14) devient --fs-md (13). La maquette n'est pas encore validée : à COORD2 de dire si c'est voulu.
