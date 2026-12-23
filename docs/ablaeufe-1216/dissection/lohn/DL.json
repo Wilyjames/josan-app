@@ -3110,7 +3110,7 @@
    "id": "lohn.anomalienErkennen",
    "titel": "Zeilen aus dem Lohnergebnis bauen und zwölf Regeln anwenden (Zukunft, 0 h, Überschneidung, ohne Durchführung, unbestätigt, doppelt, >14 h, abwesend, Zuschlag, AZK, Vorschuss, Kraftstoff, Vertrag, Zulage)",
    "schreibt": "nichts (reine Berechnung)",
-   "ecran": "src/modules/lohn/components/PruefassistentPanel.jsx:108",
+   "ecran": "src/modules/lohn/components/PruefassistentPanel.jsx:106",
    "ausloeser": "lecture",
    "profil": "lohn",
    "recht": "src/modules/lohn/rechte.js:27",
@@ -3131,7 +3131,7 @@
    "id": "lohn.beifahrerKopf",
    "titel": "Kopfsatz ‚Monat abschließbar?‘ mit blockierenden Ursachen",
    "schreibt": "nichts (Anzeige)",
-   "ecran": "src/modules/lohn/components/PruefassistentPanel.jsx:108",
+   "ecran": "src/modules/lohn/components/PruefassistentPanel.jsx:106",
    "ausloeser": "lecture",
    "profil": "lohn",
    "recht": "src/modules/lohn/rechte.js:92",
@@ -3152,7 +3152,7 @@
    "id": "lohn.pruefungMelden",
    "titel": "Ursachen-Typen und Rollen in die Zwillings-Warteschlange",
    "schreibt": "Zwillings-Zustand (Sinn lohn_pruefung, geschützt)",
-   "ecran": "src/modules/lohn/components/PruefassistentPanel.jsx:136",
+   "ecran": "src/modules/lohn/components/PruefassistentPanel.jsx:132",
    "ausloeser": "lecture",
    "profil": "lohn",
    "recht": "src/modules/zwillingZustand/zustand.js:19",
@@ -3163,7 +3163,7 @@
    "notiz": "D5bis, DL.lohn.pruefAnomalien",
    "aktiv": true,
    "wo": [
-    "src/modules/lohn/components/PruefassistentPanel.jsx:108"
+    "src/modules/lohn/components/PruefassistentPanel.jsx:106"
    ]
   },
   {
@@ -4347,7 +4347,7 @@
      "auch": [],
      "rechtZeile": null,
      "stufen": {
-      "1": "Regler ohne Wirkung: kein Signal an den Zwilling; anschließen: Ereignis als Sinn melden (wie useLohnPruefMelden, PruefassistentPanel.jsx:101).",
+      "1": "Regler ohne Wirkung: kein Signal an den Zwilling; anschließen: Ereignis als Sinn melden (wie useLohnPruefMelden, PruefassistentPanel.jsx:104).",
       "2": "Regler ohne Wirkung: der Zwilling legt heute keinen Vorschlag vor; anschließen: Vorschlag aus dem Ereignis in die Warteschlange (Zwillings-Sinn) mit vorausgefüllten Werten.",
       "3": "Heute: Eingabe, beim Blur Pflichtgrund-Frage falls Geldquelle, dann Schreiben.",
       "4": "Regler ohne Wirkung: Selbst in Grenzen ist für die Paie gesperrt (Modul lohn → Deckel 1, supabase/migrations/20261214120200_autopilot_autonomie.sql:111; Domäne lohn fehlt in src/lib/autopilot/autopilot.js:12); anschließen nur über einen eigenen Lohn-Regler mit Betragsgrenze und Standard 1.",
@@ -4378,7 +4378,7 @@
      "auch": [],
      "rechtZeile": null,
      "stufen": {
-      "1": "Regler ohne Wirkung: kein Signal an den Zwilling; anschließen: Ereignis als Sinn melden (wie useLohnPruefMelden, PruefassistentPanel.jsx:101).",
+      "1": "Regler ohne Wirkung: kein Signal an den Zwilling; anschließen: Ereignis als Sinn melden (wie useLohnPruefMelden, PruefassistentPanel.jsx:104).",
       "2": "Regler ohne Wirkung: der Zwilling legt heute keinen Vorschlag vor; anschließen: Vorschlag aus dem Ereignis in die Warteschlange (Zwillings-Sinn) mit vorausgefüllten Werten.",
       "3": "Heute: Stunden + Grund, Klick „Korrektur buchen“.",
       "4": "Regler ohne Wirkung: Selbst in Grenzen ist für die Paie gesperrt (Modul lohn → Deckel 1, supabase/migrations/20261214120200_autopilot_autonomie.sql:111; Domäne lohn fehlt in src/lib/autopilot/autopilot.js:12); anschließen nur über einen eigenen Lohn-Regler mit Betragsgrenze und Standard 1.",
@@ -4409,7 +4409,7 @@
      "auch": [],
      "rechtZeile": null,
      "stufen": {
-      "1": "Regler ohne Wirkung: kein Signal an den Zwilling; anschließen: Ereignis als Sinn melden (wie useLohnPruefMelden, PruefassistentPanel.jsx:101).",
+      "1": "Regler ohne Wirkung: kein Signal an den Zwilling; anschließen: Ereignis als Sinn melden (wie useLohnPruefMelden, PruefassistentPanel.jsx:104).",
       "2": "Regler ohne Wirkung: der Zwilling legt heute keinen Vorschlag vor; anschließen: Vorschlag aus dem Ereignis in die Warteschlange (Zwillings-Sinn) mit vorausgefüllten Werten.",
       "3": "Heute: frage mit Pflichtgrund, Ausführung nach Ja.",
       "4": "Regler ohne Wirkung: Selbst in Grenzen ist für die Paie gesperrt (Modul lohn → Deckel 1, supabase/migrations/20261214120200_autopilot_autonomie.sql:111; Domäne lohn fehlt in src/lib/autopilot/autopilot.js:12); anschließen nur über einen eigenen Lohn-Regler mit Betragsgrenze und Standard 1.",
@@ -9201,7 +9201,7 @@
    "ereignis": {
     "art": "app_eingabe",
     "text_de": "Der Prüfassistent-Schirm des Lohn-Monats wird geöffnet; erst dann werden die Anomalien berechnet und gemeldet.",
-    "beleg": "src/modules/lohn/components/PruefassistentPanel.jsx:108"
+    "beleg": "src/modules/lohn/components/PruefassistentPanel.jsx:106"
    },
    "erkennung": {
     "heute": "src/modules/lohn/pruefassistent.js:200 (lohnAnomalien) + src/modules/lohn/pruefassistent.js:192 (lohnBlocker)",
@@ -9219,7 +9219,7 @@
     {
      "geste": "lohn.anomalienErkennen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/PruefassistentPanel.jsx:108",
+     "ecran": "src/modules/lohn/components/PruefassistentPanel.jsx:106",
      "nr": 1,
      "titel_de": "Zeilen aus dem Lohnergebnis bauen und zwölf Regeln anwenden (Zukunft, 0 h, Überschneidung, ohne Durchführung, unbestätigt, doppelt, >14 h, abwesend, Zuschlag, AZK, Vorschuss, Kraftstoff, Vertrag, Zulage)",
      "beleg": "src/modules/lohn/pruefassistent.js:200",
@@ -9253,7 +9253,7 @@
     {
      "geste": "lohn.beifahrerKopf",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/PruefassistentPanel.jsx:108",
+     "ecran": "src/modules/lohn/components/PruefassistentPanel.jsx:106",
      "nr": 2,
      "titel_de": "Kopfsatz ‚Monat abschließbar?‘ mit blockierenden Ursachen",
      "beleg": "src/modules/lohn/pruefassistent.js:590",
@@ -9287,10 +9287,10 @@
     {
      "geste": "lohn.pruefungMelden",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/PruefassistentPanel.jsx:136",
+     "ecran": "src/modules/lohn/components/PruefassistentPanel.jsx:132",
      "nr": 3,
      "titel_de": "Ursachen-Typen und Rollen in die Zwillings-Warteschlange",
-     "beleg": "src/modules/lohn/components/PruefassistentPanel.jsx:108",
+     "beleg": "src/modules/lohn/components/PruefassistentPanel.jsx:106",
      "schreibt": "Zwillings-Zustand (Sinn lohn_pruefung, geschützt)",
      "auch": [],
      "rechtZeile": "src/modules/zwillingZustand/zustand.js:19",
@@ -9302,7 +9302,7 @@
       "5": "Regler ohne Wirkung: kein Lernen auf Lohn-Gesten; anschließen erst nach Stufe 4 mit Rücknahmepfad und Prüfprotokoll."
      },
      "ausfuehrung": {
-      "1": "src/modules/lohn/components/PruefassistentPanel.jsx:108",
+      "1": "src/modules/lohn/components/PruefassistentPanel.jsx:106",
       "2": null,
       "3": null,
       "4": null,
@@ -9392,7 +9392,7 @@
      "auch": [],
      "rechtZeile": "src/modules/lohn/components/RechnungsausgangImport.jsx:10",
      "stufen": {
-      "1": "Regler ohne Wirkung: kein Signal an den Zwilling; anschließen: Ereignis als Sinn melden (wie useLohnPruefMelden, PruefassistentPanel.jsx:101).",
+      "1": "Regler ohne Wirkung: kein Signal an den Zwilling; anschließen: Ereignis als Sinn melden (wie useLohnPruefMelden, PruefassistentPanel.jsx:104).",
       "2": "Regler ohne Wirkung: der Zwilling legt heute keinen Vorschlag vor; anschließen: Vorschlag aus dem Ereignis in die Warteschlange (Zwillings-Sinn) mit vorausgefüllten Werten.",
       "3": "Heute: Datei wählen, Rückfragen in registerEinlesen, Schreiben bei status ok.",
       "4": "Regler ohne Wirkung: Selbst in Grenzen ist für die Paie gesperrt (Modul lohn → Deckel 1, supabase/migrations/20261214120200_autopilot_autonomie.sql:111; Domäne lohn fehlt in src/lib/autopilot/autopilot.js:12); anschließen nur über einen eigenen Lohn-Regler mit Betragsgrenze und Standard 1.",
@@ -12718,7 +12718,7 @@
    "ablauf": "DL.lohn.pruefAnomalien",
    "art": "app_eingabe",
    "text_de": "Der Prüfassistent-Schirm des Lohn-Monats wird geöffnet; erst dann werden die Anomalien berechnet und gemeldet.",
-   "beleg": "src/modules/lohn/components/PruefassistentPanel.jsx:108",
+   "beleg": "src/modules/lohn/components/PruefassistentPanel.jsx:106",
    "erkennung": {
     "heute": "src/modules/lohn/pruefassistent.js:200 (lohnAnomalien) + src/modules/lohn/pruefassistent.js:192 (lohnBlocker)",
     "fehlt_de": "Keine serverseitige oder zeitgesteuerte Erkennung: ohne geöffneten Schirm entsteht kein Befund. Anzuschließen wäre ein frist_cron vor Monatsende, der lohnZeilenAus/lohnAnomalien auf dem berechneten Monat fährt."
@@ -14947,7 +14947,7 @@
   },
   {
    "lot": 5,
-   "text": "assistenten.js:388 sagt ‚NON BRANCHÉ‘ für lohnPruefKonstate, aber PruefassistentPanel.jsx:101 ruft useLohnPruefMelden – der Kommentar ist veraltet; der Sinn ist verdrahtet (unter zwilling:lohn_pruefung_1213)."
+   "text": "assistenten.js:388 sagt ‚NON BRANCHÉ‘ für lohnPruefKonstate, aber PruefassistentPanel.jsx:104 ruft useLohnPruefMelden – der Kommentar ist veraltet; der Sinn ist verdrahtet (unter zwilling:lohn_pruefung_1213)."
   },
   {
    "lot": 5,

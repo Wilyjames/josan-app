@@ -47,7 +47,7 @@
     [
      1,
      128,
-     "Steuerung d'un pas (clé zwilling:schritt_steuerung_1204 sous tagesbericht:netz) : liste fermée ENDE_KATALOG (conditions de fin du catalogue), catégories de Schutz (paie rang 3, geld/kunde 2), textes, schrittFehler ; dépôt de 5 RPC : lesen (l.112, lecture), pruefen (l.114, simulation serveur sans écriture), anwenden (l.116, ordre/Einstufung versionnés), ende (l.121, condition de fin), zurueck (l.125). En démo : refus. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Steuerung d'un pas (clé zwilling:schritt_steuerung_1204 sous tagesbericht:netz) : liste fermée ENDE_KATALOG (conditions de fin du catalogue), catégories de Schutz (paie rang 3, geld/kunde 2), textes, schrittFehler ; dépôt de 5 RPC : lesen (l.112, lecture), pruefen (l.114, simulation serveur sans écriture), anwenden (l.116, ordre/Einstufung versionnés), ende (l.121, condition de fin), zurueck (l.125). En démo : refus. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ],
     [
      129,
@@ -67,12 +67,12 @@
     [
      1,
      140,
-     "Canal d'un type de signal (glocke / digest Sammelmeldung / still) et heures calmes de Berlin, miroir exact du serveur 20261204200800 (netz_signal_kanal_von / ruhe_ende) ; escalade erinnern palier ≥ 3 sonne toujours (l.136) ; digest non prêt → glocke (l.129). Plafonds 3 cloches/personne/jour et 10/passage inchangés. Pur, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Canal d'un type de signal (glocke / digest Sammelmeldung / still) et heures calmes de Berlin, miroir exact du serveur 20261204200800 (netz_signal_kanal_von / ruhe_ende) ; escalade erinnern palier ≥ 3 sonne toujours (l.136) ; digest non prêt → glocke (l.129). Plafonds 3 cloches/personne/jour et 10/passage inchangés. Pur, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ],
     [
      141,
      295,
-     "kanalForm (forme fermée, « * » = défaut global avec heure du digest et week-end calme), kanalSignale (signaux des gestes du moteur qui ont sonné), kanalAenderung (refus digest non prêt l.193), rejeu 4 semaines kanalVergleich (sofort / verschoben / digest / still), textes et erreurs (42501 Leitung, 55000 simulation ou clé). Aucun appel ; l'écriture est dans zwillingSignalKanal.js. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "kanalForm (forme fermée, « * » = défaut global avec heure du digest et week-end calme), kanalSignale (signaux des gestes du moteur qui ont sonné), kanalAenderung (refus digest non prêt l.193), rejeu 4 semaines kanalVergleich (sofort / verschoben / digest / still), textes et erreurs (42501 Leitung, 55000 simulation ou clé). Aucun appel ; l'écriture est dans zwillingSignalKanal.js. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -82,7 +82,7 @@
     [
      1,
      223,
-     "Paliers en jours et priorité d'un signal de la liste blanche (TÜV, Führerschein, Tankbeleg, Material-Rückgabe) ; Beleg gesperrt (kraftstoff_geld, reste 3/7/14, l.40) ; texte l.48 : les gardiens serveur TÜV/Führerschein lisent le réglage, mais « Der Fuhrpark im Browser warnt weiter mit den Standardwerten » (réglage sans effet côté navigateur) ; rejeu pur sur les échéances du jour (offen, geklingelt, kommend, priorité). Aucune écriture ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Paliers en jours et priorité d'un signal de la liste blanche (TÜV, Führerschein, Tankbeleg, Material-Rückgabe) ; Beleg gesperrt (kraftstoff_geld, reste 3/7/14, l.40) ; texte l.48 : les gardiens serveur TÜV/Führerschein lisent le réglage, mais « Der Fuhrpark im Browser warnt weiter mit den Standardwerten » (réglage sans effet côté navigateur) ; rejeu pur sur les échéances du jour (offen, geklingelt, kommend, priorité). Aucune écriture ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -92,12 +92,12 @@
     [
      1,
      120,
-     "Schwelle d'un type de signal glocke:/ereignis: en heures 0–168 : le moteur ne démarre un Ablauf automatiquement (niveau ≥ 2) qu'après N heures, sinon ferme la proposition (signal_weg) ; ne monte jamais un niveau, paie ≤ 1 (serveur 20261204100000, netz_motor_aktion_anlegen). Rejeu : propositions « starten », premier départ / fermeture par proposition, niveau via stufeVon. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Schwelle d'un type de signal glocke:/ereignis: en heures 0–168 : le moteur ne démarre un Ablauf automatiquement (niveau ≥ 2) qu'après N heures, sinon ferme la proposition (signal_weg) ; ne monte jamais un niveau, paie ≤ 1 (serveur 20261204100000, netz_motor_aktion_anlegen). Rejeu : propositions « starten », premier départ / fermeture par proposition, niveau via stufeVon. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ],
     [
      121,
      231,
-     "Sort de chaque proposition sous l'ancienne et la nouvelle Schwelle (gestartet / weg / hand / wartet), compteurs (vermieden, entstanden, verzögert), charge par fonction de l'étape 1, « wirkt nicht » si niveau < 2, textes, erreurs et historique. Pur, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Sort de chaque proposition sous l'ancienne et la nouvelle Schwelle (gestartet / weg / hand / wartet), compteurs (vermieden, entstanden, verzögert), charge par fonction de l'étape 1, « wirkt nicht » si niveau < 2, textes, erreurs et historique. Pur, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -142,12 +142,12 @@
     [
      1,
      117,
-     "« Alles auf Stufe 3 außer Lohn und Geld » (clé netz:stufe3_vorschlag_1204, Leitung seule, garde istAdmin l.34) : décision de la propriétaire 04.12, la paie reste 1 et l'argent ≤ 1 ; dépôt : lesen (l.103, lecture netz_stufe3_vorschlag), uebernehmen (l.107, refus local sans simulation l.106 ; le serveur recalcule la liste et l'écrit par la Steuerung, version), zuruecksetzen (l.112, descente exacte des lignes reprises), klassen (l.115, lecture netz_paie_schritt_klassen). · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "« Alles auf Stufe 3 außer Lohn und Geld » (clé netz:stufe3_vorschlag_1204, Leitung seule, garde istAdmin l.34) : décision de la propriétaire 04.12, la paie reste 1 et l'argent ≤ 1 ; dépôt : lesen (l.103, lecture netz_stufe3_vorschlag), uebernehmen (l.107, refus local sans simulation l.106 ; le serveur recalcule la liste et l'écrit par la Steuerung, version), zuruecksetzen (l.112, descente exacte des lignes reprises), klassen (l.115, lecture netz_paie_schritt_klassen). · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ],
     [
      118,
      203,
-     "stufe3Fehler (42501, PT409, 55000 simulation / Entscheidung « Stufe 3 für alle Abläufe » manquante / clé AUS, 22023), vorschlagLesbar (toute ligne = 3), elementText (noms lisibles, jamais l'id brut), vorschlagEntwurf, gleicheListe, vorschlagSicht (lignes qui montent, lignes qui restent : lohn, geld, kunde, neu, aus, kennung ; grundUnter3 si testmodus ou stufe_max < 3 ; paie par Ablauf tant que netz:paie_schritt_1204 est AUS l.72). Pur. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "stufe3Fehler (42501, PT409, 55000 simulation / Entscheidung « Stufe 3 für alle Abläufe » manquante / clé AUS, 22023), vorschlagLesbar (toute ligne = 3), elementText (noms lisibles, jamais l'id brut), vorschlagEntwurf, gleicheListe, vorschlagSicht (lignes qui montent, lignes qui restent : lohn, geld, kunde, neu, aus, kennung ; grundUnter3 si testmodus ou stufe_max < 3 ; paie par Ablauf tant que netz:paie_schritt_1204 est AUS l.72). Pur. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

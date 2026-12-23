@@ -20,7 +20,7 @@
 //  der Matrix, Bereich « unterkunft »). Ohne Schreibrecht verschwinden die
 //  Knöpfe ; nichts wird neu berechtigt.
 // ============================================================
-import { anfragenJePerson } from "../anfragenJePerson1223.js"; import { infoAn } from "../../zwillingRegler/verhalten/ressourcenInfo1223.js";
+import { anfragenJePerson, bedarfGrund, gemeinsamerGrund } from "../anfragenJePerson1223.js"; import { infoAn } from "../../zwillingRegler/verhalten/ressourcenInfo1223.js";
 import { oderLuecke, planZeitraumUngelesen } from "../../../lib/planUngelesen.js"; import { usePlanUngelesen } from "../../../lib/planUngelesenHook.js"; import { useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { auswahlOffen } from "../schirmRegeln.js"; import ImpaktVorschau from "../../zwillingRegler/etape5/ImpaktVorschau.jsx";   // J2 13.12 (tableau C l. 201) : aperçu d'impact, clé zwilling:impakt_mehr_1213
 import { tt } from "../../../i18n.js";
 import { anrufHref } from "../../../lib/kontakt.js"; import { abHeute, abHeuteAn, abTag } from "../../../lib/abHeute1223.js"; import DatumFeld from "../../../components/DatumFeld.jsx"; import { useLeseFehler } from "../../../lib/leseFehlerHook.js"; import { UNTERKUNFT_KEY } from "../repository.js";
@@ -84,14 +84,14 @@ export function NeueAnfragen({ weeks = [], unterkuenfte = [], mitarbeiter = [], 
         <div className="ukb-anfragen-liste">
           {gruppen.map((g) => (
             <div key={g.baustelle} className="ukb-anfrage-gruppe" data-baustelle={g.baustelle}>
-              <div className="ukb-anfrage-bau">{g.baustelle}{g.ort ? <span className="ukb-unter"> · {g.ort}</span> : null}</div>
-              {g.eintraege.map((p) => (
+              <div className="ukb-anfrage-bau">{g.baustelle}{g.ort ? <span className="ukb-unter"> · {g.ort}</span> : null}</div>{jePerson && gemeinsamerGrund(g.eintraege) ? <div className="ukb-unter" data-anker="unterkunft.anfrage-grund">{tt(gemeinsamerGrund(g.eintraege))}</div> : null}
+              {g.eintraege.map((p) => [
                 <div key={p.kw + p.id} className="ukb-anfrage" data-anfrage={p.kw}>
                   <span className="ukb-kw">{jePerson && p.von ? datumDe(p.von).slice(0, 6) : p.kwLabel.split(" · ")[0]}</span>
                   <span className="ukb-name" title={p.name}>{p.name}</span>
                   <span className={"wchip " + (STATUS_TON[p.status] || "slate")} data-status={p.status} title={tt(BEDARF_STATUS[p.status] || p.status)}>{STATUS_ZEICHEN[p.status]} {tt(bedarfStatusKurz(p, STATUS_KURZ))}</span>
                   <span className="ukb-unter">{jePerson && p.wochen.length > 1 ? `${tt("bis")} ${datumDe(p.bis).slice(0, 6)} · KW ${p.wochen.join(", ")}` : p.tageText}{p.zeiten.length ? ` · ${p.zeiten[0]}${p.zeiten.length > 1 ? " …" : ""}` : ""}</span>
-                </div>))}
+                </div>, jePerson && !gemeinsamerGrund(g.eintraege) && bedarfGrund(p) ? <div key={p.kw + p.id + "-grund"} className="ukb-unter" data-anker="unterkunft.anfrage-grund">{tt(bedarfGrund(p))}</div> : null])}
             </div>))}
         </div>
         {/* r363.6 DELTA : der Knopf steht UNTER den Karten, im Fluss — nie über einer Karte. */}

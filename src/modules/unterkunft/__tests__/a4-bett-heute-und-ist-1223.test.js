@@ -1,7 +1,7 @@
 // A4 · 23.12.2026 — « a-t-il un lit ? » se juge sur les jours qui viennent ; « Gedeckt » voit qui dort déjà là ;
 // une semaine à venir n'a pas d'« Ist ». Données inventées.
 import { describe, it, expect } from "vitest";
-import { faelleAusPlan } from "../pruefung.js";
+import { faelleAusPlan, signalFuerFall } from "../pruefung.js";
 import { bedarfJeBaustelle } from "../logic.js";
 import { prognoseGegenIst, unterkunftNaechte, prognoseCsv } from "../buchhaltung.js";
 const T = [0, 1, 2, 3, 4, 5, 6];
@@ -12,6 +12,13 @@ const MA = [{ id: "m1", name: "Anna Probe" }];
 const fall = (bis, heute, weeks = [woche("2026-08-03"), woche("2026-12-21"), woche("2026-12-28")]) => faelleAusPlan({ weeks, mitarbeiter: MA, unterkuenfte: haus(bis), heute })[0];
 
 describe("Bett ab heute", () => {
+  it("« Tage in Folge täglich hin und zurück » zählt nur die Tage ohne Bett", () => {
+    const eine = [woche("2026-12-21")], text = (f) => (signalFuerFall({ fall: f }).signal.gruende || []).join(" | ");
+    expect(text(fall("2026-12-20", "2026-12-21", eine))).toMatch(/5 Tage in Folge täglich/);   // kein Bett mehr in dieser Woche
+    const teils = fall("2026-12-24", "2026-12-21", eine);
+    expect(teils.teilBett.ohneTage.length).toBeLessThan(3);
+    expect(text(teils)).not.toMatch(/täglich hin und zurück/);
+  });
   it("ein Einsatz im August macht aus der untergebrachten Person keinen offenen Fall", () => {
     expect(fall("", "2026-12-23").vorhandeneUnterkunft).toMatchObject({ id: "u1" });
   });
@@ -19,7 +26,7 @@ describe("Bett ab heute", () => {
     expect(fall("2026-12-26", "2026-12-23").vorhandeneUnterkunft).toBeNull();
   });
   it("und der Fall sagt, wo sie schläft und ab wann nicht mehr", () => {
-    expect(fall("2026-12-26", "2026-12-23").teilBett).toEqual({ name: "Haus Probe", tageMitBett: 3, tage: 8, ohneAb: "2026-12-28" });
+    expect(fall("2026-12-26", "2026-12-23").teilBett).toEqual({ name: "Haus Probe", tageMitBett: 3, tage: 8, ohneAb: "2026-12-28", ohneTage: ["2026-12-28", "2026-12-29", "2026-12-30", "2026-12-31", "2027-01-01"] });
     expect(fall("", "2026-12-23").teilBett).toBeUndefined();
   });
   it("ein ganz vergangener Einsatz: seine Tage wie bisher", () => {

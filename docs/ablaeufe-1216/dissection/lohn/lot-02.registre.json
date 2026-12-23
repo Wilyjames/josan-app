@@ -96,7 +96,7 @@
     [
      79,
      178,
-     "BUERO_QUELLEN (nach_vertrag, ausnahme, manuell), rid, monatFehler, rolleFehler (darfSchreiben Bereich abschluss mit Ueberschreibung), laufenderMonat in Europe/Berlin, monatGeschlossen und wennOffen (wirft bei geschlossenem Buero-Monat; unter lohn:sperre_failclosed auch bei unsicherer Lesung, meldet sperreUnbekanntMelden). · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "BUERO_QUELLEN (nach_vertrag, ausnahme, manuell), rid, monatFehler, rolleFehler (darfSchreiben Bereich abschluss mit Ueberschreibung), laufenderMonat in Europe/Berlin, monatGeschlossen und wennOffen (wirft bei geschlossenem Buero-Monat; unter lohn:sperre_failclosed auch bei unsicherer Lesung, meldet sperreUnbekanntMelden). · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici."
     ],
     [
      179,
@@ -261,7 +261,7 @@
     [
      1,
      112,
-     "Nachweis Buero als PDF auf dem Zellmodell der Excel-Vorlage: bueroNachweisPdfZellen (Formeln ausgewertet, deutsche Zahlen), bueroNachweisSeite (jsPDF-Zeichnung mit Verbindungen, Farben, Rahmen), bueroNachweisPdfDok (eine Seite je Monat, wirft ohne Nachweis), bueroNachweisPdfHerunterladen (Speichern oder Bytes). Reine Ausgabe, kein Ereignis, keine Stufe. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici."
+     "Nachweis Buero als PDF auf dem Zellmodell der Excel-Vorlage: bueroNachweisPdfZellen (Formeln ausgewertet, deutsche Zahlen), bueroNachweisSeite (jsPDF-Zeichnung mit Verbindungen, Farben, Rahmen), bueroNachweisPdfDok (eine Seite je Monat, wirft ohne Nachweis), bueroNachweisPdfHerunterladen (Speichern oder Bytes). Reine Ausgabe, kein Ereignis, keine Stufe. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -366,12 +366,12 @@
     [
      1,
      91,
-     "Schirm AZK-Einstellungen: Recht darfSchreiben lohn (ohne Profil entscheidet die Porte torWache lohn), liest state:azkeinstellungen, berechnet die geltende Einstellung (azkEinstellungAm, Rangfolge MA > Vertrag > Standard), speichern ruft azkEinstellungenRepository.setzen (append-only Zeile), zuruecknehmen mit Pflichtgrund ueber frage(); Felder als Zahl- und Wahlfelder mit Lesbarkeitspruefung. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "Schirm AZK-Einstellungen: Recht darfSchreiben lohn (ohne Profil entscheidet die Porte torWache lohn), liest state:azkeinstellungen, berechnet die geltende Einstellung (azkEinstellungAm, Rangfolge MA > Vertrag > Standard), speichern ruft azkEinstellungenRepository.setzen (append-only Zeile), zuruecknehmen mit Pflichtgrund ueber frage(); Felder als Zahl- und Wahlfelder mit Lesbarkeitspruefung. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ],
     [
      92,
      188,
-     "Rendering: Abschnitte Grundlohn (Monatslohn nur gespeichert, Abrechnung bleibt Stundenlohn), Sollstunden mit Tagesreferenz aus der UEZ-Regel, Konto (Startsaldo, Ober-/Untergrenze nur angezeigt, nicht gekappt), Uebertrag/Ueberstunden, Speichern-Knopf; Tabelle 'Gilt im Monat' und Verlauf mit Zuruecknehmen-Knopf. Rein menschliche Eingabe, keine Stufe. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "Rendering: Abschnitte Grundlohn (Monatslohn nur gespeichert, Abrechnung bleibt Stundenlohn), Sollstunden mit Tagesreferenz aus der UEZ-Regel, Konto (Startsaldo, Ober-/Untergrenze nur angezeigt, nicht gekappt), Uebertrag/Ueberstunden, Speichern-Knopf; Tabelle 'Gilt im Monat' und Verlauf mit Zuruecknehmen-Knopf. Rein menschliche Eingabe, keine Stufe. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -381,7 +381,7 @@
     [
      1,
      62,
-     "AZK-Aufbau je Baustellen-MA vortragen oder auszahlen: schreibt sd.azkModus[maId] via setStammdaten(azkModusSetzen), Verlauf azk_modus_geaendert, Rueckpruefung stammdatenRueckpruefen mit Toast verloren/unpruefbar; Recht darfSchreiben lohn. Befund: der Verlauf wird geschrieben, bevor die Rueckpruefung bestaetigt, dass die Aenderung gespeichert wurde. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "AZK-Aufbau je Baustellen-MA vortragen oder auszahlen: schreibt sd.azkModus[maId] via setStammdaten(azkModusSetzen), Verlauf azk_modus_geaendert, Rueckpruefung stammdatenRueckpruefen mit Toast verloren/unpruefbar; Recht darfSchreiben lohn. Befund: der Verlauf wird geschrieben, bevor die Rueckpruefung bestaetigt, dass die Aenderung gespeichert wurde. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -441,7 +441,7 @@
     [
      186,
      306,
-     "Rendering: Hinweise zu fehlenden Rechten und Lesefehlern, Umstellen Baustelle -> Buero (EinsatzbereichFeld), Tabelle des Personals (Konditionen, Soll, Urlaub/J., Arbeitstage), Formular mit Fiche-Feldern, Arbeitstage, nicht-abrechnen-Schalter, Konditionen (Modus, Fixgehalt/Stundenlohn, Soll), Knoepfe Speichern/Austreten/Loeschen mit Pflichtgrund. Nur menschliche Eingabe. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "Rendering: Hinweise zu fehlenden Rechten und Lesefehlern, Umstellen Baustelle -> Buero (EinsatzbereichFeld), Tabelle des Personals (Konditionen, Soll, Urlaub/J., Arbeitstage), Formular mit Fiche-Feldern, Arbeitstage, nicht-abrechnen-Schalter, Konditionen (Modus, Fixgehalt/Stundenlohn, Soll), Knoepfe Speichern/Austreten/Loeschen mit Pflichtgrund. Nur menschliche Eingabe. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -526,7 +526,7 @@
     [
      1,
      77,
-     "Feiertagsliste je Jahr (Grundlage des FZ): Hinzufuegen, Entfernen, Zurueck zum Kalender ueber lib/feiertagListe.js, schreibt die Stammdaten via setStammdaten und Journal feiertag_liste_geaendert; nur mit darf (lohn.zuschlaege_bearbeiten) bearbeitbar. Menschliche Pflege einer Lohnregel, keine Autonomiestufe. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "Feiertagsliste je Jahr (Grundlage des FZ): Hinzufuegen, Entfernen, Zurueck zum Kalender ueber lib/feiertagListe.js, schreibt die Stammdaten via setStammdaten und Journal feiertag_liste_geaendert; nur mit darf (lohn.zuschlaege_bearbeiten) bearbeitbar. Menschliche Pflege einer Lohnregel, keine Autonomiestufe. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -556,7 +556,7 @@
     [
      1,
      123,
-     "Klaerung-Tab (Lohn-Faelle): Importe (klaerung.js, klaerungSchirm, Monatssperre), Statusfarben, verantwortlichFuer (Ball bei Einsatzleitung nur im Status Frage gesendet), Fakt-Komponente, Zustaende der Formulare, Ein-Geste-Sperre einmal() gegen Doppelklick. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "Klaerung-Tab (Lohn-Faelle): Importe (klaerung.js, klaerungSchirm, Monatssperre), Statusfarben, verantwortlichFuer (Ball bei Einsatzleitung nur im Status Frage gesendet), Fakt-Komponente, Zustaende der Formulare, Ein-Geste-Sperre einmal() gegen Doppelklick. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ],
     [
      124,
@@ -566,7 +566,7 @@
     [
      249,
      402,
-     "Rendering: Kandidatenliste mit Knopf Fall anlegen (Erkennung heute ohne automatische Anlage: Stufe 2), Formular Fall von Hand mit optionaler Frist (nur Anzeige ueberfaellig, keine Erinnerung, keine Automatik), Lesestand-Hinweise, Fallkarte mit Fakten und Gespraechsfaden (Frage, Antwort, Entscheidung, Ruecknahme). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "Rendering: Kandidatenliste mit Knopf Fall anlegen (Erkennung heute ohne automatische Anlage: Stufe 2), Formular Fall von Hand mit optionaler Frist (nur Anzeige ueberfaellig, keine Erinnerung, keine Automatik), Lesestand-Hinweise, Fallkarte mit Fakten und Gespraechsfaden (Frage, Antwort, Entscheidung, Ruecknahme). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ],
     [
      403,

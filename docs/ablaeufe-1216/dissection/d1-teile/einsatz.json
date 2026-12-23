@@ -35,7 +35,7 @@
     },
     {
      "type": "verlauf",
-     "ou": "src/modules/einsatzsteuerung/nachweisSperre1213.js:86",
+     "ou": "src/modules/einsatzsteuerung/nachweisSperre1213.js:71",
      "quoi": "plan.nachweis_abgelaufen_freigegeben: Begründung der GF, eine Schicht nach Ablauf eines Nachweises zu senden (Schalter business:nachweis_abgelaufen_sperre_1213, AUS)",
      "devrait": false
     },

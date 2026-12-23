@@ -369,7 +369,7 @@
    "id": "D5.schutz.lohnSchrittNieSelbst",
    "art": "lohn_nach_ja",
    "deckel": 3,
-   "beleg": "src/modules/planspiel1215/lesen/signale.js:264",
+   "beleg": "src/modules/planspiel1215/lesen/signale.js:257",
    "text_de": "Ereignisstart in einen Lohn-Schritt (nicht_anwendbar grund lohn) wird als 'grau, startet nie von selbst, nur mit Ja' ausgewiesen (signale.js:276).",
    "als_regler_de": "Höchststufe je Lohn-Schritt, Standard 3."
   },

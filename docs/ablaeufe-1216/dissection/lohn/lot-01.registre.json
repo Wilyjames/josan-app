@@ -176,7 +176,7 @@
     [
      1,
      11,
-     "Importe: lohnEinstellungWert, format, einsatzWelt, lnOptimierung, lnAbgleich, schalterAn (als lohnFlagAn), ohnePauseSchicht, lohnEntscheidAn, feiertageLand, lohnPauseDeklariert, dates, ROLLEN_DEF, stammdaten, funktionen, vertrag, VMA_LOHNART; reiner Rechenkern ohne DB-Zugriff. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Importe: lohnEinstellungWert, format, einsatzWelt, lnOptimierung, lnAbgleich, schalterAn (als lohnFlagAn), ohnePauseSchicht, lohnEntscheidAn, feiertageLand, lohnPauseDeklariert, dates, ROLLEN_DEF, stammdaten, funktionen, vertrag, VMA_LOHNART; reiner Rechenkern ohne DB-Zugriff. · Lignes réancrées le 23.12 (diff depuis 2c78c528fce9d7066dca2a9df33b5d4d6be46844) ; le contenu du changement n'est pas relu ici."
     ],
     [
      12,
@@ -211,7 +211,7 @@
     [
      613,
      742,
-     "geldLinie (rund2, einzige Geldrundung), einsatzAnzeigeTotal, zuschlaegeFuer: prüft Uhrzeiten, Feiertage des Jahres und Folgejahres bzw. des Arbeitsorts, gelebteMinuten, Pause ganz/anteilig nach LN-Stichtag und nach Mitternacht, ÜZ über Tagesreferenz mit uezVorlaufMin, Fenster Nacht/Tag/Feiertag/immer, zuschlagStundenOpt; liefert Liste und Summe, schreibt nichts. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "geldLinie (rund2, einzige Geldrundung), einsatzAnzeigeTotal, zuschlaegeFuer: prüft Uhrzeiten, Feiertage des Jahres und Folgejahres bzw. des Arbeitsorts, gelebteMinuten, Pause ganz/anteilig nach LN-Stichtag und nach Mitternacht, ÜZ über Tagesreferenz mit uezVorlaufMin, Fenster Nacht/Tag/Feiertag/immer, zuschlagStundenOpt; liefert Liste und Summe, schreibt nichts. · Lignes réancrées le 23.12 (diff depuis 2c78c528fce9d7066dca2a9df33b5d4d6be46844) ; le contenu du changement n'est pas relu ici."
     ],
     [
      743,
@@ -246,7 +246,7 @@
     [
      1443,
      1510,
-     "MINDEST_TAG_MINUTEN 480, mindestAufstockung (Fehlminuten bis 8 h zum höchsten Tagessatz, Sonderfall ausgenommen), MINDEST_PFLICHT_AB 2026-10-22, Schichtmodell-Pausenzustand, pauseFuerSchicht, Schalterkonstanten netminutes_24h_null/lnw_zuschlaege_wie_paie/lnw_bis_2400/rentabilitaet_wie_paie, lohnSchalterLeserSetzen/lohnSchalterAn, gelebteBerlin, mitUezTagesVorlauf (Tagesvorlauf je Person), uhrzeitStattGelebtAb/uhrzeitStattGelebt; kein Ereignis, kein Schreiben. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "MINDEST_TAG_MINUTEN 480, mindestAufstockung (Fehlminuten bis 8 h zum höchsten Tagessatz, Sonderfall ausgenommen), MINDEST_PFLICHT_AB 2026-10-22, Schichtmodell-Pausenzustand, pauseFuerSchicht, Schalterkonstanten netminutes_24h_null/lnw_zuschlaege_wie_paie/lnw_bis_2400/rentabilitaet_wie_paie, lohnSchalterLeserSetzen/lohnSchalterAn, gelebteBerlin, mitUezTagesVorlauf (Tagesvorlauf je Person), uhrzeitStattGelebtAb/uhrzeitStattGelebt; kein Ereignis, kein Schreiben. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -276,12 +276,12 @@
     [
      282,
      358,
-     "lohnKarte, lohnAenderungen (Soll/Ist-Differenz je Satz/Zusatz mit alt-Wert), lohnAbgleichen: schreibt bei Abweichung lohnSchreiben in lohn_stundensaetze/funktionszusaetze und logEreignis lohn_tabellen_nachgezogen (Domäne lohn), Rechte-Refus gemerkt; lohnZuerst schreibt Änderungen vor dem KV, satz_geaendert -> tabelleNachziehen oder Kollision. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "lohnKarte, lohnAenderungen (Soll/Ist-Differenz je Satz/Zusatz mit alt-Wert), lohnAbgleichen: schreibt bei Abweichung lohnSchreiben in lohn_stundensaetze/funktionszusaetze und logEreignis lohn_tabellen_nachgezogen (Domäne lohn), Rechte-Refus gemerkt; lohnZuerst schreibt Änderungen vor dem KV, satz_geaendert -> tabelleNachziehen oder Kollision. · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici."
     ],
     [
      359,
      462,
-     "fichenRechtVergessen, fichenNachDemProfil (wartet auf Akteur-Profil), fichenAbgleichen schreibt abweichende Mitarbeiter-Fiches per fichenSchreiben und logEreignis stammdaten_tabellen_nachgezogen (Domäne verwaltung), nur mit fichenServerLesbar; kollisionWegen; Kommentar zum Rechtsrefus beim Schreiben. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "fichenRechtVergessen, fichenNachDemProfil (wartet auf Akteur-Profil), fichenAbgleichen schreibt abweichende Mitarbeiter-Fiches per fichenSchreiben und logEreignis stammdaten_tabellen_nachgezogen (Domäne verwaltung), nur mit fichenServerLesbar; kollisionWegen; Kommentar zum Rechtsrefus beim Schreiben. · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici."
     ],
     [
      463,
@@ -326,7 +326,7 @@
     [
      1,
      37,
-     "Importe (format, abwesenheit/regeln, dates, zellnameFiche, lohn.netMinutes/statusWirkung, psa, schichtId, schalterKarte, atws, tagMarken, wochenEintrag, sollBesetzung, nachweis, zusatz, einsatzWelt); SCHICHTEN_VON_QUELLE-Injektion für ICS nach maId; Re-Exporte; Hilfen zeileVon/spurVon. · Nachgelesen 21.12 (Diff seit b29640e39f): L9 SCHICHT-KERN (7c42b5186a, 21.12, autorisation du Chef ; « des extractions seulement, aucune formule ne change ») : import en tête de effektiveZelle, schnappschuss et weekEinsaetzeKern depuis ./schichtKern.js, effektiveZelle et schnappschuss réexportées (déplacées mot pour mot : même corps) ; le corps de weekEinsaetze vit dans schichtKern.js#weekEinsaetzeKern (relu ligne à ligne contre l'ancien 835-931 : identique, seule la tête change) ; ce qui vit dans la paie y entre par WOCHE_UMGEBUNG (gelé) : netMinutes et statusWirkung de lib/lohn.js, effektiveZelle, durchfuehrungStatus, istBestandGeschuetzt, torBestaetigt, TOR, DURCHFUEHRUNG_GELADEN, NICHT_DURCHGEFUEHRT, NICHT_BESTAETIGT, BESTAETIGUNG_PFLICHT_AB ; weekEinsaetze(week) = weekEinsaetzeKern(week, WOCHE_UMGEBUNG) : même liste, même net (pause du plan), même porte de confirmation (NICHT_BESTAETIGT, unbestaetigt), même Ausfall payé. Seul écart relu : TOR et DURCHFUEHRUNG_GELADEN sont lus une fois à l'entrée au lieu de chaque Schicht — rien ne les écrit pendant la boucle, même valeur. Aucune écriture, aucun montant changé. · Nachgelesen 22.12 (Diff seit 7c42b5186a): L9b (c4ca161580, 21.12, décision du Chef) : import de la ligne 2 élargi ; le bloc 83-134 (empreinte et normalisation : fpEsc, fpTeile, fpAltAnkern, fingerprint, normZeit, normOrt, normFeld, gleicherFingerprint) déplacé MOT POUR MOT dans lib/schichtKern.js puis lib/schichtNorm.js (C2-ROUGES p10), réexporté ici sous les mêmes noms ; aucune formule, aucun montant, aucune écriture ne change. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "Importe (format, abwesenheit/regeln, dates, zellnameFiche, lohn.netMinutes/statusWirkung, psa, schichtId, schalterKarte, atws, tagMarken, wochenEintrag, sollBesetzung, nachweis, zusatz, einsatzWelt); SCHICHTEN_VON_QUELLE-Injektion für ICS nach maId; Re-Exporte; Hilfen zeileVon/spurVon. · Nachgelesen 21.12 (Diff seit b29640e39f): L9 SCHICHT-KERN (7c42b5186a, 21.12, autorisation du Chef ; « des extractions seulement, aucune formule ne change ») : import en tête de effektiveZelle, schnappschuss et weekEinsaetzeKern depuis ./schichtKern.js, effektiveZelle et schnappschuss réexportées (déplacées mot pour mot : même corps) ; le corps de weekEinsaetze vit dans schichtKern.js#weekEinsaetzeKern (relu ligne à ligne contre l'ancien 835-931 : identique, seule la tête change) ; ce qui vit dans la paie y entre par WOCHE_UMGEBUNG (gelé) : netMinutes et statusWirkung de lib/lohn.js, effektiveZelle, durchfuehrungStatus, istBestandGeschuetzt, torBestaetigt, TOR, DURCHFUEHRUNG_GELADEN, NICHT_DURCHGEFUEHRT, NICHT_BESTAETIGT, BESTAETIGUNG_PFLICHT_AB ; weekEinsaetze(week) = weekEinsaetzeKern(week, WOCHE_UMGEBUNG) : même liste, même net (pause du plan), même porte de confirmation (NICHT_BESTAETIGT, unbestaetigt), même Ausfall payé. Seul écart relu : TOR et DURCHFUEHRUNG_GELADEN sont lus une fois à l'entrée au lieu de chaque Schicht — rien ne les écrit pendant la boucle, même valeur. Aucune écriture, aucun montant changé. · Nachgelesen 22.12 (Diff seit 7c42b5186a): L9b (c4ca161580, 21.12, décision du Chef) : import de la ligne 2 élargi ; le bloc 83-134 (empreinte et normalisation : fpEsc, fpTeile, fpAltAnkern, fingerprint, normZeit, normOrt, normFeld, gleicherFingerprint) déplacé MOT POUR MOT dans lib/schichtKern.js puis lib/schichtNorm.js (C2-ROUGES p10), réexporté ici sous les mêmes noms ; aucune formule, aucun montant, aucune écriture ne change. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ],
     [
      38,
@@ -341,7 +341,7 @@
     [
      99,
      168,
-     "torBestaetigt: liest conf/conf2 (Wochen-Eintrag, A22 maId, zellname-Fiche), tri-state je Schicht vor v1-Woche, Version gegen Fingerprint, aktuelleVersion unter bestaetigtEinRichter; bestaetigungsStand für Entscheidungsschirme (true/false/null). · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "torBestaetigt: liest conf/conf2 (Wochen-Eintrag, A22 maId, zellname-Fiche), tri-state je Schicht vor v1-Woche, Version gegen Fingerprint, aktuelleVersion unter bestaetigtEinRichter; bestaetigungsStand für Entscheidungsschirme (true/false/null). · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ],
     [
      169,
@@ -441,17 +441,17 @@
     [
      1,
      74,
-     "Kopf und Importe (react-query, verwaltungRepository, darfEinsatzFreigabe, notificationsRepository, logEreignis, resturlaub, luSchalter); tagLabel, ART_IC, StatusPille, Familie-Tabelle mit optionaler Resturlaub-Spalte; reine Anzeige. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Kopf und Importe (react-query, verwaltungRepository, darfEinsatzFreigabe, notificationsRepository, logEreignis, resturlaub, luSchalter); tagLabel, ART_IC, StatusPille, Familie-Tabelle mit optionaler Resturlaub-Spalte; reine Anzeige. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 01c82af2eae) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ],
     [
      75,
      180,
-     "EinsatzFreigaben: lädt einsatzFreigaben, entscheiden() fragt per frage() und ruft verwaltungRepository.einsatzFreigabeEntscheiden (freigegeben/abgelehnt mit Grund, Profil aus darfEinsatzFreigabe), zuruecknehmen() mit Pflichtgrund -> einsatzFreigabeZurueckziehen; menschliche Entscheidung ohne Stufe; Ladefehler als Hinweis. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "EinsatzFreigaben: lädt einsatzFreigaben, entscheiden() fragt per frage() und ruft verwaltungRepository.einsatzFreigabeEntscheiden (freigegeben/abgelehnt mit Grund, Profil aus darfEinsatzFreigabe), zuruecknehmen() mit Pflichtgrund -> einsatzFreigabeZurueckziehen; menschliche Entscheidung ohne Stufe; Ladefehler als Hinweis. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ],
     [
      181,
      305,
-     "Render der Einsatz-Freigaben: offene Konflikte mit Schichten und Bestätigungsstand, Entscheidungsfelder nur bei darfEntscheiden, entschiedene mit Zeichen freigegeben/abgelehnt/hinfällig und Rücknahme-Knopf; Anzeige ohne eigenes Schreiben außer den Gesten oben. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Render der Einsatz-Freigaben: offene Konflikte mit Schichten und Bestätigungsstand, Entscheidungsfelder nur bei darfEntscheiden, entschiedene mit Zeichen freigegeben/abgelehnt/hinfällig und Rücknahme-Knopf; Anzeige ohne eigenes Schreiben außer den Gesten oben. · Lignes réancrées le 23.12 (diff depuis 01c82af2eae) ; le contenu du changement n'est pas relu ici."
     ],
     [
      306,
@@ -466,7 +466,7 @@
     [
      521,
      573,
-     "Render der Übersicht: heute abwesend, Filter, CSV/Druck, Monatsraster, UrlaubArbeitHinweis, EinsatzFreigaben, AuFehlt, UrlaubAenderungen, Familien Urlaub/Krank/Abwesend/Nicht verfügbar; Lohnwirkung nur über Konditionen, keine Stufe. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Render der Übersicht: heute abwesend, Filter, CSV/Druck, Monatsraster, UrlaubArbeitHinweis, EinsatzFreigaben, AuFehlt, UrlaubAenderungen, Familien Urlaub/Krank/Abwesend/Nicht verfügbar; Lohnwirkung nur über Konditionen, keine Stufe. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 01c82af2eae) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -591,7 +591,7 @@
     [
      1,
      61,
-     "abzugSperreVon: sperrt Export und Abschluss solange Vorschuss-/Kraftstoff-/Fuhrpark-Abzüge laden oder fehlerhaft sind (Texte ABZUG_SPERRE_FEHLER/LAEDT); reine Garde, schreibt nichts, Schutz gegen Auszahlung ohne Lohnart 2000. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "abzugSperreVon: sperrt Export und Abschluss solange Vorschuss-/Kraftstoff-/Fuhrpark-Abzüge laden oder fehlerhaft sind (Texte ABZUG_SPERRE_FEHLER/LAEDT); reine Garde, schreibt nichts, Schutz gegen Auszahlung ohne Lohnart 2000. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 367ea6fcb8e) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -671,22 +671,22 @@
     [
      1,
      61,
-     "Kopfkommentar B-13 AZK-Geld je Mitarbeiter (gleiche Rechnung wie nachweisMonat); Importe nachweis, azkEinstellungenRegel, azkAuszahlungRegel, lohnGruppeMaId, nachweisFiche, lnAbgleich, lnOptimierung, azkMonatsentscheidRegel; azkGuthabenBezahlbarFuer (Journal), azkGuthabenBezahlbarSchirm, azkKetteSchirm; reine Rechnung. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Kopfkommentar B-13 AZK-Geld je Mitarbeiter (gleiche Rechnung wie nachweisMonat); Importe nachweis, azkEinstellungenRegel, azkAuszahlungRegel, lohnGruppeMaId, nachweisFiche, lnAbgleich, lnOptimierung, azkMonatsentscheidRegel; azkGuthabenBezahlbarFuer (Journal), azkGuthabenBezahlbarSchirm, azkKetteSchirm; reine Rechnung. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2c78c528fce9d7066dca2a9df33b5d4d6be46844) ; le contenu du changement n'est pas relu ici."
     ],
     [
      62,
      146,
-     "einsaetzeJeName (Gruppierung für Tempo), azkAuszahlungJeMa: je Baustellen-Mitarbeiter inkl. kürzlich Ausgetretener Probe nachweisMonat, Vormonats-Aufbau, Kette azkVormonatAuto, Auszahlung art folgemonat (auch negativ) oder Abbau-Betrag; nur bei abbauBezahlt; schreibt nichts. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "einsaetzeJeName (Gruppierung für Tempo), azkAuszahlungJeMa: je Baustellen-Mitarbeiter inkl. kürzlich Ausgetretener Probe nachweisMonat, Vormonats-Aufbau, Kette azkVormonatAuto, Auszahlung art folgemonat (auch negativ) oder Abbau-Betrag; nur bei abbauBezahlt; schreibt nichts. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ],
     [
      147,
      209,
-     "azkAuszahlungBauer (Monatscache), azkKategorienJeMaBauer, azkAuszahlungSumme (Cent-Summen je Monat, Stunden), azkAuszahlungStatistik für Firmenkosten; reine Aggregation für Lohn-Monat, DATEV Lohnart 1007 und Statistik. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "azkAuszahlungBauer (Monatscache), azkKategorienJeMaBauer, azkAuszahlungSumme (Cent-Summen je Monat, Stunden), azkAuszahlungStatistik für Firmenkosten; reine Aggregation für Lohn-Monat, DATEV Lohnart 1007 und Statistik. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2c78c528fce9d7066dca2a9df33b5d4d6be46844) ; le contenu du changement n'est pas relu ici."
     ],
     [
      210,
      261,
-     "azkEntscheidUebersicht: je Mitarbeiter mit AZK-Bewegung Rechnung mit menschlichem Monatsentscheid gegen Regel-Vorschlag ohne Entscheid (Vorschlag/Entscheid-Paar), Folgemonat-Vorschlag (0 unter azkImKonto), Verlauf der Entscheide; Grundlage eines Vorschlag-Ablaufs, schreibt nichts. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "azkEntscheidUebersicht: je Mitarbeiter mit AZK-Bewegung Rechnung mit menschlichem Monatsentscheid gegen Regel-Vorschlag ohne Entscheid (Vorschlag/Entscheid-Paar), Folgemonat-Vorschlag (0 unter azkImKonto), Verlauf der Entscheide; Grundlage eines Vorschlag-Ablaufs, schreibt nichts. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

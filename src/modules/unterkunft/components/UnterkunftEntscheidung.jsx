@@ -677,7 +677,7 @@ const UkeFall = memo(function UkeFall({ d, eintrag: eintragP, api, regeln, darfI
                       ? { ankunft_pruefen: () => window.open(clean(ang.lien), "_blank", "noopener") } : null} />
                 </div>
               )}
-              {!eintrag && (
+              {!eintrag && darfIchSchreiben && (
                 <div className="uke-angebot">
                   {/* UNE DE NOS MAISONS, OU UNE OFFRE EXTERNE. Choisir une
                       maison remplit l'offre ET prépare la Zuordnung : c'est

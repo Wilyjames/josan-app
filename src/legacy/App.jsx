@@ -159,7 +159,7 @@ import PlanPraesenz from "../modules/einsatzsteuerung/components/PlanPraesenz.js
 //  (`setP` / « 1-Klick einplanen »), jamais par un chemin à lui.
 const AssistentPanel=faul(()=>import("../modules/einsatzsteuerung/components/AssistentPanel.jsx"));   // LENTEUR 06.11 : écran à la demande, hors chemin critique
 // 30.09.2026 · Wortlaut 254 — la marque « Eigentum der Maßnahme » du Kasten.
-import BaustelleEigentum from "../modules/einsatzsteuerung/components/BaustelleEigentum.jsx"; import { erstNachAntwort } from "../modules/ln/erstNachAntwort.js";
+import BaustelleEigentum from "../modules/einsatzsteuerung/components/BaustelleEigentum.jsx"; import { erstNachAntwort } from "../modules/ln/erstNachAntwort.js"; import { planAbgelehnt } from "../data/repositories/planung.js"; import { abgelehntZurueck } from "../lib/planAbgelehntZurueck.js"; import { konflikteDerWoche } from "../lib/planAntwortUebernehmen.js";
 //  W6 (clause 249) : aucune saisie ne refuse lettre par lettre. Le champ
 //  garde le texte, ne juge qu'une valeur COMPLÈTE — sortie, Entrée, choix
 //  dans la liste — et dit son refus UNE FOIS, sous lui, avec son motif.
@@ -374,7 +374,7 @@ import { hinweisSetzen as zusatzHinweisSetzen,
 // lien de carte très long. Une seule règle décide ce qui s'affiche et où mène
 // le bouton Route, pour les six écrans qui le montrent.
 import { treffpunktTeile, treffpunktRoute, treffpunktLinkLabel } from "../lib/treffpunkt.js"; import { MaLnZeile, MaTreffpunkt, MaErinnerungen, MaFreieTage, MaIcon } from "../modules/ma/maPlanSchirm.jsx"; import { cbarKlasse, ohneEmoji } from "../modules/ma/maPlanLogik.js"; import { lnZiel } from "../modules/ma/lnZiel.js";   import { MaWocheKalender } from "../modules/ma/maWocheKalender.jsx"; import { wochenBlickTage, naechsteAktion, startZeit } from "../modules/ma/maPlanLogik.js"; import { MQ2 } from "../modules/maDesign2/mq.js"; import { Stunden } from "../modules/maDesign2/stunden/Stunden.jsx"; import { Plan } from "../modules/maDesign2/plan/Plan.jsx"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/ma/MaPlan.jsx */   // r363.7 · MA-PLAN : die ruhigen Zeilen des Plan-Schirms · 03.11. : MA-Woche (Kalender + nächste Aktion)
-import { planungRepository, planBasisUebernehmen, istRechtRefus, planungBackendBereit, wochenLesen, planBasis } from "../data/repositories/planung.js"; import { planAbgelehnt } from "../data/repositories/planung.js"; import { abgelehntZurueck } from "../lib/planAbgelehntZurueck.js"; import { konflikteDerWoche } from "../lib/planAntwortUebernehmen.js"; import PlanSpeicherWartet from "../components/PlanSpeicherWartet.jsx"; import LadeWache from "../components/LadeWache.jsx"; const BootWache=()=><LadeWache kompakt>{null}</LadeWache>;   // K4-MA-SPINNER (Hotfix 15) : der Boot-Schirm spricht nach ≈ 10 s (Grund + Neu laden), ohne das Laden abzubrechen
+import { planungRepository, planBasisUebernehmen, istRechtRefus, planungBackendBereit, wochenLesen, planBasis } from "../data/repositories/planung.js"; import PlanSpeicherWartet from "../components/PlanSpeicherWartet.jsx"; import LadeWache from "../components/LadeWache.jsx"; const BootWache=()=><LadeWache kompakt>{null}</LadeWache>;   // K4-MA-SPINNER (Hotfix 15) : der Boot-Schirm spricht nach ≈ 10 s (Grund + Neu laden), ohne das Laden abzubrechen
 import { maPasst } from "../lib/maSuche.js"; // 25.10 (Proprietaire) : SAP-Nr. et Share-ID se LISENT du Wochenplan — plus de champ de fiche, donc plus de `kennungWert` ici (import en fin de ligne existante, 1:1)
 import { queryClient } from "../data/queryClient.js";
 import { useQuery } from "@tanstack/react-query";
@@ -5694,7 +5694,7 @@ useEffect(()=>{verbundenHostSetzen({file:menueWelt,dossierAkte,weeks:data.weeks,
         onAuftragAnnehmen={(a)=>{smartAuftragSetzen(smartSpeicher(),a&&a.id,SMART_AUFTRAG_STAND.ERLEDIGT);setSmartAufschubTick(t=>t+1);}}
         onAuftragVerwerfen={(a)=>{if(a)bandZahl.geste({id:"auftrag:"+a.id,dimension:"assistent"},"abgelehnt");smartAuftragSetzen(smartSpeicher(),a&&a.id,SMART_AUFTRAG_STAND.VERWORFEN,"Verworfen");setSmartAufschubTick(t=>t+1);}}
         dossiers={dossierUebersicht} onDossiers={(k)=>{setSmartDossier(null);setDossierStapel(k);}}
-        onDossier={(s)=>setSmartDossier(s&&s.id?s.id:null)} vorausblick={zwillingVorausblickAn()?()=>({weeks:data&&data.weeks,sd:data&&data.stammdaten,verf:props.verf,antraege:props.antraege,qualis:props.qualis,vw:vwAssistent}):null}/>{teil!=="oben"&&<CockpitMetier drole={drole} kontoId={emLow(props.account?.email)||null} welt={menueWelt} onGehZu={(z)=>go(z.view,z.anker?{anker:z.anker}:undefined)}/>}</div>;return lageNeu?<LageNeu liste={lageL} jetzt={Date.now()} name={akteurPerson(verlaufAkteur())||""} auftraege={smartAuftraegeLesen(smartSpeicher())} lektionen={erfahrungLage.lektionen} oeffnen={lageOeffnen} onAssistent={allow.includes("assistent")?()=>go("assistent"):null} alt={lageAlt} tag={<LageTag drole={drole} lage={lageDaten()} plan={lagePlan} jetzt={new Date().toISOString()} onGehZu={(z)=>go(z.view,z.anker?{anker:z.anker}:undefined)}/>} messung={<LageHilfe zahlen={drole==="chefin"||drole==="master"} bilanz={bilanzSichtbar?lageBilanz:null}/>}/>:lageAlt();}}/>}
+        onDossier={(s)=>setSmartDossier(s&&s.id?s.id:null)} vorausblick={zwillingVorausblickAn()?()=>({weeks:data&&data.weeks,sd:data&&data.stammdaten,verf:props.verf,antraege:props.antraege,qualis:props.qualis,vw:vwAssistent}):null}/>{teil!=="oben"&&<CockpitMetier drole={drole} kontoId={emLow(props.account?.email)||null} welt={menueWelt} onGehZu={(z)=>go(z.view,z.anker?{anker:z.anker}:undefined)}/>}</div>;return lageNeu?<LageNeu liste={lageL} jetzt={Date.now()} name={akteurPerson(verlaufAkteur())||""} auftraege={smartAuftraegeLesen(smartSpeicher())} lektionen={erfahrungLage.lektionen} oeffnen={lageOeffnen} onAssistent={allow.includes("assistent")?()=>go("assistent"):null} alt={lageAlt} tag={<LageTag drole={drole} lage={lageDaten()} plan={lagePlan} jetzt={new Date().toISOString()} onGehZu={(z)=>go(z.view,z.anker?{anker:z.anker}:undefined)}/>} plan={allow.includes("plan")?lagePlan:null} messung={<LageHilfe zahlen={drole==="chefin"||drole==="master"} bilanz={bilanzSichtbar?lageBilanz:null}/>}/>:lageAlt();}}/>}
         {/* 01.10.2026 · QM3 (fenêtre 5) — L ÜBERSICHT DU QUALITÄTSMANAGER.
             Proprietaire, le 01.10 : « il manque un module dans ce profil
             qui guide le Qualitatsmanager a avoir un übersicht general de tt ce
@@ -15325,7 +15325,7 @@ function KraftstoffView({data,week,fuelwk,setFuelwk,toast,drole,setStammdaten,an
             onBlur={e=>{if(clean(e.target.value)!==clean((sd.baustellenAdr||{})[b.name]))setAdr(b.name,e.target.value);}} {...(darfBaustellenAdresseBearbeiten(drole)?{}:{onBlur:undefined})}/></td>   {/* HOTFIX 11.11 (M2.chef-serveur-2) : sans baustellen.adresse_bearbeiten, le serveur refuse (42501) — champ verrouillé avec son motif, et aucun onBlur → setAdr, comme le verrou W1 */}
           <td><AdressePruefChip adresse={(sd.baustellenAdr||{})[b.name]||""}/></td>
           <td className="r fns">{b.count}</td></tr>))}</tbody></table></div>
-        :<Empty>{tt("Noch keine Baustellen — zuerst einen Einsatzplan importieren.")}</Empty>}
+        :<Empty>{tt(planWochenFehlen(data.weeks)?keineWocheText():"Noch keine Baustellen — zuerst einen Einsatzplan importieren.")}</Empty>}
       {!darfBaustellenAdresseBearbeiten(drole)?<div className="hint" role="note" data-anker="kraftstoff-adressen.nur-lesen">{tt("🔒 Nur lesen — das Recht „Baustellen-Adressen bearbeiten“ fehlt (Stammdaten › Alle Rechte).")}</div>:jeKontoFreigabe("baustellen.adresse_bearbeiten",drole)&&<div className="hint" role="note" data-anker="kraftstoff-adressen.freigegeben">{tt("Freigegeben für dich")}</div>}<div className="hint" style={{marginTop:8}}>{tt("Genutzt für die km-Berechnung (Wohnort Mitarbeiter → Baustelle, Hin & Rück). Je genauer die Adresse, desto genauer der Kraftstoff. Eine für eine Woche gesetzte Kasten-Adresse hat Vorrang.")}</div>
     </Sec>}
   </div>);
@@ -15358,7 +15358,7 @@ function MatTeamMsg({week,bi,title,data,msgs,setMsgs,toast}){
   const[txt,setTxt]=useState("");
   useEffect(()=>{if(days.length&&!days.includes(+md))setMd(days[0]);},[days.join("|")]);
   const team=[...new Set(E.filter(x=>x.tag===+md).map(x=>x.name))]; const [teamFeld,teamPh,teamTitel]=usePasstPlatzhalter(`An das Team des Tages (${team.length} MA${team.length?": "+team.map(n=>n.split(" ")[0]).join(", "):""}) …`,`An das Team (${team.length} MA) …`);/* r363.6 (O1) : im schmalen Feld die Kurzform, die Namen im title */
-  const send=()=>{const t=clean(txt);if(!t)return;
+  const send=()=>{const t=clean(txt);if(!t)return toast(tt("Bitte zuerst die Nachricht schreiben."),"warn");
     if(!team.length)return toast(tt("An diesem Tag war niemand auf der Baustelle"),"warn");
     const dd=dayDate(week.monday,+md);
     const now=new Date().toISOString();const add=[];

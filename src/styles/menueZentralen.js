@@ -57,6 +57,8 @@ export const MENUE_ZENTRALEN_CSS = `
    appareil) — seule la lecture change. Mitarbeiter-Ansicht reste un accordéon. */
 .side .side-nav .side-grp:not(.mvs-grp){margin:0}
 .side .side-nav .side-grp:not(.mvs-grp):not(.zu)>.side-grp-h,.side .side-nav .side-grp:not(.mvs-grp)>.side-grp-pin{display:none}
+/* téléphone : le groupe s'efface, toutes les Zentralen passent devant (t3-zentrale.css) ; !important parce que styles.js pose « display:block!important » et reste épinglé */
+@media (max-width:40rem){html[data-tel-premium] .side .side-nav .side-grp:not(.mvs-grp):not(.zu){display:contents!important}}
 .side .side-nav .side-grp:not(.mvs-grp):not(.zu) .side-grp-items{max-height:none;overflow:visible;display:flex;flex-direction:column;gap:2px}
 .side .side-nav{padding-top:6px}
 .side .side-nav .side-grp-items>button{min-height:42px;padding:4px 10px 4px 5px;gap:12px;justify-content:flex-start;text-align:left;border-radius:13px;font-size:var(--fs-md);font-weight:600;letter-spacing:-.005em;color:var(--nacht-dunst);align-items:center;transition:background .15s,color .15s}

@@ -7,12 +7,12 @@
     [
      1,
      300,
-     "En-tête, table ZIEL des 7 points (vues de renvoi), akteurName (personne de session sinon libellé du rôle). darfSchliessen = rechteDienst.darf('abschluss', drole, schreibRechte) l.125. Lecture fuerMonat (l.131) et list (l.161) par TanStack. schliessen() l.180 : refuse mois en cours et abzugSperre, frage() avec mot SCHLIESSEN et motif obligatoire si erzwungen, puis abschlussRepository.schliessen l.203 (écrit state:monatsabschluss), logEreignis lohn_ausgleich_vorgemerkt l.207, lohnkostenBeimAbschluss (statistik, paie) l.208, archivFolgen l.209. oeffnen() l.231 : frage puis abschlussRepository.oeffnen l.242. Rendu en-tête état. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "En-tête, table ZIEL des 7 points (vues de renvoi), akteurName (personne de session sinon libellé du rôle). darfSchliessen = rechteDienst.darf('abschluss', drole, schreibRechte) l.125. Lecture fuerMonat (l.131) et list (l.161) par TanStack. schliessen() l.180 : refuse mois en cours et abzugSperre, frage() avec mot SCHLIESSEN et motif obligatoire si erzwungen, puis abschlussRepository.schliessen l.203 (écrit state:monatsabschluss), logEreignis lohn_ausgleich_vorgemerkt l.207, lohnkostenBeimAbschluss (statistik, paie) l.208, archivFolgen l.209. oeffnen() l.231 : frage puis abschlussRepository.oeffnen l.242. Rendu en-tête état. · Lignes réancrées le 23.12 (diff depuis 367ea6fcb8e) ; le contenu du changement n'est pas relu ici."
     ],
     [
      301,
      590,
-     "Rendu : points ouverts avec bouton goto(view) (navigation, aucune écriture), AbschlussHindernisse sous q2An l.322, boutons « Monat schließen » l.334 / « Trotzdem schließen » l.336 via nurEinmal, renvoi Lohn-Monat en mode nurZustand l.352. Mois clos : photo (brut, versé, gain), écarts brut/versé, bouton « Monat wieder öffnen » l.441 et champ motif + « Öffnen » l.453. SicherungHinweis (date du backup avant réouverture), ligne Werksreset. archivFolgen l.554 lit la promesse des Monatsbücher et toaste l'échec ; aucune écriture propre hors des deux gestes. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Rendu : points ouverts avec bouton goto(view) (navigation, aucune écriture), AbschlussHindernisse sous q2An l.322, boutons « Monat schließen » l.334 / « Trotzdem schließen » l.336 via nurEinmal, renvoi Lohn-Monat en mode nurZustand l.352. Mois clos : photo (brut, versé, gain), écarts brut/versé, bouton « Monat wieder öffnen » l.441 et champ motif + « Öffnen » l.453. SicherungHinweis (date du backup avant réouverture), ligne Werksreset. archivFolgen l.554 lit la promesse des Monatsbücher et toaste l'échec ; aucune écriture propre hors des deux gestes. · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 367ea6fcb8e) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -77,26 +77,16 @@
    ]
   },
   "src/modules/abschluss/logic.js": {
-   "lignes": 641,
+   "lignes": 639,
    "tranches": [
     [
      1,
-     300,
-     "Logique pure : source des LN-documents (abschlussDokumenteQuelleSetzen), lnDokumentDeckt, lnVorhandenLautBox, exportKanal (buero/baustelle par ref.modul), istMonat 01–12, abschlussPruefung (7 points + konstat sous interrupteur : confirmations, Ist, Tankbelege, LN par Schicht dédoublonnée, Kosten, Prüfassistent, Klärungen ; bereit = aucun point ouvert), début de schnappschuss (photo du brut exact). Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     320,
+     "Logique pure : source des LN-documents (abschlussDokumenteQuelleSetzen), lnDokumentDeckt, lnVorhandenLautBox, exportKanal (buero/baustelle par ref.modul), istMonat 01–12, abschlussPruefung (7 points + konstat sous interrupteur : confirmations, Ist, Tankbelege, LN par Schicht dédoublonnée, Kosten, Prüfassistent, Klärungen ; bereit = aucun point ouvert), début de schnappschuss (photo du brut exact). Aucune écriture."
     ],
     [
-     301,
-     322,
-     "Logique pure : source des LN-documents (abschlussDokumenteQuelleSetzen), lnDokumentDeckt, lnVorhandenLautBox, exportKanal (buero/baustelle par ref.modul), istMonat 01–12, abschlussPruefung (7 points + konstat sous interrupteur : confirmations, Ist, Tankbelege, LN par Schicht dédoublonnée, Kosten, Prüfassistent, Klärungen ; bereit = aucun point ouvert), début de schnappschuss (photo du brut exact). Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
-    ],
-    [
-     323,
-     622,
-     "Suite de schnappschuss (abzuege/auszahlung null si inconnus, jeMitarbeiter, rentabilitaet, offenBeimSchliessen), r2 arrondi symétrique, bereitsAusgezahltAus, abweichungZumSchnappschuss (écart brut et versé, auffaellig ≥ 1 €), abschlussVermerk + VERMERK_SPALTEN/vermerkFelder pour les exports, geschlosseneMonate, abschlussFehler, stundenText, monatLaeuftNoch/abschliessbarAb, KONSTAT_PFLICHT_SCHALTER. Pur ; l.544 n'est qu'un commentaire citant fuerMonat."
-    ],
-    [
-     623,
-     641,
+     320,
+     639,
      "Suite de schnappschuss (abzuege/auszahlung null si inconnus, jeMitarbeiter, rentabilitaet, offenBeimSchliessen), r2 arrondi symétrique, bereitsAusgezahltAus, abweichungZumSchnappschuss (écart brut et versé, auffaellig ≥ 1 €), abschlussVermerk + VERMERK_SPALTEN/vermerkFelder pour les exports, geschlosseneMonate, abschlussFehler, stundenText, monatLaeuftNoch/abschliessbarAb, KONSTAT_PFLICHT_SCHALTER. Pur ; l.544 n'est qu'un commentaire citant fuerMonat."
     ]
    ]
@@ -107,7 +97,7 @@
     [
      1,
      260,
-     "Dépôt KV sérialisé state:monatsabschluss. rolleFehler (rôle obligatoire, darfSchreiben('abschluss', rolle, schreibRechte)), lohnGlocke (dispo:lohn sous lohn:glocken_nur_lohn, sinon chefin+lohn), zukunftFehler, exportZaehler/abschlussMeldungText. schliessen() : contrôles (forme, futur, mois courant sous interrupteur, motif erzwungen sous interrupteur, relecture des Klärungen ouvertes), enregistrement fusionné avec l'ancien (photo héritée, verlauf), sSet l.237, logEreignis lohn_monat_geschlossen l.246 (échec rendu en verlaufFehler). · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Dépôt KV sérialisé state:monatsabschluss. rolleFehler (rôle obligatoire, darfSchreiben('abschluss', rolle, schreibRechte)), lohnGlocke (dispo:lohn sous lohn:glocken_nur_lohn, sinon chefin+lohn), zukunftFehler, exportZaehler/abschlussMeldungText. schliessen() : contrôles (forme, futur, mois courant sous interrupteur, motif erzwungen sous interrupteur, relecture des Klärungen ouvertes), enregistrement fusionné avec l'ancien (photo héritée, verlauf), sSet l.237, logEreignis lohn_monat_geschlossen l.246 (échec rendu en verlaufFehler). · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici."
     ],
     [
      261,
@@ -177,7 +167,7 @@
     [
      1,
      271,
-     "Hôte des panneaux phase C (Dokument, Akte, Checkliste, Kontrolle). Droits : kannSchreiben = darfSchreiben('dateien') l.105, kannKontrolleVorbereiten (+ sonder.kontrolle_vorbereiten). Lectures TanStack : documents, projets, registre des Akten et compteurs, QM-Freigaben (l.109-157). Grappe et A-Nummer choisie, chaîne de versions, gabarit, einsaetzeVon/empfaengerVon (Schichten du document au plan). Aucune écriture dans cette tranche. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Hôte des panneaux phase C (Dokument, Akte, Checkliste, Kontrolle). Droits : kannSchreiben = darfSchreiben('dateien') l.105, kannKontrolleVorbereiten (+ sonder.kontrolle_vorbereiten). Lectures TanStack : documents, projets, registre des Akten et compteurs, QM-Freigaben (l.109-157). Grappe et A-Nummer choisie, chaîne de versions, gabarit, einsaetzeVon/empfaengerVon (Schichten du document au plan). Aucune écriture dans cette tranche. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 367ea6fcb8e) ; le contenu du changement n'est pas relu ici."
     ],
     [
      272,
@@ -187,7 +177,7 @@
     [
      552,
      831,
-     "kontrolleVorbereitenGeste l.558 (nachfuehren l.570, période du chantier ou par visite sous qm:kontrolle_je_besuch). Sortie de documents : PDF/aperçu/impression sans écriture (l.615-656), teilenGeste (dokumentAblage.geteilt l.676 si partagé et droit dokument-senden), appSendenGeste (versenden l.695), korrigierenGeste (l.707), zurueckAnManagerGeste (l.729), lnwFreigebenGeste (freigeben l.738 + zurUnterschriftMelden l.743), lnwKorrekturAnfordernGeste (l.747), exportGeste (l.755), signature unterschreiben l.801 (droit par zone), QM-Freigabe freigabeErteilen l.828 (droit qm_freigabe). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "kontrolleVorbereitenGeste l.558 (nachfuehren l.570, période du chantier ou par visite sous qm:kontrolle_je_besuch). Sortie de documents : PDF/aperçu/impression sans écriture (l.615-656), teilenGeste (dokumentAblage.geteilt l.676 si partagé et droit dokument-senden), appSendenGeste (versenden l.695), korrigierenGeste (l.707), zurueckAnManagerGeste (l.729), lnwFreigebenGeste (freigeben l.738 + zurUnterschriftMelden l.743), lnwKorrekturAnfordernGeste (l.747), exportGeste (l.755), signature unterschreiben l.801 (droit par zone), QM-Freigabe freigabeErteilen l.828 (droit qm_freigabe). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 367ea6fcb8e) ; le contenu du changement n'est pas relu ici."
     ],
     [
      832,
@@ -968,7 +958,7 @@
    "appels": [
     "src/modules/phasec/PhaseCSchirme.jsx:298",
     "src/modules/phasec/PhaseCSchirme.jsx:302",
-    "src/modules/phasec/PhaseCSchirme.jsx:978"
+    "src/modules/phasec/PhaseCSchirme.jsx:975"
    ],
    "ecrit": [
     {
@@ -976,7 +966,7 @@
      "cible": "aktenRepository.konsolidieren (state:akten, compteur akte|<année>)"
     }
    ],
-   "ecran": "PhaseCSchirme (hôte des panneaux phase C, monté par PhaseCTor dans App.jsx) › Checkliste (src/modules/phasec/PhaseCSchirme.jsx:966)",
+   "ecran": "PhaseCSchirme (hôte des panneaux phase C, monté par PhaseCTor dans App.jsx) › Checkliste (src/modules/phasec/PhaseCSchirme.jsx:963)",
    "bouton": "Akte anlegen",
    "declencheur": "clic",
    "suivants": [
@@ -1028,7 +1018,7 @@
    "appels": [
     "src/modules/phasec/PhaseCSchirme.jsx:398",
     "src/modules/phasec/PhaseCSchirme.jsx:402",
-    "src/modules/phasec/PhaseCSchirme.jsx:980"
+    "src/modules/phasec/PhaseCSchirme.jsx:977"
    ],
    "ecrit": [
     {
@@ -1110,7 +1100,7 @@
    "appels": [
     "src/modules/phasec/PhaseCSchirme.jsx:287",
     "src/modules/phasec/PhaseCSchirme.jsx:293",
-    "src/modules/phasec/PhaseCSchirme.jsx:979"
+    "src/modules/phasec/PhaseCSchirme.jsx:976"
    ],
    "ecrit": [
     {
@@ -1123,7 +1113,7 @@
    "declencheur": "clic",
    "suivants": [],
    "profil": "projektmanager",
-   "droit": "src/lib/roles.js:1574 (projekte : master, chefin, statistiker, projektmanager) ; garde src/modules/phasec/PhaseCSchirme.jsx:979",
+   "droit": "src/lib/roles.js:1574 (projekte : master, chefin, statistiker, projektmanager) ; garde src/modules/phasec/PhaseCSchirme.jsx:976",
    "peutAussi": [
     "chefin",
     "master"
@@ -1137,7 +1127,7 @@
    "appels": [
     "src/modules/phasec/PhaseCSchirme.jsx:510",
     "src/modules/phasec/PhaseCSchirme.jsx:520",
-    "src/modules/phasec/PhaseCSchirme.jsx:977"
+    "src/modules/phasec/PhaseCSchirme.jsx:974"
    ],
    "ecrit": [
     {
@@ -1165,7 +1155,7 @@
    "titre_de": "QM-Freigabe des Kontrollbogens erteilen",
    "appels": [
     "src/modules/phasec/PhaseCSchirme.jsx:829",
-    "src/modules/phasec/PhaseCSchirme.jsx:1059"
+    "src/modules/phasec/PhaseCSchirme.jsx:1056"
    ],
    "ecrit": [
     {
@@ -1194,7 +1184,7 @@
    "titre_de": "QM-Freigabe zurückziehen",
    "appels": [
     "src/modules/phasec/PhaseCSchirme.jsx:832",
-    "src/modules/phasec/PhaseCSchirme.jsx:1060"
+    "src/modules/phasec/PhaseCSchirme.jsx:1057"
    ],
    "ecrit": [
     {
@@ -1222,7 +1212,7 @@
    "appels": [
     "src/modules/phasec/PhaseCSchirme.jsx:559",
     "src/modules/phasec/PhaseCSchirme.jsx:571",
-    "src/modules/phasec/PhaseCSchirme.jsx:1032"
+    "src/modules/phasec/PhaseCSchirme.jsx:1029"
    ],
    "ecrit": [
     {
@@ -1252,7 +1242,7 @@
    "id": "phasec.kontrolleErfassen",
    "titre_de": "Kontrolle in der App erfassen (Bewertungen, Mängel, Fotos)",
    "appels": [
-    "src/modules/phasec/PhaseCSchirme.jsx:1032"
+    "src/modules/phasec/PhaseCSchirme.jsx:1029"
    ],
    "ecrit": [
     {
@@ -1269,7 +1259,7 @@
    "declencheur": "clic",
    "suivants": [],
    "profil": "qm",
-   "droit": "src/lib/roles.js:1608 (qm_freigabe) ou src/lib/roles.js:1338 (dateien : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) ; garde src/modules/phasec/PhaseCSchirme.jsx:1032",
+   "droit": "src/lib/roles.js:1608 (qm_freigabe) ou src/lib/roles.js:1338 (dateien : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) ; garde src/modules/phasec/PhaseCSchirme.jsx:1029",
    "peutAussi": [
     "chefin",
     "master",
@@ -1285,7 +1275,7 @@
     "src/modules/phasec/PhaseCSchirme.jsx:682",
     "src/modules/phasec/PhaseCSchirme.jsx:696",
     "src/modules/phasec/PhaseCSchirme.jsx:894",
-    "src/modules/phasec/PhaseCSchirme.jsx:1048"
+    "src/modules/phasec/PhaseCSchirme.jsx:1045"
    ],
    "ecrit": [
     {
@@ -1348,8 +1338,8 @@
    "appels": [
     "src/modules/phasec/PhaseCSchirme.jsx:795",
     "src/modules/phasec/PhaseCSchirme.jsx:802",
-    "src/modules/phasec/PhaseCSchirme.jsx:909",
-    "src/modules/phasec/PhaseCSchirme.jsx:1055"
+    "src/modules/phasec/PhaseCSchirme.jsx:906",
+    "src/modules/phasec/PhaseCSchirme.jsx:1052"
    ],
    "ecrit": [
     {
@@ -1378,7 +1368,7 @@
    "appels": [
     "src/modules/phasec/PhaseCSchirme.jsx:726",
     "src/modules/phasec/PhaseCSchirme.jsx:730",
-    "src/modules/phasec/PhaseCSchirme.jsx:906"
+    "src/modules/phasec/PhaseCSchirme.jsx:903"
    ],
    "ecrit": [
     {
@@ -1407,7 +1397,7 @@
    "appels": [
     "src/modules/phasec/PhaseCSchirme.jsx:737",
     "src/modules/phasec/PhaseCSchirme.jsx:739",
-    "src/modules/phasec/PhaseCSchirme.jsx:912"
+    "src/modules/phasec/PhaseCSchirme.jsx:909"
    ],
    "ecrit": [
     {
@@ -1444,7 +1434,7 @@
    "appels": [
     "src/modules/phasec/PhaseCSchirme.jsx:747",
     "src/modules/phasec/PhaseCSchirme.jsx:748",
-    "src/modules/phasec/PhaseCSchirme.jsx:913"
+    "src/modules/phasec/PhaseCSchirme.jsx:910"
    ],
    "ecrit": [
     {
@@ -1473,7 +1463,7 @@
    "appels": [
     "src/modules/phasec/PhaseCSchirme.jsx:704",
     "src/modules/phasec/PhaseCSchirme.jsx:708",
-    "src/modules/phasec/PhaseCSchirme.jsx:903"
+    "src/modules/phasec/PhaseCSchirme.jsx:900"
    ],
    "ecrit": [
     {
@@ -1504,7 +1494,7 @@
     "src/modules/phasec/PhaseCSchirme.jsx:752",
     "src/modules/phasec/PhaseCSchirme.jsx:756",
     "src/modules/phasec/PhaseCSchirme.jsx:887",
-    "src/modules/phasec/PhaseCSchirme.jsx:1040"
+    "src/modules/phasec/PhaseCSchirme.jsx:1037"
    ],
    "ecrit": [
     {
@@ -1529,8 +1519,8 @@
    "id": "phasec.dokumentZustandSetzen",
    "titre_de": "Zustand eines Dokuments setzen (versendet, unterschrieben, abgelehnt)",
    "appels": [
-    "src/modules/phasec/PhaseCSchirme.jsx:917",
-    "src/modules/phasec/PhaseCSchirme.jsx:1062"
+    "src/modules/phasec/PhaseCSchirme.jsx:914",
+    "src/modules/phasec/PhaseCSchirme.jsx:1059"
    ],
    "ecrit": [
     {
@@ -1557,8 +1547,8 @@
    "id": "phasec.dokumentRueckgabe",
    "titre_de": "Unterschriebene Rückgabe ablegen",
    "appels": [
-    "src/modules/phasec/PhaseCSchirme.jsx:918",
-    "src/modules/phasec/PhaseCSchirme.jsx:1063"
+    "src/modules/phasec/PhaseCSchirme.jsx:915",
+    "src/modules/phasec/PhaseCSchirme.jsx:1060"
    ],
    "ecrit": [
     {
@@ -1583,8 +1573,8 @@
    "id": "phasec.dokumentNeueVersion",
    "titre_de": "Neue Version eines Dokuments anlegen",
    "appels": [
-    "src/modules/phasec/PhaseCSchirme.jsx:919",
-    "src/modules/phasec/PhaseCSchirme.jsx:1064"
+    "src/modules/phasec/PhaseCSchirme.jsx:916",
+    "src/modules/phasec/PhaseCSchirme.jsx:1061"
    ],
    "ecrit": [
     {
@@ -1609,8 +1599,8 @@
    "id": "phasec.dokumentArchivieren",
    "titre_de": "Leistungsnachweis archivieren",
    "appels": [
-    "src/modules/phasec/PhaseCSchirme.jsx:920",
-    "src/modules/phasec/PhaseCSchirme.jsx:1065"
+    "src/modules/phasec/PhaseCSchirme.jsx:917",
+    "src/modules/phasec/PhaseCSchirme.jsx:1062"
    ],
    "ecrit": [
     {
@@ -1674,7 +1664,7 @@
    "ereignis": {
     "art": "frist",
     "quoi": "fin du mois calendaire (abschliessbarAb = 1er du mois suivant) + points de abschlussPruefung à zéro",
-    "ou": "src/modules/abschluss/logic.js:623"
+    "ou": "src/modules/abschluss/logic.js:621"
    },
    "erkennung": {
     "heute": null,
@@ -1724,7 +1714,7 @@
     }
    ],
    "trous": [
-    "Aucune détection de « mois clôturable » : ni cron ni signal ; brancher un cron mensuel sur abschlussPruefung (pur, src/modules/abschluss/logic.js:123) qui sonne dispo:lohn.",
+    "Aucune détection de « mois clôturable » : ni cron ni signal ; brancher un cron mensuel sur abschlussPruefung (pur, src/modules/abschluss/logic.js:118) qui sonne dispo:lohn.",
     "Monatsbücher archivés sans réglage de niveau (src/modules/abschluss/repository.js:290) : Regler ohne Wirkung."
    ],
    "alt": [
@@ -2061,7 +2051,7 @@
       "daten": "plan + chaîne de la Checkliste (src/modules/phasec/PhaseCSchirme.jsx:385)",
       "schwelle": "plan modifié depuis la dernière version (nachfuehrEntscheid)",
       "sichtbar": "toast + Verlauf du document (porte dokumentAblage)",
-      "zurueck": "versions conservées : on rouvre une version (src/modules/phasec/PhaseCSchirme.jsx:919)"
+      "zurueck": "versions conservées : on rouvre une version (src/modules/phasec/PhaseCSchirme.jsx:916)"
      },
      "stufen": {
       "1": "signaler « plan changé »",
@@ -2266,7 +2256,7 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "case OK de la Checkliste",
-    "ou": "src/modules/phasec/PhaseCSchirme.jsx:977"
+    "ou": "src/modules/phasec/PhaseCSchirme.jsx:974"
    },
    "erkennung": {
     "heute": null,
@@ -2337,7 +2327,7 @@
       "daten": "kontrollKette (src/modules/phasec/PhaseCSchirme.jsx:529) + kontrollZeitraum (src/modules/phasec/PhaseCSchirme.jsx:545)",
       "schwelle": "chantier actif sans Kontrolle vivante (kontrollDokument null) ou plan changé",
       "sichtbar": "toast + Verlauf du document (porte dokumentAblage)",
-      "zurueck": "src/modules/phasec/PhaseCSchirme.jsx:1064 (versions)"
+      "zurueck": "src/modules/phasec/PhaseCSchirme.jsx:1061 (versions)"
      },
      "stufen": {
       "1": "signaler chantier sans Kontrolle",
@@ -2391,7 +2381,7 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "« Kontrolle vorbereiten » depuis l'Akte",
-    "ou": "src/modules/phasec/PhaseCSchirme.jsx:1032"
+    "ou": "src/modules/phasec/PhaseCSchirme.jsx:1029"
    },
    "erkennung": {
     "heute": null,
@@ -2574,7 +2564,7 @@
       "daten": "korrekturanfragen du document",
       "schwelle": "demande de correction reçue",
       "sichtbar": "toast + Verlauf du document (porte dokumentAblage)",
-      "zurueck": "src/modules/phasec/PhaseCSchirme.jsx:919 (nouvelle version)"
+      "zurueck": "src/modules/phasec/PhaseCSchirme.jsx:916 (nouvelle version)"
      },
      "stufen": {
       "1": "signaler la demande",
@@ -2642,7 +2632,7 @@
       "daten": "rueckgabe du document",
       "schwelle": "retour signé déposé",
       "sichtbar": "toast + Verlauf du document (porte dokumentAblage)",
-      "zurueck": "src/modules/phasec/PhaseCSchirme.jsx:919"
+      "zurueck": "src/modules/phasec/PhaseCSchirme.jsx:916"
      },
      "stufen": {
       "1": "signaler",
@@ -2736,7 +2726,7 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "bouton Archivieren",
-    "ou": "src/modules/phasec/PhaseCSchirme.jsx:920"
+    "ou": "src/modules/phasec/PhaseCSchirme.jsx:917"
    },
    "erkennung": {
     "heute": null,
@@ -2836,7 +2826,7 @@
   },
   {
    "appels": [
-    "src/modules/abschluss/logic.js:546"
+    "src/modules/abschluss/logic.js:544"
    ],
    "raison": "commentaire citant fuerMonat, aucun appel"
   },
@@ -2942,7 +2932,7 @@
    "raison": "dokumentAblage.versenden/geteilt/korrigieren/anManagerZurueck/freigeben/korrekturAnfordern/exportieren/unterschreiben/zustand/rueckgabe/versionAnlegen/archivieren (l.676-915, 1057-1060) non repérés"
   },
   {
-   "ort": "src/modules/phasec/PhaseCSchirme.jsx:1032",
+   "ort": "src/modules/phasec/PhaseCSchirme.jsx:1029",
    "raison": "kontrolleErfassungSpeichern et saveFile (photos) non repérés"
   },
   {

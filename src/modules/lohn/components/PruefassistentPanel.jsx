@@ -20,7 +20,7 @@ import { lohnAnomalien, lohnSimulation, lohnErklaerung, gemischteStunden, lohnZe
 import { JosanMarke } from "../../smart/components/JosanBand.jsx";
 import { DROLE_LABEL } from "../../../lib/roles.js"; import { lageSichtErlaubt } from "../../smart/lageTuer.js";
 import { planenSmartAn } from "../../planenSmart/schalter.js"; import { PruefVorschau, PruefFrage, PruefGeste, PruefOrte, PruefOffen } from "../../planenSmart/pruefung/PruefSmart.jsx"; import { gedaechtnisOrte, vergangeneMonate, abschlussOffen } from "../../planenSmart/pruefung/pruefung.js";   // S6-PLANEN (V5 §7.5), clé josan:zwilling_eins_1223 ; AUS : rien de rendu
-import { useLohnPruefMelden } from "../../zwillingZustand/lohnPruefung.js";   // Z1 13.12 · ligne 155 (ordre de la propriétaire) : type d'anomalie + rôles vers la file, rien d'individuel ; clé zwilling:lohn_pruefung_1213
+import { useLohnStandMelden } from "../../zwillingZustand/lohnStand1223.js"; import { useLohnPruefMelden } from "../../zwillingZustand/lohnPruefung.js";   // Z1 13.12 · ligne 155 (ordre de la propriétaire) : type d'anomalie + rôles vers la file, rien d'individuel ; clé zwilling:lohn_pruefung_1213
 // 04.09 (R01 · A9) — « ANSEHEN » a ete lu a 3,74:1 par la sonde (le jeton
 // `.kf-chip.orange`) ; l'encre lisible et son calcul sont dans `../farben.js`.
 import { AMBER_LESBAR } from "../farben.js"; import { vormonatVergleich } from "../vormonatVergleich.js"; const zahlDe = (x) => (Math.round((+x || 0) * 100) / 100).toLocaleString("de-DE"), euroDe = (x) => `${(Math.round((+x || 0) * 100) / 100).toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €`;   // 30.10.2026 · K1-LOHN-AZK-CSS (Inhaber, Foto 3) : les Kacheln parlent allemand — « 1.182,25 h », « 27.121,92 € » (toLocaleString de-DE), plus « 1182.25 »
@@ -109,7 +109,7 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
   const gruppen = useMemo(() => pruefGruppen(punkte, "ursache"), [punkte]);
   const kopf = useMemo(() => beifahrerKopf(punkte, abschluss), [punkte, abschluss]);
   // A6 (23.12) : ce qui retient le mois, TOUT ce que la clôture compte. « Keine Auffälligkeiten » au-dessus de « 24 offen » était faux.
-  const offenPunkte = useMemo(() => abschlussOffen({ kopf, pruefung }).punkte, [kopf, pruefung]), offen = useMemo(() => (offenIm ? offenIm(monat) : null), [offenIm, monat]);
+  const offenPunkte = useMemo(() => abschlussOffen({ kopf, pruefung }).punkte, [kopf, pruefung]), offen = useMemo(() => (offenIm ? offenIm(monat) : null), [offenIm, monat]); useLohnStandMelden(monat, blocker.gesamt, kopf.geschlossen, pruefung ? offenPunkte.length : null);
   const gedaechtnis = useMemo(() => {
     if (!Array.isArray(vormonate)) return pruefGedaechtnis(null);
     // Les mois passés se lisent par la MÊME porte que le mois courant

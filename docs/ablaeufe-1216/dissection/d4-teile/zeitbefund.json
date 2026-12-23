@@ -322,7 +322,7 @@
    ]
   },
   "src/modules/zeitbefund/logic.js": {
-   "lignes": 474,
+   "lignes": 465,
    "tranches": [
     [
      1,
@@ -336,12 +336,12 @@
     ],
     [
      285,
-     402,
-     "leererZeitbefund (seul constructeur, valeurs d'ignorance), PRAESENZ_META, wasFehlt (ce qui manque à la clôture : présence, motif, Durchführung, Ist, Ist non tranché ZF-04), istUnentschieden, offeneNamen. Pur. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     393,
+     "leererZeitbefund (seul constructeur, valeurs d'ignorance), PRAESENZ_META, wasFehlt (ce qui manque à la clôture : présence, motif, Durchführung, Ist, Ist non tranché ZF-04), istUnentschieden, offeneNamen. Pur."
     ],
     [
-     403,
-     474,
+     394,
+     465,
      "korrekturKategorieAus (normalise la saisie libre), uhrzeitMinuten/gleicheUhrzeit, textes de refus d'istSetzen (durée nulle, jour futur, > 14 h IST_PLAUSIBEL_MAX_MINUTEN à confirmer), istBruttoMinuten, refus du Sakra qui rouvrirait une qualification. Pur."
     ]
    ]
@@ -552,17 +552,17 @@
     [
      1,
      135,
-     "Imports de l'écran (repository Z1, logique pure, abrechnung.js, lohn/mindestGrund.js paie non lu, PlanIstAbgleich du jumeau sous zwilling:modul_verhalten_1213, IstOhnePerson) ; libellés de canaux ; neuerRuf (clientRequestId par geste) ; monatZuIn ; festeGesten (gestes fixes pour lignes mémorisées). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Imports de l'écran (repository Z1, logique pure, abrechnung.js, lohn/mindestGrund.js paie non lu, PlanIstAbgleich du jumeau sous zwilling:modul_verhalten_1213, IstOhnePerson) ; libellés de canaux ; neuerRuf (clientRequestId par geste) ; monatZuIn ; festeGesten (gestes fixes pour lignes mémorisées). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ],
     [
      136,
      215,
-     "Props de l'hôte (week/wochen/monat, drole, sicht, quatre magasins, saetzeCent, onExport, onMonatAbschliessen, onKlaerung). Droits dérivés : darf = rechteDienst.darf(zeitbefund) l.163 (pas pour une session MA), darfAbrechnen (sonder.zeit_abrechnen), darfNachtrag, darfFreigeben (sonder.ist_freigabe), istSperreVon (règle MA maZeitFehler) ; pile de retours de session (12). · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Props de l'hôte (week/wochen/monat, drole, sicht, quatre magasins, saetzeCent, onExport, onMonatAbschliessen, onKlaerung). Droits dérivés : darf = rechteDienst.darf(zeitbefund) l.163 (pas pour une session MA), darfAbrechnen (sonder.zeit_abrechnen), darfNachtrag, darfFreigeben (sonder.ist_freigabe), istSperreVon (règle MA maZeitFehler) ; pile de retours de session (12). · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ],
     [
      216,
      357,
-     "Lectures react-query : sidecar (zeitbefundRepository.list), relecture des trois magasins, clôtures (abschlussRepository.list) ; composition zeitbefundAus par semaine ; lignes, filtres, groupes ; Verlauf lu à l'ouverture de l'historique ; spaeterGrund (motif obligatoire sur mois clos) ; mitLauf = imLauf. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Lectures react-query : sidecar (zeitbefundRepository.list), relecture des trois magasins, clôtures (abschlussRepository.list) ; composition zeitbefundAus par semaine ; lignes, filtres, groupes ; Verlauf lu à l'ouverture de l'historique ; spaeterGrund (motif obligatoire sur mois clos) ; mitLauf = imLauf. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ],
     [
      358,
@@ -587,12 +587,12 @@
     [
      756,
      887,
-     "Bande des décomptes non vus (ungeseheneAbrechnungen) sans bloquer la clôture ; clavier ; en-tête : boutons An den Nachweis, An die LNW-Vorbereitung, Monat abschließen, IstOhnePerson, et ZeitbefundAbgleichPanel l.846 (proposition jumeau « gesammelt freigeben » sous zwilling:modul_verhalten_1213, branchée sur istFreigeben). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Bande des décomptes non vus (ungeseheneAbrechnungen) sans bloquer la clôture ; clavier ; en-tête : boutons An den Nachweis, An die LNW-Vorbereitung, Monat abschließen, IstOhnePerson, et ZeitbefundAbgleichPanel l.846 (proposition jumeau « gesammelt freigeben » sous zwilling:modul_verhalten_1213, branchée sur istFreigeben). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ],
     [
      888,
      1074,
-     "Filtres collants (marques, Baustelle, Person, Erfasst von), états vides motivés, grille par chantier/Kasten avec boutons Alle anwesend l.988, Planzeiten übernehmen l.993, Kasten durchgeführt l.998 (fermés : droit, mois clos §5.2, sans Schicht) ; lignes mémorisées ; boutons au pouce Abwesenheit über einen Zeitraum l.1061 et Letzten Schritt zurücknehmen l.1066. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Filtres collants (marques, Baustelle, Person, Erfasst von), états vides motivés, grille par chantier/Kasten avec boutons Alle anwesend l.988, Planzeiten übernehmen l.993, Kasten durchgeführt l.998 (fermés : droit, mois clos §5.2, sans Schicht) ; lignes mémorisées ; boutons au pouce Abwesenheit über einen Zeitraum l.1061 et Letzten Schritt zurücknehmen l.1066. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1075,
@@ -1938,7 +1938,7 @@
      "regel": {
       "akteur": "autopilot",
       "daten": "présence anwesend et Ist (src/modules/zeitbefund/leser.js:154, :164), Bestätigung (src/modules/zeitbefund/istDurchfuehrung.js:25)",
-      "schwelle": "anwesend + Ist dans la tolérance + Schicht bestaetigt → durchgefuehrt ; jamais un jour futur (src/modules/zeitbefund/logic.js:448)",
+      "schwelle": "anwesend + Ist dans la tolérance + Schicht bestaetigt → durchgefuehrt ; jamais un jour futur (src/modules/zeitbefund/logic.js:439)",
       "sichtbar": "Verlauf zeitbefund_durchfuehrung src/modules/zeitbefund/repository.js:684 et cloche MA de durchfuehrungRepository",
       "zurueck": "fehlt (la Durchführung n'a pas de retour dans Z1, Zeiterfassung.jsx:670)"
      },

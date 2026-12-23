@@ -41,7 +41,7 @@ export const WORTE = Object.freeze({
   bestand_niedrig: w("Lager fast leer", "Ein Artikel ist fast aufgebraucht", "Beim nächsten Einsatz fehlt er.", "Bestand öffnen"),
   ma_nicht_planbar: w("Mitarbeiter nicht planbar", "Einer Person fehlt ein gültiger Nachweis", "Die Sperre dafür ist eingeschaltet: Die Person kann nicht eingeplant werden.", "Nachweise öffnen"),
   pflicht_vor_einsatz: w("Pflichten vor dem Einsatz", "Vor dem Einsatz fehlt ein Pflicht-Nachweis", "Der Nachweis ist am Einsatztag nicht gültig. Gesperrt ist die Person nur, wenn die Sperre dafür eingeschaltet ist.", "Nachweis öffnen"),
-  nachweis_laeuft_ab: w("Ablaufende Nachweise", "Ein Nachweis läuft vor einer geplanten Schicht ab", "Ab dann ist er ungültig. Gesperrt ist die Person nur, wenn die Sperre dafür eingeschaltet ist.", "Nachweis öffnen"),
+  nachweis_laeuft_ab: w("Fehlende oder ablaufende Nachweise", "Ein Nachweis läuft vor einer geplanten Schicht ab", "Ab dann ist er ungültig. Gesperrt ist die Person nur, wenn die Sperre dafür eingeschaltet ist.", "Nachweis öffnen"),
   kontrolle_offen: w("Offene Kontrollen", "Eine Kontrolle ist nicht fertig", "Der Nachweis gilt noch nicht als geprüft.", "Kontrolle öffnen"),
   dokument_auffaelligkeit: w("Dokumente mit Unklarheiten", "In den Dokumenten ist etwas unklar", "Vielleicht wird eine alte Fassung benutzt.", "Dokumente öffnen"),
   bericht_kritisch: w("Kritische Berichte", "Ein kritischer Bericht ist nicht bearbeitet", "Eine mögliche Gefahr bleibt offen.", "Bericht lesen"),

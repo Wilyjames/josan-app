@@ -171,7 +171,7 @@ describe("④ gardes", () => {
       [" if (heute && !app.heute) app.heute = heute;   // PLAN 1222 (fix:planspiel_stand_heute_1222 ; AUS : null, rien)", ""],
       // 23.12 (h95) : le bouton de la nouvelle page (planspiel:fassung_1223 ; AUS : FassungKnopf rend null) — même complément que puls-1218 et dossier-audit-3
       [" import { FassungKnopf } from \"./fassungKnopf1223.jsx\";   /* FASSUNG 1223 (planspiel:fassung_1223 ; AUS : null, rien) */", ""], ["<FassungKnopf profil={profil} />{/* FASSUNG 1223 */}", ""],
-      ['setReiter("planspiel")}>{tt("Leitwerk")}</button>', 'setReiter("planspiel")}>{tt("Planspiel")}</button>']];   // 23.12 : le nom « Leitwerk » (ordre du Chef)
+      ...PARCOURS_KOMPLEMENTE["src/modules/planspiel1215/host/PlanspielTor.jsx"].filter(([neu]) => neu.includes("Leitwerk"))];   // 7920a623274 (Chef) : le nouveau nom
     // 22.12 (C2-PLAN-1222) : plan1222/profile/MeinZwilling.jsx est un fichier NEUF qui porte par hasard un nom épinglé. Il n'existe pas au point
     // de départ (vérifié ici) : il n'a pas de « code d'avant » à garder. Le vrai MeinZwilling.jsx reste épinglé.
     const NEU = "src/modules/planspiel1215/host/plan1222/profile/MeinZwilling.jsx";

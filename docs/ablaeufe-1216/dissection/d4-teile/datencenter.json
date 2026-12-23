@@ -117,7 +117,7 @@
     [
      1,
      101,
-     "En-tête registre des documents : deux clés state:dokumentregister (fiches) et state:dokumentregister_zeiger, une file par clé, identités calculées ; lecteurs liesFichen/liesZeiger, setzeFiche/setzeZeiger purs. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "En-tête registre des documents : deux clés state:dokumentregister (fiches) et state:dokumentregister_zeiger, une file par clé, identités calculées ; lecteurs liesFichen/liesZeiger, setzeFiche/setzeZeiger purs. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ],
     [
      102,
@@ -222,22 +222,22 @@
     [
      1,
      66,
-     "Regard « Zu klären » : porte() traduit refus/erreur en toast ; état laeuft/plan/planErledigt, b5An = interrupteur datencenter:plan_erledigt_bleibt ; clé datencenter:zeiger_zeile_1123 pour data-zeiger. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Regard « Zu klären » : porte() traduit refus/erreur en toast ; état laeuft/plan/planErledigt, b5An = interrupteur datencenter:plan_erledigt_bleibt ; clé datencenter:zeiger_zeile_1123 pour data-zeiger. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ],
     [
      67,
      106,
-     "bestaetigen → registerRepository.vorschlagBestaetigen l.69 ; verwerfen : frage avec motif obligatoire puis vorschlagVerwerfen l.83 ; planOeffnen relit planErledigtAnfang ; planSchritt → planSchrittAusfuehren puis planErledigtMerken (localStorage) si B5 ; suchen → vorschlaegeErzeugen à la main + vorschlagLaufMeldung. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "bestaetigen → registerRepository.vorschlagBestaetigen l.69 ; verwerfen : frage avec motif obligatoire puis vorschlagVerwerfen l.83 ; planOeffnen relit planErledigtAnfang ; planSchritt → planSchrittAusfuehren puis planErledigtMerken (localStorage) si B5 ; suchen → vorschlaegeErzeugen à la main + vorschlagLaufMeldung. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ],
     [
      107,
      171,
-     "Rendu : avis de sources non lues, DatencenterZuordnen et DatencenterPlan si darfSchreiben ; file ① « Zuordnungen zu bestätigen » avec boutons « Vorschläge suchen », « Bestätigen », « Verwerfen », « Plan ansehen » (tous gardés darfSchreiben = darfDateien de la vue). · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "Rendu : avis de sources non lues, DatencenterZuordnen et DatencenterPlan si darfSchreiben ; file ① « Zuordnungen zu bestätigen » avec boutons « Vorschläge suchen », « Bestätigen », « Verwerfen », « Plan ansehen » (tous gardés darfSchreiben = darfDateien de la vue). · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ],
     [
      172,
      230,
-     "② Pflicht nicht gedeckt vor dem Einsatz (lecture de situationen.deckung, bouton Plan ansehen → planFuerFehlendeDeckung) ; ③ pièces du registre sans Zeiger avec « Ziel zuordnen » ; ④ DatencenterAuffaelligkeiten (veille). · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "② Pflicht nicht gedeckt vor dem Einsatz (lecture de situationen.deckung, bouton Plan ansehen → planFuerFehlendeDeckung) ; ③ pièces du registre sans Zeiger avec « Ziel zuordnen » ; ④ DatencenterAuffaelligkeiten (veille). · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -302,12 +302,12 @@
     [
      1,
      55,
-     "einsaetzeAusWochen tire les vacations planifiées (nom, maId, tag, baustelleKey) du plan ; pur. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "einsaetzeAusWochen tire les vacations planifiées (nom, maId, tag, baustelleKey) du plan ; pur. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ],
     [
      56,
      103,
-     "vorschlaegeErzeugen : coupé si !VORSCHLAEGE_AKTIV ; lit quellen, registre, Zeiger ; calcule vorschlaegeFuer pour les fiches persistantes sans Zeiger ouvert ; pose chacune par registerRepository.zeigerSetzen herkunft vorschlag l.73 (cloche dokumentregister_vorschlag) ; Verlauf dokumentregister_vorschlaege si au moins une posée. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "vorschlaegeErzeugen : coupé si !VORSCHLAEGE_AKTIV ; lit quellen, registre, Zeiger ; calcule vorschlaegeFuer pour les fiches persistantes sans Zeiger ouvert ; pose chacune par registerRepository.zeigerSetzen herkunft vorschlag l.73 (cloche dokumentregister_vorschlag) ; Verlauf dokumentregister_vorschlaege si au moins une posée. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -397,7 +397,7 @@
     [
      1,
      29,
-     "vorschlagLaufMeldung : phrase du compte-rendu d'une recherche de propositions (aus / gesetzt / geprüft / abgelehnt) et son ton ; pur. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "vorschlagLaufMeldung : phrase du compte-rendu d'une recherche de propositions (aus / gesetzt / geprüft / abgelehnt) et son ton ; pur. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -407,7 +407,7 @@
     [
      1,
      64,
-     "Nachführung : écoute de sSet ; chargement paresseux de registerSaat et vorschlagLauf ; rapport par domaine (nachfuehrungsBericht). · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Nachführung : écoute de sSet ; chargement paresseux de registerSaat et vorschlagLauf ; rapport par domaine (nachfuehrungsBericht). · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ],
     [
      65,
@@ -417,7 +417,7 @@
     [
      100,
      159,
-     "aufSchreiben l.99 : abonnement qui planifie le semis pour chaque domaine allumé dont la clé vient d'être écrite ; rend la fonction de retrait. Lancé par src/main.jsx:190 avec weeksLesen: () => [] et von null. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "aufSchreiben l.99 : abonnement qui planifie le semis pour chaque domaine allumé dont la clé vient d'être écrite ; rend la fonction de retrait. Lancé par src/main.jsx:190 avec weeksLesen: () => [] et von null. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -542,7 +542,7 @@
     [
      1,
      105,
-     "Déclencheur pur de la règle pflicht_vor_einsatz : OEFFNET_VOR_EINSATZ (fehlt, abgelaufen, abgelehnt, konflikt), fensterVon (aujourd'hui → horizon Vorschau 30 j), einsaetzeImFenster (vacations planifiées dans la fenêtre) ; aucune I/O. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Déclencheur pur de la règle pflicht_vor_einsatz : OEFFNET_VOR_EINSATZ (fehlt, abgelaufen, abgelehnt, konflikt), fensterVon (aujourd'hui → horizon Vorschau 30 j), einsaetzeImFenster (vacations planifiées dans la fenêtre) ; aucune I/O. · Lignes réancrées le 23.12 (diff depuis 367ea6fcb8e) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ],
     [
      106,
@@ -552,12 +552,12 @@
     [
      146,
      267,
-     "personenDeckungsLage : sources manquantes → faelle null ; katalogAusHaus, leseDatencenter, deckungAusLesung par vacation à sa date ; agrège un cas par (personne, code) avec pflichtId, première vacation, frist la plus proche, blockierend OU ; pièces non contrôlées à part (pruefungOffen → ma_nicht_planbar) ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "personenDeckungsLage : sources manquantes → faelle null ; katalogAusHaus, leseDatencenter, deckungAusLesung par vacation à sa date ; agrège un cas par (personne, code) avec pflichtId, première vacation, frist la plus proche, blockierend OU ; pièces non contrôlées à part (pruefungOffen → ma_nicht_planbar) ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ],
     [
      268,
      382,
-     "pflichtVorEinsatzAusLage met les cas à la forme de la file (frist = première vacation, abgelaufenAm à part) ; pflichtVorEinsatzFuerSchale (un seul bâtisseur pour GfCockpit et la coque) ; radarAusLage compte les hommes bloqués aujourd'hui ; pur. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "pflichtVorEinsatzAusLage met les cas à la forme de la file (frist = première vacation, abgelaufenAm à part) ; pflichtVorEinsatzFuerSchale (un seul bâtisseur pour GfCockpit et la coque) ; radarAusLage compte les hommes bloqués aujourd'hui ; pur. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -607,7 +607,7 @@
     [
      106,
      231,
-     "dossiersAus : un dossier par objet visé par un Zeiger ouvert, propositions comptées à part, lacunes de la lage et pruefungOffen rattachées aux personnes ; situationenAus : trois files (vorschlaege non confirmés, deckung de la lage, pièces persistantes sans Zeiger) ; pur. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "dossiersAus : un dossier par objet visé par un Zeiger ouvert, propositions comptées à part, lacunes de la lage et pruefungOffen rattachées aux personnes ; situationenAus : trois files (vorschlaege non confirmés, deckung de la lage, pièces persistantes sans Zeiger) ; pur. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ],
     [
      232,
@@ -702,12 +702,12 @@
     [
      1,
      43,
-     "auffaelligkeitenAusQuellen : lecture commune + veille pure, index de cible personnes/véhicules seulement, undefined si une source manque ; pur. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "auffaelligkeitenAusQuellen : lecture commune + veille pure, index de cible personnes/véhicules seulement, undefined si une source manque ; pur. · Lignes réancrées le 23.12 (diff depuis 367ea6fcb8e) ; le contenu du changement n'est pas relu ici."
     ],
     [
      44,
      67,
-     "veilleAusLesung (veille complète pour l'affichage) ; useDokumentAuffaelligkeiten (crochet du cockpit : trois requêtes, option aktiv) alimente la règle dokument_auffaelligkeit de la file ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "veilleAusLesung (veille complète pour l'affichage) ; useDokumentAuffaelligkeiten (crochet du cockpit : trois requêtes, option aktiv) alimente la règle dokument_auffaelligkeit de la file ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis 367ea6fcb8e) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -777,7 +777,7 @@
     [
      1,
      128,
-     "Regard « Dossiers » : un <details> par objet avec compte, propositions, état de couverture (nicht gemessen / Pflicht offen / Prüfung offen / gedeckt), lacunes, lignes ⓘ Details ; rubriques « Ohne Zuordnung » et « Vom System erzeugt » ; lecture seule. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "Regard « Dossiers » : un <details> par objet avec compte, propositions, état de couverture (nicht gemessen / Pflicht offen / Prüfung offen / gedeckt), lacunes, lignes ⓘ Details ; rubriques « Ohne Zuordnung » et « Vom System erzeugt » ; lecture seule. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -1256,7 +1256,8 @@
      "cible": "state:dokumentregister_zeiger (Zeiger herkunft vorschlag, bestaetigt false)"
     }
    ],
-   "ecran": "suite de la Nachführung, sans écran ; la même recherche à la main : src/modules/datencenter/components/DatencenterSituationen.jsx:98",
+   "ecran": "aucun écran (suite de la Nachführung)",
+   "ecrans_weitere": ["src/modules/datencenter/components/DatencenterSituationen.jsx:98"],
    "declencheur": "geste:datencenter.registerNachfuehren (dokumente.neu > 0)",
    "profil": "kraftstoff",
    "droit": "porte torWache(\"dateien\") src/modules/datencenter/registerRepository.js:559 ; src/lib/roles.js:1339 ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:418",

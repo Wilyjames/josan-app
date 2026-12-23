@@ -156,11 +156,20 @@ describe("A7 · Verbandbuch : « nicht nötig » n'est plus une impasse", () => 
       bearbeitet_am: "2026-12-02T10:00:00Z", bg_anzeige: "nicht_noetig" };
     Ar._bancClientSetzen({ rpc: async (name, args) => { rufe.push({ name, args }); return name === "verbandbuch_lesen" ? { data: [ZEILE], error: null } : { data: { ...ZEILE, bg_anzeige: "erstattet", bg_anzeige_am: "2026-12-08" }, error: null }; } });
     const { default: Verbandbuch } = await import("../../modules/arbeitsunfall/components/Verbandbuch.jsx");
-    const baum = await rendern(<Verbandbuch toast={() => {}} />, R);
-    const knopf = finden(baum, "data-anker", "verbandbuch.bg-doch-erstattet");
-    expect(knopf, "aucun geste pour une AU prolongée après « nicht nötig »").toHaveLength(1);
-    knopf[0].props.onClick(); await ruhe();
-    expect(rufe.filter((x) => x.name === "verbandbuch_bearbeiten").map((x) => x.args)).toEqual([{ p_id: ZEILE.id, p_bg: "erstattet", p_bg_am: null }]);
+    const toast = vi.fn();
+    let baum = await rendern(<Verbandbuch toast={toast} />, R);
+    const knopf = () => finden(baum, "data-anker", "verbandbuch.bg-doch-erstattet");
+    const geschrieben = () => rufe.filter((x) => x.name === "verbandbuch_bearbeiten").map((x) => x.args);
+    expect(knopf(), "aucun geste pour une AU prolongée après « nicht nötig »").toHaveLength(1);
+    // A3-PERSONAL (23.12) : sans date, le serveur écrivait « heute ». L'écran la demande, et rien ne part.
+    knopf()[0].props.onClick(); await ruhe();
+    expect(geschrieben()).toEqual([]);
+    expect(toast).toHaveBeenCalledWith("Bitte das Datum der Unfallanzeige wählen", "warn");
+    const feld = finden(baum, "onChange"); expect(feld).toHaveLength(1);
+    feld[0].props.onChange({ target: { value: "2026-12-05" } });
+    baum = await rendern(<Verbandbuch toast={toast} />, R);
+    knopf()[0].props.onClick(); await ruhe();
+    expect(geschrieben()).toEqual([{ p_id: ZEILE.id, p_bg: "erstattet", p_bg_am: "2026-12-05" }]);
     Ar._bancClientSetzen(null);
   });
 });

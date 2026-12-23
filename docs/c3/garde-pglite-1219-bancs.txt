@@ -1,4 +1,4 @@
-# bancs qui chargent @electric-sql/pglite (noms seulement) — direct : 576, via une aide : 1201, via un processus ou un import calculé : 36
+# bancs qui chargent @electric-sql/pglite (noms seulement) — direct : 576, via une aide : 1202, via un processus ou un import calculé : 36
 # LIMITE : détection statique ; un chemin calculé à l'exécution (concaténation, boucle, lecture, argument) n'est pas vu — filet : la garde n°46 (refus résolution + lecture)
 ## direct
 src/__tests__/a-mig-1111/schicht-nach-versand-streng-pglite.test.js
@@ -18,6 +18,7 @@ src/__tests__/antraege-motiv-1117/motiv-nur-entscheider-pglite.test.js
 src/__tests__/antraege-motiv-1117/motiv-restfelder-1223-pglite.test.js
 src/__tests__/antraege-motiv-1117/verlauf-motiv-1223-pglite.test.js
 src/__tests__/antraege-motiv-1117/verlauf-personendaten-1223-pglite.test.js
+src/__tests__/antraege-motiv-1117/verlauf-saetze-1223-pglite.test.js
 src/__tests__/audit-1111/material-429305-schalter-form-pglite.test.js
 src/__tests__/audit-a2-plan-1113/arbzg-client-serveur-pglite.rouge.test.js
 src/__tests__/audit-a2perf/aud-d04-g2-002-kasten-eine-schreibung-pglite.test.js
@@ -1256,8 +1257,10 @@ src/__tests__/srv2-schnell-1223/rollen-einmal-pglite.test.js
 src/__tests__/srv2-schnell-1223/schutz-faecher-pglite.test.js
 src/__tests__/srv2-schnell-1223/verlauf-hp-plan-pglite.test.js
 src/__tests__/srv2-schnell2-1223/cockpit-ohne-403.test.js
+src/__tests__/srv2-schnell2-1223/ich-komme-zurueck.test.js
 src/__tests__/srv2-schnell2-1223/kenntnis-genommen.test.js
 src/__tests__/srv2-schnell2-1223/oeffnung-buendel.test.js
+src/__tests__/srv2-schnell2-1223/unterkunft-storno-rest.test.js
 src/__tests__/srv2-schnell2-1223/verlauf-gezielt.test.js
 src/__tests__/srv3-grund-1223/dok-ablauf-schnell-pglite.test.js
 src/__tests__/srv3-grund-1223/sicherung-kv-pglite.test.js
@@ -1427,6 +1430,7 @@ src/__tests__/zero-tausch-1111/tausch-nur-entscheider-pglite.test.js
 src/__tests__/zwei-tabs-c1/ausfuehrung-zwei-tabs.test.js
 src/__tests__/zwei-tabs-c1/dossier-r6-zwei-tabs-pglite.test.js
 src/__tests__/zwei-tabs-c1/selbst-stopp-zwei-tabs.test.js
+src/__tests__/zwilling-medizin-filter-1223/filter-pglite.test.js
 src/__tests__/zwilling-schirm-1223/zwilling-direkt-1223-pglite.test.js
 src/__tests__/zwilling-schirm-1223/zwilling-einmal-1223-pglite.test.js
 src/__tests__/zwilling-schirm-1223/zwilling-schirm-1223-pglite.test.js

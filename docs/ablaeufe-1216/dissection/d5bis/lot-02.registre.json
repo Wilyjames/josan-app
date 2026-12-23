@@ -351,7 +351,7 @@
         [
           1,
           102,
-          "Kopf und Importe des Diagnose-Cockpits (nur Administrator master, QM nur lesend): Backup/Restore/Reset aus lib/backup.js, demo/global.js (globale Demo, Werksreset), baustelleCascade, logic.js, lib/diagnose.js (12 Selbstpruefungen + reparaturPlan), sammler.js, DiagnoseZwillingPanel (zwilling:modul_verhalten_1213), GateSweep/Warteschlange/ClientFehler-Tafeln, notificationsRepository, Dispo-Praesenz. Nur Importe, keine Logik. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+          "Kopf und Importe des Diagnose-Cockpits (nur Administrator master, QM nur lesend): Backup/Restore/Reset aus lib/backup.js, demo/global.js (globale Demo, Werksreset), baustelleCascade, logic.js, lib/diagnose.js (12 Selbstpruefungen + reparaturPlan), sammler.js, DiagnoseZwillingPanel (zwilling:modul_verhalten_1213), GateSweep/Warteschlange/ClientFehler-Tafeln, notificationsRepository, Dispo-Praesenz. Nur Importe, keine Logik. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
         ],
         [
           103,
@@ -361,7 +361,7 @@
         [
           202,
           321,
-          "AutoPruefung: Liste der Selbstpruefungs-Befunde mit Schwere, Chip technisch/braucht Freigabe, Details; Knopf 'Jetzt reparieren' nur mit Rueckfrage (frage) und nicht nurLesen -> zurueckziehenAlle, Toast mit Anzahl; Nicht-geprueft-Liste, Konten-Lesegrund, Plantext. Menschlich ausgeloest (app_eingabe, Profil master), keine Autonomiestufe: Zwilling repariert nie selbst. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+          "AutoPruefung: Liste der Selbstpruefungs-Befunde mit Schwere, Chip technisch/braucht Freigabe, Details; Knopf 'Jetzt reparieren' nur mit Rueckfrage (frage) und nicht nurLesen -> zurueckziehenAlle, Toast mit Anzahl; Nicht-geprueft-Liste, Konten-Lesegrund, Plantext. Menschlich ausgeloest (app_eingabe, Profil master), keine Autonomiestufe: Zwilling repariert nie selbst. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
         ],
         [
           322,
@@ -371,7 +371,7 @@
         [
           461,
           593,
-          "Anomalien-Zaehler (Belege, Dokumente, LN, unbestaetigte Schichten, Antraege), Fehlerjournal mit aufFehler-Abo, Speicher-Statistik, Synchro-Status mit Echtzeitkanal und Dispo-Praesenz; autoPruefung = diagnose(diagnoseDaten(...)) nur mit gelesenen Quellen (sonst nicht geprueft); Gesamtampel; journalLeeren (clearFehler nach Rueckfrage, lokal). · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+          "Anomalien-Zaehler (Belege, Dokumente, LN, unbestaetigte Schichten, Antraege), Fehlerjournal mit aufFehler-Abo, Speicher-Statistik, Synchro-Status mit Echtzeitkanal und Dispo-Praesenz; autoPruefung = diagnose(diagnoseDaten(...)) nur mit gelesenen Quellen (sonst nicht geprueft); Gesamtampel; journalLeeren (clearFehler nach Rueckfrage, lokal). · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
         ],
         [
           594,
@@ -391,12 +391,12 @@
         [
           999,
           1100,
-          "demoSchalten (globalDemoAktivieren/Deaktivieren mit Rueckfrage, Akteur = Name), resetStarten (werksReset mit Pflichtgrund, Hinweis dass geschlossene Monate wieder offen werden, Toast mit Fotodatum, nicht neu gelesene Magazine); Beginn des Renderns. Profil master. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+          "demoSchalten (globalDemoAktivieren/Deaktivieren mit Rueckfrage, Akteur = Name), resetStarten (werksReset mit Pflichtgrund, Hinweis dass geschlossene Monate wieder offen werden, Toast mit Fotodatum, nicht neu gelesene Magazine); Beginn des Renderns. Profil master. · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici."
         ],
         [
           1101,
           1200,
-          "Render: DiagnoseZwillingPanel, AutoPruefung, DivergenzAufheben, Master-Schalter (globale Demo, Werksreset), Gesamtgesundheit mit neu pruefen, Fehler & Bugs-Liste mit Journal leeren. Gesten nur bei nicht nurLesen. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+          "Render: DiagnoseZwillingPanel, AutoPruefung, DivergenzAufheben, Master-Schalter (globale Demo, Werksreset), Gesamtgesundheit mit neu pruefen, Fehler & Bugs-Liste mit Journal leeren. Gesten nur bei nicht nurLesen. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
         ],
         [
           1201,
@@ -546,7 +546,7 @@
         [
           1,
           98,
-          "Reine Diagnose-Logik: STUFE ok/warn/kritisch und schlimmsteStufe; SPEICHER_LIMIT 5 MB, speicherStatistik (Prozent, warn ab 70, kritisch ab 90), supabaseSpeicherStatistik, fmtBytes, anomalienKarten (Belege, Dokumente laufen ab, abgelaufene Dokumente kritisch, LN offen, Schichten unbestaetigt, Antraege offen), anomalienGesamt. Ampelstufen, keine Autonomiestufen. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+          "Reine Diagnose-Logik: STUFE ok/warn/kritisch und schlimmsteStufe; SPEICHER_LIMIT 5 MB, speicherStatistik (Prozent, warn ab 70, kritisch ab 90), supabaseSpeicherStatistik, fmtBytes, anomalienKarten (Belege, Dokumente laufen ab, abgelaufene Dokumente kritisch, LN offen, Schichten unbestaetigt, Antraege offen), anomalienGesamt. Ampelstufen, keine Autonomiestufen. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
         ],
         [
           99,

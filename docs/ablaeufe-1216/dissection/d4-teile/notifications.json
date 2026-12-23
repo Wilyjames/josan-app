@@ -112,7 +112,7 @@
     [
      1,
      108,
-     "Cloche unifiée Dispo/MA : darfAufraeumen (l.40-41) = profil Dispo + darfSchreiben('meldungen') ; useNotifications fournit les portes d'écriture ; quittiert=false en vue empruntée ou Postfach étranger (l.60) ; animation d'arrivée (neueAnkuenfte), titre d'onglet et setAppBadge (l.97-105) — affichage navigateur, pas d'écriture métier. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Cloche unifiée Dispo/MA : darfAufraeumen (l.40-41) = profil Dispo + darfSchreiben('meldungen') ; useNotifications fournit les portes d'écriture ; quittiert=false en vue empruntée ou Postfach étranger (l.60) ; animation d'arrivée (neueAnkuenfte), titre d'onglet et setAppBadge (l.97-105) — affichage navigateur, pas d'écriture métier. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ],
     [
      109,
@@ -121,13 +121,13 @@
     ],
     [
      175,
-     269,
-     "handleAktion : nav marque lu et navigue ; einmal() verrouille un geste par cloche ; schreibe : pour schicht_zuweisung/aenderung appelle gruppeEntscheiden → onEntscheidung de l'hôte (vraie Bestätigung) l.190-194, puis bestaetigen/ablehnen(grund)/erinnern(stunden) l.195-202 ; antworten (relais assistant) : sende(antwort) l.224 + zurueckziehen(n.id) l.225 + relaisBeantworten ; korrigieren (ungelesen/quittung/ablehnungGrund) et lesemarkierungZurueck avec motif obligatoire. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     262,
+     "handleAktion : nav marque lu et navigue ; einmal() verrouille un geste par cloche ; schreibe : pour schicht_zuweisung/aenderung appelle gruppeEntscheiden → onEntscheidung de l'hôte (vraie Bestätigung) l.190-194, puis bestaetigen/ablehnen(grund)/erinnern(stunden) l.195-202 ; antworten (relais assistant) : sende(antwort) l.224 + zurueckziehen(n.id) l.225 + relaisBeantworten ; korrigieren (ungelesen/quittung/ablehnungGrund) et lesemarkierungZurueck avec motif obligatoire."
     ],
     [
-     270,
+     263,
      339,
-     "Rendu : bouton cloche (refresh + glockeVollFaellig), carte d'arrivée 9 s, panneau avec PostfachWahl, PushErreichbarkeit (Dispo seule), contexte AnrufStammdaten (null pour MA) et NotificationCenter ; onAufgeraeumt seulement si quittiert && darfAufraeumen(who) (l.325). Aucune écriture directe. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "Rendu : bouton cloche (refresh + glockeVollFaellig), carte d'arrivée 9 s, panneau avec PostfachWahl, PushErreichbarkeit (Dispo seule), contexte AnrufStammdaten (null pour MA) et NotificationCenter ; onAufgeraeumt seulement si quittiert && darfAufraeumen(who) (l.325). Aucune écriture directe. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -137,22 +137,22 @@
     [
      1,
      135,
-     "alsMeldung projette une cloche en fait §11 ; Ruecknahme (l.71-134) : boutons « Als ungelesen markieren », « Quittung zurücknehmen » (avec frage gefahr) et « Grund der Ablehnung korrigieren », motif Pflicht, montés seulement si onKorrigieren existe (pas en vue empruntée). Les écritures passent par onKorrigieren de la cloche. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "alsMeldung projette une cloche en fait §11 ; Ruecknahme (l.71-134) : boutons « Als ungelesen markieren », « Quittung zurücknehmen » (avec frage gefahr) et « Grund der Ablehnung korrigieren », motif Pflicht, montés seulement si onKorrigieren existe (pas en vue empruntée). Les écritures passent par onKorrigieren de la cloche. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ],
     [
      136,
      330,
-     "KontaktOeffnen (ouvre le fil, pas d'écriture), AnrufMelder (lien tel:), Anhaenge lit file:<id> au clic (getFile, lecture) ; Eintrag : ligne de cloche, actions de aktionenFuer (bestaetigen/ablehnen avec champ motif, snooze 3 h et 24 h) envoyées à onAktion ; indication E3 hochgeholt. Aucune écriture directe. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "KontaktOeffnen (ouvre le fil, pas d'écriture), AnrufMelder (lien tel:), Anhaenge lit file:<id> au clic (getFile, lecture) ; Eintrag : ligne de cloche, actions de aktionenFuer (bestaetigen/ablehnen avec champ motif, snooze 3 h et 24 h) envoyées à onAktion ; indication E3 hochgeholt. Aucune écriture directe. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ],
     [
      331,
      474,
-     "Gruppe (regroupement §11.1) ; NotificationCenter : filtre période, ergaenzeOffene, gruppiereMitArchiv, Bündel N3 ; bouton « Alle als gelesen markieren » (onAlleGelesen), « Alle-gelesen zurücknehmen », bouton 🧹 « Erledigte aufräumen » (l.434-469) : frage gefahr puis aufraeumenAusfuehren(list) l.453, toast du résultat, onAufgeraeumt → refresh. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "Gruppe (regroupement §11.1) ; NotificationCenter : filtre période, ergaenzeOffene, gruppiereMitArchiv, Bündel N3 ; bouton « Alle als gelesen markieren » (onAlleGelesen), « Alle-gelesen zurücknehmen », bouton 🧹 « Erledigte aufräumen » (l.434-469) : frage gefahr puis aufraeumenAusfuehren(list) l.453, toast du résultat, onAufgeraeumt → refresh. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ],
     [
      475,
      554,
-     "Rendu des sections : squelette de chargement, LeseFehlerHinweis si la liste n'a pas été lue, « Als Nächstes » (naechsteAktion), Zu erledigen groupé ou non, Infos paginées par 20, Archiv repliable (E3). Affichage seul, aucune écriture. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "Rendu des sections : squelette de chargement, LeseFehlerHinweis si la liste n'a pas été lue, « Als Nächstes » (naechsteAktion), Zu erledigen groupé ou non, Infos paginées par 20, Archiv repliable (E3). Affichage seul, aucune écriture. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -222,7 +222,7 @@
     [
      1,
      66,
-     "Ligne-paquet N3 (clé n3:q2_reste_1213) : en-tête repliable (titre, nombre, jour, non lus, Frist), déplié rend chaque membre par Zeile=Eintrag avec ses gestes. N'écrit rien lui-même. · Lignes réancrées le 23.12 (diff depuis cc8930c5703~1) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "Ligne-paquet N3 (clé n3:q2_reste_1213) : en-tête repliable (titre, nombre, jour, non lus, Frist), déplié rend chaque membre par Zeile=Eintrag avec ses gestes. N'écrit rien lui-même. · Lignes réancrées le 23.12 (diff depuis cc8930c5703~1) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -307,7 +307,7 @@
     [
      1,
      106,
-     "Rafraîchissement de la cloche : glockeNetzIntervall (20 s sans canal realtime, 60 s clé glocke:frisch_1123) ; glockeVorab patch optimiste du cache ; glockeGeteiltLesen partage la lecture en vol (Map.delete l.69 en mémoire) ; glockeHorcherSetzen écoute invalidations, message 'push-eingang' du service worker et l'événement online → glockenNachholen (rejoue la file d'envoi). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "Rafraîchissement de la cloche : glockeNetzIntervall (20 s sans canal realtime, 60 s clé glocke:frisch_1123) ; glockeVorab patch optimiste du cache ; glockeGeteiltLesen partage la lecture en vol (Map.delete l.69 en mémoire) ; glockeHorcherSetzen écoute invalidations, message 'push-eingang' du service worker et l'événement online → glockenNachholen (rejoue la file d'envoi). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ],
     [
      107,
@@ -352,7 +352,7 @@
     [
      1,
      275,
-     "Logique pure de la cloche : prioNorm (hoch→wichtig), istDispoZiel contre DISPO_ALLOW (src/lib/roles.js), konto:<id> (Q21), passtZuWho (master voit toutes les adresses Dispo valides), zielErreichbar/sicheresZiel replient la vue sur un écran autorisé, nochGeplant (sichtbar_ab), wirdGeliefert filtre l'affichage Lohn (DISPO_AUFGABE_TYPEN l.201), istOffen (kritisch sans bestaetigt_am / wichtig non lue), gruppiere. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "Logique pure de la cloche : prioNorm (hoch→wichtig), istDispoZiel contre DISPO_ALLOW (src/lib/roles.js), konto:<id> (Q21), passtZuWho (master voit toutes les adresses Dispo valides), zielErreichbar/sicheresZiel replient la vue sur un écran autorisé, nochGeplant (sichtbar_ab), wirdGeliefert filtre l'affichage Lohn (DISPO_AUFGABE_TYPEN l.201), istOffen (kritisch sans bestaetigt_am / wichtig non lue), gruppiere. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ],
     [
      276,
@@ -377,12 +377,12 @@
     [
      1,
      111,
-     "Cloches des Meldungen MA (notfall kritisch avec anSakra, problem wichtig, absage wichtig, l.42-46) ; maMeldungEmpfaenger = profils qui ont schreiben.plan (schreibRollen('plan'), l.50-52) ; maMeldungNotifs fabrique une cloche par adresse dispo:<rolle> (+ ma:<sakraId> pour le Notfall) avec id ma-meldung:<msgId>:<an> ; mitFrist borne une promesse. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "Cloches des Meldungen MA (notfall kritisch avec anSakra, problem wichtig, absage wichtig, l.42-46) ; maMeldungEmpfaenger = profils qui ont schreiben.plan (schreibRollen('plan'), l.50-52) ; maMeldungNotifs fabrique une cloche par adresse dispo:<rolle> (+ ma:<sakraId> pour le Notfall) avec id ma-meldung:<msgId>:<an> ; mitFrist borne une promesse. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ],
     [
      112,
      209,
-     "sakraHinweisNotifs (« Sakra nicht eindeutig / ohne App-Konto — bitte direkt anrufen ») ; sakraNachsenden cherche le Sakra avec délai 8 s puis repo.sendeAlle(liste) l.171 ou Hinweis l.161 ; maMeldungSenden envoie d'abord les cloches à l'Einsatzleitung repo.sendeAlle l.206 sans attendre la recherche. Écritures via notificationsRepository.sendeAlle (RPC glocke_senden), appelées depuis le geste MA (absentes du grep : repo.sendeAlle). · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "sakraHinweisNotifs (« Sakra nicht eindeutig / ohne App-Konto — bitte direkt anrufen ») ; sakraNachsenden cherche le Sakra avec délai 8 s puis repo.sendeAlle(liste) l.171 ou Hinweis l.161 ; maMeldungSenden envoie d'abord les cloches à l'Einsatzleitung repo.sendeAlle l.206 sans attendre la recherche. Écritures via notificationsRepository.sendeAlle (RPC glocke_senden), appelées depuis le geste MA (absentes du grep : repo.sendeAlle). · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -592,12 +592,12 @@
     [
      1,
      112,
-     "File locale des envois de cloches échoués (localStorage josan.glocke.warteschlange, l.25-26) : istVorlaeufig (réseau/5xx), merken l.48, abspielen rejoue via senden (glocke_senden) et garde les provisoires l.71, vergessen retire les ids retirés/réémis l.85. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "File locale des envois de cloches échoués (localStorage josan.glocke.warteschlange, l.25-26) : istVorlaeufig (réseau/5xx), merken l.48, abspielen rejoue via senden (glocke_senden) et garde les provisoires l.71, vergessen retire les ids retirés/réémis l.85. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ],
     [
      113,
      260,
-     "vergessenGleiche (cloches sans id, par contenu) l.115 ; nachgespielt mémoire 15 min (Map.delete l.137 en mémoire) ; file des retraits sous clé notifications:rueckzug_warteschlange_1121 (AUS) : rzSchreiben localStorage josan.glocke.rueckzug l.163, rueckzugMerken l.173, rueckzugVergessen l.182, rueckzugAbspielen rejoue glocke_zurueckziehen l.202. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "vergessenGleiche (cloches sans id, par contenu) l.115 ; nachgespielt mémoire 15 min (Map.delete l.137 en mémoire) ; file des retraits sous clé notifications:rueckzug_warteschlange_1121 (AUS) : rzSchreiben localStorage josan.glocke.rueckzug l.163, rueckzugMerken l.173, rueckzugVergessen l.182, rueckzugAbspielen rejoue glocke_zurueckziehen l.202. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -657,7 +657,7 @@
     [
      1649,
      1940,
-     "rechtEntzogenNotif (konto:<id> kritisch), chatNachrichtNotifs (une cloche par destinataire, jamais à l'émetteur), mitteilungNotif, chatNotifIdsFuerKanal, schulungAngekuendigtNotif (ma:<id> ou ma:*), entscheidungGeschlossen/Vertagt/Abgelehnt/AufschubZurueck/GeoeffnetNotif (dispo:<besitzer>). Fabriques pures appelées par les modules émetteurs (hors lot). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "rechtEntzogenNotif (konto:<id> kritisch), chatNachrichtNotifs (une cloche par destinataire, jamais à l'émetteur), mitteilungNotif, chatNotifIdsFuerKanal, schulungAngekuendigtNotif (ma:<id> ou ma:*), entscheidungGeschlossen/Vertagt/Abgelehnt/AufschubZurueck/GeoeffnetNotif (dispo:<besitzer>). Fabriques pures appelées par les modules émetteurs (hors lot). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1941,
@@ -672,7 +672,7 @@
     [
      1,
      300,
-     "En-tête : trois backends (demo mémoire, kv, tables) choisis par notificationsBackend/pushBackend. glockenNachholen (l.43-56) rejoue la file locale via rpc glocke_senden (l.51) puis la file de retraits glocke_zurueckziehen, et appelle schichtSoldeNachholen (l.47). demoSeed fabrique des avis fictifs ; seedeDemoNotifications écrase state:notifv2 (l.206) et remet state:notifstatus à {} (l.207). Backend demo : toutes les portes en mémoire, deletePushSubscription = demoPush.delete (l.319). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "En-tête : trois backends (demo mémoire, kv, tables) choisis par notificationsBackend/pushBackend. glockenNachholen (l.43-56) rejoue la file locale via rpc glocke_senden (l.51) puis la file de retraits glocke_zurueckziehen, et appelle schichtSoldeNachholen (l.47). demoSeed fabrique des avis fictifs ; seedeDemoNotifications écrase state:notifv2 (l.206) et remet state:notifstatus à {} (l.207). Backend demo : toutes les portes en mémoire, deletePushSubscription = demoPush.delete (l.319). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ],
     [
      301,
@@ -702,7 +702,7 @@
     [
      1070,
      1233,
-     "Outils : kuerzen plafonne la liste kv (2000/8000), FRISCH (WeakSet des objets neufs), sb(), eigeneId, meldungenLotLesen lit par rpc glocke_meldungen (l.1155, lecture), lecture du lesestand avec repli, dédoublonnage des lectures en vol (Map.delete l.1181), adressenVon, istHinweis, zeileAlsMeldung qui convertit une ligne de table en avis. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Outils : kuerzen plafonne la liste kv (2000/8000), FRISCH (WeakSet des objets neufs), sb(), eigeneId, meldungenLotLesen lit par rpc glocke_meldungen (l.1155, lecture), lecture du lesestand avec repli, dédoublonnage des lectures en vol (Map.delete l.1181), adressenVon, istHinweis, zeileAlsMeldung qui convertit une ligne de table en avis. · Lignes réancrées le 23.12 (diff depuis 367ea6fcb8e) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1234,
@@ -717,7 +717,7 @@
     [
      1545,
      1692,
-     "Backend tables, envoi et push : tabelleSenden rpc glocke_senden (l.1553, met en file sur erreur provisoire), tabelleUnveraendert rpc glocke_unveraendert_lesen (l.1580, lecture ; Map.delete l.1588), tabelleZurueckziehen rpc glocke_zurueckziehen (l.1619), pushGeraetAbgleichen rpc push_geraet_eintragen (l.1642), savePushSubscription + Verlauf push_geraet_eingetragen (l.1649-1656), deletePushSubscription rpc push_geraet_austragen (l.1659, Verlauf l.1661), istPushKetteBereit rpc push_kette_bereit (l.1678, lecture), pushProbeAnfordern (l.1687). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "Backend tables, envoi et push : tabelleSenden rpc glocke_senden (l.1553, met en file sur erreur provisoire), tabelleUnveraendert rpc glocke_unveraendert_lesen (l.1580, lecture ; Map.delete l.1588), tabelleZurueckziehen rpc glocke_zurueckziehen (l.1619), pushGeraetAbgleichen rpc push_geraet_eintragen (l.1642), savePushSubscription + Verlauf push_geraet_eingetragen (l.1649-1656), deletePushSubscription rpc push_geraet_austragen (l.1659, Verlauf l.1661), istPushKetteBereit rpc push_kette_bereit (l.1678, lecture), pushProbeAnfordern (l.1687). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1693,
@@ -732,7 +732,7 @@
     [
      2001,
      2224,
-     "Façade suite : zurueckziehen l.2028-2040 (tables puis kv, puis pushRueckzug), zurueckziehenAlle l.2050-2064, raeumeAuf l.2071-2078 (retrait des sentinelles orphelines, l.2076), mitarbeiterEntfernt l.2100-2108 (retire toutes les cloches ma:<id>, l.2106), sende l.2121-2161 (nichtAvisMotif, pruefeEmpfaenger, zielFehler E1 ; miroir Edge l.2157), sendeAlle l.2170-2218 (miroir l.2214). l.2219 : signalEinmalAnbringen + katalogGlockeAnbringen enveloppent la façade ; l.2224 : mitWache(torWache(\"meldungen\")), lectures en nurLesen. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "Façade suite : zurueckziehen l.2028-2040 (tables puis kv, puis pushRueckzug), zurueckziehenAlle l.2050-2064, raeumeAuf l.2071-2078 (retrait des sentinelles orphelines, l.2076), mitarbeiterEntfernt l.2100-2108 (retire toutes les cloches ma:<id>, l.2106), sende l.2121-2161 (nichtAvisMotif, pruefeEmpfaenger, zielFehler E1 ; miroir Edge l.2157), sendeAlle l.2170-2218 (miroir l.2214). l.2219 : signalEinmalAnbringen + katalogGlockeAnbringen enveloppent la façade ; l.2224 : mitWache(torWache(\"meldungen\")), lectures en nurLesen. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ],
     [
      2225,
@@ -742,12 +742,12 @@
     [
      2441,
      2740,
-     "Miroir push : istPushAdresse (konto: non routé par l'Edge notify, commentaire l.2441-2451), pushKetteEingerichtet, pushSpiegeln (FRISCH.delete l.2502), pushRueckzug functions.invoke notify zurueckziehen (l.2517), spiegleNotifTabelle invoke notify (l.2540). zuweisungIstNeuAufDerZelle s'appuie sur maByName de lib/lohn.js (paie, non lu). Solde n°199 (bestaetigung:gehalten_glocke_erledigt_1121) : soldeSchreiben localStorage (l.2632/2633), soldeMerken l.2641, schichtSoldeNachholen l.2644-2648. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici."
+     "Miroir push : istPushAdresse (konto: non routé par l'Edge notify, commentaire l.2441-2451), pushKetteEingerichtet, pushSpiegeln (FRISCH.delete l.2502), pushRueckzug functions.invoke notify zurueckziehen (l.2517), spiegleNotifTabelle invoke notify (l.2540). zuweisungIstNeuAufDerZelle s'appuie sur maByName de lib/lohn.js (paie, non lu). Solde n°199 (bestaetigung:gehalten_glocke_erledigt_1121) : soldeSchreiben localStorage (l.2632/2633), soldeMerken l.2641, schichtSoldeNachholen l.2644-2648. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ],
     [
      2741,
      2818,
-     "Miroir push : istPushAdresse (konto: non routé par l'Edge notify, commentaire l.2441-2451), pushKetteEingerichtet, pushSpiegeln (FRISCH.delete l.2502), pushRueckzug functions.invoke notify zurueckziehen (l.2517), spiegleNotifTabelle invoke notify (l.2540). zuweisungIstNeuAufDerZelle s'appuie sur maByName de lib/lohn.js (paie, non lu). Solde n°199 (bestaetigung:gehalten_glocke_erledigt_1121) : soldeSchreiben localStorage (l.2632/2633), soldeMerken l.2641, schichtSoldeNachholen l.2644-2648. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "Miroir push : istPushAdresse (konto: non routé par l'Edge notify, commentaire l.2441-2451), pushKetteEingerichtet, pushSpiegeln (FRISCH.delete l.2502), pushRueckzug functions.invoke notify zurueckziehen (l.2517), spiegleNotifTabelle invoke notify (l.2540). zuweisungIstNeuAufDerZelle s'appuie sur maByName de lib/lohn.js (paie, non lu). Solde n°199 (bestaetigung:gehalten_glocke_erledigt_1121) : soldeSchreiben localStorage (l.2632/2633), soldeMerken l.2641, schichtSoldeNachholen l.2644-2648. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   }
@@ -803,11 +803,11 @@
    "titre_de": "Alle Benachrichtigungen als gelesen markieren",
    "appels": [
     "src/modules/notifications/hooks.js:199",
-    "src/modules/notifications/components/NotificationBell.jsx:329",
     "src/modules/notifications/repository.js:540",
     "src/modules/notifications/repository.js:545",
     "src/modules/notifications/repository.js:1345",
-    "src/modules/notifications/repository.js:1404"
+    "src/modules/notifications/repository.js:1404",
+    "src/modules/notifications/components/NotificationBell.jsx:322"
    ],
    "ecrit": [
     {
@@ -1048,9 +1048,9 @@
    "titre_de": "Als ungelesen markieren (mit Grund)",
    "appels": [
     "src/modules/notifications/hooks.js:216",
-    "src/modules/notifications/components/NotificationBell.jsx:248",
     "src/modules/notifications/repository.js:644",
-    "src/modules/notifications/repository.js:1483"
+    "src/modules/notifications/repository.js:1483",
+    "src/modules/notifications/components/NotificationBell.jsx:241"
    ],
    "ecrit": [
     {
@@ -1093,9 +1093,9 @@
    "titre_de": "Quittung zurücknehmen",
    "appels": [
     "src/modules/notifications/hooks.js:219",
-    "src/modules/notifications/components/NotificationBell.jsx:253",
     "src/modules/notifications/repository.js:658",
-    "src/modules/notifications/repository.js:1487"
+    "src/modules/notifications/repository.js:1487",
+    "src/modules/notifications/components/NotificationBell.jsx:246"
    ],
    "ecrit": [
     {
@@ -1138,12 +1138,12 @@
    "titre_de": "Letzte Lesemarkierung zurücknehmen",
    "appels": [
     "src/modules/notifications/hooks.js:222",
-    "src/modules/notifications/components/NotificationBell.jsx:265",
     "src/modules/notifications/repository.js:591",
     "src/modules/notifications/repository.js:595",
     "src/modules/notifications/repository.js:597",
     "src/modules/notifications/repository.js:1515",
-    "src/modules/notifications/repository.js:1519"
+    "src/modules/notifications/repository.js:1519",
+    "src/modules/notifications/components/NotificationBell.jsx:258"
    ],
    "ecrit": [
     {
@@ -1182,10 +1182,10 @@
    "titre_de": "Grund der Ablehnung korrigieren",
    "appels": [
     "src/modules/notifications/hooks.js:227",
-    "src/modules/notifications/components/NotificationBell.jsx:252",
     "src/modules/notifications/repository.js:779",
     "src/modules/notifications/repository.js:780",
-    "src/modules/notifications/repository.js:1537"
+    "src/modules/notifications/repository.js:1537",
+    "src/modules/notifications/components/NotificationBell.jsx:245"
    ],
    "ecrit": [
     {
@@ -1227,9 +1227,9 @@
    "id": "notifications.relaisBeantworten",
    "titre_de": "Staffelstab-Frage aus der Glocke beantworten",
    "appels": [
-    "src/modules/notifications/components/NotificationBell.jsx:231",
-    "src/modules/notifications/components/NotificationBell.jsx:232",
-    "src/modules/notifications/components/NotificationBell.jsx:233"
+    "src/modules/notifications/components/NotificationBell.jsx:224",
+    "src/modules/notifications/components/NotificationBell.jsx:225",
+    "src/modules/notifications/components/NotificationBell.jsx:226"
    ],
    "ecrit": [
     {
@@ -1947,7 +1947,7 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "menu de correction de la cloche",
-    "ou": "src/modules/notifications/components/NotificationBell.jsx:248"
+    "ou": "src/modules/notifications/components/NotificationBell.jsx:241"
    },
    "erkennung": {
     "heute": null,
@@ -2106,13 +2106,13 @@
     {
      "art": "glocke",
      "typ": "réponse relais",
-     "ou": "src/modules/notifications/components/NotificationBell.jsx:231",
+     "ou": "src/modules/notifications/components/NotificationBell.jsx:224",
      "soll": false
     }
    ],
    "endSignal": "avis retirés (glocke_zurueckziehen, src/modules/notifications/aufraeumen.js:255)",
    "weiter_extern": [
-    "smart : relaisBeantworten ferme la ligne de la Lage (src/modules/notifications/components/NotificationBell.jsx:233)"
+    "smart : relaisBeantworten ferme la ligne de la Lage (src/modules/notifications/components/NotificationBell.jsx:226)"
    ],
    "domaene": "komm",
    "regler": {
@@ -2256,7 +2256,7 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "Regler",
-      "daten": "src/modules/notifications/components/NotificationBell.jsx:228 (relaisAntworten)",
+      "daten": "src/modules/notifications/components/NotificationBell.jsx:221 (relaisAntworten)",
       "schwelle": "réponse type seulement si la question a une réponse connue dans les données",
       "sichtbar": "réponse dans la cloche de l'émetteur",
       "zurueck": "fehlt (la question est retirée l.225)"
@@ -2787,12 +2787,12 @@
    "id": "tech.glockeWarteschlange",
    "titre_de": "Warteschlange offline gesendeter Glocken",
    "appels": [
+    "src/modules/notifications/warteschlange.js:25",
     "src/modules/notifications/warteschlange.js:26",
-    "src/modules/notifications/warteschlange.js:27",
-    "src/modules/notifications/warteschlange.js:52",
-    "src/modules/notifications/warteschlange.js:96",
-    "src/modules/notifications/warteschlange.js:110",
-    "src/modules/notifications/warteschlange.js:140"
+    "src/modules/notifications/warteschlange.js:48",
+    "src/modules/notifications/warteschlange.js:72",
+    "src/modules/notifications/warteschlange.js:87",
+    "src/modules/notifications/warteschlange.js:117"
    ],
    "raison": "mécanisme partagé : file localStorage des envois glocke_senden échoués pour raison provisoire, rejouée au retour du réseau (24 h max) ; garantit la livraison des signaux de tous les gestes."
   },
@@ -2800,10 +2800,10 @@
    "id": "tech.rueckzugWarteschlange",
    "titre_de": "Warteschlange offline Rückzüge",
    "appels": [
-    "src/modules/notifications/warteschlange.js:188",
-    "src/modules/notifications/warteschlange.js:198",
-    "src/modules/notifications/warteschlange.js:207",
-    "src/modules/notifications/warteschlange.js:228"
+    "src/modules/notifications/warteschlange.js:165",
+    "src/modules/notifications/warteschlange.js:175",
+    "src/modules/notifications/warteschlange.js:184",
+    "src/modules/notifications/warteschlange.js:204"
    ],
    "raison": "mécanisme partagé sous clé notifications:rueckzug_warteschlange_1121 (AUS) : file localStorage des retraits glocke_zurueckziehen échoués."
   },
@@ -2823,7 +2823,7 @@
     "src/modules/notifications/repository.js:463",
     "src/modules/notifications/repository.js:2525"
    ],
-   "note": "Porte d'écriture commune de toutes les cloches de l'app (appelée par les autres modules) : sSet state:notifv2, rpc glocke_senden, miroir Edge notify ; statusVergessen(Alle) efface le statut d'un avis remplacé."
+   "note": "Porte d'écriture commune de toutes les cloches de l'app (appelée par les autres modules) : sSet state:notifv2, rpc glocke_senden, miroir Edge notify ; statusVergessen(Alle) efface le statut d'un avis remplacé. 23.12 (A5) : l.2525, l'envoi groupé du miroir (spiegelSammler), même porte."
   },
   {
    "id": "tech.glockeZurueckziehen",
@@ -2832,10 +2832,10 @@
     "src/modules/notifications/repository.js:858",
     "src/modules/notifications/repository.js:1043",
     "src/modules/notifications/repository.js:1619",
-    "src/modules/notifications/repository.js:2509",
+    "src/modules/notifications/repository.js:2517",
     "src/modules/notifications/repository.js:2526"
    ],
-   "note": "Retrait d'avis : kv (bleibt), rpc glocke_zurueckziehen, retrait du push par Edge notify. Appelée par aufraeumen, relais, schichtGlockenErledigen, mitarbeiterEntfernt, raeumeAuf."
+   "note": "Retrait d'avis : kv (bleibt), rpc glocke_zurueckziehen, retrait du push par Edge notify. Appelée par aufraeumen, relais, schichtGlockenErledigen, mitarbeiterEntfernt, raeumeAuf. 23.12 (A5) : l.2526, l'envoi groupé du miroir (spiegelSammler), même porte."
   }
  ],
  "nonEcritures": [
@@ -2884,7 +2884,7 @@
   },
   {
    "appels": [
-    "src/modules/notifications/warteschlange.js:162"
+    "src/modules/notifications/warteschlange.js:139"
    ],
    "raison": "Map.delete en mémoire (nachgespieltMerk), pas une écriture persistante."
   },
@@ -2900,12 +2900,6 @@
     "src/modules/notifications/hooks.js:70"
    ],
    "raison": "Map.delete de la lecture en vol (glockeImFlug), mémoire."
-  },
-  {
-   "appels": [
-    "src/modules/notifications/components/NotificationBell.jsx:255"
-   ],
-   "raison": "Set.delete du verrou « un geste à la fois » (laufende), mémoire."
   },
   {
    "appels": [
@@ -2934,6 +2928,12 @@
     "src/modules/notifications/repository.js:1678"
    ],
    "pourquoi": "rpc de lecture (glocke_meldungen, glocke_unveraendert_lesen, push_kette_bereit)."
+  },
+  {
+   "appels": [
+    "src/modules/notifications/components/NotificationBell.jsx:248"
+   ],
+   "raison": "Set.delete du verrou « un geste à la fois » (laufende), mémoire."
   }
  ],
  "doutes": [

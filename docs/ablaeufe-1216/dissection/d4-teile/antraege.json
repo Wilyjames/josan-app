@@ -162,12 +162,12 @@
     [
      1,
      49,
-     "Check-in à statut (unterwegs / vor Ort / feierabend) : constantes CHECKIN_STATUS, checkinStatusStufe (ponctualité depuis la tolérance de la notation, 5 min), aktuellerStatus, table des messages d'erreur serveur. Pur. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Check-in à statut (unterwegs / vor Ort / feierabend) : constantes CHECKIN_STATUS, checkinStatusStufe (ponctualité depuis la tolérance de la notation, 5 min), aktuellerStatus, table des messages d'erreur serveur. Pur. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ],
     [
      50,
      123,
-     "statusMelden (l.50-65) ÉCRIT via RPC ma_status_melden (l.56 ; table ma_checkin_status, horodatée par le serveur, seulement pour le compte connecté — 20261108208100:104 « nur für Mitarbeiter ») ; démo : rien. statusLesen (l.67-75, RPC ma_status_lesen, l.71) et eigeneStatusLesen (select ma_checkin_status) sont des LECTURES ; statusLesen ne part que si le profil écrit le plan (darfSchreiben('plan')). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "statusMelden (l.50-65) ÉCRIT via RPC ma_status_melden (l.56 ; table ma_checkin_status, horodatée par le serveur, seulement pour le compte connecté — 20261108208100:104 « nur für Mitarbeiter ») ; démo : rien. statusLesen (l.67-75, RPC ma_status_lesen, l.71) et eigeneStatusLesen (select ma_checkin_status) sont des LECTURES ; statusLesen ne part que si le profil écrit le plan (darfSchreiben('plan')). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 367ea6fcb8e) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -262,7 +262,7 @@
     [
      995,
      1172,
-     "Aides de fin de fichier : antragFeiertage, nachtLaeuftNoch, checkinPlanName, checkinWort, altTauschVorschuss, antraegeZuEntscheiden (compteur des deux magasins filtré par kannBearbeiten), vorschussAbzugText, interrupteur antraege:gespraech_teamleiter (entscheidRecht retire le Teamleiter de sonstige/gespraech), antragGlockeAuch (cloches en plus d'une reklamation sous zeit:ist_bestreiten_1121), heuteBerlinTag, antragGlockeAuchIds / antragGlockenIdsMitAuch (retrait des cloches ma:). Pur, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Aides de fin de fichier : antragFeiertage, nachtLaeuftNoch, checkinPlanName, checkinWort, altTauschVorschuss, antraegeZuEntscheiden (compteur des deux magasins filtré par kannBearbeiten), vorschussAbzugText, interrupteur antraege:gespraech_teamleiter (entscheidRecht retire le Teamleiter de sonstige/gespraech), antragGlockeAuch (cloches en plus d'une reklamation sous zeit:ist_bestreiten_1121), heuteBerlinTag, antragGlockeAuchIds / antragGlockenIdsMitAuch (retrait des cloches ma:). Pur, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -377,7 +377,7 @@
     [
      1,
      144,
-     "CheckinBlock : liste les Schichten du MA de la semaine (weekEinsaetze, nom, schichtFindetStatt), lit ses lignes ma_checkin_status (eigeneStatusLesen) ; « 📍 Ich bin vor Ort » (l.118) → check → sa.checkinBuchen (l.76, KV) PUIS statusMelden « vorort » (l.79 → RPC ma_status_melden) ; boutons Unterwegs / Feierabend (l.122) → statusMelden seul. Verrou anti double appui sous auditFix1208 (Set unterwegs, .delete l.72 en mémoire). Check-in seulement le jour de la Schicht (checkinTagFehler) ; nurLesen bloque tout. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "CheckinBlock : liste les Schichten du MA de la semaine (weekEinsaetze, nom, schichtFindetStatt), lit ses lignes ma_checkin_status (eigeneStatusLesen) ; « 📍 Ich bin vor Ort » (l.118) → check → sa.checkinBuchen (l.76, KV) PUIS statusMelden « vorort » (l.79 → RPC ma_status_melden) ; boutons Unterwegs / Feierabend (l.122) → statusMelden seul. Verrou anti double appui sous auditFix1208 (Set unterwegs, .delete l.72 en mémoire). Check-in seulement le jour de la Schicht (checkinTagFehler) ; nurLesen bloque tout. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c16644083630dd21ca39d02d3e0e4b8f676bfe55) ; le contenu du changement n'est pas relu ici."
     ],
     [
      145,
@@ -402,7 +402,7 @@
     [
      1,
      99,
-     "AntragKarte (bureau) : verdict N3 Q2 (tauschPruefen, sous n3:q2_reste_1213), wrap(status) (l.64) — confirmation frage() pour genehmigt/abgelehnt, document à ouvrir d'abord — puis sa.antragBearbeiten (l.85, bearbeitetVon = drole) ; umsetzen (l.93) → sa.tauschUmsetzen avec anwenden = tauschAnwenden de l'hôte (l.95, écrit le plan) ; useTauschAutoUmsetzen (l.99) : l'autopilote plan, éteint par TAUSCH_AUTO_FREIGEGEBEN = false. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "AntragKarte (bureau) : verdict N3 Q2 (tauschPruefen, sous n3:q2_reste_1213), wrap(status) (l.64) — confirmation frage() pour genehmigt/abgelehnt, document à ouvrir d'abord — puis sa.antragBearbeiten (l.85, bearbeitetVon = drole) ; umsetzen (l.93) → sa.tauschUmsetzen avec anwenden = tauschAnwenden de l'hôte (l.95, écrit le plan) ; useTauschAutoUmsetzen (l.99) : l'autopilote plan, éteint par TAUSCH_AUTO_FREIGEGEBEN = false. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ],
     [
      100,
@@ -422,7 +422,7 @@
     [
      446,
      597,
-     "StatusHeute : lecture ma_status_lesen toutes les 60 s (statusLesenFuer, droit plan) ; écran SonstigeAntraegeBereich : par type visible (sichtbarTyp), listes offen / bearbeitet triées (nachEingangAbsteigend), chip « liegen zu lange » (liegengebliebene ≥ 3 j), Papierkorb, StatusHeute, anciens Tausch/Vorschuss, protocole des check-ins avec CheckinKorrektur. Aucune écriture propre : seulement les callbacks ci-dessus. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "StatusHeute : lecture ma_status_lesen toutes les 60 s (statusLesenFuer, droit plan) ; écran SonstigeAntraegeBereich : par type visible (sichtbarTyp), listes offen / bearbeitet triées (nachEingangAbsteigend), chip « liegen zu lange » (liegengebliebene ≥ 3 j), Papierkorb, StatusHeute, anciens Tausch/Vorschuss, protocole des check-ins avec CheckinKorrektur. Aucune écriture propre : seulement les callbacks ci-dessus. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ],
     [
      598,
@@ -437,7 +437,7 @@
     [
      1,
      124,
-     "Carte d'impact calculé au bureau (clé n3:q2_reste_1213) : Schicht touchée, heures du plan, couverture avant/après, remplaçants classés, conséquences (lit, Einweisung, matériel) ; Vorschuss : « keine Schicht betroffen ». Lecture seule (useEinreichenImpakt), aucune écriture. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "Carte d'impact calculé au bureau (clé n3:q2_reste_1213) : Schicht touchée, heures du plan, couverture avant/après, remplaçants classés, conséquences (lit, Einweisung, matériel) ; Vorschuss : « keine Schicht betroffen ». Lecture seule (useEinreichenImpakt), aucune écriture. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -457,7 +457,7 @@
     [
      1,
      124,
-     "Pur : eigeneZelle, deckungNachTausch (Sollbesetzung avant/après via sollAbgleich), deckungSatz, einreichenImpakt (Schicht, heures schichtStunden, couverture, remplaçants, conséquences wechselFolgen ; Vorschuss sans calcul ; santé exclue), ersatzOhne, kopfTon. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "Pur : eigeneZelle, deckungNachTausch (Sollbesetzung avant/après via sollAbgleich), deckungSatz, einreichenImpakt (Schicht, heures schichtStunden, couverture, remplaçants, conséquences wechselFolgen ; Vorschuss sans calcul ; santé exclue), ersatzOhne, kopfTon. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -477,7 +477,7 @@
     [
      1,
      215,
-     "Règle pure du Tausch vérifié (clé n3:q2_reste_1213 via readFromKarte) : geforderteCodes / gehalteneCodes, tauschSchichtLesen (fonction de la case, date, Einweisung Pflicht), tauschPruefen (a) fonction du collègue (funktionenVon), (b) Nachweis échu ce jour (expiredCerts), (c) Einweisung à confirmer ; zusageFehler / genehmigenFehler. Aucune écriture — c'est la donnée d'une règle automatique de décision. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis cc8930c5703~1) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Règle pure du Tausch vérifié (clé n3:q2_reste_1213 via readFromKarte) : geforderteCodes / gehalteneCodes, tauschSchichtLesen (fonction de la case, date, Einweisung Pflicht), tauschPruefen (a) fonction du collègue (funktionenVon), (b) Nachweis échu ce jour (expiredCerts), (c) Einweisung à confirmer ; zusageFehler / genehmigenFehler. Aucune écriture — c'est la donnée d'une règle automatique de décision. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis cc8930c5703~1) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2c78c528fce9d7066dca2a9df33b5d4d6be46844) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -607,7 +607,7 @@
     [
      1,
      48,
-     "Verbandbuch (Verwaltung vue medizinisch, Lohn segment Büro) : lecture verbandbuch_lesen (l.20 ; 42501 → rien affiché) ; geste (l.17) → arbeitsunfallRepository.bearbeiten (RPC verbandbuch_bearbeiten) puis nkNachBearbeitung (Nichtkonformität sous arbeitsunfall:nk_auto_1130) ; export PDF (verbandbuchPdf, téléchargement) ; colonne Stand sous arbeitsunfall:bearbeitung_1130. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Verbandbuch (Verwaltung vue medizinisch, Lohn segment Büro) : lecture verbandbuch_lesen (l.20 ; 42501 → rien affiché) ; geste (l.17) → arbeitsunfallRepository.bearbeiten (RPC verbandbuch_bearbeiten) puis nkNachBearbeitung (Nichtkonformität sous arbeitsunfall:nk_auto_1130) ; export PDF (verbandbuchPdf, téléchargement) ; colonne Stand sous arbeitsunfall:bearbeitung_1130. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2c78c528fce9d7066dca2a9df33b5d4d6be46844) ; le contenu du changement n'est pas relu ici."
     ],
     [
      49,
@@ -672,7 +672,7 @@
     [
      1,
      22,
-     "Compose le PDF paysage du Verbandbuch (lib/export) et le télécharge ; aucune écriture en base. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "Compose le PDF paysage du Verbandbuch (lib/export) et le télécharge ; aucune écriture en base. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -732,12 +732,12 @@
     [
      1,
      41,
-     "NachmeldenForm : date, Baustelle, heures, motif ; senden (l.21) → nachmeldungFehler puis onMeldung(NACHMELDUNG, payload) (l.25), c.-à-d. la porte submit de l'app MA (src/legacy/App.jsx:19658 → state:antraege, journal, cloche) ; bouton « Zur Prüfung senden » (l.37). La feuille ne se ferme que sur un oui (auditFix1208). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "NachmeldenForm : date, Baustelle, heures, motif ; senden (l.21) → nachmeldungFehler puis onMeldung(NACHMELDUNG, payload) (l.25), c.-à-d. la porte submit de l'app MA (src/legacy/App.jsx:19658 → state:antraege, journal, cloche) ; bouton « Zur Prüfung senden » (l.37). La feuille ne se ferme que sur un oui (auditFix1208). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 01c82af2eae) ; le contenu du changement n'est pas relu ici."
     ],
     [
      42,
      87,
-     "ReklamierenForm : motif + pièce (prepFile), onMeldung(REKLAMATION, …) (l.53), « Reklamation senden » / « Zeiten bestreiten » (l.63, Ist saisie par un autre sous zeit:ist_bestreiten_1121 : cloche aussi à l'auteur) ; MeineMeldungen : liste lecture seule avec statut. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "ReklamierenForm : motif + pièce (prepFile), onMeldung(REKLAMATION, …) (l.53), « Reklamation senden » / « Zeiten bestreiten » (l.63, Ist saisie par un autre sous zeit:ist_bestreiten_1121 : cloche aussi à l'auteur) ; MeineMeldungen : liste lecture seule avec statut. · Lignes réancrées le 23.12 (diff depuis 01c82af2eae) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -777,7 +777,7 @@
     [
      90,
      165,
-     "Pur : payloads (zaehltNicht, monatAbgeschlossen, bezug de la ligne, art ist_bestreiten + glockeAuch), meineZeitMeldungen, zeitMeldungStatus (erledigt si folge.erledigtAm), fremdErfasst / bestreitenGlocken (Sakra ou Einsatzleitung) / fremdFuerZeile sous zeit:ist_bestreiten_1121. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Pur : payloads (zaehltNicht, monatAbgeschlossen, bezug de la ligne, art ist_bestreiten + glockeAuch), meineZeitMeldungen, zeitMeldungStatus (erledigt si folge.erledigtAm), fremdErfasst / bestreitenGlocken (Sakra ou Einsatzleitung) / fremdFuerZeile sous zeit:ist_bestreiten_1121. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 01c82af2eae) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   }
@@ -2395,7 +2395,7 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "tauschPruefen (src/modules/antraege/tauschPruefung1213.js:137), schonEingeplantAmTag (src/modules/antraege/logic.js:781)",
+      "daten": "tauschPruefen (src/modules/antraege/tauschPruefung1213.js:131), schonEingeplantAmTag (src/modules/antraege/logic.js:781)",
       "schwelle": "collègue déjà planifié ce jour ou non qualifié → Absage proposée ; sinon rien de seul",
       "sichtbar": "cloche tausch_kollege au demandeur",
       "zurueck": "tauschKollegeAntwortZuruecknehmen (src/modules/antraege/repository.js:1376)"
@@ -2489,7 +2489,7 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "tauschPruefen (src/modules/antraege/tauschPruefung1213.js:137), couverture einreichenImpakt (src/modules/antraege/einreichenImpakt1213.js:88), kollegeAntwort = ja",
+      "daten": "tauschPruefen (src/modules/antraege/tauschPruefung1213.js:131), couverture einreichenImpakt (src/modules/antraege/einreichenImpakt1213.js:88), kollegeAntwort = ja",
       "schwelle": "stufe OK, couverture qui ne baisse pas, Schicht à venir",
       "sichtbar": "cloche antrag_entschieden au MA, Verlauf antrag_genehmigt",
       "zurueck": "genehmigungZuruecknehmen (src/modules/antraege/repository.js:971)"

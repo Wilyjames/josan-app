@@ -27,7 +27,7 @@ import { lnKey, lnRecMitInhalt } from "../../ln/logic.js";
 import { PDF_ACCEPT } from "../../../lib/dokument/nurPdf.js"; import { lnFotoPdfAn, LN_FOTO_ACCEPT } from "../../../lib/lnPapier.js"; import BautagebuchKnopf from "../../bautagebuch/components/BautagebuchKnopf.jsx";
 import { WOCHENPLAN_KNOPF } from "../../ma/maPlanLogik.js";
 import { kannNicht, dochKommen, standortSenden, ablehnen, praesenz, statusUhr, sakraMelden, lnEntfernen, fgKommen, fgAbsagen, fgProblem, kopieren, problemGrund, anwesenVon } from "./planGesten.js";
-import { fahrgemeinschaftenRepository } from "../../fahrgemeinschaft/repository.js";
+import { fahrgemeinschaftenRepository } from "../../fahrgemeinschaft/repository.js"; import { useFuhrpark } from "../../fuhrpark/hooks.js"; import { wagenDerFahrt } from "../../fahrgemeinschaft/wagenDerFahrt1223.js";
 import { ablehnGrund, lnAblehnText } from "../stunden/gemeldet.js"; import { lnFehltSatz } from "../../ma/infoSatz.js"; import { fgDerSchicht } from "../../maHeute/logic.js"; import { schichtVorbei, schichtZuEnde, nachtLaeuft, rechtsErste, laeuftWort, zaehltImKopf } from "./vorbei.js"; import { istHM } from "../../../lib/bugs947/zeit.js"; import { nachVersandNurLesen, NACH_VERSAND_TEXT } from "../../einsatzsteuerung/nachVersandStreng.js";   // 22.11 (n°559) : « Bestätigen » suit le refus du serveur sous read_from["schicht:nach_versand_streng"] (« Ablehnen » reste : le serveur l'accepte)
 import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js"; import { maIstLage, MA_IST_GEPRUEFT_LESEN } from "../../zeitbefund/maLohnSicht.js";   // 30.11 : Istzeit Lohn → MA (affichage seul)
 import { avKlasse, mq2StilEinsetzen } from "../stil.js"; import { planChatZiel } from "../../maTeamB1/planChatZiel.js";
@@ -490,7 +490,9 @@ const CHAT_I = <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true"><pat
 const FG_I = <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17h14M5 17a2 2 0 1 0 4 0M15 17a2 2 0 1 0 4 0M3.5 17V12l2-5h13l2 5v5" /><path d="M3.5 12h17" /></svg>;
 function useFg({ me, name, datum, baustelle }) {
   const fgQ = useQuery({ queryKey: ["fahrgemeinschaft", "bestaetigt"], queryFn: () => fahrgemeinschaftenRepository.liste() });
-  const [fgAlle] = useMitHandfahrten(fgQ.data); return fgDerSchicht(fgAlle, { maId: (me && me.id) || "", name, datum, baustelle });
+  const [fgAlle] = useMitHandfahrten(fgQ.data);
+  const fp = useFuhrpark(), f = fgDerSchicht(fgAlle, { maId: (me && me.id) || "", name, datum, baustelle });
+  return f && { ...f, wagen: wagenDerFahrt({ bestand: fp && fp.geladen && !fp.lesefehler ? fp : null, fg: f.fg, fahrer: f.fg.fahrer ? { id: f.fg.fahrer.maId, name: f.fg.fahrer.name } : null, datum }) };   // A4 23.12 : TÜV, atelier — la règle du bureau
 }
 /** KOMM-12 : une personne du « Team » de la Schicht — bouton vers son chat privé (Team) quand c'est permis, sinon la ligne d'avant. */
 function TeamPerson({ an, onClick, name, children }) {
@@ -519,6 +521,7 @@ function FgSektion({ f, me, name, toast, nurLesen }) {
           : <><span>{tt("Fahrer")}</span><b>{(fg.fahrer && fg.fahrer.name) || "—"}</b></>}
       </div>
       {f.abgesagt ? <div className="mx-fg-s r">↩ {tt("Du hast abgesagt")} — {tt("Die Einsatzleitung organisiert neu.")}</div>
+        : f.wagen && f.wagen.grund ? <div className="mx-fg-s r" data-anker="ma-plan-fg-gesperrt"><div>{tt("Fahrzeug gesperrt")} — {`${f.wagen.kennzeichen ? `${f.wagen.kennzeichen}: ` : ""}${tt(f.wagen.kurz)}`}. {tt("So kann die Fahrt nicht stattfinden.")}</div></div>
         : !f.binFahrer && f.zugesagt ? <div className="mx-fg-s g">✓ {tt("Bestätigt — gute Fahrt!")}</div> : null}
       {!f.binFahrer && !f.abgesagt && !fg.hand && (
         <div className="mx-fg-a">

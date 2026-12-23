@@ -6,12 +6,12 @@
     [
      1,
      56,
-     "Importe, Schalter lohn:pruef_vertrag_volumen (Z.10, AUS-Lesung über backendFlag), vorschussAbzuegeVon (Rückwärtslesung alter Vorschüsse ohne abzuege-Array), ABWESEND_KATEGORIEN krank/urlaub aus dem Funktionskatalog, LOHN_PRUEF_REGELN_STANDARD (Zuschlag 40 %, AZK 20 h, 14 h/Tag) – reine Logik, schreibt nichts. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Importe, Schalter lohn:pruef_vertrag_volumen (Z.10, AUS-Lesung über backendFlag), vorschussAbzuegeVon (Rückwärtslesung alter Vorschüsse ohne abzuege-Array), ABWESEND_KATEGORIEN krank/urlaub aus dem Funktionskatalog, LOHN_PRUEF_REGELN_STANDARD (Zuschlag 40 %, AZK 20 h, 14 h/Tag) – reine Logik, schreibt nichts. · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici."
     ],
     [
      57,
      186,
-     "lohnZeilenAus: reiner Adapter vom Lohnergebnis zur §8.2-Zeile; filtert Vorschüsse nach Name/maId und (unter lohn:pruef_vorschuss_faellig) nach Fälligkeit (Z.83), Kraftstoffabzüge null=ungelesen (Z.95-98), Schichten mit Berliner Tag, durchgefuehrt/bestaetigt, abwesendTage aus katTage (Z.151-155), vertragStunden unter Schalter (Z.159), vorschussOffen über vorschussRest (Z.167), vertragFehlt; schreibt nichts, kein Ereignis, Lesestufe 1. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "lohnZeilenAus: reiner Adapter vom Lohnergebnis zur §8.2-Zeile; filtert Vorschüsse nach Name/maId und (unter lohn:pruef_vorschuss_faellig) nach Fälligkeit (Z.83), Kraftstoffabzüge null=ungelesen (Z.95-98), Schichten mit Berliner Tag, durchgefuehrt/bestaetigt, abwesendTage aus katTage (Z.151-155), vertragStunden unter Schalter (Z.159), vorschussOffen über vorschussRest (Z.167), vertragFehlt; schreibt nichts, kein Ereignis, Lesestufe 1. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ],
     [
      187,
@@ -26,7 +26,7 @@
     [
      331,
      407,
-     "Regeln ④ abwesend mit Stunden, ⑤ Zuschlag ungewöhnlich, ⑥ AZK-Abweichung, ⑦ Vorschuss offen (hoch → blockiert Abschluss), ⑧ Kraftstoff-Abzug offen, Vertragsart fehlt, ⑨ Vertrag überschritten, ⑩ Zulage falsch, plus abgelehnt_mit_istzeit (Z.403); Sortierung nach Schwere. Reines Erkennen, kein Signal, keine Glocke. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Regeln ④ abwesend mit Stunden, ⑤ Zuschlag ungewöhnlich, ⑥ AZK-Abweichung, ⑦ Vorschuss offen (hoch → blockiert Abschluss), ⑧ Kraftstoff-Abzug offen, Vertragsart fehlt, ⑨ Vertrag überschritten, ⑩ Zulage falsch, plus abgelehnt_mit_istzeit (Z.403); Sortierung nach Schwere. Reines Erkennen, kein Signal, keine Glocke. · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici."
     ],
     [
      408,
@@ -66,7 +66,7 @@
     [
      1,
      44,
-     "LOHN_STANDARD [master,chefin,lohn]; lohnSchreibRollen liest SCHREIB_BEREICHE, sonst Überschreibung aus schreibRechte, sonst Hausliste (Z.30-38); darfLohn – Rechtsquelle aller Lohn-Schreibgesten (Profil lohn/chefin/master). · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "LOHN_STANDARD [master,chefin,lohn]; lohnSchreibRollen liest SCHREIB_BEREICHE, sonst Überschreibung aus schreibRechte, sonst Hausliste (Z.30-38); darfLohn – Rechtsquelle aller Lohn-Schreibgesten (Profil lohn/chefin/master). · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ],
     [
      45,
@@ -421,7 +421,7 @@
     [
      1,
      2,
-     "Stundenkonto-Soll nach Vertrag: Schalter lohn:wochenstunden_vertrag_am (L18, AUS), wochenstundenEintraege aus sd.vertragsWochenstunden, vertragsWochenstunden (eigen → Vertragsart ×12/52 → Standard 40 h mit fehlt) – reine Lesung, Regler ist die Lohnbuchhaltungs-Einstellung je Mitarbeiter. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "Stundenkonto-Soll nach Vertrag: Schalter lohn:wochenstunden_vertrag_am (L18, AUS), wochenstundenEintraege aus sd.vertragsWochenstunden, vertragsWochenstunden (eigen → Vertragsart ×12/52 → Standard 40 h mit fehlt) – reine Lesung, Regler ist die Lohnbuchhaltungs-Einstellung je Mitarbeiter. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ],
     [
      3,
@@ -491,7 +491,7 @@
     [
      1,
      30,
-     "lohnPforte: dieselbe Zähl-Pforte wie die Paie (zaehltMit mit nurBestaetigt, bisTag entfernt) für buildGeld; useLohnPforte liefert null solange Konfig/Bestätigungen nicht gelesen sind – nie eine Null-Euro-Pforte, die in state:lohnkosten abgelegt werden könnte. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "lohnPforte: dieselbe Zähl-Pforte wie die Paie (zaehltMit mit nurBestaetigt, bisTag entfernt) für buildGeld; useLohnPforte liefert null solange Konfig/Bestätigungen nicht gelesen sind – nie eine Null-Euro-Pforte, die in state:lohnkosten abgelegt werden könnte. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ],
     [
      31,
@@ -516,7 +516,7 @@
     [
      1,
      93,
-     "Kopf Transport der Lohnkosten je Baustelle ohne Namen/Sätze; Schlüssel state:lohnkosten (fällt unter lohn.select), normLohnkosten verwirft alles außer Cent-Summen und _ts. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "Kopf Transport der Lohnkosten je Baustelle ohne Namen/Sätze; Schlüssel state:lohnkosten (fällt unter lohn.select), normLohnkosten verwirft alles außer Cent-Summen und _ts. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ],
     [
      94,
@@ -541,7 +541,7 @@
     [
      365,
      425,
-     "ST-12 Schalter statistik:lohnkosten_server (nur Team-Modus): serverMonate, serverZeilenAgregat, lohnkostenLaden ruft RPC lohnkosten_je_baustelle je Monat und ersetzt die Ablage; Serverfehler werden geworfen – Lesung. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "ST-12 Schalter statistik:lohnkosten_server (nur Team-Modus): serverMonate, serverZeilenAgregat, lohnkostenLaden ruft RPC lohnkosten_je_baustelle je Monat und ersetzt die Ablage; Serverfehler werden geworfen – Lesung. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ],
     [
      426,

@@ -17,3 +17,9 @@ export function darfZugaengeLesen(drole) {
   const d = String(drole || "").trim();
   return !!d && hatRecht("ansicht.diagnose", d, ["master"]);
 }
+
+/** Bekommt dieses Profil die Kontenliste überhaupt (admin-accounts « list ») ? Dieselben drei Rechte wie dort ; wer keines trägt, fragt nicht erst und bekommt kein 403. */
+export function darfKontenliste(drole) {
+  const d = String(drole || "").trim();
+  return !!d && (hatRecht("sonder.vollzugriff", d, ["master", "chefin"]) || hatRecht("sonder.mitarbeiter_einladen", d, ["master", "chefin", "verwaltung"]) || darfZugaengeLesen(d));
+}

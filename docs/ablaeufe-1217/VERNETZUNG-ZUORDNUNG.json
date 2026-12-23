@@ -20395,7 +20395,7 @@
   },
   {
    "quelle": "D2",
-   "ref": "src/modules/projektierung/components/ProjektierungBereich.jsx:711",
+   "ref": "src/modules/projektierung/components/ProjektierungBereich.jsx:701",
    "ablauf": null,
    "gestes": [
     "projektierung.dossierSpeichern"
@@ -21302,7 +21302,7 @@
    "fall": "gelesen_ohne_wirkung",
    "regler": "Stufe 4 'Selbst in Grenzen' der Bande",
    "brancher": "Band-Schwelle ist >= 3; Stufe 4 verhält sich wie 3. Grenze (z. B. Stunden, Betrag) für Stufe 4 einführen bzw. HAND_NOETIG_ALLEIN nutzen.",
-   "beleg": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:46",
+   "beleg": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:45",
    "domaene": "netz",
    "lot": "V6.netz.3",
    "gruppe": "zwillingRegler"
@@ -21316,7 +21316,7 @@
    "fall": "nie_gelesen",
    "regler": "Stufe 5 'Lernt selbst' der Bande",
    "brancher": "Rückgängig-Quote und Verlauf als Lernsignal auswerten.",
-   "beleg": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:48",
+   "beleg": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:47",
    "domaene": "netz",
    "lot": "V12",
    "gruppe": "zwillingRegler"
@@ -21386,7 +21386,7 @@
    "fall": "nie_gelesen",
    "regler": "STUFEN 1–5 (Regler / autopilot_stufen_lesen / zwilling_autonomie_setzen)",
    "brancher": "Keine Edge Function und kein Cron dieses Lots liest eine Autonomiestufe; Verhalten ist fest verdrahtet (nur read_from-Schalter AN/AUS). Je Lauf die Stufe des Ablaufs lesen (z. B. ln-mail: 2 = nur Vorschau-Glocke, 4 = senden).",
-   "beleg": "supabase/functions/ln-mail/index.ts:518",
+   "beleg": "supabase/functions/ln-mail/index.ts:424",
    "domaene": "netz",
    "lot": "V6.netz.1",
    "gruppe": "Zwilling-Stufe in Server-Läufen"
@@ -31637,7 +31637,7 @@
    "quelle": "D5",
    "id": "D5.D5.schutz.lohnSchrittNieSelbst",
    "was": "Ereignisstart in einen Lohn-Schritt (nicht_anwendbar grund lohn) wird als 'grau, startet nie von selbst, nur mit Ja' ausgewiesen (signale.js:276).",
-   "beleg": "src/modules/planspiel1215/lesen/signale.js:264",
+   "beleg": "src/modules/planspiel1215/lesen/signale.js:257",
    "art": "stufe",
    "standard": 3,
    "paie": true,
@@ -39938,7 +39938,7 @@
   {
    "ablauf": "DL.lohn.monatAbschluss",
    "nr": 6,
-   "text": "Aucune détection de « mois clôturable » : ni cron ni signal ; brancher un cron mensuel sur abschlussPruefung (pur, src/modules/abschluss/logic.js:123) qui sonne dispo:lohn.",
+   "text": "Aucune détection de « mois clôturable » : ni cron ni signal ; brancher un cron mensuel sur abschlussPruefung (pur, src/modules/abschluss/logic.js:118) qui sonne dispo:lohn.",
    "art": "E2 Server-Takt",
    "ziel": null,
    "domaene": "lohn",

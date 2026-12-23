@@ -99,7 +99,7 @@ describe("LAUF 4 · le registre des liens posé : petit, et le même qu'avant", 
     if (brut.format === FORMAT) expect(forme2 === text, "recoder le registre posé ne rend pas le fichier posé").toBe(true);
     // et la forme 2 de ce registre tient sous la borne, que le fichier posé soit ancien ou neuf
     expect(Buffer.byteLength(forme2)).toBeLessThan(BORNE_OCTETS);
-  });
+  }, 90000);   // 605 000 lecteurs recodés quatre fois : 22 s mesurées dans la série ; le délai, pas la mesure
 
   it("③ bis registreLesen lit le fichier posé et rend la forme de toujours", () => {
     const r = registreLesen(ZIEL);

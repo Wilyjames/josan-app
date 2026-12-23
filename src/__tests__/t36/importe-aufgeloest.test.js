@@ -50,6 +50,8 @@ describe("T36 · imports relatifs résolus (statiques et import())", () => {
     const fehlt = [];
     for (const f of DATEIEN) for (const { spec, zeile } of relativeImporte(readFileSync(path.join(WURZEL, f), "utf8"), f))
       if (!gibt(path.resolve(WURZEL, path.dirname(f), spec.split("?")[0]))) fehlt.push(`${f}:${zeile} ${spec}`);
-    expect(fehlt).toEqual([]);
-  });
+    // Z4 (23.12, perf:ma_leicht_1223) : fichier VIRTUEL, écrit par scripts/lib/ma-leicht.mjs au build ; bueroTor.jsx n'entre dans l'app que sous cette clé
+    expect(readFileSync(path.join(WURZEL, "scripts/lib/ma-leicht.mjs"), "utf8")).toContain('resolveId(q) { return q.endsWith("/bueroTeile.gebaut.js")');
+    expect(fehlt).toEqual(["src/legacy/bueroTor.jsx:15 ./bueroTeile.gebaut.js"]);
+  }, 120000);   // 23.12 : 12 à 17 s mesurées seul, plus de 20 s à côté d'une autre série ; le délai, pas la mesure
 });

@@ -113,7 +113,8 @@ const REFUS_MAISON = fehlerAus({ message: "Keine Berechtigung — Tankbelege" })
 let U;
 const laden = () => import("../storage.js");
 beforeEach(() => { vi.resetModules(); U = welt(); });
-afterEach(() => { vi.unstubAllGlobals(); vi.resetModules(); });
+// 23.12 : un import() encore en route du cas d'avant bloquait le chargement suivant de storage.js (anneau de modules, seulement dans l'outil de test) ; on l'attend.
+afterEach(async () => { await vi.dynamicImportSettled(); vi.unstubAllGlobals(); vi.resetModules(); });
 
 /** Une saisie tapée dans le tunnel : elle attend dans la file sous `netz`. */
 async function imTunnelGetippt(S) {

@@ -7,7 +7,7 @@
    "ereignis": {
     "art": "app_eingabe",
     "text_de": "Der Prüfassistent-Schirm des Lohn-Monats wird geöffnet; erst dann werden die Anomalien berechnet und gemeldet.",
-    "beleg": "src/modules/lohn/components/PruefassistentPanel.jsx:108"
+    "beleg": "src/modules/lohn/components/PruefassistentPanel.jsx:106"
    },
    "erkennung": {
     "heute": "src/modules/lohn/pruefassistent.js:200 (lohnAnomalien) + src/modules/lohn/pruefassistent.js:192 (lohnBlocker)",
@@ -30,7 +30,7 @@
       "master"
      ],
      "rechtZeile": "src/modules/lohn/rechte.js:27",
-     "schirm": "src/modules/lohn/components/PruefassistentPanel.jsx:108",
+     "schirm": "src/modules/lohn/components/PruefassistentPanel.jsx:106",
      "stufen": {
       "1": "Der Zwilling meldet jeden Ursachencode mit den verantwortlichen Rollen (PRUEF_URSACHE) als Fakt in die geschützte Warteschlange – ohne Beträge, Namen oder maId.",
       "2": "Regler ohne Wirkung: kein Vorschlag je Anomalie (z. B. ‚Klärungsfall anlegen‘ oder ‚Vorschuss abziehen‘); anzuschließen an pruefGruppen(ziel) in src/modules/lohn/pruefassistent.js:560.",
@@ -64,7 +64,7 @@
       "qm"
      ],
      "rechtZeile": "src/modules/lohn/rechte.js:92",
-     "schirm": "src/modules/lohn/components/PruefassistentPanel.jsx:108",
+     "schirm": "src/modules/lohn/components/PruefassistentPanel.jsx:106",
      "stufen": {
       "1": "Regler ohne Wirkung: der Kopfsatz wird nur am Schirm gezeigt; der Zwilling meldet ‚abschließbar‘ nicht als eigenen Fakt (Regel monat_nicht_abschliessbar ist serverseitig vorgesehen, hier nicht gesendet).",
       "2": "Regler ohne Wirkung: kein Vorschlag ‚Monat jetzt schließen‘, wenn beifahrerKopf.abschliessbar true wird.",
@@ -1839,7 +1839,7 @@
  ],
  "zweifel": [
   "sammelFreigeben (src/modules/lohn/sammelfreigabe.js:195) prüft den Monat nur VOR dem Schreiben; die Einzeltür (src/modules/lohn/repository.js:627) prüft auch danach und setzt zurück (freigabeNachAbschlussZurueck). Rennen Sammel-Freigabe ↔ Monatsschließung bleibt offen.",
-  "assistenten.js:388 sagt ‚NON BRANCHÉ‘ für lohnPruefKonstate, aber PruefassistentPanel.jsx:101 ruft useLohnPruefMelden – der Kommentar ist veraltet; der Sinn ist verdrahtet (unter zwilling:lohn_pruefung_1213).",
+  "assistenten.js:388 sagt ‚NON BRANCHÉ‘ für lohnPruefKonstate, aber PruefassistentPanel.jsx:104 ruft useLohnPruefMelden – der Kommentar ist veraltet; der Sinn ist verdrahtet (unter zwilling:lohn_pruefung_1213).",
   "Die Zwilling-Meldung der Lohnprüfung entsteht nur, wenn jemand den Prüfassistent-Schirm öffnet; ohne Schirm keine Erkennung.",
   "sonderfall.aufheben und urlaubKuerzung.zuruecknehmen senden keine Glocke an den Mitarbeiter, ihre Gegenstücke schon (sonderfall.js:101, urlaubKuerzungRepository.js:51).",
   "konfigSetzen ändert geldwirksame Regeln (Ausfall-Zuschläge, nur bestätigt) ohne Glocke, VMA und Konditionen mit Glocke an chefin/lohn.",

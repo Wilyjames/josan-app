@@ -201,7 +201,7 @@ describe("gesehen in der montierten App (23.12.)", () => {
     const r = wasLiegtBei({ profil: "verwaltung", jetzt, teile: { FILES: { verwaltung: { faelle: fakten } } } });
     expect(r.zahlen.offen).toBe(5); expect(r.eintraege).toHaveLength(5); expect(r.karten).toHaveLength(3);
     const g = r.karten.find((e) => e.teile); expect(g).toMatchObject({ was: "Fehlende Nachweise vor dem Einsatz: 3", kurz: "Fehlende Nachweise: 3", wo: "Musterstadt", person: null, anzahl: 3 }); expect(g.ids).toHaveLength(3); expect(g.spaeter).toHaveLength(3);
-    expect(g.teile.map((t) => [t.person, t.dokument])).toEqual([["Alba Test", "Schein A"], ["Alba Test", "Schein C"], ["Zoe Muster", "Schein B"]]); expect(r.karten.filter((e) => !e.teile).map((e) => e.kurz)).toEqual(["Nachweis fehlt: Schein A", "Nachweis fehlt: Schein A"]);
+    expect(g.teile.map((t) => [t.person, t.dokument])).toEqual([["Alba Test", "Schein A"], ["Alba Test", "Schein C"], ["Zoe Muster", "Schein B"]]); expect(r.karten.filter((e) => !e.teile).map((e) => e.kurz)).toEqual(["Fehlt: Schein A", "Fehlt: Schein A"]);
     expect(r.eintraege.every((e) => e.was === "Vor dem Einsatz fehlt ein Pflicht-Nachweis")).toBe(true);
     // der Name kann eine ärztliche Untersuchung sein: ohne das Recht steht er nirgends
     const med = [x(1, "Alba Test", "Bahnarzt-Untersuchung"), x(2, null, "Bahnarzt-Untersuchung", null)];
@@ -233,6 +233,7 @@ describe("Worte, Ziele, Zeit, Schlüssel", () => {
     for (const w of Object.values(WORTE)) expect(`${w.thema} ${w.was} ${w.folge} ${w.geste}`).not.toMatch(/[;—]|Netz|Radar|Kompass|Eskalation/);
   });
   it("der Knopf öffnet die Schicht selbst", () => {
+    expect(zielVon({ regel: "nachweis_laeuft_ab", tag: "2027-01-04" }, "teamleiter").pfad).toBe("/plan/kw1-2027");   // une Schicht de la semaine prochaine n'ouvre pas la semaine en cours
     expect(zielVon({ regel: "schicht_problem", sid: "07.01-13.01.30_3_3_0", tag: "2030-01-10" }, "einsatzleiter").pfad).toMatch(/^\/plan\/kw0?2-2030\/kasten-3$/);
     expect(zielAusGeste({ ziel: "/?ort=%2Ffzzuord" }).view).toBe("fzzuord"); expect(zielAusGeste({ ziel: "https://x.invalid/?ort=//boese" })).toBe(null); expect(zielAusGeste(null)).toBe(null);
   });

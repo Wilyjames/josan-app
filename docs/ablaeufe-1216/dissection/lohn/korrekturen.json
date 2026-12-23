@@ -45,7 +45,6 @@
   "src/modules/lohn/components/LohnabzuegeTab.jsx:220": "B2 relu : ligne de droit du domaine (roles.js, darfLohn/lohnRolleFehler, authorize, revoke/grant ou torWache) — juste",
   "src/modules/lohn/components/NachweisSammelPdf.jsx:33": "B2 relu : la ligne porte l'écriture du geste (sSet de la clé, RPC, trigger ou fonction SQL), sous un autre nom que le geste — juste",
   "src/modules/lohn/components/NachweisTab.jsx:259": "B2 relu : la ligne porte l'événement, le signal ou la reconnaissance décrits — juste",
-  "src/modules/lohn/components/PruefassistentPanel.jsx:108": "B2 relu : la ligne porte l'événement, le signal ou la reconnaissance décrits — juste",
   "src/modules/lohn/components/RechnungsausgangImport.jsx:20": "B2 relu : la ligne porte l'événement, le signal ou la reconnaissance décrits — juste",
   "src/modules/lohn/components/RechnungsausgangImport.jsx:35": "B2 relu : la ligne porte l'événement, le signal ou la reconnaissance décrits — juste",
   "src/modules/lohn/components/SammelFreigabeKnopf.jsx:29": "B2 relu : la ligne porte l'événement, le signal ou la reconnaissance décrits — juste",
@@ -108,7 +107,8 @@
   "supabase/migrations/20261111429942_monatsabschluss_oeffnen_garde.sql:144": "B2 relu : la ligne porte l'écriture du geste (sSet de la clé, RPC, trigger ou fonction SQL), sous un autre nom que le geste — juste",
   "supabase/migrations/20261112431400_m2_lohn_abrechnung_nur_lohn_schalter.sql:116": "B2 relu : la ligne porte l'écriture du geste (sSet de la clé, RPC, trigger ou fonction SQL), sous un autre nom que le geste — juste",
   "supabase/migrations/20261214120200_autopilot_autonomie.sql:110": "B2 relu : la ligne porte la garde ou le plafond décrits — juste",
-  "supabase/migrations/20261214120200_autopilot_autonomie.sql:111": "B2 relu : la ligne porte la garde ou le plafond décrits — juste"
+  "supabase/migrations/20261214120200_autopilot_autonomie.sql:111": "B2 relu : la ligne porte la garde ou le plafond décrits — juste",
+  "src/modules/lohn/components/PruefassistentPanel.jsx:106": "B2 relu : la ligne porte l'événement, le signal ou la reconnaissance décrits — juste"
  },
  "zweifel": [],
  "katalog_hinweis": {

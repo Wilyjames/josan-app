@@ -13,6 +13,7 @@ Unterkunft und Fahrgemeinschaft sagt, war zu arm. Dieselbe Ursache stand in mehr
 - Fahrzeugliste: jede Karte sagt den km-Stand, den Tank und die Mängel aus dem letzten Übergabe-Protokoll, oder dass es
   noch keines gibt.
 - Unterkunft, „Eingeplant, noch ohne Unterkunft“: eine Person ist eine Zeile, nicht eine je Woche; die erste Nacht zuerst.
+- Dort steht auch, warum die Person in der Liste ist (weit weg und kein Bett, oder welche Adresse fehlt), je Baustelle einmal, wenn der Grund für alle gilt.
 - Fahrgemeinschaft: der Grund aus dem Reiter „Probleme“ steht in der Zeile.
 - Material: die Baustelle und der Tag, an dem das Material fehlt.
 - Kraftstoff: fehlende Tankbelege mit Summe und ältestem Tag; Anfragen ohne berechneten Weg mit Grund. „Neu von

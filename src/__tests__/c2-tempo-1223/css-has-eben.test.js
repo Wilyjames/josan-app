@@ -6,7 +6,8 @@ import { gewicht } from "../../../scripts/lib/css-entfalten.mjs";
 import { HAS_EBEN, hasEben, hasTeuer } from "../../../scripts/lib/css-has-eben.mjs";
 
 // Seulement dans la page du Planspiel (sa feuille part avec elle) : plusieurs `.pl-seite`, pas d'écriture exacte sans toucher au DOM.
-const BEKANNT = [".ps1215-tor .ps1215 .pl-in-app:has(.pl-seite:not([hidden])) .pl-zeichen"];
+const BEKANNT = [".ps1215-tor .ps1215 .pl-in-app:has(.pl-seite:not([hidden])) .pl-zeichen",
+  "@supports selector(:has(*))"];   // netzBerichtDruck.js : une question au navigateur, pas une règle ; la feuille n'existe que pendant l'impression
 const dateien = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.name === "__tests__" ? [] : e.isDirectory() ? dateien(path.join(d, e.name)) : /\.(jsx?|css)$/.test(e.name) ? [path.join(d, e.name)] : []));
 
 describe("css has eben", () => {

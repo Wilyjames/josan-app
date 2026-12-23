@@ -3062,7 +3062,7 @@
    "ecran": "projekte/lnVersand/lnVersandDaten.js + cron ln-mail",
    "ausloeser": "appel de l'app ou du serveur",
    "profil": "lnb",
-   "recht": "supabase/functions/ln-mail/index.ts:158",
+   "recht": "supabase/functions/ln-mail/index.ts:159",
    "peutAussi": [
     "master",
     "chefin"
@@ -3237,7 +3237,7 @@
   {
    "id": "plan1222.autopilot_stufe",
    "titel": "Autopilot-Stufe in der Stadt setzen",
-   "schreibt": "RPC zwilling_autonomie_setzen über reglerPorten().autonomieSetzen ; Verlauf « zwilling_autonomie »",
+   "schreibt": "RPC zwilling_autonomie_setzen über reglerPorten().autonomieSetzen ; Verlauf de l'app (logEreignis)",
    "ecran": "Planspiel › Stadt › Autopilot",
    "ausloeser": "clic",
    "profil": "chefin",
@@ -3250,8 +3250,8 @@
    "aktiv": true,
    "wo": [
     "src/modules/planspiel1215/host/plan1222/ville-autopilot/VilleAutopilot.jsx:58",
-    "src/modules/planspiel1215/host/plan1222/ville-autopilot/lesen.js:52",
-    "src/modules/planspiel1215/host/plan1222/ville-autopilot/lesen.js:42"
+    "src/modules/planspiel1215/host/plan1222/ville-autopilot/lesen.js:42",
+    "src/modules/planspiel1215/host/plan1222/ville-autopilot/lesen.js:52"
    ]
   }
  ],

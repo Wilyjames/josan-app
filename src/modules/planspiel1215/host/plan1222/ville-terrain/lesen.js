@@ -12,11 +12,11 @@ let KP = null;
 export function rechnerLaden() {
   if (!KP) {
     KP = Promise.all([import("../../terrainOrtKern1221.js"), import("../../../../../lib/dates.js"), import("../../../../v2/ansicht/terrain/maModell.js"), import("../../../../maHeute/logic.js"),
-      import("../../../../fuhrpark/logic.js"), import("../../../../unterkunft/logic.js"), import("../../../../v2/anschluss/juges/richter.js"), import("../../../../ln/logic.js"), import("../../../../../lib/smart/vorschauMitarbeiter.js")])
-      .then(async ([T, D, M, H, F, U, R, L, V]) => { const kernK = await T.vueReelleLaden();
+      import("../../../../fuhrpark/logic.js"), import("../../../../unterkunft/logic.js"), import("../../../../v2/anschluss/juges/richter.js"), import("../../../../ln/logic.js"), import("../../../../../lib/smart/vorschauMitarbeiter.js"), import("../../../../fahrgemeinschaft/wagenDerFahrt1223.js")])
+      .then(async ([T, D, M, H, F, U, R, L, V, W]) => { const kernK = await T.vueReelleLaden();
         return { kernK, weekEinsaetzeOhnePaie: kernK.weekEinsaetzeOhnePaie, wochenUmHeute: kernK.wochenUmHeute, echteSchichten: T.echteSchichten, echtePersonen: T.echtePersonen, bestaetigungenLesen: T.bestaetigungenLesen,
           appStand: kernK.appStand, appStandAbonnieren: kernK.appStandAbonnieren, dayDate: D.dayDate, isoDay: D.isoDay, maSicht: M.maSicht, fgDerSchicht: H.fgDerSchicht,
-          meinFahrzeug: F.meinFahrzeug, fuehrerscheinStatus: F.fuehrerscheinStatus, maUnterkunftAm: U.maUnterkunftAm, abwesendAm: R.abwesendAm,
+          wagenDerFahrt: W.wagenDerFahrt, meinFahrzeug: F.meinFahrzeug, fuehrerscheinStatus: F.fuehrerscheinStatus, maUnterkunftAm: U.maUnterkunftAm, abwesendAm: R.abwesendAm,
           lnGrund: L.lnGrund, deckenderLn: L.deckenderLn, mapStatus: L.mapStatus, lnRecMitInhalt: L.lnRecMitInhalt, vorschauFuerPerson: V.vorschauFuerPerson }; });
     KP.catch(() => { KP = null; });
   }

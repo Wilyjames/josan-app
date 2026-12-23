@@ -62,8 +62,10 @@ export const QUELLEN = Object.freeze({
     const l = sauber(DOKUMENTATIONEN_KEY, await dokumentationRepository.archivListe({ abteilungIds, drole: profil }));
     return Array.isArray(l) ? l : null;
   },
-  async konten({ heute }) {
-    const [m, { sGet }] = await Promise.all([import("../../../../verwaltung/kontoOhneAkte1214.js"), import("../../../../../lib/storage.js")]);
+  /** La liste des comptes : demandée seulement par qui la porte la donne (admin-accounts « list ») ; les autres recevaient un refus 403 à chaque passage. */
+  async konten({ heute, profil }) {
+    const [m, { sGet }, { darfKontenliste }] = await Promise.all([import("../../../../verwaltung/kontoOhneAkte1214.js"), import("../../../../../lib/storage.js"), import("../../../../verwaltung/zugaengeLesen.js")]);
+    if (!darfKontenliste(profil)) return null;
     return m.kontoOhneAkteLesen({ sGet, heute });
   },
   async traeger({ profil }) { const m = await import("../../../../../lib/n3TraegerOhneRecht1213.js"); return m.torDarf(profil) ? m.traegerOhneRechtListe(await m.traegerOhneRechtLesen()) : null; },

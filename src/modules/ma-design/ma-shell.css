@@ -291,10 +291,37 @@ html[data-theme=dark][data-maapp] .frage-bg,[data-theme=dark] .maapp .modal-bg.m
 .maapp.maapp .cfh-titel>b{white-space:normal;overflow:visible;overflow-wrap:break-word}
 .maapp.maapp .chat-fil-head>.linkbtn{flex:none;overflow:visible}
 .maapp.maapp .chat-team-pill>.csk-ini{font-size:var(--mx-fs-xs) !important}   /* la taille est en ligne dans le JSX (9) */
-.maapp.maapp .contact-actions>.ca-btn{min-height:var(--mx-ziel)}
+.maapp.maapp .contact-actions>.ca-btn{min-height:var(--mx-ziel);min-width:var(--mx-ziel)}
 /* au bureau, le bouton d'envoi était un trait de 14 de large */
 .maapp.maapp .chat-send-row>.sendbtn{flex:none;min-width:calc(var(--mx-ziel) * 1.25);justify-content:center}
 @media (min-width:641px){.maapp.maapp .chat-send-row>.sendbtn:not(:disabled){background:var(--mx-gold);color:var(--mx-nacht)}}
+/* « Gesendet » : un titre long d'Abteilung reste à côté de son rond ; Stellungnahme : le crayon au milieu de sa case */
+.maapp.maapp .mx-team .mx-team-abt{flex-wrap:nowrap}
+.maapp.maapp .mx-team .mx-team-abt>.mx-cav{flex:none}
+.maapp.maapp .mx-team .mx-team-abt>h3{flex:1 1 0;min-width:0}
+.maapp.maapp .macontent .sec-h>.sec-n:has(>.sec-ic){padding:0;justify-content:center}
+/* Urlaub ändern, dans la feuille : pas de carte dans la carte, « Senden » est un vrai bouton, « Zurück » se touche au pouce */
+.maapp.maapp .ma-c2-hote .mx-sub-aenderung .kf-item{padding:0;border:0;background:none;box-shadow:none}
+.maapp.maapp .ma-c2-hote .mx-sub-aenderung .btn{justify-content:center;min-height:var(--mx-ziel);padding:0 var(--sp-4);border-radius:var(--sp-3);background:var(--mx-nacht);color:var(--mx-auf-nacht)}
+[data-theme=dark] .maapp.maapp .ma-c2-hote .mx-sub-aenderung .btn{background:var(--mx-gold);color:var(--mx-nacht)}
+.maapp.maapp .ma-c2-hote .mx-row[data-a=w-gesendet-zurueck]{min-height:var(--mx-ziel)}
+/* Vollbild ouvert : « Zurück » se lit ; un titre d'Abteilung trop long passe à la ligne, au bureau aussi */
+.maapp.maapp .mx-ch-h>.mx-team-voll[aria-pressed=true]{color:color-mix(in srgb,var(--mx-gold-tief) 45%,var(--tinte))}
+.maapp.maapp .mx-team .mx-team-abt>h3{white-space:normal;overflow-wrap:break-word}
+/* Übergabe : « Alles annehmen » aussi large que « Ablehnen » */
+.maapp.maapp .mx-mtu-a>.mx-btn{flex:1 1 100%;justify-content:center}
+/* bureau : le nom de la Baustelle et ses dates entiers dans la liste étroite du Team */
+@media (min-width:1024px){.maapp.maapp .mx-trow .mx-l1 b{white-space:normal;overflow-wrap:break-word}}
+/* Verlust melden : la même feuille du bas que les autres Aktionen du Material, son bouton sur toute la largeur */
+.maapp .ma-mat-sheet>.modal-b>.btn-prim{width:100%;margin-bottom:var(--sp-3)}
+/* dans une fenêtre, le bouton principal perdait son fond et son centrage au bureau (règle générale des boutons « mx- ») */
+.maapp .modal .btn-prim{background:var(--mx-gold);color:var(--mx-nacht);text-align:center;justify-content:center}
+/* au bureau, ce qu'on écrit prenait la petite taille grasse du titre du champ, et le choix n'avait pas de bord */
+@media (min-width:641px){.maapp.maapp .ma-mat-sheet .lbl .inp{border:1px solid var(--linie);font-size:var(--mx-fs-md);font-weight:var(--fw-text);letter-spacing:0;text-transform:none}}
+/* Tank : « Fahrzeug frei wählen » décollé du bord */
+.maapp.maapp .kfs-list>.lbl{padding:var(--sp-3) var(--sp-3) 0}
+/* Nachweis entfernen : le × avait 32 de large */
+.maapp.maapp .mx-mini{min-width:var(--mx-ziel)}
 /* petits téléphones (moins de 384, puis 320 à 352) : deux colonnes au lieu de quatre, mots entiers */
 @media (max-width: 24rem) {
   html[data-tel-premium] .maapp.maapp .mx-tkst:has(> span:nth-child(4)) { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--tp-s2); }
