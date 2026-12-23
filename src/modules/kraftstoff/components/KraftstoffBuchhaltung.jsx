@@ -13,11 +13,10 @@ import { downloadText } from "../../../lib/files.js";
 import { useWochenPrognosen, useWochenBuch, useFahrzeuge } from "../hooks.js";
 import { wochenTage, VERBRAUCH_SCHWELLE_STANDARD } from "../verbrauchSchaetzung.js";
 import { AUSGABE_TYP_WORT } from "../wochenPrognose.js";
-import { kraftstoffBuchhaltung, buchhaltungCsv } from "../buchhaltung.js";
+import { kraftstoffBuchhaltung, buchhaltungCsv, WOCHE_STATUS_WORT as STATUS_WORT } from "../buchhaltung.js";
 
 const zahl = (x) => (x == null ? "—" : String(Math.round(x * 10) / 10).replace(".", ","));
 const pz = (x) => (x == null ? "—" : `${x > 0 ? "+" : ""}${zahl(x)} %`);
-const STATUS_WORT = { im_rahmen: "im Rahmen", offen: "offen", erklaert: "erklärt", ohne_prognose: "ohne Prognose", nicht_berechnet: "Prognose nicht berechnet" };
 const DIMENSIONEN = [["jeWoche", "Woche"], ["jeMonat", "Monat"], ["jeMa", "Mitarbeiter"], ["jeBaustelle", "Baustelle"],
   ["jeFahrzeug", "Fahrzeug"], ["jeTyp", "Typ"]];
 const minusTage = (iso, n) => { const d = new Date(iso + "T12:00:00Z"); return isNaN(d) ? "" : new Date(d.getTime() - n * 864e5).toISOString().slice(0, 10); };
