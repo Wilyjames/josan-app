@@ -90,7 +90,7 @@ export function glockenErledigtWo(typen, welche, { an = erledigtSiebenAn(), repo
 }
 /** Le Mitarbeiter a supprimé son « Problem » : ses cloches tombent (l'Absage a déjà ce geste, absageZurueck1124.js). */
 export function problemGlockeWeg(m, wege = {}) {
-  if (!m || m.from !== "ma" || m.topic !== "problem" || !m.id) return null;
+  if (!m || m.from !== "ma" || m.topic !== "problem" || !m.id || /^🚨/u.test(t(m.text))) return null;   // un Notfall supprimé garde sa cloche (voulu, M3 22.11) : il porte le même Thema et les mêmes identifiants
   let rollen; try { rollen = maMeldungEmpfaenger(); } catch { return null; }
   return glockenErledigt(maMeldungNotifs("problem", { msgId: m.id, text: "·", rollen }).map((n) => n.id), wege);
 }

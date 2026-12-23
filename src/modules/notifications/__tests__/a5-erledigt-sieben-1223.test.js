@@ -67,7 +67,7 @@ it("un tour : une lecture, un seul retrait avec toutes les réglées ; rien de r
 it("clé éteinte : aucun appel ; le « Problem » supprimé ferme les siennes", async () => {
   const r = { zurueckziehenAlle: vi.fn(async () => ({ entfernt: 1 })), meldungenVomTyp: vi.fn(async () => []) }, repo = async () => r, p = { ...NACHR, topic: "problem" };
   expect(glockenErledigt(["a"], { an: false, repo })).toBeNull(); expect(glockenErledigtWo(["a"], () => true, { an: false, repo })).toBeNull(); expect(problemGlockeWeg(p, { an: false, repo })).toBeNull();
-  expect(problemGlockeWeg({ ...p, topic: "allgemein" }, { an: true, repo })).toBeNull(); expect(r.zurueckziehenAlle).not.toHaveBeenCalled();
+  expect(problemGlockeWeg({ ...p, topic: "allgemein" }, { an: true, repo })).toBeNull(); expect(problemGlockeWeg({ ...p, text: "🚨 NOTFALL-STANDORT von Dario Beispiel: https://example.invalid" }, { an: true, repo }), "un Notfall supprimé garde sa cloche").toBeNull(); expect(r.zurueckziehenAlle).not.toHaveBeenCalled();
   const { ids } = await problemGlockeWeg(p, { an: true, repo }); expect(ids).toContain("ma-meldung:m1:dispo:einsatzleiter");
 });
 afterEach(() => vi.useRealTimers());
