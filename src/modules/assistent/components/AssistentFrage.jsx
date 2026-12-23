@@ -26,7 +26,7 @@
 //  voix vivent sur l'appareil (`gedaechtnis.js`, `stimme.js`), jamais envoyés.
 // ============================================================
 import { useEffect, useInsertionEffect, useRef, useState } from "react"; import { zieleStilEinsetzen } from "../../smart/zieleStil.js";   /* 12.11 : cibles ≥ 44 px en tactile (smart.ziele_44, AUS : rien) */ import { usePasstPlatzhalter } from "../../../lib/feldPassung.js"; import { useWissenQuellen } from "../wissen/useWissenQuellen.js"; import { wissenAn } from "../../../lib/assistent/wissen/vertrag.js";   // JOSAN VOLL (Z1, 13.12.2026)
-import { relaisStellen, josanRelaisAn, josanRelaisStellen } from "../../smart/relaisRepository.js"; import { mitKontoTueren, dauerBefehl, wacheBefehl, dauerKonto, laufNehmen, laufMelden, mussEinmal, kontoHandelnAn, istEntwurfZeile, gegenAuftrag, willZurueck, laufIdNeu, NICHTS_ZURUECK } from "../handelnKonto.js"; import { empfaengerBefehl, empfaengerLesen, mitEmpfaengerTueren } from "../handelnEmpfaenger.js"; import { KONTO_EREIGNIS } from "../../smart/auftragRepository.js"; import { verwaisteLaeufeSchliessen } from "../../../lib/assistent/auftragLauf.js";   /* JOSAN HANDELN (josan:zwilling_eins_1223 ; AUS : l écran d hier) */ import KiSchalter from "../../smart/components/KiSchalter.jsx";   // SMART CH4 (12.11) ; KiSchalter : SMART bouton « Assistent KI » (train 37, même ligne : ce fichier est cité par numéro, liens ⑦) — smart.ki_knopf + sonder.josan_ki ; AUS : rien
+import { bueroBefehl, bueroLesen, mitBueroTueren } from "../handelnBuero.js"; import { relaisStellen, josanRelaisAn, josanRelaisStellen } from "../../smart/relaisRepository.js"; import { mitKontoTueren, dauerBefehl, wacheBefehl, dauerKonto, laufNehmen, laufMelden, mussEinmal, kontoHandelnAn, istEntwurfZeile, gegenAuftrag, willZurueck, laufIdNeu, NICHTS_ZURUECK } from "../handelnKonto.js"; import { empfaengerBefehl, satzDeutsch, empfaengerLesen, mitEmpfaengerTueren } from "../handelnEmpfaenger.js"; import { KONTO_EREIGNIS } from "../../smart/auftragRepository.js"; import { verwaisteLaeufeSchliessen } from "../../../lib/assistent/auftragLauf.js";   /* JOSAN HANDELN (josan:zwilling_eins_1223 ; AUS : l écran d hier) */ import KiSchalter from "../../smart/components/KiSchalter.jsx";   // SMART CH4 (12.11) ; KiSchalter : SMART bouton « Assistent KI » (train 37, même ligne : ce fichier est cité par numéro, liens ⑦) — smart.ki_knopf + sonder.josan_ki ; AUS : rien
 import { tt, ttFor, activeLocale } from "../../../i18n.js"; import { anzeigeTag } from "../../../lib/dates.js";   // AUD-D19-G1-008 (04.11.2026)
 import { frageStellen, frageSchluessel, FRAGEN, ansichtFuerFrage, woerterDerWelt } from "../../../lib/assistent/faktenraum.js"; import { platzhalterFrageId } from "../platzhalter.js";   // BA-07 F2 (ligne existante)
 // Wortlaut 456 ④ et Wortlaut 455 lot C (08.10.2026) — les ordres appelés
@@ -475,7 +475,7 @@ export default function AssistentFrage({
     // Wortlaut 456 ④ — UNE PHRASE QUI N'EST PAS UNE QUESTION PEUT ÊTRE UN ORDRE.
     // Le Faktenraum garde la priorité ; sinon le catalogue des ordres la lit, et
     // l'ordre attend son oui dans le fil, avec son aperçu.
-    const befehl = befehlStatt || (kontext && kontext.drole && !vorbereitung ? dauerBefehl(q) : null) || (kontoHandelnAn() ? wacheBefehl(q, { baustellen: woerterDerWelt(w0).baustellen, jetzt: jetzt || new Date() }) : null) || vollBefehl(empfaengerBefehl(auftragAusSatz(q, { erkannt: !!e.erkannt && !auftragVorWissen(e, q), tueren, woerter: woerterDerWelt(w0), jetzt: (jetzt || new Date()).toISOString(), ...(antragArtenAn() ? { zusatz: ["antrag"] } : {}), ...(bueroAuftraegeAn() ? { zusatz: [...(antragArtenAn() ? ["antrag"] : []), BUERO_ZUSATZ] } : {}) }), q, { welt: w0, jetzt: jetzt || new Date() }), { welt: w0 });   // Z1 josan:voll_handeln_1213 : l'échelle d'autonomie de la ligne du catalogue (AUS : le befehl lui-même) ; G3 : Krank et Material derrière josan.antrag_arten
+    const befehl = befehlStatt || (kontext && kontext.drole && !vorbereitung ? dauerBefehl(q) : null) || (kontoHandelnAn() ? wacheBefehl(q, { baustellen: woerterDerWelt(w0).baustellen, stammdaten: w0 && w0.data && w0.data.stammdaten, jetzt: jetzt || new Date() }) : null) || bueroBefehl(q, { welt: w0, kontext, jetzt: jetzt || new Date() }) || vollBefehl(empfaengerBefehl(auftragAusSatz(satzDeutsch(q, w0), { erkannt: !!e.erkannt && !auftragVorWissen(e, q), tueren, woerter: woerterDerWelt(w0), jetzt: (jetzt || new Date()).toISOString(), ...(antragArtenAn() ? { zusatz: ["antrag"] } : {}), ...(bueroAuftraegeAn() ? { zusatz: [...(antragArtenAn() ? ["antrag"] : []), BUERO_ZUSATZ] } : {}) }), satzDeutsch(q, w0), { welt: w0, jetzt: jetzt || new Date() }), { welt: w0 });   // Z1 josan:voll_handeln_1213 : l'échelle d'autonomie de la ligne du catalogue (AUS : le befehl lui-même) ; G3 : Krank et Material derrière josan.antrag_arten
     if (befehl) {
       zaehler.current += 1;
       const eintragB = { id: `a${zaehler.current}`, text: kiSatz ? kiSatz.frage : q, befehl, stand: "offen", dauerId, ...(kontoHandelnAn() ? { vorbereitung, entwurfId, laufId: laufIdNeu() } : {}), zeit: (jetzt || new Date()).toISOString(), ...(kiSatz ? { kiSatz: kiSatz.satz } : {}) };
@@ -493,10 +493,11 @@ export default function AssistentFrage({
       // SMART JA5 : le brouillon, ses contrôles et sa ligne « wartet auf Ja » (AUS : aucun appel, le befehl reste tel quel).
       const nachLesen = (b2) => {
         if (!b2 || b2 === befehl) return;
-        const eid = entwurfId ? entwurfId : b2.auftrag && !b2.blockiert && !vorbereitung && !(b2.gruppe && /:vorbereitet$/.test(b2.auftrag.id)) ? entwurfMerken(sp, b2, { akteur: akteurJetzt(), frage: q }) : null;
+        const eid = entwurfId ? entwurfId : b2.auftrag && !b2.blockiert && !vorbereitung && !((b2.gruppe || b2.buero) && /:vorbereitet$/.test(b2.auftrag.id)) ? entwurfMerken(sp, b2, { akteur: akteurJetzt(), frage: q }) : null;
         fadenSetzen(eintragB.id, { befehl: b2, entwurfId: eid });
         if (gross) setAuftraege(auftraegeLesen(sp));
       };
+      if (befehl.buero) { bueroLesen(befehl, { welt: w0, kontext, jetzt: jetzt || new Date() }).then(nachLesen, () => {}); return; }   // JOSAN HANDELN 6 : ce qui manque et chez qui, lu avant le oui
       if (befehl.gruppe) { empfaengerLesen(befehl, { welt: w0, kontext, tueren, jetzt: jetzt || new Date() }).then(nachLesen, () => {}); return; }   // JOSAN HANDELN 4 : les personnes et le texte, lus avant le oui
       if (handelnAn()) {
         handelnBefehl(befehl, { tueren }).then(nachLesen, () => {});
@@ -534,7 +535,7 @@ export default function AssistentFrage({
     if (x.befehl.blockiert) return;   // SMART JA5 : un contrôle refuse — rien ne part
     setLaeuft(true); jaRef.current = kontoHandelnAn();
     try { const nein = await nehmen(x, true); if (nein) { fadenSetzen(x.id, { lauf: { ok: false, refus: nein, bericht: [], rueckgaengig: [] }, stand: nein.code === "server_stumm" ? "offen" : "lauf" }); return; }
-      const lauf = await auftragAusfuehren(x.befehl.auftrag, { akteur: akteurJetzt(), tueren: mitEmpfaengerTueren(mitKontoTueren(mitVollTueren(tueren))), speicher: sp, frage: x.text }); gemeldet(x, lauf);   // Z1 josan:voll_handeln_1213 : + les portes du simulateur commun (AUS : `tueren` lui-même)
+      const lauf = await auftragAusfuehren(x.befehl.auftrag, { akteur: akteurJetzt(), tueren: mitBueroTueren(mitEmpfaengerTueren(mitKontoTueren(mitVollTueren(tueren)))), speicher: sp, frage: x.text, wahl: kontoHandelnAn() }); gemeldet(x, lauf);   // Z1 josan:voll_handeln_1213 : + les portes du simulateur commun (AUS : `tueren` lui-même)
       fadenSetzen(x.id, { lauf, stand: "lauf" });
       if (x.entwurfId) entwurfNachLauf(sp, x.entwurfId, lauf);   // AUDIT2-1113 A2-outils-04 : la ligne prend l'état réel du lauf (SMART JA5 : le oui solde la ligne « wartet auf Ja »)
       if (gross) setAuftraege(auftraegeLesen(sp));
@@ -546,7 +547,7 @@ export default function AssistentFrage({
     if (laeuft || !x || !x.lauf) return;
     setLaeuft(true);
     try {
-      const zurueck = await rueckgaengigAusfuehren(x.lauf, { tueren: mitKontoTueren(mitVollTueren(tueren)), akteur: akteurJetzt() });   // Z1 josan:voll_handeln_1213
+      const zurueck = await rueckgaengigAusfuehren(x.lauf, { tueren: mitBueroTueren(mitKontoTueren(mitVollTueren(tueren))), akteur: akteurJetzt(), wahl: kontoHandelnAn() });   // Z1 josan:voll_handeln_1213
       fadenSetzen(x.id, { zurueck, stand: "zurueck" });
     } finally { setLaeuft(false); }
   };
@@ -565,7 +566,7 @@ export default function AssistentFrage({
     setLaeuft(true); jaRef.current = true;
     try {
       const nein = await laufNehmen(`${x.entwurfId || x.laufId}:gegen`, a.titel);
-      const r = nein ? { ok: false, refus: nein, bericht: [] } : await auftragAusfuehren(a, { akteur: akteurJetzt(), tueren, speicher: sp, frage: x.text });
+      const r = nein ? { ok: false, refus: nein, bericht: [] } : await auftragAusfuehren(a, { akteur: akteurJetzt(), tueren, speicher: sp, frage: x.text, wahl: kontoHandelnAn() });
       fadenSetzen(x.id, nein && nein.code === "server_stumm" ? { gegenRefus: nein } : { gegen: r });
       if (gross) setAuftraege(auftraegeLesen(sp));
     } finally { setLaeuft(false); jaRef.current = false; }
@@ -669,7 +670,7 @@ export default function AssistentFrage({
       const auftrag = relaisAlsAuftrag(v);
       const eins = josanRelaisAn(); const r = await auftragAusfuehren(auftrag, {   // JOSAN HANDELN 2 : sous la clé, le serveur range la question ET sonne, d un seul geste
         akteur: kontext && kontext.person ? { name: kontext.person.name, rolle: kontext.drole || null } : null,
-        tueren: eins ? { ...(tueren || {}), sende: () => josanRelaisStellen(v.meldung, { ansicht: v.ansicht }) } : tueren, speicher: sp, frage: eintrag.text,
+        tueren: eins ? { ...(tueren || {}), sende: () => josanRelaisStellen(v.meldung, { ansicht: v.ansicht }) } : tueren, speicher: sp, frage: eintrag.text, wahl: kontoHandelnAn(),
       });
       setErgebnis(relaisErgebnis(r)); if (r && r.ok) { fadenSetzen(eintrag.id, { relaisGesendet: true }); relaisStellen(v.meldung); }   // SMART CH4 (12.11) : la question rangée pour la Lage du profil cible (smart.staffelstab_lage ; AUS : aucun appel)   // audit 11.11 : le relais parti se dit, le relais refusé dit son motif ; revue 11.11 : parti, il ne repart pas au 2e clic
       if (gross) setAuftraege(auftraegeLesen(sp));

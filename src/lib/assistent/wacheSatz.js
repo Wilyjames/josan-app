@@ -41,6 +41,23 @@ function stunde(u) {
   return h <= 23 && mi <= 59 ? [h, mi] : [null, null];
 }
 
+const JEDE = /^(?:ein(?:e|er|es|en)?|irgendein\S*|jede[rs]?|alle|jemand|etwas|material|artikel|fahrzeuge?|autos?|nachweise?|scheine?|dokumente?)$/iu;
+/** Les mots qui restent quand la phrase a perdu les siens : la chose nommée, ou `null` (toutes). */
+const rest = (was, weg) => { const l = txt(was.replace(weg, " ").replace(/\b(?:der|die|das|den|dem|des|vom|von|für|aus|in|im|am|zum|bei|unter|seine[nrms]?|ihre[nrms]?|ist|sind|hat|haben|wird|muss|müssen|sich|noch|bald|dann|auf|kw\s*\d{1,2})\b/giu, " ")).split(" ").filter((w) => w && !JEDE.test(w)); return l.join(" ") || null; };
+const KENNZEICHEN = /(?<![\p{L}\d])[A-ZÄÖÜ]{1,3}-[A-Z]{1,2}\s?\d{1,4}[EH]?(?!\d)/u;
+const TAGE = /\b(?:in\s+)?(\d{1,3}|zwei|drei|vier|sechs)\s+(tage?n?|wochen?)\s*(?:vorher|vor|davor)?\b/iu;
+const ZAHL = { zwei: 2, drei: 3, vier: 4, sechs: 6 };
+function tageAus(was) { const m = TAGE.exec(was); if (!m) return null; const z = ZAHL[m[1].toLowerCase()] || Number(m[1]); return Math.min(365, /^woche/iu.test(m[2]) ? z * 7 : z); }
+/** Bestätigung, TÜV, Nachweis, Mindestbestand : ce que le serveur sait observer (20261223304000). */
+function faktAusSatz(was, satz) {
+  const kw = /\bkw\s*(\d{1,2})\b/iu.exec(was); const ohneTage = was.replace(TAGE, " "); const tage = tageAus(was);
+  if (/\btüv\b|\bhauptuntersuchung\b/iu.test(was)) return { art: "tuev", text: satz, suche: (KENNZEICHEN.exec(was) || [])[0] || rest(ohneTage, /\btüv\b|\bhauptuntersuchung\b|\bfällig\b|\babläuft\b|\bläuft\b|\bab\b|\babgelaufen\b|\bfahrzeugs?\b|\bautos?\b/giu), tage: tage ?? 30 };
+  if (/\b(?:bestätigt|bestätigen|geantwortet|bestätigung(?:en)?)\b/iu.test(was)) return { art: "bestaetigung", text: satz, suche: rest(was, /\b(?:bestätigt|bestätigen|geantwortet|bestätigung(?:en)?|da|schichten?|woche|plan)\b/giu), kw: kw ? Number(kw[1]) : null };
+  if (/\b(?:mindestbestand|minimum|knapp|ausgeht|nachbestell\S*)\b/iu.test(was)) return { art: "material", text: satz, suche: rest(was, /\b(?:mindestbestand\S*|minimum|knapp|ausgeht|nachbestell\S*|fällt|sinkt|liegt|kommt|wird|werden)\b/giu) };
+  if (/\b(?:abläuft|ablaufen|läuft\s+ab|abgelaufen)\b/iu.test(was) && !LN.test(was)) return { art: "nachweis", text: satz, suche: rest(ohneTage, /\b(?:abläuft|ablaufen|läuft|ab|abgelaufen)\b/giu), tage: tage ?? 30 };
+  return null;
+}
+
 /**
  *  @returns `null` (une autre phrase), ou `{ art: "zeit", text, am }`, `{ art: "ln", text, baustelle, kw }`, ou `{ art, fehlt }`.
  *  @param o.baustellen les noms du plan (un nom que l'app ne connaît pas ne se surveille pas)
@@ -55,7 +72,8 @@ export function wacheAusSatz(roh, { baustellen = [], jetzt = new Date() } = {}) 
     return fehlt.length ? { art: "zeit", fehlt } : { art: "zeit", text: text[0].toUpperCase() + text.slice(1), am: z.am };
   }
   const s = SAG.exec(satz); if (!s) return null;
-  const was = s[1]; if (!LN.test(was) || !DA.test(was)) return { art: "sonst", fehlt: ["wache_art"] };
+  const was = s[1]; const fakt = faktAusSatz(was, satz); if (fakt) return fakt;
+  if (!LN.test(was) || !DA.test(was)) return { art: "sonst", fehlt: ["wache_art"] };
   const klein = was.toLowerCase();
   const treffer = [...new Set(baustellen.map(txt).filter(Boolean))].filter((b) => klein.includes(b.toLowerCase())).sort((a, b) => b.length - a.length)[0] || null;
   const teil = treffer ? null : txt(was.replace(/\b(?:der|die|das|ein|eine|vom|von|für|aus|in|neue[rs]?)\b/giu, " ").replace(LN, " ").replace(DA, " ").replace(/\b(?:ist|sind|wurde|wird|kw\s*\d{1,2})\b/giu, " "));
