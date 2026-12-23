@@ -38,4 +38,6 @@ App montée, les neuf clés ensemble, éteintes puis allumées, 33 écrans, 360 
 
 Ouvrir la carte, puis ses boutons : essayés dans Dokumente, Abwesenheiten, Durchführung, Zeiterfassung et QM ; chacun mène au bon endroit. Quand on change de page, la carte ne reste pas. Aucune erreur, aucun refus nouveau, rien ne déborde.
 
+« Mein digitaler Zwilling » du Quality Manager (24.12., 00:25) : la carte est tout en bas, fermée ; aucun texte ne bouge, à 360 et 1440.
+
 **Donc** : `personal`, `durchfuehrung`, `zeiterfassung`, `qm` peuvent s'allumer avec ce sha. Les cinq autres prennent encore une place en haut ou au milieu.
