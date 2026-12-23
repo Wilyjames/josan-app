@@ -2,6 +2,8 @@
 // planification : sept factures « manquantes » pour des semaines sans aucun LN. Une seule liste, tous les lecteurs. Données inventées.
 import { afterEach, describe, expect, it } from "vitest";
 import fs from "node:fs";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { useC2Quellen } from "../../hooks/useC2Quellen.js";
 import { createElement } from "react";
 import { renderToString } from "react-dom/server";
 import { rechnungFehltMerken, rechnungFehltFuerTodo, useRechnungFehlt } from "../../modules/ln/rechnungFehltStand.js";
@@ -59,6 +61,11 @@ describe("tous les lecteurs prennent cette liste", () => {
   it("la file (Lage, Zwilling, ville) n'ajoute plus la semaine en cours", () => {
     const s = lies("src/hooks/useC2Quellen.js"); expect(s).not.toMatch(/rechnungFehltVereint/);
     expect(lies("src/modules/planspielFassung/direkt/faelle/nachlauf.js")).not.toMatch(/da\.has\(glatt/);
+  });
+  it("un profil sans droit LN ne retombe pas dans l'ancienne règle (Einsatzleitung et Projektmanager republiaient les fausses factures) ; clé éteinte : la règle d'hier", () => {
+    const week = woche(kasten([tag()]))[0], sag = (drole) => { let w; const S = () => { w = useC2Quellen({ drole, week, data: { weeks: [week], stammdaten: { mitarbeiter: [] } } }); return null; }; renderToString(createElement(QueryClientProvider, { client: new QueryClient() }, createElement(S))); return w; };
+    F._readFromFuerBank({ [KEY]: "an", "entscheidungen:rechnung_fehlt": "an" }); for (const d of ["einsatzleiter", "projektmanager", "fuhrpark", "lohn"]) expect(sag(d).rechnungFehlt, d).toBe(undefined);
+    F._readFromFuerBank({ "entscheidungen:rechnung_fehlt": "an" }); expect(sag("einsatzleiter").rechnungFehlt).toHaveLength(1);
   });
   it("les Vorschläge des Aufgaben-Ecke", () => expect(lies("src/modules/todo/components/TodoEcke.jsx")).toMatch(/rechnungOffen: rechnungFehlt === null \? rechnungOffen : rechnungFehltFuerTodo\(rechnungFehlt\)/));
   it("… la liste publiée par la file, dans la forme des Vorschläge ; non lu = rien", () => {
