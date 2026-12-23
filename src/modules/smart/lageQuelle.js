@@ -3,13 +3,14 @@
 //  Le calcul est celui de Z0 (kern/faelle.js, kern/teile.js), le même que useListe. Pourquoi pas le crochet lui-même : dans la coque,
 //  chaque nouvelle liste redessine toute l'app ; ici elle n'est annoncée que si quelque chose de visible a changé (`merkmal`).
 //  Le calcul est partagé avec les écrans qui prennent useListe (berechnetGeteilt) : jamais deux à la fois.
-//  La liste de l'app sort tout de suite, les cas calculés arrivent après, puis le direct. Un compte, un profil : une source.
+//  La liste de l'app sort tout de suite, puis les cas calculés gardés pour ce compte (lageErste.js, avec leur heure), puis le calcul, puis le direct. Un compte, un profil : une source.
 // ============================================================
 import { KONTO_EREIGNIS } from "./auftragRepository.js";
 import { geraeteSpeicher } from "./speicher.js";
 import { lageListe } from "./lageListe.js";
 import { zustandAbonnieren } from "../zwillingZustand/zustand.js";
-import { berechnetGeteilt } from "../zwillingNeu/kern/faelle.js";
+import { berechnetGeteilt, ALT_MS } from "../zwillingNeu/kern/faelle.js";
+import { LAGE_ERSTE } from "./lageErste.js";
 
 const ausDerApp = (profil) => import("../zwillingNeu/kern/anschluss.js").then((m) => m.berechnetPorten(profil));
 const WARTET = Object.freeze({ FAELLE: null, DRAN: null, gelesen: null, frisch: false, rechnet: true });
@@ -17,19 +18,23 @@ const WARTET = Object.freeze({ FAELLE: null, DRAN: null, gelesen: null, frisch: 
 export const merkmal = (l) => JSON.stringify(l && [l.gelesen, l.zahlen, l.stand, l.hinweis, l.nichtGelesen, l.laedt, l.vertagt.map((e) => e.id), (l.andere || []).map((e) => e.id),
   [...l.eintraege, ...l.danach].map((e) => [e.id, e.was, e.wo, e.wann, e.bis, e.anzahl, e.schwere, e.dringend, e.warumDu, e.ziel && e.ziel.pfad, e.spaeter])]);
 
-export function lageQuelle(profil, { porten = ausDerApp, speicher = geraeteSpeicher, liste = lageListe, takt = 60000 } = {}) {
+export function lageQuelle(profil, { porten = ausDerApp, speicher = geraeteSpeicher, liste = lageListe, erste = LAGE_ERSTE, takt = 60000 } = {}) {
   let S = null, m = null, B = null, b = WARTET, laeuft = false;
   const hoerer = new Set();
   const rechne = () => { try { return liste({ drole: profil, speicher: speicher(), dazu: { ...(b.FAELLE ? { FAELLE: b.FAELLE } : {}), ...(b.DRAN ? { DRAN: b.DRAN } : {}), BERECHNET: { gelesen: b.gelesen, frisch: b.frisch, rechnet: b.rechnet } } }); } catch (e) { console.error("[lage]", e); return S; } };
   const neu = () => { const l = rechne(), x = merkmal(l); if (S && x === m) return; S = l; m = x; for (const f of [...hoerer]) f(); };
   function start() {
-    laeuft = true;
+    laeuft = true; if (S) neu();   // la file a pu arriver entre le premier dessin et l'abonnement
     const weg = zustandAbonnieren(neu), uhr = setInterval(neu, takt), fenster = typeof window === "undefined" ? null : window;
     if (fenster) fenster.addEventListener(KONTO_EREIGNIS, neu);   // les « Später » du compte arrivent après la première image
+    const vorab = Promise.resolve().then(() => erste.direkt(profil)).catch(() => null);
+    vorab.then((d) => { const w = d && d.wert; if (!laeuft || !w || b.gelesen != null || Date.now() - w.gelesen >= ALT_MS) return; b = { ...w, frisch: false, rechnet: b.rechnet }; neu(); });
     Promise.resolve(porten(profil)).then((p) => {
       if (!laeuft) return;
-      B = berechnetGeteilt(p); const nimm = () => { b = B.stand(); neu(); }; B.abonnieren(nimm); nimm();
-    }).catch((e) => { console.warn("[lage] berechnete Fälle:", String((e && e.message) || e).slice(0, 200)); b = { ...WARTET, rechnet: false }; neu(); });
+      const p0 = p.ablage; if (p0) p = { ...p, ablage: { ...p0, holen: async () => { const d = await vorab; return d ? d.wert : p0.holen(); } } };
+      // le calcul n'a encore rien : les cas gardés restent, avec leur heure
+      B = berechnetGeteilt(p); const nimm = () => { const s = B.stand(); b = s.gelesen == null && b.gelesen != null ? { ...b, rechnet: s.rechnet } : s; neu(); }; B.abonnieren(nimm); nimm();
+    }).catch((e) => { console.warn("[lage] berechnete Fälle:", String((e && e.message) || e).slice(0, 200)); b = { ...b, rechnet: false }; neu(); });
     return () => { laeuft = false; weg(); clearInterval(uhr); if (fenster) fenster.removeEventListener(KONTO_EREIGNIS, neu); if (B) B.halt(); B = null; };
   }
   let halt = null;

@@ -141,12 +141,12 @@ function kontoPruefen() {
 //  minute : au retour sur l'app (onglet, téléphone rallumé) si la dernière lecture a plus d'une minute, sinon après
 //  dix minutes. Un passage raté se reprend après une minute, comme hier. Une écriture en conflit relit toujours.
 // ============================================================
-import { kontoEinmal } from "./kontoEinmal.js";
+import { kontoEinmal } from "./kontoEinmal.js"; import { LAGE_ERSTE } from "./lageErste.js";
 import { zwillingEinsAn } from "../planspielFassung/josan/schalter.js";
 import { ZWILLING_EINS_SCHALTER } from "../planspielFassung/josan/schalter.js";
 let KONTO_GUT = false; let GED_GUT = false; let HOERT = false;
 const einsAn = (karte = null) => (karte ? karte[ZWILLING_EINS_SCHALTER] === "an" : zwillingEinsAn());
-const tuer = kontoEinmal({ rpc, konto: kontoId, an: () => einsAn() });
+const tuer = kontoEinmal({ rpc, konto: kontoId, an: () => einsAn(), vorab: (id) => LAGE_ERSTE.konto(id) });
 function abstand(gut, karte) {
   if (!einsAn(karte)) return LADE_ABSTAND_MS;
   zurueckHoeren();
