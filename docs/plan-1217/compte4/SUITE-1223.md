@@ -76,4 +76,4 @@ Chacun lit INFO-STANDARD.md (sept questions par ligne, une cause = une ligne, le
 | Deux personnes modifient la même chose en même temps : plan, Antrag, LN, Fahrzeug | MA-TELEFON (compte 4), 13:08 UTC, fait : inventaire MA-TELEFON lignes 45 à 47, lot 3 |
 | Impressions et PDF : chaque document à l'impression A4, longues listes, pages coupées | S1 (compte 4), 13:12 UTC |
 | Changement d'année : KW 53, 31.12. et 01.01., Schicht de nuit, Urlaub reporté, clôture de décembre | C2-JAHRESWECHSEL (compte 2, 13:17) |
-| La même journée au téléphone (390) : Einsatzleiter, puis QM ; et les gestes pas joués au bureau (envoyer le plan, répondre, clôturer) | A2 (compte 4), ajoutée et prise |
+| La même journée au téléphone (390) : Einsatzleiter, puis QM ; et les gestes pas joués au bureau (envoyer le plan, répondre, clôturer) | A2 (compte 4), fait : 5143e71116b |
