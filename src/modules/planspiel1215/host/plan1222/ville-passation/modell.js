@@ -10,6 +10,7 @@ import { passationAnlegen, rueckkehr } from "../../../../v2/szenario/profile.js"
 import { tagSegment } from "../../../../v2/kern/zeit.js";
 import { berlinTagPlus } from "../../../../../lib/dates.js";
 import { dranLesen } from "../../../lesen/ablaeufe.js";
+import { eilige, fensterVerbinden, traegerVon } from "./traeger.js";
 
 const txt = (v) => (v == null ? "" : String(v)).trim();
 const liste = (v) => (Array.isArray(v) ? v : []);
@@ -55,7 +56,7 @@ export function fensterSammeln({ heute, profil = null, plan = null, konten = nul
     // le début n'est pas servi au relais (non-fuite du serveur) : la journée d'aujourd'hui, dite comme telle
     dazu({ von: heute, bis: zurueck ? berlinTagPlus(zurueck, -1) : null, profil: p, durch: txt(x.durch) || profil, konto: null, fensterId: null, herkunft: "ich", beginnUnbekannt: true });
   }
-  return out.sort((a, b) => (a.von < b.von ? -1 : a.von > b.von ? 1 : a.profil < b.profil ? -1 : 1));
+  return fensterVerbinden(out).sort((a, b) => (a.von < b.von ? -1 : a.von > b.von ? 1 : a.profil < b.profil ? -1 : 1));
 }
 
 /** Les pas terminés d'un profil pendant une fenêtre [beginn, ende) : la tâche porte l'heure et le profil. */
@@ -127,10 +128,10 @@ export function passationenBauen(e = {}) {
       ...liste(entschieden).flatMap((d) => [{ zeit: d.zeit, dossierId: d.id, art: "entscheidung", text: d.text }, { zeit: d.zeit, dossierId: d.id, art: "erledigt", text: d.text }])]);
     const offenIds = new Set(r.offen.map((o) => o.dossierId));
     // le relais lit les notes « Für dich » ; elles ne nomment pas le titulaire : attribuées seulement s'il n'en remplace qu'un
-    const nz = f.herkunft === "ich" ? (e.uebergabe && Array.isArray(e.uebergabe.fuer_mich) && F.filter((x) => x.herkunft === "ich").length === 1 ? e.uebergabe.fuer_mich.filter((n) => n && liste(n.tage).some((t) => t >= heute && (!f.bis || t <= f.bis))) : null) : e.uebergabe && (f.herkunft === "eigene" || Array.isArray(e.uebergabe.leitung)) ? notizListe.filter((n) => txt(n.fenster_id) === f.fensterId) : null;
+    const nz = f.herkunft === "ich" ? (e.uebergabe && Array.isArray(e.uebergabe.fuer_mich) && F.filter((x) => x.herkunft === "ich").length === 1 ? e.uebergabe.fuer_mich.filter((n) => n && liste(n.tage).some((t) => t >= heute && (!f.bis || t <= f.bis))) : null) : e.uebergabe && (f.herkunft === "eigene" || Array.isArray(e.uebergabe.leitung)) ? notizListe.filter((n) => f.ids.includes(txt(n.fenster_id))) : null;
     const gelesen = !nz || !nz.length ? null : nz.some((n) => !gelesenJe.has(txt(n.id))) ? null : nz.every((n) => gelesenJe.get(txt(n.id)));
     const anMich = f.herkunft === "eigene" && e.rueckgabe ? liste(e.rueckgabe.an_mich).length > 0 : f.herkunft === "ich" && e.rueckgabe && liste(e.rueckgabe.zu_schreiben).length ? liste(e.rueckgabe.zu_schreiben).every((x) => x.rueckgabe) : null;
-    const warnungen = [];
+    const warnungen = [], eilig = lohn ? null : eilige(e.ketten, f.profil);
     if (f.durch === null && phase !== "zurueck") warnungen.push("Niemand ist als Vertretung eingestellt: die Dossiers bleiben liegen.");
     if (f.durch && phase !== "zurueck") {
       const auch = F.find((x) => x.profil === f.durch && x.von <= (f.bis || "9999") && (!x.bis || x.bis >= (f.von > heute ? f.von : heute)));
@@ -139,7 +140,7 @@ export function passationenBauen(e = {}) {
     const ueber = liste(offene).filter((d) => d.fristLage === "ueberfaellig").length;
     if (ueber && phase !== "geplant") warnungen.push(ueber === 1 ? "1 Dossier ist über der Frist." : `${ueber} Dossiers sind über der Frist.`);
     const offenAnz = offene ? offene.filter((d) => offenIds.has(d.id)).length : null;
-    return { id: pass.id, von: f.profil, an: f.durch === undefined ? undefined : f.durch, beginn: f.von, ende: f.bis, beginnUnbekannt: !!f.beginnUnbekannt, phase, lohn,
+    return { traeger: traegerVon({ phase, von: f.profil, an: f.durch, beginn: f.beginnUnbekannt ? null : f.von, ende: f.bis }), eilig, id: pass.id, von: f.profil, an: f.durch === undefined ? undefined : f.durch, beginn: f.von, ende: f.bis, beginnUnbekannt: !!f.beginnUnbekannt, phase, lohn,
       stationen: stationen({ phase, notizen: nz ? nz.length : null, gelesen, rueckgabe: anMich, offen: offenAnz, f }),
       dossiers: offene, erledigt, entschieden: entschieden ? r.entscheidungen : null, ausgeschlossen: r.ausgeschlossen.map((x) => x.grund), offen: offenAnz, warnungen };
   });

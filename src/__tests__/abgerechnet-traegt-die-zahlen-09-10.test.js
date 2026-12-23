@@ -35,7 +35,7 @@ describe("Kasten · tout s'affiche sous « Abgerechnet als », sauf le Doppel", 
   it("h/W, repos, note, absence, Scheine, ArbZG et remplacement sont sous Abgerechnet, calculés sur abgerechnet seul", () => {
     const ab = zelle("k2-abgerechnet");
     expect(ab).toMatch(/auslChip\(nmC(,true)?\)/);   // 20.11 · HF Vertrag 1119 : la pastille Kasten passe voll=true ; ce banc garde que la personne est nmC (Abgerechnet), pas la forme de l appel
-    expect(ab).toMatch(/Zert\. abgelaufen/);
+    expect(ab).toMatch(/nachweisMarke\(exp,tuer\(/);   // C2-SPERRE (23.12) : « Nachweis abgelaufen », rouge seulement si une Sperre activée ferme la fonction
     expect(ab).toMatch(/Ersatz vorbereiten/);
     expect(ab).toMatch(/Arbeitszeitgesetz/);
     expect(APP).toMatch(/const nmC=effektiveZelle\(pd\)\.name;/);
@@ -45,7 +45,7 @@ describe("Kasten · tout s'affiche sous « Abgerechnet als », sauf le Doppel", 
     const gm = APP.slice(i, APP.indexOf("</td>", i));
     const c = gm.slice(gm.indexOf("chips={<>"), gm.indexOf("</>}", gm.indexOf("chips={<>")));
     expect(c).toMatch(/Doppel:/);
-    expect(c).not.toMatch(/auslChip|Zert\. abgelaufen|Ersatz vorbereiten|\{a&&/);
+    expect(c).not.toMatch(/auslChip|Zert\. abgelaufen|nachweisMarke|Ersatz vorbereiten|\{a&&/);
     // 22.10, 19 h 05 — REFORMULEE PLUS ETROITE, par la decision §0 bis
     // de la coordination (O1 : la clef de `dayCount` etait rangee
     // `clean(...)` et relue BRUTE — n°321/n°393, la puce se taisait sur un

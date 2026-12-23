@@ -48,7 +48,8 @@ export function buehneNeu({ antrieb, horcher, letzte: ablage = null, ursprung, w
   /** Plusieurs clés sont tombées. Sur un appareil lent, ce sont des réponses arrivées trop tard : on le demande au serveur avant de dire que la liaison est coupée.
    *  Un délai dépassé parce que l'appareil lui-même s'est figé ne compte pas : on attend encore une fois. Une réponse tardive corrige. */
   const serverFragen = () => {
-    if (serverWeg || frage || (antwortAm && Date.now() - antwortAm < FRAGE_MS)) return
+    // aussi quand il est déjà dit coupé : une seule donnée encore tombée ne doit pas garder « unterbrochen » alors qu'il répond de nouveau
+    if (frage || (antwortAm && Date.now() - antwortAm < FRAGE_MS)) return
     if (typeof serverLebt !== 'function') { serverWeg = true; return }
     const f = frage = { t: null }, sagen = (da) => { if (!lebt || frage !== f) return; serverWeg = !da; if (da) antwortAm = Date.now(); puls() }
     const warten = (nochmal) => { const t0 = Date.now(); f.t = planen(() => { f.t = null; if (nochmal && Date.now() - t0 > FRAGE_MS * 1.5) warten(false); else sagen(false) }, FRAGE_MS) }

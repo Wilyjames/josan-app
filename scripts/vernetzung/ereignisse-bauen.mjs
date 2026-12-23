@@ -196,7 +196,10 @@ ${neu.map((z) => upd(z, z.signal, gepostet(z.signal))).join("\n")}
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const { gen, mig, inv, migDe, invDe } = bauen();
+  const { gen, mig: migNeu, inv, migDe, invDe } = bauen();
+  // 120600 est posée : quand seuls les numéros de ligne cités (« repository.js:991, 1415 ») ont bougé dans le code, le texte posé reste tel quel.
+  const ohneZeilen = (t) => t.replace(/(\.(?:jsx?|mjs|sql)):\d+(?:[-–, ]+\d+(?!\d*[.\w]))*/g, "$1:n").replace(/\(l\.\d+\)/g, "(l.n)");
+  const posee = fs.existsSync(path.join(RACINE, MIG)) ? lies(MIG) : null, mig = posee !== null && ohneZeilen(posee) === ohneZeilen(migNeu) ? posee : migNeu;
   const DATEIEN = [[GEN, gen], [MIG, mig], [INV, inv], [MIG_DE, migDe], [INV_DE, invDe]];
   if (process.argv.includes("--check")) {
     const alt = DATEIEN.filter(([f, t]) => !fs.existsSync(path.join(RACINE, f)) || lies(f) !== t).map(([f]) => f);

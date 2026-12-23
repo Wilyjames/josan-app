@@ -65,7 +65,7 @@ export function verlaufForm(eintraege, { wochen = [], mitarbeiter = [], montag }
 }
 
 export const teil = {
-  name: 'verlauf', braucht: ['VERLAUFROH', 'Q', 'ST', 'IQ'], liefert: ['VERLAUF'], tabellen: [], egal: ['VERLAUF.stand'],   // die Einträge kommen durch VERLAUFROH, Plan und Stammdatei durch Q und ST ; nur eine andere Uhrzeit ist kein neuer Verlauf
+  name: 'verlauf', behaelt: true, braucht: ['VERLAUFROH', 'Q', 'ST', 'IQ'], liefert: ['VERLAUF'], tabellen: [], egal: ['VERLAUF.stand'],   // die Einträge kommen durch VERLAUFROH, Plan und Stammdatei durch Q und ST ; nur eine andere Uhrzeit ist kein neuer Verlauf
   async rechne(K) {
     const { aktionWort } = await import('../../../planspiel1215/lesen/fil.js'), { liste, abgeschnitten } = K.VERLAUFROH, berlinZeit = (t) => ({ datum: berlin(t).tag })   // dieselbe Uhr wie fil.js#berlinZeit, einmal je Minute gefragt
     const l = (K.Q.leitstand || {}).weeks

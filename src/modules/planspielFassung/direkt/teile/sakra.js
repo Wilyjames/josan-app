@@ -137,7 +137,7 @@ async function register(schluessel, fn) {
 }
 
 export const teil = {
-  name: 'sakra', braucht: ['Q', 'I', 'IQ'], liefert: ['SAKRA'],
+  name: 'sakra', behaelt: true, braucht: ['Q', 'I', 'IQ'], liefert: ['SAKRA'],
   tabellen: ['uhr', ...magasin(['app:stammdaten', 'state:antraege', 'state:conf', 'state:conf2', 'state:durchfuehrung', 'state:ln', 'state:unterkunft', 'state:unterkunft_probleme', 'state:unterkunft_regeln', 'state:unterkunft_vertraege', 'state:unterkunft_zuordnungen', 'state:wa', 'state:wa_ohne']), 'unterkunft_entscheidungen', 'unterkunft_kandidaten'],
   async rechne(K) {
     const [uk, storage, { ukBedarf }, { REGELN_STANDARD }, { baustellenPersonal }, { STAMMDATEN_SCHLUESSEL }, { kwVon }] = await Promise.all([import('../../../unterkunft/repository.js'), import('../../../../lib/storage.js'), import('../../../unterkunft/ukBedarf.js'), import('../../../unterkunft/logic.js'), import('../../../../lib/einsatzbereich.js'), import('../../../planspiel1215/host/baustellenQuelle.js'), import('../../../gemeinsam/modulNavigation.js')])
