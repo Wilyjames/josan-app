@@ -116,7 +116,7 @@ Erzeugt durch `docs/ablaeufe-1217/katalog-bauen.mjs` aus den sechs Dissektionen 
 - `supabase/migrations/20261217201900_alt_ablaeufe_weg.sql`
 - `supabase/rollback/20261208000700_netz_profil_verteilung_v3_inverse.sql`
 
-### `auslagen` — 23 Datei(en)
+### `auslagen` — 22 Datei(en)
 
 - `src/lib/altWeg1217.gen.json`
 - `src/lib/zwilling/drahtVorschlaege.js`
@@ -131,7 +131,6 @@ Erzeugt durch `docs/ablaeufe-1217/katalog-bauen.mjs` aus den sechs Dissektionen 
 - `src/modules/planspiel1215/host/spielNachtrag1222.gen.json`
 - `src/modules/planspiel1215/lesen/fiche.gen.json`
 - `src/modules/planspiel1215/lesen/innen/zuordnung.gen.json`
-- `src/modules/planspielFassung/direkt/arbeiter/vorrat.gen.js`
 - `src/modules/tagesbericht/netzVorschlaege.js`
 - `src/modules/tagesbericht/profilVerteilungV2.json`
 - `src/modules/zwillingRegler/anker.js`
@@ -519,7 +518,7 @@ Erzeugt durch `docs/ablaeufe-1217/katalog-bauen.mjs` aus den sechs Dissektionen 
 - `supabase/rollback/20261214121100_netz_woerter_schnell_inverse.sql`
 - nicht anfassen (Wort, kein Ablauf): `src/modules/tagesbericht/rejeuReglage.js`, `src/modules/tagesbericht/zwillingLernen.js`
 
-### `ust_bwa` — 48 Datei(en)
+### `ust_bwa` — 47 Datei(en)
 
 - `src/lib/altWeg1217.gen.json`
 - `src/lib/zwilling/drahtVorschlaege.js`
@@ -534,7 +533,6 @@ Erzeugt durch `docs/ablaeufe-1217/katalog-bauen.mjs` aus den sechs Dissektionen 
 - `src/modules/planspiel1215/host/spielNachtrag1222.gen.json`
 - `src/modules/planspiel1215/lesen/fiche.gen.json`
 - `src/modules/planspiel1215/lesen/innen/zuordnung.gen.json`
-- `src/modules/planspielFassung/direkt/arbeiter/vorrat.gen.js`
 - `src/modules/tagesbericht/profilVerteilungV2.json`
 - `src/modules/tagesbericht/profilVerteilungV3.json`
 - `src/modules/tagesbericht/zwillingLernenKomplett.js`

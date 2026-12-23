@@ -43,7 +43,7 @@
 //  Fichier NEUF : logic.js, repository.js et VerwaltungBereich.jsx sont cités
 //  par numéro de ligne ; les appels changent sur leur ligne, sans en ajouter.
 // ============================================================
-import { readFromKarte } from "../../data/backendFlag.js";
+import { readFromKarte } from "../../lib/schalterKarte.js";   // T40 B : lecteur pur, posé par backendFlag (même carte)
 import { urlaubsAnspruchStandard } from "../../lib/vertrag.js";
 import { arbeitstageAnzahl } from "../../lib/arbeitstage.js";
 import { URLAUB_MINIMUM_WOCHEN } from "../../lib/urlaubRegel.js";

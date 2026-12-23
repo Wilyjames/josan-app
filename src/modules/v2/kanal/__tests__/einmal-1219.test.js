@@ -11,12 +11,14 @@ import { resolve } from "node:path";
 // C2-EINMAL-PUR (I56, 19.12.2026) — LE BANC NE CHARGE PLUS LA PAIE. L'original assistenten.js tirait, à l'exécution :
 //   assistenten.js → data/backendFlag.js → lib/lohnEntscheide1111.js (et 36 autres fichiers lohn* par backendFlag,
 //   laden.js → echtzeit.js → data/broadcast.js → lib/storage.js → …, laden.js → ausfall.js → bestaetigung/repository.js → …).
-// Coupe CÔTÉ BANC, sur les trois maillons qui précèdent la paie (jamais un fichier de paie) ; ereignisEinmal et
+// Coupe CÔTÉ BANC, sur les cinq maillons qui précèdent la paie (jamais un fichier de paie) ; ereignisEinmal et
 // laden.js ereignisMelden restent les VRAIS (comparés à la copie). supabase.js (import dynamique de laden.js, jamais
 // atteint ici : rpc toujours fourni) LÈVE s'il est chargé. Garde en fin de fichier : aucun module « lohn » chargé.
 vi.mock("../../../../data/backendFlag.js", () => ({ schalterAn: () => undefined }));   // seul symbole lu par le graphe restant ; clés absentes = AUS
 vi.mock("../../../zwillingZustand/echtzeit.js", () => ({ ZWILLING_THEMA: "zwilling", zwillingEchtzeit: () => () => {} }));   // abonné du crochet, hors ereignisEinmal
 vi.mock("../../../zwillingZustand/ausfall.js", () => ({ ausfallBrueckeLaden: async () => {} }));   // pont du crochet, hors ereignisEinmal
+vi.mock("../../../../lib/roles.js", () => ({ schreibRechteAktuell: () => ({}), darfSchreiben: () => true, ansichtenVon: () => [] }));   // 23.12 : abweichungTitel.js et teilweise.js (→ roles.js → lohnKontoProfile.js), hors ereignisEinmal
+vi.mock("../../../verwaltung/medizinUrteil.js", () => ({ MEDIZIN_RECHT: "dokumente.medizinisch.select", serverTyp: () => null }));   // 23.12 : nachweisName.js (→ medizinUrteil.js → lohnKontoProfile.js), hors ereignisEinmal
 vi.mock("../../../../supabase.js", () => { throw new Error("C2-EINMAL-PUR : supabase.js (et la paie derrière) chargé par le banc"); });
 
 /** Modules chargés par vitest dans ce fichier (registre du moteur ; vide = garde aveugle, donc refusée). */
@@ -109,7 +111,7 @@ describe("C2-MUTATION-BANCS · cas manquants de einmal.js", () => {
 });
 
 // C2-EINMAL-PUR (I56) : garde — pendant ce banc, aucun module dont le chemin contient « lohn » n'est chargé ; et le graphe
-// statique de l'original, coupé aux trois maillons ci-dessus, n'atteint plus la paie (jamais ouverte : `halt`).
+// statique de l'original, coupé aux cinq maillons ci-dessus, n'atteint plus la paie (jamais ouverte : `halt`).
 describe("C2-EINMAL-PUR · le banc ne charge pas la paie", () => {
   it("registre des modules chargés : l'original et la copie sont là, aucun chemin « lohn »", () => {
     const l = geladen();
