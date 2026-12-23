@@ -147,12 +147,12 @@
    ]
   },
   "src/modules/ma-design/mappeSchicht.js": {
-   "lignes": 12,
+   "lignes": 15,
    "tranches": [
     [
      1,
-     12,
-     "Fonction pure mappeSchichtVon(mappe, s0) : retrouve la Schicht de la Mappe correspondant au héros de Heute, d'abord par einsatz.id puis seulement par Baustelle. Aucune écriture, aucun profil, aucun signal ; le repli par Baustelle garde le risque historique (deux Schichten même Baustelle sans id) qu'il voulait corriger, mais seulement pour les Mappen sans id."
+     15,
+     "Fonction pure mappeSchichtVon(mappe, s0) : retrouve la Schicht de la Mappe correspondant au héros de Heute, d'abord par einsatz.id puis seulement par Baustelle. Aucune écriture, aucun profil, aucun signal ; le repli par Baustelle garde le risque historique (deux Schichten même Baustelle sans id) qu'il voulait corriger, mais seulement pour les Mappen sans id. · Nachgelesen 22.12 (Diff seit de45199782): hotfix h93c (4969999fab6, « Material de demain ») : le repli par Baustelle ne vaut plus que le MÊME jour — une fonction pure de plus, andererTag(a, b), compare weekTag puis tag quand les deux côtés les portent, et le second find exige !andererTag(x.einsatz, s0) ; la recherche par einsatz.id, d'abord, reste inchangée ; deux lignes de commentaire datées (la Mappe ne porte que les Schichten d'aujourd'hui, « Mein digitaler Zwilling » demande aussi celle de demain). Aucune écriture, aucun signal, aucun profil. Banc : maHeute/__tests__/material-morgen-1222."
     ]
    ]
   },
