@@ -40,7 +40,7 @@ Valent les ordres du Chef, rien de plus : aucune règle inventée. Les questions
 | Travail | Pris par |
 |---|---|
 | Une journée entière d'un Einsatzleiter dans l'app montée, de 06:00 à 18:00 : tout ce qui bloque, qui ment ou qui demande deux fois | A2 |
-| Une semaine de Lohn, du Nachweis à la clôture (lecture et affichage seulement) : messages, états, impressions | |
+| Une semaine de Lohn, du Nachweis à la clôture (lecture et affichage seulement) : messages, états, impressions |  A5 (13:55) |
 | Une Baustelle entière, de la Projektanfrage à la Rechnung : chaque passage d'un écran à l'autre, rien à taper deux fois | C2-BAUSTELLE-GANZ (compte 2, 13:17) |
 | Un nouveau Mitarbeiter, de l'invitation à sa première Schicht finie, au téléphone | |
 | Lectures lentes et tombées : chaque écran avec le serveur coupé, « nicht gelesen » jamais montré comme 0 | |

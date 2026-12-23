@@ -21,9 +21,9 @@
 | Réglages non lus : un appel à `notify` par cloche (106 en une minute) | banc : 106 cloches = 106 appels, deux onglets = 212 ; app montée 390 : 9 à 32 appels selon le profil | cbada1bce1c, `notifications/spiegelSammler.js` ; réunie avec K5 : 7b0672105e2 | banc : 2 à 4 appels, chaque cloche une fois ; app montée : 2 à 4, avec K5 0 pendant la panne | FAIT |
 | Serveur en 503 avec un code : la cloche était perdue | banc : 50 cloches, 0 arrivée | cbada1bce1c, `warteschlange.js` | banc : gardées, 50 arrivées une fois au retour | FAIT |
 | Fahrgemeinschaft, « Doch nicht mitfahren » : 403 (vu par MA-3) | vient de l'ancien chemin du banc ; la porte de production laisse la personne retirer la cloche qu'elle a envoyée (lecture du code) | rien à corriger | pas rejoué | FAIT |
-| Abwesenheiten : les conflits partent un par un (`glocke_senden`) | app montée : 8 appels pour 8 cloches | | | MANQUE |
+| Abwesenheiten : les conflits partent un par un | app montée : 8 appels pour 8 cloches | b2b07dd4583 | app montée : 1 appel | FAIT |
 | « Foto hinzugefügt » ouvrait la première Baustelle de la semaine | app montée 1440 : autre Baustelle, autre semaine, même écran | f0fe9dc2a4c, `dateien/postfachZiel.js` | app montée 1440 et 390 : Baustelle et semaine nommées | FAIT |
-| Réglages des Mitteilungen, vitesse | pas encore regardés | | | MANQUE |
+| Réglages et vitesse | app montée : 2 000 cloches, 0,2 à 1,1 s pour ouvrir ; réglages au bureau | rien à corriger | push « aktiv » non essayé dans l'app | FAIT |
 
 ## Vu ailleurs, pas à moi
 - 🎤 décentré dans le rond vert du fil Team (CSS-TELEFON).
