@@ -24,7 +24,7 @@ import { maOptionen, maOptionenDazu, MaOptionenKarte, ANTRAG_TAB, MAO_CSS } from
 import { V2_ECRAN_TERRAIN } from "../../terrain/schalter.js";
 import { v2TerrainHeld, V2TerrainMa } from "../../terrain/V2TerrainMa.jsx";
 import { vorParcours, ohneP7Vorhandene, PARCOURS_KOMPLEMENTE } from "../../../../../__tests__/c2-parcours-1222/_komplemente.js"; import { ohneReiterEmoji, reiterKomplementListe, HAND_APP } from "../../../../../__tests__/c2-reiter-emoji-1222/_komplemente.js";   // css:v2_reiter_ohne_emoji_1222 (P6b, choix (a) COORD2 22.12)
-import { LAGE_APP_PLATZ } from "../../../../../__tests__/smart-lage-1223/_platz.js"; import { LAGE_APP, LAGE_APP_LOT2 } from "../../../../../__tests__/smart-lage-1223/_komplemente.js"; import { STEUERUNG_APP } from "../../../../../__tests__/zwilling-steuerung-1223/_komplemente.js";   // Z2 (23.12, AUS) : un commit d'avant n'a pas ses paires
+import { LAGE_APP_WAHR } from "../../../../../__tests__/smart-lage-1223/_wahr.js"; import { LAGE_APP_PLATZ } from "../../../../../__tests__/smart-lage-1223/_platz.js"; import { LAGE_APP, LAGE_APP_LOT2 } from "../../../../../__tests__/smart-lage-1223/_komplemente.js"; import { STEUERUNG_APP } from "../../../../../__tests__/zwilling-steuerung-1223/_komplemente.js";   // Z2 (23.12, AUS) : un commit d'avant n'a pas ses paires
 
 const WURZEL = path.resolve(__dirname, "../../../../../..");
 const lies = (p) => fs.readFileSync(path.join(WURZEL, p), "utf8");
@@ -190,9 +190,9 @@ describe("concept 10.5 · ④ gardes", () => {
     // Zwilling-Steuerung et de S6-PLANEN (23.12, clés éteintes) ne sont exigées que si elle les porte. Exactes, elles aussi.
     const ohneBekannt = (rev) => { const A = "src/legacy/App.jsx", t = ohneP7Vorhandene(A, ohneZwischen(git("show", `${rev}:${A}`))).replace(HAND_ERST, () => HAND_APP.auf);   // P7-LOHN 23.12 : sa liste fermée, à part
       const p = PARCOURS_KOMPLEMENTE[A]; if (!t.includes(p[0][0])) return ohneReiterEmoji(t, A);
-      const platz = LAGE_APP_PLATZ.every(([neu]) => t.includes(neu)) ? LAGE_APP_PLATZ : [];
+      const platz = [LAGE_APP_WAHR, LAGE_APP_PLATZ].flatMap((l) => (l.every(([neu]) => t.includes(neu)) ? l : []));
       const lage = t.includes(LAGE_APP[0][0]) ? LAGE_APP : t.includes(LAGE_APP_LOT2[0][0]) ? LAGE_APP_LOT2 : [];
-      const liste = [...p.filter((x) => !LAGE_APP_PLATZ.some((y) => y[0] === x[0]) && !LAGE_APP.some((y) => y[0] === x[0]) && !STEUERUNG_APP.includes(x) && ![...PLANEN_KOMPLEMENTE_APP, ...TEXTE_APP].some((y) => y[0] === x[0])), ...platz, ...lage,
+      const liste = [...p.filter((x) => ![...LAGE_APP_WAHR, ...LAGE_APP_PLATZ].some((y) => y[0] === x[0]) && !LAGE_APP.some((y) => y[0] === x[0]) && !STEUERUNG_APP.includes(x) && ![...PLANEN_KOMPLEMENTE_APP, ...TEXTE_APP].some((y) => y[0] === x[0])), ...platz, ...lage,
         ...(t.includes(STEUERUNG_APP[0][0]) ? STEUERUNG_APP : []), ...(PLANEN_KOMPLEMENTE_APP.every(([neu]) => t.includes(neu)) ? PLANEN_KOMPLEMENTE_APP : []), ...(TEXTE_APP.every(([neu]) => t.includes(neu)) ? TEXTE_APP : [])];
       return ohneReiterEmoji(vorParcours(A, t, { p7: false, liste }), A); };
     // 22.12 (K8, planspiel:ville_terrain_1222, AUS : DeinStandKette ne lit pas `offen`) : LE complément de MaHeute.jsx, mot pour mot ; un autre mot → l'écart reste.

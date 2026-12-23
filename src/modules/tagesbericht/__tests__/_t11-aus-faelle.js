@@ -4,7 +4,7 @@
 import crypto from "node:crypto";
 import { createElement } from "react";
 import { mitFesterZeit } from "./_feste-zeit.js";
-import { renderToStaticMarkup } from "react-dom/server";
+import { renderToStaticMarkup as roh } from "react-dom/server"; import { vorJahr } from "./_datumMitJahr1223.js"; const renderToStaticMarkup = (e) => vorJahr(roh(e));
 import AblaufVerwaltung from "../components/AblaufVerwaltung.jsx";
 import MeineAblaufSchritte from "../components/MeineAblaufSchritte.jsx";
 import { schalterLeserSetzen } from "../../../lib/schalterKarte.js";

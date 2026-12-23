@@ -32,7 +32,7 @@ import { ablehnGrund, lnAblehnText } from "../stunden/gemeldet.js"; import { lnF
 import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js"; import { maIstLage, MA_IST_GEPRUEFT_LESEN } from "../../zeitbefund/maLohnSicht.js";   // 30.11 : Istzeit Lohn → MA (affichage seul)
 import { avKlasse, mq2StilEinsetzen } from "../stil.js"; import { planChatZiel } from "../../maTeamB1/planChatZiel.js";
 import { Emo } from "../Emo.jsx"; import { tagesStand, absageOffen, anwesenMerken } from "../../maHeute/tagesStand.js"; import { useSonstigeAntraege } from "../../antraege/hooks.js"; import { checkinRef, schichtStartIso } from "../../antraege/logic.js"; import { vorOrtZuFrueh } from "../../maHeute/vorOrtAb.js"; import { offeneAndereWochen } from "./andereWochen.js"; import WartetAufNetz from "../../../components/WartetAufNetz.jsx"; import { StatusHaken, StatusWort } from "../../antraege/components/StatusOffen.jsx";   // MA-1 23.12
-import { useMitHandfahrten } from "../../fahrgemeinschaft/handfahrtenHeute1223.js"; import ZeitFeld from "../../../components/ZeitFeld.jsx"; import { standHalten, standWieder, zielGezeigt, zielMerken } from "../../ma-design/standHerkunft.js"; import { istBisAntwort } from "./istOffen.js"; import { EntzogeneSchichten } from "./EntzogeneSchichten.jsx"; import { wochenKnopfZeigen } from "./wochenKnopf.js"; import { verlasseneZeile, entzugZeile, schichtOrt } from "../../../lib/planung/bestaetigteSchichtSchutz.js";   // AUDIT2-1113 A2-ma-19 ; HF 19.11 planung:bestaetigte_schicht_schutz_1119 ; nuit 1121 ma:wochenplan_knopf_ehrlich_1121
+import FahrerImPlan from "../../fahrgemeinschaft/components/FahrerImPlan1223.jsx"; import { useMitHandfahrten } from "../../fahrgemeinschaft/handfahrtenHeute1223.js"; import ZeitFeld from "../../../components/ZeitFeld.jsx"; import { standHalten, standWieder, zielGezeigt, zielMerken } from "../../ma-design/standHerkunft.js"; import { istBisAntwort } from "./istOffen.js"; import { EntzogeneSchichten } from "./EntzogeneSchichten.jsx"; import { wochenKnopfZeigen } from "./wochenKnopf.js"; import { verlasseneZeile, entzugZeile, schichtOrt } from "../../../lib/planung/bestaetigteSchichtSchutz.js";   // AUDIT2-1113 A2-ma-19 ; HF 19.11 planung:bestaetigte_schicht_schutz_1119 ; nuit 1121 ma:wochenplan_knopf_ehrlich_1121
 
 /** Le motif d'un bouton désactivé en vue empruntée (title) ; vide sinon. */
 const lesenGrund = (nurLesen) => (nurLesen ? tt(MA_ANSICHT_SPERRWORT) : "");
@@ -429,7 +429,7 @@ export function Karte({ e, d, heute, vorbei, sel, k, bst, m, abw, neu, gesperrt,
             {neu && !bst.zeile && <span className="mx-sc-ch">{tt("Diese Schicht kam NACH deiner Bestätigung dazu")}</span>}
             {" "}
             {(fz.du || (fz.mit && fz.mit.length > 0)) && (
-              <span className="mx-car">{AUTO}<span>{fz.du ? <b>{tt("Du fährst")}</b> : <>{tt("Fahrzeug:")}{" "}<b>{fz.mit.map((x) => x.name).join(", ")}</b></>}</span></span>
+              <span className="mx-car">{AUTO}<span>{fz.du ? <b>{tt("Du fährst")}</b> : <FahrerImPlan me={k.me} datum={isoDay(dayDate(week.monday, d))} fahrer={fz.mit.map((x) => x.name)}>{tt("Fahrzeug:")}{" "}<b>{fz.mit.map((x) => x.name).join(", ")}</b></FahrerImPlan>}</span></span>
             )}
             {" "}
             <span className="mx-sc-f">
@@ -516,7 +516,7 @@ function FgSektion({ f, me, name, toast, nurLesen }) {
         {ort ? <><span><Emo z="📍" /> {tt("Treffpunkt")}</span><b>{ort}</b></> : null}
         {f.binFahrer
           ? <><span>{tt("Mitfahrer")}</span><b>{mit.length ? mit.join(", ") : tt("niemand eingetragen")}</b></>
-          : <><span>{tt("Fahrer")}</span><b>{(fg.fahrer && fg.fahrer.name) || "—"}</b></>}
+          : <><span>{tt("Fahrer")}</span><FahrerImPlan me={me} datum={fg.datum} fahrer={fg.fahrer && fg.fahrer.name ? [fg.fahrer.name] : []}><b>{(fg.fahrer && fg.fahrer.name) || "—"}</b></FahrerImPlan></>}
       </div>
       {f.abgesagt ? <div className="mx-fg-s r">↩ {tt("Du hast abgesagt")} — {tt("Die Einsatzleitung organisiert neu.")}</div>
         : !f.binFahrer && f.zugesagt ? <div className="mx-fg-s g">✓ {tt("Bestätigt — gute Fahrt!")}</div> : null}
@@ -600,7 +600,7 @@ function SchichtBlatt({ e, k, bst, m, abw, gesperrt, onClose, onNotfall, istZiel
         ) : null}
         <FgSektion f={fg} me={me} name={name} toast={toast} nurLesen={nurLesen} />
         {!fg && (fz.du || (fz.mit && fz.mit.length > 0)) && (
-          <div className="mx-car big">{AUTO}<span>{fz.du ? <b>{tt("Du fährst")}</b> : <>{tt("Fahrzeug:")}{" "}<b>{fz.mit.map((x) => x.name).join(", ")}</b></>}</span></div>
+          <div className="mx-car big">{AUTO}<span>{fz.du ? <b>{tt("Du fährst")}</b> : <FahrerImPlan me={me} datum={iso} fahrer={fz.mit.map((x) => x.name)}>{tt("Fahrzeug:")}{" "}<b>{fz.mit.map((x) => x.name).join(", ")}</b></FahrerImPlan>}</span></div>
         )}
         {!m.ausfall && (
           <div className="mx-nums">

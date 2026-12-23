@@ -1,10 +1,20 @@
-// PLANSPIEL · PLAN 1222 · profile/PlanLink.jsx — sous la bande Zwilling d'un écran : « Im Planspiel zeigen » ouvre la ville sur le lieu de ce module.
+// PLANSPIEL · PLAN 1222 · profile/PlanLink.jsx — « Im Leitwerk zeigen » ouvre la ville sur le lieu de ce module. Le bouton est TOUT EN BAS de l'écran, sur une ligne :
+// le haut des pages reste comme il est (ordre du Chef, 23.12., 23:05). L'écran est rendu après la bande : le bouton se tient donc derrière lui, et y reste quand l'écran change.
+import { useLayoutEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { tt } from "../../../../../i18n.js";
 import { zuSchirm } from "../../../../suche/ziel.js";
 import { ZpAktion, Zp } from "../../../../zwillingRegler/premium/Teile.jsx";
 import { planZielSetzen } from "./planZiel.js";
 
 export default function PlanLink({ view }) {
-  return <Zp><div className="no-print" data-anker="planspiel.modul-link" style={{ display: "flex", justifyContent: "flex-end", margin: "0 0 .75rem" }}>
-    <ZpAktion art="leise" data-geste="im-planspiel-zeigen" onClick={() => { planZielSetzen(`mod.${view}`); zuSchirm("mein_zwilling", ""); }}>{tt("Im Leitwerk zeigen")}</ZpAktion></div></Zp>;
+  const ref = useRef(null), [platz, setPlatz] = useState(null);
+  useLayoutEffect(() => {
+    const seite = ref.current && ref.current.parentElement; if (!seite) return undefined;
+    const p = seite.ownerDocument.createElement("div"), unten = () => { if (seite.lastElementChild !== p) seite.appendChild(p); };
+    unten(); setPlatz(p); const w = new MutationObserver(unten); w.observe(seite, { childList: true });
+    return () => { w.disconnect(); p.remove(); };
+  }, []);
+  return <><span ref={ref} hidden />{platz ? createPortal(<Zp><div className="no-print" data-anker="planspiel.modul-link" style={{ display: "flex", justifyContent: "center", margin: "1.5rem 0 .75rem" }}>
+    <ZpAktion art="leise" data-geste="im-planspiel-zeigen" onClick={() => { planZielSetzen(`mod.${view}`); zuSchirm("mein_zwilling", ""); }}>{tt("Im Leitwerk zeigen")}</ZpAktion></div></Zp>, platz) : null}</>;
 }

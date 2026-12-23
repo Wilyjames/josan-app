@@ -58,7 +58,7 @@ describe("Ereignisse des Servers", () => {
     auf.liste = "[]"; const n = (tag) => fakt({ id: "kompass:nachweis_laeuft_ab:p6|madokument|d1", quelle: "kompass", regel: "nachweis_laeuft_ab", schwere: "orange", titel: "Nachweis läuft vor einer geplanten Schicht ab", frist: "2030-01-04", daten: { tag, stand: "abgelaufen", person: "Person X", baustelle: "Testdorf", objekte: ["Schein A"] } });
     const sieht = (profil, f) => { zustandSetzen({ fakten: [f], ich: [profil], gelesenAm: "2030-01-09T08:59:00Z" }); return listeAusApp(profil, { jetzt }).eintraege; };
     const [e] = sieht("einsatzleiter", n("2030-01-10")); expect(e).toMatchObject({ was: "Betroffene Schichten bis zur Erneuerung absichern", wo: "Testdorf", geste: "Schicht prüfen", meins: true, warumDu: "Deine Aufgabe als Einsatzleitung." }); expect(e.ziel.view).toBe("plan");
-    expect(sieht("verwaltung", n("2030-01-10"))[0]).toMatchObject({ was: WORTE.nachweis_laeuft_ab.was, geste: "Nachweis öffnen", meins: true });
+    expect(sieht("verwaltung", n("2030-01-10"))[0]).toMatchObject({ geste: "Nachweis öffnen", meins: true, warumDu: "Deine Aufgabe als Verwaltung." });
     expect(sieht("einsatzleiter", n("2030-01-08"))[0]).toMatchObject({ meins: false }); expect(sieht("teamleiter", n("2030-01-10"))[0]).toMatchObject({ meins: false });
   });
   it("eine Panne, die eine Schicht berührt: beim Fuhrpark und bei der Einsatzleitung je EINE Zeile mit dem Fahrzeug, auch wenn der Server sie schon meldet", () => {

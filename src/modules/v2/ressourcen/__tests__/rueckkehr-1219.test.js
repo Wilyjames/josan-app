@@ -77,9 +77,10 @@ describe("concept 16.6 — clé concept:v2_ressource_rueckkehr_1219 AUS = app id
     const SRC = join(HIER, "../../../..");
     const alle = (d) => readdirSync(d, { withFileTypes: true }).flatMap((x) => (x.isDirectory()
       ? (x.name === "__tests__" || x.name === "node_modules" ? [] : alle(join(d, x.name))) : (/\.(js|jsx)$/.test(x.name) ? [join(d, x.name)] : [])));
-    // Le MOTEUR seulement, par son adresse : d'autres fichiers portent le même nom (modules/pwa/rueckkehr.js, zwillingNeu/mein/rueckkehr.js) et ne sont pas lui.
-    const MOTOR = join(HIER, "../rueckkehr.js");
-    const nutzer = alle(SRC).filter((f) => f !== MOTOR && [...readFileSync(f, "utf8").matchAll(/(?:from\s+|import\(\s*)["'](\.[^"']*\/rueckkehr\.js)["']/g)].some((m) => join(dirname(f), m[1]) === MOTOR));
+    // 23.12 (13227919b58) : modules/pwa/rueckkehr.js (revenir au même endroit après une mise à jour) porte le même nom par hasard, ce n'est pas ce moteur
+    // 23.12 : zwillingNeu/mein/rueckkehr.js (revenir à la carte où l'on était) aussi. On lit donc le CHEMIN de l'import, plus seulement le nom : tout import, statique ou dynamique, qui mène au moteur compte.
+    const MOTOR = join(SRC, "modules/v2/ressourcen/rueckkehr.js");
+    const nutzer = alle(SRC).filter((f) => f !== MOTOR && [...readFileSync(f, "utf8").matchAll(/(?:from\s*|import\s*\(?\s*)["'](\.[^"']*rueckkehr(?:\.js)?)["']/g)].some((m) => join(dirname(f), m[1]).replace(/(\.js)?$/, ".js") === MOTOR));
     // TRAIN-PRET-7 (décision C3) : 858a418706 (concept:v2_rueckkehr_ecran_1220, AUS = octet, fiche concept-v2-rueckkehr-ecran-1220.md)
     // monte le moteur dans anschluss/rueckkehrEcht1220.js — seul appelant, registre exact.
     expect(nutzer.map((f) => relative(SRC, f)).sort()).toEqual(["modules/v2/anschluss/rueckkehrEcht1220.js"]);

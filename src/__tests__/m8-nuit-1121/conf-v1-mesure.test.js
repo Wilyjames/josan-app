@@ -45,6 +45,6 @@ describe("n°197 · MESURE — lecteurs de state:conf (v1) face à la réponse g
     expect(app).toContain("confd:bestVon?team.filter(t=>t.nm&&t.farbe===\"gruen\").length");
     const appels = app.split("<WochenboardGrid ").slice(1);
     expect(appels).toHaveLength(1);
-    expect(appels[0].slice(0, 400)).toContain("bestVon={(bi,d,pi)=>best.farbeVonId(");
+    expect(appels[0].slice(0, 400)).toContain("bestVon={(bi,d,pi)=>abgesagt.zelle(bi,d,pi)?\"rot\":best.farbeVonId(");
   });
 });

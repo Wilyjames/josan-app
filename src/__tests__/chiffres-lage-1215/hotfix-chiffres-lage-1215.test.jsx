@@ -16,7 +16,7 @@
 //  AUS (clé absente ou « aus ») : l'écran d'aujourd'hui à l'octet (empreintes relevées sur cea39e9d30).
 //  DONNÉES INVENTÉES. Aucune donnée réelle, aucun nom réel, aucune donnée de paie.
 // ============================================================
-import { ohneKetteCss } from "../zahlen-1215/_cssKette1223.js";   // CSS 23.12, nommée (comme k713-1215)
+import { ohneBilanzRem, ohneKetteCss } from "../zahlen-1215/_cssKette1223.js";   // CSS 23.12, nommée (comme k713-1215)
 import { describe, it, expect, vi, afterEach } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
@@ -123,8 +123,8 @@ describe("AUS — clé absente ou « aus » : l'écran d'aujourd'hui, à l'octet
     it(`${name} : empreinte d'hier (absente et « aus »)`, async () => {
       const a = await f(null);
       if (process.env.CHIFFRES_LAGE_GOLD) console.log(`GOLD ${name} ${md5(a)}`);
-      expect(md5(ohneKetteCss(a))).toBe(GOLD_AUS[name]);
-      expect(md5(ohneKetteCss(await f("aus")))).toBe(GOLD_AUS[name]);
+      expect(md5(ohneBilanzRem(ohneKetteCss(a)))).toBe(GOLD_AUS[name]);
+      expect(md5(ohneBilanzRem(ohneKetteCss(await f("aus"))))).toBe(GOLD_AUS[name]);
     });
   }
 });

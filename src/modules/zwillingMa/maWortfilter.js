@@ -6,7 +6,8 @@
 //   · une source illisible ne s'affiche pas chez lui : son domaine disparaît de la vue, la pastille « N nicht lesbar » et
 //     les mentions partielles (« Bußgeld/Lohnabzug nicht lesbar », « Kaution nicht lesbar »…) aussi ;
 //   · les libellés de ses retenues disent « Abzug » / « einbehalten » / « Büro », jamais « Lohn », « Lohnabzug » ni
-//     « Lohnbuchhaltung ».
+//     « Lohnbuchhaltung » ;
+//   · son domaine « Lohn » (23.12, ordre du Chef) garde ses mots : « Lohnabrechnung » est celui de son Profil.
 // ============================================================
 const ERSATZ = Object.freeze([
   [/wird vom Lohn einbehalten/g, "wird einbehalten"],
@@ -37,6 +38,6 @@ function fadenOhne(f) {
 export function maKetteOhneLohnwort(kette, { an = false, sicht = "ma" } = {}) {
   if (!an || sicht !== "ma" || !kette || !Array.isArray(kette.bereiche)) return kette;
   const bereiche = kette.bereiche.filter((b) => b && b.lesbar)
-    .map((b) => ({ ...b, titel: ohneLohnwort(b.titel), teil: null, faeden: (b.faeden || []).map(fadenOhne) }));
+    .map((b) => (b.bereich === "lohn" ? b : { ...b, titel: ohneLohnwort(b.titel), teil: null, faeden: (b.faeden || []).map(fadenOhne) }));
   return { ...kette, bereiche, zusammenfassung: { ...(kette.zusammenfassung || {}), nichtLesbar: [] } };
 }

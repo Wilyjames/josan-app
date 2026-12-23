@@ -56,6 +56,6 @@ export function zeitLage(zeilen, { jetzt = new Date(), darfFreigeben = true } = 
   const n = fertigeZeit.length;
   const satz = !n ? "Noch keine Schicht in dieser Ansicht ist beendet."
     : !offen ? `Alle ${n} beendeten Personentage in dieser Ansicht sind vollständig erfasst.`
-      : `${n - offen} von ${n} beendeten Personentagen in dieser Ansicht sind vollständig erfasst, bei ${offen} fehlt noch etwas.`;
+      : `${n - offen} von ${n} beendeten Personentagen in dieser Ansicht ${n - offen === 1 ? "ist" : "sind"} vollständig erfasst, bei ${offen} fehlt noch etwas.`;
   return { satz: laufend ? `${satz} ${laufend === 1 ? "1 läuft" : `${laufend} laufen`} heute noch.` : satz, faelle, offen, gesamt: n };
 }
