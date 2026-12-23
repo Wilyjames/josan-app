@@ -10,6 +10,8 @@
 
 **Correctif de K8 (`prets/K8-h95.patch`, version bbc0a27a7ef) : ACCEPTÉ, à poser.** M1, M2, B1 et le vrai trou F1 corrigés, vus à 1440 et 390 (section « Correctif de K8 »).
 
+**h96b EN PRODUCTION (95cbba9b7a7, page `direkt-09208a24.js`) : aucune régression par rapport à h96.** Seul rouge : B3, connu, attendu dans h96c (section « h96b en production »).
+
 **h96 EN PRODUCTION (a1829afc77b, page `direkt-8e566891.js`) : BON pour la ligne 45, aucun départ ouvert à tort. Un texte faux en ligne, B3, gravité faible**, sur base inventée et avec les clés de la production (section « h96 en production »).
 
 **DERNIER CONTRÔLE AVANT LA POSE DE h96 : BON pour la ligne 45**, avec la page `direkt-8e566891.js` (tête commune c4/h96-tete-plus-1223 @ 326f3049fcc, et COORD2 @ a1829afc77b). **Ne pas poser la page de c290031bea7** (`direkt-a73887fe.js`) : elle date d'avant le correctif du lit (section « Dernier contrôle »).
@@ -159,6 +161,26 @@ Base inventée, jamais la vraie. 1440 et 390. Épreuves @ 5ce63867710.
 - **ROUGE, B3 (`seite/bezug.js`, `bettWort` ligne 113 et `fahrtApp` ligne 41)** : si on choisit « Weg A sagt ab, Weg B sagt zu », la page montre pour la **deuxième** personne le trajet et le lit de la **première**. Texte vu : « Fahrzeit: geschätzt aus 160 km, 192 Min. … » et « Bett: nach der Regel der App nötig, vergeben (192 min ≥ 180 min …). Rechenkern: freies Bett im Haus, noch zu belegen. » La phrase se contredit.
   - Gravité faible : le départ reste fermé, et le haut de la page dit juste (« Abfahrt machbar? nein »). Visible seulement si le trajet de la première personne est lu et qu'on choisit cette réponse.
   - Remède proposé : pour `L.b`, ne pas prendre `D.bett` ni `URT.fahrt`, qui jugent le premier chemin ; lire `KA[1]` (`D.kandidaten`), sinon écrire « nicht gelesen ».
+
+### h96b en production (95cbba9b7a7)
+App construite du sha, base inventée, 1440 et 390, épreuves @ b8766995a32. Clés : `CLES-PROD-1223-H96.tsv` plus les clés « ein » (voir plus bas).
+
+| Épreuve | h96b |
+|---|---|
+| `h95-probe` | 48/48 |
+| `test-11`, `abfahrt`, `abfahrt-uebernahme` | 129/129, 16/16, 11/11 |
+| `pruefen.mjs`, parties 1 à 5 | 0 erreur, 0 constat |
+| `offen-live`, app montée | 12/13 à chaque taille (B3), comme h96 |
+| `besuch-live`, app montée | 7/7 à chaque taille |
+| `neue-daten-live`, app montée (clés sans « ein ») | 6/6 à chaque taille |
+
+La page des quatre premières lignes est rebâtie depuis e1377974dc5 : même code que la page servie.
+
+- **Mieux qu'avant, première ouverture (un passage, 1440)** : ville à 7,4 s au lieu de 23,3 ; Bezugsminute à 19,3 s au lieu de 23,3. Deuxième ouverture : 0,8 s au lieu de 2.
+- **Entre les deux**, la ville est là sans la Bezugsminute, et dit « Der Rest wird gelesen ». Essayé à 1440 et 390 : pendant ce temps la page ne propose aucun cas, donc aucun départ ne peut s'ouvrir à tort. Un banc qui lit la visite dès que la ville est là la croit absente : attendre `ZUSATZ.bew`.
+- **Pour COORD2 : `CLES-PROD-1223-H96.tsv` n'est peut-être pas complète.** Elle ne contient aucune clé de valeur « ein » ; la carte de h94 en a 384 (droits, règles SQL). À vérifier : filtre de l'export, ou clés vraiment absentes ? `offen-live` à 1440 donne le même résultat avec et sans elles.
+- `besuch-live` a d'abord donné 5/7 : passé 05:40, le Bauer prend la Schicht du lendemain, avec trois remplaçants, dont un seul a un trajet lu. La page dit alors « zu prüfen », ce qui est juste. L'épreuve se joue maintenant à 04:40.
+- Pas fait : l'adresse réelle, les vraies données, un vrai téléphone.
 
 ## 1. ANCIENNE page (avant 02:50), remplacée par la section 0 · Départ fermé (K8, dbcd78f7dd9 et 4b3ff9ec457) : la fermeture est juste, « Geklärt » ne l'est pas
 
