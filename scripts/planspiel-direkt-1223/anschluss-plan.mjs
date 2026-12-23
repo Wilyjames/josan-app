@@ -91,5 +91,7 @@ console.log("Schichten in zwei Wochen:", S); console.table(T);
 if (!process.env.OHNE_LOT3) console.table(Object.fromEntries(Object.entries(TEXT3).map(([n, x]) => [n, { da: ohneHtml.includes(x) ? "ja" : "nein" }])));
 const zu = [...GEHEIM, ...(process.env.OHNE_LOT3 ? [] : GEHEIM3), "0170 5550000", "beispiel.invalid"].filter((x) => alles.includes(x)); console.log("PRIVAT gefunden (muss leer sein):", zu);
 const gz = (x) => zlib.gzipSync(x).length, bericht = { profil, T, S, privat: zu, gefragt: gruppe.gefragt, gesendet: gruppe.netz, rufe: rufe.length, verschieden: new Set(rufe.map((x) => x[0] + x[1])).size, schreibend: rufe.filter((x) => ["PATCH", "DELETE", "PUT"].includes(x[0])).length, d1: text.length, d1gz: gz(text), ganz: alles.length, ms: Date.now() - t0, dinge: D1.o.length };
+const d2 = K.werte.get("D2") || {}, fw = K.werte.get("FRISTWERK");
+console.log("UEBERBLICK", JSON.stringify({ ablaeufe: ((d2.ab || {}).l || []).length, mitBeginn: ((d2.ab || {}).l || []).filter((q) => q[8]).length, faelle: (d2.f || []).filter((f) => f && f.lage).length, mitPerson: (d2.f || []).filter((f) => f && f.lage && f.lage.person).length, fristen: fw ? fw.length : null, kz: !!d2.kz }));
 console.log(JSON.stringify({ ...bericht, T: undefined })); if (aus) fs.writeFileSync(aus, JSON.stringify({ ...bericht, D1, rufe, DINGE: K.werte.get("DINGE") }, null, 0));
 fs.rmSync(leer, { recursive: true, force: true }); await vite.close(); await bank.zu(); process.exit(0);
