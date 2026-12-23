@@ -1,7 +1,8 @@
 // ============================================================
 //  PLANSPIEL-FASSUNG, DIRECT : LA DERNIÈRE LECTURE, GARDÉE (C2-VITESSE-SERVEUR, 23.12.2026).
 //  `letzteLesung` : ce que la page montre à l'ouverture, avec l'heure de cette lecture. `ablegen` : ranger un passage COMPLET.
-//  Table planspiel_fassung (h95, RLS direction) ; écriture par la seule fonction planspiel_fassung_ablegen (direction).
+//  Table planspiel_fassung ; écriture par la seule fonction planspiel_fassung_ablegen (direction). La place est « fassung.compte.droits » (20261223120000) :
+//  la base ne rend que celle du compte connecté, sous ses droits d'aujourd'hui. Jamais la ligne sans point : c'est la lecture de quelqu'un d'autre.
 //  Un échec ici ne gêne jamais la page : il est rendu, pas lancé. Un passage troué n'est jamais rangé (il cacherait un « nicht gelesen »).
 // ============================================================
 export const ABLAGE_ABSTAND_MS = 5 * 60_000   // un passage direct toutes les quelques secondes ne doit pas réécrire la base à chaque fois
@@ -9,7 +10,7 @@ export const ABLAGE_ABSTAND_MS = 5 * 60_000   // un passage direct toutes les qu
 /** → { teile: { d1: …, … }, gelesen: ms } ; { teile: null, grund } si rien n'est rangé, si c'est refusé ou illisible. */
 export async function letzteLesung(sb, fassung, namen = null) {
   try {
-    let q = sb.from("planspiel_fassung").select("teil,inhalt,hinterlegt_am").eq("fassung", fassung)
+    let q = sb.from("planspiel_fassung").select("teil,inhalt,hinterlegt_am").like("fassung", `${fassung}.%`)
     if (namen) q = q.in("teil", namen)
     const { data, error } = await q
     if (error) return { teile: null, grund: error.code === "42501" ? "für dein Profil nicht sichtbar" : "nicht gelesen" }
