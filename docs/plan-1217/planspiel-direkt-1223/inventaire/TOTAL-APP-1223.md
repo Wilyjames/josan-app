@@ -22,7 +22,7 @@ Les colonnes « trouvés, corrigés, restants » viennent des fiches de chaque f
 | A1-WOCHENPLAN | 33 | 32 | 1 | 8 à l'écran, 1440 ; l'envoi : 2 000 semaines au hasard ; la forme enregistrée d'une semaine : 3 000 au hasard ; ses 41 bancs | BON, @ 2b8212a2f3d ; R15 reste ; **54342a2c430 : à ne pas poser** |
 | CSS-SOCLE, CSS-TELEFON | 6, 25 | 6, 19 | 0, 6 | tour complet : 0 page trop large ; quatre écrans regardés à 390 | pas de régression ; défauts pas rejoués un par un |
 | MA-TELEFON | 15 | 10 | 5 | 2 sans réseau à 390 (n° 2, 10) | BON sur ces points, @ 0a97c4071d3 |
-| A6-LEITUNG | 38 | 35 | 3 | lot 1 : 9 points ; lots 2 à 4 : n° 11, 13, 19 à 26, 34, 35, 1440 ; dix écrans aussi ouverts à 390 | BON, lots 1 à 4, @ f3c2d1379ca |
+| A6-LEITUNG | 38 | 35 | 3 | lot 1 : 9 points ; lots 2 à 4 : n° 11, 13, 15, 16, 17, 19, 20, 22, 23, 24, 26, 34, 35, 1440 ; le reste par ses bancs ; dix écrans aussi ouverts à 390 | BON, lots 1 à 4, @ f3c2d1379ca |
 | A2-TERRAIN | 21 | 17 | 4 | 6 à l'écran (n° 2 à 6, 9), 1440 ; 2, 3, 4 aussi à 390 ; lot 5 par ses bancs | BON, @ 0280e936ee9 |
 | A3-PERSONAL | 27 | 24 | 3 | n° 1, 4, 6, 9 par ses bancs (6 rouges avant, verts après) ; 2, 11, 12, 13, 14, 15 dans le tour | BON, @ 0bd05a4f61e ; un trou reste (R12) |
 | A5-MITTEILUNGEN | 14 | 12 | 2 | message privé et Umfrage, 390 ; huit clics de cloche dans cinq profils, la conversation et le Brett, 1440 ; ses bancs | BON, lots 1 à 7, @ 085bbca8fd0 ; lot 6 par ses bancs ; la cloche privée demande la migration `20261223540000` |
