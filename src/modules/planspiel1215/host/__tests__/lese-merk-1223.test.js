@@ -17,6 +17,11 @@ describe("leseMerk1223", () => {
     await m.w1.bestaetigungen({ ...b, weeks: [] }, ["ln"], "chefin"); expect(be).toHaveBeenCalledTimes(2);
     await m.w1.bestaetigungen(b, ["plan"], "chefin"); await m.w1.bestaetigungen(b, ["ln"], "lnb"); expect(be).toHaveBeenCalledTimes(4);   // un autre droit ne reçoit jamais la réponse d'un autre
   });
+  it("« Plan envoyé ou non » : une fois par plan et par liste de personnes", async () => {
+    const f = zaehler([]), m = leseMerkNeu({ w1: {}, w3: {}, plan: { planVersand: f } }), weeks = [], mitarbeiter = [];
+    await m.plan.planVersand({ weeks, mitarbeiter }); await m.plan.planVersand({ weeks, mitarbeiter, sperren: [] }); expect(f).toHaveBeenCalledTimes(1);
+    await m.plan.planVersand({ weeks, mitarbeiter: [] }); await m.plan.planVersand({ weeks: [], mitarbeiter }); expect(f).toHaveBeenCalledTimes(3);
+  });
   it("un échec et un « nicht gelesen » ne sont pas gardés", async () => {
     let n = 0; const f = vi.fn(async () => { n += 1; if (n === 1) throw new Error("Netz"); return n === 2 ? null : ["da"]; }), m = leseMerkNeu({ w1: {}, w3: { konten: f } });
     await expect(m.w3.konten()).rejects.toThrow("Netz"); expect(await m.w3.konten()).toBe(null); expect(await m.w3.konten()).toEqual(["da"]); expect(await m.w3.konten()).toEqual(["da"]); expect(f).toHaveBeenCalledTimes(3);
