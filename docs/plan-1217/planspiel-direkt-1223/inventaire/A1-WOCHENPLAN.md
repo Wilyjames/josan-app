@@ -54,6 +54,20 @@ Mesures : app montée sur le banc `planspiel-abnahme-1222` (monde inventé, clé
 | 46 | La bande « Wirkung » recouvrait encore cette feuille au bureau (ma correction n° 1 était trop haute), et passait sous le Kasten ouvert au téléphone | Vu au bureau ; lu pour le téléphone | Sous toute fenêtre au bureau, au-dessus du Kasten ouvert au téléphone | Test ; pas rejoué à l'écran | FAIT |
 | 47 | Bestätigungen : une personne dont la Krankmeldung est confirmée reste « 5/5 bestätigt » (A2) | Vu | « 2/2 · 3 abwesend » ; un refus reste un refus | Vu. L'ancien nombre reste jusqu'à 3 s, le temps de l'enregistrement | FAIT |
 | 48 | Anträge : « → Ersatz suchen » n'est pas cliquable et disparaît après la confirmation (A2) | Vu | Une ligne par Schicht à couvrir, elle ouvre le Kasten, aussi après la confirmation | Vu | FAIT |
+| 49 | Zwilling d'un Kasten : « fertig » annonçait l'envoi avant qu'il parte, prévenait selon l'ancien état, mélangeait deux semaines | Vu ; rouge avant | Une personne prévenue par case changée, le message après l'envoi, « nicht erreicht » si échec ; une autre semaine est refusée avec la raison | Vu (3 personnes, autre semaine) ; échec : test | FAIT |
+| 50 | Supprimer une ligne échouait pour l'Einsatzleitung (droit réservé à la direction) | Vu | La ligne se supprime sans l'appel réservé | Vu ; aussi en branche courte pour la production | FAIT |
+| 51 | Supprimer une Baustelle : un refus arrivait après un début d'effacement | Rouge avant | Essai à blanc d'abord : refusé = rien n'est touché | Test ; branche courte aussi | FAIT |
+| 52 | Prognose « 32 von 35 » : calculée avant la lecture des dossiers | Vu | Recalcul quand les dossiers arrivent, « lädt » en attendant | Vu, 3 ouvertures sur 3 | FAIT |
+| 53 | Vitesse | Mesuré, processeur freiné quatre fois | Une carte ne relit plus toutes les confirmations | Voir plus bas | FAIT |
+| 54 | Entscheidungen : « TÜV läuft ab » pour un TÜV fini, AUSWIRKUNG vide, « noch niemand » (R18) | Vu | « ist abgelaufen · seit 6 Tagen », effet et suite, responsable | Vu | FAIT |
+| 55 | « Fristen laufen ab · +1 » dans six modules | Vu par RECETTE | Le fait lui-même : quoi, qui, quand, « und n weitere » | Vu pour une Pflicht ; TÜV : test | FAIT |
+| 56 | « Frist heute: Rechnung fehlt » doublait la carte du chantier | Vu | La pré-alerte s'efface quand sa carte est là | Test | FAIT |
+| 57 | Téléphone du Mitarbeiter : une Schicht retenue se lisait « nicht mehr für dich eingeplant » | Lu | « zurzeit zurückgehalten – du stehst weiter im Plan … » | Test ; pas vu à l'écran | FAIT |
+| 58 | Téléphone, Kasten : l'équipe à 1 768 px, sous les boutons de suppression ; Rechnungs-Nr. coupée | Vu | Nom, jours, heure, équipe d'abord : 567 px ; mêmes boutons, plus bas | Vu | FAIT |
+| 59 | Carte : « 1 fehlt », « ⚠ Hinweis … prüfen », « 2/3 » sans dire quoi ni qui | Vu | « Material fehlt », « ⚠ Nachweis » et la personne, qui n'a pas dit oui | Vu | FAIT |
+| 60 | Bestätigungen : « 9 Schichten halten nicht », dont 5 passées ou commencées | Vu | 4, et les 5 sont dites à part ; un chiffre ouvre sa liste | Vu | FAIT |
+| 61 | Une maladie de quatre jours = quatre cas | Vu | Une ligne, quatre jours dans le dépli, chacun garde son bouton | Vu ; le bouton « Alle » : pas cliqué | FAIT |
+| 62 | Fenêtre d'envoi : la ligne dit 3 personnes, la fenêtre 2, sans dire qui est retenu | Vu | « Zurückgehalten: nom, jours, Nachweis » dans la fenêtre et dans le message final | Test ; pas revu à l'écran | FAIT |
 
 **Pas un défaut : les quatre rangées de boutons par Baustelle au téléphone** (CSS-TELEFON). 296 px avant le premier nom, mais c'est une décision du propriétaire du 08.11. : « aucune fonction cachée, pas de menu ⋯ » (`refonte/dispo.js`, 84c8d9b7a61). Rien changé. Proposition pour le Chef : tout garder visible, mais placer ces boutons SOUS l'équipe.
 
@@ -66,3 +80,29 @@ Questions 1 et 2 : décidées par COORD4, faites (n° 41 et 42).
 **Pour d'autres :** profil Material, 403 sur `planbar_medizinisch` (SRV1-FEHLER) ; Prognose « keine sichere Lücke » alors qu'un poste est sans personne vendredi, et « Zuerst: Rechnung fehlt » pour tous les profils (Zwilling) ; carte « Meine Tauschanträge » au téléphone : ni la Schicht ni le collègue demandé n'y sont écrits, seulement le motif (MA-TELEFON prévenue, `MaSonstigeAntraege.jsx:517-536`).
 
 **Pas regardé :** Zwilling d'un Kasten ; Tausch au-delà de l'envoi de la demande (réponse du collègue, décision du bureau), déjà au programme de MA-TELEFON ; vitesse, pas mesurée.
+
+## INFO-STANDARD : la preuve (§ 6)
+
+Les dix lignes sont celles que j'ai changées, **pas un tirage au hasard** : le tirage de RECETTE (graine 1223) reste à refaire. Réponses présentes sur les sept.
+
+| Ligne | Avant | Après |
+|---|---|---|
+| Carte, manque | « 1 fehlt » : 2 | « Material fehlt » : 3 |
+| Carte, ⚠ | « Hinweis: Zertifikat / Arbeitszeit prüfen » : 1 | personne, Nachweis, effet, geste : 4 |
+| Carte, 2/3 | « bestätigt » : 1 | « 2 von 3 bestätigt — ohne Zusage: … » : 2 |
+| Vor Montag, sans réponse | personne, jour, risque : 3 | plus « beginnt in 13 Std., sonst fehlt die Person im Team » : 4 |
+| Vor Montag, refus | 4 | 5 |
+| Cas d'une absence | 4 lignes, 4 réponses | 1 ligne : quoi, qui, combien, jours, raison, suite, geste : 6 |
+| Relance « noch 13 Std. » | « Einsatzleiter muss es wissen » : 4 | plus la suite : 5 |
+| Entscheidungen, TÜV | faux temps, sans effet : 3 | 7 |
+| Entscheidungen, LN fehlt (fait du serveur) | 2 | quoi, combien, raison, suite, qui, d'où : 6 |
+| Bande « Fristen laufen ab » | 0 | quoi, qui, quand ; la raison sous « Warum? » : 3 à 5 |
+
+Nombre = liste : Vor Montag 4 = 4, personnes à haut risque 3 = 3, refus 2 = 2, cas « 1 · 4 Schichten » = 1 ligne et 4 jours.
+Clics : voir qui est à haut risque, 1 au lieu de chercher dans le tableau ; clore une absence de quatre jours, 1 au lieu de 4 ; ouvrir l'équipe au téléphone, plus de défilement (avant deux écrans et demi). Les gestes DANS un Kasten restent à 3 clics depuis l'arrivée (module, carte, geste) : pas changé.
+Vitesse, processeur freiné quatre fois, deux passages alternés, tête réunie sans puis avec A1 (médianes) : ouvrir un Kasten 1,08 et 1,25 s → 0,81 et 0,79 s ; semaine suivante 1,04 et 1,28 → 0,81 et 0,75 ; retour 1,38 et 1,10 → 0,80 et 0,78. Première ouverture : trop variable pour conclure (1,8 à 3,9 s des deux côtés).
+Images (données inventées), sur la branche de code : `docs/plan-1217/compte4/captures/a1/info-*.jpg`.
+
+**Rejoué à l'écran sur la version réunie :** n° 6, 21 (la fenêtre de suppression ; le message final non), 33, 46 au bureau. L'envoi de n° 37 aussi : la personne retenue reste à servir.
+**Toujours prouvé par test seulement :** n° 4, 15, 25, 26, 28, 29, 36, 40, 46 au téléphone ; en partie 7, 12, 19, 20.
+**Observé, pas corrigé :** quand un plan est parti avant les copies d'envoi, le téléphone montre un changement avant l'envoi (transition ; plus vrai dès le premier envoi) ; le refus de supprimer une ligne avec LN ne vient qu'après avoir tapé LÖSCHEN ; l'ordre de la page (panneaux avant la grille) est un ordre écrit du Chef, pas touché.
