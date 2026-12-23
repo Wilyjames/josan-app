@@ -61,6 +61,8 @@ export function antriebImArbeiter(o, { profil, sitzung, aufSitzung = () => () =>
     async wecken(t) { if (E) return E.wecken(t); if (!bereit) wach.push(t); await start; if (E || !lebt) return; const k = karteNeu(); if (k) schick({ art: 'karte', karte: k }); const l = geliehen(); if (l) schick({ art: 'geliehen', geliehen: l }); schick({ art: 'wecken', tabellen: t ? [...t] : null }) },
     tabellen: () => (E ? E.tabellen() : new Promise((ok, nein) => { tab = { ok, nein }; start.then(() => { if (!E) schick({ art: 'tabellen' }) }) })),
     stand: () => (E ? E.stand() : stand),
+    /** La page fermée, il peut rester (halten.js) : dans son Worker il ne gêne personne ; sur le fil de l'écran, si. */
+    kannWarten: () => lebt && !E && !!W,
     stop() { lebt = false; weg(); if (E) E.stop() },
   }
 }
