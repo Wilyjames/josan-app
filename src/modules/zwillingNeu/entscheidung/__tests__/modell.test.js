@@ -18,6 +18,10 @@ describe("Entscheidungen : le même objet que dans le Planspiel", () => {
     expect(e({ ohneOption: { text: "nicht gelesen", gruende: [] } })).toMatchObject({ titel: "Ein Helfer fehlt", ohneWeg: { text: "Die Wege sind nicht gelesen." } });
     expect(e({ frist: "25.12.2026", ohneOption: { text: "Kein Vorschlag", gruende: ["Kein Fahrzeug frei"] } })).toMatchObject({ titel: "Ein Helfer fehlt am 24.12.2026", ohneWeg: { gruende: ["Kein Fahrzeug frei"] } });
   });
+  it("TÜV : avec un autre véhicule possible, le premier bouton va l'inscrire ; sans, il reste celui de l'app", () => {
+    const W = { titel: "1 Fahrzeug wechselt", gerettet: 8, schritte: [{ objekt: "schicht:3-3", bis: 9e9, text: "Fahrzeug", fahrzeug: "B-JO 456", fahrzeugId: "f2" }] }, f = (optionen) => alle({ FAELLE: { faelle: [{ id: "a", sorte: "TÜV abgelaufen", titel: "x", optionen, gesten: [{ name: "Neues TÜV-Datum eintragen", ziel: "/?ort=y" }] }] } }).offen[0];
+    expect([f([W]).ziele[0].name, f([]).ziele[0].name, f([W]).wege[0].titel]).toEqual(["Anderes Fahrzeug zuordnen", "Neues TÜV-Datum eintragen", "B-JO 456 nehmen"]);
+  });
   it("une Vertretung est dite", () => { const e = alle({ profil: "material", dran: new Map([["tuev-bjo789", { profil: "material", fuer: "fuhrpark" }]]) }).offen.find((x) => x.id === "tuev-bjo789"); expect([e.profilName, e.meine]).toEqual(["Material (vertritt Fuhrpark)", true]); });
   it("un Weg impossible n'est pas offert, sa raison est dite", () => {
     const e = fall(0);

@@ -41,7 +41,7 @@ function useNehmen({ p, profil, gelesen, jetzt, nachJa }) {
   const [wahl, setWahl] = useState(null), [satz, setSatz] = useState(""), getan = useRef(false), wt = wochenTag(montagVon(berlin(gelesen || jetzt).tag));   // les places « schicht:b-t » sont celles de la semaine lue
   const nehmen = (e, w) => {
     if (!(e.meine || LEITUNG.includes(profil))) return null;
-    if (!p.handDa()) return "Die App trägt den Weg hier noch nicht selbst ein, das ist noch nicht eingeschaltet. Such dir einen Weg aus und trag ihn selbst ein.";   // planspiel:fassung_geste_1223 AUS : ce geste écrit vraiment, aucune autre clé ne l'ouvre
+    if (!p.handDa()) return "Die App trägt Wege hier noch nicht selbst ein.";   // planspiel:fassung_geste_1223 AUS : ce geste écrit vraiment, aucune autre clé ne l'ouvre
     const m = nachricht(e, w, { wochenTag: wt, stand: gelesen ? new Date(gelesen).toISOString() : "", ruf: `z${jetzt.toString(36)}${w.nr}` }), r = m ? wahlLesen(m) : null;
     if (!r || !r.ok) return "Diesen Weg kann die App nicht selbst eintragen. Bitte im Wochenplan einteilen.";
     return () => { getan.current = false; setSatz(""); if (p.hier()) setWahl(r.wahl); else if (!p.uebergeben(m)) setSatz(tt("Die Liste ließ sich nicht öffnen. Bitte noch einmal versuchen.")); };
