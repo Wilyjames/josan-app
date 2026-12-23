@@ -318,3 +318,8 @@
 }
 @media(prefers-reduced-motion:reduce){#fenster[open],#fenster::backdrop,#ebenen,#toast,#innen{animation:none!important}}
 .ruhig #toast,.ruhig #ebenen,#rahmen.ruhig~#fenster,#rahmen.ruhig~#fenster::backdrop{animation:none!important}
+/* Innenräume: Namen auf ruhigen Schildern, Licht wo etwas wartet, leere Räume sagen es */
+.sl{cursor:pointer}.sl rect{fill:#0b1a28;fill-opacity:.94;stroke-width:1.1}.sl rect:not([stroke]){stroke:#ffffff24;stroke-width:.8}.sl text{fill:#e6f0f7;font-weight:560}.sl.an rect{fill:#16405a}.sl:hover rect{fill:#143349}.slrest{fill:#9fb6c6;font-weight:500}
+.rs{font-weight:650;font-variant-numeric:tabular-nums}#schnitt .leer small,.leerz small{display:block;margin-top:4px;font-size:12.5px;line-height:18px;color:var(--txt2)}
+.sl path{stroke:#ffffff66;stroke-width:.9;pointer-events:none}
+@media(max-width:740px){#schnitt .leer{width:auto;max-width:270px;padding:10px 14px;font-size:13px;line-height:18px}}
