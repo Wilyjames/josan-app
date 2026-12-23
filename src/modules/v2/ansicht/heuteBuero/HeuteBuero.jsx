@@ -12,7 +12,7 @@ import { tt } from "../../../../i18n.js";
 import { heuteBueroAn } from "./schalter.js";
 import { useAppStand, heuteIso } from "../../anschluss/QuellenBand.jsx";
 import { useLeser } from "../../anschluss/leserHook.js";
-import { v2LageFuerLeser } from "../../anschluss/lageTor.js";
+import { v2LageFuerLeser } from "../../anschluss/lageTor.js"; import { useLaufRuhig } from "../../anschluss/laufRuhig1223.js";   // perf:app_tempo_1223 : le calcul au Worker (AUS : l'état tel quel)
 import { fuerProfil, offeneSchichtenHeute, wartendeAntraege, heuteBueroTeile } from "./zaehlen.js";
 import { useNachZahlen } from "../../../../hooks/useNachZahlen.js"; import { lageDesktopStilDazu } from "../lage/desktop1221.jsx";   // C2-LAGE-DESKTOP (css:v2_lage_desktop_1221, AUS : null)
 
@@ -30,8 +30,8 @@ export function HeuteBueroAnsicht({ schichten = null, antraege = null }) {
 export function HeuteBuero() {
   const stand = useAppStand();
   const leser = useLeser();
-  const heute = heuteIso(); const dran = useNachZahlen();   // perf:app_tempo_1223 : la phrase se compte après les chiffres (AUS : tout de suite)
-  const schichten = useMemo(() => { if (!stand || !dran) return null; try { return offeneSchichtenHeute(v2LageFuerLeser(stand, { heute, leser }), heute); } catch { return null; } }, [stand, leser, heute, dran]);
+  const heute = heuteIso(); const dran = useNachZahlen(); const ruhig = useLaufRuhig(dran ? stand : null, heute);   // perf:app_tempo_1223 : la phrase se compte après les chiffres (AUS : tout de suite)
+  const schichten = useMemo(() => { if (!ruhig || !dran) return null; try { return offeneSchichtenHeute(v2LageFuerLeser(ruhig, { heute, leser }), heute); } catch { return null; } }, [ruhig, leser, heute, dran]);
   const antraege = useMemo(() => { try { return wartendeAntraege(stand, leser); } catch { return null; } }, [stand, leser]);
   return <HeuteBueroAnsicht schichten={schichten} antraege={antraege} />;
 }
