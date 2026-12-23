@@ -32,7 +32,7 @@ describe("EXT-02b · L4 — la confirmation répond tout de suite", () => {
   it("le bouton se met en route et se désactive pendant le geste", () => {
     const k = knopf("lnb-box-akzeptieren");
     expect(k).not.toBe("");
-    expect(k).toMatch(/disabled=\{boxLaeuft === box\.key\}/);
+    expect(k).toMatch(/disabled=\{boxLaeuft === box\.key( \|\| zuerst)?\}/);
     expect(k).toContain("Wird bestätigt");
     expect(k.indexOf("setBoxLaeuft(box.key)")).toBeGreaterThan(-1);
     expect(k.indexOf("setBoxLaeuft(box.key)")).toBeLessThan(k.indexOf("mgmt.boxAkzeptieren(box)"));

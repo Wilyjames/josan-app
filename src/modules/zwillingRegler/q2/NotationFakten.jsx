@@ -2,7 +2,7 @@
 // le barème prévoit pour des faits que l'app a DÉJÀ enregistrés (notationFakten.js), proposés — jamais posés. Le geste
 // « Vorschlagen » crée une proposition (notationRepository.faktVorschlagen) qui rejoint la liste « Notenpunkt
 // vorgeschlagen » et s'y tranche (décision n°20). Classes de l'écran (sec, kf-*) : aucune règle CSS ajoutée.
-import { useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { oderLuecke } from "../../../lib/planUngelesen.js"; import { useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js"; import { schalterAn } from "../../../lib/schalterKarte.js"; const ohneIdAn = () => { try { return schalterAn("fix:namen_ohne_id_1219") === true; } catch { return false; } };   // E1 fix:namen_ohne_id_1219 : un nom manquant → « eine Person » (AUS : l'id, à l'octet)
 import { queryClient } from "../../../data/queryClient.js";
@@ -68,7 +68,7 @@ export default function NotationFakten({ notation, mitarbeiter = [], darf = fals
               </div>
             ))}
           </div>
-        ) : <div className="fns">{tt("Keine erfassten Fakten ohne Vorschlag.")}</div>}
+        ) : <div className="fns">{tt(oderLuecke("Keine erfassten Fakten ohne Vorschlag."))}</div>}
         {!v ? <div className="fns" role="status">{tt("Personalakte nicht gelesen — abgelaufene Nachweise werden nicht gezeigt.")}</div> : null}
         {!f.anfragen ? <div className="fns" role="status">{tt("Kraftstoff-Anfragen nicht gelesen — fehlende Tankbelege werden nicht gezeigt.")}</div> : null}
         <div className="fns">{NICHT_ERFASST.map((qq) => tt(quelleLabel(qq))).join(", ")}: {tt("wird pro Person nicht erfasst — kein Vorschlag.")}</div>

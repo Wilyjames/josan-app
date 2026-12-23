@@ -12,7 +12,7 @@ import { premiumUeberallAn } from "../../premium/schalter.js"; import Vorausblic
 import { abdeckung4Wochen, ablaufGegenPlan, NICHT_GEMESSEN, ZU_WENIG_VERLAUF, lvBisEnde, lvMitSchaetzung, ungewoehnlich, planReihe } from "../vorausblick.js";
 import { schalterAn } from "../../../../data/backendFlag.js";
 import { prognoseIstAn } from "../../q2rest/prognoseIst.js"; import PrognoseIstKarte from "../../q2rest/PrognoseIstKarte.jsx"; import { prognoseBasenAn } from "../../q2rest/prognoseBasen.js"; import PrognoseBasenKarte from "../../q2rest/PrognoseBasen.jsx"; import { datiertAn } from "../../q2rest/prognoseDatiert.js"; import PrognoseDatiertKarte from "../../q2rest/PrognoseDatiertKarte.jsx";   // V2 (20.12) : concept:v2_prognose_ist_1220 (AUS : jamais monté)   // Z1 · N3 point 4 (13.12) : Prognose gegen Ist, clé n3:q2_reste_1213 (AUS : rien lu, rien écrit, rien rendu de plus)
-import { q2An } from "../../q2/schalter.js"; import { vorausblickMelden } from "../../q2/bandPrognose.js"; /* Q2 ligne 83 : le résultat déposé pour la bande Zwilling (AUS : rien) */ import { abwesenheitPrognose, abwesenheitKacheln, ABW_HINWEIS } from "../../q2/abwesenheitPrognose.js"; import { q3An } from "../../q3/schalter.js"; import { mitO2 } from "../../q3/vorausO2Laden.js"; import { kommendeWochen, machbarkeitJeKw, kraftstoffJeKw } from "../../q3/vorausO2.js"; import VorausO2 from "../../q3/VorausO2.jsx";   // Z1 · Q2 (13.12) : prévision des absences, clé zwilling:q2_konzept_1213 (AUS : rien de plus)
+import { q2An } from "../../q2/schalter.js"; import { vorausblickMelden } from "../../q2/bandPrognose.js"; import { dossierDa, nochOffen } from "../../q2/vorausNachholen1223.js"; /* Q2 ligne 83 : le résultat déposé pour la bande Zwilling (AUS : rien) */ import { abwesenheitPrognose, abwesenheitKacheln, ABW_HINWEIS } from "../../q2/abwesenheitPrognose.js"; import { q3An } from "../../q3/schalter.js"; import { mitO2 } from "../../q3/vorausO2Laden.js"; import { kommendeWochen, machbarkeitJeKw, kraftstoffJeKw } from "../../q3/vorausO2.js"; import VorausO2 from "../../q3/VorausO2.jsx";   // Z1 · Q2 (13.12) : prévision des absences, clé zwilling:q2_konzept_1213 (AUS : rien de plus)
 
 /** Z1 fix 4 : l'enveloppe LV et l'inhabituel (clé zwilling:alle_sinne_1213 ; AUS : ni lecture ni rendu de plus). */
 export const SINNE_SCHALTER = "zwilling:alle_sinne_1213";
@@ -72,7 +72,7 @@ export function vorausblickRechnen(q, f) {   // Q3 · O2 : `f` gardé entier (f.
     abl = vorschau({ weeks: q && Array.isArray(q.weeks) ? q.weeks : null, sd: (q && q.sd) || null, maDokumente: vw.maDokumente,
       dokumentTypen: vw.dokumentTypen, maFunktionen: vw.maFunktionen, qualis: q && Array.isArray(q.qualis) ? q.qualis : null, jetzt });
   } catch { abl = null; }
-  const raus = { abdeckung: abdeckung4Wochen(bedarf), ablauf: ablaufGegenPlan(abl) }; const { grund } = raus.abdeckung;   // R8 (23.12.2026) : la Machbarkeit juge les mêmes Nachweise — sans eux, elle se tait aussi
+  const raus = { abdeckung: vw.laedt === true ? { stand: NICHT_GEMESSEN, grund: "laedt", wochen: [] } : abdeckung4Wochen(bedarf), ablauf: ablaufGegenPlan(abl) }; const { grund } = raus.abdeckung;   // R8 (23.12.2026) : la Machbarkeit juge les mêmes Nachweise — sans eux, elle se tait aussi
   // Z1 fix 4 : seulement quand la fabrique les donne (clé AN) — AUS, le résultat d'hier, à la clé près.
   if (typeof lvTracker === "function") {
     let tr = null;
@@ -114,11 +114,11 @@ export default function Vorausblick({ quellen = null, start = null, fabriken = f
   const hatQuelle = !!quellen;
   useEffect(() => {
     if (!an || !hatQuelle || start) return undefined;
-    let lebt = true;
+    let lebt = true, spaeter = 0; const nochmal = (ms) => { clearTimeout(spaeter); if (lebt) spaeter = setTimeout(() => (dossierDa(((quelleRef.current && quelleRef.current()) || {}).vw) ? rechne() : nochmal(1500)), ms); };   // 23.12 : le dossier pas encore lu → on refait dès qu'il est là, sans attendre 5 minutes
     const rechne = async () => {
       try {
         const f = await fabriken(); const q0 = quelleRef.current; if (!q0) return; let qv = null; const q = () => (qv = q0());   // Z1 fusion : `qv` garde la lecture pour N3
-        const r = await medizinVorab(() => vorausblickRechnen(q(), f)); { if (lebt) setD(r); if (q2An()) vorausblickMelden(r); }   // Q2 ligne 83 (t2) : le résultat déposé pour la bande
+        const r = await medizinVorab(() => vorausblickRechnen(q(), f)); { if (lebt) setD(r); if (q2An()) vorausblickMelden(r); if (nochOffen(r)) nochmal(dossierDa((qv || {}).vw) ? 30000 : 1500); }   // Q2 ligne 83 (t2) : le résultat déposé pour la bande
         if (piAn) {   // N3 point 4 : la photographie du jour (au mieux) puis la comparaison — un échec ne touche jamais le Vorausblick
           try { const { prognoseIstNachziehen } = await import("../../q2rest/prognoseIstLaden.js"); const v = await prognoseIstNachziehen({ q: qv, f, d: r, ...(prognoseIstPorte || {}) }); if (lebt) setVg(v || { fehler: true }); }
           catch { if (lebt) setVg({ fehler: true }); }
@@ -128,7 +128,7 @@ export default function Vorausblick({ quellen = null, start = null, fabriken = f
     };
     const t = setTimeout(rechne, 0);
     const iv = setInterval(rechne, NEU_MS);
-    return () => { lebt = false; clearTimeout(t); clearInterval(iv); };
+    return () => { lebt = false; clearTimeout(t); clearTimeout(spaeter); clearInterval(iv); };
   }, [an, hatQuelle, start, fabriken, piAn, prognoseIstPorte]);
   if (!an || (!quellen && !start)) return null;
   const mitIst = (karte) => (piAn ? <>{karte}<PrognoseIstKarte v={vg} />{prognoseBasenAn() ? <PrognoseBasenKarte v={vg} /> : null}</> : karte);   // N3 point 4 : AUS → la carte d'hier, seule

@@ -148,7 +148,7 @@ describe("berichte : der Tagesbericht ist mit dem vorbelegt, was wirklich getan 
   it("le geste pose le texte dans le champ (à la suite de ce qui est écrit), une seule fois ; Wochenbericht et jour hors semaine → calme", () => {
     const pos = vi.fn();
     const b = tagesberichtBefund({ week: WOCHE_LAUFEND, lnState: LN_STATE, datum: "2026-12-10", text: "Meine Notiz", uebernehmen: pos });
-    expect(b.zahlen.map((z) => [z.n, z.ton])).toEqual([[2, "info"], ["–", "info"], [1, "orange"]]);
+    expect(b.zahlen.map((z) => [z.n, z.ton])).toEqual([[2, "info"], ["–", "info"], [0, "ok"]]);   // S5 23.12 : f3 est reçu, pas encore relu : il ne « fehlt » pas (ln/lnZahlen1223.js)
     b.aktion.los();
     expect(pos).toHaveBeenCalledWith(expect.stringMatching(/^Meine Notiz\n\nAus dem Tag \(Do 10\.12\.\):/));
     const neu = pos.mock.calls[0][0];

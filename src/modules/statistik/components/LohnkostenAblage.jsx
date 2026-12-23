@@ -15,7 +15,7 @@
 //  (oder nur liest), sieht den Knopf NICHT — er fehlt, er ist nie disabled.
 //  Der Dépôt geht erst auf den Geste los (`ablegen`), nie beim Öffnen.
 // ============================================================
-import { useState } from "react";
+import { oderLuecke } from "../../../lib/planUngelesen.js"; import { useState } from "react";
 import { tt } from "../../../i18n.js";
 import { darfSchreiben } from "../../../lib/roles.js";
 import { useStatistik } from "../hooks.js";
@@ -71,7 +71,7 @@ export default function LohnkostenAblage({ data, fin, fuelwk, rechnreg, ist, bef
   const leer = !rentab.res || !(rentab.res.zeilen || []).length || rentab.lohnDatenFehlen;
   // Ein gesperrter Knopf sagt, WARUM (Charte premium : désactivé avec motif).
   const motiv = rentab.lohnDatenFehlen ? tt("Ohne Lohnsätze kein Aggregat — nichts abzulegen.")
-    : leer ? tt("Keine Einsätze in dieser Periode — nichts abzulegen.")
+    : leer ? tt(oderLuecke("Keine Einsätze in dieser Periode — nichts abzulegen."))
     : (ablegen && !satz) ? tt("Wird abgelegt …") : null;
   return (
     <section className="lka no-print" data-anker="lohn.lohnkosten-ablage" aria-label={tt("Lohnkosten für die Statistik")}>

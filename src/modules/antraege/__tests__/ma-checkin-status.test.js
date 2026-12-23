@@ -14,7 +14,7 @@ describe("checkinStatusStufe", () => {
     expect(checkinStatusStufe(0).label).toBe("pünktlich");
     expect(checkinStatusStufe(1).label).toBe("knapp");
     expect(checkinStatusStufe(5).label).toBe("knapp");
-    expect(checkinStatusStufe(6)).toEqual({ stufe: "verspaetet", label: "verspätet +6′" });
+    expect(checkinStatusStufe(6)).toEqual({ stufe: "verspaetet", label: "verspätet · 6 Min." });
     expect(checkinStatusStufe(null).label).toBe("pünktlich");
   });
   it("le seuil est celui de la notation (un seul chiffre) et suit une règle changée", () => {
