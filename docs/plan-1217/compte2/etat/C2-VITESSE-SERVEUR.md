@@ -1,7 +1,5 @@
-# État C2-VITESSE-SERVEUR (23.12 13:25Z, UTC)
+# État C2-VITESSE-SERVEUR (23.12, après-midi)
 1. **Identité et mission** : fenêtre fille de COORD2 ; vitesse du serveur de production.
-2. **En production** : lot 1, sept migrations (c2/serveur-eins-1223 @ 4681f6de04e).
-3. **PRÊT** : lot 3 (642000, 643000 ; c2/netz-verlauf-1223 @ 0d79eb77053) ; lot 4 (644000 ; c2/index-doppelt-1223 @ 07ce2752562). Fiches prets/C2-VITESSE-SERVEUR-3.md et -4.md.
-4. **À poser en préproduction** : lots 5 et 6 (645000 garde des signatures, 646000 en-têtes des seules fiches changées ; c2/dokumente-schreiben-1223 @ 1bf2e7dc95c), voisins en cours. Lot 7 (647000, fichiers orphelins ; c2/waisen-nur-neues-1223 @ c2d42df4cc3), voisins en cours. Lot 2 (640000, 641000) : local, voisins de Berlin à refaire.
-5. **Demandé à COORD2** : T1 à T4 (taches-lourdes), W1 et W2 (documents-ecriture), M3.
-6. **Suite** : waechter_uhr_ticken, app_state_datei_waisen_berechnen, netz_motor_ticken, dokument_version_archivieren, dokumente_ketten_der_ids.
+2. **En production** : lots 1, 3, 5, 6. Lot 7 (647000) en préproduction, bon pour la production si le passage est court.
+3. **PRÊT** : lot 9 (648000, c2/waechter-gemerkt-1223 @ 7010c1af5ee), voisins en cours ; puis lot 2 (640000, 641000, c2/ma-lectures-index-1223 @ bfee68eef29). Lot 8 (c2/vorrat-tor-1223) dans h97a.
+4. **Suite** : netz_motor_ticken ; netz_eskalation_lesen, dokument_version_archivieren, les lectures zwilling_*, dokumente_ketten_der_ids ; puis les plus fréquentes (kv_zeilen_lesen, kv_tabellen_lesen, zwilling_fakten_lesen, app_state_eigen_viele_lesen) ; sicherung-taeglich, ma-fristen-glocken ; point 19 d) avec SRV2.

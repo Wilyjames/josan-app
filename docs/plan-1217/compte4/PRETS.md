@@ -120,3 +120,7 @@ Clés `start_wiederholt_1223` et `fix:plan_funkloch_1223`, à allumer ENSEMBLE, 
 Le renouvellement de session suspendu est coupé et renvoyé, un seul à la fois, tous onglets compris. Avant la production : l'essayer en staging, deux onglets et un jeton expiré (la vraie rotation des jetons n'a pas été essayée). Fiche : docs/schalter/fix-sitzung-haengt-1223.md. Les deux branches se réunissent sans conflit.
 Pour COORD2, rouge de h96e nue, pas à moi : `praefixliste-faellt-nicht-hinter-dem-code-zurueck` (`josan-planspiel-stopp-an`, stopp/StoppEmpfang.jsx, pas inscrite aux préfixes).
 - **K11 · coupure de réseau dans le Planspiel** : `c4/fix-sitzung-haengt-1223` @ e5170221931 + patch `planspiel-direkt-1223/prets/K11-ausfall-host.patch` ; détail dans `prets/K11.md`. PRÊT POUR LE STAGING.
+
+## C4-LOTS-VILLE · PRÊT POUR LE STAGING · c4/lots-ville-1223 @ 37dfadb1ed6, sur h97a (869b425a197)
+Les lots de la ville : six pièces nouvelles dans quatre maisons. Deux patchs pour COORD2 et une clé à allumer (`planspiel:ville_prognose_1222`). Une migration écrite, pas posée. Fiche : planspiel-direkt-1223/prets/LOTS-VILLE.md.
+- **K11 · INFO-STANDARD Projekte et Projektierung, plus G 16** : `c4/info-projekte-1223` @ a474adbd96f, trois clés AUS, une migration (20261222181100) à poser avant `fix:nachtrag_quelle_1223` ; détail et preuve dans `planspiel-direkt-1223/prets/K11.md`. PRÊT POUR LE STAGING.

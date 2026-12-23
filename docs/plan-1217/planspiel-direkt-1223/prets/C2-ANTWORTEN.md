@@ -1,5 +1,36 @@
 # C2-ANTWORTEN : ce qui est prêt
 
+## Les trois portes selon le droit (ordre du Chef, 14:53 ; `RECHTE-PLANSPIEL-1223.md`)
+
+- **App** : `c2/antworten-1223` @ `4dab54d657f` (tête actuelle `1b51af0d0f6`), fusionnée avec `reprise/c2-h97-tete-1223`. Aucune clé, aucune migration : la porte ne fait que fermer, sur ordre du Chef. Elle remplace la table provisoire `HANDELN` de C2-PROFILE13.
+- **Une seule source** : `src/modules/planspielFassung/rechte/planspielRechte.js`, sur `role_permissions` (temps réel). Tant que le serveur ne connaît pas les quatre droits, la table du Chef s'applique.
+- **Page** : l'état « Nur ansehen » est à C2-PREMIUM-MODI (`nur-lesen.js`, `rechte-planspiel.js`, `buehne-direkt.js`) ; `antwort-app.js` dit « Nur ansehen. Freigeben kann der Administrator. »
+
+**Ce que l'app donne à la page** : `ZUSATZ.planspielRechte` dès les premières données, puis `{ von: 'josan-app', art: 'rechte', planspiel }` quand la page est prête et à chaque changement.
+
+| Porte | Droit | Relu |
+|---|---|---|
+| Übernehmen ; Ja, Nein, Einspruch ; leur « Rückgängig » | simulieren | au serveur, juste avant d'écrire |
+| Einstellen | einstellen | idem |
+| Soll, Abläufe, Stufen, autonomie, seuils, conduite du réseau | tief, et Administrator seulement | idem |
+
+**Ce que le Chef voit** : il retire un droit, la feuille ouverte chez la personne se ferme avec une phrase, rien n'est écrit, rien ne se recharge. Il le donne, les boutons viennent.
+
+**Décidé**
+- « Einfach » : délais, remplaçants, responsables, répartition. Tout le reste est « tief », une sorte inconnue aussi. **Le classement de C2-ROLLEN16 remplacera cette liste** (`istTief`). La Geschäftsführung ne règle donc plus le Soll depuis la ville.
+- Le droit ne se relit pas (pas de réponse en 5 s) : rien n'est écrit, la phrase propose de recommencer.
+- Le vrai Stopp reste à la Geschäftsführung et à l'Administrator, comme avant.
+
+**Épreuves** : `rechte-1223.test.js` ; `scripts/planspiel-direkt-1223/rechte-live.mjs` (app entière, base inventée). Avant (`7a1e30f5c43`) : 7 rouges, puis arrêt. Après : 63 sur 63 (1440, 390, 360, et la Verwaltung qui lit seulement), avec contre-épreuve : les mêmes gestes écrivent quand le droit est là. Page : `pruefen-antwort` 60/60, `pruefen-direkt` 234/234.
+
+**Refus par le serveur, prouvé** (app `04acc45965a`, fusionnée avec `c2/rollen16-1223` c75c7acdec5, clé `planspiel:rechte_1223` allumée au banc) : la session de la Geschäftsführung, puis celle de la Verwaltung, appelle le serveur en contournant l'app ; Soll, Ablauf-Stufe, Stufe du Zwilling et Frist reçoivent 42501, rien ne change. Le classement « tief / einfach » de C2-ROLLEN16 est le même que le mien.
+
+**Reste ouvert** : le serveur ne juge pas « simulieren » pour Ja, Nein et Einspruch (`zwilling_auftrag_*`) ni pour les étapes d'« Übernehmen » : l'app refuse, le serveur applique les droits propres du geste. Sans la clé `planspiel:rechte_1223`, le serveur juge comme hier.
+
+**À faire ailleurs** : dans la page, `einst-app.js` ne montre le bouton « In der App übernehmen » des réglages qu'à `gf` et `ad` ; l'Einsatzleitung l'attend (C2-PREMIUM-MODI).
+
+**Rouges déjà présents sur `h97-tete` sans moi** : `worker-profil.test.js` (7), `ereignis-v7.test.js`, `luecken-v8.test.js` (fichiers générés à refaire).
+
 ## G6 (L3b) · Répondre Ja, Nein ou Einspruch aux propositions du Zwilling, depuis la ville
 
 - **App** : branche `c2/antworten-1223`, tête `7a1e30f5c43` (G6, G2 et G11), posée sur `reprise/c2-h96h-1223` et fusionnée avec `c2/blockaden-1223` (765370e522e). Clé `planspiel:fassung_antwort_1223`, AUS ; sa fiche propose « an ».
@@ -44,6 +75,8 @@
 | `scripts/planspiel-direkt-1223/schicht-uhrzeit-live.mjs` (app entière, base inventée, 1440) | pas joué sur l'ancienne page | vert, Wochenplan et Einsatzleitung |
 
 ## G11 · Les nombres de la tête : la donnée (l'affichage est à C2-UEBERBLICK)
+
+**Corrigé le 23.12. (défaut trouvé par C2-PROFILE13), app `e1fcbfc6184`** : cinq profils lisaient un écart plus petit que la direction, sans que rien ne le dise. Maintenant : « mindestens 22,5 Std. », et le nom de ce qui n'est pas lu (`kz.luecke.ng`, que la page savait déjà montrer). `kopfzahlen-live.mjs` compare les profils entre eux : rouge avant, vert après pour sept profils. « Größte Ursache » ne porte pas encore cette réserve. Tant que l'étape 2 (tout lire) n'est pas posée, le nombre reste plus petit pour eux.
 
 Dans D2, champ `kz` : écart net, blocage principal, urgences uniques, prévu contre réel. Un seul calcul (`src/modules/planspielFassung/direkt/kopf/rechnen.js`), chaque nombre porte sa liste. Pas de clé : rien ne change à l'écran tant que la page ne le montre pas.
 

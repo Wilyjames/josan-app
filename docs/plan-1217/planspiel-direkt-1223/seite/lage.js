@@ -59,5 +59,7 @@ const LAGE = (() => {
   const oeffnen = f => (griff(f) ? GESTEN.hin([ort(f), KLAR.fkt(f.f.lage.geste)]) : undefined);
   /* Kostet der Fall keine Schicht, steht der Schritt der App vorn und der Ersatz als leise Zeile darunter */
   const vorn = f => (f.f.lage && f.f.lage.tun && KLAR.gruppe(f) > 0 ? von(f).tun : '');
-  return { von, block, tun, fuss, saetze, griff, oeffnen, vorn };
+  /* Der Rechner der Seite rechnet nur bis Sonntag dieser Woche (rechner.js, BIS). Liegt die nächste Schicht dahinter, hat er nichts geprüft */
+  const spaeter = f => { const h = ZUSATZ.kern.heute, [y, m, d] = h.split('-').map(Number), so = KERN.plusTage(h, (7 - new Date(Date.UTC(y, m - 1, d)).getUTCDay()) % 7), s = KLAR.offen(f)[0], t = s ? s.tag : String((f.f.lage || {}).bisUm || '').slice(0, 10); return !!t && t > so; };
+  return { von, block, tun, fuss, saetze, griff, oeffnen, vorn, spaeter };
 })();

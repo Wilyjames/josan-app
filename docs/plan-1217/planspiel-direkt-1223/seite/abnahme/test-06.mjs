@@ -149,7 +149,7 @@ const gut = await probe('test-06', process.argv[2], async (T) => {
 
   /* ---------- C2 · dieselbe Tour mit Variante 2 (mit machbarer Fahrt): Die Annahme wird in der laufenden Tour gesetzt ---------- */
   await tempo(1); await T.tu('tourBezug', 400); await T.klick('#tafelR [data-do="bezugVar:2"]', 400);
-  const c0 = await T.js(() => ({ L: { N: BEZUG.lauf().N, tA: BEZUG.lauf().tA }, aA: ZUSATZ.bew.zeit.antwortA, v: BEZUG.variante(), a: BEZUG.lauf().ausgang, tour: !!S.tour && S.tour.art === 'bezug', n: S.tour ? S.tour.l.length : 0, d: S.tour ? S.tour.dauer : 0, prot: PROT.l.filter(e => /^Bezugsminute · Variante 2 gesetzt/.test(e.titel)).length }));
+  const c0 = await T.js(() => ({ L: { N: BEZUG.lauf().N, tA: BEZUG.lauf().tA }, aA: ZUSATZ.bew.zeit.antwortA, v: BEZUG.variante(), a: BEZUG.lauf().ausgang, tour: !!S.tour && S.tour.art === 'bezug', n: S.tour ? S.tour.l.length : 0, d: S.tour ? S.tour.dauer : 0, prot: PROT.l.filter(e => /^Probetag · Variante 2 gesetzt/.test(e.titel)).length }));
   /* ob die kürzeste gemeldete Strecke rechtzeitig ankommt, entscheiden die Daten */
   const zuMin = u => +u.slice(0, 2) * 60 + +u.slice(3, 5), SOLL2 = zuMin(c0.aA) + c0.L.N <= B.von ? 'gelungen' : 'verspaetet', tA = c0.L.tA;
   T.pruefe('Variante 2 in der laufenden Tour gesetzt: Die Tour läuft weiter (sechs Halte, 88 s), die Annahme steht im Protokoll', c0.v === 2 && c0.a === SOLL2 && c0.tour && c0.n === 6 && Math.abs(c0.d - 88.02) < .01 && c0.prot === 1, `Variante ${c0.v}, Ausgang „${c0.a}“, ${c0.n} Halte, ${c0.d.toFixed(2)} s, ${c0.prot} Zeile im Protokoll`);

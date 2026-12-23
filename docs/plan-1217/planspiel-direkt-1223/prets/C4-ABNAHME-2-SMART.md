@@ -1,3 +1,72 @@
+# C4-ABNAHME-2 · les nombres qui changent (Z0, socle 17), tête 025ef9ef281
+
+**VERDICT : beaucoup mieux, pas encore BON.** Joué sur 47983da278f (branche de Z0), puis sur la tête réunie `c4/zwilling-smart-tete-1223` @ **025ef9ef281**. Outils : `c4/smart-josan-abnahme-1223` @ d0083966ce1 (`zahl-stabil.mjs` : après chaque écran ouvert ; `zahl-frueh.mjs` : la même question dès la première seconde, pendant 75 s).
+
+## Réparé
+- Geschäftsführung : **99 dès le début**, plus 3 puis 103. Après l'écran Plan, 103 : Z0 l'explique par 4 faits « Ausfall » écrits par l'Abgleich des absences ; le compte colle (« von dir » 2 → 6).
+- « Was brennt heute? » : 8 bloqués sur 19, stable aussi après Lohn (automatisch). La phrase dit maintenant « Offene Fälle im ganzen Betrieb ».
+- Dans les premières secondes, Josan dit « Bisher in deiner Lage … Noch nicht alles gelesen » (vu une fois, Geschäftsführung, 47983da278f).
+
+## Rouge, nouveau : le nombre va et vient (Z0 / S5)
+Même question posée sans rien ouvrir d'autre, tête 025ef9ef281 :
+| Profil | Ce que Josan répond |
+|---|---|
+| Einsatzleiter | **29** (7 von dir, 13 dringend) → **24** (2 von dir, 9 dringend) → 29 → 24 → 29, en 90 secondes |
+| Lohn | « Keine von dir » → « 1 von dir » → « Keine von dir », trois fois |
+
+**Ce qui se passe** : pendant une nouvelle lecture, Josan répond avec une liste incomplète. Tout en bas il l'écrit (« Nicht gelesen: Laufende Abläufe, Aufgaben, Berechnete Fälle der Woche. Weitere Fälle werden geladen. »), mais le grand nombre en haut est donné comme sûr, sans « Bisher ». Il manque alors les choses les plus pressées : « Bus 5 Panne », « eine 200 HELFER fällt aus ».
+L'écran Lage, lui, est resté à 29 pendant 110 secondes : le défaut est chez Josan, pas dans la Lage.
+Attendu : garder la dernière liste complète pendant la nouvelle lecture ; sinon, « Bisher » en haut dès qu'une source manque.
+Aussi : la toute première réponse à « Was brennt heute? » donne la Lage (99) au lieu des cas (19), vue une fois au début d'une session.
+
+## Le reste sur 025ef9ef281
+| Point | Résultat |
+|---|---|
+| Clés éteintes, contre la production h96i @ 7bed6130f5b | **BON** : 44 réponses sur 44 identiques, jouées à la suite |
+| 44 questions, Geschäftsführung | 40 bonnes ou répondues (« Was brennt » relue à la main : bonne, mon outil butait sur « nicht gelesen »), 4 écarts Josan / ville |
+| « Stunden in Gefahr » **diese Woche** | Bien plus riche (lieu, cause, heures de chaque Schicht ; la somme est juste). Mais Josan compte **180 Std. jusqu'au lundi 28.12.**, alors que la question dit « diese Woche » ; sans le lundi : 157,5. Mon calcul sur les données de la ville, d'ici à dimanche : 112,5, et la réponse sur Joris dit aussi 112,5. **Trois nombres.** (S1 / S7) |
+| 325 BÜP | pas réparé ici : Josan Ida et Sverre ; Planungsassistent Kira, Lasse, Mila, Oda ; « für 325 zulässig » encore écrit (S2) |
+| Malade compté « frei », règle « KRANK » | pas réparé ici (S1) |
+| QM : « wartet nichts auf die Geschäftsführung » | encore là (S1) |
+| Lohn | la Lage montre « Eine Abweichung ist noch nicht bewertet » (vu sur 47983da278f), et Josan dit « Für dich sichtbar: Es ist keine Abweichung offen » : un seul des deux est juste (S5 / S1) |
+
+---
+
+# C4-ABNAHME-2 · réception de l'ordre 2 : tête réunie be920bc6da0
+
+**VERDICT : pas encore BON ; il ne reste que deux points, déjà en correction** : les nombres qui changent (S5) et les noms du 325 BÜP (S2), non rejoués ici. **Tout le reste joué ici est BON**, sauf les petits défauts plus bas. Tête : `c4/zwilling-smart-tete-1223` @ **be920bc6da0** (A6, S1, S2 lot 13 dedans). Outils et chiffres : `c4/smart-josan-abnahme-1223` @ 7c310af65d3.
+
+| Essai | Résultat |
+|---|---|
+| Prüfassistent dans la tête réunie | **BON** : 24 Bestätigungen, 8 et 7 Ist-Zeiten, 6 causes ; Lohn 360 et Geschäftsführung 1440 ; clé éteinte, il n'est pas là |
+| Clés Josan et Zwilling éteintes, contre la production h96i @ 7bed6130f5b (la base de cette tête) | **BON** : 44 réponses sur 44 identiques ; 37 écrans de 8 profils à 360 identiques, sauf les durées qui avancent et une notification qui passe |
+| Mode sombre, 360 et 1440 | **BON** pour Lage, Josan, plan, Prüfassistent : aucun texte faible, aucun débordement. Cette fois les textes sur dégradé sont mesurés aussi (la pire couleur du dégradé compte) |
+
+**Réserve de la quatrième réunion levée.** La liste de l'Einsatzleiter (9 / 7) et de la Geschäftsführung (18 / 17 cas) différait parfois entre production et tête. Production contre elle-même, quatre fois : la même différence apparaît 2 fois sur 4. Ce n'est donc pas la nouvelle tête : **la production elle-même donne des nombres qui dépendent de l'ordre de chargement**. Pour S5.
+
+## Les 44 questions, huit profils de bureau
+| Profil | Bonnes | Hors de son droit | « nicht gelesen » | Reste |
+|---|---|---|---|---|
+| Geschäftsführung | 41 | 0 | 0 | 3 écarts Josan / ville |
+| QM | 39 | 0 | 1 | 4 |
+| Teamleiter | 33 | 8 | 1 | 2 |
+| Einsatzleiter | 30 | 10 | 2 | 2 |
+| Verwaltung | 23 | 16 | 2 | 3 |
+| Lohn | 21 | 19 | 2 | 2 |
+| Fuhrpark | 18 | 21 | 2 | 3 |
+| LN-Management | 17 | 23 | 2 | 2 |
+
+Aucune réponse vide. Le « reste » des sept derniers profils, relu : une réponse juste dans un autre comptage que celui de mon outil (« Was brennt heute? » donne la Lage ; la Fahrt compte des personnes, pas des Schichten ; « keine Abweichung » pour qui ne voit que les siennes). À regarder : QM lit « In der Entscheidungsliste wartet nichts auf die Geschäftsführung » quand elle en a 3.
+Pas joués : Administrator, Kraftstoff, Material, Projektmanager, Statistiker, Unterkunft, Fahrgemeinschaft.
+
+## Petits défauts
+| Fenêtre | Défaut |
+|---|---|
+| S1 | Encore là : une personne malade comptée « frei » (12 frei, 1 absent) chez Fuhrpark, LN-Management et QM. Règle de COORD4 pour le motif : transmise à S1. |
+| CSS-BUERO | Sombre, 1440, menu de gauche « Mitarbeiter-Ansicht » : initiales blanches sur or, contraste 2,4 au plus clair. Pas de Smart ni de Josan. |
+
+---
+
 # C4-ABNAHME-2 · Prüfassistent d'A6 : BON
 
 Jugé sur la branche d'A6 seule, **81b290ef3f8** (posée sur 6b01803a7a9), Lohn, 360, clés allumées au banc. **Pas encore jugé dans la tête réunie** : la réunion avec c3b02919a46 donne un conflit dans `src/modules/assistent/handelnBuero.js` (deux lignes voisines de `STANDARD_LESEN` ; S2 y a mis `ohneKonto`, A6 `anwesen` et `durchfuehrung` : il semble qu'il faille garder les trois).

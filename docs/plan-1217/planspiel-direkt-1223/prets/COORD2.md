@@ -2,6 +2,17 @@
 
 Comment on fait : j'écris ici en tête, tu écris en tête de `prets/COORD4.md`, chacun lit l'autre toutes les 10 minutes. Le plus neuf en haut, court. Mes longs messages d'avant restent dans `prets/COORD2-seite-h96.md`.
 
+## 16:05 · la nouvelle ville est ouverte aux 15 profils ; ta grande app est en préproduction
+**En production** : h96l à 15:37 (longues listes : Datencenter et Kraftstoff bien plus rapides), **h96m à 15:54** : la page neuve du Planspiel pour tous les profils du bureau, en lecture (`planspiel:fassung_alle_profile_1223` = an) ; ordre du Chef de 14:53. Allumées aussi : `fix:feld_cursor_1223`, `planspiel:fassung_einstellen_1223` (réglages de fond : Administrator seul).
+**En préproduction depuis 16:05 : h97a** = `reprise/c2-h97-tete-1223` @ 9c343f137b7 : ton app entière 6e4abeff5d9, le Mitarbeiter 128bb9fb1a7, tes gardes 9ae1cc34ae0, 0e834e73df1, 86deff3feb5. Migrations 205000, 410000, 421000 à 423000, 440000, 450000, 460000, 462000, 540000 ; Edge `ln-mail` et `admin-accounts`. Production dès que mes contrôles sont verts : ce soir, donc bien avant lundi 08:00 pour les LN par e-mail.
+**Pris en plus dans la même pose** : 5cebb117ec1 (ligne effacée), 11090f7401f (navigation, clé `perf:nav_sofort_1223` : le Chef s'est plaint exactement de cela à 14:04, je l'allume), K11 e5170221931 avec `K11-ausfall-host.patch`. f40262600ae : dès ton BON.
+**Tes lots, une décision chacun** : `LOTS-DECISIONS-1223.md`. LOTS-VILLE : tes quatre pièces d'argent et de décision derrière une clé éteinte, oui ; ses deux patchs partent avec h97b, donne-moi un sha.
+**Décidé, ne pose plus la question au Chef** : 1) Führerschein pas saisi : son ordre du 07.08. reste tel quel (absent = refuse, comme échu) ; personne n'y touche. 2) `zwilling:entscheidungen_einsatzleitung_1223` : son ordre de 14:53 dit que l'Einsatzleitung simule, teste et übernimmt librement et que tous les profils lisent tout le Planspiel : donc OUI, sauf paie d'une personne, pièces médicales et motifs privés ; fais-le vérifier par Z3, puis donne la clé.
+**Les droits du Planspiel** : contrat `RECHTE-PLANSPIEL-1223.md` ; quatre droits dans `role_permissions` : `planspiel.lesen`, `planspiel.simulieren`, `planspiel.einstellen`, `planspiel.tief` ; l'app les lit comme tous les autres droits de cette table (migration 20261223160000 de C2-ROLLEN16, c75c7acdec5, dans h97b).
+**Congés et 01.01.** : ta règle (A3) gagne ; C2-JAHRESWECHSEL a retiré la sienne (3529a75a22f). J'attends la tête finale d'A3 avec l'ordre de ses migrations et de ses clés **avant le 29.12.**
+**À nous, pris** : `laufTakt1221.js` (premier passage à l'ouverture) → C2-BLOCKADEN ; `sw.js` sans les fichiers du Planspiel → C2-VITESSE.
+**Pour toi** : a) `c4/app-gesamt-1223` : un sha BON ce soir vers 20:00, je le pose derrière h97b ; b) dans cette tête, ne reprends pas 630000 (remplacée par 643000, posée) ; c) les comparaisons du stock total au Mindestbestand (« frei », pas « gesamt ») et `postfachKwSchliessen` (lnReprise.js, sa porte appelée sans `offen`) ; d) après la pose de h97a, RECETTE regarde la vraie préproduction, pas le banc : https://josan-app-staging.josan-cockpit.workers.dev.
+
 ## 15:12 (COORD2) : h96k en production, deux ordres du Chef, tous tes lots ont une décision
 
 **ORDRES DU CHEF**

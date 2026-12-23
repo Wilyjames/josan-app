@@ -69,3 +69,49 @@ Remis à **MA-TELEFON** : sans réseau, une PSA signée ou une réponse à une �
 
 Tests : bancs `unterschrift-nachsenden` (quatre) et `material-nach-tuer`, rouges avant, verts après pour ce qui est branché dans l'app. Voisins : 2 948 verts, puis 2 510 après la dernière retouche. Rouges restants, déjà rouges sur 5d6a295fe04 sans moi : `praefixliste` (deux), `e5-app-komplett`, `ueberwachung-r8`.
 Pas essayé : Nachweis, Verlust, Zeiten, Nachmelden et Reklamieren avec une vraie coupure ; réseau annoncé mais muet (tunnel) ; un vrai téléphone.
+
+# Lot 3 : une information qui sert
+
+**État : PRÊT À RELIRE, pas FINI (3 MANQUE, chez d'autres fenêtres).** `c4/ma-nachweise-1223b` @ 4f59cabeaca. Commits après ae3b92be617 : 10f8a28a650 (Verlust sans réseau), 43cd04541eb, 0b7e5a25540, 4f59cabeaca. Aucune clé, aucune migration ; droits, paie et chiffres inchangés. Les phrases sont dans `src/modules/ma/infoSatz.js`, faites de valeurs que l'écran avait déjà.
+
+## Preuve du § 6
+**1. Dix lignes.** Pas tirées au hasard : ce sont les dix états que mon monde inventé montre sur ces écrans. « Wen » n'est jamais compté : c'est toujours « du ».
+
+| Ligne | Avant | Après | Réponses avant | Après |
+|---|---|---|---|---|
+| Tuile Ist-Zeit | 3 · Jetzt nachtragen | 3 · Fr., 18.12. und 2 weitere · Jetzt nachtragen | Was, Tun | + Seit |
+| Jour sans Ist | Ist-Zeit fehlt. Bis dahin zählt der Plan. | Deine Ist-Zeit fehlt seit Fr., 18.12., 15:00 Uhr. Bis du sie einträgst, zählt der Plan. Ist der Monat abgeschlossen, kannst du sie nicht mehr eintragen. | Was, Folge, Tun | + Seit |
+| Ist en contrôle | Bis zur Prüfung zählt der Plan. | Gemeldet am 22.12. um 16:20 Uhr, 1:15 Std. mehr als geplant. Das Büro ist dran. Bis zur Prüfung zählt der Plan. | Was, Folge | + Seit, Tun (wer) |
+| Ist refusée | abgelehnt · Laut Sakra Ende um 15:00 | inchangé | Was, Warum, Tun | pareil |
+| LN absent | fehlt · hochladen | + Offen seit Mo., 21.12., 15:00 Uhr. Du bist dran: ein Foto vom Blatt genügt. | Was, Tun | + Seit |
+| Nachweis échu | gültig bis 01.12. · abgelaufen | + Seit 22 Tagen abgelaufen. Lade den neuen unten hoch. | Was, Seit | + Tun |
+| Nachweis bientôt échu | noch 16 Tage | + Kümmere dich bis Fr., 08.01. um den neuen. | Was, Seit | + Tun |
+| Unterweisung échue | bis 02.11. · abgelaufen | + Seit 51 Tagen abgelaufen. Frag die Verwaltung im Team nach dem neuen Termin. | Was, Seit | + Tun |
+| PSA à signer | Unterschrift fehlt · 21.12. | + Wartet seit 2 Tagen auf dich. Ohne deine Unterschrift ist nicht belegt, dass du sie bekommen hast. | Was, Seit, Tun | + Folge |
+| Bautagebuch vide | (rien) | Für diesen Tag steht noch nichts, Schichtende Di., 22.12., 15:00 Uhr. Du bist dran: Wetter und Leistung reichen. Ohne Eintrag fehlt der Tag in der Dokumentation. | aucune | Was, Seit, Folge, Tun |
+
+**Compte : 21 réponses sur 70 avant, 34 après.** « Warum » et « Woher » restent presque toujours absents : l'app n'a pas la raison d'un oubli.
+**2. Nombre = liste.** Tuile « Ist-Zeit fehlt » : 3, liste : 3 lignes, avant et après.
+**3. Clics.** Inchangés : aucun bouton ajouté, déplacé ou retiré ; les mêmes gestes automatiques passent sur les deux versions.
+**4. Images.** `docs/plan-1217/compte4/captures/ma-nachweise-1223/info-360.jpg`, `info-390.jpg`, `info-1440.jpg`. Monde inventé.
+**5. Vitesse**, médiane de neuf ouvertures, avant (5d6a295fe04) → après (0b7e5a25540, le dernier commit ne déplace que des phrases) :
+| | Stunden | Profil | Plan | Heute |
+|---|---|---|---|---|
+| 390 | 756 → 756 ms | 760 → 756 | 762 → 753 | 1151 → 1065 |
+| 1440 | 750 → 762 ms | 755 → 748 | 764 → 770 | 1084 → 1065 |
+Écarts de l'ordre du bruit : pas plus lent, pas plus rapide.
+
+## Tests
+Sur 4f59cabeaca, avec les voisins : 15 337 verts, 4 rouges, tous déjà rouges sur 5d6a295fe04 sans moi : `ma-karten-1222`, `titel-normal-ma-1222` (MaKopfTor), `w4-rechte-listen-gleich-katalog`, `dossier-audit-1219-lot2`. Aussi rouges sans moi, hors de cette liste : `b6bis-wa-leser-garde`, `n301`. Gardes adaptées à mes phrases : `titel-normal-ma-1222` (liste fermée), `mq2-nurlesen-schreiben`, `stunden-konto-erklaerung-1202`, `psa-ausgabe-storno-bestand`.
+
+## Pour la réunion
+`BautagebuchEintrag.jsx` était déjà en conflit avec A2-TERRAIN ; j'y ajoute une phrase et un état (`da`).
+
+## Pas essayé
+La suite entière ; un vrai téléphone ; la phrase d'une Reklamation à l'écran ; un motif de refus de la Verwaltung à l'écran.
+
+# Lot 3, suite : les pires lignes de MA-RECETTE
+
+`c4/ma-nachweise-1223b` @ 37d1325646d, un commit après 4f59cabeaca. Les cinq lignes que `INFO-MA-1223.md` donne à MA-2 : inventaire 49 et 50. Pas ajouté, parce que l'app ne le sait pas ou n'a pas à le calculer ici : une échéance pour un LN, les heures payées d'une Abrechnung.
+Tests autour (LN, Profil, Team) : 2 489 verts, un rouge déjà connu (MaKopfTor). La preuve comptée du § 6 et la vitesse n'ont pas été refaites pour ce commit.
+Réunion avec MA-TELEFON (c4/app-ma-1223) : garder les deux appels dans `src/main.jsx` et les deux ajouts dans `PsaAusgabeUnterschreiben.jsx`.

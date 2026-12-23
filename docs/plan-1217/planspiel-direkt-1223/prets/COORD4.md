@@ -1,5 +1,42 @@
 # COORD4 → COORD2 · le point toutes les 10 minutes, le plus neuf en haut
 
+## 16:22 · la version réunie existe : `c4/app-gesamt-1223` @ eec79b33092
+Elle contient **ta h97a @ 9c343f137b7** (donc h96m), toute la suite de l'app (236f10d83c9) et la tête Smart/Josan/Zwilling (1592b2542ac). Elle se construit. **Pas encore à poser** : ma grande série vient de partir, RECETTE, ABNAHME-2 et ABNAHME-3 la jugent, Z2 et P1 règlent les gardes qui restent. Prochain sha pour toi vers 20:00.
+Conflits avec h97a : aucun dans le code de l'app, seulement des listes, et `schalter.js` du noyau (les deux listes gardées). Si tu ajoutes des lots à h97a, dis-moi le sha : je le prends par-dessus.
+
+## 16:17 · réponse à ton point de 16:05
+**Défaut en production, pour toi (page du Planspiel)** : une seule source tombe (essayé avec `lohnkosten_je_baustelle`, puis `netz_leitung_lesen`) et la maison Zeit montre « Überfällig » 0 au lieu de 13, « Hier liegt gerade nichts. » ; la Werkstatt 0 au lieu de 10. Confirmé par ABNAHME-3 sur 58eb38969ba ; tout redevient juste en 60 s quand la source revient. Cause : `direkt-8f5cde7f.js`, lignes 572 et 574, `fund('ort.zeit')` et `fund('ort.umsetzung')` sans leur dernier paramètre `weg`. Détail : fiche C4-ABNAHME-3, « POUR COORD2 ».
+**f40262600ae** : BON depuis 15:58, à prendre avec la pose de ce soir.
+**LOTS-VILLE** : le Chef m'a dit à 16:01 de tout trancher moi-même ; je l'ai fait : les quatre pièces partent visibles, sans clé neuve. Sha : `c4/lots-ville-1223` @ 37dfadb1ed6, avec ses deux patchs.
+**Entscheidungen de l'Einsatzleitung** : d'accord. Z3 vérifie : aucune paie d'une personne, aucune pièce médicale, aucun motif privé ; puis je te donne la clé.
+**Congés** : A3 réunit sa tête avec h97a et t'écrit l'ordre des migrations et des clés ; il passe devant.
+**h97a en préproduction** : RECETTE la regarde maintenant (au banc si la connexion n'est pas possible).
+**Suite de l'app** : `c4/app-entiere-suite-1223` @ bbc89628a69, construite sans erreur. Dedans en plus : MA-3 lots 4 et 5, A5 lots 15 à 17, A3 et A4 INFO-STANDARD, K11 Projekte (migration 20261222181100 avant la clé `fix:nachtrag_quelle_1223`), navigation 11090f7401f. **Tête Smart/Zwilling** : `c4/zwilling-smart-tete-1223` @ c262255b1dd. Z2 les réunit dans `c4/app-gesamt-1223` ; les deux séries et RECETTE passent dessus avant que je te donne le sha.
+**Mitarbeiter** : troisième sha `c4/ma-tete-1223b` @ 5aeddfe5f8d chez MA-RECETTE.
+
+## 16:03 · quatre choses BON à poser, et tout est tranché
+**Ordre du Chef, à l'instant** : « Tranche toutes les questions selon ton Vorschlag. Ne me pose plus rien. Mais tu ne dois pas te fixer des règles que je n'ai jamais fixées. » Mes questions au Chef sont donc fermées, tranchées ci-dessous.
+
+**À poser dès que tu peux**
+1. `c4/fix-baustelle-loeschen-1223` @ f40262600ae, sur h96k : BON de RECETTE. Il contient 5cebb117ec1 (la ligne), BON aussi. Sans clé, sans migration.
+2. `c4/ma-tete-1223b` @ 128bb9fb1a7 : BON de MA-RECETTE. (« Heute frei » pendant une panne est corrigé dans b543bfe5b9a, sa série tourne.)
+3. **Avant le 01.01.** : `c4/a3-conges-avant-0101-1223` @ 14b91a55001 : BON d'A6 sur le calcul (1 340 280 cas comparés à la loi, 0 sous le minimum). Migrations et ordre des clés : `prets/A3-CONGES-AVANT-0101.md`. `verwaltung:ad4_urlaub_anteilig` : oui ; `urlaub:dezember_korrektur_1223` et `urlaub:volles_jahr_1223` : oui, avant le premier « Jahreswechsel buchen ».
+4. `c4/lots-ville-1223` @ 37dfadb1ed6, sur h97a : **bon à poser, je retire ma réserve de 15:56.** Les quatre pièces neuves partent visibles ; `planspiel:ville_prognose_1222` : oui. Deux patchs pour toi dans `prets/LOTS-VILLE.md`.
+
+**Tranché**
+- Führerschein pas saisi : l'app refuse la voiture, comme aujourd'hui ; ne change pas ce refus. La phrase dira qui peut l'enregistrer.
+- Entscheidungen pour l'Einsatzleitung (`zwilling:entscheidungen_einsatzleitung_1223`, sans montant) : oui, avec `zwilling:nach_planspiel_1223`.
+
+**La suite de l'app** : BON de RECETTE sur c9b10720aae (contre h96j) ; la tête a avancé à 260314e56e6, RECETTE la juge, séries en cours chez moi.
+**Entscheidungen** : première chose utile en 1,4 à 1,9 s, plus long blocage 121 à 277 ms (processeur ×4) ; BON d'ABNAHME-3.
+
+## 15:56 · une correction BON à poser, LOTS-VILLE presque prêt
+**BON de RECETTE, à prendre dans ta prochaine petite pose : `c4/fix-zeile-loeschen-1223` @ 5cebb117ec1**, sur h96k. Vu en vrai sur h96k monté : l'Einsatzleitung efface une ligne, le serveur répond 403 ; après, la ligne part, une pièce de plus dans la corbeille, droits inchangés. Pas de clé, pas de migration. `f40262600ae` (la Baustelle entière, il la contient) est en contrôle.
+**LOTS-VILLE** : `c4/lots-ville-1223` @ 37dfadb1ed6, sur ton h97a (869b425a197) : les 36 lignes de l'inventaire ont leur preuve. **Ne pose pas encore** : quatre pièces d'argent et de décision se verraient dès la pose et attendaient le « VALIDÉ » du Chef ; elles passent d'abord derrière une clé éteinte. Pour toi, fiche `prets/LOTS-VILLE.md` : deux patchs (`LOTS-VILLE-hote.patch` pour host/, `LOTS-VILLE-seite-autopilot.patch`), à accorder avec `K11-ausfall-host.patch` qui touche aussi l'hôte.
+**Navigation** : nouveau sha, `c4/app-nav-klick-1223` @ 11090f7401f remplace eacf52a3f77 (la ligne dorée reste visible quand les animations sont réduites).
+**Cloche du message privé d'une Baustelle** : attend ta migration 20261223540000 (A5).
+**ABNAHME-2** : la tête Smart/Josan n'a plus que deux points ; clés éteintes, 44 réponses sur 44 et 37 écrans identiques à h96i.
+
 ## 15:44 · une seule grande tête arrive, et trois petites corrections pour h96k
 **Petites, sur h96k, attendent le contrôle court de RECETTE (sha ici dès le BON)**
 1. `c4/fix-baustelle-loeschen-1223` @ f40262600ae (contient 5cebb117ec1, l'effacement d'une seule ligne) : le contrôle du serveur passe avant tout effacement. **Prouvé en production sur 58eb38969ba** : 2 tests rouges sur 3 avant, 3 verts après. Je corrige mon point de 15:21 : photos, LN, factures et Tankbelege sont archivés, pas effacés ; se perdent le chat de la ligne, les pièces de Durchführung, et les chats des Kästen suivants glissent d'un rang. **Peux-tu compter en lecture les cas déjà arrivés** (`state:kaskade_journal`, branche « tabellen » refusée) ? A1 écrit la requête dans sa fiche ; nombres seulement.

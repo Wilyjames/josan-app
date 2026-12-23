@@ -38,3 +38,22 @@ Branche `c2/einstellen-1223`, base `reprise/c2-h96h-1223` @ c0a636e28fb. Je n'ai
 - Navigateur : page « was fehlt » 36 contrôles verts (1440 et 390, clair et sombre). La confirmation « Standard übernehmen » de la règle du lit n'est pas jouée, et le bloc n'est pas vu dans l'app montée.
 - Rouge déjà sur la base : `kern-seite` (`css:v2_ueberschriften_1222` manque dans `kern/schalter.js`). Laissé à la fenêtre du Planspiel.
 - Pas fait : suite entière sur la tête, vraie base.
+
+## G13 : mots et titres
+- App @ e07480bd478 : 168 titres d'Abläufe nés d'un nom de code (« Ohne ersatz melden » devient « Fehlenden Ersatz melden »). Affichage seul : ni id, ni catalogue changés, aucune clé. Liste : `heute/titel1223.js` ; un banc vérifie qu'elle colle au catalogue.
+- Page : `prets/C2-EINSTELLEN-g13-seite.diff`. Les mêmes titres (`seite/titel-klar.js`, avant `umlaute.js`), « Bezugsminute » devient « Probetag », « Regelkreis » devient « Ziel und Maßnahmen ». Deux épreuves (`test-06`, `test-12-bezug`) suivent le nouveau mot.
+- Vérifié : le diff s'applique, la syntaxe est bonne, la liste joue seule en 14 ms. Pas joué dans la page : les données pour la construire ne sont pas ici.
+- « Rechenkern », « Ausgangsplan », « Datenstrom » n'étaient déjà plus à l'écran. « Durchgang » et « Fassung » restent : ce sont des mots allemands courants.
+
+## G14, premier point : un droit lu sans profil
+- App @ d7770c644bc. `hatRecht(droit)` sans profil lit un profil global que personne ne pose : la réponse était « non » pour tous. Trois endroits le faisaient.
+- « Entscheidung anlegen » : visible maintenant pour la Geschäftsführung et l'Administrator, si ses clés sont allumées (`concept:v2_entscheidung_anlegen_1219` et `concept:v2_dossier_1218`).
+- Deux cloches du Fuhrpark, clés déjà `an` dans le relevé `PROD-CLES-0602.tsv` : « Fahrzeug ohne Übergabe-Protokoll » (`fuhrpark:glocke_ohne_uebergabe_1124`) et besoin de véhicule (`fuhrpark:bedarf_glocke_nur_voll`). Elles ne partaient chez personne.
+- **À la pose** : ces cloches partent à la première ouverture par un profil qui a le droit. Il peut y en avoir plusieurs d'un coup. Pour l'éviter : éteindre la clé avant la pose.
+- Un banc refuse tout nouvel appel sans profil. Tests : 1537 verts à Berlin (V2, Vernetzung), Fuhrpark vert en UTC. Pas vu dans l'app montée.
+- Pas fait : l'écran « Abläufe » hors direction (B1.7) et la relecture de `v2/ansicht/zwilling/` (B1.3).
+
+## C1, « was fehlt » complété, cloches groupées (16:25)
+- **C1 @ 118e6efdc11** : 20261223150600 (la garde des documents signés demande `app_state_ma_sitzung()`, par une fonction intermédiaire car elle est fermée aux comptes), puis 150700 (la ligne `mitarbeiter`, `ln.sakra_aendern`, seulement si `ma:schutz_kontoart` est `an`). Inverses prêts. Banc 8/8. Ensuite, ne plus éteindre `ma:schutz_kontoart`.
+- **Page @ 269060174f8** : lits, heures de contrat, TÜV, Nachweise expirés, postes sans prix ; nombre, effet, qui saisit, liste, bouton. Bouton mort « Fuhrpark öffnen » réparé. Navigateur : 44 contrôles verts.
+- **Cloches du Fuhrpark @ 017300070ee** : une seule avec le nombre, puis une par cas neuf.

@@ -136,3 +136,29 @@ Preuve du § 6 :
 
 Tests des lots 14 à 16 : 4 604 verts dans les 390 fichiers voisins, 6 840 dans les 386 qui balaient le code. Deux rouges venaient du lot 14 (`komm-12-hotfix-seiten`, `komm-12-online`), réparés.
 Rouges qui ne viennent pas d'A5 : `lauf4/kontrollen` (a825d49a23c), `n91-euro` (bueroNachweisPdf, 7728699bedd), `referenzen20` (1608e4489b7), `maxalter-1219` (echtzeitKarte, 502db54cf6f), `netz-p6-paie-an` (nombre de migrations de Lohn). `r355` et `verw-c-sondes` demandent un build que ce banc n'a pas.
+
+## Lot 17 (8fff6b90196), Team du Mitarbeiter, sans clé
+Dix Abteilungen disaient toutes « Direkt an die Abteilung ». Chacune dit maintenant pour quoi lui écrire (« Lohn, Abrechnung, Vorschuss »). Affichage seulement ; les destinataires ne changent pas.
+Vu à 390 dans l'app montée, aucun texte coupé : `lot17-ma-390.png`. Tests du Team, du Chat et de l'app du Mitarbeiter : 889 verts, un rouge déjà connu (`ma-krank-empfaenger`, pas à A5).
+
+## Où en est A5
+Tout est poussé, rien ne tourne. À faire par d'autres : RECETTE sur les cinq clés `glocke:ma_nachricht_buero_1223`, `glocke:erledigt_sieben_1223`, `glocke:info_standard_1223`, `komm:ohne_antwort_1223`, `ln:postfach_je_baustelle_1223` ; COORD2 pour la migration 20261223540000.
+Pas fait : environ 120 sortes de cloches sans suite ni geste, et l'arrivée d'un vrai push sur un vrai téléphone.
+
+## Suite, 15:50. Tête `c4/app-a5-mitteilungen-1223` @ d5b47cb9796, avec c4/app-entiere-suite-1223 @ 4032b698559 dedans
+**Lot 18 (49c63c75548), Lohn, sans clé.** Signalé par MA-3, reproduit dans l'app montée : quand le serveur répond 500 aux lectures du plan seul, l'écran disait « Keine Auffälligkeiten — der Monat kann abgeschlossen werden. », 0,00 €, et l'export n'était pas verrouillé.
+Maintenant : « Der Wochenplan dieses Monats ist nicht vollständig geladen … », puce « nicht geladen » ; export, Freigabe et Abschluss fermés jusqu'à la lecture. Plan lu : écran inchangé. Aucun calcul touché. Image `lot18-panne-1440.png`.
+Le registre des semaines non lues est celui de MA-3 (`planUngelesen.js` et ses lignes de `planung.js` et `leseFehler.js`), repris tel quel de `c4/ma-sachen-1223b`. Pas essayé : une vraie clôture d'un mois passé pendant la panne.
+
+**Lot 11 et la garde de paie (demande de COORD4).** La garde `hint-err-warn-paie` n'accepte plus ce commit par son seul nom : ses lignes doivent être, mot pour mot, celles de `lohn/__tests__/fixtures/a5-lot11-1223.diff.txt`.
+Preuve qu'aucun montant ne bouge, `a5-lot11-paie-unveraendert-1223`, 4 verts :
+- trois fichiers de logique touchés (`einheit.js`, `grundlageTeile.js`, `nachweis.js`), aucun moteur de calcul ;
+- `einheit.js` d'avant et d'après, six cas inventés : même carte du mois, même somme ; en plus, l'argent de l'AZK et l'Ausgleich, déjà comptés dans le Brutto, voyagent avec leur nom ;
+- `nachweis.js` d'avant et d'après, trois contrats inventés : mêmes heures, mêmes euros ; seul le mot « (Standard-Referenz) » remplace « (Vertrag) ».
+
+**Lot 19 (f225f0ece09), R17, clé `komm:reiter_sichtbar_1223`, éteinte.** En plein écran au bureau, les six onglets de Kommunikation restent. WhatsApp, Durchführung, Abwesenheiten : deux clics au lieu de trois. Le plein écran automatique est une décision du Chef : gardé. Vu à 1440 et 1024 (`lot19-*`) ; à 390, rien ne change.
+
+**À d'autres :**
+- `dossier-audit-1219-lot2` : la ligne MaEinreichen est d'A2-TERRAIN (fd2eb1a30bb). Le rouge venait du lot « lecteur d'écran » (f141f9e30a0), nommé. Il reste `TeamFil.jsx`, dont le nombre de lignes a changé à la réunion du Mitarbeiter (a649d35658a) : à MA.
+- `paie-octets` (Excel premium, deux cas) et `dossier-audit-3-1219` ③ (styles.js) sont rouges sur la tête commune sans mes lots.
+- « Ich komme » retiré : le téléphone ne peut pas effacer la cloche du conducteur (403). Il faut une fonction du serveur : à SRV2.

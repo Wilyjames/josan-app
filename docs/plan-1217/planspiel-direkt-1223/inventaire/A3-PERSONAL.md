@@ -110,3 +110,20 @@ Les lignes d'avant sont celles qui portaient le même fait, sur le même écran.
 | Profils | Einsatzleitung, Teamleitung, GF, Lohn, QM, Verwaltung, Unterkunft : chacun ne voit que le bouton qu'il a le droit d'utiliser. QM et Unterkunft lisent « Abwesenheit », jamais « Krankmeldung » |
 
 **Reste :** Schulungen, PSA, Bestätigungen, Kosten n'ont pas encore leur première vue. Les listes d'avant restent dessous : le même Nachweis y est encore répété, et le panneau du Zwilling aussi (fenêtres Zwilling).
+
+## Ohne Sperre kein Blockieren (ordre du Chef, 23.12.) : mes lignes de C2-SPERRE
+
+`c4/app-a3-personal-1223` @ 595b9f5e71d, sans clé (ordre du Chef). Aucun calcul ni réglage changé.
+
+| Ligne | Trouvé | Fait |
+|---|---|---|
+| 3 Tausch | déjà juste depuis le lot 1 de C2-SPERRE : « Tausch gesperrt » seulement avec une Sperre activée ou une fonction absente | rien à changer |
+| `VerwaltungBereich` 299, 1266, `logic.js` 424, `regimeVorschau.js` | la question passe déjà par la porte du plan (`maPlanbar`) | mots justes ; la phrase vide dit maintenant « Keine eingeschaltete Sperre greift » |
+| Listes et tableau des Nachweise | tout papier échu était rouge | rouge avec Sperre ; sinon orange, « Erinnerung, kein Sperrgrund: bitte erneuern » ; pièce cachée au profil : aucun jugement, couleur d'avant |
+| 795, « Pflicht » | promettait une Sperre même quand l'interrupteur général est éteint | une phrase le dit quand il est éteint |
+| 1667, Schulung en cours | ce n'est pas un papier : la personne est en cours | rien à changer |
+| `StammdatenSchirm` 189, 1046 | « nur ein abgelaufener Nachweis sperrt » | « mit eingeschalteter Sperre » |
+| Ma première vue | disait « gesperrt » pour un papier échu sans Sperre : **mon erreur** | deux lignes séparées, avec et sans Sperre |
+| 7, 13, 15 | faits par C2-SPERRE (lots 3 et 5), pas encore dans la tête réunie | à relire à l'écran après la réunion |
+
+Preuve : `a3-sperre-farbe-1223.test.js`, et au banc (images `inventaire/a3/sperre-nach-1440`, `-390`) : même jour, SiPo échu avec Sperre = rouge ; Erste Hilfe échue sans Sperre = orange.

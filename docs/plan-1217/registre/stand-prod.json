@@ -1,6 +1,6 @@
 {
- "am": "2026-12-23T14:38:02.921Z",
- "paket": "index-DiB1QG9k.js",
+ "am": "2026-12-23T14:55:02.036Z",
+ "paket": "index-dy07Gxge.js",
  "migrationen": [
   "20260717000000",
   "20260717000001",
@@ -2254,6 +2254,7 @@
   "fix:ereignis_frist_vorwaerts_1219": "an",
   "fix:ersatz_schicht_ref_1222": "an",
   "fix:exklusiv_ressource_1219": "an",
+  "fix:feld_cursor_1223": "an",
   "fix:fragilitaet_doppel_1219": "an",
   "fix:frist_entfernen_1222": "an",
   "fix:fuhrpark_gleichzeitig_1218": "an",
@@ -3360,7 +3361,9 @@
   "planspiel:eingestellt_real_1221": "an",
   "planspiel:fahrt_analyse_1222": "an",
   "planspiel:fassung_1223": "an",
+  "planspiel:fassung_alle_profile_1223": "an",
   "planspiel:fassung_antwort_1223": "an",
+  "planspiel:fassung_einstellen_1223": "an",
   "planspiel:fassung_geste_1223": "an",
   "planspiel:fiche_vertrag_1221": "an",
   "planspiel:gruppen_namen_1222": "an",
@@ -4064,39 +4067,9 @@
  },
  "funktionen": [
   {
-   "name": "netz-vorschlaege",
-   "version": 15,
-   "am": "2026-12-14T20:15:57.840Z"
-  },
-  {
-   "name": "admin-accounts",
-   "version": 33,
-   "am": "2026-12-18T14:56:37.524Z"
-  },
-  {
    "name": "ln-mail",
    "version": 5,
    "am": "2026-12-12T15:42:26.603Z"
-  },
-  {
-   "name": "lexoffice-tankbeleg",
-   "version": 10,
-   "am": "2026-12-14T17:20:18.086Z"
-  },
-  {
-   "name": "push-dispatch",
-   "version": 16,
-   "am": "2026-12-23T12:37:10.716Z"
-  },
-  {
-   "name": "assistent-ki",
-   "version": 7,
-   "am": "2026-11-11T17:02:03.910Z"
-  },
-  {
-   "name": "konfig",
-   "version": 20,
-   "am": "2026-12-23T12:37:02.954Z"
   },
   {
    "name": "notify",
@@ -4104,9 +4077,9 @@
    "am": "2026-12-23T12:37:06.443Z"
   },
   {
-   "name": "kartenlink",
-   "version": 7,
-   "am": "2026-12-23T12:36:58.419Z"
+   "name": "backfill",
+   "version": 35,
+   "am": "2026-11-11T23:08:34.320Z"
   },
   {
    "name": "tagesbericht-anhang-loeschen",
@@ -4114,9 +4087,39 @@
    "am": "2026-11-28T15:04:02.708Z"
   },
   {
-   "name": "backfill",
-   "version": 35,
-   "am": "2026-11-11T23:08:34.320Z"
+   "name": "push-dispatch",
+   "version": 16,
+   "am": "2026-12-23T12:37:10.716Z"
+  },
+  {
+   "name": "admin-accounts",
+   "version": 33,
+   "am": "2026-12-18T14:56:37.524Z"
+  },
+  {
+   "name": "lexoffice-tankbeleg",
+   "version": 10,
+   "am": "2026-12-14T17:20:18.086Z"
+  },
+  {
+   "name": "assistent-ki",
+   "version": 7,
+   "am": "2026-11-11T17:02:03.910Z"
+  },
+  {
+   "name": "kartenlink",
+   "version": 7,
+   "am": "2026-12-23T12:36:58.419Z"
+  },
+  {
+   "name": "konfig",
+   "version": 20,
+   "am": "2026-12-23T12:37:02.954Z"
+  },
+  {
+   "name": "netz-vorschlaege",
+   "version": 15,
+   "am": "2026-12-14T20:15:57.840Z"
   }
  ]
 }
