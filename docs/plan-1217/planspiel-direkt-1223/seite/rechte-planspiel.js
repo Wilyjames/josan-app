@@ -11,7 +11,7 @@ const RECHTP = (() => {
   /* Felder der Motoren (motoren-vorn.js), die nur zu einem Regler führen: über den Namen, denn ihr Platz in der Liste wechselt */
   const NURPROBE = / (ändern|festlegen|setzen|proben)$/, felder = () => { try { return MOTV.FKT.flatMap((l, i) => l.flatMap((f, k) => (NURPROBE.test(f[1]) ? [f[3] || `mvz:${i}:${k}`] : []))); } catch (e) { return []; /* beim Laden gibt es die Motoren noch nicht */ } };
   const SIMA = () => [...SIM, ...felder()];
-  const EINS = 'eStd eStdAlle eStdAus eDreh eWahl eJa eFertig eRueck eLeer eWeg wahlE dreh einstJa einstFertig einstRueck einApp'.split(' '), TIEF = 'eAusf bApp'.split(' ');
+  const EINS = 'empNimm eStd eStdAlle eStdAus eDreh eWahl eJa eFertig eRueck eLeer eWeg wahlE dreh einstJa einstFertig einstRueck einApp'.split(' '), TIEF = 'eAusf bApp'.split(' ');
   const FSIM = ['geld', 'an', 'zielh', 'deckel', 'zw', 'ww', 'wv', 'wwk'];   /* Felder und Regler, die nur eine Probe ändern */
   const trifft = (l, s) => l.some(q => s === q || s.startsWith(q + ':')), zu = s => (!sim() && trifft(SIMA(), s)) || (!ein() && trifft(EINS, s)) || (!tief() && trifft(TIEF, s));
   const knopfW = l => l.flatMap(q => ['do', 'do-check'].flatMap(a => [`[data-${a}="${q}"]`, `[data-${a}^="${q}:"]`]));

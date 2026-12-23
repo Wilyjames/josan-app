@@ -59,7 +59,7 @@ header{grid-template-columns:auto minmax(0,1fr) auto auto;position:relative}
 #ebenen button.live.an{background:var(--blau);color:#06182b}
 #ebenen button.an .ico{color:inherit}
 /* Verlauf und Wiedergabe: Der letzte Tag steht am Ende der Leiste, sein Name endet dort und läuft nicht unter den Knopf daneben */
-#rahmen.zwdg .marken button:last-child,#rahmen:has(#modi button:nth-child(2).an) .marken button:last-child{transform:translateX(-100%);padding-right:0}
+#rahmen.zwdg .marken button:last-child,#rahmen #zeit.zverl .marken button:last-child{transform:translateX(-100%);padding-right:0}
 #ebenen{max-height:calc(100% - 82px);overflow:auto;scrollbar-width:thin}
 
 /* ---- Telefon ---- */

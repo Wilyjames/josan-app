@@ -108,6 +108,8 @@ weg.js
 haus-takt.js
 motoren-wissen.js
 motoren-vorn.js
+empfohlen.js
+eine-antwort.js
 empfang.js
 bereiche.js
 blatt.js
