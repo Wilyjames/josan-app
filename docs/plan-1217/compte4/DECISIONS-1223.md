@@ -79,3 +79,16 @@ Les 14 clés que le Chef veut éteintes restent éteintes.
 - 14:20 · 11 h de repos et 60 h par semaine : personne proposée, classée après, le manque dit avant le oui, sauf si l'app la dit gesperrt (règle du Chef du 18.12.).
 - 14:20 · Clés `glocke:ma_nachricht_buero_1223`, `lage:baustelle_oeffnet_karte_1223`, `durchfuehrung:masse_ohne_abwesende_1223`, `fix:netz_schritt_eins_1223` : oui, après le BON.
 - 14:30 · Personne sans Nachweis (cas 325 BÜP) : proposée, « Nachweis fehlt » dit avant le oui, jamais « zulässig » ni « gerettet » ; même phrase chez Josan et dans le Planungsassistent ; écartée seulement si la Sperre est activée (ordres du Chef du 18.12. et de 14:00).
+
+## 15:11 · tranché par COORD4, selon son Vorschlag (ordre du Chef du 23.12.)
+- « Tutorial » : une seule entrée, « Diese Seite erklären ».
+- Josan écrit « krank » seulement à qui en a déjà le droit ; pour les autres « abwesend ».
+- QM voit les Nachweise qui manquent, avec les droits existants.
+- Vitesse : les trois clés oui, après la grande série et RECETTE.
+- `fix:vorwarnung_eine_zeile_1223` oui (un avertissement n'est plus compté deux fois : les nombres du menu baissent, à dire au Chef).
+- `durchfuehrung:abschluss_eine_frage_1223`, `suche:tippfehler_1223`, `glocke:info_standard_1223`, `ui:tastatur_1223` : oui après le BON.
+- Effacement des notifications lues : reste éteint.
+- Leistungsnachweise : deux nombres partout (offen, überfällig).
+- DATEV, dépenses sans compte connu : aucun compte inventé ; l'écran dit combien restent dehors et les montre. Le compte lui-même est au Steuerberater.
+- « Lohn-Grundlage » avec des personnes non libérées : contenu et montants inchangés, l'écran le dit avant l'export.
+- `netz:wieder_lesen_1223` : oui, après la correction du bandeau.

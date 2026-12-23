@@ -119,3 +119,4 @@ Clés `start_wiederholt_1223` et `fix:plan_funkloch_1223`, à allumer ENSEMBLE, 
 ## K11 · PRÊT POUR LE STAGING · c4/fix-sitzung-haengt-1223 @ c68c2f4f2f2, sur h96f, clé `fix:sitzung_haengt_1223` (éteinte), aucune migration
 Le renouvellement de session suspendu est coupé et renvoyé, un seul à la fois, tous onglets compris. Avant la production : l'essayer en staging, deux onglets et un jeton expiré (la vraie rotation des jetons n'a pas été essayée). Fiche : docs/schalter/fix-sitzung-haengt-1223.md. Les deux branches se réunissent sans conflit.
 Pour COORD2, rouge de h96e nue, pas à moi : `praefixliste-faellt-nicht-hinter-dem-code-zurueck` (`josan-planspiel-stopp-an`, stopp/StoppEmpfang.jsx, pas inscrite aux préfixes).
+- **K11 · coupure de réseau dans le Planspiel** : `c4/fix-sitzung-haengt-1223` @ e5170221931 + patch `planspiel-direkt-1223/prets/K11-ausfall-host.patch` ; détail dans `prets/K11.md`. PRÊT POUR LE STAGING.

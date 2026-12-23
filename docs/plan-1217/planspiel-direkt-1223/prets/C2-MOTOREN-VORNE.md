@@ -13,6 +13,7 @@ Fenêtre C2-MOTOREN-VORNE, compte 2. Demande du Chef, 14:05 : « les fonctionnal
 ## Fichiers
 À moi : `seite/motoren-vorn.js`, `seite/stil-zz5-motoren.css`, `seite/abnahme/test-27.mjs`, une ligne dans `reihenfolge.txt`.
 Touché chez d'autres, une ligne chacun :
+- `teile/b9-sim.js` (« Vom Ziel her ») : un Nachweis absent n'écarte plus personne dans le texte, sauf avec la Sperre (ordre du Chef, 14:00). C'est le texte ; le calcul est à C2-SPERRE.
 - `teile/a3-karte.js`, `lageMass()` : en plein écran, la hauteur de la bande compte dans la marge du haut.
 - `teile/b10-voraus.js`, `ausFristen()` : chaque délai porte aussi son premier jour (`ab`), pour que la plaque « Was kommt? » compte les jours.
 
