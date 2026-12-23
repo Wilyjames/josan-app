@@ -1,11 +1,11 @@
 // PLANSPIEL 1222 · ville-passation (K5) — la passation dans la fiche du profil : un bâtiment de cinq pièces (Übergabe → Gelesen →
 // Vertretung → Rückgabe → Zurück), les dossiers qui voyagent, et le résumé du retour. Les gestes (écrire, lire et reprendre, rendre)
 // sont ceux de l'écran existant UebergabeNotiz, avec ses portes et ses droits.
-import { Suspense, lazy, useState } from "react";
+import { Suspense, useState } from "react"; import { faul } from "../../../../../components/FaulerBildschirm.jsx";
 import Raum from "./Raum.jsx";
 import { NG, bisText, datumText, fuerProfil, rueckText } from "./modell.js";
 
-const Notiz = lazy(() => import("../../../../tagesbericht/components/UebergabeNotiz.jsx"));
+const Notiz = faul(() => import("../../../../tagesbericht/components/UebergabeNotiz.jsx"), { still: true });
 const PHASE = { geplant: "Geplant", laeuft: "Läuft", zurueck: "Zurück" };
 const WORT = { fertig: "erledigt", hier: "hier", offen: "kommt noch", fehlt: "fehlt", ungelesen: NG };
 const FARBE = { fertig: "#7FF0CC", hier: "#C9B8FF", offen: "#5B7588", fehlt: "#FFD08A", ungelesen: "#5B7588" };
