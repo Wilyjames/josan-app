@@ -148,7 +148,7 @@ describe("⑥ le texte", () => {
     "modules/fahrgemeinschaft/components/FgVorschlaege.jsx", "modules/statistik/components/WirtschaftCockpit.jsx",
     "modules/statistik/components/StatistikBereich.jsx", "modules/verwaltung/components/VerwaltungBereich.jsx",
     "modules/phasec/PhaseCSchirme.jsx", "modules/projekte/components/KontrolleVorbereiten.jsx",
-    "modules/zwillingRegler/vernetzung/ZwillingAuftraege.jsx"])("%s : l'effet demande la porte et repasse avec elle", (p) => {
+    "modules/material/components/MaterialVerfolgung.jsx", "modules/zwillingRegler/vernetzung/ZwillingAuftraege.jsx"])("%s : l'effet demande la porte et repasse avec elle", (p) => {
     const t = lies(p); expect(t).toMatch(/const automatik = useAutomatikDarf\(\)/); expect(t).toMatch(/if \([^\n]*!automatik\b[^\n]*\) return|if \(automatik\)/); expect(/[[ ]automatik(, geladen)?\]\)/.test(t), "Abhängigkeit").toBe(true);
   });
 });

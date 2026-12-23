@@ -73,7 +73,7 @@ function ladeKonfig() {
     } catch { /* app_config indisponible : on reste sur 'kv' */ }
   };
   // 30.10 K1-ABGEMELDET-POLL (Deploy 22:22Z) : sans session, ni lecture ni minuterie ; 401 ou SIGNED_OUT → arrêt ; SIGNED_IN/TOKEN_REFRESHED → reprise. Connecté : comme avant.
-  try { const lesenUndMerken = (darf) => { konfigLesung = lesen(darf); if (!ersteLesung) ersteLesung = konfigLesung; lesungMerken(konfigLesung); return konfigLesung; }; const poll = sitzungsPoll({ lesen: lesenUndMerken, ms: 5 * 60 * 1000 }); poll.starten(); } catch { /* hors navigateur */ }   // Vereinigung (K3-TRAIN-2, Auflage B/7) : der Takt der Abmeldung UND die Boot-Lesung der Welle — `konfigLesung` haelt die Zusage der Lesung, die der Takt ohnehin fuehrt, damit `appConfigZeilen` sie einmal weitergeben kann
+  try { const lesenUndMerken = (darf) => { konfigLesung = lesen(darf); if (!ersteLesung) ersteLesung = konfigLesung; lesungMerken(konfigLesung); konfigLesung.then((x) => fruehNochmal(x, () => lesenUndMerken(poll.darf))); return konfigLesung; }; const poll = sitzungsPoll({ lesen: lesenUndMerken, ms: 5 * 60 * 1000 }); poll.starten(); } catch { /* hors navigateur */ }   // Vereinigung (K3-TRAIN-2, Auflage B/7) : der Takt der Abmeldung UND die Boot-Lesung der Welle — `konfigLesung` haelt die Zusage der Lesung, die der Takt ohnehin fuehrt, damit `appConfigZeilen` sie einmal weitergeben kann
 } /** K4-WELLE : les lignes de la lecture groupée du démarrage (read_from, kv_spiegel, kollision_spur), ou undefined (pas de mode équipe, lecture tombée) — la planung les reprend au lieu de relire read_from. */ export async function appConfigZeilen() { ladeKonfig(); const p = konfigLesung; konfigLesung = null; const z = await p; return Array.isArray(z) ? z : undefined; }   // R5 (K4-PRÜFER-W) : la lecture du démarrage sert UNE fois ; un nouvel essai de la planung relit lui-même
 
 // ---------------------------------------------------------------------------
@@ -418,3 +418,10 @@ function karteKopie(k) { if (karteKopie.von !== k) { karteKopie.von = k; karteKo
 import { automatikTorLeserSetzen, automatikKarteGekommen } from "../lib/automatikTor.js"; automatikTorLeserSetzen(() => { ladeKonfig(); return konfigGeantwortet || !konfigAusstehend(); });
 /** « app_config a répondu », même sans ligne `read_from` : une réponse vide est une lecture (toutes les clés éteintes), une panne n'en est pas une. */
 let konfigGeantwortet = false; export function konfigHatGeantwortet() { return konfigGeantwortet || !!konfig; }
+/** K5, 23.12.2026 — LA PREMIÈRE LECTURE EST TOMBÉE (503, réseau) : sans ceci les automates attendraient le passage des 5 minutes. Tant qu'AUCUNE réponse n'est venue,
+ *  la carte est redemandée après 15 à 30 s, huit fois au plus, une seule horloge à la fois ; ensuite le rythme d'avant. 401 et « sans session » : jamais. */
+let fruehZahl = 0; let fruehUhr = null;
+function fruehNochmal(r, nochmal) {
+  if (Array.isArray(r) || r === true || r === "aus" || fruehUhr || fruehZahl >= 8 || konfigHatGeantwortet()) return;
+  fruehZahl += 1; fruehUhr = setTimeout(() => { fruehUhr = null; if (!konfigHatGeantwortet()) nochmal(); }, 15_000 + Math.random() * 15_000);
+}
