@@ -31,6 +31,11 @@ describe("qmLeitwerk", () => {
     expect(teil(q, 2).faelle.map((f) => f.id.split(":")[1])).toEqual(["z", "a", "b", "c"]); expect([q.n, q.ue]).toEqual([4, 1]);
     expect(q.satz).toBe("Nein: 1 Sache ist über der Frist.");
   });
+  it("sécurité : ce qu'on peut encore empêcher d'abord, le passé ensuite", () => {
+    const p = (id, tag) => e("pflicht_vor_einsatz", id, { tag, frist: tag, sid: id });
+    const l = teil(qmLeitwerk([p("alt", "2026-12-14"), p("spaet", "2026-12-27"), p("morgen", "2026-12-24"), p("heute", HEUTE)], { heute: HEUTE, abweichungen: [] }), 1).faelle;
+    expect(l.map((f) => f.id.split(":")[1])).toEqual(["heute", "morgen", "spaet", "alt"]); expect(l[3].sonst).toMatch(/vorbei/); expect(l[0].sonst).toBe("Die Schicht darf so nicht starten.");
+  });
   it("le nombre est celui des lignes ; stueck reste sur la ligne", () => {
     const q = qmLeitwerk([e("schicht_unbestaetigt", "gesamt", { anzahl: 7 })], { heute: HEUTE, abweichungen: [] });
     expect(teil(q, 2).zahl).toBe(1); expect(teil(q, 2).faelle[0].stueck).toBe(7);

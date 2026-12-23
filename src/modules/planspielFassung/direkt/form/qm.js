@@ -1,9 +1,11 @@
 // D2.qm : das Leitwerk des Quality Managers für die Seite. Nur Texte (durch s()) und Plätze: b = Baustelle, p = Person in D1 ; -1 = nicht in der Stadt.
-// Form : { ng } | { lage, satz, n, ue, t: [{ t, n, da, ue, leer, l: [Fall] }] } ; Fall wie in prets/QM-FORM.md, kurz benannt.
-export function qmForm(Q, { s, bsI, maI, schirm, offen }) {
+// Form : { ng } | { lage, satz, n, ue, t: [{ t, n, da, ue, leer, l: [Fall] }] } ; Fall wie in prets/QM-FORM.md, kurz benannt ; v = Adresse des Bildschirms in der App, null = für dieses Profil nicht offen.
+/** Der Montag der Woche eines Tages: Der Wochenplan öffnet sich dann schon in der richtigen Woche. */
+const montagVon = (t) => { if (!t) return null; const d = new Date(t + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() - (d.getUTCDay() + 6) % 7); return d.toISOString().slice(0, 10) }
+export function qmForm(Q, { s, bsI, maI, schirm, offen, weg }) {
   if (!Q) return null; if (Q.ng) return { ng: s(Q.ng) }
-  const x = (v) => (v == null ? null : s(v)), pfad = (z) => (offen(z.view) ? z.view : null)
+  const x = (v) => (v == null ? null : s(v)), auf = (f) => offen(f.ziel.view)
   const fall = (f) => ({ id: f.id, r: f.regel, a: s(f.art), t: s(f.was), wen: x(f.wen), wo: x(f.wo), ob: x(f.objekt), b: bsI(f.wo), p: maI(f.wen), sid: f.sid, tag: f.tag, seit: f.seit, bis: f.bis, ue: f.ueberfaellig ? 1 : 0, w: x(f.warum), so: x(f.sonst), wer: f.wer, tun: s(f.tun),
-    v: pfad(f.ziel), vn: pfad(f.ziel) ? s(schirm(f.ziel.view)) : null, st: f.stueck, z: f.schwere === 'rot' ? 'x' : f.schwere === 'orange' ? 'w' : 's', q: s(f.quelle), ...(f.stelle != null ? { weg: f.stelle, mal: f.mal } : {}) })
+    v: auf(f) ? weg(f.ziel.view, montagVon(f.tag)) : null, vn: auf(f) ? s(schirm(f.ziel.view)) : null, st: f.stueck, z: f.schwere === 'rot' ? 'x' : f.schwere === 'orange' ? 'w' : 's', q: s(f.quelle), ...(f.stelle != null ? { weg: f.stelle, mal: f.mal } : {}) })
   return { lage: Q.lage, satz: s(Q.satz), n: Q.n, ue: Q.ue, t: Q.teile.map((t) => ({ t: t.teil, n: s(t.name), da: t.gelesen ? 1 : 0, ue: t.ue, leer: s(t.leer), l: t.gelesen ? t.faelle.map(fall) : [] })) }
 }

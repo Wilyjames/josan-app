@@ -73,6 +73,8 @@ export const qmTeilVon = (regel) => (regelZeile(txt(regel)) || [0])[0];
 /** Jamais la personne ni le motif : l'écran dit la sorte de cas, où et jusqu'à quand. */
 const OHNE_PERSON = new Set(["bg_anzeige_frist", "krankmeldung"]);
 const objektName = (e) => { const o = L(e.objekte)[0]; return txt(typeof o === "string" ? o : o && (o.titel || o.title || o.name || o.bezeichnung)) || null; };
+/** Les règles qui empêchent une Schicht de commencer. Une Schicht déjà passée n'est plus à empêcher : elle a eu lieu ainsi, et la phrase le dit. */
+const SPERRT = new Set(["pflicht_vor_einsatz", "einweisung_fehlt"]);
 /** Une entrée de la file → un cas. Ce qui manque reste null. */
 function fallAus(e, heute) {
   const regel = txt(e.regel), z = regelZeile(regel), r = regelVon(regel), bis = tag10(e.frist) || tag10(e.tag);
@@ -81,7 +83,7 @@ function fallAus(e, heute) {
     id: txt(e.id), regel, teil: z ? z[0] : REST.teil, art: z ? z[1] : txt(r && r.text) || txt(e.text) || regel,
     was: (!zu && txt(e.text)) || (z && z[1]) || regel, wen: (!zu && txt(e.person)) || null, wo: txt(e.baustelle) || null, objekt: zu ? null : objektName(e), sid: txt(e.sid) || null,
     tag: tag10(e.tag), seit: tag10(e.beleg && e.beleg.zeit), bis, ueberfaellig: !!bis && bis < heute,
-    warum: (!zu && (txt(e.ursache) || txt(e.grund))) || null, sonst: z ? z[2] : null, wer: (z && z[3]) || txt(e.besitzer) || (r && r.besitzer) || null, tun: z ? z[4] : "Ansehen",
+    warum: (!zu && (txt(e.ursache) || txt(e.grund))) || null, sonst: SPERRT.has(regel) && tag10(e.tag) && tag10(e.tag) < heute ? "Diese Schicht ist vorbei. Der Nachweis fehlt weiter." : z ? z[2] : null, wer: (z && z[3]) || txt(e.besitzer) || (r && r.besitzer) || null, tun: z ? z[4] : "Ansehen",
     ziel: { view: txt(e.ziel) || "lage", anker: e.anker || null }, stueck: Number.isFinite(e.anzahl) && e.anzahl > 1 ? e.anzahl : 1, schwere: txt(e.schwere) || "info", quelle: "Entscheidungen",
   };
 }
@@ -108,9 +110,9 @@ function fallAusNk(n, alle, heute) {
 }
 
 const ordnung = (a, b) => (b.ueberfaellig - a.ueberfaellig) || String(a.bis || "9999").localeCompare(String(b.bis || "9999")) || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
+/** Dans la sécurité, ce qu'on peut encore empêcher passe avant : aujourd'hui, demain, la suite ; puis ce qui est passé. */
+const ordnungSicher = (heute) => (a, b) => (!(a.tag && a.tag >= heute) - !(b.tag && b.tag >= heute)) || (a.tag && b.tag && a.tag >= heute ? a.tag.localeCompare(b.tag) : 0) || ordnung(a, b);
 const plusTag = (t) => new Date(Date.parse(t + "T12:00:00Z") + 864e5).toISOString().slice(0, 10), zahl = (n, e, m) => `${n} ${n === 1 ? e : m}`;
-/** Les règles qui empêchent une Schicht de commencer. */
-const SPERRT = new Set(["pflicht_vor_einsatz", "einweisung_fehlt"]);
 
 function satzVon(teile, faelle, heute, ungelesen) {
   const morgen = plusTag(heute), je = (t) => new Set(faelle.filter((f) => SPERRT.has(f.regel) && f.tag === t).map((f) => f.sid || `${f.wo || ""}|${f.wen || f.id}`)).size, h = je(heute), m = je(morgen);
@@ -136,7 +138,7 @@ export function qmLeitwerk(eintraege, { heute, abweichungen = null } = {}) {
   if (register) for (const n of abweichungen) if (n && txt(n.id) && nkStatus(n) !== "geschlossen") faelle.push(fallAusNk(n, abweichungen, T));
   const einmal = faelle.filter((f) => !gesehen.has(f.id) && gesehen.add(f.id)).sort(ordnung);
   const teile = [...QM_TEILE, REST].map((t) => {
-    const gelesen = t.teil === 3 ? register || einmal.some((f) => f.teil === 3) : file, l = einmal.filter((f) => f.teil === t.teil);
+    const gelesen = t.teil === 3 ? register || einmal.some((f) => f.teil === 3) : file, l = einmal.filter((f) => f.teil === t.teil); if (t.teil === 1) l.sort(ordnungSicher(T));
     return { teil: t.teil, name: t.name, gelesen, zahl: gelesen ? l.length : null, ue: gelesen ? l.filter((f) => f.ueberfaellig).length : null, faelle: gelesen ? l : null, leer: t.leer };
   }).filter((t) => t.teil || L(t.faelle).length);
   if (!file) return { v: 1, lage: "ng", satz: "Ob alles so läuft, wie es soll, ist nicht gelesen.", n: null, ue: null, teile };
