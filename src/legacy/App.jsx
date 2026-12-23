@@ -9990,7 +9990,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
             title={loeschtBi===bi?tt("wird gelöscht …"):tt("Baustelle überall löschen: alle Wochen, mit allem, was dazugehört")}
             onClick={()=>delB(bi)}>{loeschtBi===bi?"⏳":"🗑 "+tt("Baustelle")}</button>}{/* 06-K1 : beschriftet wie „🗑 Zeile“, nicht ein „×“ neben „✕ Zuklappen“ */}
           {nurLesen&&<span className="hint" data-testid="kasten.nur-lesen">{tt(NUR_LESEN_PLAN)}</span>}<BearbeitetGerade art="baustelle" id={week.tag+"|"+bi} ich={!nurLesen}/><button className="k2-close" onClick={closeDetail}>✕ {tt("Zuklappen")}</button></div></div>{/* 06-K3 */}
-      <div className="k2-strip"><span className="k2-ic">⚑</span>
+      {openBi===bi&&schalterAn("baustelle:karte_1223")&&<BaustelleKarte week={week} bi={bi} data={data} drole={drole} statusMap={best.statusMap} statusLaedt={best.laedt} nichtGesendet={mae&&vw.urlaubFreigabenStand!=="laedt"?nichtGesendet:null} ausser={planAusser} waState={waState} lnState={lnState} oeffneZiel={oeffneZiel} tagZeigen={()=>setKastenTag(null)} zusatzOeffnen={(d)=>setZDetail({bi,d})} toast={toast}/>}<div className="k2-strip"><span className="k2-ic">⚑</span>
         <GeduldigesFeld className="k2-in flat" placeholder={tt("Besondere Anforderungen (z. B. Sehtest · Zufahrt Tor 3) …")} ankerName="kasten-hinweis"
           value={hinweise[hk]||""} readOnly={nurLesen} pruefen={()=>kastenUrteil(bi)} onCommit={(v)=>{if(!nurLesen)setHinweise({...hinweise,[hk]:v});}}/></div>{/* W1-h 06-M2 : une écriture par saisie (blur/Entrée), et le mois clos la refuse comme l'adresse */}
       <div className="k2-strip"><span className="k2-paar"><span className="k2-ic">📍</span>
@@ -12180,7 +12180,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
         setPlanKonflikte&&setPlanKonflikte(r&&r.offen&&r.offen.length?{tag:week.tag,liste:r.offen}:null);
         if(r&&r.gesetzt===false&&r.grund)throw new Error(r.grund);})}
       onSchliessen={()=>{umbasierteKonflikteVerwerfen(week.tag);setPlanKonflikte&&setPlanKonflikte(null);}}/></div>}{/* QCM PK.1 : « seulement la liste des remplaçants » — une LECTURE, au plan, qui ne rend rien si personne n'a remplace personne */}{qcmP1SchirmAn()&&<ErsatzListe woche={week}/>}
-    {openBi!=null&&week.blocks[openBi]&&<div className="k2-detail" id="k2-detail">{schalterAn("baustelle:karte_1223")&&<BaustelleKarte week={week} bi={openBi} data={data} drole={drole} statusMap={best.statusMap} statusLaedt={best.laedt} nichtGesendet={mae&&vw.urlaubFreigabenStand!=="laedt"?nichtGesendet:null} ausser={planAusser} waState={waState} lnState={lnState} oeffneZiel={oeffneZiel} tagZeigen={()=>setKastenTag(null)} zusatzOeffnen={(d)=>setZDetail({bi:openBi,d})} toast={toast}/>}{renderKasten(week.blocks[openBi],openBi)}</div>}
+    {openBi!=null&&week.blocks[openBi]&&<div className="k2-detail" id="k2-detail">{renderKasten(week.blocks[openBi],openBi)}</div>}
     {/* 01.10.2026 · LE GARDE-FOU QUI CACHAIT LE MANQUE (mesuré par l'agent L3).
         `lnState||{}` transformait « le flux classique n'a pas été lu » en « lu,
         aucune entrée », et plus aucun code de module ne pouvait retrouver la
