@@ -17,6 +17,7 @@
 //  handwegGlocke. Les cloches partent par `melde` du module : en tâche de fond, aucun geste ne les attend.
 // ============================================================
 import { schalterAn } from "../../lib/schalterKarte.js";
+import { tagDe } from "./fgTueren1111.js";
 
 export const FG_HANDFAHRTEN_GLOCKEN_SCHALTER = "fahrgemeinschaft:handfahrten_glocken_1121";
 function an() { try { return schalterAn(FG_HANDFAHRTEN_GLOCKEN_SCHALTER) === true; } catch { return false; } }
@@ -24,7 +25,7 @@ const FELDER = ["datum", "abfahrtZeit", "abfahrtOrt", "zielOrt", "baustelle", "f
 const tagVon = (x) => String(x || "").slice(0, 10);
 const stempel = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 const besatzung = (f) => [...new Set([f && f.fahrerId, ...((f && f.mitfahrer) || []).map((m) => m && m.maId)].filter(Boolean))];
-const beschreibung = (f) => `${f.zielOrt || f.baustelle} am ${f.datum}` + (f.abfahrtZeit ? ` · Abfahrt ${f.abfahrtZeit}` : "")
+const beschreibung = (f) => `${f.zielOrt || f.baustelle} am ${tagDe(f.datum)}` + (f.abfahrtZeit ? ` · Abfahrt ${f.abfahrtZeit}` : "")
   + (f.abfahrtOrt ? ` · Treffpunkt: ${f.abfahrtOrt}` : "");
 export const fahrtFahrerFehltGlockenId = (maId, tag) => `fahrt-fahrer-fehlt:${maId}:${tagVon(tag)}`;
 
@@ -73,7 +74,7 @@ export async function hfFahrerFehlt(maId, tag, betroffen, melde) {
   if (!an() || !maId || !(betroffen || []).length) return;
   await melde({ id: fahrtFahrerFehltGlockenId(maId, tag), an: "dispo:fahrgemeinschaft",
     typ: "fahrgemeinschaft_fahrer_fehlt", prioritaet: "wichtig", titel: "Fahrer fehlt — Schicht nicht durchgeführt",
-    text: `${betroffen.length} Fahrt(en) ohne Fahrer: ` + betroffen.map((f) => `${f.zielOrt || f.baustelle || "—"} am ${f.datum || "—"}`).join(" · ")
+    text: `${betroffen.length} Fahrt(en) ohne Fahrer: ` + betroffen.map((f) => `${f.zielOrt || f.baustelle || "—"} am ${tagDe(f.datum) || "—"}`).join(" · ")
       + " — Mitfahrer bleiben eingetragen, bitte neuen Fahrer setzen.",
     ziel: { view: "fahrgemeinschaft" } });
 }

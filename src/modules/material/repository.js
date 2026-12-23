@@ -39,7 +39,7 @@ import { clean } from "../../lib/format.js"; import { uebergabePruefen } from ".
 // `berlinTag` est l'autorite du depot pour « quel jour calendaire de Berlin
 // porte cet instant » (etalon n°252). Le verrou de mois la lit desormais au
 // lieu de couper une chaine ISO UTC.
-import { berlinTag } from "../../lib/dates.js"; import { verlustLage, verlustEntscheidGlockeAn, verlustMaEntschiedenNotif, verlustMaFehler, verlustMaStand, verlustNachtraeglichFehler, verlustTuerSenden, verlustText, VERLUST_TEXTE, VERLUST_NACHTRAEGLICH_WORT } from "./verlustNachtraeglich.js";   // H-MAT-VERLUST (12.11)
+import { berlinTag, berlinDatum } from "../../lib/dates.js"; import { verlustLage, verlustEntscheidGlockeAn, verlustMaEntschiedenNotif, verlustMaFehler, verlustMaStand, verlustNachtraeglichFehler, verlustTuerSenden, verlustText, VERLUST_TEXTE, VERLUST_NACHTRAEGLICH_WORT } from "./verlustNachtraeglich.js";   // H-MAT-VERLUST (12.11)
 // 04.09.2026, constructeur B (material) — LES TROIS RÈGLES DU 04.09 sur toute
 // porte NEUVE de ce module : le DROIT (darfSchreiben du domaine `material`,
 // surcharge de la direction comprise), le MOIS CLOS (abschlussRepository), le
@@ -468,7 +468,7 @@ const kv = {
         // nombres — rien à traduire, donc rien à perdre.
         titel: "Verbrauch weicht vom Plan ab",
         text: `${neu.name} · ${neu.menge} ${neu.einheit || ""} / ${geplant} · `
-          + `${neu.schicht.baustelle || ""} ${neu.schicht.tag || ""}`,
+          + `${neu.schicht.baustelle || ""} ${neu.schicht.tag ? berlinDatum(neu.schicht.tag) : ""}`,
         ziel: { view: "material" } });
     }
     try { queryClient.invalidateQueries({ queryKey: ["material"] }); } catch { /* hors React */ }
@@ -597,7 +597,7 @@ const kv = {
     materialMelden({ id: `mat-nicht-erhalten:${neu.schluessel}`, an: "dispo:material",
       typ: "material_nicht_erhalten", prioritaet: "kritisch",
       titel: "Material nicht erhalten",
-      text: `${neu.artikel || ""} · ${neu.baustelle || ""} ${neu.datum || ""} · ${neu.person || ""}`,
+      text: `${neu.artikel || ""} · ${neu.baustelle || ""} ${neu.datum ? berlinDatum(neu.datum) : ""} · ${neu.person || ""}`,
       ziel: { view: "material" } });
     try { queryClient.invalidateQueries({ queryKey: ["material"] }); } catch { /* hors React */ }
     return neu;

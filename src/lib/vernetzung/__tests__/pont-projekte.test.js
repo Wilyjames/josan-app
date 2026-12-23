@@ -30,9 +30,9 @@ describe("LOT 60 · ① partage du domaine projekte", () => {
   it("chaque Ablauf projekte avec suite a exactement une place", () => {
     const pj = Object.keys(ENDE).filter((a) => ABLAUF_DOMAENE[a] === "projekte");
     const tabelle = new Set(PROJEKTE.map((e) => e.ablauf));
-    expect(pj.filter((a) => !generisch.has(a) && !PONT_RETOUR.includes(a)).length).toBe(21);
+    expect(pj.filter((a) => !generisch.has(a) && !PONT_RETOUR.includes(a)).length).toBe(22);   // 23.12 : + projektAufsetzen, dont la fin n'est plus un retour (pas 7)
     for (const a of pj) expect([generisch.has(a), tabelle.has(a), PROJEKTE_EXPLIZIT.includes(a), a in PROJEKTE_NICHT, PONT_RETOUR.includes(a)].filter(Boolean).length, a).toBe(1);
-    expect(PROJEKTE.length).toBe(7); expect(PROJEKTE_EXPLIZIT.length).toBe(3); expect(Object.keys(PROJEKTE_NICHT).length).toBe(11);
+    expect(PROJEKTE.length).toBe(7); expect(PROJEKTE_EXPLIZIT.length).toBe(4); expect(Object.keys(PROJEKTE_NICHT).length).toBe(11);
     expect(PONT_DOMAENEN.projekte).toBe(PROJEKTE);
   });
   it("les doublons nommés sont bien dans la table plan (LOT 58)", () => {
@@ -109,6 +109,7 @@ describe("LOT 60 · ⑥ appels explicites", () => {
       "D2.anschlaege.erinnern": "src/modules/anschlaege/hooks.js",
       "D2.projektierung.schichtAusPlan": "src/modules/projektierung/components/PlanungAusSipla.jsx",
       "D2.projektierung.planLesen": "src/modules/projektierung/components/ProjektierungBereich.jsx",
+      "projekte.ablauf.projektAufsetzen": "src/modules/projekte/vertragsdaten.js",
     };
     expect(Object.keys(ORT).sort()).toEqual([...PROJEKTE_EXPLIZIT].sort());
     for (const [a, f] of Object.entries(ORT)) {

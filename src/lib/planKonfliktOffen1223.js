@@ -49,3 +49,9 @@ export function konfliktNachziehen(k, woche, eigene = []) {
   k.pfad = pfad; k.server = jetzt === undefined ? null : jetzt;
   return "offen";
 }
+
+/** Une case, une phrase : après une coupure, le bandeau a déjà nommé certaines cases avec leurs deux valeurs. Rend ce qui reste à dire, "" si tout l'est. */
+export function konfliktNochNichtGesagt(text, gesagt) {
+  const m = /^(.*? blieb offen\. )(.*)(\. Bitte im Wochenplan prüfen\.)$/s.exec(text); if (!m) return gesagt.includes(text) ? "" : text;
+  const rest = m[2].split(" · ").filter((x) => !gesagt.includes(x)); return rest.length ? m[1] + rest.join(" · ") + m[3] : "";
+}
