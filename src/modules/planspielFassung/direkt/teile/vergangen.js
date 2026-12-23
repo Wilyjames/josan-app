@@ -7,7 +7,7 @@ export const teil = {
   name: 'vergangen', braucht: ['Q'], gern: ['VERLAUF'], liefert: ['VERGANGEN'],
   tabellen: ['plan_wochen', 'schichten', 'schicht_zeilen', 'app_state#state:ln', 'app_state#state:durchfuehrung', 'kv_zeilen'],
   async rechne(K) {
-    const [W, LO, EF, { ketteAus }, { lnStand }, { dwKey, dsKey }] = await Promise.all([import('../../../../lib/woche.js'), import('../../../../lib/lohn.js'), import('../../../../lib/einFenster1222.js'),
+    const [W, LO, EF, { ketteAus }, { lnStand }, { dwKey, dsKey }] = await Promise.all([import('../../../../lib/woche.js'), import('../../../../lib/schichtKern.js'), import('../../../../lib/einFenster1222.js'),
       import('../../../planspiel1215/host/quellenLeser.js'), import('../../../planspiel1215/lesen/innen/modell1222/lnStand.js'), import('../../../durchfuehrung/logic.js')])
     const L0 = K.Q.leitstand
     if (!L0 || !Array.isArray(L0.weeks)) throw new Error('Der Wochenplan ist nicht gelesen')
