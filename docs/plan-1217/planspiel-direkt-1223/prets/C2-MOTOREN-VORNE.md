@@ -81,3 +81,9 @@ Vorschau et Autopilot ont la rangée de C2-PREMIUM-MODI : la mienne n'y montre q
 - « Dran » (Einsatzleitung, Verwaltung, Fuhrpark, Geschäftsführung) est écrit par la page pour les moteurs 1, 2, 4, 5, 7 et 8 ; pour « Was folgt? » et les Fristen de « Was kommt? » il vient de l'app.
 - **« Stimmen die Schätzungen? »** : l'app livre déjà la comparaison (`teile/kosten.js`, bloc `vergleich`), rien à brancher. Il lui faut des Tankanfragen approuvées avec un Beleg lisible et un montant proposé, et des séjours terminés avec montant payé et coût estimé. L'exemplaire d'essai porte maintenant ce bloc (inventé). Combien de comparaisons il y a en vrai : pas vu.
 - **111 fonctions** : `FONCTIONS-111-1223.md`.
+
+# Deux défauts vus par C2-PLAN-ABNAHME, corrigés (même fenêtre)
+- **« Was kostet es? »** : sans aucune distance connue, plus de « 0 € » ni « 0 km » ; la plaque dit « Entfernung nicht gelesen ». Une partie connue : « mindestens, 1 Fahrt ohne Entfernung ». La vraie cause est nommée. Les quatre phrases du moteur avaient le même défaut, corrigé aussi.
+- **Autopilot** : un profil qui n'a pas le droit de lire les règles lit « Für dein Profil nicht sichtbar », sans « ruft dich ». Une vraie pause (à la main, données trop vieilles, Wochenplan non lu) reste « Pause ».
+- **Épreuve** `test-46-wissen` 52/52 à 1440 et 390 (blocs G et H). Pas rejoué dans l'app d'essai de C2-PLAN-ABNAHME.
+- **Lire la vraie page** : `seite/abnahme/neun-saetze.mjs` reçoit une page déjà ouverte, rend plaque et phrases, noms et montants masqués avant de sortir du navigateur. COORD2 le joue.
