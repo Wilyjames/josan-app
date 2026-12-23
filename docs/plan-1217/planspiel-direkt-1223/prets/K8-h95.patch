@@ -1,5 +1,5 @@
 diff --git a/docs/plan-1217/planspiel-direkt-1223/seite/bezug.js b/docs/plan-1217/planspiel-direkt-1223/seite/bezug.js
-index 7a7818aa9df..68f4a059f2d 100644
+index 7a7818aa9df..58b791565c0 100644
 --- a/docs/plan-1217/planspiel-direkt-1223/seite/bezug.js
 +++ b/docs/plan-1217/planspiel-direkt-1223/seite/bezug.js
 @@ -35,7 +35,8 @@ const BEZUG = (() => {
@@ -18,8 +18,8 @@ index 7a7818aa9df..68f4a059f2d 100644
      const app = h.fahrt === 'app';
 -    const N = h.fahrt === 'ohne' ? null : app ? (b ? null : FA.minuten) : h.min != null ? h.min : wahl && v ? Math.max(1, Math.round(wahl.km / v * 60)) : null, machbar = N != null, eigen = machbar && !app && h.min != null;
 +    const N = h.fahrt === 'ohne' ? null : app ? (b ? null : FA.minuten) : h.min != null ? h.min : wahl && v ? Math.max(1, Math.round(wahl.km / v * 60)) : null, fahrtDa = N != null, eigen = fahrtDa && !app && h.min != null;
-+    /* Die Fahrt allein genügt nicht: Braucht sie nach der Regel ein Bett und ist keines vergeben, fährt niemand ab. Das Urteil der App (app) hat das Bett schon geprüft. */
-+    const bettZu = fahrtDa && !app && bettNoetig({ N, app, eigen, wahl }) && !(KA[b] && KA[b].bett && KA[b].bett.art === 'belegt'), machbar = fahrtDa && !bettZu;
++    /* Die Fahrt allein genügt nicht: Braucht sie nach der Regel ein Bett und ist keines vergeben, fährt niemand ab. Das gilt auch, wenn die App die Abfahrt schon freigibt. */
++    const bettZu = fahrtDa && bettNoetig({ N, app, eigen, wahl }) && !bettDa(b), machbar = fahrtDa && !bettZu;
      const zus = nah(zuMin(b ? Zt.antwortB : Zt.antwortA)), abf = machbar ? zus : null, ank = machbar ? abf + N : null, spaet = ank == null ? null : Math.max(0, ank - Zt.von), kommt = machbar && spaet < Zt.dauer && ank < ENDUHR;
      const gerettet = kommt ? Zt.gerettet[spaet] : 0, verloren = MIN - gerettet, ausgang = !kommt ? 'gescheitert' : b ? 'ausweich' : spaet > 0 ? 'verspaetet' : 'gelungen';
      /* die Karte: Sekunde der Zusage (Weg A 36 s, Weg B 45 s), der Ankunft, des Schichtbeginns und des Wechsels vom Auto auf die letzten Meter zu Fuß */
@@ -39,16 +39,20 @@ index 7a7818aa9df..68f4a059f2d 100644
      : !L.kommt ? `Abfahrt um ${hm(L.abf)} Uhr, ${L.N} Min. unterwegs: Das ist zu spät für diese Schicht. ${dauerT(MIN)} verloren.`
      : `Abfahrt um ${hm(L.abf)} Uhr, ${L.h.fahrt === 'fuss' ? 'Weg' : 'Fahrt'} ${L.N} Min., Ankunft um ${hm(L.ank)} Uhr: ` + (L.spaet ? `${zahl(L.spaet, 'Minute', 'Minuten')} nach Schichtbeginn. Am Ende der Schicht: ${dauerT(L.gerettet)} geleistet, ${dauerT(L.verloren)} verloren.` : `${Zt.von - L.ank ? zahl(Zt.von - L.ank, 'Minute', 'Minuten') + ' vor' : 'genau zum'} Schichtbeginn. Am Ende der Schicht: ${dauerT(L.gerettet)} geleistet.`));
  
-@@ -105,7 +108,7 @@ const BEZUG = (() => {
+@@ -105,8 +108,10 @@ const BEZUG = (() => {
    const FZS = () => (fz != null ? 'Eingetragen ist das Fahrzeug ' + OBJ[fz].n + '.' : 'Für die Schicht ist kein Fahrzeug eingetragen.');
    const FUNKS = () => { const a = D.funk.baustelle.length, l = D.funk.lager.length; return (a ? zahl(a, 'Funkgerät ist', 'Funkgeräte sind') + ' schon auf der Baustelle' : 'Auf der Baustelle ist kein Funkgerät eingetragen') + (l ? ', ' + zahl(l, 'liegt', 'liegen') + ' im Lager bereit.' : ', im Lager liegt keins für sie bereit.'); };
    const bettNoetig = L => { const g = typeof KOSTEN !== 'undefined' && KOSTEN.bettRegel ? KOSTEN.bettRegel() : { km: 400, min: 180 }; return L.N >= g.min || (L.app && FA.km != null && FA.km >= g.km) || (!L.eigen && !!L.wahl && L.wahl.km >= g.km); };
 -  const bettWort = () => { const L = lauf(); if (!L.machbar) return D.bett.stand === 'pruefen' ? 'zu prüfen (' + D.bett.gruende.join(', ') + ')' : D.bett.kandidat ? 'nach der Regel der App nötig' : 'nach der Regel der App nicht nötig';
-+  const bettWort = () => { const L = lauf(); if (!L.fahrtDa) return D.bett.stand === 'pruefen' ? 'zu prüfen (' + D.bett.gruende.join(', ') + ')' : D.bett.kandidat ? 'nach der Regel der App nötig' : 'nach der Regel der App nicht nötig';
-     const g = typeof KOSTEN !== 'undefined' && KOSTEN.bettKurz ? KOSTEN.bettKurz() : 'Fahrt über 3 Std. oder 400 km'; return bettNoetig(L) ? `zu suchen (${g})` : `nicht nötig (${L.h.fahrt === 'fuss' ? 'Weg' : 'Fahrt'} ${L.N} Min. in der Probe; ein Bett braucht es erst bei: ${g})`; };
+-    const g = typeof KOSTEN !== 'undefined' && KOSTEN.bettKurz ? KOSTEN.bettKurz() : 'Fahrt über 3 Std. oder 400 km'; return bettNoetig(L) ? `zu suchen (${g})` : `nicht nötig (${L.h.fahrt === 'fuss' ? 'Weg' : 'Fahrt'} ${L.N} Min. in der Probe; ein Bett braucht es erst bei: ${g})`; };
++  /* vergeben: vom Rechenkern belegt oder, für den ersten Weg, von der App nachgewiesen (D.bett.vergeben) */
++  const bettDa = b => (!!KA[b] && !!KA[b].bett && KA[b].bett.art === 'belegt') || (!b && !!D.bett && D.bett.vergeben === true);
++  const bettWort = () => { const L = lauf(); if (!L.fahrtDa) return D.bett.stand === 'pruefen' ? 'zu prüfen (' + D.bett.gruende.join(', ') + ')' : D.bett.kandidat ? 'nach der Regel der App nötig, ' + (D.bett.vergeben ? 'vergeben' : 'nicht vergeben') + ' (' + D.bett.gruende.join(', ') + ')' : 'nach der Regel der App nicht nötig';
++    const g = typeof KOSTEN !== 'undefined' && KOSTEN.bettKurz ? KOSTEN.bettKurz() : 'Fahrt über 3 Std. oder 400 km'; return bettNoetig(L) ? (bettDa(L.b) ? `vergeben (nötig: ${g})` : `zu suchen, nötig (${g})`) : `nicht nötig (${L.h.fahrt === 'fuss' ? 'Weg' : 'Fahrt'} ${L.N} Min. in der Probe; ein Bett braucht es erst bei: ${g})`; };
    const stdA = () => stdM(D.summe.minuten);
  
-@@ -119,17 +122,17 @@ const BEZUG = (() => {
+   /* ---------- der Zustand zu einer Sekunde der Karte: folgt allein aus der Rechnung und der Zeit ---------- */
+@@ -119,17 +124,17 @@ const BEZUG = (() => {
      const zn = spaetW ? 'Verloren' : 'In Gefahr', zv = spaetW ? dauerT(weg) : gefahr ? dauerT(gefahr) : '0 Std.', zc = spaetW ? 'gelb' : gefahr ? 'rot' : 'ink', ze = spaetW ? 'durch die Verspätung' : !gefahr ? '' : ende ? 'nicht geleistet' : tot ? 'Posten nicht besetzt' : 'eine Schicht';
      /* drei getrennte Dinge: die Zusage, die Abfahrt, die Stunden */
      const zs = !gefragt ? ['noch nicht angefragt', 'soft', ''] : zus ? ['da (Probe)', 'mint', (L.b ? 'Weg B: ' : '') + nP + ', ' + hm(L.zus) + ' Uhr'] : absage ? ['Absage (Probe)', 'gelb', 'Weg B ist angefragt: ' + nP] : ['angefragt', 'gelb', nA];
@@ -67,11 +71,11 @@ index 7a7818aa9df..68f4a059f2d 100644
 -      ['unterkunft', LB('unterkunft'), L.machbar ? (bettNoetig(L) ? 'offen' : 'okP') : 'offen', L.machbar ? 'Probe' : 'App', 'Bett: ' + bettWort() + '.' + (kand.bett ? ' Rechenkern: ' + kand.bett.text + '.' : '')],
 +      ['fahrzeug', LB('fahrzeug'), tr, L.fahrtDa && !L.app ? 'Probe' : 'App', L.app && L.machbar ? 'Die App hat zum Fahrzeug nichts offen. ' + FZS() : L.fahrtDa ? (auto ? 'Eigenes Auto, Führerschein bestätigt (Probe). In der App ist für die Schicht kein Fahrzeug eingetragen.' : 'Zu Fuß: kein Fahrzeug nötig (Probe).') : `${FZS()} Führerschein von ${nP}: ${kand.schein === 'gueltig' ? 'gültig' : 'nicht eingetragen'}.`],
 +      ['fahrt', LB('fahrt'), tr, L.fahrtDa && !L.app ? 'Probe' : 'App', L.bettZu ? `${artW(L, 1)} (Probe): ${L.N} Min. (${herkunft(L)}). Die Abfahrt ist gesperrt: ${zuGrund(L)}.` : L.machbar ? fahrtWort(L) : URT && URT.fahrt ? 'Fahrzeit: ' + fahrtApp() + '. Die Abfahrt ist trotzdem gesperrt: ' + zuGrund() + '.' : 'Die Fahrzeit ist nicht gelesen. Keine Fahrt ist bestätigt.'],
-+      ['unterkunft', LB('unterkunft'), L.bettZu ? (tot ? 'aus' : 'fehlt') : L.machbar ? (bettNoetig(L) ? 'offen' : 'okP') : 'offen', L.fahrtDa ? 'Probe' : 'App', 'Bett: ' + bettWort() + '.' + (kand.bett ? ' Rechenkern: ' + kand.bett.text + '.' : '')],
++      ['unterkunft', LB('unterkunft'), L.bettZu ? (tot ? 'aus' : 'fehlt') : L.machbar ? (bettNoetig(L) ? 'ok' : 'okP') : 'offen', L.fahrtDa ? 'Probe' : 'App', 'Bett: ' + bettWort() + '.' + (kand.bett && kand.bett.art !== 'nicht_noetig' ? ' Rechenkern: ' + kand.bett.text + '.' : '')],
        ['material', LB('material'), 'ng', 'App', 'Für diese Schicht prüft der Rechenkern kein Material. ' + FUNKS()],
      ];
      const br = {}; if (i >= 3) bed.forEach(([k, , w]) => { if (BRK[k]) { if (w === 'aus' || (w === 'fehlt' && zus)) br[k] = 'x'; else if (w === 'fehlt' || w === 'offen') br[k] = 'w'; } });
-@@ -152,7 +155,7 @@ const BEZUG = (() => {
+@@ -152,7 +157,7 @@ const BEZUG = (() => {
        : `${nMa(ers)} hat abgesagt (Probe). Weg B ist angefragt: ${nP}. Die Antwort kommt um ${Zt.antwortB} Uhr.`; };
    const kontrollSatz = Q => { const L = Q.L, nP = nMa(L.p), K = 'Kontrolle um ' + U[6][1] + ' Uhr: ';
      return Q.da ? `${K}${nP} ist seit ${hm(L.ank)} Uhr da. Nichts ist mehr in Gefahr.`
@@ -80,7 +84,7 @@ index 7a7818aa9df..68f4a059f2d 100644
        : L.machbar ? `${K}${nP} ist seit ${hm(L.abf)} Uhr unterwegs. Ankunft um ${hm(L.ank)} Uhr gerechnet. ${stdA()} bleiben bis dahin in Gefahr.`
        : `${K}Niemand ist unterwegs. Der Posten ${D.rolle} ist nicht besetzt. ${stdA()} bleiben in Gefahr.`; };
    const ankunftSatz = L => (L.spaet ? `Ankunft auf „${nBs()}“ um ${hm(L.ank)} Uhr, ${zahl(L.spaet, 'Minute', 'Minuten')} nach Schichtbeginn. Der Posten ${D.rolle} ist besetzt. ${dauerT(L.verloren)} sind verloren, ${dauerT(L.gerettet)} bleiben: In der Woche sind ${stdK(D.lage.nach.gedeckt + L.gerettet)} gedeckt.`
-@@ -173,7 +176,7 @@ const BEZUG = (() => {
+@@ -173,7 +178,7 @@ const BEZUG = (() => {
      return L.kommt ? `Ende der Probe: Der Nachweis über ${dauerT(L.gerettet)} ist eingegangen, geprüft ist er noch nicht.${D.ln.blatt.length ? '' : ' In der Kopie von heute gibt es für diese Schicht noch keinen Nachweis.'}` : `Ende der Probe: Es ist kein Nachweis eingegangen. Ausgang: gescheitert. ${ausgangSatz(L)}`;
    };
    /* das Protokoll: jede Zeile mit ihrer Sekunde ; die Uhr dazu kommt aus der Rechnung. Jede Änderung der Zahlen hat hier ihre Zeile. */
@@ -89,7 +93,7 @@ index 7a7818aa9df..68f4a059f2d 100644
    const FAKTEN = () => { const L = lauf(), nA = nMa(ers), nP = nMa(L.p), fuss = L.h.fahrt === 'fuss', R = D.rolle;
      const zusS = (n, um) => `Zusage von ${n} um ${um} Uhr (Probe). ` + (L.machbar ? `${fuss ? 'Abmarsch zu Fuß' : L.app ? 'Abfahrt' : 'Abfahrt mit dem Auto'} um ${hm(L.abf)} Uhr (Probe). ${fuss ? 'Weg' : 'Fahrt'} ${L.N} Min.: Ankunft um ${hm(L.ank)} Uhr gerechnet.` : 'Abfahrt gesperrt: ' + zuGrund() + '.');
      const begS = `Schichtbeginn ${hm(Zt.von)} Uhr: ` + (L.tA != null && L.tA < L.tB ? `Der Posten ${R} ist besetzt, das Team arbeitet.` : L.machbar ? `Der Posten ${R} ist noch nicht besetzt. ${nP} ist unterwegs.` : `Der Posten ${R} ist nicht besetzt. Der Rechenkern zählt die ganze Schicht als offen (${stdA()}).`);
-@@ -283,16 +286,16 @@ const BEZUG = (() => {
+@@ -283,16 +288,16 @@ const BEZUG = (() => {
        i >= 2 && opt ? zeilen([['Gerechnet', zahl(D.optionen.length, 'Weg', 'Wege') + (D.suche && D.suche.vollstaendig ? ', Suche vollständig' : '')], ['Bester Weg', txt(opt.satz)], opt.zuBestaetigen.length ? ['Noch zu bestätigen', txt(opt.zuBestaetigen.join('; '))] : null, i >= 5 ? ['Ausgang der Probe', ausgangChip(L) + ' ' + ausgangSatz(L)] : null]) : ''];
      if (h === 'mitarbeiter') return [i === 0 ? 'In der Probe ist hier noch nichts passiert.' : i <= 2 ? `Angenommen: ${nAus()} ist am ${TAGN} nicht einsetzbar. Das ist eine Annahme für die Probe, keine Meldung über diese Person.` : i <= 4 ? `${E} hat den Vorschlag. Die Antwort fehlt noch.` : lageKurz(Q), ''];
      if (h === 'unterkunft') { const r = D.bett.regel, s = D.bett.standard; return [i < 4 ? 'In der Probe ist hier noch nichts angefragt.' : `Braucht ${L.b && Q.absage ? nP : E} ein Bett für diese Nacht? Das Bett ist ${bettWort()}.`,
@@ -109,7 +113,7 @@ index 7a7818aa9df..68f4a059f2d 100644
            wq ? ['Bedingung „' + wq.label + '“ in der ganzen Woche', wocheWort(wq)] : null])]; }
      if (h === oBs) return [i <= 4 ? ['Die Schicht ist geplant.', `Der Posten ${D.rolle} ist offen. Die Tür „Besetzung“ bleibt zu.`, `Der Posten ${D.rolle} ist offen. Die Einsatzleitung sucht Ersatz.`, `Vorgeschlagen ist ${E}. Die Zusage fehlt noch.`, `Vorgeschlagen ist ${E}. Die Zusage ist angefragt.`][i]
        : i >= 7 ? (L.kommt ? (i === 7 ? (ECHTENDE ? 'Schichtende.' : 'In der Probe ist die Leistung erbracht.') + ' Der Nachweis geht zum LN-Management.' : 'Der Nachweis ist beim LN-Management eingegangen.') : 'Die Schicht ist nicht geleistet worden. Es gibt keinen Nachweis.')
-@@ -381,7 +384,7 @@ const BEZUG = (() => {
+@@ -381,7 +386,7 @@ const BEZUG = (() => {
    const dreiTeil = Q => `<div class="bz3">${[['Zusage', Q.zs], ['Abfahrt machbar?', Q.ab], ['Stunden', Q.sd]].map(([n, q]) => `<span style="--t:${C[q[1]]}"><small>${n}</small><b>${q[0]}</b>${q[2] ? `<em>${q[2]}</em>` : ''}</span>`).join('')}</div>`;
    const ausgangTeil = L => `<div class="bza" style="--t:${C[AUSG[L.ausgang][1]]}" data-ausgang="${L.ausgang}"><small>Ausgang der Probe</small><b>${AUSG[L.ausgang][0]}</b><span>${ausgangSatz(L)}</span></div>`;
    function tafel() {
@@ -118,7 +122,7 @@ index 7a7818aa9df..68f4a059f2d 100644
      let h = teil(`<div class="split">${chip('Probe', C.lila)}<small>Bezugsminute · ${WT} ${D.schicht.tag}</small></div><div class="split bzk"><h2>${X.n}</h2>${chip(Q.uhr + ' Uhr', C[X.p])}</div><p class="bzwo">${ico(icV(X.o))}<span>${X.wo()}</span><small>Schritt ${i + 1} von ${ST.length}</small></p><p>${satz(Q)}</p><div class="kv"><span><small>Gedeckt (Woche)</small><b style="color:${C.mint}">${stdK(Q.gedeckt)}</b></span><span><small>${Q.zn}</small><b style="color:${C[Q.zc]}">${Q.zv}</b></span><span><small>Offen (Woche)</small><b>${stdK(Q.offen)}</b></span></div>${dreiTeil(Q)}${ausgangTeil(L)}`);
      const tun = T && T.art === 'bezug'
        ? `<div class="tun">${kn('tourVor', T.fertig ? 'Fertig' : 'Weiter zum nächsten Halt', 'next')}<div class="paar">${tourKnopf2()}${kn('tourEnde', 'Tour beenden', 'close', 'neben')}</div></div>`
-@@ -391,7 +394,7 @@ const BEZUG = (() => {
+@@ -391,7 +396,7 @@ const BEZUG = (() => {
  <div class="bzbed">${Q.bed.map(([k, n, w, her, d]) => `<div style="--t:${C[BEDW[w][1]]}" data-bed="${k}" data-st="${w}"><i></i><b>${n}</b><em>${BEDW[w][0]}</em><u>${her}</u><small>${d}</small></div>`).join('')}</div>
  <div class="bzh"><small>Antwort der Person</small><div class="chips">${wk('bezugH:antwort:ja', 'Weg A sagt zu', HY.antwort === 'ja', 'Probe')}${ersB >= 0 ? wk('bezugH:antwort:b', 'Weg A sagt ab, Weg B sagt zu', HY.antwort === 'b', 'Probe') : ''}</div>
  <small>Fahrt zur Baustelle</small><div class="chips">${FA ? wk('bezugH:fahrt:app', 'laut App', HY.fahrt === 'app', 'so steht es in der App') : ''}${wk('bezugH:fahrt:ohne', 'nicht bestätigt', HY.fahrt === 'ohne', FA ? 'Probe' : 'so steht es in der App')}${wk('bezugH:fahrt:auto', 'mit dem Auto', HY.fahrt === 'auto', 'Probe')}${wk('bezugH:fahrt:fuss', 'zu Fuß', HY.fahrt === 'fuss', 'Probe')}</div>
