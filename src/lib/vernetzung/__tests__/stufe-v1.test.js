@@ -37,6 +37,9 @@ const V2_LESER = ["src/lib/autopilot/autopilot.js", "src/lib/zwilling/katalog.js
   // + 22.12 (K7, compte 4, clé planspiel:ville_autopilot_1222 AUS : non chargé) : les traces de l'autopilote lisent la table générée
   //   ABLAUF_DOMAENE (domaenen.gen.js) pour nommer le domaine d'un ordre — fichier pur, aucun exécuteur ; gardé ci-dessous
   "src/modules/planspiel1215/host/plan1222/ville-autopilot/spuren.js",
+  // + 23.12 (h96, le direct) : la page lit les niveaux réglés par la porte de lecture (leserRpc.js) , trois tables générées et le délai d’un Ja (jaVeraltet1220.js) ; aucun
+  //   ordre, aucun exécuteur — gardé ci-dessous
+  "src/modules/planspielFassung/direkt/bauer/ged.js", "src/modules/planspielFassung/direkt/teile/ablaufBild.js",
   "src/modules/planspiel1215/lesen/zentrale.js"].sort();   // + V6.verw.2 : l'inscription lit le niveau réglé (lauf.js, import dynamique sous la clé)   // + V5 : la carte des ordres   // + V3 : la carte des clés, l'écran des plafonds
 
 describe("VERNETZUNG V1 · stufeFuer : un ordre, une réponse", () => {
@@ -93,6 +96,15 @@ describe("VERNETZUNG V1 · fichier pur et clé AUS", () => {
     const t = fs.readFileSync(path.join(RACINE, "src/modules/planspiel1215/host/plan1222/ville-autopilot/spuren.js"), "utf8");
     expect([...t.matchAll(/^import .*lib\/vernetzung\/.*$/gm)].map((m) => m[0])).toEqual(['import { ABLAUF_DOMAENE } from "../../../../../lib/vernetzung/domaenen.gen.js";']);
     expect(t).not.toMatch(/import\(|stufeHandeln|auftragAusfuehren|neinSagen|AUFTRAG_PORTEN/);
+  });
+  it("le direct (planspielFassung) ne prend de la Vernetzung que la lecture et des tables : ni oui, ni non, ni ordre", () => {
+    const D = "src/modules/planspielFassung/direkt/", liest = (f) => fs.readFileSync(path.join(RACINE, D + f), "utf8");
+    const aus = (t) => [...new Set([...t.matchAll(/lib\/vernetzung\/([\w./]+)/g)].map((m) => m[1]))].sort();
+    const ged = liest("bauer/ged.js"), bild = liest("teile/ablaufBild.js");
+    expect(aus(ged)).toEqual(["jaVeraltet1220.js"]);
+    expect(aus(bild)).toEqual(["autoMax.gen.json", "ereignisse.gen.js", "leserRpc.js", "luecken.gen.js"]);
+    expect([...bild.matchAll(/leserAufruf\('(\w+)'/g)].map((m) => m[1])).toEqual(["zwilling_ablauf_stufen_lesen"]);
+    for (const t of [ged, bild]) expect(t).not.toMatch(/stufeHandeln|auftragAusfuehren|neinSagen|AUFTRAG_PORTEN|\.(insert|update|upsert|delete)\(/);
   });
   it("domaenen.gen.js est à jour (généré par script)", () => {
     expect(() => execFileSync("node", ["scripts/vernetzung/domaenen-bauen.mjs", "--check"], { cwd: RACINE, encoding: "utf8" })).not.toThrow();
