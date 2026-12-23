@@ -4,6 +4,7 @@
 .maapp [data-tank-premium="1214"] .mx-sec-h{padding:0.875rem 1rem 0.375rem;align-items:center}
 .maapp [data-tank-premium="1214"] .mx-lead{margin:0.25rem 1rem 0.375rem;line-height:1.4}
 .maapp [data-tank-premium="1214"] .mx-sec-h .tkp-badge{margin-left:0.25rem;display:inline-flex;align-items:center;justify-content:center;min-width:1.5rem;height:1.5rem;padding:0 0.5rem;border-radius:999rem;background:var(--mx-gold-tief);color:var(--flaeche);font-size:var(--mx-fs-xs);font-weight:var(--mx-fw-stark);font-variant-numeric:tabular-nums;overflow:visible}
+html[data-tel-premium][data-tel-premium] .maapp [data-tank-premium="1214"] .mx-sec-h .tkp-badge{color:var(--flaeche);font-weight:var(--mx-fw-stark)} /* MA-TELEFON 23.12 : t2-mitarbeiter.css grisait le chiffre sur l'or */
 .maapp [data-tank-premium="1214"] .tkp-hilfe{overflow-wrap:anywhere}
 .maapp [data-tank-premium="1214"] .mx-tkk{padding-top:0;padding-bottom:0.25rem}
 .maapp [data-tank-premium="1214"] .mx-tkv{display:inline-block;margin:0.25rem 1rem 0.625rem}

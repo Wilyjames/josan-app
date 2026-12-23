@@ -26,7 +26,7 @@
 // ============================================================
 import { dokumentAblage, DOKUMENTE_KEY } from "./ablage.js";
 import { normDokument, aktuelleVersion } from "./objekt.js";
-import { einsaetzeDesDokuments } from "../sakra-mappe.js";
+import { einsaetzeDesDokuments, isoOderLeer, tagDesEinsatzes } from "../sakra-mappe.js";
 import { weekEinsaetze } from "../woche.js";
 import { clean, gleicherName } from "../format.js";
 import { DEMO, istTeamModus, ausstehendeSchreibungen } from "../storage.js";
@@ -73,6 +73,30 @@ export function maRelevanteWurzeln(data, koepfe, person = {}, auch = []) {
   return raus;
 }
 
+// MA-2 · 23.12.2026 — die Wurzeln, die am KOPF nicht zu entscheiden sind. Der Plan des Mitarbeiters trägt nur seine Kästen ;
+// ein Dokument am anderen Kasten derselben Baustelle nennt seine Kästen (`baustellen`) erst in der ganzen Kette, nicht im Kopf.
+// Solche Ketten werden mitgelesen und DANN nach derselben Regel behalten oder weggelassen. Eng gehalten : nur ein Kasten, der
+// hier leer ist, nur Tage mit eigener Schicht, nur seine A-Nummer (wenn der Kopf eine nennt), nur die letzten UNKLAR_TAGE.
+export const UNKLAR_TAGE = 21;
+export function maUnklareWurzeln(data, koepfe, person = {}, jetzt = new Date()) {
+  const name = clean(person && person.name), seit = isoOderLeer(new Date(jetzt.getTime() - UNKLAR_TAGE * 86400000));
+  const belegt = new Set(), meine = [];
+  for (const w of data && Array.isArray(data.weeks) ? data.weeks : []) for (const e of (w ? weekEinsaetze(w) : [])) {
+    belegt.add(`${clean(w.tag)}|${e.block}`);
+    if (e && clean(e.name) && gleicherName(e.name, name)) meine.push({ tag: tagDesEinsatzes(w, e), anr: clean(e.anr).toUpperCase() });
+  }
+  const gruppen = new Map();
+  for (const roh of Array.isArray(koepfe) ? koepfe : []) { const n = normDokument(roh); if (!n || !n.id) continue; const k = n.wurzel || n.id; if (!gruppen.has(k)) gruppen.set(k, []); gruppen.get(k).push(n); }
+  const raus = new Set();
+  for (const [w, kette] of gruppen) {
+    const d = aktuelleVersion(kette, w), z = d && d.zeitraum;
+    if (!d || !z || Array.isArray(z.tage) || !clean(d.baustelle) || belegt.has(clean(d.baustelle)) || Array.isArray(d.baustellen)) continue;
+    const von = isoOderLeer(z.von), bis = isoOderLeer(z.bis), anr = clean(d.anr).toUpperCase();
+    if (von && bis && bis >= seit && meine.some((e) => e.tag >= von && e.tag <= bis && (!anr || e.anr === anr))) raus.add(w);
+  }
+  return raus;
+}
+
 let tuerFehlt = false;
 const standardRpc = async (name, args) => (await import("../../supabase.js")).supabase.rpc(name, args);
 
@@ -104,10 +128,16 @@ export async function maDokumenteLesen({ data, person, auch = [], rpc = standard
       // (dokumente_ma_koepfe_lesen se lit dans koepfeHolen — même ordre qu'avant à la première lecture)
       if (k.error) { if (!ma && (k.status === 404 || /PGRST202|42883/.test(String(k.error.code || "")))) tuerFehlt = true; }
       else if (k.data && Array.isArray(k.data.liste)) {
-        const wurzeln = [...maRelevanteWurzeln(data, k.data.liste, person, auch)];
+        const sicher = maRelevanteWurzeln(data, k.data.liste, person, auch), unklar = maUnklareWurzeln(data, k.data.liste, person);
+        const wurzeln = [...new Set([...sicher, ...unklar])];
         if (!wurzeln.length) { dokumenteServerGelesen(true); return []; }
         const v = await kettenHolen(rpc, kk, wurzeln);   // ma → dokumente_ketten_der_ids, sinon dokumente_ketten_lesen ; rien de neuf et mêmes racines → les chaînes gardées
-        if (!v.error && v.data && Array.isArray(v.data.liste)) { dokumenteServerGelesen(true); return v.data.liste.map(normDokument).filter(Boolean); }
+        if (!v.error && v.data && Array.isArray(v.data.liste)) {
+          dokumenteServerGelesen(true); const liste = v.data.liste.map(normDokument).filter(Boolean);
+          if (wurzeln.length === sicher.size) return liste;
+          const doch = maRelevanteWurzeln(data, liste, person, auch);   // jetzt mit `baustellen`
+          return liste.filter((d) => { const w = d.wurzel || d.id; return sicher.has(w) || doch.has(w); });
+        }
       }
     } catch { /* réseau : le catalogue, comme avant */ }
   }

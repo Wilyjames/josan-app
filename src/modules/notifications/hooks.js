@@ -3,6 +3,7 @@
 //  (PLAN-V2 §4.1 : invalidations par broadcast debouncé, jamais
 //  de polling). En démo/local le broadcast est un no-op propre.
 // ============================================================
+import { letzteMitfahrerAntwort } from "./mitfahrerZurueck.js";
 import { glockeSelect } from "./glockeNoetig.js";   /* 08.12 : le select de la cloche (glocke:noetig_1208) — AUS rend alsGelesenVorStichtag (stichtag.js) lui-même */ import { glockeFrischAn, GLOCKE_FRISCH_RUHIG_MS } from "../../lib/glockeFrisch.js";
 import { useEffect, useMemo } from "react";
 import { useQuery, replaceEqualDeep } from "@tanstack/react-query";
@@ -184,7 +185,7 @@ export function useNotifications(who, { userId, lesemarkierung = false } = {}) {
     };
     const jetzt = () => new Date().toISOString();
     return {
-      list: erinnerungMarkieren(q.data || [], who),   // K3-FIX-BEISEITE 29.10 : « Erinnerung » seulement là où le serveur prend la Frist (logic.js)
+      list: erinnerungMarkieren(letzteMitfahrerAntwort(q.data || []), who),   // K3-FIX-BEISEITE 29.10 : « Erinnerung » seulement là où le serveur prend la Frist (logic.js)
       laedt: q.isLoading,
       // Wortlaut 531 : une liste vraiment LUE (pas le vide du chargement ni
       // celui d'une erreur) — la cloche ne juge une arrivée que sur elle.
