@@ -39,6 +39,13 @@ describe('planspielFassung · direkt · Kopfzahlen (G11)', () => {
     expect(p.je.reduce((n, x) => n + x.plan, 0)).toBe(p.plan); expect(p.gruende.map((g) => g.grund).sort()).toEqual(['Durchführung nicht eingetragen', 'Niemand eingeteilt'])
   })
   it('Fälle nicht gelesen: nichts Erfundenes, die Lücke bleibt', () => { const o = kopfZahlen({ schichten: W, faelle: null, heute: H, uhr: '14:00' }); expect([o.dringend, o.luecke.moeglich, o.luecke.netto, o.luecke.nichtGerechnet]).toEqual([null, null, null, null]); expect(o.ng).toEqual(['Fälle nicht gelesen']); expect(o.luecke.kommt.std).toBe(32) })
+  it('eine Quelle nicht gelesen: „mindestens“, mit ihrem Namen; keine falsche Ruhe', () => {
+    const zu = [['person', 'Person'], ['fahrzeug', 'Fahrzeug']], q = (l) => kopfZahlen({ schichten: l, faelle: [], heute: H, uhr: '14:00' }).luecke
+    const l = q([S('i', '2026-12-25', { ungelesen: zu }), S('k', '2026-12-25', { ungelesen: [zu[1]], zusage: 'offen', ohneJa: 3 }), S('d', H, { plan: 'nein', ungelesen: zu }), S('a', '2026-12-21', { ungelesen: zu })])
+    expect(l.ng).toEqual([{ id: 'person', name: 'Person', schichten: 1, std: 8 }, { id: 'fahrzeug', name: 'Fahrzeug', schichten: 2, std: 13 }]); expect(l.kommt.std).toBe(11); expect(q([S('i', '2026-12-25')])).not.toHaveProperty('ng')
+    const o = { id: 's', name: 'T', stunden: 8, weg: [], zeit: '07:00–15:00 Uhr', bedingungen: [{ id: 'person', titel: 'Person', zustand: 'offen', text: 'nicht gelesen: Nachweise' }, { id: 'fahrt', titel: 'Fahrt', zustand: 'offen', text: 'noch offen' }, { id: 'system', titel: 'System', zustand: 'offen', text: 'nicht gelesen' }] }
+    expect(schichtenSchmal([o], { tagVon: () => H, ohneJa: () => 0 })[0].ungelesen).toEqual([['person', 'Person']])
+  })
   it('eine ruhige Woche: keine Blockade, kein falscher Alarm', () => { const o = kopfZahlen({ schichten: [S('i', '2026-12-25')], faelle: [], heute: H, uhr: '14:00' }); expect([o.blockade, o.luecke.offen, o.luecke.netto, o.dringend.n]).toEqual([null, 0, 0, 0]) })
   it('aus dem Ding der Einsatzleitung: Uhrzeit, Stand und Sperre; auch mit der schmalen Form (LEIT)', () => {
     const o = { id: 's-2', name: 'Testdorf', stunden: 8, weg: [{}, { zustand: 'ja' }, { zustand: 'offen' }, { zustand: 'offen' }], bedingungen: [{ id: 'fahrzeug', zustand: 'blockiert' }, { id: 'fahrt', zustand: 'offen' }, { id: 'system', zustand: 'blockiert' }] }, o2 = { ...o, fuenf: { geplant: ['20:00–06:00 Uhr'] } }, w = { tagVon: () => H, ohneJa: () => 4 }
