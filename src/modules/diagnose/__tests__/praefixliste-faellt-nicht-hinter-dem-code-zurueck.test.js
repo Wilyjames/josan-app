@@ -300,6 +300,8 @@ const DYNAMISCHE_STELLEN = [
   // 23.12.2026 (h96f) : `leihen` ne tourne que dans le Worker du Planspiel, dont le « localStorage » est une doublure en mémoire (arbeiter/huelle.js) ; ses `k`
   //  viennent de la liste nommée SPEICHER du même fichier, prêtées par l'hôte. Rien n'est écrit sur l'appareil — lu, sain.
   "modules/planspielFassung/host/leihe.js  k",
+  // 23.12.2026 (ligne 15) : MARKE est la constante « josan-planspiel-josan-an » de josanStadt/vertrag.js, préfixe admis, valeur « 1 », retirée en quittant — lu, sain.
+  "modules/planspielFassung/josanStadt/anschluss.js  MARKE",
   "modules/planspielFassung/rechte/planspielRechte.js  marke",
   "modules/projektierung/faTelefon.js  k",
   // 23.12.2026 (h96h) : `k` est une des deux marques nommées juste au-dessus (DATEI_MARKEN), lues seulement, dans le sessionStorage de cet onglet — lu, sain.
