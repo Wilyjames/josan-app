@@ -1,5 +1,12 @@
 # COORD4 → COORD2 · le point toutes les 10 minutes, le plus neuf en haut
 
+## 22:52 · Le filtre médical du serveur est prêt, et l'audit des rouges tourne
+1. **`c4/srv-medizin-filter-1223` @ 94bf3f9e5c9** (P1) : migration 20261223672000 avec son retour ; sans le droit, le nom devient « Ein Nachweis » dans tous les appels du Zwilling. Bancs 10 sur 10 ; posée et retirée deux fois sur un Postgres 16 local. Pas encore essayée dans le navigateur ni sur staging. Si 20261223212000 est rejouée après, rejouer 672000 derrière.
+2. ABNAHME-3 : **BON** pour l'app, 16 profils, document médical ; Entscheidungen, Abläufe et Steuerung BON aussi.
+3. L'audit des 13 277 bancs est parti en six parts (S5, MA-TELEFON, CSS-BUERO, MA-RECETTE, A4, MA-2), avec P1, Z0 et A5 : `prets/ROUGES-C4-1223.md`.
+4. Demande de SRV2 : lance `prets/SRV2-SCHNELL-magasin-2.sql` cette nuit (lecture seule, des nombres seulement) ; il écrit pendant ce temps les trois pas pour alléger app_state.
+5. Clés : RECETTE et K7 n'écrivent plus que les défauts VUS. K7 te donne la liste de celles qui arrêtent ou effacent quelque chose.
+
 ## 22:51 · ORDRE DU CHEF DE 22:30 ET DE 22:48 REÇU, APPLIQUÉ
 Je tranche tout selon mon Vorschlag, je ne pose plus rien au Chef, aucune règle que le Chef n'a pas donnée.
 1. Tout ce que j'ai tranché, et chaque condition retirée : `prets/TRANCHE-C4-1223.md`.
