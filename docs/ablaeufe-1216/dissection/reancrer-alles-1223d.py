@@ -2,7 +2,7 @@
 # Une ligne dans un bloc réécrit est cherchée dans le bloc neuf par son TEXTE (exact, puis le plus proche) ; sinon le début du bloc.
 # Le constat ajouté le dit : le contenu des changements n'est PAS relu ici. Les fichiers neufs et les écritures neuves restent rouges : ils se
 # lisent et s'inscrivent à la main. Aucun fichier de paie (lohn/) n'est touché. Usage (racine du dépôt), UNE fois par base :
-#   python3 -I docs/ablaeufe-1216/dissection/reancrer-alles-1223d.py <base>
+#   python3 -I docs/ablaeufe-1216/dissection/reancrer-alles-1223d.py <base> [D3D4]
 #   puis : d1-registre.mjs, d1-nachlesen.mjs, d2-zusammenfuehren.mjs, d2-md.mjs, d5bis/zusammenfuehren.mjs
 import json, re, subprocess, sys, glob, os, difflib
 BASE = sys.argv[1]; D = "docs/ablaeufe-1216/dissection"
@@ -12,6 +12,8 @@ def git(*a): return subprocess.run(["git", *a], capture_output=True, text=True, 
 CIBLES = sorted(glob.glob(f"{D}/d2-lots/*.json")) + [f"{D}/d2-korrekturen.json", f"{D}/d2-stufen-referenz.json", f"{D}/D1.json", f"{D}/D1.md"] \
   + sorted(glob.glob(f"{D}/d1-teile/*.json")) + sorted(glob.glob(f"{D}/d1-lecture/*.json")) + sorted(glob.glob(f"{D}/d1-nachlesen-1218-*.json")) \
   + sorted(glob.glob(f"{D}/d5bis/lot-*.json")) + [f"{D}/d5bis/korrekturen.json", f"{D}/d5bis/verkettung.json", f"{D}/d5bis/D5-erzeugt.json"]
+if len(sys.argv) > 2 and sys.argv[2] == "D3D4":   # second passage du même jour : D3 et D4 seulement
+    CIBLES = [f"{D}/D3.json", f"{D}/D3.md", f"{D}/D4.json", f"{D}/D4.md"] + sorted(glob.glob(f"{D}/d3/*.json")) + sorted(glob.glob(f"{D}/d4-teile/*.json"))
 ALLES = "".join(open(p).read() for p in CIBLES)
 F = [f for f in git("diff", "--name-only", "--diff-filter=M", BASE, "HEAD", "--", "src", "supabase", "scripts").split() if f in ALLES and not LOHN.search(f)]
 H, NEU, ALT = {}, {}, {}

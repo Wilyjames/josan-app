@@ -152,12 +152,12 @@
    ]
   },
   "src/modules/dateien/components/BaustellenPostfach.jsx": {
-   "lignes": 1768,
+   "lignes": 1769,
    "tranches": [
     [
      1,
      105,
-     "Imports ; listes de droits locales DARF_LN/DARF_RECH (master, chefin, teamleiter, lnb), DARF_TANK (+kraftstoff), DARF_FOTO (master, chefin, teamleiter, einsatzleiter) l.85-93, lues via rechtOderStandard(\"sonder.postfach_*\") ; Sec de présentation."
+     "Imports ; listes de droits locales DARF_LN/DARF_RECH (master, chefin, teamleiter, lnb), DARF_TANK (+kraftstoff), DARF_FOTO (master, chefin, teamleiter, einsatzleiter) l.85-93, lues via rechtOderStandard(\"sonder.postfach_*\") ; Sec de présentation. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
      106,
@@ -181,37 +181,37 @@
     ],
     [
      701,
-     860,
-     "Composant principal : akteur = personne de session ; garde d'écriture useSchreibWache(\"dateien\",\"fotoHinzufuegen\") l.730 + updateWeek fourni ; nichtSchreiben() l.739. Lectures : sidecars, notation, NK, Aushänge, Klärungen, Unterkunft, Fahrgemeinschaft, canal Sakra, dokumente, rechnungzuordnung. Aucune écriture."
+     861,
+     "Composant principal : akteur = personne de session ; garde d'écriture useSchreibWache(\"dateien\",\"fotoHinzufuegen\") l.730 + updateWeek fourni ; nichtSchreiben() l.739. Lectures : sidecars, notation, NK, Aushänge, Klärungen, Unterkunft, Fahrgemeinschaft, canal Sakra, dokumente, rechnungzuordnung. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     861,
-     1031,
+     862,
+     1032,
      "Lectures finanzen/registre ; dl() ouvre une pièce ; reLesen/ukOeffnen boîtes de lecture. delFoto (l.965) : Grund exigé → fotoLoeschen (l.989) ; ladeFotoKorb lit la corbeille ; restoreFoto (l.1016) → fotoWiederherstellen (l.1024)."
     ],
     [
-     1032,
-     1150,
+     1033,
+     1151,
      "moveFoto (l.1051) → fotoVerschieben (l.1064). delLn (l.1081) : chaque LN du Kasten → lnManagementRepository.dateiLoeschen (Papierkorb LN, l.1100), puis efface les croix LN du plan (planSchreiben l.1104), relit state:ln (l.1105). delRechnung (l.1119) : rechnungRepository.aufheben (l.1145, sans corbeille) puis efface rechnr/RE (l.1146)."
     ],
     [
-     1151,
-     1300,
+     1152,
+     1301,
      "delTankbeleg (l.1185) : direkt → tankbelegDirektLoeschen (Papierkorb, l.1211) + tankbelegDateiLoeschen (l.1215) ; puis tankbelegAufheben (l.1220) en dernier. Rendu de l'en-tête, sélecteur Baustelle/KW, PostfachDownload."
     ],
     [
-     1301,
-     1500,
+     1302,
+     1501,
      "Portes Phase C (Akte/Checkliste/Kontrolle — navigation), équipe, AktionenPanel monté si kannSchreiben (l.1366), table LN/RE, bouton « LN entfernen » (l.1392, canLn), LnPostfach intégré, Rechnungen + « Rechnungs-Zuordnung entfernen » (l.1459, canRech), Kraftstoff et 🗑 Tankbeleg (l.1491, canTank)."
     ],
     [
-     1501,
-     1700,
+     1502,
+     1701,
      "Volets Material, QR vor Ort, Fotos (🗑 l.1544, ↪ verschieben l.1546-1567, Papierkorb ↩ l.1590, tous canFoto && kannSchreiben), Ereignisse, Kommunikation, Klärungen, Unterkunft, Fahrgemeinschaften, LohnSperrenBaustelle (paie, composant non lu). Aperçu LnDateiVorschau."
     ],
     [
-     1701,
-     1768,
+     1702,
+     1769,
      "tankbelegAnlegenMitDoppelFrage : tankbelegDirektAnlegen (l.1710), en cas de DOPPELBELEG et droit darfDoppelbelegFreigeben, second appel avec motif (l.1717). postfachLnOhnePlantag (l.1736, lnPapierOhnePlantagAblegen) et postfachLnMehrfach (l.1757 lnPapierMehrfachAblegen, croix plan l.1759, setLnState l.1760)."
     ]
    ]
@@ -246,28 +246,48 @@
    "tranches": [
     [
      1,
+     300,
+     "En-tête : écran du document F4 (aperçu = même texte que le PDF), gestes tous câblés par l'HÔTE (onExport, onRueckgabe, onZustand, onNeueVersion, onArchivieren, onHerunterladen, onTeilen, onAppSenden, onUnterschreiben, onKorrigieren, onZurueckAnManager, onFreigeben, onKorrekturAnfordern, kundenDirekt) — l'écran n'écrit rien lui-même ; couleurs des dimensions DIM_FARBE. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+    ],
+    [
+     301,
      326,
-     "En-tête : écran du document F4 (aperçu = même texte que le PDF), gestes tous câblés par l'HÔTE (onExport, onRueckgabe, onZustand, onNeueVersion, onArchivieren, onHerunterladen, onTeilen, onAppSenden, onUnterschreiben, onKorrigieren, onZurueckAnManager, onFreigeben, onKorrekturAnfordern, kundenDirekt) — l'écran n'écrit rien lui-même ; couleurs des dimensions DIM_FARBE."
+     "En-tête : écran du document F4 (aperçu = même texte que le PDF), gestes tous câblés par l'HÔTE (onExport, onRueckgabe, onZustand, onNeueVersion, onArchivieren, onHerunterladen, onTeilen, onAppSenden, onUnterschreiben, onKorrigieren, onZurueckAnManager, onFreigeben, onKorrekturAnfordern, kundenDirekt) — l'écran n'écrit rien lui-même ; couleurs des dimensions DIM_FARBE. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
      327,
+     626,
+     "États locaux, oubli d'état au changement de pièce (l.425), aperçu automatique de l'original via onAnsehen (lecture), calcul des zones signables, meineZone, dimensions/freigabe/umlauf lues de vertrauen.js, droits d'affichage : correction (l.587), retour au manager (l.611), libération (l.633) gardés par darfSchreiben passé par l'hôte. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+    ],
+    [
+     627,
      650,
-     "États locaux, oubli d'état au changement de pièce (l.425), aperçu automatique de l'original via onAnsehen (lecture), calcul des zones signables, meineZone, dimensions/freigabe/umlauf lues de vertrauen.js, droits d'affichage : correction (l.587), retour au manager (l.611), libération (l.633) gardés par darfSchreiben passé par l'hôte."
+     "États locaux, oubli d'état au changement de pièce (l.425), aperçu automatique de l'original via onAnsehen (lecture), calcul des zones signables, meineZone, dimensions/freigabe/umlauf lues de vertrauen.js, droits d'affichage : correction (l.587), retour au manager (l.611), libération (l.633) gardés par darfSchreiben passé par l'hôte. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
      651,
+     950,
+     "Gestes : umschalten (Set en mémoire, l.657), exportieren → onExport (l.676), drucken (l.686), ansehen (lecture), unterschriftSpeichern → onUnterschreiben (l.722), Bauüberwacher : kundenDirekt.oeffnen/unterschreiben (l.748/767), zurueckAnManager (l.792), freigeben (l.824), korrekturAnfordern (Grund exigé, l.843), herunterladen (l.851), teilen (l.864), appSenden (l.899), Rückgabe (prepFile puis onRueckgabe l.917), zustandSetzen (Grund exigé pour abgelehnt, l.956), archivieren (Grund exigé, l.973), neueVersion (l.988). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+    ],
+    [
+     951,
      990,
-     "Gestes : umschalten (Set en mémoire, l.657), exportieren → onExport (l.676), drucken (l.686), ansehen (lecture), unterschriftSpeichern → onUnterschreiben (l.722), Bauüberwacher : kundenDirekt.oeffnen/unterschreiben (l.748/767), zurueckAnManager (l.792), freigeben (l.824), korrekturAnfordern (Grund exigé, l.843), herunterladen (l.851), teilen (l.864), appSenden (l.899), Rückgabe (prepFile puis onRueckgabe l.917), zustandSetzen (Grund exigé pour abgelehnt, l.956), archivieren (Grund exigé, l.973), neueVersion (l.988)."
+     "Gestes : umschalten (Set en mémoire, l.657), exportieren → onExport (l.676), drucken (l.686), ansehen (lecture), unterschriftSpeichern → onUnterschreiben (l.722), Bauüberwacher : kundenDirekt.oeffnen/unterschreiben (l.748/767), zurueckAnManager (l.792), freigeben (l.824), korrekturAnfordern (Grund exigé, l.843), herunterladen (l.851), teilen (l.864), appSenden (l.899), Rückgabe (prepFile puis onRueckgabe l.917), zustandSetzen (Grund exigé pour abgelehnt, l.956), archivieren (Grund exigé, l.973), neueVersion (l.988). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
      991,
+     1290,
+     "Rendu : barre de signature (l.1058), rangée des gestes conditionnés (darfSchreiben, darfSenden, darfArchivieren, sperre), synthèse LN (champs obligatoires, lignes sans fonction, Unterschreitung matériel — l.1245-1246 ne font que formater du texte), circulation (umlauf), demandes de correction, LnwBearbeiten → onKorrigieren (l.1326). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+    ],
+    [
+     1291,
      1330,
-     "Rendu : barre de signature (l.1058), rangée des gestes conditionnés (darfSchreiben, darfSenden, darfArchivieren, sperre), synthèse LN (champs obligatoires, lignes sans fonction, Unterschreitung matériel — l.1245-1246 ne font que formater du texte), circulation (umlauf), demandes de correction, LnwBearbeiten → onKorrigieren (l.1326)."
+     "Rendu : barre de signature (l.1058), rangée des gestes conditionnés (darfSchreiben, darfSenden, darfArchivieren, sperre), synthèse LN (champs obligatoires, lignes sans fonction, Unterschreitung matériel — l.1245-1246 ne font que formater du texte), circulation (umlauf), demandes de correction, LnwBearbeiten → onKorrigieren (l.1326). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1331,
      1590,
-     "Aperçu PDF peint (pages), destinataires cochés (personnes du plan), responsable de collecte, « Noch zu ergänzen », aperçu des champs/tableaux (états frei/leer/zu ergänzen), cases de signature. Affichage seul."
+     "Aperçu PDF peint (pages), destinataires cochés (personnes du plan), responsable de collecte, « Noch zu ergänzen », aperçu des champs/tableaux (états frei/leer/zu ergänzen), cases de signature. Affichage seul. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1591,
@@ -302,7 +322,7 @@
     [
      55,
      135,
-     "endgueltigLoeschen() : mot LÖSCHEN exigé, RPC endgueltig (l.83), Verlauf si nécessaire (l.86) ; rendu tableau Domäne/Was/Wer/Wann/Grund, bouton Wiederherstellen (darfZurueck) et Endgültig löschen (administrateur seul), « Ältere Einträge laden »."
+     "endgueltigLoeschen() : mot LÖSCHEN exigé, RPC endgueltig (l.83), Verlauf si nécessaire (l.86) ; rendu tableau Domäne/Was/Wer/Wann/Grund, bouton Wiederherstellen (darfZurueck) et Endgültig löschen (administrateur seul), « Ältere Einträge laden ». · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -486,10 +506,10 @@
     "src/modules/dateien/components/BaustellenPostfach.jsx:396",
     "src/modules/dateien/components/BaustellenPostfach.jsx:400",
     "src/modules/dateien/logic.js:544",
-    "src/modules/dateien/components/BaustellenPostfach.jsx:1736",
-    "src/modules/dateien/components/BaustellenPostfach.jsx:1757",
-    "src/modules/dateien/components/BaustellenPostfach.jsx:1759",
-    "src/modules/dateien/components/BaustellenPostfach.jsx:1760"
+    "src/modules/dateien/components/BaustellenPostfach.jsx:1737",
+    "src/modules/dateien/components/BaustellenPostfach.jsx:1758",
+    "src/modules/dateien/components/BaustellenPostfach.jsx:1760",
+    "src/modules/dateien/components/BaustellenPostfach.jsx:1761"
    ],
    "ecrit": [
     {
@@ -565,8 +585,8 @@
    "titre_de": "Tankbeleg im Baustellen-Postfach hochladen und zuordnen",
    "appels": [
     "src/modules/dateien/components/BaustellenPostfach.jsx:490",
-    "src/modules/dateien/components/BaustellenPostfach.jsx:1710",
-    "src/modules/dateien/components/BaustellenPostfach.jsx:1717",
+    "src/modules/dateien/components/BaustellenPostfach.jsx:1711",
+    "src/modules/dateien/components/BaustellenPostfach.jsx:1718",
     "src/modules/dateien/components/BaustellenPostfach.jsx:495"
    ],
    "ecrit": [
@@ -589,7 +609,7 @@
     "dateien.tankbelegEntfernen"
    ],
    "profil": "kraftstoff",
-   "droit": "src/modules/dateien/components/BaustellenPostfach.jsx:87 (DARF_TANK) ; src/modules/dateien/components/BaustellenPostfach.jsx:283 rechtOderStandard(\"sonder.postfach_tankbeleg\") ; second Beleg : darfDoppelbelegFreigeben src/modules/dateien/components/BaustellenPostfach.jsx:1712 ; src/lib/roles.js:1255 (kraftstoff)",
+   "droit": "src/modules/dateien/components/BaustellenPostfach.jsx:87 (DARF_TANK) ; src/modules/dateien/components/BaustellenPostfach.jsx:283 rechtOderStandard(\"sonder.postfach_tankbeleg\") ; second Beleg : darfDoppelbelegFreigeben src/modules/dateien/components/BaustellenPostfach.jsx:1713 ; src/lib/roles.js:1255 (kraftstoff)",
    "doutes": "Le DOPPELBELEG refusé sonne chez le Kraftstoff-Manager côté repository (commentaire l.1707) — non vérifié dans ce lot."
   },
   {
@@ -657,8 +677,8 @@
    "id": "dateien.fotoLoeschen",
    "titre_de": "Baustellen-Foto in den Papierkorb legen",
    "appels": [
-    "src/modules/dateien/components/BaustellenPostfach.jsx:966",
-    "src/modules/dateien/components/BaustellenPostfach.jsx:989",
+    "src/modules/dateien/components/BaustellenPostfach.jsx:967",
+    "src/modules/dateien/components/BaustellenPostfach.jsx:990",
     "src/modules/dateien/repository.js:483",
     "src/modules/dateien/repository.js:524",
     "src/modules/dateien/repository.js:802"
@@ -673,14 +693,14 @@
      "cible": "statusEntfernen (state:dateien_status)"
     }
    ],
-   "ecran": "BaustellenPostfach › Fotos (src/modules/dateien/components/BaustellenPostfach.jsx:1528)",
+   "ecran": "BaustellenPostfach › Fotos (src/modules/dateien/components/BaustellenPostfach.jsx:1529)",
    "bouton": "🗑 entfernen",
    "suivants": [
     "dateien.fotoWiederherstellen",
     "dateien.statusEntfernen"
    ],
    "profil": "einsatzleiter",
-   "droit": "src/modules/dateien/components/BaustellenPostfach.jsx:1542 (canFoto && kannSchreiben) ; src/modules/dateien/components/BaustellenPostfach.jsx:739 nichtSchreiben ; porte src/modules/dateien/repository.js:464 darfDateien",
+   "droit": "src/modules/dateien/components/BaustellenPostfach.jsx:1543 (canFoto && kannSchreiben) ; src/modules/dateien/components/BaustellenPostfach.jsx:739 nichtSchreiben ; porte src/modules/dateien/repository.js:464 darfDateien",
    "doutes": "korbOhneFantome (l.802) est le nettoyage d'un rejeu croisé, rangé ici."
   },
   {
@@ -707,8 +727,8 @@
    "id": "dateien.fotoWiederherstellen",
    "titre_de": "Baustellen-Foto aus dem Papierkorb zurückholen",
    "appels": [
-    "src/modules/dateien/components/BaustellenPostfach.jsx:1017",
-    "src/modules/dateien/components/BaustellenPostfach.jsx:1024",
+    "src/modules/dateien/components/BaustellenPostfach.jsx:1018",
+    "src/modules/dateien/components/BaustellenPostfach.jsx:1025",
     "src/modules/dateien/repository.js:588",
     "src/modules/dateien/repository.js:603",
     "src/modules/dateien/repository.js:604"
@@ -719,11 +739,11 @@
      "cible": "state:baustellenfotos + state:baustellenfotos_papierkorb"
     }
    ],
-   "ecran": "BaustellenPostfach › Fotos › Papierkorb (src/modules/dateien/components/BaustellenPostfach.jsx:1577)",
+   "ecran": "BaustellenPostfach › Fotos › Papierkorb (src/modules/dateien/components/BaustellenPostfach.jsx:1578)",
    "bouton": "↩ Wiederherstellen",
    "suivants": [],
    "profil": "einsatzleiter",
-   "droit": "src/modules/dateien/components/BaustellenPostfach.jsx:1587 (canFoto && kannSchreiben) ; porte src/modules/dateien/repository.js:574 darfDateien"
+   "droit": "src/modules/dateien/components/BaustellenPostfach.jsx:1588 (canFoto && kannSchreiben) ; porte src/modules/dateien/repository.js:574 darfDateien"
   },
   {
    "peutAussi": [
@@ -749,8 +769,8 @@
    "id": "dateien.fotoVerschieben",
    "titre_de": "Baustellen-Foto in ein anderes Postfach verschieben",
    "appels": [
-    "src/modules/dateien/components/BaustellenPostfach.jsx:1052",
-    "src/modules/dateien/components/BaustellenPostfach.jsx:1064",
+    "src/modules/dateien/components/BaustellenPostfach.jsx:1053",
+    "src/modules/dateien/components/BaustellenPostfach.jsx:1065",
     "src/modules/dateien/repository.js:685"
    ],
    "ecrit": [
@@ -759,11 +779,11 @@
      "cible": "state:baustellenfotos (deux Kästen)"
     }
    ],
-   "ecran": "BaustellenPostfach › Fotos (src/modules/dateien/components/BaustellenPostfach.jsx:1545)",
+   "ecran": "BaustellenPostfach › Fotos (src/modules/dateien/components/BaustellenPostfach.jsx:1546)",
    "bouton": "↪ verschieben / Verschieben",
    "suivants": [],
    "profil": "einsatzleiter",
-   "droit": "src/modules/dateien/components/BaustellenPostfach.jsx:1545 (canFoto && kannSchreiben) ; porte src/modules/dateien/repository.js:667 darfDateien"
+   "droit": "src/modules/dateien/components/BaustellenPostfach.jsx:1546 (canFoto && kannSchreiben) ; porte src/modules/dateien/repository.js:667 darfDateien"
   },
   {
    "peutAussi": [
@@ -776,10 +796,10 @@
    "id": "dateien.lnEntfernen",
    "titre_de": "Leistungsnachweise einer Baustelle entfernen",
    "appels": [
-    "src/modules/dateien/components/BaustellenPostfach.jsx:1082",
-    "src/modules/dateien/components/BaustellenPostfach.jsx:1100",
-    "src/modules/dateien/components/BaustellenPostfach.jsx:1104",
-    "src/modules/dateien/components/BaustellenPostfach.jsx:1105"
+    "src/modules/dateien/components/BaustellenPostfach.jsx:1083",
+    "src/modules/dateien/components/BaustellenPostfach.jsx:1101",
+    "src/modules/dateien/components/BaustellenPostfach.jsx:1105",
+    "src/modules/dateien/components/BaustellenPostfach.jsx:1106"
    ],
    "ecrit": [
     {
@@ -791,13 +811,13 @@
      "cible": "plan:week:<tag> ln=\"\" (planSchreiben)"
     }
    ],
-   "ecran": "BaustellenPostfach › Leistungsnachweise & Rechnung (src/modules/dateien/components/BaustellenPostfach.jsx:1372)",
+   "ecran": "BaustellenPostfach › Leistungsnachweise & Rechnung (src/modules/dateien/components/BaustellenPostfach.jsx:1373)",
    "bouton": "🗑 LN entfernen",
    "suivants": [
     "dateien.lnHochladen"
    ],
    "profil": "lnb",
-   "droit": "src/modules/dateien/components/BaustellenPostfach.jsx:1391 (canLn && kannSchreiben) ; src/modules/dateien/components/BaustellenPostfach.jsx:956 rechtOderStandard(\"sonder.postfach_ln\") ; src/lib/roles.js:1159",
+   "droit": "src/modules/dateien/components/BaustellenPostfach.jsx:1392 (canLn && kannSchreiben) ; src/modules/dateien/components/BaustellenPostfach.jsx:957 rechtOderStandard(\"sonder.postfach_ln\") ; src/lib/roles.js:1159",
    "doutes": "Les croix LN effacées ne reviennent pas avec la restauration du Papierkorb LN : à reposer à la main (texte l.1091)."
   },
   {
@@ -809,7 +829,7 @@
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/modules/dateien/components/BaustellenPostfach.jsx:1145",
+     "ou": "src/modules/dateien/components/BaustellenPostfach.jsx:1146",
      "quoi": "Verlauf de la porte aufheben seulement sous ln:rechnung_aufheben_nr_1206 AN (nr passée)",
      "devrait": false
     }
@@ -818,9 +838,9 @@
    "id": "dateien.rechnungZuordnungEntfernen",
    "titre_de": "Rechnungs-Zuordnung einer Baustelle entfernen",
    "appels": [
-    "src/modules/dateien/components/BaustellenPostfach.jsx:1120",
-    "src/modules/dateien/components/BaustellenPostfach.jsx:1145",
-    "src/modules/dateien/components/BaustellenPostfach.jsx:1146"
+    "src/modules/dateien/components/BaustellenPostfach.jsx:1121",
+    "src/modules/dateien/components/BaustellenPostfach.jsx:1146",
+    "src/modules/dateien/components/BaustellenPostfach.jsx:1147"
    ],
    "ecrit": [
     {
@@ -832,13 +852,13 @@
      "cible": "plan:week:<tag> rechnr=\"\" re=\"\""
     }
    ],
-   "ecran": "BaustellenPostfach › Rechnung (src/modules/dateien/components/BaustellenPostfach.jsx:1423)",
+   "ecran": "BaustellenPostfach › Rechnung (src/modules/dateien/components/BaustellenPostfach.jsx:1424)",
    "bouton": "🗑 Rechnungs-Zuordnung entfernen",
    "suivants": [
     "dateien.rechnungZuordnen"
    ],
    "profil": "lnb",
-   "droit": "src/modules/dateien/components/BaustellenPostfach.jsx:1458 (canRech && kannSchreiben) ; src/modules/dateien/components/BaustellenPostfach.jsx:957",
+   "droit": "src/modules/dateien/components/BaustellenPostfach.jsx:1459 (canRech && kannSchreiben) ; src/modules/dateien/components/BaustellenPostfach.jsx:958",
    "doutes": "Sans corbeille (irréversible). Sous la clé AUS un Kasten sans entrée state:rechnungzuordnung sort muet (postfachRechnungAufheben.js:5)."
   },
   {
@@ -853,10 +873,10 @@
    "id": "dateien.tankbelegEntfernen",
    "titre_de": "Tankbeleg aus dem Baustellen-Postfach entfernen",
    "appels": [
-    "src/modules/dateien/components/BaustellenPostfach.jsx:1186",
-    "src/modules/dateien/components/BaustellenPostfach.jsx:1211",
-    "src/modules/dateien/components/BaustellenPostfach.jsx:1215",
-    "src/modules/dateien/components/BaustellenPostfach.jsx:1220"
+    "src/modules/dateien/components/BaustellenPostfach.jsx:1187",
+    "src/modules/dateien/components/BaustellenPostfach.jsx:1212",
+    "src/modules/dateien/components/BaustellenPostfach.jsx:1216",
+    "src/modules/dateien/components/BaustellenPostfach.jsx:1221"
    ],
    "ecrit": [
     {
@@ -868,11 +888,11 @@
      "cible": "lnManagementRepository.tankbelegDateiLoeschen / tankbelegAufheben → state:tankbelegzuordnung"
     }
    ],
-   "ecran": "BaustellenPostfach › Kraftstoff & Tankbelege (src/modules/dateien/components/BaustellenPostfach.jsx:1463)",
+   "ecran": "BaustellenPostfach › Kraftstoff & Tankbelege (src/modules/dateien/components/BaustellenPostfach.jsx:1464)",
    "bouton": "🗑 (Tankbeleg entfernen)",
    "suivants": [],
    "profil": "kraftstoff",
-   "droit": "src/modules/dateien/components/BaustellenPostfach.jsx:1491 (canTank && kannSchreiben) ; src/modules/dateien/components/BaustellenPostfach.jsx:958 ; src/lib/roles.js:1255"
+   "droit": "src/modules/dateien/components/BaustellenPostfach.jsx:1492 (canTank && kannSchreiben) ; src/modules/dateien/components/BaustellenPostfach.jsx:959 ; src/lib/roles.js:1255"
   },
   {
    "peutAussi": [
@@ -1112,7 +1132,7 @@
      "cible": "onExport/onHerunterladen/onTeilen → dokumentAblage.exportieren (src/lib/dokument/ablage.js:1842) : PDF rangé + journal de circulation (umlauf heruntergeladen/teilen_angefragt)"
     }
    ],
-   "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:879), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:535)",
+   "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:538)",
    "bouton": "PDF herunterladen / PDF erzeugen / Drucken / Per WhatsApp",
    "profil": "einsatzleiter",
    "droit": "src/modules/dateien/components/DokumentAnsicht.jsx:1122 (bouton présent si l'hôte câble le fil) ; hôte src/modules/phasec/PhaseCSchirme.jsx:105",
@@ -1148,7 +1168,7 @@
      "cible": "onAppSenden → dokumentAblage.versenden (src/lib/dokument/ablage.js:1912) : cloches aux destinataires + umlauf app_gesendet"
     }
    ],
-   "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:879), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:535)",
+   "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:538)",
    "bouton": "In der App senden",
    "profil": "einsatzleiter",
    "droit": "src/lib/roles.js:1594 (dokument-senden, tous sauf qm) ; src/modules/dateien/components/DokumentAnsicht.jsx:1138 darfSenden"
@@ -1176,7 +1196,7 @@
      "cible": "onRueckgabe → dokumentAblage.rueckgabe (src/lib/dokument/ablage.js:1792) : fichier rangé, document « zurück erhalten »"
     }
    ],
-   "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:879), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:535)",
+   "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:538)",
    "bouton": "Unterschriebene Datei hinterlegen",
    "profil": "einsatzleiter",
    "droit": "src/modules/dateien/components/DokumentAnsicht.jsx:1734 (darfSchreiben && !eingefroren) ; src/modules/phasec/PhaseCSchirme.jsx:105 (darfSchreiben(\"dateien\")) ; passé en prop darfSchreiben src/modules/dateien/components/DokumentAnsicht.jsx:236"
@@ -1214,7 +1234,7 @@
      "cible": "onZustand → dokumentAblage.zustand (src/lib/dokument/ablage.js:1729) + Verlauf du document"
     }
    ],
-   "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:879), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:535)",
+   "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:538)",
    "bouton": "Als gesendet markieren / Als unterschrieben anerkennen / Ablehnung erfassen",
    "profil": "einsatzleiter",
    "droit": "src/modules/dateien/components/DokumentAnsicht.jsx:1155 (darfSchreiben) ; uebergangPruefen src/modules/dateien/components/DokumentAnsicht.jsx:936 ; src/modules/phasec/PhaseCSchirme.jsx:105 (darfSchreiben(\"dateien\")) ; passé en prop darfSchreiben src/modules/dateien/components/DokumentAnsicht.jsx:236"
@@ -1241,7 +1261,7 @@
      "cible": "onNeueVersion → nouvelle version chaînée (porte de l'hôte)"
     }
    ],
-   "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:879), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:535)",
+   "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:538)",
    "bouton": "Neue Version anlegen",
    "profil": "einsatzleiter",
    "droit": "src/modules/dateien/components/DokumentAnsicht.jsx:1168 (darfSchreiben && (eingefroren || abgelehnt)) ; src/modules/phasec/PhaseCSchirme.jsx:105 (darfSchreiben(\"dateien\")) ; passé en prop darfSchreiben src/modules/dateien/components/DokumentAnsicht.jsx:236"
@@ -1264,7 +1284,7 @@
      "cible": "onArchivieren → dokumentAblage.archivieren (src/lib/dokument/ablage.js:1767)"
     }
    ],
-   "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:879), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:535)",
+   "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:538)",
    "bouton": "Archivieren",
    "profil": "chefin",
    "droit": "src/lib/roles.js:1620 (dokument_archivieren : master, chefin) ; src/modules/dateien/components/DokumentAnsicht.jsx:1130 darfArchivieren"
@@ -1290,7 +1310,7 @@
      "cible": "onKorrigieren → dokumentAblage.korrigieren (src/lib/dokument/ablage.js:792)"
     }
    ],
-   "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:879), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:535) › Bearbeiten (LnwBearbeiten)",
+   "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:538) › Bearbeiten (LnwBearbeiten)",
    "bouton": "Bearbeiten",
    "profil": "lnb",
    "droit": "src/modules/dateien/components/DokumentAnsicht.jsx:587 (darfSchreiben ou sakraPruefen) ; korrekturPruefen ; src/lib/roles.js:1159 (ln)"
@@ -1316,7 +1336,7 @@
      "cible": "onFreigeben → dokumentAblage.freigeben (src/lib/dokument/ablage.js:1003) : décision rangée avec le PDF contrôlé"
     }
    ],
-   "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:879), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:535)",
+   "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:538)",
    "bouton": "Zur Unterschrift freigeben / Zur Unterschrift senden",
    "profil": "lnb",
    "droit": "src/modules/dateien/components/DokumentAnsicht.jsx:633 (onFreigeben && darfSchreiben && istLnw) ; src/lib/roles.js:1159"
@@ -1344,7 +1364,7 @@
      "cible": "onUnterschreiben → dokumentAblage.unterschreiben (src/lib/dokument/ablage.js:2154) ; dernière zone → retour automatique au LN-Manager"
     }
    ],
-   "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:879), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:535) (chez le Sakra : MaDokument)",
+   "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:538) (chez le Sakra : MaDokument)",
    "bouton": "In der App unterschreiben / Unterschrift speichern",
    "profil": "mitarbeiter",
    "droit": "src/modules/dateien/components/DokumentAnsicht.jsx:495 unterschriftPruefen (zone de sa personne, darfZoneUnterschreiben chez l'hôte) ; src/components/MaDokument.jsx:494"
@@ -1369,7 +1389,7 @@
      "cible": "kundenDirekt.oeffnen/unterschreiben → session client + signature datée (porte de l'hôte)"
     }
    ],
-   "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:879), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:535) › Bauüberwacher-Pad",
+   "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:538) › Bauüberwacher-Pad",
    "bouton": "Bauüberwacher unterschreiben lassen / Fertig",
    "profil": "mitarbeiter",
    "droit": "src/modules/dateien/components/DokumentAnsicht.jsx:500 (zone client, modus) ; src/components/MaDokument.jsx:494 (sakraFaeden)"
@@ -1399,7 +1419,7 @@
      "cible": "onZurueckAnManager → PDF signé rangé + cloche aux profils LN (gemeldet)"
     }
    ],
-   "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:879), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:535)",
+   "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:538)",
    "bouton": "An den LN-Manager zurück",
    "profil": "mitarbeiter",
    "droit": "src/modules/dateien/components/DokumentAnsicht.jsx:611 (onZurueckAnManager && istLnw) ; refus sans signature src/modules/dateien/components/DokumentAnsicht.jsx:612"
@@ -1424,7 +1444,7 @@
      "cible": "onKorrekturAnfordern → dokumentAblage.korrekturAnfordern (src/lib/dokument/ablage.js:1130) : tâche au LN-Manager"
     }
    ],
-   "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:879), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:535)",
+   "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:538)",
    "bouton": "Angaben stimmen nicht",
    "profil": "mitarbeiter",
    "droit": "src/modules/dateien/components/DokumentAnsicht.jsx:1110 (onKorrekturAnfordern && istLnw) ; src/components/MaDokument.jsx:494"
@@ -1594,7 +1614,7 @@
       "daten": "state:ln (BaustellenPostfach.jsx:357), cibles ablageZiele (logic.js:493), pièce entrante (Datencenter / canal)",
       "schwelle": "une seule cible non storniert, pas de LN geprüft sur le jour (lnZieleTeilen logic.js:614)",
       "sichtbar": "toast + LN « zu prüfen » au LnPostfach",
-      "zurueck": "src/modules/dateien/components/BaustellenPostfach.jsx:1100 (dateiLoeschen → Papierkorb LN)"
+      "zurueck": "src/modules/dateien/components/BaustellenPostfach.jsx:1101 (dateiLoeschen → Papierkorb LN)"
      },
      "stufen": {
       "1": "cloche : « LN pour Kasten X arrivé, non rangé »",
@@ -1621,7 +1641,7 @@
       "daten": "rechnreg (ausgangNummern, BaustellenPostfach.jsx:313) et A-Nr du Kasten",
       "schwelle": "une seule Nr. du registre dont l'A-Nr correspond et LN coché sur tous les jours",
       "sichtbar": "ligne 🧾 + chip doppelt (l.1438)",
-      "zurueck": "src/modules/dateien/components/BaustellenPostfach.jsx:1145 (aufheben)"
+      "zurueck": "src/modules/dateien/components/BaustellenPostfach.jsx:1146 (aufheben)"
      },
      "stufen": {
       "1": "signaler un Kasten LN complet sans Rechnung",
@@ -1672,7 +1692,7 @@
     "wo": [
      "src/lib/lnPapier.js (lnPapierErhaltenDarf, clés ln:*)",
      "src/modules/dateien/components/BaustellenPostfach.jsx:372 schalter ln.box_manuell_nur_ln",
-     "src/modules/dateien/components/BaustellenPostfach.jsx:1145 ln:rechnung_aufheben_nr_1206"
+     "src/modules/dateien/components/BaustellenPostfach.jsx:1146 ln:rechnung_aufheben_nr_1206"
     ],
     "granularite": "aucun"
    },
@@ -1760,7 +1780,7 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "erreur de dépôt constatée dans le dossier",
-    "ou": "src/modules/dateien/components/BaustellenPostfach.jsx:1392"
+    "ou": "src/modules/dateien/components/BaustellenPostfach.jsx:1393"
    },
    "erkennung": {
     "heute": null,
@@ -1770,21 +1790,21 @@
     {
      "art": "verlauf",
      "typ": "aufheben (sous clé nr)",
-     "ou": "src/modules/dateien/components/BaustellenPostfach.jsx:1145",
+     "ou": "src/modules/dateien/components/BaustellenPostfach.jsx:1146",
      "soll": false
     }
    ],
    "endSignal": null,
    "regler": {
     "wo": [
-     "src/modules/dateien/components/BaustellenPostfach.jsx:1145 ln:rechnung_aufheben_nr_1206"
+     "src/modules/dateien/components/BaustellenPostfach.jsx:1146 ln:rechnung_aufheben_nr_1206"
     ],
     "granularite": "aucun"
    },
    "kette": "rien ne le démarre",
    "schutz": [
     {
-     "ou": "src/modules/dateien/components/BaustellenPostfach.jsx:1141",
+     "ou": "src/modules/dateien/components/BaustellenPostfach.jsx:1142",
      "plafond": "garde-fou : Grund exigé",
      "quoi": "motif obligatoire"
     }
@@ -1811,7 +1831,7 @@
       "daten": "Beleg (montant betragAus l.172), cibles ablageZiele",
       "schwelle": "montant lisible, cible unique, pas DOPPELBELEG",
       "sichtbar": "toast + ligne ⛽ du dossier",
-      "zurueck": "src/modules/dateien/components/BaustellenPostfach.jsx:1211 (Papierkorb Tankbelege)"
+      "zurueck": "src/modules/dateien/components/BaustellenPostfach.jsx:1212 (Papierkorb Tankbelege)"
      },
      "stufen": {
       "1": "cloche : Beleg reçu sans Kasten",
@@ -1880,7 +1900,7 @@
    "endSignal": "Zuordnung écrite (src/modules/dateien/components/BaustellenPostfach.jsx:495)",
    "regler": {
     "wo": [
-     "src/modules/dateien/components/BaustellenPostfach.jsx:1712 darfDoppelbelegFreigeben"
+     "src/modules/dateien/components/BaustellenPostfach.jsx:1713 darfDoppelbelegFreigeben"
     ],
     "granularite": "aucun"
    },
@@ -2397,7 +2417,7 @@
     {
      "geste": "dateien.dokPdfAusgeben",
      "profil": "einsatzleiter",
-     "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:879), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:535)",
+     "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:538)",
      "auto": "automatisierbar",
      "teile": [
       [
@@ -2429,7 +2449,7 @@
     {
      "geste": "dateien.dokRueckgabeAblegen",
      "profil": "einsatzleiter",
-     "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:879), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:535)",
+     "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:538)",
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
@@ -2456,7 +2476,7 @@
     {
      "geste": "dateien.dokZustandSetzen",
      "profil": "einsatzleiter",
-     "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:879), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:535)",
+     "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:538)",
      "auto": "automatisierbar",
      "regel": {
       "akteur": "Regler",
@@ -2491,7 +2511,7 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "document de Phase C ouvert (Akte, Checkliste, Kontrolle)",
-    "ou": "src/modules/phasec/PhaseCSchirme.jsx:879"
+    "ou": "src/modules/phasec/PhaseCSchirme.jsx:881"
    },
    "erkennung": {
     "heute": null,
@@ -2535,7 +2555,7 @@
     {
      "geste": "dateien.dokNeueVersion",
      "profil": "einsatzleiter",
-     "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:879), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:535)",
+     "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:538)",
      "auto": "automatisierbar",
      "regel": {
       "akteur": "Regler",
@@ -2595,7 +2615,7 @@
     {
      "geste": "dateien.dokArchivieren",
      "profil": "chefin",
-     "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:879), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:535)",
+     "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:538)",
      "auto": "automatisierbar",
      "regel": {
       "akteur": "Regler",
@@ -2660,7 +2680,7 @@
     {
      "geste": "dateien.dokKorrigieren",
      "profil": "lnb",
-     "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:879), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:535)",
+     "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:538)",
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
@@ -2687,7 +2707,7 @@
     {
      "geste": "dateien.dokFreigeben",
      "profil": "lnb",
-     "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:879), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:535)",
+     "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:538)",
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
@@ -2751,7 +2771,7 @@
     {
      "geste": "dateien.dokUnterschreiben",
      "profil": "mitarbeiter",
-     "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:879), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:535)",
+     "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:538)",
      "auto": "automatisierbar",
      "teile": [
       [
@@ -2783,7 +2803,7 @@
     {
      "geste": "dateien.dokBauueberwacherUnterschrift",
      "profil": "mitarbeiter",
-     "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:879), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:535)",
+     "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:538)",
      "auto": "automatisierbar",
      "regel": {
       "akteur": "Regler",
@@ -2810,7 +2830,7 @@
     {
      "geste": "dateien.dokZurueckAnManager",
      "profil": "mitarbeiter",
-     "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:879), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:535)",
+     "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:538)",
      "auto": "automatisch",
      "auto_beleg": "src/lib/dokument/ablage.js:2154 (unterschreiben : retour automatique à la dernière signature)",
      "regel": {
@@ -3210,7 +3230,7 @@
   },
   {
    "appels": [
-    "src/modules/dateien/components/BaustellenPostfach.jsx:1010"
+    "src/modules/dateien/components/BaustellenPostfach.jsx:1011"
    ],
    "raison": "fotoPapierkorb : lecture de la corbeille."
   },
@@ -3271,11 +3291,11 @@
    "raison": "setLnState (spiegelSchreiben state:ln)"
   },
   {
-   "ort": "src/modules/dateien/components/BaustellenPostfach.jsx:1736",
+   "ort": "src/modules/dateien/components/BaustellenPostfach.jsx:1737",
    "raison": "lnPapierOhnePlantagAblegen"
   },
   {
-   "ort": "src/modules/dateien/components/BaustellenPostfach.jsx:1757",
+   "ort": "src/modules/dateien/components/BaustellenPostfach.jsx:1758",
    "raison": "lnPapierMehrfachAblegen"
   },
   {
