@@ -51,5 +51,5 @@ describe("T36 · imports relatifs résolus (statiques et import())", () => {
     for (const f of DATEIEN) for (const { spec, zeile } of relativeImporte(readFileSync(path.join(WURZEL, f), "utf8"), f))
       if (!gibt(path.resolve(WURZEL, path.dirname(f), spec.split("?")[0]))) fehlt.push(`${f}:${zeile} ${spec}`);
     expect(fehlt).toEqual([]);
-  });
+  }, 120000);   // 23.12 : 12 à 17 s mesurées seul, plus de 20 s à côté d'une autre série ; le délai, pas la mesure
 });
