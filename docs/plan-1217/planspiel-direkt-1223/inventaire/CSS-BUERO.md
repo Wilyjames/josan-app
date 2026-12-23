@@ -47,7 +47,7 @@ Mesure : `scripts/css-messung-1223/messen.mjs` (app montée, monde inventé). Pr
 - **CSS-SOCLE** : la page saute encore au chargement à 768 : Aufgaben 0,95, Koordination 0,78, Durchführung 0,23.
 
 ## Reste à faire
-Les fenêtres pas encore ouvertes, dont les formulaires de Dokumente et de Projekte ; le sombre à 768, 1024 et 1440, vu sur une partie des écrans. `ui:responsive_gesamt` reste éteinte : étudiée par CSS-SOCLE.
+Rien d'ouvert dans mon bloc. Vu et mesuré : tous les écrans, en clair et en sombre (sombre : mesuré à 768, 1024 et 1440, regardé à 1440 et 1906). Fenêtres et formulaires : quelques-uns par écran, pas tous ceux de l'app. `ui:responsive_gesamt` reste éteinte : étudiée par CSS-SOCLE.
 
 ## Bilan du 23.12.
 - **Trouvé** : tout ce qui est dans le tableau plus haut.
