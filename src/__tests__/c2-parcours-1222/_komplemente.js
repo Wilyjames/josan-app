@@ -396,6 +396,8 @@ const MA3_SUITE = Object.freeze({
 /** Z5 · le nouveau Mitarbeiter (23.12.) : paires exactes [aujourd'hui, avant] ; au plus une fois. */
 export const Z5_NEUER_MA = Object.freeze({
   "src/legacy/App.jsx": Object.freeze([
+    // Z5 (23.12, ketten:ersatz_plan_senden_1223, AUS : rien) : de quoi envoyer son plan au remplaçant
+    Object.freeze([" senden={nurLesen?null:{wi,hinweise,stammdaten:data.stammdaten,wochen:data.weeks,setMsgs,setWaState,waState,statusMap:best.statusMap,...(mae?{freigabenStand:vw.urlaubFreigabenStand}:{})}}", ""]),
     // Z5 (23.12, antraege:ersatz_oben_1223, AUS : rien) : la bande en haut des Anträge et le but « Ersatzkette »
     Object.freeze([",{ErsatzOben} from \"../modules/abwesenheit/components/ErsatzSuchenLinks.jsx\";", " from \"../modules/abwesenheit/components/ErsatzSuchenLinks.jsx\";"]),
     Object.freeze(["weekTag:z.weekTag||null,ersatz:z.ersatz||null,t:Date.now()", "weekTag:z.weekTag||null,t:Date.now()"]),
