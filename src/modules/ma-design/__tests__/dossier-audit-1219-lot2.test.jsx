@@ -114,6 +114,8 @@ const MA_TELEFON_SENDEN = [
 ];
 // Changées APRÈS ce lot, sans lien avec lui (A5 et SRV1, 23.12.2026 : objet d'un fil neuf, cloches) : liste fermée, par le début exact de la ligne.
 const SPAETER = [
+  "ANTRAG_TYP, typInfo, statusInfo, zustaendigFuer, antraegeFuer, kannBea",   // MA-3 23.12 : « 9 Std. 9 Min. »
+  "<span className={\"kf-chip \" + pi.farbe}>{tt(pi.label)}{c.minuten > 0 ?",   // MA-3 23.12 : « 9 Std. 9 Min. »
   // f141f9e30a0 (23.12, noms pour le lecteur d'écran) :
   "<button aria-label={tt(\"Bearbeiten\")} className=\"linkbtn\" data-ank",
   "<button aria-label={tt(\"Löschen\")} className=\"linkbtn\" data-anker=",
