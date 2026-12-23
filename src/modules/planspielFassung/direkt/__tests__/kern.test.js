@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest'
 import { kernWelt, kennungen, scheinZeiten, entfernungen, vertraege, median } from '../kern/welt.js'
 import { kernFaelle, faelleKurz } from '../kern/faelle.js'
 import { teil } from '../bauer/kern.js'
+import { teil as vorab } from '../bauer/vorab.js'
 import { teilFehler } from '../lauf.js'
 import { berlinMinuten, tagVon } from '../../../v2/kern/zeit.js'
 
@@ -18,7 +19,7 @@ const EIN = { heute: HEUTE, jetzt: JETZT, wk: 'W', haeuser: { ma: [{ n: 'Person 
 const faelle = (l) => kernFaelle({ faelle: l, welt: welt(), wk: 'W', heute: HEUTE, sonntag: SO, jetzt: JETZT, tagVon })
 
 describe('planspielFassung · direkt · Bauer kern', () => {
-  it('hat die Form des Vertrags', () => { expect(teilFehler(teil)).toEqual([]) })
+  it('hat die Form des Vertrags; der Ausgangsstand bleibt leer, ihn rechnet der Worker der Seite', async () => { expect(teilFehler(teil)).toEqual([]); expect(teilFehler(vorab)).toEqual([]); expect(await vorab.rechne({})).toEqual({ Z_vorab: {} }) })
   it('ersetzt jede Kennung der App, in derselben Reihenfolge, und findet Person, Fahrzeug und Schicht in den Häusern wieder', () => {
     const z = kernWelt(roh(), EIN), t = JSON.stringify(z); expect(t).not.toMatch(/[0-9a-f]{8}-[0-9a-f]{4}/); expect(t).not.toMatch(/name:/)
     expect(z.p).toEqual([1, 0, 2]); expect(z.f).toEqual([9]); expect(z.eo).toEqual({ 'W|0|3': 42 }); expect(z.welt.fahrzeug.belegt[0]).toEqual({ ressourceId: 'f00', personId: 'p001', quelle: 'fuhrpark-zuordnung:z00' }); expect(z.welt.material.artikel[0].id).toBe('a00'); expect(z.schein).toEqual({ p001: 'gueltig' }); expect(z.fremd).toEqual(['p002'])
