@@ -25,3 +25,12 @@ describe("LN : Monat je Blatt", () => {
     expect(ohne(an)).toEqual(ohne(aus));
   });
 });
+
+describe("LN : jede Baustelle behält ihren eigenen Nachweis", () => {
+  const mit = (akte) => lnwEntwurf({ kunde: { name: "Kunde Muster", lnwTyp: "FWD" }, periode: { von: "2026-07-30", bis: "2026-08-03" }, einsaetze: einsaetze(2), kopf: { baustelle: "Musterstadt" }, akte }).entwurf.akte;
+  it("die Akte kommt als Fiche oder als Nummer : gespeichert wird die Nummer, nie « [object Object] »", () => {
+    expect(mit({ nummer: "AKTE-2026-0007", namen: ["Musterstadt"] })).toBe("AKTE-2026-0007");
+    expect(mit("AKTE-2026-0008")).toBe("AKTE-2026-0008");
+    for (const leer of [null, "", {}, { nummer: null }]) expect(mit(leer)).toBe(null);
+  });
+});
