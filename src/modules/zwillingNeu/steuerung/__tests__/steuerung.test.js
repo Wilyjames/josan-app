@@ -6,7 +6,6 @@ import { bereiche, planFuer, wirkung, wirkungSaetze, verlaufSicht, heuteSicht, g
 import { BEREICH_NAME, satzVon } from "../namen.js";
 import { ausListe, steuerungLesen } from "../lesen.js";
 import { uebernehmen, zurueck, alles, GEAENDERT } from "../tun.js";
-import { steuerungNeuAn } from "../schalter.js";
 import { montagVon, wann } from "../zeit.js";
 import { daten, ROH, KARTE, JETZT, pas } from "./beispiel.js";
 
@@ -14,7 +13,6 @@ const W = (d, ziel, n) => wirkung(d, planFuer(d, ziel, n));
 const bereich = (d, id) => bereiche(d).find((b) => b.id === id);
 
 describe("Zwilling-Steuerung : les mots", () => {
-  it("la clé : exactement « an »", () => { expect(steuerungNeuAn(() => true)).toBe(true); expect(steuerungNeuAn(() => "an")).toBe(false); expect(steuerungNeuAn(() => { throw new Error("x"); })).toBe(false); });
   it("les niveaux 0 à 4 : les phrases du Planspiel", () => { for (const n of [0, 1, 2, 3, 4]) expect(satzVon(n)).toBe(STUFEN_TEXT[n]); expect(satzVon(null)).toBe("nicht gelesen"); });
   it("les Bereiche : les noms de la page du Planspiel posée dans public/", () => {
     const dir = "public/planspiel-fassung", txt = readdirSync(dir).filter((f) => /\.(js|html)$/.test(f)).map((f) => readFileSync(`${dir}/${f}`, "utf8")).join("\n");

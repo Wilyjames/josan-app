@@ -3,9 +3,10 @@
 //  AVANT d'enregistrer ; l'arrêt immédiat ; ce qui s'est passé aujourd'hui ; les derniers réglages avec leur retour.
 //  Rendu : `d` = les données de lesen.js (null = on lit). Les gestes viennent de l'hôte (Host.jsx) ; rien n'est écrit sans un « Ja ».
 // ============================================================
-import { useInsertionEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
-import { stilSetzen } from "./stil.js";
+import { Zn } from "../kern/Karten.jsx";
+import "./steuerung.css";
 import { STUFEN, FOLGE, TUT, TUT_KURZ, satzVon } from "./namen.js";
 import { bereiche, planFuer, wirkung, wirkungSaetze, wahlFuer, heuteSicht, verlaufSicht, tutVon, gruppeVon } from "./modell.js";
 import { grundOk } from "../../planspiel1215/host/pupitre/regeln.js";
@@ -148,13 +149,12 @@ function Zuletzt({ v, jetzt, darf, laeuft, onZurueck }) {
 }
 
 export default function Steuerung({ d, jetzt, laeuft = false, meldung = null, onUebernehmen, onAlles, onZurueck, onAuftragZurueck, onNeu, kannZurueck = () => false, meinsAuf = null, onMehr = null }) {
-  useInsertionEffect(() => { stilSetzen(); }, []);
   const liste = useMemo(() => (d && !d.fehler ? bereiche(d) : []), [d]), h = useMemo(() => (d && !d.fehler ? heuteSicht(d.heute, d.pult) : null), [d]), v = useMemo(() => (d && !d.fehler ? verlaufSicht(d.verlauf, d.pult) : null), [d]);
-  if (!d) return <div className="zst"><p className="zst-lage" role="status">{tt("Wird gelesen …")}</p></div>;
-  if (d.fehler) return <div className="zst"><div className="zst-lage"><p role="alert">{tt(d.code === "42501" ? "Diese Seite ist für dein Profil nicht offen." : "Die Steuerung ist gerade nicht gelesen. Ob dein Zwilling arbeitet, ist hier nicht bekannt.")}</p>{d.code === "42501" ? null : <Knopf onClick={onNeu}>{tt("Noch einmal lesen")}</Knopf>}</div>{onMehr ? <Knopf art="text" onClick={onMehr}>{tt("Alle weiteren Einstellungen")}</Knopf> : null}</div>;
+  if (!d) return <Zn className="zn zst"><p className="zst-lage" role="status">{tt("Wird gelesen …")}</p></Zn>;
+  if (d.fehler) return <Zn className="zn zst"><div className="zst-lage"><p role="alert">{tt(d.code === "42501" ? "Diese Seite ist für dein Profil nicht offen." : "Die Steuerung ist gerade nicht gelesen. Ob dein Zwilling arbeitet, ist hier nicht bekannt.")}</p>{d.code === "42501" ? null : <Knopf onClick={onNeu}>{tt("Noch einmal lesen")}</Knopf>}</div>{onMehr ? <Knopf art="text" onClick={onMehr}>{tt("Alle weiteren Einstellungen")}</Knopf> : null}</Zn>;
   const darf = d.darf === true;
   return (
-    <div className="zst" data-anker="zwilling-steuerung">
+    <Zn className="zn zst" data-anker="zwilling-steuerung">
       <Lage liste={liste.filter((b) => b.stoppbar || !d.stopp.gelesen)} h={h} stopp={d.stopp} darf={darf} laeuft={laeuft} onAlles={onAlles} meinsAuf={meinsAuf} />
       {meldung ? <p className="zst-meldung" data-fehler={meldung.ok ? undefined : ""} role={meldung.ok ? "status" : "alert"}>{tt(meldung.text)}{meldung.zurueck ? <Knopf art="text" disabled={laeuft} data-geste="zst-eben-zurueck" onClick={() => onZurueck(meldung.zurueck)}>{tt("Rückgängig")}</Knopf> : null}</p> : null}
       <div className="zst-raster">
@@ -169,6 +169,6 @@ export default function Steuerung({ d, jetzt, laeuft = false, meldung = null, on
       </div>
       <p className="zst-leise">{d.gelesenAm ? `${tt("Gelesen")}: ${wann(d.gelesenAm, jetzt)} ${tt("Uhr")}. ` : ""}{d.woche && d.woche.von ? `${tt("Diese Woche zählt ab")} ${datum(d.woche.von)}.` : ""}</p>
       {onMehr ? <Knopf art="text" data-geste="zst-mehr" onClick={onMehr}>{tt("Alle weiteren Einstellungen: Ziele, Fristen, Vertretung")}</Knopf> : null}
-    </div>
+    </Zn>
   );
 }
