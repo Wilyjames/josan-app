@@ -9,14 +9,14 @@
 const F = ".modal-bg>.modal";
 const BAND = '.shell .content .zentrale:not([data-rf-bande-pleine]):not([data-kompakt]):not([data-anker^="zentrale.tagesbericht"])';
 export const REFONTE_MENUES_CSS = `
-:root{--me-rund:18px;--me-wahl:var(--flaeche-tief);--me-schatten:0 1px 2px color-mix(in srgb,black 8%,transparent),0 24px 64px -12px color-mix(in srgb,black 34%,transparent);--me-ruhig:.18s cubic-bezier(.2,.8,.2,1)}
-[data-theme=dark]{--me-wahl:var(--flaeche-hoch);--me-schatten:0 0 0 1px color-mix(in srgb,black 40%,transparent),0 24px 64px -8px color-mix(in srgb,black 70%,transparent)}
+:root{--me-rund:18px;--me-rand:color-mix(in srgb,black 16%,transparent);--me-wahl:var(--flaeche-tief);--me-schatten:0 1px 2px color-mix(in srgb,black 8%,transparent),0 24px 64px -12px color-mix(in srgb,black 34%,transparent);--me-ruhig:.18s cubic-bezier(.2,.8,.2,1)}
+[data-theme=dark]{--me-rand:color-mix(in srgb,black 60%,transparent);--me-wahl:var(--flaeche-hoch);--me-schatten:0 0 0 1px color-mix(in srgb,black 40%,transparent),0 24px 64px -8px color-mix(in srgb,black 70%,transparent)}
 @keyframes me-auf{from{opacity:0;transform:translateY(-6px)}}
 @media (min-width:768px){
 /* ── 1 · la liste de choix (JosanWahl) ── */
 .jw-blatt.jw-blatt{margin:4px 0;padding:8px;border:1px solid var(--linie);border-radius:var(--me-rund);box-shadow:var(--me-schatten);animation:me-auf var(--me-ruhig);
 /* une ombre au bord tant qu'il reste des lignes ; elle s'efface au bout de la liste */
-background:linear-gradient(var(--flaeche),var(--flaeche)) top/100% 20px no-repeat local,linear-gradient(var(--flaeche),var(--flaeche)) bottom/100% 20px no-repeat local,linear-gradient(to bottom,color-mix(in srgb,black 16%,transparent),transparent) top/100% 14px no-repeat scroll,linear-gradient(to top,color-mix(in srgb,black 16%,transparent),transparent) bottom/100% 14px no-repeat scroll,var(--flaeche)}
+background:linear-gradient(var(--flaeche),var(--flaeche)) top/100% 20px no-repeat local,linear-gradient(var(--flaeche),var(--flaeche)) bottom/100% 20px no-repeat local,linear-gradient(to bottom,var(--me-rand),transparent) top/100% 14px no-repeat scroll,linear-gradient(to top,var(--me-rand),transparent) bottom/100% 14px no-repeat scroll,var(--flaeche)}
 .jw-blatt .jw-zeile{min-height:44px;padding:0 12px;border-radius:12px;font-size:14px;color:var(--tinte);transition:background-color var(--me-ruhig)}
 .jw-blatt .jw-zeile.jw-an{font-weight:600;background:var(--me-wahl)}
 .jw-blatt .jw-zeile.jw-zeiger:not(:disabled):not(.jw-an){background:color-mix(in srgb,var(--me-wahl) 60%,transparent)}
