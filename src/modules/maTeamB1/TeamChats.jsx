@@ -14,7 +14,7 @@ import I from "./Ikon.jsx";
 import AntraegeKnopf from "./AntraegeKnopf.jsx";
 import TeamVollbildKnopf from "./TeamVollbild.jsx";   // MA-13 : « ⤢ Vollbild » au bureau
 import { verzeichnisZeilen, sucheTrifft } from "./chatsZeilen.js";
-import { heldFuss } from "./heldImmer.js";
+import { heldFuss } from "./heldImmer.js"; import { abteilungThema } from "./abteilungThema1223.js";
 import { P, IKONE, HAKEN } from "./teamIkonen.js";
 import { fadenFarben } from "./fadenFarbe.js";   // MA-13 (Proprietaire : « multicolore j'ai dit ») : deux teintes par fil, stables
 
@@ -179,7 +179,7 @@ export default function TeamChats({ zeilen = [], mitteilungen = [], zahlen = {},
             {verzeichnis.map((r) => (
               <button type="button" key={r.id} className="mx-row" data-a="w-open" data-v={r.id} data-verz="1" onClick={() => onOeffne(r)} style={{ "--c": r.farbe }}>
                 <span className="mx-cav" data-ikone={r.motiv} style={{ "--c": r.farbe }}><I d={r.ikone || IKONE.gruppe} /></span>
-                <span className="mx-tx"><b>{r.titel}</b><small>{r.art === "dispo" ? "Einsatzplan, Schichten, Verfügbarkeit" : "Direkt an die Abteilung"}</small></span>
+                <span className="mx-tx"><b>{r.titel}</b><small>{r.art === "dispo" ? "Einsatzplan, Schichten, Verfügbarkeit" : abteilungThema(r.schluessel)}</small></span>
                 {r.ungelesen > 0 && <i className="mx-ub">{r.ungelesen}</i>}
               </button>
             ))}
