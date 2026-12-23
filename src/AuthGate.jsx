@@ -740,7 +740,7 @@ export default function AuthGate() {
     antwortDa = true;
     clearTimeout(anmeldeUhr.current); anmeldeUhr.current = null;
     setBusy(false);
-    if (anmeldeFehler) setErr(anmeldeFehlerText({ status: anmeldeFehler.status, name: anmeldeFehler.name, code: anmeldeFehler.code, message: anmeldeFehler.message }));
+    if (anmeldeFehler) setErr(anmeldeFehlerText({ status: anmeldeFehler.status, name: anmeldeFehler.name, code: anmeldeFehler.code, message: anmeldeFehler.message })); else setPw("");   // Z5 23.12 : le mot de passe ne reste pas derrière la porte — après 25 min sans geste (ou « Abmelden »), un seul appui rouvrait la session
   };
   // ============================================================
   //  03.09.2026 — R23 REJOUÉ PAR LA PORTE : « un "Abmelden" qui échoue

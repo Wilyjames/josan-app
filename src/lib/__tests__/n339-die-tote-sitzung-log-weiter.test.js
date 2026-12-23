@@ -396,7 +396,7 @@ describe("n°339 — KETTE (sens 2) : les vrais consommateurs sont câblés à l
   });
 
   it("⑱ `backendFlag.js` reçoit enfin l'erreur qu'il ne destructurait pas", () => {
-    expect(FLAG).toMatch(/const \{ data, error, status \} = await supabase\.from\("app_config"\)/);
+    expect(FLAG).toMatch(/const \{ data, error, status \} = await mitFrist\(supabase\.from\("app_config"\)/);   // K5 (23.12) : la lecture muette est abandonnée après son délai
     expect(FLAG).toMatch(/istSitzungTot\(error, status\)/);
   });
 
@@ -427,7 +427,7 @@ describe("n°339 — KETTE (sens 2) : les vrais consommateurs sont câblés à l
     expect([...ohneStand.matchAll(/catch\(/g)].length, "…un seul attrapeur").toBe(1);
     expect(ohneStand, "…qui rend tout sauf la collision").toContain("catch(f){if(istKollision(f)&&n<2)continue;throw f;}");
     expect([...ST.matchAll(/await teilOhneStandSenden\(/g)].length, "…et un seul appelant").toBe(1);
-    expect(ST, "…l'envoi du rejeu").toContain("const r=await seriellSchreiben(key,async()=>{await teilVorlesen(key);const jetzt=ausstandLesen()[key];if(!jetzt||jetzt.json!==gesendetJson)return UEBERHOLT;{const t=teilUmfangPruefen(key,false);if(t)return t;}/* H2-ter · 4 */if(await teilOhneStandSenden(key,jetzt))return TEIL_VEREINT;");
+    expect(ST, "…l'envoi du rejeu").toContain("const r=await seriellSchreiben(key,async()=>{await teilVorlesen(key);const jetzt=ausstandLesen()[key];if(!jetzt||jetzt.json!==gesendetJson)return UEBERHOLT;{const t=teilUmfangPruefen(key,false);if(t)return t;}/* H2-ter · 4 */if(teilOhneStand(key,jetzt)&&await teilOhneStandSenden(key,jetzt))return TEIL_VEREINT;");
     expect(ST).toContain("einzeln:(k)=>mitLeseFrist((signal)=>window.storage.get(k,true,{signal}),k)");
     expect(ST, "teilFusion relit sans rien attraper").toContain('const e=ausstandLesen()[key];if(!e)return"offen";\n  const g=await window.storage.get(key);');
     expect([...ST.matchAll(/await teilFusion\(/g)].length, "teilFusion n'a qu'un appelant : le try du rejeu").toBe(1);

@@ -66,7 +66,8 @@ beforeAll(() => {
   Q.daten.set(JSON.stringify(FIRMEN_QUELLEN_QK), { data: { antraege: [], schulungen: [], buero: [], bueroKonfig: {}, azk: null }, isLoading: false });
 });
 afterAll(() => vi.useRealTimers());
-beforeEach(() => { R.slots = []; zaehler.n = 0; ST.wert = stNeu(); });
+const { _merkVergessen } = await import("../../../lib/merkPlaetze1223.js");   // 23.12 : buildGeld se partage aussi ENTRE les écrans ; chaque cas part sans mémoire
+beforeEach(() => { _merkVergessen(); R.slots = []; zaehler.n = 0; ST.wert = stNeu(); });
 
 const hookRentab = useRentabilitaet, hookErgebnisse = useFirmenErgebnisse;   // joués comme des fonctions (voir l'en-tête) : pas des hooks de composant
 const rentab = (st, mehr) => { neuerLauf(); return hookRentab({ ...W, st, ksAnfragen: [], periode: "monat", anker: ANKER, sortBy: "gewinn", ablegen: false, ...mehr }); };

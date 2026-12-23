@@ -7,7 +7,7 @@
 import { LEITUNG } from '../rechte.js'
 import { trifft } from '../lauf.js'
 import { direktAn } from '../schalterDirekt.js'
-import { torLaden, durchLaden, kurzSpur } from './woche.js'
+import { torLaden, kurzSpur } from './woche.js'
 import { glockeLesen } from '../hilfe/innenLauf.js'
 const kv = (...k) => k.map((x) => 'app_state#' + (/^(app|plan):/.test(x) ? x : 'state:' + x))
 const ABWESEND = kv('antraege'), VERTRETUNG = ['zwilling_profil_traeger', 'zwilling_vertretung', 'tagesbericht_fenster', 'tagesbericht_tage', ...ABWESEND]
@@ -66,7 +66,6 @@ export const teil = {
   // `welle` (wellen.js, première vague) : le Leitstand seul, il porte le plan ; les autres sources gardent leur réponse jusqu'au passage entier, qui suit
   async rechne(K, { geaendert = null, alt = null, welle = false } = {}) {
     glockeLesen(K).catch(() => {})   // la cloche ne dépend de rien d'ici ; les maisons l'attendent ensuite
-    durchLaden(K).catch(() => {})   // le Leitstand l'attend : posé pendant sa lecture, pas après
     const [{ quellenLesen }, I, w] = await Promise.all([import('../../../planspiel1215/host/quellen.js'), import('../../../planspiel1215/host/innen.js'), leserOhneSchreiben(K)])
     // après un changement : seulement les sources qui en dépendent, et celles qui n'étaient pas lues ; les autres gardent leur réponse
     const nur = alt ? zuLesen(Object.keys(w.leser), geaendert, alt.QSTAND.filter((x) => x.zustand !== 'kein_recht' && x.zustand !== 'aus').map((x) => (x.quelle === 'durchfuehrung' ? 'leitstand' : x.quelle)))?.filter((n) => !welle || n === 'leitstand') ?? null : null, neu = nur ? Object.fromEntries(nur.map((n) => [n, w.leser[n]])) : w.leser

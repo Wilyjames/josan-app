@@ -254,5 +254,5 @@ describe("⑥ montage — couche F5B d'App.jsx, des lignes existantes seulement"
     expect(patchStand().fehler).toEqual([]);
     const doc = lies("docs/tagesbericht/F5B-APP-PATCH.md");
     for (const n of [5719, 5724, 5733, 5825, 17268]) expect(doc).toContain(`## Ligne ${n}\n`);
-  });
+  }, 120000);   // 23.12 : patchStand rejoue toutes les couches d'App.jsx, 24 s seul ; le délai, pas la mesure
 });
