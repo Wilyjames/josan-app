@@ -18,7 +18,7 @@ La paie (ni lue, ni montrée), les droits, les freins de l'autopilote. Une lectu
 
 ## Handeln (S2-HANDELN, 23.12.2026) : Josan prépare, la personne dit oui
 
-Migrations à poser AVANT la clé, dans l'ordre : `20261223300000`, `301000`, `302000`, `303000` (retour : l'inverse, de 303000 à 300000).
+Migrations à poser AVANT la clé, dans l'ordre : `20261223300000`, `301000`, `302000`, `303000`, `304000` (retour : l'inverse, de 304000 à 300000).
 
 - « Jeden Freitag um 15 Uhr: … » : un ordre permanent du compte ; préparé au serveur, avec une cloche, un seul oui sur tous les appareils.
 - Un ordre se prend au serveur avant de partir : jamais deux fois. Le serveur se tait : rien ne part.
@@ -26,3 +26,7 @@ Migrations à poser AVANT la clé, dans l'ordre : `20261223300000`, `301000`, `3
 - « Tausche A und B am … » : les deux lignes ou aucune, avec le retour.
 - « Erinnere mich … », « Sag mir, wenn der LN … da ist » : le serveur veille toutes les 5 minutes et sonne une fois.
 - Une question à un autre profil : une seule réponse gagne ; elle revient dans la Lage de qui demandait.
+- Dix-huit gestes du bureau (`handelnBuero.js`, `handelnBueroMehr.js`) : la carte montre qui et quoi avant le oui. Argent, congé, maladie, matériel : Josan montre les faits et ouvre l'écran.
+- Ces ordres se comprennent en six langues (`handelnSprachen.js`). Un nom inconnu arrête l'ordre.
+- « Sag mir, wenn … » veille aussi sur une Bestätigung, un Nachweis, un TÜV et le Mindestbestand (304000).
+- Un ordre exécuté, et son retour, entrent dans ENTSCHIEDEN.
