@@ -44,3 +44,12 @@ Essai complet avec l'app d'aujourd'hui, et lecture de contrôle : en tête de `A
 - **Pas joué :** TZ=UTC, la suite entière sur cette branche, la vraie base, un vrai téléphone.
 
 **Contrôle après la pose :** en Einsatzleiter, ouvrir Abwesenheiten avec une demande de changement en attente : le nom et les dates, pas de motif, pas de bouton. En Verwaltung : le motif et les deux boutons.
+
+## Compter les anciens motifs dans les archives (lecture seule, pour COORD2)
+
+`A3-ARCHIV-ZAHL.sql`, dans ce dossier. Elle rend un seul nombre : les lignes du vieux journal qui portent encore le motif d'une absence. Aucun nom, aucun texte.
+
+- **0** : rien à cacher.
+- **Plus de 0** : QM peut encore ouvrir ces motifs dans les vieilles archives. J'écris alors une migration qui les cache à la lecture, sans rien effacer.
+
+Essayée sur une base inventée, 11 cas justes. Jamais jouée sur la vraie base.

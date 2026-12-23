@@ -48,6 +48,8 @@ Mesures : app montée sur le banc `planspiel-abnahme-1222` (monde inventé, clé
 | 40 | Protocole des check-ins : le jour sans l'heure ; une correction se lisait « 23.12 → 23.12 » | Rouge avant | « 23.12.2026, 07:10 → 23.12.2026, 06:00 » | Test vert | FAIT |
 | 41 | Changement de nom refusé par le serveur : rien ne disait que le plan garde l'ancien nom | Rouge avant | Le message le dit, et quoi faire | Test vert | FAIT |
 | 42 | « 1 Schicht(en) » dans plusieurs messages | Lu dans le code | Pas touché : phrase partagée par beaucoup d'écrans et de tests | | LAISSÉ |
+| 43 | R12 (en production aussi) : au changement d'année du compte de congés, taper le même nombre de jours pris enregistrait 0 | Rouge avant | Le formulaire montre tout de suite les valeurs de l'année choisie. Ce qui est à l'écran est enregistré | Test vert, 4 cas | FAIT |
+| 44 | Jours déjà réservés dans la nouvelle année : une correction tapée était ignorée sans le dire | Rouge avant | La correction est enregistrée, l'ancienne année garde ses jours | Test vert | FAIT |
 
 ## Pour d'autres fenêtres
 
