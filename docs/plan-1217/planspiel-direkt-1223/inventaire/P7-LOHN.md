@@ -71,7 +71,9 @@ Images et scripts : `compte4/captures/p7-lohn/clic-*`, `klicks.mjs`, `klicks2.mj
 
 Retiré de la liste : le tableau des Konditionen à 1440 px. Il défile dans son cadre, la page ne déborde pas ; ce n'était pas un défaut.
 
-## Questions pour le Chef
-1. Un contrat qui change exprès au milieu d'un mois : combien d'heures doit-on ce mois-là ? Proposition : partager selon les jours de travail de chaque contrat.
-2. Un Vorschuss repris puis accordé de nouveau garde son ancienne échéance. Proposition : une nouvelle échéance.
-3. Une personne licenciée à cause de sa maladie garde parfois le Krank payé après la sortie (EFZG § 8). L'app ne connaît pas la raison d'une sortie. Proposition : l'app s'arrête à la sortie, et ce cas rare se paie à la main.
+## Tranché le 23.12.2026 (A6, `c4/lohn-korrektur-1223` @ 1cfcf7e783a)
+| Point | Avant → après (données inventées) | Clé, éteinte | Banc |
+|---|---|---|---|
+| Contrat changé en plein mois : le Soll se partage selon les jours de travail | Vollzeit → Minijob le 15.10.2027 : 808,00 € → 1 783,20 € ; Minijob → Vollzeit : 2 688,00 € → 1 880,80 € | `lohn:vertrag_anteilig_1223` (à partir de janvier 2027) | `a6-vertrag-anteilig-1223` |
+| Vorschuss repris puis accordé de nouveau : nouvelle échéance | 15.10., déjà passée → 15.12. | `lohn:vorschuss_neue_faelligkeit_1223` | `a6-vorschuss-neue-faelligkeit-1223` |
+| Krank après une sortie : l'app s'arrête à la sortie | 1 280 € → 512 € | `lohn:nach_austritt_unbezahlt_1223` (existait déjà) | `p7-nach-austritt-1223` |

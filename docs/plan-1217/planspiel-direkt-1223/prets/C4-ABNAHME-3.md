@@ -793,3 +793,6 @@ Non fait : l'enregistrement d'une Schulung par un profil sans le droit.
 
 ### M3, Z3, c4/h98-lohn-entscheidungen-1223 @ a445c2afeb8 (01:00) : BON à l'écran
 Stammdaten seules coupées, 1440, Verwaltung et Direction, `/dokumente` : « Name nicht gelesen » 12 fois sur chaque écran, plus aucun « nicht mehr vorhanden » ni « pa-ma-… ». Aucun faux zéro sur `/lage`, `/stamm`, `/schulungen`. La cloche du bureau : corrigée d'après Z3, pas rejouée par moi.
+
+### Mitarbeiter, tête réunie 0894e3259ee, deux clés, contre 3e990376b56 (01:05) : BON
+360, six onglets : tous les boutons sont là, aucune erreur, rien ne déborde. Plan, Stunden, Team, Tank, Material : mêmes mots. Heute dit en plus « Dein Team hat dich um … vor Ort gemeldet » et la Schicht de demain.
