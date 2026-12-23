@@ -31,6 +31,7 @@ autopilot.js
 betrieb.js
 einstell.js
 nehmen.js
+in-app.js
 nachweis.js
 legende-mehr.js
 teile/c1-haus.js
