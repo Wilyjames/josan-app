@@ -1,6 +1,6 @@
 # A2-TERRAIN : Durchführung, Zeiten, Tagesbericht, Checkliste, QM, Arbeitsunfall (23.12.2026)
 
-**37 défauts trouvés chez moi : 35 corrigés en 12 lots, 1 livré derrière sa clé éteinte, 1 gardé tel quel (voulu). 0 restant. 12 signalés à d’autres. La liste « pas encore regardé » est vide ; ce qui n’a pas pu être prouvé ici est en bas.**
+**Bilan du soir, 23.12., lots 1 à 25 : 58 points. 47 réglés (dont 1 gardé tel quel, voulu), 9 derrière leur clé éteinte (n° 40 en partie seulement), 2 ouverts : n° 53 (à trancher), n° 58 (serveur du Zwilling). Reste à faire : la journée jouée pour un Teamleiter ; l'image « 1 Person fehlt · 1 unbestätigt ». Ce qui n'a pas pu être prouvé ici est en bas.**
 
 Mesures : app montée sur le banc `planspiel-abnahme-1222` (monde inventé, clés de la production), base 3ad4ba9ac80. « Rouge avant » = le test échoue sur cette base et passe sur `c4/app-a2-terrain-1223`. Images : `compte4/captures/a2/`. Aucun calcul de paie touché.
 
@@ -57,8 +57,13 @@ Mesures : app montée sur le banc `planspiel-abnahme-1222` (monde inventé, clé
 | 49 | « Leistungsnachweise öffnen », « anfordern », « Korrektur nachfassen » : la Baustelle n'est pas à l'écran (ABNAHME-3) | Rejoué | Le lien nomme la Baustelle, l'écran LN amène sa carte sous les yeux | FAIT, lot 20 |
 | 50 | LN dont le fichier est introuvable : compté comme lu, « Akzeptieren » s'ouvre (MA-TELEFON) | Lu ; après : vu | « Akzeptieren » reste fermé, « Ablehnen » s'ouvre, la ligne dit pourquoi | FAIT, lot 20 |
 | 51 | Lage : une Baustelle avec un absent et un non confirmé ne montre que l'absent (RECETTE) | Lu | « 1 Person fehlt · 1 unbestätigt » | FAIT au code, lot 20 ; pas vu en image |
-| 52 | « Fehlend » : une Baustelle dont tous les jours ont leur LN accepté compte encore « ohne LN » | Vu (KW 51, Musterstadt) | | OUVERT, à comprendre |
-| 53 | « Akzeptieren » de la carte entière d'une Baustelle ne demande pas d'ouvrir le fichier | Vu | | OUVERT, à comprendre |
+| 52 | « Fehlend » : une Baustelle dont tous les jours ont leur LN accepté compte encore « ohne LN » | Vu (KW 51, Musterstadt) ; 2 tests rouges sur 4 | Tous les jours acceptés : la carte aussi | FAIT, lot 22 |
+| 53 | « Akzeptieren » de la carte entière d'une Baustelle ne demande pas d'ouvrir le fichier (la ligne, elle, le demande) | Vu | | À TRANCHER par COORD4 |
+| 54 | QM-Übersicht : « nichts offen » alors qu'une Abweichung attend son évaluation | Vu : 0 même après 90 s | Ce que l'écran a lu lui-même se montre dès l'ouverture | FAIT, lot 23 |
+| 55 | QM-Übersicht : pas de première vue qui dise quoi faire | Vu | Une phrase, puis une ligne par cause (7 au banc) | Clé ÉTEINTE `qm:lage_zuerst_1223`, lot 23 |
+| 56 | Verbandbuch : l'accident dont la décision BG manque n'est pas mis devant | Vu | Une phrase, puis au plus deux lignes, la Frist de trois jours en tête, sans détail de santé | Clé ÉTEINTE `arbeitsunfall:lage_zuerst_1223`, lot 24 |
+| 57 | Tagesbericht : les jours oubliés ne se voient que jour par jour dans la semaine ; ceux de la semaine passée, seulement en changeant de vue | Vu | Une phrase, une ligne pour les jours manquants (chacun s'ouvre), une par Ablauf-Schritt | Clé ÉTEINTE `tagesbericht:lage_zuerst_1223`, lot 25 |
+| 58 | QM : « Nachweis läuft ab » et « Pflicht vor Einsatz » montrent les deux mêmes personnes, donc deux lignes pour une cause | Vu | | OUVERT : la règle est au serveur du Zwilling, pas à moi |
 
 **Au téléphone (390) :** Einsatzleiter, sept écrans, et QM, cinq : rien ne déborde. Les avertissements du oui en lot ont leur paragraphe. Au bureau, joués aussi : répondre à un message, clôturer une Kontrolle. « Plan senden » : la boîte dit que tous l'ont déjà reçu, donc l'envoi n'a pas été joué.
 **Tranché par COORD4 (23.12.) :** la QM garde le nombre ; la liste seulement avec ses droits d'aujourd'hui. Aucun droit changé.
