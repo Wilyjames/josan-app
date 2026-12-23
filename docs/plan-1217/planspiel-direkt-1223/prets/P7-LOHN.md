@@ -1,10 +1,10 @@
 # P7-LOHN · Lohn entier
 
-## PRÊT, lots 1 à 15 : `c4/app-lohn-1223` @ 0f0be5e8904 (base `reprise/c2-h96-tete-1223` @ c8df5beecde)
+## PRÊT, lots 1 à 17 : `c4/app-lohn-1223` @ 6380f5709dd (0f0be5e8904, lots 1 à 15, est relu par RECETTE) (base `reprise/c2-h96-tete-1223` @ c8df5beecde)
 
 Toutes les clés neuves sont éteintes : à la pose, aucun montant payé ne change. Le détail est dans `inventaire/P7-LOHN.md`.
 
-> **NE PAS ALLUMER** `lohn:austritt_abwesenheit_1223`, `lohn:buero_kondition_monat_1223` ni `lohn:nach_austritt_unbezahlt_1223` avant la relecture de RECETTE sur 0f0be5e8904.
+> `lohn:austritt_abwesenheit_1223` et `lohn:nach_austritt_unbezahlt_1223` s'allument **ensemble**, jamais la première seule. `lohn:nachweis_buero_euro_1223` et `lohn:vertrag_ab_datum_1223` ont changé aux lots 16 et 17 : ne pas les allumer avant la relecture de RECETTE sur 6380f5709dd.
 
 ## Pour le Chef : une phrase par clé
 | Clé | Phrase |
@@ -29,7 +29,11 @@ Les sept clés : fiches `docs/schalter/lohn-*-1223.md` (règle citée, avant et 
 Montants avec les clés de la production : `P7_CLES=<fichier de clés> P7_MESURE=<sortie>` devant `p7-austritt-abwesenheit`, `p7-vertrag-ab-datum` et `p7-nachweis-buero-euro`.
 
 ## Tests
-- **Lot 15 (0f0be5e8904) : la suite Lohn, UTC et les 489 voisins tournent. Résultat à venir ici.** Déjà joués : les bancs P7, 78/78 avec les clés de la production ; l'épreuve au hasard de RECETTE, 0 centime d'écart clés éteintes.
+- Lot 15 (0f0be5e8904) : Lohn, antraege, dokumentation et gardes, Berlin, 5 247 verts sur 5 254 ; Lohn en UTC, 3 689 sur 3 690 ; 489 voisins sans base de données, 10 rouges. Des vrais rouges, corrigés au lot 17 : `ext15-buero-personal` (texte cité) et `kein-freies-identifiant` (un défaut réel, voir l'inventaire).
+- Lot 16 (5f6f7d8fcb6) : Lohn, stammdaten et gardes, 4 804 verts sur 4 819.
+- Tous les autres rouges sont des délais dépassés pendant les suites, ou un fichier temporaire d'un autre banc : verts rejoués à 6380f5709dd. Sauf `referenzen20`, déjà rouge sur la base.
+- **En cours à 6380f5709dd : 917 bancs de plus qui lisent les fichiers changés, dont 47 avec base de données, et le Lohn en UTC.**
+- Bancs P7 : 78/78 au lot 15 avec les clés de la production ; l'épreuve au hasard de RECETTE, 0 centime d'écart clés éteintes.
 - Douze mois de suite, toutes les personnes d'un monde inventé (40 années au hasard, 480 mois, 2 730 lignes de paie, DATEV et Büro compris), base c8df5beecde contre 0f0be5e8904, clés éteintes : 0 différence. Script : `compte4/captures/p7-lohn/douze-mois.test.js`.
 - Mois clos (banc ⑥ de `p7-austritt-abwesenheit`) : jamais rouvert, le mois suivant ne porte rien quand la clé s'allume. **Rouvert une fois**, l'Ausgleich qui existe déjà passe l'écart sur le mois suivant s'il est ouvert (exemple : 512 €). La requête E compte les mois rouverts : à lire avant d'allumer `lohn:austritt_abwesenheit_1223`.
 - Lot 14 (a0e663b9ebc), heure de Berlin : tout `lohn`, `antraege`, `dokumentation`, les gardes et `t41-le-a`, 5 242 tests, 5 239 verts, 3 rouges :
@@ -38,11 +42,11 @@ Montants avec les clés de la production : `P7_CLES=<fichier de clés> P7_MESURE
 - Lot 12, heure UTC : tout `lohn`, 3 673 tests, 4 rouges : 3 bancs qui citaient des lignes ou un texte changés par P7 (corrigés au lot 14, verts en heure de Berlin), 1 délai dans `p7-lesung-gefallen` (délai porté à 60 s). Pas rejoué en UTC depuis.
 - Bancs voisins hors base de données, 489 fichiers : joués au lot 4 seulement ; leurs rouges sont traités dans les lots 5 à 8.
 - Migration : PGlite 2/2.
-- App montée au lot 14, profil lohn, données inventées : 9 onglets à 1440 (clair) et 360 px (sombre), aucune erreur en console, aucun refus du serveur. 8 gestes cliqués avant et après, voir l'inventaire.
+- App montée au lot 14, profil lohn, données inventées : 9 onglets à 1440 (clair) et 360 px (sombre), aucune erreur en console, aucun refus du serveur. 8 gestes cliqués avant et après, puis 3 au lot 17, voir l'inventaire.
 - **Pas joués** : les bancs voisins avec base de données, staging, un vrai téléphone. Excel : la bibliothèque locale n'est pas celle de la production, les fichiers Excel ne sont donc pas prouvés ici.
 
 ## Images
 `compte4/captures/p7-lohn/` : les onglets après correction (lot 3), et `clic-*` avant / après du lot 14.
 
 ## Compte du soir (23.12.)
-Trouvés 30 défauts, corrigés 29, dont 15 derrière une clé éteinte (sept clés). Trois viennent de la relecture de RECETTE, et trois étaient dans mes propres clés. Un n'en était pas un. Reste une preuve par vrais clics, et 3 questions au Chef : voir `inventaire/P7-LOHN.md`.
+Trouvés 32 défauts, corrigés 31, dont 17 derrière une clé éteinte (sept clés). Quatre viennent de la relecture de RECETTE, et cinq étaient dans mes propres clés. Un n'en était pas un. Reste une preuve par vrais clics, et 3 questions au Chef : voir `inventaire/P7-LOHN.md`.

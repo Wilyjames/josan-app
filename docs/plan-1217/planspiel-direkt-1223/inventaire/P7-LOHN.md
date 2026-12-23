@@ -39,6 +39,10 @@ Les bancs s'appellent `src/modules/lohn/__tests__/p7-*-1223*.test.js`.
 | Trouvé par RECETTE dans ma clé : un Krank des quatre premières semaines d'un sorti était payé | 1 024 € → 384 € (= avec la fiche) | `lohn:austritt_abwesenheit_1223` | `p7-austritt-abwesenheit` ④ | FAIT, à relire |
 | Trouvé dans ma clé : « Entfernen » archive les Anträge de la personne, son Urlaub et son Krank restaient donc perdus dans la vraie app, même clé allumée | 2 304 € → 2 816 € (= avec la fiche) | la même | le même, ⑤ | FAIT, à relire |
 | Trouvé par RECETTE dans ma clé (R7) : poser, retirer, reposer, retirer, et les mois du premier retrait redevenaient payés | mars et avril : 1 000 € → rien ; 37 suites fausses sur 5 000 → 0 | `lohn:buero_kondition_monat_1223` | `p7-buero-kondition-monat` 13/13 | FAIT, à relire |
+| Trouvé par RECETTE dans ma clé : la ligne Grundlohn du Nachweis Büro devenait négative (total juste) | 83 mois sur 1 500 → 0 ; la paie ne bouge pas | `lohn:nachweis_buero_euro_1223` | `p7-nachweis-buero-euro` 8/8 | FAIT, à relire |
+| Trouvé dans ma clé par une garde : un début de contrat refusé (date illisible, mois clos) ne disait rien, `toast` n'existait pas dans cet écran | rien à l'écran → « Vertrag nicht geändert », avec la raison ; le contrat ne bougeait pas | `lohn:vertrag_ab_datum_1223` | vrai clic ⑧, garde `kein-freies-identifiant` | FAIT, à relire |
+
+Sans clé, demandé par COORD4 : à la sortie d'une personne krank ce jour-là, l'app affiche un Hinweis (EFZG § 8). Bancs `p7-krank-am-austritt` 3/3, et vrais clics ⑨ (« Mitarbeiter entfernen? ») et ⑩ (Büro, « Austreten »).
 
 ## Vérifié, rien à corriger
 - Clés neuves éteintes, base c8df5beecde contre 0f0be5e8904, épreuve au hasard de RECETTE sur 400 mois : 2 000 lignes de paie, DATEV et Büro compris, 0 centime d'écart.

@@ -75,3 +75,17 @@ Einsatzleitung, après avoir ouvert Plan, Monat et Cockpit. Schicht : semaine `2
 - cas calculé : `abwesend-beispielhausenbf`, sorte « Stelle unbesetzt », `objekte: ["schicht:1-3"]`, `fristIso: 2026-12-24T07:00`.
 - La preuve : `kurzHash("schicht:21.12-27.12.26|1|3")` = `3895565cde04a9d0` (`schichtKette`, `zwillingZustand/objektSchluessel1213.js`).
 - **Pas un doublon** : le 25.12.2026, l'événement `379554c9e504b4d5` est le bloc 1 (Beispielhausen Bf), le cas `posten-testdorfbue` est le bloc 3 (Testdorf BÜ).
+
+## Lot 8 · les trois désaccords laissés par S1 · 55a2751b420 (contient S1 f77980307fe)
+Tout est derrière `josan:zwilling_eins_1223` ; clé éteinte, rien ne change.
+1. **« J » et « Fragen » à 360** : le bouton se pose au-dessus de la ligne de saisie, avec son nombre. À 768 et 1440 il ne couvrait rien, rien n'est changé.
+2. **Leistungsnachweise : deux choses, deux mots.** L'alarme (`lnOffen`, App.jsx) compte toute la semaine : jours à venir et refusés compris (jusqu'à 16 dans le monde inventé). Le LN-Management et la ville comptent les Schichten finies sans rien (2). La Lage et « Dein Tag » disent « Offene Leistungsnachweise der Woche » ; Josan dit « 2 Leistungsnachweise fehlen diese Woche für beendete Schichten ».
+3. **Anträge** : la ville ne lit jamais une demande d'argent. Josan dit « 3 Anträge warten auf eine Antwort, ohne Vorschuss », pour tous les profils ; le module garde 4.
+- Corrigé en passant, défaut de S1 : une réponse sur le Lohn ouvrait la vue « antraege », qui n'existe pas (c'est `antr`).
+- **Pas fait** : l'écran d'hier (Kompass, menu) dit toujours « LN fehlt » pour l'alarme. Une alarme rouge pour des jours à venir reste discutable : ne compter que les Schichten finies demande de toucher `lnOffen`, donc App.jsx, pour tout le monde. À décider. La maison « Anträge » de la ville ne dit pas « ohne Vorschuss » : ce texte se verrait aussi clé éteinte (COORD2).
+- Tests : 896 fichiers (les modules touchés et les gardes qui lisent App.jsx, AssistentFrage ou le découpage), 10 160 essais verts sur 7529b6bf569. Le seul essai rouge était cette vue ; corrigé et rejoué vert avec ses voisins. Quatre fichiers ne démarrent pas ici (navigateur du banc absent). Vu dans l'app montée chez la direction, 360, 768 et 1440. La grande série entière n'a pas été rejouée.
+
+### Suite du lot 8 · 4d3e28501c3
+- Le point 1 (« J ») est retiré d'ici : CSS-TELEFON l'a réglé dans sa feuille (4b58fb45439). Sans sa branche, « J » couvre encore « Fragen » à 360. La capture S5-L8 montre ma version, retirée.
+- « Schön, dass du da bist. » : la couleur du texte courant. Contraste mesuré sur les pixels de l'app montée, le pire point : 7,5 en clair, 6,3 en sombre (360 et 1440). L'ancienne couleur donnait ici 5,3 au plus bas, pas 4,14. Ce changement se voit aussi clé éteinte.
+- `q9-textes-garde-1213` reste rouge sur cette branche seule ; Z0 l'a corrigé chez lui (521aafc1f88). Les deux branches se réunissent sans conflit avec celle-ci (essayé avec git, pas testé).

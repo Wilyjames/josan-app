@@ -1,6 +1,6 @@
 # Total de l'audit de l'app entière (fenêtre RECETTE)
 
-État le 23.12., 11:05. RECETTE n'écrit aucune correction : elle rejoue celles des autres dans l'app montée (données inventées, clés de production). Avant = h96d (3ad4ba9ac80, en production).
+État le 23.12., 11:25. RECETTE n'écrit aucune correction : elle rejoue celles des autres dans l'app montée (données inventées, clés de production). Avant = h96d (3ad4ba9ac80, en production).
 
 **En une phrase : les défauts rejoués existaient presque tous vraiment et sont partis, sans régression trouvée ; le plus grave encore en production, trouvé ici : un salaire Büro saisi « 2.750 » est enregistré 2,75 € (R10).**
 
@@ -12,7 +12,7 @@ Les colonnes « trouvés, corrigés, restants » viennent des fiches de chaque f
 | SRV1-FEHLER | 13 | 12 | 1 | 4 (n° 4, 10, 11, 12) | BON |
 | P1-PROJEKTE | 25 | 20 | 5 | 5 à l'écran (n° 1, dates du 2, 5, 8, facture « 1.250 ») | BON sur ces points, @ f792368cbf8 |
 | P2-PROJEKTIERUNG | 73 | 65 | 8 | R1 à l'écran ; les autres par ses bancs, rouges avant et verts ici | BON, @ 1608e4489b7 |
-| P3-PROJEKT-AUTO | 13 | 10 | 3 | 0 | pas encore rejoué ; seulement présent dans les tours |
+| P3-PROJEKT-AUTO | 13 | 10 | 3 | ses 21 bancs rejoués ici, clé éteinte | BANCS VERTS ; à l'écran, clé allumée : pas rejoué |
 | P4-LN-AUTO | 21 | 17 | 4 | 7 (signer, libérer, bouton gris, étape, zones, facture reprise, le oui) | BON |
 | P5-MAIL-LN | 11 | 11 | 0 | 11, par ses bancs rejoués ici | BON, avec le lot 7 de P4 (efc083ad591) |
 | P6-MAIL-KONTO | 11 | 8 | 3 | 4 (n° 1 à 4) | BON |
@@ -43,6 +43,12 @@ Nombres comptés à 10:48 dans les tableaux des fiches ; ils bougent à chaque l
 | Mitarbeiter sans réseau : « Ich bin vor Ort » | « noch nicht vor Ort gemeldet », le bouton reste | « Vor Ort seit 11:01 », et le bandeau dit qu'une Änderung attend | 390 |
 | Mitarbeiter sans réseau : ouvrir Tank | « Aktion fehlgeschlagen, Admin informieren » | « Keine Verbindung, wird geladen, sobald das Netz zurück ist » | 390 |
 | « Passwort vergessen? », envoi refusé, limite, délai dépassé, accepté | « Internet prüfen », « einen Moment » | la vraie raison et l'autre chemin | 390 (les 4), 1440 (2) |
+
+### La tête réunie `c4/app-entiere-tete-1223` @ 4719397c739 : BON
+- **Rejoué dessus :** Tagesbericht gardé ; LN signé puis libéré au doigt, 0 mail ; facture reprise et « 1.250 » ; textes du Sicherungsplan ; envoi du plan à 6 personnes ; Mitarbeiter sans réseau.
+- **Paie :** clés éteintes, 300 mois au hasard identiques à la production ; les deux clés de sortie, identiques à la fiche gardée ; Kondition Büro, 0 faux. **Mails :** le oui, 300 au hasard, 0 faux ; 27 bancs verts. **P3 :** 21 bancs verts, clé éteinte.
+- **Tour complet :** 186 vues, 0 erreur de page, 0 page trop large, pas de régression trouvée. Deux écarts regardés de près (« nichts blockiert », faits rouges absents) : la tête publie les mêmes 100 faits que ma réunion d'essai ; le tour passait avant leur arrivée.
+- **Pas joué :** la suite entière, les mesures de vitesse, le lot 4 de P3 (c4a45c68277, pas dans cette tête).
 
 ### Rien d'autre n'a changé
 Tour de 186 vues (16 profils, 1440 et 390), 0 erreur de page, comparé à deux tours « avant » :
@@ -87,4 +93,4 @@ Les autres vues changent par l'heure qui passe, l'ordre de chargement (R8) ou un
 - Le défaut D2 de P2 (l'écran propose un contrôle que le serveur refuse) : pas retrouvé ; par mon chemin, la production grise déjà le bouton.
 - P1 : le Baustellen-Register et les pannes de lecture, pas vus à l'écran. Reste un « 2520 Std. » sans point dans une carte de Nachtrag.
 - P4 lot 7 : les deux boutons du oui, pas vus à l'écran ; Microsoft est simulé.
-- La tête H97 finale (`reprise/c2-h97-tete-1223` @ b4113064682 n'a que les lots du compte 2) : à rejouer quand tout y sera.
+- La tête H97 finale (`reprise/c2-h97-tete-1223` @ b4113064682 n'avait que les lots du compte 2) : à rejouer quand tout y sera.
