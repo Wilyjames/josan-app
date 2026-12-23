@@ -12,7 +12,7 @@
 //  elle est « nicht gemessen » ou « noch nicht geprüft ».
 //  Appelée par `abdeckungBefund` (appZwilling.js) seulement sous la clé ; AUS : jamais appelée.
 // ============================================================
-import { funktionsName } from "../../../lib/funktionen.js"; import { paarAn } from "../../../lib/zwilling/paar1215.js";
+import { funktionsName } from "../../../lib/funktionen.js"; import { paarAn } from "../../../lib/zwilling/paar1215.js"; import { nichtLesbar } from "../../../lib/nichtLesbar1223.js";
 
 const plural = (n, eins, viele) => `${n} ${n === 1 ? eins : viele}`;
 const schichttage = (n) => plural(n, "Schichttag", "Schichttage");
@@ -47,6 +47,7 @@ const nachZahl = (obj, wort) => Object.entries(obj || {}).filter(([, n]) => n > 
 export function abdeckungBefund1214({ abdeckung = null, oeffnen = null } = {}, { QUELLE_WORT = {}, ORDNUNG = {} } = {}) {
   const fehlendRoh = abdeckung && Array.isArray(abdeckung.fehlend) ? abdeckung.fehlend : [];
   const fehlend = fehlendRoh.map((q) => QUELLE_WORT[q] || q);
+  const ohneZahl = nichtLesbar(abdeckung); if (ohneZahl) { const t = `Abdeckung der nächsten Wochen: ${ohneZahl.kurz}`; return { titel: t, ruhig: true, ruhigText: t, ruhigSub: ohneZahl.satz, zahlen: [], zeilen: [] }; }   // R8/R13 (23.12.2026)
   if (!abdeckung || abdeckung.stand === "nicht_gemessen" || !Array.isArray(abdeckung.wochen) || fehlendRoh.includes("stammdaten")) {
     const sub = fehlendRoh.includes("stammdaten") && abdeckung && abdeckung.stand !== "nicht_gemessen"
       ? "Die Stammdaten (Personen) sind nicht gelesen — verfügbar wird nicht als 0 gezählt."
