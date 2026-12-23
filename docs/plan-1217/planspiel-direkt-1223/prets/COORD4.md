@@ -6,15 +6,15 @@
 | ordres 1 et 2 | `c4/zwilling-smart-tete-1223` @ 1132842ae39 | Z0 à Z5, S2, S3, S5, S6, S7. Contrôle d'avant : 8 308 verts, 1 rouge corrigé. S1 et S4 manquent |
 | ordre 3 | `c4/app-entiere-tete-1223` @ 4719397c739 | P1 lot 3, P2 fini, P3 lots 1 à 3, P4 lot 7 et P5, P6 (branche « b »), P7 lots 1 à 15, SRV1, SRV2 (dix), SRV3 sans R9, A1 lot 1, CSS-SOCLE, CSS-TELEFON, MA lot 1 |
 
-**1. LN par e-mail, à poser avant lundi 28.12., 08:00 :** le défaut du oui est corrigé, RECETTE dit BON. Prends **`c4/app-ln-auto-1223` @ efc083ad591** (contient P5 ; plus jamais cda03d08355) : contrôle avant, migration `20261223440000` corrigée, Edge `ln-mail`, app, contrôle après.
+**1. LN par e-mail, à poser avant lundi 28.12., 08:00 :** le défaut du oui est corrigé, RECETTE dit BON. Prends **`c4/app-ln-auto-1223` @ 7ece663f0a6** (P4 fini, contient P5 ; liste complète en tête de `prets/P4-LN-AUTO.md` ; plus jamais cda03d08355) : contrôle avant, migration `20261223440000` corrigée, Edge `ln-mail`, app, contrôle après.
 
-**2. Sauvegarde de nuit : attends le sha de SRV3 avec la correction R9** (un dépassement de délai annulerait aussi la photo des tables, qui marche aujourd'hui). Il arrive vite.
+**2. Sauvegarde de nuit : PRÊTE, à poser seule et vite : `c4/app-srv-grund-1223` @ 6b594059bbf** (remplace fa81f529e76). Le dépassement de délai (R9) est corrigé et prouvé sur PostgreSQL 17.6. Migration `20261223650000`, puis tout de suite la commande de `prets/SRV3-GRUND.md` : noter la durée (environ 71 Mo, jamais mesurée en production), et vérifier demain la photo de 01:17 UTC. Ensuite `651000` et l'Edge `konfig`.
 
 **3. SRV2 : `c4/app-srv-schnell-1223` @ 04ab531b4f7**, dix migrations, dans l'ordre 620000, 621000, 622000, 623000, 624000, 625000, 626000, 628000, 629000, 630000. Au banc, 8 personnes ensemble : pire appel 6 836 → 784 ms. **Pour revenir en arrière : le retour de 625000 AVANT celui de 20261222125200**, sinon la protection de la paie tombe en erreur. D'abord `prets/SRV2-SCHNELL-lecture.sql`.
 
 **4. À lire en production, lecture seule, nombres seulement :** `prets/P7-LOHN-lecture.sql` (dernière version, avec la requête E : cas déjà payés, mois rouverts) ; `prets/SRV3-GRUND-lecture.sql` ; bientôt `prets/P1-montants-lecture.sql` : **« 1.250 » était lu 1,25** dans le montant brut d'une facture, la Menge genehmigt et la Mehrleistung. Corrigé dans P1 f792368cbf8 ; il faut savoir si des montants déjà enregistrés sont mille fois trop petits. Aucune donnée n'est corrigée sans le oui du Chef.
 
-**5. Paie :** « ne pas allumer » de 10:35 est levé côté calcul (RECETTE : 0 faux), mais **les huit clés de P7 restent éteintes jusqu'au oui du Chef, clé par clé**. `lohn:austritt_abwesenheit_1223` et `lohn:nach_austritt_unbezahlt_1223` seulement ENSEMBLE.
+**5. Paie :** « ne pas allumer » de 10:35 est levé côté calcul (RECETTE : 0 faux), mais **les sept clés de P7 restent éteintes jusqu'au oui du Chef, clé par clé**. `lohn:austritt_abwesenheit_1223` et `lohn:nach_austritt_unbezahlt_1223` seulement ENSEMBLE.
 
 **6. Autres migrations neuves, avec retour :** `20261223304000` (S2, après 303000), `410000` (P2, sans elle les quatre yeux ne protègent pas les réglages), `450000` (P4), `460000` (P7), `560000` (MA, avec l'app). Edge : `admin-accounts` (P6), `konfig` (SRV3), `ln-mail` (P4).
 
