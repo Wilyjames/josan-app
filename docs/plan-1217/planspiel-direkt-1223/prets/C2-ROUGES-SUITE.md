@@ -1,7 +1,7 @@
 # C2-ROUGES-SUITE (ligne 4) : RÉUNION h96
 
-EN COURS · `reprise/c2-h96-direkt-1223` @ 3ed3b0b17dc · build vert, aucun hôte réel dedans · rien posé
-État 04:52 : troisième tournée réunie, h95b comprise, preuve verte ; la suite entière tourne sur ce sha, UTC puis Berlin. Rouges connus à cette heure : aucun dans planspielFassung (810 tests, 78 fichiers), planspiel1215/host et lesen, tests/ablaeufe-1216.
+EN COURS · **sha pour staging : `reprise/c2-h96-direkt-1223` @ 95a507a0713124ebfc178fa344af09f45a97c916** · contrôle court vert · build vert, aucun hôte réel dedans · rien posé par moi
+État 05:26 : quatrième tournée réunie. Contrôle court sur ce sha : 6 351 tests verts, 564 fichiers (planspielFassung, planspiel1215, fahrgemeinschaft, tests/ablaeufe-1216), en UTC seulement. La suite entière tourne sur ce même sha, UTC puis Berlin.
 
 **COORD2, à savoir avant la pose**
 1. **Une seule clé** : `planspiel:fassung_1223`, celle de h95. Si elle est allumée en production, la page en direct s'ouvre dès que h96 est en ligne. `planspiel:fassung_direkt_1223` n'existe plus.
@@ -10,16 +10,16 @@ EN COURS · `reprise/c2-h96-direkt-1223` @ 3ed3b0b17dc · build vert, aucun hôt
 ## Preuve du direct, dans l'app entière (monde de banc, toutes les migrations, vrais en-têtes)
 `node scripts/planspiel-fassung/direkt-beweis.mjs --dist <dist> --karte <CLES>`
 
-| Pas | 03:47 | 04:30 et 04:50, machine plus lente |
-|---|---|---|
-| Direction connectée, clic sur Planspiel, la ville s'affiche | 12,8 s | 21 à 24 s |
-| Ce qui n'est pas lu | rien | rien |
-| Deuxième navigateur : une personne touche « Bestätigen », la base l'a | 0,8 s | 1,3 à 1,7 s |
-| La page ouverte montre la nouvelle Zusage, sans recharger, après le geste | 9,7 s | 15 à 25 s |
+| Pas | 03:47 | 04:30 et 04:50, machine plus lente | 05:16, ce sha |
+|---|---|---|---|
+| Direction connectée, clic sur Planspiel, la ville s'affiche | 12,8 s | 21 à 24 s | 18,7 s |
+| Ce qui n'est pas lu | rien | rien | rien |
+| Deuxième navigateur : une personne touche « Bestätigen », la base l'a | 0,8 s | 1,3 à 1,7 s | 1,2 s |
+| La page ouverte montre la nouvelle Zusage, sans recharger, après le geste | 9,7 s | 15 à 25 s | 16,9 s |
 
 - Ma machine a redémarré entre les deux et elle est plus lente : l'ancien build (48fd4451927), rejoué dessus, met aussi 24,1 s et 18,3 s. Les lots de cette tournée n'ont donc rien ralenti de visible.
 - Les plus longs du premier passage : szenen 7,2 s, bau 3,9 s, wochenpruefung 3,4 s, appstand 2,3 s.
-- Page seule, `pruefen-direkt.mjs` : 1920 px 70/70 ; 390 px 70/70 deux fois sur trois (une fois 68/70, l'âge des données compté trop court, machine chargée).
+- Page de ce sha (bus @ c10d81f811e) : je ne l'ai pas rejouée avec `pruefen-direkt.mjs` ; COORD2 l'a mesurée à 223/223. La version d'avant, chez moi : 1920 px 70/70 ; 390 px 70/70 deux fois sur trois (une fois 68/70, l'âge des données compté trop court, machine chargée).
 - Réseau du banc sans délai ; en vrai, compter plus.
 - Pas rejoué dans l'app montée : un serveur qui tombe au milieu d'un passage (K5, K7), et la réouverture avec la dernière lecture rangée.
 
@@ -34,6 +34,13 @@ Aucune nouvelle dans cette tournée.
 ## Clés
 - La page : `planspiel:fassung_1223`, plus celles de CLES-CONTROLE-H94.tsv, avec lesquelles la preuve a été faite.
 - Livrées éteintes : `planspiel:fassung_geste_1223`, `planspiel:fassung_einstellen_1223`, `planspiel:prognose_datiert_1223`, `fix:kette_ln_schirm_1223`, `fix:haus_finanzen_zahlung_1223`.
+
+## Quatrième tournée (05:00 à 05:20)
+- c4/direkt-h96-essai-1223 @ c39c79d8ea4 : la protection de K12 est gardée entière (compte relu à chaque passage, droit relu, aucune ancienne pièce après un droit changé), avec la phrase « nicht verbunden » de C2-VITESSE quand le serveur ne répond plus.
+- Page rebâtie depuis `seite/` du bus (E1, M3, L14, K12, zeit) ; les fichiers de h95b n'ont pas bougé.
+- c4/direkt-ablaufbild-1223 @ 5f5904b6cfa (K3) : un message de chat ne fait plus relire 20 Teile.
+- c4/direkt-k9-fahrt-1223 @ 5c49a42c0f8 (K9).
+- **Corrigé à la réunion** : une Fahrgemeinschaft « Beendet » comptait pour toute Schicht du jour (maisons), ou seulement pour une Schicht passée de la même Baustelle (K9). Règle de K9 prise, au même endroit pour les deux maisons (`fahrtRegel1223.js`). Dans le test de K9, la scène dit maintenant que les Fahrten écrites à la main sont lues et vides ; ses attentes n'ont pas changé.
 
 ## Réunis
 h94 + socle, h95 et h95b @ d34c380c434, la réunion du compte 4 (`c4/direkt-h96-essai-1223` @ 272d77a086a), l'hôte de C2-VITESSE @ 80bbf0bbca3, C4-PLAN-SOFORT @ 19b8ae46953, et tous les lots PRÊT du bus de 04:39, dont einzel c28617402f6, maisons 6041fa850c6, bau 7d647f545d0 (`leser` et `merk` gardés), rechte 331944e9e62, uebernehmen a8be26b1a3d, frisch-h96 e049c659f29, k9-h96 214a755a86f. Page construite depuis `seite/` du bus de 04:39 ; les fichiers de h95b sont les tiens, à l'octet.
