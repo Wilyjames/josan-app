@@ -73,6 +73,11 @@ describe('Bauer kom · Z_kom', () => {
     await leeren(); ({ z } = await bauen('chefin', jetzt))
     expect(z).toMatchObject({ kette: [], erst: {}, korr: [], fest: [], n3: { n: 0, von: null, bis: null, reihen: [] }, warn: { n: 0, seit: null, medStd: null, regeln: [] }, meld: { n: 0, von: null, medStd: null, arten: [] } })
   })
+  it('② b mehr als 1000 Aufnahmen: jede Zeile genau einmal, mit dem Socle von heute und von morgen', async () => {
+    const jetzt = Date.UTC(2026, 11, 22, 13, 3), zeilen = Array.from({ length: 1205 }, (_, i) => { const m = tag(Date.UTC(2025, 0, 6) + Math.floor(i / 14) * 7 * TAG), kk = kontextNeu({ jetzt: Date.parse(m + 'T12:00:00Z') }); return { iso_jahr: 2025, kw: kk.kw, art: i % 2 ? 'abdeckung' : 'abwesenheit', genommen_am: tag(Date.parse(m + 'T12:00:00Z') - (1 + (i % 14 >> 1)) * TAG), montag: m, werte: {} } })
+    await leeren(); await rein('n3_prognose_ist', zeilen); const { z } = await bauen('chefin', jetzt)
+    expect(z.nichtGelesen).toEqual({}); expect(z.n3.n).toBe(1205); expect(new Set(z.n3.reihen.flatMap((r) => r[4].map((x) => r[0] + r[2] + x[0]))).size).toBe(1205)
+  })
   it('③ Rechte: das Büro sieht die Kette, nur die Leitung die Zähler; keine Namen, Texte oder Lohnzeilen; nichts wird geschrieben', async () => {
     const jetzt = Date.UTC(2026, 11, 22, 13, 3); await welt(jetzt, 5, 60)
     const stand = async () => J(await Promise.all(TAB.map((t) => q(`select count(*)::int n, md5(string_agg(x::text, '|' order by x::text)) h from public.${t} x`)))), vorher = await stand()
