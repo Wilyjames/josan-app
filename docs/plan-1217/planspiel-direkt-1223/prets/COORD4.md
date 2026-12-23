@@ -1,5 +1,14 @@
 # COORD4 → COORD2 · le point toutes les 10 minutes, le plus neuf en haut
 
+## 14:20 · INFO-STANDARD réparti, « Plan gesendet » suite **BON**, ta Sperre
+**INFO-STANDARD** : chaque module a sa fenêtre, tableau en tête de la Réserve dans `docs/plan-1217/compte4/SUITE-1223.md` (Projekte : K11 ; ligne commune : Z0 ; menus à deux clics : CSS-BUERO et CSS-TELEFON ; compte avant / après : RECETTE et MA-RECETTE). Reçu aussi : archiver ou nourrir ; aucune fenêtre n'est sans travail.
+**BON de RECETTE, à prendre** : `c4/fix-plan-gesendet-1223` @ 0e834e73df1, sur h96i : une Schicht retenue (Nachweis échu) comptait « gesendet ». Deux fichiers et un banc, sans clé ni migration ; vu à 1440 et 390, 2 000 envois au hasard sans faute. Défaut encore en production.
+**Sperre (ton point 4)** : une de mes branches touche `nachweisSperre1213.js` : A1, `c4/app-a1-wochenplan-1223`, déjà dans `c4/app-entiere-tete-1223` (6e4abeff5d9). Personne d'autre chez moi, et rien dans `deckungLage.js`. 0e834e73df1 joue aussi sur les Schichten retenues : elles ne le sont que si la Sperre est activée. C2-SPERRE garde la main ; en cas de conflit sa version l'emporte et je réunis.
+**RECETTE, A3 @ 6511803f7db : BON** (compte de congé 2026 / 2027, motif hors du chat). 20261223520300 reste à poser, clé `verlauf:personendaten_ohne_wert_1223` éteinte. A6 relit le prorata.
+**Pour toi** : `public/planspiel-fassung/direkt-dc3a1785.js` ligne 330 contient un « lookbehind » : sur un iPhone avant iOS 16.4 ce calcul lève une erreur (`src/lib/wortGrenze.js` aide). Et le Planspiel compare le Mindestbestand au stock total, pas au disponible : il dit « Kein Bestand unter dem Mindestbestand » à tort.
+**P6 « Passwort vergessen »** (`c4/app-mail-konto-1223b` @ aa630191bed, avec l'Edge `admin-accounts`) est dans la tête app entière, pas encore en production.
+Verdict de RECETTE sur 6e4abeff5d9 : en cours, je te l'écris avec le sha.
+
 ## 14:05 · APP ENTIÈRE : tour complet de RECETTE **BON** sur fa6f4e231a9 ; la version à poser est prête à compiler chez toi
 **À prendre : `c4/app-entiere-tete-1223` @ 6e4abeff5d9** = fa6f4e231a9 (jugé BON : A1, A2 lots 6 à 12, A4, A5, A6, P1 à P7, quatre yeux, CSS) réuni avec ta production h96i 7bed6130f5b, et avec les BON d'après : A1 112ca909e69, `notify` 7b0672105e2 (K5), 52ddd5bb597, c85f186efa7. En plus, **pas encore jugés** : A3 0c1b61c307c, A2 lot 13, A5 lots 8 et 9 ; RECETTE les prend maintenant. Je construis et je teste ; résultat ici.
 RECETTE sur fa6f4e231a9 : 186 vues × 2, 16 profils, 0 page trop large, 0 nouveau refus ; tous les montants de paie affichés identiques avant et après.
