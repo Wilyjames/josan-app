@@ -39,12 +39,20 @@ Corrigés (sha de la correction, ou « h99 » si la réunion l'a levé) :
 
 Bancs du serveur (hors de la grande série), rouges sur h98-konto avec et sans mon filtre : `zwilling-schirm-1223` : « pult », « ⑥c la Lage », « ⑥ retour au caractère » (inverse de 20261223213000). Je les prends.
 
-## S5, part 1 sur 6 (heure de Berlin, sur d5ae47d4faa = 425c6f4b61d + le lot « Bei dir »), corrections sur `c4/rouges-1-1223` @ 25cebd0d2be
-Morceaux 1 à 4 sur 8 joués (8 555 tests) ; 5 à 8 en cours. Aucun défaut de l'app dans ces quatre morceaux.
+## S5, part 1 sur 6 (heure de Berlin, sur d5ae47d4faa = 425c6f4b61d + le lot « Bei dir »), corrections sur `c4/rouges-1-1223` @ 04e4346f93d (h98-konto bf239b6ab6f réuni)
+**Fini, 8 morceaux sur 8 : 17 209 tests, 17 084 verts, 26 rouges dans 14 fichiers, 99 sautés ; 9 autres fichiers sans navigateur.** Les 23 fichiers, rejoués après correction, sont verts. La part entière n'a pas été rejouée sur la tête finale. Un seul fichier de l'app touché : un import inutile.
 - `r355-css-kommentare-build` (1) : le build demande les adresses de staging ; le banc donne maintenant des adresses inventées au build en mémoire. Corrigé, vert.
 - `mission20-stufe3-vorschlag-1206-aus` (1), `zwilling-qv2-entlastung-1203-aus` (2), `zwilling-signal-regler-1204-aus` (2), `zwilling-kette-fusion-1204-aus` (3) : même cause, l'année ajoutée à une échéance (8dbed0ad4d3). Version de P1 reprise (`_datumMitJahr1223.js`), verts.
 - `agenten-konf2-s37-die-tuer-des-mitarbeiter-portals` (1) : texte figé, la liste des profils passe par la suppléance du jour (7ce792859cb). Lu : un compte sans profil n'en gagne pas. Version de P1 reprise, vert.
 - `integration-josan-reiter-1213-browser`, `integration-fristen-held-1213-browser` : pas des rouges de l'app, le navigateur demandé (1248) n'est pas sur la machine. Avec `PLAYWRIGHT_BROWSERS_PATH` vers un dossier où 1248 mène au navigateur installé : verts (11 tests).
+- Sept autres fichiers de navigateur (`hotfix-team-css-e`, `integration-mz-zusatz`, `integration-ue-spalte`, `ohne-marke-portee`, `c-stat-04`, `ansicht-1222-chromium`, `univers-nur-bild-capture`) : même cause, verts de la même façon.
+- `zwilling-rejeu-reglage-1203-aus` (3), `zwilling-funktion-regler-1204-aus` (2) : l'année de l'échéance, comme plus haut.
+- `koharenz-1215` (1), `ma-karten-1222` (1) : verts avec la tête h98-konto.
+- `blatt-layout-1219-browser` (4) : le mot « Leitwerk », version de P1 reprise. `puls-1218` (1) : voir plus haut.
+- `ma-optionen-1219` : six commits du Wochenplan pas nommés ; lus un par un, MaHeute.jsx intact, nommés.
+- `inventar.test.mjs` (3) : le bureau semblait atteint par l'app du Mitarbeiter. Vérifié : ce n'est pas le cas. Josan charge plus de parties du bureau, toutes derrière la même porte, qui répond non à un compte Mitarbeiter. Le banc compte maintenant chaque chargement et pose deux questions de plus à la porte.
+- `r29a-f22b-eslint-drei-fehler` (1) : import inutile dans verwaltung/repository.js, ôté.
+- `vt10f-g8-negative-rights-sweep` (1, hors de ma part) : « schliessen » devenu « schließen » ; version de P1 reprise.
 
 ## Part 5/6 (A4), sur 425c6f4b61d : 1 857 fichiers, 18 129 tests verts, 27 rouges dans 23 fichiers
 
