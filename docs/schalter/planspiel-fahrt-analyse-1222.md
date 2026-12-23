@@ -17,6 +17,8 @@ En bas des lieux Fahrgemeinschaft de la ville, pour un des sept prochains jours 
 
 Calcul existant : `fgAnalyse` de l'écran Fahrgemeinschaft. Enregistrer et confirmer restent des gestes de cet écran, ouvert par le bouton.
 
+**Dans la page du Planspiel aussi (L15, 23.12.2026)** : la même clé allume `src/modules/planspielFassung/fahrt/FahrtEmpfang.jsx`. La maison Fahrgemeinschaft de la page pose la question, l'app relit le droit, lit, calcule avec les mêmes fonctions et répond ; rien n'est écrit. Clé AUS : la page dit « nicht gelesen » et ne demande rien. Banc : `src/modules/planspielFassung/fahrt/__tests__/fahrt-1223.test.js`.
+
 ## Limites
 Les distances viennent des points déjà connus de l'app : aucune adresse n'est envoyée à l'extérieur. Un point inconnu → pas de kilomètres, les groupes se font par lieu. L'app ne garde pas la raison d'une ancienne analyse, seulement qui l'a lancée ; non trouvé → « nicht gespeichert ».
 
