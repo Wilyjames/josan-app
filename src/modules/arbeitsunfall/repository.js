@@ -10,6 +10,7 @@ import { istNetzAusfall } from "../../lib/netzAusfall.js";
 import { logEreignis, ohneWarten } from "../../lib/verlauf.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import { OHNE_NETZ_TEXT, unfallGlocken, unfallSpur } from "./logic.js";
+import { vorabRuf, REGEL } from "../../lib/refusVorab1218.js";
 import { einreihen, entfernen, nachholen, wartende } from "./warteschlange.js";
 
 // Le banc pose son client (aucune session Supabase dans vitest) ; en production : supabase.js.
@@ -71,11 +72,11 @@ export const arbeitsunfallRepository = Object.freeze({
   async wartende() { const uid = await sitzungUid(); return wartende(uid).map((e) => ({ id: e.id, am: e.am, baustelle: e.baustelle, fehler: e.fehler || null })); },
   async verwerfen(id) { const uid = await sitzungUid(); return entfernen(uid, id); },
   /** MA : SES déclarations. */
-  eigene: () => rpc("arbeitsunfaelle_eigene", {}).then((l) => (Array.isArray(l) ? l : [])),
+  eigene: () => vorabRuf("arbeitsunfaelle_eigene", REGEL.UNFALL_EIGEN, () => rpc("arbeitsunfaelle_eigene", {}), { warten: true }).then((l) => (Array.isArray(l) ? l : [])),
   /** MA : la case « Arbeitsunfall » de la Krankmeldung → SA déclaration. */
   krankVerknuepfen: (id, antragId) => rpc("arbeitsunfall_krank_verknuepfen", { p_id: id, p_antrag: antragId }),
   /** Verwaltung, Lohn (lesen.verbandbuch) : le registre. */
-  verbandbuch: () => rpc("verbandbuch_lesen", {}).then((l) => (Array.isArray(l) ? l : [])),
+  verbandbuch: () => vorabRuf("verbandbuch_lesen", REGEL.VERBANDBUCH, () => rpc("verbandbuch_lesen", {}), { warten: true }).then((l) => (Array.isArray(l) ? l : [])),
   /** Audit L6 (30.11) · C26 : bearbeitet, BG-Unfallanzeige erstattet (Datum) / nicht nötig (lesen.verbandbuch, arbeitsunfall:bearbeitung_1130). */
   bearbeiten: (id, bg = null, bgAm = null) => rpc("verbandbuch_bearbeiten", { p_id: id, p_bg: bg, p_bg_am: bgAm }),
 });
