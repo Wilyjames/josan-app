@@ -5,6 +5,8 @@
 //  ligne d'une de ces listes, son module se charge ; il rejoue lui-même (lib/warteliste.js, arbeitsunfall/repository.js).
 //  Rien ne se charge quand rien n'attend.
 // ============================================================
+import { netzTraegtWieder } from "../lib/netzTraegtWieder.js";
+
 export const LISTEN = [
   ["josan:psa:unterschrift:warten:", () => import("../modules/verwaltung/psaWarten.js")],
   ["josan:material:uebergabe:warten:", () => import("../modules/material/uebergabeWarten.js")],
@@ -24,5 +26,5 @@ export async function wartelistenWecken({ lager = localStorage, listen = LISTEN 
 /** main.jsx : une fois, au départ. `verzug` laisse le premier écran passer devant. */
 export function wartelistenAnbinden({ verzug = 3000 } = {}) {
   const los = () => setTimeout(() => { if (navigator.onLine !== false) wartelistenWecken().catch((e) => console.warn("[warteliste] wecken", e)); }, verzug);
-  window.addEventListener("online", los); los();
+  window.addEventListener("online", los); los(); netzTraegtWieder();
 }
