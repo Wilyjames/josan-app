@@ -1,1 +1,132 @@
-export const QUALITAET = {};
+// JOSAN · Fragen des Katalogs : QUALITÄT (qm-f1 … qm-f7). Abweichungen: abweichungenAntwort (faktenraum.js) mit seiner Sicht je Profil. Nachweise: die Audit-Mappe (wochenBefunde, ketteFuer).
+// DB-Erklärung: die Matrix von lib/audit/db-anforderungen.js. Ihr Stand ist erklärt, nicht geprüft: die Antwort sagt es.
+import { abweichungenAntwort } from "../../../faktenraum.js";
+import { nkSichtbarFuer, NK_STATUS_WORT, NK_SCHWERE_WORT } from "../../../../audit/nichtkonformitaeten.js";
+import { ketteFuer, MAILLON_STAND } from "../../../../audit/auditMappe.js";
+import { baustellenAusWochen, wochenBefunde } from "../../../../../modules/audit/mappeQuellen.js";
+import { DB_ANFORDERUNGEN, DB_STAND } from "../../../../audit/db-anforderungen.js";
+import { lektionenFuerLage } from "../../../../../modules/erfahrung/lageQuellen.js";
+import { satz, zahlWort, zeitraum, inZeit, istOrt, datum, txt, liste, einmal, plusTage, nichtGelesen } from "../werkzeug.js";
+
+const ABW = { view: "abweichungen" }, QM = { view: "qmcockpit" }, MAPPE = { view: "auditmappe" };
+const klein = (s) => txt(s).toLowerCase();
+const SCHWERE = ["hoch", "mittel", "gering"];
+const rang = (k) => { const i = SCHWERE.indexOf(k.schwere); return i < 0 ? 1.5 : i; };
+
+// ---------- Abweichungen ----------
+/** Das Register dieses Profils, oder null, wenn es nicht gelesen ist. */
+function register(x) {
+  const a = abweichungenAntwort({ drole: x.drole, person: x.person, schreibRechte: (x.kontext && x.kontext.schreibRechte) || null }, { abweichungen: x.welt.abweichungen, jetzt: x.jetzt });
+  return a.gemessen ? a : null;
+}
+const passt = (x) => (k) => istOrt(x, k.ort) && (!x.f.auftrag || klein(k.ort).includes(klein(x.f.auftrag)));
+const ungelesen = (titel) => nichtGelesen(titel, "Das Register der Abweichungen konnte gerade nicht gelesen werden. Das ist keine Null.", ABW);
+const wo = (x) => (x.f.baustelle || x.f.auftrag ? ` auf ${x.f.baustelle || x.f.auftrag}` : "");
+const karte = (k, mitOrt = true) => ({ text: `${k.titel || "Ohne Titel"}: ${[mitOrt ? k.ort : "", NK_STATUS_WORT[k.stand] || k.stand, k.schwere ? `Schwere ${klein(NK_SCHWERE_WORT[k.schwere] || k.schwere)}` : "noch nicht bewertet", datum(k.erfasstAm) ? `erfasst am ${datum(k.erfasstAm)}` : ""].filter(Boolean).join(", ")}`, ziel: ABW });
+const nachSchwere = (a, b) => rang(a) - rang(b) || txt(a.erfasstAm).localeCompare(txt(b.erfasstAm));
+
+// ---------- Nachweise ----------
+/** Ein Hinweis der Kette, Daten auf Deutsch ; bei mehr als fünf Tagen reicht die Zahl. */
+const hinweis = (s) => ((txt(s).match(/\d{4}-\d{2}-\d{2}/g) || []).length > 5 ? txt(s).split(":")[0] : txt(s)).replace(/\d{4}-\d{2}-\d{2}/g, (m) => datum(m)).replace(/\s*—\s*/g, ", ");
+const nachweise = (x, b) => ketteFuer(b, wochenBefunde({ ...x.q.dokMappe, aNummer: b.aNummer, stichtag: x.heute, jetzt: x.jetzt }));
+const fehlt = (k) => k.glieder.filter((g) => g.stand === MAILLON_STAND.FEHLT);
+const PROBE = "Das ist eine Vorschau aus den Daten der App, kein Urteil eines Prüfers.";
+/** Die Baustellen mit Schichten im Zeitraum, höchstens bis heute (spätere Tage hat noch niemand geleistet). */
+const baustellenIn = (x, z) => liste(baustellenAusWochen(x.q.dokMappe.weeks)).filter((b) => b.von && b.von <= x.heute && b.von <= z.bis && b.bis >= z.von);
+
+// ---------- Wiederholungen ----------
+function mehrfach(eintraege) {
+  const m = new Map(); for (const e of eintraege) { const k = klein(e.was).replace(/\s+/g, " "); if (!k) continue; if (!m.has(k)) m.set(k, { was: e.was, orte: [], n: 0 }); const g = m.get(k); g.n += 1; if (txt(e.ort)) g.orte.push(e.ort); }
+  return [...m.values()].filter((g) => g.n > 1).map((g) => ({ ...g, orte: einmal(g.orte) })).sort((a, b) => b.n - a.n || a.was.localeCompare(b.was));
+}
+
+const STAND_WORT = { [DB_STAND.vorhanden]: "vorhanden", [DB_STAND.teilweise]: "teilweise", [DB_STAND.nicht_vorhanden]: "noch nicht vorhanden" };
+
+export const QUALITAET = {
+  "qm-f1": {
+    titel: "Offene Abweichungen", quelle: "Register der Abweichungen",
+    leser(x) {
+      const a = register(x); if (!a) return ungelesen("Offene Abweichungen");
+      const z = x.f.zeit.genannt ? zeitraum(x.f) : null, l = a.offen.filter(passt(x)).filter((k) => !z || inZeit(k.erfasstAm, z)).sort(nachSchwere), hoch = l.filter((k) => k.schwere === "hoch").length;
+      const wann = z ? `${z.wort}: ` : "";
+      if (!l.length) return satz(`${wann}Es ist keine Abweichung offen${wo(x)}.`, [], { ziel: ABW });
+      return satz(`${wann}${zahlWort(l.length, "Abweichung ist", "Abweichungen sind")} offen${wo(x)}${hoch ? `, ${hoch} davon mit hoher Schwere` : ""}.`, l.map((k) => karte(k, !x.f.baustelle)), { ziel: ABW });
+    },
+  },
+  "qm-f2": {
+    titel: "Überfällige Maßnahmen", quelle: "Register der Abweichungen (Fristen der Maßnahmen)",
+    leser(x) {
+      const a = register(x); if (!a) return ungelesen("Überfällige Maßnahmen");
+      const l = a.ueberfaellig.filter(passt(x)).filter((m) => !x.f.person || klein(m.verantwortlich) === klein(x.f.person)).sort((p, q) => p.frist.localeCompare(q.frist)), wer = x.f.person ? ` bei ${x.f.person}` : "";
+      if (!l.length) return satz(`Keine Maßnahme ist überfällig${wo(x)}${wer}.`, [], { ziel: ABW, grenze: "Maßnahmen ohne Frist können nicht überfällig werden." });
+      return satz(`${zahlWort(l.length, "Maßnahme ist", "Maßnahmen sind")} überfällig${wo(x)}${wer}.`, l.map((m) => ({ text: `${m.titel || "Ohne Titel"}: ${[m.ort, `Frist war ${datum(m.frist)}`, m.verantwortlich ? `verantwortlich ${m.verantwortlich}` : "niemand benannt"].filter(Boolean).join(", ")}`, ziel: ABW })), { ziel: ABW });
+    },
+  },
+  "qm-f3": {
+    titel: "Abweichungen auf einer Baustelle", quelle: "Register der Abweichungen",
+    leser(x) {
+      const a = register(x); if (!a) return ungelesen("Abweichungen auf einer Baustelle");
+      const l = a.offen.filter(passt(x)).sort(nachSchwere);
+      if (x.f.baustelle || x.f.auftrag) {
+        const zu = nkSichtbarFuer(liste(x.welt.abweichungen), { drole: x.drole, person: x.person, schreibRechte: (x.kontext && x.kontext.schreibRechte) || null }).filter((n) => n.abschluss && passt(x)({ ort: txt(n.ziel && n.ziel.bezeichnung) })).length;
+        const spaet = new Set(a.ueberfaellig.filter(passt(x)).map((m) => m.id));
+        return satz(l.length ? `${zahlWort(l.length, "Abweichung ist", "Abweichungen sind")} offen${wo(x)}${zu ? `, ${zu} abgeschlossen` : ""}.` : `Es ist keine Abweichung offen${wo(x)}${zu ? `, ${zu} abgeschlossen` : ""}.`,
+          l.map((k) => { const c = karte(k, false); return spaet.has(k.id) ? { ...c, text: `${c.text}, Maßnahme überfällig` } : c; }), { ziel: ABW });
+      }
+      const je = new Map(); for (const k of l) { const o = k.ort || "ohne Baustelle"; je.set(o, [...(je.get(o) || []), k]); }
+      if (!l.length) return satz("Auf keiner Baustelle ist eine Abweichung offen.", [], { ziel: ABW });
+      return satz(`${zahlWort(l.length, "Abweichung ist", "Abweichungen sind")} offen, verteilt auf ${zahlWort(je.size, "Baustelle", "Baustellen")}.`, [...je].sort((p, q) => q[1].length - p[1].length).map(([o, k]) => ({ text: `${o}: ${k.length} offen (${k.map((n) => n.titel).join(", ")})`, ziel: ABW })), { ziel: ABW, grenze: "Nenne eine Baustelle für die Einzelheiten." });
+    },
+  },
+  "qm-f4": {
+    titel: "Wirksamkeit prüfen", quelle: "Register der Abweichungen (Maßnahmen und Wirksamkeit)",
+    leser(x) {
+      const a = register(x); if (!a) return ungelesen("Wirksamkeit prüfen");
+      const l = a.wirksamkeitOffen.filter(passt(x));
+      return satz(l.length ? `Bei ${zahlWort(l.length, "Abweichung", "Abweichungen")}${wo(x)} ist die Wirksamkeit noch zu prüfen.` : `Keine Prüfung der Wirksamkeit steht aus${wo(x)}.`, l.map((n) => ({ text: `${n.titel || "Ohne Titel"}${n.ort ? `: ${n.ort}` : ""}, alle Maßnahmen sind erledigt gemeldet`, ziel: ABW })),
+        { ziel: ABW, grenze: "Geprüft wird erst, wenn alle Maßnahmen erledigt gemeldet sind." });
+    },
+  },
+  "qm-f5": {
+    titel: "Blick des Prüfers", quelle: "Audit-Mappe (Nachweise je Baustelle) und Register der Abweichungen", braucht: ["dokMappe"], auch: ["auditmappe"],
+    leser(x) {
+      const orte = liste(baustellenAusWochen(x.q.dokMappe.weeks));
+      if (x.f.baustelle || x.f.auftrag) {
+        const name = x.f.baustelle || x.f.auftrag, meine = orte.filter((b) => (x.f.baustelle ? istOrt(x, b.name) || liste(x.q.dokMappe.weeks).some((w) => liste(w.blocks).some((k) => liste(k.titles).some((t) => istOrt(x, t)) && liste(k.days).some((d) => d && klein(d.anr) === klein(b.aNummer)))) : klein(b.aNummer) === klein(x.f.auftrag)));
+        if (!meine.length) return satz(`${name} steht in keiner lesbaren Woche.`, [], { ziel: MAPPE });
+        const K = meine.map((b) => nachweise(x, b)), f = K.flatMap((k) => fehlt(k).map((g) => ({ ...g, nr: k.aNummer }))), un = einmal(K.flatMap((k) => k.glieder.filter((g) => g.stand === MAILLON_STAND.UNGEMESSEN).map((g) => g.wort)));
+        const grenze = [un.length ? `Nicht gemessen: ${un.join(", ")}.` : "", x.f.baustelle && meine.some((b) => !istOrt(x, b.name)) ? "Die Nachweise zählen für die ganze A-Nummer." : "", PROBE].filter(Boolean).join(" ");
+        if (!meine.some((b) => b.von && b.von <= x.heute)) return satz(`${name} hat noch keinen geleisteten Tag. Ein Prüfer fände noch nichts zu prüfen.`, [], { ziel: MAPPE });
+        return satz(f.length ? `Ein Prüfer würde auf ${name} ${zahlWort(f.length, "Lücke", "Lücken")} finden.` : `Ein Prüfer würde auf ${name} keine gemessene Lücke finden.`, f.map((g) => ({ text: `${g.wort}${K.length > 1 ? ` (${g.nr})` : ""}${g.hinweis ? `: ${hinweis(g.hinweis)}` : ""}`, ziel: MAPPE })), { ziel: MAPPE, grenze });
+      }
+      const z = x.f.zeit.genannt ? zeitraum(x.f) : { von: plusTage(x.heute, -28), bis: x.heute, wort: "Letzte vier Wochen" }, l = baustellenIn(x, z).map((b) => ({ b, f: fehlt(nachweise(x, b)) })).sort((p, q) => q.f.length - p.f.length), mit = l.filter((k) => k.f.length);
+      if (!l.length) return satz(`${z.wort}: Keine Baustelle mit geleisteten Tagen.`, [], { ziel: MAPPE });
+      return satz(mit.length ? `${z.wort}: Ein Prüfer würde bei ${mit.length} von ${l.length} Baustellen Lücken finden.` : `${z.wort}: Ein Prüfer würde keine gemessene Lücke finden.`, mit.map(({ b, f }) => ({ text: `${txt(b.name) || b.aNummer}, offen: ${f.map((g) => g.wort).join("; ")}`, ziel: MAPPE })), { ziel: MAPPE, grenze: `Nenne eine Baustelle für die Einzelheiten. ${PROBE}` });
+    },
+  },
+  "qm-f6": {
+    titel: "Was sich wiederholt", quelle: "Register der Abweichungen, Audit-Mappe und Lehren aus der Erfahrung", gern: ["dokMappe", "qualitaetLehren"], auch: ["auditmappe"],
+    leser(x) {
+      const R = Array.isArray(x.welt.abweichungen) ? nkSichtbarFuer(x.welt.abweichungen, { drole: x.drole, person: x.person, schreibRechte: (x.kontext && x.kontext.schreibRechte) || null }) : null, L = x.q.qualitaetLehren, M = x.q.dokMappe;
+      if (!R && !L && !M) return nichtGelesen("Was sich wiederholt", "Weder Abweichungen noch Nachweise noch Lehren konnten gelesen werden. Das ist keine Null.", QM);
+      const z = x.f.zeit.genannt ? zeitraum(x.f) : { von: plusTage(x.heute, -90), bis: x.heute, wort: "Letzte 90 Tage" };
+      const alle = M ? baustellenIn(x, z) : [], hier = x.f.baustelle ? alle.find((b) => istOrt(x, b.name)) : null, kunde = klein(hier && hier.kunde), vergleich = kunde ? alle.filter((b) => klein(b.kunde) === kunde) : alle;
+      const abw = mehrfach(liste(R).filter((n) => inZeit(n.erfasstAm, z)).map((n) => ({ was: txt(n.titel), ort: txt(n.ziel && n.ziel.bezeichnung) }))).filter((g) => !x.f.baustelle || g.orte.some((o) => istOrt(x, o)));
+      const nw = mehrfach(vergleich.flatMap((b) => fehlt(nachweise(x, b)).map((g) => ({ was: g.wort, ort: txt(b.name) || b.aNummer }))));
+      const lehren = L ? liste(lektionenFuerLage(L, { baustellen: vergleich.map((b) => ({ name: txt(b.name), kunde: txt(b.kunde) })) })).filter((l) => l.stand === "treffen") : [];
+      const n = abw.length + nw.length, fehlen = [R ? "" : "Abweichungen", M ? "" : "Nachweise", L ? "" : "Lehren"].filter(Boolean);
+      const grenze = [fehlen.length ? `Nicht gelesen: ${fehlen.join(", ")}.` : "", kunde ? "Verglichen mit den Baustellen desselben Kunden." : "Verglichen sind alle Baustellen."].filter(Boolean).join(" ");
+      return satz(n ? `${z.wort}: ${zahlWort(n, "Punkt wiederholt", "Punkte wiederholen")} sich${x.f.baustelle ? `, auch für ${x.f.baustelle}` : ""}.` : `${z.wort}: Nichts Gelesenes wiederholt sich.`,
+        [...abw.map((g) => ({ text: `Abweichung « ${g.was} »: ${g.n} Mal${g.orte.length ? ` (${g.orte.join(", ")})` : ""}`, ziel: ABW })), ...nw.map((g) => ({ text: `${g.was} fehlt auf ${g.orte.length} Baustellen (${g.orte.join(", ")})`, ziel: MAPPE })), ...lehren.map((l) => ({ text: `Lehre: ${l.text}`, ziel: QM }))], { ziel: QM, grenze });
+    },
+  },
+  "qm-f7": {
+    titel: "DB-Erklärung", quelle: "Matrix der DB-Erklärung (17 Punkte, Reformen R1 bis R17)", ansicht: ["qmcockpit"],
+    leser() {
+      const je = (s) => DB_ANFORDERUNGEN.filter((a) => a.erklaert === s), R = Array.from({ length: 17 }, (_, i) => `R${i + 1}`);
+      const zeilen = R.map((r) => { const P = DB_ANFORDERUNGEN.filter((a) => a.reformen.includes(r)); return { text: P.length ? `${r}: ${P.map((a) => `${STAND_WORT[a.erklaert] || a.erklaert}, ${a.anforderung.replace(/\.$/, "")} (${a.code})`).join("; ")}` : `${r}: in der Matrix keinem Punkt zugeordnet`, ziel: QM }; });
+      const ohne = DB_ANFORDERUNGEN.filter((a) => !a.reformen.length).map((a) => ({ text: `Ohne Reform: ${STAND_WORT[a.erklaert] || a.erklaert}, ${a.anforderung.replace(/\.$/, "")} (${a.code})`, ziel: QM }));
+      return satz(`Von ${DB_ANFORDERUNGEN.length} Punkten der DB-Erklärung sind ${je(DB_STAND.vorhanden).length} vorhanden, ${je(DB_STAND.teilweise).length} teilweise und ${je(DB_STAND.nicht_vorhanden).length} noch nicht vorhanden.`, [...zeilen, ...ohne], { ziel: QM, max: 20, grenze: "Das ist der erklärte Stand, eine Obergrenze. Ob ein Punkt erfüllt ist, prüft ein Mensch im Audit." });
+    },
+  },
+};

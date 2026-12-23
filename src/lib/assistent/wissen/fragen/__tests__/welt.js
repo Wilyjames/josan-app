@@ -8,7 +8,7 @@ import { quellen as unterkunft } from "./welt-unterkunft.js";
 import { quellen as fahrt } from "./welt-fahrt.js";
 import { quellen as wirtschaft } from "./welt-wirtschaft.js";
 import { quellen as projekte } from "./welt-projekte.js";
-import { quellen as qualitaet } from "./welt-qualitaet.js";
+import { quellen as qualitaet, abweichungen } from "./welt-qualitaet.js";
 import { quellen as koordination } from "./welt-koordination.js";
 import { quellen as kommunikation } from "./welt-kommunikation.js";
 import { quellen as dokumente } from "./welt-dokumente.js";
@@ -60,5 +60,5 @@ const antraege = () => [
 /** `nur(name)` : la clé de la source devient n'importe quelle forme « nom|case ». */
 export function welt({ ohne = [], tot = [] } = {}) {
   const Q = Object.assign({}, quellen(), ln(), lohn(), material(), fuhrpark(), kraftstoff(), unterkunft(), fahrt(), wirtschaft(), projekte(), qualitaet(), koordination(), kommunikation(), dokumente(), system(), mitarbeiter()), fragen = new Proxy({}, { get: (_, k) => { const n = String(k).split("|")[0]; if (ohne.includes(n) || !(n in Q)) return undefined; return { wert: tot.includes(n) ? null : Q[n], stand: new Date(LESEZEIT).toISOString() }; }, has: () => true });
-  return { jetzt: JETZT, data: { weeks: ohne.includes("plan") ? null : wochen(), stammdaten: stammdaten() }, antraege: tot.includes("antraege") ? null : antraege(), file: {}, fragen };
+  return { jetzt: JETZT, data: { weeks: ohne.includes("plan") ? null : wochen(), stammdaten: stammdaten() }, antraege: tot.includes("antraege") ? null : antraege(), file: {}, abweichungen: abweichungen(), fragen };
 }

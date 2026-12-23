@@ -1,0 +1,34 @@
+// S1-FRAGEN · Unterkunft : das Haus, die Person und die Baustelle der Frage zählen. Erfundene Namen und Beträge.
+import { describe, it, expect } from "vitest";
+import { fragenStellen } from "../index.js";
+import { welt } from "./welt.js";
+
+const chefin = { drole: "chefin", person: { name: "Muster Chefin" } };
+const frag = (t, w = welt(), k = chefin) => fragenStellen(t, k, w);
+const text = (e) => [e.antwort.kopf, ...e.antwort.zeilen.map((z) => z.text), e.antwort.grenze || ""].join("\n");
+
+describe("S1-FRAGEN · Unterkunft", () => {
+  it("unt-f1: die nächste Woche, eine fehlende Adresse ist kein Nein", () => {
+    const e = frag("Wer braucht in der nächsten Woche ein Bett?");
+    expect(e.antwort.kopf).toContain("KW 52 (21.12.2026 bis 27.12.2026)"); expect(text(e)).toContain("nicht zu beurteilen, es fehlt");
+  });
+  it("unt-f2: freie Betten am Tag, und nur das genannte Haus", () => {
+    expect(frag("Welche Unterkünfte sind frei am Freitag?").antwort.kopf).toBe("Freitag, 18.12.2026: 1 Haus hat Platz, zusammen 3 freie Betten.");
+    const e = frag("Ist Haus Muster frei?"); expect(text(e)).toContain("Haus Muster (Bahnhof Muster): 3 von 4 frei"); expect(text(e)).not.toContain("Haus Alt");
+  });
+  it("unt-f3: wo eine Person wohnt ; ohne Person eine Rückfrage", () => {
+    expect(frag("Wo schläft Max Muster?").antwort.kopf).toBe("Max Muster wohnt am 16.12.2026 in Haus Muster, Bett B1.");
+    expect(frag("Wo wohnt eine Person gerade?").antwort.kopf).toContain("Für welche Person?");
+  });
+  it("unt-f4: Unterkunft gegen Fahrt, wer ohne Kosten ist, wird genannt", () => {
+    const e = frag("Was kostet Gleis Beispiel mit Unterkunft gegen Fahrt?");
+    expect(e.antwort.kopf).toBe("Gleis Beispiel: Tägliche Fahrt 540,00 €, mit Unterkunft 358,00 €."); expect(e.antwort.grenze).toContain("nicht mitgezählt: Max Muster");
+  });
+  it("unt-f5 und unt-f6: vorbereitete Entscheidung, letzter Aufenthalt", () => {
+    const e = frag("Welche Entscheidungen hat die Prüfung vorbereitet?"); expect(e.antwort.kopf).toBe("Die Prüfung hat 1 Entscheidung vorbereitet."); expect(text(e)).toContain("16.12.2026 bis 18.12.2026"); expect(text(e)).not.toContain("Anna");
+    expect(text(frag("Was war beim letzten Aufenthalt zu beachten?"))).toContain("Schlüssel bis 18 Uhr abholen");
+  });
+  it("ohne das Recht auf Unterkunft keine Antwort", () => {
+    const e = frag("Welche Unterkünfte sind frei?", welt(), { drole: "statistiker" }); expect(e.refus && e.refus.code).toBe("kein_recht");
+  });
+});

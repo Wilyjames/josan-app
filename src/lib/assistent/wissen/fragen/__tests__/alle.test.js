@@ -6,7 +6,7 @@ import { FRAGEN_QUELLEN, GRUPPEN } from "../../../../../modules/assistent/wissen
 import { welt } from "./welt.js";
 
 const HOST = ["plan", "stammdaten", "file"];
-const ich = (id) => (id.startsWith("ma-") ? { drole: null, person: { name: "Max Muster", maId: "m1" } } : { drole: "chefin", person: { name: "Muster Chefin" } });
+const ich = (id) => (id.startsWith("ma-") ? { drole: null, person: { name: "Max Muster", maId: "m1" } } : { drole: id.startsWith("sys-") ? "master" : "chefin", person: { name: "Muster Chefin" } });   // System : la vue « diagnose » n'est qu'à Administrator et Qualität
 const mitMa = (id, w) => (id.startsWith("ma-") ? { ...w, maWochen: w.data.weeks } : w);
 const fragen = ALLE_FRAGEN.filter((e) => LESER[e.id] && !LESER[e.id].familie);   // plan-f1 à f3 : einbau.test.js
 

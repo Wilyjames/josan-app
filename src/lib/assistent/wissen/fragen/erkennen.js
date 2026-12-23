@@ -164,6 +164,8 @@ export function zeitLesen(text, jetzt) {
 // ------------------------------------------------------------ la phrase entière
 const SUITE = /^(und|et|and|ve|si|i|a|was ist mit|et pour|what about|peki|co z|dar)\b/;
 const ORT_VOR = new Set(["auf", "in", "bei", "fur", "von", "nach", "sur", "a", "pour", "at", "on", "for", "na", "w", "dla", "pe", "la", "pentru", "icin", "baustelle", "chantier", "site"]);
+/** idée dite → la catégorie de coûts de la Statistik (kostenKategorien.js). */
+const KOSTENART = [["tank", "kraftstoff"], ["haus", "unterkunft"], ["psa", "psa_kleidung"], ["schulung", "ausbildung"], ["material", "material"], ["fahrzeug", "kfz"]];
 const satzNorm = (t) => teile(t).join(" ");
 let index = null;
 function katalogTreffer(text, saetze, ma) {
@@ -207,6 +209,10 @@ export function erkennen(text, { woerter = {}, jetzt = null, ma = false, vorher 
     }
   }
   if (!idee) return null;
+  if (idee.id === "wi-f3" || idee.id === "wi-f5") {   // « beim Kraftstoff » : la Kostenart dite est une case
+    const da = ideen(alleWorte), art = KOSTENART.find(([k]) => da.has(k));
+    f.kostenart = art ? art[1] : (f.suite && vorher.kostenart) || null; if (art) f.verstanden.push({ feld: "kostenart", wert: art[1], text: alleWorte.find((w) => ideen([w]).has(art[0])) || art[1] });
+  }
   if (f.zeit.genannt && !f.suite) { const w = f.zeit; f.verstanden.push({ feld: "zeit", wert: w.tag || w.monat, text: w.genannt === "tag" ? w.tag : w.genannt === "woche" ? `KW ${w.woche.kw}` : w.monat }); }
   return { id: idee.id, ...f };
 }

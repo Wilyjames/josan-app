@@ -67,7 +67,7 @@ function quelleLesen(name, f, welt, ms) {
   return e.wert === undefined ? null : e.wert;
 }
 
-const standVon = ({ id, zeit, person, baustelle, kunde, fahrzeug, artikel, haus, auftrag }) => ({ id, zeit, person, baustelle, kunde, fahrzeug, artikel, haus, auftrag });
+const standVon = ({ id, zeit, person, baustelle, kunde, fahrzeug, artikel, haus, auftrag, kostenart = null }) => ({ id, zeit, person, baustelle, kunde, fahrzeug, artikel, haus, auftrag, kostenart });
 
 export function fragenStellen(text, kontext = null, welt0 = null, { vorher = null, tages = null } = {}) {
   const welt = welt0 || {}, ma = !(kontext && kontext.drole), jetzt = welt.jetzt ? new Date(welt.jetzt) : new Date();

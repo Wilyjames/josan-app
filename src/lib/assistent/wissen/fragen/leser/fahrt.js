@@ -1,1 +1,76 @@
-export const FAHRT = {};
+// JOSAN · Fragen des Katalogs : FAHRGEMEINSCHAFT (fg-f1 … fg-f4). Les calculs sont ceux de l'écran Fahrgemeinschaft (logic.js, menue.js).
+// Jamais l'adresse privée d'une personne : le Treffpunkt eingetragen, sinon « nicht eingetragen ».
+import { fgAlsFahrten, fgStatistik, fgImZeitraum, planEintraegeAm, maFgStatusAm, maFahrtAm } from "../../../../../modules/fahrgemeinschaft/logic.js";
+import { fahrtNachPlanaenderungListe } from "../../../../../modules/fahrgemeinschaft/menue.js";
+import { weekEinsaetze, niemandVorOrt } from "../../../../woche.js";
+import { satz, zahlWort, zeitraum, wochenIn, inZeit, istOrt, istPerson, tagWort, txt, liste, lebt, einmal, zahl, euro, plusTage } from "../werkzeug.js";
+
+const FG = { view: "fahrgemeinschaft" };
+/** Sans jour dit : demain, comme la question du catalogue. */
+const tagDer = (x) => (x.f.zeit.genannt === "tag" ? x.f.zeit.tag : plusTage(x.heute, 1));
+const tageDer = (x) => { if (x.f.zeit.genannt !== "woche") return [tagDer(x)]; const z = zeitraum(x.f), t = []; for (let d = z.von; d <= z.bis; d = plusTage(d, 1)) if (d >= x.heute || z.bis < x.heute) t.push(d); return t; };
+const wort = (x) => (x.f.zeit.genannt === "woche" ? zeitraum(x.f).wort : tagWort(tagDer(x)));
+const fahrten = (x, tag) => [...x.q.fahrtListe.hand.filter((f) => lebt(f) && f.datum === tag), ...fgAlsFahrten(x.q.fahrtListe.gemeinschaften, tag)];
+const autoVon = (x, f) => liste(f.mitfahrer).length ? `, dabei: ${liste(f.mitfahrer).map((m) => txt(m.name)).join(", ")}` : ", allein";
+
+export const FAHRT = {
+  "fg-f1": {
+    titel: "Fahrten", quelle: "Fahrgemeinschaften (bestätigte und eingetragene Fahrten)", braucht: ["fahrtListe"],
+    leser(x) {
+      const l = tageDer(x).flatMap((t) => fahrten(x, t)).filter((f) => istOrt(x, f.baustelle) && (istPerson(x, f.fahrerName, f.fahrerId) || liste(f.mitfahrer).some((m) => istPerson(x, m.name, m.maId)))).sort((a, b) => txt(a.datum).localeCompare(txt(b.datum)) || txt(a.abfahrtZeit).localeCompare(txt(b.abfahrtZeit)));
+      if (!l.length) return satz(`${wort(x)}: Es ist keine Fahrt eingetragen${x.f.person ? ` für ${x.f.person}` : ""}.`, [], { ziel: FG });
+      const mehr = x.f.zeit.genannt === "woche";
+      return satz(`${wort(x)}: ${zahlWort(l.length, "Fahrt ist", "Fahrten sind")} eingetragen.`,
+        l.map((f) => ({ text: `${mehr ? `${tagWort(f.datum)}: ` : ""}${txt(f.fahrerName) || "Fahrer offen"} fährt nach ${txt(f.baustelle) || txt(f.zielOrt)}, Abfahrt ${txt(f.abfahrtZeit) ? `${txt(f.abfahrtZeit)} Uhr` : "ohne Uhrzeit"}, ${txt(f.abfahrtOrt) ? `von ${txt(f.abfahrtOrt)}` : "Treffpunkt nicht eingetragen"}${autoVon(x, f)}`, ziel: FG })), { ziel: FG });
+    },
+  },
+  "fg-f2": {
+    titel: "Ohne Platz im Auto", quelle: "Wochenplan und Fahrgemeinschaften", braucht: ["plan", "fahrtListe"],
+    leser(x) {
+      const tage = tageDer(x), aus = [];
+      let geplant = 0;
+      for (const t of tage) {
+        const F = fahrten(x, t), gesehen = new Set();
+        for (const e of planEintraegeAm(x.weeks, t) || []) {
+          if (niemandVorOrt(e.status) || !istOrt(x, e.baustelle) || !istPerson(x, e.name, e.maId)) continue;
+          const k = `${txt(e.maId) || txt(e.name).toLowerCase()}|${txt(e.baustelle).toLowerCase()}`; if (gesehen.has(k)) continue; gesehen.add(k); geplant += 1;
+          const s = maFgStatusAm({ fahrgemeinschaften: x.q.fahrtListe.gemeinschaften, maIdOderName: txt(e.maId) || e.name, datum: t, baustelle: e.baustelle }).stufe;
+          if (["fahrer", "mitfahrer"].includes(s) || maFahrtAm(F, txt(e.maId) || e.name, t) || maFahrtAm(F, e.name, t)) continue;
+          aus.push({ t, e, da: F.some((f) => txt(f.baustelle).toLowerCase() === txt(e.baustelle).toLowerCase()) });
+        }
+      }
+      const grenze = "Wer selbst fährt und das nicht eingetragen hat, steht hier auch.";
+      if (!geplant) return satz(`${wort(x)}: Es ist niemand eingeplant.`, [], { ziel: FG });
+      if (!aus.length) return satz(`${wort(x)}: Alle eingeplanten Personen haben einen Platz.`, [], { ziel: FG });
+      return satz(`${wort(x)}: ${zahlWort(einmal(aus.map((a) => a.e.name)).length, "Person hat", "Personen haben")} noch keinen Platz im Auto.`,
+        aus.map((a) => ({ text: `${tage.length > 1 ? `${tagWort(a.t)}, ` : ""}${a.e.name}: ${a.e.baustelle}${a.da ? ", dorthin fährt schon ein Auto" : ", dorthin ist keine Fahrt eingetragen"}`, ziel: FG })), { ziel: FG, grenze });
+    },
+  },
+  "fg-f3": {
+    titel: "Fahrt nach Planänderung", quelle: "Wochenplan und Fahrgemeinschaften (Abgleich)", braucht: ["plan", "fahrtListe"],
+    leser(x) {
+      const z = x.f.zeit.genannt ? zeitraum(x.f) : { von: x.heute, bis: "9999-12-31", wort: "Ab heute" };
+      const W = wochenIn(x, z), L = W.map((w) => fahrtNachPlanaenderungListe({ week: w, einsaetze: weekEinsaetze(w), fahrgemeinschaften: x.q.fahrtListe.gemeinschaften }));
+      if (L.some((l) => l === undefined)) return { gemessen: false, kopf: "Fahrt nach Planänderung: nicht gelesen.", zeilen: [], grenze: "Im Wochenplan fehlt ein Datum, deshalb kann ich nicht sicher vergleichen.", ziel: FG };
+      const l = L.flat().filter((f) => inZeit(f.tag, z) && istOrt(x, f.baustelle)).sort((a, b) => a.tag.localeCompare(b.tag));
+      if (!l.length) return satz(`${z.wort}: Keine Fahrt ist wegen einer Planänderung zu prüfen.`, [], { ziel: FG });
+      return satz(`${z.wort}: ${zahlWort(l.length, "Fahrt ist", "Fahrten sind")} nach einer Planänderung zu prüfen.`,
+        l.map((f) => ({ text: `${tagWort(f.tag)}, ${f.baustelle}: nicht mehr eingeplant ${f.weg.join(", ")}${f.stand === "fahrer_weg" ? " (Fahrer)" : ""}${f.ohnePlatz.length ? `, ohne Platz ${f.ohnePlatz.join(", ")}` : ""}`, ziel: FG })), { ziel: FG });
+    },
+  },
+  "fg-f4": {
+    titel: "Gesparte Kilometer", quelle: "Fahrgemeinschaften (bestätigte Fahrten der Woche)", braucht: ["fahrtListe"],
+    leser(x) {
+      const z = zeitraum(x.f), art = x.f.zeit.genannt === "tag" ? "tag" : "woche";
+      const alle = x.f.zeit.genannt === "monat" ? x.q.fahrtListe.gemeinschaften.filter((f) => f && inZeit(f.datum, z)) : fgImZeitraum(x.q.fahrtListe.gemeinschaften, z.von, art);
+      const l = alle.filter((f) => istOrt(x, f.baustelle)), s = fgStatistik(l, [], x.q.fahrtListe.regeln);
+      const zaehlt = l.filter((f) => ["Bestätigt", "Beendet"].includes(f.status)), ohne = zaehlt.filter((f) => f.kmErsparnis == null).length;
+      if (!zaehlt.length) return satz(`${z.wort}: Es gibt keine bestätigte Fahrgemeinschaft, also keine gesparten Kilometer.`, [], { ziel: FG });
+      if (ohne === zaehlt.length) return satz(`${z.wort}: Die Kilometer sind bei keiner Fahrgemeinschaft eingetragen.`, [], { ziel: FG });
+      const km = (n) => `${zahl(n, Number.isInteger(n) ? 0 : 1)} km`;
+      return satz(`${z.wort}: Die Fahrgemeinschaften sparen ${km(s.geschaetzt.km)}, davon ${km(s.bestaetigtReal.km)} schon gefahren.`,
+        [{ text: `Kraftstoff: ${zahl(s.geschaetzt.liter, 1)} Liter, ${euro(s.geschaetzt.betrag)}`, ziel: FG }, ...Object.entries(s.jeBaustelle).map(([b, v]) => ({ text: `${b}: ${km(v.kmErsparnis)}, ${zahlWort(v.bestaetigt, "Fahrt", "Fahrten")}`, ziel: FG }))],
+        { ziel: FG, grenze: ohne ? `Bei ${zahlWort(ohne, "Fahrgemeinschaft", "Fahrgemeinschaften")} fehlen die Kilometer. Geschätzte Werte.` : "Geschätzte Werte aus Entfernung und Verbrauch." });
+    },
+  },
+};

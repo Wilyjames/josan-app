@@ -231,4 +231,13 @@ export const ALLTAG = Object.freeze([
   ["mat-f4", "Welches Material hat Beispiel Ben?"],
   ["fz-f5", "Was kostet uns der Sprinter?"],
   ["fz-f6", "who drives the Sprinter this week"],
+  ["unt-f4", "Lohnt sich eine Unterkunft auf Bahnhof Muster?"],
+  ["fg-f2", "Wer hat noch keine Fahrt?"],
+  ["unt-f1", "Wer braucht eine Unterkunft?"],
+  ["unt-f6", "Was wissen wir über frühere Unterkünfte?"],
+  ["unt-f1", "Ist die Unterkunft für Bahnhof Muster ausreichend?"],
+  ["fg-f1", "Welche Fahrgemeinschaften gibt es?"],
+  ["fg-f1", "Fahrgemeinschaften am Donnerstag"],
+  ["fg-f4", "Wie viel spart eine Fahrgemeinschaft?"],
+  ["wi-f3", "Vergleiche November mit Oktober beim Material"],
 ]);

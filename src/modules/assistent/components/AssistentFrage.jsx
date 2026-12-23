@@ -160,7 +160,7 @@ function Block({ b }) {
 /** Le nom de chaque case, pour la ligne « Verstanden ». */
 const FELD_WORT = Object.freeze({
   verb: "Gemeint", objekt: "Thema", zeit: "Zeit", ort: "Baustelle",
-  kunde: "Kunde", person: "Person", funktion: "Funktion", bedingung: "Einschränkung", fahrzeug: "Fahrzeug", artikel: "Material", haus: "Unterkunft", auftrag: "Auftrag",
+  kunde: "Kunde", person: "Person", funktion: "Funktion", bedingung: "Einschränkung", fahrzeug: "Fahrzeug", artikel: "Material", haus: "Unterkunft", auftrag: "Auftrag", kostenart: "Kostenart",
 });
 
 /**
