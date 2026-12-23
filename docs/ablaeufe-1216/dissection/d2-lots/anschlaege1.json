@@ -192,7 +192,7 @@
     [
      71,
      139,
-     "speichern : contrôle eintragFehler, envoi, sinon brouillon local (wartet) ; ausstehendeSenden : rejeu de la file, un refus passe « abgelehnt » avec motif ; lectures schichtLesen/liste (l.108-110) ; freigeben (l.112, bureau) ; wacheStarten : rejeu automatique à l'événement « online » (l.120) et au montage (l.122) ; eintraegeFuerDoku : liste pour le livre Einsatzleitung (l.134), [] si clé AUS ou 42501, sinon erreur dite."
+     "speichern : contrôle eintragFehler, envoi, sinon brouillon local (wartet) ; ausstehendeSenden : rejeu de la file, un refus passe « abgelehnt » avec motif ; lectures schichtLesen/liste (l.108-110) ; freigeben (l.112, bureau) ; wacheStarten : rejeu automatique à l'événement « online » (l.120) et au montage (l.122) ; eintraegeFuerDoku : liste pour le livre Einsatzleitung (l.134), [] si clé AUS ou 42501, sinon erreur dite. · Lignes réancrées le 23.12 (diff depuis 2c78c528fce9d7066dca2a9df33b5d4d6be46844) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

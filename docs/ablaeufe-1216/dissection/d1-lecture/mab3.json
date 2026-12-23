@@ -337,7 +337,7 @@
         [
           1,
           57,
-          "Rendu du Schwarzes Brett MA : en-tête, cartes Aushang (titre, texte, pour qui, 'Geändert · bitte erneut lesen'), bouton a.knopf « Gelesen & verstanden » (l.38 → onBestaetigen) et « Bestätigung zurücknehmen » (l.43 → onZuruecknehmen), aucun bouton en Nur-Ansicht (NUR_LESEN_BRETT). Composant de présentation : les écritures vivent dans BrettSchirm."
+          "Rendu du Schwarzes Brett MA : en-tête, cartes Aushang (titre, texte, pour qui, 'Geändert · bitte erneut lesen'), bouton a.knopf « Gelesen & verstanden » (l.38 → onBestaetigen) et « Bestätigung zurücknehmen » (l.43 → onZuruecknehmen), aucun bouton en Nur-Ansicht (NUR_LESEN_BRETT). Composant de présentation : les écritures vivent dans BrettSchirm. · Lignes réancrées le 23.12 (diff depuis 2c78c528fce9d7066dca2a9df33b5d4d6be46844) ; le contenu du changement n'est pas relu ici."
         ]
       ]
     },
