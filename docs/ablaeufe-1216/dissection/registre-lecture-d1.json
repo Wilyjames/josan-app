@@ -32,22 +32,22 @@
     [
      301,
      450,
-     "Imports seulement, plus quelques définitions : SchichtDetail et ImportVorschau en faul (l.348, l.367), BootWache (l.377, LadeWache compact), TeamChat faul + feuilles CSS du chat Dispo (l.388), MaNkErklaerungen et FahrzeugProtokollSheet faul (l.406, l.438), et la fonction datumFehlerWort (l.397) qui formule le refus d'une date d'absence (bis_vor_von ou DATUM_UNGUELTIG). Imports des repositories d'écriture qui servent plus bas (planungRepository, notificationsRepository, bestaetigungRepository, rueckRepository, abschlussRepository, chatRepository, fuhrparkRepository, unterkunftRepository, lnAnfrageRepository, erloesSchichtRepository, funktionenRepository, abwesenheitTor) et des fabriques de cloches (schichtZuweisungNotif, stornoNotifikationen, rechtEntzogenNotif, uhrzeitAenderungNotif, startpunktGeaendertNotif). Aucune écriture exécutée dans la tranche ; commentaire l.348 renvoie à « l.12253 » pour le point d'usage — numéro non vérifiable depuis cette tranche. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis cc8930c5703~1) ; le contenu du changement n'est pas relu ici."
+     "Imports seulement, plus quelques définitions : SchichtDetail et ImportVorschau en faul (l.348, l.367), BootWache (l.377, LadeWache compact), TeamChat faul + feuilles CSS du chat Dispo (l.388), MaNkErklaerungen et FahrzeugProtokollSheet faul (l.406, l.438), et la fonction datumFehlerWort (l.397) qui formule le refus d'une date d'absence (bis_vor_von ou DATUM_UNGUELTIG). Imports des repositories d'écriture qui servent plus bas (planungRepository, notificationsRepository, bestaetigungRepository, rueckRepository, abschlussRepository, chatRepository, fuhrparkRepository, unterkunftRepository, lnAnfrageRepository, erloesSchichtRepository, funktionenRepository, abwesenheitTor) et des fabriques de cloches (schichtZuweisungNotif, stornoNotifikationen, rechtEntzogenNotif, uhrzeitAenderungNotif, startpunktGeaendertNotif). Aucune écriture exécutée dans la tranche ; commentaire l.348 renvoie à « l.12253 » pour le point d'usage — numéro non vérifiable depuis cette tranche. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis cc8930c5703~1) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici."
     ],
     [
      301,
      600,
-     "Fin du rendu racine de App : écran d'attente « Lädt … » (account sans session), puis l'arbre principal : OfflineLeiste, UnterschriftNachgesendetHinweis (écran ma), hôtes DateiAusgabe/HinweisTipp/Frage, modale ImportVorschau du classeur Dispo (onBestaetigen=dispoSchreiben l.3233, écriture du plan importé ; adaptation roh/unbekannt des cellules), TutorialLeiste/TutorialHost, barre Demo (DemoRolePicker → applyDemoRole, bouton ✕ setDemoMode(false) l.3260), WelcomeSplash, Login (porte PIN éteinte : onDispo renvoie un texte, onMA false), ProfilWahl, Dispo (onExport → exportWorkbook avec notfallkontakt selon darfNotfallkontaktLesen(drole), onImport), MA (nom de fiche résolu par maId), input fichier .xlsx → loadFile (l.3296), pile des toasts. Profils : tous (racine). Commentaire long sur la suppression d'OfflineBanner (n°117). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis cc8930c5703~1) ; le contenu du changement n'est pas relu ici."
+     "Fin du rendu racine de App : écran d'attente « Lädt … » (account sans session), puis l'arbre principal : OfflineLeiste, UnterschriftNachgesendetHinweis (écran ma), hôtes DateiAusgabe/HinweisTipp/Frage, modale ImportVorschau du classeur Dispo (onBestaetigen=dispoSchreiben l.3233, écriture du plan importé ; adaptation roh/unbekannt des cellules), TutorialLeiste/TutorialHost, barre Demo (DemoRolePicker → applyDemoRole, bouton ✕ setDemoMode(false) l.3260), WelcomeSplash, Login (porte PIN éteinte : onDispo renvoie un texte, onMA false), ProfilWahl, Dispo (onExport → exportWorkbook avec notfallkontakt selon darfNotfallkontaktLesen(drole), onImport), MA (nom de fiche résolu par maId), input fichier .xlsx → loadFile (l.3296), pile des toasts. Profils : tous (racine). Commentaire long sur la suppression d'OfflineBanner (n°117). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis cc8930c5703~1) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici."
     ],
     [
      301,
      600,
-     "Fin de la vue loehne (montage LohnSaetze, KonditionenGueltigAb dans SichtbarBlock, l.14276) puis helper lnName et début de LNView (vue Leistungsnachweise klassisch, profil lnb/chefin/master). Construit les lignes jour×Kasten (boxRec du Leistungszeitraum prime), définit les écritures : setRec → setLnState state:ln (l.14379), lnNotify → setMsgs topic ln (l.14387), waErhalten → setRec + updateWeek days[d].ln=X (l.14390-14391), sakraAn → setMsgs msgsErinnerungErneuern (l.14400), lnAblehnungZaehlen → notificationsRepository.sende ln_eskalation an dispo:teamleiter (l.14419) + lnAblehnungEskalieren (l.14430), lnLog → entfernenAnkuendigen + logEreignis domaene ln (l.14436-14445). Droit lu : darfSchreiben('ln') l.14414 (lnDarf), mais setRec/waErhalten/sakraAn ne le testent pas eux-mêmes ; gardes : lnMonatStop (mois clos) et nurLesenStop. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis cc8930c5703~1) ; le contenu du changement n'est pas relu ici."
+     "Fin de la vue loehne (montage LohnSaetze, KonditionenGueltigAb dans SichtbarBlock, l.14276) puis helper lnName et début de LNView (vue Leistungsnachweise klassisch, profil lnb/chefin/master). Construit les lignes jour×Kasten (boxRec du Leistungszeitraum prime), définit les écritures : setRec → setLnState state:ln (l.14379), lnNotify → setMsgs topic ln (l.14387), waErhalten → setRec + updateWeek days[d].ln=X (l.14390-14391), sakraAn → setMsgs msgsErinnerungErneuern (l.14400), lnAblehnungZaehlen → notificationsRepository.sende ln_eskalation an dispo:teamleiter (l.14419) + lnAblehnungEskalieren (l.14430), lnLog → entfernenAnkuendigen + logEreignis domaene ln (l.14436-14445). Droit lu : darfSchreiben('ln') l.14414 (lnDarf), mais setRec/waErhalten/sakraAn ne le testent pas eux-mêmes ; gardes : lnMonatStop (mois clos) et nurLesenStop. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis cc8930c5703~1) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici."
     ],
     [
      301,
      600,
-     "Fin de loadKonten (catch : ignore la réponse d'une clé périmée, pose Klartext d'erreur + toast) ; kontenAnfordern (cache 60 s, lecture différée à l'entrée en vue TEAM & ROLLEN, garde isAdmin||kontenLesen). Gestes de compte du profil admin : inviteRole → callAdmin invite (17817, cité app.zugangEinladen), toggleActive → callAdmin setActive (17858) + cloche meldeZugangEntzug(…,'deaktiviert') l.17864, deleteAcc → callAdmin delete (17870) + cloche 'geloescht' l.17874 (refus sur son propre compte via mine()), resetPw → callAdmin resetPassword (17885) avec mot de passe temporaire affiché par frage{geheimnis}, saveRollen → callAdmin setDroles avec vorher_droles (17926, 409 veraltet géré) puis une cloche rechtEntzogenNotif par droit retiré via notificationsRepository.sende (l.17970, signal non cité séparément). Début du rendu Mein Konto : bandeau KEIN_PROFIL, Sec « Mein Zugang » avec Avatar, upload/suppression de photo (upFoto/delFoto), champs Name/Telefon/Geburtstag et coche « Direkt auf den Wochenplan starten » (états locaux, l'écriture est ailleurs). Doute : toggleActive ne demande confirmation que sous FIX4() alors que deleteAcc confirme toujours. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis cc8930c5703~1) ; le contenu du changement n'est pas relu ici."
+     "Fin de loadKonten (catch : ignore la réponse d'une clé périmée, pose Klartext d'erreur + toast) ; kontenAnfordern (cache 60 s, lecture différée à l'entrée en vue TEAM & ROLLEN, garde isAdmin||kontenLesen). Gestes de compte du profil admin : inviteRole → callAdmin invite (17817, cité app.zugangEinladen), toggleActive → callAdmin setActive (17858) + cloche meldeZugangEntzug(…,'deaktiviert') l.17864, deleteAcc → callAdmin delete (17870) + cloche 'geloescht' l.17874 (refus sur son propre compte via mine()), resetPw → callAdmin resetPassword (17885) avec mot de passe temporaire affiché par frage{geheimnis}, saveRollen → callAdmin setDroles avec vorher_droles (17926, 409 veraltet géré) puis une cloche rechtEntzogenNotif par droit retiré via notificationsRepository.sende (l.17970, signal non cité séparément). Début du rendu Mein Konto : bandeau KEIN_PROFIL, Sec « Mein Zugang » avec Avatar, upload/suppression de photo (upFoto/delFoto), champs Name/Telefon/Geburtstag et coche « Direkt auf den Wochenplan starten » (états locaux, l'écriture est ailleurs). Doute : toggleActive ne demande confirmation que sous FIX4() alors que deleteAcc confirme toujours. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis cc8930c5703~1) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici."
     ],
     [
      451,
@@ -172,22 +172,22 @@
     [
      1801,
      1900,
-     "Fin de l'effet temps réel : echtzeitSammler/alleDrossel/echtzeitPlaner (rafale, report si onglet caché, ignore son propre écho), frischLesen.current=refresh et leseFehlerRelesenSetzen (« Erneut laden »), relevé aenderungsAbgleich toutes les ABGLEICH_MS si le canal app_state_rt est mort (window.storage.aenderungenSeit), filet versionsTout toutes les 2 min + tabellenFrischTakt (glocke:frisch_1123), visibilitychange, window.storage.subscribe ; nettoyage complet au démontage. Long commentaire sur le miroir React→magasin et le défaut n°119 (décompte de congé parti malgré un refus CAS) et n°461 (projections state:conf/state:fuelwk). Début de projektionStillNeuLegen (l.1894) : jusqu'à 3 essais schreibMarkeVergessen + sGet frais + projektionAufFrisch. Lecture/abonnement seulement dans cette tranche ; l'écriture de la réparation commence l.1901. Commentaire l.1877 renvoie à « l.14358 à 14369 » sans vérification possible ici."
+     "Fin de l'effet temps réel : echtzeitSammler/alleDrossel/echtzeitPlaner (rafale, report si onglet caché, ignore son propre écho), frischLesen.current=refresh et leseFehlerRelesenSetzen (« Erneut laden »), relevé aenderungsAbgleich toutes les ABGLEICH_MS si le canal app_state_rt est mort (window.storage.aenderungenSeit), filet versionsTout toutes les 2 min + tabellenFrischTakt (glocke:frisch_1123), visibilitychange, window.storage.subscribe ; nettoyage complet au démontage. Long commentaire sur le miroir React→magasin et le défaut n°119 (décompte de congé parti malgré un refus CAS) et n°461 (projections state:conf/state:fuelwk). Début de projektionStillNeuLegen (l.1894) : jusqu'à 3 essais schreibMarkeVergessen + sGet frais + projektionAufFrisch. Lecture/abonnement seulement dans cette tranche ; l'écriture de la réparation commence l.1901. Commentaire l.1877 renvoie à « l.14358 à 14369 » sans vérification possible ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1801,
      2100,
-     "Fin du rendu racine de App : écran d'attente « Lädt … » (account sans session), puis l'arbre principal : OfflineLeiste, UnterschriftNachgesendetHinweis (écran ma), hôtes DateiAusgabe/HinweisTipp/Frage, modale ImportVorschau du classeur Dispo (onBestaetigen=dispoSchreiben l.3233, écriture du plan importé ; adaptation roh/unbekannt des cellules), TutorialLeiste/TutorialHost, barre Demo (DemoRolePicker → applyDemoRole, bouton ✕ setDemoMode(false) l.3260), WelcomeSplash, Login (porte PIN éteinte : onDispo renvoie un texte, onMA false), ProfilWahl, Dispo (onExport → exportWorkbook avec notfallkontakt selon darfNotfallkontaktLesen(drole), onImport), MA (nom de fiche résolu par maId), input fichier .xlsx → loadFile (l.3296), pile des toasts. Profils : tous (racine). Commentaire long sur la suppression d'OfflineBanner (n°117). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Fin du rendu racine de App : écran d'attente « Lädt … » (account sans session), puis l'arbre principal : OfflineLeiste, UnterschriftNachgesendetHinweis (écran ma), hôtes DateiAusgabe/HinweisTipp/Frage, modale ImportVorschau du classeur Dispo (onBestaetigen=dispoSchreiben l.3233, écriture du plan importé ; adaptation roh/unbekannt des cellules), TutorialLeiste/TutorialHost, barre Demo (DemoRolePicker → applyDemoRole, bouton ✕ setDemoMode(false) l.3260), WelcomeSplash, Login (porte PIN éteinte : onDispo renvoie un texte, onMA false), ProfilWahl, Dispo (onExport → exportWorkbook avec notfallkontakt selon darfNotfallkontaktLesen(drole), onImport), MA (nom de fiche résolu par maId), input fichier .xlsx → loadFile (l.3296), pile des toasts. Profils : tous (racine). Commentaire long sur la suppression d'OfflineBanner (n°117). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1801,
      2100,
-     "Fin de la vue loehne (montage LohnSaetze, KonditionenGueltigAb dans SichtbarBlock, l.14276) puis helper lnName et début de LNView (vue Leistungsnachweise klassisch, profil lnb/chefin/master). Construit les lignes jour×Kasten (boxRec du Leistungszeitraum prime), définit les écritures : setRec → setLnState state:ln (l.14379), lnNotify → setMsgs topic ln (l.14387), waErhalten → setRec + updateWeek days[d].ln=X (l.14390-14391), sakraAn → setMsgs msgsErinnerungErneuern (l.14400), lnAblehnungZaehlen → notificationsRepository.sende ln_eskalation an dispo:teamleiter (l.14419) + lnAblehnungEskalieren (l.14430), lnLog → entfernenAnkuendigen + logEreignis domaene ln (l.14436-14445). Droit lu : darfSchreiben('ln') l.14414 (lnDarf), mais setRec/waErhalten/sakraAn ne le testent pas eux-mêmes ; gardes : lnMonatStop (mois clos) et nurLesenStop. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Fin de la vue loehne (montage LohnSaetze, KonditionenGueltigAb dans SichtbarBlock, l.14276) puis helper lnName et début de LNView (vue Leistungsnachweise klassisch, profil lnb/chefin/master). Construit les lignes jour×Kasten (boxRec du Leistungszeitraum prime), définit les écritures : setRec → setLnState state:ln (l.14379), lnNotify → setMsgs topic ln (l.14387), waErhalten → setRec + updateWeek days[d].ln=X (l.14390-14391), sakraAn → setMsgs msgsErinnerungErneuern (l.14400), lnAblehnungZaehlen → notificationsRepository.sende ln_eskalation an dispo:teamleiter (l.14419) + lnAblehnungEskalieren (l.14430), lnLog → entfernenAnkuendigen + logEreignis domaene ln (l.14436-14445). Droit lu : darfSchreiben('ln') l.14414 (lnDarf), mais setRec/waErhalten/sakraAn ne le testent pas eux-mêmes ; gardes : lnMonatStop (mois clos) et nurLesenStop. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1801,
      2100,
-     "Fin de loadKonten (catch : ignore la réponse d'une clé périmée, pose Klartext d'erreur + toast) ; kontenAnfordern (cache 60 s, lecture différée à l'entrée en vue TEAM & ROLLEN, garde isAdmin||kontenLesen). Gestes de compte du profil admin : inviteRole → callAdmin invite (17817, cité app.zugangEinladen), toggleActive → callAdmin setActive (17858) + cloche meldeZugangEntzug(…,'deaktiviert') l.17864, deleteAcc → callAdmin delete (17870) + cloche 'geloescht' l.17874 (refus sur son propre compte via mine()), resetPw → callAdmin resetPassword (17885) avec mot de passe temporaire affiché par frage{geheimnis}, saveRollen → callAdmin setDroles avec vorher_droles (17926, 409 veraltet géré) puis une cloche rechtEntzogenNotif par droit retiré via notificationsRepository.sende (l.17970, signal non cité séparément). Début du rendu Mein Konto : bandeau KEIN_PROFIL, Sec « Mein Zugang » avec Avatar, upload/suppression de photo (upFoto/delFoto), champs Name/Telefon/Geburtstag et coche « Direkt auf den Wochenplan starten » (états locaux, l'écriture est ailleurs). Doute : toggleActive ne demande confirmation que sous FIX4() alors que deleteAcc confirme toujours. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Fin de loadKonten (catch : ignore la réponse d'une clé périmée, pose Klartext d'erreur + toast) ; kontenAnfordern (cache 60 s, lecture différée à l'entrée en vue TEAM & ROLLEN, garde isAdmin||kontenLesen). Gestes de compte du profil admin : inviteRole → callAdmin invite (17817, cité app.zugangEinladen), toggleActive → callAdmin setActive (17858) + cloche meldeZugangEntzug(…,'deaktiviert') l.17864, deleteAcc → callAdmin delete (17870) + cloche 'geloescht' l.17874 (refus sur son propre compte via mine()), resetPw → callAdmin resetPassword (17885) avec mot de passe temporaire affiché par frage{geheimnis}, saveRollen → callAdmin setDroles avec vorher_droles (17926, 409 veraltet géré) puis une cloche rechtEntzogenNotif par droit retiré via notificationsRepository.sende (l.17970, signal non cité séparément). Début du rendu Mein Konto : bandeau KEIN_PROFIL, Sec « Mein Zugang » avec Avatar, upload/suppression de photo (upFoto/delFoto), champs Name/Telefon/Geburtstag et coche « Direkt auf den Wochenplan starten » (états locaux, l'écriture est ailleurs). Doute : toggleActive ne demande confirmation que sous FIX4() alors que deleteAcc confirme toujours. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1901,
@@ -477,17 +477,17 @@
     [
      5101,
      5400,
-     "Fin de useDemo (« Demo laden » dans le magasin RÉEL du mandant) : seedeDemoSakraKanal, Chat, Anschlaege, Dateien, Verwaltung, Statistik, Lohn, Material, Koordination, Notation, SonstigeAntraege, Diagnose, Unterkunft, Fahrgemeinschaft, Buero, LnKlaerung, seedeDemoNotifications (cloches démo dans la vraie table, l.3019), seedeDemoRest (l.3020) et seedeDemoOktober (l.3022) avec toast d'échec, puis « Demo geladen — alle Rollen & Szenarien aktiv ». D1 ne cite de ce bloc que l.3000 et l.3020 (technique app.demo.laden) : les écritures l.3001-3019 et 3022 ne sont citées nulle part. Rendu anticipé : verrou du mode client KundenModusSperre (gastgeberPruefen, Abmelden/Verlassen, l.3029) ; écran de chargement (logo, « wird geladen », PlanSpeicherWartet, BootWache) tant que !loaded. demoBanner (l.3043) : bandeau « GLOBALE DEMO — nichts hier zählt im echten Betrieb… » si la démo globale est active, sinon TutorialLeiste dans le monde d'exercice sans session. Aucune garde de profil dans useDemo lui-même. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Fin de useDemo (« Demo laden » dans le magasin RÉEL du mandant) : seedeDemoSakraKanal, Chat, Anschlaege, Dateien, Verwaltung, Statistik, Lohn, Material, Koordination, Notation, SonstigeAntraege, Diagnose, Unterkunft, Fahrgemeinschaft, Buero, LnKlaerung, seedeDemoNotifications (cloches démo dans la vraie table, l.3019), seedeDemoRest (l.3020) et seedeDemoOktober (l.3022) avec toast d'échec, puis « Demo geladen — alle Rollen & Szenarien aktiv ». D1 ne cite de ce bloc que l.3000 et l.3020 (technique app.demo.laden) : les écritures l.3001-3019 et 3022 ne sont citées nulle part. Rendu anticipé : verrou du mode client KundenModusSperre (gastgeberPruefen, Abmelden/Verlassen, l.3029) ; écran de chargement (logo, « wird geladen », PlanSpeicherWartet, BootWache) tant que !loaded. demoBanner (l.3043) : bandeau « GLOBALE DEMO — nichts hier zählt im echten Betrieb… » si la démo globale est active, sinon TutorialLeiste dans le monde d'exercice sans session. Aucune garde de profil dans useDemo lui-même. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici."
     ],
     [
      5101,
      5400,
-     "Fin de la vue loehne (montage LohnSaetze, KonditionenGueltigAb dans SichtbarBlock, l.14276) puis helper lnName et début de LNView (vue Leistungsnachweise klassisch, profil lnb/chefin/master). Construit les lignes jour×Kasten (boxRec du Leistungszeitraum prime), définit les écritures : setRec → setLnState state:ln (l.14379), lnNotify → setMsgs topic ln (l.14387), waErhalten → setRec + updateWeek days[d].ln=X (l.14390-14391), sakraAn → setMsgs msgsErinnerungErneuern (l.14400), lnAblehnungZaehlen → notificationsRepository.sende ln_eskalation an dispo:teamleiter (l.14419) + lnAblehnungEskalieren (l.14430), lnLog → entfernenAnkuendigen + logEreignis domaene ln (l.14436-14445). Droit lu : darfSchreiben('ln') l.14414 (lnDarf), mais setRec/waErhalten/sakraAn ne le testent pas eux-mêmes ; gardes : lnMonatStop (mois clos) et nurLesenStop. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Fin de la vue loehne (montage LohnSaetze, KonditionenGueltigAb dans SichtbarBlock, l.14276) puis helper lnName et début de LNView (vue Leistungsnachweise klassisch, profil lnb/chefin/master). Construit les lignes jour×Kasten (boxRec du Leistungszeitraum prime), définit les écritures : setRec → setLnState state:ln (l.14379), lnNotify → setMsgs topic ln (l.14387), waErhalten → setRec + updateWeek days[d].ln=X (l.14390-14391), sakraAn → setMsgs msgsErinnerungErneuern (l.14400), lnAblehnungZaehlen → notificationsRepository.sende ln_eskalation an dispo:teamleiter (l.14419) + lnAblehnungEskalieren (l.14430), lnLog → entfernenAnkuendigen + logEreignis domaene ln (l.14436-14445). Droit lu : darfSchreiben('ln') l.14414 (lnDarf), mais setRec/waErhalten/sakraAn ne le testent pas eux-mêmes ; gardes : lnMonatStop (mois clos) et nurLesenStop. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici."
     ],
     [
      5101,
      5400,
-     "Fin de loadKonten (catch : ignore la réponse d'une clé périmée, pose Klartext d'erreur + toast) ; kontenAnfordern (cache 60 s, lecture différée à l'entrée en vue TEAM & ROLLEN, garde isAdmin||kontenLesen). Gestes de compte du profil admin : inviteRole → callAdmin invite (17817, cité app.zugangEinladen), toggleActive → callAdmin setActive (17858) + cloche meldeZugangEntzug(…,'deaktiviert') l.17864, deleteAcc → callAdmin delete (17870) + cloche 'geloescht' l.17874 (refus sur son propre compte via mine()), resetPw → callAdmin resetPassword (17885) avec mot de passe temporaire affiché par frage{geheimnis}, saveRollen → callAdmin setDroles avec vorher_droles (17926, 409 veraltet géré) puis une cloche rechtEntzogenNotif par droit retiré via notificationsRepository.sende (l.17970, signal non cité séparément). Début du rendu Mein Konto : bandeau KEIN_PROFIL, Sec « Mein Zugang » avec Avatar, upload/suppression de photo (upFoto/delFoto), champs Name/Telefon/Geburtstag et coche « Direkt auf den Wochenplan starten » (états locaux, l'écriture est ailleurs). Doute : toggleActive ne demande confirmation que sous FIX4() alors que deleteAcc confirme toujours. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Fin de loadKonten (catch : ignore la réponse d'une clé périmée, pose Klartext d'erreur + toast) ; kontenAnfordern (cache 60 s, lecture différée à l'entrée en vue TEAM & ROLLEN, garde isAdmin||kontenLesen). Gestes de compte du profil admin : inviteRole → callAdmin invite (17817, cité app.zugangEinladen), toggleActive → callAdmin setActive (17858) + cloche meldeZugangEntzug(…,'deaktiviert') l.17864, deleteAcc → callAdmin delete (17870) + cloche 'geloescht' l.17874 (refus sur son propre compte via mine()), resetPw → callAdmin resetPassword (17885) avec mot de passe temporaire affiché par frage{geheimnis}, saveRollen → callAdmin setDroles avec vorher_droles (17926, 409 veraltet géré) puis une cloche rechtEntzogenNotif par droit retiré via notificationsRepository.sende (l.17970, signal non cité séparément). Début du rendu Mein Konto : bandeau KEIN_PROFIL, Sec « Mein Zugang » avec Avatar, upload/suppression de photo (upFoto/delFoto), champs Name/Telefon/Geburtstag et coche « Direkt auf den Wochenplan starten » (états locaux, l'écriture est ailleurs). Doute : toggleActive ne demande confirmation que sous FIX4() alors que deleteAcc confirme toujours. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici."
     ],
     [
      5208,
@@ -497,7 +497,7 @@
     [
      5358,
      5507,
-     "Entrées du menu : bouton par vue (data-view, aria-label, pastille badge/badge-stumm) → go(zentraleZiel|id) puis fermeture du tiroir. Interrupteur « Nach Nutzung ordnen » → menueSetzen (l.5375, stockage local par appareil, « nicht gemessen » si journal vide). MaViewSwitch si istAdmin(drole) (onViewAsMa). Pied du tiroir : thème « Hell / Dunkel » setUi (l.5403), taille de police « Schrift kleiner/größer » setUi(fsProzent) (l.5407/5411), « Passwort ändern » (ouvre PasswordModal), sélecteur « Schriftart » (« Wie im Haus » → setUiWieImHaus('schrift'), sinon setUi) l.5455-5456 — préférences d'affichage par appareil (lib/ui-schrift.js) ; « Profil wechseln » (props.onProfilwahl) ; WarteschlangeFuss. Voile side-ov. Début de l'en-tête mainbar (commentaire burger)."
+     "Entrées du menu : bouton par vue (data-view, aria-label, pastille badge/badge-stumm) → go(zentraleZiel|id) puis fermeture du tiroir. Interrupteur « Nach Nutzung ordnen » → menueSetzen (l.5375, stockage local par appareil, « nicht gemessen » si journal vide). MaViewSwitch si istAdmin(drole) (onViewAsMa). Pied du tiroir : thème « Hell / Dunkel » setUi (l.5403), taille de police « Schrift kleiner/größer » setUi(fsProzent) (l.5407/5411), « Passwort ändern » (ouvre PasswordModal), sélecteur « Schriftart » (« Wie im Haus » → setUiWieImHaus('schrift'), sinon setUi) l.5455-5456 — préférences d'affichage par appareil (lib/ui-schrift.js) ; « Profil wechseln » (props.onProfilwahl) ; WarteschlangeFuss. Voile side-ov. Début de l'en-tête mainbar (commentaire burger). · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici."
     ],
     [
      5401,
@@ -1562,22 +1562,22 @@
     [
      19764,
      20063,
-     "ZertPflege : « × » Nachweis löschen (frage) → setQualis(qualisOhne) + logEreignis stammdaten nachweis_entfernt (l.17664). demoAdmin : comptes de démo en mémoire (list/invite avec limite d'envoi/reinvite/setRole/setDroles/setActive/delete, l.17696-17711). meldeZugangEntzug → notificationsRepository.sende rechtEntzogenNotif konto:<id> (l.17751). KontoView (tout profil disposition ; isAdmin = istAdmin, kontenLesen QM) : saveInfo validé (nom, téléphone, date) → setDispoProfiles (l.17775), upFoto → sSet foto:<id> (l.17778), delFoto (frage) → sSet null (l.17786), callAdmin → supabase.functions.invoke admin-accounts (l.17796), début loadKonten (cache kontenCache). Bug : l.17786 delFoto sans try/catch (échec sSet = rejet non traité, aucun toast) ; l.17779 une erreur d'écriture sSet est annoncée comme « Foto konnte nicht verarbeitet werden ». · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "ZertPflege : « × » Nachweis löschen (frage) → setQualis(qualisOhne) + logEreignis stammdaten nachweis_entfernt (l.17664). demoAdmin : comptes de démo en mémoire (list/invite avec limite d'envoi/reinvite/setRole/setDroles/setActive/delete, l.17696-17711). meldeZugangEntzug → notificationsRepository.sende rechtEntzogenNotif konto:<id> (l.17751). KontoView (tout profil disposition ; isAdmin = istAdmin, kontenLesen QM) : saveInfo validé (nom, téléphone, date) → setDispoProfiles (l.17775), upFoto → sSet foto:<id> (l.17778), delFoto (frage) → sSet null (l.17786), callAdmin → supabase.functions.invoke admin-accounts (l.17796), début loadKonten (cache kontenCache). Bug : l.17786 delFoto sans try/catch (échec sSet = rejet non traité, aucun toast) ; l.17779 une erreur d'écriture sSet est annoncée comme « Foto konnte nicht verarbeitet werden ». · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici."
     ],
     [
      19801,
      20100,
-     "Fin de useDemo (« Demo laden » dans le magasin RÉEL du mandant) : seedeDemoSakraKanal, Chat, Anschlaege, Dateien, Verwaltung, Statistik, Lohn, Material, Koordination, Notation, SonstigeAntraege, Diagnose, Unterkunft, Fahrgemeinschaft, Buero, LnKlaerung, seedeDemoNotifications (cloches démo dans la vraie table, l.3019), seedeDemoRest (l.3020) et seedeDemoOktober (l.3022) avec toast d'échec, puis « Demo geladen — alle Rollen & Szenarien aktiv ». D1 ne cite de ce bloc que l.3000 et l.3020 (technique app.demo.laden) : les écritures l.3001-3019 et 3022 ne sont citées nulle part. Rendu anticipé : verrou du mode client KundenModusSperre (gastgeberPruefen, Abmelden/Verlassen, l.3029) ; écran de chargement (logo, « wird geladen », PlanSpeicherWartet, BootWache) tant que !loaded. demoBanner (l.3043) : bandeau « GLOBALE DEMO — nichts hier zählt im echten Betrieb… » si la démo globale est active, sinon TutorialLeiste dans le monde d'exercice sans session. Aucune garde de profil dans useDemo lui-même. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Fin de useDemo (« Demo laden » dans le magasin RÉEL du mandant) : seedeDemoSakraKanal, Chat, Anschlaege, Dateien, Verwaltung, Statistik, Lohn, Material, Koordination, Notation, SonstigeAntraege, Diagnose, Unterkunft, Fahrgemeinschaft, Buero, LnKlaerung, seedeDemoNotifications (cloches démo dans la vraie table, l.3019), seedeDemoRest (l.3020) et seedeDemoOktober (l.3022) avec toast d'échec, puis « Demo geladen — alle Rollen & Szenarien aktiv ». D1 ne cite de ce bloc que l.3000 et l.3020 (technique app.demo.laden) : les écritures l.3001-3019 et 3022 ne sont citées nulle part. Rendu anticipé : verrou du mode client KundenModusSperre (gastgeberPruefen, Abmelden/Verlassen, l.3029) ; écran de chargement (logo, « wird geladen », PlanSpeicherWartet, BootWache) tant que !loaded. demoBanner (l.3043) : bandeau « GLOBALE DEMO — nichts hier zählt im echten Betrieb… » si la démo globale est active, sinon TutorialLeiste dans le monde d'exercice sans session. Aucune garde de profil dans useDemo lui-même. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici."
     ],
     [
      19801,
      20100,
-     "WochenboardGrid (suite) : filterAn, spurZeile(bi) (cartes par jour actif, treffer/offen, titre/anr/kunde, personnes), linien via zeilenOrdnen (ordre manuel/semaine d'avant/création) avec couverture 24 h tagesDeckung pour les lignes « rund um die Uhr », totalMatch, unvollstaendig, springe() (saut à la prochaine Schicht incomplète), dates localisées fmt/fmtJahr (n°164), tagKlasse. karteVon : miniature cliquable (onOpen(bi,d), setGewaehlt), heure ou « ohne Uhrzeit », pastille de statut, marque « fehlt », boutons « Tag duplizieren » (onDuplizieren), « Zwilling » (onZwilling), « Schicht löschen » / cascade « Letzte Schicht dieses Kastens » (onDelSchicht) — écritures déléguées au parent PlanEdit, non logées ici ; équipe (NichtGesendetMarke, ⛔ sperre, 🚗, 🏠), matériel, pied LN/RE/LO, ⚠, compteur confirmés. linieAnker/zuLinie/zuRand ; début du rendu (.wm-head : KW, plage de dates, « Treffer »). Fin de la plage à la l.6745 (en plein JSX). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "WochenboardGrid (suite) : filterAn, spurZeile(bi) (cartes par jour actif, treffer/offen, titre/anr/kunde, personnes), linien via zeilenOrdnen (ordre manuel/semaine d'avant/création) avec couverture 24 h tagesDeckung pour les lignes « rund um die Uhr », totalMatch, unvollstaendig, springe() (saut à la prochaine Schicht incomplète), dates localisées fmt/fmtJahr (n°164), tagKlasse. karteVon : miniature cliquable (onOpen(bi,d), setGewaehlt), heure ou « ohne Uhrzeit », pastille de statut, marque « fehlt », boutons « Tag duplizieren » (onDuplizieren), « Zwilling » (onZwilling), « Schicht löschen » / cascade « Letzte Schicht dieses Kastens » (onDelSchicht) — écritures déléguées au parent PlanEdit, non logées ici ; équipe (NichtGesendetMarke, ⛔ sperre, 🚗, 🏠), matériel, pied LN/RE/LO, ⚠, compteur confirmés. linieAnker/zuLinie/zuRand ; début du rendu (.wm-head : KW, plage de dates, « Treffer »). Fin de la plage à la l.6745 (en plein JSX). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici."
     ],
     [
      19885,
      20034,
-     "Fin de onEntscheidung de la cloche MA : bestaetigungRepository.antwort (zuweisungId, ziel) avec phrase d'attente si la réponse reste en file (antwortFehlerMeldung), invalidation ['bestaetigung',tag], et sur refus ligne abgelehntZeile ajoutée au fil via setMsgsSicht sous refusGlockeMsgsAn() (19887, cité app.schichtAblehnenAusGlocke) ; toast WARTET_TEXT si state:conf2 en file. onOpen de la cloche : navigation (maZielTab, maTeamStart, fzZielMerken, setAntrOeffne bereich/modal, semaine, Schicht). Bouton de sortie maAnsichtAustritt (viewAs rend la main). Barre d'onglets (MaNav ou tabbar Heute/Plan/Stunden/Team/Tank/Material avec pastilles). Contenu : bandeau « 👁 Nur-Ansicht », MaZwilling, MaHeuteTor (LageMitarbeiter, SakraMappe avec « nicht erhalten » → maMat.nichtErhaltenMelden (19976, cité app.materialNichtErhaltenMelden, absent sous nurLesen)), AssistentFrage (portes de navigation + antragTuer), MaAbweichungMelden, MaAnschlaege, MaDokument, MaGrosseWarnung, MaPlan (props setConf/setLnState/setIst/setPsaq/setAnwesen passées, écritures dans les enfants), Stunden (onMeldung=submit, 20011), MaChat/TeamMaB1/MaAntraege (20012/20023). Pas d'écriture nouvelle hors de celles déjà citées. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Fin de onEntscheidung de la cloche MA : bestaetigungRepository.antwort (zuweisungId, ziel) avec phrase d'attente si la réponse reste en file (antwortFehlerMeldung), invalidation ['bestaetigung',tag], et sur refus ligne abgelehntZeile ajoutée au fil via setMsgsSicht sous refusGlockeMsgsAn() (19887, cité app.schichtAblehnenAusGlocke) ; toast WARTET_TEXT si state:conf2 en file. onOpen de la cloche : navigation (maZielTab, maTeamStart, fzZielMerken, setAntrOeffne bereich/modal, semaine, Schicht). Bouton de sortie maAnsichtAustritt (viewAs rend la main). Barre d'onglets (MaNav ou tabbar Heute/Plan/Stunden/Team/Tank/Material avec pastilles). Contenu : bandeau « 👁 Nur-Ansicht », MaZwilling, MaHeuteTor (LageMitarbeiter, SakraMappe avec « nicht erhalten » → maMat.nichtErhaltenMelden (19976, cité app.materialNichtErhaltenMelden, absent sous nurLesen)), AssistentFrage (portes de navigation + antragTuer), MaAbweichungMelden, MaAnschlaege, MaDokument, MaGrosseWarnung, MaPlan (props setConf/setLnState/setIst/setPsaq/setAnwesen passées, écritures dans les enfants), Stunden (onMeldung=submit, 20011), MaChat/TeamMaB1/MaAntraege (20012/20023). Pas d'écriture nouvelle hors de celles déjà citées. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici."
     ],
     [
      20035,
@@ -4901,13 +4901,23 @@
     ]
    ]
   },
+  "src/modules/ma-design/FeierabendHeute.jsx": {
+   "lignes": 23,
+   "tranches": [
+    [
+     1,
+     23,
+     "Neuf, lu en entier le 23.12 : le bouton « Feierabend » sur Heute : seulement « Vor Ort » déjà dit, Schicht commencée, semaine lue, jamais en lecture seule ; le clic passe par praesenz (planGesten.js), la même porte que le Plan, un seul envoi à la fois ; déjà dit : l'heure, sans bouton."
+    ]
+   ]
+  },
   "src/modules/ma-design/MaKopfTor.jsx": {
    "lignes": 154,
    "tranches": [
     [
      1,
      84,
-     "En-tête de commentaire (porte de l'en-tête MA, repli localStorage « ma.kopf »=alt) et imports (Sheet/Ic de MaHeute, nichtStoeren, kopfLogik, grussAn, KopfSlotPlatz, josanOeffnen, paletteKopf, kopfMenu, TeamRestZaehler, DeineLage, zwillingMa). Définit rechtsVon (extrait les enfants .mahead-r de l'ancien header), istAnstoss/istDekoAvatar/istHaupt, MENU_ICON, le composant KopfGesten (lignes du menu avatar : rejoue LES MÊMES onClick des gestes d'avant, ligne « Diese Seite erklären », ligne « Deine Lage », bouton « Frag Josan » → josanUeberKnopf) et lageFuerMenu. Aucune écriture persistante : uniquement délégation d'onClick existants ; profil mitarbeiter (en-tête de l'app MA)."
+     "En-tête de commentaire (porte de l'en-tête MA, repli localStorage « ma.kopf »=alt) et imports (Sheet/Ic de MaHeute, nichtStoeren, kopfLogik, grussAn, KopfSlotPlatz, josanOeffnen, paletteKopf, kopfMenu, TeamRestZaehler, DeineLage, zwillingMa). Définit rechtsVon (extrait les enfants .mahead-r de l'ancien header), istAnstoss/istDekoAvatar/istHaupt, MENU_ICON, le composant KopfGesten (lignes du menu avatar : rejoue LES MÊMES onClick des gestes d'avant, ligne « Diese Seite erklären », ligne « Deine Lage », bouton « Frag Josan » → josanUeberKnopf) et lageFuerMenu. Aucune écriture persistante : uniquement délégation d'onClick existants ; profil mitarbeiter (en-tête de l'app MA). · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici."
     ],
     [
      85,
@@ -5317,7 +5327,7 @@
     [
      562,
      641,
-     "Fin de MEINE DATEN (« Speichern » → saveTel) ; carte MEINE NACHWEISE : cartons « Dokument angefordert » (cloches Verwaltung), liste des Nachweise avec état d'échéance, verdict du bureau (nachweisPruefung), conséquences (nachweisFolgeText), boutons « Datei nachreichen » (l.593), « ansehen », « × » → nachweisEntfernen (l.595), formulaire Bezeichnung/Ablaufdatum/Datei + « Speichern » → addQuali, input caché de nachreichen ; carte MEINE UNTERWEISUNGEN & SCHULUNGEN (lecture seule) avec ProfilTeamNachweise hors viewAs. Écritures citées D1, profil mitarbeiter. « · von der Verwaltung » (l.578) et « gültig » (l.583) non traduits. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Fin de MEINE DATEN (« Speichern » → saveTel) ; carte MEINE NACHWEISE : cartons « Dokument angefordert » (cloches Verwaltung), liste des Nachweise avec état d'échéance, verdict du bureau (nachweisPruefung), conséquences (nachweisFolgeText), boutons « Datei nachreichen » (l.593), « ansehen », « × » → nachweisEntfernen (l.595), formulaire Bezeichnung/Ablaufdatum/Datei + « Speichern » → addQuali, input caché de nachreichen ; carte MEINE UNTERWEISUNGEN & SCHULUNGEN (lecture seule) avec ProfilTeamNachweise hors viewAs. Écritures citées D1, profil mitarbeiter. « · von der Verwaltung » (l.578) et « gültig » (l.583) non traduits. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici."
     ],
     [
      642,
@@ -5332,7 +5342,7 @@
     [
      792,
      861,
-     "Formulaire de Fahrzeug-Anfrage (JosanWahl véhicule hors « stillgelegt » sous fuhrpark:audit_fix_1208, Grund obligatoire, « Abbrechen », « Anfrage senden » → anfrageSenden ; sinon bouton « Fahrzeug anfragen ») ; « Meine Meldungen » Fuhrpark (lecture seule), MeineAbzuege (lecture) ; carte MEINE UNTERKUNFT (Belegung, adresse, contact, Baustelle, MaUnterkunftKommendListe, textarea + « Melden » → problemMelden sous meldenZeigen) ; carte MEINE FAHRGEMEINSCHAFT : calcul par Fahrt (binFahrer, eigeneAbsage, eigenZurueck, planNeu, empfangen, statut affiché, abgesprungen sans motif d'autrui). Pas d'écriture nouvelle (déléguée aux gestes cités) ; profil mitarbeiter. Libellé « Grund (Pflicht) » et placeholders non traduits. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Formulaire de Fahrzeug-Anfrage (JosanWahl véhicule hors « stillgelegt » sous fuhrpark:audit_fix_1208, Grund obligatoire, « Abbrechen », « Anfrage senden » → anfrageSenden ; sinon bouton « Fahrzeug anfragen ») ; « Meine Meldungen » Fuhrpark (lecture seule), MeineAbzuege (lecture) ; carte MEINE UNTERKUNFT (Belegung, adresse, contact, Baustelle, MaUnterkunftKommendListe, textarea + « Melden » → problemMelden sous meldenZeigen) ; carte MEINE FAHRGEMEINSCHAFT : calcul par Fahrt (binFahrer, eigeneAbsage, eigenZurueck, planNeu, empfangen, statut affiché, abgesprungen sans motif d'autrui). Pas d'écriture nouvelle (déléguée aux gestes cités) ; profil mitarbeiter. Libellé « Grund (Pflicht) » et placeholders non traduits. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici."
     ],
     [
      862,
@@ -5437,7 +5447,7 @@
     [
      1,
      200,
-     "En-tête T36 (corps sorti d'App.jsx), imports (Bestätigung, LN, durchfuehrung, notifications, abschluss, Zeiterfassung importée d'App.jsx), composant MaPlan (onglet « Plan » du profil mitarbeiter ; garde nurLesen → gesperrt/sperrHinweis avec MA_ANSICHT_SPERRWORT). upLn (l.87-101) : dépôt LN = lnFotosAlsPdf/nurPdfPruefen/prepFile + saveFile (l.96, fichier) puis setLnState sous rueckmeldung 'state:ln' (l.99, une meta par jour du Leistungszeitraum) et lnPlanVerbinden (l.100, cloche ln_eingereicht sous zwilling:uploads_verbunden_1214). saveIst (l.153-197) : mois clos (abschlussRepository.istGeschlossen, course 800 ms) → frage avec motif obligatoire, cloche notificationsRepository.sende an dispo:lohn typ lohn_klaerung (l.171) + logEreignis ist_korrektur_nach_abschluss (l.175) ; sinon setIst 'state:ist' (l.183) + logEreignis ist_gemeldet (l.185) + cloche dispo:einsatzleiter ist_abweichung hors tolérance (l.191). Bug : si ersterGesperrterMonat rejette (l.95), l'exception sort du onChange sans toast et lnForm reste ouvert. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "En-tête T36 (corps sorti d'App.jsx), imports (Bestätigung, LN, durchfuehrung, notifications, abschluss, Zeiterfassung importée d'App.jsx), composant MaPlan (onglet « Plan » du profil mitarbeiter ; garde nurLesen → gesperrt/sperrHinweis avec MA_ANSICHT_SPERRWORT). upLn (l.87-101) : dépôt LN = lnFotosAlsPdf/nurPdfPruefen/prepFile + saveFile (l.96, fichier) puis setLnState sous rueckmeldung 'state:ln' (l.99, une meta par jour du Leistungszeitraum) et lnPlanVerbinden (l.100, cloche ln_eingereicht sous zwilling:uploads_verbunden_1214). saveIst (l.153-197) : mois clos (abschlussRepository.istGeschlossen, course 800 ms) → frage avec motif obligatoire, cloche notificationsRepository.sende an dispo:lohn typ lohn_klaerung (l.171) + logEreignis ist_korrektur_nach_abschluss (l.175) ; sinon setIst 'state:ist' (l.183) + logEreignis ist_gemeldet (l.185) + cloche dispo:einsatzleiter ist_abweichung hors tolérance (l.191). Bug : si ersterGesperrterMonat rejette (l.95), l'exception sort du onChange sans toast et lnForm reste ouvert. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici."
     ],
     [
      201,
@@ -5447,7 +5457,7 @@
     [
      320,
      439,
-     "Bouton push : état notif lu par getPushStatus (import dynamique de push.js, l.330). askNotif (l.342-354) : actif → pushProbeSenden test (l.343) ; sinon frage puis subscribeToPush (l.351, abonnement push serveur) et notification de test (l.352). Rendu : MQ2.plan → composant Plan (maDesign2) qui reçoit tous les setters/gestes (zuWoche = setWi + archivAbrufen, lecture différée du catalogue) ; sinon WeekPicker, MaWocheKalender (naechsteAktion, bouton « Wochenplan bestätigen » → wocheOk), vue Sakra Zeiterfassung (sicht sakra, sans saetzeCent), carte « NÄCHSTE SCHICHT » (tageBis, MaTreffpunkt, PSA à préparer), MaErinnerungen : téléchargement .ics (l.436, downloadText local). Incohérence l.357 : la branche onAktion « akt.art==='geaendert' » est morte (naechsteAktion ne rend plus 'geaendert', le cas update rend 'bestaetigen'), et l'art 'vorbei' n'affiche pas la prochaine Schicht. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Bouton push : état notif lu par getPushStatus (import dynamique de push.js, l.330). askNotif (l.342-354) : actif → pushProbeSenden test (l.343) ; sinon frage puis subscribeToPush (l.351, abonnement push serveur) et notification de test (l.352). Rendu : MQ2.plan → composant Plan (maDesign2) qui reçoit tous les setters/gestes (zuWoche = setWi + archivAbrufen, lecture différée du catalogue) ; sinon WeekPicker, MaWocheKalender (naechsteAktion, bouton « Wochenplan bestätigen » → wocheOk), vue Sakra Zeiterfassung (sicht sakra, sans saetzeCent), carte « NÄCHSTE SCHICHT » (tageBis, MaTreffpunkt, PSA à préparer), MaErinnerungen : téléchargement .ics (l.436, downloadText local). Incohérence l.357 : la branche onAktion « akt.art==='geaendert' » est morte (naechsteAktion ne rend plus 'geaendert', le cas update rend 'bestaetigen'), et l'art 'vorbei' n'affiche pas la prochaine Schicht. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici."
     ],
     [
      440,
@@ -5557,12 +5567,12 @@
    ]
   },
   "src/modules/ma/meineUnterschriften.js": {
-   "lignes": 95,
+   "lignes": 98,
    "tranches": [
     [
      1,
-     95,
-     "Logique pure de « Meine Unterschriften » : istMeineUnterschrift (maId d'abord, jamais une signature sur l'appareil du Sakra, sinon nom), meineUnterschriften (une ligne par version de document signée avec date de dernière signature, drapeau neuere via aktuelleVersion, plus une ligne par confirmation PSA de psaq rapprochée des Einsätze), tri du plus récent, PSA_STRENG_SCHALTER 'ma.psa_unterschrift_streng'. Aucune écriture. Faille connue l.76 : interrupteur éteint, une entrée PSA sans nom ni maId s'affiche chez tout le monde."
+     98,
+     "Logique pure de « Meine Unterschriften » : istMeineUnterschrift (maId d'abord, jamais une signature sur l'appareil du Sakra, sinon nom), meineUnterschriften (une ligne par version de document signée avec date de dernière signature, drapeau neuere via aktuelleVersion, plus une ligne par confirmation PSA de psaq rapprochée des Einsätze), tri du plus récent, PSA_STRENG_SCHALTER 'ma.psa_unterschrift_streng'. Aucune écriture. Faille connue l.76 : interrupteur éteint, une entrée PSA sans nom ni maId s'affiche chez tout le monde. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -5632,22 +5642,22 @@
     [
      1,
      120,
-     "Feuille des trois issues d'une Übergabe (voll/teil/ab : « Ja, alles erhalten », « Teilannahme bestätigen », « Ja, komplett ablehnen ») avec Zustand, Mängel (Pflicht si defekt/beschädigt), Grund, Foto. ÉCRITURES : saveFile(matan-<uid>) l.57 puis onBestaetigen = mat.uebergabeBestaetigen(id, maName, {zustand, notiz, maengel, fotoId, annahme, mengeErhalten}) l.58 (citées dans D1, geste maB3.materialUebergabeAnnehmen). Profil mitarbeiter ; la garde nurLesen est chez l'hôte (MaterialMa masque les boutons). Remarque : la photo est déposée avant la confirmation (id gardé d'un essai à l'autre, pas d'orphelin multiple mais un orphelin possible si l'utilisateur abandonne après un échec). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Feuille des trois issues d'une Übergabe (voll/teil/ab : « Ja, alles erhalten », « Teilannahme bestätigen », « Ja, komplett ablehnen ») avec Zustand, Mängel (Pflicht si defekt/beschädigt), Grund, Foto. ÉCRITURES : saveFile(matan-<uid>) l.57 puis onBestaetigen = mat.uebergabeBestaetigen(id, maName, {zustand, notiz, maengel, fotoId, annahme, mengeErhalten}) l.58 (citées dans D1, geste maB3.materialUebergabeAnnehmen). Profil mitarbeiter ; la garde nurLesen est chez l'hôte (MaterialMa masque les boutons). Remarque : la photo est déposée avant la confirmation (id gardé d'un essai à l'autre, pas d'orphelin multiple mais un orphelin possible si l'utilisateur abandonne après un échec). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
   "src/modules/maB3/MaterialMa.jsx": {
-   "lignes": 423,
+   "lignes": 425,
    "tranches": [
     [
      1,
      210,
-     "Écran Material du MA (palette) : imports, dérivations reprises de MaterialMaBereich (meinMaterialOhneUnterwegs, rueckgaben + file garée ausstandEintrag('state:material') en LECTURE, nichtGesendet, pruefung, uebergaben, verlauf 7 jours), héros « Mein Material » avec « QR-Code scannen » (masqué si nurLesen) et 4 tuiles (sauts/feuilles bs, pr), carte « Übergabe am Einsatzort bestätigen » avec bouton Foto (feuille foto ou ancien écran si pas de fotoId) et « Antworten in Team » (onTeam('mat')). Aucune écriture directe ici ; updateWeek est seulement transmis à MaterialMaBereich (l.84). Remarque : sans fotoId, le bouton Foto ouvre l'ancien écran (setAlt) sans marquer fotoGesehen — sans conséquence car le verrou n'existe que si fotoId. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Écran Material du MA (palette) : imports, dérivations reprises de MaterialMaBereich (meinMaterialOhneUnterwegs, rueckgaben + file garée ausstandEintrag('state:material') en LECTURE, nichtGesendet, pruefung, uebergaben, verlauf 7 jours), héros « Mein Material » avec « QR-Code scannen » (masqué si nurLesen) et 4 tuiles (sauts/feuilles bs, pr), carte « Übergabe am Einsatzort bestätigen » avec bouton Foto (feuille foto ou ancien écran si pas de fotoId) et « Antworten in Team » (onTeam('mat')). Aucune écriture directe ici ; updateWeek est seulement transmis à MaterialMaBereich (l.84). Remarque : sans fotoId, le bouton Foto ouvre l'ancien écran (setAlt) sans marquer fotoGesehen — sans conséquence car le verrou n'existe que si fotoId. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici."
     ],
     [
      211,
-     423,
-     "Suite : boutons « ✓ Alles annehmen / ◐ Nur teilweise … / ✗ Ablehnen » (masqués si nurLesen, désactivés tant que la photo n'est pas vue), carte « Noch bei mir » (QR SVG, puces de délai kartenPuces, clic → ancien écran avec artOeffnenId), « Mein Verlauf » (étiquette NICHT_GESENDET_WORT pour une Rückgabe jamais envoyée), en-tête optionnel (cloche onGlocke, profil). Montage des feuilles Bs/Pr/Foto/Übergabe ; l.415 passe mat.uebergabeBestaetigen à MaterialBlattUebergabe (citée D1), scanner MaterialScan (l.420) → ancien écran. Pas d'écriture propre ; profil mitarbeiter, garde nurLesen seule (pas de darfSchreiben). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     425,
+     "Suite : boutons « ✓ Alles annehmen / ◐ Nur teilweise … / ✗ Ablehnen » (masqués si nurLesen, désactivés tant que la photo n'est pas vue), carte « Noch bei mir » (QR SVG, puces de délai kartenPuces, clic → ancien écran avec artOeffnenId), « Mein Verlauf » (étiquette NICHT_GESENDET_WORT pour une Rückgabe jamais envoyée), en-tête optionnel (cloche onGlocke, profil). Montage des feuilles Bs/Pr/Foto/Übergabe ; l.415 passe mat.uebergabeBestaetigen à MaterialBlattUebergabe (citée D1), scanner MaterialScan (l.420) → ancien écran. Pas d'écriture propre ; profil mitarbeiter, garde nurLesen seule (pas de darfSchreiben). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -5687,7 +5697,7 @@
     [
      1,
      193,
-     "Feuille « Tankbeleg senden / Beleg nachreichen » : préparation des fichiers (dateienVorbereiten, prepFile), OCR erkenneDateien (simple Vorschlag), choix des Baustellen servies, km-Stand (ZahlFeld), Betrag, confirmation « Ja, 0 € senden » au premier Beleg à 0 €, verrou einmalig contre double appui. ÉCRITURES : saveFile(ids) l.114, onErgaenzen = kf.belegErgaenzen l.117 (clientRequestId ks-ergaenzen), onEinreichen = kf.belegEinreichen l.118 (clientRequestId beleg-<id>) — citées D1 (maB3.tankBelegSenden / tankBelegNachreichen). Profil mitarbeiter (feuille non ouverte en nurLesen, TankMa.beleg). Risque : l.115 lit a.transaktion.id sans garde (belegModus garantit transaktion, sinon le bouton est absent). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Feuille « Tankbeleg senden / Beleg nachreichen » : préparation des fichiers (dateienVorbereiten, prepFile), OCR erkenneDateien (simple Vorschlag), choix des Baustellen servies, km-Stand (ZahlFeld), Betrag, confirmation « Ja, 0 € senden » au premier Beleg à 0 €, verrou einmalig contre double appui. ÉCRITURES : saveFile(ids) l.114, onErgaenzen = kf.belegErgaenzen l.117 (clientRequestId ks-ergaenzen), onEinreichen = kf.belegEinreichen l.118 (clientRequestId beleg-<id>) — citées D1 (maB3.tankBelegSenden / tankBelegNachreichen). Profil mitarbeiter (feuille non ouverte en nurLesen, TankMa.beleg). Risque : l.115 lit a.transaktion.id sans garde (belegModus garantit transaktion, sinon le bouton est absent). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -5742,7 +5752,7 @@
     [
      201,
      387,
-     "Suite : MeineKraftstoffWochen, liste « Meine Anfragen » (statut, km, Vorschlag, Freigegeben, Absage, Beleg/Teile, stellvertretend, abgelehnt), carte Konto (TANK_GUTHABEN_SATZ seulement sous P : sans P un solde positif dit « Kein offener Betrag. »), en-tête optionnel, montage des feuilles : Konto, Detail + TankBelegAkte (l.362 kf.belegTeilHinzufuegen), TankMaAktionen (l.365), « Anfrage korrigieren » → TankBlattNeu korrektur, Fil (l.367 kf.chatSenden), Beleg (l.370 kf.belegEinreichen/belegErgaenzen), Notfall (l.375 TankBlattNotfall, t04), Neu (l.380). Écritures toutes déléguées ; profil mitarbeiter, garde nurLesen locale. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Suite : MeineKraftstoffWochen, liste « Meine Anfragen » (statut, km, Vorschlag, Freigegeben, Absage, Beleg/Teile, stellvertretend, abgelehnt), carte Konto (TANK_GUTHABEN_SATZ seulement sous P : sans P un solde positif dit « Kein offener Betrag. »), en-tête optionnel, montage des feuilles : Konto, Detail + TankBelegAkte (l.362 kf.belegTeilHinzufuegen), TankMaAktionen (l.365), « Anfrage korrigieren » → TankBlattNeu korrektur, Fil (l.367 kf.chatSenden), Beleg (l.370 kf.belegEinreichen/belegErgaenzen), Notfall (l.375 TankBlattNotfall, t04), Neu (l.380). Écritures toutes déléguées ; profil mitarbeiter, garde nurLesen locale. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -5752,7 +5762,7 @@
     [
      1,
      174,
-     "T04 (kraftstoff:ma_nachtraeglich) : TankBlattNotfall « Notfall-Tankung » (Beleg + Betrag + Liter + Grund + Motiv Pflicht, Getankt am) — ÉCRITURES saveFile l.52 et einreichen = notfallEinreichen l.53 (clientRequestId ks-notfall:<id>) ; TankMaAktionen : « Korrigieren » → repo.anfrageKorrigieren l.115, « Zurückziehen » → anfrageZurueckziehen l.122, « Beleg verloren » → belegVerlustMelden l.128 (avec avertissement BelegVerlustWarnung sous kraftstoff:beleg_verlust_warnung_1121, case à cocher obligatoire). Profil mitarbeiter (t04 = !nurLesen). D1 cite pour le Notfall les l.169/170 (aujourd'hui l'UI de l'avertissement) et pour les trois autres une l.217 inexistante : les l.52/53 réelles ne sont citées nulle part. Remarque : korrigieren avec texte vide ferme sans rien dire. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "T04 (kraftstoff:ma_nachtraeglich) : TankBlattNotfall « Notfall-Tankung » (Beleg + Betrag + Liter + Grund + Motiv Pflicht, Getankt am) — ÉCRITURES saveFile l.52 et einreichen = notfallEinreichen l.53 (clientRequestId ks-notfall:<id>) ; TankMaAktionen : « Korrigieren » → repo.anfrageKorrigieren l.115, « Zurückziehen » → anfrageZurueckziehen l.122, « Beleg verloren » → belegVerlustMelden l.128 (avec avertissement BelegVerlustWarnung sous kraftstoff:beleg_verlust_warnung_1121, case à cocher obligatoire). Profil mitarbeiter (t04 = !nurLesen). D1 cite pour le Notfall les l.169/170 (aujourd'hui l'UI de l'avertissement) et pour les trois autres une l.217 inexistante : les l.52/53 réelles ne sont citées nulle part. Remarque : korrigieren avec texte vide ferme sans rien dire. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -5857,12 +5867,12 @@
    ]
   },
   "src/modules/maB3/tankBeleg.js": {
-   "lignes": 27,
+   "lignes": 35,
    "tranches": [
     [
      1,
-     27,
-     "Règles de la feuille Beleg : belegModus (einreichen / nachreichen / null selon transaction, belegEinreichbar, Teile + clé mehrere_belege, Teilannahme), belegOptionen (Schichten servies), belegZahlGrund (saisie numérique refusée). Pur, aucune écriture."
+     35,
+     "Règles de la feuille Beleg : belegModus (einreichen / nachreichen / null selon transaction, belegEinreichbar, Teile + clé mehrere_belege, Teilannahme), belegOptionen (Schichten servies), belegZahlGrund (saisie numérique refusée). Pur, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -6002,7 +6012,7 @@
     [
      1,
      151,
-     "Plan MA (maquette) : imports, MQ2_MANQUE_PLAN, icônes, avFarbe/kuerzel, kartenStatus (entzogen, storniert, abwesend, vorbei, bestätigt, neu zu bestätigen, abgelehnt, unsicher, offen), spanne, zeit. Début de Plan({k}) : états offen/notfall, deep-link de la cloche (schichtZiel → ouvre la Schicht, cible ist/psa) via setState pendant le rendu. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Plan MA (maquette) : imports, MQ2_MANQUE_PLAN, icônes, avFarbe/kuerzel, kartenStatus (entzogen, storniert, abwesend, vorbei, bestätigt, neu zu bestätigen, abgelehnt, unsicher, offen), spanne, zeit. Début de Plan({k}) : états offen/notfall, deep-link de la cloche (schichtZiel → ouvre la Schicht, cible ist/psa) via setState pendant le rendu. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici."
     ],
     [
      152,
@@ -6022,12 +6032,12 @@
     [
      616,
      745,
-     "SchichtBlatt suite : Adresse/Auftraggeber, Sakra (tel:+ brut sans normTel l.606, Chat via k.onChat), Team, Material du jour, Arbeit & Sicherung, Kontakte, Hinweise, slots Unterkunft/Richtigstellung ; section Heute : présence Unterwegs/Vor Ort/Feierabend → praesenz l.675 (citée), Sakra « Team melden » anwesend/abwesend → sakraMelden l.690 (citée) ; Nach der Schicht : saisie Ist → saveIst l.712 (citée, fermeture selon zeiten:ist_offen_bis_antwort), LN « entfernen » → lnEntfernen l.721 (cité) et « hochladen ». Le bouton « entfernen » reste offert même quand lnZu (Monat abgeschlossen) — seule une ligne de Verlauf le signale ensuite. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "SchichtBlatt suite : Adresse/Auftraggeber, Sakra (tel:+ brut sans normTel l.606, Chat via k.onChat), Team, Material du jour, Arbeit & Sicherung, Kontakte, Hinweise, slots Unterkunft/Richtigstellung ; section Heute : présence Unterwegs/Vor Ort/Feierabend → praesenz l.675 (citée), Sakra « Team melden » anwesend/abwesend → sakraMelden l.690 (citée) ; Nach der Schicht : saisie Ist → saveIst l.712 (citée, fermeture selon zeiten:ist_offen_bis_antwort), LN « entfernen » → lnEntfernen l.721 (cité) et « hochladen ». Le bouton « entfernen » reste offert même quand lnZu (Monat abgeschlossen) — seule une ligne de Verlauf le signale ensuite. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici."
     ],
     [
      746,
      867,
-     "Fin SchichtBlatt : LN « macht der Sakra », PSA & Sicherheit → setPsaq l.743 (state:psaq, cité), sakraTeil, liens « Problem … melden » (setProb, formulaire) / « Kann nicht » → kannNicht l.750 (cité) / Notfall ; pied Ablehnen/Unsicher/(Neu) bestätigen l.756-758 (cités). NotfallBlatt : 112, Geschäftsführung (tel normTel), « Meinen Standort senden » l.778 (cité). ProblemBlatt « Jetzt melden » → sendProblem l.802 (cité). LnBlatt : input fichier → upLn l.816 et « Datei wählen & hochladen » l.837 (cités), bornes de semaine et erreur bis<von. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Fin SchichtBlatt : LN « macht der Sakra », PSA & Sicherheit → setPsaq l.743 (state:psaq, cité), sakraTeil, liens « Problem … melden » (setProb, formulaire) / « Kann nicht » → kannNicht l.750 (cité) / Notfall ; pied Ablehnen/Unsicher/(Neu) bestätigen l.756-758 (cités). NotfallBlatt : 112, Geschäftsführung (tel normTel), « Meinen Standort senden » l.778 (cité). ProblemBlatt « Jetzt melden » → sendProblem l.802 (cité). LnBlatt : input fichier → upLn l.816 et « Datei wählen & hochladen » l.837 (cités), bornes de semaine et erreur bis<von. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -6062,12 +6072,12 @@
    ]
   },
   "src/modules/maDesign2/plan/planGesten.js": {
-   "lignes": 183,
+   "lignes": 197,
    "tranches": [
     [
      1,
-     183,
-     "Gestes du Plan : kannNicht (setMsgs l.45, maMeldungSenden 'absage' l.51, rouvre la boîte si refus), standortSenden (verrou 60 s, setMsgs l.70, maMeldungSenden 'notfall' l.72), ablehnen (antworte 'abgelehnt' l.86), praesenz/praesenzSenden (mutiereAnwesen state:anwesen l.92, RPC statusMelden ma_checkin_status l.97, et second appel schreibe() l.99 sous ma:status_ehrlich après réponse serveur), anwesenVon, sakraMelden (mutiereAnwesen l.106 + durchfuehrungRepository.sakraMeldung l.109), lnEntfernen (dateiEntfernen l.130, annonce entfernenAnkuendigen l.131 en mémoire, setLnState l.132, logEreignis l.133 après Abschluss, dateiEntfernen différé l.135), fgKommen l.141, fgAbsagen l.149, fgProblem l.156, kopieren (presse-papiers), problemGrund. Profil mitarbeiter (gardes nurLesen côté Plan). Risques : l.93 new Date(week.monday) contourne revDate/DATUM_STRENG utilisé partout ailleurs ; lnEntfernen supprime même un mois clôturé (seulement journalisé). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     197,
+     "Gestes du Plan : kannNicht (setMsgs l.45, maMeldungSenden 'absage' l.51, rouvre la boîte si refus), standortSenden (verrou 60 s, setMsgs l.70, maMeldungSenden 'notfall' l.72), ablehnen (antworte 'abgelehnt' l.86), praesenz/praesenzSenden (mutiereAnwesen state:anwesen l.92, RPC statusMelden ma_checkin_status l.97, et second appel schreibe() l.99 sous ma:status_ehrlich après réponse serveur), anwesenVon, sakraMelden (mutiereAnwesen l.106 + durchfuehrungRepository.sakraMeldung l.109), lnEntfernen (dateiEntfernen l.130, annonce entfernenAnkuendigen l.131 en mémoire, setLnState l.132, logEreignis l.133 après Abschluss, dateiEntfernen différé l.135), fgKommen l.141, fgAbsagen l.149, fgProblem l.156, kopieren (presse-papiers), problemGrund. Profil mitarbeiter (gardes nurLesen côté Plan). Risques : l.93 new Date(week.monday) contourne revDate/DATUM_STRENG utilisé partout ailleurs ; lnEntfernen supprime même un mois clôturé (seulement journalisé). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -6262,12 +6272,12 @@
    ]
   },
   "src/modules/maHeute/components/DeinStand.jsx": {
-   "lignes": 241,
+   "lignes": 242,
    "tranches": [
     [
      1,
-     241,
-     "Carte « Dein Stand » (clé ma:zwilling_einfach_1213, profil mitarbeiter) : maEinfachAn, BUERO_WOERTER, ohneBetrag (retire les montants), DeinStandKarte (Nächste Schicht / Jetzt dran / Alles erledigt, null en nurLesen), useMaKetteDaten (lectures useFuhrpark, unterkunftRepository.liste, plan, mappe, Lage → schicht, fahrt, fahrzeug, Führerschein, Unterkunft, Material, Dokumente), DeinStandKetteKarte (naechsterSchritt, bouton ZpAktion « Öffnen » = porte), MeinZwillingSichtbar (clé ma:mein_zwilling_sichtbar_1214, bouton « Alles ansehen » → meinZwillingOeffnen, navigation), DeinStandKette. Lecture seule, aucune écriture. · Nachgelesen 21.12 (Diff seit e404b39bb1): I156 / I157c (1b043a9add, 90378ec428 ; ma:sicht_nur_ich_1219, AUS : rien) : useMaKetteDaten passe par maHeute/nurIch1219.js — la prochaine Schicht par eigeneEinsaetze(nextShifts(…), meId), la Fahrgemeinschaft par eigeneFahrgemeinschaften(fgListe, meId, name) avant fgDerSchicht, le véhicule par eigenesFahrzeug(meinFahrzeug(…), meId) (protocole sans id ou à l'id d'un autre : pas le mien), l'Unterkunft par eigeneUnterkuenfte(ukQ.data, meId) avant maUnterkunftAm. Lecture seule, profil mitarbeiter. · Nachgelesen 23.12 (Diff seit 4709fdffb8d): DeinStandKette lit la liste commune (useBeiDirStand, seulement pour la même personne) et y dépose ses maillons (teilSetzen, mémoire de la page) ; MeinWeg chargé clé planspiel:ville_terrain_1222 AN ; « Nicht gelesen » montré si une source manque ; clés AUS : la carte d'hier. Aucune écriture serveur. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     242,
+     "Carte « Dein Stand » (clé ma:zwilling_einfach_1213, profil mitarbeiter) : maEinfachAn, BUERO_WOERTER, ohneBetrag (retire les montants), DeinStandKarte (Nächste Schicht / Jetzt dran / Alles erledigt, null en nurLesen), useMaKetteDaten (lectures useFuhrpark, unterkunftRepository.liste, plan, mappe, Lage → schicht, fahrt, fahrzeug, Führerschein, Unterkunft, Material, Dokumente), DeinStandKetteKarte (naechsterSchritt, bouton ZpAktion « Öffnen » = porte), MeinZwillingSichtbar (clé ma:mein_zwilling_sichtbar_1214, bouton « Alles ansehen » → meinZwillingOeffnen, navigation), DeinStandKette. Lecture seule, aucune écriture. · Nachgelesen 21.12 (Diff seit e404b39bb1): I156 / I157c (1b043a9add, 90378ec428 ; ma:sicht_nur_ich_1219, AUS : rien) : useMaKetteDaten passe par maHeute/nurIch1219.js — la prochaine Schicht par eigeneEinsaetze(nextShifts(…), meId), la Fahrgemeinschaft par eigeneFahrgemeinschaften(fgListe, meId, name) avant fgDerSchicht, le véhicule par eigenesFahrzeug(meinFahrzeug(…), meId) (protocole sans id ou à l'id d'un autre : pas le mien), l'Unterkunft par eigeneUnterkuenfte(ukQ.data, meId) avant maUnterkunftAm. Lecture seule, profil mitarbeiter. · Nachgelesen 23.12 (Diff seit 4709fdffb8d): DeinStandKette lit la liste commune (useBeiDirStand, seulement pour la même personne) et y dépose ses maillons (teilSetzen, mémoire de la page) ; MeinWeg chargé clé planspiel:ville_terrain_1222 AN ; « Nicht gelesen » montré si une source manque ; clés AUS : la carte d'hier. Aucune écriture serveur. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -6502,12 +6512,12 @@
    ]
   },
   "src/modules/maHeute/tagesStand.js": {
-   "lignes": 53,
+   "lignes": 63,
    "tranches": [
     [
      1,
-     53,
-     "Neuf, lu en entier le 23.12 : réunit Check-in et présence en un seul état du jour ; le Check-in l'emporte sur rien ou sur un « unterwegs » plus ancien ; retrouve une Absage encore ouverte ; ne garde en mémoire que la dernière présence du même compte ; aucune écriture."
+     63,
+     "Neuf, lu en entier le 23.12 : réunit Check-in et présence en un seul état du jour ; le Check-in l'emporte sur rien ou sur un « unterwegs » plus ancien ; retrouve une Absage encore ouverte ; ne garde en mémoire que la dernière présence du même compte ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -6518,6 +6528,26 @@
      1,
      41,
      "Store mémoire du reste de Team (team:pastille_vollstaendig_1121) : teamPastilleAn, teamRestSumme (alle non lus non miens, Gruppen max(ungelesen, offen), Sakra bilanz, Brett), teamRestSetzen/teamRestStand/abonnieren/useTeamRest via useSyncExternalStore. Variable module, aucune écriture persistante (l.39 citée dans D1)."
+    ]
+   ]
+  },
+  "src/modules/maHeute/useAnwesen.js": {
+   "lignes": 22,
+   "tranches": [
+    [
+     1,
+     22,
+     "Neuf, lu en entier le 23.12 : relit une fois state:anwesen à l'ouverture de Team et du Check-in ; lecture tombée : la copie du même compte reste ; aucune écriture au magasin."
+    ]
+   ]
+  },
+  "src/modules/maHeute/vorOrtAb.js": {
+   "lignes": 15,
+   "tranches": [
+    [
+     1,
+     15,
+     "Neuf, lu en entier le 23.12 : « Vor Ort » offert à partir de 3 heures avant le début ; plus tôt, la phrase dit l'heure ; heure illisible : jamais « trop tôt » ; pur."
     ]
    ]
   },
@@ -6607,7 +6637,7 @@
     [
      1,
      145,
-     "Fil MA ↔ Disposition de Team (profil mitarbeiter) : brouillon useTeamEntwurf (dispo:maId), quittance automatique des messages Dispo via quittungAuto + setMsgs(alsGelesen) l.42 (kv state:msgs, seulement si quittiert), cloches « Neue Mitteilung » soldées par glockenLesen l.48, envoi bouton « Senden » → dispoNachricht + dispoSenden l.60 (setMsgs state:msgs, toast GESENDET_AN_STELLE / GESPEICHERT_OFFLINE) ou redirection vers le fil d'Abteilung (onAbteilung, rien écrit), « Bearbeiten »/OK → aendernGeste(bearbeiten) l.70, « Löschen » (frage) → aendernGeste(loeschen) l.78 + absageGlockeZurueck l.81 sous glocke:absage_zurueckziehen_1124 ; « Antworten » (citation, thème). Garde nurLesen (MA_ANSICHT_SPERRWORT) et darfAendern 30 min. Toutes les écritures citées dans D1. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Fil MA ↔ Disposition de Team (profil mitarbeiter) : brouillon useTeamEntwurf (dispo:maId), quittance automatique des messages Dispo via quittungAuto + setMsgs(alsGelesen) l.42 (kv state:msgs, seulement si quittiert), cloches « Neue Mitteilung » soldées par glockenLesen l.48, envoi bouton « Senden » → dispoNachricht + dispoSenden l.60 (setMsgs state:msgs, toast GESENDET_AN_STELLE / GESPEICHERT_OFFLINE) ou redirection vers le fil d'Abteilung (onAbteilung, rien écrit), « Bearbeiten »/OK → aendernGeste(bearbeiten) l.70, « Löschen » (frage) → aendernGeste(loeschen) l.78 + absageGlockeZurueck l.81 sous glocke:absage_zurueckziehen_1124 ; « Antworten » (citation, thème). Garde nurLesen (MA_ANSICHT_SPERRWORT) et darfAendern 30 min. Toutes les écritures citées dans D1. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -6667,7 +6697,7 @@
     [
      1,
      195,
-     "Liste « Chats » de Team MA sur la palette : FuerDichRechts et Willkommen (volet droit bureau, bouton « Chat Disposition »), istHeute (fil du chantier du jour en exergue), Zeile (ligne de fil, non-lus, coche « Unterweisung bestätigt » / lu par tous), TeamChats : barre AntraegeKnopf + TeamVollbildKnopf, segments Chats/Für dich, vues bell/archive, héros avec bouton « Ich bin da » / « Vor Ort gemeldet » → onCheckin (l.136, écriture de l'hôte citée dans D1, absent en nurLesen), « Chat », pied « offene Punkte », bandeau « Benachrichtigungen aus » avec « Einschalten » → onEinschalten (teamPush) et « Später », recherche locale, annuaire « Abteilungen », bouton flottant « Neue Nachricht » (absent en nurLesen). Aucune écriture directe. Nombreux libellés en dur non passés par tt (« Wähle einen Chat », « Chat Disposition », « Ich bin da », « Einschalten »…). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Liste « Chats » de Team MA sur la palette : FuerDichRechts et Willkommen (volet droit bureau, bouton « Chat Disposition »), istHeute (fil du chantier du jour en exergue), Zeile (ligne de fil, non-lus, coche « Unterweisung bestätigt » / lu par tous), TeamChats : barre AntraegeKnopf + TeamVollbildKnopf, segments Chats/Für dich, vues bell/archive, héros avec bouton « Ich bin da » / « Vor Ort gemeldet » → onCheckin (l.136, écriture de l'hôte citée dans D1, absent en nurLesen), « Chat », pied « offene Punkte », bandeau « Benachrichtigungen aus » avec « Einschalten » → onEinschalten (teamPush) et « Später », recherche locale, annuaire « Abteilungen », bouton flottant « Neue Nachricht » (absent en nurLesen). Aucune écriture directe. Nombreux libellés en dur non passés par tt (« Wähle einen Chat », « Chat Disposition », « Ich bin da », « Einschalten »…). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -6677,7 +6707,7 @@
     [
      1,
      193,
-     "Fil ouvert de Team (Baustelle, Abteilung, direkt ; profil mitarbeiter) : bulle mémoïsée TeamFilNachricht (pièce jointe ChatAnhang, vocal SpracheInhalt, « Gelöscht », réactions ReaktionenUnter) ; TeamFil : nachAbschlussRest (chat:nach_abschluss), useKonversation, useReaktionen, brouillon useTeamEntwurf (konv:id+personne), quittance chatRepository.alsGelesen l.90 (jamais en nurLesen), envoi « Senden » → prepFile+saveFile l.102-104 puis konv.senden l.109 avec sendeSchluessel, hinweis archiviert/nurLesen/fehler ; vocal teamSpracheSenden l.87 ; pastilles « Privat schreiben » → onDirekt ; bouton « Alle Funktionen » → ChatFil de prod ; caméra/pièce jointe. Gardes nurLesen et archiviert. Écritures citées dans D1 (90, 104, 109, teamSprache). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Fil ouvert de Team (Baustelle, Abteilung, direkt ; profil mitarbeiter) : bulle mémoïsée TeamFilNachricht (pièce jointe ChatAnhang, vocal SpracheInhalt, « Gelöscht », réactions ReaktionenUnter) ; TeamFil : nachAbschlussRest (chat:nach_abschluss), useKonversation, useReaktionen, brouillon useTeamEntwurf (konv:id+personne), quittance chatRepository.alsGelesen l.90 (jamais en nurLesen), envoi « Senden » → prepFile+saveFile l.102-104 puis konv.senden l.109 avec sendeSchluessel, hinweis archiviert/nurLesen/fehler ; vocal teamSpracheSenden l.87 ; pastilles « Privat schreiben » → onDirekt ; bouton « Alle Funktionen » → ChatFil de prod ; caméra/pièce jointe. Gardes nurLesen et archiviert. Écritures citées dans D1 (90, 104, 109, teamSprache). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -7122,7 +7152,7 @@
     [
      1,
      99,
-     "useTeamMaChats : agrège les lectures de la liste Team (useMaBaustellen, useSchichtUnread, useQueries chatRepository.nachrichten, useMeineAbteilungsFaeden, team-alle, team-gruppen-meine, alleProfilRepository.lesen, Sakra-Kanal, Schwarzes Brett) en chatsZeilen/chatsZahlen, seed palette en DEV. useTeamMaHeld : carte verte (laufendeSchicht, heldOhneEinsatz, chiffre de Für dich) et ÉCRITURE l.85 checkinAusfuehren « Ich bin da » (check-in, cité D1 maTeamB1.ichBinDa), garde nurLesen l.82. Profil mitarbeiter. Défaut : le verrou du check-in est l'état `busy` (pas une ref), deux touchers avant le rendu peuvent lancer deux check-ins. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "useTeamMaChats : agrège les lectures de la liste Team (useMaBaustellen, useSchichtUnread, useQueries chatRepository.nachrichten, useMeineAbteilungsFaeden, team-alle, team-gruppen-meine, alleProfilRepository.lesen, Sakra-Kanal, Schwarzes Brett) en chatsZeilen/chatsZahlen, seed palette en DEV. useTeamMaHeld : carte verte (laufendeSchicht, heldOhneEinsatz, chiffre de Für dich) et ÉCRITURE l.85 checkinAusfuehren « Ich bin da » (check-in, cité D1 maTeamB1.ichBinDa), garde nurLesen l.82. Profil mitarbeiter. Défaut : le verrou du check-in est l'état `busy` (pas une ref), deux touchers avant le rendu peuvent lancer deux check-ins. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -7162,7 +7192,7 @@
     [
      1,
      164,
-     "Sous-écrans Team : NichtInAnsicht ; GruppeSchirm (useMaGruppe, noms complets teamNamen.lesen, brouillon useTeamEntwurf, ÉCRITURES via hook : l.68 bestaetigen « Gelesen & verstanden », l.80 senden (id d'envoi gardé), l.93 verlassenGeste « Gruppe verlassen » après frage « Ja, verlassen ») ; SakraSchirm (useSakraKanal, ÉCRITURE l.112 alsGelesen à l'ouverture hors nurLesen, l.119 k.senden sous verrou einmalSenden ; mode bureau `buero` = drole LN-Management) ; BrettSchirm (useAnschlaege, l.142 alsGelesen « Gelesen & verstanden », l.149 lesungZuruecknehmen avec motif obligatoire « Ja, Bestätigung zurücknehmen ») ; aiguillage par défaut (groupe et Sakra fermés en Nur-Ansicht). Profils mitarbeiter (Sakra) et lnb via buero. Toutes les écritures sont citées dans D1."
+     "Sous-écrans Team : NichtInAnsicht ; GruppeSchirm (useMaGruppe, noms complets teamNamen.lesen, brouillon useTeamEntwurf, ÉCRITURES via hook : l.68 bestaetigen « Gelesen & verstanden », l.80 senden (id d'envoi gardé), l.93 verlassenGeste « Gruppe verlassen » après frage « Ja, verlassen ») ; SakraSchirm (useSakraKanal, ÉCRITURE l.112 alsGelesen à l'ouverture hors nurLesen, l.119 k.senden sous verrou einmalSenden ; mode bureau `buero` = drole LN-Management) ; BrettSchirm (useAnschlaege, l.142 alsGelesen « Gelesen & verstanden », l.149 lesungZuruecknehmen avec motif obligatoire « Ja, Bestätigung zurücknehmen ») ; aiguillage par défaut (groupe et Sakra fermés en Nur-Ansicht). Profils mitarbeiter (Sakra) et lnb via buero. Toutes les écritures sont citées dans D1. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -7177,12 +7207,12 @@
    ]
   },
   "src/modules/maTeamB2/TeamGruppe.jsx": {
-   "lignes": 115,
+   "lignes": 116,
    "tranches": [
     [
      1,
-     115,
-     "Rendu du groupe MA : en-tête (photo ou icône, bouton Info), fil avec défilement au dernier message, citation (« ↩ Antworten », bande 'Antwort an', zuZitat), cartes Unterweisung avec « Gelesen & verstanden » (l.56), saisie WhatsApp (WaEmoji, Entrée/« Senden » l.82) seulement si a.schreiben, sinon 'Nur lesen · Unterweisung' / '… Gruppenverwaltung' ; feuille Info (membres, « Gruppe verlassen » l.109 aria-disabled mais toujours cliquable, refus géré par l'appelant). Présentation, écritures dans MaTeamUnterSchirm."
+     116,
+     "Rendu du groupe MA : en-tête (photo ou icône, bouton Info), fil avec défilement au dernier message, citation (« ↩ Antworten », bande 'Antwort an', zuZitat), cartes Unterweisung avec « Gelesen & verstanden » (l.56), saisie WhatsApp (WaEmoji, Entrée/« Senden » l.82) seulement si a.schreiben, sinon 'Nur lesen · Unterweisung' / '… Gruppenverwaltung' ; feuille Info (membres, « Gruppe verlassen » l.109 aria-disabled mais toujours cliquable, refus géré par l'appelant). Présentation, écritures dans MaTeamUnterSchirm. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -7287,12 +7317,12 @@
    ]
   },
   "src/modules/maTeamB2/useMaGruppe.js": {
-   "lignes": 106,
+   "lignes": 113,
    "tranches": [
     [
      1,
-     106,
-     "Branchement du groupe MA : bestaetigenGeste (ÉCRITURE l.24 server.bestaetigen → team_gruppe_bestaetigen, puis relecture), verlassenGeste (l.39 server.verlassen → team_gruppe_verlassen, test de présence, 22023 traduit), sendenGeste (l.57 server.senden, avec citation team_gruppe_zitat_senden ; refus Unterweisung), ladeGruppe (team_gruppe_lesen, seed en palette), gruppeGelesen, useMaGruppe (état lié à l'id, citations server.zitate). Toutes refusées en Nur-Ansicht (NUR_LESEN_GRUND / NICHT_IN_ANSICHT) et en monde palette ; écritures citées dans D1. Profil mitarbeiter."
+     113,
+     "Branchement du groupe MA : bestaetigenGeste (ÉCRITURE l.24 server.bestaetigen → team_gruppe_bestaetigen, puis relecture), verlassenGeste (l.39 server.verlassen → team_gruppe_verlassen, test de présence, 22023 traduit), sendenGeste (l.57 server.senden, avec citation team_gruppe_zitat_senden ; refus Unterweisung), ladeGruppe (team_gruppe_lesen, seed en palette), gruppeGelesen, useMaGruppe (état lié à l'id, citations server.zitate). Toutes refusées en Nur-Ansicht (NUR_LESEN_GRUND / NICHT_IN_ANSICHT) et en monde palette ; écritures citées dans D1. Profil mitarbeiter. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
