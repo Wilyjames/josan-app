@@ -326,6 +326,7 @@ export const ECHTZEIT_OHNE_LESER = [
   "ln:mail_signatur_pflicht_1204",
   "ln:mail_verlauf_1204",
   "ln:menage_panel",
+  "ln:monat_je_blatt_1223",
   "ln:offenbach_signal_1208",
   "ln:ordre_css",
   "ln:ordre_entscheid_ln",
