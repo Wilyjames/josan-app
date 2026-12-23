@@ -323,7 +323,7 @@ function NachfassUrlaub({ profil, antraege = null }) {
 const BeiAnderen = ({ n }) => (n ? <p className="qmu-leer" data-anker="qm.bei-anderen"><b>{n}</b> {tt(n === 1 ? "Fall liegt bei einem anderen Profil, nicht bei dir." : "Fälle liegen bei anderen Profilen, nicht bei dir.")}</p> : null);
 
 /** Sous la clé : la question et ses cas d'abord ; les phases et les espaces, qui comptent autrement les mêmes faits, sont dessous, fermés. */
-const falten = (zu, inhalt) => (zu ? <details className="qmu-rest" data-anker="qm.weitere"><summary className="qmu-rest-t">{tt("Nach Phasen und Räumen")}</summary>{inhalt}</details> : inhalt);
+const falten = (zu, risiko, inhalt) => (zu ? <details className="qmu-rest" data-anker="qm.weitere"><summary className="qmu-rest-t">{tt("Nach Risiko, Phasen und Räumen")}</summary>{risiko}{inhalt}</details> : inhalt);
 
 export default function QmUebersicht({ welt = null, profil = "qm", onGehZu = null,
   anfragen = null, antraege = null, parcours = null }) {
@@ -347,9 +347,9 @@ export default function QmUebersicht({ welt = null, profil = "qm", onGehZu = nul
             <span>{tt("nicht gemessen")}</span>
           </div>
           : null}
-      </header>{neu ? <QmTafel welt={welt} profil={profil} /> : null}<QmRisikoPanel welt={welt} profil={profil} oeffnen={typeof onGehZu === "function" ? () => onGehZu("abweichungen") : null} />{/* Z1 F5b (13.12) : Kontrollen nach Risiko (AUS : rien) */}
+      </header>{neu ? <QmTafel welt={welt} profil={profil} /> : null}{neu ? null : <QmRisikoPanel welt={welt} profil={profil} oeffnen={typeof onGehZu === "function" ? () => onGehZu("abweichungen") : null} />}{/* Z1 F5b (13.12) : Kontrollen nach Risiko (AUS : rien) */}
 
-      {falten(neu, !lage
+      {falten(neu, <QmRisikoPanel welt={welt} profil={profil} oeffnen={typeof onGehZu === "function" ? () => onGehZu("abweichungen") : null} />, !lage
         ? <div className="qmu-stumm" data-anker="qm.ungelesen">
           <span className="qmu-stumm-t">{tt("QM-Übersicht")}</span>
           <em className="qmu-stumm-w">{tt("nicht gemessen")}</em>

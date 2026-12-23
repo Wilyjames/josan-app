@@ -22,7 +22,7 @@ export function QmTafelSicht({ leitwerk: q, heute, laedt = false, meldung = "", 
       <ZnTitel>{tt("Läuft alles so, wie es soll?")}</ZnTitel>
       <p className="zn-satz" role="status" data-anker="qm.antwort"><b>{tt(q.n === null && laedt ? "Wird gelesen …" : q.satz)}</b></p>
       {meldung ? <p className="zn-hinweis" role="alert">{tt(meldung)}</p> : null}
-      {q.teile.map((t) => <ZnAbschnitt key={t.teil} data-anker={`qm.teil.${t.teil}`} titel={tt(t.name)} neben={t.zahl ? `${t.zahl}${t.ue ? ` · ${t.ue} ${tt("überfällig")}` : ""}` : null}>
+      {q.teile.map((t) => <ZnAbschnitt key={t.teil} data-anker={`qm.teil.${t.teil}`} titel={tt(t.name)} neben={t.zahl ? `${t.zahl} ${tt(t.zahl === 1 ? "Fall" : "Fälle")}${t.ue ? `, ${t.ue} ${tt("überfällig")}` : ""}` : null}>
         {!t.gelesen ? <p className="zn-hinweis">{tt(laedt ? "Wird gelesen …" : "Nicht gelesen")}</p>
           : t.zahl ? <ZnListe eintraege={t.faelle.map((f) => zeileVon(f, heute))} vorn={t.teil === 1 ? 5 : 3} oeffnen={hin} />
             : <p className="zn-satz">{tt(t.leer)}</p>}

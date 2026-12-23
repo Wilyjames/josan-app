@@ -27,7 +27,7 @@ describe("la même liste que la ville", () => {
   const q = qmLeitwerk(DATEI, { heute: HEUTE, abweichungen: [] }), html = renderToStaticMarkup(h(QmTafelSicht, { leitwerk: q, heute: HEUTE, oeffnen: () => "" }));
   it("la question, la réponse, chaque nombre, et l'ordre de la fonction", () => {
     expect(html).toContain("Läuft alles so, wie es soll?"); expect(html).toContain(q.satz);
-    for (const t of q.teile) { const s = html.split(`qm.teil.${t.teil}`)[1].split("qm.teil.")[0], ids = [...s.matchAll(/data-eintrag="([^"]+)"/g)].map((m) => m[1]); expect(ids).toEqual(t.faelle.slice(0, ids.length).map((x) => x.id)); if (t.zahl) expect(s).toContain(`<small>${t.zahl}`); else expect(s).toContain(t.leer); }
+    for (const t of q.teile) { const s = html.split(`qm.teil.${t.teil}`)[1].split("qm.teil.")[0], ids = [...s.matchAll(/data-eintrag="([^"]+)"/g)].map((m) => m[1]); expect(ids).toEqual(t.faelle.slice(0, ids.length).map((x) => x.id)); if (t.zahl) expect(s).toContain(`<small>${t.zahl} F`); else expect(s).toContain(t.leer); }
     expect(html).toContain("Alle zeigen");
   });
   it("pas lu n'est pas « nichts »", () => {
