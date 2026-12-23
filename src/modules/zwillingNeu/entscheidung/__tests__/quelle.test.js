@@ -39,4 +39,13 @@ describe("la lecture", () => {
     let n = b.bilder.length; b.auf().stop(); expect(b.bilder[n].FAELLE.faelle[0].id).toBe("f1"); expect(b.bilder[n].alt.FAELLE).toBe(true);
     k = "k2"; n = b.bilder.length; b.auf().stop(); expect(b.bilder.length).toBe(n);
   });
+  it("ce qui est gardé se montre avant le calcul, avec son heure ; puis le calcul le remplace et se range", async () => {
+    const lager = (alter, x = {}) => { const l = { abgelegt: [], holen: async () => ({ FAELLE: F(9), DRAN: { x: 1 }, gelesen: Date.now() - alter, ...x }), ablegen: async (y) => { l.abgelegt.push(y); } }; return l; };
+    const auf = (l, geld = true) => { const bilder = [], tor = {}; const q = quelleNeu({ profil: "einsatzleiter", zeige: (b) => bilder.push(b), dauer: { ruheMs: 0, wiederMs: [], zeuge: null, atmen: null }, porten: {
+      teile: async () => [{ name: "alles", braucht: [], liefert: ["FAELLE", "DRAN", "ENTSCHIEDEN"], tabellen: ["schichten"], rechne: async () => ({ FAELLE: F(1), DRAN: { x: 2 }, ENTSCHIEDEN: { wahlen: [] } }) }],
+      konto: () => "k1", geld: () => geld, kontext: async (profil, alt) => kontextNeu({ sb: null, profil, alt }), horcher: async () => null, ablage: async () => l, ruhe: (f) => { tor.auf = f; return () => {}; } } }); return { q, bilder, tor }; };
+    let l = lager(60000), a = auf(l, false); await bis(() => a.bilder.length); expect(a.bilder[0].FAELLE.faelle[0].id).toBe("f9"); expect(a.bilder[0].alt.FAELLE).toBe(true); expect(a.bilder[0].ENTSCHIEDEN).toBeUndefined(); expect(l.abgelegt).toEqual([]);
+    a.tor.auf(); await a.q.fertig; const z = a.bilder[a.bilder.length - 1]; expect(z.FAELLE.faelle[0].id).toBe("f1"); expect(z.alt.FAELLE).toBe(false); expect(l.abgelegt.length).toBe(1); expect(JSON.stringify([a.bilder, l.abgelegt])).not.toMatch(/120/); a.q.stop();
+    sitzungVergessen(); l = lager(25 * 3600000); a = auf(l); await new Promise((r) => setTimeout(r, 20)); expect(a.bilder).toEqual([]); a.q.stop();   // plus vieux qu'un jour : pas montré
+  });
 });

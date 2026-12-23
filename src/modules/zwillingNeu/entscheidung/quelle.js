@@ -2,13 +2,15 @@
 //  ZWILLING NACH PLANSPIEL 1223 · Z3 — LA LECTURE DES ENTSCHEIDUNGEN : les Teile du direct, les mêmes que la ville, et seulement ceux qu'il faut.
 //  Le moteur (dauerlauf.js) et la sonnette (horchen.js) sont ceux du Planspiel : une décision prise là-bas change une clé, la clé sonne ici, et l'inverse.
 //  Chaque partie se montre dès qu'elle est lue. Une partie tombée garde sa dernière valeur avec SON heure ; jamais lue, elle vaut null (« nicht gelesen »).
-//  Lecture seule. Sans le droit aux montants, aucun euro ne sort d'ici (ohneBetraege.js, la règle de la ville).
+//  D'abord ce qui est gardé pour ce compte (la garde de Z0 et Z5, une lecture), avec son heure ; puis le calcul, une fois l'écran dessiné.
+//  Lecture seule, sauf ce rangement. Sans le droit aux montants, aucun euro ne sort d'ici (ohneBetraege.js, la règle de la ville).
 // ============================================================
 import { dauerlaufNeu } from "../../planspielFassung/direkt/dauerlauf.js";
 import { horchen, ALLES } from "../../planspielFassung/host/horchen.js";
 import { kontextNeu } from "../../planspielFassung/direkt/kontext.js";
 import { texteOhne } from "../../planspielFassung/direkt/ohneBetraege.js";
 import { ichVon } from "../../planspielFassung/direkt/ich.js";
+import { ALT_MS, nachDemBild } from "../kern/faelle.js";
 
 /** Ce que l'écran montre. */
 export const ZIELE = Object.freeze(["FAELLE", "ENTSCHIEDEN", "DRAN"]);
@@ -33,7 +35,8 @@ export const sitzungVergessen = () => { SITZUNG = null; };
 const kontoJetzt = () => { try { return window.storage.kontoId() || null; } catch { return null; } };
 const PORTEN = {
   teile: teileLaden, konto: kontoJetzt, geld: (profil) => ichVon(profil).geld,
-  kontext: async (profil, alt) => { const { supabase } = await import("../../../supabase.js"); return kontextNeu({ sb: supabase, profil, alt }); },
+  kontext: async (profil, alt) => { const { supabase } = await import("../../../supabase.js"); return Object.assign(kontextNeu({ sb: supabase, profil, alt }), { erst: true }); },   // erst : les maisons dont les cas ont besoin, comme kern/anschluss.js
+  ablage: async (profil) => (await import("../kern/anschluss.js")).berechnetPorten(profil).ablage, ruhe: nachDemBild, jetzt: () => Date.now(),
   horcher: async (o) => { const { zwillingEchtzeit } = await import("../../zwillingZustand/echtzeit.js"); return horchen({ ...o, speicher: window.storage, zwilling: (f) => zwillingEchtzeit(f, { an: () => true }) }); },
 };
 
@@ -43,10 +46,11 @@ const PORTEN = {
  * @returns { neu(), stop() }
  */
 export function quelleNeu({ profil, zeige, porten = PORTEN, dauer = {} }) {
-  const p = { ...PORTEN, ...porten }, konto = p.konto(), wer = konto ? `${konto}|${profil}` : null;
+  const p = { ...PORTEN, ...(porten === PORTEN ? {} : { ablage: null, ruhe: (f) => { f(); }, ...porten }) }, konto = p.konto(), wer = konto ? `${konto}|${profil}` : null;
   let lebt = true, D = null, H = null, geld = false; try { geld = p.geld(profil) === true; } catch { geld = false; }
   if (!wer || !SITZUNG || SITZUNG.wer !== wer) SITZUNG = null;
   let B = SITZUNG ? { ...SITZUNG.bild, alt: Object.fromEntries(ZIELE.filter((n) => SITZUNG.bild[n]).map((n) => [n, true])) } : { FAELLE: undefined, ENTSCHIEDEN: undefined, DRAN: undefined, gelesen: {}, alt: {} };
+  let lager = null, abRuhe = null;
   const fremd = () => p.konto() !== konto;   // le compte a changé dans un autre onglet : rien de lu avant ne se montre ni ne se garde
   const setz = (x) => { if (!lebt || fremd()) return; B = { ...B, ...x }; if (wer) SITZUNG = { wer, bild: B }; zeige(B); };
   const stueck = ({ liefert, werte, gelesen }) => { for (const n of liefert) if (ZIELE.includes(n)) setz({ [n]: geld ? werte[n] : texteOhne(werte[n]), gelesen: { ...B.gelesen, [n]: gelesen }, alt: { ...B.alt, [n]: false } }); };
@@ -57,14 +61,26 @@ export function quelleNeu({ profil, zeige, porten = PORTEN, dauer = {} }) {
       else if (s.gelesen != null) { x.gelesen[n] = s.gelesen; x.alt[n] = false; }
     }
     setz(x);
+    const w = s.K && s.K.werte;   // rangé seulement si tout est lu, et sans euro pour qui n'a pas le droit
+    if (lager && lebt && !fremd() && w && w.get("FAELLE") && w.get("DRAN") && !(s.nichtGelesen || []).length) { const o = (n) => (geld ? w.get(n) : texteOhne(w.get(n))); Promise.resolve(lager.ablegen({ FAELLE: o("FAELLE"), DRAN: o("DRAN"), gelesen: s.gelesen })).catch(() => {}); }
   };
   if (SITZUNG) zeige(B);
-  const los = (async () => {
-    const teile = await p.teile(); if (!lebt) return;
-    D = dauerlaufNeu({ ...dauer, teile, kontext: (alt) => p.kontext(profil, alt), stueck, fertig });
+  /** Ce qui est gardé : seulement tant que rien de plus neuf n'est là, et jamais plus vieux qu'un jour. */
+  const gehalten = async () => {
+    if (!wer || !p.ablage) return;
+    try {
+      lager = await p.ablage(profil); if (B.FAELLE) return;
+      const x = await lager.holen(); if (!x || !x.FAELLE || !x.DRAN || !Number.isFinite(x.gelesen) || p.jetzt() - x.gelesen >= ALT_MS || B.FAELLE !== undefined) return;
+      const o = (v) => (geld ? v : texteOhne(v)); setz({ FAELLE: o(x.FAELLE), DRAN: o(x.DRAN), gelesen: { ...B.gelesen, FAELLE: x.gelesen, DRAN: x.gelesen }, alt: { ...B.alt, FAELLE: true, DRAN: true } });
+    } catch { /* rien de gardé : l'écran attend le calcul */ }
+  };
+  gehalten();
+  const los = new Promise((ok) => { abRuhe = p.ruhe(ok); }).then(async () => {
+    if (!lebt) return; const teile = await p.teile(); if (!lebt) return;
+    D = dauerlaufNeu({ gleichzeitig: 2, ruheMs: 2000, ruheMaxMs: 10000, ...dauer, teile, kontext: (alt) => p.kontext(profil, alt), stueck, fertig });
     const h = await p.horcher({ tabellen: [...new Set(teile.flatMap((t) => t.tabellen))], wecken: (s) => (s.has(ALLES) ? D.start() : D.geaendert([...s])) });
     if (!lebt) { if (h) h.stop(); return; }
     H = h; await D.start();
-  })().catch((e) => { console.warn("[entscheidungen]", e); fertig({ gescheitert: true }); });
-  return { fertig: los, neu: () => (D ? D.start() : los), stop() { lebt = false; if (H) H.stop(); if (D) D.halt(); } };
+  }).catch((e) => { console.warn("[entscheidungen]", e); fertig({ gescheitert: true }); });
+  return { fertig: los, neu: () => (D ? D.start() : los), stop() { lebt = false; if (typeof abRuhe === "function") abRuhe(); if (H) H.stop(); if (D) D.halt(); } };
 }
