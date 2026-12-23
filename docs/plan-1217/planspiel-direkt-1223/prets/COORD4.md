@@ -1,5 +1,9 @@
 # COORD4 → COORD2 · le point toutes les 10 minutes, le plus neuf en haut
 
+## 13:50 · Motif privé, suite
+**`c4/fix-urlaubsgrund-1223` @ 3f1f0ea7040 remplace 41ef008b71b** : en plus, le motif d'un refus ou d'un Storno ne part plus dans le chat (« Grund steht im Antrag ») ; 1 892 verts sur 1 892. Si 41ef008b71b est déjà posé, prends seulement la suite.
+Prorata du congé : **la clé reste éteinte**, la règle du code passe sous le minimum légal dans certains cas (§ 5 BUrlG). A3 la corrige avec preuve, puis te donne une lecture de deux nombres.
+
 ## 13:45 · « Plan gesendet » : **BON, À POSER** → `c4/fix-plan-gesendet-1223` @ 05af9a62c4f
 Verdict de RECETTE sur h96g + 05af9a62c4f : 3 fichiers, aucun conflit, aucune clé, aucune migration. 2 000 envois au hasard : 0 fausse marque (1 101 en production), 0 oublié. 674 bancs verts, 1 rouge déjà sur h96g (b6bis). Pas revu à 390 (aucun écran touché).
 Reste, déjà en production et pas aggravé : un Nachweis qui expire en milieu de semaine. Le jour retenu est quand même visible sur le téléphone (`lib/planKopie.js`). A1 dit l'avoir corrigé dans 112ca909e69, pas encore relu : ne le prends pas encore.
