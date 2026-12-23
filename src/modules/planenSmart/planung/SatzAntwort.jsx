@@ -12,7 +12,7 @@ import { MachbarKopf, ZuBestaetigen } from "./Machbar.jsx";
 import "./planungSmart.css";
 
 const FEHLT = { baustelle: "die Baustelle", tag: "der Tag", tag_ausserhalb: "ein Tag dieser Woche", tag_widerspruch: "ein Datum, das zum Wochentag passt", uhrzeit: "die Uhrzeit (von … bis …)", posten: "mindestens eine Funktion" };
-const Knopf = ({ stark = false, ...r }) => <button type="button" className={"pa2-btn" + (stark ? " pa2-btn-stark" : "")} {...r} />;
+const Knopf = ({ stark = false, onClick, ...r }) => <button type="button" onClick={onClick} className={"pa2-btn" + (stark ? " pa2-btn-stark" : "")} {...r} />;
 const gruende = (f) => vorschlagGruende(f, tt).map((g) => g.text).join(" · ");
 /** Le plan lui-même dit si la personne est posée : un clic refusé par la porte ne s'affiche jamais comme fait. */
 const steht = (week, s, name) => { const z = week?.blocks?.[s.bi]?.pers?.[s.pi]?.perDay?.[s.d]; return !!z && namensSchluessel(clean(z.abgerechnet) || clean(z.gemeldet)) === namensSchluessel(name); };
