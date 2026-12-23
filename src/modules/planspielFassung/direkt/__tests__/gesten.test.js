@@ -24,14 +24,14 @@ describe('planspielFassung · direkt · gesten', () => {
     expect(ziel(Z, 0, 0)).toEqual(['/plan/kw10-2026/kasten-3', 'Wochenplan', 1]); expect(ziel(Z, 0, 1)).toEqual(['/ln/kw10-2026', 'Leistungsnachweise', 1, [MO, 3, 1]]); expect(ziel(Z, 0, 2)[2]).toBe(0)
     expect(stelle({ id: 'schicht:3-1' }, MO)).toEqual({ montag: MO, bi: 3, d: 1 }); expect(stelle({ id: 'schicht:2026-02-23:3-1' }, MO).montag).toBe('2026-02-23')
   })
+  it('an den Tagesbericht erinnert man im Stand der Tagesberichte, nicht in „Berichte“, auch wenn das Modell dorthin zeigt', () => {
+    const Z = form({ id: 'x', art: 'person', gesten: [g('An den Tagesbericht erinnern', zu('berichte')), g('Tagesberichte ansehen', zu('berichte')), g('Personalakte ansehen', zu('bestaetigungen'))] })
+    expect([0, 1, 2].map((j) => ziel(Z, 0, j).slice(0, 2))).toEqual([['/tagesbericht_stand', 'Tagesbericht · Stand'], ['/tagesberichte_team', 'Tagesberichte Team'], ['/bestaetigungen', 'Bestätigungen']])
+  })
   it('ein Handgriff ohne Adresse, mit einer kaputten oder einer fremden bekommt trotzdem seinen Bildschirm', () => {
     const Z = form({ id: 'bedarf:1', art: 'person', h: 'unterkunft', gesten: [g('Adresse ergänzen'), g('Ganz neuer Handgriff', null), g('Fahrzeug ansehen', '/?ort=%E0%A4%A')] })
     expect(Z.o[0].map((i) => Z.z[i][0])).toEqual(['/unterkunft', '/unterkunft', '/fzliste']); expect(pfadAus('https://fremd.example/plan')).toBe(''); expect(pfadAus('//fremd/plan')).not.toMatch(/fremd/)
     expect(schirmFuer('Völlig unbekannt')).toBe('lage'); expect(schirmName('gibtsnicht')).toBe('Bildschirm der App')
-  })
-  it('„An den Tagesbericht erinnern“ öffnet „Tagesberichte Team“, auch wenn das Modell „Berichte“ nennt; „Tagesberichte ansehen“ bleibt', () => {
-    const Z = form({ id: 'tagesbericht:x', art: 'dokument', h: 'berichte', gesten: [g('An den Tagesbericht erinnern', zu('berichte')), g('Tagesberichte ansehen', zu('berichte'))] })
-    expect(ziel(Z, 0, 0).slice(0, 2)).toEqual([adresseBauen({ view: 'tagesberichte_team' }), 'Tagesberichte Team']); expect(ziel(Z, 0, 1)[0]).toBe('/berichte'); expect(Z.z[Z.n['An den Tagesbericht erinnern']][1]).toBe('Tagesberichte Team')
   })
   it('kennt auch die Handgriffe der Musterseite und der Fälle, die im Modell von heute nicht vorkommen', () => {
     for (const n of ['Unterschrift einholen', 'Bett zuweisen', 'Belegung ändern', 'Datei prüfen', 'Tankbeleg nachfordern', 'Dokument einem Ziel zuordnen', 'Ist-Zeiten bestätigen', 'Nächster Schritt', 'Recht je Konto geben']) expect(NAMEN, n).toContain(n)

@@ -5,7 +5,7 @@
 //   n  { Handgriff: Nummer in z }                                                Handgriffe ohne Ding (Fälle)
 import { adresseLesen, adresseNormal, WOCHEN_SICHTEN } from '../../../../lib/navigation/adresse.js'
 import { s } from '../form/worte.js'
-import { NAMEN, pfad, schirmFuer, schauSchirm, schirmName, TABELLE_ZUERST } from './tabelle.js'
+import { NAMEN, TABELLE_ZUERST, pfad, schirmFuer, schauSchirm, schirmName } from './tabelle.js'
 const L = (x) => (Array.isArray(x) ? x : [])
 const LEER = /^(|keine|nichts zu tun|hier ist gerade nichts zu tun)\.?$/i
 
@@ -50,7 +50,7 @@ export function gestenForm({ D1, DINGE, montag, schritt = () => '' }) {
   const o = {}, w = {}
   D1.o.forEach((d, i) => {
     const quellen = L(DINGE[i]).filter((x) => x && x.o)
-    if (d.h.length) { o[i] = d.h.map((name, j) => { const l = quellen.map(({ o: x, h }) => { const g = L(x.gesten).filter((y) => s(y.name))[j] || {}; return setz((!TABELLE_ZUERST.includes(name) && pfadAus(g.ziel)) || (/^In „Abläufe“/.test(name) && amSchritt(x)) || pfad(schirmFuer(name, x, h)), x) }); return l.length ? eins(l) : setz(pfad(schirmFuer(name)), null) }); return }
+    if (d.h.length) { o[i] = d.h.map((name, j) => { const l = quellen.map(({ o: x, h }) => { const g = L(x.gesten).filter((y) => s(y.name))[j] || {}; return setz((!TABELLE_ZUERST.has(name.replace(/\.$/, '')) && pfadAus(g.ziel)) || (/^In „Abläufe“/.test(name) && amSchritt(x)) || pfad(schirmFuer(name, x, h)), x) }); return l.length ? eins(l) : setz(pfad(schirmFuer(name)), null) }); return }
     const q = quellen[0] || { o: {}, h: '' }, g = grund(q.o), tun = NAMEN.includes(g.replace(/\.$/, '')); w[i] = [g, setz(amSchritt(q.o) || pfad(tun ? schirmFuer(g, q.o, q.h) : schauSchirm(q.o, q.h)), q.o)]
   })
   return { z, o, w, n: Object.fromEntries(NAMEN.map((x) => [x, nr(schirmFuer(x), pfad(schirmFuer(x), WOCHEN_SICHTEN.includes(schirmFuer(x)) ? montag : null), 0)])) }
