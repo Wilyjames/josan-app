@@ -8,6 +8,7 @@ nur-lesen.js
 figuren.js
 haus.js
 wege.js
+titel-klar.js
 umlaute.js
 stau.js
 echt.js
@@ -46,6 +47,8 @@ einstell.js
 nehmen.js
 krise.js
 was-waere.js
+signal-wirkung.js
+spielen.js
 projekt-vor.js
 proben.js
 geld-ende.js
@@ -105,5 +108,6 @@ haus-takt.js
 motoren-vorn.js
 empfang.js
 bereiche.js
+einseite.js
 blatt.js
 ende.js
