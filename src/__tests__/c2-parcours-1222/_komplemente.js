@@ -6,6 +6,9 @@
 // ============================================================
 export const PARCOURS_KOMPLEMENTE = Object.freeze({
   "src/legacy/App.jsx": Object.freeze([
+    // A3-PERSONAL (23.12.2026) : le motif d'une demande ne part dans la cloche que chez qui peut le lire.
+    ["import { antragGlockenMotiv, antragGlockenEmpfaenger, antragGlockeAuch,", "import { antragGlockenEmpfaenger, antragGlockeAuch,"],
+    ["+antragGlockenMotiv(an,typ,payload.grund)+glockeNz,", "+(payload.grund?` — ${payload.grund}`:\"\")+glockeNz,"],
     [" import WirkungAuswahl from \"../modules/zwillingRegler/vorSpeichern/WirkungAuswahl.jsx\"; import { frischDann } from \"../modules/zwillingRegler/vorSpeichern/wirkungAuswahl1222.js\";", ""],
     ["frischDann(week,()=>uebAusfuehren(bg),(t)=>toast(tt(t),\"warn\"))", "uebAusfuehren(bg)"],
     ["frischDann(week,()=>dupAusfuehren(bg),(t)=>toast(tt(t),\"warn\"))", "dupAusfuehren(bg)"],
@@ -39,6 +42,20 @@ export const PARCOURS_KOMPLEMENTE = Object.freeze({
     ["{parcoursAn() ? <GliedHerkunft offen={offen} setOffen={setOffen} zeitraum={zeitraum} setZeitraum={setZeitraum} glieder={kette.glieder} zeitraumName={(k) => (ZEITRAEUME.find((x) => x.key === k) || freiZeitraum(k, heute) || { label: \"anderer Zeitraum\" }).label} /> : null}", ""],
   ].map((p) => Object.freeze(p))),
 });
+
+/** A3-PERSONAL (23.12.2026) : ses compléments d'App.jsx sont arrivés en trois commits. Pour juger un commit de l'histoire, ceux qui n'y sont
+ *  pas encore se posent d'abord (la forme d'avant exigée UNE fois), comme HAND_ERST. Aucun mot hors de la liste n'est excusé. */
+const A3_MARKE = /antragGlockenMotiv|passwortUnsicher|kontoFristText|kontenMitStand|statusUnbekannt|ok===false\)setText\(extern\)/;
+export const A3_KOMPLEMENTE = PARCOURS_KOMPLEMENTE["src/legacy/App.jsx"].filter(([neu]) => A3_MARKE.test(neu));
+export function mitA3(t) {
+  for (const [neu, alt] of A3_KOMPLEMENTE) if (!t.includes(neu)) {
+    // Le catch du mot de passe existe en plusieurs endroits : la ligne qui suit nomme le bon.
+    const anker = neu.includes("passwortUnsicher({") ? 'setBusyK("");};\n  const openPw=' : "";
+    if (t.split(alt + anker).length !== 2) throw new Error(`NON PROUVÉ : forme d'avant A3 trouvée ${t.split(alt + anker).length - 1} fois : ${alt.slice(0, 80)}`);
+    t = t.replace(alt + anker, () => neu + anker);
+  }
+  return t;
+}
 
 /** MA-3 · MEINE SACHEN (23.12.2026, c4/ma-sachen-1223) : corrections SANS clé des écrans du Mitarbeiter, prouvées par ma-profil/__tests__/ma-sachen-1223.
  *  Absente (révision d'avant), une paire ne retire rien ; trouvée deux fois, elle lève. */

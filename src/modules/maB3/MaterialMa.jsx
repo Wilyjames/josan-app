@@ -6,7 +6,7 @@
 import { useMemo, useState } from "react";
 import { tt } from "../../i18n.js";
 import { useBuero } from "./useBuero.js"; import { kopfDatum, kopfKuerzel, kopfGlocke } from "./kopfWerte.js";
-import { useMaterial } from "../material/hooks.js"; import { MATERIAL_KEY } from "../material/repository.js"; import { NichtGeladen } from "../ma-design/NichtGeladen.jsx"; import { STRICH } from "../ma-design/nichtGeladenStand.js";   // MA-3 23.12 : nicht geladen ≠ 0
+import { useMaterial } from "../material/hooks.js"; import VerlustMaMelden from "../material/components/VerlustMaMelden.jsx"; import { MATERIAL_KEY } from "../material/repository.js"; import { NichtGeladen } from "../ma-design/NichtGeladen.jsx"; import { STRICH } from "../ma-design/nichtGeladenStand.js";   // MA-3 23.12 : nicht geladen ≠ 0
 import { kartenPuces } from "../material/maKartenPuces.js";
 import { artOeffnenId } from "./materialZiel.js";
 import { meinMaterialOhneUnterwegs, meinVerlauf, matArtikelCode, matEinheitCode, matKategorieLabel, matQrKennung, uebergabeNochUnterwegs, uebergabeUnterwegsMenge, transferQuelle } from "../material/logic.js";
@@ -255,6 +255,8 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
             <h3>
               {fehlt ? "Noch bei mir" : "Noch bei mir (" + mein.length + ")"}
             </h3>
+            {/* MA-2 (23.12.2026) : « Verlust melden » war in Prod an (material.ma_verlust_melden), stand aber nur im alten Schirm. Schlüssel aus oder Nur-Ansicht : nichts. */}
+            <VerlustMaMelden maName={maName} maId={maId} weeks={weeks} toast={toast} nurLesen={nurLesen} />
           </div>
           {/* 09.11 MA-DESIGN-2c (Proprietaire en prod : « carte creuse ») : rien chez le MA → un état vide soigné, pas une carte creuse. */}
           {fehlt ? <NichtGeladen was="material" quelle={MATERIAL_KEY} /> : !mein.length ? (
@@ -418,7 +420,7 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
               // (une autre Übergabe attend : la carte Übergabe ; sinon « bei mir », où l'article vient d'arriver).
               onFertig={() => setTimeout(() => springe(uebergaben.length > 1 ? "mt-ueb" : "mt-bei"), 60)} />) : null; })()}
         </Blatt>
-      )}{scan && !nurLesen && <MaterialScan ohneCode inventar={inventar} toast={toast} onClose={scanZu} onErkannt={(id, einheit) => { setScan(false); setAlt({ id, einheit }); }} onBaustelle={(token) => { setScan(false); setAlt({ id: "bs." + token }); }} />}
+      )}{scan && !nurLesen && <MaterialScan einfach inventar={inventar} toast={toast} onClose={scanZu} onErkannt={(id, einheit) => { setScan(false); setAlt({ id, einheit }); }} onBaustelle={(token) => { setScan(false); setAlt({ id: "bs." + token }); }} />}
     </div>
   );
 }

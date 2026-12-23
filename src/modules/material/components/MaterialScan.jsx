@@ -14,7 +14,7 @@ import { plattformVon } from "../../assistent/stimme.js"; import { qrLeserErstel
 import { bsQrTokenAusText, BS_QR_AUS, BS_QR_SCHALTER } from "../baustellenQrLogik.js"; import { schalterAn } from "../../../data/backendFlag.js";   // Meldung 11 : Ausgabe-QR je Baustelle
 const LETZTER_SCAN = { current: { code: "", ts: 0 } };   // BA-05 · VT2609 material-9 (anti-double-scan, survit au démontage)
 
-export default function MaterialScan({ inventar = [], onErkannt, onClose, toast, onBaustelle = null, ohneCode = false }) {
+export default function MaterialScan({ inventar = [], onErkannt, onClose, toast, onBaustelle = null, einfach = false }) {
   const [code, setCode] = useState("");
   const [kamera, setKamera] = useState(false);
   // Clause 537 : la phrase d'un échec de la caméra et son code brut. Elle
@@ -133,7 +133,7 @@ export default function MaterialScan({ inventar = [], onErkannt, onClose, toast,
               {kameraFehler ? (
                 <p className="hint rot" role="alert" data-anker="material.kamera-fehler" style={{ marginTop: 8 }}>{/* M9 (29.11) : l'échec de la caméra (role="alert") est une ERREUR — .hint.rot, comme dans la maison (hier : .hint, note pointillée) */}
                   {kameraFehler.text}
-                  {!ohneCode && kameraFehler.code ? <span data-anker="material.kamera-code"> ({kameraFehler.code})</span> : null}
+                  {kameraFehler.code && !einfach ? <span data-anker="material.kamera-code"> ({kameraFehler.code})</span> : null}
                 </p>
               ) : null}
             </div>

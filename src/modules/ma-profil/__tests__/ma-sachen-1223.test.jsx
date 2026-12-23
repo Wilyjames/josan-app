@@ -93,8 +93,8 @@ describe("Aucun mot technique à l'écran du Mitarbeiter", () => {
     const plan = lies("modules/ma/MaPlan.jsx"); expect(plan).toContain("tt(pushGrundText(r.grund))"); expect(plan).not.toMatch(/"\s*\("\s*\+\s*r\.grund/);
   });
   it("Kamera : les deux scans du Mitarbeiter ne montrent pas « (NotFoundError) » ; le bureau garde le code", () => {
-    for (const f of ["modules/maB3/MaterialMa.jsx", "modules/material/components/MaterialMaBereich.jsx"]) expect(lies(f), f).toContain("<MaterialScan ohneCode");
-    expect(lies("modules/material/components/MaterialScan.jsx")).toContain("!ohneCode && kameraFehler.code"); expect(lies("modules/material/components/MaterialVerfolgung.jsx")).not.toContain("ohneCode");
+    for (const f of ["modules/maB3/MaterialMa.jsx", "modules/material/components/MaterialMaBereich.jsx"]) expect(lies(f), f).toContain("<MaterialScan einfach");
+    expect(lies("modules/material/components/MaterialScan.jsx")).toContain("kameraFehler.code && !einfach"); expect(lies("modules/material/components/MaterialVerfolgung.jsx")).not.toContain("<MaterialScan einfach");
   });
   it("Material nicht erhalten : plus d'« Eigentum der Maßnahme nicht gelesen » ni de « Zelle »", () => {
     expect(lies("lib/entscheidungen.js")).not.toMatch(/Eigentum der Maßnahme nicht gelesen|Zusatz der Zelle wurde nicht gelesen/);
