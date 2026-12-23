@@ -3,6 +3,96 @@
 **Lu** : la carte de la production de 21:49 (`registre/stand-prod.json`) et le code en production, 24503a60c15. **102 clés** ; trois sont allumées depuis (21:58 : `planspiel:josan_antwort_1223`, `planspiel:fassung_projekt_1223`, `planspiel:ville_prognose_1222`). Toutes les migrations dont ces clés ont besoin sont posées.
 Une clé allumée par COORD2 après 21:58 peut encore figurer ici.
 
+## 0. Liste à allumer, prête à copier (K7, 24.12., 00:05)
+Une clé déjà allumée peut y figurer : la rallumer ne change rien.
+
+**A. Sans défaut vu, 36 clés.** À savoir : `vernetzung:server_lauf_1223` fait agir le serveur seul toutes les 15 minutes ; `ln:mail_ersatz_lnb_1223` demande la fonction ln-mail à jour ; `concept:v2_lesejournal_1222` note qui a ouvert quoi. Ces trois, les `perf:` et `ma:` n'ont pas été joués par moi un par un.
+```
+{
+"concept:v2_lesejournal_1222": "an",
+"css:v2_ueberschriften_1222": "an",
+"fix:ersatz_echte_personen_1222": "an",
+"fix:nachtrag_quelle_1223": "an",
+"fix:netz_schritt_eins_1223": "an",
+"fix:ueberholt_neu_lesen_1223": "an",
+"fix:v2_graph_uk_id_1219": "an",
+"fix:v2_tuev_je_tag_1223": "an",
+"fix:vorwarnung_eine_zeile_1223": "an",
+"glocke:erledigt_sieben_1223": "an",
+"glocke:info_standard_1223": "an",
+"josan:oeffnung_buendel_1223": "an",
+"josan:zwilling_eins_1223": "an",
+"komm:ohne_antwort_1223": "an",
+"ln:box_datei_zuerst_1223": "an",
+"ln:mail_einzeln_1223": "an",
+"ln:mail_ersatz_lnb_1223": "an",
+"ln:monat_je_blatt_1223": "an",
+"ln:postfach_je_baustelle_1223": "an",
+"ma:zeiten_nach_schicht_1223": "an",
+"netz:wieder_lesen_1223": "an",
+"perf:app_start_spaeter_1223": "an",
+"perf:ma_vorlesen_1223": "an",
+"perf:start_lesen_1223": "an",
+"perf:start_motoren_1223": "an",
+"perf:wochen_nachlesen_1223": "an",
+"planspiel:konzept_auftrag_daten_1222": "an",
+"planspiel:fassung_stopp_1223": "an",
+"projekte:nachtrag_gruppe_1223": "an",
+"signale:ein_name_1223": "an",
+"suche:info_standard_1223": "an",
+"suche:tippfehler_1223": "an",
+"ui:tastatur_1223": "an",
+"vernetzung:server_lauf_1223": "an",
+"zwilling:nach_planspiel_1223": "an",
+"zwilling:wege_folge_1223": "an"
+}
+```
+
+**B. Neuf cartes « Was jetzt zählt »**, dès que `c4/h98-karten-unten-1223` est en production (défauts au § 7) : `arbeitsunfall:lage_zuerst_1223`, `controlling:info_standard_1223`, `durchfuehrung:lage_zuerst_1223`, `personal:lage_zuerst_1223`, `projekte:info_standard_1223`, `qm:lage_zuerst_1223`, `ressourcen:info_1223`, `tagesbericht:lage_zuerst_1223`, `zeiterfassung:lage_zuerst_1223`.
+
+**C. Paie et congés, 12 clés.** Aucun défaut vu, mais je n'ai comparé aucune paie : un montant ou un solde change. A5 compare `lohn:vertrag_ab_datum_1223`. Les trois `urlaub:` seulement ensemble, avant le premier « Jahreswechsel buchen ».
+```
+{
+"lohn:austritt_abwesenheit_1223": "an",
+"lohn:buero_kondition_monat_1223": "an",
+"lohn:datev_stunden_bezahlt_1223": "an",
+"lohn:nach_austritt_unbezahlt_1223": "an",
+"lohn:nachweis_buero_euro_1223": "an",
+"lohn:vertrag_ab_datum_1223": "an",
+"lohn:vorschuss_grenze_monat_1223": "an",
+"fix:controlling_jahreslohn_1223": "an",
+"vernetzung:wirkung_lohn_1217": "an",
+"urlaub:dezember_korrektur_1223": "an",
+"urlaub:uebertrag_minus_1223": "an",
+"urlaub:volles_jahr_1223": "an"
+}
+```
+
+**D. Sans effet en production, 14 clés.** L'ancienne ville n'a plus de public (`planspiel:fassung_alle_profile_1223` est allumée) ; `lohn:ist_schritte_schreiben_1117` cède à la 1118, `fix:plan_kopie_ursprung_1222` à `concept:v2_identitaet_1222`, toutes deux allumées. Les allumer les sort de la liste sans toucher au code ; joué à 1440 chez trois profils, ancienne et nouvelle carte de clés : pas plus de différence qu'avec une clé inventée ; je le conseille à la place d'un retrait, qui toucherait ce soir la porte de la Bestätigung et de la paie.
+```
+{
+"fix:planspiel_herkunft_1222": "an",
+"planspiel:baustelle_weg_1222": "an",
+"planspiel:fiche_sechs_gesten_1222": "an",
+"planspiel:innen_modell_1222": "an",
+"planspiel:plan_konzept_1222": "an",
+"planspiel:ville_terrain_namen_1222": "an",
+"planspiel:wenn_eins_1222": "an",
+"planspiel:wenn_eins_optionen_1222": "an",
+"planspiel:wenn_geld_frisch_1223": "an",
+"planspiel:zugang_1222": "an",
+"planspiel:ville_modi_netz_1223": "an",
+"planspiel:ville_autopilot_bild_1222": "an",
+"lohn:ist_schritte_schreiben_1117": "an",
+"fix:plan_kopie_ursprung_1222": "an"
+}
+```
+
+**E. À part, pour le Chef : changent un droit** : `zwilling:ja_nur_zustaendige_1223`, `fix:rollen_recht_1219`, `rechte:gesundheit_lesen_katalog_1122`, `plan:treffpunkt_nur_uk_kraft`.
+**E bis. Touche au menu** : `zwilling:entscheidungen_einsatzleitung_1223` ajoute un onglet à l'Einsatzleitung. L'ordre du Chef de 23:05 dit que la navigation ne change pas : je la laisse éteinte dans la liste, COORD2 décide.
+**F. Effacent ou enlèvent** : `notifications:purge_gelesen_1216` (90 jours, la règle du Chef est six mois), `sicherung:ohne_dateien_1223` (après une nuit de sauvegarde 650000), `verlauf:personendaten_ohne_wert_1223`.
+**G. Ne sont pas des interrupteurs à allumer** : § 1 (arrêts et pannes), `lohn:zb_team_nur_sakra_1119` (déjà en marche), les deux `vertrag_kontingent_…` (une valeur), `pose:c2_draehte_ja_1221` (une marque), les deux `perf:` de construction. `stammdaten:liste_einlesen_1223` : sans effet tant que la liste manque.
+
 | Sorte | Combien |
 |---|---|
 | Arrêtent, bloquent, effacent ou changent un droit | 11 |
