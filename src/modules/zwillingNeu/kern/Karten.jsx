@@ -44,7 +44,15 @@ export function ZnGrosseKarte({ eintrag: e, tun }) {
 /** La feuille par-dessus l'écran. Schließen, le fond, Échap et « Zurück » du téléphone la ferment ; le geste : elle se ferme d'abord, puis il part (aucun « Zurück » mort derrière). */
 export function ZnBlatt({ eintrag: e, tun, onZu }) {
   const ref = useRef(null), danach = useRef(null);
-  const schliessen = useRueckTaste(true, () => { const f = danach.current; danach.current = null; onZu(); if (f) f(); });
+  const fertig = () => { const f = danach.current; danach.current = null; onZu(); if (f) f(); }, schliessen = useRueckTaste(true, fertig), fertigRef = useRef(fertig);
+  useEffect(() => { fertigRef.current = fertig; });
+  // Notre propre entrée d'historique se retire sans que l'app l'entende : l'adresse n'a pas bougé. Sinon l'app relit l'adresse une seconde et demie et REMPLACE
+  // l'écran de la liste par l'endroit ouvert : « Zurück » sautait la liste (vu au banc, 23.12).
+  useEffect(() => {
+    const id = window.history.state && window.history.state.maB3VueId, adresse = window.location.href; if (!id) return undefined;
+    const fang = (x) => { if (window.location.href !== adresse || (window.history.state && window.history.state.maB3VueId === id)) return; x.stopImmediatePropagation(); fertigRef.current(); };
+    window.addEventListener("popstate", fang, true); return () => window.removeEventListener("popstate", fang, true);
+  }, []);
   useEffect(() => { const d = ref.current; if (d && !d.open) { if (d.showModal) d.showModal(); else d.setAttribute("open", ""); } return () => { if (d && d.open && d.close) d.close(); }; }, []);
   return (
     <dialog ref={ref} className="zn-blatt" aria-label={tt(e.was)} data-anker="zn.blatt" onCancel={(x) => { x.preventDefault(); schliessen(); }} onClick={(x) => { if (x.target === x.currentTarget) schliessen(); }}>

@@ -9,7 +9,7 @@ import { createElement as h } from "react";
 import { createRoot } from "react-dom/client";
 import { Zn, ZnListe } from "src/modules/zwillingNeu/kern/Karten.jsx";
 const L = Array.from({ length: 12 }, (_, i) => ({ id: "e" + i, was: i === 1 ? "Vor dem Einsatz fehlt ein Pflicht-Nachweis für die ganze Kolonne" : "Schicht ohne Besetzung", wo: "Musterstadt Gbf Nord " + i, wann: "Sa 26.12.2026, 06:00 Uhr", folge: "Die Schicht fällt aus.", bis: "Sa 26.12.2026", warumDu: "Deine Aufgabe als Einsatzleiter.", geste: "Schicht besetzen", schwere: i ? "orange" : "rot", ziel: { view: "x", pfad: "/ziel" } }));
-window.auf = []; window.start = history.length;
+window.auf = []; window.gehoert = 0; addEventListener("popstate", () => { window.gehoert++; }); window.start = history.length;
 createRoot(document.getElementById("wurzel")).render(h(Zn, null, h(ZnListe, { eintraege: L, oeffnen: (z, e) => { window.auf.push([z.pfad, e.id, !!document.querySelector("dialog")]); } })));
 `;
 let C, p;
@@ -20,7 +20,8 @@ describe("eine Zeile je Sache", () => {
   it("kurze Worte: Verb, Tag, Ort", () => {
     expect(kurzGeste("Leistungsnachweis öffnen")).toBe("Öffnen"); expect(kurzGeste("Schicht besetzen")).toBe("Besetzen"); expect(kurzGeste("Zusagen oder absagen")).toBe("Zusagen oder absagen"); expect(kurzGeste("Zur Lage")).toBe("Zur Lage");
     expect(kurzTag({ wann: "Sa 26.12.2026, 06:00 Uhr" })).toBe("Sa 26.12."); expect(kurzTag({ bis: "01.12.2026", seit: "2026-12-01", tag: "2026-12-01" })).toBe("seit 01.12."); expect(kurzTag({ bis: "heute" })).toBe("bis heute"); expect(kurzTag({})).toBe("");
-    expect(kurzTitel({ was: "Testdorf BÜ: ein Sicherungsposten fehlt" })).toBe("Testdorf BÜ: Sicherungsposten fehlt"); expect(kurzTitel({ was: "Lang", kurz: "Kurz" })).toBe("Kurz"); expect(kurzGeste("Bestätigung nachfassen")).toBe("Nachfassen");
+    expect(kurzTitel({ was: "Testdorf BÜ: ein Sicherungsposten fehlt" })).toBe("Testdorf BÜ: Sicherungsposten fehlt"); expect(kurzTitel({ was: "Lang", kurz: "Kurz" })).toBe("Kurz"); expect(kurzTitel({ was: "Eine Schicht hat keine Besetzung" })).toBe("Schicht hat keine Besetzung"); expect(kurzTitel({ was: "Einer Person fehlt etwas" })).toBe("Einer Person fehlt etwas");
+    expect(kurzGeste("Material-Position der Woche bearbeiten")).toBe("Bearbeiten"); expect(kurzGeste("Status der Aufgabe setzen")).toBe("Status setzen"); expect(kurzGeste("Bestätigung nachfassen")).toBe("Nachfassen");
     expect(ortVon({ was: "Nord: niemand eingeteilt", wo: "Nord" })).toBe(null);
   });
   it("44 bis 56 px, fünf Zeilen, dann alle; nichts Erklärendes auf der Seite", async () => {
@@ -39,6 +40,6 @@ describe("eine Zeile je Sache", () => {
     for (const zu of [() => p.getByText("Schließen").click(), () => p.keyboard.press("Escape"), () => p.mouse.click(180, 20), () => p.evaluate(() => history.back())]) {
       await p.locator('[data-eintrag="e3"] .zn-zeile-text').click(); await p.locator("dialog[open]").waitFor(); await zu(); await p.waitForFunction(() => !document.querySelector("dialog"));
     }
-    expect(await p.evaluate(() => window.auf.length)).toBe(2); expect(p.fehler).toEqual([]);
+    expect(await p.evaluate(() => window.auf.length)).toBe(2); expect(await p.evaluate(() => window.gehoert)).toBe(0); expect(p.fehler).toEqual([]);
   });
 });
