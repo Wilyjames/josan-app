@@ -184,6 +184,56 @@ aside{min-height:0;border-left:1px solid var(--line);background:linear-gradient(
 #tourBar .zu{width:30px;padding:0}
 .wl{font-size:10px;padding:2px 7px 2px 6px}
 }
+/* ---------- Bezugsminute nach dem Audit vom 23.12.2026 (Priorität 2) ----------
+   Ausgang der Probe · drei getrennte Dinge (Zusage, Abfahrt, Stunden) · Bedingungen dieser Schicht · Annahmen der Probe.
+   Farbe kommt immer aus --t: grün erfüllt oder gelungen, gelb offen oder verspätet, blau Ausweichlösung, rot fehlt oder gescheitert, grau nicht gelesen. */
+.bza{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:3px 10px;margin-top:12px;padding:9px 11px;border:1px solid color-mix(in srgb,var(--t) 48%,#22384a);border-left:3px solid var(--t);border-radius:9px;background:color-mix(in srgb,var(--t) 8%,#0c1826)}
+.bza small{font-size:11px;color:#8fa9bb}
+.bza b{font-size:13.5px;font-weight:700;color:var(--t);text-align:right;white-space:nowrap}
+.bza span{grid-column:1/-1;font-size:12.5px;line-height:1.42;color:#dbe8f1}
+.bz3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:12px}
+.bz3>span{display:grid;align-content:start;gap:2px;min-width:0;padding:7px 8px 8px;border:1px solid #22384a;border-top:2px solid var(--t);border-radius:8px;background:#0b1a2a}
+.bz3 small{font-size:10.5px;color:#8fa9bb}
+.bz3 b{font-size:12.5px;font-weight:680;line-height:1.25;color:var(--t);overflow-wrap:anywhere}
+.bz3 em{font-style:normal;font-size:11px;line-height:1.3;color:#b9cfdd;overflow-wrap:anywhere}
+/* zwei Varianten des Montags, nebeneinander */
+.chips.bzvar{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.chips.bzvar button{display:block;border-radius:10px;padding:8px 10px}
+.bzh .chips button{display:block}
+/* die Uhr neben dem Namen des Schritts bleibt ganz: Der Name bricht um, nicht die Uhr */
+.bzk h2{min-width:0;overflow-wrap:anywhere}
+.teil .split.bzk>.chip{flex-shrink:0;min-width:max-content;overflow:visible;white-space:nowrap}
+.chips.bzvar small,.bzh .chips small{display:block;margin-top:1px;font-size:10.5px;font-weight:500;line-height:1.3;color:#8fa9bb}
+.chips.bzvar .an small,.bzh .chips .an small{color:color-mix(in srgb,var(--mode) 62%,#cfe0ec)}
+/* die Bedingungen dieser Schicht: Punkt, Name, Zustand, Herkunft (App oder Probe), darunter ein Satz */
+.bzbed{display:grid;margin-top:10px;border-top:1px solid #22384a}
+.bzbed>div{display:grid;grid-template-columns:9px minmax(0,1fr) auto auto;align-items:baseline;gap:2px 8px;padding:7px 0;border-bottom:1px solid #22384a;font-size:12.5px}
+.bzbed i{align-self:center;width:8px;height:8px;border-radius:50%;background:var(--t)}
+.bzbed b{font-weight:620;color:#e6f0f7;overflow-wrap:anywhere}
+.bzbed em{font-style:normal;font-weight:680;color:var(--t);white-space:nowrap}
+.bzbed u{text-decoration:none;padding:1px 6px;border:1px solid #31475b;border-radius:7px;font-size:10.5px;color:#9fb6c7}
+.bzbed small{grid-column:2/-1;font-size:11.5px;line-height:1.42;color:#9fb6c7;overflow-wrap:anywhere}
+/* die Annahmen der Probe */
+.bzh{margin-top:4px}
+.bzh>small{display:block;margin-top:11px;font-size:11px;line-height:1.35;color:#8fa9bb}
+.bzh .chips{margin-top:5px}
+.bzmin{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:6px}
+.bzmin button{min-width:46px;min-height:32px;padding:6px 10px;border:1px solid #31475b;border-radius:16px;font-size:12px;font-weight:570;color:#cfe0ec}
+.bzmin button:hover{border-color:var(--mode)}
+.bzmin b{padding:0 4px;font-size:13px;font-weight:680;font-variant-numeric:tabular-nums;color:#f1e8ff}
+.bzh .bzf .mini,.bzh .kleinp .mini{padding:2px 8px 2px 0;color:#cfe2ff;text-decoration:underline;text-underline-offset:3px;display:inline-flex;align-items:center;gap:5px;text-align:left}
+.bzzur{margin-top:12px}
+h3.bzwt{margin-top:14px}
+.bzfall p{margin-top:4px}
+.bzfall .split{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.bzfall .split strong{min-width:0;overflow-wrap:anywhere}
+@media(max-width:740px){
+.bz3{grid-template-columns:1fr}
+.bz3>span{grid-template-columns:104px minmax(0,1fr);align-items:baseline;gap:1px 10px;border-top:1px solid #22384a;border-left:2px solid var(--t)}
+.bz3 em{grid-column:2}
+.chips.bzvar{grid-template-columns:1fr}
+.bzmin button{min-height:36px}
+}
 /* Alle Einstellungen (einstell.js) */
 .etabs button[aria-selected="true"],.etabs button.an,.efil button.an{border-color:var(--mode);background:color-mix(in srgb,var(--mode) 14%,#0c1826);color:#f2f9ff}
 .etabs{margin-top:8px}.efil{margin-top:10px}
@@ -471,176 +521,30 @@ label.feld input,label.feld>span{flex:none}
 .zerkl>div{border:1px solid #2a4255;border-radius:10px;padding:10px 12px}
 #fenster .zerkl p{margin:6px 0 0}
 @media(max-width:360px){.fragen.zw5.zhor,.fragen.zw5.zkw{grid-template-columns:repeat(5,1fr)}.zhor small{display:none}}
-/* ---- F-KOM: Wiedergabe, bestätigter Stand, Vorhersage · Vorhersage gegen Ist ---- */
-/* Ein Zeichen je Zustand, überall gleich: Bestätigter Stand grün mit vollem Punkt · Wiedergabe blau mit Rücklauf-Zeichen · Vorhersage gelb, gepunktet, offener Ring */
-.zchip{--zc:var(--soft);display:inline-flex;align-items:center;gap:6px;border-radius:6px;font-size:11.500px;line-height:1.2;font-weight:560;padding:4px 8px;color:var(--zc);background:color-mix(in srgb,var(--zc) 10%,#0a1928);border:1px solid color-mix(in srgb,var(--zc) 44%,transparent);white-space:nowrap;min-width:0;max-width:100%}
-.zchip b{font-weight:680}
-.zchip>span{color:#dbe8f2;font-weight:500;overflow:hidden;text-overflow:ellipsis}
-.zchip>span:before{content:"·";margin-right:6px;color:var(--zc);opacity:.75}
-.zchip .ico{width:13px;height:13px;stroke-width:2.1}
-.zchip .pkt{width:7px;height:7px}
-.zchip.k-best{--zc:var(--mint)}
-.zchip.k-wdg{--zc:var(--blau)}
-.zchip.k-vor{--zc:var(--gelb);border-style:dashed}
-.zchip.k-aus{--zc:var(--gelb);background:color-mix(in srgb,var(--gelb) 17%,#191405)}
-.zchip.k-probe{--zc:var(--lila)}
-.zring{stroke-dasharray:3.3 3;stroke-width:2.4}
-.zprobe{font-style:normal;font-size:10.500px;font-weight:650;color:var(--lila);border:1px solid color-mix(in srgb,var(--lila) 46%,transparent);background:color-mix(in srgb,var(--lila) 12%,transparent);border-radius:5px;padding:2px 6px;letter-spacing:.2px;white-space:nowrap}
-.neben.zprobeK{border-color:color-mix(in srgb,var(--lila) 55%,#31485b);color:#e9defd;background:color-mix(in srgb,var(--lila) 7%,#132638)}
-.neben.zprobeK .ico{color:var(--lila)}
-.ngl{color:#8fa5b6;font-weight:500}
-.zv{color:var(--gelb);border-bottom:1.500px dotted var(--gelb);padding-bottom:1px}
+/* Machbarkeit (nehmen.js): Zusage, Machbarkeit und Abfahrt stehen nebeneinander, die Stunden darunter.
+   Farben wie überall: mint = erfüllt oder gesichert · gelb = offen oder angefragt · rot = fehlt, gescheitert, gesperrt · lila = Annahme (Probe) */
+.mz3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.mz{border:1px solid var(--t);border-radius:12px;padding:9px 11px;background:rgba(10,22,36,.55);min-width:0}
+.mz small{display:block;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:#9fb6c7}
+.mz b{display:block;font-size:17px;line-height:1.2;color:var(--t);font-weight:640;margin:2px 0;overflow-wrap:anywhere}
+.mz span{display:block;font-size:12px;line-height:1.35;color:#cfe0ec;overflow-wrap:anywhere}
+.kz4.vier{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:8px}
+.kz4.vier .kz{min-width:0;padding:8px 9px}.kz4.vier .kz b{font-size:17px}.kz4.vier .kz small{display:block;font-size:11.5px;line-height:1.3;overflow-wrap:anywhere}
+.mbs{display:inline-block;margin:0 6px 2px 0;padding:1px 8px;border-radius:999px;border:1px solid var(--t);color:var(--t);font-size:11.5px;font-style:normal;font-weight:500;white-space:nowrap}
+.mbz small b{color:#ffcf80;font-weight:600}
+.mb.f{border-color:rgba(255,137,116,.9);color:#ff8974;background:rgba(255,137,116,.12)}
+.sperre.frei{border-color:#61ebc5;background:rgba(97,235,197,.1)}.sperre.frei .ico{color:#61ebc5}
+.paar.eng.eins{grid-template-columns:minmax(0,1fr)}
+.wahl p.mbzl{margin-top:6px}.wahl p.mbzl .mb{margin-bottom:2px}
+.kzeile{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;padding:9px 0;border-top:1px solid rgba(120,160,190,.18)}.kzeile:first-of-type{border-top:0}
+.kzeile>i{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--t);color:var(--t);font-style:normal;font-size:12px;font-weight:650;display:grid;place-items:center}
+.kzeile b{color:#eef7ff}.kzeile small{display:block;color:#b9cddc;font-size:12.5px;line-height:1.4;margin-top:2px}.kzeile strong{color:var(--t);font-weight:620}
+@media (max-width:560px){.mz3{grid-template-columns:minmax(0,1fr);gap:6px}.mz{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);column-gap:10px;align-items:center;padding:8px 10px}.mz small{grid-row:1 / span 2}.mz b{font-size:16px;margin:0}.kz4.vier{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
-/* Kopf: der Knopf heißt Wiedergabe, in der Farbe des Vergangenen */
-.knopf.live{gap:7px;color:#cfe2ff;border-color:#35506e;background:#12263b}
-.knopf.live .ico{width:15px;height:15px}
-.knopf.live.an{background:var(--blau);color:#06182b;border-color:var(--blau)}
-
-/* Zustandszeile über der Karte */
-#zband{display:flex;align-items:center;gap:5px 14px;flex-wrap:wrap;min-height:30px;padding:3px 14px 3px 12px;background:#081421;border-bottom:1px solid var(--line);font-size:11.500px;line-height:1.3;color:#a9bfd0;min-width:0}
-#zband button{font-size:inherit;color:inherit;padding:3px 4px;border-radius:6px;gap:7px;font-weight:500;min-width:0}
-#zband button:hover{background:#12283b}
-#zband .zb1{display:inline-flex;align-items:center;gap:7px;min-width:0}
-#zband .zb1 b{color:#dbe8f2;font-weight:640;white-space:nowrap}
-#zband .zb1 span{white-space:nowrap}
-#zband .zb1 span:before{content:"·";margin-right:7px;color:#5f788c}
-.zoff{width:9px;height:9px;border-radius:50%;border:1.600px solid #8fa5b6;flex:none}
-#zband .zb3{margin-left:auto;gap:8px}
-#zband .zb3 small{font-size:11px;color:#8fa5b6;white-space:nowrap}
-#zband .zchip{padding:3px 8px}
-#zband.aus{background:#2a2008;border-bottom-color:#7b642f;color:#f1dfb4;padding-top:6px;padding-bottom:6px}
-#zband.aus .zb1 b{color:#ffd98f;font-size:12.500px}
-#zband.aus .zb1 .ico{color:var(--gelb);width:16px;height:16px}
-#zband .zb2{min-width:0;flex:1 1 260px}
-#zband .zb2 b{color:#fff;font-weight:640}
-#zband .zb2 i{font-style:normal;opacity:.55;margin:0 3px}
-#zband .zbk{margin-left:auto;background:var(--gelb);color:#231a05;font-weight:660;padding:7px 12px;border-radius:8px;font-size:12.500px;white-space:nowrap}
-#zband .zbk:hover{background:var(--gelb);filter:brightness(1.08)}
-#zband .zbk .ico{width:15px;height:15px}
-#zband.da{background:#0b2927;border-bottom-color:#2e8a75;color:#c9efe6;padding-top:6px;padding-bottom:6px}
-#zband.da .zb1 b{color:#d6fff4;font-size:12.500px}
-#zband.da .zb1 .ico{color:var(--mint);width:16px;height:16px}
-#zband.da .zbk{background:var(--mint);color:#06231d}
-@media(min-width:951px){#flaeche{grid-template-rows:auto minmax(0,1fr)}#zband{grid-column:1;grid-row:1}#stadt{grid-column:1;grid-row:2}#seite{grid-column:2;grid-row:1/3}}
-@media(min-width:741px) and (max-width:950px){#rahmen.voll #stadt{height:calc(100dvh - 90px)}}
-@media(max-width:740px){#zband{font-size:10.500px;padding:3px 8px 3px 6px;gap:2px 8px}#zband .zb3 small{font-size:10.500px}#zband .zb3 .zchip>span{display:none}#zband .zchip{font-size:10.500px}#zband .zbk{font-size:12px}#zband.aus .zb1 b,#zband.da .zb1 b{font-size:12px}#rahmen.voll #stadt{height:calc(100dvh - 136px)}}
-
-/* Reiter über den Zahlen oben links: Welche Zeit zeigen sie? */
-#werte{top:20px}
-#zst{position:absolute;z-index:3;left:26px;top:2px;padding:0;height:19px;border-radius:7px 7px 0 0}
-#zst .zchip{border-radius:7px 7px 0 0;border-bottom-color:transparent;padding:2px 8px;font-size:10.500px;height:19px;background:color-mix(in srgb,var(--zc) 12%,#0a1928)}
-#rahmen.getrennt #werte{border-color:#7b642f}
-#rahmen.getrennt #werte .wert b{opacity:.72}
-#rahmen.getrennt #welt{filter:saturate(.3) brightness(.84)}
-@media(max-width:740px){#werte{top:26px}#zst{left:16px;top:8px;max-width:calc(100% - 106px)}#zst .zchip{font-size:10px;padding:2px 6px;gap:5px}#zst .zchip>span:before{margin-right:5px}}
-
-/* Zeitleiste der Vorschau: gepunktet, links der bestätigte Stand */
-#zeit.zvor .gleis{background:radial-gradient(circle,#6f6038 1.500px,transparent 1.800px) 0 50%/9px 4px repeat-x}
-#zeit.zvor .gleis:before{background:radial-gradient(circle,var(--gelb) 1.900px,transparent 2.100px) 0 50%/9px 4px repeat-x;border-radius:0}
-#zeit.zvor #jetztM{background:var(--mint);height:14px;top:-5px;width:3px}
-#zeit.zvor #zug{z-index:2}
-#zeit.zvor #jetztM:after{content:attr(data-t);position:absolute;left:-1px;bottom:16px;font-size:9.500px;font-weight:640;font-style:normal;color:var(--mint);white-space:nowrap;letter-spacing:.2px}
-#zeit.zvor .uhr small{display:inline-block;border-bottom:1.500px dotted var(--gelb);padding-bottom:1px}
-#zeit.zvor .uhr b{display:block}
-#zeit.zvor .marken button{display:block}
-#zeit.zvor .marken button.li:before{left:0}
-#zeit.zvor .marken button.re:before{left:auto;right:0}
-@media(max-width:740px){#zeit.zvor .schiene{margin-right:18px}#zeit.zvor .marken button,#zeit.zvor .marken button.li,#zeit.zvor .marken button.re{font-size:10px;transform:translateX(-50%);padding:4px 1px}#zeit.zvor .marken button.li:before,#zeit.zvor .marken button.re:before{left:50%;right:auto}}
-@media(max-width:380px){#zeit.zvor .marken button,#zeit.zvor .marken button.li,#zeit.zvor .marken button.re{font-size:9px;padding:4px 0;letter-spacing:-.1px}}
-@media(max-width:345px){#zeit.zvor .marken button:not(.an):not(.li):not(.re){color:transparent;pointer-events:none}#zeit.zvor .marken:has(button:nth-child(2).an) button.li,#zeit.zvor .marken:has(button:nth-child(4).an) button.re{color:transparent}}
-
-/* Karte in der Vorschau: Die Spur ist gepunktet und steht, die Uhr steht bei 46 % des Weges */
-#rahmen.zvor #akteure{display:none}
-#rahmen.zvor #boden path[stroke-linejoin="round"][stroke="#ffcf80"],#rahmen.zvor #boden path[stroke-linejoin="round"][stroke="#ff8974"]{display:none}
-
-/* Tafel der Wiedergabe */
-.kz4.alt .kz{border-style:dashed;border-color:#6b5a35}
-.kz4.alt .kz b{opacity:.75}
-.hinw.zwarn{background:#2a2008;border-color:#7b642f;color:#f1dfb4}
-.hinw.zwarn .ico{color:var(--gelb)}
-.hinw span{min-width:0}
-.teil>.hinw{margin-top:10px}
-.teil>.zchip+h2{margin-top:11px}
-.znach{border:1px solid color-mix(in srgb,var(--mint) 42%,transparent);background:color-mix(in srgb,var(--mint) 8%,transparent);border-radius:9px;padding:9px 11px;margin:9px 0 4px}
-.znach b{display:flex;gap:6px;align-items:center;color:#d6fff4;font-size:13px}
-.znach b .ico{width:15px;height:15px;color:var(--mint)}
-.znach p{font-size:12.500px;margin-top:4px}
-.znh{font-style:normal;font-size:10.500px;color:var(--mint);border:1px solid color-mix(in srgb,var(--mint) 42%,transparent);border-radius:4px;padding:0 4px;margin-left:3px;white-space:nowrap}
-
-/* Tafel der Vorschau */
-.vkt{display:grid;grid-template-columns:1fr 1.300fr;gap:4px;margin-top:12px;padding:3px;border:1px solid var(--line);border-radius:10px;background:#07121d}
-.vkt button{padding:8px 6px;border-radius:7px;font-size:12.500px;font-weight:600;color:#b4c8d8;white-space:nowrap}
-.vkt .an{background:color-mix(in srgb,var(--gelb) 16%,#0c1826);color:var(--gelb)}
-.zkopf{display:flex;align-items:center;justify-content:space-between;gap:6px 8px;flex-wrap:wrap}
-.zkopf small{font-size:11.500px;color:#93acbf}
-.kz3{display:grid;grid-template-columns:repeat(auto-fit,minmax(86px,1fr));gap:6px;margin-top:10px}
-.kz3 .kz{padding:7px 9px;min-width:0}
-.kz3 .kz b{font-size:17px;color:#eef7ff}
-.kz3 .kz b.zv{color:var(--gelb);display:inline-block}
-.kz3 .kz small{font-size:11px;display:block;line-height:1.3}
-.zhor small,.zkw small{font-size:10px;color:#8fa5b6;font-weight:500}
-.fragen.zkw button{gap:3px;padding:8px 2px}
-.fragen.zwis{margin-top:6px}
-.fragen.zwis button,.fragen.zfr button{flex-direction:row;font-size:11.500px;padding:8px 4px}
-.zbl{margin-top:9px;display:grid;gap:5px}
-.zbhf{display:grid;grid-template-columns:23px minmax(0,1fr) auto;gap:9px;align-items:start;border:1px solid #2a4255;border-radius:9px;padding:8px 10px;background:#0b1a2a}
-.zbhf b{font-size:13px;font-weight:600}
-.zbhf small{display:block;margin-top:2px;line-height:1.4;font-size:11.500px;color:#9fb6c7}
-.zbhf small em{font-style:normal;color:var(--gelb)}
-.zbhf small em.hell{color:#eef7ff!important}
-.zbhf small.zf{display:grid;grid-template-columns:46px minmax(0,1fr);gap:6px;margin-top:3px}
-.zbhf small.zf i{font-style:normal;color:#7f97aa;white-space:nowrap}
-.zbhf strong{font-size:13.500px;white-space:nowrap;font-weight:640;margin-top:2px}
-.zbhf.ohne{border-style:dashed;background:none}
-.zan{display:flex;gap:8px;align-items:flex-start;margin-top:9px;border:1px solid color-mix(in srgb,var(--lila) 40%,transparent);background:color-mix(in srgb,var(--lila) 8%,transparent);border-radius:9px;padding:8px 10px;font-size:12.500px;line-height:1.42;color:#ddd0f7}
-.zan.plan{border:1px dashed #3a556b;background:none;color:#c9dbe8}
-.zplanE{font-style:normal;font-size:10.500px;font-weight:650;color:#c9dbe8;border:1px solid #4a667c;border-radius:5px;padding:2px 6px;letter-spacing:.2px;white-space:nowrap}
-.zwart{margin-top:9px}
-.zwart .warte{padding:11px 12px;font-size:13px}
-.zdl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px 12px;margin:9px 0 0;font-size:12.500px;line-height:1.42}
-.zdl dt{color:#8fa5b6;font-weight:600}
-.zdl dd{margin:0;color:#c9dbe8}
-.wahl.zvk{border-style:dashed;border-color:color-mix(in srgb,var(--gelb) 45%,#31475b)}
-/* +1 Std.: nachgerechnete Zeile (mit „Wege ansehen“) und Zeile laut Vorschau der App */
-.zvq{display:flex;align-items:baseline;gap:7px;margin-top:8px}
-.zvq .zprobe{flex:none}
-.zvm{font-size:11.500px;color:#93acbf;line-height:1.35;min-width:0}
-.zvm.ger{color:#9fd9c4}
-.zvm.app{color:#d5e3ee;border:1px dashed #5b7387;border-radius:5px;padding:2px 7px}
-.zvkn{display:flex;align-items:center;gap:2px 16px;flex-wrap:wrap;margin-top:7px;padding-top:3px;border-top:1px solid #1f3446}
-.zvkn .mini{display:inline-flex;align-items:center;gap:4px;padding:7px 2px;min-height:32px}
-.zvkn .mini .ico{width:13px;height:13px;flex:none}
-.zvkn .zvweg{color:#dccdfb;font-weight:620}
-.zvkn .zvweg .ico{color:var(--lila)}
-.zvh.zvw{color:var(--lila);font-size:12px;font-weight:600}
-.wahl .zvwt,.wahl .zvg{color:#ddd0f7}
-.wahl.zvk.zgen{border-style:solid;border-color:color-mix(in srgb,var(--lila) 42%,#31475b)}
-@media(max-width:740px){.zvkn .mini{min-height:40px}}
-.ztab{font-size:12.500px}
-.ztab td,.ztab th{padding:7px 5px}
-.ztab th{font-size:11.500px}
-.ztab td:not(:first-child),.ztab th:not(:first-child){text-align:right;white-space:nowrap}
-.ztab .zneu{color:#fff;background:color-mix(in srgb,var(--gelb) 15%,transparent)}
-.zrueck{margin-top:10px}
-.zrueck td:first-child{white-space:nowrap}
-.zrueck td:nth-child(3),.zrueck th{white-space:normal!important}
-.zrueck .ngl{display:inline-block;line-height:1.2}
-.breit .tab.zrueck{min-width:290px}
-.zurteil{margin-top:9px;font-size:13px;line-height:1.46;color:#dbe8f2;border-left:3px solid var(--gelb);padding-left:10px}
-.zfestk{border:1px solid #2a4255;border-radius:10px;padding:10px 11px;margin-top:9px;background:#0b1a2a}
-.zfestk>b{font-size:13px;display:block}
-.zfestk .zam{display:block;font-size:11.500px;color:#93acbf;margin-top:2px}
-.zfestk .mini{margin-top:6px;padding-left:0}
-.zfestk .log{padding-top:7px}
-.balken.zbalk{grid-template-columns:minmax(0,1fr) 64px 74px;padding:5px 0}
-.balken.zbalk span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.teil>.mini{padding-left:0}
-.znurk{display:none}
-@media(max-width:740px){.znurk{display:flex;gap:6px;align-items:center;color:#b4c8d8}.znurk .ico{width:13px;height:13px;flex:none}}
-.zerkl{display:grid;gap:9px;margin:12px 0}
-.zerkl>div{border:1px solid #2a4255;border-radius:10px;padding:10px 12px}
-#fenster .zerkl p{margin:6px 0 0}
-@media(max-width:360px){.fragen.zw5.zhor,.fragen.zw5.zkw{grid-template-columns:repeat(5,1fr)}.zhor small{display:none}}
+/* Protokoll: Uhrzeit mit Sekunden, Punkt in der Farbe des Eintrags, Text daneben */
+.log.prot{grid-template-columns:62px 12px minmax(0,1fr);align-items:start;gap:8px}.log.prot time{font-variant-numeric:tabular-nums}.log.prot .pkt{color:var(--t);margin-top:6px}
+/* Zahl und Einheit auf einer Zeile */
+nb-z{white-space:nowrap}
 /* Probe, Annahmen, Übernahme (Audit V2) */
 .anband{margin:12px 18px 2px;padding:11px 12px;border-radius:14px;border:1px solid rgba(199,166,255,.55);background:linear-gradient(180deg,rgba(199,166,255,.16),rgba(199,166,255,.07));color:#eef7ff;font-size:13px}
 .anband.ausgang{border-color:rgba(255,207,128,.6);background:rgba(255,207,128,.1)}.anband.echt{border-color:rgba(160,182,200,.45);background:rgba(160,182,200,.08)}
@@ -671,5 +575,243 @@ label.feld input,label.feld>span{flex:none}
 .vgl{margin-top:12px;padding:11px 12px;border-radius:14px;border:1px solid rgba(199,166,255,.45);background:rgba(199,166,255,.07)}.vgl p{margin:6px 0 0;font-size:13px}.vgl p:first-child{margin-top:0}
 .nw{display:grid;grid-template-columns:minmax(128px,30%) 1fr;gap:5px 12px;margin:10px 0 4px;font-size:13px}.nw dt{color:#9fb6c7}.nw dd{margin:0;color:#eef7ff;overflow-wrap:anywhere}
 @media (max-width:520px){.ekz dl,.nw{grid-template-columns:1fr;gap:1px 0}.ekz dd,.nw dd{margin-bottom:6px}}
+/* ---- Stadt von Rand zu Rand · Vollbild ---- */
+/* Zwei Bilder, eine Stadt: innen das scharfe Bild (2600 × 1700), ringsum das Umland (5200 × 3600). Die Tönung steckt schon in den Bildern, ein weicher Rand auch: kein Filter, keine Maske, also schneller beim Zoomen. */
+#welt>img{filter:none;mask-image:none;-webkit-mask-image:none}
+#welt>#umland{inset:auto;left:-1300px;top:-950px;width:5200px;height:3600px;max-width:none}
+#stadt{background:#07131e}
+#szene:before{background:linear-gradient(#050f1b8c 0,transparent 13%,transparent 84%,#04101da6 100%)}
+
+/* Der Knopf „Vollbild“ steht mit seinem Namen da, nicht nur als Zeichen */
+#werkzeug .wt{width:auto;padding:0 10px 0 8px;gap:7px;font-size:12.5px;font-weight:620;color:#e3f1fa}
+#werkzeug .wt .ico{width:17px;height:17px}
+#werkzeug .wt.an{color:var(--gold);background:#f1ca7e1c}
+@media(max-width:1180px){#rahmen:not(.voll) #werkzeug .wt span{display:none}#rahmen:not(.voll) #werkzeug .wt{width:34px;padding:0}}
+
+/* ---- Vollbild: Die Stadt liegt unter allem, Kopf und Leisten schweben darüber ---- */
+#rahmen.voll{--kopf:54px;--rechts:0px;display:block;position:fixed;inset:0;height:auto;min-height:0;padding:0;overflow:hidden;background:#07131e;z-index:5}
+#rahmen.voll.tafel{--rechts:calc(clamp(330px,23vw,420px) + 24px)}
+#rahmen.voll #flaeche{position:absolute;inset:0;display:block}
+#rahmen.voll #stadt{position:absolute;inset:0;height:auto}
+#rahmen.voll header{position:absolute;left:0;right:0;top:0;height:var(--kopf);border:0;z-index:12;pointer-events:none;background:linear-gradient(#06101bf2,#06101bcc 62%,#06101b00)}
+#rahmen.voll header>*{pointer-events:none}
+#rahmen.voll header button,#rahmen.voll header a{pointer-events:auto}
+#rahmen.voll nav{background:#0a1928d9}
+#rahmen.voll #zband{position:absolute;z-index:11;left:4px;right:var(--rechts);top:var(--kopf);min-height:26px;background:none;border:0;padding:0 12px;pointer-events:none;text-shadow:0 1px 5px #04101d,0 0 2px #04101d}
+#rahmen.voll #zband button{pointer-events:auto;text-shadow:none}
+/* Auf der Stadt braucht der kleine Text einen ruhigen Grund */
+#rahmen.voll #zband:not(.aus):not(.da) .zb1,#rahmen.voll #zband:not(.aus):not(.da) .zb3{background:#081421db;border-radius:8px;padding:3px 9px;text-shadow:none}
+#rahmen.voll #zband:not(.aus):not(.da) .zb3{padding:2px 3px 2px 9px;flex:0 0 auto}
+/* nie zweizeilig: Wird es eng, kürzt sich „Kopie vom …“, das Wort „Nicht verbunden“ bleibt */
+#rahmen.voll #zband:not(.aus):not(.da){flex-wrap:nowrap}
+#rahmen.voll #zband:not(.aus):not(.da) .zb1{flex:0 1 auto;overflow:hidden}
+#rahmen.voll #zband:not(.aus):not(.da) .zb1 span{overflow:hidden;text-overflow:ellipsis}
+#rahmen.voll #zband.aus,#rahmen.voll #zband.da{left:16px;right:calc(var(--rechts) + 16px);padding:6px 12px;border-radius:10px;text-shadow:none}
+#rahmen.voll #zband.aus{background:#2a2008f2;border:1px solid #7b642f}
+#rahmen.voll #zband.da{background:#0b2927f2;border:1px solid #2e8a75}
+#rahmen.voll #zst{top:calc(var(--kopf) + 30px)}
+#rahmen.voll #werte{top:calc(var(--kopf) + 48px)}
+#rahmen.voll #legL{top:calc(var(--kopf) + 112px)}
+#rahmen.voll #werkzeug{top:calc(var(--kopf) + 34px);right:calc(var(--rechts) + 16px)}
+#rahmen.voll #ebenen{top:calc(var(--kopf) + 84px);right:calc(var(--rechts) + 16px)}
+#rahmen.voll #zeit{left:max(16px,calc((100% - var(--rechts) - 1240px) / 2));right:calc(var(--rechts) + max(16px,calc((100% - var(--rechts) - 1240px) / 2)));bottom:20px}
+#rahmen.voll #meldung,#rahmen.voll #toast{left:calc((100% - var(--rechts)) / 2)}
+#rahmen.voll #meldung{bottom:106px}
+#rahmen.voll #toast{top:calc(var(--kopf) + 40px)}
+#rahmen.voll #folgK{right:calc(var(--rechts) + 16px);bottom:106px}
+#rahmen.voll #tourBar{right:var(--rechts);top:calc(var(--kopf) + 34px)}
+#rahmen.voll #innen{padding-top:calc(var(--kopf) + 28px);padding-right:var(--rechts)}
+#rahmen.voll #szene:before{background:linear-gradient(transparent 78%,#04101d99 100%)}
+#rahmen.voll .vaus{color:#ffe7b8;border-color:#7b642f;background:#2a2413;font-weight:640}
+#rahmen.voll .vaus .ico{color:var(--gold)}
+/* Die Tafel „Details“: im Vollbild eine Karte über der Stadt, zum Auf- und Zuklappen */
+#rahmen.voll #seite{display:none}
+#rahmen.voll.tafel #seite{display:block;position:absolute;z-index:10;top:calc(var(--kopf) + 4px);right:12px;bottom:22px;width:clamp(330px,23vw,420px);border:1px solid #294052;border-radius:14px;box-shadow:0 18px 50px #000a;animation:tafelAuf .28s cubic-bezier(.2,.7,.2,1) both}
+@keyframes tafelAuf{from{opacity:0;transform:translateX(18px)}}
+#rahmen.voll.menue #leiste{display:flex;z-index:20}
+/* Breiter Bildschirm: die Zahlen rücken in die Ecke, „Nicht verbunden“ steht daneben, die Farben unten links. So bleibt das Haus der Geschäftsführung frei. */
+@media(min-width:1400px){
+#rahmen.voll #zst{top:calc(var(--kopf) + 4px)}#rahmen.voll #werte{top:calc(var(--kopf) + 22px)}
+#rahmen.voll #zband:not(.aus):not(.da) .zb1{margin-left:392px}
+#rahmen.voll #zband.aus,#rahmen.voll #zband.da{left:404px}
+#rahmen.voll #legL{top:auto;bottom:110px}
+}
+@media(min-width:2080px){#rahmen.voll #legL{bottom:24px}}
+@media(max-width:1390px){#rahmen.voll .vaus span{display:inline}}
+@media(max-width:1180px){#rahmen.voll .vaus span{display:none}}
+
+/* Tablet und Telefon quer */
+@media(max-width:950px){
+#rahmen.voll{--kopf:50px}#rahmen.voll.tafel{--rechts:0px}
+#rahmen.voll header{grid-template-rows:none}
+#rahmen.voll #stadt{height:auto}
+#rahmen.voll.tafel #seite{top:auto;left:0;right:0;bottom:0;width:auto;height:53dvh;border-radius:16px 16px 0 0;border-width:1px 0 0;z-index:14;padding-bottom:16px;animation-name:tafelHoch}
+#rahmen.voll.tafel #innen{bottom:calc(53dvh - 16px);padding-bottom:16px}
+#rahmen.voll.tafel #zeit,#rahmen.voll.tafel #meldung,#rahmen.voll.tafel #folgK{display:none}
+}
+@keyframes tafelHoch{from{opacity:0;transform:translateY(24px)}}
+@media(max-width:950px) and (min-width:741px){#rahmen.voll .rechts .knopf:not(.vaus):not(.live){display:none}}
+/* Telefon hoch: eine Zeile oben (die vier Ansichten und „beenden“), alles andere gehört der Stadt */
+@media(max-width:740px){
+#rahmen.voll{--kopf:46px}
+#rahmen.voll header{height:var(--kopf);grid-template-columns:minmax(0,1fr) auto;grid-template-rows:var(--kopf);padding:0 6px;gap:6px;align-items:center}
+#rahmen.voll .marke{display:none}
+#rahmen.voll nav{grid-column:1;grid-row:1;padding:2px}
+#rahmen.voll nav button{padding:8px 1px;font-size:11.5px;gap:4px}
+#rahmen.voll .rechts{grid-column:2;grid-row:1}
+#rahmen.voll .rechts>:not(.vaus){display:none}
+#rahmen.voll .vaus{padding:9px}
+#rahmen.voll #stadt{height:auto}
+#rahmen.voll #zband{padding:0 4px;flex-wrap:nowrap;gap:4px;left:4px;right:4px}
+#rahmen.voll #zband:not(.aus):not(.da) .zb1 span{display:none}
+#rahmen.voll #szene:before{background:linear-gradient(#07131e 168px,#07131e00 300px,#07131e00 76%,#04101dcc 100%)}
+#rahmen.voll.tafel #szene:before{background:linear-gradient(#07131ecc 60px,#07131e00 190px)}
+#rahmen.voll #zst{top:calc(var(--kopf) + 24px)}
+#rahmen.voll #werte{top:calc(var(--kopf) + 42px)}
+#rahmen.voll #werkzeug{top:calc(var(--kopf) + 26px);right:8px}
+#rahmen.voll #ebenen{top:calc(var(--kopf) + 130px);right:8px}
+#rahmen.voll #zeit{left:7px;right:7px;bottom:22px}
+#rahmen.voll #meldung{bottom:94px}
+#rahmen.voll #folgK{right:8px;bottom:134px}
+#rahmen.voll #tourBar{top:var(--kopf)}
+#rahmen.voll #werkzeug .wt span{display:none}#rahmen.voll #werkzeug .wt{width:34px;padding:0}
+}
+/* Telefon quer: niedrig, also alles eine Stufe flacher */
+@media(max-height:520px){
+#rahmen.voll{--kopf:44px}
+#rahmen.voll #zband{display:none}
+#rahmen.voll #zst{top:calc(var(--kopf) + 2px)}#rahmen.voll #werte{top:calc(var(--kopf) + 20px);padding:6px 0}
+#rahmen.voll #legL{display:none}
+#rahmen.voll #werkzeug{top:calc(var(--kopf) + 4px)}
+#rahmen.voll #zeit{bottom:18px;padding:7px 12px}
+#rahmen.voll #meldung{display:none}
+#rahmen.voll.tafel #seite{top:var(--kopf);left:auto;right:8px;bottom:18px;width:min(46vw,380px);height:auto;border-width:1px;border-radius:12px}
+#rahmen.voll.tafel{--rechts:calc(min(46vw,380px) + 12px)}
+#rahmen.voll.tafel #innen{bottom:0;padding-top:var(--kopf)}
+}
+/* Die Räume eines Gebäudes: Der weiche Schatten der Zeichnung lag auf großen Bildschirmen über den Reitern, sie nahmen den Klick nicht an */
+#schnitt svg{pointer-events:none}#schnitt svg [data-raum],#schnitt svg [data-ding],#schnitt svg [data-do],#schnitt svg [role="button"]{pointer-events:auto}
+#raumtabs{position:relative;z-index:2}
+/* Nicht gelesen ist kein 0: kleiner und in Gelb, damit es nicht wie eine Zahl aussieht */
+.bahnz strong.ngl{font-size:12px;font-weight:620;color:#ffcf80;white-space:nowrap}
+/* Die kurze Meldung trägt die Farbe ihres Inhalts */
+#toast.x{background:#3a1d20;border-color:#ff8974;color:#ffe3dd}#toast.x .ico{color:#ff8974}#toast.w{background:#33291a;border-color:#ffcf80;color:#fff1d6}#toast.w .ico{color:#ffcf80}
+/* Motor 4: Wer bekommt die Person? */
+.wbek{margin-top:12px;padding-top:11px;border-top:1px solid rgba(255,255,255,.08)}
+.wbek h4{font-size:12.5px;letter-spacing:.2px;color:#dbe7f1;margin:0 0 4px;font-weight:650}
+.wbk{margin:8px 0 10px}.wbk>p{font-size:12.5px;color:#c8d7e3;margin:0 0 6px}.wbk>p b{color:#fff}
+.wbk ul{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+.wbk li{display:flex;gap:9px;align-items:flex-start;font-size:12.5px;line-height:1.35;color:#c8d7e3;padding:7px 10px;border-radius:9px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.07)}
+.wbk li i{flex:none;width:9px;height:9px;border-radius:50%;margin-top:4px;background:#83baff}
+.wbk li.hat i{background:#61ebc5}.wbk li.offen i,.wbk li.ohne i{background:#ff8974}
+.wbk li span{min-width:0;overflow-wrap:anywhere}.wbk li nb-t{min-width:0;overflow-wrap:anywhere}.wbk li b{color:#fff;font-weight:650}
+.wbk li small{display:block;margin-top:2px;font-size:12px;color:#a9c6ff}.wbk li.hat small{color:#61ebc5}.wbk li.offen small,.wbk li.ohne small{color:#ff8974}
+/* F-ZEIT · Audit vom 23.12. · Motoren 6, 7, 8, 9: Register der Vorhersagen, Verlauf in der Kopie, Kosten gegen Ist, Gedächtnis auf Dauer, Alter der Kopie */
+
+/* ---- die drei Arten eines Eintrags: ein Wort, eine Farbe, eine Linie ---- */
+.zart{display:inline-block;font-style:normal;font-size:10.500px;font-weight:650;letter-spacing:.01em;border-radius:5px;padding:1px 6px;margin-right:5px;line-height:1.5;white-space:nowrap;vertical-align:1px}
+.zart.a-fest{color:var(--gelb);border:1px solid color-mix(in srgb,var(--gelb) 55%,transparent);background:color-mix(in srgb,var(--gelb) 13%,transparent)}
+.zart.a-rueck{color:var(--blau);border:1px solid color-mix(in srgb,var(--blau) 55%,transparent);background:color-mix(in srgb,var(--blau) 12%,transparent)}
+.zart.a-heute{color:var(--gelb);border:1px dotted var(--gelb);background:transparent}
+
+/* ---- Kopf: Vergleiche je Frist ---- */
+.zkopfK .kz small span{display:block;color:#7f97aa;font-size:10.500px;margin-top:1px}
+
+/* ---- Wahl der Frist mit der Zahl der Vergleiche ---- */
+.fragen.zrf button{gap:2px;padding:8px 4px;font-size:12.500px}
+.fragen.zrf button small{font-size:10.500px;font-weight:500;color:#8fa5b6}
+.fragen.zrf .an small{color:inherit;opacity:.85}
+
+/* ---- eine Zeile des Registers: links die Zahl der Vergleiche, rechts was verglichen wurde ---- */
+.zregl{display:grid;gap:7px;margin-top:10px}
+.zreg{display:grid;grid-template-columns:64px minmax(0,1fr);gap:11px;align-items:start;border:1px solid #2a4255;border-left:3px solid var(--blau);border-radius:9px;padding:9px 11px 9px 9px;background:#0b1a2a}
+.zreg.a-fest{border-left-color:var(--gelb)}
+.zreg.a-kost{border-left-color:var(--lila)}
+.zreg.null{border-left-style:dashed;background:#0a1622}
+.zreg-n{text-align:center;padding-top:1px}
+.zreg-n b{display:block;font-size:21px;font-weight:640;line-height:1.1;color:#eef7ff}
+.zreg.null .zreg-n b{color:#8fa5b6}
+.zreg-n small{display:block;font-size:10.500px;color:#8fa5b6;margin-top:2px}
+.zreg-t>b{display:block;font-size:13px;font-weight:600;line-height:1.35}
+.zreg-t>span{display:block;margin-top:3px;font-size:12.500px;line-height:1.45;color:#c9d8e4}
+.zreg-t>span b{color:#eef7ff;font-weight:620}
+.zreg-t>small{display:block;margin-top:4px;font-size:11px;line-height:1.4;color:#7f97aa}
+
+/* ---- was die Regel heute ansagt ---- */
+.zheutel{display:grid;gap:6px;margin:8px 0 6px}
+.zheute{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;align-items:baseline;border:1px dotted color-mix(in srgb,var(--gelb) 60%,transparent);border-radius:9px;padding:7px 10px;background:#0b1a2a;min-width:0}
+.zheute span{font-size:12.500px;color:#dbe8f2}
+.zheute b{font-size:14.500px;font-weight:640;white-space:nowrap}
+.zheute small{grid-column:1/-1;font-size:11px;line-height:1.35;color:#7f97aa;margin-top:2px}
+.zregB>.mini{margin-top:4px;padding-left:0;text-align:left}
+
+/* ---- Verlauf in der Kopie ---- */
+.zmassl{display:grid;gap:6px;margin-top:9px}
+.zmass{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:baseline;border:1px solid #223749;border-radius:9px;padding:8px 11px;background:#0b1a2a}
+.zmass>b{font-size:13px;font-weight:600}
+.zmass .zm-z{font-size:11.500px;color:#dbe8f2;white-space:nowrap;text-align:right}
+.zmass .zm-n{grid-column:1/-1;font-size:12px;color:var(--blau)}
+.zmass>small{grid-column:1/-1;font-size:11.500px;line-height:1.42;color:#8fa5b6}
+
+/* ---- Register im Fenster ---- */
+.zregtab td{vertical-align:top;white-space:nowrap}
+.zregtab td small{color:#7f97aa;font-size:10.500px}
+.zregtab tr[data-stand="offen"] td,.zregtab tr[data-stand="luecke"] td{color:#a9bdcc}
+.zregtab tr[data-art="heute"] td:first-child{border-left:2px dotted var(--gelb)}
+.zregtab tr[data-art="fest"] td:first-child{border-left:2px solid var(--gelb)}
+.zregtab tr[data-art="rueck"] td:first-child{border-left:2px solid var(--blau)}
+
+/* ---- Liste für die Entwicklung ---- */
+.log.zmuss{grid-template-columns:18px 14px 1fr}
+.log.zmuss time{color:var(--blau)}
+
+/* ---- Telefon ---- */
+@media(max-width:700px){
+  .zreg{grid-template-columns:52px minmax(0,1fr);gap:9px;padding:8px 9px 8px 7px}
+  .zreg-n b{font-size:19px}
+}
+
+/* ---- Gedächtnis auf Dauer ---- */
+.breit .tab.ged-dt{min-width:0}
+.ged-dt td,.ged-dt th{padding:6px 4px;font-size:12px;border-bottom:1px solid #223749}
+.ged-dt th{font-weight:580;color:var(--soft);line-height:1.25;vertical-align:bottom}
+.ged-dt tfoot td{font-weight:640;color:#eef7ff;border-top:1px solid #3a556b;border-bottom:0}
+.ged-dt tr.ged-lauf td{color:#8fa5b6}
+.ged-dt td small{font-size:10.500px;color:#7f97aa}
+.ged-bed{display:inline-block}
+.ged-bed small{color:#9fb6c7}
+.breit .tab.zregtab{min-width:640px}
+.zregtab td,.zregtab th{padding:7px 6px;font-size:12px}
+
+/* ---- Autopilot: Alter der Kopie, Wiederaufnahme, Spur der Freigabe, Bindung ---- */
+.ap-weiter{margin-top:10px;border:1px solid color-mix(in srgb,var(--rot) 45%,#2a4255);border-radius:10px;padding:9px 11px;background:#0b1a2a}
+.ap-weiter>b{display:block;font-size:12.500px;font-weight:620;margin-bottom:2px}
+.ap-bed{display:grid;grid-template-columns:20px minmax(0,1fr);gap:8px;align-items:start;padding-top:7px}
+.ap-bed i{color:var(--t);display:grid;place-items:center;margin-top:1px}
+.ap-bed i .ico{width:15px;height:15px}
+.ap-bed b{display:block;font-size:12.500px;font-weight:600;color:var(--t)}
+.ap-bed small{display:block;font-size:11.500px;line-height:1.4;color:#a9bdcc;margin-top:1px}
+.ap-spur{margin-top:10px;border:1px solid color-mix(in srgb,var(--mint) 40%,#2a4255);border-radius:10px;padding:8px 11px;background:#0b1a2a}
+.ap-spur b{display:block;font-size:11.500px;font-weight:600;color:var(--mint)}
+.ap-spur span{display:block;font-size:13px;font-weight:600;margin-top:1px}
+.ap-spur small{display:block;font-size:11.500px;line-height:1.4;color:#a9bdcc;margin-top:2px}
+.hinw.ap-mensch{margin-top:10px}
+.ap-mensch2{border-left:3px solid var(--soft);padding-left:9px}
+.kleinp.ap-bind{display:flex;gap:6px;align-items:flex-start;color:#c9d8e4}
+.kleinp.ap-bind .ico{width:13px;height:13px;flex:none;margin-top:2px;color:var(--soft)}
+
+/* ---- Wissen von damals: Probe der Regel (kein Vergleich) ---- */
+.zart.a-probe{background:transparent;border:1px dashed color-mix(in srgb,var(--soft) 70%,transparent);color:#b9c9d6}
+.zprobeT{display:block;margin-top:6px;padding:6px 8px;border-left:2px dashed color-mix(in srgb,var(--soft) 70%,transparent);background:#0a1826;border-radius:0 8px 8px 0;font-size:11.500px;line-height:1.45;color:#a9bdcc}
+.zprobeT b{color:#d7e3ec;font-weight:600}
+.zregtab tr[data-art="probe"] td{color:#a9bdcc}
+.zregtab .zbel{color:#93a9ba}
+.zregtab tr[data-art="rueck"] .zbel{color:var(--mint)}
+/* Register: die letzte Spalte (Grundlage) darf umbrechen, damit sie auf einem breiten Bildschirm ganz zu sehen ist */
+.zregtab td:last-child,.zregtab th:last-child{white-space:normal;text-align:left;min-width:170px;max-width:250px;padding-left:12px}
+.zregtab td:last-child small{display:block;line-height:1.35;margin-top:2px}
+.breit .tab.zregtab{min-width:780px}
+/* das Fenster des Registers ist breiter als die anderen, damit die Tabelle auf einem breiten Bildschirm ohne Schieben zu lesen ist (sonst: schieben) */
+#fenster:has(.zregtab){max-width:min(1060px,94vw);width:min(1060px,94vw)}
 
 #zurApp{display:inline-flex;align-items:center;gap:7px;color:inherit;text-decoration:none;border-radius:8px;padding:4px 6px;margin:-4px -6px}#zurApp span{font-size:22px;line-height:1;color:#ffe1a0;opacity:.8}#zurApp:hover span,#zurApp:focus-visible span{opacity:1}#zurApp:focus-visible{outline:2px solid #83baff;outline-offset:2px}
