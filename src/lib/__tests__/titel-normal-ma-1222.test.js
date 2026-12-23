@@ -81,7 +81,9 @@ describe("③ les hôtes contre h90", () => {
     "src/modules/ma-profil/ProfilMaquette.jsx": [['import { wortOderWartet } from "../../lib/ehrlicheRueckmeldung.js"; ', "", 1],
       ['toast(tt(wortOderWartet("Profilfoto gespeichert", "foto:" + me.id)));', 'toast(tt("Profilfoto gespeichert"));', 2],
       ['toast(tt(wortOderWartet("✓ Fahrzeug-Anfrage gesendet — der Fuhrpark meldet sich", FUHRPARK_KEY)));', 'toast("✓ " + tt("Fahrzeug-Anfrage gesendet — der Fuhrpark meldet sich"));', 1]],
-    "src/modules/ma-design/MaKopfTor.jsx": [[' import { maKartenStil } from "../../lib/maKarten1222.jsx";   // css:v2_ma_karten_1222 (AUS : null)', "", 1], ["{maKartenStil()}", "", 1]],
+    "src/modules/ma-design/MaKopfTor.jsx": [[' import { maKartenStil } from "../../lib/maKarten1222.jsx";   // css:v2_ma_karten_1222 (AUS : null)', "", 1], ["{maKartenStil()}", "", 1],
+      // MA-TELEFON (23.12.2026) : « App installieren » (app:installieren_menue_1223, AUS)
+      [' import AppInstallieren from "../pwa/AppInstallieren.jsx";', "", 1], ['<AppInstallieren form="ma" icon={<Ic n="plus" />} />', "", 1]],
     "src/modules/datencenter/components/DatencenterView.jsx": [["heuteIso, jahrStelle }", "heuteIso }", 1], ["year: jahrStelle()", 'year: "2-digit"', 2]],
   };
   const ohneFremd = (p) => {

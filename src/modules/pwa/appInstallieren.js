@@ -9,7 +9,7 @@
 //  Banc : __tests__/app-installieren-menue-1223.test.jsx
 // ============================================================
 import { schalterAn } from "../../data/backendFlag.js";
-import { istInstalliert } from "./ziehenZumAktualisieren.js";
+import { istInstalliert } from "../geraet/berechtigungen.js";
 
 export const SCHALTER_APP_INSTALLIEREN = "app:installieren_menue_1223";
 export const MARKE_INSTALLIERT = "josan:pwa:installiert";
