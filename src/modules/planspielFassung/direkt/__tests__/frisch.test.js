@@ -96,6 +96,20 @@ describe('Kopie des Geräts im Dauerlauf', () => {
     netz.aus = () => false; da = true; await warte(150); expect(st).toHaveLength(2); expect(st[1].nichtGelesen).toEqual([]); const n = gefragt; await warte(100); expect(gefragt).toBe(n); d.halt()
     _leseFehlerVergessen(); netz.aus = () => true; const e = bau({ teile: viele(keys.slice(0, 1)), wiederMs: [100000], lebt, lebtMs: 30 }); await e.d.start(); await warte(100); expect(gefragt).toBe(n); e.d.halt()
   })
+  it('kommt der Server mitten im Nachlesen zurück, wird bis zum letzten Teil gefragt, auch wenn nur noch einer fehlt ; antwortet er und nichts heilt, hört das Fragen auf', async () => {
+    let gefragt = 0; const kaputt = new Set(['0', '1', '2', '3', '4']), lebt = async () => { gefragt++; return true }, t = [...kaputt].map((n) => T('t' + n, [], ['W' + n], ['tab' + n], async () => { if (kaputt.has(n)) throw new Error('Störung'); return { ['W' + n]: 1 } }))
+    const { d, st } = bau({ teile: t, wiederMs: [100000], lebt, lebtMs: 30 }); await d.start(); for (const n of ['0', '1', '2', '3']) kaputt.delete(n); await warte(45); expect(st.at(-1).nichtGelesen.map((x) => x.name)).toEqual(['t4'])
+    kaputt.clear(); await warte(80); expect(st.at(-1).nichtGelesen).toEqual([]); const n = gefragt; await warte(80); expect(gefragt).toBe(n); d.halt()
+    for (const k of '01234') kaputt.add(k); gefragt = 0; const e = bau({ teile: t, wiederMs: [100000], lebt, lebtMs: 10 }); await e.d.start(); await warte(250); expect(gefragt).toBe(3); expect(e.st).toHaveLength(4); e.d.halt()
+  })
+  it('der Server fällt schon in der ersten der zwei Zeiten einer Öffnung: auch dann wird leise gefragt, und alles kommt von selbst', async () => {
+    let da = false, gefragt = 0; const lebt = async () => { gefragt++; return da }, l = (name, liefert, key, mehr) => T(name, [], [liefert], ['app_state#' + key], async () => ({ [liefert]: await lies(key) }), mehr)
+    const t = [l('a', 'D1', 'state:a'), l('b', 'D2', 'state:b'), l('c', 'Z_kern', 'state:c'), l('d', 'D', 'state:d'), l('e', 'E', 'state:e')]; for (const k of 'abcde') netz.wert['state:' + k] = k
+    netz.aus = () => true; const { d, st } = bau({ teile: t, wiederMs: [100000], inZweiZeiten: () => true, lebt, lebtMs: 30 }); await d.start(); expect(st.some((s) => s.erst)).toBe(false); expect(st.at(-1).nichtGelesen).toHaveLength(5); await warte(110); expect(gefragt).toBeGreaterThan(1)
+    netz.aus = () => false; da = true; await warte(150); expect(st.at(-1).nichtGelesen).toEqual([]); expect(st.at(-1).K.werte.get('D1')).toBe('a'); const n = gefragt; await warte(80); expect(gefragt).toBe(n); d.halt()
+    // nur die erste Zeit fällt, die zweite liest schon wieder
+    _leseFehlerVergessen(); let n2 = 0; netz.aus = () => ++n2 <= 3; const e = bau({ teile: t, wiederMs: [40], inZweiZeiten: () => true, lebt, lebtMs: 30 }); await e.d.start(); await warte(250); expect(e.st.at(-1).nichtGelesen).toEqual([]); e.d.halt()
+  })
   it('nach dem Ende hört niemand mehr zu', async () => { const { d, st } = bau(); netz.aus = () => true; await d.start(); d.halt(); netz.aus = () => false; for (const k of Object.keys(netz.wert)) await lies(k); await warte(30); expect(st).toHaveLength(1) })
   it('ohne Ausfall liest der Durchgang genau so oft wie vorher', async () => { const { d } = bau(); await d.start(); expect(netz.rufe).toBe(3); d.halt() })
 })

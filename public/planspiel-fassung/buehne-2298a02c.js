@@ -47,12 +47,16 @@ const DIREKTKERN = (() => {
     if (a.fall && b.fall) for (const id in b.fall) { const n = b.fall[id], v = a.fall[id]; if (!v) l.push({ art: 'fall', t: n.n, u: 'Neuer Fall', k: n.ort, fall: id }); else if (v.z !== n.z || v.w !== n.w || v.s !== n.s) l.push({ art: 'fall', t: n.n, u: v.w !== n.w ? 'Jetzt dran: ' + n.w : v.z !== n.z ? 'Vorher ' + (ZW[v.z] || 'offen') + ', jetzt ' + (ZW[n.z] || 'offen') : 'Der Fall ist weitergegangen', k: n.ort, fall: id }); else continue; if (n.ort) hell.add(n.ort); }
     if (a.fall && b.fall) for (const id in a.fall) if (!b.fall[id]) { l.push({ art: 'weg', t: a.fall[id].n, u: 'Steht nicht mehr in der Liste der offenen Fälle', k: a.fall[id].ort }); if (a.fall[id].ort) hell.add(a.fall[id].ort); }
     for (const k in b.ding) { const n = b.ding[k], v = a.ding[k]; if (v && v.z !== n.z) l.push({ art: 'ding', t: n.n, u: (n.u ? n.u + ' · ' : '') + 'vorher ' + (ZW[v.z] || '–') + ', jetzt ' + (ZW[n.z] || '–'), k: n.ort, ding: n.i }); }
+    /* Eine Schicht mit neuer Uhrzeit hat einen neuen Schlüssel. Gleicher Ort, gleicher Tag, gleiche Arbeit, genau eine weg und genau eine neu: Dann ist es dieselbe, und die Liste nennt beide Zeiten. */
+    const weg = {}, neu = {}, zeit = u => (UHRZ.exec(u || '') || [''])[0].slice(2); for (const k in a.ding) if (!(k in b.ding) && SCH.test(k)) (weg[weich(k)] = weg[weich(k)] || []).push(k); for (const k in b.ding) if (!(k in a.ding) && SCH.test(k)) (neu[weich(k)] = neu[weich(k)] || []).push(k);
+    for (const w in weg) if (weg[w].length === 1 && neu[w] && neu[w].length === 1) { const v = a.ding[weg[w][0]], n = b.ding[neu[w][0]], z = zeit(v.u); if (!z || !zeit(n.u) || z === zeit(n.u)) continue; l.push({ art: 'ding', t: n.n, u: n.u + ' · vorher ' + z + ' Uhr', k: n.ort, ding: n.i }); if (n.ort) hell.add(n.ort); }
     for (const k in b.haus) if (a.haus[k] !== b.haus[k]) hell.add(k);
     return { l, hell: [...hell], zahl: Object.keys(b.zahl).filter(k => k in a.zahl && a.zahl[k] !== b.zahl[k]) };
   }
   /* Den gleichen Platz in der neuen Lesung finden: Personen, Baustellen und Dinge haben nur eine Stelle in der Liste, und die kann sich verschieben. */
+  const SCH = /^schicht\|/, UHRZ = /, \d\d:\d\d(–\d\d:\d\d)?/, weich = k => String(k).replace(/#\d+$/, '').replace(UHRZ, '');
   function schluessel(l, f) { const n = new Map(); return l.map(q => { const k = f(q), i = n.get(k) || 0; n.set(k, i + 1); return k + (i ? '#' + i : ''); }); }
-  return { NACH, nach, ohneNach, BLOECKE, STUMM, ms, uhr, tag, stand, nachricht, gleich, lage, unterschied, schluessel };
+  return { NACH, nach, ohneNach, BLOECKE, STUMM, ms, uhr, tag, stand, nachricht, gleich, lage, unterschied, schluessel, weich };
 })();
 /* ---------- Die Bühne: tauscht die Daten, ohne dass die Ansicht springt ----------
    Die Seite rechnet beim Start alles aus ihren Daten. Darum steht jede Lesung in einem eigenen Rahmen: Der neue baut sich unsichtbar auf,

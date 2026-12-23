@@ -381,7 +381,8 @@ function tagSchreibenAuf(s, ich, heute, datum, pTag, pVersion) {
   const tagGeplant = mitTagGeplant ? leerAlsNull(pTag.geplant) : null;
   // T-1 : un jour FUTUR n'est qu'une absence posée d'avance — urlaub ou frei, sans heures ni texte.
   const textVon = (e) => e && typeof e === "object" && FELDER.some((f) => typeof e[f] === "string" && e[f].trim() !== "");
-  if (datum > heute && (!["urlaub", "frei"].includes(status) || von != null || eintraege.some(textVon) || tagGeplant != null)) refus("Im Voraus nur Urlaub oder Frei, ohne Uhrzeit und ohne Text", "22023");
+  const schonDa = s.tage.some((g) => g.profil_id === ich && g.datum === datum);   // 20261223600000 : retirer SA propre absence posée d'avance
+  if (datum > heute && (!(["urlaub", "frei"].includes(status) || (status == null && schonDa)) || von != null || eintraege.some(textVon) || tagGeplant != null)) refus("Im Voraus nur Urlaub oder Frei, ohne Uhrzeit und ohne Text", "22023");
 
   const alt = s.tage.find((g) => g.profil_id === ich && g.datum === datum);
   // Kompakt : un texte NEUF exige la clé (le texte inchangé, ou null, passe toujours)

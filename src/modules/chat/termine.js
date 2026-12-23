@@ -97,7 +97,7 @@ async function rpc(name, args) {
 }
 
 export const termineRepository = Object.freeze({
-  lesen: (konvId) => vorabRuf("ma_chat_termine_lesen", REGEL.MA_KONTO, () => rpc("ma_chat_termine_lesen", { p_schluessel: terminSchluessel(konvId) })),
+  lesen: (konvId) => vorabRuf("ma_chat_termine_lesen", REGEL.MA_KONTO, () => rpc("ma_chat_termine_lesen", { p_schluessel: terminSchluessel(konvId) }), { gegenstand: String(konvId) }),
   anlegen: (konvId, id, { titel, ort, beginn }) => { const n = terminNormal({ titel, ort }); return rpc("ma_chat_termin_anlegen", { p_schluessel: terminSchluessel(konvId), p_id: id, p_titel: n.titel, p_beginn: beginn, p_ort: n.ort }); },
   zusagen: (id, ja) => rpc("ma_chat_termin_zusagen", { p_id: id, p_ja: !!ja }),
   absagen: (id) => rpc("ma_chat_termin_absagen", { p_id: id }),
