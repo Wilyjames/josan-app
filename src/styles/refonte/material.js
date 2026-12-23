@@ -228,4 +228,6 @@ ${alle(".sec .btn-ghost,.plan-toolbar .btn-ghost,.kf-lt-akt .btn-ghost,.kf-item 
 .shell .mat-mod .tbl:has(td .edp-del) :is(td,th){padding-left:6px;padding-right:6px}
 .shell .mat-mod .tbl:has(td .edp-del) td:is(:nth-child(2),:nth-child(6)) .inp.cell{min-width:176px}
 .shell .mat-mod .tbl td:last-child:has(>.edp-del){position:sticky;right:0;z-index:1;background:var(--flaeche)}}
+/* 23.12 · CSS-BUERO lot 10. Material-QR, Rückgabe : « ↩ Zurück » reste sur une ligne. */
+@media(min-width:641px){.shell [data-anker="material-artikel-zurueck"]{white-space:nowrap}}
 `;
