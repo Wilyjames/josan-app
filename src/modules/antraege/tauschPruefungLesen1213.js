@@ -5,7 +5,8 @@
 //  la règle dit alors « nicht prüfbar », jamais OK et jamais refusé.
 //  Les deux gardes du magasin (Zusage du collègue, Genehmigen) passent par ici ; clé AUS → null, sans rien lire.
 // ============================================================
-import { sGet } from "../../lib/storage.js";
+import { sGet, sGetStand } from "../../lib/storage.js";
+import { medizinVorab } from "../verwaltung/medizinUrteil.js";
 import { schichtLage } from "../../data/schichtTor.js";
 import { tauschPruefungAn, tauschSchichtLesen, tauschPruefen, zusageFehler, genehmigenFehler } from "./tauschPruefung1213.js";
 
@@ -17,26 +18,29 @@ export const STANDARD_LESER = Object.freeze({
   stammdaten: () => sGet("app:stammdaten", null),
   verwaltung: () => sGet("state:verwaltung", null),
   qualis: () => sGet("state:qualis", null),
+  abwesenheiten: async () => { const { wert, gefallen } = await sGetStand("state:antraege", []); return gefallen ? null : wert || []; },
 });
 
 /** Ce que la règle lit, pour un Tausch : { schicht, stammdaten, maFunktionen, qualis } (`null` = non lu). */
 export async function tauschPruefungDaten(antrag, { leser = STANDARD_LESER } = {}) {
   const a = antrag || {};
   const L = { ...STANDARD_LESER, ...(leser || {}) };
-  const [lage, stammdaten, verwaltung, qualis] = await Promise.all([
-    sicher(() => L.lage(a.schichtRef)), sicher(() => L.stammdaten()), sicher(() => L.verwaltung()), sicher(() => L.qualis()),
+  const [lage, stammdaten, verwaltung, qualis, abwesenheiten] = await Promise.all([
+    sicher(() => L.lage(a.schichtRef)), sicher(() => L.stammdaten()), sicher(() => L.verwaltung()), sicher(() => L.qualis()), sicher(() => L.abwesenheiten()),
   ]);
   return {
     schicht: lage && lage.gefunden && lage.week ? tauschSchichtLesen(lage.week, a.schichtRef, a) : { gefunden: false },
     stammdaten: stammdaten && typeof stammdaten === "object" ? stammdaten : null,
     maFunktionen: verwaltung && verwaltung.maFunktionen && typeof verwaltung.maFunktionen === "object" ? verwaltung.maFunktionen : null,
-    qualis: Array.isArray(qualis) ? qualis : null,
+    qualis: Array.isArray(qualis) ? qualis : null, abwesenheiten: Array.isArray(abwesenheiten) ? abwesenheiten : null,
+    dokumente: verwaltung && Array.isArray(verwaltung.dokumentTypen) ? { dokumentTypen: verwaltung.dokumentTypen, maDokumente: verwaltung.maDokumente || [] } : null,
   };
 }
 
 /** Le verdict complet pour un Tausch ; `bestaetigt` = { von } quand l'Einweisung est confirmée. */
 export async function tauschPruefungLaden(antrag, { bestaetigt = null, leser = STANDARD_LESER } = {}) {
-  return tauschPruefen({ antrag: antrag || {}, ...(await tauschPruefungDaten(antrag, { leser })), bestaetigt });
+  const daten = await tauschPruefungDaten(antrag, { leser });
+  return medizinVorab(() => tauschPruefen({ antrag: antrag || {}, ...daten, bestaetigt }));   // 23.12 : qui ne lit pas les pièces médicales attend le oui / non du serveur
 }
 
 /** Garde de la Zusage (« ja ») du collègue : le refus (a)/(b), ou null. AUS : null sans rien lire. */

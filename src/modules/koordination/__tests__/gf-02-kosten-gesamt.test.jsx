@@ -26,7 +26,7 @@ describe("GF-02 — Kosten gesamt", () => {
   it("avec Lohn : Kosten gesamt 5.000,00 €, Gewinn 5.000,00 €, Marge 50 %", () => {
     const html = rendre(false);
     expect(html).toMatch(/5\.000,00/);
-    expect(html).toMatch(/Marge 50%/);
+    expect(html).toMatch(/Marge 50 %/);
     expect(html).not.toMatch(/koordination\.gf\.geld-nicht-gemessen/);
   });
 });

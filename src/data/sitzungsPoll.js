@@ -82,7 +82,7 @@ export function sitzungsPoll({ lesen, ms, takt = (fn, t) => setInterval(fn, t), 
     return Promise.resolve(schlag());
   };
 
-  return { starten, halt, darf, laeuft: () => uhr != null };
+  return { starten, halt, darf, nochmal: schlag, laeuft: () => uhr != null };
 }
 
 // ============================================================

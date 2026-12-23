@@ -141,8 +141,8 @@ describe("HF9 · la carte du Leitstand dit vrai pour une Notfall-Tankung", () =>
   it("le Grund choisi par le Mitarbeiter se lit dans la pastille", () => {
     expect(LT).toContain('{motivInfo(a.motiv) ? " · " + tt(motivInfo(a.motiv).wort) : ""}');
   });
-  it("plus de « Berechnung folgt (offline eingereicht) » sur une Notfall-Tankung ; les autres demandes le gardent", () => {
-    expect(LT).toContain(': a.nachtraeglich ? null : <span>{tt("Berechnung folgt (offline eingereicht)")}</span>}');
+  it("aucune phrase de kilomètres sur une Notfall-Tankung ; les autres demandes disent « noch nicht berechnet », jamais « offline » (A4, 23.12)", () => {
+    expect(LT).toContain(': a.nachtraeglich ? null : <span>{tt("Kilometer noch nicht berechnet")}</span>}');
   });
   it("la pastille garde ses mots et son ancre", () => {
     expect(LT).toContain('data-anker="kraftstoff.anfrage-nachtraeglich">⚠ {tt("Nachträglich, zu prüfen")}: {euro(a.nachtraeglich.betrag)}');

@@ -103,7 +103,7 @@ export default function PapierkorbAnsicht({ drole = "", toast = () => {}, lesen 
           des Administrators das NICHT tut. Beides gehört zur Zusage. */}
       <p className="muted">{tt(PAPIERKORB_HINWEIS)}</p>
       {fehler && <div className="hint orange" role="alert" data-testid="papierkorb-fehler">{fehler} <button type="button" className="btn-ghost sm" data-testid="papierkorb-erneut" disabled={q.isFetching} title={q.isFetching ? tt("Lädt …") : ""} onClick={() => q.refetch()}>{tt("Erneut laden")}</button></div>}
-      {zeilen === null ? <div className="muted">{tt("Lädt …")}</div>
+      {zeilen === null ? !fehler && <div className="muted">{tt("Lädt …")}</div>
         : zeilen.length === 0 ? (fehler ? null : <div className="muted" data-testid="papierkorb-leer">{tt("Der Papierkorb ist leer.")}</div>)
         : (
           <div className="pk-rahmen"><table className="tbl tbl-karten pk-tbl"><thead><tr>

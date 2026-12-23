@@ -12,13 +12,11 @@ import { useMemo, useState } from "react"; import { secIkone } from "../../gemei
 import { useQuery } from "@tanstack/react-query";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import ZahlFeld from "../../../components/ZahlFeld.jsx";   // audit2 restes R1 : « 2,5 » ne devient plus « 25 »
 import { tt } from "../../../i18n.js";
-import { sGet } from "../../../lib/storage.js";
 import { euro } from "../../../lib/format.js";
 import { monthLabel } from "../../../lib/dates.js";
 import { geldLinie } from "../../../lib/lohn.js";
 import { queryClient } from "../../../data/queryClient.js";
-import { AZK_EINSTELLUNGEN_KEY } from "../azkEinstellungenRegel.js";
-import { AZK_EINSTELLUNGEN_QK, AZK_AUSZAHLUNG_KETTE_QK, azkAuszahlungKetteLesen } from "../useAzkAuszahlung.js";
+import { AZK_EINSTELLUNGEN_QK, AZK_AUSZAHLUNG_KETTE_QK, azkAuszahlungKetteLesen, azkEinstellungenLesen } from "../useAzkAuszahlung.js";
 import { azkEinstellungenRepository } from "../azkEinstellungen.js";
 import { azkEntscheidUebersicht } from "../azkAuszahlungMonat.js";
 import { ENTSCHEID_TEXT, monatVerschieben, azkVorschlagText } from "../azkMonatsentscheidRegel.js";
@@ -53,7 +51,7 @@ function Wahl({ id, ent, vorschlag, optionen, max, darf, onWahl, testid }) {
 }
 
 export default function AzkMonatsentscheid({ monat, sd, einsaetze, kategorienJeMaFuer, ist, befund = null, darf = false, monatZu = false, toast }) {
-  const einstQ = useQuery({ queryKey: AZK_EINSTELLUNGEN_QK, queryFn: () => sGet(AZK_EINSTELLUNGEN_KEY, []) });
+  const einstQ = useQuery({ queryKey: AZK_EINSTELLUNGEN_QK, queryFn: azkEinstellungenLesen });
   const ketteQ = useQuery({ queryKey: AZK_AUSZAHLUNG_KETTE_QK, queryFn: azkAuszahlungKetteLesen });
   const zeilen = useMemo(() => (einstQ.data === undefined || ketteQ.data === undefined ? [] : azkEntscheidUebersicht({ monat, sd, einsaetze, kategorienJeMaFuer, ist, befund,
     azkEinstellungen: Array.isArray(einstQ.data) ? einstQ.data : [], azkKorrekturen: (ketteQ.data && ketteQ.data.azkKorrekturen) || [], merk: (ketteQ.data && ketteQ.data.merk) || {} })),

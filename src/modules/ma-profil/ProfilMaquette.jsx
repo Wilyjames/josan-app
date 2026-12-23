@@ -34,7 +34,7 @@ import { qualisVon, qualisMit, qualisOhne, QUALIS_UNGELESEN_TEXT } from "../../l
 import { eigeneUnterweisungen } from "../../lib/eigene-unterweisungen.js";
 import { UNTERWEISUNG_QUELLE, unterweisungenAusAblage } from "../../lib/unterweisung-zeilen.js";
 import { treffpunktTeile } from "../../lib/treffpunkt.js";
-import { meineLohnabrechnungen, abrechnungenAnzeigen } from "../lohn/meineAbrechnungen.js";
+import { meineLohnabrechnungen, abrechnungenAnzeigen, abrechnungenUngelesen, ABRECHNUNGEN_UNGELESEN_TEXT } from "../lohn/meineAbrechnungen.js";
 import { meineDokumente, DOK_UNLESBAR } from "./meineDokumente.js";   // E7 433050 (K3 04-1) : SES pièces avec fichier, sous read_from[ma:meine_dokumente] AUS
 import { SCHRIFTEN, SCHRIFT_STUFEN, stufeVerschieben, normUi, lokaleAnzeigeLoeschen } from "../../lib/ui-schrift.js";
 import { getPushStatus, subscribeToPush, unsubscribeFromPush } from "../notifications/push.js";
@@ -50,7 +50,7 @@ import { fgPlanGeaendert, planEintraegeAm } from "../fahrgemeinschaft/logic.js";
 import { handfahrtenProfilAn, handfahrtenRepo } from "../fahrgemeinschaft/handfahrtenProfil.js";
 import { meineHandFahrten } from "../fahrgemeinschaft/meineFahrten.js";
 import DateiVorschau from "../../components/DateiVorschau.jsx";
-import { passwortFehlerText, dateiLaden, p57aAn, MA_PROFIL_P57A_SCHALTER, AENDERUNG_VORLAGE, antragVorlageSetzen, pwHinweisAn, pwHinweisText } from "../../ma/profilHilfen.js";
+import { passwortFehlerText, dateiLaden, p57aAn, MA_PROFIL_P57A_SCHALTER, AENDERUNG_VORLAGE, antragVorlageSetzen, pwHinweisAn, pwHinweisText, ohneAkteHilfeAn } from "../../ma/profilHilfen.js"; import { ProfilOhneAkte } from "./ProfilOhneAkte.jsx";
 export { p57aAn, MA_PROFIL_P57A_SCHALTER }; // eslint-disable-line react-refresh/only-export-components -- les helpers restent ici, bancs lisant la source
 import { readFromKarte as kastenKarte } from "../../data/backendFlag.js";
 import { startpunktMeldungSenden } from "../notifications/startpunktMeldung.js";
@@ -145,7 +145,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
   const [maVorschau, setMaVorschau] = useState(null);
   const [p1, setP1] = useState(""); const [p2, setP2] = useState(""); const [showP, setShowP] = useState(false); const [busyPw, setBusyPw] = useState(false);
   const [meineUw, setMeineUw] = useState(null);
-  const [vomServer, setVomServer] = useState(null);
+  const [vomServer, setVomServer] = useState(null); const [lohnGefragt, setLohnGefragt] = useState(false);
   const [meineDok, setMeineDok] = useState(null);   // E7 433050 : null = je ne sais pas, [] = rien (AUS compris)
   const [push, setPush] = useState(null); const [pushBusy, setPushBusy] = useState(false);
   const [ns, setNs] = useState(null);
@@ -212,7 +212,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
   useEffect(() => {
     if (!meId || viewAs) return undefined;
     let lebt = true;
-    meineLohnabrechnungen().then((r) => { if (lebt) setVomServer(r); }).catch(() => {});
+    meineLohnabrechnungen().then((r) => { if (lebt) { setVomServer(r); setLohnGefragt(true); } }).catch(() => { if (lebt) setLohnGefragt(true); });
     meineDokumente({ fehlerZeigen: true }).then((r) => { if (lebt) setMeineDok(r); }).catch(() => {});   // E7 433050 : la RPC se referme sur auth.uid() — jamais sous viewAs
     return () => { lebt = false; };
   }, [meId, viewAs]);
@@ -228,7 +228,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
   }, [viewAs, meId]);
   //  T44 · 42 C10 : un compte sans fiche se dit à la Diagnose, derrière
   //  `auth:konto_ohne_akte_hinweis`. AUS : rien du tout — l'écran d'aujourd'hui.
-  if (!me) { kontoOhneAkteMelden("ma-profil", meId); return <div className="mx-page mx-prof-page"><div className="mx-none">{tt("Profil nicht gefunden.")}</div></div>; }
+  if (!me && ohneAkteHilfeAn()) { kontoOhneAkteMelden("ma-profil", meId); return <ProfilOhneAkte toast={toast} nurLesen={!!viewAs} />; } /* ma:profil_ohne_akte_1223 */ if (!me) { kontoOhneAkteMelden("ma-profil", meId); return <div className="mx-page mx-prof-page"><div className="mx-none">{tt("Profil nicht gefunden.")}</div></div>; }
 
   // ---------- Stammdaten (NW-03, NW-05, NW-06) ----------
   const updMe = (extra) => {
@@ -522,7 +522,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
           </span>
           {l.fileId ? <button className="mx-mini" onClick={() => maAnsehen(l.fileId, "Lohn_" + l.monat + ".pdf")}>{tt("ansehen")}</button> : <span className="mx-mst p" data-wert="ohne-datei">{tt("Datei nicht mehr vorhanden")}</span>}
           {l.fileId ? <button className="mx-mini" onClick={() => down(l)}>{tt("Herunterladen")}</button> : null}   {/* REV 1111 : Datei freigegeben (fileId leer) → keine toten Knöpfe */}
-        </div>) : <div className="mx-none">{tt("Noch keine Lohnabrechnungen abgelegt — die Disposition stellt sie hier bereit.")}</div>}
+        </div>) : <div className="mx-none">{!viewAs && abrechnungenUngelesen({ gefragt: lohnGefragt, vomServer, anzahl: meine.length }) ? tt(ABRECHNUNGEN_UNGELESEN_TEXT) : tt("Noch keine Lohnabrechnungen abgelegt — die Disposition stellt sie hier bereit.")}</div>}
       </div>
     </section>);
   // E7 433050 (K3 04-1) : « Meine Dokumente » — un bloc DANS la carte « Meine Nachweise » (pas de 15e pastille, inventaire n°13),

@@ -78,7 +78,7 @@ export function personalbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt =
   for (const s of schulungen) if (imZeitraum(dat(s, "datum", "ts"), spanne)) namen.add(nameVon(s));
   for (const a of antraege) if (ueberlappt(a.von, a.bis, spanne) || imZeitraum(dat(a, "createdAt", "ts"), spanne)) namen.add(clean(a.name));
   for (const a of sonstige) if (imZeitraum(dat(a, "createdAt", "ts"), spanne)) namen.add(clean(a.name));
-  if (spanne.art === "monat" || spanne.art === "jahr") for (const m of mitarbeiter) if (m && m.name && !m.ausgeschieden && !m.inaktiv) namen.add(clean(m.name));
+  if (spanne.art === "monat" || spanne.art === "jahr") for (const m of mitarbeiter) if (m && m.name && !m.ausgeschieden && !m.inaktiv && m.aktiv !== false && !(tagVon(m.austritt) && tagVon(m.austritt) < spanne.von)) namen.add(clean(m.name));
   namen.delete("");
 
   const objekte = [];

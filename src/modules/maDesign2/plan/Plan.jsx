@@ -100,7 +100,7 @@ export function kartenStatus(e, bst, { vorbei = false, heute = false, abw = null
   if (bst && bst.st === "entzogen") return ["p", "p", "nicht mehr eingeplant"]; if (!e.wirk.zaehlt && !e.unbestaetigt) return ["x", "r", e.wirk.label || "Storniert"]; if (abw) return ["p", "o", typeof abw === "string" ? abw : "abwesend"];   // audit 10.11 Urlaub M4 : un jour d'absence accordée (Urlaub, Krank — `buildAbsences`, la même table que « nächste Schicht » et la Bestätigung) se DIT sur la carte, jamais « bestätigt »
   if (vorbei) return ["p", "p", "vorbei"];
   const st = (bst && bst.st) || "offen";
-  if (st === "bestaetigt") return ["g", "g", heute ? "heute · bestätigt" : "bestätigt"];
+  if (st === "laedt") return ["p", "p", "wird geladen …"]; if (st === "bestaetigt") return ["g", "g", heute ? "heute · bestätigt" : "bestätigt"];
   if (st === "geaendert") return ["b", "b", "neu zu bestätigen"];
   if (st === "abgelehnt") return ["x", "r", "abgelehnt"];
   if (st === "pendeln") return ["o", "o", "unsicher"];
@@ -160,7 +160,7 @@ export function Plan({ k }) {
   const autoTage = eins.filter((e) => e.auto && geplanteSchicht(e)).length;
   const verlassenKopf = eins.filter((e) => zaehltImKopf(e, week) && verlasseneZeile(week, e)); const geplantN = eins.filter((e) => zaehltImKopf(e, week)).length - verlassenKopf.length; const kopfMin = verlassenKopf.length ? total - verlassenKopf.reduce((s, e) => s + (e.net || 0), 0) : total;   // wie Stunden : storniert oder vergangen-unbestätigt zählt nicht (P008-1) ; HF 20.11 : la ligne « verlassen » (AN seulement) ne compte ni en Schichten ni en heures
 
-  const bstVon = (e) => (verlasseneZeile(week, e) ? { st: "entzogen", sperre: "entzogen", zeile: entzugZeile(schichtOrt({ week, bi: e.block, d: e.tag }), tt) } : { ...best.statusVon(e),   // HF 20.11 : la ligne « verlassen » (retiré sans renvoi, weltFuerMa) — sous AN, état retiré, aucune réponse
+  const bstVon = (e) => (verlasseneZeile(week, e) ? { st: "entzogen", sperre: "entzogen", zeile: entzugZeile(schichtOrt({ week, bi: e.block, d: e.tag }), tt) } : best.laedt ? { st: "laedt", sperre: "laedt" } : { ...best.statusVon(e),   // HF 20.11 : la ligne « verlassen » (retiré sans renvoi, weltFuerMa) — sous AN, état retiré, aucune réponse
     sperre: !wocheFreigegeben ? "plan" : !selbstAntwortErlaubt(e, week.monday) ? "vorbei" : nachVersandNurLesen(week, e) ? "nach_versand" : null });   // 22.11 · M8 (n°559, repris de m3/t40-p25-cma-1114) : à "an", la case en lecture seule (weltFuerMa → nurLesenIds : Schicht ajoutée après l'envoi, jour passé) garde « Ablehnen »/« Noch unsicher » (le juge serveur ne refuse que « bestaetigt »), « Bestätigen » désactivé avec NACH_VERSAND_TEXT (refus 42501) ; ne compte pas dans « warten » ; AUS : nachVersandNurLesen rend false, rien ne change
   const abwesend = (e) => !!(abs && isAbsent(abs, name, dayDate(week.monday, e.tag)));
   const sm = (e) => schichtModell(e, { week, eins: all, name, sd: data.stammdaten, wi, hinweise, wochen: data.weeks });
@@ -215,7 +215,7 @@ export function Plan({ k }) {
   // « N Schichten warten auf deine Antwort » : jede Karte, die eine Antwort braucht
   // (offen, unsicher, geändert) — « Wochenplan bestätigen » (Wortlaut 558) nimmt fällige UND geänderte.
   const wartend = karten.filter((e) => { const b = bstVon(e); return !b.sperre && geplanteSchicht(e) && !abwesend(e) && ["offen", "geaendert", "pendeln"].includes(b.st); }).length;
-  const faellig = best.faellige.length ? Math.max(wartend, best.faellige.length) : wartend;
+  const faellig = best.laedt ? 0 /* A1 23.12 : réponses pas encore lues → ni compte ni bouton, sinon « 3 Schichten warten » clignote sur une semaine déjà confirmée */ : best.faellige.length ? Math.max(wartend, best.faellige.length) : wartend;
   const gewaehlt = offen ? eins.find((e) => e.id === offen) : null;
   // Bureau : ohne Wahl steht rechts die erste Schicht, die eine Antwort braucht, sonst heute, sonst die erste.
   const rechts = breit ? (gewaehlt || karten.find((e) => ["offen", "geaendert", "pendeln"].includes(bstVon(e).st) && !bstVon(e).sperre && geplanteSchicht(e))

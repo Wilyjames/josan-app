@@ -89,6 +89,19 @@ function rolleAus(rolle, teile, mehr = {}) {
 }
 
 /**
+ * Combien d'Überwachungsposten ce plan demande ; `null` = la saisie manque. Le nombre est UNE saisie du dossier : il sert
+ * au plan de postes comme à la mesure « … und Überwachungsposten », sur une ou plusieurs voies ; compté une fois.
+ * Personnel, matériel et calculation lisent ce nombre-ci.
+ */
+export function ueberwachungspostenZahl(plan) {
+  const w = (plan && plan.weitere) || {};
+  const ausMassnahme = (Array.isArray(w.ueberwachung) ? w.ueberwachung : []).map((u) => (istZahl(u.anzahl) ? u.anzahl : null));
+  if (ausMassnahme.some((n) => n == null)) return null;
+  const ausPlan = (Array.isArray(w.postenplaene) ? w.postenplaene : []).map((p) => (p.anzahl && istZahl(p.anzahl.ueberwachungsposten) ? p.anzahl.ueberwachungsposten : 0));
+  return Math.max(0, ...ausPlan, ...ausMassnahme);
+}
+
+/**
  * Le personnel que le plan calculé impose à chaque Schicht.
  *
  * @param {object} plan  rendu par planen() ou planVon() (blaetter, weitere, festeAbsperrungen)
@@ -120,16 +133,9 @@ export function bedarfVon(plan) {
     sipo.push({ anzahl: istZahl(p.anzahl.zwischenposten) ? p.anzahl.zwischenposten : null, grund: "zwischenposten", gleis });
     sipo.push({ anzahl: p.anzahl.innenposten, grund: "innenposten", gleis });
   }
-  // Le nombre d'Überwachungsposten est UNE saisie du dossier : il sert au plan
-  // de postes comme à la mesure « … und Überwachungsposten » ; compté une fois.
   const ueberwachung = Array.isArray(weitere.ueberwachung) ? weitere.ueberwachung : [];
-  const ausPlan = plaene.map((p) => (p.anzahl && istZahl(p.anzahl.ueberwachungsposten) ? p.anzahl.ueberwachungsposten : 0));
-  const ausMassnahme = ueberwachung.map((u) => (istZahl(u.anzahl) ? u.anzahl : null));
-  if (ausMassnahme.some((n) => n == null)) sipo.push({ anzahl: null, grund: "ueberwachungsposten", gleis: ueberwachung.map((u) => u.gleis).join(" / ") });
-  else {
-    const n = Math.max(0, ...ausPlan, ...ausMassnahme);
-    if (n > 0) sipo.push({ anzahl: n, grund: "ueberwachungsposten", gleis: ueberwachung.map((u) => u.gleis).join(" / ") });
-  }
+  const ueberwachungen = ueberwachungspostenZahl(plan);
+  if (ueberwachungen !== 0) sipo.push({ anzahl: ueberwachungen, grund: "ueberwachungsposten", gleis: ueberwachung.map((u) => u.gleis).join(" / ") });
 
   // ── Absperrposten ──
   const absperr = (Array.isArray(weitere.absperrposten) ? weitere.absperrposten : []).map((a) => ({
@@ -231,10 +237,20 @@ export function besetzungPruefen(bedarf, personal, optionen = {}) {
   const offenePositionen = (personal && personal.offenePositionen) || [];
   const befunde = [];
   const frei = leute.map((p) => ({ ...p }));
-  const nehmen = (codes, hoechstens) => {
+  // Une personne tient UN poste : inscrite sur deux lignes, elle ne compte pas pour deux. Seules la Sicherungsaufsicht et
+  // la conduite du système (« mindestens ») peuvent être la même personne ; un poste au Gleis, jamais.
+  const schluesselVon = (p) => String(p.maId || p.name).trim().toLowerCase().replace(/\s+/g, " ");
+  const amPosten = new Set(); const mitRolle = new Set(); const doppelt = new Map();
+  const nehmen = (codes, hoechstens, geteilt = false) => {
     const aus = [];
     for (let i = 0; i < frei.length && aus.length < hoechstens;) {
-      if (codes.includes(frei[i].code)) aus.push(frei.splice(i, 1)[0]); else i += 1;
+      const p = frei[i]; const s = schluesselVon(p);
+      if (!codes.includes(p.code)) { i += 1; continue; }
+      frei.splice(i, 1);
+      if (mitRolle.has(s)) doppelt.set(s, p.name);
+      if (amPosten.has(s) || (geteilt ? aus.some((q) => schluesselVon(q) === s) : mitRolle.has(s))) continue;
+      mitRolle.add(s); if (!geteilt) amPosten.add(s);
+      aus.push(p);
     }
     return aus;
   };
@@ -243,7 +259,7 @@ export function besetzungPruefen(bedarf, personal, optionen = {}) {
     // « mindestens » : toute personne de la fonction tient le rôle, il n'y a pas de surplus.
     // Sinon le rôle prend d'abord sa part CONNUE : deux rôles partagent le 100 SI.
     const grenze = r.mindestens ? Infinity : istZahl(r.anzahl) ? r.anzahl : 0;
-    const personen = nehmen(ROLLEN_CODES[r.rolle], grenze).map((p) => ({ ...p, ersatz: false, alsFunktion: p.funktion }));
+    const personen = nehmen(ROLLEN_CODES[r.rolle], grenze, r.mindestens).map((p) => ({ ...p, ersatz: false, alsFunktion: p.funktion }));
     return { rolle: r.rolle, soll: r.anzahl, offen: r.offen, mindestens: r.mindestens, quelle: r.quelle, teile: r.teile, personen };
   });
 
@@ -303,6 +319,8 @@ export function besetzungPruefen(bedarf, personal, optionen = {}) {
     const zweite = leute.filter((p) => p.zweitCode && ROLLEN_CODES[z.rolle].includes(p.zweitCode) && !z.personen.some((q) => q.pi === p.pi));
     if (zweite.length) befunde.push({ code: "deckung_durch_zweitfunktion_pruefen", stufe: STUFE.HINWEIS, rolle: z.rolle, namen: zweite.map((p) => p.name) });
   }
+
+  for (const name of doppelt.values()) befunde.push({ code: "person_doppelt", stufe: STUFE.HINWEIS, name });
 
   // Ce que le Wochenplan ne dit pas.
   if (!leute.length && !offenePositionen.length && rollen.length) befunde.push({ code: "kein_personal_gesetzt", stufe: STUFE.HINWEIS });

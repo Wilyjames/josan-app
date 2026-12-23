@@ -15,10 +15,9 @@ import { befundRepository } from "../../../modules/statistik/befunde.js";
 import { entscheidungRepository, wirtschaftRegelnRepository } from "../../../modules/statistik/entscheidungen.js";
 import { dossierRepository } from "../../../modules/smart/dossierRepository.js";
 import { woerterbuchRepository } from "../../../modules/smart/woerterbuchRepository.js";
+import { grundVon, wer } from "../wer.js";
 
 const txt = (v) => (v == null ? "" : String(v).trim());
-const WER = "Zwilling";
-const GRUND = "Vorschlag des Zwillings";
 const RUECK = "Rückgängig (Zwilling)";
 const UNWIDERRUF = "Ohne Rückweg in der Porte: nur nach Ja";
 const rolle = (c) => txt(c.drole || c.rolle) || null;
@@ -36,18 +35,18 @@ const drei = (entwurf, ausfuehren) => ({ entwurf, deckel: 3, deckelGrund: UNWIDE
 const paar = (entwurf, ausfuehren, rueckgaengig) => ({ entwurf, ausfuehren, rueckgaengig });
 
 const KOSTENMODELL = paar((c) => ({ kategorie: txt(c.kategorie), wirkung: txt(c.wirkung), monat: txt(c.monat), drole: rolle(c) }),
-  async (e) => { await statistikRepository.kostenmodellSetzen({ kategorie: e.kategorie, wirkung: e.wirkung, akteur: WER, drole: e.drole, monat: e.monat }); return { kategorie: e.kategorie }; },
-  async (e) => { await statistikRepository.kostenmodellZuruecksetzen({ kategorie: e.kategorie, akteur: WER, drole: e.drole, monat: e.monat, grund: RUECK }); });
+  async (e, ctx) => { await statistikRepository.kostenmodellSetzen({ kategorie: e.kategorie, wirkung: e.wirkung, akteur: wer(ctx), drole: e.drole, monat: e.monat }); return { kategorie: e.kategorie }; },
+  async (e, ctx) => { await statistikRepository.kostenmodellZuruecksetzen({ kategorie: e.kategorie, akteur: wer(ctx), drole: e.drole, monat: e.monat, grund: RUECK }); });
 const ZUORDNEN = paar((c) => ({ kostenId: txt(c.kostenId), status: txt(c.status) || "zugeordnet", baustelle: txt(c.baustelle), datum: txt(c.datum), kategorie: txt(c.kategorie) || null, drole: rolle(c) }),
-  async (e) => { await statistikRepository.zuordnungSetzen({ kostenId: e.kostenId, status: e.status, baustelle: e.baustelle, akteur: WER, drole: e.drole, datum: e.datum, kategorie: e.kategorie }); return { kostenId: e.kostenId }; },
-  async (e) => { await statistikRepository.zuordnungenZuruecksetzen({ kostenIds: [e.kostenId], akteur: WER, drole: e.drole, grund: RUECK }); });
+  async (e, ctx) => { await statistikRepository.zuordnungSetzen({ kostenId: e.kostenId, status: e.status, baustelle: e.baustelle, akteur: wer(ctx), drole: e.drole, datum: e.datum, kategorie: e.kategorie }); return { kostenId: e.kostenId }; },
+  async (e, ctx) => { await statistikRepository.zuordnungenZuruecksetzen({ kostenIds: [e.kostenId], akteur: wer(ctx), drole: e.drole, grund: RUECK }); });
 const ZURUECKSETZEN = drei((c) => ({ kostenIds: txt(c.kostenIds), drole: rolle(c) }),
-  async (e) => { const ids = e.kostenIds.split(",").map((x) => x.trim()).filter(Boolean); if (!ids.length) throw new Error("Keine Kosten"); await statistikRepository.zuordnungenZuruecksetzen({ kostenIds: ids, akteur: WER, drole: e.drole, grund: GRUND }); return { n: ids.length }; });
+  async (e, ctx) => { const ids = e.kostenIds.split(",").map((x) => x.trim()).filter(Boolean); if (!ids.length) throw new Error("Keine Kosten"); await statistikRepository.zuordnungenZuruecksetzen({ kostenIds: ids, akteur: wer(ctx), drole: e.drole, grund: grundVon(ctx) }); return { n: ids.length }; });
 const ZEITRAUM = paar((c) => ({ nr: txt(c.nr), von: txt(c.von), bis: txt(c.bis), drole: rolle(c) }),
-  async (e) => { await statistikRepository.rechnungZeitraumSetzen({ nr: e.nr, von: e.von, bis: e.bis, akteur: WER, drole: e.drole, grund: GRUND }); return { nr: e.nr }; },
-  async (e) => { await statistikRepository.rechnungZeitraumZuruecksetzen({ nr: e.nr, akteur: WER, drole: e.drole, grund: RUECK }); });
-const DOSSIER_ZURUECK = async (e) => { await dossierRepository.wiederOeffnen({ id: e.id, grund: RUECK, wer: WER, rolle: e.rolle }); };
-const WB_ANNEHMEN = drei((c) => ({ id: txt(c.id), rolle: rolle(c) }), async (e) => { await woerterbuchRepository.annehmen({ id: e.id, wer: WER, rolle: e.rolle }); return { id: e.id }; });
+  async (e, ctx) => { await statistikRepository.rechnungZeitraumSetzen({ nr: e.nr, von: e.von, bis: e.bis, akteur: wer(ctx), drole: e.drole, grund: grundVon(ctx) }); return { nr: e.nr }; },
+  async (e, ctx) => { await statistikRepository.rechnungZeitraumZuruecksetzen({ nr: e.nr, akteur: wer(ctx), drole: e.drole, grund: RUECK }); });
+const DOSSIER_ZURUECK = async (e, ctx) => { await dossierRepository.wiederOeffnen({ id: e.id, grund: RUECK, wer: wer(ctx), rolle: e.rolle }); };
+const WB_ANNEHMEN = drei((c) => ({ id: txt(c.id), rolle: rolle(c) }), async (e, ctx) => { await woerterbuchRepository.annehmen({ id: e.id, wer: wer(ctx), rolle: e.rolle }); return { id: e.id }; });
 
 export const GELD_REPRISE = Object.freeze({
   // ---------- Statistik ----------
@@ -59,49 +58,49 @@ export const GELD_REPRISE = Object.freeze({
   "gd.statistik.zuordnungenZuruecksetzen.zuordnungenZuruecksetzen": ZURUECKSETZEN,
   "gd.statistik.eigeneKosten.eigeneKostenSpeichern": nur(G.OBJEKT, 2),
   "gd.statistik.eigeneKosten.eigeneKostenLoeschen": paar((c) => ({ id: txt(c.id), drole: rolle(c) }),
-    async (e) => { await statistikRepository.eigeneKostenLoeschen(e.id, WER, { drole: e.drole, grund: GRUND }); return { id: e.id }; },
-    async (e) => { await statistikRepository.eigeneKostenWiederherstellen({ id: e.id, akteur: WER, drole: e.drole, grund: RUECK }); }),
+    async (e, ctx) => { await statistikRepository.eigeneKostenLoeschen(e.id, wer(ctx), { drole: e.drole, grund: grundVon(ctx) }); return { id: e.id }; },
+    async (e, ctx) => { await statistikRepository.eigeneKostenWiederherstellen({ id: e.id, akteur: wer(ctx), drole: e.drole, grund: RUECK }); }),
   "gd.statistik.leistungszeitraum.rechnungZeitraumUebernehmen": ZEITRAUM,
   "gd.statistik.leistungszeitraum.rechnungZeitraumSetzen": ZEITRAUM,
   "gd.statistik.leistungszeitraum.rechnungZeitraumZuruecksetzen": drei((c) => ({ nr: txt(c.nr), drole: rolle(c) }),
-    async (e) => { await statistikRepository.rechnungZeitraumZuruecksetzen({ nr: e.nr, akteur: WER, drole: e.drole, grund: GRUND }); return { nr: e.nr }; }),
+    async (e, ctx) => { await statistikRepository.rechnungZeitraumZuruecksetzen({ nr: e.nr, akteur: wer(ctx), drole: e.drole, grund: grundVon(ctx) }); return { nr: e.nr }; }),
   "gd.statistik.datevEinstellungen.datevEinstellungenSetzen": nur(G.OBJEKT, 2),
   "gd.statistik.wirtschaftsAlarme.wirtschaftRegelnSetzen": paar((c) => ({ feld: txt(c.feld), wert: c.wert == null ? "" : String(c.wert) }),
-    async (e) => {
+    async (e, ctx) => {
       if (!e.feld) throw new Error("Feld fehlt");
       const vorher = (await wirtschaftRegelnRepository.lesen()) || {};
       const alt = Object.prototype.hasOwnProperty.call(vorher, e.feld) ? vorher[e.feld] : null;
-      const n = Number(e.wert); await wirtschaftRegelnRepository.setzen({ [e.feld]: Number.isFinite(n) && e.wert !== "" ? n : e.wert }, WER);
+      const n = Number(e.wert); await wirtschaftRegelnRepository.setzen({ [e.feld]: Number.isFinite(n) && e.wert !== "" ? n : e.wert }, wer(ctx));
       return { feld: e.feld, vorher: alt }; },
-    async (e, ctx, ergebnis = {}) => { if (ergebnis.feld && ergebnis.vorher != null) await wirtschaftRegelnRepository.setzen({ [ergebnis.feld]: ergebnis.vorher }, WER); }),
+    async (e, ctx, ergebnis = {}) => { if (ergebnis.feld && ergebnis.vorher != null) await wirtschaftRegelnRepository.setzen({ [ergebnis.feld]: ergebnis.vorher }, wer(ctx)); }),
   "gd.statistik.wirtschaftsAlarme.wirtschaftsAlarmeMelden": nur(G.ANSICHT),
   "gd.statistik.entscheidungVorschlag.entscheidungVorschlagen": nur(G.OBJEKT, 2),
   "gd.statistik.entscheidungVorschlag.entscheidungKorrigieren": nur(G.OBJEKT, 2),
   "gd.statistik.entscheidungUmsetzen.entscheidungStatusSetzen": drei((c) => ({ id: txt(c.id), status: txt(c.status) }),
-    async (e) => { await entscheidungRepository.statusSetzen(e.id, e.status, WER, GRUND); return { id: e.id, status: e.status }; }),
+    async (e, ctx) => { await entscheidungRepository.statusSetzen(e.id, e.status, wer(ctx), grundVon(ctx)); return { id: e.id, status: e.status }; }),
   "gd.statistik.entscheidungUmsetzen.entscheidungUmsetzen": drei((c) => ({ id: txt(c.id), status: txt(c.status) }),
-    async (e) => { await entscheidungRepository.statusSetzen(e.id, e.status, WER, GRUND); return { id: e.id, status: e.status }; }),
+    async (e, ctx) => { await entscheidungRepository.statusSetzen(e.id, e.status, wer(ctx), grundVon(ctx)); return { id: e.id, status: e.status }; }),
   "gd.statistik.entscheidungUmsetzen.entscheidungWirkungErfassen": drei((c) => ({ id: txt(c.id), erreicht: c.erreicht === true }),
-    async (e) => { await entscheidungRepository.wirkungErfassen(e.id, e.erreicht, WER, GRUND); return { id: e.id }; }),
+    async (e, ctx) => { await entscheidungRepository.wirkungErfassen(e.id, e.erreicht, wer(ctx), grundVon(ctx)); return { id: e.id }; }),
   "gd.statistik.befund.befundAnlegen": nur(G.OBJEKT, 2),
   "gd.statistik.befund.befundAufgabeVerknuepfen": paar((c) => ({ id: txt(c.id) }),
-    async (e) => { await befundRepository.aufgabeVerknuepfen({ id: e.id, akteur: WER }); return { id: e.id }; },
-    async (e) => { await befundRepository.aufgabeTrennen({ id: e.id, grund: RUECK, akteur: WER }); }),
+    async (e, ctx) => { await befundRepository.aufgabeVerknuepfen({ id: e.id, akteur: wer(ctx) }); return { id: e.id }; },
+    async (e, ctx) => { await befundRepository.aufgabeTrennen({ id: e.id, grund: RUECK, akteur: wer(ctx) }); }),
   "gd.statistik.befund.befundAbschliessen": paar((c) => ({ id: txt(c.id), nachherWert: txt(c.nachherWert) }),
-    async (e) => { await befundRepository.befundAbschliessen({ id: e.id, nachherWert: e.nachherWert === "" ? null : Number(e.nachherWert), grund: GRUND, akteur: WER }); return { id: e.id }; },
-    async (e) => { await befundRepository.befundWiedereroeffnen({ id: e.id, grund: RUECK, akteur: WER }); }),
-  "gd.statistik.befund.befundZuruecknehmen": drei((c) => ({ id: txt(c.id) }), async (e) => { await befundRepository.befundZuruecknehmen({ id: e.id, grund: GRUND, akteur: WER }); return { id: e.id }; }),
+    async (e, ctx) => { await befundRepository.befundAbschliessen({ id: e.id, nachherWert: e.nachherWert === "" ? null : Number(e.nachherWert), grund: grundVon(ctx), akteur: wer(ctx) }); return { id: e.id }; },
+    async (e, ctx) => { await befundRepository.befundWiedereroeffnen({ id: e.id, grund: RUECK, akteur: wer(ctx) }); }),
+  "gd.statistik.befund.befundZuruecknehmen": drei((c) => ({ id: txt(c.id) }), async (e, ctx) => { await befundRepository.befundZuruecknehmen({ id: e.id, grund: grundVon(ctx), akteur: wer(ctx) }); return { id: e.id }; }),
   // ---------- Smart ----------
   "gd.smart.dossierFall.dossierAnlegen": nur(G.OBJEKT, 2),
   "gd.smart.dossierFall.app.dossierAnlegen": nur(G.OBJEKT, 2),
   "gd.smart.dossierFall.dossierAufschieben": paar((c) => ({ id: txt(c.id), bis: txt(c.bis), rolle: rolle(c) }),
-    async (e) => { await dossierRepository.aufschieben({ id: e.id, bis: e.bis, grund: GRUND, wer: WER, rolle: e.rolle }); return { id: e.id }; }, DOSSIER_ZURUECK),
+    async (e, ctx) => { await dossierRepository.aufschieben({ id: e.id, bis: e.bis, grund: grundVon(ctx), wer: wer(ctx), rolle: e.rolle }); return { id: e.id }; }, DOSSIER_ZURUECK),
   ...Object.fromEntries(["dossierEntscheiden", "app.dossierEntscheiden"].map((k) => [`gd.smart.dossierFall.${k}`, paar((c) => ({ id: txt(c.id), text: txt(c.text), rolle: rolle(c) }),
-    async (e) => { if (!e.text) throw new Error("Text der Entscheidung fehlt"); await dossierRepository.entscheiden({ id: e.id, text: e.text, erledigen: true, wer: WER, rolle: e.rolle }); return { id: e.id }; }, DOSSIER_ZURUECK)])),
+    async (e, ctx) => { if (!e.text) throw new Error("Text der Entscheidung fehlt"); await dossierRepository.entscheiden({ id: e.id, text: e.text, erledigen: true, wer: wer(ctx), rolle: e.rolle }); return { id: e.id }; }, DOSSIER_ZURUECK)])),
   "gd.smart.dossierFall.dossierLoesungBestaetigen": paar((c) => ({ id: txt(c.id), rolle: rolle(c) }),
-    async (e) => { await dossierRepository.loesungBestaetigen({ id: e.id, wer: WER, rolle: e.rolle }); return { id: e.id }; }, DOSSIER_ZURUECK),
+    async (e, ctx) => { await dossierRepository.loesungBestaetigen({ id: e.id, wer: wer(ctx), rolle: e.rolle }); return { id: e.id }; }, DOSSIER_ZURUECK),
   "gd.smart.dossierFall.dossierWiederOeffnen": drei((c) => ({ id: txt(c.id), rolle: rolle(c) }),
-    async (e) => { await dossierRepository.wiederOeffnen({ id: e.id, grund: GRUND, wer: WER, rolle: e.rolle }); return { id: e.id }; }),
+    async (e, ctx) => { await dossierRepository.wiederOeffnen({ id: e.id, grund: grundVon(ctx), wer: wer(ctx), rolle: e.rolle }); return { id: e.id }; }),
   "gd.smart.bilanzWochenbild.bilanzWochenbild": nur(G.ANSICHT),
   "gd.smart.kiSchalter.kiSetzen": nur(G.REGLER),
   "gd.smart.relaisFrage.relaisStellen": nur(G.REGLER),

@@ -11,10 +11,11 @@ import { workerOhneNetz, LIEST } from '../../../../../scripts/lib/worker-ohne-ne
 const S0 = { access_token: 'zugang', refresh_token: 'GEHEIM', provider_token: 'GEHEIM', expires_at: 9e9, user: { id: 'k1' } }
 const ruhig = async () => { for (let i = 0; i < 12; i++) await Promise.resolve() }
 /** Ein Worker aus Papier: was er bekommt, und was er sagt. */
-function welt({ neu, ...mehr } = {}) {
+function welt({ neu, still = false, ...mehr } = {}) {
   const W = { post: [], zu: 0, postMessage(x) { this.post.push(structuredClone(x)) }, terminate() { this.zu++ } }, H = { wecken: vi.fn(async () => {}), tabellen: vi.fn(async () => ['t']), stand: () => 'hier', stop: vi.fn() }
   const o = { gib: vi.fn(), gibDran: vi.fn(), arbeitet: vi.fn(), fortschritt: vi.fn(), inZweiZeiten: vi.fn(() => 'wieder') }, hier = vi.fn(() => H); let karte = { a: 'an' }, auf = null
   const A = antriebImArbeiter(o, { profil: 'chefin', sitzung: async () => S0, aufSitzung: (f) => { auf = f; return () => { auf = null } }, karte: () => karte, akteur: () => ({ drole: 'chefin' }), hier, neu: neu || (() => W), ...mehr })
+  if (!still) A.vorbereiten()
   return { A, W, H, o, hier, sag: (d) => W.onmessage({ data: d }), karte: (k) => { karte = k }, auf: (s) => auf(s), hoert: () => !!auf, art: (a) => W.post.filter((x) => x.art === a) }
 }
 beforeEach(() => { vi.useFakeTimers(); vi.spyOn(console, 'warn').mockImplementation(() => {}); vi.spyOn(console, 'error').mockImplementation(() => {}) })
@@ -25,6 +26,9 @@ describe('der Motor im Worker, von der Seite gesehen', () => {
     const w = welt(); await ruhig(); expect(w.W.post[0]).toMatchObject({ art: 'start', profil: 'chefin', karte: { a: 'an' }, akteur: { drole: 'chefin' }, sitzung: { access_token: 'zugang', user: { id: 'k1' } } })
     w.auf({ ...S0, access_token: 'zugang2' }); w.sag({ art: 'frage', id: 7, was: 'sitzung' }); await ruhig(); expect(w.art('sitzung')[0].sitzung.access_token).toBe('zugang2'); expect(w.art('antwort')[0]).toMatchObject({ id: 7, wert: { access_token: 'zugang' } })
     expect(JSON.stringify(w.W.post)).not.toMatch(/GEHEIM|refresh_token|provider/); w.auf(null); expect(w.art('sitzung').at(-1).sitzung).toBe(null); w.A.stop()
+  })
+  it('vor dem ersten Wecken startet nichts: die aufgehobene Stadt geht allein vor', async () => {
+    const neu = vi.fn(() => { throw new Error('zu früh') }), w = welt({ neu, still: true }); await ruhig(); expect(neu).not.toHaveBeenCalled(); expect(w.A.kannWarten()).toBe(false); expect(vi.getTimerCount()).toBe(0); w.A.wecken(); await ruhig(); expect(neu).toHaveBeenCalledTimes(1); w.A.stop()
   })
   it('die Karte geht wieder hin, wenn sie sich geändert hat ; die Sonnetten gehen wörtlich durch', async () => {
     const w = welt(); await ruhig(); w.sag({ art: 'bereit' }); await w.A.wecken(); await w.A.wecken(new Set(['schichten', 'app_state#state:conf2'])); expect(w.art('karte')).toEqual([]); expect(w.art('wecken').map((x) => x.tabellen)).toEqual([null, ['schichten', 'app_state#state:conf2']])

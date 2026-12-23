@@ -250,4 +250,19 @@ export const REFONTE_KOORDINATION_CSS = `
 .gf-kachel-metriken+.kf-item-z{margin-top:var(--sp-3)}}
 /* 23.12 · CSS-BUERO lot 5. Überwachung : les flèches de la période décollées de « KW … ». */
 [data-anker="kostenblick-abteilung.zeitraum"]{margin:0 var(--sp-2)}
+/* 23.12 · CSS-BUERO lot 6, tablette : « Marge » passée à la ligne garde le retrait de la carte. */
+@media(min-width:641px) and (max-width:900px){.shell .sec-h>.gf-periode+.kf-chip{margin-left:18px}}
+/* 23.12 · CSS-BUERO lot 8. Alle Aufgaben : « Suche » et « Mitarbeiter » ont la hauteur des autres champs du filtre. */
+@media(min-width:641px){
+.ko-aufgaben .taa-f>.fsearch-bar{padding-top:0;padding-bottom:0;box-sizing:border-box;height:44px}
+.ko-aufgaben .taa-f>.fsearch-bar input{min-height:0;height:100%}
+.ko-aufgaben .taa-f>.inp{min-height:44px;box-sizing:border-box}}
+/* 23.12 · CSS-BUERO lot 9. Ziele, « Weitere Empfänger » : chaque case reste avec son nom, les noms s'écrivent normalement et ne se
+   coupent plus d'une ligne à l'autre. */
+@media(min-width:641px){
+.koo-empfaenger{border:1px solid var(--linie);border-radius:var(--r-m);padding:var(--sp-3)}
+.koo-empfaenger>div:not(.hint){display:grid;grid-template-columns:repeat(auto-fill,minmax(13em,1fr));gap:0 var(--sp-3)}
+.koo-empfaenger label{display:inline-flex;align-items:center;gap:var(--sp-2);min-height:36px;margin:0 var(--sp-3) 0 0;
+ text-transform:none;letter-spacing:0;font-size:var(--t-klein);font-weight:500;color:var(--tinte)}
+.koo-empfaenger>.hint{text-transform:none;letter-spacing:0}}
 `;

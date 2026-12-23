@@ -173,7 +173,7 @@ export function nachweisVorlageDaten(n) {
   const lz = [];
   const gv = n.lohnkosten.grundlohn.versionen || []; if (gv.length > 1) for (const v of gv) lz.push({ label: "Grundlohn", total: v.stunden, menge: v.satz, summe: v.summe, farbe: VORLAGE_FARBEN.grundlohn }); else   // m11 (07.11) : deux taux → deux lignes (esprit décision 39)
   lz.push({ label: "Grundlohn", total: n.lohnkosten.grundlohn.stunden,
-    menge: n.lohnkosten.grundlohn.satz, summe: n.lohnkosten.grundlohn.summe, farbe: VORLAGE_FARBEN.grundlohn });
+    menge: n.lohnkosten.grundlohn.satz, summe: n.lohnkosten.grundlohn.summe, farbe: VORLAGE_FARBEN.grundlohn }); if (n.lohnkosten.bueroFix) lz[lz.length - 1].label = "Fixgehalt";   // lohn:nachweis_buero_euro_1223 (AUS : jamais)
   for (const f of FUNKTIONS_KATALOG) {
     const x = n.lohnkosten.funktionen[f.code] || { stunden: 0, zusatz: 0, summe: 0 };
     lz.push({ label: `${f.code} - ${f.kuerzel}`, total: x.stunden, menge: x.fest ? x.fest.satz : x.zusatz, summe: x.summe }); const xi = festsatzImplizit(n.lohnkosten.funktionen, f.code); if (xi) lz.push({ label: `${f.code} - ${f.kuerzel} (implizit)`, total: xi.stunden, menge: xi.zusatz, summe: xi.summe });   // P052-4 : une fonction au taux explicite imprime SON taux (interrupteur AUS : `fest` absent) · T44 (clé lohn_nachweis_festsatz_zeile, EIN seulement) : la part au taux implicite de la même fonction, et SON Zusatz

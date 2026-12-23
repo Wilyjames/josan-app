@@ -5,7 +5,7 @@
    Pendant la prise (.mx-team-spricht) : la barre du chat (🗑 · ● 0:12 · niveaux · max. 2:00 · ■ · ➤) sur UNE rangée, en 360 comme
    au bureau ; ➤ est le disque vert ; l'erreur passe dessous. Preuve : werkzeug/sprache-team.cjs (390 / 820 / 1440). */
 .maapp.maapp.maapp.maapp.maapp .mx-team-fil .mx-comp.mx-wa-comp:has(>.spr-mikro)>.mx-sendb:disabled{display:none}
-.maapp.maapp.maapp.maapp.maapp .mx-team-fil .mx-comp.mx-wa-comp>.spr-mikro{order:5;flex:0 0 auto;width:var(--sp-7);height:var(--sp-7);min-width:var(--sp-7);min-height:var(--sp-7);margin:0;padding:0;border:0;border-radius:50%;background:var(--mx-team-aktion-b);color:var(--mx-auf-nacht);font-size:var(--mx-fs-lg);line-height:1}
+.maapp.maapp.maapp.maapp.maapp .mx-team-fil .mx-comp.mx-wa-comp>.spr-mikro{order:5;flex:0 0 auto;width:var(--sp-7);height:var(--sp-7);min-width:var(--sp-7);min-height:var(--sp-7);margin:0;padding:0;border:0;border-radius:50%;background:var(--mx-team-aktion-b);color:var(--mx-auf-nacht);font-size:var(--mx-fs-lg);line-height:1;justify-content:center}
 .maapp.maapp.maapp.maapp.maapp .mx-team-fil .mx-comp.mx-wa-comp:has(>.spr-fehler){flex-wrap:wrap}
 .maapp.maapp.maapp.maapp.maapp .mx-team-fil .mx-comp.mx-wa-comp>.spr-fehler{order:6;flex:1 1 100%}
 .maapp.maapp.maapp.maapp.maapp .mx-team-fil .mx-comp.mx-team-spricht{align-items:center}
