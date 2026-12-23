@@ -184,6 +184,9 @@ export const marken = (s) => (String(s).match(/\{[a-z]+\}/g) || []).slice().sort
 const fuellen = (s, werte) => String(s).replace(/\{([a-z]+)\}/g, (m, k) =>
   (werte && werte[k] != null ? String(werte[k]) : m));
 
+/** Ohne Recht auf den Grund kommt nur « abwesend » an (faktenraum.js#grundLesbar). */
+const ART_WORT = Object.freeze({ krank: "Krank", urlaub: "Urlaub" });
+
 const DOSSIER_ABSCHNITT = Object.freeze({
   einweisung: "Einweisung", nachweis: "Leistungsnachweis", dokumente: "Dokumente",
   material: "Material", kontakte: "Kontakte",
@@ -287,7 +290,7 @@ export function formulieren(ergebnis, sprache = "de") {
     }
     if (a.abwesend === null) satz("tl_antraege_ungelesen", null, "abwesenheit", true);
     else for (const x of a.abwesend) {
-      const art = t(x.typ === "krank" ? "Krank" : "Urlaub");
+      const art = t(ART_WORT[x.typ] || "Abwesend");
       satz(x.genehmigt ? "tl_abwesend_genehmigt" : "tl_abwesend_beantragt", { name: x.name, art }, "abwesenheit", false,
         { block: "abwesend", karte: { name: x.name, pastille: art, zeile: t(x.genehmigt ? "genehmigt" : "beantragt, noch nicht entschieden") } });
     }
@@ -331,7 +334,7 @@ export function formulieren(ergebnis, sprache = "de") {
     if (a.abwesend === null) satz("tl_antraege_ungelesen", null, "abwesenheit", true);
     else if (!a.abwesend.length) satz("tl_abwesend_keine", null, "abwesenheit", false, { block: "abwesend" });
     else for (const x of a.abwesend) {
-      const art = t(x.typ === "krank" ? "Krank" : "Urlaub");
+      const art = t(ART_WORT[x.typ] || "Abwesend");
       satz(x.genehmigt ? "tl_abwesend_genehmigt" : "tl_abwesend_beantragt",
         { name: x.name, art }, "abwesenheit", false,
         { block: "abwesend", karte: { name: x.name, pastille: art, zeile: t(x.genehmigt ? "genehmigt" : "beantragt, noch nicht entschieden") } });
