@@ -63,7 +63,7 @@ function Rahmen({ titel, art, onZu, children }) {
       <div className="psd-wurzel" data-nacht="">{children}</div>
     </dialog>, document.body);
 }
-const NurSatz = ({ satz, onZu }) => <Rahmen titel="Antwort aus dem Planspiel" art="satz" onZu={onZu}><Blatt titel="Antwort aus dem Planspiel" fuss={<Gesten><Knopf onClick={onZu}>Schließen</Knopf></Gesten>}><p role="status">{satz}</p></Blatt></Rahmen>;
+const NurSatz = ({ satz, onZu }) => <Rahmen titel="Antwort aus dem Leitwerk" art="satz" onZu={onZu}><Blatt titel="Antwort aus dem Leitwerk" fuss={<Gesten><Knopf onClick={onZu}>Schließen</Knopf></Gesten>}><p role="status">{satz}</p></Blatt></Rahmen>;
 
 export function AntwortBlatt({ wahl, porten, onEnde, onZu, onWeg = null }) {
   const [r, setR] = useState(null), [worte, setWorte] = useState(null), [an, setAn] = useState(null), [grund, setGrund] = useState(""), [laeuft, setLaeuft] = useState(null), [aus, setAus] = useState(null), [hinweis, setHinweis] = useState(""), [nr, setNr] = useState(0);

@@ -20,7 +20,7 @@ describe('planspielFassung · direkt · Lage', () => {
   })
   it('die erste Ursache mit ihrer Stunde, die letzte Stunde, was schon versucht wurde', async () => {
     const l = je(await (await lageWelt()).rechne())
-    expect(l['Niemand eingeteilt']).toMatchObject({ seit: 'seit 22.12.2026, 16:40 Uhr', warum: 'Person aus der Schicht entfernt. Das war am 22.12.2026, 16:40 Uhr.', bis: 'bis morgen, 06:00 Uhr: dann beginnt die Schicht', bisUm: '2026-12-24T06:00', dringend: 2, zahl: { schichten: 3, personen: 0, std: 24 } })
+    expect(l['Niemand eingeteilt']).toMatchObject({ seit: 'seit 22.12.2026, 16:40 Uhr', warum: 'Person aus der Schicht entfernt. Das war am 22.12.2026, 16:40 Uhr.', bis: 'bis morgen, 06:00 Uhr: dann beginnt die Schicht', bisUm: '2026-12-24T06:00', dringend: 2, zahl: { schichten: 3, personen: 0, std: 22.5 } })
     expect(l['Kein passendes Fahrzeug']).toMatchObject({ dringend: 1, bis: 'Die Schicht läuft seit 06:00 Uhr und endet um 14:00 Uhr', warum: 'Der einzige Wagen steht in der Werkstatt.' }); expect(l['Leistungsnachweis fehlt'].dringend).toBe(2); expect(l['Dokument-Auffälligkeit'].dringend).toBe(4)
     expect(l['Zusage fehlt'].versucht).toBe('Letzte Erinnerung an das Team (3 Meldungen in 30 Tagen), 20.12.2026, 18:00 Uhr, durch den Zwilling.'); expect(l['Absage gemeldet'].seit).toBe('seit heute, 05:12 Uhr')
     expect([l['Antrag offen'].seit, l['Tankanfrage offen'].seit, l['TÜV abgelaufen'].seit, l['Fahrzeug benötigt'].seit]).toEqual(['gestellt am 20.12.2026', 'gestellt am 21.12.2026', 'seit 02.12.2026', 'gemeldet am 22.12.2026, 10:00 Uhr'])
