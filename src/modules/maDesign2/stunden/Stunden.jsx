@@ -20,7 +20,7 @@ import { mq2StilEinsetzen } from "../stil.js";
 import "./stunden-zeile.css";   // HOTFIX 16.11 : statut sous le nom de la Baustelle au téléphone
 import { fmtH } from "../../../lib/format.js";   // n°38 : gleicherName passe par stundenNachFiche.js
 import { dayDate, monthKey, monthLabel, isoDay, isoWeek, dateLabel } from "../../../lib/dates.js";
-import { monatsBereich, wochenRaster, wocheFuer } from "./monate.js"; import { gemeldeteZeit, hatBegonnen, istAbgelehnt, istStand, meldungNetto } from "./gemeldet.js";
+import { monatsBereich, wochenRaster, wocheFuer } from "./monate.js"; import { ablehnGrund, gemeldeteZeit, hatBegonnen, istAbgelehnt, istStand, meldungNetto } from "./gemeldet.js";
 import { sGet, sGetStand } from "../../../lib/storage.js";   // Z1 audit-fix 13.12 : sGetStand dit si la lecture est tombée (« Nicht gelesen » au lieu d'une fausse valeur)
 import { PAUSENREGEL, konstatOffen } from "../../../lib/lohn.js";   // n°38 : maByName passe par stundenFiche (aide locale du composant)
 import { funktionKurz } from "../../../lib/funktionen.js";
@@ -104,7 +104,7 @@ export function zeile(e, heute, jetzt = new Date()) {
   const src = e.geplant ? "geplant" : sp.konstat ? "konstat" : sp.abrechnung ? "korr" : sp.istZeit ? (sp.pruef ? "pruef" : "ist") : sp.pruef ? "pruef" : sp.abgelehnt ? "abgelehnt" : "plan";   // P002-2 : déclaré, non tamponné → « wird geprüft »
   const d = e.date;
   return {
-    id: e.id, e, src, nochNicht: !!e.geplant && hatBegonnen(d, e.von, jetzt) === false, gemeldetNet: src === "pruef" ? meldungNetto(sp, d) : null, geplant: !!e.geplant, today: !!e.geplant && (isoDay(d) === heute || (!!(e.von && e.bis && e.bis <= e.von) && isoDay(new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1)) === heute)),   // P008-5 : Nachtschicht encore en cours après minuit
+    id: e.id, e, src, ablehnGrund: sp.ablehnGrund || "", nochNicht: !!e.geplant && hatBegonnen(d, e.von, jetzt) === false, gemeldetNet: src === "pruef" ? meldungNetto(sp, d) : null, geplant: !!e.geplant, today: !!e.geplant && (isoDay(d) === heute || (!!(e.von && e.bis && e.bis <= e.von) && isoDay(new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1)) === heute)),   // P008-5 : Nachtschicht encore en cours après minuit
     d: WT[d.getDay()], n: p2(d.getDate()), m: p2(d.getMonth() + 1), j: d.getFullYear(),
     site: e.baustelle || "—", fn: funktionKurz(e.funktion, e.zweitfunktion) || "",
     plan: spanne(e.von, e.bis), planNet: e.net || 0,
@@ -183,7 +183,7 @@ export function Stunden({ data, name, befund, onZuSchicht = null, onUrlaub = nul
   const all = useMemo(() => allEinsaetze(data).filter((e) => stundenSchichtGehoert(e, name, maId))   /* n°38 : AUS = gleicherName(e.name, name), mot pour mot */
     .map((e) => ({ ...e, date: dayDate(e.monday, e.tag) }))
     .filter((e) => e.date && (e.wirk.zaehlt || (geplanteSchicht(e) && !istGeleistet(e, new Date(jetztMin * 60000)))))
-    .map((e) => ({ ...e, sp: { ...spiegelFuer(e, befund), pruef: wirdGeprueft(befund, e), gemeldet: gemeldeteZeit(befund, e), abgelehnt: istAbgelehnt(befund && typeof befund.istFuer === "function" ? befund.istFuer(e) : null), konstat: konstatWartet(befund, e), lohn: maIstLage(befund && typeof befund.istFuer === "function" ? befund.istFuer(e) : null, { name }) } })), [data, name, befund, jetztMin, maId]);
+    .map((e) => ({ ...e, sp: { ...spiegelFuer(e, befund), pruef: wirdGeprueft(befund, e), gemeldet: gemeldeteZeit(befund, e), abgelehnt: istAbgelehnt(befund && typeof befund.istFuer === "function" ? befund.istFuer(e) : null), ablehnGrund: ablehnGrund(befund && typeof befund.istFuer === "function" ? befund.istFuer(e) : null), konstat: konstatWartet(befund, e), lohn: maIstLage(befund && typeof befund.istFuer === "function" ? befund.istFuer(e) : null, { name }) } })), [data, name, befund, jetztMin, maId]);
   const teil = useMemo(() => maStundenTeilen(all, new Date(jetztMin * 60000)), [all, jetztMin]);
   const zr = teil.zeitraum;
   const heute = isoDay(new Date(jetztMin * 60000));
@@ -261,6 +261,8 @@ export function Stunden({ data, name, befund, onZuSchicht = null, onUrlaub = nul
   ].filter(Boolean).join(" ") : "";
 
   const offen = tagId ? rows.find((r) => r.id === tagId) : null;
+  // MA-2 (23.12.2026) : Woche und Monat zeigen das Netto OHNE 8-h-Minimum, Kopf und Tag MIT (128:00 oben, 120:00 im Monat). Die Zeile nennt jetzt, was dazukommt ; keine Zahl ändert sich.
+  const dazuBoden = (passt) => { const b = rows.reduce((s, r) => s + (passt(r) ? boden.get(r.id) || 0 : 0), 0); return b > 0 ? ` · ${tt("dazu 8-h-Minimum")} +${fmtH(b)}` : ""; };
   const leer = (t) => <div className="mx-none mx-q-leer">{tt(t)}</div>;
   const liste = seg === "tag"
     ? (<>
@@ -270,10 +272,10 @@ export function Stunden({ data, name, befund, onZuSchicht = null, onUrlaub = nul
     </>)
     : seg === "woche"
       ? (proWoche.length ? proWoche.slice().reverse().map((w) => (
-        <div key={w.key} className="mx-srow st"><span className="mx-tx"><b>KW {w.kw}{ws.some((x) => x.cur && x.kw === w.kw) ? " · " + tt("diese Woche") : ""}</b><small>{w.plan && !w.v ? tt("geplant") : `${tt("geleistet")} · ${w.n} ${tt("Einsätze")}`}</small></span><b className="mx-hh">{fmtH(w.v || w.plan)}</b></div>
+        <div key={w.key} className="mx-srow st"><span className="mx-tx"><b>KW {w.kw}{ws.some((x) => x.cur && x.kw === w.kw) ? " · " + tt("diese Woche") : ""}</b><small>{w.plan && !w.v ? tt("geplant") : `${tt("geleistet")} · ${w.n} ${tt("Einsätze")}${dazuBoden((r) => (data.weeks[r.e.wi] || {}).tag === w.key)}`}</small></span><b className="mx-hh">{fmtH(w.v || w.plan)}</b></div>
       )) : leer("Noch keine Wochen geplant."))
       : (proMonat.length ? proMonat.map((r) => (
-        <div key={r.mk} className="mx-srow st"><span className="mx-tx"><b>{monthLabel(r.mk)}</b><small>{r.n} {tt("Einsätze")}{zu[r.mk] ? " · " + tt("abgeschlossen") : ""}</small></span><b className="mx-hh">{fmtH(r.net)}</b></div>
+        <div key={r.mk} className="mx-srow st"><span className="mx-tx"><b>{monthLabel(r.mk)}</b><small>{r.n} {tt("Einsätze")}{dazuBoden((x) => monthKey(x.e.date) === r.mk)}{zu[r.mk] ? " · " + tt("abgeschlossen") : ""}</small></span><b className="mx-hh">{fmtH(r.net)}</b></div>
       )) : leer("Noch keine Einsätze."));
 
   // Blöcke der Seite ; am Bureau in zwei Spalten wie dk-stunden.png (links Held + Verlauf,
@@ -405,7 +407,7 @@ export function TagBlatt({ r, zu, nurLesen = false, onClose, onPlan, onReklamier
     <div className="mx-sh-b">
       <div className="mx-cmp">{rowsK.map(([a, b, n], i) => <div key={a} className={i === rowsK.length - 1 ? "on" : ""}><small>{tt(a)}</small><b>{fmtH(n)} h</b><span>{b}</span></div>)}</div>
       {r.korr && <div className="mx-info mx-q-klein"><b>{tt("Stunden vom Lohn-Manager abgerechnet")}</b><br />{[r.korr.text || r.korr.label, r.korr.ts ? dateLabel(new Date(r.korr.ts)) : ""].filter(Boolean).join(" · ")}</div>}{r.lohnKorr && <div className="mx-info mx-q-klein" data-testid="ma-stunden-lohn-korrigiert"><b>{tt(r.lohnKorr.label)}</b><br />{tt(r.lohnKorr.text)}</div>}{r.gesperrt && !r.geplant && <div className="mx-info mx-q-klein" data-testid="ma-stunden-geprueft">{tt(r.lesen || MA_IST_GEPRUEFT_LESEN)}</div>}{fremd && <div className="mx-info mx-q-klein" data-testid="ma-stunden-fremd">{tt("Erfasst von")} {fremd.wer}{fremd.kanal === "sakra" ? " (Sakra)" : ""}</div>}
-      {r.istFehlt && <div className="mx-sd-warn sm">{WARN}<span>{r.src === "konstat" ? `${tt("Ist-Zeit fehlt")} · ${tt("zählt erst nach Prüfung")}` : r.src === "abgelehnt" ? tt("Deine Ist-Zeit wurde abgelehnt. Bitte trag sie neu ein, bis dahin zählt der Plan.") : tt("Ist-Zeit fehlt. Bis dahin zählt der Plan.")}</span></div>}{r.src === "pruef" && r.gemeldetNet != null && r.gemeldetNet !== r.net && <div className="mx-info mx-q-klein" data-testid="ma-stunden-bis-pruefung">{tt("Bis zur Prüfung zählt der Plan.")}</div>}
+      {r.istFehlt && <div className="mx-sd-warn sm">{WARN}<span>{r.src === "konstat" ? `${tt("Ist-Zeit fehlt")} · ${tt("zählt erst nach Prüfung")}` : r.src === "abgelehnt" ? tt("Deine Ist-Zeit wurde abgelehnt. Bitte trag sie neu ein, bis dahin zählt der Plan.") + (r.ablehnGrund ? ` ${tt("Grund")}: ${r.ablehnGrund}` : "") : tt("Ist-Zeit fehlt. Bis dahin zählt der Plan.")}</span></div>}{r.src === "pruef" && r.gemeldetNet != null && r.gemeldetNet !== r.net && <div className="mx-info mx-q-klein" data-testid="ma-stunden-bis-pruefung">{tt("Bis zur Prüfung zählt der Plan.")}</div>}
       {r.geplant && <div className="mx-info mx-q-klein">{tt("Geplant. Gezählt wird erst, wenn die Schicht vorbei ist.")}</div>}
       {zu && <div className="mx-info mx-q-klein">{tt("Monat abgeschlossen: keine Änderung mehr möglich. Fehlt etwas, schreib der Lohnbuchhaltung in Team.")}</div>}
       <div className="mx-info mx-q-klein mx-q-leise">{tt("Pausen laut Pausenregel (Stammdaten, einstellbar)")}: {pausen}</div>

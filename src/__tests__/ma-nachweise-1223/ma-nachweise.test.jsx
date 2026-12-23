@@ -27,7 +27,7 @@ const quelle = (f) => fs.readFileSync(f, "utf8");
 const tag = (iso) => new Date(`${iso}T00:00:00`);
 const E = { id: "w_0_1_0", name: "Kira Schablone", maId: "x1", weekTag: "w", block: 0, tag: 1, pi: 0, von: "07:00", bis: "15:00", net: 450, baustelle: "Musterstadt Gbf", funktion: "100 SI", date: tag("2026-12-22"), wirk: { zaehlt: true } };
 const reihe = (ist) => { const b = befundKarte({ ist: ist ? { [E.id]: { name: E.name, maId: E.maId, ...ist } } : {} });
-  return zeile({ ...E, sp: { ...spiegelFuer(E, b), pruef: wirdGeprueft(b, E), gemeldet: gemeldet.gemeldeteZeit(b, E), abgelehnt: gemeldet.istAbgelehnt ? gemeldet.istAbgelehnt(b.istFuer(E)) : undefined } }, "2026-12-23"); };
+  return zeile({ ...E, sp: { ...spiegelFuer(E, b), pruef: wirdGeprueft(b, E), gemeldet: gemeldet.gemeldeteZeit(b, E), abgelehnt: gemeldet.istAbgelehnt ? gemeldet.istAbgelehnt(b.istFuer(E)) : undefined, ablehnGrund: gemeldet.ablehnGrund ? gemeldet.ablehnGrund(b.istFuer(E)) : "" } }, "2026-12-23"); };
 
 describe("① Stunden dit la même chose que le Plan", () => {
   it("la saisie du moment (« offen », sans `meldung`) attend l'Einsatzleitung ; elle ne manque plus", () => {
@@ -44,6 +44,10 @@ describe("① Stunden dit la même chose que le Plan", () => {
     const t = text(<TagBlatt r={r} zu={false} onClose={() => {}} onPlan={() => {}} />);
     expect(t).toContain("Deine Ist-Zeit wurde abgelehnt. Bitte trag sie neu ein");
     expect(t).toContain("Zeiten erfassen");
+  });
+  it("refusée avec un motif : le motif du bureau se lit", () => {
+    const t = text(<TagBlatt r={reihe({ von: "07:00", bis: "17:30", st: "abgelehnt", motiv: "Ende laut Sakra 15:00" })} zu={false} onClose={() => {}} onPlan={() => {}} />);
+    expect(t).toContain("Grund: Ende laut Sakra 15:00"); expect(gemeldet.ablehnGrund({ st: "ok", motiv: "alt" })).toBe("");
   });
 });
 

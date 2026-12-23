@@ -11,6 +11,8 @@ import { netMinutes } from "../../../lib/lohn.js";
 export const istStand = (roh) => String((roh && (roh.st != null ? roh.st : roh.abgleich)) || "").trim();
 /** Refusée par l'Einsatzleitung, et pas tamponnée par le Lohn : le Plan le dit, Stunden aussi. */
 export const istAbgelehnt = (roh) => !!roh && typeof roh === "object" && istStand(roh) === "abgelehnt" && !(roh.geprueft && typeof roh.geprueft === "object");
+/** Le motif que le bureau DOIT écrire en refusant (« Grund (Pflicht) ») : il ne s'affichait nulle part chez le Mitarbeiter. */
+export const ablehnGrund = (roh) => (istAbgelehnt(roh) ? String(roh.motiv || "").trim() : "");
 /** Le total des heures DÉCLARÉES (pause de la règle comprise), pour l'affichage : la paie, elle, garde le Plan jusqu'à la Prüfung. */
 export const meldungNetto = ({ gemeldet: m } = {}, datum) => (m ? netMinutes(m.von, m.bis, datum) : null);
 /** La Schicht planifiée a-t-elle commencé ? null = pas d'heure lisible. */
