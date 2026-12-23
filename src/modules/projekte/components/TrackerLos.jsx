@@ -9,7 +9,7 @@
 //  porte (onSpeichern → aendern → Verlauf du projet), droits inchangés. La correction s'applique sur l'état relu par la porte
 //  et refuse d'écrire si la ligne visée n'est plus la même (autre onglet). AUS ou sans droit : l'écran d'hier à l'octet.
 // ============================================================
-import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useState } from "react"; import DatumFeld from "../../../components/DatumFeld.jsx";
+import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useState } from "react"; import DatumFeld from "../../../components/DatumFeld.jsx"; import AbrufRechnungVorschlag from "./AbrufRechnungVorschlag.jsx";
 import { tt } from "../../../i18n.js";
 import { euro, clean } from "../../../lib/format.js";
 import { losFarbe } from "../trackerEinstellungen.js";
@@ -23,7 +23,7 @@ const KPI = [
   ["status", "Budget-Status", (k) => <St s={k.status} />], ["lnBezahlt", "LN bezahlt", (k) => String(k.lnBezahlt)],
   ["reOffenNetto", "RE offen netto", (k) => euro(k.reOffenNetto)], ["restNachOffenenRE", "Rest n. off. RE", (k) => euro(k.restNachOffenenRE)],
   ["posAlarm", "Pos. Alarm", (k) => String(k.posAlarm)], ["posAchtung", "Pos. Achtung", (k) => String(k.posAchtung)],
-  ["ntVorschlagEur", "NT-Vorschlag", (k) => euro(k.ntVorschlagEur)], ["letzterBezahlterLN", "Letzter bez. LN", (k) => (k.letzterBezahlterLN ? tagDe(k.letzterBezahlterLN) : "0")],
+  ["ntVorschlagEur", "NT-Vorschlag", (k) => euro(k.ntVorschlagEur)], ["letzterBezahlterLN", "Letzter bez. LN", (k) => (k.letzterBezahlterLN ? tagDe(k.letzterBezahlterLN) : "–")],
   ["monateAbStart", "Monate ab Start", (k) => mengeDe(k.monateAbStart, 1)], ["reOffenAnzahl", "RE offen (Anz.)", (k) => String(k.reOffenAnzahl)],
 ];
 // NM 14.12 (projekte:nachtrag_premium_1213) : en-têtes COURTS du tableau des positions (le libellé entier reste en title et pour
@@ -217,7 +217,7 @@ export default function TrackerLos({ los = {}, t, rang = 0, param = {}, darf = f
                     <button type="button" className="btn-ghost sm" style={{ minHeight: 44, whiteSpace: "nowrap" }} data-testid={`trl-korrigieren-${x.index}`}
                       aria-label={`${tt("LN-Zeile korrigieren")} ${x.ln || ""}`.trim()} aria-expanded={!!korr && korr.index === x.index} onClick={() => oeffnen(x.index)}>{tt("Korrigieren")}</button></div> : (x.ln || "—")}</td>
                   <td><LnFeld darf={darf} wert={a.bemerkung || ""} label={`${tt("Bemerkung")} ${x.ln}`} testid="trl-bemerkung" onWert={setze(x.index, "bemerkung")} /></td>
-                  <td className="tnum">{x.datum ? tagDe(x.datum) : ""}</td><td>{x.rechnungNr}</td>
+                  <td className="tnum">{x.datum ? tagDe(x.datum) : ""}</td><td>{x.rechnungNr}{darf && onSpeichern && !x.rechnungNr && <AbrufRechnungVorschlag a={a} losId={los.id} onLos={(f) => onSpeichern((p) => ({ lose: (p.lose || []).map((l) => (l && l.id === los.id ? f(l) : l)) }))} />}</td>
                   <td className="r tnum">{darf ? <LnFeld darf typ="text" wert={a.rechnungBrutto == null ? "" : String(a.rechnungBrutto).replace(".", ",")} label={`${tt("Rechnung brutto")} ${x.ln}`} testid="trl-brutto" onWert={setze(x.index, "rechnungBrutto")} /> : (x.rechnungBrutto ? euro(x.rechnungBrutto) : "")}</td>
                   <td>{rechnungBezahltAn() ? <span className="fns" data-testid="trl-bezahlt-am-zuordnung" title={tt("Zahlungseingang aus der Rechnungszuordnung (LN-Management)")}>{x.bezahltAm ? tagDe(x.bezahltAm) : "—"}</span> : <LnFeld darf={darf} typ="date" wert={a.bezahltAm || ""} label={`${tt("Bezahlt am")} ${x.ln}`} testid="trl-bezahlt-am" onWert={setze(x.index, "bezahltAm")} />}</td>
                   <td data-testid="trl-ln-status"><span className={`trk-st trk-st-${x.status === "Bezahlt" ? "ok" : x.status === "RE offen" ? "achtung" : "alarm"}`}>{tt(x.status)}</span>

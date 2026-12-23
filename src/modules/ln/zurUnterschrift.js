@@ -73,6 +73,7 @@ export async function zurUnterschriftMelden(ergebnis, { data = null, empfaenger 
   try {
     if (!ergebnis || ergebnis.refus || ergebnis.unveraendert || !ergebnis.dokument) return 0;
     const dok = ergebnis.dokument;
+    if (txt(dok.variante) === "infrago_buero" || txt(dok.lnProjekt)) return 0;   // 23.12.2026 : personne du terrain ne signe un LN Büro, il part par e-mail — « bitte in der App unterschreiben » serait faux
     const leute = Array.isArray(empfaenger) ? empfaenger
       : dokumentEmpfaenger(einsaetzeDesDokuments(data, dok) || [], data && data.stammdaten);
     const lot = zurUnterschriftGlocken(dok, leute);

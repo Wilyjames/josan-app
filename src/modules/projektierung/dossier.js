@@ -50,7 +50,7 @@ export const ZUSTAND = Object.freeze({ ENTWURF: "entwurf", ZUR_PRUEFUNG: "zur_pr
 
 /** Ce qui empêche de sortir une feuille : à corriger, pas à acquitter. */
 const SPERREND = new Set([
-  "kein_sicherungsplan", "mehrere_massnahmen_angekreuzt", "keine_massnahme_angekreuzt", "geschwindigkeit_2_9_fehlt",
+  "kein_sicherungsplan", "massnahme_kaestchen_unklar", "kaestchen_unklar", "mehrere_massnahmen_angekreuzt", "keine_massnahme_angekreuzt", "geschwindigkeit_2_9_fehlt",
   "geschwindigkeit_fehlt", "geschwindigkeit_ueber_grenze", "km_fehlt", "sicherheitsfrist_fehlt",
   "ngl_massnahme_ohne_regel", "agl_massnahme_ohne_regel", "gleisart_unbekannt",
   // Ce qui manque pour calculer, ou ce que le module ne sait pas calculer.
@@ -157,7 +157,7 @@ export function modellMitKorrekturen(modell, korrekturen = {}) {
       neu[feld] = k[feld].wert;
       if (feld === "vArbeitKmh") behoben.add(`geschwindigkeit_2_9_fehlt|${g.art}${g.nr}`);
       if (feld === "kmVon" || feld === "kmBis") { behoben.add(`km_fehlt|${g.art}${g.nr}`); behoben.add(`km_aus_abschnitt_1|${g.art}${g.nr}`); }
-      if (feld === "massnahme") { behoben.add(`keine_massnahme_angekreuzt|${g.art}${g.nr}`); behoben.add(`mehrere_massnahmen_angekreuzt|${g.art}${g.nr}`); }
+      if (feld === "massnahme") { behoben.add(`keine_massnahme_angekreuzt|${g.art}${g.nr}`); behoben.add(`mehrere_massnahmen_angekreuzt|${g.art}${g.nr}`); behoben.add(`massnahme_kaestchen_unklar|${g.art}${g.nr}`); }
     }
     return neu;
   });
@@ -556,17 +556,59 @@ export function blattFelder(plan) {
 /**
  * Remplace le plan lu d'un dossier existant (saisie manuelle complétée, agent « manuell ») sans
  * recréer le dossier : même id, même fil ; un dossier remis ou contrôlé se rouvre. Le numéro
- * du Sicherungsplan doit rester le même ; les saisies des voies disparues tombent.
+ * du Sicherungsplan doit rester le même.
+ *
+ * Le formulaire s'ouvre sur le plan CORRIGÉ (`modellMitKorrekturen`) : ses valeurs portent déjà les saisies
+ * faites au Gleis, qui ne restent donc pas par-dessus (une correction ancienne l'emportait sur la valeur
+ * qu'on venait d'écrire). Seule la Räumzeit d'une voie, que le formulaire ne montre pas, est gardée.
+ * Ce qui vise une voie ou une feuille la SUIT quand une voie est ôtée ou change de rang.
  */
+const gleisZuordnung = (alt, neu) => {
+  const gleich = (a, b) => a && b && a.art === b.art && String(a.name || "").trim() === String(b.name || "").trim();
+  const altListe = alt.gleise || [];
+  const vergeben = new Set();
+  const zu = {};
+  const nehmen = (n, a) => { if (a && !vergeben.has(gleisKey(a))) { vergeben.add(gleisKey(a)); zu[gleisKey(a)] = gleisKey(n); return true; } return false; };
+  const offen = (neu.gleise || []).filter((n) => !nehmen(n, altListe.find((a) => gleisKey(a) === gleisKey(n) && gleich(a, n))));
+  const rest = offen.filter((n) => !nehmen(n, altListe.find((a) => gleich(a, n) && !vergeben.has(gleisKey(a)))));
+  // Même rang, autre nom : la voie a été renommée au formulaire.
+  for (const n of rest) nehmen(n, altListe.find((a) => gleisKey(a) === gleisKey(n)));
+  return zu;
+};
+const jeGleisUmziehen = (wert, zu) => (wert && typeof wert === "object" && !Array.isArray(wert)
+  ? Object.fromEntries(Object.entries(wert).filter(([k]) => zu[k]).map(([k, v]) => [zu[k], v])) : wert);
+function jeBlattUmziehen(basis, neu, zu) {
+  const a = planVon({ ...basis, zustand: ZUSTAND.ENTWURF, gepruefterPlan: null }).blaetter || [];
+  const n = planVon(neu).blaetter || [];
+  const name = (modell, s) => { const g = (modell.gleise || []).find((x) => (x.name || gleisKey(x)) === s); return g ? gleisKey(g) : null; };
+  const wohin = a.map((b) => {
+    const ziel = (b.schutzgleise || []).map((s) => zu[name(basis.modell, s)] || null).join("|");
+    return n.findIndex((x) => (x.schutzgleise || []).map((s) => name(neu.modell, s)).join("|") === ziel);
+  });
+  if (wohin.every((j, i) => i === j)) return neu;
+  const karte = (o) => (o && typeof o === "object" ? Object.fromEntries(Object.entries(o).filter(([i]) => (wohin[i] ?? -1) >= 0).map(([i, v]) => [wohin[i], v])) : o);
+  const optionen = { ...neu.optionen };
+  if (optionen.handschalter && typeof optionen.handschalter === "object") {
+    const h = { ...optionen.handschalter };
+    if (h.zentraleKm) h.zentraleKm = karte(h.zentraleKm);
+    if (h.richtungen) h.richtungen = karte(h.richtungen);
+    if (Array.isArray(h.fahrwege)) h.fahrwege = h.fahrwege.filter((f) => (wohin[f.blatt] ?? -1) >= 0).map((f) => ({ ...f, blatt: wohin[f.blatt] }));
+    optionen.handschalter = h;
+  }
+  return { ...neu, optionen, ...(neu.zeichnungen ? { zeichnungen: karte(neu.zeichnungen) } : {}) };
+}
 export function modellErsetzen(dossier, { modell, akteur, zeit }) {
   if (!wer(akteur)) return { fehler: "akteur_fehlt" };
   if (dossier.archiv) return { fehler: "archiv_nur_lesen" };
   if (!modell || !modell.kopf || !modell.kopf.nummer || !Array.isArray(modell.gleise)) return { fehler: "kein_sicherungsplan" };
   if (modell.kopf.nummer !== dossier.nummer) return { fehler: DOSSIER_FEHLER.ANDERER_PLAN };
   const basis = geoeffnet(dossier, akteur, zeit);
-  const da = new Set(modell.gleise.map((g) => `${g.art}${g.nr}`));
-  const korrekturen = Object.fromEntries(Object.entries(basis.korrekturen || {}).filter(([g]) => da.has(g)));
-  const neu = { ...basis, modell, korrekturen, planer: wer(akteur), geaendert: zeit };
+  const zu = gleisZuordnung(dossier.modell || {}, modell);
+  const korrekturen = {};
+  for (const [g, felder] of Object.entries(basis.korrekturen || {})) if (zu[g] && felder && felder.raeumzeitS) korrekturen[zu[g]] = { raeumzeitS: felder.raeumzeitS };
+  const optionen = { ...basis.optionen };
+  for (const feld of Object.keys(optionen)) if (angabeBezug(feld) === BEZUG.GLEIS) optionen[feld] = jeGleisUmziehen(optionen[feld], zu);
+  const neu = jeBlattUmziehen(basis, { ...basis, modell, korrekturen, optionen, planer: wer(akteur), geaendert: zeit }, zu);
   neu.spur = fadenMit(neu, "modell_ersetzt", akteur, zeit, { herkunft: modell.herkunft || null });
   return { dossier: neu };
 }
@@ -864,6 +906,22 @@ function korrekturenUebernehmen(alt, modell) {
   return { korrekturen, uebernommen, offen };
 }
 
+/** Le plan avait été complété ou corrigé au formulaire : la nouvelle lecture remplace ces valeurs. Chaque rubrique
+ *  qui change est nommée, pour que la correction d'hier ne disparaisse pas sans un mot. */
+function formularNichtUebernommen(am, modell) {
+  if (!am || (am.herkunft !== "manuell" && am.herkunft !== "ergaenzt")) return [];
+  const aus = [];
+  const da = (feld, a, b) => { if (!gleicherWert(a ?? null, b ?? null)) aus.push({ art: "formular", feld, code: "uebernahme_formular_geaendert" }); };
+  da("kopf", am.kopf, modell.kopf);
+  da("abschnitte1", am.abschnitte1, modell.abschnitte1);
+  da("texte", am.texte, modell.texte);
+  for (const g of am.gleise || []) {
+    const stand = gleisStand(am, modell, gleisKey(g));
+    if (stand !== "gleich") aus.push({ art: "formular", gleis: gleisKey(g), code: stand === "fehlt" ? "uebernahme_formular_gleis_fehlt" : "uebernahme_formular_gleis_geaendert" });
+  }
+  return aus;
+}
+
 /** Ce qu'un dessin vise : la géométrie de sa feuille. Les dates du plan n'en
  *  font pas partie — une prolongation garde le dessin. */
 const blattGeometrie = (b) => (b ? {
@@ -960,10 +1018,11 @@ export function neueLesungUebernehmen(alt, { id, modell, datei, akteur, zeit }, 
   const altPlan = planVon(alt, optionen);
   const z = zeichnungenUebernehmen(alt, altPlan, modell, planVon(neu, optionen));
   if (Object.keys(z.zeichnungen).length) neu.zeichnungen = z.zeichnungen;
-  neu.uebernahme = { ...kopf, uebernommen: [], offen: [...a.offen, ...k.offen, ...z.offen] };
+  const f = formularNichtUebernommen(alt.modell, modell);
+  neu.uebernahme = { ...kopf, uebernommen: [], offen: [...f, ...a.offen, ...k.offen, ...z.offen] };
   const q = quittungenUebernehmen(alt, hinweiseVon(alt, optionen), hinweiseVon(neu, optionen), modell);
   const uebernommen = [...a.uebernommen, ...k.uebernommen, ...z.uebernommen, ...q.uebernommen];
-  const nichtUebernommen = [...a.offen, ...k.offen, ...z.offen, ...q.offen];
+  const nichtUebernommen = [...f, ...a.offen, ...k.offen, ...z.offen, ...q.offen];
   neu = { ...neu, quittiert: q.quittiert, uebernahme: { ...kopf, uebernommen, offen: nichtUebernommen } };
   neu.spur = fadenMit(neu, "uebernommen", akteur, zeit, { vorgaenger: alt.id, uebernommen: uebernommen.length, offen: nichtUebernommen.length });
   return { dossier: neu, uebernommen, nichtUebernommen };

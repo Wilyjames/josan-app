@@ -36,6 +36,9 @@ const MIG5 = "supabase/migrations/20261222124100_auto_max_d1_nachtrag_1222.sql";
 const INV5 = "supabase/rollback/20261222124100_auto_max_d1_nachtrag_1222_inverse.sql";
 const MIG6 = "supabase/migrations/20261222124200_auto_max_p6_nachzug_1222.sql";
 const INV6 = "supabase/rollback/20261222124200_auto_max_p6_nachzug_1222_inverse.sql";
+// P3-PROJEKT-AUTO (23.12.2026) : 124200 figée sur le gel GEL4 (copie à l'octet de autoMax.gen.json @ c8df5beecde) ; ce qui a bougé
+// depuis (projekte : nachtragKreislauf 3 → 4, pruefung 4 → 3) part dans la migration écrite à la main 20261223421000.
+const GEL4 = "src/lib/vernetzung/autoMax.124200.json";
 const INV4 = "supabase/rollback/20261218600000_projekte_deckel_inverse.sql";
 const CHECK = process.argv.includes("--check");
 const sq = (v) => (v == null ? "null" : `'${String(v).replace(/'/g, "''")}'`);
@@ -48,6 +51,7 @@ if (process.argv.includes("--deckel")) {
 const gen = JSON.parse(fs.readFileSync(path.join(RACINE, GEL), "utf8"));   // 202000 : le gel (posée en prod)
 const neu = JSON.parse(fs.readFileSync(path.join(RACINE, GEL2), "utf8"));   // 202200 : le gel (posée en prod, LOT projekte-deckel)
 const heute = JSON.parse(fs.readFileSync(path.join(RACINE, GEN), "utf8"));   // le code d'aujourd'hui (124100 : ses Abläufe nouveaux)
+const gel1242 = JSON.parse(fs.readFileSync(path.join(RACINE, GEL4), "utf8"));   // 124200 : le gel (P3, 23.12)
 const gel600 = JSON.parse(fs.readFileSync(path.join(RACINE, GEL3), "utf8"));   // 600000 : le gel (posée en prod)
 const alle = Object.entries(gen.ablaeufe);
 const ohnePaie = alle.filter(([, a]) => !a.paie);
@@ -593,8 +597,8 @@ begin
 end $kl$;
 ` : null;
 // ---- C2-ROUGES-SUITE p14 · 124200 (accord COORD2 22.12 : la base suit P6) : les Abläufe du gel 600000 dont le code a changé le plafond, hors paie --
-const neu6 = Object.entries(heute.ablaeufe).filter(([id, a]) => !a.paie && gel600.ablaeufe[id] && !gel600.ablaeufe[id].paie && gel600.ablaeufe[id].deckel !== a.deckel);
-const paie6 = Object.entries(heute.ablaeufe).filter(([id, a]) => gel600.ablaeufe[id] && a.paie !== gel600.ablaeufe[id].paie);
+const neu6 = Object.entries(gel1242.ablaeufe).filter(([id, a]) => !a.paie && gel600.ablaeufe[id] && !gel600.ablaeufe[id].paie && gel600.ablaeufe[id].deckel !== a.deckel);
+const paie6 = Object.entries(gel1242.ablaeufe).filter(([id, a]) => gel600.ablaeufe[id] && a.paie !== gel600.ablaeufe[id].paie);
 if (paie6.length) { console.error("Ablauf passé en paie (ou sorti) depuis 600000 (décision à la coordination) : " + paie6.map(([id]) => id).join(", ")); process.exit(1); }
 const vals6 = `(values\n${neu6.map(([id, a]) => `    (${sq(id)}, ${a.deckel}, ${sq(a.domaene)})`).join(",\n")}\n  ) v(id, deckel, domaene) join public.zwilling_ablauf_kette k on k.ablauf_id = v.id and not k.paie`;
 const liste6 = neu6.map(([id, a]) => `--    ${id} (${a.domaene}) : ${gel600.ablaeufe[id].deckel} → ${a.deckel}`).join("\n");

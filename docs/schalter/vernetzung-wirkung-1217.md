@@ -126,3 +126,19 @@ Ordre de la Chefin : « tous les Abläufe reliés, paie comprise… quand on par
 - **Rückweg** : Clé auf « aus » setzen oder entfernen — die App von vorher; siehe Abschnitt Retour/Rollback dieser Fiche.
 - **Standardwerte** : Keine einstellbaren Werte: die Clé schaltet nur ein oder aus.
 - **Lohn/Projekte : manuell, auf Wunsch des Chefs.**
+
+## P3-PROJEKT-AUTO (23.12.2026) : `vernetzung:wirkung_projekte_1217`, ce qui se passe à l'allumage
+
+**Empfehlung: an**, après les migrations `20261223420000` (obligatoire) et `20261223421000` (pour le niveau 4).
+
+**AN** (avec `concept:vernetzung_1217` et `vernetzung:ausfuehrer_1217`), dans une session du bureau qui a le droit « nachtrag » :
+1. **Gemeldete Mehrleistung d'un projet connu → Nachtrag « erfasst » à 0 €** : ce que fait le bouton « Als Nachtrag erfassen ». Niveau 4 : annoncé dans « Aufträge des Zwillings », 24 h d'Einspruch, puis exécuté. Niveau 3 : après un Ja. Niveau 2 : proposition seule. Rückgängig : Nachtrag storniert et Mehrleistung de nouveau « gemeldet », refusé dès qu'une personne y a travaillé.
+2. **Nachtrag « erfasst » avec montant et Nachweis → « in Prüfung »** : jamais seul, toujours après un Ja (niveau 3 au plus). Retour à la main : « zurück zu erfasst ».
+
+**Ne se passe jamais** : envoi hors de l'app, montant posé, einreichen, décision, facture, paie. Les suites d'un Ablauf fini laissent une ligne de journal, aucun ordre (au plus une proposition de Freigabe quand la fin nomme l'élément). Un brouillon incomplet ne crée aucun ordre. Freigabe pour l'Auftraggeber : proposition au plus.
+
+**Un seul poste exécute** : l'ordre est réservé au serveur ; sans la migration `20261223420000`, les ordres des projets restent « faellig » et rien n'est écrit.
+
+**Rückweg** : clé absente → rien n'est lu ni créé. Un ordre déjà là qui arrive à échéance est marqué « Fehler » (geste inconnu) et n'écrit rien ; un Nachtrag déjà créé reste, il se storniert à la main.
+
+**Bancs** : `src/__tests__/p3-projekt-auto-1223/`.

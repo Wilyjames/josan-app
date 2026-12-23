@@ -1,0 +1,128 @@
+// P3-PROJEKT-AUTO (23.12.2026) — l'automatisation des projets, avec les clés de la production (autonomie_ohne_deckel AN,
+// niveau par défaut 4) : rien à vide, rien en double, rien vers l'Auftraggeber sans Ja, tout effet défaisable. Données inventées.
+import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
+const { S } = vi.hoisted(() => ({ S: { kv: {}, trace: [], glocken: [], drole: "projektmanager", schalter: {} } }));
+vi.mock("../../lib/storage.js", async (orig) => ({ ...(await orig()),
+  sGet: async (k, d) => (k in S.kv ? structuredClone(S.kv[k]) : d), sSet: async (k, v) => { S.kv[k] = structuredClone(v); }, sSeriell: async (_k, f) => f() }));
+vi.mock("../../lib/verlauf.js", async (orig) => ({ ...(await orig()), logEreignis: async (e) => { S.trace.push(e.aktion); } }));
+vi.mock("../../modules/notifications/repository.js", async (orig) => ({ ...(await orig()), notificationsRepository: { sendeAlle: async (l) => { S.glocken.push(...l); }, sende: async (n) => { S.glocken.push(n); }, zurueckziehenAlle: async () => {}, zurueckziehen: async () => {} } }));
+vi.mock("../../lib/akteurKarte.js", async (orig) => ({ ...(await orig()), verlaufAkteur: () => (S.drole ? { name: "Test Person", drole: S.drole } : null) }));
+vi.mock("../../modules/projekte/nachtragNummer.js", async (orig) => ({ ...(await orig()), nachtragNrVergeben: async (alle) => `N-${String(alle.length + 1).padStart(3, "0")}` }));
+vi.mock("../../modules/projekte/nachtragTerrain.js", async (orig) => ({ ...(await orig()), nachtragTerrainAn: () => S.schalter.terrain !== false }));
+import { wirkungKarteSetzen, wirkungLaden, vernetzungLauf, _bancLaufLeeren } from "../../lib/vernetzung/lauf.js";
+import { vernetzungLeserKarteSetzen } from "../../lib/vernetzung/leser.js";
+import { gestenAlle, gesteVon, gesteDeckel, _bancGestenLeeren } from "../../lib/vernetzung/gesten.js";
+import { ereignisMelden, folgenVon } from "../../lib/vernetzung/ereignis.js";
+import { ABLAUF_DOMAENE } from "../../lib/vernetzung/domaenen.gen.js";
+import { faelligeAusfuehren, jaSagen, rueckgaengigMachen } from "../../lib/vernetzung/ausfuehren.js";
+import { nachtragTerrainRepository } from "../../modules/projekte/nachtragTerrainRepository.js";
+import { projekteRepository } from "../../modules/projekte/repository.js";
+import { nachtragAusMehrleistung } from "../../modules/projekte/nachtragTerrain.js";
+
+const KEYS = ["concept:vernetzung_1217", "vernetzung:ausfuehrer_1217", "vernetzung:ereignis_1217", "vernetzung:leser_1217", "planspiel:eingestellt_real_1221",
+  "fix:autonomie_ohne_deckel_1221", "vernetzung:ich_1217", "vernetzung:entwurf_objekt_1217", "vernetzung:luecken_projekte_1217", "vernetzung:wirkung_projekte_1217"];
+const karte = (ohne = []) => { const f = (k) => KEYS.includes(k) && !ohne.includes(k); wirkungKarteSetzen(f); vernetzungLeserKarteSetzen(f); };
+/** Le serveur des ordres, en mémoire : clé unique, réservation, passages d'état. */
+function server() {
+  const l = []; const ST = { 2: "vorschlag", 3: "wartet_ja", 4: "einspruch_frist" };
+  const z = (id) => l.find((a) => a.id === id); const nach = (id, von, zu, erg) => { const a = z(id); if (!a || !von.includes(a.status)) return { fehler: true, code: "22023" }; a.status = zu; if (erg) a.ergebnis = erg; return { ...a }; };
+  return { l, frist: () => l.forEach((a) => { if (a.status === "einspruch_frist") a.status = "faellig"; }),
+    anlegen: async (p) => { const da = l.find((a) => a.schluessel === p.p_schluessel); if (da) return { ...da, neu: false };
+      const a = { id: `a${l.length + 1}`, schluessel: p.p_schluessel, geste: p.p_geste, ablauf: p.p_ablauf, schritt: p.p_schritt, entwurf: p.p_entwurf, stufe: p.p_stufe, status: ST[p.p_stufe] }; l.push(a); return { ...a, neu: true }; },
+    lesen: async ({ p_status }) => l.filter((a) => p_status.includes(a.status)).map((a) => ({ ...a })),
+    ja: async ({ p_id }) => nach(p_id, ["wartet_ja"], "faellig"), erledigt: async ({ p_id, p_ok, p_ergebnis }) => nach(p_id, ["faellig"], p_ok ? "ausgefuehrt" : "fehler", p_ergebnis),
+    rueckgaengig: async ({ p_id }) => nach(p_id, ["ausgefuehrt"], "rueckgaengig"),
+    reservieren: async ({ p_id }) => { const a = z(p_id); if (!a || a.status !== "faellig" || a.res) return { fehler: true, code: "22023" }; a.res = true; return { ...a }; } };
+}
+const ML = { id: "m1", status: "gemeldet", projektId: "p1", baustelle: "Bf Test", menge: 4, einheit: "h", beschreibung: "Zusatzposten", fotoIds: [] };
+const nachtraege = () => S.kv["state:nachtraege"] || [];
+const ml = () => S.kv["state:mehrleistungen"][0];
+let liste;
+beforeEach(async () => {
+  S.kv = { "state:mehrleistungen": [ML], "state:nachtraege": [] }; S.trace = []; S.glocken = []; S.drole = "projektmanager"; S.schalter = {};
+  liste = vi.spyOn(projekteRepository, "liste").mockImplementation(async () => [{ id: "p1" }]);
+  _bancLaufLeeren(); _bancGestenLeeren(); karte(); await wirkungLaden();
+});
+afterEach(() => { liste.mockRestore(); wirkungKarteSetzen(null); vernetzungLeserKarteSetzen(null); });
+
+describe("P3 · rien à vide, rien en double par une suite", () => {
+  it("chaque suite du domaine : un signal, aucun ordre", async () => {
+    const s = server(); let n = 0;
+    for (const a of Object.keys(ABLAUF_DOMAENE)) {
+      if (!folgenVon(a).some((f) => ABLAUF_DOMAENE[f.nach] === "projekte")) continue;
+      n += 1; await ereignisMelden({ art: "ablauf_ende", ref: "x", ablauf: a, objekt: { id: "n1", projektId: "p1", betreff: "B", abteilungId: "a", datum: "2026-12-23" } }, s, async () => ({}));
+    }
+    expect(n).toBeGreaterThan(15); expect(s.l.filter((a) => a.geste.startsWith("pj."))).toEqual([]);
+  });
+  it("brouillon vide → 1 pour les 30 gestes ; vers l'Auftraggeber : 2 (jamais écrit) ; Prüfung : au plus 3 ; paie : 1", () => {
+    const pj = gestenAlle().filter((g) => g.id.startsWith("pj.")); expect(pj.length).toBe(30);
+    expect(pj.filter((g) => gesteDeckel(g, {}) > 1).map((g) => g.id)).toEqual([]);
+    for (const k of ["freigeben", "fuerAuftraggeber"]) expect(gesteDeckel(gesteVon(`pj.bautagebuch.freigabe.${k}`), { id: "b", schluessel: "text" })).toBe(2);
+    expect(gesteDeckel(gesteVon("pj.projektierung.pruefung.dossierSpeichern"), { objekt: { dossier: { id: "d" } } })).toBe(3);
+    expect(gesteDeckel(gesteVon("pj.dokumentation.monatArchiv.monatArchivieren"), { monat: "2026-11" })).toBe(1);
+  });
+});
+
+describe("P3 · Mehrleistung → Nachtrag", () => {
+  it("24 h d'Einspruch, puis UN Nachtrag à 0 € même avec deux postes ; relance : rien de plus", async () => {
+    const s = server();
+    await vernetzungLauf(s); await vernetzungLauf(s);
+    expect(s.l.map((a) => [a.stufe, a.status, a.entwurf])).toEqual([[4, "einspruch_frist", { mehrleistungId: "m1", baustelle: "Bf Test", menge: "4", einheit: "h" }]]);
+    expect(nachtraege()).toEqual([]);
+    s.frist(); await Promise.all([faelligeAusfuehren({}, s), faelligeAusfuehren({}, s)]);
+    expect(nachtraege()).toHaveLength(1); expect(nachtraege()[0]).toMatchObject({ projektId: "p1", betrag: 0, status: "erfasst", erfasstVon: "Zwilling" });
+    expect(ml()).toMatchObject({ status: "uebernommen", nachtragId: nachtraege()[0].id }); expect(s.l[0].status).toBe("ausgefuehrt");
+    await vernetzungLauf(s); expect(s.l).toHaveLength(1);
+    expect(S.trace).toEqual(expect.arrayContaining(["nachtrag_erfasst", "mehrleistung_uebernommen"]));
+  });
+  it("Rückgängig : storniert et de nouveau « gemeldet » ; la main peut la reprendre, le Zwilling n'insiste pas", async () => {
+    const s = server(); await vernetzungLauf(s); s.frist(); await faelligeAusfuehren({}, s);
+    expect(await rueckgaengigMachen({ ...s.l[0] }, {}, s)).toMatchObject({ lief: true });
+    expect(nachtraege()[0].status).toBe("storniert"); expect(ml().status).toBe("gemeldet"); expect(ml().nachtragId).toBeUndefined();
+    await vernetzungLauf(s); expect(s.l).toHaveLength(1);
+    const n = await projekteRepository.nachtragErfassen(nachtragAusMehrleistung(ml(), "p1"), "Hand");
+    expect(n.schonVorhanden).toBeUndefined(); expect(nachtraege()).toHaveLength(2);
+  });
+  it("Rückgängig refusé quand un humain a mis un montant", async () => {
+    const s = server(); await vernetzungLauf(s); s.frist(); await faelligeAusfuehren({}, s);
+    S.kv["state:nachtraege"][0].betrag = 200;
+    expect(await rueckgaengigMachen({ ...s.l[0] }, {}, s)).toEqual({ lief: false, grund: "fehler" }); expect(nachtraege()[0].status).toBe("erfasst");
+  });
+  it("reprise à la main pendant le délai → aucun second Nachtrag", async () => {
+    const s = server(); await vernetzungLauf(s);
+    const n = await projekteRepository.nachtragErfassen(nachtragAusMehrleistung(ml(), "p1"), "Hand"); await nachtragTerrainRepository.mehrleistungUebernehmen("m1", { nachtragId: n.id }, "Hand");
+    s.frist(); await faelligeAusfuehren({}, s);
+    expect(nachtraege()).toHaveLength(1); expect(s.l[0].status).toBe("ausgefuehrt");
+    await rueckgaengigMachen({ ...s.l[0] }, {}, s); expect(nachtraege()[0].status).toBe("erfasst");
+  });
+  it("session sans droit : ne lit rien, n'exécute pas ; l'ordre attend une session qui a le droit", async () => {
+    const s = server(); S.drole = "unterkunft"; await vernetzungLauf(s); expect(s.l).toEqual([]);
+    S.drole = "projektmanager"; await vernetzungLauf(s); s.frist();
+    S.drole = "unterkunft"; await faelligeAusfuehren({}, s); expect(s.l[0].status).toBe("faellig"); expect(nachtraege()).toEqual([]);
+    S.drole = "projektmanager"; await faelligeAusfuehren({}, s); expect(nachtraege()).toHaveLength(1);
+  });
+  it("migration de réservation absente, projet inconnu, clé du terrain AUS, clé du domaine AUS → rien", async () => {
+    const s = server(); await vernetzungLauf(s); s.frist();
+    await faelligeAusfuehren({}, { ...s, reservieren: async () => ({ fehler: true, code: "PGRST202" }) }); expect(nachtraege()).toEqual([]); expect(s.l[0].status).toBe("faellig");
+    const t = server(); liste.mockImplementation(async () => []); await vernetzungLauf(t); expect(t.l).toEqual([]);
+    liste.mockImplementation(async () => [{ id: "p1" }]); S.schalter.terrain = false; await vernetzungLauf(t); expect(t.l).toEqual([]);
+    S.schalter = {}; karte(["vernetzung:wirkung_projekte_1217"]); await vernetzungLauf(t); expect(t.l).toEqual([]);
+  });
+});
+
+describe("P3 · Nachtrag prêt → in Prüfung, après un Ja", () => {
+  const N = { id: "n1", nr: "N-001", projektId: "p1", status: "erfasst", betrag: 100, betreff: "B", lnIds: ["l1"], verlauf: [] };
+  beforeEach(() => { S.kv["state:mehrleistungen"] = []; });
+  it("attend le Ja (jamais seul), sans montant dans l'ordre ; après le Ja : pruefung, aucune cloche", async () => {
+    S.kv["state:nachtraege"] = [N, { ...N, id: "n2", betrag: 0 }, { ...N, id: "n3", lnIds: [] }, { ...N, id: "n4", status: "eingereicht" }];
+    const s = server(); await vernetzungLauf(s);
+    expect(s.l.map((a) => [a.stufe, a.status, a.entwurf.id])).toEqual([[3, "wartet_ja", "n1"]]); expect(JSON.stringify(s.l[0].entwurf)).not.toMatch(/100|betrag/);
+    S.drole = "unterkunft"; expect(await jaSagen({ ...s.l[0] }, {}, s)).toEqual({ lief: false, grund: "kein_recht" }); expect(s.l[0].status).toBe("wartet_ja");
+    S.drole = "projektmanager"; expect(await jaSagen({ ...s.l[0] }, {}, s)).toMatchObject({ lief: true });
+    expect(nachtraege()[0].status).toBe("pruefung"); expect(S.glocken).toEqual([]);
+  });
+  it("l'état a changé avant le Ja → rien n'est écrit", async () => {
+    S.kv["state:nachtraege"] = [N]; const s = server(); await vernetzungLauf(s);
+    S.kv["state:nachtraege"][0].status = "storniert"; await jaSagen({ ...s.l[0] }, {}, s); expect(nachtraege()[0].status).toBe("storniert");
+  });
+});
