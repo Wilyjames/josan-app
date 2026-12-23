@@ -35,6 +35,11 @@ describe('planspielFassung · direkt · haeuser', () => {
     expect(D1.bahn).toHaveLength(7); for (const r of D1.bahn) expect(r.flat()).toHaveLength(2); expect(Object.keys(D1.bruecke)).toHaveLength(8); expect(D1.bruecke.person_regel.x).toBe(1)
     expect(KENN['schicht:0-2']).toEqual(KENN['schicht:2026-03-02:0-2'])
   })
+  it('was der Plan über eine Schicht sagt, liegt einmal in D1.inf, und jedes Ding dieser Schicht zeigt darauf; ohne Angaben ändert sich nichts', () => {
+    const w = welt(), A = [{ k: 'treffpunkt', text: 'Tor <3>' }, { k: 'auftrag', text: 'A-2026-12' }, { k: 'hinweis', text: 'Notiz im Plan, öffnen', zu: 1, ziel: '/?ort=%2Fplan' }], S = w.BAU['profil/einsatzleiter'].m.objekte
+    S[0].auskunft = A; w.BAU.wochenplan.m.objekte = [{ ...S[0], kurz: 'anders' }]; const { D1 } = haeuserForm(w), ein = D1.o.filter((d) => d.a === 'schicht' && d.i != null)
+    expect(ein).toHaveLength(2); expect(ein.every((d) => d.i === 0)).toBe(true); expect(D1.inf).toEqual([[['treffpunkt', 'Tor &lt;3&gt;', ''], ['auftrag', 'A-2026-12', ''], ['hinweis', 'Notiz im Plan, öffnen', 'zu', '/?ort=%2Fplan']]]); expect(D1.infn.treffpunkt).toBe('Treffpunkt'); expect(haeuserForm(welt()).D1.inf).toBe(undefined)
+  })
   it('eine stornierte Schicht steht an keinem Bahnhof', () => {
     const w = welt(); w.BAU['profil/einsatzleiter'].m.objekte.push({ ...schicht(7, 'Bau 0', []), weg: [{ zustand: 'entfaellt' }] })
     for (const r of haeuserForm(w).D1.bahn) expect(r.flat()).toHaveLength(2)

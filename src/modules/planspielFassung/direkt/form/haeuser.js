@@ -1,6 +1,7 @@
 // D1, die Häuser der Stadt: Dinge, Namen, 24 Häuser, jede Baustelle, jede Person, Bahnhöfe, Brücken, Plätze (Werkstatt: bauer/bauen.mjs). Rein.
 // Ein Haus ohne Lesung bleibt stehen und sagt es: seine Räume heißen „Nicht gelesen.“, nie „hier wartet nichts“.
-import { s, zc } from './worte.js'
+import { genau, s, zc } from './worte.js'
+import { NAME as INFO_NAME } from '../../../../lib/planAuskunft1223.js'
 import { ding, linkId } from './ding.js'
 import { HAUS_LISTE } from './hausListe.js'
 import { mitRecht, trennen } from '../rechteHaus.js'
@@ -18,6 +19,7 @@ const ohneRaum = (m) => {
   const da = new Set(L(m.achse.stufen).map((q) => q.id)), l = L(m.objekte).filter((o) => o.zustand === 'blockiert' && !da.has(o.stufe)), zeig = l.slice(0, 5).map((o) => s(o.name || o.titel) + (o.grund ? ` (${s(o.grund)})` : ''))
   return l.length ? `Blockiert, aber in keinem Raum: ${zeig.join(', ')}${l.length > 5 ? ` und ${l.length - 5} weitere` : ''}.` : ''
 }
+const NUMMER = new Set(['auftrag', 'sap', 'projekt'])
 const eindeutig = (l) => [...new Set(l)]
 
 /**
@@ -41,8 +43,10 @@ export function haeuserForm({ BAU, EINZEL, STAMM, SAKRA = null, BSALT = null, LE
   /* Dinge: jedes nur einmal */
   const O = [], OM = new Map(), NUM = new Map(), KENN = {}, DINGE = []
   const merke = (id, h, r, i) => { if (!id) return; const l = KENN[id] = KENN[id] || []; if (!l.some((x) => x[0] === h)) l.push([h, r, i]); const k = /^schicht:\d{4}-\d\d-\d\d:(\d+-\d+)$/.exec(id); if (k) merke('schicht:' + k[1], h, r, i) }
+  // was der Wochenplan über eine Schicht sagt, liegt einmal in D1.inf ; jedes Ding dieser Schicht zeigt mit `i` darauf (dieselbe Schicht steht in bis zu fünf Häusern)
+  const INF = [], INFM = new Map(), inf = (l) => { const z = l.map((x) => { const e = [x.k, NUMMER.has(x.k) ? genau(x.text) : s(x.text), x.fehlt ? 'fehlt' : x.zu ? 'zu' : '']; if (x.ziel) e.push(x.ziel); return e }), k = JSON.stringify(z); let i = INFM.get(k); if (i == null) { i = INF.length; INF.push(z); INFM.set(k, i) } return i }
   const nimm = (o, h) => {
-    const d = ding(o, h, lk)
+    const d = ding(o, h, lk); if (L(o.auskunft).length) d.i = inf(o.auskunft)
     if (o.art === 'schicht') { const z = bsNam.get(d.n.toLowerCase()); if (z) { d.l = d.l.filter((x) => !/^baustelle:/.test(x)); if (!d.l.includes(z)) d.l.unshift(z) } }
     const k = JSON.stringify(d); let i = OM.get(k); if (i == null) { i = O.length; O.push(d); OM.set(k, i); DINGE.push([]) }
     if (!DINGE[i].some((x) => x.o === o)) DINGE[i].push({ o, h })
@@ -125,5 +129,5 @@ export function haeuserForm({ BAU, EINZEL, STAMM, SAKRA = null, BSALT = null, LE
   const fz = H.fuhrpark.r.flatMap((r, ri) => r.d.map((i) => [i, ri])).filter(([i]) => /wagen|bus/.test(O[i].a)).map(([i, r], k) => ({ i, r, k }))
   for (let i = 0; i < N.length; i++) N[i] = N[i].replace(/^Bildschirm (\w+)$/, (_, x) => FENSTER[x] || x)
   const inh = L((modell('zwilling') || {}).inhalte), bauStand = [inh.filter((x) => x.stand === 'gebaut' && ['ablauf', 'signal', 'geste', 'schirm', 'haus'].includes(x.art)).length, inh.filter((x) => x.stand === 'noch nicht gebaut').map((x) => s(x.name))]
-  return { D1: { bauStand, o: O, n: N, h: H, def, bs, ma, fz, achseBs, achseMa, bahn, bruecke, ...(ng.length ? { ng } : {}) }, KENN, DINGE }
+  return { D1: { bauStand, o: O, n: N, h: H, def, bs, ma, fz, achseBs, achseMa, bahn, bruecke, ...(INF.length ? { inf: INF, infn: INFO_NAME } : {}), ...(ng.length ? { ng } : {}) }, KENN, DINGE }
 }
