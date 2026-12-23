@@ -1,0 +1,11 @@
+const text=(s)=>s.page.evaluate(()=>document.body.innerText.replace(/\s+/g," ").slice(0,220)).catch(()=>""); const knoepfe=(s)=>s.page.evaluate(()=>[...document.querySelectorAll("button")].filter(e=>e.getBoundingClientRect().width>0).map(e=>e.innerText.trim())).catch(()=>[]);
+const da=async(s)=>(await knoepfe(s)).includes("Erneut versuchen"); const offen=async(s)=>!(await da(s))&&(await s.page.locator("nav").count())>0;
+const warteAuf=async(s,ms)=>{const t=Date.now();while(Date.now()-t<ms){if(await offen(s))return Date.now()-t;await s.page.waitForTimeout(100);}return null;};
+const vergessen=(p)=>p.evaluate(()=>{for(const k of Object.keys(localStorage))if(/profil/i.test(k))localStorage.removeItem(k);});
+const alt=(p)=>p.evaluate(()=>{for(const k of Object.keys(localStorage)){try{const o=JSON.parse(localStorage[k]);if(o&&o.refresh_token&&o.expires_at){o.expires_at=Math.floor(Date.now()/1000)-60;localStorage[k]=JSON.stringify(o);}}catch(e){}}});
+for(const [n,s] of [["1440",a],["390",b]]) for(const art of ["Leitung bricht bei Rückkehr","Antwort kommt spät","hängt ewig, dann Knopf"]){ const p=s.page; const z={stumm:true,n:[],offen:[],t0:Date.now()};
+ const h=async r=>{const u=r.request().url(); if(/auth\/v1\/token/.test(u))z.n.push(Date.now()-z.t0); if(!z.stumm)return r.fallback(); z.offen.push(r);}; await p.route(/bank\.supabase\.co/,h); await vergessen(p); await alt(p); await p.reload({waitUntil:"domcontentloaded"}).catch(()=>{}); const t=Date.now(); while(Date.now()-t<45000&&!(await da(s)))await p.waitForTimeout(100); log("== "+n+" · "+art+" · Bild nach",Date.now()-t,"ms",/Sitzung ließ/.test(await text(s))?"Sitzungs-Bild":"anderes Bild"); await p.waitForTimeout(12000); const rueck=Date.now()-z.t0; z.stumm=false;
+ if(art[0]==="L")for(const r of z.offen)await r.abort("connectionreset").catch(()=>{}); if(art[0]==="A")for(const r of z.offen)await r.fallback().catch(()=>{});
+ if(art[0]==="h"){ await p.waitForTimeout(3000); await p.getByRole("button",{name:"Erneut versuchen"}).click(); }
+ log("App offen nach",await warteAuf(s,60000),"ms · token bei",JSON.stringify(z.n),"Rückkehr",rueck,"·",(await text(s)).slice(0,90)); await p.unroute(/bank\.supabase\.co/,h);
+ if(!(await offen(s))){ await p.reload().catch(()=>{}); log("nach Neuladen offen",await warteAuf(s,30000)); } }
