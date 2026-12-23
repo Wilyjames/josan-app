@@ -83,3 +83,28 @@ Les 13 profils sont jugés. La clé peut être `an`. Le seul rouge qui reste est
 App réunie en local (`c2/profile13-1223` 4f5b385371a + `c2/antworten-1223` 7a1e30f5c43, non poussée), page du bus, base inventée, 1440. `kopfzahlen-live.mjs` est vert pour chaque profil, mais il ne compare pas les profils entre eux.
 **Défaut trouvé** : chefin et einsatzleiter lisent 202,5 Std. offen ; teamleiter, projektmanager, statistiker, lnb et unterkunft lisent 45 pour la même semaine. Vérifié pour le teamleiter : Person et Fahrzeug sont « nicht gelesen » sur les 22 Schichten, et le calcul les compte comme rien. Il faut « mindestens » et le nom de ce qui manque. Signalé à C2-ANTWORTEN et C2-UEBERBLICK, pas corrigé par moi.
 Fusion des deux branches : trois conflits, tous dans des fichiers générés (`garde-pglite-1219-bancs.txt`, `pglite-ausschluss-1219.json`, `fichenIndex.json`) ; les régénérer après la fusion.
+
+# Étape 1 de RECHTE-PLANSPIEL : `c2/h96l-1223` @ d4be11249b9 (VERT)
+Base 2657317b786. Remplace le sha du haut pour la pose. `darfHandeln(profil, porte)` dans `fassungRecht1223.js` : geste et antwort pour chefin, master, einsatzleiter ; regeln pour master ; stopp pour chefin et master (ajouté par moi). Les autres lisent.
+- 15 profils à 1440 et 390 dans l'app montée, page du bus, quatre clés d'action allumées : 30 ouvertures vertes, portes exactes profil par profil.
+- Suites touchées : 2 783 verts, 11 rouges, UTC et Berlin. Les mêmes 11 sont rouges sur la base nue (rejoués en UTC).
+- La page de SEITE se pose en même temps que l'app.
+
+# Étape 2, tout lire : ce qui est compté, et la méthode (rien n'est encore écrit)
+Lectures qui disent « für dein Profil nicht sichtbar », sur 13 profils (base inventée) :
+| Lecture | Fermée à |
+|---|---|
+| Steuerpult, Verlauf des Zwillings, Stufe je Signal, Modelle der Abläufe, Eskalation, Verlauf der Vernetzung, Verteilung je Profil, Regler | 13 |
+| Mail-Einstellungen der LN, automatisch gestartete Abläufe | 12 |
+| Verlauf | 11 |
+| Probleme der Unterkunft | 10 |
+| Kraftstoff, Ist-Zeiten | 6 |
+Les lectures seulement vides ou partielles (Person, Fahrzeug : 45 Std. au lieu de 202,5) ne sont pas encore comptées. Les montants sont retirés dans l'app (`ohneBetraege.js`), pas seulement au serveur.
+
+Méthode que je propose :
+1. Ne pas toucher `tagesbericht_ablauf_konto()` ni `zwilling_regler_garde()` : des écritures passent aussi par ces gardes.
+2. Fonctions de LECTURE réservées à la direction : chacune accepte en plus `authorize('planspiel.lesen')`, une par une, avec son inverse et un essai par rôle.
+3. Tables fermées par la RLS (Verlauf, Ist-Zeiten, Kraftstoff, dossiers) : pas de politique plus large. Une fonction de lecture propre au Planspiel, qui retire d'abord la paie d'une personne, les pièces médicales et les motifs privés.
+4. Montants : `ich.geld` suit `planspiel.lesen`, une fois l'essai « aucune paie d'une personne » vert pour les 13.
+5. Preuve : même semaine, mêmes nombres que la Geschäftsführung pour les 13, et chaque écriture toujours refusée.
+Tant que le droit de C2-ROLLEN16 n'est pas en base, ces migrations n'ouvrent rien.
