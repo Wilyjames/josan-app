@@ -6,7 +6,10 @@
 //      ruf       : un identifiant du geste, choisi par la page ; la réponse le répète
 //      SCHICHT   : { id: "<week.tag>|<block>|<tag 0–6>", bau, von?, personen: [{ name, id?, funktion }], bleiben?: [Name], fahrzeug?: { name, id?, fahrer?, fahrerId? } }
 //      AUSFALL   : { name, id?, von: "JJJJ-MM-TT", bis }   qui manque dans la Probe sans absence enregistrée
-//      OFFEN     : { profil, text }                       ce que la Probe laisse à faire (lit, matériel …) : devient UNE Aufgabe par profil
+//      OFFEN     : { profil, text, z?, name?, titel?, ids? }   ce que la Probe laisse ouvert (lit, trajet, véhicule, qualification, matériel, début)
+//                  z : "w" à confirmer · "f" manque · "x" impossible (NEHMEN.bedingungen de la page) ; sans z : un travail à la main du moteur (Bett : "f")
+//                  Dit avant le Ja, point par point. "f" et le travail à la main deviennent UNE Aufgabe par profil ; "f" et "x" d'un lit, d'un véhicule
+//                  ou d'un trajet retiennent « Plan senden » de leur semaine (`ids` : les Schichten ; absent : toutes).
 //    app → page : { kanal, v: 1, art: "stand", ruf, stand: "offen"|"zu"|"ganz"|"teilweise"|"nichts"|"zurueck"|"abgelehnt", satz }
 //  AN_MARKE = "1" dans sessionStorage : l'app écoute ; sans elle la page ne montre pas le bouton (clé AUS : la page d'hier).
 //  Le vrai résultat (qui est inscrit où) arrive dans la ville par le direct, jamais par ce message.
@@ -14,7 +17,7 @@
 // ============================================================
 export const KANAL = "josan-planspiel", VERSION = 1, ABLAGE = "josan-planspiel-geste", AN_MARKE = "josan-planspiel-geste-an", ZIEL = "/?ort=%2Fmein_zwilling", ALT_NACH_MS = 10 * 60000;
 export const PROFILE = Object.freeze(["einsatzleiter", "teamleiter", "projektmanager", "fuhrpark", "fahrgemeinschaft", "material", "lnb", "verwaltung", "qm", "unterkunft", "kraftstoff", "statistiker", "chefin"]);   // jamais la paie
-const MAX = 60, TAG = /^\d{4}-\d{2}-\d{2}$/;
+const MAX = 60, MAX_OFFEN = 300, SPERRT = ["unterkunft", "fuhrpark", "fahrgemeinschaft"], TAG = /^\d{4}-\d{2}-\d{2}$/;
 const text = (v, n = 200) => (typeof v === "string" ? v.replace(/\s+/g, " ").trim().slice(0, n) : "");
 const liste = (v, n = MAX) => (Array.isArray(v) ? v.slice(0, n) : []);
 const nein = (grund) => ({ ok: false, grund });
@@ -41,7 +44,11 @@ export function wahlLesen(roh) {
     schichten.push({ id: s.id, ...o, bau: text(s.bau), von: Number.isFinite(s.von) ? s.von : null, personen, bleiben: Array.isArray(s.bleiben) ? s.bleiben.map((x) => text(x)).filter(Boolean) : null, fahrzeug: f });
   }
   const faelltAus = liste(roh.faelltAus).filter((x) => x && text(x.name) && TAG.test(x.von) && TAG.test(x.bis)).map((x) => ({ name: text(x.name), id: text(x.id), von: x.von, bis: x.bis }));
-  const offen = liste(roh.offen).filter((x) => x && PROFILE.includes(x.profil) && text(x.text)).map((x) => ({ profil: x.profil, text: text(x.text) }));
+  if (Array.isArray(roh.offen) && roh.offen.length > MAX_OFFEN) return nein(`Zu viele offene Punkte auf einmal (${roh.offen.length}). Bitte einen kleineren Weg wählen.`);   // jamais une moitié en silence
+  const offen = liste(roh.offen, MAX_OFFEN).filter((x) => x && PROFILE.includes(x.profil) && text(x.text)).map((x) => {
+    const hand = !["w", "f", "x"].includes(x.z), z = hand ? (x.profil === "unterkunft" ? "f" : "w") : x.z;
+    return { profil: x.profil, text: text(x.text, 500), z, hand, name: text(x.name, 60), titel: text(x.titel, 160), ids: Array.isArray(x.ids) ? x.ids.filter((i) => ort(i)) : null, sperrt: z === "x" || (z === "f" && SPERRT.includes(x.profil)) };
+  });
   if (!schichten.length && !offen.length) return nein("Dieser Weg hat keinen Schritt, den die App machen kann.");
   return { ok: true, wahl: { ruf, titel: text(roh.titel, 120) || "Weg aus dem Planspiel", grund: text(roh.grund, 400), stand: text(roh.stand, 60), schichten, faelltAus, offen } };
 }
