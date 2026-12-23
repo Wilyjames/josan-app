@@ -149,7 +149,7 @@ export default function LnVersandVorschauVoll({ vorschau, toast = null }) {
                     <span className="lnvv-ikone" aria-hidden="true">PDF</span>
                     <div className="lnvv-pdf-t"><span className="lnvv-name" title={a.name}>{a.name}</span><span className="lnvv-meta">{meta.map((t, i) => <span key={i}>{i ? ` · ${t}` : t}</span>)}</span></div>
                     <button type="button" className="btn-ghost sm lnvv-oeffnen" disabled={!kann || ansicht.laedt === a.datei_id}
-                      title={kann ? `${tt("Öffnen")}: ${a.name}` : tt("Öffnen ist nach dem Update der Funktion ln-mail möglich.")}
+                      title={kann ? `${tt("Öffnen")}: ${a.name}` : tt("Öffnen ist noch nicht möglich: Der Mailversand muss dafür erst aktualisiert werden.")}
                       onClick={() => oeffnen(a)}>{ansicht.laedt === a.datei_id ? tt("Lädt …") : tt("Öffnen")}</button>
                   </div>
                 );

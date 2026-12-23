@@ -17,6 +17,8 @@ export function vorabHolen({ sb, wer, profil, neu = letzteNeu, jetzt = Date.now(
   if (!wache && sb && sb.auth) { wache = true; sb.auth.onAuthStateChange((e) => { if (e === 'SIGNED_OUT') vorabVergessen() }) }
   const L = neu(sb), v = { k, am: jetzt, L, p: null }; V = v; v.p = L.holen().catch(() => null).then((l) => { if (!l && V === v) V = null; return l }); return true
 }
+/** L'heure de la lecture gardée, dès qu'elle est là ; null : aucune, ou rien n'est demandé. */
+export const vorabGelesen = () => (V ? V.p.then((l) => (l && l.gelesen ? +new Date(l.gelesen) : null)) : Promise.resolve(null))
 /** Ce que la bühne reçoit : { holen, ablegen } ; le premier `holen` prend ce qui est déjà en route. */
 export function letzteMitVorab({ sb, wer, profil, neu = letzteNeu, jetzt = Date.now() }) {
   const k = marke(wer, profil); if (!k || !gilt(k, jetzt)) return neu(sb)

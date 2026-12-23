@@ -406,7 +406,7 @@ function ZuweisenBox({ ko, akteur, toast }) {
               <JosanWahl className="inp" value={f.prioritaet} onChange={(e) => setF({ ...f, prioritaet: e.target.value })}>
                 {TODO_PRIO.map((p) => <option key={p} value={p}>{tt(prioInfo(p).label)}</option>)}
               </JosanWahl></label>
-            <label className="lbl">{tt("Deadline")}
+            <label className="lbl">{tt("Frist")}
               <DatumFeld className="inp" value={f.deadline} onChange={(e) => setF({ ...f, deadline: e.target.value })} /></label>
             <label className="lbl taa-breit">{tt("Titel")} *
               <input className="inp" value={f.titel} onChange={(e) => setF({ ...f, titel: e.target.value })} /></label>

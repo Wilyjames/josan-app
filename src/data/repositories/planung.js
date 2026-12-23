@@ -592,7 +592,7 @@ async function tabellenAbgleichen(tag, ausTabellen, ausKv, schreiben = true) {  
     const neu = await tabellenSchreiben(tag, ausKv); _kvOffen.delete(tag); abgleichZaehlen("planung", "nachgezogen");
     try {
       await logEreignis({ domaene: "plan", aktion: "plan_tabellen_nachgezogen", ref: tag,
-        details: { tag, grund: "KV ausserhalb der Tabellen geschrieben" } });
+        details: { tag, grund: "außerhalb der Tabellen geschrieben" } });
     } catch { /* journal best-effort */ }
     return neu;
   } catch (e) { logSyncFehler(tag, e); _kvOffen.add(tag); abgleichZaehlen("planung", "fehlgeschlagen"); return ausKv; }
