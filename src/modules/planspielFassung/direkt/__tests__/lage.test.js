@@ -54,3 +54,28 @@ describe('planspielFassung · direkt · Lage', () => {
   })
   it('jedes Profil der Seite hat ein Wort', () => { expect(Object.keys(ROLLE).filter((p) => !WER[p] && p !== 'sakra')).toEqual([]) })
 })
+
+describe('planspielFassung · direkt · Ordnung und Zahlen der Fälle', () => {
+  it('jetzt, heute, diese Woche, später; darin die größte Wirkung zuerst, der Rang zählt durch', async () => {
+    const r = await (await lageWelt()).rechne(), d = r.faelle.map((f) => f.lage.dringend); expect(d).toEqual([...d].sort((a, b) => a - b)); expect(r.faelle.map((f) => f.rang)).toEqual(r.faelle.map((_, i) => i + 1))
+    for (let i = 1; i < d.length; i++) if (d[i] === d[i - 1]) expect(r.faelle[i - 1].stunden || 0).toBeGreaterThanOrEqual(r.faelle[i].stunden || 0)
+    expect(r.faelle.slice(0, 2).map((f) => f.sorte)).toEqual(['TÜV abgelaufen', 'Kein passendes Fahrzeug'])
+  })
+  it('ein Bett, das heute gebraucht wird, ist heute dran, auch wenn der Bedarf schon begonnen hat', () => {
+    const b = lageBauer({ jetzt: Date.UTC(2026, 11, 23, 7), heute: '2026-12-23', sonntag: '2026-12-27' }), f = (von, bis) => b({ sorte: 'Unterkunft', titel: 'T', fristIso: von, bisIso: bis }).dringend
+    expect([f('2026-12-22', '2026-12-24'), f('2026-12-23', '2026-12-24'), f('2026-12-24', '2026-12-24'), f('2026-12-20', '2026-12-21')]).toEqual([2, 2, 3, 3])
+  })
+  it('zwei Personen hier, drei in der Woche: beide Zahlen sagen, was sie zählen; dieselbe Person zählt einmal', async () => {
+    const { unterkunft } = await import('../faelle/buero.js'), { hilfen } = await import('../faelle/hilfe.js'), k = await lageWelt(), FW = { ...k.K.FW, WO: k.K.WO }, e = (id, bs, p) => ({ id, baustelle: bs, mitarbeiter_id: p, von: k.tag(3), bis: k.tag(4), daten: {} })
+    const f = unterkunft({ K: k.K, FW, H: hilfen(k.K, FW), E: { kandidaten: [], entscheidungen: [e('1', 'Testdorf', 'p1'), e('2', 'Testdorf', 'p2'), e('3', 'Testdorf', 'p2'), e('4', 'Neinheim', 'p3')] } })
+    expect(f.was).toMatch(/^2 Personen brauchen .* Mit den anderen Baustellen dieser Woche sind es 3 Personen\.$/)
+  })
+  it('Fahrzeug oder Fahrer: es wird gesagt, welches von beiden, und nur wenn es gelesen ist', async () => {
+    const { fahrzeugGrund } = await import('../teile/faelle_a.js'), LAGE = await import('../../../planspiel1215/host/plan1222/simkern/lage.js'), segment = { von: 10, bis: 20 }, F = (belegt, x = {}) => ({ fahrzeug: { belegt, fahrzeuge: [{ id: 'f', eigenschaften: x }] } }), z = [{ ressourceId: 'f', personId: 'p', segment }], team = new Set(['p']), g = (welt, e = { segment }) => fahrzeugGrund({ welt, e, team, LAGE })
+    expect(g(F([]))).toMatch(/kein Fahrzeug zugeordnet/); expect(g(F(z, { status: 'werkstatt' }))).toMatch(/kann nicht fahren/); expect(g(F(z), { segment, fahrzeug: { fahrer: [{ personId: 'p', fuehrerschein: 'ungueltig' }] } })).toMatch(/niemand einen gültigen Führerschein/); expect(g(F(z), { segment, fahrzeug: { fahrer: [{ personId: 'p', fuehrerschein: 'unbekannt' }] } })).toBeNull(); expect(g({ fahrzeug: {} })).toBeNull()
+  })
+  it('gerettet wird nur, was zum Fall gehört: schon vorher leere Schichten zählen nicht mit', () => {
+    const b = lageBauer({ jetzt: Date.UTC(2026, 11, 23, 7), heute: '2026-12-23', sonntag: '2026-12-27' }); expect(b({ sorte: 'Zusage abgelehnt', titel: 'T', personId: 'x', ersatz: { geprueft: 1, moeglich: 1, personen: [{ person: 'Max', personId: 'm', stand: 'vorgeschlagen', gruende: [] }] }, optionen: [{ gerettet: 80, vorherOffen: 29, schritte: [{ personId: 'm' }] }] }).tun).toMatch(/rettet 51 Std\.$/)
+  })
+  it('der Schritt passt zum Fall: entscheiden, nachfragen, vergleichen', async () => { const l = je(await (await lageWelt()).rechne()); expect(l['Antrag offen'].tun).toBe('Über den Antrag entscheiden und Person p1 antworten'); expect(l['Zusage fehlt'].tun).toBe('Bei Otto Offen nachfragen'); expect(l.Planänderung.tun).toMatch(/vergleichen$/); expect(l['Pflicht vor dem Einsatz'].tun).toBe('Neuen Nachweis hinterlegen') })
+})

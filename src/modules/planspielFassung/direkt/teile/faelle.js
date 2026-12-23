@@ -32,15 +32,19 @@ function option(o) {
 }
 /** L'assemblage pur. `da` : les ids qui existent dans BAU ; `traeger` : id du Vorgang → qui le porte. */
 export function ordnenFaelle(liste, { da, traeger = new Map(), de = (x) => x, lage = null }) {
+  // Avec la Lage : l'ordre d'INFO-STANDARD (maintenant, aujourd'hui, cette semaine, plus tard ; puis la plus grande perte, puis l'échéance). Sans elle : l'ordre des sortes.
   const folge = [...LAGE.keys()], platz = (f) => { const i = folge.indexOf(f.sorte); return i < 0 ? folge.length : i }
-  return liste.map((f, i) => [f, i]).sort((a, b) => platz(a[0]) - platz(b[0]) || a[1] - b[1]).map(([f], i) => {
+  const fertig = liste.map((f, i) => [f, i]).sort((a, b) => platz(a[0]) - platz(b[0]) || a[1] - b[1]).map(([f]) => {
     const r = Object.fromEntries(Object.entries(f).map(([k, v]) => [k, v === undefined ? null : v])), [bahnhof, bruecke] = LAGE.get(f.sorte) || [null, null], t = r.ablauf && r.ablauf.vorgang ? traeger.get(r.ablauf.vorgang) : null
     if (r.objekt && !da.has(r.objekt) && /^(ergebnis|profil)/.test(r.objekt)) r.objekt = L(r.objekte).find((o) => da.has(o)) || null
     r.objekte = L(r.objekte).filter((o) => o && (da.has(o) || /^(unterkunft|aufgabe):/.test(o)))
     r.optionen = L(r.optionen).map(option); if (t) r.ablauf = { ...r.ablauf, traeger: { name: t.name, text: t.text } }
     r.seit = text(r.seit)
-    return { rang: i + 1, ...r, bahnhof, bruecke, seitDe: r.seit ? de(r.seit) : null, ...(lage ? { lage: lage(r) } : {}) }
+    return { rang: 0, ...r, bahnhof, bruecke, seitDe: r.seit ? de(r.seit) : null, ...(lage ? { lage: lage(r) } : {}) }
   })
+  const wort = (x) => x.lage || { dringend: 5 }, zahl = (x) => (typeof x.stunden === 'number' ? x.stunden : 0)   // sort() garde l'ordre des sortes à égalité
+  if (lage) fertig.sort((a, b) => wort(a).dringend - wort(b).dringend || zahl(b) - zahl(a) || String(wort(a).bisUm || '9').localeCompare(String(wort(b).bisUm || '9')))
+  return fertig.map((f, i) => ({ ...f, rang: i + 1 }))
 }
 const teilListe = (x) => (Array.isArray(x) ? { faelle: x, nichtGelesen: [] } : { faelle: L(x && x.faelle), nichtGelesen: L(x && x.nichtGelesen) })
 export const teil = {

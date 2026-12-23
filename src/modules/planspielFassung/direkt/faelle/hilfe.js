@@ -57,5 +57,7 @@ export function hilfen(K, FW) {
   }
   return H
 }
+/** Les heures en jeu, dans la mesure du calcul : celles des Schichten qui ne tiennent plus sans la personne. Les options se comptent pareil ; `eigene` (les heures de la personne) seulement quand le calcul ne dit rien. */
+export const imSpiel = (FW, r, eigene) => FW.std(((r && r.summe) || {}).minuten) || eigene
 /** « Si cette personne ne peut pas travailler de demain à dimanche » : le même calcul pour chaque preuve qui manque. */
 export const ausfallAb = (H, personId) => [{ art: 'ausfall', personId, von: H.ab, bis: H.sonntag }]

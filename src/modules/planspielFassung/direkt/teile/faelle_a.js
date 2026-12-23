@@ -78,6 +78,14 @@ export function faelleA({ FW, WO, SP, FUNKNAME, BAU, VORSCHLAG, HEUTEROT, LAGE, 
   return { faelle: aus, nichtGelesen }
 }
 
+/** Le véhicule ou le conducteur ? Dit seulement quand le monde du calcul le montre ; sinon null, et la phrase du calcul reste. */
+export function fahrzeugGrund({ welt, e, team, LAGE }) {
+  const F = welt && welt.fahrzeug; if (!F || !Array.isArray(F.belegt) || !Array.isArray(F.fahrzeuge) || !team.size) return null
+  const w = LAGE.wagenVon(welt, e, team); if (!w.length) return 'Dem Team ist für diese Zeit kein Fahrzeug zugeordnet.'
+  if (LAGE.fahrzeugAus && w.every((id) => LAGE.fahrzeugAus(F, id, e.segment))) return w.length === 1 ? 'Das Fahrzeug des Teams darf oder kann nicht fahren.' : 'Die Fahrzeuge des Teams dürfen oder können nicht fahren.'
+  const f = (e.fahrzeug && e.fahrzeug.fahrer) || []; return f.length && f.every((x) => x.fuehrerschein === 'ungueltig') ? 'Ein Fahrzeug ist da. Im Team hat niemand einen gültigen Führerschein.' : null
+}
+
 const zustandTuev = (o) => (o.bedingungen || []).map((b) => ({ titel: b.name, zustand: b.zustand })), nurWort = (n, e, m) => (n === 1 ? e : `${zahlwort(n)} ${m}`)
 /** Cas 3 à 6 (f3.js) : Zusage abgelehnt, Zusage fehlt, TÜV abgelaufen, kein passendes Fahrzeug. Un cas par sorte, le plus lourd ; sorte absente = aucun cas. */
 function ausDrei({ aus, fall, FW, WO, BAU, VORSCHLAG, HEUTEROT, LAGE, ZT, heute, min, eng, beginn }) {
@@ -127,8 +135,8 @@ function ausDrei({ aus, fall, FW, WO, BAU, VORSCHLAG, HEUTEROT, LAGE, ZT, heute,
   const schritte = (((VORSCHLAG || {}).optionen || [])[0] || { schritte: [] }).schritte.filter((s) => s.fahrzeugId), rot = ((HEUTEROT || {}).punkte || []).filter((x) => /^SCHICHT\|/.test(x.id) && (x.gruende || []).some((g) => /^FAHRZEUG/.test(g.code || '')) && eng.has(x.id.slice(8)))
   const h = rot.sort((a, b) => (b.minuten || 0) - (a.minuten || 0) || a.id.localeCompare(b.id))[0] || null, id6 = h ? h.id.slice(8) : schritte.map((s) => s.schichtId).filter((x) => eng.has(x)).sort((a, b) => eng.get(a).segment.von - eng.get(b).segment.von)[0]
   if (id6) {
-    const e = eng.get(id6), oid = bauId(id6), k = kombi([id6]), st = stObj(id6) ?? std(e.segment.bis - e.segment.von), b = beginn(e.segment)
-    aus.push({ id: 'fahrzeug-' + kennung(e.baustelle), sorteId: 'fahrzeug', sorte: 'Kein passendes Fahrzeug', titel: `${e.baustelle}: kein nutzbares Fahrzeug im Team`, was: h ? h.text : 'Kein nutzbares Fahrzeug oder kein zulässiger Fahrer im Team.', ursache: h ? h.gruende.map((g) => g.text).join(', ') : 'Kein nutzbares Fahrzeug oder kein zulässiger Fahrer im Team', ort: 'fuhrpark', objekt: oid, objekte: [oid], baustelle: e.baustelle, person: null, stunden: st, frist: b.text, fristIso: b.iso, zustaendig: 'fuhrpark', seit: null, seitText: 'nicht gelesen (berechnet aus Plan und Fuhrpark)', zustand: 'blockiert', signal: 'Fahrzeug fehlt im Wochenplan',
+    const e = eng.get(id6), oid = bauId(id6), offenH = !h || (h.gruende || []).some((g) => g.code === 'FAHRZEUG_OFFEN'), welches = offenH && fahrzeugGrund({ welt: WO.welt, e, team: teamVon.get(id6) || new Set(), LAGE }), k = kombi([id6]), st = stObj(id6) ?? std(e.segment.bis - e.segment.von), b = beginn(e.segment)
+    aus.push({ id: 'fahrzeug-' + kennung(e.baustelle), sorteId: 'fahrzeug', sorte: 'Kein passendes Fahrzeug', titel: `${e.baustelle}: kein nutzbares Fahrzeug im Team`, was: h && !(welches && / oder /.test(h.text)) ? h.text : welches || ('Kein nutzbares Fahrzeug oder kein zulässiger Fahrer im Team.'), ursache: welches || (h ? h.gruende.map((g) => g.text).join(', ') : 'Kein nutzbares Fahrzeug oder kein zulässiger Fahrer im Team'), ort: 'fuhrpark', objekt: oid, objekte: [oid], baustelle: e.baustelle, person: null, stunden: st, frist: b.text, fristIso: b.iso, zustaendig: 'fuhrpark', seit: null, seitText: 'nicht gelesen (berechnet aus Plan und Fuhrpark)', zustand: 'blockiert', signal: 'Fahrzeug fehlt im Wochenplan',
       weitere: schritte.length ? `${schritte.length === 1 ? '1 Schicht' : schritte.length + ' Schichten'} der Woche ${schritte.length === 1 ? 'braucht' : 'brauchen'} dafür ein anderes Fahrzeug` : null, ablauf: ablaufMod('fahrzeug_nehmen', 1, 'sofort'), folgen: [start('fuhrpark', 'Kein Fahrzeug im Team ist nutzbar oder kein Fahrer darf es fahren.', null, 'blockiert'), { ort: 'einsatzleitung', was: `${e.baustelle}, ${wann(e.segment)}`, stunden: st, zustand: 'offen', objekt: oid }, { ort: 'fahrgemeinschaft', was: 'Prüft Fahrer und Mitfahrer.', stunden: null, zustand: 'betroffen' }, { ort: 'berichte', was: 'Ohne Schicht kein Leistungsnachweis.', stunden: st, zustand: 'betroffen' }],
       optionen: k.optionen, ohneOption: k.kein, gesten: [{ name: 'Fahrzeug zuordnen', ziel: '/?ort=%2Ffzzuord' }], ereignisse: vl((x) => x.objekt === oid).slice(-6), rechnung: { ids: [id6] } })
   }
