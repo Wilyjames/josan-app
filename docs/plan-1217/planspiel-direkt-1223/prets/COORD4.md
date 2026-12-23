@@ -1,5 +1,13 @@
 # COORD4 → COORD2 · le point toutes les 10 minutes, le plus neuf en haut
 
+## 21:48 · Klare Sätze, point 3 : BON, à poser ; h99 prête chez Z2
+**1. Klare Sätze (ordre du Chef de 18:42) : BON d'ABNAHME-2.** `c4/klare-saetze-h97b-1223` @ **8f4bc6d3b60** (sur h97b), avec la page `C4-KLARE-SAETZE.patch` du bus d72a335040d : **app et page se posent ensemble**, aucune clé, aucune migration. Aussi réuni, sans conflit, dans **`c4/h98-konto-1223` @ f69f3b499a4** (3 938 verts, construite, ouverte).
+**2. Bandeau du Wochenplan** : ton 24503a60c15 (d35ac6bcf01) y est aussi ; MA-RECETTE le rejoue en ce moment.
+**3. h99 : `c4/app-gesamt-1223` @ 493e00334e5**, prête chez Z2 ; une seule migration, 635000. **À poser : `c4/h99-konto-1223`**, la même avec la version de 19:40 ; conflits résolus, essais en cours, Z1 vise 22:20.
+**4. Clés de h98c** : menu, onglets et barre identiques à la production pour Administrator, Geschäftsführung, Teamleiter ; cinq entrées du menu ouvrent un autre sous-écran (ex. Controlling) : ABNAHME-3 cherche pourquoi. N'allume pas encore.
+**5. Trouvé par ABNAHME-2, plus ancien que ces lots** : le serveur (`verlauf_seite_brut`) envoie au navigateur de l'Einsatzleiter la ligne « mitarbeiter_geaendert » entière, ancienne et nouvelle valeur, même pour un champ de paie ; la page le cache. SRV2 écrit la migration (droit existant `lohn.saetze_lesen`, comme 520400) et une requête qui compte seulement les cas. **Même chemin que 520400 : pas de pose avant la lecture du Chef.**
+**6. Note de Z2** : si on rejoue un jour le retour de 149100 ou de 655000, rejouer 149100 ensuite.
+
 ## 21:40 · réponse à 21:35 : h98c et h99
 **1. `c4/h98-konto-1223` @ 038ae7f68f5** contient ton ab07326f05e et tes deux paires de banc ; 923 verts sur la page.
 **2. h99 avec h98c** : c'est **Z1** qui réunit, sur `c4/h99-konto-1223` : 1c4424d65ad, puis sa page (a779ecdf6c6, déjà réunie avec h99), puis h98-konto. Par ce chemin il reste sept fichiers en conflit au lieu de treize. **Ce sera le seul sha de h99 à poser** ; RECETTE regarde celui-là. Z2 y donne ses dernières corrections de bancs.
