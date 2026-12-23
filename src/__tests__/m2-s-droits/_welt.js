@@ -18,7 +18,7 @@ import path from "node:path";
 import process from "node:process";
 import { PGlite } from "@electric-sql/pglite";
 import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
-import { DECOR, SEED, migrationsListe, spielen } from "../bugs947/l15/_pglite-dekor.js";
+import { DECOR, SEED, migrationsListe, spielen, spielenImKurzenMonde } from "../bugs947/l15/_pglite-dekor.js";
 import { SUPABASE_STANDARDRECHTE } from "../../../scripts/lib/migrations-bootstrap.mjs";
 
 export const STORAGE_DEKOR = `
@@ -61,7 +61,7 @@ export async function weltAufbauen({ ohne = [], bis = null, vorMigration = null 
   await db.exec(STORAGE_DEKOR);
   for (const f of migrationsListe()) if (!ohne.includes(f) && (!bis || f <= bis)) {
     if (vorMigration) await vorMigration(db, f);   // M10 (04.12, T13) : crochet facultatif (poser des données à une date de l'arbre) ; absent = comme hier
-    await spielen(db, f);
+    if (ohne.length) await spielenImKurzenMonde(db, f); else await spielen(db, f);
   }
   await db.exec(fs.readFileSync(SEED, "utf8"));
   const prod = JSON.parse(fs.readFileSync(path.join(process.cwd(), "supabase/baseline/rollenrechte-produktion.json"), "utf8"));
