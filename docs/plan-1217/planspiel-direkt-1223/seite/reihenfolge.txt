@@ -27,6 +27,7 @@ teile/b4-meldung.js
 teile/b5-jetzt.js
 teile/b6-live.js
 teile/b7-folgen.js
+korrektur.js
 teile/b8-verlauf.js
 teile/b8k-tagwahl.js
 teile/b9-sim.js
@@ -100,6 +101,7 @@ neuer-stand.js
 teile/e1-direkt.js
 weg.js
 haus-takt.js
+motoren-wissen.js
 motoren-vorn.js
 empfang.js
 blatt.js
