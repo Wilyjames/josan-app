@@ -14,7 +14,7 @@ import { absageZurueckAn, istAbsageNachricht, absageGlockeZurueck } from "../not
 import { abteilungIkone } from "../../lib/abteilungIkonen.js";
 
 const g = abteilungIkone("disposition");
-import { GESENDET_AN_STELLE, themenSatz } from "../schale/mitteilung-themen.js"; import { wartetInSchlange } from "../../lib/ehrlicheRueckmeldung.js"; import WartetAufNetz from "../../components/WartetAufNetz.jsx";   // Q8 (13.12) : la file dit la vérité quand le réseau tombe sans que le téléphone le sache
+import { GESENDET_AN_STELLE, themenSatz } from "../schale/mitteilung-themen.js"; import { wartetInSchlange } from "../../lib/ehrlicheRueckmeldung.js"; import WartetAufNetz from "../../components/WartetAufNetz.jsx"; import { brouillonNachSenden } from "../chat/logic.js";   // Q8 (13.12) : la file dit la vérité quand le réseau tombe sans que le téléphone le sache
 import I from "./Ikon.jsx"; import { activeLocale } from "../../i18n.js";
 import NachrichtText from "./NachrichtText.jsx";   // MA-13 : le plan de semaine de la Dispo n'arrive plus en pavé brut
 import TeamVollbildKnopf from "./TeamVollbild.jsx"; import { useTeamEntwurf } from "./teamEntwurf.js";
@@ -55,10 +55,10 @@ export default function DispoFaden({ me, name, msgs = [], setMsgs = null, toast 
     // CH-03 : le Thema a son Abteilung → son fil, brouillon prérempli (rien n'est écrit ici)
     if (abt && onAbteilung && insAbteilungsFach({ abt, zitat, zitatThema: zitat && zitat.thema, topic })) { onAbteilung({ abteilungId: abt, label: TOPICS[topic], text: txt.trim() }); setTxt(""); return; }   // L7 (C47) : une réponse dans le Thema de son message reste ici (clé AUS)
     const n = dispoNachricht({ me, name, topic, text: txt, zitat });
-    if (!n || !setMsgs) return;
+    if (!n || !setMsgs) return; if (sendet.current) return toast(tt("Die vorige Nachricht geht noch raus. Dein Text bleibt stehen, bitte gleich noch einmal senden."), "warn");
     // t-mateam PR-ma-c-02 : le verdict d'abord — sur refus le texte reste, et un seul « NICHT gespeichert »
     await dispoSenden({ n, setMsgs, sperre: sendet, nachher: () => {
-      setTxt(""); setZitat(null);
+      setTxt((jetzt) => brouillonNachSenden(n.text, jetzt)); setZitat((z) => (z === zitat ? null : z));   // MA-TELEFON 23.12 : ce qui a été tapé pendant l'envoi reste, il était effacé sans être parti
       toast(themenSatz(offline() || wartetInSchlange("state:msgs") ? GESPEICHERT_OFFLINE : GESENDET_AN_STELLE, TOPICS[topic]));   // rev-mateam P007-4 · Q8 (13.12) : en file = « Gespeichert … sobald wieder Netz », jamais « Gesendet »
     } });
   };
