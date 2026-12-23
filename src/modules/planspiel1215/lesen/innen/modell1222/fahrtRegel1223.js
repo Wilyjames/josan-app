@@ -17,12 +17,11 @@ export function ohneDoppel(fahrten, fg) {
 }
 
 const ort = (x) => txt(x).normalize("NFC").toLowerCase().replace(/\s+/g, " ");
-/** → (ma, tag, schicht) ; schicht = { vorbei, baustelle } (le nom de la Baustelle). Sans schicht, « Beendet » compte pour un jour avant `heute`. */
-export function fahrtRegel({ fahrgemeinschaften = null, fahrten = null, autos = null } = {}, heute = null) {
+/** → (ma, tag, schicht) ; schicht = { vorbei, baustelle } (le nom de la Baustelle). */
+export function fahrtRegel({ fahrgemeinschaften = null, fahrten = null, autos = null } = {}) {
   const da = new Set(), fertig = new Set(), fg = liste(fahrgemeinschaften).filter((x) => istObj(x) && FG_ZAEHLT.includes(txt(x.status)));
-  for (const f of fg.filter((x) => txt(x.status) === "Beendet")) for (const m of leuteDerFahrt(f)) fertig.add(`${m}|${isoTag(f.datum)}`).add(`${m}|${isoTag(f.datum)}|${ort(f.baustelle)}`);
+  for (const f of fg.filter((x) => txt(x.status) === "Beendet")) for (const m of leuteDerFahrt(f)) fertig.add(`${m}|${isoTag(f.datum)}|${ort(f.baustelle)}`);
   for (const f of [...fg.filter((x) => txt(x.status) !== "Beendet"), ...ohneDoppel(fahrten, fahrgemeinschaften).filter(istObj)]) for (const m of leuteDerFahrt(f)) da.add(`${m}|${isoTag(f.datum)}`);
   const auto = new Set(liste(autos).filter(istObj).map((a) => `${txt(a.ma)}|${isoTag(a.datum)}`));
-  const war = (ma, tag, s) => (s ? !!s.vorbei && fertig.has(`${ma}|${tag}|${ort(s.baustelle)}`) : (!heute || tag < heute) && fertig.has(`${ma}|${tag}`));
-  return (ma, tag, schicht = null) => (da.has(`${ma}|${tag}`) || war(ma, tag, schicht) ? "fahrt" : auto.has(`${ma}|${tag}`) ? "auto" : null);
+  return (ma, tag, { vorbei = false, baustelle = null } = {}) => (da.has(`${ma}|${tag}`) || (vorbei && fertig.has(`${ma}|${tag}|${ort(baustelle)}`)) ? "fahrt" : auto.has(`${ma}|${tag}`) ? "auto" : null);
 }

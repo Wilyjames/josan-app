@@ -54,11 +54,21 @@ export async function mitMeldungen(K, quellen, { modul = () => import("../../../
 /** IQ avec la cloche, une fois par passage pour tous les Teile. */
 export const quellenVon = (K) => { const { IQ } = K; return K.einmal("quellenMitMeldungen", () => mitMeldungen(K, IQ)); };
 
-/** innenLesen avec la mémoire d'UN passage : (ref, { kw }) → la sortie de l'hôte. */
+/**
+ * innenLesen avec la mémoire d'UN passage : (ref, { kw }) → la sortie de l'hôte.
+ * `lesen.mitMeldungen(liste | null)` : le même lecteur, sur les MÊMES sources déjà lues, avec d'autres messages (Teil « glocke ») ; null = « nicht gelesen ».
+ */
 export async function innenLeser(K) {
   const [{ innenQuellenJe }, { innenModellAn }] = await Promise.all([import("../../../planspiel1215/host/innenQuellenJe.js"), import("../../../../lib/planspielInnenModell1222.js")]), merk = await merkVon(K);
-  const jeLaden = jeMerken(innenQuellenJe, { modellAn: innenModellAn }), { I, Q } = K, IQ = await quellenVon(K);
-  return (ref, { kw = null } = {}) => I.innenLesen(ref, { profil: K.profil, heute: K.heute, uhr: K.uhr, q: Q, quellen: IQ, kw, jeLaden, merk, an: direktAn });
+  const jeLaden = jeMerken(innenQuellenJe, { modellAn: innenModellAn }), { I, Q, profil, heute, uhr } = K, IQ = await quellenVon(K);
+  const leser = (quellen, laden) => (ref, { kw = null } = {}) => I.innenLesen(ref, { profil, heute, uhr, q: Q, quellen, kw, jeLaden: laden, merk, an: direktAn });
+  return Object.assign(leser(IQ, jeLaden), {
+    meldungen: Array.isArray(IQ && IQ.meldungen) ? IQ.meldungen : null,
+    mitMeldungen(liste) {
+      const mit = (q) => { const o = { ...q }; if (liste) o.meldungen = liste; else delete o.meldungen; return o; }, neu = mit(IQ);
+      return leser(neu, async (d, basis, o) => (basis === neu ? mit(await jeLaden(d, IQ, o)) : jeLaden(d, basis, o)));
+    },
+  });
 }
 /** Un échec, en clair et court (jamais une pile, jamais une valeur). */
 export const grundVon = (e) => String((e && e.message) || e || "nicht gelesen").slice(0, 150);

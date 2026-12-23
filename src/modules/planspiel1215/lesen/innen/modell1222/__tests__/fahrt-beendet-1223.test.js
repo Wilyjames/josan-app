@@ -21,8 +21,8 @@ describe("Fahrgemeinschaft « Beendet »", () => {
     expect(await lesen({ fahrgemeinschaften: g("Beendet", { baustelle: "Brücke Testtal" }), vorschlaege: [] })).toEqual(["kein", "kein", "kein"]);
     expect(await lesen({ fahrgemeinschaften: g("Beendet", { fahrer: { maId: "m8" }, mitfahrer: [] }), vorschlaege: [] })).toEqual(["kein", "kein", "kein"]);
   });
-  it("la règle commune des deux maisons : terminée, elle ne compte que pour un jour passé", () => {
-    const r = fahrtRegel({ fahrgemeinschaften: g("Beendet"), fahrten: [], autos: [{ ma: "m1", datum: "2026-12-17" }] }, "2026-12-16");
-    expect(["2026-12-14", "2026-12-16", "2026-12-17"].map((t) => r("m1", t))).toEqual(["fahrt", null, "auto"]);
+  it("la règle commune des deux maisons : terminée, elle ne compte que pour une Schicht passée de la même Baustelle ; « Auto » reste", () => {
+    const r = fahrtRegel({ fahrgemeinschaften: g("Beendet"), fahrten: [], autos: [{ ma: "m1", datum: "2026-12-17" }] }), wo = "Bahnhof Musterstadt";
+    expect([r("m1", "2026-12-14", { vorbei: true, baustelle: wo }), r("m1", "2026-12-14", { vorbei: true, baustelle: "Brücke Testtal" }), r("m1", "2026-12-16", { vorbei: false, baustelle: wo }), r("m1", "2026-12-17", { vorbei: false, baustelle: wo })]).toEqual(["fahrt", null, null, "auto"]);
   });
 });

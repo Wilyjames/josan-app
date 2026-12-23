@@ -197,7 +197,11 @@ describe("clé concept:v2_chiffres_1219 AUS : app identique à l'octet, moteurs 
   it("aucun fichier de l'app (hors bancs) n'importe les nouveaux modules ; modell/index.js ne les ré-exporte pas", () => {
     const code = alle(SRC).filter((p) => /\.(jsx?|mjs)$/.test(p) && !/__tests__/.test(p) && !NEU.some((n) => p.endsWith(`/modell/${n}`)) && !p.includes("/v2/ansicht/tafel/") && !p.includes("/plan1222/ville-chiffres/") /* K9 V2 6.2 : la ville lit les axes, derrière planspiel:ville_chiffres_1222 AUS */);   // C2-INTEGRATION : seul consommateur admis, l'écran ansicht/tafel/ (c2-ecran-tafel, clé AUS concept:v2_ecran_tafel_1219)
     const treffer = code.filter((p) => NEU.some((n) => readFileSync(p, "utf8").includes(n.replace(/\.js$/, ""))));
-    expect(treffer.map((p) => relative(SRC, p))).toEqual([]);
+    // 23.12 (h96, le direct) : ged.js prend la SEULE constante STANDARD_FRISCHE (le délai de fraîcheur montré dans la page)
+    const GED = "modules/planspielFassung/direkt/bauer/ged.js", ged = readFileSync(join(SRC, GED), "utf8");
+    expect([...ged.matchAll(/import\('[^']*(?:achsen62|tafel64|distinkt67|chiffresSchalter)[^']*'\)/g)].map((m) => m[0])).toEqual(["import('../../../v2/modell/achsen62.js')"]);
+    expect(ged).toContain("{ STANDARD_FRISCHE }] = await Promise.all([");
+    expect(treffer.map((p) => relative(SRC, p))).toEqual([GED]);
   });
   it("purs : aucun réseau, stockage, supabase ni paquet externe ; aucun fichier de paie atteint", () => {
     for (const n of ["achsen62.js", "tafel64.js", "distinkt67.js"]) {
