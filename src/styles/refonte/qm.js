@@ -361,6 +361,13 @@ ${k(".dok-regeln>summary", D)}{font-size:14px;font-weight:650;color:var(--tinte)
 .shell .rf-qm-doku .dok-wahl .lbl>input.inp:not(.jw):not(.datum-feld){min-height:44px}}
 /* 23.12 · CSS-BUERO lot 5. La carte du Zwilling décollée de la carte du dessus. */
 @media(min-width:641px){.shell .content>[data-anker="qmcockpit.tor"]{margin-bottom:var(--sp-4)}}
+/* 23.12 · CSS-BUERO lot 9. Abweichungen, formulaires : une liste de choix n'a plus deux cadres et prend la place de sa ligne ;
+   le libellé ne colle plus à son champ. */
+@media(min-width:641px){
+.shell .nk-panel .nk-feld{gap:5px}
+.shell .nk-panel .jw.nk-inp{width:100%;max-width:26em;padding:0;border:0;background:transparent;box-shadow:none}
+.shell .nk-panel .jw.nk-inp>.jw-knopf{width:100%}
+.shell .nk-panel .datum-feld.nk-inp{max-width:26em;height:44px;min-height:44px;padding-top:0;padding-bottom:0}}
 `;
 
 export const REFONTE_QM_CSS = TOKENS + KIT + PROJEKTE + QMU + NK + AMP + VERLAUF + DOKU;

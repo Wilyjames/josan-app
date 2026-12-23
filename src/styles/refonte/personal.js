@@ -166,4 +166,8 @@ ${R} .datum-feld .datum-anzeige{right:28px}
 .rf-personal-root .kf-item-g>.kf-chip{margin:3px 6px 3px 0}
 /* 23.12 · CSS-BUERO lot 5. Kosten : « Datum der Leistung » à la hauteur de son champ. */
 @media(min-width:641px){.rf-personal-root .kf-item-h>.fns:has(>.datum-feld){display:flex;align-items:center;gap:var(--sp-2)}}
+/* 23.12 · CSS-BUERO lot 9. Zeiterfassung, « Stunden ohne Person » : la fenêtre est écrite dans l'en-tête collant, son titre et
+   « Schließen » passaient sous la barre du haut. L'en-tête monte tant qu'elle est ouverte. */
+.ze-kopf.ze-kopf:has([data-anker="ze-ohne-person-dialog"]),
+.shell .main:has(>.mainbar+.nav-faden)>.content .ze-kopf.ze-kopf:has([data-anker="ze-ohne-person-dialog"]){z-index:1000}
 `;
