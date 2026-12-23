@@ -94,6 +94,10 @@ aside{min-height:0;border-left:1px solid var(--line);background:linear-gradient(
 .mittour #meldung{display:none}@media(max-width:740px){#tourBar{bottom:88px;gap:6px}}
 #tourBar{top:auto;bottom:102px;padding:5px 12px}.blaett{white-space:nowrap;flex-shrink:0}.teil .split>.chip{min-width:0;overflow:hidden;text-overflow:ellipsis;flex-shrink:1}@media(max-width:740px){#tourBar{bottom:88px}}
 #seite .absp-k{width:100%;margin:12px 0 2px}.absp-f{display:grid;gap:8px;margin-top:10px}.absp-f button{display:flex;gap:10px;align-items:flex-start;justify-content:flex-start;width:100%;min-height:44px;padding:10px 12px;text-align:left;border:1px solid rgba(199,166,255,.35);border-radius:10px;background:rgba(199,166,255,.08);color:inherit;font:inherit;cursor:pointer}.absp-f button:disabled{opacity:.6;cursor:default}.absp-f .ico{flex:none;margin-top:2px}.absp-f small{display:block;opacity:.75;margin-top:2px}.absp-f button:focus-visible{outline:2px solid #83baff;outline-offset:2px}#tafelR .rundl small{display:block;opacity:.7}
+/* Erste Öffnung: Platzhalter, bis der Rest gelesen ist */
+.baldz{display:grid;gap:9px;margin-top:14px}.baldz i{display:block;height:13px;border-radius:7px;background:linear-gradient(90deg,#1b3344 25%,#2b4a60 45%,#1b3344 65%);background-size:300% 100%;animation:baldz 1.5s linear infinite}.baldz i:nth-child(2){width:84%}.baldz i:nth-child(3){width:62%}
+@keyframes baldz{from{background-position:100% 0}to{background-position:-50% 0}}
+.ruhig .baldz i{animation:none}@media (prefers-reduced-motion:reduce){.baldz i{animation:none}}
 /* ---------- Bewegung, Touren, Kamera (F-BEW) ---------- */
 /* Ist ein Weg zu sehen, treten die Schilder daneben zurück. Kein Schild verschwindet: Unter dem Zeiger oder mit der Tastatur ist es wieder voll da. */
 .s{transition:opacity .25s}
@@ -1088,6 +1092,53 @@ nav button{min-height:42px;padding:0 2px}
 @media(max-width:740px){.vcd{margin-left:20px}.vcd button{min-height:40px;font-size:13px}}
 .vmehrT .vmehr{justify-content:flex-start;text-align:left;line-height:1.35}
 @media(max-width:740px){.tun.vtun{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px}.tun.vtun>button{margin:0;padding-left:8px;padding-right:8px;min-height:48px;font-size:14px;line-height:1.25}}
+/* W5 · A5-VORAUS · Audit Revue 05, Seite 9: Fenster in ganzen Wochen mit Datum, vier getrennte Zahlen, Genauigkeit, abgegebene Vorhersagen */
+
+/* ---- Karten und Zeitleiste: unter dem Namen steht der letzte Tag ---- */
+.vhk-k em{text-align:right}
+.vhk-k em small{display:block;font-size:11px;font-weight:500;color:#a9bfd0;line-height:1.3}
+#zeit.zvor .marken button small{display:block;font-size:9.500px;font-weight:500;line-height:1.15;color:#8fa5b6;letter-spacing:0}
+#zeit.zvor .marken button.an small{color:inherit;opacity:.85}
+@media(max-width:740px){#zeit.zvor .marken button small{display:none}}
+
+/* ---- Vorhersage gegen Ist: Fenster, seine Tage, die Genauigkeit, vier Zahlen ---- */
+.fragen.zrf{margin-top:12px}
+.fragen.zrf button{min-height:48px}
+.fragen.zrf button small{font-size:11px;white-space:nowrap}
+.zfenZ{margin:9px 0 0;font-size:12.500px;line-height:1.45;color:#a9bfd0}
+.zfenZ b{color:#eef7ff;font-weight:620}
+.zGenau{margin:9px 0 0;padding:9px 11px;border-left:3px solid var(--soft);border-radius:0 9px 9px 0;background:#0b1a2a;font-size:13px;line-height:1.48;color:#c3d5e3}
+.zGenau b{color:#fff;font-weight:640}
+.zGenau.g-wenig{border-left-color:var(--gelb)}
+.zGenau.g-gemessen{border-left-color:var(--mint)}
+.kz4.zvier{margin-top:10px}
+.kz4.zvier .kz{min-width:0;border-left:3px solid var(--t)}
+.kz4.zvier .kz b{font-variant-numeric:tabular-nums}
+.kz4.zvier .kz b.ngl{font-size:13px;line-height:1.7}
+.kz4.zvier .kz small{display:block;line-height:1.3;color:#c3d5e3;overflow-wrap:break-word}
+.kz4.zvier .kz small span{display:block;margin-top:2px;font-size:11px;color:#8fa5b6}
+#zDamals{margin-top:10px}
+
+/* ---- alles Weitere zugeklappt ---- */
+.zmehrT{margin:0 0 4px;font-size:14px}
+.zmehr .simd>div{min-width:0}
+.zmehr .simd .zfestk:first-of-type{margin-top:4px}
+
+/* ---- eine abgegebene Vorhersage: bleibt stehen, auch wenn sie abgelaufen ist ---- */
+.zab{border-left:3px solid var(--gelb)}
+.zab[data-stand="abgelaufen"]{border-left-color:var(--mint)}
+.zab .split{align-items:baseline;gap:10px}
+.zab .split b{font-size:13px}
+.zabS{font-style:normal;font-size:11.500px;font-weight:600;color:var(--gelb);text-align:right}
+.zab[data-stand="abgelaufen"] .zabS{color:var(--mint)}
+.zabT{margin-top:6px}
+.breit .tab.zabT{min-width:0;width:100%}
+.zabT th,.zabT td:nth-child(3){white-space:normal!important}
+.zabT td:first-child{white-space:nowrap}
+.zabT .ngl{display:inline-block;line-height:1.2}
+.zabT td{vertical-align:baseline}
+.zabB{margin-top:4px}
+.zableer{margin:8px 0 0;font-size:13px;color:#c3d5e3}
 /* ---- Was alle vier Ansichten teilen (lädt nach stil-w0 bis stil-w3) ---- */
 @media(max-width:740px){
 /* Knöpfe am Telefon: Der wichtigste (.haupt) bleibt unten stehen, damit man ihn immer sieht ; die anderen folgen an ihrem Platz in der Tafel */

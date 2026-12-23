@@ -30,6 +30,7 @@ describe('planspielFassung · direkt · einzel', () => {
     }, 60000)
   }
   it('die Zahl der Lesungen hängt nicht von der Zahl der Orte ab', async () => {
+    ruf.wert['state:antraege'] = []   // gelesen und leer: eine nicht gelesene Quelle wird je Domäne neu versucht, das zählt hier nicht
     const q = roh(); await teil.rechne(K(q)); const a = ruf.n
     const mehr = { ...q, baustellen: [...q.baustellen, ...Array.from({ length: 20 }, (_, i) => ({ id: 'Erfunden ' + i, name: 'Erfunden ' + i }))] }; ruf.n = 0
     const r = await teil.rechne(K(mehr)); expect(a).toBeGreaterThan(0); expect(ruf.n).toBe(a)
