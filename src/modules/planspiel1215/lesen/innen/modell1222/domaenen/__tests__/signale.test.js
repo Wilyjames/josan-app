@@ -32,4 +32,13 @@ describe("la cloche et la maison comptent pareil", () => {
       { id: "hinweis:0_0", typ: "baustellen_hinweis", titel: "Baustellen-Hinweis", created_at: null, ziel: { view: "plan" } }, { id: "x", typ: "sonstiges_neu", titel: "Lohn geändert", created_at: null }] } });
     expect(m.objekte.map((o) => [o.id, o.name, o.stufe])).toEqual([["signal:hinweis:0_0", "Baustellen-Hinweis", "ohne_frist"]]);
   });
+  it("lu = réglé pour « wichtig » et « info », l'accusé pour « kritisch » ; une info ne bloque jamais ; priorité inconnue : rien n'est caché", () => {
+    const alt = "2026-12-01T08:00:00Z", x = "2026-12-02T08:00:00Z";
+    const m = modell({ profil: "chefin", heute: "2026-12-23", rechte: ["plan"], gelesen: { meldungen: [
+      M("w1", "ln_fehlt", alt, { prioritaet: "wichtig", gelesen_am: x }), M("i1", "tausch_offen", alt, { prioritaet: "info", gelesen_am: x }),
+      M("k1", "fz_panne", alt, { prioritaet: "kritisch", gelesen_am: x }), M("i2", "ln_fehlt", alt, { prioritaet: "info" }),
+      M("w2", "tausch_offen", alt, { prioritaet: "wichtig" }), M("o1", "ist_abweichung", alt, { gelesen_am: x })] } });
+    const nach = Object.fromEntries(m.objekte.map((o) => [o.id, o.zustand]));
+    expect(nach).toEqual({ "signal:k1": "blockiert", "signal:i2": "offen", "signal:w2": "blockiert", "signal:o1": "blockiert" });
+  });
 });

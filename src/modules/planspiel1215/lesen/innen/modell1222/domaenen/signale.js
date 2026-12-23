@@ -39,6 +39,15 @@ export function freieMeldung(m) {
   if (!t || signalVon(t) || neuVon(`glocke:${t}`) || PAIE.test(`${t} ${titel}`)) return null;
   return { typ: `frei:${t}`, name: /unfall|mediz|krank/i.test(`${t} ${titel}`) || !titel ? "Meldung" : titel, frist: null, an: [] };
 }
+/** Réglé, comme la cloche le dit (notifications/logic.js, istOffen et zaehleUngelesen) : « kritisch » attend l'accusé ; « wichtig » et « info »
+ *  sont réglés dès qu'ils sont lus, l'app ne leur offre aucun autre geste. Priorité inconnue : seul l'accusé règle (rien n'est caché). */
+export function erledigt(m) {
+  if (m.bestaetigt_am) return true;
+  const p = txt(m.prioritaet).toLowerCase();
+  return !!m.gelesen_am && !!p && p !== "kritisch";
+}
+/** Une « info » ne bloque jamais : elle attend d'être lue, sans échéance. */
+const nurInfo = (m) => txt(m.prioritaet).toLowerCase() === "info";
 const wochentag = (iso) => new Date(`${iso}T12:00:00Z`).getUTCDay();
 /** Le jour dû : n jours ouvrés (la règle du moteur : lundi à vendredi, sans les jours fériés passés par l'hôte) après l'arrivée, ou les
  *  heures du délai ; null sans délai. */
@@ -60,17 +69,17 @@ export function modell(ein = {}) {
   const abwIds = [];
   let abwesend = 0, abwErste = null;
   for (const m of liste(M)) {
-    if (!txt(m.id) || m.bestaetigt_am) continue;
+    if (!txt(m.id) || erledigt(m)) continue;
     const s = planTyp(m.typ) || freieMeldung(m);
     if (!s) continue;
     if (ABWESEND.test(s.typ) || ABWESEND.test(txt(m.typ))) { abwesend += 1; abwIds.push(`signal:${txt(m.id)}`); const d = isoTag(m.created_at); if (d && (!abwErste || d < abwErste)) abwErste = d; continue; }
     const z = istObj(m.ziel) ? m.ziel : {}, o = istObj(z.objekt) ? z.objekt : z, bauName = txt(z.baustelleKey) || (txt(o.art) === "baustelle" ? txt(o.id) : "");
     const maId = txt(z.maId) || (txt(o.art) === "person" ? txt(o.id) : "") || (/^ma:(.+)$/.exec(txt(m.an)) || [])[1] || "";
     // la même alarme sur la même chose ne fait qu'un objet : c'est la plus ancienne qui fixe l'échéance
-    const key = `${s.typ}|${bauName}|${maId}|${txt(z.wi)}|${bauName || maId ? "" : txt(m.id)}`, faellig = faelligAm(m.created_at, s.frist, k.q.feiertage);
+    const key = `${s.typ}|${bauName}|${maId}|${txt(z.wi)}|${bauName || maId ? "" : txt(m.id)}`, faellig = nurInfo(m) ? null : faelligAm(m.created_at, s.frist, k.q.feiertage);
     const g = gruppen.get(key);
     if (!g) gruppen.set(key, { m, s, bauName, maId, faellig, ids: [txt(m.id)], n: 1, neu: m.gelesen_am ? 0 : 1, view: txt(z.view) });
-    else { g.ids.push(txt(m.id)); g.n += 1; if (!m.gelesen_am) g.neu += 1; if (txt(m.created_at) < txt(g.m.created_at)) { g.m = m; g.faellig = faellig; } }
+    else { g.ids.push(txt(m.id)); g.n += 1; if (!m.gelesen_am) g.neu += 1; if (txt(m.created_at) < txt(g.m.created_at)) { g.m = m; g.s = s; } if (faellig && (!g.faellig || faellig < g.faellig)) g.faellig = faellig; }
   }
   const objekte = [...gruppen.values()].map(({ m, s, bauName, maId, faellig, ids, n, neu, view }) => {
     const rest = tageBis(k.tag, faellig), stufe = rest == null ? "ohne_frist" : rest < 0 ? "ueberfaellig" : rest === 0 ? "heute" : "spaeter";
