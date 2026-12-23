@@ -62,7 +62,7 @@ describe("④ AUS : rien", () => {
     const g = { "/w/src/main.jsx": { isEntry: true, importedIds: [], dynamicallyImportedIds: ["/w/src/lib/vernetzung/lauf.js"] }, "/w/src/lib/vernetzung/lauf.js": { importedIds: [], dynamicallyImportedIds: [] } };
     const p = bootPlan(Object.keys(g), (i) => g[i]); expect(p.huelle.has("/w/src/lib/vernetzung/lauf.js")).toBe(true); for (const k of ["frage", "buero", "lauf"]) expect(p[k].size).toBe(0);
     const mit = { ...g, ["/w" + TEILE]: { importedIds: [], dynamicallyImportedIds: [] } }, q = bootPlan(Object.keys(mit), (i) => mit[i]); expect(q.huelle.has("/w/src/lib/vernetzung/lauf.js")).toBe(false); expect(q.lauf.size).toBe(1);
-    expect(chunkPlan().gruppen.map((x) => x.name)).toContain("geteilt-buero");
+    expect(chunkPlan().gruppen.map((x) => x.name).filter((n) => /buero|frage|lauf/.test(n))).toEqual([]);
   });
 });
 

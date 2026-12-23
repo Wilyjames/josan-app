@@ -180,6 +180,7 @@ export function bootPlan(ids, info, startDazu = START_DAZU, huelleDazu = HUELLE_
 export function chunkPlan({ startDazu = START_DAZU, huelleDazu = HUELLE_DAZU, maDazu = MA_DAZU, maEigen = MA_EIGEN } = {}) {
   let plan = { start: new Set(), huelle: new Set(), ma: new Set(), maGeteilt: new Set(), maSpaetGeteilt: new Set(), mzGeteilt: new Set(), frage: new Set(), buero: new Set(), lauf: new Set() };
   const exportAn = typeof process !== "undefined" && !!process.env && process.env.VITE_PERF_VENDOR_EXPORT_1216 === "an";
+  const leichtAn = typeof process !== "undefined" && !!process.env && process.env.VITE_PERF_MA_LEICHT_1223 === "an";   // Z4 : scripts/lib/ma-leicht.mjs, AUS par défaut
   const mzAn = typeof process !== "undefined" && !!process.env && process.env.VITE_PERF_MZ_SCHNELL_1218 === "an";   // VITESSE 4 · V2-MZ : interrupteur de BUILD, AUS par défaut (« an » seul)
   const plugin = {
     name: "k4-chunk-plan",
@@ -210,8 +211,7 @@ export function chunkPlan({ startDazu = START_DAZU, huelleDazu = HUELLE_DAZU, ma
     // passe AVANT geteilt-spaet, sinon geteilt-spaet la prendrait avec lui.
     { name: "geteilt-ma", test: (id) => plan.maGeteilt.has(id), priority: 12 },
     { name: "geteilt-ma-spaet", test: (id) => plan.maSpaetGeteilt.has(id), priority: 11.5 },
-    // Z4 (23.12, perf:ma_leicht_1223) : trois groupes vides sous AUS (aucun fichier)
-    { name: "geteilt-frage", test: (id) => plan.frage.has(id), priority: 11.3 }, { name: "geteilt-lauf", test: (id) => plan.lauf.has(id), priority: 11.2 }, { name: "geteilt-buero", test: (id) => plan.buero.has(id), priority: 11.1 },
+    ...(leichtAn ? [{ name: "geteilt-frage", test: (id) => plan.frage.has(id), priority: 11.3 }, { name: "geteilt-lauf", test: (id) => plan.lauf.has(id), priority: 11.2 }, { name: "geteilt-buero", test: (id) => plan.buero.has(id), priority: 11.1 }] : []),   // Z4 (23.12, perf:ma_leicht_1223), AN seulement
     ...(mzAn ? [{ name: "geteilt-mz", test: (id) => plan.mzGeteilt.has(id), priority: 11 }] : []),   // VITESSE 4 · V2-MZ (AN seulement) : AVANT geteilt-spaet, même raison d'ordre que geteilt-ma
     { name: "geteilt-spaet", test: (id) => SRC.test(norm(id)) && !NM.test(id), priority: 10, minShareCount: 2 },   { name: "demodata", test: (id) => /\/src\/lib\/demo\/[^/]+\.demodata\.js$/.test(norm(id)), priority: 5 },   // CHUNK-PLAN 39 (M2.chef-serveur-2, jeton M4 …rgkb) : les semis de démo en UN fichier (14 → 1), APRÈS geteilt-spaet : il ne prend que les restes
     { name: "faul-klein", test: (id) => FAUL_KLEIN.some((k) => norm(id).endsWith(k)), priority: 4 },   // Q11 (13.12) : 14 petits morceaux à la demande en un fichier (14 → 1), APRÈS demodata : il ne prend que les restes
