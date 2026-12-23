@@ -319,7 +319,7 @@ export default function Zeiterfassung({
 
   const zeileVon = (id) => flach.find((z) => z.id === id) || null;
 
-  const kastenZu = (k) => spaetGesperrt({ monatZu: monatZuIn(abschlussQ.data, k && k.tag), rolle: drole }); const sage = (text, art) => { setMeldung(text); if (toast) toast(text, art); }; const spaeterGrund = (z) => grundNachAbschluss({ monatZu: monatZuIn(abschlussQ.data, z && z.tag), rolle: drole, frage, tt, text: [z && z.person && z.person.name, z && z.baustelle, z && z.tag ? berlinDatum(z.tag) : ""].filter(Boolean).join(" · ") });   // audit 11.11 : sur un mois CLOS, le motif que la porte exige se demande ici (spaeteKorrektur.js)
+  const kommtNoch = (k) => (k.zeilen || []).length > 0 && k.zeilen.every((z) => z.zukunft);   /* A2-TERRAIN 1223 : un jour à venir n'offre aucun geste de masse */ const kastenZu = (k) => spaetGesperrt({ monatZu: monatZuIn(abschlussQ.data, k && k.tag), rolle: drole }); const sage = (text, art) => { setMeldung(text); if (toast) toast(text, art); }; const spaeterGrund = (z) => grundNachAbschluss({ monatZu: monatZuIn(abschlussQ.data, z && z.tag), rolle: drole, frage, tt, text: [z && z.person && z.person.name, z && z.baustelle, z && z.tag ? berlinDatum(z.tag) : ""].filter(Boolean).join(" · ") });   // audit 11.11 : sur un mois CLOS, le motif que la porte exige se demande ici (spaeteKorrektur.js)
 
   // 15.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Proprietaire) — LA CLEF DE
   // L'ENVOI. Elle est frappee UNE FOIS PAR GESTE, et elle VOYAGE DANS LA
@@ -979,21 +979,21 @@ export default function Zeiterfassung({
                   hoehe={90 + Math.min(600, 190 * k.zeilen.length)}>
                 <div className="ze-kasten" data-anker="ze-kasten">
                   <div className="ze-kasten-kopf">
-                    <span className="ze-kasten-tag">{k.tag ? berlinDatum(k.tag) : tt("ohne Datum")}</span>
+                    <span className="ze-kasten-tag">{k.tag ? berlinDatum(k.tag) : tt("ohne Datum")}{kommtNoch(k) ? <span className="wchip slate ze-chip" data-anker="ze-kommt-noch">{tt("kommt noch")}</span> : null}</span>
                     {!rolleAus && <div className="ze-kasten-akt">
                       <button type="button" className="btn-ghost" data-anker="ze-alle-anwesend"
-                        disabled={!darf || !k.kasten || laeuft || !!kastenZu(k)}
-                        title={!darf ? refus : kastenZu(k) ? tt(kastenZu(k)) : !k.kasten
+                        disabled={!darf || !k.kasten || laeuft || !!kastenZu(k) || kommtNoch(k)}
+                        title={!darf ? refus : kastenZu(k) ? tt(kastenZu(k)) : kommtNoch(k) ? tt(BEFUND_IN_DER_ZUKUNFT) : !k.kasten
                           ? tt("Ohne Schicht gibt es keine Kastenzelle.") : ""}
                         onClick={() => kastenAnwesend(k)}>{tt("Alle anwesend")}</button>
                       <button type="button" className="btn-ghost" data-anker="ze-nach-plan"
-                        disabled={!darf || !k.kasten || laeuft || !!kastenZu(k)}
-                        title={!darf ? refus : kastenZu(k) ? tt(kastenZu(k)) : !k.kasten
+                        disabled={!darf || !k.kasten || laeuft || !!kastenZu(k) || kommtNoch(k)}
+                        title={!darf ? refus : kastenZu(k) ? tt(kastenZu(k)) : kommtNoch(k) ? tt(BEFUND_IN_DER_ZUKUNFT) : !k.kasten
                           ? tt("Ohne Schicht gibt es keine Kastenzelle.") : ""}
                         onClick={() => kastenNachPlan(k)}>{tt("Planzeiten übernehmen")}</button>
                       <button type="button" className="btn-ghost" data-anker="ze-kasten-durchgefuehrt"
-                        disabled={!darf || !k.kasten || laeuft || !!kastenZu(k)}
-                        title={!darf ? refus : kastenZu(k) ? tt(kastenZu(k)) : !k.kasten
+                        disabled={!darf || !k.kasten || laeuft || !!kastenZu(k) || kommtNoch(k)}
+                        title={!darf ? refus : kastenZu(k) ? tt(kastenZu(k)) : kommtNoch(k) ? tt(BEFUND_IN_DER_ZUKUNFT) : !k.kasten
                           ? tt("Ohne Schicht gibt es keine Kastenzelle.") : ""}
                         onClick={() => kastenDurchfuehrung(k)}>{tt("Kasten durchgeführt")}</button>
                     </div>}
@@ -1137,7 +1137,7 @@ export const ZeiterfassungZeile = memo(function ZeiterfassungZeile({ z, darf, re
     ? String(offen).slice(z.id.length + 2) : "";
 
   return (
-    <tr className={`ze-zeile${z.fehlt.length ? " ze-zeile-offen" : ""}`} data-anker="ze-zeile">
+    <tr className={`ze-zeile${z.fehlt.length && !z.zukunft ? " ze-zeile-offen" : ""}`} data-anker="ze-zeile">
       <th scope="row" className="ze-person" data-label={tt("Person")}>
         <span className="ze-name" title={z.person.name}>{z.person.name}</span>
         {z.abwesenheit ? (
