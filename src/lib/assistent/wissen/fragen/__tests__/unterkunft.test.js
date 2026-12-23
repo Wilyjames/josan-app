@@ -17,7 +17,7 @@ describe("S1-FRAGEN · Unterkunft", () => {
     const e = frag("Ist Haus Muster frei?"); expect(text(e)).toContain("Haus Muster (Bahnhof Muster): 3 von 4 frei"); expect(text(e)).not.toContain("Haus Alt");
   });
   it("unt-f2: belegte Betten, mit den Plätzen", () => { expect(frag("Wie viele Betten sind heute belegt?").antwort.kopf).toMatch(/^Mittwoch, 16\.12\.2026: \d+ Bett(en)? (ist|sind) belegt von \d+\.$/); });
-  it("unt-f1: ohne Zeit die laufende Woche", () => { expect(frag("Wer braucht ein Bett?").antwort.kopf).toContain("KW 51 (14.12.2026 bis 20.12.2026)"); });
+  it("unt-f1: ohne Zeit die laufende Woche", () => { expect(frag("Wer braucht ein Bett?").antwort.kopf).toContain("KW 51 (14.12.2026 bis 20.12.2026), ab heute"); });
   it("unt-f3: wo eine Person wohnt ; ohne Person eine Rückfrage", () => {
     expect(frag("Wo schläft Max Muster?").antwort.kopf).toBe("Max Muster wohnt am 16.12.2026 in Haus Muster, Bett B1.");
     expect(frag("Wo wohnt eine Person gerade?").antwort.kopf).toContain("Für welche Person?");

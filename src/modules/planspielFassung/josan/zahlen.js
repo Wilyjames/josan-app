@@ -32,8 +32,6 @@ const bahn = (nr, listen, satz) => ({ haus: 'g' + nr, raum: ['Kommt an', 'Hier h
 const woche = (haus, nimm, satz) => ({ haus, lies: ({ D2 }) => { const v = D2 && D2.sh ? nimm(D2.sh) : null; return typeof v === 'number' && Number.isFinite(v) ? { zahl: v, satz: satz(v, D2.sh), dinge: [] } : nicht('nicht gelesen') } })
 /** Un cas de la liste qui porte déjà son nombre dans son titre ; sans ce cas, la pièce répond. */
 const fall = (sorte, sonst) => ({ ...sonst, lies: (b) => { const f = b.D2 && Array.isArray(b.D2.f) ? b.D2.f.find((x) => x.n === sorte) : null, m = f && /\d[\d.]*/.exec(f.ti || ''); return m ? { zahl: +m[0].replace(/\./g, ''), satz: f.ti.replace(/\.?$/, '.'), dinge: [], fall: f.id } : sonst.lies(b) } })
-/** Un nombre de la fiche d'un profil (D2.pr.l[…].z : [nom, texte, …]). */
-const kachel = (profil, name, haus, satz) => ({ haus, lies: ({ D2 }) => { const z = L((((D2 && D2.pr && D2.pr.l) || {})[profil] || {}).z).find((x) => name.test(x[0])), m = z && /^\d[\d.]*/.exec(String(z[1])); if (!m) return nicht('nicht gelesen'); const n = +m[0].replace(/\./g, ''); return { zahl: n, satz: satz(n), dinge: [] } } })
 const gare = (nr) => (sh) => { const j = L((L(sh.b)[nr - 1] || {}).j); return j[5] ? null : j[1] }
 
 /** « Bestätigt » en tête de la ville : toute la semaine (seite/teile/b2-werte.js), pas la part déjà due du Bahnhof 3. Même mot, même nombre. */

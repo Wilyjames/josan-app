@@ -6,7 +6,6 @@ import { entscheidungFuerMitarbeiter, regelMitKraftstoff } from "../../../../../
 import { prognoseAusDossier, bekannteUnterkuenfte, preisProNachtAus } from "../../../../../modules/unterkunft/erfahrung.js";
 import { gleicherName } from "../../../../format.js";
 import { satz, zahlWort, zeitraum, inZeit, beruehrt, istOrt, istPerson, datum, spanne, tagWort, wocheWort, txt, liste, lebt, einmal, euro, plusTage, rueckfrage, schichtenIn } from "../werkzeug.js";
-import { isoWeek, isoJahr } from "../../../../dates.js";
 
 const UK = { view: "unterkunft" };
 const nacht = (n) => zahlWort(n, "Nacht", "Nächte");
@@ -37,9 +36,9 @@ export const UNTERKUNFT = {
   "unt-f1": {
     titel: "Betten-Bedarf", quelle: "Wochenplan, Adressen und Unterkünfte (Bedarf der Woche)", braucht: ["plan", "stammdaten", "unterkunft"],
     leser(x) {
-      const w = x.f.zeit.woche, wort = wocheWort(w);
+      const w = x.f.zeit.woche, ab = !x.f.zeit.genannt || x.f.zeit.genannt === "woche" ? x.heute : "", laeuft = !!ab && w.montag < ab && w.sonntag >= ab, wort = `${wocheWort(w)}${laeuft ? ", ab heute" : ""}`;   // une nuit passée ne se réserve plus
       const lage = ukBedarf({ kw: { jahr: w.jahr, kw: w.kw }, weeks: x.weeks, unterkuenfte: haeuser(x), mitarbeiter: x.leute, baustellenAdr: x.sd.baustellenAdr || {}, regeln: x.q.unterkunft.regeln });
-      const P = lage.personen.filter((p) => istOrt(x, p.baustelle) && istPerson(x, p.name, p.maId) && (x.f.zeit.genannt !== "tag" || p.tage.includes(x.f.zeit.tag)));
+      const P = lage.personen.filter((p) => istOrt(x, p.baustelle) && istPerson(x, p.name, p.maId) && (x.f.zeit.genannt !== "tag" || p.tage.includes(x.f.zeit.tag)) && (!laeuft || p.tage.some((t) => t >= ab)));
       if (!P.length) return satz(`${wort}: Es ist niemand eingeplant.`, [], { ziel: UK });
       const offen = P.filter((p) => p.status === "offen"), unklar = P.filter((p) => p.status === "pruefen");
       if (!offen.length && unklar.length === P.length) return satz(`${wort}: Ob jemand ein Bett braucht, lässt sich nicht sagen, bei ${unklar.length === 1 ? "einer Person" : `allen ${unklar.length} Einträgen`} fehlt eine Adresse.`, unklar.map((p) => ({ text: `${p.name}: ${p.baustelle}, es fehlt: ${p.fehlt.join(", ") || "Adresse"}`, ziel: UK })), { ziel: UK });
