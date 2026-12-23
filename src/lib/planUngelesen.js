@@ -98,6 +98,11 @@ const BESETZUNG = [...aus("plan", "*"), ...Z("conf", "conf2"), ...STAMM];
 export const QUELLE = Object.freeze({
   plan: BESETZUNG,
   antraege: Z("antraege"),
+  bestaetigung: [...BESETZUNG, ...Z("conf*")],
+  nachrichten: [...aus("chat", "*"), ...Z("msgs", "dispomsgs", "showroom")],
+  ketten: Z("ketten*"),
+  material: [...BESETZUNG, ...Z("material*")],
+  fahrgemeinschaft: [...BESETZUNG, ...Z("fahrgemeinschaft*")],
   warnungen: [...BESETZUNG, ...Z("qualis", "msgs", "verf")],
   aufgaben: Z("koordination"),
   abwesend: [...Z("antraege", "verf"), ...STAMM],
@@ -113,6 +118,8 @@ export const QUELLE = Object.freeze({
 /** Diese Lesungen machen keine Zahl eines Fachschirms : Chat, Brett, Glocke, Verlauf, Bedienung. */
 const NEBEN = /^(chat:|josan|app:(ui|modulnav)|state:(brett|brettack|msgs|dispomsgs|showroom|wa|hinweise|notif|eventlog))/;
 const zahlUngewiss = (quelle) => (quelle ? nichtAllesGeladen(quelle) : wochenUngelesen().length > 0 || leseFehlerListe().some((f) => !NEBEN.test(f.key)));
+/** Lage, Kompass, Abend : ihre Zahl kommt aus vielen Quellen ; eine gefallene reicht (Chat, Brett, Glocke zählen nicht). */
+export const zahlenUngewiss = () => zahlUngewiss(null);
 /** Büro : irgendeine Lesung ist gefallen. Dann ist « nichts offen » keine Aussage, sondern eine Lücke. `quelle` : nur diese Schlüssel. */
 export const nichtAllesGeladen = (quelle = null) => (quelle ? !!leseFehlerFuer(quelle) || (quelle.includes("plan" + ":*") && wochenUngelesen().length > 0) : leseFehlerListe().length > 0 || wochenUngelesen().length > 0);
 export const LUECKE_TEXT = "Gerade ist nicht alles geladen. Hier kann etwas fehlen.";

@@ -587,6 +587,12 @@ export const SPERRE_1223 = Object.freeze({
 /** MA-3 lot 8 : lignes changées sur la tête « next » (QUELLE, lib/planUngelesen.js), mot pour mot ; retirées AVANT toutes les autres. */
 const MA3_QUELLE = Object.freeze({
   "src/legacy/App.jsx": Object.freeze([
+    // lot 11 : Material, Lager & Bestand
+    Object.freeze(["zahlOderStrich(invK.artikel,QUELLE.material)", "invK.artikel"]),
+    Object.freeze(["zahlOderStrich(invK.draussen,QUELLE.material)", "invK.draussen"]),
+    Object.freeze(["zahlOderStrich(invK.unterMindest,QUELLE.material)", "invK.unterMindest"]),
+    Object.freeze(["zahlOderStrich(euro(invK.wert),QUELLE.material", "euro(invK.wert"]),
+    Object.freeze(["oderLuecke(\"Nichts überfällig: alles zurück — oder keine 7 Tage draußen und der Einsatz läuft noch.\",QUELLE.material)", "\"Nichts überfällig: alles zurück — oder keine 7 Tage draußen und der Einsatz läuft noch.\""]),
     Object.freeze([", QUELLE", ""]),
     Object.freeze(["pen,q", "pen"]),
     Object.freeze(["(v,q", "(v"]),

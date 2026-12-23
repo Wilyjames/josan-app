@@ -70,6 +70,9 @@ export const HOTE = Object.freeze({
       ["import { isoDay, heuteIso, jahrStelle } from", "import { isoDay, heuteIso } from"],
       ["year: jahrStelle(), ...(fixGros2An()", 'year: "2-digit", ...(fixGros2An()'],
       ["year: jahrStelle(), hour:", 'year: "2-digit", hour:'],
+      // MA-3 (23.12) : « Dossiers 0 » n'est pas dit d'une source non lue
+      [' import { zahlOderStrich } from "../../../lib/planUngelesen.js";', ""],
+      ["{zahlOderStrich(zahl)}", "{zahl}"],
     ].map((p) => Object.freeze(p))),
   }),
   KommTeam: Object.freeze({
