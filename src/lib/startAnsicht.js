@@ -50,11 +50,23 @@ export function istStartseite(pfad) {
   return p === STARTSEITE || p === MA_START_ADRESSE;
 }
 
+/** 23.12.2026 · LES PASSAGES. Une page de passage n'est pas une vue : elle ne s'ouvre que pour lire quelque chose, puis elle
+ *  rend la main à une autre page, d'elle-même. La ramener à l'accueil la viderait de son sens (le chemin EST sa commande).
+ *  Liste FERMÉE, une seule entrée : « /planspiel-fassung-laden » (src/modules/planspielFassung, route de src/router.jsx), qui lit
+ *  les données de la Fassung du Planspiel avec la session, puis rend la main à la page statique « /planspiel-fassung/ ».
+ *  La coque Dispo n'y est jamais montée : aucune vue ne peut donc y revenir sur elle-même (la raison d'être de la règle). */
+export const DURCHGAENGE = Object.freeze(["/planspiel-fassung-laden"]);
+export function istDurchgang(pfad) {
+  const p = String(pfad == null ? "" : pfad).replace(/\/+$/, "");
+  return DURCHGAENGE.includes(p);
+}
+
 /** Rein : l'URL relative vers laquelle remplacer, ou null (rien à faire).
  *  `art` = l'arrivée par lien d'e-mail (recovery / invite) : jamais touchée. */
 export function startseiteZiel({ pfad = "/", search = "", hash = "", art = null } = {}) {
   if (art) return null;
   if (istStartseite(pfad)) return null;
+  if (istDurchgang(pfad)) return null;
   return STARTSEITE + String(search || "") + String(hash || "");
 }
 

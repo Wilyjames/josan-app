@@ -101,7 +101,10 @@ describe("④ le texte et le montage", () => {
     // C2-PLAN-QUELLEN 22.12. (fix:planspiel_stand_heute_1222) : trois fragments nommés, chacun trouvé une seule fois et ramené à sa forme d'avant
     const HEUTE = [['import { heuteLaden } from "./plan1222/heute/platz.js"; ', ""], ["altLaden(altAn), heuteLaden(datenLaden)]).then(([gen, alt, heute]) => {", "altLaden(altAn)]).then(([gen, alt]) => {"],
       [" if (heute && !app.heute) app.heute = heute;   // PLAN 1222 (fix:planspiel_stand_heute_1222 ; AUS : null, rien)", ""]];
-    const ohneHeute = HEUTE.reduce((t, [n, v]) => { expect(t.split(n).length - 1, n).toBe(1); return t.replace(n, () => v); }, lies(p));
+    // FASSUNG 1223 (planspiel:fassung_1223, ordre du Chef 23.12.) : LISTE FERMÉE de deux compléments nommés (l'import du bouton à la fin de la
+    // ligne des imports de schalter.js, le bouton à la fin de la ligne qui ferme la rangée des onglets), chacun trouvé une seule fois et retiré.
+    const FASSUNG = [[" import { FassungKnopf } from \"./fassungKnopf1223.jsx\";   /* FASSUNG 1223 (planspiel:fassung_1223 ; AUS : null, rien) */", ""], ["<FassungKnopf profil={profil} />{/* FASSUNG 1223 */}", ""]];
+    const ohneHeute = [...HEUTE, ...FASSUNG].reduce((t, [n, v]) => { expect(t.split(n).length - 1, n).toBe(1); return t.replace(n, () => v); }, lies(p));
     const jetzt = ohneHeute.split("\n"), vorher = basis(p).split("\n");
     expect(jetzt.length).toBe(vorher.length);
     const anders = jetzt.map((z, i) => [z, vorher[i]]).filter(([z, v]) => z !== v);
