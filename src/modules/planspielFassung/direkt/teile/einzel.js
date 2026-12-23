@@ -2,7 +2,7 @@
 // les deux domaines en parallèle ; ensuite du calcul, par tranches de 12 ms. D'abord ce que la carte montre : les Baustellen et les
 // personnes de la semaine en cours. STAMM = les deux listes (stamm.json du script).
 import { innenViele, atemNeu } from '../innenViele.js'
-import { merkVon, quellenVon } from '../hilfe/innenLauf.js'
+import { merkVon, quellenVon, tankZeuge } from '../hilfe/innenLauf.js'
 
 const KEYS = ['conf', 'conf2', 'durchfuehrung', 'ln', 'wa', 'wa_ohne', 'antraege', 'sonstige_antraege', 'msgs', 'fuhrpark', 'fuelreq', 'fahrgemeinschaft', 'unterkunft', 'unterkunft_zuordnungen', 'verwaltung', 'dokumente', 'datencenter', 'dateien_status', 'baustellenfotos', 'rechnungzuordnung']
 
@@ -19,8 +19,9 @@ export const teil = {
   tabellen: [...KEYS.map((k) => 'app_state#state:' + k), 'plan_wochen', 'schichten', 'schicht_zeilen', 'schicht_bestaetigungen', 'wochen_bestaetigungen', 'wochenplan_versand',
     ...['bestaetigung', 'durchfuehrung', 'antraege', 'fahrgemeinschaft', 'unterkunft', 'rechnung', 'dateien', 'kraftstoff', 'fuhrpark'].map((k) => k + '_kv_eintraege'), 'ln_kv_nachweise', 'chat_kv_nachrichten',
     'fahrzeuge', 'ausgangsdokumente', 'notifications', 'tagesbericht_tage', 'tagesbericht_eintraege', 'tagesbericht_zuordnungen'],
+  kopieSelbst: ['state:fuelreq'],   // les lecteurs de l'intérieur le disent eux-mêmes (tankZeuge)
   async rechne(K) {
-    const { Q, IQ } = K
+    const { Q, IQ } = K, tankGefallen = tankZeuge(K)
     if (!Array.isArray(IQ.baustellen)) throw new Error('Baustellen: nicht gelesen')
     if (!Array.isArray(IQ.mitarbeiter)) throw new Error('Mitarbeiter: nicht gelesen')
     const o = { profil: K.profil, heute: K.heute, q: Q, quellen: await quellenVon(K), merk: await merkVon(K) }
@@ -32,6 +33,7 @@ export const teil = {
     }
     for (const b of zuerst(IQ.baustellen, IQ.schichten, K.montag, 'baustelle')) await eins(bs, aus.bs, b.id)
     for (const m of zuerst(IQ.mitarbeiter, IQ.schichten, K.montag, 'ma')) await eins(ma, aus.ma, m.id)
+    await tankGefallen()
     return { EINZEL: aus, STAMM: { baustellen: IQ.baustellen, mitarbeiter: IQ.mitarbeiter } }
   },
 }
