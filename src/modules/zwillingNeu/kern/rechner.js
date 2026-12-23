@@ -4,7 +4,7 @@
 //  Rien ne part vers l'écran que ces deux valeurs (sans le nom d'un examen médical, privat.js), leur heure, ce qui manque, et de l'état de l'app ce que la première liste montre.
 // ============================================================
 import { supabase } from "../../../supabase.js";
-import { _readFromFuerBank as karteSetzen } from "../../../data/backendFlag.js";
+import { _readFromFuerBank as karteSetzen, schalterAn } from "../../../data/backendFlag.js";
 import { queryClient } from "../../../data/queryClient.js";
 import { frischEreignis } from "../../../lib/frische.js";
 import { rechteLaden } from "../../../lib/rechte.js";
@@ -12,6 +12,8 @@ import { setVerlaufAkteur } from "../../../lib/verlauf.js";
 import { medizinProfilSetzen } from "../../verwaltung/medizinUrteil.js";
 import { dauerlaufNeu } from "../../planspielFassung/direkt/dauerlauf.js";
 import { kontextNeu } from "../../planspielFassung/direkt/kontext.js";
+import { VORRAT } from "../../planspielFassung/direkt/arbeiter/klient.js";
+import { AUS_SCHALTER } from "../../planspielFassung/direkt/arbeiter/buendel.js";
 import { leihen } from "../../planspielFassung/host/leihe.js";
 import { istLeitung } from "../../planspiel1215/host/plan1222/profile/quellen1222.js";
 import { teileLaden } from "./faelle.js";
@@ -27,7 +29,8 @@ const klar = (x) => { try { return structuredClone(x); } catch { return JSON.par
 function einrichten({ profil, karte, akteur, geliehen, vorrat, senden }) {
   const leihe = (l) => leihen(l, { client: queryClient, speicher: localStorage }), schicken = (x) => { try { senden(x); } catch { senden(klar(x)); } };
   // le profil de la session, comme la racine de l'app (useRechteStand) : sans lui, ce que le serveur a retiré du dossier passerait pour « en ordre »
-  karteSetzen(karte); setVerlaufAkteur(akteur); medizinProfilSetzen(profil); leihe(geliehen);
+  // K7 : die kleinen Lesungen desselben Augenblicks gehen zusammen hinaus (buendel.js) ; aufgehoben wird hier nichts, das tut nur das Lesefenster unten
+  VORRAT.an = () => !schalterAn(AUS_SCHALTER); karteSetzen(karte); setVerlaufAkteur(akteur); medizinProfilSetzen(profil); leihe(geliehen);
   // les mémoires de lecture de l'app entendent les sonnettes que l'écran transmet
   const hoerer = new Set(); if (globalThis.window && window.storage) window.storage.subscribe = (f) => { hoerer.add(f); return () => hoerer.delete(f); };
   // le Worker a son propre client, qui n'écrit jamais dans le magasin : la lecture unique de l'ouverture (S5) s'ouvre ici aussi, 20 s, et oublie à chaque sonnette
