@@ -6,6 +6,7 @@
 // ============================================================
 import { describe, it, expect, afterEach } from "vitest";
 import { execFileSync } from "node:child_process";
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { schalterLeserSetzen } from "../schalterKarte.js";
 import { V2_LESBAR, LESBAR_REGELN, V2_UEBERSCHRIFTEN, UEBERSCHRIFTEN_REGELN, v2RevueCss, v2RevueMelden, _v2RevueZuruecksetzen } from "../v2Revue1222.js";
@@ -73,6 +74,8 @@ describe("③ montage", () => {
     try { execFileSync("git", ["cat-file", "-e", "5f2a75edf24^{commit}"], { cwd: WURZEL }); } catch { return; }
     const git = (a) => execFileSync("git", a, { cwd: WURZEL, encoding: "utf8" }).trim();
     expect(git(["diff", "--numstat", "5f2a75edf24", "--", "src/modules/gemeinsam/hfTexte1214.js"]).split(/\s+/).slice(0, 2)).toEqual(["2", "2"]);
-    expect(git(["diff", "--name-only", "5f2a75edf24", "--", "src/modules/gemeinsam/ZentraleBand.jsx"])).toBe("");
+    // depuis : seulement la rangée « Direkt zu » (clé ui:direkt_zu_1223, AUS : null) ; sans ses deux ajouts, le fichier d'alors à l'octet
+    const ohne = (x) => x.replace('import DirektZu from "./direkt/DirektZu.jsx"; ', "").replace("{konto ? null : <DirektZu zentrale={z} />}", "").trim();
+    expect(ohne(readFileSync(join(WURZEL, "src/modules/gemeinsam/ZentraleBand.jsx"), "utf8"))).toBe(git(["show", "5f2a75edf24:src/modules/gemeinsam/ZentraleBand.jsx"]));
   });
 });
