@@ -10,3 +10,6 @@
 .ps-luecke { display: grid; gap: var(--sp-1); font-size: var(--fs-md); line-height: 1.5; color: var(--tinte); }
 .ps-klar { color: var(--tinte); }
 .ps-wer { font-size: var(--fs-sm); color: var(--tx-muted); }
+/* La réponse à une phrase, et les exemples à toucher. */
+.ps-antwort { display: grid; gap: var(--sp-3); overflow-wrap: anywhere; }
+.ps-antwort .ps-luecke, .ps-antwort .pa2-wer { min-width: 0; }

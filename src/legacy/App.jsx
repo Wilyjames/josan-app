@@ -5888,7 +5888,7 @@ function Dispo(props){const [stammStart,setStammStart]=useState({suche:"",n:0});
             Lohn-Manager jusqu'à l'agrégateur du module. Sans lui, cette entrée
             payait la PROPOSITION du système pendant que la Zeiterfassung
             montrait le DÉCOMPTE — deux vérités pour un mois de paie. */}
-        {view==="lohnauto"&&<><LohnBetragHinweis drole={drole}/><UrlaubArbeitHinweis antraege={props.antraege} data={data}/><LohnBereich data={data} ist={props.ist} drole={drole} wer={(props.dispoProfiles&&props.account&&(props.dispoProfiles[emLow(props.account.email)]||{}).name)||tt(DROLE_LABEL[drole]||"Lohnbuchhaltung")} lnState={props.lnState} rechnreg={props.rechnreg} setRechnreg={props.setRechnreg}
+        {view==="lohnauto"&&<><LohnBetragHinweis drole={drole}/><UrlaubArbeitHinweis antraege={props.antraege} data={data}/><LohnBereich data={data} ist={props.ist} drole={drole} wer={(props.dispoProfiles&&props.account&&(props.dispoProfiles[emLow(props.account.email)]||{}).name)||tt(DROLE_LABEL[drole]||"Lohnbuchhaltung")} lnState={props.lnState} rechnreg={props.rechnreg} setRechnreg={props.setRechnreg} kontoId={(props.account&&props.account.id)||null}
           befund={props.befund} tabZiel={tabFuer(tabZiel,"lohnauto")}
           setStammdaten={props.setStammdaten} mutiereStammdaten={props.mutiereStammdaten} toast={props.toast} goto={go} onZiel={oeffneZiel} onVorschau={setLohnVorschau}/></>}
         {view==="finanzen"&&<FinanzenView {...props} updateWeek={((kastenKarte()||{}).lo_setzen_nur_schreiber!=="ein"||darfSchreiben("plan",drole,schreibRechteAktuell())||darfSchreiben("ln",drole,schreibRechteAktuell()))?props.updateWeek:null} goto={go}/>}
@@ -11334,9 +11334,9 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
            la MEME porte que « + Baustelle » (mut, puis kastenAngelegt), avec la
            meme garde du mois clos que `addForDay`. Un refus rend false : le
            panneau garde alors la phrase. */
-        if(monatSperrt(werte.d))return false;
+        if((werte.tage||[werte.d]).some((d)=>monatSperrt(d)))return false;   /* S6 : un ordre sur plusieurs jours, chaque jour passe la garde du mois */
         const idx=week.blocks.length;mut(w=>w.blocks.push(block));kastenAngelegt(idx);return true;}}
-      onKastenOeffnen={(bi)=>openKasten(bi)}
+      onDuplizieren={nurLesen?null:(bi,von,ziele)=>{const b=week.blocks[bi];if(!b)return;setDupBogen({bi,von,ziele,teile:{infos:true,team:true,material:true},modi:Object.fromEntries(ziele.map(d=>[d,zielBelegt(b,d)?"":DUP_MODUS.UEBERSCHREIBEN]))});}}   /* S6 : la même feuille que « Tag duplizieren », jours déjà choisis */ onWocheKopieren={nurLesen?null:()=>copyWeek(wi,tuerFuerName)} onKastenOeffnen={(bi)=>openKasten(bi)}
       /* Wortlaut 455, lot F (concept §3.3, V5 §7.4.3 et §7.4.4) : l'onglet
          Einstellungen reçoit la matrice LUE (null tant qu'elle ne l'est pas),
          la porte du choix de l'ordre, les réparations de la semaine (calculées
@@ -11714,8 +11714,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
           {tt("Schlüssel-Konflikt")}</span>))}
         {unklar.size>0&&<span className="wchip amber"
           title={`${[...unklar].map(nom).join(", ")} — ${tt("Startadresse oder Baustellen-Adresse fehlt")}`}>
-          {`${unklar.size}× ${tt("nicht beurteilbar")}`}</span>}
-        {planenSmartAn()?<UnklarGruppen faelle={unklarFaelle} onAdressen={nurLesen?null:()=>setAdrOffen(true)}/>:null}
+          {`${unklar.size}× ${tt("nicht beurteilbar")}`}</span>}{planenSmartAn()?<UnklarGruppen faelle={unklarFaelle} onAdressen={nurLesen?null:()=>setAdrOffen(true)}/>:null}
       </div></DispoFalte>);
     })()}
     {/* ============================================================
@@ -11827,8 +11826,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
           const kp=korrigiertePrognose(std,k);
           return(<span key={"k"+b.gruppe} className="wchip amber"
             title={`${korrekturText(k,tt)}${kp.aktiv?` · ${kp.roh} h → ${kp.korrigiert} h`:""}`}>
-            {kp.aktiv?`✎ ${kp.roh} h → ${kp.korrigiert} h`:`✎ ×${k.faktor}`}</span>);})}
-        {planenSmartAn()?<IstLuecken einsaetze={E} ist={frischGelesen("state:ist")?ist:null} nurLesen={nurLesen} maIdVon={(n)=>{const m=personDerZelle(data.stammdaten,{gemeldet:n}).ma;return m?m.id:null;}}/>:null}
+            {kp.aktiv?`✎ ${kp.roh} h → ${kp.korrigiert} h`:`✎ ×${k.faktor}`}</span>);})}{planenSmartAn()?<IstLuecken einsaetze={E} ist={frischGelesen("state:ist")?ist:null} nurLesen={nurLesen} maIdVon={(n)=>{const m=personDerZelle(data.stammdaten,{gemeldet:n}).ma;return m?m.id:null;}}/>:null}
       </div></DispoFalte>);
     })()}
     {/* E6 · LE BANDEAU DE SIMULATION. Il porte la MARQUE, le compte des

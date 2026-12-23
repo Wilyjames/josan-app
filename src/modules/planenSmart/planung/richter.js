@@ -84,6 +84,18 @@ function sitzung({ stand, matrix, jetzt, week }) {
   const engId = (p) => `${week.tag}|${p.bi}|${p.d}`;
   const personId = (name) => { const m = maByName(stand.sd || {}, name); return m && m.id ? String(m.id) : null; };
 
+  // Celui qui part d'ICI peut travailler ailleurs (un échange, ou la Schicht du lendemain) : ses autres places restent prises. Sans cette borne le moteur
+  // les croyait vides, y envoyait la personne jugée, et la refusait ici pour une raison étrangère.
+  const abwesend = (pid, e) => {
+    let von = e.segment.von - 1440, bis = e.segment.bis + 1440;
+    for (const z of zuteilungen) {
+      if (z.ressourceId !== pid || z.engagementId === e.engagementId) continue;
+      if (z.segment.von < e.segment.bis && e.segment.von < z.segment.bis) return null;   // au même moment ailleurs : il n'est pas absent, son véhicule et son lit restent à lui
+      if (z.segment.bis <= e.segment.von) von = Math.max(von, z.segment.bis); else bis = Math.min(bis, z.segment.von);
+    }
+    return { id: pid, von, bis };
+  };
+
   function pruefen(posten, name) {
     const e = eVon.get(engId(posten)), ma = maByName(stand.sd || {}, name), id = personId(name);
     if (!e || !id || !resVon.has(id)) return { stand: URTEIL.OFFEN, gruende: [{ code: "NICHT_GELESEN", text: "Fahrt, Bett und Fahrzeug nicht geprüft" }], km: null, minuten: null, fahrzeug: null, unterkunft: null };
@@ -106,7 +118,7 @@ function sitzung({ stand, matrix, jetzt, week }) {
     const w = { ...welt, engagements: um.map((x) => (x === e ? eng : x)),
       personal: { ...welt.personal, ressourcen: [...nur].map((x) => resVon.get(x)).filter(Boolean), zuteilungen: zuteilungen.filter((z) => nur.has(z.ressourceId) || umIds.has(z.engagementId)) },
       fahrzeug: welt.fahrzeug ? { ...welt.fahrzeug, belegt: belegt.filter((z) => z && z.segment && z.segment.von < e.segment.bis && e.segment.von < z.segment.bis) } : welt.fahrzeug };
-    const ohne = fehlt.has(e.engagementId) ? { ohnePersonen: fehlt.get(e.engagementId).map((pid) => ({ id: pid, von: e.segment.von - 1440, bis: e.segment.bis + 1440 })) } : {};
+    const weggegangen = (fehlt.get(e.engagementId) || []).map((pid) => abwesend(pid, e)).filter(Boolean), ohne = weggegangen.length ? { ohnePersonen: weggegangen } : {};
     const weg = wegAus(matrix, ma, posten.adresse);
     const r = besteKombination(w, ohne, { umfang: [e.engagementId], anzahl: 1, nebenwirkungen: false, fuehrerscheine,
       jetzt: jetzt != null && e.segment.bis > jetzt ? jetzt : null,   // une Schicht passée se complète encore : pas d'horloge
