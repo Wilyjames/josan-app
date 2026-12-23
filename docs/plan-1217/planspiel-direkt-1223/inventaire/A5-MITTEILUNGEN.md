@@ -11,7 +11,7 @@
 | Clic sur « Neue Mitteilung » : même défaut | lecture du code | 9563903711d | banc seulement | FAIT |
 | Carte « Neu in Team » : comptait six fils, la pastille tous | lecture du code | 9563903711d | banc de l'autre carte seulement | FAIT |
 | Bureau : cloches Tagesbericht, Tagesberichte Team, Zwilling, Kraftstoff, Sammelmeldung ouvraient Finanzen ou Monat | app montée 1440 : 10 clics sur 10 au mauvais endroit (2 vers un écran hors du menu) | 2c55740f8b4, `sicheresZiel` lit le menu réel | mêmes clics : 8 au bon écran ; banc `a5-ziel-menue-1223` | FAIT |
-| Cloche `diagnose` (Geschäftsführung) et `dokumente` (Lohn) : écran hors du menu du destinataire | mêmes clics : Finanzen, Monat | | | MANQUE |
+| Cloche `diagnose` (Geschäftsführung) et `dokumente` (Lohn, Einsatzleitung) : écran hors du menu du destinataire | app montée 1440 : Finanzen, Monat (Einsatzleitung : lecture du menu) | 085bbca8fd0, `ZIEL_ERSATZ` | app montée 1440 : Verlauf, Plan, Plan ; banc `a5-ziel-menue-1223` | FAIT |
 | Bureau : « Neue Nachricht » de Baustelle s'arrête sur la liste | app montée 1440 | c492bb7bf89, `KommTeam` | app montée 1440 et 390 : conversation ouverte ; banc `team-glocke-oeffnet-baustelle` rouge puis vert | FAIT |
 | « Neuer Aushang » ouvre la liste, pas le Brett | lecture du code | 4a624e17d72 | app montée : bureau 1440, Mitarbeiter 390 | FAIT |
 | Fil ouvert par la cloche sans le message annoncé, temps réel coupé | app montée 390, Mitteilung | 71a14393ef4, `glockeNeuLesen` | même parcours : message présent, Mitteilung et Baustelle | FAIT |
