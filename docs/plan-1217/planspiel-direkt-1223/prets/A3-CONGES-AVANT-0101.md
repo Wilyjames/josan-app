@@ -1,6 +1,34 @@
 # Congés, à mettre en ligne avant le 01.01. (A3, 23.12.2026)
 
-PRÊT · `c4/a3-conges-avant-0101-1223` @ 14b91a55001 · un commit sur `c4/app-entiere-suite-1223` @ 6081f00e6ca
+**PRÊT · `c4/a3-conges-h97-1223` @ 87b6097d496** · huit commits sur `reprise/c2-h97-tete-1223` @ 9c343f137b7. Remplace 14b91a55001 pour la mise en ligne.
+
+Pourquoi des commits posés un par un, et pas une fusion : 14b91a55001 repose sur la grande tête du compte 4 (117 commits qui ne sont pas dans h97). Ici, h97 reçoit seulement les congés et le Verlauf. Le calcul (`urlaubJahresregeln.js`, `urlaubAnteilig.js`, `logic.js`) est identique, octet pour octet, à celui qu'A6 a dit BON.
+
+## L'ordre exact, une ligne par migration et par clé
+| N° | Quoi | Valeur | Quand |
+|---|---|---|---|
+| 1 | migration `20261223520000` | | déjà en production (registre) |
+| 2 | migration `20261223520100` | | déjà en production |
+| 3 | migration `20261223520200` | | déjà en production |
+| 4 | migration `20261223520300` (retour : `supabase/rollback/20261223520300_…_inverse.sql`) | | à poser par COORD2 ; `20261223624000`, qui devait passer avant, est en production |
+| 5 | l'app, ce sha | | avant le 01.01. ; ne dépend pas de la ligne 4 |
+| 6 | clé `urlaub:dezember_korrektur_1223` | `an` | après 5, avant le premier « Jahreswechsel buchen » |
+| 7 | clé `urlaub:volles_jahr_1223` | `an` | avec 6 |
+| 8 | clé `verwaltung:ad4_urlaub_anteilig` | **`ein`** (la production porte « an », que le code ne lit pas) | après 5, avec 6 et 7 |
+| 9 | clé `urlaub:uebertrag_minus_1223` | `an` | après 5, quand le Chef veut |
+| 10 | clé `verlauf:personendaten_ohne_wert_1223` | `an` | après 4 ET 5 |
+
+**Ne jamais mettre `ein` (ligne 8) avant l'app (ligne 5)** : l'ancienne app calcule encore le prorata sous le minimum légal.
+
+## Tests sur ce sha
+- `src/modules/verwaltung` entier, Abwesenheit, Verlauf, Stammdaten et tous les tests qui lisent ce code, à Berlin : 3 847 verts. Rouges restants : 3 tests (`e1-msgs-gleicher-text` deux, `k1676-aktionen…` un), les mêmes sur 9c343f137b7 sans moi.
+- Un ancien test du Verlauf (`rev-verlauf-n26…`) ne savait pas poser 520300 : corrigé dans le test, pas dans la migration ; 8 verts.
+- Tous les tests `a3-*` : 188 verts en UTC. À New York 187, un rouge de la paie (`a3-ln-versionen-uez-wochentag`), le même sans moi.
+- 520300 jouée au bout de la chaîne de h97, avec son test : 5 verts.
+- Banc : l'écran Urlaub s'ouvre sans erreur, clés éteintes puis lignes 6, 7 et 8 allumées. Les comptes du banc sont vides : ce sont les tests qui prouvent les nombres.
+- **Pas joué :** la grande série sur ce sha.
+
+A6 : BON sur le calcul, 0 cas sous le minimum légal. COORD2 (lecture de 14:31) : 0 compte change aujourd'hui.
 
 ## Ce que corrige ce commit
 | Cas (relecture d'A6) | Avant | Maintenant |
@@ -13,14 +41,4 @@ PRÊT · `c4/a3-conges-avant-0101-1223` @ 14b91a55001 · un commit sur `c4/app-e
 
 **Limite gardée et écrite dans la fiche :** un congé de décembre 2026 annulé quand le compte est déjà en 2028 ne revient pas seul dans le report. L'app ne devine pas ce qui a périmé entre-temps.
 
-## Ordre
-1. Migrations, par COORD2 seul, chacune avec son retour : `20261223520000`, `20261223520100`, `20261223520200`, `20261223520300` (de préférence après `20261223624000`). Les congés n'en ont pas besoin : ces clés marchent sans elles.
-2. L'app.
-3. **Avant le premier « Jahreswechsel buchen » :** `urlaub:dezember_korrektur_1223` = « an », `urlaub:volles_jahr_1223` = « an ».
-4. Quand le Chef veut : `urlaub:uebertrag_minus_1223` = « an ».
-5. Après la nouvelle relecture d'A6 et les nombres de `A3-PRORATA-ZAHLEN.sql` (`unter_minimum` = 0) : `verwaltung:ad4_urlaub_anteilig` = « ein ».
-6. Après la migration 520300 : `verlauf:personendaten_ohne_wert_1223` = « an ».
-
-## Tests
-Les cas étaient rouges avant, verts après. Verwaltung, Abwesenheit et tests qui les lisent : 3 648 verts, 2 rouges, les mêmes sur la tête (`ereignisse.js`, 2090 lignes au lieu de 2082). Mes tests aussi en UTC et à New York : 63 sur 63. La lecture SQL donne le même compte que le code sur 4 000 personnes inventées. **Pas joué :** la grande série sur ce commit, la vraie base.
-**Retour :** clés éteintes, commit d'avant.
+**Retour :** clés éteintes, puis app d'avant.
