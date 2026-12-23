@@ -131,3 +131,4 @@ Les lots de la ville : six pièces nouvelles dans quatre maisons. Un patch de l'
 - **K11 · retour du réseau avec 40 appareils** : `c4/fix-rueckkehr-gruppe-1223` @ a84371e745f, base h97, clé `perf:wochen_nachlesen_1223` (AUS) ; mesures dans `planspiel-direkt-1223/prets/K11.md`. PRÊT POUR LE STAGING.
 - **K11 · Projekte, suite** : `c4/info-projekte-1223` @ be91423761e remplace a474adbd96f (phrase fausse corrigée, Nachweis sans heures, garde ln-abruf) ; détail dans `planspiel-direkt-1223/prets/K11.md`. PRÊT POUR LE STAGING.
 - **K11 · Quarante appareils** : `c4/k11-vierzig-1223` @ 444b52b3efc (contient `c4/k11-kleine-1223` @ 0d1a0cd1e63 et `c4/fix-rueckkehr-gruppe-1223` réuni dans app-gesamt). Retour du réseau, 40 ensemble : 3691 → 2813 appels. Détail dans `planspiel-direkt-1223/prets/K11.md`. PRÊT POUR LE STAGING.
+- **K11 · Quarante appareils** : prendre `c4/k11-vierzig-1223` @ 97237a64641 à la place de 444b52b3efc.
