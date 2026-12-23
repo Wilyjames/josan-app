@@ -28,8 +28,8 @@ export default function ReaktionenUnter({ rk, id, tt, gesperrt = false }) {
         <div className="rk-zeile">
           {liste.map((r) => (
             <button key={r.emoji} type="button" className={"rk-chip" + (r.meine ? " an" : "")} disabled={zu} aria-pressed={r.meine}
-              title={r.namen.join(", ")} onClick={() => rk.waehlen(id, r.emoji)} data-anker="chat.reaktion.chip">
-              <span aria-hidden="true">{r.emoji}</span> {r.anzahl}
+              title={r.wartet ? tt(r.wartet === "fehler" ? "Nicht angenommen" : "wartet auf Netz") : r.namen.join(", ")} data-wartet={r.wartet} onClick={() => rk.waehlen(id, r.emoji)} data-anker="chat.reaktion.chip">
+              <span aria-hidden="true">{r.emoji}</span> {r.anzahl}{r.wartet && <> <span aria-label={tt(r.wartet === "fehler" ? "Nicht angenommen" : "wartet auf Netz")}>{r.wartet === "fehler" ? "⚠" : "⏳"}</span></>}
             </button>
           ))}
           {!zu && <button type="button" className="rk-plus no-print" aria-label={tt("Reagieren")} title={tt("Reagieren")}
