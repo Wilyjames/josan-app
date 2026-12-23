@@ -10,9 +10,9 @@ export default function Unklar({ unklar, laeuft, meldung = null, onKlaeren, onZi
   const [alle, setAlle] = useState(false), zeig = alle ? unklar.zeilen : unklar.zeilen.slice(0, VORN);
   return <>
     <ul className="zn-liste" data-anker="zn.unklar">{mitAntwort("unklar", zeig, (u, i) => (
-      <li key={u.id} className="zn-karte zn-unklar" data-ton="gelb" data-unklar={u.id}>
+      <li key={u.id} className="zn-zeile zn-unklar" data-ton="gelb" data-unklar={u.id}>
         <details>
-          <summary><strong>{tt("Ist das schon passiert?")}</strong> <span className="zn-ort">{tt(u.was)}</span></summary>
+          <summary><span><strong>{tt("Ist das schon passiert?")}</strong> · {tt(u.was)}</span></summary>
           {u.worauf ? <p className="zn-ort">{u.worauf}</p> : null}
           <p className="zn-satz">{tt("Der Zwilling hat damit angefangen")}{u.wann ? ` (${u.wann})` : ""}{tt(", dann brach die Verbindung zum Gerät ab. Niemand weiß, ob es fertig wurde.")}</p>
           <p className="zn-satz"><b>{tt("Prüfen:")}</b> {u.ort ? <>{tt("Sieh nach unter")} {tt(u.ort.name)}. <button type="button" className="zn-link zn-inline" data-geste="zn-pruefen" onClick={() => onZiel({ pfad: u.ort.pfad }, u, wo("unklar", u.id, i))}>{tt("Öffnen")}</button></> : tt("Sieh an der Stelle nach, die der Auftrag nennt.")}</p>
