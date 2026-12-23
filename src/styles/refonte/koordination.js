@@ -241,4 +241,6 @@ export const REFONTE_KOORDINATION_CSS = `
 .gf-kachel-metriken+.kf-item-z{margin-top:var(--sp-3)}}
 /* 23.12 · CSS-BUERO lot 5. Überwachung : les flèches de la période décollées de « KW … ». */
 [data-anker="kostenblick-abteilung.zeitraum"]{margin:0 var(--sp-2)}
+/* 23.12 · CSS-BUERO lot 6, tablette : « Marge » passée à la ligne garde le retrait de la carte. */
+@media(min-width:641px) and (max-width:900px){.shell .sec-h>.gf-periode+.kf-chip{margin-left:18px}}
 `;
