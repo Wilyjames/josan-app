@@ -20,14 +20,14 @@ export function innenModell1222An(an = schalterAn) { try { return an(INNEN_MODEL
 
 /** Ce que lit chaque lieu ; un profil lit la réunion de ses domaines. */
 const DOM = {
-  antraege: ["antraege", "abwesenheiten", "belege"], finanzen: ["rechnreg", "ergebnisse", "wirtschaft", "kostenOffen", "belege"], kommunikation: ["post", "postfach", "vonMitarbeitern", "antraege", "abwesenheiten", "unbestaetigt", "belege", "meldungen"], verwaltung: ["verwaltung", "personen", "belege"],
+  antraege: ["antraege", "abwesenheiten", "belege"], finanzen: ["rechnreg", "ergebnisse", "wirtschaft", "kostenOffen", "belege"], kommunikation: ["post", "postfach", "vonMitarbeitern", "antraege", "abwesenheiten", "unbestaetigt", "rueckzug", "belege", "meldungen"], verwaltung: ["verwaltung", "personen", "belege"],
   qm: ["abweichungen", "einweisungen", "schulungen", "unfaelle", "auditmappen", "belege"], signale: ["meldungen"],
   statistiker: ["kostenOffen", "ergebnisse", "befunde"], projektmanager: ["projekte", "nachtraege"], administrator: ["konten", "meldungen"],
 };
 export const W3_QUELLEN = Object.freeze({ ...DOM, master: DOM.administrator, chefin: [...DOM.antraege, ...DOM.finanzen, ...DOM.qm, ...DOM.signale, "nachtraege"].filter((n) => n !== "belege") });   // le Chefbüro décide ; les pièces sont dans leurs bâtiments
 /** L'écran qui ouvre chaque source (un seul suffit) ; null = la lecture juge elle-même. */
 //  Rechnungen : seulement les écrans qui montrent vraiment des factures ; Bilanz, Monat et Quartal n'en montrent aucune.
-export const W3_ANSICHTEN = Object.freeze({ antraege: ["antr"], abwesenheiten: ["abwesenheiten"], rechnreg: ["finanzen", "rentab"], ergebnisse: ["rentab", "defizit"], wirtschaft: ["projekte"], belege: ["datencenter"], kostenOffen: ["statzuord"], befunde: ["rentab"], post: null, postfach: ["showroom"], vonMitarbeitern: ["showroom"], unbestaetigt: ["unbest"],
+export const W3_ANSICHTEN = Object.freeze({ antraege: ["antr"], abwesenheiten: ["abwesenheiten"], rechnreg: ["finanzen", "rentab"], ergebnisse: ["rentab", "defizit"], wirtschaft: ["projekte"], belege: ["datencenter"], kostenOffen: ["statzuord"], befunde: ["rentab"], post: null, postfach: ["showroom"], vonMitarbeitern: ["showroom"], unbestaetigt: ["unbest"], rueckzug: null,
   verwaltung: ["dokumente"], personen: ["stamm", "dokumente"], abweichungen: ["abweichungen", "qmcockpit"], einweisungen: ["plan"], schulungen: ["schulungen"], unfaelle: null, auditmappen: ["auditmappe"], konten: ["stamm"], projekte: ["projekte"], nachtraege: ["projekte"], meldungen: null });
 /** Les droits d'écrire que les gestes demandent. */
 export const W3_BEREICHE = Object.freeze(["antraege", "abwesenheit", "nichtkonformitaet", "nichtkonformitaet_massnahme", "nichtkonformitaet_abschluss", "audit_mappe", "kosten", "ln", "nachtrag", "nachtrag_entscheiden", "projekte", "verwaltung", "plan", "nachrichten", "dateien"]);
@@ -75,6 +75,8 @@ export const W3_LESER = Object.freeze({
     return da.length ? da[0].state.data : null;
   },
   async konten() { const { supabase } = await import("../../../supabase.js"), { data, error } = await supabase.functions.invoke("admin-accounts", { body: { action: "list" } }); return error || !data || !Array.isArray(data.profiles) ? null : data.profiles; },
+  // les relances retirées après une réponse : totaux par jour, sept jours ; le serveur juge le droit (la direction). Aucune identité
+  async rueckzug(jetzt) { const { rueckzugLesen, rueckzugZeitraum } = await import("./KanalOrt1221.jsx"), r = await rueckzugLesen(rueckzugZeitraum(jetzt)); return r && r.gelesen === true ? r.zeilen : null; },
   belege: async (nur) => { const { belegeLesen } = await import("./innenW3Belege1222.js"); return belegeLesen(nur); },
   meldungen: async (profil) => { const { innenMeldungenLesen, sitzungsWer } = await import("./innenMeldungen1220.js"); return innenMeldungenLesen(sitzungsWer(profil)); },
 });
@@ -144,6 +146,7 @@ const LADEN = {
     const alt = K.weekEinsaetzeOhnePaie(w).filter((e) => (status.get(e.id) || {}).st === K.NICHT_GELESEN_STATUS);
     return A.unbestaetigtAuszug(R.unbestaetigteZeilen(w, status, { waState: wa, erinnerungen: erinner || {}, jetzt: new Date(c.jetzt) }), alt, K.weekEinsaetzeOhnePaie(w));
   },
+  rueckzug: async (c) => c.L.rueckzug(+new Date(c.jetzt)),
   verwaltung: async (c) => { const v = await c.verwaltung(); return v ? { typen: v.typen, dokumente: v.dokumente } : null; },
   schulungen: async (c) => { const v = await c.verwaltung(); return v && Array.isArray(v.schulungen) ? v.schulungen : null; },
   personen: async (c) => A.personenAuszug(await c.stammdaten()),

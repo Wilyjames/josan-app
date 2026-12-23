@@ -83,7 +83,7 @@ function antragObjekt(k, a) {
     bedingungen: bed,
     fuenf: {
       geplant: tausch ? [tag && `Schicht am ${deDatum(tag)}`, baustelle, wer && kollege && `${wer} gibt ab, ${kollege} übernimmt`] : [typWort(a.typ), wer],
-      getan: [deDatum(a.createdAt) && `Gestellt am ${deDatum(a.createdAt)}`, st !== "beantragt" && st !== "eingereicht" && STATUS_WORT[st]],
+      getan: [deDatum(a.createdAt) && `Gestellt am ${deDatum(a.createdAt)}`, st !== "beantragt" && st !== "eingereicht" && deDatum(a.umgesetztAm) ? `Im Plan eingetragen am ${deDatum(a.umgesetztAm)}` : STATUS_WORT[st]],
       beweise: [...(tausch ? bed.filter((b) => b.zustand === "ok").map((b) => b.name) : []), a.anhang === true && "Dokument angehängt"],
       fehlt: fertig ? "Nichts" : st === "genehmigt" ? "Eintrag im Plan" : offeneBed.length ? offeneBed : st === "rueckfrage" ? "Antwort auf die Rückfrage" : "Entscheidung der Einsatzleitung",
     },

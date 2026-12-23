@@ -50,10 +50,13 @@ export function fehlerArt(e) {
   return 'fehler'
 }
 
+/** Les clés du magasin que nomme un Teil : « app_state#state:conf2 », ou `schluessel` ; une famille « plan:week:* » se juge par son nom « plan:week ». */
+export const schluesselVon = (t) => [...L(t && t.tabellen).filter((x) => x.startsWith('app_state#')).map((x) => x.slice(10)), ...L(t && t.schluessel)].map((k) => k.replace(/[:_]?\*$/, '')).filter(Boolean)
+
 /** Toutes les tables et clés dont dépendent ces Teile. */
 export function bedarf(teile) {
   const tabellen = new Set(), schluessel = new Set(SCHLUESSEL)
-  for (const t of L(teile)) { for (const x of L(t.tabellen)) if (/^[a-z][a-z0-9_]*$/.test(x)) tabellen.add(x); for (const x of L(t.schluessel)) schluessel.add(x) }
+  for (const t of L(teile)) { for (const x of L(t.tabellen)) if (/^[a-z][a-z0-9_]*$/.test(x)) tabellen.add(x); for (const x of schluesselVon(t)) schluessel.add(x) }
   for (const x of tabellen) if (x === 'app_state' || x === 'kv_zeilen' || x === 'uhr' || /_kv_/.test(x)) tabellen.delete(x)   // le dépôt derrière une clé : jugé clé par clé, par la porte que l'app emprunte ; « uhr » n'est pas une table, c'est l'heure
   return { tabellen: [...tabellen].sort(), schluessel: [...schluessel].sort() }
 }
@@ -108,7 +111,8 @@ export function berichtMitRechten(bericht, teile, R) {
   for (const t of L(teile)) for (const w of L(t.liefert)) von.set(w, t.name)
   return L(bericht).map((e) => {
     const t = nach.get(e.name), aus = { ...e }
-    if (e.zustand === 'fehler') {
+    if (e.zustand === 'gesperrt') { aus.zustand = 'verborgen'; aus.text = NICHT_SICHTBAR }   // le socle l'a déjà reconnu (42501)
+    else if (e.zustand === 'fehler') {
       const art = fehlerArt({ message: e.grund })
       if (art === 'verborgen') { aus.zustand = 'verborgen'; aus.text = NICHT_SICHTBAR }
       else if (art === 'aus') { aus.zustand = 'aus'; aus.text = AUSGESCHALTET }
@@ -117,7 +121,7 @@ export function berichtMitRechten(bericht, teile, R) {
       const schuld = [...new Set(L(t && t.braucht).map((b) => von.get(b)).filter((n) => ['fehler', 'ausgelassen', 'verborgen', 'aus'].includes(zustand.get(n))).map((n) => zustand.get(n)))]
       if (schuld.length === 1 && schuld[0] === 'verborgen') { aus.zustand = 'verborgen'; aus.text = NICHT_SICHTBAR } else if (schuld.length === 1 && schuld[0] === 'aus') { aus.zustand = 'aus'; aus.text = AUSGESCHALTET } else aus.text = NICHT_GELESEN
     } else if (t) {
-      const namen = [...L(t.tabellen), ...L(t.schluessel)], zu = verborgenUnter(R, namen), teil = verborgenUnter(R, namen, 'teil').filter((w) => !zu.includes(w))
+      const namen = [...L(t.tabellen).filter((x) => !x.startsWith('app_state#')), ...schluesselVon(t)], zu = verborgenUnter(R, namen), teil = verborgenUnter(R, namen, 'teil').filter((w) => !zu.includes(w))
       if (zu.length) { aus.nichtSichtbar = zu; aus.text = `${zu.join(', ')}: ${NICHT_SICHTBAR}` }
       if (teil.length) aus.nurTeil = teil
     }
