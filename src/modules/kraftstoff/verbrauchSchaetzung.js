@@ -32,7 +32,7 @@
 // ============================================================
 import { weekEinsaetze } from "../../lib/woche.js";
 import { dayDate, berlinTag } from "../../lib/dates.js";
-import { clean, gleicherName, euro } from "../../lib/format.js";
+import { clean, gleicherName, euro } from "../../lib/format.js"; import { VERBRAUCH_SCHWELLE_STANDARD } from "./schwelle.js";
 import { planungsDistanz, MATRIX_ART, DISTANZ_GRUND } from "../einsatzsteuerung/logic.js";
 import { maUnterkunftAm } from "../unterkunft/logic.js";
 import { ficheDesEinsatzes } from "../maHeute/nurIch1219.js";   // I156 (ma:sicht_nur_ich_1219, AUS : la règle d'avant, id ou nom)
@@ -53,7 +53,7 @@ export const SCHAETZ_WORT = Object.freeze({
 });
 
 /** Le seuil d alerte par defaut (reponse ④, « défaut 20 % »). */
-export const VERBRAUCH_SCHWELLE_STANDARD = 20;
+export { VERBRAUCH_SCHWELLE_STANDARD };
 
 // ------------------------------------------------------------
 //  ③ LES MOTIFS HORS PLANNING : une liste fermee. « Sonstiges » exige un

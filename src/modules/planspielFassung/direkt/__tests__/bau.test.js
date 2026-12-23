@@ -57,14 +57,15 @@ describe("planspielFassung · direkt · innenLauf", () => {
   });
   const glocke = (o = {}) => { const wer = []; return { wer, modul: async () => ({ innenMeldungenAn: () => o.an !== false, sitzungsWer: (p) => (p ? { art: "dispo", drole: p, kontoId: "k1" } : null), meldungenPortenLaden: async () => ({ schluessel: () => "k", imCache: () => ["alt"], lesen: async () => ["neu"] }),
     innenMeldungenLesen: async (w, { porten }) => { wer.push(w); if (o.kaputt) return null; const P = await porten(); return P.imCache("k") || P.lesen("k", w); } }) }; };
+  const mitEinmal = (profil) => { const m = new Map(); return { profil, einmal: (n, f) => { if (!m.has(n)) m.set(n, Promise.resolve().then(f)); return m.get(n); } }; };   // wie kontext.js
   it("mitMeldungen: fragt nur für das eigene Profil und Konto, liest neu statt aus dem Speicher der Glocke", async () => {
-    const g = glocke(), q = { weeks: [] }, r = await mitMeldungen({ profil: "fuhrpark" }, q, g);
+    const g = glocke(), q = { weeks: [] }, r = await mitMeldungen(mitEinmal("fuhrpark"), q, g);
     expect(r).toEqual({ weeks: [], meldungen: ["neu"] }); expect(q).toEqual({ weeks: [] }); expect(g.wer).toEqual([{ art: "dispo", drole: "fuhrpark", kontoId: "k1" }]);
   });
   it("mitMeldungen: nicht gelesen, aus, ohne Profil oder schon da: die Quellen bleiben dieselben, nie eine leere Liste", async () => {
     const q = { weeks: [] }, da = { meldungen: [] };
-    for (const [k, g] of [["chefin", glocke({ kaputt: true })], ["chefin", glocke({ an: false })], [null, glocke()]]) expect(await mitMeldungen({ profil: k }, q, g)).toBe(q);
-    expect(await mitMeldungen({ profil: "chefin" }, q, { modul: async () => { throw new Error("chunk"); } })).toBe(q); expect(await mitMeldungen({ profil: "chefin" }, da, glocke())).toBe(da); expect(await mitMeldungen({ profil: "chefin" }, null, glocke())).toBe(null);
+    for (const [k, g] of [["chefin", glocke({ kaputt: true })], ["chefin", glocke({ an: false })], [null, glocke()]]) expect(await mitMeldungen(mitEinmal(k), q, g)).toBe(q);
+    expect(await mitMeldungen(mitEinmal("chefin"), q, { modul: async () => { throw new Error("chunk"); } })).toBe(q); expect(await mitMeldungen({ profil: "chefin" }, da, glocke())).toBe(da); expect(await mitMeldungen({ profil: "chefin" }, null, glocke())).toBe(null);
   });
   it("wer die Meldungen liest, wird von ihnen geweckt", async () => {
     for (const n of ["glocke", "bs_alt", "einzel"]) expect((await import(`../teile/${n}.js`)).teil.tabellen, n).toContain("notifications");

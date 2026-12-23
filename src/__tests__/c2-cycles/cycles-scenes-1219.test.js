@@ -45,7 +45,11 @@ const ZYKLEN_BEKANNT = {
   // les trois anciens cycles einsatzsteuerung, abwesenheit/antraege/verwaltung et kraftstoff ne forment plus qu'UN SCC de 12.
   // Rien de nouveau dans le code : ces arêtes existaient, la garde les cachait. Aucun appel au chargement (« laden » vide) ;
   // ① (l'assembleur) reste vert pour les 5 scènes, donc pas d'init appelé avant sa définition (cas init_logic$17 couvert par ③).
-  "src/lib/planungsAssistent.js|src/modules/abschluss/logic.js|src/modules/abwesenheit/logic.js|src/modules/antraege/logic.js|src/modules/einsatzsteuerung/logic.js|src/modules/kraftstoff/logic.js|src/modules/kraftstoff/plausibilitaet.js|src/modules/kraftstoff/verbrauchSchaetzung.js|src/modules/ln/management.js|src/modules/lohn/logic.js|src/modules/lohn/nachweis.js|src/modules/verwaltung/logic.js": "compte 1 (einsatzsteuerung / abwesenheit / antraege / verwaltung / kraftstoff / abschluss / ln) + paie (lohn/logic, lohn/nachweis) — contient le cas init_logic$17",
+  // 23.12 (C2-PLAN-BILD) : l'anneau de 12 est rompu. fahrgemeinschaft/sitze.js et kraftstoff/schwelle.js portent les deux seules valeurs qui le fermaient ;
+  // restent trois petits anneaux (7 portes au lieu de 12), abschluss, ln, lohn et verbrauchSchaetzung n'en font plus partie. L'ancien anneau, s'il revient, est rouge.
+  "src/lib/planungsAssistent.js|src/modules/einsatzsteuerung/logic.js": "compte 1 (einsatzsteuerung)",
+  "src/modules/abwesenheit/logic.js|src/modules/antraege/logic.js|src/modules/verwaltung/logic.js": "compte 1 (abwesenheit/antraege/verwaltung)",
+  "src/modules/kraftstoff/logic.js|src/modules/kraftstoff/plausibilitaet.js": "compte 1 (kraftstoff)",
   "src/lib/weekEinsaetzeCache.js|src/lib/woche.js": "compte 1 (lib : woche ↔ cache des Einsätze, visible depuis que la paie est lue)",
   "src/modules/abwesenheit/components/GespraechTermin2Dialog.jsx|src/modules/abwesenheit/components/GespraechTerminDialog.jsx|src/modules/abwesenheit/gespraechTermin.js|src/modules/abwesenheit/gespraechTerminFrage.js": "compte 1 (abwesenheit)",
   "src/modules/dispoteam/logic.js|src/modules/dispoteam/modern.js": "compte 1 (dispoteam)",
@@ -107,7 +111,9 @@ describe("C2-GARDE-CYCLES · ② graphe statique : cycles, portes, appels au cha
 // Nombre de portes relevé le 19.12 sur pose n c66236039a (+ cette garde) : identique sur reprise/c2-sens-essai-n-1219 @16a26fc6fb.
 const PORTES = {
   "src/data/backendFlag.js|src/lib/frische.js|src/lib/storage.js": 3,
-  "src/lib/planungsAssistent.js|src/modules/abschluss/logic.js|src/modules/abwesenheit/logic.js|src/modules/antraege/logic.js|src/modules/einsatzsteuerung/logic.js|src/modules/kraftstoff/logic.js|src/modules/kraftstoff/plausibilitaet.js|src/modules/kraftstoff/verbrauchSchaetzung.js|src/modules/ln/management.js|src/modules/lohn/logic.js|src/modules/lohn/nachweis.js|src/modules/verwaltung/logic.js": 12,   // q11 : un seul SCC (voir ZYKLEN_BEKANNT)
+  "src/lib/planungsAssistent.js|src/modules/einsatzsteuerung/logic.js": 2,
+  "src/modules/abwesenheit/logic.js|src/modules/antraege/logic.js|src/modules/verwaltung/logic.js": 3,
+  "src/modules/kraftstoff/logic.js|src/modules/kraftstoff/plausibilitaet.js": 2,
   "src/lib/weekEinsaetzeCache.js|src/lib/woche.js": 2,
   // 3e porte (h80, 8da3dd2eca3 « Planspiel eingestellt paquet 4 », clé planspiel:ablaeufe_takt_1221 AUS) : leserRpc.js → laufTakt1221.js
   // ⇢ lauf.js / ausfuehren.js, par import() DYNAMIQUE dans LADEN(), appelé seulement clé AN — jamais au chargement ; « laden » reste [].

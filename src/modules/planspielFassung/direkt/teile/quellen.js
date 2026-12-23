@@ -8,6 +8,7 @@ import { LEITUNG } from '../rechte.js'
 import { trifft } from '../lauf.js'
 import { direktAn } from '../schalterDirekt.js'
 import { torLaden, kurzSpur } from './woche.js'
+import { glockeLesen } from '../hilfe/innenLauf.js'
 const kv = (...k) => k.map((x) => 'app_state#' + (/^(app|plan):/.test(x) ? x : 'state:' + x))
 const ABWESEND = kv('antraege'), VERTRETUNG = ['zwilling_profil_traeger', 'zwilling_vertretung', 'tagesbericht_fenster', 'tagesbericht_tage', ...ABWESEND]
 const FUNKTIONEN = ['tagesbericht_ablaeufe', 'tagesbericht_funktionen', 'tagesbericht_funktion_abteilungen', 'tagesbericht_zuordnungen', 'tagesbericht_absagen']
@@ -61,6 +62,7 @@ export const teil = {
   egal: ['Q.leitstand.stand', 'Q.leitstand.messung.seit', 'Q.leitstand.soll.gelesen_am', 'Q.meinZwilling.schlange.gelesen_am', 'Q.soll.gelesen_am', 'Q.verteilung.gelesenAm'],
   spur: (K) => K.quellenSpur || '',
   async rechne(K, { geaendert = null, alt = null } = {}) {
+    glockeLesen(K).catch(() => {})   // la cloche ne dépend de rien d'ici ; les maisons l'attendent ensuite
     const [{ quellenLesen }, I, w] = await Promise.all([import('../../../planspiel1215/host/quellen.js'), import('../../../planspiel1215/host/innen.js'), leserOhneSchreiben(K)])
     // après un changement : seulement les sources qui en dépendent, et celles qui n'étaient pas lues ; les autres gardent leur réponse
     const nur = alt ? zuLesen(Object.keys(w.leser), geaendert, alt.QSTAND.filter((x) => x.zustand !== 'kein_recht' && x.zustand !== 'aus').map((x) => (x.quelle === 'durchfuehrung' ? 'leitstand' : x.quelle))) : null, neu = nur ? Object.fromEntries(nur.map((n) => [n, w.leser[n]])) : w.leser

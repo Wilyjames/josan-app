@@ -23,7 +23,7 @@ import { ALLES } from './horchen.js'
  * @param o.gibWege   (wege) => void
  * @param o.leseFehler { liste, auf }                         (lib/leseFehler.js)
  * @param o.arbeitet   (bool) => void
- * @param o.inZweiZeiten () => bool                          rien à l'écran : ouvrir la ville d'abord, le reste ensuite (direkt/oeffnen.js)
+ * @param o.inZweiZeiten () => bool | 'wieder' (ou promesse)  rien à l'écran : la ville d'abord, le reste ensuite ; 'wieder' : la dernière lecture y est, les maisons d'abord (direkt/oeffnen.js)
  * @param o.fortschritt (fertig, von) => void                 pendant le premier passage
  */
 /** Tant de clés différentes tombées dans un passage : le serveur ne répond plus. */
@@ -51,7 +51,7 @@ export function antriebNeu({ teile, kontext, gib, gibAusfall = () => {}, gibDran
     if (!lebt) return
     gefallen = s.gefallen || []
     // premier temps d'une ouverture : la ville s'ouvre, le reste est nommé « wird gelesen ». Ce n'est ni un état à garder, ni une lecture pour l'autopilote (lesung: null, la page attend la vraie).
-    if (s.erst) { offen = nochOffen(T, s.erst); return ruf(gib, { erst: true, gelesen: s.gelesen, werte: gut, nichtGelesen: nennen(), weg: weg(), lesung: null }) }
+    if (s.erst) { offen = nochOffen(T, s.erst, s.wie); return ruf(gib, { erst: s.wie || true, gelesen: s.gelesen, werte: gut, nichtGelesen: nennen(), weg: weg(), lesung: null }) }
     if (!s.gescheitert) offen = []
     const ng = nennen(); if (s.gescheitert) ng.unshift({ was: 'Neue Daten' })
     const L = lesung ? lesung(s.K || null) : null

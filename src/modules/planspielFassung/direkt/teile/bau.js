@@ -2,7 +2,7 @@
 //   { <domaene> | "profil/<métier>": { art, ms, m: le bâtiment dessiné ou null, alt: les angaben de l'intérieur } | { fehler } }.
 // Après un changement, seuls les lieux touchés sont relus (hilfe/orte.js) ; les autres gardent leur réponse, avec l'heure de leur lecture.
 // Un lieu qui ne se lit pas garde sa raison (`fehler`), les autres restent ; si aucun ne se lit, le Teil entier est en échec.
-import { buendel, innenLeser, grundVon, GLEICHZEITIG } from "../hilfe/innenLauf.js";
+import { buendel, innenLeser, grundVon, vorlesen, GLEICHZEITIG } from "../hilfe/innenLauf.js";
 import { zuLesen } from "../hilfe/orte.js";
 import { gleicherWert } from "../vergleich.js";
 import { REST, WIRD } from "../oeffnen.js";
@@ -50,6 +50,7 @@ export const teil = {
   egal: EGAL,
   // la cloche n'est pas ici : un message ne refait que ses compteurs (Teil « glocke »)
   async rechne(K, { geaendert = null, alt = null } = {}) {
+    if (!alt) vorlesen(K).catch(() => {});   // tout est à lire : ensemble
     const lesen = await innenLeser(K);
     const jetzt = { IQ: K.IQ, Q: K.Q, AS: K.werte.get("AS"), tor: K.spuren.get("quellen"), heute: K.heute, profil: K.profil }, vor = alt && WORAUS.get(alt.BAU);
     // l'heure fait vieillir les maisons (« seit 2 Std. », une nuit finie) : tout est relu, mais au plus toutes les 10 minutes, elle sonne chaque minute
@@ -57,7 +58,7 @@ export const teil = {
     const nur = vor && !(uhr && alt10) && vor.heute === jetzt.heute && vor.profil === jetzt.profil && (vor.IQ === jetzt.IQ || gleicherWert(vor.IQ, jetzt.IQ))
       ? zuLesen(NAMEN, { geaendert: grund, schlecht: NAMEN.filter((n) => schlecht(alt.BAU[n])), tor: vor.tor !== jetzt.tor || vor.AS !== jetzt.AS, leitstand: vor.Q !== jetzt.Q }) : null;
     jetzt.voll = nur ? vor.voll : K.jetzt;
-    const neu = await orteLesen(lesen, K.erst ? FRUEH : nur || NAMEN), BAU = Object.fromEntries(NAMEN.map((n) => [n, neu[n] || (K.erst ? { fehler: WIRD, offen: true } : alt.BAU[n])]));
+    const neu = await orteLesen(lesen, K.erst === true ? FRUEH : nur || NAMEN), BAU = Object.fromEntries(NAMEN.map((n) => [n, neu[n] || (K.erst === true ? { fehler: WIRD, offen: true } : alt.BAU[n])]));
     for (const o of Object.values(neu)) LESER.set(o, lesen);
     if (NAMEN.every((n) => schlecht(BAU[n]) || !BAU[n].art)) throw new Error("kein Ort gelesen: " + (BAU[NAMEN[0]].fehler || "nicht gelesen"));
     // le moteur garde l'ancien objet s'il est égal au nouveau : il vient alors de la même lecture. S'il diffère, il garde sa provenance (passage abandonné → relu)

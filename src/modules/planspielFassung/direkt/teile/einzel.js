@@ -2,7 +2,7 @@
 // les deux domaines en parallèle ; ensuite du calcul, par tranches de 12 ms. D'abord ce que la carte montre : les Baustellen et les
 // personnes de la semaine en cours. STAMM = les deux listes (stamm.json du script).
 import { innenViele, atemNeu } from '../innenViele.js'
-import { merkVon, quellenVon } from '../hilfe/innenLauf.js'
+import { merkVon, quellenVon, vorlesen } from '../hilfe/innenLauf.js'
 
 const KEYS = ['conf', 'conf2', 'durchfuehrung', 'ln', 'wa', 'wa_ohne', 'antraege', 'sonstige_antraege', 'msgs', 'fuhrpark', 'fuelreq', 'fahrgemeinschaft', 'unterkunft', 'unterkunft_zuordnungen', 'verwaltung', 'dokumente', 'datencenter', 'dateien_status', 'baustellenfotos', 'rechnungzuordnung']
 
@@ -24,6 +24,7 @@ export const teil = {
     const { Q, IQ } = K
     if (!Array.isArray(IQ.baustellen)) throw new Error('Baustellen: nicht gelesen')
     if (!Array.isArray(IQ.mitarbeiter)) throw new Error('Mitarbeiter: nicht gelesen')
+    await vorlesen(K).catch(() => {})   // demandé, pas attendu
     const o = { profil: K.profil, heute: K.heute, q: Q, quellen: await quellenVon(K), merk: await merkVon(K), uhr: K.uhr, jetzt: () => new Date(K.jetzt).toISOString() }
     const [bs, ma] = await Promise.all([innenViele('baustelle', o), innenViele('mitarbeiter', o)])
     const leer = (l) => Object.fromEntries(l.map((x) => [x.id, null])), aus = { bs: leer(IQ.baustellen), ma: leer(IQ.mitarbeiter) }, atmen = atemNeu()

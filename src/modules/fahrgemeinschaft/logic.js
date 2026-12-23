@@ -230,6 +230,7 @@ export function fahrzeugEinsatzFehler(fahrzeug, { sperre = null } = {}) {
 import { weekEinsaetze, niemandVorOrt } from "../../lib/woche.js";
 import { dayDate, berlinTag, berlinInstant, berlinTeile, berlinTageDiff } from "../../lib/dates.js";
 import { naehe, plzVon, ortVon } from "../../lib/geo.js";
+import { SITZE_STANDARD, sitzplaetze } from "./sitze.js";
 // AUDIT 06.08 (JOSAN-P1-012) — la forme des Zuordnungen appartient au Fuhrpark.
 // Les deux fonctions d'ici cherchaient `z.maId` et `!z.ende` ; le Fuhrpark écrit
 // `mitarbeiterId` et `bis`. Aucune voiture de service n'était donc JAMAIS
@@ -393,15 +394,8 @@ export function planVorschlaege({ weeks = [], datumIso, mitarbeiter = [],
 //  disparaître des gens sans le dire ne se vérifie pas.
 // ============================================================
 
-/** Places PASSAGERS d'un véhicule (conducteur non compris). `sitze` sur la
- *  fiche prime si on la renseigne un jour ; sinon un ordre de grandeur par
- *  type. Ce sont des VALEURS PAR DÉFAUT, pas une vérité constructeur. */
-export const SITZE_STANDARD = { auto: 4, bus: 8 };
-export function sitzplaetze(fahrzeug) {
-  const s = +(fahrzeug && fahrzeug.sitze);
-  if (s > 0) return Math.floor(s);
-  return SITZE_STANDARD[clean(fahrzeug && fahrzeug.typ)] || SITZE_STANDARD.auto;
-}
+// Places PASSAGERS d'un véhicule : sitze.js (le Worker des scènes du Planspiel les lit sans toute la Fahrgemeinschaft).
+export { SITZE_STANDARD, sitzplaetze };
 
 /** AUDIT 07-B-02 (30.10.2026) — LES PLACES D'UNE FAHRT QUAND PERSONNE NE LES
  *  DIT. `+plaetze || 0` donnait 0 à un champ vide : chaque « Einsteigen »

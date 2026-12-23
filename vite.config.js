@@ -1,6 +1,7 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { cssKommentarePlugin } from './scripts/lib/css-kommentare.mjs'   // R3.5.5 EXT-27 P18 : les commentaires CSS de styles.js restent au dépôt, pas au paquet
+import { workerOhneNetz } from './scripts/lib/worker-ohne-netz.mjs'
 import { maVorrat } from './scripts/lib/ma-vorrat.mjs'   // FAUL-HORS-LIGNE 06.11 : les écrans faul du MA, précachés par le SW (branché sur PLAN.plugin, hors des lignes de LENTEUR)
 import { fileURLToPath } from 'node:url'
 import fs from 'node:fs'
@@ -89,6 +90,7 @@ export default defineConfig({
   //  restent à la demande ; `chunkFehler.js` ne dépend d'aucun nom.
   //  Banc : src/__tests__/r35-chunk-gruppen.test.js
   // ----------------------------------------------------------------
+  worker: { plugins: () => [workerOhneNetz()], rolldownOptions: { output: { codeSplitting: false } } },   // un Worker de calcul n'a ni réseau ni session : scripts/lib/worker-ohne-netz.mjs
   build: {
     // HF-IOS 30.11.2026 — « l app doit corriger toutes les version de iphone et de safari ». Sans cible, Vite 8 compile
     // pour 'baseline-widely-available' = safari16.4 / ios16.4 : les champs et méthodes privés (#x, Safari 15) partaient

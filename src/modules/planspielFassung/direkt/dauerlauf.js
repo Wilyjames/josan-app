@@ -18,7 +18,7 @@
 import { betroffen, laufen } from './lauf.js'
 import { mitLeseFenster } from './leseFenster.js'
 import { vorn } from './vorn.js'
-import { ersteTeile, berichtEins, REST } from './oeffnen.js'
+import { ersteTeile, berichtEins, REST, WIEDER } from './oeffnen.js'
 import { zeugeNeu, wiederDa } from './frisch.js'
 import { aufLeseFehler } from '../../../lib/leseFehler.js'
 
@@ -60,10 +60,10 @@ export function dauerlaufNeu({ teile: alle, kontext, fertig = null, stueck = nul
         if (nur && !nur.size && bericht && !bericht.some(schadhaft)) continue
         paesse++; nurTeil = !!nur; const o = { reihe, melde: ansagen, maxMs, gleichzeitig, zeuge, abbruch: steuer.signal, ...(atmen ? { atmen } : {}) }
         const r = await lesend(neu.sb, async () => {
-          const erste = !K && fertig && inZweiZeiten() ? ersteTeile(teile) : []; if (!erste.length) return laufen(neu, teile, { ...o, tabellen })
-          neu.erst = true; const a = await laufen(neu, erste, o); neu.erst = false; if (aus || a.abgebrochen) return a
+          const wie = !K && fertig ? await inZweiZeiten() : false, erste = wie ? ersteTeile(teile, wie) : []; if (!erste.length) return laufen(neu, teile, { ...o, tabellen })
+          neu.erst = wie; const a = await laufen(neu, erste, o); neu.erst = false; if (aus || a.abgebrochen) return a
           // la ville peut s'ouvrir ; ce premier état n'est ni un compte rendu ni une « dernière lecture » : le passage continue
-          if (['D1', 'D2', 'Z_kern'].every((w) => neu.werte.has(w))) try { await fertig({ K: neu, bericht: a.bericht, fehler: a.fehler, gefallen: a.gefallen, ms: a.ms, gelesen: a.gelesen, teilweise: true, nichtGelesen: [], erst: erste }) } catch { /* l'écran ne casse pas la lecture */ }
+          if ((wie === WIEDER ? ['D1'] : ['D1', 'D2', 'Z_kern']).every((w) => neu.werte.has(w))) try { await fertig({ wie, K: neu, bericht: a.bericht, fehler: a.fehler, gefallen: a.gefallen, ms: a.ms, gelesen: a.gelesen, teilweise: true, nichtGelesen: [], erst: erste }) } catch { /* l'écran ne casse pas la lecture */ }
           const b = await laufen(neu, teile, { ...o, tabellen: [REST], vorher: a.gefallen }); return { ...b, ms: a.ms + b.ms, bericht: berichtEins(a.bericht, b.bericht) }
         })
         if (aus || r.abgebrochen) break

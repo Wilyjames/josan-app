@@ -36,6 +36,28 @@ export const merkVon = (K) => K.einmal("leseMerk", async () => (await import("..
   // sous le même nom que `wirtschaft`, `kosten` et `kern` : un seul bilan par passage, qui n'arrête personne s'il tombe
   wirtschaft: ({ heute, kosten = true }) => K.einmal(`wirtschaft:${kosten}`, async () => { try { return (await (await import("../../../planspiel1215/host/wirtschaftLesen1222.js")).wirtschaftLesen({ heute, kosten, gleich: (await merkVon(K)).gleich })) ?? null; } catch { return null; } }) }));
 
+/** La cloche de la personne connectée, une fois par passage → [] | null. Trois lectures l'une après l'autre : le Teil « quellen » la demande dès le début, sans l'attendre. */
+export const glockeLesen = (K, modul = () => import("../../../planspiel1215/host/innenMeldungen1220.js")) => K.einmal("glockeLesen", async () => {
+  const M = await modul(), wer = M.innenMeldungenAn() ? M.sitzungsWer(K.profil) : null;
+  return wer ? M.innenMeldungenLesen(wer, { porten: async () => ({ ...(await M.meldungenPortenLaden()), imCache: () => null }) }) : null;
+});
+
+/**
+ * Les lectures de Baustelle et Mitarbeiter (W1, « plan envoyé »), demandées ensemble dès que la semaine est là, dans la mémoire du passage. La chaîne de
+ * l'hôte les demandait l'une après l'autre : neuf allers-retours. Elle les trouve maintenant déjà en route. Mêmes portes, mêmes fonctions ; rien n'est
+ * attendu ici, et un échec est redemandé par la chaîne, qui le dit.
+ */
+export const vorlesen = (K) => K.einmal("vorlesen", async () => {
+  const [{ innenModellAn }, { W1_QUELLEN }, { planStandAn, PLAN_STAND_ORTE }, { ansichtenVon }, listen, listeBs, merk] = await Promise.all([import("../../../../lib/planspielInnenModell1222.js"), import("../../../planspiel1215/host/innenW1Lesen1222.js"), import("../../../planspiel1215/host/planStand1222.js"), import("../../../../lib/roles.js"), import("../../../planspiel1215/host/innenListen1220.js"), import("../../../planspiel1215/host/innenListenBaustelle1220.js"), merkVon(K)]);
+  const { IQ, profil } = K, rechte = ansichtenVon(profil) || [], still = (p) => { Promise.resolve(p).catch(() => {}); };
+  if (!IQ || !Array.isArray(IQ.weeks) || !["plan", "ln", "berichte", "projekte"].some((v) => rechte.includes(v))) return;
+  // les listes que l'hôte ajoute ensuite, par ses propres fonctions : la fenêtre de lecture du passage ne renvoie pas la même requête une seconde fois
+  still(listen.innenListenQuellen("mitarbeiter", IQ, { rechte, an: direktAn })); still(listeBs.innenListenBaustelle("baustelle", IQ, { rechte, an: direktAn }));
+  const orte = ["baustelle", "mitarbeiter"];
+  if (innenModellAn(direktAn)) for (const n of new Set(orte.flatMap((o) => W1_QUELLEN[o] || []))) if (typeof merk.w1[n] === "function" && !Array.isArray(IQ[n])) still(merk.w1[n](IQ, rechte, profil));
+  if (planStandAn(direktAn) && rechte.includes("plan") && orte.some((o) => PLAN_STAND_ORTE.includes(o))) { still(merk.plan.faktDaten(IQ)); if (Array.isArray(IQ.mitarbeiter)) still(merk.plan.planVersand(IQ)); }
+});
+
 /**
  * Les sources avec `meldungen` : la même lecture que la cloche du bureau, pour le profil et le compte connectés, jamais pour quelqu'un d'autre
  * (le serveur filtre aussi). Relue à chaque passage : la mémoire de la cloche peut avoir un message de retard sur la sonnette qui nous réveille.
@@ -45,9 +67,7 @@ export const merkVon = (K) => K.einmal("leseMerk", async () => (await import("..
 export async function mitMeldungen(K, quellen, { modul = () => import("../../../planspiel1215/host/innenMeldungen1220.js") } = {}) {
   if (!quellen || typeof quellen !== "object" || Array.isArray(quellen) || quellen.meldungen !== undefined) return quellen;
   try {
-    const M = await modul(); if (!M.innenMeldungenAn()) return quellen;
-    const wer = M.sitzungsWer(K.profil); if (!wer) return quellen;
-    const m = await M.innenMeldungenLesen(wer, { porten: async () => ({ ...(await M.meldungenPortenLaden()), imCache: () => null }) });
+    const m = await glockeLesen(K, modul);
     return Array.isArray(m) ? { ...quellen, meldungen: m } : quellen;
   } catch { return quellen; }
 }

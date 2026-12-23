@@ -91,6 +91,7 @@ const mitFrist = (p, ms, steuer) => { let uhr; return Promise.race([p, new Promi
  * `vorher` : les sources tombées au premier temps d'une ouverture (oeffnen.js) ; elles restent nommées tant qu'elles n'ont pas répondu.
  * `zeuge` : qui dit qu'une lecture est tombée sur la copie de l'appareil (frisch.js) ; null = ne pas demander.
  * Un Teil `eilig: true` (un geste d'un collègue à montrer tout de suite) passe avant les courts : sinon, plus long qu'eux, il attend toute la file.
+ * Un Teil `daneben: true` calcule dans un Worker : il part dès que ses besoins sont là, avant les autres, et ne prend la place de personne.
  * Rend le compte rendu : par Teil { name, zustand, ms, stau, grund }, zustand = 'fertig' | 'fehler' | 'gesperrt' (pas le droit) |
  * 'ausgelassen' (il lui manque un résultat) | 'behalten' | 'abgebrochen'.
  */
@@ -144,9 +145,10 @@ export async function laufen(K, teile, { nur = null, tabellen = null, reihe = nu
     if (K.sb) await sitzungVergessen(tab)   // ce que l'app garde pour la session ne passe pas pour une lecture de ce passage (vergessen.js)
     while (offen.length || laeuft.size) {
       if (zu()) { for (const t of offen.splice(0)) setz(t, { zustand: 'abgebrochen', ms: 0 }); break }
-      while (laeuft.size < Math.max(1, gleichzeitig) && ![...laeuft.values()].some((m) => m.allein)) {
+      while (![...laeuft.values()].some((m) => m.allein)) {
+        const voll = [...laeuft.keys()].filter((x) => !x.daneben).length >= Math.max(1, gleichzeitig), erst = (x) => (x.daneben ? 2 : x.eilig ? 1 : 0)
         // un cercle ne bloque pas la chaîne : sans rien de prêt ni en route, le premier est pris, et il lui manquera son besoin
-        const da = offen.filter((x) => bereit(x) && !(x.allein && laeuft.size)), t = (reihe && da.length > 1 ? da.sort((a, b) => !!b.eilig - !!a.eilig || (reihe.get(a.name) ?? 0) - (reihe.get(b.name) ?? 0)) : da)[0] || (!laeuft.size ? offen[0] : null)
+        const da = offen.filter((x) => bereit(x) && !(x.allein && laeuft.size) && (!voll || x.daneben)), t = (da.length > 1 ? da.sort((a, b) => (reihe ? erst(b) - erst(a) || (reihe.get(a.name) ?? 0) - (reihe.get(b.name) ?? 0) : !!b.daneben - !!a.daneben)) : da)[0] || (!laeuft.size ? offen[0] : null)
         if (!t) break; nehmen(t)
       }
       if (laeuft.size) await Promise.race([...laeuft.values()].map((m) => m.p))
@@ -159,8 +161,9 @@ export async function laufen(K, teile, { nur = null, tabellen = null, reihe = nu
 /** Tous les Teile et Bauer du dossier, sans registre partagé. */
 export async function alleTeile() {
   const dateien = { ...import.meta.glob('./teile/*.js'), ...import.meta.glob('./bauer/*.js') }, aus = [], fehler = []
-  for (const [pfad, lade] of Object.entries(dateien)) {
-    const m = await lade(), t = m.teil, f = teilFehler(t)
+  // ensemble : l'un après l'autre, 90 fichiers font 90 attentes
+  for (const [pfad, m] of await Promise.all(Object.entries(dateien).map(async ([pfad, lade]) => [pfad, await lade()]))) {
+    const t = m.teil, f = teilFehler(t)
     if (f.length) fehler.push(pfad + ': ' + f.join(', ')); else aus.push(t)
   }
   return { teile: aus.sort((a, b) => (a.name < b.name ? -1 : 1)), fehler }
