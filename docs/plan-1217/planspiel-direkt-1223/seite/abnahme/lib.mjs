@@ -55,8 +55,8 @@ export async function probe(test, datei, lauf) {
       id: async (d) => { const m = /^(.*:)~([\w-]+)$/.exec(d); if (!m) return d; const id = await p.evaluate((a) => ((faelle().find(f => f.id.startsWith(a)) || FALL.find(f => f.id.startsWith(a)) || {}).id || ''), m[2]); if (!id) throw new Error('In diesen Daten gibt es keinen Fall der Art „' + m[2] + '“'); return m[1] + id; },
       js: (f, a) => p.evaluate(f, a),
       warte: (f, ms = 30000) => p.waitForFunction(alsFn(f), null, { timeout: ms }),
-      /* Am Telefon steht die Fassungszeile am Ende der Seite. Für die Beweisbilder liegt sie fest unten: Jedes Bild trägt seine Fassung. */
-      bild: async (name) => { if (w < 700) await p.evaluate(() => { const e = document.getElementById('fassung'); if (e) e.style.position = 'fixed'; }); const f = path.join(aus, `${test}-${w}-${String(++nn).padStart(2, '0')}-${name}.png`); await p.screenshot({ path: f }); return f; },
+      /* In der App steht die Fassung im Blatt des Knopfs ⓘ. Auf den Beweisbildern liegt sie sichtbar unten (html.beweis): Jedes Bild trägt seine Fassung. */
+      bild: async (name) => { await p.evaluate(() => document.documentElement.classList.add('beweis')); const f = path.join(aus, `${test}-${w}-${String(++nn).padStart(2, '0')}-${name}.png`); await p.screenshot({ path: f }); return f; },
       pruefe: (was, wahr, mehr = '') => { ok.push([!!wahr, was, mehr]); if (!wahr) { fehler.push('NICHT ERFÜLLT: ' + was + (mehr ? ' (' + mehr + ')' : '')); if (process.env.PS_LAUT) console.log('!! ' + was + (mehr ? ' (' + mehr + ')' : '')); } },
       text: (sel) => p.evaluate((s) => { const e = document.querySelector(s); return e ? e.innerText : ''; }, sel),
       rechnet: async (ms = 120000) => { await p.waitForFunction(alsFn('R.laeuft===0'), null, { timeout: ms }); await p.waitForTimeout(350); },

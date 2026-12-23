@@ -1,5 +1,5 @@
-#fassung{position:fixed;right:6px;bottom:2px;z-index:60;font-size:12.5px;line-height:1;color:var(--txt2);opacity:1;pointer-events:none;background:var(--p0);border:1px solid var(--haar);padding:3px 6px;border-radius:var(--r1);white-space:nowrap}
-/* Telefon: die Fassung als eigener Streifen ganz unten; die Leiste mit den Knöpfen bleibt darüber frei */
-@media(max-width:700px){#fassung{left:0;right:0;bottom:0;border-radius:0;border-width:1px 0 0;text-align:center;font-size:12.5px;padding:3px 4px;overflow:hidden;text-overflow:ellipsis}body .tun{bottom:16px}body #rahmen{padding-bottom:16px}}
-/* Breiter Bildschirm: das Schild liegt unten rechts, die Knöpfe enden darüber */
-@media(min-width:701px){body .tun{padding-bottom:24px}}
+/* Welche Fassung läuft und von wann die Zahlen sind, steht im Blatt des Knopfs ⓘ (teile/c6-legende.js), nicht mehr unten auf dem Schirm.
+   Nur auf Beweisbildern der Abnahme (html.beweis, gesetzt von abnahme/lib.mjs) liegt sie sichtbar unten: Jedes Bild trägt seine Fassung. */
+#fassung{display:none}
+.beweis #fassung{display:block!important;position:fixed!important;right:6px;bottom:2px;z-index:60;font-size:12.5px;line-height:1;color:var(--txt2);pointer-events:none;background:var(--p0);border:1px solid var(--haar);padding:3px 6px;border-radius:var(--r1);white-space:nowrap}
+@media(max-width:700px){.beweis #fassung{left:0;right:0;bottom:0;border-radius:0;border-width:1px 0 0;text-align:center;font-size:12.5px;padding:3px 4px;overflow:hidden;text-overflow:ellipsis}}

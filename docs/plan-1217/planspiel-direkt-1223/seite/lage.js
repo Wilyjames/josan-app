@@ -5,7 +5,8 @@
 const LAGE = (() => {
   const J = () => ZUSATZ.kern.jetzt;
   /* Sätze trennen, ohne an „27.12.“ oder „48 Std. aus“ zu zerbrechen */
-  const saetze = t => String(t || '').split(/(?<=[a-zäöüßA-ZÄÖÜ)“”]{2}[.!?]) (?=[A-ZÄÖÜ„])|(?<=[a-zäöüß)“”]{2}(?<!Std|Nr|ca)[.]) (?=\d)|(?<=\d\.) (?=(?:Ohne|Dazu|Seit) )/).map(q => q.trim()).filter(Boolean);
+  const trennt = (v, n) => (/[a-zäöüßA-ZÄÖÜ)“”]{2}[.!?]$/.test(v) && /^[A-ZÄÖÜ„]/.test(n)) || (/[a-zäöüß)“”]{2}\.$/.test(v) && !/(?:Std|Nr|ca)\.$/.test(v) && /^\d/.test(n)) || (/\d\.$/.test(v) && /^(?:Ohne|Dazu|Seit) /.test(n));   /* ohne Rückblick im Muster: Den kennt ein iPhone erst ab iOS 16.4 */
+  const saetze = t => { const s = String(t || ''), aus = []; let ab = 0; for (let i = s.indexOf(' '); i >= 0; i = s.indexOf(' ', i + 1)) if (trennt(s.slice(Math.max(0, i - 4), i), s.slice(i + 1, i + 6))) { aus.push(s.slice(ab, i)); ab = i + 1; } aus.push(s.slice(ab)); return aus.map(q => q.trim()).filter(Boolean); };
   const RXF = /(^Ohne |fallen .*aus\.|fällt .*aus|in Gefahr|braucht das Team ein anderes|nicht sicher|gibt es für .* keine Rechnung|warten auf Freigabe|keine Ist-Zeit|hängen? daran|bleibt er liegen|lässt es sich nicht prüfen)/;
   const FOLGE = {
     rechnung: () => 'Solange die Rechnung fehlt, stehen diese Baustellen im Minus.',
@@ -52,5 +53,11 @@ const LAGE = (() => {
   }
   const tun = f => { const t = von(f).tun; return t ? `<p class="lagetun"><b>Was tun:</b> ${t}</p>` : ''; };
   const fuss = f => { const q = von(f); return `<div class="dran">${ico('user')}<span>Dran: <b>${q.wer}</b></span></div><p class="woher">Quelle: ${q.woher || 'nicht eingetragen'}</p>`; };
-  return { von, block, tun, fuss, saetze };
+  /* Der Handgriff, den die App selbst nennt (`lage.geste`, `lage.ziel` = „/?ort=…“). Die App prüft das Recht noch einmal ; ist das Fenster für dieses Profil bekannt zu, gibt es keinen Knopf. → [Befehl, voller Name, kurzes Wort] wie KLAR.griff */
+  const ort = f => { const m = /^\/\?ort=([^&#]+)$/.exec(String((f.f.lage || {}).ziel || '')); try { const p = m && decodeURIComponent(m[1]); return p && /^\/(?!\/)/.test(p) ? p : ''; } catch (e) { return ''; } };
+  function griff(f) { const g = (f.f.lage || {}).geste, p = ort(f); if (!g || !p || typeof GESTEN === 'undefined') return null; const z = ((ZUSATZ.gesten || {}).z || []).find(q => q[0] === p); return z && z[4] ? null : ['lageGriff', g, g]; }
+  const oeffnen = f => (griff(f) ? GESTEN.hin([ort(f), KLAR.fkt(f.f.lage.geste)]) : undefined);
+  /* Kostet der Fall keine Schicht, steht der Schritt der App vorn und der Ersatz als leise Zeile darunter */
+  const vorn = f => (f.f.lage && f.f.lage.tun && KLAR.gruppe(f) > 0 ? von(f).tun : '');
+  return { von, block, tun, fuss, saetze, griff, oeffnen, vorn };
 })();
