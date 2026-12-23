@@ -18,19 +18,23 @@ export function tageSeit(ab, jetzt = new Date()) {
 /** « heute », « gestern », « 3 Tagen » — für « seit … ». */
 export const seitWort = (n) => (n == null || n < 0 ? "" : n === 0 ? "heute" : n === 1 ? "gestern" : `${n} Tagen`);
 
+const wann = (n) => (n <= 1 ? seitWort(n) : `vor ${seitWort(n)}`);
+/** Woher : App.jsx (Büro, « telefonisch gemeldet ») und ausDurchfuehrung.js schreiben `quelle` ; ohne Quelle kommt der Antrag aus dieser App. */
+const WOHER = { "": "Von dir", selbst: "Von dir", buero: "Vom Büro für dich", durchfuehrung: "Von der Baustelle" };
+
 /** Urlaub, Krank, Gespräch, Sonstiges. → { text, fragen } ; `fragen` : lohnt sich Nachfragen ? */
 export function abwesenheitSatz(a, jetzt = new Date()) {
   if (!a) return null;
-  const n = tageSeit(a.erstellt || a.ts, jetzt), am = tag(a.entschieden);
+  const n = tageSeit(a.erstellt || a.ts, jetzt), woher = n != null && n >= 0 ? WOHER[a.quelle || ""] : "", am = tag(a.entschieden);
   if (a.status === "rueckfrage") return { text: "Es gibt eine Frage an dich. Erst nach deiner Antwort geht es weiter.", fragen: false };
   if (abwesenheitUnentschieden(a.status)) {
     const bis = a.von ? -tageSeit(a.von, jetzt) : null;   // Tage bis zum Beginn
-    const seit = n != null ? `Seit ${seitWort(n)} beim Büro.` : "Liegt beim Büro.";
+    const seit = woher ? `${woher} ${wann(n)} eingetragen, liegt beim Büro.` : n != null ? `Seit ${seitWort(n)} beim Büro.` : "Liegt beim Büro.";
     if (a.typ === "urlaub") {
       const eilt = bis != null && bis >= 0 && bis <= 7;
       return { text: satz(seit, eilt ? `Beginn ${bis === 0 ? "heute" : bis === 1 ? "morgen" : `in ${bis} Tagen`}.` : "", "Ohne Zusage gilt dein Plan."), fragen: eilt || n >= 3 };
     }
-    if (a.typ === "krank") return { text: satz(n != null ? `Gemeldet ${n <= 1 ? seitWort(n) : `vor ${seitWort(n)}`}.` : "Gemeldet.", "Vom Büro noch nicht bestätigt."), fragen: n >= 1 };
+    if (a.typ === "krank") return { text: satz(woher ? `${woher} ${wann(n)} gemeldet.` : "Gemeldet.", "Vom Büro noch nicht bestätigt."), fragen: n >= 1 };
     return { text: satz(seit, "Noch keine Antwort."), fragen: n >= 3 };
   }
   if (a.status === "genehmigt") return am ? { text: `Zugesagt am ${am}.`, fragen: false } : null;

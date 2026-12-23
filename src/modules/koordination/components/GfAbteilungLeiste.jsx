@@ -6,7 +6,7 @@
 //  (AUS par défaut) : sans "an", ce composant rend null AVANT tout hook de
 //  lecture — aucune requête de plus, l'écran d'aujourd'hui au bit près.
 // ============================================================
-import { useEffect, useMemo, useRef, useState } from "react";
+import { zahlOderStrich, nichtAllesGeladen } from "../../../lib/planUngelesen.js"; import { useEffect, useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { useQuery } from "@tanstack/react-query";
 import { secIkone } from "../../gemeinsam/SecIkone.jsx";
@@ -58,17 +58,17 @@ function GfAbteilungLeisteBeiSicht(p) {
 }
 
 /** Ce que la leiste dit, sans lecture (bancs, et l'écran une fois les données en main). */
-export function GfAbteilungLeisteSicht({ w, gruppe = "", oeffne = () => {}, istErreichbar = () => true }) {
+export function GfAbteilungLeisteSicht({ w: wRoh, gruppe = "", oeffne = () => {}, istErreichbar = () => true }) { const w = wRoh.ampel === "gruen" && nichtAllesGeladen() ? { ...wRoh, ampel: "", ampelText: "nicht gelesen" } : wRoh;   // MA-3 23.12 : grün nur, wenn gelesen
   return (
     <section className={"sec kf-item " + AMPEL_KLASSE[w.ampel]} data-anker="t45-5.gf-abteilung-steuerung"
       data-rolle={w.rolle} data-gruppe={gruppe} data-ampel={w.ampel || "ungemessen"}>
       <div className="sec-h"><span className="sec-n">{secIkone("🧭")}</span>
         <span className="sec-t">{tt("STEUERUNG")} — {w.ic} {tt(w.titel)} · {AMPEL_IC[w.ampel]} {tt(w.ampelText)}</span></div>
       <div className="sec-b">
-        <div className="gf-kachel-haupt">{w.haupt}</div>
+        <div className="gf-kachel-haupt">{zahlOderStrich(w.haupt)}</div>
         <div className="kf-item-z gf-kachel-metriken">
           {w.metriken.map((m, i) => (
-            <span key={i} className={"gf-metrik" + (m.alarm ? " alarm" : "")}>{m.alarm ? "⚠ " : "• "}{tt(m.label)}: <b>{m.wert}</b></span>))}
+            <span key={i} className={"gf-metrik" + (m.alarm ? " alarm" : "")}>{m.alarm ? "⚠ " : "• "}{tt(m.label)}: <b>{zahlOderStrich(m.wert)}</b></span>))}
           <span className={"gf-metrik" + (w.aufgaben.ueberfaellig > 0 ? " alarm" : "")}><span>{w.aufgaben.ueberfaellig > 0 ? "⚠ " : "• "}{tt("Aufgaben dieser Abteilung")}: {tt("offen")} <b>{zahl(w.aufgaben.offen)}</b> · {tt("überfällig")} <b>{zahl(w.aufgaben.ueberfaellig)}</b> · {tt("blockiert")} <b>{zahl(w.aufgaben.blockiert)}</b></span></span>
           <span className="gf-metrik"><span>• {tt("Ziele dieser Abteilung")}: {tt("offen")} <b>{zahl(w.ziele.offen)}</b> · {tt("zu prüfen")} <b>{zahl(w.ziele.zuPruefen)}</b></span></span>
           <span className="gf-metrik">• {tt("Berichte neu")}: <b>{zahl(w.berichte.neu)}</b></span>

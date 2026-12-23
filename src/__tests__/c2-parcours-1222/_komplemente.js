@@ -365,9 +365,25 @@ const A6_ERST = Object.freeze([
 const A5_ERST = Object.freeze([
   Object.freeze(['onOpen={(n)=>oeffneZiel(sicheresZiel(n,{art:"dispo",drole,menu:allow}))}', 'onOpen={(n)=>oeffneZiel(sicheresZiel(n,{art:"dispo",drole}))}']),
 ]);
+/** MA-3, réunion du 23.12 : lignes changées sur la tête « app entière » (lib/planUngelesen.js, infoSatz.js), mot pour mot ; retirées AVANT toutes les autres. */
+const MA3_SUITE = Object.freeze({
+  "src/legacy/App.jsx": Object.freeze([
+    Object.freeze([", leerSatz, zahlOderStrich, oderLuecke", ""]),
+    Object.freeze(["zahlOderStrich(v)", "v"]),
+    Object.freeze(["leerSatz(inhalt)", "inhalt"]),
+    Object.freeze(["leerSatz(\"Keine Woche für heute angelegt\")", "\"Keine Woche für heute angelegt\""]),
+    Object.freeze(["tt(leerSatz(week?\"Heute keine Einsätze.\":\"Für heute ist keine Woche angelegt.\")", "week?tt(\"Heute keine Einsätze.\"):tt(\"Für heute ist keine Woche angelegt.\""]),
+    Object.freeze(["zahlOderStrich(rows.length)} {tt(\"MA ·\")} {zahlOderStrich(grid.weeks.length)", "rows.length} {tt(\"MA ·\")} {grid.weeks.length"]),
+  ]),
+  "src/modules/ma-profil/ProfilMaquette.jsx": Object.freeze([
+    Object.freeze(["l : <span className=\"mx-mst p\" data-wert=\"ohne-datei\"", "l : <span className=\"mx-mst p\" data-wert=\"ohne-datei\" style={{ whiteSpace: \"normal\", display: \"inline-block\" }}"]),
+    Object.freeze(["> : <span className=\"mx-mst p\" data-wert=\"ohne-datei\"", "> : <span className=\"mx-mst p\" data-wert=\"ohne-datei\" style={{ whiteSpace: \"normal\", display: \"inline-block\" }}"]),
+  ]),
+});
 /** Le fichier sans les ajouts de ce lot. Un fichier hors de la liste est rendu tel quel. */
 export function vorParcours(pfad, quelle, { p7 = true, ohnePlanen = false, liste = PARCOURS_KOMPLEMENTE[pfad] || [] } = {}) {   // ohnePlanen : une révision d'AVANT S6-PLANEN (23.12) ; `liste` : les paires que porte une révision plus ancienne (ma-optionen)
-  let s = vorAutomatik(pfad, quelle);
+  const ma3 = (MA3_SUITE[pfad] || []).reduce((t, [neu, alt]) => (t.split(neu).length === 2 ? t.replace(neu, () => alt) : t), quelle);
+  let s = vorAutomatik(pfad, ma3);
   if (pfad === "src/styles.js") {   // CSS-SOCLE (23.12) : lignes entières de CSS_STYLES, une fois chacune ou absentes (fichier d'avant)
     const z = s.split("\n");
     for (const [neu, alt] of CSS_STYLES) { const n = z.filter((x) => x === neu).length; if (n > 1) throw new Error(`NON PROUVÉ : styles.js : ligne trouvée ${n} fois`); if (n) z[z.indexOf(neu)] = alt; }
