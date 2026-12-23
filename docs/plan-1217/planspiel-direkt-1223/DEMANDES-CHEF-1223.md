@@ -139,7 +139,7 @@ La colonne « Preuve » se remplit par C2-REGISTRE : version, clé, fichier ou f
 | 19 | Serveur : 1,1 s par écriture dans les documents ; 56 tables sans usage, 13 index en double | B11.8, B11.10 |
 | 20 | La page saute à 768 dans Aufgaben et Koordination ; Wochenplan à l'ordinateur | B12.7, B12.8 |
 | 21 | Vitesse mesurée en vraie production, sur un vrai téléphone ; essai sur un vrai iPhone | B16.4, E15 |
-| 22 | Page au téléphone : la carte retient peut-être le doigt et empêche de faire défiler ; tourner l'appareil sans perdre le sujet | 887, C3.3, B3.5 |
+| 22 | (pris : C2-MOTOREN-VORNE) Page au téléphone : la carte retient peut-être le doigt et empêche de faire défiler ; tourner l'appareil sans perdre le sujet | 887, C3.3, B3.5 |
 | 23 | (tailles et zoom 200 % faits : C2-MOTOREN-VORNE, test-39 152/152 ; test-30 clavier 8/8 en 1440 et 390 ; reste le texte seul agrandi, sur un vrai téléphone) Tailles 320, 504, 768, 950, 951 et texte à 200 % ; parcours complet au clavier | 887, L1.2, C3.2 |
 | 24 | (fait : C2-UEBERBLICK, `seite/haus-takt.js`, test-35 12/12 en 1440 et 390 ; pas encore vu dans la vraie app) Pause et vitesse : les mouvements dans les maisons continuent | 887, I4.2 |
 | 25 | (fait : C2-MOTOREN-VORNE, page test-40-korrektur 9/9 + app `c2/korrektur-1223` 45b991c601e, à poser ensemble ; pas encore vu dans la vraie app) Correction tardive : l'ancienne valeur est écrasée | 887, I3.1 |
