@@ -403,13 +403,19 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
       // Le même numéro est déjà là : la nouvelle lecture reprend ce qui vaut encore. Sinon le modèle choisi, sinon un dossier neuf.
       const frueher = modell.kopf && modell.kopf.nummer ? liste.find((e) => e.nummer === modell.kopf.nummer) : null;
       const altes = frueher ? await projektierungRepository.laden(frueher.id) : null;
+      // Le dossier existe mais ne se charge pas : en créer un second, vide, ferait croire que tout est à refaire.
+      if (altes && altes.fehler && !(altes.fehler === "nicht_gefunden" && altes.frisch !== false)) {
+        if (toast) toast(`${tt("Zu diesem Sicherungsplan gibt es schon ein Dossier. Es konnte nicht geladen werden, darum wird kein zweites angelegt. Bitte erneut versuchen.")} ${tt(SPEICHER_SATZ[altes.fehler] || SPEICHER_UNBEKANNT)}`);
+        return;
+      }
+      if (listeNichtGelesen && toast) toast(tt("Die Liste der Projektierungen konnte nicht gelesen werden. Ob es zu diesem Sicherungsplan schon ein Dossier gibt, ist nicht geprüft."));
       const r = altes && !altes.fehler && altes.dossier ? neueLesungUebernehmen(altes.dossier, neu, { haus }) : vorlage ? alsVorlageUebernehmen(vorlage, neu) : dossierAnlegen(neu);
       // Le document de prolongation (132.0118V18) n'est pas un plan : il le dit, et la saisie à la main ne s'ouvre pas.
       const verlaengerung = r.fehler && (modell.hinweise || []).find((h) => h.code === "sipla_verlaengerung");
       if (verlaengerung) { if (toast) toast(tt(hinweisText(verlaengerung))); return; }
       if (r.fehler) {
         if (toast) toast(tt(r.fehler === "akteur_fehlt" ? REFUS_SATZ.akteur_fehlt : DOSSIER_FEHLER_SATZ[r.fehler] || "Diese Datei ist kein Sicherungsplan nach Vordruck 132.0118V10."));
-        setManuell({ start: modell });   // la lecture n'a pas suffi : la saisie à la main s'ouvre, pré-remplie
+        setManuell({ start: modell, datei: f, nr: dossierIdNeu() });   // la lecture n'a pas suffi : la saisie à la main s'ouvre, pré-remplie
         return;
       }
       setVorlage(null);
@@ -418,23 +424,27 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
       setDatei(f); setAuszug(false);
       setDossier(r.dossier);
       setLesung({ unklar: unklareKaestchen.length, seitenzahl: seiten.length });
-    } catch {
-      if (toast) toast(tt("Die Datei konnte nicht gelesen werden. Der Sicherungsplan lässt sich von Hand erfassen."));
-      setManuell({ start: null });
+    } catch (e) {
+      if (toast) toast(tt(e && e.name === "PasswordException" ? "Die PDF-Datei ist mit einem Kennwort geschützt und kann nicht gelesen werden. Bitte eine Fassung ohne Kennwort wählen oder von Hand erfassen."
+        : "Die Datei konnte nicht gelesen werden. Der Sicherungsplan lässt sich von Hand erfassen."));
+      setManuell({ start: null, datei: f, nr: dossierIdNeu() });
     } finally { setLiest(false); }
   }
 
   // Un dossier né autrement que d'un PDF (saisie à la main, import) : même entrée, même enregistrement.
-  async function dossierUebernehmen(d) {
+  // `f` : le PDF qui appartient à CE dossier ; celui d'un plan ouvert avant ne reste jamais attaché au nouveau.
+  async function dossierUebernehmen(d, f = null) {
     await kette.current; stand.current = null;
+    setDatei(f && typeof f.arrayBuffer === "function" ? f : null); setAuszug(false);
     setDossier(d); setLesung({ unklar: 0, seitenzahl: 0 }); setManuell(null); setReiter("uebersicht");
   }
   async function manuellFertig(modell, wahl) {
-    const r = dossierAnlegen({ id: dossierIdNeu(), modell, datei: datei ? { name: datei.name } : null, akteur, zeit: jetzt() });
+    const eigene = manuell && manuell.datei ? manuell.datei : null;
+    const r = dossierAnlegen({ id: dossierIdNeu(), modell, datei: eigene ? { name: eigene.name } : null, akteur, zeit: jetzt() });
     if (r.fehler) { if (toast) toast(tt(REFUS_SATZ[r.fehler] || hinweisText(r.fehler))); return; }
     let d = r.dossier;
     for (const [feld, wert] of Object.entries(wahl || {})) { const o = optionSetzen(d, { feld, wert, akteur, zeit: jetzt() }); if (!o.fehler) d = o.dossier; }
-    await dossierUebernehmen(d);
+    await dossierUebernehmen(d, eigene);
   }
 
   // L'écriture vers le Wochenplan passe par le chemin de la maison (`updateWeek`), jamais à côté.
@@ -663,7 +673,7 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
         gibt={(k) => (k !== "angaben" || hinweisBearbeitenAn()) && (k !== "unterschrift" || unterschriftenAn()) && (k !== "fa1" || faAbschnitt1An() || faNurAbschnitt1An())} onListe={() => setReiter("uebersicht")} liest={liest}
         onLesen={() => { if (!liest && dateiFeld.current) dateiFeld.current.click(); }} />}
 
-      {manuell && <ManuellErfassung start={manuell.start} onFertig={manuellFertig} onAbbruch={() => setManuell(null)} />}
+      {manuell && <ManuellErfassung key={manuell.nr} start={manuell.start} onFertig={manuellFertig} onAbbruch={() => setManuell(null)} />}
 
       {/* L'écran des équipes et du matériel déduits du Sicherungsplan. */}
       {aktiv === "personal" && dossier && bedarf && <PersonalMaterialSeite dossier={dossier} bedarf={bedarf} onZiel={setReiter} onPdf={bedarfPdfLaden} />}
@@ -699,7 +709,7 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
         <span className="pj-ablage-satz">{tt("Das Ergebnis erscheint sofort auf einer Seite: Zeichnung, Personal, Material, Kontrolle des Wochenplans – und die Projektierung als PDF zum Herunterladen.")}</span>
         <div className="pj-start-gesten no-print">
           <button type="button" className="btn-prim pj-haupt" data-anker="projektierung-start-lesen" disabled={liest} title={liest ? tt("Der Sicherungsplan wird gerade gelesen.") : ""} onClick={() => { if (!liest && dateiFeld.current) dateiFeld.current.click(); }}>{tt("Datei wählen")}</button>
-          <button type="button" className="pj-knopf" data-anker="projektierung-manuell-oeffnen" onClick={() => setManuell({ start: null })}>{tt("Kein PDF? Von Hand erfassen")}</button>
+          <button type="button" className="pj-knopf" data-anker="projektierung-manuell-oeffnen" onClick={() => setManuell({ start: null, datei: null, nr: dossierIdNeu() })}>{tt("Kein PDF? Von Hand erfassen")}</button>
         </div>
         <ol className="pj-ablauf" aria-label={tt("So geht es")}>
           <li><b>1</b>{tt("PDF ablegen")}</li><li><b>2</b>{tt("Ergebnis ansehen")}</li><li><b>3</b>{tt("PDF herunterladen")}</li>
@@ -768,7 +778,7 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
 
       {modus === "sipla" && aktiv === "dossier" && dossier && <DossierAblauf key={dossier.id} dossier={dossier} akteur={akteur} haus={haus} onDossier={setDossier} toast={toast} firma={firma} datei={datei}
         zielVon={bearbeitenAn ? zielVon : undefined} onHinweisZiel={bearbeitenAn ? hinweisOeffnen : undefined} fokusGleis={bearbeitenAn ? fokusGleis : undefined} onAngaben={bearbeitenAn ? () => setReiter(ANGABEN_REITER) : undefined} />}
-      {modus === "sipla" && aktiv === ANGABEN_REITER && dossier && bearbeitenAn && <ManuellErfassung key={`${dossier.id}#${dossier.version}`} bearbeiten start={dossier.modell}
+      {modus === "sipla" && aktiv === ANGABEN_REITER && dossier && bearbeitenAn && <ManuellErfassung key={`${dossier.id}#${dossier.version}`} bearbeiten start={m}
         nurLesen={gesperrt || istBeispiel(dossier)} onFertig={angabenFertig} onAbbruch={() => setReiter("dossier")} />}
 
       {modus === "sipla" && aktiv === "regeln" && plan && <section className="sec" data-anker="projektierung-regeln">

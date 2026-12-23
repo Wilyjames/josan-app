@@ -20,6 +20,7 @@ import { STANDARD_PROFIL, kettenAusschaltung, profilVon, systemPlanung } from ".
 import { weitereVon } from "./weitereProjektierungen.js";
 import { einschaltstellenVon } from "./weichen.js";
 import { zentraleKmFuer } from "./zentraleKm.js";
+import { raeumzeitLesen } from "./leseWerte.js";
 
 const SIGNAL_ZEILE = { "2.0": "Ro 5", 2023: "Wa 2" };
 
@@ -89,6 +90,8 @@ export function arbeitsstelle(abschnitte1) {
  *  vaut pour les voies de travail averties (la plus longue, s'il y en a
  *  plusieurs). */
 export function erkannteWerte(modell) {
+  // Une Räumzeit écrite mais illisible : la plus longue n'est pas connue, elle ne se remplace pas par l'autre.
+  if ((modell.abschnitte1 || []).some((a) => a.raeumzeitS == null && raeumzeitLesen(a.raeumzeitText).unlesbar)) return {};
   const zeiten = (modell.abschnitte1 || []).map((a) => a.raeumzeitS).filter((x) => typeof x === "number");
   return zeiten.length ? { raeumzeitAglS: Math.max(...zeiten) } : {};
 }

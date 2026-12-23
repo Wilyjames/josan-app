@@ -20,6 +20,7 @@
 // ============================================================
 import { TABELLE_KMH, QUELLE_4_3 } from "./annaeherungTabellen.js";
 import { kmText } from "./schema.js";
+import { kmWerte, raeumzeitLesen } from "./leseWerte.js";
 
 /** D'où vient le modèle : saisi en entier, ou lu puis complété à la main. */
 export const HERKUNFT = Object.freeze({ MANUELL: "manuell", ERGAENZT: "ergaenzt" });
@@ -61,7 +62,7 @@ const zahl = (v) => { const n = zahlLesen(v); return n === undefined ? null : n;
 const zahlText = (n) => (typeof n === "number" && Number.isFinite(n) ? String(n).replace(".", ",") : "");
 const kmAus = (n) => { const t = kmText(n); return t && zahlLesen(t) === n ? t : zahlText(n); };
 const DATUM = /^(\d\d)\.(\d\d)\.(\d{4})$/;
-const UHR = /^([01]\d|2[0-3]):[0-5]\d$/;
+const UHR = /^(([01]\d|2[0-3]):[0-5]\d|24:00)$/;   // « 24:00 » : la fin de journée telle que le Vordruck l'écrit
 function datumGueltig(t) {
   const m = roh(t).trim().match(DATUM);
   if (!m) return false;
@@ -108,6 +109,19 @@ export function leeresFormular() {
   };
 }
 
+// ---- ce que le formulaire ne montre pas ----------------------------------
+/** Le lecteur connaît des champs que le formulaire n'a pas (Gleisabstand, Reduzierung, Weitere Angaben, cadre du
+ *  Lageplan …). Chaque ligne les porte sous cette clé et les rend tels quels : ouvrir le formulaire pour un seul
+ *  champ n'efface plus rien. Une ligne copiée ou neuve n'en a pas. */
+const MEHR = "mehr";
+const ohneFelder = (o, felder) => Object.fromEntries(Object.entries(o || {}).filter(([k, v]) => !felder.includes(k) && v !== undefined));
+const KOPF_FELDER = ["nummer", "betra", "inKraft", "ausserKraft", "eingang", "ausgabe"];
+// `laengeText` : le texte illisible d'une longueur ; le formulaire donne maintenant le nombre.
+const A1_FELDER = ["arbeiten", "ort", "nebenDemGleis", "betriebsstelle", "strecke", "gleis", "kmVon", "kmBis", "art", "laengeM", "laengeText", "fortschrittMProStd", "punkte", "dauer", "beschaeftigte", "raeumzeitText", "raeumzeitS", "maschinen"];
+// `raeumzeitS` d'une voie est une saisie du dossier (KORREKTUR_FELDER) : elle y reste.
+const GLEIS_FELDER = ["art", "nr", "name", "kmVon", "kmBis", "kmText", "massnahme", "angekreuzt", "unter", "vZulKmh", "vArbeitKmh", "fahrten", "lage", "gelegentlich", "zusatzIn214", "raeumzeitS"];
+const ANLAGE_FELDER = ["seite", "zu", "bilder", "pfade", "drehung"];
+
 // ---- modèle → formulaire ------------------------------------------------
 /** Pré-remplit le formulaire d'une lecture (entière ou partielle). Ne modifie pas le modèle. */
 export function formularAusModell(modell) {
@@ -120,6 +134,7 @@ export function formularAusModell(modell) {
     inKraftDatum: roh(k.inKraft && k.inKraft.datum), inKraftUhrzeit: roh(k.inKraft && k.inKraft.uhrzeit),
     ausserKraftDatum: roh(k.ausserKraft && k.ausserKraft.datum), ausserKraftUhrzeit: roh(k.ausserKraft && k.ausserKraft.uhrzeit),
     eingang: roh(k.eingang), ausgabe: roh(k.ausgabe),
+    [MEHR]: ohneFelder(k, KOPF_FELDER),
   };
   f.abschnitte1 = (modell.abschnitte1 || []).map((a) => ({
     arbeiten: roh(a.arbeiten), ort: roh(a.ort), nebenDemGleis: !!a.nebenDemGleis,
@@ -130,6 +145,7 @@ export function formularAusModell(modell) {
     punkte: (a.punkte || []).map((p) => ({ km: kmAus(p.km), laengeM: zahlText(p.laengeM), dauerMin: zahlText(p.dauerMin), weg: roh(p.weg) })),
     dauer: roh(a.dauer), beschaeftigte: roh(a.beschaeftigte), raeumzeit: roh(a.raeumzeitText),
     maschinen: (a.maschinen || []).map((m) => ({ anzahl: zahlText(m.anzahl), maschine: roh(m.maschine), dbA: zahlText(m.dbA) })),
+    [MEHR]: ohneFelder(a, A1_FELDER),
   }));
   const t31 = modell.tabelle31 || null;
   const bekannt = new Set();
@@ -140,8 +156,9 @@ export function formularAusModell(modell) {
     const kreuze = Array.isArray(g.angekreuzt) ? g.angekreuzt : [];
     // Une mesure saisie en correction prime sur des cases illisibles.
     const eine = g.massnahme != null && !(kreuze.length === 1 && kreuze[0] === g.massnahme);
+    z[MEHR] = ohneFelder(g, GLEIS_FELDER);
     Object.assign(z, {
-      name: roh(g.name), kmVon: kmAus(g.kmVon), kmBis: kmAus(g.kmBis), kmText: roh(g.kmText),
+      name: roh(g.name), kmVon: kmAus(g.kmVon), kmBis: kmAus(g.kmBis), kmText: roh(g.kmText), ...(g.kmAus ? { kmUrsprung: { von: g.kmVon, bis: g.kmBis } } : {}),
       angekreuzt: eine ? [g.massnahme] : [...kreuze],
       vZulKmh: zahlText(g.vZulKmh), vArbeitKmh: zahlText(g.vArbeitKmh),
       fahrten: g.fahrten === true ? "ja" : g.fahrten === false ? "nein" : "",
@@ -160,7 +177,8 @@ export function formularAusModell(modell) {
   f.tabelle31 = { vorhanden: !!t31, weitere: Object.fromEntries(Object.entries(t31 || {}).filter(([s]) => !bekannt.has(s))) };
   const a3 = modell.abschnitt3;
   f.abschnitt3 = { vorhanden: !!a3, nebenDemGleis: !!(a3 && a3.nebenDemGleis), ...Object.fromEntries(A3_TEXTE.map((nr) => [nr, roh(a3 && a3[nr])])) };
-  f.anlagen = (modell.anlagen || []).map((a) => ({ seite: zahlText(a.seite), zu: roh(a.zu), bilder: a.bilder || 0, pfade: a.pfade || 0, drehung: a.drehung || 0 }));
+  f.anlagen = (modell.anlagen || []).map((a) => ({ seite: zahlText(a.seite), zu: roh(a.zu), bilder: a.bilder || 0, pfade: a.pfade || 0, drehung: a.drehung || 0, [MEHR]: ohneFelder(a, ANLAGE_FELDER) }));
+  f[MEHR] = { abschnitt2: modell.abschnitt2 ?? undefined, abschnitt5: modell.abschnitt5 ?? undefined, abschnitt3: a3 ? ohneFelder(a3, ["nebenDemGleis", ...A3_TEXTE]) : undefined };
   return f;
 }
 
@@ -173,8 +191,8 @@ function abschnitt1Modell(a) {
     : [];
   const laengen = [...new Set(punkte.map((p) => p.laengeM))];
   const raeumzeitText = text(a.raeumzeit);
-  const s = raeumzeitText && raeumzeitText.match(/^(\d+)\s*s\b/);
   return {
+    ...(a[MEHR] || {}),
     arbeiten: text(a.arbeiten), ort: ORTE.includes(a.ort) ? a.ort : null, nebenDemGleis: !!a.nebenDemGleis,
     betriebsstelle: text(a.betriebsstelle), strecke: text(a.strecke), gleis: text(a.gleis),
     kmVon: zahl(a.kmVon), kmBis: zahl(a.kmBis),
@@ -182,13 +200,12 @@ function abschnitt1Modell(a) {
     laengeM: art === "punktuell" ? (laengen.length === 1 ? laengen[0] : null) : art ? zahl(a.laengeM) : null,
     fortschrittMProStd: art === "wandernd" ? zahl(a.fortschrittMProStd) : null,
     punkte,
-    dauer: text(a.dauer), beschaeftigte: text(a.beschaeftigte), raeumzeitText, raeumzeitS: s ? Number(s[1]) : null,
+    dauer: text(a.dauer), beschaeftigte: text(a.beschaeftigte), raeumzeitText, raeumzeitS: raeumzeitLesen(raeumzeitText).s,
     maschinen: (a.maschinen || []).filter((m) => text(m.anzahl) || text(m.maschine) || text(m.dbA))
       .map((m) => ({ anzahl: zahl(m.anzahl), maschine: text(m.maschine), dbA: zahl(m.dbA) })),
   };
 }
 
-const kmAnzahl = (kmTextWert) => [...roh(kmTextWert).matchAll(/\bkm:?\s*(\d+[.,]\d+)/gi)].length;
 
 function gleisModell(z, nr, hinweise) {
   const art = z.art === "agl" ? "agl" : "ngl";
@@ -204,13 +221,18 @@ function gleisModell(z, nr, hinweise) {
   const kmBis = zahl(z.kmBis);
   // La ligne « km von/bis » du bloc : le texte tapé, sinon celui des deux km.
   const kmZeile = text(z.kmText) || (kmVon != null && kmBis != null ? `von km ${kmAus(kmVon)} bis km ${kmAus(kmBis)}` : null);
+  const mehr = { ...(z[MEHR] || {}) };
+  // « km aus Abschnitt 1 » ne vaut que tant que personne n'a écrit d'autres km.
+  if (mehr.kmAus && !(z.kmUrsprung && kmVon === z.kmUrsprung.von && kmBis === z.kmUrsprung.bis)) delete mehr.kmAus;
+  if (mehr.kmAus === "abschnitt_1") hinweise.push({ code: "km_aus_abschnitt_1", gleis: `${art}${nr}`, kmVon, kmBis });
   const g = {
+    ...mehr,
     art, nr, name: text(z.name), kmVon, kmBis, kmText: kmZeile,
     massnahme: kreuze.length === 1 ? kreuze[0] : null, angekreuzt: kreuze, unter,
     vZulKmh: zahl(z.vZulKmh), vArbeitKmh: zahl(z.vArbeitKmh),
     fahrten: z.fahrten === "ja" ? true : z.fahrten === "nein" ? false : null,
   };
-  if (kmAnzahl(g.kmText) > 2) hinweise.push({ code: "km_mehrere_abschnitte", gleis: `${art}${nr}` });
+  if (kmWerte(g.kmText).length > 2) hinweise.push({ code: "km_mehrere_abschnitte", gleis: `${art}${nr}` });
   if (kreuze.length !== 1) hinweise.push({ code: kreuze.length ? "mehrere_massnahmen_angekreuzt" : "keine_massnahme_angekreuzt", gleis: `${art}${nr}` });
   if (art === "ngl") {
     g.lage = LAGEN.includes(z.lage) ? z.lage : null;
@@ -233,6 +255,7 @@ export function modellAusFormular(formular) {
   const k = f.kopf || {};
   const paar = (datum, uhrzeit) => (datumGueltig(datum) && UHR.test(roh(uhrzeit).trim()) ? { datum: roh(datum).trim(), uhrzeit: roh(uhrzeit).trim() } : null);
   const kopf = {
+    ...(k[MEHR] || {}),
     nummer: text(k.nummer), betra: text(k.betra),
     inKraft: paar(k.inKraftDatum, k.inKraftUhrzeit), ausserKraft: paar(k.ausserKraftDatum, k.ausserKraftUhrzeit),
     eingang: datumGueltig(k.eingang) ? roh(k.eingang).trim() : null,
@@ -267,15 +290,16 @@ export function modellAusFormular(formular) {
 
   const a3 = f.abschnitt3;
   const abschnitt3 = a3 && a3.vorhanden
-    ? { nebenDemGleis: !!a3.nebenDemGleis, "3.2": text(a3["3.2"]), "3.4": text(a3["3.4"]), "3.5": text(a3["3.5"]), anlagen: text(a3.anlagen) }
+    ? { ...((f[MEHR] || {}).abschnitt3 || {}), nebenDemGleis: !!a3.nebenDemGleis, "3.2": text(a3["3.2"]), "3.4": text(a3["3.4"]), "3.5": text(a3["3.5"]), anlagen: text(a3.anlagen) }
     : null;
 
-  const anlagen = (f.anlagen || []).map((a) => ({ seite: zahl(a.seite), zu: text(a.zu) || "Sicherungsplan", bilder: a.bilder || 0, pfade: a.pfade || 0, drehung: a.drehung || 0 }));
+  const anlagen = (f.anlagen || []).map((a) => ({ ...(a[MEHR] || {}), seite: zahl(a.seite), zu: text(a.zu) || "Sicherungsplan", bilder: a.bilder || 0, pfade: a.pfade || 0, drehung: a.drehung || 0 }));
 
   return {
     kopf, abschnitte1, gleise, keinArbeitsgleis: !!f.keinArbeitsgleis, keinNachbargleis: !!f.keinNachbargleis,
     sicherungsunternehmen: text(f.sicherungsunternehmen),
     texte, tabelle31, abschnitt3, anlagen, hinweise,
+    ...(f[MEHR] && f[MEHR].abschnitt2 ? { abschnitt2: f[MEHR].abschnitt2 } : {}), ...(f[MEHR] && f[MEHR].abschnitt5 ? { abschnitt5: f[MEHR].abschnitt5 } : {}),
     herkunft: f.herkunft === HERKUNFT.ERGAENZT ? HERKUNFT.ERGAENZT : HERKUNFT.MANUELL,
   };
 }
@@ -394,6 +418,7 @@ export function gleisDoppeln(formular, index) {
   const zeilen = formular.gleise || [];
   if (!zeilen[index]) return formular;
   const kopie = { ...JSON.parse(JSON.stringify(zeilen[index])), name: "" };
+  delete kopie[MEHR]; delete kopie.kmUrsprung;
   return { ...formular, gleise: [...zeilen.slice(0, index + 1), kopie, ...zeilen.slice(index + 1)] };
 }
 /** Les pas d'un chemin. Les textes du Vordruck portent un point dans leur NOM (« texte.2.14 », « abschnitt3.3.4 ») :
