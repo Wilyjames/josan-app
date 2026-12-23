@@ -60,7 +60,7 @@ function besteRegel(worte, ma) {
 }
 
 /** Les mots de question et de temps : seuls, ils ne disent rien du sujet. */
-const LEER = new Set(["wer", "wo", "wann", "wieviel", "warum", "kann", "nicht", "heute", "morgen", "gestern", "woche", "monat", "vonwem", "fehlt", "meine", "meins", "baustelle", "person", "wasist", "wasda", "kommt", "komplett", "gegen", "hatgeraet", "braucht", "wenig", "viele", "offen", "letzter", "stehtwo", "laeuft", "machen", "andere", "fueruns", "system", "josan"]);
+const LEER = new Set(["jemand", "haben", "da", "bleibt", "losgehen", "waslos", "zeig", "moechte", "koennte", "alles", "passt", "funktioniert", "bringen", "zwischen", "sitzt", "zuerst", "wiekommt", "wiegross", "rechnenmit", "bereit", "freietage", "stehtum", "sindwir", "hinterher", "wer", "wo", "wann", "wieviel", "warum", "kann", "nicht", "heute", "morgen", "gestern", "woche", "monat", "vonwem", "fehlt", "meine", "meins", "baustelle", "person", "wasist", "wasda", "kommt", "komplett", "gegen", "hatgeraet", "braucht", "wenig", "viele", "offen", "letzter", "stehtwo", "laeuft", "machen", "andere", "fueruns", "system", "josan"]);
 /** « Was passiert, wenn … » est une hypothèse, pas une question du catalogue. */
 const waereWenn = (t) => /^(was ware wenn|was passiert wenn|wenn|et si|what if)\b/.test(teile(t).join(" "));
 /** « Meintest du … ? » : les questions les plus proches (au plus `max`), quand aucune n'est sûre. Un sujet doit être dit ; sinon rien. */

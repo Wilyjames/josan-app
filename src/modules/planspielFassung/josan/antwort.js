@@ -5,7 +5,7 @@
 //  Un cas que le moteur ne calcule pas garde les Handgriffe de l'app (D2.f[…].opt), comme dans la page. Rien n'est écrit : « Gerechnet, nicht ausgeführt. »
 //  null : la ville ne sait pas répondre à cela (nom inconnu, autre semaine) ; Josan répond alors comme hier. Pas lu : dit, jamais 0.
 // ============================================================
-import { faelleVon, fallVon, fallZurSchicht } from './stadt.js'
+import { faelleVon, fallVon, fallZurSchicht, siehtGanzes, beiDir } from './stadt.js'
 import { finde, imSatz, tagAus, andereWoche, plusTage } from './frage.js'
 import { zahlAntwort } from './zahlen.js'
 import { erfahrungSatz, entschiedenAntwort } from './gedaechtnis.js'
@@ -65,12 +65,15 @@ function fallKarte(f, w, mit) {
 }
 
 async function brennt(b, rechne) {
-  const l = faelleVon(b.D2, b.k, b.liste); if (!l) return fertig([satz('Die Fälle sind gerade nicht gelesen. Ich kann nicht sagen, was heute brennt.')])
+  const l = faelleVon(b); if (!l) return fertig([satz('Die Fälle sind gerade nicht gelesen. Ich kann nicht sagen, was heute brennt.')])
   if (!l.length) return fertig([satz('Bei dir ist heute kein Fall offen.')])
   const rot = l.filter((f) => f.z === 'x'), zeig = (rot.length ? rot : l).slice(0, 3), s = []
   for (const f of zeig) s.push(fallKarte(f, await wegeVon(f, b, rechne, 1), true))
   const rest = l.length - zeig.length
-  return fertig([satz(rot.length ? `${zahl(rot.length, 'Fall ist', 'Fälle sind')} blockiert, ${l.length} sind insgesamt offen. Zuerst: ${ende(zeig[0].ti)}` : `Nichts ist blockiert. ${zahl(l.length, 'Fall wartet', 'Fälle warten')}. Zuerst: ${ende(zeig[0].ti)}`), ...karten(s, 'zwilling_faelle'), ...(rest > 0 ? [grenze(`${zahl(rest, 'weiterer Fall steht', 'weitere Fälle stehen')} im Planspiel.`)] : []), grenze(NUR_GERECHNET)], zeig.map(fallKnopf))
+  // qui voit tout l'établissement entend deux comptes : le sien et l'ensemble (COORD4, 23.12) ; les autres, le leur
+  // une seule liste de nombres après un seul titre : l'écran en fait des tuiles (antwortPremium/zahlen.js)
+  const ganz = siehtGanzes(b.k), dir = ganz ? beiDir(l, b.k) : l, n = (q, wo) => { const r = q.filter((f) => f.z === 'x').length; return `${q.length} ${wo}, ${r ? `${r} davon blockiert` : 'keiner davon blockiert'}` }
+  return fertig([satz(`Offene Fälle: ${[ganz && dir.length === l.length ? '' : n(dir, 'bei dir'), ganz ? n(l, 'im ganzen Betrieb') : ''].filter(Boolean).join(', ')}. Zuerst: ${ende(zeig[0].ti)}`), ...karten(s, 'zwilling_faelle'), ...(rest > 0 ? [grenze(`${zahl(rest, 'weiterer Fall steht', 'weitere Fälle stehen')} im Planspiel.`)] : []), grenze(NUR_GERECHNET)], zeig.map(fallKnopf))
 }
 
 const WEGE = 'zwilling_wege'
@@ -80,7 +83,7 @@ async function einspringen(q, b, rechne, { heute, fallOffen }) {
   if (andereWoche(q.text)) return null
   if (!b.D1 || !b.D2 || !b.kern) return fertig([satz('Der Wochenplan der Stadt ist gerade nicht gelesen. Ich kann keinen Ersatz rechnen.')])
   const tag = tagAus(q.text, heute), sonntag = plusTage(heute, (7 - new Date(heute + 'T12:00:00Z').getUTCDay()) % 7); if (tag && (tag < heute || tag > sonntag)) return null   // le moteur joue d'aujourd'hui à dimanche
-  const l = faelleVon(b.D2, b.k, b.liste) || [], o = b.D1.o, bi = imSatz(q.text, L(b.D1.bs).map((x) => x.n)), bn = bi < 0 ? '' : b.D1.bs[bi].n, passt = (i) => { const x = o[i]; return !!x && x.a === 'schicht' && (!bn || x.n === bn) && (!tag || x.f === T(tag)) }
+  const l = faelleVon(b) || [], o = b.D1.o, bi = imSatz(q.text, L(b.D1.bs).map((x) => x.n)), bn = bi < 0 ? '' : b.D1.bs[bi].n, passt = (i) => { const x = o[i]; return !!x && x.a === 'schicht' && (!bn || x.n === bn) && (!tag || x.f === T(tag)) }
   const wo = [bn ? `auf ${bn}` : '', tag ? `am ${T(tag)}` : ''].filter(Boolean).join(' ')
   let f = null
   if (!bn && !tag) f = (fallOffen && b.kern.faelle[fallOffen.id] && fallVon(b.D2, fallOffen.id)) || l.find((x) => b.kern.faelle[x.id] && EINSATZ.test(x.n)) || null
@@ -125,7 +128,7 @@ function zahlF(q, b) {
   const r = zahlAntwort(q.id, b); if (!r) return null
   const knopf = r.fall ? [offnen({ fall: r.fall }, 'Im Planspiel öffnen')] : r.haus ? [offnen({ haus: r.haus, ...(r.raum ? { raum: r.raum } : {}) }, 'Im Planspiel öffnen')] : []
   if (r.zahl == null) return fertig([satz(`Diese Zahl ist gerade ${/^(nicht|für)/.test(r.grund) ? r.grund : 'nicht gelesen'}.`)], knopf)
-  return fertig([satz(r.satz), ...r.dinge.map((d) => ({ text: '', block: 'fakten', karte: { name: d.n, pastille: '', zeile: d.k } })), ...(r.mehr ? [grenze(`${zahl(r.mehr, 'weiterer Eintrag steht', 'weitere Einträge stehen')} im Planspiel.`)] : []), ...(r.fehlt ? [grenze(`Nicht gelesen: ${r.fehlt.join(', ')}. Die Zahl kann höher sein.`)] : [])], knopf)
+  return fertig([satz(r.satz), ...r.dinge.map((d) => ({ text: '', block: 'fakten', karte: { name: d.n, pastille: '', zeile: d.k } })), ...L(r.karten).map((k) => ({ text: '', block: 'fakten', karte: { name: k.name, pastille: k.pastille, zeile: k.zeile } })), ...(r.regel ? [grenze(r.regel)] : []), ...(r.mehr ? [grenze(`${zahl(r.mehr, 'weiterer Eintrag steht', 'weitere Einträge stehen')} im Planspiel.`)] : []), ...(r.fehlt ? [grenze(`Nicht gelesen: ${r.fehlt.join(', ')}. Die Zahl kann höher sein.`)] : [])], knopf)
 }
 
 /**
@@ -140,7 +143,7 @@ export async function antwortAus(q, b, rechne, { heute, echt = heute, fallOffen 
 /** Le cas ouvert dans la ville, à la fin d'une réponse : Josan en parle, et un doigt y ramène. Déjà dit par la réponse : rien de plus. */
 export async function mitFall(f, fallOffen, b, rechne) {
   if (!f || !fallOffen || L(f.gesten).some((g) => g.ziel && g.ziel.fall === fallOffen.id)) return f
-  const c = fallVon(b.D2, fallOffen.id), knopf = fallKnopf(c || { id: fallOffen.id, ti: fallOffen.titel || 'der offene Fall' }), sicht = c && (faelleVon(b.D2, b.k, b.liste) || []).includes(c)
+  const c = fallVon(b.D2, fallOffen.id), knopf = fallKnopf(c || { id: fallOffen.id, ti: fallOffen.titel || 'der offene Fall' }), sicht = c && (faelleVon(b) || []).includes(c)
   const s = sicht ? karten([fallKarte(c, await wegeVon(c, b, rechne, 1), true)], 'zwilling_offen') : [satz(b.D2 ? `„${fallOffen.titel || 'Der offene Fall'}“ steht nicht mehr in der Liste der offenen Fälle.` : 'Der offene Fall ist gerade nicht gelesen.', 'zwilling_offen')]
   return { ...f, saetze: [...f.saetze, ...s], gesten: [...L(f.gesten), ...(sicht ? [knopf] : [])] }
 }
