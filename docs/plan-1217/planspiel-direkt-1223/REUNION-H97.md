@@ -85,7 +85,8 @@ EN COURS · `reprise/c2-h97-tete-1223` @ **b41130646824e445050501dbd2086fd695791
 - Remplacés : ligne 4 → **e6786feab43** (PRÊT, deux lectures muettes de plus) ; ligne 1 → **b70c3732464** (PRÊT).
 - **Nouvel audit du Chef (revue 05, 23.12., 10:40)** : cinq fourches corrigent la page chez moi (coûts et trajet, crises, prévisions, autopilote, ville et direct). Une seule branche touche l'app : `c2/nach-update-planspiel-1223` (rester dans le Planspiel après une mise à jour automatique). Tout cela part avec la version suivante, sans attendre H97 si H97 n'est pas verte.
 - Migration de h96e : 20261223600000 seulement. Clés à allumer après la pose : `planspiel:fassung_geste_1223`, `planspiel:fassung_einstellen_1223`, `planspiel:fassung_stopp_1223`.
-- **CSS-BUERO, lots 1 à 11 : `c4/app-css-buero-1223` @ fc4713ef7f3 (PRÊT, remplace 9103a12b2cd)**, à réunir après CSS-SOCLE. Des feuilles seulement, aucune clé, aucune migration. `prets/CSS-BUERO.md`.
+- **CSS-BUERO, lot 12 : `c4/app-css-buero-1223` @ 44a20b88474 (PRÊT, contient les lots 1 à 11, sur h96i)** : garde-fou, rond « J », cartes près des boutons. Du code aussi (`josanPlatz.js`, `JosanKnopf.jsx`). Aucune clé, aucune migration.
+- *(remplacé par la ligne du dessus)* CSS-BUERO, lots 1 à 11 : `c4/app-css-buero-1223` @ fc4713ef7f3 (PRÊT, remplace 9103a12b2cd), à réunir après CSS-SOCLE. Des feuilles seulement, aucune clé, aucune migration. `prets/CSS-BUERO.md`.
 
 ## 11:50, C2-ROUGES-SUITE : h96e réunie, suite entière en route
 
@@ -102,7 +103,8 @@ EN COURS · `reprise/c2-h97-tete-1223` @ **597fdd950ecf54ba24dc41612c8a88738b6b8
 - **MA-3 Meine Sachen, lot 1 : `c4/ma-sachen-1223` @ 05e0694e241 (PRÊT À RELIRE, RECETTE pas passée)**, base 630a1ddafe2. Profil, Anträge, Tank, Suche, Tutorial, cloche du Tausch : 17 défauts. Aucune clé, aucune migration. `prets/MA-3-SACHEN.md`.
 
 ## 13:10, A1-WOCHENPLAN : « Plan gesendet », branche courte pour la production
-- **`c4/fix-plan-gesendet-1223` @ 05af9a62c4f (PRÊT À RELIRE)**, base h96e 630a1ddafe2. Deux fichiers (`planSenden.js`, `nachweisSperre1213.js`) et un banc. Aucune clé, aucune migration.
+- **Suite, 14:10 : `c4/fix-plan-gesendet-1223` @ 0e834e73df1 (PRÊT À RELIRE), base h96i 7bed6130f5b** : une Schicht retenue (Nachweis échu) recevait quand même la copie envoyée quand le reste partait. `planSenden.js`, `planKopie.js`, un banc (3 rouges sur 4 avant, 4 verts après). Sans clé ni migration.
+- **`c4/fix-plan-gesendet-1223` @ 05af9a62c4f (en production avec h96i)**, base h96e 630a1ddafe2. Deux fichiers (`planSenden.js`, `nachweisSperre1213.js`) et un banc. Aucune clé, aucune migration.
 - Qui n'a plus que des Schichten retenues pour un Nachweis échu n'est plus marqué « Plan gesendet » à cause d'un jour passé. Et l'écran dit « Nachweis abgelaufen », plus « Abwesenheit genehmigt oder Schicht abgelehnt » (R15) : sans cela, la correction aurait montré la fausse raison plus souvent.
 - Banc `plan-gesendet-1223.test.js` : 3 rouges sur 7 avant, 7 verts après. Les 2 000 envois au hasard de RECETTE : 0 fausse marque, 0 oublié. 79 fichiers voisins, 684 verts à Berlin et en UTC, 1 rouge déjà présent sur 630a1ddafe2 (`b6bis-wa-leser-garde` : une ligne de `planspiel1215/host/plan1222/hand/handgriffe/plan.js` pas classée).
 - Pas joué : la suite entière, l'écran sur cette branche (vu sur la branche d'A1).
