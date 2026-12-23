@@ -312,3 +312,5 @@ annonce	c4/app-a3-personal-1223	À POSER	Compte 4 : entre par c4/app-entiere-tet
 annonce	c4/app-a6-leitung-1223	À POSER	Compte 4 : entre par c4/app-entiere-tete-1223 quand COORD4 la dit BON.	C2-REGISTRE	23.12.
 clé	planspiel:fassung_geste_1223	À POSER	Décidé oui le 23.12. (ENTSCHIEDEN-C2-1223.md) : à allumer, staging puis production.	C2-REGISTRE	23.12.
 clé	planspiel:fassung_einstellen_1223	À POSER	Décidé oui le 23.12. (ENTSCHIEDEN-C2-1223.md) : à allumer, staging puis production.	C2-REGISTRE	23.12.
+lot	c2/ps-konzept-daten-stadt-1222	REMPLACÉ	Lié à l'ancienne ville (plan_konzept_1222, éteinte exprès). La mémoire des refus (AU-6.8) et la commande dans les deux sens (AU-6.20) existent dans la nouvelle page, en production (prets/K10.md). La partie Projekte (Art, Priorität, Lose) est reprise dans c2/rattrapage-1223.	C2-REGISTRE	23.12.
+clé	bestaetigung:gehalten_sie_1122	ABANDONNÉ	La production dit déjà « du », ce que COORD2 a confirmé (13:33). Allumer la clé mettrait « Sie ».	C2-REGISTRE	23.12.
