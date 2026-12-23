@@ -337,3 +337,18 @@ Base inventée du banc, compte de direction, `scripts/planspiel-direkt-1223/r1-k
 À savoir pour la ligne 45 : une paire personne et chantier sans distance connue n'est comptée ni nommée par ce Teil. Pour la page, distance absente = « Fahrzeit nicht gelesen », jamais 0.
 
 Non fait : Rechnungsregister en panne (ma coupure n'a rien touché, 0 requête) ; les autres profils ; la durée (mes 8 à 15 s comptent le chargement des modules).
+
+## Ligne 45 rejouée sur h96e (630a1ddafe2, page refaite) : BON
+| Épreuve | Résultat |
+|---|---|
+| App montée, monde inventé, build de 630a1ddafe2 : `offen-live` | 13/13 à 1440 et 13/13 à 390 |
+| `neue-daten-live` | 6/6 (1440) |
+| `besuch-live` | 7/7 (1440) |
+| Page du direct bâtie depuis les sources du bus (`20d7e05c`) avec les données anonymes : `h95-probe` | 48/48 |
+| `abfahrt`, `abfahrt-uebernahme` | 16/16, 11/11 |
+| `test-11` | 129/129 à 1440 et à 390 |
+
+- Le bouton du trajet sans lit, sans voiture ou sans trajet connu reste fermé ; la visite arrive environ 7 s après la ville.
+- Hors ligne 45, trouvé en passant : un cas demandé par Josan à la première ouverture de la ville se perd (« Dieser Fall steht nicht mehr in der Liste », faux). Détail dans `C4-ABNAHME-2-SMART.md`.
+- `h95-probe` corrigée @ e33e4d2a33e : elle ne connaissait pas les lignes « ! » de `_headers`.
+- Non fait : `besuch-live` et `neue-daten-live` à 390, le programme servi de h96e avec `h95-probe`, vraie adresse, vraies données, vrai téléphone.
