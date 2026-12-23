@@ -1,6 +1,6 @@
 /* ---------- Direkt: der reine Teil (ohne Bildschirm). Läuft in der Bühne (buehne-direkt.js) und in der Seite (teile/e1-direkt.js). Probe: pruefen-direkt.mjs ----------
    Nachricht der App an die Bühne (postMessage, gleiche Herkunft), Fassung 1:
-     { von:'josan-app', art:'stand', gelesen: ISO-Zeit der Lesung, quelle:'direkt' | 'letzte', d1, d2, d3, nichtGelesen:[{ was, grund?, stand?: ISO }] }
+     { von:'josan-app', art:'stand', gelesen: ISO-Zeit der Lesung, quelle:'direkt' | 'letzte', d1, d2, d3, nichtGelesen:[{ was, grund?, stand?: ISO, ausser?: [Haus] }] }   grund 'wird nachgerechnet' = alte Zahl, die zweite Welle bringt die neue
         d1, d2, d3: Objekt, JSON-Text oder gepackt (base64) ; fehlt ein Block, gilt der vorige weiter.
      { von:'josan-app', art:'puls', verbunden: true | false, laeuft?: true, gelesen?: ISO, nichtGelesen? }   mindestens alle 30 Sekunden
      { von:'josan-app', art:'autopilot', lesung:{ gelesen: ms, fehlt:[…] }, mensch:{ name, darf } }   (K7) wird nach jedem Tausch wieder angelegt
@@ -15,7 +15,9 @@ const DIREKTKERN = (() => {
   /* heute nur die Uhrzeit ; an einem anderen Tag immer mit Datum */
   const stand = (t, jetzt = Date.now()) => (ms(t) == null ? 'nicht gelesen' : (tag(t) === tag(jetzt) ? '' : tag(t) + ', ') + uhr(t));
   const text = b => (b == null ? null : typeof b === 'string' ? (b.trim() || null) : JSON.stringify(b));
-  const liste = l => (Array.isArray(l) ? l.filter(q => q && q.was).map(q => ({ was: String(q.was).slice(0, 80), grund: q.grund ? String(q.grund).slice(0, 200) : '', stand: ms(q.stand) == null ? null : q.stand })) : null);
+  const liste = l => (Array.isArray(l) ? l.filter(q => q && q.was).map(q => ({ was: String(q.was).slice(0, 80), grund: q.grund ? String(q.grund).slice(0, 200) : '', stand: ms(q.stand) == null ? null : q.stand, ...(Array.isArray(q.ausser) ? { ausser: q.ausser.filter(k => typeof k === 'string').slice(0, 60) } : {}) })) : null);
+  /* Zwei Wellen (C2-VITESSE): Was die Änderung vielleicht berührt und noch die alte Zahl trägt, heißt „wird nachgerechnet“. Das ist nicht „nicht gelesen“. ausser: Häuser, die schon neu sind. */
+  const NACH = 'wird nachgerechnet', nach = l => (l || []).filter(q => q.grund === NACH), ohneNach = l => (l || []).filter(q => q.grund !== NACH);
   function nachricht(d) {
     if (!d || typeof d !== 'object' || d.von !== 'josan-app' || typeof d.art !== 'string') return null;
     if (d.art === 'puls') return { art: 'puls', verbunden: d.verbunden !== false, laeuft: !!d.laeuft, gelesen: ms(d.gelesen) == null ? null : d.gelesen, ng: liste(d.nichtGelesen) };
@@ -50,5 +52,5 @@ const DIREKTKERN = (() => {
   }
   /* Den gleichen Platz in der neuen Lesung finden: Personen, Baustellen und Dinge haben nur eine Stelle in der Liste, und die kann sich verschieben. */
   function schluessel(l, f) { const n = new Map(); return l.map(q => { const k = f(q), i = n.get(k) || 0; n.set(k, i + 1); return k + (i ? '#' + i : ''); }); }
-  return { BLOECKE, STUMM, ms, uhr, tag, stand, nachricht, gleich, lage, unterschied, schluessel };
+  return { NACH, nach, ohneNach, BLOECKE, STUMM, ms, uhr, tag, stand, nachricht, gleich, lage, unterschied, schluessel };
 })();
