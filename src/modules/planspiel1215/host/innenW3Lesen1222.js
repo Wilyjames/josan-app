@@ -14,6 +14,7 @@ import { schalterAn } from "../../../lib/schalterKarte.js";
 import { darfInnen, baustellenIndex, isoTag } from "../lesen/innen/_innen.js";
 import { kwGrenzen, kwVon } from "../lesen/innen/kw.js";
 import * as A from "./innenW3Auszug1222.js";
+import { SIGNAL_FRISTEN_SCHALTER } from "../../signale1216/signalStandard.js";
 
 export const INNEN_MODELL_1222_SCHALTER = "planspiel:innen_modell_1222";   // littérale : scripts/messung-schalter-manifest.mjs la lit
 export function innenModell1222An(an = schalterAn) { try { return an(INNEN_MODELL_1222_SCHALTER) === true; } catch { return false; } }
@@ -216,6 +217,7 @@ export async function innenW3Quellen1222(domaene, quellen, { rechte = null, prof
   namen.forEach((n, i) => { delete out[n]; if (werte[i] != null) neu[n] = werte[i]; });   // une forme d'un autre lecteur (même nom) ne passe jamais pour la nôtre
   if (Array.isArray(quellen.weeks)) { const p = await c.plan().catch(() => null); if (p && Array.isArray(p.schichten)) neu.schichten = p.schichten; }
   if (namen.includes("meldungen") && tag) { const F = await import("../../../lib/feiertageLand.js").catch(() => null), j = +tag.slice(0, 4); if (F) neu.feiertage = [j - 1, j, j + 1].flatMap((x) => F.feiertageLand(x, "RP")); }
+  if (namen.includes("meldungen") && an(SIGNAL_FRISTEN_SCHALTER) === true) { const l = await import("../../zwillingRegler/leitstand/fristenWirken.js").then((F) => F.fristenGelesen()).catch(() => null); if (Array.isArray(l)) neu.signalFristen = l; }   // les délais que l'Administrator a posés ; non lus : le standard
   const darf = await rechteKarte(profil).catch(() => null);
   // sans le droit de les traiter, l'écran ne rend que ses propres Abweichungen (lib/audit/nichtkonformitaeten.js#nkSichtbarFuer) : la maison le dit
   const teilweise = neu.abweichungen && darf && darf.nichtkonformitaet === false && darf.nichtkonformitaet_massnahme === false ? ["abweichungen"] : [];

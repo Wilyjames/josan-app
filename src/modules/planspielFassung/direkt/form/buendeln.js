@@ -1,6 +1,6 @@
 // Eine Ursache = eine Zeile (COORD2, 23.12.2026, Punkt A ; ANSCHLUSS-1223.md, A8). PUR.
 //  80 Kosten mit demselben Vorschlag, 1 340 Meldungen ohne Frist : dieselbe Sache steht einmal da, mit ihrer Zahl und der ganzen Liste (`mitglieder`).
-//  Nur die Anzeige der Häuser « Statistiker » und « Signale » : die Objekte der App (BAU) und ihre Kennungen bleiben, wie sie sind (`auch` führt jede zur Zeile).
+//  Nur die Anzeige (die Kosten beim « Statistiker », die Meldungen in jedem Haus) : die Objekte der App (BAU) und ihre Kennungen bleiben, wie sie sind (`auch` führt jede zur Zeile).
 import { L } from '../faelle/hilfe.js'
 
 const BETRAG = /[-+]?\d[\d.]*(?:,\d+)?\s*(?:€|Euro|EUR)|Betrag fehlt/g, RANG = { blockiert: 0, offen: 1, ohne: 2, ok: 3 }
@@ -30,7 +30,7 @@ function auskunft(l) {
 
 /** @returns die Objekte des Hauses ; gleiche Ursache in derselben Stufe zu einer Zeile mit `auch: [id]` und `mitglieder: [[Name, Grund, Frist, Kennung]]` */
 export function buendeln(objekte, haus) {
-  const A = ART[haus], alle = L(objekte); if (!A) return alle
+  const A = ART[haus] || ART.signale, alle = L(objekte)   // dieselbe Meldung steht auch bei der Geschäftsführung, beim Administrator, beim Teamleiter : auch dort eine Zeile
   const wissen = haus === 'signale' ? alle.filter((o) => o.stufe === 'auskunft') : [], je = new Map()
   for (const o of alle) if (haus !== 'signale' || o.stufe !== 'auskunft') { const k = A.von(o) ? [o.stufe, o.zustand, A.ursache(o), geste(o)].join('||') : `id:${o.id}`; if (!je.has(k)) je.set(k, []); je.get(k).push(o) }
   return [...[...je.values()].map((l) => {

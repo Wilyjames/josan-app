@@ -2,7 +2,7 @@
 //  SIGNAL-STANDARD (C2-STUFE4, 23.12.2026, ordre COORD2 ; ordre 91 du Chef : « tout réglé au standard »).
 //  Des DONNÉES et des lectures pures : aucun import d'écran, aucun réseau, aucune écriture.
 //   · WEITERE  : les types que la cloche peut écrire et que signalPlan.js ne connaît pas → nom, maison, geste, délai ;
-//   · KLASSEN  : LE seul endroit où vivent les délais standard (un Soll : l'Administrator les change, voir signalFristenSetzen) ;
+//   · KLASSEN  : LE seul endroit où vivent les délais standard (un Soll : l'Administrator les change, voir SIGNAL_FRISTEN) ;
 //   · PLAN_KLASSE : les 66 signaux du plan sans délai, et les deux que la règle change (Absage, Notfall).
 //  signalPlan.js n'est PAS touché : ses `frist` règlent les relances et l'escalade du serveur ; un délai ajouté là-bas ferait partir des
 //  rappels à de vraies personnes. Ici, un délai ne sert qu'à MONTRER ce qui est dû. Un type de paie n'a pas de ligne ici.
@@ -13,9 +13,9 @@
 export const KLASSEN = Object.freeze(Object.fromEntries(Object.entries({
   sofort: { name: "Sicherheit und Notfall", mass: { std: 0 }, wort: "sofort", grund: "Es geht um die Sicherheit von Menschen oder um einen Ausfall der App." },
   absage: { name: "Absage", mass: { std: 2 }, wort: "innerhalb von 2 Stunden", grund: "Je früher wir es wissen, desto eher finden wir Ersatz.", regel: { einheit: "stunden", hier: 2 } },
-  vortag: { name: "Hindert eine Schicht", mass: { vortag: 1, uhr: 16 }, wort: "am Vortag bis 16:00 Uhr", grund: "Danach kann niemand die Schicht von morgen noch retten." },
+  vortag: { name: "Hindert eine Schicht", mass: { vortag: 1, uhr: 16 }, wort: "am Vortag bis 16:00 Uhr", grund: "Danach kann niemand die Schicht von morgen noch retten.", regel: { einheit: "tage", hier: 1 } },
   person: { name: "Eine Person wartet", mass: { wt: 1 }, wort: "innerhalb von 1 Arbeitstag", grund: "Jemand hat gefragt und wartet auf eine Antwort.", regel: { einheit: "werktage", hier: 1 } },
-  bericht: { name: "Tagesbericht", mass: { tage: 1, uhr: 10 }, wort: "am nächsten Tag bis 10:00 Uhr", grund: "Der Bericht von gestern steuert die Arbeit von heute." },
+  bericht: { name: "Tagesbericht", mass: { tage: 1, uhr: 10 }, wort: "am nächsten Tag bis 10:00 Uhr", grund: "Der Bericht von gestern steuert die Arbeit von heute.", regel: { einheit: "tage", hier: 1 } },
   ln: { name: "Leistungsnachweis", mass: { wt: 3, abEnde: true }, wort: "3 Arbeitstage nach dem Einsatz", grund: "Ohne Nachweis gibt es keine Rechnung.", regel: { einheit: "werktage", hier: 3 } },
   ablauf: { name: "Papier läuft ab", mass: { ablauf: [60, 30, 14, 7] }, wort: "60, 30, 14 und 7 Tage vor dem Ablauf", grund: "Ein neues Papier braucht Zeit." },
   daten: { name: "Angabe fehlt", mass: { tage: 7 }, wort: "innerhalb von 7 Tagen", grund: "Es hält heute niemanden auf, aber die Zahlen bleiben unvollständig.", regel: { einheit: "tage", hier: 7 } },
@@ -293,29 +293,34 @@ const FAMILIE = [[/^(fz_|fahrzeug)/, "Meldung zu einem Fahrzeug"], [/^fahrgemein
 export const familienName = (typ) => (FAMILIE.find(([re]) => re.test(String(typ || ""))) || [null, "Meldung"])[1];
 
 // ---- Le Soll de l'Administrator ----------------------------------------------------------------------------------------------------
+/** Clé : les délais standard paraissent dans le Regler (onglet « Fristen ») et ceux que l'Administrator y pose valent. AUS : le standard d'ici. */
+export const SIGNAL_FRISTEN_SCHALTER = "zwilling:signal_fristen_1223";
 /** Dans zwilling_frist (la porte des Fristen, zwilling_frist_setzen) : une classe « signal:<classe> », ou un seul signal « signal:<classe>:<typ> ». */
 export const FRIST_ART = "relance";
 export const fristElement = (klasse, typ = null) => `signal:${klasse}${typ ? `:${typ}` : ""}`;
-/** Les lignes du Regler : seulement ce qui se règle avec UN nombre (les moments fixes, 16:00 la veille, paliers, restent dans KLASSEN). */
+/** Les lignes du Regler : ce qui se règle avec UN nombre. « sofort » n'en a pas ; les paliers d'un papier ont déjà leurs lignes (TÜV, Führerschein, Nachweis). */
 export const SIGNAL_FRISTEN = Object.freeze(Object.values(KLASSEN).filter((k) => k.regel).map((k) => Object.freeze({ art: FRIST_ART, element: fristElement(k.id), einheit: k.regel.einheit, hier: k.regel.hier, wo: `Störungen: ${k.name}` })));
-let GESETZT = [];
-/** Les Fristen lues par l'app (fristenWirken.js#fristenSetzen). null : le standard vaut. */
-export function signalFristenSetzen(liste) { GESETZT = Array.isArray(liste) ? liste.filter((f) => f && f.art === FRIST_ART && f.aktiv !== false && (f.portee || "firma") === "firma" && /^signal:/.test(f.element || "")) : []; }
 /** clé, un, plusieurs (« innerhalb von … »), plusieurs (« … nach dem Einsatz »). */
 const EINHEIT = { stunden: ["std", "1 Stunde", "Stunden", "Stunden"], werktage: ["wt", "1 Arbeitstag", "Arbeitstagen", "Arbeitstage"], tage: ["tage", "1 Tag", "Tagen", "Tage"] };
-function gesetzt(klasse, typ, liste) {
-  const f = [fristElement(klasse, typ), fristElement(klasse)].map((e) => liste.find((x) => x.element === e)).find(Boolean), e = f && EINHEIT[f.einheit], w = f ? Number(f.wert) : NaN;
+const viele = (w) => String(w).replace(".", ",");
+function gesetzt(K, typ, liste) {
+  const l = (Array.isArray(liste) ? liste : []).filter((f) => f && f.art === FRIST_ART && f.aktiv !== false && (f.portee || "firma") === "firma");
+  const f = K.regel && [fristElement(K.id, typ), fristElement(K.id)].map((e) => l.find((x) => x.element === e)).find(Boolean), e = f && EINHEIT[f.einheit], w = f ? Number(f.wert) : NaN;
   if (!e || !(w > 0)) return null;
-  return { mass: { ...(KLASSEN[klasse].mass.abEnde ? { abEnde: true } : {}), [e[0]]: w }, wort: KLASSEN[klasse].mass.abEnde ? `${w === 1 ? e[1] : `${w} ${e[3]}`} nach dem Einsatz` : `innerhalb von ${w === 1 ? e[1] : `${w} ${e[2]}`}` };
+  if (K.mass.uhr) {   // un jour et une heure : seul le nombre de jours entiers se règle
+    if (f.einheit !== "tage" || !Number.isInteger(w)) return null;
+    return K.mass.vortag ? { mass: { vortag: w, uhr: K.mass.uhr }, wort: w === 1 ? K.wort : `${w} Tage vorher bis ${K.mass.uhr}:00 Uhr` } : { mass: { tage: w, uhr: K.mass.uhr }, wort: w === 1 ? K.wort : `nach ${w} Tagen bis ${K.mass.uhr}:00 Uhr` };
+  }
+  return K.mass.abEnde ? { mass: { [e[0]]: w, abEnde: true }, wort: `${w === 1 ? e[1] : `${viele(w)} ${e[3]}`} nach dem Einsatz` } : { mass: { [e[0]]: w }, wort: `innerhalb von ${w === 1 ? e[1] : `${viele(w)} ${e[2]}`}` };
 }
 
 /**
- * Ce qu'il faut savoir d'un type de la cloche. `plan` = sa ligne dans signalPlan.js (ou null).
- * → { klasse, auskunft, frist: { mass, wort, standard, grund } } ; `klasse` null : le délai du plan vaut (plan.frist).
+ * Ce qu'il faut savoir d'un type de la cloche. `plan` = sa ligne dans signalPlan.js (ou null) ; `liste` = les Fristen réglées (zwilling_fristen_wirksam), ou null.
+ * → { klasse, auskunft, mass, wort, standard, grund } ; `klasse` null : le délai du plan vaut (`mass` = plan.frist, `wort` null).
  */
-export function einordnung(typ, plan = null, liste = GESETZT) {
-  const klasse = plan ? PLAN_KLASSE[plan.typ] || (plan.frist ? null : "person") : (WEITERE[typ] || { klasse: ERGEBNIS.test(String(typ || "")) ? "auskunft" : "person" }).klasse;
-  if (!klasse) return { klasse: null, auskunft: false, frist: { mass: plan.frist, wort: null, standard: false, grund: null } };
-  const K = KLASSEN[klasse], g = K.mass ? gesetzt(klasse, plan ? plan.typ : typ, liste) : null;
-  return { klasse, auskunft: klasse === "auskunft", frist: { mass: g ? g.mass : K.mass, wort: g ? g.wort : K.wort, standard: !g, grund: K.grund } };
+export function einordnung(typ, plan = null, liste = null) {
+  const klasse = plan ? PLAN_KLASSE[plan.typ] || (plan.frist ? null : "person") : (Object.prototype.hasOwnProperty.call(WEITERE, typ) ? WEITERE[typ] : { klasse: ERGEBNIS.test(String(typ || "")) ? "auskunft" : "person" }).klasse;
+  if (!klasse) return { klasse: null, auskunft: false, mass: plan.frist, wort: null, standard: false, grund: null };
+  const K = KLASSEN[klasse], g = gesetzt(K, plan ? plan.typ : typ, liste);
+  return { klasse, auskunft: klasse === "auskunft", mass: g ? g.mass : K.mass, wort: g ? g.wort : K.wort, standard: !g, grund: K.grund };
 }
