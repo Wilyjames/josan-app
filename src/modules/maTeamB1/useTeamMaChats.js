@@ -59,13 +59,13 @@ export function useTeamMaChats({ data, name, me, msgs = [], marke = 0, jetzt = n
 }
 
 /** Le héros « Heute » : la Schicht du jour, les points ouverts de Für dich, et « Ich bin da » (D2). */
-import { tagesStand, anwesenDerSchicht } from "../maHeute/tagesStand.js"; import { useAnwesen } from "../maHeute/useAnwesen.js"; import { vorOrtZuFrueh } from "../maHeute/vorOrtAb.js";
-import { heldOhneEinsatz, naechsteSchicht, laufendeSchicht, schichtZeit } from "./heldImmer.js";
+import { tagesStand, anwesenDerSchicht } from "../maHeute/tagesStand.js"; import { useAnwesenLesen } from "../maHeute/useAnwesen.js"; import { praesenzNeuLesen, praesenzUnklar } from "../maHeute/praesenzUngelesen.js"; import { vorOrtZuFrueh } from "../maHeute/vorOrtAb.js"; import { letzterPlanText } from "../ma-design/letzterPlan.js"; import { useFreiUngewiss } from "../ma-design/nichtGeladenStand.js";
+import { heldOhneEinsatz, heldPlanFehlt, naechsteSchicht, laufendeSchicht, schichtZeit } from "./heldImmer.js";
 
 export function useTeamMaHeld({ data, name, me, nurLesen = false, toast = null, eigeneLesung = true }) {
-  const alleSchichten = useMaSchichten(data, name);
+  const alleSchichten = useMaSchichten(data, name), ungewiss = useFreiUngewiss(data && data.weeks);
   const baustellen = useMaBaustellen(data, name);
-  const sa = useSonstigeAntraege(); const anwesen = useAnwesen((me && me.id) || "");
+  const sa = useSonstigeAntraege(); const [anwesen, anwesenLesen] = useAnwesenLesen((me && me.id) || "");
   const [offen, setOffen] = useState({ n: 0, ue: 0 });
   const [busy, setBusy] = useState(false);
   const s = useMemo(() => laufendeSchicht(alleSchichten, new Date(), { tagFehler: checkinTagFehler, findetStatt: schichtFindetStatt, heutige: heutigeSchicht }), [alleSchichten]);   // rev-mateam X3
@@ -81,17 +81,18 @@ export function useTeamMaHeld({ data, name, me, nurLesen = false, toast = null, 
   const ref = s && me ? checkinRef({ tag: s.weekTag }, { block: s.block, tag: s.tag }, me.id) : null;
   const stPlan = s && me ? tagesStand({ anw: anwesenDerSchicht(anwesen, { weekTag: s.weekTag, block: s.block, tag: s.tag, name }) }) : null;   // MA-1 (23.12) : « Vor Ort » dit au Plan
   const da = ref ? schonEingecheckt(sa.checkins, ref) || !!(stPlan && stPlan.st !== "unterwegs") : false;
+  const unklar = !!ref && !da && praesenzUnklar(anwesen, schichtStartIso(s.datum, s.uhrzeit));   // présence pas lue : relire avant d'écrire une arrivée trop tardive
   const checkin = useCallback(async () => {
     if (nurLesen || !ref || busy || !s) return;
-    setBusy(true);
+    setBusy(true); if (unklar) { try { await praesenzNeuLesen(); await anwesenLesen(); } finally { setBusy(false); } return; }
     try {
       await checkinAusfuehren({ sa, me, nurLesen, toast, tagFehler: checkinTagFehler(s.datum, new Date(), schichtZeit(s)),
         schicht: { ref, startIso: schichtStartIso(s.datum, s.uhrzeit), baustelle: s.baustelle } });
     } finally { setBusy(false); }
-  }, [nurLesen, ref, busy, s, sa, me, toast]);
+  }, [nurLesen, ref, busy, s, sa, me, toast, unklar, anwesenLesen]);
   // FIX-TEAM 09.11 (ordre de Proprietaire) : la carte verte TOUJOURS — sans Einsatz aujourd'hui, la variante « Heute kein Einsatz »
-  const held = s ? { konvId: bau ? bau.id : null, zeit: s.uhrzeit || "", titel: String(s.baustelle || ""), ort: String(s.funktion || ""), offen: offen.n, ueberfaellig: offen.ue, da, busy, frueh: da ? null : vorOrtZuFrueh(schichtStartIso(s.datum, s.uhrzeit)) }
-    : { ...heldOhneEinsatz(naechsteSchicht(alleSchichten)), offen: offen.n, ueberfaellig: offen.ue, da: false, busy: false };
+  const held = s ? { konvId: bau ? bau.id : null, zeit: s.uhrzeit || "", titel: String(s.baustelle || ""), ort: String(s.funktion || ""), offen: offen.n, ueberfaellig: offen.ue, da, busy, unklar, frueh: da ? null : vorOrtZuFrueh(schichtStartIso(s.datum, s.uhrzeit)) }
+    : { ...heldOhneEinsatz(naechsteSchicht(alleSchichten)), ...(ungewiss ? heldPlanFehlt(letzterPlanText((me && me.id) || "")) : null), offen: offen.n, ueberfaellig: offen.ue, da: false, busy: false };
   // B1-r5 : monde palette → le héros de team.png (texte et compte de l'image) ; le geste « Ich bin da » reste le vrai (da, busy)
   const pal = usePaletteTeam();
   const heldOut = pal ? { ...pal.held, konvId: held ? held.konvId : pal.held.konvId, da, busy, frueh: held.frueh || null } : held;

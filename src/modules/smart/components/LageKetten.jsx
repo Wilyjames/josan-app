@@ -9,8 +9,9 @@
 //  Trois états : non lu (« nicht gelesen », aucun chiffre), rien n'attend ce
 //  profil, ou la liste de ce qui l'attend avec la date depuis laquelle.
 // ============================================================
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import { nichtAllesGeladen, QUELLE } from "../../../lib/planUngelesen.js";
 import { anzeigeTag } from "../../../lib/dates.js";
+import { leerSatz, zahlOderStrich } from "../../../lib/planUngelesen.js";
 import { SCHRITT_WORT } from "../../ketten/wortlaut.js";
 
 const ART_WORT = Object.freeze({
@@ -25,14 +26,15 @@ const ART_WORT = Object.freeze({
  * @param {Function} [p.onGehZu] ({view, anker}) => void
  */
 export default function LageKetten({ ketten, ziel = null, onGehZu = null }) {
-  const k = ketten || null;
+  // MA-3 23.12 : une liste vide dont la lecture est tombée n'est pas « 0 läuft » : elle n'est pas lue.
+  const k = ketten && ketten.gelesen && !ketten.laeuft && !ketten.wartetAufDich.length && nichtAllesGeladen(QUELLE.ketten) ? { ...ketten, gelesen: false } : ketten || null;
   if (!k) return null;
   const oeffnen = onGehZu && ziel ? () => onGehZu({ view: ziel, anker: null }) : null;
   return (
     <section className="lage-ketten sx-karte" data-anker="lage.ketten" aria-labelledby="lage-ketten-t">
       <div className="sx-karte-kopf">
         <h3 className="sx-h" id="lage-ketten-t">{tt("Ketten")}</h3>
-        {k.gelesen ? <span className="sx-zaehler" data-anker="lage.ketten.laeuft">{k.laeuft} {tt("läuft")}</span> : null}
+        {k.gelesen ? <span className="sx-zaehler" data-anker="lage.ketten.laeuft">{zahlOderStrich(k.laeuft)} {tt("läuft")}</span> : null}
       </div>
       {!k.gelesen ? <p className="sx-leer" data-anker="lage.ketten.nicht-gelesen">{tt("Die Ketten wurden nicht gelesen.")}</p>
         : k.wartetAufDich.length ? (
@@ -52,7 +54,7 @@ export default function LageKetten({ ketten, ziel = null, onGehZu = null }) {
               </li>
             ))}
           </ul>
-        ) : <p className="sx-leer" data-anker="lage.ketten.leer">{tt("Keine Kette wartet auf dich.")}</p>}
+        ) : <p className="sx-leer" data-anker="lage.ketten.leer">{tt(leerSatz("Keine Kette wartet auf dich."))}</p>}
       {k.gelesen && k.wartetAufAndere ? (
         <p className="sx-leer" data-anker="lage.ketten.andere">{k.wartetAufAndere} {tt(k.wartetAufAndere === 1 ? "Kette wartet auf ein anderes Profil." : "Ketten warten auf andere Profile.")}</p>
       ) : null}

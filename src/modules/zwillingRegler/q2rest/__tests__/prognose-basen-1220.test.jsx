@@ -140,7 +140,7 @@ describe("③ clé AUS = l'octet de la prod 437ee538df", () => {
     expect(prod(KARTE).length).toBeGreaterThan(5000);
     expect(aktuell(KARTE)).toBe(prod(KARTE));
   });
-  it("Vorausblick.jsx = la prod + six éditions nommées (maFunktionen, dossierGelesen, deux imports, un « {null} » clé AUS, une carte de plus clé AUS)", () => {
+  it("Vorausblick.jsx = la prod + six éditions nommées (maFunktionen, dossierGelesen, maFunktionen, deux imports, un « {null} » clé AUS, une carte de plus clé AUS)", () => {
     const a = 'import { prognoseIstAn } from "../../q2rest/prognoseIst.js"; import PrognoseIstKarte from "../../q2rest/PrognoseIstKarte.jsx";';
     const b = "<>{karte}<PrognoseIstKarte v={vg} /></>";
     const p = prod(VORAUS);
@@ -153,7 +153,10 @@ describe("③ clé AUS = l'octet de la prod 437ee538df", () => {
       // C2-VITESSE 23.12 : le même calcul une seule fois par passage (r repris au lieu d'un second vorausblickRechnen), la semaine lue en mémoire (même liste)
       .replace("{ const r = vorausblickRechnen(q(), f); if (lebt)", "const r = vorausblickRechnen(q(), f); { if (lebt)").replace("d: vorausblickRechnen(qv, f), ", "d: r, ")
       .replace("{ weekEinsaetze }]", "{ weekEinsaetzeGemerkt }]").replace('import("../../../../lib/woche.js")]);', 'import("../../../../lib/weekEinsaetzeCache.js")]);').replace("weekEinsaetze(w).length", "weekEinsaetzeGemerkt(w).length");
-    const mitR8 = R8.reduce((x, [alt, neu]) => { expect(x.split(alt)).toHaveLength(2); return x.replace(alt, () => neu); }, erwartet);
+    const mitR8 = R8.reduce((x, [alt, neu]) => { expect(x.split(alt)).toHaveLength(2); return x.replace(alt, () => neu); }, erwartet)
+      // MA-3 23.12 : « Kein … » nur, wenn der Plan gelesen ist (lib/planUngelesen.js#leerSatz)
+      .replace('import { useEffect, useRef, useState } from "react";', (x) => 'import { leerSatz } from "../../../../lib/planUngelesen.js"; ' + x)
+      .replace('tt("Kein Bedarf in den nächsten 4 Wochen geplant.")', 'tt(leerSatz("Kein Bedarf in den nächsten 4 Wochen geplant."))').replace('tt("Kein Nachweis läuft vor einem geplanten Einsatz ab.")', 'tt(leerSatz("Kein Nachweis läuft vor einem geplanten Einsatz ab."))');
     // C2 23.12 (C2-BAUSTELLE-GANZ) : ein nicht gelesenes Personaldossier zählt nicht als leer — ein Import, eine Bedingung
     const c2 = (x) => { expect(x).toContain(' import { dossierGelesen } from "../../../verwaltung/dossierGelesen.js";'); expect(x).toContain("abl = q && q.vw && !dossierGelesen(vw) ? null : vorschau({ weeks");
       return x.replace(' import { dossierGelesen } from "../../../verwaltung/dossierGelesen.js";', "").replace("abl = q && q.vw && !dossierGelesen(vw) ? null : vorschau({ weeks", "abl = vorschau({ weeks"); };

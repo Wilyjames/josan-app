@@ -49,7 +49,7 @@ export const SCHUTZ_TEXT = Object.freeze({
   meldungTitel: "Bestätigte Schicht geändert",
   meldung: "Deine bestätigte Schicht wurde dir abgenommen / geändert. Du bist dafür nicht mehr eingeplant.",
   zeileVor: "Schicht am",
-  zeileNach: "geändert – nicht mehr für dich eingeplant", zeileWartet: "zurzeit zurückgehalten – du stehst weiter im Plan. Frag deine Disposition, zum Beispiel ob ein Nachweis abgelaufen ist.",
+  zeileNach: "geändert – nicht mehr für dich eingeplant", zeileWartet: "zurzeit zurückgehalten – du stehst weiter im Plan. Frag deine Disposition, zum Beispiel ob ein Nachweis fehlt oder abgelaufen ist.",
   // R9 (19.11) : le motif quand la case est VIDÉE (personne d'autre n'est inscrit).
   ausgetragen: "Du bist aus dieser Schicht ausgetragen worden.",
 });
@@ -100,12 +100,12 @@ export function eintragDerSchicht(conf2, weekTag, person, bi, d, pi) {
 
 /** Parmi ceux qui quittent la case (`empfaengerWechsel(...).entfallen`), ceux dont conf2 dit
  *  « bestaetigt » pour cette Schicht. Rend [{ name, maId, eintrag }]. */
-export function bestaetigteVerlierer({ entfallen, conf2, weekTag, bi, d, pi }) {
+export function bestaetigteVerlierer({ entfallen, conf2, weekTag, bi, d, pi, abgesagt = null }) {   // Z5 23.12 : `abgesagt(person, bi, d, pi)` — « Kann nicht » après sa confirmation (planung:absage_im_plan_1223)
   const out = [];
   for (const p of entfallen || []) {
     if (!p || !clean(p.name)) continue;
     const eintrag = eintragDerSchicht(conf2, weekTag, p, bi, d, pi);
-    if (eintrag && eintrag.st === "bestaetigt") out.push({ name: clean(p.name), maId: clean(p.maId), eintrag });
+    if (eintrag && eintrag.st === "bestaetigt" && !(abgesagt && abgesagt(p, bi, d, pi))) out.push({ name: clean(p.name), maId: clean(p.maId), eintrag });
   }
   return out;
 }
@@ -160,9 +160,9 @@ export function entzugMeldung({ maId, ort, wi, weekTag, bi, grund = "" }, tt = i
  *  n'écrit rien maintenant) ; `false` s'il laisse passer (AUS, personne de confirmé, ou
  *  second passage après « Trotzdem ändern »). Sur « Trotzdem ändern », `weiter()` est rejoué
  *  avec `durch.current = true` ; sur « Abbrechen », rien. */
-export function schutzTor({ durch, conf2, week, bi, pi, d, entfallen, frage, tt = id, weiter }) {
+export function schutzTor({ durch, conf2, week, bi, pi, d, entfallen, frage, tt = id, weiter, abgesagt = null }) {
   if ((durch && durch.current) || !schichtSchutzAn() || !week) return false;
-  const v = bestaetigteVerlierer({ entfallen, conf2, weekTag: week.tag, bi, d, pi });
+  const v = bestaetigteVerlierer({ entfallen, conf2, weekTag: week.tag, bi, d, pi, abgesagt });
   if (!v.length) return false;
   Promise.resolve(frage(schutzFrage(v, schichtOrt({ week, bi, d, eintrag: v[0].eintrag }), tt))).then((ok) => {
     if (!ok) return;
@@ -215,7 +215,7 @@ export function zieleAusAktionen(week, aktionen) {
 
 /** Parmi des cases qui vont perdre leur personne, celles que cette personne avait
  *  CONFIRMÉES (conf2 « bestaetigt »). Une case n'est comptée qu'une fois. */
-export function bestaetigteZiele({ conf2, week, ziele }) {
+export function bestaetigteZiele({ conf2, week, ziele, abgesagt = null }) {
   if (!week) return [];
   const gesehen = new Set(); const out = [];
   for (const z of ziele || []) {
@@ -223,7 +223,7 @@ export function bestaetigteZiele({ conf2, week, ziele }) {
     const k = `${z.bi}:${z.pi}:${z.d}`;
     if (gesehen.has(k)) continue;
     const eintrag = eintragDerSchicht(conf2, week.tag, z.person, z.bi, z.d, z.pi);
-    if (!eintrag || eintrag.st !== "bestaetigt") continue;
+    if (!eintrag || eintrag.st !== "bestaetigt" || (abgesagt && abgesagt(z.person, z.bi, z.d, z.pi))) continue;
     gesehen.add(k);
     out.push({ bi: z.bi, pi: z.pi, d: z.d, name: clean(z.person.name), maId: clean(z.person.maId), eintrag });
   }
@@ -250,9 +250,9 @@ export function mengenHinweis(liste, week, tt = id) {
 
 /** Pour une boîte de suppression qui EXISTE déjà : AUS → "" (rien n'est calculé) ; AN → `vor`
  *  + le compte des Schichten confirmées touchées, ou "" s'il n'y en a aucune. */
-export function schutzZusatz({ conf2, week, ziele, tt = id, vor = " · " }) {
+export function schutzZusatz({ conf2, week, ziele, tt = id, vor = " · ", abgesagt = null }) {
   if (!schichtSchutzAn() || !week) return "";
-  const h = mengenHinweis(bestaetigteZiele({ conf2, week, ziele: typeof ziele === "function" ? ziele() : ziele }), week, tt);
+  const h = mengenHinweis(bestaetigteZiele({ conf2, week, ziele: typeof ziele === "function" ? ziele() : ziele, abgesagt }), week, tt);
   return h ? vor + h : "";
 }
 
@@ -271,9 +271,9 @@ export function mengenFrage(liste, week, tt = id) {
  *  « Trotzdem ändern », avec `durch.current = true` le temps de l'appel (les cases ne
  *  redemandent pas une à une). AUS ou aucune case confirmée : `false`, rien n'est calculé
  *  au-delà de la clé. `ziele` peut être une fonction (calculée seulement sous AN). */
-export function schutzMengeTor({ durch, conf2, week, ziele, frage, tt = id, weiter }) {
+export function schutzMengeTor({ durch, conf2, week, ziele, frage, tt = id, weiter, abgesagt = null }) {
   if ((durch && durch.current) || !schichtSchutzAn() || !week) return false;
-  const liste = bestaetigteZiele({ conf2, week, ziele: typeof ziele === "function" ? ziele() : ziele });
+  const liste = bestaetigteZiele({ conf2, week, ziele: typeof ziele === "function" ? ziele() : ziele, abgesagt });
   if (!liste.length) return false;
   Promise.resolve(frage(mengenFrage(liste, week, tt))).then((ok) => {
     if (!ok) return;

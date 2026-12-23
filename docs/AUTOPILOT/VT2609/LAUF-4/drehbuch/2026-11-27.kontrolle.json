@@ -386,7 +386,7 @@
     "anker": [
      "mitarbeiter-tausch-antwort"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:488 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.tauschKollegeAntwort : ansicht « ma », chemin « Mitarbeiter-App › Anträge › Antwort sur une demande de Tausch (✓ Ich tausche mit dir) »"
+    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:489 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.tauschKollegeAntwort : ansicht « ma », chemin « Mitarbeiter-App › Anträge › Antwort sur une demande de Tausch (✓ Ich tausche mit dir) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-tausch-antwort"
@@ -665,7 +665,7 @@
     "anker": [
      "mitarbeiter-tausch-antwort"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:488 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.tauschKollegeAntwort : ansicht « ma », chemin « Mitarbeiter-App › Anträge › Antwort sur une demande de Tausch (✓ Ich tausche mit dir) »"
+    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:489 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.tauschKollegeAntwort : ansicht « ma », chemin « Mitarbeiter-App › Anträge › Antwort sur une demande de Tausch (✓ Ich tausche mit dir) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-tausch-antwort"
@@ -5673,9 +5673,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#baustelleCascade.verwaisteBaustellendatenBereinigen (src/lib/baustelleCascade.js:3033)",
+   "herkunft": "src/diagnose/gate-sweep.json#baustelleCascade.verwaisteBaustellendatenBereinigen (src/lib/baustelleCascade.js:3034)",
    "tor": "baustelleCascade.verwaisteBaustellendatenBereinigen",
-   "torOrt": "src/lib/baustelleCascade.js:3033",
+   "torOrt": "src/lib/baustelleCascade.js:3034",
    "eingabe": {
     "weeks": "props.data?.weeks — les semaines ACTUELLEMENT CHARGÉES par l'écran au moment du clic (DiagnoseView.jsx:902), pas nécessairement toute l'histoire du plan",
     "wer": "Inhaber"
@@ -5727,7 +5727,7 @@
      "porte": "baustelleCascade.verwaisteBaustellendatenBereinigen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/baustelleCascade.js:3033",
+     "zeile": "src/lib/baustelleCascade.js:3034",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -5827,9 +5827,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#baustelleCascade.verwaisteBaustellendatenBereinigen (src/lib/baustelleCascade.js:3033)",
+   "herkunft": "src/diagnose/gate-sweep.json#baustelleCascade.verwaisteBaustellendatenBereinigen (src/lib/baustelleCascade.js:3034)",
    "tor": "baustelleCascade.verwaisteBaustellendatenBereinigen",
-   "torOrt": "src/lib/baustelleCascade.js:3033",
+   "torOrt": "src/lib/baustelleCascade.js:3034",
    "eingabe": {
     "weeks": "props.data?.weeks — les semaines ACTUELLEMENT CHARGÉES par l'écran au moment du clic (DiagnoseView.jsx:902), pas nécessairement toute l'histoire du plan",
     "wer": "Einsatzleitung",
@@ -5840,7 +5840,7 @@
      "filter": {
       "key": "eq.backup:admin_reset:latest"
      },
-     "quelle": "src/lib/baustelleCascade.js:3078"
+     "quelle": "src/lib/baustelleCascade.js:3079"
     }
    },
    "erwartet": {
@@ -5864,7 +5864,7 @@
      "porte": "baustelleCascade.verwaisteBaustellendatenBereinigen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/baustelleCascade.js:3040",
+     "zeile": "src/lib/baustelleCascade.js:3041",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Zum vollständigen Löschen einer Baustelle fehlt das Recht „Baustelle überall löschen“.",
@@ -5914,9 +5914,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#baustelleCascade.verwaisteBaustellendatenBereinigen (src/lib/baustelleCascade.js:3033)",
+   "herkunft": "src/diagnose/gate-sweep.json#baustelleCascade.verwaisteBaustellendatenBereinigen (src/lib/baustelleCascade.js:3034)",
    "tor": "baustelleCascade.verwaisteBaustellendatenBereinigen",
-   "torOrt": "src/lib/baustelleCascade.js:3033",
+   "torOrt": "src/lib/baustelleCascade.js:3034",
    "eingabe": {
     "_zweitesOnglet": {
      "gelesenVor": "2026-11-27|master|passage|baustelleCascade.verwaisteBaustellendatenBereinigen#kontrolle"
@@ -5929,7 +5929,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: backup:admin_reset:latest",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/lib/baustelleCascade.js:3078"
+      "clefQuelle": "src/lib/baustelleCascade.js:3079"
      },
      {
       "was": "état final",
@@ -5959,14 +5959,14 @@
      "porte": "baustelleCascade.verwaisteBaustellendatenBereinigen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/lib/baustelleCascade.js:3078",
+     "zeile": "src/lib/baustelleCascade.js:3079",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: backup:admin_reset:latest",
-      "clefQuelle": "src/lib/baustelleCascade.js:3078"
+      "clefQuelle": "src/lib/baustelleCascade.js:3079"
      },
      "endzustand": "Pas un objet versionné : la liste de candidats est recalculée en lecture à chaque appel depuis les magasins réels ; un second onglet ouvert avant le passage verrait le même effet que `doppel` ci-dessus, pas une collision de version nommée (aucun champ `version` n'est comparé dans ce chemin)."
     }
@@ -14873,9 +14873,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#baustelleCascade.verwaisteBaustellendatenBereinigen (src/lib/baustelleCascade.js:3033)",
+   "herkunft": "src/diagnose/gate-sweep.json#baustelleCascade.verwaisteBaustellendatenBereinigen (src/lib/baustelleCascade.js:3034)",
    "tor": "baustelleCascade.verwaisteBaustellendatenBereinigen",
-   "torOrt": "src/lib/baustelleCascade.js:3033",
+   "torOrt": "src/lib/baustelleCascade.js:3034",
    "eingabe": {
     "weeks": "props.data?.weeks — les semaines ACTUELLEMENT CHARGÉES par l'écran au moment du clic (DiagnoseView.jsx:902), pas nécessairement toute l'histoire du plan",
     "wer": "Inhaber",
@@ -14886,7 +14886,7 @@
      "filter": {
       "key": "eq.backup:admin_reset:latest"
      },
-     "quelle": "src/lib/baustelleCascade.js:3078"
+     "quelle": "src/lib/baustelleCascade.js:3079"
     }
    },
    "erwartet": {
@@ -14910,7 +14910,7 @@
      "porte": "baustelleCascade.verwaisteBaustellendatenBereinigen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/lib/baustelleCascade.js:3040",
+     "zeile": "src/lib/baustelleCascade.js:3041",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Zum vollständigen Löschen einer Baustelle fehlt das Recht „Baustelle überall löschen“.",
@@ -18618,9 +18618,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.tankbelegDateiLoeschen (src/modules/ln/managementRepository.js:1063)",
+   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.tankbelegDateiLoeschen (src/modules/ln/managementRepository.js:1065)",
    "tor": "lnManagementRepository.tankbelegDateiLoeschen",
-   "torOrt": "src/modules/ln/managementRepository.js:1063",
+   "torOrt": "src/modules/ln/managementRepository.js:1065",
    "eingabe": {
     "belegId": "tankbeleg-anfrage-nr-6",
     "dateiId": "datei-tankbeleg-anfrage-nr-6",
@@ -18680,7 +18680,7 @@
      "porte": "lnManagementRepository.tankbelegDateiLoeschen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/ln/managementRepository.js:1294",
+     "zeile": "src/modules/ln/managementRepository.js:1296",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -18688,7 +18688,7 @@
      "porte": "lnManagementRepository.tankbelegDateiLoeschen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/ln/managementRepository.js:1091",
+     "zeile": "src/modules/ln/managementRepository.js:1093",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -18698,7 +18698,7 @@
      "porte": "lnManagementRepository.tankbelegDateiLoeschen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/ln/managementRepository.js:1076",
+     "zeile": "src/modules/ln/managementRepository.js:1078",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "le rejeu ne réécrit pas le billet de corbeille déjà posé : le Beleg garde sa première pièce, son premier motif et dateiGeloescht true ; une ligne de Verlauf s'ajoute",
@@ -18708,7 +18708,7 @@
      "porte": "lnManagementRepository.tankbelegDateiLoeschen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/ln/managementRepository.js:1098",
+     "zeile": "src/modules/ln/managementRepository.js:1100",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "datei_geloescht",
@@ -22686,9 +22686,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.tankbelegDateiWiederherstellen (src/modules/ln/managementRepository.js:1109)",
+   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.tankbelegDateiWiederherstellen (src/modules/ln/managementRepository.js:1111)",
    "tor": "lnManagementRepository.tankbelegDateiWiederherstellen",
-   "torOrt": "src/modules/ln/managementRepository.js:1109",
+   "torOrt": "src/modules/ln/managementRepository.js:1111",
    "eingabe": {
     "belegId": "tankbeleg-anfrage-nr-6",
     "akteur": "LN-Management",
@@ -22743,7 +22743,7 @@
      "porte": "lnManagementRepository.tankbelegDateiWiederherstellen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/ln/managementRepository.js:1294",
+     "zeile": "src/modules/ln/managementRepository.js:1296",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -22751,7 +22751,7 @@
      "porte": "lnManagementRepository.tankbelegDateiWiederherstellen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/ln/managementRepository.js:1109",
+     "zeile": "src/modules/ln/managementRepository.js:1111",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée, la porte retrouve le Beleg avec sa pièce raccrochée et SON BILLET VIDE : korb est null et dateiId est posé, donc r vaut « schon » et elle rend { ok: true, unveraendert: true }, aucune écriture, aucune ligne de journal. Le second clic est NOMMÉ, pas avalé (la porte le dit elle-même : « second clic : rien », commentaire AB-122)",
@@ -22761,7 +22761,7 @@
      "porte": "lnManagementRepository.tankbelegDateiWiederherstellen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/ln/managementRepository.js:1109",
+     "zeile": "src/modules/ln/managementRepository.js:1111",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "datei_wiederhergestellt",
@@ -25543,9 +25543,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.tankbelegDateiLoeschen (src/modules/ln/managementRepository.js:1063)",
+   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.tankbelegDateiLoeschen (src/modules/ln/managementRepository.js:1065)",
    "tor": "lnManagementRepository.tankbelegDateiLoeschen",
-   "torOrt": "src/modules/ln/managementRepository.js:1063",
+   "torOrt": "src/modules/ln/managementRepository.js:1065",
    "eingabe": {
     "belegId": "tankbeleg-anfrage-nr-6",
     "dateiId": "datei-tankbeleg-anfrage-nr-6",
@@ -25849,9 +25849,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.tankbelegDateiWiederherstellen (src/modules/ln/managementRepository.js:1109)",
+   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.tankbelegDateiWiederherstellen (src/modules/ln/managementRepository.js:1111)",
    "tor": "lnManagementRepository.tankbelegDateiWiederherstellen",
-   "torOrt": "src/modules/ln/managementRepository.js:1109",
+   "torOrt": "src/modules/ln/managementRepository.js:1111",
    "eingabe": {
     "belegId": "tankbeleg-anfrage-nr-6",
     "akteur": "LN-Management",

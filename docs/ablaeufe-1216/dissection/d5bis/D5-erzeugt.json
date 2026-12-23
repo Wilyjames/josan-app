@@ -645,7 +645,7 @@
    "aktiv": true,
    "wo": [
     "src/modules/zwillingRegler/leitstand/laden.js:49",
-    "src/modules/zwillingRegler/leitstand/laden.js:190"
+    "src/modules/zwillingRegler/leitstand/laden.js:204"
    ]
   },
   {
@@ -681,7 +681,7 @@
    "aktiv": true,
    "wo": [
     "src/modules/zwillingRegler/leitstand/laden.js:51",
-    "src/modules/zwillingRegler/leitstand/laden.js:269"
+    "src/modules/zwillingRegler/leitstand/laden.js:306"
    ]
   },
   {
@@ -715,7 +715,7 @@
    "aktiv": true,
    "wo": [
     "src/modules/zwillingRegler/leitstand/laden.js:61",
-    "src/modules/zwillingRegler/leitstand/laden.js:298"
+    "src/modules/zwillingRegler/leitstand/laden.js:335"
    ]
   },
   {
@@ -1205,7 +1205,7 @@
    "notiz": null,
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingZustand/zustand.js:156"
+    "src/modules/zwillingZustand/zustand.js:158"
    ]
   },
   {
@@ -1856,7 +1856,7 @@
    "wo": [
     "src/modules/planspiel1215/host/einstellen/steuerung.js:208",
     "src/modules/planspiel1215/host/einstellen/steuerung.js:223",
-    "src/modules/planspiel1215/host/gestenBruecke.js:79"
+    "src/modules/planspiel1215/host/gestenBruecke.js:80"
    ]
   },
   {
@@ -3062,7 +3062,7 @@
    "ecran": "projekte/lnVersand/lnVersandDaten.js + cron ln-mail",
    "ausloeser": "appel de l'app ou du serveur",
    "profil": "lnb",
-   "recht": "supabase/functions/ln-mail/index.ts:158",
+   "recht": "supabase/functions/ln-mail/index.ts:159",
    "peutAussi": [
     "master",
     "chefin"
@@ -3237,11 +3237,11 @@
   {
    "id": "plan1222.autopilot_stufe",
    "titel": "Autopilot-Stufe in der Stadt setzen",
-   "schreibt": "RPC zwilling_autonomie_setzen über reglerPorten().autonomieSetzen ; Verlauf « zwilling_autonomie »",
+   "schreibt": "RPC zwilling_autonomie_setzen über reglerPorten().autonomieSetzen ; Verlauf de l'app (logEreignis)",
    "ecran": "Planspiel › Stadt › Autopilot",
    "ausloeser": "clic",
    "profil": "chefin",
-   "recht": "src/modules/planspiel1215/host/plan1222/ville-autopilot/lesen.js:52",
+   "recht": "src/modules/planspiel1215/host/plan1222/ville-autopilot/lesen.js:56",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -3250,8 +3250,8 @@
    "aktiv": true,
    "wo": [
     "src/modules/planspiel1215/host/plan1222/ville-autopilot/VilleAutopilot.jsx:58",
-    "src/modules/planspiel1215/host/plan1222/ville-autopilot/lesen.js:52",
-    "src/modules/planspiel1215/host/plan1222/ville-autopilot/lesen.js:42"
+    "src/modules/planspiel1215/host/plan1222/ville-autopilot/lesen.js:46",
+    "src/modules/planspiel1215/host/plan1222/ville-autopilot/lesen.js:56"
    ]
   }
  ],

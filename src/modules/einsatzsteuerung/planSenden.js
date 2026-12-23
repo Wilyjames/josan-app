@@ -890,7 +890,7 @@ export async function planAnAlleSenden({ week, wi, hinweise, stammdaten, wochen,
   if (!names.length) { const roh = eins || planSendenEinsaetze(week); const stumm = nurNeue ? planSendenLage({ week, waState, stammdaten, eins: roh, entfernt }).zuSenden : planEmpfaenger(roh); if (!stumm.length && maeAn) toast(tt("Niemand angesprochen"), "warn"); else if (stumm.length) toast(`${tt("Kein Plan gesendet")}: ${ohnePlanGrund(stumm, nachweis)}`, "info"); return false; }   //  11.11 (audit F2) : le bouton comptait ces hommes et restait muet   //  D5 (39) · tour 4 (P3), sous mae:client : jamais un clic muet
   if (!await bestaetigen({ titel: nurNeue ? tt("Nicht gesendete Schichten senden?") : tt("Einsatzplan an alle Eingeplanten senden?"), gefahr: false,
     text: `${names.length} ${names.length === 1 ? tt("eingeplante Person erhält eine App-Mitteilung.") : tt("eingeplante Mitarbeiter erhalten eine App-Mitteilung.")}`,
-    details: names.join(", "), okLabel: tt("Senden") })) return false;
+    details: [names.join(", "), zurueckText(nachweis)].filter(Boolean).join("\n"), okLabel: tt("Senden") })) return false;   // 23.12 : qui est retenu se lit avant le clic, pas seulement dans un avis de quelques secondes
   const now = new Date().toISOString(); const add = []; const ohneStamm = [];
   const ficheName = new Map();   //  Tour 2 (M3) : nom de cellule → nom de fiche, quand ils divergent
   names.forEach((n) => { const m = maeAn ? ficheFuer(stammdaten, n, einsaetze) : maByName(stammdaten, n); if (!m) { ohneStamm.push(n); return; }
@@ -937,7 +937,7 @@ export async function planAnAlleSenden({ week, wi, hinweise, stammdaten, wochen,
   //  les cloches suivent, et leur attente réseau ne retient plus l'écran.
   if (!waOk) toast(`${tt("Versand unvollständig")}: ${add.length} ${tt("Mitteilungen gesendet, aber die Sendezeit wurde nicht gespeichert — die Bestätigung bleibt gesperrt. Bitte erneut senden.")}`, "err");
   else toast((r.wartet ? `${tt("Plan für")} ${add.length} ${tt("Mitarbeiter")}: ${tt(WARTET_TEXT)}` : `Plan an ${add.length} Mitarbeiter gesendet (In-App-Mitteilung)`)
-    + (ohneStamm.length ? ` · 📵 ${ohneStamm.join(", ")} — ${tt("Keine Kontaktdaten hinterlegt")}` : ""));
+    + (ohneStamm.length ? ` · 📵 ${ohneStamm.join(", ")} — ${tt("Keine Kontaktdaten hinterlegt")}` : "") + (zurueckText(nachweis) ? ` · ${zurueckText(nachweis)}` : ""));
   //  UN avis par homme planifie, jamais un par case : `zuweisungAvise` plie
   //  les cinq jours d'un meme homme en une seule cloche. Un echec de la porte
   //  ne defait pas l'envoi — la Mitteilung, elle, est deja posee.
@@ -1117,7 +1117,7 @@ import { nachweisSperre } from "./nachweisSperre1213.js";   // Z1 N3 (13.12) : b
 export function ohnePlanGrund(namen, nachweis) {
   const zu = new Set(((nachweis && !nachweis.grund && nachweis.treffer) || []).map((t) => namensSchluessel(t.name)));
   const mit = namen.filter((n) => zu.has(namensSchluessel(n))), ohne = namen.filter((n) => !zu.has(namensSchluessel(n)));
-  return [mit.length ? `${mit.join(", ")} — ${tt("Nachweis abgelaufen")}` : "", ohne.length ? `${ohne.join(", ")} — ${tt("Abwesenheit genehmigt oder Schicht abgelehnt")}` : ""].filter(Boolean).join(" · ");
+  return [mit.length ? `${mit.join(", ")} — ${tt(nachweis.treffer.every((t) => t.fehlt) ? "Nachweis fehlt" : nachweis.treffer.some((t) => t.fehlt) ? "Nachweis fehlt oder abgelaufen" : "Nachweis abgelaufen")}` : "", ohne.length ? `${ohne.join(", ")} — ${tt("Abwesenheit genehmigt oder Schicht abgelehnt")}` : ""].filter(Boolean).join(" · ");
 }
 /** A1 (23.12.2026) : les Schichten que cet envoi RETIENT (Nachweis échu, sans motif de la direction), « clé de la personne|sid ».
  *  Sans elles, la copie envoyée se posait aussi sur la Schicht retenue : comptée « gesendet », visible au téléphone. null = rien de retenu. */
@@ -1130,3 +1130,10 @@ export function zurueckGehalten(week, nachweis) {
  *  jusqu'au rechargement, et le bouton proposait de renvoyer à tous. Même relecture ciblée que planung.js (R7, K11) : une saisie en cours passe avant. */
 const wocheNachlesen = (tag) => { setTimeout(() => { zustandNeuLesen(["plan:week:" + tag]).catch(() => {}); }, 1800); };
 import { zustandNeuLesen } from "../../lib/leseFehler.js";
+/** 23.12.2026 — « Zurückgehalten: Testa Eins (24.12., 25.12. · SiPo-Schein abgelaufen) » ; "" quand rien n'est retenu ou que la direction a motivé l'envoi. */
+export function zurueckText(nachweis) {
+  if (!nachweis || nachweis.grund || !(nachweis.treffer || []).length) return "";
+  const je = new Map();
+  for (const t of nachweis.treffer) { const g = je.get(t.name) || { tage: [], scheine: new Set(), fehlt: true }; const [, m, d] = String(t.datum).split("-"); g.tage.push(`${d}.${m}.`); (t.scheine || []).forEach((x) => g.scheine.add(x)); if (!t.fehlt) g.fehlt = false; je.set(t.name, g); }
+  return `${tt("Zurückgehalten")}: ${[...je].map(([n, g]) => `${n} (${[...new Set(g.tage)].join(", ")} · ${[...g.scheine].join(", ")} ${tt(g.fehlt ? "fehlt" : "abgelaufen")})`).join("; ")}`;
+}

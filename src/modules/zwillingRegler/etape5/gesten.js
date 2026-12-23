@@ -76,12 +76,12 @@ export function simulatorFuer(view, ansichten) {
  *     schwere (la pire), beste (le premier), simulator, geplant (la phrase n'est pas encore un comportement codé) }
  * `verhaltenAn` : bancs et scènes (sinon la clé zwilling:modul_verhalten_1213).
  */
-export function bandStand({ profil, view, welt, ansichten = [], jetzt = undefined, faelle = undefined, verhaltenAn = undefined } = {}) {
+export function bandStand({ profil, view, welt, ansichten = [], jetzt = undefined, faelle = undefined, verhaltenAn = undefined, lohn = null } = {}) {
   const m = modulFuer(view);
   if (!m || m.ohneBand) return null;
   let alle;
   try { alle = Array.isArray(faelle) ? faelle : entscheidungenFuer(profil, welt || {}); } catch { alle = []; }
-  const hier = nachEffekt(alle.filter((e) => e && e.ziel === view), jetzt);
+  const hier = nachEffekt([...(lohn ? [lohn] : []), ...alle.filter((e) => e && e.ziel === view && !(lohn && !lohn.nichtGemessen && e.regel === lohn.regel))], jetzt);   // `lohn` : lohnStand1223.js#lohnFall (clé éteinte : null)
   const gemessen = hier.filter((e) => !e.nichtGemessen);
   const bekannt = gemessen.map(stundenImSpiel).filter((h) => h != null);
   const schwere = gemessen.reduce((w, e) => ((SCHWERE_RANG[e.schwere] ?? 0) > (SCHWERE_RANG[w] ?? -1) ? e.schwere : w), null);
@@ -90,7 +90,7 @@ export function bandStand({ profil, view, welt, ansichten = [], jetzt = undefine
     faelle: hier, anzahl: gemessen.length, ungemessen: hier.length - gemessen.length,
     ...ladeStand(profil, view, welt, faelle),   // P1 23.12
     stunden: bekannt.length ? bekannt.reduce((a, b) => a + b, 0) : null,
-    schwere, beste: gemessen[0] || null, simulator: simulatorFuer(view, ansichten),
+    schwere, beste: gemessen[0] || (lohn && lohn.erst ? lohn : null), simulator: simulatorFuer(view, ansichten),
     geplant: satzStand(view, typeof verhaltenAn === "boolean" ? { an: verhaltenAn } : {}) !== "fait",
   };
 }

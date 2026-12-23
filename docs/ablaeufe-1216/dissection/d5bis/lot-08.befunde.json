@@ -39,9 +39,9 @@
      "ausfuehrung": {
       "1": "src/modules/zwillingRegler/verhalten/bandHandeln.js:134",
       "2": null,
-      "3": "src/modules/zwillingRegler/verhalten/bandHandeln.js:156",
-      "4": "src/modules/zwillingRegler/verhalten/bandHandeln.js:156",
-      "5": "src/modules/zwillingRegler/verhalten/bandHandeln.js:156"
+      "3": "src/modules/zwillingRegler/verhalten/bandHandeln.js:154",
+      "4": "src/modules/zwillingRegler/verhalten/bandHandeln.js:154",
+      "5": "src/modules/zwillingRegler/verhalten/bandHandeln.js:154"
      },
      "regler": {
       "wo": "Regler",
@@ -52,7 +52,7 @@
    ],
    "endSignal": {
     "name": "zwilling_band_gehandelt (Verlauf)",
-    "beleg": "src/modules/zwillingRegler/verhalten/bandHandeln.js:159"
+    "beleg": "src/modules/zwillingRegler/verhalten/bandHandeln.js:157"
    },
    "weiter": [],
    "weiter_soll": [
@@ -105,9 +105,9 @@
      "ausfuehrung": {
       "1": "src/modules/zwillingRegler/verhalten/bandHandeln.js:134",
       "2": null,
-      "3": "src/modules/zwillingRegler/verhalten/bandHandeln.js:156",
-      "4": "src/modules/zwillingRegler/verhalten/bandHandeln.js:156",
-      "5": "src/modules/zwillingRegler/verhalten/bandHandeln.js:156"
+      "3": "src/modules/zwillingRegler/verhalten/bandHandeln.js:154",
+      "4": "src/modules/zwillingRegler/verhalten/bandHandeln.js:154",
+      "5": "src/modules/zwillingRegler/verhalten/bandHandeln.js:154"
      },
      "regler": {
       "wo": "Regler",
@@ -118,7 +118,7 @@
    ],
    "endSignal": {
     "name": "zwilling_band_gehandelt (Verlauf)",
-    "beleg": "src/modules/zwillingRegler/verhalten/bandHandeln.js:159"
+    "beleg": "src/modules/zwillingRegler/verhalten/bandHandeln.js:157"
    },
    "weiter": [],
    "weiter_soll": [
@@ -1322,7 +1322,7 @@
    "beleg": "src/modules/zwillingRegler/verhalten/bandHandlungLn.js:71",
    "schreibt": "notificationsRepository.zurueckziehenAlle + Verlauf zwilling_band_rueckgaengig",
    "profil": "wie Auslöser",
-   "rechtZeile": "src/modules/zwillingRegler/verhalten/bandHandeln.js:162"
+   "rechtZeile": "src/modules/zwillingRegler/verhalten/bandHandeln.js:160"
   },
   {
    "id": "ln.lnAnfordern",
@@ -1340,10 +1340,10 @@
   },
   {
    "id": "zwilling.bandVerlauf",
-   "beleg": "src/modules/zwillingRegler/verhalten/bandHandeln.js:159",
+   "beleg": "src/modules/zwillingRegler/verhalten/bandHandeln.js:157",
    "schreibt": "Verlauf zwilling_band_gehandelt (akteur Zwilling)",
    "profil": "system/Zwilling im Namen des Nutzers",
-   "rechtZeile": "src/modules/zwillingRegler/verhalten/bandHandeln.js:149"
+   "rechtZeile": "src/modules/zwillingRegler/verhalten/bandHandeln.js:147"
   },
   {
    "id": "datencenter.anfrageErledigen",

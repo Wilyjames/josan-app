@@ -75,8 +75,7 @@ export const MZ_WURZELN = ["/src/modules/tagesbericht/index.js"];
 export const MA_SPAET = ["/src/modules/maTeamB1/TeamMaB1.jsx", "/src/modules/antraege/components/MaSonstigeAntraege.jsx",
   "/src/modules/chat/components/MaChatSchichten.jsx", "/src/modules/chat/components/AlleMitarbeiterKanal.jsx", "/src/modules/chat/components/TeamGruppen.jsx",
   "/src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx", "/src/modules/ma/MeineUnterschriften.jsx",
-  // 23.12.2026 : « Zeiterfassung — mein Team » du Sakra est entrée dans la réserve hors ligne (ma-vorrat.mjs), mais vivait dans geteilt-spaet : la réserve prenait tout le bureau.
-  "/src/modules/zeitbefund/components/Zeiterfassung.jsx"];
+  "/src/modules/zeitbefund/components/Zeiterfassung.jsx"];   // 23.12 : « Zeiterfassung — mein Team » du Sakra (réserve hors ligne) ; partagé avec le LN du bureau, il tirait geteilt-spaet (5,8 Mo) sur le téléphone
 /** PR-ma-l-04 : écran MA à la demande (onglet « antr ») fondu DANS geteilt-ma, pour rester sous MAX_ASSETS
  *  (public/sw.js) — le morceau de plus est payé par le morceau de moins. */
 export const MA_EIGEN = ["/src/modules/notation/components/MaStellungnahme.jsx"];

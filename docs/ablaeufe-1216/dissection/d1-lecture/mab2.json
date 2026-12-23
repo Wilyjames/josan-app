@@ -5,23 +5,23 @@
    "tranches": [
     [
      1,
-     211,
-     "En-tête et imports (stundenNachFiche, woche, spiegel, maRecht, maLohnSicht, verwaltung, abwesenheit, zeitMeldung, kontoErklaerung) ; constantes SRC/icônes ; fonctions pures exportées urlaubVerplant, wirdGeprueft, konstatWartet, stundenSumme, zeile (source Ist/korr/pruef/plan/geplant/konstat, istFehlt) ; StdRow et WeekChart (SVG). Composant Stunden (profil mitarbeiter, écran « Stunden ») : lectures seules sGetStand state:antraege / state:buero (marque « Nicht gelesen » si tombée) et sGet state:antraege pour MeineMeldungen ; calcule rows, boden (maTagesBoden), sommes du mois, miss (Ist fehlt hors mois clos), proWoche. Aucune écriture dans la tranche. Bizarrerie : l'effet de lecture dépend de vwMa.urlaubKonto (relit Anträge/Büro à chaque changement du compte). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     214,
+     "En-tête et imports (stundenNachFiche, woche, spiegel, maRecht, maLohnSicht, verwaltung, abwesenheit, zeitMeldung, kontoErklaerung) ; constantes SRC/icônes ; fonctions pures exportées urlaubVerplant, wirdGeprueft, konstatWartet, stundenSumme, zeile (source Ist/korr/pruef/plan/geplant/konstat, istFehlt) ; StdRow et WeekChart (SVG). Composant Stunden (profil mitarbeiter, écran « Stunden ») : lectures seules sGetStand state:antraege / state:buero (marque « Nicht gelesen » si tombée) et sGet state:antraege pour MeineMeldungen ; calcule rows, boden (maTagesBoden), sommes du mois, miss (Ist fehlt hors mois clos), proWoche. Aucune écriture dans la tranche. Bizarrerie : l'effet de lecture dépend de vwMa.urlaubKonto (relit Anträge/Büro à chaque changement du compte). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 01c82af2eae) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     212,
-     419,
-     "Suite de Stunden : ws (wochenRaster), proMonat, Urlaubskonto (urlaubMaKonto, Anspruch, genommen, Übertrag, Rest, verplant), Stundenkonto (stundenkontoSoll + Gutschrift, saldo, « Nicht gelesen »), explication M9 (kontoWochen/kontoLuecken). Rendu : held avec flèches Vormonat/Nächster Monat, KPI (bouton « Jetzt nachtragen » ouvre le Tag), Verlauf Tag/Woche/Monat, carte Urlaub avec boutons « Urlaub beantragen » (onUrlaub → AntragModal d'App.jsx), « Tag nachmelden », « Welche Wochen? ». Feuilles : TagBlatt (« Zeiten erfassen »/« Im Plan öffnen » → navigation onZuSchicht l.364, pas d'écriture locale), NachmeldenForm/ReklamierenForm l.385/386 qui écrivent via la porte onMeldung (App.jsx, citées dans D1). Aucune écriture directe ; l.232/234 citent des numéros de ligne périmés (l.226/l.225 au lieu de 230/229) ; KPI Stundenkonto prend la classe « g » quand saldo>=0 même si « Nicht gelesen ». · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     215,
+     430,
+     "Suite de Stunden : ws (wochenRaster), proMonat, Urlaubskonto (urlaubMaKonto, Anspruch, genommen, Übertrag, Rest, verplant), Stundenkonto (stundenkontoSoll + Gutschrift, saldo, « Nicht gelesen »), explication M9 (kontoWochen/kontoLuecken). Rendu : held avec flèches Vormonat/Nächster Monat, KPI (bouton « Jetzt nachtragen » ouvre le Tag), Verlauf Tag/Woche/Monat, carte Urlaub avec boutons « Urlaub beantragen » (onUrlaub → AntragModal d'App.jsx), « Tag nachmelden », « Welche Wochen? ». Feuilles : TagBlatt (« Zeiten erfassen »/« Im Plan öffnen » → navigation onZuSchicht l.364, pas d'écriture locale), NachmeldenForm/ReklamierenForm l.385/386 qui écrivent via la porte onMeldung (App.jsx, citées dans D1). Aucune écriture directe ; l.232/234 citent des numéros de ligne périmés (l.226/l.225 au lieu de 230/229) ; KPI Stundenkonto prend la classe « g » quand saldo>=0 même si « Nicht gelesen ». · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 01c82af2eae) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
     ]
    ],
-   "lignes": 419
+   "lignes": 430
   },
   "src/modules/maDesign2/stunden/gemeldet.js": {
    "tranches": [
     [
      1,
      33,
-     "Fonction pure gemeldeteZeit(befund,e) : lit befund.istFuer(e) et rend {von,bis} de la Meldung déclarée par le Mitarbeiter (st offen + meldung), null sinon ; sert la ligne « wird geprüft » de Stunden. Aucune écriture, aucun droit. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Fonction pure gemeldeteZeit(befund,e) : lit befund.istFuer(e) et rend {von,bis} de la Meldung déclarée par le Mitarbeiter (st offen + meldung), null sinon ; sert la ligne « wird geprüft » de Stunden. Aucune écriture, aucun droit. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 01c82af2eae) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ]
    ],
    "lignes": 33
@@ -41,7 +41,7 @@
     [
      1,
      48,
-     "Fonctions pures monatsBereich (suite continue de mois AAAA-MM, 11 mois avant à 1 après, bornée à 36), wochenRaster (8 semaines calendaires -6..+1 par date, robuste au changement d'heure) et wocheFuer (semaine contenant une date). Import placé au milieu du fichier (l.28) après du code — légal en ESM (hoisting) mais inhabituel. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "Fonctions pures monatsBereich (suite continue de mois AAAA-MM, 11 mois avant à 1 après, bornée à 36), wochenRaster (8 semaines calendaires -6..+1 par date, robuste au changement d'heure) et wocheFuer (semaine contenant une date). Import placé au milieu du fichier (l.28) après du code — légal en ESM (hoisting) mais inhabituel. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ]
    ],
    "lignes": 48
@@ -60,11 +60,11 @@
    "tranches": [
     [
      1,
-     205,
-     "Hooks de la liste à faire de Heute (profil mitarbeiter, Sakra pour Präsenz) : tagKurz, teamUnterweisung (groupe unterweisung offen>0 de team_gruppen_meine), aeltesteZuerst (tri des lignes datées seit), useHeuteAufgaben (lectures useKraftstoff, useAnschlaege, gruppenServer.meine désactivé en nurLesen, fahrgemeinschaftenRepository.liste, lnRepository.list ; calcule lignes Einweisung, PSA, Präsenz, Unterweisung/Aushang, Fahrgemeinschaft, Tankbeleg, Verfügbarkeit — chaque ligne n'est qu'une porte onSchicht/onTab/onProfil/onTeamGruppe/scroll), fuerDichLaden/useFuerDichKarten (repo.fuerDich, aucun appel en vue empruntée). Seul effet de bord : qc.invalidateQueries(team-gruppen-meine) l.85 (cache, pas une écriture serveur, déjà cité). Aucune écriture persistante. Remarque : le compteur done++ pour Einweisung soldée et PSA confirmée peut compter plusieurs fois la même Schicht si mappe et heute se recouvrent. · Nachgelesen 23.12 (Diff seit 4709fdffb8d): useEinStand (planspiel:plan_konzept_1222) : clé AN et hors lecture seule, la liste commune « bei dir » remplace la liste, ids suffixés « -ein » ; AUS, ein = null, la liste d'hier. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 24131e62ddf) ; le contenu du changement n'est pas relu ici."
+     206,
+     "Hooks de la liste à faire de Heute (profil mitarbeiter, Sakra pour Präsenz) : tagKurz, teamUnterweisung (groupe unterweisung offen>0 de team_gruppen_meine), aeltesteZuerst (tri des lignes datées seit), useHeuteAufgaben (lectures useKraftstoff, useAnschlaege, gruppenServer.meine désactivé en nurLesen, fahrgemeinschaftenRepository.liste, lnRepository.list ; calcule lignes Einweisung, PSA, Präsenz, Unterweisung/Aushang, Fahrgemeinschaft, Tankbeleg, Verfügbarkeit — chaque ligne n'est qu'une porte onSchicht/onTab/onProfil/onTeamGruppe/scroll), fuerDichLaden/useFuerDichKarten (repo.fuerDich, aucun appel en vue empruntée). Seul effet de bord : qc.invalidateQueries(team-gruppen-meine) l.85 (cache, pas une écriture serveur, déjà cité). Aucune écriture persistante. Remarque : le compteur done++ pour Einweisung soldée et PSA confirmée peut compter plusieurs fois la même Schicht si mappe et heute se recouvrent. · Nachgelesen 23.12 (Diff seit 4709fdffb8d): useEinStand (planspiel:plan_konzept_1222) : clé AN et hors lecture seule, la liste commune « bei dir » remplace la liste, ids suffixés « -ein » ; AUS, ein = null, la liste d'hier. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
     ]
    ],
-   "lignes": 205
+   "lignes": 206
   },
   "src/modules/maHeute/autopilotTerrain.js": {
    "tranches": [
@@ -120,11 +120,11 @@
    "tranches": [
     [
      1,
-     242,
-     "Carte « Dein Stand » (clé ma:zwilling_einfach_1213, profil mitarbeiter) : maEinfachAn, BUERO_WOERTER, ohneBetrag (retire les montants), DeinStandKarte (Nächste Schicht / Jetzt dran / Alles erledigt, null en nurLesen), useMaKetteDaten (lectures useFuhrpark, unterkunftRepository.liste, plan, mappe, Lage → schicht, fahrt, fahrzeug, Führerschein, Unterkunft, Material, Dokumente), DeinStandKetteKarte (naechsterSchritt, bouton ZpAktion « Öffnen » = porte), MeinZwillingSichtbar (clé ma:mein_zwilling_sichtbar_1214, bouton « Alles ansehen » → meinZwillingOeffnen, navigation), DeinStandKette. Lecture seule, aucune écriture. · Nachgelesen 21.12 (Diff seit e404b39bb1): I156 / I157c (1b043a9add, 90378ec428 ; ma:sicht_nur_ich_1219, AUS : rien) : useMaKetteDaten passe par maHeute/nurIch1219.js — la prochaine Schicht par eigeneEinsaetze(nextShifts(…), meId), la Fahrgemeinschaft par eigeneFahrgemeinschaften(fgListe, meId, name) avant fgDerSchicht, le véhicule par eigenesFahrzeug(meinFahrzeug(…), meId) (protocole sans id ou à l'id d'un autre : pas le mien), l'Unterkunft par eigeneUnterkuenfte(ukQ.data, meId) avant maUnterkunftAm. Lecture seule, profil mitarbeiter. · Nachgelesen 23.12 (Diff seit 4709fdffb8d): DeinStandKette lit la liste commune (useBeiDirStand, seulement pour la même personne) et y dépose ses maillons (teilSetzen, mémoire de la page) ; MeinWeg chargé clé planspiel:ville_terrain_1222 AN ; « Nicht gelesen » montré si une source manque ; clés AUS : la carte d'hier. Aucune écriture serveur. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     258,
+     "Carte « Dein Stand » (clé ma:zwilling_einfach_1213, profil mitarbeiter) : maEinfachAn, BUERO_WOERTER, ohneBetrag (retire les montants), DeinStandKarte (Nächste Schicht / Jetzt dran / Alles erledigt, null en nurLesen), useMaKetteDaten (lectures useFuhrpark, unterkunftRepository.liste, plan, mappe, Lage → schicht, fahrt, fahrzeug, Führerschein, Unterkunft, Material, Dokumente), DeinStandKetteKarte (naechsterSchritt, bouton ZpAktion « Öffnen » = porte), MeinZwillingSichtbar (clé ma:mein_zwilling_sichtbar_1214, bouton « Alles ansehen » → meinZwillingOeffnen, navigation), DeinStandKette. Lecture seule, aucune écriture. · Nachgelesen 21.12 (Diff seit e404b39bb1): I156 / I157c (1b043a9add, 90378ec428 ; ma:sicht_nur_ich_1219, AUS : rien) : useMaKetteDaten passe par maHeute/nurIch1219.js — la prochaine Schicht par eigeneEinsaetze(nextShifts(…), meId), la Fahrgemeinschaft par eigeneFahrgemeinschaften(fgListe, meId, name) avant fgDerSchicht, le véhicule par eigenesFahrzeug(meinFahrzeug(…), meId) (protocole sans id ou à l'id d'un autre : pas le mien), l'Unterkunft par eigeneUnterkuenfte(ukQ.data, meId) avant maUnterkunftAm. Lecture seule, profil mitarbeiter. · Nachgelesen 23.12 (Diff seit 4709fdffb8d): DeinStandKette lit la liste commune (useBeiDirStand, seulement pour la même personne) et y dépose ses maillons (teilSetzen, mémoire de la page) ; MeinWeg chargé clé planspiel:ville_terrain_1222 AN ; « Nicht gelesen » montré si une source manque ; clés AUS : la carte d'hier. Aucune écriture serveur. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2c78c528fce9d7066dca2a9df33b5d4d6be46844) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
     ]
    ],
-   "lignes": 242
+   "lignes": 258
   },
   "src/modules/maHeute/components/FuerDichPlatz.jsx": {
    "tranches": [
@@ -211,7 +211,7 @@
     [
      1,
      61,
-     "Fahrgemeinschaft dans la carte de Schicht (profil mitarbeiter / fahrgemeinschaft) : lit fahrgemeinschaftenRepository.liste, fgDerSchicht ; boutons « Ich komme » → ÉCRITURE empfangBestaetigen l.27 (anti double tap KOMMEN_LAEUFT), « Kann nicht mitfahren » → frage avec motif obligatoire puis mitfahrtAbsagen l.36, « Problem » → fgProblemRepository.melden(typ sonstiges) l.44 ; en nurLesen boutons grisés + toast MA_ANSICHT_SPERRWORT (garde locale l.23-24). Toutes les écritures citées dans D1. absagen/problem n'ont pas de garde anti double tap (deux frage successives possibles mais modales)."
+     "Fahrgemeinschaft dans la carte de Schicht (profil mitarbeiter / fahrgemeinschaft) : lit fahrgemeinschaftenRepository.liste, fgDerSchicht ; boutons « Ich komme » → ÉCRITURE empfangBestaetigen l.27 (anti double tap KOMMEN_LAEUFT), « Kann nicht mitfahren » → frage avec motif obligatoire puis mitfahrtAbsagen l.36, « Problem » → fgProblemRepository.melden(typ sonstiges) l.44 ; en nurLesen boutons grisés + toast MA_ANSICHT_SPERRWORT (garde locale l.23-24). Toutes les écritures citées dans D1. absagen/problem n'ont pas de garde anti double tap (deux frage successives possibles mais modales). · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
     ]
    ],
    "lignes": 61
@@ -220,11 +220,11 @@
    "tranches": [
     [
      1,
-     65,
-     "Pastilles de la barre du bas : Pastille (classe via PastilleKlasseKontext, 99+), TankPastille (Tankbelege manquants via useKraftstoff/tankUebersicht), TeamPastille (non-lus Dispo + Baustellen + Abteilungen + reste), PlanPastille (Schichten à confirmer de la semaine en cours via useBestaetigung/wochenplanListe, plus semaine N+1 publiée sous ma:plan_pastille_n1_1121, relue à minuit par useTagWechsel). Lecture seule, rien n'est marqué lu. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     66,
+     "Pastilles de la barre du bas : Pastille (classe via PastilleKlasseKontext, 99+), TankPastille (Tankbelege manquants via useKraftstoff/tankUebersicht), TeamPastille (non-lus Dispo + Baustellen + Abteilungen + reste), PlanPastille (Schichten à confirmer de la semaine en cours via useBestaetigung/wochenplanListe, plus semaine N+1 publiée sous ma:plan_pastille_n1_1121, relue à minuit par useTagWechsel). Lecture seule, rien n'est marqué lu. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
     ]
    ],
-   "lignes": 65
+   "lignes": 66
   },
   "src/modules/maHeute/components/TeamRestZaehler.jsx": {
    "tranches": [
@@ -285,11 +285,11 @@
    "tranches": [
     [
      1,
-     166,
-     "Chaîne pure du Mitarbeiter (ma:zwilling_einfach_1213) : tagKurz, maKette construit les maillons Schicht, Fahrt (permis abgelaufen/fehlt/läuft ab, véhicule manquant, Mitfahrt abgesagt), Unterkunft, Material, Dokumente (pièce qui expire et Schicht perdue, à signer, Aushänge), avec undefined = « noch nicht bekannt » ; STAND_WORT ; naechsterSchritt choisit le maillon gefahr puis warn, sinon la tâche Für dich, et mappe ziel chat/profil vers les portes. Aucune lecture ni écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     188,
+     "Chaîne pure du Mitarbeiter (ma:zwilling_einfach_1213) : tagKurz, maKette construit les maillons Schicht, Fahrt (permis abgelaufen/fehlt/läuft ab, véhicule manquant, Mitfahrt abgesagt), Unterkunft, Material, Dokumente (pièce qui expire et Schicht perdue, à signer, Aushänge), avec undefined = « noch nicht bekannt » ; STAND_WORT ; naechsterSchritt choisit le maillon gefahr puis warn, sinon la tâche Für dich, et mappe ziel chat/profil vers les portes. Aucune lecture ni écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2c78c528fce9d7066dca2a9df33b5d4d6be46844) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
     ]
    ],
-   "lignes": 166
+   "lignes": 188
   },
   "src/modules/maHeute/planPastilleN1.js": {
    "tranches": [
@@ -426,7 +426,7 @@
     [
      1,
      145,
-     "Fil MA ↔ Disposition de Team (profil mitarbeiter) : brouillon useTeamEntwurf (dispo:maId), quittance automatique des messages Dispo via quittungAuto + setMsgs(alsGelesen) l.42 (kv state:msgs, seulement si quittiert), cloches « Neue Mitteilung » soldées par glockenLesen l.48, envoi bouton « Senden » → dispoNachricht + dispoSenden l.60 (setMsgs state:msgs, toast GESENDET_AN_STELLE / GESPEICHERT_OFFLINE) ou redirection vers le fil d'Abteilung (onAbteilung, rien écrit), « Bearbeiten »/OK → aendernGeste(bearbeiten) l.70, « Löschen » (frage) → aendernGeste(loeschen) l.78 + absageGlockeZurueck l.81 sous glocke:absage_zurueckziehen_1124 ; « Antworten » (citation, thème). Garde nurLesen (MA_ANSICHT_SPERRWORT) et darfAendern 30 min. Toutes les écritures citées dans D1. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d7c3f19d967c5c1abc0ad539c0fcdacbcf97b16) ; le contenu du changement n'est pas relu ici."
+     "Fil MA ↔ Disposition de Team (profil mitarbeiter) : brouillon useTeamEntwurf (dispo:maId), quittance automatique des messages Dispo via quittungAuto + setMsgs(alsGelesen) l.42 (kv state:msgs, seulement si quittiert), cloches « Neue Mitteilung » soldées par glockenLesen l.48, envoi bouton « Senden » → dispoNachricht + dispoSenden l.60 (setMsgs state:msgs, toast GESENDET_AN_STELLE / GESPEICHERT_OFFLINE) ou redirection vers le fil d'Abteilung (onAbteilung, rien écrit), « Bearbeiten »/OK → aendernGeste(bearbeiten) l.70, « Löschen » (frage) → aendernGeste(loeschen) l.78 + absageGlockeZurueck l.81 sous glocke:absage_zurueckziehen_1124 ; « Antworten » (citation, thème). Garde nurLesen (MA_ANSICHT_SPERRWORT) et darfAendern 30 min. Toutes les écritures citées dans D1. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c16644083630dd21ca39d02d3e0e4b8f676bfe55) ; le contenu du changement n'est pas relu ici."
     ]
    ],
    "lignes": 145
@@ -485,18 +485,18 @@
    "tranches": [
     [
      1,
-     197,
-     "Liste « Chats » de Team MA sur la palette : FuerDichRechts et Willkommen (volet droit bureau, bouton « Chat Disposition »), istHeute (fil du chantier du jour en exergue), Zeile (ligne de fil, non-lus, coche « Unterweisung bestätigt » / lu par tous), TeamChats : barre AntraegeKnopf + TeamVollbildKnopf, segments Chats/Für dich, vues bell/archive, héros avec bouton « Ich bin da » / « Vor Ort gemeldet » → onCheckin (l.136, écriture de l'hôte citée dans D1, absent en nurLesen), « Chat », pied « offene Punkte », bandeau « Benachrichtigungen aus » avec « Einschalten » → onEinschalten (teamPush) et « Später », recherche locale, annuaire « Abteilungen », bouton flottant « Neue Nachricht » (absent en nurLesen). Aucune écriture directe. Nombreux libellés en dur non passés par tt (« Wähle einen Chat », « Chat Disposition », « Ich bin da », « Einschalten »…). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     199,
+     "Liste « Chats » de Team MA sur la palette : FuerDichRechts et Willkommen (volet droit bureau, bouton « Chat Disposition »), istHeute (fil du chantier du jour en exergue), Zeile (ligne de fil, non-lus, coche « Unterweisung bestätigt » / lu par tous), TeamChats : barre AntraegeKnopf + TeamVollbildKnopf, segments Chats/Für dich, vues bell/archive, héros avec bouton « Ich bin da » / « Vor Ort gemeldet » → onCheckin (l.136, écriture de l'hôte citée dans D1, absent en nurLesen), « Chat », pied « offene Punkte », bandeau « Benachrichtigungen aus » avec « Einschalten » → onEinschalten (teamPush) et « Später », recherche locale, annuaire « Abteilungen », bouton flottant « Neue Nachricht » (absent en nurLesen). Aucune écriture directe. Nombreux libellés en dur non passés par tt (« Wähle einen Chat », « Chat Disposition », « Ich bin da », « Einschalten »…). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
     ]
    ],
-   "lignes": 197
+   "lignes": 199
   },
   "src/modules/maTeamB1/TeamFil.jsx": {
    "tranches": [
     [
      1,
      193,
-     "Fil ouvert de Team (Baustelle, Abteilung, direkt ; profil mitarbeiter) : bulle mémoïsée TeamFilNachricht (pièce jointe ChatAnhang, vocal SpracheInhalt, « Gelöscht », réactions ReaktionenUnter) ; TeamFil : nachAbschlussRest (chat:nach_abschluss), useKonversation, useReaktionen, brouillon useTeamEntwurf (konv:id+personne), quittance chatRepository.alsGelesen l.90 (jamais en nurLesen), envoi « Senden » → prepFile+saveFile l.102-104 puis konv.senden l.109 avec sendeSchluessel, hinweis archiviert/nurLesen/fehler ; vocal teamSpracheSenden l.87 ; pastilles « Privat schreiben » → onDirekt ; bouton « Alle Funktionen » → ChatFil de prod ; caméra/pièce jointe. Gardes nurLesen et archiviert. Écritures citées dans D1 (90, 104, 109, teamSprache). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Fil ouvert de Team (Baustelle, Abteilung, direkt ; profil mitarbeiter) : bulle mémoïsée TeamFilNachricht (pièce jointe ChatAnhang, vocal SpracheInhalt, « Gelöscht », réactions ReaktionenUnter) ; TeamFil : nachAbschlussRest (chat:nach_abschluss), useKonversation, useReaktionen, brouillon useTeamEntwurf (konv:id+personne), quittance chatRepository.alsGelesen l.90 (jamais en nurLesen), envoi « Senden » → prepFile+saveFile l.102-104 puis konv.senden l.109 avec sendeSchluessel, hinweis archiviert/nurLesen/fehler ; vocal teamSpracheSenden l.87 ; pastilles « Privat schreiben » → onDirekt ; bouton « Alle Funktionen » → ChatFil de prod ; caméra/pièce jointe. Gardes nurLesen et archiviert. Écritures citées dans D1 (90, 104, 109, teamSprache). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ]
    ],
    "lignes": 193
@@ -541,7 +541,7 @@
     [
      124,
      259,
-     "oeffneDirekt → chatRepository.direktOeffnen l.130 (« Privat schreiben », jamais en nurLesen, cité dans D1) ; ouverture d'office du fil du jour au bureau et des cibles venues du Plan/Heute/cloche ; antraege/neu (feuilles, absentes en nurLesen) ; tab ; hinweisOeffnen → glocke.markGelesen(nid) l.169 seulement si quittiert && !nurLesen (cité) puis cible ; zurAbteilung (brouillon prérempli) ; wahl (feuille MaC2EinreichenBlatt → formulaire de l'hôte, fil Dispo ou Abteilung) ; rendu TeamFil / ChatFil / DispoFaden (setMsgs state:msgs) / MaTeamUnterSchirm / AlleMitarbeiterKanal / TeamGruppen / MaAnschlaege / TeamGesendet+GesendetBlatt / TeamFuerDich / TeamChats ; TeamMaB1 enveloppe dans QueryClientProvider. Incohérence l.133 : le fil privé hérite du drapeau archiviert du fil précédemment ouvert (aktiv), pas de la Schicht. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "oeffneDirekt → chatRepository.direktOeffnen l.130 (« Privat schreiben », jamais en nurLesen, cité dans D1) ; ouverture d'office du fil du jour au bureau et des cibles venues du Plan/Heute/cloche ; antraege/neu (feuilles, absentes en nurLesen) ; tab ; hinweisOeffnen → glocke.markGelesen(nid) l.169 seulement si quittiert && !nurLesen (cité) puis cible ; zurAbteilung (brouillon prérempli) ; wahl (feuille MaC2EinreichenBlatt → formulaire de l'hôte, fil Dispo ou Abteilung) ; rendu TeamFil / ChatFil / DispoFaden (setMsgs state:msgs) / MaTeamUnterSchirm / AlleMitarbeiterKanal / TeamGruppen / MaAnschlaege / TeamGesendet+GesendetBlatt / TeamFuerDich / TeamChats ; TeamMaB1 enveloppe dans QueryClientProvider. Incohérence l.133 : le fil privé hérite du drapeau archiviert du fil précédemment ouvert (aktiv), pas de la Schicht. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ]
    ],
    "lignes": 259
@@ -661,11 +661,11 @@
  "bugs": [
   "src/modules/maTeamB1/TeamMaB1.jsx:136 — oeffneDirekt pose archiviert: !!(aktiv && aktiv.archiviert) : le fil privé hérite du drapeau d'archivage du fil précédemment ouvert, et non de sa propre Schicht/conversation ; un privé ouvert depuis le Plan (aktiv null) n'est jamais jugé archivé.",
   "src/modules/maHeute/logic.js:221 — fgDerSchicht compare les noms sans exclure le nom blanc (fgOffen l.166 le fait, rev-maheute 2) : un name composé d'espaces matche un fahrer/mitfahrer sans nom, la carte Fahrgemeinschaft de la Schicht peut s'afficher pour une autre voiture.",
-  "src/modules/maDesign2/stunden/Stunden.jsx:297 — la tuile Stundenkonto prend la classe verte « g » dès que saldo >= 0, même quand Anträge/Büro n'ont pas été lus (« Nicht gelesen ») : couleur trompeuse alors que le chiffre est masqué.",
-  "src/modules/maDesign2/stunden/Stunden.jsx:165 — l'effet qui lit state:antraege et state:buero dépend de vwMa.urlaubKonto : relectures inutiles à chaque changement du compte, et aucune relecture après un nouvel Antrag (seul meineN relit, pour MeineMeldungen).",
-  "src/modules/maDesign2/stunden/Stunden.jsx:233 — commentaires VW-18 qui renvoient à l.226/l.225 alors que le code est en l.230/l.229 (références périmées).",
+  "src/modules/maDesign2/stunden/Stunden.jsx:328 — la tuile Stundenkonto prend la classe verte « g » dès que saldo >= 0, même quand Anträge/Büro n'ont pas été lus (« Nicht gelesen ») : couleur trompeuse alors que le chiffre est masqué.",
+  "src/modules/maDesign2/stunden/Stunden.jsx:168 — l'effet qui lit state:antraege et state:buero dépend de vwMa.urlaubKonto : relectures inutiles à chaque changement du compte, et aucune relecture après un nouvel Antrag (seul meineN relit, pour MeineMeldungen).",
+  "src/modules/maDesign2/stunden/Stunden.jsx:236 — commentaires VW-18 qui renvoient à l.226/l.225 alors que le code est en l.230/l.229 (références périmées).",
   "src/modules/maHeute/components/AutopilotTerrainKarte.jsx:28 — le bouton « Nicht ausführen » n'a aucune garde nurLesen/viewAs dans le composant : en vue empruntée il reste offert si l'hôte monte la carte (le serveur juge auth.uid()).",
-  "src/modules/maTeamB1/TeamChats.jsx:31 — libellés en dur hors tt (« Wähle einen Chat », « Chat Disposition », « Ich bin da », « Einschalten », « Archiviert »…), idem NeuNachrichtBlatt.jsx:24 et TeamKopf.jsx:34 : non traduits pour les MA non germanophones.",
+  "src/modules/maTeamB1/TeamChats.jsx:34 — libellés en dur hors tt (« Wähle einen Chat », « Chat Disposition », « Ich bin da », « Einschalten », « Archiviert »…), idem NeuNachrichtBlatt.jsx:24 et TeamKopf.jsx:34 : non traduits pour les MA non germanophones.",
   "src/modules/maTeamB1/__vorschau__/VTeamMaB1.jsx:6 — un nom de personne en clair comme valeur par défaut d'aperçu (au lieu d'un pseudonyme MA-n) et prop onMitteilungen obsolète (TeamMaB1 ne la lit plus)."
  ]
 }

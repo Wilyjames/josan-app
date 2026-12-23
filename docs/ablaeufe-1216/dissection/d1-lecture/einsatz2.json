@@ -7,7 +7,7 @@
     [
      1,
      162,
-     "Panneau « Vergleich » du Planungsassistent (P2) : trois sections en lecture seule — ① « Varianten vergleichen » (variantenVergleich via medizinVorab, deux stratégies côte à côte, différences de personnes par poste), ② barre d'équité fairness({week,vorschlag}) heures avant/après brouillon de la semaine affichée, ③ « Was wäre wenn » (JosanWahl d'une personne + bouton « Durchrechnen » → wasWaereWenn). Aucune écriture : seuls des useState locaux (vergleich, ohne, wenn) indexés par week.tag. Aucune garde de droit locale (monté dans le Planungsassistent). Défaut : les deux onClick async n'ont pas de try/catch — un rejet de medizinVorab/calcul reste une promesse non gérée, sans message à l'écran. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Panneau « Vergleich » du Planungsassistent (P2) : trois sections en lecture seule — ① « Varianten vergleichen » (variantenVergleich via medizinVorab, deux stratégies côte à côte, différences de personnes par poste), ② barre d'équité fairness({week,vorschlag}) heures avant/après brouillon de la semaine affichée, ③ « Was wäre wenn » (JosanWahl d'une personne + bouton « Durchrechnen » → wasWaereWenn). Aucune écriture : seuls des useState locaux (vergleich, ohne, wenn) indexés par week.tag. Aucune garde de droit locale (monté dans le Planungsassistent). Défaut : les deux onClick async n'ont pas de try/catch — un rejet de medizinVorab/calcul reste une promesse non gérée, sans message à l'écran. · Nachgelesen 23.12 (Diff seit 630a1ddafe2): clé josan:zwilling_eins_1223 : AN, variantes et « was wäre wenn » se calculent par morceaux avec le juge ; kilomètres et nuits se lisent, sinon « nicht gelesen » ; « Merken » garde une variante (useGemerkt). AUS, « nicht berechnet » comme hier. Rien n'est écrit dans le plan."
     ]
    ]
   },
@@ -67,7 +67,7 @@
     [
      1,
      82,
-     "« Diese Woche prüfen » (SMART CH9) : bouton 🧪 qui monte WochePruefenLauf (useVerwaltung + useMemo wochePruefen sur week/weeks/sd/verf/antraege/dokumente/qualis), rendu WochePruefenErgebnis (postes ouverts, lacunes, statut gedeckt/zu bestätigen/Lücke, WocheKonflikt1215), fermeture ✕ ; monté seulement si zwillingWocheAn. Simulation, aucune écriture. Défaut l.33 : tt(e.posten === 1 ? \"Posten offen\" : \"Posten offen\") — branches identiques, le singulier/pluriel n'existe pas. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "« Diese Woche prüfen » (SMART CH9) : bouton 🧪 qui monte WochePruefenLauf (useVerwaltung + useMemo wochePruefen sur week/weeks/sd/verf/antraege/dokumente/qualis), rendu WochePruefenErgebnis (postes ouverts, lacunes, statut gedeckt/zu bestätigen/Lücke, WocheKonflikt1215), fermeture ✕ ; monté seulement si zwillingWocheAn. Simulation, aucune écriture. Défaut l.33 : tt(e.posten === 1 ? \"Posten offen\" : \"Posten offen\") — branches identiques, le singulier/pluriel n'existe pas. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

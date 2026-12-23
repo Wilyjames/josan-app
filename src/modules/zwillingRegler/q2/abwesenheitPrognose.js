@@ -9,7 +9,7 @@
 //   · schichten: les Schichten PLANIFIÉES qui tombent sur ces jours (accordés + demandés), donc à repourvoir.
 //  Aucune maladie future n'est devinée : sans source, rien n'est prévu, et l'écran le dit.
 // ============================================================
-import { abwesenheitInKraft } from "../../abwesenheit/regeln.js";
+import { zahlOderStrich, nichtAllesGeladen, QUELLE } from "../../../lib/planUngelesen.js"; import { abwesenheitInKraft } from "../../abwesenheit/regeln.js";
 import { abwesenheitUnentschieden } from "../../abwesenheit/logic.js";
 import { geplanteSchicht } from "../../../lib/woche.js"; import { weekEinsaetzeGemerkt as weekEinsaetze } from "../../../lib/weekEinsaetzeCache.js";
 import { dayDate, isoDay } from "../../../lib/dates.js";
@@ -71,8 +71,8 @@ export function abwesenheitPrognose({ antraege = null, weeks = null, heute = "",
 export function abwesenheitKacheln(p) {
   if (!p || p.stand !== "gemessen") return [];
   return p.wochen.map((w) => {
-    const teile = [`${w.sicher.tage} ${w.sicher.tage === 1 ? "Tag" : "Tage"}`];
-    if (w.schichten != null) teile.push(`${w.schichten} ${w.schichten === 1 ? "Schicht" : "Schichten"} betroffen`);
+    const teile = [!w.sicher.tage && nichtAllesGeladen(QUELLE.abwesend) ? "Abwesenheiten nicht gelesen" : `${w.sicher.tage} ${w.sicher.tage === 1 ? "Tag" : "Tage"}`];
+    if (w.schichten != null && zahlOderStrich(w.schichten, QUELLE.plan) === w.schichten) teile.push(`${w.schichten} ${w.schichten === 1 ? "Schicht" : "Schichten"} betroffen`);
     if (w.moeglich.personen) teile.push(`+${w.moeglich.personen} beantragt`);
     return { kw: w.kw, montag: w.montag, wert: String(w.sicher.personen), fuss: teile.join(" · "),
       ton: w.schichten ? "gefahr" : w.moeglich.personen ? "warn" : !w.sicher.personen ? "ok" : undefined };   // des absents sans Schicht touchée : neutre (ni « bien » ni alerte)

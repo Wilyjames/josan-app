@@ -2,6 +2,21 @@
 // bancs d'autres lots comparent ligne à ligne à une version ancienne. [lignes d'aujourd'hui, lignes d'avant (production h96i, 7bed6130f5b)], entières,
 // mot pour mot. `vorGewollt` rend le fichier d'avant ces lots ; une ligne absente ou trouvée deux fois lève : NON PROUVÉ. Tout autre écart reste rouge.
 export const GEWOLLT = Object.freeze({
+  // MA-TELEFON (23.12, ordre du Chef 19:40) : ma:platz_1223, l'information descend
+  "src/modules/ma-design/MaHeute.jsx": [
+    [["  const breit = useBreit(), platz = !breit && maPlatzAn(), [standUnten, setStandUnten] = useState(null);   // ma:platz_1223 : l'information en bas"],
+      ["  const breit = useBreit();"]],
+    [["  const stand = maEinfachAn() && !nurLesen ? <DeinStandKette q={q} name={name} zeit={zeit} lage={lage} zurUnterschrift={zurUnterschrift} aushaenge={aushaengeListe} fgListe={fgQ.isSuccess && fgAlleGelesen ? fgAlle || [] : undefined} jetzt={jetztZeile} nurLesen={nurLesen} offen={{ liste, gelesen }} platz={platz} unten={standUnten} /> : null;   // HF5 bis (13.12) : sa chaîne (concept ch. 6) + la seule prochaine action ; `offen` (planspiel:ville_terrain_1222) : la même liste que « Noch offen », lue seulement clé AN"],
+      ["  const stand = maEinfachAn() && !nurLesen ? <DeinStandKette q={q} name={name} zeit={zeit} lage={lage} zurUnterschrift={zurUnterschrift} aushaenge={aushaengeListe} fgListe={fgQ.isSuccess && fgAlleGelesen ? fgAlle || [] : undefined} jetzt={jetztZeile} nurLesen={nurLesen} offen={{ liste, gelesen }} /> : null;   // HF5 bis (13.12) : sa chaîne (concept ch. 6) + la seule prochaine action ; `offen` (planspiel:ville_terrain_1222) : la même liste que « Noch offen », lue seulement clé AN"]],
+    [["  const antwortFehlt = !!s0 && !V.heute && antwortenUngelesen(), held = antwortFehlt ? <>{heldKern}<AntwortenFehlen />{stand}</> : v2TerrainHeld(stand ? <>{heldKern}{stand}</> : heldKern, { q, name, meId, zeit, onPlan, nurLesen, antraege: antraegeH, bestaetigung: MA_BESTAETIGUNG, platz });   // V2-TERRAIN (18.12) : concept:v2_ecran_terrain_1217 — AN : « Was sich für dich geändert hat » sous l'en-tête ; AUS : `held` lui-même"],
+      ["  const antwortFehlt = !!s0 && !V.heute && antwortenUngelesen(), held = antwortFehlt ? <>{heldKern}<AntwortenFehlen />{stand}</> : v2TerrainHeld(stand ? <>{heldKern}{stand}</> : heldKern, { q, name, meId, zeit, onPlan, nurLesen, antraege: antraegeH, bestaetigung: MA_BESTAETIGUNG });   // V2-TERRAIN (18.12) : concept:v2_ecran_terrain_1217 — AN : « Was sich für dich geändert hat » sous l'en-tête ; AUS : `held` lui-même"]],
+    [["  const leiseKern = ((onAbweichung || q) && !nurLesen) || onJosan ? <div className=\"mx-quiet\">"],
+      ["  const leise = ((onAbweichung || q) && !nurLesen) || onJosan ? <div className=\"mx-quiet\">"]],
+    [["    {onJosan ? <button type=\"button\" data-anker=\"heute.josan\" onClick={onJosan}><Ic n=\"spark\" />{tt(\"Frag Josan\")}</button> : null}</div> : null, leise = platz ? <><div ref={setStandUnten} data-anker=\"heute.stand-unten\" />{leiseKern}</> : leiseKern;"],
+      ["    {onJosan ? <button type=\"button\" data-anker=\"heute.josan\" onClick={onJosan}><Ic n=\"spark\" />{tt(\"Frag Josan\")}</button> : null}</div> : null;"]],
+    [["import { maPlatzAn } from \"../../lib/maPlatz1223.js\"; import { DeinStandKette, maEinfachAn } from \"../maHeute/components/DeinStand.jsx\"; import { v2TerrainHeld } from \"../v2/ansicht/terrain/V2TerrainMa.jsx\"; import { useBestaetigung as useBestaetigungA59 } from \"../bestaetigung/hooks.js\"; import { alleSchichtenVon as alleSchichtenVonA59, selbstAntwortErlaubt as selbstAntwortErlaubtA59 } from \"../bestaetigung/logic.js\"; const MA_BESTAETIGUNG = Object.freeze({ useBestaetigung: useBestaetigungA59, alleSchichtenVon: alleSchichtenVonA59, selbstAntwortErlaubt: selbstAntwortErlaubtA59 });   /* A59 (19.12) : la porte de la confirmation passée à V2 (V2 n'importe plus bestaetigung/logic|hooks) */   // V2-TERRAIN (18.12) : import STATIQUE, aucun chunk neuf ; AUS : rien rendu, rien lu"],
+      ["import { DeinStandKette, maEinfachAn } from \"../maHeute/components/DeinStand.jsx\"; import { v2TerrainHeld } from \"../v2/ansicht/terrain/V2TerrainMa.jsx\"; import { useBestaetigung as useBestaetigungA59 } from \"../bestaetigung/hooks.js\"; import { alleSchichtenVon as alleSchichtenVonA59, selbstAntwortErlaubt as selbstAntwortErlaubtA59 } from \"../bestaetigung/logic.js\"; const MA_BESTAETIGUNG = Object.freeze({ useBestaetigung: useBestaetigungA59, alleSchichtenVon: alleSchichtenVonA59, selbstAntwortErlaubt: selbstAntwortErlaubtA59 });   /* A59 (19.12) : la porte de la confirmation passée à V2 (V2 n'importe plus bestaetigung/logic|hooks) */   // V2-TERRAIN (18.12) : import STATIQUE, aucun chunk neuf ; AUS : rien rendu, rien lu"]],
+  ],
   // A5 lot 2 (9563903711d) : les conversations privées dans « Neu im Team »
   "src/modules/maHeute/components/NeuInTeamQuellen.jsx": [
     [["import { neuInTeamGemischt, teamUngelesenSumme } from \"../logic.js\"; import { useTeamRest } from \"../teamRest.js\"; import { usePrivatFaeden } from \"../../chat/privatFaeden.js\";"],
@@ -25,7 +40,23 @@ export const GEWOLLT = Object.freeze({
       ["  return { eintraege, ungelesen: teamUngelesenSumme({ dispo: q.teamUngelesen || 0, schichten: unread, abteilungen: abt, rest }),"]],
   ],
   // A5 (9983052f36e) : dans une conversation neuve la bulle part avant l'Umfrage, le Termin ou la voix ; l'objet posé se relit tout de suite ; A2 lot 10 (fd2eb1a30bb), clé éteinte : la Baustelle du jour
+  // 23.12 (h97b) C2-JAHRESWECHSEL : le bandeau discret sans suite, sous les feuilles (z-index)
+  "src/modules/einsatzsteuerung/planWirkung/PlanWirkungBand.jsx": [
+    [["import { keinFalschesGruenAn } from \"../../../lib/keinFalschesGruen1219.js\"; import { tt } from \"../../../i18n.js\"; import { dossierAuditAn } from \"../../../lib/dossierAudit1219.js\"; import { ohneFolgen } from \"./ohneFolgen.js\"; import { PlanWirkungStill } from \"./PlanWirkungStill.jsx\";"],
+      ["import { keinFalschesGruenAn } from \"../../../lib/keinFalschesGruen1219.js\"; import { tt } from \"../../../i18n.js\"; import { dossierAuditAn } from \"../../../lib/dossierAudit1219.js\";"]],
+    [["  const aktuell = nochAktuell(stand); if (ohneFolgen({ stand, w, projekte, nichtGelesen: projekte === PROJEKTE_NICHT_GELESEN })) return <PlanWirkungStill css={CSS} aktuell={aktuell && !weg} geaendert={!aktuell} zurueck={() => { setWeg(true); planWirkungRueckgaengig(stand); }} />;"],
+      ["  const aktuell = nochAktuell(stand);"]],
+  ],
   "src/modules/chat/components/MaChatSchichten.jsx": [
+    // 23.12 (h97b) f141f9e30a0 : des noms pour le lecteur d'écran
+    [["                    <button aria-label={tt(\"Bearbeiten\")} className=\"linkbtn\" data-anker={\"ma-chat.nachricht-bearbeiten.\" + m.id} title={tt(\"Bearbeiten\")}"],
+      ["                    <button className=\"linkbtn\" data-anker={\"ma-chat.nachricht-bearbeiten.\" + m.id} title={tt(\"Bearbeiten\")}"]],
+    [["                    <button aria-label={tt(\"Löschen\")} className=\"linkbtn\" data-anker={\"ma-chat.nachricht-zurueckziehen.\" + m.id} title={tt(\"Löschen\")}"],
+      ["                    <button className=\"linkbtn\" data-anker={\"ma-chat.nachricht-zurueckziehen.\" + m.id} title={tt(\"Löschen\")}"]],
+    [["          <button aria-label={tt(\"Anträge & Belege\")} className=\"linkbtn no-print\" data-anker=\"ma-chat.antraege\" aria-expanded={blatt}"],
+      ["          <button className=\"linkbtn no-print\" data-anker=\"ma-chat.antraege\" aria-expanded={blatt}"]],
+    [["        <button aria-label={vollbild ? tt(\"Vollbild verlassen\") : tt(\"Vollbild\")} className=\"linkbtn no-print\" data-anker=\"ma-chat.vollbild\" aria-pressed={vollbild}"],
+      ["        <button className=\"linkbtn no-print\" data-anker=\"ma-chat.vollbild\" aria-pressed={vollbild}"]],
     [["import { UmfrageKarte, UmfrageErstellen } from \"./ChatUmfrage.jsx\"; import { useUmfragen } from \"../useUmfragen.js\"; import { neueUmfrageId, umfrageText } from \"../umfragen.js\"; import { mitFaden } from \"../fadenZuerst.js\";"],
       ["import { UmfrageKarte, UmfrageErstellen } from \"./ChatUmfrage.jsx\"; import { useUmfragen } from \"../useUmfragen.js\"; import { neueUmfrageId, umfrageText } from \"../umfragen.js\";"]],
     [["      <MaEinreichen tt={tt} nurLesen={nurLesen} plan={{ data, name, maId: michId || \"\" }} onWahl={oeffneEinreichen}"],

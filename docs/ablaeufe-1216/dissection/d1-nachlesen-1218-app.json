@@ -6,52 +6,52 @@
     [
      1,
      300,
-     "mitarbeiterUmbenennen : plan de renommage (umbenennenPlan), serveur d'abord (umbenennenAmServer → planNachServer, relecture) ; repli client imClient (updateWeek/wocheUmbenennen, setConf, WA sous mae:client, durchfuehrung sSet, antraege, bestaetigung/zeitbefund/sonderfall umhaengen) ; puis ouverture de l'objet shared · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "mitarbeiterUmbenennen : plan de renommage (umbenennenPlan), serveur d'abord (umbenennenAmServer → planNachServer, relecture) ; repli client imClient (updateWeek/wocheUmbenennen, setConf, WA sous mae:client, durchfuehrung sSet, antraege, bestaetigung/zeitbefund/sonderfall umhaengen) ; puis ouverture de l'objet shared · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 367ea6fcb8e) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
     ],
     [
      301,
      600,
-     "mitarbeiterUmbenennen : plan de renommage (umbenennenPlan), serveur d'abord (umbenennenAmServer → planNachServer, relecture) ; repli client imClient (updateWeek/wocheUmbenennen, setConf, WA sous mae:client, durchfuehrung sSet, antraege, bestaetigung/zeitbefund/sonderfall umhaengen) ; puis ouverture de l'objet shared · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis cc8930c5703~1) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "mitarbeiterUmbenennen : plan de renommage (umbenennenPlan), serveur d'abord (umbenennenAmServer → planNachServer, relecture) ; repli client imClient (updateWeek/wocheUmbenennen, setConf, WA sous mae:client, durchfuehrung sSet, antraege, bestaetigung/zeitbefund/sonderfall umhaengen) ; puis ouverture de l'objet shared · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis cc8930c5703~1) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 540d02060d3) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
     ],
     [
      601,
      900,
-     "mitarbeiterUmbenennen : plan de renommage (umbenennenPlan), serveur d'abord (umbenennenAmServer → planNachServer, relecture) ; repli client imClient (updateWeek/wocheUmbenennen, setConf, WA sous mae:client, durchfuehrung sSet, antraege, bestaetigung/zeitbefund/sonderfall umhaengen) ; puis ouverture de l'objet shared · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "mitarbeiterUmbenennen : plan de renommage (umbenennenPlan), serveur d'abord (umbenennenAmServer → planNachServer, relecture) ; repli client imClient (updateWeek/wocheUmbenennen, setConf, WA sous mae:client, durchfuehrung sSet, antraege, bestaetigung/zeitbefund/sonderfall umhaengen) ; puis ouverture de l'objet shared · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
     ],
     [
      901,
      1200,
-     "mitarbeiterUmbenennen : plan de renommage (umbenennenPlan), serveur d'abord (umbenennenAmServer → planNachServer, relecture) ; repli client imClient (updateWeek/wocheUmbenennen, setConf, WA sous mae:client, durchfuehrung sSet, antraege, bestaetigung/zeitbefund/sonderfall umhaengen) ; puis ouverture de l'objet shared · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "mitarbeiterUmbenennen : plan de renommage (umbenennenPlan), serveur d'abord (umbenennenAmServer → planNachServer, relecture) ; repli client imClient (updateWeek/wocheUmbenennen, setConf, WA sous mae:client, durchfuehrung sSet, antraege, bestaetigung/zeitbefund/sonderfall umhaengen) ; puis ouverture de l'objet shared · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1201,
      1500,
-     "mitarbeiterUmbenennen : plan de renommage (umbenennenPlan), serveur d'abord (umbenennenAmServer → planNachServer, relecture) ; repli client imClient (updateWeek/wocheUmbenennen, setConf, WA sous mae:client, durchfuehrung sSet, antraege, bestaetigung/zeitbefund/sonderfall umhaengen) ; puis ouverture de l'objet shared · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "mitarbeiterUmbenennen : plan de renommage (umbenennenPlan), serveur d'abord (umbenennenAmServer → planNachServer, relecture) ; repli client imClient (updateWeek/wocheUmbenennen, setConf, WA sous mae:client, durchfuehrung sSet, antraege, bestaetigung/zeitbefund/sonderfall umhaengen) ; puis ouverture de l'objet shared · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1501,
      1800,
-     "mitarbeiterUmbenennen : plan de renommage (umbenennenPlan), serveur d'abord (umbenennenAmServer → planNachServer, relecture) ; repli client imClient (updateWeek/wocheUmbenennen, setConf, WA sous mae:client, durchfuehrung sSet, antraege, bestaetigung/zeitbefund/sonderfall umhaengen) ; puis ouverture de l'objet shared · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "mitarbeiterUmbenennen : plan de renommage (umbenennenPlan), serveur d'abord (umbenennenAmServer → planNachServer, relecture) ; repli client imClient (updateWeek/wocheUmbenennen, setConf, WA sous mae:client, durchfuehrung sSet, antraege, bestaetigung/zeitbefund/sonderfall umhaengen) ; puis ouverture de l'objet shared · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1801,
      2100,
-     "mitarbeiterUmbenennen : plan de renommage (umbenennenPlan), serveur d'abord (umbenennenAmServer → planNachServer, relecture) ; repli client imClient (updateWeek/wocheUmbenennen, setConf, WA sous mae:client, durchfuehrung sSet, antraege, bestaetigung/zeitbefund/sonderfall umhaengen) ; puis ouverture de l'objet shared · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "mitarbeiterUmbenennen : plan de renommage (umbenennenPlan), serveur d'abord (umbenennenAmServer → planNachServer, relecture) ; repli client imClient (updateWeek/wocheUmbenennen, setConf, WA sous mae:client, durchfuehrung sSet, antraege, bestaetigung/zeitbefund/sonderfall umhaengen) ; puis ouverture de l'objet shared · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ],
     [
      2101,
      2400,
-     "mitarbeiterUmbenennen : plan de renommage (umbenennenPlan), serveur d'abord (umbenennenAmServer → planNachServer, relecture) ; repli client imClient (updateWeek/wocheUmbenennen, setConf, WA sous mae:client, durchfuehrung sSet, antraege, bestaetigung/zeitbefund/sonderfall umhaengen) ; puis ouverture de l'objet shared · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "mitarbeiterUmbenennen : plan de renommage (umbenennenPlan), serveur d'abord (umbenennenAmServer → planNachServer, relecture) ; repli client imClient (updateWeek/wocheUmbenennen, setConf, WA sous mae:client, durchfuehrung sSet, antraege, bestaetigung/zeitbefund/sonderfall umhaengen) ; puis ouverture de l'objet shared · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
     ],
     [
      2401,
      2700,
-     "mitarbeiterUmbenennen : plan de renommage (umbenennenPlan), serveur d'abord (umbenennenAmServer → planNachServer, relecture) ; repli client imClient (updateWeek/wocheUmbenennen, setConf, WA sous mae:client, durchfuehrung sSet, antraege, bestaetigung/zeitbefund/sonderfall umhaengen) ; puis ouverture de l'objet shared · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "mitarbeiterUmbenennen : plan de renommage (umbenennenPlan), serveur d'abord (umbenennenAmServer → planNachServer, relecture) ; repli client imClient (updateWeek/wocheUmbenennen, setConf, WA sous mae:client, durchfuehrung sSet, antraege, bestaetigung/zeitbefund/sonderfall umhaengen) ; puis ouverture de l'objet shared · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 367ea6fcb8e) ; le contenu du changement n'est pas relu ici."
     ],
     [
      2701,
      3000,
-     "mitarbeiterUmbenennen : plan de renommage (umbenennenPlan), serveur d'abord (umbenennenAmServer → planNachServer, relecture) ; repli client imClient (updateWeek/wocheUmbenennen, setConf, WA sous mae:client, durchfuehrung sSet, antraege, bestaetigung/zeitbefund/sonderfall umhaengen) ; puis ouverture de l'objet shared · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "mitarbeiterUmbenennen : plan de renommage (umbenennenPlan), serveur d'abord (umbenennenAmServer → planNachServer, relecture) ; repli client imClient (updateWeek/wocheUmbenennen, setConf, WA sous mae:client, durchfuehrung sSet, antraege, bestaetigung/zeitbefund/sonderfall umhaengen) ; puis ouverture de l'objet shared · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ],
     [
      3001,
@@ -96,7 +96,7 @@
     [
      3132,
      3431,
-     "Wochenplan (grille) : boutons de densité (Übersicht/Normal/Detail) et vue téléphone Tag/Woche (setDichte, état local) ; barre des Schichten incomplètes (filtre nurLuecken, saut springe) ; sommaire des Baustellen et sauts Anfang/Ende (zuLinie, zuRand) — navigation seule · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "Wochenplan (grille) : boutons de densité (Übersicht/Normal/Detail) et vue téléphone Tag/Woche (setDichte, état local) ; barre des Schichten incomplètes (filtre nurLuecken, saut springe) ; sommaire des Baustellen et sauts Anfang/Ende (zuLinie, zuRand) — navigation seule · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ],
     [
      3432,
@@ -111,52 +111,52 @@
     [
      4032,
      4331,
-     "Wochenplan (grille) : boutons de densité (Übersicht/Normal/Detail) et vue téléphone Tag/Woche (setDichte, état local) ; barre des Schichten incomplètes (filtre nurLuecken, saut springe) ; sommaire des Baustellen et sauts Anfang/Ende (zuLinie, zuRand) — navigation seule · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Wochenplan (grille) : boutons de densité (Übersicht/Normal/Detail) et vue téléphone Tag/Woche (setDichte, état local) ; barre des Schichten incomplètes (filtre nurLuecken, saut springe) ; sommaire des Baustellen et sauts Anfang/Ende (zuLinie, zuRand) — navigation seule · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ],
     [
      4332,
      4631,
-     "Wochenplan (grille) : boutons de densité (Übersicht/Normal/Detail) et vue téléphone Tag/Woche (setDichte, état local) ; barre des Schichten incomplètes (filtre nurLuecken, saut springe) ; sommaire des Baustellen et sauts Anfang/Ende (zuLinie, zuRand) — navigation seule · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Wochenplan (grille) : boutons de densité (Übersicht/Normal/Detail) et vue téléphone Tag/Woche (setDichte, état local) ; barre des Schichten incomplètes (filtre nurLuecken, saut springe) ; sommaire des Baustellen et sauts Anfang/Ende (zuLinie, zuRand) — navigation seule · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 367ea6fcb8e) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
     ],
     [
      4632,
      4931,
-     "Wochenplan (grille) : boutons de densité (Übersicht/Normal/Detail) et vue téléphone Tag/Woche (setDichte, état local) ; barre des Schichten incomplètes (filtre nurLuecken, saut springe) ; sommaire des Baustellen et sauts Anfang/Ende (zuLinie, zuRand) — navigation seule · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Wochenplan (grille) : boutons de densité (Übersicht/Normal/Detail) et vue téléphone Tag/Woche (setDichte, état local) ; barre des Schichten incomplètes (filtre nurLuecken, saut springe) ; sommaire des Baustellen et sauts Anfang/Ende (zuLinie, zuRand) — navigation seule · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
     ],
     [
      4932,
      5231,
-     "Wochenplan (grille) : boutons de densité (Übersicht/Normal/Detail) et vue téléphone Tag/Woche (setDichte, état local) ; barre des Schichten incomplètes (filtre nurLuecken, saut springe) ; sommaire des Baustellen et sauts Anfang/Ende (zuLinie, zuRand) — navigation seule · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Wochenplan (grille) : boutons de densité (Übersicht/Normal/Detail) et vue téléphone Tag/Woche (setDichte, état local) ; barre des Schichten incomplètes (filtre nurLuecken, saut springe) ; sommaire des Baustellen et sauts Anfang/Ende (zuLinie, zuRand) — navigation seule · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici."
     ],
     [
      5232,
      5531,
-     "Wochenplan (grille) : boutons de densité (Übersicht/Normal/Detail) et vue téléphone Tag/Woche (setDichte, état local) ; barre des Schichten incomplètes (filtre nurLuecken, saut springe) ; sommaire des Baustellen et sauts Anfang/Ende (zuLinie, zuRand) — navigation seule · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Wochenplan (grille) : boutons de densité (Übersicht/Normal/Detail) et vue téléphone Tag/Woche (setDichte, état local) ; barre des Schichten incomplètes (filtre nurLuecken, saut springe) ; sommaire des Baustellen et sauts Anfang/Ende (zuLinie, zuRand) — navigation seule · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ],
     [
      5532,
      5831,
-     "Wochenplan (grille) : boutons de densité (Übersicht/Normal/Detail) et vue téléphone Tag/Woche (setDichte, état local) ; barre des Schichten incomplètes (filtre nurLuecken, saut springe) ; sommaire des Baustellen et sauts Anfang/Ende (zuLinie, zuRand) — navigation seule · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Wochenplan (grille) : boutons de densité (Übersicht/Normal/Detail) et vue téléphone Tag/Woche (setDichte, état local) ; barre des Schichten incomplètes (filtre nurLuecken, saut springe) ; sommaire des Baustellen et sauts Anfang/Ende (zuLinie, zuRand) — navigation seule · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2c78c528fce9d7066dca2a9df33b5d4d6be46844) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
     ],
     [
      5832,
      6131,
-     "Wochenplan (grille) : boutons de densité (Übersicht/Normal/Detail) et vue téléphone Tag/Woche (setDichte, état local) ; barre des Schichten incomplètes (filtre nurLuecken, saut springe) ; sommaire des Baustellen et sauts Anfang/Ende (zuLinie, zuRand) — navigation seule · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Wochenplan (grille) : boutons de densité (Übersicht/Normal/Detail) et vue téléphone Tag/Woche (setDichte, état local) ; barre des Schichten incomplètes (filtre nurLuecken, saut springe) ; sommaire des Baustellen et sauts Anfang/Ende (zuLinie, zuRand) — navigation seule · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ],
     [
      6132,
      6431,
-     "Wochenplan (grille) : boutons de densité (Übersicht/Normal/Detail) et vue téléphone Tag/Woche (setDichte, état local) ; barre des Schichten incomplètes (filtre nurLuecken, saut springe) ; sommaire des Baustellen et sauts Anfang/Ende (zuLinie, zuRand) — navigation seule · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Wochenplan (grille) : boutons de densité (Übersicht/Normal/Detail) et vue téléphone Tag/Woche (setDichte, état local) ; barre des Schichten incomplètes (filtre nurLuecken, saut springe) ; sommaire des Baustellen et sauts Anfang/Ende (zuLinie, zuRand) — navigation seule · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
     ],
     [
      6432,
      6731,
-     "Wochenplan (grille) : boutons de densité (Übersicht/Normal/Detail) et vue téléphone Tag/Woche (setDichte, état local) ; barre des Schichten incomplètes (filtre nurLuecken, saut springe) ; sommaire des Baustellen et sauts Anfang/Ende (zuLinie, zuRand) — navigation seule · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Wochenplan (grille) : boutons de densité (Übersicht/Normal/Detail) et vue téléphone Tag/Woche (setDichte, état local) ; barre des Schichten incomplètes (filtre nurLuecken, saut springe) ; sommaire des Baustellen et sauts Anfang/Ende (zuLinie, zuRand) — navigation seule · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 367ea6fcb8e) ; le contenu du changement n'est pas relu ici."
     ],
     [
      6732,
      6767,
-     "Wochenplan (grille) : boutons de densité (Übersicht/Normal/Detail) et vue téléphone Tag/Woche (setDichte, état local) ; barre des Schichten incomplètes (filtre nurLuecken, saut springe) ; sommaire des Baustellen et sauts Anfang/Ende (zuLinie, zuRand) — navigation seule · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Wochenplan (grille) : boutons de densité (Übersicht/Normal/Detail) et vue téléphone Tag/Woche (setDichte, état local) ; barre des Schichten incomplètes (filtre nurLuecken, saut springe) ; sommaire des Baustellen et sauts Anfang/Ende (zuLinie, zuRand) — navigation seule · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 367ea6fcb8e) ; le contenu du changement n'est pas relu ici."
     ],
     [
      6768,
@@ -186,7 +186,7 @@
     [
      6934,
      6936,
-     "signature de PlanEdit (data, week, updateWeek, addWeek/copyWeek, hinweise, conf, antraege, fin, fuelwk, drole, verf, ist, qualis, lnState, rechnreg…) ; planKonflikte (W5)"
+     "signature de PlanEdit (data, week, updateWeek, addWeek/copyWeek, hinweise, conf, antraege, fin, fuelwk, drole, verf, ist, qualis, lnState, rechnreg…) ; planKonflikte (W5) · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
     ],
     [
      6937,
@@ -196,7 +196,7 @@
     [
      6938,
      6960,
-     "PlanEdit (suite des props) : befund, conf2, zeitbefunde (volet Verbunden), josanBand, account ; hooks en tête : useTelefonHoch, vbSid, dupBogen/dupZurueck (feuille de duplication d'un jour) — état local · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d7c3f19d967c5c1abc0ad539c0fcdacbcf97b16) ; le contenu du changement n'est pas relu ici."
+     "PlanEdit (suite des props) : befund, conf2, zeitbefunde (volet Verbunden), josanBand, account ; hooks en tête : useTelefonHoch, vbSid, dupBogen/dupZurueck (feuille de duplication d'un jour) — état local · Lignes réancrées le 23.12 (diff depuis 367ea6fcb8e) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ],
     [
      6961,
@@ -216,7 +216,7 @@
     [
      7079,
      7111,
-     "loeschFrage, mosaicH, notation (useNotation), postfachBi (Baustellen-Postfach en lecture), refs de dédoublonnage des avis (matériel, zuweisung, änderung, entfernt) ; bulle du Zwilling useZwillingBlase (avis retenus pendant la bulle, diff à « fertig ») · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "loeschFrage, mosaicH, notation (useNotation), postfachBi (Baustellen-Postfach en lecture), refs de dédoublonnage des avis (matériel, zuweisung, änderung, entfernt) ; bulle du Zwilling useZwillingBlase (avis retenus pendant la bulle, diff à « fertig ») · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ],
     [
      7112,
@@ -246,7 +246,7 @@
     [
      7237,
      7277,
-     "best (useBestaetigung), planAusser (planAusschluss sous mae:client) ; fpk (useFuhrpark) ; lectures useQuery : unterkunft liste/verträge/zuordnungen, distanz (matrice), barem (historique), faelle (fils de réponses) — lectures seules, repli liste vide"
+     "best (useBestaetigung), planAusser (planAusschluss sous mae:client) ; fpk (useFuhrpark) ; lectures useQuery : unterkunft liste/verträge/zuordnungen, distanz (matrice), barem (historique), faelle (fils de réponses) — lectures seules, repli liste vide · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
     ],
     [
      7278,
@@ -276,17 +276,17 @@
     [
      7330,
      7338,
-     "carburant calculable (distance, consommation, prix au litre) ; parcours de l'équipe, personne de la cellule (personDerZelle) · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "carburant calculable (distance, consommation, prix au litre) ; parcours de l'équipe, personne de la cellule (personDerZelle) · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ],
     [
      7339,
      7341,
-     "paie : B — non lue (taux horaire / coût de main-d'œuvre de la personne, laissé à B) · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "paie : B — non lue (taux horaire / coût de main-d'œuvre de la personne, laissé à B) · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ],
     [
      7342,
      7389,
-     "VMA par durée, coût d'Unterkunft par tête/jour (kostenJeKopf), seuls les conducteurs consomment (planungsDistanz aller-retour, véhicule réel d'abord) ; Fahrzeuganteil = coût journalier par véhicule (fahrzeugKostenTag), occupants (insassen) ; appel schichtKosten — calcul pur, aucune écriture · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "VMA par durée, coût d'Unterkunft par tête/jour (kostenJeKopf), seuls les conducteurs consomment (planungsDistanz aller-retour, véhicule réel d'abord) ; Fahrzeuganteil = coût journalier par véhicule (fahrzeugKostenTag), occupants (insassen) ; appel schichtKosten — calcul pur, aucune écriture · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ],
     [
      7390,
@@ -296,7 +296,7 @@
     [
      7394,
      7428,
-     "briques de schichtKosten : VMA, Unterkunft (berechnet si fini), Fahrzeug, Kraftstoff (verbrauchJe100, kraftstoffKosten, maillon le plus faible de la distance) — pur · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "briques de schichtKosten : VMA, Unterkunft (berechnet si fini), Fahrzeug, Kraftstoff (verbrauchJe100, kraftstoffKosten, maillon le plus faible de la distance) — pur · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ],
     [
      7429,
@@ -346,12 +346,12 @@
     [
      7637,
      7645,
-     "istAbwesend (suite : state:verf « nein » → nicht verfügbar) ; rueckRepository.abwesenheitAbgleichen (repasse en « noch unsicher », planungs_fall, Einsatzleitung avertie ; idempotent ; écriture déjà dans D1) + toast · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "istAbwesend (suite : state:verf « nein » → nicht verfügbar) ; rueckRepository.abwesenheitAbgleichen (repasse en « noch unsicher », planungs_fall, Einsatzleitung avertie ; idempotent ; écriture déjà dans D1) + toast · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici."
     ],
     [
      7646,
      7674,
-     "deep-link de la cloche (planZiel → openKasten), adresse du Kasten ouvert (ortMelden), useSakraGsmrAbgleich (matériel, seulement si kannMaterial et pas lecture seule) ; sim (état de simulation) et simAus (ref synchrone)"
+     "deep-link de la cloche (planZiel → openKasten), adresse du Kasten ouvert (ortMelden), useSakraGsmrAbgleich (matériel, seulement si kannMaterial et pas lecture seule) ; sim (état de simulation) et simAus (ref synchrone) · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
     ],
     [
      7675,
@@ -361,7 +361,7 @@
     [
      7717,
      7760,
-     "zwillingRef (porte du Planungsassistent) ; bandeau qualité : bannerZeilen/bannerVeraltet, qualisPlan, planKontext gelé (Stammdaten, documents, Antraege, Führerscheine, véhicules, schulungen, verf, arbzg, Unterkünfte, matrice des distances) ; recalcul seulement Kasten fermé (wochenBefund, qualitaetsZeilen) · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "zwillingRef (porte du Planungsassistent) ; bandeau qualité : bannerZeilen/bannerVeraltet, qualisPlan, planKontext gelé (Stammdaten, documents, Antraege, Führerscheine, véhicules, schulungen, verf, arbzg, Unterkünfte, matrice des distances) ; recalcul seulement Kasten fermé (wochenBefund, qualitaetsZeilen) · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ],
     [
      7761,
@@ -421,12 +421,12 @@
     [
      8052,
      8080,
-     "mut = updateWeek(weekTag) sauf lecture seule ; mutAuto (aussi pour kannAuto) ; commentaire C6 : le matériel d'un jour sans Schicht est normal, le verrou du mois clos ne mord que si mat.tag se lit comme une date d'un mois clôturé · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "mut = updateWeek(weekTag) sauf lecture seule ; mutAuto (aussi pour kannAuto) ; commentaire C6 : le matériel d'un jour sans Schicht est normal, le verrou du mois clos ne mord que si mat.tag se lit comme une date d'un mois clôturé · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ],
     [
      8081,
      8116,
-     "matTagMonat (indice de jour, ISO, JJ.MM.[AAAA] → mois ; illisible = null), matSperrt (toast) et matUrteil (motif), mutMat (kannMaterial + verrou du mois) ; scrollDetail, openKasten, closeDetail (fermer ne supprime jamais) · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "matTagMonat (indice de jour, ISO, JJ.MM.[AAAA] → mois ; illisible = null), matSperrt (toast) et matUrteil (motif), mutMat (kannMaterial + verrou du mois) ; scrollDetail, openKasten, closeDetail (fermer ne supprime jamais) · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ],
     [
      8117,
@@ -436,7 +436,7 @@
     [
      8145,
      8231,
-     "commentaires duplication et Übertragen ; naechsteWoche ; uebMerken/uebZuletzt (postes touchés, matériel par nom) ; uebOeffnen ; uebAusfuehren : refus en Zwilling et Kontingent, aenderungUebertragen dans mut (jours cibles non clos), porte des personnes kopieDurchDieTuer, retirés avertis (meldeEntfernt), un avis par personne (zuweisungStill), trace aenderung_uebertragen, toast, annulation 10 s · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "commentaires duplication et Übertragen ; naechsteWoche ; uebMerken/uebZuletzt (postes touchés, matériel par nom) ; uebOeffnen ; uebAusfuehren : refus en Zwilling et Kontingent, aenderungUebertragen dans mut (jours cibles non clos), porte des personnes kopieDurchDieTuer, retirés avertis (meldeEntfernt), un avis par personne (zuweisungStill), trace aenderung_uebertragen, toast, annulation 10 s · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ],
     [
      8232,
@@ -446,7 +446,7 @@
     [
      8302,
      8317,
-     "dupRueckgaengig : refusé si un mois est clos (rueckgaengigGesperrt) ou si le Kasten a changé (comparaison packWeek) ; remet vorher (ou retire le Kasten né), trace *_zurueck, meldeWieder pour une suppression annulée · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "dupRueckgaengig : refusé si un mois est clos (rueckgaengigGesperrt) ou si le Kasten a changé (comparaison packWeek) ; remet vorher (ou retire le Kasten né), trace *_zurueck, meldeWieder pour une suppression annulée · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ],
     [
      8318,
@@ -511,12 +511,12 @@
     [
      8846,
      8888,
-     "melde : avis best-effort qui REND son résultat (true/false) ; retenu et compté pendant la bulle du Zwilling (hors retrait/storno) ; perte = trace notification_nicht_zugestellt au Verlauf · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "melde : avis best-effort qui REND son résultat (true/false) ; retenu et compté pendant la bulle du Zwilling (hors retrait/storno) ; perte = trace notification_nicht_zugestellt au Verlauf · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ],
     [
      8889,
      8934,
-     "zwillingFoto (photo du périmètre : effectif, heure, fonction) ; zwillingFertig : seuls ceux dont la case a changé reçoivent « neu bestätigen » (zwillingNeuBestaetigen), toast ; zwillingAuftrag : une porte pour trois boutons, bulle armée sur la ligne ou le jour, ouverture du Planungsassistent (zwillingRef), défilement · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "zwillingFoto (photo du périmètre : effectif, heure, fonction) ; zwillingFertig : seuls ceux dont la case a changé reçoivent « neu bestätigen » (zwillingNeuBestaetigen), toast ; zwillingAuftrag : une porte pour trois boutons, bulle armée sur la ligne ou le jour, ouverture du Planungsassistent (zwillingRef), défilement · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ],
     [
      8935,
@@ -566,7 +566,7 @@
     [
      9299,
      9359,
-     "setDay : mois clos refusé (statut et heure), Treffpunkt réservé (treffpunktDarf) ; storno dû / levé (stornoMeldungFaellig, stornoAufgehoben) ; 1) la saisie d'abord par mut (mention « kopiert von » effacée), postes notés pour Übertragen ; 2) motif obligatoire demandé APRÈS l'écriture pour storno et Problem (frage, Pflicht ; sans motif sous la clé storno_grund_pflicht : retour) · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "setDay : mois clos refusé (statut et heure), Treffpunkt réservé (treffpunktDarf) ; storno dû / levé (stornoMeldungFaellig, stornoAufgehoben) ; 1) la saisie d'abord par mut (mention « kopiert von » effacée), postes notés pour Übertragen ; 2) motif obligatoire demandé APRÈS l'écriture pour storno et Problem (frage, Pflicht ; sans motif sous la clé storno_grund_pflicht : retour) · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ],
     [
      9360,
@@ -586,7 +586,7 @@
     [
      9498,
      9538,
-     "meldeEntfernt : cloches « bitte bestätigen » du retiré éteintes (schichtGlockenErledigen) ; « Aus Schicht entfernt » par ID (jamais le premier homonyme) seulement à qui avait confirmé (ou sous schichtSchutz : entzugMeldung), dédup, motif du retrait"
+     "meldeEntfernt : cloches « bitte bestätigen » du retiré éteintes (schichtGlockenErledigen) ; « Aus Schicht entfernt » par ID (jamais le premier homonyme) seulement à qui avait confirmé (ou sous schichtSchutz : entzugMeldung), dédup, motif du retrait · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
     ],
     [
      9539,
@@ -641,12 +641,12 @@
     [
      9993,
      10022,
-     "bandeaux : Besondere Anforderungen (setHinweise par onCommit, verrou kastenUrteil), adresse (setAddr + adresseHinweis), Rechnungs-Nr. (verrou des jours clos, puce « même facture ailleurs » pro-rata), StellungnahmeBanner, matériel dehors par QR (rouge si en retard)"
+     "bandeaux : Besondere Anforderungen (setHinweise par onCommit, verrou kastenUrteil), adresse (setAddr + adresseHinweis), Rechnungs-Nr. (verrou des jours clos, puce « même facture ailleurs » pro-rata), StellungnahmeBanner, matériel dehors par QR (rouge si en retard) · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
     ],
     [
      10023,
      10063,
-     "puces des jours (toggleDay), outils de Schicht (＋ F/S/N, rund um die Uhr, Soll), Kasten vide, « Nur dieser Tag » ; par jour : couleur du statut, lacunes de la Schicht (schichtLuecken) et marques « Kein Material nötig » / « Ohne Fahrzeug » (setMarke) · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "puces des jours (toggleDay), outils de Schicht (＋ F/S/N, rund um die Uhr, Soll), Kasten vide, « Nur dieser Tag » ; par jour : couleur du statut, lacunes de la Schicht (schichtLuecken) et marques « Kein Material nötig » / « Ohne Fahrzeug » (setMarke) · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
     ],
     [
      10064,
@@ -656,7 +656,7 @@
     [
      10084,
      10180,
-     "Schicht-Bereitschaft : personnes effectives (confirmé, motif de la porte tuer, absent, certificat expiré, doublon), Auto / covoiturage, Unterkunft (hausStufeSeau), heures avant le début, matériel en problème, remplaçants passant la porte pour la fonction à tenir (sans Büro), places libres ; schichtBereitschaft → puce avec les points ouverts et leurs solutions · Lignes réancrées le 23.12 (diff depuis cc8930c5703~1) ; le contenu du changement n'est pas relu ici."
+     "Schicht-Bereitschaft : personnes effectives (confirmé, motif de la porte tuer, absent, certificat expiré, doublon), Auto / covoiturage, Unterkunft (hausStufeSeau), heures avant le début, matériel en problème, remplaçants passant la porte pour la fonction à tenir (sans Büro), places libres ; schichtBereitschaft → puce avec les points ouverts et leurs solutions · Lignes réancrées le 23.12 (diff depuis cc8930c5703~1) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
     ],
     [
      10181,
@@ -686,7 +686,7 @@
     [
      10239,
      10248,
-     "Uhrzeit (focus/blur, contrôle du mois monatUrteil, setDay) ; Kunde par NamensWahl (saisie libre, refus si mois clos, kundeMerken) ; A-Nr. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "Uhrzeit (focus/blur, contrôle du mois monatUrteil, setDay) ; Kunde par NamensWahl (saisie libre, refus si mois clos, kundeMerken) ; A-Nr. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ],
     [
      10249,
@@ -696,7 +696,7 @@
     [
      10275,
      10291,
-     "numéros de facturation : Projekt-Nr. (tous clients) + EinsatzProjektChip, Share-ID et SAP-Nr. (FWD), chacun par setDay sous monatUrteil · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "numéros de facturation : Projekt-Nr. (tous clients) + EinsatzProjektChip, Share-ID et SAP-Nr. (FWD), chacun par setDay sous monatUrteil · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ],
     [
      10292,
@@ -736,7 +736,7 @@
     [
      10480,
      10515,
-     "style de planification (planStil, stilText sous le seuil), planVorschlaege ; AssistentPanel : Kasten, client, date, propositions, candidats, gesperrt/nachgereiht, fonction choisie (assistFn), porte tuerFuerName + sperrText, gestes einplanen / vorschlagAnwenden / ablehnungMerken (rien n'écrit sans la porte) ; kopfExtra : puce Sakra ok / kein Sakra · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "style de planification (planStil, stilText sous le seuil), planVorschlaege ; AssistentPanel : Kasten, client, date, propositions, candidats, gesperrt/nachgereiht, fonction choisie (assistFn), porte tuerFuerName + sperrText, gestes einplanen / vorschlagAnwenden / ablehnungMerken (rien n'écrit sans la porte) ; kopfExtra : puce Sakra ok / kein Sakra · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ],
     [
      10516,
@@ -756,7 +756,7 @@
     [
      10535,
      10573,
-     "coût du jour affiché comme fait (wfakt) : montant ou « unbekannt », ce qui manque nommé (ohne …), carburant partagé par occupant (fahrtKostenTeilen refuse de diviser sans occupants), somme des trajets avec son état (streckenSumme, lageText) · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "coût du jour affiché comme fait (wfakt) : montant ou « unbekannt », ce qui manque nommé (ohne …), carburant partagé par occupant (fahrtKostenTeilen refuse de diviser sans occupants), somme des trajets avec son état (streckenSumme, lageText) · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ],
     [
      10574,
@@ -796,7 +796,7 @@
     [
      10744,
      10780,
-     "ligne d'équipe : visible si zeileSichtbarAmTag ; personne effective (effektiveZelle) pour absence, doublon du jour, certificats, ArbZG ; couleur de Bestätigung sur le nom effectif (abgerechnet si rempli), nichtGesendet, uhrzeitMarke ; commentaire de l'ancre du choix de fonction (K16)"
+     "ligne d'équipe : visible si zeileSichtbarAmTag ; personne effective (effektiveZelle) pour absence, doublon du jour, certificats, ArbZG ; couleur de Bestätigung sur le nom effectif (abgerechnet si rempli), nichtGesendet, uhrzeitMarke ; commentaire de l'ancre du choix de fonction (K16) · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
     ],
     [
      10781,
@@ -816,7 +816,7 @@
     [
      10824,
      10846,
-     "cellules de noms Gemeldet als / Abgerechnet als (NamensWahl, ancres k2-gemeldet / k2-abgerechnet, couleur de Bestätigung sur le nom effectif, zellePruefen, setP, puces Auslastung / Ruhezeit / Note, uhrzeitMarke, supprimer la ligne, NichtGesendetMarke, ZuvorBestaetigtMarke) · Lignes réancrées le 23.12 (diff depuis cc8930c5703~1) ; le contenu du changement n'est pas relu ici."
+     "cellules de noms Gemeldet als / Abgerechnet als (NamensWahl, ancres k2-gemeldet / k2-abgerechnet, couleur de Bestätigung sur le nom effectif, zellePruefen, setP, puces Auslastung / Ruhezeit / Note, uhrzeitMarke, supprimer la ligne, NichtGesendetMarke, ZuvorBestaetigtMarke) · Lignes réancrées le 23.12 (diff depuis cc8930c5703~1) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
     ],
     [
      10847,
@@ -881,17 +881,17 @@
     [
      11126,
      11161,
-     "blocs de la page (planBloecke, ordre de blockReihenfolge) ; barre d'outils : + Baustelle (addB), Woche kopieren avec la porte tuerFuerName, Drucken, Plan als PDF, export Excel, pilule des confirmés verts, + Woche avec trois refus distincts (jahr, ungueltig, existiert schon) · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "blocs de la page (planBloecke, ordre de blockReihenfolge) ; barre d'outils : + Baustelle (addB), Woche kopieren avec la porte tuerFuerName, Drucken, Plan als PDF, export Excel, pilule des confirmés verts, + Woche avec trois refus distincts (jahr, ungueltig, existiert schon) · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ],
     [
      11162,
      11170,
-     "hinweis : ZeitumstellungHinweis, Nur-Lesen (colonne Auto pour qui peut) ; dispo : DispoFalten, bande « Josan denkt mit » au téléphone · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d7c3f19d967c5c1abc0ad539c0fcdacbcf97b16) ; le contenu du changement n'est pas relu ici."
+     "hinweis : ZeitumstellungHinweis, Nur-Lesen (colonne Auto pour qui peut) ; dispo : DispoFalten, bande « Josan denkt mit » au téléphone · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 367ea6fcb8e) ; le contenu du changement n'est pas relu ici."
     ],
     [
      11171,
      11211,
-     "paie : B — non lue (bandeau coût de la semaine : estimation des heures et salaires, laissé à B) · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "paie : B — non lue (bandeau coût de la semaine : estimation des heures et salaires, laissé à B) · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
     ],
     [
      11212,
@@ -916,7 +916,7 @@
     [
      11318,
      11351,
-     "PlanungsPanel : propositions passant par setP (remplacement → abgerechnet, poste ouvert → gemeldet), retrait, saisie des adresses, Kasten du brouillon par mut + kastenAngelegt sous garde du mois clos, Einstellungen (matrice, stratégie, réparations, navigation, relais vers le responsable) · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "PlanungsPanel : propositions passant par setP (remplacement → abgerechnet, poste ouvert → gemeldet), retrait, saisie des adresses, Kasten du brouillon par mut + kastenAngelegt sous garde du mois clos, Einstellungen (matrice, stratégie, réparations, navigation, relais vers le responsable) · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ],
     [
      11352,
@@ -931,7 +931,7 @@
     [
      11401,
      11441,
-     "Fahrten de la semaine par chantier et jour : tagesKosten par jour planifié, poste carburant fahrtPosten nommé par destination + jour, summe (ca. si une destination inconnue), streckenSumme ; « keine Fahrtkosten berechenbar » · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "Fahrten de la semaine par chantier et jour : tagesKosten par jour planifié, poste carburant fahrtPosten nommé par destination + jour, summe (ca. si une destination inconnue), streckenSumme ; « keine Fahrtkosten berechenbar » · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ],
     [
      11442,
@@ -961,12 +961,12 @@
     [
      11590,
      11680,
-     "Unterkunft-Fälle (E3) : même déclencheur que la pastille du Kasten (hausStufeSeau fall), inconnus comptés à part (unklar), fallEinordnen par clé art|baustelle|datum, schluesselKonflikt nomme les collisions, fils de réponse recollés, faelleAbgleichen ferme selon les Belegungen, aufgabenVorschlaege (échéance sur la date de la Schicht, pas d'escalade sans mémoire) · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Unterkunft-Fälle (E3) : même déclencheur que la pastille du Kasten (hausStufeSeau fall), inconnus comptés à part (unklar), fallEinordnen par clé art|baustelle|datum, schluesselKonflikt nomme les collisions, fils de réponse recollés, faelleAbgleichen ferme selon les Belegungen, aufgabenVorschlaege (échéance sur la date de la Schicht, pas d'escalade sans mémoire) · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ],
     [
      11681,
      11707,
-     "puces des cas Unterkunft : en retard, six cas avec personnes, échéance et fil de réponses ; répondre n'est pas fermer (ambre si répondu mais ouvert) ; Antworten par frage() obligatoire → faelleRepository.antworten, erreur d'écriture en toast (ft3) · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "puces des cas Unterkunft : en retard, six cas avec personnes, échéance et fil de réponses ; répondre n'est pas fermer (ambre si répondu mais ouvert) ; Antworten par frage() obligatoire → faelleRepository.antworten, erreur d'écriture en toast (ft3) · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ],
     [
      11708,
@@ -976,12 +976,12 @@
     [
      11710,
      11719,
-     "fin du bouton ; puces Schlüssel-Konflikt et « nicht beurteilbar » (adresse de départ ou de Baustelle manquante) · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "fin du bouton ; puces Schlüssel-Konflikt et « nicht beurteilbar » (adresse de départ ou de Baustelle manquante) · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ],
     [
      11720,
      11831,
-     "Plan / Ist (E8) : achsenAbweichung par Einsatz (Ist de la table ist), compte « gemessen », garde systematikOhnePersonenurteil (pas de jugement par personne non demandé), Herkunft, « keine Ist-Zeiten erfasst », systematikText, bilan sur cinq axes (prognoseGegenRealitaet, axes non comparables nommés), facteur de correction daté (korrekturFaktor, korrigiertePrognose) · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Plan / Ist (E8) : achsenAbweichung par Einsatz (Ist de la table ist), compte « gemessen », garde systematikOhnePersonenurteil (pas de jugement par personne non demandé), Herkunft, « keine Ist-Zeiten erfasst », systematikText, bilan sur cinq axes (prognoseGegenRealitaet, axes non comparables nommés), facteur de correction daté (korrekturFaktor, korrigiertePrognose) · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ],
     [
      11832,
@@ -1006,7 +1006,7 @@
     [
      11949,
      11955,
-     "bloc plan : WochenboardGrid (couleurs de Bestätigung, nicht gesendet, Zwilling, Duplizieren, Spuren, Soll, Löschen via delB, Vorwoche, Verschieben, sperreVon par la porte)"
+     "bloc plan : WochenboardGrid (couleurs de Bestätigung, nicht gesendet, Zwilling, Duplizieren, Spuren, Soll, Löschen via delB, Vorwoche, Verschieben, sperreVon par la porte) · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
     ],
     [
      11956,
@@ -1036,17 +1036,17 @@
     [
      12153,
      12170,
-     "confirmation de suppression de Schicht (Bestaetigen, delSchichtAusfuehren, Rückgängig si toastRueckgaengigAn) ; titre d'impression ; poignée de redimensionnement accessible (separator, clavier) · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "confirmation de suppression de Schicht (Bestaetigen, delSchichtAusfuehren, Rückgängig si toastRueckgaengigAn) ; titre d'impression ; poignée de redimensionnement accessible (separator, clavier) · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici."
     ],
     [
      12171,
      12183,
-     "PlanKonflikte : question posée aux deux planificateurs, choix par planungRepository.planKonfliktWahlSetzen (refus → erreur), fermer = umbasierteKonflikteVerwerfen ; Kasten ouvert rendu (renderKasten)"
+     "PlanKonflikte : question posée aux deux planificateurs, choix par planungRepository.planKonfliktWahlSetzen (refus → erreur), fermer = umbasierteKonflikteVerwerfen ; Kasten ouvert rendu (renderKasten) · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
     ],
     [
      12184,
      12199,
-     "BaustellenPostfach embarqué (lnState undefined et non null pour rendre « nicht gemessen ») ; Empty « Noch keine Baustelle » ; fin de planBloecke · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "BaustellenPostfach embarqué (lnState undefined et non null pour rendre « nicht gemessen ») ; Empty « Noch keine Baustelle » ; fin de planBloecke · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici."
     ],
     [
      12200,
@@ -1056,12 +1056,12 @@
     [
      12235,
      12280,
-     "Schicht-Details (modal) : Verbunden (verbundenFuer aux mêmes juges, « nicht gelesen »), BearbeitetGerade, SchichtDetail (clé du chantier seulement si le Kasten a un nom, lecture seule si mois clos, akteur et heure exigés, setZusatz, zusatzKopieren) · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Schicht-Details (modal) : Verbunden (verbundenFuer aux mêmes juges, « nicht gelesen »), BearbeitetGerade, SchichtDetail (clé du chantier seulement si le Kasten a un nom, lecture seule si mois clos, akteur et heure exigés, setZusatz, zusatzKopieren) · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ],
     [
      12281,
      12328,
-     "SchichtDetail (suite) : nachweis du Kasten, Eigentum, matériel du chantier lu sur toutes les semaines du même titre (materialAusPlan), Kunde / A-Nr. / lieu du plan, onAnrAendern et onKundeAendern par la même porte setDay (erreur en toast sous ft3), noms de clients, date, jour en capitales, von/bis, personnes (index = position dans pers, personne effective, Personalnummer des Stammdaten sinon vide, lettre LNW), setNachweis, setPersonLnw · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "SchichtDetail (suite) : nachweis du Kasten, Eigentum, matériel du chantier lu sur toutes les semaines du même titre (materialAusPlan), Kunde / A-Nr. / lieu du plan, onAnrAendern et onKundeAendern par la même porte setDay (erreur en toast sous ft3), noms de clients, date, jour en capitales, von/bis, personnes (index = position dans pers, personne effective, Personalnummer des Stammdaten sinon vide, lettre LNW), setNachweis, setPersonLnw · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ],
     [
      12329,
@@ -1071,7 +1071,7 @@
     [
      12333,
      12358,
-     "Bilanz : sections par profil (bilanzAbschnitte de roles.js, rien pour un profil inconnu), Einsätze planifiés hors storniert et hors absents (abwP), nom = abgerechnet sinon gemeldet, jours non storniert ; 01 Wochenübersicht (Baustellen-Tage, Schichten) · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "Bilanz : sections par profil (bilanzAbschnitte de roles.js, rien pour un profil inconnu), Einsätze planifiés hors storniert et hors absents (abwP), nom = abgerechnet sinon gemeldet, jours non storniert ; 01 Wochenübersicht (Baustellen-Tage, Schichten) · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
     ],
     [
      12359,
@@ -1081,7 +1081,7 @@
     [
      12360,
      12372,
-     "01 (suite) : Erfolgreich, Kritisch, ohne LN, Doppel ; 02 Stunden pro Funktion (barres, Sakra marqué) ; 03 en-tête Mitarbeiter der Woche (cartes sous 620) · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "01 (suite) : Erfolgreich, Kritisch, ohne LN, Doppel ; 02 Stunden pro Funktion (barres, Sakra marqué) ; 03 en-tête Mitarbeiter der Woche (cartes sous 620) · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
     ],
     [
      12373,
@@ -1161,7 +1161,7 @@
     [
      12607,
      12616,
-     "barre des mois (‹ › nommées par le mois cible, « Kein früherer / späterer Monat mit Daten »), Gesamt, KPI Einsätze avec les non constatés · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "barre des mois (‹ › nommées par le mois cible, « Kein früherer / späterer Monat mit Daten »), Gesamt, KPI Einsätze avec les non constatés · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici."
     ],
     [
      12617,
@@ -1171,7 +1171,7 @@
     [
      12619,
      12627,
-     "KPI Aktive Mitarbeiter, Erfolgreich, Kritisch, Auto-Einsätze, Doppel ; section Mitarbeiter — Stunden · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "KPI Aktive Mitarbeiter, Erfolgreich, Kritisch, Auto-Einsätze, Doppel ; section Mitarbeiter — Stunden · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici."
     ],
     [
      12628,
@@ -1226,7 +1226,7 @@
     [
      12678,
      12756,
-     "QuartalView : semaines planifiées (geplanteSchicht), archive automatique après 8 semaines (rouvrable, archivAbrufen), noms dédoublonnés par namensSchluessel, cellules nombre + heures, semaines futures proposées (zukunftAnker, zukunftsWochen : les trous d'abord, +12 sans fin, clic = créer et ouvrir), recherche de personne, totaux ; heat · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "QuartalView : semaines planifiées (geplanteSchicht), archive automatique après 8 semaines (rouvrable, archivAbrufen), noms dédoublonnés par namensSchluessel, cellules nombre + heures, semaines futures proposées (zukunftAnker, zukunftsWochen : les trous d'abord, +12 sans fin, clic = créer et ouvrir), recherche de personne, totaux ; heat · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
     ],
     [
      12757,
@@ -1261,12 +1261,12 @@
     [
      13065,
      13144,
-     "rendu WhatsApp : ZwillingWaErinnerung, Plan an alle senden (darfConf), « Unbestätigte erinnern » mène au board, copier tous / TXT, progrès envoyés / confirmés ; liste des personnes avec l'état des réponses ; détail : reprise (darfBest), Rückmeldung erfassen mène au board, Kopieren, WhatsApp, Als Bild senden, retrait jour par jour, aperçu texte / image ; vide dit en clair · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "rendu WhatsApp : ZwillingWaErinnerung, Plan an alle senden (darfConf), « Unbestätigte erinnern » mène au board, copier tous / TXT, progrès envoyés / confirmés ; liste des personnes avec l'état des réponses ; détail : reprise (darfBest), Rückmeldung erfassen mène au board, Kopieren, WhatsApp, Als Bild senden, retrait jour par jour, aperçu texte / image ; vide dit en clair · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici."
     ],
     [
      13145,
      13162,
-     "ANTRAG_META (Urlaub, Abwesenheit, Krank, Gespräch, Vorschuss, Tausch, Sonstige, Nachmeldung, Reklamation…) ; Antraege · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "ANTRAG_META (Urlaub, Abwesenheit, Krank, Gespräch, Vorschuss, Tausch, Sonstige, Nachmeldung, Reklamation…) ; Antraege · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ],
     [
      13163,
@@ -1336,12 +1336,12 @@
     [
      13434,
      13484,
-     "suite unique abwesenheitWirkung (storno, décompte, libération, message), toast selon statut, logEreignis antrag_<statut> avec motif et fichiers, message de refus au demandeur dans sa langue (maVonAntrag par maId d'abord, clé avec l'heure de décision) ; commentaires de l'historique · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "suite unique abwesenheitWirkung (storno, décompte, libération, message), toast selon statut, logEreignis antrag_<statut> avec motif et fichiers, message de refus au demandeur dans sa langue (maVonAntrag par maId d'abord, clé avec l'heure de décision) ; commentaires de l'historique · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
     ],
     [
      13485,
      13501,
-     "openAU : AU libérée ou absente dite, aperçu, marquée vue ; groupes Offen / In Prüfung / Rückfrage / Genehmigt / Abgelehnt / Storniert ; rendu Antraege · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "openAU : AU libérée ou absente dite, aperçu, marquée vue ; groupes Offen / In Prüfung / Rückfrage / Genehmigt / Abgelehnt / Storniert ; rendu Antraege · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
     ],
     [
      13502,
@@ -1376,7 +1376,7 @@
     [
      13542,
      13560,
-     "impact avant décision (Urlaub/Krank ouverts, en Prüfung ou en Rückfrage) : abwesenheitsImpakt sur les Einsätze (mémorisé), touchés et propositions ; le motif médical ne quitte pas l'écran · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "impact avant décision (Urlaub/Krank ouverts, en Prüfung ou en Rückfrage) : abwesenheitsImpakt sur les Einsätze (mémorisé), touchés et propositions ; le motif médical ne quitte pas l'écran · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ],
     [
      13561,
@@ -1406,7 +1406,7 @@
     [
      13938,
      14237,
-     "paie : B — non lue (section STUNDENLÖHNE : taux horaires des Stammdaten, laissée à B en entier) · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "paie : B — non lue (section STUNDENLÖHNE : taux horaires des Stammdaten, laissée à B en entier) · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ],
     [
      14238,
@@ -1416,12 +1416,12 @@
     [
      14239,
      14538,
-     "paie : B — non lue (deux composants de fin de fichier liés aux Konditionen / taux, laissés à B) · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "paie : B — non lue (deux composants de fin de fichier liés aux Konditionen / taux, laissés à B) · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
     ],
     [
      14539,
      14838,
-     "paie : B — non lue (deux composants de fin de fichier liés aux Konditionen / taux, laissés à B) · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "paie : B — non lue (deux composants de fin de fichier liés aux Konditionen / taux, laissés à B) · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
     ],
     [
      14839,
@@ -1431,42 +1431,42 @@
     [
      15139,
      15438,
-     "paie : B — non lue (deux composants de fin de fichier liés aux Konditionen / taux, laissés à B) · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "paie : B — non lue (deux composants de fin de fichier liés aux Konditionen / taux, laissés à B) · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2c78c528fce9d7066dca2a9df33b5d4d6be46844) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
     ],
     [
      15439,
      15738,
-     "paie : B — non lue (deux composants de fin de fichier liés aux Konditionen / taux, laissés à B) · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "paie : B — non lue (deux composants de fin de fichier liés aux Konditionen / taux, laissés à B) · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 540d02060d3) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
     ],
     [
      15739,
      16038,
-     "paie : B — non lue (deux composants de fin de fichier liés aux Konditionen / taux, laissés à B) · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "paie : B — non lue (deux composants de fin de fichier liés aux Konditionen / taux, laissés à B) · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis efedd1cf1a3) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
     ],
     [
      16039,
      16338,
-     "paie : B — non lue (deux composants de fin de fichier liés aux Konditionen / taux, laissés à B) · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "paie : B — non lue (deux composants de fin de fichier liés aux Konditionen / taux, laissés à B) · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ],
     [
      16339,
      16638,
-     "paie : B — non lue (deux composants de fin de fichier liés aux Konditionen / taux, laissés à B) · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "paie : B — non lue (deux composants de fin de fichier liés aux Konditionen / taux, laissés à B) · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici."
     ],
     [
      16639,
      16938,
-     "paie : B — non lue (deux composants de fin de fichier liés aux Konditionen / taux, laissés à B) · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "paie : B — non lue (deux composants de fin de fichier liés aux Konditionen / taux, laissés à B) · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ],
     [
      16939,
      17238,
-     "paie : B — non lue (deux composants de fin de fichier liés aux Konditionen / taux, laissés à B) · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "paie : B — non lue (deux composants de fin de fichier liés aux Konditionen / taux, laissés à B) · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ],
     [
      17239,
      17538,
-     "paie : B — non lue (deux composants de fin de fichier liés aux Konditionen / taux, laissés à B) · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "paie : B — non lue (deux composants de fin de fichier liés aux Konditionen / taux, laissés à B) · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
     ],
     [
      17539,
@@ -1476,12 +1476,12 @@
     [
      17839,
      18138,
-     "paie : B — non lue (deux composants de fin de fichier liés aux Konditionen / taux, laissés à B) · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "paie : B — non lue (deux composants de fin de fichier liés aux Konditionen / taux, laissés à B) · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici."
     ],
     [
      18139,
      18438,
-     "paie : B — non lue (deux composants de fin de fichier liés aux Konditionen / taux, laissés à B) · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "paie : B — non lue (deux composants de fin de fichier liés aux Konditionen / taux, laissés à B) · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
     ],
     [
      18439,
@@ -1501,17 +1501,17 @@
     [
      19339,
      19638,
-     "paie : B — non lue (deux composants de fin de fichier liés aux Konditionen / taux, laissés à B) · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "paie : B — non lue (deux composants de fin de fichier liés aux Konditionen / taux, laissés à B) · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ],
     [
      19639,
      19938,
-     "paie : B — non lue (deux composants de fin de fichier liés aux Konditionen / taux, laissés à B) · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "paie : B — non lue (deux composants de fin de fichier liés aux Konditionen / taux, laissés à B) · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
     ],
     [
      19939,
      20238,
-     "paie : B — non lue (deux composants de fin de fichier liés aux Konditionen / taux, laissés à B) · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "paie : B — non lue (deux composants de fin de fichier liés aux Konditionen / taux, laissés à B) · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
     ],
     [
      20239,
@@ -1536,12 +1536,12 @@
     [
      21439,
      21738,
-     "paie : B — non lue (deux composants de fin de fichier liés aux Konditionen / taux, laissés à B) · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "paie : B — non lue (deux composants de fin de fichier liés aux Konditionen / taux, laissés à B) · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ],
     [
      21739,
      22038,
-     "paie : B — non lue (deux composants de fin de fichier liés aux Konditionen / taux, laissés à B) · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "paie : B — non lue (deux composants de fin de fichier liés aux Konditionen / taux, laissés à B) · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ],
     [
      22039,
@@ -1561,17 +1561,17 @@
     [
      1,
      300,
-     "ligne vide finale (le fichier se termine par deux sauts de ligne) : aucun code · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "ligne vide finale (le fichier se termine par deux sauts de ligne) : aucun code · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ],
     [
      301,
      600,
-     "ligne vide finale (le fichier se termine par deux sauts de ligne) : aucun code · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "ligne vide finale (le fichier se termine par deux sauts de ligne) : aucun code · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ],
     [
      601,
      709,
-     "ligne vide finale (le fichier se termine par deux sauts de ligne) : aucun code · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "ligne vide finale (le fichier se termine par deux sauts de ligne) : aucun code · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ]
    ],
    "lignes": 709

@@ -15,3 +15,7 @@ Ein: `update public.app_config set value = value || '{"controlling:info_standard
 Zurück: `update public.app_config set value = value - 'controlling:info_standard_1223' where key = 'read_from';`
 
 Beweis: `npx vitest run src/modules/statistik/__tests__/a6-wirtschaft-lage-1223.test.jsx`
+
+## Dazu: « Wirtschaft » (A6 Los 13, 23.12.2026)
+Derselbe Schalter zeigt auf « Wirtschaft » oben eine Karte für die gewählte Baustelle (`src/modules/statistik/baustelleLage.js`):
+ein Satz, dann ihre Fälle mit Warum, Wer, Woher und Knopf. Die Blöcke darunter bleiben. AUS: keine Karte.

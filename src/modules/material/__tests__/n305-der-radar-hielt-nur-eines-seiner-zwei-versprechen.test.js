@@ -195,7 +195,7 @@ describe("n305 SOURCE · les textes d'écran nomment les DEUX conditions", () =>
 
   it("⑩ l'état VIDE du radar dit les deux raisons de ne rien montrer", () => {
     expect(APP).not.toContain('tt("Alles zurück oder aktuell im Einsatz.")');
-    expect(APP).toContain('tt("Nichts überfällig: alles zurück — oder keine 7 Tage draußen und der Einsatz läuft noch.")');
+    expect(APP).toContain('tt(oderLuecke("Nichts überfällig: alles zurück — oder keine 7 Tage draußen und der Einsatz läuft noch.",QUELLE.material))');   // 23.12 : la même phrase ; Material pas lu : « nicht gelesen »
   });
 
   it("⑪ le hint de RÜCKGABEN OFFEN et le sub du Baustellen-Postfach suivent", () => {

@@ -46,9 +46,9 @@ const D = {
   lv: path.join(ANSICHT, "lage/V2LageVoll.jsx"),
 };
 const V = {
-  mz: path.join(ANSICHT, "mz/modell.vorher-ohne-id-1219.js"),
-  lm: path.join(ANSICHT, "lage/modell.vorher-ohne-id-1219.js"),
-  lv: path.join(ANSICHT, "lage/V2LageVoll.vorher-ohne-id-1219.jsx"),
+  mz: path.join(ANSICHT, "mz/.modell.vorher-ohne-id-1219.js"),
+  lm: path.join(ANSICHT, "lage/.modell.vorher-ohne-id-1219.js"),
+  lv: path.join(ANSICHT, "lage/.V2LageVoll.vorher-ohne-id-1219.jsx"),
 };
 const IMP_LV = 'import { kennungText as kennungTextOhne } from "../ohneIdNull.js"; /* K-OHNE-ID-NULL (concept:v2_ohne_id_null_1219 ; AUS : à l\'octet) */ ';
 
@@ -223,7 +223,8 @@ describe("④ rendu statique 390 / 1280 (file://, http(s) aborté) : texte visib
   it("AN : 0 Kennung à 390 et 1280 ; AUS : la Kennung est visible (contre-épreuve)", async () => {
     const { chromium } = await import("playwright");
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), "ohne-id-null-prod-"));
-    const browser = await chromium.launch();
+    const PFAD = [process.env.CHROME_PATH, "/opt/pw-browsers/chromium"].find((p) => p && fs.existsSync(p));   // 23.12 : le Chromium de la machine d'abord
+    const browser = await chromium.launch(PFAD ? { executablePath: PFAD } : {});
     try {
       const ergebnis = {};
       for (const [name, wert] of [["an", "an"], ["aus", undefined]]) {

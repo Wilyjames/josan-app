@@ -11,7 +11,7 @@
 import fs from "node:fs";
 import { ohneBandPlan } from "../../../../../__tests__/c2-reiter-emoji-1222/_komplemente.js";
 import { AUTOMATIK_KOMPLEMENTE } from "../../../../../__tests__/c4-abnahme3-1223/_komplemente.js";   // 23.12 : la porte des automates (réglages pas lus = rien ne s'écrit seul), ses ajouts exacts
-import { vorParcours, PARCOURS_KOMPLEMENTE, P7_KOMPLEMENTE, SPERRE_1223, CSS_STYLES, Z5_NEUER_MA } from "../../../../../__tests__/c2-parcours-1222/_komplemente.js";   // V2 §4.2 (concept:v2_parcours_1222, AUS) : ses ajouts exacts retirés avant de comparer
+import { SPERRE_1223, vorParcours, PARCOURS_KOMPLEMENTE, P7_KOMPLEMENTE, CSS_STYLES, Z5_NEUER_MA } from "../../../../../__tests__/c2-parcours-1222/_komplemente.js";   // V2 §4.2 (concept:v2_parcours_1222, AUS) : ses ajouts exacts retirés avant de comparer
 import { VERBUNDEN_HOTE } from "../../../../../__tests__/smart-verbunden-1223/_komplementeVerbunden.js";   // S4-VERBUNDEN (23.12, AUS)
 import path from "node:path";
 import { execFileSync } from "node:child_process";
@@ -171,7 +171,7 @@ describe("④ gardes", () => {
       [" if (heute && !app.heute) app.heute = heute;   // PLAN 1222 (fix:planspiel_stand_heute_1222 ; AUS : null, rien)", ""],
       // 23.12 (h95) : le bouton de la nouvelle page (planspiel:fassung_1223 ; AUS : FassungKnopf rend null) — même complément que puls-1218 et dossier-audit-3
       [" import { FassungKnopf } from \"./fassungKnopf1223.jsx\";   /* FASSUNG 1223 (planspiel:fassung_1223 ; AUS : null, rien) */", ""], ["<FassungKnopf profil={profil} />{/* FASSUNG 1223 */}", ""],
-      ['setReiter("planspiel")}>{tt("Leitwerk")}</button>', 'setReiter("planspiel")}>{tt("Planspiel")}</button>']];   // 23.12 : le nom « Leitwerk » (ordre du Chef)
+      ['onClick={() => setReiter("planspiel")}>{tt("Leitwerk")}</button>', 'onClick={() => setReiter("planspiel")}>{tt("Planspiel")}</button>']];   // 7920a623274 (Chef, 23.12) : « Leitwerk » remplace « Planspiel » dans tout ce qui se lit
     // 22.12 (C2-PLAN-1222) : plan1222/profile/MeinZwilling.jsx est un fichier NEUF qui porte par hasard un nom épinglé. Il n'existe pas au point
     // de départ (vérifié ici) : il n'a pas de « code d'avant » à garder. Le vrai MeinZwilling.jsx reste épinglé.
     const NEU = "src/modules/planspiel1215/host/plan1222/profile/MeinZwilling.jsx";
@@ -195,7 +195,7 @@ describe("④ gardes", () => {
     for (const f of dateien.filter((x) => x !== NEU && x !== BAND && x !== FRAGE && x !== APP)) {
       const d = essaiDiff(WURZEL, f);
       expect(d, `NON PROUVÉ : ${ESSAI_REF} absente`).not.toBeNull();
-      expect(diffFremd(d, f === "src/modules/planspiel1215/host/PlanspielTor.jsx" ? TOR_HEUTE : [...(AUTOMATIK_KOMPLEMENTE[f] || []), ...reiterKomplementListe(f), ...(PARCOURS_KOMPLEMENTE[f] || []), ...(P7_KOMPLEMENTE[f] || []), ...(SPERRE_1223[f] || []), ...(Z5_NEUER_MA[f] || []), ...(VERBUNDEN_HOTE[f] || []), ...(f === "src/styles.js" ? CSS_STYLES : [])]), f).toEqual([]);   // liste vide (hors les compléments nommés de css:v2_reiter_ohne_emoji_1222) : aucune ligne ajoutée ni retirée
+      expect(diffFremd(d, f === "src/modules/planspiel1215/host/PlanspielTor.jsx" ? TOR_HEUTE : [...(AUTOMATIK_KOMPLEMENTE[f] || []), ...reiterKomplementListe(f), ...(PARCOURS_KOMPLEMENTE[f] || []), ...(SPERRE_1223[f] || []), ...(P7_KOMPLEMENTE[f] || []), ...(Z5_NEUER_MA[f] || []), ...(VERBUNDEN_HOTE[f] || []), ...(f === "src/styles.js" ? CSS_STYLES : [])]), f).toEqual([]);   // liste vide (hors les compléments nommés de css:v2_reiter_ohne_emoji_1222) : aucune ligne ajoutée ni retirée
     }
     expect(diffFremd("+// neu\n", [])).toEqual(["+ // neu"]);   // contre-épreuve : la moindre ligne rend ROUGE
   });

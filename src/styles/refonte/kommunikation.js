@@ -149,13 +149,13 @@ ${k(".seg2>button.on")}{background:var(--flaeche);color:var(--tinte);box-shadow:
 .rf-komm-wa .wax-prog b{color:var(--tinte)}
 .rf-komm-wa .wax-pd.sent{background:var(--rf-k-nacht)}
 .rf-komm-wa .wax-pd.ok{background:var(--st-ok)}
-.rf-komm-wa .wax-grid{grid-template-columns:340px minmax(0,1fr);gap:16px}
+.rf-komm-wa .wax-grid{grid-template-columns:clamp(340px,24vw,460px) minmax(0,1fr);gap:16px}
 .rf-komm-wa .wax-list{gap:0;padding:0;background:var(--flaeche);border:1px solid var(--linie);border-radius:20px;box-shadow:${SCHATTEN};overflow:auto}
 .rf-komm-wa .wax-row{gap:12px;min-height:58px;padding:12px 16px;border:0;border-top:1px solid var(--linie-weich);border-radius:0;background:transparent;box-shadow:none}
 .rf-komm-wa .wax-row:first-child{border-top-color:transparent}
 .rf-komm-wa .wax-row:hover{background:var(--rf-k-papier);border-color:var(--linie-weich)}
 .rf-komm-wa .wax-row.on{background:var(--rf-k-hell);box-shadow:inset 3px 0 0 var(--akzent);border-color:var(--linie-weich)}
-.rf-komm-wa .wax-rn{font-weight:650;color:var(--tinte)}
+.rf-komm-wa .wax-rn{min-width:0;font-weight:650;color:var(--tinte);white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:break-word}
 .rf-komm-wa .wax-rc{min-height:24px;display:inline-flex;align-items:center;padding:0 10px;border-radius:999px;background:var(--linie-weich);color:var(--rf-k-neu-tx);font-size:12px;font-weight:600}
 .rf-komm-wa .wax-tag{display:inline-flex;align-items:center;min-height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;letter-spacing:0}
 .rf-komm-wa .wax-tag.off{background:var(--st-warn-fl);color:var(--st-warn)}
@@ -319,4 +319,11 @@ ${k(".seg2>button.on")}{background:var(--flaeche);color:var(--tinte);box-shadow:
 .shell .sec-b:has(.zp-impakt[open]),.shell .feed-scroll:has(.ub-erf){max-height:none}
 .rf-komm-antr .antrag-row .ln-panel>.fns{color:var(--tx-body)}
 @media (min-width:1021px){.rf-komm-antr .antrag-btns:has(>:is(.zp-impakt[open],.zae)){flex-basis:min(56%,44rem)}}
+/* 23.12 · « → ablehnen », « → stornieren », « → offen » : 6 entre deux gestes qui décident (écrit dans App.jsx), un doigt prenait vite le voisin ; 12 */
+.rf-komm-antr .antrag-btns .linkbtn+.linkbtn{margin-inline-start:6px}
+/* 23.12 · CSS-BUERO : WhatsApp, le nom se lit en entier dans la liste ; il passe à la ligne au lieu d'être coupé. */
+@media(min-width:768px){.rf-komm-wa .wax-rn{white-space:normal;overflow-wrap:anywhere;line-height:1.35}
+.rf-komm-wa .wax-row{flex-shrink:0}.rf-komm-wa .wax-dname>span{white-space:nowrap}}
+/* 23.12 · CSS-BUERO : à 1024, « bestätigt » passait sous « Tag zurücknehmen » */
+@media(min-width:768px) and (max-width:1200px){.rf-komm-wa .wax-tagz{gap:6px 8px;flex-wrap:wrap;padding-block:8px}.rf-komm-wa .wax-tagn{min-width:72px}.rf-komm-wa .wax-tagst{flex:none;padding-inline:0}}
 `;

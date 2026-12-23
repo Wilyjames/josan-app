@@ -8,7 +8,7 @@
 //  keine Nummer, kein Emoji. Das geöffnete Modul ist die goldene Karte.
 // ============================================================
 import { tt } from "../../i18n.js";
-import { zentraleBand, kontoBand, EIGENER_KOPF } from "./zentralen.js"; import { useModulBand, modulBandGlieder, enteteVueAn, enteteAlleAn, ENTETE_ALLE_VIEWS } from "./enteteModell.js"; import { ressourcenStil } from "../../lib/ressourcenCss1222.jsx"; import DirektZu from "./direkt/DirektZu.jsx"; function ZentraleBandModell(p) { return ZentraleBand({ ...p, mb: useModulBand(p.view) }); }   // n°1055 · ui:entete_modell_1123 : sous AN (3 vues), seul ce composant s'abonne ; AUS : aucun hook, la bande d'aujourd'hui
+import { zentraleBand, kontoBand, EIGENER_KOPF } from "./zentralen.js"; import { useModulBand, modulBandGlieder, enteteVueAn, enteteAlleAn, ENTETE_ALLE_VIEWS } from "./enteteModell.js"; import { ressourcenStil } from "../../lib/ressourcenCss1222.jsx"; function ZentraleBandModell(p) { return ZentraleBand({ ...p, mb: useModulBand(p.view) }); }   // n°1055 · ui:entete_modell_1123 : sous AN (3 vues), seul ce composant s'abonne ; AUS : aucun hook, la bande d'aujourd'hui
 import LinienIcon from "./LinienIcon.jsx"; import "./zentraleBand.css"; import { ueberlauf } from "./ueberlauf.js"; import { bereichZahl } from "./modulBereiche.js"; const bandGlieder = (mb) => modulBandGlieder(mb).map((g) => { const zahl = mb.zahlen ? bereichZahl(mb.bereiche, g.view, mb.zahlen, null, mb.da || (() => true)) : 0; return zahl > 0 ? { ...g, zahl } : g; });   // M9 C-3 (03.12) : `zahlen` optionnel du Ressort → pastille ; absent → les Glieder d'hier, à l'octet
 import { hfTexteMelden } from "./hfTexte1214.js";   // hotfix 14.12 : « Std. », « Zwilling-Steuerung », pied du menu
 
@@ -88,7 +88,7 @@ export default function ZentraleBand({ view, nav, go, konto = null, mb = undefin
             </span>
             {g.zahl > 0 && <span className="seg-badge" aria-label={`${g.zahl} ${tt("offen")}`} title={`${g.zahl} ${tt("offen")}`}>{g.zahl}</span>}
           </button>))}
-      </nav>{konto ? null : <DirektZu zentrale={z} />}
+      </nav>
       {z.team && (
         // KOMM 08.11 (Proprietaire) : « Team » remplace Showroom et Mitteilungen (Anträge garde sa carte) —
         // leurs écrans s'ouvrent ici, comme onglets de Team ; même `go`, mêmes droits (seuls les écrans du menu).

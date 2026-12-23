@@ -46,7 +46,7 @@ describe("T2-a · écran Team MA", () => {
     const SOLL = ["heute:Heute", "plan:Plan", "stunden:Stunden", "chat:Team", "tank:Tank", "material:Material"];
     // 08.11 (A 08:33Z, point 5) : la barre est MaNav (MA-DESIGN, B2) ; l'ancienne <nav className="tabbar"> reste le repli.
     const z = zeilen[19916];
-    expect(z).toMatch(/return MA_NAV_NEU\?<MaNav tab=\{tab\} setTab=\{setTab\} /);
+    expect(z).toMatch(/return MA_NAV_NEU\?<MaNav tab=\{tab\} setTab=\{\(t\)=>\{setAntrOeffne\(null\);setTab\(t\);\}\} /);   // MA-3 23.12 : la barre ferme aussi un formulaire resté ouvert dans Team
     const { MA_NAV_NEU, MA_NAV_TABS } = await import("../../maTabbar/maNavLogik.js");
     expect(MA_NAV_NEU).toBe(true);
     // l'id reste « chat » : ancres ma-tab-chat et data-ma-tab inchangées

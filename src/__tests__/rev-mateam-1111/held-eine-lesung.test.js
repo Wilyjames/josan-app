@@ -3,7 +3,7 @@
 import { describe, it, expect, vi } from "vitest";
 
 const rufe = [];
-vi.mock("react", async (orig) => { const R = await orig(); return { ...R, useEffect: (f) => { f(); }, useState: (i) => [i, () => {}], useCallback: (f) => f, useMemo: (f) => f() }; });
+vi.mock("react", async (orig) => { const R = await orig(); return { ...R, useEffect: (f) => { f(); }, useState: (i) => [i, () => {}], useCallback: (f) => f, useMemo: (f) => f(), useSyncExternalStore: (_a, lesen) => lesen() }; });
 vi.mock("../../modules/maTeamB1/teamLeser.js", () => ({ teamLeser: () => ({ fuerDich: () => { rufe.push("fuerDich"); return Promise.resolve(null); } }) }));
 vi.mock("../../modules/chat/hooks.js", () => ({ useMaSchichten: () => [], useMaBaustellen: () => [], useSchichtUnread: () => ({}), useMeineAbteilungsFaeden: () => [] }));
 vi.mock("../../modules/antraege/hooks.js", () => ({ useSonstigeAntraege: () => ({ checkins: [] }) }));

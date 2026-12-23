@@ -56,6 +56,7 @@ const ERLAUBT = {
   //  l'IDENTITÉ de la case : quand un collègue a ajouté un Kasten ou une ligne, la case du même rang est celle d'un autre et rien
   //  ne se recopie. « abgerechnet » ne peut pas servir ici : c'est la colonne que le geste vient d'écrire (le remplaçant), elle
   //  diffère par construction entre la réponse et l'écran. Aucune indication, aucun calcul, aucune heure n'en dépend.
+  "src/modules/abwesenheit/ersatzSchichten.js": [1, "ersatz_oben_1223 (Z5, 23.12) : la ligne de la personne absente dans SA Schicht (gemeldet = le nom de l'Antrag), pour ouvrir la Ersatzkette de cette case ; aucune indication affichée, ligne pas sûre : rien"],
   "src/lib/ketten/planErsatz.js": [1, "ersatzZelleUebernehmen : la case du même rang est-elle la MÊME case ? le nom annoncé (gemeldet) des deux côtés, réponse de la porte et écran, avec le sid de la Schicht — identité de la case avant de recopier, pas une indication"],
   "src/lib/kopieTuer.js": [1, "contrôle de la colonne gemeldet elle-même, après abgerechnet (copie d'une cellule)"],
   "src/lib/lnwPlanEingaben.js": [1, AUTRE_SENS],

@@ -227,9 +227,10 @@ html[data-maapp] .frage-bg .m-actions .btn-prim:disabled{opacity:.45}
 /* FIX-TANK, suite du 23.12 (MA-CSS) : fenêtres du Mitarbeiter */
 /* voile : --tinte est claire en sombre, la page s'y éclaircissait derrière la question */
 html[data-theme=dark][data-maapp] .frage-bg,[data-theme=dark] .maapp .modal-bg.modal-bg:has(>.ma-mat-sheet){background:color-mix(in srgb,var(--grund) 72%,transparent)}
-/* une feuille est ouverte : l'avis couvrait son premier bouton (« 112 » du Notfall) ; il passe en haut, comme sous une .modal */
-@media (max-width:1023px){.app-bg:has(.maapp .mx-sheet.on)>.toasts{top:calc(var(--sp-3) + env(safe-area-inset-top));bottom:auto}
-.maapp:has(.mx-sheet.on) .mx-toast.mx-toast{top:calc(var(--sp-3) + env(safe-area-inset-top));bottom:auto}}
+/* une feuille est ouverte : l'avis couvrait son premier bouton (« 112 » du Notfall) ; il passe en haut, comme sous une .modal.
+   Un chat ouvert (.mx-comp, la ligne où l'on écrit) : pareil, l'avis couvrait le champ et « Senden » */
+@media (max-width:1023px){.app-bg:has(.maapp :is(.mx-sheet.on,.mx-comp))>.toasts{top:calc(var(--sp-3) + env(safe-area-inset-top));bottom:auto}
+.maapp:has(:is(.mx-sheet.on,.mx-comp)) .mx-toast.mx-toast{top:calc(var(--sp-3) + env(safe-area-inset-top));bottom:auto}}
 /* téléphone couché : l'en-tête collé et la barre du bas ne laissaient que la moitié de l'écran ; l'en-tête défile avec la page */
 @media (max-height:27rem) and (max-width:1023px) and (orientation:landscape){.maapp.maapp.maapp .mx-top{position:static}}
 /* feuille à plusieurs rangées de boutons sur un écran bas (couché, clavier) : il restait 14 px à lire ; toute la feuille défile */
@@ -291,17 +292,54 @@ html[data-theme=dark][data-maapp] .frage-bg,[data-theme=dark] .maapp .modal-bg.m
 .maapp.maapp .cfh-titel>b{white-space:normal;overflow:visible;overflow-wrap:break-word}
 .maapp.maapp .chat-fil-head>.linkbtn{flex:none;overflow:visible}
 .maapp.maapp .chat-team-pill>.csk-ini{font-size:var(--mx-fs-xs) !important}   /* la taille est en ligne dans le JSX (9) */
-.maapp.maapp .contact-actions>.ca-btn{min-height:var(--mx-ziel)}
+.maapp.maapp .contact-actions>.ca-btn{min-height:var(--mx-ziel);min-width:var(--mx-ziel)}
 /* au bureau, le bouton d'envoi était un trait de 14 de large */
 .maapp.maapp .chat-send-row>.sendbtn{flex:none;min-width:calc(var(--mx-ziel) * 1.25);justify-content:center}
 @media (min-width:641px){.maapp.maapp .chat-send-row>.sendbtn:not(:disabled){background:var(--mx-gold);color:var(--mx-nacht)}}
+/* « Gesendet » : un titre long d'Abteilung reste à côté de son rond ; Stellungnahme : le crayon au milieu de sa case */
+.maapp.maapp .mx-team .mx-team-abt{flex-wrap:nowrap}
+.maapp.maapp .mx-team .mx-team-abt>.mx-cav{flex:none}
+.maapp.maapp .mx-team .mx-team-abt>h3{flex:1 1 0;min-width:0}
+.maapp.maapp .macontent .sec-h>.sec-n:has(>.sec-ic){padding:0;justify-content:center}
+/* Urlaub ändern, dans la feuille : pas de carte dans la carte, « Senden » est un vrai bouton, « Zurück » se touche au pouce */
+.maapp.maapp .ma-c2-hote .mx-sub-aenderung .kf-item{padding:0;border:0;background:none;box-shadow:none}
+.maapp.maapp .ma-c2-hote .mx-sub-aenderung .btn{justify-content:center;min-height:var(--mx-ziel);padding:0 var(--sp-4);border-radius:var(--sp-3);background:var(--mx-nacht);color:var(--mx-auf-nacht)}
+[data-theme=dark] .maapp.maapp .ma-c2-hote .mx-sub-aenderung .btn{background:var(--mx-gold);color:var(--mx-nacht)}
+.maapp.maapp .ma-c2-hote .mx-row[data-a=w-gesendet-zurueck]{min-height:var(--mx-ziel)}
+/* Vollbild ouvert : « Zurück » se lit ; un titre d'Abteilung trop long passe à la ligne, au bureau aussi */
+.maapp.maapp .mx-ch-h>.mx-team-voll[aria-pressed=true]{color:color-mix(in srgb,var(--mx-gold-tief) 45%,var(--tinte))}
+.maapp.maapp .mx-team .mx-team-abt>h3{white-space:normal;overflow-wrap:break-word}
+/* Übergabe : « Alles annehmen » aussi large que « Ablehnen » */
+.maapp.maapp .mx-mtu-a>.mx-btn{flex:1 1 100%;justify-content:center}
+/* bureau : le nom de la Baustelle et ses dates entiers dans la liste étroite du Team */
+/* Verlust melden : la même feuille du bas que les autres Aktionen du Material, son bouton sur toute la largeur */
+.maapp .ma-mat-sheet>.modal-b>.btn-prim{width:100%;margin-bottom:var(--sp-3)}
+/* dans une fenêtre, le bouton principal perdait son fond et son centrage au bureau (règle générale des boutons « mx- ») */
+.maapp .modal .btn-prim{background:var(--mx-gold);color:var(--mx-nacht);text-align:center;justify-content:center}
+/* au bureau, ce qu'on écrit prenait la petite taille grasse du titre du champ, et le choix n'avait pas de bord */
+@media (min-width:641px){.maapp.maapp .ma-mat-sheet .lbl .inp{border:1px solid var(--linie);font-size:var(--mx-fs-md);font-weight:var(--fw-text);letter-spacing:0;text-transform:none}}
+/* Tank : « Fahrzeug frei wählen » décollé du bord */
+.maapp.maapp .kfs-list>.lbl{padding:var(--sp-3) var(--sp-3) 0}
+/* Nachweis entfernen : le × avait 32 de large */
+.maapp.maapp .mx-mini{min-width:var(--mx-ziel)}
+/* textes longs (23.12.) : la Baustelle entière dans les listes, l'en-tête d'un bloc et le Treffpunkt, à toute largeur */
+.maapp.maapp .mx-trow .mx-l1 b{white-space:normal;overflow-wrap:break-word}
+.maapp.maapp .mx-sec-h small{white-space:normal;overflow-wrap:break-word}
+.maapp.maapp .mx-sc-f .mx-sc-tp{white-space:normal;overflow-wrap:break-word}
+.maapp.maapp .mx-sc-f .mx-sc-tp svg{flex:none}
+/* Plan : « Du hast abgesagt … » est une phrase, pas un chiffre ; la règle générale .r (nombres à droite) la collait au bord droit (23.12.) */
+.maapp.maapp .mx-fg-s.r{text-align:start}
+/* 23.12 : au téléphone, un long nom de la feuille « Zeiten » du Sakra sortait de sa carte */
+.maapp.maapp .ze-tbl .ze-name{white-space:normal;max-width:100%}
 /* petits téléphones (moins de 384, puis 320 à 352) : deux colonnes au lieu de quatre, mots entiers */
+@media (max-width: 40rem) {
+  html[data-tel-premium] .maapp.maapp .mx-sc .mx-pc { white-space: normal; }
+}
 @media (max-width: 24rem) {
   html[data-tel-premium] .maapp.maapp .mx-tkst:has(> span:nth-child(4)) { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--tp-s2); }
 }
 @media (max-width: 22rem) {
   html[data-tel-premium] .maapp.maapp.maapp .mx-top:has(.mx-einr) :is(.ef-ma-gruss-t, .ef-gruss-name) { white-space: normal; overflow: visible; }
-  html[data-tel-premium] .maapp.maapp .mx-sc .mx-pc { white-space: normal; }
   html[data-tel-premium] .maapp .mx-lage-h > small { letter-spacing: 0; text-transform: none; }
   html[data-tel-premium] .maapp .kfs .kfs-motiv.kfs-motiv { padding-inline: var(--tp-s1); }
   html[data-tel-premium] .maapp.maapp.maapp .mx-week { grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: var(--tp-s1); padding-inline: var(--tp-s3); }

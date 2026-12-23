@@ -9,6 +9,8 @@
 //  Aucun mot de bureau : ni Funktion, ni Ablauf, ni Vertretung, ni Profil, ni Regelkreis, ni Kette.
 // ============================================================
 
+import { isoDay } from "../../lib/dates.js";
+
 export const NICHT_BEKANNT = "noch nicht bekannt";
 const WT = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
 
@@ -25,20 +27,28 @@ const plural = (n, eins, mehr) => `${n} ${n === 1 ? eins : mehr}`;
 /** Les états qui laissent la chaîne « bereit ». */
 const GUT = new Set(["ok", "info"]);
 
+/** La Schicht a-t-elle commencé ? (jour + « von », heure de l'appareil comme nextShifts) ; sans heure lisible : non. */
+export function schichtBegonnen(schicht, jetzt) {
+  const m = schicht && jetzt instanceof Date && /^(\d{4})-(\d{2})-(\d{2})T(\d{1,2}):(\d{2})/.exec(`${schicht.datum}T${schicht.von || ""}`);
+  return !!m && new Date(+m[1], +m[2] - 1, +m[3], +m[4], +m[5]).getTime() <= jetzt.getTime();
+}
+
 /**
  * @param schicht       undefined | null | { datum: ISO, von, bis?, ort, duFaehrst, mit? (qui conduit, sinon) }
  * @param fahrt         undefined | null | { binFahrer, fahrer, abgesagt }        (Fahrgemeinschaft confirmée du jour)
+ * @param wagen         undefined | null | wagenDerFahrt(…) : la voiture du trajet peut-elle rouler ce jour-là (TÜV, atelier) ? (A4 23.12)
  * @param fahrzeug      undefined | null | { kennzeichen }                          (son véhicule)
  * @param fuehrerschein undefined | { status: fehlt|abgelaufen|laeuft_ab|gueltig, tage? }
  * @param unterkunft    undefined | null | { name, bis: ISO }
  * @param material      undefined | [{ name, menge? }]                              (le matériel de cette Schicht)
  * @param dokumente     { unterschreiben: n|undefined, aushaenge: n|undefined, ablauf: undefined | [{ name, bis: ISO, schichtTage: [ISO], sperrt }] }
+ * @param jetzt         Date : dès que cette Schicht a commencé, l'aller est fait ; on ne dit plus « sonst fällt … weg » (M6, 23.12). Absent : comme avant
  * @param heute         ISO du jour (Berlin) : une pièce déjà échue se dit « ist … abgelaufen »
  * @returns { tag, bereit, titel, glieder: [{ id, wort, wert, stand, hinweis? }] }
  *          stand ∈ ok | info | offen | warn | gefahr | ungemessen
  */
-export function maKette({ schicht, fahrt, fahrzeug, fuehrerschein, unterkunft, material, dokumente = {}, heute = "", heuteFertig = false } = {}) {
-  const glieder = [];
+export function maKette({ schicht, fahrt, wagen, fahrzeug: eigenes, fuehrerschein, unterkunft, material, dokumente = {}, heute = "", heuteFertig = false, jetzt = null } = {}) {
+  const glieder = [], begonnen = schichtBegonnen(schicht, jetzt), bald = !!schicht && schicht.datum === heute && !begonnen ? { ohneFahrt: true } : null;   // ohneFahrt : la Schicht est aujourd'hui et il ne sait pas encore comment y aller ; orange, mais avant la PSA
   const tag = schicht ? tagKurz(schicht.datum) : "";
 
   // ① Schicht
@@ -49,20 +59,26 @@ export function maKette({ schicht, fahrt, fahrzeug, fuehrerschein, unterkunft, m
   if (schicht) {
     // ② Fahrt : il conduit (plan ou Fahrgemeinschaft), quelqu'un le prend, ou rien d'inscrit.
     const faehrt = !!schicht.duFaehrst || !!(fahrt && fahrt.binFahrer);
+    // A4 (23.12) : la voiture nommée par la Fahrgemeinschaft est celle du trajet, pas « noch kein Fahrzeug » ; bloquée, elle l'est pour tous ceux qui montent dedans.
+    const fahrzeug = wagen && wagen.privat ? { kennzeichen: "eigenes Auto" } : wagen && wagen.kennzeichen ? { kennzeichen: wagen.kennzeichen } : eigenes;
+    const gesperrt = wagen && wagen.grund ? `${wagen.kennzeichen ? `${wagen.kennzeichen}: ` : ""}${wagen.kurz || wagen.grund}` : "";
     if (faehrt) {
       const kz = fahrzeug && fahrzeug.kennzeichen ? ` · ${fahrzeug.kennzeichen}` : "";
       const fs = fuehrerschein;
       if (fs && fs.status === "abgelaufen") {
         glieder.push({ id: "fahrt", wort: "Fahrt", wert: `Du fährst${kz} — Führerschein abgelaufen`, stand: "gefahr",
-          hinweis: `Ohne gültigen Führerschein fällt deine Fahrt am ${tag} weg.`,
-          aktion: { verb: "Neuen Führerschein vorzeigen", sub: `Sonst fällt deine Fahrt am ${tag} weg`, ziel: "chat", knopf: "Im Team melden" } });
+          hinweis: begonnen ? "Ohne gültigen Führerschein darfst du nicht mehr fahren." : `Ohne gültigen Führerschein fällt deine Fahrt am ${tag} weg.`,
+          aktion: { verb: "Neuen Führerschein vorzeigen", sub: begonnen ? "Bevor du wieder fährst" : `Sonst fällt deine Fahrt am ${tag} weg`, ziel: "chat", knopf: "Im Team melden" } });
       } else if (fs && fs.status === "fehlt") {
         // « fehlt » = aucun permis enregistré (pas : il n'en a pas) — on lui demande de le montrer.
         glieder.push({ id: "fahrt", wort: "Fahrt", wert: `Du fährst${kz} — Führerschein nicht hinterlegt`, stand: "gefahr",
-          hinweis: `Bitte vorzeigen, sonst fällt deine Fahrt am ${tag} weg.`,
-          aktion: { verb: "Führerschein vorzeigen", sub: `Sonst fällt deine Fahrt am ${tag} weg`, ziel: "chat", knopf: "Im Team melden" } });
+          hinweis: begonnen ? "Bitte vorzeigen, bevor du wieder fährst." : `Bitte vorzeigen, sonst fällt deine Fahrt am ${tag} weg.`,
+          aktion: { verb: "Führerschein vorzeigen", sub: begonnen ? "Bevor du wieder fährst" : `Sonst fällt deine Fahrt am ${tag} weg`, ziel: "chat", knopf: "Im Team melden" } });
+      } else if (gesperrt) {
+        glieder.push({ id: "fahrt", wort: "Fahrt", wert: "Du fährst · Fahrzeug gesperrt", stand: "gefahr", hinweis: begonnen ? `${gesperrt}. Damit darfst du nicht mehr fahren.` : `${gesperrt}. Damit darfst du am ${tag} nicht fahren.`,
+          aktion: { verb: "Anderes Fahrzeug klären", sub: gesperrt, ziel: "chat", knopf: "Im Team fragen" } });
       } else if (fahrzeug === null) {
-        glieder.push({ id: "fahrt", wort: "Fahrt", wert: "Du fährst — noch kein Fahrzeug", stand: "warn",
+        glieder.push({ id: "fahrt", wort: "Fahrt", wert: "Du fährst — noch kein Fahrzeug", stand: "warn", ...bald,
           aktion: { verb: "Fahrzeug klären", sub: `Du fährst am ${tag} — noch kein Fahrzeug`, ziel: "chat", knopf: "Im Team fragen" } });
       } else if (fs === undefined || fahrzeug === undefined) {
         glieder.push({ id: "fahrt", wort: "Fahrt", wert: `Du fährst${kz} · Führerschein ${NICHT_BEKANNT}`, stand: "ungemessen" });
@@ -73,8 +89,13 @@ export function maKette({ schicht, fahrt, fahrzeug, fuehrerschein, unterkunft, m
         glieder.push({ id: "fahrt", wort: "Fahrt", wert: `Du fährst${kz}`, stand: "ok" });
       }
     } else if (fahrt && fahrt.abgesagt) {
-      glieder.push({ id: "fahrt", wort: "Fahrt", wert: "Mitfahrt abgesagt", stand: "warn",
+      glieder.push({ id: "fahrt", wort: "Fahrt", wert: "Mitfahrt abgesagt", stand: "warn", ...bald,
         aktion: { verb: "Mitfahrt klären", sub: `Deine Mitfahrt am ${tag} ist abgesagt`, ziel: "chat", knopf: "Im Team fragen" } });
+    } else if ((fahrt || schicht.mit) && gesperrt) {
+      glieder.push({ id: "fahrt", wort: "Fahrt", wert: `Mit ${(fahrt ? fahrt.fahrer : schicht.mit) || "Kollege"} · Fahrzeug gesperrt`, stand: "gefahr", hinweis: `${gesperrt}. So kann die Fahrt am ${tag} nicht stattfinden.`,
+        aktion: { verb: "Mitfahrt klären", sub: gesperrt, ziel: "chat", knopf: "Im Team fragen" } });
+    } else if ((fahrt || schicht.mit) && wagen && wagen.ungelesen) {
+      glieder.push({ id: "fahrt", wort: "Fahrt", wert: `Mit ${(fahrt ? fahrt.fahrer : schicht.mit) || "Kollege"} · Fahrzeug ${NICHT_BEKANNT}`, stand: "ungemessen" });
     } else if (fahrt) {
       glieder.push({ id: "fahrt", wort: "Fahrt", wert: `Mit ${fahrt.fahrer || "Kollege"}`, stand: "ok" });
     } else if (schicht.mit) {
@@ -105,7 +126,7 @@ export function maKette({ schicht, fahrt, fahrzeug, fuehrerschein, unterkunft, m
   const ablauf = Array.isArray(d.ablauf) ? d.ablauf.filter((a) => a && a.name) : d.ablauf;
   if (Array.isArray(ablauf) && ablauf.length) {
     const a = ablauf.slice().sort((x, y) => String(x.bis || "9").localeCompare(String(y.bis || "9")))[0];
-    const tage = (a.schichtTage || []).filter(Boolean).sort();
+    const tage = (a.schichtTage || []).map((x) => (x instanceof Date ? isoDay(x) : x)).filter((t) => t && !(begonnen && String(t).slice(0, 10) === schicht.datum)).sort();   // MA-1 23.12 : le dossier donne des Date — « am weg » avait perdu son jour ; MA-2 : la Schicht en cours ne « fällt » plus
     const vorbei = heute && a.bis && String(a.bis).slice(0, 10) < heute;
     const weitere = tage.length > 1 ? ` (und ${plural(tage.length - 1, "weitere Schicht", "weitere Schichten")})` : "";
     const folge = !tage.length ? "" : a.sperrt !== true ? " — deine Schicht bleibt geplant" : vorbei ? ` — deine Schicht am ${tagKurz(tage[0])} fällt weg${weitere}` : ` — sonst fällt deine Schicht am ${tagKurz(tage[0])} weg${weitere}`;
@@ -143,10 +164,11 @@ const RANG = { gefahr: 2, warn: 1 };
  * @returns { verb, sub, knopf?, tuer?, quelle: "kette"|"fuerdich", glied? } | null
  */
 export function naechsterSchritt(kette, jetzt = null, tueren = {}) {
-  if (jetzt && jetzt.verb && jetzt.g === 0) return { ...jetzt, quelle: "fuerdich" };   // AU-4.2c : une ligne « Dringend » passe devant la chaîne
+  const faehrtNicht = ((kette && kette.glieder) || []).some((g) => g.id === "fahrt" && g.stand === "gefahr" && g.aktion);   // MA-2 23.12 : sans Führerschein ou sans voiture permise, il ne part pas ; la PSA vient après
+  if (!faehrtNicht && !((kette && kette.glieder) || []).some((g) => g.ohneFahrt && g.aktion) && jetzt && jetzt.verb && jetzt.g === 0) return { ...jetzt, quelle: "fuerdich" };   // AU-4.2c : une ligne « Dringend » passe devant la chaîne
   const kandidaten = ((kette && kette.glieder) || []).filter((g) => g.aktion && RANG[g.stand]);
   let best = null;
-  for (const g of kandidaten) if (!best || RANG[g.stand] > RANG[best.stand]) best = g;
+  for (const g of kandidaten) if (!best || RANG[g.stand] > RANG[best.stand] || (faehrtNicht && g.id === "fahrt")) best = g;
   if (best) {
     const a = best.aktion;
     const tuer = a.ziel === "chat" ? tueren.chat || null : tueren.profil ? () => tueren.profil(a.ziel) : null;
@@ -161,6 +183,6 @@ export function ersteOffene(offen) {
   const liste = offen && Array.isArray(offen.liste) ? offen.liste.filter((z) => z && z.verb) : [], g = (z) => z.g ?? 1;
   const z = liste.reduce((a, x) => (!a || g(x) < g(a) ? x : a), null);
   if (!z) return null;
-  const heute = /^(praesenz|psa|einweisung)-/.test(String(z.id || "")) ? "Heute" : "", rest = liste.length - 1;
+  const heute = /^(praesenz|psa|einweisung)-/.test(String(z.id || "")) ? (/^vor /.test(z.due || "") ? `Heute ${z.due}` : "Heute") : "", rest = liste.length - 1;
   return { verb: z.verb, zahl: z.zahl, g: g(z), sub: [heute, z.sub, rest ? `danach ${rest} weitere` : ""].filter(Boolean).join(" · "), ...(typeof z.tuer === "function" ? { tuer: z.tuer } : {}) };
 }

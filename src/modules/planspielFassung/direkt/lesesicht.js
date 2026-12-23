@@ -7,6 +7,7 @@
 import { schalterAn } from '../../../lib/schalterKarte.js'
 import { liveRollen } from '../../../lib/rechteSpeicher.js'
 import { BUERO, LEITUNG } from './rechte.js'
+import { PERSONALKOSTEN_SUMME } from '../../statistik/personalkostenSumme1223.js'
 export const ALLES_LESEN = 'planspiel:alles_lesen_1223', RECHTE_VIER = 'planspiel:rechte_1223', LESE_RECHT = 'planspiel.lesen'
 
 /** Ce profil lit-il tout ? La même règle que planspiel_alles_lesen() au serveur ; droits pas encore lus : non. */
@@ -16,6 +17,8 @@ export function liestAlles(profil, { an = schalterAn, rollen = liveRollen } = {}
   if (an(RECHTE_VIER) !== true) return true   // les quatre droits ne sont pas encore allumés : tout le bureau lit
   const r = rollen(LESE_RECHT); return Array.isArray(r) && r.includes(profil)
 }
+/** Die Personalkosten je Baustelle nur über die Tür « ab drei Personen » (A5, 23.12.2026 ; Schalter planspiel:personalkosten_summe_1223, AUS) : außerhalb der Leitung, und nur wer alles liest. */
+export const liestGruppe = (profil, o = {}) => !LEITUNG.includes(profil) && (o.an || schalterAn)(PERSONALKOSTEN_SUMME) === true && liestAlles(profil, o)
 /** Le profil avec lequel le moteur lit. */
 export const lesesicht = (profil, o) => (!LEITUNG.includes(profil) && liestAlles(profil, o) ? 'chefin' : profil)
 /** Les écrans lus en plus : la Geschäftsführung n'a pas le menu « Unterkunft » (droits de la production), et lire comme elle fermait les Betten à ceux qui l'ont.

@@ -25,7 +25,7 @@ import { unterkunftRepository, UNTERKUNFT_QK } from "../../unterkunft/repository
 import { weekEinsaetze } from "../../../lib/woche.js";
 import { dayDate, berlinTag, heuteIso as heute } from "../../../lib/dates.js";
 import { sGet } from "../../../lib/storage.js";
-import FgVorschlaege from "./FgVorschlaege.jsx"; import { FgEcht } from "../../v2/ansicht/fahrgemeinschaft/FgEcht.jsx"; import { fgEchtLesen, fgEchtAn } from "../../v2/ansicht/fahrgemeinschaft/fgEcht.js";   // I167d R58 (concept:v2_fg_echt_1219, AUS → rien rendu)
+import FgVorschlaege from "./FgVorschlaege.jsx"; import { FgEchtPlatz } from "./FgEchtPlatz1223.jsx"; import { FgEcht } from "../../v2/ansicht/fahrgemeinschaft/FgEcht.jsx"; import { fgEchtLesen, fgEchtAn } from "../../v2/ansicht/fahrgemeinschaft/fgEcht.js";   // I167d R58 (concept:v2_fg_echt_1219, AUS → rien rendu)
 import FgNichtOptimiert from "./FgNichtOptimiert.jsx";
 import FgProbleme from "./FgProbleme.jsx";
 import FgStatistik from "./FgStatistik.jsx"; import { FG_NUR_LESEN, mitfahrerEinsetzen, teilErfolgSatz } from "../fgSchreibweg.js"; import { einmalSperre, tagDe, FG_WER_FEHLT } from "../fgTueren1111.js";   // 30.10.2026 · audit 07-B-03, B-10
@@ -95,7 +95,7 @@ export default function FahrgemeinschaftBereich({ mitarbeiter: alleMitarbeiter =
   const qP = useQuery({ queryKey: ["fahrgemeinschaft", "probleme"], queryFn: () => fgProblemRepository.liste() });
   const qU = useQuery({ queryKey: UNTERKUNFT_QK, queryFn: () => unterkunftRepository.liste() });
   const qKs = useQuery({ queryKey: ["fahrgemeinschaft", "fuelanfragen"],
-    queryFn: async () => ((await sGet("state:fuelreq", {})) || {}).anfragen || [] }); const qVr = useQuery({ queryKey: ["fahrgemeinschaft", "vorschlaege", "stand"], enabled: fgEchtAn(), queryFn: async () => { const w = await sGet(FAHRG_VORSCHLAG_KEY, null); return leseFehlerFuer(FAHRG_VORSCHLAG_KEY) && !w ? null : { ...(w || {}), vorschlaege: (w && w.vorschlaege) || [] }; } });   // A4 (23.12) : R58 lit ce que CET écran lit — le relais V2 n'est rempli que par une vue V2, l'écran disait donc toujours « nicht gelesen »
+    queryFn: async () => ((await sGet("state:fuelreq", {})) || {}).anfragen || [] }); const qVr = useQuery({ queryKey: ["fahrgemeinschaft", "vorschlaege", "stand"], enabled: fgEchtAn(), queryFn: async () => { const w = await sGet(FAHRG_VORSCHLAG_KEY, null); return leseFehlerFuer(FAHRG_VORSCHLAG_KEY) && !w ? null : { ...(w || {}), vorschlaege: (w && w.vorschlaege) || [] }; } }); const echtR = qVr.isLoading ? null : fgEchtLesen({ profil: drole, stand: { fgVorschlaege: qVr.data || null, fuhrpark: fpk.geladen === false ? null : { zuordnungen: fpk.zuordnungen || [] } } });   // A4 (23.12) : R58 lit ce que CET écran lit — le relais V2 n'est rempli que par une vue V2, l'écran disait donc toujours « nicht gelesen »
 
   const alle = useMemo(() => q.data || [], [q.data]);
   const papierkorb = useMemo(() => qK.data || [], [qK.data]);
@@ -311,8 +311,8 @@ export default function FahrgemeinschaftBereich({ mitarbeiter: alleMitarbeiter =
           <DatumFeld className="inp" value={datum} onChange={(e) => setDatum(e.target.value)} /></label>
       </div>
 
-      {seg === "vorschlaege" && <FgEcht r={qVr.isLoading ? null : fgEchtLesen({ profil: drole, stand: { fgVorschlaege: qVr.data || null, fuhrpark: fpk.geladen === false ? null : { zuordnungen: fpk.zuordnungen || [] } } })} />}{seg === "vorschlaege" &&
-        <FgVorschlaege datum={datum} weeks={weeks} mitarbeiter={mitarbeiter}
+      {seg === "vorschlaege" && <FgEchtPlatz Karte={FgEcht} r={echtR} />}{seg === "vorschlaege" &&
+        <FgVorschlaege echt={{ r: echtR, wert: qVr.data || null, fuhrpark: fpk.geladen === false ? null : { zuordnungen: fpk.zuordnungen || [] } }} onTag={setDatum} datum={datum} weeks={weeks} mitarbeiter={mitarbeiter}
           unterkuenfte={unterkuenfte} fuehrerscheine={fpk.fuehrerscheine || {}}
           zuordnungen={fpk.zuordnungen || []} fahrzeuge={fahrzeuge}
           fahrten={unterwegsFahrten} vorschlaege={vorschlaege}

@@ -2,13 +2,13 @@
 //  La liste a été relevée avec toutes les clés allumées. En production, « planspiel:plan_konzept_1222 » est éteinte : zwilling_frist_wirkung refusait
 //  treize fois à chaque ouverture (500 « Ausgeschaltet »), alors que le calcul, lui, regarde la clé et ne demande rien.
 //  Ici, par fonction, les clés sans lesquelles le serveur répond 55000. Relevé dans la base, tenu par le banc vorratTor-pglite.test.js.
+//  Depuis (K7, 23.12.2026) l'effet des réglages ne part plus d'avance du tout : seulement quand « Einstellungen » s'ouvre (../nachfrage.js).
 //  Une clé éteinte retire seulement la demande d'avance : qui a besoin de la réponse la demande lui-même, comme toujours.
 const REGLER = 'zwilling:regler_1213', KATALOG = 'zwilling:katalog_verteilung_1213', NETZ17 = 'concept:vernetzung_1217', LEITSTAND = ['zwilling:leitstand_voll_1213', 'zwilling:q6_konzept_1213']
 export const TOR = Object.freeze({
   zwilling_ablauf_stufen_lesen: [NETZ17, 'vernetzung:kette_1217', REGLER], zwilling_schutz_regler_lesen: [NETZ17, 'vernetzung:schutz_regler_1217', REGLER], zwilling_auftraege_lesen: [NETZ17, 'vernetzung:ausfuehrer_1217', REGLER],
-  zwilling_soll_lesen: ['zwilling:stundenkette_1213'], zwilling_regler_lesen: [REGLER], zwilling_autonomie_lesen: [REGLER], zwilling_profilziel_soll_lesen: [REGLER], zwilling_regler_ziel: [REGLER], planspiel_motoren_lesen_1223: [REGLER],
+  zwilling_soll_lesen: ['zwilling:stundenkette_1213'], zwilling_regler_lesen: [REGLER], zwilling_autonomie_lesen: [REGLER], zwilling_profilziel_soll_lesen: [REGLER], planspiel_motoren_lesen_1223: [REGLER],
   zwilling_selbststaendigkeit_lesen: [REGLER, 'zwilling:autopilot_1214'], zwilling_stufe5_lesen: [REGLER, 'zwilling:stufe5_1213'], zwilling_dossier_lesen: [REGLER, 'zwilling:concept_reste_1213'],
-  zwilling_frist_wirkung: ['planspiel:plan_konzept_1222', REGLER],
   zwilling_katalog_stand: [KATALOG], zwilling_katalog_lesen: [KATALOG], zwilling_traeger_lesen: [KATALOG, 'fix:nur_hauptprofil_1213'], zwilling_buero_offen_lesen: ['concept:v2_zwilling_echt_1218', KATALOG],
   zwilling_kette_woche_spanne: LEITSTAND, zwilling_ersatz_offene: LEITSTAND, zwilling_vorausblick_fakten: LEITSTAND,
   zwilling_fristen_wirksam: ['zwilling:fristen_wirken_1213'], zwilling_messung_lesen: ['zwilling:messung_alles_1213'], zwilling_fakten_lesen: ['zwilling:ein_zustand_1213'],

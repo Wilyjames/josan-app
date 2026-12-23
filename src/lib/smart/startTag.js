@@ -20,7 +20,7 @@
 //  ohne DOM : eine Bank liest es ohne Browser.
 // ============================================================
 import { weekEinsaetze, weekEinsaetzeSichtbar, geplanteSchicht, buildAbsences, isAbsent } from "../woche.js"; import { weekEinsaetzeGemerkt } from "../weekEinsaetzeCache.js";
-import { dayDate, isoDay, isoWeek } from "../dates.js";
+import { dayDate, isoDay, isoWeek } from "../dates.js"; import { nichtAllesGeladen, QUELLE } from "../planUngelesen.js";
 import { splitUhrzeit } from "../format.js";
 import { istKeinName } from "../dispo/wocheErsetzenPlan.js"; import { ungelesenMarkieren } from "../lesbarErledigt1215.js";
 
@@ -47,7 +47,7 @@ export function wocheMitTag(weeks, tagIso) {
  * @returns null | { tag, kw, wocheTag, plan:boolean, schichten, leute, baustellen:[…], beginn, ende, unbestaetigt }
  *   `plan:false` heißt : für diese Woche gibt es keinen Plan (eine Tatsache, kein Zähler).
  */
-export function dispoHeute({ weeks, jetzt = new Date(), antraege = null } = {}) {
+export function dispoHeute({ weeks, jetzt = new Date(), antraege = null, absage = null } = {}) {
   if (!Array.isArray(weeks)) return null;
   const now = gueltig(jetzt) ? jetzt : new Date(jetzt);
   if (!gueltig(now)) return null;
@@ -72,7 +72,8 @@ export function dispoHeute({ weeks, jetzt = new Date(), antraege = null } = {}) 
     const g = je.get(k) || { id: k, name: txt(e.baustelle) || "—", kunde: txt(e.kunde) || null, ...(e.nacht ? { nacht: true } : {}),
       von: hm(v) || null, bis: hm(b) || null, leute: 0, unbestaetigt: 0, namen: [], ...(e.nurPersonen ? { ohneUhrzeit: true } : {}) };   // HOTFIX 1119 : posé seulement sous AN
     if (weg) g.fehlt = (g.fehlt || 0) + 1;
-    else { g.leute += 1; if (e.unbestaetigt) g.unbestaetigt += 1; g.namen.push(txt(e.name)); }
+    else { const ab = absage ? absage(e, e.nacht ? gestern : now) : null;   // S5 1223 : « Kann nicht » gemeldet, der Plan sagt noch « bestätigt »
+      g.leute += 1; if (ab !== null) g.absagen = [...(g.absagen || []), ab]; else if (e.unbestaetigt) g.unbestaetigt += 1; g.namen.push(txt(e.name)); }
     je.set(k, g);
   }
   const baustellen = [...je.values()].sort((a, b) => ((a.nacht ? 0 : 1) - (b.nacht ? 0 : 1)) || (a.von || "99").localeCompare(b.von || "99") || a.name.localeCompare(b.name));
@@ -82,7 +83,8 @@ export function dispoHeute({ weeks, jetzt = new Date(), antraege = null } = {}) 
     ...basis, plan: true,
     schichten: heute.length, leute: leute.size, baustellen,
     beginn: vons[0] || null, ende: biss[biss.length - 1] || null,
-    unbestaetigt: heute.filter((e) => e.unbestaetigt).length,
+    unbestaetigt: absage ? baustellen.reduce((n, b) => n + b.unbestaetigt, 0) : heute.filter((e) => e.unbestaetigt).length,
+    ...(absage ? { absagen: baustellen.flatMap((b) => b.absagen || []) } : {}),
   };
 }
 
@@ -137,8 +139,10 @@ export function dispoErledigen({ bestaetigung = null, lnOffen = null, antraegeOf
   const darf = (v) => !Array.isArray(erlaubt) || erlaubt.includes(v);
   // P071-3 : `handeln` = die Türen, hinter denen das Profil HANDELT (ohne : alle). Nur lesen ⇒ dieselbe Zeile, ein feststellendes Wort.
   const tut = (v) => !Array.isArray(handeln) || handeln.includes(v);
-  const zahl = (n) => (typeof n === "number" && Number.isFinite(n) ? n : null);
+  // MA-3 23.12 : eine 0, deren Quelle nicht gelesen ist, ist keine 0 → « nicht gelesen » (ungelesenMarkieren), nie « Keine … offen ».
+  const zahl = (n, quelle = null) => (typeof n === "number" && Number.isFinite(n) && !(n === 0 && quelle && nichtAllesGeladen(quelle)) ? n : null);
   const out = [];
+  if (bestaetigung && bestaetigung.schichten === 0 && nichtAllesGeladen(QUELLE.bestaetigung)) bestaetigung = null;
   if (bestaetigung && darf("unbest")) {
     const b = bestaetigung;
     out.push({
@@ -152,15 +156,15 @@ export function dispoErledigen({ bestaetigung = null, lnOffen = null, antraegeOf
     if (b.rueckmeldungen) out.push({ id: "rueckmeldungen", view: "unbest", ic: "nachricht", verb: tut("unbest") ? "Rückmeldungen prüfen" : "Offene Rückmeldungen",
       fertig: false, zahl: b.rueckmeldungen, teile: [], woche: b.wocheTag, schwere: "gelb", meter: null });
   }
-  const ln = zahl(lnOffen);
+  const ln = zahl(lnOffen, QUELLE.plan);
   if (ln !== null && darf("ln")) out.push({ id: "ln", view: "ln", ic: "dokument",
     verb: ln ? (tut("ln") ? "Leistungsnachweise einholen" : "Fehlende Leistungsnachweise") : "Alle Leistungsnachweise da", fertig: ln === 0, zahl: ln, teile: [], schwere: ln ? "gelb" : "ok", meter: null });
-  const an = zahl(antraegeOffen);
+  const an = zahl(antraegeOffen, QUELLE.antraege);
   if (an !== null && darf("antr")) out.push({ id: "antr", view: "antr", ic: "kalender",
     // P015-F3 : `antraegeEntscheidbar` (ohne : wie bisher) = was dieses Profil WIRKLICH entscheiden kann ; 0 ⇒ nur feststellen.
     ...(() => { const ent = zahl(antraegeEntscheidbar); const kann = tut("antr") && (ent === null || ent > 0);
       return { verb: an ? (kann ? "Anträge entscheiden" : "Offene Anträge") : "Keine Anträge offen", zahl: an && kann && ent !== null ? Math.min(ent, an) : an }; })(), fertig: an === 0, teile: [], schwere: an ? "gelb" : "ok", meter: null });
-  const ms = zahl(ungelesen);
+  const ms = zahl(ungelesen, QUELLE.nachrichten);
   if (ms !== null && darf("msgs")) out.push({ id: "msgs", view: txt(ungelesenView) || "msgs", ic: "nachricht",   // P067-3 : la porte suit la source du compte (ohne : « msgs » = Team › Anfragen, KOMM-11)
     verb: ms ? (tut("msgs") ? "Mitarbeiter-Nachrichten beantworten" : "Ungelesene Mitarbeiter-Nachrichten") : "Alle Mitarbeiter-Nachrichten gelesen", fertig: ms === 0, zahl: ms, teile: [], schwere: ms ? "info" : "ok", meter: null });
   // Offenes zuerst (rot, gelb, info), Erledigtes danach — die Reihenfolge innerhalb bleibt.

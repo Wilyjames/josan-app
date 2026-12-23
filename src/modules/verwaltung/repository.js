@@ -214,7 +214,7 @@ import {
   istMedizinisch,
   // 11.09.2026 (pupitre) — le semis v3 dérive les exemplaires par fonction du
   // Prüfungsschein générique : il lit les fonctions d'un homme et leur clef.
-  funktionenVon, funktionsSchluessel, istVoraussetzung,
+  funktionenVon, funktionsSchluessel,
   jahresUebergang, uebertragVerfaelltAm } from "./logic.js"; import { jahreswechselSpur, uebertragHinweisSetzen } from "./jahreswechsel.js"; import { jahresregelFelder, uebertragNachDezember, uebertragMinusAn } from "./urlaubJahresregeln.js"; import { urlaubOpWahl, urlaubOpSchonGetan, urlaubOpMerken, urlaubOpVeraltet, urlaubOpMerkenNr } from "./urlaubOp.js"; import { luAn, LU_SCHALTER } from "../abwesenheit/luSchalter.js";   // P1 P37 (couloir LU) : passage d'année 18-H1/H4 + U2, sous urlaub:jahreswechsel_18h
 import { STAMMDATEN_KEY } from "../../lib/lohnsaetze.js";
 import { notificationsRepository } from "../notifications/repository.js"; import { anforderungErledigen, anforderungErledigtAn } from "./anforderungGlocke.js"; import { q2An } from "../zwillingRegler/q2/schalter.js"; import { anforderungErfuellen } from "../zwillingRegler/q2/anforderungErfuellt.js";   /* Z1 Q2 6.V2 */ import { pruefungGlockeErledigen, pruefungGlockeErledigtAn } from "./pruefungGlocke.js"; import { lesungOhneSpiegelMelden } from "./leseFehlerUrteil.js"; import { entferntGlockeErledigen, wiederhergestelltGlockeAn } from "./wiederhergestelltGlocke.js"; import { nichtPlanbarRueckzugAn, nichtPlanbarNachPruefung } from "./nichtPlanbarRueckzug.js";   // M10-B4 (04.12) : clé AUS verwaltung:nicht_planbar_rueckzug_1204
@@ -1171,7 +1171,7 @@ const kv = {
     try {
       const { fuhrparkRepository } = await import("../fuhrpark/repository.js");
       if (fuhrparkRepository && fuhrparkRepository.mitarbeiterEntfernt) {
-        const r = await fuhrparkRepository.mitarbeiterEntfernt(mitarbeiterId, akteur);
+        const r = await fuhrparkRepository.mitarbeiterEntfernt(mitarbeiterId, akteur, mitarbeiterName);
         fahrzeuge = (r && (r.fahrzeuge || r.zuordnungen || (Array.isArray(r) ? r.length : 0))) || 0;
       } await austrittZweig(kaskade, "fuhrpark", fahrzeuge);
     } catch (err) { console.warn("[verwaltung] Fuhrpark des entfernten Mitarbeiters", err); await austrittZweigFehlt(kaskade, "fuhrpark", err); }

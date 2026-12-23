@@ -1,4 +1,4 @@
-// JOSAN · Fragen des Katalogs : FUHRPARK (fz-f1 … fz-f7). Les calculs sont ceux du module (fahrzeugFrei, halterAbweichung, wartungFaellig, fuehrerscheinStatus, effizienzDatenJeFahrzeug, mitarbeiterFuerFahrzeugAm).
+// JOSAN · Fragen des Katalogs : FUHRPARK (fz-f1 … fz-f8). Les calculs sont ceux du module (fahrzeugFrei, halterAbweichung, wartungFaellig, fuehrerscheinStatus, effizienzDatenJeFahrzeug, mitarbeiterFuerFahrzeugAm).
 import { statusInfo, fahrzeugNutzungssperre, wartungFaellig, tuevWartungInfo, fuehrerscheinStatus, mitarbeiterFuerFahrzeugAm, panneStatusInfo } from "../../../../../modules/fuhrpark/logic.js";
 import { fahrzeugFrei } from "../../../../../modules/fuhrpark/planBedarf.js";
 import { halterAbweichung } from "../../../../../modules/fuhrpark/fahrzeugAkte.js";
@@ -68,6 +68,10 @@ export const FUHRPARK = {
       if (x.f.person && alle.length === 1) { const { m, bis, s } = alle[0]; return satz(s.status === "fehlt" ? `${m.name}: Es ist kein Führerschein eingetragen.` : `${m.name}: Der Führerschein ${s.status === "abgelaufen" ? `ist am ${datum(bis)} abgelaufen` : bis ? `gilt bis ${datum(bis)}` : "ist eingetragen, ohne Ablaufdatum"}.`, [], { ziel }); }
       const weg = alle.filter((e) => e.s.status === "abgelaufen"), bald = alle.filter((e) => (z ? e.s.status !== "fehlt" && e.s.status !== "abgelaufen" && inZeit(e.bis, z) : e.s.status === "laeuft_ab"));
       const naechste = (e) => { const s = naechsteSchicht(x, e.m.name, e.m.id); return s ? `, nächste Schicht ${datum(s.iso)}${txt(s.baustelle) ? `, ${txt(s.baustelle)}` : ""}` : ""; };
+      if (/gültig|gultig|gueltig/i.test(x.f.text || "") && !/nicht|kein|abl(a|ä)uf/i.test(x.f.text || "")) {   // « Wer darf fahren? »
+        const darf = alle.filter((e) => e.s.status !== "fehlt" && e.s.status !== "abgelaufen"), kein = alle.length - darf.length;
+        return satz(`${darf.length ? zahlWort(darf.length, "Person hat", "Personen haben") : "Niemand hat"} einen gültigen Führerschein eingetragen.`, darf.map((e) => ({ text: `${e.m.name}: ${e.bis ? `bis ${datum(e.bis)}` : "ohne Ablaufdatum"}`, ziel })), { ziel, max: 30, grenze: `${kein ? `Bei ${zahlWort(kein, "Person", "Personen")} fehlt der Führerschein oder er ist abgelaufen. ` : ""}Welche Klasse jemand fahren darf, prüfe ich hier nicht.` });
+      }
       const ohne = alle.filter((e) => e.s.status === "fehlt").length, offen = alle.filter((e) => e.s.status !== "fehlt" && !e.bis).length, nach = (a, b) => txt(a.bis).localeCompare(txt(b.bis));
       return satz(`${bald.length ? zahlWort(bald.length, "Führerschein läuft", "Führerscheine laufen") : "Kein Führerschein läuft"} ${z ? z.wort : "in den nächsten 60 Tagen"} ab${weg.length ? `, ${weg.length} ${weg.length === 1 ? "ist" : "sind"} schon abgelaufen` : ""}.`,
         [...weg.sort(nach).map((e) => ({ text: `${e.m.name}: abgelaufen am ${datum(e.bis)}${naechste(e)}`, ziel })), ...bald.sort(nach).map((e) => ({ text: `${e.m.name}: bis ${datum(e.bis)}${naechste(e)}`, ziel }))],
@@ -106,6 +110,15 @@ export const FUHRPARK = {
       const kopf = pannen.length || anfragen.length ? `${[pannen.length && zahlWort(pannen.length, "Panne", "Pannen"), anfragen.length && zahlWort(anfragen.length, "Fahrzeug-Anfrage", "Fahrzeug-Anfragen")].filter(Boolean).join(" und ")} ${pannen.length + anfragen.length === 1 ? "ist" : "sind"} offen.` : "Es ist keine Panne und keine Fahrzeug-Anfrage offen.";
       return satz(kopf, [...pannen.map((e) => ({ text: `Panne ${je.has(e.fahrzeugId) ? fzName(je.get(e.fahrzeugId)) : "an einem gelöschten Fahrzeug"}, ${datum(e.datum) || "ohne Datum"}: ${panneStatusInfo(e.panneStatus, e).label}`, ziel })),
         ...anfragen.map((a) => ({ text: `Anfrage von ${txt(a.maName) || nameVon(x, a.maId)}${txt(a.kennzeichen) ? ` zu ${txt(a.kennzeichen)}` : ""}${datum(tagVon(a.createdAt)) ? `, ${datum(tagVon(a.createdAt))}` : ""}`, ziel }))], { ziel, grenze: "Unfälle, Wartungen und TÜV-Einträge haben keinen Stand „offen“ oder „erledigt“." });
+    },
+  },  "fz-f8": {   // « Wo ist der Bus 5? » : l'app ne localise rien ; elle sait l'état et qui l'a
+    titel: "Stand der Fahrzeuge", quelle: "Fuhrpark (Status und Zuordnungen)", braucht: ["fuhrpark", "stammdaten"],
+    leser(x) {
+      const ziel = { view: "fzliste" }, alle = wagen(x), bei = (v) => { const id = fahrerAm(x, v, x.heute); return id ? `zugeordnet: ${nameVon(x, id)}` : "niemandem zugeordnet"; };
+      if (!alle.length) return satz("Im Fuhrpark ist kein Fahrzeug angelegt.", [], { ziel });
+      if (x.f.fahrzeug) return satz(alle.length === 1 ? `${fzName(alle[0])}: Status „${statusInfo(alle[0].status).label}“, ${bei(alle[0])}.` : `${zahlWort(alle.length, "Fahrzeug heißt", "Fahrzeuge heißen")} so.`, alle.length === 1 ? [] : alle.map((v) => ({ text: `${fzName(v)}: ${statusInfo(v.status).label}, ${bei(v)}`, ziel })), { ziel, grenze: "Wo ein Fahrzeug steht, misst die App nicht." });
+      const da = alle.filter((v) => v.status === "werkstatt"), pannen = x.q.fuhrpark.ereignisse.filter((e) => lebt(e) && e.typ === "panne" && e.panneStatus !== "erledigt" && e.status !== "erledigt" && !da.some((v) => v.id === e.fahrzeugId)).length;
+      return satz(da.length ? `${zahlWort(da.length, "Fahrzeug ist", "Fahrzeuge sind")} in der Werkstatt.` : "Kein Fahrzeug ist in der Werkstatt.", da.map((v) => ({ text: `${fzName(v)}, ${bei(v)}`, ziel })), { ziel, ...(pannen ? { grenze: `Dazu ${pannen === 1 ? "ist" : "sind"} ${zahlWort(pannen, "Panne", "Pannen")} offen, ohne den Status „Werkstatt“.` } : {}) });
     },
   },
 };

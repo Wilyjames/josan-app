@@ -87,12 +87,12 @@
     [
      1,
      300,
-     "Passerelle pure du flux classique state:ln vers le Postfach (§12) : table KLASSISCH_LESUNG (hochgeladen/digital = reçu à contrôler, geprueft = contrôlé, whatsapp/excel = canal sans acceptation, abgelehnt = refus historique), TAFEL_AKZEPTIERT (R35 PF1) ; kaestenAusWochen tire les Kästen du plan ; klassischSchluessel écarte les clés « …|box » ; ausKlassisch rapproche par union-find les entrées qui partagent une pièce (REV-LN D6), saute les coquilles (lnRecLeer, lnRecZaehltNicht M3 08.12), prend l'état le plus récent et laisse la Tafel trancher. Aucune écriture, aucun signal. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Passerelle pure du flux classique state:ln vers le Postfach (§12) : table KLASSISCH_LESUNG (hochgeladen/digital = reçu à contrôler, geprueft = contrôlé, whatsapp/excel = canal sans acceptation, abgelehnt = refus historique), TAFEL_AKZEPTIERT (R35 PF1) ; kaestenAusWochen tire les Kästen du plan ; klassischSchluessel écarte les clés « …|box » ; ausKlassisch rapproche par union-find les entrées qui partagent une pièce (REV-LN D6), saute les coquilles (lnRecLeer, lnRecZaehltNicht M3 08.12), prend l'état le plus récent et laisse la Tafel trancher. Aucune écriture, aucun signal. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ],
     [
      301,
      302,
-     "Passerelle pure du flux classique state:ln vers le Postfach (§12) : table KLASSISCH_LESUNG (hochgeladen/digital = reçu à contrôler, geprueft = contrôlé, whatsapp/excel = canal sans acceptation, abgelehnt = refus historique), TAFEL_AKZEPTIERT (R35 PF1) ; kaestenAusWochen tire les Kästen du plan ; klassischSchluessel écarte les clés « …|box » ; ausKlassisch rapproche par union-find les entrées qui partagent une pièce (REV-LN D6), saute les coquilles (lnRecLeer, lnRecZaehltNicht M3 08.12), prend l'état le plus récent et laisse la Tafel trancher. Aucune écriture, aucun signal. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Passerelle pure du flux classique state:ln vers le Postfach (§12) : table KLASSISCH_LESUNG (hochgeladen/digital = reçu à contrôler, geprueft = contrôlé, whatsapp/excel = canal sans acceptation, abgelehnt = refus historique), TAFEL_AKZEPTIERT (R35 PF1) ; kaestenAusWochen tire les Kästen du plan ; klassischSchluessel écarte les clés « …|box » ; ausKlassisch rapproche par union-find les entrées qui partagent une pièce (REV-LN D6), saute les coquilles (lnRecLeer, lnRecZaehltNicht M3 08.12), prend l'état le plus récent et laisse la Tafel trancher. Aucune écriture, aucun signal. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ],
     [
      303,
@@ -192,12 +192,12 @@
     [
      300,
      599,
-     "Fin de rechnungAbgleich (abgelehnt garde la facture refusée, mehr_anr, vorschlag avec konfidenz hoch/mittel) ; vorschlaegeAndereWochen nomme les Vorschläge en attente dans les autres semaines (S66) ; baustellenImZeitraum / anrDerWoche / baustellenNachAnr / ausgangNummern / rechnungAuswahl (Storno et Gutschrift exclus du sélecteur) / rechnungZeitraum / zeitraumAlsTage ; listes par classe ; RECHNUNG_VERLAUF ; verlaufVermerk (« nach Abschluss … Lohnmonat geschlossen ») ; zeileZeitraum borne le RE aux jours de la semaine (R3.3). Pur, aucune écriture. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "Fin de rechnungAbgleich (abgelehnt garde la facture refusée, mehr_anr, vorschlag avec konfidenz hoch/mittel) ; vorschlaegeAndereWochen nomme les Vorschläge en attente dans les autres semaines (S66) ; baustellenImZeitraum / anrDerWoche / baustellenNachAnr / ausgangNummern / rechnungAuswahl (Storno et Gutschrift exclus du sélecteur) / rechnungZeitraum / zeitraumAlsTage ; listes par classe ; RECHNUNG_VERLAUF ; verlaufVermerk (« nach Abschluss … Lohnmonat geschlossen ») ; zeileZeitraum borne le RE aux jours de la semaine (R3.3). Pur, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ],
     [
      600,
      615,
-     "Fin de rechnungAbgleich (abgelehnt garde la facture refusée, mehr_anr, vorschlag avec konfidenz hoch/mittel) ; vorschlaegeAndereWochen nomme les Vorschläge en attente dans les autres semaines (S66) ; baustellenImZeitraum / anrDerWoche / baustellenNachAnr / ausgangNummern / rechnungAuswahl (Storno et Gutschrift exclus du sélecteur) / rechnungZeitraum / zeitraumAlsTage ; listes par classe ; RECHNUNG_VERLAUF ; verlaufVermerk (« nach Abschluss … Lohnmonat geschlossen ») ; zeileZeitraum borne le RE aux jours de la semaine (R3.3). Pur, aucune écriture. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "Fin de rechnungAbgleich (abgelehnt garde la facture refusée, mehr_anr, vorschlag avec konfidenz hoch/mittel) ; vorschlaegeAndereWochen nomme les Vorschläge en attente dans les autres semaines (S66) ; baustellenImZeitraum / anrDerWoche / baustellenNachAnr / ausgangNummern / rechnungAuswahl (Storno et Gutschrift exclus du sélecteur) / rechnungZeitraum / zeitraumAlsTage ; listes par classe ; RECHNUNG_VERLAUF ; verlaufVermerk (« nach Abschluss … Lohnmonat geschlossen ») ; zeileZeitraum borne le RE aux jours de la semaine (R3.3). Pur, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -217,17 +217,17 @@
     [
      1,
      170,
-     "R34 · R1 : un clic = la Zuordnung ET le plan, attendus. rechnungImPlanSetzen relit la semaine du magasin (planungRepository.readWeek l.27, lecture), pose rechnr et RE, écrit par writeWeekZusammengefuehrt (l.34) et vérifie le retour. rechnungZuordnenMitPlan : lit l'état d'avant (list l.47), appelle rechnungRepository.bestaetigen (l.48) puis le plan ; si le plan refuse, retour automatique à l'état d'avant (aufheben l.54, ablehnen l.55 si c'était un refus, sinon zuruecksetzen sous ln:rechnung_rueckweg) et l'erreur remonte. schonZugeordnetAuf dit avant le geste les autres chantiers qui portent déjà la facture. Appelé par hooks.js:1120, 1141, 1191 (RechnungAbgleich, profil lnb). · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "R34 · R1 : un clic = la Zuordnung ET le plan, attendus. rechnungImPlanSetzen relit la semaine du magasin (planungRepository.readWeek l.27, lecture), pose rechnr et RE, écrit par writeWeekZusammengefuehrt (l.34) et vérifie le retour. rechnungZuordnenMitPlan : lit l'état d'avant (list l.47), appelle rechnungRepository.bestaetigen (l.48) puis le plan ; si le plan refuse, retour automatique à l'état d'avant (aufheben l.54, ablehnen l.55 si c'était un refus, sinon zuruecksetzen sous ln:rechnung_rueckweg) et l'erreur remonte. schonZugeordnetAuf dit avant le geste les autres chantiers qui portent déjà la facture. Appelé par hooks.js:1120, 1141, 1191 (RechnungAbgleich, profil lnb). · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
   "src/modules/ln/rechnungKreis1213.js": {
-   "lignes": 120,
+   "lignes": 130,
    "tranches": [
     [
      1,
-     120,
-     "Z1 · LOT N3 (13.12) circuit LN → Rechnung → Zahlung, pur : ① bezahltVon/rechnregMitZahlung = une seule définition de « payée » (statut bez… ou bezahltAm de la Zuordnung) ; ② rechnungUeberfaelligListe (clé business:rechnung_ueberfaellig_1213) : échéance passée ni payée ni stornée, sans limite de 60 jours ; ③ rechnungFehltAlleWochen (clé business:rechnung_fehlt_alle_wochen_1213) : chaque Kasten à LN accepté sans RE ni Nr. vivante dans une fenêtre de 90 jours. Ce sont des DÉTECTEURS d'événements (überfällig, Rechnung fehlt) ; aucune écriture, aucune cloche dans ce fichier. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     130,
+     "Z1 · LOT N3 (13.12) circuit LN → Rechnung → Zahlung, pur : ① bezahltVon/rechnregMitZahlung = une seule définition de « payée » (statut bez… ou bezahltAm de la Zuordnung) ; ② rechnungUeberfaelligListe (clé business:rechnung_ueberfaellig_1213) : échéance passée ni payée ni stornée, sans limite de 60 jours ; ③ rechnungFehltAlleWochen (clé business:rechnung_fehlt_alle_wochen_1213) : chaque Kasten à LN accepté sans RE ni Nr. vivante dans une fenêtre de 90 jours. Ce sont des DÉTECTEURS d'événements (überfällig, Rechnung fehlt) ; aucune écriture, aucune cloche dans ce fichier. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -237,7 +237,7 @@
     [
      1,
      88,
-     "T38 · R9 (12.11) derrière read_from[\"db:pflichten\"] = \"ein\" (AUS par défaut) : aucune facture ne se rattache à un Kasten sans LN accepté (state:ln geprueft/whatsapp/excel ou, M3 AUDIT C7, document accepté au Postfach). reOhneLnGrund grise le bouton RE ; rechnungLnPflichtPruefen lève R9_OHNE_LN ; rechnungLnPflichtOhne nomme les Kästen refusés. Miroir du déclencheur serveur trg_05_db_pflichten_re_ln (supabase/migrations/20261112431100_m2_t38_r9_re_nur_mit_ln.sql:13). Garde-fou pur, aucune écriture. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "T38 · R9 (12.11) derrière read_from[\"db:pflichten\"] = \"ein\" (AUS par défaut) : aucune facture ne se rattache à un Kasten sans LN accepté (state:ln geprueft/whatsapp/excel ou, M3 AUDIT C7, document accepté au Postfach). reOhneLnGrund grise le bouton RE ; rechnungLnPflichtPruefen lève R9_OHNE_LN ; rechnungLnPflichtOhne nomme les Kästen refusés. Miroir du déclencheur serveur trg_05_db_pflichten_re_ln (supabase/migrations/20261112431100_m2_t38_r9_re_nur_mit_ln.sql:13). Garde-fou pur, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -247,12 +247,12 @@
     [
      1,
      234,
-     "Sidecar d'audit state:rechnungzuordnung. meldeZuordnung (S16) : cloche info rechnung_zugeordnet à dispo:chefin et dispo:projektmanager, id déterministe (l.66). Décision du propriétaire 28.10 « erlauben, aber verfolgen » : geschlosseneMonate interroge abschlussRepository.istGeschlossen (l.114, lecture du verrou de paie, sans le modifier) et note « nach Abschluss » au Verlauf. bestaetigen : idempotence avant le verrou (n°465), R9 (lnRepository.list l.213 lecture), écrit le rec (sSet l.223) + logEreignis rechnung_zugeordnet/manuell (l.224) puis la cloche. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "Sidecar d'audit state:rechnungzuordnung. meldeZuordnung (S16) : cloche info rechnung_zugeordnet à dispo:chefin et dispo:projektmanager, id déterministe (l.66). Décision du propriétaire 28.10 « erlauben, aber verfolgen » : geschlosseneMonate interroge abschlussRepository.istGeschlossen (l.114, lecture du verrou de paie, sans le modifier) et note « nach Abschluss » au Verlauf. bestaetigen : idempotence avant le verrou (n°465), R9 (lnRepository.list l.213 lecture), écrit le rec (sSet l.223) + logEreignis rechnung_zugeordnet/manuell (l.224) puis la cloche. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ],
     [
      235,
      462,
-     "zeitraumZuordnen (Leistungszeitraum ou A-Nummer, sSet l.282 + Verlauf l.283 + une cloche pour le lot ; sous ln:audit_fix_1208 les Kästen sans LN sont exclus et nommés, lectures l.267/271) ; ablehnen (motif obligatoire, sSet l.331 + Verlauf l.332, aucune cloche « mesuré ») ; vorschlagWiederherstellen (l.358/359) ; aufheben (motif obligatoire, l.383/384, nomme le Zahlungseingang perdu sous audit_fix) ; zuruecksetzen (retour arrière exact sous ln:rechnung_rueckweg, l.411/412) ; bezahltSetzen sur une ligne (l.416). seriellesRepository + torWache('ln') avec zeitraumZuordnen/aufheben sous 'dateien' (l.422-429). Doute H3 noté au Verlauf. Aucun niveau d'autonomie lu. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "zeitraumZuordnen (Leistungszeitraum ou A-Nummer, sSet l.282 + Verlauf l.283 + une cloche pour le lot ; sous ln:audit_fix_1208 les Kästen sans LN sont exclus et nommés, lectures l.267/271) ; ablehnen (motif obligatoire, sSet l.331 + Verlauf l.332, aucune cloche « mesuré ») ; vorschlagWiederherstellen (l.358/359) ; aufheben (motif obligatoire, l.383/384, nomme le Zahlungseingang perdu sous audit_fix) ; zuruecksetzen (retour arrière exact sous ln:rechnung_rueckweg, l.411/412) ; bezahltSetzen sur une ligne (l.416). seriellesRepository + torWache('ln') avec zeitraumZuordnen/aufheben sous 'dateien' (l.422-429). Doute H3 noté au Verlauf. Aucun niveau d'autonomie lu. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -382,7 +382,7 @@
     [
      1,
      39,
-     "Z1 N3 : sous fix:rechnung_bezahlt_eine_quelle_1213 + rechnung:bezahlt_1130, la Statistik lit le registre enrichi des paiements de la Zuordnung (rechnungRepository.list l.20, lecture ; rechnregMitZahlung). Aucune écriture. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "Z1 N3 : sous fix:rechnung_bezahlt_eine_quelle_1213 + rechnung:bezahlt_1130, la Statistik lit le registre enrichi des paiements de la Zuordnung (rechnungRepository.list l.20, lecture ; rechnregMitZahlung). Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -402,7 +402,7 @@
     [
      1,
      79,
-     "CONCEPT MANQUE n°282 (14.12, audit AUTO-LN) : source lnZeitbefundOffen — par Baustelle et semaine écoulée (fenêtre 4 semaines), les Schichten bestätigt dont le LN n'est pas belegt et dont les Ist-Zeiten erfasst ne sont pas « ok ». De state:ist ne garde que erfasst/ok (zeitbefundStatusAus) ; importe weekEinsaetze/geplanteSchicht de src/lib/woche.js (fichier interdit, non ouvert). undefined = se tait, null = nicht gemessen. Détecteur pur, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "CONCEPT MANQUE n°282 (14.12, audit AUTO-LN) : source lnZeitbefundOffen — par Baustelle et semaine écoulée (fenêtre 4 semaines), les Schichten bestätigt dont le LN n'est pas belegt et dont les Ist-Zeiten erfasst ne sont pas « ok ». De state:ist ne garde que erfasst/ok (zeitbefundStatusAus) ; importe weekEinsaetze/geplanteSchicht de src/lib/woche.js (fichier interdit, non ouvert). undefined = se tait, null = nicht gemessen. Détecteur pur, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 367ea6fcb8e) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -1089,7 +1089,7 @@
    "ereignis": {
     "art": "db",
     "was": "dossier du Postfach dont une zone de signature reste ouverte (naechsteAktion = unterschrift_anfordern, postfach.js:738-740 ; règle ln_unterschrift_fehlt)",
-    "erkannt": "src/modules/ln/postfach.js:1464 (postfachQuellen.lnUnterschriftFehlt) et src/modules/zwillingRegler/verhalten/bandHandeln.js:119 (bandHandelnPruefen)",
+    "erkannt": "src/modules/ln/postfach.js:1447 (postfachQuellen.lnUnterschriftFehlt) et src/modules/zwillingRegler/verhalten/bandHandeln.js:119 (bandHandelnPruefen)",
     "brancher": "détacher l'action de bande du bandKontext (écran LnPostfach ouvert, bandHandlungLn.js:9-10) : un Wächter serveur ou planifié qui envoie la demande sans écran"
    },
    "signal_aus": "cloche ln_unterschrift_angefordert (src/modules/ln/unterschriftAnfordern.js:41)",
@@ -1098,7 +1098,7 @@
     "regel": {
      "akteur": "autopilot",
      "liest": [
-      "src/modules/ln/postfach.js:751-740 (zone ouverte, pas de retour papier)",
+      "src/modules/ln/postfach.js:738-740 (zone ouverte, pas de retour papier)",
       "src/modules/ln/postfachFile.js:317 (anfrageEntwurf : le manque précis)",
       "src/modules/zwillingRegler/verhalten/bandHandlungLn.js:54-56 (garde : cloche déjà envoyée → rien)"
      ],
@@ -1111,7 +1111,7 @@
    "stufen": {
     "1": {
      "tut": "La règle ln_unterschrift_fehlt s'affiche dans la file et la bande ; lnb envoie à la main",
-     "pfad": "src/modules/ln/postfach.js:1464"
+     "pfad": "src/modules/ln/postfach.js:1447"
     },
     "2": {
      "tut": "La bande propose « Zuerst » qui ouvre l'ancre du fait (aucune écriture)",
@@ -1187,7 +1187,7 @@
    "stufen": {
     "1": {
      "tut": "Cloche aux destinataires dès la libération ; rappels serveur",
-     "pfad": "src/modules/ln/zurUnterschrift.js:80"
+     "pfad": "src/modules/ln/zurUnterschrift.js:79"
     },
     "ref": "keiner",
     "regler": "aucun : la cloche suit toujours la libération ; la libération elle-même reste un clic"
@@ -1904,7 +1904,8 @@
   },
   {
    "appels": [
-    "src/modules/ln/useRechnregEineQuelle1213.js:31"
+    "src/modules/ln/useRechnregEineQuelle1213.js:31",
+    "src/modules/ln/useRechnregEineQuelle1213.js:38"
    ],
    "raison": "rechnungRepository.list() : lecture du sidecar de Zuordnung (paiements)."
   }
@@ -1955,7 +1956,7 @@
    "ereignis": {
     "art": "db",
     "was": "Rechnungsausgang importé (state:rechnreg, nouvelles lignes neuNr — registerV5.js:234) qui crée un Vorschlag 1:1 ou un Kasten à LN accepté sans RE (rechnungFehltAlleWochen)",
-    "erkannt": "src/modules/ln/rechnungKreis1213.js:96 (Rechnung fehlt, toutes semaines) et src/modules/ln/rechnung.js:316 (Vorschlag) — calculés à l'affichage seulement",
+    "erkannt": "src/modules/ln/rechnungKreis1213.js:106 (Rechnung fehlt, toutes semaines) et src/modules/ln/rechnung.js:316 (Vorschlag) — calculés à l'affichage seulement",
     "brancher": "après l'import du registre (FinanzenView#upReg, App.jsx), calculer vorschlaegeAndereWochen + rechnungFehltAlleWochen et pousser une cloche à lnb"
    },
    "endSignal": {
@@ -1993,12 +1994,12 @@
    "ereignis": {
     "art": "signal",
     "was": "Fassung libérée (dokumentAblage.freigeben) ; puis zone de signature restée ouverte (règle ln_unterschrift_fehlt)",
-    "erkannt": "src/modules/ln/zurUnterschrift.js:74 ; src/modules/ln/postfach.js:1464",
+    "erkannt": "src/modules/ln/zurUnterschrift.js:74 ; src/modules/ln/postfach.js:1447",
     "brancher": ""
    },
    "endSignal": {
     "was": "cloches ln_unterschrift_angefordert chez les destinataires ; rappels J+2/J+4 et retrait à la signature par le serveur (ma-fristen-glocken)",
-    "beleg": "src/modules/ln/zurUnterschrift.js:80",
+    "beleg": "src/modules/ln/zurUnterschrift.js:79",
     "soll": "un signal au LN-Management quand la Fassung revient signée (aujourd'hui seulement la règle ln_ruecklauf_zu_pruefen dans la file, postfach.js:1448)"
    },
    "stufe_kette": {

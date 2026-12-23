@@ -13,7 +13,7 @@
 //  Aucun montant (les km seulement), aucune donnée de santé (le motif d'une absence n'est pas lu).
 // ============================================================
 import { fahrgemeinschaftInfo } from "./ressourcenInfo1223.js";   // ressourcen:info_1223 (AUS : le Befund tel quel)
-import { fahrzeugNutzungssperre } from "../../fuhrpark/logic.js"; import { amTagDatum, fahrzeugEinsatzFehler, fgPlanGeaendert, planEintraegeAm } from "../../fahrgemeinschaft/logic.js"; import { schalterAn } from "../../../lib/schalterKarte.js"; const ohneIdAn = () => { try { return schalterAn("fix:namen_ohne_id_1219") === true; } catch { return false; } };   // E2 fix:namen_ohne_id_1219
+import { FAHRZEUG_WEG, sperreAmTag } from "../../fahrgemeinschaft/wagenDerFahrt1223.js"; import { fgPlanGeaendert, planEintraegeAm } from "../../fahrgemeinschaft/logic.js"; import { schalterAn } from "../../../lib/schalterKarte.js"; const ohneIdAn = () => { try { return schalterAn("fix:namen_ohne_id_1219") === true; } catch { return false; } };   // E2 fix:namen_ohne_id_1219
 
 const HORIZONT = 14;
 const plus = (t, n) => { const d = new Date(`${t}T12:00:00Z`); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
@@ -63,7 +63,7 @@ export function fahrgemeinschaftBefund({ weeks = [], fahrgemeinschaften = [], vo
         if (fahrzeuge === undefined || !fg.fahrzeugId || fg.fahrzeugId === "privat") continue;
         if (!Array.isArray(fahrzeuge) || !fahrzeuge.length) { ohneFzUrteil++; continue; }
         const fz = fahrzeuge.find((x) => x && x.id === fg.fahrzeugId);
-        const sperre = fz ? fahrzeugEinsatzFehler(fz, { sperre: fahrzeugNutzungssperre(fz, amTagDatum(fg.datum) || new Date()) }) : "Fahrzeug existiert nicht mehr im Fuhrpark";
+        const sperre = fz ? sperreAmTag(fz, fg.datum) : FAHRZEUG_WEG;
         if (!sperre) continue;
         problem++;
         zeilen.push({ key: fg.id || `${fg.datum}|${fg.baustelle}`, tag: kurz(fg.datum), klein: "Fahrzeug gesperrt", wer: fg.baustelle || "Fahrgemeinschaft", was: `Fahrer ${nameZeigen(fg.fahrer) || "—"}`,

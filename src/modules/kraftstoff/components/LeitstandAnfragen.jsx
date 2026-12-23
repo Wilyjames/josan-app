@@ -25,7 +25,7 @@ import { darfSchreiben } from "../../../lib/roles.js";
 import { frage } from "../../../lib/frage.js";
 // §4.3 — le score de plausibilité, le traitement groupé et la prévision.
 import { plausibilitaet, plausiUmfeldAus, PLAUSI_WORT, gruppierbar, kraftstoffPrognose } from "../plausibilitaet.js"; import { useSinnMelden, plausibilitaetKonstate } from "../../zwillingZustand/assistenten.js";   // Z1 fix 4 (zeilenneutral)
-import DateiLink from "./DateiLink.jsx";
+import DateiLink from "./DateiLink.jsx"; import { Erklaerung, Kurz } from "../../gemeinsam/Platz1223.jsx";   /* ressourcen:platz_1223 */
 import { fahrzeugGeplant, motivInfo } from "../verbrauchSchaetzung.js"; import { datumKurz } from "../maNachtraeglich.js";   // Q13b (04.11.2026) : « kein Fahrzeug eingeplant » à l'Annahme, sans bloquer
 // WORTLAUT 269 — « Ce contrôle doit être fait avant de se mettre à
 // überweisen de l'argent aux gens à tort et à travers. » La carte où le
@@ -782,7 +782,7 @@ export default function LeitstandAnfragen({ lt, fahrzeuge, toast, weeks = [], dr
         </div>}
       {/* §4.3 — la prévision du mois. Une extrapolation, jamais une facture. */}
       {prognose.hochrechnung != null && (prognose.bisher > 0 || prognose.vorab > 0) &&
-        <div className="sec-b">
+        <Kurz was={tt("Kosten diesen Monat")} wert={`${euro(prognose.bisher)} · ${tt("geschätzt")} ${euro(prognose.hochrechnung)}`} art="bereich" unten><div className="sec-b">
           <div className="kf-zahlen">
             <div className="kf-zahl"><b className="tnum">{euro(prognose.bisher)}</b>
               <span>{tt("bisher diesen Monat")}</span></div>
@@ -799,10 +799,10 @@ export default function LeitstandAnfragen({ lt, fahrzeuge, toast, weeks = [], dr
                 <span>{tt("teuerstes Fahrzeug")} · {euro(prognose.teuersteFahrzeuge[0].betrag)}</span></div>}
           </div>
           <div className="hint">{tt("Hochrechnung aus dem bisherigen Verlauf des Monats — eine Schätzung, keine Rechnung.")}</div>
-        </div>}
+        </div></Kurz>}
       {/* §4.3 — le traitement groupé : plusieurs demandes qui vont ensemble. */}
       {gruppen.length > 0 &&
-        <div className="sec-b">
+        <Kurz was={tt("Zusammen bearbeiten")} wert={String(gruppen.length)} art="bereich" unten><div className="sec-b">
           <div className="lbl">{tt("Zusammen bearbeiten")}</div>
           <div className="kf-liste">
             {gruppen.map((g, i) => (
@@ -816,7 +816,7 @@ export default function LeitstandAnfragen({ lt, fahrzeuge, toast, weeks = [], dr
                   {g.anfragen.map((a) => a.name || a.maId).join(" · ")}</span></div>
               </div>))}
           </div>
-        </div>}
+        </div></Kurz>}
       {/* 05.09.2026, vague PREMIUM — TROIS GESTES DE FORME, aucun de fond :
           ① la file, l etat vide et le mot de bas de page vivaient DIRECTEMENT
              dans la carte, sans `sec-b` : ils touchaient le bord pendant que
@@ -847,7 +847,7 @@ export default function LeitstandAnfragen({ lt, fahrzeuge, toast, weeks = [], dr
               montant PROPOSE au lieu du montant LIBERE. La clef porte donc ce
               qui change ces valeurs : le statut et le montant libere. */}
           {g.eintraege.map((a) => (
-            <AnfrageKarte key={`${a.id}:${a.status}:${a.betragFreigegeben == null ? "-" : a.betragFreigegeben}`}
+            <Kurz key={a.id} {...anfrageZeile(a, entfallen.get(a.id))}><AnfrageKarte key={`${a.id}:${a.status}:${a.betragFreigegeben == null ? "-" : a.betragFreigegeben}`}
               a={a} fahrzeuge={fahrzeuge} alleAnfragen={sortiert} fahrzeugPlan={a.status === "eingereicht" ? fahrzeugGeplant(a, weeks) : null}
               entfaellt={entfallen.get(a.id) || null}
               annehmen={lt.annehmen} ablehnen={lt.ablehnen} toast={toast} fahrerDaten={fahrerDaten}
@@ -856,11 +856,11 @@ export default function LeitstandAnfragen({ lt, fahrzeuge, toast, weeks = [], dr
               nachgefasst={regarde[String(a.id)] || null}
               onNachfassen={darfNachfassen && !darfEntscheiden ? nachfassenFuer : null}
               nachfassVerweigert={!darfNachfassen && !darfEntscheiden}
-              pruefung={pruefungVon(a)} schwelleProzent={schwelleProzent} schwelleBereit={schwelleBereit} />
+              pruefung={pruefungVon(a)} schwelleProzent={schwelleProzent} schwelleBereit={schwelleBereit} /></Kurz>
           ))}
         </div>
         </div>)))}
-        <div className="hint">{chronoAn() ? tt("Reihenfolge: heute zuerst, dann die kommenden Tage, danach die vergangenen; je Tag die offenen Anfragen zuerst.") + " " : null}{tt(chronoAn() ? "Beide Beträge bleiben dauerhaft gespeichert — der Vorschlag ist eine Rechenhilfe, freigegeben wird, was du einträgst." : "Reihenfolge: älteste offene Anfrage zuerst. Beide Beträge bleiben dauerhaft gespeichert — der Vorschlag ist eine Rechenhilfe, freigegeben wird, was du einträgst.")}</div>
+        <Erklaerung><div className="hint">{chronoAn() ? tt("Reihenfolge: heute zuerst, dann die kommenden Tage, danach die vergangenen; je Tag die offenen Anfragen zuerst.") + " " : null}{tt(chronoAn() ? "Beide Beträge bleiben dauerhaft gespeichert — der Vorschlag ist eine Rechenhilfe, freigegeben wird, was du einträgst." : "Reihenfolge: älteste offene Anfrage zuerst. Beide Beträge bleiben dauerhaft gespeichert — der Vorschlag ist eine Rechenhilfe, freigegeben wird, was du einträgst.")}</div></Erklaerung>
       </div>
     </section>
   );
@@ -900,4 +900,10 @@ async function korrekturKonfirmierung({ a, b, revGrund, wer, schichtLabel, schwe
     gefahr: true,
     okLabel: tt("Ja, freigeben"),
   });
+}
+
+/** ressourcen:platz_1223 — la ligne fermée d'une demande : qui, où, l'état ; une Schicht annulée se dit en rouge. */
+function anfrageZeile(a, entfaellt) {
+  const ort = (a.schichtInfo && a.schichtInfo.baustelle) || "", st = statusInfo(a.status);
+  return { was: [a.name || a.maId, ort].filter(Boolean).join(" · "), wert: tt(entfaellt ? "Schicht findet nicht statt" : st.label), ton: entfaellt ? "rot" : a.status === "eingereicht" ? "orange" : "" };
 }

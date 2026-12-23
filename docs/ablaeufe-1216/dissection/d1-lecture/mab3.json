@@ -1,78 +1,502 @@
 {
- "lot": "mab3",
- "fichiers": {
-  "src/modules/maTeamB1/dispoFaden.js": {"lignes": 108, "tranches": [[1, 108, "Logique pure du fil Disposition côté MA : dispoNachricht (forme du message from:'ma', zitat optionnel), quittungFaellig/alsGelesen (quittance rm:true seulement si quittiert), THEMA_ABTEILUNG/themaAbteilung (CH-03 : lohn/kraftstoff/material/ln partent vers leur Abteilung), darfAendern/bearbeiten/loeschen (30 min, ZU_ALT). ÉCRITURES : aendernGeste l.55 setMsgs (state:msgs, modifier/supprimer son message) et dispoSenden l.72 setMsgs (state:msgs, envoi avec verrou ref `sperre`, champ vidé seulement si verdict ≠ false) ; fadenGlockenOffen/glockenLesen l.104 markGelesen des cloches mitteilung:<msgId>:ma:<maId> sous team:dispofaden_glocke_gelesen_1121 (jamais en Nur-Ansicht). Profil mitarbeiter, garde locale quittiert/nurLesen. Remarque : dispoSenden laisse remonter une exception de nachher() (pas de catch, seulement finally). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."]]},
-  "src/modules/maTeamB1/entwurfPerson.js": { "lignes": 13, "tranches": [[1, 13, "Définit ENTWURF_PERSON_SCHALTER (team:entwurf_je_person) et entwurfPerson(michId) : suffixe ':<michId>' de la clé de brouillon d'un fil Baustelle/privé sous la clé EIN, '' sous AUS (clé commune à l'appareil). Pur, aucune écriture ; lecture d'interrupteur via schalterAn protégée par try/catch."]] },
-  "src/modules/maTeamB1/fadenFarbe.js": { "lignes": 67, "tranches": [[1, 67, "Couleurs des fils de la liste Team MA : RAD (roue froide tirée de ABTEILUNG_IKONEN), empreinte (djb2 stable), EIGEN, fadenFarbe (r.farbe > jeton de sens alle/sakra/unterweisung/brett > roue) et fadenFarben (deuxième teinte rang+3 pour le dégradé). Pur, aucun appel, aucune écriture, aucun droit."]] },
-  "src/modules/maTeamB1/fuerDichPalette.js": { "lignes": 35, "tranches": [[1, 35, "Modèle pur de « Für dich · Offen » : antraegeAnMich (Anträge Schichttausch statut 'kollege' qui me nomment, TS-02), fuerDichOffen (fuerDichAnsicht + tauschKarten(tauschFuerDich) + ts1, compte n et ue pour la carte verte) et fuerDichPastille (chiffre lu, sinon seed, sinon Anträge ouverts, jamais 0 avant lecture). Aucune écriture."]] },
-  "src/modules/maTeamB1/gesendetGruppen.js": { "lignes": 50, "tranches": [[1, 50, "« Für dich · Gesendet » : regroupe les cartes de gesendetAnsicht par destinataire antragZiel(typ).kommtAn, avec jetons de couleur JETON/BG par Abteilung (gruppenFarbe, gruppenBg, gruppenKurz) ; sous la clé ma:zwilling_einfach_1213 ajoute la phrase wasPassiertJetzt à chaque envoi. gesendetZahl compte les entrées. Pur, aucune écriture."]] },
-  "src/modules/maTeamB1/gesendetZurueckziehen.js": { "lignes": 20, "tranches": [[1, 20, "Interrupteur team:gesendet_zurueckziehen_1121 (gesendetZurueckAn) et gesendetZurueckZeigen : la feuille Gesendet monte MaAntragZurueckziehen seulement clé allumée, hors Nur-Ansicht, pour un Antrag non tranché (abwesenheitUnentschieden). Aucune écriture ici : le retrait passe par abwesenheitTor.zurueckziehen dans le composant monté ailleurs."]] },
-  "src/modules/maTeamB1/heldImmer.js": { "lignes": 65, "tranches": [[1, 65, "Carte verte du haut de Team, pure : naechsteSchicht, heldOhneEinsatz ('Heute kein Einsatz', prochain Einsatz), heldFuss (offene Punkte / laden / Anträge warten / Keine), standardFaden (fil ouvert d'office au bureau), heldMitFuerDich (chiffre de Für dich, état unbekannt laedt/fehler), schichtZeit et laufendeSchicht (Schicht de nuit de la veille prioritaire). Aucune écriture. Incohérence : tag0 calcule minuit dans le fuseau de l'appareil alors que l'affichage force Europe/Berlin."]] },
-  "src/modules/maTeamB1/maChatGlocke.js": { "lignes": 52, "tranches": [[1, 52, "Ancien MaChat (repli ma.team=alt) : sous team:machat_glocke_gelesen_1121, maChatGlockenLesen lit les cloches du MA (notificationsRepository.list, l.35) et ÉCRIT markGelesen (l.37, cloches mitteilung:<msgId>:ma:<maId> des messages Dispo du fil) puis invalide la requête ['notifications', notifKey] ; useMaChatGlocke déclenche cela quand le segment 'dispo' est ouvert. Garde : quittiert et jamais nurLesen ; profil mitarbeiter. Signal : solde la cloche « Neue Mitteilung »."]] },
-  "src/modules/maTeamB1/nachrichtText.js": { "lignes": 116, "tranches": [[1, 116, "Découpeur de texte « style WhatsApp » pour les messages Team MA : constantes PLI_ZEILEN/PLI_ZEICHEN, MARKEN (*gras* _kursiv_ ~durch~ `code`), linkWort ('Route öffnen' pour une carte, sinon domaine), linkZiel, normalisieren, nurText, kurzFassung (repli 'Mehr anzeigen') et teile (jetons text/umbruch/link, une marque ne traverse pas la ligne). Pur, aucun HTML injecté, aucune écriture."]] },
-  "src/modules/maTeamB1/neuEmpfaenger.js": { "lignes": 9, "tranches": [[1, 9, "Feuille « Neue Nachricht » : neuEmpfaenger répartit les lignes de chatsZeilen en sections Meine Baustellen / Disposition / Abteilungen / Gruppen, en écartant les fils archivés sauf ceux d'Abteilung. Pur, aucune écriture."]] },
-  "src/modules/maTeamB1/paletteGefragt.js": { "lignes": 16, "tranches": [[1, 16, "paletteGefragt(suche, dev) : réponse synchrone 'monde palette demandé ?' (DEV et ?dev=ma ou ?demo=ma avec welt=palette), sans import, pour éviter d'attendre paletteTeam.js à chaque lecture de chat. Toujours false en production. Aucune écriture."]] },
-  "src/modules/maTeamB1/paletteLaden.js": { "lignes": 22, "tranches": [[1, 22, "paletteLaden : import dynamique de paletteTeam.js seulement sous DEV et monde palette (sinon Promise null) ; usePaletteTeam pose le seed de team.png dans un état local (setPal) à l'arrivée du module. Aucune écriture persistante."]] },
-  "src/modules/maTeamB1/paletteTeam.js": { "lignes": 26, "tranches": [[1, 26, "Source palette gardée du magasin Team : paletteTeam (SEED_MA_TEAM_B1 si paletteAktiv), GRUPPE_ANGELEGT, UNTERWEISUNG_GRUPPE (ligne Unterweisung) et paletteGruppenMeine (ce que gruppenServer.meine rend en monde palette, darf_anlegen:false, Unterweisung masquée avant sa date). DEV seulement, aucune écriture."]] },
-  "src/modules/maTeamB1/planChatZiel.js": { "lignes": 11, "tranches": [[1, 11, "planChatZiel(week, einsatz, partner) : du Plan au fil privé dans Team, rend { direkt: { partner, schicht: { id: baustelleKonvId(tag, block), … } } } pour TeamMaB1.oeffneDirekt, ou null. Pur, aucune écriture (l'ouverture serveur se fait ailleurs via chatRepository.direktOeffnen)."]] },
-  "src/modules/maTeamB1/schichtOeffnen.js": { "lignes": 21, "tranches": [[1, 21, "schichtZumOeffnen : rend la Schicht (id = konvId, pas 'bau:<id>') et le titre du fil Baustelle à ouvrir ; bauAktiv : forme l'objet `aktiv` (art gruppe, schicht.team et teamOhneMich [{name}]) pour TeamFil/ChatFil afin d'éviter le TypeError sur teamOhneMich. Pur, aucune écriture."]] },
-  "src/modules/maTeamB1/seedPalette.maTeamB1.js": { "lignes": 141, "tranches": [[1, 141, "Seed DEV du monde palette de Team MA : SEED_MA_TEAM_B1 (baustellen, unread, alle, gruppen, abtFaeden, faeden, dispo, sakra, brett, held, zahlen, mitteilungen, antraege — pseudonymes MA-n/BS-0nn), puis fragment reihenfolge 95 : schichtChatBs014 (id du fil BS-014 KW46 via maBaustellen), UNTERWEISUNG_MA13, et la fonction par défaut team(welt) qui ÉCRIT dans welt.demoStates : l.135 magasin 'team-unterweisungen' (→ state:team-unterweisungen) et l.140 'chat:konv:<id>' (3 messages non lus), seulement si absents. DEV seulement (monde palette) ; ces deux écritures ne sont citées nulle part dans D1.json."]] },
-  "src/modules/maTeamB1/tauschGesperrt.js": { "lignes": 20, "tranches": [[1, 20, "Interrupteur team:tausch_403_text_1121 : tausch403An, TAUSCH_GESPERRT_TEXT et tauschVerweigert (rejet 42501 ou 403 de team_tausch_lesen = refus de droit, pas une panne). Pur, aucune écriture, aucun droit serveur changé."]] },
-  "src/modules/maTeamB1/teamBreit.js": { "lignes": 10, "tranches": [[1, 10, "Hook useBreit(abfrage) : un seul MediaQueryList par montage, état b mis à jour sur 'change' (borne bureau liste|volet de Team). État d'interface local, aucune écriture persistante."]] },
-  "src/modules/maTeamB1/teamEntwurf.js": { "lignes": 32, "tranches": [[1, 32, "Brouillon par fil de Team dans sessionStorage : ENTWURF_PRAEFIX 'team:entwurf:', entwurfLesen, entwurfSchreiben (l.20 setItem/removeItem, écriture technique locale déjà citée dans D1) et useTeamEntwurf(fil, anfang) (fil null en Nur-Ansicht = rien gardé ; changement de fil = son brouillon). Profil mitarbeiter (et bureau via MaTeamUnterSchirm)."]] },
-  "src/modules/maTeamB1/teamIkonen.js": { "lignes": 4, "tranches": [[1, 4, "Tracés SVG partagés de l'onglet Team : P (antrag, plus, chat, stern, glocke, x, haus, archiv, neu), IKONE (bau, alle, gruppe, sakra, brett) et HAKEN (double coche). Données pures, aucune logique ni écriture."]] },
-  "src/modules/maTeamB1/teamLeser.js": { "lignes": 42, "tranches": [[1, 42, "Porte unique des lectures sous auth.uid de Team : teamLeser(nurLesen) rend fuerDich (team_fuer_dich_lesen, requête partagée fuerDichEinmal), gruppenMeine (team_gruppen_meine), alleLesen (team_alle_*), tauschLesen (team_tausch_lesen), antraege (sonstigeAntraegeRepository.uebersicht, erreur levée si lesbarAn et leseFehlerFuer(SONSTIGE_KEY)) ; en Nur-Ansicht toutes rendent null sans appel, en monde palette aucune ne part. Lectures seulement, aucune écriture."]] },
-  "src/modules/maTeamB1/teamPush.js": { "lignes": 42, "tranches": [[1, 42, "Bandeau « Benachrichtigungen aus » : zeigePushBanner (inaktiv/verweigert, jamais en Nur-Ansicht), pushFehlerText, useTeamPush : lit getPushStatus, bouton « Einschalten » → subscribeToPush (l.31, abonnement push, cité D1 maTeamB1.pushEinschalten) puis, si ok, toast et ÉCRITURE/SIGNAL l.36 pushProbeSenden → rpc push_probe_anfordern (notification de test envoyée à l'appareil) ; « Später » masque pour la session (état local). Garde nurLesen l.25 ; profil mitarbeiter. La ligne 36 n'est pas citée dans D1.json."]] },
-  "src/modules/maTeamB1/teamSchalter.js": { "lignes": 6, "tranches": [[1, 6, "TEAM_SCHALTER 'ma.team' et teamAlt() : lit localStorage pour choisir l'ancien MaChat ('alt') ou TeamMaB1. Lecture seule, try/catch, aucune écriture."]] },
-  "src/modules/maTeamB1/teamSprache.js": {"lignes": 41, "tranches": [[1, 41, "Vocal du MA dans TeamFil : teamSpracheSenden refuse en Nur-Ansicht (MA_ANSICHT_SPERRWORT) et sur fil archivé, valide le contrat (spracheFehler), puis ÉCRIT l.30 spracheRepository.ablegen (rpc ma_chat_sprache_ablegen, id gardé pour le rejeu) et l.37 konv.senden (bulle, sendeSchluessel 'sprache:<id>' idempotent), verdict sendeGelungen ; erreurs 42501/54000 traduites. Deux écritures déjà citées dans D1 ; profil mitarbeiter. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."]]},
-  "src/modules/maTeamB1/teamUnterSchirm.js": { "lignes": 24, "tranches": [[1, 24, "unterSchirmArt (gruppe/unterweisung → gruppe, sakra, brett) et unterSchirmZiel : en Nur-Ansicht le groupe est {gesperrt}, avec b2 → { unter: { art, id: gruppeId } }, sinon { ansicht }. Pur, aucune écriture."]] },
-  "src/modules/maTeamB1/teamZiel.js": {"lignes": 26, "tranches": [[1, 26, "teamAbteilungZiel : alias kraftstoff/tank/mat/material → { id, label } de CHAT_ABTEILUNGEN pour onTeam(arg) des écrans Tank/Material ; teamStartUnter : cible de départ { gruppe } (refusée en Nur-Ansicht), { brett }, { alle } → sous-écran. Pur, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."]]},
-  "src/modules/maTeamB1/teamZurueckGeste.js": { "lignes": 27, "tranches": [[1, 27, "Geste Retour Android/navigateur : zurueckGeste pousse une entrée d'historique marquée (history.pushState l.12, non persistant), ferme le sous-écran sur popstate et retire l'entrée par history.back au démontage si Team vit encore ; useTeamZurueckGeste(offen, schliessen) l'arme. Pas de garde nurLesen ici : c'est l'appelant (TeamMaB1.jsx:99, `!nurLesen`) qui l'assure."]] },
-  "src/modules/maTeamB1/useTeamFuerDich.js": { "lignes": 89, "tranches": [[1, 89, "« Für dich · Offen » : fuerDichStand (allSettled → modèle, fehler hors démo, 403 Tausch toléré sous clé), fuerDichSchreiber avec les ÉCRITURES l.31 tauschRepository.antworten (team_tausch_antworten), l.40 sonstigeAntraegeRepository.tauschKollegeAntwort (TS-1, motif obligatoire via frage pour 'nein'), l.41 anforderung.antworten avec punkte (team_anforderung_antworten, Checkliste) et l.42 anforderung.antworten {} (« Gesehen »), toutes refusées sans appel si nurLesen ou sans meId ; useTeamFuerDich lit via teamLeser et verrouille par id (laufend, ref). Toasts 'Tausch angenommen…', 'Zusage gesendet…', 'Erledigt gemeldet', 'Gesehen gemeldet'. Profil mitarbeiter. Défaut : ts1 ouvre la question du motif AVANT le verrou, un double toucher sur « Nein » ouvre deux dialogues."]] },
-  "src/modules/maTeamB1/useTeamMaChats.js": {"lignes": 99, "tranches": [[1, 99, "useTeamMaChats : agrège les lectures de la liste Team (useMaBaustellen, useSchichtUnread, useQueries chatRepository.nachrichten, useMeineAbteilungsFaeden, team-alle, team-gruppen-meine, alleProfilRepository.lesen, Sakra-Kanal, Schwarzes Brett) en chatsZeilen/chatsZahlen, seed palette en DEV. useTeamMaHeld : carte verte (laufendeSchicht, heldOhneEinsatz, chiffre de Für dich) et ÉCRITURE l.85 checkinAusfuehren « Ich bin da » (check-in, cité D1 maTeamB1.ichBinDa), garde nurLesen l.82. Profil mitarbeiter. Défaut : le verrou du check-in est l'état `busy` (pas une ref), deux touchers avant le rendu peuvent lancer deux check-ins. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici."]]},
-  "src/modules/maTeamB1/useTeamMaGesendet.js": { "lignes": 48, "tranches": [[1, 48, "« Gesendet » : sonstigeAlsGesendet (Vorschuss/Tauschanfrage de state:sonstige_antraege), teamMaGesendetLesen (sGet state:antraege + teamLeser.antraege), istEigenerAntrag (mitarbeiterId sinon nom), teamMaGesendetAusHost (antraege de l'hôte) et useTeamMaGesendet. Lectures seules, aucune écriture."]] },
-  "src/modules/maTeamB1/useTeamVollbild.js": { "lignes": 48, "tranches": [[1, 48, "Plein écran de Team MA au bureau (≥1024 px) : lit/écrit sessionStorage 'ma.team.vollbild' (l.18, technique déjà citée D1), pose l'attribut data-ma-team-voll sur <html>, sort sur Échap sauf si une feuille/dialogue (sélecteur OFFEN) est ouverte. Aucune écriture serveur."]] },
-  "src/modules/maTeamB1/wasPassiertJetzt.js": { "lignes": 39, "tranches": [[1, 39, "wasPassiertJetzt(antrag) : phrase « qui décide / la suite » d'un envoi (Abgelehnt, Genehmigt, Umgesetzt, Abgeschlossen, Wartet auf die Zusage, Rückfrage, Wird gerade geprüft, Entscheidet: …) d'après antragZiel(typ).entscheiden trié par DROLE_ORDER et schritt(status) ; aucune phrase pour krank/abwesend. Pur, aucune écriture."]] },
-  "src/modules/maTeamB2/MaTeamUnterSchirm.jsx": {"lignes": 164, "tranches": [[1, 164, "Sous-écrans Team : NichtInAnsicht ; GruppeSchirm (useMaGruppe, noms complets teamNamen.lesen, brouillon useTeamEntwurf, ÉCRITURES via hook : l.68 bestaetigen « Gelesen & verstanden », l.80 senden (id d'envoi gardé), l.93 verlassenGeste « Gruppe verlassen » après frage « Ja, verlassen ») ; SakraSchirm (useSakraKanal, ÉCRITURE l.112 alsGelesen à l'ouverture hors nurLesen, l.119 k.senden sous verrou einmalSenden ; mode bureau `buero` = drole LN-Management) ; BrettSchirm (useAnschlaege, l.142 alsGelesen « Gelesen & verstanden », l.149 lesungZuruecknehmen avec motif obligatoire « Ja, Bestätigung zurücknehmen ») ; aiguillage par défaut (groupe et Sakra fermés en Nur-Ansicht). Profils mitarbeiter (Sakra) et lnb via buero. Toutes les écritures sont citées dans D1. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici."]]},
-  "src/modules/maTeamB2/TeamBrett.jsx": { "lignes": 57, "tranches": [[1, 57, "Rendu du Schwarzes Brett MA : en-tête, cartes Aushang (titre, texte, pour qui, 'Geändert · bitte erneut lesen'), bouton a.knopf « Gelesen & verstanden » (l.38 → onBestaetigen) et « Bestätigung zurücknehmen » (l.43 → onZuruecknehmen), aucun bouton en Nur-Ansicht (NUR_LESEN_BRETT). Composant de présentation : les écritures vivent dans BrettSchirm."]] },
-  "src/modules/maTeamB2/TeamGruppe.jsx": {"lignes": 116, "tranches": [[1, 116, "Rendu du groupe MA : en-tête (photo ou icône, bouton Info), fil avec défilement au dernier message, citation (« ↩ Antworten », bande 'Antwort an', zuZitat), cartes Unterweisung avec « Gelesen & verstanden » (l.56), saisie WhatsApp (WaEmoji, Entrée/« Senden » l.82) seulement si a.schreiben, sinon 'Nur lesen · Unterweisung' / '… Gruppenverwaltung' ; feuille Info (membres, « Gruppe verlassen » l.109 aria-disabled mais toujours cliquable, refus géré par l'appelant). Présentation, écritures dans MaTeamUnterSchirm. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici."]]},
-  "src/modules/maTeamB2/TeamSakra.jsx": { "lignes": 56, "tranches": [[1, 56, "Rendu du Sakra-Kanal MA : en-tête, barre épinglée, messages (NachrichtText, bezug Baustelle), saisie form avec WaEmoji et « Senden » (onSubmit → onSenden) ou ligne 'Nur lesen · aus dieser Ansicht wird nichts gesendet' en Nur-Ansicht (NUR_LESEN_SENDEN). Présentation ; l'envoi réel est SakraSchirm (MaTeamUnterSchirm.jsx:119)."]] },
-  "src/modules/maTeamB2/__vorschau__/VBrettB.jsx": { "lignes": 8, "tranches": [[1, 8, "Harnais d'aperçu : monte TeamBrett avec maBrettAnsicht(SEED_BRETT_LISTE, leserId ma-13) et importe team-b2.css. Aucun geste branché, aucune écriture."]] },
-  "src/modules/maTeamB2/__vorschau__/VGruppeB.jsx": { "lignes": 7, "tranches": [[1, 7, "Harnais d'aperçu : MaTeamUnterSchirm art 'gruppe' id g-unt avec un serveur de banc (lesen → SEED_GRUPPE_LESEN, bestaetigen no-op). Aucune écriture réelle."]] },
-  "src/modules/maTeamB2/__vorschau__/VSakraB.jsx": { "lignes": 8, "tranches": [[1, 8, "Harnais d'aperçu : TeamSakra avec maSakraAnsicht(SEED_SAKRA_STORE, SEED_SAKRA_LESER) ; onSenden par défaut vide. Aucune écriture."]] },
-  "src/modules/maTeamB2/maBrettAnsicht.js": { "lignes": 48, "tranches": [[1, 48, "Modèle pur du Schwarzes Brett MA : tri par ts, pastille de jour, signature du lecteur (lesungen), gelesen = hatGueltigGelesen, erneut si lesungGueltig échoue, 'Für: Alle Mitarbeiter', 'gültig bis', auteur (autorAnzeige, autorFarbe), compte offen. Aucune écriture."]] },
-  "src/modules/maTeamB2/maGruppeAnsicht.js": { "lignes": 107, "tranches": [[1, 107, "Modèle pur du groupe MA : VERLASSEN_FEHLT/UNTERWEISUNG, verlassenVerfuegbar, darfSchreiben (pas en Unterweisung ET verwalter), wartetAufMich, kuerzelVon, infoMitglieder ('Du' d'abord, sans e-mail), tagPille/uhrzeit (Berlin), titelUndText, maGruppeAnsicht (messages, beitritt, schreiben, verlassen actif/inactif). Aucune écriture. Incohérence : darfSchreiben exige verwalter alors que useMaGruppe annonce l'écriture du MA dans les groupes Allgemein/Projekt et que sendenGeste ne vérifie pas verwalter."]] },
-  "src/modules/maTeamB2/maSakraAnsicht.js": { "lignes": 46, "tranches": [[1, 46, "Modèle pur du Sakra-Kanal MA sur kanalSichtFuerLeser : rolleLabel, senderFarbe, messages (mein par vonId ou par nom, première bulle d'une série, bezug Baustelle), épinglé, hinweis (Sakra sur la Baustelle) et ungelesen. Aucune écriture. · Nachgelesen 23.12 (Diff seit 3ad4ba9ac80): SAKRA_HINWEIS : le texte du canal nomme Sakras et BÜPs, et que la direction écrit aussi (P106). Texte seul, aucune écriture."]] },
-  "src/modules/maTeamB2/seedPalette.maTeamB2.js": { "lignes": 56, "tranches": [[1, 56, "Seed passif des sous-écrans B2 : réexports DEMO_* de maTabbarB2/demoDaten.js, SEED_GRUPPE_LESEN (groupe Unterweisung g-unt, forme team_gruppe_lesen), SEED_SAKRA_STORE/SEED_SAKRA_LESER (forme state:sakrakanal), SEED_BRETT_LISTE (forme useAnschlaege). Pseudonymes, aucun appel, aucune écriture."]] },
-  "src/modules/maTeamB2/sendeSperre.js": { "lignes": 8, "tranches": [[1, 8, "einmalSenden(sperre, fn) : verrou synchrone par ref, un seul envoi à la fois (canal Sakra sans clé d'idempotence), libéré en finally. Utilitaire, aucune écriture par lui-même."]] },
-  "src/modules/maTeamB2/teamB2Icons.jsx": { "lignes": 20, "tranches": [[1, 20, "Icônes SVG au trait des sous-écrans B2 (zurueck, gruppe, info, schloss, haken, karte, pin, senden, zu, brett, ort, zurueckziehen) et composant TeamB2Icon({id}). Présentation pure, aucune écriture."]] },
-  "src/modules/maTeamB2/useMaGruppe.js": {"lignes": 113, "tranches": [[1, 113, "Branchement du groupe MA : bestaetigenGeste (ÉCRITURE l.24 server.bestaetigen → team_gruppe_bestaetigen, puis relecture), verlassenGeste (l.39 server.verlassen → team_gruppe_verlassen, test de présence, 22023 traduit), sendenGeste (l.57 server.senden, avec citation team_gruppe_zitat_senden ; refus Unterweisung), ladeGruppe (team_gruppe_lesen, seed en palette), gruppeGelesen, useMaGruppe (état lié à l'id, citations server.zitate). Toutes refusées en Nur-Ansicht (NUR_LESEN_GRUND / NICHT_IN_ANSICHT) et en monde palette ; écritures citées dans D1. Profil mitarbeiter. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici."]]}
- },
- "manques": [
-  {
-   "ort": "src/modules/maTeamB1/teamPush.js:36",
-   "ecrit": "rpc:push_probe_anfordern (via pushProbeSenden, notifications/push.js:298 → notifications/repository.js:1687)",
-   "ecran": "Team MA — bandeau « Benachrichtigungen aus »",
-   "bouton": "Einschalten",
-   "profil": "mitarbeiter",
-   "droit": "src/modules/maTeamB1/teamPush.js:25 (garde locale nurLesen : pas de bandeau en Nur-Ansicht)",
-   "proposition": { "id": "maTeamB1.pushProbeSenden", "titre_de": "Testbenachrichtigung nach dem Einschalten senden", "declencheur": "geste:maTeamB1.pushEinschalten", "technique": false }
+  "lot": "mab3",
+  "fichiers": {
+    "src/modules/maTeamB1/dispoFaden.js": {
+      "lignes": 108,
+      "tranches": [
+        [
+          1,
+          108,
+          "Logique pure du fil Disposition côté MA : dispoNachricht (forme du message from:'ma', zitat optionnel), quittungFaellig/alsGelesen (quittance rm:true seulement si quittiert), THEMA_ABTEILUNG/themaAbteilung (CH-03 : lohn/kraftstoff/material/ln partent vers leur Abteilung), darfAendern/bearbeiten/loeschen (30 min, ZU_ALT). ÉCRITURES : aendernGeste l.55 setMsgs (state:msgs, modifier/supprimer son message) et dispoSenden l.72 setMsgs (state:msgs, envoi avec verrou ref `sperre`, champ vidé seulement si verdict ≠ false) ; fadenGlockenOffen/glockenLesen l.104 markGelesen des cloches mitteilung:<msgId>:ma:<maId> sous team:dispofaden_glocke_gelesen_1121 (jamais en Nur-Ansicht). Profil mitarbeiter, garde locale quittiert/nurLesen. Remarque : dispoSenden laisse remonter une exception de nachher() (pas de catch, seulement finally). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+        ]
+      ]
+    },
+    "src/modules/maTeamB1/entwurfPerson.js": {
+      "lignes": 13,
+      "tranches": [
+        [
+          1,
+          13,
+          "Définit ENTWURF_PERSON_SCHALTER (team:entwurf_je_person) et entwurfPerson(michId) : suffixe ':<michId>' de la clé de brouillon d'un fil Baustelle/privé sous la clé EIN, '' sous AUS (clé commune à l'appareil). Pur, aucune écriture ; lecture d'interrupteur via schalterAn protégée par try/catch."
+        ]
+      ]
+    },
+    "src/modules/maTeamB1/fadenFarbe.js": {
+      "lignes": 67,
+      "tranches": [
+        [
+          1,
+          67,
+          "Couleurs des fils de la liste Team MA : RAD (roue froide tirée de ABTEILUNG_IKONEN), empreinte (djb2 stable), EIGEN, fadenFarbe (r.farbe > jeton de sens alle/sakra/unterweisung/brett > roue) et fadenFarben (deuxième teinte rang+3 pour le dégradé). Pur, aucun appel, aucune écriture, aucun droit."
+        ]
+      ]
+    },
+    "src/modules/maTeamB1/fuerDichPalette.js": {
+      "lignes": 35,
+      "tranches": [
+        [
+          1,
+          35,
+          "Modèle pur de « Für dich · Offen » : antraegeAnMich (Anträge Schichttausch statut 'kollege' qui me nomment, TS-02), fuerDichOffen (fuerDichAnsicht + tauschKarten(tauschFuerDich) + ts1, compte n et ue pour la carte verte) et fuerDichPastille (chiffre lu, sinon seed, sinon Anträge ouverts, jamais 0 avant lecture). Aucune écriture."
+        ]
+      ]
+    },
+    "src/modules/maTeamB1/gesendetGruppen.js": {
+      "lignes": 50,
+      "tranches": [
+        [
+          1,
+          50,
+          "« Für dich · Gesendet » : regroupe les cartes de gesendetAnsicht par destinataire antragZiel(typ).kommtAn, avec jetons de couleur JETON/BG par Abteilung (gruppenFarbe, gruppenBg, gruppenKurz) ; sous la clé ma:zwilling_einfach_1213 ajoute la phrase wasPassiertJetzt à chaque envoi. gesendetZahl compte les entrées. Pur, aucune écriture."
+        ]
+      ]
+    },
+    "src/modules/maTeamB1/gesendetZurueckziehen.js": {
+      "lignes": 20,
+      "tranches": [
+        [
+          1,
+          20,
+          "Interrupteur team:gesendet_zurueckziehen_1121 (gesendetZurueckAn) et gesendetZurueckZeigen : la feuille Gesendet monte MaAntragZurueckziehen seulement clé allumée, hors Nur-Ansicht, pour un Antrag non tranché (abwesenheitUnentschieden). Aucune écriture ici : le retrait passe par abwesenheitTor.zurueckziehen dans le composant monté ailleurs."
+        ]
+      ]
+    },
+    "src/modules/maTeamB1/heldImmer.js": {
+      "lignes": 68,
+      "tranches": [
+        [
+          1,
+          68,
+          "Carte verte du haut de Team, pure : naechsteSchicht, heldOhneEinsatz ('Heute kein Einsatz', prochain Einsatz), heldFuss (offene Punkte / laden / Anträge warten / Keine), standardFaden (fil ouvert d'office au bureau), heldMitFuerDich (chiffre de Für dich, état unbekannt laedt/fehler), schichtZeit et laufendeSchicht (Schicht de nuit de la veille prioritaire). Aucune écriture. Incohérence : tag0 calcule minuit dans le fuseau de l'appareil alors que l'affichage force Europe/Berlin. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
+        ]
+      ]
+    },
+    "src/modules/maTeamB1/maChatGlocke.js": {
+      "lignes": 52,
+      "tranches": [
+        [
+          1,
+          52,
+          "Ancien MaChat (repli ma.team=alt) : sous team:machat_glocke_gelesen_1121, maChatGlockenLesen lit les cloches du MA (notificationsRepository.list, l.35) et ÉCRIT markGelesen (l.37, cloches mitteilung:<msgId>:ma:<maId> des messages Dispo du fil) puis invalide la requête ['notifications', notifKey] ; useMaChatGlocke déclenche cela quand le segment 'dispo' est ouvert. Garde : quittiert et jamais nurLesen ; profil mitarbeiter. Signal : solde la cloche « Neue Mitteilung »."
+        ]
+      ]
+    },
+    "src/modules/maTeamB1/nachrichtText.js": {
+      "lignes": 116,
+      "tranches": [
+        [
+          1,
+          116,
+          "Découpeur de texte « style WhatsApp » pour les messages Team MA : constantes PLI_ZEILEN/PLI_ZEICHEN, MARKEN (*gras* _kursiv_ ~durch~ `code`), linkWort ('Route öffnen' pour une carte, sinon domaine), linkZiel, normalisieren, nurText, kurzFassung (repli 'Mehr anzeigen') et teile (jetons text/umbruch/link, une marque ne traverse pas la ligne). Pur, aucun HTML injecté, aucune écriture."
+        ]
+      ]
+    },
+    "src/modules/maTeamB1/neuEmpfaenger.js": {
+      "lignes": 9,
+      "tranches": [
+        [
+          1,
+          9,
+          "Feuille « Neue Nachricht » : neuEmpfaenger répartit les lignes de chatsZeilen en sections Meine Baustellen / Disposition / Abteilungen / Gruppen, en écartant les fils archivés sauf ceux d'Abteilung. Pur, aucune écriture."
+        ]
+      ]
+    },
+    "src/modules/maTeamB1/paletteGefragt.js": {
+      "lignes": 16,
+      "tranches": [
+        [
+          1,
+          16,
+          "paletteGefragt(suche, dev) : réponse synchrone 'monde palette demandé ?' (DEV et ?dev=ma ou ?demo=ma avec welt=palette), sans import, pour éviter d'attendre paletteTeam.js à chaque lecture de chat. Toujours false en production. Aucune écriture."
+        ]
+      ]
+    },
+    "src/modules/maTeamB1/paletteLaden.js": {
+      "lignes": 22,
+      "tranches": [
+        [
+          1,
+          22,
+          "paletteLaden : import dynamique de paletteTeam.js seulement sous DEV et monde palette (sinon Promise null) ; usePaletteTeam pose le seed de team.png dans un état local (setPal) à l'arrivée du module. Aucune écriture persistante."
+        ]
+      ]
+    },
+    "src/modules/maTeamB1/paletteTeam.js": {
+      "lignes": 26,
+      "tranches": [
+        [
+          1,
+          26,
+          "Source palette gardée du magasin Team : paletteTeam (SEED_MA_TEAM_B1 si paletteAktiv), GRUPPE_ANGELEGT, UNTERWEISUNG_GRUPPE (ligne Unterweisung) et paletteGruppenMeine (ce que gruppenServer.meine rend en monde palette, darf_anlegen:false, Unterweisung masquée avant sa date). DEV seulement, aucune écriture."
+        ]
+      ]
+    },
+    "src/modules/maTeamB1/planChatZiel.js": {
+      "lignes": 11,
+      "tranches": [
+        [
+          1,
+          11,
+          "planChatZiel(week, einsatz, partner) : du Plan au fil privé dans Team, rend { direkt: { partner, schicht: { id: baustelleKonvId(tag, block), … } } } pour TeamMaB1.oeffneDirekt, ou null. Pur, aucune écriture (l'ouverture serveur se fait ailleurs via chatRepository.direktOeffnen)."
+        ]
+      ]
+    },
+    "src/modules/maTeamB1/schichtOeffnen.js": {
+      "lignes": 21,
+      "tranches": [
+        [
+          1,
+          21,
+          "schichtZumOeffnen : rend la Schicht (id = konvId, pas 'bau:<id>') et le titre du fil Baustelle à ouvrir ; bauAktiv : forme l'objet `aktiv` (art gruppe, schicht.team et teamOhneMich [{name}]) pour TeamFil/ChatFil afin d'éviter le TypeError sur teamOhneMich. Pur, aucune écriture."
+        ]
+      ]
+    },
+    "src/modules/maTeamB1/seedPalette.maTeamB1.js": {
+      "lignes": 141,
+      "tranches": [
+        [
+          1,
+          141,
+          "Seed DEV du monde palette de Team MA : SEED_MA_TEAM_B1 (baustellen, unread, alle, gruppen, abtFaeden, faeden, dispo, sakra, brett, held, zahlen, mitteilungen, antraege — pseudonymes MA-n/BS-0nn), puis fragment reihenfolge 95 : schichtChatBs014 (id du fil BS-014 KW46 via maBaustellen), UNTERWEISUNG_MA13, et la fonction par défaut team(welt) qui ÉCRIT dans welt.demoStates : l.135 magasin 'team-unterweisungen' (→ state:team-unterweisungen) et l.140 'chat:konv:<id>' (3 messages non lus), seulement si absents. DEV seulement (monde palette) ; ces deux écritures ne sont citées nulle part dans D1.json."
+        ]
+      ]
+    },
+    "src/modules/maTeamB1/tauschGesperrt.js": {
+      "lignes": 20,
+      "tranches": [
+        [
+          1,
+          20,
+          "Interrupteur team:tausch_403_text_1121 : tausch403An, TAUSCH_GESPERRT_TEXT et tauschVerweigert (rejet 42501 ou 403 de team_tausch_lesen = refus de droit, pas une panne). Pur, aucune écriture, aucun droit serveur changé."
+        ]
+      ]
+    },
+    "src/modules/maTeamB1/teamBreit.js": {
+      "lignes": 10,
+      "tranches": [
+        [
+          1,
+          10,
+          "Hook useBreit(abfrage) : un seul MediaQueryList par montage, état b mis à jour sur 'change' (borne bureau liste|volet de Team). État d'interface local, aucune écriture persistante."
+        ]
+      ]
+    },
+    "src/modules/maTeamB1/teamEntwurf.js": {
+      "lignes": 32,
+      "tranches": [
+        [
+          1,
+          32,
+          "Brouillon par fil de Team dans sessionStorage : ENTWURF_PRAEFIX 'team:entwurf:', entwurfLesen, entwurfSchreiben (l.20 setItem/removeItem, écriture technique locale déjà citée dans D1) et useTeamEntwurf(fil, anfang) (fil null en Nur-Ansicht = rien gardé ; changement de fil = son brouillon). Profil mitarbeiter (et bureau via MaTeamUnterSchirm)."
+        ]
+      ]
+    },
+    "src/modules/maTeamB1/teamIkonen.js": {
+      "lignes": 4,
+      "tranches": [
+        [
+          1,
+          4,
+          "Tracés SVG partagés de l'onglet Team : P (antrag, plus, chat, stern, glocke, x, haus, archiv, neu), IKONE (bau, alle, gruppe, sakra, brett) et HAKEN (double coche). Données pures, aucune logique ni écriture."
+        ]
+      ]
+    },
+    "src/modules/maTeamB1/teamLeser.js": {
+      "lignes": 42,
+      "tranches": [
+        [
+          1,
+          42,
+          "Porte unique des lectures sous auth.uid de Team : teamLeser(nurLesen) rend fuerDich (team_fuer_dich_lesen, requête partagée fuerDichEinmal), gruppenMeine (team_gruppen_meine), alleLesen (team_alle_*), tauschLesen (team_tausch_lesen), antraege (sonstigeAntraegeRepository.uebersicht, erreur levée si lesbarAn et leseFehlerFuer(SONSTIGE_KEY)) ; en Nur-Ansicht toutes rendent null sans appel, en monde palette aucune ne part. Lectures seulement, aucune écriture."
+        ]
+      ]
+    },
+    "src/modules/maTeamB1/teamPush.js": {
+      "lignes": 42,
+      "tranches": [
+        [
+          1,
+          42,
+          "Bandeau « Benachrichtigungen aus » : zeigePushBanner (inaktiv/verweigert, jamais en Nur-Ansicht), pushFehlerText, useTeamPush : lit getPushStatus, bouton « Einschalten » → subscribeToPush (l.31, abonnement push, cité D1 maTeamB1.pushEinschalten) puis, si ok, toast et ÉCRITURE/SIGNAL l.36 pushProbeSenden → rpc push_probe_anfordern (notification de test envoyée à l'appareil) ; « Später » masque pour la session (état local). Garde nurLesen l.25 ; profil mitarbeiter. La ligne 36 n'est pas citée dans D1.json."
+        ]
+      ]
+    },
+    "src/modules/maTeamB1/teamSchalter.js": {
+      "lignes": 6,
+      "tranches": [
+        [
+          1,
+          6,
+          "TEAM_SCHALTER 'ma.team' et teamAlt() : lit localStorage pour choisir l'ancien MaChat ('alt') ou TeamMaB1. Lecture seule, try/catch, aucune écriture."
+        ]
+      ]
+    },
+    "src/modules/maTeamB1/teamSprache.js": {
+      "lignes": 41,
+      "tranches": [
+        [
+          1,
+          41,
+          "Vocal du MA dans TeamFil : teamSpracheSenden refuse en Nur-Ansicht (MA_ANSICHT_SPERRWORT) et sur fil archivé, valide le contrat (spracheFehler), puis ÉCRIT l.30 spracheRepository.ablegen (rpc ma_chat_sprache_ablegen, id gardé pour le rejeu) et l.37 konv.senden (bulle, sendeSchluessel 'sprache:<id>' idempotent), verdict sendeGelungen ; erreurs 42501/54000 traduites. Deux écritures déjà citées dans D1 ; profil mitarbeiter. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+        ]
+      ]
+    },
+    "src/modules/maTeamB1/teamUnterSchirm.js": {
+      "lignes": 24,
+      "tranches": [
+        [
+          1,
+          24,
+          "unterSchirmArt (gruppe/unterweisung → gruppe, sakra, brett) et unterSchirmZiel : en Nur-Ansicht le groupe est {gesperrt}, avec b2 → { unter: { art, id: gruppeId } }, sinon { ansicht }. Pur, aucune écriture."
+        ]
+      ]
+    },
+    "src/modules/maTeamB1/teamZiel.js": {
+      "lignes": 26,
+      "tranches": [
+        [
+          1,
+          26,
+          "teamAbteilungZiel : alias kraftstoff/tank/mat/material → { id, label } de CHAT_ABTEILUNGEN pour onTeam(arg) des écrans Tank/Material ; teamStartUnter : cible de départ { gruppe } (refusée en Nur-Ansicht), { brett }, { alle } → sous-écran. Pur, aucune écriture. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
+        ]
+      ]
+    },
+    "src/modules/maTeamB1/teamZurueckGeste.js": {
+      "lignes": 27,
+      "tranches": [
+        [
+          1,
+          27,
+          "Geste Retour Android/navigateur : zurueckGeste pousse une entrée d'historique marquée (history.pushState l.12, non persistant), ferme le sous-écran sur popstate et retire l'entrée par history.back au démontage si Team vit encore ; useTeamZurueckGeste(offen, schliessen) l'arme. Pas de garde nurLesen ici : c'est l'appelant (TeamMaB1.jsx:99, `!nurLesen`) qui l'assure."
+        ]
+      ]
+    },
+    "src/modules/maTeamB1/useTeamFuerDich.js": {
+      "lignes": 89,
+      "tranches": [
+        [
+          1,
+          89,
+          "« Für dich · Offen » : fuerDichStand (allSettled → modèle, fehler hors démo, 403 Tausch toléré sous clé), fuerDichSchreiber avec les ÉCRITURES l.31 tauschRepository.antworten (team_tausch_antworten), l.40 sonstigeAntraegeRepository.tauschKollegeAntwort (TS-1, motif obligatoire via frage pour 'nein'), l.41 anforderung.antworten avec punkte (team_anforderung_antworten, Checkliste) et l.42 anforderung.antworten {} (« Gesehen »), toutes refusées sans appel si nurLesen ou sans meId ; useTeamFuerDich lit via teamLeser et verrouille par id (laufend, ref). Toasts 'Tausch angenommen…', 'Zusage gesendet…', 'Erledigt gemeldet', 'Gesehen gemeldet'. Profil mitarbeiter. Défaut : ts1 ouvre la question du motif AVANT le verrou, un double toucher sur « Nein » ouvre deux dialogues."
+        ]
+      ]
+    },
+    "src/modules/maTeamB1/useTeamMaChats.js": {
+      "lignes": 100,
+      "tranches": [
+        [
+          1,
+          100,
+          "useTeamMaChats : agrège les lectures de la liste Team (useMaBaustellen, useSchichtUnread, useQueries chatRepository.nachrichten, useMeineAbteilungsFaeden, team-alle, team-gruppen-meine, alleProfilRepository.lesen, Sakra-Kanal, Schwarzes Brett) en chatsZeilen/chatsZahlen, seed palette en DEV. useTeamMaHeld : carte verte (laufendeSchicht, heldOhneEinsatz, chiffre de Für dich) et ÉCRITURE l.85 checkinAusfuehren « Ich bin da » (check-in, cité D1 maTeamB1.ichBinDa), garde nurLesen l.82. Profil mitarbeiter. Défaut : le verrou du check-in est l'état `busy` (pas une ref), deux touchers avant le rendu peuvent lancer deux check-ins. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
+        ]
+      ]
+    },
+    "src/modules/maTeamB1/useTeamMaGesendet.js": {
+      "lignes": 48,
+      "tranches": [
+        [
+          1,
+          48,
+          "« Gesendet » : sonstigeAlsGesendet (Vorschuss/Tauschanfrage de state:sonstige_antraege), teamMaGesendetLesen (sGet state:antraege + teamLeser.antraege), istEigenerAntrag (mitarbeiterId sinon nom), teamMaGesendetAusHost (antraege de l'hôte) et useTeamMaGesendet. Lectures seules, aucune écriture."
+        ]
+      ]
+    },
+    "src/modules/maTeamB1/useTeamVollbild.js": {
+      "lignes": 48,
+      "tranches": [
+        [
+          1,
+          48,
+          "Plein écran de Team MA au bureau (≥1024 px) : lit/écrit sessionStorage 'ma.team.vollbild' (l.18, technique déjà citée D1), pose l'attribut data-ma-team-voll sur <html>, sort sur Échap sauf si une feuille/dialogue (sélecteur OFFEN) est ouverte. Aucune écriture serveur."
+        ]
+      ]
+    },
+    "src/modules/maTeamB1/wasPassiertJetzt.js": {
+      "lignes": 39,
+      "tranches": [
+        [
+          1,
+          39,
+          "wasPassiertJetzt(antrag) : phrase « qui décide / la suite » d'un envoi (Abgelehnt, Genehmigt, Umgesetzt, Abgeschlossen, Wartet auf die Zusage, Rückfrage, Wird gerade geprüft, Entscheidet: …) d'après antragZiel(typ).entscheiden trié par DROLE_ORDER et schritt(status) ; aucune phrase pour krank/abwesend. Pur, aucune écriture."
+        ]
+      ]
+    },
+    "src/modules/maTeamB2/MaTeamUnterSchirm.jsx": {
+      "lignes": 164,
+      "tranches": [
+        [
+          1,
+          164,
+          "Sous-écrans Team : NichtInAnsicht ; GruppeSchirm (useMaGruppe, noms complets teamNamen.lesen, brouillon useTeamEntwurf, ÉCRITURES via hook : l.68 bestaetigen « Gelesen & verstanden », l.80 senden (id d'envoi gardé), l.93 verlassenGeste « Gruppe verlassen » après frage « Ja, verlassen ») ; SakraSchirm (useSakraKanal, ÉCRITURE l.112 alsGelesen à l'ouverture hors nurLesen, l.119 k.senden sous verrou einmalSenden ; mode bureau `buero` = drole LN-Management) ; BrettSchirm (useAnschlaege, l.142 alsGelesen « Gelesen & verstanden », l.149 lesungZuruecknehmen avec motif obligatoire « Ja, Bestätigung zurücknehmen ») ; aiguillage par défaut (groupe et Sakra fermés en Nur-Ansicht). Profils mitarbeiter (Sakra) et lnb via buero. Toutes les écritures sont citées dans D1. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
+        ]
+      ]
+    },
+    "src/modules/maTeamB2/TeamBrett.jsx": {
+      "lignes": 57,
+      "tranches": [
+        [
+          1,
+          57,
+          "Rendu du Schwarzes Brett MA : en-tête, cartes Aushang (titre, texte, pour qui, 'Geändert · bitte erneut lesen'), bouton a.knopf « Gelesen & verstanden » (l.38 → onBestaetigen) et « Bestätigung zurücknehmen » (l.43 → onZuruecknehmen), aucun bouton en Nur-Ansicht (NUR_LESEN_BRETT). Composant de présentation : les écritures vivent dans BrettSchirm. · Lignes réancrées le 23.12 (diff depuis 2c78c528fce9d7066dca2a9df33b5d4d6be46844) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
+        ]
+      ]
+    },
+    "src/modules/maTeamB2/TeamGruppe.jsx": {
+      "lignes": 116,
+      "tranches": [
+        [
+          1,
+          116,
+          "Rendu du groupe MA : en-tête (photo ou icône, bouton Info), fil avec défilement au dernier message, citation (« ↩ Antworten », bande 'Antwort an', zuZitat), cartes Unterweisung avec « Gelesen & verstanden » (l.56), saisie WhatsApp (WaEmoji, Entrée/« Senden » l.82) seulement si a.schreiben, sinon 'Nur lesen · Unterweisung' / '… Gruppenverwaltung' ; feuille Info (membres, « Gruppe verlassen » l.109 aria-disabled mais toujours cliquable, refus géré par l'appelant). Présentation, écritures dans MaTeamUnterSchirm. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
+        ]
+      ]
+    },
+    "src/modules/maTeamB2/TeamSakra.jsx": {
+      "lignes": 56,
+      "tranches": [
+        [
+          1,
+          56,
+          "Rendu du Sakra-Kanal MA : en-tête, barre épinglée, messages (NachrichtText, bezug Baustelle), saisie form avec WaEmoji et « Senden » (onSubmit → onSenden) ou ligne 'Nur lesen · aus dieser Ansicht wird nichts gesendet' en Nur-Ansicht (NUR_LESEN_SENDEN). Présentation ; l'envoi réel est SakraSchirm (MaTeamUnterSchirm.jsx:119)."
+        ]
+      ]
+    },
+    "src/modules/maTeamB2/__vorschau__/VBrettB.jsx": {
+      "lignes": 8,
+      "tranches": [
+        [
+          1,
+          8,
+          "Harnais d'aperçu : monte TeamBrett avec maBrettAnsicht(SEED_BRETT_LISTE, leserId ma-13) et importe team-b2.css. Aucun geste branché, aucune écriture."
+        ]
+      ]
+    },
+    "src/modules/maTeamB2/__vorschau__/VGruppeB.jsx": {
+      "lignes": 7,
+      "tranches": [
+        [
+          1,
+          7,
+          "Harnais d'aperçu : MaTeamUnterSchirm art 'gruppe' id g-unt avec un serveur de banc (lesen → SEED_GRUPPE_LESEN, bestaetigen no-op). Aucune écriture réelle."
+        ]
+      ]
+    },
+    "src/modules/maTeamB2/__vorschau__/VSakraB.jsx": {
+      "lignes": 8,
+      "tranches": [
+        [
+          1,
+          8,
+          "Harnais d'aperçu : TeamSakra avec maSakraAnsicht(SEED_SAKRA_STORE, SEED_SAKRA_LESER) ; onSenden par défaut vide. Aucune écriture."
+        ]
+      ]
+    },
+    "src/modules/maTeamB2/maBrettAnsicht.js": {
+      "lignes": 48,
+      "tranches": [
+        [
+          1,
+          48,
+          "Modèle pur du Schwarzes Brett MA : tri par ts, pastille de jour, signature du lecteur (lesungen), gelesen = hatGueltigGelesen, erneut si lesungGueltig échoue, 'Für: Alle Mitarbeiter', 'gültig bis', auteur (autorAnzeige, autorFarbe), compte offen. Aucune écriture."
+        ]
+      ]
+    },
+    "src/modules/maTeamB2/maGruppeAnsicht.js": {
+      "lignes": 107,
+      "tranches": [
+        [
+          1,
+          107,
+          "Modèle pur du groupe MA : VERLASSEN_FEHLT/UNTERWEISUNG, verlassenVerfuegbar, darfSchreiben (pas en Unterweisung ET verwalter), wartetAufMich, kuerzelVon, infoMitglieder ('Du' d'abord, sans e-mail), tagPille/uhrzeit (Berlin), titelUndText, maGruppeAnsicht (messages, beitritt, schreiben, verlassen actif/inactif). Aucune écriture. Incohérence : darfSchreiben exige verwalter alors que useMaGruppe annonce l'écriture du MA dans les groupes Allgemein/Projekt et que sendenGeste ne vérifie pas verwalter."
+        ]
+      ]
+    },
+    "src/modules/maTeamB2/maSakraAnsicht.js": {
+      "lignes": 46,
+      "tranches": [
+        [
+          1,
+          46,
+          "Modèle pur du Sakra-Kanal MA sur kanalSichtFuerLeser : rolleLabel, senderFarbe, messages (mein par vonId ou par nom, première bulle d'une série, bezug Baustelle), épinglé, hinweis (Sakra sur la Baustelle) et ungelesen. Aucune écriture. · Nachgelesen 23.12 (Diff seit 3ad4ba9ac80): SAKRA_HINWEIS : le texte du canal nomme Sakras et BÜPs, et que la direction écrit aussi (P106). Texte seul, aucune écriture."
+        ]
+      ]
+    },
+    "src/modules/maTeamB2/seedPalette.maTeamB2.js": {
+      "lignes": 56,
+      "tranches": [
+        [
+          1,
+          56,
+          "Seed passif des sous-écrans B2 : réexports DEMO_* de maTabbarB2/demoDaten.js, SEED_GRUPPE_LESEN (groupe Unterweisung g-unt, forme team_gruppe_lesen), SEED_SAKRA_STORE/SEED_SAKRA_LESER (forme state:sakrakanal), SEED_BRETT_LISTE (forme useAnschlaege). Pseudonymes, aucun appel, aucune écriture."
+        ]
+      ]
+    },
+    "src/modules/maTeamB2/sendeSperre.js": {
+      "lignes": 8,
+      "tranches": [
+        [
+          1,
+          8,
+          "einmalSenden(sperre, fn) : verrou synchrone par ref, un seul envoi à la fois (canal Sakra sans clé d'idempotence), libéré en finally. Utilitaire, aucune écriture par lui-même."
+        ]
+      ]
+    },
+    "src/modules/maTeamB2/teamB2Icons.jsx": {
+      "lignes": 20,
+      "tranches": [
+        [
+          1,
+          20,
+          "Icônes SVG au trait des sous-écrans B2 (zurueck, gruppe, info, schloss, haken, karte, pin, senden, zu, brett, ort, zurueckziehen) et composant TeamB2Icon({id}). Présentation pure, aucune écriture."
+        ]
+      ]
+    },
+    "src/modules/maTeamB2/useMaGruppe.js": {
+      "lignes": 113,
+      "tranches": [
+        [
+          1,
+          113,
+          "Branchement du groupe MA : bestaetigenGeste (ÉCRITURE l.24 server.bestaetigen → team_gruppe_bestaetigen, puis relecture), verlassenGeste (l.39 server.verlassen → team_gruppe_verlassen, test de présence, 22023 traduit), sendenGeste (l.57 server.senden, avec citation team_gruppe_zitat_senden ; refus Unterweisung), ladeGruppe (team_gruppe_lesen, seed en palette), gruppeGelesen, useMaGruppe (état lié à l'id, citations server.zitate). Toutes refusées en Nur-Ansicht (NUR_LESEN_GRUND / NICHT_IN_ANSICHT) et en monde palette ; écritures citées dans D1. Profil mitarbeiter. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
+        ]
+      ]
+    }
   },
-  {
-   "ort": "src/modules/maTeamB1/seedPalette.maTeamB1.js:135",
-   "ecrit": "kv:state:team-unterweisungen (welt.demoStates, monde palette DEV) ; idem l.140 kv:chat:konv:<id BS-014 KW46>",
-   "ecran": "monde palette DEV (?dev=ma&welt=palette) — Team / Heute",
-   "bouton": null,
-   "profil": "mitarbeiter",
-   "droit": "src/modules/maTeamB1/paletteTeam.js:10 (paletteAktiv, DEV seulement ; aucun droit serveur)",
-   "proposition": { "id": "maTeamB1.seedPalette", "titre_de": "Beispielwelt Team: Unterweisung und Schicht-Chat vorbelegen", "declencheur": "chargement", "technique": true }
-  }
- ],
- "bugs": [
-  "src/modules/maTeamB1/useTeamMaChats.js:85 — le verrou de « Ich bin da » est l'état React `busy` (pas une ref) : deux touchers avant le rendu suivant passent tous deux la garde et lancent deux checkinAusfuehren (les autres envois du module utilisent des refs : sendeSperre.js, useTeamFuerDich laufend).",
-  "src/modules/maTeamB2/maGruppeAnsicht.js:17 — darfSchreiben exige g.verwalter : un MA simple membre d'un groupe Allgemein/Projekt ne voit jamais la saisie, alors que useMaGruppe.js:46-48 annonce le rétablissement de l'écriture du MA dans ces groupes et que sendenGeste (useMaGruppe.js:53) ne vérifie que l'Unterweisung — UI et geste incohérents.",
-  "src/modules/maTeamB1/useTeamFuerDich.js:77 — ts1 appelle w.ts1Grund (dialogue frage du motif) AVANT le verrou `sperre`/laufend : un double toucher sur « Nein » ouvre deux dialogues et peut envoyer deux réponses TS-1 successives.",
-  "src/modules/maTeamB1/heldImmer.js:7 — tag0 met minuit dans le fuseau de l'appareil, alors que les dates affichées forcent Europe/Berlin : hors fuseau Berlin, « prochain Einsatz » / « Heute kein Einsatz » peuvent viser le mauvais jour.",
-  "src/modules/maTeamB1/dispoFaden.js:75 — dispoSenden n'attrape pas une exception de nachher() (try/finally seul) : l'appelant reçoit un rejet alors que le message est déjà accepté par setMsgs."
- ]
+  "manques": [
+    {
+      "ort": "src/modules/maTeamB1/teamPush.js:36",
+      "ecrit": "rpc:push_probe_anfordern (via pushProbeSenden, notifications/push.js:298 → notifications/repository.js:1687)",
+      "ecran": "Team MA — bandeau « Benachrichtigungen aus »",
+      "bouton": "Einschalten",
+      "profil": "mitarbeiter",
+      "droit": "src/modules/maTeamB1/teamPush.js:25 (garde locale nurLesen : pas de bandeau en Nur-Ansicht)",
+      "proposition": {
+        "id": "maTeamB1.pushProbeSenden",
+        "titre_de": "Testbenachrichtigung nach dem Einschalten senden",
+        "declencheur": "geste:maTeamB1.pushEinschalten",
+        "technique": false
+      }
+    },
+    {
+      "ort": "src/modules/maTeamB1/seedPalette.maTeamB1.js:135",
+      "ecrit": "kv:state:team-unterweisungen (welt.demoStates, monde palette DEV) ; idem l.140 kv:chat:konv:<id BS-014 KW46>",
+      "ecran": "monde palette DEV (?dev=ma&welt=palette) — Team / Heute",
+      "bouton": null,
+      "profil": "mitarbeiter",
+      "droit": "src/modules/maTeamB1/paletteTeam.js:10 (paletteAktiv, DEV seulement ; aucun droit serveur)",
+      "proposition": {
+        "id": "maTeamB1.seedPalette",
+        "titre_de": "Beispielwelt Team: Unterweisung und Schicht-Chat vorbelegen",
+        "declencheur": "chargement",
+        "technique": true
+      }
+    }
+  ],
+  "bugs": [
+    "src/modules/maTeamB1/useTeamMaChats.js:88 — le verrou de « Ich bin da » est l'état React `busy` (pas une ref) : deux touchers avant le rendu suivant passent tous deux la garde et lancent deux checkinAusfuehren (les autres envois du module utilisent des refs : sendeSperre.js, useTeamFuerDich laufend).",
+    "src/modules/maTeamB2/maGruppeAnsicht.js:17 — darfSchreiben exige g.verwalter : un MA simple membre d'un groupe Allgemein/Projekt ne voit jamais la saisie, alors que useMaGruppe.js:46-48 annonce le rétablissement de l'écriture du MA dans ces groupes et que sendenGeste (useMaGruppe.js:53) ne vérifie que l'Unterweisung — UI et geste incohérents.",
+    "src/modules/maTeamB1/useTeamFuerDich.js:77 — ts1 appelle w.ts1Grund (dialogue frage du motif) AVANT le verrou `sperre`/laufend : un double toucher sur « Nein » ouvre deux dialogues et peut envoyer deux réponses TS-1 successives.",
+    "src/modules/maTeamB1/heldImmer.js:7 — tag0 met minuit dans le fuseau de l'appareil, alors que les dates affichées forcent Europe/Berlin : hors fuseau Berlin, « prochain Einsatz » / « Heute kein Einsatz » peuvent viser le mauvais jour.",
+    "src/modules/maTeamB1/dispoFaden.js:75 — dispoSenden n'attrape pas une exception de nachher() (try/finally seul) : l'appelant reçoit un rejet alors que le message est déjà accepté par setMsgs."
+  ]
 }

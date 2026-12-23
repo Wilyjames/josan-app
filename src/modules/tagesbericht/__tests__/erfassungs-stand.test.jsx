@@ -622,5 +622,5 @@ describe("⑤ le complément du câblage (A12-APP-PATCH.md) se pose sur l'après
       expect(em.signale).toEqual([]); expect(em.herkunft).toEqual([]); expect(em.hintorange).toEqual([]); expect(em.b6bis).toEqual([]); expect(em.l1plan).toEqual([]); expect(em.audita1).toEqual([]); expect(em.krankoffen).toEqual([]); expect(em.g2msgs || []).toEqual([]); expect(em.gespraech2 || []).toEqual([]); expect(em.mobilb || []).toEqual([]);   // L1 (30.11) : L1PLAN, App.jsx seul   // M9 C24-2 (30.11) : + GESPRAECH2 (GESPRAECH2-APP-PATCH.md, l.403 et l.13540) (hier : jusqu'à G2MSGS)
       expect(hin(hin(em.basisZeilen, em.a10), em.a12).join("\n") === em.live, "enteteModell.js = base + A10 + A12").toBe(true);
     }
-  });
+  }, 120000);   // 23.12 : 12 à 17 s mesurées seul, plus de 20 s à côté d'une autre série ; le délai, pas la mesure
 });

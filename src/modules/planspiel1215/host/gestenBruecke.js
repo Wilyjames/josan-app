@@ -4,6 +4,7 @@
 //  Seuls Geschäftsführung et Administrator règlent, ET seulement avec le droit lu chez le serveur (gesten/rechte.js).
 //  Une clé sans geste : la ville ne propose que l'essai (rien n'est enregistré). Lohn, Machbarkeit, Lexoffice : gris.
 // ============================================================
+import { planspielRechteAn } from "../../../lib/planspielRecht1223.js";
 import { geste as gesteVon, zuordnen } from "../gesten/index.js";
 import { lesungAus, zeileVon } from "../gesten/autonomie.js";
 import { STUFEN } from "../../zwillingRegler/etape7/stand.js";
@@ -277,7 +278,7 @@ export function autopilotZusatz(element, { stufen = null, an = false } = {}) {
     key: `autopilot.stufe.${d}`, name: `Autopilot · ${AUTOPILOT_NAME[d]} · Stufe`, art: "wahl", einheit: null, start: 2,
     optionen: SELBST_STUFEN.map((s) => ({ w: s.n, n: `Stufe ${s.n} · ${s.satz}`, zu: s.n === 5 })),
     regeln: ["Bis Stufe 2 schlägt der Autopilot nur vor; Stufe 3 bereitet vor und wartet auf „Ja“; ab Stufe 4 handelt er allein, mit Einspruchsfrist.",
-      `Gestellt wird die Selbstständigkeit des Bereichs „${SELBST_BEREICHE[AUTOPILOT_BEREICH[d]]}“: nur die Geschäftsführung.`,
+      `Gestellt wird die Selbstständigkeit des Bereichs „${SELBST_BEREICHE[AUTOPILOT_BEREICH[d]]}“: ${planspielRechteAn() ? "nur der Administrator" : "nur die Geschäftsführung"}.`,
       stufen && typeof stufen === "object" && !stufen.fehler && !Object.keys(stufen).length ? "Der Autopilot ist gerade aus: die Stufe gilt, sobald er an ist." : "Lohn hat keinen Autopiloten."],
     fenster: "",
   }));

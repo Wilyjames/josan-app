@@ -37,6 +37,11 @@ describe("S1-FRAGEN · Planung", () => {
     expect(frag("Welche Posten sind in KW 52 offen?").antwort.kopf).toContain("Alle geplanten Posten sind besetzt");
     expect(frag("Welche Posten sind in KW 40 offen?").antwort.kopf).toContain("noch keinen Wochenplan");
   });
+  it("plan-f11: « wie viele Stunden haben wir » : die geplanten ; verloren und gearbeitet sind andere Fragen", () => {
+    expect(frag("Wie viele Stunden haben wir diese Woche?").antwort.kopf).toMatch(/^KW 51 .*Std\. sind geplant/);
+    for (const t of ["Wie viele Stunden haben wir diese Woche verloren?", "Wie viele Stunden haben wir diese Woche gearbeitet?", "Wie viele Überstunden haben wir diese Woche?", "Wie viele Stunden hat Max Muster diese Woche?"]) { const e = frag(t); expect([t, !!e && e.antwort && /sind geplant/.test(e.antwort.kopf)]).toEqual([t, false]); }
+    expect(frag("Wie viele Stunden haben wir diese Woche verloren?").antwort).toMatchObject({ gemessen: false });
+  });
   it("plan-f7: unvollständige Schichten, mit dem, was fehlt", () => {
     expect(text(frag("Welche Schichten sind am Donnerstag auf Bahnhof Muster unvollständig?"))).toContain("SIPO · Name fehlt");
   });
@@ -64,7 +69,7 @@ describe("S1-FRAGEN · Planung", () => {
     expect(schirm).toHaveLength(2); expect(e.antwort.kopf).toBe("Mittwoch, 16.12.2026: 2 Personen sind im ganzen Betrieb abwesend."); expect(JSON.stringify(e.antwort.zeilen)).toContain("Max Muster: 16.12.2026, steht noch im Wochenplan"); expect(e.antwort.grenze).toContain("1 davon steht an dem Tag noch im Wochenplan.");
     expect(frag("Wer ist heute abwesend?", welt({ tot: ["maVerfuegbar"] })).antwort.grenze).toContain("Selbst gemeldete freie Tage: nicht gelesen.");
   });
-  it("plan-f11: Stunden in Gefahr, nicht lesbar: warum, und wer sie sehen kann", () => { const e = frag("Wie viele Stunden sind diese Woche in Gefahr?"); expect(e.antwort.gemessen).toBe(false); expect(e.antwort.grenze).toMatch(/nur das (?:Planspiel|Leitwerk)\. (Sehen kann es|Sehen können es|Frag die Geschäftsführung)/); });
+  it("plan-f11: Stunden in Gefahr, nicht lesbar: warum, und wer sie sehen kann", () => { const e = frag("Wie viele Stunden sind diese Woche in Gefahr?"); expect(e.antwort.gemessen).toBe(false); expect(e.antwort.grenze).toMatch(/nur das Leitwerk\. (Sehen kann es|Sehen können es|Frag die Geschäftsführung)/); });
   it("plan-f9: Nächte einer Person im Monat", () => {
     expect(frag("Wie viele Nächte hat Beispiel Ben in diesem Monat?").antwort.kopf).toBe("Beispiel Ben hat im Zeitraum Dezember 2026 5 Nächte im Plan.");
     expect(frag("Wie viele Nächte hat Beispiel Ben im November?").antwort.kopf).toContain("keine Nacht");

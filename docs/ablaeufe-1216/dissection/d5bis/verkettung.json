@@ -284,7 +284,7 @@
       "von": "D5.ln.lnMailVersand",
       "nach": "D5.ln.ruecklaufSignal",
       "art": "code",
-      "schreibt": "supabase/functions/ln-mail/index.ts:447",
+      "schreibt": "supabase/functions/ln-mail/index.ts:357",
       "liest": "supabase/migrations/20261208003400_ln_offenbach_signal.sql:150",
       "signal": "RPC ln_mail_eingang_ablegen → INSERT ln_mail_eingang → Trigger trg_ln_mail_eingang_signal_ins"
     },
@@ -333,14 +333,14 @@
       "nach": "D5.leitstand.wocheSichernUndLernen",
       "art": "code",
       "schreibt": "supabase/migrations/20261213650300_zwilling_kette_woche_mahnen.sql:54",
-      "liest": "src/modules/zwillingRegler/leitstand/laden.js:318",
+      "liest": "src/modules/zwillingRegler/leitstand/laden.js:362",
       "signal": "Glocke zwilling_kette_woche_fehlt mit ziel view lage → Öffnen des Leitstands durch chefin/master → vorwocheSichern; dessen zwilling_kette_woche_schreiben (laden.js:50) zieht die Mahnung zurück (20261213650300_zwilling_kette_woche_mahnen.sql:46)"
     },
     {
       "von": "D5.band.bandHandeln",
       "nach": "D5.ln.lnAnfordern",
       "art": "code",
-      "schreibt": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:48",
+      "schreibt": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:47",
       "liest": "src/modules/zwillingRegler/verhalten/bandHandlungLn.js:94",
       "signal": "bandHandelnAusfuehren für Fakt regel ln_fehlt → Handlung lnAnfordern"
     },
@@ -348,7 +348,7 @@
       "von": "D5.band.bandHandeln",
       "nach": "D5.ln.unterschriftAnfordern",
       "art": "code",
-      "schreibt": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:48",
+      "schreibt": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:47",
       "liest": "src/modules/zwillingRegler/verhalten/bandHandlungLn.js:23",
       "signal": "bandHandelnAusfuehren für Fakt regel ln_unterschrift_fehlt → Handlung unterschriftAnfordern"
     },

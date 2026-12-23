@@ -3,30 +3,18 @@
 // la garde vérifie que MaHeute.jsx est intact ; l'état FINAL d'App.jsx, lui, est prouvé à l'octet contre la production h90 et h88 par les listes fermées
 // (titel-normal-ma-1222, reiter-ohne-emoji-1222, komplemente-1222). Un commit absent d'ici reste rouge.
 export const COMMITS_APP_1223 = Object.freeze([
-  "d750272663e95a538ad19c50db409d8ad4d9b793",   // Papier: Plan als PDF nennt auf jeder Seite die Baustelle und zerschneidet keinen Tag; eine Tabelle sagt auf de
-  "79637f60b28294749cb62bbfa21ff6f6d10c3b92",   // fix(deux postes): la relecture après un refus est entière, la porte connaissait déjà la dernière version
-  "fb5c3124a89980a0e4d177b58413200bc1893ac7",   // feat(deux postes): déjà changé par quelqu'un d'autre, l'écran se relit seul (clé fix:ueberholt_neu_lesen_1223,
-  "23e630b22f5a9d239aab4b3f86d3422473d791d3",   // fix(hors ligne): « Keine Verbindung zum Server » part au retour du réseau, avec les semaines relues
-  "2b3475f661e215d58f94b3ba64d4dff18c89b411",   // Monat, Eingegangen, Kosten-Zuordnung : chaque nombre avec son total, ce qui manque avec sa liste (clé controll
-  "1dda2986cdddeb1219464471412e736a91644c3c",   // MA-3 : qui décide, depuis quand le Beleg manque, pourquoi pas de montant, quoi faire sur une liste vide
-  "99ecc0dce496c4b122bb401ba0b747d0aca443ae",   // A2 Lot 20: Leistungsnachweise, die Baustelle steht unter den Augen; eine Datei, die nicht aufgeht, gilt nicht 
-  "bab2773641396cf9375b588771a64135d01bdd3c",   // Lohn-Grundlage : l'écran dit avant l'export qui n'est pas freigegeben, la CSV le porte
-  "437c82053b049a76851235b6bf11ace089950a6e",   // Lohnabrechnung bleibt Buchstabe für Buchstabe wie gestern: Druckfarbe nur im Einsatzplan
-  "ae4fe4fc16572131b47c25b471632331b36bae0d",   // A5 lot 13 : une cloche dit la Schicht, la suite et le geste ; le plus pressé d'abord (INFO-STANDARD, clé glock
-  "6f2d6daaf438bff61ffa5487850b4fcee2d5ab00",   // MA-3 · Après « Erneut laden », le plan s'ouvre sur la semaine du jour ; gardes de source respectées
-  "01c36446730e7a7b1eda44bd6b3be4d91b9c0a91",   // A5 lot 12 : une cloche se ferme quand son affaire est réglée, chez tout le monde (sept sortes, clé glocke:erle
-  "2a6e49d6d59367a469b42940a9f8ea6b1e3a9563",   // Papier: Einsatzplan und Lohnabrechnung behalten ihr dunkles Kopfband, das Fahrzeugprotokoll seine Namen und la
-  "711de9ae90ab41d8486a4957b3aa0172c69f5841",   // MA-3 · Bureau : un plan non chargé n'est plus « Noch keine Woche angelegt »
-  "7da4dc0f4c409cbd1b0893e5486579249a2cd21a",   // Finanzen: die CSV Kosten/Erlöse schreibt deutsche Zahlen
-  "26edf5c1cdec538a9c1e6e6d5c56fa98a67416f6",   // A2-TERRAIN lot 12 : un onglet du LN-Management s'ouvre sans Leistungsnachweis précis, depuis l'app et depuis l
-  "654f9addb7daf040da7eadfcb5e739ff0789ce52",   // C4-ABNAHME-3 : la photo hebdomadaire du bilan attend elle aussi les réglages
-  "3d8cdf8866024fe09e89d820da9556e97bf8c17b",   // Porte des automates : la garde vient après celles d'hier ; bancs voisins complétés, aucun affaibli
-  "83d8378b48477606a1167bb2bca975e4b12e49b7",   // app_config pas lue : aucun automate n'écrit, et il repart seul dès que la carte arrive (C4-ABNAHME-3)
-  // C2-ROUGES-SUITE, réunion h97b + h98 (23.12. au soir)
+  "0088a27aaafbd26d71124a43422986cae9ec566b",   // A4 : Material, les positions en fiches (ressourcen:platz_1223, AUS)
+  "f70e26ae636a3bd65f23316cbdf8cbc680bcfe78",   // A4 : Material, les Baustellen de la semaine en lignes (ressourcen:platz_1223, AUS), permis par COORD4
+  "305a18bc77a4e0945c2baa2e325104108949d6d9",   // Lage : la situation en une phrase (S5) ; dans App.jsx, un seul mot de plus : `plan` donné à la Lage si le profil a le Wochenplan
+  "f73658eae6d5d0eb6a3054156b02918d41eff5e3",   // S5 : Absage, « Fehlend », jamais « nichts » sans avoir lu (clé josan:zwilling_eins_1223)
   "bd817ae85e23369d8a1934401224ddde411be273",   // Un Mitarbeiter qui part : la liste de ses Schichten, « Ersatz suchen » pour chacune (suite de fd09ca11cf9)
   "050db3546bf226409cd39ff188da4df3d6460bb1",   // h97b + h98 : rouges corrigés (bancs réunis, message en clair, taille de police, style de page)
+  "95821f623feade7595f788a6b0fea860bfc8b5b5",   // Material : « Senden » sans texte le dit au lieu de rester muet
+  "983aae57d0ff333ebc55688058a2a670307c4693",   // Un Mitarbeiter qui part : la liste de ses Schichten, « Ersatz suchen » pour chacune (suite de fd09ca11cf9)
   "104a1a61fa3d816fa7d9c52877d80f501e337301",   // Zwei Aufrufe stehen in App.jsx auf eigenen Zeilen : die Zusammenführung läuft ohne Konflikt
+  "c018a0539c37e7ccaa63cdab462d3d8a7080b70a",   // Wochenplan : la semaine choisie arrive par une ligne que les gardes savent lire
   "eb1ef0a47ab7e8ce8f38f7238f37d5ba3e29bdca",   // h97b : rouges de la réunion corrigés (listes nommées, tailles de police, marques du Planspiel, Vertretung relu
+  "dce6c708e22012a9ff56a0196f4add230fa3daa6",   // Un Mitarbeiter qui part : la liste de ses Schichten, « Ersatz suchen » pour chacune
   "6094a1fd8ad6e3e79d4319236b8472e101fa5bea",   // Wochenplan und Bestätigungen : jedes Zeichen nennt seinen Grund, eine Abwesenheit ist eine Zeile
   "e2c49345f21ec4b314a38b113efaea95dda12187",   // Retour du réseau : les semaines du plan se relisent par vagues, pas une par une (clé perf:wochen_nachlesen_122
   "22b513686c193ac7bcb25a9ce414510f45521e02",   // MA-3 : au bureau, une lecture tombée ne montre plus 0 ni « keine »
@@ -83,28 +71,50 @@ export const COMMITS_APP_1223 = Object.freeze([
   "440648f453c995d3c7dc1f2ceef52312b83bf3e5",   // Lage neuve sur la liste commune, bande et bouton J au même chiffre (clé josan:zwilling_eins_1223, éteinte)
   "5471929df07358f6fa468646edec07a87e4db3ff",   // Zwilling-Steuerung refaite : ce qu'il a le droit de faire seul, l'effet sur la semaine avant d'enregistrer, l'
   "0cc52854c69407f4f1baa5bbf5487af3a6487366",   // feat(v2): vier Wege verlängert (Konzept 4.2), concept:v2_parcours_1222 AUS (volle Garden laufen noch)
+  "d750272663e95a538ad19c50db409d8ad4d9b793",   // Papier: Plan als PDF nennt auf jeder Seite die Baustelle und zerschneidet keinen Tag; eine Tabelle sagt auf de
+  "79637f60b28294749cb62bbfa21ff6f6d10c3b92",   // fix(deux postes): la relecture après un refus est entière, la porte connaissait déjà la dernière version
+  "fb5c3124a89980a0e4d177b58413200bc1893ac7",   // feat(deux postes): déjà changé par quelqu'un d'autre, l'écran se relit seul (clé fix:ueberholt_neu_lesen_1223,
+  "23e630b22f5a9d239aab4b3f86d3422473d791d3",   // fix(hors ligne): « Keine Verbindung zum Server » part au retour du réseau, avec les semaines relues
+  "2b3475f661e215d58f94b3ba64d4dff18c89b411",   // Monat, Eingegangen, Kosten-Zuordnung : chaque nombre avec son total, ce qui manque avec sa liste (clé controll
+  "1dda2986cdddeb1219464471412e736a91644c3c",   // MA-3 : qui décide, depuis quand le Beleg manque, pourquoi pas de montant, quoi faire sur une liste vide
+  "99ecc0dce496c4b122bb401ba0b747d0aca443ae",   // A2 Lot 20: Leistungsnachweise, die Baustelle steht unter den Augen; eine Datei, die nicht aufgeht, gilt nicht 
+  "bab2773641396cf9375b588771a64135d01bdd3c",   // Lohn-Grundlage : l'écran dit avant l'export qui n'est pas freigegeben, la CSV le porte
+  "437c82053b049a76851235b6bf11ace089950a6e",   // Lohnabrechnung bleibt Buchstabe für Buchstabe wie gestern: Druckfarbe nur im Einsatzplan
+  "ae4fe4fc16572131b47c25b471632331b36bae0d",   // A5 lot 13 : une cloche dit la Schicht, la suite et le geste ; le plus pressé d'abord (INFO-STANDARD, clé glock
+  "6f2d6daaf438bff61ffa5487850b4fcee2d5ab00",   // MA-3 · Après « Erneut laden », le plan s'ouvre sur la semaine du jour ; gardes de source respectées
+  "01c36446730e7a7b1eda44bd6b3be4d91b9c0a91",   // A5 lot 12 : une cloche se ferme quand son affaire est réglée, chez tout le monde (sept sortes, clé glocke:erle
+  "2a6e49d6d59367a469b42940a9f8ea6b1e3a9563",   // Papier: Einsatzplan und Lohnabrechnung behalten ihr dunkles Kopfband, das Fahrzeugprotokoll seine Namen und la
+  "711de9ae90ab41d8486a4957b3aa0172c69f5841",   // MA-3 · Bureau : un plan non chargé n'est plus « Noch keine Woche angelegt »
+  "7da4dc0f4c409cbd1b0893e5486579249a2cd21a",   // Finanzen: die CSV Kosten/Erlöse schreibt deutsche Zahlen
+  "26edf5c1cdec538a9c1e6e6d5c56fa98a67416f6",   // A2-TERRAIN lot 12 : un onglet du LN-Management s'ouvre sans Leistungsnachweis précis, depuis l'app et depuis l
+  "654f9addb7daf040da7eadfcb5e739ff0789ce52",   // C4-ABNAHME-3 : la photo hebdomadaire du bilan attend elle aussi les réglages
+  "3d8cdf8866024fe09e89d820da9556e97bf8c17b",   // Porte des automates : la garde vient après celles d'hier ; bancs voisins complétés, aucun affaibli
+  "83d8378b48477606a1167bb2bca975e4b12e49b7",   // app_config pas lue : aucun automate n'écrit, et il repart seul dès que la carte arrive (C4-ABNAHME-3)
   // COORD2, réunion h98c (23.12. au soir)
   "80909030e0e1a04f28aaf6fef54e11a7aca047a7",   // Lage : l'ordre du Chef (19:40), la Lage connue en haut, « Bei dir » en une ligne
   "127e0e8d7196328c91378a72383e6f450e3c0d12",   // Ersatzkette : le remplaçant reçoit son plan, puis il peut confirmer
   "834737721563579851ad9c17c41fe7160ed052e1",   // Wochenplan : une saisie faite pendant une panne du serveur (5xx) reste gardée, se dit et repart
+  "6ec12354964050819c1b39e4286e245dbf2f6610",   // Z5 : Anträge : was heute und morgen Ersatz braucht, steht oben und öffnet die Ersatzkette
+  "e9c12c3fde2800b2b29f50cdc8f0fe9293df0ca7",   // Z5 : Krank gemeldet : « Heute » le dit et ne demande plus rien pour la Schicht
+  "ad223be0fac552d635f9e509dcbdf8bac27076f3",   // Z5 : Gardes : les ajouts d'App.jsx retirés en premier, la lecture de la case nommée
+  "2fdf0e11afc1835078fe6666cff97962e29ad29f",   // Z5 : Ersatzkette : le remplaçant reçoit son plan, puis il peut confirmer
+  "a99802c6f462f9623780405583a9c4c674b4bcb3",   // Z5 : « Neue Fahrt » du bureau (reprise de aa73685ded6) réunie avec la branche ; les passagers d'une Fahrt saisie à la main apprennent aussi
+  "f69f1683e7c04a097957cd9aa3973748edfbafbe",   // Z5 : Wochenplan : la case lit « Kann nicht », la question « Bestätigte Schicht ändern? » aussi
+  "ce928b453d589d339c71d1686eccf3b4804b915a",   // Z5 : Wochenplan : la carte de la semaine dit aussi « kann nicht »
+  // Wochenplan : une saisie refusée revient à la valeur enregistrée, le choix entre deux saisies reste ouvert (réunis dans c4/h98-konto-1223)
+  "652b7bbffea3fbbfcd01198f03c0639a042b2521",   // Wochenplan : une saisie refusée (droit, mois clos, Plansperre) revient à la valeur enregistrée et ne repart pl
+  "3359b8861fd13a90b8d8fd99f57cd9f236e39a24",   // Wochenplan : la case remise à l'enregistré est nommée dans un message à part, après la raison
+  "b4cd6bd9b987758756439ecbdf7020bd6588edbd",   // Wochenplan : « Meine behalten / Die andere behalten » reste ouvert jusqu'à la réponse ; page rechargée, le ban
+  "17f82082d70eec92ad5a557636cbfac6f162b48a",   // Wochenplan : mêmes corrections, les lignes d'App.jsx que d'autres bancs citent restent mot pour mot
+  "2cccd3ca6e74a7e3615d1e1a7ce9d3b2fb35d200",   // Wochenplan : l'écriture d'une autre semaine ne ferme pas non plus la question « Meine behalten »
+  "9ef50f12b7a04765a0287ccb90d7f451aee73e95",   // Wochenplan : les imports du lot sur une ligne que d'autres bancs ne citent pas
+  // Part 2 des rouges, tête h98 425c6f4b61d (23.12. la nuit)
+  // Part 2 des rouges, tête h98 425c6f4b61d (23.12. la nuit)
 ]);
 /** Les fusions où App.jsx était en conflit, résolues à la main. */
 export const FUSIONEN_APP_1223 = Object.freeze([
-  "b1f31215172e2493703bf2484c53573028781d4c",   // Réunion : app-ma @ 84a467b1b72 (MA-TELEFON lot 4)
-  "5a307a898c13de469f5b1e2598ed6958de76373c",   // Réunion : a1-wochenplan @ fd2d9af97e0 (lot 5)
-  "6e865f8669b0f7bca5d144658232d3669f2e20fd",   // Réunion : a6-lot-7 @ 6f08ced6477
-  "785ddde9f1cfbc07a8406e0088c22f3e197409b9",   // Réunion : l'app entière (4032b698559) et la tête Zwilling, Smart et Josan (6c4556c28b4, gardes 5 et sperre-wor
-  "3def845e4f27a12d8486852fc9727e96de077f49",   // h97a : réunie avec c4/ma-tete-1223b @ 128bb9fb1a7 (app du Mitarbeiter, BON de MA-RECETTE)
-  "cf1f05fe74f36840852a80ce8c24d996926d1e30",   // Réunion : a5-mitteilungen @ 9ec620a1ce5
-  "a649d35658a51f88ce680bf7f3c42a4055803017",   // Réunion : ma-tete-1223b @ 128bb9fb1a7 (Mitarbeiter)
-  "b41e29191f72cd4a516dd3c9277b312d0f4ba04c",   // Réunion : app-a1-wochenplan @ 3c14b340e21
-  "0889cb951f4030b9c2ac8ce8849c2155006d90cd",   // Réunion : a5-mitteilungen @ 01c36446730
-  // C2-ROUGES-SUITE, réunion h97b + h98 (23.12. au soir)
   "a2e2b35bbcbb92401090ab6ba9b1efb40e319843",   // h98 réuni dans h97b, tête dd54a2380d2
-  "0f92953fd457ba605c2cb39dbbd99005393f4b57",   // Réunion : A1 lot 5 (c4/app-a1-union-1223) dans la grande version
-  "f0edea4983475c2570ac452ec415da6cbc145cc2",   // Réunion : c4/app-gesamt-1223 @ c638ec8f1d7 (grande version du compte 4) dans h98 ; 14 conflits, les deux côtés
   "3c290560f22cd1fef2a9060da543c8ed29a617d4",   // h98 réuni dans h97b (c22b3c0af98)
-  "19f6ddeb0af0579272a4d406fa66627c8514666d",   // Réunion : h98 @ c22b3c0af98 (h97d, vitesse de Z4) dans la grande version
   "7b5379294bc9a7020cac2b5135d43c4b21dd893b",   // Réunion avec h97c (3fa9753750d) et le lot du bandeau
   "b9badfa873a81b45943909a88c604b98ca90d036",   // Réunion : neuer-ma @ 0d54ec56111 (Z5)
   "e4916bebb11281b6e0f4720456ca96b7008a7f07",   // h97b : congés avant le 01.01. (14b91a55001)
@@ -118,4 +128,43 @@ export const FUSIONEN_APP_1223 = Object.freeze([
   "7848fa796e7cc6026fc88864c35af397350f0c1f",   // Réunion Z2 : tête commune, Zwilling-Steuerung lot 3 ; ses trois ajouts dans App.jsx nommés mot pour mot (zwill
   "86660b5a6fbc96bc490dc6861bbfa639a8bb8381",   // Réunion : smart-josan-lage @ b4229ef3425, lignes d'import unies avec la Steuerung
   "4baeb4c39395e510f38bc08f3487e1d172f079c7",   // Fusion de h94 dans C2-LUECKEN-A P2 (concept:v2_parcours_1222) : listes fermées des deux lots composées
+  "0f92953fd457ba605c2cb39dbbd99005393f4b57",   // Réunion : A1 lot 5 (c4/app-a1-union-1223) dans la grande version
+  "f0edea4983475c2570ac452ec415da6cbc145cc2",   // Réunion : c4/app-gesamt-1223 @ c638ec8f1d7 (grande version du compte 4) dans h98 ; 14 conflits, les deux côtés
+  "19f6ddeb0af0579272a4d406fa66627c8514666d",   // Réunion : h98 @ c22b3c0af98 (h97d, vitesse de Z4) dans la grande version
+  "3697a800bd048efb27094d410b9ca7f5a725674e",   // Réunion : Z3 lots 24 et 25 ; sans conflit, une déclaration double (SZ) retirée à la main
+  "b1f31215172e2493703bf2484c53573028781d4c",   // Réunion : app-ma @ 84a467b1b72 (MA-TELEFON lot 4)
+  "5a307a898c13de469f5b1e2598ed6958de76373c",   // Réunion : a1-wochenplan @ fd2d9af97e0 (lot 5)
+  "6e865f8669b0f7bca5d144658232d3669f2e20fd",   // Réunion : a6-lot-7 @ 6f08ced6477
+  "785ddde9f1cfbc07a8406e0088c22f3e197409b9",   // Réunion : l'app entière (4032b698559) et la tête Zwilling, Smart et Josan (6c4556c28b4, gardes 5 et sperre-wor
+  "3def845e4f27a12d8486852fc9727e96de077f49",   // h97a : réunie avec c4/ma-tete-1223b @ 128bb9fb1a7 (app du Mitarbeiter, BON de MA-RECETTE)
+  "cf1f05fe74f36840852a80ce8c24d996926d1e30",   // Réunion : a5-mitteilungen @ 9ec620a1ce5
+  "a649d35658a51f88ce680bf7f3c42a4055803017",   // Réunion : ma-tete-1223b @ 128bb9fb1a7 (Mitarbeiter)
+  "b41e29191f72cd4a516dd3c9277b312d0f4ba04c",   // Réunion : app-a1-wochenplan @ 3c14b340e21
+  "0889cb951f4030b9c2ac8ce8849c2155006d90cd",   // Réunion : a5-mitteilungen @ 01c36446730
+  "8f82d759e4cb34d7904a237a6220f65824fee10c",   // Z5 : c4/app-gesamt-1223 @ f5824bffbae dans krank-morgen (« Dein Stand » : l'absence confirmée et la Krankmeldung en attente)
+  "5a3621e192b420b169c0018f6ab970312099744a",   // LOTS-RESTES : Carte de la Baustelle : clé lue par sa propre porte, carte des lecteurs à jour
+  "b6d531eedb3653b2a0034d8ad37233112645a2fd",   // LOTS-RESTES : Carte de la Baustelle : une facture du Rechnungsausgang pas encore posée ici se dit ; lecteur d
+  "5a9e0df4d6de387e6be563e8a02886bfd30aa987",   // LOTS-RESTES : Carte de la Baustelle : sous l'en-tête du Kasten, le nom et la fermeture restent en haut
+  "2325d6d21fd3dd3645721deb42ac3f8d7e96d09f",   // LOTS-RESTES : Baustelle : une carte en tête du Kasten, où elle en est, ce qui manque et qui le fait (baustell
+  "7a74104f33d993fe487ff1bed9b1376e91d878bb",   // LOTS-RESTES : Réunion : c4/next-tout-1223, base réparée et ordre du Chef de 23:05
+  "db1dcd4e9b66bff15e89b13992bab02116f26b7c",   // LOTS-RESTES : Réunion : « Kann nicht » dans le Wochenplan, le Fahrer absent, les Fahrten saisies à la main (Z
+  "6690c0f5be756e76f419a0b939532eb69f7f34fd",   // LOTS-RESTES : Réunion : la carte de la Baustelle (A1, baustelle:karte_1223, éteinte)
+  "492d3c4ee39e2f875a549a79ba676aa8e7529c7c",   // LOTS-RESTES : Réunion : une panne ouverte redevient un cas (MA-TELEFON)
+  "d0121adca68c35622c0eee3a1576c66952392561",   // LOTS-RESTES : Réunion avec c4/app-gesamt-1223 (h98) : paires gardées des deux côtés, registres refaits
+  "897fc1d5585955f6cbb7b23d0dcd710c75f3662b",   // LOTS-RESTES : « nicht gelesen » (A3)
+  "5fc134cab03bc3699f185e70efc82059b66ad24a",   // LOTS-RESTES : « nicht gelesen » (A3)
+  "59bcc8b81506bf02f50be8f92ef6181048c8fca3",   // LOTS-RESTES : « nicht gelesen » (A3)
+  "bc6e82bf3f25f00e5c34bd37dfb21be4de52b6e5",   // Réunion h99-konto : une seule ligne en conflit (Lage), les deux côtés gardés : vorausblick (h98f) et teil (l'ordre du Chef, 19:40)
+  "fe480e37d7faae0cccaf431ebcd2122fa0b35e1b",   // LOTS-RESTES : réunion avec la tête fraîche de Z2
+  "13e30c011b2a3cafd445a59d33512bea4a29e9f9",   // Z2 : Réunion : LOTS-RESTES, suite (7bcbd484071)
+  "16094196769f63f75cd0d9b886f116628b30c9aa",   // Z2 : Réunion : tête fraîche de c4/h98-konto-1223 (bf239b6ab6f)
+  "c2c860cfee6e1b4f39c8939a7a903968b5a35b1b",   // Z2 : Réunion : A5, bancs rouges (3ab48fe6bd9)
+  "c0b9ca8b8e32cfd93ae7f07c6316145c9119250b",   // Z2 : Réunion : c4/h98-konto-1223, la version de production, nos gestes par-dessus
+  "8777f4795b357bfa53e68debb0f37f61565e0b3e",   // Z2 : Réunion : c4/h99-konto-1223 de Z1 (Konto, Lage de 19:40), nos gestes par-dessus
+  "aeb4a1b0d44ac1c44482c111eced61d2b1ea4710",   // Z2 : Réunion : A6 lot 15 (Material, Unterkunft, QM au téléphone)
+  "e9b3c3e391903d633bbe8955c740be662e6c7b85",   // Z2 : Réunion : A4 lots 14 et 15
+  "0a8da6df0183064b1738127b9d9bf52acd7cf471",   // Z2 : Réunion : A4, Fuhrpark, Material et Kraftstoff (8ba9fd00e91, ressourcen:platz_1223)
+  "4bcf4f4c8538ac2baf084eb2a76a74d701ae9f93",   // Z2 : Réunion : c4/app-gesamt-1223 @ 493e00334e5 (h99) dans la version d'après
+  "047f983f331e37eea8a739adcb364da74fb00741",   // Z2 : Réunion : c4/app-gesamt-next-1223 @ c19350329b8 (la porte Ersatz garde sa cible, les cartes sans code gardent les points 6 et 8)
+  "3bbd118fa74284126dfeb97cbb7882e960e7a7c6",   // Z2 : Réunion : a1-lot6 @ 808fe6fa995
 ]);

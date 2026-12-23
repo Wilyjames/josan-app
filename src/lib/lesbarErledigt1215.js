@@ -6,7 +6,7 @@
 //  Écrans : Lage (bureau : « Jetzt erledigen », phrase d'en-tête ; MA : « Noch offen ») et les autres écrans de la fiche.
 //  Le Leitstand et la Kette sont à HF-TEXTE (même clé, autres fichiers). AUS : rien de ce fichier ne change l'écran.
 // ============================================================
-import { schalterAn } from "../data/backendFlag.js";
+import { schalterAn } from "../data/backendFlag.js"; import { oderLuecke } from "./planUngelesen.js";
 
 export const LESBAR_SCHALTER = "hotfix:lesbar_1215";
 export const lesbarAn = () => { try { return schalterAn(LESBAR_SCHALTER) === true; } catch { return false; } };
@@ -60,7 +60,7 @@ export const mzRuheTitel = (titel, gemeinsam) => (mzEigen(gemeinsam) ? MZ_EIGEN_
 /** La phrase sous ce titre. AUS, sans liste commune, ou liste vide : `satz` tel quel. */
 export function mzRuheSatz(satz, gemeinsam) {
   if (!mzEigen(gemeinsam)) return satz;
-  if (typeof gemeinsam === "number" && gemeinsam > 0) return `Für deine Funktionen ist heute nichts offen. In der gemeinsamen Liste ${gemeinsam === 1 ? "steht noch 1\u00a0Punkt" : `stehen noch ${gemeinsam.toLocaleString("de-DE")}\u00a0Punkte`}.`;
+  if (typeof gemeinsam === "number" && gemeinsam > 0) return `${oderLuecke("Für deine Funktionen ist heute nichts offen.")} In der gemeinsamen Liste ${gemeinsam === 1 ? "steht noch 1\u00a0Punkt" : `stehen noch ${gemeinsam.toLocaleString("de-DE")}\u00a0Punkte`}.`;
   return "Für deine Funktionen ist heute nichts offen. Die gemeinsame Liste ist noch nicht gelesen.";
 }
 

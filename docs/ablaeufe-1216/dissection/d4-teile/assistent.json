@@ -17,7 +17,7 @@
     [
      1,
      124,
-     "Sous la clé josan:antwort_breit_1213 (schalterAn l.24-26), réordonne la carte de réponse en tête + deux colonnes (breitOrdnen l.93) et injecte deux feuilles <style> dans document.head (l.53-61, l.75-87) ; écriture DOM d'affichage seulement, aucune donnée métier. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Sous la clé josan:antwort_breit_1213 (schalterAn l.24-26), réordonne la carte de réponse en tête + deux colonnes (breitOrdnen l.93) et injecte deux feuilles <style> dans document.head (l.53-61, l.75-87) ; écriture DOM d'affichage seulement, aucune donnée métier. · Lignes réancrées le 23.12 (diff depuis 367ea6fcb8e) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -87,22 +87,22 @@
     [
      1,
      199,
-     "Imports de tout le pipeline Josan (faktenraum, auftragLauf, handeln, lernenRepository, dauerauftraege, auftraege, rueckmeldung, gedaechtnis, stimme) ; textes de la voix (l.78-98), Block de faits (l.118) et début de VerstandenLeiste (l.177) : correction d'un morceau compris qui relance la question (l.183-191). Aucune écriture dans cette tranche. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Imports de tout le pipeline Josan (faktenraum, auftragLauf, handeln, lernenRepository, dauerauftraege, auftraege, rueckmeldung, gedaechtnis, stimme) ; textes de la voix (l.78-98), Block de faits (l.118) et début de VerstandenLeiste (l.177) : correction d'un morceau compris qui relance la question (l.183-191). Aucune écriture dans cette tranche. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
     ],
     [
      200,
-     455,
-     "Fin de VerstandenLeiste, MaVers, carte Antwort (l.239) avec boutons Vorschlag, Relais « Ja, fragen » (l.323, onRelais), gestes (l.335, onGeste). Composant principal (l.349) : stockage geraeteSpeicher (l.374), briefing d'ouverture par frageStellen avec le même droit FRAGEN[id].darf (l.391-400), lecture paresseuse verlauf/auftraege/rueckmeldungen/dauer sur l'appareil (l.411-429), lernenLesen RPC sous josan.lernen (l.422-427). · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     448,
+     "Fin de VerstandenLeiste, MaVers, carte Antwort (l.239) avec boutons Vorschlag, Relais « Ja, fragen » (l.323, onRelais), gestes (l.335, onGeste). Composant principal (l.349) : stockage geraeteSpeicher (l.374), briefing d'ouverture par frageStellen avec le même droit FRAGEN[id].darf (l.391-400), lecture paresseuse verlauf/auftraege/rueckmeldungen/dauer sur l'appareil (l.411-429), lernenLesen RPC sous josan.lernen (l.422-427). · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     456,
-     734,
-     "stellen() l.446 : branche MA (l.452), « Was kommt » (l.460), ordre reconnu → befehl posé dans le fil avec handelnBefehl/entwurfMerken (brouillon « wartet auf Ja », l.487-494), sinon réponse + verlaufMerken (l.509). ÉCRITURES : befehlJa → auftragAusfuehren l.528 + entwurfNachLauf l.530 ; befehlNein → entwurfSchliessen l.535 ; befehlZurueck → rueckgaengigAusfuehren l.540 ; dauerNeu → dauerauftragMerken l.547 ; dauerStand l.555 ; relaisSenden → auftragAusfuehren l.634 + relaisStellen l.638 ; ausfuehren → gesteAusfuehren l.647 ; auftragAnnehmen l.662/667, auftragVerwerfen l.676 ; beurteilen → rueckmeldungMerken l.681 + lernenMerken l.690 ; lernenZuruecksetzen l.693 ; favoritUmschalten l.696 ; dikatErlauben l.607. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     449,
+     697,
+     "stellen() l.446 : branche MA (l.452), « Was kommt » (l.460), ordre reconnu → befehl posé dans le fil avec handelnBefehl/entwurfMerken (brouillon « wartet auf Ja », l.487-494), sinon réponse + verlaufMerken (l.509). ÉCRITURES : befehlJa → auftragAusfuehren l.528 + entwurfNachLauf l.530 ; befehlNein → entwurfSchliessen l.535 ; befehlZurueck → rueckgaengigAusfuehren l.540 ; dauerNeu → dauerauftragMerken l.547 ; dauerStand l.555 ; relaisSenden → auftragAusfuehren l.634 + relaisStellen l.638 ; ausfuehren → gesteAusfuehren l.647 ; auftragAnnehmen l.662/667, auftragVerwerfen l.676 ; beurteilen → rueckmeldungMerken l.681 + lernenMerken l.690 ; lernenZuruecksetzen l.693 ; favoritUmschalten l.696 ; dikatErlauben l.607. · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 540d02060d3) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     735,
+     698,
      988,
-     "Rendu : onglets Heute/Unterhaltung/Aufträge/Favoriten/Verlauf (l.724), AuftraegeListe (l.734), HeuteReiter (l.739), Verlauf löschen verlaufLeeren l.775, fil avec AuftragKarte Ja/Nein/Zurück (l.822), AntwortPremium (l.828), plan-satz : satzAblegen (sessionStorage) puis gehZu plan (l.842), RueckmeldungLeiste (l.852), ligne ergebnis (l.862), consentement micro (l.879-886), champ et bouton « Fragen » (l.933). Aucun droit vérifié ici : l'écran est au socle STATS_BASE (roles.js:197), chaque porte juge. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Rendu : onglets Heute/Unterhaltung/Aufträge/Favoriten/Verlauf (l.724), AuftraegeListe (l.734), HeuteReiter (l.739), Verlauf löschen verlaufLeeren l.775, fil avec AuftragKarte Ja/Nein/Zurück (l.822), AntwortPremium (l.828), plan-satz : satzAblegen (sessionStorage) puis gehZu plan (l.842), RueckmeldungLeiste (l.852), ligne ergebnis (l.862), consentement micro (l.879-886), champ et bouton « Fragen » (l.933). Aucun droit vérifié ici : l'écran est au socle STATS_BASE (roles.js:197), chaque porte juge."
     ]
    ]
   },
@@ -122,7 +122,7 @@
     [
      1,
      114,
-     "Panneau « Aufträge » : liste les ordres de l'appareil avec niveau (STUFE_WORT l.28) et état, relance « wartet seit gestern » (l.63), boutons « Ja, ausführen » / « Verwerfen » seulement si brauchtJa && OFFEN (l.77, l.96-103) ; n'écrit rien, rend onAnnehmen/onVerwerfen à l'hôte. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Panneau « Aufträge » : liste les ordres de l'appareil avec niveau (STUFE_WORT l.28) et état, relance « wartet seit gestern » (l.63), boutons « Ja, ausführen » / « Verwerfen » seulement si brauchtJa && OFFEN (l.77, l.96-103) ; n'écrit rien, rend onAnnehmen/onVerwerfen à l'hôte."
     ]
    ]
   },
@@ -132,7 +132,7 @@
     [
      1,
      147,
-     "Carte d'un ordre dans le fil : aperçu (vorschau l.88), brouillon et contrôles (l.76-85), boutons « Ja, ausführen » (masqué si blockiert l.93), « Nein » (l.97), compte rendu par étape (Bericht l.22), aperçu du retour rueckgaengigPlan et « Ja, rückgängig machen » (l.111-117) ; aucune porte ouverte ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Carte d'un ordre dans le fil : aperçu (vorschau l.88), brouillon et contrôles (l.76-85), boutons « Ja, ausführen » (masqué si blockiert l.93), « Nein » (l.97), compte rendu par étape (Bericht l.22), aperçu du retour rueckgaengigPlan et « Ja, rückgängig machen » (l.111-117) ; aucune porte ouverte ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -142,7 +142,7 @@
     [
      1,
      145,
-     "Onglet Heute : matin (morgen.lesungen l.65), soir (abend l.77), Daueraufträge dus « Jetzt vorbereiten » (l.101), pause/fin (l.117-121), formulaire d'un ordre neuf (anlegen l.53, bouton « Anlegen » l.137) ; VorbereitungenServer monté sous smart.dauerauftrag_server (l.141). N'écrit rien : rend onVorbereiten/onNeu/onStand à l'hôte. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Onglet Heute : matin (morgen.lesungen l.65), soir (abend l.77), Daueraufträge dus « Jetzt vorbereiten » (l.101), pause/fin (l.117-121), formulaire d'un ordre neuf (anlegen l.53, bouton « Anlegen » l.137) ; VorbereitungenServer monté sous smart.dauerauftrag_server (l.141). N'écrit rien : rend onVorbereiten/onNeu/onStand à l'hôte."
     ]
    ]
   },
@@ -237,7 +237,7 @@
     [
      1,
      213,
-     "Portes de l'hôte, aucune écriture : arbzgVorschauTuer l.65 (même juge arbzgZelle, recht forcé à false l.80), zwillingVorschauTuer l.103 (ersatzSimulieren, sous josan.handeln + smart.zwilling_woche), mitArbzgTor l.141 ajoute ces portes à une copie de tueren ; antragTuer l.157 ouvre le formulaire Urlaub/Krank/Sonstige (refus nurLesen l.161) ; planVorabTuer l.200 sous josan:plan_vorab_1121. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Portes de l'hôte, aucune écriture : arbzgVorschauTuer l.65 (même juge arbzgZelle, recht forcé à false l.80), zwillingVorschauTuer l.103 (ersatzSimulieren, sous josan.handeln + smart.zwilling_woche), mitArbzgTor l.141 ajoute ces portes à une copie de tueren ; antragTuer l.157 ouvre le formulaire Urlaub/Krank/Sonstige (refus nurLesen l.161) ; planVorabTuer l.200 sous josan:plan_vorab_1121."
     ]
    ]
   },
@@ -292,17 +292,17 @@
     [
      1,
      94,
-     "Sous josan.lernen (l.22) : RPC supabase (echtesRpc l.28) josan_rueckmeldung_lesen (l.40, loquet 10 min sur 42501 l.54-56), josan_rueckmeldung_setzen (l.66 — ÉCRITURE de l'avis sur le compte), josan_rueckmeldung_zuruecksetzen (l.75 — ÉCRITURE « Rückgängig ») ; beispieleOrdnen (l.87) descend les familles refusées ≥ 3 fois. Garde serveur josan_lernen_garde : profil = celui du compte (migration 20261112420500 l.81-98). · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Sous josan.lernen (l.22) : RPC supabase (echtesRpc l.28) josan_rueckmeldung_lesen (l.40, loquet 10 min sur 42501 l.54-56), josan_rueckmeldung_setzen (l.66 — ÉCRITURE de l'avis sur le compte), josan_rueckmeldung_zuruecksetzen (l.75 — ÉCRITURE « Rückgängig ») ; beispieleOrdnen (l.87) descend les familles refusées ≥ 3 fois. Garde serveur josan_lernen_garde : profil = celui du compte (migration 20261112420500 l.81-98). · Lignes réancrées le 23.12 (diff depuis 2c78c528fce9d7066dca2a9df33b5d4d6be46844) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
   "src/modules/assistent/maHeute.js": {
-   "lignes": 131,
+   "lignes": 130,
    "tranches": [
     [
      1,
-     131,
-     "Pur, sous josan.ma_heute (l.37) : mode MA du petit champ (istMaHeute l.44, drole nul), 4 exemples (l.48), lecture des Schichten de CETTE personne dans le plan tenu par l'hôte (meineSchichten l.76, weekEinsaetze), réponses « nächste Schicht » / « was kommt » (maAntwort l.101), vers du jour (l.126). Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     130,
+     "Pur, sous josan.ma_heute (l.37) : mode MA du petit champ (istMaHeute l.44, drole nul), 4 exemples (l.48), lecture des Schichten de CETTE personne dans le plan tenu par l'hôte (meineSchichten l.76, weekEinsaetze), réponses « nächste Schicht » / « was kommt » (maAntwort l.101), vers du jour (l.126). Aucune écriture."
     ]
    ]
   },
@@ -352,7 +352,7 @@
     [
      1,
      154,
-     "Chaîne CSS de la part B (fil, réponse, AuftragKarte, Aufträge, préparations serveur, Favoriten, téléphone) préfixée body[data-ap=1213] (P l.10) ; constante pure, aucune logique ni écriture. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Chaîne CSS de la part B (fil, réponse, AuftragKarte, Aufträge, préparations serveur, Favoriten, téléphone) préfixée body[data-ap=1213] (P l.10) ; constante pure, aucune logique ni écriture. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -492,22 +492,22 @@
    ]
   },
   "src/modules/assistent/woher.js": {
-   "lignes": 123,
+   "lignes": 132,
    "tranches": [
     [
      1,
-     123,
-     "Sous josan.woher (mitWoher l.119) : construit la provenance « Woher? » d'une réponse chiffrée (hatZahl l.41) à partir des quelle des phrases, des paramètres compris et du profil (filterVon l.57), date du monde (l.69), stand gemessen/teilweise (l.96-98) ; pur, aucune écriture."
+     132,
+     "Sous josan.woher (mitWoher l.119) : construit la provenance « Woher? » d'une réponse chiffrée (hatZahl l.41) à partir des quelle des phrases, des paramètres compris et du profil (filterVon l.57), date du monde (l.69), stand gemessen/teilweise (l.96-98) ; pur, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
   "src/modules/assistent/zustaendig.js": {
-   "lignes": 101,
+   "lignes": 99,
    "tranches": [
     [
      1,
-     101,
-     "Sous josan.zustaendig (l.79) : rattache la vue demandée à un processus QM (ANSICHT_PROZESS l.30, dont lohn → abrechnung), lit la matrice zustaendigkeitLesen (l.65), nomme « führt aus » puis « entscheidet » (l.67-73) ou « niemand zuständig » ; enrichit le relais et sa meldung (l.84-88). Pur, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     99,
+     "Sous josan.zustaendig (l.79) : rattache la vue demandée à un processus QM (ANSICHT_PROZESS l.30, dont lohn → abrechnung), lit la matrice zustaendigkeitLesen (l.65), nomme « führt aus » puis « entscheidet » (l.67-73) ou « niemand zuständig » ; enrichit le relais et sa meldung (l.84-88). Pur, aucune écriture."
     ]
    ]
   },
@@ -647,17 +647,17 @@
    ]
   },
   "src/modules/rechte/RechteMatrix.jsx": {
-   "lignes": 165,
+   "lignes": 167,
    "tranches": [
     [
      1,
      134,
-     "« Alle Rechte » par rôle : catalogue serveur rechte_katalog (l.41), portes C15 scharf (l.49), filtres et recherche (l.58-61) ; Haken umschalten (l.69) ÉCRIT rechteSetzen [{drole, recht, an}] (l.73) ; gesperrt : rechte.write, master, unentziehbar, vues fixes (l.82-83) ; avertissement « Ohne Serverprüfung » (l.122). · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "« Alle Rechte » par rôle : catalogue serveur rechte_katalog (l.41), portes C15 scharf (l.49), filtres et recherche (l.58-61) ; Haken umschalten (l.69) ÉCRIT rechteSetzen [{drole, recht, an}] (l.73) ; gesperrt : rechte.write, master, unentziehbar, vues fixes (l.82-83) ; avertissement « Ohne Serverprüfung » (l.122). · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
     ],
     [
      135,
-     165,
-     "Enveloppe RechteMatrix (l.142) : sous rechte.je_konto (jeKontoAn l.146) deux onglets Rollen / Einzelne Personen (l.148-157) ; imports en bas (l.160-162). Aucune écriture propre."
+     167,
+     "Enveloppe RechteMatrix (l.142) : sous rechte.je_konto (jeKontoAn l.146) deux onglets Rollen / Einzelne Personen (l.148-157) ; imports en bas (l.160-162). Aucune écriture propre. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -736,9 +736,9 @@
    "id": "assistent.entwurfVorbereiten",
    "titre_de": "Auftrag als Entwurf vorbereiten (wartet auf Ja)",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:478",
-    "src/modules/assistent/components/AssistentFrage.jsx:503",
-    "src/modules/assistent/components/AssistentFrage.jsx:503",
+    "src/modules/assistent/components/AssistentFrage.jsx:471",
+    "src/modules/assistent/components/AssistentFrage.jsx:488",
+    "src/modules/assistent/components/AssistentFrage.jsx:490",
     "src/modules/assistent/handeln.js:95",
     "src/modules/assistent/handeln.js:197"
    ],
@@ -777,7 +777,7 @@
    "id": "assistent.befehlAblehnen",
    "titre_de": "Auftrag ablehnen (Nein)",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:545",
+    "src/modules/assistent/components/AssistentFrage.jsx:535",
     "src/modules/assistent/handeln.js:203"
    ],
    "ecrit": [
@@ -786,7 +786,7 @@
      "cible": "livre des ordres : ligne Entwurf → VERWORFEN « Nein gesagt. »"
     }
    ],
-   "ecran": "AuftragKarte dans le fil (src/modules/assistent/components/AuftragKarte.jsx:104)",
+   "ecran": "AuftragKarte dans le fil (src/modules/assistent/components/AuftragKarte.jsx:97)",
    "declencheur": "clic",
    "profil": "einsatzleiter",
    "droit": "src/lib/roles.js:197 (« assistent » au socle STATS_BASE : écran Josan ouvert à tout profil de bureau, aucune garde à l'écran AssistentFrage.jsx:349) ; chaque porte juge : planSchreiben → DISPO_PLAN_SCHREIBT src/lib/roles.js:922, sende → torWache(meldungen) (src/lib/assistent/geste.js:9)",
@@ -812,7 +812,7 @@
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/lib/assistent/auftragLauf.js:256",
+     "ou": "src/lib/assistent/auftragLauf.js:255",
      "quoi": "assistent_anfrage_gesendet",
      "devrait": false
     }
@@ -825,10 +825,10 @@
    "id": "assistent.auftragAusfuehren",
    "titre_de": "Auftrag nach Ja ausführen",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:538",
-    "src/modules/assistent/components/AssistentFrage.jsx:540",
+    "src/modules/assistent/components/AssistentFrage.jsx:528",
+    "src/modules/assistent/components/AssistentFrage.jsx:530",
     "src/modules/assistent/handeln.js:281",
-    "src/lib/assistent/auftragLauf.js:213"
+    "src/lib/assistent/auftragLauf.js:212"
    ],
    "ecrit": [
     {
@@ -840,7 +840,7 @@
      "cible": "logEreignis → Verlauf assistent_anfrage_gesendet (auftragLauf.js:255)"
     }
    ],
-   "ecran": "AuftragKarte dans le fil (src/modules/assistent/components/AuftragKarte.jsx:101)",
+   "ecran": "AuftragKarte dans le fil (src/modules/assistent/components/AuftragKarte.jsx:94)",
    "declencheur": "clic",
    "profil": "einsatzleiter",
    "droit": "src/lib/roles.js:197 (« assistent » au socle STATS_BASE : écran Josan ouvert à tout profil de bureau, aucune garde à l'écran AssistentFrage.jsx:349) ; chaque porte juge : planSchreiben → DISPO_PLAN_SCHREIBT src/lib/roles.js:922, sende → torWache(meldungen) (src/lib/assistent/geste.js:9)",
@@ -871,7 +871,7 @@
     "src/modules/assistent/vollHandelnTueren.js:40",
     "src/modules/assistent/vollHandelnTueren.js:62",
     "src/modules/assistent/vollHandelnTueren.js:86",
-    "src/lib/assistent/auftragLauf.js:267"
+    "src/lib/assistent/auftragLauf.js:266"
    ],
    "ecrit": [
     {
@@ -905,7 +905,7 @@
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/lib/assistent/auftragLauf.js:353",
+     "ou": "src/lib/assistent/auftragLauf.js:343",
      "quoi": "jaMessen « korrigiert » (Messung, keine Verlaufsspur)",
      "devrait": false
     }
@@ -915,9 +915,9 @@
    "id": "assistent.auftragZuruecknehmen",
    "titre_de": "Ausgeführten Auftrag rückgängig machen",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:550",
+    "src/modules/assistent/components/AssistentFrage.jsx:540",
     "src/modules/assistent/vollHandelnTueren.js:82",
-    "src/lib/assistent/auftragLauf.js:316"
+    "src/lib/assistent/auftragLauf.js:315"
    ],
    "ecrit": [
     {
@@ -925,7 +925,7 @@
      "cible": "rueckgaengigAusfuehren : portes de retour (planZuruecknehmen, veilleZuruecknehmen, ketteAbbrechen, szenarioVerwerfen)"
     }
    ],
-   "ecran": "AuftragKarte (src/modules/assistent/components/AuftragKarte.jsx:123)",
+   "ecran": "AuftragKarte (src/modules/assistent/components/AuftragKarte.jsx:116)",
    "declencheur": "clic",
    "profil": "einsatzleiter",
    "droit": "src/lib/roles.js:197 (« assistent » au socle STATS_BASE : écran Josan ouvert à tout profil de bureau, aucune garde à l'écran AssistentFrage.jsx:349) ; chaque porte juge : planSchreiben → DISPO_PLAN_SCHREIBT src/lib/roles.js:922, sende → torWache(meldungen) (src/lib/assistent/geste.js:9)",
@@ -943,7 +943,7 @@
    "appels": [
     "src/modules/assistent/vollHandelnTueren.js:74",
     "src/modules/assistent/vollHandelnTueren.js:91",
-    "src/modules/assistent/components/AssistentFrage.jsx:680"
+    "src/modules/assistent/components/AssistentFrage.jsx:643"
    ],
    "ecrit": [
     {
@@ -977,13 +977,13 @@
    "signaux": [
     {
      "type": "glocke",
-     "ou": "src/modules/assistent/components/AssistentFrage.jsx:671",
+     "ou": "src/modules/assistent/components/AssistentFrage.jsx:634",
      "quoi": "meldung du relais (porte sende)",
      "devrait": false
     },
     {
      "type": "verlauf",
-     "ou": "src/lib/assistent/auftragLauf.js:256",
+     "ou": "src/lib/assistent/auftragLauf.js:255",
      "quoi": "assistent_anfrage_gesendet",
      "devrait": false
     }
@@ -993,8 +993,8 @@
    "id": "assistent.relaisSenden",
    "titre_de": "Frage an den zuständigen Profil weitergeben (Relais)",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:671",
-    "src/modules/assistent/components/AssistentFrage.jsx:675",
+    "src/modules/assistent/components/AssistentFrage.jsx:634",
+    "src/modules/assistent/components/AssistentFrage.jsx:638",
     "src/modules/smart/relaisRepository.js:42"
    ],
    "ecrit": [
@@ -1049,7 +1049,7 @@
    "id": "assistent.gesteAusfuehren",
    "titre_de": "Vorgeschlagene Geste ausführen",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:684",
+    "src/modules/assistent/components/AssistentFrage.jsx:647",
     "src/lib/assistent/geste.js:74",
     "src/lib/assistent/geste.js:84"
    ],
@@ -1087,8 +1087,8 @@
    "id": "assistent.auftragAnnehmen",
    "titre_de": "Auftrag aus der Liste annehmen",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:699",
-    "src/modules/assistent/components/AssistentFrage.jsx:704"
+    "src/modules/assistent/components/AssistentFrage.jsx:662",
+    "src/modules/assistent/components/AssistentFrage.jsx:667"
    ],
    "ecrit": [
     {
@@ -1128,7 +1128,7 @@
    "id": "assistent.auftragVerwerfen",
    "titre_de": "Auftrag aus der Liste verwerfen",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:713"
+    "src/modules/assistent/components/AssistentFrage.jsx:676"
    ],
    "ecrit": [
     {
@@ -1166,8 +1166,8 @@
    "id": "assistent.dauerauftragAnlegen",
    "titre_de": "Dauerauftrag anlegen",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:582",
-    "src/modules/assistent/components/AssistentFrage.jsx:584"
+    "src/modules/assistent/components/AssistentFrage.jsx:545",
+    "src/modules/assistent/components/AssistentFrage.jsx:547"
    ],
    "ecrit": [
     {
@@ -1202,7 +1202,7 @@
    "id": "assistent.dauerauftragStand",
    "titre_de": "Dauerauftrag pausieren, fortsetzen oder beenden",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:592"
+    "src/modules/assistent/components/AssistentFrage.jsx:555"
    ],
    "ecrit": [
     {
@@ -1237,9 +1237,9 @@
    "id": "assistent.dauerauftragGetan",
    "titre_de": "Dauerauftrag-Termin als erledigt buchen",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:532",
-    "src/modules/assistent/components/AssistentFrage.jsx:507",
-    "src/modules/assistent/components/AssistentFrage.jsx:542"
+    "src/modules/assistent/components/AssistentFrage.jsx:522",
+    "src/modules/assistent/components/AssistentFrage.jsx:497",
+    "src/modules/assistent/components/AssistentFrage.jsx:532"
    ],
    "ecrit": [
     {
@@ -1361,8 +1361,8 @@
    "id": "assistent.rueckmeldungGeben",
    "titre_de": "Antwort als hilfreich / nicht hilfreich bewerten",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:718",
-    "src/modules/assistent/components/AssistentFrage.jsx:727",
+    "src/modules/assistent/components/AssistentFrage.jsx:681",
+    "src/modules/assistent/components/AssistentFrage.jsx:690",
     "src/modules/assistent/lernenRepository.js:29",
     "src/modules/assistent/lernenRepository.js:68"
    ],
@@ -1404,7 +1404,7 @@
    "id": "assistent.lernenZuruecksetzen",
    "titre_de": "Gelernte Ablehnungen zurücksetzen",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:730",
+    "src/modules/assistent/components/AssistentFrage.jsx:693",
     "src/modules/assistent/lernenRepository.js:77"
    ],
    "ecrit": [
@@ -1820,7 +1820,7 @@
       ]
      ],
      "auto": "automatisch",
-     "auto_beleg": "src/modules/assistent/components/AssistentFrage.jsx:503 (handelnBefehl puis entwurfMerken l.490, dès que la phrase est lue comme ordre)",
+     "auto_beleg": "src/modules/assistent/components/AssistentFrage.jsx:488 (handelnBefehl puis entwurfMerken l.490, dès que la phrase est lue comme ordre)",
      "stufen": {
       "1": "Ligne « wartet auf Ja » dans la Lage/Kompass (wartendeEntwuerfe)",
       "2": "Brouillon préparé, l'écran du geste ouvert seulement (niveau de la ligne < requis)",
@@ -1850,8 +1850,8 @@
       "akteur": "autopilot",
       "daten": "niveau de la ligne du catalogue autonomieVon src/lib/assistent/wissen/vollHandeln.js:107 (zwilling_autonomie_lesen) ; contrôles handeln.js:150 (ArbZG, plan, destinataire)",
       "schwelle": "niveau ≥ 4 ET aucun contrôle « verweigert » ET ArbZG frei ; plan-schreiben seulement sur une ligne libre (planTuerDarf)",
-      "sichtbar": "compte rendu AuftragKarte + Verlauf assistent_anfrage_gesendet (src/lib/assistent/auftragLauf.js:256) + ligne Aufträge",
-      "zurueck": "rueckgaengigAusfuehren src/lib/assistent/auftragLauf.js:316"
+      "sichtbar": "compte rendu AuftragKarte + Verlauf assistent_anfrage_gesendet (src/lib/assistent/auftragLauf.js:255) + ligne Aufträge",
+      "zurueck": "rueckgaengigAusfuehren src/lib/assistent/auftragLauf.js:315"
      },
      "stufen": {
       "1": "Informer : ligne dans Aufträge, rien ne part",
@@ -1863,7 +1863,7 @@
      "ausfuehrung": {
       "1": "src/modules/assistent/components/AuftraegeListe.jsx:77",
       "2": "src/lib/assistent/wissen/vollHandeln.js:159",
-      "3": "src/modules/assistent/components/AssistentFrage.jsx:538",
+      "3": "src/modules/assistent/components/AssistentFrage.jsx:528",
       "4": "Regler ohne Wirkung — gelesen ohne Wirkung : à niveau ≥ 4 la carte attend quand même le Ja (wartetAufJa: true, src/lib/assistent/wissen/vollHandeln.js:152)",
       "5": "Regler ohne Wirkung — jaMessen écrit la mesure mais ne règle aucun niveau (vollHandelnTueren.js:16)"
      }
@@ -1875,7 +1875,7 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "lauf.rueckgaengig (rueckgaengigPlan src/lib/assistent/auftragLauf.js:292) ; refus prouvé du serveur (src/modules/assistent/planBestaetigt.js:69)",
+      "daten": "lauf.rueckgaengig (rueckgaengigPlan src/lib/assistent/auftragLauf.js:291) ; refus prouvé du serveur (src/modules/assistent/planBestaetigt.js:69)",
       "schwelle": "le serveur a refusé l'écriture OU l'humain défait dans le délai ; jamais pour un message déjà parti",
       "sichtbar": "compte rendu du retour (AuftragKarte.jsx:120) + jaMessen « korrigiert »",
       "zurueck": "fehlt (un retour ne se défait pas ; un message reste parti, AuftragKarte.jsx:125)"
@@ -1888,9 +1888,9 @@
       "5": "Apprendre des retours (korrigiert) pour baisser la ligne"
      },
      "ausfuehrung": {
-      "1": "src/modules/assistent/components/AuftragKarte.jsx:118",
-      "2": "src/modules/assistent/components/AuftragKarte.jsx:120",
-      "3": "src/modules/assistent/components/AssistentFrage.jsx:550",
+      "1": "src/modules/assistent/components/AuftragKarte.jsx:111",
+      "2": "src/modules/assistent/components/AuftragKarte.jsx:113",
+      "3": "src/modules/assistent/components/AssistentFrage.jsx:540",
       "4": "Regler ohne Wirkung — aucun retour automatique ; seul l'écran est remis (planBestaetigt.js:144)",
       "5": "Regler ohne Wirkung — la mesure korrigiert n'abaisse aucun niveau"
      }
@@ -1906,17 +1906,17 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "phrase tapée ou dictée dans le champ Josan, lue comme ordre (auftragAusSatz)",
-    "ou": "src/modules/assistent/components/AssistentFrage.jsx:478"
+    "ou": "src/modules/assistent/components/AssistentFrage.jsx:471"
    },
    "erkennung": {
-    "heute": "src/modules/assistent/components/AssistentFrage.jsx:478 (stellen → auftragAusSatz/vollBefehl, seulement sur saisie humaine)",
+    "heute": "src/modules/assistent/components/AssistentFrage.jsx:471 (stellen → auftragAusSatz/vollBefehl, seulement sur saisie humaine)",
     "brancher": "Faire produire l'ordre par le jumeau sur un fait (file zwilling_fakten / Lage) : zustandLesen → auftragAusSatz → entwurfMerken, sans phrase"
    },
    "signal_aus": [
     {
      "art": "verlauf",
      "typ": "assistent_anfrage_gesendet",
-     "ou": "src/lib/assistent/auftragLauf.js:256",
+     "ou": "src/lib/assistent/auftragLauf.js:255",
      "soll": false
     },
     {
@@ -1928,11 +1928,11 @@
     {
      "art": "glocke",
      "typ": "meldung de la porte sende",
-     "ou": "src/lib/assistent/auftragLauf.js:213",
+     "ou": "src/lib/assistent/auftragLauf.js:212",
      "soll": false
     }
    ],
-   "endSignal": "livre des ordres ERLEDIGT/GESCHEITERT (src/lib/assistent/auftragLauf.js:246)",
+   "endSignal": "livre des ordres ERLEDIGT/GESCHEITERT (src/lib/assistent/auftragLauf.js:245)",
    "domaene": "plan",
    "regler": {
     "wo": [
@@ -2050,7 +2050,7 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "refus de droit e.refus + profil porteur relaisVorschlagen (AssistentFrage.jsx:619) + matrice zustaendigFuer (src/modules/assistent/zustaendig.js:61)",
+      "daten": "refus de droit e.refus + profil porteur relaisVorschlagen (AssistentFrage.jsx:619) + matrice zustaendigFuer (src/modules/assistent/zustaendig.js:60)",
       "schwelle": "refus de DROIT avec un porteur nommé et un responsable dans la matrice",
       "sichtbar": "ligne ergebnis « Die Anfrage ist gesendet » + Verlauf + réponse revenue dans le fil (AssistentFrage.jsx:796)",
       "zurueck": "fehlt (un message parti ne se reprend pas)"
@@ -2063,9 +2063,9 @@
       "5": "Apprendre quels relais reçoivent une réponse"
      },
      "ausfuehrung": {
-      "1": "src/modules/assistent/zustaendig.js:95",
+      "1": "src/modules/assistent/zustaendig.js:93",
       "2": "src/modules/assistent/components/AssistentFrage.jsx:323",
-      "3": "src/modules/assistent/components/AssistentFrage.jsx:671",
+      "3": "src/modules/assistent/components/AssistentFrage.jsx:634",
       "4": "Regler ohne Wirkung — aucun envoi sans clic",
       "5": "Regler ohne Wirkung — aucune lecture des réponses pour régler le relais"
      }
@@ -2078,17 +2078,17 @@
    "ereignis": {
     "art": "signal",
     "quoi": "refus de droit dans une réponse de Josan",
-    "ou": "src/modules/assistent/components/AssistentFrage.jsx:654"
+    "ou": "src/modules/assistent/components/AssistentFrage.jsx:617"
    },
    "erkennung": {
-    "heute": "src/modules/assistent/components/AssistentFrage.jsx:652 (relaisFuer au rendu de la réponse)",
+    "heute": "src/modules/assistent/components/AssistentFrage.jsx:615 (relaisFuer au rendu de la réponse)",
     "brancher": null
    },
    "signal_aus": [
     {
      "art": "glocke",
      "typ": "meldung relais (porte sende)",
-     "ou": "src/modules/assistent/components/AssistentFrage.jsx:671",
+     "ou": "src/modules/assistent/components/AssistentFrage.jsx:634",
      "soll": false
     },
     {
@@ -2143,7 +2143,7 @@
      "ausfuehrung": {
       "1": "src/modules/assistent/components/AssistentFrage.jsx:332",
       "2": "src/modules/assistent/components/AssistentFrage.jsx:335",
-      "3": "src/modules/assistent/components/AssistentFrage.jsx:684",
+      "3": "src/modules/assistent/components/AssistentFrage.jsx:647",
       "4": "Regler ohne Wirkung — aucun envoi sans clic",
       "5": "Regler ohne Wirkung — aucun apprentissage des gestes"
      }
@@ -2220,7 +2220,7 @@
      "ausfuehrung": {
       "1": "src/modules/assistent/components/AuftraegeListe.jsx:63",
       "2": "src/modules/assistent/components/AuftraegeListe.jsx:96",
-      "3": "src/modules/assistent/components/AssistentFrage.jsx:699",
+      "3": "src/modules/assistent/components/AssistentFrage.jsx:662",
       "4": "Regler ohne Wirkung — aucun délai ne déclenche l'exécution",
       "5": "Regler ohne Wirkung — aucun apprentissage"
      }
@@ -2284,7 +2284,7 @@
      "ausfuehrung": {
       "1": "src/modules/assistent/components/HeuteReiter.jsx:108",
       "2": "src/modules/assistent/components/HeuteReiter.jsx:128",
-      "3": "src/modules/assistent/components/AssistentFrage.jsx:584",
+      "3": "src/modules/assistent/components/AssistentFrage.jsx:547",
       "4": "Regler ohne Wirkung — aucune création automatique",
       "5": "Regler ohne Wirkung — aucun apprentissage du rythme"
      }
@@ -2294,7 +2294,7 @@
      "profil": "einsatzleiter",
      "ecran": "Josan › Heute → fil",
      "auto": "automatisch",
-     "auto_beleg": "src/modules/assistent/components/AssistentFrage.jsx:532 (dauerGetan appelé après le oui l.532 ou le non l.535)",
+     "auto_beleg": "src/modules/assistent/components/AssistentFrage.jsx:522 (dauerGetan appelé après le oui l.532 ou le non l.535)",
      "stufen": {
       "1": "« fällig seit » dans Heute",
       "2": "« Jetzt vorbereiten »",
@@ -2305,7 +2305,7 @@
      "ausfuehrung": {
       "1": "src/modules/assistent/components/HeuteReiter.jsx:98",
       "2": "src/modules/assistent/components/HeuteReiter.jsx:101",
-      "3": "src/modules/assistent/components/AssistentFrage.jsx:780",
+      "3": "src/modules/assistent/components/AssistentFrage.jsx:743",
       "4": "Regler ohne Wirkung — sur l'appareil rien ne prépare à l'heure (seul le serveur le fait, D4.assistent.dauerauftragServer)",
       "5": "Regler ohne Wirkung — aucun apprentissage"
      }
@@ -2469,7 +2469,7 @@
      "ausfuehrung": {
       "1": "src/modules/assistent/components/RueckmeldungLeiste.jsx:52",
       "2": "src/modules/assistent/components/RueckmeldungLeiste.jsx:31",
-      "3": "src/modules/assistent/components/AssistentFrage.jsx:718",
+      "3": "src/modules/assistent/components/AssistentFrage.jsx:681",
       "4": "Regler ohne Wirkung — aucun avis implicite",
       "5": "src/modules/assistent/lernenRepository.js:89"
      }
@@ -2494,9 +2494,9 @@
       "5": "Oublier les refus anciens"
      },
      "ausfuehrung": {
-      "1": "src/modules/assistent/components/AssistentFrage.jsx:946",
-      "2": "src/modules/assistent/components/AssistentFrage.jsx:951",
-      "3": "src/modules/assistent/components/AssistentFrage.jsx:730",
+      "1": "src/modules/assistent/components/AssistentFrage.jsx:909",
+      "2": "src/modules/assistent/components/AssistentFrage.jsx:914",
+      "3": "src/modules/assistent/components/AssistentFrage.jsx:693",
       "4": "Regler ohne Wirkung — aucune remise automatique",
       "5": "Regler ohne Wirkung — aucun oubli dans le temps"
      }
@@ -2507,10 +2507,10 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "réponse affichée sous une question",
-    "ou": "src/modules/assistent/components/AssistentFrage.jsx:888"
+    "ou": "src/modules/assistent/components/AssistentFrage.jsx:851"
    },
    "erkennung": {
-    "heute": "src/modules/assistent/components/AssistentFrage.jsx:888 (zeigtRueckmeldung)",
+    "heute": "src/modules/assistent/components/AssistentFrage.jsx:851 (zeigtRueckmeldung)",
     "brancher": null
    },
    "signal_aus": [
@@ -2957,7 +2957,7 @@
    "domaene": "verw",
    "regler": {
     "wo": [
-     "src/modules/rechte/RechteMatrix.jsx:146 (rechte.je_konto)"
+     "src/modules/rechte/RechteMatrix.jsx:147 (rechte.je_konto)"
     ],
     "granularite": "aucun"
    },
@@ -2979,28 +2979,28 @@
   {
    "id": "assistent.verlaufMerken",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:519"
+    "src/modules/assistent/components/AssistentFrage.jsx:509"
    ],
    "raison": "Historique des questions sur l'appareil (gedaechtnis.js ; sur le compte sous josan.gedaechtnis) : mémoire d'affichage, pas un geste métier."
   },
   {
    "id": "assistent.favoritUmschalten",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:733"
+    "src/modules/assistent/components/AssistentFrage.jsx:696"
    ],
    "raison": "Favori d'une question (étoile), préférence de l'appareil."
   },
   {
    "id": "assistent.verlaufLeeren",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:812"
+    "src/modules/assistent/components/AssistentFrage.jsx:775"
    ],
    "raison": "Effacer l'historique de l'appareil : préférence locale."
   },
   {
    "id": "assistent.diktatErlauben",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:644",
+    "src/modules/assistent/components/AssistentFrage.jsx:607",
     "src/modules/assistent/stimme.js:47"
    ],
    "raison": "Accord du micro stocké en localStorage (josan:assistent:stimme) : préférence de l'appareil."
@@ -3008,7 +3008,7 @@
   {
    "id": "assistent.planSatzAblegen",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:879"
+    "src/modules/assistent/components/AssistentFrage.jsx:842"
    ],
    "raison": "Dépose la phrase « Plane … » en sessionStorage pour le Planungsassistent (boîte aux lettres, src/lib/planung/satzPost.js:24) ; rien n'est écrit au plan."
   },

@@ -85,11 +85,11 @@ describe("② ③ refusé n'attend plus ; les semaines suivantes sont nommées",
   it("KW 53 : 2 Schichten attendent ; un refus en enlève une ; la semaine ouverte n'est pas répétée", () => {
     setBestaetigungsTor({ conf: {}, conf2: {}, ab: "2026-08-04" });
     const f = (wi) => offeneAndereWochen({ data: DATA, name: "Anna Probe", maId: "a", wi, jetzt: JETZT });
-    expect(f(0)).toEqual([{ wi: 1, kw: 53, n: 2 }]);
-    expect(f(1)).toEqual([{ wi: 0, kw: 52, n: 1 }]);
+    expect(f(0)).toMatchObject([{ wi: 1, kw: 53, n: 2 }]);
+    expect(f(1)).toMatchObject([{ wi: 0, kw: 52, n: 1 }]);
     setBestaetigungsTor({ conf: {}, conf2: nein, ab: "2026-08-04" });
     expect(abgelehnteSchichten(DATA, naechsteSchichtenVon(DATA, "Anna Probe", "a", JETZT)).size).toBe(1);
-    expect(f(0)).toEqual([{ wi: 1, kw: 53, n: 1 }]);
+    expect(f(0)).toMatchObject([{ wi: 1, kw: 53, n: 1 }]);
   });
   it("porte non chargée : aucun refus inventé ; plan non lu : aucune ligne", () => {
     setBestaetigungsTor(null);
@@ -196,6 +196,6 @@ describe("« Ist-Zeit eintragen » dans « Alles, was über dich läuft » ouvre
   });
   it("l'ancienne vue passe par cette porte, et seulement pour la personne à l'écran", () => {
     const q = readFileSync(new URL("../../modules/zwillingMa/ZwillingMaAnsicht.jsx", import.meta.url), "utf8");
-    expect(q).toMatch(/z\.schicht && aktiv && person === meId && st \? st\.schicht : null/); expect(q).toMatch(/if \(auf\) nachRueck\(\(\) => auf\(z\.schicht\)\); else geheZu\(z\)/);
+    expect(q).toMatch(/da = z && aktiv && person === meId && st \? st : null/); expect(q).toMatch(/if \(auf\) nachRueck\(auf\); else geheZu\(z\)/);
   });
 });

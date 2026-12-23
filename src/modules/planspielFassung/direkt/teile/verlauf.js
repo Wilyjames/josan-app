@@ -8,7 +8,7 @@ import { tagAusText } from '../zeit/daten.js'
 import { ansichtOffen, rechtOderStandard } from '../../../../lib/rechteSpeicher.js'
 import { echteEreignisse, istEinteilung, tagWort } from '../klareSaetze.js'
 import { abgeleiteteSid } from '../../../../lib/schichtId.js'
-import { lohnfeld, NUR_TECHNIK, sachenAus, sacheVon, satzAus, teileVon } from '../verlaufWorte.js'
+import { lohnfeld, nurTechnik, sachenAus, sacheVon, satzAus, teileVon } from '../verlaufWorte.js'
 export const NACH = { bestaetigung: 'einsatzleitung', plan: 'wochenplan', planung: 'wochenplan', durchfuehrung: 'baustelle', ln: 'berichte', kraftstoff: 'kraftstoff', koordination: 'signale', stammdaten: 'mitarbeiter', antraege: 'antraege', notation: 'mitarbeiter', zeitbefund: 'lohn', notifications: 'signale', chat: 'kommunikation', app: 'kommunikation', zugaenge: 'administrator', dateien: 'verwaltung', unterkunft: 'unterkunft', statistik: 'lohn', system: 'administrator', smart: 'zwilling', dossier: 'zwilling' }
 const GLEIS = { bestaetigung: 'g3', plan: 'g2', planung: 'g2', durchfuehrung: 'g4', ln: 'g5', zeitbefund: 'g6' }
 const VON = { mitarbeiter: 'mitarbeiter', einsatzleiter: 'einsatzleitung', administrator: 'administrator', kraftstoff: 'kraftstoff', ln_manager: 'berichte', projektmanager: 'projektmanager', chefin: 'chefin', material: 'material', verwaltung: 'verwaltung', fuhrpark: 'fuhrpark' }
@@ -30,16 +30,19 @@ export function montagAusTag(t) { const m = /^(\d\d)\.(\d\d)-(\d\d)\.(\d\d)\.(\d
 
 /** Ce qui change le rang des Baustellen d'une semaine. Une ligne qui n'a que ce rang ne garde son nom que si rien de cela n'est venu après elle (COORD4, 23.12.). */
 const RANG = /^(kasten_dupliziert|kasten_neu_zugeordnet|baustelle_geloescht|baustelle_teilweise_geloescht|plan_woche_ersetzt|plan_zusammengefuehrt|woche_angelegt|woche_kopiert|backup_wiederhergestellt|backup_wiederherstellung_(abgebrochen|rueckgaengig)|werksreset)$/, NAMENSAKT = /^baustelle_(benannt|umbenannt|name_entfernt)$/
-/** Rein: die Einträge → { sicher(i, woche), damals(i, woche, b) } : le rang de la ligne i vaut-il encore, et le nom d'avant un changement de nom (undefined : aucun). */
+/** Eine Baustelle, die am ENDE der Woche dazukommt : die Plätze davor bleiben, aber ihr eigener Platz (und jeder dahinter) kann vorher einer anderen gehört haben, die es nicht mehr gibt (ABNAHME-2, 23.12.). */
+const amEnde = (akt, d) => { const n = akt === 'kasten_angelegt' || (akt === 'tag_dupliziert' && d.neu) ? d.block : akt === 'kasten_dupliziert' && d.ansEnde ? d.zielBlock : undefined; return Number.isInteger(n) ? n : null }
+/** Rein: die Einträge → { sicher(i, woche, b), damals(i, woche, b) } : le rang de la ligne i vaut-il encore, et le nom d'avant un changement de nom (undefined : aucun). */
 export function rangFolge(eintraege) {
-  const je = new Map(), namen = new Map(); let alle = -1
+  const je = new Map(), namen = new Map(), enden = new Map(); let alle = -1
   eintraege.forEach((z, i) => {
     const d = z.details && typeof z.details === 'object' ? z.details : {}, r = z.ref && typeof z.ref === 'object' ? z.ref : {}
     if (z.domaene === 'plan' && NAMENSAKT.test(z.aktion) && Number.isInteger(d.block)) { const k = `${d.woche || z.ref}|${d.block}`; namen.set(k, [...(namen.get(k) || []), [i, z.vorher || null]]); return }
+    const n = z.domaene === 'plan' ? amEnde(z.aktion, d) : null; if (n != null) { const w = d.woche || z.ref; enden.set(w, [...(enden.get(w) || []), [i, n]]) }
     if (!(RANG.test(z.aktion) || (z.aktion === 'bestaetigungen_verschoben' && Number.isInteger(d.abBlock)) ) || (z.aktion === 'kasten_dupliziert' && d.ansEnde)) return   // posée à la FIN de la semaine (kasten_angelegt, copie d'un jour, copie « ans Ende ») : le rang des autres ne change pas (COORD4)
     const l = [d.woche, d.ziel, d.tag, r.weekTag, z.ref, ...(Array.isArray(r.tags) ? r.tags : []), ...(Array.isArray(d.wochen) ? d.wochen : [])].filter((x) => montagAusTag(typeof x === 'string' ? x : '')); if (l.length) for (const w of l) je.set(w, i); else alle = i
   })
-  return { sicher: (i, w) => i >= alle && i >= (je.get(w) ?? -1), damals: (i, w, b) => { const f = (namen.get(`${w}|${b}`) || []).find((x) => x[0] > i); return f ? f[1] : undefined } }
+  return { sicher: (i, w, b) => i >= alle && i >= (je.get(w) ?? -1) && !(enden.get(w) || []).some(([j, n]) => j > i && b != null && b >= n), damals: (i, w, b) => { const f = (namen.get(`${w}|${b}`) || []).find((x) => x[0] > i); return f ? f[1] : undefined } }
 }
 
 /** Rein: die Einträge (aufsteigend) → { ereignisse, tage, zaehl … }. `welt`: wochen (Leitstand), mitarbeiter, montag; `mod`: aktionWort, berlinZeit, kwVon. */
@@ -53,7 +56,7 @@ export function verlaufForm(eintraege, { wochen = [], mitarbeiter = [], montag, 
   const rang = rangFolge(eintraege); let nrZeile = -1
   for (const z of eintraege) {
     nrZeile++
-    if (!z.aktion || NUR_TECHNIK.test(z.aktion)) continue
+    if (!z.aktion || nurTechnik(z.aktion, z.details)) continue
     const ref = z.ref, r = ref && typeof ref === 'object' ? ref : {}, d = z.details && typeof z.details === 'object' ? z.details : {}, t = new Date(z.ts).toISOString(), dom = z.domaene || '', akt = z.aktion
     const lohn = istLohn(dom, akt), glocke = dom === 'notifications', e = { t, art: z.domaene + '.' + akt, nach: lohn && !NACH[dom] ? 'lohn' : NACH[dom] || 'zwilling', von: VON[z.rolle] || 'zwilling', profil: DROLE[z.rolle] || z.rolle }
     if (GLEIS[dom]) e.gleis = GLEIS[dom]
@@ -67,7 +70,7 @@ export function verlaufForm(eintraege, { wochen = [], mitarbeiter = [], montag, 
       const so = !sch && !zu && typeof d.sid === 'string' ? ortVon(d.sid) : null; if (so) { b = so[1]; ti = so[2] }
       const woche = (zu && zu[1]) || (sch && sch[1]) || (so && so[0]) || (TAG_ISO.test(wt || '') ? null : wt), m = woche ? montagAusTag(woche) : null
       const ohne = (x) => (typeof x === 'string' && /^[\s—–-]*$/.test(x) ? null : x); let wo = ohne(d.baustelle) || ohne(r.baustelle) || (typeof d.kasten === 'string' ? d.kasten : null) || null; if (wo && typeof wo !== 'string') wo = null
-      const platzSicher = !!so || (planGelesen && rang.sicher(nrZeile, woche)); let ohneBs = false   // par le numéro de la Schicht, la case d'aujourd'hui est la bonne ; par le rang, seulement si rien n'a bougé depuis
+      const platzSicher = !!so || (planGelesen && rang.sicher(nrZeile, woche, b)); let ohneBs = false   // par le numéro de la Schicht, la case d'aujourd'hui est la bonne ; par le rang, seulement si rien n'a bougé depuis
       if (!wo && b != null && woche) { if (!platzSicher) ohneBs = true; else { const n = so ? undefined : rang.damals(nrZeile, woche, b); wo = n === undefined ? bsVon(woche, b) : n; if (n === null) ohneBs = true } }
       const tag = r.schichtDatum && /^\d{4}/.test(r.schichtDatum) ? r.schichtDatum.slice(0, 10) : m && ti != null && ti >= 0 && ti < 7 ? plus(m, ti) : TAG_ISO.test(wt || '') ? wt : null
       let wann = tag ? tw(tag) : woche ? kw(woche) : null
@@ -84,7 +87,7 @@ export function verlaufForm(eintraege, { wochen = [], mitarbeiter = [], montag, 
       e.wer = glocke ? null : ohneAdresse(z.akteur); if (glocke) e.geschuetzt = true
       if (!istEinteilung(dom, akt)) {
         const nr = typeof ref === 'string' && ref && MERKT.test(dom) ? `${dom}:${ref}` : null
-        const t0 = teileVon({ akt, dom, d, ref, vorher: z.vorher, nachher: z.nachher, wort, person: glocke || !pid ? null : person, akteur: z.akteur, sache: sacheVon(sachen, dom, ref, d) || (nr && je.get(nr)) || null, ketteWort, schrittWort, darfLohn, bewertung: { darf: darfBewertung, name: darfBewertung ? MA.get(String(d.mitarbeiterId)) || null : null, wo, wann: wann || (tagVon(d.datum) ? tw(tagVon(d.datum)) : null) } })
+        const t0 = teileVon({ akt, dom, d, ref, vorher: z.vorher, nachher: z.nachher, grund: z.grund, wort, person: glocke || !pid ? null : person, akteur: z.akteur, sache: sacheVon(sachen, dom, ref, d) || (nr && je.get(nr)) || null, ketteWort, schrittWort, darfLohn, bewertung: { darf: darfBewertung, name: darfBewertung ? MA.get(String(d.mitarbeiterId)) || null : null, wo, wann: wann || (tagVon(d.datum) ? tw(tagVon(d.datum)) : null) } })
         if (nr && !t0.zu) { const m = Object.fromEntries([['was', dom === 'kette' || dom === 'ketten' ? '' : t0.was], ['kette', d.kette]].filter((x) => x[1])); if (Object.keys(m).length) je.set(nr, { ...je.get(nr), ...m }) }
         const w = wann || (t0.tag ? tw(t0.tag) : t0.von ? tw(t0.von) + (t0.bis && t0.bis !== t0.von ? ` bis ${tw(t0.bis)}` : '') : t0.woche ? kw(t0.woche) : null)
         e.text = satzAus(t0, { akt, dom, wo, ohneBs, wann: w, extra, person, kopfPerson: glocke ? null : z.akteur })

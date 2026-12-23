@@ -57,17 +57,19 @@ const haltVon = { bestaetigen: "schicht", unterschreiben: "dokumente", nachweise
  * @returns { zeilen, anzahl, naechste, bereit, nichtGelesen } — zeilen dans l'ordre où l'on agit
  */
 export function beiDirRechnen({ aufgaben = null, gelesen = true, faeden = [], glieder = [], weg = null, tueren = {}, oeffnen = null, laedt = false, nichtGelesen = [] } = {}) {
-  const da = new Set(), vorn = [], hinten = [], mitte = (aufgaben || []).filter(Boolean);
+  const da = new Set(), vorn = [], ohne = [], hinten = [], mitte = (aufgaben || []).filter(Boolean);
   mitte.forEach((z) => da.add(themaAufgabe(z.id)));
   for (const g of glieder || []) {
     const a = g && g.aktion, thema = g && (GLIED_THEMA[g.id] || g.id);
     if (!a || (g.stand !== "gefahr" && g.stand !== "warn")) continue;
     const tuer = a.ziel === "chat" ? tueren.chat || null : tueren.profil ? () => tueren.profil(a.ziel) : null;
-    const z = { id: `glied-${g.id}`, g: g.stand === "gefahr" ? 0 : 1, verb: a.verb, sub: a.sub || "", due: g.stand === "gefahr" ? "dringend" : "bitte prüfen", tuer, knopf: a.knopf, halt: g.id };
+    const eilt = g.stand === "gefahr" || !!g.ohneFahrt;   // ohneFahrt (maKette) : aujourd'hui, sans voiture
+    const z = { id: `glied-${g.id}`, g: eilt ? 0 : 1, verb: a.verb, sub: a.sub || "", due: g.stand === "gefahr" ? "dringend" : eilt ? "vor der Schicht" : "bitte prüfen", tuer, knopf: a.knopf, halt: g.id };
     const i = mitte.findIndex((x) => themaAufgabe(x.id) === thema);
-    if (i >= 0) { if (g.stand !== "gefahr") continue; mitte.splice(i, 1); }   // même sujet : le danger remplace la ligne tiède, jamais les deux
-    da.add(thema); (g.stand === "gefahr" ? vorn : hinten).push(z);
+    if (i >= 0) { if (!eilt) continue; mitte.splice(i, 1); }   // même sujet : le danger remplace la ligne tiède, jamais les deux
+    da.add(thema); (g.stand === "gefahr" ? vorn : eilt ? ohne : hinten).push(z);
   }
+  vorn.push(...ohne);   // le danger d'abord, puis la voiture qui manque
   const gruppen = new Map();
   for (const f of faeden || []) { if (!f || f.erledigt || f.am !== "ma") continue; const t = themaFaden(f); if (!t || da.has(t)) continue; if (!gruppen.has(t)) gruppen.set(t, []); gruppen.get(t).push(f); }
   for (const [t, l] of gruppen) {
@@ -78,7 +80,7 @@ export function beiDirRechnen({ aufgaben = null, gelesen = true, faeden = [], gl
   if (weg && weg.verb && !da.has(themaWeg(weg))) hinten.push({ id: `weg-${themaWeg(weg)}`, g: 1, verb: weg.verb, sub: weg.sub || "", due: "offen", tuer: weg.tuer || null, halt: weg.halt });
   const alle = [...vorn, ...mitte, ...hinten], zeilen = [0, 1, 2].flatMap((g) => alle.filter((z) => (z.g ?? 1) === g));
   const erst = zeilen[0] || null, bereit = Array.isArray(aufgaben) && !!gelesen && !laedt;
-  return { zeilen, anzahl: zeilen.length, bereit, nichtGelesen, ...(tueren.schicht ? { schicht: tueren.schicht } : {}),   // la porte d'UNE Schicht, pour les autres vues de la feuille
+  return { zeilen, anzahl: zeilen.length, bereit, nichtGelesen, ...(tueren.schicht ? { schicht: tueren.schicht } : {}), ...(tueren.profil ? { profil: tueren.profil } : {}),   // la porte d'UNE Schicht, pour les autres vues de la feuille
     naechste: bereit && erst ? { ...erst, halt: erst.halt || haltVon[themaAufgabe(erst.id).replace(/^(faden|weg)-/, "")] || null } : null };
 }
 

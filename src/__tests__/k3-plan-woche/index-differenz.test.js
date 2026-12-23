@@ -11,6 +11,7 @@
 //  ④ une rafale index + plan:week:X relit X par sa propre clé.
 //  ROUGE SANS LE FIX : App.jsx de ad11ace5f → ① 41 lectures.
 // ============================================================
+import { wochenVorleser } from "../../lib/wochenNachlesen1223.js";   // K11 23.12, clé absente : lit semaine par semaine, comme avant
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import path from "node:path";
@@ -40,11 +41,11 @@ async function lauf({ start, index, tout = false, keys = ["plan:index"], tipp = 
   };
   const ks = new Set(keys);
   const inTipparbeit = (t) => tipp.includes(t);
-  const deps = { tout, keys: ks, indexStand, planungRepository, wochenLesen: wl(planungRepository), inBloecken, inTipparbeit, planBasisUebernehmen: () => {},
+  const deps = { wochenVorleser, tout, keys: ks, indexStand, planungRepository, wochenLesen: wl(planungRepository), wochenVorleser, inBloecken, inTipparbeit, planBasisUebernehmen: () => {},
     indexDifferenz, indexMischen, wochenBehalten, verankerRef: { current: null }, setWi: () => {}, wocheNeuVerankern: (a, b, i) => i,
     setData: (fn) => { d = fn(d); } };
   const n = Object.keys(deps);
-  const wochenTags = new Function(...n, `"use strict"; ${TAGS.trim()} return wochenTags;`)(...n.map((k) => deps[k]));
+  const wochenTags = new Function(...n, `"use strict"; ${TAGS.trim()}\n return wochenTags;`)(...n.map((k) => deps[k]));
   await new Function(...n, `"use strict"; return (async () => { ${BLOC} })();`)(...n.map((k) => deps[k]));
   return { d, gelesen, wochenTags, indexStand };
 }

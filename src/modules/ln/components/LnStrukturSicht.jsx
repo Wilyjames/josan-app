@@ -16,12 +16,12 @@
 //  PAIE : aucun taux, aucun montant, aucune Zeiterfassung ne passe ici.
 // ============================================================
 import { useMemo, useRef, useState } from "react";
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import { useLeseFehler } from "../../../lib/leseFehlerHook.js"; import { LUECKE_TEXT } from "../../../lib/planUngelesen.js";
 import { LnSec } from "./LnSec.jsx";
 import { mgmtBilanz } from "../management.js";
 import { nachBaustelle, ausDateien, erledigtWerWann, gleicheMenge, entscheidungFehlt } from "../lnStruktur.js";
 import { lnRecAkzeptiert } from "../logic.js"; import { lnOffenSatz } from "../lnZahlen1223.js";
-import { ErledigtHuelle } from "./LnErledigt.jsx";
+import { ErledigtHuelle } from "./LnErledigt.jsx"; import LnLage from "./LnLage.jsx"; import { lnLageAn } from "../lnLage1223.js";
 import { DAYS_S, dateLabel } from "../../../lib/dates.js"; import LnIkon from "./LnIkon.jsx";   // M13 (04.12) format LN
 
 /** Le jour d'une entrée, comme la carte le dit (« Mo 09.11.26 »). */
@@ -82,6 +82,7 @@ export default function LnStrukturSicht({
   klaerungen = null /* { n, knoten } */, pruefHilfe = null, postfach = null,
   andereWochen = null, planUnvolln = null, menage = null, onAnmahnen = null, anmahnenGesperrt = false,
 }) {
+  const lnGefallen = !!useLeseFehler("state:ln");   // 23.12. : « Nichts zu prüfen » nur, wenn die LN gelesen sind
   const f = file || LEER;
   // les fichiers déjà dans la file (cartes, envois de MA, retours signés) : l'Eingang du Postfach ne les remontre pas
   // revue M3 (03.12) ④ : l'objet `file` est recalculé à chaque rendu de la vue ; l'ensemble, lui, ne change que si son CONTENU
@@ -106,6 +107,7 @@ export default function LnStrukturSicht({
     // revue M3 (03.12) ② : « angenommen » = le MÊME juge que LnZentrale (lnRecAkzeptiert) ; « abgelehnt » : la décision est prise
     const entschieden = L.filter((e) => (e.lnStatus === "akzeptiert" && lnRecAkzeptiert(e.rec)) || e.lnStatus === "abgelehnt");
     return (<>
+      {lnLageAn() ? <LnLage liste={L} file={f} gelesen={vollstaendig} onSeg={onSeg} /> : null}
       <LnSec n="📥" t={`Zu prüfen · ${wocheTag}`} anker="ln.struktur.pruefen"
         sub="Eingegangene Leistungsnachweise dieser Woche, je Baustelle und Tag, jeder einmal. Eine Zeile öffnet den Nachweis mit allen Werkzeugen: ansehen, annehmen, ablehnen, zuordnen.">
         {ziel ? <div data-anker="ln.struktur.ziel">{karte(ziel)}</div> : null}
@@ -114,9 +116,9 @@ export default function LnStrukturSicht({
             <h4 className="ln-struktur-gruppe-t">{g.titel} <span className="fns">({g.eintraege.length})</span></h4>
             {g.eintraege.map((e) => <TagZeile key={e.key} e={e} karte={karte} start={e.key === fokusKey} zusatz={entscheidungFehlt(e) ? tt("Entscheidung fehlt") : null} />)}
           </div>))}
-        {f.anzahl === 0 && (vollstaendig
+        {f.anzahl === 0 && (vollstaendig && !lnGefallen
           ? <div className="okrow" data-anker="ln.struktur.nichts">✓ <span>{tt("Nichts zu prüfen in dieser Woche.")}</span></div>
-          : <div className="fns" role="status" data-anker="ln.struktur.postfach-unbekannt">{postfachFehler ? `${tt("Postfach nicht lesbar")}: ${postfachFehler}` : tt("Postfach wird gelesen …")}</div>)}
+          : <div className="fns" role="status" data-anker="ln.struktur.postfach-unbekannt">{lnGefallen ? tt(LUECKE_TEXT) : postfachFehler ? `${tt("Postfach nicht lesbar")}: ${postfachFehler}` : tt("Postfach wird gelesen …")}</div>)}
         {f.andereWochen > 0 &&
           <div className="fns" data-anker="ln.struktur.andere-wochen">+{f.andereWochen} {tt(f.andereWochen === 1 ? "Einreichung von Mitarbeitern in einer anderen Woche" : "Einreichungen von Mitarbeitern in anderen Wochen")}
             {typeof onSeg === "function" && <> <button type="button" className="linkbtn" onClick={() => onSeg("ar")}>→ {tt("Ausgabe · Rückgabe")}</button></>}</div>}

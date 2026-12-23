@@ -26,7 +26,7 @@ import { einsaetzeImZeitraum } from "../../lib/woche.js";
 import { zfMineursAn } from "../zeitbefund/zfMineurs.js";   // T41 P1 P17 (ZF-m5)
 import { feiertageFuerJahr, maByName } from "../../lib/lohn.js";
 import { clean } from "../../lib/format.js"; import { berlinDatum } from "../../lib/dates.js";
-import { tt, ttFor } from "../../i18n.js"; import { ansichtenVon } from "../../lib/roles.js"; import { urlaubKontoZiel } from "./urlaubGenehmigung.js";
+import { tt, ttFor } from "../../i18n.js"; import { ansichtenVon } from "../../lib/roles.js"; import { urlaubKontoZiel } from "./urlaubGenehmigung.js"; import { vorausZusatz } from "../verwaltung/urlaubVoraus1223.js";
 import { KRANK_IM_URLAUB_EMPFAENGER, urlaubstageImKrank, antragStatusMeldung,
   krankMitAU } from "./logic.js";
 import { urlaubFeiertageEinstellungenAn, urlaubFeiertageStand, URLAUB_FEIERTAGE_UNGELESEN_TEXT, hausFeiertageLesen, hausFeiertageErsatz } from "./urlaubFeiertageQuelle.js";   // 28.11 (lohn:urlaub_feiertage_einstellungen_1128, AUS) : réglages non lus → le DIRE
@@ -96,7 +96,7 @@ export async function urlaubGenehmigtWirkung(a, { data = null, akteur = null, sa
     sage("Urlaubstage konnten NICHT vom Konto abgezogen werden", "err");
     return { ok: false, fehler: e };
   }
-  if (r.tage > 0) sage(r.kontoNeu ? `🏖 ${r.tage} ${tt("Urlaubstag(e) gezählt — Urlaubskonto neu angelegt, Anspruch fehlt")}` : `🏖 ${r.tage} ${tt("Urlaubstag(e) vom Konto abgezogen")}`, r.kontoNeu ? "warn" : undefined);   // BA06-B5 (M1.ba-03b) : sans compte, le compte est CRÉÉ (verwaltung rend kontoNeu) — l'écran dit la vérité
+  if (r.tage > 0) sage(r.kontoNeu ? `🏖 ${r.tage} ${tt("Urlaubstag(e) gezählt — Urlaubskonto neu angelegt, Anspruch fehlt")}` : `🏖 ${r.tage} ${tt("Urlaubstag(e) vom Konto abgezogen")}${vorausZusatz(r.konto, a.id)}`, r.kontoNeu ? "warn" : undefined);   // BA06-B5 (M1.ba-03b) : sans compte, le compte est CRÉÉ (verwaltung rend kontoNeu) — l'écran dit la vérité
   // n°217 : deux Anträge chevauchants — les jours déjà comptés ne se
   // recomptent pas, et l'écran le DIT au lieu de se taire.
   else if (r.schonGedeckt) sage(`🏖 ${tt("Tage schon durch anderen Urlaub gezählt — 0 abgezogen")}`, "warn");
@@ -309,6 +309,11 @@ export async function abwesenheitWirkung({ vorher = null, nachher = null, data =
     out.storno = await urlaubStornoWirkung(a, { data, akteur, grund, korrektur });
     if (!out.storno.ok) sage(out.storno.fehler
       ? "Rückbuchung fehlgeschlagen — das Konto wurde NICHT geändert" : out.storno.satz, "err");
+  }
+  if (a.typ === "krank" || a.typ === "urlaub") {   // Z5 23.12 : le conducteur absent — ses passagers l'apprennent (AUS : null)
+    const { fahrerAbwesendFolge, fahrerNachWiederoeffnen } = await import("../fahrgemeinschaft/fahrerAbwesend1223.js");
+    const weg = ue || (fahrerNachWiederoeffnen(vorher, nachher) ? "ab" : null);
+    if (weg) out.fahrer = await fahrerAbwesendFolge(weg, nachher || { ...a, status: "storniert" }, { sage });
   }
   if (a.typ === "nachmeldung" || a.typ === "reklamation") {   // M3 L2 vague 2 (C09) : la tâche de la suite, sous zeit:meldung_folge_1130 (AUS : null, rien n'est posé)
     const { zeitMeldungFolgeNachEntscheid } = await import("../zeitMeldung/folge.js");

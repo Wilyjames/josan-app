@@ -43,15 +43,14 @@ export const ZWMA_CSS = `
 .zwma-wer{font-size:var(--fs-md);line-height:1.35;color:var(--tinte)}
 .zwma-wer em{font-style:normal;font-weight:600}
 .zwma-grund{font-size:var(--fs-md);line-height:1.35;color:var(--st-gefahr)}
-.zwma-geste{align-self:flex-start;font:inherit;font-size:var(--fs-md);font-weight:600;padding:6px 12px;min-height:36px;border-radius:8px;border:1px solid var(--akzent);background:var(--akzent-weich,var(--flaeche));color:var(--akzent-tx,var(--tinte));cursor:pointer}
+.zwma-geste{align-self:flex-start;font:inherit;font-size:var(--fs-md);font-weight:600;padding:6px 12px;min-height:var(--tap,44px);border-radius:8px;border:1px solid var(--akzent);background:var(--akzent-weich,var(--flaeche));color:var(--akzent-tx,var(--tinte));cursor:pointer}
 .zwma-geste:focus-visible{outline:2px solid var(--fokus,var(--akzent));outline-offset:2px}
 .zwma-betrag{font-size:var(--fs-md);font-weight:600}
 .zwma details{margin-top:8px}
 .zwma summary{cursor:pointer;font-size:var(--fs-md);color:var(--tx-muted,var(--tinte))}
 .zwma-bruch{display:flex;gap:8px;align-items:flex-start;padding:8px 10px;border-radius:10px;border:1px solid;font-size:var(--fs-md);line-height:1.4}
 .zwma-bruch b{flex:0 0 auto;font-size:var(--fs-sm);text-transform:uppercase;letter-spacing:.04em;padding-top:2px}
-.zwma-raster{display:grid;grid-template-columns:1fr;gap:10px}
-@media (min-width:900px){.zwma-raster{grid-template-columns:1fr 1fr}}
+.zwma-raster{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));align-items:start;gap:10px}
 `;
 export function zwmaStilEinsetzen(doc = typeof document !== "undefined" ? document : null) { // eslint-disable-line react-refresh/only-export-components
   if (!doc || !doc.head || !doc.createElement) return false;
@@ -77,7 +76,7 @@ function FadenZeile({ f, sicht, onGeste }) {
       </div>
       {wer || f.seit ? <span className="zwma-wer">{wer ? <em>{wer}</em> : null}{f.seit ? `${wer ? " · " : ""}${tt("seit")} ${datumKurz(f.seit)}` : ""}</span> : null}
       {f.betrag ? <span className="zwma-betrag">{tt("Einbehalt")}: {f.betrag}</span> : null}
-      {f.blockiert || f.grund ? <span className="zwma-grund">{f.blockiert ? `${tt("Blockiert")}: ` : ""}{tt(f.grund || "")}</span> : null}
+      {f.blockiert || f.grund ? <span className={f.bereich === "lohn" ? "zwma-leise" : "zwma-grund"}>{f.blockiert ? `${tt("Blockiert")}: ` : ""}{tt(f.grund || "")}</span> : null}
       {f.geste && f.geste.ziel ? <button type="button" className="zwma-geste" onClick={() => onGeste(f.geste.ziel)}>{tt(f.geste.text)} →</button> : null}
     </li>
   );
@@ -88,7 +87,7 @@ function BereichKarte({ b, sicht, onGeste }) {
   const zu = b.faeden.filter((f) => f.erledigt);
   return (
     <section className="zwma-karte" data-bereich={b.bereich} data-lesbar={b.lesbar ? "ja" : "nein"} aria-label={tt(b.titel)}>
-      <h3>{tt(b.titel)}{b.lesbar ? <span className="zwma-zahl">{offen.length} {tt("offen")}</span> : null}</h3>
+      <h3>{tt(b.titel)}{b.lesbar ? <span className="zwma-zahl">{b.bereich === "lohn" ? offen.filter((f) => f.am).length : offen.length} {tt("offen")}</span> : null}</h3>
       {!b.lesbar ? <p className="zwma-nicht" role="status">{tt("nicht lesbar")} — {tt(b.grund || "")}</p>
         : !b.faeden.length ? <p className="zwma-leise">{tt("Nichts offen.")}</p> : null}
       {b.teil ? <p className="zwma-nicht">{tt(b.teil)}</p> : null}
@@ -134,14 +133,14 @@ export function ZwillingMaDarstellung({ kette: roh, sicht = "ma", titel, satz, o
 /** Porte 1 : le Mitarbeiter (son app ; jamais en vue empruntée — l'hôte ne monte pas la ligne sous nurLesen). */
 export function MeinStand({ daten, meId, name, onZu = null, quellenOverride = null, jetzt = null, titel = null }) {   // titel : null dans la feuille (elle porte déjà « Mein Stand »)
   const ma = useMemo(() => ({ id: meId, name }), [meId, name]);
-  const gelesen = useZwillingQuellen({ sicht: "ma", ma, daten, jetzt });
+  const gelesen = useZwillingQuellen({ sicht: "ma", ma, daten, jetzt, mitLohn: zwillingNeuAn() });
   const quellen = quellenOverride || gelesen;
   const kette = useMemo(() => ketteBauen({ ma, heute: heuteIso(), sicht: "ma", quellen }), [ma, quellen]);
   // PLAN 22.12 (AU-4.2c) : une cloche non lue n'est pas une tâche (sa pastille la compte) : jamais « Du bist dran » hors du compte commun
   const ein = einStandAn(), sicht = useMemo(() => (ein ? { ...kette, bereiche: kette.bereiche.map((b) => (b.bereich === "glocken" ? { ...b, faeden: b.faeden.map((f) => ({ ...f, am: null, wer: null })) } : b)) } : kette), [ein, kette]);
   const gestern = <ZwillingMaDarstellung kette={sicht} sicht="ma" titel={titel} einStand={ein ? <EinStandKopf meId={meId} onZu={onZu} /> : null}
     satz="Alles, was gerade über dich läuft: wer dran ist, seit wann, und der nächste Schritt."
-    onGeste={(z) => { const { stand: st, person, aktiv } = beiDirStand(), auf = z && z.schicht && aktiv && person === meId && st ? st.schicht : null; if (onZu) onZu(); if (auf) nachRueck(() => auf(z.schicht)); else geheZu(z); }} />;   // 23.12 : « Ist-Zeit eintragen » ouvre CETTE Schicht, comme la page neuve ; sans la porte de Heute, le Plan comme avant
+    onGeste={(z) => { const { stand: st, person, aktiv } = beiDirStand(), da = z && aktiv && person === meId && st ? st : null, auf = da && z.schicht && da.schicht ? () => da.schicht(z.schicht) : da && z.profil && da.profil ? () => da.profil(z.profil) : null; if (onZu) onZu(); if (auf) nachRueck(auf); else geheZu(z); }} />;   // 23.12 : « Ist-Zeit eintragen » ouvre CETTE Schicht, comme la page neuve ; sans la porte de Heute, le Plan comme avant
   // Z1 (23.12, clé zwilling:nach_planspiel_1223) : d'abord ce qui l'attend ; la vue d'hier reste un clic plus loin. AUS, ou sans la liste commune de Heute : elle seule.
   return ein && zwillingNeuAn() ? <MaSeiteTor kette={sicht} daten={daten} meId={meId} name={name} onZu={onZu} jetzt={jetzt} weiteres={() => gestern} /> : gestern;
 }

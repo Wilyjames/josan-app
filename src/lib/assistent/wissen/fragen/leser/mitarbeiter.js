@@ -13,6 +13,7 @@ import { fgDerSchicht } from "../../../../../modules/maHeute/logic.js";
 import { fuehrerscheinStatus } from "../../../../../modules/fuhrpark/logic.js";
 import { maUnterkunftAm, kommendeAufenthalte } from "../../../../../modules/unterkunft/logic.js";
 import { fgPlanGeaendert, planEintraegeAm } from "../../../../../modules/fahrgemeinschaft/logic.js";
+import { wagenDerFahrt } from "../../../../../modules/fahrgemeinschaft/wagenDerFahrt1223.js";
 import { belegteTageAusFakten, urlaubRestAnzeige } from "../../../../../modules/verwaltung/logic.js";
 import { urlaubAnspruchStandardFest } from "../../../../../modules/verwaltung/urlaubSaisieFest.js";
 import { urlaubMaKonto } from "../../../../../modules/verwaltung/urlaubMaAnzeige.js";
@@ -142,8 +143,10 @@ export const MITARBEITER = {
       let sm; try { sm = schichtModell(e, { week: e.week, eins: weekEinsaetze(e.week), name: name(x), sd: x.sd, wochen: x.weeks }); } catch { sm = null; }
       const F = x.q.maFahrten, V = x.q.maFahrzeug, U = x.q.maUnterkunft, fgS = F ? fgDerSchicht(F.fahrten, { maId: maId(x), name: name(x), datum: tag, baustelle: e.baustelle }) : null, uh = U ? ukAm(x, U, tag) : null;
       const zuU = x.welt.mappe && x.welt.mappe.zurUnterschrift, sig = zuU && zuU.gemessen ? liste(zuU.liste).filter((y) => y.art === ZU_ART.UNTERSCHREIBEN).length : undefined;
+      const faehrt = sm && sm.fahrzeug ? !!sm.fahrzeug.du : !!e.auto;
       const K = maKette({
-        schicht: { datum: tag, von: txt(e.von), ort: txt(e.baustelle).split(" · ")[0], duFaehrst: sm && sm.fahrzeug ? !!sm.fahrzeug.du : !!e.auto, mit: sm && sm.fahrzeug ? liste(sm.fahrzeug.mit).map((m) => m.name).filter(Boolean).join(", ") : "" },
+        wagen: fgS ? fgS.fg.wagen : faehrt && V && V.fahrzeug ? wagenDerFahrt({ bestand: { fahrzeuge: [V.fahrzeug] }, fahrer: { id: maId(x), name: name(x) }, datum: tag }) : null,
+        schicht: { datum: tag, von: txt(e.von), ort: txt(e.baustelle).split(" · ")[0], duFaehrst: faehrt, mit: sm && sm.fahrzeug ? liste(sm.fahrzeug.mit).map((m) => m.name).filter(Boolean).join(", ") : "" },
         fahrt: !F ? undefined : fgS ? { binFahrer: !!fgS.binFahrer, abgesagt: !!fgS.abgesagt, fahrer: txt((fgS.fg.fahrer || {}).name) } : null,
         fahrzeug: !V ? undefined : V.fahrzeug, fuehrerschein: V ? fuehrerscheinStatus(V.fuehrerschein, new Date(`${tag}T12:00:00`)) : undefined,
         unterkunft: !U ? undefined : uh ? { name: txt(uh.unterkunft.name), bis: uh.belegung.bis } : null,

@@ -9,7 +9,7 @@ import { useEffect, useState } from "react";
 import { tt } from "../../../../i18n.js";
 import { STUFE_NAME } from "../../lesen/pupitre.js";
 import { pultPorten } from "../../../zwillingRegler/vernetzung/pultPorten.js";
-import { PULT_FEHLER, BEREICH_VON, BEREICH_MAX, grundOk, darfRegeln, stufenWahl, einzelPlan, bereichPlan, maximumPlanFuer, PROJEKTE_DOMAENE, planGroesse, planAnwenden, rueckPlan, rueckGrund } from "./regeln.js"; import { probeAn, probeAblauf, probeBereich } from "./probe.js"; import { ProbeBlick } from "./Probe.jsx";   /* P-A : planspiel:pupitre_probe_1218 (AUS : à l'octet) */
+import { nurAnsehen } from "../../../../lib/planspielRecht1223.js"; import { pultFehler, BEREICH_VON, BEREICH_MAX, grundOk, darfRegeln, stufenWahl, einzelPlan, bereichPlan, maximumPlanFuer, PROJEKTE_DOMAENE, planGroesse, planAnwenden, rueckPlan, rueckGrund } from "./regeln.js"; import { probeAn, probeAblauf, probeBereich } from "./probe.js"; import { ProbeBlick } from "./Probe.jsx";   /* P-A : planspiel:pupitre_probe_1218 (AUS : à l'octet) */
 
 export const REGELN_CSS = `.ps-pult .pp-regeln{margin:0 0 .875rem;background:var(--ps-kn,#13283A);border:1px solid #25435A;border-radius:.875rem;padding:.75rem}
 .ps-pult .pp-regeln h4{margin:0 0 .25rem;font-size:var(--fs-md,1rem)}
@@ -62,7 +62,7 @@ export function useRegler({ pult, profil, porten = null, neuLesen, aktiv = true,
     setLaeuft(null);
     if (r.gemacht.length && !rueck) setLetzte({ gemacht: r.gemacht, grund: String(g).trim() });
     if (rueck) setLetzte(r.fehler ? { gemacht: rueckPlanRest(letzte, r.gemacht), grund: letzte ? letzte.grund : "" } : null);
-    if (r.fehler) setMeldung({ ton: "fehler", text: `${tt(PULT_FEHLER[r.fehler.code] || "Nicht gespeichert — bitte erneut versuchen.")}${r.gemacht.length ? ` (${r.gemacht.length} ${tt("von")} ${planGroesse(plan)} ${tt("vorher gespeichert")})` : ""}` });
+    if (r.fehler) setMeldung({ ton: "fehler", text: `${tt(pultFehler(r.fehler.code) || "Nicht gespeichert — bitte erneut versuchen.")}${r.gemacht.length ? ` (${r.gemacht.length} ${tt("von")} ${planGroesse(plan)} ${tt("vorher gespeichert")})` : ""}` });
     else setMeldung({ ton: "ok", text: rueck ? `${tt("Zurückgenommen")}: ${r.gemacht.length}` : `${tt("Eingestellt")}: ${r.gemacht.length}` });
     if (!rueck) setGrund("");
     if (r.gemacht.length) { if (P.fertig) await P.fertig(); await neuLesen(); }
@@ -87,7 +87,7 @@ function rueckPlanRest(letzte, zurueck) {
 }
 /** La barre « Einstellen » au-dessus de la liste. `gruppe` : le Bereich ouvert (null pour Lohn). */
 export function ReglerLeiste({ r, gruppe }) {
-  if (!r.darf) return <p className="pp-hinweis">{tt(r.chefin ? "Einstellen gerade nicht möglich: der Server hat das Recht nicht bestätigt (Ketten-Regler aus oder nicht gelesen)." : "Einstellen: nur die Geschäftsführung.")}</p>;
+  if (!r.darf) return <p className="pp-hinweis">{tt(nurAnsehen(r.chefin ? "Einstellen gerade nicht möglich: der Server hat das Recht nicht bestätigt (Ketten-Regler aus oder nicht gelesen)." : "Einstellen: nur die Geschäftsführung."))}</p>;
   const busy = !!r.laeuft, lohnFrei = r.lohnFrei === true, allesTitel = r.ohneProjekte ? "Alles auf Maximum (außer Lohn und Projekte)" : "Alles auf Maximum (außer Lohn)";   // « … auf Maximum » ne parcourt que les 10 domaines : Lohn reste à part, même clé AN
   const bereichRegelbar = gruppe && BEREICH_VON[gruppe.id] && Number.isInteger(gruppe.autopilot);
   return (
