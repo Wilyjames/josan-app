@@ -383,3 +383,14 @@ Même clé `ressourcen:platz_1223`, éteinte. Jusqu'à 40rem de large. Base : `c
 - Kraftstoff : la Hochrechnung du mois reste avant les demandes.
 
 Images : `a4/platz-zwei-vorher-nachher-360.jpg`, `a4/platz-material-woche-360.jpg`, `a4/platz-fahrgemeinschaft-360.jpg`, `a4/platz-fg-eine-liste-360.jpg`.
+
+## Lot 15 : les deux restes, et « Ja, übernehmen » joué (23.12., 79381961d62)
+
+Même clé `ressourcen:platz_1223`, éteinte. Pas de migration.
+
+- **Material, Baustelle ouverte** : chaque position est une fiche avec le nom de ses champs ; aucun champ ne sort plus de l'écran à 360. Joué : quantité changée et enregistrée, ligne ajoutée. `App.jsx` : 2 endroits, nommés ; ma liste retirée, il est la base à l'octet.
+- **Kraftstoff** : « Kosten diesen Monat » (3,00 € · geschätzt 4,04 €, lisible fermé) et « Zusammen bearbeiten » viennent après les demandes.
+- **« Ja, übernehmen », joué jusqu'au bout** (chefin, 360) dans un monde inventé : lundi 28.12., trois personnes à la même Baustelle, sans Fahrgemeinschaft. Rückfrage « 1 Gruppe · 2 Fahrzeuge », Ja, « 1 Vorschlag » enregistré, puis « Bestätigen ». Rejoué clé éteinte le 29.12. jusqu'à l'enregistrement : mêmes mots. La troisième personne reste hors du groupe ; elle a un lit dans une Unterkunft, donc sans doute un autre départ.
+- **Trouvé, pas touché** : Fahrgemeinschaft et Einsatzleiter voient « Szenario A … » et reçoivent « Dafür fehlt dir das Recht » après l'avoir touché. Le refus du serveur est juste ou non : à décider. Si le droit reste ainsi, le bouton ne devrait pas leur être offert (`zwillingRegler/q6/FgSzenarioUebernehmen.jsx`).
+
+Image : `a4/platz-drei-360.jpg` (Material avant et après, Kraftstoff, Ja, übernommen).
