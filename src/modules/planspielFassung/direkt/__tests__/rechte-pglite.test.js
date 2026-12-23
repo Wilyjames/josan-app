@@ -54,5 +54,27 @@ describe('planspiel_lese_sicht_1223', () => {
     const R = await sichtLesen(client, 'material', b); expect(R.geprueft).toBe(true); expect(R.sicht.ist_zeiten).toBe('zu'); expect(Object.keys(R.sicht).sort()).toEqual([...b.tabellen, ...b.schluessel].sort())
     expect(Object.entries(R.sicht).filter(([, v]) => v === 'unbekannt').map(([k]) => k), 'une table nommée par un Teil n’existe pas').toEqual([])
   })
+  it('bien plus de clés que la porte n’en prend d’un coup (60)', async () => { const k = [...Array.from({ length: 150 }, (_, i) => `state:frei${i}`), ...KEYS], r = await sicht('chefin', [], k); expect(Object.keys(r.schluessel).length).toBe(155); expect(r.schluessel['state:rechnreg']).toBe('offen'); expect(r.schluessel['state:frei7']).toBe('leer') })
   it('rejouée deux fois, inverse deux fois', async () => { await W.exec(MIG); await W.exec(MIG); expect((await sicht('chefin')).tabellen.plan_wochen).toBe('offen'); await W.exec(INV); await W.exec(INV); expect(await zahl("select count(*) n from pg_proc where proname ~ '^planspiel_(lese_sicht|zeilen_vergleich|schluessel_zu|buero_aktiv)_1223'")).toBe(0); await W.exec(MIG) })
+})
+
+describe('planspiel_fassung_fakten_meine_1223 : mes faits, sans rien écrire', () => {
+  const lesen = (wer, f = 'planspiel_fassung_fakten_meine_1223') => als(W, wer, () => W.query(`select public.${f}() r`)).then((x) => x.rows[0].r), ids = (r) => r.fakten.map((x) => x.id).sort()
+  const F = [['p-el', '{einsatzleiter}', false], ['p-fz', '{fuhrpark}', false], ['p-lohn', '{lohn}', false], ['p-schutz', '{qm}', true], ['p-niemand', '{}', false]]
+  beforeAll(async () => {
+    await W.query("insert into public.app_config (key, value) values ('read_from', '{\"zwilling:zustand_1204\":\"an\"}') on conflict (key) do update set value = public.app_config.value || excluded.value")
+    const garde = (await W.query("select prosrc s from pg_proc where proname = 'zwilling_zustand_an'")).rows[0].s, k = [...garde.matchAll(/'([a-z0-9_]+:[a-z0-9_]+)'/g)].map((m) => m[1])
+    for (const x of k) await W.query("update public.app_config set value = value || jsonb_build_object($1::text, 'an') where key = 'read_from'", [x])
+    await W.exec('set session_replication_role = replica')
+    for (const [id, inh, g] of F) await W.query("insert into public.zwilling_fakten (id, quelle, herkunft, melder, regel, titel, daten, inhaber, geschuetzt, offen) values ($1, 'ereignis', 'probe', '{}', 'probe', $1, '{}', $2::text[], $3, true)", [id, inh, g])
+    await W.exec('set session_replication_role = origin')
+  })
+  it('chaque profil : exactement les faits que l’app lui donne (zwilling_fakten_lesen), dans la même forme que la direction', async () => {
+    for (const d of BUERO) { const a = await lesen(d), vor = (await W.query('select count(*)::int n from public.zwilling_fakt_klingel')).rows[0].n; expect(ids(a), d).toEqual(ids(await lesen(d, 'zwilling_fakten_lesen'))); expect((await W.query('select count(*)::int n from public.zwilling_fakt_klingel')).rows[0].n, d + ' : la lecture de l’app, elle, écrit').toBeGreaterThanOrEqual(vor) }
+    expect(ids(await lesen('fuhrpark'))).toContain('p-fz'); expect(ids(await lesen('fuhrpark'))).not.toEqual(expect.arrayContaining(['p-el'])); expect(ids(await lesen('fuhrpark'))).not.toContain('p-lohn'); expect(ids(await lesen('einsatzleiter'))).not.toContain('p-schutz')
+  })
+  it('n’écrit rien ; fermée au Mitarbeiter, au compte désactivé, sans profil, à l’anonyme', async () => {
+    await W.exec('delete from public.zwilling_fakt_klingel'); await lesen('fuhrpark'); expect((await W.query('select count(*)::int n from public.zwilling_fakt_klingel')).rows[0].n).toBe(0)
+    for (const w of ['ma', 'inaktiv', 'ohne', 'anon']) expect(await code(lesen(w)), w).toBe('42501')
+  })
 })

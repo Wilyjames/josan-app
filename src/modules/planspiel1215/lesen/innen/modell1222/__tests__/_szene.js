@@ -3,6 +3,7 @@
 import * as W from "../../../../../../lib/woche.js";
 import { dwKey } from "../../../../../durchfuehrung/logic.js";
 import { einsatzModellLesen, REGELN } from "../../../../host/innenModellEinsatz1222.js";
+import { durchfuehrungFlach } from "../../../../host/innenW1Lesen1222.js";
 
 export const HEUTE = "2026-12-16", KW = "2026-W51";
 export const NAMEN = { m1: "Anna Muster", m2: "Bert Beispiel", m3: "Carla Probe", m4: "Dario Demo", m5: "Eva Entwurf", m6: "Franz Fiktiv", m7: "Greta Vorlage", m8: "Hugo Modell", m9: "Ida Skizze", m10: "Jan Schablone", m11: "Kira Umriss" };
@@ -10,7 +11,7 @@ const sieben = (f) => Array.from({ length: 7 }, (_, d) => f(d));
 const kasten = (name, uhr, plan, x = {}) => ({
   titles: sieben((d) => (plan[d] ? name : "")), spur: x.spur || "", addr: "", soll: x.soll || null, mat: x.mat || [],
   days: sieben((d) => ({ uhrzeit: plan[d] ? uhr : "", status: (x.status && x.status[d]) || "", ln: "", anr: plan[d] && !x.ohneAuftrag ? "T-1" : "", kunde: "", marken: {} })),
-  pers: Array.from({ length: Math.max(0, ...Object.values(plan).map((p) => p.length)) }, (_, i) => ({ perDay: sieben((d) => (plan[d] && plan[d][i] ? { maId: plan[d][i], gemeldet: NAMEN[plan[d][i]], funktion: "" } : {})) })),
+  pers: Array.from({ length: Math.max(0, ...Object.values(plan).map((p) => p.length)) }, (_, i) => ({ perDay: sieben((d) => (plan[d] && plan[d][i] ? { maId: plan[d][i], gemeldet: NAMEN[plan[d][i]], funktion: x.soll ? x.soll[0].funktion : "" } : {})) })),
 });
 export const woche = () => ({ tag: "KW51", monday: "2026-12-14", blocks: [
   kasten("Bahnhof Musterstadt", "07:00-15:30", { 0: ["m1", "m2"], 1: ["m1", "m2"], 2: ["m1", "m2"], 3: ["m1", "m2"], 4: ["m1", "m2"] }, { soll: [{ funktion: "100 SI", anzahl: 2 }], mat: [{ tag: 2, artikelId: "a1", name: "Signalhorn", menge: 2, einheit: "Stk" }] }),
@@ -52,5 +53,6 @@ export function durchfuehrung() {
 export const regeln = async () => ({ ...await REGELN(), bestaetigungsTorLesen: () => ({}), bestaetigungsStand: (e) => !((e.maId === "m7" || e.maId === "m6") && e.tag === 4) });
 export async function modell({ basisWert = basis(), quellen = QUELLEN, profil = "einsatzleiter", rechte = RECHTE, heute = HEUTE, kw = null, sperren = [{ maId: "m5", datum: "2026-12-17" }, { maId: "m9", datum: "2026-12-16" }], ...o } = {}) {
   W.setDurchfuehrung(durchfuehrung());
-  return einsatzModellLesen(basisWert, { profil, heute, kw, rechte, an: () => true, regeln, jeLaden: async (d, b) => ({ ...b, ...(quellen[d] || {}) }), sperrenLaden: async (d, b) => (sperren ? { ...b, sperren } : b), ...o });
+  return einsatzModellLesen(basisWert, { profil, heute, kw, rechte, an: () => true, regeln, jeLaden: async (d, b) => ({ ...b, ...(quellen[d] || {}) }), sperrenLaden: async (d, b) => (sperren ? { ...b, sperren } : b),
+    durchLesen: async (b, r) => (r.includes("durchfuehrung") ? durchfuehrungFlach(b.weeks, durchfuehrung()) : undefined), ...o });
 }

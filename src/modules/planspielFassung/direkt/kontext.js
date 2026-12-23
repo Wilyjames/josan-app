@@ -38,13 +38,15 @@ const NETZ = /fetch|network|timeout|load failed|kein Netz|50[234]/i
 export function kontextNeu({ sb = null, jetzt = Date.now(), profil = 'chefin', alt: vorher = null } = {}) {
   const alt = vorher && vorher.profil === profil ? vorher : null   // un autre profil ne reprend rien : ce que l'un a lu, l'autre n'a peut-être pas le droit de le voir
   const { tag, uhr } = berlin(jetzt), merk = new Map()
-  const werte = new Map(alt ? alt.werte : []), zeiten = new Map(alt ? alt.zeiten : []), letzte = new Map(alt ? alt.letzte : [])
+  const werte = new Map(alt ? alt.werte : []), zeiten = new Map(alt ? alt.zeiten : []), letzte = new Map(alt ? alt.letzte : []), spuren = new Map(alt ? alt.spuren : [])
   const K = {
     sb, jetzt, profil, heute: tag, uhr, montag: montagVon(tag), kw: kwVon(tag), werte,
     /** Par nom livré : l'instant de sa lecture. */
     zeiten,
     /** Ce qui n'est plus lu, avec sa dernière valeur et SON heure : { wert, gelesen }. À montrer seulement avec cette heure. */
     letzte,
+    /** Par Teil : l'empreinte de ce qu'il pose dans l'app sans le livrer (voir `spur`, lauf.js). */
+    spuren,
     atmen: durchatmen, inScheiben,
     /** Un calcul partagé par plusieurs Teile, fait une seule fois par passage. Un échec n'est pas gardé : le suivant réessaie. */
     einmal(name, fn) { if (!merk.has(name)) { const p = Promise.resolve().then(fn); merk.set(name, p); p.catch(() => { if (merk.get(name) === p) merk.delete(name) }) } return merk.get(name) },

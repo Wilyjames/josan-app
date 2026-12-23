@@ -56,7 +56,7 @@ export function antraegeAuszug(roh) {
   return liste(roh.antraege).filter((a) => txt(a.id) && !a.geloescht && !PAIE_ANTRAG.test(txt(a.typ))).map((a) => {
     const r = istObj(a.schichtRef) ? a.schichtRef : null;
     return { id: txt(a.id), mitarbeiterId: txt(a.mitarbeiterId) || null, name: txt(a.name) || null, typ: txt(a.typ), status: txt(a.status), zielMitarbeiterId: txt(a.zielMitarbeiterId) || null, zielName: txt(a.zielName) || null,
-      kollegeAntwort: a.kollegeAntwort === "ja" || a.kollegeAntwort === "nein" ? a.kollegeAntwort : null, createdAt: tag(a.createdAt), anhang: !!txt(a.dateiId), einweisungBestaetigt: !!a.einweisungBestaetigt,
+      kollegeAntwort: a.kollegeAntwort === "ja" || a.kollegeAntwort === "nein" ? a.kollegeAntwort : null, createdAt: tag(a.createdAt), umgesetztAm: tag(a.umgesetztAm), anhang: !!txt(a.dateiId), einweisungBestaetigt: !!a.einweisungBestaetigt,
       schichtRef: r ? { weekTag: r.weekTag, block: r.block, tag: r.tag, pi: r.pi, datum: tag(r.datum) } : null };
   });
 }
@@ -167,7 +167,7 @@ export function projekteAuszug(roh, stand) {
   return liste(roh).filter((p) => txt(p.id) && !p.archiviert && !p.geloescht && !/abgeschlossen|archiv/i.test(txt(p.status))).map((p) => {
     const z = istObj(p.zeitraum) ? p.zeitraum : {}, b = stand(p);
     return { id: txt(p.id), titel: txt(p.titel) || txt(p.name) || txt(p.pnr) || null, baustellen: (Array.isArray(p.baustellen) ? p.baustellen : []).map(txt).filter(Boolean), von: tag(z.von), bis: tag(z.bis),
-      budget: b ? { gesamt: zahl(b.gesamt), verbraucht: zahl(b.verbraucht), quote: zahl(b.quote), stufe: txt(b.stufe) || null, stunden: zahl(b.stunden) } : null };
+      budget: b ? { gesamt: zahl(b.gesamt), verbraucht: zahl(b.verbraucht), quote: zahl(b.quote), stufe: txt(b.stufe) || null, stunden: zahl(b.stunden), stundenSoll: zahl(b.stundenSoll), mehr: zahl(b.mehr) } : null };
   });
 }
 export function nachtraegeAuszug(roh, projekte) {

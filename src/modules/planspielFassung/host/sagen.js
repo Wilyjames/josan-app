@@ -1,0 +1,20 @@
+// PLANSPIEL-FASSUNG · HÔTE — ce que la page dit quand quelque chose n'est pas lu : la règle (direkt/nichtGelesen.js) et les droits (direkt/rechte.js),
+//  mis dans la forme de la page : [{ was, grund?, stand?: ISO }]. PUR.
+//   · un refus du serveur n'est pas une panne, et il n'est jamais tu ; une ancienne valeur garde l'heure de SA lecture.
+import { nichtGelesenListe, nichtLesbar, SAGT, KEIN_RECHT, NICHT_GELESEN } from '../direkt/nichtGelesen.js'
+import { berichtMitRechten } from '../direkt/rechte.js'
+import { iso } from './protokoll.js'
+
+// un nom de livraison que personne ne livre (« AS ») devient son mot, ou se tait : jamais un code à l'écran
+const worte = (t) => [...new Set(t.split(', ').map((w) => (/^[A-Z][A-Z0-9_]*$/.test(w) || /^Z_/.test(w) ? (SAGT[w] || [])[0] : w)).filter(Boolean))].join(', ')
+export function sagen(bericht, teile, wann, rechte = null) {
+  const b = bericht.map((e) => (e.zustand === 'gesperrt' ? { ...e, zustand: 'fehler', grund: 'permission denied: ' + (e.grund || '') } : e)), grund = new Map(b.map((e) => [e.name, e.grund]))
+  const aus = nichtGelesenListe(b, teile, wann).map((x) => {
+    if (x.kurz === KEIN_RECHT) return { was: x.was, grund: KEIN_RECHT }
+    const fehlt = /Es fehlt: (.+?)\.(?: Letzter Stand|$)/.exec(x.satz), fw = fehlt ? worte(fehlt[1]) : '', g = fehlt ? (fw ? 'es fehlt: ' + fw : '') : nichtLesbar(grund.get(x.teil)).slice(NICHT_GELESEN.length).replace(/^: /, '')
+    return { was: x.was, ...(g ? { grund: g } : {}), ...(wann.has(x.teil) ? { stand: iso(wann.get(x.teil)) } : {}) }
+  })
+  if (rechte && rechte.geprueft === false) aus.push({ was: 'Rechte', grund: 'leere Stellen können verborgen sein' })
+  if (rechte && rechte.geprueft) for (const w of new Set(berichtMitRechten(b, teile, rechte).flatMap((e) => e.nichtSichtbar || []))) aus.push({ was: w, grund: KEIN_RECHT })
+  return aus
+}

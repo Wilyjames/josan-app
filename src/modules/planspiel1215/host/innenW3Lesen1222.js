@@ -20,14 +20,14 @@ export function innenModell1222An(an = schalterAn) { try { return an(INNEN_MODEL
 
 /** Ce que lit chaque lieu ; un profil lit la réunion de ses domaines. */
 const DOM = {
-  antraege: ["antraege", "abwesenheiten", "belege"], finanzen: ["rechnreg", "ergebnisse", "wirtschaft", "kostenOffen", "belege"], kommunikation: ["post", "postfach", "vonMitarbeitern", "antraege", "abwesenheiten", "unbestaetigt", "belege", "meldungen"], verwaltung: ["verwaltung", "personen", "belege"],
+  antraege: ["antraege", "abwesenheiten", "belege"], finanzen: ["rechnreg", "ergebnisse", "wirtschaft", "kostenOffen", "belege"], kommunikation: ["post", "postfach", "vonMitarbeitern", "antraege", "abwesenheiten", "unbestaetigt", "rueckzug", "belege", "meldungen"], verwaltung: ["verwaltung", "personen", "belege"],
   qm: ["abweichungen", "einweisungen", "schulungen", "unfaelle", "auditmappen", "belege"], signale: ["meldungen"],
   statistiker: ["kostenOffen", "ergebnisse", "befunde"], projektmanager: ["projekte", "nachtraege"], administrator: ["konten", "meldungen"],
 };
 export const W3_QUELLEN = Object.freeze({ ...DOM, master: DOM.administrator, chefin: [...DOM.antraege, ...DOM.finanzen, ...DOM.qm, ...DOM.signale, "nachtraege"].filter((n) => n !== "belege") });   // le Chefbüro décide ; les pièces sont dans leurs bâtiments
 /** L'écran qui ouvre chaque source (un seul suffit) ; null = la lecture juge elle-même. */
 //  Rechnungen : seulement les écrans qui montrent vraiment des factures ; Bilanz, Monat et Quartal n'en montrent aucune.
-export const W3_ANSICHTEN = Object.freeze({ antraege: ["antr"], abwesenheiten: ["abwesenheiten"], rechnreg: ["finanzen", "rentab"], ergebnisse: ["rentab", "defizit"], wirtschaft: ["projekte"], belege: ["datencenter"], kostenOffen: ["statzuord"], befunde: ["rentab"], post: null, postfach: ["showroom"], vonMitarbeitern: ["showroom"], unbestaetigt: ["unbest"],
+export const W3_ANSICHTEN = Object.freeze({ antraege: ["antr"], abwesenheiten: ["abwesenheiten"], rechnreg: ["finanzen", "rentab"], ergebnisse: ["rentab", "defizit"], wirtschaft: ["projekte"], belege: ["datencenter"], kostenOffen: ["statzuord"], befunde: ["rentab"], post: null, postfach: ["showroom"], vonMitarbeitern: ["showroom"], unbestaetigt: ["unbest"], rueckzug: null,
   verwaltung: ["dokumente"], personen: ["stamm", "dokumente"], abweichungen: ["abweichungen", "qmcockpit"], einweisungen: ["plan"], schulungen: ["schulungen"], unfaelle: null, auditmappen: ["auditmappe"], konten: ["stamm"], projekte: ["projekte"], nachtraege: ["projekte"], meldungen: null });
 /** Les droits d'écrire que les gestes demandent. */
 export const W3_BEREICHE = Object.freeze(["antraege", "abwesenheit", "nichtkonformitaet", "nichtkonformitaet_massnahme", "nichtkonformitaet_abschluss", "audit_mappe", "kosten", "ln", "nachtrag", "nachtrag_entscheiden", "projekte", "verwaltung", "plan", "nachrichten", "dateien"]);
@@ -45,9 +45,9 @@ const jahrVon = (tag) => ({ art: "jahr", von: `${tag.slice(0, 4)}-01-01`, bis: `
 /** Les lectures réelles (celles des écrans). Injectables, une à une, pour les bancs. */
 export const W3_LESER = Object.freeze({
   schluessel,
-  // la même lecture que l'écran « Kosten & Erlöse » (le livre de la Statistik la rejoue à l'identique)
+  // la lecture de l'écran « Kosten & Erlöse », sans la paie (AU-8.8) : ni taux, ni Konfig, ni Sonderfälle ; la somme déposée par Baustelle seulement
   async statistik(spanne) {
-    const { LESER_FUER_TEST } = await import("../../dokumentation/repository.js"), w = await LESER_FUER_TEST.statistik(spanne);
+    const { LESER_FUER_TEST } = await import("../../dokumentation/repository.js"), w = await LESER_FUER_TEST.statistik(spanne, { ohnePaie: true });
     const { leseFehlerFuer } = await import("../../../lib/leseFehler.js");
     return leseFehlerFuer(["state:finanzen", "state:rechnreg", "app:stammdaten"]) ? null : w;
   },
@@ -56,6 +56,7 @@ export const W3_LESER = Object.freeze({
     const { leseFehlerFuer } = await import("../../../lib/leseFehler.js");
     return leseFehlerFuer(["state:projekte", "state:nachtraege"]) ? null : w;
   },
+  lvDaten: async () => (await import("./projektVertrag1223.js")).lvDatenLesen(),
   wirtschaft: async (o) => { const { wirtschaftGemerkt } = await import("./wirtschaftLesen1222.js"); return (await wirtschaftGemerkt(o)).bild; },
   abweichungen: async (profil) => {
     const [N, R, V, F] = await Promise.all([import("../../../lib/audit/nichtkonformitaeten.js"), import("../../../lib/roles.js"), import("../../../lib/verlauf.js"), import("../../../lib/leseFehler.js")]);
@@ -75,6 +76,8 @@ export const W3_LESER = Object.freeze({
     return da.length ? da[0].state.data : null;
   },
   async konten() { const { supabase } = await import("../../../supabase.js"), { data, error } = await supabase.functions.invoke("admin-accounts", { body: { action: "list" } }); return error || !data || !Array.isArray(data.profiles) ? null : data.profiles; },
+  // les relances retirées après une réponse : totaux par jour, sept jours ; le serveur juge le droit (la direction). Aucune identité
+  async rueckzug(jetzt) { const { rueckzugLesen, rueckzugZeitraum } = await import("./KanalOrt1221.jsx"), r = await rueckzugLesen(rueckzugZeitraum(jetzt)); return r && r.gelesen === true ? r.zeilen : null; },
   belege: async (nur) => { const { belegeLesen } = await import("./innenW3Belege1222.js"); return belegeLesen(nur); },
   meldungen: async (profil) => { const { innenMeldungenLesen, sitzungsWer } = await import("./innenMeldungen1220.js"); return innenMeldungenLesen(sitzungsWer(profil)); },
 });
@@ -144,6 +147,7 @@ const LADEN = {
     const alt = K.weekEinsaetzeOhnePaie(w).filter((e) => (status.get(e.id) || {}).st === K.NICHT_GELESEN_STATUS);
     return A.unbestaetigtAuszug(R.unbestaetigteZeilen(w, status, { waState: wa, erinnerungen: erinner || {}, jetzt: new Date(c.jetzt) }), alt, K.weekEinsaetzeOhnePaie(w));
   },
+  rueckzug: async (c) => c.L.rueckzug(+new Date(c.jetzt)),
   verwaltung: async (c) => { const v = await c.verwaltung(); return v ? { typen: v.typen, dokumente: v.dokumente } : null; },
   schulungen: async (c) => { const v = await c.verwaltung(); return v && Array.isArray(v.schulungen) ? v.schulungen : null; },
   personen: async (c) => A.personenAuszug(await c.stammdaten()),
@@ -160,11 +164,10 @@ const LADEN = {
     return A.kontenAuszug((await import("../../stammdaten/kontenHotfix1213.js")).kontenPruefung({ konten, mitarbeiter: sd.mitarbeiter, heute: c.tag }));
   },
   async projekte(c) {
-    const w = await c.projekte(), P = await import("../../projekte/logic.js");
-    return w ? A.projekteAuszug(w.projekte, (p) => dSicher(() => {
-      const ist = P.projektIst({ weeks: w.weeks || [], projekt: p, katalogKunde: (w.kataloge || {})[p.kunde] || {}, heute: c.tag });
-      return { ...P.budgetStand(p, ist, (w.nachtraege || []).filter((n) => n && n.projektId === p.id)), stunden: ist.gesamtStunden };
-    })) : null;
+    const [w, lvDaten, V] = await Promise.all([c.projekte(), Promise.resolve().then(() => c.L.lvDaten()).catch(() => null), import("./projektVertrag1223.js")]);
+    if (!w) return null;
+    const von = V.projektVertrag(w, { lvDaten, heute: c.tag });   // les chiffres de l'écran Projekte (Auftragswert du LV, abgerufen, Stunden Ist / Soll)
+    return A.projekteAuszug(w.projekte, (p) => { const v = von(p); return v ? { ...v, stunden: v.stundenIst } : null; });
   },
   nachtraege: async (c) => { const w = await c.projekte(); return w ? A.nachtraegeAuszug(w.nachtraege, A.projekteAuszug(w.projekte, () => null)) : null; },
   // H.4 : les pièces reçues, par la lecture du Datencenter ; seulement les catégories du bâtiment ouvert
@@ -190,13 +193,13 @@ async function rechteKarte(profil) {
  * @param {object} quellen
  * @param {{ rechte?: string[], profil?: string, heute?: string, kw?: string, an?: Function, leser?: object, jetzt?: number }} o
  */
-export async function innenW3Quellen1222(domaene, quellen, { rechte = null, profil = null, heute = null, kw = null, an = schalterAn, leser = null, jetzt = Date.now() } = {}) {
+export async function innenW3Quellen1222(domaene, quellen, { rechte = null, profil = null, heute = null, kw = null, an = schalterAn, leser = null, merk: passage = null, jetzt = Date.now() } = {}) {
   if (!Object.prototype.hasOwnProperty.call(W3_QUELLEN, domaene) || !innenModell1222An(an) || !A.istObj(quellen)) return quellen;
   const g = kwGrenzen(A.txt(kw)), h = isoTag(heute) || null, tag = h && (!g || (h >= g.von && h <= g.bis)) ? h : (g && g.von) || h;
   const L = { ...W3_LESER, ...(leser || {}) }, merk = new Map();
   const einmal = (name, f) => () => { if (!merk.has(name)) merk.set(name, Promise.resolve().then(f)); return merk.get(name); };
   const spanne = tag ? monatVon(tag) : null;
-  const c = { domaene, quellen, rechte, profil, kw: g || null, tag: h || tag, jetzt, L, plan: einmal("plan", () => planAus(quellen)), statistik: einmal("statistik", () => (tag ? L.statistik(jahrVon(tag)) : null)), projekte: einmal("projekte", () => (spanne ? L.projekte(spanne) : null)),
+  const c = { domaene, quellen, rechte, profil, kw: g || null, tag: h || tag, jetzt, L, plan: einmal("plan", () => (passage ? passage.einmal(`plan|${passage.nr(quellen.weeks)}|${passage.nr(quellen.baustellen)}|${passage.nr(quellen.mitarbeiter)}`, () => planAus(quellen)) : planAus(quellen))), statistik: einmal("statistik", () => (tag ? L.statistik(jahrVon(tag)) : null)), projekte: einmal("projekte", () => L.projekte(null)),
     verwaltung: einmal("verwaltung", () => L.verwaltung()), stammdaten: einmal("stammdaten", () => L.schluessel("app:stammdaten")) };
   const namen = [...new Set(W3_QUELLEN[domaene])], neu = {};
   const werte = await Promise.all(namen.map((n) => {

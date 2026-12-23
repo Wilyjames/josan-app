@@ -2,7 +2,7 @@
 // Le vrai écran dans Chromium, le vrai moteur, une semaine inventée (_wennEinsWelt.js). Rien n'est écrit, rien ne sort de la page.
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { buendeln, chromiumOeffnen } from "../../../../__tests__/mod-gemeinsam-1111/_chromium.js";
-import { wahlWieder } from "../wennEinsOptionen1222.js";
+import { wahlWieder, ereignisseKey } from "../wennEinsOptionen1222.js";
 
 const EINGANG = `
 import { createElement as h } from "react";
@@ -50,5 +50,18 @@ describe("le choix après une relecture de l'app", () => {
     const r = await spielen(() => null);
     expect(r.fehler).toEqual([]); expect(r.nach).toEqual({ weg: "", hand: 1, an: [r.name] });
   }, 60000);
+  it("sans clic : la personne recommandée n'est plus libre → c'est dit, rien de coché, pas d'« Übernehmen » ; encore libre → rien ne bouge", async (ctx) => {
+    if (C.grund) return ctx.skip();
+    const p = await C.seite(skript), fertig = () => p.waitForSelector("[data-hand],[data-wo-weg]");
+    await p.evaluate(() => window.zeigen(null)); await fertig();
+    const vor = await p.evaluate(() => window.lage()); expect(vor).toMatchObject({ weg: "", hand: 1 }); expect(vor.an).toHaveLength(1);
+    await p.evaluate(() => window.zeigen(null)); await fertig(); expect(await p.evaluate(() => window.lage())).toEqual(vor);
+    const name = vor.an[0].replace("mit ", "").split(" ")[0]; expect(["Carla", "Dora"]).toContain(name);
+    await p.evaluate((x) => window.zeigen(x), name); await fertig(); const nach = await p.evaluate(() => window.lage());
+    expect(nach.weg).toContain("Die Empfehlung"); expect(nach.weg).toContain(name); expect(nach).toMatchObject({ hand: 0, an: [] });
+    await p.click("[data-wo-weg] button, [data-wo-option]"); expect(await p.evaluate(() => window.lage())).toMatchObject({ weg: "", hand: 1 });
+    expect(p.fehler).toEqual([]); await p.close();
+  }, 60000);
+  it("une autre semaine : l'ancien choix ne compte pas", () => { expect(wahlWieder({ ev: ereignisseKey([], "KW1"), inhalt: "y", name: "A" }, [], [{}], "KW2")).toBeNull(); });
   it("d'autres événements : l'ancien choix ne compte pas", () => { expect(wahlWieder({ ev: "x", inhalt: "y", name: "A" }, [], [{}])).toBeNull(); });
 });

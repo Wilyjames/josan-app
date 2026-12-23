@@ -62,7 +62,12 @@ const klasseRe = (k) => new RegExp("\\." + k + "(?![a-z0-9-])");
  *     si tout ce qui précède est `.sec-h` ;
  *   · le THÈME SOMBRE, où le blanc est justement la bonne couleur.
  */
+const FARBE = new Map();   // la feuille ne change pas pendant le banc : chaque classe est cherchée une fois (22.12 : le balayage entier dépassait 120 s)
 function letzteFarbe(klasse) {
+  if (!FARBE.has(klasse)) FARBE.set(klasse, farbeSuchen(klasse));
+  return FARBE.get(klasse);
+}
+function farbeSuchen(klasse) {
   const kr = klasseRe(klasse);
   const re = new RegExp("(^|[},;\\n])([^{}\\n]*\\." + klasse
     + "(?![a-z0-9-])[^{}\\n]*)\\{([^}]*)\\}", "g");

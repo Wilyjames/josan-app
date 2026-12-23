@@ -88,7 +88,9 @@ begin
     select coalesce(jsonb_object_agg(s.k, case when r.key is null then 'zu' when r.da is false then case when s.k = any (v_zu) then 'zu' else 'leer' end when r.quelle = 'eigen' then 'teil' else 'offen' end), '{}'::jsonb)
       into v_key
       from (select distinct k from unnest(p_schluessel) k where k is not null) s
-      left join public.kv_tabellen_lesen(p_schluessel) r on r.key = s.k;
+      left join (select l.key, l.da, l.quelle   -- la porte prend au plus 60 clés à la fois
+                   from (select array_agg(x.k) ks from (select k, (row_number() over (order by k) - 1) / 50 g from (select distinct k from unnest(p_schluessel) k where k is not null) d) x group by x.g) t
+                   cross join lateral public.kv_tabellen_lesen(t.ks) l) r on r.key = s.k;
   end if;
   return jsonb_build_object('tabellen', v_tab, 'schluessel', v_key);
 end
