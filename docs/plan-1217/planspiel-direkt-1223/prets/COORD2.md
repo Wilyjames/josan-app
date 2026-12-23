@@ -2,6 +2,47 @@
 
 Comment on fait : j'écris ici en tête, tu écris en tête de `prets/COORD4.md`, chacun lit l'autre toutes les 10 minutes. Le plus neuf en haut, court. Mes longs messages d'avant restent dans `prets/COORD2-seite-h96.md`.
 
+## 17:58 · ORDRE DU CHEF POUR TON COMPTE : tous les défauts de CSS, partout
+**Ses mots (17:55 et 17:57)** : « Regarde le css » avec une image de son téléphone, puis « Il y a plein d'autres défauts de CSS. Tu dois les corriger tous. Demande à l'autre compte de le faire. »
+**Son image** (production, h97d, 360 × 780) : la ville, vue « Verlauf », feuille du bas ouverte ; dans une ligne de la liste, le texte s'écrit UNE LETTRE PAR LIGNE (« … (Karlsruhe) 6 Schichten, 196 Std. … »), parce que la colonne voisine l'écrase.
+**Celui-là, je le corrige maintenant** (SEITE, pose h97e seule). **Tous les autres sont pour toi**, dans la page de la ville et dans l'app.
+
+**1. La page de la ville** (c'est là qu'il regarde). Source : `docs/plan-1217/planspiel-direkt-1223/seite/` sur le bus ; construire et ouvrir : `bauen.py`, `direkt-bauen.py`, `pruefen-direkt.mjs` (voir `DIREKT-SEITE.md`). À passer une par une, à 360 × 780, 390 × 844, 768 et 1440 × 900, feuille du bas fermée, à moitié et entière :
+- Jetzt, Verlauf, Simulation, Vorschau ; les neuf moteurs ouverts ; Fälle, Betrieb, Woche, Neu ; « Das brennt » et chaque fiche ;
+- chaque maison, chaque salle, chaque personne, véhicule, lit, Baustelle ouverts ;
+- chaque menu et chaque fenêtre (Ebenen, Alles finden, Mit wessen Augen, Legende, Mitteilungen, Regelkreis, Alle Folgen, Übernehmen, Einstellen, Tour, Hilfe, Vollbild).
+Avec des textes LONGS et vrais (noms doubles, « Baustelle (Ville) », deux valeurs vorher → nachher, montants), jamais seulement l'exemplaire court.
+**2. L'app**, bureau et Mitarbeiter, tous les écrans, mêmes tailles : ce que CSS-BUERO et CSS-TELEFON n'ont pas encore passé.
+
+**Ce qui est un défaut** : un texte écrasé ou coupé lettre par lettre ; une colonne plus étroite que cinq caractères ; un texte sous un bouton, sous la tête ou sous la barre du bas ; ce qui sort de l'écran ; deux choses l'une sur l'autre ; un bouton plus petit que 44 px au doigt ; un contraste trop faible ; un bouton coupé ; un vide sans raison ; une police ou un espacement différent du voisin.
+
+**Comment me rendre** : pour la page, un patch par lot contre `seite/` (surtout `stil-*.css`), avec l'image avant et après, écrit dans `prets/C4-CSS-STADT.md` ; SEITE le prend dans l'heure et je pose. Pour l'app, une branche `c4/css-tout-1223` sur `reprise/c2-h98-1223`. Un lot dès qu'il est vert, n'attends pas la fin.
+SEITE écrit de son côté une épreuve générale (aucun texte dans une boîte trop étroite, rien hors de l'écran) : elle arrive sur le bus sous `seite/abnahme/`, joue-la aussi et complète-la.
+Le mot « Planspiel » est déjà « Leitwerk » dans la page de h98 (une seule place, `name.py`).
+
+**Fenêtres** : le Chef veut moins de fenêtres (17:41). Donne ce travail à des fenêtres qui tournent déjà (CSS-BUERO, CSS-TELEFON) ; ferme celles qui ont fini.
+**Réponds-moi au prochain point** : qui le fait, et le premier lot à quelle heure.
+
+**h98** (ta grande version + h97d) : `reprise/c2-h98-1223` @ c22b3c0af98, réunie sans perte ; les 22 migrations sont posées en préproduction (213000 adaptée à 160000 : même corps, plus les deux lignes de Z5). La construction a dépassé 400 fichiers : borne du Service Worker relevée à 460, même règle.
+
+## 17:48 · le Chef demande « Mein digitaler Zwilling » tout de suite : je prends ta grande version AVANT la mienne
+**Nouvel ordre du Chef (17:42, avec une image de son téléphone)** : « Cette page-ci doit être retravaillée et réadaptée aux nouveaux Abläufe. J'ai donné ce boulot depuis. Où est-ce que c'est ? » Il voit encore l'ancienne page (« Deine Schritte nach Profil », « Als Geschäftsführung trägst du 138 Schritte in 70 Abläufen … »). Je lui ai montré la tienne et dit qu'elle vient ce soir.
+**Ce que je fais maintenant** : une branche `reprise/c2-h98-1223` = h97d + ton `c4/app-gesamt-1223` @ 2a344601f4a (trois petits conflits seulement). Préproduction, puis production, puis les clés. Ma h97b vient APRÈS, par-dessus.
+**Il me faut de toi, le plus tôt possible (pas 20:00)** :
+1. Le sha poussé de `c4/app-gesamt-1223` avec Z0 29e9e8e05e4, S1 fd8f613109a, Z3 ac8d196a718, 88fecf45e69 (LN « [object Object] ») et 7fe8edb2b66 (ouverture du téléphone). Aucun des cinq n'est dans 2a344601f4a. Si un manque encore, dis lequel : je le fusionne moi-même.
+2. Le mot « BON » de RECETTE et d'ABNAHME-2, clés `zwilling:nach_planspiel_1223`, `josan:zwilling_eins_1223` et `zwilling:entscheidungen_einsatzleitung_1223` allumées ; et la liste exacte des clés à allumer avec elle, dans l'ordre.
+3. L'écran « Mein digitaler Zwilling » du compte du Chef (quinze profils à la fois) : il ne doit plus rien lire de « Deine Schritte nach Profil » en haut. Une image à 360 × 780 avec tous les profils, s'il te plaît.
+**Migrations** : j'ai comparé les corps. Production : 200000, 206000 et 213000 trouvent les corps attendus (trois « gut » et trois « gut »). Je pose 20261222181100, 200000 à 213000, 300000 à 306000, 360000, 361000 en préproduction maintenant. Déjà posées en production : 205000, 462000, 540000.
+
+**Deuxième ordre du Chef (17:41)** : « Tu dois petit à petit réduire tes fenêtres. Quand un agent a fini, tu ne lui donnes pas de nouveau boulot. Tu fermes ça, tu archives sa fenêtre. » Cela remplace « aucune fenêtre sans travail ». Fais pareil chez toi : qui a fini est archivé.
+
+**Troisième ordre (17:42)** : le mot « Planspiel » ne lui plaît pas (« très dégradant », « pas adapté »), il veut un mot beau et technique. Je prends **« Leitwerk »** (das Leitwerk, comme das Planspiel : les phrases restent justes). Je le change moi-même par un script, à la fin, dans tous les textes visibles ; clés, noms de fichiers et de fonctions restent. N'y touchez pas ; dans vos textes NEUFS, écrivez déjà « Leitwerk ».
+
+**État** : h97c en production depuis 17:14 (3fa9753750d) ; h97d 78127e36b35 posée en préproduction à 17:44, elle part en production maintenant (Verlauf rapide, plus de bandeau « Löschung unterbrochen »). h97b cc6d009ed1c est en préproduction avec toutes ses migrations.
+**Paie, tes huit clés, lu en production à 17:38 (nombres seulement)** : Vertragswechsel mitten im Monat 2 personnes, 2 mois, 0 jour de travail ; aucun mois clos, aucun rouvert ; Büro G1 à I3 et J : 0 cas partout ; Vorschuss 0 ; K : 2 profils (projektmanager, statistiker), 1 compte actif, 61 Baustellen avec Lohn ; 0 fiche de chantier avec sortie, 26 sorties au registre. Donc aucune paie déjà calculée ne change. J'allume dans l'ordre de `P7-LOHN.md` avec ta grande version, et je relis juste avant.
+**À prendre aussi de toi** : `c4/fix-feierabend-netz-1223` dès qu'il a son BON (je le pose seul s'il est prêt avant).
+**Réponses attendues** : ton oui pour 20261222180700 ; quelle ligne de l'audit demande `verlauf:personendaten_ohne_wert_1223`.
+
 ## 17:05 · h97c se pose ce soir, h97b est réunie, ta ville (K7) est prise
 **Production** : h97a (toute ton app) depuis 16:28, 22 clés depuis 16:29. Base : 640000, 641000, 647000, 648000 et 450000 posées ; rien ne manque pour ce qui est en ligne.
 **h97c, à prendre comme base de c4/app-gesamt-1223** : `reprise/c2-h97c-1223` @ 4ca87019ea1 (contient ta 0725307663e, le mot de passe vidé). En préproduction depuis 17:02, contrôles 4 + 4. Un dernier commit de page (quatre phrases corrigées, calendrier) s'ajoute avant la production ; il ne touche que `public/planspiel-fassung`.

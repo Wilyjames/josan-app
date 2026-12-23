@@ -1,6 +1,6 @@
 {
- "am": "2026-12-23T16:15:44.857Z",
- "paket": "index-BrmjyViB.js",
+ "am": "2026-12-23T16:48:18.462Z",
+ "paket": "index-B-Pj_LS2.js",
  "migrationen": [
   "20260717000000",
   "20260717000001",
@@ -4106,31 +4106,6 @@
  },
  "funktionen": [
   {
-   "name": "backfill",
-   "version": 35,
-   "am": "2026-11-11T23:08:34.320Z"
-  },
-  {
-   "name": "tagesbericht-anhang-loeschen",
-   "version": 5,
-   "am": "2026-11-28T15:04:02.708Z"
-  },
-  {
-   "name": "push-dispatch",
-   "version": 16,
-   "am": "2026-12-23T12:37:10.716Z"
-  },
-  {
-   "name": "admin-accounts",
-   "version": 34,
-   "am": "2026-12-23T15:19:42.688Z"
-  },
-  {
-   "name": "lexoffice-tankbeleg",
-   "version": 10,
-   "am": "2026-12-14T17:20:18.086Z"
-  },
-  {
    "name": "assistent-ki",
    "version": 7,
    "am": "2026-11-11T17:02:03.910Z"
@@ -4159,6 +4134,31 @@
    "name": "notify",
    "version": 22,
    "am": "2026-12-23T12:37:06.443Z"
+  },
+  {
+   "name": "backfill",
+   "version": 35,
+   "am": "2026-11-11T23:08:34.320Z"
+  },
+  {
+   "name": "tagesbericht-anhang-loeschen",
+   "version": 5,
+   "am": "2026-11-28T15:04:02.708Z"
+  },
+  {
+   "name": "push-dispatch",
+   "version": 16,
+   "am": "2026-12-23T12:37:10.716Z"
+  },
+  {
+   "name": "admin-accounts",
+   "version": 34,
+   "am": "2026-12-23T15:19:42.688Z"
+  },
+  {
+   "name": "lexoffice-tankbeleg",
+   "version": 10,
+   "am": "2026-12-14T17:20:18.086Z"
   }
  ]
 }
