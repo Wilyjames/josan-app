@@ -1,4 +1,25 @@
-EN COURS · ligne 29, recette du direct · c2/direkt-abnahme-1223 @ 1ef256a622f · **le direct marche de bout en bout dans l'app montée, en 12 à 19 s aux deux derniers passages, au lieu de 5** · gestes de la page seule 18/18 à 1440 et 390
+EN COURS · ligne 29, recette du direct · c2/direkt-abnahme-1223 @ 1c8b5bbdb07 · **sur h96 @ 95a507a0713, tel quel, le direct marche de bout en bout, en 9 à 13 s au lieu de 5** · quatre autres mondes inventés 11/11 chacun · gestes de la page seule 18/18 à 1440 et 390
+
+## Dernier passage (23.12.) : h96 @ 95a507a0713 tel quel, hôte et bau dedans, aucune fusion de ma part
+| Quoi | 1440 (14/16) | 390 (13/16) |
+|---|---|---|
+| Zusage → lisible | **9,1 s** | **12,6 s** |
+| Absage → lisible | **12,3 s** | **10,8 s** |
+| « Neue Daten sind da » pendant une Probe, en moins de 5 s | vert | ROUGE (données trop tard) |
+| Panne dite par la page | vert, 5,2 s (avant : 24 s) | vert, 5,5 s (avant : 21 à 41 s) |
+| Tout le reste | vert | vert |
+
+Moteur seul : passage complet 28,7 s, 75 Teile, aucun en échec, 252 requêtes. Les plus lents : `bau` 12,2 s, `appstand` 6,5 s, puis `einst_wirkung`, `szenen` et `quellen` à 5,1 s. Après une Zusage : `quellen` 5,3 s, `einzel` 13,0 s, `bau` 20,9 s, `haeuser` 22,0 s, `kern` et `rest` 23,6 s. Un seul passage : l'écart d'un passage à l'autre reste de plusieurs secondes.
+
+## Réserve R1 · quatre autres mondes inventés, même h96 (`welten.mjs`)
+| Monde | Teile lus | Ville ouverte, « Direkt · Stand », aucun mot vide dans les quatre vues, bonne KW, aucune erreur (1440 et 390) |
+|---|---|---|
+| La semaine en cours n'est pas au plan | 75/75 en 25 s | vert · 0 / 0 Std., Baustellen 0 / 6 |
+| Aucun véhicule, aucune attribution | 75/75 en 28 s | vert |
+| 31.12.2026, KW 53 | 75/75 en 29 s | vert |
+| 01.01.2027, KW 53 | 75/75 en 29 s | vert |
+
+Ce que ces mondes ne prouvent pas : les gestes et le délai n'y sont pas rejoués, et les maisons n'y sont pas ouvertes une à une.
 
 ## Deux derniers passages (23.12., 04:22 à 04:42) : h96 @ 48fd4451927, plus hôte @ 80bbf0bbca3 et bau @ 7d647f545d0 (arbre local, jamais poussé)
 | Quoi | 1440 (12/16, puis 13/16) | 390 (12/16, puis 14/16) |
@@ -54,6 +75,10 @@ Réunion d'ESSAI, locale, jamais poussée : h96 @ f0f9ce72ec4 + hôte c2/direkt-
 - D5 · Bestätigt 337,5 Std. sur la carte : même cause que l'écart 3 de K9 (heures comptées seulement si toute l'équipe a confirmé), à vérifier après sa correction.
 - D6 · Vollbild à 390 : une fois, le premier appui est resté sans effet ; pas reproduit en 24 appuis et 4 passages.
 
+- **D7 · une phrase s'arrête sur « : » dans la carte du cas** (« TÜV abgelaufen am …: », « Übernahme nicht unterschrieben: », « Heute gültig: »), à chaque condition sans texte. Cause : `seite/teile/b4-meldung.js` ligne 5 écrit toujours `${q[0]}: ${q[1]}`, même si `q[1]` est vide ; même chose dans `title` → page (C2-PLAN-DESIGN).
+- **D8 · les pictogrammes au-dessus ne correspondent pas à la condition** : même ligne, `BEDIC[i]` prend l'image par la place dans la liste. Un TÜV passé montre une PERSONNE en rouge, et la voiture est grise ; un clic (`bed.` + place) vise la même mauvaise condition, lu dans le code, pas joué → page (C2-PLAN-DESIGN).
+- D9 · « Dran: Materialwirtschaft » pour un cas du Fuhrpark est juste (le Fuhrpark est absent, Material le remplace), mais « (für Fuhrpark) » ne s'affiche pas alors que `seite/uebergabe.js` sait l'écrire. Pistes non vérifiées : `dran` envoyé avant que les cas soient lus, ou au cadre qui va être échangé → hôte (C2-VITESSE).
+
 ## Défauts fermés
 - D1 · onglets de pièces couverts par l'ombre : corrigé par C2-PLAN-DESIGN, vérifié ici.
 - D2 · `muster/` sans `Z_profil` : la page démarre maintenant sans lui ; `seite-muster.sh` le fabrique par règle.
@@ -62,6 +87,6 @@ Réunion d'ESSAI, locale, jamais poussée : h96 @ f0f9ce72ec4 + hôte c2/direkt-
 Jusqu'à 78b2cfb3e16, `bank.mjs` rendait les colonnes `date` comme un instant (« 2026-12-28T00:00:00.000Z »), alors que PostgREST rend « 2026-12-28 ». Un Teil juste tombait alors en « Invalid time value » (vu avec `kom`, qui n'a rien). Corrigé dans ma branche : prenez ce `bank.mjs` si un Teil échoue sur une date.
 
 ## Rejouer
-- `KARTE=<bus>/docs/plan-1217/controle/CLES-CONTROLE-H94.tsv AN=planspiel:fassung_1223 BANK_TMP=<dossier> node scripts/planspiel-direkt-abnahme-1223/direkt.mjs` (parcours complet, environ 6 min par taille), `motor.mjs` (durées par Teil), `gesten.mjs` (gestes).
+- `KARTE=<bus>/docs/plan-1217/controle/CLES-CONTROLE-H94.tsv AN=planspiel:fassung_1223 BANK_TMP=<dossier> node scripts/planspiel-direkt-abnahme-1223/direkt.mjs` (parcours complet, environ 6 min par taille), `motor.mjs` (durées par Teil), `gesten.mjs` (gestes), `WELT=leer|ohnefahrzeug` ou `UHR=2026-12-31T09:00` avec `welten.mjs` (autres mondes).
 - La page doit être dans `public/planspiel-fassung/` avant le build : `seite-muster.sh <bus> <dossier>` puis `direkt-bauen.py`.
 - `bank-direkt.mjs` : le banc à plusieurs écrans avec temps réel, utilisable par toutes les lignes.
