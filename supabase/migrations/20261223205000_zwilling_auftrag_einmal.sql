@@ -20,12 +20,29 @@ alter table public.zwilling_auftraege
   add column if not exists reserviert_bis timestamptz,
   add column if not exists reserviert_mal int not null default 0;
 
+-- un Stopp retient-il cet ordre ? Celui du Bereich arrête tout ; celui de la Selbstständigkeit (niveau 1 du Bereich), ce que personne n'a accordé (niveau 4).
+-- vernetzung_stufe ne dit « selbst_stopp » que si l'Ablauf a son propre niveau ; quand il tient le sien de son Bereich, il faut lire le Bereich : c'est fait ici.
+create or replace function public.zwilling_stopp_haelt(a public.zwilling_auftraege)
+returns boolean language plpgsql stable security definer set search_path = '' as $$
+declare
+  v jsonb := public.vernetzung_stufe(a.ablauf, a.schritt, null, null, null, 0);
+  v_dom text;
+begin
+  if v ->> 'quelle' = 'stopp' then return true; end if;
+  if a.stufe < 4 or not public.zwilling_selbst_stopp_deckel_an() then return false; end if;
+  if v ->> 'deckel_quelle' = 'selbst_stopp' then return true; end if;
+  v_dom := (select d.domaene from public.zwilling_ablauf_domaene d where d.ablauf_id = a.ablauf);
+  return coalesce(public.zwilling_selbst_wert(coalesce(public.autopilot_bereich(v_dom), case when v_dom = 'projekte' then 'projekte' end)) = 1, false);
+end;
+$$;
+revoke all on function public.zwilling_stopp_haelt(public.zwilling_auftraege) from public, anon, authenticated;
+grant execute on function public.zwilling_stopp_haelt(public.zwilling_auftraege) to service_role;
+
 create or replace function public.zwilling_auftrag_einmal_reservieren(p_id uuid, p_sekunden int default 120)
 returns jsonb language plpgsql volatile security definer set search_path = '' as $$
 declare
   ich uuid;
   a public.zwilling_auftraege;
-  v_st jsonb;
   v_jetzt timestamptz;
 begin
   if not public.vernetzung_ausfuehrer_an() then raise exception 'Ausführer ist aus' using errcode = '55000'; end if;
@@ -36,9 +53,8 @@ begin
   v_jetzt := clock_timestamp();   -- après l'attente du verrou, pas l'heure du début de l'appel
   if a.status <> 'faellig' then return jsonb_build_object('reserviert', false, 'grund', 'schon', 'status', a.status); end if;
   if a.reserviert_bis > v_jetzt then return jsonb_build_object('reserviert', false, 'grund', 'laeuft', 'bis', a.reserviert_bis); end if;
-  -- le Stopp, relu juste avant d'écrire : celui du Bereich arrête tout ; celui de la Selbstständigkeit, ce que personne n'a accordé (niveau 4)
-  v_st := public.vernetzung_stufe(a.ablauf, a.schritt, null, null, null, 0);
-  if v_st ->> 'quelle' = 'stopp' or (a.stufe = 4 and v_st ->> 'deckel_quelle' = 'selbst_stopp') then
+  -- le Stopp, relu juste avant d'écrire
+  if public.zwilling_stopp_haelt(a) then
     return jsonb_build_object('reserviert', false, 'grund', 'stopp');
   end if;
   update public.zwilling_auftraege set reserviert_marke = gen_random_uuid(), reserviert_von = ich,
