@@ -44,7 +44,7 @@ export function berechnetNeu({ wer, laden = teileLaden, lauf, horcher = null, ab
   const hoerer = new Set(), setz = (neu) => { if (!lebt) return; S = { ...S, ...neu }; if (S.gelesen != null) MERK = { wer, wert: { ganz, stand: { FAELLE: S.FAELLE, DRAN: S.DRAN, gelesen: S.gelesen } } }; for (const f of [...hoerer]) { try { f(); } catch (e) { console.error(e); } } };
   const halt = () => { lebt = false; hoerer.clear(); clearTimeout(uhr); for (const f of [abRuhe, abSicht]) if (typeof f === "function") f(); if (H) H.stop(); if (D) D.halt(); };
   const fertig = (r) => {
-    if (!lebt) return; if (!gilt()) { halt(); return; }
+    if (!lebt) return; if (!gilt()) { halt(); return; } if (S.roh || S.leer) setz({ roh: null, leer: false });
     const w = r.K ? r.K.werte : new Map(), F = w.get("FAELLE") || null, d = w.get("DRAN") || null;
     // tombé cette fois : la valeur d'avant reste, avec SON heure ; jamais une vieille valeur sous l'heure d'aujourd'hui
     if (F && d) { const x = { FAELLE: F, DRAN: d, gelesen: r.K.jetzt }; ganz = !(r.nichtGelesen || []).length; setz({ ...x, frisch: true, rechnet: false }); if (ablage && ganz) Promise.resolve().then(() => ablage.ablegen(x)).catch(() => {}); return; }
@@ -52,6 +52,8 @@ export function berechnetNeu({ wer, laden = teileLaden, lauf, horcher = null, ab
     if (S.gelesen != null) { setz({ frisch: false, rechnet: false }); return; }
     setz({ FAELLE: F, DRAN: d, gelesen: F || d ? r.K.jetzt : null, frisch: false, rechnet: false });
   };
+  /** L'état frais de l'app, dès qu'il est lu et tant que rien n'est montré. */
+  const stueck = (x) => { if (lebt && gilt() && S.gelesen == null && x.werte && x.werte.AS) setz({ roh: { AS: x.werte.AS, jetzt: x.gelesen } }); };
   const gefallen = (e) => { console.warn("[zwilling-neu] berechnete Fälle:", String((e && e.message) || e).slice(0, 200)); setz({ rechnet: false }); };
   /** Refaire ce qui attend, si quelqu'un regarde. */
   const weiter = () => {
@@ -66,8 +68,8 @@ export function berechnetNeu({ wer, laden = teileLaden, lauf, horcher = null, ab
   const los = async () => {
     try {
       const { teile } = await laden(); if (!lebt) return;
-      const d = lauf({ teile, fertig }); D = d; if (horcher) H = horcher({ tabellen: [...new Set(teile.flatMap((t) => t.tabellen))], wecken: noetig });
-      await geholt; if (!lebt || gelaufen) return;
+      const d = lauf({ teile, fertig, stueck }); D = d; if (horcher) H = horcher({ tabellen: [...new Set(teile.flatMap((t) => t.tabellen))], wecken: noetig });
+      await geholt; if (!lebt || gelaufen) return; if (S.gelesen == null) setz({ leer: true });   // rien de gardé : un écran peut montrer une première liste en attendant (entscheidung/schnell.js)
       const alter = ganz && S.gelesen != null ? jetzt() - S.gelesen : Infinity;
       if (offen || alter >= FRISCH_MS) { noetig(["*"]); return; }
       setz({ frisch: true, rechnet: false }); uhr = setTimeout(() => noetig(["*"]), FRISCH_MS - alter);

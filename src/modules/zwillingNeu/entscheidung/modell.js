@@ -49,6 +49,11 @@ function lesen(o) {
   return { personen: [...personen.values()], fahrzeuge: eins(fahrzeuge), fahrten: eins(fahrten), betten: eins(betten), schichten: [...schichten.values()], ganz };
 }
 
+/** Le problème est un véhicule : un Weg qui n'en nomme aucun ne le règle pas. Parc lu = aucun ne convient ; « nicht gelesen » seulement si la lecture a manqué. "" = un véhicule est nommé. */
+export function ohneWagen(o, f = lesen(o)) {
+  if (f.fahrzeuge.some((x) => x !== NICHT && x !== "kein Fahrzeug nötig")) return "";
+  return o.fahrzeugeBis === null || f.fahrzeuge.includes(NICHT) ? "Fahrzeug nicht gelesen." : `Kein freies Fahrzeug${o.fahrzeugeBis ? ` bis ${o.fahrzeugeBis}` : ""}.`;
+}
 /** Pourquoi ce Weg ne peut plus être choisi ; "" = il peut. `jetzt` : minutes depuis 1970, comme les Schichten du moteur. */
 export function unmoeglich(o, { jetzt, gesperrt = new Set() }, f = lesen(o)) {
   if (!L(o.schritte).length) return "Es gibt keinen Schritt dafür.";
@@ -93,16 +98,16 @@ export function entscheidungAus(f, { jetzt, profil = null, liegtBei = null, kost
   if (!f || !f.id || !MIT_WAHL.has(txt(f.sorte))) return null;
   const gesperrt = new Set(), kand = f.rechnung && /\|(\d+)\|(\d+)$/.exec(txt(f.rechnung.kand));
   if (kand) for (const k of L(f.ersatz && f.ersatz.ausgeschlossenBsp)) gesperrt.add(`schicht:${kand[1]}-${kand[2]}|${txt(k.personId)}`);
-  const wege = [], raus = [];
-  optionen.forEach((o, i) => { const g = unmoeglich(o, { jetzt, gesperrt }); if (g) raus.push({ titel: wegTitel(o.titel, lesen(o).personen, []), grund: fkt(g) }); else wege.push(wegAus(o, i, kosten, AUTO.test(txt(f.sorte)), heute)); });
+  const wege = [], raus = [], auto = AUTO.test(txt(f.sorte)); let wagen = "";
+  optionen.forEach((o, i) => { let g = unmoeglich(o, { jetzt, gesperrt }); if (!g && auto) { g = ohneWagen(o); wagen ||= g; } if (g) raus.push({ titel: wegTitel(o.titel, lesen(o).personen, []), grund: fkt(g) }); else wege.push(wegAus(o, i, kosten, auto, heute)); });
   const wer = txt(liegtBei && liegtBei.profil) || txt(f.zustaendig), fuer = txt(liegtBei && liegtBei.fuer), folgen = L(f.folgen).map((x) => ({ text: fkt(x.was), stunden: x.stunden ?? null, zustand: txt(x.zustand) })).filter((x) => x.text);
   const bisMin = f.fristMin ?? null, ohne = f.ohneOption, tag = (/^\d\d\.\d\d\.\d{4}/.exec(txt(f.frist)) || [])[0];   // le jour est déjà dit par l'échéance : pas une seconde fois dans le titre
   const vorbei = bisMin != null && bisMin <= jetzt, sch = schichtenVon(f, { min: jetzt, minuteVon }), k = klar(f, sch, { min: jetzt, heute }), alt = fkt(f.titel);
-  return { id: txt(f.id), sorte: txt(f.sorte), titel: k.titel || (tag ? alt.replace(` am ${tag}`, "") : alt), was: k.was || satz(f.was), warum: satz(f.ursache), mittel: mittelVon(f), verlust: heute ? verlustVon(f.stunden, zeitraumVon(f, { minuteVon }, heute), wege) : "", gruppe: gruppeVon(f, sch), beginn: sch.length ? sch[0].von : null, bisWort: heute && fristWort(f.fristIso, { heute, vorbei }) || (txt(f.frist) ? `${vorbei ? "überfällig seit" : "bis"} ${txt(f.frist)}` : "ohne Frist"), wo: txt(f.baustelle), bis: txt(f.frist), bisIso: txt(f.fristIso), bisMin, vorbei, dringend: bisMin != null && bisMin - jetzt < TAG,
+  return { id: txt(f.id), sucht: f.sucht === true, sorte: txt(f.sorte), titel: k.titel || (tag ? alt.replace(` am ${tag}`, "") : alt), was: k.was || satz(f.was), warum: satz(f.ursache), mittel: mittelVon(f), verlust: heute ? verlustVon(f.stunden, zeitraumVon(f, { minuteVon }, heute), wege) : "", gruppe: gruppeVon(f, sch), beginn: sch.length ? sch[0].von : null, bisWort: heute && fristWort(f.fristIso, { heute, vorbei }) || (txt(f.frist) ? `${vorbei ? "überfällig seit" : "bis"} ${txt(f.frist)}` : "ohne Frist"), wo: txt(f.baustelle), bis: txt(f.frist), bisIso: txt(f.fristIso), bisMin, vorbei, dringend: bisMin != null && bisMin - jetzt < TAG,
     stunden: f.stunden ?? null, profil: wer, profilName: `${PROFIL_NAME[wer] || NICHT}${fuer ? ` (vertritt ${PROFIL_NAME[fuer] || fuer})` : ""}`, meine: !!profil && wer === profil, folgen, folge: folgen.find((x) => SCHLIMM.has(x.zustand)) || folgen[0] || null,
     faelltAus: L(f.rechnung && f.rechnung.ev).filter((x) => x.art === "ausfall" && f.person && String(x.personId) === String(f.personId)).map((x) => ({ name: txt(f.person), id: txt(x.personId), von: x.von, bis: x.bis })),
-    wege: wege.sort((a, b) => (b.gerettet ?? -1) - (a.gerettet ?? -1) || a.nr - b.nr), raus, ohneWeg: wege.length ? null : { text: ohne && ohne.text === NICHT ? "Die Wege sind nicht gelesen." : "Die App findet keinen möglichen Weg.", gruende: eins([...L(Array.isArray(ohne) ? ohne : ohne && ohne.gruende).map(fkt), ...raus.map((r) => `${r.titel}: ${r.grund}`)]) },
-    ziel: L(f.gesten).find((g) => g && g.ziel) || null, ziele: zieleVon(f, griffe, wege.length > 0, wege.length > 0 && wege[0].schichten.some((s) => s.fahrzeug)), vorschlag: fallsWort(f), weitere: txt(f.weitere) };
+    wege: wege.sort((a, b) => (b.gerettet ?? -1) - (a.gerettet ?? -1) || a.nr - b.nr), raus, ohneWeg: wege.length ? null : { text: ohne && ohne.text === NICHT ? "Die Wege sind nicht gelesen." : wagen || "Die App findet keinen möglichen Weg.", gruende: eins([...L(Array.isArray(ohne) ? ohne : ohne && ohne.gruende).map(fkt), ...raus.map((r) => (r.grund === wagen ? `${r.titel}, aber ohne Fahrzeug.` : `${r.titel}: ${r.grund}`))]) },
+    ziel: L(f.gesten).find((g) => g && g.ziel) || null, ziele: zieleVon(f, griffe, wege.length > 0, wege.length > 0 && wege[0].schichten.some((s) => s.fahrzeug), auto), vorschlag: fallsWort(f), weitere: txt(f.weitere) };
 }
 
 /**
@@ -116,7 +121,7 @@ export function entscheidungen({ FAELLE, jetzt, profil = null, dran = null, minu
   const min = Math.floor(jetzt / 60000), heute = berlin(jetzt).tag, offen = [];
   for (const f of FAELLE.faelle) { const m = /^(\d{4}-\d\d-\d\d)(?:T(\d\d:\d\d))?/.exec(txt(f && f.fristIso)), e = entscheidungAus(m ? { ...f, fristMin: minuteVon(m[1], m[2] || "23:59") } : f, { jetzt: min, profil, liegtBei: dran && dran.get(f.id), kosten, heute, minuteVon }); if (e) offen.push(e); }
   offen.sort((a, b) => a.gruppe - b.gruppe || (a.gruppe ? 0 : a.beginn - b.beginn) || (a.bisMin ?? 9e15) - (b.bisMin ?? 9e15) || Number(b.meine) - Number(a.meine) || 0);
-  return { offen, nichtGelesen: L(FAELLE.nichtGelesen).map((x) => txt(x.sorte)).filter(Boolean) };
+  return { offen, vorlaeufig: FAELLE.vorlaeufig === true, nichtGelesen: L(FAELLE.nichtGelesen).map((x) => txt(x.sorte)).filter(Boolean) };
 }
 
 /** Ce qui a été décidé, dans le Planspiel ou ici : la même liste (ENTSCHIEDEN.wahlen), avec l'issue observée ensuite. null = nicht gelesen. */
