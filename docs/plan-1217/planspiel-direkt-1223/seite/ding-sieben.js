@@ -45,7 +45,7 @@ const SIEBEN = (() => {
   }
   ACT.dkFehlt = (n, v, w) => { const ref = /^\d+$/.test(v) ? +v : v, k = DK.von(ref); if (!k) return; const d = k.sd ?? (typeof ref === 'number' ? ref : null); if (/^f\d+$/.test(w)) { const q = DK.luecken(k)[+w.slice(1)]; return q && blatt(`${q.l.join(', ')}: nicht eingetragen`, d, `${q.wo}. Danach steht es auch hier.`); } const f = d != null && fall(d), x = f && f.lage && L(f.lage.fehlt).find(y => y.frage === w); return blatt(`${FEHLT[w]}: nicht eingetragen`, d, 'Die App hat dazu nichts gelesen. Sobald es dort steht, steht es auch hier.', x && x.geste); };
   /** Ein Ort der App aus D1.inf („/?ort=…“): über den Weg der App, nie als roher Link */
-  ACT.dkOrt = (n, v, w) => { const x = L(L(DATEN.inf)[+v])[+w], m = x && /[?&]ort=([^&]+)/.exec(String(x[3] || '').replace(/&amp;/g, '&')); if (m) GESTEN.hin([decodeURIComponent(m[1]), 'Wochenplan', 1]); };
+  ACT.dkOrt = (n, v, w) => { const x = L(L(DATEN.inf)[+v])[+w], m = x && /[?&]ort=([^&]+)/.exec(String(x[3] || '').replace(/&amp;/g, '&')); if (m) GESTEN.hin([decodeURIComponent(m[1]), { note: 'Notation', sipla_stand: 'Sicherungsplan', worum: 'die Sache selbst' }[x[0]] || 'Wochenplan', 1]); };
   return { von, html, info, fall, griff, NAME };
 })();
 window.SIEBEN = SIEBEN;   // für die Probe (abnahme/test-35)
