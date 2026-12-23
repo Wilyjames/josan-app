@@ -71,7 +71,7 @@ export function neuUntenCss() {
 
 /** La feuille, posée dans le fil d'Ariane. AUS → null (aucun nœud). */
 export function neuUntenStil({ an = neuUntenAn } = {}) {
-  const unten = infoUnten(), platz = platzStil(), info = unten && platz ? <>{unten}{platz}</> : unten || platz;   // css:info_unten_1223 (CSS-BUERO, 23.12) : AUS → null, rien ne change
+  const info = infoUnten() || platzStil();   /* allumée, la carte est en bas : aucune place à garder en haut */   // css:info_unten_1223 (CSS-BUERO, 23.12) : AUS → null, rien ne change
   if (!an()) return info;
   const stil = <style data-neu-unten="">{neuUntenCss()}</style>;
   return info ? <>{stil}{info}</> : stil;
