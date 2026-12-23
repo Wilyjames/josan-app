@@ -86,6 +86,10 @@ describe('Kopie des Geräts im Dauerlauf', () => {
     let gut = false, n = 0, still = 0; const gefragt = [], t = [T('quellen', [], ['Q'], ['app_config'], async (K, { geaendert }) => { n++; gefragt.push(geaendert); return { Q: gut } }, { nochmal: (r) => !r.Q }), T('d1', ['Q'], ['D1'], [], async (K) => ({ D1: K.Q })), T('still', [], ['D2'], ['schichten'], async () => { still++; return { D2: 1 } })]
     const { d, st } = bau({ teile: t, wiederMs: [60] }); await d.start(); await warte(90); gut = true; await warte(250); expect(st.at(-1).K.werte.get('D1')).toBe(true); expect(gefragt.at(-1)).toEqual(['nochmal:quellen']); expect(still).toBe(1); const bis = n; await warte(150); expect(n).toBe(bis); d.halt()
   })
+  it('nach einem langen Ausfall fehlt noch eine Quelle: Sie wird nach der kurzen Wartezeit gefragt, nicht nach der langen', async () => {
+    let lage = 0; const t = [T('quellen', [], ['Q'], ['app_config'], async () => { if (lage === 0) throw new Error('Failed to fetch'); return { Q: lage++ > 1 } }, { nochmal: (r) => !r.Q })]
+    const { d, st } = bau({ teile: t, wiederMs: [40, 40, 100000] }); await d.start(); await warte(250); expect(st).toHaveLength(3); lage = 1; await d.start(); await warte(200); expect(st.at(-1).K.werte.get('Q')).toBe(true); d.halt()
+  })
   it('nach dem Ende hört niemand mehr zu', async () => { const { d, st } = bau(); netz.aus = () => true; await d.start(); d.halt(); netz.aus = () => false; for (const k of Object.keys(netz.wert)) await lies(k); await warte(30); expect(st).toHaveLength(1) })
   it('ohne Ausfall liest der Durchgang genau so oft wie vorher', async () => { const { d } = bau(); await d.start(); expect(netz.rufe).toBe(3); d.halt() })
 })

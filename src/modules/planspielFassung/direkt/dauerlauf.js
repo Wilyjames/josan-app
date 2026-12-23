@@ -25,7 +25,7 @@ export const WIEDER_MS = Object.freeze([10000, 30000, 60000, 300000]), GLEICH_MS
 
 export function dauerlaufNeu({ teile: alle, kontext, fertig = null, stueck = null, melde = null, ruheMs = 400, ruheMaxMs = 2000, gleichzeitig = 3, maxMs, wiederMs = WIEDER_MS, atmen, fenster = true, zeuge = zeugeNeu, auf = aufLeseFehler, wieder: daWieder = wiederDa } = {}) {
   const teile = vorn(alle), lesend = (sb, fn) => (fenster ? mitLeseFenster(sb, fn) : fn())
-  let K = null, bericht = null, reihe = new Map(), laeuft = null, ganz = false, tab = new Set(), neuLesen = false, ruhe = null, seit = 0, wieder = null, fehlschlaege = 0, steuer = null, aus = false, paesse = 0, ganzNachholen = false, nurTeil = false, kopie = []
+  let K = null, bericht = null, reihe = new Map(), laeuft = null, ganz = false, tab = new Set(), neuLesen = false, ruhe = null, seit = 0, wieder = null, fehlschlaege = 0, steuer = null, aus = false, paesse = 0, ganzNachholen = false, nurTeil = false, kopie = [], warKaputt = false
   const luecken = new Map()   // Teil → les clés tombées qu'il a dites lui-même : sa valeur reste, avec son trou, jusqu'à ce qu'elles se lisent de nouveau
   const halb = new Set()      // Teile qui rendent une réponse avec des sources à redemander (leur `nochmal(…)`)
   const nochmal = () => { for (const l of luecken.values()) for (const k of l) tab.add('app_state#' + k); for (const n of halb) tab.add('nochmal:' + n); neuLesen = true; los() }
@@ -68,7 +68,9 @@ export function dauerlaufNeu({ teile: alle, kontext, fertig = null, stueck = nul
         if (aus) break; letzter = { K, bericht: bericht || [], fehler: [String((e && e.message) || e).slice(0, 200)], ms: 0, gelesen: K ? K.jetzt : null, teilweise: false, nichtGelesen: [], gescheitert: true }; ganzNachholen = g || !K; for (const x of t) tab.add(x)
       }
       if (fertig) try { await fertig(letzter) } catch { /* l'écran ne casse pas la lecture */ }
-      const schlecht = letzter.gescheitert || letzter.bericht.some((e) => e.zustand === 'fehler') || luecken.size > 0 || halb.size > 0
+      const kaputt = letzter.gescheitert || letzter.bericht.some((e) => e.zustand === 'fehler'), schlecht = kaputt || luecken.size > 0 || halb.size > 0
+      if (!kaputt && warKaputt) fehlschlaege = 0   // le serveur répond de nouveau : le reste se redemande vite, pas au rythme de la longue panne
+      warKaputt = kaputt
       if (!schlecht) fehlschlaege = 0
       else if (wiederMs.length) {
         // la clé se lit déjà de nouveau (un accroc, peut-être la lecture d'un autre écran) : une relecture tout de suite, une seule fois ; ensuite les délais ordinaires
