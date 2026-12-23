@@ -222,7 +222,9 @@ export function wasLiegtBei({ profil, personId = null, teile = {}, jetzt }) {
     if (eigen) { vertagt.push({ ...e, spaeterBis: eigen }); continue; }
     if (!deckt.length && dort.length) continue;
     for (const f of deckt) { weg.add(f); e.ids.push(...f.ids); e.spaeter.push(...f.spaeter); }
-    if (deckt.length) { e.anzahl = deckt.reduce((n, f) => n + f.anzahl, 0); e.rang = Math.max(e.rang, ...deckt.map((f) => f.rang)); e.dringend = e.dringend || deckt.some((f) => f.dringend); }
+    if (deckt.length) { e.anzahl = deckt.reduce((n, f) => n + f.anzahl, 0);
+      // la Meldung compte des Zusagen (une par personne et Schicht), le cas des Schichten : les deux nombres sont justes, la carte dit les deux
+      if (regel === "schicht_unbestaetigt" && e.anzahl > 1 && !e.wo) e.wo = `${e.anzahl} Zusagen offen`; e.rang = Math.max(e.rang, ...deckt.map((f) => f.rang)); e.dringend = e.dringend || deckt.some((f) => f.dringend); }
     faelle.push(e);
   }
   // la direction : la Schicht vide est dans sa liste par l'événement, sans lieu ; le cas chez l'Einsatzleitung le connaît

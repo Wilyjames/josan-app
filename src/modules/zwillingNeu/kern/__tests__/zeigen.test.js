@@ -22,6 +22,7 @@ describe("la ligne de la carte sous les yeux", () => {
   it("les mots de la carte : lieu entier, ses parties, la personne ; rien sans lieu ; « zuerst: … bis … » sans ses mots", () => {
     expect(sucheVon({ wo: "Hof, XX-UE 107", person: "P-1" })).toEqual(["Hof, XX-UE 107", "Hof", "XX-UE 107", "P-1"]);
     expect(sucheVon({ wo: "zuerst: Aort, bis Do 24.12." })).toEqual(["Aort"]); expect(sucheVon({ wo: "Aort und 5 weitere Stellen" })).toEqual(["Aort"]); expect(sucheVon({ wo: null, person: null })).toEqual([]); expect(sucheVon(null)).toEqual([]);
+    expect(sucheVon({ art: "aufgabe", was: "Einweisung vorbereiten", wo: null })).toEqual(["Einweisung vorbereiten"]);
     expect(sucheVon({ was: "Bus 5 Panne: gemeldet" })).toEqual(["Bus 5"]); expect(sucheVon({ was: "XX-UE 107: TÜV läuft ab" })).toEqual(["XX-UE 107"]);
   });
   it("mot entier, ligne de liste avant un titre, jamais le menu ni une ligne cachée", async () => {

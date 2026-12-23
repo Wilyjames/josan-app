@@ -84,6 +84,12 @@ describe("ein Knopf führt nie vor eine geschlossene Tür", () => {
   });
 });
 
+describe("zwei richtige Zahlen", () => {
+  it("die Karte der Zusagen nennt Schichten und offene Zusagen", () => {
+    const x = wasLiegtBei({ profil: "einsatzleiter", teile, jetzt }).eintraege.find((e) => e.regel === "schicht_unbestaetigt" && e.art === "fall"); expect(x.was).toMatch(/Schichten ohne Zusage/); expect(x.anzahl).toBeGreaterThan(1); expect(x.wo).toBe(`${x.anzahl} Zusagen offen`);
+  });
+});
+
 describe("die Karten bleiben liegen", () => {
   const e = (id, ...mehr) => ({ id, ids: [id, ...mehr] }), l = (...x) => ({ vorn: x.slice(0, 5), eintraege: x });
   it("was kommt, geht darunter oder wird gezählt ; ein berechneter Fall nimmt den Platz seiner Meldung ; Erledigtes geht", () => {
@@ -98,6 +104,16 @@ describe("die Karten bleiben liegen", () => {
     const erst = ruhigeVorn([], el({ ...F, BERECHNET: { gelesen: null, frisch: false, rechnet: true } })), dann = el({ ...F, FAELLE: teile.FAELLE, DRAN: teile.DRAN, BERECHNET: { gelesen: jetzt, frisch: true, rechnet: false } }), r = ruhigeVorn(erst.vorn, dann);
     expect(erst.vorn.map((x) => x.regel)).toEqual(["schicht_unbestaetigt"]); expect(erst.neue).toBe(0); expect(r.vorn[0].regel).toBe("schicht_unbestaetigt"); expect(r.vorn.length).toBeGreaterThan(1);
     const zu = el(F), z = ruhigeVorn([], zu).vorn.find((x) => x.regel === "rechnung_fehlt"); expect(z.anzahl).toBe(3); expect(ruhigeVorn([z], { ...zu, vorn: [] }).vorn[0].was).toBe("Fehlende Rechnungen: 3");
+  });
+  it("eine Sammelkarte findet ihr Thema auch unter neuen Nummern ; eine einzelne Karte geht, wenn ihre Sache erledigt ist", () => {
+    const z = (id, regel, anzahl) => ({ id, ids: [id], regel, anzahl, art: "meldung", fall: null });
+    expect(ruhigeVorn([z("a", "ln_offen", 16), z("b", "panne", 1)], l(z("x", "rechnung", 1), z("n", "ln_offen", 14), z("p", "panne", 1))).vorn.map((x) => x.id)).toEqual(["n", "x", "p"]);
+    expect(ruhigeVorn([z("a", "ln_offen", 16)], l(z("x", "rechnung", 1))).vorn.map((x) => x.id)).toEqual(["x"]);
+  });
+  it("die Direktion wartet nicht auf die Rechnung: höchstens drei dringende sofort, zwei Plätze bleiben frei", () => {
+    const f = (id, dringend) => ({ ...e(id), dringend, meins: false }), wartet = { stand: { rechnet: true, gelesen: null } }, erst = { ...l(f("a", true), f("b", false), f("c", true), f("d", true), f("g", true)), ...wartet };
+    const R = ruheNeu(); expect(R.zeigen("chefin", erst).vorn.map((x) => x.id)).toEqual(["a", "c", "d"]); expect(R.zeigen("chefin", l(f("neu", true), f("fall", true), ...erst.vorn)).vorn.map((x) => x.id)).toEqual(["a", "c", "d", "neu", "fall"]);
+    expect(ruheNeu().zeigen("einsatzleiter", erst).vorn).toEqual([]);
   });
   it("„neue anzeigen“ oder ein anderes Profil: die Reihenfolge von jetzt", () => {
     const R = ruheNeu(), A = ["a", "b", "c", "d", "e"].map((x) => e(x)), neu = l(e("n"), ...A); R.zeigen("qm", l(...A)); expect(R.zeigen("qm", neu)).toMatchObject({ neue: 1 }); expect(R.zeigen("qm", neu).vorn[0].id).toBe("a");

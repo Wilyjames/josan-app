@@ -59,6 +59,10 @@ describe("nie etwas Altes", () => {
     const g = (q, h) => zerlegen(`${B}app_state?${q}`, { headers: h || H }); expect(g("select=version&key=eq.state:a")).toBe(null); expect(g(S4 + "eq.state:a&version=neq.3")).toBe(null); expect(g("select=key,value&key=like.state:*")).toBe(null);
     expect(g(S4 + "eq.state:a", { accept: "application/vnd.pgrst.object+json" })).toBe(null); expect(zerlegen(`${B}schichten?select=*`, {})).toBe(null); expect(zerlegen(`${B}rpc/kv_tabellen_lesen`, { method: "POST", body: '{"p_keys":["a"],"p_x":1}' })).toBe(null); expect(g(S4 + 'in.("a,1",b)').keys).toEqual(["a,1", "b"]);
   });
+  it("im Worker, der nie in den Speicher schreibt, zählt auch die Frage nach der Version nur einmal ; nach einer Sonnette wieder neu", async () => {
+    neu(); auf.zu(); const sb = { rest: { fetch: server } }; auf = schluesselFensterAuf(sb, { jetzt: () => uhr, schreibtNie: true }); const q = "select=version&key=eq.state:a";
+    const a = await app(sb.rest, q); expect(await app(sb.rest, q)).toEqual(a); expect(rufe.length).toBe(1); frischEreignis(null); await app(sb.rest, q); expect(rufe.length).toBe(2); uhr += FENSTER_MS + 1; await app(sb.rest, q); expect(rufe.length).toBe(3);
+  });
   it("die Version vor einer Schreibung wird jedes Mal gefragt", async () => { const r = neu(); await app(r, "select=version&key=eq.state:a"); await app(r, "select=version&key=eq.state:a"); expect(rufe.length).toBe(2); });
   it("abgebrochen : nur dieser Aufrufer verliert seine Antwort", async () => { const r = neu(), c = new AbortController(), a = r.fetch(`${B}app_state?${S4}in.(state:a)`, { headers: H, signal: c.signal }), b = app(r, S4 + "in.(state:a)"); c.abort(); await expect(a).rejects.toBeTruthy(); expect((await b)[0].value).toBe("A1"); });
   it("zu : der Client ist wieder der von vorher", async () => { const r = neu(); expect(r.fetch).not.toBe(server); auf.zu(); expect(r.fetch).toBe(server); });
