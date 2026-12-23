@@ -1,19 +1,21 @@
 # C2-ROUGES-SUITE (ligne 4) : RÉUNION h96
 
 EN COURS · suite entière de **h96b @ 95cbba9b7a7** (en production d'après COORD2), UTC puis Berlin · corrections sur `reprise/c2-h96-direkt-1223` (part de cette tête, ne touche ni `public/` ni `seite/`)
-État 08:12 : h96b en UTC, parts 16 à 28 sur 40 jouées. **Aucun défaut de l'app.** 4 rouges : des listes ou relevés en retard, corrigés sur ma branche (qui contient la tête h96c @ c8df5beecde) ; voir le tableau. Sur a1829afc77b (h96) avant : 15 parts, 37 690 verts, 4 rouges de poste. Les parts 1 à 15 seront rejouées sur h96b, puis Berlin.
+État 09:20 : h96b en UTC, parts 16 à 35 sur 40 jouées. **Aucun défaut de l'app.** 5 rouges d'épreuve, tous corrigés et rejoués verts sur `reprise/c2-h96-direkt-1223` @ bd0a6e15ea6 (contient la tête h96c @ c8df5beecde). Sur a1829afc77b (h96) avant : 15 parts, 37 690 verts, 4 rouges de poste. Reste : parts 36 à 40, 1 à 15, puis Berlin.
 
 | Rouge (UTC) | Cause | Rejoué seul |
 |---|---|---|
 | r355-css-kommentare-build ⑧ | poste : adresses factices absentes | vert avec elles, sur a1829afc77b |
-| garde-p015, « le cas réel » | poste : exige son lanceur `lanceur-sur.sh` | non |
+| garde-p015, « le cas réel » | poste : exige son lanceur `lanceur-sur.sh` | vert avec lui, 23/23, 0 tentative sortante |
 | register-spalten ⑦ | poste : trop lent sous la charge de la suite | vert sur h96b |
 | tagesbericht-ablauf-faul | poste : trop lent sous la charge de la suite | vert sur h96b |
 | referenzen20 | épreuve : une référence avait bougé d'une ligne | relevé refait, vert |
-| lauf4/liens ⑦ | épreuve : relevé des liens en retard sur le code | relevé refait (8 538 liens) ; épreuve pas encore rejouée |
+| lauf4/liens ⑦ | épreuve : relevé des liens en retard sur le code | relevé refait (8 538 liens), vert 11/11 |
 | b6bis (state:wa) | épreuve : cinq fichiers nomment la clé pour savoir quand relire, un sixième depuis h96c ; aucun ne lit la valeur | classés, vert |
 | k436 (« gemeldet ») | épreuve : bauer/zeit.js nomme un champ de même nom, deux dates | nommé, vert |
-| verw-c-sondes | poste : exige un build fait avant (SONDES_DIST) | non |
+| k713 | code : une ligne de commentaire ajoutée dans leitstandPremium/modell.js, le dossier demande de compléter les lignes | réunie à la précédente, vert |
+| waechter-bank-parameter ① | poste : trop lent sous la charge de la suite | vert |
+| verw-c-sondes | poste : exige un build fait par `bauen-sondes.mjs`, qui n'est pas dans le dépôt | impossible ici |
 
 ## En plus de la tête de COORD2
 1. **Protection de K12, un trou fermé** : quand le serveur tombe pendant qu'un autre compte s'est connecté, `gibAusfall` (host/buehne.js) relit maintenant aussi le compte avant d'envoyer quoi que ce soit.

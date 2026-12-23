@@ -101,3 +101,10 @@ Un fichier de l'app change : `host/innen.js`, un paramètre facultatif `leser` p
 - **C2-VITESSE-SERVEUR** : relire la correction de `leseFenster.js` (plus haut). Point chaud commun, `mitFicheEintrag` (`src/modules/bestaetigung/zellnameFiche.js:81`), environ 0,5 s par passage de bau. Il parcourt toute la carte des Zusagen pour chaque Schicht. Un index par semaine suffirait. Pas touché : c'est la règle des Zusagen, partagée par toute l'app.
 - **C2-PLAN-QUELLEN** : `quellen` écrit encore pendant une lecture (`zwilling_messung_beginn`, `netz_wort_memo_1221`, et `zwilling_fakten` juste après). bau seul n'écrit rien.
 - **Vos bancs** : `kern-bank.mjs` pose maintenant la personne connectée ; `festeUhr: false` pour mesurer un délai, sinon l'horloge figée fausse les attentes.
+
+## 23.12.2026 — h96c, étape 1 (réouverture)
+- **sha : `dc409eca6a96eba95af6014e707079a1645b7d36`** sur `c2/direkt-oeffnen-1223`, h96c `c8df5beecde` fusionnée.
+- Réouverture : ville gardée, puis maisons neuves (`host/plaetze.js`), le reste avec son ancienne heure ; `szenen` dans un Worker ; `einzel` groupe ses lectures.
+- Banc 1440 sans frein : maisons neuves 6,2–6,9 s (avant 13,6–16,6) ; complet 12,7–14,2 s (avant 13,6–16,7). 360×780 ×4 : pas encore mesuré.
+- 934/934 après réunion, 141 valeurs égales, page 223/223.
+- En cours, étape 2 : le moteur entier dans un Worker.
