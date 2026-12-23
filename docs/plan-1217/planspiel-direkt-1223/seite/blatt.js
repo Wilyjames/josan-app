@@ -39,3 +39,13 @@ const BLATT = (() => {
   { const alt = kopf; kopf = function (...x) { const o = alt(...x); if (window.FERTIG) setze(); return o; }; }
   um(); setTimeout(platzieren);   /* die Fassung kommt erst mit ende.js */ return { an, setze };
 })();
+/* ---------- Der Finger wird sofort beantwortet ----------
+   :active kommt am Telefon erst nach rund 100 ms, ein kurzes Antippen sieht es nie. Darum leuchtet der Knopf selbst auf, sobald der Finger liegt, noch bevor das Neue entsteht.
+   In der Tafel wartet er 45 ms: Wer rollt, soll nichts aufleuchten sehen. */
+{
+  let e = null, uhr = 0, x = 0, y = 0; const weg = () => { clearTimeout(uhr); if (e) e.classList.remove('druck'); e = null; };
+  document.addEventListener('pointerdown', v => { weg(); if (v.pointerType !== 'touch') return; const z = v.target.closest && v.target.closest('button,a,summary,[role="button"],[data-do]'); if (!z || z.disabled) return; e = z; x = v.clientX; y = v.clientY; const an = () => z.classList.add('druck'); if (z.closest('#tafelR,dialog')) uhr = setTimeout(an, 45); else an(); }, { capture: true, passive: true });
+  document.addEventListener('pointermove', v => { if (e && Math.hypot(v.clientX - x, v.clientY - y) > 8) weg(); }, { capture: true, passive: true });
+  for (const n of ['pointercancel', 'scroll']) document.addEventListener(n, weg, { capture: true, passive: true });
+  document.addEventListener('pointerup', () => { const da = e; setTimeout(() => { if (da === e) weg(); }, 180); }, { capture: true, passive: true });
+}
