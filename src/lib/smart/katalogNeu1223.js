@@ -20,6 +20,9 @@ export const FRAGEN_NEU = Object.freeze([
   E("unt-f9", "unterkunft", "Welche Miete ist noch offen?", "unterkunft"),
   // Kraftstoff, Material, Fahrgemeinschaft, Projekte, Statistik (23.12.) : dieselbe Messung.
   E("plan-f13", "planung", "Wie viele Schichten gibt es in einem Zeitraum?", "plan"),
+  E("lohn-f10", "lohn", "Ist die DATEV-Datei aktuell?", "lohnmonat"),
+  E("lohn-f11", "lohn", "Für wen fehlt der Stundennachweis?", "lohnmonat"),
+  E("lohn-f12", "lohn", "Welche Lohn-Klärungen sind offen?", "lohn"),
   E("fuel-f6", "kraftstoff", "Wer hat am meisten getankt?", "fuel"),
   E("fuel-f7", "kraftstoff", "Welche Tankbelege muss ich prüfen?", "fuel"),
   E("mat-f8", "material", "Welches Material ist defekt oder verloren?", "material"),

@@ -20,4 +20,11 @@ export const QUELLEN = {
       konstatPflicht: schalterAn(KONSTAT_PFLICHT_SCHALTER) === true, lnNachBox: lnVorbereitetNurAufWunsch() === true,
     };
   },
+  /** Le dépôt des fichiers de paie : quel fichier, quel mois, quand. Ni contenu, ni montant, ni empreinte. */
+  async lohnExporte() {
+    const { lohnExportRepository, LOHNEXPORT_KEY, exportKanalVon } = await import("../../../dateien/lohnexport.js");
+    const l = await lohnExportRepository.liste();
+    if (!Array.isArray(l) || leseFehlerFuer(LOHNEXPORT_KEY) || !frischGelesen(LOHNEXPORT_KEY)) return null;
+    return l.filter((e) => e.status !== "archiviert").map((e) => ({ typ: e.typ || "", monat: e.monat || "", mitarbeiter: e.mitarbeiter || "", personen: e.personen ?? null, ohneFreigabe: e.ohneFreigabe ?? null, kanal: exportKanalVon(e), ts: e.ts || "" }));
+  },
 };

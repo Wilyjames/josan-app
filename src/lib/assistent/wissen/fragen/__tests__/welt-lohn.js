@@ -10,4 +10,8 @@ export const quellen = () => ({
     klaerungen: [{ id: "k1", nummer: "K-2026-12-001", name: "Max Muster", monat: "2026-12", status: "offen", verworfen: false }, { id: "k2", nummer: "K-2026-11-001", name: "Beispiel Ben", monat: "2026-11", status: "offen", verworfen: false }],
     abschluss: { "2026-11": { status: "geschlossen", geschlossenAm: "2026-12-05T10:00:00Z", erzwungen: false } }, konstatPflicht: false, lnNachBox: false,
   },
+  lohnExporte: [
+    { typ: "DATEV", monat: "2026-12", mitarbeiter: "", personen: 2, ohneFreigabe: 1, kanal: "baustelle", ts: "2026-12-08T12:00:00Z" },
+    { typ: "Nachweis", monat: "2026-12", mitarbeiter: "Max Muster", personen: null, ohneFreigabe: null, kanal: "baustelle", ts: "2026-12-09T12:00:00Z" },
+  ],
 });

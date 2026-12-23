@@ -24,6 +24,8 @@ export const FOLGEN = Object.freeze({
   "ln-f5": { folge: "Der Entwurf geht so nicht zum Kunden.", tun: "Ergänzen, was fehlt, dann senden.", dran: "lnb" },
   "ln-f7": { wenn: (a) => /auf (deine|die) Prüfung/.test(a.kopf || ""), folge: "Ungeprüfte Nachweise kommen nicht auf die Rechnung.", tun: "Ansehen, dann annehmen oder mit Grund ablehnen.", dran: "lnb" },
   "lohn-f4": { folge: "Der Monat lässt sich so nicht richtig abrechnen.", tun: "Die Zeiten bei der Person anfordern.", dran: "lohn" },
+  "lohn-f10": { wenn: (a) => /nicht mehr aktuell/.test(a.kopf || ""), folge: "Beim Steuerbüro liegt ein alter Stand.", tun: "Die Änderungen prüfen, dann die Datei neu erstellen.", dran: "lohn" },
+  "lohn-f12": { folge: "Solange eine Klärung offen ist, bleibt der Lohn dieser Person stehen.", tun: "Die Antwort holen und die Klärung abschließen.", dran: "lohn" },
   "lohn-f7": { folge: "Die Abrechnung wartet auf diese Belege.", tun: "Die Belege anfordern.", dran: "lohn" },
   "mat-f2": { folge: "Das Material fehlt im Lager für die nächste Baustelle.", tun: "Rückgabe anfordern oder auf die neue Baustelle umbuchen.", dran: "material" },
   "mat-f3": { folge: "Die Schicht beginnt ohne das nötige Material.", tun: "Material eintragen und ausgeben.", dran: "material" },
