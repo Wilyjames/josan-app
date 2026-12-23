@@ -92,7 +92,7 @@ describe("die Hand am Vorgang", () => {
     expect(namen(p("offen"))).toEqual(["Aufgabe zuweisen"]); expect(namen(p("blockiert"))).toEqual(["Aufgabe zuweisen"]);
     expect(handFuer(handVorgang(p("wartet"), true))[0].werte).toEqual({ ketteId: "v1", nr: 2 });
   });
-  it("keine Hand für Lohn und für die Ketten des Kompasses", () => { expect(namen(p("wartet", { lohn: true }))).toBe(null); expect(namen(p("zu_genehmigen", { kettenCode: "abwesenheit" }))).toBe(null); });
+  it("keine Hand für Lohn", () => { expect(namen(p("wartet", { lohn: true }))).toBe(null); });
   it("Schlüssel an: die Fiche gibt weiter, ohne einen anderen Schirm; aus: der Knopf von vorher", async () => {
     const k = kon(await appNeu()), w = ablaeufeAus(k).punkte.find((x) => x.schritt.stand === "wartet" && !x.lohn && !x.kettenCode);
     const aus = html(Fiche, { ...k, wahl: `vorgang.${w.id}` }); expect(aus).not.toContain("data-hand-geste"); expect(aus).toContain(gesteFuer(w).text);

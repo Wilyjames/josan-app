@@ -16,7 +16,7 @@ export const ZUGANG_CSS = [
   `@media (min-width:64rem){html:root body .ps1215 .pl-kopf>.vm-leiste{grid-row:2!important;grid-column:2/-1!important}}`,
   `${U} .pl-seite:not([hidden]){z-index:9}`,
   `@media (max-width:22rem){${U} .pl-fragen button{flex:1 1 auto!important;min-width:0!important;padding-inline:0!important}`,
-  `${U} .pl-fragen button .kurz{font-size:0.71875rem!important;letter-spacing:0}`,
+  `${U} .pl-fragen button .kurz{font-size:var(--fs-xs,0.71875rem)!important;letter-spacing:0}`,
   `${U} .zqz-woche{flex-direction:column!important;align-items:center;line-height:1.2;min-width:0}`,
   `${U} .pl-werk button{padding-inline:0.25rem!important;min-width:2.75rem}`,
   `${U} .pp-reiter{flex-wrap:wrap!important;min-width:0}${U} .pp-reiter button{min-width:0;white-space:normal}`,

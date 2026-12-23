@@ -6,10 +6,11 @@
 import { ersatz, planSenden, bestaetigen } from "./handgriffe/plan.js";
 import { besetzen } from "./handgriffe/besetzen.js";
 import { weitergeben } from "./handgriffe/ablauf.js";
+import { ketteSchritt, ketteAbbrechen } from "./handgriffe/kette.js";
 import * as wege from "./handgriffe/wege.js";
 import * as buero from "./handgriffe/buero.js";
 import * as regler from "./handgriffe/regler.js";
 
-export const HANDGRIFFE = Object.freeze([ersatz, besetzen, planSenden, bestaetigen, weitergeben, ...Object.values(wege), ...Object.values(buero), ...Object.values(regler)]);
+export const HANDGRIFFE = Object.freeze([ersatz, besetzen, planSenden, bestaetigen, weitergeben, ketteSchritt, ketteAbbrechen, ...Object.values(wege), ...Object.values(buero), ...Object.values(regler)]);
 const NACH_ART = new Map(HANDGRIFFE.map((h) => [h.art, h]));
 export const handgriff = (art) => NACH_ART.get(art) || null;
