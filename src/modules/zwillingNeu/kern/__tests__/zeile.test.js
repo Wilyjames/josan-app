@@ -2,7 +2,7 @@
 import { readFileSync } from "node:fs";
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { buendeln, chromiumOeffnen } from "../../../../__tests__/mod-gemeinsam-1111/_chromium.js";
-import { kurzGeste, kurzTag, ortVon } from "../zeile.js";
+import { kurzGeste, kurzTag, kurzTitel, ortVon } from "../zeile.js";
 
 const EINGANG = `
 import { createElement as h } from "react";
@@ -20,6 +20,7 @@ describe("eine Zeile je Sache", () => {
   it("kurze Worte: Verb, Tag, Ort", () => {
     expect(kurzGeste("Leistungsnachweis öffnen")).toBe("Öffnen"); expect(kurzGeste("Schicht besetzen")).toBe("Besetzen"); expect(kurzGeste("Zusagen oder absagen")).toBe("Zusagen oder absagen"); expect(kurzGeste("Zur Lage")).toBe("Zur Lage");
     expect(kurzTag({ wann: "Sa 26.12.2026, 06:00 Uhr" })).toBe("Sa 26.12."); expect(kurzTag({ bis: "01.12.2026", seit: "2026-12-01", tag: "2026-12-01" })).toBe("seit 01.12."); expect(kurzTag({ bis: "heute" })).toBe("bis heute"); expect(kurzTag({})).toBe("");
+    expect(kurzTitel({ was: "Testdorf BÜ: ein Sicherungsposten fehlt" })).toBe("Testdorf BÜ: Sicherungsposten fehlt"); expect(kurzTitel({ was: "Lang", kurz: "Kurz" })).toBe("Kurz"); expect(kurzGeste("Bestätigung nachfassen")).toBe("Nachfassen");
     expect(ortVon({ was: "Nord: niemand eingeteilt", wo: "Nord" })).toBe(null);
   });
   it("44 bis 56 px, fünf Zeilen, dann alle; nichts Erklärendes auf der Seite", async () => {
