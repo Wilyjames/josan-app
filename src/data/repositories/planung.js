@@ -475,7 +475,7 @@ export function rowsToWeek(tag, schichtRows) {
 //      les empreintes lues, à renvoyer à la prochaine écriture.
 //  Concept : docs/KONZEPT-TABELLEN-MIGRATION-2026-10-10.md §3.
 // ============================================================
-const wurf = (error, wo) => { if (error) throw new Error(`${wo}: ${error.message || error}`); };
+const wurf = (error, wo, status) => { if (error) { const e = new Error(`${wo}: ${error.message || error}`); if (istServerPanne({ status })) e.status = Number(status); throw e; } };   // A1 23.12 : une PANNE du serveur (5xx) garde son statut, la saisie attend (planFunkloch.js) ; un refus : comme avant
 
 /** Ce que CETTE page a lu au serveur, par tag : les empreintes de la
  *  structure et de chaque Kasten. C'est la condition de l'écriture suivante :
@@ -520,9 +520,9 @@ export function istRechtRefus(error) {
  *  — ou si le serveur refuse le droit de la lire (Mitarbeiter, Statistiker). */
 async function tabellenLesen(tag) {
   const supabase = await sb(); const _efG = _efLesenStart(tag);   // M3 22.11 planung:schreiben_eine_in_flug_1122 (fin du fichier) : AUS → null, rien ne change
-  const { data, error } = await planLeseFrist((sig) => planAbbruch(supabase.rpc("plan_woche_lesen", { p_tag: tag }), sig), tag); if (!error && _efUeberholt(tag, _efG) && !arguments[1]) return tabellenLesen(tag, true);   // W2 S03 — lecture bornée, fetch coupé
+  const { data, error, status } = await planLeseFrist((sig) => planAbbruch(supabase.rpc("plan_woche_lesen", { p_tag: tag }), sig), tag); if (!error && _efUeberholt(tag, _efG) && !arguments[1]) return tabellenLesen(tag, true);   // W2 S03 — lecture bornée, fetch coupé
   if (istRechtRefus(error)) { _h2Beantwortet.add(tag); _gelesen.delete(tag); _rohMerken(tag, null); return null; }
-  wurf(error, "plan_woche_lesen");
+  wurf(error, "plan_woche_lesen", status);
   if (!data || !data.woche) { _h2Beantwortet.add(tag); _gelesen.delete(tag); _rohMerken(tag, null); return null; }
   _h2Beantwortet.add(tag); _gelesen.set(tag, data.gelesen || null); _rohMerken(tag, data);   // FRISCHE WOCHE (fin du fichier) · UMZUG D9 : les empreintes d'avant le fix passent par ② (Kästen tels que rendus)
   return unpackWeek(data.woche);
@@ -533,10 +533,10 @@ async function tabellenLesen(tag) {
  *  autres Kästen. Un refus lève une erreur qui porte son `code`. */
 async function tabellenSchreiben(tag, week, ...basisRejeu) {   // H2 · planung.js:1377 : `basisRejeu` = les empreintes de la MISE EN FILE (rejeu), jamais celles relues à l'instant
   const supabase = await sb();
-  const { data, error } = await _efFlug(tag, () => _d9PlanRpc(supabase, {   // UMZUG D9 : plan_woche_schreiben, bei schreib_zeile.plan_week = ein plan_woche_schreiben_zeile (Kopie serverseitig, fin du fichier)
+  const { data, error, status } = await _efFlug(tag, () => _d9PlanRpc(supabase, {   // UMZUG D9 : plan_woche_schreiben, bei schreib_zeile.plan_week = ein plan_woche_schreiben_zeile (Kopie serverseitig, fin du fichier)
     p_tag: tag, p_woche: kanonischPacken(tag, week), p_gelesen: basisRejeu.length ? basisRejeu[0] : _gelesen.has(tag) ? _gelesen.get(tag) : null,   // UMZUG D9 : la forme CANONIQUE (pack∘unpack∘pack), celle que la relecture rend — l empreinte d un Kasten non touché reste celle du serveur (fin du fichier)
   }));   // M3 22.11 planung:schreiben_eine_in_flug_1122 (fin du fichier) : AN → une écriture en vol par semaine, p_gelesen lu au DÉPART ; AUS → appel immédiat, comme avant
-  wurf(error, "plan_woche_schreiben");
+  wurf(error, "plan_woche_schreiben", status);
   // Le serveur rend ce qu'il tient, refus compris : c'est la nouvelle base des
   // empreintes, pour que l'essai suivant ne se refuse pas une seconde fois.
   if (data && data.gelesen) { _gelesen.set(tag, data.gelesen); _rohMerken(tag, data); _efGeschrieben(tag); } kvVomServerMerken(tag, data);   // FRISCHE WOCHE · UMZUG D9 (fin du fichier)
@@ -1424,7 +1424,7 @@ import { konflikteOffenHalten, umbasierteKonflikte, umbasierterKonfliktErledigt 
 //  Bancs : src/data/__tests__/k1-offline-plan-kaltstart.test.js,
 //          src/data/__tests__/k1-offline-plan-rejeu.test.js
 // ============================================================
-import { istNetzAusfall } from "../../lib/netzAusfall.js";
+import { istNetzAusfall, istServerPanne } from "../../lib/netzAusfall.js";
 const GERAETE_KOPIE = Symbol("geraeteKopie");
 /** La lecture des tables que `readWeek` emploie : la même, sauf qu'une
  *  coupure réseau rend la marque `GERAETE_KOPIE` au lieu de lever. */
@@ -2304,7 +2304,7 @@ function funklochMelden(tag, art, pMeins, text) {
   rejeuOffenMerken(tag, JSON.stringify(pMeins), { code: da && art === "wartet" ? da.e.grund : "funkloch_" + art, message: !da ? text : da.e.text.includes(text) ? da.e.text : `${da.e.text} ${text}` });
 }
 planFunklochAnschliessen({
-  basis: planBasis, konto: () => kontoAktuell(), packen: packWeek, erledigt: (tag, w) => vormerkungErledigt("plan:week:" + tag, packWeek(w)),
+  basis: planBasis, konto: () => kontoAktuell(), packen: packWeek, erledigt: (tag, w) => { vormerkungErledigt("plan:week:" + tag, packWeek(w)); if (rejeuMeine().some((x) => x.tag === tag && x.e.grund === "funkloch_wartet")) rejeuOffenErledigt(tag); },   // A1 23.12 : partie, « noch nicht gespeichert » s'en va
   konflikte: konflikteOffenHalten,
   ohneBasis: (tag, w) => schreibungVormerken("plan:week:" + tag, packWeek(w)),
   endgueltig: (e) => FUNKLOCH_NEIN.has(funklochGrund(e).grund),

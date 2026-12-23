@@ -99,7 +99,7 @@ Total : 114 références · Auszug teilweise : 3 · vorhanden : 111
 | S50 | `src/modules/zwillingRegler/reglerPremium/VergleichPremium.jsx` · L205-L233 | vorhanden | an derselben Stelle · 23/25 Ankerzeilen |
 | S51 | `src/modules/statistik/entscheidungen.js` · L312-L346 | vorhanden | an derselben Stelle · 33/33 Ankerzeilen |
 | S52 | `docs/schalter/zwilling-impakt-mehr-1213.md` | vorhanden |  |
-| S53 | `src/modules/zwillingZustand/zustand.js` · L1-L26 | vorhanden | an derselben Stelle · 18/19 Ankerzeilen |
+| S53 | `src/modules/zwillingZustand/zustand.js` · L1-L26 | vorhanden | an derselben Stelle · 17/19 Ankerzeilen |
 | S54 | `src/modules/zwillingRegler/stufe5/stand.js` · L1-L28 | vorhanden | an derselben Stelle · 19/21 Ankerzeilen |
 | S55 | `src/modules/zwillingRegler/q2rest/objektVerlauf.js` · L1-L18 | vorhanden | an derselben Stelle · 16/16 Ankerzeilen |
 | S56 | `src/modules/zwillingRegler/verhalten/ersatzNachWirkung.js` · L1-L24 | vorhanden | an derselben Stelle · 19/19 Ankerzeilen |

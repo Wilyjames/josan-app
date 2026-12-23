@@ -5,7 +5,7 @@
 //  undefined = on lit encore, null = nicht gelesen (`weil` dit pourquoi). `getan` = { zeilen, andere, mehr } ; andere null = le serveur ne range
 //  pas encore par personne : ce sont les ordres de tout le bureau, et l'écran le dit.
 // ============================================================
-import { useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { Zn, ZnTitel, ZnAbschnitt, ZnHin, ZnKnopf, ZnGruppe, ZnUngelesen, ZnEintrag, ZnNeue, ZnZeit } from "../kern/Karten.jsx";
 import Auftraege from "./Auftraege.jsx";
@@ -14,6 +14,8 @@ import { Antwort, hier, Hinweis, Laedt, mitAntwort, Reihe, wo } from "./Reihe.js
 import { zahl } from "./auftraege.js";
 import { flaecheVon, hoeheSetzen, obenDanach } from "./rollen.js";
 import { lageVon, passtZu, SUCHE_AB } from "./lage.js";
+import { blattAuf } from "../kern/blattWeg.js";
+import { gemerkt, merken, vergessen, zurKarte } from "./rueckkehr.js";
 import "./mein.css";
 
 const L = (x) => (Array.isArray(x) ? x : []);
@@ -36,11 +38,12 @@ function vorschlagZahl(v) {
 const ablaufVon = (e) => { if (!e || e.art !== "ablauf") return null; if (e.regel === "ablauf") return e.id; const m = /^netz:(.+)#[^#]*$/.exec(L(e.ids)[0] || e.id); return m ? m[1] : null; };
 
 /** D'abord ce que cette personne porte ; puis, chez la direction, ce qui presse chez un autre (`zwischen`) ; ce qu'elle ne fait que voir vient dessous, sous son propre titre. */
-function Jetzt({ eintraege, oeffnen, meldung, zwischen = null }) {
+function Jetzt({ eintraege, oeffnen, meldung, zwischen = null, erst = false }) {
   const mein = eintraege.filter((e) => e.meins !== false), sicht = eintraege.filter((e) => e.meins === false), karten = (name, l, vorn) => mitAntwort(name, l, (e, i) => <ZnEintrag key={e.id} eintrag={e} erste={vorn && i === 0} oeffnen={(z, x) => oeffnen(z, x, wo(name, e.id, i))} />, meldung);
-  return <>{mein.length ? <ol className="zn-liste">{karten("jetzt", mein, true)}</ol> : null}
+  // `erst` : le premier calcul court ; « nichts zugeteilt » serait faux, et la place du propre travail est tenue au-dessus de ce qu'on ne fait que voir
+  return <>{mein.length ? <ol className="zn-liste">{karten("jetzt", mein, true)}</ol> : erst ? <Hinweis role="status" data-anker="zn.wartet">{tt("Deine Fälle werden geladen …")}</Hinweis> : null}
     {zwischen}
-    {sicht.length ? <><p className="zn-zwischen">{tt(mein.length ? "Das siehst du mit, zuständig sind andere" : "Dir selbst ist nichts zugeteilt. Das siehst du mit, zuständig sind andere")}</p><ul className="zn-liste">{karten("sicht", sicht, !mein.length)}</ul></> : null}</>;
+    {sicht.length ? <><p className="zn-zwischen">{tt(mein.length || erst ? "Das siehst du mit, zuständig sind andere" : "Dir selbst ist nichts zugeteilt. Das siehst du mit, zuständig sind andere")}</p><ul className="zn-liste">{karten("sicht", sicht, !mein.length)}</ul></> : null}</>;
 }
 
 function Getan({ getan, laeuft, meldung, onRueck }) {
@@ -75,19 +78,26 @@ function Alle({ lage, karten, stufe, oeffnen, meldung, zu }) {
 const LohnReihe = ({ lohn, hin }) => <ul className="zn-reihen"><Reihe data-lohn={lohn.punkte ?? "ungeprueft"} was={tt(lohn.was)} unter={tt(lohn.unter)} knopf={lohn.ziel ? <ZnKnopf onClick={() => hin(lohn.ziel)}>{tt(lohn.geste)}</ZnKnopf> : null} /></ul>;
 
 export default function MeinZwillingNeu({ liste, von = null, vorschlaege, getan, weil = null, jeProfil = false, leitung = false, onZiel, onRueck, onEiner, onAlle, gruppeLaden, laeuft = false, meldung = null, ablauf = null, dossier = null, entscheidungen = null, unklar = undefined, onKlaeren = null, weiteres = null, heute = null, lohn = null }) {
-  const wurzel = useRef(null), zurueck = useRef(null), hin = (...a) => obenDanach(wurzel.current, () => onZiel(...a));   // un autre écran s'ouvre par le haut
+  const wurzel = useRef(null), zurueck = useRef(null), [kam] = useState(gemerkt), [alle, setAlle] = useState(!!(kam && kam.alle));
+  // un autre écran s'ouvre par le haut ; « Zurück » revient à la carte touchée (rueckkehr.js) ; refusé : rien n'est noté
+  const merke = (x) => merken({ id: x && (x.id || x.regel), ids: x && x.id ? L(x.ids).slice(0, 8) : [], alle }), hin = (z, x, ort) => { merke(x); const grund = obenDanach(wurzel.current, () => onZiel(z, x, ort)); if (grund) vergessen(); return grund; };
+  useEffect(() => { if (!kam) return undefined; vergessen(); return zurKarte(wurzel.current, kam); }, [kam]);
   const [einzeln, setEinzeln] = useState(null), [entAuf, setEntAuf] = useState(false);
   // une étape d'un Ablauf s'ouvre ici même, dans son Ablauf ; tout le reste à son endroit dans l'app
-  const hinein = (art, id) => { const f = flaecheVon(wurzel.current); zurueck.current = f ? f.scrollTop : 0; setEinzeln({ art, id }); };
+  const hinein = (art, id, e) => { merke(e); const f = flaecheVon(wurzel.current); zurueck.current = f ? f.scrollTop : 0; setEinzeln({ art, id, karte: { id: e && (e.id || e.regel), ids: L(e && e.ids) } }); };
   const oeffnen = (ziel, e, ort) => {
-    const id = ablauf && ablaufVon(e); if (id) { hinein("ablauf", id); return undefined; }
+    const id = ablauf && ablaufVon(e); if (id) { hinein("ablauf", id, e); return undefined; }
     if (!dossier || !e || e.art === "ablauf") return hin(ziel, e, ort);
     // un choix entre plusieurs Wege s'ouvre ici, avec son dossier ; tout autre cas, ou un dossier pas chargé : son endroit dans l'app
-    return Promise.resolve(dossier.hat(e)).then((ja) => (ja && wurzel.current ? hinein("dossier", e.id) : hin(ziel, e, ort)), () => hin(ziel, e, ort));
+    return Promise.resolve(dossier.hat(e)).then((ja) => (ja && wurzel.current ? hinein("dossier", e.id, e) : hin(ziel, e, ort)), () => hin(ziel, e, ort));
   };
+  // « Zurück » du téléphone ferme le détail, il ne quitte plus la page. AVANT de remonter en haut : le navigateur retient la hauteur de la liste à cet instant, et la remet
+  useLayoutEffect(() => (einzeln ? blattAuf(() => setEinzeln(null)) : undefined), [einzeln]);
+  const vonKarte = useRef(null);   // la liste a pu bouger pendant ce temps : la carte touchée est reposée si elle n'est pas à l'écran
+  useEffect(() => { if (einzeln) { vonKarte.current = einzeln.karte; return undefined; } const k = vonKarte.current; vonKarte.current = null; return k && k.id ? zurKarte(wurzel.current, k) : undefined; }, [einzeln]);
   // le détail prend la place de l'écran, depuis le haut ; « Zurück » ramène à la carte d'où l'on vient
   useLayoutEffect(() => { if (zurueck.current === null) return; hoeheSetzen(flaecheVon(wurzel.current), einzeln ? 0 : zurueck.current); if (!einzeln) zurueck.current = null; }, [einzeln]);
-  const [alle, setAlle] = useState(false), [stufe, setStufe] = useState(null), [mehrOffen, setMehrOffen] = useState(false);
+  const [stufe, setStufe] = useState(null), [mehrOffen, setMehrOffen] = useState(false);
   // `karten` : la même liste, ce qui est à un autre et se répète en une ligne ; `vorlaeufig` sans carte : le premier calcul court, rien n'est encore sûr
   const eintraege = L(liste && liste.eintraege), karten = (liste && liste.karten) || eintraege, vorn = L(liste && liste.vorn), danach = L(liste && liste.danach), nicht = L(liste && liste.nichtGelesen), laedt = L(liste && liste.laedt), eilig = L(liste && liste.andere), zeig = alle && !heute ? karten : vorn, wartet = !!liste && !zeig.length && eintraege.length > 0, ganz = !wartet && !laedt.length && !(liste && liste.vorlaeufig),   // `ganz` : tout est arrivé ; avant, un total bougerait sous les yeux (7, puis 103) : pas de total
     // la phrase et ses nombres seulement quand tout est arrivé ; `heute` : le jour de Berlin, donné par le branchement
@@ -105,7 +115,7 @@ export default function MeinZwillingNeu({ liste, von = null, vorschlaege, getan,
       <ZnAbschnitt data-anker="zn.jetzt" titel={<ZnTitel>{tt("Was jetzt bei dir liegt")}</ZnTitel>} neben={ganz && !offen && karten.length > zeig.length ? `${zeig.length} ${tt("von")} ${karten.length}` : null}>
         {unklar && (unklar.zeilen.length || hier(meldung, "unklar")) ? <Unklar unklar={unklar} meldung={meldung} laeuft={laeuft} onKlaeren={onKlaeren} onZiel={hin} /> : null}
         {!unklar && hier(meldung, "unklar") ? <Antwort meldung={meldung} /> : null}
-        {offen ? <><Situation lage={lage} stufe={stufe} waehlen={waehlen} /><Alle lage={lage} karten={karten} stufe={lage.stufen.some((x) => x.id === stufe) ? stufe : null} oeffnen={oeffnen} meldung={meldung} zu={() => { setAlle(false); setStufe(null); }} /></> : !liste ? <Laedt /> : wartet ? <Hinweis role="status" data-anker="zn.wartet">{tt("Deine Fälle werden geladen …")}</Hinweis> : eintraege.length ? <Jetzt eintraege={zeig} oeffnen={oeffnen} meldung={meldung} zwischen={eiligVorn ? <div data-andere={eilig.length}><p className="zn-zwischen">{tt("Eilig bei anderen")}</p>{eiligListe}</div> : null} />
+        {offen ? <><Situation lage={lage} stufe={stufe} waehlen={waehlen} /><Alle lage={lage} karten={karten} stufe={lage.stufen.some((x) => x.id === stufe) ? stufe : null} oeffnen={oeffnen} meldung={meldung} zu={() => { setAlle(false); setStufe(null); }} /></> : !liste ? <Laedt /> : wartet ? <Hinweis role="status" data-anker="zn.wartet">{tt("Deine Fälle werden geladen …")}</Hinweis> : eintraege.length ? <Jetzt eintraege={zeig} oeffnen={oeffnen} meldung={meldung} erst={!!liste.vorlaeufig} zwischen={eiligVorn ? <div data-andere={eilig.length}><p className="zn-zwischen">{tt("Eilig bei anderen")}</p>{eiligListe}</div> : null} />
           : <Hinweis data-anker="zn.nichts">{tt(laedt.length > 0 ? "Bisher liegt nichts bei dir. Weitere Fälle werden noch gelesen …" : nicht.length ? "Nichts offen, soweit gelesen." : unklar && unklar.zeilen.length ? "Sonst liegt gerade nichts bei dir." : "Gerade liegt nichts bei dir.")}</Hinweis>}
         {!offen && laedt.length > 0 && zeig.length > 0 && zeig.length < VORN ? <ul className="zn-liste" aria-hidden="true" data-anker="zn.platz">{Array.from({ length: VORN - zeig.length }, (_, i) => <li key={i} className="zn-zeile zn-platz" />)}</ul> : null}
         {!alle && !wartet && liste ? <ZnNeue neue={liste.neue} zeigen={liste.neueZeigen} /> : null}

@@ -14,7 +14,7 @@ import { useState } from "react";
 import { tt } from "../../../i18n.js";
 import { relZeit, relFrist } from "../logic.js";
 import { prioKlasse } from "../../../lib/aktionen.js";
-import { infoStandardAn, buendelText } from "../infoStandard1223.js"; import { buendelTagWort, buendelLabel as label, weitereWort } from "../tagesBuendel1213.js";
+import { textAusTeilen } from "../ereignisse.js"; import { sperrtTun } from "../dokumentSperrt1223.js"; import { infoStandardAn, buendelText } from "../infoStandard1223.js"; import { buendelTagWort, buendelLabel as label, weitereWort } from "../tagesBuendel1213.js";
 
 const buendelLabel = (b, now) => label(b, now, tt);
 import "./glockeBuendel1213.css";
@@ -44,7 +44,10 @@ export default function BuendelZeile({ b, Zeile, now = new Date(), onOeffnen, on
             {!b.gemischt && <span className="nc-bd-zahl">{b.anzahl}×</span>}
             <span className="nc-bd-tag">{tt(tag)}</span>
           </span>
-          {b.text && <span className="nc-bd-x">{(infoStandardAn() && buendelText(b.mitglieder)) || tt(b.text)}</span>}
+          {b.sperrend && b.sperrend.length ? (<>
+            {b.sperrend.slice(0, 3).map((n) => <span key={n.id} className="nc-bd-x" data-anker="glocke.buendel-sperrt">{n.textTeile ? textAusTeilen(n.textTeile, tt) : tt(n.text)}</span>)}
+            {sperrtTun(b.sperrend[0]) && <span className="nc-bd-x" data-anker="glocke.buendel-tun">{tt(sperrtTun(b.sperrend[0]))}</span>}
+          </>) : b.text && <span className="nc-bd-x">{(infoStandardAn() && buendelText(b.mitglieder)) || tt(b.text)}</span>}
           <span className="nc-bd-meta">
             <b data-anker="glocke.buendel-weitere">{weitereWort(b, tt)}</b>
             <span>{tt("zuletzt")} {relZeit(b.created_at, now)}</span>

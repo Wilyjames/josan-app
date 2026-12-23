@@ -15,7 +15,10 @@ const L = (x) => (Array.isArray(x) ? x : []), VORN = 5;
 /** Échap dans la petite feuille ne ferme qu'elle, pas la page derrière. */
 const nurDasBlatt = (x) => { if (x.key === "Escape" && x.target.closest && x.target.closest(".zn-blatt")) x.stopPropagation(); };
 /** Une ligne de Heute → une carte. « offen » n'apprend rien : le jour prend sa place, s'il est connu. Le détail (`sub`) se lit dans la feuille, pas sur la ligne. */
-const karte = (z) => { const tag = /^(\d\d\.\d\d\.)(?:\d{4})?(?: · |$)/.exec(z.sub || ""); return { id: z.id, was: `${z.zahl ? `${z.zahl} ` : ""}${tt(z.verb)}`, wo: null, wann: z.due && z.due !== "offen" ? tt(z.due) : tag ? tag[1] : null, seit: isoTag(z.seit) || null, folge: null, bis: null, warumDu: z.sub || "", nurBekannt: true, schwere: z.g === 0 ? "rot" : "orange", geste: z.knopf || (z.tuer ? "Jetzt erledigen" : "Auf „Heute“ ansehen"), ziel: z }; };
+const FRIST = /(läuft (?:heute|morgen|in \d+ Tag(?:en)?|am \d\d\.\d\d\.(?:\d{4})?) ab|ist am \d\d\.\d\d\.(?:\d{4})? abgelaufen)/i, STUFE = new Set(["dringend", "bitte prüfen"]), TITEL = 44;
+const karte = (z) => {
+  const tag = /^(\d\d\.\d\d\.)(?:\d{4})?(?: · |$)/.exec(z.sub || ""), f = STUFE.has(z.due) ? FRIST.exec(z.sub || "") : null, frist = f && (f[1].charAt(0).toLowerCase() + f[1].slice(1)).replace(/(\d\d\.\d\d\.)\d{4}/, "$1");   // « bitte prüfen » ne dit pas quand : le délai, lui, se lit toujours
+  const was = `${z.zahl ? `${z.zahl} ` : ""}${tt(z.verb)}`; return { ...(was.length > TITEL ? { kurz: `${was.slice(0, TITEL - 1).trimEnd()}…` } : {}), id: z.id, was, wo: null, wann: frist ? tt(frist) : z.due && z.due !== "offen" ? tt(z.due) : tag ? tag[1] : null, seit: isoTag(z.aeltester || z.seit) || null, folge: null, bis: null, warumDu: z.sub || "", nurBekannt: true, schwere: z.g === 0 ? "rot" : "orange", geste: z.knopf || (z.tuer ? "Jetzt erledigen" : "Auf „Heute“ ansehen"), ziel: z }; };
 
 /**
  * @param stand      { zeilen, bereit, nichtGelesen } de Heute ; null = Heute n'a pas encore calculé ; `zuLange` : toujours rien après 20 s, l'ancienne vue s'ouvre d'elle-même

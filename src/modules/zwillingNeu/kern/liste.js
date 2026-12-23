@@ -30,19 +30,20 @@
 // ============================================================
 import { entscheidungRang, zielFuer, ENTSCHEIDUNG_ANKER, reiterFuer, regelVon } from "../../../lib/entscheidungen.js";
 import { aufschubFuer } from "../../../lib/kompass.js";
-import { ansichtenVon, DROLE_LABEL, istProfil, profileMitAnsicht } from "../../../lib/roles.js";
+import { ansichtenVon, darfFuhrparkSchreiben, darfSchreiben, DROLE_LABEL, istProfil, profileMitAnsicht, schreibRechteAktuell } from "../../../lib/roles.js";
 import { isoWeek, isoJahr } from "../../../lib/dates.js";
 import { rechtOderStandard } from "../../../lib/rechteSpeicher.js";
 import { schichtKetteAusSchluessel } from "../../zwillingZustand/objektSchluessel1213.js";
 import { kurzHash } from "../../zwillingZustand/kurzHash.js";
 import { GESCHUETZT } from "../../zwillingZustand/zustand.js";
+import { siehtAbweichungen } from "../../zwillingZustand/abweichungTitel.js";
 import { dranFuerFall } from "../../planspielFassung/direkt/dran.js";
 import { istLohn, lohnVon, offeneVon, wieViel } from "../../planspielFassung/direkt/profile/zaehlen.js";
 import { istLeitung } from "../../planspiel1215/host/plan1222/profile/istLeitung.js";
 import { ablaufWort, EIGENER_TEXT, LEERE_URSACHE, SORTE, SORTE_BEI, VORWARNUNG, kurzText, lvSatz, ohneTag, wortVon, wortZu } from "./worte.js";
 import { kurzSatz } from "../entscheidung/worte.js";
 import { mitarbeiterListe } from "./listeMitarbeiter.js";
-import { berlinInstant, berlinJetzt, bisText, deTag, isoTag, tagePlus, tagWort, wannText } from "./zeit.js";
+import { berlinInstant, berlinJetzt, bisText, deTag, isoTag, tagePlus, tagWort, vorbei, wannText } from "./zeit.js";
 
 const L = (x) => (Array.isArray(x) ? x : []);
 const s = (x) => String(x ?? "").trim();
@@ -86,10 +87,23 @@ const EIGENE_AUFGABEN = Object.freeze({ view: "todos", pfad: "/todos", anker: nu
 /** Un bouton n'ouvre jamais un écran fermé à ce profil (`ansichtenVon`, la porte de l'app ; aucun droit n'est élargi). « Alle Aufgaben » fermé : « Meine Aufgaben ».
  *  Sinon la Lage, et la carte dit qui peut ouvrir l'écran : d'abord un métier, présent aujourd'hui, avant la direction. */
 function offenesZiel(e, profil, vertretung, satz = true) {
+  // « Bewerten » chez qui le registre ne montre aucune Abweichung ouvrait un écran vide : pas de bouton, la ligne dit qui décide (les écrans qui ne lisent pas `entscheidet` mènent à la Lage)
+  const nk = (/(?:^|:)(nk_[a-z_]+)/.exec(`${s(e.regel)}:${s(e.vor)}`) || [])[1] || (e.ziel && e.ziel.view === "abweichungen" ? "nk_bewertung_offen" : null); if (nk && !siehtAbweichungen(profil)) return { ziel: { view: "lage", anker: null, reiter: null, pfad: "/lage" }, geste: "Zur Lage", entscheidet: nameVon((regelVon(nk) || {}).besitzer || "qm") };
   const view = e.ziel && e.ziel.view, auf = istProfil(profil) ? ansichtenVon(profil) : null; if (!auf || !view || auf.includes(view)) return null;
   if (view === "todosall" && auf.includes("todos")) return { ziel: { ...EIGENE_AUFGABEN }, geste: "Meine Aufgaben öffnen" };
   const weg = new Set(Object.keys(vertretung || {})), wer = profileMitAnsicht(view).filter((q) => q !== "master" && q !== profil && !weg.has(q)).sort((a, b) => istLeitung(a) - istLeitung(b)).slice(0, 2).map(nameVon);
   return { ziel: { view: "lage", anker: null, reiter: null, pfad: "/lage" }, geste: "Zur Lage", ...(satz ? { warumDu: `${e.warumDu} ${wer.length ? `Öffnen kann es: ${wer.join(" oder ")}.` : "Dein Profil kann es nicht öffnen."}` } : {}) };
+}
+
+/** Seul le Fuhrpark (et qui en a le Schreibrecht) change quelque chose dans ses écrans ; les autres y lisent « Nur-Lese-Zugriff » (réception h98). Leur bouton dit donc « Ansehen »,
+ *  et la feuille nomme qui le fait. Une panne va aussi à l'Einsatzleitung et à la Fahrgemeinschaft pour LEUR part : leur bouton ouvre l'écran où elles agissent. Aucun droit n'est élargi. */
+const FUHRPARK_SCHIRM = /^(?:fuhrpark|fz[a-z]+)$/;
+function fuhrparkBei(e, profil, satz = true) {
+  const rechte = schreibRechteAktuell(); if (!e.ziel || !(e.regel === "panne" || FUHRPARK_SCHIRM.test(s(e.ziel.view))) || !istProfil(profil) || darfFuhrparkSchreiben(profil, rechte)) return null;
+  const eigen = e.regel !== "panne" ? null : profil === "fahrgemeinschaft" ? ["fahrgemeinschaft", "Fahrt prüfen", "Du prüfst, wer jetzt mit wem fährt."] : darfSchreiben("plan", profil, rechte) && ansichtenVon(profil).includes("plan") ? ["plan", "Schicht prüfen", "Du prüfst, ob das Team trotzdem zur Baustelle kommt."] : null;
+  if (!eigen && !ansichtenVon(profil).includes(e.ziel.view)) return null;   // pas même à voir : offenesZiel le dit
+  if (!eigen) return { geste: "Ansehen", ...(satz ? { warumDu: "Das macht der Fuhrpark. Du kannst es nur ansehen." } : {}) };
+  return { ziel: { view: eigen[0], anker: null, reiter: null, pfad: `/${eigen[0]}` }, geste: eigen[1], ...(satz ? { warumDu: `Um das Fahrzeug kümmert sich der Fuhrpark. ${eigen[2]}` } : {}) };
 }
 
 /** Le rang d'une chose. Un jour déjà passé n'est plus un départ : il compte comme un retard, et ne passe pas devant la Schicht de ce soir. */
@@ -296,8 +310,8 @@ export function wasLiegtBei({ profil, personId = null, teile = {}, jetzt }) {
     const z = (F ? L(F.faelle) : []).filter((x) => x && x.zustand !== "geschlossen" && (SORTE[x.sorte] || [])[0] === e.regel && s(x.baustelle)).sort((a, b) => s(a.fristIso || "9").localeCompare(s(b.fristIso || "9")))[0];
     if (z) e.wo = `zuerst: ${[s(z.baustelle), isoTag(z.fristIso) ? `bis ${tagWort(isoTag(z.fristIso))}` : ""].filter(Boolean).join(", ")}`;
   }
-  for (const e of new Set([...faelle, ...jede, ...vorgaenge, ...vertagt, ...(andere || [])])) { ohneCode(e); Object.assign(e, offenesZiel(e, p, vertretung)); e.ziel = { ...e.ziel, text: e.geste }; }
-  for (const g of gruppen) Object.assign(g, offenesZiel(g, p, vertretung, false));
+  for (const e of new Set([...faelle, ...jede, ...vorgaenge, ...vertagt, ...(andere || [])])) { ohneCode(e); Object.assign(e, fuhrparkBei(e, p)); Object.assign(e, offenesZiel(e, p, vertretung)); e.ziel = { ...e.ziel, text: e.geste }; e.vorbei = vorbei(e.bis, heute); }
+  for (const g of gruppen) { Object.assign(g, fuhrparkBei(g, p, false)); Object.assign(g, offenesZiel(g, p, vertretung, false)); }
   const alles = [...faelle, ...jede.filter((f) => !weg.has(f)), ...vorgaenge].sort(nachRang);
   const eintraege = alles.filter((e) => !spaeter(e, heute)), danach = alles.filter((e) => spaeter(e, heute)).sort((a, b) => a.tag.localeCompare(b.tag) || nachRang(a, b));
   const lohn = lohnF.length, karten = pflichtenZusammen(fremdesZusammen(eintraege));

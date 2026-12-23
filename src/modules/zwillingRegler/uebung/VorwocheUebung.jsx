@@ -10,7 +10,7 @@ import { useEffect, useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { Zp, ZpKarte, ZpKopf, ZpListe, ZpZeile, ZpUmschalter, ZpAktion, ZpMeldung, ZpLeer } from "../premium/Teile.jsx";
 import { vorwocheUebung, uebungAuswerten, vorwocheMessen, vorwocheUebungAn } from "./vorwocheUebung.js";
-import { zeitraumFenster } from "../leitstand/ausnahmen.js";
+import { zeitraumFenster } from "../leitstand/ausnahmen.js"; import SichtAnker from "../../../components/SichtAnker.jsx"; import { appTempoAn } from "../../../lib/appTempo1223.js";
 
 /** Les questions des décisions de la semaine close (null tant que rien n'est lu). `lesen` : bancs et scènes. */
 async function entscheidungenLaden(heute, lesen) {
@@ -38,8 +38,11 @@ export function VorwocheUebungTor({ daten, faelle = [], heute = "" }) {
   return <VorwocheMitEntscheidungen daten={daten} faelle={faelle} heute={heute} />;
 }
 function VorwocheMitEntscheidungen({ daten, faelle, heute }) {
-  const entscheidungen = useVorwocheEntscheidungen(heute);
-  return <VorwocheUebung r={vorwocheMessen(daten, faelle, heute)} entscheidungen={entscheidungen} />;
+  // C2-VITESSE 23.12 (perf:app_tempo_1223) : cette lecture est le journal ENTIER d'une semaine (jusqu'à 5000 lignes, page par page) ;
+  // elle partait à chaque ouverture pour un exercice tout en bas de la Lage. AN : quand l'exercice approche de l'écran. AUS : au montage.
+  const [spaeter] = useState(() => appTempoAn()); const [nah, setNah] = useState(!spaeter);
+  const entscheidungen = useVorwocheEntscheidungen(nah ? heute : "");
+  return <>{spaeter && !nah && <SichtAnker onSicht={() => setNah(true)} />}<VorwocheUebung r={vorwocheMessen(daten, faelle, heute)} entscheidungen={entscheidungen} /></>;
 }
 
 export default function VorwocheUebung({ r, entscheidungen = null }) {

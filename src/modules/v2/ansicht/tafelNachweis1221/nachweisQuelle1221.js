@@ -9,7 +9,7 @@
 //  Accepté sans date connue : ni à temps ni en retard — hors du compte, et dit. Aucun nom.
 //  Non lu (plan, LN), sans droit « plan », copie, clé AUS : la même source, « nicht gelesen ».
 // ============================================================
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react"; import { gemeinsamLesen, neueRuhe } from "./nachweisRuhig1223.js";
 import { schalterAn } from "../../../../lib/schalterKarte.js";
 import { v2EchteDatenAn } from "../../anschluss/schalter.js";
 import { appTorTeil } from "../../kern/appTor.js";
@@ -61,16 +61,16 @@ export function useNachweisQuelle(quelle, darf) {
   const an = !!quelle && !quelle.kopie && darf === true && tafelNachweisAn();
   const heute = an ? heuteIso() : "";
   const verdikte = an ? quelle.verdikte : null;
-  const [erg, setErg] = useState(null);
+  const [erg, setErg] = useState(null); const [ruhe] = useState(() => neueRuhe());
   useEffect(() => {
     const w = heute ? wocheVon(heute) : null;
     const laden = w ? appTorTeil("v2Zufuhr") : null;
     if (typeof laden !== "function") { setErg(null); return undefined; }
     let weg = false;
-    Promise.resolve().then(() => laden())
-      .then((m) => (m && typeof m.v2LnNachweisLaden === "function" ? m.v2LnNachweisLaden(w) : null))
-      .then((r) => { if (!weg) setErg(nachweisAus(r, w)); }, () => { if (!weg) setErg(null); });
-    return () => { weg = true; };
-  }, [heute, verdikte]);
+    const halt = ruhe(() => Promise.resolve().then(() => laden())
+      .then((m) => (m && typeof m.v2LnNachweisLaden === "function" ? gemeinsamLesen(w.von, () => m.v2LnNachweisLaden(w)) : null))
+      .then((r) => { if (!weg) setErg(nachweisAus(r, w)); }, () => { if (!weg) setErg(null); }));
+    return () => { weg = true; halt(); };
+  }, [heute, verdikte, ruhe]);
   return useMemo(() => (an && erg ? { ...quelle, ...erg } : quelle), [an, quelle, erg]);
 }
