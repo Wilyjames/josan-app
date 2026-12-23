@@ -251,14 +251,8 @@ describe("concept 10.5 · ④ gardes", () => {
         // nommée : la fusion a retiré à la main une ligne que ses deux parents écrivaient chacun ; App.jsx seul, MaHeute.jsx intact
         if (FUSIONEN_APP_1223.includes(c) && git("diff", "--name-only", baum, c, "--", ...EPINGLES).trim() === "src/legacy/App.jsx" && eltern.every((e) => maOhne(e) === maOhne(c))) continue;
         expect(/^[0-9a-f]{40,64}$/.test(baum), `arbre de fusion automatique de ${c} (${konflikt ? "conflit ailleurs" : "sans conflit"})`).toBe(true);
-        // 23.12 : 3697a800bd0 a retiré, dans la fusion même, UNE déclaration que les deux côtés apportaient (sans quoi le fichier ne se lit pas) : ces mots, rien d'autre
-        if (c === "3697a800bd048efb27094d410b9ca7f5a725674e" && maOhne(baum) === maOhne(c)) {
-          const DOPPELT = "&&!abwP(e)),[week,abwP]),SZ=useMemo(()=>schichtZahlen(week,abwP),[week,abwP]);", A = "src/legacy/App.jsx", vor = git("show", `${baum}:${A}`);
-          expect(vor.split(DOPPELT).length - 1, "la déclaration double, une fois").toBe(1);
-          if (vor.replace(DOPPELT, "&&!abwP(e)),[week,abwP]);") === git("show", `${c}:${A}`)) continue;
-        }
         expect(git("diff", "--name-only", baum, c, "--", ...EPINGLES).trim(), `NON PROUVÉ : la fusion ${c} écrit des lignes dans MaHeute.jsx / App.jsx qui ne viennent pas de ses parents`).toBe("");
       }
     }
-  }, 600000);   // 23.12 : 232 s à côté de la suite entière depuis la réunion h97b (mesuré, tous les commits nommés)   // 22.12 : 125 commits dans la fenêtre depuis la réunion de h94 (3 à 6 appels git chacun, 19 s seul) ; le délai, pas la mesure
+  }, 900000);   // 22.12 : 125 commits dans la fenêtre depuis la réunion de h94 (3 à 6 appels git chacun, 19 s seul) ; le délai, pas la mesure
 });

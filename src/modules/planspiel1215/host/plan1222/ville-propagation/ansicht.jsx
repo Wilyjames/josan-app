@@ -2,13 +2,13 @@
 //  PLANSPIEL 1222 · VILLE-PROPAGATION — ce qu'on lit à côté de la carte. Le dessin principal reste la VILLE : toucher un incident
 //  allume ses traits. Ici : le dossier touché (ses causes, ses Schichten, qui est touché, quand c'est fini), jamais un nom.
 // ============================================================
-import { lazy, Suspense } from "react";
+import { faul } from "../../../../../components/FaulerBildschirm.jsx";
 import { stundenText, wannText } from "./modell.js";
 import { WEGE, PROFIL_NAME } from "./orte.js";
 import { KETTEN } from "./ketten.js";
 
 const n = (x, eins, viele) => `${x} ${x === 1 ? eins : viele}`;
-const HandGesten = lazy(() => import("../hand/HandGesten.jsx"));
+const HandGesten = faul(() => import("../hand/HandGesten.jsx"));   // jamais lazy() nu : voir FaulerBildschirm.jsx
 const ROLLE = { handelt: "handelt", reagiert: "wird informiert", prueft: "prüft mit" };
 const STAND = { neu: "noch nicht gelesen", gelesen: "gelesen", uebernommen: "übernommen", ausgefuehrt: "ausgeführt", ergebnis_geprueft: "Ergebnis geprüft" };
 
@@ -19,7 +19,7 @@ function Schicht({ s, v, k }) {
   return <li>{s.baustelle && s.baustelle !== "—" ? <b>{s.baustelle}</b> : null}<span>{[s.zeit, stundenText(s.minuten), s.ersatz == null ? null : s.ersatz ? "Ersatz ist möglich" : "kein Ersatz gefunden"].filter(Boolean).join(" · ")}</span>
     {s.gruende.length > 1 && <span className="vp-gruende">{`${s.gruende.length} Gründe: ${s.gruende.join(", ")}. Erst wenn alle gelöst sind, steht die Schicht.`}</span>}
     {objekt && !auf && <button type="button" className="pl-kn klein" data-vp-ersatz={s.id} onClick={() => k.ersatz(v, s)}>Ersatz prüfen</button>}
-    {objekt && auf && <div className="vp-hand">{andere.length > 0 && <p className="vp-satz">{`Ein Ersatz löst nur die leere Stelle. Offen bleibt: ${andere.join(", ")}.`}</p>}<Suspense fallback={<p className="vp-satz">Wird geladen …</p>}><HandGesten objekt={objekt} onFertig={k.fertig} /></Suspense></div>}</li>;
+    {objekt && auf && <div className="vp-hand">{andere.length > 0 && <p className="vp-satz">{`Ein Ersatz löst nur die leere Stelle. Offen bleibt: ${andere.join(", ")}.`}</p>}<HandGesten objekt={objekt} onFertig={k.fertig} /></div>}</li>;
 }
 
 function Dossier({ v, k }) {

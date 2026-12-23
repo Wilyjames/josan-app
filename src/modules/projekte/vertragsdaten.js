@@ -7,7 +7,7 @@
 //  Une valeur vide reste « nicht hinterlegt » : jamais de valeur par défaut, jamais de valeur inventée.
 //  Les fonctions pures d'abord ; la porte de la base ensuite (client injectable au banc).
 // ============================================================
-import { schalterAn } from "../../lib/schalterKarte.js";
+import { schalterAn } from "../../lib/schalterKarte.js"; import { pontEnde } from "../../lib/vernetzung/pontHoerer.js";   // LOT 60 (vernetzung:pont) : la fin de « Projekt aufsetzen » (pas 7, 23.12)
 
 export const AUFTRAG_DATEN_SCHALTER = "planspiel:konzept_auftrag_daten_1222";
 export const AUFTRAG_TABELLE = "projekt_auftrag";
@@ -96,6 +96,7 @@ export async function vertragsdatenSpeichern(projektId, alt, aenderung) {
     if (!sb) return { ok: false, text: refusText(null) };
     const { error } = await sb.from(AUFTRAG_TABELLE).upsert(z.zeile, { onConflict: "projekt_kv_id" });
     if (error) return { ok: false, text: refusText(error) };
+    pontEnde("projekte.ablauf.projektAufsetzen", String(projektId));   // l'id du projet seulement, aucune valeur ; clé AUS : rien
     return { ok: true, wert: auftragAusZeile(z.zeile) };
   } catch (e) { return { ok: false, text: refusText(e) }; }
 }

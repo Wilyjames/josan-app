@@ -47149,7 +47149,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/ln/managementRepository.js:493"
+    "quelle": "src/modules/ln/managementRepository.js:495"
    },
    "lesen": [
     {
@@ -47171,7 +47171,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/ln/managementRepository.js:493"
+     "quelle": "src/modules/ln/managementRepository.js:495"
     }
    ],
    "deckt": [

@@ -1,5 +1,7 @@
 # Interrupteur `ln:sakra_aendern` (train 42, P3 P94, 14.11.2026)
 
+**État voulu : aus.** Le Chef a refusé ce droit le 23.12.2026 (20:26) : le Sakra ne corrige pas lui-même son Leistungsnachweis. La clé est éteinte dans les deux bases ; ne pas la rallumer sans son mot.
+
 Repris de feat/sakra-ln-aendern@f69c47201d (K3, Punkt 22). Décision du propriétaire : « Der Sakra muss den LN (digitalisiert) selbst ändern können, wenn sich an der Baustelle etwas ändert. »
 
 - Où : `app_config.read_from["ln:sakra_aendern"]`. `"an"` = allumé ; absent ou autre valeur : AUS.
