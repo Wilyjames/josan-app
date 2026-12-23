@@ -269,5 +269,5 @@ export const REFONTE_KOORDINATION_CSS = `
    GF-Cockpit : la carte « Ressourcen » du Zwilling arrivait en dernier et tout en haut ; elle va avec les autres cartes du Zwilling, sous le métier. */
 .ko-gfcockpit>.zp{order:1}
 @media (min-width:768px){
-[data-anker="zwilling.leitstand"]:has(.zpl-skelett),.content>.aufg:has(+.hint){margin-bottom:100vh;margin-bottom:100svh}}
+[data-anker="zwilling.leitstand"]:has(.zpl-skelett),.content>.aufg:has(+.hint),.content>.koo-skel[aria-busy="true"],.content>*>.koo-skel[aria-busy="true"]:only-child{margin-bottom:100vh;margin-bottom:100svh}}
 `;
