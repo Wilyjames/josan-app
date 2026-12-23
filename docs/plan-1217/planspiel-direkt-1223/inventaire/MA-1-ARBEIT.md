@@ -79,12 +79,18 @@ Images : `inventaire/ma1/lot1-avant-apres-360.jpg` (avant / après à 360, noms 
 | 14 | l'après-midi, Heute compte 3 Schichten et le Plan 2 (une Schicht finie non confirmée) | le même nombre à toute heure |
 | 15 | « Kann nicht » offert sur une Schicht déjà finie | plus offert |
 | 16 | noté absent par le Teamleiter, Heute disait « noch nicht vor Ort gemeldet · Anwesenheit gemeldet » | « vom Sakra als abwesend gemeldet » |
+| 17 | le conducteur lisait « Fahrgemeinschaft geändert · 2026-12-24 » sans savoir qui ne vient plus | « … fährt doch nicht mit · 24.12.2026 » |
+| 18 | après « Kann nicht », aucun retour possible | « Ich kann doch kommen » : écrit, cloche au bureau, l'ancienne retirée |
+| 19 | à 13:15, le Zwilling parlait déjà de demain | la Schicht du jour reste jusqu'à sa vraie fin |
+| 20 | un même Nachweis compté deux fois | une fois |
+| 21 | « Ich bin vor Ort » dès 09:00 pour une nuit de 22:00 (Heute, Plan, Team, Anträge) | 3 heures avant ; l'heure est dite |
+| 22 | **plan pas chargé : « Heute frei », « keine Einsätze », « 0:00 h » à une personne en Schicht** | « Dein Plan konnte gerade nicht geladen werden », le dernier plan connu avec son heure, « Erneut laden » |
 
 ## Reste
 
 1. **Teamleiter :** les phrases du bureau dans la Zeiterfassung (« Lohn-Monat », « LNW-Vorbereitung ») : liste donnée à A2.
-2. **« Feierabend » manque sur Heute** ; il faut passer par Plan. COORD4 le demande au Chef.
-3. **« Ich bin vor Ort » est offert dès le matin pour une nuit de 22:00.** Pas changé : c'est au Chef de dire à partir de quand.
+2. **« Feierabend » sur Heute : fait** (deuxième sha), offert après « Vor Ort » et une fois la Schicht commencée.
+3. **« Ich bin vor Ort » : fait** (décision COORD4), offert 3 heures avant le début. Plus tôt, la carte dit « Beginn 22:00 · „Vor Ort“ ab 19:00 ».
 4. **Vitesse :** Plan à 3,1 s (processeur ×4) sur h96e ; premier chargement mesuré sur h96g : 20 fichiers, 6,7 Mo compressés. Liste donnée à Z4.
-5. **CSS :** textes sous 12 et contrastes (« Antrag » 2,49, pastille du Team 1,93, initiales 2,80) ; corrigés dans la branche de CSS-TELEFON, pas encore dans la tête. Mode sombre à 360 : Heute, Plan, Team mesurés, un seul contraste sous 4,5 (« Chat », 4,22).
+5. **CSS :** les lots de CSS-TELEFON (c648b94e750) sont dans la tête. Aucune page plus large que l'écran à 320, 390, 414, 768, 1024 et 1440 (Heute, Plan, Team, Schicht ouverte). Contrastes et tailles de texte : pas remesurés sur cette tête.
 6. **Push :** l'activation n'est pas essayée (pas possible au banc).

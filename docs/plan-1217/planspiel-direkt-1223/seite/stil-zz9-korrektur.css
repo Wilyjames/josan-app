@@ -1,0 +1,10 @@
+/* ---- Korrekturen (korrektur.js): vorher, jetzt, was, wer und wann. Maße aus stil-zz0-grund.css. ---- */
+.korl{display:grid;margin:var(--a2) 0}
+.korz{display:grid;grid-template-columns:minmax(0,1fr) 16px minmax(0,1fr);align-items:end;gap:var(--a1) var(--a2);width:100%;min-height:44px;padding:var(--a3) 0;border:0;border-radius:0;background:none;color:var(--txt);text-align:left;font-size:15px;line-height:20px;font-weight:600;font-variant-numeric:tabular-nums;cursor:pointer}
+.korz+.korz{border-top:1px solid var(--haar)}
+.korz:hover{background:var(--hauch)}
+.korz .ico{width:16px;height:16px;margin-bottom:2px;color:var(--txt3)}
+.korz small{display:block;font-size:12.5px;line-height:18px;font-weight:400;color:var(--txt3)}
+.korv{color:var(--txt2);font-weight:450}
+.kort{grid-column:1/-1;font-size:14px;font-weight:450;color:var(--txt2)}
+.korw s{color:var(--txt3)}
