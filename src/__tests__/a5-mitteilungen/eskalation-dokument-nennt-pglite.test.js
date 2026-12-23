@@ -84,6 +84,19 @@ describe("20261223540200 · die Eskalation nennt Person und Dokument", () => {
     await db.exec("set session_replication_role = replica"); await q("update public.profiles set mitarbeiter_uuid = $1, mitarbeiter_id = 'ema' where id = $2", [U(20), KONTEN.material.sub]); await db.exec("set session_replication_role = origin");
     expect((await lesen("material", "dokument_ablauf")).map((x) => x.text)[0]).toMatch(/^Ada Beispiel · Prüfschein/); expect((await lesen("lohn", "dokument_ablauf")).map((x) => x.text)[0]).toBe(NEUTRAL);
   }));
+  it("die Glocke der Person selbst (« dok-ablauf-ma: ») : das Büro ohne Bildschirm Nachweise liest weder Stück noch Adresse, die Person liest alles; ein erneutes Senden schreibt nichts Neues", async () => probe(async () => {
+    await db.exec("set session_replication_role = replica"); await q("update public.profiles set mitarbeiter_uuid = $1, mitarbeiter_id = 'ema' where id = $2", [U(20), KONTEN.ma.sub]); await db.exec("set session_replication_role = origin");
+    const G = { an: "ma:ema", id: "dok-ablauf-ma:ed-si:2026-12-30:7", typ: "dokument_ablauf", titel: "Dein Dokument läuft ab", text: "Prüfschein Muster — gültig bis 30.12.2026", textTeile: [{ v: "Prüfschein Muster" }], ziel: { tab: "profil" } };
+    const senden = (w) => als(db, w, () => q("select public.glocke_senden($1::jsonb)", [JSON.stringify([G])])), zahl = async () => (await q("select count(*)::int n from public.notifications where quelle_id = $1", [G.id]))[0].n;
+    await senden("verwaltung"); expect(await zahl()).toBe(1);
+    for (const w of DROLES) { const l = await lesen(w, "dokument_ablauf"); expect(l.length, w).toBe(1); expect([l[0].titel, l[0].ziel, l[0].quelle_id]).toEqual([G.titel, G.ziel, G.id]);
+      if (SICHT.includes(w)) expect([l[0].an, l[0].text, l[0].daten.textTeile], w).toEqual([G.an, G.text, G.textTeile]); else { expect([l[0].an, l[0].text], w).toEqual([null, NEUTRAL]); expect(JSON.stringify(l[0]), w).not.toMatch(/Prüfschein|ma:ema|Ada/); } }
+    const ich = await lesen("ma", "dokument_ablauf"); expect([ich[0].an, ich[0].text, ich[0].daten.textTeile]).toEqual([G.an, G.text, G.textTeile]);
+    for (const gelesen of [false, true]) { if (gelesen) await q("update public.notifications set gelesen_am = now()"); await senden("teamleiter"); expect(await zahl()).toBe(1); }
+    expect((await q("select count(*)::int n from public.notifications where quelle_id = $1 and gelesen_am is not null", [G.id]))[0].n).toBe(1);
+    await db.exec("set session_replication_role = replica"); await q("update public.profiles set mitarbeiter_uuid = null, mitarbeiter_id = null where id = $1", [KONTEN.ma.sub]); await q("update public.profiles set mitarbeiter_uuid = $1, mitarbeiter_id = 'ema' where id = $2", [U(20), KONTEN.lohn.sub]); await db.exec("set session_replication_role = origin");
+    expect((await lesen("lohn", "dokument_ablauf"))[0].text).toBe(G.text);   // ein Büro-Konto, das selbst diese Person ist
+  }));
   it("dieselbe Glocke, noch ungelesen, kommt nicht zweimal; gelesen: sie kommt wieder; andere Typen unberührt", async () => probe(async () => {
     await faellig(DOK.si, R.verwaltung); await faellig(DOK.si, R.verwaltung); expect((await zeilen()).filter((x) => x.wer === "verwaltung").length).toBe(1);
     await q("update public.notifications set gelesen_am = now()"); await faellig(DOK.si, R.verwaltung); expect((await zeilen()).filter((x) => x.wer === "verwaltung").length).toBe(2);

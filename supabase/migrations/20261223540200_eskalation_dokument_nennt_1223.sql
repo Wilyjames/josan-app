@@ -10,7 +10,8 @@
 --   médical en place (glocke_ist_stueck, glocke_med_verdeckt) s'y applique donc comme à la cloche « Dokument läuft ab ».
 -- LES DEUX CLOCHES « dok-ablauf: » (celle d'hier « Dokument läuft ab » et celle-ci), relecture d'A6 : glocke_meldungen les rendait
 --   avec la personne et la pièce à tout profil du bureau. Un compte sans ansicht.dokumente ET dokumente.select les lit désormais
---   sans nom ni pièce (« Ein Nachweis läuft ab. »), sauf la personne elle-même. Même corps que 20261112431240, ces lignes en plus.
+--   sans nom ni pièce (« Ein Nachweis läuft ab. »), sauf la personne elle-même. « dok-ablauf-ma: » (sa propre cloche), lue par un
+--   autre sans ces droits : pareil, et l'adresse ma:<id> vide. Même corps que 20261112431240, ces lignes en plus.
 -- DEUX DÉCLENCHEURS : trg_00 note la pièce avant que signale_v2 (trg_01) ne recopie la cloche pour un autre profil, sans sa
 --   référence ; trg_02 juge CHAQUE destinataire à part et retire la note.
 -- Destinataires, moments, priorités : inchangés. Les cloches déjà parties ne sont pas réécrites. Aucune donnée du métier. Sans clé. REJOUABLE.
@@ -134,10 +135,10 @@ begin
              || coalesce(array(select 'ma:' || x from unnest(v_ids) x where x is not null), '{}'::text[]);
   end if;
   v_dok_ohne := not (coalesce(public.authorize('ansicht.dokumente'), false) and coalesce(public.authorize('dokumente.select'), false));
-  if v_dok_ohne then v_ma := public.eigene_mitarbeiter_id(); end if;
+  if v_dok_ohne then v_ma := public.eigene_mitarbeiter_id(); if v_alle then v_ids := coalesce(public.glocke_meine_ids(), '{}'::text[]); end if; end if;
   return query
     with k as materialized (
-      select n.id, n.quelle_id, n.an, n.typ, n.prioritaet, n.titel, n.text, n.ziel, n.deadline, n.daten, n.created_at,
+      select n.id, n.quelle_id, n.an, n.typ, n.prioritaet, n.titel, n.text, n.ziel, n.deadline, n.daten, n.created_at, n.empfaenger_id,
              public.glocke_ist_stueck(n.typ, n.quelle_id) as stueck
         from public.notifications n
        where n.quelle_id is not null
@@ -162,8 +163,9 @@ begin
         from (select distinct k.quelle_id, k.an from k where k.stueck) s
     )
     select distinct on (k.quelle_id)
-           k.id, k.quelle_id, k.an, k.typ, k.prioritaet::text, k.titel,
-           -- A5 (540200) : sans l'écran Nachweise, la cloche « dok-ablauf: » reste, sans la personne ni la pièce
+           k.id, k.quelle_id, case when o.ohne and k.quelle_id like 'dok-ablauf-ma:%' then null else k.an end, k.typ, k.prioritaet::text, k.titel,
+           -- A5 (540200) : sans l'écran Nachweise, la cloche « dok-ablauf: » reste, sans la personne ni la pièce ; « dok-ablauf-ma: »
+           -- (la cloche de la personne elle-même, lue par un autre) reste aussi, sans la pièce ni l'adresse ma:<id>
            case when not o.ohne then k.text
                 when k.titel ~* 'abgelaufen' then 'Ein Nachweis ist abgelaufen.' else 'Ein Nachweis läuft ab.' end,
            k.ziel, k.deadline,
@@ -172,7 +174,9 @@ begin
                 else nullif(k.daten - 'anrufen' - 'anrufen_ma', '{}'::jsonb) end,
            k.created_at
       from k
-      cross join lateral (select v_dok_ohne and coalesce(k.quelle_id like 'dok-ablauf:%', false)
+      cross join lateral (select v_dok_ohne
+             and (k.quelle_id like 'dok-ablauf:%' or k.quelle_id like 'dok-ablauf-ma:%')
+             and not (k.quelle_id like 'dok-ablauf-ma:%' and coalesce(public.glocke_ist_meine(k.an, k.empfaenger_id, v_ids), false))
              and not exists (select 1 from public.ma_dokumente d
                               where v_ma is not null and d.mitarbeiter_id = v_ma
                                 and replace(coalesce(nullif(d.source_key, ''), d.id::text), ':', '_') = split_part(k.quelle_id, ':', 2)) as ohne) o
