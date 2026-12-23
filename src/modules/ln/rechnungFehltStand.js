@@ -8,7 +8,7 @@ const LEER = Object.freeze([]);
 let stand = LEER; const hoerer = new Set();
 /** `liste` : [{ id, baustelle, tag }] de rechnungFehltQuelle ; tout le reste (pas lu, refusé) vide l'état. */
 export function rechnungFehltMerken(liste) { const neu = Array.isArray(liste) && liste.length ? liste : LEER; if (neu !== stand) { stand = neu; for (const f of hoerer) f(); } }
-/** La liste dans la forme qu'attend autoTodos : [{ key, baustelle, datum }]. */
-export const rechnungFehltFuerTodo = (liste) => liste.map((x) => ({ key: x.id, baustelle: x.baustelle, datum: x.tag ? new Date(`${x.tag}T00:00:00`) : null }));
+/** Une ligne « ältere Wochen » (rechnungWochen1223.js) redevient ses semaines. La liste dans la forme qu'attend autoTodos : [{ key, baustelle, datum }]. */
+export const rechnungFehltFuerTodo = (liste) => liste.flatMap((x) => (Array.isArray(x.wochen) ? x.wochen.map((w) => ({ ...w, baustelle: x.baustelle })) : [x])).map((x) => ({ key: x.id, baustelle: x.baustelle, datum: x.tag ? new Date(`${x.tag}T00:00:00`) : null }));
 const an = (f) => { hoerer.add(f); return () => hoerer.delete(f); };
 export function useRechnungFehlt() { const l = useSyncExternalStore(an, () => stand, () => stand); return n3An(N3_SCHALTER.rechnungFehltAlle) ? l : null; }

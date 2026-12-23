@@ -217,13 +217,6 @@ function pflichtenZusammen(liste) {
   return aus;
 }
 
-export const TEILWEISE_SATZ = "Dein Profil sieht hier nicht alles. Es können mehr sein.";
-/** `file.teilweise` (teilweise.js) : « … : 2 » devient « … : mindestens 2 » sur les cartes et les thèmes de ces règles. */
-export function teilweiseSagen(regeln, karten, gruppen) {
-  const r = new Set(regeln || []); if (!r.size) return;
-  for (const e of karten) if (e.art === "meldung" && r.has(e.regel)) { e.was = e.was.replace(/: (\d+)$/, ": mindestens $1"); if (e.kurz) e.kurz = e.kurz.replace(/: (\d+)$/, ": mindestens $1"); e.warumDu = `${e.warumDu} ${TEILWEISE_SATZ}`; }
-  for (const g of gruppen) if (r.has(g.regel)) g.einheit = `${g.einheit}, mindestens`;
-}
 const MA = "mitarbeiter";
 export function wasLiegtBei({ profil, personId = null, teile = {}, jetzt }) {
   const p = s(profil), T = teile && typeof teile === "object" ? teile : {}, ms = jetzt instanceof Date ? jetzt.getTime() : Number.isFinite(jetzt) ? jetzt : Date.parse(jetzt);
@@ -236,7 +229,7 @@ export function wasLiegtBei({ profil, personId = null, teile = {}, jetzt }) {
   else if (file.ungeprueft) nicht.push(`${file.ungeprueft === 1 ? "1 weiterer Fall" : `${file.ungeprueft} weitere Fälle`}: Stand nicht gelesen`);
   // la file du serveur ne contient que ce qu'un poste a comparé au plan ; tant que celui-ci ne l'a pas fait, elle peut être courte sans être complète
   if (alle && file.abgeglichen === false) { nicht.push(ABGLEICH); if (T.START === true || file.abgleicht) laedt.push(ABGLEICH); }
-  for (const r of L(file && file.offen)) { const w = wortVon(r).thema || r; nicht.push(w); laedt.push(w); }   // ce profil ne l'a pas encore mesurée lui-même (teilweise.js)
+  for (const r of L(file && file.ungelesen)) nicht.push(wortVon(r).thema || r);   // ni ce profil ne la mesure, ni un autre ne l'a fait savoir (teilweise.js)
   // une règle que personne n'a mesurée n'est pas un zéro : elle est nommée
   for (const f of alle || []) if (f.nichtGemessen) nicht.push(wortVon(f.regel).thema || s(f.text));
   const D = T.DRAN || null, F = T.FAELLE ? (Array.isArray(T.FAELLE) ? { faelle: T.FAELLE, nichtGelesen: [] } : T.FAELLE) : null, vertretung = (D && D.vertretung) || null;
@@ -300,7 +293,6 @@ export function wasLiegtBei({ profil, personId = null, teile = {}, jetzt }) {
   const alles = [...faelle, ...jede.filter((f) => !weg.has(f)), ...vorgaenge].sort(nachRang);
   const eintraege = alles.filter((e) => !spaeter(e, heute)), danach = alles.filter((e) => spaeter(e, heute)).sort((a, b) => a.tag.localeCompare(b.tag) || nachRang(a, b));
   const lohn = lohnF.length, karten = pflichtenZusammen(fremdesZusammen(eintraege));
-  teilweiseSagen(file && file.teilweise, karten, gruppen);
   return {
     eintraege, karten, vorn: vorneVon(karten), gruppen, andere, stand: standVon(T.BERECHNET, heute), hinweis: hinweisVon(p, D, F), danach, vertagt: vertagt.sort(nachRang),
     zahlen: { offen: alle ? offen.length : null, rot: alle ? offen.filter((f) => f.schwere === "rot").length : null, lohn: alle ? lohn : null, faelle: F && Array.isArray(F.faelle) ? faelle.length : null, vorgaenge: D && !L(D.nichtGelesen).length ? vorgaenge.length : null },

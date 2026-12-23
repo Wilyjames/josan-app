@@ -180,7 +180,7 @@ export function zustandFehltNoch(ids, stand = STAND) {
   return ids.some((id) => !da.has(String(id).toLowerCase())) && MELDUNG;
 }
 // Z5 23.12 (fix:vorwarnung_eine_zeile_1223) — les préavis attendent que les cas soient publiés : avant eux, le serveur n'en voit aucun et n'en crée aucun.
-import { einzeilig, vorwarnungEineZeileAn } from "./vorwarnung1223.js"; import { eigeneSicht } from "../zwillingNeu/kern/teilweise.js";
+import { einzeilig, vorwarnungEineZeileAn } from "./vorwarnung1223.js"; import { eigeneSicht, fremdGemessen } from "../zwillingNeu/kern/teilweise.js";
 export const VORWARNUNG_WARTE_MS = 30 * 1000;   // personne ne publie (rien de mesuré) : ils partent quand même, d'autres ont pu publier
 let gemeldet = false, vorwarnung = null, vorwarnUhr = null;
 /** `melden` : la porte des préavis. AUS, ou sans état commun : tout de suite, comme hier. AN : après la première publication réussie, une fois. */
@@ -207,9 +207,11 @@ const netzSchrittEinsAn = () => { try { return schalterAn(NETZ_EINS_SCHALTER) ==
 export const SOFORT_RUHE_MS = 2000, SOFORT_ABSTAND_MS = 5000, SOFORT_MAX = 30;
 let GEMELDET_IDS = null, ABGLEICH = null, sofortNr = 0, sofortBis = Infinity, sofortZahl = 0;   // ABGLEICH : null = à jour, "laeuft", "fehler"
 const sofortAn = () => { try { return schalterAn("zwilling:nach_planspiel_1223") === true; } catch { return false; } };
-/** Z0 23.12 (même clé) — ce qu'un profil ne mesure qu'en partie ne dépend plus de qui a ouvert l'app avant lui (zwillingNeu/kern/teilweise.js). Ici, à la source : la Lage,
+const alleWochen = () => { try { return schalterAn("business:rechnung_fehlt_alle_wochen_1213") === true; } catch { return false; } };
+/** Z0 23.12 (même clé) — ce qui est dit deux fois, et ce qu'un profil ne mesure pas lui-même (zwillingNeu/kern/teilweise.js). Ici, à la source : la Lage,
  *  le menu, le Leitwerk et Mein Zwilling lisent la même file. AUS : null, la file telle quelle. */
-export const eigeneMessung = (profil, stand = STAND) => (sofortAn() && stand ? eigeneSicht(profil, stand.fakten, GEMESSEN) : null);
+export const eigeneMessung = (profil, stand = STAND) => (sofortAn() && stand ? eigeneSicht(profil, stand.fakten, GEMESSEN, { alleWochen: alleWochen() }) : null);
+export const nichtSelbst = (profil) => (sofortAn() ? fremdGemessen(profil, alleWochen()) : []);
 const kennung = (m) => new Set([...m.gemessen.map((r) => `r:${r}`), ...m.fakten.map((f) => f.id)]);
 function gewachsen(m) {
   if (!sofortAn() || !tor || !tor.liestNach) return false;
