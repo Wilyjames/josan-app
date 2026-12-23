@@ -1,7 +1,7 @@
 {
  "regel": "n°46 / n°48 — NON PROUVÉ (PGlite) : hors suite par défaut, la garde les refuse si on les lance",
  "quelle": "docs/c3/garde-pglite-1219-bancs.txt",
- "anzahl": 1739,
+ "anzahl": 1740,
  "pfade": [
   "scripts/c2-403/__tests__/c2-403-c2.test.mjs",
   "scripts/c2-403/__tests__/c2-403-erschoepft.test.mjs",
@@ -206,6 +206,7 @@
   "src/__tests__/c2-vitesse-serveur-1222/zwilling-eine-hand-lesen-1222-pglite.test.js",
   "src/__tests__/c2-vitesse-serveur-1222/zwilling-regler-lesen-1222-pglite.test.js",
   "src/__tests__/c2-vitesse-serveur-1222/zwilling-stufe5-1222-pglite.test.js",
+  "src/__tests__/c2-waisen-1223/waisen-nur-neues-pglite.test.js",
   "src/__tests__/c20-rechte-1217/anon-rechte-pglite.test.js",
   "src/__tests__/c27-material-rattacher-pglite.test.js",
   "src/__tests__/c3-r6-ein-ausfuehrer-1219/ein-ausfuehrer-r6-pglite.test.js",
