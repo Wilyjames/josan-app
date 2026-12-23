@@ -1,4 +1,4 @@
-# bancs qui chargent @electric-sql/pglite (noms seulement) — direct : 565, via une aide : 1116, via un processus ou un import calculé : 36
+# bancs qui chargent @electric-sql/pglite (noms seulement) — direct : 566, via une aide : 1119, via un processus ou un import calculé : 36
 # LIMITE : détection statique ; un chemin calculé à l'exécution (concaténation, boucle, lecture, argument) n'est pas vu — filet : la garde n°46 (refus résolution + lecture)
 ## direct
 src/__tests__/a-mig-1111/schicht-nach-versand-streng-pglite.test.js
@@ -558,6 +558,7 @@ src/modules/material/__tests__/r3638-matux-p5-bs-qr-automatisch.test.js
 src/modules/notation/__tests__/agenten-phase2-kommunikation-e20-migration-pglite.test.js
 src/modules/notifications/__tests__/ma-nicht-stoeren-pglite.test.js
 src/modules/notifications/__tests__/w2-glocke-rueckzug-auch-in-der-tabelle.test.js
+src/modules/planspielFassung/direkt/__tests__/fakten-1223-pglite.test.js
 src/modules/projekte/__tests__/m3-lv-db-laden.test.js
 src/modules/tagesbericht/__tests__/glocke-erneut-pglite.test.js
 src/modules/unterkunft/__tests__/aud-g4a-tote-tabellen-pglite.test.js
@@ -1486,6 +1487,9 @@ src/modules/planspiel1215/gesten/__tests__/gesten-autopilot-netz-a3-1217-pglite.
 src/modules/planspiel1215/gesten/__tests__/gesten-soll-a2-1217-pglite.test.js
 src/modules/planspiel1215/host/plan1222/regler/__tests__/frist-wirkung-1222-pglite.test.js
 src/modules/planspiel1215/host/plan1222/regler/__tests__/serveur-1222-pglite.test.js
+src/modules/planspielFassung/direkt/__tests__/ged-zahlen-pglite.test.js
+src/modules/planspielFassung/direkt/__tests__/motorenlesen-pglite.test.js
+src/modules/planspielFassung/direkt/__tests__/rechte-pglite.test.js
 src/modules/planspielFassung/direkt/__tests__/signale-zahlen-pglite.test.js
 src/modules/projekte/__tests__/nachtrag-motiv-server-pglite.test.js
 src/modules/projekte/__tests__/offenbach-tracker-1204-pglite.test.js
