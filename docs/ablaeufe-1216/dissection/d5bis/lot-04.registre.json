@@ -21,7 +21,7 @@
     [
      329,
      438,
-     "Signalplan v2-1216 (planEintrag: Kanal sofort/digest/still, Träger aus profilVerteilung) und Haupteinstieg lesenSignale: wertet Schalterkarte aus, baut Signale (Plan oder REGEL_ANKER) und Ereignisse, sammelt nichtGemessen und Zählstand. Kein Schreiben, keine Stufe/Autonomie-Regler gelesen. · Nachgelesen 19.12 (Diff seit dc158d345f): F55 : EREIGNIS_ALT + chat_problem (einsatzleiter, projektmanager), nur bei zwilling:chat_ereignis_1219 (chatEreignisEin) ; AUS : « aus ». Rein."
+     "Signalplan v2-1216 (planEintrag: Kanal sofort/digest/still, Träger aus profilVerteilung) und Haupteinstieg lesenSignale: wertet Schalterkarte aus, baut Signale (Plan oder REGEL_ANKER) und Ereignisse, sammelt nichtGemessen und Zählstand. Kein Schreiben, keine Stufe/Autonomie-Regler gelesen. · Nachgelesen 19.12 (Diff seit dc158d345f): F55 : EREIGNIS_ALT + chat_problem (einsatzleiter, projektmanager), nur bei zwilling:chat_ereignis_1219 (chatEreignisEin) ; AUS : « aus ». Rein. · Lignes réancrées le 23.12 (diff depuis 367ea6fcb8e) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -421,7 +421,7 @@
     [
      1,
      72,
-     "Schlüssel concept:faden_premium_1214: BandFaden (Faden unter Fakt der Premium-Bande, nicht bei schutz 'lohn') und ProjektFaden im Leitstand (Lesen erst beim ersten Klick über useConceptPlan/useServerFakten). Nutzt FadenKnoepfe-Kit, nur Anzeige und Navigation, kein Schreiben."
+     "Schlüssel concept:faden_premium_1214: BandFaden (Faden unter Fakt der Premium-Bande, nicht bei schutz 'lohn') und ProjektFaden im Leitstand (Lesen erst beim ersten Klick über useConceptPlan/useServerFakten). Nutzt FadenKnoepfe-Kit, nur Anzeige und Navigation, kein Schreiben. · Lignes réancrées le 23.12 (diff depuis 367ea6fcb8e) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

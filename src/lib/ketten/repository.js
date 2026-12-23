@@ -263,7 +263,7 @@ export async function lageLesen(kette, {
       if (!tagDatum) return true;
       const von = txt(a.von), bis = txt(a.bis) || txt(a.von);
       return !!von && von <= tagDatum && tagDatum <= bis;
-    });
+    }); if (!raus.abwesenheit_belegt && tagDatum) { const { austrittsDatum } = await import("../stammdaten.js"), ab = txt(austrittsDatum(await sGet("app:stammdaten", null), ktx.abwesender)); if (ab && ab < tagDatum) raus.abwesenheit_belegt = true; }   // Z5 23.12 : partie avant ce jour — un fait des Stammdaten, sans Antrag ; sinon la Schicht d'une personne partie ne se remplaçait jamais
   } catch (e) { console.warn("[kette] Abwesenheit nicht gelesen", e); }
   // ② LE REMPLAÇANT EST-IL PLANIFIABLE ? La question part à la PORTE UNIQUE,
   // jamais à une règle écrite ici.

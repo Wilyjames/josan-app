@@ -5694,7 +5694,7 @@ useEffect(()=>{verbundenHostSetzen({file:menueWelt,dossierAkte,weeks:data.weeks,
         onAuftragAnnehmen={(a)=>{smartAuftragSetzen(smartSpeicher(),a&&a.id,SMART_AUFTRAG_STAND.ERLEDIGT);setSmartAufschubTick(t=>t+1);}}
         onAuftragVerwerfen={(a)=>{if(a)bandZahl.geste({id:"auftrag:"+a.id,dimension:"assistent"},"abgelehnt");smartAuftragSetzen(smartSpeicher(),a&&a.id,SMART_AUFTRAG_STAND.VERWORFEN,"Verworfen");setSmartAufschubTick(t=>t+1);}}
         dossiers={dossierUebersicht} onDossiers={(k)=>{setSmartDossier(null);setDossierStapel(k);}}
-        onDossier={(s)=>setSmartDossier(s&&s.id?s.id:null)} vorausblick={zwillingVorausblickAn()?()=>({weeks:data&&data.weeks,sd:data&&data.stammdaten,verf:props.verf,antraege:props.antraege,qualis:props.qualis,vw:vwAssistent}):null}/><CockpitMetier drole={drole} kontoId={emLow(props.account?.email)||null} welt={menueWelt} onGehZu={(z)=>go(z.view,z.anker?{anker:z.anker}:undefined)}/></div>;return lageNeu?<LageNeu liste={lageL} jetzt={Date.now()} name={akteurPerson(verlaufAkteur())||""} auftraege={smartAuftraegeLesen(smartSpeicher())} lektionen={erfahrungLage.lektionen} oeffnen={lageOeffnen} onAssistent={allow.includes("assistent")?()=>go("assistent"):null} alt={lageAlt} tag={<LageTag drole={drole} lage={lageDaten()} plan={lagePlan} jetzt={new Date().toISOString()} onGehZu={(z)=>go(z.view,z.anker?{anker:z.anker}:undefined)}/>} messung={<LageHilfe zahlen={drole==="chefin"||drole==="master"} bilanz={bilanzSichtbar?lageBilanz:null}/>}/>:lageAlt();}}/>}
+        onDossier={(s)=>setSmartDossier(s&&s.id?s.id:null)} vorausblick={zwillingVorausblickAn()?()=>({weeks:data&&data.weeks,sd:data&&data.stammdaten,verf:props.verf,antraege:props.antraege,qualis:props.qualis,vw:vwAssistent}):null}/><CockpitMetier drole={drole} kontoId={emLow(props.account?.email)||null} welt={menueWelt} onGehZu={(z)=>go(z.view,z.anker?{anker:z.anker}:undefined)}/></div>;return lageNeu?<LageNeu liste={lageL} jetzt={Date.now()} name={akteurPerson(verlaufAkteur())||""} auftraege={smartAuftraegeLesen(smartSpeicher())} lektionen={erfahrungLage.lektionen} oeffnen={lageOeffnen} onAssistent={allow.includes("assistent")?()=>go("assistent"):null} alt={lageAlt} tag={<LageTag drole={drole} lage={lageDaten()} plan={lagePlan} jetzt={new Date().toISOString()} onGehZu={(z)=>go(z.view,z.anker?{anker:z.anker}:undefined)}/>} plan={allow.includes("plan")?lagePlan:null} messung={<LageHilfe zahlen={drole==="chefin"||drole==="master"} bilanz={bilanzSichtbar?lageBilanz:null}/>}/>:lageAlt();}}/>}
         {/* 01.10.2026 · QM3 (fenêtre 5) — L ÜBERSICHT DU QUALITÄTSMANAGER.
             Proprietaire, le 01.10 : « il manque un module dans ce profil
             qui guide le Qualitatsmanager a avoir un übersicht general de tt ce
@@ -6942,7 +6942,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
   // SMART §2.4 — le volet « Verbunden » d'une Schicht lit la Bestätigung
   // (conf2) et les Ist-Zeiten (zeitbefunde) ; `null` = pas lus, et le volet
   // l'écrit « nicht gelesen », jamais « rien ».
-  conf2=null,zeitbefunde=null,
+  conf2=null,zeitbefunde=null,setWi,
   // Wortlaut 474 : la bande « Josan denkt mit » que la coque descend dans la
   // rangee des depliants au telephone (null au bureau : elle reste en tete).
   josanBand=null,josanBandZahl=null,account=null}){
@@ -11160,7 +11160,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
     </div>
     </>),
     hinweis:(<>
-    <ZeitumstellungHinweis montag={week.monday}/>{!nurLesen&&<AustrittPlanBand sd={data&&data.stammdaten} weeks={data&&data.weeks} updateWeek={updateWeek} toast={toast}/>}{/* SIM5 ABW-X18-DST-01 (Proprietaire, 21.10) : la semaine qui porte la bascule enonce sa regle — heures ECOULEES, pour le repos et la paie. La piece vit dans la coque, ce fichier ne gagne aucune ligne. */}
+    <ZeitumstellungHinweis montag={week.monday}/>{!nurLesen&&<AustrittPlanBand sd={data&&data.stammdaten} weeks={data&&data.weeks} updateWeek={updateWeek} toast={toast} onErsatz={(s)=>{const i=data.weeks.findIndex(w=>w&&w.tag===s.weekTag);if(i<0)return;setWi(i);setErsatzKette({bi:s.block,pi:s.pi,d:s.tag});}}/>}{/* SIM5 ABW-X18-DST-01 (Proprietaire, 21.10) : la semaine qui porte la bascule enonce sa regle — heures ECOULEES, pour le repos et la paie. La piece vit dans la coque, ce fichier ne gagne aucune ligne. */}
     {nurLesen&&<div className="hint no-print" data-anker="statistiker-socle-lecture" style={{margin:"0 0 10px"}}>🔒 {kannAuto
       ?tt("Nur Lesen — der Wochenplan wird von der Einsatzplanung gepflegt. Deine Spalte: „mit Auto“ 🚗 (im Kasten-Detail änderbar).")
       :tt("Nur Lesen — der Wochenplan wird von der Einsatzplanung gepflegt. Änderungen nimmst du in deinem eigenen Bereich vor.")}</div>}</>),
@@ -15358,7 +15358,7 @@ function MatTeamMsg({week,bi,title,data,msgs,setMsgs,toast}){
   const[txt,setTxt]=useState("");
   useEffect(()=>{if(days.length&&!days.includes(+md))setMd(days[0]);},[days.join("|")]);
   const team=[...new Set(E.filter(x=>x.tag===+md).map(x=>x.name))]; const [teamFeld,teamPh,teamTitel]=usePasstPlatzhalter(`An das Team des Tages (${team.length} MA${team.length?": "+team.map(n=>n.split(" ")[0]).join(", "):""}) …`,`An das Team (${team.length} MA) …`);/* r363.6 (O1) : im schmalen Feld die Kurzform, die Namen im title */
-  const send=()=>{const t=clean(txt);if(!t)return;
+  const send=()=>{const t=clean(txt);if(!t)return toast(tt("Bitte zuerst die Nachricht schreiben."),"warn");
     if(!team.length)return toast(tt("An diesem Tag war niemand auf der Baustelle"),"warn");
     const dd=dayDate(week.monday,+md);
     const now=new Date().toISOString();const add=[];

@@ -3812,7 +3812,7 @@
      "geste": "bestaetigung.planungsfallErledigen",
      "profil": "einsatzleiter",
      "ecran": "UnbestaetigtBoard",
-     "beleg": "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:886"
+     "beleg": "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:520"
     }
    ],
    "endSignal": {
@@ -5272,7 +5272,7 @@
    "titel_de": "Sakra meldet das Team vom Handy",
    "ereignis": {
     "art": "eingabe",
-    "was": "clic · « ⭐ Team melden (Sakra) » — MaPlan (MA-App) src/modules/ma/MaPlan.jsx:586 et src/modules/maDesign2/plan/planGesten.js:131 — hors part",
+    "was": "clic · « ⭐ Team melden (Sakra) » — MaPlan (MA-App) src/modules/ma/MaPlan.jsx:586 et src/modules/maDesign2/plan/planGesten.js:135 — hors part",
     "beleg": "src/modules/durchfuehrung/repository.js:218",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
@@ -7027,7 +7027,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "clic · « ✓ Ich komme » — Plan · Schichtblatt · Meine Fahrgemeinschaft (FgSektion) — src/modules/maDesign2/plan/Plan.jsx:500",
-    "beleg": "src/modules/maDesign2/plan/planGesten.js:163",
+    "beleg": "src/modules/maDesign2/plan/planGesten.js:167",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -7035,7 +7035,7 @@
      "geste": "maDesign2.fgIchKomme",
      "profil": "mitarbeiter",
      "ecran": "Plan · Meine Fahrgemeinschaft",
-     "beleg": "src/modules/maDesign2/plan/planGesten.js:163"
+     "beleg": "src/modules/maDesign2/plan/planGesten.js:167"
     }
    ],
    "endSignal": {
@@ -11970,7 +11970,7 @@
     "bewerten n'émet aucune cloche : l'Einsatzleitung n'apprend pas qu'un écart « wesentlich » attend sa Sofortmaßnahme — brancher une cloche nk-bewertet à NK_MELDEN_AN."
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/entscheidungen.js:1626 (interrupteur qm:nk_bewertung_offen — signal, pas de niveau)\",\"src/lib/audit/nichtkonformitaeten.js:59 (interrupteur qm:nk_eigene_glocke — signal)\"],\"granularit…",
+    "regler": "{\"wo\":[\"src/lib/entscheidungen.js:1635 (interrupteur qm:nk_bewertung_offen — signal, pas de niveau)\",\"src/lib/audit/nichtkonformitaeten.js:59 (interrupteur qm:nk_eigene_glocke — signal)\"],\"granularit…",
     "kette": "rien ne démarre l'Einsatzleitung en niveau : seule la cloche nk-massnahme (nichtkonformitaeten.js:732) arrive quand une mesure est posée"
    },
    "paie": false,
@@ -12084,7 +12084,7 @@
     }
    ],
    "endSignal": {
-    "was": "dossier écrit dans state:nichtkonformitaeten (src/lib/audit/nichtkonformitaeten.js:598), repris par la règle nk_bewertung_offen (src/lib/entscheidungen.js:1654)",
+    "was": "dossier écrit dans state:nichtkonformitaeten (src/lib/audit/nichtkonformitaeten.js:598), repris par la règle nk_bewertung_offen (src/lib/entscheidungen.js:1663)",
     "beleg": "src/lib/audit/nichtkonformitaeten.js:598"
    },
    "weiter": [],

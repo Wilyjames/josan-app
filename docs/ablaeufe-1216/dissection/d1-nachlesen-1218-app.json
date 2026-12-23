@@ -6,7 +6,7 @@
     [
      1,
      300,
-     "mitarbeiterUmbenennen : plan de renommage (umbenennenPlan), serveur d'abord (umbenennenAmServer → planNachServer, relecture) ; repli client imClient (updateWeek/wocheUmbenennen, setConf, WA sous mae:client, durchfuehrung sSet, antraege, bestaetigung/zeitbefund/sonderfall umhaengen) ; puis ouverture de l'objet shared · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
+     "mitarbeiterUmbenennen : plan de renommage (umbenennenPlan), serveur d'abord (umbenennenAmServer → planNachServer, relecture) ; repli client imClient (updateWeek/wocheUmbenennen, setConf, WA sous mae:client, durchfuehrung sSet, antraege, bestaetigung/zeitbefund/sonderfall umhaengen) ; puis ouverture de l'objet shared · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 367ea6fcb8e) ; le contenu du changement n'est pas relu ici."
     ],
     [
      301,
@@ -46,7 +46,7 @@
     [
      2401,
      2700,
-     "mitarbeiterUmbenennen : plan de renommage (umbenennenPlan), serveur d'abord (umbenennenAmServer → planNachServer, relecture) ; repli client imClient (updateWeek/wocheUmbenennen, setConf, WA sous mae:client, durchfuehrung sSet, antraege, bestaetigung/zeitbefund/sonderfall umhaengen) ; puis ouverture de l'objet shared · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
+     "mitarbeiterUmbenennen : plan de renommage (umbenennenPlan), serveur d'abord (umbenennenAmServer → planNachServer, relecture) ; repli client imClient (updateWeek/wocheUmbenennen, setConf, WA sous mae:client, durchfuehrung sSet, antraege, bestaetigung/zeitbefund/sonderfall umhaengen) ; puis ouverture de l'objet shared · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 367ea6fcb8e) ; le contenu du changement n'est pas relu ici."
     ],
     [
      2701,
@@ -116,7 +116,7 @@
     [
      4332,
      4631,
-     "Wochenplan (grille) : boutons de densité (Übersicht/Normal/Detail) et vue téléphone Tag/Woche (setDichte, état local) ; barre des Schichten incomplètes (filtre nurLuecken, saut springe) ; sommaire des Baustellen et sauts Anfang/Ende (zuLinie, zuRand) — navigation seule · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
+     "Wochenplan (grille) : boutons de densité (Übersicht/Normal/Detail) et vue téléphone Tag/Woche (setDichte, état local) ; barre des Schichten incomplètes (filtre nurLuecken, saut springe) ; sommaire des Baustellen et sauts Anfang/Ende (zuLinie, zuRand) — navigation seule · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 367ea6fcb8e) ; le contenu du changement n'est pas relu ici."
     ],
     [
      4632,
@@ -151,12 +151,12 @@
     [
      6432,
      6731,
-     "Wochenplan (grille) : boutons de densité (Übersicht/Normal/Detail) et vue téléphone Tag/Woche (setDichte, état local) ; barre des Schichten incomplètes (filtre nurLuecken, saut springe) ; sommaire des Baustellen et sauts Anfang/Ende (zuLinie, zuRand) — navigation seule · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Wochenplan (grille) : boutons de densité (Übersicht/Normal/Detail) et vue téléphone Tag/Woche (setDichte, état local) ; barre des Schichten incomplètes (filtre nurLuecken, saut springe) ; sommaire des Baustellen et sauts Anfang/Ende (zuLinie, zuRand) — navigation seule · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 367ea6fcb8e) ; le contenu du changement n'est pas relu ici."
     ],
     [
      6732,
      6767,
-     "Wochenplan (grille) : boutons de densité (Übersicht/Normal/Detail) et vue téléphone Tag/Woche (setDichte, état local) ; barre des Schichten incomplètes (filtre nurLuecken, saut springe) ; sommaire des Baustellen et sauts Anfang/Ende (zuLinie, zuRand) — navigation seule · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Wochenplan (grille) : boutons de densité (Übersicht/Normal/Detail) et vue téléphone Tag/Woche (setDichte, état local) ; barre des Schichten incomplètes (filtre nurLuecken, saut springe) ; sommaire des Baustellen et sauts Anfang/Ende (zuLinie, zuRand) — navigation seule · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 367ea6fcb8e) ; le contenu du changement n'est pas relu ici."
     ],
     [
      6768,
@@ -196,7 +196,7 @@
     [
      6938,
      6960,
-     "PlanEdit (suite des props) : befund, conf2, zeitbefunde (volet Verbunden), josanBand, account ; hooks en tête : useTelefonHoch, vbSid, dupBogen/dupZurueck (feuille de duplication d'un jour) — état local"
+     "PlanEdit (suite des props) : befund, conf2, zeitbefunde (volet Verbunden), josanBand, account ; hooks en tête : useTelefonHoch, vbSid, dupBogen/dupZurueck (feuille de duplication d'un jour) — état local · Lignes réancrées le 23.12 (diff depuis 367ea6fcb8e) ; le contenu du changement n'est pas relu ici."
     ],
     [
      6961,
@@ -886,7 +886,7 @@
     [
      11162,
      11170,
-     "hinweis : ZeitumstellungHinweis, Nur-Lesen (colonne Auto pour qui peut) ; dispo : DispoFalten, bande « Josan denkt mit » au téléphone · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
+     "hinweis : ZeitumstellungHinweis, Nur-Lesen (colonne Auto pour qui peut) ; dispo : DispoFalten, bande « Josan denkt mit » au téléphone · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 367ea6fcb8e) ; le contenu du changement n'est pas relu ici."
     ],
     [
      11171,

@@ -297,12 +297,12 @@
    ]
   },
   "src/modules/ma-design/FeierabendHeute.jsx": {
-   "lignes": 23,
+   "lignes": 24,
    "tranches": [
     [
      1,
-     23,
-     "Neuf, lu en entier le 23.12 : le bouton « Feierabend » sur Heute : seulement « Vor Ort » déjà dit, Schicht commencée, semaine lue, jamais en lecture seule ; le clic passe par praesenz (planGesten.js), la même porte que le Plan, un seul envoi à la fois ; déjà dit : l'heure, sans bouton."
+     24,
+     "Neuf, lu en entier le 23.12 : le bouton « Feierabend » sur Heute : seulement « Vor Ort » déjà dit, Schicht commencée, semaine lue, jamais en lecture seule ; le clic passe par praesenz (planGesten.js), la même porte que le Plan, un seul envoi à la fois ; déjà dit : l'heure, sans bouton. · Lignes réancrées le 23.12 (diff depuis 367ea6fcb8e) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -423,6 +423,36 @@
      1,
      8,
      "Neuf, lu en entier le 23.12 : la table des annonces rapides ; pur."
+    ]
+   ]
+  },
+  "src/modules/bestaetigung/fallGruppe1223.jsx": {
+   "lignes": 23,
+   "tranches": [
+    [
+     1,
+     23,
+     "Neuf, lu en entier le 23.12 : une absence de plusieurs jours = une ligne, chaque Fall garde son bouton dans le dépli ; le bouton « Alle » appelle onAlle, l'écriture est dans UnbestaetigtBoard.jsx."
+    ]
+   ]
+  },
+  "src/modules/bestaetigung/fallGruppen1223.js": {
+   "lignes": 21,
+   "tranches": [
+    [
+     1,
+     21,
+     "Neuf, lu en entier le 23.12 : la réunion des Fälle (même personne, motif, Baustelle, semaine) et le compte de l'en-tête ; pur."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/karteGruende1223.js": {
+   "lignes": 48,
+   "tranches": [
+    [
+     1,
+     48,
+     "Neuf, lu en entier le 23.12 : les raisons d'un signe de la carte : qui, quoi, ce qui manque ; pur."
     ]
    ]
   }

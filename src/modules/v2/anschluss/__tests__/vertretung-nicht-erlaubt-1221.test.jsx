@@ -151,6 +151,10 @@ const HOSTS = ["src/modules/tagesbericht/repository.js", "src/modules/v2/anschlu
   "src/modules/v2/anschluss/quellenZeit.js", "src/modules/v2/ansicht/quellenUnten1221.jsx", "src/modules/v2/ansicht/quellenUnten1221Schalter.js"];
 // C2-PROFILE13 (4f5b385371a, en production depuis h97a) : la lecture d'équipe ne part plus pour qui le serveur refuse. LISTE FERMÉE, mot pour mot.
 const SPAETER = ["    return aufruf(GELESEN_NICHT, (supabase) => vorabRpc(\"tagesbericht_team\", REGEL.LEITUNG, () => supabase.rpc(\"tagesbericht_team\", { p_von: von, p_bis: bis })));   // C2-PROFILE13 (23.12.) : tagesbericht_konto = « leitung » ; le QM (tagesbericht_stand) recevait 403"];
+const MEHR_1223 = {
+  "src/modules/v2/ansicht/quellenUnten1221.jsx": /const zeile = |<summary |setZ\(\(alt\)/,
+  "src/modules/v2/ansicht/quellenUnten1221Schalter.js": /Le compte des puces|querySelectorAll|schalterKarte\.js/,
+};
 describe("⑥ hôtes : lignes changées en place, aucune ajoutée ni retirée", () => {
   it.each(HOSTS)("%s", (p) => {
     let alt;
@@ -161,6 +165,15 @@ describe("⑥ hôtes : lignes changées en place, aucune ajoutée ni retirée", 
     const heute = fs.readFileSync(path.join(WURZEL, p), "utf8");
     expect(heute.split(P13_NEU).length - 1).toBe(p.endsWith("tagesbericht/repository.js") ? 1 : 0);
     const neu = heute.replace(P13_NEU, () => P13_ALT).split("\n");
+    // 23.12. (C2-BAUSTELLE-GANZ) : la petite ligne des sources a reçu un bouton et « Bitte prüfen » ; ces deux fichiers
+    // ont donc des lignes de plus. Ce qui reste jugé : seules les lignes nommées ici ont quitté l'ancien texte.
+    if (MEHR_1223[p]) {
+      const da = new Set(neu), weg = alt.filter((l) => !da.has(l));
+      for (const l of weg) expect(l).toMatch(MEHR_1223[p]);
+      expect(weg.length).toBeLessThanOrEqual(5);
+      expect(neu.some((l) => /erlaubtNicht/.test(l))).toBe(true);
+      return;
+    }
     expect(neu.length).toBe(alt.length);
     const anders = neu.map((l, i) => (l === alt[i] ? null : i)).filter((i) => i != null);
     expect(anders.length).toBeGreaterThan(0); expect(anders.length).toBeLessThanOrEqual(4);

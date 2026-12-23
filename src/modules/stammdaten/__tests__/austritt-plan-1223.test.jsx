@@ -8,7 +8,7 @@ import AustrittPlanBand from "../AustrittPlanBand.jsx";
 import { AUSTRITT_PLAN_SCHALTER, ausgeschiedeneImPlan, austrittPlanGlocke, austrittPlanMelden, planBleibtSatz, schichtenFreigeben, tagKurz } from "../austrittPlan1223.js";
 
 const zelle = (n, id) => ({ funktion: "100 SI", gemeldet: n, maId: id, abgerechnet: "", abMaId: "", auto: "1" });
-const woche = () => ({ tag: "KW52", monday: new Date(2026, 11, 21), blocks: [{ titles: ["Musterstadt Gbf"], days: [], pers: [
+const woche = () => ({ tag: "KW52", monday: new Date(2026, 11, 21), blocks: [{ titles: ["Musterstadt Gbf"], days: [0, 1, 2, 3, 4, 5, 6].map(() => ({ uhrzeit: "07:00 – 15:00" })), pers: [
   { perDay: [0, 1, 2, 3, 4, 5, 6].map(() => zelle("Probe Eins", "p1")) }, { perDay: [0, 1, 2, 3, 4, 5, 6].map(() => zelle("Probe Zwei", "p2")) }] }] });
 const SD = { mitarbeiter: [{ id: "p2", name: "Probe Zwei" }], austritte: { p1: { name: "Probe Eins", datum: "2026-12-23" } } };
 const an = () => schalterLeserSetzen(() => ({ [AUSTRITT_PLAN_SCHALTER]: "an" }));
@@ -33,11 +33,12 @@ it("la cloche nomme la personne, les premiers jours et la Baustelle ; critique �
 it("AUS : ni cloche ni bande ; AN : les deux", async () => {
   vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(new Date("2026-12-23T12:00:00+01:00")); expect(heuteIso()).toBe("2026-12-23");
   const [p] = ausgeschiedeneImPlan(SD, [woche()], "2026-12-23"), weg = [];
-  const band = () => renderToStaticMarkup(<AustrittPlanBand sd={SD} weeks={[woche()]} updateWeek={() => {}} toast={() => {}} />);
+  const band = () => renderToStaticMarkup(<AustrittPlanBand sd={SD} weeks={[woche()]} updateWeek={() => {}} toast={() => {}} onErsatz={() => {}} />);
   expect(await austrittPlanMelden(p, (n) => weg.push(n))).toBeNull(); expect(weg).toEqual([]); expect(band()).toBe("");
   an();
   await austrittPlanMelden(p, (n) => weg.push(n)); expect(weg).toHaveLength(1);
-  expect(band()).toContain("4 Schichten"); expect(band()).toContain("Aus dem Plan nehmen");
+  expect(band()).toContain("4 Schichten"); expect(band()).toContain("Alle aus dem Plan nehmen");
+  expect(band()).toContain("Do 24.12. · 07:00 – 15:00 · Musterstadt Gbf · 100 SI"); expect(band().split("Ersatz suchen")).toHaveLength(5);
 });
 it("le geste : le nom part, le poste reste, les jours passés et l'autre personne ne bougent pas, une ligne par Schicht", () => {
   const w = woche(), spur = vi.fn(), [p] = ausgeschiedeneImPlan(SD, [w], "2026-12-23");
@@ -64,4 +65,10 @@ it("le départ ne réécrit pas les trajets déjà faits, ni comme conducteur ni
   await fahrten.mitarbeiterEntfernt("p1", "Verwaltung"); await gruppen.mitarbeiterEntfernt("p1", "Verwaltung");
   expect((await sGet("state:fahrgemeinschaft")).fahrten.map((f) => f.fahrerId)).toEqual(["p1", null, null]);
   expect((await sGet("state:fahrgemeinschaften")).fahrgemeinschaften.map((g) => g.mitfahrer[0].maId)).toEqual(["p1", null, null]);
+});
+it("une Schicht déjà remplacée ne compte plus ; ni dans la bande, ni dans la cloche", () => {
+  const w = woche(); Object.assign(w.blocks[0].pers[0].perDay[3], { abgerechnet: "Probe Zwei", abMaId: "p2" });
+  const [p] = ausgeschiedeneImPlan(SD, [w], "2026-12-23");
+  expect(p.schichten.map((s) => s.datum)).toEqual(["2026-12-25", "2026-12-26", "2026-12-27"]);
+  expect(austrittPlanGlocke({ ...p, schichten: [{ datum: "2026-12-24", baustelle: "X", abgerechnet: "Probe Zwei", spalten: ["gemeldet"] }] })).toBeNull();
 });
