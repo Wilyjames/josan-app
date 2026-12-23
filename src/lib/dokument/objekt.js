@@ -938,13 +938,17 @@ export const zuErgaenzenEintrag = ({ feld, label, pflicht = false, grund = "", q
   feld: txt(feld), label: txt(label) || txt(feld), pflicht: !!pflicht, grund: txt(grund), ...(quittung && typeof quittung === "object" && txt(quittung.motiv) ? { quittung: { von: txt(quittung.von) || null, am: txt(quittung.am) || null, motiv: txt(quittung.motiv) } } : {}), // W2 · 26.10.2026 : la quittance du LN-Manager (dokument/quittung.js) voyage avec son entrée
 });
 
+/** 23.12.2026 (P4-LN-AUTO) : un LN BÜRO n'a pas de Sakra (le LN-Management signe, puis le Bauüberwacher). « Sakra » n'y manque donc
+ *  pas. Lu ici, jamais effacé : la liste écrite sur la fiche reste, et un LN ordinaire garde sa règle. */
+const SAKRA_FELD = /^sakra(_\d{4}-\d{2}-\d{2})?$/;
+const ohneSakra = (d) => txt(d.vorlage) === "LNW-INFRAGO" && (txt(d.variante) === "infrago_buero" || !!txt(d.lnProjekt));
 /** Les manques encore ouverts, obligatoires d'abord. */
 export function offeneErgaenzungen(dok) {
   const d = normDokument(dok);
   if (!d || !d.zuErgaenzen) return [];
   return d.zuErgaenzen
     .map((z) => zuErgaenzenEintrag(z || {}))
-    .filter((z) => z.feld || z.label)
+    .filter((z) => (z.feld || z.label) && !(SAKRA_FELD.test(z.feld) && ohneSakra(d)))
     .sort((a, b) => (b.pflicht - a.pflicht) || a.label.localeCompare(b.label));
 }
 

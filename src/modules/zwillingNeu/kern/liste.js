@@ -60,7 +60,8 @@ export function zielVon(f, profil) {
   const m = /^(\d{2})\.(\d{2})[-.].*?(\d{2})_(\d+)_\d+_\d+$/.exec(s(f.sid)), tag = isoTag(f.tag);
   let pfad = `/${view}`;
   if (view === "plan" && m && tag) { const d = new Date(`${tag}T12:00:00`); pfad = `/plan/kw${isoWeek(d)}-${isoJahr(d)}/kasten-${m[4]}`; }
-  return { view, anker: f.anker || ENTSCHEIDUNG_ANKER[f.regel] || null, reiter: reiterFuer(f.regel), pfad };
+  const reiter = reiterFuer(f.regel);
+  return { view, anker: f.anker || ENTSCHEIDUNG_ANKER[f.regel] || null, reiter, ...(view === "ln" && reiter ? { unteransicht: reiter } : {}), pfad };
 }
 /** L'adresse d'un geste du Planspiel (« /?ort=%2Ffzzuord ») → la même forme. */
 export function zielAusGeste(g) {
@@ -221,7 +222,9 @@ export function wasLiegtBei({ profil, personId = null, teile = {}, jetzt }) {
     if (eigen) { vertagt.push({ ...e, spaeterBis: eigen }); continue; }
     if (!deckt.length && dort.length) continue;
     for (const f of deckt) { weg.add(f); e.ids.push(...f.ids); e.spaeter.push(...f.spaeter); }
-    if (deckt.length) { e.anzahl = deckt.reduce((n, f) => n + f.anzahl, 0); e.rang = Math.max(e.rang, ...deckt.map((f) => f.rang)); e.dringend = e.dringend || deckt.some((f) => f.dringend); }
+    if (deckt.length) { e.anzahl = deckt.reduce((n, f) => n + f.anzahl, 0);
+      // la Meldung compte des Zusagen (une par personne et Schicht), le cas des Schichten : les deux nombres sont justes, la carte dit les deux
+      if (regel === "schicht_unbestaetigt" && e.anzahl > 1 && !e.wo) e.wo = `${e.anzahl} Zusagen offen`; e.rang = Math.max(e.rang, ...deckt.map((f) => f.rang)); e.dringend = e.dringend || deckt.some((f) => f.dringend); }
     faelle.push(e);
   }
   // la direction : la Schicht vide est dans sa liste par l'événement, sans lieu ; le cas chez l'Einsatzleitung le connaît

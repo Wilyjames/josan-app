@@ -412,3 +412,11 @@ export function betraAbgleich(modell, plan, betra, { haus, schichten } = {}) {
     gleise, schichten: aus, hinweise,
   };
 }
+
+/** Ce que le dossier dit déjà et que le document lu dit autrement : la saisie reste, l'écart se montre. */
+export function betraBehalten(alt, gelesen) {
+  const glatt = (x) => String(x).replace(/[^\p{L}\p{N}]/gu, "").toUpperCase();
+  return [["nummer", "nummer"], ["gueltigVon", "geltung"], ["gueltigBis", "geltung"], ["gleisabstandM", "gleisabstand"]]
+    .filter(([k]) => alt && gelesen && alt[k] && gelesen[k] && glatt(alt[k]) !== glatt(gelesen[k]))
+    .map(([k, feld]) => ({ code: "betra_angabe_behalten", feld, alt: alt[k], gelesen: gelesen[k] }));
+}

@@ -7,6 +7,7 @@ import { frischEreignis } from '../../../../lib/frische.js'
 import { leseFehlerListe, aufLeseFehler } from '../../../../lib/leseFehler.js'
 import { setVerlaufAkteur } from '../../../../lib/verlauf.js'
 import { rechteLaden } from '../../../../lib/rechte.js'
+import { medizinProfilSetzen } from '../../../verwaltung/medizinUrteil.js'
 import { alleTeile } from '../lauf.js'
 import { kontextNeu } from '../kontext.js'
 import { antriebNeu } from '../../host/antrieb.js'
@@ -21,7 +22,8 @@ export const klar = (x) => { try { return structuredClone(x) } catch { return x 
 
 const leihe = (l) => leihen(l, { client: queryClient, speicher: localStorage })
 export async function motorStarten({ profil, karte, akteur, geliehen, fragen, senden }) {
-  karteSetzen(karte); setVerlaufAkteur(akteur); leihe(geliehen)
+  // le profil de la session, comme la racine de l'app (useRechteStand) : sans lui, un Nachweis que le serveur ne montre pas à ce profil passerait pour « en ordre »
+  karteSetzen(karte); setVerlaufAkteur(akteur); medizinProfilSetzen(profil); leihe(geliehen)
   // les écouteurs de l'app (mémoires d'un écran) entendent ce que l'hôte transmet, comme sur le fil de l'écran
   const hoerer = new Set(); if (globalThis.window && window.storage) window.storage.subscribe = (f) => { hoerer.add(f); return () => hoerer.delete(f) }
   // les droits des profils : l'app les charge à son démarrage, ici personne d'autre ne le fait. Pas lus : les Teile le disent, comme à l'écran

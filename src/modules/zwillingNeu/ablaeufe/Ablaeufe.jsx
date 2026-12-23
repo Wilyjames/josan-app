@@ -27,11 +27,13 @@ function zumAnfang(el) {
   const oben = el.getBoundingClientRect().top - (f === document.scrollingElement ? 0 : f.getBoundingClientRect().top), luft = 80;
   if (oben < luft) f.scrollTop = Math.max(0, f.scrollTop + oben - luft);
 }
+/** Un Ablauf arrêté à l'instant : il n'est plus dans la liste, sa feuille reste ouverte avec son résultat ; il ne « hängt » plus et n'attend plus de Ja. */
+const beendet = (e) => ({ ...e, zustand: "orange", zustandText: "Abgebrochen", haengt: [], endet: null, ohneJa: false, wartetJa: false, geste: null, schritte: e.schritte.map((s) => (s.stand === "jetzt" ? { ...s, stand: "storniert" } : s)) });
 const TON = { rot: "rot", orange: "gelb", gruen: "gut" };
 const Knopf = ({ art = null, children, ...r }) => <ZnKnopf data-art={art === "prim" ? "haupt" : art || undefined} {...r}>{children}</ZnKnopf>;
 const Kopf = ({ e }) => <div className="abn-oben"><ZnStand ton={TON[e.zustand]}>{tt(e.zustandText)}</ZnStand><span>{tt("Schritt")} {e.schritt} {tt("von")} {e.von}</span></div>;
 /** Plein : fait. À moitié : on y travaille. Contour seul : donné à personne encore. Pâle : plus tard. */
-const Weg = ({ e }) => <span className="abn-weg" role="img" aria-label={`${e.fertig} ${tt("von")} ${e.von} ${tt("Schritten fertig")}`}>{e.schritte.map((s) => <i key={s.nr} data-s={s.stand === "jetzt" && e.wartet ? "wartet" : s.stand} />)}</span>;
+const Weg = ({ e }) => <span className="abn-weg" role="img" aria-label={`${e.fertig} ${tt("von")} ${e.von} ${tt("Schritten fertig")}`}>{e.schritte.map((s) => <i key={s.nr} data-s={s.stand === "jetzt" && (e.wartet || e.wartetJa) ? "wartet" : s.stand} />)}</span>;
 
 /** Bei dir ou bloqué : la raison et le bouton qui débloque. Le reste de la carte ouvre le détail. */
 function Karte({ e, erste, laeuft, alt, onOeffnen, onGeste }) {
@@ -44,23 +46,29 @@ function Karte({ e, erste, laeuft, alt, onOeffnen, onGeste }) {
         <Weg e={e} />
         <p className="abn-satz"><b>{tt("Jetzt")}:</b> {e.jetzt}</p>
         <p className="abn-satz"><b>{tt("Bei")}:</b> {e.wer}{e.seit ? `, ${tt("seit")} ${e.seit.text}` : ""}</p>
-        {e.haengt.length ? <p className="abn-satz"><b>{tt("Es hängt")}:</b> {e.haengt[0]}</p> : null}
+        {e.haengt.length ? <p className="abn-satz"><b>{tt("Es hängt")}:</b> {e.haengt[0]}</p> : e.ohneJa ? <p className="abn-satz"><b>{tt("Es fehlt")}:</b> {tt("das Ja für diesen Schritt.")}</p> : null}
       </div>
       {e.geste ? <GesteKnopf e={e} haupt={erste} laeuft={laeuft || (alt && ["weitergeben", "ja"].includes(e.geste.art))} onGeste={onGeste} /> : null}
     </li>
   );
 }
-const GesteKnopf = ({ e, haupt, laeuft, onGeste }) => (
-  <Knopf art={haupt ? "prim" : null} data-geste={e.geste.art === "weitergeben" ? "abn-weitergeben" : `abn-${e.geste.art}`} data-schirm={e.geste.schirm} disabled={laeuft} onClick={() => onGeste(e)}>
-    <span>{tt(e.geste.text)}{e.geste.ort && !e.geste.text.startsWith(e.geste.ort) ? <small>{tt("unter")} „{tt(e.geste.ort)}“</small> : null}</span></Knopf>);
+/** « Weitergeben » donne une tâche à quelqu'un : le premier clic dit ce qui va se passer, le Ja l'écrit, « Später » ferme. Les autres gestes ouvrent seulement. */
+function GesteKnopf({ e, haupt, laeuft, onGeste }) {
+  const [frage, setFrage] = useState(false), gibt = e.geste.art === "weitergeben";
+  if (gibt && frage) return <div className="abn-satz" role="group" aria-label={tt("Weitergeben")} data-anker="abn.weitergeben">
+    <p>{e.wer} {tt("bekommt jetzt die Aufgabe")} „{e.jetzt}“.</p>
+    <div className="abn-reihe"><Knopf art="prim" data-geste="abn-weitergeben-ja" disabled={laeuft} onClick={() => { setFrage(false); onGeste(e); }}>{tt("Ja, weitergeben")}</Knopf><Knopf onClick={() => setFrage(false)}>{tt("Später")}</Knopf></div></div>;
+  return <Knopf art={haupt ? "prim" : null} data-geste={`abn-${e.geste.art}`} data-schirm={e.geste.schirm} disabled={laeuft} onClick={() => (gibt ? setFrage(true) : onGeste(e))}>
+    <span>{tt(e.geste.text)}{e.geste.ort && !e.geste.text.startsWith(e.geste.ort) ? <small>{tt("unter")} „{tt(e.geste.ort)}“</small> : null}</span></Knopf>;
+}
 
-function Schritte({ schritte, wartet = false }) {
+function Schritte({ schritte, wartet = false, ohneJa = false }) {
   return (
     <ol className="abn-schritte">
       {schritte.map((s) => (
         <li key={s.nr} className="abn-schritt" data-s={s.stand}>
           <span className="abn-nr" aria-hidden="true">{s.stand === "fertig" ? "✓" : s.nr}</span>
-          <div><b>{s.titel}</b><p className="abn-klein">{[s.stand === "jetzt" ? tt(wartet ? "noch nicht weitergegeben" : "jetzt in Arbeit") : s.stand === "storniert" ? tt("storniert") : null, s.wer, s.fertigAm ? `${tt("fertig am")} ${s.fertigAm}` : s.frist ? `${tt("Frist")} ${s.frist}` : null].filter(Boolean).join(" · ")}</p></div>
+          <div><b>{s.titel}</b><p className="abn-klein">{[s.stand === "jetzt" ? tt(ohneJa ? "wartet auf das Ja" : wartet ? "noch nicht weitergegeben" : "jetzt in Arbeit") : s.stand === "storniert" ? tt("storniert") : null, s.wer, s.fertigAm ? `${tt("fertig am")} ${s.fertigAm}` : s.frist ? `${tt("Frist")} ${s.frist}` : null].filter(Boolean).join(" · ")}</p></div>
         </li>))}
     </ol>
   );
@@ -79,17 +87,17 @@ function Detail({ e, ja, mein, zurueck, onErledigt, laeuft, darf, onZurueck, onG
           <p className="abn-satz"><b>{tt("Bei")}:</b> {e.wer}{e.niemand ? `, ${tt("heute niemand da")}` : ""}</p>
           <p className="abn-satz"><b>{tt("Seit")}:</b> {e.seit ? e.seit.text : tt("nicht eingetragen")}</p>
           {e.frist ? <p className="abn-satz"><b>{tt("Frist")}:</b> {e.frist}</p> : null}
-          {e.haengt.length ? <div className="abn-satz"><b>{tt("Es hängt")}:</b> {e.haengt.join(" ")}</div> : null}
+          {e.haengt.length ? <div className="abn-satz"><b>{tt("Es hängt")}:</b> {e.haengt.join(" ")}</div> : e.ohneJa ? <p className="abn-satz"><b>{tt("Es fehlt")}:</b> {tt("das Ja für diesen Schritt.")}</p> : null}
           {e.endet ? <p className="abn-satz"><b>{tt("Fertig, wenn")}:</b> {e.endet}</p> : null}
           {ja ? null : e.geste && e.geste.art !== "detail" && (darf || ["schirm", "ja"].includes(e.geste.art)) ? <GesteKnopf e={e} haupt={!mein} laeuft={laeuft} onGeste={onGeste} /> : null}
           {mein && mein.weiter ? <Knopf art="prim" data-geste="abn-erledigt-weiter" disabled={laeuft} onClick={() => onErledigt(mein, true)}>{tt(mein.weiter)}</Knopf> : null}
           {mein ? <Knopf art={mein.weiter ? null : "prim"} data-geste="abn-erledigt" disabled={laeuft} onClick={() => onErledigt(mein, false)}>{tt("Erledigt melden")}</Knopf> : null}
           {ja}
         </section>
-        <section className="abn-kasten" data-anker="abn.schritte"><h3>{tt("Alle Schritte")}</h3><Schritte schritte={e.schritte} wartet={e.wartet} /></section>
+        <section className="abn-kasten" data-anker="abn.schritte"><h3>{tt("Alle Schritte")}</h3><Schritte schritte={e.schritte} wartet={e.wartet} ohneJa={e.wartetJa} /></section>
       </div>
       {e.danach.length ? <section className="abn-kasten"><h3>{tt("Danach startet")}</h3><div className="abn-reihe">{e.danach.map((a) => <Knopf key={a.id} onClick={() => onKatalog(a.id)}>{a.name}</Knopf>)}</div></section> : null}
-      {darf && !e.kette ? (frage
+      {!ja && (e.kette ? darf && e.hand && e.hand.nein : darf) ? (frage
         ? <section className="abn-kasten"><label className="abn-satz" htmlFor="abn-grund"><b>{tt("Warum abbrechen?")}</b></label><textarea id="abn-grund" className="abn-feld" rows={2} value={grund} onChange={(x) => setGrund(x.target.value)} />
           <div className="abn-reihe"><Knopf data-geste="abn-abbrechen-ja" disabled={laeuft || !grund.trim()} onClick={() => onAbbrechen(e, grund.trim())}>{tt("Ablauf abbrechen")}</Knopf><Knopf onClick={() => setFrage(false)}>{tt("Weiterlaufen lassen")}</Knopf></div></section>
         : <Knopf art="text" data-geste="abn-abbrechen" onClick={() => setFrage(true)}>{tt("Ablauf abbrechen")}</Knopf>) : null}
@@ -151,7 +159,7 @@ export default function Ablaeufe({ heute: heuteVorgabe = null, profil = null, ic
   const alt = !!frueher && !(frisch && frisch.gelesen), s = alt ? frueher.sicht : frisch;
   useEffect(() => { if (quellen || !frisch || !frisch.gelesen || (q && q.alt)) return undefined; const t = setTimeout(() => merken({ sicht: frisch, ich, profil, heute }), 300); return () => clearTimeout(t); }, [quellen, frisch, q, ich, profil, heute]);
   // après un oui, la chaîne avance ou se termine : les étapes suivent, la carte du oui reste avec son résultat et son « Rückgängig » jusqu'à ce qu'on la ferme
-  const [ja, setJa] = useState(null), e = (offen && s ? s.eintraege.find((x) => x.id === offen) || null : null) || ja;
+  const [ja, setJa] = useState(null), e = (offen && s ? s.eintraege.find((x) => x.id === offen) || null : null) || (ja && ja.nein ? beendet(ja) : ja);
   const nachOben = () => zumAnfang(wurzel.current);
   const oeffnen = (id) => { setJa(null); setOffen(id); setMeldung(null); nachOben(); };
   const tun = async (fn, ok) => {
@@ -181,8 +189,8 @@ export default function Ablaeufe({ heute: heuteVorgabe = null, profil = null, ic
       </nav> : null}
       {meldung ? <p className="abn-meldung" data-fehler={meldung.fehler ? "" : undefined} role={meldung.fehler ? "alert" : "status"}>{meldung.text}</p> : null}
       {ansicht === "katalog" ? <Katalog einer={einer} setEiner={(id) => { setEiner(id); nachOben(); }} /> : ansicht === "mehr" || ansicht === "neu" ? null : e
-        ? <Detail key={e.id} e={e} ja={ja ? <KetteJa kette={ja.hand} porten={handPorten} onFertig={() => { holen(); }} onZu={() => setJa(null)} /> : null} mein={meinSchritt(q, e.id, e.nr, ich)} onErledigt={(m, weiter) => tun((g) => g.weitergeben({ aufgabeId: m.aufgabeId, ich, heute, mitWeitergabe: weiter }), (r) => (weiter && r.weitergegeben ? "Erledigt und weitergegeben." : "Als erledigt gemeldet."))} laeuft={laeuft || alt} darf={darf} zurueck={einzeln ? "Zurück" : "Alle laufenden Abläufe"} onZurueck={() => { setJa(null); return einzeln && onSchliessen ? onSchliessen() : setOffen(null); }} onKatalog={(id) => { setAnsicht("katalog"); setEiner(id); nachOben(); }}
-          onGeste={geste} onAbbrechen={(x, grund) => tun((g) => g.abbrechen({ ketteId: x.id, grund, ich }), "Ablauf abgebrochen.")} />
+        ? <Detail key={e.id} e={e} ja={ja ? <KetteJa kette={ja.hand} nein={ja.nein} porten={handPorten} onFertig={() => { holen(); }} onZu={() => setJa(null)} /> : null} mein={meinSchritt(q, e.id, e.nr, ich)} onErledigt={(m, weiter) => tun((g) => g.weitergeben({ aufgabeId: m.aufgabeId, ich, heute, mitWeitergabe: weiter }), (r) => (weiter && r.weitergegeben ? "Erledigt und weitergegeben." : "Als erledigt gemeldet."))} laeuft={laeuft || alt} darf={darf} zurueck={einzeln ? "Zurück" : "Alle laufenden Abläufe"} onZurueck={() => { setJa(null); return einzeln && onSchliessen ? onSchliessen() : setOffen(null); }} onKatalog={(id) => { setAnsicht("katalog"); setEiner(id); nachOben(); }}
+          onGeste={geste} onAbbrechen={(x, grund) => x.kette ? (alt ? undefined : (setMeldung(null), setOffen(x.id), setJa({ ...x, nein: grund }), nachOben())) : tun((g) => g.abbrechen({ ketteId: x.id, grund, ich }), "Ablauf abgebrochen.")} />
         : einzeln ? <><Knopf art="text" data-geste="abn-zurueck" onClick={() => (onSchliessen ? onSchliessen() : undefined)}>‹ {tt("Zurück")}</Knopf><p className="abn-kasten" role="status">{tt(!s ? "Wird gelesen …" : s.gelesen ? "Dieser Ablauf läuft nicht mehr." : "Dieser Ablauf ist nicht gelesen.")}</p></>
         : <>
           {alt ? <p className="abn-klein" role="status" data-anker="abn.stand">{tt("Stand von")} {uhrzeit(frueher.am)} {tt("Uhr")}{frisch ? "" : `, ${tt("wird aktualisiert …")}`}</p> : null}

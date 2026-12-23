@@ -4,6 +4,7 @@ import { fragenStellen } from "../index.js";
 import { setBestaetigungsTor, weekEinsaetze, geplanteSchicht } from "../../../../woche.js";
 import { wocheLuecken } from "../../../../schichtVollstaendig.js";
 import { welt } from "./welt.js";
+import { abwesenheitsListe, heuteAbwesend } from "../../../../../modules/abwesenheit/logic.js";
 
 const chefin = { drole: "chefin", person: { name: "Muster Chefin" } };
 const frag = (t, w = welt(), k = chefin) => fragenStellen(t, k, w);
@@ -52,9 +53,16 @@ describe("S1-FRAGEN · Planung", () => {
   });
   it("plan-f8: nächste Woche abwesend, nie der Grund", () => {
     const e = frag("Wer ist in der nächsten Woche abwesend?");
-    expect(e.antwort.kopf).toBe("KW 52 (21.12.2026 bis 27.12.2026): 1 Person ist abwesend, 1 Antrag wartet noch auf Entscheidung.");
+    expect(e.antwort.kopf).toBe("KW 52 (21.12.2026 bis 27.12.2026): 2 Personen sind im ganzen Betrieb abwesend, 1 Antrag wartet noch auf Entscheidung.");
     expect(JSON.stringify(e)).not.toMatch(/GEHEIM|krank|Urlaub/i);
   });
+  it("plan-f8: heute dieselbe Zahl wie der Schirm Abwesenheiten; wer noch im Plan steht, wird genannt", () => {
+    const w = welt(); w.antraege = [...w.antraege, { id: "x1", typ: "abwesend", name: "Max Muster", maId: "m1", von: "2026-12-16", bis: "2026-12-16", status: "genehmigt" }];   // der Server zeigt eine Krankheit ohne Gesundheitsrecht als „abwesend“
+    const e = frag("Wer ist heute abwesend?", w), schirm = heuteAbwesend(abwesenheitsListe({ antraege: w.antraege, verf: w.fragen.maVerfuegbar.wert, mitarbeiter: w.data.stammdaten.mitarbeiter, heute: "2026-12-16T12:00:00" }));
+    expect(schirm).toHaveLength(2); expect(e.antwort.kopf).toBe("Mittwoch, 16.12.2026: 2 Personen sind im ganzen Betrieb abwesend."); expect(JSON.stringify(e.antwort.zeilen)).toContain("Max Muster: 16.12.2026, steht noch im Wochenplan"); expect(e.antwort.grenze).toContain("1 davon steht an dem Tag noch im Wochenplan.");
+    expect(frag("Wer ist heute abwesend?", welt({ tot: ["maVerfuegbar"] })).antwort.grenze).toContain("Selbst gemeldete freie Tage: nicht gelesen.");
+  });
+  it("plan-f11: Stunden in Gefahr, nicht lesbar: warum, und wer sie sehen kann", () => { const e = frag("Wie viele Stunden sind diese Woche in Gefahr?"); expect(e.antwort.gemessen).toBe(false); expect(e.antwort.grenze).toMatch(/nur das Planspiel\. (Sehen kann es|Sehen können es|Frag die Geschäftsführung)/); });
   it("plan-f9: Nächte einer Person im Monat", () => {
     expect(frag("Wie viele Nächte hat Beispiel Ben in diesem Monat?").antwort.kopf).toBe("Beispiel Ben hat im Zeitraum Dezember 2026 5 Nächte im Plan.");
     expect(frag("Wie viele Nächte hat Beispiel Ben im November?").antwort.kopf).toContain("keine Nacht");

@@ -175,6 +175,8 @@ export const ALLTAG = Object.freeze([
   ["ln-f3", "Unzugeordnete Scans"],
   ["ln-f4", "Wie weit ist der LN von Bahnhof Muster?"],
   ["ln-f5", "Was fehlt noch beim LN Bahnhof Muster?"],
+  ["ln-f1", "Welche Leistungsnachweise fehlen beim Bahnhof Muster in KW 50?"],
+  ["ln-f1", "Fehlende LN Bahnhof Muster KW 50"],
   ["lohn-f2", "Können wir den November abschließen?"],
   ["lohn-f4", "Bei wem fehlen noch die Stunden?"],
   ["lohn-f5", "Wie werden Nachtzuschläge berechnet?"],

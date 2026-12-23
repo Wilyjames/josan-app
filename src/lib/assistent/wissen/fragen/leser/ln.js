@@ -3,6 +3,10 @@ import { lnManagementListe, lnBaustellenboxen, boxenBilanz, grundLabel } from ".
 import { lnWarteschlange, dossierDarfRaus } from "../../../../../modules/ln/dossier.js";
 import { postfachRechnen } from "../../../../../modules/ln/postfachLage.js";
 import { isoDay } from "../../../../dates.js";
+import { isX } from "../../../../format.js";
+import { tagGeplant } from "../../../../tagMarken.js";
+import { lnKey } from "../../../../../modules/ln/logic.js";
+import { istStorniert } from "../../../../istStorniert.js";
 import { satz, zahlWort, zeitraum, wochenIn, inZeit, istOrt, spanne, tagWort, txt, liste, einmal, zaehlen, zeitpunkt, rueckfrage } from "../werkzeug.js";
 
 const LNZ = { view: "ln" };
@@ -28,16 +32,18 @@ export const LN = {
     leser(x) {
       const z = zeitraum(x.f), alle = tage(x, wochenIn(x, z)).filter((e) => inZeit(e.iso, z));
       if (!alle.length) return satz(`${z.wort}${ORT(x)}: Es ist kein Tag geplant, der einen Leistungsnachweis braucht.`, [], { ziel: LNZ });
-      const da = alle.filter((e) => e.iso < x.heute), offen = da.filter((e) => e.lnStatus === "angefordert"), spaeter = alle.length - da.length, abgelehnt = da.filter((e) => e.lnStatus === "abgelehnt").length;
-      const pruefen = da.filter((e) => !["angefordert", "abgelehnt", "akzeptiert"].includes(e.lnStatus)).length;   // eingereicht oder unterschrieben, noch nicht angenommen: gezählt wie im LN-Management; das Radar der Lage (lnLeistungOhneNachweis) zählt nach Schichten und Dossiers und kann abweichen
-      const dazu = [abgelehnt ? `${abgelehnt} abgelehnt` : "", pruefen ? `${pruefen} noch zu prüfen` : ""].filter(Boolean).join(" und "), zurueck = dazu ? `, dazu ${dazu}` : "";
-      // Der Schirm zählt unter „Fehlend“ Baustellen, auch mit Tagen, die erst kommen : dieselbe Funktion, damit beide Zahlen erklärt sind.
-      const kaesten = x.f.baustelle || x.f.kunde || x.f.auftrag || z.art !== "woche" ? 0 : wochenIn(x, z).reduce((n, w) => n + boxenBilanz(lnBaustellenboxen(w, x.q.lnMagazin.lnState || {}, x.sd, x.q.lnMagazin.dokumente)).ohneLn, 0);
-      const spaet = spaeter ? `${zahlWort(spaeter, "Tag ist", "Tage sind")} heute oder später und ${spaeter === 1 ? "zählt" : "zählen"} noch nicht als fehlend.` : "";
-      const grenze = [spaet, kaesten ? `Der Zähler „Fehlend“ im LN-Management zählt Baustellen, auch mit kommenden Tagen: ${kaesten}.` : ""].filter(Boolean).join(" ") || null;
-      if (!da.length) return satz(`${z.wort}${ORT(x)}: Es fehlt noch nichts, die Schichten kommen erst.`, [], { ziel: LNZ, grenze });
-      return satz(offen.length ? `${z.wort}${ORT(x)}: ${zahlWort(offen.length, "Leistungsnachweis fehlt", "Leistungsnachweise fehlen")} von ${da.length}${zurueck}.` : `${z.wort}${ORT(x)}: Es fehlt kein Leistungsnachweis${zurueck}.`,
-        offen.map((e) => ({ text: `${e.title}, ${tagWort(e.iso)}${e.sakra ? `, zuständig: ${e.sakra}` : ", kein Verantwortlicher im Plan"}`, ziel: LNZ })), { ziel: LNZ, grenze });
+      // Offen = la règle de « Offene Leistungsnachweise der Woche » de la Lage (App.jsx, lnOffen) : toute la semaine, rien de déposé ou refusé. Un nachweis déposé attend le contrôle : il se dit à part.
+      const offen = alle.filter((e) => e.needsLn && e.lnStatus !== "eingereicht"), da = offen.filter((e) => e.iso < x.heute), ab = da.filter((e) => e.lnStatus === "abgelehnt"), fehlt = da.filter((e) => e.lnStatus !== "abgelehnt"), spaeter = offen.length - da.length;
+      const pruefen = alle.filter((e) => !offen.includes(e) && e.lnStatus !== "akzeptiert").length, ganz = !(x.f.baustelle || x.f.kunde || x.f.auftrag) && z.art === "woche";
+      // Un jour planifié sans personne ne doit pas de Nachweis (LN-Management), mais la Lage le compte : il se nomme, l'écart s'explique.
+      const leer = ganz ? wochenIn(x, z).reduce((n, w) => n + (w.blocks || []).reduce((m, b, bi) => m + ((b && b.days) || []).filter((d, i) => tagGeplant(d) && !istStorniert(d.status) && !isX(d.ln) && !alle.some((e) => e.key === lnKey(w.tag, bi, i))).length, 0), 0) : 0;
+      const grenze = [pruefen ? `Dazu ${pruefen === 1 ? "ist" : "sind"} ${zahlWort(pruefen, "Leistungsnachweis", "Leistungsnachweise")} da, aber noch nicht geprüft.` : "", leer ? `${zahlWort(leer, "geplanter Tag hat", "geplante Tage haben")} noch keine Person und ${leer === 1 ? "zählt" : "zählen"} hier nicht mit.` : ""].filter(Boolean).join(" ") || null;
+      // „Fehlend“ de l'écran compte des Baustellen : sa fonction, sur la semaine entière seulement.
+      const kaesten = !ganz ? 0 : wochenIn(x, z).reduce((n, w) => n + boxenBilanz(lnBaustellenboxen(w, x.q.lnMagazin.lnState || {}, x.sd, x.q.lnMagazin.dokumente)).ohneLn, 0);
+      const zeile = (e) => ({ text: `${e.title}, ${tagWort(e.iso)}${e.lnStatus === "abgelehnt" ? ", abgelehnt" : ""}${e.sakra ? `, zuständig: ${e.sakra}` : ", kein Verantwortlicher im Plan"}`, ziel: LNZ });
+      if (!offen.length) return satz(`${z.wort}${ORT(x)}: Kein Leistungsnachweis ist offen.`, [], { ziel: LNZ, grenze });
+      const teile = [[fehlt.length, "fehlt", "fehlen"], [ab.length, "ist abgelehnt", "sind abgelehnt"], [spaeter, "ist erst heute oder später fällig", "sind erst heute oder später fällig"]].filter((t) => t[0]).map(([n, ein, mehr], i) => `, ${n}${i ? "" : " davon"} ${n === 1 ? ein : mehr}`).join("");
+      return satz(`${z.wort}${ORT(x)}: ${zahlWort(offen.length, "Leistungsnachweis ist", "Leistungsnachweise sind")} offen${teile}.${kaesten ? ` Zusammen betrifft das ${zahlWort(kaesten, "Baustelle", "Baustellen")}.` : ""}`, [...fehlt, ...ab].map(zeile), { ziel: LNZ, grenze });
     },
   },
   "ln-f2": {

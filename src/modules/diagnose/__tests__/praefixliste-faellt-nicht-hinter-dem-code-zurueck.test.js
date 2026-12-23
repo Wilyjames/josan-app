@@ -297,6 +297,9 @@ const DYNAMISCHE_STELLEN = [
   //  « josan-planspiel-einstellen-an »), préfixes admis ; valeurs : « 1 », ou les identifiants d'un choix, pris une fois — lu, sain.
   "modules/planspielFassung/geste/GesteEmpfang.jsx  AN_MARKE",
   "modules/planspielFassung/geste/vertrag.js  ABLAGE",
+  // 23.12.2026 (h96f) : `leihen` ne tourne que dans le Worker du Planspiel, dont le « localStorage » est une doublure en mémoire (arbeiter/huelle.js) ; ses `k`
+  //  viennent de la liste nommée SPEICHER du même fichier, prêtées par l'hôte. Rien n'est écrit sur l'appareil — lu, sain.
+  "modules/planspielFassung/host/leihe.js  k",
   "modules/planspielFassung/regeln/EinstellenEmpfang.jsx  AN_MARKE",
   "modules/projektierung/faTelefon.js  k",
   // 12.11.2026 (SMART CH3, union smart-f1) : le magasin de l'Auftragsbuch par compte. `getItem/setItem(key)`

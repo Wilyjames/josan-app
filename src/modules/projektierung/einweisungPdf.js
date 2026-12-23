@@ -22,11 +22,21 @@ const NACHWEIS_SATZ = "Mit der Unterschrift bestätige ich, dass ich an der Einw
 /** Coupe un texte en lignes qui tiennent dans `breite`. */
 export function umbrechen(text, breite, messen) {
   const aus = [];
-  for (const absatz of druckbar(text).split("\n")) {
+  // Les retours à la ligne se lisent AVANT le nettoyage, qui les efface.
+  for (const absatz of String(text ?? "").split(/\r\n?|\n/)) {
     let zeile = "";
-    for (const wort of absatz.split(/\s+/).filter(Boolean)) {
+    for (let wort of druckbar(absatz).split(/\s+/).filter(Boolean)) {
       const versuch = zeile ? `${zeile} ${wort}` : wort;
-      if (zeile && messen(versuch) > breite) { aus.push(zeile); zeile = wort; } else zeile = versuch;
+      if (messen(versuch) <= breite) { zeile = versuch; continue; }
+      if (zeile) aus.push(zeile);
+      // Un mot plus large que la ligne (un chemin, un long nom composé) se coupe : il ne sort jamais de la page.
+      while (wort.length > 1 && messen(wort) > breite) {
+        let n = wort.length - 1;
+        while (n > 1 && messen(wort.slice(0, n)) > breite) n -= 1;
+        aus.push(wort.slice(0, n));
+        wort = wort.slice(n);
+      }
+      zeile = wort;
     }
     aus.push(zeile);
   }

@@ -55,7 +55,7 @@ import {
   Z_ENTWURF, Z_ZU_ERGAENZEN, Z_GESENDET, Z_ZURUECK,
   Z_UNTERSCHRIEBEN, Z_ABGELEHNT, Z_ARCHIVIERT,
 } from "./objekt.js";
-import { nurOriginalDokument } from "./nurOriginal.js";
+import { nurOriginalDokument } from "./nurOriginal.js"; import { istInfragoBueroGabarit } from "../lnwInfragoBuero.js";
 import {
   zonenVon, unterschriftenStand, papierPflichten, personenMitCodes,
   SAKRA_CODES, RECHT_ART, UNTERSCHRIFT_ART,
@@ -223,9 +223,13 @@ export function freigabeRechtePruefen(dokument, gabarit, { einsaetze = null, emp
     return refus("freigabe_zone_ohne_person", { pruefung: FREIGABE_PRUEFUNG.RECHTE, zonen: [] });
   }
   const ein = liste(einsaetze);
+  // 23.12.2026 · LN BÜRO : aucune Sakra ne tient l'appareil. Le Bauüberwacher signe le PDF reçu PAR E-MAIL, après la
+  // Freigabe : ni le plan ni les cloches du terrain ne disent s'il est servi, et leur absence refusait la libération.
+  const buero = istInfragoBueroGabarit(gabarit);
   const ohne = [];
   for (const z of zonen) {
     const art = txt(z.recht && z.recht.art);
+    if (buero && art === RECHT_ART.KUNDE) continue;
     if (art === RECHT_ART.FUNKTION || art === RECHT_ART.KUNDE) {
       // LE PLAN N'A PAS ÉTÉ LU : on ne refuse pas, et on ne déclare pas servi
       // non plus. Qui est planifié sur les Schichten ne se devine pas depuis la
@@ -277,7 +281,7 @@ export function freigabeRechtePruefen(dokument, gabarit, { einsaetze = null, emp
   // n'a d'adresse de cloche = elle A été lue, et il n'y a personne à qui envoyer
   // la version libérée : là, le refus est un fait.
   const leser = liste(empfaenger);
-  if (leser !== null && !leser.some((p) => p && txt(p.an))) {
+  if (!buero && leser !== null && !leser.some((p) => p && txt(p.an))) {
     return refus("keine_empfaenger", { pruefung: FREIGABE_PRUEFUNG.RECHTE, gelesen: leser.length });
   }
   return null;

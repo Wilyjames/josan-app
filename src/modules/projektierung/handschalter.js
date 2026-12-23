@@ -131,7 +131,7 @@ export function handschalterPlan(modell, plan, eingaben, { haus, einschaltstelle
     const kmKlein = Math.min(b.links.km, b.rechts.km);
     const kmGross = Math.max(b.links.km, b.rechts.km);
     const absteigend = b.links.km > b.rechts.km;
-    const zWahl = e.zentraleKm && zahl(e.zentraleKm[blatt]) ? e.zentraleKm[blatt] : null;
+    const zWahl = e.zentraleKm && zahl(e.zentraleKm[blatt]) ? e.zentraleKm[blatt] : zahl(b.zentraleKm) ? b.zentraleKm : null;
     const zentraleKm = zWahl ?? rund3((kmKlein + kmGross) / 2);
     if (zWahl == null) hinweise.push({ code: "hs_zentrale_km_angenommen", blatt, km: zentraleKm });
     else if (zWahl < kmKlein || zWahl > kmGross) hinweise.push({ code: "hs_zentrale_ausserhalb_warnbereich", blatt, km: zWahl });

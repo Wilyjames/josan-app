@@ -12,8 +12,8 @@ describe("audit 10.11 tank m4 — le texte suit le geste", () => {
     expect(q).not.toMatch(/Beleg in Team/);
     expect(q).not.toMatch(/in Team zur Anfrage senden/);
   });
-  it("le texte nomme le bouton qui existe vraiment : « Beleg senden »", () => {
+  it("le texte nomme le bouton qui existe vraiment : „Beleg senden“", () => {
     expect(detail).toMatch(/data-a="tkBeleg"[\s\S]{0,400}\{"Beleg senden"\}/);
-    expect((q.match(/\{"[^"\n]*« Beleg senden »[^"\n]*"\}/g) || []).length).toBe(2);
+    expect((q.match(/\{"[^"\n]*„Beleg senden“[^"\n]*"\}/g) || []).length).toBe(2);
   });
 });
