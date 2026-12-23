@@ -1,3 +1,17 @@
+**À FAIRE AVANT DE POSER h96** · la page embarquée (`public/planspiel-fassung/direkt-77882c48.js`, dans reprise/c2-h96-direkt-1223 et c2/direkt-host-1223 @ 80bbf0bbca3) est bâtie avant bbd69afa47f : si la pièce `profil` manque, elle oublie qui est connecté et laisse choisir tous les profils. La rebâtir depuis `seite/` de ce bus.
+PRÊT · c4/direkt-start-1223 @ 4dd1df4af1a : réunie avec c2/direkt-host-1223 @ 80bbf0bbca3 ; 707 tests verts sur 707, UTC et Berlin (le rouge « bau : lohn_konfig » de 5d5cace7ea9 a disparu avec cette tête)
+PRÊT, attend l'accord du Chef · « Wenn? » sur h96 : c4/wenn-frisch-h96-1223 @ f42a0dccfeb (un seul commit, registres refaits, 206 tests verts UTC et Berlin). Remplace c4/wirtschaft-frisch-1223 pour h96. `plan1222/wirtschaft/geld.js` n'existe pas en production (h95) : rien à y corriger.
+
+PRÊT, attend l'accord du Chef · « Wenn? » ne garde plus son bilan toute la journée · c4/wirtschaft-frisch-1223 @ 808d9a8a658 (partie de c4/wirtschaft-fix1-1222) · clé `planspiel:wenn_geld_frisch_1223` AUS
+
+## « Wenn? » relit ses coûts (l'app d'aujourd'hui, ordre de COORD4 du 23.12.)
+Avec la clé : relu à l'ouverture de « Wenn? » ; puis, écran ouvert, quand une donnée utilisée change (ici ou sur un autre poste), après 2 s de calme et au plus toutes les 30 s ; jamais à cause d'un clic. Seule la partie touchée est relue. Aucun canal neuf. Onglet caché : au retour. Temps réel coupé : toutes les 5 minutes.
+Si un prix change pendant qu'on regarde, « empfohlen » se déplace mais la personne affichée reste : « Übernehmen » ne change pas de personne en silence.
+Clé AUS : la lecture d'hier, vérifié dans le vrai écran.
+Tests : 186 verts (UTC et Berlin) sur « Wenn? » et la Wirtschaft, dont l'écran dans Chromium ; suite du Planspiel 1550 verts. Un fichier rouge, `ecrans-172-1217.test.jsx` : il importe deux fois `ohneReiterEmoji`, déjà ainsi dans la base, pas touché.
+Limites : les tables Kraftstoff et les sommes calculées par le serveur ne sonnent pas, elles sont relues à l'ouverture suivante. Pas essayé dans l'app entière montée, seulement l'écran seul.
+**Pour la réunion** : sur reprise/c2-h96-direkt-1223, ce commit passe seul, sauf deux fichiers générés à refaire (`node scripts/zwilling-fichen-index.mjs`, `node scripts/messung-schalter-manifest.mjs`). Mais c4/wirtschaft-fix1-1222 n'y est pas, et il y a deux conflits : `Mehrkosten.jsx` et `domaenen/finanzen.js` (C2-PS-INNEN-W3).
+
 PRÊT · une pièce absente ne ferme plus la page · hôte : c4/direkt-start-1223 @ 30594120e5e (partie de ca65e56a12f, à prendre par C2-VITESSE) · page : bbd69afa47f sur ce bus
 
 ## Une pièce manque (ordre de COORD4, 23.12. 01:55Z)

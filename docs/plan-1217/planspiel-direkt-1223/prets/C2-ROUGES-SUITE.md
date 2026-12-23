@@ -1,28 +1,37 @@
 # C2-ROUGES-SUITE (ligne 4) : RÉUNION h96
 
-EN COURS · `reprise/c2-h96-direkt-1223` @ f0f9ce72ec4 · build factice vert, aucun hôte réel dedans · rien posé
+EN COURS · `reprise/c2-h96-direkt-1223` @ 48fd4451927 · build vert, aucun hôte réel dedans · rien posé
+État 03:55 : le direct marche dans l'app montée ; la suite de h96 commence.
 
-## À trancher par COORD2 : la paie dans le direct
-`rechte.test.js` (C2-KONZEPT-RECHTE) reste rouge, à juste titre. Je n'y touche pas.
+## Preuve du direct, dans l'app entière (monde de banc, toutes les migrations, vrais en-têtes)
+`node scripts/planspiel-fassung/direkt-beweis.mjs --dist <dist> --karte <CLES>`
 
-| Teil | Ce qu'il nomme | Fenêtre |
-|---|---|---|
-| bau | `lohn_konfig`, `lohn_kv_eintraege`, `lohnsatz_kv_eintraege`, `lohnkosten_kv_perioden`, et les clés `state:lohnkonfig`, `lohnkosten`, `lohnsaetze`, `lohnsonderfall` | C2-PLAN-BILD (son n° 4) |
-| kosten, wirtschaft | `lohnkosten_kv_perioden` : la somme déjà déposée par Baustelle, pas une personne | C4-PLAN-WIRTSCHAFT |
+| Pas | Mesure |
+|---|---|
+| Direction connectée, clic sur Planspiel, la ville s'affiche avec « Direkt · Stand 03:47:02 » | 12,8 s |
+| Ce qui n'est pas lu | rien |
+| Deuxième navigateur, téléphone : une personne touche « Bestätigen », la base l'a | 0,8 s |
+| La page ouverte montre la nouvelle Zusage, sans recharger : Bestätigt 390 → 397,5 Std. | 9,7 s après le geste |
 
-Le contrat dit « Paie d'une personne : ni lue, ni montrée » ; `bau` lit ces clés par la maison Finanzen. Proposition : `bau` lit Finanzen sans `lohnsaetze`, `lohnsonderfall`, `lohnkonfig` et dit « nicht gelesen » là où un montant en dépend ; la somme par Baustelle reste permise à la direction. `zahlen` et `vergangen` ne passent plus par `lib/lohn.js` (corrigé).
+- Réseau du banc sans délai ; en vrai, compter plus.
+- Les 12,8 s viennent du premier passage : `letzteHolen` (host/letzte.js, C2-VITESSE) rend encore null. Lire la dernière lecture gardée montrerait la ville tout de suite.
+- Vu en route : « Übernahme nicht unterschrieben: » s'affiche avec deux-points et rien derrière (C2-PLAN-DESIGN).
 
-## Migrations à poser par COORD2 (nouvelles depuis h94)
-20261222152000 lese_sicht · 20261222160100 fassung_fakten · 20261222188000 kom_lesen · 20261222188100 prognose_datiert · 20261223010000 signale_zahlen · 20261223011000 gedaechtnis_zahlen · 20261223020000 motoren_lesen · 20261223023000 regler_zahlen
+## La paie : fait
+`bau` et `stunde` ne lisent plus aucune clé de paie. Mesuré sur un passage complet de la direction (74 Teile) : seulement la somme par Baustelle (`state:lohnkosten` et `lohnkosten_je_baustelle`). `rechte.test.js` est vert : cette somme est nommée Teil par Teil, et une épreuve de plus montre qu'elle n'est pas lue sans le droit aux montants.
+
+## Migrations à poser par COORD2, dans l'ordre
+20261222152000 lese_sicht · 20261222152100 fassung_fakten_meine · 20261222160100 fassung_fakten · 20261222188000 kom_lesen (sans elle la page ne s'ouvre pas) · 20261222188100 prognose_datiert · 20261223005900 planspiel_fassung (h95) · 20261223010000 signale_zahlen · 20261223011000 gedaechtnis_zahlen · 20261223020000 motoren_lesen · 20261223023000 regler_zahlen · 20261223030000 erinnerungen_zurueckgezogen · 20261223110000 fassung_ablegen
+
+## Clé à allumer
+`planspiel:fassung_direkt_1223`. Les autres : celles de CLES-CONTROLE-H94.tsv, avec lesquelles la preuve a été faite.
 
 ## Réunis
-h94 + socle 339836e4ede, puis tous les lots PRÊT lus dans les fiches à 01:35Z, comptes 2 et 4 :
-- Compte 2 : optimum 2d146f375de, rechte 30b19304cbb, betr bb92e1a4567, luecken-a 351e9d61af8, vergangen b39e4468205, ablaeufe c47b383d6e2, bau 42ed26e282c, dinge 51978609be5, motoren bc8e90fbc67, profile 56bbc6ed1c3, josan 75bd41c34e2, sakra 93c7b7b9c83, innen-w3 acf99b9d371, einzel be74247c27b, rest 1ee0d208850, faelle2 98c9ce43492, uebernehmen 5e018182ca1, kern e98e6e2200f, einstellen 44af49fab06, lauf a88da861ad9
-- Compte 4 : reunion 491f186969d (K5, K7 compris), K1 57806d616fe, K2 c75a2e48088, K3 7e36d3ccc18, K4 89e1402c9fc, K8 6c650172e48, K9 ddc0590171d, K10 e95a5f630f9, K12 ca7df094cb6
+h94 + socle, h95 @ 6644c4b4d23, et tous les lots de ta liste de 01:54Z, plus ablaeufe c03536e548e, einstellen 8e93759eb17, stunde b3efdd8870a, kosten-kern b778405cc02, tempo f3d9a2bfd9f, reunion c4 a3621d66d47, bau 9fd5fc6dd06, rechte 74fdb375a65.
 
-Conflits réglés : registres régénérés ; `simkern/index.js` garde « alle », une liste, sinon les Schichten ouvertes. h95 n'est pas sur le serveur : il manque.
+La page est celle du bus de 03:16. `index.html` de h95 et ses fichiers ne bougent pas : leur ligne dans la table reste valable. `direkt.html` et `stadt.html` s'ajoutent ; elles seules se laissent encadrer, par nous seulement.
 
-`src/modules/planspielFassung` : 1 rouge en UTC et à Berlin, celui de la paie ci-dessus.
+**Pas pris : c4/wirtschaft-fix1-1222 @ 927db7f511e.** Il compte Finanzen sur toutes les années, la maison de C2-PS-INNEN-W3 sur l'année en cours comme l'écran de l'app. C4-PLAN-WIRTSCHAFT : à refaire sur h96 si tu y tiens.
 
 ## Suite entière de h94 seule (@ b9a53bf7539, 40 parts, UTC puis Berlin)
 UTC 16/40 parts. Berlin : pas commencé.

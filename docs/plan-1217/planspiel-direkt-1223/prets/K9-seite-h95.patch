@@ -1,5 +1,3 @@
-diff --git a/docs/plan-1217/planspiel-direkt-1223/seite/echt.js b/docs/plan-1217/planspiel-direkt-1223/seite/echt.js
-index 54e4322f067..02c1933d913 100644
 --- a/docs/plan-1217/planspiel-direkt-1223/seite/echt.js
 +++ b/docs/plan-1217/planspiel-direkt-1223/seite/echt.js
 @@ -1,5 +1,7 @@
@@ -10,25 +8,23 @@ index 54e4322f067..02c1933d913 100644
  const P = { zw: 'zw.tuerme', gf: 'prof.chefin', pm: 'prof.projektmanager', el: 'prof.einsatzleiter', tl: 'prof.teamleiter', ln: 'prof.lnb', st: 'prof.statistiker', vw: 'prof.verwaltung', qm: 'prof.qm', fp: 'prof.fuhrpark', fg: 'prof.fahrgemeinschaft', uk: 'prof.unterkunft', ma: 'prof.material', kr: 'prof.kraftstoff', ad: 'prof.master', mi: 'prof.mitarbeiter', sa: 'prof.sakra', lo: 'prof.lohn', ko: 'ort.kanal', rs: 'rk.stoerung', ha: 'org.haende', vo: 'org.vorschlag', si: 'org.sinne', sm: 'org.sim', st2: 'org.stimme', ge: 'org.gedaechtnis' };
  const PN = { gf: 'Geschäftsführung', pm: 'Projektmanager', el: 'Einsatzleitung', tl: 'Teamleiter', ln: 'LN-Management', lo: 'Lohnbuchhaltung', st: 'Statistiker', vw: 'Verwaltung', qm: 'QM', fp: 'Fuhrpark', fg: 'Fahrgemeinschaft', uk: 'Unterkunft', ma: 'Materialwirtschaft', kr: 'Kraftstoff', ad: 'Administrator', mi: 'Mitarbeiter', sa: 'Sakra vor Ort', zw: 'Der Zwilling', rs: 'Störungen', ko: 'Kommunikation' };
  const komma = v => v == null ? '' : (Math.round(v * 10) / 10).toLocaleString('de-DE'), std = v => v == null ? 'nicht gelesen' : komma(v) + ' Std.', zahl = (n, e, m) => n + ' ' + (n === 1 ? e : m);
-@@ -15,6 +17,8 @@ OBJ.forEach(o => { if (/ · ok$/.test(o.k)) o.k = o.k.replace(/ · ok$/, ', in O
+@@ -15,6 +17,8 @@
  { const K = RE.m.kommt.k; K.h.forEach(q => { q.li = q.li ? K.fr.slice(0, q.li) : []; }); }
  /* Kurze Namen für die Zahlen im Kopf */
  const KURZN = { 'Unterwegs, noch nicht abgeschlossen': 'Noch unterwegs', 'Lohn-Abweichungen': 'Abweichungen', ['Unterkunft gebraucht, KW ' + KWH]: 'Bett gebraucht, KW ' + KWH, 'Schichten ohne eingetragene Fahrt': 'Ohne Fahrt', 'Mitarbeiter nicht planbar': 'Nicht planbar', 'Noch nicht bestätigt, bis jetzt': 'Noch nicht bestätigt', 'Verloren, diese Woche bis jetzt': 'Diese Woche verloren', 'System': 'Offen: System', 'Fahrzeug &amp; Fahrer': 'Offen: Fahrzeug, Fahrer', 'Person in Regel': 'Offen: Person in Regel', 'Material': 'Offen: Material' };
-+/* Die Bahnhöfe eines Profils messen „Montag bis jetzt“, der Kopf der Stadt die ganze Woche: Der Name sagt es. Neuere Daten sagen es schon selbst. */
-+if (RE.sh.wo.bestaetigt === undefined) for (const p in RE.pr.l) RE.pr.l[p].z.forEach(q => { if (RE.sh.b.some(b => b.n === q[0])) q[0] += ' bis jetzt'; });
++/* Die Bahnhöfe eines Profils messen „Montag bis jetzt“, der Kopf der Stadt die ganze Woche: Sind es zwei Zahlen, sagt es der Name. Neuere Daten sagen es schon selbst. */
++{ const j = (RE.sh.b[0] || {}).j || []; if (j[1] != null && j[1] !== RE.sh.wo.stunden) for (const p in RE.pr.l) RE.pr.l[p].z.forEach(q => { if (RE.sh.b.some(b => b.n === q[0])) q[0] += ' bis jetzt'; }); }
  for (const p in RE.pr.l) RE.pr.l[p].z.forEach(q => { q[0] = KURZN[q[0]] || q[0]; q[1] = q[1].replace('234 offen, geschlossen', '234, geschlossen'); });
  const DG = d => typeof d === 'number' ? [OBJ[d].a, OBJ[d].n, OBJ[d].u || OBJ[d].g, OBJ[d].z] : d.split('|');
  const neu = (a, n, u, z, x) => OBJ.push(Object.assign({ a, n, u: u || '', z: z || 's', g: '', v: '', f: '', s: null, k: '', b: [], w: [], q: null, h: [], l: [] }, x)) - 1;
-diff --git a/docs/plan-1217/planspiel-direkt-1223/seite/teile/b2-werte.js b/docs/plan-1217/planspiel-direkt-1223/seite/teile/b2-werte.js
-index 6d9379a782a..3002db6cbda 100644
---- a/docs/plan-1217/planspiel-direkt-1223/seite/teile/b2-werte.js
-+++ b/docs/plan-1217/planspiel-direkt-1223/seite/teile/b2-werte.js
-@@ -15,7 +15,7 @@ function werte() {
-     else m = KOSTEN.werte(); }
-   else if (S.modus === 3) { const h = RE.m.kommt.k.h[S.hor]; m = [['Zeitraum', h.t, C.gelb], [h.k === '1h' ? 'Sofort nötig' : 'Fristen', h.n, C.ink], ['Überfällig', RE.m.kommt.k.ue, C.rot]]; }
-   else if (S.profil !== 'gf' && RE.pr.l[S.profil]) m = RE.pr.l[S.profil].z.slice(0, 3).map(([n, v, r, x]) => [n, v, r ? C.rot : C.ink, r ? r + ' rot' : S.profil === 'mi' && x && /ohne/.test(x) ? x : '']);
--  else m = [UNGELESEN.has('sh') ? ['Bestätigt', 'nicht gelesen', C.gelb] : ['Bestätigt', komma(g3erl[2]), C.mint, '/ ' + komma(RE.sh.wo.stunden) + ' Std.'], ['Gefährdet', /* nur, was noch zu retten ist: Eine Schicht, die schon vorbei ist, zählt hier nicht mehr */ (w0 => w0 && w0.gelesen ? stdM(w0.woche ? w0.woche.filter(s => s.bis > ZUSATZ.kern.jetzt).reduce((n, s) => n + s.off, 0) : w0.lage.v.off) : RE.m.geht.g.st.offen)(R.basis({ art: 'woche' })), C.rot], ['Baustellen', AKTIV.length, C.ink, '/ ' + BS.length]];
-+  else m = [UNGELESEN.has('sh') ? ['Bestätigt', 'nicht gelesen', C.gelb] : ['Bestätigt', /* je Person, wie der Kopf des Wochenplans */ RE.sh.wo.bestaetigt === undefined ? komma(g3erl[2]) : RE.sh.wo.bestaetigt === null ? 'nicht gelesen' : komma(RE.sh.wo.bestaetigt), C.mint, '/ ' + komma(RE.sh.wo.stunden) + ' Std.'], ['Gefährdet', /* nur, was noch zu retten ist: Eine Schicht, die schon vorbei ist, zählt hier nicht mehr */ (w0 => w0 && w0.gelesen ? stdM(w0.woche ? w0.woche.filter(s => s.bis > ZUSATZ.kern.jetzt).reduce((n, s) => n + s.off, 0) : w0.lage.v.off) : w0 ? 'nicht gelesen' : 'läuft …')(R.basis({ art: 'woche' })), C.rot], ['Baustellen', AKTIV.length, C.ink, '/ ' + BS.length]];
-   const d = S.modus === 0 && S.profil !== 'gf' && !S.live ? 'haus:' + (HAUSVON[DEIN()] || ['zwilling'])[0] : 'bahnhoefe'; $('werte').innerHTML = m.map(([n, v, c, e]) => `<button class="wert" data-do="${n === 'Baustellen' ? 'haus:baustelle' : n === 'Gefährdet' ? 'sim2' : d}" title="Antippen zeigt, was dahinter steht"><small>${n}</small><b style="color:${c || ''}">${v}</b>${e ? `<em>${e}</em>` : ''}</button>`).join('');
-   { const W = $('werte'), Z = $('werkzeug'); while (W.children.length > 1 && W.offsetLeft + W.offsetWidth > Z.offsetLeft - 4) W.lastElementChild.remove(); }
- }
+--- a/docs/plan-1217/planspiel-direkt-1223/seite/rechner.js
++++ b/docs/plan-1217/planspiel-direkt-1223/seite/rechner.js
+@@ -55,7 +55,7 @@
+       const sp = Z.faelle[f.id]; if (!sp) r = { gelesen: false, grund: 'Für diesen Fall rechnet der Zwilling keinen Weg.' };
+       else if (sp.ids) r = KERN.rechnen(E, ev, { umfang: sp.ids, anzahl: 3 });
+       else { const b = anN(an), leer = !b.ab.length && !b.aus.length && !b.fz.length && !b.gen.length; if (leer) r = KERN.rechnen(E, sp.ev, { anzahl: 3 }); else { const r0 = roh(f, AN0), ids = r0.gelesen ? r0._k.betroffen.map(x => x.engagementId) : []; r = KERN.rechnen(E, [...sp.ev, ...ev], { umfang: ids, anzahl: 3 }); } }
+-    } else if (f.art === 'woche') { const w = KERN.wocheHolen(E); r = w.gelesen ? KERN.rechnen(E, [...KERN.schonAusgefallen(w.welt, w.jetzt), ...ev], { umfang: 'alle', anzahl: 3 }) : { gelesen: false, grund: w.grund }; }
++    } else if (f.art === 'woche') { const w = KERN.wocheHolen(E); r = w.gelesen ? KERN.rechnen(E, [.../* eine Absage am Montag danach zöge sonst die ganze nächste Woche mit herein */ KERN.schonAusgefallen(w.welt, w.jetzt).filter(x => x.von <= SONNTAG), ...ev], { umfang: 'alle', anzahl: 3 }) : { gelesen: false, grund: w.grund }; }
+     else if (f.art === 'bau') r = KERN.rechnen(E, ev, { umfang: f.ids, anzahl: 1 });
+     else if (f.art === 'punkt') r = KERN.rechnen(eingangPlus(an, f.ohne), [...ev, f.wie === 'fahrzeug' ? { art: 'panne', fahrzeugId: objFz[f.i], von: Z.heute, bis: SONNTAG } : { art: 'ausfall', personId: maId[f.i], von: Z.heute, bis: SONNTAG }], { anzahl: 2 });
+     else r = { gelesen: false, grund: 'Unbekannte Frage.' };

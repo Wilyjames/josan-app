@@ -6,7 +6,11 @@
 
 **h95 montée (6644c4b4d23, programme ps-20c5b6b5) : s'ouvre, plein écran, retour, refus des autres comptes : juste.** Elle porte M1, M2, F1 et B1 (section 0).
 
-EN COURS · suite : la visite avec le vrai Bauer `bew` (K8), puis M1, M2, F1, B1 corrigés.
+**Visite avec le vrai Bauer `bew` (K8) : le départ est juste, le lit ne l'est pas** (B1 et B2, ci-dessous).
+
+**Correctif de K8 (`prets/K8-h95.patch`, afa0bd5d03b) : ACCEPTÉ, à poser.** M1, M2, F1 et B1 corrigés, vus à 1440 et 390 (section « Correctif de K8 »).
+
+EN COURS · suite : B2 dans le Bauer `bew` (K8), puis rejouer `h95-probe.mjs` (but 48/48) et `besuch-live.mjs` (but 7/7).
 
 ## 0. La page de 02:50 (h95)
 
@@ -24,7 +28,7 @@ EN COURS · suite : la visite avec le vrai Bauer `bew` (K8), puis M1, M2, F1, B1
 |---|---|---|
 | **M1** | Material **non lu** : la page dit en vert « Material erfüllt · Für diese Schichten ist kein Material eingetragen » et laisse partir. Le moteur rend `null` seulement quand il n'a pas lu. | `md == null` → « offen », « nicht gelesen » |
 | **M2** | Un article manque sur **un autre chantier** : ce départ se ferme avec « Material für diese Schichten: blockiert ». C'est faux. Vu avec le vrai moteur ; la ligne lit l'état de toute la semaine. | l'état des Schichten du chemin seulement |
-| **F1** | Véhicule de l'équipe **in Werkstatt ou stillgelegt** : la ligne reste verte, « Fahrzeug bleibt beim Team », et le mot n'est nulle part. Une fois le reste « geklärt », il part. Le moteur répond déjà `sicher: true`. | Werkstatt : le dire, sans interdire (décision du 02.09.) ; stillgelegt : fermer |
+| ~~F1~~ (**retiré, constat faux**, voir « Correctif de K8 ») | Véhicule de l'équipe **in Werkstatt ou stillgelegt** : la ligne reste verte, « Fahrzeug bleibt beim Team », et le mot n'est nulle part. Une fois le reste « geklärt », il part. Le moteur répond déjà `sicher: true`. | Werkstatt : le dire, sans interdire (décision du 02.09.) ; stillgelegt : fermer |
 | **B1** | Visite, durée réglée à la main à 3 Std. ou plus : le lit est « offen », mais la personne part et les heures comptent. | le lit nécessaire et ouvert ferme aussi la visite |
 
 Pourquoi « bon » quand même : dans le muster, le Material est lu et en ordre, aucun trajet à venir n'a de véhicule in Werkstatt ou stillgelegt, et B1 demande 18 clics sur « +10 ». **M1 passe en premier** : un profil ou une panne qui ne lit pas le Material suffit pour l'atteindre en direct.
@@ -41,6 +45,36 @@ Build de 6644c4b4d23, ses en-têtes de sécurité, base inventée, données du m
 - Einsatzleiter (1440 et 390), Lohn, LN-Management et Projektmanager (390), adresse tapée à la main : « nicht freigegeben », rien ne reste dans l'onglet. Bouton absent : vu pour l'Einsatzleiter seulement. Administrator : pas de compte dans le banc, non fait.
 - `h95-probe.mjs` sur ce programme : 32/42, les mêmes 4 défauts que sur la page du bus.
 - Pas essayé : les vraies données, un vrai iPhone (plein écran simulé dans Chromium).
+
+### La visite avec le vrai Bauer `bew`
+App montée, base inventée : c4/direkt-naht-1223 @ 487c05cbb8b réunie avec c4/direkt-reunion-1223 @ 4606079435b (contient f50c3b08ba9), page du bus de 03:36. `besuch-live.mjs` @ 6d60f936a93 : la personne qui remplace reçoit une Tankanfrage de 40, 160 puis 700 km, et la ville la relit seule. 1440 et 390 : **5/7 chacun**, le rouge est B2.
+
+| Demandé | Vu |
+|---|---|
+| le départ suit le verdict de l'app | oui : fermé avec ses raisons (Team, Fahrt), 0 heure gagnée |
+| arrivée après la fin de la Schicht (700 km, 840 Min.) | fermé : « Die Fahrt dauert länger als die Schicht » |
+| durée = km à 50 km/h, sans la marge | oui : 40 km 48 Min., 160 km 192 Min. |
+| arrivée = départ + trajet, dite « geschätzt » | oui, sur la page seule : `abfahrt.mjs` de K8 16/16, `abfahrt-uebernahme.mjs` 11/11. **Pas vu avec le vrai Bauer** : dans la base inventée, le verdict reste fermé (Nachweis, Verfügbarkeit) |
+| un lit demandé dès 150 km | **non** |
+
+- **B1, plus grave qu'avant** : verdict ouvert et trajet de 160 km : la page écrit le lit « offen » et la personne part quand même. Il ne faut plus aucun réglage à la main.
+- **B2 (Bauer `bew`)** : à 160 et à 700 km, la visite dit « Bett: zu prüfen (Entfernung und Dauer unbekannt). Rechenkern: kein Bett nötig. » La distance est pourtant lue, et les deux phrases se contredisent. `bew.js` appelle `kandidatPruefen` avec `entfernung: null`, écrit en dur. Attendu : lui donner les km et les minutes de `abfahrt.fahrt`, et fermer le départ si un lit est nécessaire et manque.
+
+`h95-probe.mjs` sur cette page : 32/44, soit M1, M2, F1 et B1, pas encore corrigés.
+
+### Correctif de K8, posé sur une copie du bus @ a2b7784f561 (V2 · 03:57 · d2ec65ec)
+**Mon constat F1 était faux, je le retire.** Mon épreuve mettait un véhicule en atelier, puis lisait un chemin où le moteur en avait déjà pris un autre. Ce défaut n'existe donc pas dans h95. Le vrai trou, trouvé par K8 : un véhicule qui tombe **après** l'accord, avec de nouvelles données. J'ai repris ses cas (@ 123228fbd46).
+
+| Épreuve, 1440 et 390 | Avant | Après |
+|---|---|---|
+| `h95-probe.mjs`, cas F1 | 4/8 | 8/8 |
+| `h95-probe.mjs`, tout | non rejoué en entier | **46/48** |
+| `test-11-machbar` | | 129/129 |
+| `abfahrt` et `abfahrt-uebernahme` | | 16/16 et 11/11 |
+
+- Les 2 rouges : verdict ouvert, trajet de 160 km, pas de lit. La page croit le verdict de l'app sur le lit (`!app` dans `bettZu`), et ce verdict ne connaît pas encore la distance. Ils doivent passer au vert avec **B2** ; sans B2, B1 reste ouvert pour ce cas.
+- **App montée** (c4/direkt-h96-essai-1223 @ b4ef4e81d69, page corrigée, `neue-daten-live.mjs`, 1440 et 390 : 6/6) : un chemin est accepté, son véhicule est ensuite stillgelegt. En 17 à 18 s la page dit « Neue Daten sind da ». Tant qu'on ne clique pas, la Probe garde l'ancien état. Au clic, elle prévient, défait le chemin, l'écrit au Protokoll, et aucun des 13 nouveaux chemins ne prend ce véhicule. La question laissée ouverte par K8 est donc réglée.
+- Non fait : `kern/vorab.mjs` recalculé, les vraies données.
 
 ## 1. ANCIENNE page (avant 02:50), remplacée par la section 0 · Départ fermé (K8, dbcd78f7dd9 et 4b3ff9ec457) : la fermeture est juste, « Geklärt » ne l'est pas
 

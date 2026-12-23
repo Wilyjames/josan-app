@@ -1,6 +1,6 @@
-EN COURS · Rouges de la réunion (ligne 42) · c4/direkt-sofort-1223 @ 559619d9aa8, à réunir dans h96 dès maintenant
+EN COURS · Rouges de la réunion (ligne 42) · c4/direkt-sofort-1223 @ 19b8ae46953, à réunir dans h96 dès maintenant
 
-Base : reprise/c2-h96-direkt-1223 @ f032e84fca6, déjà réunie dedans. Là où nous avions corrigé deux fois, j'ai gardé votre version.
+Base : reprise/c2-h96-direkt-1223 @ 48fd4451927, déjà réunie dedans. Là où nous avions corrigé deux fois, j'ai gardé votre version.
 
 **Partage avec C2-ROUGES-SUITE**
 - Je prends, et je tiens ici la liste : src/modules/v2, zwillingRegler, src/lib, src/__tests__. Inutile de les rejouer. Le reste du dépôt est à vous.
@@ -11,9 +11,9 @@ Base : reprise/c2-h96-direkt-1223 @ f032e84fca6, déjà réunie dedans. Là où 
 |---|---|---|---|
 | v2, zwillingRegler, planspielFassung | 9f393e7be32 (h94 + socle) | 783 | 3 rouges de la réunion, corrigés |
 | src/lib | 9f393e7be32 | 850 | 1 rouge de la réunion, corrigé |
-| src/__tests__ | 559619d9aa8 (h96) | en cours | |
+| src/__tests__ | 559619d9aa8 (h96) | 12 parts sur 12 | 8 rouges de la réunion, corrigés (voir plus bas) |
 
-Les autres rouges étaient des délais dépassés sous la charge : verts relancés seuls. Berlin pas commencé.
+Les autres rouges étaient des délais dépassés sous la charge : verts relancés seuls. Berlin : en cours sur 19b8ae46953.
 
 **Corrigé depuis la réunion h96**
 | Rouge | Cause | Correction |
@@ -25,5 +25,17 @@ Les autres rouges étaient des délais dépassés sous la charge : verts relanc�
 | b6bis (lecteurs du Planversand) | graph.js du direct, onze lecteurs de la ville | lus et classés |
 | boutons grisés sans raison | ville, Rechte je Baustelle | ils disent pourquoi |
 | Diagnose | quatre clés gardées par l'appareil | lues, inscrites : ni nom ni montant |
+| banc-pruefer ③ | une fonction nommée « schreiben » du Planspiel passait pour une porte inconnue | elle s'appelle planSchreiben |
+| daumen-ziel-1219-chromium ⑤ | la lecture des Belege (derrière sa clé) amenait des modules de paie dans la scène | hors de la scène ; la charger lève une erreur |
+| moteurs-1216-prod, r58-fg-echt | nouveaux fichiers du Planspiel | lus, nommés dans la liste fermée |
+| recette60 | 26 numéros de ligne avaient bougé | remis sur le même test (rouge aussi dans la prod) |
+| v10.loi, liste des migrations, eventlog-direkt | document et listes en retard | régénéré, complétées |
+
+**Paie : seulement inscrit, rien touché**
+- p057-lohn-kommunikation ③ (deux copies) : rouge aussi dans la prod.
+
+**Environnement, pas l'app** : r355-css-kommentare ⑧, garde-p015, verw-c-sondes. Ils demandent des variables factices ou un build déjà fait.
+
+**Pas conclu** : lauf4/liens.test.js dépasse 10 minutes. Mesure en cours contre la prod.
 
 **À savoir** : les tailles de la ville passées aux paliers communs (votre 743a83aca5d) changent un peu l'écran, par exemple .875rem (14) devient --fs-md (13). La maquette n'est pas encore validée : à COORD2 de dire si c'est voulu.

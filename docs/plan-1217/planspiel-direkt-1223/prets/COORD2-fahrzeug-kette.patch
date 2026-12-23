@@ -1,0 +1,104 @@
+diff --git a/src/modules/v2/ressourcen/fahrzeug.js b/src/modules/v2/ressourcen/fahrzeug.js
+index d437a8fe35d..c92d9f13d43 100644
+--- a/src/modules/v2/ressourcen/fahrzeug.js
++++ b/src/modules/v2/ressourcen/fahrzeug.js
+@@ -81,6 +81,42 @@ export function fahrerStand(fahrer) {
+   return { stand: "fehlt" };
+ }
+ 
++/**
++ * Un groupe se tient par CHAÎNE (jour, soir, nuit, jour …) : une semaine tenue jour et nuit n'en forme qu'un seul, et le couplage n'y donne
++ * chaque véhicule qu'une fois. Or un véhicule sert un engagement PAR INSTANT, pas un seul de toute la semaine. Qui est resté sans véhicule en
++ * prend donc un qui est libre à SON heure ; sinon ceux qui le tiennent à cette heure changent de véhicule, tous ou aucun. Un besoin protégé
++ * passe, en dernier recours, devant un besoin qui ne l'est pas. Qui est déjà servi garde un véhicule : rien d'autre ne bouge.
++ */
++export function nachruecken(ordnung, zug, eignung) {
++  const passend = (b) => { const l = eignung.get(b).filter((x) => x.e.ok); return [...l.filter((x) => x.e.sicher), ...l.filter((x) => !x.e.sicher)]; };
++  const halten = (f, b) => ordnung.filter((y) => y !== b && zug.has(y) && zug.get(y).f === f && ueberlappt(y.segment, b.segment));
++  const nimm = (b, x) => { zug.set(b, { f: x.f, sicher: x.e.sicher }); return true; };
++  // déjà essayé = CE besoin avec CE véhicule : le même véhicule peut servir quelqu'un d'autre à une autre heure
++  const versuch = (b, besucht) => {
++    const nr = ordnung.indexOf(b), neu = (x) => !besucht.has(`${nr}|${x.f.id}`), l = passend(b).filter(neu), frei = l.find((x) => !halten(x.f, b).length);
++    if (frei) return nimm(b, frei);
++    for (const x of l) {
++      if (!neu(x)) continue;
++      besucht.add(`${nr}|${x.f.id}`);
++      const im = halten(x.f, b), vorher = new Map(zug);
++      for (const y of im) zug.delete(y);
++      zug.set(b, { f: x.f, sicher: x.e.sicher });
++      if (im.every((y) => versuch(y, besucht))) return true;
++      zug.clear(); for (const [k, v] of vorher) zug.set(k, v);
++    }
++    return false;
++  };
++  const warten = ordnung.filter((b) => !zug.has(b));
++  while (warten.length) {
++    const b = warten.shift();
++    if (versuch(b, new Set()) || b.geschuetzt !== true) continue;
++    const x = passend(b).map((y) => ({ ...y, im: halten(y.f, b) })).filter((y) => y.im.every((z) => z.geschuetzt !== true)).sort((a, c) => a.im.length - c.im.length)[0];
++    if (!x) continue;
++    for (const y of x.im) zug.delete(y);
++    nimm(b, x); warten.push(...x.im);
++  }
++}
++
+ /**
+  * Le couplage commun véhicules × besoins.
+  * @param {object} a
+@@ -109,6 +145,7 @@ export function fahrzeugePruefen({ bedarfe = [], fahrzeuge = null, belegt = [],
+     const s2 = zuteilen(rest, stufe(false));
+     for (const [fid, l] of s2) for (const b of l) zug.set(b, { f: fz.find((x) => x.id === fid), sicher: false });
+   }
++  nachruecken(ordnung, zug, eignung);
+   const verdikte = [], zuteilungen = [];
+   for (const b of liste) {
+     const gruende = [], fehlend = [];
+diff --git a/src/modules/v2/ressourcen/__tests__/fahrzeug-kette-1223.test.js b/src/modules/v2/ressourcen/__tests__/fahrzeug-kette-1223.test.js
+new file mode 100644
+index 00000000000..1042bb51af1
+--- /dev/null
++++ b/src/modules/v2/ressourcen/__tests__/fahrzeug-kette-1223.test.js
+@@ -0,0 +1,43 @@
++// Un véhicule sert un engagement PAR INSTANT, pas un seul de toute la semaine (23.12.2026).
++// Dès qu'une Schicht de nuit relie les jours, la semaine n'était qu'un seul groupe : 33 Schichten sur 51 « sans véhicule » avec 5 au plus à la fois.
++import { describe, it, expect } from "vitest";
++import { fahrzeugePruefen } from "../fahrzeug.js";
++
++const H = 60, T = 24 * H;
++const fz = (id, e = {}) => ({ id, typ: "fahrzeug", verfuegbar: [{ von: 0, bis: 30 * T }], eigenschaften: { status: "verfuegbar", sitze: 4, ...e } });
++const b = (id, von, bis, x = {}) => ({ engagementId: id, baustelle: x.baustelle || "A", segment: { von, bis }, personen: 1, fahrer: [{ personId: `p-${id}`, fuehrerschein: "gueltig" }], personIds: [`p-${id}`], geschuetzt: false, ...x });
++const ohne = (r) => r.verdikte.filter((v) => v.zustand === "nicht_moeglich").map((v) => v.engagementId);
++const doppelt = (bedarfe, r) => { const z = new Map(bedarfe.map((x) => [x.engagementId, x.segment])), l = r.zuteilungen; let n = 0; for (let i = 0; i < l.length; i += 1) for (let j = i + 1; j < l.length; j += 1) if (l[i].ressourceId === l[j].ressourceId && z.get(l[i].engagementId).von < z.get(l[j].engagementId).bis && z.get(l[j].engagementId).von < z.get(l[i].engagementId).bis) n += 1; return n; };
++
++describe("une semaine tenue jour et nuit", () => {
++  const woche = Array.from({ length: 7 }, (_, d) => [b(`f${d}`, d * T + 6 * H, d * T + 14.5 * H), b(`s${d}`, d * T + 14 * H, d * T + 22.5 * H), b(`n${d}`, d * T + 22 * H, d * T + 30.25 * H)]).flat();
++  it("trois véhicules suffisent à 21 Schichten qui se suivent : personne ne reste sans véhicule", () => {
++    const r = fahrzeugePruefen({ bedarfe: woche, fahrzeuge: [fz("v1"), fz("v2"), fz("v3")] });
++    expect(ohne(r)).toEqual([]); expect(r.zuteilungen).toHaveLength(21); expect(doppelt(woche, r)).toBe(0);
++  });
++  it("jamais un véhicule pour deux Schichten du même instant : avec un seul véhicule, ce qui se chevauche reste ouvert", () => {
++    const r = fahrzeugePruefen({ bedarfe: woche, fahrzeuge: [fz("v1")] });
++    expect(doppelt(woche, r)).toBe(0); expect(ohne(r).length).toBeGreaterThan(0); expect(r.zuteilungen.length).toBeGreaterThanOrEqual(7);
++  });
++  it("un véhicule déjà tenu par un autre engagement reste interdit à cette heure, et sert le lendemain", () => {
++    const bedarfe = [b("mo", 6 * H, 14 * H), b("moNacht", 13 * H, 30 * H), b("di", 29 * H, 38 * H)];
++    const r = fahrzeugePruefen({ bedarfe, fahrzeuge: [fz("v1"), fz("v2")], belegt: [{ ressourceId: "v1", engagementId: "fremd", segment: { von: 0, bis: 12 * H } }] });
++    expect(ohne(r)).toEqual([]); expect(r.zuteilungen.find((z) => z.engagementId === "mo").ressourceId).toBe("v2"); expect(doppelt(bedarfe, r)).toBe(0);
++  });
++  it("celui qui tient le véhicule en change si un autre lui convient", () => {
++    // le grand véhicule ne convient qu'à « gross » ; « klein » l'a pris d'abord
++    const bedarfe = [b("a", 0, 10 * H), b("klein", 9 * H, 20 * H), b("gross", 19 * H, 30 * H, { personen: 7, personIds: [] }), b("klein2", 20.5 * H, 28 * H)];
++    const r = fahrzeugePruefen({ bedarfe, fahrzeuge: [fz("bus", { sitze: 8 }), fz("pkw")] });
++    expect(r.zuteilungen.find((z) => z.engagementId === "gross").ressourceId).toBe("bus"); expect(ohne(r)).toEqual([]); expect(doppelt(bedarfe, r)).toBe(0);
++  });
++  it("un besoin protégé passe devant un besoin qui ne l'est pas", () => {
++    const bedarfe = [b("x", 0, 8 * H), b("y", 7 * H, 20 * H), b("z", 7.5 * H, 19 * H, { geschuetzt: true })];
++    const r = fahrzeugePruefen({ bedarfe, fahrzeuge: [fz("v1"), fz("v2", { zulaessigFuer: ["B"] })] });
++    expect(r.zuteilungen.some((z) => z.engagementId === "z")).toBe(true); expect(doppelt(bedarfe, r)).toBe(0);
++  });
++  it("sans chaîne, rien ne change : trois Schichten du même moment, deux véhicules, une reste ouverte", () => {
++    const bedarfe = [b("1", 0, 8 * H), b("2", 0, 8 * H), b("3", 0, 8 * H)];
++    const r = fahrzeugePruefen({ bedarfe, fahrzeuge: [fz("v1"), fz("v2")] });
++    expect(ohne(r)).toEqual(["3"]); expect(r.verdikte[2].gruende[0].code).toBe("FZ_ALLE_VERGEBEN");
++  });
++});

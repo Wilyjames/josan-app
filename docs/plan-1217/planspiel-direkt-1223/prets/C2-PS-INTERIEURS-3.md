@@ -1,3 +1,19 @@
+PRÊT · Teil `einzel` + Bauer `haeuser` · c2/direkt-einzel-1223 @ c28617402f6 · contient h96 @ 77d1bd000a4 et c2/direkt-rechte-1223 @ e2500c4c7c1 · égalité 192/192 à l'octet · 2,1 s au lieu de 62 s sur le même monde inventé · 19 requêtes
+
+## Dernières corrections avant h96 (ordre du 23.12, 02:07Z)
+1. **L'heure** : `einzel` suit `uhr` et prend l'heure de `K.jetzt`. Épreuve M2 : VERTE dans une réunion d'essai sur h96, **à condition que `bau` et `sakra` suivent aussi `uhr`** (ajouté dans l'essai seulement). C2-PLAN-BILD l'a fait pour `bau` @ e1096e3e8b9, pas encore dans h96. Pour `sakra`, ni h96 ni c2/direkt-sakra-1223 ne l'ont : un mot à ajouter dans `tabellen` (C2-PS-INNEN-W2).
+2. **Schichten annulées** : l'Einsatzleitung de D1 ne les compte plus.
+3. **Droits** : ce que le profil n'a pas le droit de lire dit « für dein Profil nicht sichtbar » (maison Verwaltung chez Einsatzleitung) ; une vraie panne dit toujours « nicht gelesen ». C2-KONZEPT-RECHTE avait écrit la même chose en parallèle : il ne reste qu'une règle, son `rechteHaus.js`, complétée (un mot ne compte que dans une maison qui lit cette source ; les phrases des pièces aussi).
+4. **Vitesse** : `einzel` se sert de la mémoire de lecture de K2, partagée avec `bau` ; même JSON qu'avant.
+5. **Objets bloqués sans pièce** : une ligne « Blockiert, aber in keinem Raum: … » les nomme. Avec le point 2, c'est la seule différence voulue avec bauen.mjs.
+
+**Tests** : 5 464 verts, 2 rouges, en UTC et à Berlin (planspielFassung, planspiel1215/host et lesen). Les 2 rouges sont dans `lesen/__tests__/ablaeufe-v2-1216.test.js` et existent à l'identique sur h96 @ 77d1bd000a4 seul. L'égalité de `einzel` a été mesurée juste avant la fusion de rechte (fddcded2a65) ; celle de `haeuser` et M2, sur la branche finale.
+**Fusions de h96 (11 fichiers en conflit) et de rechte (3), résolues** : dans `innenW3Lesen1222.js`, les chiffres Projekte de h96 (`projektVertrag`) sont gardés et calculés une fois par passage ; dans `rechte.test.js`, le contrôle de la paie est celui de h96, plus deux tests de c2/direkt-rechte-1223 ; `fichenIndex.json` et `schalterManifest.json` sont régénérés. La branche contient une version antérieure de c2/direkt-bau-1223. **c2/direkt-bau-1223 @ e1096e3e8b9 entre en conflit avec ma branche** (`innen.js`, `hilfe/innenLauf.js`, `teile/bau.js`) : `leser` d'un côté, `merk` de l'autre ; il faut garder les deux.
+**Pas essayé** : la vraie base, et un navigateur.
+
+---
+# Première livraison (@ be74247c27b), pour mémoire
+
 PRÊT · Teil `einzel` (EINZEL, STAMM) · c2/direkt-einzel-1223 @ be74247c27b · égalité 216/216 à l'octet · 1 900 ms (script d'origine 57 700 ms sur le même monde inventé : 96 Baustellen, 120 personnes, 1 796 Schichten) · 19 requêtes au lieu de plus de 2 500
 PRÊT · Bauer `haeuser` (D1, KENN) · même branche, même sha · égalité à l'octet avec bauen.mjs : 75 943/75 943 et 73 140/73 140 valeurs · 100 ms
 
