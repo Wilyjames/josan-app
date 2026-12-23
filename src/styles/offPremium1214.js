@@ -27,6 +27,8 @@ html[data-off] .maapp .mx-top{top:var(--off-h)}
 @media (max-width:63.9375em){html[data-off] .maapp .mx-team.mx-team-sakra,html[data-off] .maapp .mx-team.mx-team-gruppe{top:var(--off-h);height:auto;padding-top:0}}
 html[data-off] .maapp .ma-c2-hote.ma-c2-fix{top:var(--off-h)}
 html[data-off] .maapp .ma-c2-hote .mx-sheet{max-height:min(90%,calc(100% - var(--off-h)))}
+html[data-off] :is(.maapp .modal-bg,body:has(.maapp)>.modal-bg){top:var(--off-h)}
+html[data-off] :is(.maapp .modal-bg,body:has(.maapp)>.modal-bg)>.modal{max-height:min(92svh,calc(100svh - var(--off-h) - 1rem))}
 `;
 
 //  Posée dans <head> une fois, au premier rendu du bandeau la clé allumée (modèle smart/zieleStil.js) :

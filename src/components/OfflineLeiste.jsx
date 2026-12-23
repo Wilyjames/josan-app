@@ -47,7 +47,7 @@ const haltOnlineAn = () => { try { return schalterAn(HALT_ONLINE_SCHALTER); } ca
 export default function OfflineLeiste({ nurLesen = false } = {}) {
   const [online, setOnline] = useState(
     typeof navigator === "undefined" || navigator.onLine !== false);
-  const [offen, setOffen] = useState(0); useEffect(() => { offHoeheFolgen(); }); useEffect(() => () => { setTimeout(offHoeheFolgen, 0); }, []);   // MA-TELEFON 23.12 : la hauteur du bandeau, pour que l'en-tête et « Zurück » restent visibles dessous
+  const [offen, setOffen] = useState(0);
   // T-10 : la file est-elle restée en mémoire (quota plein) ? Relu à chaque nouveau compte, jamais au rendu.
   const [nurSpeicher, setNurSpeicher] = useState(false);
   useEffect(() => { try { setNurSpeicher(offen > 0 && ausstehendeSchreibungen().some((x) => x && x.nurImSpeicher)); } catch { setNurSpeicher(false); } }, [offen]);
@@ -225,6 +225,7 @@ export default function OfflineLeiste({ nurLesen = false } = {}) {
       clearInterval(autoTimer);
     };
   }, []);
+  useEffect(() => { offHoeheFolgen(); }); useEffect(() => () => { setTimeout(offHoeheFolgen, 0); }, []);   // MA-TELEFON 23.12 : la hauteur du bandeau, pour que l'en-tête et « Zurück » restent visibles dessous
 
   if (modus() !== "team") return null;
   const fehltGeteilt = ohneProfil() ? { lesefehler: [], eingeschraenkt: [] } : quelleFehltGeteilt(quelleFehlt, akteurRollen(verlaufAkteur()));   /* HOTFIX 10.11 (Profil wählen) : ohne gewähltes Profil kein Urteil — die Rechte fehlen noch, und vor dem Profil gefallene Lesungen werden beim Profil neu gelesen (lib/leseFehlerProfil.js) */ const fehltHinweis = fehltGeteilt.lesefehler.length > 0 ? (   // K4-NOTATION-BAU : « Lesefehler » nur für wen GANZ lesen darf (Lesezeile der Matrix) — die Zeile hätte kommen müssen

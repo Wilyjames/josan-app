@@ -3658,3 +3658,11 @@ export function zeileWartet(rohKey,id){
   const b=basisLesen()[key];const alt=typeof b==="string"?finde(lies(b)):undefined;
   return !alt||!gleichwertig(alt,m);
 }
+/** MA-TELEFON 23.12.2026 — les lignes NEUVES d'une sous-liste (« anfragen » de state:fuelreq) encore dans la file : leurs `feld`, joints par
+ *  « | » (texte stable, fait pour useSyncExternalStore). La file est durable : la marque survit à un rechargement. */
+export function neueInDerSchlange(rohKey,liste,feld){
+  if(DEMO)return "";const key=echteKey(rohKey);const e=ausstandLesen()[key];if(!e||typeof e.json!=="string")return "";
+  const felder=(w)=>((w&&Array.isArray(w[liste]))?w[liste]:[]).map((x)=>x&&x[feld]).filter(Boolean).map(String);
+  const b=basisLesen()[key];const alt=new Set(typeof b==="string"?felder(lies(b)):[]);
+  return felder(lies(e.json)).filter((x)=>!alt.has(x)).join("|");
+}
