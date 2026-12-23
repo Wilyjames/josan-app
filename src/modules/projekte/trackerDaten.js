@@ -39,6 +39,9 @@ export function registerAusNachtraegen(nachtraege = [], projektId = null) {
     const m = /^lv:(.+)$/.exec(clean(n.ref)); if (!m) continue;
     const t = trackerStatus(clean(n.status)); if (!t || t.zeigen === false) continue;
     const status = WIRKUNG_TABLEUR[t.wirkung]; if (!status) continue;
+    // 23.12.2026 : un Nachtrag libre (sans Position) genehmigt a un montant, pas de Menge — il monte le budget du Los comme il
+    // monte l'Auftragswert du projet (18.984 € en haut, 18.700 € au LV : deux nombres pour la même commande).
+    if (status === "genehmigt" && !(n.positionen || []).some((p) => p && nrKey(p.nr)) && +n.betrag) out.push({ losId: m[1], ntNr: clean(n.nr) || clean(n.id), nr: "", status, mengeBeantragt: 0, mengeGenehmigt: 0, betragFrei: +n.betrag });
     for (const p of n.positionen || []) {
       if (!p || !nrKey(p.nr)) continue;
       // E4 (trackerStatus.mengeGenehmigtVon) : clé absente = Menge demandée ; vide (null) = 0, comme la cellule vide du tableur.

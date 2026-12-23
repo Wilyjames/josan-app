@@ -105,6 +105,7 @@ export const BAUSTELLE_GANZ_APP = Object.freeze([
   ["(v)=>setNummer(bi,d,\"p", "(v)=>setDay(bi,d,\"p"],
   ["olve(setNummer(zDetail", "olve(setDay(zDetail"],
   ["oUnread,abs,istSakra", "oUnread,istSakra"],
+  ["if(z.view===\"projekte\"&&z.projektId)import(\"../modules/projekte/projektZiel1223.js\").then((m)=>m.projektZielMerken(z.projektId),()=>{});", ""],
 ]);
 
 /** Le fichier sans les ajouts de ce lot. Un fichier hors de la liste est rendu tel quel. */

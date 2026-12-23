@@ -17,6 +17,7 @@ import { montagVonWeekTag } from "../../lib/dates.js";
 import { stichtagAccuseKnopfAn } from "./stichtag.js";   // P100 b3-2 : l'accusé fabriqué par le compteur du 01.11
 import { schichtZiele } from "./schichtGruppe.js";   // K11 ziel partiel (22.11) : les Schichten que l'hôte recevra, une par une
 import { schalterAn } from "../../data/backendFlag.js";   // P100 m-S3b : l'interrupteur glocke:erinnerung_homonym_refus ; et ⑥ sim5-postfach (41) : l'interrupteur du repli sous nurAnsicht (POSTFACH_OHNE_ZIEL_SCHALTER, plus bas)
+import { projektDerGlocke } from "../projekte/projektZiel1223.js";
 
 export const PRIO_RANG = { kritisch: 0, wichtig: 1, info: 2 };
 
@@ -207,6 +208,7 @@ export function sicheresZiel(n, who) {
   const z = (n && n.ziel) || null;
   if (!z || !who || who.art !== "dispo") return z;
   if (!z.view) return z;
+  if (z.view === "projekte" && !z.projektId) { const p = projektDerGlocke(n); if (p) return sicheresZiel({ ...n, ziel: { ...z, projektId: p } }, who); }   // 23.12.2026 : une cloche LV ouvre SON projet
   // Q21 (03.09) : un avis personnel qui envoie chez soi ne se replie JAMAIS
   // ailleurs. Sans cette ligne, un compte au profil inconnu (allow = []) verrait
   // « Recht geändert » le renvoyer sur un écran sans rapport — l'app lui cacherait
