@@ -47,7 +47,7 @@ const CSS = `
 .zrg-knopf[data-haupt]:hover:not(:disabled){background:color-mix(in oklab,var(--tbd-ink) 86%,var(--tbd-gold));color:var(--tbd-card)}
 .zrg-knopf:disabled{opacity:.5;cursor:default}
 .zrg-knopf:focus-visible,.zrg-chip:focus-visible,.zrg-tab:focus-visible,.zrg-zu:focus-visible,.zrg-ziel:focus-visible,.zrg-eingabe:focus-visible{outline:2px solid var(--tbd-ring);outline-offset:2px}
-.zrg-ueber.tb-modul[data-design]{position:fixed;inset:0;z-index:2000;display:flex;justify-content:center;align-items:stretch;max-width:none;margin:0;padding:0;background:color-mix(in oklab,var(--tbd-ink) 38%,transparent);backdrop-filter:blur(3px)}
+.zrg-ueber.tb-modul[data-design]{position:fixed;inset:0;z-index:2000;display:flex;justify-content:center;align-items:stretch;max-width:none;margin:0;padding:0;background:color-mix(in oklab,black 45%,transparent);backdrop-filter:blur(3px)}
 .zrg-panel{display:flex;flex-direction:column;width:min(1180px,100%);height:100%;box-sizing:border-box;background:var(--tbd-bg);color:var(--tbd-ink);box-shadow:var(--tbd-schatten-hoch);overflow:hidden}
 .zrg-ueber .zrg-panel:focus,.zrg-ueber .zrg-panel:focus-visible{outline:none !important}
 @media(min-width:900px){.zrg-panel{height:calc(100% - 48px);margin:24px auto;border-radius:var(--tbd-r-xl);border:1px solid var(--tbd-line-weich)}}
