@@ -11,6 +11,14 @@ export const PARCOURS_KOMPLEMENTE = Object.freeze({
     ["frischDann(week,()=>dupAusfuehren(bg),(t)=>toast(tt(t),\"warn\"))", "dupAusfuehren(bg)"],
     ["<WirkungAuswahl week={week} bogen={bg} art=\"ueb\" gesperrt={(d)=>!!monatUrteil(d)}/>", ""],
     ["<WirkungAuswahl week={week} bogen={bg} art=\"dup\" gesperrt={(d)=>!!monatSperrt(d)}/>", ""],
+    // 23.12.2026, panne de app_config : les sept sentinelles attendent la carte des interrupteurs (lib/karteGelesen.js, NurMitKarte)
+    [" import { NurMitKarte } from \"../lib/karteGelesen.js\";   /* 23.12.2026 : les sentinelles naissent une fois la carte des interrupteurs LUE, jamais avec des clés fausses */", ""],
+    ["<NurMitKarte>{()=><MaterialWaechter weeks={data.weeks} mitarbeiter={data.stammdaten.mitarbeiter}/>}</NurMitKarte>", "<MaterialWaechter weeks={data.weeks} mitarbeiter={data.stammdaten.mitarbeiter}/>"],
+    ["<NurMitKarte>{()=><FuhrparkWaechter data={data}/>}</NurMitKarte>", "<FuhrparkWaechter data={data}/>"],
+    ["<NurMitKarte>{()=><KraftstoffWaechter aktiv={kraftstoffWaechterAktiv(drole)}/>}</NurMitKarte>", "<KraftstoffWaechter aktiv={kraftstoffWaechterAktiv(drole)}/>"],
+    ["<NurMitKarte>{()=><><AbwesenheitWaechter aktiv={abwesenheitWaechterAktiv(drole,(data.stammdaten&&data.stammdaten.schreibrechte)||null,view)} antraege={props.antraege} mitarbeiter={data.stammdaten.mitarbeiter}/><UebertragVerfallWaechter mitarbeiter={data.stammdaten.mitarbeiter}/></>}</NurMitKarte>", "<AbwesenheitWaechter aktiv={abwesenheitWaechterAktiv(drole,(data.stammdaten&&data.stammdaten.schreibrechte)||null,view)} antraege={props.antraege} mitarbeiter={data.stammdaten.mitarbeiter}/><UebertragVerfallWaechter mitarbeiter={data.stammdaten.mitarbeiter}/>"],
+    ["<NurMitKarte>{()=><UnterkunftWaechter aktiv={unterkunftWaechterAktiv(drole,(data.stammdaten&&data.stammdaten.schreibrechte)||null)} weeks={data.weeks} mitarbeiter={data.stammdaten.mitarbeiter} baustellenAdr={(data.stammdaten && data.stammdaten.baustellenAdr) || null}/>}</NurMitKarte>", "<UnterkunftWaechter aktiv={unterkunftWaechterAktiv(drole,(data.stammdaten&&data.stammdaten.schreibrechte)||null)} weeks={data.weeks} mitarbeiter={data.stammdaten.mitarbeiter} baustellenAdr={(data.stammdaten && data.stammdaten.baustellenAdr) || null}/>"],
+    ["<NurMitKarte>{()=><KoordinationWaechter/>}</NurMitKarte>", "<KoordinationWaechter/>"],
   ].map((p) => Object.freeze(p))),
   // PLAN 1222 T11 (6b81a9ad37d, « Im Planspiel zeigen » ; planLinkAn AUS : <Band/> seule, la bande d'avant) : l'import, le nom de la bande, l'enveloppe.
   // fix:planspiel_stand_heute_1222 (AUS : heuteLaden rend null) et PLAN 1222 T11 (plan_konzept AUS : planZielDa rend false, l'onglet « zwilling »).
