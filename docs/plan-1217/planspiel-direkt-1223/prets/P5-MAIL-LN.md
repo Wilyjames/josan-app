@@ -1,6 +1,6 @@
 # P5-MAIL-LN · envoi des LN par e-mail et retours signés
 
-## PRÊT, lots 1 et 2 : `c4/app-mail-ln-1223` @ d939ae433a5 (base `reprise/c2-h96-tete-1223` @ c8df5beecde)
+## PRÊT, lots 1 à 3 : `c4/app-mail-ln-1223` @ 9e6a4f4bba8 (base `reprise/c2-h96-tete-1223` @ c8df5beecde)
 
 **Pourquoi 0 mail est parti.** « gelaufen » veut dire « le lundi a été regardé », pas « envoyé ». Le passage pose cette marque avant de savoir s'il y a un LN à envoyer. Sans LN « freigegeben », il n'envoie rien et ne le dit nulle part. Rejoué dans le banc : trois lundis, trois « gelaufen », 0 envoi.
 Les 12 passages collent avec 3 semaines × 4 projets. **C'est une déduction** (code et nombres de l'ordre) : je n'ai pas lu la production. La requête plus bas le confirme.
@@ -15,6 +15,8 @@ Les 12 passages collent avec 3 semaines × 4 projets. **C'est une déduction** (
 
 6. Lot 2 : le passage lit tous les documents une seule fois, au lieu d'une fois par projet et par semaine (4 projets : 1 lecture au lieu de 32). Compté au banc, pas mesuré en durée.
 7. Lot 2 : un LN libéré que le passage ne regarde plus (plus de 8 semaines) se montre ; il part seulement à la main.
+
+8. Lot 3 (signalé par P4) : un retour signé que l'app refuse de ranger était marqué « bestätigt ». Il ne l'est plus, et la raison s'affiche. La version rangée est celle de l'envoi auquel on a répondu.
 
 **Sans clé, exprès** : le oui est une protection. Derrière une clé éteinte, les mails pourraient partir sans lui.
 
@@ -44,4 +46,20 @@ Attendu si la cause est la bonne : aucune ligne `freigegeben = true`, et rien da
 Images : `compte4/captures/p5-mail-ln/`.
 
 ## Compte du soir
-Trouvés 9, corrigés 9, restants 0 connus : voir `inventaire/P5-MAIL-LN.md`.
+Trouvés 11, corrigés 11, restants 0 connus : voir `inventaire/P5-MAIL-LN.md`.
+
+## Que ferait ln-mail après la première Freigabe ? (question de COORD4, rejoué au banc le 23.12. avec l'Edge de c8df5beecde)
+Un projet réglé, trois lundis déjà « gelaufen », six LN libérés le 23.12. à 10:00.
+
+| | Edge de c8df5beecde | Edge neuve, sans oui |
+|---|---|---|
+| Dans les 10 minutes, réglage par défaut (« nächster Termin ») | rien | rien |
+| Dans les 10 minutes, réglage « sofort » | 3 mails, les 4 LN des trois semaines déjà passées | rien |
+| Lundi 28.12. 08:00 | tout ce qui attend : 4 mails, 5 LN | rien |
+| Semaine plus ancienne, jamais traitée | cloche « Versand nachholen? », pas de mail | pareil |
+
+- **À qui** : aux destinataires du projet (An, CC, BCC), sinon à ceux de « Standard ». Depuis l'adresse « Zuständig » du projet, sinon « Vertretung », sinon celles de « Standard ».
+- **Combien** : un mail par projet et par semaine ; plusieurs parties si les PDF dépassent environ 2,1 Mo.
+- **Pièces** : le PDF de chaque LN libéré de la semaine, nommé par son numéro.
+- **LN anciens** : oui, avec l'ancienne Edge ils peuvent partir d'un coup, jusqu'à 8 semaines en arrière pour les semaines déjà marquées. En production, ce sont trois semaines environ, d'après les 12 passages de l'ordre (déduit, pas lu).
+- **Un LN sans numéro ou sans signature arrête tout l'envoi de sa semaine**, même les LN en ordre. C'est la règle écrite des clés `ln:mail_nummer_pflicht_1204` et `ln:mail_signatur_pflicht_1204` : je ne la change pas, l'écran la dit. Envoyer quand même les LN en ordre serait une décision du Chef.
