@@ -69,7 +69,7 @@ describe("Glocken ohne Schalterkarte", () => {
     netz(); await ruhe(100); expect(gefragt).toBe(3); antwort = zeilen({}); netz(); await ruhe(100); expect(gefragt).toBe(4); expect(M.karte.automatikDarf()).toBe(true); netz(); await ruhe(100); expect(gefragt).toBe(4);
   });
   it("AuthGate : der Klick auf « Erneut versuchen » und die Wiederholung von K11 (beide zählen `versuch`) fragen die Karte noch einmal", () => {
-    const q = fs.readFileSync(new URL("../../../AuthGate.jsx", import.meta.url), "utf8"); expect(q).toMatch(/useEffect\(\(\) => \{ if \(versuch\) karteNachholen\(\);/); expect(q).toMatch(/setZustand\("laedt"\); setVersuch\(\(n\) => n \+ 1\); \}\}/); expect(q).toMatch(/profil: \(\) => setVersuch\(\(n\) => n \+ 1\)/);
+    const q = fs.readFileSync(new URL("../../../AuthGate.jsx", import.meta.url), "utf8"); expect(q).toMatch(/useEffect\(\(\) => \{ if \(versuch\) karteNachholen\(\); \}, \[versuch\]\);/); expect(q).toMatch(/setZustand\("laedt"\); setVersuch\(\(n\) => n \+ 1\); \}\}/); expect(q).toMatch(/profil: \(\) => setVersuch\(\(n\) => n \+ 1\)/);
   });
   it("401 : kein früher Versuch", async () => { antwort = { data: null, error: { message: "JWT expired", code: "PGRST301" }, status: 401 }; M.flag.schalterAn("x"); await ruhe(120000); M.flag.karteNachholen(); await ruhe(100); expect(gefragt).toBe(1); });
   it("App.jsx : jeder Wächter der Büro-Schale steht im AutomatikTor", () => {

@@ -295,7 +295,7 @@ export default function AuthGate() {
   //    "ok"          profil lu
   // ============================================================
   const [zustand, setZustand] = useState("laedt"); const [ladeGrundS, setLadeGrundS] = useState(null);   // K4-MA-SPINNER : der GRUND eines Lade-/Anmeldefehlers (lib/ladeWache.js#ladeGrund), sichtbar im Fehlerschirm
-  const [versuch, setVersuch] = useState(0);           // « Erneut versuchen » relance l'effet
+  const [versuch, setVersuch] = useState(0); useEffect(() => { if (versuch) karteNachholen(); }, [versuch]);   // « Erneut versuchen » relance l'effet ; 23.12 (C4-ABNAHME-3) : geklickt oder von K11 wiederholt, fragt es auch app_config sofort noch einmal
   // 14.10.2026 · URGENCE (Proprietaire, Wortlaut 550) — l'onglet n'est plus cosmétique :
   // celui qui est allumé, laissé ou choisi, LIE la session à son monde
   // (lib/profil-laden.js, « DEUX PORTES, DEUX MONDES »). La bannière jaune
@@ -493,7 +493,7 @@ export default function AuthGate() {
     return sitzungsWelt({ welt: gemerkteWelt(weltRef.current, em) || weltErinnert(em), role });
   };
   // Charge le profil (rôle) du compte connecté — SEULE source de vérité des droits
-  useEffect(() => { if (versuch) karteNachholen();   // 23.12 (C4-ABNAHME-3) : « Erneut versuchen », geklickt oder von K11 wiederholt, fragt auch app_config sofort noch einmal
+  useEffect(() => {
     if (!session) return;
     // ============================================================
     //  BUGS-947 · L16 #37 — L'APP TOURNAIT UN INSTANT AVEC LE PROFIL DE
