@@ -274,3 +274,4 @@ EN COURS · `reprise/c2-h97-tete-1223` @ **85c0725c714** : app entière 6e4abeff
 
 ## 18:50, C2-NICHT-GELESEN
 - **`c2/lage-klar-1223` @ 81dc765cf204cc2df33fa524fdc4bfcecaf13360**, base reprise/c2-h98-1223 @ dd54a2380d2, pour h98. La Lage sans « nicht gemessen », sans clé. Dernier lot de cette fenêtre.
+- **MA-2, lot 4 : `c4/ma-nachweise-suite2-1223` @ 997b3f596a1 (PRÊT À RELIRE)**, base app-gesamt @ 58e6160136e déjà fusionnée. M6, Bautagebuch et « Material erhalten » sans réseau (réponse perdue), cadre après « Öffnen » sur la vraie ligne. Aucune clé, aucune migration. Fiche `prets/MA-2-LAGE-KNOEPFE-DUNKEL.md` : 8 défauts de la Lage, 7 de Josan pour S5 et S1.
