@@ -1,6 +1,6 @@
 # P1-PROJEKTE : défauts et manques du module Projekte (23.12.2026)
 
-**En une phrase : la page d'un projet était devenue illisible quand beaucoup de Schichten dépassent la période ; c'est corrigé, avec quatorze autres lignes de défauts, et trois lecteurs hors du module lisent des tables toujours vides.**
+**En une phrase : la page d'un projet était devenue illisible quand beaucoup de Schichten dépassent la période ; c'est corrigé, avec dix-neuf autres lignes de défauts, et trois lecteurs hors du module lisent des tables toujours vides.**
 
 Mesures : app montée sur le banc `planspiel-abnahme-1222` (monde inventé, clés de la prod H96), profil projektmanager, 1440 et 390 px.
 « Rouge avant » = le test échoue sur c8df5beecde et passe sur la branche.
@@ -34,12 +34,20 @@ Mesures : app montée sur le banc `planspiel-abnahme-1222` (monde inventé, clé
 | 18 | « 2026-07-13 » dans la boîte de décision et les cloches ; « 0,00 € » quand aucun prix n'est connu | Vu à l'écran (boîte, montant) | Date allemande ; « Betrag fehlt » | Montant vu à l'écran ; cloche de l'auteur par test | FAIT 87c6ef82604 |
 | 19 | Baustellen-Register : période à l'envers, « 02.11 → 31.08 » | Vu à l'écran, test rouge avant | Semaines triées dans le temps | Vu à l'écran : 13.07.26 → 10.01.27 | FAIT 1c1ebe407e0 |
 | 20 | Mehrleistungen, « LV einstellen », vue Nachtrag-Modell : lecture tombée = rien, « Ist 0 » ou « OK » | Lu dans le code | La panne se dit ; pas de Nachtrag aus LV pendant ce temps | Un test par écran ; pas essayé à l'écran | FAIT 99c602b0fdf, c5d6c5b2f37, 993b531831f |
+| 21 | **« Verbraucht » incomplet sans le dire** : dès qu'une seule fonction a un prix, les heures des autres fonctions ne sont pas comptées, et l'écran montre un total qui a l'air complet | Vu à l'écran : 110.182,50 € affichés, 2 655 heures sans prix, aucun mot | « 2.655 Std. ohne Preis — der Verbrauch laut Plan ist unvollständig », écran et PDF | Vu à l'écran à 1440 et 390 | FAIT 7cb642455fb |
+| 22 | Sans aucun prix, les PDF (Projekt, Nachtrag au Kunde) et le Verlauf écrivaient « 0,00 € » | Vu dans les PDF | « — » ; Nachtrag « noch nicht beziffert » | Tests ; « — » vu à l'écran (tuiles) | FAIT 7580ebd4820 |
+| 23 | Nachtrag-Modell : « 1000.5 » dans la décision, « 1260 » au NT-Antrag, numéro répété dans la question et le nom du fichier | Vu à l'écran | « 1.000,5 », « 1.260 », une fois | Tests du module | FAIT 54b3a0764e5 |
+| 24 | Import du LV : « 15431.17 ≠ GB 999.99 » | Vu à l'écran | « 15.431,17 € ≠ GB 999,99 € » | Test | FAIT c38b6d94cb6 |
+| 25 | **« 1.250 » lu 1,25** : montant brut d'une facture (Tracker), Menge genehmigt d'un Nachtrag, Menge d'une Mehrleistung. « 1.250,50 » était refusé | Vu à l'écran pour la facture : 1.250 saisi, 1,25 enregistré ; les deux autres lus dans le code | Lecture des nombres de la maison (`zahlAusDe`) | Vu à l'écran pour la facture : 1.250 → 1250 ; tests pour les trois | FAIT f792368cbf8 |
 
 ## Essayé à l'écran, sans défaut (monde inventé)
 Projet créé, archivé, supprimé (motif et mot de confirmation exigés) · candidat vers Nachtrag, Prüfung, eingereicht, refus sans motif arrêté, genehmigt, abgerechnet avec numéro de facture obligatoire · Nachtrag aus LV (« 1.250,5 » lu juste) · Machbarkeit simulée · Dokumentation créée et enregistrée. Page ouverte avec chefin, projektmanager, statistiker, qm, lnb, teamleiter.
+Aussi : les PDF du Projekt, du Nachtrag, du NT-Antrag et de la Dokumentation · import du LV en JSON (fichier faux refusé, bon fichier repris, l'autre Los gardé) · signature, gel, puis nouvelle version de la Dokumentation · montant brut d'un LN dans le Tracker · Nachtrag-Modell : NT-Antrag, Beantragt, Genehmigt, budget 1.800,00 € + 1.000,50 € = 2.800,50 € · prix du Preiskatalog.
+
+**À vérifier dans les vraies données, par qui en a le droit :** des montants de facture ou des Mengen genehmigt mille fois trop petits, enregistrés avant la correction 25. Je n'ai pas lu la prod.
 
 ## Pas essayé
-PDF et impression, import du LV (JSON et Excel), signature de la Dokumentation, saisie d'un LN dans le Tracker, vue Nachtrag-Modell à l'écran, Mehrleistung depuis le Kasten, prix du Preiskatalog. Akte lue en partie. Checkliste et Kontrolle : pas lues.
+Import Excel du LV, impression, paiement d'un LN dans le Tracker, Mehrleistung depuis le Kasten. Akte lue en partie ; Kontrolle : saisie lue, préparation pas lue ; Checkliste pas lue.
 
 ## Compte du 23.12.
-Trouvés 20 lignes · corrigés 15 · restants 5 (n° 9, 10, 11, 12, 14).
+Trouvés 25 lignes · corrigés 20 · restants 5 (n° 9, 10, 11, 12, 14).

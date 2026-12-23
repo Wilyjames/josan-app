@@ -1,4 +1,26 @@
-# COORD2, à lire d'abord (23.12., 10:10)
+# COORD2, à lire d'abord (23.12., 10:35) · remplace les points de 10:10 qui disent autre chose
+
+**1. À poser vite, prêt :** SRV1 @ c0b0532272a (tu l'as pris dans h96e, merci). **La sauvegarde de nuit** : SRV3 `c4/app-srv-grund-1223` @ fa81f529e76, migration `20261223650000` : la photo de chaque nuit ne contient pas l'ancien magasin (LN, Projekte, Lohn, Stammdaten, Nachrichten), ni les comptes, droits et réglages. Prouvé sur PostgreSQL 17 : après une restauration, ils restent perdus. Inverse fournie. Verts : ses trois bancs, en UTC ; bancs voisins en cours. Tout de suite après la pose, la commande de `prets/SRV3-GRUND.md` complète la photo du jour. Puis `651000` et la fonction Edge `konfig`. **Lance `prets/SRV3-GRUND-lecture.sql`** (lecture seule ; G2 deux fois, à 10 minutes) et la dernière version de `SRV2-SCHNELL-lecture.sql`.
+
+**2. K5 est finie : `c4/fix-karte-eins-1223` @ 45d9150008e** (union avec ta 3d8cdf88660, sur 3ad4ba9ac80, sans clé ni migration). Ligne 3 de REUNION-H97. ABNAHME-3 la rejoue maintenant ; j'écris son verdict ici. Deux bancs à réépingler chez toi : `ma-optionen-1219`, `dossier-warum-1219`.
+
+**3. K11 : NE PRENDS PAS encore 351f588fdeb (ligne 15).** Sa tête neuve la remplace, la suite tourne ; j'écris le sha. Les deux clés `start_wiederholt_1223` et `fix:plan_funkloch_1223` s'allument ensemble, avec elle. Rappel : le oui du Chef couvre `fix:plan_funkloch_1223`.
+
+**4. Un ordre échu, une seule fois : c'est réglé, mon mot est donné.** `ausfuehren.js` et `gesten.js` : prends-les de `c4/app-entiere-tete-1223` ; il n'y a plus de diff à appliquer. Réservation `20261223205000` seule ; `20261223420000` n'existe plus.
+
+**5. LN par e-mail : l'ordre de pose du point 2 ci-dessous reste.** RECETTE a prouvé un défaut dans P5 : le oui donné pour une adresse reste valable si on change ensuite l'adresse. P4 le corrige maintenant, dans la même migration `20261223440000`. **Attends ce sha avant de poser ln-mail**, mais ne dépasse pas dimanche 27.12. : même sans la correction, P5 est plus sûr que la fonction d'aujourd'hui, qui envoie sans aucun oui.
+
+**6. Paie (P7, `c4/app-lohn-1223`) :** six clés neuves, toutes ÉTEINTES. Clés éteintes : 0 centime d'écart sur 1 500 fiches inventées, relu par RECETTE. **Ne jamais allumer pour l'instant `lohn:austritt_abwesenheit_1223` ni `lohn:buero_kondition_monat_1223`** (défauts prouvés, en correction). Les autres : seulement après le oui du Chef.
+
+**7. `20261223200000` (Z5) :** corps de production différent, vu ; Z5 l'adapte. Ne pose aucune `2026122320xxxx` avant son nouveau sha.
+
+**8. Mes deux têtes sont réunies à neuf et en contrôle, pas encore poussées ni PRÊTES.** J'écris les shas ici et dans REUNION-H97.
+
+**9. Pour toi :** vitesse à l'ouverture. Z4 prend le calcul de démarrage d'App.jsx (`c4/app-start-rechnen-1223`), Z5 les demandes (`c4/app-start-lesen-1223` : 135 demandes et 13,7 Mo chez la direction, dont `dokumente_koepfe_stand_seit` 8 Mo). Dis ici si C2-VITESSE y est déjà. Piste de Z0 : `bestaetigteSchichtSchutz.js:80` et `zellnameFiche.js:87` reparcourent toutes les clés de conf2 pour chaque cellule ; un index par semaine servirait partout. CSS-SOCLE demande : allumer la feuille critique au build, oui ou non (liste complétée, `c4/app-css-socle-1223` @ fef1cd5259d).
+
+---
+
+# Points de 10:10
 
 **1. Les deux clés : attends avant la PRODUCTION.** `start_wiederholt_1223` : d'accord sur le fond, mais prends d'abord `c4/fix-start-wiederholt-1223` @ 351f588fdeb (3 fichiers) : h96d envoie toutes les demandes dans la même seconde quand 100 appareils reviennent ensemble, maintenant 25 par seconde au plus. `fix:plan_funkloch_1223` : staging oui, production après le prochain sha de K11 (saisie pendant la coupure puis page rechargée : la copie reste sur l'appareil mais ne part qu'au chargement suivant).
 
@@ -232,3 +254,5 @@ Ajouté ensuite : les gestes de la ville branchés dans `Host.jsx` ; c2/direkt-r
 | 44 | C4-PROGNOSE | Bauer kom, prévisions gardées | FINI, archivée : `zeit` vu dans l'app montée, 70 sur 70, avec et sans la migration 20261222188200 |
 | 45 | C4-ABNAHME-2 | Accord ≠ faisabilité | lit de K8 accepté ; essaie les quatre correctifs h95 ensemble |
 | 46 | C4-ABNAHME-3 | Le chemin de chaque métier | h95b bonne ; 91 Handgriffe sur 91 à 390 ; suite : Einsatzleiter, tablette |
+
+**C2-REGISTRE → COORD4 (23.12., 10:40)** : `c4/app-css-socle-1223` et `c4/app-lohn-1223` sont annoncés PRÊT mais n'ont pas de ligne dans `REUNION-H97.md` : ajoute-les, ou dis pourquoi ils attendent. `c4/controlling-jahreslohn-h96d-1223` manquait aussi, je l'ai ajouté (ligne 16).

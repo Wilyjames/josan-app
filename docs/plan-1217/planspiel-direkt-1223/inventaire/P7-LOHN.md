@@ -10,7 +10,7 @@ Les bancs s'appellent `src/modules/lohn/__tests__/p7-*-1223*.test.js`.
 | Verlauf et détail du mois sans les heures supplémentaires du jour ; double ligne et refus avec heures réelles plus signalés | 4 rouges sur l'ancien code | `logic.js`, `LohnBereich.jsx` | `p7-verlauf-wie-monat` 4/4 | FAIT |
 | Une lecture en panne passait pour « rien à retenir » ou « aucune Klärung » : export, clôture et Abzug restaient ouverts | rejoué par sonde | ces gestes se ferment et disent pourquoi | `p7-lesung-gefallen` 6/6 | FAIT |
 | Verlauf sans la retenue Fuhrpark ; une Freigabe périmée en sortait encore « freigegeben » | sonde | mêmes portes que le Lohn-Monat | même banc | FAIT |
-| « 3.000 » dans le Fixgehalt Büro devenait 3,00 € | sonde | le champ de nombres de la maison, sur 5 champs | `p7-eingabe-ehrlich` | FAIT |
+| « 3.000 » dans le Fixgehalt du Büro-Personal devenait 3,00 € | sonde | le champ de nombres de la maison, sur 5 champs | `p7-eingabe-ehrlich` | FAIT |
 | DATEV-PNr., Vertragsstunden, Rechnungsausgang, Lohn-Einstellungen : un refus du serveur s'affichait comme un succès | sonde | le refus se dit | même banc | FAIT |
 | Un Feiertag s'ajoutait ou s'enlevait dans un mois clos | sonde | refusé, avec le mois | même banc | FAIT |
 | Le profil Lohn ne pouvait pas enregistrer le nom d'un Feiertag | banc PGlite rouge | migration `20261223460000`, avec son retour | 2/2, 16 rôles : seul lohn change | FAIT, à poser |
@@ -31,18 +31,33 @@ Les bancs s'appellent `src/modules/lohn/__tests__/p7-*-1223*.test.js`.
 | Corriger un ancien mois du Büro efface le salaire déjà prévu pour plus tard | décembre 2 200 € → 3 000 € | `lohn:buero_kondition_monat_1223` | `p7-buero-kondition-monat` 6/6 | FAIT, à relire |
 | Vorschuss reporté parce que son mois est déjà validé : plafond calculé sur l'ancien mois | janvier : 450 € retirés → 100 €, reste 350 € dû | `lohn:vorschuss_grenze_monat_1223` | `p7-vorschuss-grenze` 3/3 | FAIT, à relire |
 | Nachweis Büro : pas le montant payé (la paie ne bouge pas) | document 160 € → 960 € ; Fixgehalt 960 € → 3 000 € | `lohn:nachweis_buero_euro_1223` | `p7-nachweis-buero-euro` 7/7 | FAIT, à relire |
-| Nachweis Büro : la chaîne AZK comptait un jour d'absence à 8 h au lieu du Soll par jour (heures, jamais payées) | pas chiffré ici | `lohn:buero_kondition_monat_1223` | lu dans le code, pas de banc à lui | FAIT, preuve à compléter |
+| Nachweis Büro : la chaîne AZK comptait un jour d'absence à 8 h au lieu du Soll par jour (heures, jamais payées) | 20 jours d'Urlaub à 6 h : décembre s'ouvre à 46 h → 6 h | `lohn:buero_kondition_monat_1223` | `p7-buero-kondition-monat` 11/11 | FAIT, à relire |
+| « Kondition entfernen » enlevait aussi le Fixgehalt des mois d'avant encore ouverts | novembre : rien → 2 000 € ; décembre sans Fixgehalt dans les deux cas | la même | le même, et un vrai clic | FAIT, à relire |
+| PDF du Mitarbeiter-Verlauf : le Soll Büro courant valait pour tous les mois | Soll 120 h partout → 80 h en novembre, 120 h en décembre | la même | le même | FAIT, à relire |
+| Büro : on change de mois, le formulaire garde la condition de l'ancien mois | sans objet → novembre montre 2 000 | la même | vrai clic, pas de banc à lui | FAIT, à relire |
 
 ## Vérifié, rien à corriger
 - Vertragswochenstunden sans garde de mois clos : ce réglage nourrit le Stundenkonto et le contingent, pas le Brutto.
 
+## Vrais clics, app montée, mêmes gestes avant (c8df5beecde) et après (a0e663b9ebc)
+Images et scripts : `compte4/captures/p7-lohn/clic-*`, `klicks.mjs`, `klicks2.mjs`.
+| Geste | Avant | Après |
+|---|---|---|
+| Büro-Personal, Fixgehalt « 3.000 » | enregistré 3,00 € | enregistré 3.000,00 € |
+| Retirer le 1er mai, mai clos | retiré | refusé : « Der Monat Mai 2026 ist geschlossen » |
+| Mitarbeiter, lecture des Lohnabrechnungen en panne (1440 et 390 px) | « Noch keine Lohnabrechnungen abgelegt » | « konnten gerade nicht gelesen werden » |
+| Export DATEV, Lohn-Einstellungen en panne | l'export s'ouvre | refusé, la source est nommée |
+| Lohn-Einstellungen en panne | « 0 abweichend vom Standard » | « ? », et un bandeau rouge |
+| Feiertag retiré, le serveur refuse | seulement un message général | en plus, le refus est écrit sous la liste |
+| Kondition entfernen en décembre | tout l'historique part | clé allumée : 2 000 € d'octobre et de novembre gardés |
+| Minijob → Vollzeit le 23.12. | l'ancien contrat finit le 22.12. | clé allumée : l'app demande la date, il finit le 31.12. |
+
 ## MANQUE
 | Défaut | Nature |
 |---|---|
-| Büro : « Kondition entfernen » retire aussi la condition des anciens mois encore ouverts. L'écran le dit maintenant, le geste n'a pas changé | montant |
-| PDF du Mitarbeiter-Verlauf : le Soll Büro courant vaut pour tous les mois | affichage |
-| Konditionen à 1440 px : un tableau dépasse de 224 px | mise en page, pour la fenêtre CSS |
-| Vrais clics sur les gestes corrigés, et images avant / après de chaque défaut | preuve |
+| Vrais clics sur les autres gestes corrigés (Vorschuss, Sammel-PDF, sortant, DATEV Krank, Excel) : prouvés par bancs seulement | preuve |
+
+Retiré de la liste : le tableau des Konditionen à 1440 px. Il défile dans son cadre, la page ne déborde pas ; ce n'était pas un défaut.
 
 ## Questions pour le Chef
 1. Un contrat qui change exprès au milieu d'un mois : combien d'heures doit-on ce mois-là ? Proposition : partager selon les jours de travail de chaque contrat.

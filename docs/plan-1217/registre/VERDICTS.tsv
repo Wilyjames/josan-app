@@ -16,7 +16,7 @@ annonce	c4/h96c-wirtschaft-1223	REMPLACÉ	Mêmes 2 patchs que la tête (git cher
 annonce	c4/wirtschaft-fix1-1222	REMPLACÉ	Refait par c4/h96c-wirtschaft-1223, dans la tête (prets/C4-PLAN-WIRTSCHAFT.md l.5) ; Finanzen nommées et somme par année comprises.	C2-REGISTRE	23.12.
 annonce	c4/wirtschaft-frisch-1223	REMPLACÉ	Même lot refait dans c4/h96c-wirtschaft-1223 (f693476e446), dans la tête ; sa clé planspiel:wenn_geld_frisch_1223 attend le oui du Chef.	C2-REGISTRE	23.12.
 annonce	reprise/zwilling-vorrang-1219	ABANDONNÉ	Voir lot c3/oubli-zwilling-vorrang-1221.	C2-REGISTRE	23.12.
-annonce	c4/fix-controlling-jahreslohn-1223	À POSER	Prêt et absent de la tête : à réunir clé éteinte (f2ed6a771b6). L'allumage de fix:controlling_jahreslohn_1223 attend le oui du Chef (prets/C4-PLAN-WIRTSCHAFT.md l.1).	C2-REGISTRE	23.12.
+annonce	c4/fix-controlling-jahreslohn-1223	REMPLACÉ	Absent de la tête, remplacé par c4/controlling-jahreslohn-h96d-1223 @ bf2f1650248, à réunir clé éteinte. L'allumage de fix:controlling_jahreslohn_1223 attend le oui du Chef (prets/C4-PLAN-WIRTSCHAFT.md l.1).	C2-REGISTRE	23.12.
 lot	c3/oubli-zwilling-vorrang-1221	ABANDONNÉ	Gain mesuré seulement au banc en HTTP/1.1 (6 connexions). La production sert en HTTP/2 (REPRISE-COORD-COMPTE2.md l.251) : le navigateur n'y fait pas la queue, et le lot limiterait les lectures à 6 ou 12 à la fois. Risque de ralentir, aucun gain prouvé.	C2-REGISTRE	23.12.
 fiche	perf-zwilling-vorrang-1219	ABANDONNÉ	Gain mesuré seulement au banc en HTTP/1.1 (6 connexions). La production sert en HTTP/2 (REPRISE-COORD-COMPTE2.md l.251) : le navigateur n'y fait pas la queue, et le lot limiterait les lectures à 6 ou 12 à la fois. Risque de ralentir, aucun gain prouvé.	C2-REGISTRE	23.12.
 lot	c2/vitesse-p1-lage-zuerst-1222	ABANDONNÉ	Mesuré le 23.12. sur 3ad4ba9ac80 (390, CPU ×4, 9 Mbit/s, base inventée) : après 6 s de frappe, 3,41 s sans et 3,31 s avec (3 passages, dans le bruit) ; connexion immédiate, 7,10 s sans et 8,40 s avec (5 passages) : plus lent. Le code reste sur sa branche.	C2-REGISTRE	23.12.
@@ -280,3 +280,22 @@ migration	20261027000800_kvs_elkontrolle.sql	REMPLACÉ	Même nom : 2026102702010
 migration	20261027000900_kvs_fuelwk.sql	REMPLACÉ	Même nom : 20261027020500 (posée) écrit kraftstoff_wochen avec la valeur entière (jours compris dans daten). La table kraftstoff_tageskosten n'est plus remplie, aucun écran ne la lit. Clé kvs:fuelwk = tables.	C2-REGISTRE	23.12.
 migration	20261027001000_kvs_tankbelegzuordnung.sql	REMPLACÉ	20261027020600 (posée) : kvs_tankbelegzuordnung garde une ligne par Beleg dans kraftstoff_kv_eintraege au lieu d'une ligne par chantier dans tankbeleg_zuordnungen. Clé kvs:tankbelegzuordnung = tables.	C2-REGISTRE	23.12.
 migration	20261008130000_w482_statistiker_lohnkosten_je_baustelle.sql	REMPLACÉ	20261113433299 (posée) : lohnkosten_je_baustelle rend la somme par chantier et par mois ; clé statistik:lohnkosten_server = an. Le droit est personalkosten.select (20261009150000). Le seuil de deux personnes est retiré par la décision C7 du 30.10.	C2-REGISTRE	23.12.
+lot	c2/css-v2-titres-1222	À POSER	Oublié pour de vrai. Repris dans c2/rattrapage-1223 @ b70c3732464, clé css:v2_ueberschriften_1222 à allumer (complète css:v2_lesbar_1222 et css:v2_titel_normal_ma_1222, déjà allumées).	C2-REGISTRE	23.12.
+fiche	css-v2-ueberschriften-1222	À POSER	Oublié pour de vrai. Repris dans c2/rattrapage-1223 @ b70c3732464, clé css:v2_ueberschriften_1222 à allumer (complète css:v2_lesbar_1222 et css:v2_titel_normal_ma_1222, déjà allumées).	C2-REGISTRE	23.12.
+lot	c2/plan-bild-1222	ABANDONNÉ	Sauvegarde d'une scène arrêtée sur l'ordre du Chef « la ville reste » (titre du commit 37a1f45a5a7 ; CONTRAT-PLAN-1222.md l.121). Tout le reste de la branche est dans la tête.	C2-REGISTRE	23.12.
+lot	c2/plan-fragen-1222	CHEF	La fiche « cinq questions » de l'ancienne ville : sa place est vide dans la tête (plan1222/fragen/teil.js = null) et ne s'ouvrirait que derrière planspiel:plan_konzept_1222, qui attend son oui. À réunir seulement s'il dit oui.	C2-REGISTRE	23.12.
+clé	fix:plan_funkloch_1223	À POSER	À ALLUMER, oui du Chef donné. Staging d'abord ; production seulement après le prochain sha de K11 (page rechargée pendant la coupure), prets/COORD4.md point 1.	C2-REGISTRE	23.12.
+clé	planspiel:wenn_geld_frisch_1223	CHEF	Attend son oui ; sans effet seule : « Wenn? » (planspiel:wenn_eins_1222) est éteint (prets/C4-PLAN-WIRTSCHAFT.md l.15).	C2-REGISTRE	23.12.
+annonce	c2/rattrapage-1223	À POSER	Réunion H97, ligne 1.	C2-REGISTRE	23.12.
+annonce	c4/controlling-jahreslohn-h96d-1223	À POSER	Manquait dans la liste H97 : ajouté, ligne 16. À réunir clé éteinte ; l'allumage attend le oui du Chef.	C2-REGISTRE	23.12.
+annonce	c4/app-srv-fehler-1223	À POSER	Réunion H97, ligne 2.	C2-REGISTRE	23.12.
+annonce	c4/app-mail-ln-1223	À POSER	Réunion H97, ligne 6.	C2-REGISTRE	23.12.
+annonce	c4/app-mail-konto-1223	À POSER	Réunion H97, ligne 8.	C2-REGISTRE	23.12.
+annonce	c4/app-projekt-auto-1223	À POSER	Réunion H97, ligne 11.	C2-REGISTRE	23.12.
+annonce	c4/smart-josan-eins-1223	À POSER	Compte 4 : déjà dans c4/zwilling-smart-tete-1223 (merge-base), qui entre par la réunion H97 quand COORD4 la dit prête.	C2-REGISTRE	23.12.
+annonce	c4/zwilling-neu-mein-1223	À POSER	Compte 4 : entre par c4/zwilling-smart-tete-1223 (réunion H97). À 10:30, 10 commit(s) de la branche n'y sont pas encore.	C2-REGISTRE	23.12.
+annonce	c4/zwilling-neu-ablaeufe-1223	À POSER	Compte 4 : entre par c4/zwilling-smart-tete-1223 (réunion H97). À 10:30, 1 commit(s) de la branche n'y sont pas encore.	C2-REGISTRE	23.12.
+annonce	c2/fix-app-config-ungelesen-1223	À POSER	Réunion H97, ligne 3.	C2-REGISTRE	23.12.
+annonce	c4/app-entiere-tete-1223	À POSER	Compte 4 : la tête qui réunit ses lots P1 à P6 et SRV1 ; ils entrent un par un par la réunion H97 (lignes 2 et 6 à 11). Ordre de pose des LN par e-mail : prets/COORD4.md point 2.	C2-REGISTRE	23.12.
+annonce	c4/app-css-socle-1223	À POSER	Compte 4 : annoncé dans prets/CSS-SOCLE.md, pas encore dans la réunion H97 ; signalé à COORD2 et COORD4.	C2-REGISTRE	23.12.
+annonce	c4/app-lohn-1223	À POSER	Compte 4 : annoncé dans prets/P7-LOHN.md, pas encore dans la réunion H97 ; signalé à COORD2 et COORD4. Ses clés de paie restent éteintes : le Chef les décide lui-même.	C2-REGISTRE	23.12.
