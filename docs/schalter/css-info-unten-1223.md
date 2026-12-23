@@ -10,9 +10,8 @@ Chef, 23.12., 19:40 : « Tout ça ne doit pas encombrer la page. Les trucs infor
 | Écran | En haut | Descend sous le travail |
 |---|---|---|
 | Wochenplan | barre, Planungsassistent (une ligne, « Öffnen »), « Plan senden », filtre, tableau | Kosten, Frage an Josan, Planungsqualität, Matrix, Tausch, Reihenfolge, Optimierbar, Unterkunft, Plan / Ist, Zwilling |
-| Rentabilität | recherche, tableau des Baustellen | notes du tableau, Alarme, Pilotage, Regeln, Zwilling |
+| Rentabilität | recherche, tableau des Baustellen | notes du tableau (pas l'avis « nicht in der Datei », qui porte sur l'export), Alarme, Pilotage, Regeln, Zwilling |
 | Wirtschaft, Kosten & Erlöse, Baustellen-Postfach | l'écran | la carte du Zwilling |
-| Speicher | l'état de la mémoire et ses gestes | les deux cartes du Zwilling |
 | Lohn (automatisch) | le Prüfassistent, dans 24rem, il défile ; puis le mois | rien |
 | Lohn-Monat | la liste des Mitarbeiter | « Lohnkosten für die Statistik » |
 | Stundenlöhne | l'ordre ne change pas (ses textes disent « oben » et « unten ») ; un lien mène aux taux par Mitarbeiter | rien |
@@ -23,6 +22,7 @@ Une ligne « Weiter unten » au-dessus du tableau (Wochenplan, Rentabilität) m�
 
 ## Ce qui ne change pas
 Navigation, menu, téléphone, impression, données, droits, gestes. Les avertissements, un mode en cours et une saisie ouverte restent en haut.
+Speicher garde sa carte en tête : elle avertit avant « Dateien freigeben », qui efface pour de bon.
 Kosten-Zuordnung garde l'inventaire avant les propositions (ordre du Chef du 25.07.).
 
 ## Banc

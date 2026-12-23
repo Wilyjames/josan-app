@@ -4,9 +4,10 @@
 //  Le travail d'abord, l'information après lui : Wochenplan (le tableau suit la barre, « Plan senden » et le filtre), Rentabilität
 //  (le tableau des Baustellen, ses notes après lui), Wirtschaft, Kosten & Erlöse, Baustellen-Postfach (la carte du Zwilling passe après l'écran).
 //  La carte du Zwilling (aussi « jetzt erinnern » de WhatsApp) dès 768 : elle arrivait en retard et poussait l'écran ; elle passe après.
-//  Lohn & Gehalt, Verwaltung & System, dès 1024 : Lohn-Monat, Stammdaten et Speicher d'abord, le réglage ou le
+//  Lohn & Gehalt, Verwaltung & System, dès 1024 : Lohn-Monat et Stammdaten d'abord, le réglage ou le
 //  bilan après ; dans Lohn (automatisch) le Prüfassistent garde sa place et défile dans 24rem, le mois commence dessous. Stundenlöhne garde son ordre (ses textes disent « oben »,
-//  « unten ») : seulement le lien. Aucun calcul touché.
+//  « unten ») : seulement le lien. Speicher ne change pas : sa carte avertit
+//  avant « Dateien freigeben », qui efface pour de bon. Aucun calcul touché.
 //  Méthode de css:neu_unten_1221 : CSS `order` seulement, DOM, lecture, clavier et impression inchangés ; rien n'est retiré ni caché.
 //  Une ligne « Weiter unten » au-dessus du tableau mène à ce qui est descendu : un clic, rien ne se perd.
 //  Reste en haut : le Planungsassistent (c'est du travail ; ordre du Chef), en une ligne fermée, « Öffnen » le montre à sa place et
@@ -23,8 +24,10 @@ export const INFO_UNTEN = "css:info_unten_1223";
 export const infoUntenAn = () => { try { return schalterAn(INFO_UNTEN) === true; } catch { return false; } };
 
 const P = '.content .dispo-plan[data-anker="plan"]', Z = '[data-anker^="zwilling."]', S = ".kf-lt.stk", N = `:is(${S}+${S},${S}+.iu-ort+${S})`;
-const KARTE = '[data-anker="statistik.wirtschaft"],.co-finanzen,.rf-dispo-postfach,.rf-komm-wa,.rf-verwaltung-speicher';   // la carte du Zwilling arrive en retard, en tête : elle poussait l'écran
+const KARTE = '[data-anker="statistik.wirtschaft"],.co-finanzen,.rf-dispo-postfach,.rf-komm-wa';   // la carte du Zwilling arrive en retard, en tête : elle poussait l'écran
 const BANNER = '.geld-banner:not(.gb-fokus,[style*="dashed"],[data-anker="plan.senden-zeile"])';
+
+const NOTIZ = '.hint:not([role="alert"],.err,:has(button))';   // une note, pas un avertissement : « … nicht in der Datei » reste sous les boutons DATEV
 
 export const infoUntenCss = () => `@media screen and (min-width:1024px){
 ${P}:has(>.skel-lade):not(:has(>.pa2))>.plan-toolbar{margin-bottom:7.375rem}
@@ -40,7 +43,7 @@ ${P}>:is([data-anker="zwilling.woche"],[data-anker="zwilling.impakt"],[data-anke
 .content:has(>${N})>${Z}{order:2}
 .content:has(>${N})>[data-anker="josan-band-ende"]{order:3}
 .content>${N}>.sec>.sec-b:has(>.st-period){display:flex;flex-direction:column}
-.content>${N}>.sec>.sec-b:has(>.st-period)>:is(.hint,details,.st-pausch,.st-fuelchips){order:1;flex:none}}
+.content>${N}>.sec>.sec-b:has(>.st-period)>:is(${NOTIZ},details,.st-pausch,.st-fuelchips){order:1;flex:none}}
 @media screen and (min-width:1024px){
 .content:has(>[data-anker="lohnmonat"]){display:flex;flex-direction:column}
 .content:has(>[data-anker="lohnmonat"])>:is([data-anker="lohn.lohnkosten-ablage"],.skel-lade){order:1;margin-block:var(--sp-4)}
@@ -62,7 +65,7 @@ export const ORTE = [
     ["Planungsqualität", ".dispo-plan>.geld-banner.reihe:has(+#geo-lauf)"],
     ["Kosten", ".dispo-plan>.geld-banner:not(.reihe)"], ["Frage an Josan", ".dispo-plan>.card.ja"]]],
   [`.content>${S}+${S},.content>${S}+.iu-ort+${S}`, [
-    ["Alarme", `.content>${S} .sec:has([data-anker="statistiker-alarme"])`], ["Baustellen-Pilotage", `.content>${S} .sec:has([data-baustelle])`], ["Hinweise", `.content>${S}+.iu-ort+${S}>.sec>.sec-b>.st-period~.hint`]]],
+    ["Alarme", `.content>${S} .sec:has([data-anker="statistiker-alarme"])`], ["Baustellen-Pilotage", `.content>${S} .sec:has([data-baustelle])`], ["Hinweise", `.content>${S}+.iu-ort+${S}>.sec>.sec-b>.st-period~${NOTIZ}`]]],
   ['.content>div>[data-anker="lohn-zustaendig-loehne"]+.sec,.content>div>[data-anker="lohn-zustaendig-loehne"]+.iu-ort+.sec', [
     ["Stundenlöhne je Mitarbeiter", '.content>div>[data-anker="lohn-zustaendig-loehne"]~.sec:has(+.hint)']]],
 ];
