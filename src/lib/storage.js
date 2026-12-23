@@ -1552,7 +1552,7 @@ async function ausstandSendenIntern(){
       // S085-4 : on retient CE qu'on envoie, pour ne retirer de la file que
       // cela — et pas une saisie arrivee entre-temps.
       const gesendetJson=o[key].json;
-      const r=await seriellSchreiben(key,async()=>{await teilVorlesen(key);const jetzt=ausstandLesen()[key];if(!jetzt||jetzt.json!==gesendetJson)return UEBERHOLT;{const t=teilUmfangPruefen(key,false);if(t)return t;}/* H2-ter · 4 */if(await teilOhneStandSenden(key,jetzt))return TEIL_VEREINT;/* MA-TELEFON 23.12 : jamais lue ici → ajoutée à la part du serveur (fin du fichier) */return o[key].entfernen&&typeof window.storage.setMitEntfernen==="function"?await window.storage.setMitEntfernen(key,o[key].json,o[key].erw&&o[key].erw.v!=null?o[key].erw:null,o[key].entfernen.ids,o[key].entfernen.grund):SCHRUMPF_SCHLUESSEL.test(key)&&typeof window.storage.dokSetzen==="function"?await dokumenteNachspielen(key,o[key].json,o[key].erw,o[key].fb):await window.storage.set(key,o[key].json,o[key].erw);});if(r===UEBERHOLT)continue;if(r===TEIL_VEREINT){gesendet++;continue;}if(r===TEIL_GEPARKT){zurueckgehalten++;continue;}if(r===TEIL_FUSION){if((await teilFusion(key))==="gesendet")gesendet++;else zurueckgehalten++;continue;}/* H2-ter · 4 : garée, ou décidée → fusion à trois voies sur la part lue, jamais un CAS de la part sur la valeur entière */   // r35 : la part d'abord (fin du fichier). R3.4 (Kraftstoff zu langsam) : `sSet` dépose AVANT le réseau ; le rejeu qui tombe pendant voyait ce dépôt et le RENVOYAIT (même valeur, même version → 2e PATCH à 0 ligne / PT409, puis fusion et 3e écriture). Jugé À SON TOUR dans la file de la clé, APRÈS la lecture de la part et juste avant l'envoi : ce que l'écriture vivante a déjà envoyé (ou remplacé) n'est plus à nous.
+      const r=await seriellSchreiben(key,async()=>{await teilVorlesen(key);const jetzt=ausstandLesen()[key];if(!jetzt||jetzt.json!==gesendetJson)return UEBERHOLT;{const t=teilUmfangPruefen(key,false);if(t)return t;}/* H2-ter · 4 */if(teilOhneStand(key,jetzt)&&await teilOhneStandSenden(key,jetzt))return TEIL_VEREINT;/* MA-TELEFON 23.12 : jamais lue ici → ajoutée à la part du serveur (fin du fichier) */return o[key].entfernen&&typeof window.storage.setMitEntfernen==="function"?await window.storage.setMitEntfernen(key,o[key].json,o[key].erw&&o[key].erw.v!=null?o[key].erw:null,o[key].entfernen.ids,o[key].entfernen.grund):SCHRUMPF_SCHLUESSEL.test(key)&&typeof window.storage.dokSetzen==="function"?await dokumenteNachspielen(key,o[key].json,o[key].erw,o[key].fb):await window.storage.set(key,o[key].json,o[key].erw);});if(r===UEBERHOLT)continue;if(r===TEIL_VEREINT){gesendet++;continue;}if(r===TEIL_GEPARKT){zurueckgehalten++;continue;}if(r===TEIL_FUSION){if((await teilFusion(key))==="gesendet")gesendet++;else zurueckgehalten++;continue;}/* H2-ter · 4 : garée, ou décidée → fusion à trois voies sur la part lue, jamais un CAS de la part sur la valeur entière */   // r35 : la part d'abord (fin du fichier). R3.4 (Kraftstoff zu langsam) : `sSet` dépose AVANT le réseau ; le rejeu qui tombe pendant voyait ce dépôt et le RENVOYAIT (même valeur, même version → 2e PATCH à 0 ligne / PT409, puis fusion et 3e écriture). Jugé À SON TOUR dans la file de la clé, APRÈS la lecture de la part et juste avant l'envoi : ce que l'écriture vivante a déjà envoyé (ou remplacé) n'est plus à nous.
       // S50 (05.09) — le rejeu qui PASSE fait avancer la version du serveur.
       // Sans ce souvenir, une seconde saisie hors ligne sur la même clef
       // repartirait avec l'attente d'AVANT le rejeu et se ferait refuser pour
@@ -3629,10 +3629,11 @@ export function ohneStandVereinigen(meins,server,ersetzt=[],pfad=""){
   }
   ersetzt.push(pfad||"(ganz)");return{wert:meins};
 }
+/** Synchrone : les autres clés gardent leur chemin au pas près (aucun `await` de plus). */
+const teilOhneStand=(key,e)=>!!e&&!e.entschieden&&!e.entfernen&&!h2Geparkt(e)&&!(e.erw&&e.erw.da)&&typeof e.json==="string"
+  &&!!eigenSchluesselLokal(key)&&!!teilSchluessel(key)&&!h2Positionell(key)&&!ZAEHLER_SCHLUESSEL.has(key)&&!istEventlogFamilie(key)&&basisLesen()[key]===undefined;
 /** Dans la file de la clé, la part déjà relue. VRAI = réglé ici (envoyé, ou déjà arrivé). */
 async function teilOhneStandSenden(key,e){
-  if(!e||e.entschieden||e.entfernen||h2Geparkt(e)||(e.erw&&e.erw.da)||typeof e.json!=="string")return false;
-  if(!eigenSchluesselLokal(key)||!teilSchluessel(key)||h2Positionell(key)||ZAEHLER_SCHLUESSEL.has(key)||istEventlogFamilie(key)||basisLesen()[key]!==undefined)return false;
   for(let n=0;n<3;n++){
     const g=await window.storage.get(key);if(!g||g.value==null)return false;   // rien au serveur : l'envoi d'avant
     const server=lies(g.value),ersetzt=[];const z=ohneStandVereinigen(lies(e.json),server,ersetzt);
@@ -3651,11 +3652,13 @@ async function teilOhneStandSenden(key,e){
 }
 /** MA-TELEFON 23.12.2026 — CETTE ligne (id) d'une liste attend-elle encore d'être envoyée ? Neuve ou changée par rapport à la lecture de
  *  départ. La liste disait « Eingereicht » pour une demande encore sur le téléphone. */
+const wartetGelesen=new Map();   // un fil de 300 bulles demande 300 fois la même valeur : elle ne se lit qu'une fois
+const liesGemerkt=(t)=>{if(wartetGelesen.has(t))return wartetGelesen.get(t);const w=lies(t);if(wartetGelesen.size>3)wartetGelesen.clear();wartetGelesen.set(t,w);return w;};
 export function zeileWartet(rohKey,id,liste=null){
   if(DEMO||id==null)return false;const key=echteKey(rohKey);const e=ausstandLesen()[key];if(!e||typeof e.json!=="string")return false;
   const finde=(w)=>{const l=liste?w&&w[liste]:w;return Array.isArray(l)?l.find((x)=>x&&String(kennung(x))===String(id)):!liste&&l&&typeof l==="object"?l[id]:undefined;};   // state:ln est une carte { clé: rec }
-  const m=finde(lies(e.json));if(!m)return false;
-  const b=basisLesen()[key];const alt=typeof b==="string"?finde(lies(b)):undefined;
+  const m=finde(liesGemerkt(e.json));if(!m)return false;
+  const b=basisLesen()[key];const alt=typeof b==="string"?finde(liesGemerkt(b)):undefined;
   return !alt||!gleichwertig(alt,m);
 }
 /** MA-TELEFON 23.12.2026 — les lignes NEUVES d'une sous-liste (« anfragen » de state:fuelreq) encore dans la file : leurs `feld`, joints par

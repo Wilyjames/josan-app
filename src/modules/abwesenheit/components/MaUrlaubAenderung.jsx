@@ -16,7 +16,7 @@ import { useState } from "react";
 import { tt } from "../../../i18n.js"; import DatumFeld from "../../../components/DatumFeld.jsx";
 import { berlinDatum } from "../../../lib/dates.js";
 import { abwesenheitAenderungTor } from "../repository.js";
-import { aenderungFehler, aenderungMoeglich } from "../aenderung.js";
+import { aenderungFehler, aenderungMoeglich } from "../aenderung.js"; import { aenderungBeantragtMelden } from "../aenderungGlocke.js";
 import { auditFix1208An } from "../../ma/auditFix1208.js";   // ma-audit-fix-1208 CONFORT 7 (clé) : pas de reproche avant toute saisie
 
 const heuteBerlin = () => new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Berlin" }).format(new Date());
@@ -43,7 +43,7 @@ export default function MaUrlaubAenderung({ antrag, name, toast = null, nurLesen
     setLaeuft(true);
     try {
       const r = await abwesenheitAenderungTor.aenderungBeantragen({ id: antrag.id, wer: name, art, von, bis, grund, heute: tag, schalter, maId });
-      if (r.ok) { setGesendet(r.antrag.aenderung); setOffen(false); meld(tt("Änderung beantragt")); return; }
+      if (r.ok) { aenderungBeantragtMelden(r.antrag); setGesendet(r.antrag.aenderung); setOffen(false); meld(tt("Änderung beantragt")); return; }
       meld(tt(r.fehler || (r.aus ? "Die Änderung ist nicht freigeschaltet" : r.fremd ? "Dieser Antrag gehört nicht dir"
         : r.fehlt ? "Dieser Antrag existiert nicht mehr" : "Änderung konnte nicht gesendet werden")), "err");
     } catch (e) { meld(tt((e && e.message) || "Änderung konnte nicht gesendet werden"), "err"); } finally { setLaeuft(false); }

@@ -45,7 +45,7 @@ import { abschlussRepository } from "../../abschluss/repository.js";
 import { rechteDienst } from "../../../lib/dienste.js";
 import { durchfuehrungAbschliessen } from "../../../lib/befehle.metier.js"; import { KRANK_DF_GLOCKE_NICHT_GESENDET } from "../../abwesenheit/krankDfTexte.js";   // N4 (13.12)
 import PraesenzKontrolle from "./PraesenzKontrolle.jsx"; import AblehnungKorrigieren from "../../bestaetigung/components/AblehnungKorrigieren.jsx"; import { useBestaetigung } from "../../bestaetigung/hooks.js";   // HOTFIX 10.11.2026 (Proprietaire) : une Schicht refusée puis travaillée — la ligne où on clique « Durchgeführt » porte aussi le geste qui corrige le refus (même ligne : les numéros de ce fichier sont cités par LAUF-4)
-import { monatZuVorab } from "../../abschluss/monatZuKlartext.js"; import KpiKachel from "../../../components/KpiKachel.jsx"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx"; import { DURCH_KEY } from "../logic.js";   // T28 (12.11) : la panne n'est pas « rien »
+import { monatZuVorab } from "../../abschluss/monatZuKlartext.js"; import KpiKachel from "../../../components/KpiKachel.jsx"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx"; import { DURCH_KEY } from "../logic.js"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx"; import { useLeseFehler } from "../../../lib/leseFehlerHook.js";   // T28 (12.11) : la panne n'est pas « rien »
 
 // r3638 · K1-BAU-MATUX : die gemeinsame Kachel — `onOpen` macht sie klickbar (Tastatur, Fokus, Zeiger).
 const Kpi = KpiKachel;
@@ -53,7 +53,7 @@ const Kpi = KpiKachel;
 export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist = {}, anwesen = {},
   setIst, setAnwesen, mutiereAnwesen = null, schreibRechte = null }) {
   const best = useBestaetigung(week); const df = useDurchfuehrung(week, { welt: best.statusMap });   // HOTFIX 10.11 : le tri-état de la semaine — pour dire le refus sur sa ligne, et pour que la liste (`unbestaetigt`) se relise quand une correction passe
-  const [ausfallFuer, setAusfallFuer] = useState(null); // schichtKey+name en cours de saisie
+  /* A2-TERRAIN 1223 : constats pas lus (ou lecture tombée sans copie) → aucune ligne ne se dit « offen », rien ne se confirme en masse */ const durchLeseFehler = useLeseFehler(DURCH_KEY); const nichtGelesen = !df.laedt && !!durchLeseFehler && !Object.keys(df.state || {}).length; const befundeDa = !df.laedt && !nichtGelesen; const [ausfallFuer, setAusfallFuer] = useState(null); // schichtKey+name en cours de saisie
   // §5.2 — sur un mois CLOS, « Durchgeführt » n'est plus un simple clic :
   // il faut un motif. Sans ce panneau, le garde-fou serait un mur — la
   // correction serait interdite au lieu d'être documentée.
@@ -198,12 +198,12 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
       const [pv, pb] = splitUhrzeit(D.uhrzeit).map((x) => x || "");
       const diff = schichtDifferenz({
         plan: { personen: geplant, von: pv, bis: pb },
-        ist: { personen: ist, von: z0.von, bis: z0.bis }, datum: z0.datum || null });
-      out.push({ ...diff, baustelle: z0.baustelle, tag: z0.tag, datum: z0.datum });
+        ist: { personen: ist.map((p) => ({ ...p, grund: tt(grundLabel(p.grund)) || p.grund })), von: z0.von, bis: z0.bis }, datum: z0.datum || null });
+      out.push({ ...diff, schluessel: z0.block + ":" + z0.tag, baustelle: z0.baustelle, tag: z0.tag, datum: z0.datum });
     }
     return out;
   })();
-  const wieGeplant = differenzen.filter((d) => d.wieGeplant);
+  /* A2-TERRAIN 1223 : « genau wie geplant » se dit d'une Schicht ENTIÈREMENT constatée ; celles où une personne reste ouverte se comptent à part */ const nochOffen = new Set(df.liste.filter((z) => z.status === "offen").map((z) => z.block + ":" + z.tag)); const wieGeplant = differenzen.filter((d) => d.wieGeplant && !nochOffen.has(d.schluessel));
   const abweichend = differenzen.filter((d) => !d.wieGeplant);
 
   // §5.2 — l'état de clôture de chaque Schicht constatée. Ce qui n'est pas
@@ -320,7 +320,7 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
   };
 
   return (
-    <div className="kf-lt rf-komm rf-komm-df">{suchKopf}
+    <div className="kf-lt rf-komm rf-komm-df">{suchKopf}{nichtGelesen && <LeseFehlerHinweis quelle={DURCH_KEY} fehler className="hint" text={tt("Die Feststellungen konnten nicht gelesen werden. Solange das so ist, zeigt und bestätigt diese Seite keine Schicht.")} />}
       {/* §5.2 — LE MOIS EST-IL ENCORE OUVERT ? La règle doit se lire AVANT
           de buter dessus : sur un mois clos, un constat n'est plus un
           constat, c'est une correction — profil autorisé, motif obligatoire,
@@ -341,7 +341,7 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
         return (
           <section className="sec" data-anker="df.abschluss">
             <div className="sec-h"><span className="sec-n">{secIkone("✔")}</span>
-              <span className="sec-t">{tt("ABSCHLUSS")} — {u.quote} % {tt("vollständig")}</span>
+              <span className="sec-t">{tt("ABSCHLUSS")} — {Math.floor(u.quote)} % {tt("vollständig")}</span>
               <span className="grow" />
               {u.rot > 0 && <span className="kf-chip rot">{u.rot} {tt("nicht abschließbar")}</span>}
               {u.gelb > 0 && <span className="kf-chip orange">{u.gelb} {tt("Punkte offen")}</span>}
@@ -373,9 +373,9 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
               <span className="sec-act fns">
                 ✓ {wieGeplant.length} {tt("Schicht(en) genau wie geplant")}</span>}
           </div>
-          <div className="sec-b">
+          <div className="sec-b">{nochOffen.size > 0 && <div className="hint" data-testid="df-noch-offen">{nochOffen.size} {tt(nochOffen.size === 1 ? "Schicht ist noch nicht fertig festgestellt." : "Schichten sind noch nicht fertig festgestellt.")}</div>}
             {!abweichend.length
-              ? <div className="okrow">✓ <span>{tt("Alles lief wie geplant — nichts nachzutragen.")}</span></div>
+              ? (nochOffen.size > 0 ? null : <div className="okrow">✓ <span>{tt("Alles lief wie geplant — nichts nachzutragen.")}</span></div>)
               : <>
                 <div className="hint">{tt("Nur die Unterschiede zum Plan. Was gleich geblieben ist, steht hier nicht — es muss auch nicht bestätigt werden.")}</div>
                 {abweichend.map((dz, i) => (
@@ -482,12 +482,12 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
           </span></div>
         <div className="sec-sub">{tt("Nach der Schicht: hat der Mitarbeiter sie tatsächlich geleistet? Das ist NICHT die Bestätigung (Zusage vorher), sondern die Feststellung danach. Eine nicht durchgeführte Schicht wird nicht vergütet.")}</div>
         <div className="sec-b">
-          <div className="kpis">
+          {!befundeDa ? (df.laedt ? <div className="hint">{tt("Lädt …")}</div> : null) : <div className="kpis">
             <Kpi l="Beendet" v={df.bilanz.faellig} titel="Alle Schichten zeigen" onOpen={() => setFilter("alle")} />
             <Kpi l="Noch offen" v={df.bilanz.offen} c={df.bilanz.offen ? C.amber : C.green} titel="Nur offene zeigen" onOpen={() => setFilter("offen")} />
             <Kpi l="Durchgeführt" v={df.bilanz.durchgefuehrt} c={C.green} />
             <Kpi l="Nicht durchgeführt" v={df.bilanz.nichtDurchgefuehrt} c={df.bilanz.nichtDurchgefuehrt ? C.red : C.ink} />
-          </div>
+          </div>}
           {/* Décision 08.08 : les annulées quittent la liste — mais elles se
               disent, sinon la liste passerait pour complète. */}
           {df.abgesagt.length > 0 && (
@@ -496,7 +496,7 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
               {": "}{[...new Set(df.abgesagt.map((z) => z.name))].join(", ")}
             </div>
           )}
-          {darf && df.bilanz.offen > 0 &&
+          {darf && befundeDa && df.bilanz.offen > 0 &&
             <div className="kf-lt-akt no-print" style={{ marginTop: "var(--sp-2)" }}>
               <button className="bst-ok" data-anker="df.alle-bestaetigen" disabled={df.busy || !machbareOffene.length} title={machbareOffene.length ? "" : tt("Alle offenen Schichten liegen in einem abgeschlossenen Monat — einzeln mit Grund erfassen.")} onClick={alleBestaetigen}>
                 {/* §5.2 : le compte annonce ce qui sera VRAIMENT fait — les
@@ -509,17 +509,17 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
         </div>
       </section>
 
-      <DurchfuehrungAbgleichPanel zeilen={df.liste} machbar={machbareOffene} ist={ist} anwesen={anwesen} darf={darf} df={df} week={week} akteur={akteur} maIdVon={maIdVon} toast={toast} /><section className="sec">
+      {befundeDa && <DurchfuehrungAbgleichPanel zeilen={df.liste} machbar={machbareOffene} ist={ist} anwesen={anwesen} darf={darf} df={df} week={week} akteur={akteur} maIdVon={maIdVon} toast={toast} />}<section className="sec">
         <div className="sec-h"><span className="sec-n">{secIkone("📋")}</span>
-          <span className="sec-t">{tt("BEENDETE SCHICHTEN")} ({sichtbar.length})</span></div>
+          <span className="sec-t">{tt("BEENDETE SCHICHTEN")}{befundeDa ? ` (${sichtbar.length})` : ""}</span></div>
         <div className="sec-b">
           {df.laedt && <div className="hint">{tt("Lädt …")}</div>}
-          {!df.laedt && !sichtbar.length &&
+          {befundeDa && !sichtbar.length &&
             <LeerOderFehlerSchalter quelle={DURCH_KEY}><div className="empty">{filter === "offen"
               ? tt("Nichts offen — alle beendeten Schichten sind erfasst.")
               : tt("Noch keine Schicht dieser Woche ist beendet.")}</div></LeerOderFehlerSchalter>}
 
-          {sichtbar.map((z) => {
+          {(befundeDa ? sichtbar : []).map((z) => {
             const m = durchMeta(z.status);
             const offenAusfall = ausfallFuer === zeilenId(z);
             return (

@@ -9,7 +9,7 @@ import { sagen } from '../sagen.js'
 import { horchen, tabellenAufteilen, ALLES, RUHE_MS, FENSTER_MS, NETZ_MS, STUMM_MS, VOLL_MS, ZWILLING_MS, KANAL_MS, ANLAUF_MS } from '../horchen.js'
 import { antriebNeu } from '../antrieb.js'
 import { WIEDER_MS } from '../../direkt/dauerlauf.js'
-import { buehneNeu, sitzungVergessen, PULS_MS, GUT_MS, FRAGE_MS, GEDULD_MS } from '../buehne.js'
+import { buehneNeu, sitzungVergessen, PULS_MS, GUT_MS, FRAGE_MS, GEDULD_MS, WIEDER_SEITE_MS } from '../buehne.js'
 import { kontextNeu } from '../../direkt/kontext.js'
 
 const lies = (f) => fs.readFileSync(new URL('../../../../../' + f, import.meta.url), 'utf8')
@@ -126,9 +126,9 @@ describe('antrieb', () => {
 
 describe('bühne', () => {
   const voll = (x = 1) => new Map([...START_BRAUCHT, ...STUECKE.map((k) => 'Z_' + k)].map((n) => [n, { n }]).concat([ ['D1', { x, t: '1.250,50 € offen' }], ['BAU', { geheim: 1 }]]))
-  function welt({ letzte = null, wer = 'konto-1', k = 'gf', werJetzt, lebt } = {}) {
+  function welt({ letzte = null, wer = 'konto-1', k = 'gf', werJetzt, lebt, netzDa } = {}) {
     const W = { bilder: [], post: [], G: null, zu: vi.fn(), holen: vi.fn(async () => letzte), ablegen: vi.fn(async () => null) }, A = W.A = { wecken: vi.fn(async () => {}), tabellen: async () => ['schichten'], stop: vi.fn() }; W.H = { zustand: () => ({ netz: W.netz || 'live' }), stop: vi.fn() }
-    W.B = buehneNeu({ antrieb: (o) => { W.G = o; return A }, horcher: (o) => { W.HO = o; return W.H }, letzte: { holen: W.holen, ablegen: W.ablegen }, ursprung: 'https://a.de', wer, ...(werJetzt ? { werJetzt } : {}), ...(lebt ? { lebt } : {}), ich: { k, darf: [k] }, mensch: { name: 'Geschäftsführung', darf: true }, zeige: (b) => W.bilder.push(b), schliessen: W.zu })
+    W.B = buehneNeu({ antrieb: (o) => { W.G = o; return A }, horcher: (o) => { W.HO = o; return W.H }, letzte: { holen: W.holen, ablegen: W.ablegen }, ursprung: 'https://a.de', wer, ...(werJetzt ? { werJetzt } : {}), ...(lebt ? { lebt } : {}), ...(netzDa ? { netzDa } : {}), ich: { k, darf: [k] }, mensch: { name: 'Geschäftsführung', darf: true }, zeige: (b) => W.bilder.push(b), schliessen: W.zu })
     W.fenster = { PSBUEHNE: {}, postMessage: (d, o) => { expect(o).toBe('https://a.de'); W.post.push(d) } }; W.el = { contentWindow: W.fenster }; W.B.rahmenSetzen(W.el)
     W.von = (art, x) => W.B.nachricht({ origin: 'https://a.de', source: W.fenster, data: { ...x, von: 'josan-planspiel', art } }); W.b = () => W.bilder.at(-1); W.art = (a) => W.post.filter((d) => d.art === a); W.pass = (werte, gelesen, ng = []) => { W.G.arbeitet(true); W.G.gib({ gelesen, werte, nichtGelesen: ng, lesung: { gelesen, fehlt: [] } }); W.G.arbeitet(false) }; return W
   }
@@ -274,6 +274,13 @@ describe('bühne', () => {
     const still = vi.spyOn(console, 'error').mockImplementation(() => {}), W = welt({ letzte: L }); await W.B.los(); W.B.geladen(W.el); expect(W.b().phase).toBe('laden'); W.von('zurueck'); expect(W.zu).toHaveBeenCalledTimes(1); const n = W.A.wecken.mock.calls.length; W.von('lesen'); expect(W.A.wecken.mock.calls.length).toBe(n + 1); W.von('fehler', { grund: 'x' }); expect(W.b()).toMatchObject({ phase: 'fehler', grund: 'start' }); W.von('gezeigt'); W.von('fehler', { grund: 'y' }); expect(W.b().phase).toBe('seite')
     W.B.geladen({ contentWindow: {} }); expect(W.b()).toMatchObject({ phase: 'fehler', grund: 'seite', src: null }); W.B.stop(); const X = welt(); await X.B.los(); vi.advanceTimersByTime(GEDULD_MS); expect(X.b()).toMatchObject({ phase: 'fehler', grund: 'seite' }); X.B.stop(); still.mockRestore()
   })
+  it('Ausfall: die Seite kommt nicht → gesagt, mit der Uhrzeit der letzten Lesung ; beim Netz sofort von selbst, sonst alle 15 s, offline nie', async () => {
+    let da = false; const W = welt({ letzte: L, netzDa: () => da }); await W.B.los(); W.B.geladen({ contentWindow: {} }); expect(W.b()).toMatchObject({ phase: 'fehler', grund: 'seite', src: null, stand: 11000 })
+    const n = W.bilder.length; await vi.advanceTimersByTimeAsync(WIEDER_SEITE_MS * 4); expect(W.bilder.length).toBe(n)   // offline: kein Flackern
+    da = true; W.B.netzWieder(); await ruhe(); expect(W.b()).toMatchObject({ phase: 'laden', src: SEITE + '?n=2' }); W.B.geladen({ contentWindow: {} }); await vi.advanceTimersByTimeAsync(WIEDER_SEITE_MS); expect(W.b()).toMatchObject({ phase: 'laden', src: SEITE + '?n=3' })
+    W.B.rahmenSetzen(W.el); W.von('bereit'); W.von('gezeigt'); expect(W.b()).toMatchObject({ phase: 'seite', grund: null }); const m = W.bilder.length; W.B.netzWieder(); await vi.advanceTimersByTimeAsync(WIEDER_SEITE_MS * 2); expect(W.bilder.slice(m).every((b) => b.src === SEITE + '?n=3')).toBe(true); W.B.stop()   // eine gezeigte Stadt wird nie neu geladen
+    const X = welt({ netzDa: () => true }); await X.B.los(); X.B.geladen({ contentWindow: {} }); const x = X.bilder.length; X.B.stop(); X.B.netzWieder(); await vi.advanceTimersByTimeAsync(WIEDER_SEITE_MS * 2); expect(X.bilder.length).toBe(x)
+  })
 })
 
 describe('Leiste der App über dem Rahmen', () => {
@@ -281,6 +288,13 @@ describe('Leiste der App über dem Rahmen', () => {
     let z = '9800', da = true; const stil = new Map(), el = { eigen: 1, dataset: {}, style: { setProperty: (k, v) => stil.set(k, v), removeProperty: (k) => stil.delete(k) } }, l = { getBoundingClientRect: () => ({ top: 0, bottom: 80, height: 80 }) }; let tick = null; const aus = vi.fn()
     const w = { document: { documentElement: {}, querySelectorAll: () => (da ? [l] : []) }, getComputedStyle: (x) => (x === l ? { zIndex: z, display: 'flex' } : x === el ? { zIndex: '9000' } : { fontSize: '16px' }), setInterval: (f) => { tick = f; return 7 }, clearInterval: aus }
     const ab = bandFolgen(el, w); expect(stil.get('--pfh-oben')).toBe('5rem'); expect(el.dataset.band).toBe('1'); z = '1'; tick(); expect(stil.size).toBe(0); expect(el.dataset.band).toBeUndefined(); z = '9800'; tick(); expect(stil.size).toBe(1); da = false; tick(); expect(stil.size).toBe(0); ab(); expect(aus).toHaveBeenCalledWith(7)
+  })
+  it('kommt, wächst oder geht eine Leiste, wird vor dem nächsten Bild gemessen, nicht erst mit der Uhr ; anderes im Dokument misst nichts', () => {
+    let u = 0, auge = null, gemessen = 0; const zu = vi.fn(), l = { getBoundingClientRect: () => ({ top: 0, bottom: u, height: u }) }, stil = new Map(), el = { dataset: {}, style: { setProperty: (k, v) => stil.set(k, v), removeProperty: (k) => stil.delete(k) } }
+    const w = { document: { body: {}, documentElement: {}, querySelectorAll: () => { gemessen++; return u ? [l] : [] } }, getComputedStyle: (x) => (x === l ? { zIndex: '9800', display: 'flex' } : x === el ? { zIndex: '9000' } : { fontSize: '16px' }), setInterval: () => 1, clearInterval: () => {}, MutationObserver: class { constructor(f) { auge = f } observe() {} disconnect() { zu() } } }
+    const kn = (ja) => ({ nodeType: 1, matches: () => ja, querySelector: () => null, closest: () => (ja ? {} : null) }), app = kn(false), leiste = kn(true), ab = bandFolgen(el, w); expect(stil.size).toBe(0)
+    u = 37; auge([{ target: app, addedNodes: [leiste], removedNodes: [] }]); expect(stil.get('--pfh-oben')).toBe('2.3125rem'); u = 80; auge([{ target: { nodeType: 3, parentElement: leiste }, addedNodes: [], removedNodes: [] }]); expect(stil.get('--pfh-oben')).toBe('5rem')
+    const n = gemessen; auge([{ target: app, addedNodes: [kn(false)], removedNodes: [] }]); expect(gemessen).toBe(n); u = 0; auge([{ target: app, addedNodes: [], removedNodes: [leiste] }]); expect(stil.size).toBe(0); ab(); expect(zu).toHaveBeenCalled()
   })
   it('zwei Leisten untereinander: die Seite beginnt unter der letzten ; eine Leiste weiter unten in der App zählt nicht', () => {
     const el = {}, lage = (...x) => { const l = x.map(([top, bottom]) => ({ getBoundingClientRect: () => ({ top, bottom, height: bottom - top }) })); return { document: { querySelectorAll: () => l }, getComputedStyle: (e) => (e === el ? { zIndex: '9000' } : { zIndex: '9800', display: 'flex' }) } }

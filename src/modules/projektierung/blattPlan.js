@@ -24,9 +24,11 @@
 import { kmText, schema } from "./schema.js";
 import { istEntwurf } from "./ausgabeStatus.js";
 import { einschaltstellenVon } from "./weichen.js";
+import { zentraleKmFuer } from "./zentraleKm.js";
+import { warngeberStandorte } from "./aufstellplan.js";
 import {
   AUFTRAGSORT_FREIE_STRECKE, EINSCHALTUNG_HFE, EINSCHALTUNG_TD, FIRMA_VORGABE, LEGENDE_LAGEPLAN, WARNSIGNAL_WA2,
-  LEGENDE_HFE as W_LEGENDE_HFE, LEGENDE_SIPO as W_LEGENDE_SIPO, LEGENDE_TD as W_LEGENDE_TD,
+  LEGENDE_HFE as W_LEGENDE_HFE, LEGENDE_SIPO as W_LEGENDE_SIPO, LEGENDE_OFFEN as W_LEGENDE_OFFEN, LEGENDE_TD as W_LEGENDE_TD,
 } from "./blattWortlaut.js";
 
 export const SEITE = Object.freeze({ breite: 842, hoehe: 595 });
@@ -50,7 +52,7 @@ export const LAGEPLAN = Object.freeze({ links: 19, rechts: 823, oben: 109, hoehe
  *  et de la hauteur du plan (postes aux deux bouts, Warngeber de part et d'autre, Zentrale au milieu). */
 export const LAGEPLAN_ORTE = Object.freeze({ zfs_links: { x: 0.07, y: 0.42 }, wg_links: { x: 0.36, y: 0.42 }, zp: { x: 0.5, y: 0.42 }, wg_rechts: { x: 0.64, y: 0.42 }, zfs_rechts: { x: 0.93, y: 0.42 } });
 /** Hauteur d'un symbole sur le plan (points), et sa largeur par rapport à sa hauteur (symbolBilder.js). */
-export const SYMBOL_MASS = Object.freeze({ zfs: { hoehe: 42, verhaeltnis: 87 / 147 }, wg: { hoehe: 34, verhaeltnis: 82 / 128 }, zp: { hoehe: 32, verhaeltnis: 92 / 125 } });
+export const SYMBOL_MASS = Object.freeze({ zfs: { hoehe: 42, verhaeltnis: 87 / 147 }, wg: { hoehe: 34, verhaeltnis: 82 / 128 }, zp: { hoehe: 32, verhaeltnis: 92 / 125 }, td: { hoehe: 16, verhaeltnis: 1 } });
 
 /** La largeur d'une ligne de l'étiquette sous un poste (« ZFS … », « km … »). */
 const PERSON_BREITE = 84;
@@ -135,28 +137,29 @@ export function blattPlan(blatt, messen, optionen = {}) {
   };
   /** Le personnage de la feuille de la maison : poste avec émetteur (ZFS), debout au bord de la voie. */
   const bildEl = (art, x, y, w, h) => el.push({ t: "bild", art, x, y, w, h });
-  const person = (x, y, etikett) => {
+  /** Les lignes d'une étiquette de point d'enclenchement, la première en gras ; aucune ne dépasse `breite`. */
+  const etikettReihen = (etikett, breite) => String(etikett || "").split("\n").flatMap((z, i) =>
+    (messen(z, KLEINSTE_SCHRIFT, i === 0) > breite ? umbrechen(z, breite, KLEINSTE_SCHRIFT, i === 0, messen) : [z]).map((t) => [t, i === 0]));
+  const person = (x, y, etikett, breite = PERSON_BREITE) => {
     // Le poste de la feuille de la maison : l'homme qui porte l'émetteur (symbolBilder.js), 24 points de haut.
     bildEl("zfs", x - 12 * SYMBOL_MASS.zfs.verhaeltnis, y - 1.5, 24 * SYMBOL_MASS.zfs.verhaeltnis, 24);
     // Un nom trop long pour une ligne prend SA ligne suivante : le km écrit dessous descend d'autant,
     // il n'est jamais recouvert (« ZFS Prellbock Gleis 22G109 » puis « km 71,320 »).
-    const reihen = [];
-    for (const [i, z] of String(etikett || "").split("\n").entries()) {
-      const fett = i === 0;
-      const teile = messen(z, KLEINSTE_SCHRIFT, fett) > PERSON_BREITE ? umbrechen(z, PERSON_BREITE, KLEINSTE_SCHRIFT, fett, messen) : [z];
-      for (const t of teile) reihen.push([t, fett]);
-    }
-    for (const [i, [z, fett]] of reihen.entries()) {
+    for (const [i, [z, fett]] of etikettReihen(etikett, breite).entries()) {
       // Un fond blanc : l'étiquette reste lisible quand la première voie passe à sa hauteur.
-      const b = Math.min(PERSON_BREITE, messen(z, 5.2, fett)) + 3;
+      const b = Math.min(breite, messen(z, 5.2, fett)) + 3;
       rect(x - b / 2, y + 23.4 + i * 6, b, 5.6, { fill: "weiss", strich: 0 });
-      text(z, x, y + 28 + i * 6, { size: 5.2, anker: "m", fett, max: PERSON_BREITE, feld: "person" });
+      text(z, x, y + 28 + i * 6, { size: 5.2, anker: "m", fett, max: breite, feld: "person" });
     }
   };
   const kasten = (x, y, an) => { rect(x, y, 9, 9, { strich: 1 }); if (an) text(AN, x + 4.5, y + 7.2, { size: 8, fett: true, anker: "m" }); };
 
   const [vonName, nachName] = blatt.vonNach || ["", ""];
   const entwurf = istEntwurf(optionen.status);
+  // Une seule source pour toute la feuille : posé par planen() ; un plan figé avant se relit dans les réglages.
+  const zentraleKm = blatt.zentraleKm ?? zentraleKmFuer(optionen, (optionen.nr || 1) - 1).km;
+  const mitEinschaltung = blatt.blattArt !== "postenplan" && ["handschalter", "technisch"].includes(blatt.einschaltArt);
+  const fahrwege = !mitEinschaltung ? [] : blatt.fahrwegPunkte || einschaltstellenVon(blatt, (optionen.nr || 1) - 1, optionen.handschalter, { werte: optionen.werte }).punkte;
 
   // ── Titre au-dessus du cadre ──
   const teil = optionen.von > 1 ? ` · Blatt ${optionen.nr} von ${optionen.von}` : "";
@@ -191,7 +194,7 @@ export function blattPlan(blatt, messen, optionen = {}) {
     const w = lp.breite * k; const h = lp.hoehe * k;
     const x = (LAGEPLAN.links + LAGEPLAN.rechts) / 2 - w / 2; const y = LAGEPLAN.oben + (LAGEPLAN.hoehe - h) / 2;
     el.push({ t: "hintergrund", x, y, w, h });
-    if (blatt.blattArt !== "postenplan" && ["handschalter", "technisch"].includes(blatt.einschaltArt)) {
+    if (mitEinschaltung) {
       const td = blatt.einschaltArt === "technisch";
       const orte = { ...LAGEPLAN_ORTE, ...(lp.orte || {}) };
       // Une étiquette : fond blanc, pour rester lisible sur les voies du plan.
@@ -206,7 +209,7 @@ export function blattPlan(blatt, messen, optionen = {}) {
         const sh = Math.min(m.hoehe, h * 0.5); const sw = sh * m.verhaeltnis;
         // Le symbole et son étiquette restent dans le cadre de la zone de dessin, même posés au bord du plan.
         const cx = Math.min(LAGEPLAN.rechts - sw / 2 - 2, Math.max(LAGEPLAN.links + sw / 2 + 2, x + o.x * w));
-        const oben = Math.min(LAGEPLAN.oben + LAGEPLAN.hoehe - sh - 14, Math.max(LAGEPLAN.oben, y + o.y * h - sh / 2));
+        const oben = Math.min(LAGEPLAN.oben + LAGEPLAN.hoehe - sh - 1 - zeilen.filter(Boolean).length * 6.6, Math.max(LAGEPLAN.oben, y + o.y * h - sh / 2));
         if (art === "td") rect(cx - 4, oben + sh / 2 - 4, 8, 8, { fill: "rot", strich: 0.6 });
         else bildEl(art, cx - sw / 2, oben, sw, sh);
         etikett(cx, oben + sh + 0.8, zeilen);
@@ -214,10 +217,28 @@ export function blattPlan(blatt, messen, optionen = {}) {
       const kmZeile = (km) => (km == null ? null : `km ${kmText(km)}`);
       symbol(td ? "td" : "zfs", "zfs_links", [td ? "TD" : "ZFS", kmZeile(blatt.links.beginnKm)]);
       symbol(td ? "td" : "zfs", "zfs_rechts", [td ? "TD" : "ZFS", kmZeile(blatt.rechts.beginnKm)]);
-      symbol("wg", "wg_links", ["WG", kmZeile(blatt.links.km)]);
-      symbol("wg", "wg_rechts", ["WG", kmZeile(blatt.rechts.km)]);
-      const zentraleKm = optionen.handschalter && optionen.handschalter.zentraleKm ? optionen.handschalter.zentraleKm[(optionen.nr || 1) - 1] : null;
-      symbol("zp", "zp", ["ZP", typeof zentraleKm === "number" ? kmZeile(zentraleKm) : null]);
+      // Le km sous « WG » est la limite du Warnbereich. Une chaîne plus courte que la zone n'a pas d'appareil à
+      // chaque limite : la troisième ligne le dit, sinon la feuille contredirait l'Aufstellplan.
+      const kette = warngeberStandorte(blatt.kmKlein, blatt.kmGross, (blatt.warngeber || {}).gesamt, (blatt.warngeber || {}).abstandM);
+      const wgLage = kette.fehler || kette.deckt ? null : blatt.wanderndeBaustelle ? "wandert mit" : "Lage: Aufstellplan";
+      symbol("wg", "wg_links", ["WG", kmZeile(blatt.links.km), wgLage]);
+      symbol("wg", "wg_rechts", ["WG", kmZeile(blatt.rechts.km), wgLage]);
+      symbol("zp", "zp", ["ZP", kmZeile(zentraleKm)]);
+      // Les itinéraires par aiguilles : dessinés là où le Lageplan les place ; les autres sont écrits, jamais tus.
+      const ohneOrt = [];
+      for (const p of fahrwege) {
+        const name = `${td ? "TD" : "ZFS"} ${p.vonNach || p.name || ""}`.trim();
+        const zeile = `km ${p.beginnKm == null ? LEER : kmText(p.beginnKm)}`;
+        if (orte[`fahrweg_${p.fahrweg}`]) symbol(td ? "td" : "zfs", `fahrweg_${p.fahrweg}`, [name, zeile]);
+        else ohneOrt.push(`${name} · ${zeile} (${p.seite === "rechts" ? nachName || "rechts" : vonName || "links"})`);
+      }
+      if (ohneOrt.length) {
+        const liste = ["Weitere Einschaltstellen:", ...ohneOrt];
+        const b = Math.min(330, Math.max(...liste.map((z, i) => messen(z, 6, i === 0)))) + 6;
+        const oben = LAGEPLAN.oben + 2;
+        rect(LAGEPLAN.links + 2, oben, b, liste.length * 7.4 + 3, { fill: "weiss", strich: 0.5 });
+        liste.forEach((z, i) => text(z, LAGEPLAN.links + 5, oben + 7 + i * 7.4, { size: 6, fett: i === 0, max: b - 6, feld: "einschaltstelle" }));
+      }
     }
   }
 
@@ -242,7 +263,7 @@ export function blattPlan(blatt, messen, optionen = {}) {
       const wort = [`Annäherungsstrecke ${a.meter} m`, `AS ${a.meter} m`, `${a.meter} m`].find((w) => messen(w, 6.5, false) <= platz) || `${a.meter} m`;
       text(wort, (a.x0 + a.x1) / 2, a.y - 3, { size: 6.5, anker: "m", farbe: "blau", max: platz, feld: "annaeherung" });
     }
-    text("Arbeitsstelle", (bild.zone.x0 + bild.zone.x1) / 2, bild.annaeherung[0].y - 3, { size: 6.5, anker: "m", farbe: "rot", max: Math.max(20, Math.abs(bild.zone.x1 - bild.zone.x0) - 4), feld: "arbeitsstelle" });
+    text("Arbeitsstelle", (bild.zone.x0 + bild.zone.x1) / 2, bild.annaeherung[0].y - 3, { size: 6.5, anker: "m", farbe: "rot", max: Math.max(48, Math.abs(bild.zone.x1 - bild.zone.x0) - 4), feld: "arbeitsstelle" });
     linie(bild.achse.x0, bild.achse.y, bild.achse.x1, bild.achse.y, { breite: 0.8 });
     for (const m of bild.marken) {
       linie(m.x, bild.achse.y - 4, m.x, bild.achse.y + 4, { breite: 0.8 });
@@ -258,18 +279,23 @@ export function blattPlan(blatt, messen, optionen = {}) {
       text(s.art === "zentrale" ? "ZP" : s.kuerzel, sx, s.y + 8, { size: 6.5, fett: true, anker: "m" });
     }
     // Les personnages au Beginn der AS : un par point d'enclenchement, itinéraires par aiguilles compris (weichen.js).
-    if (blatt.blattArt !== "postenplan" && ["handschalter", "technisch"].includes(blatt.einschaltArt)) {
+    if (mitEinschaltung) {
       const posten = bild.symbole.filter((s) => s.art === "posten");
-      const extra = einschaltstellenVon(blatt, (optionen.nr || 1) - 1, optionen.handschalter, { werte: optionen.werte }).punkte;
       const td = blatt.einschaltArt === "technisch";
       [["links", posten[0], vonName, 1], ["rechts", posten[posten.length - 1], nachName, -1]].forEach(([seite, s, name, innen]) => {
         if (!s) return;
-        const punkte = [{ vonNach: name, beginnKm: blatt[seite].beginnKm }, ...extra.filter((p) => p.seite === seite)];
+        const punkte = [{ vonNach: name, beginnKm: blatt[seite].beginnKm }, ...fahrwege.filter((p) => p.seite === seite)];
+        // Chaque point a sa colonne, entre le Beginn et le Warngeber de son côté : les étiquettes se rangent côte à
+        // côte et se resserrent quand il y en a beaucoup ; un personnage ne se pose pas sur « WG ».
+        const wg = bild.symbole.filter((q) => q.art === "warngeber")[seite === "links" ? 0 : 1];
+        const platz = Math.abs((wg ? wg.x : (posten[0].x + posten[posten.length - 1].x) / 2) - s.x) - 40;
+        const spalte = Math.max(34, Math.min(PERSON_BREITE + 4, platz / Math.max(1, punkte.length - 1)));
+        const breite = spalte - 4;
         punkte.forEach((p, k) => {
-          const x = s.x + innen * (16 + k * 34);
+          const x = s.x + innen * (16 + k * spalte);
           const etikett = `${td ? "TD" : "ZFS"}${p.vonNach ? ` ${p.vonNach}` : p.name ? ` ${p.name}` : ""}\nkm ${p.beginnKm == null ? LEER : kmText(p.beginnKm)}`;
-          if (td) { rect(x - 3, bild.oben + 6, 6, 6, { fill: "rot", strich: 0.6 }); for (const [i, z] of etikett.split("\n").entries()) text(z, x, bild.oben + 20 + i * 6, { size: 5.2, anker: "m", fett: i === 0, max: 60, feld: "person" }); }
-          else person(x, bild.oben - 4, etikett);
+          if (td) { rect(x - 3, bild.oben + 6, 6, 6, { fill: "rot", strich: 0.6 }); for (const [i, [z, fett]] of etikettReihen(etikett, breite).entries()) text(z, x, bild.oben + 20 + i * 6, { size: 5.2, anker: "m", fett, max: breite, feld: "person" }); }
+          else person(x, bild.oben - 4, etikett, breite);
         });
       });
     }
@@ -278,10 +304,21 @@ export function blattPlan(blatt, messen, optionen = {}) {
   // ── Remarque sous le dessin ──
   rect(27, 268, 420, 40, { strich: 0.8 });
   absatz(blatt.bemerkung, 31, 278, 412, { size: 7, fett: true, zeilen: 4, feld: "bemerkung" });
-  const legende = LEGENDE[blatt.blattArt === "postenplan" ? "posten" : blatt.einschaltArt] || LEGENDE.handschalter;
+  const legende = LEGENDE[blatt.blattArt === "postenplan" ? "posten" : blatt.einschaltArt] || W_LEGENDE_OFFEN;
   // La légende du schéma ne vaut que pour lui : avec le plan de voies, les symboles portent leur nom et leur km.
   if (!lp) absatz(legende, 455, 278, 355, { size: 6.5, zeilen: 4, farbe: "dunkelgrau", feld: "legende" });
-  else absatz(`${LEGENDE_LAGEPLAN} (Anlage, Seite ${lp.seite}): ZFS = Sicherungsposten mit Handschalter (HFE) am Beginn der Annäherungsstrecke, WG = Warngeber, ZP = Zentrale. ${lp.orte && Object.keys(lp.orte).length === Object.keys(LAGEPLAN_ORTE).length ? "Die Symbole stehen dort, wo sie im Lageplan eingezeichnet wurden." : lp.orte ? "Eingezeichnete Symbole stehen an ihrem Ort, die übrigen schematisch." : "Die Symbole sind schematisch in den Lageplan eingetragen."}`, 455, 278, 355, { size: 6.5, zeilen: 4, farbe: "dunkelgrau", feld: "legende" });
+  else {
+    // Chaque symbole tracé est nommé, et la légende dit combien sont vraiment à leur place.
+    const td = blatt.einschaltArt === "technisch";
+    const wer = td ? "TD = technische Detektion am Beginn der Annäherungsstrecke" : "ZFS = Sicherungsposten mit Handschalter (HFE) am Beginn der Annäherungsstrecke";
+    const gesetzt = Object.keys(LAGEPLAN_ORTE).filter((id) => lp.orte && lp.orte[id]).length;
+    const lage = gesetzt === Object.keys(LAGEPLAN_ORTE).length ? "Die Symbole stehen dort, wo sie im Lageplan eingezeichnet wurden."
+      : gesetzt ? "Eingezeichnete Symbole stehen an ihrem Ort, die übrigen schematisch: Es gilt der angeschriebene Kilometer."
+        : "Die Symbole sind schematisch in den Lageplan eingetragen, nicht lagerichtig: Es gilt der angeschriebene Kilometer.";
+    absatz(mitEinschaltung ? `${LEGENDE_LAGEPLAN} (Anlage, Seite ${lp.seite}): ${wer}, WG = Warngeber, ZP = Zentrale. ${lage}`
+      : `${LEGENDE_LAGEPLAN} (Anlage, Seite ${lp.seite}): ohne eingezeichnete Symbole. ${blatt.blattArt === "postenplan" ? "Die Standorte der Sicherungsposten stehen im Postenplan." : "Die Einschaltung ist noch nicht festgelegt."}`,
+    455, 278, 355, { size: 6.5, zeilen: 4, farbe: "dunkelgrau", feld: "legende" });
+  }
 
   // ── ATWS Konfiguration ──
   const R0 = 327;
@@ -317,8 +354,9 @@ export function blattPlan(blatt, messen, optionen = {}) {
   text("Wandernde Baustelle:", 199, R0 + 9 * H + 8, { size: 8, anker: "r" });
   text("Ja", 206, R0 + 9 * H + 8, { size: 8 }); kasten(218, R0 + 9 * H + 1, blatt.wanderndeBaustelle === true);
   text("Nein", 238, R0 + 9 * H + 8, { size: 8 }); kasten(260, R0 + 9 * H + 1, blatt.wanderndeBaustelle === false);
-  const zKm = optionen.handschalter && optionen.handschalter.zentraleKm ? optionen.handschalter.zentraleKm[(optionen.nr || 1) - 1] : null;
-  rechts(2, "Aufbauort der Zentrale:", typeof zKm === "number" ? `km ${kmText(zKm)}` : blatt.zentrale);
+  // L'endroit écrit à la main pour cette feuille passe devant le km saisi ailleurs.
+  const ortVonHand = Boolean(blatt.eingaben && blatt.eingaben.zentraleOrt);
+  rechts(2, "Aufbauort der Zentrale:", zentraleKm != null && !ortVonHand ? `km ${kmText(zentraleKm)}` : blatt.zentrale);
   // Une ligne par sens, nommée par le repère « Von und Nach » ; le nombre est celui de la feuille calculée.
   const jeRi = (seite) => (wg[seite] && wg[seite].anzahl != null ? wg[seite].anzahl : wg.jeRichtung);
   rechts(3, `Anz Warngeber in Richtung ${vonName || "links"}:`, oderStrich(zahlText(jeRi("links"))), "Stück");

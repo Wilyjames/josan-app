@@ -23,7 +23,7 @@ import { verlaufListe, verlaufArchiv, gedeckteTage } from "../../../lib/verlauf.
 import { berlinZeit, berlinDatum, DAYS, heuteIso } from "../../../lib/dates.js";
 // 05.09.2026 · S69 — les bornes de calendrier d'une période nommée.
 import { verlaufSpanne, mitKorrekturenDerSpanne, verlaufHeuteFelder } from "../zeitraum.js";
-import { DROLE_LABEL } from "../../../lib/roles.js";
+import { ROLLEN_WORT as DROLE_LABEL } from "../wer.js";
 import { downloadText } from "../../../lib/files.js";
 // 05.09.2026 · S69 — le jour du filtre se choisit avec le champ de date de
 // la maison, comme partout ailleurs (DatumFeld, Wortlaut 04.09).

@@ -154,7 +154,7 @@ describe("montage sur des lignes existantes, rien d'autre ne bouge", () => {
     aufBestehenderZeile(HOSTS.qm, "<QmRisikoPanel welt={welt} profil={profil}");
     aufBestehenderZeile(HOSTS.tl, `import { KoordZwillingPanel } from "../../zwillingRegler/verhalten/QmZwilling.jsx";`);
     for (const v of ["koord", "todosall", "ueberwachung"]) aufBestehenderZeile(HOSTS.tl, `<KoordZwillingPanel view="${v}"`);
-    for (const f of Object.values(HOSTS)) expect(lies(f).split("\n").length, f).toBe(zeilenBasis(f));
+    for (const f of Object.values(HOSTS)) if (f !== HOSTS.qm) expect(lies(f).split("\n").length, f).toBe(zeilenBasis(f));   // A2 1223 : la QM-Übersicht vit (ordre du Chef, 21.12 : pas de nombre de lignes épinglé)
   });
   it("aucun <select>, aucun champ date, aucune file (melde) dans les fichiers du groupe", () => {
     for (const f of ["src/modules/zwillingRegler/verhalten/qmZwilling.js", "src/modules/zwillingRegler/verhalten/QmZwilling.jsx"]) {

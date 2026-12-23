@@ -25,7 +25,7 @@
 // ============================================================
 import { readFromKarte } from "../../data/backendFlag.js";
 import { clean } from "../../lib/format.js";
-import { isoDay, berlinTag, berlinTagPlus, anzeigeTag } from "../../lib/dates.js";
+import { isoDay, berlinTag, berlinTagPlus, anzeigeTag, isoTageLesbar } from "../../lib/dates.js";
 import {
   MAILLONS, MAILLON_STAND, ketteFuer, gleisBefunde, befundeZusammenfuehren, umfangWaehlen,
 } from "../../lib/audit/auditMappe.js";
@@ -229,7 +229,7 @@ export async function korrekturZuweisen({ register, mappe, luecke, nks = null, t
       herkunft: "audit", herkunftRef: ref,
       ziel: { art: "baustelle", id: txt(l.aNummer), bezeichnung: txt(l.baustelle) || txt(l.aNummer) },
       titel: `Audit-Lücke: ${txt(l.wort)}`,
-      beschreibung: [txt(l.aNummer), txt(l.baustelle), STAND_TEXT[l.stand] || txt(l.stand), txt(l.hinweis), txt(mappe.titel)].filter(Boolean).join(" · "),
+      beschreibung: [txt(l.aNummer), txt(l.baustelle), STAND_TEXT[l.stand] || txt(l.stand), isoTageLesbar(txt(l.hinweis)), txt(mappe.titel)].filter(Boolean).join(" · "),
     });
     if (e && e.refus && e.refus.code !== "schon_erfasst") return e;
     nk = e && e.nichtkonformitaet ? e.nichtkonformitaet : { id: e.refus.id };
@@ -319,6 +319,10 @@ export const KENNZAHL_QUELLE_WORT = Object.freeze({
   paketLaeufe: "Nachweis-Pakete", vorschlaege: "Vorschläge", ergebnisse: "Ergebnisse",
   nichtkonformitaeten: "Nichtkonformitäten",
 });
+/** Trois absences, trois phrases : rien ne l'enregistre encore ; l'app le sait
+ *  mais cet écran ne le compte pas ; le registre n'a pas répondu. */
+const NIE_ERFASST = Object.freeze(["risiken", "paketLaeufe", "ergebnisse"]), HIER_NICHT = Object.freeze(["lnDeckung", "vorschlaege"]);
+const kennzahlOhneWert = (q) => { const wort = KENNZAHL_QUELLE_WORT[q] || q || "—"; return NIE_ERFASST.includes(q) ? `${wort} werden in der App noch nicht erfasst` : HIER_NICHT.includes(q) ? `${wort} werden in dieser Ansicht nicht gezählt` : `Quelle nicht gelesen: ${wort}`; };
 
 /** Les sources du moteur depuis le registre. `nks` non lu (pas une liste) :
  *  aucune clé, donc « nicht gemessen ». `ids` : la population d'une Mappe,
@@ -381,7 +385,7 @@ const tage = (x) => `${komma(x)} ${Math.abs(x) === 1 ? "Tag" : "Tage"}`;
 export function kennzahlZeile(m) {
   if (!m) return { wert: "—", basis: "" };
   if (m.nichtGemessen) {
-    return { wert: "nicht gemessen", basis: `Quelle nicht gelesen: ${KENNZAHL_QUELLE_WORT[m.fehlendeQuelle] || m.fehlendeQuelle || "—"}`, stumm: true };
+    return { wert: "nicht gemessen", basis: kennzahlOhneWert(m.fehlendeQuelle), stumm: true };
   }
   const p = m.population || {};
   if (m.einheit === "tage") {

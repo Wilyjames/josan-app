@@ -454,7 +454,7 @@ export default function PraesenzKontrolle({ week, drole, ist = {}, anwesen = {},
         <div className="pkx-h">
           <b>{g.baustelle || "—"}</b>
           <span className="pkx-tag">{tt(DAYS_S[g.tag])} {dd ? dateLabel(dd) : ""}</span>
-          <span className={"wchip " + (STATUS_FARBE[st] || "")}>{tt(st)}</span>
+          <span className={"wchip " + (zukunft && st === "noch nicht gemeldet" ? "slate" : STATUS_FARBE[st] || "")}>{tt(zukunft && st === "noch nicht gemeldet" ? "kommt noch" : st)}</span>
           {e && e.ts && <span className="fns">{e.wer || "—"} · {berlinZeit(e.ts)}{e.bemerkung ? ` · „${e.bemerkung}“` : ""}</span>}
         </div>
         <div className="pkx-bilanz fns">
@@ -657,7 +657,7 @@ export default function PraesenzKontrolle({ week, drole, ist = {}, anwesen = {},
           const fehlt = p.anwesend === "abwesend" || p.nichtDurchgefuehrt;
           // n°193 — « pas encore regardé » n'est PAS « n'était pas là » :
           // sans constat, la colonne le dit en toutes lettres et reste grise.
-          const anwLabel = p.anwesend || "noch nicht geprüft";
+          const anwLabel = p.anwesend || "noch nicht geprüft";   // A2 1223 : avant le jour de la Schicht, personne n'est « présent » et aucune heure n'est faite (P022-1, la règle de la Zeiterfassung) ; une absence connue se note
           return (<div key={pk || i} className={"pkx-row pk-zeile" + (fehlt ? " pk-fehlt" : "")}>
             <span className="pkx-name pk-z" data-l={tt("Mitarbeiter")}><b>{p.name}</b> <em className="tagfn">{p.funktion}</em>
               {p.ersatz && <span className="wchip amber" title={tt("gemeldet ≠ abgerechnet — Ersatz")}>{tt("Ersatz")}: {p.gemeldet} → {p.abgerechnet}</span>}
@@ -668,7 +668,7 @@ export default function PraesenzKontrolle({ week, drole, ist = {}, anwesen = {},
                 frappe partait au néant : un champ qui avale une heure sans la
                 garder ment plus qu'un champ absent. */}
             <span className="pk-z pk-real" data-l={tt("Ist")}>
-            {darf && !zu && setIst ? (<span className="pkx-ist">
+            {darf && !zu && !zukunft && setIst ? (<span className="pkx-ist">
               {/* Audit des champs 04.09.2026 — deux champs voisins que seul un
                   texte fantôme distinguait : le placeholder disparaît à la
                   frappe, et l'étiquette avec lui. */}
@@ -697,14 +697,14 @@ export default function PraesenzKontrolle({ week, drole, ist = {}, anwesen = {},
                 boutons — et il tient sur deux lignes au plus. */}
             <span className="pk-z pk-status" data-l={tt("Status")}>
               <span className="pk-status-in">
-                <span className={"wchip " + (fehlt ? "red" : p.anwesend === "anwesend" ? "green" : "slate")}>{tt(anwLabel)}</span>
+                <span className={"wchip " + (fehlt ? "red" : p.anwesend === "anwesend" ? "green" : "slate")}>{tt(zukunft && !p.anwesend ? "kommt noch" : anwLabel)}</span>
                 {anwGrund && <span className="pk-grund fns" title={tt("Grund der Abwesenheit")}>{anwGrund}</span>}{abgleich && (() => { const z = ckZeile(g, p); const cs = CHECKIN_STATUS.find((x) => x.key === checkinStand(z)); return <>
                   {cs && <span className="wchip slate" data-checkin={cs.key} title={tt("Unterwegs · Vor Ort · Feierabend — vom Mitarbeiter gemeldet, vom Server mit Uhrzeit versehen.")}>📱 {tt(cs.label)}</span>}
                   {checkinWiderspruch(p, z) && <span className="wchip red" data-checkin-widerspruch="1">⚠ {tt("Abweichung gemeldet")}</span>}</>; })()}
               </span></span>
             {gesteSpalte && (<span className="pk-z pk-geste no-print" data-l={tt("Aktion")}>
               <span className="anw-btns">
-              {[["anwesend", "🟢"], ["abwesend", "🔴"]].map(([s, ic]) => (
+              {[["anwesend", "🟢"], ["abwesend", "🔴"]].filter(([s]) => !zukunft || s !== "anwesend" || p.anwesend === s).map(([s, ic]) => (
                 <button key={s} className={"anw" + (p.anwesend === s ? " on" : "")}
                   title={zuMonat ? tt("Abgeschlossener Monat — Grund angeben") : ""}
                   onClick={() => einmal("anw|" + pk, () => anwesenSetzen(s))}>

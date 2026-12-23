@@ -743,7 +743,7 @@ async function lohnMonateLesen(spanne, weeks, sd) {
 
 LESER.lohn = async (spanne) => {
   const [{ LOHN_FREIGABE_KEY }, { LOHN_KLAERUNG_KEY }, { ABSCHLUSS_KEY }] = await Promise.all([import("../lohn/repository.js"), import("../lohn/klaerung.js"), import("../abschluss/repository.js")]);
-  const weeks = await wochenLesen(spanne, { rueckstandTage: 7 });
+  const weeks = await wochenLesen(null);   // P7-LOHN 23.12 : TOUTES les semaines, comme l'écran — la chaîne AZK (Vormonat ausgezahlt, solde) part du premier mois ; coupée à la période, le livre disait un autre Brutto
   const sd = await stammdatenNorm();
   const L = await lohnMonateLesen(spanne, weeks, sd);
   const [freigaben, klaerung, abschluss, bueroAbschluss] = await Promise.all([sGet(LOHN_FREIGABE_KEY, {}), sGet(LOHN_KLAERUNG_KEY, []), sGet(ABSCHLUSS_KEY, {}), sGet("state:bueroabschluss", {})]);

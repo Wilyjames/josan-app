@@ -15,6 +15,7 @@
 import { sGetViele } from "../../lib/storage.js";
 import { leseFehlerFuer } from "../../lib/leseFehler.js";
 import { bueroRepository, BUERO_KEY, BUERO_KONFIG_KEY } from "./buero.js";
+import { nachweisBueroEuroAn } from "./bueroNachweisEuro.js";
 import { AZK_KORREKTUR_KEY } from "./azk.js";
 import { AZK_EINSTELLUNGEN_KEY } from "./azkEinstellungenRegel.js";
 
@@ -30,7 +31,7 @@ export async function nachweisQuellenLesen() {
     // n°143 : le Soll du bureau vient de SES Konditionen, pas du contrat.
     bueroRepository.konfigListe(),
   ]);
-  const r = roh || {};
+  const r = roh || {}; const bueroAbschluesse = nachweisBueroEuroAn() ? await bueroRepository.abschluesse() : null;   // P7-LOHN : la photo d'un mois Büro clos ; AUS : pas de lecture de plus
   // c-lohn1 (11.11.2026, relevé par c-lohn2) : une lecture TOMBÉE sans miroir rendait le repli ([] / {})
   // comme une source « lue et vide » — le Stundenzettel s'imprimait sans le dire. La forme ne change pas ;
   // `unlesbar` NOMME les sources tombées (vide = toutes lues), pour que l'écran le dise.
@@ -40,6 +41,6 @@ export async function nachweisQuellenLesen() {
     unlesbar,
     antraege: liste(r["state:antraege"]), verwaltung: karte(r["state:verwaltung"]),
     merk: karte(r[NACHWEIS_QUELLEN_KEY]), azkKorrekturen: liste(r[AZK_KORREKTUR_KEY]),
-    buero, bkonfig, azkEinstellungen: liste(r[AZK_EINSTELLUNGEN_KEY]),
+    buero, bkonfig, azkEinstellungen: liste(r[AZK_EINSTELLUNGEN_KEY]), ...(bueroAbschluesse ? { bueroAbschluesse } : {}),
   };
 }

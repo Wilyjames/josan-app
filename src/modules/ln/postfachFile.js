@@ -41,7 +41,7 @@ import { ansichtenVon, darfSchreiben } from "../../lib/roles.js"; import { lnOrd
 import {
   postfachQuellen, AKTION, AKTION_TABELLE, ERWARTUNG_STAND, NICHT_GEMESSEN,
   KONTROLLE_ANGENOMMEN, KONTROLLE_OFFEN, HERKUNFT_DOKUMENT, HERKUNFT_KLASSISCH,
-  kwVonIso, Z_ARCHIVIERT,
+  kwVonIso, Z_ARCHIVIERT, zoneName,
 } from "./postfach.js";
 
 const txt = (v) => String(v == null ? "" : v).trim();
@@ -279,7 +279,7 @@ export function pruefHinweise(dossier, { kaesten = null } = {}) {
   const add = (code, details = null) => h.push({ code, text: HINWEIS_TEXT[code], details });
   if (Array.isArray(dossier.offenePflicht) && dossier.offenePflicht.length) add("pflicht_offen", dossier.offenePflicht.slice());
   const v = dossier.nachweise && dossier.nachweise.vollstaendigkeit;
-  if (v && v.gemessen && Array.isArray(v.offenImApp) && v.offenImApp.length) add("unterschrift_offen", v.offenImApp.slice());
+  if (v && v.gemessen && Array.isArray(v.offenImApp) && v.offenImApp.length) add("unterschrift_offen", v.offenImApp.map(zoneName));
   if (dossier.nachweise && dossier.nachweise.papier && dossier.kontrolle && dossier.kontrolle.stand === KONTROLLE_OFFEN) {
     add("papier_zu_sichten", v && Array.isArray(v.papierZonen) ? v.papierZonen.slice() : null);
   }
@@ -324,7 +324,7 @@ export function anfrageEntwurf(dossier) {
   const manko = [];
   const v = dossier.nachweise && dossier.nachweise.vollstaendigkeit;
   if (v && v.gemessen && Array.isArray(v.offenImApp) && v.offenImApp.length) {
-    manko.push({ code: "unterschrift_offen", text: HINWEIS_TEXT.unterschrift_offen, details: v.offenImApp.slice() });
+    manko.push({ code: "unterschrift_offen", text: HINWEIS_TEXT.unterschrift_offen, details: v.offenImApp.map(zoneName) });
   }
   if (Array.isArray(dossier.offenePflicht) && dossier.offenePflicht.length) {
     manko.push({ code: "pflicht_offen", text: HINWEIS_TEXT.pflicht_offen, details: dossier.offenePflicht.slice() });

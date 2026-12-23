@@ -39,9 +39,9 @@ export function voruebergehend(error, status, sonst = () => false) {
 }
 const tuerFehlt = (error, status) => Number(status) === 404 || ["PGRST202", "42883"].includes(String((error && error.code) || ""));
 
-/** Les portes : `bereit()` → oui / non (jette si on ne sait pas) ; `senden(liste)` et `zurueckziehen(ids)` → { error, status } ;
+/** Les portes : `bereit()` → oui / non (jette si on ne sait pas) ; `senden(liste)` et `zurueck(ids)` → { error, status } ;
  *  `einzeln(n)` et `einzelnZurueck(ids)` : `notify`, vrai = panne passagère ; `behalten` / `vergessen` : la file de l'appareil ; `nachher()` : après un passage réussi. */
-export function spiegelSammler({ bereit, senden, zurueckziehen, einzeln, einzelnZurueck, behalten, vergessen, nachher, sonst, melden = () => {}, zufall = Math.random }) {
+export function spiegelSammler({ bereit, senden, zurueck: zurueckRufen, einzeln, einzelnZurueck, behalten, vergessen, nachher, sonst, melden = () => {}, zufall = Math.random }) {
   const offen = new Map();   // identifiant → { art: "senden", n, immer } | { art: "zurueck" }
   const unterwegs = new Map();   // le passage en cours
   let laeuft = false, uhr = null, versuch = 0, letzter = -Infinity;
@@ -75,7 +75,7 @@ export function spiegelSammler({ bereit, senden, zurueckziehen, einzeln, einzeln
     const zurueck = dran.filter(([, e]) => e.art === "zurueck").map(([id]) => id), neue = dran.filter(([, e]) => e.art === "senden").map(([, e]) => e.n);
     const rest = new Set();
     if (zurueck.length) {
-      const { error, status } = await zurueckziehen(zurueck);
+      const { error, status } = await zurueckRufen(zurueck);
       if (error && (voruebergehend(error, status, sonst) || await einzelnZurueck(zurueck))) for (const id of zurueck) rest.add(id);
     }
     if (neue.length) for (const n of await lotSenden(neue, { n: REFUS_MAX, einzeln: 0 })) rest.add(String(n.id));

@@ -738,6 +738,8 @@ const behandeln = async (req: Request): Promise<Response> => {
           if (istDoppelt)
             return json({ error: "Für diese E-Mail besteht schon ein Konto. Eine zweite Einladung legt keines an: Ist es deaktiviert oder hängt es an einer anderen (oder gelöschten) Personalakte, bitte in der Kontenliste „Umhängen“ bzw. „Aktivieren“ verwenden; wartet es noch auf die erste Anmeldung, „Erneut senden“.",
               grund: "konto_besteht" }, 409);   // M3 konto-fix 1208 (G6) : « erneut senden » seul menait dans l'impasse (compte d'un sorti, Wiedereintritt)
+          const versand = versandAntwort(invErr, "invite");   // P6 23.12
+          if (versand) return versand;
           return json({ error: "Der Anmeldedienst hat die Einladung abgelehnt — bitte die E-Mail-Adresse prüfen und später erneut versuchen (Details im Server-Protokoll).",
             grund: "unbekannt" }, 400);
         }
@@ -904,6 +906,8 @@ const behandeln = async (req: Request): Promise<Response> => {
         if (status === 429 || /rate limit|too many/i.test(roh))
           return json({ error: "Das Versand-Limit für E-Mails ist erreicht. Bitte später erneut senden.",
             grund: "versand_limit" }, 429);
+        const versand = versandAntwort(rErr, "link");   // P6 23.12
+        if (versand) return versand;
         return json({ error: "Der Anmeldedienst hat die E-Mail abgelehnt — bitte die Adresse prüfen und später erneut senden (Details im Server-Protokoll).",
           grund: "unbekannt" }, 400);
       }
@@ -1048,6 +1052,8 @@ const behandeln = async (req: Request): Promise<Response> => {
       const { error, ms: pMs } = await einladungOderSupabase(admin, "recovery", "passwort", normalizedEmail, redirectTo, () => admin.auth.resetPasswordForEmail(normalizedEmail, redirectTo ? { redirectTo } : undefined));
       if (error) { if (msFehlgeschlagen(error)) return msFehlerAntwort();   // OF-3 : échec Graph visible, pas de repli
         console.error("admin-accounts: resetPassword/mail", String(error.message || ""));   // T23
+        const versand = versandAntwort(error, "link");   // P6 23.12
+        if (versand) return versand;
         return json({ error: "Die E-Mail zum Zurücksetzen wurde nicht verschickt — bitte später erneut versuchen (Details im Server-Protokoll).",
           grund: "unbekannt" }, 400);
       }
@@ -1271,4 +1277,30 @@ async function einladungOderSupabase(admin: any, typ: "invite" | "recovery", art
 function msFehlgeschlagen(e: any): boolean { return !!e && e.quelle === "ms_versand"; }
 function msFehlerAntwort(): Response {
   return json({ error: "Einladung über Microsoft fehlgeschlagen – bitte Absender prüfen", grund: "ms_versand" }, 502);
+}
+
+// ============================================================
+//  P6 (23.12.2026) — LE MAIL N'EST PAS PARTI : C'EST LE SERVEUR D'ENVOI, PAS L'ADRESSE.
+//  Auth rend 500 « Error sending invite/recovery email » quand le SMTP refuse (paquet verrouillé, mot de passe faux).
+//  supabase-js JETTE ce texte pour tout 5xx (AuthRetryableFetchError, message « {} ») : seul le STATUT reste.
+//  L'écran disait « bitte die E-Mail-Adresse prüfen » : faux. Deux faits, deux motifs :
+//   · mail_versand (502) : 500 = Auth a échoué, rien n'est parti (le texte exact : Supabase › Logs › Auth) ;
+//   · mail_unklar (504)  : 502, 503, 504, 52x = pas de réponse d'Auth, on ne sait pas.
+//  Tout autre refus rend null : la réponse d'hier reste.
+// ============================================================
+// deno-lint-ignore no-explicit-any
+function versandAntwort(e: any, art: "invite" | "link"): Response | null {
+  const status = Number(e?.status) || 0;
+  const roh = `${e?.code || ""} ${e?.message || ""}`;
+  if (/error sending|email_address_not_authorized|email address not authorized/i.test(roh) || (status === 500 && e?.name === "AuthRetryableFetchError")) {
+    return json({ error: art === "invite"
+      ? "Die Einladung ging nicht raus: Der Anmeldedienst konnte sie nicht versenden. Meist liegt das am E-Mail-Server, nicht an der Adresse. Anderer Weg: Der Administrator wählt unter „LN-Versand (E-Mail)“ einen „Absender für Einladungen“, dann geht die Einladung über Microsoft."
+      : "Die E-Mail ging nicht raus: Der Anmeldedienst konnte sie nicht versenden. Meist liegt das am E-Mail-Server, nicht an der Adresse. Anderer Weg: Der Administrator oder die Geschäftsführung setzt mit „Reset“ sofort ein Passwort.",
+      grund: "mail_versand" }, 502);
+  }
+  if (status > 500 || /request_timeout/i.test(roh)) {
+    return json({ error: "Der Anmeldedienst hat nicht rechtzeitig geantwortet. Es ist nicht bekannt, ob die E-Mail rausging. Bitte zuerst die Kontenliste prüfen, dann erneut senden.",
+      grund: "mail_unklar" }, 504);
+  }
+  return null;
 }

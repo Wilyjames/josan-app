@@ -2,12 +2,12 @@
  "lot": "projekte1",
  "fichiers": {
   "src/modules/projekte/akteOrdnung.js": {
-   "lignes": 66,
+   "lignes": 75,
    "tranches": [
     [
      1,
-     66,
-     "Pur : akteDokumenteOrdnen groupe les documents de l'Akte par KW (kwVon/kwSchluessel), par type (vorlage) ou en liste, « Ohne Datum/Ohne Typ » en dernier ; AKTE_ZEILEN_MAX=60 et akteGekuerztText dit la coupe des tableaux Schichten/Material. Aucune écriture, aucun événement, aucun niveau lu."
+     75,
+     "Pur : akteDokumenteOrdnen groupe les documents de l'Akte par KW (kwVon/kwSchluessel), par type (vorlage) ou en liste, « Ohne Datum/Ohne Typ » en dernier ; AKTE_ZEILEN_MAX=60 et akteGekuerztText dit la coupe des tableaux Schichten/Material. Aucune écriture, aucun événement, aucun niveau lu. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -32,12 +32,12 @@
    ]
   },
   "src/modules/projekte/alarmZentrale.js": {
-   "lignes": 176,
+   "lignes": 148,
    "tranches": [
     [
      1,
-     176,
-     "Logique pure de l'Alarm-Zentrale du Nachtrag-Tracker (clé read_from projekte:nachtrag_tracker) : Handlung à 5 issues (l.52-58), ntInPruefung, blocs par Los via trackerStand ou modellStand (schalter NACHTRAG_MODELL), Handlungsbedarf top 3 + 1re RE offen ; lvAlarmeTracker (l.146-176) fabrique les MELDUNGEN de cloche (préfixe LV_ALARM_PRAEFIX, étages jetzt/jetzt-erschoepft/laeuft/prognose, priorités kritisch/wichtig/info) pour LV_ALARM_EMPFAENGER — c'est la DÉTECTION de l'événement « position/budget en alarme », envoyée par LvWaechter. N'écrit rien, ne lit aucun niveau d'autonomie."
+     148,
+     "Logique pure de l'Alarm-Zentrale du Nachtrag-Tracker (clé read_from projekte:nachtrag_tracker) : Handlung à 5 issues (l.52-58), ntInPruefung, blocs par Los via trackerStand ou modellStand (schalter NACHTRAG_MODELL), Handlungsbedarf top 3 + 1re RE offen ; lvAlarmeTracker (l.146-176) fabrique les MELDUNGEN de cloche (préfixe LV_ALARM_PRAEFIX, étages jetzt/jetzt-erschoepft/laeuft/prognose, priorités kritisch/wichtig/info) pour LV_ALARM_EMPFAENGER — c'est la DÉTECTION de l'événement « position/budget en alarme », envoyée par LvWaechter. N'écrit rien, ne lit aucun niveau d'autonomie. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -62,52 +62,67 @@
    ]
   },
   "src/modules/projekte/components/AkteAnsicht.jsx": {
-   "lignes": 953,
+   "lignes": 956,
    "tranches": [
     [
      1,
      300,
-     "En-tête et sources de l'écran Akte (dossier d'un chantier, phase C) : registre state:akten + compteur DOKUMENTATIONEN_KEY, liste des documents (dokumenteListeAbfrage), projets (projekteRepository.liste l.205, lecture), registre des non-conformités (l.220, lecture) ; sources de l'Audit-Probe (qualis, durchfuehrung, Verlauf de la période) lues au clic (probeDaten). l.262 : useEffect → radarAblegen(probe) range chaque probe calculée dans smart.radar_lage (écriture hors extracteur, sous clé SMART). Import maByName de lib/lohn.js (paie, non ouvert). Décisions ouvertes = abgleich mehrdeutig/ohne Akte + offenePflicht des documents."
+     "En-tête et sources de l'écran Akte (dossier d'un chantier, phase C) : registre state:akten + compteur DOKUMENTATIONEN_KEY, liste des documents (dokumenteListeAbfrage), projets (projekteRepository.liste l.205, lecture), registre des non-conformités (l.220, lecture) ; sources de l'Audit-Probe (qualis, durchfuehrung, Verlauf de la période) lues au clic (probeDaten). l.262 : useEffect → radarAblegen(probe) range chaque probe calculée dans smart.radar_lage (écriture hors extracteur, sous clé SMART). Import maByName de lib/lohn.js (paie, non ouvert). Décisions ouvertes = abgleich mehrdeutig/ohne Akte + offenePflicht des documents. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
      301,
-     600,
-     "Décisions ouvertes (fin), ouverture d'écrans phase C (phaseCOeffnen), monde « Verbunden » : LN (lnRepository.list l.363), Unterkünfte et Lehren au clic (l.368-369), règles Unterkunft (l.387, lecture) pour la chaîne « neuer Auftrag ». probeQuellen assemble Schichten/Einweisungen/LN-Deckung/Kontrollen/Qualis/NK/Verlauf ; probeLaufen et paketVorbereiten (nachweisPaketVorbereiten + téléchargement JSON puis PDF, local, aucune écriture serveur). Rendu de l'identité (Nummer, Zeitraum, KW, A-Nr.)."
+     301,
+     "En-tête et sources de l'écran Akte (dossier d'un chantier, phase C) : registre state:akten + compteur DOKUMENTATIONEN_KEY, liste des documents (dokumenteListeAbfrage), projets (projekteRepository.liste l.205, lecture), registre des non-conformités (l.220, lecture) ; sources de l'Audit-Probe (qualis, durchfuehrung, Verlauf de la période) lues au clic (probeDaten). l.262 : useEffect → radarAblegen(probe) range chaque probe calculée dans smart.radar_lage (écriture hors extracteur, sous clé SMART). Import maByName de lib/lohn.js (paie, non ouvert). Décisions ouvertes = abgleich mehrdeutig/ohne Akte + offenePflicht des documents. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
+     302,
      601,
-     900,
-     "Rendu : Schichten (60 lignes max, coupe dite), documents ordonnés KW/Typ avec ouverture, Kontrollen, LN (komplett/ohneLn/ohneRe), Material, Offene Entscheidungen, Audit-Probe (tableau + Mängel), chaîne KETTE_AUDIT_PROBE (AufgabenKetteBlock, chaque étape attend son Ja), Verbunden, Abschluss (ErsatzKetteHost KETTE_BAUSTELLENENDE), chaîne KETTE_NEUER_AUFTRAG + VorplanNeueBaustelle (clé zwilling:concept_reste_1213), boutons Checkliste / Kontrolle vorbereiten. Aucune écriture directe : les écritures sont dans les chaînes (lots ketten) ; les Ketten sont des Abläufe à Ja par étape, aucun niveau lu ici."
+     "Décisions ouvertes (fin), ouverture d'écrans phase C (phaseCOeffnen), monde « Verbunden » : LN (lnRepository.list l.363), Unterkünfte et Lehren au clic (l.368-369), règles Unterkunft (l.387, lecture) pour la chaîne « neuer Auftrag ». probeQuellen assemble Schichten/Einweisungen/LN-Deckung/Kontrollen/Qualis/NK/Verlauf ; probeLaufen et paketVorbereiten (nachweisPaketVorbereiten + téléchargement JSON puis PDF, local, aucune écriture serveur). Rendu de l'identité (Nummer, Zeitraum, KW, A-Nr.). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     901,
-     953,
-     "Relu par la coordination (tranche > 300 coupée) : bloc « Neue Baustelle aus dem Auftrag » (AufgabenKetteBlock KETTE_NEUER_AUFTRAG avec anr/baustelle/projekt, VorplanNeueBaustelle sous zwilling:concept_reste_1213), boutons Checkliste et Kontrolle vorbereiten (navigation seule), nombre de checklisten et version gelée, drapeau Akte inconnue, erreur de lecture dite. Aucune écriture dans ces lignes."
+     602,
+     602,
+     "Décisions ouvertes (fin), ouverture d'écrans phase C (phaseCOeffnen), monde « Verbunden » : LN (lnRepository.list l.363), Unterkünfte et Lehren au clic (l.368-369), règles Unterkunft (l.387, lecture) pour la chaîne « neuer Auftrag ». probeQuellen assemble Schichten/Einweisungen/LN-Deckung/Kontrollen/Qualis/NK/Verlauf ; probeLaufen et paketVorbereiten (nachweisPaketVorbereiten + téléchargement JSON puis PDF, local, aucune écriture serveur). Rendu de l'identité (Nummer, Zeitraum, KW, A-Nr.). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+    ],
+    [
+     603,
+     902,
+     "Rendu : Schichten (60 lignes max, coupe dite), documents ordonnés KW/Typ avec ouverture, Kontrollen, LN (komplett/ohneLn/ohneRe), Material, Offene Entscheidungen, Audit-Probe (tableau + Mängel), chaîne KETTE_AUDIT_PROBE (AufgabenKetteBlock, chaque étape attend son Ja), Verbunden, Abschluss (ErsatzKetteHost KETTE_BAUSTELLENENDE), chaîne KETTE_NEUER_AUFTRAG + VorplanNeueBaustelle (clé zwilling:concept_reste_1213), boutons Checkliste / Kontrolle vorbereiten. Aucune écriture directe : les écritures sont dans les chaînes (lots ketten) ; les Ketten sont des Abläufe à Ja par étape, aucun niveau lu ici. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+    ],
+    [
+     903,
+     956,
+     "Relu par la coordination (tranche > 300 coupée) : bloc « Neue Baustelle aus dem Auftrag » (AufgabenKetteBlock KETTE_NEUER_AUFTRAG avec anr/baustelle/projekt, VorplanNeueBaustelle sous zwilling:concept_reste_1213), boutons Checkliste et Kontrolle vorbereiten (navigation seule), nombre de checklisten et version gelée, drapeau Akte inconnue, erreur de lecture dite. Aucune écriture dans ces lignes. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
   "src/modules/projekte/components/Checkliste.jsx": {
-   "lignes": 724,
+   "lignes": 726,
    "tranches": [
     [
      1,
      300,
-     "En-tête (Checkliste vivante par Akte et par Zeitraum, R35) : l'écran N'ÉCRIT RIEN, il rend ses gestes à l'hôte phasec (onAkteAnlegen, onEntwurfSpeichern, onPunktGeprueft…). ZeitraumWahl (l.121-181) choisit von/bis et appelle onZeitraum (standard = jours travaillés, recouvrement averti). OkKasten (l.235-296) : la case OK n'est cochée que par une personne ayant le droit, via ok.onPunktGeprueft(schluessel, !geprueft) ; sans Akte la case est désactivée (OK_OHNE_AKTE). Aucun automate ne coche : choix explicite contre l'autonomie."
+     "En-tête (Checkliste vivante par Akte et par Zeitraum, R35) : l'écran N'ÉCRIT RIEN, il rend ses gestes à l'hôte phasec (onAkteAnlegen, onEntwurfSpeichern, onPunktGeprueft…). ZeitraumWahl (l.121-181) choisit von/bis et appelle onZeitraum (standard = jours travaillés, recouvrement averti). OkKasten (l.235-296) : la case OK n'est cochée que par une personne ayant le droit, via ok.onPunktGeprueft(schluessel, !geprueft) ; sans Akte la case est désactivée (OK_OHNE_AKTE). Aucun automate ne coche : choix explicite contre l'autonomie. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     300,
-     599,
-     "Kontrolltabelle (tables A/B avec colonne OK), composant Checkliste : abgleich (checklisteAbgleich), bund (postfachDerGruppe), entwurf (checklisteEntwurf avec verbrauchIndex). Mehrdeutig : bouton par Akte confirmé par second clic → onAkteWaehlen ; ohne Akte → onAkteAnlegen(gruppe) « Akte anlegen und Entwurf erzeugen » ; sections A (JOSAN) / B (Fremdfirma) selon l'Auftrag du Baustellenkasten ; IST vide tant qu'aucun Verbrauch confirmé. Gestes tous délégués à PhaseCSchirme (lot phasec)."
+     301,
+     600,
+     "Kontrolltabelle (tables A/B avec colonne OK), composant Checkliste : abgleich (checklisteAbgleich), bund (postfachDerGruppe), entwurf (checklisteEntwurf avec verbrauchIndex). Mehrdeutig : bouton par Akte confirmé par second clic → onAkteWaehlen ; ohne Akte → onAkteAnlegen(gruppe) « Akte anlegen und Entwurf erzeugen » ; sections A (JOSAN) / B (Fremdfirma) selon l'Auftrag du Baustellenkasten ; IST vide tant qu'aucun Verbrauch confirmé. Gestes tous délégués à PhaseCSchirme (lot phasec). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     600,
-     600,
+     601,
+     601,
+     "Kontrolltabelle (tables A/B avec colonne OK), composant Checkliste : abgleich (checklisteAbgleich), bund (postfachDerGruppe), entwurf (checklisteEntwurf avec verbrauchIndex). Mehrdeutig : bouton par Akte confirmé par second clic → onAkteWaehlen ; ohne Akte → onAkteAnlegen(gruppe) « Akte anlegen und Entwurf erzeugen » ; sections A (JOSAN) / B (Fremdfirma) selon l'Auftrag du Baustellenkasten ; IST vide tant qu'aucun Verbrauch confirmé. Gestes tous délégués à PhaseCSchirme (lot phasec). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+    ],
+    [
+     602,
+     602,
      "Relu par la coordination (tranche > 300 coupée) : l.600 ferme la ligne d'en-tête du tableau (colonnes Anz., Status). Rendu seul, aucune écriture."
     ],
     [
-     600,
-     724,
-     "Personal-Anlage (statut geplant_unbestaetigt marqué), liste « Noch zu ergänzen » (Pflicht d'abord, ne sort pas tant que Pflicht manque), versions déjà sorties (ouvrir), bouton onEntwurfSpeichern « Entwurf in das Baustellen-Postfach legen / Neue Version aus dem aktuellen Plan erzeugen » (darfSchreiben, pas si mehrdeutig). Événement détectable : plan changé → nouvelle version possible ; rien ne la déclenche seul ici."
+     603,
+     726,
+     "Personal-Anlage (statut geplant_unbestaetigt marqué), liste « Noch zu ergänzen » (Pflicht d'abord, ne sort pas tant que Pflicht manque), versions déjà sorties (ouvrir), bouton onEntwurfSpeichern « Entwurf in das Baustellen-Postfach legen / Neue Version aus dem aktuellen Plan erzeugen » (darfSchreiben, pas si mehrdeutig). Événement détectable : plan changé → nouvelle version possible ; rien ne la déclenche seul ici. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -132,17 +147,17 @@
    ]
   },
   "src/modules/projekte/components/KontrolleVorbereiten.jsx": {
-   "lignes": 559,
+   "lignes": 562,
    "tranches": [
     [
      1,
-     280,
-     "Préparation du Kontrollbogen (portée Schicht/Besuch). l.146-196 : SUIVI AUTOMATIQUE — quand le Bogen vivant couvre la portée et que le plan a changé (nachfuehrEntscheid NACHZIEHEN), l'effet appelle seul onVorbereiten(..., nachfuehrung:true) = dokumentAblage.nachfuehren de l'hôte (trace Verlauf), une fois par contenu, marque libérée sur refus/échec ; coupé quand la clé dokument:nachfuehren_auf_kommando est AN (l.147). vorbereiten() manuel (toast « Kontrollbogen vorbereitet »), herunterladen, freigabeTat."
+     281,
+     "Préparation du Kontrollbogen (portée Schicht/Besuch). l.146-196 : SUIVI AUTOMATIQUE — quand le Bogen vivant couvre la portée et que le plan a changé (nachfuehrEntscheid NACHZIEHEN), l'effet appelle seul onVorbereiten(..., nachfuehrung:true) = dokumentAblage.nachfuehren de l'hôte (trace Verlauf), une fois par contenu, marque libérée sur refus/échec ; coupé quand la clé dokument:nachfuehren_auf_kommando est AN (l.147). vorbereiten() manuel (toast « Kontrollbogen vorbereitet »), herunterladen, freigabeTat. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     281,
-     559,
-     "QM-Freigabe de la Vorlage : freigeben (frage, confirmation) et zurueckziehen (motif obligatoire) → onFreigeben/onFreigabeZurueckziehen de l'hôte ; rendu du conflit de version, portée, jours, liste des manques avant le clic, Bogen déjà préparé (dit, pas bloqué), boutons Vorbereiten/Herunterladen, KontrolleErfassung et DokumentAnsicht (versions, envoi, signature). Écritures toutes chez l'hôte PhaseCSchirme ; aucune lecture de niveau."
+     282,
+     562,
+     "QM-Freigabe de la Vorlage : freigeben (frage, confirmation) et zurueckziehen (motif obligatoire) → onFreigeben/onFreigabeZurueckziehen de l'hôte ; rendu du conflit de version, portée, jours, liste des manques avant le clic, Bogen déjà préparé (dit, pas bloqué), boutons Vorbereiten/Herunterladen, KontrolleErfassung et DokumentAnsicht (versions, envoi, signature). Écritures toutes chez l'hôte PhaseCSchirme ; aucune lecture de niveau. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -177,12 +192,12 @@
    ]
   },
   "src/modules/projekte/components/LvDbPanel.jsx": {
-   "lignes": 285,
+   "lignes": 289,
    "tranches": [
     [
      1,
-     285,
-     "« LV einstellen » (clé projekte:lv_db_1208) : lit state:rechnreg, rechnungzuordnung, Nachträge ; speichern (l.44) = schreibGeste(projekteRepository.aendern) pour Vergabe/Auftraggeber (onBlur), G-Nummer par Los (validée gNummerFehler) et import JSON josan-lv/1 (aperçu lvDbVorschau puis lvDbAnwenden). NachtragAusLv : recherche de positions, Menge saisie ou reprise de l'Aufmaß (aufmassUeberSoll) ou « Vorschlag » (nachtragMindestMenge = plus petite quantité qui éteint l'alarme), Nachtragsposition neu avec EP « zur Freigabe » ; erfassen (l.193) → projekteRepository.nachtragErfassen. La règle d'un Nachtrag automatique existe déjà (Aufmaß/Vorschlag) mais n'est appliquée qu'au clic."
+     289,
+     "« LV einstellen » (clé projekte:lv_db_1208) : lit state:rechnreg, rechnungzuordnung, Nachträge ; speichern (l.44) = schreibGeste(projekteRepository.aendern) pour Vergabe/Auftraggeber (onBlur), G-Nummer par Los (validée gNummerFehler) et import JSON josan-lv/1 (aperçu lvDbVorschau puis lvDbAnwenden). NachtragAusLv : recherche de positions, Menge saisie ou reprise de l'Aufmaß (aufmassUeberSoll) ou « Vorschlag » (nachtragMindestMenge = plus petite quantité qui éteint l'alarme), Nachtragsposition neu avec EP « zur Freigabe » ; erfassen (l.193) → projekteRepository.nachtragErfassen. La règle d'un Nachtrag automatique existe déjà (Aufmaß/Vorschlag) mais n'est appliquée qu'au clic. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -237,12 +252,12 @@
    ]
   },
   "src/modules/projekte/components/MehrleistungenListe.jsx": {
-   "lignes": 48,
+   "lignes": 51,
    "tranches": [
     [
      1,
-     48,
-     "Pas 2 de l'Ablauf terrain : le Projektmanager voit les Mehrleistungen gemeldet du projet (offeneMehrleistungen) et « Als Nachtrag erfassen » → projekteRepository.nachtragErfassen (l.30, Nachtrag à 0 €) puis mehrleistungUebernehmen (l.31, lien nachtragId). Transformation mécanique sans montant : automatisable telle quelle."
+     51,
+     "Pas 2 de l'Ablauf terrain : le Projektmanager voit les Mehrleistungen gemeldet du projet (offeneMehrleistungen) et « Als Nachtrag erfassen » → projekteRepository.nachtragErfassen (l.30, Nachtrag à 0 €) puis mehrleistungUebernehmen (l.31, lien nachtragId). Transformation mécanique sans montant : automatisable telle quelle. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -252,12 +267,12 @@
     [
      1,
      180,
-     "Écrans du Nachtrag-Modell (clé projekte:nachtrag_modell_1203 et projekt.nachtragModell) : LvImportFeld, ModellSchalter (case posée par aendern, Leitung seule), Uebersicht par Los (Entwürfe, offen, überfällig, ohne Position, genehmigt…), Register (prix figé ou LV, « automatisch aus LN » non sauvegardé sous ln_stand_massgeblich_1211, « nachfassen » quand l'âge > nachfassenTage), début du panneau : modellStand/modellStandLn, istGf = nachtrag.entscheiden (l.164), speichern (l.166) = aendern."
+     "Écrans du Nachtrag-Modell (clé projekte:nachtrag_modell_1203 et projekt.nachtragModell) : LvImportFeld, ModellSchalter (case posée par aendern, Leitung seule), Uebersicht par Los (Entwürfe, offen, überfällig, ohne Position, genehmigt…), Register (prix figé ou LV, « automatisch aus LN » non sauvegardé sous ln_stand_massgeblich_1211, « nachfassen » quand l'âge > nachfassenTage), début du panneau : modellStand/modellStandLn, istGf = nachtrag.entscheiden (l.164), speichern (l.166) = aendern. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     180,
+     181,
      358,
-     "onLos (Abrufe, Rechnungs-Nr., Schlüssel par aendern) ; geste (l.188-215) : pas du circuit en série par nachtragStatus (l.209), motif obligatoire pour ablehnen/storno, Menge genehmigt contrôlée, confirmation frage pour les décisions ; uebernehmen du NT-Antrag (l.218-227) : nachtragErfassen (l.223) puis pas jusqu'à eingereicht (l.225, preiseFix). Onglets Cockpit (überfällig > nachfassenTage), Alarm-Zentrale, Nachträge (cartes à décider), NT-Antrag, Los (LN-Erfassung), LV, Parameter. « überfällig/nachfassen » est un événement de délai calculé que seule la vue montre."
+     "onLos (Abrufe, Rechnungs-Nr., Schlüssel par aendern) ; geste (l.188-215) : pas du circuit en série par nachtragStatus (l.209), motif obligatoire pour ablehnen/storno, Menge genehmigt contrôlée, confirmation frage pour les décisions ; uebernehmen du NT-Antrag (l.218-227) : nachtragErfassen (l.223) puis pas jusqu'à eingereicht (l.225, preiseFix). Onglets Cockpit (überfällig > nachfassenTage), Alarm-Zentrale, Nachträge (cartes à décider), NT-Antrag, Los (LN-Erfassung), LV, Parameter. « überfällig/nachfassen » est un événement de délai calculé que seule la vue montre. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -307,12 +322,12 @@
     [
      1,
      200,
-     "Wochenbericht par Baustelle et KW (défaut : semaine écoulée) : droits dokuRechte (projekte|nachtrag|plan|baustellen.write), lectures projektDokuRepository.lesen (l.85), state:hinweise, state:ln, Bautagebuch eintraegeFuerDoku ; dokuInhalt calculé au clic « Dokumentation erzeugen » ; speichern (l.106-117) → projektDokuRepository.speichern (l.110, nouvelle fassung si « Neu erstellen », ersetzt + grund) ; unterschreiben (l.118-125) → projektDokuRepository.unterschreiben (l.122, gèle la fassung, heure posée par le serveur) ; PDF/Drucken local. Le texte dit « montags nach dem Versand des LN » : une Frist hebdomadaire que rien ne déclenche."
+     "Wochenbericht par Baustelle et KW (défaut : semaine écoulée) : droits dokuRechte (projekte|nachtrag|plan|baustellen.write), lectures projektDokuRepository.lesen (l.85), state:hinweise, state:ln, Bautagebuch eintraegeFuerDoku ; dokuInhalt calculé au clic « Dokumentation erzeugen » ; speichern (l.106-117) → projektDokuRepository.speichern (l.110, nouvelle fassung si « Neu erstellen », ersetzt + grund) ; unterschreiben (l.118-125) → projektDokuRepository.unterschreiben (l.122, gèle la fassung, heure posée par le serveur) ; PDF/Drucken local. Le texte dit « montags nach dem Versand des LN » : une Frist hebdomadaire que rien ne déclenche. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     200,
+     201,
      398,
-     "Rendu : carte vide avec « Dokumentation erzeugen », feuille (en-tête, méta, alerte « veraltet » quand le plan a changé depuis l'enregistrement l.232, « eingefroren » après signature), rubriques Personal/Anmerkungen/Anweisungen/Material/Bautagebuch/LN/Nachträge/Abweichungen, zones de signature éditables, pad de signature (nom, fonction, image), boutons Speichern / Neu erstellen / PDF / Drucken, fassungen antérieures. Aucune cloche ni Verlauf client ; aucun niveau lu."
+     "Rendu : carte vide avec « Dokumentation erzeugen », feuille (en-tête, méta, alerte « veraltet » quand le plan a changé depuis l'enregistrement l.232, « eingefroren » après signature), rubriques Personal/Anmerkungen/Anweisungen/Material/Bautagebuch/LN/Nachträge/Abweichungen, zones de signature éditables, pad de signature (nom, fonction, image), boutons Speichern / Neu erstellen / PDF / Drucken, fassungen antérieures. Aucune cloche ni Verlauf client ; aucun niveau lu. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -342,42 +357,42 @@
     [
      1,
      150,
-     "Imports (lnVersand, Doku, Tracker, Machbarkeit, LvLose, NachtragModell, ProjektLnModus, behinderungKandidaten, commande befehlNachtragEinreichen), BudgetBalken (pourcentage non plafonné, ohnePreis), IstKopf (Ist korrigiert), ZahlBlock, MetaZahl ; début du composant ProjekteBereich(data, drole, akteur…). Écran du Projektmanager (n°108). Aucune écriture dans cette tranche."
+     "Imports (lnVersand, Doku, Tracker, Machbarkeit, LvLose, NachtragModell, ProjektLnModus, behinderungKandidaten, commande befehlNachtragEinreichen), BudgetBalken (pourcentage non plafonné, ohnePreis), IstKopf (Ist korrigiert), ZahlBlock, MetaZahl ; début du composant ProjekteBereich(data, drole, akteur…). Écran du Projektmanager (n°108). Aucune écriture dans cette tranche. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     150,
+     151,
      300,
      "Acteur nommé (akteurPerson), droits : darfSchreiben = nachtrag (l.154), darfProjekt = projekte (l.159), darfEntscheiden = nachtrag_entscheiden (l.162) ; requête PROJEKTE_QK (l.165-167 : liste, nachtraege, kataloge — lectures — + lnStand et Bautagebuch sous clés) ; calculs ist/planIst (lnIst), budgetStand, nachtragKandidaten (l.214, règle qui DÉTECTE les candidats : Mehrstunden, Verlängerung, Personal, Behinderungen), budgetHinweis, unbekannteNummern (l.223), baustellenRegister. uebernehmen (l.247-255) : aendern (l.249) rattache A-Nr/Baustellen d'un Vorschlag ; anlegen (l.257-273) : projekteRepository.anlegen (l.261), doublon dit ; sollSetzen (l.278-281) : aendern (l.280) via schreibGeste."
     ],
     [
-     300,
+     301,
      450,
-     "zuordnungEntfernen (frage puis sollSetzen) ; projektLoeschen (frage LÖSCHEN + motif → projekteRepository.loeschen l.339, Papierkorb serveur) ; projektArchivieren (l.343, aendern archiviert ; « sein LV-Alarm schweigt ») ; erfassen (l.344-354) : nachtragErfassen (l.346) d'un candidat ; statusSetzen (l.355-412) : pas du circuit par la commande befehlNachtragEinreichen (l.407, lib/befehle.metier.js, hors extracteur), frage « Bist du sicher? » pour genehmigt/abgelehnt/abgerechnet (Rechnungs-Nr. obligatoire)/storniert, Mengen genehmigt sous tracker ; pdf/projektPdf (export local). Étage 1 : liste, ModulKopf, compteur de Nachträge offen."
+     "zuordnungEntfernen (frage puis sollSetzen) ; projektLoeschen (frage LÖSCHEN + motif → projekteRepository.loeschen l.339, Papierkorb serveur) ; projektArchivieren (l.343, aendern archiviert ; « sein LV-Alarm schweigt ») ; erfassen (l.344-354) : nachtragErfassen (l.346) d'un candidat ; statusSetzen (l.355-412) : pas du circuit par la commande befehlNachtragEinreichen (l.407, lib/befehle.metier.js, hors extracteur), frage « Bist du sicher? » pour genehmigt/abgelehnt/abgerechnet (Rechnungs-Nr. obligatoire)/storniert, Mengen genehmigt sous tracker ; pdf/projektPdf (export local). Étage 1 : liste, ModulKopf, compteur de Nachträge offen. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     450,
+     451,
      580,
-     "Formulaire « Neues Projekt » (Titel, Kunde, Projekt-Nr., A-Nummern, Share-ID, SAP, von, bis, Budget ; ProjektVorlageNotiz du jumeau Q6) → anlegen ; liste des projets (tri, filtre Kunde, PjpListe premium) avec budgetStand par ligne, Nachträge offen, Soll/Ist/Abweichung. Vorschläge « Nummern im Plan OHNE Projekt — übernehmen legt das Projekt an (nichts geschieht automatisch) » (l.574) : événement détecté (unbekannteNummern) que l'homme doit cliquer."
+     "Formulaire « Neues Projekt » (Titel, Kunde, Projekt-Nr., A-Nummern, Share-ID, SAP, von, bis, Budget ; ProjektVorlageNotiz du jumeau Q6) → anlegen ; liste des projets (tri, filtre Kunde, PjpListe premium) avec budgetStand par ligne, Nachträge offen, Soll/Ist/Abweichung. Vorschläge « Nummern im Plan OHNE Projekt — übernehmen legt das Projekt an (nichts geschieht automatisch) » (l.574) : événement détecté (unbekannteNummern) que l'homme doit cliquer. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     580,
+     581,
      709,
-     "Baustellen-Register (Kunde → Projekt-Nr → A-Nr, recherche) en lecture ; Preiskatalog je Kunde : katalogSetzen au blur (l.655, droit projekte). Montage LnVersandSchirm (onglet LN-Versand) et ProjektDokuModul. Étage 2 (un projet) : en-tête, PDF, Löschen (l.682 est un COMMENTAIRE citant loeschen()), Archivieren, faits du projet (Kunde, pnr, Share-ID, SAP, A-Nr, Zeitraum)."
+     "Baustellen-Register (Kunde → Projekt-Nr → A-Nr, recherche) en lecture ; Preiskatalog je Kunde : katalogSetzen au blur (l.655, droit projekte). Montage LnVersandSchirm (onglet LN-Versand) et ProjektDokuModul. Étage 2 (un projet) : en-tête, PDF, Löschen (l.682 est un COMMENTAIRE citant loeschen()), Archivieren, faits du projet (Kunde, pnr, Share-ID, SAP, A-Nr, Zeitraum). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
      710,
      860,
-     "Kennzahlen (Budget, Soll, Ist, Abweichung, Verbraucht, Rest), budgetWarnung (pilotage, sans proposer d'avenant), Forecast (projektForecast : Restbudget, möglich bis, Budget überschritten) ; MachbarkeitPanel et LvLosePanel (darf=projekte, darfNachtrag=nachtrag, darfLeitung=istAdmin → sonder.vollzugriff master/chefin src/lib/roles.js:832) avec modellExtras (PDF, abgerechnet, Bearbeiten, Zahlung, Nachweis) ; ProjektDokumentation sous clé. Baustellen du projet : retrait (zuordnungEntfernen), Vorschläge « nichts geschieht automatisch » (l.809) → uebernehmen, rattachement à la main (sollSetzen). SOLL : Budget, Personal, Anforderungen au blur (sollSetzen)."
+     "Kennzahlen (Budget, Soll, Ist, Abweichung, Verbraucht, Rest), budgetWarnung (pilotage, sans proposer d'avenant), Forecast (projektForecast : Restbudget, möglich bis, Budget überschritten) ; MachbarkeitPanel et LvLosePanel (darf=projekte, darfNachtrag=nachtrag, darfLeitung=istAdmin → sonder.vollzugriff master/chefin src/lib/roles.js:832) avec modellExtras (PDF, abgerechnet, Bearbeiten, Zahlung, Nachweis) ; ProjektDokumentation sous clé. Baustellen du projet : retrait (zuordnungEntfernen), Vorschläge « nichts geschieht automatisch » (l.809) → uebernehmen, rattachement à la main (sollSetzen). SOLL : Budget, Personal, Anforderungen au blur (sollSetzen). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     860,
+     861,
      1010,
-     "Zeitraum von/bis, grille Soll/Preis/Ist-Korrektur par fonction (ou SollLvMatrix sous clé), Material Soll — tout par sollSetzen (aendern l.280) au blur si changé ; ProjektLnModus (darf=istAdmin). VERLAUF par KW/Monat/Jahr avec lien Postfach. NACHTRAG-KANDIDATEN (hors modèle) : nachtragErkennen (Mehrstunden, Verlängerung, Personen, Kundenänderungen) en constats « gemessen/Hinweis » puis liste kandidaten avec Begründung — « Die Maschine erkennt, der Mensch entscheidet » : la règle de détection existe, l'erfassen attend le clic."
+     "Zeitraum von/bis, grille Soll/Preis/Ist-Korrektur par fonction (ou SollLvMatrix sous clé), Material Soll — tout par sollSetzen (aendern l.280) au blur si changé ; ProjektLnModus (darf=istAdmin). VERLAUF par KW/Monat/Jahr avec lien Postfach. NACHTRAG-KANDIDATEN (hors modèle) : nachtragErkennen (Mehrstunden, Verlängerung, Personen, Kundenänderungen) en constats « gemessen/Hinweis » puis liste kandidaten avec Begründung — « Die Maschine erkennt, der Mensch entscheidet » : la règle de détection existe, l'erfassen attend le clic. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     1010,
+     1011,
      1202,
-     "Bouton « Als Nachtrag erfassen » (erfassen → l.346). Section NACHTRÄGE : nachtragUebersicht (dort/vieux erfasst), saisie libre (l.1050 nachtragErfassen, Los obligatoire sous tracker), MehrleistungenListe, TrackerRegister, cartes par Nachtrag : pas possibles (nachtragNaechste filtré par darfEntscheiden), Grund der Entscheidung, Menge genehmigt, boutons → statusSetzenEinmal (commande befehlNachtragEinreichen, hors extracteur), PDF, NachtragBearbeiten (l.1157-1197 : nachtragAendern l.1189 avec nurGeaendert, statuts erfasst/Prüfung), NachtragZahlung/Nachweis/TerrainKarte, motif de décision relu. Aucun niveau lu."
+     "Bouton « Als Nachtrag erfassen » (erfassen → l.346). Section NACHTRÄGE : nachtragUebersicht (dort/vieux erfasst), saisie libre (l.1050 nachtragErfassen, Los obligatoire sous tracker), MehrleistungenListe, TrackerRegister, cartes par Nachtrag : pas possibles (nachtragNaechste filtré par darfEntscheiden), Grund der Entscheidung, Menge genehmigt, boutons → statusSetzenEinmal (commande befehlNachtragEinreichen, hors extracteur), PDF, NachtragBearbeiten (l.1157-1197 : nachtragAendern l.1189 avec nurGeaendert, statuts erfasst/Prüfung), NachtragZahlung/Nachweis/TerrainKarte, motif de décision relu. Aucun niveau lu. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -397,7 +412,7 @@
     [
      1,
      82,
-     "Onglet Alarm-Zentrale du Tracker en lecture : blocs par Los, Handlungsbedarf (top 3 + RE offen) calculé par alarmZentrale ; les seuls boutons sont onAktion « beantragen » / « nachfassen » qui ouvrent le NT-Antrag ou rappellent l'échéance — aucun geste écrit ici, le « nachfassen » ne pousse rien vers le client."
+     "Onglet Alarm-Zentrale du Tracker en lecture : blocs par Los, Handlungsbedarf (top 3 + RE offen) calculé par alarmZentrale ; les seuls boutons sont onAktion « beantragen » / « nachfassen » qui ouvrent le NT-Antrag ou rappellent l'échéance — aucun geste écrit ici, le « nachfassen » ne pousse rien vers le client. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -407,7 +422,7 @@
     [
      1,
      132,
-     "Formulaire NT-Antrag : J proposé = max(NT-Vorschlag E6, NT-Bedarf) ; « übernehmen » appelle onUebernehmen ou projekteRepository.nachtragErfassen (l.56 : typ budget, ref lv:<losId>, clientRequestId ntantrag-<uid> contre le doublon) ; le PDF (export.ntAntragPdf) fige la date au premier PDF (E11). Le Nachtrag naît « erfasst » : l'envoi au client reste un pas humain."
+     "Formulaire NT-Antrag : J proposé = max(NT-Vorschlag E6, NT-Bedarf) ; « übernehmen » appelle onUebernehmen ou projekteRepository.nachtragErfassen (l.56 : typ budget, ref lv:<losId>, clientRequestId ntantrag-<uid> contre le doublon) ; le PDF (export.ntAntragPdf) fige la date au premier PDF (E11). Le Nachtrag naît « erfasst » : l'envoi au client reste un pas humain. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -417,7 +432,7 @@
     [
      1,
      59,
-     "Tuiles du Cockpit (Budget, Bezahlt, Rest, % Rest, RE offen, Alarme) et TrackerLoseVergleich (l.56) ; le statut total dit « keine Glocke, nur zur Information » (E7) : lecture pure, aucun signal sortant, la cloche vient seulement de LvWaechter."
+     "Tuiles du Cockpit (Budget, Bezahlt, Rest, % Rest, RE offen, Alarme) et TrackerLoseVergleich (l.56) ; le statut total dit « keine Glocke, nur zur Information » (E7) : lecture pure, aucun signal sortant, la cloche vient seulement de LvWaechter. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -432,17 +447,17 @@
    ]
   },
   "src/modules/projekte/components/TrackerLos.jsx": {
-   "lignes": 268,
+   "lignes": 270,
    "tranches": [
     [
      1,
-     150,
-     "KPI du Los et tables des positions ; la saisie LN (Bemerkung, Rechnung brutto, Bezahlt am) part par onSpeichern(lnFeldPatch) l.125 = projekteRepository.aendern de LvLosePanel:249 / NachtragModellPanel:166 ; sous clé projekte:ln_zeile_korrigieren_1204 la correction (l.132-145) et l'entfernen (l.149-153) passent par geschuetzt() qui refuse si la ligne a changé entre-temps."
+     152,
+     "KPI du Los et tables des positions ; la saisie LN (Bemerkung, Rechnung brutto, Bezahlt am) part par onSpeichern(lnFeldPatch) l.125 = projekteRepository.aendern de LvLosePanel:249 / NachtragModellPanel:166 ; sous clé projekte:ln_zeile_korrigieren_1204 la correction (l.132-145) et l'entfernen (l.149-153) passent par geschuetzt() qui refuse si la ligne a changé entre-temps. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     151,
-     268,
-     "Rendu : tableau des LN avec bouton « Korrigieren » (l.217), panneau de correction (l.236-260) avec confirmation « Ja, entfernen » et rappel « Die Änderung steht im Verlauf des Projekts » ; sous rechnungBezahltAn « Bezahlt am » est lu de la Zuordnung (rechnreg) et non saisi : le paiement n'est saisi qu'une fois."
+     153,
+     270,
+     "Rendu : tableau des LN avec bouton « Korrigieren » (l.217), panneau de correction (l.236-260) avec confirmation « Ja, entfernen » et rappel « Die Änderung steht im Verlauf des Projekts » ; sous rechnungBezahltAn « Bezahlt am » est lu de la Zuordnung (rechnreg) et non saisi : le paiement n'est saisi qu'une fois. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -462,7 +477,7 @@
     [
      1,
      195,
-     "« Lose im Vergleich » et un bloc par Los (6 KPI, graphique Bezahlt/Rest/Alarmgrenze, Handlungsbedarf via handlungsbedarf(bloc) l.162) ; lecture seule déclarée l.9 et vérifiée : seul état local losAuf (replier/déplier) ; badges « NT beantragen/nachfassen » rouges mais sans bouton ni cloche."
+     "« Lose im Vergleich » et un bloc par Los (6 KPI, graphique Bezahlt/Rest/Alarmgrenze, Handlungsbedarf via handlungsbedarf(bloc) l.162) ; lecture seule déclarée l.9 et vérifiée : seul état local losAuf (replier/déplier) ; badges « NT beantragen/nachfassen » rouges mais sans bouton ni cloche. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -482,7 +497,7 @@
     [
      1,
      40,
-     "Saisie de la Menge genehmigt au pas « genehmigt » (ProjekteBereich:1109, NachtragModellPanel:305) ; préremplie avec la Menge demandée, contrôlée par mengenGenehmigtAnwenden ; aucune écriture : la commande nachtragEinreichen (src/lib/befehle.metier.js:214) transmet mengenGenehmigt."
+     "Saisie de la Menge genehmigt au pas « genehmigt » (ProjekteBereich:1109, NachtragModellPanel:305) ; préremplie avec la Menge demandée, contrôlée par mengenGenehmigtAnwenden ; aucune écriture : la commande nachtragEinreichen (src/lib/befehle.metier.js:214) transmet mengenGenehmigt. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -552,12 +567,12 @@
     [
      1,
      96,
-     "nachtragDokument : PDF d'un Nachtrag pour le client (Kunde, Projekt-Nr., Share-ID, SAP, A-Nummern, statut en mot) ; sous P16 le Betreff ne montre pas le nom du salarié ; projektDokument : Soll/Ist par période, se tait sans prix. Production de documents, aucune écriture ni envoi : l'envoi au client reste hors app."
+     "nachtragDokument : PDF d'un Nachtrag pour le client (Kunde, Projekt-Nr., Share-ID, SAP, A-Nummern, statut en mot) ; sous P16 le Betreff ne montre pas le nom du salarié ; projektDokument : Soll/Ist par période, se tait sans prix. Production de documents, aucune écriture ni envoi : l'envoi au client reste hors app. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
      97,
      188,
-     "ntAntragDokument (paysage, toutes les lignes du LV, ▶ sur les demandées, NETTO/MwSt/BRUTTO, signatures) ; ntAntragPdf (l.163) ÉCRIT : au premier PDF d'un Nachtrag enregistré il appelle projekteRepository.antragDatumFestschreiben (l.166-167 → repository.js:855, Verlauf nachtrag_antrag_datum l.870, porte nachtrag l.875) — un PDF ouvert « pour voir » fige la date ; nachweisSatzPn08 dit ce qui manque au Nachweis."
+     "ntAntragDokument (paysage, toutes les lignes du LV, ▶ sur les demandées, NETTO/MwSt/BRUTTO, signatures) ; ntAntragPdf (l.163) ÉCRIT : au premier PDF d'un Nachtrag enregistré il appelle projekteRepository.antragDatumFestschreiben (l.166-167 → repository.js:855, Verlauf nachtrag_antrag_datum l.870, porte nachtrag l.875) — un PDF ouvert « pour voir » fige la date ; nachweisSatzPn08 dit ce qui manque au Nachweis. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -587,22 +602,22 @@
    ]
   },
   "src/modules/projekte/lnVersand/LnVersandSchirm.jsx": {
-   "lignes": 437,
+   "lignes": 434,
    "tranches": [
     [
      1,
-     143,
-     "Écran LN-Versand (clé ln:mail_ms_1203) : portée Standard ou projet Büro ; écriture réservée à istAdmin (l.84), envoi à sonder.ln_mail_senden (l.85) ; schreiben() (l.113) relit après écriture et traduit 23514/23505/42501 en mots. Le serveur ne laisse partir que des LN freigegeben (l.6)."
+     145,
+     "Écran LN-Versand (clé ln:mail_ms_1203) : portée Standard ou projet Büro ; écriture réservée à istAdmin (l.84), envoi à sonder.ln_mail_senden (l.85) ; schreiben() (l.113) relit après écriture et traduit 23514/23505/42501 en mots. Le serveur ne laisse partir que des LN freigegeben (l.6). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     144,
-     300,
+     146,
+     302,
      "Absender (anlegen l.177, abwesend/aktiv l.168-169 → absenderAendern, testmail l.152), Zuständig/Vertretung, Empfänger (adressenLesen contrôle la forme), Standardnachricht (variables, vorschau réelle l.233), Zeitplan (rythme, jour, heure Berlin, période, « Später freigegebene LN » sofort/nächster Termin, erinnerung_tage, pausiert) → einstellungenSpeichern ; le Zeitplan est la borne que lit le cron ln-mail."
     ],
     [
-     301,
-     437,
-     "Verlauf : « Jetzt versenden » / « Erneut senden » (motif ≥ 3 caractères) → lnMailAufruf l.313 ; « Verpasste Termine — Versand nachholen? » : « Nichts geht ohne Entscheidung raus » (l.344) — un Termin manqué ne se rattrape pas seul ; Rückläufe vorschlag/zuordnen : « Unterschrift Bauüberwacher vorhanden ✓ » pose le PDF au LN (dokumentAblage.rueckgabe, lot dokument) puis eingangErledigen bestaetigt ; StandListe par KW (clé ln:offenbach_signal_1208)."
+     303,
+     434,
+     "Verlauf : « Jetzt versenden » / « Erneut senden » (motif ≥ 3 caractères) → lnMailAufruf l.313 ; « Verpasste Termine — Versand nachholen? » : « Nichts geht ohne Entscheidung raus » (l.344) — un Termin manqué ne se rattrape pas seul ; Rückläufe vorschlag/zuordnen : « Unterschrift Bauüberwacher vorhanden ✓ » pose le PDF au LN (dokumentAblage.rueckgabe, lot dokument) puis eingangErledigen bestaetigt ; StandListe par KW (clé ln:offenbach_signal_1208). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -712,27 +727,27 @@
     [
      1,
      250,
-     "Logique pure du module : statuts du Nachtrag (erfasst → pruefung → eingereicht → genehmigt/abgelehnt → abgerechnet, storniert), types de candidats, preisVon, gehoertZuProjekt (Pnr, A-Nr., nom), projektIstRand, baustellenVorschlaegeFuerProjekt (« jamais automatique — n°34 »), projektIst depuis weekEinsaetze (src/lib/woche.js, paie : NON ouvert) ; un Ausfall bezahlt lit e.wirk.lohn (champ paie, noté sans lecture)."
+     "Logique pure du module : statuts du Nachtrag (erfasst → pruefung → eingereicht → genehmigt/abgelehnt → abgerechnet, storniert), types de candidats, preisVon, gehoertZuProjekt (Pnr, A-Nr., nom), projektIstRand, baustellenVorschlaegeFuerProjekt (« jamais automatique — n°34 »), projektIst depuis weekEinsaetze (src/lib/woche.js, paie : NON ouvert) ; un Ausfall bezahlt lit e.wirk.lohn (champ paie, noté sans lecture). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     250,
+     251,
      500,
      "Matériel exclu les jours sans sortie (keinMaterialAusgang), mitIstKorrektur et periodenKorrigiert (PN-19), budgetStand (seuls genehmigt/abgerechnet élargissent le cadre), nachtragKandidaten (l.414) : heures > Soll, fonction hors Soll, matériel, hors Zeitraum, Ausfall, Behinderung (clé n3) — « la machine détecte, l'homme décide (règle n°34) » : rien n'est créé, la ref bloque le doublon."
     ],
     [
-     500,
+     501,
      724,
-     "budgetHinweis (alerte 80 %/überschritten, jamais candidat : décision 13.08), naechsteNachtragNr, baustellenRegister (fusion transitive nom/A-Nr./Pnr), unbekannteNummern (l.639 : numéros du plan sans projet — « Vorschlag, jamais automatique ») , refs stables, mémoïsation. Aucune écriture : toutes les détections de candidats sont ici, aucune n'a d'exécuteur."
+     "budgetHinweis (alerte 80 %/überschritten, jamais candidat : décision 13.08), naechsteNachtragNr, baustellenRegister (fusion transitive nom/A-Nr./Pnr), unbekannteNummern (l.639 : numéros du plan sans projet — « Vorschlag, jamais automatique ») , refs stables, mémoïsation. Aucune écriture : toutes les détections de candidats sont ici, aucune n'a d'exécuteur. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
   "src/modules/projekte/lvCockpit.js": {
-   "lignes": 50,
+   "lignes": 57,
    "tranches": [
     [
      1,
-     50,
-     "lvCockpitLesen lit state:projekte, state:rechnreg, la Zuordnung (module ln) et state:nachtraege ; lvCockpitStand compte Lose, Lose en alarme, positions en alarme, dépassements et le Los le plus juste — source de LvWaechter et de la tuile GF ; lecture pure."
+     57,
+     "lvCockpitLesen lit state:projekte, state:rechnreg, la Zuordnung (module ln) et state:nachtraege ; lvCockpitStand compte Lose, Lose en alarme, positions en alarme, dépassements et le Los le plus juste — source de LvWaechter et de la tuile GF ; lecture pure. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -742,7 +757,7 @@
     [
      1,
      186,
-     "Clé projekte:lv_db_1208 : lecture du format josan-lv/1 (G-Nummer, positions OZ, EP, GB), contrôle au centime (Menge × EP = GB, sommes), aperçu lvDbVorschau (neu / aktualisiert, EP et Menge changés, positions hors LV) — rien n'est écrit ici."
+     "Clé projekte:lv_db_1208 : lecture du format josan-lv/1 (G-Nummer, positions OZ, EP, GB), contrôle au centime (Menge × EP = GB, sommes), aperçu lvDbVorschau (neu / aktualisiert, EP et Menge changés, positions hors LV) — rien n'est écrit ici. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
      187,
@@ -858,6 +873,116 @@
      8,
      17,
      "let QUELLE = null ; zieleQuellePorteSetzen(fn) pose la source si c'est une fonction, sinon la retire ; zieleQuelleLesen(drole) : porte posée → Promise de QUELLE(drole), sinon Promise.resolve(null) ; zieleQuelleGesetzt() pour les bancs. Aucune écriture, aucune lecture réseau ici."
+    ]
+   ]
+  },
+  "src/modules/projekte/aktenAbfrage.js": {
+   "lignes": 33,
+   "tranches": [
+    [
+     1,
+     33,
+     "Neuf, lu en entier le 23.12 : une lecture tombée sans dernier état connu lève au lieu de rendre « keine Akte » ; lecture seule."
+    ]
+   ]
+  },
+  "src/modules/projekte/components/AbrufRechnungVorschlag.jsx": {
+   "lignes": 28,
+   "tranches": [
+    [
+     1,
+     28,
+     "Neuf, lu en entier le 23.12 : clé projekte:abruf_rechnung_vorschlag_1223 (AUS = null) : propose la facture confirmée pour un LN ; le clic passe par onLos de l'hôte, un seul envoi à la fois ; lecture tombée : pas de proposition."
+    ]
+   ]
+  },
+  "src/modules/projekte/components/KandidatenListe.jsx": {
+   "lignes": 48,
+   "tranches": [
+    [
+     1,
+     48,
+     "Neuf, lu en entier le 23.12 : les candidats Nachtrag en groupes repliés, vingt à la fois, et « Alle zeigen » avec le nombre ; affichage seul."
+    ]
+   ]
+  },
+  "src/modules/projekte/components/ProjektAuftrag.jsx": {
+   "lignes": 72,
+   "tranches": [
+    [
+     1,
+     72,
+     "Neuf, lu en entier le 23.12 : art et priorité du contrat d'un projet, clé planspiel:konzept_auftrag_daten_1222 chez l'hôte ; boutons seulement pour qui peut écrire et après une lecture réussie ; refus affiché ; une écriture : vertragsdatenSpeichern."
+    ]
+   ]
+  },
+  "src/modules/projekte/components/ProjektStammdaten.jsx": {
+   "lignes": 29,
+   "tranches": [
+    [
+     1,
+     29,
+     "Neuf, lu en entier le 23.12 : corrige titre, client, numéros d'un projet ; n'envoie que les champs changés ; refusé, la saisie reste."
+    ]
+   ]
+  },
+  "src/modules/projekte/kandidatenGruppen.js": {
+   "lignes": 54,
+   "tranches": [
+    [
+     1,
+     54,
+     "Neuf, lu en entier le 23.12 : range les candidats nés d'une Schicht par type et Baustelle au-delà de trois ; rien n'est retiré ni recalculé ; pur."
+    ]
+   ]
+  },
+  "src/modules/projekte/lnVersand/LnVersandLage.jsx": {
+   "lignes": 137,
+   "tranches": [
+    [
+     1,
+     137,
+     "Neuf, lu en entier le 23.12 : l'état de l'envoi des LN par projet, lu par la fonction de bord ; panne, droit refusé et rien : trois phrases ; le oui part avec la liste vue et l'état vu ; envoi et oui seulement si darfSenden."
+    ]
+   ]
+  },
+  "src/modules/projekte/lnVersand/lnMailLage.js": {
+   "lignes": 158,
+   "tranches": [
+    [
+     1,
+     158,
+     "Neuf, lu en entier le 23.12 : pourquoi rien n'est parti et où le régler : manques, LN qui bloquent, oui « immer » ou « einmal » ; un Termin manqué ne part jamais seul ; aucun nom ni adresse dans le résultat d'un passage ; pur."
+    ]
+   ]
+  },
+  "src/modules/projekte/lnVersand/lnRuecklauf.js": {
+   "lignes": 16,
+   "tranches": [
+    [
+     1,
+     16,
+     "Neuf, lu en entier le 23.12 : un retour signé est rangé d'abord, marqué « bestätigt » ensuite ; un refus lève et rien n'est marqué ; les portes lui sont données par l'appelant."
+    ]
+   ]
+  },
+  "src/modules/projekte/lnVersand/lnVersandLageText.js": {
+   "lignes": 43,
+   "tranches": [
+    [
+     1,
+     43,
+     "Neuf, lu en entier le 23.12 : phrases du dernier passage et état de secours tiré des seuls réglages (le oui n'y est pas jugé) ; pur."
+    ]
+   ]
+  },
+  "src/modules/projekte/handlungsbedarf.js": {
+   "lignes": 39,
+   "tranches": [
+    [
+     1,
+     39,
+     "Neuf, lu en entier le 23.12 : les trois positions les plus pressantes d'un Los et la première facture non payée, sorties mot pour mot d'alarmZentrale.js pour couper un cycle ; sans prognose, le dit ; pur."
     ]
    ]
   }
@@ -1104,7 +1229,7 @@
      "liest": [
       "src/modules/projekte/lvLose.js (lvAlarme, nachtragVorschlagAusLos)",
       "src/modules/projekte/lvNachtragTuer.js (laufenderLosNachtragFrisch)",
-      "src/modules/projekte/alarmZentrale.js:52 (handlung JETZT)"
+      "src/modules/projekte/alarmZentrale.js:48 (handlung JETZT)"
      ],
      "schwelle": "Handlung « ➜ NT jetzt beantragen » (alarmZentrale.js:54) ET aucun Nachtrag du Los erfasst/pruefung/eingereicht",
      "sichtbar": "Nachtrag au statut erfasst dans la liste + cloche au projektmanager « Nachtrag automatisch erfasst — prüfen »",
@@ -1140,14 +1265,14 @@
   {
    "id": "projekte.lvDbStammdatenSetzen",
    "titre_de": "LV einstellen: Vergabe, Auftraggeber, G-Nummer, LV-Import (JSON)",
-   "fichier_ligne": "src/modules/projekte/components/LvDbPanel.jsx:44",
+   "fichier_ligne": "src/modules/projekte/components/LvDbPanel.jsx:46",
    "appels": [
-    "src/modules/projekte/components/LvDbPanel.jsx:44"
+    "src/modules/projekte/components/LvDbPanel.jsx:46"
    ],
    "autres_lieux": [
-    "src/modules/projekte/components/LvDbPanel.jsx:70",
-    "src/modules/projekte/components/LvDbPanel.jsx:86",
-    "src/modules/projekte/components/LvDbPanel.jsx:118"
+    "src/modules/projekte/components/LvDbPanel.jsx:74",
+    "src/modules/projekte/components/LvDbPanel.jsx:90",
+    "src/modules/projekte/components/LvDbPanel.jsx:122"
    ],
    "ecrit": [
     {
@@ -1155,7 +1280,7 @@
      "cible": "state:projekte (vertrag.*, lose[].gNummer, lose[].lv via lvDbAnwenden)"
     }
    ],
-   "ecran": "LvDbPanel src/modules/projekte/components/LvDbPanel.jsx:46 (sous projekte:lv_db_1208)",
+   "ecran": "LvDbPanel src/modules/projekte/components/LvDbPanel.jsx:48 (sous projekte:lv_db_1208)",
    "bouton": "champs (onBlur) / « Übernehmen » de l'import JSON",
    "declencheur": "clic",
    "suivants": [
@@ -1177,7 +1302,7 @@
     },
     {
      "type": "toast",
-     "ou": "src/modules/projekte/components/LvDbPanel.jsx:121",
+     "ou": "src/modules/projekte/components/LvDbPanel.jsx:125",
      "quoi": "LV übernommen",
      "devrait": false
     }
@@ -1186,7 +1311,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "saisie des Stammdaten / fichier JSON josan-lv/1",
-    "erkannt": "src/modules/projekte/components/LvDbPanel.jsx:104",
+    "erkannt": "src/modules/projekte/components/LvDbPanel.jsx:108",
     "brancher": ""
    },
    "signal_aus": "Verlauf projekt_geaendert ; toast",
@@ -1231,9 +1356,9 @@
   {
    "id": "projekte.nachtragAusLvErfassen",
    "titre_de": "Nachtrag aus LV erfassen (Positionen, Aufmaß, Nachtragsposition neu)",
-   "fichier_ligne": "src/modules/projekte/components/LvDbPanel.jsx:193",
+   "fichier_ligne": "src/modules/projekte/components/LvDbPanel.jsx:197",
    "appels": [
-    "src/modules/projekte/components/LvDbPanel.jsx:193"
+    "src/modules/projekte/components/LvDbPanel.jsx:197"
    ],
    "ecrit": [
     {
@@ -1241,7 +1366,7 @@
      "cible": "state:nachtraege (erfasst ; positions neu avec preisFreigabe offen)"
     }
    ],
-   "ecran": "NachtragAusLv src/modules/projekte/components/LvDbPanel.jsx:174",
+   "ecran": "NachtragAusLv src/modules/projekte/components/LvDbPanel.jsx:178",
    "bouton": "« Nachtrag erfassen »",
    "declencheur": "clic",
    "suivants": [
@@ -1262,7 +1387,7 @@
     },
     {
      "type": "cloche",
-     "ou": "src/modules/projekte/components/LvDbPanel.jsx:211",
+     "ou": "src/modules/projekte/components/LvDbPanel.jsx:215",
      "quoi": "EP zur Freigabe: nur ein Hinweis auf dem Bildschirm, keine Glocke an die Person, die den Preis festlegt",
      "devrait": true
     }
@@ -1271,7 +1396,7 @@
    "ereignis": {
     "art": "signal",
     "was": "position Aufmaß > Soll (aufmassUeberSoll) ou stufe nachtrag/erschoepft/ueber",
-    "erkannt": "src/modules/projekte/components/LvDbPanel.jsx:235 (affichage)",
+    "erkannt": "src/modules/projekte/components/LvDbPanel.jsx:239 (affichage)",
     "brancher": "même détection dans LvWaechter"
    },
    "signal_aus": "Verlauf nachtrag_erfasst ; aucune cloche",
@@ -1292,7 +1417,7 @@
    "stufen": {
     "1": {
      "tut": "Avis « EP zur Freigabe » à l'écran seulement",
-     "pfad": "src/modules/projekte/components/LvDbPanel.jsx:211 (nur Schirm)"
+     "pfad": "src/modules/projekte/components/LvDbPanel.jsx:215 (nur Schirm)"
     },
     "2": {
      "tut": "Proposition prête dans Mein Zwilling (brouillon du geste)",
@@ -1648,12 +1773,12 @@
   {
    "id": "projekte.mehrleistungAlsNachtrag",
    "titre_de": "Gemeldete Mehrleistung als Nachtrag erfassen",
-   "fichier_ligne": "src/modules/projekte/components/MehrleistungenListe.jsx:30",
+   "fichier_ligne": "src/modules/projekte/components/MehrleistungenListe.jsx:33",
    "appels": [
-    "src/modules/projekte/components/MehrleistungenListe.jsx:30"
+    "src/modules/projekte/components/MehrleistungenListe.jsx:33"
    ],
    "autres_lieux": [
-    "src/modules/projekte/components/MehrleistungenListe.jsx:31"
+    "src/modules/projekte/components/MehrleistungenListe.jsx:34"
    ],
    "ecrit": [
     {
@@ -1665,7 +1790,7 @@
      "cible": "nachtragTerrainRepository.mehrleistungUebernehmen (status uebernommen, nachtragId)"
     }
    ],
-   "ecran": "MehrleistungenListe src/modules/projekte/components/MehrleistungenListe.jsx:42 (ProjekteBereich › Nachträge)",
+   "ecran": "MehrleistungenListe src/modules/projekte/components/MehrleistungenListe.jsx:45 (ProjekteBereich › Nachträge)",
    "bouton": "« Als Nachtrag erfassen »",
    "declencheur": "clic (après geste:projekte.mehrleistungMelden)",
    "suivants": [
@@ -1687,7 +1812,7 @@
     },
     {
      "type": "toast",
-     "ou": "src/modules/projekte/components/MehrleistungenListe.jsx:32",
+     "ou": "src/modules/projekte/components/MehrleistungenListe.jsx:35",
      "quoi": "Nachtrag erfasst",
      "devrait": false
     }
@@ -1696,7 +1821,7 @@
    "ereignis": {
     "art": "db",
     "was": "Mehrleistung status gemeldet (nachtragTerrainRepository)",
-    "erkannt": "src/modules/projekte/components/MehrleistungenListe.jsx:24 (offeneMehrleistungen, affichage)",
+    "erkannt": "src/modules/projekte/components/MehrleistungenListe.jsx:25 (offeneMehrleistungen, affichage)",
     "brancher": ""
    },
    "signal_aus": "Verlauf nachtrag_erfasst + Mehrleistung uebernommen (visible dans le Kasten, MehrleistungMelden.jsx:113)",
@@ -1716,7 +1841,7 @@
    "stufen": {
     "1": {
      "tut": "Liste jaune « Gemeldete Mehrleistungen » dans le projet (et cloche envoyée par mehrleistungMelden, hors lot)",
-     "pfad": "src/modules/projekte/components/MehrleistungenListe.jsx:37 (nur Schirm)"
+     "pfad": "src/modules/projekte/components/MehrleistungenListe.jsx:40 (nur Schirm)"
     },
     "2": {
      "tut": "Proposition prête dans Mein Zwilling (brouillon du geste)",
@@ -2121,7 +2246,7 @@
    "ereignis": {
     "art": "signal",
     "was": "Alarm-Zentrale Handlung « ➜ NT jetzt beantragen » (modellLos.alarm)",
-    "erkannt": "src/modules/projekte/alarmZentrale.js:153 (lvAlarmeTracker, cloche par LvWaechter)",
+    "erkannt": "src/modules/projekte/alarmZentrale.js:125 (lvAlarmeTracker, cloche par LvWaechter)",
     "brancher": ""
    },
    "signal_aus": "cloche nt-ein + Verlauf",
@@ -2131,7 +2256,7 @@
      "akteur": "autopilot",
      "liest": [
       "src/modules/projekte/nachtragModell.js (ntAntragZuNachtrag, naechsteNtNr)",
-      "src/modules/projekte/alarmZentrale.js:52"
+      "src/modules/projekte/alarmZentrale.js:48"
      ],
      "schwelle": "Handlung JETZT, aucun NT du Los en cours (laufendFuer l.183 vide), Menge = max(NT-Vorschlag, NT-Bedarf) du Tracker",
      "sichtbar": "NT au registre (Entwurf) + cloche au projektmanager ; einreichen reste au niveau 3 (Ja)",
@@ -2352,7 +2477,7 @@
     "projekte.projektDokuUnterschreiben"
    ],
    "profil": "projektmanager",
-   "droit": "src/modules/projekte/projektDoku1214.js:383 (projekte || nachtrag || plan || baustellen.write) ; serveur supabase/migrations/20261214100000_projekt_dokumentation.sql:129-139 (projekt_doku_garde : projekte.select + schreiben.projekte|nachtrag|plan|baustellen.write) ; src/lib/roles.js:1574",
+   "droit": "src/modules/projekte/projektDoku1214.js:389 (projekte || nachtrag || plan || baustellen.write) ; serveur supabase/migrations/20261214100000_projekt_dokumentation.sql:129-139 (projekt_doku_garde : projekte.select + schreiben.projekte|nachtrag|plan|baustellen.write) ; src/lib/roles.js:1574",
    "peutAussi": [
     "master",
     "chefin",
@@ -2439,7 +2564,7 @@
    "declencheur": "clic",
    "suivants": [],
    "profil": "einsatzleiter",
-   "droit": "src/modules/projekte/projektDoku1214.js:383 (projekte || nachtrag || plan || baustellen.write) ; serveur supabase/migrations/20261214100000_projekt_dokumentation.sql:129-139 (projekt_doku_garde : projekte.select + schreiben.projekte|nachtrag|plan|baustellen.write) ; src/lib/roles.js:1574",
+   "droit": "src/modules/projekte/projektDoku1214.js:389 (projekte || nachtrag || plan || baustellen.write) ; serveur supabase/migrations/20261214100000_projekt_dokumentation.sql:129-139 (projekt_doku_garde : projekte.select + schreiben.projekte|nachtrag|plan|baustellen.write) ; src/lib/roles.js:1574",
    "peutAussi": [
     "master",
     "chefin",
@@ -3421,9 +3546,9 @@
     "src/modules/projekte/components/NachtragModellPanel.jsx:166"
    ],
    "autres_lieux": [
-    "src/modules/projekte/components/TrackerLos.jsx:125",
+    "src/modules/projekte/components/TrackerLos.jsx:126",
     "src/modules/projekte/components/TrackerLos.jsx:145",
-    "src/modules/projekte/components/TrackerLos.jsx:153"
+    "src/modules/projekte/components/TrackerLos.jsx:155"
    ],
    "ecrit": [
     {
@@ -3431,7 +3556,7 @@
      "cible": "state:projekte (projekt.lose[].abrufe[i] : bemerkung, rechnungBrutto, bezahltAm ; ligne retirée)"
     }
    ],
-   "ecran": "TrackerLos src/modules/projekte/components/TrackerLos.jsx:119",
+   "ecran": "TrackerLos src/modules/projekte/components/TrackerLos.jsx:120",
    "bouton": "champs LN (blur) / « Korrektur speichern » / « Zeile entfernen » → « Ja, entfernen »",
    "declencheur": "clic",
    "suivants": [
@@ -3676,7 +3801,7 @@
     "src/modules/projekte/lnVersand/lnVersandDaten.js:65"
    ],
    "autres_lieux": [
-    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:177"
+    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:179"
    ],
    "ecrit": [
     {
@@ -3684,27 +3809,27 @@
      "cible": "ln_mail_absender (insert adresse)"
     }
    ],
-   "ecran": "LnVersandSchirm › Absender src/modules/projekte/lnVersand/LnVersandSchirm.jsx:145",
+   "ecran": "LnVersandSchirm › Absender src/modules/projekte/lnVersand/LnVersandSchirm.jsx:147",
    "bouton": "« Hinzufügen »",
    "declencheur": "clic",
    "suivants": [
     "projekte.lnVersandTestmail"
    ],
    "profil": "chefin",
-   "droit": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:84 (darfSchreiben = istAdmin, src/lib/roles.js:832) ; RLS supabase/migrations/20261203001200_ln_mail.sql:254-256 (sonder.vollzugriff + ln_mail_an)",
+   "droit": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:85 (darfSchreiben = istAdmin, src/lib/roles.js:832) ; RLS supabase/migrations/20261203001200_ln_mail.sql:254-256 (sonder.vollzugriff + ln_mail_an)",
    "peutAussi": [
     "master"
    ],
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:371",
+     "ou": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:368",
      "quoi": "ln_mail_einstellungen_verlauf (Änderungen der Einstellungen, trigger serveur)",
      "devrait": false
     },
     {
      "type": "toast",
-     "ou": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:115",
+     "ou": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:116",
      "quoi": "Absender hinzugefügt.",
      "devrait": false
     }
@@ -3764,8 +3889,8 @@
     "src/modules/projekte/lnVersand/lnVersandDaten.js:68"
    ],
    "autres_lieux": [
-    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:168",
-    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:169"
+    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:170",
+    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:171"
    ],
    "ecrit": [
     {
@@ -3773,19 +3898,19 @@
      "cible": "ln_mail_absender (abwesend, aktiv)"
     }
    ],
-   "ecran": "LnVersandSchirm › Absender src/modules/projekte/lnVersand/LnVersandSchirm.jsx:162",
+   "ecran": "LnVersandSchirm › Absender src/modules/projekte/lnVersand/LnVersandSchirm.jsx:164",
    "bouton": "case « abwesend » / « Deaktivieren »",
    "declencheur": "clic",
    "suivants": [],
    "profil": "chefin",
-   "droit": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:84 (darfSchreiben = istAdmin, src/lib/roles.js:832) ; RLS supabase/migrations/20261203001200_ln_mail.sql:254-256 (sonder.vollzugriff + ln_mail_an)",
+   "droit": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:85 (darfSchreiben = istAdmin, src/lib/roles.js:832) ; RLS supabase/migrations/20261203001200_ln_mail.sql:254-256 (sonder.vollzugriff + ln_mail_an)",
    "peutAussi": [
     "master"
    ],
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:371",
+     "ou": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:368",
      "quoi": "ln_mail_einstellungen_verlauf",
      "devrait": false
     }
@@ -3845,12 +3970,12 @@
     "src/modules/projekte/lnVersand/lnVersandDaten.js:79"
    ],
    "autres_lieux": [
-    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:181",
-    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:186",
-    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:193",
-    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:217",
-    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:257",
-    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:297"
+    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:183",
+    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:188",
+    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:195",
+    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:219",
+    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:259",
+    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:299"
    ],
    "ecrit": [
     {
@@ -3858,27 +3983,27 @@
      "cible": "ln_mail_einstellungen (zustaendig, vertretung, an/cc/bcc, betreff, text, plan, aktiv, einladung_absender)"
     }
    ],
-   "ecran": "LnVersandSchirm src/modules/projekte/lnVersand/LnVersandSchirm.jsx:135-138",
+   "ecran": "LnVersandSchirm src/modules/projekte/lnVersand/LnVersandSchirm.jsx:137-138",
    "bouton": "« Speichern » / listes Zuständig, Vertretung",
    "declencheur": "clic",
    "suivants": [
     "projekte.lnVersandSenden"
    ],
    "profil": "chefin",
-   "droit": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:84 (darfSchreiben = istAdmin, src/lib/roles.js:832) ; RLS supabase/migrations/20261203001200_ln_mail.sql:254-256 (sonder.vollzugriff + ln_mail_an)",
+   "droit": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:85 (darfSchreiben = istAdmin, src/lib/roles.js:832) ; RLS supabase/migrations/20261203001200_ln_mail.sql:254-256 (sonder.vollzugriff + ln_mail_an)",
    "peutAussi": [
     "master"
    ],
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:371",
+     "ou": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:368",
      "quoi": "ln_mail_einstellungen_verlauf",
      "devrait": false
     },
     {
      "type": "toast",
-     "ou": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:115",
+     "ou": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:116",
      "quoi": "Gespeichert / Zeitplan gespeichert",
      "devrait": false
     }
@@ -3887,7 +4012,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "nouveau projet Büro (ln_modus infrago_buero) sans réglage propre",
-    "erkannt": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:86",
+    "erkannt": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:87",
     "brancher": "le Standard « * » s'applique déjà (repli serveur sous ln:mail_regeln_1204)"
    },
    "signal_aus": "Verlauf des Einstellungen ; prochain Termin affiché",
@@ -3938,10 +4063,10 @@
     "src/modules/projekte/lnVersand/lnVersandDaten.js:94"
    ],
    "autres_lieux": [
-    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:313",
+    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:315",
+    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:328",
     "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:331",
-    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:334",
-    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:345",
+    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:342",
     "supabase/migrations/20261203001200_ln_mail.sql:774"
    ],
    "ecrit": [
@@ -3950,14 +4075,14 @@
      "cible": "ln-mail (senden/erneut) → ln_mail_versand, ln_mail_versand_ln ; Verlauf du LN sous ln:mail_verlauf_1204"
     }
    ],
-   "ecran": "LnVersandSchirm › Verlauf src/modules/projekte/lnVersand/LnVersandSchirm.jsx:302",
+   "ecran": "LnVersandSchirm › Verlauf src/modules/projekte/lnVersand/LnVersandSchirm.jsx:304",
    "bouton": "« Jetzt versenden (nur freigegebene) » / « Erneut senden » / « Jetzt versenden » (verpasst)",
    "declencheur": "cron:ln-mail (supabase/migrations/20261203001200_ln_mail.sql:774, toutes les 10 min) + clic",
    "suivants": [
     "projekte.lnVersandRuecklaufErledigen"
    ],
    "profil": "lnb",
-   "droit": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:85 (sonder.ln_mail_senden, src/lib/rechteKatalog.js:244 : lnb, chefin, master) ; edge ln-mail juge le droit",
+   "droit": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:86 (sonder.ln_mail_senden, src/lib/rechteKatalog.js:244 : lnb, chefin, master) ; edge ln-mail juge le droit",
    "peutAussi": [
     "chefin",
     "master"
@@ -3977,7 +4102,7 @@
     },
     {
      "type": "cloche",
-     "ou": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:344",
+     "ou": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:341",
      "quoi": "Termin verpasst : liste seulement, aucune cloche",
      "devrait": true
     }
@@ -4027,7 +4152,7 @@
     "src/modules/projekte/lnVersand/lnVersandDaten.js:94"
    ],
    "autres_lieux": [
-    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:152"
+    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:154"
    ],
    "ecrit": [
     {
@@ -4035,19 +4160,19 @@
      "cible": "ln-mail testmail → ln_mail_absender.testmail_status/_am/_fehler"
     }
    ],
-   "ecran": "LnVersandSchirm › Absender src/modules/projekte/lnVersand/LnVersandSchirm.jsx:167",
+   "ecran": "LnVersandSchirm › Absender src/modules/projekte/lnVersand/LnVersandSchirm.jsx:169",
    "bouton": "« Testmail senden »",
    "declencheur": "clic (après geste:projekte.lnVersandAbsenderAnlegen)",
    "suivants": [],
    "profil": "chefin",
-   "droit": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:84 (darfSchreiben = istAdmin, src/lib/roles.js:832) ; RLS supabase/migrations/20261203001200_ln_mail.sql:254-256 (sonder.vollzugriff + ln_mail_an)",
+   "droit": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:85 (darfSchreiben = istAdmin, src/lib/roles.js:832) ; RLS supabase/migrations/20261203001200_ln_mail.sql:254-256 (sonder.vollzugriff + ln_mail_an)",
    "peutAussi": [
     "master"
    ],
    "signaux": [
     {
      "type": "toast",
-     "ou": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:153",
+     "ou": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:155",
      "quoi": "Testmail gesendet / fehlgeschlagen",
      "devrait": false
     }
@@ -4056,7 +4181,7 @@
    "ereignis": {
     "art": "db",
     "was": "Absender neu (testmail_status ungeprueft)",
-    "erkannt": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:160",
+    "erkannt": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:162",
     "brancher": ""
    },
    "signal_aus": "chip « Testmail OK » / « Nicht freigegeben »",
@@ -4106,9 +4231,9 @@
     "src/modules/projekte/lnVersand/lnVersandDaten.js:106"
    ],
    "autres_lieux": [
-    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:323",
-    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:350",
-    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:321"
+    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:320",
+    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:347",
+    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:320"
    ],
    "ecrit": [
     {
@@ -4120,12 +4245,12 @@
      "cible": "state:dokumente (rueckgabe du PDF signé, lot dokument)"
     }
    ],
-   "ecran": "LnVersandSchirm › Verlauf › Rückläufe src/modules/projekte/lnVersand/LnVersandSchirm.jsx:377",
+   "ecran": "LnVersandSchirm › Verlauf › Rückläufe src/modules/projekte/lnVersand/LnVersandSchirm.jsx:374",
    "bouton": "« Unterschrift Bauüberwacher vorhanden ✓ » / « Verwerfen »",
    "declencheur": "clic",
    "suivants": [],
    "profil": "lnb",
-   "droit": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:85 (sonder.ln_mail_senden, src/lib/rechteKatalog.js:244 : lnb, chefin, master) ; edge ln-mail juge le droit ; supabase/migrations/20261203001200_ln_mail.sql:572 (hat_recht sonder.ln_mail_senden)",
+   "droit": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:86 (sonder.ln_mail_senden, src/lib/rechteKatalog.js:244 : lnb, chefin, master) ; edge ln-mail juge le droit ; supabase/migrations/20261203001200_ln_mail.sql:572 (hat_recht sonder.ln_mail_senden)",
    "peutAussi": [
     "chefin",
     "master"
@@ -4133,13 +4258,13 @@
    "signaux": [
     {
      "type": "toast",
-     "ou": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:324",
+     "ou": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:321",
      "quoi": "Rücklauf zum LN gelegt.",
      "devrait": false
     },
     {
      "type": "cloche",
-     "ou": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:349",
+     "ou": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:346",
      "quoi": "unterschriebene Rückgabe eingegangen: keine Glocke, die Liste wartet",
      "devrait": true
     }
@@ -4169,7 +4294,7 @@
    "stufen": {
     "1": {
      "tut": "Liste Rückläufe sans cloche",
-     "pfad": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:348"
+     "pfad": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:345"
     },
     "2": {
      "tut": "Proposition prête dans Mein Zwilling (brouillon du geste)",
@@ -4222,32 +4347,32 @@
  "lectures": [
   {
    "appels": [
-    "src/modules/projekte/components/AkteAnsicht.jsx:205"
+    "src/modules/projekte/components/AkteAnsicht.jsx:206"
    ],
    "raison": "projekteRepository.liste : lecture des projets pour le rapprochement de l'Akte"
   },
   {
    "appels": [
-    "src/modules/projekte/components/AkteAnsicht.jsx:220"
+    "src/modules/projekte/components/AkteAnsicht.jsx:221"
    ],
    "raison": "nichtkonformitaetenRepository.liste : lecture du registre NK pour l'Audit-Probe"
   },
   {
    "appels": [
-    "src/modules/projekte/components/AkteAnsicht.jsx:363"
+    "src/modules/projekte/components/AkteAnsicht.jsx:365"
    ],
    "raison": "lnRepository.list : lecture des LN (Verbunden)"
   },
   {
    "appels": [
-    "src/modules/projekte/components/AkteAnsicht.jsx:368",
-    "src/modules/projekte/components/AkteAnsicht.jsx:369"
+    "src/modules/projekte/components/AkteAnsicht.jsx:370",
+    "src/modules/projekte/components/AkteAnsicht.jsx:371"
    ],
    "raison": "unterkunftRepository.liste / lehrenRepository.liste : lectures au clic « Weitere Quellen lesen »"
   },
   {
    "appels": [
-    "src/modules/projekte/components/AkteAnsicht.jsx:387"
+    "src/modules/projekte/components/AkteAnsicht.jsx:389"
    ],
    "raison": "unterkunftEntscheidungRegelnRepository.lesen : lecture des règles pour la chaîne neuer Auftrag"
   },
@@ -4277,6 +4402,12 @@
     "src/modules/projekte/components/ProjekteBereich.jsx:682"
    ],
    "raison": "faux positif : ligne de COMMENTAIRE citant projekteRepository.loeschen() (n°123)"
+  },
+  {
+   "appels": [
+    "src/modules/projekte/components/AbrufRechnungVorschlag.jsx:17"
+   ],
+   "raison": "rechnungRepository.list : lecture de la facturation pour proposer un numéro (clé projekte:abruf_rechnung_vorschlag_1223, AUS)"
   }
  ],
  "ablaeufe": [
@@ -4928,7 +5059,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "projet Büro nouveau ou adresse nouvelle",
-    "erkannt": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:86",
+    "erkannt": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:87",
     "brancher": ""
    },
    "schritte": [
@@ -5124,10 +5255,10 @@
   {
    "id": "projekte.auditProbeAblegen",
    "titre_de": "Audit-Probe der Akte ablegen (Radar-Lage)",
-   "fichier_ligne": "src/modules/projekte/components/AkteAnsicht.jsx:262",
+   "fichier_ligne": "src/modules/projekte/components/AkteAnsicht.jsx:263",
    "appels": [],
    "autres_lieux": [
-    "src/modules/projekte/components/AkteAnsicht.jsx:262",
+    "src/modules/projekte/components/AkteAnsicht.jsx:263",
     "src/modules/smart/radarRepository.js:54"
    ],
    "ecrit": [
@@ -5136,7 +5267,7 @@
      "cible": "audit_probe_ablegen (smart.radar_lage)"
     }
    ],
-   "ecran": "AkteAnsicht src/modules/projekte/components/AkteAnsicht.jsx:744",
+   "ecran": "AkteAnsicht src/modules/projekte/components/AkteAnsicht.jsx:746",
    "bouton": "« Audit-Probe » / « Nachweis-Paket vorbereiten »",
    "declencheur": "geste:clic Audit-Probe (effet sur probe)",
    "suivants": [],
@@ -5158,7 +5289,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "clic Audit-Probe",
-    "erkannt": "src/modules/projekte/components/AkteAnsicht.jsx:481",
+    "erkannt": "src/modules/projekte/components/AkteAnsicht.jsx:483",
     "brancher": "probe périodique par Akte (cron) pour une Lage sans clic"
    },
    "signal_aus": "ligne de Lage (audit_probe_lage) ; aucune cloche",
@@ -5168,7 +5299,7 @@
      "akteur": "cron",
      "liest": [
       "src/lib/audit/probe.js (auditProbe)",
-      "src/modules/projekte/components/AkteAnsicht.jsx:408 (probeQuellen)"
+      "src/modules/projekte/components/AkteAnsicht.jsx:410 (probeQuellen)"
      ],
      "schwelle": "chaque Akte active, une fois par semaine ou à la fin de chantier",
      "sichtbar": "Radar-Lage ; Mängel listés",
@@ -5210,7 +5341,7 @@
     "src/modules/projekte/kontrolleErfassungSpeichern.js:35",
     "src/modules/projekte/kontrolleErfassungSpeichern.js:44",
     "src/modules/projekte/kontrolleErfassungSpeichern.js:50",
-    "src/modules/phasec/PhaseCSchirme.jsx:1027"
+    "src/modules/phasec/PhaseCSchirme.jsx:1032"
    ],
    "ecrit": [
     {
@@ -5235,7 +5366,7 @@
    "declencheur": "clic",
    "suivants": [],
    "profil": "qm",
-   "droit": "src/modules/phasec/PhaseCSchirme.jsx:1027 (dateien || qm_freigabe) ; src/lib/roles.js:1608 (qm_freigabe : master, chefin, teamleiter, qm), src/lib/roles.js:1338 (dateien), NK : src/lib/roles.js:1661, 1681",
+   "droit": "src/modules/phasec/PhaseCSchirme.jsx:1032 (dateien || qm_freigabe) ; src/lib/roles.js:1608 (qm_freigabe : master, chefin, teamleiter, qm), src/lib/roles.js:1338 (dateien), NK : src/lib/roles.js:1661, 1681",
    "peutAussi": [
     "master",
     "chefin",
@@ -5310,11 +5441,11 @@
   {
    "id": "projekte.kontrolleNachfuehrenAuto",
    "titre_de": "Kontrollbogen dem geänderten Plan automatisch nachführen",
-   "fichier_ligne": "src/modules/projekte/components/KontrolleVorbereiten.jsx:156",
+   "fichier_ligne": "src/modules/projekte/components/KontrolleVorbereiten.jsx:157",
    "appels": [],
    "autres_lieux": [
-    "src/modules/projekte/components/KontrolleVorbereiten.jsx:156",
-    "src/modules/projekte/components/KontrolleVorbereiten.jsx:238"
+    "src/modules/projekte/components/KontrolleVorbereiten.jsx:157",
+    "src/modules/projekte/components/KontrolleVorbereiten.jsx:239"
    ],
    "ecrit": [
     {
@@ -5322,7 +5453,7 @@
      "cible": "dokumentAblage.nachfuehren (hôte PhaseCSchirme : nouvelle version liée, trace Verlauf)"
     }
    ],
-   "ecran": "KontrolleVorbereiten src/modules/projekte/components/KontrolleVorbereiten.jsx:146",
+   "ecran": "KontrolleVorbereiten src/modules/projekte/components/KontrolleVorbereiten.jsx:147",
    "bouton": "aucun (effet) ; manuel : « Kontrollbogen vorbereiten » l.512",
    "declencheur": "événement:plan du Kasten changé (planStaendeDesKastens) pendant que l'écran est ouvert",
    "suivants": [
@@ -5340,13 +5471,13 @@
    "signaux": [
     {
      "type": "toast",
-     "ou": "src/modules/projekte/components/KontrolleVorbereiten.jsx:241",
+     "ou": "src/modules/projekte/components/KontrolleVorbereiten.jsx:242",
      "quoi": "Kontrollbogen vorbereitet (manuel seulement)",
      "devrait": false
     },
     {
      "type": "verlauf",
-     "ou": "src/modules/projekte/components/KontrolleVorbereiten.jsx:130",
+     "ou": "src/modules/projekte/components/KontrolleVorbereiten.jsx:131",
      "quoi": "trace au Verlauf par dokumentAblage.nachfuehren (hôte)",
      "devrait": false
     }
@@ -5355,18 +5486,18 @@
    "ereignis": {
     "art": "db",
     "was": "plan (weeks) du Kasten modifié après la dernière version du Bogen",
-    "erkannt": "src/modules/projekte/components/KontrolleVorbereiten.jsx:149 (nachfuehrEntscheid, écran ouvert)",
+    "erkannt": "src/modules/projekte/components/KontrolleVorbereiten.jsx:150 (nachfuehrEntscheid, écran ouvert)",
     "brancher": "même décision côté Wächter/serveur sur la modification du plan"
    },
    "signal_aus": "nouvelle version du document + Verlauf (porte hôte) ; aucun toast en mode auto",
    "auto": {
     "klasse": "automatisch",
-    "beleg": "src/modules/projekte/components/KontrolleVorbereiten.jsx:146-196 (useEffect, AUS de dokument:nachfuehren_auf_kommando)"
+    "beleg": "src/modules/projekte/components/KontrolleVorbereiten.jsx:147-196 (useEffect, AUS de dokument:nachfuehren_auf_kommando)"
    },
    "stufen": {
     "1": {
      "tut": "Aucun signal : la version suit seule tant que l'écran est ouvert",
-     "pfad": "src/modules/projekte/components/KontrolleVorbereiten.jsx:156"
+     "pfad": "src/modules/projekte/components/KontrolleVorbereiten.jsx:157"
     },
     "2": {
      "tut": "Proposition prête dans Mein Zwilling (brouillon du geste)",
@@ -5378,7 +5509,7 @@
     },
     "4": {
      "tut": "Suivre seul (ce qu'il fait déjà, sans niveau)",
-     "pfad": "src/modules/projekte/components/KontrolleVorbereiten.jsx:146 (automatique sans réglage de niveau)"
+     "pfad": "src/modules/projekte/components/KontrolleVorbereiten.jsx:147 (automatique sans réglage de niveau)"
     },
     "5": {
      "tut": "Apprendre les seuils des corrections mesurées",

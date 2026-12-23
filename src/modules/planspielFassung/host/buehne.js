@@ -16,7 +16,7 @@ import { ichVonSeite } from '../direkt/ich.js'
 import { dranSeite } from '../direkt/dranSeite.js'
 import { wegeSeite } from '../direkt/teile/wege.js'
 
-export const PULS_MS = 20000, GEDULD_MS = 45000, ERST_BILD_MS = 5000, HOLT_MS = 2500
+export const PULS_MS = 20000, GEDULD_MS = 45000, ERST_BILD_MS = 5000, HOLT_MS = 2500, WIEDER_SEITE_MS = 15000
 /** « Verbindung unterbrochen » ne se dit que si plus rien ne répond (COORD2, 23.12. : vu en production pendant que l'app lisait, sur un appareil lent).
  *  GUT_MS : un passage réussi depuis moins de ce temps prouve la liaison, même quand le canal rapide de l'app est fermé (horchen.js relit alors tout chaque minute).
  *  FRAGE_MS : le temps laissé au serveur pour répondre à une seule petite question, quand plusieurs clés sont tombées d'un coup. */
@@ -31,11 +31,11 @@ export const sitzungDa = (wer) => !!(SITZUNG && wer && SITZUNG.wer.startsWith(we
 /** @param o.ich  { k, darf } (direkt/ich.js) : le profil connecté dans la langue de la page
  *  @param o.lebt      () => Promise<boolean> : le serveur répond-il ? (Host.jsx) ; sans lui, cinq clés tombées suffisent à dire « unterbrochen »
  *  @param o.werJetzt  () => le compte connecté MAINTENANT : une lecture finie sous un autre compte (changé dans un autre onglet) n'est ni montrée ni gardée */
-export function buehneNeu({ antrieb, horcher, letzte: ablage = null, ursprung, wer = null, werJetzt = () => wer, ich, mensch = null, zeige, schliessen = () => {}, lebt: serverLebt = null, planen = (f, ms) => setTimeout(f, ms), abbrechen = (t) => clearTimeout(t) }) {
+export function buehneNeu({ antrieb, horcher, letzte: ablage = null, ursprung, wer = null, werJetzt = () => wer, ich, mensch = null, zeige, schliessen = () => {}, lebt: serverLebt = null, netzDa = () => typeof navigator === 'undefined' || navigator.onLine !== false, planen = (f, ms) => setTimeout(f, ms), abbrechen = (t) => clearTimeout(t) }) {
   // le droit se relit à chaque fois : retiré dans la matrice, la ville gardée avec les montants ne revient pas
   const werIch = () => { if (!wer) return null; const { geld, tank } = ichVonSeite(ich.k); return `${wer}|${ich.k}|${geld}|${tank}` }
   const fremd = () => { if (!wer) return false; let k; try { k = werJetzt() } catch { k = null } return k !== wer }
-  let lebt = true, rahmen = null, bereit = false, da = false, H = null, A = null, liest = false, pulsT = null, geduldT = null, erstT = null, runde = 0, letzte = null, misch = null, jetzt = null, dran = null, serverWeg = false, gutAm = 0, antwortAm = 0, frage = null
+  let lebt = true, rahmen = null, bereit = false, da = false, H = null, A = null, liest = false, pulsT = null, geduldT = null, erstT = null, runde = 0, letzte = null, misch = null, jetzt = null, dran = null, serverWeg = false, gutAm = 0, antwortAm = 0, frage = null, wiederT = null
   let recht = werIch()
   const hat = {}   // le texte de chaque bloc que la page a déjà
   let bild = { phase: 'laden', src: null, grund: null, anteil: 0 }
@@ -100,7 +100,12 @@ export function buehneNeu({ antrieb, horcher, letzte: ablage = null, ursprung, w
   const unter = (l) => { if (!l || !l.d3) return null; const d3 = JSON.parse(l.d3), { geld, tank } = ichVonSeite(ich.k), v = (d3.profil && d3.profil.ich) || {}; if (v.k !== ich.k || v.geld !== geld || v.tank !== tank) return null; return { ...l, d3: JSON.stringify({ ...d3, profil: { ...d3.profil, ich: { ...ich, geld, tank } } }) } }
   const anfangen = () => { if (!lebt) return; A.tabellen().then((t) => { if (lebt && !H) H = horcher({ tabellen: t, wecken: (s) => A.wecken(s), zustand: puls }) }, (e) => console.error(e)); A.wecken() }   // beides lädt die Teile: nie, während sich eine Stadt von vorher aufbaut
   const lesen = () => { if (erstT === null) return; abbrechen(erstT); erstT = null; anfangen() }
-  const warten = () => { if (geduldT !== null) abbrechen(geduldT); geduldT = planen(() => { geduldT = null; if (!bereit) setz({ phase: 'fehler', grund: 'seite', src: null }) }, GEDULD_MS) }
+  /** La page elle-même n'est pas venue (réseau coupé) : dit avec l'heure de la dernière lecture, puis redemandé tout seul, au retour du réseau (netzWieder) et sinon toutes les 15 s. */
+  const seiteFehlt = () => { if (!lebt) return; const l = jetzt || letzte; setz({ phase: 'fehler', grund: 'seite', src: null, stand: l ? l.gelesen : null }); wiederPlanen() }
+  const wiederAb = () => { if (wiederT !== null) abbrechen(wiederT); wiederT = null }
+  const wiederPlanen = () => { wiederAb(); wiederT = planen(() => { wiederT = null; if (!lebt || bild.phase !== 'fehler' || bild.grund !== 'seite') return; if (netzDa()) nochmal(); else wiederPlanen() }, WIEDER_SEITE_MS) }
+  const nochmal = async () => { wiederAb(); da = false; await los() }
+  const warten = () => { if (geduldT !== null) abbrechen(geduldT); geduldT = planen(() => { geduldT = null; if (!bereit) seiteFehlt() }, GEDULD_MS) }
   const seite = () => { bereit = false; for (const k of BLOECKE) delete hat[k]; setz({ phase: 'laden', grund: null, src: `${SEITE}?n=${++runde}` }); warten() }
   const los = async () => {
     seite(); if (SITZUNG && SITZUNG.wer !== werIch()) SITZUNG = null
@@ -125,9 +130,11 @@ export function buehneNeu({ antrieb, horcher, letzte: ablage = null, ursprung, w
       else if (d.art === 'zurueck') schliessen()
     },
     /** L'iframe a fini de charger. La page n'est pas dans ce build : le serveur rend l'app elle-même, elle s'ouvrirait dans son propre cadre. */
-    geladen(el) { rahmen = el; let gut; try { gut = !!el.contentWindow.PSBUEHNE } catch { gut = false } if (!gut) { if (geduldT !== null) { abbrechen(geduldT); geduldT = null } setz({ phase: 'fehler', grund: 'seite', src: null }) } },
+    geladen(el) { rahmen = el; let gut; try { gut = !!el.contentWindow.PSBUEHNE } catch { gut = false } if (!gut) { if (geduldT !== null) { abbrechen(geduldT); geduldT = null } seiteFehlt() } },
     rahmenSetzen(el) { rahmen = el },
-    async nochmal() { da = false; await los() },
-    stop() { lebt = false; frageZu(); for (const t of [pulsT, geduldT, erstT]) if (t !== null) abbrechen(t); if (H) H.stop(); A.stop() },
+    nochmal,
+    /** Le réseau revient : une page qui n'était pas venue, ou une ville restée sans fichiers, est redemandée tout de suite. */
+    netzWieder() { if (lebt && bild.phase === 'fehler' && bild.grund !== 'daten') nochmal() },
+    stop() { lebt = false; frageZu(); wiederAb(); for (const t of [pulsT, geduldT, erstT]) if (t !== null) abbrechen(t); if (H) H.stop(); A.stop() },
   }
 }

@@ -103,7 +103,7 @@ export default function MaStellungnahme({ me, toast, nurLesen = false }) {
   return (
     <section className="sec">
       <div className="sec-h"><span className="sec-n">{secIkone("✍")}</span>
-        <span className="sec-t">{tt("Stellungnahme erbeten")} ({st.offen.length})</span></div>
+        <span className="sec-t">{st.offen.length ? tt("Stellungnahme erbeten") + " (" + st.offen.length + ")" : tt("Deine Stellungnahme")}</span></div>
       <div className="sec-b">
         <div className="kf-liste">
           {st.liste.map((s) => (

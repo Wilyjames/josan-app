@@ -61,6 +61,22 @@ function gleich(a, b, tiefe = 0) {
   return true;
 }
 
+/** L'écart entre deux semaines n'est-il fait QUE de lignes de matériel posées par l'app (`auto`) — et de la date du dernier
+ *  changement qu'elles laissent sur le jour ? Une ligne tapée à la main, ou n'importe quel autre champ : non. */
+export function nurAppMaterial(alt, neu) {
+  const A = (alt && alt.blocks) || [], N = (neu && neu.blocks) || [];
+  if (A.length !== N.length) return false;
+  let mat = 0;
+  for (let i = 0; i < N.length; i += 1) {
+    if (A[i] === N[i]) continue;
+    for (const { pfad } of aenderungen(A[i], N[i])) if (!(pfad[0] === "mat" || (pfad[0] === "days" && pfad[2] === "stand"))) return false;
+    const ohne = (b) => JSON.stringify(((b && b.mat) || []).filter((m) => !(m && typeof m.auto === "string" && m.auto)));
+    if (ohne(A[i]) !== ohne(N[i])) return false;
+    if (((A[i] && A[i].mat) || []).length !== ((N[i] && N[i].mat) || []).length) mat += 1;
+  }
+  return mat > 0;
+}
+
 /** Le Wochenplan (ou son Kasten) est-il à l'écran ? Le bandeau ne parle que là. */
 function planSichtbar() {
   if (typeof document === "undefined") return false;
@@ -98,6 +114,11 @@ export function planWirkungMerken({ i, alt, neu, zurueck } = {}) {
   }
   const vorher = { stand: stand ? { ...stand, vorher: null } : null, zaehler, rueckErwartet };   // un seul niveau : aucune chaîne de semaines retenue
   const istRueck = !!(rueckErwartet && rueckErwartet.tag === tag);
+  // A1 23.12 : la ligne GSM-R que l'app ajoute ou retire JUSTE APRÈS le geste en fait partie. Prise pour un geste à elle seule,
+  // elle remplaçait le vrai : « ↶ Rückgängig » ne défaisait que le GSM-R, et la copie du jour restait.
+  if (!istRueck && stand && stand.tag === tag && stand.neuWoche === alt && nurAppMaterial(alt, neu)) {
+    stand = { ...stand, neuWoche: neu, aenderungen: aenderungen(stand.altWoche, neu), letzteAlt: alt, vorher }; melden(); return stand;
+  }
   if (!istRueck && !planSichtbar()) return stand;
   const diff = aenderungen(alt, neu);
   if (!diff.length) return stand;

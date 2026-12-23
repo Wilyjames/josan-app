@@ -10,13 +10,14 @@
 // ============================================================
 import { qmFreigabeRepository } from "../../../modules/projekte/qmFreigabe.js";
 import { dokumentAblage } from "../../dokument/ablage.js";
+import { freigabeSperre, freigabeVorJa } from "../../../modules/ln/freigabeVersand1223.js";
 import { terrainMeldungGfSetzen, terrainMeldungGfLesen } from "../../../modules/maHeute/autopilotTerrain.js";
+import { grundVon, wer } from "../wer.js";
 
 const txt = (v) => (v == null ? "" : String(v).trim());
-const WER = "Zwilling";
-const GRUND = "Vorschlag des Zwillings";
 const RUECK = "Rückgängig (Zwilling)";
 const UNWIDERRUF = "Ohne Rückweg in der Porte: nur nach Ja";
+const lnLesen = async (id) => { const l = await dokumentAblage.liste(); return (Array.isArray(l) ? l : []).find((d) => d && d.id === id) || null; };
 const ohneRefus = (r) => { if (r && r.refus) throw new Error(txt(r.refus.code || r.refus.grund || r.refus.text) || "Refus der Ablage"); return r; };
 
 export const TERRAIN_GRUENDE = Object.freeze({
@@ -52,17 +53,19 @@ export const TERRAIN_REPRISE = Object.freeze({
   "te.phasec.lnBuero.dokumentKorrigieren": nur(G.INHALT, 2),
   "te.phasec.kontrolle.qmFreigabeErteilen": {
     entwurf: (c) => ({ vorlage: txt(c.vorlage), version: txt(c.version), drole: txt(c.drole) || null }),
-    ausfuehren: async (e) => { await qmFreigabeRepository.freigabeErteilen({ vorlage: e.vorlage, version: e.version, von: WER, drole: e.drole }); return { vorlage: e.vorlage }; },
-    rueckgaengig: async (e) => { await qmFreigabeRepository.freigabeZurueckziehen({ vorlage: e.vorlage, grund: RUECK, von: WER, drole: e.drole }); } },
+    ausfuehren: async (e, ctx) => { await qmFreigabeRepository.freigabeErteilen({ vorlage: e.vorlage, version: e.version, von: wer(ctx), drole: e.drole }); return { vorlage: e.vorlage }; },
+    rueckgaengig: async (e, ctx) => { await qmFreigabeRepository.freigabeZurueckziehen({ vorlage: e.vorlage, grund: RUECK, von: wer(ctx), drole: e.drole }); } },
   "te.phasec.lnBuero.lnwFreigeben": {
     entwurf: (c) => ({ id: txt(c.id) }), deckel: 3, deckelGrund: UNWIDERRUF,
-    ausfuehren: async (e) => { ohneRefus(await dokumentAblage.freigeben(e.id, { von: WER, grund: GRUND })); return { id: e.id }; } },
+    // P4 (23.12.2026) : avant le Ja, les mêmes faits que l'écran du document ; un trou non confirmé ferme le Ja ET l'exécution.
+    vorJa: async (e) => freigabeVorJa(await lnLesen(e.id)),
+    ausfuehren: async (e, ctx) => { const nein = freigabeSperre(await lnLesen(e.id)); if (nein) throw new Error(nein.grund); ohneRefus(await dokumentAblage.freigeben(e.id, { von: wer(ctx), grund: grundVon(ctx) })); return { id: e.id }; } },
   "te.phasec.lnBuero.dokumentZustandSetzen": {
     entwurf: (c) => ({ id: txt(c.id), nach: txt(c.nach) }), deckel: 3, deckelGrund: UNWIDERRUF,
-    ausfuehren: async (e) => { ohneRefus(await dokumentAblage.zustand(e.id, e.nach, { grund: GRUND, von: WER })); return { id: e.id, nach: e.nach }; } },
+    ausfuehren: async (e, ctx) => { ohneRefus(await dokumentAblage.zustand(e.id, e.nach, { grund: grundVon(ctx), von: wer(ctx) })); return { id: e.id, nach: e.nach }; } },
   "te.phasec.dokumentArchiv.dokumentArchivieren": {
     entwurf: (c) => ({ id: txt(c.id) }), deckel: 3, deckelGrund: UNWIDERRUF,
-    ausfuehren: async (e) => { ohneRefus(await dokumentAblage.archivieren(e.id, { grund: GRUND, von: WER })); return { id: e.id }; } },
+    ausfuehren: async (e, ctx) => { ohneRefus(await dokumentAblage.archivieren(e.id, { grund: grundVon(ctx), von: wer(ctx) })); return { id: e.id }; } },
   // --- maHeute ---
   "te.maHeute.autopilotEinspruch.autopilotEinspruch": nur(G.MA),
   "te.maHeute.terrainEskalation.terrainEskalationGfSetzen": {

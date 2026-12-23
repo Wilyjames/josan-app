@@ -131,6 +131,15 @@ describe("③ niveau ≥ 3 + écriture + inverse → une fois, Verlauf, Rückgä
       expect(spur.umkehren).toHaveLength(1);
     }
   });
+  it("23.12.2026 : l'action seule reste « Zwilling » et dit la session ; Rückgängig (un clic) nomme la personne", async () => {
+    const { handlungen } = doublure();
+    const verlauf = vi.fn(async (e) => e);
+    const erg = await bandHandelnLauf({ ...basis(), handlungen, lesen: async () => handMit(3), verlauf, hat: async () => false, person: () => "Anna Beispiel" });
+    expect(verlauf.mock.calls[0][0]).toMatchObject({ akteur: "Zwilling", details: { sitzung: "Anna Beispiel" } });
+    expect(verlauf.mock.calls[0][0].details).not.toHaveProperty("ueber");
+    await erg.rueckgaengig();
+    expect(verlauf.mock.calls[1][0]).toMatchObject({ aktion: BAND_HANDELN_VERLAUF.zurueck, akteur: "Anna Beispiel", details: { ueber: "Mein digitaler Zwilling" } });
+  });
   it("une seule fois par fait : même onglet (einmalJeTab) et après rechargement (Verlauf)", async () => {
     const { spur, handlungen } = doublure();
     const verlauf = vi.fn(async (e) => e);
@@ -237,7 +246,7 @@ describe("⑥ l'état réel : seul l'écran ln gagne la capacité 9", () => {
     // n°66 (C3 NP-1220) : une migration dont le NOM est de la paie n'est jamais lue (exclue par le nom AVANT la lecture, comptée : 79).
     const alleSql = fs.readdirSync(path.join(process.cwd(), "supabase/migrations")).filter((f) => f.endsWith(".sql"));
     const ohneLohn = alleSql.filter((f) => !/lohn/i.test(f));
-    expect(alleSql.length - ohneLohn.length, "migrations de paie exclues par le nom (limite déclarée, n°66)").toBe(79);
+    expect(alleSql.length - ohneLohn.length, "migrations de paie exclues par le nom (limite déclarée, n°66)").toBe(80);   // 80 depuis 20261223460000_lohn_feiertag_namen_1223 (P7, 23.12), qui ne touche pas le catalogue
     const mig = ohneLohn.map((f) => lies(`supabase/migrations/${f}`)).join("\n");
     const anker = new Set([...mig.matchAll(/\{"art":"(?:kette|modell)","element":"[^"]+","id":"([0-9a-f]{10})"/g)].map((m) => m[1]));
     expect(anker.size).toBeGreaterThan(50);
