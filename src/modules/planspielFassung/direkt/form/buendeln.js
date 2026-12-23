@@ -19,16 +19,25 @@ const ART = {
 /** Ohne Frist : der Satz, der sagt warum. */
 const mitFristGrund = (o) => (o.stufe !== 'ohne_frist' || o.frist || !/^signal:/.test(o.id) ? o : { ...o, grund: [o.grund, /Ohne Datum/.test(o.grund || '') ? OHNE_DATUM : OHNE_FRIST].filter(Boolean).join('. ') + '.' })
 
+/** Auskünfte (niemand muss etwas tun) : eine einzige Zeile, zugeklappt, mit ihrer Zahl ; geöffnet steht jede Art einmal da. */
+const meldungen = (o) => +((/(\d+) Meldungen dazu/.exec(o.grund || '') || [])[1] || 1)
+function auskunft(l) {
+  const je = new Map(); for (const o of l) { const k = vorn(o.name); if (!je.has(k)) je.set(k, []); je.get(k).push(o) }
+  const zahl = (x) => x.reduce((n, o) => n + meldungen(o), 0), arten = [...je].map(([name, x]) => [name, zahl(x), x[0].id]).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])), n = zahl(l)
+  return { ...l[0], name: n === 1 ? '1 Auskunft' : `${n} Auskünfte`, titel: null, unter: null, zustand: 'ohne', grund: 'Nur zur Kenntnis. Niemand muss etwas tun.', verantwortlich: null, frist: null, links: [], bedingungen: [], gesten: [], fuenf: null,
+    auch: l.map((o) => o.id), mitglieder: arten.map(([name, z, id]) => [name, z === 1 ? '1 Meldung' : `${z} Meldungen`, null, id]) }
+}
+
 /** @returns die Objekte des Hauses ; gleiche Ursache in derselben Stufe zu einer Zeile mit `auch: [id]` und `mitglieder: [[Name, Grund, Frist, Kennung]]` */
 export function buendeln(objekte, haus) {
   const A = ART[haus], alle = L(objekte); if (!A) return alle
-  const je = new Map()
-  for (const o of alle) { const k = A.von(o) ? [o.stufe, o.zustand, A.ursache(o), geste(o)].join('||') : `id:${o.id}`; if (!je.has(k)) je.set(k, []); je.get(k).push(o) }
-  return [...je.values()].map((l) => {
+  const wissen = haus === 'signale' ? alle.filter((o) => o.stufe === 'auskunft') : [], je = new Map()
+  for (const o of alle) if (haus !== 'signale' || o.stufe !== 'auskunft') { const k = A.von(o) ? [o.stufe, o.zustand, A.ursache(o), geste(o)].join('||') : `id:${o.id}`; if (!je.has(k)) je.set(k, []); je.get(k).push(o) }
+  return [...[...je.values()].map((l) => {
     if (l.length === 1) return mitFristGrund(l[0])
     const [o] = l, wer = [...new Set(l.map((x) => x.verantwortlich).filter(Boolean))], fristen = l.map((x) => x.frist).filter(Boolean).sort((a, b) => String(iso(a)).localeCompare(String(iso(b)))), bed = new Map()
     for (const x of l) for (const b of L(x.bedingungen)) { const alt = bed.get(b.id); if (!alt || RANG[b.zustand] < RANG[alt.zustand]) bed.set(b.id, b) }
     return mitFristGrund({ ...o, name: A.name(l.length, l), titel: null, unter: null, grund: A.grund(l), verantwortlich: wer.length > 1 ? `${wer.slice(0, 2).join(', ')}${wer.length > 2 ? ` und ${wer.length - 2} weitere` : ''}` : wer[0] || null, frist: fristen[0] || null,
       links: [...new Set(l.flatMap((x) => L(x.links)))], bedingungen: [...bed.values()], fuenf: { ...(o.fuenf || {}), getan: null, beweise: null }, auch: l.map((x) => x.id), mitglieder: l.map((x) => [...A.zeile(x), x.frist || null, x.id]) })
-  })
+  }), ...(wissen.length ? [auskunft(wissen)] : [])]
 }

@@ -24,4 +24,10 @@ describe('buendeln', () => {
     const x = (id, stufe, zustand) => ({ id: 'signal:' + id, name: 'T – Ort ' + id, stufe, zustand, frist: '01.02.2027', grund: 'g', gesten: [], links: ['baustelle:' + id], verantwortlich: 'W' + id })
     const b = buendeln([x(1, 'heute', 'offen'), x(2, 'heute', 'offen'), x(3, 'ueberfaellig', 'blockiert')], 'signale'); expect(b.map((q) => q.name)).toEqual(['2 × T', 'T – Ort 3']); expect(b[0]).toMatchObject({ links: ['baustelle:1', 'baustelle:2'], verantwortlich: 'W1, W2', mitglieder: [['Ort 1', 'g', '01.02.2027', 'signal:1'], ['Ort 2', 'g', '01.02.2027', 'signal:2']] })
   })
+  it('Auskünfte stehen in einer einzigen Zeile, zugeklappt, mit ihrer Zahl; offen: jede Art einmal', () => {
+    const M = [...Array.from({ length: 599 }, (_, i) => meldung('t' + i, 'kraftstoff_freigabe', '2027-01-04', { ziel: { view: 'fuel', maId: 'm' + (i % 7) } })), meldung('r', 'recht_geaendert', '2027-01-04'), meldung('n', 'ma_notfall', '2027-01-05')]
+    const b = buendeln(signale({ gelesen: { meldungen: M, baustellen: [], mitarbeiter: [] }, heute: '2027-01-05', profil: 'chefin', rechte: ['plan'] }).objekte, 'signale'); expect(b).toHaveLength(2)
+    const a = b.find((x) => x.stufe === 'auskunft'); expect(a).toMatchObject({ name: '600 Auskünfte', zustand: 'ohne', frist: null }); expect(a.mitglieder.map((x) => x.slice(0, 2))).toEqual([['Tankfreigabe erteilt', '599 Meldungen'], ['Rechte geändert', '1 Meldung']])
+    expect(a.auch).toHaveLength(8); expect(ding(a, 'signale', (x) => x).m).toHaveLength(2)
+  })
 })

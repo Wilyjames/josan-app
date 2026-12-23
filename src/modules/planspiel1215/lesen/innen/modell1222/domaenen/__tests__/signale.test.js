@@ -1,5 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { modell, faelligAm } from "../signale.js";
+import { modell as administrator } from "../administrator.js";
+import { modell as chefin } from "../chefin.js";
 import { vertrag, von, gesten, leer, ein } from "./_w3Pruefen.js";
 
 const M = (id, typ, created_at, mehr = {}) => ({ id, typ, an: "dispo:einsatzleiter", created_at, gelesen_am: null, bestaetigt_am: null, ...mehr });
@@ -45,4 +47,14 @@ describe("chaque Meldung a un nom, jamais un code (C2-STUFE4, 23.12)", () => {
     expect(eine("material_ganz_neu", { titel: "material_ganz_neu" }).name).toBe("Meldung zum Material"); expect(eine("arbeitsunfall", { titel: "Unfall GEHEIM" }).name).toBe("Meldung zur Sicherheit");
     expect(eine("antrag_neu", { titel: "Vorschuss beantragt" })).toBeUndefined();
   });
+});
+
+describe("une Auskunft n'est pas une Störung (C2-STUFE4, 23.12)", () => {
+  const Q = { meldungen: [M("1", "kraftstoff_freigabe", "2026-12-01T08:00:00Z", { ziel: { view: "fuel", maId: "m1" } }), M("2", "recht_geaendert", "2026-12-20T08:00:00Z"), M("3", "tausch_offen", "2026-12-15T08:00:00Z"), M("4", "krank_aus_durchfuehrung_zurueck", "2026-12-20T08:00:00Z"), M("5", "abwesenheit_offen", "2026-12-20T08:00:00Z")] };
+  it("dans sa pièce, sans délai, rien à faire ; la porte de l'Überfällig mène dehors", () => {
+    const m = vertrag(modell(ein(Q)));
+    expect(m.objekte.filter((o) => o.stufe === "auskunft").map((o) => [o.id, o.zustand, o.frist, o.fuenf.fehlt])).toEqual([["signal:1", "ohne", null, "Nichts"], ["signal:2", "ohne", null, "Nichts"], ["signal:abwesenheit:auskunft", "ohne", null, "Nichts"]]);
+    expect(von(m, "signal:1").grund).toBe("Nur zur Kenntnis, niemand muss etwas tun"); expect(von(m, "signal:3").tuer.name).toBe("Ausgang zu Einsatzleitung"); expect(von(m, "signal:abwesenheit").stufe).not.toBe("auskunft");
+  });
+  it("l'Administrator et la Geschäftsführung ne la voient pas parmi leurs signaux", () => { for (const f of [administrator, chefin]) expect(f(ein(Q)).objekte.map((o) => o.id)).not.toContain("signal:1"); expect(administrator(ein(Q)).objekte.map((o) => o.id)).toContain("signal:3"); });
 });
