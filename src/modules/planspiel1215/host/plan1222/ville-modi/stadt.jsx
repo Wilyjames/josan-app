@@ -122,10 +122,10 @@ function haeuserMalen(m, wahl) {
 }
 /** Le nombre d'un lieu sur SA pastille (la ville n'écrit pas de chiffre dans ses états) : lu à chaque peinture, vide hors mode. */
 let ZAHL = {};
-function chipUm(PL) {
+export function chipUm(PL) {
   if (!PL || !PL.app || PL.app.vmChip) return; PL.app.vmChip = true;
   const chip = PL.app.chip, bau = PL.bauChip;
-  PL.app.chip = (id, o, I) => { chip(id, o, I); if (ZAHL[id] && I) I.zeilen = [ZAHL[id]]; };
+  PL.app.chip = Object.assign((id, o, I) => { chip(id, o, I); if (ZAHL[id] && I) I.zeilen = [ZAHL[id]]; }, chip);   // les marques des autres enveloppes passent : aucune ne se pose deux fois
   if (bau) PL.bauChip = () => { const c = bau(); return c && ZAHL["bs.B"] ? { ...c, zeilen: [ZAHL["bs.B"]] } : c; };
 }
 let KAMERA = "";

@@ -30,13 +30,13 @@ let G = null, GN = null, WACHE = null, LETZT = null;
 const skala = (svg) => { const c = svg.querySelector('.chip[data-o="prof.mitarbeiter"]'), m = c && /scale\(([\d.]+)\)/.exec(c.getAttribute("transform") || ""); return m ? +m[1] : 1; };
 // L'étiquette d'aujourd'hui, complétée : la ville la mesure, l'écarte de ses voisines et la replie comme les autres (p3-karte.js).
 const ZART = { ok: "z-ok", offen: "z-gelb", ungemessen: "z-leer" };
-let ALT = null;
-function etiketten(PL) {
+/** Une seule enveloppe par ville : la marque passe aux enveloppes posées par-dessus, et chacune garde SA pastille d'avant (une variable commune finissait par s'appeler elle-même). */
+export function etiketten(PL) {
   if (!PL.app || typeof PL.app.chip !== "function" || PL.app.chip.vt) return;
-  ALT = PL.app.chip;
-  const neu = (id, o, I) => { ALT(id, o, I); const r = Object.keys(KNOTEN).find((k) => KNOTEN[k] === id); if (!r || !I || !LETZT) return;
+  const alt = PL.app.chip;
+  const neu = (id, o, I) => { alt(id, o, I); const r = Object.keys(KNOTEN).find((k) => KNOTEN[k] === id); if (!r || !I || !LETZT) return;
     const f = fahnen(LETZT.lage, LETZT.wege)[r]; I.farbe = FARBE[f.art] || I.farbe; if (I.name) I.zeilen = [...(f.titel ? [[f.titel, "z-leise"]] : []), [f.zeile, ZART[f.art]]]; };
-  neu.vt = true; PL.app.chip = neu;
+  Object.assign(neu, alt, { vt: true }); PL.app.chip = neu;
 }
 function weg(K, w, SK) {
   const S = stationen(w), start = K.pos(KNOTEN[w.rolle]); if (!start || !S.length) return;
