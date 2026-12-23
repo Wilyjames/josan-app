@@ -11,6 +11,7 @@
 //  venir n'est pas « vorbei » ; un séjour sans fin court encore ; « aucune maison saisie » se lit, ne se suppose pas ; l'identifiant
 //  est celui de la décision, pas sa place dans la liste. Jamais un montant, une adresse, ni le nom d'une offre externe.
 // ============================================================
+import { magasin } from '../schluessel.js'
 import { innenLeser } from '../hilfe/innenLauf.js'
 import { UNTERKUNFT_SCHRITTE, SCHRITT_MIT_ANGEBOT, schrittVon } from '../../../unterkunft/entscheidung.js'
 
@@ -137,7 +138,7 @@ async function register(schluessel, fn) {
 
 export const teil = {
   name: 'sakra', braucht: ['Q', 'I', 'IQ'], liefert: ['SAKRA'],
-  tabellen: ['uhr', 'app_state', 'kv_zeilen', 'unterkunft_entscheidungen', 'unterkunft_kandidaten'],
+  tabellen: ['uhr', ...magasin(['app:stammdaten', 'state:antraege', 'state:conf', 'state:conf2', 'state:durchfuehrung', 'state:ln', 'state:unterkunft', 'state:unterkunft_probleme', 'state:unterkunft_regeln', 'state:unterkunft_vertraege', 'state:unterkunft_zuordnungen', 'state:wa', 'state:wa_ohne']), 'unterkunft_entscheidungen', 'unterkunft_kandidaten'],
   async rechne(K) {
     const [uk, storage, { ukBedarf }, { REGELN_STANDARD }, { baustellenPersonal }, { STAMMDATEN_SCHLUESSEL }, { kwVon }] = await Promise.all([import('../../../unterkunft/repository.js'), import('../../../../lib/storage.js'), import('../../../unterkunft/ukBedarf.js'), import('../../../unterkunft/logic.js'), import('../../../../lib/einsatzbereich.js'), import('../../../planspiel1215/host/baustellenQuelle.js'), import('../../../gemeinsam/modulNavigation.js')])
     const lies = await innenLeser(K)

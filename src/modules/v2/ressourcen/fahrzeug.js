@@ -20,6 +20,7 @@
 // ============================================================
 import { ZUSTAND, GELESEN, NICHT_GELESEN, verdikt, deckt, ueberlappt } from "./kernBruecke.js";
 import { zuteilen, gruppen } from "./zuteilung.js"; import { plaetzeAn, geordnet, eigenes, mehrereFahrzeuge, PLAETZE_TEXT } from "./plaetze1222.js";   // AU-6.18 : fix:v2_fahrzeug_plaetze_1222 (AUS : comme avant)
+import { ketteAn, nachruecken } from "./kette1223.js";   // fix:v2_fahrzeug_kette_1223 (AUS : comme avant)
 
 export const DOMAENE_FAHRZEUG = "fahrzeug";
 
@@ -110,6 +111,7 @@ export function fahrzeugePruefen({ bedarfe = [], fahrzeuge = null, belegt = [], 
     const s2 = zuteilen(rest, stufe(false));
     for (const [fid, l] of s2) for (const b of l) zug.set(b, { f: fz.find((x) => x.id === fid), sicher: false });
   }
+  if (ketteAn()) nachruecken(ordnung, zug, eignung);   // AN : une semaine tenue jour et nuit n'est qu'UN groupe ; un véhicule libre à cette heure sert quand même
   if (mitPlaetzen) for (const b of ordnung) if (!zug.has(b)) {   // AN : une équipe plus grande qu'un véhicule en prend plusieurs, un conducteur chacun
     const weg = new Set([...zug].filter(([x]) => ueberlappt(x.segment, b.segment)).map(([, v]) => v.f.id).concat([...mehr].filter(([x, v]) => v.reicht && !v.fahrerFehlen && ueberlappt(x.segment, b.segment)).flatMap(([, v]) => v.fahrzeuge.map((k) => k.f.id))));
     mehr.set(b, mehrereFahrzeuge(fz.filter((f) => !weg.has(f.id)).map((f) => ({ f, e: fahrzeugEignung(f, { ...b, personen: 1 }, { belegt }), own: eigenes(f, b, belegt, ueberlappt) })).filter((k) => k.e.ok), b));
