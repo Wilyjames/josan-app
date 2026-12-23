@@ -88,7 +88,7 @@ EN COURS · `reprise/c2-h97-tete-1223` @ **b41130646824e445050501dbd2086fd695791
 - Remplacés : ligne 4 → **e6786feab43** (PRÊT, deux lectures muettes de plus) ; ligne 1 → **b70c3732464** (PRÊT).
 - **Nouvel audit du Chef (revue 05, 23.12., 10:40)** : cinq fourches corrigent la page chez moi (coûts et trajet, crises, prévisions, autopilote, ville et direct). Une seule branche touche l'app : `c2/nach-update-planspiel-1223` (rester dans le Planspiel après une mise à jour automatique). Tout cela part avec la version suivante, sans attendre H97 si H97 n'est pas verte.
 - Migration de h96e : 20261223600000 seulement. Clés à allumer après la pose : `planspiel:fassung_geste_1223`, `planspiel:fassung_einstellen_1223`, `planspiel:fassung_stopp_1223`.
-- **CSS-BUERO, lots 13 et 14 : `c4/app-css-buero-1223` @ 34dded1ba53 (PRÊT, contient les lots 1 à 12, sur h96l)** : pages qui ne sautent plus, haut du Wochenplan, et les menus du bureau. Aucune clé, aucune migration.
+- **CSS-BUERO, lots 13 à 15, ensemble : `c4/app-css-buero-1223` @ 680fbca72f0 (PRÊT, contient les lots 1 à 12, sur h96l)** : pages qui ne sautent plus, haut du Wochenplan, et les menus du bureau. Aucune clé, aucune migration.
 - *(remplacé par la ligne du dessus)* CSS-BUERO, lot 12 : `c4/app-css-buero-1223` @ 44a20b88474 (PRÊT, contient les lots 1 à 11, sur h96i) : garde-fou, rond « J », cartes près des boutons. Du code aussi (`josanPlatz.js`, `JosanKnopf.jsx`). Aucune clé, aucune migration.
 - *(remplacé par la ligne du dessus)* CSS-BUERO, lots 1 à 11 : `c4/app-css-buero-1223` @ fc4713ef7f3 (PRÊT, remplace 9103a12b2cd), à réunir après CSS-SOCLE. Des feuilles seulement, aucune clé, aucune migration. `prets/CSS-BUERO.md`.
 

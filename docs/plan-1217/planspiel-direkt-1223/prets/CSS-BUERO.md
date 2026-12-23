@@ -1,5 +1,20 @@
 # CSS-BUERO · écrans du bureau, 768 à 1906
 
+## PRÊT, lot 15 (fenêtres ouvertes, 1906, clair et sombre) : `c4/app-css-buero-1223` @ 680fbca72f0 (contient les lots 1 à 14)
+Base : h96l @ a265c4b333c. `menues.js`, `josanStil.js` (Fuhrpark), une couleur dans `EntlastenFalte.jsx`. Aucune clé, aucune migration.
+
+**Mesuré** : chaque écran de la Chefin à 1906, jusqu'à six fenêtres par écran, 263 fenêtres par thème. **Regardé** : les 63 fenêtres différentes en clair, 30 des 39 fenêtres propres aux écrans en sombre.
+
+1. **Une faute de mon lot 13, corrigée** : « Mein Zugang », « Benachrichtigungen », « Team & Rollen » dans Mein Konto étaient presque invisibles en clair (contraste 1,50). **Ne pas poser le lot 13 sans le lot 15.**
+2. Zwilling, « Verteilung » et « Steuerung » en sombre : le voile derrière la fenêtre était gris clair. Il est sombre.
+3. « Material als verloren melden » : les dates sont sous leur libellé, comme les autres champs. La règle vaut pour chaque fenêtre.
+4. Un bouton long d'une question (« Alle Zuordnungen zurücksetzen ») ne se coupe plus en deux.
+5. Übergabeprotokoll en sombre : plus de cadres blancs. « FAVORITEN » à gauche se lit ; un favori long passe sur deux lignes.
+
+**Image** : `buero-fenster-1906-avant-apres.jpg`.
+**Tests** : 206 fichiers, 2925 verts, 1 dépassement de 20 s sous charge (`farbe-premium-1213`) : rejoué seul, vert. Écartés, rouges aussi sur h96l sans mes lots : les quatre du lot 14 et `stufe-v1`.
+**Pas joué** : la suite entière, Safari, un vrai écran, les fenêtres des autres profils à 1906.
+
 ## PRÊT, lot 14 (pages qui sautent, haut du Wochenplan) : `c4/app-css-buero-1223` @ 34dded1ba53 (contient les lots 1 à 13)
 Base : h96l @ a265c4b333c. Trois feuilles : `dispo.js`, `koordination.js`, `qm.js`. Aucune clé, aucune migration, aucun code d'écran.
 
