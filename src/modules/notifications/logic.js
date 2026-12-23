@@ -146,7 +146,9 @@ export function passtZuWho(n, who) {
 // A5 (23.12) : des noms de vue écrits par des cloches du SERVEUR qui ne sont l'écran de personne — les lignes déjà en base en profitent.
 //  · kraftstoff (20261214160000, Lexoffice) : l'écran s'appelle « fuel » ; · notifications (20261216300000, Sammelmeldung) : ce qui attend, « Meine Aufgaben ».
 export const BRETT_ZIEL = "brett";
-const ZIEL_ERSATZ = Object.freeze({ kraftstoff: ["fuel"], notifications: ["todos"] });
+//  Et deux vues que leur destinataire n'a pas au menu : · dokumente (« Pflichtdokument geprüft — Planbarkeit neu bewertet », à Einsatzleitung et Lohn) : le Plan ;
+//  · diagnose (alarme KV-Spiegel, 20261113433230, à la Geschäftsführung) : « Verlauf », comme ses autres incidents de données (lib/backup.js). Le menu est lu, jamais changé.
+const ZIEL_ERSATZ = Object.freeze({ kraftstoff: ["fuel"], notifications: ["todos"], dokumente: ["plan"], diagnose: ["verlauf"] });
 const ZIEL_FALLBACK = ["finanzen", "monat", "bilanz", "quartal", "plan", "cockpit"];
 
 /** La vue cible d'une notification est-elle ouvrable par ce destinataire ?
