@@ -1,3 +1,13 @@
+PRÊT · socle 8 · c4/zwilling-neu-socle-1223 @ 521aafc1f88 · remplace le 7b ci-dessous, qu'il contient · clé éteinte
+
+- **Une Schicht vide, une ligne** (trouvé et prouvé par S5) : l'événement du serveur porte l'empreinte de sa Schicht, le cas calculé connaît les siennes ; la liste compare les deux. Même jour mais autre Baustelle : deux lignes, comme il faut. Le compte reste celui de la Lage. La direction voit maintenant le lieu sur l'événement, et la même Schicht ne revient pas sous « Eilig bei anderen ».
+- **Tailles de police** : 13 tailles passent sur l'échelle de l'app (`var(--fs-*)`). Le test q9-textes-garde-1213 était rouge depuis mon premier socle, il est vert.
+- **« Sonst »** ne répète plus le lieu et l'heure déjà écrits.
+- Vu dans l'app construite à 360 (Einsatzleitung) : rien ne déborde.
+**Tests** : kern 64/64 en UTC et à Berlin. Suite complète sur le socle 7 : parts 1 à 4 sur 12 finies, 33 771 verts, 6 rouges ; détail à la fin de la série.
+
+---
+
 PRÊT · socle 7b · c4/zwilling-neu-socle-1223 @ 757f5d41314 · remplace le 6b ci-dessous, qu'il contient · clé éteinte
 
 **Les deux textes signalés par S3**
