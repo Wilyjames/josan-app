@@ -43,6 +43,7 @@ const nameNorm = (s) => String(s == null ? "" : s).toLowerCase().replace(/ä/g, 
 /** Ce type est-il un Pflicht que Helfer, Bahnerder et SAS ne doivent pas ? */
 export const istPflichtAusnahmeTyp = (typ) => {
   if (!typ || !typ.pflicht) return false;
+  if (typ.pflichtAusnahme === true) return true;   // P1, 20261223674000 : le serveur a masqué le nom (« Pflichtuntersuchung ») et dit lui-même l'exemption
   const n = nameNorm(typ.name);
   return PFLICHT_AUSNAHME.typNamen.some((f) => n.includes(f));
 };

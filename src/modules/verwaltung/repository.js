@@ -1398,7 +1398,7 @@ const kv = {
    *  SA W rejoint celui de SA, celui d'ARB W celui d'ARB — onze types au lieu
    *  de treize, deux fonctions sur chacun des deux survivants. Les pièces
    *  suivent leur type ou vont à la corbeille des documents, jamais au néant. */
-  async standardTypenSicherstellen() {
+  async standardTypenSicherstellen() { if (medizinVerdeckt()) return { angelegt: 0 };   /* 24.12.2026 : ce poste reçoit les types médicaux sous un seul nom masqué (20261223674000) — il ne range pas un catalogue qu'il ne lit pas en entier */
     let S = norm(await sGet(VERWALTUNG_KEY, null)); if (!h3SicherGelesen(VERWALTUNG_KEY)) return { angelegt: 0, abgebrochen: "verwaltung_unlesbar" };   // H3 : un registre tombé n'est pas un registre neuf — pas de semis par-dessus
     // 07.10.2026 — les noms des Prüfungsscheine suivent le sigle (BE → BAE,
     // ATWS B → ATWS BED), AVANT la garde de version : le semis ne se rejoue pas.
@@ -1703,7 +1703,7 @@ const kv = {
   //  rattachés au survivant (`typIdAlt` garde l'origine) ; les exemplaires
   //  retirés vont à la corbeille des types, jamais effacés (chemin de retour).
   //  Joué UNE fois (`dokumentTypenDublettenVersion`), tracé au Verlauf.
-  async dokumentTypenDublettenZusammenfuehren() {
+  async dokumentTypenDublettenZusammenfuehren() { if (medizinVerdeckt()) return { zusammengefuehrt: 0, fusionen: [] };   /* 24.12.2026 : ce poste reçoit les types médicaux sous un seul nom masqué (20261223674000) — il ne range pas un catalogue qu'il ne lit pas en entier */
     const S = norm(await sGet(VERWALTUNG_KEY, null)); if (!h3SicherGelesen(VERWALTUNG_KEY)) return { zusammengefuehrt: 0, fusionen: [], abgebrochen: "verwaltung_unlesbar" };   // H3 : lecture tombée → rien n'est écrit
     if (+S.dokumentTypenDublettenVersion >= DOKUMENT_TYPEN_DUBLETTEN_VERSION) return { zusammengefuehrt: 0, fusionen: [] };
     const typen = (S.dokumentTypen || []).filter((t) => t && !t.deletedAt);
