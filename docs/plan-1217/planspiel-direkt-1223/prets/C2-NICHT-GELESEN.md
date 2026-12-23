@@ -1,6 +1,6 @@
 PRÊT · Teile `folgen` (ROH, VORG), `wochenwelt` (WO, KO, FUNKNAME), `signale` (SIGNALE) + `nichtGelesen.js` · c2/direkt-signale-1223 @ 0fbbeb5693f · égalité 3/3, monde plein et monde sans cas · 23 + 23 + 70 ms
 PRÊT · la page dit « nicht gelesen » pour chaque partie manquante : `seite/abnahme/ausfall.mjs` 18/18 (1440), `ausfall-direkt.mjs` 10/10, `pruefen-direkt.mjs` 223/223 sur la page réunie du 23.12.
-FINI · une lecture tombée n'est plus un zéro : `direkt/gefallen.js` · c2/direkt-gefallen-1223 @ 01258bfb4c8, sur h96 @ a1829afc77b · 866/866 en UTC et Berlin
+FINI · une lecture tombée n'est plus un zéro : `direkt/gefallen.js` · c2/direkt-gefallen-1223 @ 297cc70f8f4, sur h96b @ 95cbba9b7a7 · 881/881 en UTC et Berlin
 
 **Épreuve dans l'app montée** (`ausfall-app.mjs`, 1440 et 390, clés fassung_1223 et v2_fahrzeug_kette_1223) : 34/34. Trois sources coupées pendant que la ville est ouverte : la page nomme la source, garde l'ancienne valeur, donne son heure, revient seule en 9 à 33 s. Deux coupées dès la première ouverture : « nicht gelesen », aucun 0 en haut de la page.
 **Épreuve des lectures** (`ausfall-lesungen.mjs`) : les 111 lectures coupées une par une, 0 muette. Joué avant les deux dernières retouches (relance seule dans le même passage, `rest`), pas rejoué en entier depuis.

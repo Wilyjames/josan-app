@@ -1,4 +1,21 @@
-EN COURS · ligne 46, le chemin de chaque métier · c4/direkt-abnahme3-1223 @ 44e3ccd4fb8 · **h95b : BON** · **h96, tablette : BON** · **h96 en ligne : « Alles in Ordnung. » peut mentir**, deux patchs prêts pour h96b (`ABNAHME-3-echt-gruen.patch`, puis `ABNAHME-3-echt-gruen-2.patch`) ; coupure des sources en cours
+EN COURS · ligne 46 · c4/direkt-abnahme3-1223 @ e1c8e29b907 · **ALERTE app_config (app entière)** · h96 tablette : BON · **h96b (95cbba9b7a7) : les trois cas de manque BONS** ; 24 maisons et sources coupées sur h96b en cours
+
+# ALERTE : app_config illisible, l'app écrit toute seule (23.12.2026, 07:35)
+
+Pas le Planspiel : l'app entière. Base inventée, tête 326f3049fcc, direction, `ohne-schalter.mjs`, joué deux fois. `app_config` rendue en 503 : toutes les clés paraissent éteintes, et l'app écrit 9 documents (3 LNW-FWD, 6 Baustellen-Checklisten, acteur « Wochenplan (automatisch) »), leurs entrées au Verlauf et des notifications. Deux ouvertures sans panne juste avant : 0 document. Les documents restent après la panne.
+**Pas prouvé** : que ce soit arrivé en production ; quelle clé retient cet automate d'habitude. Rien n'a été regardé en production. Pour COORD2.
+
+# Sources coupées une à une, 326f3049fcc : 190 sur 190
+
+| Résultat | Combien |
+|---|---|
+| Faux « Alles in Ordnung. » | 0 (le vert est jugé à part, tableau plus bas) |
+| Faux vide « Hier liegt gerade nichts. » | 4 : planspiel_signale_zahlen, zwilling_autonomie_lesen, zwilling_fakten_lesen, zwilling_katalog_lesen ; corrigés dans h96b |
+| Faux « nichts eingetragen » | 1 : client_fehler_uebersicht, Brücke · System (K3) |
+| La ville ne s'ouvre pas, et le dit | 36 clés, même secondaires (state:kundenkataloge) ; avec une ville gardée, elle reste sur l'ancienne (essayé avec deux clés) |
+| Le Planspiel n'est pas atteint | 2 tables : app_config, profiles |
+
+Trois autres rouges (n3_prognose_ist, role_permissions, unterkunft_kandidaten) étaient une suite de la coupure de app_config ; rejoués seuls : rien.
 
 # « Alles in Ordnung. » alors qu'une source n'est pas lue (23.12.2026, 06:50)
 
