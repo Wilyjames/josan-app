@@ -10,7 +10,7 @@
 //      fahrzeugId, fahrerId, fahrerName, plaetze,      — places PASSAGERS
 //      mitfahrer: [{ maId, name }] }
 // ============================================================
-import { wohnadresseAm } from "./adresseGiltAb.js";   // 42 FZ-14 (T44)
+import { fahrMinuten, vorlaufMinuten } from "./fahrzeit.js"; import { wohnadresseAm } from "./adresseGiltAb.js";   // 42 FZ-14 (T44)
 import { clean, gleicherName } from "../../lib/format.js"; import { baustellenAdresse } from "../../lib/baustellen-adresse.js"; import { textTag } from "../../lib/datumKlartext1121.js";   // n°211 (clé AUS)
 
 const norm = (s) => clean(s).toLowerCase();
@@ -1045,7 +1045,7 @@ export function fgAnalyse({
         const mitfahrer = [];
         // §6.6 : la limite vaut en km OU en minutes — les minutes sont
         // estimées à 50 km/h de moyenne (une estimation, comme les économies).
-        const umwegMin = (km) => Math.round(km / 50 * 60);
+        const umwegMin = fahrMinuten;
         for (const { p, umweg } of bewertet) {
           if (mitfahrer.length >= kand.plaetze) break;
           if (umweg != null && (umweg > (+R.umwegMaxKm || 15)
@@ -1114,7 +1114,7 @@ export function fgAnalyse({
         // sait, il doit dire VRAI — donc l'heure réelle, et de quel jour elle est.
         const abfahrt = (() => {
           const frueh = alle.reduce((f, p) => (p.min != null && (f == null || p.min < f) ? p.min : f), null); if (frueh == null || fahrerKm == null) return { zeit: "", tageVorher: 0 };   // audit 11.11.2026 : le début le plus TÔT de l'équipage fait foi, pas celui du conducteur
-          const fahrminuten = Math.round((fahrerKm + gesamtUmweg) / 50 * 60) + 15;
+          const fahrminuten = vorlaufMinuten(fahrerKm + gesamtUmweg);
           const roh = frueh - fahrminuten; const [jj, mm, tt0] = String(datum || "").split("-").map(Number); const ab = berlinInstant(jj, mm, tt0, 0, frueh); const real = ab ? berlinTeile(new Date(ab.getTime() - fahrminuten * 60000)) : null;   // BA-05 · G-05 : en INSTANTS (nuit de bascule 23/25 h), pas en minutes d'horloge
           const tageVorher = real ? Math.max(0, berlinTageDiff(berlinInstant(real.jahr, real.monat, real.tag, 12), berlinInstant(jj, mm, tt0, 12)) || 0) : (roh < 0 ? Math.ceil(-roh / 1440) : 0);
           const t = real ? real.stunde * 60 + real.minute : roh + tageVorher * 1440;

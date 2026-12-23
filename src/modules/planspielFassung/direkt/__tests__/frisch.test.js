@@ -1,0 +1,76 @@
+import { describe, it, expect, beforeEach, afterEach } from 'vitest'
+import { laufen } from '../lauf.js'
+import { kontextNeu } from '../kontext.js'
+import { dauerlaufNeu } from '../dauerlauf.js'
+import { deckt, schluesselVon, zeugeNeu } from '../frisch.js'
+import { leseFehlerMelden, leseFehlerFrei, _leseFehlerVergessen } from '../../../../lib/leseFehler.js'
+
+const J = Date.UTC(2026, 0, 5, 9), M = 60000, warte = (ms) => new Promise((r) => setTimeout(r, ms)), je = (b) => Object.fromEntries(b.map((e) => [e.name, e]))
+// Das Lager der App im Kleinen: fällt eine Lesung, kommt still die Kopie, und nur das Register weiß es (lib/storage.js#sGet)
+const netz = { aus: () => false, wert: {}, kopie: {}, rufe: 0 }
+const lies = async (key) => { netz.rufe++; await warte(1); if (netz.aus(key)) { leseFehlerMelden(key, { status: 503, message: 'aus' }); return netz.kopie[key] ?? null } leseFehlerFrei(key); return (netz.kopie[key] = netz.wert[key]) }
+const T = (name, braucht, liefert, tabellen, fn, mehr = {}) => ({ name, braucht, liefert, tabellen, rechne: fn || (async () => Object.fromEntries(liefert.map((w) => [w, name]))), ...mehr })
+const teile = () => [
+  T('plan', [], ['PLAN'], ['app_state#plan:*'], async () => ({ PLAN: await lies('plan:index') })),
+  T('zusagen', [], ['ZUSAGEN'], ['app_state'], async () => ({ ZUSAGEN: await lies('state:conf') }), { schluessel: ['state:conf', 'state:conf2'] }),
+  T('foto', [], ['FOTO'], ['app_state'], async () => { await warte(8); return { FOTO: await lies('state:fotos') } }),
+  T('still', [], ['STILL'], ['schichten']),
+  T('haeuser', ['PLAN'], ['D1'], [], async (K) => ({ D1: { plan: K.PLAN } })), T('rest', ['PLAN'], ['D2'], [], async (K) => ({ D2: K.werte.get('ZUSAGEN') ?? null }), { gern: ['ZUSAGEN'] }),
+]
+const kaputt = (s) => Object.keys(s).filter((n) => s[n].zustand !== 'fertig')
+beforeEach(() => { _leseFehlerVergessen(); Object.assign(netz, { aus: () => false, wert: { 'plan:index': 'Plan 1', 'state:conf': 'Ja 1', 'state:fotos': 'Bild' }, kopie: {}, rufe: 0 }) })
+afterEach(() => _leseFehlerVergessen())
+
+describe('Kopie des Geräts ist keine Lesung', () => {
+  it('Schlüssel und Familien', () => {
+    expect([deckt('plan:*', 'plan:index'), deckt('plan:week:05', 'plan:week:*'), deckt('state:conf', 'state:conf2'), deckt('plan:*', 'plan:week:*')]).toEqual([true, true, false, true])
+    expect(schluesselVon({ tabellen: ['app_state#state:ln', 'schichten'], schluessel: ['plan:week'] })).toEqual({ namen: ['state:ln', 'plan:week:*'], weit: false }); expect(schluesselVon({ tabellen: ['app_state'] }).weit).toBe(true); expect(schluesselVon({ tabellen: ['app_state'], schluessel: [] }).weit).toBe(false)
+  })
+  it('alles 503: kein Teil mit Kopie ist „fertig“, die alten Werte bleiben mit IHRER Uhrzeit; ohne den Zeugen wären alle fertig und frisch', async () => {
+    const t = teile(), K1 = kontextNeu({ jetzt: J }); await laufen(K1, t); netz.aus = () => true
+    const blind = kontextNeu({ jetzt: J + 50 * M, alt: K1 }), b = await laufen(blind, t, { zeuge: null }); expect(kaputt(je(b.bericht))).toEqual([]); expect(blind.zeiten.get('PLAN')).toBe(J + 50 * M)
+    const K2 = kontextNeu({ jetzt: J + 50 * M, alt: K1 }), s = je((await laufen(K2, t)).bericht)
+    expect(kaputt(s).sort()).toEqual(['foto', 'haeuser', 'plan', 'rest', 'zusagen']); expect(s.plan).toMatchObject({ zustand: 'fehler', kopie: ['plan:index'] }); expect(s.plan.grund).toMatch(/^Failed to fetch/); expect(s.haeuser.zustand).toBe('ausgelassen')
+    expect(K2.werte.has('PLAN')).toBe(false); expect(K2.letzte.get('D1')).toEqual({ wert: { plan: 'Plan 1' }, gelesen: J }); expect(K2.zeiten.get('STILL')).toBe(J + 50 * M)
+  })
+  it('ein einziger Schlüssel fällt: nur wer ihn nennt', async () => {
+    netz.aus = (k) => k === 'state:conf'; const t = teile(); t[2].schluessel = ['state:fotos']; const K = kontextNeu({ jetzt: J }), s = je((await laufen(K, t, { gleichzeitig: 6 })).bericht); expect(kaputt(s)).toEqual(['zusagen']); expect(K.werte.get('D1')).toEqual({ plan: 'Plan 1' }); expect(K.werte.get('D2')).toBe(null)
+  })
+  it('ein Teil, der es selbst sagt, liefert weiter: Nur das eine Feld ist leer', async () => {
+    netz.aus = (k) => k === 'state:conf'; const t = teile(); t[1].kopieSelbst = ['state:conf']; const s = je((await laufen(kontextNeu({ jetzt: J }), t.slice(0, 2))).bericht); expect(kaputt(s)).toEqual([])
+  })
+  it('der Fehler eines anderen Bildschirms färbt nicht die ganze Stadt', async () => {
+    leseFehlerMelden('state:auditmappen', { status: 503 }); leseFehlerMelden('state:conf', { status: 503 }); await warte(5)   // vor dem Durchgang; „conf“ liest er selbst neu
+    const p = laufen(kontextNeu({ jetzt: J }), teile(), { gleichzeitig: 6 }); await warte(3); leseFehlerMelden('state:dispomsgs', { status: 503 }); const s = je((await p).bericht)
+    expect(kaputt(s)).toEqual(['foto'])   // nur der Teil, der nicht sagt, was er liest, und gerade las
+  })
+  it('die App liest den Schlüssel während des Durchgangs schon wieder: Der Teil hat trotzdem die Kopie genommen', async () => {
+    const t = [T('lang', [], ['A'], ['app_state#state:conf'], async () => { netz.aus = () => true; const A = await lies('state:conf'); netz.aus = () => false; await warte(60); leseFehlerFrei('state:conf'); await warte(5); return { A } })]
+    expect(je((await laufen(kontextNeu({ jetzt: J }), t)).bericht).lang.kopie).toEqual(['state:conf'])
+  })
+  it('die Anmeldung ist abgelaufen: alles, was app_state liest', async () => {
+    let n = 0; const zeuge = () => zeugeNeu({ sitzung: () => n }), t = teile(); t[0].rechne = async () => { n++; return { PLAN: 'alt' } }
+    const s = je((await laufen(kontextNeu({ jetzt: J }), t, { zeuge })).bericht); expect(s.plan.grund).toMatch(/Anmeldung/); expect(s.still.zustand).toBe('fertig')
+  })
+})
+describe('Kopie des Geräts im Dauerlauf', () => {
+  const bau = (mehr = {}) => { const st = []; let n = 0; const d = dauerlaufNeu({ teile: teile(), ruheMs: 5, wiederMs: [100000], kontext: async (alt) => kontextNeu({ jetzt: J + n++ * M, alt }), fertig: (s) => st.push(s), ...mehr }); return { d, st } }
+  it('Ausfall: die Seite behält ihre Uhrzeit und nennt, was fehlt; Rückkehr: von selbst neu, ohne die Wartezeit', async () => {
+    const { d, st } = bau(); await d.start(); expect(st[0].gelesen).toBe(J); expect(st[0].nichtGelesen).toEqual([])
+    netz.aus = () => true; await d.start(); expect(st[1].gelesen).toBe(J); expect(st[1].nichtGelesen.find((x) => x.name === 'plan')).toMatchObject({ zustand: 'fehler', zuletzt: J })
+    netz.aus = () => false; netz.wert['plan:index'] = 'Plan 2'; await lies('plan:index'); await lies('state:conf'); await warte(20); expect(st).toHaveLength(2)   // noch fehlt ein Schlüssel
+    await lies('state:fotos'); await warte(120); expect(st).toHaveLength(3); expect(st[2].nichtGelesen).toEqual([]); expect(st[2].gelesen).toBe(J + 2 * M); expect(st[2].K.werte.get('D1')).toEqual({ plan: 'Plan 2' }); d.halt()
+  })
+  it('erstes Öffnen im Ausfall: keine Uhrzeit, kein Wert, auch wenn das Gerät eine Kopie hat', async () => {
+    netz.kopie = { 'plan:index': 'uralt' }; netz.aus = () => true; const { d, st } = bau(); await d.start(); expect(st[0].gelesen).toBe(null); expect(st[0].K.werte.has('D1')).toBe(false); expect(st[0].nichtGelesen.find((x) => x.name === 'plan').zuletzt).toBe(null); d.halt()
+  })
+  it('ein Nebenteil fällt aus: Die Uhrzeit der Seite bleibt frisch, der Teil nennt seine eigene', async () => {
+    const { d, st } = bau(); await d.start(); netz.aus = (k) => k === 'state:fotos'; await d.start(); expect(st[1].gelesen).toBe(J + M); expect(st[1].nichtGelesen).toMatchObject([{ name: 'foto', zuletzt: J }]); d.halt()
+  })
+  it('ein kurzer Aussetzer: gleich noch einmal, nicht erst nach zehn Sekunden', async () => {
+    const { d, st } = bau(); await d.start(); let n = 0; const teil = (k) => k === 'state:conf' && n++ === 0; netz.aus = teil; const p = d.start(); await warte(4); leseFehlerFrei('state:conf'); await p
+    expect(st[1].nichtGelesen.map((x) => x.name)).toContain('zusagen'); await warte(1150); expect(st).toHaveLength(3); expect(st[2].nichtGelesen).toEqual([]); d.halt()
+  })
+  it('nach dem Ende hört niemand mehr zu', async () => { const { d, st } = bau(); netz.aus = () => true; await d.start(); d.halt(); netz.aus = () => false; for (const k of Object.keys(netz.wert)) await lies(k); await warte(30); expect(st).toHaveLength(1) })
+  it('ohne Ausfall liest der Durchgang genau so oft wie vorher', async () => { const { d } = bau(); await d.start(); expect(netz.rufe).toBe(3); d.halt() })
+})

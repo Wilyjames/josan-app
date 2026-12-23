@@ -38,7 +38,6 @@ async function schluessel(k, leer = null) {
   const aus = { gefallen: null }, v = await S.sGet(k, null, aus);
   return (aus.gefallen && v == null) || !S.frischGelesen(k) || F.leseFehlerFuer(k) ? null : v ?? leer;
 }
-const monatVon = (tag) => ({ art: "monat", von: `${tag.slice(0, 7)}-01`, bis: `${tag.slice(0, 7)}-${String(new Date(Date.UTC(+tag.slice(0, 4), +tag.slice(5, 7), 0)).getUTCDate()).padStart(2, "0")}` });
 /** La période sur laquelle les écrans « Rentabilität », « Wirtschaft » et « Kosten-Zuordnung » s'ouvrent (statistik/logic.js#gemerktePeriode) : l'année en cours. */
 const jahrVon = (tag) => ({ art: "jahr", von: `${tag.slice(0, 4)}-01-01`, bis: `${tag.slice(0, 4)}-12-31` });
 
@@ -46,8 +45,8 @@ const jahrVon = (tag) => ({ art: "jahr", von: `${tag.slice(0, 4)}-01-01`, bis: `
 export const W3_LESER = Object.freeze({
   schluessel,
   // la lecture de l'écran « Kosten & Erlöse », sans la paie (AU-8.8) : ni taux, ni Konfig, ni Sonderfälle ; la somme déposée par Baustelle seulement
-  async statistik(spanne) {
-    const { LESER_FUER_TEST } = await import("../../dokumentation/repository.js"), w = await LESER_FUER_TEST.statistik(spanne, { ohnePaie: true });
+  async statistik(spanne, { lohnSumme = true } = {}) {
+    const { LESER_FUER_TEST } = await import("../../dokumentation/repository.js"), w = await LESER_FUER_TEST.statistik(spanne, { ohnePaie: true, lohnSumme });
     const { leseFehlerFuer } = await import("../../../lib/leseFehler.js");
     return leseFehlerFuer(["state:finanzen", "state:rechnreg", "app:stammdaten"]) ? null : w;
   },
@@ -118,7 +117,7 @@ const LADEN = {
     return ergebnisse(await c.statistik(), `Jahr ${c.tag.slice(0, 4)}`);
   },
   // M.7 : par projet — LE calcul de la Wirtschaft (wirtschaftLesen1222.js), un seul pour toute la ville. Sans l'écran des coûts, les coûts ne sont pas lus
-  async wirtschaft(c) { return A.wirtschaftAuszug(await c.L.wirtschaft({ heute: c.tag, kosten: darfInnen(c.rechte, W3_ANSICHTEN.ergebnisse) })); },
+  async wirtschaft(c) { return A.wirtschaftAuszug(await c.L.wirtschaft({ heute: c.tag, kosten: c.lohnSumme !== false && darfInnen(c.rechte, W3_ANSICHTEN.ergebnisse) })); },
   kostenOffen: async (c) => { const w = await c.statistik(); return w ? A.kostenOffenAuszug(w.kostenListe) : null; },
   befunde: async (c) => A.befundeAuszug(await c.L.schluessel("state:statistik_befunde", { befunde: [] })),
   async post(c) {
@@ -166,8 +165,11 @@ const LADEN = {
   async projekte(c) {
     const [w, lvDaten, V] = await Promise.all([c.projekte(), Promise.resolve().then(() => c.L.lvDaten()).catch(() => null), import("./projektVertrag1223.js")]);
     if (!w) return null;
-    const von = V.projektVertrag(w, { lvDaten, heute: c.tag });   // les chiffres de l'écran Projekte (Auftragswert du LV, abgerufen, Stunden Ist / Soll)
-    return A.projekteAuszug(w.projekte, (p) => { const v = von(p); return v ? { ...v, stunden: v.stundenIst } : null; });
+    const rechnen = () => {   // les chiffres de l'écran Projekte (Auftragswert du LV, abgerufen, Stunden Ist / Soll)
+      const von = V.projektVertrag(w, { lvDaten, heute: c.tag });
+      return A.projekteAuszug(w.projekte, (p) => { const v = von(p); return v ? { ...v, stunden: v.stundenIst } : null; });
+    };
+    return c.passage ? c.passage.einmal(`projekte|${c.passage.nr(w)}|${c.passage.nr(lvDaten)}|${c.tag}`, rechnen) : rechnen();
   },
   nachtraege: async (c) => { const w = await c.projekte(); return w ? A.nachtraegeAuszug(w.nachtraege, A.projekteAuszug(w.projekte, () => null)) : null; },
   // H.4 : les pièces reçues, par la lecture du Datencenter ; seulement les catégories du bâtiment ouvert
@@ -198,8 +200,8 @@ export async function innenW3Quellen1222(domaene, quellen, { rechte = null, prof
   const g = kwGrenzen(A.txt(kw)), h = isoTag(heute) || null, tag = h && (!g || (h >= g.von && h <= g.bis)) ? h : (g && g.von) || h;
   const L = { ...W3_LESER, ...(leser || {}) }, merk = new Map();
   const einmal = (name, f) => () => { if (!merk.has(name)) merk.set(name, Promise.resolve().then(f)); return merk.get(name); };
-  const spanne = tag ? monatVon(tag) : null;
-  const c = { domaene, quellen, rechte, profil, kw: g || null, tag: h || tag, jetzt, L, plan: einmal("plan", () => (passage ? passage.einmal(`plan|${passage.nr(quellen.weeks)}|${passage.nr(quellen.baustellen)}|${passage.nr(quellen.mitarbeiter)}`, () => planAus(quellen)) : planAus(quellen))), statistik: einmal("statistik", () => (tag ? L.statistik(jahrVon(tag)) : null)), projekte: einmal("projekte", () => L.projekte(null)),
+  const lohnSumme = quellen.ohneLohnSumme !== true;   // C2-KONZEPT-RECHTE 1223 : le Planspiel en direct, hors direction, ne demande pas la somme de la paie par Baustelle
+  const c = { domaene, quellen, rechte, profil, lohnSumme, kw: g || null, tag: h || tag, jetzt, L, passage, plan: einmal("plan", () => (passage ? passage.einmal(`plan|${passage.nr(quellen.weeks)}|${passage.nr(quellen.baustellen)}|${passage.nr(quellen.mitarbeiter)}`, () => planAus(quellen)) : planAus(quellen))), statistik: einmal("statistik", () => (tag ? (lohnSumme ? L.statistik(jahrVon(tag)) : L.statistik(jahrVon(tag), { lohnSumme })) : null)), projekte: einmal("projekte", () => L.projekte(null)),
     verwaltung: einmal("verwaltung", () => L.verwaltung()), stammdaten: einmal("stammdaten", () => L.schluessel("app:stammdaten")) };
   const namen = [...new Set(W3_QUELLEN[domaene])], neu = {};
   const werte = await Promise.all(namen.map((n) => {
