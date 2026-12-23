@@ -178,6 +178,13 @@ describe("Zahlen, Rechte, nicht gelesen", () => {
 
 describe("gesehen in der montierten App (23.12.)", () => {
   const f = (regel, r = {}) => ({ id: `${regel}:x`, regel, schwere: "orange", text: "Titel", ...r }), liste = (faelle, profil = "einsatzleiter") => wasLiegtBei({ profil, teile: { FILES: { [profil]: { faelle } } }, jetzt });
+  it("eine Demande bringt ihre Kennung mit : Tausch genau, eine Abwesenheit ohne Namen, eine Gruppe alle ihre", () => {
+    const l = liste([f("tausch_offen", { id: "tausch_offen:t-1" }), f("tausch_offen", { id: "tausch_offen:t-2" }), f("abwesenheit_offen", { id: "abwesenheit_offen:gesamt", anzahl: 2, person: "P-1 Probe" }), f("tausch_offen", { id: "tausch_offen:gesamt" })]), e = (id) => [...l.eintraege, ...l.danach].find((x) => x.id === id);
+    expect(e("tausch_offen:t-1").such).toEqual(["antrag:t-1"]); expect(e("tausch_offen:gesamt").such).toEqual([]);
+    expect(e("abwesenheit_offen:gesamt")).toMatchObject({ such: ["einsatzleiter-antr-krank-decider"], person: null, wo: null }); expect(e("abwesenheit_offen:gesamt").ziel.pfad).toBe("/antr");
+    expect(l.gruppen.find((g) => g.regel === "tausch_offen").such).toEqual(["antrag:t-1", "antrag:t-2"]); expect(zielVon({ regel: "abwesenheit_offen" }, "unterkunft").pfad).toBe("/abwesenheiten");
+    const fall = wasLiegtBei({ profil: "verwaltung", jetzt, teile: { FAELLE: [{ id: "antrag-offen", sorte: "Antrag offen", titel: "Abwesenheit ohne Antwort", objekt: "abwesenheit:u-7", person: "P-1 Probe", zustaendig: "verwaltung", zustand: "offen", gesten: [{ name: "Abwesenheit entscheiden", ziel: "/?ort=%2Fabwesenheiten" }] }] } }), x = [...fall.eintraege, ...fall.danach].find((y) => y.id === "antrag-offen"); expect(x).toMatchObject({ such: ["antrag:u-7"], geste: "Abwesenheit entscheiden", ziel: { pfad: "/antr" } });
+  });
   it("Geld hat keine Abfahrt: eine Rechnung von heute steht nicht vor einer Zusage für morgen und hat keine Frist heute", () => {
     const r = liste([f("rechnung_fehlt", { tag: "2030-01-09", baustelle: "Musterstadt" }), f("schicht_unbestaetigt", { tag: "2030-01-10" })]); expect(r.eintraege.map((e) => e.regel)).toEqual(["schicht_unbestaetigt", "rechnung_fehlt"]); expect(r.eintraege[1]).toMatchObject({ bis: null, dringend: false });
   });
