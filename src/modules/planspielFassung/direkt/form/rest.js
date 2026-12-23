@@ -118,13 +118,16 @@ function einstellen(S) {
  * Alles zusammen. `D1`, `KENN` (Kennung → Plätze) und `mitarbeiter` (Stammdatei, in der Reihenfolge von D1) sind Pflicht; jeder andere Teil darf fehlen.
  * → D2 { f, e, t, w, hl, ar, t0, zs, za, m, um, sh, pr, si, ab, ei } ; fehlt etwas, dazu `ng`: [[Abschnitt, Grund] …].
  */
-export function restForm({ D1, KENN, mitarbeiter, heute, kw, jetzt, BAU = null, VERLAUF = null, FAELLE = null, MOTOREN = null, STUNDE = null, PROFILE = null, SIGNALE = null, ABLAEUFE = null, EINSTELLEN = null }) {
+export function restForm({ D1, KENN, mitarbeiter, heute, kw, jetzt, BAU = null, VERLAUF = null, FAELLE = null, MOTOREN = null, STUNDE = null, PROFILE = null, SIGNALE = null, ABLAEUFE = null, EINSTELLEN = null, kommtH = null, haltS = null }) {
   const ng = [], F = finder(D1, mitarbeiter)
   const teil = (name, da, fn) => { if (!da) { ng.push([name, 'nicht gelesen']); return null } try { return fn() } catch (e) { ng.push([name, String((e && e.message) || e).slice(0, 160)]); return null } }
   const v = teil('verlauf', VERLAUF, () => verlaufTeil(VERLAUF, D1, KENN, F, kw, jetzt)) || { e: null, t: [], w: [], hl: [], ar: [], t0: jetzt, zs: [], za: null }
   const faelle = Array.isArray(FAELLE) ? FAELLE : FAELLE && FAELLE.faelle, f = teil('faelle', faelle, () => faelleTeil(faelle, (VERLAUF && VERLAUF.ereignisse) || [], KENN, F))
   const m = {}, je = new Map(((MOTOREN && MOTOREN.motoren) || []).map((q) => [q.id, q])), formen = motorFormen(F, KENN, BAU, heute)
   for (const id of MOTOREN_NAMEN) { const q = je.get(id), r = teil('motor ' + id, q && q.ergebnis, () => formen[id](q.ergebnis)); if (q) m[id] = { n: s(q.name), macht: s(q.macht), wort: r ? s(q.wort) : 'nicht gelesen', satz: r ? s(q.satz) : 'Nicht gelesen.', um: s(q.um), ...r } }
+  /* die nächste Stunde von jetzt an (kommtH: je Horizont die neuen Felder, dazu `uhr`) und die neu gerechneten Szenarien (haltS: die ganze Liste) */
+  if (kommtH && m.kommt && m.kommt.k) { for (const h of m.kommt.k.h) Object.assign(h, kommtH[h.k]); if (kommtH.uhr) m.kommt.k.hUhr = kommtH.uhr }
+  if (haltS && m.halt && m.halt.h) m.halt.h.s = haltS
   const D2 = { f, e: v.e, t: v.t, w: v.w, hl: v.hl, ar: v.ar, t0: v.t0, zs: v.zs, za: v.za, m, um: s(MOTOREN && MOTOREN.quelle), sh: teil('stunde', STUNDE, () => stunde(STUNDE, KENN)), pr: teil('profile', PROFILE, () => profile(PROFILE)), si: teil('signale', SIGNALE, () => signale(SIGNALE)), ab: teil('ablaeufe', ABLAEUFE, () => ablaeufe(ABLAEUFE)), ei: teil('einstellen', EINSTELLEN, () => einstellen(EINSTELLEN)) }
   if (VERLAUF && VERLAUF.abgeschnitten) ng.push(['verlauf', 'nur die letzten Einträge gelesen'])
   if (ng.length) D2.ng = ng

@@ -22,6 +22,10 @@ describe('planspielFassung · direkt · rest (D2)', () => {
   it('Fristen: nur was nicht in Ordnung ist und eine Frist hat, dazu jeder TÜV, nach Tag', () => {
     const o = (id, art, zustand, frist, x) => ({ id, art, zustand, frist, name: id, grund: 'g', ...x }); expect(fristen({ 'profil/einsatzleiter': { m: { objekte: [o('s', 'schicht', 'offen', '24.12.2026, 06:00 Uhr', { stunden: 8 }), o('p', 'person', 'offen', '23.12.2026')] } }, fuhrpark: { m: { objekte: [o('f', 'fahrzeug', 'ok', '23.12.2026', { bedingungen: [{ name: 'TÜV bis 22.12.2026' }] })] } }, qm: { fehler: 'x' } }).map((x) => [x[0], x[1], x[5]])).toEqual([['2026-12-22', 'fuhrpark', 'f'], ['2026-12-24', 'einsatzleitung', 's']])
   })
+  it('die nächste Stunde und die Szenarien kommen, wenn sie da sind, von ihren eigenen Teilen', () => {
+    const h = (k) => ({ key: k, titel: k, rot: [], beginnt: [] }), M = { motoren: [{ id: 'kommt', ergebnis: { horizonte: [h('1h'), h('heute')], voraus: [], letzteWoche: [] } }, { id: 'halt', ergebnis: { punkte: [], baustellen: [], szenarien: [] } }] }, x = { ...basis, BAU: {}, MOTOREN: M }
+    const d = restForm({ ...x, kommtH: { '1h': { n: 2, be: ['a', 'b'] }, uhr: '09:00' }, haltS: [['S', []]] }); expect(d.m.kommt.k.h.map((q) => [q.k, q.n])).toEqual([['1h', 2], ['heute', 0]]); expect(d.m.kommt.k.hUhr).toBe('09:00'); expect(d.m.halt.h.s).toEqual([['S', []]]); expect(restForm(x).m.kommt.k.hUhr).toBeUndefined()
+  })
   it('als Bauer: läuft auch ohne die anderen Teile und nimmt Tag und Woche aus dem Lauf', async () => {
     const K = kontextNeu({ jetzt: basis.jetzt }), g = { name: 'g', braucht: [], liefert: ['D1', 'KENN', 'IQ', 'VERLAUF'], tabellen: [], rechne: async () => ({ D1, KENN, IQ: { mitarbeiter }, VERLAUF: V }) }
     const { bericht, fehler } = await laufen(K, [teil, g]); expect(fehler).toEqual([]); expect(bericht.map((b) => b.zustand)).toEqual(['fertig', 'fertig']); expect(K.D2.zs).toEqual([0, 1]); expect(K.D2.ng.length).toBeGreaterThan(5)
