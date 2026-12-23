@@ -76,7 +76,7 @@ Pièce la plus longue, 20 000 entrées de Verlauf, deuxième état changé, un t
 | | avant | après | but |
 |---|---|---|---|
 | 1440 | 133 ms | 69 ms | 200 |
-| téléphone ×4 | 870 à 1044 ms | 270 à 296 ms | 400 |
+| téléphone ×4 | 870 à 1044 ms | 270 à 325 ms | 400 |
 
 Mesurer : `abnahme/tempo-stand.mjs`. Vérifier : `abnahme/test-50-tausch.mjs`. Toute la série sur un commit : `abnahme/reihe.sh`.
 Pour `gel-2-fix`, `bauen.py` diffère d'une ligne : prendre `C2-PREMIUM-GRUND-pauses-gel-2-fix.patch`. Il est essayé sur le gel 18350d405ee avec cinq corrections, pas sur 4300cb6, qui n'est pas sur le serveur.
@@ -89,8 +89,7 @@ Pour `gel-2-fix`, `bauen.py` diffère d'une ligne : prendre `C2-PREMIUM-GRUND-pa
 - Mesuré avec un Verlauf grossi seulement, pas avec 1 160 Std. de plan.
 - Texte du navigateur à 200 % : sans effet, la page fixe sa taille à 14 px.
 - Sans données d'exemple, donc rien de prouvé : épreuves 06, 12, 13 et 33-nur-ansehen.
-- `pruefen-direkt` sur le bus : « Letzte Lesung mit Datum » est rouge depuis que la tête dit « Live wird neu gelesen » (9ba9c91682a probable). Choisir le mot, puis corriger la page ou l'épreuve.
 - L'ouverture réelle de `lage.ziel` dans l'app n'est pas essayée.
 - Sur le bus, épreuve 29 à 390 (21/22) : le texte de l'état et « Tour » se touchent dans la tête du téléphone. Rouge aussi sans les pauses ; sur le gel avec 8b21a1b9167 elle était verte.
 - Anciens rouges, pas repris : épreuves 10 (57/60 sur l'exemplaire ; 60/60 sur la page directe selon C2-PREMIUM-TELEFON) et 21 (14/16).
-- La série entière est jouée sur le bus avec les pauses ; sur la variante pour le gel, seulement l'ensemble (130/130, 78/78) et l'épreuve 50.
+- La série entière est jouée sur le bus avec les pauses, avant la dernière fusion ; après elle, l'ensemble (133/133, 81/81), 24 et 50 ; sur la variante pour le gel, seulement l'ensemble (130/130, 78/78) et l'épreuve 50.
