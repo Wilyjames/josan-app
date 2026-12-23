@@ -119,12 +119,15 @@ describe("③ clé AUS = l'octet de la prod 437ee538df", () => {
     expect(prod(KARTE).length).toBeGreaterThan(5000);
     expect(aktuell(KARTE)).toBe(prod(KARTE));
   });
-  it("Vorausblick.jsx = la prod + deux éditions nommées (une import, un « {null} » clé AUS)", () => {
+  it("Vorausblick.jsx = la prod + quatre éditions nommées (deux imports, un « {null} » clé AUS, une carte de plus clé AUS)", () => {
     const a = 'import { prognoseIstAn } from "../../q2rest/prognoseIst.js"; import PrognoseIstKarte from "../../q2rest/PrognoseIstKarte.jsx";';
     const b = "<>{karte}<PrognoseIstKarte v={vg} /></>";
     const p = prod(VORAUS);
     expect(p).toContain(a); expect(p).toContain(b);
     const erwartet = p.replace(a, a + ' import { prognoseBasenAn } from "../../q2rest/prognoseBasen.js"; import PrognoseBasenKarte from "../../q2rest/PrognoseBasen.jsx";   // V2 (20.12) : concept:v2_prognose_ist_1220 (AUS : jamais monté)')
+      // C4 23.12 : planspiel:prognose_datiert_1223 (AUS : mitVergleich rend mitIst tel quel)
+      .replace('PrognoseBasenKarte from "../../q2rest/PrognoseBasen.jsx";', (x) => x + ' import { datiertAn } from "../../q2rest/prognoseDatiert.js"; import PrognoseDatiertKarte from "../../q2rest/PrognoseDatiertKarte.jsx";')
+      .replace(/ {2}const mitVergleich = (.*)\n/, (_x, l) => `  const mitIst = ${l}\n  const mitVergleich = (karte) => (datiertAn() ? <>{mitIst(karte)}<PrognoseDatiertKarte /></> : mitIst(karte));   // C4 23.12 : planspiel:prognose_datiert_1223 — AUS : la ligne d'au-dessus, seule\n`)
       .replace(b, "<>{karte}<PrognoseIstKarte v={vg} />{prognoseBasenAn() ? <PrognoseBasenKarte v={vg} /> : null}</>");
     expect(aktuell(VORAUS)).toBe(erwartet);
   });
