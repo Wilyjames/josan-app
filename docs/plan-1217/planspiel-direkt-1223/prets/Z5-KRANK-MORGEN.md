@@ -8,6 +8,8 @@ Joué dans l'app montée, base inventée, horloge posée au 24.12. à 05:15. Un 
 | 2. Ce qui a besoin d'Ersatz est en haut des Anträge | – | 6ec12354964 | `antraege:ersatz_oben_1223` |
 | 3. « Heute » dit « Krank gemeldet » | – | e9c12c3fde2 | `ma:krank_heute_1223` |
 
+**Tête à réunir : `c4/krank-morgen-1223` @ ad223be0fac** (les trois sujets et leurs gardes).
+
 Aucune migration, aucun droit changé, aucun calcul de paie. Personne n'est remplacé tout seul.
 
 ## Ce qui n'allait pas, et ce qui change
@@ -25,4 +27,4 @@ Deux touches jusqu'au formulaire, la cloche « kritisch » à l'Einsatzleitung t
 - **MA-TELEFON** : le formulaire Krank nomme deux fois de suite les six destinataires.
 
 ## Essais
-Voir le bas de la fiche après la série des voisins. Pas essayé : vraie base, vrai téléphone, push, une Fahrt saisie à la main (Handfahrt), la dernière étape chez le remplaçant.
+1 924 fichiers voisins (tout ce qui lit App.jsx) : 16 rouges à moi, réparés et rejoués ; les autres rouges sont ceux de la base. Modules touchés : 1 489 verts à Berlin. La suite entière n'est pas jouée. Pas essayé : vraie base, vrai téléphone, push, une Fahrt saisie à la main (Handfahrt), la dernière étape chez le remplaçant.
