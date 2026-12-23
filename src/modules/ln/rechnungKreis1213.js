@@ -23,6 +23,7 @@ import { isRegStorno } from "../../lib/geld.js";
 import { dayDate, isoDay } from "../../lib/dates.js";
 import { bezahltNachNr, nrSchluessel } from "./rechnungBezahlt.js";
 import { lnBaustellenboxen } from "./management.js";
+import { rechnungZeitraum } from "./rechnung.js";
 import { lnVorhanden } from "./logic.js";
 import { kastenHatAngenommenesDokument } from "./rechnungLnPflicht.js";
 
@@ -67,6 +68,15 @@ export function rechnungUeberfaelligListe(rechnreg, zuordnung, heute) {
     out.push({ id: clean(r.nr), name: `Rechnung ${clean(r.nr)}`, frist: f, tage, grund: `${tage} ${tage === 1 ? "Tag" : "Tage"} überfällig`, stand: "offen", baustelle: clean(r.baustelle) });
   }
   return out.sort((a, b) => b.tage - a.tage || a.id.localeCompare(b.id));
+}
+
+/** MA-2 23.12 : la semaine d'une facture, pour ouvrir « Rechnungen » au bon endroit. D'abord le Kasten qui porte ce numéro (plusieurs : le plus récent), sinon la Leistungszeit du registre. Rien des deux : null, on ne devine pas. */
+export function wocheDerRechnung(nr, weeks, rechnreg) {
+  const k = nrSchluessel(nr), alle = (Array.isArray(weeks) ? weeks : []).filter((w) => w && w.tag && w.monday); if (!clean(nr)) return null;
+  const mo = (w) => isoDay(dayDate(w.monday, 0)) || "", traegt = alle.filter((w) => (w.blocks || []).some((b) => b && clean(b.rechnr) && nrSchluessel(b.rechnr) === k)).sort((a, b) => mo(b).localeCompare(mo(a)))[0];
+  if (traegt) return traegt;
+  const z = rechnungZeitraum(zeilenVon(rechnreg).find((r) => r && nrSchluessel(r.nr) === k)), tag = z.hat ? isoDay(z.bis) : null;
+  return (tag && alle.find((w) => mo(w) <= tag && tag <= isoDay(dayDate(w.monday, 6)))) || null;
 }
 
 // ---------- ③ ----------

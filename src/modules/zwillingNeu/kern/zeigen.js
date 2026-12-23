@@ -78,7 +78,7 @@ let laufend = null;
  *  @param falten  ouvre ce qui est replié autour de cette ancre ; @param anker  l'app se pose elle-même sur un endroit : on ne remonte pas ; @param stelle  le nom d'un data-anker : sa carte, avec son titre, reste sous les yeux, sous l'en-tête, tant que la page grandit ; à appeler juste après l'ouverture. → la fonction qui arrête */
 export function zeigen(mote, { fenster = globalThis.window, anker = false, stelle = null, such = [], ort = null, falten = null, von = null, frist = ZEIGEN_FRIST, ruhe = RUHE } = {}) {
   if (laufend) laufend(); if (!fenster || !fenster.document || !fenster.document.body) return () => {};
-  const doc = fenster.document, start = von || fenster.location.pathname, t0 = Date.now(); let oben = !!anker, seit = 0, el = null, rang = Infinity, uhr = null, gefaltet = false;   // rang : le mot qui a trouvé la ligne, 0 = le plus précis
+  const doc = fenster.document, start = von || fenster.location.pathname, t0 = Date.now(); let oben = !!anker, seit = 0, el = null, rang = Infinity, uhr = null, gefaltet = false, geholt = false;   // rang : le mot qui a trouvé la ligne, 0 = le plus précis
   const halt = () => { fenster.clearInterval(uhr); for (const g of GESTEN) fenster.removeEventListener(g, halt, true); if (laufend === halt) laufend = null; };
   const schritt = () => {
     const t = Date.now(); if (t - t0 > frist || (seit && t - seit > ruhe)) { halt(); return; }
@@ -93,6 +93,8 @@ export function zeigen(mote, { fenster = globalThis.window, anker = false, stell
     if (!el || !el.isConnected) { el = null; rang = Infinity; }
     const wurzel = doc.querySelector("main") || doc.body, orte = ort ? [...wurzel.querySelectorAll("[data-anker]")].filter((x) => x.getAttribute("data-anker") === ort) : []; let neu = el;
     if (orte.length && !gefaltet) { gefaltet = true; if (falten) falten(ort); }
+    // l'objet est derrière un choix de l'écran (la rôle, dans les droits) : l'écran le fait lui-même, dès qu'il est là
+    if (such.length && falten && !geholt && rang > -1) geholt = falten(such[0]) > 0;
     // l'objet lui-même (rang -1) passe avant tout mot, et le remplace s'il arrive après
     if (rang > -1 && such.length) { const z = stelleVon(doc, such); if (z) { neu = z; rang = -1; } }
     const frei = !such.length || t - t0 >= VORRANG;
