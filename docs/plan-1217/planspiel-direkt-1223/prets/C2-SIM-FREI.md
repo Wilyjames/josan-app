@@ -6,7 +6,9 @@ Fenêtre C2-SIM-FREI, compte 2. Page : `seite/` (bus). App : branche `c2/sim-fre
 |---|---|---|---|
 | L5 « Was wäre wenn? » | fait | `wenn-welt.js` (la semaine changée, une seule fois), `rechner.js`, `was-waere.js`, `stil-was-waere.css` | `abnahme/test-25-was-waere.mjs` : 0/2 avant, 39/39 après (1440, 390, 360 ; page directe 1440 et 390) |
 | L6 « Als Projekt vorbereiten » | fait, clé éteinte | page `projekt-vor.js` ; app `src/modules/planspielFassung/projekt/` | `abnahme/test-26-projekt.mjs` 9/9 (PS_DIREKT) ; app `projekt-1223.test.js` |
-| L1b, L11, L17 | à faire | | |
+| L1b réglages d'essai dans la panne | fait | `proben.js` (« Dieser Fall » et « Was wäre wenn? ») | `test-27-proben.mjs` : 0/1 avant, 15/15 après |
+| L11 jusqu'au résultat | fait | `geld-ende.js` (« Alle Folgen » et « Was wäre wenn? ») | `test-28-geldende.mjs` : 0/1 avant, 13/13 après |
+| L17 deux choix à 30 et 90 jours | fait | `zwei-wege.js` (Vorschau, onglet « Zwei Wege » en tête) | `test-29-zwei-wege.mjs` : 0/1 avant, 18/18 après |
 
 ## Décisions
 
@@ -24,7 +26,21 @@ Fenêtre C2-SIM-FREI, compte 2. Page : `seite/` (bus). App : branche `c2/sim-fre
 9. **`bauen.py`** laisse dehors un `zusatz-vorab.json` plus vieux que le moteur (il avertissait seulement). Avec l'exemplaire inventé, la page montrait
    « 0 Std. offen » et test-04 tombait. L'app n'est pas touchée : son `Z_vorab` est vide.
 
+10. **L1b : un réglage ne libère personne.** Les Schichten et le Ersatz restent les mêmes, et la page le dit. Ce qui change : ce que le Zwilling fait lui-même
+    (avec la limite de chaque étape), qui reçoit le message, les délais, l'objectif « Stunden geplant ». Un réglage sans effet est nommé.
+11. **L11 : pas de résultat en chiffre tant qu'il manque un prix ou un coût.** « bekannt » n'apparaît que si le montant va dans un seul sens. Paiement, délai de
+    paiement, pénalité et coût du travail sont nommés « nicht gelesen ».
+12. **L17 : la question est « y a-t-il assez de gens avec un Schein valable ? »**, jour par jour, une personne comptée une seule fois. Travail : chaque semaine comme
+    celle du plan (même nombre que le meilleur plan) ou selon les contrats. Heures par personne : moyenne de la semaine, réglable. Horaires, trajets et véhicules
+    n'y sont pas ; aucun montant. « Genauigkeit nicht gemessen » reste écrit.
+13. **Vorschau** : plusieurs jours d'une nouvelle Baustelle comptaient pour un seul (pas de place en ville) ; corrigé dans `b10-voraus.js`.
+
 ## Rouge avant moi, rouge après (même exemplaire, pas touché)
 
 test-06 et test-13 (arrêt), test-07 77/78, test-09 68/71, test-10 57/60, test-15 51/54, test-20 49/50, test-21 14/16, test-23 11/15, test-24 (chemin manquant).
 Les mêmes nombres sur le bus sans mes changements ; test-04 est passé au vert. (test-12 : fichier de calcul absent de l'exemplaire, non comparé.)
+
+## Section G, lignes 2 et 3 (23.12.)
+
+- **G2, la fiche d'une Schicht se fermait quand son heure change.** Déjà corrigé dans la page (fa177711a1f), sans preuve à l'écran. Ajouté : `seite/abnahme/test-32-schicht-offen.mjs`, deux lectures comme dans l'app, fiche ouverte dans une maison ou dans la carte, une ou deux Schichten le même jour. 39/39 (1440, 390, 360). La même page sans la correction : 7/13, la fiche se ferme quatre fois sur quatre.
+- **G3, « Quelle fehlt » 15 s après le retour du réseau.** App 51ccf826cdd, branche `c2/sim-frei-1223`, sans clé. Cause : au retour, seules les clés encore en grâce étaient relues ; ce qui était déjà au bandeau attendait la relecture de 15 s. Maintenant : relu tout de suite, puis après 1,5 s, 3 s et 6 s, clés et requêtes. Une vraie panne reste au bandeau, et les essais s'arrêtent. Test `quelle-fehlt-netz-zurueck-1223.test.js` : 5 rouges sur 7 avec l'ancien code, 7/7 ; 179 tests voisins verts, UTC et Berlin. **Pas essayé dans la vraie app avec une vraie coupure.**

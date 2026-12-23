@@ -7,7 +7,7 @@ Mesuré sur la page réunie (branche `haupt`), à 1440 × 900 et à 390, en appu
 ## 0. En dix lignes
 
 1. **Réponse à « sont-ils ultra bien intégrés ? » : non.** Les neuf calculent, avec les vraies données, mais la page les cache et dit peu de ce qu'ils savent.
-2. 111 fonctions comptées. À l'ouverture (0 clic) : **0**. À 1 clic : **13**. À 2 clics : **61**. À 3 clics : **25**. À 4 clics : **6**. Jamais : **6**.
+2. 111 fonctions comptées. À l'ouverture (0 clic) : **0**. À 1 clic : **12**. À 2 clics : **62**. À 3 clics : **25**. À 4 clics : **6**. Jamais : **6**.
 3. 89 fonctions demandent en plus de défiler : l'écran d'un moteur fait jusqu'à 10 284 px de haut pour 836 visibles.
 4. Le chemin court passe par « Mehr durchrechnen », tout en bas de l'onglet Simulation. L'autre chemin (Ebenen → « Die neun Motoren » → un moteur) coûte 3 clics avant la première fonction.
 5. À l'ouverture, aucun moteur n'est nommé ; on ne voit qu'un résultat du moteur 4 (« Bester Vorschlag »), pour un seul cas.
@@ -80,7 +80,7 @@ Entrées : le cas ouvert (calculé), les événements de l'app (lus). Chemin : �
 | 3.6 | Liste aller Vorgänge mit Frist und wer dran ist | E | 30 lignes livrées par l’app (sur 45) : **0 montrée** ; 30 sur 30 sans lieu ni heures | jamais montré | jamais | – |
 | 3.7 | Laufende Abläufe: an welchem Schritt es hängt | E | 5 processus en cours et 30 étapes en attente livrés : **0 montré** | jamais montré | jamais | – |
 | 3.8 | Die acht Bedingungen danach | R | 8 conditions, avant et après | plein | 2 | 645 px plus bas |
-| 3.9 | Was fehlt auf der Rechnung (Stunden, Betrag) | R | heures pour tous, montant pour la direction | plein | 1 | visible |
+| 3.9 | Was fehlt auf der Rechnung (Stunden, Betrag) | R | avec un Vorschlag : heures pour tous, montant pour la direction ; sans : seulement les heures | plein | 2 | visible |
 
 **Geste :** « Vorschläge prüfen » : renvoie au moteur 4.
 
@@ -126,7 +126,7 @@ Entrées : Wochenplan, distances des collègues (estimées), règles. Chemin : S
 | 5.6 | Ampel und wer es klärt | R | couleur et qui lève le point | plein | 2 | 287 px plus bas |
 | 5.7 | Mehrere Ausfälle zugleich | R | choix libre de personnes et véhicules | plein | 3 | après défilement |
 | 5.8 | Krise selbst zusammenstellen | P | 22 choix, plus « kein Bett » et « erste Absage » | plein | 3 | après défilement |
-| 5.9 | Wer fährt wann los? (Kalender) | R | départs, jour par jour (lu dans le code, affiché après le calcul) | plein | 4 | après défilement |
+| 5.9 | Wer fährt wann los? (Kalender) | R | départs, jour par jour, après quelques secondes de calcul | plein | 4 | après défilement |
 | 5.10 | Ganze Ereignisse durchspielen | E+R | 16 scénarios | plein | 3 | après défilement |
 | 5.11 | Eine Unterkunft fällt aus | E | **0 maison, 0 lit** : toujours vide | vide | 2 | 1246 px plus bas |
 | 5.12 | Als Annahme übernehmen | P | devient une hypothèse de la Probe, pas un geste | plein | 2 | 728 px plus bas |
@@ -219,14 +219,14 @@ Entrées : réglages d'autonomie, actions, ordres, journal (lus). Chemin : Simul
 |---|---|---|---|---|---|---|---|
 | 1 Vom Ziel her | 16 | 0 | 0 | 14 | 1 | 0 | 1 |
 | 2 Geht es auf? | 11 | 0 | 0 | 8 | 3 | 0 | 0 |
-| 3 Was folgt daraus? | 9 | 0 | 5 | 2 | 0 | 0 | 2 |
+| 3 Was folgt daraus? | 9 | 0 | 4 | 3 | 0 | 0 | 2 |
 | 4 Bester Plan | 19 | 0 | 6 | 11 | 1 | 0 | 1 |
 | 5 Was hält sie aus? | 13 | 0 | 0 | 5 | 6 | 2 | 0 |
 | 6 Was kommt? | 10 | 0 | 2 | 3 | 5 | 0 | 0 |
 | 7 Was kostet es? | 12 | 0 | 0 | 10 | 2 | 0 | 0 |
 | 8 Gelernt | 7 | 0 | 0 | 2 | 1 | 4 | 0 |
 | 9 Autopilot | 14 | 0 | 0 | 6 | 6 | 0 | 2 |
-| **Total** | **111** | **0** | **13** | **61** | **25** | **6** | **6** |
+| **Total** | **111** | **0** | **12** | **62** | **25** | **6** | **6** |
 
 - Sur les 105 fonctions atteignables, 89 demandent de défiler, 16 non.
 - État : 75 rendent un vrai résultat complet, 15 un résultat à moitié (source manquante ou estimée), 6 sont vides ou sans effet aujourd'hui, 5 sont éteintes, 4 ne sont jamais montrées, 6 disent quelque chose de pauvre, de faux ou de contraire.
@@ -398,7 +398,7 @@ Was wirklich fehlt (nicht erfinden): Lieferzeit einer neuen Prüfung, Tankstand,
 
 ## 6. Comment c'est mesuré, et ce qui ne l'est pas
 
-- Compteur : `MOTOREN-VORNE-zaehler.mjs` (à côté de ce fichier) part de la première page, appuie sur les vrais boutons, note clics et profondeur. Joué trois fois : 1440 et 390 sur la page de 14:05, puis 1440 sur la page de 14:26 avec la lecture de 12:50. Les trois donnent les mêmes nombres de clics, fonction par fonction. Cinq « jamais » de la première mesure étaient des erreurs du compteur, corrigées à la main (3.4, 5.8, 5.9, 6.9, 7.7) ; 5.9 est lu dans le code, pas vu à l'écran.
+- Compteur : `MOTOREN-VORNE-zaehler.mjs` (à côté de ce fichier) part de la première page, appuie sur les vrais boutons, note clics et profondeur. Joué trois fois : 1440 et 390 sur la page de 14:05, puis 1440 sur la page de 14:26 avec la lecture de 12:50. Les trois donnent les mêmes nombres de clics, fonction par fonction. Cinq « jamais » de la première mesure étaient des erreurs du compteur (3.4, 5.8, 5.9, 6.9, 7.7) : le compteur est corrigé et ces fonctions rejouées sur la page de 14:36. `NUR=3.4,5.9` ne rejoue que celles qu'on nomme.
 - Une fonction = une chose qu'on peut lire ou faire, avec son propre titre sur la page ou dans le concept.
 - Pas mesuré : 1906, 1024, 768 et 360 ; les vrais gestes (clés éteintes) ; la page en service après 12:00.
 - Rien n'a été écrit en production ni dans le code. Les clés ont été lues par un SELECT.

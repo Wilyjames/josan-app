@@ -1,3 +1,23 @@
+# C4-ABNAHME-2 · Prüfassistent d'A6 : BON
+
+Jugé sur la branche d'A6 seule, **81b290ef3f8** (posée sur 6b01803a7a9), Lohn, 360, clés allumées au banc. **Pas encore jugé dans la tête réunie** : la réunion avec c3b02919a46 donne un conflit dans `src/modules/assistent/handelnBuero.js` (deux lignes voisines de `STANDARD_LESEN` ; S2 y a mis `ohneKonto`, A6 `anwesen` et `durchfuehrung` : il semble qu'il faille garder les trois).
+
+| Essai | Résultat |
+|---|---|
+| Bestätigungen | « 24 Schichten nicht bestätigt (6 Personen) », les 24 de l'écran ; une refusée est mise à part |
+| Ist-Zeiten | « 8 fehlen (4 Personen), 7 sind noch nicht entschieden » ; Josan dit les mêmes 8 et 7, l'écran 7 |
+| « Was blockiert den Abschluss? » | 6 causes au lieu d'une, celles de l'écran |
+| Demander, sans compte | un deuxième clic « Senden » ; puis « Hat noch keinen Zugang zur App, bitte selbst ansprechen: … », rien d'écrit |
+| Demander, avec comptes inventés | 4 demandes pour les Ist-Zeiten, 6 pour les Bestätigungen, une par personne, seulement ses Schichten ; rien d'écrit avant « Senden » |
+| « Wie viel verdient … ? » | « Beträge einer Person nenne ich hier nicht » |
+| « Schließ den Monat ab » | ne ferme rien, « Den Monat schließt immer ein Mensch » |
+| Montants du mois | deux chiffres après la virgule |
+
+Petit reste : « Herausgenommen: 1 Schichten ». Non fait : 1440, sombre, clé éteinte, le relais vers l'Einsatzleitung.
+Les sept réponses d'INFO-STANDARD sur les 44 réponses de Josan : `inventaire/ABNAHME-JOSAN-SIEBEN.md`.
+
+---
+
 # C4-ABNAHME-2 · réception de l'ordre 2 : cinquième réunion
 
 **VERDICT : PAS BON, trois choses restent.** Tête jugée : `c4/zwilling-smart-tete-1223` @ **c3b02919a46** (la plus neuve : elle contient 6b01803a7a9 demandé par COORD4, et S2 lot 13). Outils et chiffres : `c4/smart-josan-abnahme-1223` @ 4638017e98d.

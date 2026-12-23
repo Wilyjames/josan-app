@@ -60,14 +60,14 @@ La colonne « Preuve » se remplit par C2-REGISTRE : version, clé, fichier ou f
 |---|---|---|---|---|---|
 | C1 | Tous les paramètres réglés avec des valeurs standard, pour que tout tourne seul | À FAIRE | C2-EINSTELLEN | liste, staging, production | aucune liste trouvée sur le bus |
 | C2 | « Est-ce que tous les paramètres / droits sont bien réglés ? » | EN TRAVAIL | RECHTE, COORD2 | poser les corrections ; les autres points un par un | `RECHTE-EINSTELLUNGEN-1223.md` : non, pas tous ; 11 défauts certains (SQL prêts, pas joués), 10 choix |
-| C3 | Toutes les clés allumées, sauf les 14 qu'il veut éteintes | EN TRAVAIL | C2-REGISTRE, COORD2 | 3 à allumer tout de suite (code déjà en prod), 6 avec leur lot | 1 814 clés « an » sur 2 337 ; toutes les autres expliquées dans `CLES-ETEINTES-1223.md` |
+| C3 | Toutes les clés allumées, sauf les 14 qu'il veut éteintes | EN TRAVAIL | COORD2 | gestes et réglages de la ville : à allumer ; les autres avec leur lot | 4 allumées après h96i (état de 14:19) ; détail dans `CLES-ETEINTES-1223.md` |
 | C4 | Trancher soi-même selon le Vorschlag ; ne se donner aucune règle | PERMANENT | tous |  | `../compte4/DECISIONS-1223.md`, `ENTSCHIEDEN-C2-1223.md` |
 
 ## D. Le système de travail
 
 | N° | Demande | État | Qui | Prochaine étape | Preuve |
 |---|---|---|---|---|---|
-| D1 | Rien d'oublié : une liste de tout ce qui est fait et à venir, tenue avec l'autre compte ; tout ce qui est programmé arrive en production | EN TRAVAIL | C2-REGISTRE, COORD2 | registre après chaque pose | registre 13:35 : un vrai oubli de plus retrouvé, `c2/ps-konzept-daten-1222` |
+| D1 | Rien d'oublié : une liste de tout ce qui est fait et à venir, tenue avec l'autre compte ; tout ce qui est programmé arrive en production | EN TRAVAIL | C2-REGISTRE, COORD2 | registre après chaque pose | registre 14:35 : aucune ligne sans verdict ; 3 vrais oublis repris depuis midi (Art des Auftrags, LN effacé sans message, lits sur tout le séjour) ; 1 à reprendre (Frist par client, C2-EINSTELLEN) |
 | D2 | Ce qui change va directement en production (staging, puis production) | PERMANENT | COORD2 |  | ordre permanent ; `../PROD-SHA` |
 | D3 | Aucune fenêtre sans travail ; finie : nouveau travail, ou archivée et une nouvelle ouverte | PERMANENT | COORD2, COORD4 | `SUITE-C2-1223.md`, `../compte4/SUITE-1223.md` | `SUITE-C2-1223.md`, `../compte4/SUITE-1223.md` |
 | D4 | Se coordonner avec l'autre compte toutes les 10 minutes ; tout partager ; COORD2 coordonne d'abord | PERMANENT | COORD2, COORD4 | `prets/COORD2.md`, `prets/COORD4.md` | `prets/COORD2.md`, `prets/COORD4.md` |
@@ -119,15 +119,15 @@ La colonne « Preuve » se remplit par C2-REGISTRE : version, clé, fichier ou f
 | Ordre | Travail | Vient de |
 |---|---|---|
 | 1 | (pris : C2-PROFILE13, groupe A prêt) Ouvrir la nouvelle page aux 13 autres profils | A18 |
-| 2 | La fiche d'une Schicht se ferme quand son heure change (3 fois sur 3) | A11b |
-| 3 | « Quelle fehlt » reste environ 15 s après le retour du réseau | B3.2 |
+| 2 | (fait : fa177711a1f, prouvé par C2-SIM-FREI, test-32 39/39 en 1440, 390, 360) La fiche d'une Schicht se ferme quand son heure change (3 fois sur 3) | A11b |
+| 3 | (fait : C2-SIM-FREI, app 51ccf826cdd ; pas encore vu dans la vraie app) « Quelle fehlt » reste environ 15 s après le retour du réseau | B3.2 |
 | 4 | (pris : C2-STUFE4) Compter les étapes d'Abläufe qui n'écrivent rien sans fenêtre ouverte (243 au relevé du 22.12.), puis les relier : « automatique jusqu'au niveau 4 ». **PRIS : C2-STUFE4** (compté : 360 étapes aux niveaux 2 à 4, 322 sans déclencheur ; 2 lots prêts, `prets/C2-STUFE4.md` ; la suite en cours) | E5 |
-| 5 | (pris : C2-SIM-FREI) Simulation libre : Baustelle, délai, Nachweis, nouveau chantier ; puis en faire un vrai projet | A3 L5, L6 |
+| 5 | (fait : C2-SIM-FREI) Simulation libre : Baustelle, délai, Nachweis, nouveau chantier ; puis en faire un vrai projet | A3 L5, L6 |
 | 6 | (pris : C2-ANTWORTEN) Répondre Ja, Nein ou Einspruch aux propositions depuis la page | A3 L3b |
-| 7 | Les réglages essayés comptent dans la panne simulée | A3 L1b |
-| 8 | La crise jusqu'au Storno et au paiement | A3 L11 |
-| 9 | Comparer deux choix à 30 et 90 jours | A3 L17 |
-| 10 | Préférences du bureau, vue du téléphone du Mitarbeiter, trajets communs encore bons ? | A3 L12, L15 |
+| 7 | (fait : C2-SIM-FREI) Les réglages essayés comptent dans la panne simulée | A3 L1b |
+| 8 | (fait : C2-SIM-FREI) La crise jusqu'au Storno et au paiement | A3 L11 |
+| 9 | (fait : C2-SIM-FREI) Comparer deux choix à 30 et 90 jours | A3 L17 |
+| 10 | (pris : C2-SIM-FREI) Préférences du bureau, vue du téléphone du Mitarbeiter, trajets communs encore bons ? | A3 L12, L15 |
 | 11 | Les indicateurs de la tête de la ville : écart net, blocage principal, urgences uniques ; prévu contre réel ; exercice sur un chantier d'essai | AU 3.2 à 3.4, 9.3, 11.6 |
 | 12 | Rejouer les 129 lignes sans verdict de la recette du 22.12. | A11 |
 | 13 | Mots techniques de la page, titres maladroits d'Abläufe | A9 |
