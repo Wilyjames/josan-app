@@ -831,4 +831,7 @@
   .pj [data-anker="projektierung-tafel-kennzahlen"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pj .pj-verbunden { grid-template-columns: minmax(0, 1fr); }
   .pj .sec-h { flex-wrap: wrap; }
+  /* la liste des dossiers : neuf colonnes laissaient « Öffnen » hors de l'écran ; une carte par dossier (.tbl-karten) */
+  .pj [data-anker="projektierung-liste"] .tbl-karten td.no-print:last-child { gap: 0.25rem 1rem; justify-content: flex-start; }
+  .pj [data-anker="projektierung-liste"] .tbl-karten td.no-print .linkbtn { min-height: var(--tap, 2.75rem); display: inline-flex; align-items: center; }
 }
