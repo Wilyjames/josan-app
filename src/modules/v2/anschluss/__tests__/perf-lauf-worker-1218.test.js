@@ -9,7 +9,7 @@
 //  Le banc navigateur (Worker réel, longues tâches, texte final de l'écran) : scripts/recette-r7-1218/rechnen-blockiert-nicht.mjs
 //  --worker an (mesures dans docs/schalter/perf-lauf-worker-1218.md).
 // ============================================================
-import { describe, it, expect, beforeEach, afterEach } from "vitest";
+import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import { readFileSync } from "node:fs";
 import { grosseWelt } from "../mess/grosseWelt.js";
 import { schalterLeserSetzen } from "../../../../lib/schalterKarte.js";
@@ -50,6 +50,8 @@ function laufAlt(stand, heute) {
   const woche = new Set(a.eingabe.bedarfe.filter((b) => { const t = berlinTeile(b.segment.von).tag; return !von || (t >= von && t <= bis); }).map((b) => b.engagementId));
   return { a, von, bis, gelesen: !!stand, r: g.personal, g, pruef, woche, welt: w, buero: bueroVerdikte(s, von, bis), v1: v1Machbarkeit(s, week, W) };
 }
+
+vi.setConfig({ testTimeout: 120000 });   // C2 22.12 : le « gros » monde calcule deux fois ; 21,7 s sous charge (délai commun 20 s), le résultat est le même
 
 describe("① AUS = octet : lauf en trois temps rend ce que rendait l'ancienne formule", () => {
   for (const G of GROESSEN) {

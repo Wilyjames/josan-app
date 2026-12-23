@@ -1055,8 +1055,8 @@ const BERLIN_FMT = new Intl.DateTimeFormat("en-CA", {
   year: "numeric", month: "2-digit", day: "2-digit",
   hour: "2-digit", minute: "2-digit", second: "2-digit",
 });
-/** Le decalage de Berlin, en millisecondes, a l instant donne. */
-function berlinVersatz(ms) {
+/** Le decalage de Berlin, en millisecondes, a l instant donne. */ const VERSATZ = new Map();   // C2-TEMPO 1223 : il ne change qu'a une heure pleine UTC ; une lecture d'Intl par heure, pas par ligne
+function berlinVersatz(ms) { if (!(ms >= 0 && Number.isInteger(ms))) return versatzLesen(ms); const h = Math.floor(ms / 3600000); let v = VERSATZ.get(h); if (v === undefined) { if (VERSATZ.size > 5000) VERSATZ.clear(); VERSATZ.set(h, v = versatzLesen(h * 3600000)); } return v - (ms % 1000); } function versatzLesen(ms) {
   const p = {};
   for (const x of BERLIN_FMT.formatToParts(new Date(ms))) if (x.type !== "literal") p[x.type] = x.value;
   // Certaines versions d ICU ecrivent minuit « 24 » : le modulo le ramene.

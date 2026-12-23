@@ -443,7 +443,7 @@ import { useReiterOben } from "../lib/reiterOben.js"; import FuhrparkWaechter fr
 // remise en phase avec elle. L'écran, lui, se charge par son CHEMIN (l.484) :
 // ce barrel est importé en dur ici, donc un composant qu'il réexporterait
 // entrerait dans le morceau de démarrage.
-import { seedeDemoVerwaltung } from "../modules/verwaltung/repository.js"; import { useVerwaltung } from "../modules/verwaltung/hooks.js"; import { pflegeErlaubt } from "../modules/verwaltung/oeffnenPflege.js"; import { ohneArchivierte } from "../lib/baustellenArchiv.js"; import { maPlanbarFuerEinsaetze } from "../modules/verwaltung/logic.js"; import { medizinVorab, medizinVerdeckt } from "../modules/verwaltung/medizinUrteil.js"; import { funktionenRepository } from "../modules/verwaltung/funktionenRepository.js"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */
+import { seedeDemoVerwaltung } from "../modules/verwaltung/repository.js"; import { useVerwaltung } from "../modules/verwaltung/hooks.js"; import { nachweisMarke } from "../modules/verwaltung/sperreFrage1223.js"; import { pflegeErlaubt } from "../modules/verwaltung/oeffnenPflege.js"; import { ohneArchivierte } from "../lib/baustellenArchiv.js"; import { maPlanbarFuerEinsaetze } from "../modules/verwaltung/logic.js"; import { medizinVorab, medizinVerdeckt } from "../modules/verwaltung/medizinUrteil.js"; import { funktionenRepository } from "../modules/verwaltung/funktionenRepository.js"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */
 // Cahier §9 (Bloc 3) : les deux modules qui n'existaient pas.
 import { SchichtUnterkunft, MaUnterkunftKommend } from "../modules/unterkunft/components/MaUnterkunftKommend.jsx"; import { unterkunftRepository, UNTERKUNFT_QK, unterkunftRegelnRepository, unterkunftProblemMelden, UNTERKUNFT_PROBLEM_EMPFAENGER, unterkunftZuordnungRepository, unterkunftVertragRepository } from "../modules/unterkunft/repository.js"; import { maUnterkunftAm, maHausStatus, bettFuerBaustelle, unterkunftFuerBaustelle, unterkunftPasstZuBaustelle, REGELN_STANDARD, kapazitaetsBilanz, vertragsHinweis } from "../modules/unterkunft/logic.js"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/ma/MaPlan.jsx */
   // 01.10.2026 : le lit se lit AVEC sa Baustelle (voir tankSignalVon).
@@ -463,7 +463,7 @@ import { kraftstoffRepository } from "../modules/kraftstoff/repository.js";
 // 01.10.2026 · clause 305 — les producteurs des trois sources du menu de la
 // région Unterkunft et Kraftstoff (fenêtre 2), lus par `menueWelt`.
 import { kraftstoffOffenZahl, belegeFehlenZahl, adresseHinweis } from "../modules/kraftstoff/logic.js";
-import { unterkunftFehltListe } from "../modules/unterkunft/menue.js"; import UnterkunftWaechter from "../modules/unterkunft/components/UnterkunftWaechter.jsx"; import { unterkunftWaechterAktiv, kraftstoffWaechterAktiv, abwesenheitWaechterAktiv, kraftstoffMenueLesen, praesenzTaktAktiv, useSeiteSichtbar } from "../lib/waechterGate.js";   // W1-k · 30.10.2026 (Audit 08-B2, 10-M5, 10-K1, 05-K1)
+import { unterkunftFehltListe } from "../modules/unterkunft/menue.js"; import UnterkunftWaechter from "../modules/unterkunft/components/UnterkunftWaechter.jsx"; import { AutomatikTor, useAutomatikDarf } from "../lib/automatikTor.js"; import { unterkunftWaechterAktiv, kraftstoffWaechterAktiv, abwesenheitWaechterAktiv, kraftstoffMenueLesen, praesenzTaktAktiv, useSeiteSichtbar } from "../lib/waechterGate.js";   // W1-k · 30.10.2026 (Audit 08-B2, 10-M5, 10-K1, 05-K1)
 import FgSchichtIndikator from "../modules/fahrgemeinschaft/components/FgSchichtIndikator.jsx";
 import { fahrgemeinschaftenRepository, fgProblemRepository, fgVorschlagRepository, FG_PROBLEM_EMPFAENGER, fahrgemeinschaftRepository, FAHRG_QK } from "../modules/fahrgemeinschaft/repository.js"; import { meineHandFahrten } from "../modules/fahrgemeinschaft/meineFahrten.js"; import { maFgStatusAm, fgPlanGeaendert, planEintraegeAm, kraftstoffKonflikte, rolleAufTagen } from "../modules/fahrgemeinschaft/logic.js"; import { fahrtNachPlanaenderungListe } from "../modules/fahrgemeinschaft/menue.js"; import { meineFgMeldungen } from "../modules/fahrgemeinschaft/meineMeldungen.js";
 import { schichtBereitschaft, BEREITSCHAFT_FARBE, BEREITSCHAFT_WORT } from "../lib/bereitschaft.js";
@@ -1364,7 +1364,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
   //  droit d'écriture est refusé en silence, compté dans le bilan. Chargé à
   //  la demande : App.jsx ne tire pas lnw.js et checkliste.js au démarrage.
   // ============================================================
-  const planFolgerLauf=useRef(false);const planFolgerWartet=useRef(false);const frisch=useRef({});const verankerRef=useRef(null);const kopierRef=useRef(null);const indexStand=useRef(null);const[planFolgerAnstoss,setPlanFolgerAnstoss]=useState(0);const planGeschrieben=useRef(false);
+  const automatik=useAutomatikDarf();const planFolgerLauf=useRef(false);const planFolgerWartet=useRef(false);const frisch=useRef({});const verankerRef=useRef(null);const kopierRef=useRef(null);const indexStand=useRef(null);const[planFolgerAnstoss,setPlanFolgerAnstoss]=useState(0);const planGeschrieben=useRef(false);
   const planFolgerSatzRef=useRef("");const planFolgerSigRef=useRef(null);useEffect(()=>planGeschriebenAbonnieren(()=>{planGeschrieben.current=true;setPlanFolgerAnstoss(x=>x+1);}),[]);   // R3.3 P2 : en plus du chargement, la dérivation suit chaque écriture du plan de CETTE session (planung.js#planGeschriebenAbonnieren)
   // 516 : la dérivation part AU CHARGEMENT de toute session de la Disposition
   // (data.weeks change de « rien » à « lu », l'effet part), pas seulement à
@@ -1372,7 +1372,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
   // (PIN master compris, qui n'a pas de `account`) : la porte juge le droit.
   useEffect(()=>{
     if(!session||session.role!=="dispo")return undefined;
-    if(!data||!Array.isArray(data.weeks)||!data.weeks.length)return undefined;
+    if(!data||!Array.isArray(data.weeks)||!data.weeks.length)return undefined;if(!automatik)return undefined;   /* 23.12 · C4-ABNAHME-3 : tant que les réglages ne sont pas lus, le plan ne pose aucun document (lib/automatikTor.js) ; il repasse seul ensuite */
     const halt=leerlaufNach(()=>{   /* PERF 03.11 : quand le navigateur est libre (requestIdleCallback, 5 s au plus), plus juste après le premier rendu */
       if(planFolgerLauf.current){planFolgerWartet.current=true;return;}
       planFolgerLauf.current=true;
@@ -1388,7 +1388,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
       }).catch((e)=>console.warn("[planFolger]",e)).finally(()=>{planFolgerLauf.current=false;if(planFolgerWartet.current){planFolgerWartet.current=false;setPlanFolgerAnstoss(x=>x+1);}});
     },{verzoegerung:planFolgerSigRef.current===null?0:2000,timeout:5000});   // R3.5 · 28.10.2026 (perf) : au démarrage sans pause (les têtes du menu sont partagées, koepfe.js) ; ensuite 2 s, l'anti-rebond des écritures du plan
     return()=>halt();
-  },[account,session&&session.role,session&&session.drole,data&&data.weeks,data&&data.stammdaten,planFolgerAnstoss]);
+  },[account,session&&session.role,session&&session.drole,data&&data.weeks,data&&data.stammdaten,planFolgerAnstoss,automatik]);
   // 10.09.2026 · VT10F-G1-003/004 — la surcharge SCHREIBRECHTE des Stammdaten
   // voyage jusqu'aux portes : elles jugent le même droit que l'écran, retrait
   // compris, sans reconnexion.
@@ -1422,10 +1422,10 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
   //  d'un boot une écriture (garde n°158 tenue).
   // ============================================================
   useEffect(()=>{
-    if(ablaufGemeldetRef.current||!session||!data||!ablaufBootErlaubt(session,data.stammdaten))return; // 26.10.2026 perf WP1 : seule une session Dispo qui ÉCRIT « meldungen » sonne — un Mitarbeiter ne voit pas ces cloches (RLS) et les renvoyait toutes à chaque démarrage (25 glocke_senden mesurés)
+    if(!automatik||ablaufGemeldetRef.current||!session||!data||!ablaufBootErlaubt(session,data.stammdaten))return; // 26.10.2026 perf WP1 : seule une session Dispo qui ÉCRIT « meldungen » sonne — un Mitarbeiter ne voit pas ces cloches (RLS) et les renvoyait toutes à chaque démarrage (25 glocke_senden mesurés)
     ablaufGemeldetRef.current=true;
     ablaufAmBootMelden(data.stammdaten).catch(e=>console.warn("[boot] Ablauf-Meldung",e));
-  },[session,data]);
+  },[session,data,automatik]);
 
   useEffect(()=>{
     if(!tutAuftrag||!demoOn||!data||tutRolleRef.current)return;
@@ -4489,7 +4489,7 @@ function Dispo(props){const [stammStart,setStammStart]=useState({suche:"",n:0});
   // qui n'a pas répondu se NOMME dans `ungelesen`, elle ne fait pas de phrase.
   const wochenBaustellen=useMemo(()=>aktiveBaustellenNamen(week?[week]:[]),[week]);
   const wochenKaesten=useMemo(()=>baustellenDerWoche(week),[week]);const erfahrungLage=useErfahrungLageQuellen({baustellen:wochenKaesten});   /* F10a (rev-erfahrung H1) : la Lage reçoit les chantiers AVEC leur client — des noms seuls laissaient toute leçon « Kunde » en « unklar » */
-  const vwSchale=useVerwaltung();useEffect(()=>{if(!vwSchale.standardTypenSicherstellen||!pflegeErlaubt(drole))return;vwSchale.standardTypenSicherstellen().catch(()=>{});},[drole]);   // eslint-disable-line react-hooks/exhaustive-deps -- audit 10.11 Écrans m2 : le catalogue des types (semis + Hausfunktionen nachziehen, idempotent) se pose au démarrage et plus seulement à l'ouverture d'un écran Personal — sinon la pastille « Personal » comptait la Pflicht-Deckung sur un catalogue incomplet (3, puis 29 à l'ouverture). Même porte, mêmes profils (pflegeErlaubt).
+  const automatik=useAutomatikDarf();const vwSchale=useVerwaltung();useEffect(()=>{if(!automatik||!vwSchale.standardTypenSicherstellen||!pflegeErlaubt(drole))return;vwSchale.standardTypenSicherstellen().catch(()=>{});},[drole,automatik]);   // eslint-disable-line react-hooks/exhaustive-deps -- audit 10.11 Écrans m2 : le catalogue des types (semis + Hausfunktionen nachziehen, idempotent) se pose au démarrage et plus seulement à l'ouverture d'un écran Personal — sinon la pastille « Personal » comptait la Pflicht-Deckung sur un catalogue incomplet (3, puis 29 à l'ouverture). Même porte, mêmes profils (pflegeErlaubt).
   const fzSchaleQ=useQuery({queryKey:["fuhrpark","uebersicht"],queryFn:()=>fuhrparkRepository.uebersicht()});const radarMenue=useMemo(()=>radarQuellenFuerSchale({drole,verwaltung:vwSchale,stammdaten:data.stammdaten,weeks:data.weeks,qualis:props.qualis,jetzt:new Date()}),[drole,vwSchale.laedt,vwSchale.maDokumente,vwSchale.dokumentTypen,vwSchale.maFunktionen,data.stammdaten,data.weeks,props.qualis]);const pflichtMenue=useMemo(()=>brauchtQuelle(drole,["pflichtVorEinsatz"])?pflichtVorEinsatzFuerSchale({verwaltung:vwSchale,stammdaten:data.stammdaten,weeks:data.weeks,jetzt:new Date()}):undefined,[drole,vwSchale,data.stammdaten,data.weeks]);   // 04.11.2026 · AUD-D19-G1-014 : la Lage du propriétaire (Verwaltung) lit la source que le Cockpit GF lisait seul
   const ukFehltMenue=useMemo(()=>unterkunftFehltListe({week,einsaetze:week?weekEinsaetze(week):null,
       unterkuenfte:ukMenueQ.isSuccess?ukMenueQ.data:null,
@@ -4907,7 +4907,7 @@ function Dispo(props){const [stammStart,setStammStart]=useState({suche:"",n:0});
   const dossierAbgleichLaeuft=useRef(false);
   useEffect(()=>{
     const l=smartDossiers.liste;
-    if(!Array.isArray(l)||!l.length||!menueWelt||dossierAbgleichLaeuft.current)return;
+    if(!automatik||!Array.isArray(l)||!l.length||!menueWelt||dossierAbgleichLaeuft.current)return;
     const jetzt=new Date().toISOString();
     let probe;try{probe=dossiersAbgleichen(l,{welt:menueWelt,profil:drole,woche:dossierWoche,jetzt,nurProfil:drole});}catch{probe=null;}   // R3.3 P2 : seuls MES dossiers se persistent ici
     if(!probe||!probe.geaendert)return;
@@ -4915,7 +4915,7 @@ function Dispo(props){const [stammStart,setStammStart]=useState({suche:"",n:0});
     smartDossiers.abgleichen({welt:menueWelt,profil:drole,woche:dossierWoche,jetzt})
       .catch(err=>console.warn("[dossier] abgleichen",err))
       .finally(()=>{dossierAbgleichLaeuft.current=false;});
-  },[smartDossiers.liste,menueWelt,drole,dossierWoche]);
+  },[smartDossiers.liste,menueWelt,drole,dossierWoche,automatik]);
   // La chaîne du fait : lue seulement quand un dossier est ouvert.
   const dossierKettenQ=useQuery({queryKey:["ketten","dossier-liste"],queryFn:()=>kettenRepository.liste(),enabled:!!dossierAkte});
   const dossierKette=useMemo(()=>dossierAkte&&dossierKettenQ.isSuccess?ketteFuerFakt(dossierKettenQ.data,dossierAkte.fakt):null,
@@ -5551,30 +5551,30 @@ function Dispo(props){const [stammStart,setStammStart]=useState({suche:"",n:0});
           {/* Sentinelle matériel : émet « Rückgabe fällig » (dernier détenteur +
               Materialwirtschaft) dès qu'un Einsatz fini a du matériel dehors —
               ids déterministes, remplace au lieu d'empiler. Rend null. */}
-          <MaterialWaechter weeks={data.weeks} mitarbeiter={data.stammdaten.mitarbeiter}/>
+          <AutomatikTor><MaterialWaechter weeks={data.weeks} mitarbeiter={data.stammdaten.mitarbeiter}/></AutomatikTor>{/* 23.12 · C4-ABNAHME-3 : les sentinelles attendent que les réglages soient lus (lib/automatikTor.js) */}
           {/* Sentinelle TÜV (Wortlaut 23.07) : Meldungen 2 Monate / 1 Monat /
               1 Woche vor Ablauf — Fuhrpark + Leitung, ids déterministes. */}
-          <FuhrparkWaechter data={data}/>
+          <AutomatikTor><FuhrparkWaechter data={data}/></AutomatikTor>
           {/* Lot 522 : un refus de la fonction `notify` (miroir push) se dit
               en toast, avec son motif, au lieu de mourir dans l'onglet réseau. */}
           <NotifyAbweisung toast={props.toast}/>
           {/* Sentinelle du Tankbeleg manquant (25.07) : la relance existait mais
               exigeait qu'un humain y pense — donc elle n'arrivait jamais quand
               tout le monde est occupé. 3 / 7 / 14 jours, ids déterministes. */}
-          <KraftstoffWaechter aktiv={kraftstoffWaechterAktiv(drole)}/>
+          <AutomatikTor><KraftstoffWaechter aktiv={kraftstoffWaechterAktiv(drole)}/></AutomatikTor>
           {/* Sentinelle de l AU manquante (n°112) : l app promet « Die AU
               kannst du auch spaeter nachreichen » — et personne ne la
               reclamait. 3 / 7 / 14 jours, ids deterministes PORTANT le role. */}
-          <AbwesenheitWaechter aktiv={abwesenheitWaechterAktiv(drole,(data.stammdaten&&data.stammdaten.schreibrechte)||null,view)} antraege={props.antraege} mitarbeiter={data.stammdaten.mitarbeiter}/><UebertragVerfallWaechter mitarbeiter={data.stammdaten.mitarbeiter}/>
+          <AutomatikTor><AbwesenheitWaechter aktiv={abwesenheitWaechterAktiv(drole,(data.stammdaten&&data.stammdaten.schreibrechte)||null,view)} antraege={props.antraege} mitarbeiter={data.stammdaten.mitarbeiter}/><UebertragVerfallWaechter mitarbeiter={data.stammdaten.mitarbeiter}/></AutomatikTor>
           {/* 01.10.2026 · Wortlaut 322 : la Pruefung de l Unterkunft tourne toute
               seule, en arriere-plan ; elle inscrit des candidats, n engage rien. */}
-          <UnterkunftWaechter aktiv={unterkunftWaechterAktiv(drole,(data.stammdaten&&data.stammdaten.schreibrechte)||null)} weeks={data.weeks} mitarbeiter={data.stammdaten.mitarbeiter} baustellenAdr={(data.stammdaten && data.stammdaten.baustellenAdr) || null}/>
+          <AutomatikTor><UnterkunftWaechter aktiv={unterkunftWaechterAktiv(drole,(data.stammdaten&&data.stammdaten.schreibrechte)||null)} weeks={data.weeks} mitarbeiter={data.stammdaten.mitarbeiter} baustellenAdr={(data.stammdaten && data.stammdaten.baustellenAdr) || null}/></AutomatikTor>
           {/* 05.09.2026 · S74 — Sentinelle de l'Aufgabe SANS REPONSE : une
               tache donnee a une Abteilung qui ne dit rien pendant 24 h
               (aucune organisation, aucun statut) escalade en `kritisch` chez
               son poseur ET chez la Geschaeftsfuehrung. Ids deterministes :
               une seule cloche par tache, quel que soit le nombre de passages. */}
-          <KoordinationWaechter/><DispoTeamKopf data={data} account={props.account} drole={drole} dispoProfiles={props.dispoProfiles} dispoMsgs={props.dispoMsgs} onListe={props.dispoMsgsAnzeigen} setDispoProfiles={props.setDispoProfiles} toast={props.toast} view={view} viewTitel={tt(label)} go={go}/>
+          <AutomatikTor><KoordinationWaechter/></AutomatikTor><DispoTeamKopf data={data} account={props.account} drole={drole} dispoProfiles={props.dispoProfiles} dispoMsgs={props.dispoMsgs} onListe={props.dispoMsgsAnzeigen} setDispoProfiles={props.setDispoProfiles} toast={props.toast} view={view} viewTitel={tt(label)} go={go}/>
           {/* P2 : cloche unifiée (PLAN-V2 §5) — le ziel navigue vers la vue legacy concernée.
               A5 : sicheresZiel garantit une cible ouvrable par le rôle courant (jamais de clic mort). */}
           <NotificationBell who={glockeWer} toast={props.toast} stammdaten={data&&data.stammdaten} wochen={data&&data.weeks}
@@ -7175,8 +7175,8 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
   const bedarfVorschau=useMemo(()=>()=>bedarfsprognose({
     weeks:data.weeks,sd:data.stammdaten,verf,antraege,schulungen:vw.schulungen,
     maDokumente:vw.maDokumente,dokumentTypen:vw.dokumentTypen,
-    qualis,projekte:null,jetzt:new Date()}),
-  [data.weeks,data.stammdaten,verf,antraege,vw.schulungen,vw.maDokumente,vw.dokumentTypen,qualis]);   // R3.4 : une FONCTION — AssistentPanel la calcule après son premier dessin (lib/nachDemZeichnen.js), plus dans le rendu du Wochenplan
+    qualis,projekte:null,jetzt:new Date(),maFunktionen:vw.maFunktionen}),
+  [data.weeks,data.stammdaten,verf,antraege,vw.schulungen,vw.maDokumente,vw.dokumentTypen,vw.maFunktionen,qualis]);   // R3.4 : une FONCTION — AssistentPanel la calcule après son premier dessin (lib/nachDemZeichnen.js), plus dans le rendu du Wochenplan
   const matCatalog=useMemo(()=>[...new Set([
     ...(planMat.inventar||[]).map(a=>clean(a.name)),
     ...(data.weeks||[]).flatMap(w=>(w.blocks||[]).flatMap(b=>(b.mat||[]).map(m=>clean(m.name)))),
@@ -7628,8 +7628,8 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
   // ou state:verf 'nein') repasse en « pendeln », planungs_fall documenté et
   // Einsatzleitung notifiée (idempotent). Lecture seule exclue. T10 24.10 :
   // `best.statusMap` HORS dépendances — Map neuf à chaque refetch, dont le sien.
-  useEffect(()=>{
-    if(nurLesen||!week||!week.tag||best.laedt)return;
+  const automatik=useAutomatikDarf();useEffect(()=>{
+    if(nurLesen||!week||!week.tag||best.laedt)return;if(!automatik)return;
     const maId=(name)=>maByName(data.stammdaten,name)?.id;
     const istAbwesend=(name,id,isoTag)=>{
       if(!isoTag)return null;
@@ -7642,7 +7642,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
       .then(r=>{if(r&&r.faelle&&r.faelle.length&&toast)
         toast(`${r.faelle.length} bestätigte Zuweisung(en) wegen Abwesenheit auf „noch unsicher" gesetzt — Einsatzleitung benachrichtigt.`,"err");})
       .catch(e=>console.warn("[plan] abwesenheit-abgleich",e));
-  },[week&&week.tag,best.laedt,abs,verf,nurLesen]);
+  },[week&&week.tag,best.laedt,abs,verf,nurLesen,automatik]);
   // Deep-link cloche : au clic sur une notif « plan », ouvrir le Kasten concerné
   // EN GRAND (Wortlaut 18.07). Déclencheur = planZiel.t. Placé AVANT le early-return
   // (règle des hooks) ; openKasten est résolu à l'exécution du callback.
@@ -10105,7 +10105,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
                     clean(pd.abgerechnet)||clean(pd.gemeldet),clean(pd.zweitfunktion),nachtEnde(bi,d));
                     return u.erlaubt?null:sperrText(u.gruende,tt,dateLabel);})(),
                   abwesend:dd?isAbsent(abs,nmw,dd):null,
-                  warnung:dd&&expiredCerts(qualis,nmw,dd,clean(pd.maId)||clean(pd.abMaId)).length?tt("Zert. abgelaufen"):null,
+                  warnung:dd&&expiredCerts(qualis,nmw,dd,clean(pd.maId)||clean(pd.abMaId)).length?tt("Nachweis abgelaufen"):null,
                   doppelt:!!(pd.gemeldet&&dayCount[namensSchluessel(pd.gemeldet)+"|"+d]>1)};});
               const mitAuto=leute.some(({pd})=>isX(pd.auto));
               const fgStatus=(()=>{
@@ -10434,7 +10434,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
                 const nK=namensSchluessel(n);
                 const exp=m?expiredCerts(qualis,n,dd,m.id):[];const az=arbzgHinweise(arbzg,n,d);const wl=monthH[nK]||0;
               return(<>
-                {nachgereihtNamen.has(n)&&<span className="wchip red"
+                {nachgereihtNamen.has(n)&&<span className="wchip amber"
                   title={tt("Kein gültiger Schein für diese Funktion — nachgereiht, nicht ausgeschlossen")}>
                   🎓 {tt("ohne Schein")}</span>}
                 {/* U4.3 · LA DISTANCE, MAINTENANT QU'ELLE EXISTE.
@@ -10461,7 +10461,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
                     cesse simplement de compter — donc elle le dit. */}
                 {st&&<em className="fns" title={tt("alte Bewertung — zählt nicht mehr für die Reihenfolge")}
                   style={{fontStyle:"normal",color:kvFarbe(C.slate),opacity:.65}}>★ {String((+noten[m.id]).toFixed(1)).replace(".",",")} <span style={{fontSize:"0.85em"}}>{tt("(alt)")}</span></em>}
-                {exp.length>0&&<span className="wchip red" title={exp.join(", ")}>{tt("⚠ Zert.")}</span>}
+                {exp.length>0&&<span className="wchip amber" data-anker="plan-nachweis-erinnerung" title={nachweisMarke(exp,[]).titel}>{tt("Nachweis abgelaufen")}</span>}{/* 23.12 : ce candidat a passé la porte — un rappel, jamais du rouge */}
                 {az.length>0&&<span className="wchip amber" title="Arbeitszeitgesetz">{tt("⚠ ArbZG")}</span>}
                 {(()=>{if(!m)return null;
                   const fs=fuehrerscheinStatus((fpk.fuehrerscheine||{})[m.id]);
@@ -10842,7 +10842,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
                      Puis : « tout le reste, absence, Schein expiré… c'est toujours sur abgerechnet als ».
                      Tout se calculait déjà sur le nom effectif (`effektiveZelle`, `nmC`) ; l'affichage
                      suit maintenant : sous « Gemeldet als » il ne reste que le Doppel. */
-                  chips={<><NichtGesendetMarke grund={ngS}/><ZuvorBestaetigtMarke conf2={best.conf2} week={week} bi={bi} d={d} pi={pi} mitarbeiter={data.stammdaten.mitarbeiter}/>{auslChip(nmC,true)}{ruheChip(nmC,week.tag,d)}{noteChip(nmC,pd)}{a&&<span className="wchip red">{a}!</span>}{/* M9 KRANKOFFEN (30.11) · C21 : la Krankmeldung NON tranchée de ce jour, une marque et non une exclusion (regeln.js:32 inchangé) ; sous plan:krank_offen_hinweis_1130, AUS = rien (hier : invisible au plan jusqu'à la décision) */}{(()=>{const ko=krankOffenHinweis(antraege,nmw,dd,{abwesend:a});return ko?<span className="wchip amber" data-anker="plan-krank-offen" title={tt("Krankmeldung noch nicht entschieden — nur ein Hinweis, keine Sperre")}>{tt(ko)}</span>:null;})()}{/* 02.10.2026 · SMART v1 §6 — la personne est absente sur sa Schicht : la chaîne du remplacement s ouvre ICI, là où l absence se voit. */}{sakraAbgesagtZeile(bi,pi,d)&&<span className="wchip red" data-anker="kasten.sakra-abgesagt" title={tt("Der Sakra dieser Schicht hat abgelehnt — die Schicht hat keinen Sakra.")}>⚠ {tt("Sakra hat abgesagt")}</span>}{(a||ketteOffenFuer(bi,pi,d))&&!nurLesen&&<button type="button" className="wchip" data-anker="kette.oeffnen" title={tt("Ersatz vorbereiten")} onClick={()=>setErsatzKette({bi,pi,d,kontext:a?null:ketteOffenFuer(bi,pi,d)})}>🔁 {tt("Ersatz vorbereiten")}</button>}{exp.length>0&&<span className="wchip red" title={exp.join(", ")}>⚠ {tt("Zert. abgelaufen")}</span>}{az.map((w,wj)=><span key={wj} className="wchip amber" title="Arbeitszeitgesetz">⚠ {w}</span>)}</>}
+                  chips={<><NichtGesendetMarke grund={ngS}/><ZuvorBestaetigtMarke conf2={best.conf2} week={week} bi={bi} d={d} pi={pi} mitarbeiter={data.stammdaten.mitarbeiter}/>{auslChip(nmC,true)}{ruheChip(nmC,week.tag,d)}{noteChip(nmC,pd)}{a&&<span className="wchip red">{a}!</span>}{/* M9 KRANKOFFEN (30.11) · C21 : la Krankmeldung NON tranchée de ce jour, une marque et non une exclusion (regeln.js:32 inchangé) ; sous plan:krank_offen_hinweis_1130, AUS = rien (hier : invisible au plan jusqu'à la décision) */}{(()=>{const ko=krankOffenHinweis(antraege,nmw,dd,{abwesend:a});return ko?<span className="wchip amber" data-anker="plan-krank-offen" title={tt("Krankmeldung noch nicht entschieden — nur ein Hinweis, keine Sperre")}>{tt(ko)}</span>:null;})()}{/* 02.10.2026 · SMART v1 §6 — la personne est absente sur sa Schicht : la chaîne du remplacement s ouvre ICI, là où l absence se voit. */}{sakraAbgesagtZeile(bi,pi,d)&&<span className="wchip red" data-anker="kasten.sakra-abgesagt" title={tt("Der Sakra dieser Schicht hat abgelehnt — die Schicht hat keinen Sakra.")}>⚠ {tt("Sakra hat abgesagt")}</span>}{(a||ketteOffenFuer(bi,pi,d))&&!nurLesen&&<button type="button" className="wchip" data-anker="kette.oeffnen" title={tt("Ersatz vorbereiten")} onClick={()=>setErsatzKette({bi,pi,d,kontext:a?null:ketteOffenFuer(bi,pi,d)})}>🔁 {tt("Ersatz vorbereiten")}</button>}{(()=>{const nm=nmw?nachweisMarke(exp,tuer(personDerZelle(data.stammdaten,pd).ma,dd,pd.funktion,nmw,clean(pd.zweitfunktion),nachtEnde(bi,d)).gruende):null;return nm?<span className={"wchip "+nm.klasse} data-anker={nm.gesperrt?"plan-nachweis-gesperrt":"plan-nachweis-erinnerung"} title={nm.titel}>{tt(nm.wort)}</span>:null;})()/* 23.12 (ordre du Chef) : rouge seulement si une Sperre activée ferme CETTE fonction ce jour-là */}{az.map((w,wj)=><span key={wj} className="wchip amber" title="Arbeitszeitgesetz">⚠ {w}</span>)}</>}
                   zeileChips={(en)=>(<>{auslChip(en.name)}{ruheChip(en.name,week.tag,d)}{noteChip(en.name,{gemeldet:en.name,maId:en.maId})}</>)}/></td>
                 {/* Wortlaut 45bis : LA COLONNE UNTERKUNFT — remontée automatique
                     du module, setzen manuel par jour et par homme. Choisir un

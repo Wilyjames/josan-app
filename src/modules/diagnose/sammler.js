@@ -52,7 +52,7 @@ export const ERLAUBTE_PREFIXE = [
   // — le KV (démo : la diagnose tourne sur MEM) —
   "state:", "plan:", "app:", "chat:", "file:", "foto:", "backup:", "demo:",
   // — le poste de travail —
-  "spiegel:", "verlauf:", "josan-versionswache", "josan.glocke.warteschlange", /* notif-bout-en-bout A11 : la file locale des cloches à renvoyer après 429/5xx (notifications/warteschlange.js) — CET appareil, ne remonte nulle part */ // AUD (04.11.2026) : josan-versionswache = horodatage anti-boucle de la Versionswache (lib/versionsWache.js, cecd00460) ; miroir local d'une clé KV ; verlauf: la file durable du Verlauf (lib/verlauf.js, VERLAUF_OFFEN_KEY, née avec d643574d4) — la clé s'ajoute à la liste, jamais l'inverse
+  "spiegel:", "verlauf:", "josan-versionswache", "josan.glocke.warteschlange", "josan.glocke.gesten", /* josan.glocke.gesten (23.12.2026) : les gestes de la cloche faits sans app_config, en attente sur CET appareil · notif-bout-en-bout A11 : la file locale des cloches à renvoyer après 429/5xx (notifications/warteschlange.js) — CET appareil, ne remonte nulle part */ // AUD (04.11.2026) : josan-versionswache = horodatage anti-boucle de la Versionswache (lib/versionsWache.js, cecd00460) ; miroir local d'une clé KV ; verlauf: la file durable du Verlauf (lib/verlauf.js, VERLAUF_OFFEN_KEY, née avec d643574d4) — la clé s'ajoute à la liste, jamais l'inverse
   // 07.10.2026 — le Wochenplan en lignes memorise la DENSITE choisie par le
   // lecteur (clause 379). C'est un reglage d'affichage de CET appareil, au
   // meme titre que le theme : il s'ecrit en local et ne remonte nulle part.
@@ -173,6 +173,8 @@ export const ERLAUBTE_PREFIXE = [
   "josan-planspiel-fassung",             // le paquet empaqueté de la page, posé après la connexion (planspielFassung/laden.js), ôté par la page dès sa lecture
   "josan-planspiel-geste",               // « In der App übernehmen » : identifiants du choix, dix minutes au plus ; « …-an » = « 1 », l'app écoute (geste/vertrag.js)
   "josan-planspiel-einstellen",          // « Einstellen » : des réglages, dix minutes au plus ; « …-an » = « 1 » (regeln/vertrag.js)
+  "josan-planspiel-stopp",               // « …-an » = « 1 » : l'app écoute le Stopp d'un Bereich ; rien d'autre, ôté en partant (stopp/vertrag.js, StoppEmpfang.jsx)
+  "josan-planspiel-antwort",             // « …-an » = « 1 » : l'app écoute les réponses aux propositions ; « …-stand » = la dernière liste montrée (sortes et nombres, aucun nom) ; les deux ôtés en partant (antwort/vertrag.js, AntwortEmpfang.jsx)
   "planspiel:ville_modi_1222:",          // sessionStorage : le mode, les filtres et l'identifiant choisi, repris une fois puis ôtés (ville-modi/zustand.js)
   "planspiel:ville_modi_besuch_1222:",   // localStorage : l'état de chaque service à la dernière visite, une clé par profil (ville-modi/modell.js abdruck : identifiant et couleur)
 ];

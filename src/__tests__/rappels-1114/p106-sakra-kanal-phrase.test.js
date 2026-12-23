@@ -23,6 +23,8 @@ import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { SAKRA_KANAL_TEXT } from "../../modules/chat/maKanaele/kanaele.js";
 
+import { SAKRA_HINWEIS } from "../../modules/maTeamB2/maSakraAnsicht.js";
+
 const LN = readFileSync(
   new URL("../../modules/ln/components/SakraKanal.jsx", import.meta.url), "utf8");
 
@@ -57,5 +59,12 @@ describe("P106 ① les deux côtés disent la même chose", () => {
   it("aucun des deux ne promet que seul le LN-Management écrit", () => {
     for (const [wo, txt] of [["MA", SAKRA_KANAL_TEXT.hinweis], ["LN", LN]])
       expect(txt, wo).not.toMatch(/nur das LN-Management|schreibt hier allen Sakras\./);
+  });
+});
+
+describe("P106 ② l'écran monté aujourd'hui (maTeamB2) dit la même phrase que l'ancien", () => {
+  it("le début est le même, mot pour mot ; il ne reste que « Du bist Sakra … »", () => {
+    expect(SAKRA_KANAL_TEXT.hinweis.startsWith(SAKRA_HINWEIS + " ")).toBe(true);
+    expect(SAKRA_KANAL_TEXT.hinweis.slice(SAKRA_HINWEIS.length + 1)).toMatch(/^Du bist Sakra/);
   });
 });

@@ -19,6 +19,22 @@ const LETZTE = new Map(); const HOERER = new Set();
 /** Le stand courant : il ne fait que croître. */
 export function einsatzWeltStand() { return STAND; }
 
+/** Même contenu (JSON : objets, listes, valeurs simples) ? S'arrête à la première différence. */
+export function gleicherInhalt(a, b) {
+  if (Object.is(a, b)) return true;
+  if (!a || !b || typeof a !== "object" || typeof b !== "object" || Array.isArray(a) !== Array.isArray(b)) return false;
+  const k = Object.keys(a); if (k.length !== Object.keys(b).length) return false;
+  for (const x of k) if (!Object.prototype.hasOwnProperty.call(b, x) || !gleicherInhalt(a[x], b[x])) return false;
+  return true;
+}
+/** Une GRANDE carte relue (conf, conf2) : un objet neuf au même contenu ne jette plus toutes les semaines dépliées. Une carte vide passe
+ *  toujours par la règle d'avant (une lecture tombée pose {} : sa relecture doit être jugée). C2-TEMPO 1223. */
+export function einsatzWeltKarte(quelle, karte) {
+  const alt = LETZTE.get(quelle);
+  if (alt && karte && alt !== karte && typeof alt === "object" && Object.keys(alt).length && gleicherInhalt(alt, karte)) return STAND;
+  return einsatzWeltGeaendert(quelle, karte);
+}
+
 /** `quelle` a (peut-être) changé. Avec `signatur`, rien ne bouge si la
  *  signature est celle de la dernière fois. */
 export function einsatzWeltGeaendert(quelle, signatur) {

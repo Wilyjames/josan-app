@@ -5,7 +5,7 @@
 //  la seule main (eineHandLesen) n'est lue que pour un fait qui a une écriture et un inverse ; puis l'action part une fois,
 //  au Verlauf, avec « Rückgängig ». Übung / démo / harnais : jamais.
 // ============================================================
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react"; import { useAutomatikDarf } from "../../../lib/automatikTor.js";
 import { bandKontextAbonnieren, bandKontextStand } from "./bandKontext.js";
 import { schalterAn } from "../../../data/backendFlag.js";
 import { DEMO, istGlobalDemo } from "../../../lib/storage.js";
@@ -50,7 +50,7 @@ export async function bandHandelnLauf({ an = bandHandelnAn(), bandAn = false, ue
 
 /** → null | { text, rueckgaengig } (seulement quand une action est partie seule sur cet écran). AUS : null, aucun effet. */
 export function useBandHandeln({ bandAn = false, view = "", schutz = null, fakt = null, profil = "" } = {}) {
-  const an = bandHandelnAn();
+  const automatik = useAutomatikDarf(); const an = bandHandelnAn() && automatik;
   const [erg, setErg] = useState(null);
   const id = fakt && fakt.id;
   const kontext = useSyncExternalStore(bandKontextAbonnieren, bandKontextStand, bandKontextStand);   // l'écran du module inscrit ses entrées : on rejuge

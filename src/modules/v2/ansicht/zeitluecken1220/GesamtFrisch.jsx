@@ -9,7 +9,7 @@ import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { tt } from "../../../../i18n.js";
 import { V2Stil, NeuMarke } from "../Teile.jsx";
 import { appStand, appStandAbonnieren, appStandZeiten } from "../../anschluss/appStand.js";
-import { echtLesen } from "../../anschluss/echt.js";
+import { echtLesen } from "../../anschluss/echt.js"; import { useLaufRuhig } from "../../anschluss/laufRuhig1223.js";
 import { maxAlterFuer } from "../../anschluss/maxAlter.js";
 import { useLeser } from "../../anschluss/leserHook.js";
 import { tagVon } from "../../kern/zeit.js";
@@ -38,7 +38,7 @@ export function GesamtFrischHost() {
   const L = useLeser();
   const [jetzt, setJetzt] = useState(minuteJetzt);
   useEffect(() => { const t = setInterval(() => setJetzt(minuteJetzt()), 60000); return () => clearInterval(t); }, []);
-  const heute = tagVon(jetzt);
-  const q = useMemo(() => { try { return stand && L && L.darf && L.darf.plan ? echtLesen(stand, { heute }) : null; } catch { return null; } }, [stand, L, heute]);
-  return <GesamtFrischAnsicht m={gesamtFrischModell({ q, stand, L, zeiten: appStandZeiten(), jetzt, maxAlter: maxAlterFuer() })} />;
+  const heute = tagVon(jetzt); const ruhig = useLaufRuhig(stand, heute); const zeitenRuhig = useMemo(() => (ruhig ? appStandZeiten() : {}), [ruhig]);   // perf:app_tempo_1223 (AUS : stand)
+  const q = useMemo(() => { try { return stand && L && L.darf && L.darf.plan ? echtLesen(ruhig, { heute }) : null; } catch { return null; } }, [stand, ruhig, L, heute]);
+  return <GesamtFrischAnsicht m={gesamtFrischModell({ q, stand: ruhig, L, zeiten: ruhig === stand ? appStandZeiten() : zeitenRuhig, jetzt, maxAlter: maxAlterFuer() })} />;
 }

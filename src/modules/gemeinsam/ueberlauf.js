@@ -9,9 +9,8 @@ export function ueberlauf(n) {
     const z = mehr <= 1 ? "" : n.scrollLeft <= 1 ? "start" : n.scrollLeft >= mehr - 1 ? "ende" : "mitte";
     if ((n.dataset.ueberlauf || "") !== z) { if (z) n.dataset.ueberlauf = z; else delete n.dataset.ueberlauf; }
   };
-  setzen();
   n.addEventListener("scroll", setzen, { passive: true });
-  const ro = typeof ResizeObserver === "function" ? new ResizeObserver(setzen) : null;
+  const ro = typeof ResizeObserver === "function" ? new ResizeObserver(setzen) : null; if (!ro) setzen();   // C2-TEMPO 1223 : l'observateur appelle `setzen` avant la première image ; mesurer ici forçait une mise en page entière
   if (ro) { ro.observe(n); for (const k of n.children) ro.observe(k); }
   return () => { n.removeEventListener("scroll", setzen); if (ro) ro.disconnect(); };
 }

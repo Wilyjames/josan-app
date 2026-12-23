@@ -20,7 +20,7 @@
 //  avant, byte-gleich). Fiche : docs/schalter/funktion-sipo-425.md.
 // ============================================================
 import { readFromKarte } from "../../lib/schalterKarte.js";   // T40 B : lecteur pur, posé par backendFlag
-import { funktionsCode, funktionsLabel } from "../../lib/funktionen.js";
+import { funktionsCode, funktionsLabel } from "../../lib/funktionen.js"; import { ohneHauptsperre } from "./plansperreHaupt1223.js";   // 23.12.2026 : l'interrupteur général de la Plansperre
 
 export const SIPO_CODE = "100";
 export const HFE_CODE = "425";
@@ -99,15 +99,19 @@ export function sipoPlanbarBauen(h) {
     const r = h.maPlanbarRoh(maDokumente, dokumentTypen, [h.funktionsLabel(SIPO_CODE)], jetzt, einstellungen, opt);
     return !!r && Array.isArray(r.gruende) && r.gruende.length === 0;
   }
-  function maPlanbar(maDokumente, dokumentTypen, funktionen, now = new Date(), einstellungen = null, opt = null) {
+  function maPlanbarSipo(maDokumente, dokumentTypen, funktionen, now = new Date(), einstellungen = null, opt = null) {
     if ((opt && opt.lohn) || !sipo425An()) return h.maPlanbarRoh(maDokumente, dokumentTypen, funktionen, now, einstellungen, opt);
     // La liste reste BRUTE ici : un 425 seulement dérivé n'ajoute aucun motif (il ne rend personne « nicht planbar »).
     const r = h.maPlanbarRoh(maDokumente, dokumentTypen, funktionen, now, einstellungen, opt);
     return nenntHfe(r) ? sipoDeckt425(r, sipoGedeckt(maDokumente, dokumentTypen, now, einstellungen, opt), opt) : r;
   }
+  /** 23.12.2026 : la porte de toute l'app. Interrupteur général AUS → aucun papier ne ferme (plansperreFunktion.js). */
+  function maPlanbar(maDokumente, dokumentTypen, funktionen, now = new Date(), einstellungen = null, opt = null) {
+    return ohneHauptsperre(maPlanbarSipo(maDokumente, dokumentTypen, funktionen, now, einstellungen, opt), opt);
+  }
   /** Un mois DÉJÀ TRAVAILLÉ = la paie : il se juge comme avant, interrupteur ou non (opt.lohn). */
   function maPlanbarFuerEinsaetze(maDokumente, dokumentTypen, einsaetze, einstellungen = null, jetzt = new Date(), opt = null) {
-    return h.maPlanbarFuerEinsaetzeRoh(maDokumente, dokumentTypen, einsaetze, einstellungen, jetzt, { ...(opt || {}), maId: opt && opt.maId, lohn: true });
+    return ohneHauptsperre(h.maPlanbarFuerEinsaetzeRoh(maDokumente, dokumentTypen, einsaetze, einstellungen, jetzt, { ...(opt || {}), maId: opt && opt.maId, lohn: true }), opt);
   }
   /** Les Funktionen d'un homme telles qu'on les AFFICHE et les CONTRÔLE (EIN : 425 dérivé de Sipo). */
   function funktionenWirksam(ma, maFunktionen) { return mitSipo425(h.funktionenVon(ma, maFunktionen)); }
