@@ -91,15 +91,19 @@ describe('Autopilot · die wirkliche letzte Lesung hinter den Bauern', () => {
     expect(lies(await lauf(4, K4))).toEqual({ gelesen: T0 + 4 * M, fehlt: [] }); expect(lies(null).gelesen).toBe(null); _leseFehlerVergessen()
   })
   it('ein Fehler von VOR dem Durchgang, inzwischen behoben, zählt nicht mehr', async () => {
-    let melde; const t = teile(), lies = autopilotLesungNeu(t, { liste: () => [], auf: (f) => { melde = f } }), K = kontextNeu({ jetzt: T0 }); melde([{ key: 'plan:index', am: T0 - M }]); await laufen(K, t); expect(lies(K).fehlt).toEqual([])
-    const K2 = kontextNeu({ jetzt: T0 + M, alt: K }); await laufen(K2, t); melde([{ key: 'plan:index', am: T0 + M + 5 }]); expect(lies(K2).fehlt).toEqual(['Wochenplan'])
+    let melde; const t = teile(), lies = autopilotLesungNeu(t, { liste: () => [], auf: (f) => { melde = f } }), K = kontextNeu({ jetzt: T0 }); melde([{ key: 'plan:index', am: T0 - M }]); await laufen(K, t, { zeuge: null }); expect(lies(K).fehlt).toEqual([])
+    const K2 = kontextNeu({ jetzt: T0 + M, alt: K }); await laufen(K2, t, { zeuge: null }); melde([{ key: 'plan:index', am: T0 + M + 5 }]); expect(lies(K2).fehlt).toEqual(['Wochenplan'])
   })
   it('nach einem langen Ausfall: ein alter, noch offener Fehler hält die Zeile nicht fest ; ein Fehler im Durchgang trifft nur, wer den Schlüssel liest', async () => {
-    const offen = [{ key: 'plan:index', am: T0 - M }], t = teile().map((x) => (x.liefert.includes('D2') ? { ...x, tabellen: ['app_state#state:conf2'] } : { ...x, tabellen: [] })), lies = autopilotLesungNeu(t, { liste: () => offen }), K = kontextNeu({ jetzt: T0 }); await laufen(K, t); expect(lies(K).fehlt).toEqual([])
-    offen.push({ key: 'state:qualis', am: T0 + M + 1 }); const K2 = kontextNeu({ jetzt: T0 + M, alt: K }); await laufen(K2, t); expect(lies(K2).fehlt).toEqual([]); offen.push({ key: 'state:conf2', am: T0 + 2 * M + 1 }); const K3 = kontextNeu({ jetzt: T0 + 2 * M, alt: K2 }); await laufen(K3, t); expect(lies(K3).fehlt).toEqual(['Bestätigungen'])
+    const offen = [{ key: 'plan:index', am: T0 - M }], t = teile().map((x) => (x.liefert.includes('D2') ? { ...x, tabellen: ['app_state#state:conf2'] } : { ...x, tabellen: [] })), lies = autopilotLesungNeu(t, { liste: () => offen }), K = kontextNeu({ jetzt: T0 }); await laufen(K, t, { zeuge: null }); expect(lies(K).fehlt).toEqual([])
+    offen.push({ key: 'state:qualis', am: T0 + M + 1 }); const K2 = kontextNeu({ jetzt: T0 + M, alt: K }); await laufen(K2, t, { zeuge: null }); expect(lies(K2).fehlt).toEqual([]); offen.push({ key: 'state:conf2', am: T0 + 2 * M + 1 }); const K3 = kontextNeu({ jetzt: T0 + 2 * M, alt: K2 }); await laufen(K3, t, { zeuge: null }); expect(lies(K3).fehlt).toEqual(['Bestätigungen'])
+  })
+  it('mit dem Zeugen des Durchgangs: was erst nach einem Bauer fiel, macht ihn nicht zur Kopie ; was er selbst leer ließ, wird genannt', async () => {
+    _leseFehlerVergessen(); const t = teile(), lies = autopilotLesungNeu(t, { liste: leseFehlerListe, auf: aufLeseFehler }), K = kontextNeu({ jetzt: T0 }); await laufen(K, t); leseFehlerMelden('plan:index', { status: 503 }); expect(lies(K).fehlt).toEqual([]); _leseFehlerVergessen()
+    t[0] = { ...t[0], kopieSelbst: ['state:conf2'], rechne: async () => { leseFehlerMelden('state:conf2', { status: 503 }); return { PLAN: 1 } } }; const K2 = kontextNeu({ jetzt: T0 + M, alt: K }); await laufen(K2, t); expect(lies(K2).fehlt).toEqual(['Bestätigungen']); _leseFehlerVergessen()
   })
   it('eine gehaltene Quelle zählt mit der Uhr ihrer eigenen Lesung', async () => {
-    const t = teile(), K = kontextNeu({ jetzt: T0 }); await laufen(K, t); const mit = (q) => { K.werte.set('QSTAND', q); return lesungFuerAutopilot(K, t) }, iso = (min) => new Date(T0 - min * M).toISOString()
+    const t = teile(), K = kontextNeu({ jetzt: T0 }); await laufen(K, t, { zeuge: null }); const mit = (q) => { K.werte.set('QSTAND', q); return lesungFuerAutopilot(K, t) }, iso = (min) => new Date(T0 - min * M).toISOString()
     expect(mit([{ quelle: 'leitstand', name: 'Leitstand', zustand: 'teilweise', gelesenAm: iso(5), teile: [{ name: 'Wochenplan', gelesenAm: iso(40) }, { name: 'Soll', gelesenAm: iso(7) }] }])).toEqual({ gelesen: T0 - 40 * M, fehlt: [] })
     expect(mit([{ quelle: 'regler', name: 'Regler und Fristen', zustand: 'gehalten', gelesenAm: null }]).fehlt).toEqual(['Regler und Fristen'])
     expect(mit([{ quelle: 'autonomie', name: 'Stufe je Signal', zustand: 'nicht_gelesen' }, { quelle: 'meinZwilling', name: 'Mein Zwilling', zustand: 'kein_recht' }]).fehlt).toEqual(['Stufe je Signal'])

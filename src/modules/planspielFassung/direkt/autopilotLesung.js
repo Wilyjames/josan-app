@@ -75,8 +75,9 @@ export function autopilotLesungNeu(teile, { liste, auf = null, ...wahl }) {
     if (!K) return lesungFuerAutopilot(K, teile, wahl)
     // ein Fehler von vor diesem Durchgang zählt nicht: Wer den Schlüssel jetzt liest, meldet ihn neu. Sonst bliebe „nicht gelesen“ stehen, obwohl alles wieder da ist
     const offen = (liste() || []).filter((f) => !(Number(f.am) < K.jetzt)).map((f) => String(f.key)), waehrend = [...seither].filter(([, am]) => am >= K.jetzt).map(([k]) => k); seither.clear()
-    const jetzt = [...new Set([...offen, ...waehrend])].filter(wort), neu = new Map()
-    for (const n of K.werte.keys()) { const w = K.zeiten.get(n) === K.jetzt ? [...new Set(jetzt.filter((k) => beruehrt(von.get(n), k)).map(wort))] : gefallen.get(n); if (w && w.length) neu.set(n, w) }
+    // hat der Zeuge des Durchgangs mitgesehen (frisch.js), weiß er es je Bauer: Wer auf einer Kopie steht, ist gar nicht geliefert ; es bleibt, was ein Bauer selbst leer lässt. Was erst NACH ihm fiel, zählt nicht
+    const jetzt = [...new Set([...offen, ...waehrend])].filter(wort), neu = new Map(), fielen = (t) => (K.luecken && t ? (K.luecken.get(t.name) || []).filter(wort) : jetzt.filter((k) => beruehrt(t, k)))
+    for (const n of K.werte.keys()) { const w = K.zeiten.get(n) === K.jetzt ? [...new Set(fielen(von.get(n)).map(wort))] : gefallen.get(n); if (w && w.length) neu.set(n, w) }
     gefallen = neu; return lesungFuerAutopilot(K, teile, { ...wahl, gefallen })
   }
 }
