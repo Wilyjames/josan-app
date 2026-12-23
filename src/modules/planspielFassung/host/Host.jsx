@@ -15,7 +15,13 @@ import { josanAnschliessen } from '../josan/anschluss.js'
 import { gestenAnschliessen } from '../direkt/gesten/anschluss.js'
 import { leseFehlerListe, aufLeseFehler } from '../../../lib/leseFehler.js'
 import { zwillingEchtzeit } from '../../zwillingZustand/echtzeit.js'
+import { readFromKarte } from '../../../data/backendFlag.js'
+import { queryClient } from '../../../data/queryClient.js'
+import { verlaufAkteur } from '../../../lib/verlauf.js'
 import { antriebNeu } from './antrieb.js'
+import { antriebImArbeiter } from './arbeiter.js'
+import { leiheNeu } from './leihe.js'
+import { lebtNeu } from './lebt.js'
 import { horchen } from './horchen.js'
 import { buehneNeu } from './buehne.js'
 import { letzteNeu } from './letzte.js'
@@ -43,11 +49,15 @@ body:has(.pfh[data-phase="seite"]) .netz-band{display:none!important}
 .pfh button.haupt{background:#e9fbff;border-color:#e9fbff;color:#06141d}
 .pfh button:focus-visible{outline:.125rem solid #83baff;outline-offset:.125rem}`
 
-/** Le serveur répond-il ? Une ligne au plus, sans valeur ; demandé seulement quand il est tombé (direkt/dauerlauf.js). */
-const lebt = async () => { const { status, error } = await supabase.from('app_state').select('key').limit(1); return !error && status >= 200 && status < 300 }
 /** Les pièces réelles ; les bancs donnent les leurs. */
 const PORTEN = {
-  antrieb: (o, profil) => antriebNeu({ ...o, teile: alleTeile, kontext: (alt) => kontextNeu({ sb: supabase, profil, alt }), leseFehler: { liste: leseFehlerListe, auf: aufLeseFehler }, lebt }),
+  // le moteur tourne dans un Worker ; `hier` : le même, sur le fil de l'écran, si le navigateur n'en veut pas
+  antrieb: (o, profil) => antriebImArbeiter(o, {
+    profil, karte: readFromKarte, akteur: verlaufAkteur, leihe: leiheNeu({ client: queryClient, speicher: () => window.localStorage }), huelle: window.Capacitor && window.Capacitor.getPlatform ? window.Capacitor.getPlatform() : null,
+    sitzung: async () => { const { data } = await supabase.auth.getSession(); return data ? data.session : null },
+    aufSitzung: (f) => { const { data } = supabase.auth.onAuthStateChange((_e, s) => f(s)); return () => data.subscription.unsubscribe() },
+    hier: () => antriebNeu({ ...o, teile: alleTeile, kontext: (alt) => kontextNeu({ sb: supabase, profil, alt }), leseFehler: { liste: leseFehlerListe, auf: aufLeseFehler }, lebt: lebtNeu(supabase) }),
+  }),
   horcher: (o) => horchen({ ...o, speicher: window.storage, zwilling: (f) => zwillingEchtzeit(f, { an: () => true }) }),
   wer: () => { try { return window.storage.kontoId() || null } catch { return null } },
   // le droit de la session, pas le profil regardé dans la page ; le serveur juge de toute façon chaque geste

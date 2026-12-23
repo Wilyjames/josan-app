@@ -90,7 +90,7 @@ export default defineConfig({
   //  restent à la demande ; `chunkFehler.js` ne dépend d'aucun nom.
   //  Banc : src/__tests__/r35-chunk-gruppen.test.js
   // ----------------------------------------------------------------
-  worker: { plugins: () => [workerOhneNetz()], rolldownOptions: { output: { codeSplitting: false } } },   // un Worker de calcul n'a ni réseau ni session : scripts/lib/worker-ohne-netz.mjs
+  worker: { plugins: () => [workerOhneNetz(), cssKommentarePlugin()] },   // ce qu'un Worker peut faire (réseau, session, morceaux) : scripts/lib/worker-ohne-netz.mjs
   build: {
     // HF-IOS 30.11.2026 — « l app doit corriger toutes les version de iphone et de safari ». Sans cible, Vite 8 compile
     // pour 'baseline-widely-available' = safari16.4 / ios16.4 : les champs et méthodes privés (#x, Safari 15) partaient

@@ -1,0 +1,47 @@
+// ============================================================
+//  PLANSPIEL-FASSUNG, DIRECT : LE MOTEUR HORS DU FIL DE L'ÉCRAN (C2-PLAN-BILD, 23.12.2026) — ⑤ antrieb.js, ses Teile, et ce qu'ils attendent de l'app.
+// ============================================================
+import { supabase } from '../../../../supabase.js'
+import { _readFromFuerBank as karteSetzen } from '../../../../data/backendFlag.js'
+import { frischEreignis } from '../../../../lib/frische.js'
+import { leseFehlerListe, aufLeseFehler } from '../../../../lib/leseFehler.js'
+import { setVerlaufAkteur } from '../../../../lib/verlauf.js'
+import { rechteLaden } from '../../../../lib/rechte.js'
+import { alleTeile } from '../lauf.js'
+import { kontextNeu } from '../kontext.js'
+import { antriebNeu } from '../../host/antrieb.js'
+import { queryClient } from '../../../../data/queryClient.js'
+import { leihen } from '../../host/leihe.js'
+import { BRAUCHT } from '../../host/protokoll.js'
+import { lebtNeu } from '../../host/lebt.js'
+import { ALLES } from '../../host/horchen.js'
+
+/** Une copie peut partir ? Une fonction ou un Proxy ne traverse pas : la page reçoit de toute façon du JSON. */
+export const klar = (x) => { try { return structuredClone(x) } catch { return x === undefined ? undefined : JSON.parse(JSON.stringify(x)) } }
+
+const leihe = (l) => leihen(l, { client: queryClient, speicher: localStorage })
+export async function motorStarten({ profil, karte, akteur, geliehen, fragen, senden }) {
+  karteSetzen(karte); setVerlaufAkteur(akteur); leihe(geliehen)
+  // les écouteurs de l'app (mémoires d'un écran) entendent ce que l'hôte transmet, comme sur le fil de l'écran
+  const hoerer = new Set(); if (globalThis.window && window.storage) window.storage.subscribe = (f) => { hoerer.add(f); return () => hoerer.delete(f) }
+  // les droits des profils : l'app les charge à son démarrage, ici personne d'autre ne le fait. Pas lus : les Teile le disent, comme à l'écran
+  const rechte = () => rechteLaden(supabase).catch((e) => console.warn('[planspiel-fassung] Worker: Rechte nicht gelesen', e)); let rechteDa = rechte()
+  const schicken = (x) => { try { senden(x) } catch { senden(klar(x)) } }, ruf = (name) => (x) => schicken({ art: 'ruf', name, x })
+  let gerufen = 0; const da = new Map()   // nom → la dernière valeur envoyée : une valeur inchangée ne traverse pas deux fois
+  const gib = (p) => { const neu = []; for (const [n, w] of p.werte) if (BRAUCHT(n) && (!da.has(n) || da.get(n) !== w)) { da.set(n, w); neu.push([n, w]) } schicken({ art: 'gib', neu, p: { ...p, werte: null } }) }
+  const A = antriebNeu({
+    teile: alleTeile, leseFehler: { liste: leseFehlerListe, auf: aufLeseFehler }, lebt: lebtNeu(supabase), inZweiZeiten: () => fragen('inZweiZeiten'),
+    // ce que l'app garde 15 s est effacé chez elle par la sonnette ; ici, avant chaque passage
+    kontext: (alt) => { frischEreignis(null); return kontextNeu({ sb: supabase, profil, alt }) },
+    gib, gibAusfall: ruf('gibAusfall'), gibDran: ruf('gibDran'), gibWege: ruf('gibWege'), arbeitet: ruf('arbeitet'), fortschritt: (n, von) => senden({ art: 'fortschritt', n, von }),
+    messung: (name, start, ende) => senden({ art: 'mess', name, start: performance.timeOrigin + start, ende: performance.timeOrigin + ende }),
+  })
+  return {
+    async nachricht(d) {
+      if (d.art === 'karte') return karteSetzen(d.karte)
+      if (d.art === 'geliehen') return leihe(d.geliehen)
+      if (d.art === 'tabellen') return A.tabellen().then((t) => senden({ art: 'tabellen', t }), (e) => senden({ art: 'tabellen', fehler: String((e && e.message) || e).slice(0, 300) }))
+      if (d.art === 'wecken') { const t = d.tabellen ? new Set(d.tabellen) : undefined; for (const n of t || []) if (n.startsWith('app_state#')) for (const f of [...hoerer]) { try { f({ key: n.slice(10) }) } catch (e) { console.error(e) } } if (gerufen++ && (!t || t.has(ALLES) || t.has('role_permissions'))) rechteDa = rechte(); await rechteDa; return A.wecken(t) }
+    },
+  }
+}
