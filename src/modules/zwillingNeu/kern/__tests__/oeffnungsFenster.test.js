@@ -1,7 +1,8 @@
 // S5-LAGE : beim Öffnen wird derselbe Schlüssel nur einmal gelesen, und nie etwas Altes gezeigt, sobald etwas geschrieben oder gemeldet wurde.
 import { describe, it, expect, afterEach } from "vitest";
 import { readFileSync, readdirSync } from "node:fs";
-import { BLEIBT, NUR_LESEN, SCHREIBT_ANDERSWO, VORHER, nachfrage, oeffnungsFenster, schluesselFensterAuf, vorherHolen, zerlegen } from "../oeffnungsFenster.js";
+import { BUENDEL_MS, buendelHolen, BLEIBT, NUR_LESEN, SCHREIBT_ANDERSWO, VORHER, nachfrage, oeffnungsFenster, schluesselFensterAuf, vorherHolen, zerlegen } from "../oeffnungsFenster.js";
+import { BUENDEL, BUENDEL_RUFE, VORAB_MS, buendelRufe, oeffnungVorab, vorabNehmen } from "../../../../lib/oeffnungVorab.js";
 import { FENSTER_MS } from "../../../planspielFassung/direkt/leseFenster.js";
 import { frischEreignis } from "../../../../lib/frische.js";
 
@@ -20,7 +21,7 @@ const server = async (u, o = {}) => {
 const neu = () => { rufe.length = 0; DB.clear(); uhr = 0; DB.set("state:a", { w: "A1", v: 1 }); DB.set("state:b", { w: "B1", v: 7 }); const sb = { rest: { fetch: server } }; auf = schluesselFensterAuf(sb, { jetzt: () => uhr }); return sb.rest; };
 const app = (r, q, h = H) => r.fetch(`${B}app_state?${q}`, { headers: h }).then((x) => x.json()), rpc = (r, n, b, h = H) => r.fetch(`${B}rpc/${n}`, { method: "POST", body: JSON.stringify(b), headers: h }).then((x) => x.json());
 const S4 = "select=key,value,version,updated_at&key=";
-afterEach(() => { if (auf) auf.zu(); auf = null; });
+afterEach(() => { if (auf) auf.zu(); auf = null; vorabNehmen(0); });
 
 describe("jeder Schlüssel einmal", () => {
   it("andere Zusammenstellung, eine Anfrage ; der Fehlende bleibt fehlend", async () => {
@@ -106,4 +107,76 @@ describe("beim Öffnen", () => {
     const geh = (n, weg) => { if (da.has(n)) return; da.add(n); const k = koerper(n); if (!k) return; for (const g of geschrieben) expect(new RegExp(`\\b${g}\\b`, "i").test(k), `${weg}${n} liest ${g}`).toBe(false); for (const m of k.matchAll(/public\.(\w+)\s*\(/g)) geh(m[1], `${weg}${n} > `); };
     for (const n of BLEIBT.filter((x) => !["plan_wochen", "rechte_katalog", "role_permissions"].includes(x))) { expect(koerper(n), n).toBeTruthy(); geh(n, ""); }
   }, 120000);
+});
+
+// SRV2 : die eine Anfrage für die Öffnung
+describe("oeffnung_buendel_lesen", () => {
+  const LISTE = "plan_wochen?select=tag%2Cmonday&kopf=not.is.null&deleted_at=is.null&order=monday.asc";
+  let sb, wie, los;
+  /** Ein Client mit rpc wie in der App ; der Server beantwortet das Bündel aus denselben Daten. */
+  const client = (modus = {}) => {
+    wie = modus; const r = neu(); DB.set("w1", { x: 1 }); DB.set("plan:week:w1", { w: "kvw1", v: 2 });
+    auf.zu(); los = null;
+    const antwort = (z) => {
+      if (wie.ohne && wie.ohne.includes(z.f)) return { ok: false, code: "42501", message: "nein" };
+      if (z.f === "app_state") return { ok: true, d: z.k.filter((k) => DB.has(k)).map((k) => ({ key: k, value: DB.get(k).w, version: DB.get(k).v, updated_at: DB.get(k).v })) };
+      if (z.f === "kv_tabellen_lesen") return { ok: true, d: z.k.map((k) => (DB.has(k) ? { key: k, value: DB.get(k).w, version: DB.get(k).v, da: true, quelle: "kv" } : { key: k, da: false })) };
+      if (z.f === "app_state_eigen_viele_lesen") return { ok: true, d: Object.fromEntries(z.k.map((k) => [k, null])) };
+      if (z.f === "plan_wochen") return { ok: true, d: [{ tag: "w1", monday: "2026-12-21" }] };
+      if (z.f === "wochen") return { ok: true, d: { tags: ["w1"], plan: { w1: { woche: DB.get("w1") } }, kv: [{ key: "plan:week:w1", value: "kvw1", version: 2, updated_at: 2 }] } };
+      return { ok: true, d: { von: z.f } };
+    };
+    const fern = async (u, o = {}) => {
+      if (String(u) === B + LISTE) { rufe.push(LISTE); return jz([{ tag: "w1", monday: "2026-12-21" }]); }
+      if (!String(u).includes(BUENDEL)) return server(u, o);
+      rufe.push(BUENDEL); if (wie.fehlt) return jz({ code: "PGRST202" }, 404);
+      if (wie.haengt) await new Promise((x) => { los = x; });
+      return jz(JSON.parse(o.body).p_rufe.map(antwort));
+    };
+    sb = { rest: { fetch: fern }, rpc: (n, b) => sb.rest.fetch(`${B}rpc/${n}`, { method: "POST", body: JSON.stringify(b), headers: H }) };
+    return r;
+  };
+  const offen = () => { const f = oeffnungsFenster(sb); auf = f; return f; };
+  const alles = async (r) => [await app(r, S4 + "in.(state:conf,state:lohn)"), await rpc(r, "kv_tabellen_lesen", { p_keys: ["state:antraege", "state:ln"] }), await rpc(r, "app_state_eigen_viele_lesen", { p_keys: ["state:zeitbefunde"] }),
+    await rpc(r, "zwilling_katalog_stand", {}), await rpc(r, "audit_probe_lage", {}), await r.fetch(B + LISTE, { headers: H }).then((x) => x.status), await rpc(r, "plan_wochen_lesen", { p_tags: ["w1"] }), await app(r, S4 + "in.(plan:week:w1)")];
+
+  it("eine Anfrage, und jeder findet seinen Teil ; auch wer schon wartet", async () => {
+    client(); DB.set("state:conf", { w: "C", v: 4 }); DB.set("state:antraege", { w: "A", v: 5 }); offen(); expect(buendelHolen(sb, () => true)).toBe(true);
+    const a = await alles(sb.rest); expect(rufe).toEqual([BUENDEL]);
+    expect(a[0]).toEqual([{ key: "state:conf", value: "C", version: 4, updated_at: 4 }]); expect(a[1].map((z) => [z.key, z.value, z.da])).toEqual([["state:antraege", "A", true], ["state:ln", undefined, false]]); expect(a[2]).toEqual({ "state:zeitbefunde": null });
+    expect(a[3]).toEqual({ von: "zwilling_katalog_stand" }); expect(a[5]).toBe(200); expect(a[6]).toEqual({ w1: { woche: { x: 1 } } }); expect(a[7]).toEqual([{ key: "plan:week:w1", value: "kvw1", version: 2, updated_at: 2 }]);
+    expect(buendelHolen(sb, () => true)).toBe(false);   // einmal je Öffnung
+  });
+  it("aus, kein Fenster : nichts geht hinaus", () => { client(); expect(buendelHolen(sb, () => true)).toBe(false); offen(); expect(buendelHolen(sb, () => false)).toBe(false); expect(buendelHolen(sb)).toBe(false); expect(rufe).toEqual([]); });
+  const TOR = { role: "disposition" }, tor = (mehr = {}) => ({ karte: async () => {}, client: async () => sb, an: () => true, uhr: () => 0, ...mehr });
+  const clientR = (modus) => { client(modus); const roh = sb.rpc; sb.rpc = (n, b) => roh(n, b).then(async (r) => (r.ok ? { data: await r.json(), error: null } : { data: null, error: await r.json() })); };
+  it("vom Tor losgeschickt, bevor das Fenster offen ist : trotzdem nur eine Anfrage, und jeder findet seinen Teil", async () => {
+    clientR(); let da = false; expect(await oeffnungVorab(TOR, tor({ karte: async () => { da = true; }, an: () => da }))).toBe(true); expect(rufe).toEqual([BUENDEL]);
+    uhr = 0; auf = schluesselFensterAuf(sb, { jetzt: () => uhr }); await sb.rpc(BUENDEL, { p_rufe: buendelRufe() }); await alles(sb.rest); expect(rufe).toEqual([BUENDEL]); expect(vorabNehmen(0)).toBe(null);
+  });
+  it("vom Tor : Schlüssel aus, Mitarbeiter, kein Profil, Karte kaputt : nichts ; Ergebnis zu alt oder von einem anderen Konto : nicht genommen", async () => {
+    clientR(); expect(await oeffnungVorab(TOR, tor({ an: () => false }))).toBe(false); expect(await oeffnungVorab({ role: "mitarbeiter" }, tor())).toBe(false); expect(await oeffnungVorab(null, tor())).toBe(false);
+    expect(await oeffnungVorab(TOR, tor({ karte: async () => { throw new Error("weg"); } }))).toBe(false); expect(rufe).toEqual([]); expect(vorabNehmen(0)).toBe(null);
+    await oeffnungVorab(TOR, tor()); expect(vorabNehmen(VORAB_MS + 1)).toBe(null); await oeffnungVorab(TOR, tor()); await oeffnungVorab({ role: "mitarbeiter" }, tor()); expect(vorabNehmen(0)).toBe(null);
+    let weiter; const erst = oeffnungVorab(TOR, tor({ karte: () => new Promise((r) => { weiter = r; }) })); await oeffnungVorab({ role: "mitarbeiter" }, tor()); weiter(); expect(await erst).toBe(false);
+  });
+  it("vom Tor, Funktion fehlt : jeder liest wie heute", async () => { clientR({ fehlt: true }); await oeffnungVorab(TOR, tor()); auf = schluesselFensterAuf(sb, { jetzt: () => 0 }); await sb.rpc(BUENDEL, { p_rufe: buendelRufe() }); await alles(sb.rest); expect(rufe.length).toBe(9); });
+  it("Funktion fehlt : jeder liest wie heute", async () => {
+    client({ fehlt: true }); DB.set("state:conf", { w: "C", v: 4 }); offen(); buendelHolen(sb, () => true); const a = await alles(sb.rest);
+    expect(rufe[0]).toBe(BUENDEL); expect(rufe.length).toBe(9); expect(a[0][0].value).toBe("C");
+  });
+  it("ein abgelehnter Teil wird vom Aufrufer selbst gelesen, die anderen nicht", async () => { client({ ohne: ["verbandbuch_lesen", "kv_tabellen_lesen"] }); offen(); buendelHolen(sb, () => true); await rpc(sb.rest, "verbandbuch_lesen", {}); await alles(sb.rest); expect(rufe).toEqual([BUENDEL, "rpc/verbandbuch_lesen", "rpc/kv_tabellen_lesen"]); });
+  it("eine Schreibung, während das Bündel unterwegs ist : nichts daraus wird gezeigt", async () => {
+    client({ haengt: true }); DB.set("state:conf", { w: "alt", v: 1 }); offen(); buendelHolen(sb, () => true); await new Promise((r) => setTimeout(r, 0));
+    const wartet = app(sb.rest, S4 + "in.(state:conf)"); await rpc(sb.rest, "irgendwas_setzen", {}); DB.set("state:conf", { w: "neu", v: 2 }); los();
+    expect((await wartet)[0].value).toBe("neu"); expect((await app(sb.rest, S4 + "in.(state:conf)"))[0].value).toBe("neu"); expect((await rpc(sb.rest, "plan_wochen_lesen", { p_tags: ["w1"] })).w1.woche).toEqual({ x: 1 }); expect(rufe).toContain("rpc/plan_wochen_lesen");
+  });
+  it("andere Sitzung : nichts daraus", async () => { client(); offen(); buendelHolen(sb, () => true); await app(sb.rest, S4 + "in.(state:conf)", { authorization: "Bearer b" }); expect(rufe.length).toBe(2); });
+  it(`zu langsam (${BUENDEL_MS} ms) : keiner wartet länger`, async () => { client({ haengt: true }); offen(); buendelHolen(sb, () => true); const t = Date.now(); await app(sb.rest, S4 + "in.(state:conf)"); expect(Date.now() - t).toBeLessThan(BUENDEL_MS + 1500); expect(rufe.length).toBe(2); los(); }, 20000);
+  it("die Liste : was der Server erlaubt, höchstens 40 Teile und 60 Schlüssel ; die Wochen der ersten Ladung", () => {
+    const sql = readFileSync("supabase/migrations/20261223632000_oeffnung_buendel_lesen_1223.sql", "utf8"), l = buendelRufe(Date.parse("2026-12-23T12:00:00Z"));
+    expect(l.length).toBeLessThan(41); for (const r of l) { expect(sql).toContain(`f = '${r.f}'`); expect((r.k || []).length).toBeLessThan(61); }
+    expect(l.at(-1)).toEqual({ f: "wochen", von: "2026-04-26", bis: "2028-02-17" });
+    const k = BUENDEL_RUFE.filter((r) => r.f === "app_state").flatMap((r) => r.k); expect(new Set(k).size).toBe(k.length);
+  });
 });

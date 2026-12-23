@@ -12,10 +12,12 @@
 // ============================================================
 import { FENSTER_MS, SCHREIBT_NUR_AUFTRAG, leseSchluessel } from "../../planspielFassung/direkt/leseFenster.js";
 import { aufFrischEreignis } from "../../../lib/frische.js";
+import { schalterAn } from "../../../lib/schalterKarte.js";
+import { BUENDEL, BUENDEL_SCHALTER, buendelRufe, vorabNehmen } from "../../../lib/oeffnungVorab.js";
 
 export const OEFFNEN_MS = 20000;
 /** Namen, die nicht nach Lesen klingen und doch nur lesen (der Test liest es im SQL nach). */
-export const NUR_LESEN = Object.freeze(["tagesbericht_vorrat_ruhe", "audit_probe_lage", "verlauf_nutzung", "verlauf_seite_brut", "planspiel_fassung_fakten_meine_1223", "zwilling_glocke_ziele", "planbar_medizinisch"]);
+export const NUR_LESEN = Object.freeze(["tagesbericht_vorrat_ruhe", "audit_probe_lage", "verlauf_nutzung", "verlauf_seite_brut", "planspiel_fassung_fakten_meine_1223", "zwilling_glocke_ziele", "planbar_medizinisch", "n3_traeger_ohne_recht"]);
 /** Schreiben, aber nie in den Speicher der App oder in den Plan : die vier Türen bleiben richtig, alles andere wird vergessen. */
 export const SCHREIBT_ANDERSWO = Object.freeze([...SCHREIBT_NUR_AUFTRAG, "zwilling_fakten_melden", "zwilling_neu_berechnet_ablegen", "zwilling_messung_stunden_setzen"]);
 /** Hängen von keiner Tabelle ab, die SCHREIBT_ANDERSWO ändert (auch das liest der Test im SQL nach). */
@@ -65,6 +67,16 @@ export function nachfrage(u, o = {}) {
 }
 const sitzungVon = (h) => { try { const k = new Headers(h || {}); return `${k.get("authorization") || ""}|${k.get("prefer") || ""}`; } catch { return null; } };
 const name = (wer, art, k) => `${wer}\t${art}\t${k}`, schluesselAus = (n) => n.slice(n.lastIndexOf("\t") + 1);
+// SRV2 (23.12.2026) — EINE ANFRAGE FÜR DIE ÖFFNUNG (oeffnung_buendel_lesen, 20261223632000 ; Schlüssel josan:oeffnung_buendel_1223, aus). Was die App beim Öffnen
+//  nacheinander liest, kommt auf einmal ; jeder Aufrufer nimmt seinen Teil hier. Dieselben Rechte, dieselbe Antwort (der Server ruft dieselben Lesungen). Fehlt die
+//  Funktion, fehlt ein Teil, dauert sie länger als BUENDEL_MS oder kommt eine Schreibung dazwischen : jeder liest wie bisher.
+export const BUENDEL_MS = 4000;
+const WOCHEN_LISTE = "~wochenliste", WOCHEN = "~wochen", KV_WOCHE = "plan:week:";
+const istWochenListe = (url) => /\/rest\/v1\/plan_wochen\?/.test(url) && (() => { try { return [...new URL(url, "http://x").searchParams].map((x) => x.join("=")).sort().join("&") === "deleted_at=is.null&kopf=not.is.null&order=monday.asc&select=tag,monday"; } catch { return false; } })();
+const zeilenKarte = (keys, d) => { const w = new Map(keys.map((x) => [x, null])); for (const z of Array.isArray(d) ? d : []) if (z) w.set(z.key, z); return w; };
+
+/** Der Wortlaut einer Lesung ohne eigene Tür, oder null : keine Lesung. */
+const wortSchluessel = (u, o, wer) => { const url = String((u && u.url) || u || ""), k = leseSchluessel(u, o), rpc = (/\/rest\/v1\/rpc\/([A-Za-z0-9_]+)/.exec(url) || [])[1]; return k == null && NUR_LESEN.includes(rpc) && typeof o.body === "string" && wer != null ? `POST ${url} ${o.body} ${wer}` : k; };
 const antwortAus = (a) => new Response([204, 205, 304].includes(a.status) ? null : a.text, { status: a.status, statusText: a.statusText, headers: a.headers });
 
 /** Legt sich auf den Client der App. → { zu(), stand() } */
@@ -85,7 +97,34 @@ export function schluesselFensterAuf(sb, { jetzt = Date.now, vorrat = null, schr
       e.fertig = { m }; return m; } catch { weg(); return null; } }, () => { weg(); return null; });
     z.netz++; return antwortAus(await p);
   }
+  /** Die eine Anfrage : ihre Teile liegen sofort als « unterwegs » bereit, wer einen braucht, wartet mit. */
+  async function buendel(u, o, wer) {
+    // das Tor hat sie vielleicht schon losgeschickt, während der Code der App noch kam
+    const vor = vorabNehmen(jetzt()); let rufe = vor && vor.rufe; if (!vor) { try { rufe = JSON.parse(o.body).p_rufe; } catch { return echt(u, o); } }
+    const seit = vor ? vor.seit : jetzt(), basis = String(u).slice(0, -BUENDEL.length), roh = vor ? vor.p : Promise.resolve(echt(u, o)).then(async (r) => ({ text: await r.text(), status: r.status, statusText: r.statusText, headers: [...r.headers] }));
+    z.netz++; let uhr; const zuLang = new Promise((r) => { uhr = setTimeout(r, BUENDEL_MS, null); });
+    const teile = Promise.race([roh.then((a) => { const j = a.daten !== undefined ? a.daten : a.status === 200 ? JSON.parse(a.text) : null; return Array.isArray(j) && j.length === rufe.length ? j : null; }, () => null), zuLang]).catch(() => null).finally(() => clearTimeout(uhr));
+    rufe.forEach((r, i) => {
+      const teil = teile.then((l) => (l && l[i] && l[i].ok === true ? l[i] : null)), namen = [], e = { seit, p: null }, leg = (n, x = e) => { if (!merk.has(n)) { merk.set(n, x); namen.push(n); } };
+      if (r.k) { const art = r.f === "kv_tabellen_lesen" ? "kv" : r.f; e.p = teil.then((x) => (!x ? null : r.f === "app_state_eigen_viele_lesen" ? wieObjekt.lies(x.d, r.k) : zeilenKarte(r.k, x.d))); for (const k of r.k) leg(name(wer, art, k)); }
+      else if (r.f === "wochen") {
+        e.p = teil.then((x) => { if (!x || merk.get(name(wer, WOCHEN, "")) !== e) return null; const { tags, plan, kv } = x.d, fertig = (m) => ({ seit, p: Promise.resolve(m), fertig: { m } }), w = fertig(wieObjekt.lies(plan, tags)), ks = tags.map((t) => KV_WOCHE + t), v = fertig(zeilenKarte(ks, kv));
+          const leg0 = (n, x0) => { if (!merk.has(n)) merk.set(n, x0); }; for (const t of tags) leg0(name(wer, "plan_wochen_lesen", t), w); for (const k of ks) leg0(name(wer, "app_state", k), v); return true; });
+        leg(name(wer, WOCHEN, ""));
+      } else {
+        e.p = teil.then((x) => (x ? { text: JSON.stringify(x.d ?? null), status: 200, statusText: "OK", headers: [["content-type", "application/json; charset=utf-8"]] } : null));
+        leg(r.f === "plan_wochen" ? `${WOCHEN_LISTE} ${wer}` : `= ${wortSchluessel(basis + r.f, { ...o, body: "{}" }, wer)}`);
+      }
+      // ein Teil, der fehlt, darf nicht liegen bleiben : der Nächste liest selbst
+      e.p.then((x) => { if (x && r.k) e.fertig = { m: x }; else if (x && r.f !== "wochen" && r.f !== "plan_wochen") e.fertig = { a: x };   // fertig : darf dem Worker geliehen werden
+        if (!x) for (const n of namen) if (merk.get(n) === e) merk.delete(n); });
+    });
+    if (vor) return antwortAus({ text: "[]", status: 200, headers: [["content-type", "application/json"]] });   // den Rufer kümmert die Antwort nicht : jeder nimmt seinen Teil
+    return antwortAus(await roh);
+  }
   async function antworten(u, o, t, wer) {
+    const w = merk.get(name(wer, WOCHEN, "")), eine = t.art === "plan_wochen_lesen" || (t.art === "app_state" && t.keys.some((k) => k.startsWith(KV_WOCHE)));
+    if (w && eine) await w.p;   // welche Wochen dabei sind, sagt erst die Antwort
     const da = t.keys.map((k) => merk.get(name(wer, t.art, k)));
     if (da.every((e) => e && jetzt() - e.seit <= FENSTER_MS)) {
       const w = new Map(); let gut = true;
@@ -104,7 +143,7 @@ export function schluesselFensterAuf(sb, { jetzt = Date.now, vorrat = null, schr
   /** Genau dieselbe Frage : dieselbe Antwort, mit Status und Kopfzeilen. */
   async function wortgleich(u, o, k) {
     let e = merk.get(k); if (e && jetzt() - e.seit > FENSTER_MS) e = null;
-    if (e) { const a = await e.p.catch(() => null); if (a && !zu && merk.get(k) === e) { z.geteilt++; return antwortAus(a); } }
+    if (e) { const a = await e.p.catch(() => null); if (a && !zu && merk.get(k) === e) { z.geteilt++; return antwortAus(a); } if (!a && merk.get(k)?.p !== e.p && merk.has(k)) return wortgleich(u, o, k); }
     const n = { seit: jetzt(), p: null }, weg = () => { if (merk.get(k) === n) merk.delete(k); }; merk.set(k, n); z.netz++;
     n.p = Promise.resolve(echt(u, { ...o, signal: undefined })).then(async (r) => { const a = { text: await r.text(), status: r.status, statusText: r.statusText, headers: [...r.headers] }; if (r.ok) n.fertig = { a }; else weg(); return a; }, (x) => { weg(); throw x; });
     return antwortAus(await n.p);
@@ -113,7 +152,9 @@ export function schluesselFensterAuf(sb, { jetzt = Date.now, vorrat = null, schr
   const lesen = (u, o = {}) => {
     if (zu) return echt(u, o);
     const url = String((u && u.url) || u || ""), rpc = (/\/rest\/v1\/rpc\/([A-Za-z0-9_]+)/.exec(url) || [])[1], wer = sitzungVon(o.headers);
-    let k = leseSchluessel(u, o); if (k == null && NUR_LESEN.includes(rpc) && typeof o.body === "string" && wer != null) k = `POST ${url} ${o.body} ${wer}`;
+    if (rpc === BUENDEL && wer != null) return buendel(url, o, wer);
+    if (wer != null && merk.has(`${WOCHEN_LISTE} ${wer}`) && /^GET$/i.test(String(o.method || "GET")) && istWochenListe(url)) return mitSignal(wortgleich(u, o, `${WOCHEN_LISTE} ${wer}`), o.signal);
+    const k = wortSchluessel(u, o, wer);
     if (k == null) {
       if (/^(GET|HEAD|OPTIONS)$/i.test(String((u && u.method) || o.method || "GET"))) return echt(u, o);
       if (schreibtNie) return echt(u, o);   // der Client des Workers kann nichts schreiben : was er nicht kennt, weist er selbst ab
@@ -139,6 +180,13 @@ export function oeffnungsFenster(sb, { ms = OEFFNEN_MS, vorrat = null, schreibtN
   const a = schluesselFensterAuf(sb, { vorrat, schreibtNie }); let uhr = null;
   OFFEN = { stand: a.stand, leihgabe: a.leihgabe, nehmen: a.nehmen, zu() { clearTimeout(uhr); a.zu(); OFFEN = null; } };
   uhr = setTimeout(OFFEN.zu, ms); return OFFEN;
+}
+
+/** Die eine Anfrage losschicken : nur bei offenem Fenster und nur einmal je Öffnung. Rückgabe : unterwegs oder nicht. */
+export function buendelHolen(sb, an = () => schalterAn(BUENDEL_SCHALTER)) {
+  let ja; try { ja = an() === true; } catch { ja = false; }
+  if (!ja || !OFFEN || OFFEN.gebuendelt || !sb || typeof sb.rpc !== "function") return false;
+  OFFEN.gebuendelt = true; Promise.resolve(sb.rpc(BUENDEL, { p_rufe: buendelRufe() })).catch(() => {}); return true;
 }
 
 /** Was der erste Lauf der Rechnung Stück für Stück nachliest, in zwei Anfragen auf einmal. Dieselben Schlüssel, dieselben Rechte (der Server prüft jeden einzeln). */

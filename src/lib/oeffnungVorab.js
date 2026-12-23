@@ -1,0 +1,42 @@
+// ============================================================
+//  SRV2-SCHNELL (23.12.2026) — DIE ÖFFNUNG IN EINER ANFRAGE, LOSGESCHICKT VOM TOR. Schlüssel josan:oeffnung_buendel_1223, aus.
+//  Zwischen dem gelesenen Profil und dem Code der App vergeht auf dem Telefon über eine Sekunde, in der niemand liest. Hier geht in dieser Zeit
+//  oeffnung_buendel_lesen (20261223632000) hinaus ; oeffnungsFenster.js verteilt die Antwort, sobald die App liest. Klein gehalten : es liegt im ersten Paket.
+//  Fehlt die Funktion, ist ein Schlüssel aus, kommt nichts oder zu spät : jeder liest wie bisher. Nichts wird auf dem Gerät aufgehoben.
+// ============================================================
+import { schalterAn } from "./schalterKarte.js";
+
+export const BUENDEL = "oeffnung_buendel_lesen", BUENDEL_SCHALTER = "josan:oeffnung_buendel_1223", VORAB_MS = 10000;
+const st = (t) => t.split(" ").map((x) => "state:" + x);
+/** Gemessen in der montierten App, fünf Profile, fast gleich. Nicht dabei : der Katalog der Dokumente (zu groß), was schreibt oder klingelt, die erste Lesung der Lage (sie soll allein zuerst da sein). */
+export const BUENDEL_RUFE = Object.freeze([
+  { f: "app_state", k: ["app:demoglobal", "plan:index", "app:ui", "app:stammdaten", ...st("lohnkonfig lohnkonditionen lohnsaetze conf conf2 lohn finanzen lohnabschluss abschluss brett brettack anwesen showroom durchfuehrung zeitbefunde anschlaege anschlag_lesungen verwaltung nichtkonformitaeten lohneinstellungen ketten")] },
+  { f: "app_state", k: st("notation lnklaerung planungsfaelle ln_postfach unterkunft distanzmatrix fahrgemeinschaften fahrgemeinschaft woerterbuch lehren projekte nachtraege smart-bilanz material fuhrpark chatindex fuelreq baustellenfotos lohnexporte dateien_archiv dateien_status notifv2 unterkunft_zuordnungen unterkunft_entscheidung_regeln unterkunft_vertraege unterkunft_probleme unterkunft_regeln unterkunft:elmarke fahrgemeinschaft_vorschlaege projektierung_index kaskade_journal datencenter wa_ohne") },
+  { f: "kv_tabellen_lesen", k: st("antraege hinweise wa msgs fuelwk qualis rechnreg ln ist verf psaq dispoprofiles dispomsgs sonstige_antraege warueck erinner dokumentregister dokumentregister_zeiger dossiers rechnungzuordnung koordination notifstatus dokumentationen personalakte unterkunft_entscheidungen") },
+  { f: "app_state_eigen_viele_lesen", k: ["app:stammdaten", ...st("zeitbefunde notation lnklaerung chatindex material fuhrpark fuelreq verwaltung")] },
+  { f: "plan_wochen" },
+  ...["zwilling_ablauf_stufen_lesen", "zwilling_schutz_regler_lesen", "zwilling_fristen_wirksam", "zwilling_katalog_stand", "tagesbericht_vorrat_ruhe", "netz_signal_regler_waechter_tage", "audit_probe_lage", "n3_traeger_ohne_recht", "verbandbuch_lesen"].map((f) => ({ f })),
+].map(Object.freeze));
+const TAG = 86400000;
+/** Die Wochen, die die App zuerst lädt (ladeplan.js#wochenFenster : 240 Tage zurück, 420 voraus), einen Tag weiter. */
+export const buendelRufe = (jetzt = Date.now()) => [...BUENDEL_RUFE, { f: "wochen", von: new Date(jetzt - 241 * TAG).toISOString().slice(0, 10), bis: new Date(jetzt + 421 * TAG).toISOString().slice(0, 10) }];
+/** Die drei Schlüssel, ohne die nichts geschieht (die zwei anderen öffnen das Lesefenster der Lage). */
+export const vorabAn = () => [BUENDEL_SCHALTER, "josan:zwilling_eins_1223", "zwilling:nach_planspiel_1223"].every((k) => schalterAn(k) === true);
+
+let LAUF = null;   // { seit, rufe, p } : die Anfrage dieses Kontos
+/** Vom Tor bei jedem gelesenen Profil. Ein anderes Konto wirft weg, was für das vorige unterwegs war. */
+export async function oeffnungVorab(profil, { karte = () => import("../data/backendFlag.js").then((m) => m.appConfigZeilen()), client = () => import("../supabase.js").then((m) => m.supabase), an = vorabAn, uhr = Date.now } = {}) {
+  const l = (LAUF = { seit: 0, rufe: null, p: null });
+  try {
+    if (!profil || profil.role === "mitarbeiter" || profil.role === "ma") return false;
+    await karte(); if (an() !== true) return false;
+    const sb = await client(); if (LAUF !== l) return false;
+    l.seit = uhr(); l.rufe = buendelRufe(l.seit);
+    l.p = Promise.resolve(sb.rpc(BUENDEL, { p_rufe: l.rufe })).then((r) => ({ daten: r && !r.error && Array.isArray(r.data) ? r.data : null }), () => ({ daten: null }));
+    return true;
+  } catch { return false; }
+}
+/** Einmal, und nur solange sie frisch ist ; null : keine unterwegs. */
+export function vorabNehmen(jetzt = Date.now()) { const l = LAUF; LAUF = null; return l && l.p && jetzt - l.seit <= VORAB_MS ? l : null; }
+/** Hat das Tor sie losgeschickt ? (nie für ein Mitarbeiter-Konto, nie bei ausgeschaltetem Schlüssel) */
+export const vorabUnterwegs = () => !!(LAUF && LAUF.p);
